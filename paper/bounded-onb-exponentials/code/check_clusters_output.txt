@@ -37,10 +37,25 @@ check_clusters.py -- Section 5 (Theorem C) and the gluing barrier of Section 6
   n = 10, r = 3: column-sum norm 0.0623, max |Gram - Id| by quadrature 2.9e-15, sup_I |u| = 1.0551 (<= 1.5), constant max{(9/8)^1/4, sup (mM)^1/4} = 1.029884
 
 (6) two clusters of size n, Chebyshev blocks, weight W_0: eta(D) = column-sum norm of the cross-Gram matrix
-  n =  2: eta(D = n) = 1.040; D* =      3.62 = 0.905 n^2
-  n =  4: eta(D = n) = 1.498; D* =     13.45 = 0.841 n^2
-  n =  8: eta(D = n) = 1.995; D* =     46.94 = 0.733 n^2
-  n = 16: eta(D = n) = 2.751; D* =    180.90 = 0.707 n^2
-  n = 32: eta(D = n) = 3.714; D* =    707.30 = 0.691 n^2
+    eta(D) is evaluated at D = n itself.  D* = last crossing of 1/2: scan of [0.02, 3] n^2 with step 0.01; every local
+    maximum of the scan after the last sampled crossing that exceeds 0.45 is refined (bounded Brent), and the crossing
+    is located by bisection.  Beyond the scan, the estimate in the proof of Theorem C gives
+    eta(D) <= K_W n^2 (n+1) (3D/2)^(-3/2) <= 1/2 for D >= Dg = (2/3)(2 K_W n^2 (n+1))^(2/3) if 3Dg/2 >= 2(2n-1).
+  vectorised eta(D) versus cross_block: max deviation 5.6e-17
+  n =  2: eta(D) at D = n: 1.040; D* =    3.621 = 0.905 n^2
+          eta > 1/2 at the start of the scan: True; largest local maximum after D*: 0.3656 at D = 5.03; max |eta(D + h) - eta(D)|/h after the last crossing: 0.52
+          Dg = 1.252 n^2; Dg < 3 n^2 and 3Dg/2 >= 2(2n-1): True
+  n =  4: eta(D) at D = n: 1.496; D* =   13.447 = 0.840 n^2
+          eta > 1/2 at the start of the scan: True; largest local maximum after D*: 0.4247 at D = 14.10; max |eta(D + h) - eta(D)|/h after the last crossing: 0.46
+          Dg = 1.108 n^2; Dg < 3 n^2 and 3Dg/2 >= 2(2n-1): True
+  n =  8: eta(D) at D = n: 1.983; D* =   46.930 = 0.733 n^2
+          eta > 1/2 at the start of the scan: True; largest local maximum after D*: 0.4976 at D = 48.82; max |eta(D + h) - eta(D)|/h after the last crossing: 0.44
+          Dg = 1.033 n^2; Dg < 3 n^2 and 3Dg/2 >= 2(2n-1): True
+  n = 16: eta(D) at D = n: 2.720; D* =  182.905 = 0.714 n^2
+          eta > 1/2 at the start of the scan: True; largest local maximum after D*: 0.4964 at D = 184.92; max |eta(D + h) - eta(D)|/h after the last crossing: 0.41
+          Dg = 0.994 n^2; Dg < 3 n^2 and 3Dg/2 >= 2(2n-1): True
+  n = 32: eta(D) at D = n: 3.669; D* =  714.813 = 0.698 n^2
+          eta > 1/2 at the start of the scan: True; largest local maximum after D*: 0.4989 at D = 716.87; max |eta(D + h) - eta(D)|/h after the last crossing: 0.40
+          Dg = 0.975 n^2; Dg < 3 n^2 and 3Dg/2 >= 2(2n-1): True
 
-total time 63.0 s
+total time 79.3 s

@@ -16,14 +16,16 @@
     Theorem 1.1 with conditions (2)–(5), p. 530, the Borwein–Erdélyi estimate (9) (= (1.1) of the paper; TeX l. 264–266,
     same number), §3 after (13) (estimate the L² norm "by the norm L²(w) for some appropriate smooth weight supported on a
     larger interval than [0, 1] and use almost orthogonality of the exponential functions in the space L²(w)"), and
-    §§2–4 (where the exponentials are e^{2πiξx}). The references [1] and [4] of the quoted passage are [BE] and [De].
+    §§2–5 (where the exponentials are e^{2πiξx}; "§§2–4" in revision 0, completed in revision 1 after paper audit 1, O4;
+    §5 of the arXiv source, "The L^p bound", uses e^{−2πiξy} as well). The references [1] and [4] of the quoted passage are [BE] and [De].
 - Answer, with the scope of `targets/bounded-onb-exponentials/AUDIT.md` (coordinator's verdict, 2026-12-08 12:16 PT,
   commit 95065593): **N187 is PARTIAL.**
   - The question is STILL OPEN, and the paper says so: abstract (last sentence: "The general question remains open."),
     §1.4 (last paragraph: "We do not solve Problem 1. Its general case, the localized case of [NOT] beyond arithmetic
     progressions, and the two-cluster case of Problem 2 below remain open."), §6 (last paragraph: Problem 1 in general, the
-    localized case beyond progressions, separated sets with separation between 1 and γ_0, and Problem 2 are listed as the
-    open questions).
+    localized case beyond progressions, separated sets with separation between 1 and γ_0, Problem 2, and, as a further
+    test case that is not an instance of Problem 2, the point 0 with multiplicity n ≥ 2 together with one point at
+    distance of order n, are listed as the open questions).
   - Proved: Theorem A (every arithmetic progression ξ_0 + jδ, 0 ≤ j < N, every δ > 0 and N, has a C-good pair with
     C = (π/√3)^{1/2} ≈ 1.3468; C = (9/8)^{1/4} ≈ 1.0299 by Proposition 4.10; the weight depends only on δ); Theorem B (the
     separated case of [NOT] with γ_0 = π(32/27)^{1/2}, C = (3/2)^{1/2}); Theorem C (polynomial clusters with gaps
@@ -33,14 +35,16 @@
     (a)–(c) and points to the weaker and stronger variants (Lemma 2.4, Remark 2.3).
 - Paper: `main.tex` / `main.pdf`, **13 pp.**, titled "Bounded orthonormal bases of exponential sums after a change of
   density: arithmetic progressions" (short title "Bounded orthonormal bases of exponential sums").
-  - `main.tex` md5 **f22458014a4df7d41ef8b71992c1bff0**, `main.pdf` md5 **acb2bf8fe593d7e49be9d59e1bf52c09**.
+  - Revision 1: `main.tex` md5 **294b91b8c3804a7ecb828d002659f1e2**, `main.pdf` md5 **5ee41c453300803c76b3bce33ba244b6**
+    (revision 0: `main.tex` f22458014a4df7d41ef8b71992c1bff0, `main.pdf` acb2bf8fe593d7e49be9d59e1bf52c09, commit
+    187843e7). The changes are listed in `REVISIONS.md`.
   - The author line is `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (amsart), with no affiliation, address or
     e-mail. The PDF Author is "Curated by Paata Ivanisvili"; Creator and Producer are empty; Title is the paper title.
     hyperref is loaded with `hidelinks` and `hypertexnames=false`. Preamble: amsart, one shared counter for theorem-like
     environments and equations, a lettered environment `thmL` (Theorems A–C), a `problem` environment with its own counter
     (Problems 1, 2), `definition` and `remark` styles, notation macros; MSC 2020 Primary 42C05, Secondary 42A05, 33C10, 42B20.
-  - Built in /tmp with four pdflatex passes (pdfTeX 1.40.25, TeX Live 2023): no warnings, no undefined references, no over-
-    or underfull boxes. Only `main.pdf` was copied back; the directory contains no auxiliary files. A second build from
+  - Built in /tmp with four pdflatex passes (pdfTeX 1.40.25, TeX Live 2023; revision 1 rebuilt the same way): no warnings,
+    no undefined references or citations, no over- or underfull boxes. Only `main.pdf` was copied back; the directory contains no auxiliary files. A second build from
     the same `main.tex` in another /tmp directory gives a PDF that is identical after masking /CreationDate, /ModDate and
     /ID.
   - The only mention of software agents is the required unnumbered acknowledgment line before the bibliography, in the
@@ -144,15 +148,15 @@ the blind reconstruction only, after the constructor's version was audited.
 | Lemma 4.9(i)–(iii) | transplant; W ≤ 4/(3π); m_δ > 4√3/(3π²) | constructor Lemma 5.5; blind §3.4; hostile | verified |
 | Lemma 4.9(iv) | M_δ/m_δ < (9/8)^{1/2}; B_δ²M_δ < π/(3√3) | blind §3.4 | blind only (item 1) |
 | Prop. 4.10 | C_δ < (9/8)^{1/4} | blind §3.4 | blind only; `AUDIT.md`: "needs a check by the paper audits" (item 1) |
-| Remark 4.11 | (a) limits δ → 0, 2π/3; (b) sharpness within the construction, numerics; (c) mechanism | constructor §5, blind §3.4 (consistency checks); hostile F6 | (a) constructor and blind, with F6; (b) first sentence by the writer, numbers from `code/`; (c) writer's (item 3) |
+| Remark 4.11 | (a) limits δ → 0, 2π/3; (b) sharpness within the construction, numerics (revision 1: C_δ "tends to 1 as δ → 2π/3", audit 2 S3); (c) mechanism | constructor §5, blind §3.4 (consistency checks); hostile F6 | (a) constructor and blind, with F6; (b) first sentence by the writer, numbers from `code/`; (c) writer's (item 3) |
 | Prop. 5.1 | gluing | constructor Prop. 6.1; hostile | hostile; known |
 | Lemma 5.2 | Chebyshev blocks; cross terms (5.3) | constructor Lemma 6.2; blind H5 (Lemma U); hostile | verified; (5.3) also checked against quadrature (`code/`) |
 | Lemma 5.4 | (a) Watson's inequality for \|Λ\| ≥ 2ν; (b) Landau's bound | hostile F4, F5 | cited theorems (item 4) |
 | Remark 5.5 | (a) gaps ≥ 7 n_*^{9/4} via Landau; (b) exact column sums | constructor Thm 6.3; blind H5 (Landau variant); hostile F4 | (a) verified; (b) evidence (`check_clusters.py`) |
 | Lemma 5.6, Cor. 5.7 | openness for fixed N; 1.04 | constructor Lemma 6.4, Cor. 6.5; hostile | hostile; proof rewritten with Φ_η (item 3) |
-| Remark 6.1 | Christoffel barrier; fixed weight 1_{3I} as a flat-basis question | constructor Remark 6.6; hostile | hostile; known |
-| Problem 2 | two clusters of multiplicity n at distance D | constructor §6.3 (TC); `AUDIT.md` ("Open") | open |
-| §6, gluing barrier | η(n) and D_* for Chebyshev blocks; heuristic | constructor §7.3 (Geronimus blocks), §7.5 (heuristic); hostile A.8 | writer's numerics (item 3); heuristic labelled, not used |
+| Remark 6.1 | Christoffel barrier; for the fixed weight 1_{3I}, flat bases suffice (revision 1, audit 1 R1: the converse would need inf_Ξ λ_{1_{3I}}(Ξ) > 0, not proved; (1.1) bounds the barrier by 1) | constructor Remark 6.6; hostile | hostile; known |
+| Problem 2 | two clusters of multiplicity n at distance D; n = 1 is a progression (Theorem A); further test case: the point 0 with multiplicity n ≥ 2 and one point at distance of order n (revision 1, audit 2 G1, S4, S5) | constructor §6.3 (TC); `AUDIT.md` ("Open") | open |
+| §6, gluing barrier | η(D) at D = n and D_* for Chebyshev blocks (corrected in revision 1, audit 1 R2); heuristic | constructor §7.3 (Geronimus blocks), §7.5 (heuristic); hostile A.8 | writer's numerics (item 3); heuristic labelled, not used |
 | Table 1 | Gram–Schmidt, optimised bases, barrier λ for w = 1_{3I}, N ≤ 128 | constructor §7.2, §7.4 (`code_A/tc_opt.txt`, `tc_opt128.txt`) | evidence only; recomputed (item 6) |
 
 ## Items flagged for the paper auditors
@@ -175,8 +179,9 @@ the blind reconstruction only, after the constructor's version was audited.
    sentence of Remark 4.11(b) (rescaling a fixed weight W cannot give C < (max W/min_I W)^{1/2}) and Remark 4.11(c); the
    write-up of Proposition 2.8 from the outline of blind H4 and the proof of Lemma 5.6 with the same parametrisation (the
    constructor used a Newton basis and the Hermite–Genocchi formula); the gluing-barrier numbers of §6 for Chebyshev blocks
-   (η(n) = 1.040, 1.498, 1.995, 2.751, 3.714 and D_* = 0.905, 0.841, 0.733, 0.707, 0.691 times n² for n = 2, 4, 8, 16,
-   32; the constructor's §7.3 numbers, D_* ≈ 0.4–0.7 n², are for Geronimus blocks, and the hostile audit reproduced those);
+   (revision 1, after paper audit 1, R2: η(D) at D = n equals 1.040, 1.496, 1.983, 2.720, 3.669 and D_* = 0.905, 0.840,
+   0.733, 0.714, 0.698 times n² for n = 2, 4, 8, 16, 32; revision 0 printed values read off a coarse D-grid; the
+   constructor's §7.3 numbers, D_* ≈ 0.4–0.7 n², are for Geronimus blocks, and the hostile audit reproduced those);
    the formulation of Problem 2 and of the closing list of open questions. The heuristic in §6 is the constructor's
    (§7.5), rewritten and labelled "a heuristic explanation, which we do not prove".
 4. **Citations checked only partly or indirectly:**
@@ -195,7 +200,8 @@ the blind reconstruction only, after the constructor's version was audited.
      The paper uses Watson only for §13.74 (1), see the next item.
    - [Wa]: §13.74 and inequality (1) checked in a scan of the 1922 edition (p. 446–447: monotonicity of
      (x² − ν²)^{1/2}(J_ν² + Y_ν²) for x > ν > 0, inequality (1) for x ≥ ν ≥ 1/2, Schafheitlin's elementary proof; kept in
-     /tmp only). The page number of the 1944 edition was not checked. `check_clusters.py` part (2) checks the inequality
+     /tmp only). The page number of the 1944 edition was not checked; since revision 1 the citation in Lemma 5.4(a) reads
+     "p. 447 of the 1922 edition" (audit 2 S1, audit 1 O5). `check_clusters.py` part (2) checks the inequality
      numerically (maximum of (π/2)(x² − ν²)^{1/2}(J_ν² + Y_ν²) is 0.999999999992 on the grid, increasing along every grid).
    - [GNV]: p. 7 and (21)–(22) checked in arXiv:math/9510211 (the entry says so): |φ̂_n| ≤ C min(n, v_α(θ)) with
      v_α(θ) = sin(θ/2)|cos α − cos θ|^{−1/2}, which on the middle third is of order δ^{−1}; this is the basis of the
@@ -229,7 +235,15 @@ Proposition 5.1 and Remark 6.1 known or standard; Proposition 2.8 a routine comp
 ## Audit record
 - Before the paper: `targets/bounded-onb-exponentials/AUDIT.md` (hostile audit with fixes F1–F6, blind reconstruction
   H1–H5, coordinator's verdict 2026-12-08 12:16 PT): N187 PARTIAL. All six fixes are applied (section above).
-- Paper audits: none yet.
+- Paper audits of revision 0 (both independent, both of commit 187843e7):
+  - `AUDIT_paper_1.md` (md5 38be2e03858ee6047fd4996dfa88478a): PASS WITH FIXES, 2 required fixes (R1: Remark 6.1 stated
+    as an equivalence what needs a lower bound on the barrier; R2: five of the ten gluing-scale numbers of §6 wrong in the
+    third digit because of the D-grid in `check_clusters.py` part (6)) and 5 optional suggestions (O1–O5).
+  - `AUDIT_paper_2.md` (md5 479790dd11369c3d879dd80a390784b6): PASS WITH FIXES, 1 required fix (G1: "smallest open
+    case" at three places) and 5 optional suggestions (S1–S5).
+- Revision 1 (this version): R1, R2 and G1 applied with the auditors' texts; adopted suggestions O1 (first part), O2, O4,
+  O5 = S1, S2, S3, S4, S5; not adopted: O1 (second part), O3, the optional addition in S3, and a global renaming of η
+  (reasons in `REVISIONS.md`). No theorem, proof or constant changed.
 
 ## References
 Twelve items. Each DOI was checked against its Crossref record (2026-12-08): title, journal, volume, issue, pages and year
@@ -248,7 +262,8 @@ of [GNV], [Sm] and [NOT] refer to the versions named in the entries.
 - [Si2] Bull. Amer. Math. Soc. (N.S.) 42 (2005), no. 4, 431–460, doi:10.1090/S0273-0979-05-01075-X; arXiv:math/0502485.
 - [Sm] Proc. Amer. Math. Soc. 146 (2018), no. 9, 3995–4007, doi:10.1090/proc/14085 (Crossref lists the online date
   2018-04-26); arXiv:1708.05781v1 (cited numbers).
-- [Wa] Cambridge University Press, 1922; 2nd ed., 1944 (no DOI; page 447 refers to the 1922 edition, item 4).
+- [Wa] Cambridge University Press, 1922; 2nd ed., 1944 (no DOI; page 447 refers to the 1922 edition, as the citation in
+  Lemma 5.4(a) now says; item 4).
 
 ## Reproducibility (`code/`)
 Python 3.12 with numpy 2.5, mpmath 1.3 and scipy 1.18; each script `X.py` writes `X_output.txt` next to it; the directory is
@@ -258,22 +273,32 @@ with `nice -n 10`; runtimes are wall clock as printed by the scripts.
   μ_a (errors ≤ 6.5e−14), orthonormality of φ_n, n < 60 (≤ 6.5e−14), formula (4.7) against the recursion (4.6) for
   n ≤ 300; on the middle third, sup over n < 3000 and 2001 points of |φ_n| against B_δ (difference < 4e−5, the
   ratio to the bound of Lemma 4.8(b) is 1 to twelve digits), max |cos κ| ≤ 1/2; m_δ, M_δ, (M_δ/m_δ)², B_δ², B_δ²M_δ and C_δ
-  against the closed forms (C_δ from 1.029884 at δ = 10^{−4} to 1 at δ = 2π/3); the limits of Remark 4.11(a).
+  against the closed forms (C_δ from 1.029884 at δ = 10^{−4} to 1.000000 at the largest step δ = 2.09439 < 2π/3); the
+  limits of Remark 4.11(a).
 - `check_separated.py` (0.9 s; Theorem B, Remark 3.3): the Fourier transform of w_T; γ_0, 16π²/(27γ_0²) = 1/2,
   C = max{1.224745, 1.043390}; Löwdin bases of γ_0-separated sets (progression N = 400, three random sets N = 200): column
   sums ≤ 0.224, sup_I ≤ 1.032; the Gram eigenvalues of step-one progressions against the bound of Remark 3.3 (5.6036/N
   times ‖w‖_∞).
-- `check_clusters.py` (63.0 s; Lemma 5.2, Lemma 5.4, Theorem C, Remark 5.5, §6): (5.3) against quadrature (≤ 2.2e−16);
-  Watson's inequality and its consequence (ratio ≤ 0.98908 to the bound), Landau's constant 0.785746870499; the constants
-  4.876783 and 6.591282 of the column-sum bounds; exact column sums for 41 equally spaced clusters (≤ 0.195 at gap 4.6n²);
-  end-to-end Löwdin bases (sup_I ≤ 1.0551); the gluing barrier η(n) and D_* of §6.
+- `check_clusters.py` (79.3 s in revision 1, 63.0 s in revision 0; Lemma 5.2, Lemma 5.4, Theorem C, Remark 5.5, §6):
+  (5.3) against quadrature (≤ 2.2e−16); Watson's inequality and its consequence (ratio ≤ 0.98908 to the bound), Landau's
+  constant 0.785746870499; the constants 4.876783 and 6.591282 of the column-sum bounds; exact column sums for 41 equally
+  spaced clusters (≤ 0.195 at gap 4.6n²); end-to-end Löwdin bases (sup_I ≤ 1.0551); the gluing barrier of §6, part (6).
+  Part (6) was rewritten in revision 1 (paper audit 1, R2; method of `code_audit1/audit1_gluing_scale.py`): η is evaluated
+  at D = n itself; D_* is the last crossing of 1/2 on a scan of [0.02, 3] n² with step 0.01, where every local maximum of
+  the scan above 0.45 after the last sampled crossing is refined by bounded Brent and the crossing is located by
+  bisection (η at D = n: 1.040, 1.496, 1.983, 2.720, 3.669; D_* = 0.905, 0.840, 0.733, 0.714, 0.698 times n²; largest
+  local maximum after D_*: 0.3656, 0.4247, 0.4976, 0.4964, 0.4989); it also checks that the scan extends past
+  Dg = (2/3)(2K_W n²(n+1))^{2/3}, beyond which the estimate in the proof of Theorem C gives η ≤ 1/2. Parts (1)–(5) of
+  the output are unchanged.
 - `two_cluster_evidence.py` (166.2 s; §6, Table 1): Gram–Schmidt, optimised and barrier values for w = 1_{3I} with 300 or
   420 digits; a precision check with 420 and 540 digits gives identical values. Method of `code_A/tc_optimize.py`
   (Riemannian gradient descent with Cayley retraction on L^p norms, p = 8 to 64, coarse grid, then evaluation on a finer
   grid), rewritten as one self-contained script.
 
 ## Status
-**Awaiting two independent paper audits** (revision 0: `main.tex` md5 f22458014a4df7d41ef8b71992c1bff0, `main.pdf` md5
-acb2bf8fe593d7e49be9d59e1bf52c09, 13 pp.; written 2026-12-08 13:20 PT). Credit as recorded in `AUDIT.md`: Theorem A new as far
+**Revision 1 — awaiting confirmation by both paper auditors** (revision 1: `main.tex` md5
+294b91b8c3804a7ecb828d002659f1e2, `main.pdf` md5 5ee41c453300803c76b3bce33ba244b6, 13 pp.; revision 0: `main.tex` md5
+f22458014a4df7d41ef8b71992c1bff0, `main.pdf` md5 acb2bf8fe593d7e49be9d59e1bf52c09, 13 pp., written 2026-12-08 13:20 PT;
+both paper audits of revision 0: PASS WITH FIXES; changes in `REVISIONS.md`). Credit as recorded in `AUDIT.md`: Theorem A new as far
 as we can tell (verified with C = (π/√3)^{1/2}; the constant (9/8)^{1/4} has one proof); Theorem B the separated case of
 [NOT] with new constants; Theorem C new as far as we can tell but modest. The general question remains open: N187 PARTIAL.

@@ -1,0 +1,55 @@
+T1: E_def vs E_cap (independent cap-area route)
+  body 0 lam=0.200: max|E_def - E_cap| = 9.18e-14   (|E| ~ 0.168)
+  body 0 lam=0.050: max|E_def - E_cap| = 6.43e-12   (|E| ~ 0.167)
+  body 0 lam=0.010: max|E_def - E_cap| = 1.81e-09   (|E| ~ 0.167)
+  body 1 lam=0.200: max|E_def - E_cap| = 1.17e-13   (|E| ~ 0.168)
+  body 1 lam=0.050: max|E_def - E_cap| = 1.34e-11   (|E| ~ 0.167)
+  body 1 lam=0.010: max|E_def - E_cap| = 9.56e-10   (|E| ~ 0.167)
+  body 2 lam=0.200: max|E_def - E_cap| = 1.18e-13   (|E| ~ 0.168)
+  body 2 lam=0.050: max|E_def - E_cap| = 7.23e-12   (|E| ~ 0.167)
+  body 2 lam=0.010: max|E_def - E_cap| = 1.15e-09   (|E| ~ 0.167)
+
+T2: E_lam -> Psi_2 as lam -> 0 (paper eq:Psi2)
+  lam= 0.100: max|E_def - Psi2| = 2.574e-04
+  lam= 0.010: max|E_def - Psi2| = 2.567e-06
+  lam= 0.001: max|E_def - Psi2| = 2.566e-08
+
+T3: Lemma lem:FFpsi, min over a grid of F - F o psi (must be >= 0 up to rounding)
+  trial  0 ||f||_C2=0.1 min r=0.905: min(F - F o psi) =  2.442e-15, max = 7.920e-08
+  trial  1 ||f||_C2=0.3 min r=0.715: min(F - F o psi) =  4.716e-13, max = 2.007e-05
+  trial  2 ||f||_C2=0.6 min r=0.444: min(F - F o psi) =  3.756e-11, max = 3.252e-04
+  trial  3 ||f||_C2=0.1 min r=0.906: min(F - F o psi) =  1.293e-13, max = 3.683e-07
+  trial  4 ||f||_C2=0.3 min r=0.719: min(F - F o psi) =  1.133e-12, max = 2.584e-05
+  trial  5 ||f||_C2=0.6 min r=0.517: min(F - F o psi) =  5.384e-10, max = 4.453e-03
+  trial  6 ||f||_C2=0.1 min r=0.914: min(F - F o psi) =  4.083e-12, max = 1.457e-05
+  trial  7 ||f||_C2=0.3 min r=0.716: min(F - F o psi) =  5.682e-12, max = 1.828e-05
+  trial  8 ||f||_C2=0.6 min r=0.442: min(F - F o psi) =  8.998e-10, max = 1.116e-04
+  trial  9 ||f||_C2=0.1 min r=0.907: min(F - F o psi) =  1.261e-13, max = 9.326e-07
+  trial 10 ||f||_C2=0.3 min r=0.719: min(F - F o psi) =  3.331e-16, max = 2.908e-06
+  trial 11 ||f||_C2=0.6 min r=0.438: min(F - F o psi) =  2.159e-10, max = 2.714e-04
+  overall min = 3.331e-16
+
+T4: bounds of B3 at ||f||_{C^4} = 1/10 (ratios must be <= 1)
+  min psi' / (9/11)                        1.2214e+00
+  ||psi-psi0||/(cpsi0 a1)                  7.0681e-01
+  ||1-psi'||/(cpsi1 a2)                    3.5440e-01
+  lam=0.2: ||N_Phi||/(cPhi a1^2/2)         4.8722e-02
+  lam=0.2: ||N_E||/(cE a3^2/2)             3.0696e-07
+  lam=0.2: ||E'||/(cE' a3)                 1.4009e-03
+  lam=0.2: ||N_E||/a3^2 (raw)              6.2059e-04
+  lam=0.05: ||N_Phi||/(cPhi a1^2/2)        8.1824e-02
+  lam=0.05: ||N_E||/(cE a3^2/2)            6.3581e-07
+  lam=0.05: ||E'||/(cE' a3)                1.8203e-03
+  lam=0.05: ||N_E||/a3^2 (raw)             1.2855e-03
+  lam=0.01: ||N_Phi||/(cPhi a1^2/2)        9.6836e-02
+  lam=0.01: ||N_E||/(cE a3^2/2)            6.6936e-07
+  lam=0.01: ||E'||/(cE' a3)                1.9144e-03
+  lam=0.01: ||N_E||/a3^2 (raw)             1.3533e-03
+  lam=0.003: ||N_Phi||/(cPhi a1^2/2)       9.8906e-02
+  lam=0.003: ||N_E||/(cE a3^2/2)           6.7067e-07
+  lam=0.003: ||E'||/(cE' a3)               1.9219e-03
+  lam=0.003: ||N_E||/a3^2 (raw)            1.3559e-03
+
+T5: Step B bookkeeping (exact identities; errors should be at rounding level)
+  lam=0.2: k=2 mod 4 residual 4.47e-18 (size of linear term 6.87e-06); k=0 mod 4 |(TE-E)hat_k| <= 1.56e-18; B4(a): 1.885974e-09 vs 1.885974e-09
+  lam=0.02: k=2 mod 4 residual 3.33e-19 (size of linear term 1.01e-05); k=0 mod 4 |(TE-E)hat_k| <= 2.71e-19; B4(a): 2.363432e-09 vs 2.363432e-09

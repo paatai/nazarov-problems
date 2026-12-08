@@ -6,8 +6,9 @@
   (3) the constants of Theorem C and of the Landau variant;
   (4) exact column sums of the cross-Gram matrix for 41 equally spaced clusters at gaps 4.6 n^2 and 7 n^(9/4);
   (5) end-to-end: the Loewdin basis of a few cluster configurations at gap 4.6 n^2 (orthonormality, sup on I);
-  (6) two clusters of size n: the smallest gap D*(n) beyond which the column-sum norm of the cross-Gram matrix of the
-      Chebyshev blocks stays <= 1/2 (the gluing method needs D of order n^2).
+  (6) two clusters of size n: the column-sum norm eta(D) of the cross-Gram matrix of the Chebyshev blocks at distance D,
+      evaluated at D = n, and the smallest gap D*(n) beyond which eta stays <= 1/2 (scan with step 0.01, refined near
+      the last crossing of 1/2; the gluing method needs D of order n^2).
 Evidence only.  Run:  nice -n 10 python3 check_clusters.py
 """
 import os
@@ -19,6 +20,7 @@ import time
 import numpy as np
 import mpmath as mp
 from scipy.special import jv, zeta
+from scipy.optimize import brentq, minimize_scalar
 
 T0 = time.time()
 OUT = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "check_clusters_output.txt"), "w")
@@ -162,13 +164,56 @@ for (n, r) in [(3, 5), (6, 4), (10, 3)]:
 
 say()
 say("(6) two clusters of size n, Chebyshev blocks, weight W_0: eta(D) = column-sum norm of the cross-Gram matrix")
+say("    eta(D) is evaluated at D = n itself.  D* = last crossing of 1/2: scan of [0.02, 3] n^2 with step 0.01; every local")
+say("    maximum of the scan after the last sampled crossing that exceeds 0.45 is refined (bounded Brent), and the crossing")
+say("    is located by bisection.  Beyond the scan, the estimate in the proof of Theorem C gives")
+say("    eta(D) <= K_W n^2 (n+1) (3D/2)^(-3/2) <= 1/2 for D >= Dg = (2/3)(2 K_W n^2 (n+1))^(2/3) if 3Dg/2 >= 2(2n-1).")
+
+
+def eta_many(n, Ds):
+    """eta(D) for two blocks of size n at each distance D in Ds (cross_block vectorised over D)."""
+    Ds = np.atleast_1d(np.asarray(Ds, float))
+    lam = 1.5 * Ds
+    mm = np.arange(2 * n - 1)
+    cm = (1j ** mm) * (mm + 1) * jv(mm + 1, lam[:, None])
+    P = np.zeros((Ds.size, 2 * n + 1), complex)
+    for m in mm:
+        P[:, m + 2] = P[:, m] + cm[:, m]
+    K, L = np.meshgrid(np.arange(n), np.arange(n), indexing="ij")
+    return (np.abs(P[:, K + L + 2] - P[:, np.abs(K - L)]) * (2 / lam)[:, None, None]).sum(axis=1).max(axis=1)
+
+
+def eta1(n, D):
+    return eta_many(n, [D])[0]
+
+
+dev = max(abs(eta1(n, D) - np.abs(cross_block(n, n, D)).sum(axis=0).max()) for n in [2, 7, 16]
+          for D in [0.3, 5.0, 77.7, 900.0])
+say(f"  vectorised eta(D) versus cross_block: max deviation {dev:.1e}")
+h = 0.01
 for n in [2, 4, 8, 16, 32]:
-    Ds = np.linspace(0.02 * n * n, 3.0 * n * n, 3000)
-    etas = np.array([np.abs(cross_block(n, n, D)).sum(axis=0).max() for D in Ds])
-    bad = np.nonzero(etas > 0.5)[0]
-    Dstar = Ds[bad[-1] + 1] if len(bad) else Ds[0]
-    i1 = np.argmin(np.abs(Ds - n))
-    say(f"  n = {n:2d}: eta(D = n) = {etas[i1]:.3f}; D* = {Dstar:9.2f} = {Dstar / n ** 2:.3f} n^2")
+    lo, hi = 0.02 * n * n, 3.0 * n * n
+    Ds = lo + h * np.arange(int(round((hi - lo) / h)) + 1)
+    etas = np.concatenate([eta_many(n, Ds[i:i + 2000]) for i in range(0, Ds.size, 2000)])
+    i_last = np.nonzero(etas > 0.5)[0][-1]
+    peaks = []                                    # (D, eta) at the local maxima of the scan from i_last on
+    for i in range(max(i_last, 1), Ds.size - 1):
+        if etas[i] >= etas[i - 1] and etas[i] >= etas[i + 1]:
+            if etas[i] > 0.45:
+                r = minimize_scalar(lambda D: -eta1(n, D), bounds=(Ds[i - 1], Ds[i + 1]), method="bounded",
+                                    options={"xatol": 1e-9})
+                peaks.append((r.x, -r.fun))
+            else:
+                peaks.append((Ds[i], etas[i]))
+    A = max([Ds[i_last]] + [D for D, v in peaks if v > 0.5])
+    Dstar = brentq(lambda D: eta1(n, D) - 0.5, A, Ds[np.searchsorted(Ds, A, side="right")], xtol=1e-10)
+    vmax, Dmax = max((v, D) for D, v in peaks if D > Dstar)
+    slope = np.abs(np.diff(etas[i_last:])).max() / h
+    Dg = (2 / 3) * (2 * kw * n * n * (n + 1)) ** (2 / 3)
+    say(f"  n = {n:2d}: eta(D) at D = n: {eta1(n, float(n)):.3f}; D* = {Dstar:8.3f} = {Dstar / n ** 2:.3f} n^2")
+    say(f"          eta > 1/2 at the start of the scan: {bool(etas[0] > 0.5)}; largest local maximum after D*: "
+        f"{vmax:.4f} at D = {Dmax:.2f}; max |eta(D + h) - eta(D)|/h after the last crossing: {slope:.2f}")
+    say(f"          Dg = {Dg / n ** 2:.3f} n^2; Dg < 3 n^2 and 3Dg/2 >= 2(2n-1): {bool(Dg < hi and 1.5 * Dg >= 2 * (2 * n - 1))}")
 say()
 say(f"total time {time.time() - T0:.1f} s")
 OUT.close()

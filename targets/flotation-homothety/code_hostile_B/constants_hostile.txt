@@ -1,0 +1,52 @@
+sigma0 exact (34/55)               0.618181818182   exact 34/55
+sigma0 used                        0.6   exact 3/5
+sigma_*                            0.818181818182   exact 9/11
+Q_-                                0.1944   exact 243/1250
+c1                                 1.85185185185   exact 50/27
+c2                                 14.4795000762   exact 95000/6561
+c3                                 1.18518518519   exact 32/27
+c4                                 5.49458923945   exact 36050/6561
+c5                                 17.9088553574   exact 117500/6561
+c6                                 7.2962962963   exact 197/27
+c7                                 100.396281055   exact 658700/6561
+Xi0                                5.14403292181   exact 1250/243
+Xi1                                193.067841335   exact 307812500/1594323
+Xi2                                17149.1878925
+c8                                 3.7037037037   exact 100/27
+c9                                 359.674607968   exact 573437500/1594323
+cPhi                               9.25843621399   exact 11249/1215
+cE                                 4043.53203838
+cE'                                82.8999571187   exact 396507925/4782969
+cpsi0                              1.35802469136   exact 110/81
+cpsi1                              2.71604938272   exact 220/81
+c0 = sqrt3/2-1/3                   0.532692070451
+cm = 16/pi^2                       1.62113893828
+C_A                                8.69023280763
+C_G                                1358.03790915
+C_B                                4588.38911935
+(pi^2/32) C_B                      1415.1745452
+C_* = max                          1415.1745452
+C_int (M=9)                        17.6   exact 88/5
+critical Gamma = 1/(C_int^2 C_*)   2.28120679253e-6
+
+checks:
+  sig0 <= sig0_exact: True
+  C_* <= 1416: True   C_* = 1415.174545
+  C_A <= C_*: True
+  17.6^2 = 309.76
+  309.76 * C_* * Gamma0 = 0.8767289342  (< 0.88 claimed, < 1 needed)
+  Gamma0 < critical: True
+  16/pi^2 = 1.621138938 ; 2.1 >= 16/pi^2: True ; 0.53*4 = 2.12 >= 2.1
+  c0 > 0.53: True
+  check (k beta > pi) case: c0 > 2.1 * lam^2 for lam <= 1/2: True
+
+relation lambda <-> D in the proof of Theorem B(b), via Prop. prop:limit(b) with r = 9/10, R = 11/10:
+  1/2 - 12/25 = 1/50    1/2 - 1/25 = 23/50
+  lambda < pi R^2/r^2 * (1/2 - D):
+     with 1/2 - D < 1/50 (D > 12/25): 0.093859929
+     with 1/2 - D < 1/25 (D > 23/50): 0.18771986  = 121 pi/2025 (the number written in the proof)
+  largest 1/2 - D giving lambda <= 1/5 with r=9/10, R=11/10: 0.042616696
+  same with r = R = 1 (h = 1 + f, ||f|| <= 2e-6 makes r, R = 1 +- 2e-6): 0.063661977
+
+Lemma B5 numbers:  e^{2*0.18} = 1.4333294 (< 1.5 needed);  e^{-0.18}*(1-0.06) = 0.785154 (> 0.78 claimed);  1/0.78 = 1.2820513
+  ln(1.5)/2 = 0.20273255 (rho must be below this)

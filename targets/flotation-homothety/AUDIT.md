@@ -37,3 +37,19 @@ C² topology; compactness form. Supporting: Lemma 1 (with F1), Proposition 2 (kn
 Zawalski 2025 (Prop. 2), Balestro–Martini–Teixeira 2018 (Lemma 7's identity follows in one line). **N123 PARTIAL**: the symmetric global case for a single D,
 local rigidity uniform as D → 1/2 (Lemma L*) and non-smooth Radon limits remain open.
 
+
+## Second pass (constructor B, finished 2026-12-08 13:50 PT; `constructor_B.md`, md5 607831ba831a06ef4fd184e898af675e, commit 9e47c29f)
+Claims: **Theorem B** — (a) if h_K = 1 + f with f ∈ C⁹, f̂_0 = f̂_{±2} = 0, ‖f‖_{C⁹} ≤ Γ_0 = 2·10⁻⁶, and K^D = λK for some D ∈ (0, ½), λ ∈ (0, 1/5], then
+K = B; (b) there is an absolute γ > 0 such that every origin-symmetric K with K^D = λK for some D near ½ and ‖h_{AK} − 1‖_{C⁹} < γ for some A ∈ GL(2)
+is an ellipse (Problem `prob:local` of the published paper answered positively with m = 9, ε = 1/25). Corollaries (C1) (C^{9,α}-bounded classes as
+D → ½) and (C2) (with ANRSY Thm 1.1: a neighbourhood uniform on [D_0, ½)). Mechanism: Φ_λ − Φ_0 = λ²𝓔_λ exactly; for solutions Lemma lem:FFpsi gives
+𝒢 = 𝓔_λ∘ψ − 𝓔_λ ≥ 0, and ∫𝒢ψ′ = ∫𝓔_λ(1 − ψ′) is quadratic in f; multipliers m_k/λ² ≥ 16/π² on k ≡ 2 (mod 4), m_k ≥ √3/2 − 1/3 on k ≡ 0 (mod 4);
+|f̂_k| ≤ 1416‖f‖²_{C³}; interpolation forces f = 0. Gaps: m < 9 (m = 2), non-smooth limits, Question (Q) at a single D.
+- Hostile audit B (bc-6726f3f0…, `audit_hostile_B.md`, md5 8ba79e30…), finished 14:24 PT: overall **VALID WITH FIXES**. (P0)–(P10) VALID (Lemma
+  lem:FFpsi applies at positive λ because Φ_0 = c − λ²𝓔_λ holds exactly); Lemmas B0–B6 VALID; Theorem B(a) VALID (C_* = 1415.17 ≤ 1416, threshold
+  2.28·10⁻⁶ > 2·10⁻⁶, 16/π² right, all bounds uniform in λ); Theorem B(b) and (C1) VALID WITH FIXES; (C2) VALID. Fixes: **F1** ½ − 12/25 = 1/50, so
+  the stated range of B(b) does not match ε = 1/25 (used in (C1)); the proof's own bound covers D > 23/50 — restate B(b) with D ∈ (23/50, ½)
+  (recommended; then ε = 1/25 is right); F2 "Theorem thm:main is not used" is false for (C1) (used via cor:compact); F3 in B5 ‖S‖ < 3η → ≤; F4 ledger
+  row 10: 1359, not 1358; optional: state the sum-norm convention in §3. Novelty: Theorem B(a), B(b), (C1), (C2) NEW AS FAR AS WE CAN TELL (works
+  citing ANRSY, arXiv, web; the 2026 flotation survey not read). `code_B/` reruns byte-identically; independent numerics agree.
+- Pending: blind reconstruction B, level 1 (bc-9d68efbc…, `blind_reconstruction_B.md`).
