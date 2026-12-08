@@ -303,3 +303,88 @@ frequency at distance comparable to n is a strictly smaller configuration that t
 
 **PASS WITH FIXES.** One required fix (G1, the same wording correction at three locations). All main results (Theorems
 A, B and C with the stated constants, including Proposition 4.10's (9/8)^{1/4}) are correct.
+
+## Confirmation round (revision 1)
+
+- Revision checked: commit d89c7c5b, `main.tex` md5 294b91b8c3804a7ecb828d002659f1e2, `main.pdf` md5
+  5ee41c453300803c76b3bce33ba244b6. Both match `REVISIONS.md` and `STATUS.md`, both were checked at the start and at the
+  end of this round, and the paper has 13 pages.
+- Read for this round: `REVISIONS.md` and `git diff 187843e7 d89c7c5b -- paper/bounded-onb-exponentials/`. Of the
+  other auditor's report, I read only what `REVISIONS.md` quotes.
+- **Verdict: PASS.** No remaining problem.
+
+### 1. G1 and the adopted suggestions S1–S5
+
+- **G1** is applied verbatim at all three places: the abstract (l. 46, p. 1), §1.4 (l. 119, p. 3) and §6 (l. 522,
+  p. 11). The removed claim no longer occurs. The two remaining uses of "smallest" are correct mathematical uses: "smallest
+  eigenvalue" (Remark 3.3, l. 259) and "the smallest D_*" (§6, l. 530).
+- **S1** (l. 473, p. 10): the citation now reads "p. 447 of the 1922 edition".
+- **S2** (l. 530): "η(D) at D = n equals …", and the definition adds "(the quantity η of Proposition 5.1 for these two
+  blocks)". This is correct: for two blocks the matrix is X = [[0, Y], [Y*, 0]], and |Y_kl| is symmetric in k and l, so
+  ‖X‖_{1→1} is the largest column sum of |Y|. That is what the script computes.
+- **S3** (l. 421, p. 9): "C_δ decreases from 1.029884 at δ = 10^{−4} along these steps and tends to 1 as δ → 2π/3" is
+  correct. As a → 0, M_δ/m_δ = ρc/(c² − a²)^{1/2} → 1 and B_δ² = (1 − a)c/(c − a) → 1, while
+  B_δ(m_δM_δ)^{1/4} → 3^{−1/2}. Hence C_δ → 1.
+- **S4** (l. 552, p. 12): the reviser wrote "not an instance of Problem 2" instead of my "not implied by Problem 2". This
+  deviation is an improvement. For n ≥ 2 the multiset with 0 of multiplicity n and one further point is literally not of
+  the form in Problem 2, and no implication between the two questions is known in either direction. My wording could
+  have been read as asserting that Problem 2 does not imply it.
+- **S5** (l. 528, p. 12): "For n = 1 the multiset {0, D} is a progression, covered by Theorem A." This is correct (a
+  two-term progression of step D).
+- **Not adopted** (renaming η elsewhere; the optional monotonicity sentence in S3): the reasons given in `REVISIONS.md`
+  are acceptable.
+- **Correction to my report:** the last item of §F said that `STATUS.md` l. 31 used the "smallest" wording. It did not;
+  only the coordinator's `AUDIT.md`, which is outside the paper directory, does. `REVISIONS.md` is right on this point, and
+  no action is needed.
+
+### 2. The other changes
+
+- **R1** (Remark 6.1, l. 519, p. 11) is correct. Since λ_{1_{3I}} ≤ 1 by (1.1), bases bounded by a constant multiple of
+  the barrier give a positive answer to the fixed-weight version. The converse needs a uniform lower bound for the
+  barrier, which is not proved. The sentence now states only the sufficient direction and says so explicitly; nothing is
+  overclaimed.
+- **R2** (§6, l. 530, p. 12), rerun of the script:
+  - I reran `code/check_clusters.py` on a copy in `/tmp` (`nice -n 10`, one thread): exit 0, 80.3 s.
+  - Its output is identical to the committed `check_clusters_output.txt` except for the total time (80.3 s against
+    79.3 s). Parts (1)–(5) are identical to revision 0.
+  - The paper's ten numbers are exactly the script's: η at D = n is 1.040, 1.496, 1.983, 2.720, 3.669, and
+    D_* = 0.905, 0.840, 0.733, 0.714, 0.698 times n², for n = 2, 4, 8, 16, 32.
+- **R2, independent check.** I wrote my own script (in `/tmp`): (5.3) summed term by term, mpmath at 30 digits for η at
+  D = n, and a scipy scan of [0.25, 3]n² with step 0.02, bisection for the crossing and fine refinement of local maxima.
+  - η at D = n: 1.040208, 1.496393, 1.982551, 2.720215, 3.668521.
+  - D_*/n²: 0.90516, 0.84043, 0.73328, 0.71447, 0.69806 (mpmath gives η(D_*) = 0.5 to nine digits).
+  - Largest local maxima after D_*: 0.36561, 0.42469, 0.49756, 0.49644, 0.49887, all below 1/2.
+
+  All of these agree with the script, with `REVISIONS.md` and with the paper.
+- **New code in part (6)** is correct.
+  - The step-2 prefix sums give exactly the sums in (5.3), with a printed deviation of 5.6e−17 against the old function.
+  - η is evaluated at D = n itself.
+  - Local maxima above 0.45 are refined and the crossing is found by bisection. Both steps are sound, since local maxima
+    of a maximum of sums of absolute values are smooth maxima.
+  - The printed check that Dg < 3n² and 3Dg/2 ≥ 2(2n − 1) makes the analytic bound K_W n²(n + 1)(3D/2)^{−3/2} ≤ 1/2
+    cover every D beyond the scan (Dg = 1.252, 1.108, 1.033, 0.994, 0.975 times n²).
+- **O1, first part** ("So, numerically, the scale …"): appropriate.
+- **O2** (abstract, l. 46): "after an appropriate perturbation of the Hilbert space, here a bounded change of density on
+  the tripled interval" is the source's own phrase followed by the paper's reading (§1.2(b)). It is correct.
+- **O4** ("§§2–5" at l. 85 and l. 259, pp. 2 and 6): correct. The published [NOT] has five sections, and §5 ("The L^p
+  bound", pp. 541–542) uses e^{−2πiξ_ω x}, as §§2–4 use e^{2πiξx}.
+- **No other changes.** `main.tex` has 597 lines before and after, and the word diff contains only the changes listed in
+  `REVISIONS.md`. All revised passages render on the pages stated there. In `code/`, only `check_clusters.py` and its
+  output changed. The `STATUS.md` updates are consistent with the paper (md5s, §§2–5, scope paragraph, table rows,
+  flagged items, [Wa] line, reproducibility, audit record, status).
+
+### 3. Build, metadata, author line, acknowledgment
+
+- **Build.** I built revision 1 of `main.tex` in a fresh `/tmp` directory with four `pdflatex -interaction=nonstopmode`
+  passes (pdfTeX 1.40.25, TeX Live 2023).
+  - The log is clean: no warnings, no undefined references or citations, no overfull or underfull boxes.
+  - The PDF has 13 pages.
+  - It is byte-identical to the committed `main.pdf` after masking /CreationDate, /ModDate and /ID.
+- **Metadata and author line.** Title is the paper title and Author is "Curated by Paata Ivanisvili"; Subject, Keywords,
+  Creator and Producer are empty. The author line (l. 39) is unchanged, and p. 1 reads "Curated by Paata Ivanisvili".
+- **Name and address scan** of `main.tex`, the PDF text, `STATUS.md`, `REVISIONS.md` and `code/`: the only hit is the
+  unchanged acknowledgment line (l. 555). It is still the only mention of software agents, and there are no e-mail
+  addresses.
+
+**Confirmation verdict: PASS** (revision 1, `main.tex` 294b91b8c3804a7ecb828d002659f1e2, `main.pdf`
+5ee41c453300803c76b3bce33ba244b6).
