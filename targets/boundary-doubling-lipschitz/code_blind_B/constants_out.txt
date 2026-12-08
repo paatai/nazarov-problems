@@ -1,0 +1,7 @@
+max_(0<a<=4/33) (kappa(a)-1)/a = 3.795523  (claim < 3.99)
+H1: max c_*/sqrt(1+L^2) = 2.03497 (claim <= 2.0507)
+H1: max a = 5 c_* beta = 0.10175 (claim <= 4/33 = 0.12121)
+H1: max (kappa(a)-1)/(beta sqrt(1+L^2)) = 37.6063 (claim <= 41)
+H1: max beta(1+K) = 0.01428 (claim < 1)
+H3: max c_*(L,eps_L) eps_L = 0.10930 (claim < 1/4)
+H3: max eps_L (1+L_1) = 0.07443 (claim < 1)

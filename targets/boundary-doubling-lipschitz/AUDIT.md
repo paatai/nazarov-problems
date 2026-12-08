@@ -62,3 +62,11 @@ C^{1,Dini} sides), G.5 [sketch]. Constructor A's star-shapedness heuristic [fail
 far as we can tell (modest); F′ and G (m = 0) known in substance. Open: general Lipschitz/C¹ domains in d ≥ 3; ML2 (log-spirals); quantitative version.
 Launched 15:13 PT: hostile audit B (bc-408dbafc…, `audit_hostile_B.md`) and blind reconstruction B, level 1 (bc-b239ae13…, `blind_reconstruction_B.md`;
 blind to constructor B and to paper audit 1's fix R3).
+- Blind reconstruction B, level 1 (bc-b239ae13…, `blind_reconstruction_B.md`), finished 15:42 PT: H1, H2, H3 all **VALID** with complete proofs. H1:
+  β_0(L) = 1/(100√(1+L²)), C(L) = 41√(1+L²), independent of d; Θ(T) is an epigraph {x_d > F} whose Euler defect F − x′·∇F (zero for homogeneous g) is at
+  most 2.051√(1+L²)β|x|, so the domain is star-shaped about the point at height a = 5c_*β and the Kukavica–Nyström argument of Prop 4.3 applies.
+  H2: sup_{r ≤ 2^{−j_0}} N_h(p,r) ≤ 2e^{CΣ_{j≥j_0}β_j} N_h(p, 2^{1−j_0}). H3 (qualitative bounds): domains that near each boundary point are C^{1,Dini}
+  images of polyhedral Lipschitz graph cones (including g + ψ), and exact cones with curved-polyhedral links (including ℝ³ cones over curvilinear
+  polygons); uniformity from H1 at images of spine points, change of centre, compactness over the family of maps, and induction on the number of
+  hyperplanes.
+- Pending: hostile audit B (bc-408dbafc…).

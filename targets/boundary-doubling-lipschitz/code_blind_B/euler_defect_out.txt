@@ -1,0 +1,8 @@
+L=0.348 beta=2.83e-03 c_*=2.126 max|F-x'.gradF|/(beta|x|)=0.300 (<= c_*?) True; gradF identity err=2.2e-10; a=0.0301; segments=546 bad points=0
+L=0.316 beta=9.54e-03 c_*=2.126 max|F-x'.gradF|/(beta|x|)=0.463 (<= c_*?) True; gradF identity err=2.5e-10; a=0.1014; segments=542 bad points=0
+L=1.443 beta=1.71e-03 c_*=3.530 max|F-x'.gradF|/(beta|x|)=0.465 (<= c_*?) True; gradF identity err=7.9e-10; a=0.0302; segments=522 bad points=0
+L=2.385 beta=3.87e-03 c_*=5.255 max|F-x'.gradF|/(beta|x|)=0.740 (<= c_*?) True; gradF identity err=1.2e-09; a=0.1016; segments=771 bad points=0
+L=5.301 beta=5.56e-04 c_*=10.832 max|F-x'.gradF|/(beta|x|)=1.343 (<= c_*?) True; gradF identity err=3.2e-09; a=0.0301; segments=668 bad points=0
+L=5.451 beta=1.80e-03 c_*=11.232 max|F-x'.gradF|/(beta|x|)=1.854 (<= c_*?) True; gradF identity err=3.8e-09; a=0.1013; segments=603 bad points=0
+L=16.576 beta=1.81e-04 c_*=33.325 max|F-x'.gradF|/(beta|x|)=6.773 (<= c_*?) True; gradF identity err=1.1e-08; a=0.0301; segments=64 bad points=0
+L=14.832 beta=6.73e-04 c_*=30.071 max|F-x'.gradF|/(beta|x|)=4.222 (<= c_*?) True; gradF identity err=1.3e-08; a=0.1011; segments=486 bad points=0
