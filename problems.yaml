@@ -1929,6 +1929,8 @@ problems:
   - Leydold conjecture
   - nonsingular nodal sets
   - perturbation
+  recorded: 2026-12-08 12:31 PT
+  recorded_commit: c550f67
 - id: N090
   slug: upper-excursion-sets-f-n-have-no-macroscopic-com
   title: Upper excursion sets $\{f_n>\varepsilon\}$ have no macroscopic components
