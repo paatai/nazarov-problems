@@ -353,7 +353,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (Thm B: (B_α) not necessary); cusp ∉ (U_α) for 0 < α < 1 (Prop. C) ⇒ no characterisation by (E_k) alone. Hostile (08:18 PT): all valid (8 minor
   fixes); Thm A routine (Taylor), Thm B, Prop. C, Cor. C1 new AFAWCT. Blind (08:24 PT): I1–I4 VALID. **VERIFIED → N186 PARTIAL.** Paper drafted (09:43 PT; 18 pp.; md5 d7664c69… / 486e39e7…); paper audit 1
   (10:06 PT): PASS WITH FIXES (Remark 3.1 labelled a sketch; §6 numerics wording); audit 2 (10:11 PT): PASS WITH FIXES (Taylor
-  wording; 2α ∉ 2ℕ for the α ≥ 1 cusp); revision 1 (writer bc-d5df1b5e…) running.
+  wording; 2α ∉ 2ℕ for the α ≥ 1 cusp); revision 1 done (10:16 PT; md5 9ea6c89d… / 6412808d…; audited draft = commit
+  ed90c9b); confirmations running.
 
 ## Nineteenth wave (launched 2026-12-08 09:08 PT; constructors time-boxed ~2.5 h because of the deadline)
 - nodal-concentration-bf (P100-Q3 / N095): constructor A done (09:34 PT; unaudited): **lower tail at the optimal speed R²** for Bargmann–Fock and white-noise
