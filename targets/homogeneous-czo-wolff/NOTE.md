@@ -1,3 +1,5 @@
+STATUS: first pass done (2026-12-08 04:53 PT; constructor A, unaudited) — Q2 not solved. Proved: affine invariance, a compression semiflow whose fixed points are the two-half-products, product reduction (d, s) → (d−1, s−1), and two no-go facts (negative collinear curvature for s > 1; no homogeneous Lévy maximum principle for s < d−1). Conditional: RH_hom (no nonzero nice measure reflectionless for every odd homogeneous kernel) ⇒ a 𝕎_p bound for large p (not the sharp 𝒲_2). Missing: lemma ML (every nonzero member yields a nonzero two-half-product; homogeneous substitute for P108 Lemma 8.2) and base case BC. No verified result; target paused.
+
 # NOTE — `homogeneous-czo-wolff` (catalogue P108-Q2; problem N056)
 
 Status of this note: written from the TeX sources in `data/src/` (P108, P104, P110, P111) and the openness block
@@ -36,7 +38,7 @@ Here (\ref{wolffenergy}) is display (1.2) of the paper (the Wolff energy conditi
 > every cube $Q\subset \R^d$, where $\mathcal{W}_2(\mu, Q)$ denotes the Wolff energy
 > $\mathcal{W}_2(\mu, Q)=\int_{Q}\int_0^{\infty}\Bigl(\frac{\mu(Q\cap B(x,r))}{r^s}\Bigl)^2\frac{dr}{r}d\mu(x)$."
 
-Openness: `catalog/openness/B_riesz.md`, block "P108-Q2", status **STILL OPEN** (only citing work in OpenAlex,
+Openness: `catalog/openness/B_riesz.md`, block "P108-Q2", status **STILL OPEN** (the only citing work found there,
 Hoffman–Jaye 2025, does not address it; a web summary that called it solved confused it with Theorem 1.1).
 
 ---------------------------------------------------------------------------------------------------------------------
@@ -70,8 +72,10 @@ empty.
 **Ambiguities and the interpretation fixed here.**
 1. *Uniform vs kernel-dependent constants.* The source's definition (1.1) is uniform in $K$; footnote 1 of the source says
    the proof of Theorem 1.1 also works with $K$-dependent constants (David–Semmes sense). We fix the **uniform** version
-   (H$_{\hom}$). A kernel-dependent version follows from the uniform one by the Baire-category/closed-graph argument only
-   if one restricts to a Banach space of $\Omega$'s; not needed here.
+   (H$_{\hom}$). For the homogeneous class the two versions are equivalent: uniform trivially implies kernel-dependent,
+   and conversely Banach–Steinhaus on the Banach space of odd $C^1$ functions (the maps $\Omega\mapsto T_{\Omega,\varepsilon}f$
+   are linear and bounded for fixed $\varepsilon$, $f$) turns pointwise bounds in $\Omega$ into
+   $\sup_{\varepsilon}\|T_{\Omega,\varepsilon}\|\le C\|\Omega\|_{C^1}$ (remark, not audited).
 2. *Smoothness of $\Omega$.* $C^1$ (as in the task), $C^\infty$, or Hölder: equivalent for the question as long as the
    blow-up arguments only need a countable $C^1$-dense family (they do).
 3. *Constant $C$.* The source's Theorem 1.1 is quantitative (the proof gives $C=C(d,s,\text{norm})$). For Q2 we accept either
@@ -174,7 +178,7 @@ Nothing beyond 1–10 is known about Q2 (openness block).
 
 *Route A (sharp, $p=2$), following JNRT.* (A-I) JNRT Part I (Sections 10–16) for the countable family
 $\{K_{\Omega_j}\}$ dense in $\mathcal K_s$ — JNRT state this adaptation is trivial for a single homogeneous kernel; for a
-countable family one adds the diagonal argument of P108 §7. Output: Alternative "strangealt" (JNRT §15.4) with
+countable family one adds the diagonal argument of P108 §7. Output: Alternative "strangealt" (JNRT §15, subsection "Summary") with
 "reflectionless for $\mathcal R$" replaced by "reflectionless for every $K_\Omega$". (A-II) non-existence of that "strange
 reflectionless measure" (doubling shell $\widehat Q_0$, small energy in $\widehat Q_0$, density drop at intermediate scales,
 weak-$L^2$ maximal density, local reflectionlessness in $\frac B2Q_0$), together with the analogue of JNRT Prop. 9.1
@@ -230,12 +234,13 @@ loses all radial (scale) information, which is exactly what Lemma 8.2 of P108 ne
 | K3 | JNRT Part I adapts to smooth homogeneous kernels | claimed by JNRT ("trivially adapted"), **not re-verified** | §3 item 3 |
 | K4 | JN II Prop. 3.2 (Wolff-rigid homogeneous CZO $\Rightarrow$ $\mathbb W_p$ bound) | known (cited, verified in TeX) | §3 item 4 |
 | A1 | (RH$_{\hom}$) for the full class $\Rightarrow$ (RH) for a finite vector-valued subfamily $\Rightarrow$ (Q2-$p$) | [conditional on JN II Prop. 3.2] | constructor_A.md §2 |
-| A2 | Affine invariance: the class of measures reflectionless for all $K_\Omega$ is invariant under $GL(d)\ltimes\mathbb R^d$; niceness is preserved by expanding maps and by one-direction compressions renormalized by $t^{-1}$ | [proved] (constructor A) | constructor_A.md §3 |
+| A2 | Affine invariance: the class of measures reflectionless for all $K_\Omega$ is invariant under $GL(d)\ltimes\mathbb R^d$; $t\,(C_t)_\#\nu$ ($C_t=\operatorname{diag}(t,1,\dots,1)$, $t\le1$) is uniformly nice; fixed points of the resulting compression semiflow are exactly the two-half-products | [proved] (constructor A) | constructor_A.md §3 |
 | A3 | Realization lemma: for $p\notin H$ (affine hyperplane), $\{K_\Omega(p-\cdot)|_H\}\supseteq C^\infty_c(H)$ | [proved] (constructor A) | constructor_A.md §3 |
 | A4 | Product reduction $\mathcal L^1\otimes\nu'$: reflectionless for all $K_\Omega$ (degree $-s$, $\mathbb R^d$) $\iff$ $\nu'$ reflectionless for all odd homogeneous kernels of degree $-(s-1)$ on $\mathbb R^{d-1}$ | [proved] (constructor A) | constructor_A.md §4 |
 | A5 | Half-product rigidity: $\mathcal L^1|_{(0,\infty)}\otimes\nu'_++\mathcal L^1|_{(-\infty,0)}\otimes\nu'_-$ nice and reflectionless for all $K_\Omega$ $\Rightarrow$ $\nu'_+=\nu'_-$ | [proved] (constructor A) | constructor_A.md §5 |
 | A6 | No-go lemmas N1–N3 (forbidden routes 1, 3, 4) | [proved] (constructor A) | constructor_A.md §6 |
-| A7 | Missing lemma ML (production of a nonzero element with a translation invariance inside the closed affine orbit) | open | constructor_A.md §7 |
+| A6' | Bounded nice $\lfloor s\rfloor$-plane-invariant measures reflectionless for all $K_\Omega$ vanish; for $s\in(1,2)$ also bounded two-half-products | [conditional on Prat–Tolsa Thm 1.1 + two standard identifications] | constructor_A.md Thm 4.3, Cor 5.3 |
+| A7 | ML (nonzero element of $\mathcal R_{\hom}(d,s)$ $\Rightarrow$ nonzero two-half-product in it) and BC ($\mathcal R_{\hom}(d',s')=\{0\}$ for $s'\in(0,1)$ without boundedness) imply RH$_{\hom}$, hence Q2-$p$ | [conditional on ML, BC]; ML and BC open | constructor_A.md §7 |
 
 All A-claims are first-pass constructor claims; none has been audited (see `ROLES.md`: nothing is "proved" until a
 hostile audit and a blind reconstruction both rate it VALID).

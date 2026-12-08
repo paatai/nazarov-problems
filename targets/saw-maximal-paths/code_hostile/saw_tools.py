@@ -1,6 +1,6 @@
 """Independent brute-force tools for the hostile audit (d = 2).
 
-SAWs of n steps from the origin are enumerated once by an explicit-stack DFS and stored as a numpy
+SAWs of n steps from the origin are enumerated once by an explicit-stack DFS and stored as an integer
 array of flat grid indices, so that path weights for many configurations are cheap: W = w[P].sum(1).
 """
 import numpy as np

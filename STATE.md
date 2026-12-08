@@ -291,7 +291,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   implication but (ML-B) FALSE as stated (exhaustive counterexample n = 10, R = 2; two-sided repair fails too). S14 unaffected.
 - phi-symmetric-measures (P110-Q4 / N059): note + constructor A (bc-3cc232f0…): d = 1 classification for all admissible φ; d = 2 partial.
 - reflectionless-growth (P104-Q3 / N055): note + constructor A (bc-f2e063b2…): power lower bound for μ(B(0,R)).
-- homogeneous-czo-wolff (P108-Q2 / N056): note + constructor A (bc-227ae3b2…): homogeneous odd CZOs ⇒ Wolff energy?
+- homogeneous-czo-wolff (P108-Q2 / N056): first pass done (04:53 PT; unaudited): not solved; structural lemmas + no-go facts; RH_hom ⇒ 𝕎_p
+  [conditional]; missing lemma ML and base case BC. No claim worth auditing (nothing answers Q2 or a sub-case); **target paused**.
 - packing-cantor-sums (P058-Q4 / N191): note + constructor A (bc-830c46f0…): P^s(C_a + C_b) > 0 in the subcritical case?
 
 ## Open but attacked (no full solution)

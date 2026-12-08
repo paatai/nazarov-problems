@@ -1,0 +1,110 @@
+=== shared zero at u = (a-1,0)
+n = 12 (a=3, R=2, l=7, deficit at u): W_pi = 12, W_sigma = 12, M_n = 12 (M_n/n = 1.000), |Pi_max| = 2, pi in Pi_max: True
+    turns of pi (k, free, bifurcation): [(3, True, False), (5, True, False)]
+    eligible turns of pi (k, g_y) [R-clean, free, omega_y=1>omega_y*=0, g_y>=1]: [(3, 1), (5, 1)]; S = [3]
+    Phi^N at S (all, greedy) : W'_pi = 12, W'_sigma = 10, M_n(omega') = 12, pi in Pi_max(omega'): True, |Pi_max(omega')| = 2
+    Phi^N at {y}             : W'_pi = 12, W'_sigma = 13, M_n(omega') = 13, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at S minus y       : W'_pi = 12, W'_sigma = 10, M_n(omega') = 12, pi in Pi_max(omega'): True, |Pi_max(omega')| = 2
+n = 16 (a=3, R=2, l=7, deficit at u): W_pi = 15, W_sigma = 15, M_n = 15 (M_n/n = 0.938), |Pi_max| = 2, pi in Pi_max: True
+    turns of pi (k, free, bifurcation): [(3, True, False), (5, True, False), (12, True, False)]
+    eligible turns of pi (k, g_y) [R-clean, free, omega_y=1>omega_y*=0, g_y>=1]: [(3, 1), (5, 1), (12, 1)]; S = [3, 12]
+    Phi^N at S (all, greedy) : W'_pi = 15, W'_sigma = 13, M_n(omega') = 15, pi in Pi_max(omega'): True, |Pi_max(omega')| = 4
+    Phi^N at {y}             : W'_pi = 15, W'_sigma = 16, M_n(omega') = 16, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at S minus y       : W'_pi = 15, W'_sigma = 13, M_n(omega') = 15, pi in Pi_max(omega'): True, |Pi_max(omega')| = 4
+n = 20 (a=3, R=2, l=7, deficit at u): W_pi = 18, W_sigma = 18, M_n = 18 (M_n/n = 0.900), |Pi_max| = 2, pi in Pi_max: True
+    turns of pi (k, free, bifurcation): [(3, True, False), (5, True, False), (12, True, False), (19, True, False)]
+    eligible turns of pi (k, g_y) [R-clean, free, omega_y=1>omega_y*=0, g_y>=1]: [(3, 1), (5, 1), (12, 1)]; S = [3, 12]
+    Phi^N at S (all, greedy) : W'_pi = 18, W'_sigma = 16, M_n(omega') = 18, pi in Pi_max(omega'): True, |Pi_max(omega')| = 4
+    Phi^N at {y}             : W'_pi = 18, W'_sigma = 19, M_n(omega') = 19, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at S minus y       : W'_pi = 18, W'_sigma = 16, M_n(omega') = 18, pi in Pi_max(omega'): True, |Pi_max(omega')| = 4
+n = 24 (a=3, R=2, l=7, deficit at u): W_pi = 22, W_sigma = 22, M_n = 22 (M_n/n = 0.917), |Pi_max| = 2, pi in Pi_max: True
+    turns of pi (k, free, bifurcation): [(3, True, False), (5, True, False), (12, True, False), (19, True, False)]
+    eligible turns of pi (k, g_y) [R-clean, free, omega_y=1>omega_y*=0, g_y>=1]: [(3, 1), (5, 1), (12, 1), (19, 1)]; S = [3, 12, 19]
+    Phi^N at S (all, greedy) : W'_pi = 22, W'_sigma = 20, M_n(omega') = 22, pi in Pi_max(omega'): True, |Pi_max(omega')| = 8
+    Phi^N at {y}             : W'_pi = 22, W'_sigma = 23, M_n(omega') = 23, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at S minus y       : W'_pi = 22, W'_sigma = 20, M_n(omega') = 22, pi in Pi_max(omega'): True, |Pi_max(omega')| = 8
+n = 28 (a=3, R=2, l=7, deficit at u): W_pi = 25, W_sigma = 25, M_n = 25 (M_n/n = 0.893), |Pi_max| = 2, pi in Pi_max: True
+    turns of pi (k, free, bifurcation): [(3, True, False), (5, True, False), (12, True, False), (19, True, False), (26, True, False)]
+    eligible turns of pi (k, g_y) [R-clean, free, omega_y=1>omega_y*=0, g_y>=1]: [(3, 1), (5, 1), (12, 1), (19, 1)]; S = [3, 12, 19]
+    Phi^N at S (all, greedy) : W'_pi = 25, W'_sigma = 23, M_n(omega') = 25, pi in Pi_max(omega'): True, |Pi_max(omega')| = 8
+    Phi^N at {y}             : W'_pi = 25, W'_sigma = 26, M_n(omega') = 26, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at S minus y       : W'_pi = 25, W'_sigma = 23, M_n(omega') = 25, pi in Pi_max(omega'): True, |Pi_max(omega')| = 8
+n = 20 (a=4, R=3, l=9, deficit at u): W_pi = 19, W_sigma = 19, M_n = 19 (M_n/n = 0.950), |Pi_max| = 2, pi in Pi_max: True
+    turns of pi (k, free, bifurcation): [(4, True, False), (7, True, False), (16, True, False)]
+    eligible turns of pi (k, g_y) [R-clean, free, omega_y=1>omega_y*=0, g_y>=1]: [(4, 1), (7, 1), (16, 1)]; S = [4, 16]
+    Phi^N at S (all, greedy) : W'_pi = 19, W'_sigma = 16, M_n(omega') = 19, pi in Pi_max(omega'): True, |Pi_max(omega')| = 4
+    Phi^N at {y}             : W'_pi = 19, W'_sigma = 20, M_n(omega') = 20, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at S minus y       : W'_pi = 19, W'_sigma = 16, M_n(omega') = 19, pi in Pi_max(omega'): True, |Pi_max(omega')| = 4
+n = 26 (a=4, R=3, l=9, deficit at u): W_pi = 24, W_sigma = 24, M_n = 24 (M_n/n = 0.923), |Pi_max| = 2, pi in Pi_max: True
+    turns of pi (k, free, bifurcation): [(4, True, False), (7, True, False), (16, True, False), (25, True, False)]
+    eligible turns of pi (k, g_y) [R-clean, free, omega_y=1>omega_y*=0, g_y>=1]: [(4, 1), (7, 1), (16, 1)]; S = [4, 16]
+    Phi^N at S (all, greedy) : W'_pi = 24, W'_sigma = 21, M_n(omega') = 24, pi in Pi_max(omega'): True, |Pi_max(omega')| = 4
+    Phi^N at {y}             : W'_pi = 24, W'_sigma = 25, M_n(omega') = 25, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at S minus y       : W'_pi = 24, W'_sigma = 21, M_n(omega') = 24, pi in Pi_max(omega'): True, |Pi_max(omega')| = 4
+
+=== shared zero at the junction J = (a,0) (family H1'' of the audit)
+n = 12 (a=3, R=2, l=7, deficit at J): W_pi = 12, W_sigma = 12, M_n = 12 (M_n/n = 1.000), |Pi_max| = 4, pi in Pi_max: True
+    turns of pi (k, free, bifurcation): [(3, True, True), (5, True, False)]
+    eligible turns of pi (k, g_y) [R-clean, free, omega_y=1>omega_y*=0, g_y>=1]: [(5, 1)]; S = [5]
+    Phi^N at S (all, greedy) : W'_pi = 12, W'_sigma = 13, M_n(omega') = 13, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at {y}             : W'_pi = 12, W'_sigma = 13, M_n(omega') = 13, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+n = 16 (a=3, R=2, l=7, deficit at J): W_pi = 15, W_sigma = 15, M_n = 15 (M_n/n = 0.938), |Pi_max| = 4, pi in Pi_max: True
+    turns of pi (k, free, bifurcation): [(3, True, True), (5, True, False), (12, True, False)]
+    eligible turns of pi (k, g_y) [R-clean, free, omega_y=1>omega_y*=0, g_y>=1]: [(5, 1), (12, 1)]; S = [5, 12]
+    Phi^N at S (all, greedy) : W'_pi = 15, W'_sigma = 16, M_n(omega') = 16, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at {y}             : W'_pi = 15, W'_sigma = 16, M_n(omega') = 16, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at S minus y       : W'_pi = 15, W'_sigma = 15, M_n(omega') = 15, pi in Pi_max(omega'): True, |Pi_max(omega')| = 6
+n = 20 (a=3, R=2, l=7, deficit at J): W_pi = 18, W_sigma = 18, M_n = 18 (M_n/n = 0.900), |Pi_max| = 4, pi in Pi_max: True
+    turns of pi (k, free, bifurcation): [(3, True, True), (5, True, False), (12, True, False), (19, True, False)]
+    eligible turns of pi (k, g_y) [R-clean, free, omega_y=1>omega_y*=0, g_y>=1]: [(5, 1), (12, 1)]; S = [5, 12]
+    Phi^N at S (all, greedy) : W'_pi = 18, W'_sigma = 19, M_n(omega') = 19, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at {y}             : W'_pi = 18, W'_sigma = 19, M_n(omega') = 19, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at S minus y       : W'_pi = 18, W'_sigma = 18, M_n(omega') = 18, pi in Pi_max(omega'): True, |Pi_max(omega')| = 6
+n = 24 (a=3, R=2, l=7, deficit at J): W_pi = 22, W_sigma = 22, M_n = 22 (M_n/n = 0.917), |Pi_max| = 4, pi in Pi_max: True
+    turns of pi (k, free, bifurcation): [(3, True, True), (5, True, False), (12, True, False), (19, True, False)]
+    eligible turns of pi (k, g_y) [R-clean, free, omega_y=1>omega_y*=0, g_y>=1]: [(5, 1), (12, 1), (19, 1)]; S = [5, 12, 19]
+    Phi^N at S (all, greedy) : W'_pi = 22, W'_sigma = 23, M_n(omega') = 23, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at {y}             : W'_pi = 22, W'_sigma = 23, M_n(omega') = 23, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at S minus y       : W'_pi = 22, W'_sigma = 22, M_n(omega') = 22, pi in Pi_max(omega'): True, |Pi_max(omega')| = 10
+n = 28 (a=3, R=2, l=7, deficit at J): W_pi = 25, W_sigma = 25, M_n = 25 (M_n/n = 0.893), |Pi_max| = 4, pi in Pi_max: True
+    turns of pi (k, free, bifurcation): [(3, True, True), (5, True, False), (12, True, False), (19, True, False), (26, True, False)]
+    eligible turns of pi (k, g_y) [R-clean, free, omega_y=1>omega_y*=0, g_y>=1]: [(5, 1), (12, 1), (19, 1)]; S = [5, 12, 19]
+    Phi^N at S (all, greedy) : W'_pi = 25, W'_sigma = 26, M_n(omega') = 26, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at {y}             : W'_pi = 25, W'_sigma = 26, M_n(omega') = 26, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at S minus y       : W'_pi = 25, W'_sigma = 25, M_n(omega') = 25, pi in Pi_max(omega'): True, |Pi_max(omega')| = 10
+n = 34 (a=3, R=2, l=7, deficit at J): W_pi = 30, W_sigma = 30, M_n = 30 (M_n/n = 0.882), |Pi_max| = 4, pi in Pi_max: True
+    turns of pi (k, free, bifurcation): [(3, True, True), (5, True, False), (12, True, False), (19, True, False), (26, True, False), (33, True, False)]
+    eligible turns of pi (k, g_y) [R-clean, free, omega_y=1>omega_y*=0, g_y>=1]: [(5, 1), (12, 1), (19, 1), (26, 1)]; S = [5, 12, 19, 26]
+    Phi^N at S (all, greedy) : W'_pi = 30, W'_sigma = 31, M_n(omega') = 31, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at {y}             : W'_pi = 30, W'_sigma = 31, M_n(omega') = 31, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at S minus y       : W'_pi = 30, W'_sigma = 30, M_n(omega') = 30, pi in Pi_max(omega'): True, |Pi_max(omega')| = 18
+n = 40 (a=3, R=2, l=7, deficit at J): W_pi = 36, W_sigma = 36, M_n = 36 (M_n/n = 0.900), |Pi_max| = 4, pi in Pi_max: True
+    turns of pi (k, free, bifurcation): [(3, True, True), (5, True, False), (12, True, False), (19, True, False), (26, True, False), (33, True, False)]
+    eligible turns of pi (k, g_y) [R-clean, free, omega_y=1>omega_y*=0, g_y>=1]: [(5, 1), (12, 1), (19, 1), (26, 1), (33, 1)]; S = [5, 12, 19, 26, 33]
+    Phi^N at S (all, greedy) : W'_pi = 36, W'_sigma = 37, M_n(omega') = 37, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at {y}             : W'_pi = 36, W'_sigma = 37, M_n(omega') = 37, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at S minus y       : W'_pi = 36, W'_sigma = 36, M_n(omega') = 36, pi in Pi_max(omega'): True, |Pi_max(omega')| = 34
+n = 20 (a=4, R=3, l=9, deficit at J): W_pi = 19, W_sigma = 19, M_n = 19 (M_n/n = 0.950), |Pi_max| = 4, pi in Pi_max: True
+    turns of pi (k, free, bifurcation): [(4, True, True), (7, True, False), (16, True, False)]
+    eligible turns of pi (k, g_y) [R-clean, free, omega_y=1>omega_y*=0, g_y>=1]: [(7, 1), (16, 1)]; S = [7, 16]
+    Phi^N at S (all, greedy) : W'_pi = 19, W'_sigma = 20, M_n(omega') = 20, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at {y}             : W'_pi = 19, W'_sigma = 20, M_n(omega') = 20, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at S minus y       : W'_pi = 19, W'_sigma = 19, M_n(omega') = 19, pi in Pi_max(omega'): True, |Pi_max(omega')| = 6
+n = 26 (a=4, R=3, l=9, deficit at J): W_pi = 24, W_sigma = 24, M_n = 24 (M_n/n = 0.923), |Pi_max| = 4, pi in Pi_max: True
+    turns of pi (k, free, bifurcation): [(4, True, True), (7, True, False), (16, True, False), (25, True, False)]
+    eligible turns of pi (k, g_y) [R-clean, free, omega_y=1>omega_y*=0, g_y>=1]: [(7, 1), (16, 1)]; S = [7, 16]
+    Phi^N at S (all, greedy) : W'_pi = 24, W'_sigma = 25, M_n(omega') = 25, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at {y}             : W'_pi = 24, W'_sigma = 25, M_n(omega') = 25, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at S minus y       : W'_pi = 24, W'_sigma = 24, M_n(omega') = 24, pi in Pi_max(omega'): True, |Pi_max(omega')| = 6
+n = 34 (a=4, R=3, l=9, deficit at J): W_pi = 32, W_sigma = 32, M_n = 32 (M_n/n = 0.941), |Pi_max| = 4, pi in Pi_max: True
+    turns of pi (k, free, bifurcation): [(4, True, True), (7, True, False), (16, True, False), (25, True, False)]
+    eligible turns of pi (k, g_y) [R-clean, free, omega_y=1>omega_y*=0, g_y>=1]: [(7, 1), (16, 1), (25, 1)]; S = [7, 16, 25]
+    Phi^N at S (all, greedy) : W'_pi = 32, W'_sigma = 33, M_n(omega') = 33, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at {y}             : W'_pi = 32, W'_sigma = 33, M_n(omega') = 33, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at S minus y       : W'_pi = 32, W'_sigma = 32, M_n(omega') = 32, pi in Pi_max(omega'): True, |Pi_max(omega')| = 10
+n = 44 (a=4, R=3, l=9, deficit at J): W_pi = 40, W_sigma = 40, M_n = 40 (M_n/n = 0.909), |Pi_max| = 4, pi in Pi_max: True
+    turns of pi (k, free, bifurcation): [(4, True, True), (7, True, False), (16, True, False), (25, True, False), (34, True, False), (43, True, False)]
+    eligible turns of pi (k, g_y) [R-clean, free, omega_y=1>omega_y*=0, g_y>=1]: [(7, 1), (16, 1), (25, 1), (34, 1)]; S = [7, 16, 25, 34]
+    Phi^N at S (all, greedy) : W'_pi = 40, W'_sigma = 41, M_n(omega') = 41, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at {y}             : W'_pi = 40, W'_sigma = 41, M_n(omega') = 41, pi in Pi_max(omega'): False, |Pi_max(omega')| = 1
+    Phi^N at S minus y       : W'_pi = 40, W'_sigma = 40, M_n(omega') = 40, pi in Pi_max(omega'): True, |Pi_max(omega')| = 18

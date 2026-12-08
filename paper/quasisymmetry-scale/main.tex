@@ -38,6 +38,9 @@
 \newcommand{\jo}{j_{0,1}}
 \renewcommand{\Re}{\operatorname{Re}}
 \renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\erf}{\operatorname{erf}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\sgn}{\operatorname{sgn}}
 \raggedbottom
 
 \begin{document}
@@ -45,11 +48,11 @@
 \title[Sign asymmetry at the wavelength scale]{Logarithmic sign asymmetry of spherical harmonics at the wavelength scale}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
 
-\subjclass[2020]{Primary 58J50; Secondary 35P05, 33C55, 30E10}
-\keywords{Laplace eigenfunctions, spherical harmonics, nodal sets, positivity set, quasisymmetry, wavelength scale}
+\subjclass[2020]{Primary 58J50; Secondary 35P05, 35P15, 33C55, 30E10}
+\keywords{Laplace eigenfunctions, spherical harmonics, nodal sets, positivity set, quasisymmetry, wavelength scale, Barta's inequality}
 
 \begin{abstract}
-Nazarov, Polterovich and Sodin proved that the positivity set of a Laplace eigenfunction with eigenvalue $\lambda$ on a surface occupies at least a fraction $a/(\log\lambda\sqrt{\log\log\lambda})$ of every disc (of radius below the injectivity radius) whose concentric half-disc meets it, and they constructed spherical harmonics for which this fraction is at most $C/\log\lambda$ on discs centred at zeros. In their examples the radii of the discs decay very rapidly as $\lambda\to\infty$, and they asked for the slowest possible rate of decay, in particular whether the bound $C/\log\lambda$ can hold on the wavelength scale $r\sim\lambda^{-1/2}$. We show that it can. Let $\jo\approx2.4048$ be the first positive zero of the Bessel function $J_0$. For every $c\in(0,\jo)$ and every sufficiently large $n$ there is a spherical harmonic $u_n$ of degree $n$, vanishing at the north pole, whose positivity set occupies at most a fraction $17/\log n\le35/\log\lambda_n$ of the cap of radius $c/n$ about the north pole, where $\lambda_n=n(n+1)$; for each fixed radius $r\le c/n$ the constant $17$ can be replaced by $3$. The harmonics are the examples of Nazarov, Polterovich and Sodin, transplanted to the sphere at scale $c/n$. The new ingredient is an exact integral formula for the transplantation whose kernel is a polynomial in the integration variable, so that the error can be estimated along a contour that avoids the half-strip where their entire function is large. Our answer is partial. The optimal rate of decay remains unknown; in particular we do not know whether radii $c\lambda^{-1/2}$ with $c\ge\jo$, or radii much larger than $\lambda^{-1/2}$, are possible. We record two elementary facts that show where the method stops: no nonzero spherical harmonic of degree $n$ is $\le0$ on a closed cap of radius larger than the first zero $\vartheta_{n,1}<\jo/(n+\frac12)$ of $P_n(\cos\vartheta)$, and for caps of radius larger than $2\vartheta_{n,1}$ the requirement that the cap be centred at a zero costs only a factor $2$ in the radius and a factor $4$ in the constant.
+Nazarov, Polterovich and Sodin proved that the positivity set of a Laplace eigenfunction with eigenvalue $\lambda$ on a surface occupies at least a fraction $a/(\log\lambda\sqrt{\log\log\lambda})$ of every disc (of radius below the injectivity radius) whose concentric half-disc meets it, and they constructed spherical harmonics for which this fraction is at most $C/\log\lambda$ on discs centred at zeros. In their examples the radii of the discs decay very rapidly as $\lambda\to\infty$, and they asked for the slowest possible rate of decay, in particular whether the bound $C/\log\lambda$ can hold on the wavelength scale $r\sim\lambda^{-1/2}$. We show that it can, on caps of radius $c/n$ for every $c>0$, where $n$ is the degree and $\lambda_n=n(n+1)$. Let $j_{k,1}$ be the first positive zero of the Bessel function $J_k$. For $c<j_{0,1}\approx2.4048$, the examples of Nazarov, Polterovich and Sodin, transplanted to the sphere at scale $c/n$, give spherical harmonics $u_n$ of degree $n$, vanishing at the north pole, whose positivity set occupies at most a fraction $17/\log n\le35/\log\lambda_n$ of the cap of radius $c/n$ about the north pole. The tool is an exact integral formula for the transplantation whose kernel is a polynomial in the integration variable, so that the error can be estimated along a contour that avoids the half-strip where their entire function is large. For every $k\ge1$ and every $c<j_{k,1}$ we transplant instead an entire function that is close to the sign of $\Im\zeta^k$ outside $k$ thin strips; it is built from an error function by the $\bar\partial$-gluing of Nazarov, Polterovich and Sodin. On the wavelength scale the resulting harmonics are close, outside $k$ thin strips around $k$ diameters, to a negative multiple of $|J_k(n\vartheta)\sin k\varphi|$, and their positivity set occupies at most a fraction $8.1k/\log\lambda_n$ of the cap of radius $c/n$. Since $j_{k,1}\to\infty$, every $c>0$ is admissible, with a constant that grows linearly in $c$, and on caps of radius $c_n/n$ with $c_n\to\infty$ slowly the positivity fraction still tends to zero. By Barta's inequality, the thresholds $j_{k,1}$ are sharp for these sign patterns. Our answer is partial: we do not know whether a bound $C/\log\lambda$ with a fixed $C$ is possible on caps of radius much larger than $\lambda^{-1/2}$, nor what the slowest admissible rate of decay is.
 \end{abstract}
 
 \maketitle
@@ -78,15 +81,15 @@ Throughout, $\Sph\subset\R^3$ is the unit sphere with the round metric, $d$ is t
 \]
 The quoted passage contains a yes/no question and an open-ended one. We state both precisely.
 
-\smallskip\noindent\textbf{Question (b).} Are there constants $K\ge1$ and $C<\infty$, degrees $n_i\to\infty$, harmonics $f_i\in\cH_{n_i}$ with $f_i\not\equiv0$, and points $x_i$ with $f_i(x_i)=0$, such that the caps $D_i=B(x_i,r_i)$ satisfy $K^{-1}\le r_i\sqrt{\lambda_{n_i}}\le K$ and $\ratio(f_i,D_i)\le C/\log\lambda_{n_i}$? More precisely, for which $c>0$ can one have, in addition, $r_i\sqrt{\lambda_{n_i}}\to c$?
+\smallskip\noindent\textbf{Question (b).} Are there constants $K\ge1$ and $C<\infty$, degrees $n_i\to\infty$, harmonics $f_i\in\cH_{n_i}$ with $f_i\not\equiv0$, and points $x_i$ with $f_i(x_i)=0$, such that the caps $D_i=B(x_i,r_i)$ satisfy $K^{-1}\le r_i\sqrt{\lambda_{n_i}}\le K$ and $\ratio(f_i,D_i)\le C/\log\lambda_{n_i}$? More precisely, for which $c>0$ can one have, in addition, $r_i\sqrt{\lambda_{n_i}}\to c$? We refer to this refined form, for a given $c$, as Question~(b$_c$).
 
 \smallskip\noindent\textbf{Question (a).} For which sequences $r_i\to0$ do such $f_i$ and $D_i$ exist, with a fixed constant $C$? In particular, is $r_i\sqrt{\lambda_{n_i}}\to\infty$ possible, and is $r_i=\lambda_{n_i}^{-\gamma}$ possible for some $\gamma<\frac12$?
 
 \smallskip
 The condition $f_i\not\equiv0$ is part of the word ``eigenfunction''; without it the question is empty. A nonzero eigenfunction takes positive values in every neighbourhood of each of its zeros (otherwise it would be subharmonic and nonpositive near the zero, hence identically zero there by the maximum principle and everywhere by unique continuation). So the condition on $\frac12D$ in \cite[Theorem~1.4]{NPS} holds for caps centred at zeros, and for $\lambda\ge3$ and every radius less than $\pi$, the injectivity radius of $\Sph$, the ratio in question lies between $a/(\log\lambda\sqrt{\log\log\lambda})$ and $1$. In a footnote on p.~3 of arXiv:math/0402412v2 the authors remark that for discs of radius less than $(\lambda\log\log\lambda)^{-1/2}$ their method gives the lower bound $a/\log\lambda$.
 
-\subsection{Results}
-Our main result answers Question~(b) affirmatively.
+\subsection{Results below \texorpdfstring{$\jo$}{j01}}
+Our first result answers Question~(b) affirmatively, and Question~(b$_c$) for every $c\in(0,\jo)$, with a constant that does not depend on $c$.
 
 \begin{thmL}{A}\label{thm:A}
 Let $0<c<\jo$, where $\jo\approx2.4048$ is the first positive zero of $J_0$. There is $n_0(c)$ such that for every $n\ge n_0(c)$ there is $u_n\in\cH_n$ with $u_n\not\equiv0$, $u_n(\npole)=0$ and
@@ -95,7 +98,7 @@ Let $0<c<\jo$, where $\jo\approx2.4048$ is the first positive zero of $J_0$. The
 \]
 \end{thmL}
 
-Since $(c/n)\sqrt{\lambda_n}=c\sqrt{1+1/n}\to c$, Theorem~\ref{thm:A} gives Question~(b) with $C=35$ and $K=\max\{1/c,\sqrt2\,c\}$, and it gives the refined version for every $c\in(0,\jo)$. The constants $17$ and $35$ do not depend on $c$; only $n_0(c)$ does, and our choice of $n_0(c)$ tends to $\infty$ as $c\to\jo$. The same construction, with a different choice of a scaling parameter, gives a better constant and every smaller radius.
+Since $(c/n)\sqrt{\lambda_n}=c\sqrt{1+1/n}\to c$, Theorem~\ref{thm:A} gives Question~(b) with $C=35$ and $K=\max\{1/c,\sqrt2\,c\}$, and it gives Question~(b$_c$) for every $c\in(0,\jo)$. The constants $17$ and $35$ do not depend on $c$; only $n_0(c)$ does, and our choice of $n_0(c)$ tends to $\infty$ as $c\to\jo$. The same construction, with a different choice of a scaling parameter, gives a better constant and every smaller radius.
 
 \begin{thmL}{A$'$}\label{thm:Ap}
 Let $0<c<\jo$. There is $n_0(c)$ such that for every $n\ge n_0(c)$ and every $r\in(0,c/n]$ there is $u\in\cH_n$, depending on $n$ and $r$, with $u\not\equiv0$, $u(\npole)=0$ and
@@ -106,21 +109,62 @@ Let $0<c<\jo$. There is $n_0(c)$ such that for every $n\ge n_0(c)$ and every $r\
 
 In particular, the lower bound $a/\log\lambda$ of the footnote mentioned above is sharp, up to the value of the constant, at every radius below $(\lambda\log\log\lambda)^{-1/2}$. The dependence of $u$ on $r$ cannot be removed entirely: for a fixed nonzero $u\in\cH_n$ with $u(\npole)=0$ the ratio tends to $\frac12$ as $r\to0$ (Lemma~\ref{lem:half}). One function does serve for all radii in a range $[r/K,r]$, with constant $2K+o(1)$ (Remark~\ref{rem:range}).
 
-The method stops at $c=\jo$, and the following elementary facts show why. Let $\vartheta_{n,1}$ denote the smallest positive zero of $\vartheta\mapsto P_n(\cos\vartheta)$, where $P_n$ is the Legendre polynomial of degree $n\ge1$.
+The method of Theorems~\ref{thm:A} and~\ref{thm:Ap} stops at $c=\jo$. Its harmonics are, off a thin half-strip, close to the zonal harmonic $-P_n(\cos\vartheta)\approx-J_0(n\vartheta)$, which is negative on $B(\npole,c/n)$ exactly when $c<\jo$, asymptotically. Let $\vartheta_{n,1}$ denote the smallest positive zero of $\vartheta\mapsto P_n(\cos\vartheta)$, where $P_n$ is the Legendre polynomial of degree $n\ge1$. No nonzero spherical harmonic of degree $n$ is $\le0$ on a closed cap of radius larger than $\vartheta_{n,1}$, and $\vartheta_{n,1}<\jo/(n+\frac12)$ (Proposition~\ref{prop:B}). So no spherical harmonic can serve as a negative background on a whole cap of radius $c/n$ with $c\ge\jo$, and Proposition~\ref{prop:fail} shows that the construction of Theorem~\ref{thm:A} indeed fails for every $c>\jo$, in the parameter range considered there.
 
-\begin{propL}{B}\label{prop:B}
-Let $n\ge1$.
-\begin{enumerate}
-\item[(i)] If $f\in\cH_n$, $f\not\equiv0$, $x\in\Sph$ and $s>\vartheta_{n,1}$, then $f$ is not $\le0$ on $B(x,s)$. The radius $\vartheta_{n,1}$ is optimal: $-P_n(\langle x,\cdot\rangle)\le0$ on $B(x,\vartheta_{n,1})$.
-\item[(ii)] $\vartheta_{n,1}<\jo/(n+\frac12)<\jo\lambda_n^{-1/2}$.
-\end{enumerate}
+\subsection{Beyond \texorpdfstring{$\jo$}{j01}: kinked backgrounds}
+To pass $\jo$ we replace the zonal background by the negative of the absolute value of a sectorial harmonic. For $k\ge1$ let $j_{k,1}$ be the first positive zero of $J_k$; thus $j_{1,1}\approx3.8317$, $j_{2,1}\approx5.1356$, $j_{3,1}\approx6.3802$, and $j_{k,1}>k$.
+
+\begin{thmL}{B}\label{thm:B}
+Let $0<c<j_{1,1}$. There is $n_0(c)$ such that for every $n\ge n_0(c)$ and every $r\in(0,c/n]$ there is $u\in\cH_n$, depending on $n$ and $r$, with $u\not\equiv0$, $u(\npole)=0$ and
+\[
+\ratio\bigl(u,B(\npole,r)\bigr)\le\frac{4.04}{\log n}\le\frac{8.1}{\log\lambda_n}.
+\]
+\end{thmL}
+
+\begin{thmL}{B$_k$}\label{thm:Bk}
+Let $k\ge1$ and $0<c<j_{k,1}$. There is $n_0(k,c)$ such that for every $n\ge n_0(k,c)$ and every $r\in(0,c/n]$ there is $u\in\cH_n$, depending on $n$ and $r$, with $u\not\equiv0$, $u(\npole)=0$ and
+\[
+\ratio\bigl(u,B(\npole,r)\bigr)\le\frac{4.04\,k}{\log n}\le\frac{8.1\,k}{\log\lambda_n}.
+\]
+\end{thmL}
+
+Theorem~\ref{thm:B} is the case $k=1$ of Theorem~\ref{thm:Bk}. We prove it separately (Section~\ref{sec:proofB}) because its proof crosses the exceptional strip in a more economical way; it is also the case that our numerical experiments test best (Appendix~\ref{app:numerics}). In both theorems, the positivity set of $u$ in $B(\npole,r)$ lies, in the stereographic coordinate $z$ of Section~\ref{sec:prelim}, in $k$ strips of width $2\pi\tan(r/2)/\log n$ around $k$ equally spaced diameters (Propositions~\ref{prop:signB} and~\ref{prop:signBk}). Off these strips $u$ is close to $-2|\Im\zeta^k|\,F_{n,k}(|z|^2/(1+|z|^2))$, where $\zeta=z\log n/(2\tan(r/2))$ and $F_{n,k}$ is the hypergeometric polynomial of Definition~\ref{def:T}. For $r=c/n$ and on the wavelength scale this background is asymptotically a positive multiple of $-|J_k(n\vartheta)\sin k\varphi|$, the negative of the Dirichlet ground state of the sectors of opening $\pi/k$, reflected across their sides. It is negative off the diameters as long as $n\vartheta<j_{k,1}$, and it is not a spherical harmonic, since it has a kink along the diameters. We produce it with an entire function $S$ that is close to the sign of $\Im\zeta$ outside the strip $|\Im\zeta|<\pi/2$ (Lemma~\ref{lem:S}); the integral formula of Section~\ref{sec:transplant} turns the jump of $S$ into the kink.
+
+\begin{corL}{C}\label{cor:C}
+For $c>0$ let $k(c)=\min\{k\ge1:j_{k,1}>c\}$. Then $k(c)\le\max\{1,\lceil c\rceil\}$, and for all sufficiently large $n$ and every $r\in(0,c/n]$ there is $u\in\cH_n$ with $u\not\equiv0$, $u(\npole)=0$ and
+\[
+\ratio\bigl(u,B(\npole,r)\bigr)\le\frac{4.04\,k(c)}{\log n}\le\frac{8.1\,k(c)}{\log\lambda_n}.
+\]
+In particular, Question~\textup{(b$_c$)} has a positive answer for every $c>0$, with $C=8.1\,k(c)$.
+\end{corL}
+
+Since $r=c\lambda_n^{-1/2}<c/n$ is allowed, Corollary~\ref{cor:C} gives caps with $r\sqrt{\lambda_n}=c$ exactly. The constant grows linearly in $c$: $k(c)=c-(1.8557\ldots+o(1))\,c^{1/3}$ as $c\to\infty$ (Remark~\ref{rem:kc}).
+
+\begin{corL}{D}\label{cor:D}
+There are integers $k_n\ge1$ with $k_n\to\infty$ such that, with $c_n=j_{k_n,1}-1$, for all sufficiently large $n$ there is $u_n\in\cH_n$ with $u_n\not\equiv0$, $u_n(\npole)=0$ and
+\[
+\ratio\bigl(u_n,B(\npole,c_n/n)\bigr)\le\frac{4.04\,k_n}{\log n}\le\frac{4.04\max\{1,\log\log n\}}{\log n}.
+\]
+In particular $c_n\to\infty$, and the ratio tends to $0$.
+\end{corL}
+
+The radii $c_n/n$ of Corollary~\ref{cor:D} are much larger than the wavelength, but the bound is not of the form $C/\log\lambda_n$ with a fixed $C$, and $c_n$ grows extremely slowly (Remark~\ref{rem:n0}). So Corollary~\ref{cor:D} does not answer Question~(a).
+
+\subsection{Obstructions}
+By Proposition~\ref{prop:B}, the positivity set of a nonzero $f\in\cH_n$ meets every cap of radius larger than $\vartheta_{n,1}$. Barta's inequality gives a sharper constraint for positivity sets that are confined to thin neighbourhoods of rays from the centre of a cap. For $x\in\Sph$, $c>0$ and $n>c/\pi$ let
+\[
+\Psi_{x,n}(Y)=\exp_x(Y/n),\qquad Y\in D(0,c)=\{Y\in\R^2:|Y|<c\},
+\]
+where $\exp_x$ is the exponential map of $\Sph$ at $x$ and the tangent plane $T_x\Sph$ is identified with $\R^2$ by a linear isometry; thus $\Psi_{x,n}$ maps $D(0,c)$ diffeomorphically onto the open cap of radius $c/n$ about $x$. Put $a_n=(n/c)\sin(c/n)$, so that $0<a_n<1$, $a_n\ge1-c^2/(6n^2)$ and $a_n\to1$. For real $\nu\ge0$, $j_{\nu,1}$ denotes the first positive zero of $J_\nu$.
+
+\begin{propL}{E}\label{prop:E}
+Let $n\ge1$, $c>0$ with $n>c/\pi$, $x\in\Sph$, $w\ge0$, and $f\in\cH_n$ with $f\not\equiv0$. Let $R_1,\dots,R_m$ \textup{(}$m\ge1$\textup{)} be closed rays in $\R^2$ starting at $0$, let $\alpha\in(0,2\pi]$ be the largest angle between consecutive rays \textup{(}$\alpha=2\pi$ if $m=1$\textup{)}, put $\alpha_*=\min\{\alpha,\pi\}$, and let $N_w$ be the open $w$-neighbourhood of $R_1\cup\dots\cup R_m$. If $f\le0$ on $\Psi_{x,n}(D(0,c)\setminus N_w)$, then
+\[
+c<\frac{w}{\sin(\alpha_*/2)}+\frac{j_{\pi/\alpha_*,1}}{a_n}.
+\]
 \end{propL}
 
-\begin{lemL}{C}\label{lem:C}
-Let $f\in\cH_n$, $f\not\equiv0$, $x\in\Sph$, $\vartheta_{n,1}<s\le\pi$ and $\delta\ge0$. If $\ratio(f,B(x,2s))\le\delta$, then there is $y\in B(x,s)$ with $f(y)=0$ and $\ratio(f,B(y,s))\le4\delta$.
-\end{lemL}
-
-The harmonics of Theorem~\ref{thm:A} are, off a thin half-strip, close to the zonal harmonic $-P_n(\cos\vartheta)\approx-J_0(n\vartheta)$, which is negative on $B(\npole,c/n)$ exactly when $c<\jo$, asymptotically. Proposition~\ref{prop:B} shows that no nonzero spherical harmonic at all can play the role of this negative background on a cap of radius larger than $\vartheta_{n,1}$, and Section~\ref{sec:beyond} shows that the construction indeed fails for every $c>\jo$, in the parameter range of Proposition~\ref{prop:fail}. Lemma~\ref{lem:C} shows that for caps of radius larger than $2\vartheta_{n,1}$ the condition that the cap be centred at a zero is not a serious restriction. Proposition~\ref{prop:B} also yields an obstruction to sign patterns in which the positivity set is confined to a strip around one diameter (Corollary~\ref{cor:Bp}).
+For $k$ equally spaced diameters ($2k$ rays, $\alpha=\pi/k$) this reads $c<w/\sin(\pi/2k)+j_{k,1}/a_n$. The harmonics of Theorem~\ref{thm:Bk} with $r=c/n$ satisfy the hypothesis with $w\le\pi c/\rho_n$, where $\rho_n=\frac12\log n$ (Corollary~\ref{cor:sharp}). Hence the threshold $j_{k,1}$ of Theorem~\ref{thm:Bk} cannot be improved for harmonics with this sign pattern, and a star of thin veins that reaches the radius $c/n$ needs a number of rays that grows with $c$. Proposition~\ref{prop:L1} shows that limits of rescaled harmonics cannot serve as backgrounds beyond $\jo$: if the functions $m_n^{-1}u_n\circ\Psi_{x,n}$, with $u_n\in\cH_n$ and $m_n>0$, converge in $L^1(D(0,c))$ and $\ratio(u_n,B(x,c/n))\to0$, then the limit is $\le0$, and it vanishes if $c>\jo$. The kinked backgrounds of Theorems~\ref{thm:B} and~\ref{thm:Bk} are limits only locally uniformly off the diameters (Remark~\ref{rem:kink}). Finally, Lemma~\ref{lem:C} shows that for caps of radius larger than $2\vartheta_{n,1}$ the condition that the cap be centred at a zero is not a serious restriction.
 
 \subsection{Method and relation to earlier work}
 Nazarov, Polterovich and Sodin \cite[\S6]{NPS} first construct harmonic polynomials of degree $N$ in the plane whose positivity set occupies a fraction $O(1/\log N)$ of the unit disc. They use an entire function $E$ that is bounded outside the half-strip $\Pi_+=\{\Re w\ge0,\ |\Im w|\le\pi/2\}$ and close to $\exp(e^w)$ inside it, and take rescaled Taylor polynomials of $E(w+R)-E(R)$. Then they transplant these polynomials to $\Sph$ by replacing each monomial $z^j$ by a spherical harmonic that behaves like $z^j$ near the north pole. For this they need a cap so small that every one of these harmonics is uniformly close to its leading term. Since the moduli of the coefficients of their polynomials add up to at least $\exp(N^{c'})$ for some $c'>0$, their argument requires radii of order $\exp(-N^{c'})$ or smaller (Remark~\ref{rem:NPS}). On caps of radius comparable to $1/n$, the harmonics differ from their leading terms by factors of order one, and a termwise comparison is hopeless.
@@ -129,17 +173,19 @@ We use the same harmonics but estimate them differently. The basis of the argume
 \[
 T_n[p](z)=2\Re p(z)-p(0)P_n(\cos\vartheta)-2\Re\int_\gamma R_z'(t)\,p(t)\dd t
 \]
-in a stereographic coordinate $z$, where $R_z(t)$ is a polynomial in $t$ (a complexified zonal harmonic) and $\gamma$ is any path from $0$ to $z$. Because the integrand is a polynomial in $t$, the path may be chosen freely. We choose it so that, after rescaling, it avoids the half-strip where the function of Nazarov, Polterovich and Sodin is huge. The only distortion of order one that survives is the term $-p(0)P_n(\cos\vartheta)$: the constant mode becomes the zonal harmonic $P_n(\cos\vartheta)\approx J_0(n\vartheta)$. This is harmless as long as $n\vartheta<\jo$, and it is the only place where the condition $c<\jo$ enters.
+in a stereographic coordinate $z$, where $R_z(t)$ is a polynomial in $t$ (a complexified zonal harmonic) and $\gamma$ is any path from $0$ to $z$. Because the integrand is a polynomial in $t$, the path may be chosen freely. We choose it so that, after rescaling, it avoids the half-strip where the function of Nazarov, Polterovich and Sodin is huge. The only distortion of order one that survives is the term $-p(0)P_n(\cos\vartheta)$: the constant mode becomes the zonal harmonic $P_n(\cos\vartheta)\approx J_0(n\vartheta)$. This is harmless as long as $n\vartheta<\jo$, and it is the only place where the condition $c<\jo$ enters the proof of Theorem~\ref{thm:A}.
 
-As far as we know, Theorems~\ref{thm:A} and~\ref{thm:Ap} are new. The harmonics themselves are those of \cite[\S6.2]{NPS}, with a different scale (Remark~\ref{rem:NPS}); the new part is the estimate. The integral formula is classical in substance. In stereographic coordinates the eigenvalue equation is $(1+z\bar z)^2w_{z\bar z}+n(n+1)w=0$, an equation whose solutions were represented through holomorphic functions by Bauer and Peschl \cite{Ba1,Ba2,BP} (see also the monograph \cite{BR}), and Lemma~\ref{lem:integral} is an instance of Vekua's representation of solutions of elliptic equations with analytic coefficients through the Riemann function \cite{Ve}; see Remark~\ref{rem:classical}. We give a short direct proof. The idea of estimating an integral transform of the function of Nazarov, Polterovich and Sodin by moving the contour away from the half-strip also appears in a recent preprint of Wang \cite{Wa}, which concerns harmonic functions in $\R^n$, $n\ge3$, and which we have not refereed; we found no combination of this idea with the transplantation to the sphere in the literature. Proposition~\ref{prop:B} is folklore, and Lemma~\ref{lem:C} and Corollary~\ref{cor:Bp} are elementary consequences of it.
+For Theorems~\ref{thm:B} and~\ref{thm:Bk} we transplant instead the function $t\mapsto i\zeta^kS_k(\zeta)$, $\zeta=\rho t/\tan(r/2)$, where $S_k$ is a product of $k$ rotated copies of an entire function $S$ that is close to $\sgn\Im\zeta$ outside the strip $|\Im\zeta|<\pi/2$ and of moderate size near the origin. We obtain $S$ from $\erf(-2iA\sinh(\zeta/2))$, which has these properties in the strip $|\Im\zeta|\le3\pi/2$, by the $\bar\partial$-gluing of \cite[\S6.1]{NPS}: a cut-off in $\Im\zeta$ glues it to $\sgn\Im\zeta$, and the solution of a $\bar\partial$-equation with a small right-hand side restores holomorphy. Outside the $k$ strips, $i\zeta^kS_k(\zeta)$ is close to one of the two monomials $\pm i\zeta^k$, the sign being that of $\Im\zeta^k$, and the transplant of $\pm i\zeta^k$ is $\mp2\Im(\zeta^k)F_{n,k}$. At a given point we compare with the monomial of the correct sign; the integral formula, along a path that crosses the strips only near the origin, shows that the transplant of the difference is small. Since the sign changes from sector to sector, the background is $-2|\Im\zeta^k|F_{n,k}$, which has a kink, although every function involved is real analytic. The condition $c<j_{k,1}$ enters only through the positivity of $F_{n,k}$ on the cap, which follows from the Mehler--Heine asymptotics $F_{n,k}(\sin^2(y/2n))\to k!\,(2/y)^kJ_k(y)$.
+
+As far as we know, Theorems~\ref{thm:A}, \ref{thm:Ap}, \ref{thm:B} and~\ref{thm:Bk} and Corollaries~\ref{cor:C} and~\ref{cor:D} are new: we found in the literature no construction of eigenfunctions whose positivity set occupies a fraction $o(1)$ of a cap centred at a zero and of radius comparable to $\lambda^{-1/2}$ or larger. The best lower bound we know is that of \cite[Theorem~1.4]{NPS} recalled above, so Theorems~\ref{thm:A}--\ref{thm:Bk} are sharp up to the factor $\sqrt{\log\log\lambda}$ and the value of the constant. The harmonics of Theorems~\ref{thm:A} and~\ref{thm:Ap} are those of \cite[\S6.2]{NPS}, with a different scale (Remark~\ref{rem:NPS}); the new part is the estimate. The integral formula is classical in substance. In stereographic coordinates the eigenvalue equation is $(1+z\bar z)^2w_{z\bar z}+n(n+1)w=0$, an equation whose solutions were represented through holomorphic functions by Bauer and Peschl \cite{Ba1,Ba2,BP} (see also the monograph \cite{BR}), and Lemma~\ref{lem:integral} is an instance of Vekua's representation of solutions of elliptic equations with analytic coefficients through the Riemann function \cite{Ve}; see Remark~\ref{rem:classical}. We give a short direct proof. The idea of estimating an integral transform of the function of Nazarov, Polterovich and Sodin by moving the contour away from the half-strip also appears in a recent preprint of Wang \cite{Wa}, which concerns harmonic functions in $\R^n$, $n\ge3$, and which we have not refereed; we found no combination of this idea with the transplantation to the sphere in the literature. The $\bar\partial$-gluing of Section~\ref{sec:jump} is the technique of \cite[\S6.1]{NPS}, and the transplantation is that of \cite[\S6.2]{NPS} in the quantitative form of Section~\ref{sec:transplant}; we did not find the jump function $\erf(-2iA\sinh(\zeta/2))$ or the product $S_k$ in the literature. Lemma~\ref{lem:barta} is Barta's inequality \cite{Bar}, in the form for positive supersolutions due to Allegretto, Piepenbrink, and Moss and Piepenbrink \cite{Al,Pi,MP}. Proposition~\ref{prop:E} and Corollary~\ref{cor:sharp} are, as far as we know, new, but they are routine consequences of Barta's inequality, domain monotonicity and the Dirichlet eigenvalues of circular sectors. Proposition~\ref{prop:L1} combines standard ingredients by the mechanism of Proposition~\ref{prop:limit}. Proposition~\ref{prop:B} is folklore, and Lemma~\ref{lem:C} and Corollary~\ref{cor:Bp} are elementary consequences of it.
 
 The closest result we found is a deterministic statement in the recent work of Muirhead and Wigman \cite[Proposition~5.4(b)]{MW} on random waves, whose statement we read but whose proof we did not check. Read for degree-$\ell$ spherical harmonics, it gives constants $\eps_1>0$ and $C$ such that for every large $\ell$, every point $x$ and every radius $r$ with $C/\ell<r<1/(C\sqrt\ell)$ there is $h\in\cH_\ell$ whose sublevel set $\{h<0\}$ occupies less than a fraction $(1-\eps_1)/2$ of $B(x,r)$. This is a fixed sign imbalance, at radii from $C\lambda^{-1/2}$ up to $\lambda^{-1/4}/C$, for caps that need not be centred at a zero; it neither implies Theorem~\ref{thm:A} nor follows from it.
 
 \subsection{Scope}
-Our answer to the question of \cite[\S7.2]{NPS} is partial. Question~(b) is answered affirmatively, for every $c\in(0,\jo)$. Question~(a) remains open: we do not know whether a bound $C/\log\lambda$ is possible on caps of radius $c\lambda^{-1/2}$ with $c\ge\jo$ centred at zeros (by Lemma~\ref{lem:C} it makes little difference whether one requires the centre to be a zero), nor whether it is possible with $r_i\sqrt{\lambda_{n_i}}\to\infty$. Section~\ref{sec:beyond} separates what we can prove about the range $c\ge\jo$ from heuristics, and Section~\ref{sec:open} lists open problems.
+Our answer to the question of \cite[\S7.2]{NPS} is partial. Question~(b) is answered affirmatively, and Question~(b$_c$) is answered affirmatively for every $c>0$ (Corollary~\ref{cor:C}), with a constant $C=8.1\,k(c)$ that grows linearly in $c$. Question~(a) remains open: we do not know whether a bound $C/\log\lambda$ with a fixed $C$ is possible on caps centred at zeros with $r_i\sqrt{\lambda_{n_i}}\to\infty$ (by Lemma~\ref{lem:C} it makes little difference whether one requires the centre to be a zero), nor what the slowest admissible rate of decay of the radii is. Corollary~\ref{cor:D} gives radii $c_n/n$ with $c_n\to\infty$ on which the positivity fraction tends to zero, but not at the rate $C/\log\lambda$. Section~\ref{sec:beyond} separates what we can prove about obstructions from heuristics, and Section~\ref{sec:open} lists open problems.
 
 \subsection{Organization}
-Section~\ref{sec:prelim} fixes notation and recalls classical facts. Section~\ref{sec:transplant} proves the integral formula. Section~\ref{sec:proofA} proves Theorem~\ref{thm:A}, with all constants, and Section~\ref{sec:perradius} proves Theorem~\ref{thm:Ap}. Section~\ref{sec:propB} proves Proposition~\ref{prop:B}, Corollary~\ref{cor:Bp} and Lemma~\ref{lem:C}. Section~\ref{sec:beyond} discusses the range $c\ge\jo$ and Section~\ref{sec:open} the open questions. Appendix~\ref{app:numerics} reports numerical checks; they are evidence only, and no proof depends on them.
+Section~\ref{sec:prelim} fixes notation and recalls classical facts, including properties of Bessel functions of higher order and of the error function. Section~\ref{sec:transplant} proves the integral formula. Section~\ref{sec:proofA} proves Theorem~\ref{thm:A}, with all constants, and Section~\ref{sec:perradius} proves Theorem~\ref{thm:Ap}. Section~\ref{sec:jump} constructs the jump function, Section~\ref{sec:proofB} proves Theorem~\ref{thm:B}, and Section~\ref{sec:proofBk} proves Theorem~\ref{thm:Bk} and Corollaries~\ref{cor:C} and~\ref{cor:D}. Section~\ref{sec:propB} proves Proposition~\ref{prop:B}, Corollary~\ref{cor:Bp} and Lemma~\ref{lem:C}. Section~\ref{sec:beyond} proves Proposition~\ref{prop:E} and the other obstructions and collects heuristics, and Section~\ref{sec:open} lists open problems. Appendix~\ref{app:numerics} reports numerical checks; they are evidence only, and no proof depends on them.
 
 \section{Notation and classical facts}\label{sec:prelim}
 
@@ -175,6 +221,37 @@ Let $J_0(y)=\sum_{k\ge0}(-1)^k(y/2)^{2k}/(k!)^2$ and $I_0(y)=\sum_{k\ge0}(y/2)^{
 \begin{equation}\label{eq:MH}
 \lim_{n\to\infty}P_n\Bigl(\cos\frac yn\Bigr)=J_0(y)\qquad\text{uniformly for $y$ in bounded subsets of $\C$.}
 \end{equation}
+
+\subsection{Bessel functions of higher order and the error function}
+For integers $k\ge0$, $J_k(y)=\sum_{m\ge0}(-1)^m(y/2)^{2m+k}/(m!\,(m+k)!)$ \cite[10.2.2]{DLMF}, and for real $\nu\ge0$ we denote by $j_{\nu,1}$ the first positive zero of $J_\nu$. We use the following classical facts, valid for $\nu\ge0$: $J_\nu>0$ on $(0,j_{\nu,1})$; $\frac{d}{dy}\bigl(y^{-\nu}J_\nu(y)\bigr)=-y^{-\nu}J_{\nu+1}(y)$ \cite[10.6.6]{DLMF}; $j_{\nu,1}<j_{\nu+1,1}$ \cite[10.21.2]{DLMF}; $j_{\nu,1}>\nu$ \cite[10.21.3]{DLMF}; $\nu\mapsto j_{\nu,1}$ is continuous and increasing \cite[\S10.21(iv)]{DLMF}; and $j_{\nu,1}=\nu+1.8557571\,\nu^{1/3}+O(\nu^{-1/3})$ as $\nu\to\infty$ \cite[10.21.40]{DLMF}. For integers $j\ge0$ put
+\begin{equation}\label{eq:Lambda}
+\Lambda_j(y)=j!\Bigl(\frac2y\Bigr)^jJ_j(y)=\sum_{m\ge0}\frac{(-1)^m\,j!\,(y/2)^{2m}}{m!\,(j+m)!},
+\end{equation}
+an even entire function with $\Lambda_j(0)=1$ and $\Lambda_0=J_0$.
+
+\begin{lemma}\label{lem:MHj}
+Let $j\ge0$ and $c>0$. Then $F_{n,j}(\sin^2\frac y{2n})\to\Lambda_j(y)$ as $n\to\infty$, uniformly for $y\in[0,c]$, where $F_{n,j}$ is the polynomial of Definition~\textup{\ref{def:T}} below. The function $\Lambda_j$ decreases on $[0,j_{j,1}]$ from $1$ to $0$; in particular, if $c<j_{j,1}$, then $\min_{[0,c]}\Lambda_j=\Lambda_j(c)>0$.
+\end{lemma}
+
+\begin{proof}
+Let $n\ge1$, $y\in[0,c]$ and $\xi=\sin^2\frac y{2n}$. The $m$-th term of $F_{n,j}(\xi)$ is $a_m=(-n)_m(n+1)_m\xi^m/(m!\,(1+j)_m)$. We have $(-n)_m(n+1)_m=(-1)^m\prod_{i=0}^{m-1}(n-i)(n+1+i)$, where $0\le(n-i)(n+1+i)=\lambda_n-i(i+1)\le\lambda_n$ for $0\le i\le n$ (the product vanishes for $m>n$), and $\lambda_n\xi\le n(n+1)y^2/(4n^2)\le c^2/2$. Hence $|a_m|\le(c^2/2)^m/(m!)^2$, a summable majorant independent of $n$ and $y$. For fixed $m$, $(-n)_m(n+1)_m/n^{2m}\to(-1)^m$ and $(n\sin\frac y{2n})^{2m}\to(y/2)^{2m}$ uniformly on $[0,c]$, so $a_m\to(-1)^m(y/2)^{2m}/(m!\,(1+j)_m)$ uniformly on $[0,c]$. Since $(1+j)_m=(j+m)!/j!$, the limit series is \eqref{eq:Lambda}, and the uniform convergence of the sums follows from the majorant. Finally, $\Lambda_j'(y)=-j!\,2^jy^{-j}J_{j+1}(y)$ by \cite[10.6.6]{DLMF}, and $J_{j+1}>0$ on $(0,j_{j+1,1})\supset(0,j_{j,1}]$. So $\Lambda_j$ decreases on $[0,j_{j,1}]$ from $\Lambda_j(0)=1$ to $\Lambda_j(j_{j,1})=0$.
+\end{proof}
+
+The error functions $\erf Z=\frac2{\sqrt\pi}\int_0^Ze^{-t^2}\dd t$ and $\erfc Z=1-\erf Z$ are entire \cite[7.2.1, 7.2.2]{DLMF}; $\erf$ is odd, $\erf\bar Z=\overline{\erf Z}$, and $\erfc$ is positive and decreasing on $\R$.
+
+\begin{lemma}\label{lem:erf}
+\begin{enumerate}
+\item[(i)] For every $Z\in\C$, $\erfc Z=\frac2{\sqrt\pi}\int_0^\infty e^{-(Z+t)^2}\dd t$. If $\Re Z>0$, then $|\erfc Z|\le e^{-\Re(Z^2)}\min\{1,(\sqrt\pi\,\Re Z)^{-1}\}$.
+\item[(ii)] For every $Z\in\C$, $|\erf Z|\le\frac2{\sqrt\pi}|Z|e^{|Z|^2}$.
+\item[(iii)] $\int_0^\infty y\erfc y\dd y=\frac14$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Write $Z=X+iY$. Since $\Re(Z+t)^2=(X+t)^2-Y^2$, the integral on the right converges locally uniformly in $Z$ and defines an entire function $G$. Its derivative is $G'(Z)=-\frac2{\sqrt\pi}\int_0^\infty2(Z+t)e^{-(Z+t)^2}\dd t=-\frac2{\sqrt\pi}e^{-Z^2}=\erfc'(Z)$, and $G(0)=1=\erfc0$. Hence $G=\erfc$. If $X>0$, then $|e^{-(Z+t)^2}|=e^{-\Re(Z^2)}e^{-2tX-t^2}$, and $\int_0^\infty e^{-2tX-t^2}\dd t$ is at most $\int_0^\infty e^{-t^2}\dd t=\sqrt\pi/2$ and at most $\int_0^\infty e^{-2tX}\dd t=1/(2X)$.
+(ii) We have $\erf Z=\frac2{\sqrt\pi}\int_0^1Ze^{-s^2Z^2}\dd s$ and $|e^{-s^2Z^2}|\le e^{|Z|^2}$.
+(iii) Integrating by parts, $\int_0^\infty y\erfc y\dd y=\frac1{\sqrt\pi}\int_0^\infty y^2e^{-y^2}\dd y=\frac14$.
+\end{proof}
 
 \section{The transplantation formula and the contour deformation}\label{sec:transplant}
 
@@ -309,20 +386,20 @@ Let $r>0$. If $|w-R|\le r$, then $e^{\Re w}\cos\Im w\le e^{R+r}$, so $|E(w)|\le\
 \subsection{Parameters}\label{subsec:parameters}
 Fix $c\in(0,\jo)$ and put
 \[
-\mu=J_0(c),\qquad A=I_0(2c),\qquad a=\log(16/\mu).
+\mu=J_0(c),\qquad I=I_0(2c),\qquad a=\log(16/\mu).
 \]
 Since $J_0$ decreases on $[0,\jo]$, we have $0<\mu\le J_0(y)$ for $0\le y\le c$; also $\mu<1$, so $a>1$. Choose $R=R(c)\ge1$ so large that
 \begin{itemize}
 \item[(R1)] $\kappa_R\le\mu/16$;
 \item[(R2)] $ae^{-R}\le1$ and $\frac12a^2e^{-R}\le\log2$;
-\item[(R3)] $\frac{c^2A}{2}\bigl((1+\pi)\kappa_R+5e^{-R/2}+e^{-e^R/2}\bigr)\le\mu/8$.
+\item[(R3)] $\frac{c^2I}{2}\bigl((1+\pi)\kappa_R+5e^{-R/2}+e^{-e^R/2}\bigr)\le\mu/8$.
 \end{itemize}
 Put $\tau_n=9(27/32)^n$ and $\eps_n=\tan(c/(2n))$, and choose $n_0(c)$ such that every $n\ge n_0(c)$ satisfies
 \begin{itemize}
 \item[(N1)] $n\ge j_0(R)$ and $\log n>8$;
 \item[(N2)] $\eps_n\le1/10$ and $\lambda_n\eps_n^2\le c^2/2$;
 \item[(N3)] $P_n(\cos\vartheta)\ge\mu/2$ for $0\le\vartheta\le c/n$;
-\item[(N4)] $2\tau_n\le\mu/16$ and $c^2A(1+\pi)\tau_n\le\mu/16$.
+\item[(N4)] $2\tau_n\le\mu/16$ and $c^2I(1+\pi)\tau_n\le\mu/16$.
 \end{itemize}
 Conditions (N1), (N2) and (N4) hold for large $n$ because $\lambda_n\eps_n^2\to c^2/4$ and $\tau_n\to0$. Condition (N3) holds for large $n$ by \eqref{eq:MH}, because $J_0\ge\mu$ on $[0,c]$. The hypothesis $c<\jo$ enters only through $\mu>0$, which is needed for (N3) and for the choice of $a$.
 
@@ -377,12 +454,12 @@ and Lemma~\ref{lem:FR} gives $|F_R(\zeta_1)|\le\kappa_R+2e^{-a}$. Since $2e^{-a}
 \end{itemize}
 To prove (P3), suppose first that $\Re\zeta_1\le0$, and write $\zeta=se^{i\psi}$ with $\psi$ fixed, $\cos\psi\le0$ and $0\le s\le|\zeta_1|\le\rho$. Where $b_R(\zeta)\ne0$ we have $|\Im\zeta|\le\pi/2$ and $\Re\zeta\le0$, so $e^{\Re\zeta}\cos\Im\zeta\le\min\{e^{-s|\cos\psi|},\cos(s\sin\psi)\}$. If $|\sin\psi|\ge2^{-1/2}$, we use $1-\cos y\ge4y^2/\pi^2$ for $|y|\le\pi/2$ and obtain $b_R(\zeta)\le\exp(-2e^Rs^2/\pi^2)$, whose integral over $s\ge0$ equals $\pi^{3/2}2^{-3/2}e^{-R/2}<1.97\,e^{-R/2}$. If $|\cos\psi|\ge2^{-1/2}$, we use $1-e^{-x}\ge\min\{x/2,1/2\}$ for $x\ge0$ and obtain $b_R(\zeta)\le\exp(-e^Rs/(2\sqrt2))+\exp(-e^R/2)$, whose integral over $0\le s\le\rho$ is at most $2\sqrt2\,e^{-R}+\rho e^{-e^R/2}$. In either case (P3) holds. Suppose now that $\Re\zeta_1>0$. On $[0,i\sigma\pi/2]$ we have $b_R(iy)=\exp(e^R(\cos y-1))\le\exp(-4e^Ry^2/\pi^2)$, with integral at most $\frac14\pi^{3/2}e^{-R/2}<1.4\,e^{-R/2}$. On $[i\sigma\pi/2,\zeta_1]$ every point other than the initial one satisfies $|\Im\zeta|>\pi/2$, so $b_R=0$ there. This proves (P3).
 
-\emph{Step 3: the path integral.} Let $\gamma=(\eps/\rho)\Gamma$, a path from $0$ to $z$. By (P1), $|t|\le\eps$ on $\gamma$; hence $|t-z|\le2\eps$, and $\lambda_n|z|\,|t-z|\le2\lambda_n\eps^2\le c^2$ by (N2), because $\eps\le\eps_n$. Lemma~\ref{lem:kernel} gives $|R_z'(t)|\le\lambda_n\eps A$ on $\gamma$, and \eqref{eq:htrunc} and Lemma~\ref{lem:FR} give $|h(t)|\le\frac12\kappa_R+\frac12b_R(\rho t/\eps)+\tau_n$ on $\gamma$. Since $|dt|=(\eps/\rho)|d\zeta|$, the bounds (P2), (P3), $2\lambda_n\eps^2\le c^2$ and $\rho>1$ give
+\emph{Step 3: the path integral.} Let $\gamma=(\eps/\rho)\Gamma$, a path from $0$ to $z$. By (P1), $|t|\le\eps$ on $\gamma$; hence $|t-z|\le2\eps$, and $\lambda_n|z|\,|t-z|\le2\lambda_n\eps^2\le c^2$ by (N2), because $\eps\le\eps_n$. Lemma~\ref{lem:kernel} gives $|R_z'(t)|\le\lambda_n\eps I$ on $\gamma$, and \eqref{eq:htrunc} and Lemma~\ref{lem:FR} give $|h(t)|\le\frac12\kappa_R+\frac12b_R(\rho t/\eps)+\tau_n$ on $\gamma$. Since $|dt|=(\eps/\rho)|d\zeta|$, the bounds (P2), (P3), $2\lambda_n\eps^2\le c^2$ and $\rho>1$ give
 \begin{align}
 \Bigl|2\int_\gamma R_z'(t)h(t)\dd t\Bigr|
-&\le\frac{2\lambda_n\eps^2A}{\rho}\int_\Gamma\Bigl(\frac{\kappa_R}2+\frac{b_R(\zeta)}2+\tau_n\Bigr)|d\zeta|
-\le\frac{c^2A}{2\rho}\Bigl((\kappa_R+2\tau_n)(\rho+\pi)+5e^{-R/2}+\rho e^{-e^R/2}\Bigr)\notag\\
-&\le\frac{c^2A}2\Bigl((1+\pi)\kappa_R+5e^{-R/2}+e^{-e^R/2}\Bigr)+c^2A(1+\pi)\tau_n\le\frac{\mu}{8}+\frac{\mu}{16},\label{eq:step3}
+&\le\frac{2\lambda_n\eps^2I}{\rho}\int_\Gamma\Bigl(\frac{\kappa_R}2+\frac{b_R(\zeta)}2+\tau_n\Bigr)|d\zeta|
+\le\frac{c^2I}{2\rho}\Bigl((\kappa_R+2\tau_n)(\rho+\pi)+5e^{-R/2}+\rho e^{-e^R/2}\Bigr)\notag\\
+&\le\frac{c^2I}2\Bigl((1+\pi)\kappa_R+5e^{-R/2}+e^{-e^R/2}\Bigr)+c^2I(1+\pi)\tau_n\le\frac{\mu}{8}+\frac{\mu}{16},\label{eq:step3}
 \end{align}
 where the last step uses (R3) and (N4).
 
@@ -504,11 +581,11 @@ Let $c>\jo$ and $\jo<y_1<y_2<\min\{c,j_{0,2}\}$. There are $a_1\ge1$ and, for ev
 \end{proposition}
 
 \begin{proof}
-Let $m_0=\min_{[y_1,y_2]}(-J_0)>0$ and $A=I_0(2c)$. Steps 1--3 of the proof of Proposition~\ref{prop:sign} did not use (R1), (R3), (N3), (N4) or the sign of $J_0(c)$; they used (R2), the conditions $n\ge j_0(R)$ and $\lambda_n\eps_n^2\le c^2/2$, which hold for large $n$, and $1<\rho\le\frac12\log n$. They show that for large $n$ and every $z$ with $|z|\le\eps_n$ and $\rho_nz/\eps_n\notin H$,
+Let $m_0=\min_{[y_1,y_2]}(-J_0)>0$ and $I=I_0(2c)$. Steps 1--3 of the proof of Proposition~\ref{prop:sign} did not use (R1), (R3), (N3), (N4) or the sign of $J_0(c)$; they used (R2), the conditions $n\ge j_0(R)$ and $\lambda_n\eps_n^2\le c^2/2$, which hold for large $n$, and $1<\rho\le\frac12\log n$. They show that for large $n$ and every $z$ with $|z|\le\eps_n$ and $\rho_nz/\eps_n\notin H$,
 \[
-|u_n(z)+P_n(\cos\vartheta)|\le\kappa_R+2e^{-a}+\frac{c^2A}2\Bigl((1+\pi)\kappa_R+5e^{-R/2}+e^{-e^R/2}\Bigr)+\bigl(2+c^2A(1+\pi)\bigr)\tau_n .
+|u_n(z)+P_n(\cos\vartheta)|\le\kappa_R+2e^{-a}+\frac{c^2I}2\Bigl((1+\pi)\kappa_R+5e^{-R/2}+e^{-e^R/2}\Bigr)+\bigl(2+c^2I(1+\pi)\bigr)\tau_n .
 \]
-Choose $a_1\ge1$ with $2e^{-a_1}\le m_0/8$ and, for $a\ge a_1$, choose $R_1(a)$ such that (R2) holds and $\kappa_R+\frac{c^2A}2((1+\pi)\kappa_R+5e^{-R/2}+e^{-e^R/2})\le m_0/8$ for $R\ge R_1(a)$. Then the right side is less than $m_0/2$ for large $n$. By \eqref{eq:MH}, $-P_n(\cos(y/n))\ge3m_0/4$ for $y\in[y_1,y_2]$ and large $n$, so $u_n(z)>m_0/4$ at the points in question. By the proof of Corollary~\ref{cor:area}, the set of $z\in B(\npole,c/n)$ with $\rho_nz/\eps_n\in H$ has relative area at most $(1+\eps_n^2)(\rho_n+1)/\rho_n^2\to0$, while the annulus has relative area $(\cos(y_1/n)-\cos(y_2/n))/(1-\cos(c/n))\to(y_2^2-y_1^2)/c^2$.
+Choose $a_1\ge1$ with $2e^{-a_1}\le m_0/8$ and, for $a\ge a_1$, choose $R_1(a)$ such that (R2) holds and $\kappa_R+\frac{c^2I}2((1+\pi)\kappa_R+5e^{-R/2}+e^{-e^R/2})\le m_0/8$ for $R\ge R_1(a)$. Then the right side is less than $m_0/2$ for large $n$. By \eqref{eq:MH}, $-P_n(\cos(y/n))\ge3m_0/4$ for $y\in[y_1,y_2]$ and large $n$, so $u_n(z)>m_0/4$ at the points in question. By the proof of Corollary~\ref{cor:area}, the set of $z\in B(\npole,c/n)$ with $\rho_nz/\eps_n\in H$ has relative area at most $(1+\eps_n^2)(\rho_n+1)/\rho_n^2\to0$, while the annulus has relative area $(\cos(y_1/n)-\cos(y_2/n))/(1-\cos(c/n))\to(y_2^2-y_1^2)/c^2$.
 \end{proof}
 
 Thus the threshold $\jo$ is sharp for the construction of Section~\ref{sec:proofA}, in the parameter range of Proposition~\ref{prop:fail}. The numerical experiments of Appendix~\ref{app:numerics} show the transition near $c=\jo$ already for $n=480$.
