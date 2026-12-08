@@ -1,6 +1,11 @@
 # Status — paper/saw-maximal-paths
 
-**Status: awaiting confirmation of revision 1 by both paper auditors.**
+**Status: FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS on `main.tex` md5 1dbbd779…,
+`main.pdf` md5 2098c6ab…, 19 pp.). Credit and scope as recorded in `targets/saw-maximal-paths/AUDIT.md`: Theorems A and C
+(constructor B's Theorem B10, Theorem B1 and Corollary B2) new as far as we can tell but modest; Theorem B (the reduction,
+from constructor A) by a standard van den Berg–Kesten device; the transfers of DKNPS routine; Q1 open for every law (N210
+PARTIAL). Marked final
+2026-12-08 10:26 PT. (History: revision 1 was awaiting confirmation by both paper auditors; both re-reviews returned PASS.)
 
 ## Target and source
 
@@ -84,6 +89,8 @@ statements, credits, quotation, bibliography, author line, acknowledgment and bu
 |---|---|---|---|---|
 | Paper audit 1 | `AUDIT_paper_1.md` | `code_audit1/` | PASS WITH FIXES | Fix 1 (§1.1, the description of DKNPS Theorem 1); Fix 2 (§9.2, "grows with the box" is false for h = 3) |
 | Paper audit 2 | `AUDIT_paper_2.md` | `code_audit2/` | PASS WITH FIXES | F1 (Remark 8.2, threshold rounded the wrong way); F2 (§9.2, the same point as Fix 2) |
+| Re-review of revision 1, audit 1 | `AUDIT_paper_1.md`, appendix | — | **PASS**: exactly the six listed lines changed (67, 98, 162, 323, 742, 848); Fixes 1–2 verbatim; the other four changes accurate (root of Remark 8.2 recomputed, 0.94536764883…); rebuild byte-identical with the creation date pinned; md5 values match | none |
+| Re-review of revision 1, audit 2 | `AUDIT_paper_2.md`, appendix | — | **PASS**: F1 with its exact text; F2 with audit 1's text, checked against Table 1; O1, O2, O5 as intended; the new DKNPS sentence correct; nothing else changed; clean build with identical PDF text; md5 values match | none |
 
 Revision 1 (`REVISIONS.md`) applies the following changes, each with the auditor's exact text:
 - Fix 1;

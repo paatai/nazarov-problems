@@ -248,3 +248,62 @@ Every entry of Table 1 is reproduced. The two blank 7×7 cells are blank in the 
 - Ladders {0,…,L−1}×{0,1}: N_{L_max} = 4, 8, 12, N_{L_max−1} = 7, 29, 67 and N_{L_max−2} = 10, 70, 242 for L = 4, 8, 12.
 
 All confirmed. The section is correctly labelled as evidence only. The one false sentence in it is the one corrected by Fix 2.
+
+## Re-review of revision 1
+
+**Verdict: PASS.**
+
+Revision 1: `main.tex` md5 1dbbd7794ca89ec00846f2ab12c8ccb0 (951 lines, 101977 bytes), `main.pdf` md5
+2098c6ab4a5c947960aea04965b8824f (19 pp., 499831 bytes). It was compared with the audited draft in commit ce28f89, whose `main.tex`
+md5 is 5c31c733159e8ee905f95747d78e1606. I read `REVISIONS.md`, but not `AUDIT_paper_2.md`.
+
+### Scope of the diff
+`git diff ce28f89 -- paper/saw-maximal-paths/main.tex` changes exactly six lines, each within one source line. A word-level diff
+shows nothing else.
+
+| Line | Passage | Source of the change |
+|---|---|---|
+| 67 | §1.1, first sentence: "is supported on a finite set $\Theta$" → "has a finite support $\Theta$" | audit 2, O1 |
+| 98 | §1.1, the DKNPS sentence | my Fix 1 |
+| 162 | §1.4: "when the weight distribution has an atom" → "… is useful and has an atom" | audit 2, O5 |
+| 323 | Lemma 3.4: "equivalently," → "in particular," | audit 2, O2 |
+| 742 | Remark 8.2: "for every $\mu<0.94537$" → "for every $\mu\le0.94536$" | audit 2, F1 |
+| 848 | §9.2: the Table 1 remark, restricted to h ≤ 2 | my Fix 2 (same point as audit 2, F2) |
+
+These are exactly the passages listed in `REVISIONS.md`. The author line, the PDF metadata, the acknowledgment line (line 860) and
+the bibliography are untouched, and the changed lines add no company, product or lab name.
+
+### My two fixes
+- Fix 1: line 98 now contains my replacement sentence character for character, and the old sentence is gone.
+- Fix 2: line 848 now contains my replacement sentence character for character, and the old sentence is gone.
+
+### The other changes: accurate, and no statement or constant changed
+- **Remark 8.2 (F1).** I recomputed the root with 40-digit arithmetic: the root of ln 2 − H(μ) = ln φ in (1/2, 1) is
+  μ* = 0.94536764883…. I(0.94536) − ln φ = −2.18·10⁻⁵ and I(0.94537) − ln φ = +6.70·10⁻⁶. The remark restricts μ to
+  (Eω_0, 1) = (1/2, 1), where I is increasing, so the new sentence "smaller than ln φ for every μ ≤ 0.94536" is true. The old
+  sentence was false on [μ*, 0.94537). My first audit called this remark correct, which was a mistake: I had checked μ* ≈ 0.94537
+  without noticing that the bound was rounded the wrong way. Nothing else in the paper uses this number; μ = 17/32 lies far below
+  it.
+- **§1.1, first sentence (O1).** With Θ = supp ν (finite, at least two elements), the affine normalisation gives min Θ = 0 and
+  max Θ = 1. It also gives q = ν({1}) ∈ (0, 1), since both 0 and 1 are atoms, and c_Θ ∈ (0, 1]. So the "therefore" before the
+  normalisation display is now literally valid. The class of laws is unchanged: every non-degenerate law with finite support. Every
+  later use of Θ is consistent with Θ = supp ν: the product space Θ^Λ, the bound c_Θ|A_π| ≤ Σ(1 − ω_z), and Θ = {0, 1} in
+  Examples 7.3, 7.5 and 7.8 with q ∈ (0, 1). The abstract's "gap between the two largest values" is the same quantity.
+- **Lemma 3.4 (O2).** The second statement follows from the first: 2^{⌈k/(2d+1)⌉} ≤ |Π_max| ≤ 2^{δn} gives k ≤ (2d+1)δn. The
+  converse only gives |Π_max| ≥ 2^{k/(2d+1)}, without the ceiling. So "in particular" is right, and the lemma still asserts both
+  statements.
+- **§1.4, Nakajima (O5).** In the source of arXiv:1709.03647v3 (read in `/tmp`, not stored), Theorem `thm:number` assumes "d ≥ 2
+  and F is useful and there exists α ∈ [0, ∞) such that P(τ_e = α) > 0". "Useful" is the van den Berg–Kesten definition, credited
+  there to [BK], i.e. [vdBK93], which the same sentence of the paper cites. The new wording is accurate.
+
+### Build and md5
+- Fresh copy of `main.tex` in a unique `/tmp` directory, four pdflatex passes, each exiting with code 0. The log has no warnings, no
+  undefined references or citations, and no over- or underfull boxes; its only match for "warning" is the banner of the infwarerr
+  package. The PDF has 19 pages and `pdftotext` shows no "??".
+- PDF metadata: Author "Curated by Paata Ivanisvili"; Creator and Producer empty.
+- With the creation date pinned to that of the committed PDF (SOURCE_DATE_EPOCH for 2026-12-08 18:11:08 UTC, FORCE_SOURCE_DATE=1),
+  the rebuilt PDF is byte-identical to the committed `main.pdf`: md5 2098c6ab4a5c947960aea04965b8824f.
+- `STATUS.md` lists main.tex 1dbbd7794ca89ec00846f2ab12c8ccb0 and main.pdf 2098c6ab4a5c947960aea04965b8824f. Both match, as do the
+  line and byte counts.
+- Numbering and layout: I also rebuilt revision 0. All 73 `\newlabel` entries (numbers and pages) are identical in the two
+  versions. Every page of the two committed PDFs ends with the same text line. All six new passages appear in the PDF text.

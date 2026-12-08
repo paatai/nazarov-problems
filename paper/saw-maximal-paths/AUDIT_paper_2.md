@@ -277,3 +277,61 @@ Every proof in §§2–9 was read line by line and re-derived independently.
 5. Numerics: every Table 1 entry and every §9.2 example was rechecked independently. The one exception is the minimality
    of the hole (1,1) in the 7×7, h = 1 entry; its value is reproduced. One sentence must be corrected (F2).
 6. Example 7.5 and Remark 7.7 wording about the class-(f) paths: verified exactly by enumeration.
+
+## Re-review of revision 1
+
+**Verdict: PASS.**
+
+Version re-reviewed: `main.tex` md5 `1dbbd7794ca89ec00846f2ab12c8ccb0` (951 lines, 101977 bytes) and `main.pdf` md5
+`2098c6ab4a5c947960aea04965b8824f` (19 pp., 499831 bytes), compared with the audited draft in commit ce28f89 (`main.tex`
+md5 `5c31c733…`). I read `REVISIONS.md` and the diff of `STATUS.md`, but not `AUDIT_paper_1.md`.
+
+**What changed in `main.tex`.** `git diff ce28f89 -- paper/saw-maximal-paths/main.tex`, read at word level, shows exactly
+six edited passages. Each lies within one source line: lines 67, 98, 162, 323, 742 and 848.
+- **F1 (Remark 8.2, line 742): applied with my exact text,** `for every $\mu\le0.94536$.` The remark fixes the range
+  μ ∈ (Eω_0, 1) = (½, 1), and I is increasing there. The root of I(μ) = ln φ is 0.9453676488…, with
+  I(0.94536) − ln φ = −2.2·10⁻⁵, so the new sentence is true. The figures in `REVISIONS.md` agree with my 30-digit
+  recomputation. `STATUS.md`, item 3 of "Items flagged", now reads "μ ≤ 0.94536 (the root … is 0.9453676…)".
+- **F2 (§9.2, line 848): applied with audit 1's text, which is correct.** The new text reads "for a fixed number
+  $h\le2$ of holes the minimum in Table~\ref{tab:enum} grows with the box; for $h=3$ it is $1$ in both the $5\times5$ and
+  the $6\times6$ box". Against Table 1, which I recomputed in the first audit:
+  - Each column h ≤ 2 grows for each source: 824 < 22144 < 1510446, 456 < 12088, 40 < 590 < 24648, 90 < 396, 1 < 40
+    and 4 < 36.
+  - It also grows across sources: every 6×6 entry exceeds every 5×5 entry in the same column.
+  - All four h = 3 entries are 1, and the 7×7, h = 3 entry is blank.
+  The sentence still fits its paragraph.
+- **The other change (§1.1, line 98) is correct.** The new text reads "the analogue of \Sat{} is the case of
+  \cite[Theorem~1]{DKNPS} with Bernoulli weights, restricted to the event that an open path exists".
+  - On {N⃗_n ≥ 1} the directed maximal paths are exactly the open ones. So the Bernoulli case of DKNPS Theorem 1, restricted
+    to that event, is P(1 ≤ N⃗_n ≤ 2^{δn}) ≤ e^{−δn}, the directed (Sat).
+  - The unrestricted theorem is stronger, so the old wording was imprecise.
+  - The second clause, "the point-to-point version is [DKNPS, Lemma 9]", is accurate. Lemma 9 (source line 474) bounds
+    P(W_max^{(x)} = ‖x‖+1 and |Π⃗_max^{(x)}| ≤ 2^{δ_1‖x‖}), the same restriction to the existence of an open path, now from
+    0 to x.
+- **Optional suggestions O1, O2 and O5 are applied exactly as I intended.**
+  - O1 (line 67): "has a finite support $\Theta$". It is consistent with the abstract ("taking finitely many values") and
+    with every later use of Θ.
+  - O2 (line 323): "; in particular, if".
+  - O5 (line 162): "is useful and has an atom".
+- **O3 and O4 are not applied.** Remark 6.1 is unchanged, and §6 still says n ≥ 3. That is acceptable: both are optional,
+  and the display concerned is asserted only for n ≥ n_2.
+- **Nothing else changed.** Apart from these six passages, no statement, proof, constant, label, citation or bibliography
+  entry changed. `code/` is unchanged.
+  - The PDF word diff against revision 0 contains only the six revisions, plus superscripts and subscripts that pdftotext
+    extracts in a different order where lines reflowed.
+  - All 19 pages end with the same line as in revision 0.
+
+**Build and metadata.** A copy of `main.tex` was compiled in `/tmp/audit2_rev1_build` with four `pdflatex` passes.
+- Each pass exited with code 0.
+- The log has no warnings (the only match is the `infwarerr` banner), no over- or underfull boxes and no undefined
+  references or citations, and the text has no `??`.
+- The result has 19 pages and 499831 bytes, and its `pdftotext -layout` output is identical to that of the committed
+  `main.pdf`. The binary md5 differs because of timestamps.
+- Metadata: Author "Curated by Paata Ivanisvili", Title as in the paper, Creator and Producer empty, and no engine banner.
+
+**STATUS.md.** It now lists both md5 values of revision 1 (with line count and sizes), and they match the files. The md5
+values of revision 0 are kept for reference.
+
+**Other checks.** The required acknowledgment sentence is unchanged: line 860, the only such mention. Each proper name in
+it occurs exactly once in `main.tex` and once in the PDF text. A grep of `main.tex`, the PDF text, `STATUS.md`,
+`REVISIONS.md` and `code/` finds no company, product or AI-lab name. No file in the paper directory exceeds 1 MB.
