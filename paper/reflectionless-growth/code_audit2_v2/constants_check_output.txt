@@ -1,0 +1,57 @@
+== Lemma 9.2 / Remark 9.7(a) ==
+s=0.5: A_s=1066.33  (2-s)^3*A_s=3599  improved=316.025  (2-s)*improved=474
+s=1.2: A_s=9060.12  (2-s)^3*A_s=4639  improved=778.222  (2-s)*improved=622.6
+s=1.5: A_s=41293.5  (2-s)^3*A_s=5162  improved=1391.59  (2-s)*improved=695.8
+s=1.8: A_s=717019  (2-s)^3*A_s=5736  improved=3874.61  (2-s)*improved=774.9
+s=1.9: A_s=5.93977e+06  (2-s)^3*A_s=5940  improved=8026.25  (2-s)*improved=802.6
+s=1.95: A_s=4.83515e+07  (2-s)^3*A_s=6044  improved=16334.5  (2-s)*improved=816.7
+s=1.99: A_s=6.12841e+09  (2-s)^3*A_s=6128  improved=82812.6  (2-s)*improved=828.1
+15/8 threshold: 2*8^(s-2)-1 >= 1/2  iff s >= 1.861654166907052
+
+== Theorem 2 constants ==
+s=1.1: eta*=0.00260522  eta*/(2-s)^1.5=0.003051  c1=0.0247316  C*=169.824  2^(3s+4)<=C*: True  eta*<1/16: True
+s=1.5: eta*=0.00100451  eta*/(2-s)^1.5=0.002841  c1=0.0104167  C*=480  2^(3s+4)<=C*: True  eta*<1/16: True
+s=1.9: eta*=8.37548e-05  eta*/(2-s)^1.5=0.002649  c1=0.00472327  C*=1227.96  2^(3s+4)<=C*: True  eta*<1/16: True
+s=1.99: eta*=2.60748e-06  eta*/(2-s)^1.5=0.002607  c1=0.00398068  C*=1502.25  2^(3s+4)<=C*: True  eta*<1/16: True
+min over [1,2] of s(s+1)-2^s: 0.0
+
+== Corollary 11.2 / Remark 11.3 ==
+s=1.5: lambda0=1344.0  a0=0.0001542  b0=6.169e-05
+  s=1.01: lambda0>(3s+4)/c1: True  lambda0>C*: True  lambda0>=16: True
+  s=1.5: lambda0>(3s+4)/c1: True  lambda0>C*: True  lambda0>=16: True
+  s=1.99: lambda0>(3s+4)/c1: True  lambda0>C*: True  lambda0>=16: True
+
+== Theorem 12.5(a): tau and lambda for s=1.5, a=0.2 (log10) ==
+Z_1.5=502.156  base=6.30747e+06  log10 tau=67.999  log10 lambda=153.287
+
+== b_*(s) ==
+s=1.5: b*=0.111111  argmax a=None  a*=0.25  b*<a*<s/2: True
+s=2.0: b*=0.2  argmax a=None  a*=0.5  b*<a*<s/2: True
+s=2.01: b*=0.15206  argmax a=0.4476912390606152  a*=0.497512  b*<a*<s/2: True
+s=2.1: b*=0.0814288  argmax a=0.3559031095732106  a*=0.47619  b*<a*<s/2: True
+s=2.5: b*=0.0250362  argmax a=0.24270753807616768  a*=0.4  b*<a*<s/2: True
+s=3.0: b*=0.01049  argmax a=0.1863435548758391  a*=0.333333  b*<a*<s/2: True
+s=4.0: b*=0.00331566  argmax a=0.13182723619080636  a*=0.25  b*<a*<s/2: True
+s=6.0: b*=0.000790032  argmax a=0.08508849758033066  a*=0.166667  b*<a*<s/2: True
+s=2 formula of the s>2 case, sup over a<1/2 of a/(3-a) -> 0.2
+
+== Proposition 10.8 numerics ==
+log2(1/0.6)*2 = 1.4739311883324124  1/ln2 = 1.4426950408889634
+log2(1e4) = 13.287712379549449
+1.5e-8*(256+215040) = 0.0032294399999999997  12800*16.8 = 215040.0
+s=2.1: A'_s=5.85e+07 c2=1.125e-05  3.5*c2/(2^(1-s)/12)=0.0010  7A'2^(-s/(s-1))c2^(s/(s-1))/(2^(1-s)/12)=1.0000
+s=2.5: A'_s=9.343e+05 c2=1.964e-05  3.5*c2/(2^(1-s)/12)=0.0023  7A'2^(-s/(s-1))c2^(s/(s-1))/(2^(1-s)/12)=1.0000
+s=3: A'_s=2.762e+05 c2=9.757e-06  3.5*c2/(2^(1-s)/12)=0.0016  7A'2^(-s/(s-1))c2^(s/(s-1))/(2^(1-s)/12)=1.0000
+s=4: A'_s=1.91e+05 c2=1.659e-06  3.5*c2/(2^(1-s)/12)=0.0006  7A'2^(-s/(s-1))c2^(s/(s-1))/(2^(1-s)/12)=1.0000
+s=6: A'_s=6.991e+05 c2=3.739e-08  3.5*c2/(2^(1-s)/12)=0.0001  7A'2^(-s/(s-1))c2^(s/(s-1))/(2^(1-s)/12)=1.0000
+
+== Corollary 9.12 monotonicity for s=2 ==
+26112 - 12800/ln2 = 7645.503476621267
+
+== Proposition 12.1 elementary inequalities ==
+s=1.05: all elementary inequalities hold for 0<a<a*: True
+s=1.5: all elementary inequalities hold for 0<a<a*: True
+s=1.99: all elementary inequalities hold for 0<a<a*: True
+s=2.0: all elementary inequalities hold for 0<a<a*: True
+s=2.5: all elementary inequalities hold for 0<a<a*: True
+s=4.0: all elementary inequalities hold for 0<a<a*: True

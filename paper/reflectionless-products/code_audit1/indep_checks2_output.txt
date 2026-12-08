@@ -1,0 +1,18 @@
+3'. Theorem C, field differences by direct sums (Euler-Maclaurin)
+   beta=0.4 delta=0.3: W(q1)-W(q0)=6.5e-17 W(q2)-W(q0)=8.4e-17 ; control a*1.3: 0.064816
+   beta=0.7 delta=-0.2: W(q1)-W(q0)=2.3e-29 W(q2)-W(q0)=6.5e-29 ; control a*1.3: 0.024118
+   beta=0.2 delta=0.45: W(q1)-W(q0)=1.1e-08 W(q2)-W(q0)=1.1e-08 ; control a*1.3: 0.017765
+4'. Lemma 4.2, beta=0.05 with u = v^(1/beta)
+   max |polylog - integral| = 3.9e-31
+8. Lemma 8.2 / Remark 8.3
+   beta=0.3 Lemma 8.2: max|F(x) - C_beta x| = 1.6e-24
+      j=1 odd poly deg 3: residual at extra points 1.3e-25, leading coeff 1.034533
+      j=2 odd poly deg 5: residual at extra points 1.4e-25, leading coeff 0.7340011
+   beta=0.8 Lemma 8.2: max|F(x) - C_beta x| = 1.7e-07
+      j=1 odd poly deg 3: residual at extra points 2.8e-08, leading coeff 2.219794
+      j=2 odd poly deg 5: residual at extra points 2.9e-08, leading coeff 2.024453
+9. Theorem D
+   N=3 eigenvalues lambda_j = ['0.0', '-2.69037', '-2.69037']
+   N=4 eigenvalues lambda_j = ['0.0', '-2.53905', '-2.8021', '-2.53905']
+   N=3, w=(1,1.1,0.95): |G|=5.9e-31 gaps=['1.031067', '1.007622', '0.9613117']
+   common value of E at atoms (Remark 4.4(b) says 0): ['3.45e-31', '-4.93e-32', '-2.47e-31']

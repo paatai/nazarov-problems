@@ -1,0 +1,75 @@
+Lemma 9.2: exact optimal constants C_sup(nu) = sup_L C(nu,L), all t in R
+s=0.5: A_s=1.066e+03 improved=3.160e+02
+  continuous uniform: C(nu,L=support)=0.3006, sup_L C=0.3018 at L=0.928
+  10 equally spaced equal atoms: C_sup=0.3285
+  100 equally spaced equal atoms: C_sup=0.3049
+  1000 equally spaced equal atoms: C_sup=0.3021
+  3000 equally spaced equal atoms: C_sup=0.3019
+  400 random atomic measures: max C_sup=0.3857
+  hill-climb (16 atoms, 3 restarts): max C_sup=0.4128
+  Cantor ratio 0.333, 2^11 atoms: C_sup=0.3500
+  Cantor ratio 0.450, 2^11 atoms: C_sup=0.3154
+  geometric clusters toward 0: C_sup=0.1307
+s=1.2: A_s=9.060e+03 improved=7.782e+02
+  continuous uniform: C(nu,L=support)=0.7768, sup_L C=0.9107 at L=1.391
+  10 equally spaced equal atoms: C_sup=0.8871
+  100 equally spaced equal atoms: C_sup=0.8988
+  1000 equally spaced equal atoms: C_sup=0.9080
+  3000 equally spaced equal atoms: C_sup=0.9094
+  400 random atomic measures: max C_sup=1.1072
+  hill-climb (16 atoms, 3 restarts): max C_sup=1.1843
+  Cantor ratio 0.333, 2^11 atoms: C_sup=1.0258
+  Cantor ratio 0.450, 2^11 atoms: C_sup=1.0577
+  geometric clusters toward 0: C_sup=0.1408
+s=1.5: A_s=4.129e+04 improved=1.392e+03
+  continuous uniform: C(nu,L=support)=1.4641, sup_L C=2.1456 at L=1.583
+  10 equally spaced equal atoms: C_sup=1.5141
+  100 equally spaced equal atoms: C_sup=1.8961
+  1000 equally spaced equal atoms: C_sup=2.0581
+  3000 equally spaced equal atoms: C_sup=2.0940
+  400 random atomic measures: max C_sup=1.7534
+  hill-climb (16 atoms, 3 restarts): max C_sup=2.1690
+  Cantor ratio 0.333, 2^11 atoms: C_sup=1.4856
+  Cantor ratio 0.450, 2^11 atoms: C_sup=2.2708
+  geometric clusters toward 0: C_sup=0.2777
+s=1.8: A_s=7.170e+05 improved=3.875e+03
+  continuous uniform: C(nu,L=support)=4.3872, sup_L C=9.7106 at L=1.813
+  10 equally spaced equal atoms: C_sup=3.0462
+  100 equally spaced equal atoms: C_sup=4.9437
+  1000 equally spaced equal atoms: C_sup=6.5719
+  3000 equally spaced equal atoms: C_sup=7.1668
+  400 random atomic measures: max C_sup=3.5996
+  hill-climb (16 atoms, 3 restarts): max C_sup=3.7859
+  Cantor ratio 0.333, 2^11 atoms: C_sup=2.2387
+  Cantor ratio 0.450, 2^11 atoms: C_sup=4.5861
+  geometric clusters toward 0: C_sup=0.9609
+s=1.95: A_s=4.835e+07 improved=1.633e+04
+  continuous uniform: C(nu,L=support)=19.3421, sup_L C=62.1415 at L=1.951
+  10 equally spaced equal atoms: C_sup=4.4038
+  100 equally spaced equal atoms: C_sup=8.6162
+  1000 equally spaced equal atoms: C_sup=13.6214
+  3000 equally spaced equal atoms: C_sup=15.9798
+  400 random atomic measures: max C_sup=4.9118
+  hill-climb (16 atoms, 3 restarts): max C_sup=5.5549
+  Cantor ratio 0.333, 2^11 atoms: C_sup=2.9201
+  Cantor ratio 0.450, 2^11 atoms: C_sup=7.8202
+  geometric clusters toward 0: C_sup=1.9804
+
+Remark 9.7(b): N equally spaced equal atoms, C(nu, L=length) for s >= 2 (must be unbounded in N)
+s=2.0: N=8: 2.003, N=32: 3.37, N=128: 4.755, N=512: 6.142, N=2048: 7.528
+s=2.5: N=8: 4.555, N=32: 11.91, N=128: 26.68, N=512: 56.24, N=2048: 115.3
+s=3.0: N=8: 11.07, N=32: 50.48, N=128: 208.4, N=512: 840, N=2048: 3367
+  s=2, N=64: C(nu,1)=4.0625 >= log(N/8)=2.0794
+  s=2, N=512: C(nu,1)=6.1416 >= log(N/8)=4.1589
+  s=2, N=2048: C(nu,1)=7.5279 >= log(N/8)=5.5452
+  s=2.5, N=32: C(nu,1)=11.9076 >= N^(s-2)=5.6569
+  s=2.5, N=512: C(nu,1)=56.2384 >= N^(s-2)=22.6274
+  s=3.0, N=32: C(nu,1)=50.4765 >= N^(s-2)=32.0000
+  s=3.0, N=512: C(nu,1)=840.0396 >= N^(s-2)=512.0000
+
+Lemma 9.4, pointwise (9.5) on random atomic measures in R^3 (ratio must be <= 1):
+  s=0.5: max Y/bound = 0.0991
+  s=1.5: max Y/bound = 0.0275
+  s=1.9: max Y/bound = 0.0152
+  s=2.5: max Y/bound = 0.0076
+  s=3.5: max Y/bound = 0.0025

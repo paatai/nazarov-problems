@@ -1,0 +1,17 @@
+p0 = P(min_[0,1]^2 F > 0) ~ 0.2037 +- 0.0009  (N=200000, grid 41x41)
+   grid-refinement check (81x81, N=50000): 0.2052 +- 0.0018
+b=2: P(F>0 on [0,2]^2) ~ 0.04621 +- 0.00047;  p0^4 = 0.00172  ratio = 26.83
+b=3: P(F>0 on [0,3]^2) ~ 0.00625 +- 0.00018;  p0^9 = 0.00000  ratio = 10341.34
+disc R=  0.3 centre=(0.0,0.0): squares=     4  Steiner bound=      9.2
+disc R=  0.3 centre=(0.37,0.81): squares=     2  Steiner bound=      9.2
+disc R=  1.0 centre=(0.0,0.0): squares=    12  Steiner bound=     18.3
+disc R=  1.0 centre=(0.37,0.81): squares=     8  Steiner bound=     18.3
+disc R=  2.5 centre=(0.0,0.0): squares=    32  Steiner bound=     48.1
+disc R=  2.5 centre=(0.37,0.81): squares=    30  Steiner bound=     48.1
+disc R=  7.3 centre=(0.0,0.0): squares=   208  Steiner bound=    238.6
+disc R=  7.3 centre=(0.37,0.81): squares=   196  Steiner bound=    238.6
+disc R= 20.0 centre=(0.0,0.0): squares=  1340  Steiner bound=   1440.6
+disc R= 20.0 centre=(0.37,0.81): squares=  1340  Steiner bound=   1440.6
+disc R= 55.5 centre=(0.0,0.0): squares=  9912  Steiner bound=  10176.3
+disc R= 55.5 centre=(0.37,0.81): squares=  9900  Steiner bound=  10176.3
+max(count - bound) = -5.23 (must be <= 0)

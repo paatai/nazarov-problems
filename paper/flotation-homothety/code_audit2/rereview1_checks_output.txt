@@ -1,0 +1,15 @@
+h_1 near s=0 (u = s):          -356*u**6/75 + 34*u**4/25 + 1
+h_1 near s=pi/2 (u = pi/2-s):  12*u**6/25 + 6*u**4/25 + 1
+1/rho_1 near phi=0 (tt = phi):          36644*tt**6/1875 - 34*tt**4/25 + 1
+1/rho_1 near phi=pi/2 (tt = pi/2-phi):  -12*tt**6/625 - 6*tt**4/25 + 1
+junction 0:    h_K = h_1(t) on the right, 1/rho_1(pi/2 - t) on the left
+   right: [0, 0, 0, 34/25, 0] (coefficients of t^1..t^5)
+   left:  [0, 0, 0, -6/25, 0]
+junction pi/2: h_K = h_1(pi/2 - t) on the left, 1/rho_1(t) on the right
+   left:  [0, 0, 0, 6/25, 0]
+   right: [0, 0, 0, -34/25, 0]
+   check 1/rho_1(0.05) direct 0.999991790577  series 0.999991805367
+   check 1/rho_1(0.1) direct 0.999880312868  series 0.999883543467
+
+identity h_(T^-1 K)(theta) - 1 = |T^-1 e(theta)|(h_K - h_E)(theta_T), E = TB, T spd with eigenvalues 0.7, 1.6:
+   max |lhs - rhs| over 40 angles = 1.88e-11 (h_(T^-1 K) by maximisation over 400001 boundary points)

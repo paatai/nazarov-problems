@@ -13,9 +13,9 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 72
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 73
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), centers-mean-width (18), chemotaxis-bound (13), convex-body-domination (17),
-cww-constant (17), density-zero-spectrum (15), dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-deviations (17), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16), hinf-large (22, version 2), intersection-twisted (17),
+cww-constant (17), density-zero-spectrum (15), dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), flotation-homothety (13), gef-basins (23), gef-deviations (17), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16), hinf-large (22, version 2), intersection-twisted (17),
 jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), leja-complex (15), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10), phi-symmetric-measures (19),
 nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), packing-cantor-sums (15), polygon-lebesgue (20), polymer-tails (16), quasisymmetry-scale (28, version 2), rademacher-exponent (16), random-sparse-zygmund (18), reflectionless-growth (13), respectable-interior (16), riesz-max-principle (16), rough-burgers (18), sat-composition (13), schwartz-interpolation (20), semi-one-sided (21, version 2),
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (34, version 2), sqg-gradient-growth (15), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), wat-conjecture (12), weak-boundedness (21), zygmund-exponent (18), zygmund-union (16).
@@ -344,7 +344,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Hostile (07:47 PT): no gap; Theorem 9 valid (Lemma 8 unnecessary); fixes F1–F3; Thm 9 / Cor. 10 new AFAWCT (Prop. 2 = Zawalski 2025; cite Meyer–Reisner,
   Balestro–Martini–Teixeira). Blind (07:48 PT): G1–G6 VALID. **VERIFIED → N123 PARTIAL.** Paper drafted (09:05 PT; 13 pp.; md5 4e5ed65a… / 487fa726…); paper audit 2 (09:33 PT): PASS WITH
   FIXES (3: code file name, §1.2 wording, §6.5 'Problem 6.3 with m = 2'); audit 1 (09:38 PT): PASS WITH FIXES (A–E); revision 1
-  done (09:45 PT; md5 fc13e059… / 0e79ef47…; audited draft = commit fd9acd3); confirmations by both auditors running.
+  done (09:45 PT; md5 fc13e059… / 0e79ef47…; audited draft = commit fd9acd3); both confirmations PASS → **paper FINAL** (09:51 PT; 13 pp.).
 - factory-moments (P047-Q2 / N186): constructor A done (07:37 PT; unaudited): (B_α) ⇒ (U_α) (Thm A, modest); separated bumps in (U_α) with E_k ≍ k^{−2α}
   (Thm B: (B_α) not necessary); cusp ∉ (U_α) for 0 < α < 1 (Prop. C) ⇒ no characterisation by (E_k) alone. Hostile (08:18 PT): all valid (8 minor
   fixes); Thm A routine (Taylor), Thm B, Prop. C, Cor. C1 new AFAWCT. Blind (08:24 PT): I1–I4 VALID. **VERIFIED → N186 PARTIAL.** Paper drafted (09:43 PT; 18 pp.; md5 d7664c69… / 486e39e7…); paper audits 1

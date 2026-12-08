@@ -404,7 +404,11 @@ rebuilt the PDF byte for byte and checked every flagged item.
   - New md5 values: `main.tex` fc13e059a9ea1c62dd4c1ab99892e919, `main.pdf` 0e79ef47eaa0e0cfceb559ba99c8df5d; 13 pp.
 
 ## Status
-(History) Version 1: awaiting two independent paper audits (finished 17:07 UTC). Both audits returned PASS WITH FIXES.
+**FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS on `main.tex` md5 fc13e059…, `main.pdf` md5 0e79ef47…, 13 pp.;
+the added proof after Problem 6.3 checked by both). Credit as recorded in `targets/flotation-homothety/AUDIT.md`: Theorem 1.1 (= Theorem 9) and its corollaries
+new as far as we can tell; N123 PARTIAL. Marked final 2026-12-08 09:51 PT.
+
+(History) (History) Version 1: awaiting two independent paper audits (finished 17:07 UTC). Both audits returned PASS WITH FIXES.
 
 (Coordinator, 2026-12-08: `code/test_radon.out` renamed `code/test_radon_output.txt` so that it is tracked (project rule: paper outputs are .txt); content unchanged.)
 

@@ -1,0 +1,2 @@
+audited lines: 607  revised lines: 607
+revised main.tex == audited main.tex + (fixes A-E of AUDIT_paper_1.md) + (REVISIONS change 1): True

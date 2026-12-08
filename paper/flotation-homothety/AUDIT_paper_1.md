@@ -261,3 +261,62 @@ Third-party texts were read in /tmp only.
   has 13 pages.
 - The final log has no warnings, no undefined references or citations, and no over- or underfull boxes. The only "warn"
   string is the `infwarerr` package banner.
+
+## Re-review of revision 1
+
+**Verdict: PASS.** Re-reviewed 2026-12-08, 17:46–17:50 UTC.
+
+The audited version is commit fd9acd3 (`main.tex` 4e5ed65a…, `main.pdf` 487fa726…). Revision 1 has `main.tex`
+fc13e059a9ea1c62dd4c1ab99892e919 (607 lines) and `main.pdf` 0e79ef47eaa0e0cfceb559ba99c8df5d (13 pp.). I read
+`REVISIONS.md` but not `AUDIT_paper_2.md`.
+
+- **Only the listed passages changed.**
+  - `git diff fd9acd3` changes lines 90, 536, 545 and 547 only.
+  - `code_audit1/check_revision1.py` (output in `check_revision1_output.txt`) starts from the audited `main.tex`. It
+    applies fixes A–E with the replacement strings read directly from this report, plus the line-90 sentence quoted in
+    `REVISIONS.md`. The result is identical, character for character, to the revised `main.tex`.
+  - Hence no other statement, proof, constant or number changed. The acknowledgment line is untouched.
+- **Fixes A–E are applied verbatim.**
+  - A: §6.4 now names `code/test_radon_output.txt`. The file exists, and its md5 261cb282… is unchanged.
+  - B: the C³-not-C⁴ labelling is in place. Its expansions match my earlier check in `check_remark61_and_c3_output.txt`.
+  - C and D: the §6.5 wording ("our arguments do not show …", "with $m=2$") is in place.
+- **Fix E, the proof of the "would show" claim, checked completely.**
+  - Setup:
+    - A positive answer gives m, γ and ε_0. The class 𝒞 has the same m, together with α, r, R and M.
+    - The constant C = C(m, r, R) is fixed first. Then η < min{r/2, γ/C}, and ε = min(ε_0, ε_1), where ε_1 is
+      supplied by Corollary 1.4 for this η. The order of choices is not circular.
+  - The ellipse:
+    - Every origin-centred ellipse SB equals TB with T = (SSᵀ)^{1/2} symmetric positive definite (polar
+      decomposition). Then h_E(θ) = |Te(θ)|, with range [λ_min(T), λ_max(T)].
+    - The paper's norm satisfies ‖·‖ ≤ ‖·‖_{C^m}, so ‖h_K − h_E‖ < η < r/2. Together with r ≤ h_K ≤ R this gives
+      spec T ⊂ (r/2, R + r/2) ⊂ [r/2, 2R].
+  - The identity:
+    - h_{AL}(u) = h_L(Aᵀu), and (T⁻¹)ᵀ = T⁻¹. By 1-homogeneity, h_{T⁻¹K}(θ) = |T⁻¹e(θ)| h_K(θ_T).
+    - In the same way h_{T⁻¹E} = h_B = 1 = |T⁻¹e(θ)| h_E(θ_T). Subtracting gives the displayed formula.
+  - The constant:
+    - θ ↦ θ_T is a smooth increasing lift with θ_T' = det T⁻¹/|T⁻¹e|² > 0. The function θ ↦ |T⁻¹e(θ)| is smooth and
+      positive.
+    - By the Leibniz and Faà di Bruno formulas, ‖a·(g∘θ_T)‖_{C^m} ≤ C(T, m)‖g‖_{C^m}, with C(T, m) continuous in T.
+    - The supremum over the compact set {T symmetric : spec T ⊂ [r/2, 2R]} is C(m, r, R) < ∞.
+  - Conclusion:
+    - ‖h_{T⁻¹K} − 1‖_{C^m} < Cη < γ, K is origin-symmetric, and D ∈ (½ − ε, ½) ⊂ (½ − ε_0, ½).
+    - The positive answer, with A = T⁻¹, shows that K is an ellipse.
+  - The proof is complete and correct.
+- **The other auditor's change, §1.2 line 90, is correct.** The sentence now reads: "[ANRSY, Theorem 1.1] does not
+  exclude this: it concerns densities in a fixed compact subinterval of (0, ½), and its proof does not give a
+  neighbourhood of the disc that is uniform as D → ½ (Remark 6.1)."
+  - [ANRSY, Theorem 1.1] (p. 94) is stated for D in a compact interval I ⊂ (0, ½), with γ depending on I.
+  - Remark 6.1 shows that the constant of the proof satisfies c(α) ≤ μ_6² → 0, and the Remark itself concludes that the
+    argument "does not give a neighbourhood of the disc that is uniform as D → ½".
+  - The sentence is consistent with the abstract and with line 81. It covers my optional O1.
+  - O2 was not adopted; it was optional.
+- **Build.**
+  - I copied `main.tex` alone to /tmp and ran four pdflatex passes with `SOURCE_DATE_EPOCH=1796751699` and
+    `FORCE_SOURCE_DATE=1`. All passes exit 0.
+  - The md5 of the result is 0e79ef47eaa0e0cfceb559ba99c8df5d, identical to the repository PDF. The paper has 13 pages.
+  - The final log has no warnings, no undefined references or citations, and no over- or underfull boxes; the only
+    "warn" string is the `infwarerr` banner. The PDF text contains no "??".
+  - `pdfinfo` gives Author "Curated by Paata Ivanisvili" and the same Title; the other fields are empty.
+- **STATUS.md.** The md5 values (lines 32–33 and 404) are `main.tex` fc13e059a9ea1c62dd4c1ab99892e919 and `main.pdf`
+  0e79ef47eaa0e0cfceb559ba99c8df5d, which match. The recorded epoch reproduces the PDF, and the code section names
+  `code/test_radon_output.txt`.

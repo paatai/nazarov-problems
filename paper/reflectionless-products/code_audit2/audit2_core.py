@@ -214,55 +214,11 @@ for w in [[1, 2, 1], [1, 2, 1, 2], [1, 2, 3, 2], [2, 1, 1, 2, 1, 1]]:
 
 # ---------------------------------------------------------------------------------------------------
 section("(5) Proposition G: zero field, Theta = pi cot(pi beta/2) B(beta/2, 1-beta)")
+print("closed forms only here; quadratures in audit2_theta.py and audit2_ell.py")
 for beta in [mp.mpf("0.3"), mp.mpf("0.5"), mp.mpf("0.8")]:
-    lam = beta / 2 - 1
     Theta = mp.pi * mp.cot(mp.pi * beta / 2) * mp.beta(beta / 2, 1 - beta)
-    t = mp.mpf("1.7")
-    V = mp.quad(lambda tau: (t - tau) ** (-beta) * tau ** lam, [0, t]) - mp.quad(
-        lambda tau: (tau - t) ** (-beta) * tau ** lam, [t, 2 * t, mp.inf])
-
-    def e(xx):
-        xx = mp.mpf(xx)
-        lo = max(mp.mpf(0), xx - 1)
-        pts = [lo, xx, xx + 1] if lo < xx else [xx, xx + 1]
-        left = mp.quad(lambda y: (xx - y) ** (-beta) * y ** lam, [lo, xx]) if lo < xx else 0
-        right = mp.quad(lambda y: (y - xx) ** (-beta) * y ** lam, [xx, xx + 1])
-        return left - right
-
-    mp.mp.dps = 20
-    Th_num = mp.quad(lambda xx: e(xx) * xx ** lam, [0, 1, 2, 10, mp.inf])
-    mp.mp.dps = 30
-    logint = mp.quad(lambda u: (1 - u) ** (-beta) * u ** lam * mp.log(1 / u), [0, mp.mpf(1) / 2, 1])
-    print(f"beta={float(beta)}: field V(1.7)={mp.nstr(V,3)}; Theta closed={mp.nstr(Theta,15)}; "
-          f"int e(x)x^lam={mp.nstr(Th_num,12)}; log-integral={mp.nstr(logint,15)}")
-
-# direct evaluation of ell_nu(g) from (2.7) for g = tent_0 - c * tent_2 (half-width 1), J = (-2, 4)
-mp.mp.dps = 18
-for beta in [mp.mpf("0.5"), mp.mpf("0.8")]:
-    lam = beta / 2 - 1
-    Theta = mp.pi * mp.cot(mp.pi * beta / 2) * mp.beta(beta / 2, 1 - beta)
-    m0 = 1 / ((lam + 1) * (lam + 2))
-    m2 = mp.quad(lambda tt: (1 - abs(tt - 2)) * tt ** lam, [1, 2, 3])
-    c = m0 / m2
-
-    def g(tt):
-        return max(0, 1 - abs(tt)) - c * max(0, 1 - abs(tt - 2))
-
-    brk = [0, 1, 2, 3, 4]
-
-    def inner(tt):
-        pts = [p for p in brk if p < tt] + [tt]
-        return mp.quad(lambda tau: (tt - tau) ** (-beta) * (g(tau) - g(tt)) * tau ** lam, pts)
-
-    near = mp.quad(lambda tt: inner(tt) * tt ** lam, brk)
-
-    def kg(tt):
-        return mp.quad(lambda tau: (tt - tau) ** (-beta) * g(tau) * tau ** lam, [0, 1, 2, 3])
-
-    far = mp.quad(lambda tt: kg(tt) * tt ** lam, [4, 8, 30, mp.inf])
-    print(f"beta={float(beta)}: ell_nu(g) from (2.7) = {mp.nstr(near+far,10)} (near {mp.nstr(near,10)}, far {mp.nstr(far,6)}); "
-          f"Theta*g(0) = {mp.nstr(Theta,10)}")
-mp.mp.dps = 30
+    alt = mp.beta(beta / 2, 1 - beta) * (mp.digamma(1 - beta / 2) - mp.digamma(beta / 2))
+    print(f"beta={float(beta)}: Theta = {mp.nstr(Theta,20)}; B*(psi(a+b)-psi(a)) = {mp.nstr(alt,20)}")
 
 # Remark 6.1(a)
 for beta in [mp.mpf("0.3"), mp.mpf("0.7")]:

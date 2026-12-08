@@ -1,0 +1,34 @@
+1. c_{d,s}
+   d=2 s=1.30 direct=2.63062994287787 closed=2.63062994287787 diff=0.00e+00
+   d=3 s=2.50 direct=4.18879020478639 closed=4.18879020478639 diff=0.00e+00
+   d=4 s=3.20 direct=7.92395894952754 closed=7.92395894952754 diff=7.89e-31
+   d=5 s=4.90 direct=5.32772167400235 closed=5.32772167400235 diff=0.00e+00
+2. ratios a/b in Remark 4.1(c)
+   beta=0.299999999999999988897769753748 delta=0.25 a/b=4.5525063675  |A1(zeta)-A1(series)|=5.7e-03
+   beta=0.5 delta=-0.100000000000000005551115123126 a/b=0.47484881146  |A1(zeta)-A1(series)|=1.5e-03
+   beta=0.699999999999999955591079014994 delta=0.400000000000000022204460492503 a/b=29.910588981  |A1(zeta)-A1(series)|=3.0e-05
+3. Theorem C, field differences by direct sums (beta=0.4, delta=0.3)
+   W(q1)-W(q0) = 0.015631  W(q2)-W(q0) = 0.020578
+   control (a*1.3): 0.084155
+4. Lemma 4.2
+   beta=0.05 max|polylog-integral|=1.3e-01  min S on grid=0.0414317
+   beta=0.3 max|polylog-integral|=3.6e-10  min S on grid=0.0517328
+   beta=0.7 max|polylog-integral|=4.9e-24  min S on grid=0.067525
+   beta=0.95 max|polylog-integral|=3.9e-31  min S on grid=0.0767613
+5. Proposition G
+   beta=0.5 Theta=16.4748735  |Theta-logint|=7.5e-07 |Theta-int e x^lam|=4.4e-08  V(lam-.05)=1.462 V(lam+.05)=-1.542
+      quadrature field at t=1.7, gamma=lambda: 1.3e-09
+   beta=0.8 Theta=6.98008052  |Theta-logint|=3.0e-12 |Theta-int e x^lam|=1.2e-13  V(lam-.05)=0.5576 V(lam+.05)=-0.588
+      quadrature field at t=1.7, gamma=lambda: 9.1e-15
+   beta=0.3 Theta=44.7499922  |Theta-logint|=3.7e-03 |Theta-int e x^lam|=3.6e-04  V(lam-.05)=4.524 V(lam+.05)=-4.771
+      quadrature field at t=1.7, gamma=lambda: 3.7e-06
+6. Remark 6.1(a)
+   beta=0.3 diff=9.5e-05
+   beta=0.7 diff=3.5e-10
+7. Fourier coefficients of Phi_1
+   beta=0.3 m=1 |sine-closed|=4.8e-09 |period-closed|=2.9e-28
+   beta=0.3 m=2 |sine-closed|=2.9e-09 |period-closed|=2.9e-28
+   beta=0.3 m=-3 |sine-closed|=2.2e-09 |period-closed|=5.2e-28
+   beta=0.6 m=1 |sine-closed|=2.1e-07 |period-closed|=8.4e-18
+   beta=0.6 m=2 |sine-closed|=1.6e-07 |period-closed|=8.4e-18
+   beta=0.6 m=-3 |sine-closed|=1.3e-07 |period-closed|=8.4e-18

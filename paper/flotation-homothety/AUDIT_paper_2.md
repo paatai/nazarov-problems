@@ -313,3 +313,85 @@ Optional (not required):
 ## 8. Verdict
 
 **PASS WITH FIXES** (Fixes 1–3 of §7).
+
+## Re-review of revision 1
+
+Re-review finished 2026-12-08 17:52 UTC. `REVISIONS.md` was read; `AUDIT_paper_1.md` was not. No git write commands were run.
+Only this section and two scratch files were written: `code_audit2/rereview1_checks.py` (md5 ed3da44098f08da33bde1304b2286a21) and
+its output `code_audit2/rereview1_checks_output.txt` (md5 a9cfb6b6daf24363816986ef3f504735).
+
+**Verdict: PASS.**
+
+Versions compared:
+- Audited draft: commit fd9acd3, `main.tex` md5 4e5ed65a249a6401f3552b3717a6ce6a.
+- Revision 1: `main.tex` md5 fc13e059a9ea1c62dd4c1ab99892e919 and `main.pdf` md5 0e79ef47eaa0e0cfceb559ba99c8df5d, 13 pp. These are
+  the values recorded in STATUS.md (lines 32–33 and 404) and in `REVISIONS.md`.
+
+**Scope of the diff.** `git diff fd9acd3 -- paper/flotation-homothety/main.tex` changes four source lines, 90, 536, 545 and 547.
+This was also confirmed by a line-by-line comparison; the line count is unchanged. The word diff contains exactly the six changes
+listed in `REVISIONS.md` and nothing else. No other statement, proof, number or constant changed. The acknowledgment line (550) is
+unchanged, and the added text contains no company or product names.
+
+**My three fixes.** Each is applied with my exact replacement text, and the old text no longer occurs (checked by string matching):
+- Fix 1, the file name `code/test\_radon\_output.txt` in §6.4. The paragraph is on line 536; my report said 535, but the replacement
+  text identifies the place unambiguously.
+- Fix 2, the §1.2 sentence on [ANRSY, Theorem 1.1], line 90.
+- Fix 3, "Problem~\ref{prob:local} with $m=2$" in §6.5, line 547.
+
+**The other auditor's changes.**
+- **§6.4, regularity of the numerical body (line 536).** The new text says that the body is built by the construction of Example 4.5
+  and is a Radon body with constant 1. It says the proof of Example 4.5 applies except at the junctions, gives the four junction
+  expansions, and concludes that h_K is C³ but not C⁴, which suffices for Lemmas 3.3 and 4.2. Non-ellipticity is seen from the values
+  of k. All of this is correct.
+  - A symbolic computation, including the inverse series of φ₁ for 1/ρ₁, gives the four expressions for h_K at the junctions:
+
+    | junction | side | expression |
+    |---|---|---|
+    | 0 | h₁(t) | 1 + (34/25)t⁴ + O(t⁶) |
+    | 0 | 1/ρ₁(π/2 − t) | 1 − (6/25)t⁴ + O(t⁶) |
+    | π/2 | h₁(π/2 − t) | 1 + (6/25)t⁴ + O(t⁶) |
+    | π/2 | 1/ρ₁(t) | 1 − (34/25)t⁴ + O(t⁶) |
+
+  - These are exactly 1 ± 1.36t⁴ and 1 ± 0.24t⁴ as stated. The coefficients of t, t², t³ and t⁵ vanish on every side, so h_K ∈ C³.
+    The t⁴ coefficients differ, so h_K ∉ C⁴. A direct numerical inversion of φ₁ agrees with the series to the expected O(t⁸).
+  - "The two expressions for 1/ρ are the same functions shifted by π/2" is the Radon relation 1/ρ(φ) = h_K(φ − π/2). So u = 1/ρ is C³
+    across the junctions and (S3) still applies. That is the one place where the proof of Example 4.5 used "identically 1 near the
+    junctions" for smoothness; the other was the unit-circle-arc argument against an ellipse, which the new text replaces.
+  - The replacement of the non-ellipse argument by the k-values is evidence, consistent with the section's status. Non-ellipticity
+    also follows rigorously from h_K ∉ C⁴. Lemmas 3.3 and 4.2 need only h ∈ C² with 𝗋 > 0, so "suffices" is right. All references
+    resolve correctly (Lemma 3.3, Lemma 4.2, Example 4.5).
+- **§6.5, non-C² limits (line 547).** "But these need not have C² support functions" became "but our arguments do not show that these
+  limits have C² support functions, and many Radon bodies do not have them. Examples of the latter …". This removes an unproved claim
+  that such limits occur. The new statement is true: the (4n+2)-gons and the mixed ℓ_p-ℓ_q circles, and their affine images, are
+  Radon bodies without C² support functions. It is consistent with the abstract, §1.6 and the summary sentence of §6.5.
+  - Cosmetic only: "the latter" now occurs in two consecutive sentences with different referents ("Examples of the latter", "The
+    latter curves"). It is still readable, and no fix is needed.
+- **§6.5, the added proof after Problem 6.3 (line 545).** I checked it completely, and it is correct.
+  1. m, γ and ε₀ come from the positive answer. C = C(m, r, R) is fixed before η, so there is no circularity. ε = min(ε₀, ε(η)) is
+     the corollary's value for the class 𝒞 with the same m.
+  2. E = TB with T symmetric positive definite, by polar decomposition of the GL(2) map in the definition of an ellipse centred at
+     the origin.
+  3. h_E(θ) = |Te(θ)|. From ‖h_K − h_E‖ ≤ ‖h_K − h_E‖_{C^m} < η < r/2 (the paper's C^m norm contains the sup norm) and r ≤ h_K ≤ R,
+     the eigenvalues min|Te| and max|Te| lie in (r/2, R + r/2) ⊂ [r/2, 2R]. The sentence uses ‖h_K − h_E‖ < r/2 implicitly, through
+     the choice η < r/2.
+  4. Since T is symmetric, h_{T⁻¹K}(v) = h_K(T⁻¹v). With 1-homogeneity and h_{T⁻¹E} = h_B = 1 this gives the identity
+     h_{T⁻¹K}(θ) − 1 = |T⁻¹e(θ)|(h_K − h_E)(θ_T). Numerically, with T having eigenvalues 0.7 and 1.6 and the trigonometric body of
+     §5A, the identity holds to 1.9e-11 at 40 angles.
+  5. θ ↦ θ_T is a smooth circle diffeomorphism with θ_T' = det(T⁻¹)/|T⁻¹e|². The derivatives up to order m of θ_T and of |T⁻¹e(θ)|
+     are bounded on the compact set of T with eigenvalues in [r/2, 2R]. The Leibniz and Faà di Bruno formulas then give
+     ‖h_{T⁻¹K} − 1‖_{C^m} ≤ C(m, r, R)‖h_K − h_E‖_{C^m} < Cη < γ.
+  6. K ∈ 𝒞 is origin-symmetric, h_{T⁻¹K} ∈ C^m, and D ∈ (½ − ε, ½) ⊂ (½ − ε₀, ½). The positive answer with A = T⁻¹ gives that K is an
+     ellipse.
+
+  The conditional "would show" sentence before it is unchanged and is now proved.
+
+**Build.** A copy of the revised `main.tex` in `/tmp/audit2_rev1` was built with four pdflatex passes, `SOURCE_DATE_EPOCH=1796751699`
+and `FORCE_SOURCE_DATE=1`.
+- Every pass exits 0, and the log has no warning, no undefined reference or citation, and no over- or underfull box.
+- The PDF has md5 0e79ef47eaa0e0cfceb559ba99c8df5d, byte-identical to the committed `main.pdf`, with 13 pages.
+- The metadata is unchanged: Title as before, Author "Curated by Paata Ivanisvili", Subject, Keywords, Creator and Producer empty,
+  and CreationDate 2026-12-08 17:41:39 UTC.
+
+**STATUS.md.** Its md5 values match the files. The inconsistencies about the output file name that I noted in §6 are resolved: the
+code section names `code/test_radon_output.txt` throughout, and `code/test_radon_output.txt` still has md5
+261cb2823850c5972aba6899c0dee9c5.
