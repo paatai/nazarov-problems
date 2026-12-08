@@ -1,0 +1,16 @@
+Fresh compile (paper audit 1), 2026-12-08 22:51 UTC, build dir under /tmp (unique mktemp name)
+source main.tex md5 57bb93b9808f4afaab1162b701f81289; committed main.pdf md5 74c974fa5ed82e2c4b7bc7e498464573
+pdflatex pass 1: exit 0 (nonstopmode, halt-on-error, nice 10, timeout 600)
+pdflatex pass 2: exit 0 (nonstopmode, halt-on-error, nice 10, timeout 600)
+pdflatex pass 3: exit 0 (nonstopmode, halt-on-error, nice 10, timeout 600)
+pdflatex pass 4: exit 0 (nonstopmode, halt-on-error, nice 10, timeout 600)
+main.log lines matching ^!|Warning|undefined|Overfull|Underfull|Rerun: 1 (the package banner of rerunfilecheck only)
+fresh main.pdf md5 ed7ed31823cc05e8ac7a8012c37e1b37
+sizes 444211 444211 | date strings 2 2 | ID arrays 1 1
+raw identical: False | identical after neutralizing dates and /ID: True
+pdftotext of fresh and committed PDF: identical
+Title:           The quasiconformal factorization of Nazarov-Polterovich-Sodin is not uniformly bi-Lipschitz
+Author:          Curated by Paata Ivanisvili
+Creator:         
+Producer:        
+Pages:           14

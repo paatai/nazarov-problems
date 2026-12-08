@@ -1,0 +1,11 @@
+Reruns of code/*.py (paper audit 1), Python 3.12.3, 2 threads, nice 10, timeout 600, in a unique /tmp directory
+Section 9 numbers vs outputs: (a) max |diff| 1.6e-50 (ring, 20 values) and 5.6e-50 (two-level, 6 values); (b) ring within
+1e-6 (real parts 8e-7), control D(1,0.9): -0.970766, two-level <= 3.7e-7, random <= 9.8e-7; (c) Bessel <= 1.1e-14,
+Helmholtz residual <= 2.5e-9, bi-Lipschitz ratios inside [1/L_b, L_b] in all printed cases
+residue_formula.py: exit 0; output vs code/residue_formula_output.txt: identical except runtime lines
+exact_models.py: exit 0; output vs code/exact_models_output.txt: byte-identical
+pv_quadrature.py: exit 0; output vs code/pv_quadrature_output.txt: identical except runtime lines
+beltrami_fft.py: exit 0; output vs code/beltrami_fft_output.txt: identical except runtime lines
+
+beltrami_fft section (1), grid n=2048 on [-8,8)^2: max |err| for N<=16 = 1.3e-4 (N=8, z0=1); N=32: 1.3e-3 (z0=1) -- matches the tolerances stated in Section 9(d)
+beltrami_fft section (2): D(b) and Re(b f'(0)) agree with the table of Section 9(d) to the 3 printed decimals

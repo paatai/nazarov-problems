@@ -1,0 +1,68 @@
+[Ah] 10.1090/ulect/038
+   title: ['Lectures on Quasiconformal Mappings']
+   authors: Lars Ahlfors
+   container: ['University Lecture Series'] vol None issue None pages None year [2006, 7, 14] issued [[2006, 7, 14]] type edited-book
+[AB] 10.2307/1970141
+   title: ["Riemann's Mapping Theorem for Variable Metrics"]
+   authors: Lars Ahlfors; Lipman Bers
+   container: ['The Annals of Mathematics'] vol 72 issue 2 pages 385 year [1960, 9] issued [[1960, 9]] type journal-article
+[AIM] 10.1515/9781400830114
+   title: ['Elliptic Partial Differential Equations and Quasiconformal Mappings in the Plane (PMS-48)']
+   authors: Kari Astala; Tadeusz Iwaniec; Gaven Martin
+   container: [] vol None issue None pages None year [2008, 12, 31] issued [[2008, 12, 31]] type edited-book
+[AM] 10.1137/S0036141093249080
+   title: ['Elliptic Equations in Divergence Form, Geometric Critical Points of Solutions, and Stekloff Eigenfunctions']
+   authors: G. Alessandrini; R. Magnanini
+   container: ['SIAM Journal on Mathematical Analysis'] vol 25 issue 5 pages 1259-1268 year [1994, 9] issued [[1994, 9]] type journal-article
+[Ast] 10.1007/BF02392568
+   title: ['Area distortion of quasiconformal mappings']
+   authors: Kari Astala
+   container: ['Acta Mathematica'] vol 173 issue 1 pages 37-60 year [1994] issued [[1994]] type journal-article
+[GM] 10.1007/BF02788786
+   title: ['Conformality of a quasiconformal mapping at a point']
+   authors: Vladimir Gutlyanskiî; Olli Martio
+   container: ["Journal d'Analyse Mathématique"] vol 91 issue 1 pages 179-192 year [2003, 12] issued [[2003, 12]] type journal-article
+[GO] 10.1007/BF02798768
+   title: ['Uniform domains and the quasi-hyperbolic metric']
+   authors: F. W. Gehring; B. G. Osgood
+   container: ["Journal d'Analyse Mathématique"] vol 36 issue 1 pages 50-74 year [1979, 12] issued [[1979, 12]] type journal-article
+[LM] 10.4310/CDM.2018.v2018.n1.a4
+   title: ['Review of Yau’s conjecture on zero sets of Laplace eigenfunctions']
+   authors: Alexander Logunov; Eugenia Malinnikova
+   container: ['Current Developments in Mathematics'] vol 2018 issue 1 pages 179-212 year [2018] issued [[2018]] type journal-article
+[LMNN] 10.1007/s00222-025-01340-1
+   title: ['The Landis conjecture on exponential decay']
+   authors: A. Logunov; E. Malinnikova; N. Nadirashvili; F. Nazarov
+   container: ['Inventiones mathematicae'] vol 241 issue 2 pages 465-508 year [2025, 8] issued [[2025, 6, 25]] type journal-article
+[LV] 10.1007/978-3-642-65513-5
+   title: ['Quasiconformal Mappings in the Plane']
+   authors: O. Lehto; K. I. Virtanen
+   container: [] vol None issue None pages None year [1973] issued [[1973]] type book
+[MOV] 10.1016/j.matpur.2009.01.010
+   title: ['Extra cancellation of even Calderón–Zygmund operators and quasiconformal mappings']
+   authors: Joan Mateu; Joan Orobitg; Joan Verdera
+   container: ['Journal de Mathématiques Pures et Appliquées'] vol 91 issue 4 pages 402-431 year [2009, 4] issued [[2009, 4]] type journal-article
+[NPS] 10.1353/ajm.2005.0030
+   title: ['Sign and area in nodal geometry of Laplace eigenfunctions']
+   authors: Fëdor Nazarov; Leonid Polterovich; Mikhail Sodin
+   container: ['American Journal of Mathematics'] vol 127 issue 4 pages 879-910 year [2005, 8] issued [[2005, 8]] type journal-article
+[Pom] 10.1007/978-3-662-02770-7
+   title: ['Boundary Behaviour of Conformal Maps']
+   authors: Christian Pommerenke
+   container: ['Grundlehren der mathematischen Wissenschaften'] vol None issue None pages None year [1992] issued [[1992]] type book
+[Sh] 10.5186/aasfm.2018.4359
+   title: ['Conformality of quasiconformal mappings at a point, revisited']
+   authors: Mitsuhiro Shishikura
+   container: ['Annales Academiae Scientiarum Fennicae Mathematica'] vol 43 issue None pages 981-990 year [2018, 8] issued [[2018, 8]] type journal-article
+[Str] 10.1007/978-3-662-02414-0
+   title: ['Quadratic Differentials']
+   authors: Kurt Strebel
+   container: [] vol None issue None pages None year [1984] issued [[1984]] type book
+
+arXiv API (export.arxiv.org), latest versions:
+  2007.07034v1 | The Landis conjecture on exponential decay
+  1908.01639v1 | Review of Yau's conjecture on zero sets of Laplace eigenfunctions
+  0802.1185v2 | Extra cancellation of even Calderon-Zygmund operators and quasiconformal mappings
+  math/0402412v2 | Sign and area in nodal geometry of Laplace eigenfunctions
+  1802.09137v2 | Conformality of quasiconformal mappings at a point, revisited
+  2607.04051v1 | $L^p$-Extremal Teichmüller mappings between Riemann surfaces are diffeomorphisms

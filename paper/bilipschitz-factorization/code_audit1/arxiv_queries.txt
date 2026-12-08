@@ -1,0 +1,35 @@
+all:quasiconformal AND all:Lipschitz  -> 84 hits
+      2611.03532v1 | Weakly Lipschitz mappings in higher dimensions
+      2611.00860v1 | Harmonic Quasiconformal Mappings in the BMO-Teichmüller space
+      2610.14236v3 | Quasiconformal uniformization and extension for planar trees
+      2609.32891v1 | Characterizations and boundary regularity of continuous preservers of Carleson interpolating sequences
+      2609.31212v1 | An all-dimensional Lewy theorem for pluriharmonic mappings via Milnor monodromy
+      2609.05107v2 | Monotonicity formulas in positively curved settings with applications to two-phase free boundary problems
+      2608.15794v1 | Extremal mappings of tori, Teichmüller potentials and symmetric-space distance
+      2608.11948v3 | Local and global invertibility of pluriharmonic mappings
+abs:quasiconformal AND abs:eigenfunction  -> 1 hits
+      2505.04774v2 | Unique continuation properties for the continuous Anderson operator in dimension 2
+abs:"Nazarov" AND abs:"Polterovich" AND abs:"Sodin"  -> 2 hits
+      2609.11444v2 | Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions
+      1408.7101v2 | Nodal sets and growth exponents of Laplace eigenfunctions on surfaces
+abs:quasiconformal AND abs:"bi-Lipschitz" AND abs:eigenfunction  -> 0 hits
+abs:quasiconformal AND abs:Lipschitz AND abs:"Schrodinger"  -> 0 hits
+abs:"stream function" AND abs:quasiconformal AND abs:"critical points"  -> 0 hits
+abs:Beltrami AND abs:"bi-Lipschitz" AND abs:"critical point"  -> 0 hits
+abs:"Beurling transform" AND abs:polynomial AND abs:"harmonic number"  -> 0 hits
+abs:"Teichmuller" AND abs:"bi-Lipschitz" AND abs:"quadratic differential"  -> 0 hits
+abs:"positivity set" AND abs:quasiconformal  -> 0 hits
+abs:"double logarithm" AND abs:eigenfunction  -> 2 hits
+      0807.2339v2 | Magnons and BFKL
+      hep-ph/0005085v3 | Form Factors and QCD in Spacelike and Timelike Region
+abs:"local asymmetry" AND abs:eigenfunction  -> 1 hits
+      math/0402412v2 | Sign and area in nodal geometry of Laplace eigenfunctions
+abs:"sign and area"  -> 8 hits
+      2611.02903v2 | Maswao: An automatically collected, prepared, and benchmarked dataset for South African Sign Language
+      2610.32401v1 | MIACE and Monotone Tracking: Exact Tuning for First-Order Plants and Positive Cascades with Pure Delay
+      2610.09754v1 | Coupled Dirac-harmonic maps from closed spin tori
+      2603.23946v2 | Heintze-Karcher and Reverse Alexandrov-Fenchel Inequalities via Focal Geometry
+      2310.05459v1 | A Sobolev gradient flow for the area-normalised Dirichlet energy of $H^1$ maps
+      2205.13747v3 | Inferring Quadrupolar Dynamo Mode from Sunspot Statistics
+      1808.00312v1 | On a hierarchical control strategy for multi-agent formation without reflection
+      math/0409528v1 | Magnetic Rigidity of Horocycle flows
