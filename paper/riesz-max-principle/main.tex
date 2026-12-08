@@ -71,7 +71,7 @@ The answer to this question is `yes' in the range $s\in(0,1)\cup[d-1,d)$. The an
 The motivation comes from the geometry of measures with bounded Riesz transforms. Eiderman and Nazarov \cite[\S1]{EN18}: ``The obstacle for extension of this result to all noninteger $s$ between 1 and $d-1$ is the lack of the maximum principle.'' Jaye, Nazarov and Volberg \cite[\S1]{JNV13}: ``However, in another part of the argument we will make use of a certain maximum principle for the Riesz transform with $s\geq d-1$ (see Proposition 6.8), and we do not know if some analogue of this result is available for $s<d-1$.'' Nazarov, Tolsa and Volberg \cite[\S1]{NToV14}: ``The main limitation of our approach, which doesn't allow us to extend our result to codimensions greater than $1$, comes from the reliance of the [ENV] scheme on a certain maximum principle, of which no analogue is known in codimensions higher than $1$.'' Tolsa \cite[\S4]{Tol26}, after the David--Semmes question for integers $1<n<d-1$: ``The main obstacle to answer this question by the same techniques as in [NToV] is the absence of a suitable maximum principle for functions of the form $\mathcal R^n\eta$ for $n<d-1$.''
 
 \subsection{The precise question}\label{sec:precise}
-Throughout, $d\ge2$, $0<s<d$, $K(x)=K_s(x)=x|x|^{-s-1}$, and $R^s\mu(x)=\int K(y-x)\dd\mu(y)$. (The convention $K*f=-R^s(f\,dm_d)$ of \cite{Jay17} is irrelevant for $|\cdot|$.) Let
+Throughout, $d\ge2$, $0<s<d$, $K(x)=K_s(x)=x|x|^{-s-1}$, and $R^s\mu(x)=\int K(y-x)\dd\mu(y)$. (Jaye writes $K*f$, which equals $-R^s(f\,dm_d)$; the sign plays no role here.) Let
 \[
 \cA_d=\{\mu=\varrho\,dm_d:\ \varrho\ge0\text{ continuous with compact support},\ \varrho\not\equiv0\},
 \]
@@ -113,7 +113,7 @@ Let $d\ge2$, let $1\le m\le d-1$ be an integer and $0<s<m$. Then $\Cst(d,s)\ge\r
 \end{thmL}
 
 \begin{thmL}{C}[curvature boost]\label{thm:C}
-Let $d\ge2$, let $1\le m\le d-1$ be an integer and $0<s<m$. Then $\Cst(d,s)\ge(1+\rho_m(s)^2)^{1/2}$. In particular $\Cst(3,1)\ge(1+\pi^2/4)^{1/2}=1.86209\ldots$, and for $m-1\le s<m$, $m\ge2$, no planar measure on an $m$-plane comes within the factor $(1+\rho_m(s)^{-2})^{1/2}$ of $\Cst(d,s)$.
+Let $d\ge2$, let $1\le m\le d-1$ be an integer and $0<s<m$. Then $\Cst(d,s)\ge(1+\rho_m(s)^2)^{1/2}$. In particular $\Cst(3,1)\ge(1+\pi^2/4)^{1/2}=1.86209\ldots$. For $m\ge2$ and $m-1\le s<m$, the ratios of planar measures on $m$-planes, which are less than $\rho_m(s)$ by Theorem~\ref{thm:A}, stay below this bound, so planar measures are not extremal.
 \end{thmL}
 
 The construction for Theorem~\ref{thm:C} places the extremal planar profile of Theorem~\ref{thm:A}, scaled down, at the pole of a round $m$-sphere carrying its uniform measure. The field of the uniform measure is normal to the sphere. On the support the two fields are orthogonal, while just above the pole they are parallel.

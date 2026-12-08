@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (21), sqg-gradient-growth (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
+- hinf-large (N140): writer running (bc-f2f627c6…).
 - tsirelson-moderate (N077): writer running (bc-009384e7…).
 - riesz-max-principle (N047): writer running (bc-9e8aadd9…).
 - sphere-skeletons version 2 (N069 second pass: Lemma P for N = 3, dumbbell excluded): writer running (bc-21706606…).
@@ -170,7 +171,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - hinf-large (P014-Q2 / N140, is H^∞ large in H²?): constructor A (16:55 PT; unaudited) claims the full answer YES (‖F‖_∞ < 143β^{−4};
   disc algebra large too; via anti-analytic partial minimization of Nazarov's functional). Hostile (17:24 PT): no fatal error; main
   theorems VALID (fixes expository; the conditional exponent-2 reading of §6.2 is wrong); new AFAWCT (ψ_j = z^j: Kislyakov 1981). Blind
-  (17:29 PT): all five VALID (H1 with 121.7β^{−4}). **VERIFIED → N140 SOLVED in repo.** Paper writer: launching (paper/hinf-large/).
+  (17:29 PT): all five VALID (H1 with 121.7β^{−4}). **VERIFIED → N140 SOLVED in repo.** Paper writer (paper/hinf-large/): bc-f2f627c6… running.
 
 ## Thirteenth wave (launched 14:08 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h; plus one follow-up constructor B)
 - riesz-max-principle (P118-Q1 / N047, maximum principle for s-Riesz transforms, 1 ≤ s < d − 1): constructor A (15:58 PT; unaudited): not refuted;
