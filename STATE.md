@@ -21,7 +21,8 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (34, version 2), sqg-gradient-growth (15), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), wat-conjecture (12), weak-boundedness (21), zygmund-exponent (18), zygmund-union (16).
 
 ## Papers in progress
-- hinf-large version 2 (N140 second pass: exponent 2, C ≤ 27.1β^{−2}; real-part sharpness): writer running (bc-8dfd76fd…).
+- hinf-large version 2 (N140 second pass): v2 drafted (03:31 PT; 22 pp.; v1 = commit 87ee307); v2 paper audits 1 (bc-4340417e…), 2 (bc-a61700ba…)
+  running.
 - semi-one-sided version 2 (N134 second pass): v2 drafted (03:01 PT; 21 pp.; v1 = commit e1a545c); v2 audit 1 (03:24 PT): PASS WITH FIXES
   (no error; all §9 proofs hold with the stated constants; translation in §9.3; Egidi–Veselić citation; "half the length"); v2 audit 2 (03:28 PT):
   PASS WITH FIXES (arcs only with length-dependent constants in abstract/§1.6/§10). v2 revision 1 applied by the coordinator; confirmation running.
@@ -161,7 +162,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - hinf-large (N140): constructor B done (02:10 PT; unaudited): exponent 2, C_*(β) ≤ 27.1β^{−2}; real-part form exactly of order β^{−2}
   (lower bound 0.675β^{−2} − 0.451). Blind B (02:38 PT): E1–E4 VALID, even K = π√6 ≈ 7.7 (Euler–Lagrange L² identity; constructor's
   27.09 not reproduced). Hostile B (02:45 PT): Thm B.3 VALID (27.0848 recomputed; credits to Nazarov's L^p functional); exponent 2 new
-  AFAWCT. **VERIFIED (second pass).** Paper version 2 writer (bc-8dfd76fd…): running.
+  AFAWCT. **VERIFIED (second pass).** Paper v2 drafted (03:31 PT; 22 pp.); v2 paper audits running.
 
 ## Sixteenth wave (launched 20:36 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
 - semi-one-sided (P005-Q5 / N134, semi-one-sided uniqueness without the logarithmic factor): constructor A (22:07 PT; unaudited): Q5 open;

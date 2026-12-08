@@ -67,3 +67,62 @@ These add or change content, so they are declined as instructed.
 | Audit 2 re-review optional polish | Remark 4.11 | "gives" → "would give" (twice), for the unverified constants 77.47 and 121.7β^{−4} |
 
 `main.tex` md5 df07c301bc917646a219f4cb878d718e; `main.pdf` md5 7eb603f0c08e91eb52ebacb10092415d (15 pp.; clean build).
+
+## Version 2
+
+- **Base:** version 1 after revision 2: `main.tex` md5 df07c301bc917646a219f4cb878d718e, 680 lines; `main.pdf` md5
+  7eb603f0c08e91eb52ebacb10092415d, 15 pp.
+- **Version 2:** `main.tex` md5 de8f32928bd39f44741b6f163efc6544, 974 lines; `main.pdf` md5 cd0c7e0de3134eb4cd6f42dfa189a020,
+  22 pp.
+- **Build:** four pdflatex passes, with no warnings, no undefined references and no over- or underfull boxes. Auxiliary files
+  removed. The title, the author line, the PDF Author field, the acknowledgment line and the bibliography are unchanged.
+- **Content:** bounds of order β⁻² (Theorems 1.8 and 1.9), the matching lower bound for the real-part form (Proposition 1.10),
+  and the consistency updates they require. The statements and proofs of version 1 are kept, and Theorem 1.2 (143β⁻⁴) stays.
+  Sources, credits, the items beyond the double-verified list and the fixes F1–F9 of hostile audit B are recorded in `STATUS.md`,
+  part "Version 2".
+
+### Numbering
+| Version 1 | Version 2 |
+|---|---|
+| — | §1.4 Exponent 2: Theorems 1.8, 1.9, Proposition 1.10 |
+| §1.4 The method, §1.5 What does not work, §1.6 Related work and credit, §1.7 Notation | §1.5, §1.6, §1.7, §1.8 |
+| — | §9 Exponent 2: Lemmas 9.1–9.4, Corollary 9.5, Lemmas 9.6, 9.7, Theorems 9.8, 9.9, Lemma 9.10, Corollary 9.11, Lemma 9.12; displays (9.1), (9.2) |
+| §9 Open problems: Problem 9.1, Remarks 9.2–9.5, display (9.1) | §10 Open problems: Problem 10.1, Remarks 10.2–10.5, display (10.1); new Remark 10.6 |
+
+All other numbers (§§1.1–1.3, §§2–8, Appendix A) are unchanged. The labels are unchanged, so cross-references follow
+automatically.
+
+### Changes by location (version 2 numbering)
+| Location | Change |
+|---|---|
+| Abstract | "F can be chosen with ‖F‖_∞ ≤ 143β⁻⁴" → "A first argument gives F with ‖F‖_∞ ≤ 143β⁻⁴; a refinement gives ‖F‖_∞ ≤ 27.09β⁻², and a variant of it gives ‖F‖_∞ ≤ π√6β⁻² < 7.70β⁻²." Disc algebra: "with the same bound" → "with bounds of the same orders". Non-uniform form: π/2 and a_j‖ψ_j‖_*⁴/91 → π√6/2 and a_j‖ψ_j‖_*²/2. "built from outer functions" dropped. New sentence on testing the first-order condition against bounded analytic functions (weak L² and L² bounds, uniform in the regularization). The sentence on BMOA and H^p is dropped. New: the order β⁻² is optimal for the conclusion \|Re(F,ψ_j)\| ≥ a_j. The order of growth lies between β⁻¹ and β⁻² (was β⁻⁴). |
+| §1.3, paragraph after Prop. 1.6 | "in particular we do not prove that 3πβ⁻² is an admissible constant in Theorem 1.2" → "in particular, Proposition 1.6 does not show that 3πβ⁻² is an admissible constant in Theorem 1.2. Theorem 1.9 below gives the smaller constant π√6β⁻² by a different argument." |
+| §1.3, after Prop. 1.7 | "So 1.144β⁻¹ < C_*(β) < 143β⁻⁴; Subsection 1.4 improves the upper bound to the order β⁻². By (c), …" |
+| §1.4 (new) | Definition of C_*^{Re}(β); Theorem 1.8; Theorem 1.9; Proposition 1.10; the display 1.144β⁻¹ < C_*(β) ≤ C_*^{Re}(β) ≤ π√6β⁻²; a paragraph on the modulus form. The "Scope" paragraph is moved here from the end of §1.3; it now also says that Theorem 1.8 gives a uniform constant of Nazarov's order β⁻², and that the order of growth lies between β⁻¹ and β⁻² (was β⁻⁴). |
+| §1.5 | "The minimizers are controlled …" → "In the proof of Theorem 1.2 the minimizers are controlled …"; "the source of the exponent 4 instead of Nazarov's 2" → "the source of the exponent 4 in Theorem 1.2". New paragraph: the identity of Lemma 9.3, the weak-L² and L² bounds, the norming function as test function without cutoff, and the functionals Φ_{α,s} with the credit to Nazarov's functional for L^p. |
+| §1.7 | Two sentences added before the novelty sentence: the profile of Φ_{α,s} is that of Nazarov's functional for L^p (Part 2, lines 410–442; s = 1, α = 1 − 2/p); Proposition 1.10 is known in substance (Nazarov's Remark 1, lines 335–370, transferred as in Prop. 1.7(b); the new point is the bound (3/(2n))^{1/2} for the dual norms). The novelty sentence ("As far as we can tell, … are new") now lists Theorems 1.2, 1.3, 1.4, 1.8 and 1.9. |
+| Remark 4.10 | "If … were attained …, the argument … would show …; … and we do not know whether the infimum is attained. We neither claim nor use this." → "If … is attained …, the argument … shows …". New: for ‖f‖₂ ≤ 1 the minimizers are bounded in L² uniformly in λ (Corollary 9.5), so a weak limit point attains the infimum. "We do not use this." |
+| Remark 4.11 | Last sentence added: "Theorems 1.8 and 1.9 give bounds of the better order β⁻² by a different argument (Section 9)." |
+| Remark 6.1(a) | ", or π√6 < 7.70 by Theorem 1.9" appended. |
+| Remark 6.2 | Last sentence added: "With Theorem 1.8 in place of Theorems 1.2 and 1.3, the bound becomes Cβ⁻²log²(e/β)." |
+| Remark 7.2 | Last sentence added: "Admissible constants of order β⁻² in Theorem 1.2 are given by Theorems 1.8 and 1.9, by a different argument." |
+| §8, end | Proof of Proposition 1.10. |
+| §9 (new) | §9.1 the functionals Φ_{α,s} (Lemma 9.1, transfer Lemma 9.2, credit); §9.2 the first-order condition tested on H^∞ (Lemma 9.3, Lemma 9.4, Corollary 9.5); §9.3 the moment bound (σ_α, quadrature and Riemann sums, Lemma 9.6); §9.4 proof of Theorem 1.8 (Lemma 9.7, Theorems 9.8, 9.9); §9.5 an L² bound and the proof of Theorem 1.9 (Lemma 9.10, Corollary 9.11, Lemma 9.12). |
+| §10, introduction | "Theorem 1.2 answers" → "Theorems 1.2 and 1.8 answer"; "the sharp constant" → "the order of growth of the best constant". The display now reads 1.144β⁻¹ < C_*(β) ≤ C_*^{Re}(β) ≤ π√6β⁻² and C_*^{Re}(β) > 0.675β⁻² − 0.451. The BMOA sentence is dropped. New: Nazarov's lower bound transfers to C_*^{Re}(β) (Proposition 1.10), so an order better than β⁻² for C_*(β) needs an argument outside the real-part form (Remark 10.6). The last sentence also says how Section 9 removes the exponent 4. |
+| Problem 10.1 | "is C_*(β) ≤ Cβ⁻², as in Nazarov's theorem (1.2) for real L^∞?" (answered by Theorem 1.8) → "does β²C_*(β) tend to 0 as β → 0, and is βC_*(β) bounded?" |
+| Remark 10.2 | "We do not know whether functions like u can occur as minimizers." → Section 9 supplies such information: by Lemma 9.4(b), ∫(\|g\| arctan\|g\|)² dm ≤ π²/2 for minimizers with ‖f‖₂ ≤ 1, while u gives more than 5.29 when ℓ ≤ 1/25 (in particular when ε ≤ 0.008), so for such r the function u is not a minimizer. |
+| Remark 10.3 | Title "A conditional bound of order β⁻²" → "Bounds of order β⁻² from L² bounds". "We do not know whether such an S exists." is deleted; "controls" → "alone controls". The last sentence (on the numerical experiments) is replaced by: "Such an S exists": S = 16 + 2c₂ (Corollary 9.5) gives (π/2)(17 + 2c₂)β⁻² < 30.3β⁻²; S = 6 (Corollary 9.11) gives (7π/2)β⁻² < 11β⁻²; rescaling the amplitudes gives π√6. |
+| Remark 10.5 | Added: "Theorems 1.8 and 1.9, which are stated in the real-part form, improve 143 to 27.09 and to 7.70." |
+| Remark 10.6 (new) | Real signs and complex phases. The conclusion is worded "This suggests, but does not prove, …" (hostile fix F5). |
+| Appendix A, "Minimizers" | "This is weak evidence, on one family only, for the hypothesis of Remark 9.3." → "These values are consistent with Corollary 9.11, which gives ‖g‖₂² ≤ 3‖f‖₂² for λ > 0." |
+| Appendix A, "Section 9" (new) | `code/check_v2.py` (Lemma 9.4(a), (b), Lemma 9.6 and Corollary 9.11 in a discrete model on 1024 grid points) and the pipeline of constructor B (§8.2). |
+
+### Code
+New: `code/constants_v2.py` with `code/constants_v2_output.txt` (constants of §9.3, Lemma 9.10, Remarks 10.2, 10.3,
+Proposition 1.10), and `code/check_v2.py` with `code/check_v2_output.txt` (evidence for Lemmas 9.4, 9.6 and Corollary 9.11).
+`code/constants.py` and its output are unchanged. Both new scripts were rerun after the last edit and reproduce their outputs.
+
+### Hostile audit B, fixes F1–F9
+F1 Lemma 9.1(ii); F2 and F3 §1.7 (and §1.5, §9.1 for F3); F4 Theorem 1.8(a) (13.543); F5 Remark 10.6; F6 orders written out, no
+undefined exponent symbol; F7 §9.3; F8 not applicable (the constructor's Remark B.6 is not used); F9 Lemma 9.4(b), Corollary 9.5
+and Remark 10.3. Details in `STATUS.md`.

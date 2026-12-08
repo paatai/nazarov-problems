@@ -236,3 +236,49 @@ follows blind Proposition 6 and is correct.
 - The published texts of [Ko] and [EV] were not accessible, so the statements were checked in the authors' arXiv versions.
 - The search for an earlier statement of Theorem E was limited to the cited sources and their references. The paper's hedged wording
   ("as far as we can tell", "may be known to experts") is appropriate.
+
+## Re-review of version 2, revision 1
+
+**Verdict: PASS.** All three of my required fixes (M1, C1, P1) are correctly applied. The other audit's scope qualifications are
+accurate. Nothing else changed in the paper, and the build is clean.
+
+Re-reviewed files (commit `41b2fce`): `main.tex` md5 5082bc3013f94738230855b9a402ee97 (912 lines) and `main.pdf` md5
+c3139111112bf76b69a04c44754cb357 (21 pp.).
+
+Base: the first version-2 draft, `main.tex` md5 1d83ab3d4714d534e0fc1d85f93cc9db (commit `fba5abd`). The commit `4f9b0f8` named in
+the request is not in this clone, so the diff was taken against `fba5abd`, whose `main.tex` has the md5 given in the request. I read
+`REVISIONS.md` ("Version 2, revision 1") but not the other version-2 audit.
+
+1. **Only the six listed passages changed.** `git diff fba5abd 41b2fce -- paper/semi-one-sided/main.tex` has six one-line hunks:
+   l. 58 (abstract), l. 208 (§1.3), l. 238 (§1.6), l. 789 (§9.3), l. 792 (Remark 9.4) and l. 851 (§10). The line count is unchanged.
+   A token-level diff of each line shows changes only in the phrases listed in `REVISIONS.md`. No theorem statement, constant or
+   proof changed, and all label numbers and their page references are identical to my build of the draft.
+2. **M1 (l. 789): applied verbatim.** "If $E$ is an interval of length $a$, we may assume, after translating $f$, that
+   $E\subset[-\frac a2,\frac a2]$; then $\hat f_E$ is entire of exponential type $\pi a$ …".
+3. **C1 (l. 792): applied, with the same content as my replacement text.** "Egidi and Veselić [EV, Theorem 4.1 and Remark 4.2]
+   state this inequality … on the right, referring to Kovrijkine's work [Ko] for the proof; they remark that they could reproduce
+   the proof only with this extra factor 2 in the exponent." This matches arXiv:1609.07020v6: Theorem 4.1 is introduced with "where
+   we refer for a proof", and Remark 4.2(3) gives the factor-2 caveat.
+4. **P1 (l. 208): applied verbatim.** "which preserve smallness on an arc of half the length".
+5. **Scope qualifications from the other audit: accurate.**
+   - **Abstract.** "when $F$ contains an arc of fixed length (with constants depending on its length) or a comb of equally spaced arcs
+     (with absolute constants)". Theorem E(i) gives (L\*) with $C=\sqrt2e/\ell$ and $\vartheta=\ell/2$. Theorem E(ii) gives
+     $C=2\sqrt2e$ and $\vartheta=\frac14$, independent of $M$ and $\alpha$.
+   - **§1.6 and §10.** "when $F$ contains a comb, and when $F$ contains an arc of length bounded below, with constants depending on
+     that bound (Theorem E)". An arc of length $\ge\ell_0$ contains one of length $\ell_0$, so Theorem E(i) with $\ell_0$ gives
+     constants that depend only on $\ell_0$.
+   - **Other mentions.** The remaining unqualified ones make no claim of absolute constants and are consistent with the new wording:
+     §1.4, l. 230 ("removes every head without a logarithm"); Remark 8.2, l. 720 ("covers this head"); and §9.4, l. 847 ("an arc of
+     length bounded below"). Optionally, l. 847 could also get "with constants depending on that bound", for uniformity.
+6. **Build.** I built a /tmp copy with three pdflatex passes; all exit 0. There are no warnings, no undefined references or
+   citations, no over- or underfull boxes and no rerun request. The result has 21 pages and 526077 bytes, and its extracted text is
+   identical to that of the committed `main.pdf`. The two PDFs differ in 70 bytes only: the creation and modification dates and the
+   document ID. pdfinfo gives Author "Curated by Paata Ivanisvili", with Creator and Producer empty.
+7. **Hygiene.** The author line (l. 52), `pdfauthor` (l. 5) and the acknowledgment (l. 863) are unchanged. The acknowledgment is
+   byte-identical to the mandated sentence, and names of technology companies or AI labs occur only in that line.
+8. **`STATUS.md`.** The section "Version 2: status" (l. 368–369) gives `main.tex` 5082bc3013f94738230855b9a402ee97 and `main.pdf`
+   c3139111112bf76b69a04c44754cb357, 21 pp. Both match the files.
+   - Housekeeping, not blocking: the header of "# Version 2" (l. 244–247) still says "awaiting two independent paper audits". It also
+     lists the first-draft md5 values without marking them as the first draft. The status section at the end is current.
+
+My optional items O1–O6 were not taken. They remain optional.

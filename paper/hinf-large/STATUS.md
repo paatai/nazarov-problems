@@ -169,7 +169,7 @@ written 02:00 UTC; no git operations performed). The paper is not final.
 
 # Version 2 (exponent 2)
 
-Written 2026-12-08, finished 11:25 UTC by the system clock; no git operations performed. The v1 record above (FINAL; `main.tex`
+Written 2026-12-08, finished 11:32 UTC by the system clock; the writer performed no git operations. The v1 record above (FINAL; `main.tex`
 df07c301…, `main.pdf` 7eb603f0…, 15 pp.) is kept as it was. Version 2 edits `main.tex` in place.
 
 - Paper: `main.tex` / `main.pdf`, **22 pp.**, same title. Author line and PDF Author "Curated by Paata Ivanisvili"; Creator and
@@ -178,8 +178,8 @@ df07c301…, `main.pdf` 7eb603f0…, 15 pp.) is kept as it was. Version 2 edits 
 - Build: four pdflatex passes (final build 11:28 UTC); no warnings, no undefined references, no over- or underfull boxes.
   Auxiliary files removed.
 - **md5 (version 2): `main.tex` de8f32928bd39f44741b6f163efc6544 (974 lines); `main.pdf` cd0c7e0de3134eb4cd6f42dfa189a020.**
-- Numbering: new §1.4 "Exponent 2" (Theorems 1.8, 1.9, Proposition 1.10) and new §9 "Exponent 2" (Lemmas 9.1–9.7, Theorems 9.8–9.9,
-  Lemma 9.10, Corollary 9.11, Lemma 9.12). The old §1.4–§1.7 are now §1.5–§1.8; the old §9 is now §10 (Problem 10.1, Remarks
+- Numbering: new §1.4 "Exponent 2" (Theorems 1.8, 1.9, Proposition 1.10) and new §9 "Exponent 2" (Lemmas 9.1–9.4, Corollary 9.5,
+  Lemmas 9.6, 9.7, Theorems 9.8, 9.9, Lemma 9.10, Corollary 9.11, Lemma 9.12). The old §1.4–§1.7 are now §1.5–§1.8; the old §9 is now §10 (Problem 10.1, Remarks
   10.2–10.5, new Remark 10.6). The proof of Proposition 1.10 is at the end of §8.
 - Sources: `targets/hinf-large/constructor_B.md` (Lemma B.1, Corollary B.2, Theorem B.3, Lemma B.4, Corollaries B.4 and B.5,
   Proposition B.10, §7(c), §8.2), `audit_hostile_B.md` (fixes F1–F9, Remark B.9, literature), `blind_reconstruction_B.md`
@@ -255,10 +255,9 @@ df07c301…, `main.pdf` 7eb603f0…, 15 pp.) is kept as it was. Version 2 edits 
 ## Version 2: fixes of hostile audit B
 F1: Lemma 9.1(ii), Hessian ω(0)I = I at 0. F2: §1.7, credit for Proposition 1.10. F3: §1.5, §1.7 and §9.1, credit for the L^p
 profile. F4: 13.543 in Theorem 1.8(a). F5: Remark 10.6, conclusion labelled as not proved. F6: no undefined exponent symbol; the
-orders are written out ("between β⁻¹ and β⁻²", "exact order β⁻²"). The κ in Remark 6.2 is v1 text and a local quantity, defined
-there as κ = C₁δ. F7: §9.3 (quadrature, Riemann-sum upper bounds, the order needs
-only σ_α < ∞). F8: optional and not applicable (it concerns the constructor's Remark B.6, which the paper does not use). F9:
-Lemma 9.4(b), Corollary 9.5 and Remark 10.3.
+orders are written out ("between β⁻¹ and β⁻²", "exact order β⁻²"); the κ in Remark 6.2 is v1 text and a local quantity, defined
+there as κ = C₁δ. F7: §9.3 (quadrature, Riemann-sum upper bounds, the order needs only σ_α < ∞). F8: optional and not applicable
+(it concerns the constructor's Remark B.6, which the paper does not use). F9: Lemma 9.4(b), Corollary 9.5 and Remark 10.3.
 
 ## Version 2: weakened or not included
 - Nothing from version 1 is weakened. Theorems 1.2–1.4 and 5.1, Propositions 1.6 and 1.7 and their proofs are unchanged.

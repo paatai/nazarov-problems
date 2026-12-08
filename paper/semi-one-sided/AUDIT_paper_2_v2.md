@@ -237,3 +237,33 @@ above.
 The paper's claims stay within the verified scope plus these checked items. The only overreach is the literal wording of S1–S3, and
 the precise statements in the paper are within scope. The hostile-B fixes (f ∈ L² in Corollary F.1; Remark 9.3 citing Theorems A and
 C; the classical argument with S ⊂ ℝ₋ and E translated; ρ > 0 in Proposition 9.6; W independent of h) are all applied.
+
+## Re-review of version 2, revision 1
+
+**Verdict: PASS.** All required fixes of this audit are applied correctly, the other auditor's change in §9.3 is correct, nothing
+else in `main.tex` changed, the paper builds cleanly, and the STATUS.md values match.
+
+- Object: commit `41b2fce` (HEAD; no later commit touches the paper). `main.tex` has md5 5082bc3013f94738230855b9a402ee97 and 912 lines;
+  `main.pdf` has md5 c3139111112bf76b69a04c44754cb357 and 21 pp. The working tree is unchanged. `AUDIT_paper_1_v2.md` was not read.
+- Changed passages: `git diff -U0 fba5abd 41b2fce -- paper/semi-one-sided/main.tex` (the first v2 draft has md5 1d83ab3d…) has exactly
+  six one-line hunks. They are at l. 58 (abstract), l. 208 (§1.3), l. 238 (§1.6), l. 789 (§9.3, first sentence), l. 792 (Remark 9.4) and
+  l. 851 (§10). These are the six rows of `REVISIONS.md` ("Version 2, revision 1"). No theorem statement or constant changed.
+- S1, S2, S3 and P1: the new text is, word for word, the replacement text in my table above. The abstract now says "an arc of fixed
+  length (with constants depending on its length) or a comb of equally spaced arcs (with absolute constants)". §1.6 and §10 say "a comb,
+  and … an arc of length bounded below, with constants depending on that bound (Theorem E)". §1.3 says "an arc of half the length".
+- C1: the new text is "state this inequality with (12/|A|)^{2 log Y/log 2} on the right, referring to Kovrijkine's work [Ko] for the
+  proof; they remark that they could reproduce the proof only with this extra factor 2 in the exponent". It differs from my wording
+  only in "Kovrijkine's work [Ko]" and "this extra factor 2". Both are accurate: Egidi–Veselić refer to Kovrijkine's thesis and his
+  2001 paper, and their own words are "this extra factor of two".
+- The other auditor's change in §9.3 ("we may assume, after translating f, that E ⊂ [−a/2, a/2]") is correct.
+  - Translating f multiplies f̂ and f̂_E by a unimodular factor. So |f̂| on ℝ₋, the concentration of f on intervals, and |f̂_E(λ)| are
+    unchanged.
+  - For E ⊂ [−a/2, a/2], the Paley–Wiener theorem makes f̂_E entire of exponential type πa: |f̂_E(ξ + iy)| ≤ √a e^{πa|y|} when ‖f‖₂ = 1.
+  - Without the translation, the type claim fails for intervals not centred at 0, so this is a genuine correction.
+  - The change agrees with Remark 9.4 and with the proof of Proposition 9.5, which already translate.
+- Build: three pdflatex runs on a /tmp copy of `main.tex` all exit 0 and give 21 pp. The final pass has no warnings, no undefined
+  references, and no overfull or underfull boxes. The rebuilt PDF has the same size (526 077 bytes) and the same text as the repository
+  PDF; its md5 differs only through timestamps. PDF Author is "Curated by Paata Ivanisvili"; Creator and Producer are empty.
+- Hygiene: the author line and the mandated acknowledgment are outside the diff and unchanged. No other company or lab names occur.
+- STATUS.md (l. 368–369) records `main.tex` md5 5082bc30…, `main.pdf` md5 c3139111… and 21 pp., which match the files.
+- The optional items O1–O6 were not applied. That is acceptable; O6 (Remark 8.2 wording) remains a possible polish, not a requirement.
