@@ -38,3 +38,13 @@ below about 7.6. Literature: about 30 citing works and targeted arXiv searches s
   exponent 2).
 - **N080: PARTIAL** — 2 ≤ κ* ≤ 4 now; open: the sharp value (Lemma DL would give κ* ≤ 3).
 
+
+## Second pass (constructor B, Problem DL; finished 2026-12-08 15:26 PT; `constructor_B.md`, md5 2ae3b12675dfffe9e87a49132cb69f10)
+Claims: **Theorem B** [proved, audit pending] — κ* ≤ 3, i.e. (DI_κ) for every κ > 3: ∫_Q|f|² ≤ exp(C log³(2/μ(E)) log log(2/μ(E))) ∫_E|f − b|²
+(DL holds with an extra log log factor). New ingredient **Lemma B1** [proved; numerical check on 1600 sets]: in the spreading step of the paper, losses
+from black intervals are proportional to μ(E) rather than to 1; **Lemma B2**: every step is either cheap (cost e^{O(n log n)}, gain μ/(4n)) or at least
+doubles the measure at the old cost; **Proposition B3** (the recursion); §5 corollaries; **Theorem B4** [proved] (exponent 2 for sets whose sections
+are unions of arcs of length ≥ μ^C); exponent 2 for sets of the form (fixed-sign event) × G, including the paper's Cantor sets (§7: hard for the method,
+not extremal). Remaining gap: (DI₃) and DL exactly need cheaper steps or larger gains; κ* < 3 needs multi-scale steps beating the union bound
+(conjectured). Openness re-check: nothing newer.
+Launched: hostile audit B (`audit_hostile_B.md`) and blind reconstruction B, level 1 (`blind_reconstruction_B.md`).
