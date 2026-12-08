@@ -319,3 +319,55 @@ These match the DOI registry metadata. The registry dates JN2 2018-11-02, but it
   Theorems B and C, Remark 5.1, (7.3), Corollaries 7.6, 7.7 and 7.9, Remark 7.10(a), c₇ dominance, the Remark 7.4 bound
   for s = 2, a random (K2) check, Example 6.1 and a₀ ≤ ½. All PASS. Evidence only.
 - The [CLL] PDF and the reruns of `code/` were kept in /tmp only.
+
+## Re-review of revision 1
+
+**Verdict: PASS.** All five required fixes are correctly applied, nothing else in the paper changed, and the PDF is
+reproduced byte for byte from `main.tex`.
+
+Re-reviewed: `main.tex` md5 00953388ee6fb597b30dcfd38bf2bc40 and `main.pdf` md5 d2919194a3e6cec8b537f4f8e3b6e2ad, 13 pp.,
+against the audited draft in commit efbbcda, whose `main.tex` md5 is 6e4c3e22eac31e30c8460d3b9045794f as audited above. Read:
+`REVISIONS.md`, `STATUS.md` and the diff. `AUDIT_paper_2.md` was not read; its texts were seen only as quoted in
+`REVISIONS.md`. The sections above are unchanged; `REVISIONS.md` records their md5, 6172f2c28adb23bcfd6efe59061fcbf6.
+
+**Scope of the diff.** `git diff efbbcda -- paper/reflectionless-growth/main.tex` changes exactly five lines (5 insertions,
+5 deletions): l. 61, 200, 202, 417 and 548. The word diff shows only the five edits below. No statement or constant changed
+otherwise, the numbering is unchanged, the author line and acknowledgment are untouched, and `code/` is unchanged.
+
+**The five fixes.**
+- R5 (abstract, l. 61) is applied with my text verbatim: "a similar conclusion, with a larger constant, holds as long as".
+- R1 (§1.5, l. 200) uses the other auditor's text: "A nonzero nice reflectionless measure has infinite mass
+  (Lemma~\ref{lem:infinite}) and infinite energy \cite[\S1.3, p.~5]{JN2}, so the coordinate functions cannot be used
+  globally." It is correct and at least as precise as mine, since it names and sources both properties that the
+  argument of [JN2, Prop. 10.2], described just before, needs.
+  - Infinite mass is Lemma 2.4. It is stated under the standing range 1 ≤ s < d of §§2–8 and rests on
+    [JN2, Prop. 10.2], which holds for s ∈ (0,d).
+  - Infinite energy is what JN2 state on p. 5 of arXiv v1: "for any s ∈ (0,d), a reflectionless measure for the s-Riesz
+    transform satisfying (1.1) has … infinite energy … (Section 10)". Here (1.1) is µ(B(x,r)) ≤ r^s (JN2 TeX l. 129),
+    and scaling extends the statement to every Λ-nice measure.
+  - JN2's proof of Prop. 10.2 is written for finite measures, but the statement holds as stated. If E(µ) < ∞, pick a point
+    y₀ with finite potential. Then ∫(1+|x|)^{1−s}dµ ≤ (1+|y₀|)^{s−1}∫|x−y₀|^{1−s}dµ < ∞, so (10.1) holds,
+    [JN2, Lemma 10.1] applies, and the dominated-convergence step uses only the energy integrand.
+  - The paper only cites this statement and uses it in no proof. It also matches the credits paragraph (l. 202).
+- R2 (§1.5, l. 202) uses the other auditor's text, inserted after the sentence on the proof of [CLL, Theorem 1.1]: "In
+  \cite{CLL}, reflectionless measures are in addition required to have uniformly $L^2(\mu)$-bounded truncated Riesz
+  transforms \cite[Definition~2.1]{CLL}, a condition not assumed here." It has the same content as my parenthesis plus
+  the exact source, so it is at least as precise.
+  - The source is checked against arXiv v1, pp. 6–7, "Definition 2.1 (Reflectionless measures)". It is the only
+    Definition 2.1 in the preprint; the mention on p. 1 is a forward reference to it.
+  - The next sentence ("That theorem assumes a lower bound …") still refers unambiguously to [CLL, Theorem 1.1].
+- R3 (proof of Corollary D(ii), l. 417) is applied verbatim: "$D(p,t)\le D_j$".
+- R4 (Remark 8.2(a), l. 548) is applied verbatim: "is at most $\frac12$, which is less than $\frac s2$ for $s>1$." The
+  following sentence is unchanged.
+- The optional suggestions O1–O3 were not applied. That is acceptable, since they were optional.
+
+**Build.** `main.tex` alone was copied to `/tmp/audit1_rr`.
+- Four pdflatex passes, each with exit code 0. No warnings (the only "warning" match in the log is the package name
+  `infwarerr`), no undefined references, no over- or underfull boxes, 13 pp.
+- Metadata are unchanged: Author "Curated by Paata Ivanisvili", Creator and Producer empty. All five edits render
+  correctly in the PDF text.
+- With `SOURCE_DATE_EPOCH=1796740365` (the committed CreationDate, 2026-12-08 14:32:45 UTC) and `FORCE_SOURCE_DATE=1`, the
+  rebuild has md5 d2919194a3e6cec8b537f4f8e3b6e2ad and is byte-identical to `main.pdf` (`cmp`).
+
+**md5 values.** `STATUS.md` lists `main.tex` 00953388ee6fb597b30dcfd38bf2bc40 and `main.pdf`
+d2919194a3e6cec8b537f4f8e3b6e2ad, and so does `REVISIONS.md`. Both match the files and the rebuild.

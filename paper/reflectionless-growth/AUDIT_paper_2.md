@@ -276,3 +276,42 @@ does not.
    [JN2, Prop. 10.2]. It could be added as a two-line remark if wanted.
 3. §9.2(a): the exact values X/ρ₂ = 57.56, 68.91, 74.09, 76.56 (limit 8π² ≈ 78.96), computed from disk interaction energies,
    could accompany the Monte Carlo values, which agree with them within 0.4%.
+
+## Re-review of revision 1
+
+Reviewed: `main.tex` md5 00953388ee6fb597b30dcfd38bf2bc40 and `main.pdf` md5 d2919194a3e6cec8b537f4f8e3b6e2ad (13 pp.),
+against the audited draft in commit efbbcda (`main.tex` 6e4c3e22…). I read `REVISIONS.md` but not `AUDIT_paper_1.md`.
+
+**Verdict: PASS.**
+
+- **Only the five documented edits changed.** `git diff efbbcda -- main.tex` touches exactly five lines (61, 200, 202, 417,
+  548). Applying the five replacements listed in `REVISIONS.md` to the draft reproduces revision 1 byte for byte (60870
+  characters). So no statement, constant, label, number or other text changed, and the numbering is unchanged.
+- **Fix 1 (abstract, l. 61): correctly applied, with the other auditor's wording.** The revision reads "a similar
+  conclusion, with a larger constant, holds" instead of my "with a worse constant". This wording is correct and at least as
+  precise. The only explicit constant in the abstract is s(s+1)2^{2s+1}. It multiplies the bound for the cluster mass and
+  divides the density factor Γ/(s(s+1)2^{2s+1}), so a larger constant weakens both statements, and the weaker statement is
+  what is proved:
+  - for Γ ≥ 4: Corollary 7.9 with ρ₂ = 2Γρ gives S(p,Γρ) ≥ Γ/(s(s+1)2^{2s+5})·D(p,ρ) whenever
+    µ(B̄(p,Γρ)∖B̄(p,ρ)) ≤ η₀µ(B̄(p,ρ));
+  - for 2 ≤ Γ < 4: the same bound holds trivially, because S(p,Γρ) ≥ Γ^{−s}D(p,ρ) and Γ^{s+1} < 2^{2s+2} ≤ s(s+1)2^{2s+5}.
+- **Fix 2 (§1.5, l. 200): my text, verbatim.** The citation is accurate. [JN2, (1.1)] is µ(B(x,r)) ≤ r^s, and [JN2, §1.3]
+  states that reflectionless measures satisfying (1.1) have infinite energy. Since µ ↦ µ/Λ preserves reflectionlessness, this
+  covers every nonzero Λ-nice reflectionless measure. The argument in the note to Fix 2 in §6 also proves it directly.
+- **Fix 3 (§1.5, l. 202): my text, verbatim,** inserted at the specified place: after the sentence on the proof of
+  [CLL, Theorem 1.1] and before "That theorem assumes …". It renders as "[CLL, Definition 2.1]".
+- **Fix 4 (§6, proof of Corollary D(ii), l. 417): applied exactly** ("D(p,t) ≤ D_j").
+- **Additional change in Remark 8.2(a) (l. 548): correct; it introduces no error.** The text "is at most ½ < s/2" became "is
+  at most ½, which is less than s/2 for s > 1". Indeed a₀ ≤ ½ (Theorem E), and ½ < s/2 holds exactly when s > 1. §8 allows
+  s = 1, where the old strict inequality failed. The following sentence is unchanged and still correct.
+- **Observation (no change needed).** The chain "a₀ ≤ ½ < s/2" still appears after Theorem E (l. 197) and in §1.6 (l. 205).
+  Both refer to (P′) and Question 10.4, which §1.3 states for 1 < s < d−1, so both are correct as they stand.
+- **Compilation.** I copied main.tex alone to /tmp/audit2_rg/rev1 and ran four pdflatex passes. Each exited 0. There are no
+  warnings, no undefined references or citations, and no over- or underfull boxes. The PDF has 13 pages, and its metadata are
+  correct: the paper title, Author "Curated by Paata Ivanisvili", empty Creator and Producer.
+- **Agreement with the shipped PDF.** The pdftotext output of my build is identical to that of the shipped main.pdf, and the
+  byte sizes are equal (421839). Pages 6–13 begin as in revision 0; p. 5 absorbs the two added lines. The author line and the
+  acknowledgment are unchanged, since they lie outside the five edited lines.
+- **STATUS.md.** The md5 values it records for revision 1 (main.tex 00953388ee6fb597b30dcfd38bf2bc40, main.pdf
+  d2919194a3e6cec8b537f4f8e3b6e2ad) match the files, and the revision-0 values are recorded correctly. STATUS.md and
+  REVISIONS.md give this report's md5 as 8fca69463c754c1ee408c8eab3e964b4, its value before this section was appended.

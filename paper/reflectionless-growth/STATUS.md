@@ -189,7 +189,8 @@ paragraph of §1.5 says that a nonzero nice reflectionless measure has infinite 
 | Paper audit 2 | `AUDIT_paper_2.md` (8fca69463c754c1ee408c8eab3e964b4) | revision 0: `main.tex` 6e4c3e22…, `main.pdf` 864eec0e… | **PASS WITH FIXES**: every result correct and its proof complete, re-derived independently; rebuild identical up to dates; `code/` outputs reproduced | 4 (§6): Fix 1 (abstract) = R5, Fix 2 (§1.5) = R1, Fix 3 (CLL) = R2, Fix 4 (Cor. D(ii)) = R3 | §7, 1–3 |
 | Revision 1 | `REVISIONS.md` | `main.tex` 00953388…, `main.pdf` d2919194…, 13 pp. | all five distinct required fixes applied, with the auditors' texts; where they differ, audit 1's text for the abstract and audit 2's texts for the two §1.5 sentences (reasons in `REVISIONS.md`) | R1–R5 = Fixes 1–4 + R4 | none applied |
 
-- Pending: confirmation of revision 1 by both paper auditors.
+- Re-reviews of revision 1: audit 1 **PASS** (all five fixes correctly applied; PDF reproduced byte for byte; md5 match); audit 2 **PASS**
+  (all four fixes applied; the chosen wording at least as precise; clean build; md5 match).
 
 ## References
 Three items, each checked against a primary source.
@@ -221,6 +222,10 @@ numpy and scipy, single-threaded; each output file is next to its script; the di
 - The paper auditors' scripts are in `code_audit1/` and `code_audit2/`; they were not changed.
 
 ## Status
-**awaiting confirmation of revision 1 by both paper auditors**
+**FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS on `main.tex` md5 00953388…, `main.pdf` md5 d2919194…, 13 pp.).
+Credit as recorded in `targets/reflectionless-growth/AUDIT.md`: Proposition A, Theorems B, C, Corollary D new as far as we can tell (short derivations
+from the Jaye–Nazarov virial mechanism); N055 PARTIAL (modest); Question 10.4 open. Marked final 2026-12-08 06:40 PT.
+
+(History) **awaiting confirmation of revision 1 by both paper auditors**
 
 (History) Revision 0 was awaiting two independent paper audits; both returned PASS WITH FIXES.
