@@ -5,7 +5,7 @@ Audited version: "Power growth of reflectionless measures for Riesz transforms",
 `main.tex` md5 197bbc325e48643e7dba015c0ccb0772, `main.pdf` md5 e88870248c097b67c08643f2d0941833 (both checked at the start).
 Scratch scripts: `paper/reflectionless-growth/code_audit2_v2/`.
 
-Status of this file: IN PROGRESS (saved incrementally).
+Status of this file: COMPLETE (verdict in §6).
 
 ## 1. Build, metadata, author line, acknowledgment
 
@@ -181,4 +181,118 @@ script), (s,a) = (1.5,0.2), (1.8,0.35), (2,0.45), (2.5,0.3), (3,0.25), τ = 2, 6
 
 **Conclusion of §2: no mathematical error found in §§9–12.** Every statement is proved as written, with the printed
 constants.
+
+## 3. Scope and credit
+
+- **New result, modestly claimed.** Abstract ("a power lower bound, the first one as far as we know"), §1.3 ("As far as we
+  know, before this paper none of the statements (P′), (P), (U), (Q_JN), (Q_s) had been proved … what was known is that
+  µ(ℝ^d) = ∞"), §1.6 credits (Theorems 1, 2, Corollary 11.2, Propositions 10.7, 10.8, 12.1, Theorem 12.5 "new as far as we
+  can tell"; Lemma 10.1 a localization of [JN2, Prop. 10.2]; the cut lemmas "routine estimates of maximal function type",
+  novelty only in their use; Lemma 11.1 "an elementary layer cake estimate"). This matches hostile audit B §6 and the
+  coordinator's verdict in `AUDIT.md`. A fresh arXiv API search (2026-12-08; abstracts with "reflectionless" and "Riesz" or
+  "Calderón", and "reflectionless" with "growth", newest first) finds no new relevant work; the only recent related paper
+  is [CLL], which assumes a lower bound.
+- **Question 10.4 and (Q_s) open.** Stated in the abstract, §1.1 (last paragraph), §1.3 (last sentence), §1.4 (after
+  Theorem 1), §1.7 and §13 (first sentence). The exponents b_*(s) < a_*(s) ≤ ½ < s/2 make this correct for every s > 1.
+- **Limit of the method.** §1.7 points to Remark 12.9, which is labelled heuristic and not used, explains 2a < s−1 (cut and
+  far terms of order τ^{2a+1−s}), as < 1 for s > 2 (sharpness of Lemma 9.9, Remark 9.10(b)), and the loss
+  b = a/(1+s−a) from Lemma 11.1, and ends with "We do not claim that other test functions cannot give larger exponents."
+  The paragraph after Problem 2 adds that a/(1+s−a) > s/2 needs a > s(s+1)/(s+2) (checked). Adequate.
+- **Constants.** "astronomically large but finite and explicit" in the abstract, §1.4 (with τ ≈ 10⁶⁸, λ ≈ 10¹⁵³ for s = 1.5,
+  a = 0.2, recomputed) and §1.7. Correct.
+- **Version-1 credits** intact (see §1 above); [CLL] described neutrally, its extra L²-boundedness condition stated.
+- **Bibliography.** [JN1] and [JN2] checked against Crossref (titles, authors, J. Anal. Math. 135 (2018), no. 2, 599–638;
+  J. Eur. Math. Soc. 21, no. 2, 549–583, issue date 2018-11-02 in Crossref, volume 21 = 2019 as printed). [CLL] checked on
+  the arXiv abstract page and API: title as printed, authors Lu Chen, Haolin Liu, Hongyu Liu, v1 of 2026-09-26; its
+  abstract confirms the assumed "lower mass bound at large scales about one point". Every reference to Jaye–Nazarov's
+  Lemma 10.1, Proposition 10.2 and (10.1) carries an explicit [JN2, …] citation, so there is no clash with the paper's own
+  Lemma 10.1 in §10.
+- **Numbering** of the compiled paper agrees with the label map of `STATUS.md` (§§9–12 and the lettered results).
+
+## 4. Items flagged in `STATUS.md` (version 2)
+
+1. **Proposition 10.8** (hostile-audit only): re-derived in full (§2.2 above); correct, with the printed η₂, c₂(s), c₁, C_*.
+   Not used for Theorems 1, 2; its uses are consistent.
+2. **Remark 9.10(a), (b)**: both computations re-derived (§2.1); correct.
+3. **Remark 9.7(a)** (constant 1 + 9·2^{s+4}/(1−2^{s−2}) with Vitali constant 3; lower bound 1/(2(2−s)) for 15/8 ≤ s < 2) and
+   **Remark 9.7(b)** for s = 2 (harmonic sum): correct (§2.1).
+4. **Theorem 2 for 8 ≤ λ < 16**: correct (§2.2).
+5. **Lemma 9.4, Corollary 9.12**: correct (§2.1).
+6. **§13.1(d)**: ∫Y_ν dt = ∬(r_y−r_x)_+|x−y|^{−s} (Tonelli); for a uniform ball of radius ε at distance ≥ 2ε from p the
+   integral is ≍ ‖ν‖²ε^{1−s} (upper bound by |r_y−r_x| ≤ |x−y|, lower bound from the positive proportion of nearly radial
+   pairs), Y_ν vanishes off an interval of length 2ε, so the loss factor is of order (L/ε)^{s−1}. Correct; not used.
+7. **Remark 12.9**: heuristic, labelled, not used; content checked (§3).
+8. **b_*(2.5), b_*(3), b_*(4)**: recomputed by optimization, 0.025036, 0.010490, 0.0033157; printed roundings correct.
+9. **Changed text in §§1–8**: read in full; the abstract, §1.1, §1.3 ((U) and the last paragraph), §1.5 (last paragraph),
+   §1.6, §1.7, §1.8, (M2), Remark 8.1(d), Remark 8.2(c) are accurate. The dependency claim of §1.8 ("apart from remarks,
+   they depend on the earlier sections only through Section 2 and Lemma 3.1") is right: §§9–12 use (M1)–(M3), Lemma 3.1,
+   and only Remarks 10.4 and 10.10(b) refer to §§7–8.
+10. Version-1 flagged items: unchanged text (diff in §1 above).
+
+Also checked: the `STATUS.md` md5 values of `main.tex`, `main.pdf` and of the six source files; 25 pp.; PDF metadata; the
+claim that the build is clean; and `code/`: all nine scripts rerun in a /tmp copy reproduce their stored outputs byte for
+byte, and the numbers quoted in §13.2(a)–(h) are those outputs (e.g. (e) largest ratio 0.400 < 0.41; (f) 67.35, 1.26·10⁻⁴,
+721.48, −654.13; (g) 1.089 to 3.093; (h) as in `constants_output.txt` and `farcut_constants_output.txt`). With
+`SOURCE_DATE_EPOCH` set to the recorded build time (2026-12-08 17:28:52 UTC) and `FORCE_SOURCE_DATE=1`, the rebuild
+reproduces `main.pdf` byte for byte (md5 e88870248c097b67c08643f2d0941833).
+
+## 5. Issues and fixes
+
+No mathematical error. Two required fixes, both local wording; neither changes a statement's content, a constant or a proof.
+
+**Fix 1 (required; §13.2(d), `main.tex` l. 1122).** As printed, §13.2(d) says that the median ratio "was at most 6.9 for
+all these measures", where "these measures" include the uniform ones, and then that "for the uniform measure on the
+interval" the ratio is 19.3 at s = 1.95. Read literally this is a contradiction. The two sentences in fact refer to
+different measures: the tests use 1500 equally spaced atoms, which give 5.8653 at s = 1.95 (`cut_lemma_tests_output.txt`),
+while 19.3 is the exact value for the continuous length measure. For s close to 2, most of that value comes from pairs closer
+than the spacing of the atoms: with spacing L/1500, the pairs at distance < L/1500 contribute about 13.9 of the 19.34. Replace
+
+> For the uniform measure on the interval the ratio equals $((1/4)^{2-s}+(3/4)^{2-s}-1)/((s-1)(2-s))$, which is $19.3$ for
+> $s=1.95$ and grows like $(2-s)^{-1}$ (Remark~\ref{rem:cut}(a)).
+
+by
+
+> For the uniform (length) measure on the interval itself the ratio equals $((1/4)^{2-s}+(3/4)^{2-s}-1)/((s-1)(2-s))$,
+> which is $19.3$ for $s=1.95$ and grows like $(2-s)^{-1}$ (Remark~\ref{rem:cut}(a)); its approximation by $1500$ equally
+> spaced atoms, one of the measures above, gives only $5.9$ for $s=1.95$, because for $s$ close to $2$ most of this value
+> comes from pairs at distance less than the spacing of the atoms.
+
+**Fix 2 (required; Proposition 12.1, `main.tex` l. 962).** Theorem 12.5 needs (3τ)^aM ≤ Λ(τρ)^s already in its hypothesis
+(12.6), where Υ_s((3τ)^aM, τρ) is defined only for (3τ)^aM ≤ Λ(τρ)^s, and it cites Proposition 12.1 for this before (12.2)
+is assumed. But Proposition 12.1 asserts the inequality only under its hypothesis (12.2). Its proof ("Since M ≤ Λρ^s, s−a > 1
+and a < ½ …") does not use (12.2), so the statement should say so. Replace
+
+> Then $(3\tau)^aM\le\Lambda T^s$, and there is a Borel set
+
+by
+
+> Then $(3\tau)^aM\le\Lambda T^s$ (this inequality holds without \eqref{eq:Ha}), and there is a Borel set
+
+Optional suggestions (not required):
+- O1 (§1.6, l. 263). "For $s\ge2$ the latter bounds are sharp, and for Theorem~\ref{thm:1} the cut is therefore placed far
+  out." could suggest that the far cut is used only for s ≥ 2; it is used for every s > 1, and for 1 < s < 2 it gives much
+  larger exponents than Theorem 2 with Corollary 11.2. Possible text: "For $s\ge2$ the latter bounds are sharp, and for
+  Theorem~\ref{thm:1} the cut is therefore placed far out; for $1<s<2$ this also gives much larger exponents than
+  Theorem~\ref{thm:2}."
+- O2 (§13.2(d)). The median over one interval of length L gives only a lower bound for the constant of Lemma 9.2, which
+  concerns all t ∈ ℝ. The exact global constant sup_L L^sY^*(L/2)/‖ν‖² can be computed just as easily (this audit's
+  `cut_lemma_global.py`; largest atomic value 7.8, continuous uniform measure 62.1 at s = 1.95, all far below A_s).
+- O3 (proof of Theorem 1, s > 2). At the maximizing a the proof gives the exponent b_*(s) itself, not only every b < b_*(s);
+  a parenthesis could record this.
+
+## 6. Verdict
+
+**PASS WITH FIXES.** The analytic core is correct as written, and I re-derived each part independently: the cut lemma for
+s < 2 and its failure for s ≥ 2, the Λ-nice cut lemmas (the logarithm at s = 2, the exponent s/(s−1) for s > 2) and their
+sharpness, the radial virial identity and the virial inequality with a selected transition set, the light annulus lemma for
+1 < s < 2 (Theorem 2), Proposition 10.8, the stall lemma and Corollary 11.2, the far-cut inequality under a slow profile, the
+dichotomy with its three choices of τ, and the proof of Theorem 1, including (iii) and the formula and values of b_*(s).
+Numerical tests (exact global cut-lemma constants on random and adversarial measures, exact Cross sums on adversarial
+annuli, the recomputed constants) agree. Scope and credit are accurate: the power lower bound is presented as new as far as
+we can tell; Question 10.4 and (Q_s) are declared open; the limit min{(s−1)/2, 1/s} is explained heuristically; the constants
+are called astronomical; the version-1 material and credits are intact. The bibliography, the author line (tex and PDF
+metadata), the single acknowledgment line and the clean, byte-reproducible build all check out. The two required fixes are
+Fix 1 (§13.2(d) wording, l. 1122) and Fix 2 (Proposition 12.1, l. 962), with the exact texts in §5.
+
+Status of this file: COMPLETE.
 

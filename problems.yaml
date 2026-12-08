@@ -2050,6 +2050,8 @@ problems:
   - Nazarov-Sodin constant
   - white-noise representation
   - concentration
+  recorded: 2026-12-08 09:56 PT
+  recorded_commit: 4a0949b
 - id: N096
   slug: order-of-growth-of-var-n-f-n-bogomolny-schmit-n
   title: 'Order of growth of $\operatorname{Var}N(f_n)$ (Bogomolny–Schmit: $n^{2\pm\epsilon}$)'

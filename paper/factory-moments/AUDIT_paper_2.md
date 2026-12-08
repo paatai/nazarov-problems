@@ -9,7 +9,14 @@ Scratch code: `paper/factory-moments/code_audit2/`.
 
 ## Progress log
 - Read `targets/ROLES.md` (writing rule), `STATUS.md`, the whole paper.
-- Compile, metadata, literature checks done (sections A, B below). Mathematical re-derivations in progress.
+- Compile, metadata, literature checks done (sections A, B below).
+- Hand re-derivation of Sec. 2-5 and 7 done (no error found so far; section C to be written). Own numerics in progress.
+- [Oc] quote checked verbatim against saved copies of the notes ("This version of the document is dated
+  2026-12-05"). All five DOIs resolve (Crossref) to the cited title, journal, volume, issue and pages.
+- Section 6 of the paper vs the shipped outputs in `code/`: every number quoted (1.134, 0.142, 1.018; margins
+  0.079-0.608 and c_0 thresholds; c = 4, 4, 2 and 1; 79 and 640-1430; 5.333, 4.267, 4.000, 5.392; 0.0173,
+  0.0050, 0.0023, 0.087, 0.075; smooth control 0) matches the output files; script parameters (40 random
+  polynomials of degree 2-9, 1500 grid points, the smooth control function, w and xi values) match the text.
 
 ## A. Build, metadata, author line, acknowledgment
 

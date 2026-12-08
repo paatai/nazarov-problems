@@ -278,3 +278,56 @@ $G^v(z)=\int_0^\infty q_u(z-uv)du=e^{(v\cdot z-|v||z|)/2}/(4\pi|z|)$, so $e_1-e^
 $\|Z^{\infty,(v)}-Z^\infty\|_2\ge\beta(\|R\|_1|v|/4\pi)^{1/2}(1+o(1))$: the $L^2$ slope exponent is at most $1/2$ there,
 versus $1/3$ proved (and $1/4$ claimed). Not needed for the verdict.
 
+---
+
+## 4. M3 (sharpness on ballistic rays) — VALID for $\beta\ne0$
+
+By Lemma 4 (translation), $\langle|\delta^{x+vT,s+T}_{x,s}|\rangle=\langle|\delta^{vT,T}_{0,0}|\rangle=:\Lambda_T(v)$
+depends only on $(T,v)$, so "along a ray" means $T\to\infty$ with $v$ fixed.
+
+**Definition of $c_\infty(v)$.** On a product space carry two independent white noises $W,W'$ and put
+$F_1:=Z^{\infty,(v)}_{0,0}(W)$, $F_2:=Z^\infty_{0,0}(W)$, $G_1:=Z^{0,0,(v)}_{-\infty}(W')$, $G_2:=Z^{0,0}_{-\infty}(W')$,
+and $c_\infty(v):=E|F_1G_1-F_2G_2|$.
+
+**Theorem M3.** Under (A), for every $v\in\mathbb R^d$ and $T\ge T_0$:
+$|\Lambda_T(v)-c_\infty(v)|\le C_3T^{-(d-2)/(d+2)}$ with $C_3:=C_F+8\cdot3^{(d-2)/4}(mK_1)^{1/2}$ (uniform in $v$).
+Moreover $E(F_1G_1-F_2G_2)^2=2(m^2-c_v^2)$, and if $\beta\ne0$ and $v\ne0$ then $m>c_v$, hence $c_\infty(v)>0$.
+If $\beta=0$ then $\delta\equiv0$ and $c_\infty\equiv0$ (so M3 needs $\beta\ne0$).
+
+*Proof.* Fix $T\ge T_0$ and $\ell:=T/3$ (so $\ell<T-\ell$). Write $F^v:=Z^{\infty,(v)}_{0,0}$, $F:=Z^\infty_{0,0}$,
+$G^v:=Z^{vT,T,(v)}_{-\infty}$, $G:=Z^{vT,T}_{-\infty}$ (all on the noise $W$), and their truncations
+$A^v:=\Xi(P^{\to,(v)}_{0,0}|_{[0,\ell]})$, $A:=\Xi(P^{\to}_{0,0}|_{[0,\ell]})$,
+$B^v:=\Xi(P^{\leftarrow,(v)}_{vT,T}|_{[T-\ell,T]})$, $B:=\Xi(P^{\leftarrow}_{vT,T}|_{[T-\ell,T]})$.
+
+(a) By M1, $\mathcal W^{vT,T}_{0,0}=F^vG^v+\varepsilon_T$ with $\langle|\varepsilon_T|\rangle\le C_FT^{-(d-2)/(d+2)}$; hence
+$|\Lambda_T(v)-\langle|F^vG^v-FG|\rangle|\le C_FT^{-(d-2)/(d+2)}$.
+
+(b) By Lemmas 3, 1, 5(b) (replica differences of equally drifted copies are undrifted),
+$\|F^v-A^v\|_2^2=\|F-A\|_2^2=\|G^v-B^v\|_2^2=\|G-B\|_2^2=\tau(\ell)$, and all eight $L^2$ norms are $\le m^{1/2}$.
+So $\big|\langle|F^vG^v-FG|\rangle-\langle|A^vB^v-AB|\rangle\big|\le4(m\tau(\ell))^{1/2}$.
+
+(c) $(A^v,A)$ is measurable w.r.t. the noise on $[0,\ell]$ and $(B^v,B)$ w.r.t. the noise on $[T-\ell,T]$; these are
+independent (Lemma 2). By Lemma 4 with $U(r,w)=(r-T,w-vT)$, $(B^v,B)$ has the law of
+$(G_1^\ell,G_2^\ell):=(Z^{0,0,(v)}_{-\ell},Z^{0,0}_{-\ell})$. Hence $\langle|A^vB^v-AB|\rangle=E|A^v(W)G^\ell_1(W')-A(W)G^\ell_2(W')|$
+on the product space, and by the same estimates as in (b) (now with the independent noises),
+$\big|E|A^vG^\ell_1-AG^\ell_2|-c_\infty(v)\big|\le4(m\tau(\ell))^{1/2}$.
+
+Combining (a)–(c) with Lemma 7 ($\tau(T/3)\le K_1(T/3)^{-(d-2)/2}$) and $(d-2)/4\ge(d-2)/(d+2)$:
+$|\Lambda_T(v)-c_\infty(v)|\le C_FT^{-\frac{d-2}{d+2}}+8(mK_1)^{1/2}3^{\frac{d-2}4}T^{-\frac{d-2}4}\le C_3T^{-\frac{d-2}{d+2}}$.
+
+Second moment: by independence of $(F_1,F_2)$ and $(G_1,G_2)$ and Lemma 5,
+$E(F_1G_1-F_2G_2)^2=EF_1^2EG_1^2+EF_2^2EG_2^2-2E[F_1F_2]E[G_1G_2]=2m^2-2c_v\cdot c_v$ (the backward cross moment is
+$E_0e^{\beta^2I^{-v}}=c_v$).
+
+Positivity: $m-c_v=\tfrac12\|F_1-F_2\|_2^2\ge\tfrac12\beta^2\|f_1^{P^{\to,(v)}_{0,0}}-f_1^{P^{\to}_{0,0}}\|^2$ (first chaos).
+With $g_r:=\phi*p_r$ (nonzero, in $L^1\cap L^2$, since $\phi\ge0$, $\phi\not\equiv0$), $f_1^{P^{\to,(v)}}(r,w)=g_r(rv-w)$ and
+$f_1^{P^{\to}}(r,w)=g_r(-w)$. For $r>0$ and $v\ne0$ these are distinct translates of $g_r$ (Fourier:
+$\hat g_r(\xi)(e^{i\xi\cdot rv}-1)=0$ a.e. would force $\hat g_r=0$), so the $L^2(dw)$ distance is positive for every
+$r>0$ and the $L^2(dr\,dw)$ distance is positive. Hence $m>c_v>0$ when $\beta\ne0$, so $E(F_1G_1-F_2G_2)^2>0$, so
+$F_1G_1\ne F_2G_2$ with positive probability, i.e. $c_\infty(v)>0$. If $\beta=0$, every $\Xi(\cdot)\equiv1$, so
+$\delta\equiv0$. $\square$
+
+*Consistency.* $c_\infty(v)\le(2(m^2-c_v^2))^{1/2}\le2(m(m-c_v))^{1/2}\le2(mK_5)^{1/2}|v|^{(d-2)/d}\to0$ as $v\to0$ (for
+$|v|\le1$), matching M2; for $d=3$ the remark after M2 gives $E(F_1G_1-F_2G_2)^2\gtrsim\beta^2|v|$, so the $L^2$ size of
+the limit is $\asymp|v|^{1/2}$ there up to constants (the $L^1$ size could be smaller without moment control beyond $L^2$).
+
