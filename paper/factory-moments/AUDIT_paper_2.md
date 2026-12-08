@@ -192,3 +192,78 @@ points where I had to think:
     harmless extra factor 2^alpha (my computation gives the second fraction without it), an upper bound, so
     correct; (c): kappa > 0 iff |t|^{2alpha} is not a polynomial, i.e. 2alpha not in 2N; Delta_{2^l}(1/2) =
     2^{-1-l/2} for l >= 2. Correct. (D1), (D2), Remark 7.3 are labelled heuristic: acceptable.
+13. **Remark 5.3** (re-checked against [NP]): for 1/2 < alpha < 1, f_0 is C^1, N^alpha <= 1 + N, and Markov plus
+    Proposition C(b) exclude sup_{[1/8,7/8]} E_p N < infinity. [NP, Question 3] reads "Is it true (possibly
+    subject to some technical conditions) that a function has a simulation where the number of inputs has
+    uniformly bounded kth moment, if and only if it has k continuous derivatives?"; the remark's "bears on the
+    'if' direction ... for k = 1 ... without further conditions" is an accurate reading. The parenthetical
+    route via [Ta, Theorem 1.1] (q = 1) on all of [0,1] is also correct.
+
+## D. Own numerical spot checks (scripts and outputs in `code_audit2/`)
+
+These are independent of the shipped scripts (written from the text of the paper, not from `code/`).
+
+- **E_k for the cusp** (`cusp_Ek.py`, output `cusp_Ek_out.txt`): discretized minimax linear program in the
+  Chebyshev basis (6001 uniform points plus points clustered geometrically at 1/2), for u = |x - 1/2|^{2 alpha}.
+  k^{2 alpha} E_k(u) for k = 1, 2, 4, ..., 96:
+  - alpha = 0.25: 0.354, 0.236, 0.244, 0.246, 0.246, 0.2465 (k = 32 to 96);
+  - alpha = 0.5: 0.250, 0.125, 0.135, 0.139, 0.140, 0.1400, 0.1401 (k = 64, 96). The limit is half of Bernstein's
+    constant 0.2801..., because |x - 1/2| = |2x - 1|/2 is |t| scaled: matches to 4 digits;
+  - alpha = 0.75: limit 0.0630; alpha = 0.9: limit 0.0237.
+  So E_k(f_0) = c E_k(u) is of exact order k^{-2 alpha}, as Proposition C(a) states, with constants bounded
+  away from 0 and infinity already from k = 2. The identity Delta^2_h f_0(1/2 - h) = 2 c h^{2 alpha} used in the
+  sign argument is reproduced to all printed digits for h = 0.25, 0.1, 0.001.
+- **One-bump barrier inequalities** (`barriers_check.py`, output `barriers_check_out.txt`): exact
+  hypergeometric laws H_{2n,n}(k, .) (windowed at 40 standard deviations for large n) and exact binomial
+  laws, all k, centres xi in {0.5, 0.3, 0.05}; C_s replaced by numerical lower estimates, which only enlarges
+  c_* and makes the test harder. Results: see the end of this section (run in progress when this was written).
+
+## E. Name scan (writing rule)
+
+- Case-insensitive whole-word search of `main.tex`, of the `pdftotext` output of `main.pdf`, and of every
+  file in `paper/factory-moments/` (except `AUDIT_paper_1.md`, not opened), for the names of technology
+  companies, AI labs, their products and e-mail domains: the only hits are the two names in the
+  acknowledgment sentence (l. 752 of `main.tex`, and the corresponding line of the PDF). No hit in `code/`,
+  `STATUS.md`, `code_audit2/` or this report.
+- PDF metadata: Title = the title, Author = `Curated by Paata Ivanisvili`; Subject, Keywords, Creator and
+  Producer empty.
+- The acknowledgment section (l. 751-752) is exactly the required sentence.
+
+## F. STATUS.md, item by item
+
+- Header facts (788 lines, both md5 values, 18 pages, four passes, clean log, no auxiliary files in the
+  directory): all confirmed (section A).
+- Target, verbatim quotation, page and section, reading of the identity, counting by rounds: confirmed
+  (section B).
+- Scope list: matches the Scope paragraph (l. 157) and Sec. 7.3-7.4, which say "alpha >= 1 and
+  2 alpha not in 2N". STATUS.md and the abstract say only "the cusp for alpha >= 1"; for integer alpha the cusp is a
+  polynomial with values in (0,1), hence satisfies (B_alpha) and (U_alpha) by Theorem A. See fix F2.
+- Results table: every statement agrees with the paper; the verification claims are consistent with my own
+  re-derivation (section C).
+- Fixes F1-F8 of the hostile audit: each is present at the stated place (C_s vs Gamma_s, Gamma'_s, C'', C_I, C_U;
+  monotonicity of T_n in Proposition 2.5; credit in the abstract, Sec. 1, Remark 3.1 and Novelty; [DT]
+  citations; Lemma 5.1 replacing [Lo, Theorem 3] with Proposition C(b) stated on [1/8, 7/8]; Remark 5.3 wording;
+  the factor 2 sentence in Sec. 7.1; exponent 2q+2 in Sec. 7.2). The recommended note after Corollary C1 is at
+  l. 146.
+- Code section: the five scripts and outputs are present; the numbers quoted in Sec. 6 match the outputs
+  (progress log). I did not rerun the shipped scripts (217 s claimed); my own independent checks are in
+  section D.
+- Points for the auditors:
+  - Title: accurate (sufficiency and non-necessity hold for every alpha > 0; non-determinacy by (E_k) is only
+    claimed for alpha < 1, and the title does not claim it).
+  - Reading of the question, credit for Theorem A, Remark 3.1 as a sketch: acceptable (section B).
+  - K_3, c_0 including 1/c_*, the separation 2^{-j/2}/14 and threshold 2^{-j/2}/28, the shift m = j - sigma in
+    Theorem B(b): all re-derived and correct (section C, items 7 and 8).
+  - Remark 5.3 and [NP, Question 3]: correct (section C, item 13).
+  - Citations: [DL] chapters verified via the zbMATH review because the saved table of contents named in
+    STATUS.md is a bot-challenge page, not the table of contents (the STATUS claim "checked against the
+    book's table of contents" is therefore not supported by the saved file, but the chapter numbers are right);
+    [DT], [Ho] not available offline, numbering consistent with my knowledge, uses inessential; [Lo, Theorem 3],
+    [NP], [Ta], [HNP] verified against the sources.
+  - Bibliography: DOIs resolve; [Ta] and [Oc] correctly described.
+  - Novelty: spot check consistent (section B).
+  - `hypertexnames=false`: no duplicate-destination warning in the log.
+  - Numerics caveats (theta = 1 outside [BF, Lemma 6.1]; M = 16 linear program not converged): both stated in
+    Sec. 6 (l. 643 and the Proposition C paragraph).
+  - Proposition 7.2(b) for general q uses Step 1 of Lemma 4.1, which is stated for the degree q used there:
+    correct.

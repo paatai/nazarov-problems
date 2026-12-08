@@ -121,11 +121,10 @@ with an exponent below the $s/2$ of Question~10.4. For $1<s<2$ the hypothesis is
 \end{itemize}
 
 \emph{Second pass: power growth.} Put
-\[
-a_*(s)=\min\Bigl\{\frac{s-1}2,\frac1s\Bigr\},\qquad
-b_*(s)=\begin{cases}\dfrac{s-1}{s+3}, & 1<s\le2,\\[3mm]
-\displaystyle\max_{0<a<1/s}\frac{a}{1+(s-a)\bigl(1+(2+a)\frac{s-2}{1-as}\bigr)}, & s>2,\end{cases}
-\]
+\begin{gather*}
+a_*(s)=\min\Bigl\{\frac{s-1}2,\frac1s\Bigr\},\qquad b_*(s)=\frac{s-1}{s+3}\quad(1<s\le2),\\
+b_*(s)=\max_{0<a<1/s}\frac{a}{1+(s-a)\bigl(1+(2+a)\frac{s-2}{1-as}\bigr)}\quad(s>2),
+\end{gather*}
 so that $b_*(\frac32)=\frac19$, $b_*(2)=\frac15$, $b_*(\frac52)\approx0.025$, $b_*(3)\approx0.0105$, $b_*(4)\approx0.0033$, and
 $0<b_*(s)<a_*(s)\le\frac12<\frac s2$.
 \begin{itemize}
