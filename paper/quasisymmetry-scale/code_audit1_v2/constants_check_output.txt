@@ -1,0 +1,49 @@
+== (6.8)/(6.9) chain ==
+1/(2 sqrt(3 pi)) = 0.162867503967639973862128207613 < 0.16288: True
+||g||_1 coefficient: exact 1.71006644021581879405871514623  with 0.16288: 1.71019764530617848530004027972  <= 1.72: True  <= 1.71: False
+||wg||_inf coefficient 0.781061862409601095610980673951 <= 0.782: True
+||wg||_1 coefficient 8.52819944201848575723091184914 <= 8.53: True
+|v| coefficient 0.873493004236119955044960146001 <= 0.88: True
+|zeta v| coefficient 4.82667633338385438326211714914 <= 4.9: True
+2 max u/cosh u = 1.32548683869836316194948419422 < 1.3255: True
+(S1) coefficient 2.19988350909276601621990869232 <= 2.2: True
+4/sqrt(pi) + 1.05 <= 5 : 3.30675833419102514779231780624 <= 5
+0.88 e^{-3} = 0.0438126201637202698218213257721 (<= 0.05)
+mollifier slope 1/(2pi/3 - 0.2) = 0.527872986335689291315227479782 < 0.53
+exp(-1/t) gluing: max chi' = 2/(2pi/3) = 0.954929658551372014613302580235
+
+== Section 8 constants ==
+27*1.0074/32 = 0.84999375 < 0.85
+sum_{m>=N} 0.85^m = 0.85^N / 0.15 ; 1/0.15 = 6.66666666666666666666666666667 <= 7
+0.02/4.04 = 0.00495049504950495049504950495049  = 1/ 202.0
+  n=30: n log n=102.0  4.04/log n=1.187817 <= 8.1/log lambda=1.185045: False
+  n=40: n log n=147.6  4.04/log n=1.095184 <= 8.1/log lambda=1.094232: False
+  n=50: n log n=195.6  4.04/log n=1.032714 <= 8.1/log lambda=1.032656: False
+  n=60: n log n=245.7  4.04/log n=0.986727 <= 8.1/log lambda=0.987177: True
+least n with n log n >= 202: 52
+least n with 4.04/log n <= 8.1/log lambda_n: 51
+
+== Remark 8.8: k = 3, max of 2(cosh x' cos y' - 1) along [0, P_0] ==
+k=3: s0=3.141593; max = 1.151914 for factor l=0 at |zeta|=2.0436
+k=4: s0=4.104689; max = 4.599740 for factor l=1 at |zeta|=3.0724
+k=5: s0=5.083204; max = 12.784947 for factor l=1 at |zeta|=4.0653
+
+== k = 2 segment: |s(x+ix)| and cosh x cos x on [0, pi/2] ==
+max cosh x cos x on [0,pi/2] = 1.0
+A=1.0: max |s(x+ix)| on (0,pi/2] = 1.219105 (paper bound 2)
+A=1.5: max |s(x+ix)| on (0,pi/2] = 1.278941 (paper bound 2)
+A=3.0: max |s(x+ix)| on (0,pi/2] = 1.324646 (paper bound 2)
+A=6.0: max |s(x+ix)| on (0,pi/2] = 1.337645 (paper bound 2)
+A=1.0: max |s(iy)| on [0,pi/2] = 0.954500 (paper bound 1)
+A=1.5: max |s(iy)| on [0,pi/2] = 0.997300 (paper bound 1)
+A=3.0: max |s(iy)| on [0,pi/2] = 1.000000 (paper bound 1)
+A=6.0: max |s(iy)| on [0,pi/2] = 1.000000 (paper bound 1)
+
+== Bessel facts ==
+j_1,1 = 3.831706 > k: True; McMahon-type k + a k^(1/3) = 2.8558
+j_2,1 = 5.135622 > k: True; McMahon-type k + a k^(1/3) = 4.3381
+j_3,1 = 6.380162 > k: True; McMahon-type k + a k^(1/3) = 5.6765
+j_4,1 = 7.588342 > k: True; McMahon-type k + a k^(1/3) = 6.9458
+j_5,1 = 8.771484 > k: True; McMahon-type k + a k^(1/3) = 8.1733
+j_6,1 = 9.936110 > k: True; McMahon-type k + a k^(1/3) = 9.3721
+j_{0,1} = 2.40482555769577276862163187933  j_{1,1} = 3.83170597020751231561443588631

@@ -40,4 +40,5 @@ P^{d_a+d_b}(C_a + C_b) > 0; **Proposition 3.1** — on the critical line d_a + d
 there); Proposition 2.1 (finiteness, even ≤ 4^{1+s}); Lemma 4.1 (with ν ≠ 0). Proposition 3.2 (rational ratio) conditional on cited results, hostile-checked.
 Not yet blind-verified: Lemma 6.1, Lemma 6.2, Propositions 6.3, 6.4 (level-2 check running). Credit: Theorem A new AFAWCT but routine (Peres–Solomyak 1998 +
 Peres–Simon–Solomyak 2000; cite Orponen 2013). **N191 PARTIAL**: the fixed irrational pair remains open.
+- Launched 05:52 PT: blind reconstruction E, level 2 (E1 = Lemma 6.1, E2 = Lemma 6.2, E3 = Prop. 6.3 with k ≥ 0, E4 = Prop. 6.4 with α irrational, j₁ ≥ 1): bc-47a606d2… → `blind_reconstruction_E.md`; paper writer bc-b68b0dce… → `paper/packing-cantor-sums/`.
 
