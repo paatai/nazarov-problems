@@ -635,3 +635,4 @@
 - 2026-12-08 08:33 PT — reflectionless-growth (N055): blind B2 valid → second pass VERIFIED: the first power lower bound µ(B(0,R)) ≥ cR^b for every nonzero reflectionless measure for R^s, every s ∈ (1, d−1) (exponents below s/2; Question 10.4 itself open).
 - 2026-12-08 09:08 PT — nineteenth wave launched (2.5 h time box): nodal-concentration-bf (N095), continuous-factorization (N215).
 - 2026-12-08 09:35 PT — nodal-concentration-bf (N095): constructor A — lower tail of the nodal component count at the optimal speed R² for Bargmann–Fock and white-noise fields (unaudited); hostile audit and blind reconstruction launched.
+- 2026-12-08 09:40 PT — continuous-factorization (N215): constructor A — the factorization formula for Brownian polymers in white-in-time mollified noise (d ≥ 3, L² region) for every σ < 1 with a polynomial rate, sharp along ballistic rays (unaudited); audits launched. flotation-homothety: paper audit 1 PASS WITH FIXES; revision 1 launched.

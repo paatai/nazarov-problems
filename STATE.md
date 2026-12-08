@@ -343,7 +343,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   with D → 1/2 are ellipses, so the continuation route fails (obstruction k(x) = k(x*), k(x)k(x*) = c^{−4}); gap: Lemma L* (local rigidity uniform in D).
   Hostile (07:47 PT): no gap; Theorem 9 valid (Lemma 8 unnecessary); fixes F1–F3; Thm 9 / Cor. 10 new AFAWCT (Prop. 2 = Zawalski 2025; cite Meyer–Reisner,
   Balestro–Martini–Teixeira). Blind (07:48 PT): G1–G6 VALID. **VERIFIED → N123 PARTIAL.** Paper drafted (09:05 PT; 13 pp.; md5 4e5ed65a… / 487fa726…); paper audit 2 (09:33 PT): PASS WITH
-  FIXES (3: code file name, §1.2 wording, §6.5 'Problem 6.3 with m = 2'); audit 1 (bc-4c31741e…) running.
+  FIXES (3: code file name, §1.2 wording, §6.5 'Problem 6.3 with m = 2'); audit 1 (09:38 PT): PASS WITH FIXES (A–E); revision 1
+  (writer bc-c11c07cc…) running.
 - factory-moments (P047-Q2 / N186): constructor A done (07:37 PT; unaudited): (B_α) ⇒ (U_α) (Thm A, modest); separated bumps in (U_α) with E_k ≍ k^{−2α}
   (Thm B: (B_α) not necessary); cusp ∉ (U_α) for 0 < α < 1 (Prop. C) ⇒ no characterisation by (E_k) alone. Hostile (08:18 PT): all valid (8 minor
   fixes); Thm A routine (Taylor), Thm B, Prop. C, Cor. C1 new AFAWCT. Blind (08:24 PT): I1–I4 VALID. **VERIFIED → N186 PARTIAL.** Paper writer (bc-d5df1b5e…) running.
@@ -351,8 +352,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 ## Nineteenth wave (launched 2026-12-08 09:08 PT; constructors time-boxed ~2.5 h because of the deadline)
 - nodal-concentration-bf (P100-Q3 / N095): constructor A done (09:34 PT; unaudited): **lower tail at the optimal speed R²** for Bargmann–Fock and white-noise
   fields q∗W (decay β > 2); optimality; upper tail conditional on Lemma U. Hostile (bc-7fdc70af…), blind (bc-48699b97…): running.
-- continuous-factorization (P131-Q2 / N215): note + constructor A (bc-8fac31dc…): HKLN factorization formula for Brownian polymers in a continuous
-  space-time field beyond the diffusive scale; builds on N216.
+- continuous-factorization (P131-Q2 / N215): constructor A done (09:38 PT; unaudited): factorization for white-in-time mollified noise, d ≥ 3, open L²
+  region, every σ < 1 with polynomial rate; sharp (ballistic rays); time-correlated fields open. Hostile (bc-41c45f01…), blind (bc-96fad223…): running.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
