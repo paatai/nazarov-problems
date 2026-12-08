@@ -867,10 +867,86 @@ Choose $a_1\ge1$ with $2e^{-a_1}\le m_0/8$ and, for $a\ge a_1$, choose $R_1(a)$ 
 
 Thus the threshold $\jo$ is sharp for the construction of Section~\ref{sec:proofA}, in the parameter range of Proposition~\ref{prop:fail}. The numerical experiments of Appendix~\ref{app:numerics} show the transition near $c=\jo$ already for $n=480$.
 
-\subsection{Obstructions for all spherical harmonics}
-Proposition~\ref{prop:B}, Corollary~\ref{cor:Bp} and Lemma~\ref{lem:C} apply to every spherical harmonic. By Proposition~\ref{prop:B}, the positivity set of a nonzero $f\in\cH_n$ meets every cap of radius larger than $\vartheta_{n,1}$, where $n\vartheta_{n,1}<\jo$; so on a cap of radius $K/n$ with $K$ large it must reach every part of the cap at the scale of the wavelength. By Corollary~\ref{cor:Bp}, it cannot be confined to a strip of width at most $r$ around one diameter of a cap of radius $r$ with $4\jo/(n+\frac12)\le r\le\pi/2$. The next proposition makes precise a further constraint: a ``smooth background plus thin exceptional set'' structure with a background solving the limit equation $\Delta b+b=0$ is impossible beyond $\jo$, unless the background vanishes.
+\begin{remark}[the construction of Section~\ref{sec:proofB} beyond $j_{1,1}$]\label{rem:failB}
+The same argument applies to the construction of Section~\ref{sec:proofB}. Let $c>j_{1,1}$, let $j_{1,1}<y_1<y_2<\min\{c,j_{1,2}\}$, where $j_{1,2}\approx7.0156$ is the second positive zero of $J_1$, and put $m_1=\min_{[y_1,y_2]}(-\Lambda_1)>0$. Choose $A\ge1$ such that (A1) and (A2) hold with $\mu_1$ replaced by $m_1$, and define $u_n$ by \eqref{eq:constrB} with $r=c/n$ and $\rho=\rho_n$. The proof of \eqref{eq:errB} used neither (B3) nor the sign of $\mu_1$. With (B1), (B2) and (B4), the last with $m_1$ in place of $\mu_1$, all of which hold for large $n$, it shows that $|u_n(z)+2|\Im\zeta_1|F_{n,1}(\xi)|\le5\pi m_1/16$ whenever $|z|\le\eps_n$ and $|\Im\zeta_1|\ge\pi/2$. By Lemma~\ref{lem:MHj}, $F_{n,1}(\sin^2\frac\vartheta2)\le-m_1/2$ for $y_1\le n\vartheta\le y_2$ and large $n$. Hence $u_n\ge3\pi m_1/16$ at the points of the annulus $\{y_1/n\le\vartheta\le y_2/n\}$ off the strip $\{|\Im z|<\pi\eps_n/(2\rho_n)\}$. The strip has relative area at most $2(1+\eps_n^2)/\rho_n\to0$ in $B(\npole,c/n)$ (proof of Theorem~\ref{thm:B}), so, as in the proof of Proposition~\ref{prop:fail}, $\liminf_n\ratio(u_n,B(\npole,c/n))\ge(y_2^2-y_1^2)/c^2$. This concerns the construction only; for all harmonics whose positivity set lies in a thin neighbourhood of one diameter, the threshold $j_{1,1}$ is sharp by Corollary~\ref{cor:sharp}(i) below.
+\end{remark}
 
-For $K>0$ and $n>K/\pi$ let $\Psi_n(y)=\exp_{\npole}(y/n)$ for $y$ in the disc $B_K=\{y\in\R^2:|y|<K\}$, where $\exp_{\npole}$ is the exponential map of $\Sph$ at $\npole$ and the tangent plane at $\npole$ is identified with $\R^2$. Thus $\Psi_n$ is a diffeomorphism of $B_K$ onto the open cap of radius $K/n$ about $\npole$.
+\subsection{Barta's inequality and star-shaped sign patterns}\label{subsec:barta}
+Proposition~\ref{prop:B}, Corollary~\ref{cor:Bp} and Lemma~\ref{lem:C} apply to every spherical harmonic. By Proposition~\ref{prop:B}, the positivity set of a nonzero $f\in\cH_n$ meets every cap of radius larger than $\vartheta_{n,1}$, where $n\vartheta_{n,1}<\jo$; so on a cap of radius $K/n$ with $K$ large it must reach every part of the cap at the scale of the wavelength. By Corollary~\ref{cor:Bp}, it cannot be confined to a strip of width at most $r$ around one diameter of a cap of radius $r$ with $4\jo/(n+\frac12)\le r\le\pi/2$. A classical inequality gives more precise constraints. For a nonempty open set $\Omega$ in $\Sph$ or in $\R^2$ let
+\[
+\lambda_1^D(\Omega)=\inf\Bigl\{\frac{\int_\Omega|\nabla\phi|^2}{\int_\Omega\phi^2}:\phi\in C_c^\infty(\Omega),\ \phi\not\equiv0\Bigr\},
+\]
+computed with the round metric on $\Sph$ and with the Euclidean metric on $\R^2$. Clearly $\lambda_1^D(\Omega')\ge\lambda_1^D(\Omega)$ if $\Omega'\subset\Omega$, and $\lambda_1^D(t\Omega)=t^{-2}\lambda_1^D(\Omega)$ for open $\Omega\subset\R^2$ and $t>0$.
+
+\begin{lemma}[Barta's inequality]\label{lem:barta}
+Let $\Omega\subset\Sph$ be open and nonempty, and let $f\in\cH_n$ with $f\not\equiv0$ and $f\le0$ on $\Omega$. Then $f<0$ on $\Omega$ and $\lambda_1^D(\Omega)\ge\lambda_n$.
+\end{lemma}
+
+\begin{proof}
+The function $w=-f$ is nonnegative on $\Omega$ and satisfies $\Delta w=-\lambda_nw\le0$ there. If $w$ vanished at a point of a connected component $\Omega_0$ of $\Omega$, the strong minimum principle for superharmonic functions would give $w\equiv0$ on $\Omega_0$, and then $f\equiv0$ because $f$ is real analytic. Hence $w>0$ on $\Omega$. Let $\phi\in C_c^\infty(\Omega)$ and $\psi=\phi/w\in C_c^\infty(\Omega)$. Then $|\nabla\phi|^2=w^2|\nabla\psi|^2+\nabla w\cdot\nabla(w\psi^2)$, and an integration by parts gives $\int_\Omega\nabla w\cdot\nabla(w\psi^2)\dd A=-\int_\Omega w\psi^2\Delta w\dd A=\lambda_n\int_\Omega\phi^2\dd A$. Hence $\int_\Omega|\nabla\phi|^2\dd A\ge\lambda_n\int_\Omega\phi^2\dd A$.
+\end{proof}
+
+Lemma~\ref{lem:barta} is Barta's inequality \cite{Bar} in the form for positive supersolutions \cite{Al,Pi,MP}; no regularity of $\partial\Omega$ is needed. We combine it with two elementary facts. Recall the maps $\Psi_{x,n}$ and the numbers $a_n=(n/c)\sin(c/n)$ of \S\ref{sec:intro}.
+
+\begin{lemma}[metric comparison]\label{lem:metric}
+Let $c>0$, $n>c/\pi$ and $x\in\Sph$, and let $U\subset D(0,c)$ be open and nonempty. Then $\lambda_1^D(\Psi_{x,n}(U))\le n^2\lambda_1^D(U)/a_n^2$.
+\end{lemma}
+
+\begin{proof}
+In geodesic polar coordinates $(t,\varphi)$ about $x$ the round metric is $\dd t^2+\sin^2t\,\dd\varphi^2$, and $\exp_x$ maps the point with polar coordinates $(t,\varphi)$ in $T_x\Sph\cong\R^2$ to the point with geodesic polar coordinates $(t,\varphi)$. Put $a(t)=\sin t/t$. For $0<t<c/n<\pi$ we have $a_n\le a(t)\le1$, because $\sin t/t$ decreases on $(0,\pi)$. Let $\phi\in C_c^\infty(U/n)$, regarded also as a function on $\exp_x(U/n)=\Psi_{x,n}(U)$. In polar coordinates, with the round metric on the left,
+\[
+|\nabla\phi|^2\dd A=\Bigl(a\,\phi_t^2+\frac{\phi_\varphi^2}{a\,t^2}\Bigr)t\dd t\dd\varphi\le\frac1a\Bigl(\phi_t^2+\frac{\phi_\varphi^2}{t^2}\Bigr)t\dd t\dd\varphi,\qquad\phi^2\dd A=a\,\phi^2\,t\dd t\dd\varphi .
+\]
+Hence the Rayleigh quotient of $\phi$ on $\Psi_{x,n}(U)$ is at most $a_n^{-2}$ times its Euclidean Rayleigh quotient on $U/n$. Taking the infimum over $\phi$ and using $\lambda_1^D(U/n)=n^2\lambda_1^D(U)$ gives the claim.
+\end{proof}
+
+\begin{lemma}[sectors]\label{lem:sector}
+Let $V=\{P+te^{i\theta}:0<t<R,\ |\theta-\beta|<\alpha/2\}\subset\R^2\cong\C$ be an open circular sector with vertex $P$, radius $R>0$ and opening $\alpha\in(0,2\pi]$. Then $\lambda_1^D(V)\le(j_{\nu,1}/R)^2$, where $\nu=\pi/\alpha$.
+\end{lemma}
+
+\begin{proof}
+We may take $P=0$ and $\beta=0$. Let $\kappa=j_{\nu,1}/R$, $h(t)=J_\nu(\kappa t)$ and $\phi(te^{i\theta})=h(t)\cos(\nu\theta)$ on $V$. Then $\phi$ is smooth and positive on $V$ and extends continuously by $0$ to $\partial V$, and $|\nabla\phi|^2=h'(t)^2\cos^2\nu\theta+\nu^2t^{-2}h(t)^2\sin^2\nu\theta$ is integrable on $V$, because $h(t)=O(t^\nu)$ and $h'(t)=O(t^{\nu-1})$ as $t\to0$. For $\delta>0$ the function $(\phi-\delta)_+$ is Lipschitz with compact support in $V$, so its mollifications are admissible in the definition of $\lambda_1^D(V)$ and converge to it in $H^1$; and $(\phi-\delta)_+\to\phi$ in $H^1(V)$ as $\delta\to0$. Hence $\lambda_1^D(V)\le\int_V|\nabla\phi|^2/\int_V\phi^2$. Since $\int_{-\alpha/2}^{\alpha/2}\cos^2\nu\theta\dd\theta=\int_{-\alpha/2}^{\alpha/2}\sin^2\nu\theta\dd\theta=\alpha/2$, this quotient equals $\int_0^R(th'^2+\nu^2h^2/t)\dd t\big/\int_0^Rth^2\dd t$. Bessel's equation $(th')'+(\kappa^2t-\nu^2/t)h=0$, multiplied by $h$ and integrated over $[\delta,R]$, gives $\int_\delta^R(th'^2+\nu^2h^2/t)\dd t=\kappa^2\int_\delta^Rth^2\dd t-\delta h(\delta)h'(\delta)$, because $h(R)=0$. Letting $\delta\to0$, we see that the quotient equals $\kappa^2$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:E}]
+Let $W_0$ be the open sector between two consecutive rays whose opening is the largest gap $\alpha$ (if $m=1$, $W_0$ is the complement of $R_1$). Let $W\subset W_0$ be the open sector with vertex $0$, opening $\alpha_*$ and the same bisector as $W_0$, let $e^{i\beta}$ be the direction of this bisector, and put $Q=\frac w{\sin(\alpha_*/2)}e^{i\beta}$. The sector $W$ is a convex cone, because $\alpha_*\le\pi$, and it contains no point of $R_1\cup\dots\cup R_m$. Let $v\in Q+W$. Then $v\in W$, because $Q\in\overline W$. If $p\in R_1\cup\dots\cup R_m$, the segment $[v,p]$ meets $\partial W$, so $|v-p|$ is at least the distance from $v$ to $\partial W$, which is at least the smaller of the distances from $v$ to the lines through the two bounding rays of $W$. Since these lines pass through $0$ and $v-Q\in W$, these distances are at least the corresponding distances of $Q$, which equal $|Q|\sin(\alpha_*/2)=w$. Hence $Q+W$ is disjoint from $N_w$.
+
+If $c\le|Q|$, there is nothing to prove. Otherwise let $V=\{Q+te^{i\theta}:0<t<c-|Q|,\ |\theta-\beta|<\alpha_*/2\}$. Then $V\subset(Q+W)\cap D(0,c)\subset D(0,c)\setminus N_w$, so $f\le0$ on the open set $\Psi_{x,n}(V)$. By Lemmas~\ref{lem:barta}, \ref{lem:metric} and~\ref{lem:sector},
+\[
+n^2<\lambda_n\le\lambda_1^D\bigl(\Psi_{x,n}(V)\bigr)\le\frac{n^2}{a_n^2}\,\lambda_1^D(V)\le\frac{n^2}{a_n^2}\Bigl(\frac{j_{\pi/\alpha_*,1}}{c-|Q|}\Bigr)^2,
+\]
+so $c-|Q|<j_{\pi/\alpha_*,1}/a_n$.
+\end{proof}
+
+For the harmonics of Theorem~\ref{thm:Bk} we identify $T_{\npole}\Sph$ with $\C$ so that $\exp_{\npole}$ maps $te^{i\varphi}$, $0\le t<\pi$, to the point with polar angle $t$ and longitude $\varphi$; this point has stereographic coordinate $\tan(t/2)e^{i\varphi}$.
+
+\begin{corollary}\label{cor:sharp}
+Let $c>0$.
+\begin{enumerate}
+\item[(i)] Let $n>c/\pi$, $x\in\Sph$, $w\ge0$ and $f\in\cH_n$ with $f\not\equiv0$, and let $N_w$ be the open $w$-neighbourhood of $k\ge1$ lines through $0$ with consecutive angles $\pi/k$. If $f\le0$ on $\Psi_{x,n}(D(0,c)\setminus N_w)$, then $c<w/\sin\frac\pi{2k}+j_{k,1}/a_n$.
+\item[(ii)] The same conclusion with $N_w$ the open $w$-neighbourhood of $m\ge2$ rays from $0$ reads $c<w/\sin\frac\pi m+j_{m/2,1}/a_n$.
+\item[(iii)] The same conclusion with $N_w$ the open $w$-neighbourhood of one ray from $0$ reads $c<w+j_{1,1}/a_n$.
+\item[(iv)] Let $R$ be a ray from $0$, let $w_n\to0$, and let $N_{w_n}$ be the open $w_n$-neighbourhood of $R$. If for infinitely many $n>c/\pi$ there are $x_n\in\Sph$ and $f_n\in\cH_n$ with $f_n\not\equiv0$ and $f_n\le0$ on $\Psi_{x_n,n}(D(0,c)\setminus N_{w_n})$, then $c\le\pi$.
+\item[(v)] Let $k\ge1$, $0<c<j_{k,1}$, $n\ge n_0(k,c)$, and let $u$ be the harmonic of \eqref{eq:constrBk} with $r=c/n$. Then $u\le0$ on $\Psi_{\npole,n}(D(0,c)\setminus N_{w_n})$, where $N_{w_n}$ is the open $w_n$-neighbourhood of the lines $L_0,\dots,L_{k-1}$ and $w_n=\pi c/\rho_n$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) The $k$ lines consist of $2k$ rays with consecutive angles $\pi/k\le\pi$, so $\alpha=\alpha_*=\pi/k$, and Proposition~\ref{prop:E} applies.
+(ii) The largest gap satisfies $\alpha\ge2\pi/m$. If $\alpha\le\pi$, then $\sin(\alpha_*/2)\ge\sin(\pi/m)$ and $\pi/\alpha_*\le m/2$; if $\alpha>\pi$, then $\sin(\alpha_*/2)=1$ and $\pi/\alpha_*=1\le m/2$. Since $\nu\mapsto j_{\nu,1}$ is increasing, (ii) follows from Proposition~\ref{prop:E}.
+(iii) Here $\alpha=2\pi$ and $\alpha_*=\pi$.
+(iv) Suppose that $c>\pi$, and let $\pi<c'<c$. The slit disc $D(0,c')\setminus R$ is an open sector of radius $c'$ and opening $2\pi$, and $j_{1/2,1}=\pi$, because $J_{1/2}(y)=(2/(\pi y))^{1/2}\sin y$ \cite[10.16.1]{DLMF}. By Lemma~\ref{lem:sector} there is $\phi\in C_c^\infty(D(0,c')\setminus R)$ with Euclidean Rayleigh quotient $q<1$. Its support has positive distance $d$ from $R$. If $w_n<d$, the open set $U=D(0,c')\setminus\overline{N_{w_n}}$ contains the support of $\phi$ and is contained in $D(0,c)\setminus N_{w_n}$, so Lemmas~\ref{lem:barta} and~\ref{lem:metric} give $n^2<\lambda_n\le n^2q/a_n^2$. Since $a_n\to1$, this fails for large $n$.
+(v) By Proposition~\ref{prop:signBk}, $u(z)<0$ at the points $z$ of $B(\npole,c/n)$ with $\rho z/\eps_n\in O$. A point of the open cap of radius $c/n$ with polar angle $\vartheta$ and longitude $\varphi$ has stereographic coordinate $z=\tan(\vartheta/2)e^{i\varphi}$, and it is $\Psi_{\npole,n}(Y)$ with $Y=n\vartheta e^{i\varphi}=h(|z|)z$, where $h(\tau)=2n\arctan(\tau)/\tau\le2n$. Since $L_l$ is a line through $0$, the distance from $Y$ to $L_l$ is $h(|z|)$ times the distance from $z$ to $L_l$. If $\rho z/\eps_n\in\Omega_l$, the latter is less than $\pi\eps_n/(2\rho)$, so the former is less than $\pi n\eps_n/\rho\le\pi c/\rho$, because $n\eps_n=n\tan\frac c{2n}\le c$ by (B2) and $\tan\tau\le2\tau$ for $0\le\tau\le1$.
+\end{proof}
+
+By (i) and (v), the threshold $j_{k,1}$ of Theorem~\ref{thm:Bk} cannot be improved for harmonics with its sign pattern: if $c>j_{k,1}$, then for all large $n$ no nonzero $f\in\cH_n$ is $\le0$ on $\Psi_{x,n}(D(0,c)\setminus N_{\pi c/\rho_n})$, because $\pi c/(\rho_n\sin\frac\pi{2k})+j_{k,1}/a_n\to j_{k,1}$. By (ii), a star of $m$ veins whose widths tend to $0$ can reach the radius $c/n$ only if $c\le j_{m/2,1}$; since $\nu\mapsto j_{\nu,1}$ is increasing and $j_{\nu,1}=\nu+O(\nu^{1/3})$, the number of veins must grow at least like $2c$. By (iv), one thin vein reaches at most the radius $(\pi+o(1))/n$; we do not know whether this is attained (\S\ref{subsec:heur}).
+
+\begin{remark}[vein width; heuristic]\label{rem:veins}
+The following is not a statement. Veins of rescaled width $w$ along $m$ rays occupy a fraction of about $2mw/(\pi c)$ of the cap, which is at least about $4w/\pi$ for stars that reach the radius $c/n$ with $c$ large, by the preceding paragraph. So stars with a positivity fraction of order $1/\log n$ seem to require veins of rescaled width $O(1/\log n)$, as in Theorems~\ref{thm:B} and~\ref{thm:Bk}. This is only a heuristic: the area of the veins bounds the positivity fraction from above, not from below.
+\end{remark}
+
+\subsection{Limits of rescaled harmonics}\label{subsec:limits}
+A ``smooth background plus thin exceptional set'' structure with a background solving the limit equation $\Delta b+b=0$ is impossible beyond $\jo$, unless the background vanishes. For $K>0$ and $n>K/\pi$ let $B_K=D(0,K)$ and $\Psi_n=\Psi_{\npole,n}$ on $B_K$, with $\Psi_{x,n}$ as in \S\ref{sec:intro} and $c$ replaced by $K$; thus $\Psi_n$ is a diffeomorphism of $B_K$ onto the open cap of radius $K/n$ about $\npole$.
 
 \begin{proposition}\label{prop:limit}
 Let $K>\jo$, and let $V\subset B_K$ be relatively closed with Lebesgue measure zero. Let $\mathcal N$ be an infinite set of degrees, and for $n\in\mathcal N$ let $f_n\in\cH_n$ and $M_n>0$. Put $F_n=M_n^{-1}f_n\circ\Psi_n$ on $B_K$. Suppose that the Lebesgue measure of $\{y\in B_K:F_n(y)>0\}$ tends to $0$ as $n\to\infty$ in $\mathcal N$, and that $F_n\to b$ locally uniformly on $B_K\setminus V$, where $b\in C^2(B_K)$ satisfies $\Delta b+b=0$ on $B_K$. Then $b\equiv0$.
@@ -880,30 +956,77 @@ Let $K>\jo$, and let $V\subset B_K$ be relatively closed with Lebesgue measure z
 If $b(y_0)>0$ for some $y_0\in B_K\setminus V$, then $F_n>b(y_0)/2$ on a fixed disc around $y_0$ for all large $n\in\mathcal N$, which contradicts the hypothesis. So $b\le0$ on $B_K\setminus V$, and hence on $B_K$, because $V$ has empty interior. Suppose that $b\not\equiv0$. Since $\Delta b=-b\ge0$, the strong maximum principle gives $b<0$ on $B_K$. Let $\Omega=\{|y|<\jo\}$, whose closure lies in $B_K$, and $Z(y)=J_0(|y|)$. Then $\Delta Z+Z=0$, $Z=0$ on $\partial\Omega$ and $\partial_\nu Z=-J_1(\jo)<0$ on $\partial\Omega$. As in the proof of Proposition~\ref{prop:B}(i), Green's identity gives $0=\int_\Omega(Z\Delta b-b\Delta Z)\dd m=-\int_{\partial\Omega}b\,\partial_\nu Z\dd s<0$, a contradiction.
 \end{proof}
 
-The construction of Section~\ref{sec:proofA} has this structure approximately: off the rescaled half-strip, $u_n$ equals $-P_n(\cos\vartheta)$ up to errors that are small when $R$ is large (Proposition~\ref{prop:sign} and the proof of Proposition~\ref{prop:fail}), and $-P_n(\cos(|y|/n))\to-J_0(|y|)$, a solution of $\Delta b+b=0$ on $\R^2$. For $K>\jo$, Proposition~\ref{prop:limit} excludes such a structure with a nonzero limit $b$ that extends to a solution of $\Delta b+b=0$ across the exceptional set $V$. It does not say that the limit off $V$ is nonzero, so it does not force that limit to be singular across $V$: the alternative $b\equiv0$ is allowed by the statement, and it holds, for instance, if $M_n$ is the maximum of $|f_n|$ on the cap, this maximum is attained near $V$, and $F_n\to0$ locally uniformly on $B_K\setminus V$. Nor does Proposition~\ref{prop:limit} say anything about harmonics whose rescalings have no limit off a null set.
+The construction of Section~\ref{sec:proofA} has this structure approximately: off the rescaled half-strip, $u_n$ equals $-P_n(\cos\vartheta)$ up to errors that are small when $R$ is large (Proposition~\ref{prop:sign} and the proof of Proposition~\ref{prop:fail}), and $-P_n(\cos(|y|/n))\to-J_0(|y|)$, a solution of $\Delta b+b=0$ on $\R^2$. For $K>\jo$, Proposition~\ref{prop:limit} excludes such a structure with a nonzero limit $b$ that extends to a solution of $\Delta b+b=0$ across the exceptional set $V$. It does not say that the limit off $V$ is nonzero, so it does not force that limit to be singular across $V$: the alternative $b\equiv0$ is allowed by the statement, and it holds, for instance, if $M_n$ is the maximum of $|f_n|$ on the cap, this maximum is attained near $V$, and $F_n\to0$ locally uniformly on $B_K\setminus V$. Nor does Proposition~\ref{prop:limit} say anything about harmonics whose rescalings have no limit off a null set. Limits that are singular across $V$ do occur (Remark~\ref{rem:kink} below).
 
-\subsection{Heuristics}
-Nothing in this subsection is proved. Proposition~\ref{prop:limit} suggests that an example on a cap of radius $K/n$ with $K>\jo$ should look, after rescaling, like a negative background that solves $\Delta b+b=0$ off a few thin veins and has a jump of its normal derivative across them, compensated on the veins by a function that is large and positive there. For one radial vein, a natural background is $b(y)=-J_{1/2}(|y|)\sin(\varphi/2)$, $0<\varphi<2\pi$, the Dirichlet ground state of the slit disc; it is negative off the slit for $|y|<\pi$. This suggests that one vein might suffice for every $K<\pi$. For a star of $m$ equally spaced radial veins, the sector ground states suggest the range $K<j_{m/2,1}$, where $j_{m/2,1}$ is the first positive zero of $J_{m/2}$; since each vein costs an area fraction of order $1/\log n$, this would give ratios of order $m/\log n$, which is useful for each fixed $K$ but not for $K\to\infty$. A construction along these lines would require entire functions of the type of $F_R$ that approximate, outside a half-strip around the vein, a function that is holomorphic in the slit disc and has a square-root singularity at the inner end of the vein, instead of the constant $1$; we have not been able to construct them. For radii much larger than the wavelength, Proposition~\ref{prop:B} forces the positivity set to meet every cap of radius larger than $\vartheta_{n,1}$, and superpositions of rotated copies of the harmonics of Theorem~\ref{thm:A} do not obviously work, because each copy is very large away from its own cap (Remark~\ref{rem:size}). We have no candidate construction in that regime.
+If the rescaled functions converge in $L^1$, no regularity of the limit has to be assumed.
+
+\begin{proposition}\label{prop:L1}
+Let $c>0$, let $\mathcal N$ be an infinite set of integers $n>c/\pi$, and for $n\in\mathcal N$ let $x_n\in\Sph$, $u_n\in\cH_n$ and $m_n>0$. Put $U_n=m_n^{-1}u_n\circ\Psi_{x_n,n}$ on $D(0,c)$, and suppose that $U_n\to b$ in $L^1(D(0,c))$ as $n\to\infty$ in $\mathcal N$. Then:
+\begin{enumerate}
+\item[(i)] after modification on a null set, $b$ is real analytic on $D(0,c)$ and satisfies $\Delta b+b=0$;
+\item[(ii)] if $b>0$ on a set of positive measure, then $\liminf_{n\in\mathcal N}\ratio(u_n,B(x_n,c/n))>0$;
+\item[(iii)] if $\ratio(u_n,B(x_n,c/n))\to0$ as $n\to\infty$ in $\mathcal N$, then $b\le0$; if moreover $c>\jo$, then $b=0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) In the coordinates $X\in D(0,\pi)$ given by $\exp_x$, for any $x\in\Sph$ and any identification of $T_x\Sph$ with $\R^2$ by a linear isometry, the round metric has the coefficients
+\[
+g_{ij}(X)=\frac{\sin^2|X|}{|X|^2}\,\delta_{ij}+\Bigl(1-\frac{\sin^2|X|}{|X|^2}\Bigr)\frac{X_iX_j}{|X|^2},
+\]
+which are real analytic and satisfy $g_{ij}(0)=\delta_{ij}$. In the coordinate $Y=nX\in D(0,c)$ the metric $G_n=n^2\Psi_{x_n,n}^*g$ has the coefficients $g_{ij}(Y/n)$, which converge to $\delta_{ij}$ in $C^\infty(\overline{D(0,c)})$. Since $\Delta_{G_n}=n^{-2}\Delta_{\Psi_{x_n,n}^*g}$, the function $U_n$ satisfies $\Delta_{G_n}U_n+(\lambda_n/n^2)U_n=0$, so for every $\phi\in C_c^\infty(D(0,c))$
+\[
+\int_{D(0,c)}U_n\Bigl(\Delta_{G_n}\phi+\frac{\lambda_n}{n^2}\phi\Bigr)\sqrt{\det G_n}\dd Y=0 .
+\]
+Since $\Delta_{G_n}\phi\to\Delta\phi$ and $\sqrt{\det G_n}\to1$ uniformly and $\lambda_n/n^2\to1$, we get $\int b(\Delta\phi+\phi)\dd Y=0$; that is, $\Delta b+b=0$ in the sense of distributions. Then $B(Y,y_3)=b(Y)e^{y_3}$ is harmonic in the sense of distributions on $D(0,c)\times\R$: for $\Phi\in C_c^\infty(D(0,c)\times\R)$ and $\phi=\int\Phi(\cdot,y_3)e^{y_3}\dd y_3$ we have $\int B\,\Delta\Phi=\int b(\Delta\phi+\phi)=0$. By Weyl's lemma, $B$ agrees almost everywhere with a real analytic harmonic function $\tilde B$. Since $\partial_{y_3}B=B$ in the sense of distributions, $\tilde B(Y,y_3)e^{-y_3}$ does not depend on $y_3$, so $b$ agrees almost everywhere with the real analytic function $\tilde B(\cdot,0)$, which solves $\Delta b+b=0$.
+
+(ii) Choose $\delta>0$ with $a=|\{b>\delta\}|>0$, where $|\cdot|$ denotes Lebesgue measure. By Chebyshev's inequality, $|\{b>\delta\}\cap\{U_n\le0\}|\le|\{|U_n-b|\ge\delta\}|\le\|U_n-b\|_1/\delta\to0$, so $|\{U_n>0\}|\ge a-o(1)$. The map $\Psi_{x_n,n}$ multiplies areas by the factor $n^{-2}\sin(|Y|/n)/(|Y|/n)\in[n^{-2}a_n,n^{-2}]$, by the proof of Lemma~\ref{lem:metric}. Hence $\ratio(u_n,B(x_n,c/n))\ge a_n|\{U_n>0\}|/(\pi c^2)\ge a/(2\pi c^2)$ for large $n\in\mathcal N$.
+
+(iii) By (ii), $b\le0$ almost everywhere, hence everywhere, since $b$ is continuous. Suppose that $c>\jo$ and $b\not\equiv0$. Since $\Delta b=-b\ge0$, the strong maximum principle gives $b<0$ on $D(0,c)$, and Green's identity with $Z(Y)=J_0(|Y|)$ on $\{|Y|<\jo\}$ gives a contradiction, exactly as in the proof of Proposition~\ref{prop:limit}.
+\end{proof}
+
+Consequently, if $c>\jo$ and $\ratio(u_n,B(x_n,c/n))\to0$, then every $L^1$ limit of every normalization $m_n^{-1}u_n\circ\Psi_{x_n,n}$ is $0$. In particular, kinked functions such as the backgrounds of Theorems~\ref{thm:B} and~\ref{thm:Bk} are never $L^1$ limits; the rescaled harmonics of those theorems converge to them only locally uniformly off the diameters.
+
+\begin{remark}[kinked limits]\label{rem:kink}
+Let $0<c<j_{1,1}$, $n\ge n_0(c)$, and let $u_n$ be the harmonic of \eqref{eq:constrB} with $r=c/n$, so that $\eps=\eps_n$ and $\rho=\rho_n$. With the identification of $T_{\npole}\Sph$ with $\C$ made before Corollary~\ref{cor:sharp}, the point $\Psi_{\npole,n}(Y)$, $Y=|Y|e^{i\varphi}\in D(0,c)$, has stereographic coordinate $z=\tan(|Y|/2n)e^{i\varphi}$, so that $\zeta_1=\rho_n\tan(|Y|/2n)e^{i\varphi}/\tan(c/2n)$ and $\xi=\sin^2(|Y|/2n)$. Let $\delta>0$. If $|\Im Y|\ge\delta$ and $n$ is large, then $|\Im\zeta_1|\ge\pi/2$, and Proposition~\ref{prop:signB} and Lemma~\ref{lem:MHj} give
+\[
+\frac{u_n(\Psi_{\npole,n}(Y))}{\rho_n}\longrightarrow-\frac2c\,|\Im Y|\,\Lambda_1(|Y|)=-\frac4c\,J_1(|Y|)\,|\sin\varphi|=:b_1(Y)
+\]
+uniformly on $\{Y\in D(0,c):|\Im Y|\ge\delta\}$. The function $b_1$ is continuous and nonpositive, and it solves $\Delta b+b=0$ off the diameter $D(0,c)\cap\R$; but at the points $Y_1\in\R$ with $0<|Y_1|<c$ its derivative in the direction of $\Im Y$ jumps from $\frac4cJ_1(|Y_1|)/|Y_1|$ to $-\frac4cJ_1(|Y_1|)/|Y_1|$. Hence, by Proposition~\ref{prop:L1}(i), no subsequence of $\rho_n^{-1}u_n\circ\Psi_{\npole,n}$ converges in $L^1(D(0,c))$: the limit would agree with $b_1$ almost everywhere. If $c>\jo$, this example also shows that the hypothesis $b\in C^2(B_K)$ cannot be dropped from Proposition~\ref{prop:limit}, with $K=c$ and $V=D(0,c)\cap\R$. Similarly, by Proposition~\ref{prop:signBk}, the harmonics of Theorem~\ref{thm:Bk} with $r=c/n$, divided by $\rho_n^k$, converge to $-2^{k+1}k!\,c^{-k}J_k(|Y|)|\sin k\varphi|$ uniformly on the set of points of $D(0,c)$ at distance at least $\delta$ from $L_0\cup\dots\cup L_{k-1}$, for every $\delta>0$.
+\end{remark}
+
+\subsection{Heuristics}\label{subsec:heur}
+Nothing in this subsection is proved.
+
+\emph{Veins.} Proposition~\ref{prop:limit} and Remark~\ref{rem:kink} suggest that an example on a cap of radius $K/n$ with $K>\jo$ should look, after rescaling, like a negative background that solves $\Delta b+b=0$ off a few thin veins and has a jump of its normal derivative across them, compensated on the veins by a function that is large and positive there. Theorems~\ref{thm:B} and~\ref{thm:Bk} realize this picture with veins along $k$ diameters. For one radial vein, a natural background is $b(y)=-J_{1/2}(|y|)\sin(\varphi/2)$, $0<\varphi<2\pi$, the Dirichlet ground state of the slit disc; it is negative off the slit for $|y|<\pi$, and by Corollary~\ref{cor:sharp}(iv) one thin vein cannot reach beyond the radius $(\pi+o(1))/n$. This suggests that one vein might suffice for every $K<\pi$. A construction along these lines would require entire functions that approximate, outside a half-strip around the vein, a function that is holomorphic in the slit disc and has a square-root singularity at the inner end of the vein; we have not been able to construct them. For a star of $m$ radial veins with equal angles, the sector ground states suggest the range $K<j_{m/2,1}$, which is necessary by Corollary~\ref{cor:sharp}(ii) and is attained for even $m=2k$ by Theorem~\ref{thm:Bk}.
+
+\emph{Why our constants grow with $c$.} In our constructions all features of the transplanted function live at the $\zeta$-scale $O(1)$, while the cap has $\zeta$-radius $\rho\le\frac12\log n$, because a truncation at degree $n$ of a function of the growth of $S$ is accurate only on such discs. So the veins have rescaled width of order $c/\log n$, and since a star needs about $2c$ veins to reach the radius $c/n$ (Corollary~\ref{cor:sharp}(ii)), the positivity fraction is of order $c/\log n$. Rescaling $S(\zeta/w)$ does not help, because the admissible radius then shrinks to about $w\log n$. A Phragm\'en--Lindel\"of argument applied to $S^2-1$, which is at most $-1$ on the real axis and small on the boundary of the strip $|\Im\zeta|<\pi/2$ away from the origin, suggests that a straight vein of width $w$ and length $\ell$ forces values of $S$ of size $\exp(\mathrm{const}\cdot e^{\pi\ell/(2w)})$, which is compatible with the truncation only if $\ell/w\lesssim(2/\pi)\log n$.
+
+\emph{Networks of veins.} Kinked backgrounds with many cells exist: $-|\sin Y_2|$ and $-|\sin(Y_1/\sqrt2)\sin(Y_2/\sqrt2)|$ are $\le0$ and solve $\Delta b+b=0$ in each cell of a family of parallel strips of width $\pi$, respectively of a grid of squares of side $\sqrt2\pi$; both kinds of cells have first Dirichlet eigenvalue $1$. A network of veins of rescaled width $O(1/\log n)$ along their nodal lines is compatible with Proposition~\ref{prop:B}, and might give Question~(a) with a fixed $C$. Realizing it would require an entire function that is close to $\sgn h$, for a function $h$ of grid type with mesh $L$, off the $w$-neighbourhood of the nodal set of $h$ with $w\le C_0L/\log n$, on a disc of radius $\rho\gg L$, with modulus at most $e^{o(n)}$ on a slightly larger disc, and with crossing paths along which it stays bounded, like the segments $[0,P_j]$ for $S_k$. We do not know whether such functions exist.
+
+\emph{Superpositions.} For radii much larger than the wavelength, Proposition~\ref{prop:B} forces the positivity set to meet every cap of radius larger than $\vartheta_{n,1}$, and superpositions of rotated copies of the harmonics of Theorems~\ref{thm:A} and~\ref{thm:B} do not obviously work, because each copy is expected to be very large away from its own cap (Remarks~\ref{rem:size} and~\ref{rem:sizeB}).
 
 \section{Open questions}\label{sec:open}
 
-Our answer to the question of \cite[\S7.2]{NPS} is partial. Question~(b) is answered affirmatively, with caps of radius $c/n$ for every $c\in(0,\jo)$, but Question~(a), the optimal rate of decay of the radii, remains open. We list the problems that we consider most natural.
-
-\begin{problem}[radii $c\lambda^{-1/2}$ with $c\ge\jo$]\label{prob:K}
-Is there $K\ge\jo$, together with $C(K)<\infty$, such that for infinitely many $n$ there are $f_n\in\cH_n$, $f_n\not\equiv0$, and zeros $x_n$ of $f_n$ with $\ratio(f_n,B(x_n,K/n))\le C(K)/\log n$? Is this true for every $K<\pi$, or for every $K$?
-\end{problem}
-
-By Lemma~\ref{lem:C}, which applies because $K/n>\vartheta_{n,1}$ for $K\ge\jo$, it suffices to find caps of radius $2K/n$, not necessarily centred at zeros, with ratio at most $C(K)/(4\log n)$. By Proposition~\ref{prop:fail}, for $K>\jo$ the construction of Section~\ref{sec:proofA} with $c=K$ and the parameters of that proposition ($a\ge a_1$, $R\ge R_1(a)$ and $\rho_n\to\infty$) does not give this.
+Our answer to the question of \cite[\S7.2]{NPS} is partial. Question~(b) is answered affirmatively, and Question~(b$_c$) for every $c>0$, but Question~(a), the optimal rate of decay of the radii, remains open. We list the problems that we consider most natural.
 
 \begin{problem}[radii much larger than the wavelength]\label{prob:large}
 Is there $C<\infty$ such that, for some radii $r_n$ with $nr_n\to\infty$ and for infinitely many $n$, there are $f_n\in\cH_n$, $f_n\not\equiv0$, and zeros $x_n$ of $f_n$ with $\ratio(f_n,B(x_n,r_n))\le C/\log n$? Is $r_n=n^{-\gamma}$ possible for some $\gamma<1$?
 \end{problem}
 
+Corollary~\ref{cor:D} gives radii $c_n/n$ with $c_n\to\infty$ and ratios at most $4.04\,k_n/\log n$ with $k_n\to\infty$; the question is whether the factor $k_n$ can be kept bounded. By Proposition~\ref{prop:B}, the positivity set must then meet every cap of radius larger than $\vartheta_{n,1}$, and by Corollary~\ref{cor:sharp} a star of veins of width $o(1/n)$ cannot reach the radius $c/n$ with fewer than about $2c$ veins. The heuristics of \S\ref{subsec:heur} suggest a network of veins, which we do not know how to construct.
+
 \begin{problem}[a matching lower bound at the wavelength scale]\label{prob:lower}
 Given $c>0$, is there $a(c)>0$ such that $\ratio(f,B(x,c/n))\ge a(c)/\log n$ for all large $n$, every $f\in\cH_n$ with $f\not\equiv0$, and every zero $x$ of $f$?
 \end{problem}
 
-For $c<\jo$, Theorem~\ref{thm:Ap} shows that such a bound would be sharp up to the constant; for $c\ge\jo$ a matching upper bound is the subject of Problem~\ref{prob:K}. The footnote of \cite{NPS} mentioned in the introduction gives the bound $a/\log\lambda$ for radii below $(\lambda\log\log\lambda)^{-1/2}$, which is smaller than the wavelength by the factor $(\log\log\lambda)^{-1/2}$; for general discs \cite[Theorem~1.4]{NPS} has the extra factor $(\log\log\lambda)^{-1/2}$, and \cite[\S7.1]{NPS} relates its removal to the regularity of a quasiconformal change of variables.
+By Corollary~\ref{cor:C}, such a bound would be sharp up to the value of the constant, for every $c>0$. The footnote of \cite{NPS} mentioned in the introduction gives the bound $a/\log\lambda$ for radii below $(\lambda\log\log\lambda)^{-1/2}$, which is smaller than the wavelength by the factor $(\log\log\lambda)^{-1/2}$; for general discs \cite[Theorem~1.4]{NPS} has the extra factor $(\log\log\lambda)^{-1/2}$, and \cite[\S7.1]{NPS} relates its removal to the regularity of a quasiconformal change of variables.
+
+\begin{problem}[dependence on the radius]\label{prob:growth}
+For $1\le K\le n$ let $m_n(K)$ be the infimum of $\ratio(f,B(x,K/n))$ over all $f\in\cH_n$ with $f\not\equiv0$ and all zeros $x$ of $f$. Is $m_n(K)$ comparable to $\min\{1,K/\log n\}$, with constants independent of $n$ and $K$?
+\end{problem}
+
+For fixed $K$, Corollary~\ref{cor:C} gives $m_n(K)\le4.04\,k(K)/\log n$ for large $n$, with $k(K)\le\max\{1,\lceil K\rceil\}$; since our $n_0(k,c)$ grows very fast, this gives no bound that is uniform in $K$. For $K=\kappa n$ with $0<\kappa\le1$ fixed, the quasisymmetry recalled in \S\ref{sec:intro} gives $m_n(K)\ge\mathrm{const}(\kappa)>0$, and \cite[Theorem~1.4]{NPS} gives $m_n(K)\ge a/(\log\lambda_n\sqrt{\log\log\lambda_n})$ for all $K$ and $n\ge2$. A positive answer would imply a negative answer to the first part of Problem~\ref{prob:large}, since for $nr_n\to\infty$ the ratios would be much larger than $1/\log n$. Apart from the heuristics of \S\ref{subsec:heur}, we have no evidence for the lower bound.
 
 \appendix
 \section{Numerical evidence}\label{app:numerics}
@@ -918,7 +1041,7 @@ The computations below are evidence only; no statement of this paper depends on 
 (e) Formula \eqref{eq:master}: \texttt{terms} evaluates its three terms, with the path integral along the contour of Step~2, at eight points for $n=400$ (with the surrogate described below); their sum agrees with the directly computed $u$ to within $4\times10^{-45}$.
 (f) Remark~\ref{rem:centring}: \texttt{q3} takes $f=-P_n(\langle\npole,\cdot\rangle)$ with $n\in\{20,50,200\}$ and $s=(1+\delta)\vartheta_{n,1}$ with $\delta\in\{0.01,0.05\}$, and computes $\ratio(f,B(\npole,s))$ and $\ratio(f,B(y,2s))$ by the midpoint rule in geodesic polar coordinates, with $y$ running over one point on each nodal circle in the northern hemisphere; since $f$ is zonal and, for even $n$, symmetric under reflection in the equatorial plane, this covers every zero of $f$. The first ratio is at most $0.093$ and the second is at least $0.492$, so $\ratio(f,B(y,2s))>4\ratio(f,B(\npole,s))$ in all six cases.
 
-\subsection*{The sign pattern}
+\subsection*{The sign pattern of Theorem~\ref{thm:A}}
 The function $E$ of Lemma~\ref{lem:E} is not explicit, so we replaced $F_R$ by the surrogate $F(\zeta)=\exp(e^R(e^\zeta-1))$. It satisfies $F(0)=1$ and, on the strip $|\Im\zeta|<3\pi/2$, the bound of Lemma~\ref{lem:FR} with $\kappa_R$ replaced by $e^{1-e^R}$; the discs $|\zeta|\le\rho$ used below lie in this strip. We took $R=1.5$, $a=3$ and a fixed $\rho$, truncated the Taylor series of $F$ at a degree $N\le n$ beyond which the tail on $|\zeta|\le\rho$ is negligible, and evaluated $u=T_n[\frac12(F_N(\rho\,\cdot/\eps)-1)]$, $\eps=\tan(c/(2n))$, directly from Definition~\ref{def:T}, on a polar midpoint grid of $B(\npole,c/n)$ ($24\times240$ points for $n=480$, computed by \texttt{demo\_sign\_pattern.py} with $70$ digits; $20\times180$ points for $n=600$ and $n=1000$, computed by \texttt{independent\_checks.py sign} in ball arithmetic, which certified the sign of $u$ at every grid point). Table~\ref{tab:sign} lists the maximum of $u$ over the grid points with $\rho z/\eps\notin H$, the area fraction of $\{u>0\}$, and the area fraction of the rescaled half-strip.
 
 \begin{table}[ht]
@@ -949,6 +1072,54 @@ $n$ & $\rho$ & $N$ & $c$ & $J_0(c)$ & $\max u$ off $H$ & fraction $\{u>0\}$ & fr
 \end{table}
 
 For $c<\jo$ the maximum of $u$ off the half-strip is negative and close to $-J_0(c)$, the maximum of $-P_n(\cos\vartheta)$ on the cap, as \eqref{eq:master} predicts, although the surrogate reaches about $6\times10^{21}$ ($\rho=2.5$) and $10^{37}$ ($\rho=3$) on $|\zeta|\le\rho$. For $c>\jo$ the function $u$ is positive at some grid points off the half-strip, and the positivity fraction grows; the transition lies between $c=2.30$ and $c=2.50$ for $n=600$ and between $c=2.35$ and $c=2.45$ for $n=1000$, consistent with $\jo\approx2.405$. The parameters are far from the regime of the proofs: (R3) alone requires $R>16$ for $c=2$, and $\rho$ is fixed rather than of order $\log n$. Consequently the half-strip occupies $39$ to $48$ per cent of the cap, and these experiments do not test the constants $17$ and $3$; they test only the sign mechanism of Proposition~\ref{prop:sign} and its failure beyond $\jo$.
+
+\subsection*{The kinked constructions}
+The scripts \texttt{jump\_S.py}, \texttt{sign\_check.py} and \texttt{kinked\_sign.py} concern Sections~\ref{sec:jump}--\ref{sec:proofBk}.
+
+(g) Lemma~\ref{lem:S}: \texttt{jump\_S.py} builds $S$ for $A=1.5$ with a cut-off $\chi$ as in Section~\ref{sec:jump} ($\max|\chi'|=0.955$) and computes $v$ by the midpoint rule with step $0.01$; halving the step changes $v$ by at most $5\times10^{-11}$ at five test points. The bounds \eqref{eq:vbounds} hold with room to spare: $\max|v|=6.8\times10^{-6}$ (bound $6.9\times10^{-4}$) and $\max|\zeta v|=2.3\times10^{-5}$ (bound $3.8\times10^{-3}$). On four circles crossing the layer $\mathcal L$, the mean value of $S$ differs from its value at the centre by at most $7.1\times10^{-10}$, against up to $3.1\times10^{-6}$ for $\chi s+(1-\chi)\sgn$ without the correction $v$. The identities $S(-\zeta)=-S(\zeta)$ and $S(\bar\zeta)=-\overline{S(\zeta)}$ hold to within $4\times10^{-20}$. The left side of (S1) is at most $0.22\,\eta_A$ for $\frac\pi2\le|\Im\zeta|\le3\pi$, $|\Re\zeta|\le15$, and the ratio of the two sides of (S2) is at most $0.9993$. Finally, $|S-s|\le8.2\times10^{-6}$ on $|\zeta|\le3$ and $|S-s|\le5.5\times10^{-5}$ on $|\zeta|\le3.8$.
+
+(h) The sign pattern. The theorems require $n\ge n_0$, which is far beyond computation, and $\rho=\frac12\log n$. At accessible degrees we used a fixed $\rho\le3.8$, and then the strips cover most of the cap ($51$ to $92$ per cent of its area in the runs of \texttt{kinked\_sign.py}). We therefore tested only the sign mechanism of Propositions~\ref{prop:signB} and~\ref{prop:signBk}, with the surrogate $s$ in place of $S$, that is, without the correction $v$, which is small by (g); on the discs $|\zeta|\le\rho<3\pi/2$ used here, $s$ has a single strip of large values. With $p(\zeta)=(-1)^{k-1}i\zeta^k\prod_{l=0}^{k-1}s(e^{-i\pi l/k}\zeta)$, the script \texttt{sign\_check.py} computes the Taylor coefficients of $p$ in ball arithmetic, truncates them at a degree $N\le n$ with tail at most $3\times10^{-15}$ on $|\zeta|\le\rho$, and evaluates $u=T_n[p_N(\rho\,\cdot/\eps)]$, $\eps=\tan(c/(2n))$, on a polar grid of $B(\npole,c/n)$ ($20$ radii and the rim $n\vartheta=c$, times $176$ angles). Since $u$ is $T_n$ of a polynomial of degree $N\le n$ that vanishes at $0$, it is an exact element of $\cH_n$ with $u(\npole)=0$, so each certified sign is the sign of a genuine spherical harmonic, although not of the harmonic of the theorems. Table~\ref{tab:kinked} lists the maximum of $u$ over the grid points off the strips $\{|\Im(e^{-i\pi l/k}\rho z/\eps)|<\pi/2\}$, where the sign of $u$ was certified at every point; the maximum there of $|u-b|$, where $b=-2|\Im\zeta_1^k|F_{n,k}(\xi)$ is the background of Proposition~\ref{prop:signBk}; and the area-weighted fraction of interior grid points at which $u>0$. The truncation degrees are $N=518$, $1242$, $520$, $1248$ and $1294$ for the five blocks of the table. For $k=1$, $n=600$, $\rho=3$ and $A=1.5$, the coefficients times $\rho^j$ agree with those obtained from a discrete Fourier transform of $p$ on $|\zeta|=3.9$ to within $2\times10^{-55}$. The script \texttt{kinked\_sign.py}, which computes the coefficients by a power-series recursion and uses a grid without the rim, gives the same picture for $k=1$ with $n=600$ and $n=2000$ and for $k=2$ with $n=600$; its sign changes lie between $c=3.75$ and $4.0$, between $3.8$ and $3.9$, and between $5.0$ and $5.4$, respectively.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrrrrr}
+$k$ & $n$ & $A$ & $\rho$ & $c$ & $\max u$ off strips & $\max|u-b|$ off strips & fraction $\{u>0\}$\\
+\hline
+1 & 600 & 1.5 & 3.0 & 2.00 & $-1.8717$ & 0.0508 & 0.1867\\
+1 & 600 & 1.5 & 3.0 & 3.00 & $-0.7376$ & 0.0791 & 0.1893\\
+1 & 600 & 1.5 & 3.0 & 3.50 & $-0.2496$ & 0.0947 & 0.1897\\
+1 & 600 & 1.5 & 3.0 & 3.75 & $-0.0455$ & 0.1018 & 0.1897\\
+1 & 600 & 1.5 & 3.0 & 3.82 & $+0.0072$ & 0.1036 & 0.1923\\
+1 & 600 & 1.5 & 3.0 & 4.00 & $+0.1849$ & 0.1080 & 0.2570\\
+1 & 600 & 1.5 & 3.0 & 4.30 & $+0.4847$ & 0.1143 & 0.3237\\
+\hline
+1 & 2000 & 2.5 & 3.0 & 3.50 & $-0.2523$ & 0.0307 & 0.1925\\
+1 & 2000 & 2.5 & 3.0 & 3.80 & $-0.0190$ & 0.0332 & 0.1942\\
+1 & 2000 & 2.5 & 3.0 & 3.82 & $-0.0051$ & 0.0333 & 0.1942\\
+1 & 2000 & 2.5 & 3.0 & 3.83 & $+0.0018$ & 0.0334 & 0.1942\\
+1 & 2000 & 2.5 & 3.0 & 3.90 & $+0.0817$ & 0.0339 & 0.1942\\
+\hline
+2 & 600 & 1.5 & 3.0 & 4.00 & $-2.9082$ & 0.1786 & 0.3374\\
+2 & 600 & 1.5 & 3.0 & 5.00 & $-0.3004$ & 0.1470 & 0.3461\\
+2 & 600 & 1.5 & 3.0 & 5.10 & $-0.1252$ & 0.1402 & 0.3495\\
+2 & 600 & 1.5 & 3.0 & 5.20 & $+0.0450$ & 0.1328 & 0.3511\\
+2 & 600 & 1.5 & 3.0 & 5.40 & $+0.3330$ & 0.1161 & 0.3794\\
+2 & 600 & 1.5 & 3.0 & 5.80 & $+0.7136$ & 0.1495 & 0.4246\\
+\hline
+2 & 2000 & 2.5 & 3.0 & 4.80 & $-0.6676$ & 0.0241 & 0.3694\\
+2 & 2000 & 2.5 & 3.0 & 5.12 & $-0.0472$ & 0.0230 & 0.3702\\
+2 & 2000 & 2.5 & 3.0 & 5.16 & $+0.0235$ & 0.0239 & 0.3702\\
+2 & 2000 & 2.5 & 3.0 & 5.25 & $+0.1769$ & 0.0259 & 0.3702\\
+\hline
+3 & 2000 & 1.5 & 3.8 & 5.50 & $+13.0906$ & 25.6828 & 0.5271\\
+3 & 2000 & 1.5 & 3.8 & 6.30 & $+10.0436$ & 15.5802 & 0.5127\\
+3 & 2000 & 1.5 & 3.8 & 7.00 & $+2.1570$ & 24.6663 & 0.5123\\
+\end{tabular}
+\medskip
+\caption{The kinked constructions with the surrogate $s$ on $B(\npole,c/n)$ (evidence only); $j_{1,1}\approx3.8317$, $j_{2,1}\approx5.1356$, $j_{3,1}\approx6.3802$.}\label{tab:kinked}
+\end{table}
+
+For $k=1$ and $k=2$ the maximum of $u$ off the strips is negative below the Bessel zero and positive above it, and off the strips $u$ is close to the background $b$. For $A=2.5$ the sign changes between $c=3.82$ and $c=3.83$ for $k=1$ and between $c=5.12$ and $c=5.16$ for $k=2$; these intervals contain $j_{1,1}$ and $j_{2,1}$. Near the threshold the background is small on the rim (about $-0.002$ at $c=3.83$ for $k=1$), so values of $u$ within $\max|u-b|$ of $0$ are not resolved; this applies to the entry $+0.0072$ at $c=3.82$ for $A=1.5$. When $A$ increases from $1.5$ to $2.5$, the deviation $\max|u-b|$ decreases from about $0.10$ to about $0.033$ for $k=1$, roughly like $A^{-2}$, as the term $c^2I\pi^2/(16A^2)$ in the proof of Proposition~\ref{prop:signB} suggests. The positivity fraction is not small ($0.19$ to $0.42$), because $\rho$ is far below $\frac12\log n_0$ and the strips cover most of the cap; the experiments test the sign mechanism, not the constants $4.04$ and $8.1$. For $k=3$ the predicted pattern is absent at $n=2000$: $u$ is positive off the strips and far from $b$ for every $c$ tested, in line with Remark~\ref{rem:n0}. So these experiments are evidence for $k=1$ and $k=2$ only.
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.

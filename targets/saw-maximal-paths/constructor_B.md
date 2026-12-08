@@ -259,3 +259,33 @@ inside fully open blocks traversed by a single strand (a 3×3 block entered and 
 Hamiltonian traversals), and backbite moves at the free end. The boustrophedon of a box has none of the first two (rows are
 traversed in alternating directions, every 3×3 block is crossed by three strands), so these moves cannot work for
 *every* near-Hamiltonian walk; the count must come from some walks or from global counting.
+
+### 3.4 Consequence for Q1: a stretched-exponential form of Q1 [proved]
+Setting of NOTE §2 / constructor A §1: d = 2, finite Θ normalised to max Θ = 1, p_1 := ν({1}) ≥ 0.99,
+c_Θ := 1 − max(Θ ∖ {1}) > 0; a site is open iff its weight is 1 (so q = p_1, p = 1 − p_1 ≤ 0.01).
+
+**Theorem B10** [proved; uses B2, constructor A's Lemma S5 (= DKNPS Lemma 6, finite space), the map of Lemma S8 with an
+n-dependent δ, and S14(a); S5, S8, S14 are verified per NOTE]. Let t_n := c_Θ √n / ln n. For all large n,
+P(|Π^{(n)}_max| ≤ 2^{t_n}) ≤ e^{−2√n} + 40^{−⌊t_n⌋} ≤ e^{−3 t_n}.
+
+*Proof.* (1) Let ℰ_n := {M_n > n − t_n} ∩ {|Π_max| ≤ 2^{t_n}} and ℰ'_n := 𝒜_n ∩ {|Π_max| ≤ 2^{t_n}}, 𝒜_n = {M_n = n+1}.
+The proof of S8 never uses that δ is constant. Take δ := t_n/n there:
+- for ω ∈ ℰ_n and π ∈ Π_max(ω), S_π := {z ∈ π : ω_z < 1} has |S_π| ≤ s_n := (t_n + 1)/c_Θ, since
+  Σ_{z∈π}(1 − ω_z) = n + 1 − M_n < t_n + 1;
+- raising the weights on S_π to 1 gives ω' ∈ ℰ'_n, with Π_max(ω') = {σ ∈ Π_max(ω) : S_π ⊂ σ};
+- the cost is ε = p_1^{s_n};
+- |𝒯(ω')| ≤ 2^{t_n} Σ_{j≤s_n} C(n+1, j) ≤ 2^{t_n} (e(n+1)/s_n)^{s_n}, using C(N, j) ≤ (eN/j)^j and the fact that s ↦ (eN/s)^s
+  increases on (0, N].
+Lemma S5 gives P(ℰ_n) ≤ 2^{t_n} (e(n+1)/s_n)^{s_n} p_1^{−s_n} P(ℰ'_n). Here s_n = √n/ln n + 1/c_Θ, so
+s_n ln(e(n+1)/s_n) ≤ (√n/ln n + 1/c_Θ)(½ ln n + ln ln n + 2) = ½√n + o(√n). Also t_n ln 2 = o(√n) and s_n ln(1/p_1) = o(√n).
+On 𝒜_n the maximal SAWs are exactly the open SAWs, so ℰ'_n ⊂ {1 ≤ N_n ≤ 2^{δ_1 n}} once t_n ≤ δ_1 n. The proof of B2 bounds
+the latter by e^{−δ_1 n} + 1.64 ℓ_0 x_*^{ℓ_0} ≤ 2e^{−3√n} for large n (ℓ_0 ≥ 2√(n+1), ln(1/x_*) > 1.52). Hence
+P(ℰ_n) ≤ e^{(½+o(1))√n} · 2e^{−3√n} ≤ e^{−2√n}.
+(2) S14(a) with m := ⌊t_n⌋ + 1 (so that n + 1 − m ≥ n − t_n) gives P(M_n ≤ n − t_n) ≤ 40^{−⌊t_n⌋}.
+(3) {|Π_max| ≤ 2^{t_n}} ⊂ ℰ_n ∪ {M_n ≤ n − t_n}. The last inequality holds because 3.68(t_n − 1) − ln 2 > 3t_n for large n
+and e^{−2√n} = o(e^{−3.1 t_n}). ∎
+
+So for every finite law with ν({max Θ}) ≥ 0.99 in d = 2, the number of maximal n-step SAWs is at least exp(c√n/ln n),
+except with probability exp(−c√n/ln n) (c = c_Θ ln 2 resp. 3c_Θ). This is a weak form of Q1, with 2^{δn} replaced by
+2^{c√n/ln n} and e^{−δn} by e^{−3c√n/ln n}. Q1 itself does not follow: with failure probability e^{−2√n} in B2, the
+S8 losses e^{s ln(en/s)} force s = O(√n/ln n). Any exponential rate in (ML-Conf) gives Q1 by S14(b).

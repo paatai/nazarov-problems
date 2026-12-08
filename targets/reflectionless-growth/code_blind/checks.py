@@ -134,7 +134,27 @@ def c5(n_in=40, n_out=60, d=4, s=1.7, rho1=1.0, rho2=5.0):
     return np.abs(E + 2 * N + 2 * Pair).max(), np.abs(E).max()
 
 
+def c6(trials=200):
+    # W5 algebra: X = sum_{i<=k} e_i e_i^T / lambda_i, P = sum_{i<=k} e_i e_i^T  =>  tr(X A M) = tr(P A)
+    err = 0
+    for _ in range(trials):
+        d = rng.integers(3, 8)
+        k = rng.integers(1, d + 1)
+        B = rng.normal(size=(d, d))
+        M = B @ B.T
+        A = rng.normal(size=(d, d))
+        A = A + A.T
+        lam, V = np.linalg.eigh(M)
+        idx = np.argsort(lam)[::-1]
+        lam, V = lam[idx], V[:, idx]
+        X = sum(np.outer(V[:, i], V[:, i]) / lam[i] for i in range(k))
+        P = sum(np.outer(V[:, i], V[:, i]) for i in range(k))
+        err = max(err, abs(np.trace(X @ A @ M) - np.trace(P @ A)) / (1 + abs(np.trace(P @ A))))
+    return err
+
+
 if __name__ == "__main__":
+    print("C6: max rel err |tr(XAM)-tr(PA)| =", c6())
     print("C1-C3:", c1_c2_c3())
     b, arg = c4()
     print("C4: max ratio |dpsi||x+y-2m|/|x-y| found =", b, " (bound used: 9)")

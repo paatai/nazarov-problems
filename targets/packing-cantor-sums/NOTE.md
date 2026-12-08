@@ -92,7 +92,7 @@ $A\subset\mathbb R^2$ is Borel with $\mathcal H^s(A)>0$, $0<s<1$, then $P^s(\mat
 A transversal one-parameter version also bounds the exceptional set: $\dim_H\{\lambda:P^{\sigma(\lambda)}(\Pi_\lambda A)=0\}\le\sigma_{\max}$.
 Verified second-hand only: Mattila's survey (Publ. Mat. 48 (2004), Corollary after Thm 2.2) and the exposition in a 2013 Oulu
 master's thesis (Thms 4.1, 4.5, 4.7). For $A=E$ this gives $P^s(C_a+\lambda C_b)>0$ for a.e. $\lambda>0$, for all $a,b$ (even
-rational $\theta$). The zbMATH review of PSS notes that exhibiting explicit parameters for their self-similar examples was then
+rational $\theta$). A published review of PSS notes that exhibiting explicit parameters for their self-similar examples was then
 unsolved. The present question is the analogous "explicit parameter" problem ($\lambda=1$).
 
 3.5 **Related, not directly applicable.** Schief: a self-similar set in $\mathbb R$ has $\mathcal H^s>0$ iff OSC holds;
@@ -104,7 +104,8 @@ a.e. $\theta$ if $s<1/2$. The openness check (2026-12-06) found no paper on pack
 - S0: $s=1$. Settled: $P^1=0$ (L3).
 - S1: $s<1$, $\theta\notin\mathbb Q$, every pair. **Open target.**
 - S2: $s<1$, Lebesgue-a.e. pair, or a.e. $b$ for fixed $a$. Proved in `constructor_A.md` §5 (L6, pending audit).
-- S3: explicit pairs or Diophantine $\theta$. Open; reduced to a weighted near-coincidence count (L8).
+- S3: explicit pairs or Diophantine $\theta$. Open. Reduced exactly to a weighted shrinking-target sum along the rotation orbit
+  (L8), with missing lemma ML / ML-E (L11).
 - S4: reformulations. Sufficient: $\liminf_{r\to0}r^{-s}C_\nu(r)<\infty$, where $C_\nu(r)=\int\nu(B(x,r))\,d\nu(x)$ (L5).
   Weaker sufficient: $\limsup_n\eta\{M_n\le L\}>0$ for the overlap count $M_n$. Necessary for $P^s(K)=0$:
   $r^{-s}C_\nu(r)\to\infty$.
@@ -117,8 +118,10 @@ a.e. $\theta$ if $s<1/2$. The openness check (2026-12-06) found no paper on pack
 - F3. "a.e. $\lambda$ ⟹ $\lambda=1$": the bad set $\{\lambda:P^s(C_a+\lambda C_b)=0\}$ is null and invariant under
   $\lambda\mapsto\lambda a^nb^m$ ($n,m\in\mathbb Z$; by $C_a+\lambda a^nb^{-m}C_b\supseteq a^n(C_a+\lambda C_b)$). A null
   invariant set may contain the orbit of 1, and Baire arguments give only residual good sets. New input is needed.
-- F4. Uniform cross-correlation bounds $G_t(\rho)\le C\rho^{s+\delta}$ uniformly in the projection parameter $t$: false, since
-  exact-alignment parameters are dense (constructor_A §6.2).
+- F4. Uniform cross-correlation bounds $\Gamma(\lambda,\rho)\le C\rho^{s+\delta}$ uniformly in the relative-scale parameter
+  $\lambda$: false. At the corner alignment $\lambda_*=(1-a)/(1-b)$ one has $\Gamma(\lambda_*,\rho)\ge\rho^s/36$
+  (constructor_A Lemma 6.2(b)), and the spike heights are correlation ratios of the same problem (Lemma 6.2(c)). For very
+  Liouville $\theta$ even $\sup_nE(a^n)=\infty$ (Prop. 6.4), so only $\liminf$ arguments can work for all irrational $\theta$.
 - F5. Treating $C_a+C_b$ as self-similar (Schief/Bandt–Graf for packing): false for $\theta\notin\mathbb Q$.
 - F6. Fourier decay: $\nu$ is singular for $s<1$, and Fourier information does not see lower densities at dimension $s$.
 
@@ -131,6 +134,8 @@ a.e. $\theta$ if $s<1/2$. The openness check (2026-12-06) found no paper on pack
 | L4 | $\theta\in\mathbb Q$, $s\le1$ ⟹ $P^s(C_a+C_b)=0$ | [conditional on Peres–Shmerkin dimension drop + $\dim_P=\dim_H$ for self-similar sets] | A §3.2 |
 | L5 | Reduction: $\liminf_r r^{-s}C_{\nu}(r)<\infty$ ⟹ $P^s(\operatorname{supp}\nu)>0$; $P^s(\operatorname{supp}\nu)=0$ ⟹ $r^{-s}C_\nu(r)\to\infty$; overlap-count version | [proved] | A §4 |
 | L6 | **Thm A**: for every $a\in(0,1/2)$ and Lebesgue-a.e. $b$ with $d_a+d_b<1$: $P^s(C_a+C_b)>0$; hence for a.e. pair | [proved] (pending audit) | A §5 |
-| L7 | For a.e. $\lambda$, $P^s(C_a+\lambda C_b)>0$ (all $a,b$, $s<1$) | [known: PSS 2000; reproved] | A §5.4 |
-| L8 | Fixed pair: $r^{-s}C_\nu(r)\lesssim 1+\sum_j$ (normalised shifted correlations along the rotation orbit); missing lemma ML | [proved decomposition] / ML [open] | A §6 |
-| L9 | Numerics: $a^{-ns}C_\nu(a^n)$ stays bounded for sample irrational pairs with $s<1$, grows for rational ones and at $s=1$ | [numerical] | A §7 |
+| L7 | For a.e. $\lambda$, $P^s(C_a+\lambda C_b)>0$ (all $a,b$, $s<1$) | [known: PSS 2000]; A §5.4 Remark (3) sketches the same argument (not written in full) | A §5.4 |
+| L8 | Fixed pair: exact identity $r^{-s}C_\nu(r)=R(r)+\frac18\sum_{j,k}\lambda_{jk}^{d_b}g(\lambda_{jk},r/a^j)$, $0\le R\le C_R$, $\lambda_{jk}=b^k/a^j$ (rotation orbit); mean transversality $\int g(\cdot,\rho)\lesssim\rho^{1-s}$; corner spike $g\ge1/36$ near $\lambda_*$; spike heights $=a^{-s}E_{\lambda'}$ | [proved] | A §6.1–6.3 |
+| L9 | Numerics: $E(r)=r^{-s}C_\nu(r)$ stays in $[0.56,1.25]$ over 14–27 levels for five irrational pairs with $s\le0.8$ (quasi-periodic, period set by the rotation); grows for rational pairs, at $s=1$, and transiently for a near-rational pair; inconclusive at $s\approx0.9$; local densities agree | [numerical] | A §7 |
+| L10 | If $\limsup_q q^{-1}\log(1/\|q\alpha\|)=\infty$ ($\alpha=1/\theta$), then $\sup_n a^{-ns}C_\nu(a^n)=\infty$; for badly approximable $\alpha$ the corner-window visit count is $O(1+\log^*n)$ | [proved] | A §6.3–6.4 |
+| L11 | Missing lemma ML: $\liminf_na^{-ns}C_\nu(a^n)<\infty$; stronger ML-E: $\iint\max(|x-y|,\delta)^{-s}d\nu\,d\nu=O(\log1/\delta)$ (sharp, scale-averaged form of NPS correlation dimension $=s$). ML-E ⟹ ML ⟹ $P^s>0$; $P^s=0$ ⟹ ML-E fails | implications [proved]; ML, ML-E [open] | A §6.4 |

@@ -1,29 +1,29 @@
-/* Exact counts of open self-avoiding walks from a source in an m x m box (m <= 8) with holes.
-   Sites outside the box are closed. Bit (8*y + x) <-> site (x, y).
+/* Exact counts of open self-avoiding walks from a source in an mx x my rectangle (mx*my <= 64) with holes.
+   Sites outside the rectangle are closed. Bit (mx*y + x) <-> site (x, y).
    Usage:
-     nham exh  m sx sy h        : all hole sets of size h (source excluded); per pattern print
-                                  Lmax, N[Lmax], N[Lmax-1], N[Lmax-2]
-     nham rand m sx sy p S seed : S random patterns, holes i.i.d. with prob p (source kept open)
-   Output lines: "holes Lmax N0 N1 N2 maskhex" with N0 = N[Lmax], N1 = N[Lmax-1], N2 = N[Lmax-2]. */
+     nham exh  mx my sx sy h [k P]  : every hole set of size h (source excluded) [only those with index = k mod P]
+     nham rand mx my sx sy p S seed : S random patterns, holes i.i.d. with probability p (source kept open)
+   One output line per pattern: "holes Lmax N[Lmax] N[Lmax-1] N[Lmax-2] maskhex".
+   Pruning: from the current site v, the walk can make at most min(2*B_opp, 2*B_same + 1) further steps, where B_opp / B_same
+   count the sites of the opposite / same colour (chessboard) in the component of v in the unvisited open sites. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
 #include <string.h>
 
 typedef uint64_t u64;
-static u64 BOX, COL0, COL7, BLACK;
-static int best;
-static int nmin;
+static int MX, MY;
+static u64 BOX, COLF, COLL, BLACK;
+static int best, nmin;
 static u64 cnt[70];
 
 static inline u64 nbrs(u64 s) {
-  return ((s << 1) & ~COL0) | ((s >> 1) & ~COL7) | (s << 8) | (s >> 8);
+  return (((s << 1) & ~COLF) | ((s >> 1) & ~COLL) | (s << MX) | (s >> MX)) & BOX;
 }
 static inline u64 reach(u64 v, u64 avail) {
   u64 r = v, r2;
   for (;;) { r2 = r | (nbrs(r) & avail); if (r2 == r) return r; r = r2; }
 }
-/* upper bound on the number of further steps from v using sites of avail (v excluded) */
 static inline int bound(u64 v, u64 avail) {
   u64 r = reach(v, avail) & ~v;
   int vb = (v & BLACK) != 0;
@@ -53,30 +53,36 @@ static void analyse(u64 open, u64 src, int holes) {
   printf("%d %d %llu %llu %llu %016llx\n", holes, best, (unsigned long long)cnt[best],
          best >= 1 ? (unsigned long long)cnt[best - 1] : 0ULL,
          best >= 2 ? (unsigned long long)cnt[best - 2] : 0ULL, (unsigned long long)open);
+  fflush(stdout);
 }
-static int M;
 static int sites[64], ns;
+static long pat_idx, part_k = 0, part_p = 1;
 static void exh(u64 open, u64 src, int start, int left, int h) {
-  if (left == 0) { analyse(open, src, h); return; }
+  if (left == 0) { if (pat_idx++ % part_p == part_k) analyse(open, src, h); return; }
   for (int i = start; i < ns; i++) exh(open & ~(1ULL << sites[i]), src, i + 1, left - 1, h);
 }
 int main(int argc, char **argv) {
-  if (argc < 6) { fprintf(stderr, "usage\n"); return 1; }
-  M = atoi(argv[2]); int sx = atoi(argv[3]), sy = atoi(argv[4]);
-  BOX = 0; COL0 = 0; COL7 = 0; BLACK = 0;
-  for (int y = 0; y < 8; y++) { COL0 |= 1ULL << (8 * y); COL7 |= 1ULL << (8 * y + 7); }
-  for (int y = 0; y < M; y++) for (int x = 0; x < M; x++) {
-    BOX |= 1ULL << (8 * y + x);
-    if (((x + y) & 1) == 0) BLACK |= 1ULL << (8 * y + x);
+  if (argc < 7) { fprintf(stderr, "usage: see header\n"); return 1; }
+  MX = atoi(argv[2]); MY = atoi(argv[3]);
+  int sx = atoi(argv[4]), sy = atoi(argv[5]);
+  if (MX * MY > 64) { fprintf(stderr, "mx*my > 64\n"); return 1; }
+  BOX = COLF = COLL = BLACK = 0;
+  for (int y = 0; y < MY; y++) for (int x = 0; x < MX; x++) {
+    u64 b = 1ULL << (MX * y + x);
+    BOX |= b;
+    if (x == 0) COLF |= b;
+    if (x == MX - 1) COLL |= b;
+    if (((x + y) & 1) == 0) BLACK |= b;
   }
-  u64 src = 1ULL << (8 * sy + sx);
+  u64 src = 1ULL << (MX * sy + sx);
   ns = 0;
-  for (int y = 0; y < M; y++) for (int x = 0; x < M; x++) if (!(x == sx && y == sy)) sites[ns++] = 8 * y + x;
+  for (int y = 0; y < MY; y++) for (int x = 0; x < MX; x++) if (!(x == sx && y == sy)) sites[ns++] = MX * y + x;
   if (!strcmp(argv[1], "exh")) {
-    int h = atoi(argv[5]);
-    exh(BOX, src, 0, h, h);
+    if (argc >= 9) { part_k = atol(argv[7]); part_p = atol(argv[8]); }
+    exh(BOX, src, 0, atoi(argv[6]), atoi(argv[6]));
   } else {
-    double p = atof(argv[5]); int S = atoi(argv[6]); srand48(atol(argv[7]));
+    if (argc < 9) { fprintf(stderr, "usage: see header\n"); return 1; }
+    double p = atof(argv[6]); int S = atoi(argv[7]); srand48(atol(argv[8]));
     for (int s = 0; s < S; s++) {
       u64 open = BOX; int h = 0;
       for (int i = 0; i < ns; i++) if (drand48() < p) { open &= ~(1ULL << sites[i]); h++; }

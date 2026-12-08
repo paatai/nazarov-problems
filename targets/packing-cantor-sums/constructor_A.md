@@ -228,10 +228,195 @@ $A+B_b\equiv0$ for $\varepsilon\equiv-1$. The factor $b^m$ restores transversali
 by its subcopy $b^mC_b$, which is harmless for a lower bound.
 (2) Irrationality is not used. The conclusion fails on the countable set $\{b:\log b/\log a\in\mathbb Q\}$ (Prop. 3.2), which is
 consistent.
-(3) Known analogue: with $\lambda$ as parameter and $(a,b)$ fixed, $\int_{\lambda_0}^{\lambda_1}C_{\nu^\lambda}(r)\,d\lambda\lesssim r^s$
-follows from $\mathrm{Leb}\{\lambda:|x+\lambda y|\le r\}\le2r/|y|$. Hence $P^s(C_a+\lambda C_b)>0$ for a.e. $\lambda$; this is
-PSS 2000. The bad $\lambda$-set is null and invariant under $\lambda\mapsto\lambda a^nb^{m'}$ ($n,m'\in\mathbb Z$), because
+(3) Known analogue, sketch only: with $\lambda$ as parameter and $(a,b)$ fixed, $\int_{\lambda_0}^{\lambda_1}C_{\nu^\lambda}(r)\,d\lambda\lesssim r^s$.
+This is the same computation as 5.3 with $\varphi(\lambda)=A+\lambda B$, $\varphi'=B$. The $\lambda$-set is an interval of
+length $2r/|B|$, nonempty only if $|A|\asymp|B|$, so no factor $b^m$ is needed. Hence $P^s(C_a+\lambda C_b)>0$ for a.e.
+$\lambda$; this is PSS 2000. The bad $\lambda$-set is null and invariant under $\lambda\mapsto\lambda a^nb^{m'}$ ($n,m'\in\mathbb Z$), because
 $C_a+\lambda a^nb^{-m'}C_b\supseteq a^n(C_a+\lambda C_b)$ for $n,m'\ge0$. That alone does not reach $\lambda=1$ (NOTE F3).
 Theorem A instead varies $b$, using $\lambda=b^m$ on the curve $\lambda=b^m$.
 (4) Novelty: the method is the Peres–Simon–Solomyak transversality/Fatou method. The application to $C_a+C_b$ at $\lambda=1$
 via the subcopy trick has not been found in the literature (NOTE 3.5); a literature check is pending.
+
+## 6. A fixed pair: exact reduction to the rotation orbit
+
+Throughout §6, $(a,b)$ is fixed, $E(r):=r^{-s}C_\nu(r)$, and $\ell_a=\log(1/a)$, $\ell_b=\log(1/b)$.
+
+### 6.1 Exact decomposition [proved]
+
+Let $A_1,B_1$ be independent copies of $A,B$, and put
+$$\tilde X:=(1-a)+aA_1\in[1-2a,1],\qquad \tilde Y:=(1-b)-bB_1\in[1-2b,1],$$
+$$\Gamma(\lambda,\rho):=P(|\tilde X-\lambda\tilde Y|\le\rho),\qquad g(\lambda,\rho):=\rho^{-s}\Gamma(\lambda,\rho),\qquad
+\lambda_{jk}:=b^k/a^j .$$
+Interpretation: $\tilde X=x-x'$ with $x,x'$ independent $\mu_a$-points in the right and left first-level intervals, and
+$\tilde Y=y'-y$ likewise for $\mu_b$. So $\Gamma(\lambda,\cdot)$ is the cross-correlation of the projections, in direction
+$(1,\lambda)$, of the two off-diagonal first-level pieces $[\text{right}]\times[\text{left}]$ and
+$[\text{left}]\times[\text{right}]$ of $E$.
+
+**Lemma 6.1.** For $r\in(0,1/2]$,
+$$E(r)=R(r)+\frac18\sum_{j\ge0:\,a^j\ge2r}\ \sum_{k\ge0}\lambda_{jk}^{d_b}\,g\big(\lambda_{jk},r/a^j\big),\qquad
+0\le R(r)\le C_R:=\frac{2}{(1-2a)(1-2b)}+\frac3{1-2b}.$$
+All terms are $\ge0$, so this is a two-sided estimate. $\Gamma(\lambda,\rho)=0$ unless
+$\lambda\in[1-2a-\rho,(1+\rho)/(1-2b)]$.
+
+*Proof.* Partition according to $J=j$, $K=k$, $\varepsilon_J=\sigma$, $\varepsilon'_K=\sigma'$; each such event has
+probability $2^{-j-k}/16$. On it, $A=\sigma(1-a)a^j+a^{j+1}A_1$ and $B=\sigma'(1-b)b^k+b^{k+1}B_1$, where $A_1,B_1$ (built from
+later digits) are independent of the event and distributed as $A,B$.
+If $\sigma=\sigma'$, then $A,B$ have the same sign (F1), so $|A+B|=|A|+|B|\ge(1-2a)a^j+(1-2b)b^k$. The same-sign part is
+therefore at most $\frac12P((1-2a)a^J\le r)P((1-2b)b^K\le r)\le\frac{2r^s}{(1-2a)(1-2b)}$ by (F2).
+If $\sigma'=-\sigma$, the event $|A+B|\le r$ becomes $|\sigma a^j(\tilde X-\lambda_{jk}\tilde Y)|\le r$, using
+$a^{j+1}A_1+b^{k+1}B_1=a^j(aA_1+\lambda_{jk}bB_1)$. By the symmetry $(A_1,B_1)\mapsto(-A_1,-B_1)$, both signs give
+$\Gamma(\lambda_{jk},r/a^j)$. So the opposite-sign part equals $\sum_{j,k}2^{-j-k-3}\Gamma(\lambda_{jk},r/a^j)$.
+For $a^j<2r$ a nonzero term needs $(1-2b)b^k\le a^j+r<3r$, so these terms total at most
+$\frac12P(a^J<2r)P(b^K<\frac{3r}{1-2b})\le\frac{3r^s}{1-2b}$.
+Finally $2^{-j-k}=(a^j)^{d_a}(b^k)^{d_b}=(a^j)^s\lambda_{jk}^{d_b}$, so
+$2^{-j-k-3}r^{-s}\Gamma(\lambda_{jk},r/a^j)=\frac18\lambda_{jk}^{d_b}g(\lambda_{jk},r/a^j)$. ∎
+
+Since $\log\lambda_{jk}=\ell_b(j\alpha-k)$ with $\alpha:=\ell_a/\ell_b=1/\theta$, the parameters $\lambda_{jk}$ are the orbit of
+the circle rotation by $\alpha$, read multiplicatively. For each $j$ and each $\rho\le(1-2a)/2$ only $O(1)$ values of $k$
+contribute: at most $1+\log\frac{3}{(1-2a)(1-2b)}/\ell_b$.
+
+### 6.2 Properties of $g$ [proved]
+
+**Lemma 6.2.** (a) *Mean transversality.* $\int_0^\infty\Gamma(\lambda,\rho)\,d\lambda\le\frac{2\rho}{1-2b}$, so
+$\int g(\lambda,\rho)\,d\lambda\le\frac{2\rho^{1-s}}{1-2b}$.
+(b) *Corner spike.* Let $\lambda_*:=(1-a)/(1-b)\in(1/2,2)$ and $\rho_*:=\min(4a,b,1/4)$. If $\rho\le\rho_*$ and
+$|\lambda-\lambda_*|\le\rho/(2(1-b))$, then $g(\lambda,\rho)\ge1/36$.
+(c) *Self-similarity of the spike.* $g(\lambda_*,\rho)=a^{-s}E_{\lambda'}(\rho/a)$, where $\lambda':=\lambda_*b/a$ and
+$E_{\lambda'}(t):=t^{-s}C_{\nu^{\lambda'}}(t)$ is the correlation ratio of the same problem for $C_a+\lambda'C_b$.
+
+*Proof.* (a) Tonelli: $\int\Gamma\,d\lambda=\mathbb E\,\mathrm{Leb}\{\lambda:|\tilde X-\lambda\tilde Y|\le\rho\}=\mathbb E[2\rho/\tilde Y]$,
+and $\tilde Y\ge1-2b$.
+(b) $\tilde X-\lambda\tilde Y=(1-b)(\lambda_*-\lambda)+aA_1+\lambda bB_1$, and the first term has modulus $\le\rho/2$. For
+$t\le1$, $P(|A_1|\le t)\ge P(a^J\le t)=2^{-\lceil\log(1/t)/\ell_a\rceil}\ge t^{d_a}/2$. Hence
+$P(|aA_1|\le\rho/4)\ge\frac12(\rho/4a)^{d_a}\ge\rho^{d_a}/4$ (using $\rho\le4a$, $a^{-d_a}=2$, $4^{-d_a}\ge1/4$). Also
+$\lambda\in[1/4,9/4]$, so $\rho\le b\le4\lambda b$, and $P(|\lambda bB_1|\le\rho/4)\ge\frac12(\rho/(4\lambda b))^{d_b}\ge\rho^{d_b}/9$.
+By independence,
+$\Gamma\ge\rho^s/36$.
+(c) $\Gamma(\lambda_*,\rho)=P(|aA_1+\lambda_*bB_1|\le\rho)=P(|A_1+\lambda'B_1|\le\rho/a)=C_{\nu^{\lambda'}}(\rho/a)$ by (1.1). ∎
+
+So $g(\cdot,\rho)$ has integral $O(\rho^{1-s})$, which is small, but it has spikes of height $\gtrsim1$ and width $\asymp\rho$
+at the corner alignment $\lambda_*$ (and similarly at deeper alignments). The spike heights are correlation ratios of the same
+problem at other parameters $\lambda'$. Uniform bounds $\sup_\lambda g(\lambda,\rho)\le C$ are therefore as hard as the
+problem itself; this is NOTE F4.
+
+### 6.3 Shrinking-target lower bound [proved]
+
+**Proposition 6.3.** For $r\le1/2$, $E(r)\ge c_6\,N(r)$ with $c_6=1/1152$, where
+$N(r):=\#\{j:\ a^j\ge2r,\ r/a^j\le\rho_*,\ \exists k\ |\lambda_{jk}-\lambda_*|\le r/(2(1-b)a^j)\}$.
+
+*Proof.* Lemma 6.1, Lemma 6.2(b), and $\lambda_{jk}^{d_b}\ge1/4$ for $\lambda_{jk}\ge1/4$: $c_6=\frac18\cdot\frac14\cdot\frac1{36}$. ∎
+
+So $E(a^n)$ is large when the rotation orbit $\{j\alpha\}$ makes many visits to the shrinking targets
+$\{\|j\alpha-x_*\|\lesssim a^{n-j}\}$, $x_*:=\log\lambda_*/\ell_b$.
+
+**Proposition 6.4 (no uniform bound for very Liouville ratios).** Let
+$\beta(\alpha):=\limsup_{q\to\infty}q^{-1}\log(1/\|q\alpha\|)$. If $\beta(\alpha)=\infty$, then $\sup_nE(a^n)=\infty$.
+
+*Proof.* If $\ell_b\|j\alpha-x_*\|\le t\le1/2$ for the nearest integer $k$, then
+$|\lambda_{jk}-\lambda_*|\le\lambda_*(e^t-1)\le4t$. So $\ell_b\|j\alpha-x_*\|\le\rho/8$ gives the condition in
+Proposition 6.3 with $\rho=r/a^j$.
+Fix $I\in\mathbb N$ and $n_0$ with $a^{n_0}\le\min(\rho_*,1/2)$. Pick $q$ with $\|q\alpha\|\le e^{-2I\ell_aq}$ and
+$8(I+1)\ell_be^{-2I\ell_aq}\le a^{n_0}e^{-I\ell_aq}$ (possible for all large such $q$). By minimality of the rotation pick
+$j_1$ with $\|j_1\alpha-x_*\|\le e^{-2I\ell_aq}$. Put $n=j_1+Iq+n_0$ and $j^{(i)}=j_1+iq$, $0\le i\le I$. Then
+$\|j^{(i)}\alpha-x_*\|\le(I+1)e^{-2I\ell_aq}$ and $\rho_i:=a^{n-j^{(i)}}\ge a^{n_0}e^{-I\ell_aq}$, so
+$\ell_b\|j^{(i)}\alpha-x_*\|\le\rho_i/8$. Also $\rho_i\le a^{n_0}\le\rho_*$, $a^{j^{(i)}}\ge2a^n$. Hence $N(a^n)\ge I+1$ and
+$E(a^n)\ge c_6(I+1)$. ∎
+
+Exponentially Liouville $\theta$ form a dense $G_\delta$, Lebesgue-null set (consistent with Theorem A). For them only
+$\liminf$, not $\sup$, can be finite. So any proof for all irrational $\theta$ must use the $\liminf$ (Lemma 4.1) and cannot
+rest on a uniform bound for the overlap structure. For an exact corner coincidence $(1-a)a^{j}=(1-b)b^{k}$ there is at most one
+such $(j,k)$ when $\theta\notin\mathbb Q$ (two would give $a^{j-j'}=b^{k-k'}$), and it contributes $O(1)$.
+
+### 6.4 The missing lemma
+
+By Lemmas 4.1 and 6.1 the target statement follows from:
+
+> **ML.** $\displaystyle\liminf_{n\to\infty}\ \sum_{j\le n-1}\sum_{k}\lambda_{jk}^{d_b}\,g(\lambda_{jk},a^{n-j})<\infty$,
+> equivalently $\liminf_{n}a^{-ns}C_\nu(a^n)<\infty$.
+
+A natural, slightly stronger, scale-averaged form is:
+
+> **ML-E (logarithmic $s$-energy).** $\displaystyle I_s^{(\delta)}(\nu):=\iint\max(|x-y|,\delta)^{-s}\,d\nu\,d\nu=O(\log(1/\delta))$
+> as $\delta\to0$.
+
+*[proved]* The identity $I_s^{(\delta)}(\nu)=s\int_\delta^\infty E(t)\,dt/t$ follows from the layer-cake formula
+$\max(d,\delta)^{-s}=\int_\delta^\infty st^{-s-1}\mathbf 1\{d\le t\}dt$. Hence ML-E ⟹ ML ⟹ $P^s(K)>0$. Conversely
+$P^s(K)=0$ ⟹ $E(t)\to\infty$ (Lemma 4.1(b)) ⟹ $I_s^{(\delta)}/\log(1/\delta)\to\infty$. So ML-E fails whenever the target fails.
+
+*What is known.* NPS prove that the correlation dimension of $\nu$ equals $s$ (NOTE 3.1), i.e.
+$\log E(t)=o(\log(1/t))$, equivalently $I_s^{(\delta)}=\delta^{-o(1)}$. ML-E asks for the sharp form, with no $o(1)$ and only
+after averaging over scales. In the setting of Theorem A, integrating (5.1) against $dt/t$ gives the averaged form
+$\int_I I_{s(b)}^{(\delta)}(\nu_b)\,db\le2|I|+C_A\log\frac1{2\delta}$ for $\nu_b=\mu_a*(\mu_b\circ S_{b^m}^{-1})$.
+
+*Why it is hard (precise obstruction).* By 6.1–6.2, ML is a weighted shrinking-target statement for the rotation by $\alpha$.
+The targets are the spikes of $g(\cdot,a^{i})$, and their heights are themselves values of $E_{\lambda'}$ at other parameters
+(6.2(c)). Mean transversality (6.2(a)) controls the orbit sum only on average over the orbit's starting point, which is the
+a.e. statement. For a single orbit one needs either (i) a Diophantine control of how often the orbit hits the spike set at
+the right precision, together with a bound on spike heights that is uniform in depth, or (ii) a renormalisation argument on
+the family $\{E_\lambda\}$ indexed by the circle. Proposition 6.4 shows (i) cannot use $\sup$ bounds for very Liouville
+$\theta$. A plausible first case is badly approximable $\alpha$, i.e. $\|q\alpha\|\ge c_\alpha/q$. Then the count of
+Proposition 6.3 satisfies $N(a^n)=O(1+\log^*n)$ [proved]. Two counted indices $j<j'$ have
+$\|j\alpha-x_*\|,\|j'\alpha-x_*\|\le C_7a^{n-j'}$ with $C_7=2/(\ell_b(1-b))$. This uses
+$|\log\lambda-\log\lambda_*|\le4|\lambda-\lambda_*|$ for $\lambda,\lambda_*\ge1/4$, and $a^{n-j}\le a^{n-j'}$. Hence
+$c_\alpha/(j'-j)\le\|(j'-j)\alpha\|\le2C_7a^{n-j'}$. Listing the counted indices from the top, the distances $d_i=n-j_i$
+satisfy $d_{i+1}\ge d_i+(c_\alpha/2C_7)a^{-d_i}$, a tower recursion. This controls only the visits to the corner window,
+not the tails of the spike or the deeper spikes, so it does not prove ML.
+
+## 7. Numerics [numerical — evidence only]
+
+Code in `code_A/`: `corr.py` (direct enumeration), `bb.py` (pruned exact enumeration in double-double arithmetic, with
+rigorous truncation sandwich $E_{lo}\le E\le E_{hi}$), `ld.py` (local densities $D_n(x)=\nu(B(x,a^n))/(2a^n)^s$ at random
+$x\sim\nu$). Outputs are in `code_A/out_*.txt`. `corr.py` and `bb.py` agree within their bounds where both apply. Values for
+$r<10^{-27}$ are not reliable (double-double precision) and are not used.
+
+| pair $(a,b)$ | $\theta$ | $s$ | scales $r$ | $E(r)=r^{-s}C_\nu(r)$ |
+|---|---|---|---|---|
+| (0.05, 0.07) | 0.8877 irr. | 0.492 | $0.05^n$, $n\le22$ | in [0.56, 0.95], oscillating, no trend |
+| (0.1, 0.13) | 0.8861 irr. | 0.641 | $10^{-n}$, $n\le27$ | in [0.64, 1.12], quasi-periodic with period ≈ 8 levels |
+| (0.1, 0.2) | 0.6990 irr. | 0.732 | $10^{-n}$, $n\le20$ | in [0.79, 1.18], no trend |
+| (0.15, 0.2) | 0.8484 irr. | 0.796 | $0.15^n$, $n\le14$ | in [0.94, 1.25], oscillating |
+| (0.15, 0.27) | 0.6902 irr. | 0.895 | $0.15^n$, $n\le8$ | 1.16 → 1.57, inconclusive (too shallow) |
+| (0.01, 0.1) | 1/2 rational | 0.452 | $10^{-n}$, $n\le10$ | 0.92 → 2.1–2.5, steady growth |
+| (1/9, 1/3) | 1/2 rational | 0.946 | $3^{-n}$, $n\le12$ | 0.95 → 3.4–3.7, geometric growth ≈ ×1.1 per level |
+| (0.01, 0.1001) | 0.49978 near-rational | 0.452 | $0.1001^n$, $n\le24$ | follows rational case to 1.15 ($n=3$–4), then stays in [0.84, 1.08] |
+| (0.2, 0.29597) | 0.7565, $s=1$ | 1.000 | $0.2^n$, $n\le9$ | 1.24 → 3.26, about linear in $n$ (consistent with $E\to\infty$, §3.1 + Lemma 4.1(b)) |
+
+Local densities (`ld.py`, scales $a^n$):
+- $(0.1,0.13)$, 400 points, $n\le26$: the largest $D_n(x)$ seen is 1.55. Every point has $D_n(x)\le0.46$ for some
+  $n\in[14,26]$.
+- $(0.15,0.2)$, 300 points, $n\le16$: largest 2.44. 99.7% of points have $D_n\le1$ for some $n\in[9,16]$; the median of
+  $D_n$ stays ≈ 0.44–0.74.
+- Rational $(1/9,1/3)$, 300 points, $n\le12$: the median of $D_n$ grows 0.81 → 3.63, the largest reaches 133, and 67% of
+  points have no $n\in[7,12]$ with $D_n\le1$.
+- Critical $(0.2,0.29597)$: the median grows 0.51 → 2.38 over 14 levels.
+
+Reading: for every sampled irrational pair with $s\le0.8$, $E$ and the typical local densities stay bounded over 14–27 levels.
+The quasi-periodicity matches the rotation by $\alpha$ (§6.1), and resonance effects are transient (near-rational pair).
+Rational pairs and the critical pair grow, as the theory predicts. This supports ML (even a uniform bound over the computed
+range) for these pairs. It cannot detect $\log^*$-type growth, Liouville clustering, or effects beyond the computed depth, and
+for $s$ close to 1 the depth is insufficient.
+
+## 8. Failed or blocked routes [failed]
+- R1. Theorem A with $m=0$: transversality fails for $\varepsilon'\equiv1$ (Remark 5.4(1)).
+- R2. Deducing $\lambda=1$ from a.e. $\lambda$ via invariance of the bad set under $\langle a,b\rangle$: a null invariant set may
+  contain the orbit of 1 (NOTE F3).
+- R3. Uniform spike bounds $\sup_\lambda g(\lambda,\rho)<\infty$: by 6.2(c) this is a $\sup$-bound for $E_{\lambda'}$, and by
+  Proposition 6.4 such bounds fail for very Liouville $\theta$. Not usable for all irrational $\theta$.
+- R4. NPS submultiplicativity plus Furman: the constant $A>1$ gives only $\log E=o(\log1/r)$ (NOTE F2).
+- R5. Bounding the dimension of the exceptional $b$-set in Theorem A, then excluding a given $b$: no dimension bound can
+  exclude a specific parameter. The Frostman-weighted version of (5.1) also loses a logarithmic factor in the $K$-count
+  (Lemma 5.3 becomes $\sum_K1$ instead of $\sum_K1/(m+K)$). Not pursued.
+- R6. Upper densities or Frostman bounds at dimension $s$: false (Eroğlu Prop. 2.10; NOTE F1).
+
+## 9. Status
+| claim | tag |
+|---|---|
+| $P^s_0(C_a+C_b)\le4\cdot8^s$ (§2) | [proved] |
+| $s=1$ ⟹ $P^1(C_a+C_b)=0$ (§3.1) | [proved, conditional on Eroğlu Thm 2.13] |
+| $\theta\in\mathbb Q$, $s\le1$ ⟹ $P^s=0$ (§3.2) | [conditional on Peres–Shmerkin 2009 + $\dim_P=\dim_H$ for self-similar sets] |
+| Reduction lemmas 4.1, 4.2 | [proved] |
+| Theorem A / Corollary A: a.e. $b$ for each $a$; a.e. pair | [proved] (pending audit) |
+| Lemma 6.1 identity; Lemma 6.2; Prop. 6.3; Prop. 6.4 | [proved] |
+| ML-E ⟹ ML ⟹ target; ¬target ⟹ ¬ML-E | [proved] |
+| ML for a fixed irrational pair | open (main gap) |
+| Boundedness of $E$ for sample pairs (§7) | [numerical] |

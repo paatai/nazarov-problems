@@ -300,7 +300,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (bc-5b7acb35…), constructor B on LAL (bc-c29513f1…): running.
 - homogeneous-czo-wolff (P108-Q2 / N056): first pass done (04:53 PT; unaudited): not solved; structural lemmas + no-go facts; RH_hom ⇒ 𝕎_p
   [conditional]; missing lemma ML and base case BC. No claim worth auditing (nothing answers Q2 or a sub-case); **target paused**.
-- packing-cantor-sums (P058-Q4 / N191): note + constructor A (bc-830c46f0…): P^s(C_a + C_b) > 0 in the subcritical case?
+- packing-cantor-sums (P058-Q4 / N191): constructor A done (05:13 PT; unaudited): Theorem A — P^s(C_a + C_b) > 0 for a.e. pair (d_a + d_b < 1);
+  s = 1 ⇒ P^1 = 0 for every pair (Eroğlu); finiteness; fixed pair ⇔ shrinking-target statement ML (very Liouville ⇒ sup = ∞). Hostile (bc-d4c42855…),
+  blind (bc-4d4edaef…), constructor B on badly approximable α (bc-d994035a…): running.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
