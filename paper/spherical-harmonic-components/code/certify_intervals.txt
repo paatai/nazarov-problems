@@ -1,0 +1,161 @@
+Interval certification for the paper on spherical harmonics with more than n^2/4 nodal components.
+mpmath interval arithmetic with 60 significant digits; endpoints compared exactly as rationals.
+
+[1] Constants (Lemma 4.12, Corollary 1.2)
+  PASS  theta_1: S(lower end) > log 2 > S(upper end), S decreasing (Lemma 4.12(a))   theta_1 in [0.09706324851341022881845192448565, 0.097063248513410228818451924485651]
+        sigma_1 = sigma(theta_1) in [5.06153922510092694339728056066, 5.06153922510092694339728056067]
+  PASS  theta_1 < 0.1 (Lemma 7.3, Proposition 7.5)
+        arcsin(1/28) in [0.0357218823980787954184028589266, 0.0357218823980787954184028589267]
+  PASS  eta = 0.005 < theta_1 - arcsin(1/28) (Section 7)
+  PASS  eta = 0.002 < theta_1 - arcsin(1/28) (Section 7)
+  PASS  eta = 0.001 < theta_1 - arcsin(1/28) (Section 7)
+        G_{1/28}(theta_1) in [0.0475920237518909845184912104278, 0.0475920237518909845184912104279]
+        c_0(1/28) in [0.00108207226169433439797929489661, 0.00108207226169433439797929489662]
+  PASS  Corollary 1.2: 1/4 + c_0(1/28) = 0.2510820722616943... (so c_N > 1/4)   1/4 + c_0 in [0.251082072261694334397979294896, 0.251082072261694334397979294897]
+
+[2] Scalar inequalities in the proofs
+  PASS  Lemma 3.1: pi^2 cos(1/2)/4 >= 2.16   value in [2.165348178, 2.165348179]
+  PASS  Lemma 4.4: f(n) = n^2/4 - 1/4 - 0.02(n+1/2)^2 - n/2 has f(4) = 1.345 > 0 (exact)
+  PASS  Lemma 4.4: f'(4) = 1.32 > 0 and f'' = 0.46 > 0, so f is increasing on [4, oo) (exact)
+  PASS  Lemma 4.4: sin(0.1)^2 <= 0.01
+  PASS  Lemma 4.4: sin(0.1) < sqrt(15)/9 = sin theta_c(n/2) at n = 4, so 0.1 < theta_c(n/2) for n >= 4
+  PASS  Lemma 4.10(1): K = (n+1/2)^2 - (n^2-1)/1.44 at n = 41 has sqrt(K)(pi/4 - arcsin 0.6) > pi   value in [3.344629263, 3.344629264]
+  PASS  Lemma 5.1: (sqrt2/3)/(20 sqrt2) = 1/60 and (2/4)/(59/60) = 30/59 (exact)
+  PASS  Lemma 5.1: 1 - 30/(59*8) > 7/8 (exact)   1 - 30/472 = 0.93644
+  PASS  Lemma 5.4: (1/2)(1 - 1/(160 sqrt2)) >= 0.495   value in [0.4977902913, 0.4977902914]
+  PASS  Lemma 6.3: sqrt(1 - 0.49^2)/0.49 < 2   value in [1.779025373, 1.779025374]
+  PASS  Lemma 6.3: 0.4997 - 1e-7 >= 0.49 (exact)
+  PASS  Lemma 7.1: (23/sigma_1)^2 < 1008, so 11.5/n - sigma_1/(2 sqrt n) < 0 for n >= 1008   value in [20.64859272, 20.64859273]
+  PASS  Lemma 7.3: sin(0.1) < 0.4997 <= sin theta_c(n/2), so theta_1 < 0.1 < theta_c(n/2) for n >= 1008
+  PASS  Lemma 7.3: 40 sqrt(2 pi) > 100, so r_c < n^(-3/2)/100 < n^(-1/2)   value in [100.2651309, 100.265131]
+  PASS  Theorem 1.1 (proof): sin(0.52) < 0.4997 <= sin theta_c(n/2), so theta_c(n/2) > 0.52 for n >= 1008
+  PASS  Theorem 1.1 (proof): 0.52 - 1e-7 > 0.1 (band octagons and cap octagons are disjoint; exact)
+  PASS  after Theorem 1.4: 2^(-n) n^(-4) sqrt(n+1/2) < 1 at n = 2128 (decreasing in n), so n^-6 + 2^-n n^-10 sqrt(n+1/2) < 2 n^-6
+
+[3] Band conditions (B0)-(B4) at n = 1008 (Lemma 6.1; Lemma 6.3)
+        beta_star in [65.93336405, 65.93336406]
+        r_b       in [3.612195358e-8, 3.612195359e-8]
+        beta_2    in [6.374447783e-7, 6.374447784e-7]
+        pi_1b     in [9.533158359e-19, 9.53315836e-19]
+        g_b       in [2.041110602, 2.041110603]
+        sin_thc   in [0.4997518611, 0.4997518612]
+  PASS  (B0) at n = 1008: ratio < 1   ratio <= 0.0000464059
+  PASS  (B1) at n = 1008: ratio < 1   ratio <= 9.84342e-10
+  PASS  (B2) at n = 1008: ratio < 1   ratio <= 5.55146e-16
+  PASS  (B3) at n = 1008: ratio < 1   ratio <= 6.97708e-8
+  PASS  (B4) at n = 1008: ratio < 1   ratio <= 1.29037e-7
+  PASS  Lemma 6.3: g_b <= 2.042 at n = 1008 (g_b decreases in n)   g_b <= 2.0411107
+  PASS  Lemma 6.3: sin theta_c(n/2) = sqrt(n^2-1)/(2n+1) >= 0.4997 at n = 1008 (increases in n)   value >= 0.49975186
+  PASS  Lemma 6.3: r_b < 1e-7 at n = 1008 (r_b decreases in n)   r_b <= 3.6121954e-8
+
+[4] Cap conditions (C0)-(C6) at n = N_0(eta) (Lemma 7.1)
+    (n, eta) = (1008, 0.005): kappa_h in [0.308758237, 0.3087582371], q in [0.2303942226, 0.2303942227], q_2 in [0.1264831386, 0.1264831387]
+  PASS  (C0) at (1008, 0.005): ratio < 1   ratio <= 0.000059820134
+  PASS  (C1) at (1008, 0.005): ratio < 1   ratio <= 0.61751648
+  PASS  (C2) at (1008, 0.005): ratio < 1   ratio <= 0.62108033
+  PASS  (C3) at (1008, 0.005): ratio < 1   ratio <= 0.00019212712
+  PASS  (C4) at (1008, 0.005): ratio < 1   ratio <= 6.6211659e-34
+  PASS  (C5) at (1008, 0.005): ratio < 1   ratio <= 3.7662366e-29
+  PASS  (C6) at (1008, 0.005): ratio < 1   ratio <= 1.1435422e-28
+  PASS  s_low = sin(theta_a - r_c) > 1/28 at (1008, 0.005)
+    (n, eta) = (2268, 0.002): kappa_h in [0.4960614197, 0.4960614198], q in [0.1031842531, 0.1031842532], q_2 in [0.05369901947, 0.05369901948]
+  PASS  (C0) at (2268, 0.002): ratio < 1   ratio <= 0.00002965817
+  PASS  (C1) at (2268, 0.002): ratio < 1   ratio <= 0.99212284
+  PASS  (C2) at (2268, 0.002): ratio < 1   ratio <= 0.49591497
+  PASS  (C3) at (2268, 0.002): ratio < 1   ratio <= 0.000085681875
+  PASS  (C4) at (2268, 0.002): ratio < 1   ratio <= 7.2153978e-65
+  PASS  (C5) at (2268, 0.002): ratio < 1   ratio <= 1.7858399e-59
+  PASS  (C6) at (2268, 0.002): ratio < 1   ratio <= 7.6391232e-59
+  PASS  s_low = sin(theta_a - r_c) > 1/28 at (2268, 0.002)
+    (n, eta) = (6188, 0.001): kappa_h in [0.4986814433, 0.4986814434], q in [0.05369901947, 0.05369901948], q_2 in [0.02740541282, 0.02740541283]
+  PASS  (C0) at (6188, 0.001): ratio < 1   ratio <= 9.4955527e-6
+  PASS  (C1) at (6188, 0.001): ratio < 1   ratio <= 0.99736289
+  PASS  (C2) at (6188, 0.001): ratio < 1   ratio <= 0.43534652
+  PASS  (C3) at (6188, 0.001): ratio < 1   ratio <= 0.000037412856
+  PASS  (C4) at (6188, 0.001): ratio < 1   ratio <= 2.3143242e-128
+  PASS  (C5) at (6188, 0.001): ratio < 1   ratio <= 2.8577392e-122
+  PASS  (C6) at (6188, 0.001): ratio < 1   ratio <= 1.2408775e-121
+  PASS  s_low = sin(theta_a - r_c) > 1/28 at (6188, 0.001)
+
+[5] Counting (Proposition 8.1, Corollary 1.3)
+        I(0.005) in [0.045930202429304, 0.045930202429305]
+        I(0.002) in [0.047156773180177, 0.047156773180178]
+        I(0.001) in [0.047436261431988, 0.047436261431989]
+  PASS  Corollary 1.3: 1/(4 I(0.005)^2) < 1008, so rho_n^- (eta = 0.005) increases for n >= 1008   value in [118.506805, 118.5068051]
+  PASS  Corollary 1.3: rho^-_2128 > 15 (eta = 0.005)   rho^- in [15.31083347, 15.31083348]
+  PASS  Corollary 1.3: rho^-_2268 > 17 (eta = 0.002)   rho^- in [17.70389139, 17.7038914]
+  PASS  Corollary 1.3: 2m'*15 = 2m + n/14, i.e. 15n/14 = n + n/14 (exact, every n in 28N below 10^5)
+  PASS  Corollary 1.3, n = 2128: N >= m(m-1) + 2m'(16-1) = 1133312, D >= 1133313 > k^2+k+1 = 1133161, N >= k(k+1) + n/14 = 1133312
+  PASS  Corollary 1.3, n = 2268: N >= m(m-1) + 2m'(18-1) = 1287576, D >= 1287577 > k^2+k+1 = 1287091, N >= k(k+1) + n/14 = 1287252
+
+[6] Supplementary checks (not used in any proof)
+    Table 1 (printed values agree with the enclosures to the printed digits):
+  PASS  Table 1, n = 1008: all 10 entries
+  PASS  Table 1, n = 2268: all 10 entries
+    Table 2:
+  PASS  Table 2, (n, eta) = (1008, 0.005): all 15 entries
+  PASS  Table 2, (n, eta) = (2268, 0.002): all 15 entries
+  PASS  Table 2, (n, eta) = (6188, 0.001): all 15 entries
+  PASS  caption of Table 2: (C1) fails at (n, eta) = (2240, 0.002)   ratio >= 1.0045243
+  PASS  caption of Table 2: (C1) fails at (n, eta) = (6160, 0.001)   ratio >= 1.0018963
+    Table 3:
+  PASS  Table 3, n = 1008, eta = 0.005: rho^-, its ceiling 4, count 253728, m(m+1), N/n^2   rho^- in [3.513997592, 3.513997593]
+  PASS  Table 3, n = 2016, eta = 0.005: rho^-, its ceiling 15, count 1017072, m(m+1), N/n^2   rho^- in [14.06502142, 14.06502143]
+  PASS  Table 3, n = 2128, eta = 0.005: rho^-, its ceiling 16, count 1133312, m(m+1), N/n^2   rho^- in [15.31083347, 15.31083348]
+  PASS  Table 3, n = 2268, eta = 0.002: rho^-, its ceiling 18, count 1287576, m(m+1), N/n^2   rho^- in [17.70389139, 17.7038914]
+  PASS  Table 3, n = 6188, eta = 0.001: rho^-, its ceiling 68, count 9599356, m(m+1), N/n^2   rho^- in [67.16306143, 67.16306144]
+  PASS  Table 3, n = 28000, eta = 0.001: rho^-, its ceiling 369, count 196722000, m(m+1), N/n^2   rho^- in [368.2879169, 368.287917]
+  PASS  Table 3, n = 100800, eta = 0.001: rho^-, its ceiling 1420, count 2550326400, m(m+1), N/n^2   rho^- in [1419.729671, 1419.729672]
+  PASS  proof of Corollary 1.3: rho^-_2100 = 14.998... < 15 (eta = 0.005)   rho^- in [14.99839469, 14.9983947]
+    constants in the text and in Section 9:
+  PASS  theta_1 (Section 1.3): 0.0970632485 (leading digits)
+  PASS  theta_1 (Lemma 4.12(c)): 0.09706324851341022881845 (leading digits)
+  PASS  theta_1 (Section 9): 0.09706324851341022 (leading digits)
+  PASS  sigma_1 (Lemma 4.12(c)): 5.0615392251009269 (leading digits)
+  PASS  sigma_1 >= 5.061539225 (Section 9): 5.061539225 (lower bound)
+  PASS  c_0(1/28) (Section 1.3): 0.00108207226169 (leading digits)
+  PASS  c_0(1/28) (Lemma 4.12(d)): 0.0010820722616943343979 (leading digits)
+  PASS  c_0(1/28) (Section 9): 0.001082072261694334 (leading digits)
+  PASS  1/4 + c_0 (abstract): 0.25108207 (leading digits)
+  PASS  1/4 + c_0 (caption of Table 3): 0.2510820722 (leading digits)
+  PASS  1/4 + c_0 (Section 10): 0.2510820 (leading digits)
+  PASS  c_1 (Lemma 4.10): 0.26764 (leading digits)
+  PASS  c_1 (Section 9): 0.2676492 (leading digits)
+  PASS  sqrt(K)(pi/4 - arcsin 0.6) at n = 41 (Lemma 4.10): 3.3446 (rounded)
+  PASS  I(0.005) >= 0.0459302024 (Section 9): 0.0459302024 (lower bound)
+  PASS  I(0.002) >= 0.0471567731 (Section 9): 0.0471567731 (lower bound)
+  PASS  I(0.001) >= 0.0474362614 (Section 9): 0.0474362614 (lower bound)
+  PASS  I(0.005) (proof of Corollary 1.3): 0.0459302 (leading digits)
+  PASS  q(0.005) (proof of Corollary 1.3): 0.2303942 (leading digits)
+  PASS  rho^-_2128 (proof of Corollary 1.3): 15.3108 (leading digits)
+  PASS  rho^-_2268 (proof of Corollary 1.3): 17.7038 (leading digits)
+  PASS  (C1) ratio at (2268, 0.002) (proof of Lemma 7.1): 0.99213 (upper bound)
+  PASS  (C1) ratio at (6188, 0.001) (proof of Lemma 7.1): 0.99737 (upper bound)
+  PASS  (C1) ratio at (2268, 0.002) (Section 9): 0.99212 (leading digits)
+  PASS  (C1) ratio at (6188, 0.001) (Section 9): 0.99736 (leading digits)
+  PASS  Delta_1008 (Section 9): 0.5602684 (rounded)
+  PASS  Delta_2268 (Section 9): 0.5561973 (rounded)
+  PASS  Delta_6188 (Section 9): 0.5532795 (rounded)
+    Remark 8.4 (c_0(1/(4k)) for odd k, printed to 6 decimals):
+  PASS  c_0(1/12) = 0.000257   value in [0.0002570959854, 0.0002570959855]
+  PASS  c_0(1/20) = 0.001008   value in [0.001008327033, 0.001008327034]
+  PASS  c_0(1/28) = 0.001082   value in [0.001082072261, 0.001082072262]
+  PASS  c_0(1/36) = 0.001015   value in [0.001015419511, 0.001015419512]
+  PASS  c_0(1/44) = 0.000926   value in [0.0009264025704, 0.0009264025705]
+    Remark 8.2 (eta adapted to n; n >= 1008, so (B0)-(B4) hold by Lemma 6.1):
+  PASS  (n, eta) = (2044, 0.00214): (C0)-(C6) hold and rho^- > 15   (C1) ratio <= 0.99885857, rho^- in [15.08481232, 15.08481233]
+  PASS  (n, eta) = (2072, 0.00212): (C0)-(C6) hold and rho^- > 15   (C1) ratio <= 0.99872904, rho^- in [15.41014293, 15.41014294]
+  PASS  (n, eta) = (2100, 0.0021): (C0)-(C6) hold and rho^- > 15   (C1) ratio <= 0.99891509, rho^- in [15.7362268, 15.73622681]
+    cross-check of the closed form of I(eta) by Riemann sums of the increasing integrand (2000 nodes):
+  PASS  I(0.005): left sum <= closed form <= right sum   sums: [0.045923866, 0.045936534]
+  PASS  I(0.002): left sum <= closed form <= right sum   sums: [0.047147742, 0.047165794]
+  PASS  I(0.001): left sum <= closed form <= right sum   sums: [0.047425725, 0.047446781]
+
+SUMMARY
+  inequalities used in proofs: 61 checked, all PASS: True
+  smallest margins among (B0)-(B4), (C0)-(C6):
+    (C1) at (n, eta) = (6188, 0.001): ratio <= 0.99736289
+    (C1) at (n, eta) = (2268, 0.002): ratio <= 0.99212284
+    (C2) at (n, eta) = (1008, 0.005): ratio <= 0.62108033
+  rho^-_2128 >= 15.310833 > 15,  rho^-_2268 >= 17.703891 > 17
+  supplementary checks: 54 checked, all PASS: True

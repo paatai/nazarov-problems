@@ -1,18 +1,18 @@
-"""Cap constants and conditions (C0)-(C6) of Lemma T(b) (Section 7 of the paper).
+"""Cap constants and conditions (C0)-(C6) of Lemma 7.1 and Proposition 7.5 (Section 7 of the paper).
 
 mu' = 1/28, m' = n/28, eta > 0 fixed, theta_a = arcsin mu' + eta, I_n = [theta_a, theta_1 - n^-1/2],
 q = 1 - mu'^2/sin^2 theta_a,  q_2 = 1 - mu'^2/sin^2(arcsin mu' + eta/2),
 beta'_* = pi^{-1/2} n q^{1/2},  r_c = beta'_*/(40 sqrt2 n^2 omega),
 kappa_h = 14/(n q_2^{3/2}),  beta_2^c = pi^{-3/2}(1-kappa_h) n q_2^{1/2} r_c,
-Delta_n = Delta_n(arcsin mu') (Lemma A*),
+Delta_n = Delta_n(arcsin mu') (Lemma 4.3),
 pi_1^c = (1+eps) sqrt((2n+1)/(4 mu')) e^{Delta_n} 2^-n e^{-sigma_1 (sqrt n - n r_c)},
 s_low = sin(theta_a - r_c),  V_c = exp(r_c (n+4)/s_low),  G_1 = V_c (n/s_low + 784 n^2 r_c),
 Lambda_n = pi_1^c/t  (t = 2^-n n^-10).
 Conditions:
  (C0) r_c <= eta/2   (C1) kappa_h <= 1/2   (C2) theta_a < theta_1 - n^-1/2   (C3) 4(n+1) r_c/pi <= 1
- (C4) 8 G_1^2 Lambda_n/(n beta'_*) <= 1                     [diagonal edges, (D5c)]
- (C5) Lambda_n/(0.495 beta'_* r_c n r_c/pi) < 1              [parallel edges, (P2c)]
- (C6) Lambda_n/(beta_2^c n r_c/pi) < 1                       [meridian edges, (M2c)]
+ (C4) 8 G_1^2 Lambda_n/(n beta'_*) <= 1                     [diagonal edges, (K3)]
+ (C5) Lambda_n/(0.495 beta'_* r_c n r_c/pi) < 1              [parallel edges, (K4)]
+ (C6) Lambda_n/(beta_2^c n r_c/pi) < 1                       [meridian edges, (K5)]
 sigma_1 and theta_1 are replaced by certified one-sided bounds (constants.txt).
 Run:  nice -n 10 python3 caps.py > caps.txt
 """
@@ -115,7 +115,7 @@ for k in [0, 1, 2]:
     print("  k = %d: n > %s" % (k, mp.nstr((2 * (mp.mpf(10.5) + k) / SIG1_LO) ** 2, 6)))
 
 print()
-print("Degrees below 2128 with eta adapted to n (Remark 8.3):")
+print("Degrees below 2128 with eta adapted to n (Remark 8.2):")
 for (n, eta) in [(2044, "0.00214"), (2072, "0.00212"), (2100, "0.0021")]:
     d = cap(n, eta)
     print("  n = %d, eta = %s: all of (C0)-(C6): %s ; kappa_h = %s" % (n, eta, all(d[k] < 1 for k in KEYS) and d["s_low"] > MU,

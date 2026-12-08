@@ -2,60 +2,127 @@
 
 - **Title:** Spherical harmonics with more than n²/4 nodal components, and a conjecture of Leydold
 - **Author line:** Curated by Paata Ivanisvili
+- **Revision:** 1. Revision 0 was `main.tex` md5 `0f062806d0c0de11eaf099c02b1d602a`, `main.pdf` md5 `48c6e199fd0bc269cc271523a44cd054`, commit 634bdbc9. Every change is listed in `REVISIONS.md`.
 - **Pages:** 22
-- **md5(main.tex):** `0f062806d0c0de11eaf099c02b1d602a`
-- **md5(main.pdf):** `48c6e199fd0bc269cc271523a44cd054`
-- **Build:** `pdflatex` four passes; log clean (no undefined references, no warnings, no overfull or underfull boxes).
-- **Status:** **awaiting two independent paper audits**
+- **md5(main.tex):** `ce328ecf0a8d1824abc97c69d980093f`
+- **md5(main.pdf):** `bb2f2701b1716cc2a0f94e0993d9d63c`
+- **Build:** `pdflatex`, four passes. The log is clean: no undefined references or citations, no warnings, no overfull or underfull boxes. Theorem, lemma, remark, table and equation numbers are the same as in revision 0.
+- **Status:** **revision 1 — awaiting confirmation by both paper auditors**
 
-Files: `main.tex`, `main.pdf`, `STATUS.md`, `code/` (`constants.py`, `band.py`, `caps.py`, `count.py`, `tradeoff.py`,
-each with its `.txt` output; Python 3 + mpmath; total 60 KB). All five scripts were rerun at the end and reproduce their
-`.txt` files byte for byte.
+**Paper audits of revision 0.** Both returned PASS WITH FIXES:
+- `AUDIT_paper_1.md` (md5 `2010af6c7723d1465210853a3b5d32f9`): required fixes 1–4.
+- `AUDIT_paper_2.md` (md5 `c9307e687ae77b285fb9e2171acf468d`): required fixes R1–R5.
+
+Revision 1 applies all nine required fixes and the cheap optional corrections and clarifications from both reports. It also corrects one printed digit found by the new certifying script. `REVISIONS.md` gives each change with its audit item, old and new line, and exact old and new text, and lists the suggestions not adopted with reasons.
+
+**Files:**
+- `main.tex`, `main.pdf`, `STATUS.md`, `REVISIONS.md`.
+- `code/`, 74 KB in total: six Python 3 + mpmath scripts, `constants.py`, `band.py`, `caps.py`, `count.py`, `tradeoff.py` and `certify_intervals.py`, each with its `.txt` output.
+
+All six scripts were rerun at the end of revision 1 (nice 10, timeout 900) and reproduce their `.txt` files byte for byte. Against revision 0, the outputs of the five old scripts differ only in corrected label lines (A1 O8, A2 O8).
+
+| Script | md5 | Output md5 |
+|---|---|---|
+| `constants.py` | `93ba5a47ba4783cbb89f1a19000a5284` | `6a32db7c9a0aa3918ad691366f5215a3` |
+| `band.py` | `9d3ddf4d673701e794587ac7f5f61529` | `e5d5428e780c25e7dac6d7712caf8152` |
+| `caps.py` | `638471b79e66d56c8300d96a49836a4c` | `ec2705ed576b830390fe27643c57d56e` |
+| `count.py` | `81f7013b3b75d3cdf9439e0ffba2e868` | `946fe5721415cba24ea5b49b87d80ecf` |
+| `tradeoff.py` | `1f83aca57e7af4e2b713e40ea15b5694` | `89290ca189876c712fa011d503d291f4` |
+| `certify_intervals.py` | `ac3eb5370fad434c16752de6e7b75467` | `90b7adffb4881244a660bd1c2713d50a` |
+
+**Certifying script.** `code/certify_intervals.py` is new in revision 1.
+- **Source:** adapted from the paper auditors' interval scripts `code_audit1/iv_conditions.py` (audit 1) and `code_audit2/ia_check.py` (audit 2).
+- **Method:** mpmath interval arithmetic with outward rounding at 60 digits; every inequality is decided by exact rational comparison of the enclosure endpoints.
+- **Coverage:** it verifies every numerical inequality used in a proof, 61 checks:
+  - θ₁, σ₁ and c₀(1/28);
+  - the elementary inequalities of §§3–8;
+  - (B0)–(B4) at n = 1008, with g_b ≤ 2.042, sin θ_c(n/2) ≥ 0.4997 and r_b < 10⁻⁷;
+  - (C0)–(C6) at (1008, 0.005), (2268, 0.002) and (6188, 0.001);
+  - ρ⁻₂₁₂₈ > 15 and ρ⁻₂₂₆₈ > 17.
+- **Supplementary checks** (54) confirm the printed digits of Tables 1–3 and of the constants in the text.
+- **Result:** all 115 checks PASS.
+  - The smallest margins are those of (C1): ratio ≤ 0.99736289 at (6188, 0.001) and ≤ 0.99212284 at (2268, 0.002).
+  - ρ⁻₂₁₂₈ ≥ 15.310833 and ρ⁻₂₂₆₈ ≥ 17.703891.
+  - These agree with both audits.
+- **In the paper:** this is stated in §9 and at the three places where the proofs use the numbers: the proofs of Lemma 6.1, Lemma 7.1 and Corollary 1.3.
 
 ## Results and verification sources
 
-All target files are in `targets/spherical-harmonic-components/`.
+All target files are in `targets/spherical-harmonic-components/`. Both paper audits re-derived every proof of the paper and confirmed every numerical input in interval arithmetic (`AUDIT_paper_1.md` §1, `AUDIT_paper_2.md` §C).
 
 | Paper | Statement | Verified in |
 |---|---|---|
-| Theorem 1.1 | For n ∈ 28ℕ, n ≥ N₀(η) (N₀ = 1008, 2268, 6188 for η = 0.005, 0.002, 0.001), g_n = p_n^{n/2} cos(nφ/2) − n⁻⁶ sinⁿθ cos nφ + 2⁻ⁿn⁻¹⁰ p_n^{n/28} cos(nφ/28) satisfies N(g) ≥ m(m−1) + 2m′(ρ_n−1)⁺ for all g near g_n; ρ_n ≥ ⌈ρ_n⁻⌉ | target Theorem 4, Lemma T, Proposition C: `audit_hostile_lemmaT.md` (hostile, all parts VALID after F1, F2, C1–C3); `blind_reconstruction_T4_L2.md` (level-2 blind: Lemma T(a), T(b), certification lemma, Proposition C, Theorem 4); `blind_reconstruction_T4_L1.md` (level-1 blind, independent construction with c_N > 1/4); `AUDIT.md`, "Coordinator's verdict on Theorem 4" |
-| Corollary 1.2 | liminf N(g_n)/n² ≥ 1/4 + c₀(1/28), hence c_N ≥ 0.2510820722616943… | same sources; c₀(1/28) interval-certified in `code/constants.txt` |
-| Corollary 1.3 | For n = 2k ∈ 28ℕ, n ≥ 2128: N(g_n) ≥ k(k+1) + n/14 and a nonsingular g with D(g) > k² + k + 1 (n = 2128: D ≥ 1 133 313; n = 2268: D ≥ 1 287 577); Leydold's 1993 thesis conjecture (Remark, p. 66) is false; Leydold 1996 unaffected | `audit_hostile_lemmaT.md` (instances 2128, 2268; threshold 2128 with η = 0.005); `blind_reconstruction_T4_L2.md` (asks for the explicit degree); `code/count.txt` |
+| Theorem 1.1 | For n ∈ 28ℕ, n ≥ N₀(η) (N₀ = 1008, 2268, 6188 for η = 0.005, 0.002, 0.001), g_n = p_n^{n/2} cos(nφ/2) − n⁻⁶ sinⁿθ cos nφ + 2⁻ⁿn⁻¹⁰ p_n^{n/28} cos(nφ/28) satisfies N(g) ≥ m(m−1) + 2m′(ρ_n−1)⁺ for all g near g_n; ρ_n ≥ ⌈ρ_n⁻⌉ | target Theorem 4, Lemma T, Proposition C: `audit_hostile_lemmaT.md` (hostile, all parts VALID after F1, F2, C1–C3); `blind_reconstruction_T4_L2.md` (level-2 blind: Lemma T(a), T(b), certification lemma, Proposition C, Theorem 4); `blind_reconstruction_T4_L1.md` (level-1 blind, independent construction with c_N > 1/4); `AUDIT.md`, "Coordinator's verdict on Theorem 4"; numerical conditions interval-certified in `code/certify_intervals.txt` |
+| Corollary 1.2 | liminf N(g_n)/n² ≥ 1/4 + c₀(1/28), hence c_N ≥ 0.2510820722616943… | same sources; c₀(1/28) interval-certified in `code/constants.txt` and `code/certify_intervals.txt` |
+| Corollary 1.3 | For n = 2k ∈ 28ℕ, n ≥ 2128: N(g_n) ≥ k(k+1) + n/14 and a nonsingular g with D(g) > k² + k + 1 (n = 2128: D ≥ 1 133 313; n = 2268: D ≥ 1 287 577); Leydold's 1993 thesis conjecture (Remark, p. 66) is false; Leydold 1996 unaffected | `audit_hostile_lemmaT.md` (instances 2128, 2268; threshold 2128 with η = 0.005); `blind_reconstruction_T4_L2.md` (asks for the explicit degree); `code/count.txt`; ρ⁻₂₁₂₈ > 15 and ρ⁻₂₂₆₈ > 17 interval-certified in `code/certify_intervals.txt` |
 | Theorem 1.4 | Near Y_{n,m} (and its rotations), N(g) ≤ m(n − m + 1) | target Theorem 3: `audit_hostile.md` (VALID WITH FIXES); `blind_reconstruction.md` §2 (H2); `AUDIT.md`, "Coordinator's verdict (interim)" |
 | Proposition 1.5 | N lower semicontinuous; D = N + 1 for nonsingular g; max N attained by a nonsingular harmonic, ≤ n² | target Proposition 1: `audit_hostile.md`; `blind_reconstruction.md` §1 (H1) |
 
 ## Fixes applied (location in main.tex)
 
-- **F1** (Fact Z only for μ ≥ 1): Lemma 4.8 `lem:FactZ` (line 399, stated and proved for 1 ≤ μ ≤ n) and Remark 4.9 (line 408: not available for μ = 0, where Q > (n+½)²; used only for μ ∈ {n/2, n/28}).
+**Revision 1** (paper audits). Details are in `REVISIONS.md`.
+- Interval verification is stated in the proofs of Lemma 6.1 (line 619) and Lemma 7.1 (line 726), in the proof of Corollary 1.3 (line 829), and in §9 (line 868 and table row 881). Sources: A1 fix 1, A2 R5, A2 O11.
+- Remark 8.2 is labelled numerical (lines 854–855). Sources: A1 fix 2, A2 R4.
+- The proof of Proposition 7.5, item (Z), is corrected (line 796). Source: A1 fix 3.
+- The internal names are removed from the titles of Propositions 6.5, 7.5 and 8.1 (lines 672, 791, 803). Source: A1 fix 4.
+- The abstract now says n ≥ 1008 (line 46). Source: A2 R1.
+- Leydold is credited for the band construction (line 155). Source: A2 R2.
+- The quotation label is now [Ley96] (line 75). Source: A2 R3.
+- Optional items:
+  - Nazarov–Sodin location pp. 22–23 (line 56).
+  - Pleijel and Donnelly scope (line 73).
+  - EJN location, Remark 1.2 (line 75).
+  - Range of n after Theorem 1.1 (line 112).
+  - Lemma 4.4 proof gives n + 2 (line 364).
+  - Remark 4.9, Q > (n+½)² (line 408).
+  - Lemma 7.3, r_c < n^{−1/2} (line 773).
+  - Sign of A in the southern cap (line 798).
+  - Remark 8.4, "numerically" (line 863).
+  - Script labels in `code/`.
+- One printed digit is corrected: ρ⁻₂₂₆₈ = 17.7038… (line 833).
+
+**Revision 0** (target audits). The line numbers below are unchanged in revision 1, except open problem 4, which moved from line 899 to line 900.
+- **F1** (Fact Z only for μ ≥ 1): Lemma 4.8 `lem:FactZ` (line 399) is stated and proved for 1 ≤ μ ≤ n. Remark 4.9 (line 408) says it is not available for μ = 0, where Q > (n+½)², and that it is used only for μ ∈ {n/2, n/28}.
 - **F2** (diagonal estimate on the full ball width): Lemma 5.1 `lem:diag` (lines 484–503) is proved for every z on the diagonal of the whole ball B; remark at line 503.
-- **C1** ("m even"): Lemma 4.10 `lem:Pstar` (line 412 ff.; proof uses n − m = m even).
-- **C2** (rename s_c): the lower bound sin(θ_a − r_c) is now `\sbar` = s̲ (macro line 31; §7 lines 699–711, Lemma 7.4); s, s_c denote signs only.
+- **C1** ("m even"): Lemma 4.10 `lem:Pstar` (line 412 ff.); the proof uses n − m = m even.
+- **C2** (rename s_c): the lower bound sin(θ_a − r_c) is now `\sbar` = s̲ (macro line 31; §7 lines 699–711, Lemma 7.4). s and s_c denote signs only.
 - **C3** (one rounding convention for ρ_n): Proposition 8.1 `prop:C` (line 803: ρ_n ≥ ⌈ρ_n⁻⌉), line 818, Theorem 1.1 (line 105), Table 3.
 - **Tube widths** (first hostile audit, Lemma 3.1 / Proposition 2): moot. Proposition 2 is not in the paper; ovals are certified in octagons with pairwise disjoint interiors (Definition 5.2, Proposition 5.3, lines 536–575), and §3 uses pieces with explicit widths (δ1)–(δ4).
-- **Theorem 3 wording** (m = 1; unquantified neighbourhood): paragraph after Theorem 1.4 (lines 141–143); open problem 4 in §10 (line 899).
+- **Theorem 3 wording** (m = 1; unquantified neighbourhood): paragraph after Theorem 1.4 (lines 141–143); open problem 4 in §10 (line 900).
 - **Remark 4(b) and §7 item 2** (false): omitted.
 - **Remark 5.4(2)** (off by 3.6·10⁻⁷): Remark 8.3 `rem:tradeoff` (line 858) states the gain ≈ 3.6·10⁻⁷ at s ≈ 1/2 + 1.3·10⁻⁴ (`code/tradeoff.txt`).
 - **Explicit degree 2128**: Corollary 1.3 (lines 121–128), its proof (line 829 ff.), abstract, Table 3.
-- **Southern-cap ovals for m′ odd come from cells with h < 0**: proof of Proposition 7.5 `prop:caps` (line 798).
+- **Southern-cap ovals for m′ odd come from cells with h < 0**: proof of Proposition 7.5 `prop:caps` (line 798). It now says how to flip the sign of (A, a) (A1 O4, A2 O6).
 - **Local band gradient γ ≤ 2.1εnE(p_ij)**: Lemma 6.3 `lem:gradband` (line 655) and Remark 6.4.
 
 ## Flagged items
 
-1. **Rewritten or added arguments (not seen by any verifier in this form).**
-   - Lemma T is presented through a general certification scheme: Lemma 5.1, Definition 5.2 (octagons), Proposition 5.3 with conditions (K1)–(K5), Lemma 5.4 (slope lemma), and the band and cap conditions repackaged as (B0)–(B4) and (C0)–(C6) (§§5–7). The level-2 blind check also used octagonal discs, but this formulation is new.
-   - Closed forms for S(θ) and G_μ(θ) (Lemma 4.12) were added; they are checked against quadrature in `code/constants.txt`.
-   - The argument that the count exceeds m(m+1) for every n ≥ 2128 (§8: equivalence with ⌈ρ_n⁻⌉ ≥ 16, monotonicity of ρ_n⁻, check at 2128) is written here; the audits state only the result.
+1. **Rewritten or added arguments.** No target verifier saw these in this form; both paper audits re-derived them.
+   - Lemma T is presented through a general certification scheme: Lemma 5.1, Definition 5.2 (octagons), Proposition 5.3 with conditions (K1)–(K5), Lemma 5.4 (slope lemma). The band and cap conditions are repackaged as (B0)–(B4) and (C0)–(C6) (§§5–7).
+   - Closed forms for S(θ) and G_μ(θ) were added (Lemma 4.12). They are checked against quadrature in `code/constants.txt` and by interval Riemann sums in `code/certify_intervals.txt`.
+   - The argument that the count exceeds m(m+1) for every n ≥ 2128 is written here (§8): equivalence with ⌈ρ_n⁻⌉ ≥ 16, monotonicity of ρ_n⁻, and the check at 2128.
    - Monotonicity of the (C0)–(C6) ratios (Lemma 7.1): the (C4) ratio is written exactly as 8√π V_c²(1/s̲ + 784 n r_c)² Λ_n / q^{1/2}, a product of nonincreasing factors.
    - Corollary 1.2 is stated as a liminf along n ∈ 28ℕ, because the O(n^{3/2}) error is uniform only for fixed η.
-   - Proposition 1.5 and Theorem 1.4 proofs are rewritten from `blind_reconstruction.md`: counting lemma for closed topological discs via invariance of domain (Lemma 2.2), Lemma 3.1 (no small nodal domains), Lemma 3.2 (crossing lemma).
-   - Lemma 4.4: the proof gives the factor (n + 2); the statement keeps the audited (n + 4).
-2. **Single-source or numerical-only items.**
-   - Remark 8.2 (with η adapted to n, the count already exceeds m(m+1) at n = 2044, 2072, 2100): code only (`code/caps.txt`, `code/count.txt`); not used in any theorem.
-   - Condition ratios are computed in 40-digit floating point, not interval arithmetic; only θ₁, σ₁ and c₀(1/28) are interval-certified. The tightest margins are (C1): 0.9921 at (n, η) = (2268, 0.002) and 0.9974 at (6188, 0.001).
-   - Remarks 8.3 and 8.4 are heuristic or numerical and are labelled as such.
-3. **Citations not fully checked.**
-   - Leydold thesis page numbers (Theorem 1 p. 63, Remark p. 66) are taken from `audit_hostile_lemmaT.md`; the writer did not see the thesis.
-   - The description of the Pleijel improvements (Bourgain, Steinerberger, Donnelly) and the Badger–Jeznach quotation are taken from the repository catalog. The Bourgain IMRN page range is unverified.
-   - Checked only at section or chapter level, or from memory: Zygmund (Bernstein inequality, Vol. II Ch. X §3), Hartman Ch. XI, DLMF 14.2.2 / 14.5.1 / 14.10.5, Gilbarg–Trudinger Thm 3.5 and Lemma 7.7, Hatcher Thm 3.44, Szegő §7.31, Courant–Hilbert Ch. VI §6, Maehara 1984.
-   - The Nazarov–Sodin quotation was checked against the arXiv v1 text in `data/pdf/P067.txt`.
-4. **Placement of the mandated final sentence.** Following the repository convention (e.g. `paper/nodal-concentration`), it is the only line of an unnumbered Acknowledgments subsection placed just before the bibliography. It is the last line of the text, but the reference list follows it in the PDF.
+   - The proofs of Proposition 1.5 and Theorem 1.4 are rewritten from `blind_reconstruction.md`: a counting lemma for closed topological discs via invariance of domain (Lemma 2.2), Lemma 3.1 (no small nodal domains) and Lemma 3.2 (crossing lemma).
+   - Lemma 4.4: the proof gives the factor (n + 2), and since revision 1 it says so; the statement keeps the audited (n + 4).
+2. **Numerical items.**
+   - **Now interval-certified:** every numerical inequality used in a proof (`code/certify_intervals.txt`; stated in §9).
+     - The smallest margins are those of (C1): 0.99736… at (6188, 0.001) and 0.99212… at (2268, 0.002).
+     - Audit 2's proposed §9 text and verdict call (2268, 0.002) the smallest margin, which is inaccurate; its own §C8 gives 0.26 %. The paper states both ratios (`REVISIONS.md` §6).
+   - **Floating point only (30 or 40 digits), not used in any proof:** the remaining table entries, the scans up to n = 2·10⁵, and Remarks 8.2 and 8.3.
+   - **Remark 8.2** (with η adapted to n, the count already exceeds m(m+1) at n = 2044, 2072, 2100) is labelled numerical in its title and first sentence. Its three instances are also confirmed in interval arithmetic in the supplementary part of `code/certify_intervals.txt`; the paper does not claim this.
+   - **Remarks 8.3 and 8.4** are heuristic or numerical and are labelled as such. Remark 8.4 now says "numerically".
+3. **Citations.** Both paper audits checked them against the sources.
+   - **Leydold's thesis:** Theorem 1 on p. 63, its proof on pp. 63–64, and the Remark on p. 66 were checked by both audits. The band-construction credit now follows pp. 63–64 (A2 R2).
+   - **Nazarov–Sodin quotation:** verbatim (both audits); the location is now pp. 22–23 (A2 O2).
+   - **EJN quotation:** located in Remark 1.2 of [EJN07] (A1 O1, A2 O3).
+   - **Badger–Jeznach quotation:** verbatim; the label inside it is now [Ley96], as in the source (A2 R3).
+   - **Pleijel improvements:**
+     - Bourgain and Steinerberger were checked against their abstracts.
+     - Donnelly was checked against the zbMATH review (A2 §B4). The paper now states his setting, relatively compact domains in complete Riemannian manifolds (A1 O2).
+     - Bourgain's IMRN page range was confirmed by both audits.
+   - **Remaining locators:**
+     - Audit 2 checked DLMF 14.2.2, 14.5.1 and 14.10.5, Hatcher Thm 3.44, Gilbarg–Trudinger Thm 3.5 and Lemma 7.7, and Maehara 1984.
+     - Audit 1 found the section-level citations correct: Zygmund, Hartman, Szegő and Courant–Hilbert.
+     - All 12 DOIs and 6 arXiv identifiers resolve to the cited works.
+4. **Placement of the mandated final sentence.** Following the repository convention (e.g. `paper/nodal-concentration`), it is the only line of an unnumbered Acknowledgments subsection placed just before the bibliography. It is the last line of the text, but the reference list follows it in the PDF. It is unchanged in revision 1.

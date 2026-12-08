@@ -1,8 +1,8 @@
 """Certified one-dimensional constants used in the paper.
 
 Reproduces: theta_1, sigma_1, arcsin(1/28), the cap integral I(eta), c_0(1/28),
-c_0(1/(4k)) for odd k, and the numbers in Lemma A*, Lemma A(ii), Lemma P*.
-Closed forms (Lemma 4.11 of the paper):
+c_0(1/(4k)) for odd k, and the numbers in Lemmas 4.3, 4.4 and 4.10(1).
+Closed forms (Lemma 4.12 of the paper):
   S(t)    = (1/2) artanh( sqrt(1-4 sin^2 t)/cos t ) - arccosh( 2 cos t/sqrt 3 ),
   G_mu(t) = int_{arcsin mu}^t sqrt(1-mu^2/sin^2) = (pi/2)(1-mu) - arcsin(cos t/sqrt(1-mu^2))
                                                  + mu arctan( mu cos t/sqrt(sin^2 t - mu^2) ).
@@ -153,7 +153,7 @@ print("Riemann-sum lower bound (N = %d): c_0(1/28) >= %s" % (Nsum, p(low, 12)))
 iv.dps = 50
 
 print()
-print("== I(eta) = G(theta_1) - G(arcsin(1/28) + eta) (Proposition C), certified lower bounds ==")
+print("== I(eta) = G(theta_1) - G(arcsin(1/28) + eta) (Proposition 8.1), certified lower bounds ==")
 for eta in ["0.01", "0.005", "0.002", "0.001"]:
     ta = I(hi(a_mu)) + I(eta)
     Ilo = lo(G_iv(MU_IV, TH1_LO)) - hi(G_iv(MU_IV, ta))
@@ -171,7 +171,7 @@ print("max over real mu in (0, sin theta_1): mu* =", p(best, 10), " c_0(mu*) =",
       " (1/mu* =", p(1 / best, 6), ")")
 
 print()
-print("== Lemma A*: Delta_n = Delta_n(arcsin(1/28)) ==")
+print("== Lemma 4.3: Delta_n = Delta_n(arcsin(1/28)) ==")
 
 
 def Delta(n, th):
@@ -191,12 +191,12 @@ print("int_t^{pi/6} dt/(4 sin^2 sigma) - (1/2) arccosh(cot t/sqrt 3) at t = 0.05
       p(mp.quad(lambda u: 1 / (4 * mp.sin(u) ** 2 * sig(u)), [t, mp.pi / 6]) - mp.acosh(mp.cot(t) / mp.sqrt(3)) / 2, 5))
 
 print()
-print("== Lemma A(ii): f(n) = n^2/4 - 1/4 - 0.02 (n+1/2)^2 - n/2 > 0 for n >= 4 ==")
+print("== Lemma 4.4: f(n) = n^2/4 - 1/4 - 0.02 (n+1/2)^2 - n/2 > 0 for n >= 4 ==")
 f = lambda n: mp.mpf(n) ** 2 / 4 - mp.mpf(1) / 4 - mp.mpf("0.02") * (n + mp.mpf(1) / 2) ** 2 - mp.mpf(n) / 2
 print("f(4) =", p(f(4), 8), "; f(n) > 0 for 4 <= n < 5000:", all(f(n) > 0 for n in range(4, 5000)))
 
 print()
-print("== Lemma P*.1: sqrt(K) (pi/4 - arcsin 0.6) > pi, K = (n+1/2)^2 - (n^2-1)/1.44 ==")
+print("== Lemma 4.10(1): sqrt(K) (pi/4 - arcsin 0.6) > pi, K = (n+1/2)^2 - (n^2-1)/1.44 ==")
 for n in [40, 41, 1008]:
     K = (n + mp.mpf(1) / 2) ** 2 - (n * n - 1) / mp.mpf("1.44")
     print("n = %4d  sqrt(K)(pi/4 - arcsin 0.6) = %s" % (n, p(mp.sqrt(K) * (mp.pi / 4 - mp.asin(mp.mpf("0.6"))), 8)))

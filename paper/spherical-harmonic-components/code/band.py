@@ -1,4 +1,4 @@
-"""Band constants and conditions (B0)-(B4) of Lemma T(a) (Section 6 of the paper).
+"""Band constants and conditions (B0)-(B4) of Lemma 6.1 and Proposition 6.5 (Section 6 of the paper).
 
 n in 28N, m = n/2, omega = sqrt(n+1/2), eps = n^-6, t = 2^-n n^-10,
 beta_* = pi^{-1/2} ((pi/2)(n^2-1))^{1/3},  r_b = beta_*/(40 sqrt2 n^2 omega),

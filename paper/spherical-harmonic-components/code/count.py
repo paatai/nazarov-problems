@@ -1,6 +1,6 @@
-"""Proposition C: the guaranteed count, the instances n = 2128 and n = 2268, and the threshold.
+"""Proposition 8.1: the guaranteed count, the instances n = 2128 and n = 2268, and the threshold.
 
-rho_n^- = (n/pi)(I(eta) - n^-1/2) - 1 - (1/(4 pi)) log((1+1/n)^2/q),  rho_n >= ceil(rho_n^-)   (C3 convention)
+rho_n^- = (n/pi)(I(eta) - n^-1/2) - 1 - (1/(4 pi)) log((1+1/n)^2/q),  rho_n >= ceil(rho_n^-)   (rounding convention of Proposition 8.1)
 count(n, eta) = m(m-1) + 2 m' (ceil(rho_n^-) - 1)^+,   m = n/2, m' = n/28.
 count > m(m+1)  <=>  ceil(rho_n^-) >= 16  <=>  rho_n^- > 15.
 I(eta) uses the certified lower bound theta_1 >= TH1_LO and the closed form for G (constants.py).
@@ -63,7 +63,7 @@ for (n, eta) in [(1008, "0.005"), (1008, "0.01"), (2016, "0.005"), (2100, "0.005
     print("%6d %6s %6d %5d %9s %5d %12d %12d %12d %10s" % (n, eta, m, n // 28, mp.nstr(rho_minus(n, eta), 6), rho, c,
                                                             m * (m + 1), c - m * (m + 1), mp.nstr(mp.mpf(c) / n ** 2, 8)))
 print()
-print("closed-form lower bound of Proposition C vs exact count formula (n, eta, closed, count):")
+print("closed-form lower bound of Proposition 8.1 vs exact count formula (n, eta, closed, count):")
 for (n, eta) in [(2128, "0.005"), (2268, "0.002"), (6188, "0.001")]:
     print("  ", n, eta, mp.nstr(closed_lower(n, eta), 10), count(n, eta)[0])
 print()
@@ -74,8 +74,8 @@ for (n, eta) in [(2128, "0.005"), (2268, "0.002")]:
     print("  n = %d = 2k, k = %d: N >= %d, D >= %d ; Leydold's value k^2+k+1 = %d ; m(m+1) = %d"
           % (n, k, c, c + 1, k * k + k + 1, k * (k + 1)))
 print()
-print("Threshold: least n in 28N (n >= 1008) with rho_n^- > 15 for some admissible eta (n >= N_0(eta)),")
-print("scanning eta over a fine grid in [0.001, 0.02] (admissibility checked via caps.py logic for the 4 tabulated eta):")
+print("Threshold: for each tabulated eta, the least n in 28N with n >= N_0(eta) and rho_n^- > 15")
+print("(eta is admissible for every n >= N_0(eta); N_0(eta) is computed in caps.py):")
 for eta in N0:
     n = max(1008, N0[eta])
     while rho_minus(n, eta) <= 15:
@@ -103,7 +103,7 @@ print("Asymptotics: 1/4 + I(eta)/(14 pi) -> 1/4 + c_0(1/28) = 0.2510820722616943
 for eta in ["0.01", "0.005", "0.002", "0.001", "0.0001", "0.00001"]:
     print("  eta = %-8s 1/4 + I(eta)/(14 pi) = %s" % (eta, mp.nstr(mp.mpf(1) / 4 + Ieta(eta) / (14 * PI), 12)))
 print()
-print("Degrees below 2128 with eta adapted to n (Remark 8.3; admissibility of eta checked in caps.py):")
+print("Degrees below 2128 with eta adapted to n (Remark 8.2; admissibility of eta checked in caps.py):")
 for (n, eta) in [(2016, "0.00216"), (2044, "0.00214"), (2072, "0.00212"), (2100, "0.0021")]:
     c, rho = count(n, eta)
     m = n // 2

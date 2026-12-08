@@ -1,4 +1,4 @@
-"""Remark 8.4: the resolver threshold 1/2 is not optimal (corrects an earlier claim).
+"""Remark 8.3: the resolver threshold 1/2 is not optimal.
 
 Heuristic variant (not proved in the paper): keep only band rows with sin(theta) >= s (s >= 1/2),
 so the resolver at kept crossings is ~ s^n, and use the cap {S(theta) > log(1/s)}.

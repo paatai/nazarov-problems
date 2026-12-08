@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 15:42 PT (= 23:42 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 15:46 PT (= 23:46 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -491,7 +491,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   sentence in the proof of Prop 7.5; undefined internal names in three proposition titles); all main results hold.
   Paper audit 2 (15:18 PT; AUDIT_paper_2.md): PASS WITH FIXES, 5 required (abstract's range of n; credit to Leydold for the band construction; one
   quotation label; Remark 8.2 numerical; an interval-verification statement in §9); all inequalities hold in interval arithmetic (tightest 0.99212).
-  Revision 1 (bc-928cdddf…; adds code/certify_intervals.py) running, then confirmations.
+  Revision 1 done (15:46 PT; md5 ce328ecf… / bb2f2701…; 22 pp.; 9 required + 15 optional; certify_intervals.py: 61 proof checks + 54 supplementary pass,
+  output md5 90b7adff…; tightest ratio 0.99736 at (6188, 0.001), audit 2's (2268, 0.002) claim corrected; 17.7039… → 17.7038…); confirmations running.
 - barker-larman-planar (P137-Q5 / N116): the planar Barker–Larman problem. Constructor A done (12:54 PT; unaudited; commit f8c0757, md5 36d60ad3…):
   Thm A (first-variation kernel trivial for irrational / odd-denominator rotation numbers), Prop 2 (reproof of Barker–Larman Lemma 2: equal rotation
   numbers p/N, N even ≥ 4), Thm C (uniqueness near discs with q odd in finite-dimensional classes; ≤ 3 intersection components ⇒ K₁ = K₂), Prop 4

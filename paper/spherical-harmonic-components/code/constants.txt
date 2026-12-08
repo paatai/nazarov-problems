@@ -26,7 +26,7 @@ c_0(1/28) by quadrature: 0.00108207226169433439797929489662
 == independent certified lower bound for c_0(1/28) (left Riemann sum, increasing integrand) ==
 Riemann-sum lower bound (N = 100000): c_0(1/28) >= 0.0010820657621
 
-== I(eta) = G(theta_1) - G(arcsin(1/28) + eta) (Proposition C), certified lower bounds ==
+== I(eta) = G(theta_1) - G(arcsin(1/28) + eta) (Proposition 8.1), certified lower bounds ==
 eta = 0.01   I(eta) >= 0.0431337490951325   (float: 0.0431337490951325)
 eta = 0.005  I(eta) >= 0.0459302024293043   (float: 0.0459302024293043)
 eta = 0.002  I(eta) >= 0.0471567731801777   (float: 0.0471567731801777)
@@ -41,7 +41,7 @@ k = 11  mu = 1/44   c_0 = 0.000926402570407
 k = 13  mu = 1/52   c_0 = 0.000841820987066
 max over real mu in (0, sin theta_1): mu* = (0.03823350828 - 2.104957461e-85j)  c_0(mu*) = (0.00108598278413 - 9.66512391617e-70j)  (1/mu* = (26.1551 + 1.43998e-82j) )
 
-== Lemma A*: Delta_n = Delta_n(arcsin(1/28)) ==
+== Lemma 4.3: Delta_n = Delta_n(arcsin(1/28)) ==
 n =  1008  Delta_n = 0.56026839
 n =  2128  Delta_n = 0.55644818
 n =  2268  Delta_n = 0.55619728
@@ -50,10 +50,10 @@ check 1/2 - sin(theta_c) <= 1/(2(2n-1)) for n = 2..10^4: True
 int_0^{pi/6} dt/sigma: quad = 0.5493061443340548457  ; log sqrt 3 = 0.5493061443340548457
 int_t^{pi/6} dt/(4 sin^2 sigma) - (1/2) arccosh(cot t/sqrt 3) at t = 0.05: -2.279e-31
 
-== Lemma A(ii): f(n) = n^2/4 - 1/4 - 0.02 (n+1/2)^2 - n/2 > 0 for n >= 4 ==
+== Lemma 4.4: f(n) = n^2/4 - 1/4 - 0.02 (n+1/2)^2 - n/2 > 0 for n >= 4 ==
 f(4) = 1.345 ; f(n) > 0 for 4 <= n < 5000: True
 
-== Lemma P*.1: sqrt(K) (pi/4 - arcsin 0.6) > pi, K = (n+1/2)^2 - (n^2-1)/1.44 ==
+== Lemma 4.10(1): sqrt(K) (pi/4 - arcsin 0.6) > pi, K = (n+1/2)^2 - (n^2-1)/1.44 ==
 n =   40  sqrt(K)(pi/4 - arcsin 0.6) = 3.2662018
 n =   41  sqrt(K)(pi/4 - arcsin 0.6) = 3.3446293
 n = 1008  sqrt(K)(pi/4 - arcsin 0.6) = 79.192407

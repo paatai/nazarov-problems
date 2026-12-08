@@ -19,7 +19,7 @@ I(eta) (certified lower bounds) and q:
  28000  0.001  14000  1000   368.288   369    196722000    196014000       708000 0.25092092
 100800  0.001  50400  3600   1419.73  1420   2550326400   2540210400     10116000 0.25100057
 
-closed-form lower bound of Proposition C vs exact count formula (n, eta, closed, count):
+closed-form lower bound of Proposition 8.1 vs exact count formula (n, eta, closed, count):
    2128 0.005 1133207.247 1133312
    2268 0.002 1287528.03 1287576
    6188 0.001 9598986.073 9599356
@@ -28,8 +28,8 @@ Instances (nonsingular perturbation adds 1: D = N + 1):
   n = 2128 = 2k, k = 1064: N >= 1133312, D >= 1133313 ; Leydold's value k^2+k+1 = 1133161 ; m(m+1) = 1133160
   n = 2268 = 2k, k = 1134: N >= 1287576, D >= 1287577 ; Leydold's value k^2+k+1 = 1287091 ; m(m+1) = 1287090
 
-Threshold: least n in 28N (n >= 1008) with rho_n^- > 15 for some admissible eta (n >= N_0(eta)),
-scanning eta over a fine grid in [0.001, 0.02] (admissibility checked via caps.py logic for the 4 tabulated eta):
+Threshold: for each tabulated eta, the least n in 28N with n >= N_0(eta) and rho_n^- > 15
+(eta is admissible for every n >= N_0(eta); N_0(eta) is computed in caps.py):
   eta = 0.01   first n with rho^- > 15: 2296  (rho^- there = 15.1964; at n-28: 14.9053)
   eta = 0.005  first n with rho^- > 15: 2128  (rho^- there = 15.3108; at n-28: 14.9984)
   eta = 0.002  first n with rho^- > 15: 2268  (rho^- there = 17.7039; at n-28: 17.3775)
@@ -59,7 +59,7 @@ Asymptotics: 1/4 + I(eta)/(14 pi) -> 1/4 + c_0(1/28) = 0.25108207226169433... as
   eta = 0.0001   1/4 + I(eta)/(14 pi) = 0.251081959011
   eta = 0.00001  1/4 + I(eta)/(14 pi) = 0.251082068676
 
-Degrees below 2128 with eta adapted to n (Remark 8.3; admissibility of eta checked in caps.py):
+Degrees below 2128 with eta adapted to n (Remark 8.2; admissibility of eta checked in caps.py):
   n = 2016, eta = 0.00216: rho^- = 14.7602, ceil = 15, count = 1017072, m(m+1) = 1017072, difference = 0
   n = 2044, eta = 0.00214: rho^- = 15.0848, ceil = 16, count = 1045652, m(m+1) = 1045506, difference = 146
   n = 2072, eta = 0.00212: rho^- = 15.4101, ceil = 16, count = 1074480, m(m+1) = 1074332, difference = 148
