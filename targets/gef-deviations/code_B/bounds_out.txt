@@ -1,0 +1,21 @@
+(A) Lemma R(b): exact log P(E_m) vs bound
+   m = 80  t1 = 0.5  exact log P = -17967.89479  bound = -18514.07896  exact - bound = 546.184  (must be >= 0)
+   m = 100  t1 = 0.2  exact log P = -38153.83998  bound = -39281.17385  exact - bound = 1127.33  (must be >= 0)
+   m = 200  t1 = 1.0  exact log P = -99056.65982  bound = -105966.3473  exact - bound = 6909.69  (must be >= 0)
+   m = 400  t1 = 1.2  exact log P = -416944.9071  bound = -450145.7147  exact - bound = 33200.8  (must be >= 0)
+   m = 1000  t1 = 2.0  exact log P = -2529505.768  bound = -2760730.459  exact - bound = 231225.0  (must be >= 0)
+   m = 3000  t1 = 4.0  exact log P = -21364487.29  bound = -23552004.8  exact - bound = 2.18752e+6  (must be >= 0)
+(B) Lemma R(a): max ratio |Phi - xi_m e_m|/|xi_m e_m| on circles (bound 0.5234)
+   m = 100  t1 = 0.2  t2 = 0.8333  max ratio over samples = 0.188865
+   m = 400  t1 = 1.2  t2 = 1.6667  max ratio over samples = 0.187885
+   m = 900  t1 = 0.7  t2 = 2.5  max ratio over samples = 0.189742
+(C) example h = (1-|z|^2)_+^3, limits r -> infinity at fixed Q of the explicit bounds on -log P / D
+   Q = 1e4  lower = -0.0367803  upper = 1.59565  loglogQ/logQ = 0.2411
+   Q = 1e6  lower = 0.254833  upper = 1.41773  loglogQ/logQ = 0.1901
+   Q = 1e10  lower = 0.510863  upper = 1.26792  loglogQ/logQ = 0.1362
+   Q = 1e20  lower = 0.726224  upper = 1.14681  loglogQ/logQ = 0.08316
+   Q = 1e50  lower = 0.874789  upper = 1.06604  loglogQ/logQ = 0.04122
+   Q = 1e100  lower = 0.93141  upper = 1.0359  loglogQ/logQ = 0.02362
+   Q = 1e300  lower = 0.973963  upper = 1.01353  loglogQ/logQ = 0.009464
+   Q = 1e1000  lower = 0.991135  upper = 1.00458  loglogQ/logQ = 0.003362
+   Q = 1e10000  lower = 0.998888  upper = 1.00056  loglogQ/logQ = 0.0004362
