@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (21), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
+- riesz-max-principle (N047): writer running (bc-9e8aadd9…).
 - quasisymmetry-scale (N083): paper drafted (16:37 PT; 14 pp.; beyond-list items flagged in STATUS.md); paper audits 1 (bc-5b6e73f6…),
   2 (bc-7fd11313…) running.
 - sqg-gradient-growth (N165): paper written (15 pp.; 11 beyond-the-list items); paper audit 1 (bc-9f4e3fad…) running; paper audit 2
@@ -172,7 +173,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   sharp planar constant ρ_m(s); C*(d,s) ≥ ρ_m(s) → ∞ as s ↑ m (every integer m ≤ d−1; EN18 constant unbounded near s = 1); C*(d,s) ≥ (1+ρ_m²)^{1/2}
   (C*(3,1) ≥ 1.862); s = 1 on spheres; open: MP(3,s), s ∈ [1,2). Hostile (16:29 PT): no fatal error, all [proved] claims hold (minor fixes:
   supremum not attained, decimals rounded down, continuous thickening); Thms 2.6, 4.5, 4.7 new AFAWCT; L15 known. Blind (16:57 PT): all six
-  VALID. **VERIFIED → N047 PARTIAL in repo.** Paper writer: launching (paper/riesz-max-principle/).
+  VALID. **VERIFIED → N047 PARTIAL in repo.** Paper writer (paper/riesz-max-principle/): bc-9e8aadd9… running.
 - rademacher-exponent (P090-Q2 / N080, sharp exponent for Rademacher Fourier series): **N080 PARTIAL** (hostile + blind; 15:10 PT):
   κ* ≤ 4 (from 6; new AFAWCT) via the dimension lemma (bad subspace O(log 1/μ), Hanson–Wright; sharp); 2 ≤ κ* ≤ 4; open: sharp value (DL ⇒ 3).
   Paper drafted (15:53 PT; paper/rademacher-exponent/, 16 pp.; 14 items beyond the verified list, numbered in STATUS.md).
