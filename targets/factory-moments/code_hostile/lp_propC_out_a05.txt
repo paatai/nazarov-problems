@@ -1,0 +1,37 @@
+N3: alpha=0.5, f0 = 1/2 + 0.500|x-1/2|^(2 alpha); columns: J, n=2^J, min(h_n(1/2)-f(1/2)), min*n^alpha
+  M=1.0  cusp f0
+    J= 1  n=   2  min=3.349e-02  min*n^alpha=0.0474
+    J= 2  n=   4  min=2.105e-02  min*n^alpha=0.0421
+    J= 3  n=   8  min=1.031e-02  min*n^alpha=0.0292
+    J= 4  n=  16  min=5.306e-03  min*n^alpha=0.0212
+    J= 5  n=  32  min=3.309e-03  min*n^alpha=0.0187
+    J= 6  n=  64  min=2.228e-03  min*n^alpha=0.0178
+    J= 7  n= 128  min=1.541e-03  min*n^alpha=0.0174
+    J= 8  n= 256  min=1.079e-03  min*n^alpha=0.0173
+  M=1.0  smooth control
+    J= 1  n=   2  min=-3.077e-08  min*n^alpha=-0.0000
+    J= 2  n=   4  min=-3.999e-08  min*n^alpha=-0.0000
+    J= 3  n=   8  min=-2.220e-15  min*n^alpha=-0.0000
+    J= 4  n=  16  min=1.110e-16  min*n^alpha=0.0000
+    J= 5  n=  32  min=2.652e-10  min*n^alpha=0.0000
+    J= 6  n=  64  min=4.939e-11  min*n^alpha=0.0000
+    J= 7  n= 128  min=7.292e-10  min*n^alpha=0.0000
+    J= 8  n= 256  min=1.152e-09  min*n^alpha=0.0000
+  M=4.0  cusp f0
+    J= 1  n=   2  min=3.349e-02  min*n^alpha=0.0474
+    J= 2  n=   4  min=2.105e-02  min*n^alpha=0.0421
+    J= 3  n=   8  min=1.031e-02  min*n^alpha=0.0292
+    J= 4  n=  16  min=4.662e-03  min*n^alpha=0.0186
+    J= 5  n=  32  min=2.344e-03  min*n^alpha=0.0133
+    J= 6  n=  64  min=1.149e-03  min*n^alpha=0.0092
+    J= 7  n= 128  min=5.750e-04  min*n^alpha=0.0065
+    J= 8  n= 256  min=3.425e-04  min*n^alpha=0.0055
+  M=4.0  smooth control
+    J= 1  n=   2  min=-3.077e-08  min*n^alpha=-0.0000
+    J= 2  n=   4  min=-3.999e-08  min*n^alpha=-0.0000
+    J= 3  n=   8  min=-3.886e-15  min*n^alpha=-0.0000
+    J= 4  n=  16  min=1.110e-16  min*n^alpha=0.0000
+    J= 5  n=  32  min=2.652e-10  min*n^alpha=0.0000
+    J= 6  n=  64  min=2.372e-12  min*n^alpha=0.0000
+    J= 7  n= 128  min=1.470e-11  min*n^alpha=0.0000
+    J= 8  n= 256  min=1.029e-09  min*n^alpha=0.0000

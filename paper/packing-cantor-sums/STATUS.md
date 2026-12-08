@@ -1,6 +1,8 @@
 # Status — paper/packing-cantor-sums
 
-Written 2026-12-08, finished about 15:10 UTC by the system clock; the writer ran no git commands that write.
+Revision 0 was written 2026-12-08 and finished about 15:10 UTC. Revision 1 applies the required fixes of both paper audits
+(`REVISIONS.md`) and was finished about 15:55 UTC. Both times are by the system clock, and the writer ran no git commands
+that write.
 
 - Target: packing-cantor-sums (P058-Q4; problem N191).
   - The question is the paragraph "Natural measures on C_a + C_b" of §5 "Remarks and open questions" of Nazarov, Peres and
@@ -33,11 +35,18 @@ Written 2026-12-08, finished about 15:10 UTC by the system clock; the writer ran
     decide the question for no pair.
 
 ## Paper
-- `main.tex` / `main.pdf`, revision 0, **14 pp.**, titled "Packing measure of sums of Cantor sets: almost every pair, and the
+- `main.tex` / `main.pdf`, revision 1, **15 pp.**, titled "Packing measure of sums of Cantor sets: almost every pair, and the
   critical line".
-- **md5: `main.tex` 28eb6ace73920c8d8b934be1f24f0318 (696 lines); `main.pdf` 6a02727ace0f07527c1ceabfdb3d13c8; 14 pp.**
-  The PDF CreationDate is 2026-12-08 15:04:02 UTC; pdfTeX embeds it and the document ID, so a rebuild reproduces the
-  md5 only with that date pinned.
+- **md5 (revision 1, current files): `main.tex` 798c03a416d40d40a05c5cda0304e672 (699 lines); `main.pdf`
+  8d8248f7ee2871610428f4fa04581902; 15 pp.**
+  - The PDF CreationDate is 2026-12-08 15:50:15 UTC. pdfTeX embeds it and the document ID, so a rebuild reproduces the md5
+    only with that date pinned. `SOURCE_DATE_EPOCH=1796745015` with `FORCE_SOURCE_DATE=1` gives
+    8d8248f7ee2871610428f4fa04581902.
+  - Revision 0 (audited) had `main.tex` md5 28eb6ace73920c8d8b934be1f24f0318 (696 lines) and `main.pdf` md5
+    6a02727ace0f07527c1ceabfdb3d13c8, 14 pp., CreationDate 15:04:02 UTC. Paper audit 1 reproduced that md5 by a pinned
+    rebuild.
+  - Revision 1 adds text to §1.5 and one bibliography entry, which accounts for the extra page. All 53 label numbers are
+    unchanged.
 - Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (amsart; `\NoCaseChange` is the LaTeX-kernel command, as in
   `paper/quasisymmetry-scale/main.tex`), with no affiliation, address or e-mail.
   - PDF metadata: Author "Curated by Paata Ivanisvili", Title as above, Creator and Producer empty.
@@ -55,8 +64,9 @@ Written 2026-12-08, finished about 15:10 UTC by the system clock; the writer ran
     - the sentences on §6 in §1.5, §1.6 and §1.7;
     - all of §6;
     - the sentences on §6 in §7. After Problem 2 a replacement sentence is printed instead (`\else`).
-  - Tested on the final `main.tex`: four passes, clean log, 11 pp., and no remaining reference to §6 material. The remaining
-    phrase "Liouville-type phenomena" in §1.5 is about Orponen's example.
+  - Tested on revision 0 and again on revision 1: four passes, clean log, 11 pp., and no remaining reference to §6 material.
+    The remaining phrase "Liouville-type phenomena" in §1.5 is about Orponen's example. The edits of revision 1 are outside
+    the `\iffixedpair` blocks.
 - Structure:
   - §1: the question (verbatim quote), its precise form, the results (Theorem A, Proposition B), a fixed pair, relation to
     earlier work and credits, scope, organization;
@@ -135,9 +145,22 @@ to the coordinator's verdicts in `AUDIT.md`. "Flagged n" refers to the list of i
   - the transversality method of Peres and Solomyak [PSo] (1998), applied to the subsets C_a + b^mC_b with b as the
     parameter;
   - the packing-measure argument of Peres, Simon and Solomyak [PSS] (2000).
-- §1.5 also says that the subset C_a + b^mC_b is the device of [PSo, §2]. What was not found in those papers is the treatment
-  of the exponent s(b) = d_a + d_b, which varies with the parameter. This covers the localization of the parameter in
-  Lemma 5.4, the identity 2^{−k} = b^{kd_b} in §5.3 and the count of Lemma 5.5.
+- §1.5 also says that the subset C_a + b^mC_b is the device of [PSo, §2]. This pointer was checked against the source in
+  revision 1: their §2 restricts the measure to a fixed cylinder.
+- Since revision 1 (paper audit 2, Fix 1), §1.5 also states:
+  - [PSo, Theorem 1.1(a)] already gives dim_H(K + C_b) = dim_H K + d_b for every compact K and almost every b ∈ (0, ½)
+    with dim_H K + d_b < 1.
+  - Hence dim_H(C_a + C_b) = d_a + d_b for every a and almost every b ∈ (0, b^*(a)), as Peres and Solomyak note in their
+    discussion of the sets K_γ + K_λ.
+  - Theorem A is the analogue of this statement for packing measure.
+- Since revision 1 (paper audit 2, Fix 3), §1.5 also states that [PSS] proved almost-every-parameter packing results with
+  the contraction ratio as the parameter, citing [So23, §§4.1, 5].
+  - These cover transversal one-parameter families of homogeneous self-similar sets on the line, for instance the digits
+    {0, 1, 3} with λ ∈ (¼, ⅓).
+  - The claim of revision 0 that the treatment of the varying exponent s(b) = d_a + d_b "was not found in those papers" is
+    deleted.
+  - §1.5 now says that the exponent varies with the parameter as in those families of [PSS]. Here this is handled by the
+    localization of the parameter in Lemma 5.4, the identity 2^{−k} = b^{kd_b} in §5.3 and the count of Lemma 5.5.
 - Propositions 3.1, B and 3.2 and Lemmas 4.1 and 4.4 are standard, or immediate consequences of the cited results.
   - This is the task's "Propositions 2.1–3.2 and Lemmas 4.1–4.2 standard" in the paper's numbering.
   - The paper adds that the results of §6 are new as far as we can tell, and elementary.
@@ -178,6 +201,16 @@ to the coordinator's verdicts in `AUDIT.md`. "Flagged n" refers to the list of i
     and the earlier pointer to [Or, §1] is removed: Orponen cites [PSS] only for its Corollary 2.2.
   - In Appendix A, the values of m used by `derivative_check.py` are listed (7, 21, 8, 200, 2000). The script computes
     ⌈4/c_1⌉ in floating point and gets 21 for c_1 = 0.2, which still satisfies m ≥ 4/c_1.
+- Revision 1 applies the required fixes of both paper audits, each with the auditor's exact text; details are in
+  `REVISIONS.md`. No other statement, proof or constant changed.
+  - §1.5, line 132:
+    - "every pair with d_a + d_b < 1". This is audit 1 R1 and audit 2 Fix 2; one wording, audit 2's, is used for both.
+    - the sentence on [PSo, Theorem 1.1(a)] (audit 2 Fix 1);
+    - the sentence on the contraction-ratio results of [PSS] (audit 2 Fix 3(a));
+    - the "not found in those papers" claim, replaced (audit 2 Fix 3(b)).
+  - Bibliography: the new entry [So23] (audit 2 Fix 3(c)).
+  - Appendix A, line 645: "For the first four pairs of Table 1, which are irrational with s < 0.8," (audit 1 R2).
+  - The optional suggestions (audit 1 O1–O8, audit 2 O1–O4) are not applied.
 
 ## Items flagged for the paper auditors
 Items 1–8 are beyond the double-verified list. Items 9–11 are text, numbers and pointers to check.
@@ -223,16 +256,21 @@ Items 1–8 are beyond the double-verified list. Items 9–11 are text, numbers 
     - the transversality and counting figures, including the 100 flagged sequences, all with exactly zero increments of the
       wrong sign, from `transv_flags.py`.
 11. **Literature pointers not checked against the source itself.**
-    - [PSo, §2]: the subset device, at section level, as in the hostile audit.
+    - [PSo, §2] was on this list in revision 0, at section level, as in the hostile audit. It was checked against the source
+      in revision 1, together with [PSo, Theorem 1.1(a)] (see References), and is no longer an open pointer.
     - [Fa]: Hausdorff and upper box dimensions of self-similar sets coincide with no separation condition. The bibliographic
       data are checked on Crossref; the statement was checked only through zbMATH, not against the paper.
     - [Ma]: §5.10 (definition of packing measure), Theorem 2.8 (Vitali for Radon measures) and Theorem 6.11 (density theorem
       for packing measure), cited by number and not checked against the book.
-    - [PSS]: the family statement in §1.5, from the zbMATH review Zbl 0963.28008; the PDF was not read.
+    - [PSS]: two family statements in §1.5. The PDF of [PSS] was not read.
+      - The {0, 1, u} statement is from the zbMATH review Zbl 0963.28008.
+      - The contraction-ratio statement was added in revision 1, in paper audit 2's text. It is from [So23, §§4.1, 5], a
+        survey by one of the three authors, which the paper cites for it.
     - [TT]: cited as the origin of packing measure and, with "cf.", for the density theorem.
 
 ## References
-Ten items. The bibliographic data of each article were checked on Crossref (DOI, title, authors, volume, issue, pages, year).
+Eleven items (ten in revision 0; [So23] was added in revision 1). The bibliographic data of each article were checked on
+Crossref (DOI, title, authors, volume, issue, pages, year).
 - [Er]: doi:10.1088/0951-7715/20/5/005, Nonlinearity 20 (2007), no. 5, 1145–1161. Theorem 2.13 (arXiv:math/0610891v1, p. 11)
   was checked on the arXiv PDF, which is kept in /tmp only.
   - The hypotheses are homogeneous Cantor sets with closed convex hull [0, 1] and orientation-preserving maps; the
@@ -253,8 +291,25 @@ Ten items. The bibliographic data of each article were checked on Crossref (DOI,
 - [PS]: doi:10.1017/S0143385708000369, Ergodic Theory Dynam. Systems 29 (2009), no. 1, 201–221. Cited for the results as
   stated in [NPS, pp. 2, 5].
 - [PSS]: doi:10.1007/BF02773577, Israel J. Math. 117 (2000), no. 1, 353–379 (zbMATH Zbl 0963.28008). The content was checked
-  through [Ma04, §2] and the zbMATH review.
-- [PSo]: doi:10.1090/S0002-9947-98-02292-2, Trans. Amer. Math. Soc. 350 (1998), no. 10, 4065–4087.
+  through [Ma04, §2] and the zbMATH review, and in revision 1, for the contraction-ratio results, through [So23, §§4.1, 5].
+- [PSo]: doi:10.1090/S0002-9947-98-02292-2, Trans. Amer. Math. Soc. 350 (1998), no. 10, 4065–4087. In revision 1 the
+  content was checked on a public copy of the journal PDF, kept in /tmp only.
+  - Theorem 1.1(a): K is compact, and the family satisfies strong separation on an interval J. Then
+    dim_H(K + C_λ) = dim_H K + dim_H C_λ for almost every λ ∈ J with dim_H K + dim_H C_λ < 1.
+  - Their K_λ = {(1−λ)Σ a_nλ^n : a_n ∈ {0, 1}} is the paper's C_λ, and strong separation holds for λ < ½.
+  - The discussion of Figure 1 says that, by Theorem 1.1(a), dim_H(K_γ + K_λ) = dim_H K_γ + dim_H K_λ for almost every
+    point on each horizontal line, and by symmetry on every vertical line.
+  - §2 restricts the measure µ to a fixed cylinder set of order N_I.
+- [So23]: doi:10.3390/mca28030065, Math. Comput. Appl. 28 (2023), no. 3, Paper No. 65 (MDPI, published 2023-05-04),
+  B. Solomyak, "Notes on the transversality method for iterated function systems—a survey". It was added in revision 1 in
+  paper audit 2's text. The bibliographic data were checked on Crossref, and §§4.1, 4.2 and 5 on the open-access PDF, kept
+  in /tmp only.
+  - §4.1: for almost every λ ∈ (¼, ⅓), the set of sums with digits {0, 1, 3} has zero Hausdorff measure and positive and
+    finite packing measure in its dimension log 3/|log λ|. The survey attributes this to Peres, Simon and the author [29].
+  - §5: for transversal families of homogeneous self-similar systems on the line, the packing measure in the dimension is
+    positive and finite for almost every parameter in the subcritical region.
+  - §4.2: the parameter in these families is the contraction ratio λ.
+  - [29] of the survey is [PSS].
 - [TT]: doi:10.1090/S0002-9947-1985-0776398-8, Trans. Amer. Math. Soc. 288 (1985), no. 2, 679–699 (pages also checked on
   zbMATH).
 
@@ -285,9 +340,35 @@ Ten items. The bibliographic data of each article were checked on Crossref (DOI,
   faf4b436, `derivative_check.py` d0dfd57a, `transv_check.py` c4f0a296, `transv_flags.py` c4e18fa8, `run_all.sh` f8b21994.
 - Evidence only: no statement of the paper depends on these computations.
 
+## Audit record
+- Revision 0 (`main.tex` md5 28eb6ace73920c8d8b934be1f24f0318, `main.pdf` md5 6a02727ace0f07527c1ceabfdb3d13c8, 14 pp.) went
+  to two independent paper audits.
+  - Paper audit 1 (`AUDIT_paper_1.md`, md5 48225d1cc789482812d8305d39eadece; scratch files in `code_audit1/`) returned
+    PASS WITH FIXES.
+    - R1 (required): §1.5, line 132, "every pair" becomes "every pair with $s<1$".
+    - R2 (required): Appendix A, line 645, "the four irrational pairs with $s<0.8$" becomes "the first four pairs of
+      Table 1, which are irrational with $s<0.8$".
+    - O1–O8 are optional and were not applied.
+  - Paper audit 2 (`AUDIT_paper_2.md`, md5 b16a657429f0068a8ac7c1d6976cced6; scratch files in `code_audit2/`) returned
+    PASS WITH FIXES. Its required fixes are all in §1.5 and the bibliography.
+    - Fix 1: [PSo, Theorem 1.1(a)], with Theorem A as its analogue for packing measure.
+    - Fix 2: "every pair with $d_a+d_b<1$".
+    - Fix 3: the contraction-ratio results of [PSS], cited through the new entry [So23], and deletion of the claim "not
+      found in those papers".
+    - O1–O4 are optional and were not applied.
+- Revision 1 (`main.tex` md5 798c03a416d40d40a05c5cda0304e672, `main.pdf` md5 8d8248f7ee2871610428f4fa04581902, 15 pp.)
+  applies all required fixes with the auditors' exact texts; R1 and Fix 2 use one wording, audit 2's. The list is in
+  `REVISIONS.md`. Neither auditor has confirmed it yet.
+
 ## Status
-**Status: awaiting two independent paper audits** (revision 0: `main.tex` md5 28eb6ace73920c8d8b934be1f24f0318, `main.pdf` md5
-6a02727ace0f07527c1ceabfdb3d13c8, 14 pp.). Credit as recorded in `targets/packing-cantor-sums/AUDIT.md`: Theorem A and
-Theorem 5.1 (the constructor's Corollary A and Theorem A) are new as far as we can tell, but routine (Peres–Solomyak 1998 and Peres–Simon–Solomyak 2000; Orponen 2013
-cited). The fixed irrational pair remains open, so N191 is PARTIAL. §6 is VERIFIED (hostile audit and blind E, level 2) and
-is kept in its own removable section, following the verdict.
+**Status: awaiting confirmation of revision 1 by both paper auditors** (revision 1: `main.tex` md5
+798c03a416d40d40a05c5cda0304e672, `main.pdf` md5 8d8248f7ee2871610428f4fa04581902, 15 pp.).
+- History: revision 0 (`main.tex` md5 28eb6ace73920c8d8b934be1f24f0318, `main.pdf` md5 6a02727ace0f07527c1ceabfdb3d13c8,
+  14 pp.) went to two independent paper audits, and both returned PASS WITH FIXES (see Audit record).
+- Credit as recorded in `targets/packing-cantor-sums/AUDIT.md`:
+  - Theorem A and Theorem 5.1 (the constructor's Corollary A and Theorem A) are new as far as we can tell, but routine.
+    The paper cites Peres–Solomyak 1998, Peres–Simon–Solomyak 2000 and Orponen 2013.
+  - Since revision 1, §1.5 also credits two results: [PSo, Theorem 1.1(a)], of which Theorem A is the analogue for packing
+    measure, and the contraction-ratio results of [PSS], cited through [So23].
+- The fixed irrational pair remains open, so N191 is PARTIAL.
+- §6 is VERIFIED (hostile audit and blind E, level 2) and is kept in its own removable section, following the verdict.

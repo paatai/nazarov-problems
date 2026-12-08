@@ -1,0 +1,13 @@
+N3: alpha=0.5, f0 = 1/2 + 0.500|x-1/2|^(2 alpha); columns: J, n=2^J, min(h_n(1/2)-f(1/2)), min*n^alpha
+  M=4.0  cusp f0
+    J= 6  n=  64  min=1.149e-03  min*n^alpha=0.0092
+    J= 7  n= 128  min=5.750e-04  min*n^alpha=0.0065
+    J= 8  n= 256  min=3.425e-04  min*n^alpha=0.0055
+    J= 9  n= 512  min=2.292e-04  min*n^alpha=0.0052
+    J=10  n=1024  min=1.576e-04  min*n^alpha=0.0050
+  M=16.0  cusp f0
+    J= 6  n=  64  min=1.149e-03  min*n^alpha=0.0092
+    J= 7  n= 128  min=5.730e-04  min*n^alpha=0.0065
+    J= 8  n= 256  min=2.850e-04  min*n^alpha=0.0046
+    J= 9  n= 512  min=1.423e-04  min*n^alpha=0.0032
+    J=10  n=1024  min=7.104e-05  min*n^alpha=0.0023

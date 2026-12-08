@@ -87,5 +87,19 @@ bound is true but its stated justification loses a factor ≈ s_n (absorbed); F2
 also include B1's δ₁. Cited statements (DKNPS Thm 1; Timár Lemma 2 / Thm 4) quoted correctly. ≈ 34,000 random tests of the deterministic steps (incl. 40,200 glued
 walks): no failure. Novelty: B1, B2, B10 NEW AS FAR AS WE CAN TELL but modest (closest: Lacoin 2014; Garet–Gouéré–Marchand 2017; Fukushima–Junk 2022 —
 polynomial or directed, no exponential lower-tail bound). Q1, (ML-Sat), (ML-NM) open.
-Status: hostile B passed; blind D (bc-4ef34322…) running.
+Status: hostile B passed.
+
+## Blind reconstruction D, level 1 (bc-4ef34322…, `blind_reconstruction_D.md`), finished 2026-12-08 07:53 PT — recorded by the coordinator
+All four claims **VALID**: C1 (= B1) VALID with δ₁ = 10⁻³ uniformly in q ∈ [0.99, 1), by an independent proof not using DKNPS Theorem 1 (walk right from 0 along a
+horizontal line, detour around closed clusters, loop-erase: ≥ n/100 bumps in the first half, then C4(a)); the constant 136 can be replaced by any 1/ε. C2 (= B2)
+VALID, the finite-cluster bound even gives exponent ≈ 3.05√n. C3 (= B10, weak Q1) VALID from C2, (G1) with ε = 1 and (G2). C4(b) (= B11) VALID. C4(a) (= B9) VALID
+provided the support of a switch includes its two path neighbours π_{k±1} (as in constructor B's definition); with support {π_k, π_k*} only it is false (three
+consecutive switches on a staircase, n = 12: N₁₂ = 7 < 8; checked exhaustively).
+
+## Coordinator's verdict on constructor B (07:53 PT)
+**VERIFIED (hostile audit B + blind reconstruction D): Theorem B1** ((ML-Sat) with an exponential rate on {0 ↔ ∂B_{⌊n/136⌋}}; any fixed fraction of n works),
+**Corollary B2** (P(1 ≤ N_n ≤ 2^{δ₁n}) ≤ e^{−2√n}), **Theorem B10** (weak Q1: for every finite law with ν({max Θ}) ≥ 0.99 in d = 2,
+P(|Π_max| ≤ 2^{c_Θ√n/ln n}) ≤ e^{−3c_Θ√n/ln n}), Proposition B8, Lemmas B9 (switch supports include the path neighbours), B11; fixes F1–F3 of hostile B.
+Together with constructor A's verified reduction (S14': Q1 ⟺ (Sat) when the top weight percolates) and obstructions, **N210 PARTIAL**: a weak form of Q1 for a
+class of laws; the exponential count ((ML-Sat) in the confined case, (ML-NM)) remains open.
 

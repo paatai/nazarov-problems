@@ -10,20 +10,20 @@
 
 | claim | verdict | remark |
 |---|---|---|
-| C4(a) | VALID | under the convention that the support of a move contains the path sites it is attached to (see §1.1); with a smaller support convention the proof breaks (see §1.3) |
+| C4(a) | VALID | under the convention that the support of a move contains the path sites it is attached to (switch: π_{k−1},π_k,π_{k+1},π_k^*; bump: π_i,π_{i+1},a',b'; §1.1). If a switch's support is only {π_k, π_k^*}, the statement is FALSE: verified counterexample with n = 12, k = 3, N_12 = 7 < 8 (§1.3) |
 | C4(b) | VALID | as stated |
 | C3 | VALID | from C2 + (G1) + (G2); uses ε = 1 in (G1) because p_1 ≥ 1/2 |
 | C2 | VALID | from C1 + a Peierls bound for finite clusters of ≥ n+1 sites (exponent ≈ 3.05√n > 2√n) |
 | C1 | VALID | new independent proof (ray-with-detours + bumps + C4(a)), **not** using DKNPS Thm 1; constants uniform in q ∈ [0.99,1); the constant 136 can be replaced by any 1/ε, ε>0 |
 
-Status of the write-up: in progress (saved incrementally).
+Status of the write-up: complete (level 1 sufficed; no level-2 lemma statements were needed).
 
 ---
 
 ## 0. Notation and standard facts used
 
 - Sites of ℤ²; x ~ y (nn-adjacent) if ‖x−y‖₁ = 1; x ≈ y (*-adjacent) if 0 < ‖x−y‖_∞ ≤ 1. Every site has 4 nn-neighbours and 8 *-neighbours.
-- p = 1−q ≤ 0.01, λ := 8e·p ≤ 0.08e < 0.21747, ln(1/λ) > 1.5258.
+- p = 1−q ≤ 0.01, λ := 8e·p ≤ 0.08e < 0.21747, ln(1/λ) ≥ 1.5257.
 - For a closed site x, K(x) is its closed *-cluster (maximal *-connected set of closed sites containing x); K(x) = ∅ if x is open.
 - a_s := number of *-connected sets of s sites containing a fixed site. Tool: a_s ≤ (8e)^s; trivially a_1 = 1.
 - Every *-connected set A ∋ x with |A| ≥ s contains a *-connected subset of exactly s sites containing x (add sites one at a time
@@ -90,8 +90,9 @@ that convention, and **the inequality itself is then false**. Explicit counterex
 `code_blindD/c4_minimal_counterexample.py`, and by hand): n = 12,
 π = (0,0),(1,0),(1,1),(2,1),(2,2),(2,3),…,(2,10); turns π_1, π_2, π_3 with switch sites (0,1), (2,0), (1,2); open set = π ∪ {(0,1),(2,0),(1,2)}.
 The "small" supports {π_j, π_j^*} (j = 1,2,3) are pairwise disjoint and lie in {π_0,…,π_6} ∪ (ℤ²∖π), so that reading would give
-N_12 ≥ 2^{min(3,3)} = 8; but N_12 = 7 (a 12-step SAW must leave the 8-site block [0,2]²∖{(0,2)} through (2,2) after j ∈ {4,6} steps:
-5 directed walks for j = 4 and 2 zig-zag walks for j = 6; j = 8 is impossible by parity). Under the convention of §1.1 these three
+N_12 ≥ 2^{min(3,3)} = 8; but N_12 = 7 (a 12-step SAW cannot stay in the 8-site block [0,2]²∖{(0,2)}, so it reaches (2,2) at some
+step j and then runs up the dead-end tail, which forces 4 ≤ j ≤ 7 and j even (parity), i.e. j ∈ {4,6}: 5 directed walks for j = 4
+and 2 zig-zag walks for j = 6). Under the convention of §1.1 these three
 switches pairwise overlap and C4(a) only claims N_12 ≥ 2. **Conclusion:** C4(a) is VALID exactly when "support" includes the path
 neighbours of a switched site (for bumps, including π_i, π_{i+1} is what the proof uses). Any application of C4(a) must use moves whose
 path parts {j−1,j,j+1} / {i,i+1} are pairwise disjoint; the application in §4 below does (it uses bumps only, at edges two apart).
@@ -177,7 +178,7 @@ there are ≤ ℓ choices of that site and ≤ (8e)^ℓ *-connected sets of size
 **Proof of C2 (given C1).** Let n ≥ n_1, R = ⌊n/136⌋, F := {0 ↔ ∂B_R}. On F^c the cluster C(0) is contained in B_{R−1}, hence
 finite; on {N_n ≥ 1} it contains the n+1 distinct sites of an open SAW, so n+1 ≤ |C(0)| ≤ hw and h + w ≥ 2√(hw) ≥ 2√(n+1).
 Therefore, by C1 and Corollary B with r = ⌈2√(n+1)⌉,
-P(1 ≤ N_n ≤ 2^{δ_1 n}) ≤ P(F, N_n ≤ 2^{δ_1 n}) + P(n+1 ≤ |C(0)| < ∞) ≤ e^{−δ_1 n} + (2√(n+1)+2)(1−λ)^{−2} e^{−1.5258·2√(n+1)}.
+P(1 ≤ N_n ≤ 2^{δ_1 n}) ≤ P(F, N_n ≤ 2^{δ_1 n}) + P(n+1 ≤ |C(0)| < ∞) ≤ e^{−δ_1 n} + (2√(n+1)+2)(1−λ)^{−2} e^{−1.5257·2√(n+1)}.
 The last term is ≤ e^{−3√n} for n large (3.05 > 3), and e^{−δ_1 n} + e^{−3√n} ≤ e^{−2√n} for n large. ∎
 
 (The constant 2 in C2 is not sharp for this argument: any constant < 2 ln(1/λ) ≈ 3.05 works, uniformly in q ∈ [0.99,1).)
@@ -196,7 +197,7 @@ So C1 follows from:
 P(|C(0)| = ∞, N_n < 2^{n/100}) ≤ e^{−n/400}.
 
 Given Proposition 4.1, with δ_1 := 1/1000 and R = ⌊n/136⌋ (so R+2 ≥ n/136 + 1):
-P(F, N_n ≤ 2^{n/1000}) ≤ (n/136+3)(1−λ)^{−2} e^{−1.5258(n/136+1)} + e^{−n/400} ≤ e^{−n/1000} for n ≥ n_1 (absolute).
+P(F, N_n ≤ 2^{n/1000}) ≤ (n/136+3)(1−λ)^{−2} e^{−1.5257(n/136+1)} + e^{−n/400} ≤ e^{−n/1000} for n ≥ n_1 (absolute).
 Only the first term involves R: for R = ⌊εn⌋ with any fixed ε > 0 the same proof gives C1 with δ_1 = min(1/1000, ε). So the
 constant 136 plays no role, and δ_1, n_1 are uniform in q ∈ [0.99, 1). (DKNPS Theorem 1 is not used.)
 
@@ -210,7 +211,7 @@ disjoint *-connected sets K_i ∋ x_i of sizes s_i ≥ 1 with Σ s_i ≥ N/2, al
 are closed is p^{Σ s_i}. Given x_i and s_i there are a_{s_i} choices of K_i. Using 𝟙{Σ s_i ≥ N/2} ≤ e^{θ(Σ s_i − N/2)},
 P(S_L ≥ N/2) ≤ e^{−θN/2} Σ_{j} C(N,j) G^j = e^{−θN/2}(1+G)^N,  G := Σ_{s≥1} a_s p^s e^{θs} ≤ p e^θ + Σ_{s≥2} (λe^θ)^s
 (a_1 = 1 and a_s p^s ≤ λ^s). With e^θ = 3/2, p ≤ 0.01, λ ≤ 0.21747: λe^θ ≤ 0.32620, G ≤ 0.015 + 0.32620²/0.67380 ≤ 0.17292,
-ln(1+G) ≤ 0.15949, θ/2 ≥ 0.20273; so the bound is ≤ e^{−0.0432N}. ∎
+ln(1+G) ≤ 0.1595, θ/2 ≥ 0.20273; so the bound is ≤ e^{−0.0432N}. ∎
 
 **Binomial bound.** If Z is the number of closed sites in a fixed set of N sites, P(Z ≥ N/20) ≤ C(N,k)p^k with k = ⌈N/20⌉,
 ≤ (eNp/k)^k ≤ (20ep)^k ≤ (0.2e)^{N/20} = e^{−0.03047N}.

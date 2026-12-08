@@ -3,20 +3,26 @@
 Role: blind reconstructor (see `targets/ROLES.md`). Level 1: only the hypotheses and claimed conclusions H1–H7 of the
 task message were used. Read: `NOTE.md` §1–§2 (source, definitions) and the source TeX `data/src/P111/main.tex`
 (§2–§3, §5 l. 514, §9). Not read: any other file of this target. Author line: Curated by Paata Ivanisvili.
+Disclosure: reading NOTE lines 1–93 also showed its 6-line status header, which lists claim names but no proofs.
+A heading search also showed the titles of NOTE §3–§8; their contents were not read.
 
-Status: IN PROGRESS (written incrementally).
+Status: COMPLETE (level 1 sufficed for all seven claims).
 
-## 0. Verdict summary (filled in at the end)
+## 0. Verdict summary
 
-| claim | verdict |
-|---|---|
-| H1 | pending |
-| H2 | pending |
-| H3 | pending |
-| H4 | pending |
-| H5 | pending |
-| H6 | pending |
-| H7 | pending |
+| claim | verdict | remark |
+|---|---|---|
+| H1 | VALID | §2; constant $c_{d,s}$ confirmed |
+| H2 | VALID | §3 |
+| H3 | VALID | §4 |
+| H4 | VALID | §5 |
+| H5 | VALID | §6; the hypothesis $\int\lvert t\rvert^{1-\beta}d\nu<\infty$ is superfluous |
+| H6 | VALID | §7; $\ell_\nu(g)=\Theta g(0)$ for every admissible $g$ |
+| H7 | VALID | §8; the integrability hypothesis is automatic |
+
+No claim had to be weakened or corrected. Two can be strengthened (H5, H6), and one hypothesis is redundant (H7).
+The common tools are Lemma 1 (limit formula), Lemma 3 (pointwise criterion $\ell_\nu(g)=-\int gW_\nu\,d\nu$ under finite
+local $\beta$-energy), Lemma 4 (re-centred symmetric truncation) and Lemma 5 (paired lattice sums $S_N$).
 
 ## 1. Conventions and general one-dimensional lemmas
 
@@ -370,4 +376,150 @@ similarly for $N=4$.
 
 **Verdict H4: VALID.** Nothing needed to change. (Of the $N+1$ dimensions, two are the trivial ones: translation
 $x\mapsto x+c\mathbf 1$ and weight scaling.)
+
+## 6. H5 (rigidity for finite measures) — reconstruction
+
+Let $\nu\ne0$ be finite and 1D-reflectionless. (Finite measures automatically have 1D restricted growth.) By
+Lemma 2(b), $Q_\nu(g)=0$ for every bounded Lipschitz $g$. Take the clamp $\phi_R(t):=\max\{-R,\min\{R,t\}\}$, which is
+bounded, 1-Lipschitz and nondecreasing. For $t\ne\tau$, $k(t-\tau)[\phi_R(\tau)-\phi_R(t)]\le0$: $k(t-\tau)$ has the
+sign of $t-\tau$ and $\phi_R(\tau)-\phi_R(t)$ has the opposite sign or vanishes. Hence
+$$0=Q_\nu(\phi_R)=-\iint_{t\ne\tau}|k(t-\tau)|\,|\phi_R(\tau)-\phi_R(t)|\,d\nu(t)d\nu(\tau),$$
+so the nonnegative integrand vanishes $\nu\times\nu$-a.e. on $\{t\ne\tau\}$. On $\{(t,\tau)\in(-R,R)^2:t\ne\tau\}$ it equals
+$|t-\tau|^{1-\beta}>0$, so $(\nu\times\nu)(\{(t,\tau)\in(-R,R)^2:t\ne\tau\})=0$ for every $R$, i.e.
+$(\nu\times\nu)(\{t\ne\tau\})=0$. If $\operatorname{supp}\nu$ contained two points $p\ne q$, disjoint open neighbourhoods
+$U\ni p$, $V\ni q$ would give $(\nu\times\nu)(U\times V)=\nu(U)\nu(V)>0$, a contradiction. So
+$\operatorname{supp}\nu=\{p\}$ and $\nu=c\delta_p$ with $c=\nu(\mathbb R)>0$.
+
+Conversely $c\delta_p$ is finite, 1D-reflectionless (H2) and has every moment.
+
+**Verdict H5: VALID — and the hypothesis $\int|t|^{1-\beta}d\nu<\infty$ is superfluous.** The reconstruction proves:
+*every finite nonzero 1D-reflectionless $\nu$ is $c\delta_p$.* The moment condition would be needed for the naive test
+function $g(t)=t$, where $Q_\nu(t)=-\iint|t-\tau|^{1-\beta}d\nu\,d\nu$. The bounded clamps $\phi_R$ together with the sign
+of the integrand avoid it. Nothing in the stated claim is wrong; it can be strengthened.
+
+## 7. H6 (half-line warning example) — reconstruction
+
+Let $\alpha:=\beta/2\in(0,\frac12)$ and $d\nu=t_+^{\alpha-1}dt$.
+
+**Restricted growth** holds: near $0$, $t^{\alpha-1}$ is integrable, and at $\infty$,
+$(1+t)^{-1-\beta}t^{\alpha-1}\asymp t^{-2-\alpha}$.
+
+**The field vanishes on $(0,\infty)$.** For $t>0$ the integral $\int_0^\infty k(t-\tau)\tau^{\alpha-1}d\tau$ converges
+absolutely: near $\tau=t$ by $\beta<1$, near $0$ by $\alpha>0$, and at $\infty$ the integrand is $O(\tau^{-1-\alpha})$.
+Substituting $\tau=tu$ it equals $t^{-\alpha}I$ with
+$I=\int_0^1(1-u)^{-\beta}u^{\alpha-1}du-\int_1^\infty(u-1)^{-\beta}u^{\alpha-1}du$. Substituting $u=1/v$ in the second
+integral turns it into $\int_0^1(1-v)^{-\beta}v^{\beta}v^{1-\alpha}v^{-2}dv=\int_0^1(1-v)^{-\beta}v^{\alpha-1}dv$, using
+$\beta+1-\alpha-2=\alpha-1$. So $I=B(\alpha,1-\beta)-B(\alpha,1-\beta)=0$.
+
+**Why Lemma 3 does not apply.** The local $\beta$-energy is infinite at $0$: with $\tau=tu$,
+$\iint_{[0,1]^2}|t-\tau|^{-\beta}d\nu\,d\nu=\int_0^1t^{-1}J(1/t)\,dt$, where
+$J(X)=\int_0^X|1-u|^{-\beta}u^{\alpha-1}du\uparrow2B(\alpha,1-\beta)>0$. This integral diverges logarithmically.
+The pairing is still defined, because $B_\nu$ only needs $|H|\le C|t-\tau|$.
+
+**Computation of $\ell_\nu$.** Let $g$ be admissible, $\operatorname{supp}g\subset[-T_0,T_0]$, $R\ge2T_0+2$,
+$\psi:=\psi_R$. Since the integrand of $B_\nu(g,\psi)$ is absolutely integrable, dominated convergence gives
+$B_\nu(g,\psi)=\lim_{\varepsilon\downarrow0}\iint_{t,\tau>\varepsilon}k(t-\tau)H_{g,\psi}\,d\nu\,d\nu$. For fixed
+$\varepsilon>0$ the density of $\nu$ on $(\varepsilon,\infty)$ is bounded by $\varepsilon^{\alpha-1}$, so each half of
+$H_{g,\psi}$ is absolutely integrable over $(\varepsilon,2R]^2$. As in Lemma 3(b) this gives
+$$\iint_{t,\tau>\varepsilon}kH_{g,\psi}=-\int_{\tau>\varepsilon}g(\tau)\Phi^\varepsilon(\tau)d\nu(\tau),\qquad
+\Phi^\varepsilon(\tau):=\int_{t>\varepsilon}k(\tau-t)\psi(t)d\nu(t).$$
+For $\varepsilon<\tau\le T_0$, the vanishing of the full field at $\tau$ and $\psi=1$ on $(0,\varepsilon]$ give
+$\Phi^\varepsilon(\tau)=-\int_{(0,\varepsilon]}k(\tau-t)d\nu(t)-G_R(\tau)$ with
+$G_R(\tau):=\int k(\tau-t)(1-\psi_R(t))d\nu(t)$. All pieces converge absolutely; $G_R$ is bounded on $[0,T_0]$ since
+$\int_R^\infty(t/2)^{-\beta}t^{\alpha-1}dt<\infty$. Hence
+$$B_\nu(g,\psi_R)=\lim_{\varepsilon\downarrow0}\big[P_\varepsilon+\textstyle\int_{\tau>\varepsilon}gG_R\,d\nu\big],\qquad
+P_\varepsilon:=\int_{\tau>\varepsilon}g(\tau)\Big[\int_0^\varepsilon(\tau-t)^{-\beta}t^{\alpha-1}dt\Big]\tau^{\alpha-1}d\tau .$$
+*The boundary term.* Substituting $t=\varepsilon a$, $\tau=\varepsilon b$, the total power of $\varepsilon$ is
+$2-\beta+2(\alpha-1)=0$, so
+$P_\varepsilon=\int_1^\infty g(\varepsilon b)h(b)\,db$ with $h(b):=b^{\alpha-1}\int_0^1(b-a)^{-\beta}a^{\alpha-1}da$.
+$h$ is bounded near $b=1$ (it tends to $B(\alpha,1-\beta)$) and $h(b)\sim\alpha^{-1}b^{-1-\alpha}$ at $\infty$, so
+$h\in L^1(1,\infty)$. Dominated convergence gives $P_\varepsilon\to g(0)\Theta$ with $\Theta:=\int_1^\infty h$.
+*The far term.* $\int_{\tau>\varepsilon}gG_Rd\nu\to\int gG_Rd\nu=\int g\,(G_R-G_R(0))\,d\nu$ (since $\int g\,d\nu=0$), and by (F1)
+$|G_R(\tau)-G_R(0)|\le2^{1+\beta}\beta T_0\int_{t\ge R}t^{-1-\beta}d\nu\to0$.
+With Lemma 1: $\ell_\nu(g)=\Theta g(0)+\lim_R\big[\int gG_Rd\nu+\int k(g\nu)(1-\psi_R)d\nu\big]=\Theta g(0)$.
+
+**The constant.** With $a=bc$ and then $b=1/x$:
+$\Theta=\int_1^\infty b^{-1}\int_0^{1/b}(1-c)^{-\beta}c^{\alpha-1}dc\,db=\int_0^1x^{-1}\int_0^x(\cdots)dc\,dx
+=\int_0^1(1-c)^{-\beta}c^{\alpha-1}\log(1/c)\,dc$.
+Differentiating $B(a,b)$ under the integral, this equals
+$-\partial_aB(a,1-\beta)|_{a=\alpha}=B(\alpha,1-\beta)[\psi_\Gamma(1-\alpha)-\psi_\Gamma(\alpha)]$ ($\psi_\Gamma$ = digamma). The
+reflection formula $\psi_\Gamma(1-z)-\psi_\Gamma(z)=\pi\cot\pi z$ then gives
+$\Theta=\pi\cot(\pi\beta/2)\,B(\beta/2,1-\beta)>0$, since $\beta/2\in(0,\frac12)$; positivity is also clear from the
+integral. Numerically the closed form, the log-integral and the double integral agree, e.g. $16.47487350$ at
+$\beta=0.5$ and $100.2135282434$ at $\beta=0.2$.
+
+**Not reflectionless.** $g:=\Psi-\kappa\Psi(\cdot-10)$ with $\kappa:=\int\Psi d\nu/\int\Psi(\cdot-10)d\nu>0$ is
+admissible, $g(0)=1$, and $\ell_\nu(g)=\Theta\ne0$.
+
+**Verdict H6: VALID.** Stronger than stated: $\ell_\nu(g)=\Theta g(0)$ holds for every admissible $g$, not just for
+suitable ones; "suitable" is needed only for $g(0)\ne0$. Nothing needed to change.
+
+## 8. H7 (periodic measures with a.e. constant field) — reconstruction
+
+**Reading of the statement.** $\nu$ is locally finite with $\nu(\cdot+1)=\nu$. "Field" means $W_\nu(t)$ (NOTE §2.1),
+evaluated at Lebesgue-a.e. $t$. Such $t$ are not atoms, so the atom correction is absent. Any other regularisation
+differs from $W_\nu$ by a $t$-independent constant, so "constant a.e." does not depend on the choice. The parenthetical
+integrability hypothesis is automatic: $\int_{-A}^A\int_{|\tau|\le B}|t-\tau|^{-\beta}d\nu(\tau)\,dt\le\nu([-B,B])\cdot2(2A)^{1-\beta}/(1-\beta)$.
+In particular $\int_{|\tau-t|<1}|t-\tau|^{-\beta}d\nu(\tau)<\infty$ for a.e. $t$. Hypothesis: $W_\nu=c_0$ a.e.
+
+**Step 1: $W_\nu\in L^1_{\rm loc}(dt)$, with a truncation formula.** $\Lambda=\sup_x\nu([x,x+1])\le2\nu([0,1))<\infty$, so 1D
+restricted growth holds. For $R>2$ put $W_R(t):=\int_{|\tau|\le R}k(t-\tau)d\nu(\tau)-\int_{1<|\tau|\le R}k(-\tau)d\nu(\tau)$.
+For a.e. $t\in[0,1]$, (F1) gives
+$|W_\nu(t)-W_R(t)|=\big|\int_{|\tau|>R}[k(t-\tau)-k(-\tau)]d\nu\big|\le2^{1+\beta}\beta\int_{|\tau|>R}|\tau|^{-1-\beta}d\nu=:\eta_R\to0$.
+Also $\int_0^1|W_R|\,dt<\infty$ by Tonelli ($\sup_\tau\int_0^1|t-\tau|^{-\beta}dt\le2/(1-\beta)$). Hence
+$W_\nu\in L^1(0,1)$, and the same argument works on any bounded interval.
+
+**Step 2: Fourier coefficients.** Fix $n\ne0$. The constant part of $W_R$ has zero $n$-th coefficient, so
+$\widehat{W_\nu}(n):=\int_0^1W_\nu e^{-2\pi int}dt=\lim_R\int_0^1\int_{|\tau|\le R}k(t-\tau)d\nu(\tau)e^{-2\pi int}dt$.
+By Fubini and periodicity ($\tau=\sigma+j$, $\sigma\in[0,1)$, $j\in\mathbb Z$, $u=t-j$):
+$$\int_{|\tau|\le R}\!\int_0^1k(t-\tau)e^{-2\pi int}dt\,d\nu(\tau)=\int_{[0,1)}e^{-2\pi in\sigma}\Big[\int_{I_R(\sigma)}k(v)e^{-2\pi inv}dv\Big]d\nu(\sigma),$$
+where $I_R(\sigma)=[-j_+-\sigma,\,1-j_--\sigma]$ and $j_\pm$ are the largest and smallest integers in
+$[-R-\sigma,R-\sigma]$, so both endpoints of $I_R(\sigma)$ tend to $\mp\infty$. For $n\ne0$ the improper integral
+$\hat k(n):=\lim_{A,B\to\infty}\int_{-A}^Bk(v)e^{-2\pi inv}dv$ exists, and the partial integrals are bounded uniformly in
+$A,B\ge1$: $\int_{-1}^1|k|<\infty$, and $\int_1^Bv^{-\beta}e^{\mp2\pi inv}dv$ is bounded by $2/(\pi|n|)$ after integrating
+by parts against the monotone $v^{-\beta}$. Dominated convergence in $\sigma$ gives
+$$\widehat{W_\nu}(n)=\hat k(n)\,\hat\nu(n),\qquad\hat\nu(n):=\int_{[0,1)}e^{-2\pi in\sigma}d\nu(\sigma),$$
+$$\hat k(n)=-2i\int_0^\infty v^{-\beta}\sin(2\pi nv)dv=-2i\,\operatorname{sign}(n)\,\Gamma(1-\beta)\cos(\pi\beta/2)\,(2\pi|n|)^{\beta-1}\ne0 .$$
+This uses $\int_0^\infty x^{\mu-1}\sin x\,dx=\Gamma(\mu)\sin(\pi\mu/2)$ for $0<\mu<1$, with $\mu=1-\beta$; the value was
+checked numerically.
+
+**Step 3: conclusion.** $W_\nu=c_0$ a.e. gives $\widehat{W_\nu}(n)=0$, hence $\hat\nu(n)=0$, for all $n\ne0$. The
+projection of $\nu|_{[0,1)}$ to the circle $\mathbb R/\mathbb Z$ is a finite measure whose nonzero Fourier–Stieltjes
+coefficients vanish, so it is $\hat\nu(0)$ times Lebesgue measure (uniqueness theorem). By periodicity
+$\nu(A)=\sum_j\nu((A-j)\cap[0,1))$, so $\nu=c\,m_1$ with $c=\nu([0,1))$. Conversely, by Lemma 4,
+$W_{c\,m_1}(\tau)=\lim_R[E_R(\tau)-C_R]=0$ for every $\tau$, since both $E_R$ and $C_R$ are integrals of odd integrable
+functions.
+
+**Verdict H7: VALID.** The parenthetical local-integrability hypothesis is automatic under the stated reading.
+Nothing needed to change.
+
+## 9. Numerics (evidence only)
+
+Scripts: `code_blind/checks.py` and `code_blind/checks2.py` (mpmath, 30 digits); outputs are in
+`code_blind/checks_output.txt` and `checks2_output.txt`.
+* H1: $\int_{\mathbb R^{d-1}}h(|z|^2+h^2)^{-(s+1)/2}dz=c_{d,s}h^{-\beta}$ to 15 digits for $(d,s)\in\{(2,1.3),(2,1.8),(3,2.5),(3,2.1)\}$,
+  $h\in\{0.3,1,2.7\}$.
+* H3: the fields at $q_0,q_1,q_2$ are below $10^{-15}$ for all 15 tested $(\beta,\delta)$. Lemma 5's Hurwitz form agrees
+  with a brute-force re-centred smooth truncation ($R=4000$, error $\approx10^{-6}$) and with direct partial sums plus an
+  Euler–Maclaurin tail (12 digits at $\beta=0.5$; at $\beta=0.15$ the remaining $\approx3\cdot10^{-6}$ is the slowly converging
+  tail of the direct sum). mpmath's `nsum` is unreliable for these slowly convergent paired series.
+* H4: Jacobian rank $N-1$ for $N\le6$; signs of $\lambda^x_j,\lambda^y_1$ as proved; Newton solutions with non-AP support for
+  $N=3,4$.
+* H6: field at $t=1$ is $\approx10^{-28}$ after careful quadrature; $\Theta$ closed form equals the log-integral to 15
+  digits ($\beta=0.05,0.2,0.5,0.9$).
+* H7: $\hat k(n)$ closed form matches oscillatory quadrature to $\approx10^{-8}$ relative.
+
+## 10. Comparison with the written proofs
+
+Under the blindness rule this reconstruction did not read the constructor's file, so the line-by-line comparison is
+left to the coordinator. Points worth checking there:
+(1) H1 with atomic $\nu$: the in-hyperplane interactions ($t=\tau$, $x'\ne y'$) must be shown to vanish. Here this is done
+by $K_d=0$ for the $d$-th component and by translation invariance in $x'$, (I3), for the others. This is what justifies
+excluding the diagonal in the 1D form.
+(2) H1: the passage from the $d$-dimensional cut-off to a 1D cut-off. Here this is done with product cut-offs
+$\chi(x'/R)\varphi(t)$ and the limit $R\to\infty$.
+(3) H5: if the written proof uses $g(t)=t$, it needs the $(1-\beta)$-moment. The clamp argument of §6 removes that
+hypothesis.
+(4) H6: the boundary term is $\Theta g(0)$ for every admissible $g$.
+(5) Criterion: the atom correction in $W_\nu$, i.e. including $t=\tau$ in $C_R$ in (1.2), is consistent with NOTE §2.1.
 

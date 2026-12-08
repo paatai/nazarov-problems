@@ -179,3 +179,123 @@ finite-dimensional parameter spaces under smooth (or locally Lipschitz) maps, by
 metric for the vague topology on the locally finite atomic configurations. With merely *continuous* parametrisations,
 "dimension" is not invariant (space-filling maps). Fix: state "contains real-analytic families of every finite
 dimension (so no finite list of finitely-parametrised smooth families exhausts it)".
+
+### Auditor's observation: Theorem 3.4 holds globally, by convexity (suggested strengthening; not an error)
+Write $a=1-\beta\in(0,1)$ and $g(r)=-|r|^a$. Then $k=-(1-\beta)^{-1}g'$, and the 1D problem is force balance for a weighted
+periodic **negative-Riesz gas** ("Riesz $s=-a\in(-1,0)$", the regime studied in the 1D Riesz-gas literature, §9).
+Periodise: $g_N(x)=g(x)+\sum_{m\ge1}[g(x+mN)+g(x-mN)-2g(mN)]$. It is even, continuous on $\mathbb R$, and
+$g_N''(x)=\sum_ng''(x+nN)=a(1-a)\sum_n|x+nN|^{a-2}>0$ on $(0,N)$, with $g_N'(0+)=-\infty$. For $N$-periodic weights $w_i>0$ and
+positions in the chamber $\mathcal C=\{p_0<\dots<p_{N-1}<p_0+N\}$ put $E(p)=\sum_{0\le j<i\le N-1}w_iw_jg_N(p_i-p_j)$. Then:
+1. $\partial_{p_i}E=-(1-\beta)w_iF(p_i)$, where $F(p_i)=\sum_jw_j\Phi_N(p_i-p_j)=\lim_RS_R(p_i)$ is the symmetric periodic
+   field. Since $\sum_iw_iF(p_i)=0$ ($\Phi_N$ odd), "$F(p_i)$ independent of $i$" is equivalent to "$F\equiv0$". So
+   reflectionless $\iff\nabla E=0$ (Corollary 2.3 and Lemma 2.4).
+2. $E$ is strictly convex on $\mathcal C$ modulo translations: the Hessian is $\sum_{i>j}w_iw_jg_N''(p_i-p_j)(e_i-e_j)(e_i-e_j)^{T}$, a
+   weighted Laplacian of the complete graph with kernel $\mathbb R\mathbf 1$.
+3. $E$ extends continuously to $\overline{\mathcal C}$ (since $g(0)=0$), and $g_N'(0+)=-\infty$ makes every boundary
+   point non-minimal. So the minimum is interior.
+
+Hence **for every $N$ and every positive $N$-periodic weight sequence there is, up to translation, exactly one
+reflectionless $N$-periodic configuration**. It depends real-analytically on $w$ (the Hessian is nondegenerate on
+$\{p_0=0\}$). The set $Z$ of Theorem 3.4 is therefore globally a graph over the weights, of dimension $N+1$, and not
+only near $(0,0)$. Theorem 3.3 is the case $w=(a,b,b)$: uniqueness forces the symmetric configuration, and $a/b$ sweeps
+$(0,\infty)$ as $\delta$ runs over $(-\frac14,\frac12)$. Numerical check (`code_hostile/check_global_convexity.py`):
+weights $(1,10,0.1)$, $(1,5,0.2,2)$ and $(3,0.05,1,7,0.5,1)$ at $\beta=0.3,0.8$. Newton from 4 random chambers converges
+to the same configuration (spread $\le7\cdot10^{-13}$), the residual is $\le3\cdot10^{-12}$, the Hurwitz-kernel field is
+$\le3\cdot10^{-10}$ at every atom (so the common value is $0$, as item 1 predicts), and the gaps range from $0.20$ to $1.86$.
+Recommendation: replace or supplement the local proof of Theorem 3.4 by this global statement. It is shorter,
+global, and makes the "no finite list" statement concrete: the $N$-periodic reflectionless configurations are in
+bijection with (positive $N$-periodic weights)×(translations).
+
+## 4. Rigidity for finite measures (constructor_A §4)
+
+### Proposition 4.1 — VALID (novelty: essentially known, see §9)
+* Step 0: the integrand of $\tilde\ell(h)$ is bounded by $\frac12\max(\operatorname{Lip}h,2\|h\|_\infty)$; $\nu$ is finite. The split
+  of $\mathbb R^2$ reproduces Lemma 1.1′, and the mixed pieces add up to $\int_{J^c}k(g\nu)d\nu$. Correct.
+* Step 1: a linear functional vanishing on $\{\int g\,d\nu=0\}$ is a multiple of $h\mapsto\int h\,d\nu$. Correct.
+* Step 2: the integrand of $\tilde\ell(\varphi_R)$ is bounded by $1$ and tends to $0$ pointwise; dominated convergence
+  ($\nu\times\nu$ finite) gives $\gamma\nu(\mathbb R)=0$. Correct.
+* Step 3: $\operatorname{Lip}(t\varphi_R)\le3$. Majorant $\frac32(|t|^{1-\beta}+|\tau|^{1-\beta})$, integrable exactly by the hypothesis
+  $\int|t|^{1-\beta}d\nu<\infty$ and finiteness ($|a+b|^{1-\beta}\le|a|^{1-\beta}+|b|^{1-\beta}$). Pointwise limit
+  $k(t-\tau)(\tau-t)=-|t-\tau|^{1-\beta}$. Dominated convergence gives $\iint_{t\ne\tau}|t-\tau|^{1-\beta}d\nu\,d\nu=0$, so $\nu\times\nu$
+  is carried by the diagonal and $\nu(\mathbb R)^2=\sum_p\nu(\{p\})^2$ gives a single atom. Correct (if $\nu$ has no atoms
+  the same line gives $\nu=0$).
+* The hypothesis is natural: for finite $\nu\ne0$, $\int|t|^{1-\beta}d\nu<\infty\iff\iint|t-\tau|^{1-\beta}d\nu\,d\nu<\infty$
+  (finite "energy" in the sense of JN II (10.x)).
+* Corollary 4.2 — VALID (a slab gives compact support in $t$, hence finiteness and the moment).
+* **Attribution fix (F4).** This is the virial argument of Jaye–Nazarov II, Prop. 10.2 (P104 TeX l. 1125–1150: "Let
+  $s\in(0,d)$. The only reflectionless measure $\mu$ for the $s$-Riesz transform satisfying (finite energy) is the zero
+  measure"; proof with $\varphi(x)=x_j$ after Lemma 10.1, which removes the mean-zero restriction). Specialised to $d=1$,
+  $s=\beta$, the 1D $s$-Riesz kernel is exactly $k$. Prop. 4.1 is that result for $d=1$ with atoms allowed (self-interaction
+  excluded), conclusion "single atom" instead of "zero". Step 2 replaces JN II Lemma 10.1 by a simpler argument valid for
+  finite $\nu$. The $\mathbb R^d$ statement (Cor. 4.2) is *not* a direct corollary of JN II Prop. 10.2, because
+  $m_{d-1}\otimes\nu$ is infinite with infinite energy; it needs Theorem R. The constructor must cite JN II Prop. 10.2. NOTE K6
+  already lists it, but `constructor_A.md` §4 calls it a "virial identity in the sense of `targets/reflectionless-growth/`"
+  without citing JN II.
+
+## 5. Warning example (constructor_A §5)
+
+### Proposition 5.1 — VALID (novelty: phenomenon known, see §9)
+* (a) $V(t)=t^{1-\beta+\lambda}[B(\lambda+1,1-\beta)-B(\beta-\lambda-1,1-\beta)]$. The substitutions $\tau=tu$ on $(0,t)$ and $\tau=t/u$ on
+  $(t,\infty)$ are checked; the second needs $\lambda<\beta-1$. Strict monotonicity of $a\mapsto B(a,1-\beta)$ gives uniqueness.
+  Numerically $V(1.7)=10^{-4}$–$10^{-10}$ (quadrature-limited) at $\lambda=\frac\beta2-1$, and of opposite signs, size
+  $O(1)$, at $\lambda\pm0.05$, for $\beta=0.3,0.5,0.8$.
+* (b) Checked: $W^{(J)}_\varepsilon=C'_J-E_\varepsilon$ on $(0,R-1)$; scaling exponent $2+2\lambda-\beta=0$; the bounds on $e(x)$ on $(0,1)$,
+  $[1,2]$ and $[2,\infty)$; integrability of $e(x)x^\lambda$ (near $0$, $\lambda>-1$; at $\infty$, $x^{2\lambda-1}$ with $2\lambda-1=\beta-3$).
+  Closed form: the antisymmetric part over $\{x,y>\delta\}$ is absolutely convergent and vanishes; $1-\beta+2\lambda=-1$;
+  $-\partial_aB=B[\psi(a+b)-\psi(a)]$; $\psi(1-z)-\psi(z)=\pi\cot\pi z$. Correct.
+* **Independent brute-force check from the definition** (`code_hostile/check_misc.py`). I evaluated $\ell_\nu(g)$ for
+  $g=\mathrm{tent}_0-c\,\mathrm{tent}_3$ ($\int g\,d\nu=0$, $g(0)=1$) directly from Lemma 1.1′ with $J=(-2,5)$, by nested adaptive
+  quadrature with the algebraic weight $t^\lambda$, without Lemma 2.1 or the scaling argument. Results:
+  $\ell_\nu(g)=16.474873$ against $\Theta=16.474873$ ($\beta=0.5$), and $6.980081$ against $6.980081$ ($\beta=0.8$). The closed form
+  for $\Theta$ also agrees with the log-integral to 12 digits after removing the endpoint singularity
+  ($\beta=0.1$: $400.112823504851$; $\beta=0.3$: $44.749992169813$).
+* (c) In $\mathbb R^d$: $(s-d-1)/2=\lambda$; Tonelli and Fubini give a field $\equiv0$ for $x_d>0$; the pairing follows from Prop.
+  1.2. Correct.
+
+## 6. Structure beyond the examples (constructor_A §6)
+
+### Lemma 6.1 (gap monotonicity) — VALID
+Differentiation under the integral is justified by the majorant $C_j\min(\eta^{-\beta-j},(|\tau|/2)^{-\beta-j})$, which is
+$\nu$-integrable for $j\ge1$ by restricted growth. A strictly decreasing function on an open interval has one-sided limits
+with $W(a+)>W(b-)$. The comment after the lemma (a gap with two "regular" endpoints is excluded *if* the field is
+continuous there) is correctly hedged.
+
+### Proposition 6.2 (mixed slab + hyperplane examples) — NUMERICAL ONLY (not audited as a theorem)
+The existence of exact solutions is not proved, and the tag [numerical] is correct. The "proved implication" (if $F\equiv0$
+on the slabs then the measure is reflectionless) is VALID: (H1) holds (bounded density, atoms at positive distance), $F$
+vanishes at the atoms by the symmetry about $\frac12$ (self-term excluded), and Lemma 2.2 applies. The statement (P) for
+$j\ge1$ is conditional or numerical. Nothing in the overall verdict depends on Prop. 6.2. Consistency check: at a slab
+face $W(l+)=c$ and at the atom $W(\frac12-)=-\infty$, as Lemma 6.1 requires.
+
+### Lemma 6.4 (Getoor's formula) — VALID WITH FIXES (citation precision, F5)
+* Proof: $F(x)-F(0)=\int_0^xG$ is fine. Fubini holds since $\int_0^x|k|*|\rho'|<\infty$ for $|x|<1$; note that $|k|*|\rho'|=\infty$ at
+  $y=\pm1$, which is harmless. Integration by parts against $\rho(v)-\rho(y)$: boundary terms $O(\varepsilon^{1-\beta})$ and $\to0$ at
+  $\pm\infty$; $\partial_vk(y-v)=\beta|y-v|^{-1-\beta}$. Correct.
+* Constants: $C_{1,\sigma}=4^\sigma\Gamma(\frac12+\sigma)/(\sqrt\pi|\Gamma(-\sigma)|)$ and
+  $(-\Delta)^\sigma(1-y^2)_+^\sigma=4^\sigma\Gamma(1+\sigma)\Gamma(\frac12+\sigma)/\sqrt\pi$ (the $n=1$ case of
+  $2^{2\sigma}\Gamma(1+\sigma)\Gamma(\frac n2+\sigma)/\Gamma(\frac n2)$) are correct. The ratio
+  $\Gamma(1+\sigma)|\Gamma(-\sigma)|=\Gamma(1+\sigma)\Gamma(1-\sigma)/\sigma=\pi/\sin\pi\sigma$ is correct.
+* Numerics (`code_hostile/check_lemma64_precise.py`, singularity-removing substitution): $\max|F(x)-C_\beta x|\le3\cdot10^{-30}$
+  for $\beta\in\{0.2,0.5,0.8,0.95\}$ and $10^{-24}$ for $\beta=0.99$, at five points of $(-1,1)$. The Getoor constant
+  $\int(\rho(y)-\rho(v))|y-v|^{-1-\beta}dv=\pi/\sin(\pi\beta/2)$ holds to $3\cdot10^{-17}$ at $\beta=0.5$ and to $10^{-9}$ at $\beta=0.8$; the
+  error near $\beta\to1$ is quadrature-limited.
+* Citation check. R. K. Getoor, *First passage times for symmetric stable processes in space*, Trans. Amer. Math. Soc.
+  101 (1961), 75–90, DOI 10.1090/S0002-9947-1961-0137148-5. The paper proves
+  $E_x\tau=K(\alpha,N)(r^2-|x|^2)^{\alpha/2}$ for the ball, for $0<\alpha<2$ (its formula (A), §5; in $N=1$, $0<\alpha<1$ it was
+  earlier due to Elliott). The citation is **correct in substance**, with the year and volume right. Fix F5: (i) give the
+  full reference (title, pages); (ii) note that Getoor's paper states an expected exit time, and passing to the
+  pointwise identity $(-\Delta)^\sigma(1-y^2)_+^\sigma=\mathrm{const}$ on $(-1,1)$ in the singular-integral normalisation is a
+  standard but separate step. Cite a source that states the pointwise identity, e.g. B. Dyda, *Fractional calculus for
+  power functions and eigenvalues of the fractional Laplacian*, Fract. Calc. Appl. Anal. 15 (2012), 536–555. Also
+  record the normalisation of the stable process (characteristic exponent $|\xi|^\alpha$) to make the constant traceable.
+
+### Proposition 6.3 — VALID WITH FIXES (one remark, F6)
+* $\Phi_N\to\Phi$ uniformly on $(0,1)$ at rate $N^{-\beta}$ (the pairing tail plus the single term $(N+x)^{-\beta}$). It is also
+  locally uniform on bounded sets minus $\mathbb Z$, which is what the convolution step uses. $\Phi\in L^1(\mathbb T)$.
+  Fubini at admissible non-atoms. $F=\Phi*\nu_0$ is Lebesgue-a.e. constant, so $\hat\Phi(m)\hat\nu_0(m)=0$. Correct.
+* $\hat\Phi(m)=-2i\operatorname{sign}(m)\Gamma(1-\beta)\cos(\pi\beta/2)(2\pi|m|)^{\beta-1}$ is checked numerically to 10 digits ($\beta=0.3,0.7$,
+  $m=1,2,5$). The improper integral converges as $A,B\to\infty$ independently, so the limit along $[-N,N+1]$ is legitimate.
+* (H1) is redundant in the main statement (only Lebesgue-a.e. admissibility is used). Harmless.
+* F6: the sentence "Proposition 6.2 shows that 'a.e. with respect to $m_1$' cannot be replaced by '$\nu$-a.e.' here" relies
+  on a numerical object. The lattice $\delta_{\mathbb Z}$ already shows it rigorously: it is 1-periodic, satisfies (H1), is
+  reflectionless (Prop. 3.1(c)), and is not $c\,m_1$. Replace the reference.

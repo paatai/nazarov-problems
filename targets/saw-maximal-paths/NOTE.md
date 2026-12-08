@@ -1,4 +1,4 @@
-STATUS (2026-12-08 04:59 PT): constructor A's lemmas VERIFIED (hostile audit + blind A + blind B): transfers S1–S8, surgery S9–S11 (with fixes), combs S12, tree no-go S13, E1, E2 (reworded), and the reduction S14 (d = 2, dominant top: Q1 ⟺ (Sat)); S15 WITHDRAWN ((ML-B) is false); strengthening S14' VERIFIED (05:09 PT: any d ≥ 2, top weight percolates ⇒ Q1 ⟺ (Sat); P(M_n ≤ n+1−m) ≤ (1−θ)^m). No case of Q1 proved; (ML-Sat) open (constructor B running).
+STATUS (2026-12-08 07:53 PT): VERIFIED partial — constructor A (transfers, surgery lemmas, obstructions, reduction S14/S14') and constructor B (B1: (ML-Sat) when 0 connects to distance n/136; B2; B10: weak Q1, ≥ 2^{c√n/ln n} maximal SAWs for laws with ν({max}) ≥ 0.99 in d = 2). S15 withdrawn. Open: (ML-Sat) in the confined case / (ML-NM). N210 PARTIAL.
 
 # saw-maximal-paths — locked note (P121-Q1: maximal self-avoiding paths, non-directed case)
 

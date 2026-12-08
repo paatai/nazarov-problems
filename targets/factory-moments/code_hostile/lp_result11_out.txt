@@ -1,0 +1,9 @@
+/workspace/targets/factory-moments/code_hostile/lp_result11.py:21: RuntimeWarning: invalid value encountered in multiply
+  A = lc[None, :] + k[None, :] * ly + (m - k)[None, :] * l1y
+N2: LP test of Result 11, constant Omega. R = max|P''(x0)| * Delta_m(x0)^2
+  m=   8  x0=1/2: 1.0000  1/4: 1.0000  1/10: 1.5789  1/m: 1.1429  0: 4.4564
+  m=  16  x0=1/2: 1.0000  1/4: 1.0000  1/10: 1.0549  1/m: 1.0667  0: 4.9366
+  m=  32  x0=1/2: 1.0000  1/4: 1.0000  1/10: 0.9516  1/m: 1.0323  0: 5.1842
+  m=  64  x0=1/2: 1.0000  1/4: 1.0000  1/10: 0.9902  1/m: 1.0159  0: 5.3098
+  m= 128  x0=1/2: 1.0000  1/4: 1.0000  1/10: 1.0087  1/m: 1.0079  0: 5.3730
+  m= 256  x0=1/2: 1.0000  1/4: 1.0000  1/10: 1.0035  1/m: 1.0039  0: 5.4047

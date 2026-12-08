@@ -4441,9 +4441,18 @@ problems:
   year: 2018
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — reduction only, no case of the question proved: the steps of Duminil-Copin–Kesten–Nazarov–Peres–Sidoravicius that do not use directedness carry over to self-avoiding walks (maximal walks have linearly many turns; k bifurcations give 2^(k/(2d+1)) maximal walks; the counting machinery; the near-saturated case reduces to the saturated one), and, in every dimension, for every law whose top value percolates (its probability exceeds the site-percolation threshold) the question is equivalent to a large-deviation statement for open self-avoiding walks in supercritical site percolation (Sat). Obstructions (verified): exponentially many walks with no free turn (combs), the original local surgery destroys maximality for walks, and arguments that ignore the unit squares of the lattice cannot work (tree no-go). A conditional assembly was withdrawn after both audits found a counterexample to one of its hypotheses. Open: (Sat), and
-    the general case'
-  progress: none
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: a weak form of the conjecture for a class of laws. In d = 2, for every finite law whose top value has probability at least 0.99, there are at least 2^(c sqrt(n)/log n) maximal self-avoiding walks of n steps, except with probability exp(-3c sqrt(n)/log n), where c depends on the law (the conjecture asks for 2^(delta n) with failure probability exp(-delta n)). In this regime exponentially many open walks exist, with exponentially small failure probability, whenever the origin is connected to distance n/136 through sites of top value; only near-longest walks in large finite enclosed clusters remain. Also verified: the steps of Duminil-Copin–Kesten–Nazarov–Peres–Sidoravicius that do not use directedness carry over to self-avoiding walks; in every dimension, for every law whose top value percolates, the question is equivalent to a large-deviation statement (Sat) for open self-avoiding walks in supercritical site percolation; and three obstructions (exponentially many walks with no free turn, failure of the original local surgery, a tree no-go). A conditional assembly was withdrawn after both audits found a counterexample to one of its hypotheses. New as far as we can tell (modest). Open: the exponential count, i.e. (Sat) for confined clusters'
+  progress: partial
+  result: partial
+  short_title: Maximal self-avoiding paths - reduction and a weak exponential count
+  keywords:
+  - self-avoiding walks
+  - last-passage percolation
+  - maximal paths
+  - site percolation
+  - multi-valued map principle
+  - large deviations
+  - Peierls argument
   openness_file: catalog/openness/G_prob_comb.md
   target: saw-maximal-paths
 - id: N211
