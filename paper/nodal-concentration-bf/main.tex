@@ -1,0 +1,617 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The lower tail of the number of nodal components of planar Gaussian fields at the optimal speed},
+  pdfauthor={Curated by Paata Ivanisvili},
+  pdfcreator={},
+  pdfproducer={}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem*{question*}{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\Good}{\mathrm{Good}}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Crit}{Crit}
+\DeclareMathOperator{\spt}{spt}
+\DeclareMathOperator{\Var}{Var}
+
+\begin{document}
+
+\title[The lower tail of the nodal component count]{The lower tail of the number of nodal components of planar Gaussian fields at the optimal speed}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\subjclass[2020]{Primary 60G60; Secondary 60G15, 60F10}
+\keywords{Nodal components, Gaussian random fields, Bargmann--Fock field, white noise, large deviations, Nazarov--Sodin constant}
+
+\begin{abstract}
+Let $F=q*W$ be a stationary Gaussian field on the plane, where $W$ is white noise and the kernel $q$ is of class $C^3$, has square-integrable derivatives up to order three and satisfies $|q(x)|\le A(1+|x|)^{-\beta}$ for some $\beta>2$; the Bargmann--Fock field is an example. Let $N_S(R;F)$ be the number of connected components of the zero set of $F$ contained in $RS$, where $S$ is a bounded open convex set containing the origin, and let $\nu$ be the Nazarov--Sodin constant of $F$. We prove that for every $\eps>0$ there is $c>0$ such that $\Prob\{N_S(R;F)<(\nu-\eps)\vol(RS)\}\le2e^{-cR^2}$ for all large $R$. For the Bargmann--Fock field the previous bounds were $e^{-c_0R}$ (Rivera and Vanneuville) and $e^{-\gamma R}$ for every $\gamma>0$ (Beliaev, Muirhead and Rivera). For the Bargmann--Fock field the speed $R^2$ is optimal: the probability that there is no component at all is at least $e^{-CR^2}$. This proves, for these planar fields, the lower half of the exponential concentration asked for by Nazarov and Sodin. The upper tail remains open. We show that it would follow from a bound on joint exponential moments of the numbers of components in unit boxes, which we state as an open problem (Lemma~U), and that for finite-range fields an exponential tail of the count in a single box is necessary. The proof transfers the one-dimensional lower-tail argument of Basu, Dembo, Feldheim and Zeitouni to the plane. The new ingredients are a deterministic stability lemma, which compares the component counts of $F$ and of a finite-range truncation using only the sup norm of their difference, and a Borell--TIS bound for the number of boxes on which this difference is not small. We do not address the second part of the question, which concerns ensembles on compact manifolds that do not consist of eigenfunctions, such as Kostlan's ensemble.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $F$ be a continuous stationary Gaussian function on $\R^m$ with covariance $k(x)=\E F(x)F(0)=\int_{\R^m}e^{2\pi i x\cdot\lambda}\,d\rho(\lambda)$, where $\rho$ is the spectral measure, and let $Z(F)=F^{-1}(0)$. For a bounded open convex set $S\subset\R^m$ containing the origin and $R>0$ put $S(R)=\{x:x/R\in S\}$, and let $N_S(R;F)$ be the number of connected components of $Z(F)$ that are \emph{contained in} $S(R)$. Nazarov and Sodin \cite[Theorem~1]{NS16} proved: if $\rho$ satisfies $(\rho1)$ $\int|\lambda|^4\,d\rho(\lambda)<\infty$, $(\rho2)$ $\rho$ has no atoms, and $(\rho3)$ $\rho$ is not supported on a linear hyperplane, then ``there exists a constant $\nu\ge0$ such that for every bounded open convex set $S\subset\R^m$ containing the origin,
+\[
+\lim_{R\to\infty}\frac{N_S(R;F)}{\vol S(R)}=\nu\ \text{ almost surely and }\ \lim_{R\to\infty}\E\Bigl|\frac{N_S(R;F)}{\vol S(R)}-\nu\Bigr|=0\text{''};
+\]
+moreover $\nu>0$ under a further condition $(\rho4)$. We call $\nu$ the Nazarov--Sodin constant of $F$. In \S1.6.3 of the same paper (in \S1.6 ``Pertinent works'', pp.~14--15 of the arXiv version \cite{NS16}) they write:
+\begin{quote}
+In \cite{NS09}, we showed that for the Gaussian ensemble of spherical harmonics of large degree $L$ on the two-dimensional sphere, the total number $N(f_L)$ of connected components of $Z(f_L)$ satisfies
+\[
+\mathcal P\left\{\left|L^{-2}N(f_L)-\upsilon\right|>\varepsilon\right\}<C(\varepsilon)e^{-c(\varepsilon)\dim\mathcal H_L}\,,
+\]
+with some $\upsilon>0$. The limiting function for this ensemble is the one considered by Bogomolny and Schmit. The case of higher dimension (in a slightly different setting) was treated by Rozenshein in \cite{Roz17}. The exponential concentration of $N(f_L)/L^2$ is interesting since this model has slowly decaying correlations.
+
+We were unable to prove the exponential concentration for other ensembles considered here. The difficulty is caused by the small components, which do not exist when $f_L$ is an eigenfunction of the Laplacian. Even in the univariate case, the question about the exponential concentration in Theorem~1 remains open; cf.\ Tsirelson's lecture notes \cite{Tsi10}.
+\end{quote}
+Here $\mathcal H_L$ is the space of spherical harmonics of degree $L$, and Theorem~1 is the law of large numbers quoted above. We read the question as follows.
+
+\begin{question*}
+\textup{(a)} Under suitable conditions on $\rho$, prove that for every $\eps>0$,
+\[
+\Prob\Bigl\{\Bigl|\frac{N_S(R;F)}{\vol S(R)}-\nu\Bigr|>\eps\Bigr\}\le C(\eps)e^{-c(\eps)R^m}.
+\]
+\textup{(b)} Prove exponential concentration for the tame parametric ensembles of \cite{NS16} that do not consist of Laplace eigenfunctions, for instance Kostlan's ensemble on the sphere $\mathbb S^m$ or the trigonometric ensemble on the torus.
+\end{question*}
+
+The speed $R^m$ in (a) is the order of the number of essentially independent degrees of freedom of $F$ in $S(R)$, and it cannot be improved in general (Proposition~\ref{prop:optimal} below). We consider (a) for $m=2$ and split it into the lower tail
+\[
+\text{(L)}\qquad \Prob\{N_S(R;F)<(\nu-\eps)\vol S(R)\}\le C(\eps)e^{-c(\eps)R^2}
+\]
+and the upper tail
+\[
+\text{(U)}\qquad \Prob\{N_S(R;F)>(\nu+\eps)\vol S(R)\}\le C(\eps)e^{-c(\eps)R^2}.
+\]
+
+\subsection{The fields}
+Let $W$ be white noise on $\R^2$, that is, an isonormal Gaussian process $\{W(\varphi):\varphi\in L^2(\R^2)\}$ with $\E W(\varphi)W(\psi)=\langle\varphi,\psi\rangle$. For $h\in L^2(\R^2)$ put $(h*W)(x)=W(h(x-\cdot))$; this is a centred stationary Gaussian process with $\E(h*W)(x)(h*W)(y)=\int h(x-z)h(y-z)\,dz$. We consider $F=q*W$, where $q$ satisfies
+\begin{itemize}
+\item[(W1)] $q\in C^3(\R^2)$ and $\partial^\alpha q\in L^2(\R^2)$ for every multi-index $\alpha$ with $|\alpha|\le3$;
+\item[(W2)] $|q(x)|\le A(1+|x|)^{-\beta}$ for all $x\in\R^2$, for some $A<\infty$ and $\beta>2$;
+\item[(W3)] $q\not\equiv0$.
+\end{itemize}
+By Lemma~\ref{lem:wn} below, $F$ has a version with $C^2$ sample paths, which we always use. The \emph{Bargmann--Fock field} is the case $q(x)=\sqrt{2/\pi}\,e^{-|x|^2}$; then $\E F(x)F(y)=\frac2\pi\int e^{-|x-z|^2-|y-z|^2}dz=e^{-|x-y|^2/2}$, and (W1)--(W3) hold. The spectral measure of $F=q*W$ is $|\hat q(\lambda)|^2d\lambda$, with $\hat q(\lambda)=\int q(x)e^{-2\pi ix\cdot\lambda}dx$; under (W1)--(W3) it satisfies $(\rho1)$--$(\rho4)$, so that the theorem of Nazarov and Sodin applies and $\nu>0$ (Lemma~\ref{lem:NS}).
+
+\subsection{Results}
+Throughout, $S\subset\R^2$ is a bounded open convex set containing the origin, $\vol$ is area, $\per$ is perimeter, and $\vol S(R)=R^2\vol S$.
+
+\begin{theorem}[The lower tail at speed $R^2$]\label{thm:lower}
+Assume \textup{(W1)--(W3)}, and let $\nu$ be the Nazarov--Sodin constant of $F=q*W$. For every $\eps>0$ there are $c=c(\eps,q)>0$ and $R_0=R_0(\eps,q,S)<\infty$ such that
+\[
+\Prob\{N_S(R;F)<(\nu-\eps)\vol S(R)\}\le2e^{-c\vol S(R)}\qquad\text{for all }R\ge R_0 .
+\]
+In particular this holds for the Bargmann--Fock field.
+\end{theorem}
+
+\begin{proposition}[The speed $R^2$ is optimal for the Bargmann--Fock field]\label{prop:optimal}
+Let $F$ be the Bargmann--Fock field and $p_0=\Prob\{\min_{[0,1]^2}F>0\}$. Then $0<p_0\le\frac12$ and, for every $R>0$,
+\[
+\Prob\{N_S(R;F)=0\}\ge p_0^{\vol S(R)+\sqrt2R\per S+2\pi}.
+\]
+Consequently, for $0<\eps<\nu$, $\Prob\{N_S(R;F)<(\nu-\eps)\vol S(R)\}\ge e^{-CR^2}$ for $R\ge1$, with $C=\log(1/p_0)(\vol S+\sqrt2\per S+2\pi)$.
+\end{proposition}
+
+For $\eps\ge\nu$ the event in Theorem~\ref{thm:lower} is empty; for $0<\eps<\nu$, Theorem~\ref{thm:lower} and Proposition~\ref{prop:optimal} show that for the Bargmann--Fock field
+\[
+-\infty<\liminf_{R\to\infty}\frac{\log\Prob\{N_S(R;F)<(\nu-\eps)\vol S(R)\}}{R^2}\le\limsup_{R\to\infty}\frac{\log\Prob\{N_S(R;F)<(\nu-\eps)\vol S(R)\}}{R^2}<0 .
+\]
+
+For the upper tail we have only a necessary condition and a conditional result. For a bounded open set $U$ and a continuous function $u$ let $N(u;U)$ be the number of components of $Z(u)$ contained in $U$, and let $\Lambda^\circ(x,t)=x+(-\frac t2,\frac t2)^2$ be the open square of side $t$ centred at $x$.
+
+\begin{proposition}[An exponential one-box tail is necessary]\label{prop:necessary}
+Let $q$ satisfy \textup{(W1)--(W3)} and $\operatorname{supp}q\subset\{|x|\le a\}$ for some $a<\infty$, and let $F=q*W$. Suppose that for some $\eps>0$, $c_1>0$ and $C_1<\infty$,
+\[
+\Prob\{N_S(R;F)>(\nu+\eps)\vol S(R)\}\le C_1e^{-c_1R^2}\qquad\text{for all large }R.
+\]
+Then there are $c'>0$ and $C'<\infty$ with $\Prob\{N(F;\Lambda^\circ(0,1))\ge k\}\le C'e^{-c'k}$ for all $k\ge1$.
+\end{proposition}
+
+Thus an upper tail at speed $R^2$ requires exponential moments of the local count. For the unit boxes $U_i=i+[0,1]^2$, $i\in\Z^2$, put
+\[
+T_i=N(F;\operatorname{int}U_i)+\#\bigl(Z(F)\cap\partial U_i\bigr)\in\{0,1,2,\dots\}\cup\{\infty\}.
+\]
+
+\begin{problem}[Lemma U]\label{prob:U}
+Let $F$ be the Bargmann--Fock field. Are there $\theta_0>0$ and $C_U<\infty$ such that, for every finite set $I\subset\Z^2$,
+\[
+\E\exp\Bigl(\theta_0\sum_{i\in I}T_i\Bigr)\le C_U^{|I|}\ ?
+\]
+\end{problem}
+
+We call the affirmative answer to Problem~\ref{prob:U} ``Lemma~U''. We do not know whether Lemma~U holds; it is open.
+
+\begin{theorem}[The upper tail, conditional on Lemma~U]\label{thm:upper}
+Let $F$ be the Bargmann--Fock field and \emph{assume that Lemma~U holds}. Then for every $\eps>0$ there are $c>0$ and $R_0<\infty$ such that
+\[
+\Prob\{N_S(R;F)>(\nu+\eps)\vol S(R)\}\le7e^{-c\vol S(R)}\qquad\text{for all }R\ge R_0 .
+\]
+Hence, conditionally on Lemma~U, part \textup{(a)} of the question holds for the Bargmann--Fock field.
+\end{theorem}
+
+\subsection{Known results and credit}\label{sec:known}
+In dimension one, Basu, Dembo, Feldheim and Zeitouni \cite{BDFZ20} proved exponential concentration of the number of zeros of a stationary Gaussian process on $[0,R]$ under conditions on the spectral measure, with the lower tail under weaker conditions than the upper tail; for random trigonometric polynomials in one variable see Nguyen and Zeitouni \cite{NZ24}. In dimension two and higher, exponential concentration of the number of nodal components is known for ensembles of Laplace eigenfunctions: random spherical harmonics \cite{NS09}, arithmetic random waves \cite{Roz17}, and the planar random wave and its analogues on growing balls \cite{LP26}; the power of $\eps$ in the rate for random spherical harmonics is improved in the project's paper \cite{Iva26}. For general stationary planar fields only weaker lower-tail bounds are known. Rivera and Vanneuville \cite[Theorem~1.4]{RV19} proved, for normalized non-degenerate planar fields with $|\kappa(x)|\le Ce^{-c|x|^2}$ (here $\kappa$ is the covariance; this includes the Bargmann--Fock field), that $\Prob[N_0(s)/s^2\le c_{NS}-\eps]\le C_0e^{-c_0s}$ for the number $N_0(s)$ of components in a square of side $s$, and a bound $C_0s^{4-\alpha+\delta}$ when $|\kappa(x)|\le C|x|^{-\alpha}$, $\alpha>4$. They note that for the Bargmann--Fock field the concentration inequality ``is not known (neither from below nor from above)''. Beliaev, Muirhead and Rivera \cite[Corollary~1.6]{BMR20} proved, for super-additive topological counts in $\R^d$, the bound $c_4s^{2d-\alpha+\delta}$ if $\kappa(x)\le c_2|x|^{-\alpha}$, and $c_4\exp(-\gamma s^{d\alpha/(d+\alpha)})$ for every $\gamma>0$ if $\kappa(x)\le c_2e^{-\beta|x|^\alpha}$. For the Bargmann--Fock field ($d=\alpha=2$) this is $e^{-\gamma s}$, that is, speed $s$ rather than $s^2$. McAuley \cite{McA26} proved two-sided bounds $O(R^{-N})$ for every $N$ by the method of moments, and restates \cite{RV19,BMR20} as the state of the art for lower concentration of general Gaussian fields.
+
+Theorem~\ref{thm:lower} improves the lower tail for the Bargmann--Fock field from $e^{-\gamma R}$ (for every $\gamma$) to $e^{-cR^2}$, and gives speed $R^2$ for every field with (W1)--(W2); this class overlaps those of \cite{RV19,BMR20}, which are defined by decay of the covariance rather than of the kernel. As far as we can tell, Theorem~\ref{thm:lower} is new. Its probabilistic scheme is the planar version of the lower-tail argument of Basu, Dembo, Feldheim and Zeitouni \cite{BDFZ20}: they approximate the process by a finite-range moving average, apply Hoeffding's inequality over residue classes to the finite-range part, and bound exponentially the number of sites where the remainder is not negligible. In dimension one the number of zeros is close to a sum of local functionals; in the plane the component count is not local, and the new ingredients are the deterministic stability Lemma~\ref{lem:stab}, which compares the counts of $F$ and of its truncation box by box using only the sup norm of the difference, and Lemma~\ref{lem:fewbad}, which bounds the number of boxes where this sup norm is not small by the Borell--TIS inequality applied to a single Gaussian supremum. The white-noise representation and the truncation $q\mapsto q\chi_r$ are standard in planar Gaussian percolation; see, for instance, Muirhead and Vanneuville \cite{MV20}.
+
+Proposition~\ref{prop:optimal} is elementary (positive association \cite{Pit82} and a Cameron--Martin shift), and Proposition~\ref{prop:necessary} makes rigorous, for finite-range fields, the Cram\'er-type obstruction to upper concentration pointed out by Rivera and Vanneuville \cite{RV19}: an average of i.i.d.\ positive variables without exponential moments does not concentrate exponentially. We claim no novelty for either.
+
+\subsection{Scope}\label{sec:scope}
+This paper answers the question only in part. It proves the lower tail (L) at the optimal speed for the planar fields $q*W$ with (W1)--(W3), including the Bargmann--Fock field. The upper tail (U) remains open for every planar field that is not an eigenfunction field: Theorem~\ref{thm:upper} is \emph{conditional} on Lemma~U (Problem~\ref{prob:U}), which we cannot prove, and Proposition~\ref{prop:necessary} shows that some exponential moment bound of this kind is necessary. Part (b) of the question, on ensembles on compact manifolds that do not consist of eigenfunctions (for instance Kostlan's ensemble), is not addressed. We do not treat dimensions $m\ge3$, other levels, or long-range fields, and the constant $c(\eps)$ in Theorem~\ref{thm:lower} is not explicit.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects the preliminaries. Section~\ref{sec:stability} proves the stability lemma and its consequences for counting. Section~\ref{sec:remainder} bounds the number of boxes where the remainder is large. Section~\ref{sec:lower} proves Theorem~\ref{thm:lower}, and Section~\ref{sec:optimal} proves Proposition~\ref{prop:optimal}. Section~\ref{sec:upper} proves Proposition~\ref{prop:necessary} and Theorem~\ref{thm:upper} and discusses Lemma~U. Section~\ref{sec:open} lists open problems.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation}
+For $x\in\R^2$ and $t>0$ let $\Lambda(x,t)=x+[-\frac t2,\frac t2]^2$ be the closed square of side $t$ centred at $x$, and $\Lambda^\circ(x,t)$ its interior. We write $B(x,t)$ and $\bar B(x,t)$ for open and closed discs, $|x|$ for the Euclidean norm and $|x|_\infty$ for the maximum norm. For a function $u$ and a set $A$ let
+\[
+\Crit_\mu(u;A)=\{x\in A:\ |u(x)|\le\mu\text{ and }|\nabla u(x)|\le\mu\}\qquad(\mu>0).
+\]
+For a bounded open set $U$, $N(u;U)\in\{0,1,\dots\}\cup\{\infty\}$ is the number of components of $Z(u)$ contained in $U$, so that $N_S(R;u)=N(u;S(R))$.
+
+\subsection{White noise and truncation}
+For a Borel set $V\subset\R^2$ let $\cF(V)$ be the completed $\sigma$-algebra generated by the variables $W(\varphi)$ with $\varphi\in L^2(\R^2)$ vanishing a.e.\ outside $V$. If $V_1,\dots,V_n$ are pairwise disjoint, then $\cF(V_1),\dots,\cF(V_n)$ are independent, since the corresponding variables are jointly Gaussian and uncorrelated.
+
+\begin{lemma}\label{lem:wn}
+Let $k\in C^3(\R^2)$ with $\partial^\alpha k\in L^2(\R^2)$ for $|\alpha|\le3$. Then $k*W$ has a version with $C^2$ sample paths, and for $|\alpha|\le2$ the field $\partial^\alpha(k*W)$ is a version of $(\partial^\alpha k)*W$. If moreover $\operatorname{supp}k\subset\bar B(0,a)$, then for every closed set $E$ the restriction $(k*W)|_E$ is $\cF(E+\bar B(0,a))$-measurable.
+\end{lemma}
+
+\begin{proof}
+For $|\alpha|\le2$ let $Z_\alpha(x)=((\partial^\alpha k)*W)(x)$. Since $\partial^\alpha k(u+v)-\partial^\alpha k(u)=\int_0^1\nabla\partial^\alpha k(u+\tau v)\cdot v\,d\tau$, Minkowski's integral inequality gives $\E|Z_\alpha(x)-Z_\alpha(y)|^2=\|\partial^\alpha k(x-\cdot)-\partial^\alpha k(y-\cdot)\|_2^2\le|x-y|^2\|\nabla\partial^\alpha k\|_2^2$. The increments are centred Gaussian, so $\E|Z_\alpha(x)-Z_\alpha(y)|^4\le3|x-y|^4\|\nabla\partial^\alpha k\|_2^4$, and Kolmogorov's theorem \cite[Appendix~A.9]{NS16} gives continuous versions of the $Z_\alpha$. Let $|\alpha|\le1$, $j\in\{1,2\}$, $x\in\R^2$, $t\in\R$. In $L^2(\R^2)$ we have $\partial^\alpha k(x+te_j-\cdot)-\partial^\alpha k(x-\cdot)=\int_0^t\partial^{\alpha+e_j}k(x+\tau e_j-\cdot)\,d\tau$, the integral of a continuous $L^2$-valued map, which is the $L^2$-limit of its Riemann sums. Applying the isometry $W$, the Riemann sums of $\int_0^tZ_{\alpha+e_j}(x+\tau e_j)\,d\tau$ converge in $L^2(\Prob)$ to $Z_\alpha(x+te_j)-Z_\alpha(x)$, and almost surely (by continuity) to the pathwise integral. Hence $Z_\alpha(x+te_j)-Z_\alpha(x)=\int_0^tZ_{\alpha+e_j}(x+\tau e_j)\,d\tau$ almost surely, simultaneously for all rational $x,t$, and then for all $x,t$ by continuity. So $Z_\alpha\in C^1$ with $\partial_jZ_\alpha=Z_{\alpha+e_j}$; applied to $\alpha=0$ and to $|\alpha|=1$ this gives the first two claims. If $\operatorname{supp}k\subset\bar B(0,a)$, each $(k*W)(x)$ is $\cF(\bar B(x,a))$-measurable, and a continuous function on $E$ is determined by its values on a countable dense subset of $E$.
+\end{proof}
+
+Fix a radial $\chi\in C_c^\infty(\R^2)$ with $0\le\chi\le1$, $\chi=1$ on $B(0,1)$ and $\operatorname{supp}\chi\subset B(0,2)$. For $r\ge1$ let $\chi_r(x)=\chi(x/r)$ and
+\[
+q_r=q\chi_r,\qquad k_r=q(1-\chi_r),\qquad F_r=q_r*W,\qquad G_r=k_r*W .
+\]
+Since $|\partial^\gamma\chi_r|\le\|\partial^\gamma\chi\|_\infty$ for $r\ge1$ and $\partial^\gamma(1-\chi_r)$ vanishes on $B(0,r)$, the Leibniz rule and (W1) give $\partial^\alpha q_r,\partial^\alpha k_r\in L^2$ for $|\alpha|\le3$ and
+\begin{equation}\label{eq:krsmall}
+\|\partial^\alpha k_r\|_2\le C_\chi\sum_{\gamma\le\alpha}\bigl\|\partial^\gamma q\,\mathbf 1_{\{|x|\ge r\}}\bigr\|_2\xrightarrow[r\to\infty]{}0\qquad(|\alpha|\le3),
+\end{equation}
+by dominated convergence. By Lemma~\ref{lem:wn}, $F$, $F_r$ and $G_r$ have $C^2$ versions, and $F=F_r+G_r$ almost surely at every rational point, hence everywhere. The fields $F_r$ and $G_r$ are stationary. Since $\operatorname{supp}q_r\subset\bar B(0,2r)$, Lemma~\ref{lem:wn} shows that $F_r|_E$ is $\cF(E+\bar B(0,2r))$-measurable; in particular, \emph{the restrictions of $F_r$ to closed sets at mutual distances larger than $4r$ are independent}. The covariance of $G_r$ is $K_{G_r}(y)=\E G_r(x+y)G_r(x)=\int k_r(y+w)k_r(w)\,dw$.
+
+\subsection{The theorem of Nazarov and Sodin}
+
+\begin{lemma}\label{lem:NS}
+Assume \textup{(W1)--(W3)}.
+\begin{itemize}
+\item[(a)] The spectral measure $\rho=|\hat q|^2d\lambda$ of $F$ satisfies $(\rho1)$--$(\rho4)$. Hence the Nazarov--Sodin constant $\nu$ of $F$ is positive, and $\E N(F;\Lambda^\circ(0,t))/t^2\to\nu$ as $t\to\infty$.
+\item[(b)] The covariance matrix $\Sigma=(\langle\partial_iq,\partial_jq\rangle)_{i,j}$ of $\nabla F(0)$ is positive definite. Almost surely there is no point $x$ with $F(x)=0$ and $\nabla F(x)=0$, and for every compact set $Q$, $\Prob\{\Crit_\mu(F;Q)\ne\varnothing\}\to0$ as $\mu\downarrow0$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) By Plancherel, $\E F(x)F(0)=\int q(x+w)q(w)\,dw=\int e^{2\pi ix\cdot\lambda}|\hat q(\lambda)|^2d\lambda$. $(\rho1)$: $\int|\lambda|^4|\hat q|^2d\lambda=(2\pi)^{-4}\sum_{i,j=1}^2\|\partial_i\partial_jq\|_2^2<\infty$. $(\rho2)$: $\rho$ is absolutely continuous. $(\rho3)$: by (W3), $\rho$ has a nonzero density, and lines are Lebesgue-null. By (W2) and $\beta>2$, $q\in L^1$, so $\hat q$ is continuous and not identically zero; hence $\spt\rho$ contains a nonempty open set, which is not contained in the zero set of a nonzero quadratic polynomial. By the quadratic hypersurface criterion \cite[Appendix~C.1]{NS16}, $(\rho4)$ holds, and \cite[Theorem~1]{NS16} gives $\nu>0$. The $L^1$-convergence in \cite[Theorem~1]{NS16} with $S=\Lambda^\circ(0,1)$ gives the last claim.
+
+(b) By Lemma~\ref{lem:wn}, $\E\partial_iF(0)\partial_jF(0)=\langle\partial_iq,\partial_jq\rangle$. If $a^{\mathsf T}\Sigma a=\|a\cdot\nabla q\|_2^2=0$ for a unit vector $a$, then $q$ is constant on every line parallel to $a$, and (W2) forces $q\equiv0$, contrary to (W3). The covariance of $F$ has bounded continuous derivatives of order up to four, so \cite[Lemma~6]{NS16} (\S5.3 of the arXiv version), applied to $F/\|q\|_2$, shows that almost surely $0$ is not a critical value of $F$. For a compact $Q$ the events $\{\Crit_\mu(F;Q)\ne\varnothing\}$ decrease as $\mu\downarrow0$, and by compactness and continuity their intersection is $\{\exists x\in Q:F(x)=0,\ \nabla F(x)=0\}$, a null event. (These events are measurable, since the minimum over $Q$ of a continuous random function is the infimum over a countable dense subset.)
+\end{proof}
+
+\subsection{The remainder is uniformly small}
+We use Morrey's inequality on squares in the following form.
+
+\begin{lemma}[Morrey]\label{lem:morrey}
+There is an absolute constant $C_M$ such that for every closed unit square $U\subset\R^2$ and every $\varphi\in C^1(\R^2)$,
+\[
+\sup_U|\varphi|^4\le C_M\int_U\bigl(|\varphi|^4+|\partial_1\varphi|^4+|\partial_2\varphi|^4\bigr)\,dx .
+\]
+\end{lemma}
+
+\begin{proof}
+$U$ is convex with $\vol U=1$ and diameter $\sqrt2$. For $x\in U$, writing $\varphi(x)-\varphi(y)$ as the integral of the derivative along the segment $[x,y]\subset U$ and integrating over $y\in U$ in polar coordinates centred at $x$ gives $|\varphi(x)-\varphi_U|\le\int_U|x-y|^{-1}|\nabla\varphi(y)|\,dy$, where $\varphi_U=\int_U\varphi$; see \cite[Lemma~7.16]{GT01}. By H\"older's inequality with exponents $\frac43$ and $4$, and $\int_U|x-y|^{-4/3}dy\le\int_{|z|\le\sqrt2}|z|^{-4/3}dz=3\cdot2^{1/3}\pi$,
+\[
+\sup_U|\varphi|\le\|\varphi\|_{L^4(U)}+(3\cdot2^{1/3}\pi)^{3/4}\|\nabla\varphi\|_{L^4(U)} .
+\]
+Since $|\nabla\varphi|^4\le2(|\partial_1\varphi|^4+|\partial_2\varphi|^4)$, the claim follows with $C_M=8\max\{1,2(3\cdot2^{1/3}\pi)^3\}$.
+\end{proof}
+
+\begin{lemma}\label{lem:remainder}
+Let $s\ge1$, let $Q$ be a closed square of side $s$, $r\ge1$ and $i\in\{1,2\}$. Then
+\[
+\E\sup_Q|G_r|^4\le3C_M(s+1)^2\sum_{|\alpha|\le1}\|\partial^\alpha k_r\|_2^4,\qquad \E\sup_Q|\partial_iG_r|^4\le3C_M(s+1)^2\sum_{|\alpha|\le1}\|\partial^\alpha\partial_ik_r\|_2^4 ,
+\]
+and both bounds tend to $0$ as $r\to\infty$. Consequently $m_r(s):=(\E\sup_QG_r^2)^{1/2}\to0$, and $\Prob\{\sup_Q|G_r|\ge\mu\}+\Prob\{\sup_Q|\nabla G_r|\ge\mu\}\to0$ for every $\mu>0$, as $r\to\infty$.
+\end{lemma}
+
+\begin{proof}
+$Q$ is the union of at most $\lceil s\rceil^2\le(s+1)^2$ closed unit squares contained in $Q$. Apply Lemma~\ref{lem:morrey} pathwise to $\varphi=G_r\in C^2$ and to $\varphi=\partial_iG_r\in C^1$ on each of them, take expectations and use Fubini's theorem together with $\E|\partial^\alpha G_r(x)|^4=3(\E|\partial^\alpha G_r(x)|^2)^2=3\|\partial^\alpha k_r\|_2^4$ for $|\alpha|\le2$ (Lemma~\ref{lem:wn}). The bounds tend to $0$ by \eqref{eq:krsmall}. Finally $\E\sup_QG_r^2\le(\E\sup_QG_r^4)^{1/2}$, and Markov's inequality gives $\Prob\{\sup_Q|G_r|\ge\mu\}\le\mu^{-4}\E\sup_Q|G_r|^4$ and $\Prob\{\sup_Q|\nabla G_r|\ge\mu\}\le\sum_i\Prob\{\sup_Q|\partial_iG_r|\ge\mu/\sqrt2\}\le4\mu^{-4}\sum_i\E\sup_Q|\partial_iG_r|^4$.
+\end{proof}
+
+The bound on $\nabla G_r$ is used only for a single square, in Proposition~\ref{prop:mean} and in the proof of Theorem~\ref{thm:upper}; the estimate at speed $R^2$ in Theorem~\ref{thm:lower} uses only $\sup|G_r|$ (Lemma~\ref{lem:fewbad}).
+
+\subsection{Probabilistic tools}
+\emph{The Borell--TIS inequality} \cite{Bor75,TIS76}, in the form of \cite[Theorem~2.1.1]{AT07}: if $(Z_t)_{t\in T}$ is a centred Gaussian process indexed by a countable set $T$ with $\sup_TZ_t<\infty$ almost surely, then $\E\sup_TZ_t<\infty$ and, with $\sigma_T^2=\sup_T\E Z_t^2$,
+\begin{equation}\label{eq:BTIS}
+\Prob\Bigl\{\sup_TZ_t-\E\sup_TZ_t>u\Bigr\}\le e^{-u^2/(2\sigma_T^2)}\qquad(u>0).
+\end{equation}
+\emph{Hoeffding's lemma} \cite{Hoe63}: if $X\in[0,M]$ almost surely, then $\E e^{\lambda(X-\E X)}\le e^{\lambda^2M^2/8}$ for all real $\lambda$.
+
+\begin{lemma}\label{lem:hoeffding}
+Let $(X_j)_{j\in J}$, $J$ finite, be random variables with values in $[0,M]$ and a common mean $m_X$. Let $J=\bigsqcup_{a\in\mathcal A}J_a$ with $|\mathcal A|=P$, and assume that for each $a$ the variables $(X_j)_{j\in J_a}$ are independent. Then for $t>0$
+\[
+\Prob\Bigl\{\sum_{j\in J}X_j\le|J|(m_X-t)\Bigr\}\le e^{-2t^2|J|/(PM^2)},\qquad \Prob\Bigl\{\sum_{j\in J}X_j\ge|J|(m_X+t)\Bigr\}\le e^{-2t^2|J|/(PM^2)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\theta>0$ and $Y_a=\exp(-\theta\sum_{j\in J_a}X_j)$. By Markov's inequality, H\"older's inequality with $P$ equal exponents, independence within each $J_a$ and Hoeffding's lemma with $\lambda=-\theta P$,
+\[
+\Prob\Bigl\{\sum_JX_j\le|J|(m_X-t)\Bigr\}\le e^{\theta|J|(m_X-t)}\prod_a\bigl(\E Y_a^P\bigr)^{1/P}\le e^{\theta|J|(m_X-t)}e^{|J|(-\theta m_X+\theta^2PM^2/8)}=e^{-\theta t|J|+\theta^2PM^2|J|/8}.
+\]
+The choice $\theta=4t/(PM^2)$ gives the first bound; the second is proved in the same way with $+\theta$.
+\end{proof}
+
+\subsection{Convex geometry}
+
+\begin{lemma}\label{lem:convex}
+Let $K\subset\R^2$ be a bounded open convex set and $t>0$.
+\begin{itemize}
+\item[(a)] $\vol\{x\in K:\dist(x,\R^2\setminus K)\le t\}\le t\per K$, and $\vol(\bar K+\bar B(0,t))=\vol K+t\per K+\pi t^2$.
+\item[(b)] For $s>0$ let $Q_j=\Lambda(sj,s)$, $j\in\Z^2$. Then $s^2\#\{j:Q_j\subset K\}\ge\vol K-\sqrt2s\per K$ and $s^2\#\{j:Q_j\cap\bar K\ne\varnothing\}\le\vol K+\sqrt2s\per K+2\pi s^2$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) The second identity is Steiner's formula \cite[\S4.1]{Sch14}. For the first, $d=\dist(\cdot,\R^2\setminus K)$ is $1$-Lipschitz with $|\nabla d|=1$ a.e.\ in $K$, and its superlevel sets $\{d\ge u\}$ are convex subsets of $\bar K$; by the coarea formula, $\vol\{x\in K:d(x)\le t\}=\int_0^t\mathcal H^1(\{d=u\})\,du\le t\per K$, since the perimeter of a convex set does not exceed that of a convex set containing it.
+(b) If $x\in K$ and $d(x)>\sqrt2s$, then $x$ lies in some $Q_j$, and $Q_j\subset\bar B(x,\sqrt2s)\subset K$. Hence the squares $Q_j\subset K$ cover $\{d>\sqrt2s\}$, and (a) gives the first bound. The squares meeting $\bar K$ have disjoint interiors and lie in $\bar K+\bar B(0,\sqrt2s)$, and (a) gives the second.
+\end{proof}
+
+\section{Stability of components}\label{sec:stability}
+
+\begin{lemma}[Stability]\label{lem:stab}
+Let $u\in C^2(\R^2)$, $g\in C(\R^2)$, $\mu,\lambda>0$ and $\ell=\mu/\lambda$. Let $\Gamma$ be a compact connected component of $Z(u)$, let $W_\Gamma=\{x:\dist(x,\Gamma)<\ell\}$, and assume:
+\begin{itemize}
+\item[(a)] every $x\in W_\Gamma$ satisfies $|u(x)|>\mu$ or $|\nabla u(x)|>\lambda$;
+\item[(b)] $\sup_{W_\Gamma}|g|<\mu$.
+\end{itemize}
+Let $A_\Gamma$ be the component of $\{|u|<\mu\}$ containing $\Gamma$. Then $A_\Gamma\subset W_\Gamma$, $Z(u+g)$ has a component $C_\Gamma$ contained in $A_\Gamma$, and every component of $Z(u+g)$ that meets $A_\Gamma$ is contained in $A_\Gamma$. If $\Gamma\ne\Gamma'$ are two compact components of $Z(u)$ that satisfy \textup{(a)}, then $A_\Gamma\cap A_{\Gamma'}=\varnothing$; in particular $\Gamma\mapsto C_\Gamma$ is injective.
+\end{lemma}
+
+The lemma is the planar version of \cite[Lemma~3.1]{Iva26}, which is a localized form of \cite[Claim~4.2]{NS09}; see also \cite[Lemmas~2 and~3]{NS16}. Only the sup norm of $g$ enters.
+
+\begin{proof}
+Since $u=0$ on $\Gamma$, (a) gives $|\nabla u|>\lambda$ on $\Gamma$, so $\Gamma$ is a compact $C^2$ closed curve. Let $V=W_\Gamma\cap\{|u|<\mu\}$, an open set. By (a), $|\nabla u|>\lambda$ on $V$, so $X=\nabla u/|\nabla u|^2$ is a $C^1$ vector field on $V$ with $|X|<1/\lambda$ and $Xu\equiv1$; its integral curves are unique.
+
+\emph{Step 1 (flow box).} For $p\in\Gamma$ let $\varphi_p$ be the maximal integral curve of $X$ in $V$ with $\varphi_p(0)=p$, defined on an interval $(s_-,s_+)\ni0$. Then $u(\varphi_p(s))=s$, and the length of $\varphi_p([0,s])$ is less than $|s|/\lambda$. Suppose that $s_+<\mu$. Since the curve has finite length, $\varphi_p(s)$ converges as $s\uparrow s_+$ to a point $y$ with $u(y)=s_+\in(-\mu,\mu)$ and $\dist(y,\Gamma)\le|y-p|\le s_+/\lambda<\ell$. Thus $y\in V$, and the integral curve extends beyond $s_+$, a contradiction. Hence $s_+\ge\mu$, and likewise $s_-\le-\mu$. The map $\Psi(p,s)=\varphi_p(s)$ on $\Gamma\times(-\mu,\mu)$ is $C^1$. It is injective: $\Psi(p,s)=\Psi(p',s')$ forces $s=s'$ (apply $u$) and then $p=p'$ (uniqueness of integral curves). Its differential is invertible, because $\partial_s\Psi=X$ is transversal to the level curve $\{u=s\}$, while the flow maps $T_p\Gamma$ into the tangent line of $\{u=s\}$ at $\Psi(p,s)$ injectively. Hence $A=\Psi(\Gamma\times(-\mu,\mu))$ is open and connected, $\Gamma\subset A\subset V\subset W_\Gamma$, and $A\cap Z(u)=\Psi(\Gamma\times\{0\})=\Gamma$.
+
+\emph{Step 2 ($A=A_\Gamma$).} Let $\Psi(p_k,s_k)\to x$ with $|u(x)|<\mu$. Then $s_k=u(\Psi(p_k,s_k))\to u(x)$, and along a subsequence $p_k\to p\in\Gamma$; by continuity $x=\Psi(p,u(x))\in A$. So $A$ is relatively closed in $\{|u|<\mu\}$; being open and connected, it is the component $A_\Gamma$. If $\Gamma\ne\Gamma'$ both satisfy (a) and $A_\Gamma\cap A_{\Gamma'}\ne\varnothing$, then $A_\Gamma=A_{\Gamma'}$ and $\Gamma=A_\Gamma\cap Z(u)=A_{\Gamma'}\cap Z(u)=\Gamma'$, a contradiction.
+
+\emph{Step 3 (a component of $Z(u+g)$ inside $A_\Gamma$).} Let $\mu'=\sup_{W_\Gamma}|g|<\mu$. For $p\in\Gamma$, the function $s\mapsto(u+g)(\Psi(p,s))=s+g(\Psi(p,s))$ is positive on $(\mu',\mu)$ and negative on $(-\mu,-\mu')$. Hence $Z(u+g)\cap A_\Gamma\ne\varnothing$, and $Z(u+g)\cap A_\Gamma\subset K_\Gamma:=\Psi(\Gamma\times[-\mu',\mu'])$, a compact subset of $A_\Gamma$. If $C$ is a component of $Z(u+g)$ that meets $A_\Gamma$, then $C\cap A_\Gamma=C\cap K_\Gamma$ is nonempty, open in $C$ and closed in $C$, so $C\subset A_\Gamma$. Let $C_\Gamma$ be such a component. Distinct $\Gamma$ satisfying (a) have disjoint $A_\Gamma$, hence distinct $C_\Gamma$.
+\end{proof}
+
+\begin{corollary}\label{cor:count}
+Let $U\subset\R^2$ be a bounded open set.
+\begin{itemize}
+\item[(a)] \textup{(Locality.)} For $u\in C(\R^2)$, the components of $Z(u)$ contained in $U$ are exactly the components of the compact set $Z(u)\cap\bar U$ that are contained in $U$. Hence $N(u;U)$ depends only on $u|_{\bar U}$.
+\item[(b)] \textup{(Superadditivity.)} If $U_1,\dots,U_n\subset U$ are pairwise disjoint open sets, then $N(u;U)\ge\sum_iN(u;U_i)$.
+\item[(c)] \textup{(Lower semicontinuity.)} If $u\in C^2(\R^2)$ and $|u|+|\nabla u|>0$ on $\bar U$, then $N(u;U)<\infty$, and there is $\tau>0$ such that $N(v;U)\ge N(u;U)$ for every $v\in C(\R^2)$ with $\sup_{\bar U}|v-u|<\tau$.
+\item[(d)] \textup{(Measurability.)} If $\Phi$ is a random field with $C^2$ sample paths such that almost surely $|\Phi|+|\nabla\Phi|>0$ on $\bar U$, then $N(\Phi;U)$ is a random variable.
+\end{itemize}
+\end{corollary}
+
+\begin{proof}
+(a) Let $K=Z(u)\cap\bar U$. A component $C\subset U$ of $Z(u)$ is a connected subset of $K$, so it lies in a component $C'$ of $K$, which is a connected subset of $Z(u)$; hence $C'=C$. Conversely, let $C\subset U$ be a component of $K$. In the compact Hausdorff space $K$ the component $C$ is the intersection of the clopen subsets of $K$ containing it, and these form a family closed under finite intersections; since $C\cap\partial U=\varnothing$, compactness gives a clopen $V_0\subset K$ with $C\subset V_0\subset U$. Then $V_0$ is closed in $Z(u)$ and, being of the form $K\cap O=Z(u)\cap O\cap U$ with $O$ open, also open in $Z(u)$. So the component of $Z(u)$ containing $C$ lies in $V_0\subset K$, and therefore equals $C$.
+
+(b) Components contained in disjoint sets are distinct, and all are contained in $U$.
+
+(c) Each component $\Gamma\subset U$ of $Z(u)$ is compact, and near each of its points $Z(u)$ is a single $C^2$ arc, by the implicit function theorem. If there were infinitely many such components $\Gamma_n$, points $x_n\in\Gamma_n$ would accumulate at some $x\in Z(u)\cap\bar U$; near $x$ the set $Z(u)$ is a single arc, which lies in one component, a contradiction. So $N(u;U)<\infty$ and $\ell_0=\min_\Gamma\dist(\Gamma,\R^2\setminus U)>0$ (if $N(u;U)=0$ there is nothing to prove). By compactness $\max(|u|,|\nabla u|)\ge2\kappa$ on $\bar U$ for some $\kappa>0$. Put $\lambda=\kappa$, $\ell=\min(1,\ell_0/2)$ and $\mu=\tau=\kappa\ell$. Then $W_\Gamma\subset U$, hypothesis (a) of Lemma~\ref{lem:stab} holds on $W_\Gamma$, and if $\sup_{\bar U}|v-u|<\tau$, hypothesis (b) holds for $g=v-u$. Lemma~\ref{lem:stab} gives $N(u;U)$ distinct components of $Z(v)$ contained in $U$.
+
+(d) By (a), $N(v;U)$ is defined for $v\in C(\bar U)$. Let $L_k=\{v\in C(\bar U):N(v;U)\ge k\}$ and let $\Omega'$ be the event that $|\Phi|+|\nabla\Phi|>0$ on $\bar U$, which is measurable. By (c), on $\Omega'$ we have $\Phi|_{\bar U}\in L_k$ if and only if $\Phi|_{\bar U}$ lies in the interior of $L_k$. The interior is open in the separable Banach space $C(\bar U)$, and $\omega\mapsto\Phi|_{\bar U}$ is measurable; hence $\{N(\Phi;U)\ge k\}\cap\Omega'$ is measurable, and $\Prob(\Omega')=1$.
+\end{proof}
+
+By Lemma~\ref{lem:NS}(b) and Corollary~\ref{cor:count}(d), $N(F;U)$ is a random variable for every bounded open $U$. All counts below are taken in \emph{open} squares; the events that involve them are measurable by Corollary~\ref{cor:count}(d), because each count of $F_r$ is multiplied by the indicator of an event on which $|F_r|+|\nabla F_r|>0$ on the closure of the square.
+
+\section{Few boxes where the remainder is large}\label{sec:remainder}
+
+\begin{lemma}\label{lem:fewbad}
+Let $s\ge1$, let $J\subset\Z^2$ be finite and nonempty, and let $(Q_j)_{j\in J}$ be closed squares of side $s'\in[s,s+4]$ with $Q_j\subset\Lambda(sj,s+4)$. Let $H$ be a centred stationary Gaussian field with continuous sample paths and covariance $K_H$, and put
+\[
+m_H^2=\max_j\E\sup_{Q_j}H^2,\qquad \sigma_H^2=\max_{j\in J}\sum_{k\in J}\sup_{x\in Q_j,\,y\in Q_k}|K_H(x-y)| .
+\]
+If $\mu>0$, $\delta\in(0,1]$ and $\mu\sqrt\delta\ge2m_H$, then
+\[
+\Prob\Bigl\{\#\{j\in J:\sup_{Q_j}|H|\ge\mu\}\ge\delta|J|\Bigr\}\le\exp\Bigl(-\frac{\mu^2\delta|J|}{8\sigma_H^2}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\Phi=(\sum_{j\in J}\sup_{Q_j}H^2)^{1/2}$. By the Cauchy--Schwarz inequality and continuity, $\Phi=\sup\sum_ja_jH(t_j)$, where $a$ runs over a countable dense subset of the unit ball of $\R^J$ and $t_j$ over $Q_j\cap\Q^2$. This is the supremum of a countable centred Gaussian family, finite almost surely. For each such $(a,t)$, by the Schur test for the symmetric matrix $(K_H(t_j-t_k))_{j,k}$,
+\[
+\Var\sum_ja_jH(t_j)=\sum_{j,k}a_ja_kK_H(t_j-t_k)\le\max_j\sum_k|K_H(t_j-t_k)|\le\sigma_H^2 .
+\]
+Moreover $\E\Phi\le(\E\Phi^2)^{1/2}\le\sqrt{|J|}\,m_H\le\frac12\mu\sqrt{\delta|J|}$. On the event in question $\Phi^2\ge\mu^2\delta|J|$, so $\Phi-\E\Phi\ge\frac12\mu\sqrt{\delta|J|}$, and \eqref{eq:BTIS} (with $u$ slightly smaller than $\frac12\mu\sqrt{\delta|J|}$, then a limit) gives the claim.
+\end{proof}
+
+No independence is used here: $G_r$ depends on the whole noise, and the bound comes from a single Gaussian supremum whose variance proxy is a row sum of the covariance.
+
+\begin{lemma}\label{lem:sigma}
+Assume \textup{(W2)}. Let $c_\beta=\int_{\R^2}(1+|x|)^{-\beta}dx=\frac{2\pi}{(\beta-1)(\beta-2)}$ and
+\[
+\sigma_W^2=2^{\beta+1}c_\beta A^2\Bigl(121+\sum_{t\ge6}8t\,(1+t/6)^{-\beta}\Bigr)<\infty .
+\]
+Then for all $r\ge1$, $s\ge1$ and all squares as in Lemma~\ref{lem:fewbad}, the field $H=G_r$ satisfies $\sigma_H^2\le\sigma_W^2$. If also $|\partial_iq(x)|\le A(1+|x|)^{-\beta}$ for $i=1,2$, the same holds for $H=\partial_iG_r$ with $A$ replaced by $(1+\|\nabla\chi\|_\infty)A$.
+\end{lemma}
+
+\begin{proof}
+Since $0\le1-\chi_r\le1$, $|K_{G_r}(y)|\le\int|q(y+w)||q(w)|\,dw$. On $\{|w|\ge|y|/2\}$ we use $(1+|w|)^{-\beta}\le2^\beta(1+|y|)^{-\beta}$, and on $\{|w|<|y|/2\}$ we use $(1+|y+w|)^{-\beta}\le2^\beta(1+|y|)^{-\beta}$; hence $|K_{G_r}(y)|\le2^{\beta+1}c_\beta A^2(1+|y|)^{-\beta}$. If $|j-k|_\infty=t\ge6$, then $Q_j-Q_k\subset s(j-k)+[-(s+4),s+4]^2$, so every $y\in Q_j-Q_k$ has $|y|\ge st-s-4\ge t-5\ge t/6$. There are at most $121$ indices $k$ with $|j-k|_\infty\le5$ and $8t$ with $|j-k|_\infty=t$. This gives $\sigma_{G_r}^2\le\sigma_W^2$, and the series converges because $\beta>2$. For $\partial_iG_r=(\partial_ik_r)*W$ use $|\partial_ik_r|\le|\partial_iq|+\|\nabla\chi\|_\infty|q|$.
+\end{proof}
+
+For the Bargmann--Fock field, $|\partial_iq(x)|=2|x_i|q(x)\le A'(1+|x|)^{-3}$ for a suitable $A'$, so Lemma~\ref{lem:sigma} applies to $G_r$ and $\partial_iG_r$ with $\beta=3$.
+
+\section{Proof of Theorem~\ref{thm:lower}}\label{sec:lower}
+
+For $s\ge8$, $M\in\N$, $\mu\in(0,1]$ and $r\ge1$ let $Q=\Lambda(0,s)$, $Q^-=\Lambda^\circ(0,s-2)$ and
+\[
+Y=\mathbf 1[\Crit_\mu(F_r;Q)=\varnothing]\cdot N(F_r;Q^-),\qquad X=\min(Y,M).
+\]
+By Corollary~\ref{cor:count}, $X$ is a $[0,M]$-valued random variable and a function of $F_r|_Q$.
+
+\begin{proposition}\label{prop:mean}
+Let $0<\eta\le\nu/8$. There are $s\ge8$, $M\in\N$ with $M\ge\eta s^2$, $\mu\in(0,1]$ and $r_0\ge1$, depending only on $\eta$ and $q$, such that $\E X\ge(\nu-3\eta)s^2$ for every $r\ge r_0$.
+\end{proposition}
+
+\begin{proof}
+The parameters are chosen in the order $s,M,\mu,r_0$.
+(1) By Lemma~\ref{lem:NS}(a) and $(s-4)^2/s^2\to1$, there is $s\ge8$ with $\E N_0\ge(\nu-\eta)s^2$, where $N_0=N(F;\Lambda^\circ(0,s-4))$; note $\E N_0<\infty$.
+(2) By monotone convergence there is $M\ge\eta s^2$ with $\E\min(N_0,M)\ge\E N_0-\eta s^2$.
+(3) By Lemma~\ref{lem:NS}(b) there is $\mu\in(0,1]$ with $\Prob\{\Crit_{2\mu}(F;Q)\ne\varnothing\}\le\eta s^2/(2M)$.
+(4) By Lemma~\ref{lem:remainder} there is $r_0$ such that $\Prob\{\sup_Q|G_r|\ge\mu\}+\Prob\{\sup_Q|\nabla G_r|\ge\mu\}\le\eta s^2/(2M)$ for all $r\ge r_0$.
+
+Let $r\ge r_0$ and $B=\{\Crit_{2\mu}(F;Q)=\varnothing\}\cap\{\sup_Q|G_r|<\mu\}\cap\{\sup_Q|\nabla G_r|<\mu\}$, so that $\Prob(B^c)\le\eta s^2/M$. On $B$:
+(i) $\Crit_\mu(F_r;Q)=\varnothing$, because $|F(x)|>2\mu$ implies $|F_r(x)|\ge|F(x)|-|G_r(x)|>\mu$, and $|\nabla F(x)|>2\mu$ implies $|\nabla F_r(x)|>\mu$;
+(ii) for every component $\Gamma$ of $Z(F)$ contained in $\Lambda^\circ(0,s-4)$, Lemma~\ref{lem:stab} applies with $u=F$, $g=-G_r$, thresholds $2\mu,2\mu$ and $\ell=1$: here $W_\Gamma\subset Q^-\subset Q$, (a) holds because $\Crit_{2\mu}(F;Q)=\varnothing$, and (b) holds because $\sup_Q|G_r|<\mu$. The resulting components $C_\Gamma\subset W_\Gamma\subset Q^-$ of $Z(F-G_r)=Z(F_r)$ are distinct.
+Hence $Y\ge N_0$ on $B$, and
+\[
+\E X\ge\E[\min(N_0,M);B]\ge\E\min(N_0,M)-M\Prob(B^c)\ge\E N_0-2\eta s^2\ge(\nu-3\eta)s^2 .\qedhere
+\]
+\end{proof}
+
+The proof never uses the Nazarov--Sodin constant of $F_r$: the truncated field is compared with $F$ on a single square, on an event of probability at least $1-\eta s^2/M$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+If $\eps\ge\nu$ the event is empty. Let $0<\eps<\nu$ and $\eta=\eps/8$, and take $s$, $M$, $\mu$, $r_0$ from Proposition~\ref{prop:mean}. Put $\delta=\eta s^2/M\in(0,1]$. Then fix $r\ge r_0$ so large that $m_r(s)\le\mu\sqrt\delta/2$ (Lemma~\ref{lem:remainder}), and put $p=\lceil4r/s\rceil+2$. All parameters except $r$ and $p$ are fixed before $r$; this is legitimate because Proposition~\ref{prop:mean} holds for \emph{every} $r\ge r_0$, that is, the control of the near-critical points of $F_r$ is uniform in the truncation radius.
+
+\emph{Tiles.} Let $Q_j=\Lambda(sj,s)$, $Q_j^-=\Lambda^\circ(sj,s-2)$ and $J=\{j\in\Z^2:Q_j\subset S(R)\}$. By Lemma~\ref{lem:convex}(b),
+\begin{equation}\label{eq:tiles}
+\vol S(R)\ge|J|s^2\ge\vol S(R)-\sqrt2sR\per S .
+\end{equation}
+Let $Y_j$ and $X_j$ be defined as $Y$ and $X$ with $Q,Q^-$ replaced by $Q_j,Q_j^-$, and let $D=\#\{j\in J:\sup_{Q_j}|G_r|\ge\mu\}$.
+
+\emph{Deterministic step.} Let $j\in J$ be such that $\Crit_\mu(F_r;Q_j)=\varnothing$ and $\sup_{Q_j}|G_r|<\mu$. For each component $\Gamma$ of $Z(F_r)$ contained in $Q_j^-$, Lemma~\ref{lem:stab} applies with $u=F_r$, $g=G_r$, thresholds $\mu,\mu$ and $\ell=1$: $W_\Gamma\subset\operatorname{int}Q_j$, (a) holds because $\Crit_\mu(F_r;Q_j)=\varnothing$, and (b) holds because $\sup_{Q_j}|G_r|<\mu$. It gives components $C_\Gamma\subset\operatorname{int}Q_j$ of $Z(F_r+G_r)=Z(F)$, distinct for distinct $\Gamma$. The tiles have disjoint interiors, so all these components, over all such $j$, are distinct components of $Z(F)$ contained in $S(R)$. Since $Y_j=0$ when $\Crit_\mu(F_r;Q_j)\ne\varnothing$, and $Y_j\ge X_j$, $X_j\le M$, we obtain
+\begin{equation}\label{eq:det}
+N_S(R;F)\ge\sum_{j\in J}Y_j\mathbf 1\bigl[\sup_{Q_j}|G_r|<\mu\bigr]\ge\sum_{j\in J}X_j-MD .
+\end{equation}
+
+\emph{Probabilistic step.} The variables $X_j$ take values in $[0,M]$, have the common mean $\E X$ (stationarity of $F_r$), and $X_j$ is a function of $F_r|_{Q_j}$. For $a\in\{0,\dots,p-1\}^2$ let $J_a=\{j\in J:j\equiv a\bmod p\}$. Distinct $j,k\in J_a$ satisfy $\dist(Q_j,Q_k)\ge(p-1)s\ge4r+s>4r$, so $(X_j)_{j\in J_a}$ are independent. Lemma~\ref{lem:hoeffding} with $P=p^2$ and $t=\eta s^2$ gives
+\[
+\Prob\Bigl\{\sum_{j\in J}X_j\le|J|(\E X-\eta s^2)\Bigr\}\le\exp\Bigl(-\frac{2\eta^2s^4|J|}{p^2M^2}\Bigr).
+\]
+Lemmas~\ref{lem:fewbad} and~\ref{lem:sigma} with $H=G_r$, the squares $Q_j$ and $\mu\sqrt\delta\ge2m_r(s)$ give
+\[
+\Prob\{D\ge\delta|J|\}\le\exp\Bigl(-\frac{\mu^2\delta|J|}{8\sigma_W^2}\Bigr).
+\]
+
+\emph{Conclusion.} Outside these two events, \eqref{eq:det}, Proposition~\ref{prop:mean}, $M\delta=\eta s^2$ and \eqref{eq:tiles} give
+\[
+N_S(R;F)\ge|J|(\E X-\eta s^2)-M\delta|J|\ge|J|s^2(\nu-5\eta)\ge(\nu-5\eta)\vol S(R)-\nu\sqrt2sR\per S ,
+\]
+which is at least $(\nu-\eps)\vol S(R)$ as soon as $R\ge R_2:=\sqrt2\nu s\per S/(3\eta\vol S)$. For $R\ge R_1:=2\sqrt2s\per S/\vol S$, \eqref{eq:tiles} also gives $|J|\ge\vol S(R)/(2s^2)$. Hence for $R\ge R_0:=\max(R_1,R_2)$,
+\[
+\Prob\{N_S(R;F)<(\nu-\eps)\vol S(R)\}\le2e^{-c\vol S(R)},\qquad c=\min\Bigl(\frac{\eta^2s^2}{p^2M^2},\ \frac{\mu^2\eta}{16M\sigma_W^2}\Bigr).
+\]
+The constant $c$ depends only on $\eps$ and $q$, and $R_0$ depends also on $S$.
+\end{proof}
+
+\begin{remark}\label{rem:lower}
+(a) The assumption $\beta>2$ is used only through $\sigma_W<\infty$ in Lemma~\ref{lem:fewbad}; (W1) is used for $C^2$ sample paths, for the stability lemma and for Lemma~\ref{lem:remainder}.
+
+(b) The constant $c(\eps)$ is not explicit: $s$ comes from the unquantified convergence in \cite[Theorem~1]{NS16}, $M$ from the tail of $N_0$, and $\mu$ from the qualitative Lemma~\ref{lem:NS}(b).
+
+(c) The source of the speed $R^2$ is that the tiles interact only through the remainder $G_r$, and $G_r$ is controlled in sup norm on all but a $\delta$-fraction of the tiles at the cost of a single Gaussian concentration inequality. The approaches of \cite{RV19,BMR20} instead pay additive decorrelation errors of order $(\#\text{tiles})^2\sup_{|x|\ge r}|\kappa(x)|$, which for the Bargmann--Fock field forces $r^2\gtrsim R$ and limits the rate to $e^{-cR}$.
+\end{remark}
+
+\section{Proof of Proposition~\ref{prop:optimal}}\label{sec:optimal}
+
+Let $F$ be the Bargmann--Fock field, $K(x)=e^{-|x|^2/2}>0$, $Q_0=[0,1]^2$ and $p_0=\Prob\{\min_{Q_0}F>0\}$. Clearly $p_0\le\Prob\{F(0)>0\}=\frac12$.
+
+\emph{Step 1: $p_0>0$.} Let $h=\mathbf 1_{B(0,1)}$, $e=h/\|h\|_2$ and $g=q*h$, a continuous positive function; let $\gamma=\min_{Q_0}g>0$. Write $\xi=W(e)$, a standard Gaussian variable, and $F^\perp=F-\xi\,(q*e)$; then $F^\perp$ is a continuous Gaussian field independent of $\xi$, because $\E F(x)\xi=(q*e)(x)$. For $t>0$, $F+tg=(\xi+t\|h\|_2)(q*e)+F^\perp$. Since the laws $N(t\|h\|_2,1)$ and $N(0,1)$ are mutually absolutely continuous and $\xi$ is independent of $F^\perp$, the laws of $F+tg$ and $F$ on $C(Q_0)$ are mutually absolutely continuous. Choose $t$ with $\Prob\{\sup_{Q_0}|F|<t\gamma\}>0$; on this event $\min_{Q_0}(F+tg)>0$. Hence $\Prob\{\min_{Q_0}(F+tg)>0\}>0$ and therefore $p_0>0$.
+
+\emph{Step 2: association.} Let $Q_1,\dots,Q_n$ be distinct closed unit squares $z_i+Q_0$, $z_i\in\Z^2$. For $\eta>0$ and $L\in\N$ let $A_i^{L,\eta}=\{F(x)>\eta\text{ for all }x\in Q_i\cap2^{-L}\Z^2\}$. The Gaussian vector $(F(x))_{x\in\bigcup_iQ_i\cap2^{-L}\Z^2}$ has positive covariances, so it is associated by Pitt's theorem \cite{Pit82}, and for the nondecreasing events $A_i^{L,\eta}$ association \cite{EPW67} and stationarity give
+\[
+\Prob\Bigl(\bigcap_iA_i^{L,\eta}\Bigr)\ge\prod_i\Prob(A_i^{L,\eta})\ge\Prob\Bigl\{\min_{Q_0}F>\eta\Bigr\}^n .
+\]
+As $L\to\infty$ the left side decreases to the probability that $F>\eta$ at all dyadic points of $\bigcup_iQ_i$, an event contained in $\{\min_{\bigcup Q_i}F>0\}$ by continuity. Letting then $\eta\downarrow0$ gives $\Prob\{\min_{\bigcup Q_i}F>0\}\ge p_0^n$.
+
+\emph{Step 3: counting.} Let $Q_1,\dots,Q_n$ be the closed unit lattice squares meeting $\bar S(R)$. They cover $\bar S(R)$, have disjoint interiors and diameter $\sqrt2$, so by Lemma~\ref{lem:convex}(a), $n\le\vol(\bar S(R)+\bar B(0,\sqrt2))=\vol S(R)+\sqrt2R\per S+2\pi$. On the event $\{\min_{\bigcup Q_i}F>0\}$ the zero set of $F$ does not meet $S(R)$, so $N_S(R;F)=0$. Since $p_0<1$, Step~2 gives $\Prob\{N_S(R;F)=0\}\ge p_0^n\ge p_0^{\vol S(R)+\sqrt2R\per S+2\pi}$.
+
+\emph{Optimality.} By Lemma~\ref{lem:NS}(a), $\nu>0$. For $0<\eps<\nu$ we have $\{N_S(R;F)=0\}\subset\{N_S(R;F)<(\nu-\eps)\vol S(R)\}$, and for $R\ge1$ the exponent satisfies $\vol S(R)+\sqrt2R\per S+2\pi\le R^2(\vol S+\sqrt2\per S+2\pi)$. \qed
+
+\begin{remark}
+The proof uses only $K\ge0$, $p_0>0$ and stationarity. It applies to every field $q*W$ with (W1)--(W3) and $q*\tilde q\ge0$, where $\tilde q(x)=q(-x)$, provided one replaces $h$ in Step~1 by a function with $q*h>0$ on $Q_0$, for instance $h=\sum_l\tilde q(\cdot-y_l)$ over a fine finite grid $\{y_l\}\subset Q_0$, for which $q*h=\sum_lK(\cdot-y_l)$.
+\end{remark}
+
+\section{The upper tail}\label{sec:upper}
+
+\subsection{Proof of Proposition~\ref{prop:necessary}}
+Let $D=2a+2$ and, for $z\in\Z^2$, $X_z=N(F;\Lambda^\circ(Dz,1))$. By Corollary~\ref{cor:count}(a) and Lemma~\ref{lem:wn}, $X_z$ is a function of $F|_{\Lambda(Dz,1)}$, which is $\cF(\Lambda(Dz,1)+\bar B(0,a))$-measurable. For $z\ne z'$, $\dist(\Lambda(Dz,1),\Lambda(Dz',1))\ge D-1>2a$, so these sets are disjoint and the variables $X_z$ are independent; by stationarity each has the law of $X=N(F;\Lambda^\circ(0,1))$.
+
+Let $I_R=\{z:\Lambda(Dz,D)\subset S(R)\}$. By Lemma~\ref{lem:convex}(b), $|I_R|\ge(\vol S(R)-\sqrt2DR\per S)/D^2\ge\vol S(R)/(2D^2)$ for $R$ large. The open squares $\Lambda^\circ(Dz,1)$, $z\in I_R$, are pairwise disjoint and contained in $S(R)$, so by Corollary~\ref{cor:count}(b), $N_S(R;F)\ge\sum_{z\in J}X_z$ for every $J\subset I_R$.
+
+Let $p_k=\Prob\{X\ge k\}$ and $k_0=4(\nu+\eps)D^2$. Fix $k\ge k_0$ with $p_k>0$, and let $m_R=\lfloor(\nu+\eps)\vol S(R)/k\rfloor+1$. Then $km_R>(\nu+\eps)\vol S(R)$, and $m_R\le\vol S(R)/(4D^2)+1\le|I_R|$ for $R$ large. Choosing $J\subset I_R$ with $|J|=m_R$, we get for all large $R$
+\[
+C_1e^{-c_1R^2}\ge\Prob\{N_S(R;F)>(\nu+\eps)\vol S(R)\}\ge\Prob\{X_z\ge k\text{ for all }z\in J\}=p_k^{m_R}.
+\]
+Hence $\log(1/p_k)\ge(c_1R^2-\log C_1)/m_R\ge(c_1R^2-\log C_1)/((\nu+\eps)R^2\vol S/k+1)$, and letting $R\to\infty$ gives $p_k\le e^{-c'k}$ with $c'=c_1/((\nu+\eps)\vol S)$, for every $k\ge k_0$ (trivially if $p_k=0$). For $k<k_0$, $p_k\le1\le e^{c'k_0}e^{-c'k}$. This proves the proposition with $C'=e^{c'k_0}$. \qed
+
+The proof uses only finite range, stationarity and locality; equivalently, the hypothesis forces $\E e^{\theta X}<\infty$ for some $\theta>0$.
+
+\subsection{Proof of Theorem~\ref{thm:upper}}
+Let $F$ be the Bargmann--Fock field and assume Lemma~U, with $C_U\ge1$. We use two deterministic facts. Let $Q$ be a closed square with integer corners. Every component of $Z(F)$ contained in $Q$ either lies in $\operatorname{int}U_i$ for one unit box $U_i\subset Q$, or meets $\bigcup_{U_i\subset Q}\partial U_i$; in the second case it contains a point of $Z(F)\cap\partial U_i$ for some $U_i\subset Q$, and distinct components contain distinct points. Hence
+\begin{equation}\label{eq:D1}
+N(F;\operatorname{int}Q)\le\sum_{U_i\subset Q}T_i .
+\end{equation}
+Similarly, if closed squares $Q_j$ with disjoint interiors cover $S(R)$, every component of $Z(F)$ contained in $S(R)$ lies in $\operatorname{int}Q_j$ for one $j$, or meets $\bigcup_j\partial Q_j$.
+
+Let $\eps>0$, $\eta=\eps/16$ and $\theta_1=\theta_0/8$. Let $s\ge8$ be an even integer, so that the squares $Q_j=\Lambda(sj,s)$, $Q_j^{+1}=\Lambda(sj,s+2)$ and $Q_j^{+2}=\Lambda(sj,s+4)$, $j\in\Z^2$, have integer corners. The parameters are chosen in the following order.
+\begin{itemize}
+\item[(P1)] $s$ with $s\ge8\log C_U/(\theta_0\eta)$ and $\E N(F;\Lambda^\circ(0,s+4))\le(\nu+\eta)s^2$ (Lemma~\ref{lem:NS}(a) and $(s+4)^2/s^2\to1$).
+\item[(P2)] $M\in\N$ with $M\ge\eta s^2$ and $e^{-\theta_1M}C_U^{(s+4)^2}\le\theta_1\eta s^2/2$.
+\item[(P3)] $\mu\in(0,1]$ with $\Prob\{\Crit_{6\mu}(F;Q_0^{+2})\ne\varnothing\}\le\eta s^2/(4M)$ (Lemma~\ref{lem:NS}(b)); put $\delta=\eta s^2/(3M)\le1$.
+\item[(P4)] $r\ge1$ so large that (Lemmas~\ref{lem:remainder} and~\ref{lem:sigma}) $M\Prob\{\sup_{Q_0^{+2}}|G_r|\ge\mu\}\le\eta s^2$, $\Prob\{\sup_{Q_0^{+2}}|G_r|\ge3\mu\}+\Prob\{\sup_{Q_0^{+2}}|\nabla G_r|\ge3\mu\}\le\eta s^2/(4M)$, and $(\E\sup_{Q_0^{+2}}H^2)^{1/2}\le\mu\sqrt\delta/(2\sqrt2)$ for $H\in\{G_r,\partial_1G_r,\partial_2G_r\}$; then $p=\lceil(4r+4)/s\rceil+2$.
+\end{itemize}
+
+\emph{Decomposition.} Let $J^+=\{j:Q_j\cap\bar S(R)\ne\varnothing\}$. By Lemma~\ref{lem:convex}(b),
+\begin{equation}\label{eq:Jplus}
+\vol S(R)\le|J^+|s^2\le\vol S(R)+\sqrt2sR\per S+2\pi s^2 .
+\end{equation}
+Let $I_{\rm grid}$ be the set of $i$ such that $U_i\subset Q_j$ for some $j\in J^+$ and $U_i$ has an edge on $\partial Q_j$; then $|I_{\rm grid}|\le4s|J^+|$. Each component of $Z(F)$ that meets $\bigcup_j\partial Q_j$ contains a point of $Z(F)\cap\partial U_i$ for some $i\in I_{\rm grid}$. Hence
+\begin{equation}\label{eq:decomp}
+N_S(R;F)\le\sum_{j\in J^+}N(F;\operatorname{int}Q_j)+\sum_{i\in I_{\rm grid}}T_i .
+\end{equation}
+
+\emph{The grid term.} By Markov's inequality, Lemma~U and (P1),
+\[
+\Prob\Bigl\{\sum_{i\in I_{\rm grid}}T_i>\eta s^2|J^+|\Bigr\}\le e^{-\theta_0\eta s^2|J^+|+4s|J^+|\log C_U}\le e^{-\theta_0\eta s^2|J^+|/2}.
+\]
+
+\emph{The tile term.} Let $S_j=\sum_{U_i\subset Q_j^{+2}}T_i$, so that $N(F;\operatorname{int}Q_j)\le S_j$ by \eqref{eq:D1}. Let
+\[
+\Good_j=\{\Crit_{2\mu}(F;Q_j^{+2})=\varnothing\}\cap\{\sup_{Q_j^{+2}}|G_r|<\mu\}\cap\{\sup_{Q_j^{+2}}|\nabla G_r|<\mu\};
+\]
+as in Proposition~\ref{prop:mean}(i), $\Crit_\mu(F_r;Q_j^{+2})=\varnothing$ on $\Good_j$. Let $\tilde Y_j=N(F_r;\operatorname{int}Q_j^{+1})$. On $\Good_j$, Lemma~\ref{lem:stab} with $u=F$, $g=-G_r$, thresholds $2\mu,2\mu$ and $\ell=1$ maps the components of $Z(F)$ contained in $\operatorname{int}Q_j$ injectively to components of $Z(F_r)$ contained in $\operatorname{int}Q_j^{+1}$, so $N(F;\operatorname{int}Q_j)\le\tilde Y_j$. On $\{\Crit_\mu(F_r;Q_j^{+2})=\varnothing\}\cap\{\sup_{Q_j^{+2}}|G_r|<\mu\}$, Lemma~\ref{lem:stab} with $u=F_r$, $g=G_r$, thresholds $\mu,\mu$ and $\ell=1$ maps the components of $Z(F_r)$ contained in $\operatorname{int}Q_j^{+1}$ injectively to components of $Z(F)$ contained in $\operatorname{int}Q_j^{+2}$, so $\tilde Y_j\le N(F;\operatorname{int}Q_j^{+2})\le S_j$. Put
+\[
+\tilde X_j=\min(\tilde Y_j,M)\,\mathbf 1[\Crit_\mu(F_r;Q_j^{+2})=\varnothing],
+\]
+a $[0,M]$-valued function of $F_r|_{Q_j^{+2}}$. Considering separately $\Good_j$ with $\tilde Y_j\le M$, $\Good_j$ with $\tilde Y_j>M$, and $\Good_j^c$, we obtain
+\begin{equation}\label{eq:tile}
+N(F;\operatorname{int}Q_j)\le\tilde X_j+(S_j-M)_++M\,\mathbf 1[\Good_j^c].
+\end{equation}
+
+(a) \emph{The truncated counts.} By the second comparison above, $\E\tilde X_j\le\E N(F;\Lambda^\circ(0,s+4))+M\Prob\{\sup_{Q_0^{+2}}|G_r|\ge\mu\}\le(\nu+2\eta)s^2$ by (P1) and (P4). Distinct $j,k$ in the same residue class modulo $p$ satisfy $\dist(Q_j^{+2},Q_k^{+2})\ge(p-1)s-4>4r$, so Lemma~\ref{lem:hoeffding} (upper bound, $P=p^2$, $t=\eta s^2$) gives
+\[
+\Prob\Bigl\{\sum_{j\in J^+}\tilde X_j\ge|J^+|(\nu+3\eta)s^2\Bigr\}\le\exp\Bigl(-\frac{2\eta^2s^4|J^+|}{p^2M^2}\Bigr).
+\]
+
+(b) \emph{Truncation tails.} Each unit box lies in at most four of the squares $Q_j^{+2}$ (as $s\ge8$). Using $e^{\theta_1(x-M)_+}\le1+e^{\theta_1(x-M)}$ for $x\ge0$, expanding the product, and applying Lemma~U to $I_B=\{i:U_i\subset Q_j^{+2}\text{ for some }j\in B\}$, $|I_B|\le(s+4)^2|B|$, together with $4\theta_1\le\theta_0$ and $T_i\ge0$,
+\[
+\E e^{\theta_1\sum_j(S_j-M)_+}\le\sum_{B\subset J^+}e^{-\theta_1M|B|}\,\E e^{4\theta_1\sum_{i\in I_B}T_i}\le\bigl(1+e^{-\theta_1M}C_U^{(s+4)^2}\bigr)^{|J^+|}\le e^{\theta_1\eta s^2|J^+|/2}
+\]
+by (P2). By Markov's inequality, $\Prob\{\sum_j(S_j-M)_+>\eta s^2|J^+|\}\le e^{-\theta_1\eta s^2|J^+|/2}$.
+
+(c) \emph{Bad tiles.} If $x\in\Crit_{2\mu}(F;Q_j^{+2})$ and $|G_r(x)|,|\nabla G_r(x)|<\mu$, then $x\in\Crit_{3\mu}(F_r;Q_j^{+2})$. Hence $\#\{j:\Good_j^c\}\le\sum_jb_j+D^+$, where $b_j=\mathbf 1[\Crit_{3\mu}(F_r;Q_j^{+2})\ne\varnothing]$ and
+\[
+D^+=\#\{j:\sup_{Q_j^{+2}}|G_r|\ge\mu\}+\sum_{i=1,2}\#\{j:\sup_{Q_j^{+2}}|\partial_iG_r|\ge\mu/\sqrt2\}.
+\]
+In the same way, $\E b_j\le\Prob\{\Crit_{6\mu}(F;Q_0^{+2})\ne\varnothing\}+\Prob\{\sup_{Q_0^{+2}}|G_r|\ge3\mu\}+\Prob\{\sup_{Q_0^{+2}}|\nabla G_r|\ge3\mu\}\le\eta s^2/(2M)$ by (P3) and (P4). The $b_j$ are functions of $F_r|_{Q_j^{+2}}$, so Lemma~\ref{lem:hoeffding} (upper bound, $M=1$, $t=\eta s^2/(2M)$) gives $\Prob\{\sum_jb_j\ge|J^+|\eta s^2/M\}\le\exp(-\eta^2s^4|J^+|/(2p^2M^2))$. Lemmas~\ref{lem:fewbad} and~\ref{lem:sigma}, applied to $H=G_r$, $\partial_1G_r$, $\partial_2G_r$ on the squares $Q_j^{+2}$ with thresholds $\mu$, $\mu/\sqrt2$, $\mu/\sqrt2$ and fraction $\delta$ (admissible by (P4)), give $\Prob\{D^+\ge3\delta|J^+|\}\le3\exp(-\mu^2\delta|J^+|/(16\sigma^2))$, where $\sigma^2$ is the largest of the three variance constants; note $3\delta=\eta s^2/M$.
+
+\emph{Conclusion.} Outside the seven exceptional events above (the grid term; the sum of the $\tilde X_j$; the truncation tails; the sum of the $b_j$; three counts for $D^+$), \eqref{eq:decomp} and \eqref{eq:tile} give
+\[
+N_S(R;F)\le|J^+|(\nu+3\eta)s^2+\eta s^2|J^+|+M\Bigl(\frac{\eta s^2}M+\frac{\eta s^2}M\Bigr)|J^+|+\eta s^2|J^+|=(\nu+7\eta)|J^+|s^2 ,
+\]
+and by \eqref{eq:Jplus} this is at most $(\nu+\eps)\vol S(R)$ for $R$ large, since $7\eta<\eps$. Each exceptional probability is at most $e^{-c_1|J^+|}\le e^{-c_1\vol S(R)/s^2}$, where $c_1>0$ is the smallest of the exponents above divided by $|J^+|$. This proves Theorem~\ref{thm:upper} with $c=c_1/s^2$. \qed
+
+Apart from Lemma~U, the proof uses only the decay of $q$ and $\nabla q$; it never uses the Nazarov--Sodin constant of $F_r$.
+
+\subsection{On Lemma~U}\label{sec:lemmaU}
+Lemma~U combines two statements of different nature: joint exponential moments of the number of zeros of $F$ on the edges of the unit boxes, and joint exponential moments of the number of components contained in the unit boxes. By Proposition~\ref{prop:necessary}, exponential moments of the local count cannot be avoided for finite-range fields; for the Bargmann--Fock field, which is real-analytic, it is natural to expect that both statements hold. For the edges one may try Jensen's formula for the entire functions $\zeta\mapsto F(c+\zeta\tau)$ along the edges, the Borell--TIS inequality for the complexified field, and bounds on the joint density of the values of $F$ at separated points. For the components inside unit boxes we do not know a proof; a natural missing deterministic ingredient would be a bound of the form $N(u;\operatorname{int}U)\le C(1+\log(M_2(u)/\sup_U|u|))^\kappa$ for functions $u$ that extend holomorphically to a complex neighbourhood of size $2$ of $U=[0,1]^2$, where $M_2(u)$ is the supremum of the extension, combined with a joint small-ball estimate for $\sup_{U_i}|F|$ over separated boxes. We have not proved either ingredient, and nothing in this paper depends on them. For fields that are only finitely smooth, Lemma~U may fail, and with it the upper tail at speed $R^2$.
+
+\section{Open problems}\label{sec:open}
+
+\begin{itemize}
+\item[(1)] \emph{The upper tail.} Prove (U) at speed $R^2$ for the Bargmann--Fock field, for instance by proving Lemma~U (Problem~\ref{prob:U}); by Theorem~\ref{thm:upper} this would complete part (a) of the question for this field. For which fields $q*W$ does (U) hold at speed $R^2$? By Proposition~\ref{prop:necessary}, for finite-range fields an exponential tail of the count in a unit box is necessary.
+\item[(2)] \emph{Part (b) of the question.} Exponential concentration for ensembles on compact manifolds that do not consist of eigenfunctions, such as Kostlan's ensemble on $\mathbb S^m$ (rate $e^{-cn^{m/2}}$) or the trigonometric ensemble on the torus, is not addressed here; even the lower tail is open. Kostlan's ensemble has no exact finite-range structure of the kind used in Section~\ref{sec:lower}.
+\item[(3)] \emph{Higher dimensions and other levels.} We expect that the proof of Theorem~\ref{thm:lower} extends to stationary fields $q*W$ on $\R^m$ with enough derivatives of $q$ in $L^2$ and $|q(x)|\le A(1+|x|)^{-\beta}$, $\beta>m$, giving speed $R^m$, and to components of level sets $\{F=t\}$ for which a law of large numbers is available; we have not written out these extensions.
+\item[(4)] \emph{Constants.} Find an explicit lower bound for $c(\eps)$ in Theorem~\ref{thm:lower}, for instance polynomial in $\eps$; this requires a quantitative form of the law of large numbers of \cite{NS16}.
+\end{itemize}
+
+\section*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{BDFZ20}
+
+\bibitem[AT07]{AT07}
+R.~J. Adler and J.~E. Taylor, \emph{Random Fields and Geometry}, Springer Monographs in Mathematics, Springer, New York, 2007.
+
+\bibitem[BDFZ20]{BDFZ20}
+R.~Basu, A.~Dembo, N.~Feldheim, and O.~Zeitouni, \emph{Exponential concentration for zeroes of stationary Gaussian processes}, Int. Math. Res. Not. IMRN \textbf{2020}, no.~23, 9769--9796; arXiv:1709.06760.
+
+\bibitem[BMR20]{BMR20}
+D.~Beliaev, S.~Muirhead, and A.~Rivera, \emph{A covariance formula for topological events of smooth Gaussian fields}, Ann. Probab. \textbf{48} (2020), no.~6, 2845--2893; arXiv:1811.08169.
+
+\bibitem[Bor75]{Bor75}
+C.~Borell, \emph{The Brunn--Minkowski inequality in Gauss space}, Invent. Math. \textbf{30} (1975), 207--216.
+
+\bibitem[EPW67]{EPW67}
+J.~D. Esary, F.~Proschan, and D.~W. Walkup, \emph{Association of random variables, with applications}, Ann. Math. Statist. \textbf{38} (1967), no.~5, 1466--1474.
+
+\bibitem[GT01]{GT01}
+D.~Gilbarg and N.~S. Trudinger, \emph{Elliptic Partial Differential Equations of Second Order}, reprint of the 1998 edition, Classics in Mathematics, Springer, Berlin, 2001.
+
+\bibitem[Hoe63]{Hoe63}
+W.~Hoeffding, \emph{Probability inequalities for sums of bounded random variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), no.~301, 13--30.
+
+\bibitem[Iva26]{Iva26}
+Curated by Paata Ivanisvili, \emph{Exponential concentration of the number of nodal domains of random spherical harmonics: from $\varepsilon^{15}$ to $\varepsilon^{3+\gamma}$}, companion preprint, 2026.
+
+\bibitem[LP26]{LP26}
+M.~E. Lakshmi Priya, \emph{Concentration for the nodal component count of Gaussian Laplace eigenfunctions}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{62} (2026), no.~3, 1926--1968; arXiv:2012.10302.
+
+\bibitem[McA26]{McA26}
+M.~McAuley, \emph{Limit theorems for non-local functionals of smooth Gaussian fields via quasi-association}, arXiv:2601.04002, 2026.
+
+\bibitem[MV20]{MV20}
+S.~Muirhead and H.~Vanneuville, \emph{The sharp phase transition for level set percolation of smooth planar Gaussian fields}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{56} (2020), no.~2, 1358--1390; arXiv:1806.11545.
+
+\bibitem[NS09]{NS09}
+F.~Nazarov and M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer. J. Math. \textbf{131} (2009), no.~5, 1337--1357; arXiv:0706.2409.
+
+\bibitem[NS16]{NS16}
+F.~Nazarov and M.~Sodin, \emph{Asymptotic laws for the spatial distribution and the number of connected components of zero sets of Gaussian random functions}, J. Math. Phys. Anal. Geom. \textbf{12} (2016), no.~3, 205--278; arXiv:1507.02017. Sections, lemmas and pages are cited with the numbering of the arXiv version.
+
+\bibitem[NZ24]{NZ24}
+H.~H. Nguyen and O.~Zeitouni, \emph{Exponential concentration for the number of roots of random trigonometric polynomials}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{60} (2024); arXiv:1912.12051.
+
+\bibitem[Pit82]{Pit82}
+L.~D. Pitt, \emph{Positively correlated normal variables are associated}, Ann. Probab. \textbf{10} (1982), no.~2, 496--499.
+
+\bibitem[Roz17]{Roz17}
+Y.~Rozenshein, \emph{The number of nodal components of arithmetic random waves}, Int. Math. Res. Not. IMRN \textbf{2017}, no.~22, 6990--7027; arXiv:1604.00638.
+
+\bibitem[RV19]{RV19}
+A.~Rivera and H.~Vanneuville, \emph{Quasi-independence for nodal lines}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{55} (2019), no.~3, 1679--1711; arXiv:1711.05009.
+
+\bibitem[Sch14]{Sch14}
+R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd expanded ed., Encyclopedia Math. Appl. \textbf{151}, Cambridge Univ. Press, Cambridge, 2014.
+
+\bibitem[TIS76]{TIS76}
+B.~S. Tsirel'son, I.~A. Ibragimov, and V.~N. Sudakov, \emph{Norms of Gaussian sample functions}, in: Proceedings of the Third Japan--USSR Symposium on Probability Theory (Tashkent, 1975), Lecture Notes in Math. \textbf{550}, Springer, Berlin, 1976, 20--41.
+
+\bibitem[Tsi10]{Tsi10}
+B.~Tsirelson, \emph{Gaussian measures}, lecture notes, Tel Aviv University, Fall 2010.
+
+\end{thebibliography}
+
+\end{document}

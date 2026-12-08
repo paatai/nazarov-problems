@@ -15,6 +15,8 @@
   - [JN2] numbers are those of arXiv:1507.08329v1, checked against `data/src/P104/main.tex` and `data/pdf/P104.txt`:
     Proposition 3.3 (for s ∈ (d−1, d) the only nice reflectionless measure is zero; TeX l. 383, PDF text l. 426),
     Lemma 10.1 (p. 25), Proposition 10.2 and its proof by coordinate tests, Remark 10.3 (arcsine density on a segment).
+    "Nice" is defined in §2 (TeX l. 236): Λ-nice means μ(B(x,r)) ≤ Λr^s for every ball, and nice means Λ-nice for some
+    Λ > 0. Since revision 1, §1.2 says exactly this.
     [JN1] (arXiv:1409.8556v1) is cited without numbers.
 - Answer, with the scope of `targets/reflectionless-products/AUDIT.md` (coordinator's verdict, 2026-12-08 08:09 PT):
   **N060 is PARTIAL (modest).**
@@ -34,20 +36,26 @@
     and Corollary E, new as far as we can tell but elementary); two rigidity statements (Theorem F, Proposition H) and a
     warning example (Proposition G). Mixed slab-and-hyperplane configurations are numerical evidence only (§8.2) and
     appear as Problem 4. Global uniqueness for arbitrary periodic weights appears only as Remark 4.4(b), not claimed.
-- Paper: `main.tex` / `main.pdf`, **20 pp.**, titled "Reflectionless measures for Riesz transforms of codimension smaller
-  than one: product measures" (short title "Reflectionless product measures").
-  - `main.tex` md5 **690cad7f7e1f4907bfd15428962ac43e**, `main.pdf` md5 **dfa7fc120695d11d3f95f74708f55f83**.
+- Paper: `main.tex` / `main.pdf`, revision 1, **20 pp.**, titled "Reflectionless measures for Riesz transforms of
+  codimension smaller than one: product measures" (short title "Reflectionless product measures").
+  - `main.tex` md5 **e35809192222fc94b2c5cf9d10759adf**, `main.pdf` md5 **3df94d5b95085339465a25632bf15b59** (revision 1).
+  - Revision 0 had `main.tex` md5 690cad7f7e1f4907bfd15428962ac43e and `main.pdf` md5 dfa7fc120695d11d3f95f74708f55f83,
+    also 20 pp. Revision 1 applies the three required fixes of the two paper audits (§1.2, the paragraph after
+    Corollary E, Remark 4.4(a)); `REVISIONS.md` lists them with their locations. No statement, proof step or constant
+    changed otherwise, and the numbering is unchanged.
   - The author line is `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (amsart), with no affiliation, address or
     email. `\NoCaseChange` is the LaTeX kernel command; none of the existing papers defines it, and neither does this one.
     The PDF Author is "Curated by Paata Ivanisvili"; Creator and Producer are empty; Title is the paper title. hyperref is
     loaded with `hidelinks` and `hypertexnames=false`. The preamble is that of `paper/phi-symmetric-measures/main.tex`
     (amsart, one shared counter, lettered environments `thmL` and `corL`), plus a lettered `propL` environment, with its own
     notation macros, minus the `question` and `definition` environments (unused here).
-  - Built with four pdflatex passes: no warnings, no undefined references, no over- or underfull boxes. Auxiliary files
-    removed. A rebuild from the same `main.tex` in /tmp gives a PDF that differs only in /CreationDate, /ModDate and /ID.
+  - Built with four pdflatex passes (revision 1 as well): no warnings, no undefined references, no over- or underfull
+    boxes. Auxiliary files removed. A rebuild from the same `main.tex` in /tmp gives a PDF that differs only in
+    /CreationDate, /ModDate and /ID (checked again for revision 1).
   - The only mention of companies or software agents is the required last line before the bibliography (unnumbered
-    Acknowledgments subsection), in the required wording. A search of `main.tex`, the PDF text, `code/` and this file for
-    company, product and lab names finds nothing else.
+    Acknowledgments subsection), in the required wording; revision 1 left it, the author line and the PDF metadata
+    unchanged. A search of `main.tex`, the PDF text, `code/`, `REVISIONS.md` and this file for company, product and lab
+    names finds nothing else.
   - Numbering: the main results are lettered (Theorem A, Proposition B, Theorems C, D, Corollary E, Theorem F,
     Propositions G, H; stated in §1.3, proved in §§2 and 4–7). Everything else is numbered by section with one shared
     counter (equations included); Problems 1–5 are numbered separately. Remark 8.3 and §8.3 share the number 8.3.
@@ -113,7 +121,7 @@ coordinator's verdict). "Hostile only" means VALID in the hostile audit but not 
 | Item | Statement | Source in target files | Status |
 |---|---|---|---|
 | §1.1 | Verbatim quote of [JNRT, §5] (p. 16); paraphrase of [JNRT, Theorem 4.1] (p. 14); JNRT conjecture nothing | `data/src/P111/main.tex` l. 514, `data/pdf/P111.txt`; NOTE §1; hostile §9 (no "conjectur" in the TeX except an unrelated context) | checked against the source |
-| §1.2 | JNRT's definitions; [JN2, Prop. 3.3]; product measures, k, field (1.3), (H1), ℓ_ν | JNRT §§2, 3.2, 3.5, (3.1); NOTE §2; constructor §1 | definitions as in the source; [JN2, Prop. 3.3] checked in P104 (item 5) |
+| §1.2 | JNRT's definitions; [JN2, Prop. 3.3]; product measures, k, field (1.3), (H1), ℓ_ν | JNRT §§2, 3.2, 3.5, (3.1); NOTE §2; constructor §1 | definitions as in the source; [JN2, Prop. 3.3] checked in P104 (item 5). Revision 1: "nice" in [JN2] is exactly μ(B(x,r)) ≤ Λr^s, which m_d violates for large r and the two examples made of hyperplanes for small r (audit 1 F1, audit 2 Fix 1) |
 | Thm A | μ = m_{d−1}⊗ν diffuse; restricted growth ⟺ restricted growth of ν; ⟨R(fμ),1⟩_μ = c_{d,s} ℓ_ν(F) e_d | constructor Thm R; blind H1; hostile §1 | verified; new as far as we can tell, routine |
 | Lemmas 2.4, 2.5, Prop. 2.8 | diffuseness and growth of products; local formulas (2.6), (2.7); the pairing identity | constructor Lemmas 1.0, 1.1, 1.1′, Prop. 1.2; blind H1; hostile | verified |
 | Remark 2.9 | (a) parallel components vanish; (b) rigid motions; (c) translation-invariant measures are products | (a) constructor, blind H1 | (a) verified; (b), (c) elementary additions |
@@ -125,8 +133,8 @@ coordinator's verdict). "Hostile only" means VALID in the hostile audit but not 
 | Lemma 4.2 | S(θ) = Σ n^{−β} sin nθ > 0 on (0, π), integral formula | constructor Lemma 3.5; hostile; F9 | verified |
 | Prop. 4.3 | equally spaced N-periodic weights: k-reflectionless ⟺ w_{j+2} = w_j | constructor Thm 3.4 (lattice-type solutions); hostile | hostile and constructor; blind H4 gave only the dimension bound (item 2) |
 | Thm D | injectivity; Z ∩ U_0 real-analytic of dimension N+1; arithmetic progressions (dimension 3 or 2); N ≥ 3 vs N = 2 | constructor Thm 3.4; blind H4; hostile F3, F9 | verified |
-| Cor. E | no finite list of finitely parametrized (locally Lipschitz, ≤ N parameters) families | constructor Cor. 3.6; hostile F3 | verified with F3; formulation and Hausdorff-measure proof by the writer (item 3) |
-| Remark 4.4 | (a) Theorem C inside Theorem D, examples with w_1 ≠ w_2; (b) global description | (b) hostile F10, §3 | (a) elementary; (b) not claimed, numerics only (item 4) |
+| Cor. E | no finite list of finitely parametrized (locally Lipschitz, ≤ N parameters) families | constructor Cor. 3.6; hostile F3 | verified with F3; formulation and Hausdorff-measure proof by the writer (item 3). Revision 1: the paragraph after it excludes countable lists only with a common bound on the number of parameters (audit 1 F3) |
+| Remark 4.4 | (a) Theorem C inside Theorem D, examples with pairwise distinct weights; (b) global description | (b) hostile F10, §3 | (a) elementary; since revision 1 "pairwise distinct weights" in place of "w_1 ≠ w_2", which does not exclude translates of the measures of Theorem C (audit 1 F2); (b) not claimed, numerics only (item 4) |
 | Lemma 5.1 | Q_ν(g) = 2ℓ_ν(g); for finite ν, Q_ν(g) = 0 for bounded Lipschitz g | constructor Prop. 4.1 Steps 0–1; blind H5 | verified; clamp version from blind H5 |
 | Thm F | finite k-reflectionless ν ≠ 0 is c δ_p (no moment condition); slab ⇒ one hyperplane | constructor Prop. 4.1, Cor. 4.2; blind H5 (stronger); hostile F4, F9 | verified; mechanism of [JN2, Prop. 10.2] |
 | Remark 5.2 | (a) attribution; (b) role of finiteness | hostile F4 | F4 applied |
@@ -160,7 +168,9 @@ coordinator's verdict). "Hostile only" means VALID in the hostile audit but not 
    formulation of Corollary E and its proof by Hausdorff measure; Remark 4.4(a); Lemma 5.1 in the clamp form (following
    blind H5); Remark 6.1(a); Remark 7.1(b); the paragraph after Lemma 8.1, including the statement that a positive answer to
    Problem 3 for measures satisfying (H1) would follow if W_ν had to tend to the constant at a non-atomic end of a gap; the
-   formulations of Problems 1–5; the small-l heuristic in §8.2 (labelled heuristic, not used).
+   formulations of Problems 1–5; the small-l heuristic in §8.2 (labelled heuristic, not used). Revision 1 corrected
+   two of these passages: Remark 4.4(a) (audit 1 F2) and the last sentence of the paragraph after Corollary E (audit 1
+   F3).
 4. **Remark 4.4(b)** (one configuration, up to translation, for every positive periodic weight sequence): the hostile
    audit's observation (F10, sketch in its §3); stated as "not claimed", with the numerics of §8.3(c). Remark 4.4(b) (the
    equations as critical points of a periodic energy with a convex pair potential) and §1.4 (equilibrium equations of a
@@ -212,9 +222,33 @@ routine; Lemma 8.2 is the case N = 1 of Getoor's formula [Ge, Theorem 5.2 and (5
 to us. §1.4 also describes the equations as the equilibrium equations of a periodic system of weighted particles with
 pair interaction −|t|^{1−β}.
 
+## Audit record
+- Before the paper: `targets/reflectionless-products/AUDIT.md` (hostile audit with fixes F1–F10, blind reconstruction
+  H1–H7, coordinator's verdict 2026-12-08 08:09 PT): N060 PARTIAL (modest).
+- Paper audits and revision 1:
+
+| Item | File (md5) | Version | Verdict / result | Required fixes | Optional suggestions |
+|---|---|---|---|---|---|
+| Paper audit 1 | `AUDIT_paper_1.md` (45b7ba058df2feec6d800272d92205f6) | revision 0: `main.tex` 690cad7f…, `main.pdf` dfa7fc12… | **PASS WITH FIXES**: the mathematics is correct and complete; every result stated as proved, including flagged items 1 and 2, verified line by line; independent computations in `code_audit1/`; the nine `code/` outputs reproduced byte for byte; PDF identical after masking dates and /ID | 3 (§9), all wording: F1 (§1.2, the "nice" sentence), F2 (Remark 4.4(a), pairwise distinct weights), F3 (paragraph after Corollary E, a common bound for countable lists) | §10, four remarks |
+| Paper audit 2 | `AUDIT_paper_2.md` (94ba6868f0f4f58f08768a96d4942227) | revision 0: `main.tex` 690cad7f…, `main.pdf` dfa7fc12… | **PASS WITH FIXES**: no error in any statement, proof, constant or numerical claim; analytic core re-derived independently (`code_audit2/`); framing, credits and scope accurate; the nine `code/` outputs reproduced; rebuild identical up to dates and /ID | 1: Fix 1 (§1.2, the "nice" sentence) = F1 | §5 (a)–(c) |
+| Revision 1 | `REVISIONS.md` | `main.tex` e3580919…, `main.pdf` 3df94d5b…, 20 pp. | the three distinct required fixes applied with the auditors' texts verbatim; for §1.2, audit 1's text (reason in `REVISIONS.md`) | F1 = Fix 1, F2, F3 | none applied |
+
+Changes in the paper (revision 1; line numbers of revision 0, unchanged in revision 1):
+1. §1.2, l. 78 (audit 1 F1 and audit 2 Fix 1). The sentence now says that nice in the sense of [JN2] means
+   μ(B(x,r)) ≤ Λr^s for all balls B(x,r) and some Λ > 0, and that m_d violates this bound for large r and the two examples
+   made of hyperplanes for small r. Before, it said "among other things" and "for small r" for all three examples.
+2. Paragraph after Corollary E, l. 186 (audit 1 F3). It now reads "no finite list of such families, and no countable list
+   of such families with a common bound on the number of parameters, contains all reflectionless product measures".
+3. Remark 4.4(a), l. 573 (audit 1 F2). It now uses Theorem D(ii) to obtain configurations near the lattice whose three
+   weights are pairwise distinct, in place of w_1 ≠ w_2. It notes that translations and scalings preserve "two of the three
+   weights in a period are equal", and it gives the weights w = (1, 1.1, 0.95) of the example in §8.3(b).
+
+No statement, proof or constant changed, and the numbering is unchanged. (2.7) moves from p. 6 to p. 7, and §8.2 and
+Lemma 8.2 from p. 17 to p. 18; every other label is on the same page as in revision 0.
+
 ## References
 Nine items. Each DOI was checked against its Crossref record (2026-12-08), and each arXiv identifier and version against
-the arXiv API.
+the arXiv API. Revision 1 did not change the bibliography.
 - [Dy] Fract. Calc. Appl. Anal. 15 (2012), no. 4, 536–555, doi:10.2478/s13540-012-0038-8; arXiv:1103.3387v2 (cited
   numbers refer to this version, as the entry says).
 - [Ge] Trans. Amer. Math. Soc. 101 (1961), no. 1, 75–90, doi:10.1090/S0002-9947-1961-0137148-5.
@@ -231,7 +265,8 @@ the arXiv API.
 ## Reproducibility (`code/`)
 Python 3.12 with mpmath 1.3, numpy and scipy; the output of each script `X.py` is `X_output.txt` next to it (the naming of
 the companion papers); the directory is 88 KB. Evidence only; no proof uses it. Runtimes from one parallel run of all nine
-scripts (wall clock).
+scripts (wall clock). Both paper auditors reran all nine scripts and obtained identical outputs. Revision 1 did not change
+`code/`.
 - `periodic_tools.py` (0.6 s; §8.3(h)): method (B), the absolutely convergent sums of Lemma 3.1(b) with midpoint tails, and
   method (A), the Hurwitz kernel of Lemma 3.6(i) and Corollary 3.7; self-test 4.1e−07 (M = 50), 1.7e−09 (M = 500).
   From `code_hostile/periodic_tools.py`: docstrings (paper numbering, corrected tail order), a second self-test value.
@@ -267,4 +302,6 @@ scripts (wall clock).
   alone 0.906879003218261. From `code_A/slab_atom_check.py`: docstring and labels.
 
 ## Status
-**awaiting two independent paper audits**
+**awaiting confirmation of revision 1 by both paper auditors**
+
+(History) Revision 0 was awaiting two independent paper audits; both returned PASS WITH FIXES.

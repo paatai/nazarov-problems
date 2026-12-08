@@ -1,6 +1,6 @@
 # Status — paper/saw-maximal-paths
 
-**Status: awaiting two independent paper audits.**
+**Status: awaiting confirmation of revision 1 by both paper auditors.**
 
 ## Target and source
 
@@ -38,9 +38,12 @@
 
 ## Paper
 
-- `main.tex` / `main.pdf`, revision 0, **19 pp.**
+- `main.tex` / `main.pdf`, revision 1, **19 pp.** The changes from revision 0 are listed in `REVISIONS.md`.
 - Title: "Maximal self-avoiding paths in random environments: a reduction and a stretched-exponential count".
-- md5:
+- md5 of revision 1:
+  - `main.tex`: `1dbbd7794ca89ec00846f2ab12c8ccb0` (951 lines, 101977 bytes)
+  - `main.pdf`: `2098c6ab4a5c947960aea04965b8824f` (19 pp., 499831 bytes)
+- md5 of revision 0, the version both paper audits read:
   - `main.tex`: `5c31c733159e8ee905f95747d78e1606`
   - `main.pdf`: `618825c75d409b6e9ddd50380af7bc6a`
 - Author line and metadata:
@@ -49,11 +52,12 @@
   - PDF metadata: Author "Curated by Paata Ivanisvili"; Title as above; Creator and Producer empty. The engine banner is
     suppressed (`\pdfsuppressptexinfo=-1`, as in `paper/basin-tails`).
   - hyperref is loaded with `hidelinks,hypertexnames=false`.
-- Build: four pdflatex passes. There are no warnings, no undefined references or citations, and no over- or underfull boxes.
-  The auxiliary files were removed.
+- Build (revision 1): four pdflatex passes in a fresh scratch directory. There are no warnings, no undefined references or
+  citations, and no over- or underfull boxes. No auxiliary files are in the paper directory. The page breaks are those of
+  revision 0.
 - The only mention of companies or software agents is the required last line before the bibliography, in an unnumbered
-  "Acknowledgments" section, in the required wording. A grep of `main.tex`, `STATUS.md` and `code/` finds no other company,
-  product or AI-lab name.
+  "Acknowledgments" section, in the required wording. A grep of `main.tex`, the PDF text, `STATUS.md`, `REVISIONS.md` and
+  `code/` finds no other company, product or AI-lab name.
 - Structure:
   - §1: the question with the verbatim quote; Theorems A, B, C and Corollary 1.3; supporting results; related work and
     novelty; Scope; organisation.
@@ -70,6 +74,32 @@
     directedness).
   - §9: the remaining gap in d = 2 ((Conf), (Fin), (Fat), Proposition 9.1, Remark 9.2, (NM), Table 1).
   - §10: open questions.
+
+## Paper audits
+
+Both audits read revision 0 and returned **PASS WITH FIXES**. Neither found a mathematical error. Both found the scope
+statements, credits, quotation, bibliography, author line, acknowledgment and build correct.
+
+| Audit | File | Scratch code | Verdict | Required fixes |
+|---|---|---|---|---|
+| Paper audit 1 | `AUDIT_paper_1.md` | `code_audit1/` | PASS WITH FIXES | Fix 1 (§1.1, the description of DKNPS Theorem 1); Fix 2 (§9.2, "grows with the box" is false for h = 3) |
+| Paper audit 2 | `AUDIT_paper_2.md` | `code_audit2/` | PASS WITH FIXES | F1 (Remark 8.2, threshold rounded the wrong way); F2 (§9.2, the same point as Fix 2) |
+
+Revision 1 (`REVISIONS.md`) applies the following changes, each with the auditor's exact text:
+- Fix 1;
+- Fix 2 = F2, with audit 1's text; the choice is explained in `REVISIONS.md`;
+- F1, also corrected in item 3 of "Items flagged" below;
+- audit 2's optional O1 (Θ is the support of ν), O2 ("in particular" instead of "equivalently" in Lemma 3.4) and O5
+  (Nakajima's hypothesis that the distribution is useful).
+
+Not applied: audit 2's O3 (it adds a mathematical statement) and O4 (it changes a constant; both audits call it immaterial),
+and audit 1's two optional suggestions. No statement, proof or constant changed.
+
+For the confirmation of revision 1:
+- the six changes, listed with old and new text in `REVISIONS.md`;
+- that nothing else changed: a word-level diff of `main.tex` against revision 0 shows only these six changes, and every page
+  of `main.pdf` ends with the same line as in revision 0;
+- the build: four passes, no warnings or bad boxes, 19 pages.
 
 ## Results, sources and verification status
 
@@ -150,6 +180,9 @@ reconstructions. All verdicts are those of the coordinator in `AUDIT.md`.
 
 ## Items flagged for the paper auditors
 
+These items were flagged for the audits of revision 0, and both audits checked them (audit 2 answers them one by one in its
+§3). Item 3 records the threshold of Remark 8.2 as corrected in revision 1.
+
 1. **Theorem C follows blind D's route, not constructor B's.**
    - It walks along the horizontal axis, detours around closed *-clusters (Timár), loop-erases, and uses ≥ n/100 bumps in the
      first half (Lemma 5.1). DKNPS Theorem 1 is not used.
@@ -176,7 +209,7 @@ reconstructions. All verdicts are those of the coordinator in `AUDIT.md`.
    - Remark 9.2 (trees and lines as regions I).
 
    Remark 8.2 is not a writer's addition: it is constructor A's discussion of S12, with hostile A's sharper threshold
-   μ < 0.94537 (constructor A has μ ≤ 0.93).
+   μ ≤ 0.94536 (the root of ln 2 − H(μ) = ln φ is 0.9453676…; constructor A has μ ≤ 0.93).
 4. **Citations to check.**
    - [DKNPS]: arXiv v1 numbering (see above).
    - [Tim13, Lemma 2 and Theorem 4], with numbering from arXiv:0711.1713v2. Hostile B confirmed the statements.
