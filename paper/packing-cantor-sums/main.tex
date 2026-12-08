@@ -266,3 +266,168 @@ The dimension drop has a direct proof by an exact overlap, which gives Propositi
 and Lemma~\ref{lem:box} applies.
 \end{remark}
 
+\section{Correlation integrals and lower densities}\label{sec:criterion}
+
+\begin{lemma}\label{lem:criterion}
+Let $\nu\ne0$ be a finite Borel measure on $\R$ and $s>0$.
+\begin{enumerate}
+\item[(i)] If $M:=\liminf_{r\to0}r^{-s}\cC_\nu(r)<\infty$, then $\cP^s(\supp\nu)\ge2^{s-2}\nu(\R)^2/M>0$, where the middle term is $+\infty$ if $M=0$.
+\item[(ii)] If $\cP^s(\supp\nu)=0$, then $r^{-s}\cC_\nu(r)\to\infty$ as $r\to0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part (ii) is the contrapositive of (i). For (i), let $M'>M$ and choose $r_i\to0$ with $r_i^{-s}\cC_\nu(r_i)<M'$ for all $i$. The function $h(x)=\liminf_ir_i^{-s}\nu(B(x,r_i))$ is Borel, and by Fatou's lemma and \eqref{eq:corr}, $\int h\dd\nu\le\liminf_ir_i^{-s}\cC_\nu(r_i)\le M'$. By Chebyshev's inequality, the Borel set $G=\{x\in\supp\nu:h(x)<2M'/\nu(\R)\}$ has $\nu(G)\ge\nu(\R)/2$. For $x\in G$,
+\[
+\Theta^s_*(\nu,x)\le\liminf_i\frac{\nu(B(x,r_i))}{(2r_i)^s}=2^{-s}h(x)<\frac{2^{1-s}M'}{\nu(\R)}=:L,
+\]
+so Lemma~\ref{lem:density} gives $\nu(\R)/2\le\nu(G)\le L\,\cP^s(G)\le L\,\cP^s(\supp\nu)$, that is, $\cP^s(\supp\nu)\ge2^{s-2}\nu(\R)^2/M'$. Let $M'\downarrow M$.
+\end{proof}
+
+The lower limit in Lemma~\ref{lem:criterion} may be taken along a geometric sequence. If $0<c<1$ and $c^{n+1}\le r\le c^n$, then, since $\cC_\nu$ is nondecreasing,
+\begin{equation}\label{eq:transfer}
+c^{s}\,(c^{n+1})^{-s}\cC_\nu(c^{n+1})\le r^{-s}\cC_\nu(r)\le c^{-s}\,(c^n)^{-s}\cC_\nu(c^n).
+\end{equation}
+So $\liminf_{r\to0}r^{-s}\cC_\nu(r)$ and $\liminf_nc^{-ns}\cC_\nu(c^n)$ are finite or infinite together, and so are the corresponding upper limits.
+
+\smallskip\noindent\textbf{Overlap counts.} The lower densities of $\nu=\mu_a*\mu_b$ can be read off from a counting function. For $n\ge0$ let $k(n)=\min\{k\ge0:b^k\le a^n\}$, so that $ba^n<b^{k(n)}\le a^n$. Let $\mathcal Q_n$ be the family of the $2^{n+k(n)}$ rectangles $Q=I^a_u\times I^b_v$ with $|u|=n$ and $|v|=k(n)$. They are pairwise disjoint, each has $\eta$-mass $2^{-n-k(n)}=(a^n)^{d_a}(b^{k(n)})^{d_b}\in(\frac12a^{ns},a^{ns}]$, and $\Pi(Q)$ is an interval of length $a^n+b^{k(n)}\le2a^n$. For $p\in C_a\times C_b$ let $M_n(p)$ be the number of $Q\in\mathcal Q_n$ with $\dist(\Pi(Q),\Pi(p))\le a^n$. These are the rectangles of $\mathcal Q_n$ that meet $\Pi^{-1}(B(\Pi(p),a^n))$, and their projections lie in $B(\Pi(p),3a^n)$. Hence
+\begin{equation}\label{eq:overlap}
+\nu\bigl(B(\Pi(p),a^n)\bigr)\le a^{ns}M_n(p)\qquad\text{and}\qquad\nu\bigl(B(\Pi(p),3a^n)\bigr)\ge\tfrac12a^{ns}M_n(p),
+\end{equation}
+and integrating against $\eta$ gives $a^{-ns}\cC_\nu(a^n)\le\int M_n\dd\eta\le2a^{-ns}\cC_\nu(3a^n)$.
+
+\begin{lemma}\label{lem:tight}
+Let $0<a,b<\frac12$ and $s=d_a+d_b$. If there are $L<\infty$ and $c>0$ such that $\eta\{M_n\le L\}\ge c$ for infinitely many $n$, then $\cP^s(C_a+C_b)\ge2^sc/L>0$.
+\end{lemma}
+
+\begin{proof}
+The function $M_n$ is Borel, since each condition $\dist(\Pi(Q),\Pi(p))\le a^n$ defines a closed set of $p$. Since $\eta$ is finite, $\eta\{M_n\le L\text{ for infinitely many }n\}\ge\limsup_n\eta\{M_n\le L\}\ge c$. On this event, \eqref{eq:overlap} gives $\nu(B(\Pi(p),a^n))\le La^{ns}$ for infinitely many $n$, so $\Theta^s_*(\nu,\Pi(p))\le2^{-s}L$. The function $\Theta^s_*(\nu,\cdot)$ is Borel: $r\mapsto\nu(B(x,r))$ is right-continuous, so the lower limit may be taken over rational $r$. Hence $F=\{x\in C_a+C_b:\Theta^s_*(\nu,x)\le2^{-s}L\}$ is a Borel set with $\nu(F)=\eta(\Pi^{-1}F)\ge c$, and Lemma~\ref{lem:density}, applied with every $L'>2^{-s}L$, gives $c\le2^{-s}L\,\cP^s(F)$.
+\end{proof}
+
+By \eqref{eq:overlap}, Lemma~\ref{lem:criterion} and Lemma~\ref{lem:tight}, the packing measure of $C_a+C_b$ is positive as soon as $\liminf_na^{-ns}\cC_\nu(a^n)<\infty$, or, more generally, as soon as $M_n$ does not tend to infinity in $\eta$-probability.
+
+\section{Almost every pair}\label{sec:ae}
+
+\begin{theorem}\label{thm:quant}
+Let $0<a<\frac12$, and let $I=[b_1,b_2]\subset(0,\frac12)$ with $\sigma_+:=d_a+d_{b_2}<1$. Put $c_1=1-2b_2$, fix an integer $m\ge4/c_1$, and for $b\in I$ let
+\[
+\nu_b=\mu_a*(\mu_b\circ S_{b^m}^{-1})\qquad\text{and}\qquad s(b)=d_a+d_b .
+\]
+Then for every $r\in(0,\frac12]$,
+\begin{equation}\label{eq:51}
+\Phi(r):=\int_Ir^{-s(b)}\cC_{\nu_b}(r)\dd b\le C_{a,I,m},
+\end{equation}
+where $C_{a,I,m}<\infty$, given in \eqref{eq:CA}, depends only on $a$, $b_1$, $b_2$ and $m$. Consequently, for Lebesgue-almost every $b\in I$ we have $\liminf_{r\to0}r^{-s(b)}\cC_{\nu_b}(r)<\infty$ and $\cP^{s(b)}(C_a+b^mC_b)>0$, and therefore $\cP^{s(b)}(C_a+C_b)>0$.
+\end{theorem}
+
+The measure $\nu_b$ is the natural measure of $C_a+b^mC_b$, which is a subset of $C_a+C_b$ because $b^mC_b\subset C_b$. Throughout this section $a$, $I$ and $m$ are as in Theorem~\ref{thm:quant}, $A$ and $B_b$ are the difference variables of \S\ref{subsec:diff}, and $J$ and $K$ are their leading indices. By \eqref{eq:corrAB}, $\cC_{\nu_b}(r)=\PP(|A+b^mB_b|\le r)$.
+
+\subsection{Transversality for all pairs of digit sequences}\label{subsec:transv}
+Fix digit sequences $\eps$ and $\eps'$ with $K<\infty$, and put
+\[
+\varphi(b)=A+b^mB_b=A+b^{m+K}h_b\qquad(b\in I).
+\]
+
+\begin{lemma}\label{lem:transv}
+The function $\varphi$ is continuously differentiable and strictly monotone on $I$, and $|\varphi'(b)|\ge c_1(m+K)\,|b^mB_b|$ for $b\in I$.
+\end{lemma}
+
+\begin{proof}
+We have $\varphi'(b)=b^{m+K-1}\bigl[(m+K)h_b+b\,\partial_bh_b\bigr]$. By (F3), $|h_b|\ge1-2b\ge c_1$ and $b|\partial_bh_b|\le2b/(1-b)\le2$. Since $(m+K)c_1\ge mc_1\ge4$, the bracket has the sign of $h_b$ and modulus at least $(m+K)c_1-2\ge(m+K)c_1/2$. The sign of $h_b$ is that of $\eps'_K$, so $\varphi'$ has constant sign on $I$ and $\varphi$ is strictly monotone. Finally $b^{m+K-1}\ge b^{m+K}|h_b|/b=|b^mB_b|/b\ge2|b^mB_b|$.
+\end{proof}
+
+Lemma~\ref{lem:transv} is the only place where $m\ge4/c_1$ is used.
+
+\begin{lemma}\label{lem:interval}
+Let $r>0$ and $|A|\ge2r$. Then $S=\{b\in I:|\varphi(b)|\le r\}$ is a closed interval, possibly empty, with
+\[
+\Leb(S)\le\frac{4r}{c_1(m+K)|A|},
+\]
+and $S\subset T_K(A)$, where for $k\ge0$
+\[
+T_k(A)=\Bigl\{b\in I:\ \tfrac12|A|\le b^{m+k}\le\frac{3|A|}{2c_1}\Bigr\}.
+\]
+\end{lemma}
+
+\begin{proof}
+$S$ is a closed interval because $\varphi$ is continuous and monotone. For $b\in S$ the number $|b^mB_b|=|\varphi(b)-A|$ lies between $|A|-r\ge|A|/2$ and $|A|+r\le3|A|/2$. By Lemma~\ref{lem:transv}, $|\varphi'|\ge c_1(m+K)|A|/2$ on $S$, and since $\varphi(S)\subset[-r,r]$, the mean value theorem gives $\Leb(S)\,c_1(m+K)|A|/2\le2r$. Moreover, by (F3), $b^{m+K}\ge b^{m+K}|h_b|=|b^mB_b|\ge|A|/2$ and $c_1b^{m+K}\le|b^mB_b|\le3|A|/2$ for $b\in S$.
+\end{proof}
+
+\subsection{Counting the admissible leading indices}\label{subsec:count}
+Let $\ell_i=\log(1/b_i)$ for $i=1,2$, so that $\ell_1>\ell_2>\log2$, and let $C_3=3/(2c_1)$.
+
+\begin{lemma}\label{lem:count}
+For every $A$ with $0<|A|\le1$,
+\[
+\sum_{k\ge0:\ T_k(A)\ne\emptyset}\frac1{m+k}\le C_4:=\frac{\ell_1}{\ell_2}\Bigl(1+\frac{\log2+\ell_2+\log C_3}{m\ell_1}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $N=m+k$ and $\Lambda=\log(1/|A|)\ge0$. If $T_k(A)\ne\emptyset$, then $b_2^N\ge|A|/2$ and $b_1^N\le C_3|A|$, that is, $N\in[N_0,N_1]$ with $N_0=\max\{m,(\Lambda-\log C_3)/\ell_1\}$ and $N_1=(\Lambda+\log2)/\ell_2$. There are at most $N_1-N_0+1$ such integers $N$, and each term is at most $1/N_0$, so the sum is at most $(N_1+1)/N_0$. If $(\Lambda-\log C_3)/\ell_1\ge m$, then, since $\log C_3>0$,
+\[
+\frac{N_1+1}{N_0}=\frac{\ell_1}{\ell_2}\cdot\frac{\Lambda+\log2+\ell_2}{\Lambda-\log C_3}=\frac{\ell_1}{\ell_2}\Bigl(1+\frac{\log2+\ell_2+\log C_3}{\Lambda-\log C_3}\Bigr)\le C_4 .
+\]
+Otherwise $N_0=m$ and $\Lambda<\log C_3+m\ell_1$, so $(N_1+1)/m<(\log C_3+m\ell_1+\log2+\ell_2)/(m\ell_2)=C_4$.
+\end{proof}
+
+\subsection{Proof of the integral bound}\label{subsec:proof51}
+Let $d_+=d_{b_2}=\max_{b\in I}d_b$, so that $\sigma_+=d_a+d_+$, and let $C_2=3/(2c_1b_1^m)\ge1$. By Tonelli's theorem,
+\[
+\Phi(r)=\EE\int_I\one\{|A+b^mB_b|\le r\}\,r^{-s(b)}\dd b ;
+\]
+the integrand is a Borel function of $(b,\eps,\eps')$, because $(b,\eps,\eps')\mapsto A+b^mB_b$ is continuous. We split $\Phi=\Phi_1+\Phi_2$ according to whether $|A|<2r$ or $|A|\ge2r$.
+
+\emph{The part $\Phi_1$.} If $|A|<2r$ and $|A+b^mB_b|\le r$, then $c_1b^{m+K}\le|b^mB_b|<3r$ by (F3). For fixed $b$ the variables $A$ and $B_b$ are independent, so (F1) and (F2) give
+\[
+\PP\bigl(|A|<2r,\ |A+b^mB_b|\le r\bigr)\le\PP\Bigl(a^J<\frac{2r}{1-2a}\Bigr)\,\PP\Bigl(b^K<\frac{3r}{c_1b^m}\Bigr)\le\Bigl(\frac{2}{1-2a}\Bigr)^{d_a}\Bigl(\frac{3}{c_1b^m}\Bigr)^{d_b}r^{s(b)}.
+\]
+Both bases are at least $1$ and both exponents are at most $1$, so
+\[
+\Phi_1\le\int_I\Bigl(\frac{2}{1-2a}\Bigr)^{d_a}\Bigl(\frac{3}{c_1b^m}\Bigr)^{d_b}\dd b\le\frac{6|I|}{(1-2a)c_1b_1^m}.
+\]
+
+\emph{The part $\Phi_2$.} Fix $\eps$ with $|A|\ge2r$; then $0<|A|\le1$. Condition on $K=k$, an event of probability $2^{-k-1}$. For every $\eps'$ with $K=k$, Lemma~\ref{lem:interval} shows that the set of $b\in I$ with $|A+b^mB_b|\le r$ lies in $T_k(A)$ and has length at most $4r/(c_1(m+k)|A|)$. For $b\in T_k(A)$ we have $b^k\le3|A|/(2c_1b^m)\le C_2|A|$, and the identity $2^{-k}=(b^k)^{d_b}$ gives
+\[
+2^{-k}r^{-s(b)}=r^{-d_a}\Bigl(\frac{b^k}{r}\Bigr)^{d_b}\le r^{-d_a}\Bigl(\frac{C_2|A|}{r}\Bigr)^{d_+},
+\]
+because $C_2|A|/r\ge2C_2\ge1$ and $d_b\le d_+$. Writing $\EE_{\eps'}$ for the expectation over $\eps'$, Lemma~\ref{lem:count} gives
+\[
+\EE_{\eps'}\int_I\one\{|A+b^mB_b|\le r\}\,r^{-s(b)}\dd b\le\sum_{k:\,T_k(A)\ne\emptyset}\frac12\cdot\frac{4r}{c_1(m+k)|A|}\cdot r^{-d_a}\Bigl(\frac{C_2|A|}{r}\Bigr)^{d_+}\le\frac{2C_2^{d_+}C_4}{c_1}\Bigl(\frac{r}{|A|}\Bigr)^{1-d_+}r^{-d_a}.
+\]
+Now average over $\eps$. On the event $\{J=j,\ |A|\ge2r\}$ we have $a^j\ge|A|\ge\max\{2r,(1-2a)a^j\}$ by (F1); in particular $j\le j_r:=\max\{j\ge0:a^j\ge2r\}$, which exists because $r\le\frac12$. With $2^{-j}=a^{jd_a}$ we get
+\[
+\EE\Bigl[\Bigl(\frac r{|A|}\Bigr)^{1-d_+};\ |A|\ge2r\Bigr]\le\frac1{1-2a}\sum_{j=0}^{j_r}2^{-j-1}\Bigl(\frac r{a^j}\Bigr)^{1-d_+}=\frac{r^{1-d_+}}{2(1-2a)}\sum_{j=0}^{j_r}a^{-j(1-\sigma_+)} .
+\]
+Since $\sigma_+<1$, the geometric sum is at most $a^{-j_r(1-\sigma_+)}/(1-a^{1-\sigma_+})$, and $a^{-j_r}\le1/(2r)$. So the left side is at most $r^{1-d_+}(2r)^{-(1-\sigma_+)}/(2(1-2a)(1-a^{1-\sigma_+}))\le r^{d_a}/(2(1-2a)(1-a^{1-\sigma_+}))$, and
+\[
+\Phi_2\le\frac{C_2^{d_+}C_4}{c_1(1-2a)(1-a^{1-\sigma_+})}.
+\]
+Adding the two parts proves \eqref{eq:51} with
+\begin{equation}\label{eq:CA}
+C_{a,I,m}=\frac{6|I|}{(1-2a)c_1b_1^m}+\frac{C_2^{d_+}C_4}{c_1(1-2a)(1-a^{1-\sigma_+})},\qquad C_2=\frac{3}{2c_1b_1^m}.
+\end{equation}
+
+\subsection{Proof of Theorem~\ref{thm:A}}\label{subsec:proofA}
+We first prove the second part of Theorem~\ref{thm:quant}. For fixed $r>0$ the function $b\mapsto\cC_{\nu_b}(r)=\PP(|A+b^mB_b|\le r)$ is upper semicontinuous on $I$: if $b_n\to b$, then $\limsup_n\one\{|A+b_n^mB_{b_n}|\le r\}\le\one\{|A+b^mB_b|\le r\}$ pointwise, and the reverse Fatou lemma applies. Let $r_i=2^{-i}$ and $F_i(b)=r_i^{-s(b)}\cC_{\nu_b}(r_i)$ for $i\ge1$; these are Borel functions on $I$. By Fatou's lemma and \eqref{eq:51}, $\int_I\liminf_iF_i\dd b\le C_{a,I,m}$, so $\liminf_iF_i(b)<\infty$ for almost every $b\in I$. For such $b$, Lemma~\ref{lem:criterion}(i), applied to the probability measure $\nu_b$, gives $\cP^{s(b)}(\supp\nu_b)>0$, and $\supp\nu_b=C_a+b^mC_b\subset C_a+C_b$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+(i) Let $b^*=b^*(a)$; then $b^*<\frac12$ and $d_a+d_{b^*}=1$. For $j\ge3$ let $I_j=[b^*/j,(1-1/j)b^*]$ and $m_j=\lceil4/(1-2(1-1/j)b^*)\rceil$. Each $I_j$, with $m=m_j$, satisfies the hypotheses of Theorem~\ref{thm:quant}, because $d_a+d_{(1-1/j)b^*}<1$, and the intervals $I_j$ cover $(0,b^*)$. So the set of $b\in(0,b^*)$ with $\cP^{d_a+d_b}(C_a+C_b)=0$ is contained in a countable union of null sets.
+
+(ii) Let $D=\{(a,b)\in(0,\frac12)^2:d_a+d_b<1\}$, an open set. For $(a,b)\in D$ and $m\ge1$ let $\nu^{(m)}_{a,b}=\mu_a*(\mu_b\circ S_{b^m}^{-1})$ and
+\[
+\Psi_m(a,b)=\liminf_{i\to\infty}2^{i(d_a+d_b)}\cC_{\nu^{(m)}_{a,b}}(2^{-i}).
+\]
+As above, $(a,b)\mapsto\cC_{\nu^{(m)}_{a,b}}(r)$ is upper semicontinuous on $D$, because $(a,b,\eps,\eps')\mapsto A+b^mB_b$ is continuous, where $A$ now depends on $a$. So $\Psi_m$ is Borel, and so is $Z=\{(a,b)\in D:\Psi_m(a,b)=\infty\text{ for every }m\ge1\}$. If $(a,b)\in D\setminus Z$, then $\Psi_m(a,b)<\infty$ for some $m$, and Lemma~\ref{lem:criterion}(i) gives $\cP^{d_a+d_b}(C_a+b^mC_b)>0$, hence $\cP^{d_a+d_b}(C_a+C_b)>0$. So the exceptional set is contained in $Z$. For fixed $a$, with $I_j$ and $m_j$ as in (i), the section $\{b:(a,b)\in Z\}$ is contained in $\bigcup_j\{b\in I_j:\Psi_{m_j}(a,b)=\infty\}$, which is a null set by the second part of Theorem~\ref{thm:quant}. By Tonelli's theorem, $\Leb^2(Z)=0$.
+\end{proof}
+
+Since $C_a+C_b=C_b+C_a$, Theorem~\ref{thm:A}(i) also holds with the roles of $a$ and $b$ exchanged.
+
+\begin{remark}\label{rem:m0}
+The subset $C_a+b^mC_b$ is needed: without the factor $b^m$, Lemma~\ref{lem:transv} fails. For instance, if $\eps'_j=1$ for all $j$, then $B_b=1$ for every $b$, and $A+B_b$ does not depend on $b$. The factor $b^m$ makes the family transversal for every pair of digit sequences, at the price of a constant $C_{a,I,m}$ that grows exponentially in $m$, which is harmless for a lower bound.
+\end{remark}
+
+\begin{remark}\label{rem:lambda}
+For a fixed pair with $s=d_a+d_b<1$, let $G$ be the set of $\lambda>0$ with $\cP^s(C_a+\lambda C_b)>0$. The measure $\eta$ is Ahlfors-regular of dimension $s$ \cite[\S2.1]{NPS}, so $\cH^s(C_a\times C_b)>0$, and $C_a+\lambda C_b$ is a similar copy of the orthogonal projection of $C_a\times C_b$ to the line spanned by $(1,\lambda)$. So the projection theorem of \cite{PSS} (see \cite[\S2]{Ma04}) shows that $G$ has full measure in $(0,\infty)$. Moreover $G$ is invariant under multiplication by $a^{\pm1}$ and $b^{\pm1}$. Indeed, $a(C_a+\lambda C_b)\subset C_a+a\lambda C_b$ and $C_a+\lambda C_b\subset C_a+(\lambda/b)C_b$, so $\lambda\in G$ implies $a\lambda,\lambda/b\in G$. Conversely, $C_a+\lambda C_b$ is the union of two translates of $aC_a+\lambda C_b=a(C_a+(\lambda/a)C_b)$, and also of two translates of $C_a+\lambda bC_b$, so $\lambda\in G$ implies $\lambda/a,\lambda b\in G$. For irrational $\theta$ the multiplicative group generated by $a$ and $b$ is dense in $(0,\infty)$, but a set of full measure that is invariant under this group need not contain $1$; so this does not decide the question.
+\end{remark}
+

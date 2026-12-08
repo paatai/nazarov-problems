@@ -69,7 +69,84 @@ For every such (reasonably non-degenerate) $\varphi$, every locally finite $\var
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- the question is answered.
+
+\begin{quote}
+\textbf{Answer: no in every dimension $d\ge2$, for every admissible $\varphi$; yes on the line, for every cut-off.} Call $\varphi$
+\emph{admissible} if it is as in the precise restatement, and let $\mathfrak F$ be the larger class of bounded Borel functions
+$\varphi\colon[0,\infty)\to[0,\infty)$ for which there is $b>0$ with $\varphi>0$ on $[0,b)$ and $\varphi=0$ on $(b,\infty)$; it contains Mattila's
+$\chi_{[0,1)}$. Write $\mathcal J_d$ for the class of measures $\sum_{x\in E}f(x)\mathcal H^k|_{V+x}$ of the conjecture, and call $x$ a
+\emph{symmetric point} of $\mu$ if $\int_{B(x,r)}(x-y)\,d\mu(y)=0$ for every $r>0$; so $\mu$ is symmetric in Mattila's sense if every point of
+$\operatorname{supp}\mu$ is a symmetric point. Measures are locally finite and may have atoms, and no growth condition is assumed unless stated.
+\begin{itemize}
+\item[(A)] \emph{The line.} Let $\varphi\in\mathfrak F$. A nonzero measure $\mu$ on $\R$ is $\varphi$-symmetric if and only if $\mu=c\,\delta_p$, or
+$\mu=c\,\mathcal H^1$, or $\mu=\sum_{n\in\Z}w_n\delta_{p+nh}$ with $h>0$ and $w_{n+2}=w_n>0$ for all $n$ (where $c>0$ and $p\in\R$). Those with
+$0\in\operatorname{supp}\mu$ are exactly the members of $\mathcal J_1$ with $0\in\operatorname{supp}\mu$: the conjecture holds for $d=1$, for every
+$\varphi\in\mathfrak F$ and without any growth condition.
+\item[(B)] \emph{The plane: honeycomb and three-coset lattices.} Let $A=\Z\omega_1+\Z\omega_2$ with $\omega_1=(1,0)$ and
+$\omega_2=(\frac12,\frac{\sqrt3}2)$, let $v=\frac13(\omega_1+\omega_2)$, and for weights $w_0,w_1,w_2\ge0$, not all zero, let
+$\mu_w=\sum_{j=0}^2w_j\sum_{a\in A}\delta_{a+jv}$: the triangular lattice $A+\Z v$ with weights constant on the three cosets of its index-$3$
+sublattice $A$. Each $\mu_w$ is symmetric in Mattila's sense and $\varphi$-symmetric for every bounded Borel function $\varphi$ with bounded support. A
+translate of $\mu_w$ with $0$ in its support belongs to $\mathcal J_2$ if and only if $w_0=w_1=w_2$ or exactly two of the weights vanish. In
+particular the counting measure of the vertex set of the regular hexagonal tiling, $\mu_{(1,1,0)}$, satisfies $\mu(B(0,R))\le CR^2$ and is a
+counterexample for every admissible $\varphi$.
+\item[(C)] \emph{Every dimension $d\ge2$.} Let $w_0,w_1,w_2$ be not all equal, with at least two of them positive. On $\R^d=\R^2\times\R^{d-2}$
+the measures $\mu_w\otimes\sum_{z\in\Z^{d-2}}\delta_z$ (discrete) and, for $d\ge3$, $\mu_w\otimes\mathcal H^{d-2}$ (without atoms) are
+$\varphi$-symmetric for every bounded Borel $\varphi$ with bounded support and satisfy $\mu(B(0,R))\le CR^d$, but no translate of them with $0$ in
+the support belongs to $\mathcal J_d$. So the expectation fails in every dimension $d\ge2$ and for every admissible $\varphi$, even under power
+growth and, for $d\ge3$, for measures without atoms. Since these measures are also symmetric in Mattila's sense, the discrete symmetric measures
+are not all of the form $\mathcal J_d$ either.
+\item[(D)] \emph{Discrete measures and isolated points.} Let $\varphi\in\mathfrak F$, and let $x\in\R^d$ satisfy
+$\int(x-y)\varphi(|x-y|/t)\,d\mu(y)=0$ for every $t>0$. If, for some $\varepsilon>0$, $\int_{B(x,r)}(x-y)\,d\mu(y)=0$ for all $r\in(0,\varepsilon]$
+(for instance, if $x$ is an isolated point of $\operatorname{supp}\mu$), then $x$ is a symmetric point. Consequently a measure
+$\sum_{y\in S}w_y\delta_y$ with $w_y>0$ and $S$ locally finite is $\varphi$-symmetric if and only if it is symmetric in Mattila's sense, if and only
+if $\sum_{y\in S,\,|y-x|=r}w_y(x-y)=0$ for all $x\in S$ and $r>0$. For discrete measures the conjecture is therefore the description of the
+discrete symmetric measures, the same problem for every $\varphi\in\mathfrak F$, and this description is open already in the plane. Moreover, a
+$\varphi$-symmetric measure with bounded support is a point mass, and if a connected open set $U$ lies in the support of a $\varphi$-symmetric
+measure $\mu$, then $\mu|_U=c\,\mathcal H^d|_U$ for some $c>0$.
+\item[(E)] \emph{Growth below $R^2$.} Let $\varphi$ be admissible, let $\mu\ne0$ be $\varphi$-symmetric on $\R^d$, and suppose that
+$\liminf_{R\to\infty}R^{-s}\mu(B(x_0,R))<\infty$ for some $x_0\in\operatorname{supp}\mu$ and $s\ge0$. Then $\operatorname{supp}\mu$ lies in an affine
+subspace of dimension at most $s$. If $s<2$, it lies in a line $L$, $\mu$ is one of the measures of (A) on $L$, and $\mu\in\mathcal J_d$ if
+$0\in\operatorname{supp}\mu$. By (B), $s<2$ cannot be replaced by $s=2$.
+\item[(F)] \emph{The plane under Gaussian growth.} Let $\varphi$ be admissible, and let $\mu$ be $\varphi$-symmetric on $\R^2$ with
+$\mu(B(0,R))\le Ce^{AR^2}$ for $R\ge1$. Then $\mu$ is symmetric in Mattila's sense. Combined with Mattila's description of the symmetric measures in the
+plane \cite{Mat95}, used as stated in \cite[p.~283]{MatBook} and \cite[\S1]{Vil21}, this gives: a $\varphi$-symmetric measure on $\R^2$ with
+Gaussian growth and without atoms is $c\,\mathcal H^2$, $c\,\mathcal H^1|_L$ for a line $L$, or
+$\sum_{m\in\Z}\bigl(a\,\mathcal H^1|_{L+2mu}+b\,\mathcal H^1|_{L+(2m+1)u}\bigr)$ for a line $L$, a vector $u\ne0$ orthogonal to $L$ and $a,b>0$, so a
+translate of it lies in $\mathcal J_2$. Under Gaussian growth, a planar counterexample must therefore have atoms.
+\end{itemize}
+
+\emph{Proof in brief.} For (B), the rotation by $2\pi/3$ about a point $x$ of $A+\Z v$ maps each coset $A+jv$ onto itself, so it preserves $\mu_w$,
+and $\int(x-y)\varphi(|x-y|/t)\,d\mu_w(y)$ is a vector fixed by a rotation without fixed vectors, hence $0$. Members of $\mathcal J_d$ are invariant
+under the point reflection about each point of their support, and $\mu_w$ is not, unless its weights are as stated. (C) follows from (B) by a
+product lemma. On the line, a sign argument at the extreme point of a one-sided support gives a point mass, a gap in the support propagates and
+forces an arithmetic progression with two alternating weights, and a support equal to $\R$ gives $c\,\mathcal H^1$ by the last statement of (D),
+which is proved by a local argument at small scales. The first statement of (D) is Titchmarsh's convolution theorem (the theorem of supports) in
+logarithmic coordinates: $t\mapsto\int(x-y)\varphi(|x-y|/t)\,d\mu(y)$ is a multiplicative convolution of $\varphi$ with the vector-valued measure
+$\rho_x(I)=\int_{\{y:\,|x-y|\in I\}}(x-y)\,d\mu(y)$ on $(0,\infty)$, so the vanishing of $\rho_x$ on $(0,\varepsilon)$ spreads to all of $(0,\infty)$.
+(E) combines the maximal-growth lemma of \cite{JNT18} (if the support spans a $k$-dimensional space, then $\mu(B(0,R))$ grows faster than
+$R^{k-\varepsilon}$), whose proof needs no growth hypothesis, with (A). For (F), the real-analytic function from the proof of the flatness lemma of
+\cite{JNT18} is kept, its Fourier step, which needs a tempered measure, is replaced by a dilation argument that works under Gaussian growth, and a
+Baire-category argument with a supporting half-plane at points of non-zero curvature of the zero set shows that every point of the support is a
+symmetric point.
+
+\emph{Credit.} For $\varphi=\chi_{[0,1)}$, (A) is due to Mattila: it is an exercise in his book \cite[Chapter~20, Exercise~2]{MatBook} and is
+contained in the proof of \cite[Lemma~3.6]{Mat95}; for general $\varphi\in\mathfrak F$ it is new as far as we can tell, but routine. In odd
+dimensions $d\ge3$, discrete symmetric measures outside $\mathcal J_d$, such as the counting measure of the diamond structure, follow from
+Coulangeon--Sch\"urmann \cite[Proposition~6.1 with Theorem~4.3]{CS21}, where no connection with symmetric measures or with this question is made.
+The planar examples of (B), the examples without atoms of (C), and the resulting answer are new as far as we can tell, and elementary; that every
+vertex of the honeycomb is in equilibrium under every radial pair interaction is folklore in physics. (D) is new as far as we can tell (short), (E)
+is a routine consequence of the maximal-growth lemma of \cite{JNT18}, and (F) is new as far as we can tell and is the main new technical result.
+
+\noindent\emph{Still open:} the full structure problem for $d\ge2$, in particular the description of the discrete symmetric measures in the plane
+(Mattila's open problem, which by (D) is the conjecture for discrete measures and by (B) has members outside $\mathcal J_2$), whether every
+$\varphi$-symmetric measure on $\R^2$ is symmetric in Mattila's sense without a growth hypothesis, and the non-discrete $\varphi$-symmetric measures in
+dimensions $d\ge3$, where the planar argument of (F) has no analogue.
+\end{quote}
+
+{\raggedright
+Audit record: \texttt{targets/phi-symmetric-measures/AUDIT.md}.\\
+Paper: in preparation (\texttt{paper/phi-symmetric-measures/}).\par}
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{JNT18} B.~Jaye, F.~Nazarov, X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv.\ Math.\ \textbf{339} (2018), 60--112; arXiv:1612.04754.
@@ -78,5 +155,7 @@ No progress yet.
 \bibitem{MP95} P.~Mattila, D.~Preiss, \emph{Rectifiable measures in $\R^n$ and existence of principal values for singular integrals}, J.\ London Math.\ Soc.\ (2) \textbf{52} (1995), no.~3, 482--496.
 \bibitem{Vil21} M.~Villa, \emph{$\Omega$-symmetric measures and related singular integrals}, Rev.\ Mat.\ Iberoam.\ \textbf{37} (2021), no.~5, 1669--1715. DOI~10.4171/rmi/1245.
 \bibitem{Mat23} P.~Mattila, \emph{Rectifiability; a survey}, London Math.\ Soc.\ Lecture Note Ser.\ \textbf{483}, Cambridge Univ.\ Press, 2023; arXiv:2112.00540.
+\bibitem{MatBook} P.~Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces}, Cambridge Stud.\ Adv.\ Math.\ \textbf{44}, Cambridge Univ.\ Press, 1995.
+\bibitem{CS21} R.~Coulangeon, A.~Sch\"urmann, \emph{Local energy optimality of periodic sets}, Commun.\ Number Theory Phys.\ \textbf{15} (2021), no.~3, 489--516; arXiv:1802.02072 (numbering as in v1).
 \end{thebibliography}
 \end{document}
