@@ -296,4 +296,4 @@ Both independent paper audits of revision 0 passed the paper with fixes. Neither
    trivial. The paper states the restriction (Theorem 1.4(a), and since revision 1 also the abstract).
 
 ## Status
-**revision 1 — awaiting confirmation by both paper auditors**
+**FINAL** (2026-12-08 15:56 PT; passed two independent paper audits: both PASS WITH FIXES on revision 0, and both confirmed revision 1 with PASS — `AUDIT_paper_1.md` and `AUDIT_paper_2.md`, sections "Confirmation round (revision 1)"; revision 1: `main.tex` md5 c20309c00fe36f407fc6477ae105fd59, `main.pdf` md5 546ed67c61ef1d2f2f2f11aa73783fb4, 12 pp., commit ced3116a). (History) revision 1 was awaiting confirmation by both paper auditors

@@ -734,3 +734,4 @@
 - 2026-12-08 15:49 PT — **N099 second pass VERIFIED** (hostile + blind): conical almost monotonicity (the paper's Problem 2) and uniform boundedness of the doubling index for stratified uniformly Dini-conical domains. N099 partial (stronger). Paper v2 and sheet sync launched.
 - 2026-12-08 15:49 PT — gradient-curve-tail (N064): both confirmations of version 2, revision 1 PASS → paper version 2 FINAL (23 pp.; Theorem D). N080 blind reconstruction B VALID (κ* ≤ 3).
 - 2026-12-08 15:55 PT — **N151 VERIFIED, partial (modest, negative)**: the two-step real-variable method cannot prove the Beurling–Malliavin energy theorem (finite-energy weights without the required majorants; new as far as we can tell); a one-sided extension of Vasilyev's class (known in substance).
+- 2026-12-08 15:56 PT — sublevel-logarithmic-potentials (N146): both confirmations of revision 1 PASS → paper FINAL (12 pp.). 81 final papers.

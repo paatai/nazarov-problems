@@ -408,3 +408,91 @@ overstated.
 - **Scripts.** The three scripts of `code/` were rerun on a copy in `/tmp` (`nice -n 10`, one thread, about 20 s in total).
   The outputs are byte-identical to `check_preliminaries_output.txt`, `check_lower_bound_output.txt` and
   `check_examples_output.txt`.
+
+## Confirmation round (revision 1)
+
+- Revision 1, commit ced3116a.
+- md5 checked, in the working tree and in the commit: `main.tex` c20309c00fe36f407fc6477ae105fd59 and `main.pdf`
+  546ed67c61ef1d2f2f2f11aa73783fb4. Both match.
+- Read: `REVISIONS.md`, and `git diff 44485466 ced3116a` for `main.tex` only. The other auditor's report was not opened.
+- Files checked in this round were kept in `/tmp`; no file other than this report was edited.
+
+### Verdict: PASS
+
+The required fix is applied correctly. Every other change is correct and introduces no error and no overclaim. The build,
+metadata, author line, acknowledgment and scripts are all in order. No problem remains.
+
+### 1. Required fix and adopted suggestions
+- **F1 (required): applied.** Remark 6.2 now has the title "the route suggested in [BNS]; a sketch" (new l. 474). It ends
+  "We only outline this argument; the details are not given, and nothing in this paper depends on this remark." (new l. 475;
+  PDF p. 11). This differs from my text only in "it" → "this argument". Remark 6.1 is also titled "a second proof; a sketch",
+  and the Organization paragraph now says "sketches of a second proof and of the route suggested in [BNS]".
+- **O1: applied.** The abstract (new l. 38) is my text. The δ₀ sentence is moved out of the "Consequently" sentence, and the
+  other audit's qualifier "for ε < 1−c" is added to it.
+- **O3: applied.** All six point masses are now written δ_{{·}} (new ll. 59, 134 twice, 300, 451, 460, 475), with "the unit
+  point mass at a" at the definition. Every remaining δ₀ is the threshold.
+- **O4, O5, O7, O9: applied as proposed.** O9 is in a guarded form. The engine-banner key is gone from both the committed
+  PDF and the rebuilt one.
+- **O8: applied.** "for 0 < ε < (1−c)/(2−c)" is added to the paraphrase of the spreading lemma.
+- **O6: applied in part.** The Remark 2.5 clause and a reference for the Cartan-type estimate in Remark 6.1 were added. No
+  references were added for Lemmas 2.1, 2.2 and 3.1; that suggestion was optional, and the lemmas are proved in full.
+- **O2: closed in the proof instead of the statement.** The statement of Theorem 1.4(a) is unchanged. See §2 below for why
+  this is correct.
+
+### 2. The other changes
+- **Abstract qualifier.** "A polynomial example shows that for ε < 1−c the dependence on δ₀ cannot be removed" is exactly
+  Theorem 1.4(a). For ε ≥ 1−c the bound |E|^{c+ε} ≤ |E| ≤ |F_{cδ}(u)| holds for all |E|, so the qualifier is needed and
+  sufficient. The "Consequently" sentence now contains only Corollaries 1.2 and 1.3, which follow from Theorem 1.1.
+- **O2 in the proof (new l. 462).**
+  - The new ψ is κs^c(log(1/s))^{−2(1−c)} on (0, e^{−2}] and 1 on (e^{−2}, 1]. It maps (0,1] into (0,∞) and still
+    satisfies ψ(s)/s → ∞, so the unchanged statement applies with s′ = e^{−2}.
+  - The examples then have 0 < |F_δ(u)| ≤ e^{−2}. There ψ is the original function, and the examples lie inside the range
+    |E| ≤ e^{−2} of Theorem 1.1(a).
+  - Hence no constant κ independent of δ₀ can work, as claimed. The Corollary 1.2 case is unchanged.
+- **Ransford citations.** Unlike in the first round, I could now check them against the book's own pages: the publisher's free
+  previews of the front matter, the index, and the first pages of Chapters 3 and 5.
+  - (P1), Theorem 3.1.2 (unchanged): verified verbatim on p. 53. Definition 3.1.1 there is p_μ(z) = ∫log|z−w|dμ(w), the
+    paper's U^μ.
+  - (P2), now "[Ra, §2.3]": the Contents (pp. vii–viii) list §2.3 "The Maximum Principle" (p. 29).
+  - After Lemma 2.3, now "[Ra, Chapter 5]": the Contents list Chapter 5 "Capacity" (pp. 127–160), including §5.2
+    "Computation of Capacity".
+  - Remark 2.5, now "[Ra, p. 138]" and "[Ra, §3.3]": the index (p. 225) has "capacity, … estimate via … length, 138", and
+    p. 138 lies in §5.3 "Estimation of Capacity" (from p. 137). The Contents list §3.3 "Equilibrium Measures" (p. 58).
+  - All four new citations are correct.
+- **Remark 2.5, new sentences.** The "Conversely" sentence is correct. Definition 5.1.1 (p. 127) gives
+  c(K) = sup e^{I(μ)} over Borel probability measures supported in K. The measure ν of Lemma 2.4 is such a measure, with
+  U^ν ≥ log(|K|/4) everywhere, so
+  I(ν) = ∫U^ν dν ≥ log(|K|/4) and cap(K) ≥ |K|/4. The added clause is also correct: σ is 1-Lipschitz and σ(τ(t)) = t with
+  τ(t) ∈ K, so σ maps K onto [0,|K|].
+- **The Cartan reference [Ca].**
+  - Author, title, journal, volume 45 (third series), pages 255–346, year 1928 and DOI agree with the DOI record.
+  - In the openly accessible article, Théorème III is on p. 273, in Chapitre II, §I "Généralisation d'un théorème de
+    Boutroux". It states: points M with MP₁ × ⋯ × MPₙ ≤ hⁿ can be enclosed in at most n circles whose radii sum to 2eh.
+  - With h = H/e and n equal atoms of mass M/n, this gives exactly the estimate |{U^ν < M log(H/e)} ∩ ℝ| ≤ 4H of
+    Remark 6.1. The general case needs approximation, which "cf." and "Cartan-type" signal correctly.
+- **C10 (other audit, new l. 130).** It adds the hypotheses |P| ≤ e^{−δn} on E ⊂ I and δ ≥ δ₀, matching Remark 6.3.
+  Correct.
+- **Statements and numbering.** No statement of a theorem, lemma, proposition or corollary changed. I built revision 0 from
+  the commit in my own directory and compared the `.aux` files. The 36 labels and all their numbers are identical. The only
+  page shifts are Theorem 1.4 (p. 2 → 3), Lemma 3.2 (p. 5 → 6), and §4 with its equation (4.1) (p. 6 → 7), as
+  `REVISIONS.md` states.
+
+### 3. Build, metadata, author line, acknowledgment, scripts
+- **Build.** Fresh copy of `main.tex` in `/tmp`, four LaTeX passes (`nice -n 10`, `timeout 600`). All exit 0. The log has no
+  warnings, no undefined references or citations, and no over- or underfull boxes.
+- **Comparison.** The new PDF has 12 pages and 398211 bytes, the same as the committed PDF. A byte comparison shows 70
+  differing bytes, all inside /CreationDate, /ModDate and /ID.
+- **Metadata.** Title is the paper title, Author is "Curated by Paata Ivanisvili", and Creator, Producer, Subject and
+  Keywords are empty. The engine-banner key is absent.
+- **Author line.** It is unchanged (new l. 31). In exact case it appears on the title page, on the running heads of pages
+  2, 4, …, 12, and in the bibliography entry [MO]: 8 times in all, never in upper case, as in revision 0.
+- **Acknowledgment.** The acknowledgment line (new l. 505) is byte-identical to revision 0 and still stands immediately before
+  the bibliography (new l. 507). It is still the only mention of software tools. A case-insensitive scan of `main.tex` and the
+  PDF text finds only the two old false positives, "description" and "Mathematical". There are no e-mail addresses, and the
+  new [Ca] entry names no company.
+- **Scripts.** The three scripts of `code/` were rerun on a copy in `/tmp` (`nice -n 10`, one thread):
+  - `check_preliminaries.py`: 8.5 s;
+  - `check_lower_bound.py`: 4.9 s;
+  - `check_examples.py`: 6.3 s.
+
+  All exit 0 with outputs byte-identical to the committed `*_output.txt` files. `code/` is unchanged since revision 0.
