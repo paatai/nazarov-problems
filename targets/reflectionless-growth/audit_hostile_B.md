@@ -92,4 +92,145 @@ M₀ρ₀^{−a₀}(RM₀/(λΛρ₀^{a₀}))^{a₁} = M₀(D₀/(λΛ))^{a₁}(
 a₁(s−a₀) − a₀ = −a₁). For R ∈ [ρ₀,t₁) the bound is < M₀, consistent. Cor. 6.3: B̄(p,R/2) ⊂ B(0,R)
 for R > 2|p|; (U) with p = 0, ρ₀ = 1, M₀ = D₀ ≥ 1, limit R' ↑ R. Correct.
 
-(§§7–8, numerics, literature: to follow.)
+## 2. §7: s ≥ 2
+
+### (7.1) (Prop. 3.1(ii) for all s ≥ 1) — VALID
+Split A² pairs at |x−y| = L: |x−y|^{1−s} ≤ L|x−y|^{−s} below (then Tonelli gives ≤ 2L·avg_G Y_ν),
+≤ L^{1−s} above (|ψ_x−ψ_y| ≤ 1). With L = 2ρ: ρY* + ¼(2ρ)^{1−s}η²M². The other pieces of Prop. 3.1
+use only s ≥ 1. Correct.
+
+### Lemma 7.1 (cut lemma, s = 2, Λ-nice) — VALID
+Pairs at dyadic distance [δ_{k+1},δ_k) inside S_k(t) have ν×ν-measure ≤ ∫_{S_k}ν(B(x,δ_k))dν ≤
+Λδ_k²ν(S_k); hence T(t) = 4ΛΣ_{k≥K}ν(S_k). 2^K ≥ ΛL²/m ⇒ δ_K ≤ m/(ΛL); ∫T = 16Λδ_Km ≤ 16m²/L;
+|{T > A₂m²L^{−2}/4}| ≤ 64L/A₂ ≤ L/4 (A₂ ≥ 256). If Y > A₂m²L^{−2}, T ≤ A₂m²L^{−2}/4 then H > A₂m²L^{−2}/2
+(A₂ ≥ 4) and some k < K has ν(S_k(t)) > (A₂/(8K))^{1/2}mL^{−1}δ_k. Vitali (intervals of length ≤ 2L,
+disjoint subfamily, 5-fold enlargement); the selected shells are disjoint, so Σ_jδ_{k(t_j)} <
+L(8K/A₂)^{1/2} ≤ L/40 and the outer measure is ≤ L/4. The bad set {Y > A₂m²L^{−2}} is Borel, so its
+Lebesgue measure is ≤ L/2. Correct. (K = 1 if m > ΛL² is also fine.)
+
+### Theorem 7.2 (LAL at s = 2, threshold η₂(D) ≍ (1+log₂(Λ/D))^{−1/2}) — VALID
+K ≤ 2 + ℓ + log₂(1/η_a) (uses 4Λ/(η_aD) > 1); monotonicity of η ↦ η²(a + b log₂(1/η)) on (0,0.6)
+(derivative η(2a + 2b log₂(1/η) − b/ln 2) > 0 since 2log₂(1/0.6) = 1.474 > 1/ln 2 = 1.443);
+log₂(1/η₂) ≤ 13.3 + ½ℓ; 15.3 + 1.5ℓ ≤ 16.8ℓ; (3/2)·10^{−8}(256 + 215040) = 3.23·10^{−3}; total
+|cross| ≤ 3.7·10^{−3}M²/ρ ≤ M²/(8ρ). Main ≥ M²/(4ρ), RHS ≤ 32ρ²M·I_>. Gives I_> ≥ D/(256ρ),
+D ≤ 1536S/λ. All numbers recomputed.
+
+### Theorem 7.3 (s = 2: growth ≥ exp(c√log R)) — VALID (superseded by Cor. 8.3(c))
+Light move: (3s+4)/c₁ = 2560 < λ = 4096, so the Lemma 6.1 contradiction runs. 1 + log₂(Λ/D(p,t_i))
+≤ B + (2/ln 2)u_i ≤ B + 3u_i; ln(1+η) ≥ η/2 on [0,1]; concavity of φ(u) = κ(B+3u)^{1/2} gives the
+heavy-move increment exactly ½·10^{−4}(B+3u_i)^{−1/2}; light moves raise φ by ≤ (3κ/2)Δ ≤ 2Δ; stall
+control u_{i+1} ≤ 3u_i + ln(λΛ/D₀) holds in both cases (heavy: t_{i+1} = λt_i/2 ≤ λΛt_i/D). Correct.
+
+### Lemma 7.4 (cut lemma, s > 2, Λ-nice) — VALID
+Identities Λδ_*^{s−1} = m/L, m²δ_*^{2−s}L^{−2} = m^{s/(s−1)}Λ^{(s−2)/(s−1)}L^{−s/(s−1)} = Λδ_*m/L and
+m²L^{−s} ≤ y/A'_s (δ_* ≤ L, 2−s < 0) re-derived. ∫T = 2^{s+2}Λδ_Km ≤ 2^{s+2}yL/A'_s; the Chebyshev sum
+(including the dropped factor 2^{−γ/2} ≤ 1 and Σ_{j≥1}2^{−γj/2} ≤ (1−2^{−γ/2})^{−1}) gives
+2^{s+1/2}(1−2^{−γ})^{−1/2}(1−2^{−γ/2})^{−1}LA'_s^{−1/2} ≤ L/4 exactly when A'_s ≥ 2^{2s+5}(…). Correct.
+K = 0 (m = ΛL^s) is harmless.
+
+### Theorem 7.5 (D-dependent LAL, s > 2) — VALID
+7ρY* ≤ 7A'_s2^{−s/(s−1)}η^{s/(s−1)}(Λ/D)^{(s−2)/(s−1)}ρ^{1−s}M² (exponent of ρ: 1 + s(2−s)/(s−1) −
+s/(s−1) = 1−s, checked); with η ≤ c₂(D/Λ)^{(s−2)/s} the product is ≤ c₂^{s/(s−1)}. c₂ is not made
+explicit but obviously exists (e.g. c₂ ≤ min{1/16, 2^{1−s}/42} and 7A'_s2^{−s/(s−1)}c₂^{s/(s−1)} ≤
+2^{1−s}/12). The "[failed] growth" remark is correct (convergent product of heavy factors).
+
+### Sharpness remarks (Remark 2(b),(c); after Lemma 7.1; after Lemma 7.4) — VALID
+Checked by hand and numerically (§5): lattice tubes of radius w (≈ Λ-nice with Λ ≍ σw^{1−s}).
+
+## 3. §8: far cut, slow profile, all s > 1 (the main claims)
+
+### Constants / Y_c — VALID
+Q_s = 2^{2+s}(13·2^{s−1}+26) (identity checked); s = 2: A₂ ≤ 13056 + 12800 log₂(ΛL²/m) for m ≤ ΛL²
+(⌈x⌉ ≤ x+1 with x ≥ 0); monotonicity in m' (2·13056 = 26112 > 12800/ln 2 = 18466). Correct.
+
+### Proposition 8.1 (far-cut virial inequality under (H_a)) — VALID
+* (8.1): h = 0 on (0,ρ]; on (ρ,2ρ): h ≤ h(2ρ) < (2^a−1)M < M ≤ (r/ρ)^aM (a < 1); on [2ρ,λρ/2]
+  directly from (H_a); constant beyond λρ/2 (A ⊂ B̄(p,λρ/2)). Correct.
+* (8.2): r^{1−s} = ∫_r^∞(s−1)v^{−s}dv and Tonelli give ∫_{(u,∞)}r^{1−s}dh = ∫_u^∞(s−1)v^{−s}(h(v)−h(u))dv
+  (h right-continuous); a < s−1 makes the integral converge; κ = (s−1)/(s−1−a) < 2 because
+  a < (s−1)/2 (for s ≥ 2: a < 1/s ≤ 1/2 ≤ (s−1)/2). Correct.
+* Choice of G: ν' = µ|_{A∩B̄(p,3T)}, m' = h(3T) ≤ (3τ)^aM; for s ≥ 2, (3τ)^aM ≤ 3^aτ^{a−s}ΛT^s ≤ ΛT^s
+  (τ^{s−a} ≥ 2^{3/2} > 3^{1/2} > 3^a), which is what the Λ-nice cut lemmas and the monotonicity of
+  Y_c need. G Borel, |G| ≥ T/2, Y_{ν'} ≤ Y_c on G. m' = 0 handled.
+* ψ = 1 on B̄(p,T), = 0 off B̄(p,2T) (|G∩{2T}| = 0), m ∈ B̄(p,2T); Lemma 1.1 with R₀ = 3T < 4T ≤ λρ/2.
+* (ii) Mixed pairs: ψ_y < 1 ⇒ r_y > T ≥ 2ρ ⇒ |x−y| ≥ r_y/2 and |x−m| ≤ ρ+2T ≤ (5/2)T < 3r_y;
+  |c| ≤ (¼ + 3)2^{s−1}r_y^{1−s}; with (8.2) at u = T and κ ≤ 2: ≤ 13·2^{s−1}τ^aT^{1−s}M². Correct.
+  A² pairs (r_x < r_y): c ≠ 0 ⇒ r_x < 2T, r_y > T. Near (|x−y| < T): r_y < 3T so both points carry
+  ν'; on the event r_x ≤ t < r_y (t ∈ G ⊂ [T,2T]) |x−m| ≤ t+2T ≤ 4T; |c| ≤ (¼T + 2T)|x−y|^{−s}·
+  |G|^{−1}∫_G 1{…}; Tonelli: ≤ (9/4)T·avg_G Y_{ν'}. Far (|x−y| ≥ T): |x−m| < 4T ≤ 4|x−y|, |c| ≤
+  (9/4)|x−y|^{1−s}; split r_y ≤ 4T (≤ T^{1−s}) / r_y > 4T (|x−y| ≥ r_y−2T ≥ r_y/2); with h(2T) ≤
+  2^aτ^aM, h(4T) ≤ 2τ^aM, κ2^{2a+1−s} < 2: ≤ 9·2^aτ^{2a}T^{1−s}M² ≤ 13τ^{2a}T^{1−s}M². Doubling A²
+  and τ^a ≤ τ^{2a}: (ii). Correct.
+* (iii) (M3) with 2T (|x−p| > λρ/2 ≥ 4T); ∫|y−p|²ψ ≤ ρ²M + 4T²h(2T) ≤ (1 + 4·2^aτ^{2+a})ρ²M ≤
+  (1 + 6τ^{2+a})ρ²M. Correct.
+
+### Theorem 8.2 (dichotomy with fixed exponent a < a*(s)) — VALID
+λ ≥ 8τ (224·6τ² ≥ 8τ). (H_a) fails ⇒ t ∈ [2ρ, λρ/2]. (H_a) holds ⇒ |cross| ≤ 2^{−2−s}ρ^{1−s}M² +
+(13·2^{s−1}+26)τ^{2a+1−s}ρ^{1−s}M² ≤ 2^{−1−s}ρ^{1−s}M² (τ^{s−1−2a} ≥ Q_s); main ≥ 2^{−s}ρ^{1−s}M²; (iii)
+gives I_>(p,λρ/2) ≥ D/(s2^{2s+2}(1+6τ^{2+a})ρ) = 2(3s+4)D/(λρ), contradicting the Lemma 6.1 layer-cake
+bound (3s+4)D/(λρ) unless D(p,t) > D for some t ∈ [λρ/2, λρΛ/D]. Admissible τ re-derived in all
+three cases: s < 2: (9/2)T·Y_c ≤ (27/2)A_sτ^{2a+1−s}ρ^{1−s}M² (3^{2a} ≤ 3); s = 2: log₂(ΛT²/m') ≤ ℓ +
+2log₂τ, condition τ^{1−2a} ≥ Q₂ + 216(13056 + 12800ℓ + 25600log₂τ), and the choice τ = C_a(1+ℓ)^{1/(1−2a)}
+with K₀, K₁ as stated (each summand bounded by (1+ℓ)(K₀+K₁log₂C)); s > 2: (9/2)T·Y_c =
+(9/2)A'_s3^{as/(s−1)}(Λ/D)^{(s−2)/(s−1)}τ^{−(1−as)/(s−1)}ρ^{1−s}M² (ρ-exponent −(s−1)²/(s−1) = 1−s,
+τ-exponent (as−1)/(s−1), both checked), 3^{as/(s−1)} ≤ 3. Correct.
+
+### Corollary 8.3 ((P'_a), (P_b), (U)) — VALID
+(a) t_{i+1} ≥ 2t_i, masses multiply. (b) The Thm 6.2 argument needs only t_{i+1} ∈ [2t_i,
+λΛt_i/D(p,t_i)] with D-independent λ; b = a/(1+s−a) ↑ (s−1)/(s+3). (c) Λ/D(p,t_i) ≤ κ₀t_i^{2−a}, and
+κ₀t_i^{2−a} ≥ Λ/D ≥ 1 so the logarithm is ≥ 0; polylog(t_i) ≤ C_ε t_i^ε for t_i ≥ ρ₀ (C_ε depends on
+ρ₀, κ₀ too, as the stated dependence of c allows); exponent a/(3−a+ε) → 1/5. (d) τ_i ≤ τ̄(Λ/D)^e
+(Λ/D ≥ 1), λ_i ≤ 7(3s+4)s2^{2s+3}τ̄^{2+a}(Λ/D)^{(2+a)e}, t_{i+1} ≤ Ct_i^q, q = 1 + (s−a)(1+(2+a)e);
+for R ∈ [ρ₀,t₁) the bound is ≤ M₀ (since ρ₀ > (R/C)^{1/q}), consistent. (U): with p = 0, ρ₀ = 1,
+M₀ ≥ 1 one may replace κ₀ by Λ (bounds are monotone in κ₀) and M₀ρ₀^{−a} by 1. Correct.
+Numerical b-values (farcut_constants.out: 0.111 at s = 1.5 limit, 0.025 at s = 2.5, 0.010 at s = 3)
+recomputed for s = 3 (a = 0.1863, e = 2.268, q = 17.76, b = 0.0105).
+
+### §8.4 remark on cones — correct but vacuous
+A homogeneous cone µ(tE) = t^aµ(E) with a < s is never Λ-nice (µ(B(p,r)) = cr^a > Λr^s for small r),
+so "excludes homogeneous cones with a < a*(s)" says nothing new; it is not used anywhere.
+
+## 4. Things checked that are NOT problems (hostile probes)
+* Finite energy / (10.1): never used. Lemma 1.1 needs only (M1)–(M3); stall control only (M2) and
+  µ(B̄(p,r)) ≤ Λr^s. No blow-down, no Lemma 10.1.
+* Atoms / diagonal: Λ-nice µ is non-atomic, so the diagonal is µ×µ-null in (1.1); the cut lemma
+  allows atoms (x = y never satisfies r_x ≤ t < r_y).
+* Borel G, |G| ≥ L/2: G is a sublevel set of the Borel function Y_ν (Lemma 2.1, 7.4) or the complement
+  of a Borel set of measure ≤ L/2 (Lemma 7.1, Vitali bounds an outer measure, which suffices).
+* Lipschitz constant of ψ: 1/|G| (≤ 1/ρ, resp. ≤ 2/T); only Lip_0-membership is used in Lemma 1.1;
+  the estimates use the exact representation |ψ_x−ψ_y| = |G|^{−1}∫_G 1{sep_t}dt, never the constant.
+* Quantifiers: in Thm 4.1 / 8.2 the constants are fixed before µ (depend on s, a, and for s ≥ 2 on
+  Λ/D only through τ and λ, which is what Cor. 8.3 controls along the sequence).
+* NOTE F1 (consistency with flat measures, integer s): (H_a) and the light-annulus hypothesis fail
+  for H^s|_V at every centre; exponents b < s. F3 says the heuristic "growth < (s−1)/2 contradicts
+  reflectionlessness" is not a theorem; §8 is a rigorous replacement of that heuristic which avoids
+  total energy by cutting at T = τρ and pricing the cut by the cut lemma — the a*(s) = (s−1)/2 barrier
+  for s ≤ 2 is exactly the heuristic one. F6 (single-scale identities) does not apply: the argument
+  is multi-scale (ρ, τρ, λρ ≍ τ^{2+a}ρ, λρΛ/D) and uses Λ through the stall bound.
+
+## 5. Numerical tests (evidence only; code in `code_hostileB/`)
+* `cut_lemma_tests.py` (.out): exact piecewise-constant Y for 1D atomic measures (worst case, since
+  |r_x−r_y| ≤ |x−y|). For s ∈ {0.5, 1.2, 1.5, 1.8, 1.95}: uniform densities on intervals of length
+  L/2–3L, singular power densities, Cantor measures, cluster combs, 300 random measures, and a
+  hill-climbing maximiser (20 atoms, 4 restarts). Bad set at threshold A_s: measure 0 in every case.
+  Largest normalised median found: 0.40, 1.11, 1.79, 4.39 (exact continuum uniform value), 19.3
+  (continuum uniform) — i.e. ≍ (2−s)^{−1}, far below A_s (10³–5·10⁷). The pointwise
+  maximal-function bound of §1 holds with ratio ≤ 0.05.
+* `virial_bounds_tests.py` (.out): Prop. 3.1(ii),(iii) (s = 1.2, 1.5, 1.8, 2; η = 1/20, λ = 16) and
+  Prop. 8.1(ii),(iii) (s = 1.5, 1.8, 2.5, 3; τ = 2, 6; (H_a) verified on a grid) on atomic measures
+  in ℝ³ with adversarial annulus mass (dense blobs in the transition region, radial filaments,
+  blobs hugging the core, thin shells, radial chains of blobs) and far mass. Every piece (mixed,
+  A², total cross, far field) is below its bound; worst ratio 0.40 (A² part for a radial chain of
+  blobs at s = 2 with Y* in place of the cut-lemma bound).
+* `identity_G_profile_plane.py` (.out): identity (1.1) for H² on a 2-plane (s = 2, reflectionless),
+  with the kinked profile Ψ from G = [2,2.4] ∪ [3.1,3.5] ∪ [3.8,4], R_Ω = 8, via elliptic-integral
+  reductions (each angular formula checked by direct quadrature to ≤ 4·10^{−12}). main = 721.48258,
+  cross = −654.12872 (Richardson; quadrature error ≈ 24.2/n), rhs = 67.35374: relative defect
+  1.75·10^{−7}. Lemma 1.1 holds for non-smooth averaged profiles.
+* `sharpness_tubes.py` (.out): lattice tubes of radius w (≈ 29 points per section, linear density 1),
+  exact Y at interior radii. s = 1.5: Y = 2.75, 2.91, 3.02, 3.09 (bounded, w = 0.08 → 0.01);
+  s = 2: Y = 3.69, 4.38, 5.09, 5.77 (increments ≈ ln 2 per halving: Y ≈ log(L/w), Lemma 7.1's log is
+  necessary); s = 2.5: Y·w^{1/2} = 1.93, 2.03, 2.12, 2.15 (Y ∝ w^{2−s} ∝ Λ^{(s−2)/(s−1)}: Lemma 7.4's
+  exponent is attained).
+
+(Literature and final verdict: to follow.)

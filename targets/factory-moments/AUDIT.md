@@ -10,3 +10,13 @@ characterisation) open; the cusp for α ≥ 1 open.
 ## Launched (2026-12-08 07:38 PT)
 - Hostile audit (all claims + literature): bc-9d4779be… → `audit_hostile.md`.
 - Blind reconstruction, level 1 (I1 = Thm A, I2 = Thm B, I3 = Prop. C, I4 = Cor. C1): bc-f48238bb… → `blind_reconstruction.md`.
+
+## Hostile audit (bc-9d4779be…, `audit_hostile.md`), finished 2026-12-08 08:18 PT — recorded by the coordinator
+**Overall VALID WITH FIXES** (eight minor, fully specified fixes; none changes a statement). VALID: the [BF] toolbox, Lemma 0.1, Proposition A0, Lemma A1,
+**Theorem A**, **Theorem B (a), (b)**, **Proposition C (a)–(c)** (HNP Result 11 applied correctly; a short elementary replacement, checked by LP, needing the
+tail bound only near ½, is given in the report), **Corollary C1**. VALID WITH FIXES: §1 reformulation (one-line monotonicity remark); Lemma B1 (one symbol
+used for two families of constants); remarks on Theorems A and B (Theorem A's novelty statement and a missing citation); §6 (wording); §7 (the weight exponent
+in (L_α) and Conjecture D fixed at 2q+2). Novelty: Theorem A follows routinely from Taylor's mixture construction (in his counting and in HNP's); Theorem B,
+Proposition C(b)/(c) and Corollary C1 appear NEW (nothing on α-th moments found in works citing HNP or Nacu–Peres, arXiv, web).
+Status: hostile passed; blind reconstruction (bc-f48238bb…) running.
+

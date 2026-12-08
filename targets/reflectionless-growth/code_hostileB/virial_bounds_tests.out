@@ -1,0 +1,96 @@
+=== Proposition 3.1, s = 1.2 (eta = 1/20, lambda = 16)
+   dense blobs in [2,4]                     |G|=2.000 Y*/thr=0.000555 avgY[2,4]/thr=1.79e-05
+      |mixed|/bd=0.058 |AA|/bd=0.008 |cross|/bd=0.050 |far|/bd=0.021  |m-p|/rho=0.094
+   radial filament through [1,8]            |G|=2.000 Y*/thr=2.3e-05 avgY[2,4]/thr=1.99e-05
+      |mixed|/bd=0.072 |AA|/bd=0.331 |cross|/bd=0.075 |far|/bd=0.018  |m-p|/rho=0.058
+   blob hugging the core (r~1.02)           |G|=2.000 Y*/thr=-4.1e-16 avgY[2,4]/thr=-4.1e-16
+      |mixed|/bd=0.000 |AA|/bd=0.000 |cross|/bd=0.000 |far|/bd=0.018  |m-p|/rho=0.048
+   uniform thin shells r=2.5,3.5            |G|=2.000 Y*/thr=1.51e-05 avgY[2,4]/thr=7.23e-06
+      |mixed|/bd=0.055 |AA|/bd=0.053 |cross|/bd=0.055 |far|/bd=0.022  |m-p|/rho=0.028
+   radial chain of blobs (s-adversarial)    |G|=2.000 Y*/thr=0.000311 avgY[2,4]/thr=6.99e-05
+      |mixed|/bd=0.052 |AA|/bd=0.105 |cross|/bd=0.057 |far|/bd=0.019  |m-p|/rho=0.060
+=== Proposition 3.1, s = 1.5 (eta = 1/20, lambda = 16)
+   dense blobs in [2,4]                     |G|=2.000 Y*/thr=0.00093 avgY[2,4]/thr=1.52e-05
+      |mixed|/bd=0.036 |AA|/bd=0.005 |cross|/bd=0.019 |far|/bd=0.010  |m-p|/rho=0.040
+   radial filament through [1,8]            |G|=2.000 Y*/thr=6.2e-06 avgY[2,4]/thr=5.43e-06
+      |mixed|/bd=0.044 |AA|/bd=0.318 |cross|/bd=0.047 |far|/bd=0.008  |m-p|/rho=0.061
+   blob hugging the core (r~1.02)           |G|=2.000 Y*/thr=-2.01e-16 avgY[2,4]/thr=-2.01e-16
+      |mixed|/bd=0.000 |AA|/bd=0.000 |cross|/bd=0.000 |far|/bd=0.007  |m-p|/rho=0.012
+   uniform thin shells r=2.5,3.5            |G|=2.000 Y*/thr=3.08e-06 avgY[2,4]/thr=1.41e-06
+      |mixed|/bd=0.039 |AA|/bd=0.048 |cross|/bd=0.039 |far|/bd=0.009  |m-p|/rho=0.058
+   radial chain of blobs (s-adversarial)    |G|=2.000 Y*/thr=0.000548 avgY[2,4]/thr=2.94e-05
+      |mixed|/bd=0.036 |AA|/bd=0.024 |cross|/bd=0.031 |far|/bd=0.008  |m-p|/rho=0.073
+=== Proposition 3.1, s = 1.8 (eta = 1/20, lambda = 16)
+   dense blobs in [2,4]                     |G|=2.000 Y*/thr=0.000661 avgY[2,4]/thr=5.91e-06
+      |mixed|/bd=0.028 |AA|/bd=0.003 |cross|/bd=0.005 |far|/bd=0.002  |m-p|/rho=0.057
+   radial filament through [1,8]            |G|=2.000 Y*/thr=6.01e-07 avgY[2,4]/thr=4.78e-07
+      |mixed|/bd=0.028 |AA|/bd=0.306 |cross|/bd=0.031 |far|/bd=0.002  |m-p|/rho=0.075
+   blob hugging the core (r~1.02)           |G|=2.000 Y*/thr=1.11e-16 avgY[2,4]/thr=1.11e-16
+      |mixed|/bd=0.000 |AA|/bd=0.000 |cross|/bd=0.000 |far|/bd=0.002  |m-p|/rho=0.071
+   uniform thin shells r=2.5,3.5            |G|=2.000 Y*/thr=1.77e-07 avgY[2,4]/thr=7.47e-08
+      |mixed|/bd=0.028 |AA|/bd=0.043 |cross|/bd=0.028 |far|/bd=0.002  |m-p|/rho=0.032
+   radial chain of blobs (s-adversarial)    |G|=2.000 Y*/thr=0.000371 avgY[2,4]/thr=5.39e-06
+      |mixed|/bd=0.026 |AA|/bd=0.006 |cross|/bd=0.008 |far|/bd=0.001  |m-p|/rho=0.070
+=== Proposition 3.1, s = 2.0 (eta = 1/20, lambda = 16)
+   dense blobs in [2,4]                     |G|=1.044 Y*/thr=0.1 avgY[2,4]/thr=16.5
+      |mixed|/bd=0.015 |AA|/bd=0.048 |cross|/bd=0.016 |far|/bd=0.000  |m-p|/rho=0.038
+   radial filament through [1,8]            |G|=1.008 Y*/thr=0.516 avgY[2,4]/thr=0.53
+      |mixed|/bd=0.022 |AA|/bd=0.345 |cross|/bd=0.026 |far|/bd=0.000  |m-p|/rho=0.043
+   blob hugging the core (r~1.02)           |G|=2.000 Y*/thr=2.99e-11 avgY[2,4]/thr=2.99e-11
+      |mixed|/bd=0.000 |AA|/bd=0.000 |cross|/bd=0.000 |far|/bd=0.000  |m-p|/rho=0.089
+   uniform thin shells r=2.5,3.5            |G|=1.000 Y*/thr=0.103 avgY[2,4]/thr=0.0516
+      |mixed|/bd=0.024 |AA|/bd=0.000 |cross|/bd=0.024 |far|/bd=0.000  |m-p|/rho=0.033
+   radial chain of blobs (s-adversarial)    |G|=1.013 Y*/thr=2.41 avgY[2,4]/thr=12.1
+      |mixed|/bd=0.021 |AA|/bd=0.400 |cross|/bd=0.041 |far|/bd=0.000  |m-p|/rho=0.098
+=== Proposition 8.1, s = 1.5, a = 0.2
+   blobs at dyadic radii                    tau=2.0 a=0.2 m'=0.394 |G|/T=1.000
+      |mixed|/bd=0.004 |AA|/bd=0.002 |cross|/bd=0.001 |far|/bd=0.002  |cross|/main_lb=0.318
+   blobs concentrated near the cut [T,3T]   tau=2.0 a=0.2 m'=0.408 |G|/T=1.000
+      |mixed|/bd=0.003 |AA|/bd=0.001 |cross|/bd=0.000 |far|/bd=0.002  |cross|/main_lb=0.213
+   filament + blobs                         tau=2.0 a=0.2 m'=0.361 |G|/T=1.000
+      |mixed|/bd=0.003 |AA|/bd=0.002 |cross|/bd=0.001 |far|/bd=0.001  |cross|/main_lb=0.22
+   blobs at dyadic radii                    tau=6.0 a=0.2 m'=0.704 |G|/T=1.000
+      |mixed|/bd=0.004 |AA|/bd=0.002 |cross|/bd=0.001 |far|/bd=0.001  |cross|/main_lb=0.278
+   blobs concentrated near the cut [T,3T]   tau=6.0 a=0.2 m'=0.741 |G|/T=1.000
+      |mixed|/bd=0.003 |AA|/bd=0.002 |cross|/bd=0.000 |far|/bd=0.000  |cross|/main_lb=0.217
+   filament + blobs                         tau=6.0 a=0.2 m'=0.683 |G|/T=1.000
+      |mixed|/bd=0.004 |AA|/bd=0.011 |cross|/bd=0.001 |far|/bd=0.002  |cross|/main_lb=0.855
+=== Proposition 8.1, s = 1.8, a = 0.35
+   blobs at dyadic radii                    tau=2.0 a=0.35 m'=0.792 |G|/T=1.000
+      |mixed|/bd=0.005 |AA|/bd=0.032 |cross|/bd=0.000 |far|/bd=0.000  |cross|/main_lb=3.45
+   blobs concentrated near the cut [T,3T]   tau=2.0 a=0.35 m'=0.820 |G|/T=1.000
+      |mixed|/bd=0.004 |AA|/bd=0.015 |cross|/bd=0.000 |far|/bd=0.001  |cross|/main_lb=1.58
+   filament + blobs                         tau=2.0 a=0.35 m'=0.719 |G|/T=1.000
+      |mixed|/bd=0.003 |AA|/bd=0.028 |cross|/bd=0.000 |far|/bd=0.001  |cross|/main_lb=2.94
+   blobs at dyadic radii                    tau=6.0 a=0.35 m'=1.557 |G|/T=1.000
+      |mixed|/bd=0.005 |AA|/bd=0.033 |cross|/bd=0.001 |far|/bd=0.000  |cross|/main_lb=3.04
+   blobs concentrated near the cut [T,3T]   tau=6.0 a=0.35 m'=1.644 |G|/T=1.000
+      |mixed|/bd=0.004 |AA|/bd=0.018 |cross|/bd=0.000 |far|/bd=0.002  |cross|/main_lb=1.66
+   filament + blobs                         tau=6.0 a=0.35 m'=1.501 |G|/T=1.000
+      |mixed|/bd=0.004 |AA|/bd=0.080 |cross|/bd=0.000 |far|/bd=0.002  |cross|/main_lb=11.8
+=== Proposition 8.1, s = 2.5, a = 0.3
+   blobs at dyadic radii                    tau=2.0 a=0.3 m'=0.648 |G|/T=0.989
+      |mixed|/bd=0.002 |AA|/bd=0.001 |cross|/bd=0.001 |far|/bd=0.000  |cross|/main_lb=0.182
+   blobs concentrated near the cut [T,3T]   tau=2.0 a=0.3 m'=0.674 |G|/T=0.618
+      |mixed|/bd=0.001 |AA|/bd=0.001 |cross|/bd=0.001 |far|/bd=0.001  |cross|/main_lb=0.121
+   filament + blobs                         tau=2.0 a=0.3 m'=0.590 |G|/T=0.788
+      |mixed|/bd=0.001 |AA|/bd=0.000 |cross|/bd=0.001 |far|/bd=0.000  |cross|/main_lb=0.127
+   blobs at dyadic radii                    tau=6.0 a=0.3 m'=1.233 |G|/T=0.660
+      |mixed|/bd=0.001 |AA|/bd=0.001 |cross|/bd=0.001 |far|/bd=0.000  |cross|/main_lb=0.0498
+   blobs concentrated near the cut [T,3T]   tau=6.0 a=0.3 m'=1.307 |G|/T=0.621
+      |mixed|/bd=0.001 |AA|/bd=0.001 |cross|/bd=0.001 |far|/bd=0.002  |cross|/main_lb=0.0511
+   filament + blobs                         tau=6.0 a=0.3 m'=1.191 |G|/T=0.983
+      |mixed|/bd=0.002 |AA|/bd=0.000 |cross|/bd=0.001 |far|/bd=0.000  |cross|/main_lb=0.0505
+=== Proposition 8.1, s = 3.0, a = 0.25
+   blobs at dyadic radii                    tau=2.0 a=0.25 m'=0.515 |G|/T=0.989
+      |mixed|/bd=0.001 |AA|/bd=0.000 |cross|/bd=0.000 |far|/bd=0.000  |cross|/main_lb=0.0886
+   blobs concentrated near the cut [T,3T]   tau=2.0 a=0.25 m'=0.534 |G|/T=0.622
+      |mixed|/bd=0.001 |AA|/bd=0.000 |cross|/bd=0.000 |far|/bd=0.002  |cross|/main_lb=0.0975
+   filament + blobs                         tau=2.0 a=0.25 m'=0.471 |G|/T=0.982
+      |mixed|/bd=0.000 |AA|/bd=0.001 |cross|/bd=0.001 |far|/bd=0.000  |cross|/main_lb=0.111
+   blobs at dyadic radii                    tau=6.0 a=0.25 m'=0.950 |G|/T=0.659
+      |mixed|/bd=0.000 |AA|/bd=0.000 |cross|/bd=0.000 |far|/bd=0.001  |cross|/main_lb=0.0122
+   blobs concentrated near the cut [T,3T]   tau=6.0 a=0.25 m'=1.003 |G|/T=0.618
+      |mixed|/bd=0.000 |AA|/bd=0.000 |cross|/bd=0.000 |far|/bd=0.000  |cross|/main_lb=0.0108
+   filament + blobs                         tau=6.0 a=0.25 m'=0.920 |G|/T=0.789
+      |mixed|/bd=0.001 |AA|/bd=0.000 |cross|/bd=0.001 |far|/bd=0.000  |cross|/main_lb=0.0215

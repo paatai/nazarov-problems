@@ -1,0 +1,15 @@
+=== s = 1.5
+   w= 0.080 N=  4350 points/section=29: Y(mid) =       2.7513   Y/sigma^2 = 2.7513
+   w= 0.040 N=  8700 points/section=29: Y(mid) =       2.9067   Y/sigma^2 = 2.9067
+   w= 0.020 N= 17400 points/section=29: Y(mid) =       3.0166   Y/sigma^2 = 3.0166
+   w= 0.010 N= 34800 points/section=29: Y(mid) =       3.0934   Y/sigma^2 = 3.0934
+=== s = 2.0
+   w= 0.080 N=  4350 points/section=29: Y(mid) =       3.6903   Y/(sigma^2 log(L/w)) = 1.1464
+   w= 0.040 N=  8700 points/section=29: Y(mid) =       4.3830   Y/(sigma^2 log(L/w)) = 1.1204
+   w= 0.020 N= 17400 points/section=29: Y(mid) =       5.0864   Y/(sigma^2 log(L/w)) = 1.1045
+   w= 0.010 N= 34800 points/section=29: Y(mid) =       5.7682   Y/(sigma^2 log(L/w)) = 1.0887
+=== s = 2.5
+   w= 0.080 N=  4350 points/section=29: Y(mid) =       6.8125   Y w^{s-2}/sigma^2 = 1.9269
+   w= 0.040 N=  8700 points/section=29: Y(mid) =      10.1453   Y w^{s-2}/sigma^2 = 2.0291
+   w= 0.020 N= 17400 points/section=29: Y(mid) =      14.9748   Y w^{s-2}/sigma^2 = 2.1178
+   w= 0.010 N= 34800 points/section=29: Y(mid) =      21.5241   Y w^{s-2}/sigma^2 = 2.1524
