@@ -592,7 +592,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   and blind level 1 (blind_reconstruction_N231.md; bc-2e8d7228…; 14:51 PT: H1–H3 VALID); hostile 14:20 PT: VALID WITH FIXES. **VERIFIED (14:52 PT):
   Theorems A, A′, B, C, Cor C → N231 SOLVED** (standalone paper drafted 15:39 PT: paper/almost-periodic-centre, 15 pp., md5 a2ca6507… / 27c3f094…;
   Theorem A stated for H^∞ and a.e. ζ (more general than the constructor's — auditors to check coverage); flagged: second proof of R, the A′ proof,
-  the Nevanlinna example blind-only; paper audits 1 and 2 launched; mini-observations paper needs a correction after it));
+  the Nevanlinna example blind-only; commit 62ed83a7; paper audits 1 (bc-23164350…) and 2 (bc-af3370c0…) running; mini-observations paper needs a
+  correction after it));
   N123 Problem local
   (flotation-homothety constructor_B.md; bc-69661e7b…; done 13:50 PT: Theorem B — Problem local answered POSITIVELY with m = 9, ε = 1/25, absolute γ
   (normalised threshold 2·10⁻⁶); corollaries C1 (C^{9,α} classes) and C2 (uniform neighbourhood on [D_0, ½)); m = 2 open; commit 9e47c29f; hostile B
