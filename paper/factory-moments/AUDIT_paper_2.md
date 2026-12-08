@@ -264,6 +264,7 @@ These are independent of the shipped scripts (written from the text of the paper
   - Novelty: spot check consistent (section B).
   - `hypertexnames=false`: no duplicate-destination warning in the log.
   - Numerics caveats (theta = 1 outside [BF, Lemma 6.1]; M = 16 linear program not converged): both stated in
-    Sec. 6 (l. 643 and the Proposition C paragraph).
-  - Proposition 7.2(b) for general q uses Step 1 of Lemma 4.1, which is stated for the degree q used there:
-    correct.
+    Sec. 6 (l. 643; l. 647 "where it is still decreasing").
+  - Proposition 7.2(b) (l. 704) says that Step 1 of Lemma 4.1 holds for every integer q >= 1 with beta = q + 1:
+    true, since Step 1 uses only the Taylor polynomial of degree beta - 1, ||b^{(beta)}|| <= a w^{-beta}
+    ||psi^{(beta)}|| and K_psi 3^{-beta} >= 1; and beta <= 2q + 2 converts |y - p|^beta into the weight of e_n.

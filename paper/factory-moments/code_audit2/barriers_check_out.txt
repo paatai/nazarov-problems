@@ -1,2 +1,3 @@
 Step 2(a)/(b), resolved barrier, theta = theta_0(beta), w = n^{-1/2}/c_* (smallest allowed w)
   beta=2 theta0=32768.0 gamma=0.500 C1~1.000 C_(beta+1)~1.697 c_*~1.768e-07: min rel. margin 2(a) = 1.1333, 2(b) = 4.3333  (>= 0 required)
+  beta=3 theta0=69789.3 gamma=0.914 C1~1.000 C_(beta+1)~3.762 c_*~1.433e-08: min rel. margin 2(a) = 0.9558, 2(b) = 2.8156  (>= 0 required)
