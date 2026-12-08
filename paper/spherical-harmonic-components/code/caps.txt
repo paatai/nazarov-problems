@@ -1,0 +1,105 @@
+N_0(eta) = least n in 28N, n >= 1008, with (C0)-(C6):
+
+eta = 0.01 : N_0 = 1008
+  theta_a  = 0.045721882
+  q        = 0.38942589
+  q2       = 0.23039422
+  beta_p   = 354.89347
+  r_c      = 1.9443033e-7
+  kappa_h  = 0.12559147
+  beta_2c  = 1.4772361e-5
+  Delta_n  = 0.56026839
+  Lambda   = 3.6527425e-38
+  s_low    = 0.04570576
+  V_c      = 1.0043143
+  G_1      = 22304.811
+  ratio C0  = 3.88861e-5
+  ratio C1  = 0.251183
+  ratio C2  = 0.697339
+  ratio C3  = 0.000249784
+  ratio C4  = 4.06394e-34
+  ratio C5  = 1.71426e-29
+  ratio C6  = 3.96364e-29
+
+eta = 0.005 : N_0 = 1008
+  theta_a  = 0.040721882
+  q        = 0.23039422
+  q2       = 0.12648314
+  beta_p   = 272.97407
+  r_c      = 1.4955033e-7
+  kappa_h  = 0.30875824
+  beta_2c  = 6.6553269e-6
+  Delta_n  = 0.56026839
+  Lambda   = 3.6519062e-38
+  s_low    = 0.040710479
+  V_c      = 1.0037245
+  G_1      = 24972.004
+  ratio C0  = 5.98201e-5
+  ratio C1  = 0.617516
+  ratio C2  = 0.62108
+  ratio C3  = 0.000192127
+  ratio C4  = 6.62117e-34
+  ratio C5  = 3.76624e-29
+  ratio C6  = 1.14354e-28
+
+eta = 0.002 : N_0 = 2268
+  theta_a  = 0.037721882
+  q        = 0.10318425
+  q2       = 0.053699019
+  beta_p   = 411.03124
+  r_c      = 2.965817e-8
+  kappa_h  = 0.49606142
+  beta_2c  = 1.4106633e-6
+  Delta_n  = 0.55619728
+  Lambda   = 2.3073018e-69
+  s_low    = 0.037712907
+  V_c      = 1.0017883
+  G_1      = 60365.928
+  ratio C0  = 2.96582e-5
+  ratio C1  = 0.992123
+  ratio C2  = 0.495915
+  ratio C3  = 8.56819e-5
+  ratio C4  = 7.2154e-65
+  ratio C5  = 1.78584e-59
+  ratio C6  = 7.63912e-59
+  at n = 2240 the failing conditions are: ['C1']
+
+eta = 0.001 : N_0 = 6188
+  theta_a  = 0.036721882
+  q        = 0.053699019
+  q2       = 0.027405413
+  beta_p   = 809.01867
+  r_c      = 4.7477763e-9
+  kappa_h  = 0.49868144
+  beta_2c  = 4.3787253e-7
+  Delta_n  = 0.55327948
+  Lambda   = 5.0812113e-133
+  s_low    = 0.036713625
+  V_c      = 1.0008011
+  G_1      = 168825.44
+  ratio C0  = 9.49555e-6
+  ratio C1  = 0.997363
+  ratio C2  = 0.435347
+  ratio C3  = 3.74129e-5
+  ratio C4  = 2.31432e-128
+  ratio C5  = 2.85774e-122
+  ratio C6  = 1.24088e-121
+  at n = 6160 the failing conditions are: ['C1']
+
+instance n = 2128, eta = 0.005: ratios C0=1.95e-5, C1=0.2925, C2=0.5402, C3=0.0001322, C4=4.087e-62, C5=4.932e-57, C6=1.213e-56
+instance n = 2268, eta = 0.002: ratios C0=2.966e-5, C1=0.9921, C2=0.4959, C3=8.568e-5, C4=7.215e-65, C5=1.786e-59, C6=7.639e-59
+
+eta = 0.01  : (C0)-(C6) hold for all n in 28N, N_0 <= n <= 200000: True ; ratios nonincreasing: True
+eta = 0.005 : (C0)-(C6) hold for all n in 28N, N_0 <= n <= 200000: True ; ratios nonincreasing: True
+eta = 0.002 : (C0)-(C6) hold for all n in 28N, N_0 <= n <= 200000: True ; ratios nonincreasing: True
+eta = 0.001 : (C0)-(C6) hold for all n in 28N, N_0 <= n <= 200000: True ; ratios nonincreasing: True
+
+monotonicity threshold: Lambda_n n^k is decreasing once sqrt(n) > 2(10.5+k)/sigma_1;
+  k = 0: n > 17.2137
+  k = 1: n > 20.6486
+  k = 2: n > 24.3958
+
+Degrees below 2128 with eta adapted to n (Remark 8.3):
+  n = 2044, eta = 0.00214: all of (C0)-(C6): True ; kappa_h = 0.499429
+  n = 2072, eta = 0.00212: all of (C0)-(C6): True ; kappa_h = 0.499365
+  n = 2100, eta = 0.0021: all of (C0)-(C6): True ; kappa_h = 0.499458

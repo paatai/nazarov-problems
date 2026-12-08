@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 14:40 PT (= 22:40 UTC; hour ~67 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 14:41 PT (= 22:41 UTC; hour ~67 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -476,7 +476,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   n = 2268: nonsingular harmonic with ≥ 1 287 577 > 1 287 091 = k²+k+1 nodal domains; NEW AFAWCT.
   **VERDICT (13:58 PT): VERIFIED Theorem 4 — c_N ≥ 1/4 + c_0(1/28) = 0.2510820723…; Leydold's 1993 thesis conjecture (Remark p. 66; nonsingular,
   even degree) DISPROVED for n ∈ 28ℕ, n ≥ 2128 → N089 PARTIAL (substantial)** (b222755f; problems.yaml, sheet, openness block, README updated).
-  Paper writer (paper/spherical-harmonic-components/; bc-b655bed2…) running.
+  Paper drafted (14:41 PT; 22 pp.; md5 0f062806… / 48c6e199…; Thm 1.1, Cor 1.2 (liminf form), Cor 1.3 (n ≥ 2128; Leydold 1993 disproved), Thm 1.4,
+  Prop 1.5; flagged: rewritten octagon proof §§5–7 and the 2128 argument unseen by verifiers; condition ratios checked in floating point (tightest
+  0.992); Remark 8.2 code-only); paper audits 1 and 2 launched.
 - barker-larman-planar (P137-Q5 / N116): the planar Barker–Larman problem. Constructor A done (12:54 PT; unaudited; commit f8c0757, md5 36d60ad3…):
   Thm A (first-variation kernel trivial for irrational / odd-denominator rotation numbers), Prop 2 (reproof of Barker–Larman Lemma 2: equal rotation
   numbers p/N, N even ≥ 4), Thm C (uniqueness near discs with q odd in finite-dimensional classes; ≤ 3 intersection components ⇒ K₁ = K₂), Prop 4

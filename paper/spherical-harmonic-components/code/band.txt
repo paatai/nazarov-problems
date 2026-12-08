@@ -1,0 +1,77 @@
+c_1 = (1-1/(2pi))/pi = 0.2676492944
+1 - 1/(160 sqrt 2) = 0.9955805826 (slope bound factor; 0.495 <= (1/2)(1 - 1/(160 sqrt2)))
+
+n = 1008
+  omega        = 31.756889
+  beta_star    = 65.933364
+  r_b          = 3.6121954e-8
+  n_r_b        = 3.6410929e-5
+  beta_2       = 6.3744478e-7
+  pi_1         = 9.5331584e-19
+  g_b          = 2.0411106
+  sin_theta_c  = 0.49975186
+  slope_loss   = 0.0044194174
+  ratio B0  = 4.64058e-5
+  ratio B1  = 9.84342e-10
+  ratio B2  = 5.55146e-16
+  ratio B3  = 6.97707e-8
+  ratio B4  = 1.29036e-7
+  (B3) closed form ratio = 6.97707e-8
+  r_b * n^(11/6) = 0.0115909
+
+n = 2128
+  omega        = 46.135669
+  beta_star    = 108.50408
+  r_b          = 9.1810216e-9
+  n_r_b        = 1.9537214e-5
+  beta_2       = 2.6662642e-7
+  pi_1         = 1.0768873e-20
+  g_b          = 2.0409742
+  sin_theta_c  = 0.49988249
+  slope_loss   = 0.0044194174
+  ratio B0  = 2.48872e-5
+  ratio B1  = 7.19947e-11
+  ratio B2  = 8.04364e-18
+  ratio B3  = 3.51168e-9
+  ratio B4  = 6.49463e-9
+  (B3) closed form ratio = 3.51168e-9
+  r_b * n^(11/6) = 0.0115924
+
+n = 2268
+  omega        = 47.628773
+  beta_star    = 113.21232
+  r_b          = 8.1688931e-9
+  n_r_b        = 1.852705e-5
+  beta_2       = 2.4752725e-7
+  pi_1         = 7.3475356e-21
+  g_b          = 2.0409661
+  sin_theta_c  = 0.49988975
+  slope_loss   = 0.0044194174
+  ratio B0  = 2.35998e-5
+  ratio B1  = 5.76033e-11
+  ratio B2  = 5.60589e-18
+  ratio B3  = 2.72159e-9
+  ratio B4  = 5.03341e-9
+  (B3) closed form ratio = 2.72159e-9
+  r_b * n^(11/6) = 0.0115925
+
+n = 6188
+  omega        = 78.66702
+  beta_star    = 221.05409
+  r_b          = 1.2972697e-9
+  n_r_b        = 8.0275046e-6
+  beta_2       = 7.6752922e-8
+  pi_1         = 1.7811405e-23
+  g_b          = 2.0408812
+  sin_theta_c  = 0.4999596
+  slope_loss   = 0.0044194174
+  ratio B0  = 1.02226e-5
+  ratio B1  = 1.71689e-12
+  ratio B2  = 1.89875e-20
+  ratio B3  = 4.91059e-11
+  ratio B4  = 9.08181e-11
+  (B3) closed form ratio = 4.91059e-11
+  r_b * n^(11/6) = 0.0115933
+
+all of (B0)-(B4) hold for every n in 28N, 1008 <= n <= 200000: True
+each ratio is nonincreasing along this range: True

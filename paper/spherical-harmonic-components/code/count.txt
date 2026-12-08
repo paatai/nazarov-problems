@@ -1,0 +1,66 @@
+I(eta) (certified lower bounds) and q:
+  eta = 0.01   I = 0.0431337490951  q = 0.3894258924  I/(14 pi) = 0.0009807070547
+  eta = 0.005  I = 0.0459302024293  q = 0.2303942226  I/(14 pi) = 0.001044288393
+  eta = 0.002  I = 0.0471567731802  q = 0.1031842532  I/(14 pi) = 0.001072176222
+  eta = 0.001  I = 0.047436261432  q = 0.05369901948  I/(14 pi) = 0.001078530784
+
+     n    eta      m    m'     rho^-   rho        count       m(m+1) count-m(m+1)  count/n^2
+  1008  0.005    504    36     3.514     4       253728       254520         -792 0.24971655
+  1008   0.01    504    36   2.65851     3       253656       254520         -864 0.24964569
+  2016  0.005   1008    72    14.065    15      1017072      1017072            0 0.25024802
+  2100  0.005   1050    75   14.9984    15      1103550      1103550            0  0.2502381
+  2128  0.005   1064    76   15.3108    16      1133312      1133160          152 0.25026853
+  2128   0.01   1064    76   13.4584    14      1133008      1133160         -152  0.2502014
+  2268  0.002   1134    81   17.7039    18      1287576      1287090          486 0.25031494
+  2268  0.005   1134    81   16.8823    17      1287414      1287090          324 0.25028345
+  6188  0.001   3094   221   67.1631    68      9599356      9575930        23426 0.25069258
+  6188  0.002   3094   221   66.6645    67      9598914      9575930        22984 0.25068104
+ 10080  0.001   5040   360   119.011   120     25482240     25406640        75600 0.25079365
+ 28000  0.001  14000  1000   368.288   369    196722000    196014000       708000 0.25092092
+100800  0.001  50400  3600   1419.73  1420   2550326400   2540210400     10116000 0.25100057
+
+closed-form lower bound of Proposition C vs exact count formula (n, eta, closed, count):
+   2128 0.005 1133207.247 1133312
+   2268 0.002 1287528.03 1287576
+   6188 0.001 9598986.073 9599356
+
+Instances (nonsingular perturbation adds 1: D = N + 1):
+  n = 2128 = 2k, k = 1064: N >= 1133312, D >= 1133313 ; Leydold's value k^2+k+1 = 1133161 ; m(m+1) = 1133160
+  n = 2268 = 2k, k = 1134: N >= 1287576, D >= 1287577 ; Leydold's value k^2+k+1 = 1287091 ; m(m+1) = 1287090
+
+Threshold: least n in 28N (n >= 1008) with rho_n^- > 15 for some admissible eta (n >= N_0(eta)),
+scanning eta over a fine grid in [0.001, 0.02] (admissibility checked via caps.py logic for the 4 tabulated eta):
+  eta = 0.01   first n with rho^- > 15: 2296  (rho^- there = 15.1964; at n-28: 14.9053)
+  eta = 0.005  first n with rho^- > 15: 2128  (rho^- there = 15.3108; at n-28: 14.9984)
+  eta = 0.002  first n with rho^- > 15: 2268  (rho^- there = 17.7039; at n-28: 17.3775)
+  eta = 0.001  first n with rho^- > 15: 6188  (rho^- there = 67.1631; at n-28: 66.797)
+
+Smaller degrees with the best admissible eta.  The binding cap condition is (C1) kappa_h <= 1/2, i.e.
+q_2 >= (28/n)^(2/3); eta_min(n) solves this with equality (the other conditions hold with large margins
+at these n, see caps.py).  rho^- is decreasing in eta, so eta_min(n) is optimal:
+  n = 1904: eta_min = 0.00224681, rho^- = 13.4688, ceil = 14, count - m(m+1) = -136
+  n = 1932: eta_min = 0.00222402, rho^- = 13.7906, ceil = 14, count - m(m+1) = -138
+  n = 1960: eta_min = 0.0022018, rho^- = 14.1132, ceil = 15, count - m(m+1) = 0
+  n = 1988: eta_min = 0.00218011, rho^- = 14.4364, ceil = 15, count - m(m+1) = 0
+  n = 2016: eta_min = 0.00215896, rho^- = 14.7604, ceil = 15, count - m(m+1) = 0
+  n = 2044: eta_min = 0.0021383, rho^- = 15.0851, ceil = 16, count - m(m+1) = 146
+  n = 2072: eta_min = 0.00211812, rho^- = 15.4105, ceil = 16, count - m(m+1) = 148
+  n = 2100: eta_min = 0.00209841, rho^- = 15.7365, ceil = 16, count - m(m+1) = 150
+  n = 2128: eta_min = 0.00207915, rho^- = 16.0632, ceil = 17, count - m(m+1) = 304
+  n = 2156: eta_min = 0.00206032, rho^- = 16.3905, ceil = 17, count - m(m+1) = 308
+  rho^-_n is increasing in n for fixed eta (derivative (I - n^-1/2/2)/pi > 0 and the log term increases);
+  check along n in 28N, 2128..200000 for eta = 0.005: True
+
+Asymptotics: 1/4 + I(eta)/(14 pi) -> 1/4 + c_0(1/28) = 0.25108207226169433... as eta -> 0
+  eta = 0.01     1/4 + I(eta)/(14 pi) = 0.250980707055
+  eta = 0.005    1/4 + I(eta)/(14 pi) = 0.251044288393
+  eta = 0.002    1/4 + I(eta)/(14 pi) = 0.251072176222
+  eta = 0.001    1/4 + I(eta)/(14 pi) = 0.251078530784
+  eta = 0.0001   1/4 + I(eta)/(14 pi) = 0.251081959011
+  eta = 0.00001  1/4 + I(eta)/(14 pi) = 0.251082068676
+
+Degrees below 2128 with eta adapted to n (Remark 8.3; admissibility of eta checked in caps.py):
+  n = 2016, eta = 0.00216: rho^- = 14.7602, ceil = 15, count = 1017072, m(m+1) = 1017072, difference = 0
+  n = 2044, eta = 0.00214: rho^- = 15.0848, ceil = 16, count = 1045652, m(m+1) = 1045506, difference = 146
+  n = 2072, eta = 0.00212: rho^- = 15.4101, ceil = 16, count = 1074480, m(m+1) = 1074332, difference = 148
+  n = 2100, eta = 0.0021: rho^- = 15.7362, ceil = 16, count = 1103700, m(m+1) = 1103550, difference = 150

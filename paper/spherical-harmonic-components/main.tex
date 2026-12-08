@@ -1,0 +1,970 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Spherical harmonics with more than n\textasciicircum 2/4 nodal components, and a conjecture of Leydold},
+  pdfauthor={Curated by Paata Ivanisvili},
+  pdfcreator={},
+  pdfproducer={}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Sph}{\mathbb S^2}
+\newcommand{\Hn}{\mathcal H_n}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vth}{\vartheta}
+\newcommand{\sbar}{\underline{s}}
+\newcommand{\cN}{c_{\mathrm N}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sign}{sign}
+\DeclareMathOperator{\arccosh}{arccosh}
+\DeclareMathOperator{\artanh}{artanh}
+
+\begin{document}
+
+\title[Spherical harmonics with many nodal components]{Spherical harmonics with more than $n^2/4$ nodal components, and a conjecture of Leydold}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\subjclass[2020]{Primary 58J50; Secondary 33C55, 35P05, 34C10}
+\keywords{Spherical harmonics, nodal set, nodal domains, Courant theorem, Ferrers functions, Leydold conjecture}
+
+\begin{abstract}
+Let $N(g)$ be the number of connected components of the nodal set of a spherical harmonic $g$ of degree $n$, and let $\cN=\limsup_{n\to\infty}n^{-2}\max_g N(g)$. Nazarov and Sodin asked for the sharp asymptotic upper bound for $N(g)$. Courant's theorem gives $\cN\le1$ and Pleijel's method gives $\cN\le0.69$; the best lower bound known to us was $\cN\ge1/4$, from the examples of Leydold and of Eremenko, Jakobson and Nadirashvili, which have $m(m+1)$ components in degree $n=2m$. We prove $\cN\ge\frac14+c_0=0.25108207\ldots$, where $c_0=c_0(1/28)$ is an explicit integral. For every $n$ divisible by $28$ we write down a spherical harmonic $g_n$ of degree $n$, a separable harmonic of order $n/2$ perturbed at two very different scales, and we prove that $N(g_n)\ge m(m-1)+2m'(\rho_n-1)$, where $m=n/2$, $m'=n/28$ and $\rho_n$ is the number of zeros of an explicit Ferrers function in a polar cap. The count exceeds $m(m+1)$ for every $n\in28\N$ with $n\ge2128$. Nonsingular harmonics arbitrarily close to $g_n$ have at least as many nodal components, and this gives nonsingular spherical harmonics of even degree $2k$ with more than $k^2+k+1$ nodal domains. This disproves a conjecture stated in Leydold's 1993 thesis. It does not affect Leydold's conjecture on the maximal number of nodal domains of all spherical harmonics. We also show that the bound $m(n-m+1)$ is locally sharp: every spherical harmonic in a sufficiently small neighbourhood of the separable harmonic $P_n^m(\cos\theta)\cos m\varphi$ has at most $m(n-m+1)$ nodal components. All proofs are complete, with explicit constants, and every numerical constant is reproduced by short scripts.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $\Hn$ be the space of real spherical harmonics of degree $n$ on the unit sphere $\Sph\subset\R^3$, i.e.\ the restrictions to $\Sph$ of real harmonic polynomials on $\R^3$ that are homogeneous of degree $n$; $\dim\Hn=2n+1$ and $\Delta_{\Sph}g=-n(n+1)g$ for $g\in\Hn$. For $0\ne g\in\Hn$ let $Z(g)=\{x\in\Sph:g(x)=0\}$ be its nodal set, let $N(g)$ be the number of connected components of $Z(g)$, and let $D(g)$ be the number of nodal domains, i.e.\ connected components of $\Sph\setminus Z(g)$. We call $g$ \emph{nonsingular} if $\nabla g\ne0$ on $Z(g)$.
+
+In \S5.2 of their ICM 2010 lecture \cite{NS10}, just after Theorem~5.6 (p.~23 of arXiv:1003.4237v1), Nazarov and Sodin write the following. Their $N(g)$ is ours: ``the number $N(g)$ of connected components (which is one less than the number of nodal domains)'' (\S5.1 there).
+
+\begin{quote}
+``There are few classical facts about the number of components $N(g)$. The celebrated Courant nodal domain theorem yields
+
+\textsc{Theorem 5.6.} \emph{For every $g\in\mathcal H_n$, $N(g)\le n^2$.}
+
+For large $n$, this upper bound was improved by Pleijel [41] to $0.69n^2$. Apparently, the sharp asymptotic upper bound is not known yet. Simple examples show that it cannot be less than $(\frac12+o(1))n^2$.''
+\end{quote}
+
+Thus the question is to determine
+\[
+\cN:=\limsup_{n\to\infty}\frac{1}{n^2}\max_{0\ne g\in\Hn}N(g).
+\]
+(The parenthetical identification $N=D-1$ in \cite{NS10} holds for nonsingular $g$; see Proposition~\ref{prop:folklore}.) The ``simple examples'' give $(\frac12+o(1))n^2$ nodal \emph{domains}: the separable harmonic $P_n^m(\cos\theta)\cos m\varphi$ with $m\approx n/2$ has about $n^2/2$ nodal domains, but its nodal set is connected. For nodal \emph{components} the best lower bound we are aware of is $\cN\ge\frac14$; see \S\ref{subsec:known}.
+
+\subsection{Known bounds}\label{subsec:known}
+\emph{Upper bounds.} Courant's nodal domain theorem \cite[Ch.~VI, \S6]{CH53} gives $D(g)\le n^2+1$, since the eigenvalue $n(n+1)$ first appears at position $n^2+1$ in the spectrum of $-\Delta_{\Sph}$; together with Proposition~\ref{prop:folklore} below this gives $N(g)\le n^2$. As recorded in \cite[\S5.2]{NS10}, Pleijel's method \cite{Ple56} improves this to $N(g)\le(0.69+o(1))n^2$; the constant is $4/j_{0,1}^2=0.6916\ldots$, where $j_{0,1}$ is the first zero of the Bessel function $J_0$. Bourgain \cite{Bou15} and Steinerberger \cite{Ste14} lowered Pleijel's constant by a small absolute amount for planar domains, and Donnelly \cite{Don14} extended such an improvement to closed manifolds; thus $\cN\le0.691-\delta$ for some tiny $\delta>0$.
+
+\emph{Lower bounds.} Lewy \cite{Lew77} constructed, for every $n$, spherical harmonics with one nodal component ($n$ odd) or two ($n$ even), so no nontrivial lower bound for $\min N$ holds. For the maximum, Leydold \cite[Theorem~1, p.~63]{Ley93} constructed nonsingular harmonics of degree $n=2k$ with $k^2+k+1$ nodal domains, i.e.\ $k(k+1)$ nodal components, and conjectured \cite[Remark, p.~66]{Ley93} that this is the maximal number of nodal domains of a nonsingular spherical harmonic of even degree. Eremenko, Jakobson and Nadirashvili \cite[\S2]{EJN07} found the same count $m(m+1)$ for $n=2m$ (perturbing $P_n^m(\cos\theta)\cos m\varphi$ by a small multiple of a rotated sectoral harmonic), hence $\cN\ge\frac14$, and wrote: ``It seems difficult to determine the largest possible number of components of the nodal set of a spherical harmonic of given degree.'' Leydold's later conjecture \cite{Ley96} concerns all spherical harmonics: the maximal number of nodal domains should be $\frac12(n+1)^2$ for odd $n$ and $\frac12n(n+2)$ for even $n$. It is open except for small degrees; Badger and Jeznach \cite{BJ26} write ``Except for some low degrees ($d\le6$), the corresponding problem for spherical harmonics in $\R^3$ is also open [Leydold96].'' Stern-type constructions of spherical harmonics with few nodal domains are revisited by B\'erard and Helffer \cite{BH16}.
+
+\subsection{Results}
+Throughout, $(\theta,\varphi)\in[0,\pi]\times\R/2\pi\Z$ are spherical coordinates,
+\[
+x=(\sin\theta\cos\varphi,\ \sin\theta\sin\varphi,\ \cos\theta),
+\]
+and for integers $0\le\mu\le n$ we write $p_n^\mu$ for the Ferrers function of degree $n$ and order $\mu$, normalised by
+\begin{equation}\label{eq:norm}
+\int_0^\pi p_n^\mu(\theta)^2\sin\theta\,d\theta=1,\qquad p_n^\mu>0\text{ near }\theta=0 .
+\end{equation}
+Then $p_n^\mu(\theta)\cos\mu\varphi\in\Hn$ is a positive multiple of $P_n^\mu(\cos\theta)\cos\mu\varphi$, where $P_n^\mu(t)=(1-t^2)^{\mu/2}\frac{d^\mu}{dt^\mu}P_n(t)$. Let
+\[
+\sigma(\theta)=\sqrt{\frac{1}{4\sin^2\theta}-1},\qquad S(\theta)=\int_\theta^{\pi/6}\sigma(u)\,du\qquad(0<\theta\le\pi/6),
+\]
+let $\theta_1\in(0,\pi/6)$ be the solution of $S(\theta_1)=\log2$, and for $0<\mu<\sin\theta_1$ put
+\begin{equation}\label{eq:c0}
+c_0(\mu)=\frac{2\mu}{\pi}\int_{\arcsin\mu}^{\theta_1}\sqrt{1-\frac{\mu^2}{\sin^2\theta}}\,d\theta .
+\end{equation}
+Numerically $\theta_1=0.0970632485\ldots$ and $c_0(1/28)=0.00108207226169\ldots$ (Lemma~\ref{lem:S}).
+
+\begin{theorem}[main construction]\label{thm:main}
+Let $n\in28\N$, $n\ge1008$, put $m=n/2$, $m'=n/28$, and
+\begin{equation}\label{eq:gn}
+g_n(\theta,\varphi)=p_n^m(\theta)\cos m\varphi\;-\;n^{-6}\sin^n\theta\cos n\varphi\;+\;2^{-n}n^{-10}\,p_n^{m'}(\theta)\cos m'\varphi\ \in\Hn .
+\end{equation}
+Let $\eta\in\{0.005,\,0.002,\,0.001\}$ with $n\ge N_0(\eta)$, where $N_0(0.005)=1008$, $N_0(0.002)=2268$, $N_0(0.001)=6188$, and let $\rho_n$ be the number of zeros of $p_n^{m'}$ in $I_n=[\arcsin\frac1{28}+\eta,\ \theta_1-n^{-1/2}]$. Then
+\begin{equation}\label{eq:mainbound}
+N(g)\ \ge\ m(m-1)+2m'(\rho_n-1)^+\qquad\text{for all }g\in\Hn\text{ with }\|g-g_n\|_\infty<\delta_n,
+\end{equation}
+for some $\delta_n>0$, and in particular for $g=g_n$. Moreover $\rho_n\ge\lceil\rho_n^-\rceil$, where
+\begin{equation}\label{eq:rhominus}
+\rho_n^-=\frac n\pi\big(I(\eta)-n^{-1/2}\big)-1-\frac1{4\pi}\log\frac{(1+1/n)^2}{q(\eta)},\quad I(\eta)=\int_{\arcsin\frac1{28}+\eta}^{\theta_1}\sqrt{1-\frac{1}{784\sin^2\theta}}\,d\theta,
+\end{equation}
+and $q(\eta)=1-1/(784\sin^2(\arcsin\frac1{28}+\eta))$.
+\end{theorem}
+
+The theorem holds for every $\eta>0$ and $n$ satisfying the explicit conditions (B0)--(B4) and (C0)--(C6) of \S\S\ref{sec:band}--\ref{sec:caps}; the three listed values are those used below.
+
+\begin{corollary}\label{cor:cN}
+$\liminf_{n\in28\N,\ n\to\infty}N(g_n)/n^2\ge\frac14+c_0(\frac1{28})$. Consequently
+\[
+\cN\ \ge\ \frac14+c_0\Big(\frac1{28}\Big)=0.2510820722616943\ldots
+\]
+\end{corollary}
+
+\begin{corollary}[Leydold's conjecture for nonsingular harmonics]\label{cor:leydold}
+For every $n=2k\in28\N$ with $n\ge2128$ we have $N(g_n)\ge k(k+1)+n/14$, and there is a nonsingular $g\in\Hn$ with
+\[
+D(g)\ \ge\ k^2+k+1+\frac{n}{14}\ >\ k^2+k+1 .
+\]
+For instance, for $n=2128$ there is a nonsingular $g$ with $D(g)\ge1\,133\,313>1\,133\,161=k^2+k+1$, and for $n=2268$ one with $D(g)\ge1\,287\,577>1\,287\,091$. In particular the conjecture stated in \cite[Remark, p.~66]{Ley93}, that $k^2+k+1$ is the maximal number of nodal domains of a nonsingular spherical harmonic of degree $2k$, is false for all $n\in28\N$ with $n\ge2128$.
+\end{corollary}
+
+Corollary~\ref{cor:leydold} does not affect the conjecture of \cite{Ley96} for all spherical harmonics: our examples have about $(\frac14+0.0011)n^2$ nodal domains, far below $\frac12n(n+2)$.
+
+The construction perturbs a separable harmonic, and our next result shows that such a perturbation must be large in a suitable sense: near a separable harmonic, the separable count cannot be beaten.
+
+\begin{theorem}[local optimality of separable harmonics]\label{thm:local}
+Let $n\ge1$, $1\le m\le n$ and $Y_{n,m}=P_n^m(\cos\theta)\cos m\varphi$. There is an open neighbourhood $U$ of $Y_{n,m}$ in $\Hn$ such that
+\[
+N(g)\le m(n-m+1)\qquad\text{for every }g\in U .
+\]
+The same holds near $Y_{n,m}\circ R$ for every rotation $R\in SO(3)$.
+\end{theorem}
+
+For $m=1$ the two poles are regular points of $Z(Y_{n,1})$ (only two meridian arcs meet there), and the proof covers this case without change. For $n=2m$ the bound is $m(m+1)$, which is attained by the examples of \cite{Ley93,EJN07}; so near $Y_{2m,m}$ these examples are optimal. The neighbourhood $U$ is not quantified, and it cannot be large: if $n\in28\N$, $n\ge2128$ and $Y=p_n^{n/2}(\theta)\cos\frac n2\varphi$ (a positive multiple of $Y_{n,n/2}$), then $\|g_n-Y\|_\infty\le n^{-6}+2^{-n}n^{-10}\sqrt{n+\frac12}<2n^{-6}$ while $N(g_n)>m(m+1)$ by Corollary~\ref{cor:leydold}. So no neighbourhood of $Y$ on which $N\le m(n-m+1)$ contains the sup-norm ball of radius $2n^{-6}$ about $Y$.
+
+Finally we record a standard fact, which we use throughout.
+
+\begin{proposition}[folklore]\label{prop:folklore}
+Let $n\ge1$.
+\begin{enumerate}
+\item[(i)] $N$ is lower semicontinuous on $\Hn\setminus\{0\}$: every $g\ne0$ has a neighbourhood on which $N\ge N(g)$.
+\item[(ii)] If $g$ is nonsingular, then $Z(g)$ is a finite disjoint union of smooth Jordan curves and $D(g)=N(g)+1$.
+\item[(iii)] $\max_{g\ne0}N(g)$ is attained by a nonsingular harmonic, and $\max_{g\ne0}N(g)=\max\{D(g)-1:\ g\text{ nonsingular}\}\le n^2$.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Credits and what is new}
+Proposition~\ref{prop:folklore} is folklore; we include a proof for completeness. The examples with $m(m+1)$ components are due to Leydold \cite{Ley93} and to Eremenko, Jakobson and Nadirashvili \cite{EJN07}; our band construction (the first two terms of \eqref{eq:gn}) follows them, with a sectoral resolver $\sin^n\theta\cos n\varphi$ in place of a rotated sectoral harmonic. To our knowledge the following are new: the second, exponentially small perturbation $2^{-n}n^{-10}p_n^{n/28}\cos\frac n{28}\varphi$, which creates additional ovals in the two polar caps where the first two terms are smaller than $2^{-n}$; the resulting bound $\cN>\frac14$; the disproof of Leydold's 1993 conjecture for nonsingular harmonics; and Theorem~\ref{thm:local}. The one-dimensional estimates in \S\ref{sec:ferrers} are classical in spirit (Sturm comparison and Pr\"ufer angles \cite[Ch.~XI]{Har82}, the Sonin--P\'olya theorem); we prove them in the explicit form needed.
+
+\subsection{Idea of the construction}
+The separable harmonic $Y=p_n^m(\theta)\cos m\varphi$, $m=n/2$, has a checkerboard nodal pattern in the band $\theta_c(m)<\theta<\pi-\theta_c(m)$, where $\sin\theta_c(m)\approx\frac12$: the $m$ latitudes $\theta=\tau_i$ through the zeros of $p_n^m$ and the $2m$ meridians $\cos m\varphi=0$. Its nodal set is connected. Adding $\eps E$ with $E=-\sin^n\theta\cos n\varphi$ resolves every crossing of the grid in the same direction, because $E=\sin^n\tau_i>0$ at all crossings, and then every negative cell between two consecutive latitudes becomes a nodal oval. This gives $m(m-1)$ ovals, $2m$ fewer than the examples of \cite{Ley93,EJN07}.
+
+In the polar caps $\theta<\theta_1\approx0.097$ both $Y$ and $\eps E$ are smaller than $2^{-n}$: by Lemma~\ref{lem:Astar}, $p_n^m(\theta)$ decays like $e^{-nS(\theta)}$, and $S(\theta)>\log2$ there. We add a third term $th$ with $t=2^{-n}n^{-10}$ and $h=p_n^{m'}(\theta)\cos m'\varphi$, $m'=n/28$. In the band, $th$ is negligible compared with the resolver, which is at least $\eps2^{-n}/4$ at every crossing. In the caps, away from the circle $\theta=\theta_1$, $th$ dominates $Y+\eps E$, and the roles are reversed: $th$ has its own checkerboard pattern, with about $\frac n\pi\int\sqrt{1-\mu'^2/\sin^2\theta}\,d\theta$ latitudes in the region $\sin\theta>\mu'=\frac1{28}$ where $p_n^{m'}$ oscillates, and $Y+\eps E$ is the resolver. At the crossings of this second grid $\cos m\varphi=-1$ and $\cos n\varphi=1$ (here the ratio $m/m'=14=2\cdot7$ with $7$ odd is used), so $Y+\eps E=-(p_n^m+\eps\sin^n\theta)<0$ at all of them, and again every cell of one sign becomes an oval. The caps contribute $2m'(\rho_n-1)\approx c_0(\frac1{28})n^2$ ovals.
+
+Each oval is certified by an explicit octagon on whose boundary $g_n$ has a fixed sign, with the opposite sign at the centre of the octagon (\S\ref{sec:cert}). The work lies in making every estimate explicit and uniform over all rows: the slope of $p_n^\mu$ at its zeros, its size between zeros, and the gradient of the resolver near each crossing, where the resolver varies by a factor of order $2^n$ across the band.
+
+\subsection{Organisation}
+Section~\ref{sec:prelim} proves Proposition~\ref{prop:folklore} and a counting lemma. Section~\ref{sec:local} proves Theorem~\ref{thm:local}. Section~\ref{sec:ferrers} collects the one-dimensional estimates for Ferrers functions. Section~\ref{sec:cert} proves a certification lemma that produces nodal ovals inside explicit octagons. Sections~\ref{sec:band} and~\ref{sec:caps} apply it in the band and in the polar caps. Section~\ref{sec:count} counts the zeros in the caps and proves Theorem~\ref{thm:main} and its corollaries. Section~\ref{sec:numerics} lists the numerical constants and the scripts that reproduce them, and Section~\ref{sec:open} lists open problems.
+
+\subsection*{Notation}
+$\omega=\omega_n=\sqrt{n+\frac12}$. For $f$ on $\Sph$, $\|f\|_\infty=\sup|f|$. For $s\in\R$, $s^+=\max(s,0)$. The \emph{sign} of a nonzero real number is $\pm1$. The letters $m,m'$ always denote $n/2$ and $n/28$ in \S\S\ref{sec:band}--\ref{sec:count}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Finiteness and density}
+Every $g\in\Hn$ is the restriction of a polynomial of degree $n$, so $Z(g)$ is a compact real algebraic subset of $\R^3$ (cut out by $p=0$ and $|x|^2=1$) and has finitely many connected components \cite{Mil64}. All norms on the finite-dimensional space $\Hn$ are equivalent, and for every compact $K\subset\Sph$ and every $k$ the $C^k(K)$-norm is bounded by a constant times $\|g\|_\infty$.
+
+\begin{lemma}[nonsingular harmonics are dense]\label{lem:dense}
+The set $\Sigma_n=\{g\in\Hn:\ \exists x\in Z(g)\text{ with }\nabla g(x)=0\}$ is closed and has Lebesgue measure zero in $\Hn\cong\R^{2n+1}$. In particular nonsingular harmonics are dense in $\Hn$.
+\end{lemma}
+
+\begin{proof}
+For $x\in\Sph$ let $L_x g=(g(x),d_xg)\in\R\times T_x^*\Sph$. We claim that $L_x:\Hn\to\R^3$ is onto. Since $\Hn$ is invariant under rotations, it suffices to take $x=e_3$. The harmonics $F_0=P_n(x_3)$, $F_1=x_1P_n'(x_3)$, $F_2=x_2P_n'(x_3)$ (these are $P_n^0(\cos\theta)$, $P_n^1(\cos\theta)\cos\varphi$, $P_n^1(\cos\theta)\sin\varphi$ up to sign) satisfy $L_{e_3}F_0=(1,0,0)$, $L_{e_3}F_1=(0,\frac{n(n+1)}2,0)$, $L_{e_3}F_2=(0,0,\frac{n(n+1)}2)$, because $P_n(1)=1$ and $P_n'(1)=n(n+1)/2$. Hence the incidence set $E=\{(x,g):\ g(x)=0,\ d_xg=0\}$ is locally the zero set of a submersion $\Sph\times\Hn\to\R^3$, so it is a smooth manifold of dimension $2+(2n+1)-3=2n$. Its projection to $\Hn$ is $\Sigma_n$, a smooth image of a manifold of dimension $2n<2n+1$, hence a null set. Closedness follows from compactness of $\Sph$ and uniform convergence of $g$ and $\nabla g$.
+\end{proof}
+
+\subsection{\texorpdfstring{Proof of Proposition \ref{prop:folklore}}{Proof of the folklore proposition}}
+(ii) If $g$ is nonsingular, $0$ is a regular value of $g$, so $Z(g)$ is a compact smooth $1$-manifold, i.e.\ a finite disjoint union of circles $\Gamma_1,\dots,\Gamma_N$, $N=N(g)$. By Alexander duality \cite[Theorem~3.44]{Hat02}, $\tilde H_0(\Sph\setminus Z(g))\cong\check H^1(Z(g))\cong\Z^N$, so $\Sph\setminus Z(g)$ has $N+1$ components.
+
+(i) Let $C_1,\dots,C_N$ be the components of $Z(g)$ ($N<\infty$). Since they are compact and pairwise disjoint, $d=\min_{i\ne j}\dist(C_i,C_j)>0$, and the open sets $U_i=\{x:\dist(x,C_i)<d/3\}$ are pairwise disjoint. Every neighbourhood of a point $x_0\in Z(g)$ contains points where $g>0$ and points where $g<0$: if, say, $g\ge0$ on a small disc $B$ around $x_0$, then $\Delta g=-n(n+1)g\le0$ on $B$ and $g$ attains its minimum $0$ over $B$ at the interior point $x_0$, so the strong maximum principle \cite[Theorem~3.5]{GT01}, applied in local coordinates, gives $g\equiv0$ on $B$, hence $g\equiv0$ (a polynomial vanishing on an open cone vanishes identically). So there are $a_i,b_i$ in a small disc $B_i\subset U_i$ around a point of $C_i$ with $g(a_i)>0>g(b_i)$. On the compact set $K=\Sph\setminus\bigcup U_i$ we have $|g|\ge c>0$. If $\|g'-g\|_\infty<\min(c,\min_i g(a_i),\min_i(-g(b_i)))$, then $Z(g')\subset\bigcup U_i$ and $g'$ vanishes on a path in $B_i$ from $a_i$ to $b_i$; each component of $Z(g')$ lies in exactly one $U_i$, so $N(g')\ge N$.
+
+(iii) Let $g\ne0$ and choose by (i) and Lemma~\ref{lem:dense} a nonsingular $g'$ with $N(g')\ge N(g)$. By (ii) and Courant's theorem, $N(g)\le N(g')=D(g')-1\le n^2$. Hence $N$ is bounded on $\Hn\setminus\{0\}$, its maximum is attained at some $g_*$, and the same argument applied to $g_*$ yields a nonsingular maximiser. For nonsingular $g$, $N(g)=D(g)-1$ by (ii). \qed
+
+\subsection{A counting lemma}
+The following elementary lemma is how all lower bounds for $N$ in this paper are obtained.
+
+\begin{lemma}[counting lemma]\label{lem:count}
+Let $G\in C(\Sph)$ and let $D_1,\dots,D_K\subset\Sph$ be closed topological discs (homeomorphic images of the closed unit disc) with pairwise disjoint interiors, and let $x_k\in\operatorname{int}D_k$. Suppose there are signs $s_k\in\{\pm1\}$ with
+\[
+s_kG>0\ \text{on the topological boundary }\partial D_k,\qquad s_kG(x_k)<0\qquad(1\le k\le K).
+\]
+Then $Z(G)$ has at least $K$ components, each contained in the interior of one of the $D_k$. The same holds for every $G'\in C(\Sph)$ with $\|G'-G\|_\infty<\delta:=\min_k\min\big(\min_{\partial D_k}|G|,\,|G(x_k)|\big)$.
+\end{lemma}
+
+\begin{proof}
+By invariance of domain, $\operatorname{int}D_k$ and $\partial D_k$ are the images of the open disc and of the circle; so $\operatorname{int}D_k$ is path connected and every point of $\partial D_k$ is a limit of interior points. Fix $k$ and $y\in\partial D_k$. By continuity $s_kG>0$ at some $y'\in\operatorname{int}D_k$ near $y$; joining $x_k$ to $y'$ by a path in $\operatorname{int}D_k$, we find a zero of $G$ in $\operatorname{int}D_k$. Let $C$ be the component of $Z(G)$ through this point. Then $C\cap\partial D_k=\emptyset$, so $C\subset\operatorname{int}D_k\cup(\Sph\setminus D_k)$, a union of two disjoint open sets; as $C$ is connected and meets the first, $C\subset\operatorname{int}D_k$. Components found in different $D_k$ are disjoint, hence distinct. The conditions are preserved by perturbations smaller than $\delta$ in sup norm.
+\end{proof}
+
+\begin{corollary}\label{cor:nonsing}
+In the situation of Lemma~\ref{lem:count}, if $G\in\Hn$, there is a nonsingular $g\in\Hn$ with $D(g)\ge K+1$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:dense} choose a nonsingular $g\in\Hn$ with $\|g-G\|_\infty<\delta$. Then $N(g)\ge K$ by Lemma~\ref{lem:count}, and $D(g)=N(g)+1$ by Proposition~\ref{prop:folklore}(ii).
+\end{proof}
+
+\section{Local optimality of separable harmonics}\label{sec:local}
+
+In this section we prove Theorem~\ref{thm:local}. Since $g\mapsto g\circ R$ is a linear automorphism of $\Hn$ and $N(g\circ R)=N(g)$, it suffices to treat $Y=Y_{n,m}$. Fix $1\le m\le n$.
+
+\subsection{\texorpdfstring{The nodal picture of $Y$}{The nodal picture of Y}}
+Write $Y=f(\theta)\cos m\varphi$ with $f(\theta)=\sin^m\theta\,Q(\cos\theta)$, $Q=P_n^{(m)}$. By Rolle's theorem applied repeatedly to $P_n$, which has $n$ simple zeros in $(-1,1)$, $Q$ has $n-m$ simple zeros in $(-1,1)$ and no others. Let $0<\alpha_1<\dots<\alpha_{n-m}<\pi$ be the corresponding zeros of $f$ in $(0,\pi)$, and put $\alpha_0=0$, $\alpha_{n-m+1}=\pi$. Then $f'(\alpha_i)\ne0$ for $1\le i\le n-m$. Let $\varphi_j=(2j+1)\pi/(2m)$, $j\in\Z/2m$, be the zeros of $\cos m\varphi$. Thus
+\[
+Z(Y)=\bigcup_{i=1}^{n-m}L_i\ \cup\bigcup_{j\in\Z/2m}M_j,\qquad L_i=\{\theta=\alpha_i\},\quad M_j=\{\varphi=\varphi_j,\ 0\le\theta\le\pi\}.
+\]
+The arcs of the latitudes $L_i$ between consecutive crossings $(\alpha_i,\varphi_j)$ are the $2m(n-m)$ \emph{L-edges}; the arcs $\{\varphi=\varphi_j,\ \alpha_i\le\theta\le\alpha_{i+1}\}$, $0\le i\le n-m$, are the $2m(n-m+1)$ \emph{M-edges}, and the $4m$ M-edges with $i\in\{0,n-m\}$ are \emph{polar}.
+
+\subsection{Two tools}
+\begin{lemma}[no small nodal domains]\label{lem:nosmall}
+Let $0\ne g\in\Hn$, $x\in\Sph$ and $0<\rho\le1/(n+1)$. No nodal domain of $g$ is contained in the open geodesic disc $B(x,\rho)$.
+\end{lemma}
+
+\begin{proof}
+Let $\Omega\subset B(x,\rho)$ be a nodal domain and $u=g\mathbf 1_\Omega$. Then $u$ is Lipschitz (a geodesic from a point of $\Omega$ to a point outside $\overline\Omega$ meets $\partial\Omega\subset Z(g)$), so $u\in H^1(\Sph)$ with $\nabla u=\mathbf 1_\Omega\nabla g$ a.e.\ \cite[Lemma~7.7]{GT01}, and $\int|\nabla u|^2=\int\langle\nabla u,\nabla g\rangle=-\int u\Delta g=n(n+1)\int u^2$. Use coordinates $(\alpha,\beta)$ around a great circle through $x$, with $\alpha$ the signed distance to it; the metric is $d\alpha^2+\cos^2\alpha\,d\beta^2$ and $u=0$ for $|\alpha|\ge\rho$. For a.e.\ $\beta$ the one-dimensional Poincar\'e inequality on $[-\rho,\rho]$ gives $\int|\partial_\alpha u|^2d\alpha\ge(\pi/2\rho)^2\int u^2d\alpha$, hence
+\[
+n(n+1)\int u^2\ \ge\ \iint|\partial_\alpha u|^2\cos\alpha\,d\alpha\,d\beta\ \ge\ \frac{\pi^2\cos\rho}{4\rho^2}\iint u^2\,d\alpha\,d\beta\ \ge\ \frac{\pi^2\cos\rho}{4\rho^2}\int u^2 .
+\]
+For $\rho\le1/(n+1)\le\frac12$ we have $\pi^2\cos\rho/(4\rho^2)\ge2.16(n+1)^2>n(n+1)$, a contradiction since $u\not\equiv0$.
+\end{proof}
+
+\begin{lemma}[crossing lemma]\label{lem:crossing}
+Let $Q$ be a closed coordinate rectangle $\{|\theta-\theta_*|\le\delta,|\varphi-\varphi_*|\le\delta\}$ with $0<\theta_*\pm\delta<\pi$, and let $p_{\rm N},p_{\rm E},p_{\rm S},p_{\rm W}$ be interior points of its sides $\{\theta=\theta_*-\delta\}$, $\{\varphi=\varphi_*+\delta\}$, $\{\theta=\theta_*+\delta\}$, $\{\varphi=\varphi_*-\delta\}$. There are no two disjoint arcs in $Q$, one joining $p_{\rm N}$ to $p_{\rm S}$ and one joining $p_{\rm W}$ to $p_{\rm E}$.
+\end{lemma}
+
+\begin{proof}
+In the coordinates $(\varphi,\theta)$, $Q$ is a square, and a path joining the bottom side to the top side meets every path joining the left side to the right side; see \cite{Mae84}, where this is derived from Brouwer's fixed point theorem.
+\end{proof}
+
+\subsection{\texorpdfstring{A neighbourhood of $Z(Y)$}{A neighbourhood of Z(Y)}}
+Let $\mathrm{gap}=\min_{0\le i\le n-m}(\alpha_{i+1}-\alpha_i)$ and fix $\delta>0$ with
+\[
+(\delta1)\ \delta<\tfrac13\mathrm{gap},\quad(\delta2)\ \delta<\tfrac{\pi}{4m},\quad(\delta3)\ \delta<\tfrac{1}{2n+2},\quad(\delta4)\ f'\ne0\text{ on }[\alpha_i-\delta,\alpha_i+\delta]\ (1\le i\le n-m).
+\]
+Angles $\varphi$ are taken mod $2\pi$. Define the closed \emph{pieces}: the caps $C_{\rm N}=\{\theta\le\delta\}$, $C_{\rm S}=\{\theta\ge\pi-\delta\}$; the boxes $Q_{ij}=\{|\theta-\alpha_i|\le\delta,\ |\varphi-\varphi_j|\le\delta\}$ ($1\le i\le n-m$); the L-strips $R^L_{ij}=\{|\theta-\alpha_i|\le\delta,\ \varphi_j+\delta\le\varphi\le\varphi_{j+1}-\delta\}$ ($1\le i\le n-m$); and the M-strips $R^M_{ij}=\{\alpha_i+\delta\le\theta\le\alpha_{i+1}-\delta,\ |\varphi-\varphi_j|\le\delta\}$ ($0\le i\le n-m$). By ($\delta1$)--($\delta2$) the pieces are nondegenerate and have pairwise disjoint interiors, and each side of a box is an end of an adjacent strip; the ends $\theta=\delta$ of the $R^M_{0j}$ lie on $\partial C_{\rm N}$ and the ends $\theta=\pi-\delta$ of the $R^M_{n-m,j}$ on $\partial C_{\rm S}$. Let $W$ be the union of all pieces and $K=\Sph\setminus\operatorname{int}W$.
+\begin{itemize}
+\item[(G1)] $Z(Y)\subset\operatorname{int}W$ (a point of $L_i$ or $M_j$ lies in the interior of a piece or on a common side of two pieces whose union is a neighbourhood of it). Hence $c_K:=\min_K|Y|>0$. The points of $\partial C_{\rm N}$, $\partial C_{\rm S}$ outside the M-strips and the long sides of all strips belong to $K$.
+\item[(G2)] On $R^L_{ij}$, $|\partial_\theta Y|=|f'(\theta)\cos m\varphi|\ge c_1>0$ by ($\delta4$), and $Y(\alpha_i-\delta,\cdot)$, $Y(\alpha_i+\delta,\cdot)$ have opposite constant signs on $[\varphi_j+\delta,\varphi_{j+1}-\delta]$, with $|Y|\ge c_2>0$ there.
+\item[(G3)] On $R^M_{ij}$, $|\partial_\varphi Y|=m|f(\theta)\sin m\varphi|\ge c_3>0$ (as $|\sin m\varphi|\ge\cos\frac\pi4$ by ($\delta2$)), and $Y(\cdot,\varphi_j-\delta)$, $Y(\cdot,\varphi_j+\delta)$ have opposite constant signs on $[\alpha_i+\delta,\alpha_{i+1}-\delta]$, with $|Y|\ge c_4>0$ there.
+\item[(G4)] Each box lies in the disc of radius $2\delta<1/(n+1)$ about its crossing, and each cap is a disc of radius $\delta<1/(n+1)$, by ($\delta3$).
+\end{itemize}
+Let $\eps_0=\min(c_K,c_1,c_2,c_3,c_4)$ and let $U$ be the set of $g\in\Hn$ with $\|g-Y\|_\infty<\eps_0$ and $|\partial_\theta(g-Y)|,|\partial_\varphi(g-Y)|<\eps_0$ on $\{\delta\le\theta\le\pi-\delta\}$. It is an open neighbourhood of $Y$ in $\Hn$.
+
+\subsection{\texorpdfstring{Structure of $Z(g)$ for $g\in U$}{Structure of Z(g) for g in U}}
+Let $g\in U$.
+\begin{itemize}
+\item[(S0)] $g\ne0$ on $K$, so $Z(g)\subset\operatorname{int}W$.
+\item[(S1)] $Z(g)\cap R^L_{ij}$ is the graph $\{\theta=\chi(\varphi)\}$ of a $C^1$ function on $[\varphi_j+\delta,\varphi_{j+1}-\delta]$. Indeed, for fixed $\varphi$, $\partial_\theta g$ has the constant sign of $\partial_\theta Y$, and $g(\alpha_i-\delta,\varphi)$, $g(\alpha_i+\delta,\varphi)$ have the signs of $Y(\alpha_i-\delta,\varphi)$, $Y(\alpha_i+\delta,\varphi)$, which are opposite by (G2); so $g(\cdot,\varphi)$ has exactly one zero in $[\alpha_i-\delta,\alpha_i+\delta]$, and the implicit function theorem gives $\chi\in C^1$. We call this arc the \emph{L-piece} of the L-edge.
+\item[(S2)] Likewise $Z(g)\cap R^M_{ij}$ is a $C^1$ graph $\{\varphi=\kappa(\theta)\}$ over $[\alpha_i+\delta,\alpha_{i+1}-\delta]$, the \emph{M-piece} (polar if $i\in\{0,n-m\}$).
+\item[(S3)] For each box $Q$, $Z(g)\cap\partial Q$ consists of exactly four points $p_{\rm N},p_{\rm E},p_{\rm S},p_{\rm W}$, one interior point on each side, where $Z(g)$ crosses $\partial Q$ transversally; $p_{\rm N},p_{\rm S}$ are endpoints of M-pieces and $p_{\rm W},p_{\rm E}$ of L-pieces.
+\item[(S4)] For each cap $C$, $Z(g)\cap\partial C$ consists of exactly the $2m$ endpoints of the polar M-pieces at $C$, with transversal crossings.
+\item[(S5)] If moreover $g$ is nonsingular, then $Z(g)\cap Q$ is the union of two disjoint arcs, each joining one of $p_{\rm N},p_{\rm S}$ to one of $p_{\rm E},p_{\rm W}$, for every box $Q$; and $Z(g)\cap C$ is the union of $m$ disjoint arcs joining the $2m$ points of (S4) in pairs, for each cap $C$.
+\end{itemize}
+
+\begin{proof}[Proof of (S5)]
+Let $P$ be a box or a cap and $F=Z(g)\cap\partial P$. By Proposition~\ref{prop:folklore}(ii), $Z(g)$ is a finite disjoint union of smooth circles, and by transversality $Z(g)\cap P$ consists of $|F|/2$ arcs with endpoints in $F$, each point of $F$ being an endpoint of exactly one arc, together with possibly some circles $\Gamma\subset\operatorname{int}P$. Suppose there is such a circle $\Gamma$. As $\Sph\setminus\operatorname{int}P$ is connected and misses $\Gamma$, one component $\Delta$ of $\Sph\setminus\Gamma$ lies in $\operatorname{int}P$. Some point of $\Delta$ is not a zero of $g$, and its nodal domain is disjoint from $\Gamma$, hence contained in $\Delta\subset P$, which lies in a disc of radius $<1/(n+1)$ by (G4). This contradicts Lemma~\ref{lem:nosmall}. For a box $|F|=4$, so there are two arcs, and by Lemma~\ref{lem:crossing} they do not realise the pairing $\{p_{\rm N}p_{\rm S},\,p_{\rm W}p_{\rm E}\}$.
+\end{proof}
+
+Thus, for nonsingular $g\in U$, $Z(g)$ is the union of the L-pieces, the M-pieces (together the \emph{strip pieces}), two box pieces per box and $m$ cap pieces per cap. Every endpoint of a piece is an endpoint of exactly one strip piece and exactly one box or cap piece, and pieces meet only at endpoints. Hence every component (oval) $\gamma$ of $Z(g)$ is a cyclic chain in which strip pieces and box or cap pieces alternate; in particular every oval contains a strip piece.
+
+\subsection{The count}
+Let $g\in U$ be nonsingular. For an oval $\gamma$ let $\ell(\gamma)$ be the number of L-pieces on $\gamma$, so that $\sum_\gamma\ell(\gamma)=2m(n-m)$.
+
+\emph{Case $m<n$.} (A) \emph{Every oval has $\ell(\gamma)\ge1$.} An oval contains a strip piece. If it is an M-piece, one of its endpoints lies on a box (each M-edge has an endpoint at a crossing because $n-m\ge1$), and by (S5) the box piece of $\gamma$ at this point ends at $p_{\rm E}$ or $p_{\rm W}$, an endpoint of an L-piece of $\gamma$.
+
+(B) \emph{If $\ell(\gamma)=1$, then $\gamma$ contains two distinct polar M-pieces.} Let the L-piece of $\gamma$ lie on the L-edge of $L_i$ between the crossings $(\alpha_i,\varphi_j)$ and $(\alpha_i,\varphi_{j+1})$. Its endpoint on $Q_{ij}$ is $p_{\rm E}(Q_{ij})$; by (S5) the box piece of $\gamma$ there ends at $p_{\rm N}(Q_{ij})$ or $p_{\rm S}(Q_{ij})$, an endpoint of an M-piece $\mu\subset\gamma$ on the meridian $\varphi_j$. If $\mu$ were not polar, its other endpoint would lie on $Q_{i-1,j}$ or $Q_{i+1,j}$, and by (S5) the box piece there would lead to an L-piece on $L_{i\mp1}$, a second L-piece on $\gamma$. So $\mu$ is polar. The same argument at $p_{\rm W}(Q_{i,j+1})$ gives a polar M-piece of $\gamma$ on the meridian $\varphi_{j+1}\ne\varphi_j$.
+
+Let $N_1$ be the number of ovals with $\ell(\gamma)=1$. There are $4m$ polar M-pieces, each on one oval, so (B) gives $N_1\le2m$; by (A) all other ovals have $\ell\ge2$. Hence
+\[
+2m(n-m)=\sum_\gamma\ell(\gamma)\ge N_1+2(N(g)-N_1),\qquad N(g)\le m(n-m)+\tfrac{N_1}2\le m(n-m+1).
+\]
+
+\emph{Case $m=n$.} There are no latitudes and no boxes; $Z(g)$ consists of $2n$ M-pieces, each joining $\partial C_{\rm N}$ to $\partial C_{\rm S}$, and $n$ cap pieces in each cap. An oval with only one M-piece would close it up by a single cap piece, which is impossible since its endpoints lie in different caps. So every oval contains at least two M-pieces and $N(g)\le n=m(n-m+1)$.
+
+\subsection{Conclusion}
+Let $g\in U$ be arbitrary. By Proposition~\ref{prop:folklore}(i) and Lemma~\ref{lem:dense} there is a nonsingular $g'\in U$ with $N(g')\ge N(g)$, so $N(g)\le m(n-m+1)$. This proves Theorem~\ref{thm:local}. \qed
+
+\begin{remark}
+(1) Equality in the count forces $N_1=2m$ and $\ell(\gamma)=2$ for all other ovals. (2) $\max_m m(n-m+1)=\lfloor(n+1)^2/4\rfloor$, so no harmonic sufficiently close to a separable harmonic (or a rotation of one) has more than $\lfloor(n+1)^2/4\rfloor$ nodal components. Theorem~\ref{thm:main} shows that this is a local statement only.
+\end{remark}
+
+\section{One-dimensional estimates for Ferrers functions}\label{sec:ferrers}
+
+\subsection{Basic facts}
+\begin{lemma}\label{lem:basic}
+Let $0\le\mu\le n$ and $p=p_n^\mu$.
+\begin{enumerate}
+\item[(a)] $p(\theta)=c\sin^\mu\theta\,P_n^{(\mu)}(\cos\theta)$ with $c>0$. It has exactly $n-\mu$ zeros in $(0,\pi)$, all simple, $p(\pi-\theta)=(-1)^{n-\mu}p(\theta)$, and $p$ is a trigonometric polynomial of degree at most $n$.
+\item[(b)] $|p|\le\omega=\sqrt{n+\frac12}$.
+\item[(c)] \textup{(Bernstein's inequality on coordinate circles.)} For $f\in\Hn$, viewed as a function of $(\theta,\varphi)\in\R^2$, and integers $a,b\ge0$, $|\partial_\theta^a\partial_\varphi^bf|\le n^{a+b}\|f\|_\infty$. In particular $|p^{(a)}|\le n^a\omega$.
+\item[(d)] $u=\sqrt{\sin\theta}\,p$ satisfies $u''+Qu=0$ on $(0,\pi)$, where $Q(\theta)=Q_\mu(\theta)=(n+\frac12)^2-(\mu^2-\frac14)/\sin^2\theta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Rolle's theorem $P_n^{(\mu)}$ has $n-\mu$ simple zeros in $(-1,1)$ and no others; it has positive leading coefficient, so $P_n^{(\mu)}(1)>0$, and it has the parity of $n-\mu$. Finally $\sin^\mu\theta$ times a polynomial of degree $n-\mu$ in $\cos\theta$ is a trigonometric polynomial of degree $\le n$.
+(b) By rotation invariance, the reproducing kernel $K(x,y)$ of $\Hn\subset L^2(\Sph)$ has constant diagonal, and $\int_{\Sph}K(x,x)\,dx=\dim\Hn=2n+1$, so $|f(x)|^2\le\frac{2n+1}{4\pi}\|f\|_{L^2}^2$ for $f\in\Hn$. For $f=p(\theta)\cos\mu\varphi$ we have $\|f\|_{L^2}^2\le2\pi$ by \eqref{eq:norm}, and $f(\theta,0)=p(\theta)$.
+(c) For fixed $\varphi_0$, $\theta\mapsto f(\theta,\varphi_0)$ ($\theta\in\R$) is the restriction of a polynomial of degree $n$ to a great circle parametrised by arc length, hence a trigonometric polynomial of degree $\le n$; similarly for $\varphi\mapsto f(\theta_0,\varphi)$. Bernstein's inequality $\|T'\|_\infty\le n\|T\|_\infty$ for trigonometric polynomials $T$ of degree $\le n$ \cite[Vol.~II, Ch.~X, \S3]{Zyg02} gives $\|\partial_\varphi^bf\|_\infty\le n^b\|f\|_\infty$; as $\partial_\varphi$ is the infinitesimal rotation about the $x_3$-axis, $\partial_\varphi^bf\in\Hn$, and Bernstein's inequality on meridians gives the claim. The bound for $p^{(a)}$ follows by taking $f=p(\theta)\cos\mu\varphi$ at $\varphi=0$ and using (b).
+(d) $p$ satisfies the associated Legendre equation $p''+\cot\theta\,p'+(n(n+1)-\mu^2/\sin^2\theta)p=0$ \cite[14.2.2]{DLMF}, and the substitution $p=u/\sqrt{\sin\theta}$ gives the stated equation.
+\end{proof}
+
+For $\mu\ge1$ let $\theta_c=\theta_c(\mu)\in(0,\frac\pi2]$ be defined by $\sin\theta_c=\sqrt{\mu^2-\frac14}/(n+\frac12)$. Then $Q<0$ on $(0,\theta_c)$, $Q>0$ on $(\theta_c,\pi-\theta_c)$, $Q$ is symmetric about $\frac\pi2$, and
+\[
+Q'(\theta)=\frac{2(\mu^2-\frac14)\cos\theta}{\sin^3\theta}
+\]
+is positive and decreasing on $(0,\frac\pi2)$. On $(0,\theta_c]$ put $s(\theta)=\sqrt{-Q(\theta)}$; it is decreasing.
+
+\subsection{The forbidden zone}
+\begin{lemma}\label{lem:Ai}
+Let $1\le\mu\le n$. On $(0,\theta_c]$ we have $u>0$, $u'>0$ and $w:=u'/u>s$. Consequently, for $0<\theta_a<\theta_b\le\theta_c$,
+\[
+u(\theta_a)\le u(\theta_b)\exp\Big(-\int_{\theta_a}^{\theta_b}s\Big).
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:basic}(a), $p'/p=\mu\cot\theta-\sin\theta\,P_n^{(\mu+1)}(\cos\theta)/P_n^{(\mu)}(\cos\theta)=\mu\cot\theta+O(\theta)$, so $w=\frac12\cot\theta+p'/p=(\mu+\frac12)\cot\theta+O(\theta)$ as $\theta\to0$, while $\theta s(\theta)\to\sqrt{\mu^2-\frac14}<\mu+\frac12$. So $v:=w-s>0$ near $0$. Wherever $u>0$, $w'=-Q-w^2=s^2-w^2$, hence $v'=-v(w+s)+|s'|$. If $v$ had a first zero $\theta_*\in(0,\theta_c)$, then $v'(\theta_*)=|s'(\theta_*)|>0$, which is impossible for a first zero of a function positive to its left. Thus $w>s>0$ on $(0,\theta_c)$, so $u$ is positive and increasing there. At $\theta_c$, $w'=-Q-w^2\ge-w^2$ gives $(1/w)'\le1$, so $w$ stays positive: $w(\theta_c)>0=s(\theta_c)$. The last claim follows by integrating $w=(\log u)'>s$.
+\end{proof}
+
+\begin{lemma}[the decay of $p_n^{n/2}$]\label{lem:Astar}
+Let $n\ge2$ be even, $m=n/2$, $p=p_n^m$. Then $\sin\theta_c(m)=\sqrt{n^2-1}/(2n+1)<\frac12$, and for $0<\theta\le\theta_c(m)$
+\[
+p(\theta)\le\sqrt{\frac{2n+1}{4\sin\theta}}\;e^{\Delta_n(\theta)}\,e^{-nS(\theta)},
+\]
+where
+\[
+\Delta_n(\theta)=\Big(1+\frac1{4n}\Big)\log\sqrt3+\frac{1}{2n}\arccosh\frac{\cot\theta}{\sqrt3}+\frac{n\sqrt{4n+5}}{2\sqrt3\sqrt{n^2-1}\,(2n-1)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\theta_c=\theta_c(m)$. By Lemma~\ref{lem:Ai} and Lemma~\ref{lem:basic}(b), $u(\theta)\le u(\theta_c)e^{-\int_\theta^{\theta_c}s}$ with $u(\theta_c)\le\sqrt{\sin\theta_c}\,\omega\le\sqrt{(2n+1)/4}$. For $0<t\le\theta_c$,
+\[
+n^2\sigma(t)^2-s(t)^2=n^2\Big(\frac1{4\sin^2t}-1\Big)+\Big(n+\frac12\Big)^2-\frac{n^2/4-1/4}{\sin^2t}=\frac{1}{4\sin^2t}+n+\frac14 ,
+\]
+so $0\le n\sigma-s=(n^2\sigma^2-s^2)/(n\sigma+s)\le\big(\frac1{4\sin^2t}+n+\frac14\big)/(n\sigma)$. The integrand is positive on $(0,\frac\pi6)$, so
+\[
+\int_\theta^{\theta_c}(n\sigma-s)\le\Big(1+\frac1{4n}\Big)\int_0^{\pi/6}\frac{dt}{\sigma}+\frac1n\int_\theta^{\pi/6}\frac{dt}{4\sin^2t\,\sigma}
+=\Big(1+\frac1{4n}\Big)\log\sqrt3+\frac1{2n}\arccosh\frac{\cot\theta}{\sqrt3},
+\]
+where the two integrals are evaluated by the substitutions $x=\cos t$ (giving $\int_{\sqrt3/2}^12\,dx/\sqrt{4x^2-3}=\arccosh(2/\sqrt3)=\log\sqrt3$) and $y=\cot t$ (giving $\int_{\sqrt3}^{\cot\theta}dy/(2\sqrt{y^2-3})$). Next, $n\int_\theta^{\theta_c}\sigma=nS(\theta)-n\int_{\theta_c}^{\pi/6}\sigma$, and $n\int_{\theta_c}^{\pi/6}\sigma\le n(\frac\pi6-\theta_c)\sigma(\theta_c)$ with $\sigma(\theta_c)^2=(4n+5)/(4(n^2-1))$ and $\frac\pi6-\theta_c\le\frac2{\sqrt3}(\frac12-\sin\theta_c)\le\frac{2}{\sqrt3}\cdot\frac1{2(2n-1)}$. The last inequality follows from $\frac12-\sin\theta_c=\frac{n+5/4}{(2n+1)(n+\frac12+\sqrt{n^2-1})}$ and $\sqrt{n^2-1}\ge n-\frac1n$. Hence $\int_\theta^{\theta_c}s\ge nS(\theta)-\Delta_n(\theta)$, and $p=u/\sqrt{\sin\theta}$ gives the claim.
+\end{proof}
+
+\begin{lemma}[logarithmic derivative near the pole]\label{lem:Aii}
+Let $n\ge4$ be even, $m=n/2$, $p=p_n^m$. Then $|p'(\theta)|\le\frac{n+4}{2\sin\theta}\,p(\theta)$ for $0<\theta\le0.1$.
+\end{lemma}
+
+\begin{proof}
+Note $0.1<\theta_c(m)$. With $v=w-s$ as in Lemma~\ref{lem:Ai}, $v'=-v^2-2sv+|s'|\le-2sv+|s'|$. Let $V=1/\sin\theta$ and $A=m^2-\frac14$, $B=(n+\frac12)^2$, so $s^2=A/\sin^2\theta-B$ and $|s'|=A\cos\theta/(s\sin^3\theta)$. The inequality $V'>-2sV+|s'|$ is equivalent (multiply by $s\sin^3\theta$) to $A(2-\cos\theta)-2B\sin^2\theta>s\sin\theta\cos\theta$. As $s\sin\theta\le\sqrt A\le n/2$, $2-\cos\theta\ge1$ and $\sin^2\theta\le0.01$, it suffices that $\frac{n^2}4-\frac14-0.02(n+\frac12)^2-\frac n2>0$, which holds for $n\ge4$ (the left side is $1.345$ at $n=4$ and increasing). Near $0$, $\theta v\to\mu+\frac12-\sqrt{\mu^2-\frac14}<1=\lim\theta V$, so $v<V$ near $0$. At a first point $\theta_*\le0.1$ with $v=V$ we would have $(V-v)'(\theta_*)>-2s(V-v)(\theta_*)=0$, which is impossible. Hence $s<w<s+1/\sin\theta$ on $(0,0.1]$, and $p'/p=w-\frac12\cot\theta$ lies between $-\frac1{2\sin\theta}$ and $\frac{\sqrt A+1}{\sin\theta}\le\frac{n+2}{2\sin\theta}$.
+\end{proof}
+
+\subsection{The oscillatory zone}
+\begin{lemma}[Sonin--P\'olya]\label{lem:Pi}
+Let $1\le\mu\le n$ and $F=u^2+u'^2/Q$ on $(\theta_c,\pi-\theta_c)$. Then $F'=-u'^2Q'/Q^2$, so $F$ is nonincreasing on $(\theta_c,\frac\pi2]$ and nondecreasing on $[\frac\pi2,\pi-\theta_c)$, and $F\ge F(\frac\pi2)\ge1/\pi$ on $(\theta_c,\pi-\theta_c)$.
+\end{lemma}
+
+\begin{proof}
+The formula for $F'$ is a direct computation from $u''=-Qu$ (compare \cite[\S7.31]{Sze75}). For the value at $\frac\pi2$ we use $p=\nu P_n^\mu(\cos\theta)$ with $\nu^2=\frac{2n+1}2\frac{(n-\mu)!}{(n+\mu)!}$, the equatorial values $|P_n^\mu(0)|=\frac{(n+\mu-1)!!}{(n-\mu)!!}$ for $n-\mu$ even \cite[14.5.1]{DLMF}, the relation $\frac{d}{dx}P_n^\mu(0)=(n+\mu)P_{n-1}^\mu(0)$ \cite[14.10.5]{DLMF}, and the Wallis bound $W_k:=\frac{(2k-1)!!}{(2k)!!}>(\pi(k+\frac12))^{-1/2}$, which holds because $W_k^2(k+\frac12)$ decreases to $1/\pi$ (the ratio of consecutive terms is $\frac{(2k+1)(2k+3)}{(2k+2)^2}<1$).
+If $n-\mu=2b$ is even, write $n+\mu=2a$; then $u(\frac\pi2)^2=p(\frac\pi2)^2=\frac{2n+1}2W_aW_b\ge\frac{2n+1}{2\pi\sqrt{(a+\frac12)(b+\frac12)}}\ge\frac{2n+1}{\pi(n+1)}\ge\frac1\pi$.
+If $n-\mu=2b+1$ is odd, write $n+\mu=2a+1$; then $u(\frac\pi2)=0$, $u'(\frac\pi2)^2=p'(\frac\pi2)^2=\frac{2n+1}2(2a+1)(2b+1)W_aW_b\ge\frac{(2n+1)\sqrt X}{\pi}$ with $X=n^2-\mu^2\in[1,n^2]$, and $Q(\frac\pi2)=X+n+\frac12$; so $F(\frac\pi2)\ge\frac{(2n+1)\sqrt X}{\pi(X+n+1/2)}\ge\frac1\pi$, because $X\le n\sqrt X$ and $(n+1)\sqrt X\ge n+\frac12$.
+\end{proof}
+
+\begin{lemma}[Pr\"ufer angle]\label{lem:Pii}
+Let $1\le\mu\le n$, let $J=[a,b]\subset(\theta_c,\pi-\theta_c)$, and assume $\kappa_J=\sup_J|Q'|/(4Q^{3/2})<1$. Write $u=F^{1/2}\sin\psi$, $u'=F^{1/2}Q^{1/2}\cos\psi$ with $\psi$ continuous. Then $\psi'=Q^{1/2}+\frac{Q'}{4Q}\sin2\psi\ge(1-\kappa_J)Q^{1/2}>0$, and:
+\begin{enumerate}
+\item[(a)] if $Q$ is monotone on $J$, the number of zeros of $u$ in $J$ is at least $\frac1\pi\int_JQ^{1/2}-1-\frac1{4\pi}\big|\log\frac{Q(b)}{Q(a)}\big|$;
+\item[(b)] at a zero $\vth\in J$ of $u$, $|u'(\vth)|=F(\vth)^{1/2}Q(\vth)^{1/2}$;
+\item[(c)] for $\theta\in J$, $|u(\theta)|\ge\frac2\pi F(\theta)^{1/2}\min\big\{\frac\pi2,\,(1-\kappa_J)\min_JQ^{1/2}\cdot d(\theta)\big\}$, where $d(\theta)$ is the distance from $\theta$ to the set consisting of the zeros of $u$ in $J$ and the endpoints $a,b$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+This is the classical Pr\"ufer transformation \cite[Ch.~XI]{Har82}. $F>0$ since $u,u'$ have no common zero. Differentiating the two defining relations and using $u''=-Qu$ and $F'=-u'^2Q'/Q^2$ gives the equation for $\psi$. (a) The zeros of $u$ in $J$ are the points where $\psi\in\pi\Z$, and $\psi$ is strictly increasing, so their number is at least $(\psi(b)-\psi(a))/\pi-1$, while $\psi(b)-\psi(a)\ge\int_JQ^{1/2}-\frac14\int_J|Q'|/Q$. (b) is the definition of $F$. (c) $|\sin\psi|\ge\frac2\pi\dist(\psi,\pi\Z)$. Let $k\pi$ be a multiple of $\pi$ nearest to $\psi(\theta)$. If $\psi$ reaches $k\pi$ at some $\theta'\in J$ (a zero of $u$), then $|\psi(\theta)-k\pi|\ge(1-\kappa_J)\min_JQ^{1/2}|\theta-\theta'|$; otherwise $\psi$ stays between $\psi(\theta)$ and $k\pi$ up to an endpoint $e$ of $J$, and $|\psi(\theta)-k\pi|\ge|\psi(\theta)-\psi(e)|\ge(1-\kappa_J)\min_JQ^{1/2}|\theta-e|$.
+\end{proof}
+
+\begin{lemma}[the first zero]\label{lem:Piii}
+Let $1\le\mu\le n$, and let $\tau_1$ be the smallest zero of $p_n^\mu$ in $(0,\pi)$, assumed to lie in $(0,\frac\pi2]$. Then $\tau_1>\theta_c$, $Q(\tau_1)^{3/2}\ge\frac\pi2Q'(\tau_1)$, and $\kappa_{[\tau_1,\pi-\tau_1]}\le\frac1{2\pi}$.
+\end{lemma}
+
+\begin{proof}
+$\tau_1>\theta_c$ by Lemma~\ref{lem:Ai}. Let $K=Q(\tau_1)\ge Q$ on $[\theta_c,\tau_1]$ and $v=\cos(\sqrt K(\theta-\theta_c))$. If $\tau_1<\theta_c+\pi/(2\sqrt K)$, then $u,v>0$ on $[\theta_c,\tau_1)$ and the Wronskian $W=u'v-uv'$ satisfies $W'=(K-Q)uv\ge0$ and $W(\theta_c)=u'(\theta_c)>0$, so $W(\tau_1)=u'(\tau_1)v(\tau_1)>0$, contradicting $u'(\tau_1)\le0$. Hence $\tau_1-\theta_c\ge\pi/(2\sqrt K)$, and since $Q'$ is decreasing, $K=\int_{\theta_c}^{\tau_1}Q'\ge(\tau_1-\theta_c)Q'(\tau_1)\ge\pi Q'(\tau_1)/(2\sqrt K)$. Finally $|Q'|/Q^{3/2}$ is symmetric about $\frac\pi2$ and decreasing on $[\tau_1,\frac\pi2]$.
+\end{proof}
+
+\begin{lemma}[zero spacing; $\mu\ge1$]\label{lem:FactZ}
+Let $1\le\mu\le n$. Consecutive zeros of $p_n^\mu$ in $(0,\pi)$ are at distance at least $\pi/(n+\frac12)$.
+\end{lemma}
+
+\begin{proof}
+For $\mu\ge1$ we have $\mu^2-\frac14>0$, hence $Q\le k^2$ with $k=n+\frac12$. Let $\vth<\vth'$ be consecutive zeros of $u$, say $u>0$ on $(\vth,\vth')$, and suppose $\vth'-\vth<\pi/k$. Then $v=\sin(k(\theta-\vth))>0$ on $(\vth,\vth']$, and $W=u'v-uv'$ satisfies $W(\vth)=0$, $W'=(k^2-Q)uv\ge0$, but $W(\vth')=u'(\vth')v(\vth')<0$ since the zero $\vth'$ is simple. Contradiction.
+\end{proof}
+
+\begin{remark}
+For $\mu=0$ one has $Q>k^2$ and Lemma~\ref{lem:FactZ} is not available in this form; it is only used for $\mu\in\{n/2,n/28\}$.
+\end{remark}
+
+\subsection{\texorpdfstring{The order $n/2$}{The order n/2}}
+\begin{lemma}\label{lem:Pstar}
+Let $n\ge41$ with $n\equiv0\pmod4$, so that $m=n/2$ is even, and let $p=p_n^m$, with zeros $\tau_1<\dots<\tau_m$ in $(0,\pi)$. Put
+\[
+\beta_*=\pi^{-1/2}\Big(\frac\pi2(n^2-1)\Big)^{1/3},\qquad c_1=\frac{1-1/(2\pi)}{\pi}=0.26764\ldots
+\]
+\begin{enumerate}
+\item[(1)] $\tau_1<\frac\pi4$ and $Q(\tau_1)^{3/2}\ge\frac\pi2(n^2-1)$.
+\item[(2)] $\tau_{m+1-i}=\pi-\tau_i$; on $J=[\tau_1,\tau_m]$ we have $\kappa_J\le\frac1{2\pi}$ and $F\ge\frac1\pi$.
+\item[(3)] $|p'(\tau_i)|\ge\beta_*$ for $1\le i\le m$.
+\item[(4)] If $1\le i\le m-1$, $0<r\le\pi/(4(n+1))$ and $\theta\in[\tau_i+\frac r2,\tau_{i+1}-\frac r2]$, then $|p(\theta)|\ge c_1\beta_*r$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $\alpha=\arcsin0.6>\theta_c$ and $K=Q(\alpha)=(n+\frac12)^2-(n^2-1)/1.44>0$; then $Q\ge K$ on $[\alpha,\frac\pi4]$, and $\sqrt K(\frac\pi4-\alpha)>\pi$ for $n\ge41$ (the left side is increasing in $n$ and equals $3.3446$ at $n=41$). If $u$ had no zero in $(\alpha,\alpha+\pi/\sqrt K)$, say $u>0$ there, then with $v=\sin(\sqrt K(\theta-\alpha))$ the Wronskian $W=u'v-uv'$ would be nonincreasing ($W'=(K-Q)uv\le0$) with $W(\alpha)=-\sqrt Ku(\alpha)\le0\le\sqrt Ku(\alpha+\pi/\sqrt K)=W(\alpha+\pi/\sqrt K)$; this forces $W\equiv0$ and $Q\equiv K$ on the interval, which is false. So $\tau_1<\frac\pi4$, and $Q'(\tau_1)\ge Q'(\frac\pi4)=4(m^2-\frac14)=n^2-1$; now use Lemma~\ref{lem:Piii}.
+(2) The symmetry is Lemma~\ref{lem:basic}(a) with $n-m=m$ even; the rest is Lemmas~\ref{lem:Piii} and~\ref{lem:Pi}.
+(3) At a zero, $u'=\sqrt{\sin\tau_i}\,p'$, so $|p'(\tau_i)|\ge|u'(\tau_i)|=F^{1/2}Q^{1/2}\ge\pi^{-1/2}Q(\tau_1)^{1/2}\ge\beta_*$, using $Q(\tau_i)\ge Q(\tau_1)$.
+(4) By Lemma~\ref{lem:Pii}(c) on $J$ with $d(\theta)\ge r/2$ and $\min_JQ^{1/2}=Q(\tau_1)^{1/2}\le n+\frac12$ (so that the minimum is the second term), $|p|\ge|u|\ge\frac2\pi\pi^{-1/2}(1-\frac1{2\pi})Q(\tau_1)^{1/2}\frac r2\ge c_1\beta_*r$.
+\end{proof}
+
+\subsection{\texorpdfstring{The order $n/28$}{The order n/28}}
+Let $n\in28\N$, $\mu'=\frac1{28}$, $m'=n/28$, $p_h=p_n^{m'}$, and fix $0<\eta<\theta_1-\arcsin\mu'$. Put $\theta_a=\arcsin\mu'+\eta$, $J_h=[\arcsin\mu'+\frac\eta2,\frac\pi2]$, $q(\theta)=1-\mu'^2/\sin^2\theta$,
+\[
+q=q(\theta_a),\qquad q_2=q(\arcsin\mu'+\tfrac\eta2),\qquad \kappa_h=\frac{14}{n\,q_2^{3/2}},\qquad \beta'_*=\pi^{-1/2}nq^{1/2}.
+\]
+
+\begin{lemma}\label{lem:Ph}
+Assume $\kappa_h<1$, and let $Q=Q_{m'}$.
+\begin{enumerate}
+\item[(1)] $J_h\subset(\theta_c(m'),\frac\pi2]$, $Q\ge n^2q(\theta)$ on $J_h$, $\kappa_{J_h}\le\kappa_h$, and $F\ge\frac1\pi$ on $J_h$.
+\item[(2)] $|p_h'(\vth)|\ge\beta'_*$ at every zero $\vth\in[\theta_a,\frac\pi2]$ of $p_h$.
+\item[(3)] If $\vth<\tilde\vth$ are consecutive zeros of $p_h$ in $J_h$, $0<r\le\min(\eta,\pi/(4(n+1)))$ and $\theta\in[\vth+\frac r2,\tilde\vth-\frac r2]$, then $|p_h(\theta)|\ge\pi^{-3/2}(1-\kappa_h)\,n\,q_2^{1/2}\,r$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $\sin\theta_c(m')=\sqrt{m'^2-\frac14}/(n+\frac12)<\mu'<\sin(\arcsin\mu'+\frac\eta2)$. Next $Q\ge n^2-m'^2/\sin^2\theta=n^2q(\theta)$, and on $J_h$, where $\sin\theta\ge\mu'$ and $q(\theta)\ge q_2$,
+\[
+\frac{|Q'|}{4Q^{3/2}}\le\frac{2m'^2}{4\sin^3\theta\,n^3q(\theta)^{3/2}}\le\frac{\mu'^2}{2n\mu'^3q_2^{3/2}}=\kappa_h .
+\]
+$F\ge\frac1\pi$ is Lemma~\ref{lem:Pi}. (2) As in Lemma~\ref{lem:Pstar}(3): $|p_h'(\vth)|\ge F^{1/2}Q^{1/2}\ge\pi^{-1/2}nq(\vth)^{1/2}\ge\beta'_*$. (3) Lemma~\ref{lem:Pii}(c) on $J_h$: $d(\theta)\ge r/2$ because $\theta$ is at distance $\ge r/2$ from $\vth,\tilde\vth$ (the only zeros between them) and from $\partial J_h$; $\min_{J_h}Q^{1/2}\ge nq_2^{1/2}$; and $(1-\kappa_h)nq_2^{1/2}r/2<\pi/2$.
+\end{proof}
+
+\subsection{The rate function}
+\begin{lemma}\label{lem:S}
+\begin{enumerate}
+\item[(a)] On $(0,\frac\pi6]$, $S$ is positive except at $\frac\pi6$, decreasing and convex, and
+\[
+S(\theta)=\tfrac12\artanh\frac{\sqrt{1-4\sin^2\theta}}{\cos\theta}-\arccosh\frac{2\cos\theta}{\sqrt3}.
+\]
+\item[(b)] $\sin^n\theta\le2^{-n}e^{-nS(\theta)}$ for $0<\theta\le\frac\pi6$.
+\item[(c)] $\theta_1=0.09706324851341022881845\ldots$ and $\sigma_1:=\sigma(\theta_1)=|S'(\theta_1)|=5.0615392251009269\ldots$; for $0<\theta\le\theta_1$, $S(\theta)\ge\log2+\sigma_1(\theta_1-\theta)$.
+\item[(d)] For $0<\mu<t\le\frac\pi2$ with $\mu<\sin t$,
+\[
+G_\mu(t):=\int_{\arcsin\mu}^t\sqrt{1-\frac{\mu^2}{\sin^2\theta}}\,d\theta=\frac\pi2(1-\mu)-\arcsin\frac{\cos t}{\sqrt{1-\mu^2}}+\mu\arctan\frac{\mu\cos t}{\sqrt{\sin^2t-\mu^2}} .
+\]
+Hence $c_0(\mu)=\frac{2\mu}\pi G_\mu(\theta_1)$, and $c_0(\frac1{28})=0.0010820722616943343979\ldots$
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $S'=-\sigma<0$ and $\sigma$ is decreasing. Differentiating the right-hand side gives
+\[
+-\frac{1}{2\sin\theta\sqrt{1-4\sin^2\theta}}+\frac{2\sin\theta}{\sqrt{1-4\sin^2\theta}}=-\sigma(\theta),
+\]
+and both sides vanish at $\frac\pi6$. (b) $\log(2\sin\theta)=-\int_\theta^{\pi/6}\cot u\,du\le-S(\theta)$ because $\sigma\le\cot$. (c) The numerical values are certified with interval arithmetic from the closed form in (a) (\S\ref{sec:numerics}); the inequality is the tangent line of the convex function $S$ at $\theta_1$. (d) Both sides vanish at $t=\arcsin\mu$, and differentiating the right-hand side gives $\frac{\sin t}{\sqrt{\sin^2t-\mu^2}}-\frac{\mu^2}{\sin t\sqrt{\sin^2t-\mu^2}}=\sqrt{1-\mu^2/\sin^2t}$. The value of $c_0(\frac1{28})$ is certified by interval arithmetic in \S\ref{sec:numerics}; an independent left Riemann sum of the increasing integrand, also in interval arithmetic, gives $c_0(\frac1{28})>0.00108206$ without using (d).
+\end{proof}
+
+\section{The certification lemma}\label{sec:cert}
+
+This section produces nodal ovals of $G=F+P$ inside explicit octagons, where $F$ is a separable harmonic with a grid-like nodal set and $P$ is a small perturbation whose sign at the grid crossings is fixed. The only analytic input at a crossing is the following estimate.
+
+\begin{lemma}[diagonal estimate]\label{lem:diag}
+Let $B=\{z\in\R^2:|z|<r\}$, $F\in C^3(B)$, $P\in C^1(B)$, and $J=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. Assume $F(0)=0$, $\nabla F(0)=0$, $D^2F(0)=\sigma J$ with $\sigma>0$, $|D^3F(z)[h,h,h]|\le M|h|^3$ and $|\nabla P(z)|\le\gamma$ for $z\in B$, and $P(0)\ne0$. Let $s=\sign P(0)$ and $\pi_0=|P(0)|$. If
+\[
+Mr\le\sigma/20\qquad\text{and}\qquad 8\gamma^2\le\sigma\pi_0,
+\]
+then $s(F+P)(z)>\frac78\pi_0>0$ for every $z\in B$ on the diagonal $\{z_2=sz_1\}$.
+\end{lemma}
+
+\begin{proof}
+Let $z=(\xi,s\xi)\in B$, so $|z|=\sqrt2|\xi|<r$. By Taylor's formula along the segment $[0,z]\subset B$, $F(z)=\sigma z_1z_2+R$ with $|R|\le\frac M6|z|^3$; as $\sigma z_1z_2=s\sigma\xi^2$ and $M|\xi|<Mr/\sqrt2\le\sigma/(20\sqrt2)$,
+\[
+sF(z)\ge\sigma\xi^2-\frac{\sqrt2}{3}M|\xi|^3\ge\frac{59}{60}\sigma\xi^2 .
+\]
+Also $sP(z)\ge\pi_0-\gamma|z|=\pi_0-\sqrt2\gamma|\xi|$. Minimising the quadratic in $|\xi|$,
+\[
+s(F+P)(z)\ge\pi_0-\frac{2\gamma^2}{4\cdot\frac{59}{60}\sigma}=\pi_0-\frac{30}{59}\frac{\gamma^2}{\sigma}\ge\pi_0\Big(1-\frac{30}{59\cdot8}\Big)>\frac78\pi_0 .\qedhere
+\]
+\end{proof}
+
+The estimate holds on the whole ball $B$; below it is used only for $|z|\le r/\sqrt2$.
+
+\subsection{Grid data}\label{subsec:grid}
+Fix $n\ge2$, $A>0$, an integer $\nu\ge2$, and put $\lambda=n/\nu$. Let $a$ be a smooth function on an interval $[\vth_1-r,\vth_\rho+r]\subset(0,\pi)$ with
+\begin{equation}\label{eq:aBern}
+|a^{(k)}|\le n^k\omega\qquad(0\le k\le3),
+\end{equation}
+and let $F(\theta,\varphi)=A\,a(\theta)\cos\nu\varphi$. Let $\vth_1<\dots<\vth_\rho$ ($\rho\ge2$) be simple zeros of $a$ and $r>0$, and assume
+\begin{itemize}
+\item[(Z)] $a$ has no zeros in $[\vth_1-r,\vth_\rho+r]$ other than $\vth_1,\dots,\vth_\rho$; $\vth_{i+1}-\vth_i\ge\pi/(n+\frac12)$; and $r\le\pi/(4(n+1))$.
+\end{itemize}
+Let $\varphi_j=(2j+1)\pi/(2\nu)$, $j\in\Z/2\nu$, be the zeros of $\cos\nu\varphi$. The \emph{crossings} are $c=(\vth_i,\varphi_j)$, $1\le i\le\rho$, and the \emph{cells} are $R_{ij}=[\vth_i,\vth_{i+1}]\times[\varphi_j,\varphi_{j+1}]$, $1\le i<\rho$. On the interior of each cell $F$ has a constant sign, and adjacent cells have opposite signs.
+
+We use the coordinates $x=(x_1,x_2)=(\theta,\varphi/\lambda)$, in which a cell is a rectangle with sides $\vth_{i+1}-\vth_i\ge\pi/(n+\frac12)$ and $\pi/n$, both larger than $2r$. At a crossing $c=(\vth_i,\varphi_j)$ we use the \emph{chart}
+\[
+z=\big(\theta-\vth_i,\ s_c(\varphi-\varphi_j)/\lambda\big),\qquad s_c\in\{\pm1\}\ \text{chosen so that}\ \partial_{z_1}\partial_{z_2}F(c)>0,
+\]
+and the \emph{chart ball} $B_c=\{|z|<r\}$; note that $|z|$ is the Euclidean distance to $c$ in the $x$-coordinates. Let $P$ be a $C^1$ function on a neighbourhood of $\Omega=[\vth_1-r,\vth_\rho+r]\times\R/2\pi\Z$, and $G=F+P$. Define
+\[
+\sigma_c=An|a'(\vth_i)|,\quad M=2\sqrt2An^3\omega,\quad \pi_0(c)=|P(c)|,\quad\gamma_c=\sup_{B_c}|\nabla_zP|,\quad \pi_1=\sup_\Omega|P|,
+\]
+\[
+\alpha_{\rm P}=\min_{1\le i\le\rho}\min\big(|a(\vth_i-\tfrac r2)|,|a(\vth_i+\tfrac r2)|\big),\qquad \alpha_{\rm M}=\min_{1\le i<\rho}\ \min_{[\vth_i+r/2,\,\vth_{i+1}-r/2]}|a| .
+\]
+The conditions are:
+\begin{itemize}
+\item[(K1)] $Mr\le\sigma_c/20$ at every crossing;
+\item[(K2)] $P(c)\ne0$ at every crossing, and $s:=\sign P(c)$ is the same for all crossings;
+\item[(K3)] $8\gamma_c^2\le\sigma_c\pi_0(c)$ at every crossing;
+\item[(K4)] $\pi_1<A\alpha_{\rm P}\cdot nr/\pi$;
+\item[(K5)] $\pi_1<A\alpha_{\rm M}\cdot nr/\pi$.
+\end{itemize}
+
+\begin{definition}[octagons]
+Let $R$ be a cell and $\hat R$ the rectangle representing it in the $x$-coordinates. For each corner $c$ of $\hat R$ let $e_{R,c}=(\eps_1,\eps_2)/\sqrt2$, $\eps_k\in\{\pm1\}$, be the diagonal unit vector at $c$ pointing into $\hat R$. The \emph{octagon} of $R$ is
+\[
+\hat D_R=\big(\hat R+[-\tfrac r2,\tfrac r2]^2\big)\cap\bigcap_{c}\{x:\langle x-c,e_{R,c}\rangle\ge0\},
+\]
+and $D_R\subset\Sph$ is its image.
+\end{definition}
+
+The cut at a corner $c$ removes from $\hat R+[-\frac r2,\frac r2]^2$ the triangle with vertices $c-\frac r2(\eps_1,\eps_2)$, $c+\frac r2(-\eps_1,\eps_2)$, $c+\frac r2(\eps_1,-\eps_2)$, which lies in the square of side $r$ centred at $c$. Since the sides of $\hat R$ exceed $2r$, these four triangles are disjoint, and $\hat D_R$ is a convex octagon whose boundary consists of
+\begin{itemize}
+\item two \emph{parallel edges} $\{x_1=\vth_i-\frac r2\}$ and $\{x_1=\vth_{i+1}+\frac r2\}$, $x_2\in[\frac{\varphi_j}\lambda+\frac r2,\frac{\varphi_{j+1}}\lambda-\frac r2]$;
+\item two \emph{meridian edges} $\{x_2=\frac{\varphi_j}\lambda-\frac r2\}$ and $\{x_2=\frac{\varphi_{j+1}}\lambda+\frac r2\}$, $x_1\in[\vth_i+\frac r2,\vth_{i+1}-\frac r2]$;
+\item four \emph{diagonal edges} $\Lambda_{R,c}=\{x:\langle x-c,e_{R,c}\rangle=0,\ |x_1-c_1|\le\frac r2\}$, each contained in $\{|x-c|\le r/\sqrt2\}\subset B_c$.
+\end{itemize}
+The octagon has $\varphi$-extent $\pi/\nu+\lambda r<2\pi$ and lies in $\Omega$, so $D_R$ is a closed disc in $\Sph$, and its interior and boundary are the images of the interior and boundary of $\hat D_R$.
+
+\begin{proposition}[certification]\label{prop:cert}
+Assume the grid data of \S\ref{subsec:grid} and \textup{(K1)--(K5)}. Let $R$ be any of the $\nu(\rho-1)$ cells on which $F$ has sign $-s$, and let $x_R$ be the centre of $R$. Then
+\[
+sG>0\ \text{on}\ \partial D_R\qquad\text{and}\qquad sG(x_R)<0 .
+\]
+The octagons $D_R$ of distinct cells have pairwise disjoint interiors.
+\end{proposition}
+
+\begin{proof}
+\emph{Straight edges.} On a parallel edge, $\varphi$ lies in $[\varphi_j,\varphi_{j+1}]$ at distance at least $\lambda r/2$ from both ends, so $|\cos\nu\varphi|\ge\sin(\nu\lambda r/2)=\sin(nr/2)\ge nr/\pi$. On a meridian edge, $\varphi=\varphi_j-\lambda r/2$ or $\varphi_{j+1}+\lambda r/2$, so again $|\cos\nu\varphi|=\sin(nr/2)\ge nr/\pi$. Hence $|F|\ge A\alpha_{\rm P}nr/\pi>\pi_1\ge|P|$ on the parallel edges by (K4), and $|F|\ge A\alpha_{\rm M}nr/\pi>|P|$ on the meridian edges by (K5); there $G$ has the sign of $F$. Each straight edge lies across one side of $R$ from $R$, in the region where exactly one of the two factors of $F$ has changed sign (for the parallel edges this uses (Z): $a$ has a simple zero at $\vth_i$ and no other zero within distance $r$ of it). So $F$, and hence $G$, has sign $s$ on the straight edges.
+
+\emph{Diagonal edges.} Let $c=(\vth_i,\varphi_j)$ be a corner of $R$. In the chart at $c$,
+\[
+F(c)=0,\quad \nabla_zF(c)=0,\quad \partial_{z_1}^2F(c)=\partial_{z_2}^2F(c)=0,\quad \partial_{z_1}\partial_{z_2}F(c)=-Ans_c\,a'(\vth_i)\sin\nu\varphi_j=\sigma_c,
+\]
+because $a(\vth_i)=\cos\nu\varphi_j=0$, $|\sin\nu\varphi_j|=1$ and $\lambda\nu=n$. By \eqref{eq:aBern} every third partial derivative satisfies $|\partial_{z_1}^k\partial_{z_2}^{3-k}F|\le A\,n^k\omega\,(\lambda\nu)^{3-k}=An^3\omega$, so $|D^3F[h,h,h]|\le An^3\omega(|h_1|+|h_2|)^3\le M|h|^3$. Thus Lemma~\ref{lem:diag} applies on $B_c$ by (K1)--(K3), and $sG>0$ on the diagonal $\{z_2=sz_1\}\cap B_c$. It remains to see that $\Lambda_{R,c}$ lies on this diagonal. In the chart, $\Lambda_{R,c}=\{\eps_1z_1+\eps_2s_cz_2=0\}=\{z_2=-\eps_1\eps_2s_cz_1\}$, and points of $R$ near $c$ have $z$ in the open quadrant $\{\eps_1z_1>0,\ \eps_2s_cz_2>0\}$. There $F$ has sign $-s$; on the other hand, for $z=\xi(\eps_1,\eps_2s_c)$ with small $\xi>0$, Taylor's formula gives $F(z)=\sigma_c\eps_1\eps_2s_c\xi^2+O(\xi^3)$. Hence $\eps_1\eps_2s_c=-s$, that is, $\Lambda_{R,c}\subset\{z_2=sz_1\}$, and $|z|\le r/\sqrt2<r$ on $\Lambda_{R,c}$.
+
+\emph{Centre.} At $x_R$, $|\cos\nu\varphi|=1$ and $|a|\ge\alpha_{\rm M}$, so $|F(x_R)|\ge A\alpha_{\rm M}>A\alpha_{\rm M}nr/\pi>|P(x_R)|$ and $G(x_R)$ has the sign $-s$ of $F$ on $R$.
+
+\emph{Disjointness.} Let $R=R_{ij}$ and $R'=R_{i'j'}$ be distinct cells of sign $-s$, so that $(i',j')$ is not adjacent to $(i,j)$ across a side. The octagon of $R_{ij}$ lies in $[\vth_i-\frac r2,\vth_{i+1}+\frac r2]\times[\frac{\varphi_j}\lambda-\frac r2,\frac{\varphi_{j+1}}\lambda+\frac r2]$. If $|i-i'|\ge2$ or if $j'\notin\{j-1,j,j+1\}$ in $\Z/2\nu$, these enlarged rectangles are disjoint, because the gaps between non-adjacent rows or columns exceed $r$. Otherwise $|i-i'|=|j-j'|=1$ (diagonal neighbours), the enlarged rectangles meet only in the square of side $r$ centred at the common corner $c$, and there $\hat D_R\subset\{\langle x-c,e_{R,c}\rangle\ge0\}$ while $\hat D_{R'}\subset\{\langle x-c,e_{R',c}\rangle\ge0\}$ with $e_{R',c}=-e_{R,c}$. So the interiors are disjoint.
+\end{proof}
+
+The next lemma supplies $\alpha_{\rm P}$ and (K1) at once.
+
+\begin{lemma}[slope lemma]\label{lem:slope}
+Let $a$ satisfy \eqref{eq:aBern}, let $\vth$ be a zero of $a$ with $|a'(\vth)|\ge\beta>0$, and let $0<r\le\beta/(40\sqrt2\,n^2\omega)$. Then $|a(\vth\pm\frac r2)|\ge0.495\,\beta r$. Moreover, if $|a'(\vth_i)|\ge\beta$ at all the zeros $\vth_i$ of the grid data and $r=\beta/(40\sqrt2\,n^2\omega)$, then $Mr=An\beta/20\le\sigma_c/20$, which is \textup{(K1)}.
+\end{lemma}
+
+\begin{proof}
+By Taylor's formula and \eqref{eq:aBern}, $|a(\vth\pm\frac r2)|\ge\frac r2|a'(\vth)|-\frac12n^2\omega\frac{r^2}4\ge\frac r2\beta\big(1-\frac{n^2\omega r}{4\beta}\big)\ge\frac r2\beta\big(1-\frac1{160\sqrt2}\big)\ge0.495\beta r$. The second claim is the definition of $M$.
+\end{proof}
+
+\section{The band}\label{sec:band}
+
+Throughout \S\S\ref{sec:band}--\ref{sec:count}, $n\in28\N$, $n\ge1008$, $m=n/2$, $m'=n/28$, $\mu'=\frac1{28}$, $\omega=\sqrt{n+\frac12}$,
+\[
+\eps=n^{-6},\quad t=2^{-n}n^{-10},\quad Y=p_n^m(\theta)\cos m\varphi,\quad E=-\sin^n\theta\cos n\varphi,\quad h=p_n^{m'}(\theta)\cos m'\varphi,
+\]
+so that $g_n=Y+\eps E+th$. Here $E\in\Hn$, since $\sin^n\theta\cos n\varphi$ is the restriction of $\mathrm{Re}(x_1+ix_2)^n$. By Lemma~\ref{lem:basic}, $\|Y\|_\infty,\|h\|_\infty\le\omega$, and $\|E\|_\infty=1$. In the band we write $g_n=F+P_{\rm band}$ with
+\[
+F=Y,\qquad P_{\rm band}=\eps E+th .
+\]
+Let $\tau_1<\dots<\tau_m$ be the zeros of $p_n^m$ in $(0,\pi)$; they are symmetric about $\frac\pi2$ and lie in $(\theta_c(m),\pi-\theta_c(m))$ by Lemmas~\ref{lem:basic} and~\ref{lem:Ai}. The \emph{band crossings} are $c=(\tau_i,\varphi_j)$ with $\varphi_j=(2j+1)\pi/(2m)$.
+
+\subsection{Constants and conditions}
+With $\beta_*$ and $c_1$ as in Lemma~\ref{lem:Pstar}, put
+\[
+r_b=\frac{\beta_*}{40\sqrt2\,n^2\omega},\qquad \beta_2=c_1\beta_*r_b,\qquad \pi_1^b=\eps+t\omega,\qquad g_b=e^{2nr_b}\Big(\frac1{0.49}+4nr_b\Big)+12n^{-4}\omega .
+\]
+The band conditions are
+\begin{itemize}
+\item[(B0)] $r_b\le\pi/(4(n+1))$;
+\item[(B1)] $32\omega\le n^4$;
+\item[(B2)] $64\,\eps n\,g_b^2\le7\beta_*$;
+\item[(B3)] $\pi_1^b<0.495\,\beta_*r_b\cdot nr_b/\pi$;
+\item[(B4)] $\pi_1^b<\beta_2\cdot nr_b/\pi$.
+\end{itemize}
+
+\begin{lemma}\label{lem:Bcheck}
+\textup{(B0)--(B4)} hold for every $n\ge1008$.
+\end{lemma}
+
+\begin{proof}
+Using $\beta_*^3=(n^2-1)/(2\sqrt\pi)$, the ratio of the two sides of (B3) is
+\[
+\frac{6400\pi^{3/2}}{0.495}\big(1+2^{-n}n^{-4}\omega\big)\frac{n+\frac12}{n^3(n^2-1)},
+\]
+and the ratio for (B4) is the same with $0.495$ replaced by $c_1$. The ratio for (B2) is $64n^{-5}g_b^2/(7\beta_*)$, where $g_b$ is decreasing in $n$ because $nr_b\propto(n^2-1)^{1/3}/(n\omega)$ is; the ratio for (B0) is $4(n+1)r_b/\pi\propto(n+1)(n^2-1)^{1/3}/(n^2\omega)$. All these ratios, and $32\omega/n^4$, are decreasing in $n$, and Table~\ref{tab:band} shows that they are less than $1$ at $n=1008$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+quantity & $n=1008$ & $n=2268$\\
+\midrule
+$\beta_*$ & $65.933364$ & $113.21232$\\
+$r_b$ & $3.6121954\cdot10^{-8}$ & $8.1688931\cdot10^{-9}$\\
+$\beta_2$ & $6.3744478\cdot10^{-7}$ & $2.4752725\cdot10^{-7}$\\
+$\pi_1^b$ & $9.5331584\cdot10^{-19}$ & $7.3475356\cdot10^{-21}$\\
+$g_b$ & $2.0411106$ & $2.0409661$\\
+\midrule
+ratio (B0) & $4.64\cdot10^{-5}$ & $2.36\cdot10^{-5}$\\
+ratio (B1) & $9.84\cdot10^{-10}$ & $5.76\cdot10^{-11}$\\
+ratio (B2) & $5.55\cdot10^{-16}$ & $5.61\cdot10^{-18}$\\
+ratio (B3) & $6.98\cdot10^{-8}$ & $2.72\cdot10^{-9}$\\
+ratio (B4) & $1.29\cdot10^{-7}$ & $5.03\cdot10^{-9}$\\
+\bottomrule
+\end{tabular}
+\caption{Band constants and the ratios (left side)/(right side) of (B0)--(B4) (\texttt{code/band.txt}).}\label{tab:band}
+\end{table}
+
+\subsection{Signs and gradients at the band crossings}
+\begin{lemma}\label{lem:S1}
+At every band crossing $c=(\tau_i,\varphi_j)$ we have $E(c)=\sin^n\tau_i\ge2^{-n}/4$ and $\frac78\eps E(c)\le P_{\rm band}(c)\le\frac98\eps E(c)$. In particular $P_{\rm band}(c)>0$.
+\end{lemma}
+
+\begin{proof}
+$n\varphi_j=(2j+1)\pi$, so $\cos n\varphi_j=-1$ and $E(c)=\sin^n\tau_i$. Since $\tau_i\in(\theta_c(m),\pi-\theta_c(m))$, $\sin\tau_i>\sin\theta_c(m)=\frac{\sqrt{n^2-1}}{2n+1}\ge\frac{n-1}{2n}$, and $(1-\frac1n)^n\ge\frac14$. Finally $|th(c)|\le t\omega=2^{-n}n^{-10}\omega\le\frac1{32}2^{-n}n^{-6}\le\frac18\eps E(c)$ by (B1).
+\end{proof}
+
+At a band crossing we use the chart of \S\ref{subsec:grid} with $\nu=m$, $\lambda=2$; thus $B_c\subset\{|\theta-\tau_i|<r_b,\ |\varphi-\varphi_j|<2r_b\}$.
+
+\begin{lemma}[local gradient bound in the band]\label{lem:gradband}
+At every band crossing $c$, $\gamma_c=\sup_{B_c}|\nabla_zP_{\rm band}|\le\eps\,n\,E(c)\,g_b\le2.1\,\eps nE(c)$.
+\end{lemma}
+
+\begin{proof}
+On $B_c$ we have $\sin\theta\ge0.49$, because $\sin\tau_1>\sin\theta_c(m)\ge0.4997$ for $n\ge1008$ and $r_b<10^{-7}$; hence $|\cot\theta|\le\sqrt{1-0.49^2}/0.49<2$ there, and $\sin^n\theta\le\sin^n\tau_i\,e^{2nr_b}=E(c)e^{2nr_b}$. Now $\partial_\theta E=-n\sin^{n-1}\theta\cos\theta\cos n\varphi$ and $\partial_\varphi E=n\sin^n\theta\sin n\varphi$, with $|\sin n\varphi|\le n|\varphi-\varphi_j|<2nr_b$ since $\sin n\varphi_j=0$. As $\partial_{z_1}=\partial_\theta$ and $\partial_{z_2}=2s_c\partial_\varphi$,
+\[
+|\nabla_zE|\le|\partial_\theta E|+2|\partial_\varphi E|\le n\sin^n\theta\Big(\frac1{\sin\theta}+4nr_b\Big)\le nE(c)\,e^{2nr_b}\Big(\frac1{0.49}+4nr_b\Big).
+\]
+By Lemma~\ref{lem:basic}(c), $|\nabla_z(th)|\le t(|\partial_\theta h|+2|\partial_\varphi h|)\le3tn\omega$, and $t=4n^{-4}\eps\cdot2^{-n}/4\le4n^{-4}\eps E(c)$ by Lemma~\ref{lem:S1}, so $|\nabla_z(th)|\le12n^{-4}\omega\cdot\eps nE(c)$. Adding, $\gamma_c\le\eps nE(c)g_b$, and $g_b\le2.042$ for $n\ge1008$.
+\end{proof}
+
+\begin{remark}
+A bound for $\gamma_c$ that is uniform over the band, of order $\eps n$, would not suffice: near the first and last rows $E(c)$ is as small as $2^{-n}/4$, while (K3) requires $\gamma_c^2\lesssim\sigma_c\,\eps E(c)$. The factor $E(c)$ in Lemma~\ref{lem:gradband} is essential.
+\end{remark}
+
+\subsection{The band ovals}
+\begin{proposition}[Lemma T(a): the band]\label{prop:band}
+The grid data of \S\ref{subsec:grid} with $A=1$, $a=p_n^m$, $\nu=m$, $\lambda=2$, the zeros $\tau_1<\dots<\tau_m$ ($\rho=m$), $r=r_b$, and $P=P_{\rm band}$ satisfy \textup{(Z)} and \textup{(K1)--(K5)} with $s=+1$. Consequently there are $m(m-1)$ octagons $D_R$, one for each cell $R$ of rows $1,\dots,m-1$ on which $Y<0$, with pairwise disjoint interiors, such that $g_n>0$ on $\partial D_R$ and $g_n(x_R)<0$. They lie in $\{\tau_1-r_b\le\theta\le\pi-\tau_1+r_b\}$.
+\end{proposition}
+
+\begin{proof}
+(Z) holds by Lemma~\ref{lem:basic}(a) (all zeros of $p_n^m$ in $(0,\pi)$ are listed and simple), Lemma~\ref{lem:FactZ} and (B0); \eqref{eq:aBern} is Lemma~\ref{lem:basic}(c). By Lemma~\ref{lem:Pstar}(3), $|a'(\tau_i)|\ge\beta_*$, so (K1) holds by Lemma~\ref{lem:slope}, and $\sigma_c\ge n\beta_*$. (K2) with $s=+1$ is Lemma~\ref{lem:S1}. For (K3), by Lemmas~\ref{lem:S1} and~\ref{lem:gradband},
+\[
+8\gamma_c^2\le8\eps^2n^2E(c)^2g_b^2\le n\beta_*\cdot\tfrac78\eps E(c)\le\sigma_c\pi_0(c),
+\]
+where the middle inequality is $64\eps ng_b^2E(c)\le7\beta_*$, which follows from (B2) and $E(c)\le1$. For (K4) and (K5): $\pi_1\le\eps+t\omega=\pi_1^b$; Lemma~\ref{lem:slope} gives $\alpha_{\rm P}\ge0.495\beta_*r_b$, and Lemma~\ref{lem:Pstar}(4) with $r=r_b$ gives $\alpha_{\rm M}\ge\beta_2$; so (K4) and (K5) are (B3) and (B4). Each of the $m-1$ rows has $m$ cells on which $Y<0$. Proposition~\ref{prop:cert} concludes.
+\end{proof}
+
+\section{The polar caps}\label{sec:caps}
+
+In the caps the roles are reversed: we write $g_n=F+P_{\rm cap}$ with
+\[
+F=th,\qquad P_{\rm cap}=Y+\eps E .
+\]
+Fix $\eta\in(0,\theta_1-\arcsin\mu')$ and use the notation $\theta_a,q,q_2,\kappa_h,\beta'_*$ of Lemma~\ref{lem:Ph}. Let $\vth_1<\dots<\vth_\rho$ be the zeros of $p_h=p_n^{m'}$ in $I_n=[\theta_a,\theta_1-n^{-1/2}]$, so $\rho=\rho_n$. The \emph{cap crossings} are $c=(\vth_i,\varphi'_j)$ with $\varphi'_j=(2j+1)\pi/(2m')$.
+
+\subsection{Constants and conditions}
+Put $\Delta_n=\Delta_n(\arcsin\mu')$ (Lemma~\ref{lem:Astar}) and
+\[
+r_c=\frac{\beta'_*}{40\sqrt2\,n^2\omega},\qquad \beta_2^c=\pi^{-3/2}(1-\kappa_h)\,n\,q_2^{1/2}\,r_c,\qquad
+\pi_1^c=(1+\eps)\sqrt{\frac{2n+1}{4\mu'}}\,e^{\Delta_n}\,2^{-n}e^{-\sigma_1(\sqrt n-nr_c)},
+\]
+\[
+\sbar=\sin(\theta_a-r_c),\qquad V_c=e^{r_c(n+4)/\sbar},\qquad G_1=V_c\big(n/\sbar+784\,n^2r_c\big),\qquad \Lambda_n=\pi_1^c/t .
+\]
+(We write $\sbar$ for this lower bound of $\sin\theta$, to avoid confusion with the sign $s$.) Let $\Omega_c=[\theta_a-r_c,\ \theta_1-n^{-1/2}+r_c]\times\R/2\pi\Z$. The cap conditions are
+\begin{itemize}
+\item[(C0)] $r_c\le\eta/2$;
+\item[(C1)] $\kappa_h\le\frac12$;
+\item[(C2)] $\theta_a<\theta_1-n^{-1/2}$;
+\item[(C3)] $r_c\le\pi/(4(n+1))$;
+\item[(C4)] $8G_1^2\Lambda_n\le n\beta'_*$;
+\item[(C5)] $\Lambda_n<0.495\,\beta'_*r_c\cdot nr_c/\pi$;
+\item[(C6)] $\Lambda_n<\beta_2^c\cdot nr_c/\pi$.
+\end{itemize}
+By (C0), $\sbar\ge\sin(\arcsin\mu'+\frac\eta2)>\mu'$.
+
+\begin{lemma}\label{lem:Ccheck}
+For $\eta=0.005$, $0.002$, $0.001$, conditions \textup{(C0)--(C6)} hold for all $n\in28\N$ with $n\ge N_0(\eta)=1008$, $2268$, $6188$, respectively. The binding condition is \textup{(C1)}. For every fixed $\eta\in(0,\theta_1-\arcsin\mu')$, \textup{(C0)--(C6)} hold for all sufficiently large $n\in28\N$.
+\end{lemma}
+
+\begin{proof}
+Using $r_c=q^{1/2}/(40\sqrt{2\pi}\,n\omega)$, the right-hand sides of (C5), (C6) are
+\[
+\frac{0.495\,q^{3/2}}{3200\pi^{5/2}(n+\frac12)},\qquad\frac{(1-\kappa_h)\,q\,q_2^{1/2}}{3200\pi^{7/2}(n+\frac12)},
+\]
+and the ratio of the two sides of (C4) is $8\sqrt\pi\,V_c^2(1/\sbar+784nr_c)^2\Lambda_n/q^{1/2}$. Moreover
+\[
+\Lambda_n=(1+\eps)\sqrt{7(2n+1)}\,e^{\Delta_n}\,n^{10}e^{-\sigma_1\sqrt n}e^{\sigma_1nr_c}.
+\]
+For $n\ge1008$ the quantities $\eps$, $\Delta_n$, $nr_c$, $r_c(n+4)$, $V_c$ and $\kappa_h$ decrease with $n$, $\sbar$ increases, and both $\sqrt{2n+1}\,n^{10}e^{-\sigma_1\sqrt n}$ and $\sqrt{2n+1}\,(n+\frac12)\,n^{10}e^{-\sigma_1\sqrt n}$ are decreasing, because their logarithmic derivatives are at most $11.5/n-\sigma_1/(2\sqrt n)<0$ for $\sqrt n>23/\sigma_1$. Hence the ratios of (C0)--(C6) are nonincreasing in $n\ge1008$ (for (C2), $\theta_1-n^{-1/2}$ increases), and it suffices to check them at $n=N_0(\eta)$; see Table~\ref{tab:cap}. For fixed $\eta$, the ratios of (C0), (C1), (C3)--(C6) tend to $0$ and that of (C2) tends to $\theta_a/\theta_1<1$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & $\eta=0.005$, $n=1008$ & $\eta=0.002$, $n=2268$ & $\eta=0.001$, $n=6188$\\
+\midrule
+$q$ & $0.23039422$ & $0.10318425$ & $0.053699019$\\
+$q_2$ & $0.12648314$ & $0.053699019$ & $0.027405413$\\
+$\beta'_*$ & $272.97407$ & $411.03124$ & $809.01867$\\
+$r_c$ & $1.4955033\cdot10^{-7}$ & $2.965817\cdot10^{-8}$ & $4.7477763\cdot10^{-9}$\\
+$\kappa_h$ & $0.30875824$ & $0.49606142$ & $0.49868144$\\
+$\Delta_n$ & $0.56026839$ & $0.55619728$ & $0.55327948$\\
+$\Lambda_n$ & $3.65\cdot10^{-38}$ & $2.31\cdot10^{-69}$ & $5.08\cdot10^{-133}$\\
+$G_1$ & $24972.004$ & $60365.928$ & $168825.44$\\
+\midrule
+ratio (C0) & $5.98\cdot10^{-5}$ & $2.97\cdot10^{-5}$ & $9.50\cdot10^{-6}$\\
+ratio (C1) & $0.6175$ & $0.9921$ & $0.9974$\\
+ratio (C2) & $0.6211$ & $0.4959$ & $0.4353$\\
+ratio (C3) & $1.92\cdot10^{-4}$ & $8.57\cdot10^{-5}$ & $3.74\cdot10^{-5}$\\
+ratio (C4) & $6.62\cdot10^{-34}$ & $7.22\cdot10^{-65}$ & $2.31\cdot10^{-128}$\\
+ratio (C5) & $3.77\cdot10^{-29}$ & $1.79\cdot10^{-59}$ & $2.86\cdot10^{-122}$\\
+ratio (C6) & $1.14\cdot10^{-28}$ & $7.64\cdot10^{-59}$ & $1.24\cdot10^{-121}$\\
+\bottomrule
+\end{tabular}
+\caption{Cap constants and ratios at $n=N_0(\eta)$ (\texttt{code/caps.txt}). For (C2) the ratio is $\theta_a/(\theta_1-n^{-1/2})$. At $n=N_0(\eta)-28$, condition (C1) fails for $\eta=0.002$ and $\eta=0.001$.}\label{tab:cap}
+\end{table}
+
+\subsection{Signs, size and gradients in the caps}
+\begin{lemma}\label{lem:S2}
+At every cap crossing $c=(\vth,\varphi'_j)$ with $0<\vth<\theta_c(m)$,
+\[
+P_{\rm cap}(c)=-\big(p_n^m(\vth)+\eps\sin^n\vth\big)<0 .
+\]
+\end{lemma}
+
+\begin{proof}
+$m\varphi'_j=7(2j+1)\pi$ and $n\varphi'_j=14(2j+1)\pi$, so $\cos m\varphi'_j=-1$ (as $7(2j+1)$ is odd) and $\cos n\varphi'_j=1$. Moreover $p_n^m(\vth)>0$ by Lemma~\ref{lem:Ai}.
+\end{proof}
+
+\begin{lemma}\label{lem:Pcapsize}
+Assume \textup{(C0)}. Then $|P_{\rm cap}|\le\pi_1^c$ on $\Omega_c$.
+\end{lemma}
+
+\begin{proof}
+Let $(\theta,\varphi)\in\Omega_c$. By (C0), $\theta\ge\arcsin\mu'+\frac\eta2$, so $\sin\theta>\mu'$, and $\theta\le\theta_1<0.1<\theta_c(m)$. Since $\Delta_n(\cdot)$ is decreasing, Lemma~\ref{lem:Astar} gives $p_n^m(\theta)\le\sqrt{(2n+1)/(4\mu')}\,e^{\Delta_n}e^{-nS(\theta)}$, and Lemma~\ref{lem:S}(b) gives $\sin^n\theta\le2^{-n}e^{-nS(\theta)}$. By Lemma~\ref{lem:S}(c), $S(\theta)\ge\log2+\sigma_1(n^{-1/2}-r_c)$ because $\theta_1-\theta\ge n^{-1/2}-r_c$. Hence $|P_{\rm cap}|\le p_n^m(\theta)+\eps\sin^n\theta\le\big(\sqrt{(2n+1)/(4\mu')}\,e^{\Delta_n}+\eps\big)2^{-n}e^{-\sigma_1(\sqrt n-nr_c)}\le\pi_1^c$.
+\end{proof}
+
+At a cap crossing we use the chart of \S\ref{subsec:grid} with $\nu=m'$, $\lambda=28$; thus $B_c\subset\{|\theta-\vth|<r_c,\ |\varphi-\varphi'_j|<28r_c\}$.
+
+\begin{lemma}[local gradient bound in the caps]\label{lem:gradcap}
+Assume \textup{(C0)}. At every cap crossing $c$ with $\vth\in I_n$, $\gamma_c=\sup_{B_c}|\nabla_zP_{\rm cap}|\le G_1\,\pi_0(c)$, where $\pi_0(c)=|P_{\rm cap}(c)|$.
+\end{lemma}
+
+\begin{proof}
+On $B_c$, $\theta\in[\theta_a-r_c,\theta_1-n^{-1/2}+r_c]\subset(0,0.1]$ and $\sin\theta\ge\sbar$. Write $p=p_n^m$. By Lemma~\ref{lem:Aii} and $(n+4)/2\le n$,
+\[
+|\partial_\theta P_{\rm cap}|=|p'(\theta)\cos m\varphi-\eps n\sin^{n-1}\theta\cos\theta\cos n\varphi|\le\frac n\sbar\big(p(\theta)+\eps\sin^n\theta\big).
+\]
+Since $\sin m\varphi'_j=\sin n\varphi'_j=0$ and $|\varphi-\varphi'_j|<28r_c$, we have $|\sin m\varphi|\le28mr_c$ and $|\sin n\varphi|\le28nr_c$, so $|\partial_\varphi P_{\rm cap}|=|-mp\sin m\varphi+\eps n\sin^n\theta\sin n\varphi|\le28n^2r_c(p(\theta)+\eps\sin^n\theta)$. As $\partial_{z_2}=28s_c\partial_\varphi$, $|\nabla_zP_{\rm cap}|\le(n/\sbar+784n^2r_c)(p(\theta)+\eps\sin^n\theta)$. Finally, Lemma~\ref{lem:Aii} gives $p(\theta)\le p(\vth)e^{r_c(n+4)/(2\sbar)}$, and $|\cot|\le1/\sbar$ gives $\sin^n\theta\le\sin^n\vth\,e^{nr_c/\sbar}$; both factors are at most $V_c$, so $p(\theta)+\eps\sin^n\theta\le V_c\,\pi_0(c)$ by Lemma~\ref{lem:S2}.
+\end{proof}
+
+\subsection{The cap ovals}
+\begin{proposition}[Lemma T(b): the caps]\label{prop:caps}
+Assume \textup{(C0)--(C6)} and $\rho_n\ge2$. The grid data of \S\ref{subsec:grid} with $A=t$, $a=p_n^{m'}$, $\nu=m'$, $\lambda=28$, the zeros $\vth_1<\dots<\vth_{\rho_n}$ of $p_n^{m'}$ in $I_n$, $r=r_c$, and $P=P_{\rm cap}$ satisfy \textup{(Z)} and \textup{(K1)--(K5)} with $s=-1$. Consequently there are $m'(\rho_n-1)$ octagons $D_R$ in the northern cap $\{\theta<0.1\}$, one for each cell $R$ on which $h>0$, with pairwise disjoint interiors, such that $g_n<0$ on $\partial D_R$ and $g_n(x_R)>0$. The same holds in the southern cap $\{\theta>\pi-0.1\}$, again for the cells on which $h>0$.
+\end{proposition}
+
+\begin{proof}
+(Z): the $\vth_i$ are all the zeros of $p_h$ in $I_n$; by Lemma~\ref{lem:FactZ} there are no further zeros within distance $\pi/(n+\frac12)>r_c$ of $I_n$; and $r_c\le\pi/(4(n+1))$ by (C3). The interval $[\vth_1-r_c,\vth_\rho+r_c]$ lies in $(\arcsin\mu',0.1)$ by (C0) and $\theta_1<0.1$. \eqref{eq:aBern} is Lemma~\ref{lem:basic}(c). By (C1) and Lemma~\ref{lem:Ph}(2), $|a'(\vth_i)|\ge\beta'_*$, so (K1) holds by Lemma~\ref{lem:slope} and $\sigma_c\ge tn\beta'_*$. (K2) with $s=-1$ is Lemma~\ref{lem:S2}. (K3): by Lemma~\ref{lem:gradcap}, $8\gamma_c^2\le8G_1^2\pi_0(c)^2$, and $8G_1^2\pi_0(c)\le8G_1^2\pi_1^c\le tn\beta'_*\le\sigma_c$ by Lemma~\ref{lem:Pcapsize} and (C4). (K4), (K5): $\Omega\subset\Omega_c$, so $\pi_1\le\pi_1^c=t\Lambda_n$ by Lemma~\ref{lem:Pcapsize}; Lemma~\ref{lem:slope} gives $\alpha_{\rm P}\ge0.495\beta'_*r_c$, and Lemma~\ref{lem:Ph}(3) with $r=r_c\le\min(\eta,\pi/(4(n+1)))$ gives $\alpha_{\rm M}\ge\beta_2^c$; so (K4) and (K5) are (C5) and (C6). Each of the $\rho_n-1$ rows has $m'$ cells on which $F=th>0$, i.e.\ $h>0$. Proposition~\ref{prop:cert} gives the northern octagons.
+
+For the southern cap let $\iota(\theta,\varphi)=(\pi-\theta,\varphi)$, the reflection in the equatorial plane, which preserves $\Hn$. By Lemma~\ref{lem:basic}(a), $p_n^m\circ\iota=p_n^m$ ($n-m=m$ is even) and $p_n^{m'}\circ\iota=(-1)^{m'}p_n^{m'}$ ($n$ is even), while $E\circ\iota=E$. Hence $g_n\circ\iota=Y+\eps E+t'h$ with $t'=(-1)^{m'}t$. The argument above applies verbatim to $g_n\circ\iota$ with $F=t'h$ (the sign of $A\,a$ plays no role in \S\ref{sec:cert}) and the same $P_{\rm cap}$, and gives $m'(\rho_n-1)$ octagons in the northern cap for $g_n\circ\iota$, on the cells where $t'h>0$; their images under $\iota$ are octagons in the southern cap for $g_n$, on the cells where $h>0$. For $m'$ odd, the mirror images of these southern cells are the northern cells on which $h<0$, not the northern cells used above.
+\end{proof}
+
+\section{\texorpdfstring{Counting: proof of Theorem \ref{thm:main} and its corollaries}{Counting: proof of the main theorem and its corollaries}}\label{sec:count}
+
+\begin{proposition}[Proposition C: zeros in the cap]\label{prop:C}
+Assume $\kappa_h\le\frac12$. Then $\rho_n\ge\lceil\rho_n^-\rceil$, with $\rho_n^-$ as in \eqref{eq:rhominus}. Consequently, under the assumptions of Propositions~\ref{prop:band} and~\ref{prop:caps},
+\[
+m(m-1)+2m'(\rho_n-1)^+\ \ge\ n^2\Big(\frac14+\frac{I(\eta)}{14\pi}\Big)-\frac{n^{3/2}}{14\pi}-n\Big(\frac9{14}+\frac1{56\pi}\log\frac{(1+1/n)^2}{q}\Big).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $J=I_n=[\theta_a,\theta_b]$ with $\theta_b=\theta_1-n^{-1/2}$ (if $J=\emptyset$ then $\rho_n^-<0$ and there is nothing to prove). By Lemma~\ref{lem:Ph}(1), $J\subset J_h$, $\kappa_J\le\kappa_h<1$, $Q$ is increasing on $J$, and $Q^{1/2}\ge n\,q(\theta)^{1/2}$. By Lemma~\ref{lem:Pii}(a),
+\[
+\rho_n\ge\frac1\pi\int_J Q^{1/2}-1-\frac1{4\pi}\log\frac{Q(\theta_b)}{Q(\theta_a)} .
+\]
+Here $\int_JQ^{1/2}\ge n\big(G_{\mu'}(\theta_b)-G_{\mu'}(\theta_a)\big)\ge n\big(I(\eta)-n^{-1/2}\big)$, because $I(\eta)=G_{\mu'}(\theta_1)-G_{\mu'}(\theta_a)$ and $0\le G_{\mu'}'\le1$; and $Q(\theta_b)/Q(\theta_a)\le(n+\frac12)^2/(n^2q)\le(1+\frac1n)^2/q$. Since $\rho_n$ is an integer, $\rho_n\ge\lceil\rho_n^-\rceil$. The displayed inequality follows from $m(m-1)+2m'(\rho_n-1)\ge\frac{n^2}4-\frac n2+\frac n{14}(\rho_n^--1)$ by expanding $\rho_n^-$.
+\end{proof}
+
+We always use the rounding convention of Proposition~\ref{prop:C}: the guaranteed number of zeros is $\lceil\rho_n^-\rceil$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $\eta$ and $n$ be as in the theorem; by Lemmas~\ref{lem:Bcheck} and~\ref{lem:Ccheck}, (B0)--(B4) and (C0)--(C6) hold. If $\rho_n\le1$ the cap contributes nothing and we use the band octagons alone. Otherwise Propositions~\ref{prop:band} and~\ref{prop:caps} give $m(m-1)$ octagons in the band and $m'(\rho_n-1)$ in each cap. The band octagons lie in $\{\theta\ge\tau_1-r_b\}\cap\{\theta\le\pi-\tau_1+r_b\}$ with $\tau_1>\theta_c(m)>0.52$, and the cap octagons lie in $\{\theta<0.1\}$ or $\{\theta>\pi-0.1\}$; so all $K=m(m-1)+2m'(\rho_n-1)^+$ octagons have pairwise disjoint interiors. Each octagon $D$ comes with a sign $s_D$ such that $s_Dg_n>0$ on $\partial D$ and $s_Dg_n<0$ at an interior point. Lemma~\ref{lem:count} gives \eqref{eq:mainbound}, with $\delta_n$ the minimum of $|g_n|$ over the boundaries and the chosen interior points. The bound $\rho_n\ge\lceil\rho_n^-\rceil$ is Proposition~\ref{prop:C}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:cN}]
+Fix $\eta\in(0,\theta_1-\arcsin\mu')$. By Lemmas~\ref{lem:Bcheck} and~\ref{lem:Ccheck}, Propositions~\ref{prop:band}, \ref{prop:caps} and~\ref{prop:C} apply for all large $n\in28\N$, so $N(g_n)\ge(\frac14+\frac{I(\eta)}{14\pi})n^2-O(n^{3/2})$. Hence $\liminf N(g_n)/n^2\ge\frac14+\frac{I(\eta)}{14\pi}$ for every such $\eta$. As $\eta\to0$, $I(\eta)\to G_{\mu'}(\theta_1)$, and $\frac1{14\pi}G_{\mu'}(\theta_1)=\frac{2\mu'}{\pi}G_{\mu'}(\theta_1)=c_0(\mu')$ by Lemma~\ref{lem:S}(d). Finally $\cN\ge\liminf N(g_n)/n^2$, and the numerical value is from Lemma~\ref{lem:S}(d).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:leydold}]
+The guaranteed count exceeds $m(m+1)$ if and only if $2m'(\lceil\rho_n^-\rceil-1)>2m$, i.e.\ $\frac n{14}(\lceil\rho_n^-\rceil-1)>n$, i.e.\ $\lceil\rho_n^-\rceil\ge16$, i.e.\ $\rho_n^->15$. Take $\eta=0.005$, admissible for all $n\ge1008$ by Lemma~\ref{lem:Ccheck}. For fixed $\eta$, $\rho_n^-$ is increasing in $n$: the derivative of $\frac n\pi(I(\eta)-n^{-1/2})$ is $\frac1\pi(I(\eta)-\frac12n^{-1/2})>0$ for $n>1/(4I(\eta)^2)$, and the logarithmic term increases. With $I(0.005)=0.0459302\ldots$ and $q(0.005)=0.2303942\ldots$ one finds $\rho_{2128}^-=15.3108\ldots>15$ (while $\rho^-_{2100}=14.998\ldots$). Hence for every $n\in28\N$ with $n\ge2128$, $\rho_n\ge16$ and
+\[
+N(g_n)\ge m(m-1)+2m'\cdot15=m(m+1)+\frac n{14} .
+\]
+By Corollary~\ref{cor:nonsing}, there is a nonsingular $g\in\Hn$ with $D(g)\ge m(m+1)+\frac n{14}+1$, and $m=k$. For $n=2128$ ($m=1064$, $m'=76$): $N(g_n)\ge1\,131\,032+152\cdot15=1\,133\,312$ and $D(g)\ge1\,133\,313$, while $k^2+k+1=1\,133\,161$. For $n=2268$ ($m=1134$, $m'=81$) we use $\eta=0.002$ (admissible since $n\ge N_0(0.002)=2268$): $\rho_{2268}^-=17.7039\ldots$, so $\rho_{2268}\ge18$, $N(g_n)\ge1\,284\,822+162\cdot17=1\,287\,576$ and $D(g)\ge1\,287\,577>1\,287\,091=k^2+k+1$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & $\eta$ & $\rho_n^-$ & $\lceil\rho_n^-\rceil$ & guaranteed $N(g_n)$ & $m(m+1)$ & $N/n^2$\\
+\midrule
+$1008$ & $0.005$ & $3.514$ & $4$ & $253\,728$ & $254\,520$ & $0.249717$\\
+$2016$ & $0.005$ & $14.065$ & $15$ & $1\,017\,072$ & $1\,017\,072$ & $0.250248$\\
+$2128$ & $0.005$ & $15.311$ & $16$ & $1\,133\,312$ & $1\,133\,160$ & $0.250269$\\
+$2268$ & $0.002$ & $17.704$ & $18$ & $1\,287\,576$ & $1\,287\,090$ & $0.250315$\\
+$6188$ & $0.001$ & $67.163$ & $68$ & $9\,599\,356$ & $9\,575\,930$ & $0.250693$\\
+$28000$ & $0.001$ & $368.29$ & $369$ & $196\,722\,000$ & $196\,014\,000$ & $0.250921$\\
+$100800$ & $0.001$ & $1419.7$ & $1420$ & $2\,550\,326\,400$ & $2\,540\,210\,400$ & $0.251001$\\
+\bottomrule
+\end{tabular}
+\caption{The guaranteed count $m(m-1)+2m'(\lceil\rho_n^-\rceil-1)$ (\texttt{code/count.txt}). The limit of $N/n^2$ is $0.2510820722\ldots$}\label{tab:count}
+\end{table}
+
+\begin{remark}[smaller degrees]\label{rem:smaller}
+Theorem~\ref{thm:main} with $\eta$ adapted to $n$ does slightly better. The binding cap condition (C1) allows $\eta=0.00214$, $0.00212$, $0.0021$ for $n=2044$, $2072$, $2100$, and (C0)--(C6) hold there (\texttt{code/caps.txt}). One finds $\rho_n^->15$ in each case, so the count exceeds $m(m+1)$ also for $n\in\{2044,2072,2100\}$. For $n\le2016$ in $28\N$ our lower bound does not exceed $m(m+1)$.
+\end{remark}
+
+\begin{remark}[the threshold $2^{-n}$]\label{rem:tradeoff}
+The resolver $\eps E$ has size at least $2^{-n}\eps/4$ at all band crossings, because $\sin\tau_i\ge\frac12$ essentially; this is why the cap perturbation has size $t=2^{-n}n^{-10}$ and the cap is $\{S>\log2\}$. One can trade band rows for cap rows: keeping only band rows with $\sin\theta\ge s$ for some $s>\frac12$ allows a resolver of size about $s^n$ and the larger cap $\{S>\log(1/s)\}$. A heuristic computation (\texttt{code/tradeoff.txt}) shows that the net gain in the coefficient of $n^2$ is maximised near $s=\frac12+1.3\cdot10^{-4}$ and is only about $3.6\cdot10^{-7}$. We have not tried to make this rigorous; the threshold $\frac12$ is therefore not optimal, but nearly so.
+\end{remark}
+
+\begin{remark}[other order ratios]\label{rem:ratios}
+The sign computation of Lemma~\ref{lem:S2} needs $\cos m\varphi'_j=-1$ and $\cos n\varphi'_j=1$ for $\varphi'_j=(2j+1)\pi/(2m')$, i.e.\ $m/m'=2k$ with $k$ odd, and the band needs $m$ even; so one may take $m'=n/(4k)$ with $k$ odd and $n\in4k\N$. The cap gain would then be $c_0(\frac1{4k})$, which equals $0.000257$, $0.001008$, $0.001082$, $0.001015$, $0.000926$ for $k=3,5,7,9,11$ (\texttt{code/constants.txt}); $k=7$ is the best odd choice. Our proofs are written, and the conditions are checked, only for $k=7$. Over real $\mu$, $c_0(\mu)$ is maximal at $\mu\approx1/26.16$ with value $0.0010860$.
+\end{remark}
+
+\section{Numerical constants}\label{sec:numerics}
+
+All numerical constants in this paper are reproduced by the scripts in the directory \texttt{code/}, each with its output in a \texttt{.txt} file of the same name. They use the \texttt{mpmath} library; certified statements use its interval arithmetic.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lp{0.72\textwidth}@{}}
+\toprule
+script & reproduces\\
+\midrule
+\texttt{constants.py} & certified brackets for $\theta_1$ (width $2\cdot10^{-40}$), $\sigma_1$, $\arcsin\frac1{28}$, $G_{\mu'}(\theta_1)$, $c_0(\frac1{28})$ from the closed forms of Lemma~\ref{lem:S}; agreement with quadrature to $10^{-59}$; an independent interval Riemann-sum bound $c_0(\frac1{28})>0.00108206$; $I(\eta)$; $c_0(\frac1{4k})$; $\Delta_n$; the numerical inequalities in Lemmas~\ref{lem:Astar}, \ref{lem:Aii}, \ref{lem:Pstar}(1)\\
+\texttt{band.py} & Table~\ref{tab:band}; (B0)--(B4) for all $n\in28\N\cap[1008,2\cdot10^5]$, with monotone ratios\\
+\texttt{caps.py} & Table~\ref{tab:cap}; $N_0(\eta)$; (C0)--(C6) for all $n\in28\N\cap[N_0(\eta),2\cdot10^5]$, with monotone ratios; Remark~\ref{rem:smaller}\\
+\texttt{count.py} & Table~\ref{tab:count}; $\rho_n^-$; the instances $n=2128,2268$; the threshold $2128$; Remark~\ref{rem:smaller}\\
+\texttt{tradeoff.py} & Remark~\ref{rem:tradeoff}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The constants used in the proofs, rounded in the safe direction, are listed below.
+\begin{itemize}
+\item $\theta_1=0.09706324851341022\ldots$, $\sigma_1\ge5.061539225$, and $c_0(\frac1{28})=0.001082072261694334\ldots$;
+\item $\sin\theta_c(n/2)\ge0.4997$ for $n\ge1008$, and $c_1=0.2676492\ldots$;
+\item $I(0.005)\ge0.0459302024$, $I(0.002)\ge0.0471567731$, $I(0.001)\ge0.0474362614$;
+\item $\Delta_{1008}=0.5602684$, $\Delta_{2268}=0.5561973$, $\Delta_{6188}=0.5532795$.
+\end{itemize}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{The value of $\cN$.} We now know $0.2510820\ldots\le\cN\le0.691-\delta$ with a tiny $\delta>0$. Is $\cN>\frac14$ by a substantial amount? Is $\cN$ equal to the corresponding constant for nodal domains, which is at least $\frac12$?
+\item \emph{Better constants.} Our gain $c_0(\frac1{28})$ comes from one secondary perturbation of order $n/28$ in the polar caps. Other order ratios (Remark~\ref{rem:ratios}), several nested perturbations at exponentially separated scales, or perturbations that also create ovals in the band near its edges could give larger constants. Even the optimisation of the present scheme over real order ratios is open.
+\item \emph{Upper bounds.} Can one prove $\cN\le0.691-\delta$ with a reasonable $\delta$, by an argument that uses the specific geometry of $\Sph$ or the fact that nodal components, unlike nodal domains, must be separated by nodal domains?
+\item \emph{The neighbourhood in Theorem~\ref{thm:local}.} How large can the neighbourhood $U$ of $Y_{n,m}$ be? By Corollary~\ref{cor:leydold}, for $m=n/2$ it does not contain the sup-norm ball of radius $2n^{-6}$ about $p_n^m\cos m\varphi$, while for perturbations of size $\exp(-Cn)$ in a suitable norm the bound $m(n-m+1)$ might persist.
+\item \emph{Leydold's conjecture.} The conjecture of \cite{Ley96}, that the maximal number of nodal domains is $\frac12(n+1)^2$ for odd $n$ and $\frac12n(n+2)$ for even $n$, remains open; our examples are far from it.
+\end{enumerate}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{DLMF}
+
+\bibitem[BJ26]{BJ26}
+M.~Badger and C.~Jeznach, \emph{On the number of nodal domains of homogeneous caloric polynomials}, Ann. Henri Lebesgue \textbf{9} (2026), 261--298. DOI 10.5802/ahl.266; arXiv:2401.07268.
+
+\bibitem[BH16]{BH16}
+P.~B\'erard and B.~Helffer, \emph{A.~Stern's analysis of the nodal sets of some families of spherical harmonics revisited}, Monatsh. Math. \textbf{180} (2016), no.~3, 435--468. DOI 10.1007/s00605-015-0788-6; arXiv:1407.5564.
+
+\bibitem[Bou15]{Bou15}
+J.~Bourgain, \emph{On Pleijel's nodal domain theorem}, Int. Math. Res. Not. IMRN \textbf{2015}, no.~6, 1601--1612. DOI 10.1093/imrn/rnt241; arXiv:1308.4422.
+
+\bibitem[CH53]{CH53}
+R.~Courant and D.~Hilbert, \emph{Methods of Mathematical Physics}, Vol.~I, Interscience, New York, 1953.
+
+\bibitem[DLMF]{DLMF}
+\emph{NIST Digital Library of Mathematical Functions}, F.~W.~J. Olver et al., eds., \texttt{https://dlmf.nist.gov}, Chapter~14.
+
+\bibitem[Don14]{Don14}
+H.~Donnelly, \emph{Counting nodal domains in Riemannian manifolds}, Ann. Global Anal. Geom. \textbf{46} (2014), no.~1, 57--61. DOI 10.1007/s10455-013-9408-7.
+
+\bibitem[EJN07]{EJN07}
+A.~Eremenko, D.~Jakobson and N.~Nadirashvili, \emph{On nodal sets and nodal domains on $S^2$ and $\R^2$}, Ann. Inst. Fourier (Grenoble) \textbf{57} (2007), no.~7, 2345--2360. DOI 10.5802/aif.2335; arXiv:math/0611627.
+
+\bibitem[GT01]{GT01}
+D.~Gilbarg and N.~S. Trudinger, \emph{Elliptic Partial Differential Equations of Second Order}, reprint of the 1998 edition, Classics in Mathematics, Springer, Berlin, 2001.
+
+\bibitem[Har82]{Har82}
+P.~Hartman, \emph{Ordinary Differential Equations}, 2nd ed., Birkh\"auser, Boston, 1982.
+
+\bibitem[Hat02]{Hat02}
+A.~Hatcher, \emph{Algebraic Topology}, Cambridge University Press, Cambridge, 2002.
+
+\bibitem[Lew77]{Lew77}
+H.~Lewy, \emph{On the minimum number of domains in which the nodal lines of spherical harmonics divide the sphere}, Comm. Partial Differential Equations \textbf{2} (1977), no.~12, 1233--1244. DOI 10.1080/03605307708820059.
+
+\bibitem[Ley93]{Ley93}
+J.~Leydold, \emph{Nodal Properties of Spherical Harmonics}, Ph.D. thesis, Universit\"at Wien, 1993.
+
+\bibitem[Ley96]{Ley96}
+J.~Leydold, \emph{On the number of nodal domains of spherical harmonics}, Topology \textbf{35} (1996), no.~2, 301--321. DOI 10.1016/0040-9383(95)00028-3.
+
+\bibitem[Mae84]{Mae84}
+R.~Maehara, \emph{The Jordan curve theorem via the Brouwer fixed point theorem}, Amer. Math. Monthly \textbf{91} (1984), no.~10, 641--643. DOI 10.2307/2323369.
+
+\bibitem[Mil64]{Mil64}
+J.~Milnor, \emph{On the Betti numbers of real varieties}, Proc. Amer. Math. Soc. \textbf{15} (1964), no.~2, 275--280. DOI 10.1090/S0002-9939-1964-0161339-9.
+
+\bibitem[NS10]{NS10}
+F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, in: Proceedings of the International Congress of Mathematicians 2010 (Hyderabad), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484. DOI 10.1142/9789814324359\_0106; arXiv:1003.4237.
+
+\bibitem[Ple56]{Ple56}
+\AA.~Pleijel, \emph{Remarks on Courant's nodal line theorem}, Comm. Pure Appl. Math. \textbf{9} (1956), no.~3, 543--550. DOI 10.1002/cpa.3160090324.
+
+\bibitem[Ste14]{Ste14}
+S.~Steinerberger, \emph{A geometric uncertainty principle with an application to Pleijel's estimate}, Ann. Henri Poincar\'e \textbf{15} (2014), no.~12, 2299--2319. DOI 10.1007/s00023-013-0310-4; arXiv:1306.3103.
+
+\bibitem[Sze75]{Sze75}
+G.~Szeg\H{o}, \emph{Orthogonal Polynomials}, 4th ed., Amer. Math. Soc. Colloq. Publ. \textbf{23}, Amer. Math. Soc., Providence, RI, 1975.
+
+\bibitem[Zyg02]{Zyg02}
+A.~Zygmund, \emph{Trigonometric Series}, Vols.~I and II, 3rd ed., Cambridge University Press, Cambridge, 2002.
+
+\end{thebibliography}
+
+\end{document}
