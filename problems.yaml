@@ -1792,6 +1792,8 @@ problems:
   - nodal sets
   - Beurling transform
   - factorization
+  recorded: 2026-12-08 12:34 PT
+  recorded_commit: a316000
 - id: N083
   slug: at-which-scale-does-local-quasisymmetry-break-ca
   title: At which scale does local quasisymmetry break? Can the $1/\log\lambda$ asymmetry occur at wavelength scale?
