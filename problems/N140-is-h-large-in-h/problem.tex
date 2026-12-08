@@ -27,7 +27,7 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: coefficient problems and plank-type arguments).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{9} (1998), no.~2, 407--419; no arXiv version \cite{N97}. Part~5, ``Concluding remarks (written a year later)'', last sentence of the first paragraph.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved --- yes: under the Bessel inequality (even with real coefficients only) and $\|\psi_j\|_{(H^\infty)^*}\ge\beta$, there is always $F\in H^\infty(\D)$ with $\|F\|_\infty<143\beta^{-4}$ and $|(F,\psi_j)_{H^2}|\ge a_j$ for all $j$, and $F$ can be taken in the disc algebra; the best constant lies between $1.144\beta^{-1}$ and $143\beta^{-4}$; paper final --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved --- yes: under the Bessel inequality (even with real coefficients only) and $\|\psi_j\|_{(H^\infty)^*}\ge\beta$, there is always $F\in H^\infty(\D)$ with $\|F\|_\infty<143\beta^{-4}$ and $|(F,\psi_j)_{H^2}|\ge a_j$ for all $j$, and $F$ can be taken in the disc algebra; second pass (verified): the exponent $4$ can be lowered to $2$, with $\|F\|_\infty\le27.09\beta^{-2}$, also in the disc algebra, so the best constant lies between $1.144\beta^{-1}$ and $27.09\beta^{-2}$; for the real-part form $|\operatorname{Re}(F,\psi_j)_{H^2}|\ge a_j$ the order $\beta^{-2}$ is exact; paper version~2 final --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -83,6 +83,19 @@ $\|F\|_\infty\le\sqrt k\,\beta^{-1}$.
 \end{itemize}
 The proofs give (1)--(3) with $|\operatorname{Re}\langle F,\psi_j\rangle|$ in place of $|\langle F,\psi_j\rangle|$.
 
+\emph{Second pass.} Let $C_*^{\operatorname{Re}}(\beta)$ be the best constant in (1) when $|\operatorname{Re}\langle F,\psi_j\rangle|\ge a_j$ is
+required; thus $C_*(\beta)\le C_*^{\operatorname{Re}}(\beta)$.
+\begin{itemize}
+\item[(6)] Under the hypotheses of (1) there is $F$ in the disc algebra with $\|F\|_\infty\le27.09\,\beta^{-2}$ and
+$|\operatorname{Re}\langle F,\psi_j\rangle|\ge a_j$ for every $j$; so $C_*(\beta)\le C_*^{\operatorname{Re}}(\beta)\le27.09\,\beta^{-2}$. Under $(B_\R)$
+alone, for every family of nonnegative numbers $a_j$ with $\sum_ja_j^2\le1$ there is $F\in H^\infty$ with $\|F\|_\infty\le13.543$ and
+$|\operatorname{Re}\langle F,\psi_j\rangle|\ge\frac12a_j\|\psi_j\|_*^2$ for every $j$ (the power $4$ of $\|\psi_j\|_*$ in (3) becomes $2$).
+\item[(7)] For $0<\beta\le\sqrt3/2$, $C_*^{\operatorname{Re}}(\beta)\ge\frac3{\sqrt2\,\pi}\beta^{-2}-\frac{\sqrt2}\pi>0.675\,\beta^{-2}-0.451$. Thus
+$C_*^{\operatorname{Re}}(\beta)$ is of exact order $\beta^{-2}$, while $C_*(\beta)$ lies between the orders $\beta^{-1}$ and $\beta^{-2}$.
+\end{itemize}
+The final paper (version~2) also proves, outside the verified record but with complete proofs checked by both paper audits, that $27.09\,\beta^{-2}$
+can be replaced by $\pi\sqrt6\,\beta^{-2}<7.70\,\beta^{-2}$ (by $7.70\,\beta^{-2}$ in the disc algebra) and $13.543$ by $\pi\sqrt6/2<3.848$.
+
 \emph{Proof in brief.} Nazarov's proof for $L^\infty$ maximizes $\int\Phi(f)$ over the sums $f=\sum_j\varepsilon_ja_j\psi_j$, $\varepsilon_j=\pm1$,
 with $\Phi''(x)=(1+x^2)^{-1}$, and takes $F$ proportional to $\Phi'(f)$; for $H^\infty$ this gradient is bounded but not analytic. Here
 $I(f)=\int_\T\Phi(f)\,dm$, with the radial function $\Phi(z)=\varphi(|z|)$, $\varphi'=\arctan$, is replaced by its partial minimization
@@ -92,21 +105,26 @@ the ball of radius $\frac\pi2$ of $H^\infty$. An exact identity splits the chang
 involves only the analytic part of $G$, and a Bregman term. The Bregman term is bounded below by testing against the bounded analytic function
 $\nu_\psi O$, where $\nu_\psi$ is a norming function of $\psi=\psi_j$ in the unit ball of $H^\infty$ and $O$ is an outer function that cuts off the
 values above a height of order $\beta^{-2}$; this cutoff is the source of the exponent $4$. For the disc algebra Nazarov's multi-scale argument for
-$C(T)$ is used, with the dilations $F(rz)$ as the scales.
+$C(T)$ is used, with the dilations $F(rz)$ as the scales. For (6), testing the first-order condition of the partial minimization against analytic
+functions gives a new weak-$L^2$ bound for the minimizers; with it, and with a functional whose profile $\varphi''(r)=(1+r^2/s^2)^{-\alpha}$,
+$\frac12<\alpha<1$, is that of Nazarov's functional for $L^p$ \cite[Part~2]{N97}, the norming function itself serves as test function, no cutoff is
+needed, and the exponent becomes $2$.
 
 \emph{Credit.} For the standard system $\psi_j=z^j$ the conclusion of (2) is classical (Kislyakov \cite{Ki1}). The survey \cite[\S5.3]{Ver} presents
 Nazarov's theorem and does not mention Hardy spaces, and no later work on the question was found. (4) is known in substance (it follows from
 Nazarov's theorem and the boundedness of the Riesz projection); the direct argument improves the constant from $3\pi$ to $\pi$. The ingredients of the
 proofs are classical: Nazarov's sign maximization, the duality between $H^\infty$ and $L^1/H^1_0$, and outer functions with prescribed modulus. As far
-as we can tell, (1)--(3) and the combination of ingredients in their proofs are new.
+as we can tell, (1)--(3) and the combination of ingredients in their proofs are new. (6) is new as far as we can tell; (7) is known in substance:
+it is Nazarov's lower bound for real $L^\infty$ \cite[Part~2, Remark~1]{N97}, transferred to the real-part form.
 
-\noindent\emph{Still open:} the order of growth of $C_*(\beta)$ as $\beta\to0$, which lies between $\beta^{-1}$ and $\beta^{-4}$ (in particular,
-whether $C_*(\beta)\le C\beta^{-2}$, as for real $L^\infty$). Nazarov's question about $U(\T)$ in the same passage (problem N139) is not addressed.
+\noindent\emph{Still open:} the order of growth of $C_*(\beta)$ as $\beta\to0$, which lies between $\beta^{-1}$ and $\beta^{-2}$; since all our
+proofs give the real-part form, an order better than $\beta^{-2}$ would need a different argument, by (7). Nazarov's question about $U(\T)$ in the
+same passage (problem N139) is not addressed.
 \end{quote}
 
 {\raggedright
 Audit record: \texttt{targets/hinf-large/AUDIT.md}.\\
-Paper: \emph{On the largeness of $H^\infty$ in $H^2$: an answer to a question of Nazarov}, \texttt{paper/hinf-large/main.pdf} (Curated by Paata Ivanisvili).\par}
+Paper: \emph{On the largeness of $H^\infty$ in $H^2$: an answer to a question of Nazarov}, \texttt{paper/hinf-large/main.pdf} (Curated by Paata Ivanisvili; version~2, 22~pp., final, passed two independent paper audits).\par}
 
 \begin{thebibliography}{99}
 \bibitem{N97} F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{9} (1998), no.~2, 407--419.

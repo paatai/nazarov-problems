@@ -38,7 +38,9 @@ Section~12.4 ``The skeleton topology'', Question~12.6 (p.~53 of the arXiv v3 PDF
 Probab.\ \textbf{49} (2021); DOI 10.1214/20-AOP1452; arXiv:1704.08238~\cite{HPZ21}, Section~1.1, paragraph before Theorem~4.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: structure theorem and the bound $M\le2N-4$ for
-all $N$; the realized skeletons for $N\le2$; two realized skeletons for $N=3$ --- see the section \emph{Our progress} below.
+all $N$; the realized skeletons for $N\le2$; two realized skeletons for $N=3$; second pass (verified): for $N=3$ almost every configuration
+is Morse--Smale, the positions of all critical points are determined, and the dumbbell never occurs, so every skeleton is one of five explicit
+maps --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -101,8 +103,8 @@ configurations of positive measure.
 verified (passed hostile audit and blind reconstruction) --- partial
 
 \begin{quote}
-\textbf{Structure (every $N$, almost every configuration).} The skeleton is connected; its faces are the $N$ basins, which are topological
-discs of spherical area $4\pi/N$ (known \cite[Proposition~1]{HPZ21}); the numbers $M$ of maxima and $S$ of saddles satisfy $S=N+M-2$; and a saddle is
+\textbf{Structure (every $N$).} For every Morse--Smale configuration (all critical points nondegenerate, no trajectory joining two saddles)
+the skeleton is connected; its faces are the $N$ basins, which are topological discs of spherical area $4\pi/N$ (known \cite[Proposition~1]{HPZ21}); the numbers $M$ of maxima and $S$ of saddles satisfy $S=N+M-2$; and a saddle is
 an isthmus of the skeleton exactly when it lies on a loop. Almost surely all critical points are nondegenerate (known in an equivalent form).
 
 \textbf{Critical points.} In a chart where no $a_i$ is at $\infty$, with $p(z)=\prod(z-a_i)$, the critical points of $V$ are the fixed points of the
@@ -113,15 +115,26 @@ bound of Kidambi--Newton, 2000.)
 
 \textbf{Small $N$.} For $N=1$ the skeleton is a single vertex and for $N=2$ it is determined exactly. For $N=3$ both the figure-eight (one vertex with
 two loops) and the theta (two vertices joined by three edges) occur with positive probability, and every skeleton for $N=3$ belongs to an explicit
-list of six embedded maps.
+list of six embedded maps: these two, the digon with a loop, the dumbbell (two vertices with a loop each, joined by an edge), and two maps formed by a
+figure-eight with a pendant edge.
 
-\noindent\emph{Still open:} whether only the figure-eight and the theta occur for $N=3$ (supported by random sampling); the classification for
-$N\ge4$; a lemma excluding persistent saddle connections (Lemma P).
+\textbf{Three points (second pass).} Up to rotations, configurations of three points are parametrized by the open unit ball of $\R^3$, on which
+relabelling and reflection act by a group of order $12$. On a chamber of this group all critical points of $V$ are located explicitly (Theorem~A):
+there are always one maximum and two saddles in fixed regions and, in addition, either no critical point, or one maximum and one saddle, or, on a null
+surface, one degenerate critical point that is not a maximum; the parameters in the chamber with two maxima form a connected open set $\Omega$, on
+which all five critical points are nondegenerate. Building on this, Lemma~P (no saddle connection persists on an open set of configurations) holds for
+$N=3$, so almost every configuration of three points is Morse--Smale; the dumbbell never occurs, so every skeleton for $N=3$ is one of the other five
+maps; and a Morse--Smale configuration with one maximum has the figure-eight as its skeleton. These results are new as far as we can tell; that there
+are three or five critical points in the nondegenerate case also follows from Kidambi's count of the stagnation points of three vortices (1999).
+
+\noindent\emph{Still open:} whether only the figure-eight and the theta occur for $N=3$ (Conjecture~C, supported by random sampling); it would follow
+from Statement~B, which is equivalent to the absence of saddle connections at the parameters in $\Omega$ and is proved near parts of the boundary of
+$\Omega$. The classification for $N\ge4$, where Lemma~P, which would give almost sure Morse--Smale, is also open.
 \end{quote}
 
 Audit record: \texttt{targets/sphere-skeletons/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{Skeletons of gravitational allocation for random points on the sphere}
-(\texttt{paper/sphere-skeletons/main.pdf}; paper final, passed two independent paper audits).
+(\texttt{paper/sphere-skeletons/main.pdf}; version~2, 34~pp., final, passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{HPZ21} N.~Holden, Y.~Peres and A.~Zhai, \emph{Gravitational allocation for uniform points on the sphere}, Ann.\

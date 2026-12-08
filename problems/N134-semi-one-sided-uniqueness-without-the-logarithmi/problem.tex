@@ -25,7 +25,7 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: uncertainty principles for decay in distribution).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717; no arXiv version \cite{N93}. End of Chapter~2, \S2.3 (``The Morgan theorem''), Theorem~2.4 and the remark after it.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- the logarithm is not needed when the large values of $\hat f$ on $\R_-$ lie, up to their $L^2$ tail, in a window of length $O(b)$ (in particular for decreasing pointwise majorants of $|\hat f|$ on $\R_-$) or in boundedly many scales, it can be replaced by $\log\log ab$ when they stay polynomially close to the origin, and Theorem~2.4 holds with every constant $C>64$; no constant $C\le\pi$ can work, and the general question, which reduces to an explicit Tur\'an-type lemma for $H^2$, remains open; paper final --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- the logarithm is not needed when the large values of $\hat f$ on $\R_-$ lie, up to their $L^2$ tail, in a window of length $O(b)$ (in particular for decreasing pointwise majorants of $|\hat f|$ on $\R_-$) or in boundedly many scales, it can be replaced by $\log\log ab$ when they stay polynomially close to the origin, and Theorem~2.4 holds with every constant $C>64$; no constant $C\le\pi$ can work, and the general question reduces to an explicit Tur\'an-type lemma for $H^2$; second pass (verified): this lemma holds for every pattern of low coefficients when the small set contains an arc or a periodic comb of arcs, so the logarithm is also not needed when the large values of $f$ lie, up to an $L^2$-small error, in boundedly many intervals (in particular for pointwise majorants of $|f|$ decreasing in $|x-x_0|$); the general question remains open; paper version~2 final --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -85,11 +85,22 @@ $C>64\kappa\log2+784\log(19600\,q_0^2/\eta)$; in particular no logarithm is need
 whenever $h\in H^2(\mathbb D)$, $\|h\|_2\le1$, at most $n\ge1$ of the Taylor coefficients $\hat h(k)$, $0\le k<N$, are nonzero, and
 $\int_F|h|^2\le\rho^2$ ($0<\rho\le1$) on a set $F\subset\mathbb T$ with $|F|\ge\frac12$. Then the problem has a positive answer, with every constant
 larger than $32\log C/\vartheta$. Calling the set of $k<N$ with $\hat h(k)\ne0$ the head, this statement holds for fixed $n$ (by
-\cite[Lemma~2.5]{N93}), for heads in one block next to $N$, and for heads in boundedly many distance scales; the first open case is the lacunary
-head $\{N-2^j:1\le j\le n\}$.
+\cite[Lemma~2.5]{N93}), for heads in one block next to $N$, for heads in boundedly many distance scales, and, by (5), for every head when $F$
+contains a comb or an arc of length bounded below; for other sets $F$ the first open case is the lacunary head $\{N-2^j:1\le j\le n\}$.
+\item[(5)] \emph{Arcs and combs} (second pass). Let $h$, $n$, $N$ and $\rho$ be as in (4), with any head, and let $\int_F|h|^2\le\rho^2$. If $F$
+contains, up to a null set, a comb $A_{M,\alpha}=\{e^{2\pi is}:\cos2\pi(Ms-\alpha)>0\}$ ($M$ equally spaced arcs of length $\frac1{2M}$; for $M=1$ an
+arc of length $\frac12$), then $|\hat h(N)|\le\sqrt2\cdot51200^n\rho^{1/32}$, independently of $M$. If $F$ contains an arc of length $\ell\in(0,1]$,
+then $|\hat h(N)|\le\sqrt2\,(100\cdot8^{m^2})^n\rho^{1/(8m)}$ with $m=\lceil6/\ell^2\rceil$.
+\item[(6)] \emph{Interval concentration sets} (second pass). Let $\alpha_f^{(q)}(a)$ be defined as $\alpha_f(a)$, but with $E$ restricted to unions of
+at most $q$ intervals. If $\liminf_{a,b\to\infty}e^{Cab}(\alpha_f^{(q)}(a)+\beta_f(b))=0$ for some $C>7.4\cdot10^6q^6$ (for $q=1$, for some
+$C>1.12\cdot10^4$), then $f\equiv0$; there is no condition on the spectral sets. In particular, the problem has a positive answer, with every
+$C>1.12\cdot10^4$, when $\Phi(t)=\varphi(t/2)$ for a non-increasing $\varphi$ with $|f(x)|\le\varphi(|x-x_0|)$ for almost every $x$: for pointwise
+majorants of $f$, as for those of $\hat f$ in (1), the logarithm can be removed.
 \end{itemize}
-The verified statements carry the constants above. The final paper also proves, outside the verified record but with complete proofs checked by
-both paper audits, that $48\log2$ can be lowered to $32$ in (1) and $64$ to $16$ in (2).
+The verified statements carry the constants above. The final paper (version~2) also proves, outside the verified record but with complete proofs
+checked by both paper audits, that $48\log2$ can be lowered to $32$ in (1) and $64$ to $16$ in (2), that (5) holds with the bounds
+$\sqrt2\,(2e)^n\rho^{1/4}$ for a comb and $\sqrt2\,(e/\ell)^n\rho^{\ell/2}$ for an arc of length $\ell$, and that every $C>128\,q\log(2eq)$ works
+in (6).
 
 \emph{Proof in brief.} Nazarov's proof periodizes $f\chi_E$ at a random scale of order $1/a$. This gives $h\in H^2$ with $\|h\|_2\le1$, small in
 $L^2(F)$ for a set $F$ with $|F|\ge\frac12$, whose coefficient at some position $N$ is of order $a^{-1/2}\int_Ef$ and whose coefficients below $N$
@@ -97,20 +108,27 @@ vanish except at $O(ab)$ positions (the head). \cite[Lemma~2.5]{N93} removes the
 produces the factor $\log ab$. If the head is a block of at most $4a\Lambda$ positions just below $N$, Cauchy's estimate on the circle of radius
 $\frac12$ removes it at the cost $2^{4a\Lambda}$; this gives (1). If the head lies in $[0,(1-\eta)N]$, one polynomial $\prod_j(\theta-k_j)$ in the
 Euler operator $\theta=z\frac d{dz}$, conjugated by an outer function, removes $d$ head terms at once at the cost $(C/\eta)^d$; iterating over the
-scales costs about $n\log q$ for $n$ terms in $q$ scales, which gives (3).
+scales costs about $n\log q$ for $n$ terms in $q$ scales, which gives (3). For (5), the outer function that carries the smallness on $F$ in this
+argument is replaced by an entire weight (for a half circle, $e^{-\mu(1+z)^2/8}$ with $\mu=2\log\frac1\rho$), whose derivative is bounded on the
+closed disc; then the stages cost no logarithm, and the substitution $z\mapsto z^M$ passes to combs. In the reduction, $F$ contains an arc of length
+$\frac1{2q}$ when $E$ is a union of at most $q$ intervals, which gives (6).
 
 \emph{Credit.} (1) and its consequences are new as stated but of low novelty: pointwise one-sided analogues are classical (part (B) of Morgan's
 theorem \cite{Mor}, Dzhrbashyan's one-sided theorems \cite[\S2.2]{Hv}, and Demange \cite{Dem}), and the proofs are short modifications of Nazarov's
 argument. (2) only makes the constant of \cite[Theorem~2.4]{N93} explicit and smaller. The Euler-operator lemma and the results that depend on it,
-including (3), are new as far as we can tell. No published improvement of the logarithmic factor is known.
+including (3), are new as far as we can tell. (5) and (6) for $q\ge2$ are new as far as we can tell; (6) for $q=1$ and its consequence for
+pointwise majorants of $f$ are partly known: they follow in a few lines from the Paley--Wiener theorem and Kovrijkine's local Remez inequality
+(2001). No published improvement of the logarithmic factor is known.
 
-\noindent\emph{Still open:} the problem itself; the missing lemma (4); the best constant in (1), which lies in $[\pi,32]$; Nazarov's claim that
-Theorem~2.4 holds with every constant $C>1$; and the removal of the factor $\log\log ab$ in (3).
+\noindent\emph{Still open:} the problem itself; the missing lemma (4) when $F$ contains neither a comb nor an arc of length bounded below, already
+for the lacunary head (no weight continuous on the closed disc helps when the interior of $\mathbb T\setminus F$ is dense, e.g.\ for nowhere dense
+$F$); the best constant in (1), which lies in $[\pi,32]$; Nazarov's claim that Theorem~2.4 holds with every constant $C>1$; and the removal of the
+factor $\log\log ab$ in (3).
 \end{quote}
 
 {\raggedright
 Audit record: \texttt{targets/semi-one-sided/AUDIT.md}.\\
-Paper: \emph{On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem}, \texttt{paper/semi-one-sided/main.pdf} (Curated by Paata Ivanisvili).\par}
+Paper: \emph{On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem}, \texttt{paper/semi-one-sided/main.pdf} (Curated by Paata Ivanisvili; version~2, 21~pp., final, passed two independent paper audits).\par}
 
 \begin{thebibliography}{99}
 \bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
