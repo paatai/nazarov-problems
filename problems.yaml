@@ -2490,12 +2490,12 @@ problems:
   year: 2023
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): two distinct bodies with equal tangent chords have equal rotation numbers p/N with N even and at least 4, and their boundaries meet in at least four components; near a disc of radius sec(pi p/q) with q odd, two distinct such bodies must have many boundary intersections, so uniqueness holds there in finite-dimensional classes; the first-variation kernel is trivial for irrational or odd-denominator rotation numbers (new as far as we can tell). Numerical evidence for a counterexample near the disc of radius sqrt 2: convex pairs K and its quarter rotation (or K and -K) with tangent-chord defect below 1e-13 while the bodies differ by up to 0.78, confirmed independently at 40 digits; an exact solution is not yet proved. Open: the question itself'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): two distinct bodies with equal tangent chords have equal rotation numbers p/N with N even and at least 4, and their boundaries meet in at least four components; near a disc of radius sec(pi p/q) with q odd, two distinct such bodies must have many boundary intersections, so uniqueness holds there in finite-dimensional classes; the first-variation kernel is trivial for irrational or odd-denominator rotation numbers (new as far as we can tell). Rigorous (computer-assisted) near-counterexamples near the disc of radius sqrt 2: an explicit centrally symmetric strictly convex body K (129 cosine coefficients) with 1.3379B in K in 1.498B, at radial distance at least 0.1599 from its quarter rotation, whose tangent-chord function agrees with that of its quarter rotation up to 2.44e-90 (independently re-certified: 2.73e-91), and similar bodies for five further parameters; an exact counterexample is not proved (the remaining step needs a tame right inverse of Nash-Moser type). Open: the question itself'
   openness_file: catalog/openness/D_convex.md
   target: barker-larman-planar
   progress: partial
   result: partial
-  short_title: Planar Barker-Larman problem - rigidity near odd discs, near-counterexamples near the disc of radius sqrt 2
+  short_title: Planar Barker-Larman problem - rigidity near odd discs, rigorous near-counterexamples near the disc of radius sqrt 2
   keywords:
   - Barker-Larman problem
   - convex bodies
@@ -2504,6 +2504,7 @@ problems:
   - rotation number
   - circle diffeomorphisms
   - uniqueness
+  - computer-assisted proof
   recorded: 2026-12-08 13:36 PT
   recorded_commit: 15ba3de
 - id: N117

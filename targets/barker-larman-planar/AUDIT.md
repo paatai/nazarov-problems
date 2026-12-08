@@ -65,4 +65,18 @@ blind to the constructor's scripts (bc-ad39adac…, `blind_reconstruction_phase2
   Prop 10 valid as a conditional result. §3 VALID WITH FIXES: rules out only the fixed-space scheme with a Lipschitz Z₂ bound for the ℓ-form ("whatever A
   is" needs A injective; the "≥ 1" tail claim is heuristic — the ℓ² rows give 2^{−1/2}; the §0 heading overstates). L*₁ description VALID WITH FIXES
   ("Equivalently" → "Alternatively"; Hamilton's Nash–Moser theorem gives no explicit smallness threshold). §0 overstates the numerics for (H_lin).
-- Pending: independent re-certification (bc-ad39adac…).
+- Independent re-certification, level 1 (bc-ad39adac…, `blind_reconstruction_phase2.md`, md5 0049f46f…), finished 15:33 PT, blind to the constructor's
+  scripts: Taylor models in θ with Lagrange remainders on 1609 subintervals of [0, π/4] plus an exact symmetry reduction, done twice (python-flint arb;
+  mpmath iv with own series code), 21 points checked by direct chord computation. The coordinator's brief named the M128 file by mistake (Theorem 3 uses
+  the M256 files); the reconstructor certified both bodies at δ = 0.08: **M256 (Theorem 3): VALID** — strict convexity, 1.3379B ⊂ K ⊂ 1.498B, radial
+  gap ≥ 0.1599, sup_θ|ℓ_K − ℓ_{R_{π/2}K}| ≤ 2.73·10⁻⁹¹ (9× better than the claimed 2.44·10⁻⁹⁰; true value ≥ 2.717·10⁻⁹¹); **M128 (Theorem 2's body):**
+  convexity, inclusions and gap hold, sup ≤ 3.763·10⁻⁵⁸ (Theorem 2 claims ≤ 3.29·10⁻⁵⁷ — consistent), with a node where the defect is ≥ 3.762·10⁻⁵⁸.
+
+## Coordinator's verdict, phase 2 (15:33 PT)
+**VERIFIED (hostile audit + independent re-certification):** **Theorems 2 and 3** [computer-assisted, rigorous] — rigorous ε-counterexamples to the
+planar Barker–Larman problem near √2·B: explicit centrally symmetric strictly convex bodies K ≠ R_{π/2}K (δ = 0.08: 1.3379B ⊂ K ⊂ 1.498B, radial gap
+≥ 0.1599) whose tangent-chord functions agree with those of R_{π/2}K up to 2.44·10⁻⁹⁰ (M256 body; independently ≤ 2.73·10⁻⁹¹) and 3.29·10⁻⁵⁷ (M128
+body; independently ≤ 3.763·10⁻⁵⁸); the other five δ values were reproduced exactly by the hostile audit. **Hostile only:** Proposition 11 (routine
+compactness reduction, for pairs (K, R_{π/2}K) in the stated class), §2 (Props 7–10, with fixes), §3 (rules out only the fixed-space scheme with a
+Lipschitz Z₂ bound for the ℓ-form, with fixes). Lemma L* (an exact counterexample) remains unproved; the remaining step L*₁ needs a tame right inverse
+and a Nash–Moser argument. **N116 stays PARTIAL (modest)**, with the numerical near-counterexamples upgraded to rigorous ones.

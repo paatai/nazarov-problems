@@ -1,0 +1,7 @@
+# sanity_enclosure.py file=../code_A/hp_gn_coeffs_d0.08_M256_rigorous_N600.txt h=2^-12 N=31
+theta=0.000244140625: ball r_30 = [+/- 0.520], point r_30(center) = [0.051345752 +/- 3.92e-10]
+theta=0.38037109375: ball r_30 = [+/- 4.27], point r_30(center) = [-0.29686915 +/- 2.53e-9]
+theta=0.770263671875: ball r_30 = [+/- 19.4], point r_30(center) = [0.82041355 +/- 4.48e-9]
+theta=1.9: ball r_30 = [+/- 2.08e+3], point r_30(center) = [-271.42877 +/- 3.58e-6]
+theta=-0.7: ball r_30 = [+/- 38.7], point r_30(center) = [0.90781139 +/- 2.29e-9]
+tested 2635 (point, coefficient) pairs, 0 outside the ball enclosure
