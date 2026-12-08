@@ -1,0 +1,9 @@
+degree 50: max|p-g| on grid = 0.0428 (need < c/8 = 0.0625)
+d = 50, H = 1.5306, L = 37.4860, delta = 1/(L d) = 5.335e-04
+max |v - p| = 0.0315 (<= H^2/L = 0.0625); max |v - g| = 0.0470 (need < c/4)
+max_[0,1] v = -0.2078 (< 0 means u < 0)
+max_[0,a] v = -1.5088 (< -1 means [0,a] in E)
+min_[2a,1] v = -0.2724 (> -c means {u <= -c delta} in [0,2a))
+|E| ~ 0.07069, |{u <= -c delta}| ~ 0.08930 (a = 0.05, 2a = 0.1)
+number of zeros = 50, min distance of zeros to [0,1] = 8.656e-03
+root representation vs direct formula: max difference at 41 points = 2.58e-15 (compare delta = 5.34e-04)
