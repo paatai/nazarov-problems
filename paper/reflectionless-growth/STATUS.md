@@ -1,7 +1,7 @@
 # Status — paper/reflectionless-growth
 
-**Current: version 2, revision 1 (2026-12-08), see "# Version 2" at the end of this file. Version 2: awaiting confirmation
-of revision 1 by both paper auditors.** Everything between this paragraph and "# Version 2" is the version-1 record,
+**Current: version 2, revision 1 (2026-12-08), see "# Version 2" at the end of this file. Version 2 FINAL
+(10:10 PT; both confirmations of revision 1 PASS).** Everything between this paragraph and "# Version 2" is the version-1 record,
 unchanged.
 
 - Target: reflectionless-growth (P104-Q3; problem N055).
@@ -540,6 +540,6 @@ the following passages, all checked by audit 1 and found correct:
 Audit 1 also confirms that the statement "§§2–8: … three changes and nothing else" is exact.
 
 ## Status
-**Version 2: awaiting confirmation of revision 1 by both paper auditors.**
+**Version 2 FINAL** (see the status paragraph above; both confirmations of revision 1 PASS). (History) **Version 2: awaiting confirmation of revision 1 by both paper auditors.**
 
 (History) Version 2 was awaiting two independent paper audits; both returned PASS WITH FIXES.

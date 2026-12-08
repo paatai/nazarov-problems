@@ -215,10 +215,38 @@ These are independent of the shipped scripts (written from the text of the paper
   So E_k(f_0) = c E_k(u) is of exact order k^{-2 alpha}, as Proposition C(a) states, with constants bounded
   away from 0 and infinity already from k = 2. The identity Delta^2_h f_0(1/2 - h) = 2 c h^{2 alpha} used in the
   sign argument is reproduced to all printed digits for h = 0.25, 0.1, 0.001.
-- **One-bump barrier inequalities** (`barriers_check.py`, output `barriers_check_out.txt`): exact
-  hypergeometric laws H_{2n,n}(k, .) (windowed at 40 standard deviations for large n) and exact binomial
-  laws, all k, centres xi in {0.5, 0.3, 0.05}; C_s replaced by numerical lower estimates, which only enlarges
-  c_* and makes the test harder. Results: see the end of this section (run in progress when this was written).
+- **One-bump barrier inequalities, at the constants of the proof** (`barriers_check.py`, output
+  `barriers_check_out.txt`, 7.7 min). Exact hypergeometric laws H_{2n,n}(k, .) (windowed at 40 standard
+  deviations when the support exceeds 4000 points) and exact binomial laws; about 180 values of k per n
+  (all k near 0 and 2n, 60 equally spaced, the centre), eight centres xi (0.25, 0.4, 0.5, 0.6, 0.75 and three
+  random); theta = theta_0(beta) computed from the [BF, Lemma 6.1] formulas (32768, 69789, 65536 for
+  beta = 2, 3, 4); C_s replaced by numerical lower estimates, which only enlarges c_* and makes the
+  test harder; w = n^{-1/2}/c_*, the smallest width the proof allows; n = 2, 4, ..., 1024, 2^14, 2^17.
+  - Step 2(a) minimal relative margin LHS/RHS - 1: 1.133, 0.956, 1.286 (beta = 2, 3, 4); Step 2(b): 4.33, 2.82,
+    4.33. Positive, as required. Because c_* ~ 1e-7 to 1e-9, this w exceeds 1 for all tested n, so this run
+    mainly tests the barrier phi_n; the width dependence is tested in the next item.
+  - Step 4 (unresolved, decreasing heights), n = 2, ..., 1024, xi in {0, 0.05, 0.3, 0.5, three random}:
+    consistency margin positive for alpha = 0.1, 0.25, 0.5, 0.9, 1.5, 3, both with c_0 from the first two terms
+    (smallest margin 0.0345 at alpha = 0.1, c_0 = 14.68) and with the 1/c_* term; (S1) B_n Phi_n >= Phi_n/2 with
+    margin >= 0.85. Note that alpha = 0.1 is not tested in the paper.
+- **Width threshold of Step 2(a)** (`width_threshold.py`, output `width_threshold_out.txt`): all k, n in
+  {4, 16, 64, 256, 1024}, xi in {0.5, 0.3, 0.05}, w = n^{-1/2}/c. Minimal relative margins:
+  - theta = theta_0: beta = 2: +1.078, +0.571, +0.071, -0.332 for c = 1, 2, 4, 8; beta = 3: +1.722, +0.876, +0.158,
+    -0.336; beta = 4: +0.697, +0.091, -0.366, -0.647 for c = 1, 2, 4, 8.
+  - theta = 1: +0.049 / +0.060 / +0.060 at c = 1 for beta = 2, 3, 4, negative at c = 2.
+  This reproduces Sec. 6 exactly ("c = 4, 4, 2 for beta = 2, 3, 4 and theta = theta_0(beta), and c = 1 for
+  theta = 1"); the proof's c_* is far below these thresholds.
+- **Step 4 over all k on the paper's grid** (`step4_full.py`, output `step4_full_out.txt`): with
+  c_0 = max{beta/2, beta/(4(1 - 2^{-alpha/2}))}, my minimal margins LHS/RHS - 1 are 0.0863, 0.1727, 0.3155,
+  0.6097, 1.7207 for alpha = 0.25, 0.5, 0.9, 1.5, 3. The paper's numbers 0.079, 0.145, 0.231, 0.363, 0.608 are these
+  times 2^{-alpha/2} (0.0791, 0.1452, 0.2310, 0.3625, 0.6084): the shipped script normalizes by
+  K((x - xi) sqrt(2n)/c_0) instead of by the right side (its header says so). The least working c_0 by
+  bisection: 1.167, 0.750, 0.466, 0.473, 0.322, which matches the paper's 1.17, 0.75, 0.47, 0.47, 0.32. See
+  optional O2.
+
+Conclusion of D: every numerical claim of Sec. 6 that I re-computed independently (Step 2(a) thresholds,
+Step 4 margins and c_0 thresholds, the order of E_k for the cusp) is reproduced; the barrier inequalities
+also hold at the actual constants of the proof on the tested range.
 
 ## E. Name scan (writing rule)
 
