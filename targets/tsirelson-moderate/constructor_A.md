@@ -1,4 +1,4 @@
-STATUS (2026-12-08, constructor A, IN PROGRESS: §0–§3 written; §4–§7 being added): claims a full proof of S1 and S1' of NOTE.md. All claims [proved] here are audit pending.
+STATUS (2026-12-08, constructor A, complete for this pass): claims full proofs of S1 (Theorem 2) and S1' (Theorem 1) of NOTE.md, plus the boundary-regime Corollary 3. All [proved] claims are audit pending; literature check pending.
 
 # Constructor A — N077 (P067-Q7): Tsirelson's moderate deviations under t/r → 0
 
@@ -18,12 +18,13 @@ relation between $\lambda$ and $r$, i.e. Tsirelson V (1.5) without "$\lambda\log
 **Theorem 2 (answer to P067-Q7).** [proved] For every function $t=t(r)>0$ with $t(r)/r\to0$ as $r\to\infty$,
 $$\log\mathbb P\bigl\{r\,\bar n(r,h)>t\sigma\|\Delta h\|_2\bigr\}=(1+o(1))\log\bar\Phi(t),\qquad
 \log\mathbb P\bigl\{r\,\bar n(r,h)<-t\sigma\|\Delta h\|_2\bigr\}=(1+o(1))\log\bar\Phi(t).$$
-So in Theorem 1.4 of the ICM survey the assumption $t\log^2r/r\to0$ can be replaced by $t/r\to0$.
+So in Theorem 1.4 of the ICM survey the assumption $t\log^2r/r\to0$ can be replaced by $t/r\to0$. This also answers Problem 7.4
+("The intermediate range") of `paper/gef-deviations` (TeX l. 746–748) affirmatively.
 
 **Corollary 3 (the boundary regime $t=\kappa r$).** [proved] With $c_\pm(\kappa)=\liminf_r r^{-2}(-\log\mathbb P\{\pm Z_r>\kappa r\})$ and
 $C_\pm(\kappa)=\limsup_r r^{-2}(-\log\mathbb P\{\pm Z_r>\kappa r\})$: $\lim_{\kappa\downarrow0}c_\pm(\kappa)/\kappa^2=\lim_{\kappa\downarrow0}C_\pm(\kappa)/\kappa^2=\frac12$.
 In the units of `paper/gef-deviations` ($\mathbb P\{\pm r\bar n>\kappa r\}$) the constants are $\sim\kappa^2/(2\sigma^2\|\Delta h\|_2^2)$; this
-removes the factor $\log(e/\kappa)$ in Theorem 1.1(b) there (listed as open in its §7).
+removes the factor $\log(e/\kappa)$ in Theorem 1.1(b) there and answers its Problem 7.2 ("Small $\kappa$", TeX l. 738–740) affirmatively.
 
 **Strategy (why no logarithm appears).** Bernstein blocks of side $L=\lambda^{-1/2}$ separated by corridors of width
 $w=\sqrt{24\log(1/\lambda)}$. Three ingredients, all uniform in $r$:
@@ -181,3 +182,180 @@ $x$-derivative is $4(L-2x)\le4L$, so $\int_{Q'_k}2\pi e^{-(d+w/2)^2/2}\le8\pi L\
 The same argument works for $e^{-|y|^2}$ (with $\pi e^{-\rho^2}\le2\pi e^{-\rho^2/2}$). The frame $Q_k\setminus Q'_k$ is a union of four
 $L\times\frac w2$ rectangles, each meeting a lattice $y+\ell\mathbb Z^2$ in at most $(\frac L\ell+1)(\frac w{2\ell}+1)\le\frac{2L}\ell\cdot\frac{w+2\ell}{2\ell}$ points; and
 $Q'_k$ has side $\le L$, so it contains at most $(\frac L\ell+1)^2\le4L^2/\ell^2$ lattice points. ∎
+
+**Lemma 7 (cubic Taylor remainder).** [proved] Let $Y$ be a real random variable with $\mathbb Ee^{a|Y|}\le c$ for some $a>0$ (so $c\ge1$),
+and $\Lambda(\mu)=\log\mathbb Ee^{\mu Y}$. Then for $|\mu|\le a/4$: $\ |\Lambda(\mu)-\mu\,\mathbb EY-\frac{\mu^2}2\operatorname{Var}Y|\le4.3\,c^{5/4}(|\mu|/a)^3$.
+
+*Proof.* $\Lambda$ is $C^\infty$ on $(-a,a)$ and $\Lambda'''(\mu)$ is the third central moment of $Y$ under the tilted law $\mathbb P_\mu$
+($d\mathbb P_\mu\propto e^{\mu Y}d\mathbb P$), so $|\Lambda'''(\mu)|\le8\,\mathbb E_\mu|Y|^3$. For $|\mu|\le a/4$: $\mathbb E|Y|^3e^{\mu Y}\le\sup_{x\ge0}x^3e^{-3ax/4}\cdot\mathbb Ee^{a|Y|}\le(\frac4{ae})^3c$,
+and $\mathbb Ee^{\mu Y}\ge e^{\mu\mathbb EY}\ge e^{-\frac a4\mathbb E|Y|}\ge c^{-1/4}$ (Jensen twice). So $|\Lambda'''|\le8(4/e)^3c^{5/4}a^{-3}\le25.5\,c^{5/4}a^{-3}$; Taylor's formula
+with Lagrange remainder ($\Lambda(0)=0$, $\Lambda'(0)=\mathbb EY$, $\Lambda''(0)=\operatorname{Var}Y$) gives the claim. ∎
+
+## 4. Proof of Theorem 1
+
+Replacing $h$ by $-h$ changes $X_r$ into $-X_r$ and leaves $V_r,s_h,G,R_0$ unchanged, so we take $\lambda>0$. Write $\Lambda_r(\lambda)=\log\mathbb Ee^{\lambda X_r}$
+(finite by Lemma 3(a) for small $\lambda$).
+
+**Parameters.** For $0<\lambda<1$:
+$$\varepsilon=\lambda,\quad \ell=\sqrt{6\log(1/\lambda)},\quad w=2\ell,\quad L=\lambda^{-1/2},\quad \delta=\lambda^{1/8},\quad p=1+\delta,\quad q=\tfrac{1+\delta}\delta .$$
+Then $\varepsilon_\ell\le4.05\lambda^3$ (F5) and $e^{-w^2/2}=\lambda^{12}$; also $1/p+1/q=1$, $q\le2\lambda^{-1/8}$, $p\le2$. Fix $\lambda_0=\lambda_0(h)\in(0,e^{-2}]$ such
+that for $0<\lambda\le\lambda_0$: $\ell\ge3$, $4\ell\le L$, and
+(V1) $2q\lambda\ell^2G\le\frac12$; (V2) $2\lambda G\le\frac1{16}$; (V3) $\ell G/L\le\frac12$; (V4) $16\lambda^{1/2}\ell\le1$;
+(V5) $12\varepsilon_\ell L^2/\ell^2+2\varepsilon_\ell LG/\ell\le\frac12$ and $12\varepsilon_\ell L^2/\ell^2+4LG\lambda^2(\log\frac1\lambda+2.1)/\ell\le\frac12$.
+(All left sides tend to $0$ as $\lambda\to0$: they are $O(\lambda^{7/8}\log\frac1\lambda)$, $O(\lambda)$, $O(\lambda^{1/2}\log^{1/2}\frac1\lambda)$, $O(\lambda^{1/2}\log^{1/2}\frac1\lambda)$, $O(\lambda^{3/2}\log^{1/2}\frac1\lambda)$.)
+
+Constants: $C_1:=\pi(R_0+\sqrt2)^2$; $c_4:=2\exp(\frac{\zeta(2)G^2+1}2)$; $r_0$ from (F4).
+
+### 4.1 Regime I: $r\ge\max(r_0,L)$
+
+**Blocks.** $Q_k=Lk+[0,L)^2$, $Q'_k=Lk+[\frac w2,L-\frac w2]^2$, $\mathcal B=\{k:Q_k\cap D(0,R_0r)\ne\emptyset\}$, $n_B=|\mathcal B|$. A square of diameter $\sqrt2L$
+meeting $D(0,R_0r)$ lies in $D(0,R_0r+\sqrt2L)$, so $n_B\le\pi(R_0r+\sqrt2L)^2/L^2\le C_1r^2/L^2$. Put $A_C=\bigcup_{k\in\mathcal B}(Q_k\setminus Q'_k)$ and
+$$X_k=X_{g1_{Q'_k}},\quad R_k=R^\varepsilon_{g1_{Q'_k}},\quad X^\varepsilon_k=X_k-R_k=\int_{Q'_k}g\,(\psi_\varepsilon(\hat F)+\tfrac\gamma2),\quad X_C=X_{g1_{A_C}},\quad R_B=\sum_kR_k .$$
+Since $\operatorname{supp}g\subset D(0,R_0r)\subset\bigcup_{k\in\mathcal B}Q_k$: $X_r=\mathcal A+\mathcal R$ with $\mathcal A:=\sum_{k\in\mathcal B}X^\varepsilon_k$, $\mathcal R:=X_C+R_B$.
+Let $\Lambda_k(\mu)=\log\mathbb Ee^{\mu X^\varepsilon_k}$, $m_k=\mathbb EX^\varepsilon_k$, $v_k=\operatorname{Var}X^\varepsilon_k$.
+*Counting* (Lemma 6, $r\ge L\ge\ell$): $N_\ell(A_C)\le n_B\cdot4L(w+2\ell)/\ell^2=16n_BL/\ell\le16C_1r^2/(L\ell)$;
+$N_\ell(D(0,R_0r))\le\pi(R_0r+\sqrt2\ell)^2/\ell^2\le C_1r^2/\ell^2$; $N_\ell(Q'_k)\le4L^2/\ell^2$; $m(A_C)\le2Lw\,n_B\le2C_1r^2w/L$.
+
+**Hölder splitting.** For any random variables with finite exponential moments and $\frac1p+\frac1q=1$, $\delta=p-1$:
+$$\Lambda_r(\lambda)\le\tfrac1p\log\mathbb Ee^{p\lambda\mathcal A}+\tfrac1q\log\mathbb Ee^{q\lambda\mathcal R},\qquad
+\Lambda_r(\lambda)\ge p\log\mathbb Ee^{(\lambda/p)\mathcal A}-\delta\log\mathbb Ee^{-(\lambda/\delta)\mathcal R}. \tag{4.1}$$
+(The second: Hölder gives $\mathbb Ee^{\mu\mathcal A}=\mathbb E[e^{\mu X_r}e^{-\mu\mathcal R}]\le(\mathbb Ee^{p\mu X_r})^{1/p}(\mathbb Ee^{-q\mu\mathcal R})^{1/q}$; put $\mu=\lambda/p$, multiply by $p$,
+and use $p/q=\delta$, $q/p=1/\delta$.)
+
+**(E1) The remainder $\mathcal R$.** By Cauchy–Schwarz, $\frac1q\log\mathbb Ee^{q\lambda\mathcal R}\le\frac1{2q}[\log\mathbb Ee^{2q\lambda X_C}+\log\mathbb Ee^{2q\lambda R_B}]$.
+Lemma 3(a) with $\theta=2q\lambda$, $f=g1_{A_C}$, $M=G$ (valid by (V1)) and the counting bound:
+$$\tfrac1{2q}\log\mathbb Ee^{2q\lambda X_C}\le\tfrac{8C_1r^2}{L\ell}\Bigl[\tfrac{3\varepsilon_\ell}q+\zeta(2)q\lambda^2\ell^4G^2+\varepsilon_\ell\lambda\ell^2G\Bigr]\le\lambda^2r^2\,\eta_1,\quad
+\eta_1:=8C_1\Bigl[\tfrac{12.15\lambda^{3/2}}\ell+2\zeta(2)G^2\lambda^{3/8}\ell^3+4.05\lambda^{5/2}\ell G\Bigr].$$
+Lemma 3(b) with $\theta=2q\lambda$, $f=g1_{\cup Q'_k}$ (supported in $D(0,R_0r)$), $M=G$, $\varepsilon=\lambda$ (valid by (V1)):
+$$\tfrac1{2q}\log\mathbb Ee^{2q\lambda R_B}\le\tfrac{C_1r^2}{2q\ell^2}\bigl[3\varepsilon_\ell+2q\lambda\ell^2G\lambda^2(\log\tfrac1\lambda+2.1)\bigr]\le\lambda^2r^2\eta_2,\quad
+\eta_2:=C_1\bigl[6.1\lambda/\ell^2+G\lambda(\log\tfrac1\lambda+2.1)\bigr].$$
+So $\frac1q\log\mathbb Ee^{q\lambda\mathcal R}\le\lambda^2r^2(\eta_1+\eta_2)$. For the lower bound, $\delta\log\mathbb Ee^{-(\lambda/\delta)\mathcal R}\le\frac\delta2[\log\mathbb Ee^{-(2\lambda/\delta)X_C}+\log\mathbb Ee^{-(2\lambda/\delta)R_B}]$;
+Lemma 3 holds for $\theta$ of either sign, its bounds increase with $|\theta|$, $2\lambda/\delta\le2q\lambda$, and $\frac\delta2=\frac1{2(q-1)}\le\frac1q$; hence
+$\delta\log\mathbb Ee^{-(\lambda/\delta)\mathcal R}\le2\lambda^2r^2(\eta_1+\eta_2)$.
+
+**(E2) Decoupling.** Lemma 5 with $f_k=g|_{Q'_k}$, $M=G$, $\varepsilon=\lambda$, and $\mu\in\{p\lambda,\lambda/p\}$ ($|\mu|G\le2\lambda G\le\frac1{16}$ by (V2)), together with
+Lemma 6 ($I\le n_B8\pi L\lambda^{12}/w$):
+$|\log\mathbb Ee^{\mu\mathcal A}-\sum_k\Lambda_k(\mu)|\le\frac{\mu^2G^2}{4\lambda^2}\cdot\frac{8\pi C_1r^2\lambda^{12}}{Lw}$. Hence
+$\frac1p|\log\mathbb Ee^{p\lambda\mathcal A}-\sum_k\Lambda_k(p\lambda)|\le\lambda^2r^2\eta_3$ and $p|\log\mathbb Ee^{(\lambda/p)\mathcal A}-\sum_k\Lambda_k(\lambda/p)|\le\lambda^2r^2\eta_3$, with $\eta_3:=4\pi G^2C_1\lambda^{10}/(Lw)$.
+
+**(E3) Cubic terms.** Let $a=1/(2L\ell)$. By Cauchy–Schwarz, $\mathbb Ee^{\pm aX^\varepsilon_k}\le(\mathbb Ee^{\pm X_k/(L\ell)})^{1/2}(\mathbb Ee^{\mp R_k/(L\ell)})^{1/2}$. Lemma 3(a) with
+$\theta=\pm1/(L\ell)$, $N\le4L^2/\ell^2$ (valid by (V3)) gives $\log\mathbb Ee^{\pm X_k/(L\ell)}\le12\varepsilon_\ell L^2/\ell^2+\zeta(2)G^2+2\varepsilon_\ell LG/\ell\le\zeta(2)G^2+\frac12$, and
+Lemma 3(b) gives $\log\mathbb Ee^{\mp R_k/(L\ell)}\le12\varepsilon_\ell L^2/\ell^2+4LG\lambda^2(\log\frac1\lambda+2.1)/\ell\le\frac12$ (both by (V5)). So
+$\mathbb Ee^{a|X^\varepsilon_k|}\le c_4$. For $\mu\in\{p\lambda,\lambda/p\}$ we have $|\mu|\le2\lambda\le a/4$ by (V4), and Lemma 7 gives
+$|\Lambda_k(\mu)-\mu m_k-\frac{\mu^2}2v_k|\le4.3c_4^{5/4}(2|\mu|L\ell)^3$. Summing over $n_B\le C_1r^2/L^2$ blocks, with $L=\lambda^{-1/2}$:
+$$\tfrac1p\sum_k|\Lambda_k(p\lambda)-p\lambda m_k-\tfrac{p^2\lambda^2}2v_k|\le\lambda^2r^2\eta_4,\quad p\sum_k|\Lambda_k(\tfrac\lambda p)-\tfrac\lambda pm_k-\tfrac{\lambda^2}{2p^2}v_k|\le\lambda^2r^2\eta_4,\quad\eta_4:=138\,c_4^{5/4}C_1\lambda^{1/2}\ell^3 .$$
+
+**(E4) Means.** By Lemma 4(c), $m_k=\mathbb EX_k-\mathbb ER_k=\frac{c_\varepsilon}2\int_{Q'_k}g$. As $\int g=r^2\int\Delta h=0$, $\sum_km_k=-\frac{c_\varepsilon}2\int_{A_C}g$, so by Lemma 1(a)
+$|\lambda\sum_km_k|\le\lambda\frac{c_\varepsilon}2G\,m(A_C)\le\lambda^2r^2\eta_5$, $\eta_5:=(2\log\frac1\lambda+2)GC_1w\lambda^{3/2}$.
+
+**(E5) Variances.** Let $X_{\mathcal B}=\sum_kX_k$, so $X_r=X_{\mathcal B}+X_C$. By Lemma 4(a): $\operatorname{Var}X_{\mathcal B}\le G^2\sigma_X^2\pi R_0^2r^2$ and $\operatorname{Var}X_C\le G^2\sigma_X^2m(A_C)$;
+hence $|V_r-\operatorname{Var}X_{\mathcal B}|\le2\sqrt{\operatorname{Var}X_{\mathcal B}\operatorname{Var}X_C}+\operatorname{Var}X_C\le r^2G^2\sigma_X^2[2\sqrt{2\pi R_0^2C_1w/L}+2C_1w/L]$. By (F3) and Lemma 6 (with
+$e^{-|z-w|^2}$), $|\operatorname{Var}X_{\mathcal B}-\sum_k\operatorname{Var}X_k|\le G^2\frac{\pi^2}{24}\sum_{k\ne k'}\iint_{Q'_k\times Q'_{k'}}e^{-|z-w|^2}\le r^2G^2\frac{\pi^3}3C_1\lambda^{12}/(Lw)$. By Lemma 4(a),(b),
+$|v_k-\operatorname{Var}X_k|\le2\sqrt{\operatorname{Var}X_k\operatorname{Var}R_k}+\operatorname{Var}R_k\le G^2L^2(6\sigma_X\lambda+8\lambda^2)$. Altogether $|\sum_kv_k-V_r|\le r^2\eta_6$ with
+$$\eta_6:=G^2\sigma_X^2\bigl[2\sqrt{2\pi R_0^2C_1w/L}+2C_1w/L\bigr]+\tfrac{\pi^3}3G^2C_1\lambda^{12}/(Lw)+C_1G^2(6\sigma_X\lambda+8\lambda^2).$$
+
+**Assembly.** From (4.1), (E1)–(E5), and $V_r\ge\frac12s_h^2r^2$:
+$$\Lambda_r(\lambda)\le\lambda\sum m_k+\tfrac{p\lambda^2}2\sum v_k+\lambda^2r^2(\eta_1+\eta_2+\eta_3+\eta_4)\le\tfrac{p\lambda^2}2V_r+\lambda^2r^2(\eta_1+\dots+\eta_5+\eta_6),$$
+$$\Lambda_r(\lambda)\ge\lambda\sum m_k+\tfrac{\lambda^2}{2p}\sum v_k-\lambda^2r^2(2\eta_1+2\eta_2+\eta_3+\eta_4)\ge\tfrac{\lambda^2}{2p}V_r-\lambda^2r^2(2\eta_1+2\eta_2+\eta_3+\eta_4+\eta_5+\eta_6).$$
+Dividing by $\frac{\lambda^2}2V_r\ge\frac{\lambda^2}4s_h^2r^2$, and using $p\le1+\delta$, $1/p\ge1-\delta$:
+$$\Bigl|\frac{\Lambda_r(\lambda)}{\frac{\lambda^2}2V_r}-1\Bigr|\le\eta_I(\lambda):=\lambda^{1/8}+\frac8{s_h^2}\sum_{i=1}^6\eta_i(\lambda)\qquad(0<\lambda\le\lambda_0,\ r\ge\max(r_0,\lambda^{-1/2})). \tag{4.2}$$
+Each $\eta_i(\lambda)\to0$ as $\lambda\to0$, at the polynomial rates $\eta_1=O(\lambda^{3/8}\log^{3/2}\frac1\lambda)$, $\eta_2=O(\lambda\log\frac1\lambda)$, $\eta_3=O(\lambda^{21/2})$,
+$\eta_4=O(\lambda^{1/2}\log^{3/2}\frac1\lambda)$, $\eta_5=O(\lambda^{3/2}\log^{3/2}\frac1\lambda)$, $\eta_6=O(\lambda^{1/4}\log^{1/4}\frac1\lambda)$. **Nothing depends on $r$.** [proved]
+
+### 4.2 Regime II: $r<\lambda^{-1/2}$ (i.e. $0<\lambda<r^{-2}$)
+
+Let $\ell'=\sqrt{6\log r}$ and $a=1/(2r\ell')$; let $r_0'\ge r_0$ be such that for $r\ge r_0'$: $\ell'\ge3$, $r\ge8\ell'$, $\ell'G/r\le\frac12$, and
+$3C_1\varepsilon_{\ell'}r^2/\ell'^2+C_1\varepsilon_{\ell'}Gr/(2\ell')\le1$. Lemma 3(a) with $\theta=\pm1/(r\ell')$,
+$f=g$, $A=D(0,R_0r)$, $N\le C_1r^2/\ell'^2$ ($\varepsilon_{\ell'}\le4.05r^{-3}$) gives $\log\mathbb Ee^{\pm X_r/(r\ell')}\le\frac{\zeta(2)}4C_1G^2+1$; so
+$\mathbb Ee^{a|X_r|}\le c_5:=2\exp(\frac{\zeta(2)}8C_1G^2+\frac12)$. Since $\lambda<r^{-2}\le a/4$ (as $r\ge8\ell'$), Lemma 7 with $\mathbb EX_r=0$ gives
+$$\Bigl|\frac{\Lambda_r(\lambda)}{\frac{\lambda^2}2V_r}-1\Bigr|\le\frac{4.3c_5^{5/4}(2\lambda r\ell')^3}{\frac{\lambda^2}4s_h^2r^2}=\frac{138\,c_5^{5/4}\lambda r\ell'^3}{s_h^2}\le\eta_{II}(r):=\frac{138\,c_5^{5/4}(6\log r)^{3/2}}{s_h^2\,r}. \tag{4.3}$$
+
+### 4.3 Conclusion
+
+Given $\eta>0$ choose $\lambda_1\le\lambda_0$ with $\eta_I\le\eta$ on $(0,\lambda_1]$, and $r_1\ge r_0'$ with $\eta_{II}\le\eta$ on $[r_1,\infty)$. For $r\ge r_1$ and $0<\lambda\le\lambda_1$, either
+$r\ge\lambda^{-1/2}$ and (4.2) applies, or $r<\lambda^{-1/2}$ and (4.3) applies. This proves Theorem 1. [proved] ∎
+
+*Remark (rate).* The proof gives $|\Lambda_r(\lambda)/(\frac{\lambda^2}2V_r)-1|\le C_h(\lambda^{1/8}+r^{-1}\log^{3/2}r)$ for $0<|\lambda|\le\lambda_0$, $r\ge r_0'$; the exponent $1/8$
+comes from balancing the Hölder loss $\delta$ against the corridor term $\eta_1\sim q\lambda^{1/2}$ and was not optimized. [proved]
+
+## 5. Proof of Theorem 2 (the MDP under $t/r\to0$)
+
+The events are $\{Z_r>t\}$ and $\{Z_r<-t\}$; the second is the first for $-h$ ($Z_r(-h)=-Z_r(h)$, $s_{-h}=s_h$), so we treat $\{Z_r>t\}$.
+Let $t=t(r)>0$ with $t/r\to0$. It suffices to show that every sequence $r_n\to\infty$ has a subsequence along which
+$\log\mathbb P\{Z_{r_n}>t_n\}/\log\bar\Phi(t_n)\to1$ ($t_n=t(r_n)$). Pass to a subsequence with $t_n\to t_\infty\in[0,\infty]$.
+
+*Case $t_\infty<\infty$ (CLT).* For fixed $\theta\in\mathbb R$, $\lambda=\theta/(s_hr)\to0$, so Theorem 1 and $V_r/(s_h^2r^2)\to1$ give
+$\log\mathbb Ee^{\theta Z_r}=\Lambda_r(\lambda)=\frac{\lambda^2}2V_r(1+o(1))\to\frac{\theta^2}2$. By Curtiss's theorem $Z_r\Rightarrow N(0,1)$, and by Pólya
+$\sup_x|\mathbb P\{Z_r>x\}-\bar\Phi(x)|\to0$. As $\bar\Phi(t_n)\to\bar\Phi(t_\infty)\in(0,\frac12]$, $\log\mathbb P\{Z_{r_n}>t_n\}-\log\bar\Phi(t_n)\to0$, and $|\log\bar\Phi(t_n)|\ge\log2$; the
+ratio tends to $1$.
+
+*Case $t_\infty=\infty$ (Gärtner–Ellis at speed $t_n^2$).* Let $W_n=Z_{r_n}/t_n$. For $\theta\ne0$,
+$t_n^{-2}\log\mathbb Ee^{\theta t_n^2W_n}=t_n^{-2}\Lambda_{r_n}(\lambda_n)$ with $\lambda_n=\theta t_n/(s_hr_n)\to0$ **because $t_n/r_n\to0$**; Theorem 1 (which needs no relation between
+$\lambda_n$ and $r_n$) gives $t_n^{-2}\Lambda_{r_n}(\lambda_n)=\frac{\theta^2}2\frac{V_{r_n}}{s_h^2r_n^2}(1+o(1))\to\frac{\theta^2}2$. By (F9) $(W_n)$ satisfies the LDP with speed $t_n^2$ and
+rate $x^2/2$, so $\lim t_n^{-2}\log\mathbb P\{W_n>1\}=-\frac12$ (upper bound for $[1,\infty)$, lower bound for $(1,\infty)$). Since
+$\log\bar\Phi(t)=-\frac{t^2}2(1+o(1))$ as $t\to\infty$, the ratio tends to $1$. ∎ [proved]
+
+*Uniform form.* Equivalently: for every $\eta>0$ there are $c_\eta>0$, $r_\eta$ with
+$|\log\mathbb P\{\pm Z_r>t\}/\log\bar\Phi(t)-1|\le\eta$ for all $r\ge r_\eta$ and all $0<t\le c_\eta r$ (otherwise pick $r_n\to\infty$, $t_n\le r_n/n$ violating it, and apply the above to
+any function $t(\cdot)$ through these points). [proved]
+
+*Sharpness.* For $t=Kr$ with $K$ large the Gaussian asymptotics fail (`paper/gef-deviations` Corollary 1.4), so "$t=o(r)$" is the
+natural range; Corollary 3 shows the Gaussian constant is still asymptotically correct as $t/r=\kappa\to0$ in the boundary regime.
+
+## 6. Proof of Corollary 3 ($t=\kappa r$, $\kappa\to0$)
+
+Fix $\eta\in(0,10^{-4})$. By Theorem 1 and (F4) there are $\lambda_1>0$, $r_1$ such that, with $\eta'=3\eta$,
+$$(1-\eta')\tfrac{\lambda^2}2s_h^2r^2\le\Lambda_r(\lambda)\le(1+\eta')\tfrac{\lambda^2}2s_h^2r^2\qquad(r\ge r_1,\ 0<\lambda\le\lambda_1). \tag{6.1}$$
+$\{Z_r>\kappa r\}=\{X_r>\kappa s_hr^2\}$.
+*Upper bound for the probability.* If $\kappa\le s_h\lambda_1$, Chernoff with $\lambda=\kappa/s_h$ gives
+$\log\mathbb P\{X_r>\kappa s_hr^2\}\le-\kappa^2r^2+(1+\eta')\frac{\kappa^2r^2}2$, so $c_+(\kappa)\ge(1-\eta')\frac{\kappa^2}2$.
+*Lower bound.* Let $\tau=4\sqrt{\eta'}\ (<1)$, $\lambda=(1+\tau)\kappa/s_h$, $\mu=\tau\kappa/s_h$, $a=\kappa s_hr^2$, $b=(1+3\tau)\kappa s_hr^2$, and assume
+$(1+2\tau)\kappa\le s_h\lambda_1$. Let $d\mathbb Q=e^{\lambda X_r-\Lambda_r(\lambda)}d\mathbb P$. By Chebyshev's exponential inequality and (6.1),
+$$\log\mathbb Q\{X_r\le a\}\le\mu a+\Lambda_r(\lambda-\mu)-\Lambda_r(\lambda)\le\kappa^2r^2\Bigl[\tau+\tfrac12\bigl((1+\eta')-(1-\eta')(1+\tau)^2\bigr)\Bigr]\le\kappa^2r^2\bigl[-\tfrac{\tau^2}2+\tfrac52\eta'\bigr]=-5.5\eta'\kappa^2r^2,$$
+$$\log\mathbb Q\{X_r>b\}\le-\mu b+\Lambda_r(\lambda+\mu)-\Lambda_r(\lambda)\le\kappa^2r^2\Bigl[-\tau(1+3\tau)+\tfrac12\bigl((1+\eta')(1+2\tau)^2-(1-\eta')(1+\tau)^2\bigr)\Bigr]\le\kappa^2r^2\bigl[-\tfrac32\tau^2+\tfrac{13}2\eta'\bigr]<0 .$$
+So $\mathbb Q\{a<X_r\le b\}\ge\frac12$ for large $r$, and $\mathbb P\{X_r>a\}\ge\mathbb E_{\mathbb Q}[e^{-\lambda X_r+\Lambda_r(\lambda)};a<X_r\le b]\ge\frac12e^{-\lambda b+\Lambda_r(\lambda)}$. With (6.1):
+$C_+(\kappa)\le\kappa^2[(1+\tau)(1+3\tau)-(1-\eta')\frac{(1+\tau)^2}2]\le\kappa^2[\frac12+3\tau+2.5\tau^2+2\eta']\le\kappa^2(\frac12+12\sqrt{\eta'}+42\eta')$.
+Hence $(1-\eta')\frac12\le c_+(\kappa)/\kappa^2\le C_+(\kappa)/\kappa^2\le\frac12+12\sqrt{\eta'}+42\eta'$ for $0<\kappa\le s_h\lambda_1/(1+2\tau)$; let $\eta\to0$. The lower tail is the
+case $-h$. In the notation of `paper/gef-deviations` Theorem 1.1, $c^{\rm gd}_\pm(\kappa)=c_\pm(\kappa/(\sigma\|\Delta h\|_2))$, so
+$c^{\rm gd}_\pm(\kappa)\sim C^{\rm gd}_\pm(\kappa)\sim\frac{\kappa^2}{2\sigma^2\|\Delta h\|_2^2}=\frac{8\pi\kappa^2}{\zeta(3)\|\Delta h\|_2^2}$ as $\kappa\to0$: this answers its Problem 7.2
+(TeX l. 738–740) affirmatively. ∎ [proved]
+
+## 7. Points for the auditor
+
+1. **Uniformity in $r$** is the whole point: in (4.2) every $\eta_i$ depends only on $\lambda$ (and $h$); $r$ enters only through $n_B\le C_1r^2/L^2$ and
+   $N_\ell(\cdot)\lesssim r^2/\ell^2$, which are both $\propto r^2$, the same order as the main term. Check that no hidden $r$-dependence enters (e.g. via $r_0$, which
+   depends only on $h$).
+2. **Why regularize before decoupling.** For the raw block functionals $X_k$ the interpolation derivative contains
+   $\mathbb E_s[|\hat F(z_p)|^{-1}|\hat F(z_q)|^{-1}]$ under tilted laws, which is where my earlier attempts failed (NOTE §5). With $\psi_\varepsilon$ the derivative is
+   bounded by $1/(4\varepsilon^2)$ deterministically, and the price $e^{-w^2/2}/\varepsilon^2=\lambda^{10}$ is harmless. The regularization error is controlled
+   only through exponential moments of $R^\varepsilon$ (Lemma 3(b)), which are of relative size $\lambda\log\frac1\lambda$.
+3. **Signs of $\lambda$ in Lemma 3.** (E1) uses Lemma 3 for both signs of $\theta$; both (a) and (b) are proved for $\theta\in\mathbb R$ (for (b), $b_j\le0$ is trivial).
+4. **(F6) for many points.** The factor $(\nu_+/\nu_-)^N\le e^{3\varepsilon_\ell N}$ with $N\asymp r^2/\ell^2$ costs $\lesssim\lambda^3r^2/\ell^2=o(\lambda^2r^2)$; this is why $\ell^2=6\log\frac1\lambda$ (any
+   $\ell^2\ge(4+\epsilon)\log\frac1\lambda$ works for this term).
+5. **Discretization in Lemma 5.** Uniform integrability uses $|\lambda|M\le\frac1{16}$ and Schur's test; the interpolated vectors $Y_s$ are circular with
+   covariance $s\Gamma+(1-s)\Gamma^{\rm bd}$ ($\Gamma^{\rm bd}$ the block-diagonal truncation, positive semidefinite), entries of modulus $\le|K|$.
+6. **Mean shift.** $\mathbb EX^\varepsilon_k\ne0$, but $\sum_km_k$ is a corridor integral of order $\lambda^2\log\frac1\lambda\cdot r^2w/L$ (E4).
+7. **Where Tsirelson loses $\log^2r$.** His Theorem (IV, Thm 1.5/Cor 1.6) applies to every splittable field, where only a fixed exponential moment
+   of the leaks is available; the leaks are paid at each of $\asymp\log r$ dyadic levels. Here the leaks (corridors) are paid once, at a single scale
+   $L=\lambda^{-1/2}$, and their size is controlled by Lemma 3 with the logarithmic lattice spacing.
+8. **Not proved / not attempted.** Cumulant bounds $|\kappa_j(Z_r)|\le(j!)^{1+\gamma}\Delta^{2-j}$ (Statulevičius type) and analyticity of $\Lambda_r$ in a complex
+   disc of radius $\asymp1$ around $0$ (NOTE C6). The present method gives real-$\lambda$ asymptotics only.
+9. **Literature check pending.** I did not find this statement in the sources read (Tsirelson I–V, Sodin–Tsirelson, Nazarov–Sodin), but a
+   literature search (role L of `targets/ROLES.md`) has not been done.
+
+## 8. Claim tags
+
+| id | claim | tag | where |
+|---|---|---|---|
+| A1 | One-site bounds, Lemma 1 | [proved] + [numerical] check | §2 |
+| A2 | Jensen over a lattice cell, Lemma 2 | [proved] (= gef-deviations Lemma 3.1) | §2 |
+| A3 | A-priori exponential moments, Lemma 3(a),(b) | [proved] | §2 |
+| A4 | Variance bounds, Lemma 4 | [proved] (uses F3, F8) | §2 |
+| A5 | Decoupling by interpolation, Lemma 5 | [proved] (uses F7) | §3 |
+| A6 | Block geometry, Lemma 6 | [proved] | §3 |
+| A7 | Cubic Taylor remainder, Lemma 7 | [proved] | §3 |
+| T1 | Theorem 1 (linear response, no relation between $\lambda$ and $r$) | [proved] (audit pending) | §4 |
+| T2 | Theorem 2 (MDP for all $t=o(r)$, both tails) — the target S1 | [proved] (audit pending) | §5 |
+| T3 | Corollary 3 ($c_\pm(\kappa)\sim\kappa^2/2$ in $Z$-units as $\kappa\to0$) | [proved] (audit pending) | §6 |
+| T4 | Rate $C_h(\lambda^{1/8}+r^{-1}\log^{3/2}r)$ in Theorem 1 | [proved] (not optimized) | §4.3 |
+| O1 | Cumulant bounds / complex analyticity of $\Lambda_r$ | open, not attempted | §7.8 |

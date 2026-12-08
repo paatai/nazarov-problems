@@ -104,9 +104,10 @@ $t/r\to0$ is the natural (essentially sharp) condition.
 | id | claim | tag | pointer |
 |---|---|---|---|
 | C1 | A-priori lattice bounds: $\log\mathbb Ee^{\theta X_f}\le N_\ell(A)[3\varepsilon_\ell+\frac{\zeta(2)}4\theta^2\ell^4M^2+\frac{\varepsilon_\ell}2|\theta|\ell^2M]$ ($|\theta|\ell^2M\le\frac12$), and the analogue for the regularization error $R^\varepsilon_f$ | [proved] (audit pending) | constructor_A Lemma 3 |
-| C2 | Decoupling lemma: for the regularized block functionals, $|\log\mathbb Ee^{\lambda\sum_kY_k^\varepsilon}-\sum_k\log\mathbb Ee^{\lambda Y_k^\varepsilon}|\le\frac{\lambda^2M^2}{4\varepsilon^2}\sum_{k\ne k'}\iint_{Q'_k\times Q'_{k'}}e^{-|z-w|^2/2}$ | [proved] (audit pending) | constructor_A Lemma 5 |
-| C3 | **S1'**: linear response for all $(r,\lambda)\to(\infty,0)$, no log condition | [proved] (audit pending) | constructor_A Theorem 1 |
-| C4 | **S1**: MDP under $t/r\to0$, all $t>0$, both tails | [proved] (audit pending; from C3 + Gärtner–Ellis + CLT) | constructor_A Theorem 2 |
-| C5 | Boundary regime: $\lim_{\kappa\to0}\kappa^{-2}\liminf/\limsup_r r^{-2}(-\log\mathbb P\{\pm Z_r>\kappa r\})=\frac12$ (removes the $\log(e/\kappa)$ of gef-deviations Thm 1.1(b)) | [proved] (audit pending) | constructor_A Corollary 3 |
-| C6 | Cumulant bounds $|\kappa_m(X_r)|\le m!C^mr^2$ | not needed; open; not attempted beyond §5 | — |
-| C7 | Elementary constants ($\varepsilon_\ell\le4.05e^{-\ell^2/2}$, $\int\frac14\mathrm{Li}_2=\pi\zeta(3)/4$, one-site $\rho_\varepsilon$ bounds) | [proved] in text; [numerical] check | constructor_A §1, `code_A/check_constants.py` |
+| C2 | Decoupling lemma: for continuous $f_k$ on disjoint closed squares $Q'_k$, $|f_k|\le M$, $|\lambda|M\le\frac1{16}$, the regularized block functionals $Y_k=\int_{Q'_k}f_k(\psi_\varepsilon(\hat F)+\frac\gamma2)$ satisfy $|\log\mathbb Ee^{\lambda\sum_kY_k}-\sum_k\log\mathbb Ee^{\lambda Y_k}|\le\frac{\lambda^2M^2}{4\varepsilon^2}\sum_{k\ne k'}\iint_{Q'_k\times Q'_{k'}}e^{-|z-w|^2/2}$ | [proved] (audit pending) | constructor_A Lemma 5 (with Lemma 6 for the geometry) |
+| C3 | **S1'**: linear response for all $(r,\lambda)\to(\infty,0)$, no log condition; rate $C_h(\lambda^{1/8}+r^{-1}\log^{3/2}r)$ | [proved] (audit pending) | constructor_A Theorem 1, §4 |
+| C4 | **S1**: MDP under $t/r\to0$, all $t>0$, both tails, also in uniform form; answers gef-deviations Problem 7.4 (TeX l. 746–748) | [proved] (audit pending; from C3 + Gärtner–Ellis + CLT) | constructor_A Theorem 2, §5 |
+| C5 | Boundary regime: $\lim_{\kappa\to0}\kappa^{-2}\liminf/\limsup_r r^{-2}(-\log\mathbb P\{\pm Z_r>\kappa r\})=\frac12$; removes the $\log(e/\kappa)$ of gef-deviations Thm 1.1(b) and answers its Problem 7.2 (TeX l. 738–740) | [proved] (audit pending) | constructor_A Corollary 3, §6 |
+| C6 | Cumulant bounds $|\kappa_m(X_r)|\le m!C^mr^2$; analyticity of $\Lambda_r$ in a complex disc | not needed; open; not attempted | constructor_A §7 item 8 |
+| C7 | Elementary constants ($\varepsilon_\ell\le4.05e^{-\ell^2/2}$, $\int\frac14\mathrm{Li}_2=\pi\zeta(3)/4$, one-site $\rho_\varepsilon$ bounds) | [proved] in text; [numerical] check | constructor_A §1 (F3, F5, F10), Lemma 1; `code_A/check_constants.py` |
+| C8 | Novelty | literature check pending (role L) | constructor_A §7 item 9 |

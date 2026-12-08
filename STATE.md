@@ -21,7 +21,8 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (21), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
-- quasisymmetry-scale (N083): writer running (bc-5ac209bd…).
+- quasisymmetry-scale (N083): paper drafted (16:37 PT; 14 pp.; beyond-list items flagged in STATUS.md); paper audits 1 (bc-5b6e73f6…),
+  2 (bc-7fd11313…) running.
 - sqg-gradient-growth (N165): paper written (15 pp.; 11 beyond-the-list items); paper audit 1 (bc-9f4e3fad…) running; paper audit 2
   (16:20 PT): PASS WITH MINOR REVISIONS (R1–R7: Lemma 4.1 formula; Wu 1997 re-attribution; conditional wording in §1.4/§1.5; "In particular";
   §7 sentence; Remark 8.5 divergence-free) — revise after audit 1.
@@ -179,7 +180,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   unaudited): question (b) YES for every c < j_{0,1} (ratio ≤ 35/log λ on caps of radius c/n at a zero); obstruction beyond j_{0,1} for sign-definite
   backgrounds; open: (a) beyond j_{0,1}. Blind (15:46 PT): (b) YES confirmed (u depending on r; ratio ≤ 3/log n); Q3 transcription
   error only; Cor. B′ needs r ≤ π/2. Hostile (15:48 PT): no fatal error, Theorem A VALID, new AFAWCT (closest: Muirhead–Wigman 2026).
-  **VERIFIED → N083 PARTIAL in repo.** Paper writer (paper/quasisymmetry-scale/): bc-5ac209bd… running.
+  **VERIFIED → N083 PARTIAL in repo.** Paper drafted (16:37 PT; 14 pp.); paper audits running.
 - sphere-skeletons constructor B (N069 follow-up; 15:45 PT, unaudited): Conjecture C reduced to Statement B; proved: Lemma P for N = 3, dumbbell
   excluded (𝒯₃ within five maps), M = 1 ⇒ figure-eight, positions of critical points (Theorem A). Blind B level 1 (16:23 PT): K1, K5 valid,
   K2 valid with fix, K3/K4 inconclusive → level 2 (bc-9b4cc496…) running; hostile B (bc-c8e63999…) running.

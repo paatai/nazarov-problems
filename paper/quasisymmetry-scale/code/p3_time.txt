@@ -1,6 +1,0 @@
-/workspace/paper/quasisymmetry-scale/code/independent_checks.py:362: RuntimeWarning: overflow encountered in exp
-  return np.where(ind, np.exp(np.exp(R) * (np.exp(np.minimum(x, 50.0)) * np.cos(y) - 1)), 0.0)
-
-real	0m4.869s
-user	0m3.412s
-sys	0m1.456s

@@ -26,3 +26,9 @@ for a in [0.25, 0.1, 0.01, 1e-4, 1e-6]:
 # 5. phi(x)=log Gamma(1+x)+gamma x <= zeta(2) x^2 on |x|<=1/2
 mx = max((mp.loggamma(1+x)+mp.euler*x)/(mp.zeta(2)*x*x) for x in [mp.mpf(k)/200 for k in range(-100,101) if k!=0])
 print("max phi/(zeta2 x^2) on |x|<=1/2:", mx)
+# 6. Lemma 5 Schur bound: int exp(-(|y|-eta)_+^2/2) dm(y) <= 9 for eta <= 0.3
+eta = mp.mpf('0.3')
+S = mp.pi*eta**2 + 2*mp.pi*mp.quad(lambda s: (s+eta)*mp.e**(-s*s/2), [0, mp.inf])
+print("Schur integral at eta=0.3:", S, " closed form:", mp.pi*eta**2+2*mp.pi*(1+eta*mp.sqrt(mp.pi/2)))
+# 7. Lemma 7 constant: 8(4/e)^3/6 <= 4.3, and sup_x x^3 exp(-3x/4) = (4/e)^3
+print("8(4/e)^3/6 =", 8*(4/mp.e)**3/6, "  sup x^3 e^{-3x/4} =", max(mp.mpf(x)/100*0+((mp.mpf(x)/100)**3*mp.e**(-0.75*mp.mpf(x)/100)) for x in range(1,2000)), "(4/e)^3 =", (4/mp.e)**3)

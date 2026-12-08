@@ -1,4 +1,4 @@
-"""Checks of the transmutation identity C1 (constructor_A.md, Section 2).
+"""Checks of Lemmas 3.3, 3.5 and 3.8 of main.tex (the map T_n, the integral formula and the kernel bound).
 
 Stereographic coordinate z = tan(theta/2) e^{i phi} (theta = polar angle from the north pole),
 metric 4|dz|^2/(1+|z|^2)^2, Laplace-Beltrami = (1+|z|^2)^2/4 * Euclidean Laplacian.

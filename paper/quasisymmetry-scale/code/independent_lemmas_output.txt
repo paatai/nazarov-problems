@@ -7,7 +7,7 @@
   n=8 j=1: Laplacian == 0: True;  homogeneous of degree n: True
 (b) mpmath: T_n[a t^j] vs 2 j!(n-j)!/(n+j)! Re(a P_n^{(j)}(cos th) sin^j th e^{ij phi}), whole sphere
   max relative discrepancy over 96 samples (n<=40, theta up to pi-0.05): 9.19e-59
-(2.1) with random p of full degree n, coefficients up to 10^6, straight and deformed paths
+Integral formula (3.7) with random p of full degree n, coefficients up to 10^6, straight and deformed paths
   n= 3 z=(0.07 + 0.03j): T=       40915.920571058  straight=       40915.920571058  deformed=       40915.920571058
   n= 3 z=(-0.2 + 0.35j): T=       196999.02510298  straight=       196999.02510298  deformed=       196999.02510298
   n= 3 z=  (0.9 - 1.3j): T=       16069.391980892  straight=       16069.391980892  deformed=       16069.391980892

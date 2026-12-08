@@ -1,27 +1,28 @@
-"""Independent numerical checks for the hostile audit of constructor_A.md (evidence only, not proof).
+"""Independent numerical checks for main.tex (evidence only, not proof).
 
-Single-threaded. Usage:  python3 audit_checks.py {lemma21|lemma22|lemma23|p3|sign|signmid|terms} [args]
+Single-threaded. Usage:  python3 independent_checks.py {lemma21|lemma22|lemma23|p3|q3|sign|signmid|terms} [args]
 
-Conventions (as in constructor_A.md section 1): z = tan(theta/2) e^{i phi} (stereographic from the south pole),
+Conventions (as in main.tex, Sections 2 and 3): z = tan(theta/2) e^{i phi} (stereographic from the south pole),
 x = |z|^2/(1+|z|^2) = sin^2(theta/2), F_{n,j}(x) = 2F1(-n, n+1; 1+j; x),
 T_n[p](z) = p_0 P_n(cos theta) + 2 Re sum_{j>=1} p_j z^j F_{n,j}(x).
 
-lemma21 : (a) sympy: H_{n,j} = r^{n-j} P_n^{(j)}(x3/r) (x1+i x2)^j is a homogeneous harmonic polynomial of degree n;
+lemma21 : Lemma 3.3. (a) sympy: H_{n,j} = r^{n-j} P_n^{(j)}(x3/r) (x1+i x2)^j is a homogeneous harmonic polynomial of degree n;
           (b) mpmath: T_n[a t^j] = 2 j!(n-j)!/(n+j)! Re(a P_n^{(j)}(cos th) sin^j th e^{ij phi}) on the whole sphere
               (the NPS Lemma 6.1 basis; no Ferrers/DLMF sign conventions involved).
-lemma22 : integral formula (2.1) for random polynomials of FULL degree n with large coefficients, straight and
+lemma22 : integral formula (3.7) of Lemma 3.5 for random polynomials of FULL degree n with large coefficients, straight and
           deformed paths (mpmath quad), and independently via an exact polynomial antiderivative (flint).
-lemma23 : adversarial maximisation of |P_n'(1-w)| / ((lam/2) I_0(2 sqrt(lam |w|/2))) over complex w, P_n' computed by
+lemma23 : Lemma 3.8. Adversarial maximisation of |P_n'(1-w)| / ((lam/2) I_0(2 sqrt(lam |w|/2))) over complex w, P_n' computed by
           the Legendre recurrence (independent of the Taylor representation used in the proof); and the corollary
           |R_z'(t)| <= lam eps I_0(2 sqrt(2 lam) eps) for |t| <= |z| <= eps.
-sign    : direct evaluation (Definition 2.0, arbitrary precision via python-flint) of u = T_n[f_N] built from the
+sign    : direct evaluation (Definition 3.1, arbitrary precision via python-flint) of u = T_n[f_N] built from the
           surrogate F(zeta) = exp(e^R (e^zeta - 1)), on a polar grid of B(north, c/n); reports max u off H,
           area fraction of {u>0} and of H.
 signmid : as sign, but with midpoint (non-rigorous) Horner evaluation, for large n.
-terms   : at sample points off H, evaluates the three terms of the master formula (4.1) (path integral along the
-          contour Gamma of Step 2b) and compares their sum with the direct value of u.
-p3      : the path bound (P3) of Step 2b for the majorant b of Lemma 3.2, over many endpoints, R and rho.
-q3      : counterexample to blind_statements.md Q3 (the reversed form of Lemma 6.1), f = -P_n(cos theta).
+terms   : at sample points off H, evaluates the three terms of formula (4.6) (path integral along the contour
+          Gamma of Step 2 in the proof of Proposition 4.8) and compares their sum with the direct value of u.
+p3      : the path bound (P3) of Step 2 in the proof of Proposition 4.8, for the function b_R of Lemma 4.2, over many
+          endpoints, R and rho.
+q3      : Remark 6.1: the radii in Lemma C cannot be interchanged ("Q3" = the interchanged form), f = -P_n(cos theta).
 """
 import sys
 import math
@@ -118,7 +119,7 @@ def rhs_integral(n, coeffs, z, path):
 def lemma22():
     mp.mp.dps = 50
     random.seed(5)
-    print("(2.1) with random p of full degree n, coefficients up to 10^6, straight and deformed paths")
+    print("Integral formula (3.7) with random p of full degree n, coefficients up to 10^6, straight and deformed paths")
     worst = mp.mpf(0)
     for n in [3, 10, 25, 40]:
         coeffs = [mp.mpf(random.uniform(-1, 1))] + [mp.mpc(random.gauss(0, 1), random.gauss(0, 1)) * 10 ** random.uniform(0, 6)
@@ -297,7 +298,7 @@ def sign(n=600, R=1.5, rho=3.0, a=3.0, cs=(1.0, 2.0, 2.3, 2.5, 2.7), nr=20, nphi
 
 # ----------------------------------------------------------------------------------------------------------
 def terms(n=400, R=1.5, rho=2.5, c=2.0, npts=8, seed=7):
-    """Master formula (4.1) at points off H: u = 2Re h(z) - P_n(cos th) - 2Re int_gamma R_z' h dt, gamma = (eps/rho) Gamma."""
+    """Formula (4.6) at points off H: u = 2Re h(z) - P_n(cos th) - 2Re int_gamma R_z' h dt, gamma = (eps/rho) Gamma."""
     from flint import arb
     mx = float(math.exp(math.exp(R) * (math.exp(rho) - 1)))
     digits = int(math.log10(mx)) + 40
@@ -319,7 +320,7 @@ def terms(n=400, R=1.5, rho=2.5, c=2.0, npts=8, seed=7):
             continue                                    # inside H
         cnt += 1
         z = eps * zeta1 / rho
-        # direct value (Definition 2.0) with p_j = phi_j/2 (rho/eps)^j
+        # direct value (Definition 3.1) with p_j = phi_j/2 (rho/eps)^j
         xx = abs(z) ** 2 / (1 + abs(z) ** 2)
         u_dir = mp.mpf(0)
         for j in range(1, N + 1):
@@ -349,8 +350,9 @@ def terms(n=400, R=1.5, rho=2.5, c=2.0, npts=8, seed=7):
 
 # ----------------------------------------------------------------------------------------------------------
 def p3(Rs=(0.0, 0.5, 1.0, 2.0, 4.0, 8.0), rhos=(2.0, 10.0, 50.0), nrand=300, seed=11, m=20001):
-    """(P3) of Step 2b: int_Gamma b |dzeta| <= 5 e^{-R/2} + rho e^{-e^R/2} for every endpoint zeta1 off H, |zeta1| <= rho,
-    with b = 1[zeta + R in Pi_+] exp(e^R (e^{Re zeta} cos Im zeta - 1)) (the majorant of |F_R| - kappa_R from Lemma 3.2)."""
+    """(P3) in Step 2 of the proof of Proposition 4.8: int_Gamma b |dzeta| <= 5 e^{-R/2} + rho e^{-e^R/2} for every
+    endpoint zeta1 off H, |zeta1| <= rho, with b = 1[zeta + R in Pi_+] exp(e^R (e^{Re zeta} cos Im zeta - 1))
+    (the majorant of |F_R| - kappa_R from Lemma 4.2)."""
     import numpy as np
     rng = np.random.default_rng(seed)
     a_par = 3.0
@@ -397,8 +399,8 @@ def p3(Rs=(0.0, 0.5, 1.0, 2.0, 4.0, 8.0), rhos=(2.0, 10.0, 50.0), nrand=300, see
 
 # ----------------------------------------------------------------------------------------------------------
 def q3(ns=(20, 50, 200), deltas=(0.01, 0.05), m=1200):
-    """Counterexample to blind_statements.md Q3 (reversed Lemma 6.1): f = -P_n(cos theta), s = (1+delta) theta_{n,1}.
-    eps := ratio(f, B(north, s)); Q3 would give a zero x with ratio(f, B(x, 2s)) <= 4 eps. The zeros of f are the nodal
+    """Remark 6.1 of main.tex: Lemma C with the two radii interchanged ("Q3") fails for f = -P_n(cos theta),
+    s = (1+delta) theta_{n,1}. eps := ratio(f, B(north, s)); Q3 would give a zero x with ratio(f, B(x, 2s)) <= 4 eps. The zeros of f are the nodal
     circles theta = theta_{n,k}; by rotational symmetry it suffices to take x at polar angle theta_{n,k}, phi = 0."""
     import numpy as np
     from scipy.special import eval_legendre, roots_legendre

@@ -1,14 +1,14 @@
-"""Numerical demonstration for Theorem A (constructor_A.md, Section 4) -- evidence only.
+"""Numerical demonstration for Theorem A (main.tex, Section 4 and Appendix A) -- evidence only.
 
 Surrogate for the normalized NPS function: F(zeta) = exp(e^R (e^zeta - 1)), F(0) = 1.
 On the disc |zeta| <= rho with rho < 3*pi/2 it has exactly the structure used in the proof
 (|F| <= 1 where e^x cos y <= 1, |F| <= exp(-e^R) where |y| in [pi/2, 3pi/2]); the true F_R of the
 proof (built from the entire function E of NPS) is needed only for rho -> infinity.
 
-The spherical harmonic (independent of the integral formula of Lemma 2.2):
+The spherical harmonic (independent of the integral formula of Lemma 3.5):
     u(z) = T_n[f_N](z) = Re sum_{j=1}^N phi_j zeta^j F_{n,j}(|z|^2/(1+|z|^2)),   zeta = rho z / eps,
 where F = sum phi_j zeta^j, f_N = (1/2) sum_{j=1}^N phi_j (rho t/eps)^j, eps = tan(c/(2n)), N <= n.
-This is a genuine real spherical harmonic of degree n vanishing at the north pole (Lemma 2.1).
+This is a genuine real spherical harmonic of degree n vanishing at the north pole (Lemma 3.3).
 
 Reports, for several c (disc radius c/n): the maximum of u over grid points with zeta outside the
 half-strip H = {|Im zeta| <= pi/2, Re zeta >= -a e^{-R}}, the spherical-area fraction of {u > 0},

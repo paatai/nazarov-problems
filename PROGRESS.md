@@ -499,3 +499,4 @@
 - 2026-12-07 16:25 PT — rademacher-exponent paper audit 1: PASS WITH FIXES (scope sentence in the abstract and §1.2; §1.3 sentence). Revision 1 applies all required fixes of both audits (REVISIONS.md); rebuilt clean, 16 pp. Sent to both auditors for confirmation.
 - 2026-12-07 16:29 PT — riesz-max-principle hostile audit: no fatal error; sharp planar constant, blow-up lower bounds and curvature boost valid (minor fixes) and new as far as we can tell; the Menger identity is known. Blind reconstruction pending.
 - 2026-12-07 16:30 PT — rademacher-exponent paper FINAL (paper 59; both paper auditors PASS on revision 1; 16 pp.; "An improved exponent in the distributional inequality for Rademacher Fourier series"). README links it as final.
+- 2026-12-07 16:38 PT — quasisymmetry-scale paper drafted (paper/quasisymmetry-scale/, 14 pp., "Logarithmic sign asymmetry of spherical harmonics at the wavelength scale"); two independent paper audits launched.
