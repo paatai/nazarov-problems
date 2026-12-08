@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 12:57 PT (= 20:57 UTC; hour ~65 of 135). Checkpoint 11:30 PT: nothing stalled.
+Last updated: 2026-12-08 13:00 PT (= 21:00 UTC; hour ~65 of 135). Checkpoint 11:30 PT: nothing stalled.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -468,7 +468,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Krishnapur's arXiv text omits it), Lemma R (Rouché lower bound). Blind B level 1 (12:43 PT): H1–H3 all VALID (own uniform overcrowding bound via
   Hermite interpolation; re-centred Rouché; H3 via the first pass's lattice-cell bound). Hostile B (12:52 PT): VALID WITH FIXES (B3 small-c
   positivity only for h ∈ C²_0); novelty: B1, B4, Lemma U new AFAWCT; B2 upper half and h ≥ 0 case from Krishnapur; B3 large c from Ghosh–Nishry.
-  **VERIFIED (second pass; 12:56 PT): B1, B2, B3; B4 hostile only. N078 stays PARTIAL (stronger).** problems.yaml updated. Next: paper v2.
+  **VERIFIED (second pass; 12:56 PT): B1, B2, B3; B4 hostile only. N078 stays PARTIAL (stronger).** problems.yaml updated. Paper version 2
+  writer (paper/gef-deviations, v1 = commit 054bf3bf; bc-2e07b858…) running; v2 audits will be AUDIT_paper_1_v2.md / AUDIT_paper_2_v2.md.
 - smooth-backward-uniqueness / N181: Theorem A and Corollary B for quasi-analytic Denjoy–Carleman nonlinearities; constructor B done (12:36 PT;
   unaudited; commit 4415d4b, md5 a45e60b8…): Lemma W (weighted Faà di Bruno), Thm A_M (time regularity for M_l/l! log-convex, no quasi-analyticity;
   Gevrey bonus), Cor B_M/B′_M/C_M (backward uniqueness for quasi-analytic such M; half-line Denjoy–Carleman identity theorem via Rudin 19.11);
