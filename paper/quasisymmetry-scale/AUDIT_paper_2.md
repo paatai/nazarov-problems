@@ -31,7 +31,7 @@ Line numbers refer to `main.tex` as audited. "Old" text must be replaced verbati
 | M2 | §7.3 Heuristics (l. 532) | False at radius exactly ϑ_{n,1}. Caps are closed (l. 75), and −P_n(⟨x,·⟩) ≤ 0 on B(x, ϑ_{n,1}) (Proposition B(i), second sentence; Remark 6.1). The correct statement is already in §7.2 (l. 517). | Old: `forces the positivity set to meet every cap of radius $\vartheta_{n,1}$,` New: `forces the positivity set to meet every cap of radius larger than $\vartheta_{n,1}$,` |
 | M3 | Remark 6.1, last sentence (l. 488) | "The two radii in Lemma C cannot be interchanged" is a mathematical claim, but the only support given is numerics for n ∈ {20, 50, 200}; `STATUS.md` item 10 says so as well. The claim has a short proof (block M3 below). Minimal alternative: start the sentence with "Numerically, the two radii … appear not to be interchangeable:" and keep the rest. | Replace the whole sentence "The two radii in Lemma~\ref{lem:C} cannot be interchanged: … when $n\in\{20,50,200\}$." by **block M3** below. |
 | M4 | Remark 3.10, sentences 4–5 (l. 266); §1.4 (l. 126) relies on them | The claims that "$M_N$ is at least a constant multiple of $\sum_j\lvert\alpha_j\rvert$" and that "the last maximum is at least $\exp(N^{c'})$" are stated without justification; `STATUS.md` item 2 marks them BEYOND. Both are true. A proof from the definitions in [NPS, §6.1–6.2] is in block M4 below. Minimal alternative: replace both sentences by `In \cite{NPS}, $\delta_N$ must satisfy $\delta_NM_N<\kappa_N$ for certain numbers $M_N$ and small $\kappa_N$, and the authors note that their radii decay very rapidly (see the quotation in Section~\ref{sec:intro}).` In that case also replace, in §1.4, `Since the moduli of the coefficients of their polynomials add up to at least $\exp(N^{c'})$ for some $c'>0$, their argument requires radii of order $\exp(-N^{c'})$ or smaller (Remark~\ref{rem:NPS}).` by `Their argument requires very small radii (Remark~\ref{rem:NPS}).` | Replace the two sentences "In \cite{NPS}, $\delta_N$ must satisfy … at least like $\exp(-N^{c'})$." by **block M4** below. |
-| M5 | §7.2, first paragraph (l. 517); also §6 before Corollary B′ (l. 470) | The paraphrase of Corollary B′ drops the hypothesis r ≤ π/2, and without it the statement is false for r near π. Counterexample: x = 𝐧, C the great circle in the plane x₂ = 0, r = π − η with 0 < η < 2ϑ_{n,1}/3, w = r, n even, f = −P_n(⟨e₂,·⟩). Every point of C is within η of ℓ, so every y ∈ B(x,r) \ S has d(y,C) ≥ r/2 − η, and hence d(y,{±e₂}) ≤ 3η/2 < ϑ_{n,1}, where f < 0. So {f>0} ∩ B(x,r) ⊂ S, with f ≢ 0 and r ≥ 4j01/(n+½). This is confirmed numerically in `code_audit2/corBp_counter.py`: for n = 10, 20, 40 the points of B(x,r) \ S lie within η/2 of ±e₂, where f < −0.91. The corollary itself (l. 473) is correct. | l. 517 Old: `around one diameter of a cap of radius $r\ge4\jo/(n+\frac12)$.` New: `around one diameter of a cap of radius $r$ with $4\jo/(n+\frac12)\le r\le\pi/2$.` — l. 470 Old: `is impossible on caps that are large compared with the wavelength.` New: `is impossible on caps of radius at most $\pi/2$ that are large compared with the wavelength.` |
+| M5 | §7.2, first paragraph (l. 517); also §6 before Corollary B′ (l. 470) | The paraphrase of Corollary B′ drops the hypothesis r ≤ π/2, and without it the statement is false for r near π. Counterexample: x = 𝐧, C the great circle in the plane x₂ = 0, r = π − η with 0 < η < 2ϑ_{n,1}/3, w = r, n ≥ 4 even, f = −P_n(⟨e₂,·⟩). Every point of C is within η of ℓ, so every y ∈ B(x,r) \ S has d(y,C) ≥ r/2 − η, and hence d(y,{±e₂}) ≤ 3η/2 < ϑ_{n,1}, where f < 0. So {f>0} ∩ B(x,r) ⊂ S, with f ≢ 0 and r ≥ 4j01/(n+½). This is confirmed numerically in `code_audit2/corBp_counter.py`: for n = 10, 20, 40 the points of B(x,r) \ S lie within η/2 of ±e₂, where f < −0.91. The corollary itself (l. 473) is correct. | l. 517 Old: `around one diameter of a cap of radius $r\ge4\jo/(n+\frac12)$.` New: `around one diameter of a cap of radius $r$ with $4\jo/(n+\frac12)\le r\le\pi/2$.` — l. 470 Old: `is impossible on caps that are large compared with the wavelength.` New: `is impossible on caps of radius at most $\pi/2$ that are large compared with the wavelength.` |
 
 **Block M3** (replaces the last sentence of Remark 6.1):
 
@@ -99,7 +99,7 @@ Every item below was re-derived by hand, independently of `STATUS.md` and of the
 
 - **Lemma 3.3.** z^j F(−n,n+1;1+j;ξ) = j!(n−j)!/(n+j)! · P_n^{(j)}(x₃)(x₁+ix₂)^j with ξ = sin²(ϑ/2). I re-derived it
   through Euler's transformation and the Jacobi representation of P_n^{(j)}, a route different from the paper's DLMF
-  route. Numerically it holds to 2.3e-83, including points near the south pole.
+  route. Numerically it holds to 2.3e-83, at points with ϑ up to 3.0, where the hypergeometric sum cancels heavily.
 - **Lemma 3.5** (integral formula). Re-derived. For p = 1 both sides equal P_n(cos ϑ), because R_z(z) = 1 and
   R_z(0) = P_n(cos ϑ). Numerically it holds to 9.8e-57 along randomly deformed polygonal paths for polynomials of degree
   up to n+4.
@@ -175,13 +175,13 @@ All checks are evidence only. They were run single-threaded with high-precision 
 
 | Check | Script | Result |
 |---|---|---|
-| Lemma 3.3, n ∈ {1,2,5,13,30,60}, many ϑ up to π−0.05 | `checks.py lemma33` | worst relative discrepancy 2.3e-83 |
+| Lemma 3.3, n ∈ {1,2,5,13,30,60}, j ∈ {0,1,⌊n/2⌋,n}, random points with ϑ ∈ [0.01, 3.0] | `checks.py lemma33` | worst relative discrepancy 2.3e-83 |
 | (2.5), exact value and bound | `checks.py lemma33` | all n ≤ 40, all m: no failure |
 | Lemma 3.5, n ∈ {1,3,10,25}, random polynomials of degree ≤ n+4, deformed paths | `checks.py lemma35` | worst scaled discrepancy 9.8e-57 |
-| Lemma 3.8, n ≤ 150 | `checks.py lemma38` | max ratio 0.999999 (only as w → 0) |
+| Lemma 3.8, n ∈ {1,2,3,5,10,40,150} | `checks.py lemma38` | max ratio 0.999999 (only as w → 0) |
 | Remark 3.9, n ≤ 5 | `checks.py riemann` | PDE residual 0; equals 1 on the characteristics; R(t,0;z,z̄) = R_z(t) |
 | Proposition B(ii) | `checks.py propB` | (n+½)ϑ_{n,1}/j01 ≤ 0.999999995 < 1 |
-| (P3), R ∈ [1,8], ρ ∈ {2,10,50} | `checks.py p3` | max of ∫_Γ b_R / (5e^{−R/2}+ρe^{−e^R/2}) = 0.2512 (paper: ≤ 0.26) |
+| (P3), R ∈ {1,2,4,8,12}, ρ ∈ {1.01,2,10,50}, random and adversarial endpoints off the half-strip | `checks.py p3` | max of ∫_Γ b_R / (5e^{−R/2}+ρe^{−e^R/2}) = 0.2512 (paper: ≤ 0.26) |
 | Constants of §4–§5 | `checks.py consts` | 8.1, 27/16, 1.9687, 1.3921, 16.16, 2.525; (R3) needs R > 16.61 at c = 2 (paper: "R > 16") |
 | Appendix, Table 1 | `checks.py consts` | H-fractions 0.47895 and 0.39178 (paper: 0.4788, 0.3919); surrogate maxima 5.8e21 and 1.4e37 (paper: 6e21, 1e37) |
 | Remark 6.1 | `checks.py rem61` | see §6 above |

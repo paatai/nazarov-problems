@@ -1,0 +1,12 @@
+r=2 N=100000: mean=-0.0037(0.0025)  Var/r^2=0.1388(0.0006) [exact V_r/r^2=0.1388]  k3/r^2=+0.0205(0.0006)  k4/r^2=-0.0025(0.0007)
+     lambda=0.1: log E e^{lambda(X-EX)} / (lambda^2 Var/2) = 1.0049 (se 0.0001)   [lambda^2 Var/2 = 0.003]
+     lambda=0.2: log E e^{lambda(X-EX)} / (lambda^2 Var/2) = 1.0098 (se 0.0003)   [lambda^2 Var/2 = 0.011]
+     lambda=0.4: log E e^{lambda(X-EX)} / (lambda^2 Var/2) = 1.0195 (se 0.0006)   [lambda^2 Var/2 = 0.044]
+r=3 N=100000: mean=+0.0023(0.0057)  Var/r^2=0.2333(0.0007) [exact V_r/r^2=0.2324]  k3/r^2=+0.0723(0.0030)  k4/r^2=+0.0474(0.0093)
+     lambda=0.1: log E e^{lambda(X-EX)} / (lambda^2 Var/2) = 1.0105 (se 0.0004)   [lambda^2 Var/2 = 0.010]
+     lambda=0.2: log E e^{lambda(X-EX)} / (lambda^2 Var/2) = 1.0213 (se 0.0009)   [lambda^2 Var/2 = 0.042]
+     lambda=0.4: log E e^{lambda(X-EX)} / (lambda^2 Var/2) = 1.0439 (se 0.0021)   [lambda^2 Var/2 = 0.168]
+r=5 N=40000: mean=+0.0043(0.0148)  Var/r^2=0.3188(0.0026) [exact V_r/r^2=0.3190]  k3/r^2=+0.1669(0.0102)  k4/r^2=+0.2976(0.0473)
+     lambda=0.1: log E e^{lambda(X-EX)} / (lambda^2 Var/2) = 1.0183 (se 0.0010)   [lambda^2 Var/2 = 0.040]
+     lambda=0.2: log E e^{lambda(X-EX)} / (lambda^2 Var/2) = 1.0385 (se 0.0021)   [lambda^2 Var/2 = 0.159]
+     lambda=0.4: log E e^{lambda(X-EX)} / (lambda^2 Var/2) = 1.0878 (se 0.0054)   [lambda^2 Var/2 = 0.638]

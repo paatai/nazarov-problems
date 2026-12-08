@@ -13,20 +13,18 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 59
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 60
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), centers-mean-width (18), chemotaxis-bound (13), convex-body-domination (17),
 cww-constant (17), dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-deviations (17), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16), intersection-twisted (17),
 jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), leja-complex (15), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
 nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), polymer-tails (16), rademacher-exponent (16), random-sparse-zygmund (18), respectable-interior (16), rough-burgers (18), schwartz-interpolation (20),
-skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (21), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
+skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (21), sqg-gradient-growth (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
 - riesz-max-principle (N047): writer running (bc-9e8aadd9…).
 - sphere-skeletons version 2 (N069 second pass: Lemma P for N = 3, dumbbell excluded): writer running (bc-21706606…).
 - quasisymmetry-scale (N083): paper drafted (16:37 PT; 14 pp.); paper audit 1 (17:02 PT): PASS WITH FIXES (no mathematical error; scope
   sentence in §8; NPS printed numbers and hypotheses; Remark 6.1 proof; Cor. B′ only r ≤ π/2; wording); audit 2 (bc-7fd11313…) running.
-- sqg-gradient-growth (N165): paper written (15 pp.); paper audits 1 (17:04 PT) and 2 (16:20 PT): both PASS WITH MINOR REVISIONS;
-  revision 1 applied by the coordinator (REVISIONS.md; 15 pp.); re-review: audit 2 PASS (17:08 PT); audit 1 running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
@@ -198,7 +196,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - sqg-gradient-growth (P039-Q2 / N165, gradient growth in critical SQG): **N165 PARTIAL** (hostile + blind; 14:42 PT): Theorem 3 —
   G(M) > 1 for M > 32/3, exact initial rate M/8 − 4/3 (unconditional; first lower bound AFAWCT); G ≡ 1 for M ≤ 0.060839 (known in substance);
   G_𝕋 → ∞ conditional on Drivas–Elgindi–Jeong arXiv v3 (unrefereed correction; topological step sketched); Type-I ⇒ polynomial. Open: true
-  growth. Paper written (15 pp.); paper audits running.
+  growth. Paper FINAL (17:09 PT; 15 pp.; both paper audits pass revision 1).
 - intersection-twisted (P068-Q1 / N107, fixed and periodic points of the intersection body operator): **N107 SOLVED** (hostile + blind; 12:30 PT):
   for n ≥ 3 every star body with I^m K = TK (any m, any T ∈ GL(n)) is a centred ellipsoid — via the monotone Busemann ratio (known in substance:
   Wei–Wang–Lu 2015, Lin 2026) and MSY 2025; scalar case = Lin + MSY; full answer not stated anywhere AFAWCT. New AFAWCT: GL twist, global

@@ -153,4 +153,6 @@ The growth ratios of §7 come from the constructor's and the hostile audit's cod
   Wu 1997 re-attribution; §1.5 conditional status of G_𝕋 → ∞; §1.4 DEJ Theorem 3.10 not called proved; "In particular"; §7 sentence;
   Remark 8.5).
 - Revision 1 applies every required change of both audits (`REVISIONS.md`); the two §7 replacements are merged. 15 pp., clean build.
-- **Awaiting confirmation of revision 1 by both paper auditors.**
+- **FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS on main.tex md5 78956817…, main.pdf md5 bfac5afd…,
+  15 pp.). Credit as recorded in `targets/sqg-gradient-growth/AUDIT.md`; G_𝕋(M) → ∞ is conditional on the DEJ v3 statement (Theorem D), and the
+  order of growth of G remains open. Marked final 2026-12-07 17:09 PT.
