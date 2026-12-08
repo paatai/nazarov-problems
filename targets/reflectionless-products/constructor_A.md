@@ -232,3 +232,177 @@ $B_{\nu_n}(g_n,\psi)\to B_\nu(g,\psi)$. (In $\mathbb R^d$ this step needs unifor
 $1-\beta>0$.) (b) On $\operatorname{supp}(1-\psi)$ the functions $k(g_n\nu_n)$ are continuous, converge locally uniformly
 to $k(g\nu)$, and are bounded by $C(1+|t|)^{-1-\beta}$ uniformly in $n$; with the uniform tail bound and vague
 convergence on $\{|t|\le T\}$ this gives $\int k(g_n\nu_n)(1-\psi)d\nu_n\to\int k(g\nu)(1-\psi)d\nu$. So $\ell_\nu(g)=0$. $\square$
+
+## 3. Examples
+
+### 3.1 Lebesgue measure, single atoms, two-weight lattices [proved]
+
+**Proposition 3.1.** The following are 1D-reflectionless: (a) $c\,m_1$; (b) $c\delta_p$; (c) $\sum_{j\in\mathbb Z}w_j\delta_{p+jh}$
+with $h>0$, $w_j\ge0$, $w_{j+2}=w_j$; more generally (c') every discrete $\nu$ with locally finite support and bounded local
+mass that is symmetric about each of its atoms.
+
+*Proof.* (a) (H1) holds. $\int_{-R}^Rk(-\tau)\chi_{|\tau|>1}d\tau=0$, so $W(t)=c\lim_R\int_{t-R}^{t+R}k(u)du$, and for $R>|t|$,
+$|\int_{t-R}^{t+R}k|=\int_{R-|t|}^{R+|t|}u^{-\beta}du\le2|t|(R-|t|)^{-\beta}\to0$. So $W\equiv0$; Lemma 2.2. (b) One atom: the
+equilibrium equations are void (Corollary 2.3). (c') Symmetry about $q$ gives $S_R(q)=0$ for every $R$ ($k$ odd), so
+$\Delta\equiv0$ by Lemma 2.4. (c) is symmetric about each atom: the atom $p+mh$ sees weights $w_{m-n}=w_{m+n}$ at distance
+$nh$ on both sides. $\square$
+
+**Corollary 3.2 (answer to (A)).** For every $d\ge2$, $s\in(d-1,d)$, hyperplane $L$, unit normal $v$, $h>0$ and $a,b\ge0$,
+$$\mu_{a,b}=\sum_{j\in\mathbb Z}\Big(a\,\mathcal H^{d-1}|_{L+2jhv}+b\,\mathcal H^{d-1}|_{L+(2j+1)hv}\Big)$$
+is diffuse, has restricted growth and is reflectionless for $R^s$ (Theorem R + Proposition 3.1(c)). The same holds for
+$c\,m_d$ and $c\,\mathcal H^{d-1}|_L$, which reproves the examples of [JNRT, §5]. For $a\ne b$, $a,b>0$, $\mu_{a,b}$ is not
+in (L_cat): its support is the union of the planes $L+jhv$; a measure in (L_cat) with this support must be
+$c\sum_j\mathcal H^{d-1}|_{L+jhv}$ (supports of $m_d$ and of a single plane are different), whose weights are equal.
+
+### 3.2 An explicit non-lattice periodic family [proved]
+
+**Theorem 3.3 (E2).** Let $\beta\in(0,1)$ and $\delta\in(-\frac14,\frac12)$. Define
+$$A_1(\delta)=\sum_{n\ge0}\big[(3n+1+\delta)^{-\beta}-(3n+2-\delta)^{-\beta}\big],\qquad
+A_2(\delta)=\sum_{n\ge0}\big[(3n+2+2\delta)^{-\beta}-(3n+1-2\delta)^{-\beta}\big].$$
+Then $A_1(\delta)>0>A_2(\delta)$, and with $a=-A_2(\delta)$, $b=A_1(\delta)$ the measure
+$$\nu_\delta=\sum_{m\in\mathbb Z}\big(a\,\delta_{3m}+b\,\delta_{3m+1+\delta}+b\,\delta_{3m-1-\delta}\big)$$
+is 1D-reflectionless. Its consecutive gaps are $1+\delta,\,1-2\delta,\,1+\delta$ (period 3), so for $\delta\ne0$ the support
+is not an arithmetic progression. Consequently $\mu_\delta=m_{d-1}\otimes\nu_\delta$ (the measure displayed in the Summary)
+is a reflectionless measure for $R^s$, $s=d-1+\beta$, made of parallel hyperplanes that are **not equally spaced**.
+
+*Proof.* Signs: for $\delta<\frac12$, $1+\delta<2-\delta$, so every term of $A_1$ is positive; for $\delta>-\frac14$,
+$2+2\delta>1-2\delta>0$, so every term of $A_2$ is negative; both series converge (terms $O(n^{-1-\beta})$). The points
+$\dots<-1-\delta<0<1+\delta<2-\delta<3<\dots$ are distinct, $\nu_\delta$ is 3-periodic, so Corollary 2.3 and Lemma 2.4 apply.
+The configuration is symmetric about $0$ (and about every $3m$), so $S_R(3m)=0$ for all $R$; it is also symmetric about
+$\frac32$, so $S_R(3-q)=-S_R(q)$, and by periodicity all equilibrium equations reduce to $\lim_RS_R(1+\delta)=0$. Seen from
+$q=1+\delta$: the atoms $3m+1+\delta$, $m\ne0$, cancel in pairs ($\pm3m$); the $a$-atoms lie at distances $3n+1+\delta$ to the
+left and $3n+2-\delta$ to the right ($n\ge0$); the atoms $3m-1-\delta$ lie at distances $3n+2+2\delta$ to the left and
+$3n+1-2\delta$ to the right. Pairing the $n$-th left and right atoms of each kind (the window $|p-q|\le R$ leaves at most two
+unpaired terms per kind, each $O(R^{-\beta})$) gives $\lim_RS_R(1+\delta)=aA_1(\delta)+bA_2(\delta)=0$. $\square$
+
+*Remarks.* (1) $\delta=0$: $A_2(0)=-A_1(0)$, $a=b$, the lattice $\mathbb Z$. As $\delta\to\frac12$, $b/a\to0$ and the limit is
+$3\mathbb Z$; as $\delta\to-\frac14$, $a/b\to0$ and the limit is $\frac32\mathbb Z+\frac34$ (consistent with Lemma 2.5).
+(2) Hurwitz form: $A_1=3^{-\beta}[\zeta(\beta,\frac{1+\delta}3)-\zeta(\beta,\frac{2-\delta}3)]$,
+$A_2=3^{-\beta}[\zeta(\beta,\frac{2+2\delta}3)-\zeta(\beta,\frac{1-2\delta}3)]$ (differences of Hurwitz zeta values are given by
+the convergent series for $\operatorname{Re}\beta>0$). Sample ratios [numerical, `code_A/check_3periodic_convergence.py`]:
+$a/b=4.5525063675$ ($\beta=0.3,\delta=0.25$), $0.4748488115$ ($\beta=0.5,\delta=-0.1$), $29.9105889815$ ($\beta=0.7,\delta=0.4$);
+for these, $M^\beta\cdot[W_M(1+\delta)-W_M(0)]$ with window $M$ is constant to 4 digits (pure $O(M^{-\beta})$ truncation error),
+while multiplying $a/b$ by $1.3$ leaves a nonzero limit.
+
+### 3.3 Periodic configurations form large families [proved]
+
+Fix $N\ge1$. For $x=(x_0,\dots,x_{N-1})\in(-\frac14,\frac14)^N$ and $y\in(-\frac12,\frac12)^N$ (indices mod $N$) put
+$p_i=i+x_{i\bmod N}$, $w_i=1+y_{i\bmod N}$ ($i\in\mathbb Z$) and $\nu_{x,y}=\sum_iw_i\delta_{p_i}$. Since $p_{i+1}-p_i>\frac12$, the
+support is locally finite with bounded local mass, and $\nu_{x,y}$ is $N$-periodic.
+
+**Theorem 3.4 (E3).** The set $Z=\{(x,y):\nu_{x,y}\text{ is reflectionless}\}$ is, near $(0,0)$, a real-analytic submanifold
+of $\mathbb R^{2N}$ of dimension $N+1$. The configurations in $Z$ whose support is an arithmetic progression form a linear
+subspace of dimension $\le3$ (2 if $N$ is odd). Hence for $N\ge3$, arbitrarily close to the lattice $\mathbb Z$ there are
+reflectionless $N$-periodic configurations of hyperplanes that are not equally spaced, depending on $N+1$ real
+parameters ($N-2$ or $N-1$ of them beyond translation, scaling and the two-weight lattices). For $N=2$, $Z$ coincides near
+$(0,0)$ with the two-weight lattices.
+
+*Proof.* *Equations.* By periodicity $\Delta(p_i+N,p_i)=\lim_R[S_R(p_i+N)-S_R(p_i)]=0$ (Lemma 2.4) and $\Delta$ is
+translation-covariant, so $\nu_{x,y}$ is reflectionless iff $G_j(x,y):=\Delta(p_j,p_0)=0$, $j=1,\dots,N-1$.
+*Analyticity.* $G_j=\sum_{i\notin\{0,j\}}w_i[k(p_j-p_i)-k(p_0-p_i)]+w_0k(p_j-p_0)-w_jk(p_0-p_j)$. Each term extends holomorphically
+to a complex neighbourhood (principal branch of $z^{-\beta}$ on $\operatorname{Re}z>0$, applied to $\pm(p_j-p_i)$), and for
+$|i|>N+2$ the term is bounded by $C|i|^{-1-\beta}$ uniformly there (mean value inequality for $z^{-\beta}$). So $G$ is
+real-analytic.
+*Derivative in $x$ at $(0,0)$.* Termwise differentiation is justified (the differentiated terms are $O(|i|^{-1-\beta})$),
+and gives $\partial_{x_l}G_j=(T)_{jl}-(T)_{0l}$, where, for $\xi\in\mathbb R^N$,
+$$(T\xi)_j=\sum_{n\ne0}k'(n)\,(\xi_j-\xi_{j-n}),\qquad k'(n)=-\beta|n|^{-1-\beta}.$$
+$T$ is a symmetric circulant ($k'$ even); $Te_m=-A(\theta_m)e_m$ for $e_m=(e^{ij\theta_m})_j$, $\theta_m=2\pi m/N$, with
+$A(\theta)=2\beta\sum_{n\ge1}n^{-1-\beta}(1-\cos n\theta)>0$ for $\theta\notin2\pi\mathbb Z$. So $\ker T=\mathbb R(1,\dots,1)$ and
+$\operatorname{ran}T=\{\zeta:\sum\zeta_j=0\}$. Given $\eta\in\mathbb R^{N-1}$, let $\zeta_0=c$, $\zeta_j=\eta_j+c$ with
+$c=-\frac1N\sum_j\eta_j$; then $\zeta=T\xi$ for some $\xi$ and $D_xG(0,0)\xi=\eta$. So $D_xG(0,0)$ is onto $\mathbb R^{N-1}$, and the
+real-analytic implicit function theorem gives a manifold of dimension $2N-(N-1)=N+1$.
+*Lattice-type solutions.* The support $\{p_i\}$ (ordered) is an arithmetic progression iff $x_{j+1}-x_j$ is the same for
+all $j$ (cyclically); these differences sum to $0$, so iff $x$ is constant. For $x\equiv c$ the configuration is a translate
+of $\mathbb Z$ with $N$-periodic weights, and by Lemma 2.4, $\lim_RS_R(j)=\sum_{n\ge1}(w_{j-n}-w_{j+n})n^{-\beta}
+=-2i\sum_m\hat w(m)e^{ij\theta_m}S(\theta_m)$, where $\hat w(m)=\frac1N\sum_jw_je^{-ij\theta_m}$ and
+$S(\theta)=\sum_{n\ge1}n^{-\beta}\sin n\theta$. This is independent of $j$ iff $\hat w(m)S(\theta_m)=0$ for all $m\not\equiv0$.
+By Lemma 3.5, $S(\theta_m)\ne0$ unless $\theta_m\in\{0,\pi\}$; so $w_j=A+B(-1)^j$ ($B=0$ if $N$ is odd). The lattice-type part
+of $Z$ is therefore contained in $\{x\text{ const},\ w\in\operatorname{span}(1,(-1)^j)\}$, of dimension $\le3$; a manifold of
+dimension $N+1\ge4$ cannot lie in it. For $N=2$ that subspace has dimension $3=N+1$ and consists of reflectionless
+configurations (Proposition 3.1(c)), so it is $Z$ near $(0,0)$. $\square$
+
+**Lemma 3.5.** For $\beta\in(0,1)$ and $\theta\in(0,\pi)$,
+$$S(\theta)=\sum_{n\ge1}\frac{\sin n\theta}{n^\beta}=\frac{\sin\theta}{\Gamma(\beta)}\int_0^\infty\frac{u^{\beta-1}e^{-u}\,du}{1-2e^{-u}\cos\theta+e^{-2u}}>0,$$
+and $S(2\pi-\theta)=-S(\theta)$, $S(\pi)=0$.
+
+*Proof.* The series converges (Dirichlet), so by Abel's theorem $S(\theta)=\lim_{\varepsilon\to0}\sum_nn^{-\beta}e^{-n\varepsilon}\sin n\theta$.
+With $n^{-\beta}=\Gamma(\beta)^{-1}\int_0^\infty u^{\beta-1}e^{-nu}du$ and Fubini (absolute convergence for $\varepsilon>0$),
+$\sum_nn^{-\beta}e^{-n\varepsilon}\sin n\theta=\Gamma(\beta)^{-1}\int_0^\infty u^{\beta-1}\operatorname{Im}\frac{q e^{i\theta}}{1-qe^{i\theta}}du$
+with $q=e^{-u-\varepsilon}$, and $\operatorname{Im}\frac{qe^{i\theta}}{1-qe^{i\theta}}=\frac{q\sin\theta}{1-2q\cos\theta+q^2}$. The
+denominator is $(q-\cos\theta)^2+\sin^2\theta\ge\sin^2\theta$, so $u^{\beta-1}e^{-u}/\sin^2\theta$ dominates and $\varepsilon\to0$
+gives the formula. The rest is clear. $\square$
+
+**Corollary 3.6.** For $N\ge3$ the $N$-periodic families of Theorem 3.4 give, via Theorem R, reflectionless measures
+$\sum_iw_i\mathcal H^{d-1}|_{L+p_iv}$ for $R^s$ depending on $N+1$ parameters. In particular no finite list of
+families describes the reflectionless measures, even among measures invariant under $d-1$ independent translations.
+A symmetric 5-periodic non-lattice example is computed in §7 [numerical].
+
+## 4. Rigidity for finite measures [proved]
+
+**Proposition 4.1.** Let $\nu\ne0$ be finite, 1D-reflectionless, with $\int|t|^{1-\beta}d\nu(t)<\infty$ (e.g. compactly
+supported). Then $\nu=c\,\delta_p$.
+
+*Proof.* *Step 0.* For $h\in\operatorname{Lip}_0$ put $\tilde\ell(h)=\frac12\iint_{t\ne\tau}k(t-\tau)[h(\tau)-h(t)]d\nu(t)d\nu(\tau)$; the
+integrand is bounded by $\max(\operatorname{Lip}h,2\|h\|_\infty)$ (use $|t-\tau|^{1-\beta}\operatorname{Lip}h$ if $|t-\tau|\le1$
+and $2\|h\|_\infty|t-\tau|^{-\beta}$ otherwise), so $\tilde\ell$ is well defined. If $\int g\,d\nu=0$ then
+$\ell_\nu(g)=\tilde\ell(g)$: split $\mathbb R^2$ as in Lemma 1.1' ($J\supset\operatorname{supp}g$); the pieces $J^c\times J$ and
+$J\times J^c$ of $\tilde\ell(g)$ add up to $\int_{J^c}k(g\nu)d\nu$ (absolute convergence because $\nu$ is finite).
+*Step 1.* Reflectionless means $\tilde\ell(g)=0$ whenever $\int gd\nu=0$; by linearity $\tilde\ell(h)=\gamma\int h\,d\nu$ for all
+$h\in\operatorname{Lip}_0$, with $\gamma=\tilde\ell(e)/\int e\,d\nu$ for any fixed $e$ with $\int e\,d\nu\ne0$.
+*Step 2: $\gamma=0$.* Let $\varphi\in\operatorname{Lip}_0$, $0\le\varphi\le1$, $\varphi=1$ on $[-1,1]$, $\operatorname{supp}\varphi\subset[-2,2]$,
+$\operatorname{Lip}\varphi\le1$, and $\varphi_R=\varphi(\cdot/R)$, $R\ge1$. The integrand of $\tilde\ell(\varphi_R)$ is bounded by $2$
+and tends to $0$ pointwise, so $\tilde\ell(\varphi_R)\to0$, while $\gamma\int\varphi_Rd\nu\to\gamma\nu(\mathbb R)$, $\nu(\mathbb R)>0$.
+*Step 3.* $h_R(t)=t\varphi_R(t)$ has $\operatorname{Lip}h_R\le1+2R\cdot R^{-1}=3$, so the integrand of $\tilde\ell(h_R)$ is
+bounded by $3|t-\tau|^{1-\beta}\le3(|t|^{1-\beta}+|\tau|^{1-\beta})$, which is $\nu\times\nu$-integrable. Since $h_R(\tau)-h_R(t)\to\tau-t$
+and $k(t-\tau)(\tau-t)=-|t-\tau|^{1-\beta}$, dominated convergence gives
+$$0=\gamma\int h_Rd\nu=\tilde\ell(h_R)\longrightarrow-\tfrac12\iint_{t\ne\tau}|t-\tau|^{1-\beta}d\nu(t)d\nu(\tau).$$
+So $\nu\times\nu$ is carried by the diagonal: $\nu(\mathbb R)^2=\sum_p\nu(\{p\})^2\le\max_p\nu(\{p\})\cdot\nu(\mathbb R)$, i.e.
+$\nu=\nu(\{p\})\delta_p$. $\square$
+
+**Corollary 4.2.** If $\mu=m_{d-1}\otimes\nu$ is reflectionless for $R^s$ and $\nu$ is finite with
+$\int|t|^{1-\beta}d\nu<\infty$ (e.g. $\mu$ lives in a slab $\{|x_d|\le T\}$), then $\mu=c\,\mathcal H^{d-1}|_L$ for a hyperplane
+$L$ parallel to $\mathbb R^{d-1}$. (This is a "virial identity" in the sense of `targets/reflectionless-growth/`, applied to
+the test function $t$; Step 2 is needed because $\int t\varphi_R\,d\nu\ne0$ in general.)
+
+## 5. A warning example: zero field on the support, not reflectionless [proved]
+
+**Proposition 5.1.** Let $\lambda=\frac\beta2-1\in(-1,-\frac12)$ and $\nu=t_+^\lambda\,dt$. Then:
+(a) $\nu$ is locally finite with 1D restricted growth, and for every $t>0$ the absolutely convergent integral
+$V(t)=\int k(t-\tau)\,d\nu(\tau)$ equals $0$. Among the exponents $\lambda\in(-1,\beta-1)$ this happens only for $\lambda=\frac\beta2-1$.
+(b) For every $g\in\operatorname{Lip}_0$ with $\int g\,d\nu=0$, $\ell_\nu(g)=\Theta\,g(0)$, where
+$$\Theta=\int_0^1(1-u)^{-\beta}u^{\beta/2-1}\log\tfrac1u\,du=B(\tfrac\beta2,1-\beta)\big[\psi(1-\tfrac\beta2)-\psi(\tfrac\beta2)\big]
+=\pi\cot\big(\tfrac{\pi\beta}2\big)B\big(\tfrac\beta2,1-\beta\big)>0 .$$
+So $\nu$ is not reflectionless, although its field is constant on $\operatorname{supp}\nu$; (H1) fails at $0$.
+(c) In $\mathbb R^d$, $\mu=(x_d)_+^{(s-d-1)/2}dm_d$ is diffuse with restricted growth, $\int K(x-y)d\mu(y)$ converges absolutely
+and vanishes for every $x$ with $x_d>0$, but $\langle\mathcal R(f\mu),1\rangle_\mu=c_{d,s}\Theta\big(\int f(x',0)dx'\big)e_d$.
+
+*Proof.* (a) $\lambda>-1$ gives local finiteness; $\int_1^\infty t^{\lambda-1-\beta}dt<\infty$. For $t>0$, near $\tau=t$ the
+singularity is integrable and at infinity $|k(t-\tau)|\tau^\lambda\sim\tau^{\lambda-\beta}$, $\lambda-\beta<-1$. Substituting
+$\tau=tu$ on $(0,t)$ and $\tau=t/u$ on $(t,\infty)$:
+$V(t)=t^{1-\beta+\lambda}[B(\lambda+1,1-\beta)-B(\beta-\lambda-1,1-\beta)]$. For $\lambda=\frac\beta2-1$ both arguments equal $\frac\beta2$.
+$a\mapsto B(a,1-\beta)$ is strictly decreasing, which gives uniqueness.
+(b) Let $R>1$ with $\operatorname{supp}g\subset(-R+1,R-1)$, $J=(-R,R)$. For $t\in(0,R)$, $W^{(J)}(t)=V(t)-\int_{J^c}k(-\tau)d\nu=:C'_J$
+is constant, and $W^{(J)}_\varepsilon(t)=C'_J-E_\varepsilon(t)$ with $E_\varepsilon(t)=\int_{|t-\tau|<\varepsilon}k(t-\tau)d\nu(\tau)$.
+By Lemma 2.1 and $\int gd\nu=0$, $\ell_\nu(g)=\lim_\varepsilon\int_0^\infty g(t)E_\varepsilon(t)t^\lambda dt$. Scaling,
+$E_\varepsilon(\varepsilon x)=\varepsilon^{1-\beta+\lambda}e(x)$ with $e(x)=\int_{y>0,|x-y|<1}k(x-y)y^\lambda dy$, and since
+$2+2\lambda-\beta=0$, $\int_0^\infty gE_\varepsilon t^\lambda dt=\int_0^\infty g(\varepsilon x)e(x)x^\lambda dx$.
+Bounds on $e$: for $0<x<1$, $V(x)=0$ gives $e(x)=\int_1^\infty w^{-\beta}(x+w)^\lambda dw\in(0,\frac2\beta]$; for $x\ge1$,
+$e(x)=\int_0^1v^{-\beta}[(x-v)^\lambda-(x+v)^\lambda]dv>0$, with $e\le B(1-\beta,\frac\beta2)$ on $[1,2]$ and
+$e(x)\le2|\lambda|2^{1-\lambda}x^{\lambda-1}$ for $x\ge2$ (mean value theorem). So $0<e(x)x^\lambda\in L^1(0,\infty)$, and dominated
+convergence gives $\ell_\nu(g)=g(0)\Theta$ with $\Theta=\int_0^\infty e(x)x^\lambda dx>0$.
+Closed form: $\Theta=\lim_{\delta\to0}\int_\delta^\infty x^\lambda e(x)dx$. Split the inner integral at $y=\delta$. The part over
+$\{x>\delta,y>\delta,|x-y|<1\}$ converges absolutely and is antisymmetric, so it vanishes. The rest, after
+$x=\delta X$, $y=\delta Y$ (the power of $\delta$ is $2-\beta+2\lambda=0$), is
+$\int_1^\infty\int_0^1\chi_{X-Y<1/\delta}(X-Y)^{-\beta}(XY)^\lambda dYdX\to\int_1^\infty\int_0^1(X-Y)^{-\beta}(XY)^\lambda dYdX$. With
+$Y=Xu$ and $1-\beta+2\lambda=-1$ this equals $\int_1^\infty X^{-1}\int_0^{1/X}(1-u)^{-\beta}u^\lambda du\,dX
+=\int_0^1(1-u)^{-\beta}u^\lambda\log\frac1u\,du=-\partial_aB(a,1-\beta)|_{a=\beta/2}$, and
+$-\partial_aB(a,b)=B(a,b)[\psi(a+b)-\psi(a)]$, $\psi(1-z)-\psi(z)=\pi\cot\pi z$.
+(c) $(s-d-1)/2=\lambda$; Lemma 1.0, Proposition 1.2 and (b) give the pairing. For $x_d>0$, Tonelli and the first
+integral of §0 give $\int|K(x-y)|d\mu(y)=C'_{d,s}\int|x_d-\tau|^{-\beta}\tau_+^\lambda d\tau<\infty$, and Fubini gives
+$\int K(x-y)d\mu(y)=c_{d,s}V(x_d)e_d=0$. $\square$
+
+*Meaning.* The weak pairing sees a boundary term at the free boundary. In potential-theoretic terms, $t_+^{-\alpha/2}$
+($-\alpha/2=\frac\beta2-1$) is the "singular" endpoint behaviour of the $\alpha$-harmonic free-boundary problem; Lemma 2.2
+applies only to "regular" endpoints, e.g. densities $O(\operatorname{dist}^{\gamma})$ with $\gamma>\frac\beta2-1$, which make (H1)
+hold. Numerics [numerical, `code_A/check_halfline.py`]: $M(\lambda)=0$ to machine precision at $\lambda=\frac\beta2-1$;
+$e(10^{-6})\approx2/\beta$; $\Theta(0.5)=16.4746$, $\Theta(0.8)=6.98008$, matching $\pi\cot(\pi\beta/2)B(\beta/2,1-\beta)$.

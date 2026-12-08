@@ -619,3 +619,4 @@
 - 2026-12-08 06:16 PT — quasisymmetry-scale (N083): both confirmations of v2 revision 1 PASS → paper version 2 FINAL (28 pp.).
 - 2026-12-08 06:40 PT — reflectionless-growth (N055): both confirmations of revision 1 PASS → paper FINAL (13 pp.). 70 final papers.
 - 2026-12-08 06:42 PT — eighteenth wave launched: reflectionless-products (N060, product sub-case), flotation-homothety (N123, continuation from the N124 limit solutions), factory-moments (N186, moment conditions, building on N185).
+- 2026-12-08 07:20 PT — flotation-homothety (N123): constructor A — no counterexample; rigidity theorem: C² limits of symmetric solutions with D → 1/2 are ellipses (the continuation route from non-elliptic Radon bodies fails). Hostile audit and blind reconstruction launched.

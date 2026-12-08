@@ -303,3 +303,50 @@ audit's transcriptions and with my knowledge of these books, and STATUS item 12 
     are balanced. $\mathsf D_n^+$ is closed under $q+q$ exactly for even $n$ ($2\le n\le9$).
   - **D.** Remark 4.6 in closed form: $H_\mu(0,t)=F(t)+F(2t)/4=0$, where
     $F(T)=\Re\bigl(T^{2+i\gamma}/(2+i\gamma)\bigr)$, and the $\rho_0$ values equal the writer's.
+
+## Re-review of revision 1
+
+Re-reviewed 2026-12-08, 15:12–15:15 UTC. Revision 1: `main.tex` md5 355c4ff94fc30e29380e39d0b9c1c8b1 (852 lines), `main.pdf`
+md5 f6c8b613a0da35884c1d008c6409812e (19 pp.). Compared with the audited draft in commit d63dcc8 (`main.tex` md5 29fba21c…,
+confirmed with `git show`). I read `REVISIONS.md`, but not `AUDIT_paper_2.md`.
+
+**Verdict: PASS.**
+
+- **Only the listed passages changed.** `git diff d63dcc8 -- paper/phi-symmetric-measures/main.tex` has exactly seven one-line
+  hunks, at lines 52, 95, 153, 162, 631, 638 and 795: the seven passages listed in `REVISIONS.md`. The file still has 852
+  lines. In each line I stripped the common prefix and suffix, and the changed span is exactly the replaced phrase.
+  Everything else in those lines, and every other line of the paper, is unchanged. No other statement, proof or constant
+  changed. The author line, `pdfauthor` and the acknowledgment line are untouched.
+- **F2–F6 are applied verbatim.** I compared the revision with my own copy of the draft with F1–F6 applied (alternative F2
+  text, `/tmp/phi_paper_audit1/fixed_alt/`). Lines 153 (F2, alternative text), 162 (F5), 631 (F6), 638 (F4) and 795 (F3) are
+  character-for-character identical to it. The only lines that differ from my copy are 52 and 95, where the other auditor's
+  text was used.
+- **Abstract (line 52), the other auditor's text instead of my F1.** The new end of the sentence is "is $\varphi$-symmetric
+  for every $\varphi$, because the rotation by $2\pi/3$ about any point of the support preserves it; but, unless the three
+  weights are equal or two of them vanish, it is not invariant under the point reflection about each point of its support,
+  and for the hexagonal tiling the support itself is not symmetric about each of its points." It is correct:
+  - the rotation $\Theta_p$, $p\in S_w$, preserves $\mu_w$ (Lemma 5.1(b)), and by Lemma 2.3 this is exactly why $\mu_w$ is
+    $\varphi$-symmetric (Proposition 5.2);
+  - invariance under the point reflection about every support point is equivalent to the property of Lemma 5.4, which holds
+    exactly for exceptional $w$. It is the property that all members of $\cJ_d$ have (Lemma 2.4(c)), so its failure is what
+    places $\mu_w$ outside the expected form (Proposition 5.6);
+  - the statement about the support is now made only for the honeycomb, where it is true (the remark after Proposition 5.2).
+
+  The false claim of the draft is gone. The text is at least as precise as my F1: it names the failing property instead of
+  only its consequence, and it attaches the rotation to $\varphi$-symmetry. Its wording "the point reflection about each
+  point of its support" matches §1.3 (line 119).
+- **Line 95 (the other auditor's fix 3; covers my O1).** The new text is "$\varphi>0$ on $[0,b_\varphi)$ by the definition of
+  $b_\varphi$, and $\varphi=0$ on $(b_\varphi,\infty)$ because $\varphi$ is non-negative and non-increasing". It is correct
+  and complete for membership in $\fF$: for $u>b_\varphi$ there is a zero $u'<u$, so $0\le\varphi(u)\le\varphi(u')=0$, and no
+  continuity is needed. The sentence remains grammatical, as a list of four facts.
+- **Build.** A copy of `main.tex` in `/tmp/phi_paper_audit1/rev1_build/` compiles with four pdflatex passes. The log has no
+  warnings, no undefined references or citations, and no over- or underfull boxes; the output has 19 pages. PDF Title and
+  Author ("Curated by Paata Ivanisvili") are unchanged, and Creator and Producer are empty. The pdftotext output equals that
+  of the committed PDF. Rebuilt with `SOURCE_DATE_EPOCH` set to the committed CreationDate (2026-12-08 15:07:19 UTC) and
+  `FORCE_SOURCE_DATE=1`, the PDF is byte-identical to the committed `main.pdf`: md5 f6c8b613a0da35884c1d008c6409812e. All
+  changed passages appear in the rendered text.
+- **STATUS.md.** It records `main.tex` 355c4ff94fc30e29380e39d0b9c1c8b1 (852 lines) and `main.pdf`
+  f6c8b613a0da35884c1d008c6409812e (19 pp.); both match. It also records the md5 of this report before this section was
+  appended (7f0a6dd1…), which matched. The STATUS corrections asked for in F6 (JNT Lemma 4.6 and Proposition 4.7 also assume
+  power growth) and for F2 (Credits paragraph, item 8) are present.
+- `code/` is unchanged since d63dcc8 (script and output md5s as in STATUS.md), and `code_audit1/` is as I left it.

@@ -327,8 +327,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
 ## Eighteenth wave (launched 2026-12-08 06:45 PT; constructors time-boxed ~3 h)
 - reflectionless-products (P111-Q2 / N060): note + constructor A (bc-dfdf6715…): product sub-case μ = ℋ^{d−1} × ν (1D kernel sign(t)|t|^{−β}); is the
   conjectured list complete (two alternating weights?).
-- flotation-homothety (P144-Q1 / N123): note + constructor A (bc-437f3700…): continuation from the N124 continuum of non-elliptic limit solutions to a
-  symmetric non-elliptic K with K^D = λK for D near 1/2 (counterexample attempt).
+- flotation-homothety (P144-Q1 / N123): constructor A done (07:18 PT; unaudited): no counterexample; Theorem 9 — C² limits (C²_+) of symmetric solutions
+  with D → 1/2 are ellipses, so the continuation route fails (obstruction k(x) = k(x*), k(x)k(x*) = c^{−4}); gap: Lemma L* (local rigidity uniform in D).
+  Hostile (bc-44fc5471…), blind (bc-df539bbb…): running.
 - factory-moments (P047-Q2 / N186): note + constructor A (bc-f0b00e37…): Besov-type sufficient (and necessary) conditions for finite α-th moments of the
   number of tosses (builds on N185).
 

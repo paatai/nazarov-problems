@@ -274,3 +274,84 @@ factual claims (build, md5 sums, page count, 32 KB, outputs, timings, bibliograp
   `data/pdf/P108.txt`; an online scan of [Ma1]; [Ma2] not reachable (publisher site refuses scripted access). §§2–3 saved.
 - 15:00–15:05 Analytic core, STATUS items, fixes and verdict saved. Equation numbers (6.7) (bound on w) and (6.8) (identity
   for u_lambda) checked against the compiled PDF.
+
+## Re-review of revision 1
+Re-reviewed 2026-12-08, finished 15:19 UTC. Revision checked: `main.tex` md5 355c4ff94fc30e29380e39d0b9c1c8b1 (852 lines),
+`main.pdf` md5 f6c8b613a0da35884c1d008c6409812e (19 pp.), against the audited copy in commit d63dcc8 (`main.tex`
+29fba21cf8adfce82f96af9c45eb93b1, `main.pdf` d978f08a513a018e6c2db1852d7faf05). Read: `REVISIONS.md`, `STATUS.md`, the
+diff and the JNT TeX source; `AUDIT_paper_1.md` not read. Nothing was written except this section (build in
+`/tmp/audit2_rev1/`); no git command that writes was used.
+
+**Verdict: PASS.** The three required fixes of this audit are correctly applied (two verbatim; the [Ma2] credit with audit
+1's text, which is accurate). The four other changes are correct and introduce no error, nothing else in `main.tex`
+changed, the PDF is a clean build of the revised `main.tex`, and the md5 values in STATUS.md match.
+
+### Diff
+`git diff d63dcc8 -- paper/phi-symmetric-measures/main.tex` replaces seven lines (52, 95, 153, 162, 631, 638, 795): 7
+insertions, 7 deletions. The word diff contains only the edits below. No other statement, constant, equation, label or
+citation changed, and the preamble, the author line, the acknowledgment line and the bibliography are untouched.
+
+### This audit's required fixes
+1. Abstract, line 52 (my report said line 51; the target string was unique): my replacement text, verbatim.
+2. §1.5, line 153: audit 1's text was chosen: "it is Exercise 2 of Chapter 20 of Mattila's book [Ma1]; a commented-out
+   passage of the TeX source of arXiv:1612.04754v1 (lines 912--923) states that it also follows by repeating the proof of
+   [Ma2, Lemma 3.6], which we have not consulted." Checked in `data/src/P110/main.tex` (arXiv v1): every non-empty line in
+   912–923 begins with `%`; the lines are the proof of the commented-out lemma "Doubling at infinity" (907–910); line 915
+   says "by repeating of the proof of Lemma 3.6 of \cite{Mat2}, one infers that the symmetric measures supported in a line
+   take one of three forms", and lines 917–921 list cH^1|L, a single Dirac mass, and
+   sum_n (a_1 delta_{x+2nl} + a_2 delta_{x+(2n-1)l}) with a_1, a_2 >= 0, which is Theorem A for phi = 1_[0,1) (a vanishing
+   a_i gives a progression of step 2l with constant weights). JNT's [Mat2] is Mattila, Adv. Math. 115 (1995), the paper's
+   [Ma2]. The sentence now reports what that passage states, asserts nothing about [Ma2] itself and agrees with line 144.
+   Correct; it settles fix 2 in substance.
+3. §1.2, line 95 (my report said line 97; the target string was unique): my replacement text, verbatim.
+
+### The other changes
+- Line 162 (§1.6 Scope) adds "and, on the line, whether the condition at the large scales t >= T alone suffices for the
+  conclusion of Theorem A (Problem 4)" to the open questions. This agrees with Problem 4 and Remark 3.8 (small scales alone do
+  not suffice; Corollary 3.2(i) survives with large scales only). The sentence is grammatical, and the reference compiles to
+  "Problem 4".
+- Line 631 (§6.3): "of [JNT, Lemmas 4.1--4.4], only Lemma 4.1, which is not used, assumes power growth." True in the TeX
+  source, where section 4 numbers Lemmas 4.1–4.6 at lines 892, 927, 974, 1003, 1034, 1082 and Proposition 4.7 at 1133
+  (equations have their own counter). Lemma 4.1 assumes power growth and Lemmas 4.2–4.4 do not. Lemma 4.6, which does, is
+  outside the range and is described correctly at line 150. "Lemma 4.1" cannot be confused with a result of the paper,
+  whose 4.1 is Theorem 4.1, and the paper uses no result of JNT §4 besides Lemma 4.4 (with Lemmas 4.2 and 4.3 inside its
+  proof) and, at line 150, Lemma 4.6. This is my optional O1 in substance.
+- Line 638 (proof of Theorem D): after "Translating, we may assume x_0 = 0", mu is the translated measure. Theorem A applies
+  to it on L, and since the list of Theorem A is invariant under translations, the original measure is in that list on
+  L + x_0. If 0 is in the original support, then 0 is in L + x_0, so L + x_0 = L passes through 0. Lemma 3.5 (the members of
+  J_1 with 0 in their support are exactly the measures of Theorem A with 0 in their support) then applies on it, and a member
+  of J_1 on a line through 0 is a member of J_d with the same V, E and f. Correct; it removes the earlier slip, where
+  "0 in S" is automatic after the translation. The case k = 0 (c delta_{x_0}, in J_d exactly when x_0 = 0) is left to the
+  reader as before, and is trivial.
+- Line 795 (Problem 4): "non-zero" added. Correct: the zero measure satisfies the condition vacuously and is not in the list
+  of Theorem A.
+
+### Build and PDF
+Fresh copy of the revised `main.tex` in `/tmp/audit2_rev1/`, four `pdflatex` passes: exit 0 each time. The log has no
+warning, no undefined reference or citation and no over- or underfull box. The PDF has 19 pages, Title "On the structure of
+phi-symmetric measures: the line, the honeycomb, and growth in the plane", Author "Curated by Paata Ivanisvili", and empty
+Creator and Producer. It has the size of the committed `main.pdf` (498837 bytes) and differs from it in 64 bytes, all inside
+/CreationDate, /ModDate and /ID; the `pdftotext` outputs are identical. In the compiled text the seven changed passages read
+as in `main.tex`, with every reference resolved.
+
+### STATUS.md and other files
+- The md5 values match: revision `main.tex` 355c4ff94fc30e29380e39d0b9c1c8b1 (852 lines) and `main.pdf`
+  f6c8b613a0da35884c1d008c6409812e, 19 pp.; audited `main.tex` 29fba21cf8adfce82f96af9c45eb93b1 and `main.pdf`
+  d978f08a513a018e6c2db1852d7faf05 (recomputed from commit d63dcc8); this report defb9081764e71d0fbbe71e19fb96c56 (before
+  this section). I did not check the md5 given for `AUDIT_paper_1.md`, since I do not open that file.
+- The revision's edits of STATUS.md are accurate. [JNT] Lemma 4.6 (TeX 1082) and Proposition 4.7 (TeX 1133) assume power
+  growth (my O4). The Credits paragraph and item 8 quote the first version's wording at line 153 exactly and describe the
+  new one correctly. The list of the seven changes and their places (§1.2 after Definition 1.1, §1.5, §1.6, §6.3, the proof
+  of Theorem D, Problem 4) matches the diff.
+- Since d63dcc8 the revision changed only `main.tex`, `main.pdf`, `STATUS.md` and `REVISIONS.md` in this folder. `code/` is
+  unchanged, and this report and `code_audit2/` are identical to the versions committed in fb64978.
+
+### Non-blocking remarks
+- History: the revised `main.tex`, `main.pdf`, `STATUS.md` and `REVISIONS.md` are in commit c3b6484, whose message is
+  "packing-cantor-sums: paper drafted (14 pp.)". Commit 74c130a, whose message announces this revision, changes only files
+  of two other projects. The content at HEAD is the revision checked here; only the commit messages are mixed up.
+- STATUS.md, lines 18–21: the sentence "Corrected in revision 1 (audit 1 F6, audit 2 O4): ..." was inserted before the last
+  item of the list "Also taken from arXiv v1 and checked in the TeX source" ("the commented-out lines 912–923 ..."), which
+  now reads as part of the correction. Moving the sentence after that item restores the list.
+- My optional O2 (also cite [Ma3, §10.3]) was not applied, for the reason given in REVISIONS.md; it does not affect the
+  verdict.

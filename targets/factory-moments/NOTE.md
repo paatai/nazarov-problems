@@ -1,5 +1,6 @@
 # Target factory-moments — Bernoulli factories with a finite α-th moment of the number of tosses (P047-Q2, problem N186)
 
+Author: Curated by Paata Ivanisvili. Locked note (note-writer, first version 2026-12-08).
 Status (literature): PARTIALLY SOLVED (catalog/openness/G_prob_comb.md, block P047-Q2). Launched 2026-12-08 (note-writer +
 constructor A). Claim tags: [proved] (with pointer), [conditional on X], [numerical] (evidence only), [failed], [to prove].
 Status (this target): constructor A proves the "if" half of the suggested conjecture (Theorem A) and **refutes the "only if"
