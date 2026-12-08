@@ -300,7 +300,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Theorem P (planar Gaussian growth ⇒ Mattila-symmetric). Blind A (05:27 PT): Theorem 1, Lemma T/Cor. T.2, Prop. H (+ higher d), Lemma 2.2 all
   VALID (elementary proof of Theorem 1; 𝒥_1 wording fix). Hostile (05:34 PT): no error (X1–X5); refutation genuine; χ-case of Thm 1 = Mattila's
   exercise; odd d ≥ 3 examples in Coulangeon–Schürmann 2021; planar examples, Lemma T, Theorem P new AFAWCT. **VERIFIED → N059 SOLVED (disproved for d ≥ 2;
-  yes for d = 1).** Blind B (bc-6049c6e9…) on Lemma 1.5 / 2.6–2.7 / Prop. D / Theorem P running. Paper writer next.
+  yes for d = 1).** Blind B (bc-6049c6e9…) on Lemma 1.5 / 2.6–2.7 / Prop. D / Theorem P running. Paper writer (bc-e98cfa1c…) running.
 - reflectionless-growth (P104-Q3 / N055): constructor A done (04:57 PT; unaudited): no power bound; isolated clusters light (Thm 4.1) and nearly
   (⌊s⌋+1)-flat (Thm 5.1); lacunary thin shells rigid (Cor 6.2); LAL ⇒ power growth along a sequence [conditional]. Blind (05:16 PT): W1–W8 all
   VALID (better constants in 5.1, 7.1). Hostile (05:19 PT): no fatal error, fixes F1–F5, S1 (LAL with threshold ≍ D/Λ); 3.2, 4.1, 5.1, 6.1–6.2
