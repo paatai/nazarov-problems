@@ -13,20 +13,15 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 64
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 65
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), centers-mean-width (18), chemotaxis-bound (13), convex-body-domination (17),
 cww-constant (17), dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-deviations (17), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16), hinf-large (15), intersection-twisted (17),
 jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), leja-complex (15), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
 nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), polymer-tails (16), quasisymmetry-scale (14), rademacher-exponent (16), random-sparse-zygmund (18), respectable-interior (16), riesz-max-principle (16), rough-burgers (18), schwartz-interpolation (20),
-skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (34, version 2), sqg-gradient-growth (15), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
+skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (34, version 2), sqg-gradient-growth (15), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), wat-conjecture (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
 - sat-composition (N167): writer running (bc-5cf1ee06…).
-- wat-conjecture (N166, N228): paper drafted (19:08 PT; 12 pp.); paper audit 1 (19:41 PT): PASS WITH FIXES (all proofs and the 13 beyond-list
-  items correct; 12 citation/presentation fixes incl. NS attributions, Folland Thm 2.33, [Sh10] page, \texorpdfstring heading); audit 2
-  (19:44 PT): PASS WITH FIXES (Theorem A re-derived, no gap; M1 Ex. 7.5 proof sentence; C1–C4 NS attributions). Revision 1 done (19:51 PT;
-  12 pp.); re-reviews of revision 1: both PASS (20:07 PT); revision 2 (Lemma 5.2 Cayley pole clause); confirmation: audit 1 PASS (20:10 PT);
-  audit 2 running.
 - small-order-argument (N061): SOLVED; paper FINAL.
 - burgers-continuity (N171): SOLVED; paper FINAL.
 - triangle-dissection (W001-Q2 / N230): no new admissible n; certified finite impossibility results (side 7, 11; heptiamonds); PAUSED.
@@ -165,7 +160,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - wat-conjecture (P044-Q1 / N166 + W001-Q10 / N228, the WAT conjecture of Nazarov–Shapiro; k = 0 is Shapiro's question): constructor A
   (17:43 PT; unaudited) claims a complete proof (λ_0 = ψ_*(m|_E) ≪ m for every non-rotation: Julia–Carathéodory + Lusin–Privalov on {β < ∞},
   local Löwner lemma on {β > 1}). Blind (18:12 PT): W1–W3 VALID, W4 VALID WITH FIXES (wording). Hostile (18:31 PT): Main Theorem VALID,
-  minor wording fixes; new AFAWCT. **VERIFIED → N166 and N228 SOLVED in repo.** Paper drafted (19:08 PT; 12 pp.); paper audits running.
+  minor wording fixes; new AFAWCT. **VERIFIED → N166 and N228 SOLVED in repo.** Paper FINAL (20:11 PT; 12 pp.; both paper audits pass).
 - tsirelson-moderate (P067-Q7 / N077, moderate deviations of smooth linear statistics of GEF zeros under t/r → 0): constructor A (16:40 PT;
   unaudited) claims the full answer YES (Theorem 1: linear response uniform in r, no logs; Theorem 2: MDP under t/r → 0; Corollary 3: t = κr,
   κ → 0). Blind (17:09 PT): T1–T4 all VALID (independent proofs; T1 with error |λ|^{1/16}log^{3/2}). Hostile (17:17 PT): VALID, no fixes;

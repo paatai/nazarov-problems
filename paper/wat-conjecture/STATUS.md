@@ -216,7 +216,9 @@ are single-threaded (`OMP_NUM_THREADS=1`) and write only to standard output. The
 - Revision 2 (one-clause fix in the proof of Lemma 5.2, the auditor's wording: the power map sends the rest of the sector into the closed lower
   half-plane minus [0, ∞) ∪ {−i}, since επ/α < π/2; no statement or constant changed): `main.tex` md5 cca3860f5ae7031871596cc5811f6983,
   `main.pdf` md5 899052b98d2a2cdb37ce8d7ff8375924; 12 pp.; build as before (three pre-existing underfull boxes in the bibliography, no overfull boxes).
-- **Awaiting confirmation of revision 2 by both paper auditors.**
+- **FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS and both confirmations of revision 2 PASS on main.tex md5
+  cca3860f…, main.pdf md5 899052b9…, 12 pp.). Credit as recorded in `targets/wat-conjecture/AUDIT.md`: Theorem A and Corollary B (the WAT conjecture
+  and Shapiro's question) new as far as we can tell; N166 and N228 SOLVED; rates for general φ open. Marked final 2026-12-07 20:11 PT.
 
 (History) **Awaiting confirmation of revision 1 by both paper auditors.** Revision 1 was written on 2026-12-08 against `AUDIT_paper_1.md`
 and `AUDIT_paper_2.md`; the original was written against `AUDIT.md` (N166 and N228 SOLVED), with all verified fixes (R1–R4).
