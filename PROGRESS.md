@@ -728,3 +728,4 @@
 - 2026-12-08 15:17 PT — **N068 second pass VERIFIED** (hostile + independent re-certification): configuration Θ occurs with positive probability in the GEF gradient-flow skeleton (computer-assisted, rigorous), answering the project's own earlier Question 12.4 negatively; NSV Question 12.5 open. Paper v2 launched.
 - 2026-12-08 15:26 PT — rademacher-exponent (N080) constructor B: κ* ≤ 3 claimed (improving the verified κ* ≤ 4), via a sharper count of the spreading gain; unaudited; hostile audit and blind reconstruction launched.
 - 2026-12-08 15:27 PT — lpp-weights (N211): both confirmations of version 2, revision 1 PASS → paper version 2 FINAL (29 pp.; DKNPS properties iff exponential upper tail for integrable atomic laws). N068 problem sheet synced (Θ result).
+- 2026-12-08 15:28 PT — flotation-homothety (N123): paper version 2 (22 pp.; answer to Problem local); two independent paper audits launched.

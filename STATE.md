@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 15:28 PT (= 23:28 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 15:29 PT (= 23:29 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -594,8 +594,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (flotation-homothety constructor_B.md; bc-69661e7b…; done 13:50 PT: Theorem B — Problem local answered POSITIVELY with m = 9, ε = 1/25, absolute γ
   (normalised threshold 2·10⁻⁶); corollaries C1 (C^{9,α} classes) and C2 (uniform neighbourhood on [D_0, ½)); m = 2 open; commit 9e47c29f; hostile B
   (14:23 PT): VALID WITH FIXES (F1: range of B(b) should read D ∈ (23/50, ½), matching ε = 1/25; F2–F4 minor), all new AFAWCT; blind B level 1
-  (14:51 PT): H1, H2 VALID (different route; m = 5). **VERIFIED (14:52 PT): Theorem B, (C1), (C2) → N123 PARTIAL (stronger)**; paper v2 writer of
-  flotation-homothety bc-9b558588…; sheets N123, N231 sync bc-27b7bddd…);
+  (14:51 PT): H1, H2 VALID (different route; m = 5). **VERIFIED (14:52 PT): Theorem B, (C1), (C2) → N123 PARTIAL (stronger)**; paper v2 drafted
+  (15:28 PT; 22 pp.; md5 75b71810… / 2fee416f…; commit c2d59a59; Thm 1.5, Cor 1.6, 1.7; flagged: §§5.2–5.9 rewrite, 1.5(a) constants and Cor 1.6
+  hostile-only, Remark 6.5 (m = 5) single-source, unread 2026 survey); v2 paper audits 1 (bc-5ee444eb…) and 2 (bc-af57a631…) running; sheets synced);
   N068 configuration Θ (skeleton-topology constructor_B.md; bc-c7aee015…; done 14:20 PT: Θ certified to occur with positive probability, computer-assisted
   (Arb, degree-199 real polynomial; answers [Iva1, Q12.4] negatively; NSV Q12.5 open); hostile B (15:06 PT): VALID WITH FIXES, certification
   trustworthy (code fixes: w(s₂) from Arb, P₁ in the distance check, exact box_in_disk); independent re-certification (15:16 PT): VALID (own disk
