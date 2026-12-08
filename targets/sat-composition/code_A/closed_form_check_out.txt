@@ -1,0 +1,5 @@
+max |I_quad - I_closed| on 41 points of E0: 2.13e-14
+max I on E0 = 3.141539 (pi = 3.141593), min I = 0.858407 (4-pi = 0.858407)
+w=1.0: sup_T |phi'| = 0.7359 (at t=5.076), sup_E |phi'| = 0.5000, phi(0) = 0.7788
+w=1.5: sup_T |phi'| = 1.0511 (at t=4.994), sup_E |phi'| = 0.7500, phi(0) = 0.6873
+w=2.0: sup_T |phi'| = 1.3570 (at t=1.336), sup_E |phi'| = 1.0000, phi(0) = 0.6065

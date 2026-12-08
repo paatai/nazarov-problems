@@ -1,0 +1,26 @@
+check beta(pi/2)=w/2, beta(pi)=w(4-pi)/(2pi) for w=1: 0.4999914000520527 0.13661977236758135 0.13661977236758135
+w=1.0  phi(0)=0.7788  predicted limit m(E cap {beta>1}) = 0.00000
+   n=   64  S_n=0.00011  S_n-off=-0.02487  off-E mass=0.02498  S_n-pred=+0.0001
+   n=  256  S_n=0.00000  S_n-off=-0.01247  off-E mass=0.01247  S_n-pred=+0.0000
+   n= 1024  S_n=0.00000  S_n-off=-0.00623  off-E mass=0.00623  S_n-pred=+0.0000
+   n= 4096  S_n=0.00000  S_n-off=-0.00312  off-E mass=0.00312  S_n-pred=+0.0000
+w=3.0  phi(0)=0.4724  predicted limit m(E cap {beta>1}) = 0.04569
+   n=   64  S_n=0.06227  S_n-off=0.04786  off-E mass=0.01440  S_n-pred=+0.0166
+   n=  256  S_n=0.05336  S_n-off=0.04616  off-E mass=0.00720  S_n-pred=+0.0077
+   n= 1024  S_n=0.04931  S_n-off=0.04571  off-E mass=0.00360  S_n-pred=+0.0036
+   n= 4096  S_n=0.04751  S_n-off=0.04571  off-E mass=0.00180  S_n-pred=+0.0018
+w=4.0  phi(0)=0.3679  predicted limit m(E cap {beta>1}) = 0.10652
+   n=   64  S_n=0.12233  S_n-off=0.10986  off-E mass=0.01247  S_n-pred=+0.0158
+   n=  256  S_n=0.11346  S_n-off=0.10723  off-E mass=0.00623  S_n-pred=+0.0069
+   n= 1024  S_n=0.10968  S_n-off=0.10657  off-E mass=0.00312  S_n-pred=+0.0032
+   n= 4096  S_n=0.10814  S_n-off=0.10658  off-E mass=0.00156  S_n-pred=+0.0016
+w=5.0  phi(0)=0.2865  predicted limit m(E cap {beta>1}) = 0.17620
+   n=   64  S_n=0.18680  S_n-off=0.17564  off-E mass=0.01116  S_n-pred=+0.0106
+   n=  256  S_n=0.18181  S_n-off=0.17623  off-E mass=0.00558  S_n-pred=+0.0056
+   n= 1024  S_n=0.17935  S_n-off=0.17657  off-E mass=0.00279  S_n-pred=+0.0032
+   n= 4096  S_n=0.17767  S_n-off=0.17627  off-E mass=0.00139  S_n-pred=+0.0015
+w=10.0  phi(0)=0.0821  predicted limit m(E cap {beta>1}) = 0.50000
+   n=   64  S_n=0.50789  S_n-off=0.50000  off-E mass=0.00789  S_n-pred=+0.0079
+   n=  256  S_n=0.50394  S_n-off=0.50000  off-E mass=0.00394  S_n-pred=+0.0039
+   n= 1024  S_n=0.50197  S_n-off=0.50000  off-E mass=0.00197  S_n-pred=+0.0020
+   n= 4096  S_n=0.50099  S_n-off=0.50000  off-E mass=0.00099  S_n-pred=+0.0010

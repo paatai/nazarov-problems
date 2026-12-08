@@ -21,7 +21,8 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (34, version 2), sqg-gradient-growth (15), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
-- wat-conjecture (N166, N228): writer running (bc-026c4c7a…).
+- wat-conjecture (N166, N228): paper drafted (19:08 PT; 12 pp.; 13 items beyond the verified list incl. Prop. 7.1 exponential decay);
+  paper audits 1 (bc-3559c7d2…), 2 (bc-15218b9d…) running.
 - small-order-argument (N061): SOLVED; paper FINAL.
 - burgers-continuity (N171): SOLVED; paper FINAL.
 - triangle-dissection (W001-Q2 / N230): no new admissible n; certified finite impossibility results (side 7, 11; heptiamonds); PAUSED.
@@ -157,7 +158,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - wat-conjecture (P044-Q1 / N166 + W001-Q10 / N228, the WAT conjecture of Nazarov–Shapiro; k = 0 is Shapiro's question): constructor A
   (17:43 PT; unaudited) claims a complete proof (λ_0 = ψ_*(m|_E) ≪ m for every non-rotation: Julia–Carathéodory + Lusin–Privalov on {β < ∞},
   local Löwner lemma on {β > 1}). Blind (18:12 PT): W1–W3 VALID, W4 VALID WITH FIXES (wording). Hostile (18:31 PT): Main Theorem VALID,
-  minor wording fixes; new AFAWCT. **VERIFIED → N166 and N228 SOLVED in repo.** Paper writer (paper/wat-conjecture/): bc-026c4c7a… running.
+  minor wording fixes; new AFAWCT. **VERIFIED → N166 and N228 SOLVED in repo.** Paper drafted (19:08 PT; 12 pp.); paper audits running.
 - tsirelson-moderate (P067-Q7 / N077, moderate deviations of smooth linear statistics of GEF zeros under t/r → 0): constructor A (16:40 PT;
   unaudited) claims the full answer YES (Theorem 1: linear response uniform in r, no logs; Theorem 2: MDP under t/r → 0; Corollary 3: t = κr,
   κ → 0). Blind (17:09 PT): T1–T4 all VALID (independent proofs; T1 with error |λ|^{1/16}log^{3/2}). Hostile (17:17 PT): VALID, no fixes;

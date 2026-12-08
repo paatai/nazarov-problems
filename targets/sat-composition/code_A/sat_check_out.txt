@@ -1,0 +1,23 @@
+Automorphisms phi_a(z) = (a - z)/(1 - a z): predicted limit arccos|a|/pi
+a=0.20 n=   50  S_n=0.449425  pred=0.435906  diff=+1.35e-02
+a=0.20 n=  200  S_n=0.436635  pred=0.435906  diff=+7.29e-04
+a=0.20 n=  800  S_n=0.436335  pred=0.435906  diff=+4.30e-04
+a=0.20 n= 3200  S_n=0.436137  pred=0.435906  diff=+2.31e-04
+a=0.50 n=   50  S_n=0.334514  pred=0.333333  diff=+1.18e-03
+a=0.50 n=  200  S_n=0.333626  pred=0.333333  diff=+2.92e-04
+a=0.50 n=  800  S_n=0.333406  pred=0.333333  diff=+7.29e-05
+a=0.50 n= 3200  S_n=0.333352  pred=0.333333  diff=+1.82e-05
+a=0.80 n=   50  S_n=0.207511  pred=0.204833  diff=+2.68e-03
+a=0.80 n=  200  S_n=0.204890  pred=0.204833  diff=+5.74e-05
+a=0.80 n=  800  S_n=0.204993  pred=0.204833  diff=+1.60e-04
+a=0.80 n= 3200  S_n=0.204837  pred=0.204833  diff=+4.15e-06
+Degree-2 Blaschke products: predicted limit m{|B'|>1}
+zeros=(0.5, -0.5) n=  100  S_n=1.000000  pred=1.000000  diff=-9.45e-10
+zeros=(0.5, -0.5) n=  400  S_n=1.000000  pred=1.000000  diff=+0.00e+00
+zeros=(0.5, -0.5) n= 1600  S_n=1.000000  pred=1.000000  diff=+0.00e+00
+zeros=(0.7, 0.6) n=  100  S_n=0.434488  pred=0.433826  diff=+6.62e-04
+zeros=(0.7, 0.6) n=  400  S_n=0.433819  pred=0.433826  diff=-7.52e-06
+zeros=(0.7, 0.6) n= 1600  S_n=0.433957  pred=0.433826  diff=+1.30e-04
+zeros=(0.9, 0.3j) n=  100  S_n=0.586283  pred=0.583891  diff=+2.39e-03
+zeros=(0.9, 0.3j) n=  400  S_n=0.584359  pred=0.583891  diff=+4.68e-04
+zeros=(0.9, 0.3j) n= 1600  S_n=0.583906  pred=0.583891  diff=+1.50e-05
