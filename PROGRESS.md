@@ -704,3 +704,4 @@
 - 2026-12-08 13:40 PT — lpp-weights (N211) second pass: blind B valid, hostile B valid → VERIFIED → N211 SOLVED: the DKNPS theorems hold for countable value sets and unbounded integrable weights exactly under an exponential upper tail.
 - 2026-12-08 13:43 PT — N146 Theorem S: independent blind reconstruction valid → VERIFIED: the sharp order |E|^c (log 1/|E|)^{−2(1−c)} of the minimal sublevel length.
 - 2026-12-08 13:42 PT — N089 Theorem 4: blind reconstruction (level 1, statement only) VALID with an independent construction; c_N ≥ 0.2510807 certified. Hostile audit of Lemma T pending.
+- 2026-12-08 13:44 PT — mini-observations N231 constructor B: the natural bounded version of Nazarov's almost-periodicity question answered yes (boundary spectra a.e. in one countable set; sharp log⁺ majorant; Weyl and Besicovitch versions), unaudited. Hostile audit and blind reconstruction launched.
