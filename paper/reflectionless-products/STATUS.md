@@ -194,7 +194,8 @@ coordinator's verdict). "Hostile only" means VALID in the hostile audit but not 
    without result numbers ("The same virial mechanism is the starting point of the companion paper [RG] on nice
    reflectionless measures", §1.4), which is accurate for the current version. The title should be checked again when that
    paper is final. [SM] is `paper/phi-symmetric-measures/` (title as in its `main.tex`); only its lettered Theorem A is
-   cited, with φ = 1_{[0,1)} ∈ 𝔉.
+   cited, with φ = 1_{[0,1)} ∈ 𝔉. Rechecked when this paper was marked final (2026-12-08 10:18 PT): [RG] (version 2) and
+   [SM] are final, and the titles in their `main.tex` equal the bibliography entries.
 7. **Literature statements** rest on hostile §9 (citing works of JNRT, JN I/II, ENV, Prat–Tolsa, Reguera–Tolsa,
    symmetric measures, Cauchy-transform reflectionless measures, Riesz gases): "We are not aware of other examples of
    reflectionless measures for the s-Riesz transform, s ∈ (d−1, d), in the literature" (§1.4), "new as far as we can tell"
@@ -232,6 +233,8 @@ pair interaction −|t|^{1−β}.
 | Paper audit 1 | `AUDIT_paper_1.md` (45b7ba058df2feec6d800272d92205f6) | revision 0: `main.tex` 690cad7f…, `main.pdf` dfa7fc12… | **PASS WITH FIXES**: the mathematics is correct and complete; every result stated as proved, including flagged items 1 and 2, verified line by line; independent computations in `code_audit1/`; the nine `code/` outputs reproduced byte for byte; PDF identical after masking dates and /ID | 3 (§9), all wording: F1 (§1.2, the "nice" sentence), F2 (Remark 4.4(a), pairwise distinct weights), F3 (paragraph after Corollary E, a common bound for countable lists) | §10, four remarks |
 | Paper audit 2 | `AUDIT_paper_2.md` (94ba6868f0f4f58f08768a96d4942227) | revision 0: `main.tex` 690cad7f…, `main.pdf` dfa7fc12… | **PASS WITH FIXES**: no error in any statement, proof, constant or numerical claim; analytic core re-derived independently (`code_audit2/`); framing, credits and scope accurate; the nine `code/` outputs reproduced; rebuild identical up to dates and /ID | 1: Fix 1 (§1.2, the "nice" sentence) = F1 | §5 (a)–(c) |
 | Revision 1 | `REVISIONS.md` | `main.tex` e3580919…, `main.pdf` 3df94d5b…, 20 pp. | the three distinct required fixes applied with the auditors' texts verbatim; for §1.2, audit 1's text (reason in `REVISIONS.md`) | F1 = Fix 1, F2, F3 | none applied |
+| Re-review 1, audit 1 | `AUDIT_paper_1.md`, appendix "Re-review of revision 1" (file md5 now 57054751e5b0fa9ac4932bc4f2abd794) | revision 1: `main.tex` e3580919…, `main.pdf` 3df94d5b… | **PASS**: the diff against ce28f89 changes exactly l. 78, 186 and 573; applying F1–F3 verbatim to the audited file gives the revised `main.tex` byte for byte; four-pass /tmp build clean, 20 pp., identical to `main.pdf` after masking dates and /ID; md5 values correct | none | §10 remarks remain optional |
+| Re-review 1, audit 2 | `AUDIT_paper_2.md`, appendix "Re-review of revision 1" (file md5 now 198484ed072239defc5c024d01554b5b) | revision 1: `main.tex` e3580919…, `main.pdf` 3df94d5b… | **PASS**: the §1.2 text (audit 1's wording) is exactly the definition of [JN2] and as precise as Fix 1; F2 and F3 checked and correct; nothing else changed; clean /tmp rebuild identical to `main.pdf` up to dates and /ID; md5 values match | none | §5 remarks remain optional |
 
 Changes in the paper (revision 1; line numbers of revision 0, unchanged in revision 1):
 1. §1.2, l. 78 (audit 1 F1 and audit 2 Fix 1). The sentence now says that nice in the sense of [JN2] means
@@ -302,6 +305,10 @@ scripts (wall clock). Both paper auditors reran all nine scripts and obtained id
   alone 0.906879003218261. From `code_A/slab_atom_check.py`: docstring and labels.
 
 ## Status
-**awaiting confirmation of revision 1 by both paper auditors**
+**FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS on `main.tex` md5 e3580919…, `main.pdf` md5 3df94d5b…, 20 pp.).
+Credit as recorded in `targets/reflectionless-products/AUDIT.md` and printed in §1.4: Theorem A new as far as we can tell, but routine; Proposition B
+folklore; Theorems C, D and Corollary E new as far as we can tell, but elementary; Theorem F by the mechanism of [JN2, Proposition 10.2]; Proposition H
+new as far as we can tell, but routine. The full description remains open: N060 PARTIAL (modest). Marked final 2026-12-08 10:18 PT.
 
-(History) Revision 0 was awaiting two independent paper audits; both returned PASS WITH FIXES.
+(History) Revision 0 was awaiting two independent paper audits; both returned PASS WITH FIXES. Revision 1 was awaiting confirmation by both paper
+auditors; both re-reviews returned PASS.

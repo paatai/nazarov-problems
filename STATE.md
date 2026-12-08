@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-06 15:52 PT (= 23:52 UTC; hour ~20 of 72; deadline Tue 2026-12-08 20:00 PT = 2026-12-09 04:00 UTC).
+Last updated: 2026-12-08 10:18 PT (= 18:18 UTC; hour ~62 of 72; deadline Tue 2026-12-08 20:00 PT = 2026-12-09 04:00 UTC).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
 (This file was reconstructed at 15:52 PT: an automated edit at 14:55 PT had cut its later sections; content restored from commit b14f10d and updated.)
 
@@ -13,11 +13,11 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 73
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 74
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), centers-mean-width (18), chemotaxis-bound (13), convex-body-domination (17),
 cww-constant (17), density-zero-spectrum (15), dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), flotation-homothety (13), gef-basins (23), gef-deviations (17), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16), hinf-large (22, version 2), intersection-twisted (17),
 jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), leja-complex (15), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10), phi-symmetric-measures (19),
-nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), packing-cantor-sums (15), polygon-lebesgue (20), polymer-tails (16), quasisymmetry-scale (28, version 2), rademacher-exponent (16), random-sparse-zygmund (18), reflectionless-growth (25, version 2), respectable-interior (16), riesz-max-principle (16), rough-burgers (18), sat-composition (13), schwartz-interpolation (20), semi-one-sided (21, version 2),
+nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), packing-cantor-sums (15), polygon-lebesgue (20), polymer-tails (16), quasisymmetry-scale (28, version 2), rademacher-exponent (16), random-sparse-zygmund (18), reflectionless-growth (25, version 2), reflectionless-products (20), respectable-interior (16), riesz-max-principle (16), rough-burgers (18), sat-composition (13), schwartz-interpolation (20), semi-one-sided (21, version 2),
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (34, version 2), sqg-gradient-growth (15), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), wat-conjecture (12), weak-boundedness (21), zygmund-exponent (18), zygmund-union (16).
 
 ## Papers in progress
@@ -342,7 +342,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   condition). Hostile (08:09 PT): nothing invalid (wording fixes; attribute Props 4.1, 5.1 to JN II). **VERIFIED → N060 PARTIAL (modest).** Catalogue
   wording corrected. Paper drafted (09:33 PT; 20 pp.; md5 690cad7f… / dfa7fc12…); paper audit 2 (10:00 PT): PASS WITH FIXES (§1.2 wording on
   the niceness bound); audit 1 (10:05 PT): PASS WITH FIXES (F1–F3); revision 1 done (10:14 PT; md5 e3580919… / 3df94d5b…;
-  audited draft = commit ce28f89); confirmations by both auditors running.
+  audited draft = commit ce28f89); both confirmations PASS → **paper FINAL** (10:18 PT; 20 pp.).
 - flotation-homothety (P144-Q1 / N123): constructor A done (07:18 PT; unaudited): no counterexample; Theorem 9 — C² limits (C²_+) of symmetric solutions
   with D → 1/2 are ellipses, so the continuation route fails (obstruction k(x) = k(x*), k(x)k(x*) = c^{−4}); gap: Lemma L* (local rigidity uniform in D).
   Hostile (07:47 PT): no gap; Theorem 9 valid (Lemma 8 unnecessary); fixes F1–F3; Thm 9 / Cor. 10 new AFAWCT (Prop. 2 = Zawalski 2025; cite Meyer–Reisner,

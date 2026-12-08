@@ -311,3 +311,73 @@ configuration with symmetric summation, $\sum_rw_rE(q_r)=0$ by oddness of $\Phi_
 
 (c) **Abstract.** "an explicit one-parameter family of reflectionless periodic configurations of hyperplanes that are not
 equally spaced": the family of Theorem C contains the equally spaced case $\delta=0$. This is harmless.
+
+## Re-review of revision 1
+
+**Verdict: PASS.**
+
+Re-reviewed on 2026-12-08. The revision has `main.tex` md5 e35809192222fc94b2c5cf9d10759adf and `main.pdf` md5
+3df94d5b95085339465a25632bf15b59 (20 pp.). I compared it with the audited draft in commit ce28f89 (`main.tex`
+690cad7f…, `main.pdf` dfa7fc12…). I read `REVISIONS.md` and the diff of `STATUS.md`, but not `AUDIT_paper_1.md`.
+
+1. **Only three edits.** `git diff ce28f89 -- paper/reflectionless-products/main.tex` and a word diff show exactly three
+   edits, each within one source line (l. 78, 186, 573). Nothing else in `main.tex` changed, including the bibliography,
+   and `code/` is unchanged. The other changed files are `STATUS.md`, `REVISIONS.md`, the two audit files and the
+   auditors' directories.
+
+2. **§1.2, l. 78 (my Fix 1, the same passage as audit 1's F1; audit 1's wording was used).** The new text reads: "(that
+   is, $\mu(B(x,r))\le\Lambda r^s$ for all balls $B(x,r)$ and some $\Lambda>0$); the three examples above all violate this
+   bound, $m_d$ for large $r$ and the two examples made of hyperplanes for small $r$." This is correct.
+   - The parenthesis is word for word my text, and it is exactly the definition in [JN2] (TeX l. 236).
+   - $m_d(B(x,r))=\omega_dr^d$ violates the bound only for large $r$, since $d>s$. The hyperplane measure and the sum over
+     equally spaced hyperplanes violate it for small $r$, since $s>d-1$.
+   - The wording is as precise as mine. "$m_d$" is the symbol of the quoted [JNRT] passage in §1.1 (l. 63, "the
+     $d$-dimensional Lebesgue measure on $\mathbb R^d$"), which is where the three examples are listed, so it is unambiguous.
+     "The two examples made of hyperplanes" names the other two.
+
+   The fix is applied.
+
+3. **Remark 4.4(a), l. 573 (audit 1's F2).** The new text is correct.
+   - Theorem D(ii) gives $Z\cap U_0=\{(x,y)\in U_0:(x_0,y)\in V_0,\ (x_1,\dots,x_{N-1})=X(x_0,y)\}$ with $X$ real-analytic. Also
+     $X(0,0)=0$, because the lattice lies in $Z$. So for every $(x_0,y)\in V_0$ close to $(0,0)$, the point $(x_0,X(x_0,y),y)$
+     lies in $Z\cap U_0$.
+   - Since $w_i=1+y_{r(i)}$ (l. 161), choosing $y$ with $1+y_0$, $1+y_1$, $1+y_2$ pairwise distinct gives configurations
+     near the lattice whose three weights are pairwise distinct.
+   - Two kinds of operations preserve "two of the three weights in a period are equal": translations (both
+     $x\mapsto x+c(1,\dots,1)$ and shifts by one lattice step, which permute the weights cyclically) and scalings of the
+     weights. The measures of Theorem C have weights $(a,b,b)$ in a period, so the conclusion follows.
+   - The old criterion $w_1\ne w_2$ indeed did not exclude translates of the measures of Theorem C (it allows a cyclic
+     relabeling of $(a/b,1,1)$), so this is a genuine correction.
+   - The example $w=(1,1.1,0.95)$ of §8.3(b) has pairwise distinct weights. My own Newton computation (§1 of this report)
+     found this point of $Z$ with residual $\le6\cdot10^{-30}$.
+   - "The graph of a function of $(x_0,y)\in V_0$" abbreviates the displayed formula of Theorem D(ii), that is, the part
+     of the graph inside $U_0$. That is adequate.
+
+4. **Paragraph after Corollary E, l. 186 (audit 1's F3).** The new text is correct.
+   - A finite list of finitely parametrized families has a common bound $M$ on the number of parameters (the maximum),
+     and so, by assumption, does a countable list with a common bound. For $N\ge\max(M,1)$, Corollary E with that $N$
+     applies.
+   - The new wording no longer suggests the case of a countable list whose numbers of parameters are unbounded, which
+     Corollary E does not cover.
+   - A search of the paper finds no other claim about countable lists, and the abstract ("no finite list of finitely
+     parametrized families") is consistent.
+
+5. **Build.** I copied `main.tex` alone (md5 e3580919…) into a fresh /tmp directory and ran four pdflatex passes, each
+   with exit code 0.
+   - The log has no warnings, no undefined references or citations, no overfull or underfull boxes and no rerun request;
+     the only matching lines are package names. The output has 20 pages.
+   - The rebuilt PDF equals the committed `main.pdf` after masking /CreationDate, /ModDate and /ID, and the extracted
+     texts are identical.
+   - The metadata are unchanged: Title, Author "Curated by Paata Ivanisvili", and empty Creator and Producer. The author
+     line and the prescribed acknowledgment sentence are unchanged, and the sentence is still the only such mention (one
+     occurrence in the PDF text).
+   - A word-by-word comparison of the PDF text at ce28f89 with the revision shows only the three passages, plus reflowed
+     running heads, page numbers and formula fragments. The paper has no `\pageref`, so the page shifts listed in
+     `REVISIONS.md` are harmless.
+
+6. **md5 values.** `STATUS.md` and `REVISIONS.md` give `main.tex` e35809192222fc94b2c5cf9d10759adf and `main.pdf`
+   3df94d5b95085339465a25632bf15b59, which match the files. They record this report as md5
+   94ba6868f0f4f58f08768a96d4942227, which was its md5 before this section was appended. The `STATUS.md` row for
+   audit 2 summarizes this audit correctly.
+
+No new fix is required. The remarks of §5 remain optional.
