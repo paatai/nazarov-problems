@@ -1,0 +1,30 @@
+[ok] (6.2), N <= 20000: max(sum k log k - bound) = -0.6363, max(sum log n! - bound) = 0
+[ok] Lemma 6.7(a), 23/121: sum = 0.190083 = 23/121; 1/3 + 23/121 = 190/363 = 0.523416 < 1
+[ok] Lemma 6.7(b), 2 + 1/log 2 <= 144: 2 + 1/log 2 = 3.4427
+[ok] Lemma 6.7(b), prod_{k=n+1}^N T/k <= 1: max over T in {0.3, 1, 1.7, 2.5, 10, 37.3, 100}, N = max(80, ceil(144 T)), 0 <= n < N, of log prod = -4.97
+[ok] Lemma 6.7(b), P(iii) >= 0.98: prod_(j>=1) (1 - e^(-(j+1)^2)) = 0.981563 >= 1 - sum_(k>=2) e^(-k^2) = 0.981561 >= 0.98
+[ok] Lemma 6.7(b), hand constants: log 18 = 2.89037 <= 2.891, 1 - log 0.98 = 1.02020 <= 1.021, (N+1/2) log(1+1/N) <= (N+1/2)/N <= 80.5/80 = 1.00625 <= 1.01 for N >= 80
+[ok] Lemma 6.7(b), g_1(80) > 312 and g_1'(80) > 20: g_1(80) = 312.812, g_1'(80) = 20.957; g_1'' = 1/2 - 3/N + 1/(2N^2) > 0 for N >= 6
+[ok] Lemma 6.7(b), g >= g_1 >= 0 on a grid of [80, 10^5]: min (g - g_1) = 0.0610 >= 0; g(80) = 312.87; g(N) < 0 exactly for N <= 61 among N < 200
+[ok] Lemma 6.9, 1/(1 - 1/e) <= 1.582: 1/(1 - 1/e) = 1.581977
+[ok] Lemma 6.9, q_+ - q_- <= 16 eps/3, q_- >= 1 - 2 eps, q_+ <= 3 on (0, 1/2]: q_+ - q_- = 4 eps/(1 - eps^2), q_- = (1-eps)/(1+eps), q_+ = (1+eps)/(1-eps), grid of 1000 points
+[ok] Lemma 6.9, 16/(3e) <= 2 and 3 log 5 <= 4.83: 16/(3e) = 1.96202, 3 log 5 = 4.82831
+[ok] Lemma 6.9, 1 + 4N^2 log N + N <= 5 N^3: N = 2, ..., 10^4 (the proof uses log N < N and 1 + N <= N^3)
+[ok] Cor. 6.10, log(2*1.582) < 14 and 1/4 + log 2 <= 0.95: log 3.164 = 1.1518, 1/4 + log 2 = 0.94315
+[ok] Cor. 6.10, thresholds L_eta: log L_eta = 19.037 (eta = 0.3), 31.259 (eta = 0.2), 71.760 (eta = 0.1), 162.005 (eta = 0.05), 1024.615 (eta = 0.01)
+[ok] Thm 6.1, (1+eta)(1-eta/4)^2 >= 1, (1-2eta)(1-eta) >= 1-3eta, (1+eta)^2 <= 1+3eta on (0, 1/3): (1+eta)(1-eta/4)^2 - 1 = eta/2 - 7eta^2/16 + eta^3/16; grid of 999 points
+[ok] Thm 6.4, (1-x)^(-2) <= 1 + 6x on [0, 1/2]: grid of 1001 points (convexity; equality at x = 0 and x = 1/2)
+[ok] Thm 6.4, L >= e^(e^2): (14.33/L + 0.95/L^2) log L <= 1, 3/4 + 2/e^2 <= 2: value at L = e^(e^2) = 1618.2: 0.06544 (decreasing in L); 3/4 + 2/e^2 = 1.0207
+Table 2 (h = (1-|z|^2)_+^3): Q, lower bound, upper bound, best delta
+       Q = 10^6: lower 0.2548, upper 1.4177, best delta = 0.09303
+       Q = 10^10: lower 0.5109, upper 1.2679, best delta = 0.07599
+       Q = 10^20: lower 0.7262, upper 1.1468, best delta = 0.05635
+       Q = 10^50: lower 0.8748, upper 1.0660, best delta = 0.0369
+       Q = 10^100: lower 0.9314, upper 1.0359, best delta = 0.02645
+       Q = 10^300: lower 0.9740, upper 1.0135, best delta = 0.01543
+       Q = 10^1000: lower 0.9911, upper 1.0046, best delta = 0.008489
+       Q = 10^10000: lower 0.9989, upper 1.0006, best delta = 0.00269
+       Q = 10^4: lower -0.0368 (negative: no information)
+[ok] Table 2, lower < 1 < upper and both tend to 1: at Q = 10^10000: lower 0.9989, upper 1.0006
+
+ALL CHECKS PASSED

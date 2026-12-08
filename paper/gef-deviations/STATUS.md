@@ -150,3 +150,193 @@ Both scripts run single-threaded (thread counts of the linear-algebra backend se
 **FINAL** (passed two independent paper audits; audit 2 PASS on round 1, audit 1 PASS on round 2 — the only round-2 change is the digit
 it asked for; main.tex md5 fb3c4b63…, main.pdf md5 79c8dc8e…, 17 pp.). All required changes of both audits are applied (see `REVISIONS.md`),
 including the literature correction [GN19, §8.5]. Marked final 2026-12-07 11:13 PT.
+
+# Version 2
+
+**Version 2: awaiting two independent paper audits.**
+
+- Files: `main.tex` md5 651452d602bd0da754ebadf5fa41aa6a (1153 lines); `main.pdf` md5 265c3497a206b8c226c717a07fed5b65; **25 pp.**
+  (version 1: 17 pp.).
+- Version 1 (FINAL, recorded above) is commit 054bf3bf: `main.tex` md5 fb3c4b63b1cc60b17208c67b5341ffef, `main.pdf` md5
+  79c8dc8e4750c812f54e2cbb04007abe, 17 pp. The version-1 audit files (`REVISIONS.md`, `AUDIT_paper_1.md`, `AUDIT_paper_2.md`,
+  `code_audit1/`) and `code/check_constants.py`, `code/check_constants.txt`, `code/gram_eigs.txt` are unchanged.
+- Build: four pdflatex passes in a fresh /tmp directory; only `main.pdf` was copied back, so there are no auxiliary files in the paper
+  directory. The log has no warnings, no undefined references or citations, no over- or underfull boxes and no rerun request. `pdfinfo`
+  gives Author "Curated by Paata Ivanisvili", with Creator and Producer empty. The title, the author line
+  (`\author{\NoCaseChange{Curated by Paata Ivanisvili}}`) and the acknowledgment line are unchanged; the acknowledgment is again the last
+  line before the bibliography (now after Appendix A). A grep of `main.tex`, the PDF text, this file and `code/` for names of companies,
+  products or software agents and for e-mail addresses finds only the acknowledgment line.
+- Sources: `targets/gef-deviations/constructor_B.md` (md5 090cfd3fb198e3623bf08670458200d0; statements and proofs), `audit_hostile_B.md`
+  (md5 a5dc49d862f82bd42445949ac6a8a2d7; fixes and literature check), `blind_reconstruction_B.md` (md5 3a9f77a48953e2acd82dd06273fce414),
+  and the parts "Second pass" and "Coordinator's verdict, second pass" (2026-12-08 12:56 PT) of `targets/gef-deviations/AUDIT.md`. The
+  arXiv TeX of [Kri06] (math/0510588) and [GN19] (1609.00084) was read in /tmp only, to check every statement attributed to them.
+- Answer: **N078 stays PARTIAL**, now stronger. For every real continuous h with compact support, the regime t ≫ r³ (λ ≫ r²) is settled
+  at the level of logarithmic asymptotics, uniformly in r ≥ 1 (Theorem 6.1). Still open: the exact rate function for t ≍ r (Problem 7.1)
+  and the limits for fixed c at t = cr³ (Problem 7.3). The paper says this at the end of the paragraph "Deviations with t ≳ r³" in §1.2
+  and in Section 7.
+
+## Version 2: what changed and where
+- Unchanged: the title, the author line, the statements and proofs of Theorems 1.1–1.3 and Corollary 1.4, and Sections 2–4 (except one
+  cross-reference in the proof of Lemma 3.4).
+- Abstract: new sentences on t ≳ r³ (the formula of Theorem 6.1, Corollaries 6.2 and 6.3, the credits to Krishnapur and to Ghosh–Nishry)
+  and on the methods for t ≫ r³. Keywords: "overcrowding" added.
+- §1.1: one sentence ("Larger deviations, t ≫ r³, force the zeros to overcrowd.").
+- §1.2: a last sentence in Remark 1.5 (the proofs in Section 6 do not use the interpolation theorem); a new paragraph "Deviations with
+  t ≳ r³" (Theorems 6.1 and 6.4, Corollaries 6.2 and 6.3, Remark 6.5, and the scope sentence).
+- §1.3: the Tsirelson paragraph ends with what the companion paper [Iva26] proves; Sodin's estimate is now "the only unconditional
+  estimate for smooth linear statistics in the range t ≳ r that we found in the literature", with a pointer to Remarks 5.1 and 6.6 for
+  t ≳ r³; the [GN19] paragraph says that for p > 1 the details of the upper bound in [GN19, Theorem 6] are left to the reader in
+  [GN19, §4.4]; "Indicator statistics" adds [Kri06, Theorem 1] and the omission, in the arXiv text of [Kri06], of the proof of the upper
+  bound for the probability in its Theorem 3; "What is new" points to a new last paragraph with the credits for t ≳ r³.
+- §1.4: a new paragraph "Huge deviations"; the organization sentence now lists Section 6 and Appendix A.
+- Proof of Lemma 3.4(a): "see Appendix A" in place of "see §6".
+- §5.5 rewritten: by Theorem 6.1, Corollary 3.6 is not sharp for t ≫ r³, so the linear law of Theorem 1.2(a) does not extend there.
+  Remark 5.1 (label `rem:krishnapur`, number unchanged) is retitled "Relation to [Kri06, Theorem 3]" (version 1: "Relies on [Kri06,
+  Theorem 3]") and rewritten: the statement of Krishnapur's theorem; the omission of the proof of its upper bound for the probability in
+  the arXiv text; which half of Corollary 6.2 follows from that statement for every continuous h (the lower bound for −log P₊), and that
+  all of Corollary 6.2 follows for h ≥ 0; why this gives no lower bound for the probability when h takes both signs; Section 6 does not
+  use [Kri06]. The version-1 phrase "Krishnapur proved" is gone.
+- New Section 6 "Huge deviations: λ ≫ r²": standing assumptions and notation (Q = λ/r², J_± = (λ/M_±)² log(√λ/r)); §6.1 Results
+  (Theorem 6.1, Corollaries 6.2 and 6.3, Theorem 6.4, Remarks 6.5 and 6.6); §6.2 Lower bounds for the probabilities ((6.1), (6.2),
+  Lemma 6.7, Proposition 6.8); §6.3 Upper bounds for the probabilities ((6.3), (6.4), Lemma 6.9 with (6.5), Corollary 6.10 with (6.6));
+  §6.4 Proofs.
+- Section 7: a new first paragraph (Problems 7.2 and 7.4 are answered affirmatively in [Iva26], by its Corollary 3 and Theorem 2;
+  Problems 7.1 and 7.3 remain open). Problem 7.1 mentions [Iva26, Corollary 3] for κ → 0. Problem 7.3 is retitled "Macroscopic
+  deviations" (version 1: "Macroscopic and larger deviations") and rewritten: existence and value of the limits for fixed c; for
+  h ∈ C²_0 the constants are asymptotic to 4c/A_± as c → 0 and to (c²/(2M_±²)) log c as c → ∞; for intermediate c only
+  0 < c^{(3)}_± ≤ C^{(3)}_± < ∞ is known; large c and t ≫ r³ are settled at the level of logarithmic asymptotics.
+- Version-1 Section 6 "Numerical evidence" is now Appendix A. Its text and Table 1 are unchanged except the first paragraph (three scripts
+  instead of two). New last paragraph and Table 2: for h(z) = (1 − |z|²)³₊ and R₀ = 1.01, the limits as r → ∞, at fixed Q, of the explicit
+  lower and upper bounds for −log P₊/J₊ given by (6.4) with Lemma 6.9 and by Proposition 6.8.
+- References: one new item, [Iva26] (19 items).
+
+## Version 2: numbering map (version 1 → version 2)
+- Unchanged: §§1–5 and every numbered item in them (Theorems 1.1–1.3, Corollary 1.4, Remark 1.5, Lemmas 2.1–2.4, items 3.1–3.8,
+  items 4.1–4.9, Remark 5.1, equations (1.1), (2.1), (3.1)–(3.4), (4.1), (4.2), (5.1)); Section 7 and Problems 7.1–7.4; Table 1.
+  Checked by comparing the label numbers in the `.aux` files of the two builds: the only label whose number changed is `sec:numerics`.
+- Version-1 Section 6 (Numerical evidence) → Appendix A.
+- New: Section 6 (Theorem 6.1, Corollaries 6.2 and 6.3, Theorem 6.4, Remarks 6.5 and 6.6, Lemma 6.7, Proposition 6.8, Lemma 6.9,
+  Corollary 6.10, equations (6.1)–(6.6)) and Table 2.
+- The companion paper [Iva26] cites Theorem 1.1, Corollary 1.4, Remark 3.8 and Problems 7.2 and 7.4 of this paper; all keep their numbers.
+
+## Version 2: constructor B → paper
+- Theorem B1 → Theorem 6.1 (part (c) with the lower ratio 1 − 4η, hostile O3); Corollary B2 → Corollary 6.2; Corollary B3 →
+  Corollary 6.3 (with the majorant argument, hostile F1); Theorem B4 → Theorem 6.4.
+- §2 (tools): (T1) → Lemma 2.1(b), used in Proposition 6.8; (T2)–(T6) (Rouché, Jensen, Poisson–Jensen, Cauchy, Parseval) are used by
+  name in the proofs; (T7) → (6.1); (T8) → the standing paragraph of Section 6, where the first-intensity facts are derived from Lemma 2.2
+  by approximation instead of being cited; (S) → (6.2).
+- Lemma R → Lemma 6.7; Proposition L → Proposition 6.8; the reduction n(r,h) ≤ M₊ n(R₀r) → (6.3), (6.4); Lemma U → Lemma 6.9;
+  Corollary U′ → Corollary 6.10.
+- §5 (proofs) → §6.4. §6 (numerical evidence) → Remark 6.5(c) and Table 2 (recomputed by `code/check_huge.py`). §7 (remarks) →
+  Remarks 5.1, 6.5 and 6.6, the last paragraph of §1.3, and Section 7, with the credits rewritten (hostile F3).
+- Notation: the constructor's m is N, and its t₁, t₂ are ρ₁, ρ₂. The constants are the constructor's (80, 144ρ₂², 576R₀²r², 1.582, 9.5,
+  4.83, 14.33, 0.95); all are rechecked in `code/check_huge.py`.
+
+## Version 2: new results and their verification status
+Numbering is as in the compiled paper. "Verified" means verified by hostile audit B and blind reconstruction B, as recorded in the
+coordinator's verdict, second pass. "Hostile only" means checked by hostile audit B only; these items need a blind check by the paper
+audits.
+
+| Item | Statement | Status |
+|---|---|---|
+| Thm 6.1 | (a) M₊ > 0: 1 − 3η ≤ −log P₊(r,λ)/J₊(r,λ) ≤ 1 + 3η for all r ≥ 1 and λ ≥ Q₀(h,η)r²; (b) M₊ = 0: P₊(r,λ) = 0 for λ ≥ (r²/π)‖h‖₁; (c) the same for P₋, and the two-sided bound with ‖h‖_∞ and ratios 1 − 4η, 1 + 3η. h real, continuous, compactly supported | verified (constructor B1; blind H1). The paper's proof of the lower bound for −log P₊ uses Lemma 6.9 (hostile only); the blind reconstruction proved that bound with its own uniform overcrowding estimate |
+| Cor 6.2 | t = τr^{1+β}, β > 2: log P{±r n̄ > t} = −(β/2 − 1)(τ/M_±)² r^{2β} log r (1+o(1)); P = 0 for large r if M_± = 0 | verified (constructor B2; blind H2) |
+| Cor 6.3 | t = cr³: 0 < c^{(3)}_±(c) ≤ C^{(3)}_±(c) < ∞ for every c > 0; both ~ (c²/(2M_±²)) log c as c → ∞ | verified (constructor B3; blind H3, which assumes h ∈ C²); positivity for small c and continuous h by the majorant argument of hostile F1 (item 3 below) |
+| Thm 6.4 | h ∈ C²_0: \|−log P_±/J_± − 1\| ≤ C_h log log Q/log Q for r ≥ 1 and Q = λ/r² ≥ Q_h | hostile only (constructor B4) |
+| Rem 6.5 | (a) the mechanism; (b) for h ∈ C²_0 the constants at t = cr³ go from 4c/A_± (c → 0) to (c²/(2M_±²)) log c (c → ∞), and only the upper bound for −log P_± in Theorem 6.4 uses C²; (c) values of log L_η, slow convergence, the second-order term is open | informal; (b) from Corollary 3.6, Theorem 1.2(b) and Corollary 6.3; the numbers in (c) from `code/check_huge.py` |
+| Rem 6.6 | What [Kri06, Theorems 1 and 3] and [GN19, Theorem 6 and §4.4] give, and what they do not give | literature; statements checked in the arXiv TeX; items 6b–6c below |
+| Lemma 6.7 | Two-circle domination: 0 < ρ₁ ≤ ρ₂, N ≥ max(80, 144ρ₂²); P(E_N) ≥ exp(−N² log(√N/ρ₁) − N log₊(1/ρ₁)), and on E_N, Φ has exactly N zeros in D(0,ρ₁) and none in ρ₁ ≤ \|z\| ≤ ρ₂ | verified as part of Theorem 6.1 (constructor Lemma R; hostile VALID; the blind used its own two-circle Rouché argument) |
+| Prop 6.8 | P₊(r,λ) ≥ exp(−N² log(√N/(δr)) − N log₊(1/(δr))) for N ≥ max(80, 576R₀²r²) | as Lemma 6.7 (constructor Proposition L) |
+| (6.3), (6.4) | n(r,h) ≤ M₊ n(R₀r); P₊(r,λ) ≤ P{n(R₀r) ≥ N} | elementary |
+| Lemma 6.9 | Uniform overcrowding: P{n(ρ) ≥ N} ≤ 1.582e^{−4N² log L} + e^Θ for ρ ≥ 1, ε ∈ (0, ½], L = N/ρ² ≥ e | hostile only as a standalone statement (constructor Lemma U) |
+| Cor 6.10 | P{n(ρ) ≥ N} ≤ exp(−(½ − η)N² log L) for ρ ≥ 1 and L ≥ L_η | hostile only (constructor Corollary U′) |
+| Rem 5.1 | What [Kri06, Theorem 3] gives for Corollary 6.2 | literature; statement checked in the arXiv TeX |
+| App. A, Table 2 | Explicit bounds for h = (1 − \|z\|²)³₊ | numerical evidence only (`code/check_huge.py`) |
+
+## Version 2: credits (as printed in the abstract, the last paragraph of §1.3, and Remarks 5.1 and 6.6)
+As in the coordinator's verdict, second pass, and `audit_hostile_B.md` (fix F3):
+- The upper bound for the probabilities in Corollary 6.2 (every continuous h), and all of Corollary 6.2 for h ≥ 0, follow from the
+  statement of [Kri06, Theorem 3] (M. Krishnapur, J. Stat. Phys. 124 (2006)), through n(r,h) ≤ M₊ n(R₀r) and, for h ≥ 0, one disc around
+  a maximum point. The paper says that the arXiv text omits the proof of the upper bound for the probability in that theorem.
+- For h ≥ 0, the large-c asymptotics in Corollary 6.3 follow from [GN19, Theorem 6 and §4.4] (Ghosh–Nishry 2019).
+- Writer's addition, by the same reductions: [Kri06, Theorem 1] gives the case of a fixed r in Theorem 6.1(a) for h ≥ 0, and the lower
+  bound for −log P₊ for a fixed r for every continuous h.
+- New as far as we can tell: Theorem 6.1, uniform in r ≥ 1 and covering the whole range t ≫ r³, with a complete proof, including an
+  overcrowding bound that is uniform in the radius and in the number of zeros (Lemma 6.9, Corollary 6.10); the lower bounds for the
+  probabilities when h takes both signs, through the two-circle event (Lemma 6.7); the rate in Theorem 6.4.
+- Methods credited to [ST05, Kri06, GN19]: a dominant Taylor coefficient and Rouché's theorem for the lower bounds; Jensen's formula, the
+  Poisson–Jensen formula and a small-ball estimate, as in the proof of [Kri06, Theorem 1], for the upper bounds.
+- The version-1 credits for Theorems 1.1–1.3 and Corollary 1.4 are unchanged.
+
+## Version 2: fixes of `audit_hostile_B.md` and where they are applied
+- F1 (Corollary B3, positivity for small c): option (b), the majorant argument, in the proof of Corollary 6.3 ("Positivity of
+  c^{(3)}_+(c)"). The paper applies Corollary 3.7(a) to the majorant g, which gives c^{(3)}_+(c) ≥ πc/(18G_g) with G_g = ‖Δg‖_∞, in
+  place of the audit's Corollary 3.6 (which gives 2c/A₊(g)); so no proof in Section 6 uses the interpolation theorem. Applied.
+- F3 (credits): the abstract, the last paragraph of §1.3, and Remarks 5.1 and 6.6; "Krishnapur proved" replaced. Applied.
+- O2: the paper makes no claim about the proof of the lower bound in [Kri06, Theorem 3]; it only reports the omission of the proof of the
+  upper bound. Applied in this form.
+- O3: Lemma 6.9, Step 5 uses only log L > 0; the proof of Theorem 6.1(a) records log L ≥ log Q − log₊(2M₊R₀²) ≥ 1. Theorem 6.1(c)
+  states the lower ratio 1 − 4η. Applied.
+- O4: Problem 7.3 says that for intermediate c only positivity and finiteness are known. Applied.
+- Side note on the acknowledgment sentence: not applied; that line is required by the writing instructions for this paper and is kept
+  unchanged.
+
+## Version 2: items flagged for the version-2 paper audits
+1. Theorem 6.4 (hostile only) and its proof in §6.4.
+2. Lemma 6.9 and Corollary 6.10 (hostile only as standalone statements). They carry the lower bounds for −log P₊ in the paper's proofs of
+   Theorem 6.1(a), Corollary 6.3 (large c) and Theorem 6.4.
+3. Corollary 6.3, positivity for small c: the majorant argument with Corollary 3.7(a) applied to g (support in D(0, R₀ + 2);
+   λ = cr²/2 ≥ 2.2(R₀ + 2)²G_g and r ≥ 6√2/(R₀ + 2) for large r). The audit checked the version with Corollary 3.6.
+4. The standing paragraph of Section 6: E n(r,h) = (r²/π)∫h dm for continuous h, and "almost surely no zero on a given circle", both
+   derived from Lemma 2.2 by approximation (writer's argument; used in the reduction (6.3) and in Lemma 6.9, Step 2).
+5. Theorem 6.1(c): the proof of the lower ratio 1 − 4η (it uses log 2 ≤ ηJ₊ for large Q).
+6. Credits and literature statements:
+   a. the qualifier "for h ≥ 0" in the [GN19] credit for Corollary 6.3. The coordinator's verdict says "B3's large-c asymptotics follow
+      from Ghosh–Nishry (2019)"; following `audit_hostile_B.md` §5.2, the paper says this for h ≥ 0, and for every continuous h it only
+      derives the lower bound c^{(3)}_+(c) ≥ R₀⁴Z_p (one disc cannot give the matching bound when h takes both signs);
+   b. the writer's addition on [Kri06, Theorem 1] (fixed r), see "Version 2: credits";
+   c. Remark 6.6: c^{(3)}_+(c) ≥ R₀⁴Z_p with p = (c − ‖h‖₁/π)/(M₊R₀²) ≥ e (every continuous h), and
+      C^{(3)}_+(c) ≤ (ν²/4)(2 log ν + 4 log(1/δ) − 1) with ν = (c + ‖h‖₁/π)/(M₊ − ω(δ)) ≥ eδ² (h ≥ 0), derived from [GN19, Theorem 6]
+      with Z_p = (p²/4)(2 log p − 1) for p ≥ e; stated in a remark, not proved in the paper. Also the reading of [GN19, §4.4]: the upper
+      bound is written in tail form, n(r) ≥ pr², and for p > 1 "We leave the details for the reader"; the lower bound is in [GN19, §6];
+   d. Remark 5.1 and §1.3: the arXiv text of [Kri06] omits the proof of the upper bound in Theorem 3 ("We omit the proof of the upper
+      bound, as it follows the same lines as that of Theorem 1", inside the proof of Theorem 3).
+7. [Iva26] and the statements that Problems 7.2 and 7.4 are answered by its Corollary 3 and Theorem 2, and the sentence in §1.3 that it
+   shows c_±(κ) ~ C_±(κ) ~ κ²/(2σ²‖Δh‖²_{L²}) as κ → 0. Checked against `paper/tsirelson-moderate/main.tex` (md5
+   94f51e1b4918b052832beadaa7f03975, FINAL) and its PDF: title, author line, Theorem 2 (t = o(r)), Corollary 3 (t = κr). It has no arXiv
+   number or DOI, so it is cited as "preprint (2026)". The companion's §1.3 calls Problem 7.3 of this paper "macroscopic and larger
+   deviations" (the version-1 title); in version 2 Problem 7.3 is "Macroscopic deviations", and larger deviations are settled at the level
+   of logarithmic asymptotics. That sentence is in the companion paper, which was not edited.
+8. Remark 6.5(b): it uses Corollary 3.6 and Theorem 1.2(b), and so the interpolation theorem, inside a remark only; and its statement
+   that only the upper bound for −log P_± in Theorem 6.4 uses h ∈ C².
+9. Remark 6.5(c) and Appendix A: the values log L_η ≈ 19.0, 31.3, 71.8, 162.0, 1024.6; the two limit formulas above Table 2 and the
+   table; "at Q = 10⁴ the lower bound is negative"; the best δ from 0.093 to 0.0027.
+10. The scope sentence at the end of the paragraph "Deviations with t ≳ r³" in §1.2 (Theorems 1.2(a) and 6.1 give the logarithmic
+    asymptotics for r ≪ t ≪ r³ and t ≫ r³ when h ∈ C²_0; still open: the rate function for t ≍ r and the limits for fixed c at t = cr³).
+11. Layout: Appendix A follows Section 7, and the acknowledgment line is the last line before the bibliography, as in version 1.
+
+## Version 2: references
+Nineteen items; [Iva26] is new. No other entry changed.
+- [Iva26] Curated by Paata Ivanisvili, *Moderate deviations of smooth linear statistics of zeros of the Gaussian entire function in the
+  full range t = o(r)*, preprint (2026): the companion paper `paper/tsirelson-moderate/` (FINAL). Title and author line checked against its
+  `main.tex` and the PDF Title and Author fields.
+- Bibliographic data of the entries used in Section 6, checked on Crossref: [Kri06] doi:10.1007/s10955-006-9159-y (J. Stat. Phys. 124
+  (2006), no. 6, 1399–1423); [GN19] doi:10.1002/cpa.21800 (Comm. Pure Appl. Math. 72 (2019), no. 1, 3–62); [ST05] doi:10.1007/bf02785373
+  (Israel J. Math. 147 (2005), 371–379). They agree with the entries.
+- Statements checked in the arXiv TeX (in /tmp only): [Kri06, Theorem 1] (fixed radius, (½ + o(1))m² log m), [Kri06, Theorem 3] (fixed
+  α > 2 and γ > 0) and the omission quoted in item 6d; [GN19, Theorem 6] (Z_p for p ≥ e), [GN19, §4.4] and [GN19, §6] as in item 6c.
+  Theorem and section numbers of [Kri06] and [GN19] are those of the arXiv versions, as the paper says.
+
+## Version 2: reproducibility (`code/`)
+- `code/check_huge.py` is new (md5 45dd924bd6c6c04986c46c4ad814e07f). It runs single-threaded in about 1.2 s at `nice -n 10` (mpmath,
+  30 digits); its output `code/check_huge.txt` (md5 0b054158a5f2a73f0d3d809ff1ba1ced) has 18 checks, all pass, and a rerun reproduces it
+  byte for byte. It checks the sums (6.2) for N ≤ 20000; the constants of Lemma 6.7 (the Rouché ratios, 2 + 1/log 2 ≤ 144, the product
+  bound, P(iii) ≥ 0.98, g₁(80) > 312, g₁′(80) > 20, g ≥ g₁ ≥ 0 on a grid); the constants of Lemma 6.9 and Corollary 6.10 and the values
+  of L_η; the inequalities used in the proofs of Theorems 6.1 and 6.4; and it computes Table 2.
+- `code/gram_eigs.py`: docstring only ("Evidence only (Appendix A of the paper)"), md5 621651d2820204f7a7ce98e35c0763dd; its output
+  `code/gram_eigs.txt` is unchanged.
+- `code/check_constants.py` and `code/check_constants.txt` are unchanged.
+
+## Version 2: status
+**Version 2: awaiting two independent paper audits.** Version 1 (FINAL) is commit 054bf3bf (`main.tex` md5
+fb3c4b63b1cc60b17208c67b5341ffef, `main.pdf` md5 79c8dc8e4750c812f54e2cbb04007abe, 17 pp.).

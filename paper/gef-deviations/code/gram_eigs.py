@@ -1,6 +1,6 @@
 """Smallest eigenvalue of Gram matrices of normalized Fock-space kernels on square sections of lattices L*Z^2.
 
-Evidence only (Section 6 of the paper); no statement of the paper depends on this script.
+Evidence only (Appendix A of the paper); no statement of the paper depends on this script.
 The Gram matrix of the points z_1, ..., z_N is K(z_j, z_k) = exp(z_j conj(z_k) - |z_j|^2/2 - |z_k|^2/2), computed in the
 overflow-free form exp(-|z_j - z_k|^2/2 + i Im(z_j conj(z_k))). It is the covariance matrix of (F(z_j) e^{-|z_j|^2/2})_j
 for the Gaussian entire function F. Finite sections decrease (as n grows) to the bottom of the spectrum of the infinite
