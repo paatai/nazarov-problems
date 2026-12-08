@@ -41,7 +41,10 @@ def main():
     want = {p["id"]: p.get("progress") for p in todo}
     first, raised = {}, {}
     for h, ct in history("problems.yaml"):
-        snap = yaml.safe_load(git("show", f"{h}:problems.yaml")) or {}
+        try:
+            snap = yaml.safe_load(git("show", f"{h}:problems.yaml")) or {}
+        except yaml.YAMLError:
+            continue
         for q in snap.get("problems", snap if isinstance(snap, list) else []):
             i = q["id"]
             if i not in want or not str(q.get("our_status", "")).startswith("verified"):

@@ -3421,7 +3421,8 @@ problems:
   year: 2007
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: for every holomorphic self-map phi of the unit disc that is not a rotation, the push-forward of arc length on E = {|phi| = 1} under psi(zeta) = conj(zeta) phi(zeta) is absolutely continuous, hence a Rajchman measure; therefore the k-th diagonal of the matrix of the composition operator, i.e. the Fourier coefficient of phi^n at n - k, tends to 0 for every fixed k (the WAT conjecture of Nazarov and Shapiro), and in particular [z^n] phi(z)^n -> 0 (the question of Joel Shapiro, k = 0). Proof: where the angular derivative beta is finite, Julia–Carathéodory and Lusin–Egorov make psi differentiable relative to compact sets with |psi′| = |beta - 1|, and {beta = 1} is null by the Lusin–Privalov uniqueness theorem applied to z phi′ − phi; where beta > 1 (unrestricted lim inf of the Julia quotient, including beta = infinity), |phi(z)| < |z| on a full box at the point, so psi = phi/z maps the box into the disc and a local Löwner lemma bounds the push-forward. New as far as we can tell. Open: rates of decay for general phi.'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: for every holomorphic self-map phi of the unit disc that is not a rotation, the push-forward of arc length on E = {|phi| = 1} under psi(zeta) = conj(zeta) phi(zeta) is absolutely continuous, hence a Rajchman measure; therefore the k-th diagonal of the matrix of the composition operator, i.e. the Fourier coefficient of phi^n at n - k, tends to 0 for every fixed k (the WAT conjecture of Nazarov and Shapiro), and in particular [z^n] phi(z)^n -> 0 (the question of Joel Shapiro, k = 0). Proof: where the angular derivative beta is finite, Julia–Carathéodory and Lusin–Egorov make psi differentiable relative to compact sets with |psi′| = |beta - 1|, and {beta = 1} is null by the Lusin–Privalov uniqueness theorem applied to z phi′ − phi; where beta > 1 (unrestricted lim inf of the Julia quotient, including beta = infinity), |phi(z)| < |z| on a full box at the point, so psi = phi/z maps the box into the disc and
+    a local Löwner lemma bounds the push-forward. New as far as we can tell. Open: rates of decay for general phi.'
   openness_file: catalog/openness/F_operators_pde.md
   target: wat-conjecture
   progress: full
@@ -3435,6 +3436,8 @@ problems:
   - Julia–Carathéodory theorem
   - Löwner lemma
   - Rajchman measures
+  recorded: 2026-12-07 18:31 PT
+  recorded_commit: 110dafe
 - id: N167
   slug: characterize-the-strongly-asymptotically-toeplit
   title: Characterize the strongly asymptotically Toeplitz composition operators when $\varphi(0)\neq0$
@@ -4679,7 +4682,8 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: for every holomorphic self-map phi of the unit disc that is not a rotation, the push-forward of arc length on E = {|phi| = 1} under psi(zeta) = conj(zeta) phi(zeta) is absolutely continuous, hence a Rajchman measure; therefore the k-th diagonal of the matrix of the composition operator, i.e. the Fourier coefficient of phi^n at n - k, tends to 0 for every fixed k (the WAT conjecture of Nazarov and Shapiro), and in particular [z^n] phi(z)^n -> 0 (the question of Joel Shapiro, k = 0). Proof: where the angular derivative beta is finite, Julia–Carathéodory and Lusin–Egorov make psi differentiable relative to compact sets with |psi′| = |beta - 1|, and {beta = 1} is null by the Lusin–Privalov uniqueness theorem applied to z phi′ − phi; where beta > 1 (unrestricted lim inf of the Julia quotient, including beta = infinity), |phi(z)| < |z| on a full box at the point, so psi = phi/z maps the box into the disc and a local Löwner lemma bounds the push-forward. New as far as we can tell. Open: rates of decay for general phi. (Same proof as problem N166, of which this is the case k = 0.)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: for every holomorphic self-map phi of the unit disc that is not a rotation, the push-forward of arc length on E = {|phi| = 1} under psi(zeta) = conj(zeta) phi(zeta) is absolutely continuous, hence a Rajchman measure; therefore the k-th diagonal of the matrix of the composition operator, i.e. the Fourier coefficient of phi^n at n - k, tends to 0 for every fixed k (the WAT conjecture of Nazarov and Shapiro), and in particular [z^n] phi(z)^n -> 0 (the question of Joel Shapiro, k = 0). Proof: where the angular derivative beta is finite, Julia–Carathéodory and Lusin–Egorov make psi differentiable relative to compact sets with |psi′| = |beta - 1|, and {beta = 1} is null by the Lusin–Privalov uniqueness theorem applied to z phi′ − phi; where beta > 1 (unrestricted lim inf of the Julia quotient, including beta = infinity), |phi(z)| < |z| on a full box at the point, so psi = phi/z maps the box into the disc and
+    a local Löwner lemma bounds the push-forward. New as far as we can tell. Open: rates of decay for general phi. (Same proof as problem N166, of which this is the case k = 0.)'
   openness_file: catalog/openness/W001_unsolved_page.md
   target: wat-conjecture
   progress: full
@@ -4692,6 +4696,8 @@ problems:
   - angular derivative
   - Löwner lemma
   - Rajchman measures
+  recorded: 2026-12-07 18:31 PT
+  recorded_commit: 110dafe
 - id: N229
   slug: does-f-0-hold-for-integrable-f-g-with-disjoint-s
   title: Does ∫ f ḡ = 0 hold for integrable f, g with disjoint spectra and |f||g| integrable?

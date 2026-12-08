@@ -179,7 +179,7 @@ Numbering is as in the compiled paper. Constants were re-derived by hand, and th
   `AUDIT.md` and stronger than the verified forms (BEYOND (a), now verified).
 - **Not claimed.** The paper does not claim cumulant bounds, analyticity of Λ_r, asymptotics of the ratios P/Φ̄ themselves,
   or anything for general splittable fields or other ensembles. Questions 9.1–9.5 state these as open.
-- **Constants.** They are stated honestly as effective but huge (Remark 8.1: 3% only for astronomically small \|λ\|, and
+- **Constants.** They are stated honestly as effective but huge (Remark 8.1: 3% only for astronomically small |λ|, and
   Theorem 2 and Corollary 3 informative only for astronomically large r). The fixes are the threshold value (M1) and the
   wording "very large" for λ₀ (P1).
 - **Companion relation.** The statement in §1.3 is exact; I checked it against the compiled companion:
@@ -244,4 +244,4 @@ consistent with my hand bounds in §3.2.
 - `paper/tsirelson-moderate/AUDIT_paper_1.md` (this file).
 - `paper/tsirelson-moderate/code_audit1/budget_check.py` (12 KB, single-threaded).
 - Scratch files only in `/tmp/audit1_tm` and `/tmp/audit1_gd`.
-- No git command was run, and the paper, `STATUS.md` and `code/` were not modified.
+- No git write command was run, and the paper, `STATUS.md` and `code/` were not modified.
