@@ -188,3 +188,40 @@ Neither fix changes a statement, a proof, the numbering or the page count materi
 ## Verdict
 
 **PASS WITH FIXES** — 2 required fixes (R1: the abstract's converse sentence must restore E|ω₀| < ∞; R2: Remark 9.14 must be labelled as a sketch). Both are wording fixes. My independent re-derivation found no mathematical error in Theorem 1.1, Theorem C, Section 9 (Lemmas 9.2–9.9, Theorems 9.11 and 9.13), Remark 7.2 (including (a) without a moment assumption) or Sections 4–6 under (M). The build, the metadata and all code reproduce exactly, and the literature and credit statements are accurate.
+
+## Confirmation round (version 2, revision 1)
+
+- **Revision checked:** commit 16c542bf (HEAD). **md5 checked:** `main.tex` 39ba4b9f73f7f3e5a964c354cc27fd31 (matches; 1068 lines), `main.pdf` 8fff42deae9971d8d78b3a49327c06d4 (matches; 29 pp.). I read `REVISIONS.md`, part "Version 2, revision 1", and the word diff of `main.tex` from 195c487c to 16c542bf (six hunks; the PDF was not diffed). `code/` is unchanged. I did not read the other audit beyond what `REVISIONS.md` quotes.
+
+**(1) Required fixes: both applied verbatim.**
+- **R1** (new l. 59, abstract, p. 1): "Conversely, if $\E|\omega_0|<\infty$ and $\E e^{t\omega_0^+}=\infty$ for every $t>0$, …". This is exactly my text, and the sentence now has the hypotheses of Proposition B. ✓
+- **R2** (new l. 857–858, p. 25): the title is `[a variant; sketch]`, and the last sentence reads "This is only a sketch; we do not give the details, and nothing else in the paper depends on this remark." This is exactly my text. The added claim is true: `rem:variant` is never referenced. ✓
+
+**(2) Every other change is correct, with no error or overclaim.**
+- **New l. 93 (my O3, reworded):** "Theorem~\ref{thm:main} follows from the second and the third of the three results below, Proposition~\ref{prop:B} and Theorem~\ref{thm:C}." This is correct. The text that follows introduces Theorem A ("The first one"), Proposition B ("The second result") and Theorem C ("The third result"), and the proof of Theorem 1.1 uses exactly Theorem C and Proposition B. New l. 128 already says that Theorem A is the special case of Theorem C and is proved first. The deviation from my wording keeps these references intact and is preferable. ✓
+- **New l. 130 (other audit, suggestion 2):** "and, beyond the finiteness of $\E\omega_0$ and $\Delta$, this uses the lower tail only through Markov's inequality for the deficits". This is accurate. It matches the proof of Lemma 9.9 (E ω̃₀ ≥ E ω₀, Δ̃_K ≥ Δ/2, τ = Δ/24, Markov for Σ D_z) and Remark 9.10. ✓
+- **New l. 858, "chords of one type" (other audit, suggestion 1, second half):** this is correct, and it is needed for the laminar-family step of the sketch. I verified the crossing example: on the profile 0,1,2,3,4,3,2,1,0,1,2,3,4, the lower chord (0,8) at height 0 and the upper chord (4,12) at height 4 have crossing sets of inner indices. Blind reconstruction B (md5 ff77526dfa86cc8a9a6834b790fb82af, §3.1 and §8) uses long complete excursions of one type at heights in 4ℤ, whose portions form a laminar family. So the remark records that route accurately, consistently with its second sentence. ✓
+- **New l. 992 (my O4):** this is my text, and it now matches Remark 9.10. ✓
+- **New l. 10** (`\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi`): this is the standard pdfTeX switch. It removes every `PTEX` key and changes nothing else (see the build below). ✓
+- **`STATUS.md` (my O7):** the preamble range now reads 30–38, and the abstract item records both further changes. ✓ One minor STATUS remark, not about the paper: l. 66–67 still say that `REVISIONS.md` is "unchanged and refer[s] to version 1". It now has an appended part "Version 2, revision 1", whose header says that everything above it is the unchanged version-1 record. The coordinator may want to adjust that sentence.
+- O1, O2, O5 and O6 were not adopted. The reasons in `REVISIONS.md` are acceptable, since all four were optional.
+
+**(3) Build, metadata and code.**
+- **Fresh build** (`main.tex` alone in `/tmp/audit2v2r1_build/`; four `pdflatex -interaction=nonstopmode -halt-on-error` passes at `nice -n 10` on two cores): all passes exit 0. The log has no warning, no undefined reference or citation, no over/underfull box and no rerun request. The `.aux` file is identical after passes 2, 3 and 4, and the terminal outputs of passes 3 and 4 are identical. The fresh PDF (525980 bytes) is **byte-identical to the committed `main.pdf` after normalising `/CreationDate`, `/ModDate` and `/ID`**; the raw files differ in 66 bytes, all in those fields.
+- **pdfinfo:** **29 pages**, Title = the paper's title, Author "Curated by Paata Ivanisvili", Creator and Producer empty, "Custom Metadata: no", no metadata stream. There is no `PTEX` key in either the fresh or the committed PDF.
+- **Numbering:** all 74 labels keep their numbers and pages (e.g. Remark 7.2 on p. 17, Remark 9.14 on p. 25, Question 11.1 and Table 4 on p. 28).
+- **Author line and acknowledgment:** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` renders as "Curated by Paata Ivanisvili". The acknowledgment (new l. 1004–1006, p. 28) is the single mandated line.
+- **Name scan:** I scanned `main.tex`, the PDF text, the raw PDF and its 89 decompressed streams, `STATUS.md`, `REVISIONS.md`, `code/`, this report and `code_audit2_v2/`. Software tools are named only in the acknowledgment line. There is no company name, and no e-mail address appears in any text source or in the PDF text.
+- **Precision to my §F above:** the claim "No e-mail address anywhere" should be read as "in the text sources and the PDF text". The PDF file itself contains, inside one embedded third-party font program, that font's copyright notice with its designer's e-mail address. This font program is identical in version 1, version 2 and revision 1, as `REVISIONS.md` notes. It is not text of the paper and not an address of the authors.
+- **Code rerun** (copies of `code/*.py` in `/tmp/audit2v2r1_code/`, `taskset -c 0,1`, `nice -n 10`, `timeout 600`, no byte-code; the commands of `code/RUNS.txt`):
+
+| command | runtime | result |
+|---|---|---|
+| `lower_tail.py validate` | < 1 s | byte-identical to `lower_tail_validate.txt` |
+| `lower_tail.py heavy15,heavy11,bern 50,100,200,400 4000 2027` | 48 s | byte-identical to `lower_tail_output.txt` (Table 4) |
+| `count_paths.py validate` | < 1 s | byte-identical to `validate_output.txt` |
+| `propB_mechanism.py` | 5 s | byte-identical to `propB_output.txt` (Table 3) |
+| `count_paths.py bern,…,poly3 50,100,200,400 4000 2026` | 85 s | byte-identical to `counts_output.txt` (Table 1) |
+| `surgery_check.py` none/nog3/sep2/boxR (seed 2026) | 202 s in total | byte-identical to `surgery_output.txt` (Table 2) |
+
+**Verdict (confirmation round): PASS.** R1 and R2 are applied verbatim, and the other five edits (four in `main.tex`, plus O7 in `STATUS.md`) are correct and claim nothing beyond what is proved. The build is clean (29 pp., metadata, author line and acknowledgment as required), and all of `code/` reproduces byte for byte. No problem remains in the paper.
