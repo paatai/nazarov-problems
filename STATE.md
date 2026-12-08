@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 13:59 PT (= 21:59 UTC; hour ~66 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 14:02 PT (= 22:02 UTC; hour ~66 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -472,7 +472,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   PT): no fatal error; near-counterexample confirmed at 40 digits; auditor's own pairs: (K, R_{π/2}K) differing by 0.78 with defect 3.6e−14, (K, −K)
   with 5e−15; Thm A(ii)–(iii), C(b)–(c), Props 3–6 new AFAWCT. **Interim verdict (13:36 PT): VERIFIED Thm A, Prop 2, Thm C(b)–(d) → N116 PARTIAL
   (modest)**; Props 3–6 hostile only; L* open (phase 2 running).
-- bm-energy-real-variable (P038-Q2 / N151): real-variable proof of the Beurling–Malliavin energy theorem. Note-writer + constructor A (bc-ae712ec8…).
+- bm-energy-real-variable (P038-Q2 / N151): real-variable proof of the Beurling–Malliavin energy theorem. Note-writer + constructor A (bc-ae712ec8…)
+  hit its time limit at 14:00 PT without writing any file (only literature in /tmp/bmA); resumed the same agent at 14:02 PT with a checkpointed brief
+  (NOTE.md within 20 min; constructor_A.md incrementally; full theorem or a clean new class beyond V_β, or a precise missing lemma; timeouts on commands).
 - Remaining never-attempted STILL OPEN problems (37, all rated low or unassessed): N010 N027 N029 N038 N041 N045 N050 N051 N053 N054 N062 N073
   N081 N086 N088 N091 N108 N109 N110 N112 N113 N114 N115 N118 N122 N155 N156 N160 N164 N169 N174 N183 N189 N190 N205 N213 N219. Candidates for
   later waves (precise, plausible partial results): N205, N139 (attempted? check), N189, N190, N109, N110, N174; plus constructor B passes on
