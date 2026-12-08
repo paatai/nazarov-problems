@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 14:44 PT (= 22:44 UTC; hour ~67 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 14:45 PT (= 22:45 UTC; hour ~67 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -545,7 +545,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   rescaling M_l/M_1^l). Hostile B (13:12 PT): VALID WITH FIXES (wording/attribution); Thm A_M, Cor B_M, Lemma W, Lemma 6.4 new AFAWCT.
   **VERIFIED (second pass; 13:12 PT): Thm A_M, Cor B_M, example class. N181 stays PARTIAL (stronger).** Paper v2 drafted (14:13 PT; 26 pp., v1 16 pp.;
   md5 c6982b9c… / c382699e…; commit c4d1b191; new §1.3 and Section 7; flagged: Q_M exponent in Lemma 7.2(b), the t = e^s proof, the Bang example,
-  hostile-only items, Remark 7.20, Denjoy pages, Rudin locators); paper audits v2: 1 (bc-aa50e55d…) and 2 (bc-0bbab0d8…) running.
+  hostile-only items, Remark 7.20, Denjoy pages, Rudin locators); paper audit v2 1 (bc-aa50e55d…) running; paper audit v2 2 (14:45 PT;
+  AUDIT_paper_2_v2.md): PASS, 0 required fixes, 6 optional (every new result of §1.3 and Section 7 re-derived; 98 numerical checks).
 - lpp-weights / N211: Lemma (M) (linearly many turns) under heavy lower tails; constructor B done (13:09 PT; unaudited; commit c45cae75, md5
   56aec431…): Thm 5.1 = Lemma (M), Thm 6.1 = (M′) under (H) (E e^{t₀ω⁺} < ∞, E ω⁻ < ∞, non-degenerate; atomicity not needed) via zigzag detour
   families over chords of the step profile (disjoint mod 3, ≥ c(β)n long chords, each family loses with probability ≤ e⁻¹ given the weights on π);
