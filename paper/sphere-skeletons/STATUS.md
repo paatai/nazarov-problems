@@ -1,6 +1,6 @@
 # Status — paper/sphere-skeletons
 
-Version 2: awaiting two independent paper audits.
+Version 2: awaiting confirmation of revision 1 by both paper auditors.
 
 The text from here down to the section "Version 2" is the record of version 1 (final on 2026-12-07; 21 pp.; md5s in "Status"
 below), kept unchanged. Its section and theorem numbers are those of version 1. The record of version 2 is the section "Version 2"
@@ -214,15 +214,34 @@ round-2 change it asked for (r(∞) ≠ ∞ in the Khavinson–Neumann sentence)
 only. Marked final 2026-12-07 13:08 PT.
 
 ## Version 2 (2026-12-08)
-Version 2: awaiting two independent paper audits.
+Version 2: awaiting confirmation of revision 1 by both paper auditors.
 
-- Files:
-  - `main.tex` md5 b4731d9b65e4a6b82fa95e8f0de60fef;
-  - `main.pdf` md5 2e18083d472d602b970d77b0c07ca3f4;
-  - **33 pp.** The target was about 26–32 pp., so this is one page over; v1 had 21 pp.
+- Files (version 2, revision 1):
+  - `main.tex` md5 60028d5b8ed80f9eea9f6fd60255381f;
+  - `main.pdf` md5 5022f8623b7a56da73436d5b706e79dc;
+  - **34 pp.** The target was about 26–32 pp., so this is two pages over; v1 had 21 pp.
+  - Version 2 before revision 1 (the text both audits read): `main.tex` md5 b4731d9b65e4a6b82fa95e8f0de60fef, `main.pdf` md5
+    2e18083d472d602b970d77b0c07ca3f4, 33 pp. Copies are in /tmp/ss_v2r1/main_v2.tex and /tmp/ss_v2r1/main_v2.pdf.
   - Copies of v1 are in /tmp/ss_v2/main_v1.tex and /tmp/ss_v2/main_v1.pdf (v1 md5s as in "Status" above).
-- Build: three pdflatex passes in /tmp/ss_v2/build. There are no warnings, no undefined references and no over- or underfull
-  boxes, and there are no auxiliary files in the paper folder.
+- Build: three pdflatex passes in /tmp/ss_v2r1/build. There are no warnings, no undefined references and no over- or
+  underfull boxes, and there are no auxiliary files in the paper folder. The section, theorem and equation numbers are those
+  of version 2 before revision 1; only page numbers moved.
+- Audit record (version 2):
+  - `AUDIT_paper_1_v2.md`: PASS WITH FIXES. It has five required fixes:
+    - M1, write out the proof of Theorem 1.10, including the step from configurations to E = ∅ in part (c);
+    - S1, §10: the numerics "indicate" that a comparison of critical values "would not suffice";
+    - C1, §1.4: the Kidambi sentence;
+    - P1, the step pointer in the Conclusion of the proof of Theorem 8.21;
+    - P2, the justification of ∂Ω ∩ Ch ⊂ Σ₀ after Proposition 8.23.
+
+    The optional suggestions are O1–O4.
+  - `AUDIT_paper_2_v2.md`: PASS WITH FIXES. It has one required fix: M1, the case −x ∈ A in the proof of Proposition 8.1. The
+    assumption ∞ ∉ A is deleted, and §8.1 gains the formula h_A = z − Np/p′ = −1/R for ∞ ∈ A, with deg p = N − 1. The
+    optional suggestions are O1 and O2.
+  - Apart from these fixes, both audits found no error. They found the scope, the credits, the references, the numerics of
+    Remark 8.24 and the hygiene in order.
+  - Revision 1 (2026-12-08) applies all six required fixes, using the auditors' exact replacement texts. No optional
+    suggestion was taken, and no other sentence was changed. The fix-by-fix table is in `REVISIONS.md`, "Version 2, revision 1".
 - Author-line check:
   - the source has `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor={Curated by Paata Ivanisvili}`;
   - `pdfinfo main.pdf` reports Author "Curated by Paata Ivanisvili", with Creator and Producer empty;
@@ -233,6 +252,7 @@ Version 2: awaiting two independent paper audits.
   - (b) almost every configuration of three points is Morse–Smale, and Conjecture 3.1 holds for N = 3;
   - (c) if no configuration of three points with two maxima, three distinct mutual distances and not on a great circle has a
     saddle connection, then Conjecture 10.1 holds.
+  - Since revision 1, Theorem 1.10 has a written proof in §8.6, after Proposition 8.22 (audit 1, M1).
 - What stays open. The answer is still **partial**:
   - Conjecture 10.1 (= Conjecture C, the old Conjecture 9.1) is open; the paper never writes "B ⇔ C";
   - almost-every Morse–Smale for N ≥ 4 is open (Conjecture 3.1 for N ≥ 4; Corollary 3.2 is still conditional there);
@@ -273,7 +293,9 @@ Version 2: awaiting two independent paper audits.
   - Proposition 8.1 is known in substance (Laguerre's centre of mass [Mar66 §13, Pra04 Thm 1.1.6]; Bôcher [Boc04, Theorems I
     and II]); the paper says the formula was not found stated;
   - Lemma 8.3 is a direct consequence of Möbius covariance;
-  - the count of three or five critical points is [Kid99, Proposition 4.3];
+  - the count of three or five critical points follows from Kidambi's count of the stagnation points of three vortices
+    [Kid99, Proposition 4.3], since U_A has a local maximum. The v1 audit read Proposition 4.3 as listing 1, 3 or 5. The
+    sentence was rephrased in revision 1 (audit 1, C1) so that it is correct whichever way the proposition is phrased.
   - [KiN00] classifies streamline topologies, not skeletons;
   - "new as far as we can tell": Theorem 8.14, Theorem 8.19, Theorem 8.21 and Proposition 8.23.
   - The three new references were not re-read for v2:
@@ -281,7 +303,8 @@ Version 2: awaiting two independent paper audits.
     - [Mar66], 2nd ed., Math. Surveys 3, AMS, 1966;
     - [Pra04], Algorithms Comput. Math. 11, Springer, 2004.
     The section and theorem numbers come from `audit_hostile_B.md` §4, and the volume and page data from the drafting notes.
-    The paper audits should check them.
+    Both version-2 paper audits read the three sources. They confirmed the bibliographic data and the cited statements
+    (audit 1, Check 5; audit 2, §9).
 - Claims weakened: none.
   - The v1 statements and proofs are unchanged, except for sentences that only describe what is open: the abstract, §1.1,
     Remark 1.3(b), the caption of Figure 1, §1.5, §3 and §10. In these, "we do not know whether a.e. configuration is
@@ -293,12 +316,15 @@ Version 2: awaiting two independent paper audits.
     8.4(b), Lemma 8.9, the chord criterion with ν, and Lemma 8.10.
   - No `code/` file was added for v2.
 
-### Version 2: statements beyond the verified lists (each needs a check by the paper audits)
+### Version 2: statements beyond the verified lists
+Both version-2 paper audits checked items 1–16 (audit 1, Check 3; audit 2, §5) and found them valid or clearly labelled.
+Items 2, 12, 14 and 15 are valid only with the fixes applied in revision 1, which are noted under each item.
 1. Lemma 8.13 (ridge lemma): an isolated critical point with Hessian eigenvalues 0 and −κ < 0 that is a local maximum has
    index 1. Theorem 8.14(b) uses it to show that the degenerate point on Σ0 is not a maximum, so M = 1 on Σ0 (Fix 2). The index
    0 itself comes from Lemma 8.12.
 2. Proposition 8.1. The proof is new: rotate to x = −e₃ and compute in the chart. The constructor used a different computation;
-   Bôcher's route is only cited.
+   Bôcher's route is only cited. Revision 1 (audit 2, M1): the proof no longer assumes ∞ ∉ A, so it covers −x ∈ A, and §8.1
+   states h_A = z − Np/p′ = −1/R in every chart.
 3. Lemma 8.3. It is proved only from the Möbius covariance (8.1) of the centre of mass. The constructor used multipliers
    (Lemma 3.1).
 4. Proposition 8.4. The proof is new:
@@ -324,7 +350,8 @@ Version 2: awaiting two independent paper audits.
     maps (5) and (6) through the basin of ω².
 12. Theorem 8.21 restructured. Step 3 shows directly that int E is open and closed in Ω; Step 4 anchors it at the dipole; then
     E is null and Conjecture 3.1 for N = 3 is deduced. Fix 3 is applied: Δ_k is tied to the labelled ascending separatrix
-    σ_{j(k)} through Lemma 8.20. B2's gap at the null set Σ0 does not arise, because Ω ∩ Σ0 = ∅.
+    σ_{j(k)} through Lemma 8.20. B2's gap at the null set Σ0 does not arise, because Ω ∩ Σ0 = ∅. Revision 1 (audit 1, P1):
+    the Conclusion now cites Steps 3 and 4, which give V = ∅.
 13. Proposition 8.22:
     - the proof that B′ ⇒ B, by the anchor at the dipole's saddle on the ray at 60°;
     - the equivalence of Conjecture C with B on Ω \ E;
@@ -334,7 +361,9 @@ Version 2: awaiting two independent paper audits.
     - the transfer of endpoints from nearby parameters;
     - (b), the alternation argument on R̂ \ {1};
     - (c), the order m′, s′, m₀ on the ray at 60°.
-    The closing paragraph on where a non-theta open set could approach ∂Ω is also beyond the lists.
+    The closing paragraph on where a non-theta open set could approach ∂Ω is also beyond the lists. Revision 1 (audit 1, P2):
+    it now says why ∂Ω ∩ Ch ⊂ Σ₀, and that Π₁₂₀ meets the closure of Ch only on the vertical axis.
 15. Theorem 1.10(c), phrased through configurations with three distinct mutual distances that are not on a great circle (via
-    Remark 8.7).
+    Remark 8.7). Revision 1 (audit 1, M1): the proof of Theorem 1.10 is written out. Part (c) goes from configurations to
+    E = ∅ through Remark 8.7, Proposition 8.4(b) and Proposition 8.22.
 16. Remark 8.24: the counts were compiled from the four sources and were not re-run.

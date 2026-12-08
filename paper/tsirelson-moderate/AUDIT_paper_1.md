@@ -245,3 +245,51 @@ consistent with my hand bounds in §3.2.
 - `paper/tsirelson-moderate/code_audit1/budget_check.py` (12 KB, single-threaded).
 - Scratch files only in `/tmp/audit1_tm` and `/tmp/audit1_gd`.
 - No git write command was run, and the paper, `STATUS.md` and `code/` were not modified.
+
+## Re-review of revision 1
+
+**Verdict: PASS** (paper auditor 1, 2026-12-08, re-review). No required fix remains.
+
+Audited version: `main.tex` md5 94f51e1b4918b052832beadaa7f03975 and `main.pdf` md5 c94f4001f50685b806638e0fef3f5413. Both
+match `STATUS.md` (l. 24) and `REVISIONS.md`. `AUDIT_paper_2.md` was again not opened.
+
+- **Only the listed passages changed.** A word-level diff against the first draft (md5 95df8691…, kept in `/tmp/audit1_tm`)
+  shows changes on exactly five lines, the ones listed in `REVISIONS.md`: l. 56 (abstract), l. 80 (§1.1), l. 122 (§1.2),
+  l. 153 (§1.3) and l. 680 (Remark 8.1). The line count is unchanged (802), and no theorem, proof, constant, equation or
+  reference changed.
+- **M1 (applied correctly).** Remark 8.1 now reads "for |λ| ≤ 7·10⁻²⁵ (and all r ≥ 38), but not for |λ| ≥ 7.1·10⁻²⁵". My
+  `code_audit1/budget_check.py` formulas give:
+  - max(η_I, η_II) = 0.02995 at λ = 7·10⁻²⁵, and the bound is monotone and ≤ 0.03 on (10⁻²⁰⁰, 7·10⁻²⁵];
+  - 0.03010 at 7.1·10⁻²⁵, and the bound is increasing and > 0.03 on [7.1·10⁻²⁵, 6.78·10⁻⁵], which covers all λ ≤ λ₀;
+  - the exact threshold is 7.035·10⁻²⁵, between the two stated values.
+
+  "Not" refers to the bound of Theorem 1, which is uniform in r ≥ 38, as the sentence says. `STATUS.md` l. 19–20 and l. 114
+  are updated consistently.
+- **C1 (applied correctly; merged wording accurate).** The new sentence reads: "It has been used by Rivera and Vanneuville
+  [RV19] to compare ...; the earlier quasi-independence estimate of Beffara and Gayet [BG17], for the signs of a Gaussian field
+  at finitely many points, was obtained by a total-variation bound instead." It matches the sources:
+  - [RV19], Proposition 2.4 and Remark 2.6, is an interpolation X_t = √t X + √(1−t) Y with Y having independent blocks, used
+    for the quasi-independence of nodal lines.
+  - [BG17], Theorem 4.3 of arXiv:1605.08605v2, bounds d_TV between the laws of the signs of the coordinates of X and of the
+    block-independent Y. It is applied to the field values at lattice points and proved via Pinsker's inequality. BG17
+    (2016) is earlier than RV19 (2017).
+  - "It" still refers to Gaussian interpolation. `STATUS.md` l. 49–50 is updated consistently.
+- **C2 (applied correctly).** §1.1 now reads: "We quote the passage from pages~8--9 of the arXiv version of \cite{NS10}".
+  `STATUS.md` l. 4, which gives "page 9" for the question sentence alone, remains correct.
+- **P1 (applied correctly).**
+  - Abstract: "All constants are effective, but the error bound is informative only for $\lambda$ astronomically close to
+    $0$." This is accurate: max(η_I, η_II) < 1 only for λ < 1.44·10⁻²⁰.
+  - §1.2: "The constants ... are explicit (Section 5); $C$ is very large and $\lambda_0$ is small (Remark 8.1)."
+  - Remark 8.1, first sentence (the other audit's fix): "All constants in the proof are explicit; the constant $C$ is very
+    large and $\lambda_0$ is small." This is accurate (C ≈ 3.9·10⁶, λ₀ = 5.6·10⁻⁵).
+- **Build.** Three pdflatex passes on a copy in `/tmp/audit1_rev1` give exit 0, no warnings, no undefined references or
+  citations, and no overfull or underfull boxes; the PDF has 15 pages. The PDF Author is "Curated by Paata Ivanisvili", with
+  Creator and Producer empty. The text of the fresh build (pdftotext) is identical to that of the shipped `main.pdf`, and the
+  acknowledgment is unchanged.
+- **Optional (not required).**
+  - `STATUS.md` l. 153 still lists [BG17] and [RV19] among the references whose "content [was] not inspected". The paper
+    audits have now inspected both, so the line could be updated.
+  - The earlier optional remarks O1–O10 remain optional.
+
+Files: the only edit in this re-review is this appended section. Scratch files are in `/tmp/audit1_rev1`, and no git write
+command was run.

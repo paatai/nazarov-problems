@@ -233,3 +233,51 @@ The scope statements in the paper and in STATUS.md are correct and consistent wi
     K (so the phases matter), positive, negative and mixed exponents, and ε ∈ {0.1, 0.3, 0.5, 1}. The ratios |D|/bound are 0.203,
     0.087, 0.335, 0.062 and 0.002. The paper's worst two-point case gives D = 0.943 ± 0.002 (exact value 0.942), a ratio of
     0.476. No violation.
+
+## Re-review of revision 1
+
+**Verdict: PASS.** All five of my required fixes (C1, C2, P1, P2, P3) are applied correctly. The other change, the abstract's
+last sentence, introduces no error. Nothing else in the paper changed, the build is clean, and the md5 values in STATUS.md
+match. No required fix remains.
+
+Files checked: `main.tex` (md5 94f51e1b4918b052832beadaa7f03975), `main.pdf` (md5 c94f4001f50685b806638e0fef3f5413),
+`REVISIONS.md` and `STATUS.md`, as of commit 0ed77ee. `AUDIT_paper_1.md` was not read. The paper was not edited and no git write
+command was run.
+
+- **Nothing else changed.** The revised `main.tex` was compared with my /tmp copy of the audited original (md5
+  95df8691764b3d7009eb172f78ea3391). Only lines 56, 80, 122, 153 and 680 differ. Applying the six intended replacements below to
+  the original gives a file that is byte-for-byte identical to revision 1. In the paper directory the revision commit touched
+  only `main.tex`, `main.pdf`, `STATUS.md` and the new `REVISIONS.md`. `code/` is unchanged, and nothing in the directory
+  changed after that commit.
+- **C1 (§1.1, l. 80).** The text now reads "We quote the passage from pages~8--9 of the arXiv version of \cite{NS10}". Correct.
+- **C2 (§1.3, l. 153).** My replacement sentence was applied verbatim. [RV19] is credited with the interpolation, and [BG17]
+  with a quasi-independence estimate for the signs of a Gaussian field at finitely many points, obtained by a total-variation
+  bound. Correct.
+- **P1 (§1.2, l. 122) and P2 (Remark 8.1, first sentence).** Both read "$C$ is very large and $\lambda_0$ is small", verbatim as
+  proposed. Correct.
+- **P3 (Remark 8.1).** The new text is "certifies a relative error of at most $3\%$ … for $|\lambda|\le7\cdot10^{-25}$ (and all
+  $r\ge38$), but not for $|\lambda|\ge7.1\cdot10^{-25}$". This uses 7·10⁻²⁵ where I proposed 5.6·10⁻²⁵, so I re-checked it with
+  the paper's own functions `etas` and `eta_II_lam` from `code/constants_budget.py`.
+  - At the endpoints: η_I(7·10⁻²⁵) = 0.029949 and η_II(7·10⁻²⁵) = 3.2·10⁻⁴, while η_I(7.1·10⁻²⁵) = 0.030096.
+  - The bound crosses 0.03 at 7.035·10⁻²⁵; my independent script put the first violation at 7.04·10⁻²⁵.
+  - η_I is strictly increasing on a 2·10⁵-point geometric grid of [10⁻¹²⁰, 5.6·10⁻⁵]. The maximum of max(η_I, η_II) on
+    (0, 7·10⁻²⁵] is 0.029949, and its minimum on [7.1·10⁻²⁵, λ₀] is 0.030096.
+
+  Both halves of the sentence are therefore correct, with a margin of 0.17% at 7·10⁻²⁵. Correct.
+- **Abstract, last sentence (l. 56).** "All constants are effective, but the error bound is informative only for $\lambda$
+  astronomically close to $0$." Here λ and the error bound C|λ|^{1/8}(λ²/2)Var X_r are defined earlier in the abstract.
+  - With C ≈ 3.9·10⁶, the displayed relative error C|λ|^{1/8} is below 1 only for |λ| < C⁻⁸ ≈ 2·10⁻⁵³.
+  - The explicit bound max(η_I, η_II) of §5 is below 1 only for λ < 1.44·10⁻²⁰ (computed with the paper's functions).
+
+  The sentence is accurate under either reading and agrees with Remark 8.1. It also supersedes my optional O1. No error.
+- **Build.** I rebuilt in a fresh copy, `/tmp/pa2_tsm/rev1/build`, with three pdflatex passes: exit 0 each time. The log has no
+  warnings (the only match for "warning" is the `infwarerr` package banner), no undefined references or citations, no overfull
+  or underfull boxes, and no rerun request. The `pdftotext` output of the rebuild is identical to that of the committed
+  `main.pdf`. pdfinfo gives Author "Curated by Paata Ivanisvili", empty Creator and Producer, and 15 pages.
+- **md5 values.** `main.tex` is 94f51e1b4918b052832beadaa7f03975 and `main.pdf` is c94f4001f50685b806638e0fef3f5413. Both equal
+  the values in `STATUS.md` (l. 24) and in `REVISIONS.md`.
+- **STATUS.md content.** The revised entries (the 3% range in l. 19–20 and item 7, the [BG17] credit in l. 50, the audit record)
+  agree with the revised paper. One optional update, not required: l. 153 still lists [BG17] and [RV19] under "content not
+  inspected", although audit 2 inspected both (fix C2).
+- **Hygiene.** The author line, the PDF Author field and the acknowledgment are unchanged; line 738 is not among the changed lines.
+- **Optional items.** O2–O6 were not applied. They remain optional and are not required.

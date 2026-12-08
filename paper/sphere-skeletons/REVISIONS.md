@@ -52,3 +52,26 @@ Version 2 adds the results on three points from `targets/sphere-skeletons/` (`co
 | §10 (old §9) | First paragraph: N ≥ 4, and Conjecture 3.1 holds for N = 3. After Conjecture 10.1: the dumbbell is excluded, maps (3), (5), (6) remain; the reduction (Proposition 8.22, statement (B′)); the walls (Proposition 8.23); the evidence (Remark 8.24); what a proof by continuation would need. |
 | Bibliography | Added [Boc04], [Mar66], [Pra04]. |
 
+## Version 2, revision 1 (2026-12-08), after paper audits 1 and 2 of version 2 (both PASS WITH FIXES)
+The reports are `AUDIT_paper_1_v2.md` (five required fixes: M1, S1, C1, P1, P2) and `AUDIT_paper_2_v2.md` (one required fix,
+M1, in two parts). Every required fix is applied with the auditor's exact replacement text. No other sentence was changed.
+- Before: v2, `main.tex` md5 b4731d9b65e4a6b82fa95e8f0de60fef and `main.pdf` md5 2e18083d472d602b970d77b0c07ca3f4, 33 pp.
+  Copies are in /tmp/ss_v2r1/main_v2.tex and /tmp/ss_v2r1/main_v2.pdf.
+- After: `main.tex` md5 60028d5b8ed80f9eea9f6fd60255381f and `main.pdf` md5 5022f8623b7a56da73436d5b706e79dc, 34 pp.
+- Build: three pdflatex passes in /tmp/ss_v2r1/build. There are 0 warnings, no undefined references and no over- or underfull
+  boxes. The metadata is unchanged, and there are no auxiliary files in the paper folder.
+- Numbering: the new proof is unnumbered. All section, theorem and equation numbers are those of v2, which the `main.aux`
+  label tables of the two builds confirm; only page numbers moved.
+
+| Request | Location | Change |
+|---|---|---|
+| Audit 1 M1 (required) | §8.6, between the paragraph "We do not know whether Conjecture 10.1 implies (B) …" and "The next proposition proves (B) near parts of the boundary of Ω." | New "Proof of Theorem 1.10", in the auditor's text. (a) is Theorem 8.19 and (b) is Theorem 8.21. For (c): a configuration A with c(A) = c ∈ Ω has three distinct mutual distances and does not lie on a great circle (Remark 8.7), and has two local maxima (Proposition 8.4(b)). By the hypothesis, U_A has no saddle connection, hence neither has U_c, since μ_A maps gradient curves of U_c onto those of U_A. So E = ∅, (B′) holds, and Proposition 8.22 gives Conjecture 10.1. |
+| Audit 1 S1 (required) | §10, paragraph after Conjecture 10.1, end of the sentence "A proof by continuation …" | "a comparison of critical values does not suffice (Remark 8.24)" → "the computations in Remark 8.24 indicate that a comparison of critical values would not suffice" |
+| Audit 1 C1 (required) | §1.4, paragraph on the attributions for §8 | "… three or five in the nondegenerate case is in Kidambi's thesis [Kid99, Proposition 4.3]." → "… three or five in the nondegenerate case follows from Kidambi's count of the stagnation points of three vortices [Kid99, Proposition 4.3], since U_A has a local maximum." |
+| Audit 1 P1 (required) | Proof of Theorem 8.21, paragraph "Conclusion" | "By Steps 2 and 3, no Δ_k vanishes identically, so" → "By Steps 3 and 4, V = ∅, so no Δ_k of Step 2 vanishes identically on the ball 𝒩 (otherwise 𝒩 ⊂ E); hence" |
+| Audit 1 P2 (required) | Paragraph after the proof of Proposition 8.23 | "Thus a hypothetical open set" → "Since ∂Ω ∩ Ch ⊂ Σ₀ (a parameter of Ch \ Σ₀ with one maximum has three nondegenerate critical points, and so have the parameters near it) and Π₁₂₀ meets the closure of Ch only on the vertical axis, a hypothetical open set" |
+| Audit 2 M1 (required), first part | Proof of Proposition 8.1, first paragraph | "So we may assume that ∞ ∉ A and that x = −e₃, which is the point z = 0 of the chart." → "So we may assume that x = −e₃, which is the point z = 0 of the chart; a point of A may lie at ∞, and p is as in (1.2)." The proof now also covers −x ∈ A, which (8.6) and Lemmas 8.8 and 8.9 use at ξ = −1 and ξ = e^{±iπ/3}. |
+| Audit 2 M1 (required), second part | §8.1, after "… defined by (8.1) also when a point of A is at ∞." | New sentences, in the auditor's text. If ∞ ∈ A and z ∈ ℂ \ A, then (8.1), applied with a Möbius map T such that ∞ ∉ T(A), shows that T₀(h_A(z)) is again the centre of mass of T₀(a₁), …, T₀(a_N) for T₀(u) = 1/(z − u). As T₀(∞) = 0, this gives h_A(z) = z − Np(z)/p′(z) = −1/R(z) with p and R as in (1.2), now with deg p = N − 1. "So this formula holds in every chart." |
+
+Not applied (optional): audit 1 O1–O4; audit 2 O1 and O2.
+

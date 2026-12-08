@@ -26,7 +26,8 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
   gap; local fixes); revision 1 done (18:37 PT; 15 pp.; REVISIONS.md); confirmation by both auditors: running.
 - tsirelson-moderate (N077): paper drafted (18:05 PT; 15 pp.); paper audit 1 (18:34 PT): PASS WITH FIXES (all proofs incl. the strengthened
   uniform Theorem 1 and decoupling constant 1/16 check out; fixes: 3% threshold ≈ 7e−25, [BG17] credit, page range, λ_0 small); audit 2
-  (18:35 PT): PASS WITH FIXES (same points); revision 1 applied by the coordinator (REVISIONS.md; 15 pp.); confirmation by both auditors: running.
+  (18:35 PT): PASS WITH FIXES (same points); revision 1 applied by the coordinator (REVISIONS.md; 15 pp.); re-review: audit 1 PASS (18:40 PT);
+  audit 2 running.
 - sphere-skeletons version 2 (N069 second pass: Lemma P for N = 3, dumbbell excluded): v2 drafted (18:00 PT; 33 pp.; new §8; v1 = commit
   ceb7129); v2 paper audits 1 (18:29 PT) and 2 (18:34 PT): both PASS WITH FIXES (audit 1: M1 proof of Thm 1.10(c), S1, C1, P1, P2;
   audit 2: Prop. 8.1 case ∞ ∈ A); v2 revision 1 by the writer (bc-21706606…): running.
