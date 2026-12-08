@@ -1,0 +1,31 @@
+A. three-coset measures, exact shell sums over all shells with N(d) <= 147
+   w=(1, 1, 0): 33 centres, 1650 shells, worst |sum| = 0
+   w=(0, 1, 1): 32 centres, 1600 shells, worst |sum| = 0
+   w=(1, 0, 1): 33 centres, 1650 shells, worst |sum| = 0
+   w=(1, 2, 3): 49 centres, 2450 shells, worst |sum| = 0
+   w=(3, 1, 2): 49 centres, 2450 shells, worst |sum| = 0
+   w=(1, 1, 1): 49 centres, 2450 shells, worst |sum| = 0
+   w=(4, 0, 0): 17 centres, 340 shells, worst |sum| = 0
+   w=(33, 11, 44): 49 centres, 2450 shells, worst |sum| = 0
+   w=(3, 35, 44): 49 centres, 2450 shells, worst |sum| = 0
+   w=(24, 21, 8): 49 centres, 2450 shells, worst |sum| = 0
+   w=(40, 29, 15): 49 centres, 2450 shells, worst |sum| = 0
+   w=(39, 34, 34): 49 centres, 2450 shells, worst |sum| = 0
+   w=(39, 37, 38): 49 centres, 2450 shells, worst |sum| = 0
+   w=(46, 0, 29): 33 centres, 1650 shells, worst |sum| = 0
+   control (honeycomb, atom at 1 doubled), worst |sum| about 0 = 1
+   z -> p + omega (z - p) preserves every coset: True
+B. Lemma 5.4 over 63 weight vectors: invariant-vs-exceptional mismatches = []
+   non-exceptional w whose support is symmetric about each of its points: 24, e.g. [(1, 1, 2), (1, 1, 3), (1, 2, 1)];
+   all of them have three positive weights: True
+C. D_n^+ in doubled coordinates
+   n=3: centres [(-2, -2, 0), (-2, 0, -2), (-2, 0, 2), (-3, -3, -3), (-3, -3, 1), (-3, -1, -1)], 294 shells with radius^2 <= 50, worst |sum| = 0
+   n=5: centres [(-2, -2, -2, -2, 0), (-2, -2, -2, 0, -2), (-2, -2, -2, 0, 2), (-3, -3, -3, -3, -3), (-3, -3, -3, -3, 1), (-3, -3, -3, -1, -1)], 72 shells with radius^2 <= 12, worst |sum| = 0
+   q+q = (1,...,1) in D_n^+ for n=2..9: {2: True, 3: False, 4: True, 5: False, 6: True, 7: False, 8: True, 9: False}
+D. Remark 4.6 closed form; 2^(i g) = (-1.0 + 2.3103e-41j)
+   t=0.37: H(0,t)=-3.59e-43  rho_0((0,t))=0.0224643
+   t=1.0: H(0,t)=4.3e-42  rho_0((0,t))=0.081492
+   t=2.9: H(0,t)=2.3e-41  rho_0((0,t))=-1.46571
+   t=11.3: H(0,t)=0.0  rho_0((0,t))=-23.638
+   t=1.0e-6: H(0,t)=2.61e-54  rho_0((0,t))=1.19013e-13
+   t=1.0e+6: H(0,t)=4.73e-30  rho_0((0,t))=4.02189e+10

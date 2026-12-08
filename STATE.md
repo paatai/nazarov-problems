@@ -303,7 +303,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   VALID (elementary proof of Theorem 1; 𝒥_1 wording fix). Hostile (05:34 PT): no error (X1–X5); refutation genuine; χ-case of Thm 1 = Mattila's
   exercise; odd d ≥ 3 examples in Coulangeon–Schürmann 2021; planar examples, Lemma T, Theorem P new AFAWCT. **VERIFIED → N059 SOLVED (disproved for d ≥ 2;
   yes for d = 1).** Blind B (05:48 PT): Lemma 1.5, Lemmas 2.6–2.7, Prop. D, Theorem P all VALID → VERIFIED. Paper drafted (06:32 PT; 19 pp.; md5 29fba21c… /
-  d978f08a…); paper audits 1 (bc-26034c5a…) and 2 (bc-4671b8ba…) running.
+  d978f08a…); paper audit 1 (07:03 PT): PASS WITH FIXES (F1–F6: abstract support claim for
+  three positive weights, an unsourced credit, Theorem D translation step, scope, §6.3 wording); audit 2 (bc-4671b8ba…) running.
 - reflectionless-growth (P104-Q3 / N055): constructor A done (04:57 PT; unaudited): no power bound; isolated clusters light (Thm 4.1) and nearly
   (⌊s⌋+1)-flat (Thm 5.1); lacunary thin shells rigid (Cor 6.2); LAL ⇒ power growth along a sequence [conditional]. Blind (05:16 PT): W1–W8 all
   VALID (better constants in 5.1, 7.1). Hostile (05:19 PT): no fatal error, fixes F1–F5, S1 (LAL with threshold ≍ D/Λ); 3.2, 4.1, 5.1, 6.1–6.2

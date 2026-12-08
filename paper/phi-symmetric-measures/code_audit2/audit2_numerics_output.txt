@@ -1,0 +1,51 @@
+== 1. floating-point H_mu(x,t)
+  cut-off: admissible b=1.37; 37 random t in [0.25, 22.40]
+    mu_w, w=(1, 1, 0): 179 centres, worst |H|/sum|x-y||phi|w = 2.0e-12
+    mu_w, w=(2, 1, 0): 179 centres, worst |H|/sum|x-y||phi|w = 2.0e-12
+    mu_w, w=(3, 1, 7): 269 centres, worst |H|/sum|x-y||phi|w = 2.2e-12
+    mu_w, w=(1, 0, 0): 89 centres, worst |H|/sum|x-y||phi|w = 3.8e-15
+    mu_w, w=(4, 4, 4): 269 centres, worst |H|/sum|x-y||phi|w = 2.3e-12
+    control: honeycomb minus the atom at v: worst = 5.00e-01
+    control: A# with the weight at 2v doubled: worst = 1.43e-01
+  cut-off: non-monotone F, b=2.5; 37 random t in [0.25, 12.28]
+    mu_w, w=(1, 1, 0): 179 centres, worst |H|/sum|x-y||phi|w = 1.9e-15
+    mu_w, w=(2, 1, 0): 179 centres, worst |H|/sum|x-y||phi|w = 1.9e-15
+    mu_w, w=(3, 1, 7): 269 centres, worst |H|/sum|x-y||phi|w = 2.8e-15
+    mu_w, w=(1, 0, 0): 89 centres, worst |H|/sum|x-y||phi|w = 1.7e-15
+    mu_w, w=(4, 4, 4): 269 centres, worst |H|/sum|x-y||phi|w = 2.4e-15
+    control: honeycomb minus the atom at v: worst = 5.00e-01
+    control: A# with the weight at 2v doubled: worst = 1.43e-01
+  cut-off: signed, supp [0,3.1]; 37 random t in [0.25, 9.90]
+    mu_w, w=(1, 1, 0): 179 centres, worst |H|/sum|x-y||phi|w = 2.0e-14
+    mu_w, w=(2, 1, 0): 179 centres, worst |H|/sum|x-y||phi|w = 2.0e-14
+    mu_w, w=(3, 1, 7): 269 centres, worst |H|/sum|x-y||phi|w = 2.0e-14
+    mu_w, w=(1, 0, 0): 89 centres, worst |H|/sum|x-y||phi|w = 2.4e-14
+    mu_w, w=(4, 4, 4): 269 centres, worst |H|/sum|x-y||phi|w = 2.3e-14
+    control: honeycomb minus the atom at v: worst = 5.00e-01
+    control: A# with the weight at 2v doubled: worst = 1.43e-01
+  product nu_1 = mu_(1,1,0) x Z in R^3 (admissible cut-off)
+    140 centres, worst = 1.7e-13
+== 2. exact shell sums for mu_w (integer coordinates (m,n), m = n mod 3, x = (m w1 + n w2)/3)
+  w=(1, 1, 0): 41 centres, 5289 shells, non-zero shell sums: 0
+  w=(2, 5, 0): 41 centres, 5289 shells, non-zero shell sums: 0
+  w=(3, 1, 7): 57 centres, 7353 shells, non-zero shell sums: 0
+  w=(11, 2, 5): 57 centres, 7353 shells, non-zero shell sums: 0
+  Lemma 5.4 pairs: 2y - x for x = 0 in C_0 and y in C_1, C_2 (coset index = m mod 3)
+    y=v in C_1: 2y - 0 lies in C_2
+    y=2v in C_2: 2y - 0 lies in C_1
+== 3. D_n^+ (doubled coordinates)
+  n=3: 6 centres (both cosets), 234 shells of radius <= sqrt(40), non-zero sums: 0; 2q-0 = (2,2,2) in D_3^+: False
+  n=5: 4 centres, 24 shells of radius <= sqrt(6), non-zero sums: 0; 2q-0 = (2,2,2,2,2) in D_5^+: False
+  n=4: q+q = (2,2,2,2) in D_4^+ (doubled coords): True  (so D_4^+ = D_4 u (D_4+q) is a group)
+== 4. Remark 4.6 by direct quadrature (30 digits)
+  t=   0.37: H(0,t) =  -9.24e-33   int_B(0,t) (0-y) dmu = 0.0224643
+  t=    1.0: H(0,t) =    7.4e-32   int_B(0,t) (0-y) dmu = 0.081492
+  t=    2.9: H(0,t) =   5.92e-31   int_B(0,t) (0-y) dmu = -1.46571
+  t=   11.3: H(0,t) =   6.31e-30   int_B(0,t) (0-y) dmu = -23.638
+  t= 0.0123: H(0,t) =  -6.02e-36   int_B(0,t) (0-y) dmu = -1.89378e-5
+  t=   57.0: H(0,t) =  -1.41e-27   int_B(0,t) (0-y) dmu = -71.618
+== 5. identity (6.8) for a finite atomic measure on R^2, admissible cut-off
+  u_lambda(x) direct      = [-0.03876697  0.09353676]
+  via (6.8) tau-integral  = [-0.03876697  0.09353676]
+== 6. growth bound of Proposition 5.2: #(A# cap B(x,R)) <= 48 R^2 for R >= 1
+  max count / R^2 over 4000 random (x, R): 12.71  (bound used in the paper: 48)

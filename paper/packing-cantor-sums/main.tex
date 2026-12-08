@@ -53,12 +53,12 @@
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
 
 \subjclass[2020]{Primary 28A78; Secondary 28A80, 11K60}
-\keywords{Central Cantor sets, arithmetic sums, packing measure, correlation integral, transversality, Liouville numbers}
+\keywords{Central Cantor sets, arithmetic sums, packing measure, correlation integral, transversality\iffixedpair, Liouville numbers\fi}
 
 \begin{abstract}
 For $0<a<\frac12$ let $C_a$ be the central Cantor set of ratio $a$ and $d_a=\log2/\log(1/a)$ its dimension. Nazarov, Peres and Shmerkin asked whether $C_a+C_b$ has positive $(d_a+d_b)$-dimensional packing measure when $\log b/\log a$ is irrational, and remarked that this measure is finite. We show that the answer is positive for almost every pair below the critical line: for every $a$ and Lebesgue-almost every $b$ with $d_a+d_b<1$, and hence for almost every pair $(a,b)$ with $d_a+d_b<1$, the packing measure $\cP^{d_a+d_b}(C_a+C_b)$ is positive. The proof is a routine combination of the transversality method of Peres and Solomyak, applied to the family of subsets $C_a+b^mC_b$ of $C_a+C_b$ with $b$ as the parameter, and the packing-measure argument of Peres, Simon and Solomyak. On the critical line $d_a+d_b=1$ the answer is negative for every pair: a theorem of Ero\v{g}lu gives $\cH^1(C_a+C_b)=0$, and $\cP^1$ is bounded by Lebesgue measure on compact sets. We also record that $\cP^{d_a+d_b}(C_a+C_b)\le4^{1+d_a+d_b}$ for every pair, and that the packing measure vanishes when $\log b/\log a$ is rational and $d_a+d_b<1$, by results of Peres and Shmerkin and of Falconer.
 \iffixedpair
-For a fixed pair we write the normalized correlation integral of $\mu_a*\mu_b$ exactly as a weighted sum along an orbit of the rotation by $\log a/\log b$, and we show that it is unbounded along the scales $a^n$ when $\log a/\log b$ is an irrational number with very good rational approximations; for such pairs any proof of positivity has to work with lower limits.
+For a fixed pair we write the normalized correlation integral of $\mu_a*\mu_b$ exactly as a weighted sum along an orbit of the rotation by $\log a/\log b$, and we show that it is unbounded along the scales $a^n$ when $\log a/\log b$ is an irrational number with very good rational approximations; for such pairs a proof of positivity through correlation integrals has to work with lower limits.
 \fi
 Our answer is partial: for a fixed pair with $d_a+d_b<1$ and $\log b/\log a$ irrational, in particular for every explicit pair, we do not know whether $\cP^{d_a+d_b}(C_a+C_b)$ is positive.
 \end{abstract}
@@ -80,7 +80,7 @@ be the central Cantor set of ratio $a$, obtained from $[0,1]$ by removing the ce
 \]
 for all $a,b$ such that $d_a+d_b\le 1$. We do not know whether $C_a+C_b$ has positive $d_a+d_b$-dimensional packing measure when $\log b/\log a$ is irrational (it is easy to see that it is finite).
 \end{quote}
-Here $C_a$, $\mu_a$ and $d_a$ are those of \cite[\S1]{NPS}, and the citation label has been adapted to our bibliography.
+Here $C_a$ and $\mu_a$ are those of \cite[\S1]{NPS}, where $d_a$ stands for $\dimH C_a$, and the citation label has been adapted to our bibliography.
 
 \subsection{Precise form}
 Throughout, $0<a,b<\frac12$,
@@ -123,13 +123,13 @@ There is no condition on $\theta$ in Proposition~\ref{prop:B}. So on the line $d
 
 \iffixedpair
 \subsection{A fixed pair}
-For a fixed pair with $s<1$ and $\theta\notin\Q$ we do not answer the question; Section~\ref{sec:fixed} contains an exact formula and an obstruction. Let $\nu=\mu_a*\mu_b$ and $\cE(r)=r^{-s}\int\nu(B(x,r))\dd\nu(x)$. Lemma~\ref{lem:exact} writes $\cE(r)$ as a bounded term plus a weighted sum, over $j,k\ge0$, of normalized cross-correlations $g(\lambda_{jk},r/a^j)$ of projections of two pieces of $C_a\times C_b$ along lines of slope determined by $\lambda_{jk}=b^k/a^j$. With $\alpha=\log a/\log b$, the numbers $\log\lambda_{jk}/\log(1/b)=j\alpha-k$ run along an orbit of the rotation by $\alpha$ on the circle $\R/\Z$. The function $g(\lambda,\cdot)$ has a spike of height at least $\frac1{36}$ when $\lambda$ is very close to $\lambda_*=(1-a)/(1-b)$ (Lemma~\ref{lem:spike}), so $\cE(a^n)$ is bounded below by the number of visits of the orbit to shrinking targets around $\log\lambda_*/\log(1/b)$ (Proposition~\ref{prop:visits}). If $\alpha$ is irrational and has very good rational approximations, then $\sup_n\cE(a^n)=\infty$ (Proposition~\ref{prop:liouville}). For such pairs $\int\nu(B(x,r))\dd\nu(x)$ is not bounded by a constant times $r^s$, and a proof of positivity has to use lower limits, as Lemma~\ref{lem:criterion} does. In \S\ref{subsec:reduction} we reduce the question for a fixed pair to a bound on lower limits of sums along the orbit; we do not know whether that bound holds for any irrational $\alpha$.
+For a fixed pair with $s<1$ and $\theta\notin\Q$ we do not answer the question; Section~\ref{sec:fixed} contains an exact formula and an obstruction. Let $\nu=\mu_a*\mu_b$ and $\cE(r)=r^{-s}\int\nu(B(x,r))\dd\nu(x)$. Lemma~\ref{lem:exact} writes $\cE(r)$ as a bounded term plus a weighted sum, over $j,k\ge0$, of normalized cross-correlations $g(\lambda_{jk},r/a^j)$ of projections of two pieces of $C_a\times C_b$ along lines of slope determined by $\lambda_{jk}=b^k/a^j$. With $\alpha=\log a/\log b$, the numbers $\log\lambda_{jk}/\log(1/b)=j\alpha-k$ run along an orbit of the rotation by $\alpha$ on the circle $\R/\Z$. The function $g(\lambda,\cdot)$ has a spike of height at least $\frac1{36}$ when $\lambda$ is very close to $\lambda_*=(1-a)/(1-b)$ (Lemma~\ref{lem:spike}), so $\cE(a^n)$ is bounded below by the number of visits of the orbit to shrinking targets around $\log\lambda_*/\log(1/b)$ (Proposition~\ref{prop:visits}). If $\alpha$ is irrational and has very good rational approximations, then $\sup_n\cE(a^n)=\infty$ (Proposition~\ref{prop:liouville}). For such pairs $\int\nu(B(x,r))\dd\nu(x)$ is not bounded by a constant times $r^s$, and a proof of positivity through Lemma~\ref{lem:criterion} has to use its lower limit. In \S\ref{subsec:reduction} we reduce the question for a fixed pair to a bound on lower limits of sums along the orbit; we do not know whether that bound holds for any irrational $\alpha$.
 \fi
 
 \subsection{Relation to earlier work}
 For irrational $\theta$, Peres and Shmerkin \cite{PS} proved that $\dimH(C_a+\lambda C_b)=\min(d_a+d_b,1)$ for every $\lambda\ne0$ (see \cite[p.~2]{NPS}), and Nazarov, Peres and Shmerkin \cite[Theorem~1.1]{NPS} proved that the correlation dimension of $\mu_a*(\mu_b\circ S_\lambda^{-1})$, where $S_\lambda(y)=\lambda y$, equals $\min(d_a+d_b,1)$ for every $\lambda\ne0$. For rational $\theta$ and $d_a+d_b\le1$ there is a dimension drop, $\dimH(C_a+C_b)<d_a+d_b$ \cite[p.~5]{NPS}, proved in \cite{PS}. Ero\v{g}lu \cite[Theorem~2.13]{Er} proved that the sum of two homogeneous Cantor sets with convex hull $[0,1]$ and orientation-preserving maps has zero Hausdorff measure in the sum of the similarity dimensions; this includes $\cH^{d_a+d_b}(C_a+C_b)=0$ for all pairs.
 
-Peres, Simon and Solomyak \cite{PSS} proved that the orthogonal projection of a Borel set $F\subset\R^2$ with $\cH^t(F)>0$, $0<t<1$, to almost every line has positive $t$-dimensional packing measure (see \cite[\S2]{Ma04}), and that almost every set in certain natural families of self-similar sets has positive and finite packing measure in its dimension (see \cite[\S1]{Or}). Applied to $F=C_a\times C_b$, the projection theorem gives $\cP^s(C_a+\lambda C_b)>0$ for almost every $\lambda>0$ and every pair (Remark~\ref{rem:lambda}); the question concerns the single value $\lambda=1$. In Theorem~\ref{thm:A} the parameter is the contraction ratio $b$ instead. As far as we can tell, Theorem~\ref{thm:A} is new: we found no earlier statement on the packing measure of $C_a+C_b$ for almost every pair. Its proof, however, is a routine combination of the transversality method of Peres and Solomyak \cite{PSo} and the packing-measure argument of Peres, Simon and Solomyak \cite{PSS}. The subset $C_a+b^mC_b$ is the device of \cite[\S2]{PSo}, where the natural measure is restricted to a deep cylinder to make a family transversal for all pairs of digit sequences; here the cylinder is the one of the word $0^m$ in $C_b$. The one step that we did not find in those papers is the treatment of the exponent $s(b)=d_a+d_b$, which varies with the parameter: the localization of the parameter in Lemma~\ref{lem:interval}, the identity $2^{-k}=b^{kd_b}$ in \S\ref{subsec:proof51}, and the count of Lemma~\ref{lem:count}. Propositions~\ref{prop:finite}, \ref{prop:B} and~\ref{prop:rational} and Lemmas~\ref{lem:criterion} and~\ref{lem:tight} are standard, or immediate consequences of the cited results.
+Peres, Simon and Solomyak \cite{PSS} proved that the orthogonal projection of a Borel set $F\subset\R^2$ with $\cH^t(F)>0$, $0<t<1$, to almost every line has positive $t$-dimensional packing measure (see \cite[\S2]{Ma04}). They deduced, for instance, that for $\frac15<r<\frac13$ and almost every $u$ in a certain nonempty interval, the self-similar set of all sums $\sum_{n\ge0}a_nr^n$ with $a_n\in\{0,1,u\}$ has zero Hausdorff measure and positive and finite packing measure in its dimension. Applied to $F=C_a\times C_b$, the projection theorem gives $\cP^s(C_a+\lambda C_b)>0$ for almost every $\lambda>0$ and every pair (Remark~\ref{rem:lambda}); the question concerns the single value $\lambda=1$. In Theorem~\ref{thm:A} the parameter is the contraction ratio $b$ instead. As far as we can tell, Theorem~\ref{thm:A} is new: we found no earlier statement on the packing measure of $C_a+C_b$ for almost every pair. Its proof, however, is a routine combination of the transversality method of Peres and Solomyak \cite{PSo} and the packing-measure argument of Peres, Simon and Solomyak \cite{PSS}. The subset $C_a+b^mC_b$ is the device of \cite[\S2]{PSo}, where the natural measure is restricted to a deep cylinder to make a family transversal for all pairs of digit sequences; here the cylinder is the one of the word $0^m$ in $C_b$. The one step that we did not find in those papers is the treatment of the exponent $s(b)=d_a+d_b$, which varies with the parameter: the localization of the parameter in Lemma~\ref{lem:interval}, the identity $2^{-k}=b^{kd_b}$ in \S\ref{subsec:proof51}, and the count of Lemma~\ref{lem:count}. Propositions~\ref{prop:finite}, \ref{prop:B} and~\ref{prop:rational} and Lemmas~\ref{lem:criterion} and~\ref{lem:tight} are standard, or immediate consequences of the cited results.
 
 Orponen \cite{Or} constructed a self-similar set $K\subset\R$, generated by the maps $x/4$, $(x+1)/4$ and $(x+u)/4$ with $u=\sum_{j\ge1}4^{-\lambda_j}$ and $\lambda_j\in\{3^{3^j},3^{3^j}+1\}$, such that $\dimH K=\log3/\log4=:t$ (by a theorem of Hochman, see \cite{Or}) and $\cP^t(K)=0$; he proves that the lower $t$-density of the natural measure is infinite almost everywhere, because of near-coincidences of cylinders forced by the very fast approximation of $u$ by rationals with denominators $4^{\lambda_j}$. This answered negatively a question of Peres and Solomyak, recalled in \cite{Or}: whether every self-similar set of Hausdorff dimension $t\in(0,1)$ has positive $t$-dimensional packing measure. It shows that, for sets with overlaps, Liouville-type phenomena can destroy positivity of packing measure.
 \iffixedpair
@@ -304,7 +304,7 @@ Let $0<a,b<\frac12$ and $s=d_a+d_b$. If there are $L<\infty$ and $c>0$ such that
 The function $M_n$ is Borel, since each condition $\dist(\Pi(Q),\Pi(p))\le a^n$ defines a closed set of $p$. Since $\eta$ is finite, $\eta\{M_n\le L\text{ for infinitely many }n\}\ge\limsup_n\eta\{M_n\le L\}\ge c$. On this event, \eqref{eq:overlap} gives $\nu(B(\Pi(p),a^n))\le La^{ns}$ for infinitely many $n$, so $\Theta^s_*(\nu,\Pi(p))\le2^{-s}L$. The function $\Theta^s_*(\nu,\cdot)$ is Borel: $r\mapsto\nu(B(x,r))$ is right-continuous, so the lower limit may be taken over rational $r$. Hence $F=\{x\in C_a+C_b:\Theta^s_*(\nu,x)\le2^{-s}L\}$ is a Borel set with $\nu(F)=\eta(\Pi^{-1}F)\ge c$, and Lemma~\ref{lem:density}, applied with every $L'>2^{-s}L$, gives $c\le2^{-s}L\,\cP^s(F)$.
 \end{proof}
 
-By \eqref{eq:overlap}, Lemma~\ref{lem:criterion} and Lemma~\ref{lem:tight}, the packing measure of $C_a+C_b$ is positive as soon as $\liminf_na^{-ns}\cC_\nu(a^n)<\infty$, or, more generally, as soon as $M_n$ does not tend to infinity in $\eta$-probability.
+By Lemma~\ref{lem:criterion} and \eqref{eq:transfer}, the packing measure of $C_a+C_b$ is positive as soon as $a^{-ns}\cC_\nu(a^n)$ has a finite lower limit as $n\to\infty$. By \eqref{eq:overlap} and Lemma~\ref{lem:tight}, it is positive, more generally, as soon as $M_n$ does not tend to infinity in $\eta$-probability.
 
 \section{Almost every pair}\label{sec:ae}
 
@@ -575,7 +575,122 @@ If $\cE\ge M$ on $(0,u_0]$, then $I^{(\delta)}_s(\nu)\ge sM\log(u_0/\delta)$ for
 By Lemmas~\ref{lem:exact} and~\ref{lem:spike}, (ML) is a weighted shrinking-target statement for the rotation by $\alpha$: the targets are the spikes of the functions $g(\cdot,a^i)$, and their heights are themselves normalized correlation integrals at other parameters $\lambda'$ (Lemma~\ref{lem:spike}(c)). The mean bound of Lemma~\ref{lem:spike}(a) controls integrals of $g(\cdot,\rho)$ over $\lambda$, not its values along the single orbit $(\lambda_{jk})$; along a single orbit, Proposition~\ref{prop:liouville} shows that the number of visits to the targets is not bounded uniformly in the scale for some irrational $\alpha$.
 
 \begin{remark}\label{rem:badly}
-If $\alpha$ is badly approximable, $\|q\alpha\|\ge c_\alpha/q$ for all $q\ge1$, then the count of Proposition~\ref{prop:visits} grows at most like an iterated logarithm. Indeed, let $j<j'$ be two indices counted in $N(a^n)$, with the corresponding $k$ and $k'$. Since $|\log x-\log y|\le4|x-y|$ for $x,y\ge\frac14$, and $a^{n-j}<a^{n-j'}$, both $\|j\alpha-x_*\|$ and $\|j'\alpha-x_*\|$ are at most $C_7a^{n-j'}$, with $C_7=2/(\ell_b(1-b))$. Hence $c_\alpha/(j'-j)\le\|(j'-j)\alpha\|\le2C_7a^{n-j'}$. Listing the counted indices in decreasing order, the numbers $d_i=n-j_i$ satisfy $d_{i+1}\ge d_i+(c_\alpha/(2C_7))a^{-d_i}$, a tower-type recursion; since $d_i\le n$, there are $O(1+\log^*n)$ of them, where $\log^*$ is the iterated logarithm. This controls only the visits to the window around $\lambda_*$ in Proposition~\ref{prop:visits}, not the tails of the spikes or the spikes at deeper alignments, so it does not prove (ML).
+If $\alpha$ is badly approximable, $\|q\alpha\|\ge c_\alpha/q$ for all $q\ge1$, then the count of Proposition~\ref{prop:visits} grows at most like an iterated logarithm. Indeed, let $j<j'$ be two indices counted in $N(a^n)$, with the corresponding $k$ and $k'$. Since $|\log x-\log y|\le4|x-y|$ for $x,y\ge\frac14$, and $a^{n-j}<a^{n-j'}$, both $\|j\alpha-x_*\|$ and $\|j'\alpha-x_*\|$ are at most $C_5a^{n-j'}$, with $C_5=2/(\ell_b(1-b))$. Hence $c_\alpha/(j'-j)\le\|(j'-j)\alpha\|\le2C_5a^{n-j'}$. Listing the counted indices in decreasing order, the numbers $d_i=n-j_i$ satisfy $d_{i+1}\ge d_i+(c_\alpha/(2C_5))a^{-d_i}$, a tower-type recursion; since $d_i\le n$, there are $O(1+\log^*n)$ of them, where $\log^*$ is the iterated logarithm. This controls only the visits to the window around $\lambda_*$ in Proposition~\ref{prop:visits}, not the tails of the spikes or the spikes at deeper alignments, so it does not prove (ML).
 \end{remark}
 \fi
+
+\section{Open questions}\label{sec:open}
+
+Our answer to the question of \cite[\S5]{NPS} is partial. The question is answered positively for almost every pair with $d_a+d_b<1$ (Theorem~\ref{thm:A}) and negatively on the critical line $d_a+d_b=1$ (Proposition~\ref{prop:B}). For a fixed pair $(a,b)$ with $d_a+d_b<1$ and $\log b/\log a$ irrational, in particular for every explicit pair, it remains open.
+\iffixedpair
+The results of Section~\ref{sec:fixed} do not decide it for any irrational value of $\log b/\log a$.
+\fi
+We list the problems that we consider most natural.
+
+\begin{problem}[a fixed pair]\label{prob:fixed}
+Let $0<a,b<\frac12$ with $d_a+d_b<1$ and $\log b/\log a\notin\Q$. Is $\cP^{d_a+d_b}(C_a+C_b)>0$? Is this so for the pair $a=\frac1{10}$, $b=\frac15$, or for every pair for which $\log b/\log a$ is badly approximable?
+\end{problem}
+
+The proof of Theorem~\ref{thm:A} averages over the parameter $b$ and gives no information on any given pair.
+
+\begin{problem}[vanishing without resonance]\label{prob:zero}
+Is there a pair with $d_a+d_b<1$ and $\log b/\log a\notin\Q$ such that $\cP^{d_a+d_b}(C_a+C_b)=0$?
+\end{problem}
+
+By Theorem~\ref{thm:A}, such pairs form a subset of a null set. By Lemma~\ref{lem:density}, $\cP^s(C_a+C_b)=0$ forces $\Theta^s_*(\mu_a*\mu_b,x)=\infty$ for $\mu_a*\mu_b$-almost every $x$. In the example of \cite{Or}, lower densities of this kind are infinite almost everywhere because a parameter of the construction has very good rational approximations.
+\iffixedpair
+For $C_a+C_b$, Proposition~\ref{prop:liouville} gives a weaker effect of this kind when $\alpha=\log a/\log b$ is irrational with $\beta(\alpha)=\infty$: the correlation integral of $\mu_a*\mu_b$ is not $O(r^s)$. We do not know whether the lower densities are infinite almost everywhere for any such pair.
+\else
+We do not know whether this happens for $C_a+C_b$ when $\log b/\log a$ has very good rational approximations.
+\fi
+
+\begin{problem}[correlation integrals]\label{prob:corr}
+Let $d_a+d_b<1$ and $\log b/\log a\notin\Q$, and let $\nu=\mu_a*\mu_b$ and $s=d_a+d_b$. Is $\liminf_{r\to0}r^{-s}\cC_\nu(r)<\infty$? Is $r^{-s}\cC_\nu(r)$ bounded for $0<r\le1$ when $\log b/\log a$ is badly approximable?
+\end{problem}
+
+By Lemma~\ref{lem:criterion}(i), a positive answer to the first question for a pair gives a positive answer to Problem~\ref{prob:fixed} for that pair. By \cite[Theorem~1.1]{NPS}, $r^{-s}\cC_\nu(r)=r^{o(1)}$ as $r\to0$ for every such pair.
+\iffixedpair
+By Corollary~\ref{cor:ML}, the first question is equivalent to condition (ML) of \S\ref{subsec:reduction}. Boundedness fails when $\beta(\log a/\log b)=\infty$ (Proposition~\ref{prop:liouville}); for badly approximable ratios, Remark~\ref{rem:badly} bounds only the number of visits counted in Proposition~\ref{prop:visits}.
+\fi
+In the computations of Appendix~\ref{app:numerics}, $r^{-s}\cC_\nu(r)$ stays between $0.55$ and $1.26$ for four irrational pairs with $s<0.8$, at all radii computed, down to radii between $3\cdot10^{-12}$ and $10^{-27}$, while it grows steadily for the two rational pairs and for the critical pair tested. This is evidence only: it cannot detect slow growth, or effects beyond the computed range.
+
+\appendix
+\section{Numerical evidence}\label{app:numerics}
+
+The computations below are evidence only; no statement of this paper depends on them, and they do not decide the question for any pair. The scripts and their outputs are in the directory \texttt{code/} next to this file. They are single-threaded and use \texttt{numpy} and the Python standard library.
+
+\subsection*{Correlation integrals}
+Let $\nu=\mu_a*\mu_b$, $s=d_a+d_b$ and $\cE(r)=r^{-s}\cC_\nu(r)$. By \eqref{eq:corrAB}, $\cC_\nu(r)=\PP(|A+B|\le r)$, and $A+B$ is a sum of independent digits $\eps_j(1-a)a^j$ and $\eps'_k(1-b)b^k$, each equal to $\pm$ its modulus with probability $\frac14$ and to $0$ with probability $\frac12$. The script \texttt{corr.py} truncates $A$ and $B$ after finitely many digits and enumerates the resulting atoms. The script \texttt{bb.py} processes the digits in order of decreasing size, discards the partial sums that can no longer end in $[-r,r]$, and keeps the partial sums in double-double arithmetic, with the digits computed exactly. Both bound the unprocessed digits, and both report a lower and an upper bound for $\cE(r)$; Table~\ref{tab:corr} gives the ranges of these brackets. The outputs of \texttt{bb.py} extend below $r=10^{-27}$, where double-double arithmetic is not reliable, and those values are not used. Where both scripts apply, they agree within their brackets; for instance, for $(a,b)=(0.1,0.13)$ and $r=10^{-9}$ they give $[1.0612,1.0694]$ and $[1.0647,1.0659]$. An independent implementation in float64 arithmetic (\texttt{phi\_check.py crosscheck}) gives, for this pair and $r=10^{-n}$ with $n\le11$, brackets that contain those of \texttt{bb.py}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llllll}
+$(a,b)$ & $\theta$ & $s$ & radii & $\cE(r)$ & script\\
+\hline
+$(0.05,0.07)$ & $0.8877$ & $0.4920$ & $0.05^n$, $n\le20$ & in $[0.5599,0.9579]$ & \texttt{bb.py}\\
+$(0.1,0.13)$ & $0.8861$ & $0.6408$ & $10^{-n}$, $n\le27$ & in $[0.6417,1.1202]$ & \texttt{bb.py}\\
+$(0.1,0.2)$ & $0.6990$ & $0.7317$ & $10^{-n}$, $n\le20$ & in $[0.7912,1.1842]$ & \texttt{bb.py}\\
+$(0.15,0.2)$ & $0.8484$ & $0.7960$ & $0.15^n$, $n\le14$ & in $[0.9052,1.2505]$ & \texttt{bb.py}\\
+$(0.15,0.27)$ & $0.6902$ & $0.8948$ & $0.15^n$, $n\le8$ & $1.1608$ to $[1.5572,1.5886]$ & \texttt{corr.py}\\
+$(0.01,0.1001)$ & $0.49978$ & $0.4517$ & $0.1001^n$, $n\le24$ & see the text & \texttt{bb.py}\\
+\hline
+$(0.01,0.1)$ & $1/2$ & $0.4515$ & $10^{-n}$, $n\le9$ & $0.9174$ to $[2.1309,2.2523]$ & \texttt{corr.py}\\
+$(1/9,1/3)$ & $1/2$ & $0.9464$ & $3^{-n}$, $n\le12$ & $0.9458$ to $[3.3990,3.7032]$ & \texttt{corr.py}\\
+$(0.2,b^*(0.2))$ & $0.7565$ & $1$ & $5^{-n}$, $n\le9$ & $1.2398$ to $[3.2596,3.4154]$ & \texttt{corr.py}\\
+\end{tabular}
+\medskip
+\caption{Brackets for $\cE(r)=r^{-s}\cC_{\mu_a*\mu_b}(r)$ (evidence only). Ranges are over all radii listed; ``$x$ to $[y,z]$'' gives the value at the first radius and the bracket at the last one. Here $b^*(0.2)\approx0.29597$, so that $s=1$.}\label{tab:corr}
+\end{table}
+
+For the four irrational pairs with $s<0.8$, the values stay in a bounded range, without visible trend, over all computed radii. For $(0.1,0.13)$ they are nearly periodic in $n$, with maxima at $n=1$, $9$, $17$ and $25$; the fractional part of $\log a/\log b\approx1.1286$ is close to $\frac18$. For $(0.15,0.27)$, with $s=0.895$, the values increase over the eight computed radii, and this range is too short to be conclusive. For the pair $(0.01,0.1001)$, whose ratio $\theta=0.49978$ is close to $\frac12$, the values first follow those of the rational pair $(0.01,0.1)$, up to the bracket $[1.1527,1.1595]$ at $n=4$, and then stay in $[0.8368,1.0821]$ for $5\le n\le24$. For the rational pairs and the critical pair, the values grow steadily, as Propositions~\ref{prop:rational} and~\ref{prop:B} and Lemma~\ref{lem:criterion}(ii) predict; for $(0.01,0.1)$ the bracket at $n=10$ is $[1.9073,2.4796]$.
+
+\subsection*{Local densities}
+The script \texttt{ld.py} samples points $x$ from $\nu$, with exact rational arithmetic for the digits, and computes brackets for $D_n(x)=\nu(B(x,a^n))/(2a^n)^s$ by the enumeration of \texttt{bb.py}. For $(0.1,0.13)$, with $400$ points and $n\le26$, the largest value of $D_n(x)$ is $1.5469$, and every point has $D_n(x)\le0.4579$ for some $n\in[14,26]$ (the median over the points of $\min_{14\le n\le26}D_n(x)$ is $0.3241$). For $(0.15,0.2)$, with $300$ points and $n\le16$, the largest value is $2.4434$, the median of $D_n$ lies between $0.4391$ and $0.7433$ for every $n$, and one of the $300$ points has no $n\in[9,16]$ with $D_n(x)\le1$. For the rational pair $(1/9,1/3)$, with $300$ points and $n\le12$, the median of $D_n$ grows from $0.5189$ at $n=1$ to $3.6325$ at $n=12$, the largest value is $132.85$, and $67.3\%$ of the points have no $n\in[7,12]$ with $D_n(x)\le1$. For the critical pair, with $300$ points and $n\le14$, the median grows from $0.5080$ to $2.3849$. This is consistent with finite lower densities $\Theta^s_*(\nu,x)$ for the irrational pairs, as in Lemma~\ref{lem:density}, and with infinite ones for the rational and critical pairs.
+
+\subsection*{The integral bound of Theorem~\ref{thm:quant}}
+Take $a=0.1$, $I=[0.1,0.2]$ and $m=7$, so that $c_1=0.6$, $\sigma_+=0.7317$ and the constant \eqref{eq:CA} is $C_{a,I,m}=1.2512\cdot10^7$. The script \texttt{phi\_check.py theoremA} computes brackets for $r^{-s(b)}\cC_{\nu_b}(r)$ at $200$ random $b\in I$ and $r=10^{-n}$, $2\le n\le11$, in float64 arithmetic. The mean over $b$ increases from the bracket $[5.317,5.485]$ at $r=10^{-2}$ to $[107.350,107.922]$ at $r=10^{-11}$, and the increase slows down below $r=10^{-6}$; the corresponding estimate $|I|$ times the mean for $\Phi(r)$ is about $10.8$ at $r=10^{-11}$, far below $C_{a,I,m}$. The script \texttt{phi\_deep.py} repeats this with $400$ other random $b$ and $10^{-13}\le r\le10^{-6}$, using upper brackets: the mean is $90.847$ at $r=10^{-6}$ and between $106.18$ and $107.48$ for $10^{-13}\le r\le10^{-10}$. The largest single value, $189.91$, occurs at $b=0.10140$ and $r=10^{-10}$, near the endpoint $b=a$ of $I$, where $\theta=1$.
+
+\subsection*{Transversality and counting}
+The script \texttt{derivative\_check.py} evaluates $|\varphi'(b)|/(c_1(m+K)|b^mB_b|)$, the ratio bounded below by $1$ in Lemma~\ref{lem:transv}, on grids of $4001$ points of $I$, for $20000$ digit sequences $\eps'$ per interval ($5000$ for the last one), random or with extreme values of $h_b$, for $I=[0.1,0.2]$, $[0.3,0.4]$, $[0.02,0.25]$, $[0.45,0.49]$ and $[0.001,0.499]$ with $m=7$, $21$, $8$, $200$ and $2000$, respectively, so that $m\ge4/c_1$. The smallest ratio found is $7.0000$, and $\varphi'$ never changes sign.
+
+The script \texttt{transv\_check.py} tests Lemma~\ref{lem:interval}. For each configuration it draws $4000$ pairs of digit sequences, one third of them with extreme values of $h_b$, with $A$ chosen so that $\varphi$ vanishes inside $I$, and for $r\in\{|A|/2,|A|/10,|A|/1000\}$ it computes $S=\{b\in I:|\varphi(b)|\le r\}$ on a grid of $200001$ points. For $(a,I)=(0.1,[0.1,0.2])$, $(0.05,[0.3,0.4])$ and $(0.2,[0.02,0.25])$ it tested $11913$, $10436$ and $11975$ cases: $S$ was always an interval of the grid, its endpoints were in $T_K(A)$, and the largest ratio of $\Leb(S)$ to the bound of Lemma~\ref{lem:interval} was $0.0662$, $0.0501$ and $0.0709$. For the fourth configuration, $(0.3,[0.45,0.49])$ with $m=200$, no case was tested, because $b^m$ is below the resolution of the $80$-digit construction of $A$. In the third configuration, $100$ sequences were flagged as not strictly monotone on the grid. The script \texttt{transv\_flags.py}, which replays the same random stream, shows that in all of them the increments of $\varphi$ between neighbouring grid points that do not have the majority sign are exactly zero; this is rounding near $b=0.02$, where $b^m$ is very small, and not a failure of monotonicity. Finally, \texttt{transv\_check.py} evaluates the sum of Lemma~\ref{lem:count}, with $T_k(A)\ne\emptyset$ replaced by the two necessary conditions used in its proof, for $|A|=e^{-\Lambda}$ with $\Lambda\in[0,400]$ in steps of $0.01$. The maxima are $0.5699$, $0.3980$, $0.1481$ and $1.7101$, against $C_4=1.7164$, $1.5023$, $1.1595$ and $5.2695$, for $(I,m)=([0.1,0.2],7)$, $([0.3,0.4],21)$, $([0.45,0.49],200)$ and $([0.001,0.25],8)$.
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{Ma04}
+
+\bibitem[Er]{Er}
+K.~I.~Ero\v{g}lu, \emph{On the arithmetic sums of {C}antor sets}, Nonlinearity \textbf{20} (2007), no.~5, 1145--1161, \href{https://doi.org/10.1088/0951-7715/20/5/005}{doi:10.1088/0951-7715/20/5/005}; arXiv:math/0610891v1 (the theorem numbers cited in this paper refer to this version).
+
+\bibitem[Fa]{Fa}
+K.~J.~Falconer, \emph{Dimensions and measures of quasi self-similar sets}, Proc. Amer. Math. Soc. \textbf{106} (1989), no.~2, 543--554, \href{https://doi.org/10.1090/S0002-9939-1989-0969315-8}{doi:10.1090/S0002-9939-1989-0969315-8}.
+
+\bibitem[Ma]{Ma}
+P.~Mattila, \emph{Geometry of sets and measures in {E}uclidean spaces: fractals and rectifiability}, Cambridge Studies in Advanced Mathematics 44, Cambridge University Press, Cambridge, 1995.
+
+\bibitem[Ma04]{Ma04}
+P.~Mattila, \emph{Hausdorff dimension, projections, and the {F}ourier transform}, Publ. Mat. \textbf{48} (2004), no.~1, 3--48, \href{https://doi.org/10.5565/PUBLMAT_48104_01}{doi:10.5565/PUBLMAT\_48104\_01}.
+
+\bibitem[NPS]{NPS}
+F.~Nazarov, Y.~Peres and P.~Shmerkin, \emph{Convolutions of {C}antor measures without resonance}, Israel J. Math. \textbf{187} (2012), no.~1, 93--116, \href{https://doi.org/10.1007/s11856-011-0164-8}{doi:10.1007/s11856-011-0164-8}; arXiv:0905.3850v1 (the theorem, section and page numbers cited in this paper refer to this version).
+
+\bibitem[Or]{Or}
+T.~Orponen, \emph{On the packing measure of self-similar sets}, Nonlinearity \textbf{26} (2013), no.~11, 2929--2934, \href{https://doi.org/10.1088/0951-7715/26/11/2929}{doi:10.1088/0951-7715/26/11/2929}; arXiv:1212.4813.
+
+\bibitem[PS]{PS}
+Y.~Peres and P.~Shmerkin, \emph{Resonance between {C}antor sets}, Ergodic Theory Dynam. Systems \textbf{29} (2009), no.~1, 201--221, \href{https://doi.org/10.1017/S0143385708000369}{doi:10.1017/S0143385708000369}.
+
+\bibitem[PSS]{PSS}
+Y.~Peres, K.~Simon and B.~Solomyak, \emph{Self-similar sets of zero {H}ausdorff measure and positive packing measure}, Israel J. Math. \textbf{117} (2000), no.~1, 353--379, \href{https://doi.org/10.1007/BF02773577}{doi:10.1007/BF02773577}.
+
+\bibitem[PSo]{PSo}
+Y.~Peres and B.~Solomyak, \emph{Self-similar measures and intersections of {C}antor sets}, Trans. Amer. Math. Soc. \textbf{350} (1998), no.~10, 4065--4087, \href{https://doi.org/10.1090/S0002-9947-98-02292-2}{doi:10.1090/S0002-9947-98-02292-2}.
+
+\bibitem[TT]{TT}
+S.~J.~Taylor and C.~Tricot, \emph{Packing measure, and its evaluation for a {B}rownian path}, Trans. Amer. Math. Soc. \textbf{288} (1985), no.~2, 679--699, \href{https://doi.org/10.1090/S0002-9947-1985-0776398-8}{doi:10.1090/S0002-9947-1985-0776398-8}.
+
+\end{thebibliography}
+
+\end{document}
 
