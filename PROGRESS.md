@@ -595,3 +595,4 @@
 - 2026-12-08 03:32 PT — semi-one-sided paper version 2 FINAL (both v2 paper auditors PASS on revision 1; 21 pp.; supersedes version 1). README and REPORT updated.
 - 2026-12-08 03:52 PT — hinf-large v2 paper audit 1: PASS WITH FIXES (no mathematical, scope or citation error; Theorem 1.9 with π√6 checks out; three presentation fixes). Waiting for v2 audit 2.
 - 2026-12-08 03:55 PT — hinf-large v2 paper audit 2: PASS WITH FIXES (all new mathematics re-derived, no error; presentation fixes only). Version 2 revision 1 delegated to the writer (both audits merged).
+- 2026-12-08 04:01 PT — quasisymmetry-scale blind reconstruction B: all five second-pass claims valid (the asymmetry at every radius c/n; growing radii; star obstructions; fixed backgrounds). Hostile audit B pending.

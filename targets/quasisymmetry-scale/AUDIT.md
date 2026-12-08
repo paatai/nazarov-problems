@@ -59,3 +59,11 @@ dense vein network of width O(1/log n)); no lower bound growing with K at radius
 - Blind reconstruction B, level 1 (`blind_statements_B.md`: W1 = Thm B, W2 = Cor C (Thm B_k), W3 = Cor D, W4 = Cor 5.4, W5 = Prop 5.5): bc-3d75b47c… →
   `blind_reconstruction_B.md`.
 
+## Blind reconstruction B, level 1 (bc-3d75b47c…, `blind_reconstruction_B.md`), finished 2026-12-08 04:01 PT — recorded by the coordinator
+All five claims VALID with complete own proofs: W1 (u = T_n[it·S(ρt/ε)], ρ = ½ log n; the entire S is within 32β_K/(1 + |w|) of the sign function outside a strip of
+width π; background −2F_{n,1}|Im z| negative on the whole cap since c < j_{1,1}; ratio ≤ 4(1 + ε²)/log n); W2 (k-fold product; large values near the origin absorbed by
+c²/ρ²; the 8.1/log λ_n form needs n ≥ 51, covered by n₀); W3 (diagonal argument over W2); W4 (Barta's inequality on a shifted sector; stronger explicit bound
+c·sinc(c/n) < w/sin(α/2) + j_{π/α,1}); W5 (the L¹ limit solves Δb + b = 0 and is ≤ 0; Green's identity against J₀). Numerics: actual harmonics change sign exactly at
+j_{1,1} and j_{2,1}.
+Status: blind B passed; hostile audit B (bc-60badcb4…) running.
+

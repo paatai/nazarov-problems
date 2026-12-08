@@ -1,0 +1,8 @@
+endpoints tested: 14132
+min over Gamma_1 of dist to lines - pi/2 (should be >= 0, up to rounding): -5.551115123125783e-15
+max over Gamma_1 of |zeta| - |zeta_1| (should be <= 0): 1.4210854715202004e-14
+max length(Gamma_1)/(2|zeta_1|) (should be <= 1): 0.49647386548281475
+min |zeta_1| - s0 (should be >= 0): 0.0743241543602946
+min |sin k phi_1| |zeta_1| / k (should be > 1): 1.0475806655536992
+sign failures: 0
+LEMMA G CHECK PASSED
