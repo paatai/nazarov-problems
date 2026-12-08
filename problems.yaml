@@ -3992,6 +3992,8 @@ problems:
   - polynomial approximation
   - Besov spaces
   - simulation
+  recorded: 2026-12-08 08:24 PT
+  recorded_commit: 08c5521
 - id: N187
   slug: uniformly-bounded-orthonormal-basis-of-span-e-i
   title: Uniformly bounded orthonormal basis of span{e^{iξ_j x}} after a bounded change of density
