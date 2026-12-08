@@ -1,0 +1,264 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={On the largeness of H-infinity in H2: an answer to a question of Nazarov},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Kb}{\overline{H^2_0}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nst}[1]{\|#1\|_*}
+\newcommand{\Br}{\mathcal{B}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\spn}{span}
+\raggedbottom
+
+\begin{document}
+
+\title[Largeness of $H^\infty$ in $H^2$]{On the largeness of $H^\infty$ in $H^2$: an answer to a question of Nazarov}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 30H10, 30H05; Secondary 42A16, 42C05, 46B20}
+\keywords{Coefficient problem, large spaces, Bessel systems, Hardy spaces, bounded analytic functions, disc algebra, outer functions, plank problem}
+
+\begin{abstract}
+Let $\{\psi_j\}$ be functions in the Hardy space $H^2(\D)$ that satisfy the Bessel inequality $\|\sum_jc_j\psi_j\|_2\le(\sum_jc_j^2)^{1/2}$ for real coefficients $c_j$, and suppose that $\|\psi_j\|_*\ge\beta>0$ for all $j$, where $\|\psi\|_*$ is the norm of the functional $f\mapsto(f,\psi)$ on $H^\infty(\D)$; this lower bound is a necessary condition. In his paper on the Bang solution of the coefficient problem, Nazarov remarked that it was not known whether $H^\infty(\D)$ is large in $H^2(\D)$, that is, whether for every sequence of positive numbers $a_j$ with $\sum_ja_j^2=1$ there is $F\in H^\infty(\D)$ with $|(F,\psi_j)|\ge a_j$ for every $j$. We answer this question affirmatively: $F$ can be chosen with $\|F\|_\infty\le143\beta^{-4}$. The disc algebra is large as well, with the same bound, and without any lower bound on $\|\psi_j\|_*$ there is $F$ with $\|F\|_\infty\le\pi/2$ and $|(F,\psi_j)|\ge a_j\|\psi_j\|_*^4/91$ for every $j$. The proof applies Nazarov's smooth convex functional not to the sums $\sum_j\pm a_j\psi_j$ themselves but to their best anti-analytic corrections, so that the gradient becomes analytic in the limit and stays bounded, and it bounds the second-order term from below by testing it against bounded analytic functions built from outer functions. We also obtain solutions in BMOA, and in $H^p$ with constants that depend on $p$, with bounds of order $\beta^{-2}$, and we show that the best constant is at least $1.144\,\beta^{-1}$. Thus Nazarov's question is answered; the order of growth of the best constant as $\beta\to0$, which lies between $\beta^{-1}$ and $\beta^{-4}$, remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The coefficient problem and Nazarov's question}
+Let $(T,\mu)$ be a probability space, let $\{\psi_j\}$ be a system of real functions in $L^2(T,\mu)$, and let $X\subset L^2(T,\mu)$ be a space of functions with a norm such that $\|f\|_2\le\|f\|_X$ for $f\in X$. In Part~1 of \cite{Na}, where $\{\psi_j\}$ is an orthonormal system, Nazarov introduced the following notion (lines 48--53):
+\begin{quote}
+``\emph{We will call the space $X$ large (with respect to the system $\{\psi_j\}$) if for every sequence $\{a_j\}$ of positive numbers satisfying $\sum_ja_j^2=1$ there exists a function $F\in X$ such that $|(F,\psi_j)|\ge a_j$ for every $j$.}''
+\end{quote}
+Here $(F,\psi_j)=\int_TF\psi_j\,d\mu$. Since $\sum_j(F,\psi_j)^2\le\|F\|_X^2$, a space is large when Bessel's inequality is the only restriction on the size of the coefficients of its elements. From the end of Part~1 on, the only a priori information about the system is the Bessel inequality
+\begin{equation}\label{eq:besselreal}
+\Bigl\|\sum_jc_j\psi_j\Bigr\|_2\le\Bigl(\sum_jc_j^2\Bigr)^{1/2}\qquad\text{for all finitely supported real }(c_j)
+\end{equation}
+(lines 288--295 and 303--306). Nazarov's main theorem \cite[Part~2, lines 326--334]{Na} says that if \eqref{eq:besselreal} holds, $2\le p\le\infty$, $\frac1p+\frac1q=1$ and $\|\psi_j\|_q\ge\beta>0$ for all $j$, then for every sequence of positive numbers $a_j$ with $\sum_ja_j^2=1$ there is $F\in L^p(T)$ with
+\begin{equation}\label{eq:nazarov}
+\|F\|_p\le\Bigl(\frac{3\pi}2\Bigr)^{1-2/p}\beta^{-2}\le5\beta^{-2}\qquad\text{and}\qquad\Bigl|\int_TF\psi_j\,d\mu\Bigr|\ge a_j\ \text{ for every $j$.}
+\end{equation}
+The condition $\|\psi_j\|_q\ge\beta$ is a case of what Nazarov calls the ``trivial necessary condition'', which ``in general [\dots] is $\|\psi_j\|_{X^*}\ge\beta>0$'' (lines 313--315), and his Remark~1 (lines 335--370) shows that the order $\beta^{-2}$ in \eqref{eq:nazarov} cannot be improved. In Part~3 he shows that $C(T)$ is large when it is dense in $L^2(T)$ (lines 621--709). The proofs adapt Bang's solution of the plank problem \cite{Bg}. In Part~5, ``Concluding remarks (written a year later)'', he writes (lines 888--897):
+\begin{quote}
+``This paper was written about a year ago. I intentionally delayed with its publication hoping that someone would be able to combine Bang's approach with some other idea (say, with the classical Kahane--Katznelson--de-Leeuw technique) and to get the result that $U(\T)$ is large with respect to a system $\{\psi_j\}$ satisfying the same a priori assumption $\|\sum_ja_j\psi_j\|_2\le\bigl(\sum_ja_j^2\bigr)^{1/2}$ and the trivial necessary condition $\int_\T|\psi_j|\,d\mu\ge\beta>0$. Despite the paper has got quite famous during that year and despite all my own efforts, this has not happened yet. Moreover, even a simpler question about ``largeness'' of $X=H^\infty(\mathbb D)$ in $H=H^2(\mathbb D)$ remains unanswered.''
+\end{quote}
+In this paper we answer the last question. We quote from the English AMS-\TeX{} file \texttt{coe.tex} of \cite{Na} that the author posted on his web page (an archived copy is cited in the bibliography), and we give locations by the line numbers of this file; its five parts are called Parts~1--5, as in the companion paper \cite{CP}, which treats two other questions from \cite{Na}.
+
+\subsection{The question in precise form}\label{ssec:question}
+Let $\D$ be the unit disc, $\T=\partial\D$, and $m$ the normalized arc length on $\T$. We identify functions in the Hardy spaces $H^p=H^p(\D)$ with their boundary values, so that $H^2=\{u\in L^2(\T):\hat u(n)=0\text{ for }n<0\}$, and we write
+\[
+\ip uv=\int_\T u\,\bar v\,dm,\qquad\text{so that}\qquad (F,\psi)_{H^2}=\sum_{n\ge0}\hat F(n)\overline{\hat\psi(n)}=\ip F\psi\quad(F,\psi\in H^2).
+\]
+$H^\infty=H^2\cap L^\infty(\T)$ carries the norm $\|F\|_\infty=\sup_\D|F|=\operatorname{ess\,sup}_\T|F|\ge\|F\|_2$, so Nazarov's framework applies with $X=H^\infty$ in place of $X$ and $H^2$ in place of $L^2(T)$. For $\psi\in L^2(\T)$ let
+\[
+\nst\psi=\sup\bigl\{|\ip f\psi|:f\in H^\infty,\ \|f\|_\infty\le1\bigr\},
+\]
+the norm of the functional $f\mapsto\ip f\psi$ on $H^\infty$. For a system $\{\psi_j\}_{j\in J}$ in $H^2$ and $\beta>0$ we consider the conditions
+\begin{align*}
+&(B_\R)\qquad \Bigl\|\sum_jc_j\psi_j\Bigr\|_2\le\Bigl(\sum_jc_j^2\Bigr)^{1/2}\quad\text{for all finitely supported real }(c_j);\\
+&(N_\beta)\qquad \nst{\psi_j}\ge\beta\quad\text{for all }j\in J.
+\end{align*}
+
+\begin{question}\label{q:main}
+Let $J$ be a countable set, $\beta>0$, and let $\psi_j\in H^2$, $j\in J$, satisfy $(B_\R)$ and $(N_\beta)$. Is $H^\infty$ large with respect to $\{\psi_j\}$, that is, is there for every family $(a_j)_{j\in J}$ of positive numbers with $\sum_ja_j^2=1$ a function $F\in H^\infty$ with $|\ip F{\psi_j}|\ge a_j$ for all $j$? Can $\|F\|_\infty$ be bounded by a constant $C(\beta)$ that depends only on $\beta$?
+\end{question}
+
+This is our reading of Nazarov's question. We record the choices it involves.
+\begin{enumerate}
+\item[(A1)] \emph{Real coefficients.} The a priori assumption of \cite{Na} is stated for real coefficients (lines 303--306), and we assume only this. For complex systems, the Bessel inequality with complex coefficients and constant $1$ implies $(B_\R)$, and $(B_\R)$ implies the complex inequality with constant $\sqrt2$. All our results hold under $(B_\R)$.
+\item[(A2)] \emph{The pairing.} We read $(F,\psi_j)$ as the inner product of $H^2(\D)$, i.e.\ $\ip F{\psi_j}$. The bilinear pairing $\int_\T F\psi_j\,dm$ equals $F(0)\psi_j(0)$ for $F,\psi_j\in H^2$, so it is not a possible reading.
+\item[(A3)] \emph{The necessary condition.} ``$\|\psi_j\|_{X^*}\ge\beta$'' is $(N_\beta)$. By Lemma~\ref{lem:dual}, $\nst\psi$ is the norm of $\bar\psi$ in $L^1/H^1_0$, the predual of $H^\infty$, and the supremum defining $\nst\psi$ does not change if $f$ ranges over the unit ball of the disc algebra. By Remark~\ref{rem:necessary}, $(N_\beta)$ for some $\beta>0$ is necessary for largeness.
+\item[(A4)] \emph{Largeness.} We use Nazarov's definition. A space that is large with respect to a fixed system is $C$-large for some $C$, that is, the solutions can be chosen with $\|F\|_X\le C$ \cite[Part~1, lines 58--68]{Na}, \cite[Lemma~2.1]{CP}. We prove more: the constant depends only on $\beta$.
+\item[(A5)] \emph{Index sets.} Since $a_j>0$ and $\sum_ja_j^2=1$, the set $J$ is countable; finite and infinite $J$ are both allowed. Orthonormal systems are a special case.
+\item[(A6)] \emph{Inessential variations.} The questions with $\sum_ja_j^2=1$ and with $\sum_ja_j^2\le1$ are equivalent. Systems in $L^2(\T)$ instead of $H^2$ give nothing new, since $\psi_j$ may be replaced by its Riesz projection (Lemma~\ref{lem:reduction}).
+\item[(A7)] \emph{Range of $\beta$.} By Lemma~\ref{lem:dual} and $(B_\R)$, $\nst{\psi_j}\le\|\psi_j\|_2\le1$, so $(N_\beta)$ forces $\beta\le1$.
+\end{enumerate}
+
+\subsection{Results}
+Throughout, $c_1=\frac\pi4-\frac12\log2\approx0.43882$, $c_2=1/(2c_1)\approx1.13941$ and
+\[
+K_0=4\Bigl(1+\frac{32\sqrt2\,c_2^2}{e}\Bigr)\approx90.455,\qquad \frac\pi2K_0\approx142.09.
+\]
+
+\begin{theorem}\label{thm:main}
+Let $J$ be a countable set, $0<\beta\le1$, and let $\psi_j\in H^2$, $j\in J$, satisfy $(B_\R)$ and $(N_\beta)$. Then for every family $(a_j)_{j\in J}$ of positive numbers with $\sum_ja_j^2=1$ there is $F\in H^\infty$ with
+\[
+\|F\|_\infty\le\frac\pi2K_0\,\beta^{-4}<143\,\beta^{-4}\qquad\text{and}\qquad|\ip F{\psi_j}|\ge a_j\quad\text{for every }j\in J.
+\]
+In particular, $H^\infty(\D)$ is large in $H^2(\D)$ with respect to every system that satisfies $(B_\R)$ and $(N_\beta)$, with a constant that depends only on $\beta$.
+\end{theorem}
+
+\begin{theorem}\label{thm:disc}
+Under the hypotheses of Theorem~\ref{thm:main}, for every $C>\frac\pi2K_0\beta^{-4}$ and every family $(a_j)$ of positive numbers with $\sum_ja_j^2=1$ there is $F$ in the disc algebra $A$ with $\|F\|_\infty\le C$ and $|\ip F{\psi_j}|\ge a_j$ for every $j$. In particular, $A$ is large in $H^2$ with respect to every such system.
+\end{theorem}
+
+\begin{theorem}\label{thm:nonuniform}
+Let $J$ be a countable set and let $\psi_j\in H^2$, $j\in J$, satisfy $(B_\R)$. Then for every family $(a_j)$ of nonnegative numbers with $\sum_ja_j^2\le1$ there is $F\in H^\infty$ with
+\[
+\|F\|_\infty\le\frac\pi2\qquad\text{and}\qquad|\ip F{\psi_j}|\ge\frac{a_j\nst{\psi_j}^4}{K_0}\quad\text{for every }j\in J.
+\]
+\end{theorem}
+
+Theorem~\ref{thm:main} follows from Theorem~\ref{thm:nonuniform} by multiplying $F$ by $K_0\beta^{-4}$. Together with the necessity of $(N_\beta)$ we obtain a characterization.
+
+\begin{corollary}\label{cor:char}
+Let $\{\psi_j\}$ be a system in $H^2$ that satisfies $(B_\R)$. Then $H^\infty$ is large with respect to $\{\psi_j\}$ if and only if the disc algebra is, and if and only if $\inf_j\nst{\psi_j}>0$.
+\end{corollary}
+
+The functions of Nazarov's theorem can be projected onto $H^2$, which gives the following weaker conclusions with the better order $\beta^{-2}$. Here $P_z(\zeta)=(1-|z|^2)/|\zeta-z|^2$ is the Poisson kernel; the quantity on the left of \eqref{eq:garsia} is the Garsia norm of $F$, which is equivalent to the BMO norm \cite[Ch.~VI]{Ga}.
+
+\begin{proposition}\label{prop:weak}
+Under the hypotheses of Theorem~\ref{thm:main}, for every family $(a_j)$ of positive numbers with $\sum_ja_j^2=1$ there is $F\in H^2$ with $|\ip F{\psi_j}|\ge a_j$ for every $j$, $|F(0)|\le\pi\beta^{-2}$,
+\begin{equation}\label{eq:garsia}
+\sup_{z\in\D}\Bigl(\int_\T|F-F(z)|^2P_z\,dm\Bigr)^{1/2}\le\pi\beta^{-2},
+\end{equation}
+so that $F\in\mathrm{BMOA}$, and $\|F\|_{H^p}\le\pi\beta^{-2}/\sin(\pi/p)\le\frac p2\pi\beta^{-2}$ for every $p\in[2,\infty)$.
+\end{proposition}
+
+The $H^p$ bounds in Proposition~\ref{prop:weak} are not uniform in $p$. A bound uniform in $p$, even for solutions that depend on $p$, would give a bound for solutions in $H^\infty$ (Remark~\ref{rem:puniform}); in particular we do not prove that $3\pi\beta^{-2}$ is an admissible constant in Theorem~\ref{thm:main}.
+
+For $0<\beta\le1$ let $C_*(\beta)$ be the infimum of the constants $C$ such that the conclusion of Theorem~\ref{thm:main} holds with $\|F\|_\infty\le C$ for every countable $J$, every system satisfying $(B_\R)$ and $(N_\beta)$, and every admissible $(a_j)$. By Theorem~\ref{thm:main}, $C_*(\beta)\le\frac\pi2K_0\beta^{-4}$.
+
+\begin{proposition}\label{prop:lower}
+\begin{enumerate}
+\item[(a)] $C_*(\beta)\ge\frac{1+\sqrt5}{2\sqrt2}\,\beta^{-1}>1.144\,\beta^{-1}$ for $0<\beta\le1$.
+\item[(b)] Nazarov's example does not transfer: the system $\psi_j=(2/n)^{1/2}(\cos\alpha_j+z\sin\alpha_j)$, $\alpha_j=\pi j/n$, $1\le j\le n$, satisfies $(B_\R)$ and $(N_\beta)$ with $\beta=n^{-1/2}$, and for $a_j=n^{-1/2}$ every solution $F\in\spn\{1,z\}$ with real Taylor coefficients has $\|F\|_2\ge\frac{\sqrt2}\pi\beta^{-2}$, but $F=(1+iz)/\sqrt2$ is a solution with $\|F\|_\infty=\sqrt2$.
+\item[(c)] If $\psi_j\in\spn\{1,z,\dots,z^{k-1}\}$ and $\nst{\psi_j}\ge\beta$ for all $j$ (no Bessel condition), then for every family of positive $a_j$ with $\sum_ja_j^2=1$ there is a polynomial $F$ of degree less than $k$ with $\|F\|_\infty\le\sqrt k\,\beta^{-1}$ and $|\ip F{\psi_j}|\ge a_j$ for all $j$.
+\end{enumerate}
+\end{proposition}
+
+So $1.144\,\beta^{-1}<C_*(\beta)<143\,\beta^{-4}$, and by (c) a lower bound of a better order than $\beta^{-1}$ would require systems that are not contained in a fixed finite-dimensional space of polynomials.
+
+\emph{Scope.} Theorem~\ref{thm:main} answers Nazarov's question about $H^\infty$ affirmatively, with a uniform constant. The order of growth of $C_*(\beta)$ as $\beta\to0$ is open; we only know that it lies between $\beta^{-1}$ and $\beta^{-4}$ (Section~\ref{sec:open}). Nazarov's question about $U(\T)$ in the same passage is not addressed here.
+
+\subsection{The method}
+Nazarov's proof for $L^\infty$ maximizes $\int_T\Phi(f)\,d\mu$ over the sums $f_\eps=\sum_j\eps_ja_j\psi_j$, $\eps_j=\pm1$, where $\Phi$ is even and $\Phi''(x)=(1+x^2)^{-1}$; for the maximizing $f$, comparison with the sum in which one sign is flipped shows that $F=A\,\Phi'(f)$ is a solution for a suitable constant $A$, and $|\Phi'|<\pi/2$. For $H^\infty$ the gradient is bounded but not analytic, and its Riesz projection is not bounded in general. We use the radial function $\Phi(z)=\varphi(|z|)$ on $\C$, $\varphi'=\arctan$, and replace the functional $I(f)=\int_\T\Phi(f)\,dm$ by its partial minimization over the anti-analytic part,
+\[
+\Psi_\lambda(f)=\min_{k\in\Kb}\Bigl(I(f+k)+\frac\lambda2\|k\|_2^2\Bigr),\qquad \lambda>0,
+\]
+where $\Kb=L^2\ominus H^2$. The first-order condition for the minimizer $k$ says that $\nabla\Phi(f+k)+\lambda k$ is analytic, so the gradient $G=\nabla\Phi(f+k)$, which is bounded by $\pi/2$, has an anti-analytic part of norm at most $\sqrt\lambda$, and its weak limits as $\lambda\to0$ lie in the ball of radius $\pi/2$ of $H^\infty$. An exact identity splits $\Psi_\lambda(f)-\Psi_\lambda(f')$ into a first-order term, which involves only the analytic part of $G$, and a Bregman term. The Bregman term contains the unknown difference of the two anti-analytic corrections, and we remove it by testing against bounded analytic functions $\tau$, which are orthogonal to $\Kb$. The test function is $\tau=\nu_\psi O$, where $\nu_\psi$ is a norming function of $\psi=\psi_j$ in the unit ball of $H^\infty$ and $O$ is the outer function with $|O|=\min(1,R/V)$, which cuts off the large values $V$ of the minimizers. The minimizers are controlled only in an $L^1$-type norm, through $I(f+k)\le\frac12$, so the cutoff height must be $R\asymp\beta^{-2}$; this costs a factor $\beta^{-2}$ and is the source of the exponent $4$ instead of Nazarov's $2$. For the disc algebra we use Nazarov's multi-scale argument for $C(T)$ \cite[Part~3, lines 639--709]{Na}, with dilations $F(rz)$ as the scales.
+
+\subsection{What does not work}
+(1) \emph{Projection.} Applying the Riesz projection to a bounded solution of the coefficient problem in $L^\infty(\T)$ keeps the coefficients but leads only to BMOA (Proposition~\ref{prop:weak}).
+(2) \emph{Hard truncation.} Part~3 of \cite{Na} redoes the $L^\infty$ case with Bang's functional $\Phi_B(f)=\|f\|^2-\|f-P_Bf\|^2$ of the ball $B=sB_{L^\infty}$, whose metric projection $P_B$ is truncation at height $s$ (lines 518--620). For $B=sB_{H^\infty}\subset H^2$ the metric projection has no explicit form: it is described only by a variational inequality, with a Lagrange multiplier supported on the set where $|P_Bf|=s$. We did not find a way to bound the separation $\|P_Bf-P_Bf'\|_2$ from below by a quantity of order $a_j$ that depends only on $\beta$; the estimates we found lose a factor that grows as $\min_ja_j\to0$. Our functional $\Psi_\lambda$ is a smooth relative of the infimum of the $L^\infty$ Bang functional over anti-analytic corrections.
+(3) \emph{Analytic truncation.} The map $f\mapsto fO_f$, where $O_f$ is the outer function with $|O_f|=\min(1,s/|f|)$, maps $H^2$ into $sB_{H^\infty}$ and is a natural substitute for truncation. But it is neither the metric projection onto $sB_{H^\infty}$ nor the gradient of a convex functional (its derivative is not self-adjoint), so Bang's inequality $\Phi_B(f)-\Phi_B(f')\le2(P_Bf,f-f')-\|P_Bf-P_Bf'\|^2$ \cite[Part~3, lines 524--538]{Na} is not available for it. In our proof outer functions appear only in test functions.
+
+\subsection{Related work and credit}
+For the standard system $\psi_j=z^j$, $j\ge0$, the conclusion of Theorem~\ref{thm:disc} is classical and stronger: Kislyakov \cite{Ki1} proved that every square-summable sequence is dominated by the moduli of the Taylor coefficients of a function in the disc algebra (see also \cite{Ki2}); this is the analytic counterpart of the theorem of de~Leeuw, Kahane and Katznelson \cite{dLKK}. The method of ``minor corrections'' of de~Leeuw, Kahane and Katznelson requires, as Nazarov explains \cite[Part~1, lines 205--248]{Na}, that the space be dense in $L^2$ and that the functions $\psi_j$ almost belong to it, and it fails for non-orthogonal Bessel systems. For normalized reproducing kernels of $H^2$ the problem is trivial (Remark~\ref{rem:classes}). The survey of plank theorems \cite[\S5.3]{Ve} presents Nazarov's theorem and does not mention Hardy spaces, and we found no later work on the question. Proposition~\ref{prop:weak} is known in substance: it follows from Nazarov's theorem applied to the real and imaginary parts and from the boundedness of the Riesz projection; our direct argument improves the constant from $3\pi$ to $\pi$. The ingredients of the proof of Theorem~\ref{thm:nonuniform} are classical: Nazarov's sign maximization, the duality between $H^\infty$ and $L^1/H^1_0$, and outer functions with prescribed modulus \cite[Ch.~II and~IV]{Ga}. As far as we can tell, Theorems~\ref{thm:main}, \ref{thm:disc} and~\ref{thm:nonuniform} and the combination of ingredients in their proofs are new.
+
+\subsection{Notation}
+$P_+$ is the orthogonal (Riesz) projection of $L^2=L^2(\T)$ onto $H^2$, and $P_-=I-P_+$ is the orthogonal projection onto $\Kb=\{u\in L^2:\hat u(n)=0\text{ for }n\ge0\}$. $H^1_0=\{h\in H^1:\hat h(0)=0\}$, $A$ is the disc algebra, and $B_{H^\infty}$ is the closed unit ball of $H^\infty$. We identify $\C$ with $\R^2$ and use the real inner product $\Re(z\bar w)$; for a $C^1$ function $\Theta:\C\to\R$ the gradient $\nabla\Theta$ is the complex number $\partial_x\Theta+i\partial_y\Theta$, so that $\frac d{dt}\Theta(z+tv)|_{t=0}=\Re(\nabla\Theta(z)\bar v)$. For a function $g$ on $\T$, $\nabla\Phi(g)$ denotes the function $\zeta\mapsto\nabla\Phi(g(\zeta))$.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\begin{lemma}\label{lem:dual}
+Let $\psi\in L^2(\T)$.
+\begin{enumerate}
+\item[(a)] $\nst\psi=\dist_{L^1}(\bar\psi,H^1_0)$.
+\item[(b)] There is $\nu_\psi\in H^\infty$ with $\|\nu_\psi\|_\infty\le1$ and $\ip{\nu_\psi}\psi=\nst\psi$.
+\item[(c)] The supremum defining $\nst\psi$ does not change if $f$ ranges over the unit ball of $A$.
+\item[(d)] $\nst\psi=\nst{P_+\psi}\le\|\psi\|_1\le\|\psi\|_2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a), (b). The subspace $Y=H^1_0$ of $L^1=L^1(\T)$ is closed. By the Hahn--Banach theorem, $\dist(x,Y)=\max\{|\ell(x)|:\ell\in(L^1)^*,\ \ell|_Y=0,\ \|\ell\|\le1\}$ for $x\in L^1$, and the maximum is attained. Identify $(L^1)^*$ with $L^\infty$ through $\ell_f(h)=\int_\T fh\,dm$. If $\ell_f$ vanishes on $Y$, then testing with $h=z^n$, $n\ge1$, gives $\hat f(-n)=0$, so $f\in H^\infty$. Conversely, if $f\in H^\infty$ and $h\in H^1_0$, then $fh\in H^1$ and $\int_\T fh\,dm=f(0)h(0)=0$. Hence $\dist_{L^1}(\bar\psi,H^1_0)=\max_{f\in B_{H^\infty}}|\int_\T f\bar\psi\,dm|=\nst\psi$, and the maximum is attained at some $f$; multiplying $f$ by a unimodular constant we get $\ip f\psi=\nst\psi$.
+
+(c) For $f\in H^\infty$ and $0<r<1$, $f_r(z)=f(rz)$ lies in $A$, $\|f_r\|_\infty\le\|f\|_\infty$, and $\ip{f_r}\psi=\sum_{n\ge0}r^n\hat f(n)\overline{\hat\psi(n)}\to\ip f\psi$ as $r\to1$, by dominated convergence, since $\sum_n|\hat f(n)\hat\psi(n)|\le\|f\|_2\|\psi\|_2$.
+
+(d) For $f\in H^\infty\subset H^2$ we have $\ip f\psi=\ip f{P_+\psi}$ and $|\ip f\psi|\le\|f\|_\infty\|\psi\|_1$, and $\|\psi\|_1\le\|\psi\|_2$ since $m$ is a probability measure.
+\end{proof}
+
+\begin{lemma}\label{lem:reduction}
+Let $\psi_j\in L^2(\T)$, $j\in J$.
+\begin{enumerate}
+\item[(a)] If $\{\psi_j\}$ satisfies $(B_\R)$ and $(N_\beta)$, so does $\{P_+\psi_j\}$, and $\ip F{\psi_j}=\ip F{P_+\psi_j}$ for $F\in H^2$.
+\item[(b)] If $\{\psi_j\}$ satisfies $(B_\R)$, then $\|\psi_j\|_2\le1$, and for every real $x\in\ell^2(J)$ the series $\sum_jx_j\psi_j$ converges in $L^2$, in any order, to a function of norm at most $\|x\|_2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\|\sum_jc_jP_+\psi_j\|_2=\|P_+\sum_jc_j\psi_j\|_2\le\|\sum_jc_j\psi_j\|_2$; the rest is Lemma~\ref{lem:dual}(d). (b) Take $c=e_j$ in $(B_\R)$; for the series, apply $(B_\R)$ to blocks of coefficients (Cauchy criterion).
+\end{proof}
+
+\begin{remark}[Necessity of $(N_\beta)$]\label{rem:necessary}
+If $F\in H^\infty$ and $|\ip F{\psi_j}|\ge a_j$, then $a_j\le\|F\|_\infty\nst{\psi_j}$. If $H^\infty$ is large with respect to $\{\psi_j\}$, it is $C$-large for some $C$ by (A4), and choosing $a$ with $a_j$ arbitrarily close to $1$ gives $\nst{\psi_j}\ge1/C$ for every $j$. The same holds for $A\subset H^\infty$. This proves the ``only if'' parts of Corollary~\ref{cor:char}; the ``if'' parts are Theorems~\ref{thm:main} and~\ref{thm:disc}.
+\end{remark}
+
+We also use two standard facts.
+\begin{enumerate}
+\item[(F1)] \emph{Outer functions} \cite[Ch.~II]{Ga}. If $w:\T\to(0,1]$ is measurable and $\log w\in L^1$, then $O(z)=\exp\int_\T\frac{\zeta+z}{\zeta-z}\log w(\zeta)\,dm(\zeta)$ lies in $H^\infty$, $|O|\le1$ on $\D$, $|O|=w$ a.e.\ on $\T$, and $\hat O(0)=O(0)=\exp\int_\T\log w\,dm\in(0,1]$.
+\item[(F2)] \emph{Weak closedness.} For $C>0$ the set $C\,B_{H^\infty}=H^2\cap\{G\in L^2:|G|\le C\text{ a.e.}\}$ is convex and closed in $L^2$, hence weakly closed; since it is bounded, every sequence in it has a subsequence that converges weakly in $L^2$ to an element of $C\,B_{H^\infty}$. The Poisson integral of such an element is a bounded analytic function on $\D$ with the same boundary values.
+\end{enumerate}
+
+\section{The smooth functional}\label{sec:functional}
+
+Let
+\[
+\varphi(r)=r\arctan r-\tfrac12\log(1+r^2)=\int_0^r\arctan t\,dt=r^2\int_0^1\frac{1-s}{1+r^2s^2}\,ds\qquad(r\ge0),
+\]
+and $\Phi(z)=\varphi(|z|)$ for $z\in\C$. For $r>0$, $\varphi'(r)=\arctan r$ and $\varphi''(r)=(1+r^2)^{-1}$.
+
+\begin{lemma}\label{lem:phi}
+\begin{enumerate}
+\item[(i)] $\Phi\in C^\infty(\R^2)$, $\nabla\Phi(z)=\arctan(|z|)\,z/|z|$ for $z\ne0$ and $\nabla\Phi(0)=0$. Hence $|\nabla\Phi(z)|=\arctan|z|<\pi/2$ and $|\nabla\Phi(z)|\le|z|$.
+\item[(ii)] $(1+|z|^2)^{-1}I\le\nabla^2\Phi(z)\le I$ for all $z$.
+\item[(iii)] $0\le\Phi(z)\le|z|^2/2$, $|\Phi(z)-\Phi(w)|\le\frac\pi2|z-w|$, and $|\nabla\Phi(z)-\nabla\Phi(w)|\le|z-w|$.
+\item[(iv)] The Bregman divergence $D_\Phi(z',z)=\Phi(z')-\Phi(z)-\Re\bigl(\nabla\Phi(z)\overline{(z'-z)}\bigr)$ satisfies
+\[
+\frac{|z'-z|^2}{2(1+|z|^2+|z'|^2)}\le D_\Phi(z',z)\le\frac{|z'-z|^2}2.
+\]
+\item[(v)] $\varphi(r)\ge c_1\min(r,r^2)$ for $r\ge0$, where $c_1=\varphi(1)=\frac\pi4-\frac12\log2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By the last formula for $\varphi$, $\Phi(z)$ is a smooth function of $|z|^2$. The gradient of a radial function is $\varphi'(|z|)z/|z|$, and $\arctan r\le r$.
+(ii) For $z\ne0$ the Hessian of a radial function has the eigenvalues $\varphi''(r)=(1+r^2)^{-1}$ (radial direction) and $\varphi'(r)/r=\arctan(r)/r$ (tangential direction), $r=|z|$. Since $r/(1+r^2)\le\int_0^r\frac{dt}{1+t^2}=\arctan r\le r$, both lie in $[(1+r^2)^{-1},1]$. At $z=0$ the Hessian is the identity, by continuity.
+(iii) Taylor's formula at $0$ and (ii) give the first claim, $|\nabla\Phi|\le\pi/2$ gives the second, and $\|\nabla^2\Phi\|\le1$ gives the third.
+(iv) $D_\Phi(z',z)=\int_0^1(1-s)\,\langle\nabla^2\Phi(z_s)(z'-z),z'-z\rangle\,ds$ with $z_s=(1-s)z+sz'$, and $|z_s|^2\le((1-s)|z|+s|z'|)^2\le(1-s)|z|^2+s|z'|^2\le|z|^2+|z'|^2$. Now use (ii) and $\int_0^1(1-s)\,ds=\frac12$.
+(v) $\varphi(r)/r^2=\int_0^1\frac{1-s}{1+r^2s^2}\,ds$ is nonincreasing, so $\varphi(r)\ge\varphi(1)r^2$ for $r\le1$; and $\varphi$ is convex with $\varphi(0)=0$, so $\varphi(r)/r$ is nondecreasing and $\varphi(r)\ge\varphi(1)r$ for $r\ge1$.
+\end{proof}
+
+For $g\in L^2(\T)$ let
+\[
+I(g)=\int_\T\Phi(g)\,dm,\qquad \mathcal A(u)=\int_\T\min(u,u^2)\,dm\quad(u\ge0).
+\]
+
+\begin{lemma}\label{lem:I}
+\begin{enumerate}
+\item[(i)] $0\le I(g)\le\frac12\|g\|_2^2$, $I$ is convex, and $|I(g)-I(h)|\le\frac\pi2\|g-h\|_1\le\frac\pi2\|g-h\|_2$.
+\item[(ii)] $I$ is G\^ateaux differentiable on $L^2$: $\frac d{dt}I(g+th)|_{t=0}=\Re\ip{\nabla\Phi(g)}h$.
+\item[(iii)] For $g,g'\in L^2$ the Bregman divergence of $I$ satisfies
+\[
+\Br(g',g):=I(g')-I(g)-\Re\ip{\nabla\Phi(g)}{g'-g}=\int_\T D_\Phi(g',g)\,dm\ge\frac12\int_\T\frac{|g'-g|^2}{1+|g|^2+|g'|^2}\,dm.
+\]
+\item[(iv)] If $I(g)\le\frac12$, then $\mathcal A(|g|)\le c_2=1/(2c_1)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) and (iii) follow from Lemma~\ref{lem:phi} pointwise. (ii) The difference quotients $(\Phi(g+th)-\Phi(g))/t$ converge pointwise to $\Re(\nabla\Phi(g)\bar h)$ and are dominated by $\frac\pi2|h|\in L^1$. (iv) By Lemma~\ref{lem:phi}(v), $I(g)\ge c_1\mathcal A(|g|)$.

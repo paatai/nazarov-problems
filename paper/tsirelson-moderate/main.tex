@@ -158,6 +158,209 @@ By Green's formula, $X_r=\int g_r\,(\log|\Fh|+\frac\gamma2)\dd m$, where $g_r=(\
 \subsection{Organization}
 Section~\ref{sec:prelim} collects notation and standard facts with their exact hypotheses. Section~\ref{sec:apriori} proves the a-priori bounds, Section~\ref{sec:decoupling} the decoupling inequality and a geometric lemma. Theorem~\ref{thm:main} is proved in Section~\ref{sec:proof1}, Theorem~\ref{thm:mdp} in Section~\ref{sec:proof2} and Corollary~\ref{cor:kappa} in Section~\ref{sec:cor}. Section~\ref{sec:remarks} contains remarks on the constants and possible improvements, Section~\ref{sec:open} open questions, and Appendix~\ref{sec:numerics} numerical evidence, which is not used in any proof.
 
-%%SECTION2%%
+\section{Notation and standard facts}\label{sec:prelim}
+
+\subsection{Notation}
+We identify $\C$ with $\R^2$; $m$ is the Lebesgue measure, $D(z,\rho)$ the open disc, and $k=(k_1,k_2)\in\Z^2$ is identified with $k_1+ik_2$. A standard complex Gaussian random variable $\zeta$ has density $\pi^{-1}e^{-|w|^2}$, so $|\zeta|^2$ has the exponential law with mean $1$. A random vector $V\in\C^N$ is centred circular Gaussian with covariance $\Sigma=\E VV^*$ if $(\Re V,\Im V)$ is a centred Gaussian vector and $\E VV^T=0$. $\gamma=0.5772\ldots$ is Euler's constant, $\zeta(s)$ the Riemann zeta function, $\Li(x)=\sum_{n\ge1}x^n/n^2$, and all logarithms are natural. For $\lambda\in\R$ we write $\Lambda_r(\lambda)=\log\E e^{\lambda X_r}\in(-\infty,+\infty]$. For a bounded Borel set $A\subset\C$ and $\ell>0$ let
+\[
+N_\ell(A)=\sup_{y\in\C}\#\bigl(A\cap(y+\ell\Z^2)\bigr).
+\]
+The cells $a+[0,\ell)^2$, $a\in A\cap(y+\ell\Z^2)$, are disjoint subsets of $A+[0,\ell)^2$, so
+\begin{equation}\label{eq:Nell}
+N_\ell(A)\le\ell^{-2}\,m\bigl(A+[0,\ell)^2\bigr).
+\end{equation}
+
+\subsection{The Gaussian entire function}
+Almost surely the series defining $F$ converges locally uniformly and $F\not\equiv0$. We put $\Fh(z)=F(z)e^{-|z|^2/2}$, $u(z)=\log|\Fh(z)|$, and
+\[
+K(z,w)=\E\Fh(z)\overline{\Fh(w)}=\exp\Bigl(z\bar w-\frac{|z|^2+|w|^2}2\Bigr),\qquad|K(z,w)|=e^{-|z-w|^2/2}.
+\]
+Let $g_r(z)=(\Delta h)(z/r)$. Then $|g_r|\le G$, $\supp g_r\subset D(0,R_0r)$, $g_r$ is continuous, and $\int_\C g_r\dd m=r^2\int_\C\Delta h\dd m=0$.
+
+\begin{lemma}[{\cite[Lemmas~2.1 and~2.2]{Iva26}}]\label{lem:gef}
+\begin{enumerate}
+\item[(a)] For distinct $z_1,\dots,z_N\in\C$ the vector $(\Fh(z_j))_{j\le N}$ is centred circular Gaussian with covariance matrix $(K(z_j,z_k))_{j,k}$. In particular $\Fh(z)$ is standard complex Gaussian for every $z$, $\E|\Fh(z)|^\beta=\Gamma(1+\frac\beta2)$ for $\beta>-2$, and $\E u(z)=-\frac\gamma2$.
+\item[(b)] For every $r>0$, almost surely
+\[
+X_r=2\pi r^2\,\nbar(r,h)=\int_\C g_r(z)\Bigl(u(z)+\frac\gamma2\Bigr)\dd m(z);
+\]
+moreover $\E|X_r|<\infty$ and $\E X_r=0$.
+\end{enumerate}
+\end{lemma}
+
+By (a), the law of $\Fh(z)$ does not depend on $z$; hence $\E\Psi(\Fh(z))$ does not depend on $z$ for every Borel function $\Psi$ for which it is defined.
+
+\begin{lemma}[Covariance and variance]\label{lem:cov}
+\begin{enumerate}
+\item[(a)] $\Cov(u(z),u(w))=k(z-w)$ for $z,w\in\C$, where $k(y)=\frac14\Li(e^{-|y|^2})=\frac14\sum_{n\ge1}n^{-2}e^{-n|y|^2}$. Moreover $0\le k(y)\le\frac{\pi^2}{24}e^{-|y|^2}$ and $\int_\C k\dd m=\frac{\pi\zeta(3)}4=\sigma_X^2$.
+\item[(b)] For bounded Borel functions $f,f'$ with compact support put $X_f=\int f\,(u+\frac\gamma2)\dd m$. Then $\Cov(X_f,X_{f'})=\iint f(z)f'(w)k(z-w)\dd m(z)\dd m(w)$. If $|f|\le M$ and $f=0$ outside a Borel set $A$ of finite measure, then $\Var X_f\le M^2m(A)\sigma_X^2$.
+\item[(c)] $V_r=r^2\iint\Delta h(x)\Delta h(x+y/r)k(y)\dd m(x)\dd m(y)$, and $V_r/r^2\to s_h^2>0$ as $r\to\infty$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $\zeta_1,\zeta_2$ be standard complex Gaussian random variables such that $(\zeta_1,\zeta_2)$ is centred circular Gaussian with $|\E\zeta_1\bar\zeta_2|=\rho$. Nazarov and Sodin \cite[Lemma~2.2]{NS11} prove that $\E(\log|\zeta_1|+\frac\gamma2)(\log|\zeta_2|+\frac\gamma2)=\frac14\sum_{\alpha\ge1}\rho^{2\alpha}/\alpha^2$; by Lemma~\ref{lem:gef}(a) this is the covariance of $\log|\zeta_1|$ and $\log|\zeta_2|$. With $\rho=|K(z,w)|=e^{-|z-w|^2/2}$ we get $k$. Since $\Li(x)/x$ is increasing on $(0,1]$, $\Li(x)\le\Li(1)x=\frac{\pi^2}6x$ there. In polar coordinates, $\int k\dd m=\pi\int_0^\infty\frac14\Li(e^{-s})\dd s=\frac\pi4\sum_{n\ge1}n^{-3}$.
+
+(b) $\E(u(z)+\frac\gamma2)^2=k(0)$ is finite and independent of $z$, so Fubini's theorem applies. If $|f|\le M$ and $f=0$ off $A$, then $\Var X_f\le M^2\int_A\int_\C k(z-w)\dd m(w)\dd m(z)=M^2m(A)\sigma_X^2$.
+
+(c) By Lemma~\ref{lem:gef}(b), $X_r=X_{g_r}$; substitute $z=rx$, $w=rx+y$ in (b). For each $y$, $\int\Delta h(x)\Delta h(x+y/r)\dd m(x)\to\|\Delta h\|_{L^2}^2$ as $r\to\infty$, by the uniform continuity of $\Delta h$, and the integral is bounded by $\|\Delta h\|_{L^2}^2$; dominated convergence ($k\in L^1$) gives $V_r/r^2\to\sigma_X^2\|\Delta h\|_{L^2}^2=s_h^2$. If $\Delta h\equiv0$, then $h$ is harmonic with compact support, so $h\equiv0$; hence $s_h>0$.
+\end{proof}
+
+We fix $r_0\ge1$, depending only on $h$, such that
+\begin{equation}\label{eq:r0}
+V_r\ge\tfrac12s_h^2r^2\qquad\text{for all }r\ge r_0 .
+\end{equation}
+By \eqref{eq:variance}, $V_r=4\pi^2r^4\Var n(r,h)=(1+o(1))4\pi^2\sigma^2\|\Delta h\|_{L^2}^2r^2$, in agreement with $\sigma_X=2\pi\sigma$.
+
+\subsection{Gaussian vectors}
+
+\begin{lemma}[Lattice Gram matrices; {\cite[Lemma~3.4(a)]{Iva26}}]\label{lem:gram}
+Let $\ell\ge3$, $y\in\C$, and let $z_1,\dots,z_N$ be distinct points of $y+\ell\Z^2$. The covariance matrix $(K(z_j,z_k))_{j,k}$ of $(\Fh(z_j))_j$ has unit diagonal and all its eigenvalues in $[1-\eps_\ell,1+\eps_\ell]$, where
+\[
+\eps_\ell=\sum_{m\in\Z^2\setminus\{0\}}e^{-\ell^2|m|^2/2}\le4.05\,e^{-\ell^2/2},\qquad\eps_\ell\le\eps_3\le0.045 .
+\]
+\end{lemma}
+
+(In \cite{Iva26} the lattice spacing is denoted by $L$.)
+
+\begin{lemma}[Density bound; cf.\ {\cite[Lemma~3.2]{Iva26}}]\label{lem:density}
+Let $V=(V_1,\dots,V_N)$ be a centred circular Gaussian vector in $\C^N$ whose covariance matrix has unit diagonal and all eigenvalues in $[\nu_-,\nu_+]$, where $\nu_->0$, and let $\zeta_1,\dots,\zeta_N$ be independent standard complex Gaussian random variables. Then for all Borel functions $f_1,\dots,f_N:\C\to[0,+\infty]$,
+\[
+\E\prod_{j=1}^Nf_j(V_j)\le\Bigl(\frac{\nu_+}{\nu_-}\Bigr)^N\prod_{j=1}^N\E f_j(\sqrt{\nu_+}\,\zeta_j).
+\]
+If $\nu_\pm=1\pm x$ with $0\le x\le0.045$, then $(\nu_+/\nu_-)^N\le e^{3xN}$.
+\end{lemma}
+
+\begin{proof}
+The density of $V$ is $\pi^{-N}(\det\Sigma)^{-1}\exp(-v^*\Sigma^{-1}v)\le\pi^{-N}\nu_-^{-N}e^{-|v|^2/\nu_+}$, which is $(\nu_+/\nu_-)^N$ times the density of $(\sqrt{\nu_+}\zeta_j)_j$. This is the proof of \cite[Lemma~3.2]{Iva26}, where $f_j(v)=|v|^{\beta_j}$. Finally $\log\frac{1+x}{1-x}\le\frac{2x}{1-x^2}\le3x$.
+\end{proof}
+
+\begin{lemma}[{\cite[Lemma~2.4]{Iva26}}]\label{lem:phi}
+The function $\phi(x)=\log\Gamma(1+x)+\gamma x$ satisfies $0\le\phi(x)\le\zeta(2)x^2$ for $|x|\le\frac12$.
+\end{lemma}
+
+\begin{lemma}[Maximal correlation; Kolmogorov and Rozanov \cite{KR60}, see {\cite[Lemma~4.3(c)]{Iva26}}]\label{lem:KR}
+Let $(\zeta_1,\zeta_2)$ be a centred circular Gaussian vector with $\E|\zeta_1|^2=\E|\zeta_2|^2=1$ and $\E\zeta_1\bar\zeta_2=c$. Then $|\Cov(\Psi_1(\zeta_1),\Psi_2(\zeta_2))|\le|c|\,(\Var\Psi_1(\zeta_1)\Var\Psi_2(\zeta_2))^{1/2}$ for all Borel functions $\Psi_1,\Psi_2$ with $\Psi_j(\zeta_j)\in L^2$.
+\end{lemma}
+
+\begin{lemma}[Gaussian interpolation; Kahane \cite{Ka86}, Talagrand {\cite[Lemma~1.3.1]{Ta11}}]\label{lem:interp}
+Let $Y^0$ and $Y^1$ be independent centred Gaussian vectors in $\R^n$ with covariance matrices $C^0$ and $C^1$, let $Y_s=\sqrt s\,Y^1+\sqrt{1-s}\,Y^0$ for $s\in[0,1]$, and let $f\in C^2(\R^n)$ be such that $f$ and its partial derivatives of order at most $2$ are bounded by a polynomial. Then $\varphi(s)=\E f(Y_s)$ is continuous on $[0,1]$, differentiable on $(0,1)$, and
+\[
+\varphi'(s)=\frac12\sum_{a,b=1}^n\bigl(C^1_{ab}-C^0_{ab}\bigr)\,\E\,\partial_a\partial_bf(Y_s).
+\]
+\end{lemma}
+
+\begin{proof}
+Continuity follows by dominated convergence. For $0<s<1$, differentiation under the expectation (justified by the polynomial bounds and Gaussian tails) gives $\varphi'(s)=\sum_a\E\,\partial_af(Y_s)\bigl(\frac{Y^1_a}{2\sqrt s}-\frac{Y^0_a}{2\sqrt{1-s}}\bigr)$. Gaussian integration by parts, $\E[W_aH(W)]=\sum_c\E[W_aW_c]\,\E\,\partial_cH(W)$ for a centred Gaussian vector $W$ and $H\in C^1$ with $H,\nabla H$ polynomially bounded, applied to $W=(Y^0,Y^1)$, gives $\E[Y^1_a\partial_af(Y_s)]=\sqrt s\sum_bC^1_{ab}\E\,\partial_a\partial_bf(Y_s)$ and $\E[Y^0_a\partial_af(Y_s)]=\sqrt{1-s}\sum_bC^0_{ab}\E\,\partial_a\partial_bf(Y_s)$.
+\end{proof}
+
+\section{A-priori bounds}\label{sec:apriori}
+
+\subsection{Regularization}
+For $\eps>0$ and $v\in\C$ let
+\[
+\psi_\eps(v)=\frac12\log(|v|^2+\eps^2),\qquad\rho_\eps(v)=\log\Bigl(1+\frac{\eps^2}{|v|^2}\Bigr)\ge0,\qquad\text{so that}\quad\log|v|=\psi_\eps(v)-\frac12\rho_\eps(v).
+\]
+For a bounded Borel function $f$ with compact support put
+\[
+X_f=\int f\Bigl(u+\frac\gamma2\Bigr)\dd m,\qquad R^\eps_f=-\frac12\int f\,\rho_\eps(\Fh)\dd m,\qquad X^\eps_f=\int f\Bigl(\psi_\eps(\Fh)+\frac\gamma2\Bigr)\dd m=X_f-R^\eps_f .
+\]
+The three integrals converge absolutely almost surely, because $\E|u(z)|$, $\E\rho_\eps(\Fh(z))$ and $\E|\psi_\eps(\Fh(z))|$ are finite and do not depend on $z$. By Lemma~\ref{lem:gef}(b), $X_r=X_{g_r}$. Let
+\[
+c_\eps=\E\log\Bigl(1+\frac{\eps^2}{|\zeta|^2}\Bigr)=\E\rho_\eps(\zeta),
+\]
+where $\zeta$ is standard complex Gaussian.
+
+\begin{lemma}[One-site facts]\label{lem:onesite}
+Let $X$ have the exponential law with mean $1$, $0<\eps\le\frac12$ and $0<a\le\frac14$. Then:
+\begin{enumerate}
+\item[(a)] $c_\eps=\E\log(1+\eps^2/X)\le\eps^2(2\log\frac1\eps+2)$;
+\item[(b)] $\E\log^2(1+\eps^2/X)\le5\eps^2$;
+\item[(c)] $\log\E(1+a/X)^{1/2}\le a(\frac12\log\frac1a+2.07)$.
+\end{enumerate}
+Moreover, for every $\eps>0$:
+\begin{enumerate}
+\item[(d)] $|\nabla\psi_\eps(x)|=|x|/(|x|^2+\eps^2)\le1/(2\eps)$ for $x\in\R^2=\C$;
+\item[(e)] $|\psi_\eps(v)|\le|\log\eps|+\frac12\log(1+|v|^2)$ for $v\in\C$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $E_1(b)=\int_b^\infty e^{-x}x^{-1}\dd x$; for $0<b\le1$, $E_1(b)\le\log\frac1b+E_1(1)\le\log\frac1b+0.22$.
+
+(a) On $\{X\ge\eps^2\}$ we have $\log(1+\eps^2/X)\le\eps^2/X$, and on $\{X<\eps^2\}$ we have $1+\eps^2/X\le2\eps^2/X$. Hence $c_\eps\le\eps^2E_1(\eps^2)+\int_0^{\eps^2}\log(2\eps^2/x)\dd x\le\eps^2(2\log\frac1\eps+0.22)+\eps^2(1+\log2)$.
+
+(b) In the same way, the left side is at most $\eps^4\int_{\eps^2}^\infty x^{-2}\dd x+\eps^2\int_0^1\log^2(2/x)\dd x=\eps^2(1+\log^22+2\log2+2)\le4.87\eps^2$.
+
+(c) On $\{X\ge a\}$ use $(1+y)^{1/2}\le1+y/2$, and on $\{X<a\}$ use $(1+a/X)^{1/2}\le(2a/X)^{1/2}$. Then
+\[
+\E(1+a/X)^{1/2}\le e^{-a}+\frac a2E_1(a)+\sqrt{2a}\int_0^ax^{-1/2}\dd x\le1-0.875a+\frac a2\Bigl(\log\frac1a+0.22\Bigr)+2\sqrt2\,a ,
+\]
+since $e^{-a}\le1-a+a^2/2\le1-0.875a$ for $a\le\frac14$. The right side is at most $1+a(\frac12\log\frac1a+2.064)$; take logarithms.
+
+(d) $|x|^2+\eps^2\ge2\eps|x|$.
+
+(e) $\psi_\eps(v)\ge\log\eps$. If $\eps\le1$, then $\psi_\eps(v)\le\frac12\log(1+|v|^2)$; if $\eps>1$, then $|v|^2+\eps^2\le\eps^2(1+|v|^2)$.
+\end{proof}
+
+\subsection{Exponential moments}
+
+\begin{lemma}[Jensen's inequality over a lattice cell; cf.\ {\cite[Lemma~3.1]{Iva26}}]\label{lem:jensen}
+Let $f$ be a bounded Borel function with compact support, let $\Psi:\C\to[-\infty,+\infty)$ be a Borel function that is finite on $\C\setminus\{0\}$, assume that $\int|f||\Psi(\Fh)|\dd m<\infty$ almost surely, and put $Y=\int f\,\Psi(\Fh)\dd m$. Then for every $\ell>0$ and $\theta\in\R$,
+\[
+\E e^{\theta Y}\le\sup_{y\in[0,\ell)^2}\E\exp\Bigl(\theta\ell^2\sum_{k\in\Z^2}f(y+\ell k)\,\Psi\bigl(\Fh(y+\ell k)\bigr)\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $Q=[0,\ell)^2$ and $S(y)=\sum_kf(y+\ell k)\Psi(\Fh(y+\ell k))$, a sum with finitely many non-zero terms. Almost surely $F\not\equiv0$ has countably many zeros, so $S(y)$ is finite for all $y\in Q$ outside a countable set. Since $\C$ is the disjoint union of the cells $Q+\ell k$, we have $\int_Q|S|\dd m\le\int|f||\Psi(\Fh)|\dd m<\infty$ and $Y=\int_QS\dd m$. Thus $\theta Y$ is the mean of $\theta\ell^2S$ with respect to the probability measure $\ell^{-2}m|_Q$, and Jensen's inequality for $\exp$ gives $e^{\theta Y}\le\ell^{-2}\int_Qe^{\theta\ell^2S(y)}\dd m(y)$. Take expectations and use Tonelli's theorem; $(y,\omega)\mapsto S(y)$ is jointly measurable because $\Fh$ is continuous.
+\end{proof}
+
+\begin{lemma}[A-priori exponential moments]\label{lem:apriori}
+Let $f$ be a Borel function with $|f|\le M$ that vanishes outside a bounded Borel set $A$, let $\ell\ge3$ and $N=N_\ell(A)$.
+\begin{enumerate}
+\item[(a)] If $|\theta|\ell^2M\le\frac12$, then $\log\E e^{\theta X_f}\le N\bigl[3\eps_\ell+\frac{\zeta(2)}4\theta^2\ell^4M^2+\frac{\eps_\ell}2|\theta|\ell^2M\bigr]$.
+\item[(b)] If $0<\eps\le\frac12$ and $|\theta|\ell^2M\le1$, then $\log\E e^{\theta R^\eps_f}\le N\bigl[3\eps_\ell+|\theta|\ell^2M\eps^2(\log\frac1\eps+2.1)\bigr]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Apply Lemma~\ref{lem:jensen} with $\Psi=\log|\cdot|+\frac\gamma2$. Fix $y$, let $z_1,\dots,z_n$ ($n\le N$) be the points of $A\cap(y+\ell\Z^2)$, and put $V_j=\Fh(z_j)$ and $\beta_j=\theta\ell^2f(z_j)\in[-\frac12,\frac12]$. By Lemmas~\ref{lem:gram} and~\ref{lem:density} with $f_j(v)=|v|^{\beta_j}$, $\nu_\pm=1\pm\eps_\ell$, and by Lemma~\ref{lem:gef}(a),
+\[
+\E\exp\Bigl(\sum_j\beta_j\Bigl(\log|V_j|+\frac\gamma2\Bigr)\Bigr)\le e^{3\eps_\ell n}\prod_j\nu_+^{\beta_j/2}\,\Gamma\Bigl(1+\frac{\beta_j}2\Bigr)e^{\gamma\beta_j/2}=e^{3\eps_\ell n}\exp\sum_j\Bigl[\phi\Bigl(\frac{\beta_j}2\Bigr)+\frac{\beta_j}2\log\nu_+\Bigr].
+\]
+By Lemma~\ref{lem:phi}, $\phi(\beta_j/2)\le\frac{\zeta(2)}4\beta_j^2\le\frac{\zeta(2)}4\theta^2\ell^4M^2$, and $\frac{\beta_j}2\log\nu_+\le\frac{|\beta_j|}2\eps_\ell$. Since the bracket in (a) is non-negative and $n\le N$, (a) follows.
+
+(b) Apply Lemma~\ref{lem:jensen} with $\Psi=-\frac12\rho_\eps$. With $b_j=-\theta\ell^2f(z_j)/2\in[-\frac12,\frac12]$, Lemma~\ref{lem:density} gives $\E\exp\sum_jb_j\rho_\eps(V_j)\le e^{3\eps_\ell n}\prod_j\E e^{b_j\rho_\eps(\sqrt{\nu_+}\zeta)}$. If $b_j\le0$ the factor is at most $1$. Let $0<b_j\le\frac12$. The function $b\mapsto\log\E e^{b\rho}$ is convex and vanishes at $0$, so $\log\E e^{b_j\rho}\le2b_j\log\E e^{\rho/2}$. Moreover $\rho_\eps(\sqrt{\nu_+}\zeta)=\log(1+a/|\zeta|^2)$ with $a=\eps^2/\nu_+\le\eps^2\le\frac14$. By Lemma~\ref{lem:onesite}(c), and since $a\log\frac1a$ is increasing on $(0,e^{-1})$,
+\[
+\log\E e^{b_j\rho_\eps(\sqrt{\nu_+}\zeta)}\le b_j\Bigl(a\log\frac1a+4.14a\Bigr)\le2b_j\eps^2\Bigl(\log\frac1\eps+2.07\Bigr)\le|\theta|\ell^2M\eps^2\Bigl(\log\frac1\eps+2.07\Bigr).\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Variances and means]\label{lem:var}
+Let $f$ be a Borel function with $|f|\le M$ that vanishes outside a bounded Borel set $A$, and let $0<\eps\le\frac12$. Then
+\begin{enumerate}
+\item[(a)] $\Var X_f\le M^2m(A)\sigma_X^2$ and $\E X_f=0$;
+\item[(b)] $\Var R^\eps_f\le\frac{5\pi}2M^2m(A)\eps^2\le8M^2m(A)\eps^2$;
+\item[(c)] $\E R^\eps_f=-\frac{c_\eps}2\int f\dd m$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) is Lemma~\ref{lem:cov}(b) and Lemma~\ref{lem:gef}(a). (b) $\Var R^\eps_f=\frac14\iint f(z)f(w)\Cov(\rho_\eps(\Fh(z)),\rho_\eps(\Fh(w)))\dd m(z)\dd m(w)$. By Lemma~\ref{lem:KR} and Lemma~\ref{lem:onesite}(b) the covariance is at most $5\eps^2e^{-|z-w|^2/2}$ in absolute value, and $\int e^{-|y|^2/2}\dd m(y)=2\pi$. (c) follows from Fubini's theorem.
+\end{proof}
+
+\begin{lemma}[Cubic Taylor remainder]\label{lem:taylor}
+Let $Y$ be a real random variable with $\E e^{a|Y|}\le c$ for some $a>0$, so that $c\ge1$, and let $\Lambda(\mu)=\log\E e^{\mu Y}$. Then for $|\mu|\le a/4$,
+\[
+\Bigl|\Lambda(\mu)-\mu\,\E Y-\frac{\mu^2}2\Var Y\Bigr|\le4.3\,c^{5/4}\Bigl(\frac{|\mu|}a\Bigr)^3 .
+\]
+\end{lemma}
+
+\begin{proof}
+$\Lambda$ is smooth on $(-a,a)$, and $\Lambda'''(\mu)$ is the third central moment of $Y$ under the tilted law $\Prob_\mu$, $d\Prob_\mu\propto e^{\mu Y}d\Prob$; hence $|\Lambda'''(\mu)|\le8\,\E_\mu|Y|^3$. For $|\mu|\le a/4$ we have $\E|Y|^3e^{\mu Y}\le\sup_{x\ge0}x^3e^{-3ax/4}\cdot\E e^{a|Y|}\le(\frac4{ae})^3c$ and, by Jensen's inequality twice, $\E e^{\mu Y}\ge e^{\mu\E Y}\ge e^{-\frac a4\E|Y|}\ge c^{-1/4}$. So $|\Lambda'''|\le8(\frac4e)^3c^{5/4}a^{-3}\le25.5\,c^{5/4}a^{-3}$ on $[-\frac a4,\frac a4]$. Taylor's formula with $\Lambda(0)=0$, $\Lambda'(0)=\E Y$, $\Lambda''(0)=\Var Y$ and Lagrange remainder gives the claim, since $25.5/6\le4.3$.
+\end{proof}
+
+%%SECTION4%%
 
 \end{document}
