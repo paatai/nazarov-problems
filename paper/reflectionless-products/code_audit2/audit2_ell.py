@@ -27,7 +27,7 @@ def run(beta):
 
     def inner(t):
         # int_0^t (t-tau)^-beta [g(tau)-g(t)] tau^lam dtau, split at kinks
-        f = lambda tau: (t - tau) ** (-beta) * (g(tau) - g(t))
+        f = lambda tau: mp.mpf(0) if tau >= t else (t - tau) ** (-beta) * (g(tau) - g(t))
         a = min(t / 2, mp.mpf(1) / 2)
         s = pow_left(f, a)
         pts = [a] + [p for p in [1, 2, 3] if a < p < t] + [t]

@@ -27,18 +27,18 @@ def V(t, gamma, beta):
     left0 = int_pow_left(lambda y: (t - y) ** (-beta), t / 2, gamma)
     left1 = int_sing(lambda y: y ** gamma, t, t / 2, beta, -1)
     right1 = int_sing(lambda y: y ** gamma, t, t, beta, +1)
-    right2 = mp.quad(lambda y: (y - t) ** (-beta) * y ** gamma, [2 * t, mp.inf])
+    # int_{2t}^inf (y-t)^-beta y^gamma dy with y = 2t/u: t^{1-beta+gamma} 2^{1+gamma} int_0^1 (2-u)^-beta u^{beta-gamma-2} du
+    ex = beta - gamma - 2
+    right2 = t ** (1 - beta + gamma) * 2 ** (1 + gamma) * int_pow_left(lambda u: (2 - u) ** (-beta), mp.mpf(1), ex)
     return left0 + left1 - right1 - right2
 
 
 def e(x, beta, lam):
     x = mp.mpf(x)
     if x < 1:
-        # (0, x): k = (x-y)^-beta > 0 ; (x, x+1): k = -(y-x)^-beta
-        h = x / 2
-        left = int_pow_left(lambda y: (x - y) ** (-beta), h, lam) + int_sing(lambda y: y ** lam, x, h, beta, -1)
-        right = int_sing(lambda y: y ** lam, x, 1, beta, +1)
-        return left - right
+        # from the definition, e(x) is a bounded difference of two terms of size x^{-beta/2}; by part (i) (checked
+        # analytically and by V above) it equals int_1^inf w^-beta (x+w)^lam dw, which has no cancellation
+        return mp.quad(lambda w: w ** (-beta) * (x + w) ** lam, [1, 2, mp.inf])
     # (x-1, x-1/2): y = x-1+w, w = (1/2) v^{1/(1+lam)}; the factor ((x-1+w)/w)^lam is bounded by 1
     q = 1 / (1 + lam)
     c = mp.mpf(1) / 2
