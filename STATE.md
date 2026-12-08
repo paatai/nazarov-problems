@@ -341,7 +341,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   list examples; the completeness 'conjecture' was the catalogue's inference.) Blind (07:55 PT): H1–H7 VALID (rigidity even without the moment
   condition). Hostile (08:09 PT): nothing invalid (wording fixes; attribute Props 4.1, 5.1 to JN II). **VERIFIED → N060 PARTIAL (modest).** Catalogue
   wording corrected. Paper drafted (09:33 PT; 20 pp.; md5 690cad7f… / dfa7fc12…); paper audit 2 (10:00 PT): PASS WITH FIXES (§1.2 wording on
-  the niceness bound); audit 1 (10:05 PT): PASS WITH FIXES (F1–F3); revision 1 (writer bc-a9f3581d…) running.
+  the niceness bound); audit 1 (10:05 PT): PASS WITH FIXES (F1–F3); revision 1 done (10:14 PT; md5 e3580919… / 3df94d5b…;
+  audited draft = commit ce28f89); confirmations by both auditors running.
 - flotation-homothety (P144-Q1 / N123): constructor A done (07:18 PT; unaudited): no counterexample; Theorem 9 — C² limits (C²_+) of symmetric solutions
   with D → 1/2 are ellipses, so the continuation route fails (obstruction k(x) = k(x*), k(x)k(x*) = c^{−4}); gap: Lemma L* (local rigidity uniform in D).
   Hostile (07:47 PT): no gap; Theorem 9 valid (Lemma 8 unnecessary); fixes F1–F3; Thm 9 / Cor. 10 new AFAWCT (Prop. 2 = Zawalski 2025; cite Meyer–Reisner,
