@@ -1,0 +1,5 @@
+Paper audit 1 v2: reruns of code/ in a fresh /tmp copy (2 threads, nice 10, timeout 600)
+check_spiral.py: output md5 d09de63d90b658fe9cae70887e9e658b, identical to committed code/check_spiral.txt; real	0m23.191s
+check_constants.py: output md5 a81b5d1ed08a588305664a84785ce0b1, identical to committed code/check_constants.txt; real	0m1.088s
+sim_flow.py 200000 200000 (reduced; committed run used 8e6 curves): sim_flow_small.txt; real	0m44.832s
+check_grid.py 100000 (reduced; committed run used 1e6 samples): check_grid_small.txt; real	1m32.603s

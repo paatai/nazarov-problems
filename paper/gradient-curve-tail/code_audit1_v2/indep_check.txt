@@ -1,0 +1,29 @@
+1. Model function at L = 1e12 (window |s - s0| <= 12, quadrature in theta)
+  near outer end  theta=   1093303.4 y=-0.5: <X,t0>/v = 1.0000003, <X,n0> = -1.0000001
+  near outer end  theta=   1093303.4 y=+0.0: <X,t0>/v = 1.0, <X,n0> = 4.2148821e-26
+  near outer end  theta=   1093303.4 y=+0.5: <X,t0>/v = 0.99999973, <X,n0> = 0.99999986
+  middle          theta=   546950.53 y=-0.5: <X,t0>/v = 1.0000005, <X,n0> = -1.0000003
+  middle          theta=   546950.53 y=+0.0: <X,t0>/v = 1.0, <X,n0> = 3.3663574e-25
+  middle          theta=   546950.53 y=+0.5: <X,t0>/v = 0.99999945, <X,n0> = 0.99999973
+  near inner end  theta=   598.25382 y=-0.5: <X,t0>/v = 1.0007263, <X,n0> = -1.0002499
+  near inner end  theta=   598.25382 y=+0.0: <X,t0>/v = 1.0000009, <X,n0> = -1.8319945e-15
+  near inner end  theta=   598.25382 y=+0.5: <X,t0>/v = 0.99927656, <X,n0> = 0.99975037
+  (<X,n0> > 0 at y = +1/2 and < 0 at y = -1/2: X points OUT of the strip across its long sides.)
+
+2. Constants
+  Lemma 6.6 integral: 1.339669172 (<= 1.4)
+  Lemma 6.8 integral: 4.115214906 (<= 4.12)
+  Lemma 6.8: (4.12/51.2 + 1/20)/2.2 = 0.059303977
+  Lemma 6.9: argmax G = 1.2492036, max G = 3.63500641, sums 27.93394 (<= 28), 76.579 (<= 77)
+  Remark 6.12: J^tr in [1.243376, 2.506754], |J| >= 1.23998 (>= 1.23)
+  Remark 6.12: min Re(e^zeta/J) over the grid = 0.394418 (>= 0.389)
+  Remark 6.12: |v + Xi| <= 1.107 v + e^(0.02 - 1/2)/1.23 = 0.514146 (<= 0.52), at C = 1, v <= 0.01
+  Remark 6.12: perturbation 1.22/(1.229*20) v = 0.0496338 v (<= 0.05 v)
+  Remark 6.12: 1.22*0.3 = 0.366 < 0.389, so the bound is negative when v < 0.3 e^(-C^2/2)
+  Remark 6.13: 2/(0.9/(1+kb/2)) = 2.22444 ('about 2.23'), length factor 1 - kb/2 = 0.999 ('about 0.99')
+  Section 1.3: at v = (gL)^(-1/2), (6L/v)/(v g L^2/pi) = 6 pi = 18.8496 (the two costs are of the same order, not equal)
+  Section 1.3: optimal v = sqrt(6 pi)(gL)^(-1/2) would give total 2 sqrt(6/pi) = 2.76395 times sqrt(g) L^(3/2), vs 6 + 1/pi = 6.31831
+  Theorem D: log L <= 27.6310225301 <= 27.6310226159; ratio 1.02573138, 4th root 1.006371688
+  Theorem D: 4(6+1/pi)*1.0064*(1+2.2e-6) = 25.43504423
+  Corollary 1.1: 26 R1^1.5 (log R1)^0.25 / (2^1.5 (log 2)^0.25) = 8.1146132e+18
+  Theorem D: 2(lambda(L) - R) >= 2 sqrt R - pi sqrt(L)/g - 4g - 1 = 1115342.2 > 0 at R = 5e11

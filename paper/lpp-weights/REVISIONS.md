@@ -167,3 +167,133 @@ Page count of the revised `main.pdf`: 21.
 
 ## Author line (owner's instruction, 2026-12-06)
 - The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.
+
+# Version 2, revision 1
+
+Response to the two paper audits of version 2: `AUDIT_paper_1_v2.md` (md5 2a01ba28486d4133db0a36f7f04a9557; PASS, no required
+fix, optional suggestions 1–4) and `AUDIT_paper_2_v2.md` (md5 7b205c52ad3d756b4b17c1068159c545; PASS WITH FIXES, required fixes
+R1 and R2, optional suggestions O1–O7). Everything above this part is the unchanged record of version 1.
+
+- Audited version (version 2, commit 195c487c): `main.tex` md5 `3161a08918954b1e80164f5a5629a9fb` (1067 lines, 128515 bytes);
+  `main.pdf` md5 `d6f6046ef005c941335ff42a36d96f8c` (29 pp., 525702 bytes).
+- Revised version (version 2, revision 1): `main.tex` md5 `39ba4b9f73f7f3e5a964c354cc27fd31` (1068 lines, 128910 bytes);
+  `main.pdf` md5 `8fff42deae9971d8d78b3a49327c06d4` (**29 pp.**, 525980 bytes).
+- No theorem statement, proof, constant or rate changed, and the numbering is unchanged. The changes are the two required wording
+  fixes, four wording corrections or clarifications, and one preamble line that removes the typesetting engine's banner from the PDF.
+- "Old l." refers to the audited `main.tex`, "new l." to the revised one; pages refer to the revised `main.pdf`. One preamble line
+  was inserted after old l. 9, so every line after old l. 9 moves down by exactly one; no other change adds or removes a line.
+
+## Required fixes (audit 2)
+
+### R1 — abstract, "Conversely" sentence: restore E|ω₀| < ∞
+- Old l. 58 → new l. 59 (abstract, p. 1). The auditor's exact text. The sentence, in full:
+  - Old: `Conversely, if $\E e^{t\omega_0^+}=\infty$ for every $t>0$, a few large weights (one for paths of length $n$, and $d-1$ for paths from the origin to a point) force a unique maximal path with probability $e^{-o(n)}$ along a subsequence, so both statements fail for every rate.`
+  - New: `Conversely, if $\E|\omega_0|<\infty$ and $\E e^{t\omega_0^+}=\infty$ for every $t>0$, a few large weights (one for paths of length $n$, and $d-1$ for paths from the origin to a point) force a unique maximal path with probability $e^{-o(n)}$ along a subsequence, so both statements fail for every rate.`
+
+### R2 — Remark 9.14: label the sketch as a sketch
+- Old l. 856–857 → new l. 857–858 (Remark 9.14, p. 25). The auditor's exact texts.
+  - Old l. 856: `\begin{remark}[a variant]\label{rem:variant}`
+  - New l. 857: `\begin{remark}[a variant; sketch]\label{rem:variant}`
+  - Old (end of l. 857): `We do not give the details.`
+  - New (end of l. 858): `This is only a sketch; we do not give the details, and nothing else in the paper depends on this remark.`
+- Remark 9.14 is not referenced anywhere else in the paper.
+
+## Optional suggestions adopted
+
+### Audit 1, suggestion 1 — Remark 9.14: chords of one type
+- The first half (the word "sketch" in the title, proposed as `[a variant, sketched]`) is covered by R2, whose required wording
+  `[a variant; sketch]` is used.
+- Second half: old l. 857 → new l. 858 (p. 25). The auditor's exact text.
+  - Old: `using only chords whose heights are multiples of $4$, along the following lines.`
+  - New: `using only chords of one type whose heights are multiples of $4$, along the following lines.`
+- Reason: the last step of the sketch uses a laminar family, and a lower and an upper chord whose heights are distinct elements of
+  4ℤ can cross (the auditor's example: the profile 0,1,2,3,4,3,2,1,0,1,2,3,4 with the lower chord (0,8) and the upper chord
+  (4,12)). The route that the remark records, that of blind reconstruction B, also uses excursions of one type at heights in 4ℤ
+  (`targets/lpp-weights/blind_reconstruction_B.md`, §3.1 and §8), and the remark's second sentence was already about chords of the
+  same type.
+
+### Audit 1, suggestion 2 — §1.3, paragraph "The lower tail"
+- Old l. 129 → new l. 130 (p. 3). The auditor's exact text. The sentence, in full:
+  - Old: `Given the weights on $\pi$, each family beats a typical portion of $\pi$ with probability at least $1-e^{-1}$, and this uses the lower tail only through Markov's inequality for the deficits $(-K-\omega_z)^+$ below a level $-K$; portions that are not typical are rare.`
+  - New: `Given the weights on $\pi$, each family beats a typical portion of $\pi$ with probability at least $1-e^{-1}$, and, beyond the finiteness of $\E\omega_0$ and $\Delta$, this uses the lower tail only through Markov's inequality for the deficits $(-K-\omega_z)^+$ below a level $-K$; portions that are not typical are rare.`
+- This aligns the introduction with Remark 9.10.
+
+### Audit 1, suggestion 4 — PDF metadata: suppress the engine banner
+- Inserted after old l. 9 (the `\hypersetup` line) as new l. 10. The auditor's exact text:
+  `\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi`
+- Effect: the PDF no longer contains the `PTEX.Fullbanner` key (no `PTEX` key at all), and `pdfinfo` reports "Custom Metadata: no".
+  Title, Author ("Curated by Paata Ivanisvili") and the empty Creator and Producer are unchanged. Other papers of the repository use
+  the same line (e.g. `paper/saw-maximal-paths`, `paper/basin-tails`).
+
+### Audit 2, O3 — l. 92: the results that Theorem 1.1 follows from
+- Old l. 92 → new l. 93 (p. 2). **Equivalent wording, not the auditor's exact text.**
+  - Old: `Theorem~\ref{thm:main} follows from the three results below. The first one assumes two-sided exponential moments.`
+  - New: `Theorem~\ref{thm:main} follows from the second and the third of the three results below, Proposition~\ref{prop:B} and Theorem~\ref{thm:C}. The first one assumes two-sided exponential moments.`
+  - The auditor's text, not used verbatim: `Theorem~\ref{thm:main} follows from Theorem~\ref{thm:C} and Proposition~\ref{prop:B} below; Theorem~\ref{thm:A}, the special case of Theorem~\ref{thm:C} with two-sided exponential moments, is proved first.`
+- Reason for the deviation: the sentences that follow ("The first one assumes …", "The second result shows …" before Proposition B,
+  "The third result shows …" before Theorem C) refer to "the three results below", and new l. 128 (old l. 127) already says that
+  Theorem A is the special case of Theorem C and is proved first. The new wording makes the auditor's point (Theorem 1.1 needs only
+  Proposition B and Theorem C) without breaking these references or repeating l. 128.
+
+### Audit 2, O4 — §11, after Question 11.1: where E ω₀⁻ < ∞ is used
+- Old l. 991 → new l. 992 (p. 28), with the auditor's text inserted after "in Lemma~\ref{lem:family},":
+  - Old: `Our proofs of them use $\E\omega_0^-<\infty$ in Lemma~\ref{lem:family}, and through the finiteness of $\E\omega_0$ and $\Delta$ (Remark~\ref{rem:family}).`
+  - New: `Our proofs of them use $\E\omega_0^-<\infty$ in Lemma~\ref{lem:family}, in Lemma~\ref{lem:sparse} (through the last statement of Lemma~\ref{lem:chernoff}), and through the finiteness of $\E\omega_0$ and $\Delta$ (Remark~\ref{rem:family}).`
+- This now matches Remark 9.10.
+
+### Audit 2, O7 — `STATUS.md` only
+- In `STATUS.md`, part "Version 2", section "Version 2: what changed and where": the preamble line range "24–32" is corrected to
+  "30–38", and the abstract item now also records that the version-1 sentence "Hence polynomial moment assumptions do not suffice if
+  the exponential rate is kept." was removed and that version 2 had dropped E|ω₀| < ∞ from the "Conversely" sentence (restored by
+  R1). The paper is not affected.
+
+## Optional suggestions not adopted
+- Audit 1, suggestion 3 (cite the 2025 and 2026 preprints on corner paths at l. 149, with two new bibliography items): new
+  related-work content and new references, not a correction or clarification; the auditor confirms that the novelty claim stands.
+- Audit 2, O1 (make Remark 7.2 a proposition): a structural relabelling (the argument would have to be split into statement and
+  proof, and every reference renamed), not a correction; the number 7.2 would stay the same.
+- Audit 2, O2 (a remark that (M) and (M′) fail for integrable laws without an exponential upper moment, so that Theorems 9.11 and
+  9.13 are sharp): adds a new mathematical statement, outside the scope of this revision.
+- Audit 2, O5 (cite Hambly–Martin 2007 and Fukushima–Junk 2022): new references, not a correction or clarification.
+- Audit 2, O6 (restore "Hence polynomial moment assumptions do not suffice if the exponential rate is kept." in the abstract): adds
+  content rather than correcting it; the audit says that its removal loses nothing essential, and §1.3 (new l. 116) already says
+  that, if the exponential rate is kept, the moment assumptions cannot be polynomial moments.
+
+## Build and checks
+- Four pdflatex passes (`-interaction=nonstopmode -halt-on-error`) at `nice -n 10`, on two cores, in a fresh directory in /tmp;
+  only `main.pdf` was copied back, and there are no auxiliary files in the paper directory. The log has no warning, no undefined
+  reference or citation, no overfull or underfull box (none at all, so none above 10pt) and no rerun request. The `.aux` file is the
+  same after passes 2, 3 and 4, and the terminal outputs of passes 3 and 4 are identical.
+- **29 pages**, as before. `pdfinfo`: Title = the paper's title, Author "Curated by Paata Ivanisvili", Creator and Producer empty, no
+  metadata stream, "Custom Metadata: no"; the file contains no `PTEX` key.
+- Numbering: the 74 labels of the new `.aux` file have the same numbers and the same pages as in a fresh build of the audited
+  `main.tex` (Remarks 7.2 and 9.14, Question 11.1 and Tables 1–4 included). Only the contents of pp. 1–6 and 25–28 change (the
+  edited passages and their reflow); every table and the acknowledgment stay on their pages.
+- `pdftotext` contains every new passage above, on pp. 1, 2, 3, 25 and 28.
+- Name scan (case-insensitive; `main.tex`, the text and the decompressed streams of `main.pdf`, `STATUS.md`, `REVISIONS.md`,
+  `code/`): the only mention of software tools is the mandated acknowledgment line (new l. 1006, p. 28). There is no company name
+  in any of them, and no e-mail address in `main.tex`, the text of `main.pdf`, `STATUS.md`, `REVISIONS.md` or `code/`. The author
+  line and `pdfauthor` are unchanged ("Curated by Paata Ivanisvili"). The font programs embedded in `main.pdf` carry their usual
+  copyright notices; one of them (the standard font of the itemize bullets, embedded identically in version 1 and in the audited
+  version 2) contains its designer's address. This is not text of the paper.
+
+## Code rerun
+All commands of `code/RUNS.txt` were rerun on copies of the scripts in /tmp (cores 0 and 1, `nice -n 10`, each command wrapped in
+`timeout 600`, no byte-code written). Every stored output was reproduced **byte for byte**; `code/` is unchanged.
+
+| command | runtime | result |
+|---|---|---|
+| `lower_tail.py validate` | 0.5 s | identical to `lower_tail_validate.txt` (900 boxes, 0 mismatches in C and MT) |
+| `lower_tail.py heavy15,heavy11,bern 50,100,200,400 4000 2027` | 45.5 s | identical to `lower_tail_output.txt` (Table 4) |
+| `count_paths.py validate` | 0.7 s | identical to `validate_output.txt` (2100 boxes, 0 mismatches) |
+| `propB_mechanism.py` | 5.0 s | identical to `propB_output.txt` (Table 3) |
+| `count_paths.py bern,…,poly3 50,100,200,400 4000 2026` | 81.4 s | identical to `counts_output.txt` (Table 1) |
+| `surgery_check.py` none 5000, nog3 2000, sep2 2000, boxR 5000 (seed 2026) | 210 s in total | identical to `surgery_output.txt` (Table 2; 30000 instances, Σ\|S\| = 47053, 0 violations) |
+
+## Files (version 2, revision 1)
+| File | Audited (version 2) | Revised (revision 1) |
+|---|---|---|
+| `main.tex` | `3161a08918954b1e80164f5a5629a9fb` | `39ba4b9f73f7f3e5a964c354cc27fd31` |
+| `main.pdf` | `d6f6046ef005c941335ff42a36d96f8c` (29 pp.) | `8fff42deae9971d8d78b3a49327c06d4` (29 pp.) |
+| `STATUS.md` | part "Version 2" as audited | part "Version 2" updated (revision 1); the version-1 part is unchanged |
+| `code/` (11 files) | — | unchanged |

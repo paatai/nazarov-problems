@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 15:12 PT (= 23:12 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 15:14 PT (= 23:14 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -536,7 +536,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Blind B level 1 (13:33 PT): H1–H4 all VALID (incl. A's Lemma 5.1, Prop 5.2; own cost bound giving 25.435 < 26). **VERIFIED (second pass;
   13:34 PT): RS′ and Λ(R) ≤ 26R^{3/2}(log R)^{1/4}. N064 stays PARTIAL (stronger).** Paper v2 drafted (14:47 PT; 23 pp., v1 13 pp.; md5 1d483bff… /
   d0a00d64…; commit 59151efa; Theorem D in a new Section 6; flagged: Lemma 6.8, Remark 6.12 (0.52 vs audited 1.79), Lemmas 6.4, 6.5(c), 6.9, Section 8's
-  α ≤ 1 heuristic); v2 paper audits 1 (bc-03e85b52…) and 2 (bc-2b07f959…) running.
+  α ≤ 1 heuristic); v2 paper audit 2 (bc-2b07f959…) running; v2 paper audit 1 (15:14 PT; AUDIT_paper_1_v2.md): PASS WITH FIXES, 1 required (l. 596:
+  X points "out of" the strip, not "into"); Remark 6.12's 0.52 holds rigorously; 6 optional.
 - gef-deviations / N078: sharp log-asymptotics of huge deviations at polynomial scales t = r^β, β > 2 (lower bound by re-centred overcrowding);
   constructor B done (12:25 PT; unaudited; commit ab95bb4, md5 090cfd3f…): Thm B1 (uniform in r ≥ 1 as λ/r² → ∞, continuous h), Thm B4 (rate
   log log Q/log Q), Cor B2 (the target), Cor B3 (t = cr³: (c²/2M²) log c as c → ∞); Lemma U (overcrowding upper bound proved from scratch;
@@ -573,8 +574,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   laws). Recorded 13:40 PT (29a7028); README: 40 solved in repo. Paper v2 drafted (14:27 PT; 29 pp., v1 21 pp.; md5 3161a089… / d6f6046e…;
   commit 195c487c; Theorem 1.1 = iff exponential upper tail; Theorem C; Section 9 = (M), (M′); flagged: Remark 7.2(a) without moment assumption,
   7.2(b), Section 9 write-up, Remark 9.14 sketch, Nakajima/novelty wording, Table 4); v2 paper audit 2 (15:00 PT; AUDIT_paper_2_v2.md): PASS WITH
-  FIXES, 2 required (abstract's "Conversely" sentence must restore "E|ω₀| < ∞ and"; Remark 9.14 labelled a sketch); v2 revision 1 (bc-3f346061…)
-  running, then confirmations by both v2 auditors; v2 paper audit 1
+  FIXES, 2 required (abstract's "Conversely" sentence must restore "E|ω₀| < ∞ and"; Remark 9.14 labelled a sketch); v2 revision 1 done (15:14 PT;
+  md5 39ba4b9f… / 8fff42de…; 29 pp.; R1, R2 verbatim; code reproduced); confirmations by both v2 auditors running; v2 paper audit 1
   (14:56 PT; AUDIT_paper_1_v2.md): PASS, 0 required fixes (4 optional; Table 4's 60 entries reproduced).
 - Tier B launched 13:10 PT (~3 h, all STILL OPEN): N231 natural uniformly bounded version (constructor_B_N231.md; bc-fe5374ab…; done 13:44 PT, commit
   80a14858: ANSWER YES — Thm 1 boundary spectra a.e. in one countable set (squares + fibrewise F. and M. Riesz), Thm A (AP at every z ∈ 𝔻), Thm A′/B

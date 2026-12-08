@@ -57,10 +57,12 @@ hypothesis of the map principle stated explicitly), F-4 (§6, V defined with R :
 
 # Version 2
 
-**Version 2: awaiting two independent paper audits.**
+**Version 2, revision 1 — awaiting confirmation by both paper auditors.**
 
-- Files: `main.tex` md5 3161a08918954b1e80164f5a5629a9fb (1067 lines); `main.pdf` md5 d6f6046ef005c941335ff42a36d96f8c; **29 pp.**
-  (version 1: 21 pp.).
+- Files (version 2, revision 1): `main.tex` md5 39ba4b9f73f7f3e5a964c354cc27fd31 (1068 lines); `main.pdf` md5
+  8fff42deae9971d8d78b3a49327c06d4; **29 pp.** Version 2 as audited (commit 195c487c): `main.tex` md5
+  3161a08918954b1e80164f5a5629a9fb (1067 lines), `main.pdf` md5 d6f6046ef005c941335ff42a36d96f8c, 29 pp. (version 1: 21 pp.).
+  Revision 1 is described in the part "Version 2, revision 1" below and, item by item, in `REVISIONS.md`.
 - Version 1 (FINAL) is commit 724d6d11: `main.tex` md5 a5e1db004bfacedaca184ed9fbf4efac, `main.pdf` md5
   c5cb17c011be7647bf805846a5a333cc, 21 pp. `AUDIT_paper_1.md`, `AUDIT_paper_2.md` and `REVISIONS.md` are unchanged and refer to
   version 1.
@@ -82,12 +84,15 @@ hypothesis of the map principle stated explicitly), F-4 (§6, V defined with R :
   part (Question 11.3).
 
 ## Version 2: what changed and where
-Line numbers refer to version 2 of `main.tex`. The statements of Theorem A and Proposition B, Sections 2, 4 and 8, Tables 1–3 and
-the bibliography (except [Nak]) are unchanged.
-- Preamble (l. 7–9, 24–32, 51): `placeins`; `pdfcreator={},pdfproducer={}`; macros `\cC`, `\cR`, `\cW`, `\cZ`; the author line.
+Line numbers refer to version 2 of `main.tex` as audited (md5 3161a08918954b1e80164f5a5629a9fb); in revision 1 every line after
+l. 9 moves down by one. The statements of Theorem A and Proposition B, Sections 2, 4 and 8, Tables 1–3 and the bibliography
+(except [Nak]) are unchanged.
+- Preamble (l. 7–9, 30–38, 51): `placeins`; `pdfcreator={},pdfproducer={}`; macros `\cC`, `\cR`, `\cW`, `\cZ`; the author line.
 - Abstract (l. 57–59): the main result is now the equivalence for integrable laws. Two new sentences describe Theorems 9.11 and 9.13
   and their mechanism. The sentence "Whether the lower exponential moment is needed remains open; we isolate the missing lemma." is
-  removed.
+  removed, and so is the sentence "Hence polynomial moment assumptions do not suffice if the exponential rate is kept." The
+  hypothesis E\|ω₀\| < ∞ was dropped from the "Conversely" sentence (version 1: "Conversely, if E\|ω₀\| < ∞ but E e^{tω₀⁺} = ∞
+  …"); revision 1 restores it (audit 2, R1).
 - §1.3 (l. 86–129): Theorem 1.1 (the equivalence) replaces Corollary 1.1, without its hypothesis E e^{tω₀⁻} < ∞, and is proved
   from Theorem C and Proposition B (l. 123–125). Theorem C (l. 119–121) is new. The paragraph "The lower tail" (l. 129) replaces the
   version-1 paragraph on the lower exponential moment and outlines Section 9.
@@ -144,7 +149,7 @@ the same constants, chosen in the same order.
 | Remark 7.2 | (a) (M) ⇒ (T2) for every purely atomic, non-degenerate law; (b) (T2) + (M′) ⇒ (T1) | version 1 Remark 10.2 (there (a) assumed E e^{t₀ω₀⁺} < ∞); hostile B §7 and F3; blind B H3 | (b), and (a) under (H): verified; (a) without a moment assumption: flagged (item 1 below) |
 | Theorem C | Purely atomic, non-degenerate, E e^{t₀ω₀⁺} < ∞, E ω₀⁻ < ∞ ⇒ (T1), (T2) | constructor B Corollary 7.1 | **verified**; NEW as far as we can tell |
 | Theorem 1.1 | Integrable, purely atomic, non-degenerate laws: each of (T1), (T2) ⇔ E e^{tω₀⁺} < ∞ for some t > 0 | constructor B Corollary 7.2; necessity is Proposition B (first pass) | **verified**; NEW as far as we can tell |
-| Remark 9.14 | Alternative route: chords at heights in 4ℤ, the weak law, antichains of a laminar family; "We do not give the details." | blind B (Lemmas 2 and 3, excursions at heights in 4ℤ) | sketch only; blind B VALID by this route |
+| Remark 9.14 | Alternative route: chords of one type at heights in 4ℤ, the weak law, antichains of a laminar family; labelled a sketch in its title and last sentence (revision 1) | blind B (Lemmas 2 and 3, excursions of one type at heights in 4ℤ) | sketch only; blind B VALID by this route |
 | §10, Table 4 | heavy15, heavy11, bern: minimal number of turns of a maximal path, and log₂ C | new code | numerical evidence only |
 
 ## Version 2: credits
@@ -220,8 +225,41 @@ Eleven items, as in version 1; none is new.
     of log₂ C/n increases with n for all three laws (0.147, 0.145 and 0.175 at n = 400).
 - `code/RUNS.txt`: the two new commands are appended. The other scripts and outputs are unchanged.
 
+## Version 2: paper audits
+- Paper audit 1 (`AUDIT_paper_1_v2.md`, md5 2a01ba28486d4133db0a36f7f04a9557): **PASS**, no required fix, optional suggestions 1–4.
+  It finds flagged items 1–3, 5–7, 9 and 10 correct as written; for item 4 it suggests the word "sketch" and the restriction to
+  chords of one type in Remark 9.14 (suggestion 1), and for item 8 an aligned sentence in §1.3 (suggestion 2).
+- Paper audit 2 (`AUDIT_paper_2_v2.md`, md5 7b205c52ad3d756b4b17c1068159c545): **PASS WITH FIXES**, two required wording fixes,
+  R1 (the abstract's "Conversely" sentence must restore E\|ω₀\| < ∞) and R2 (Remark 9.14 must be labelled a sketch), and optional
+  suggestions O1–O7. It finds flagged items 1–3 and 5–10 correct as written (item 1: keep Remark 7.2(a) without a moment
+  assumption; item 8: acceptable, with the optional O4); item 4 is R2.
+- Both audits rebuilt the paper (identical to the committed PDF up to dates and /ID) and reproduced all of `code/` byte for byte;
+  neither found a mathematical error.
+
+## Version 2, revision 1
+- Applied; old and new texts and line numbers are in `REVISIONS.md`, part "Version 2, revision 1":
+  - R1 (abstract, new l. 59) and R2 (Remark 9.14, new l. 857–858), with the auditor's exact texts;
+  - audit 1: the second half of suggestion 1 (Remark 9.14, "chords of one type"; its first half is covered by R2), suggestion 2
+    (§1.3, new l. 130) and suggestion 4 (new l. 10, which removes the engine banner from the PDF), with the auditor's exact texts;
+  - audit 2: O3 (new l. 93) in equivalent wording, because the sentences that follow refer to "the three results below"; O4 (§11,
+    new l. 992) with the auditor's text; O7 (this file: the preamble line range and the abstract item in "Version 2: what changed
+    and where").
+- Not adopted, with reasons in `REVISIONS.md`: audit 1, suggestion 3, and audit 2, O5 (new citations); O1 (Remark 7.2 as a
+  proposition); O2 (a new sharpness remark); O6 (an additional sentence in the abstract).
+- No theorem statement, proof, constant or rate changed; the numbering and the page count (29) are unchanged.
+- Build: four pdflatex passes at `nice -n 10` in a fresh /tmp directory, with only `main.pdf` copied back. Clean log (no warning,
+  no undefined reference or citation, no over- or underfull box). `pdfinfo`: Author "Curated by Paata Ivanisvili", Creator and
+  Producer empty, no custom metadata. The 74 labels keep their numbers and pages.
+- Code: all commands of `code/RUNS.txt` were rerun (two cores, `nice -n 10`, `timeout 600`), including both `lower_tail.py`
+  commands; the six stored outputs were reproduced byte for byte, and `code/` is unchanged.
+- Name scan: the acknowledgment line (new l. 1006) is the only mention of software tools; there is no company name and no e-mail
+  address in `main.tex`, the text of `main.pdf`, this file, `REVISIONS.md` or `code/`.
+
 ## Version 2: status
-- **Version 2: awaiting two independent paper audits.**
-- Version 2: `main.tex` md5 3161a08918954b1e80164f5a5629a9fb, `main.pdf` md5 d6f6046ef005c941335ff42a36d96f8c, 29 pp.; clean build.
+- **Version 2, revision 1 — awaiting confirmation by both paper auditors.**
+- Version 2, revision 1: `main.tex` md5 39ba4b9f73f7f3e5a964c354cc27fd31, `main.pdf` md5 8fff42deae9971d8d78b3a49327c06d4, 29 pp.;
+  clean build.
+- Version 2 as audited (commit 195c487c): `main.tex` md5 3161a08918954b1e80164f5a5629a9fb, `main.pdf` md5
+  d6f6046ef005c941335ff42a36d96f8c, 29 pp.
 - Version 1 (FINAL) = commit 724d6d11: `main.tex` md5 a5e1db004bfacedaca184ed9fbf4efac, `main.pdf` md5
   c5cb17c011be7647bf805846a5a333cc, 21 pp.
