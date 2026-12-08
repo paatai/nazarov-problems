@@ -297,7 +297,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Constructor B (05:24 PT; unaudited): (ML-Sat) on {0 ↔ ∂B_{n/136}} (B1); P(1 ≤ N_n ≤ 2^{δn}) ≤ e^{−2√n} (B2); **weak Q1 (B10): ≥ 2^{c√n/ln n}
   maximal SAWs except with probability e^{−3c√n/ln n}, every law with ν({max}) ≥ 0.99, d = 2**; gap (ML-NM). Hostile B (05:52 PT): no fatal error
   (cosmetic F1–F3), B1, B2, B10 new AFAWCT (modest). Blind D (07:53 PT): C1–C4 VALID. **VERIFIED → N210 PARTIAL** (weak Q1). Paper drafted (09:31 PT; 19 pp.; md5 5c31c733… / 618825c7…); paper audits 1
-  (bc-5a3b46bf…) running; audit 2 (09:58 PT): PASS WITH FIXES (rounding 0.94536; Table remark). If B10 is verified → N210 PARTIAL + paper.
+  audit 1 (10:05 PT): PASS WITH FIXES (§1.1 wording; Table remark); audit 2 (09:58 PT): PASS WITH FIXES (rounding 0.94536;
+  Table remark); revision 1 (writer bc-3028769a…) running. If B10 is verified → N210 PARTIAL + paper.
 - phi-symmetric-measures (P110-Q4 / N059): constructor A done (05:04 PT; unaudited): Q YES for d = 1 (complete list, every φ ∈ 𝔉, no growth);
   Q NO for every d ≥ 2 (honeycomb / three-coset lattices are φ-symmetric for every φ, not in 𝒥_2; non-discrete for d ≥ 3); growth s < 2 ⇒ 𝒥_d (sharp);
   Theorem P (planar Gaussian growth ⇒ Mattila-symmetric). Blind A (05:27 PT): Theorem 1, Lemma T/Cor. T.2, Prop. H (+ higher d), Lemma 2.2 all
@@ -319,7 +320,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   running. Blind B1 (08:24 PT): J1–J3 VALID ⇒ the 1 < s < 2 power bound VERIFIED. Blind B2 (08:33 PT): K1–K3 VALID
   (exponents as claimed) ⇒ **power lower bound for every s > 1 VERIFIED**. Paper version 2 drafted (09:37 PT; 25 pp.; 'Power growth of reflectionless
   measures for Riesz transforms'; md5 197bbc32… / e8887024…; v1 = commit d63dcc8); v2 paper audits 1 and 2 (09:58 PT): both PASS WITH FIXES (wording: §13.2(d); Prop. 12.1 parenthetical);
-  v2 revision 1 (writer bc-fa3f053b…) running. If verified → paper version 2.
+  v2 revision 1 done (10:05 PT; md5 def5dd67… / 0fea57a7…; audited v2 draft = commit ce28f89); confirmations by both v2 auditors running. If verified → paper version 2.
 - homogeneous-czo-wolff (P108-Q2 / N056): first pass done (04:53 PT; unaudited): not solved; structural lemmas + no-go facts; RH_hom ⇒ 𝕎_p
   [conditional]; missing lemma ML and base case BC. No claim worth auditing (nothing answers Q2 or a sub-case); **target paused**.
 - packing-cantor-sums (P058-Q4 / N191): constructor A done (05:13 PT; unaudited): Theorem A — P^s(C_a + C_b) > 0 for a.e. pair (d_a + d_b < 1);
@@ -339,7 +340,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   list examples; the completeness 'conjecture' was the catalogue's inference.) Blind (07:55 PT): H1–H7 VALID (rigidity even without the moment
   condition). Hostile (08:09 PT): nothing invalid (wording fixes; attribute Props 4.1, 5.1 to JN II). **VERIFIED → N060 PARTIAL (modest).** Catalogue
   wording corrected. Paper drafted (09:33 PT; 20 pp.; md5 690cad7f… / dfa7fc12…); paper audit 2 (10:00 PT): PASS WITH FIXES (§1.2 wording on
-  the niceness bound); audit 1 (bc-714774fc…) running.
+  the niceness bound); audit 1 (10:05 PT): PASS WITH FIXES (F1–F3); revision 1 (writer bc-a9f3581d…) running.
 - flotation-homothety (P144-Q1 / N123): constructor A done (07:18 PT; unaudited): no counterexample; Theorem 9 — C² limits (C²_+) of symmetric solutions
   with D → 1/2 are ellipses, so the continuation route fails (obstruction k(x) = k(x*), k(x)k(x*) = c^{−4}); gap: Lemma L* (local rigidity uniform in D).
   Hostile (07:47 PT): no gap; Theorem 9 valid (Lemma 8 unnecessary); fixes F1–F3; Thm 9 / Cor. 10 new AFAWCT (Prop. 2 = Zawalski 2025; cite Meyer–Reisner,
