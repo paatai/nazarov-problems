@@ -17,7 +17,7 @@
   - **Open:** any explicit rate for G (Problem 8.1, the coordinator's "Lemma Q"), and G_ℝ(M) → ∞ (Problem 8.2).
   - The abstract, §1.3, §1.5 and §8 all say this; Theorem D is labelled conditional in its title.
 - Paper: `main.tex` / `main.pdf`, **15 pp.**, titled "Lower bounds for gradient growth in the critical surface quasi-geostrophic
-  equation".
+  equation" (revision 1: `main.tex` md5 789568179059fe732748b9a504e182c2, `main.pdf` md5 bfac5afdbcd44bb65dc91663e45a762c).
   - Author line "Curated by Paata Ivanisvili" (amsart, `\NoCaseChange`). PDF Author is "Curated by Paata Ivanisvili", with Creator and
     Producer empty (checked with `pdfinfo`). `hypertexnames=false` is set (the quoted estimate uses `\tag{1}`).
   - Built with three pdflatex passes: no warnings, no undefined references, no over- or underfull boxes. Auxiliary files removed.
@@ -120,8 +120,8 @@ Nineteen items.
     Theorem 2.2, Remarks 2.3–2.4, Theorem 2.5 "Global Stability of Twisting", used in the proof of Thm 3.10).
 - Statements taken from `audit_hostile.md` (source checked there, not re-read by the writer): [GL26] Theorem 1.1; [CLSTW12]
   (dissipation 10⁻³, CMT datum, contour plots, no growth ratios); [JK24] (H², W^{1,∞} sketched); [CMZ22] (C^k, k ≥ 2); [HK21];
-  [KN12]; [Wu97] Theorem 2.3 (= the L² stability lemma). The citation [Wu97, Prop. 2.1] for inviscid local well-posedness follows
-  `constructor_A.md` §1 and was not checked against the source.
+  [KN12]; [Wu97] Theorem 2.3 (= the L² stability lemma). Paper audit 2 checked [Wu97]: Prop. 2.1 states local existence and
+  uniqueness only, and §2 attributes the continuation criterion to [CMT94]; Theorem 2.2 is now attributed accordingly (revision 1).
 - Bibliographic data checked on Crossref (and zbMATH where noted):
   - [KNV07] Invent. Math. 167 (2007), no. 3, 445–453. [Ch23] Nonlinearity 36 (2023), no. 5, 2166–2192. [CV12] GAFA 22 (2012),
     no. 5, 1289–1321. [CCW01] Indiana Univ. Math. J. 50 (2001), no. 1, 97–108. [CaV10] Ann. of Math. 171 (2010), no. 3, 1903–1930.
@@ -148,4 +148,9 @@ The growth ratios of §7 come from the constructor's and the hostile audit's cod
 `code_audit/`); they are not rerun here.
 
 ## Status
-**Awaiting two independent paper audits** (running: auditor 1 bc-9f4e3fad…, auditor 2 bc-6be27154…).
+- Paper audit 1 (`AUDIT_paper_1.md`): PASS WITH MINOR REVISIONS (R1 Lemma 4.1 change of variables; R2 §7 sentence; R3 Remark 8.5
+  divergence-free; R4 §1.3 "in the proof of Theorem C"). Paper audit 2 (`AUDIT_paper_2.md`): PASS WITH MINOR REVISIONS (R1–R7: Lemma 4.1;
+  Wu 1997 re-attribution; §1.5 conditional status of G_𝕋 → ∞; §1.4 DEJ Theorem 3.10 not called proved; "In particular"; §7 sentence;
+  Remark 8.5).
+- Revision 1 applies every required change of both audits (`REVISIONS.md`); the two §7 replacements are merged. 15 pp., clean build.
+- **Awaiting confirmation of revision 1 by both paper auditors.**

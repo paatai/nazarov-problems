@@ -10,7 +10,7 @@ Usage: python3 sqg_rerun.py OUTFILE datum:M:N:smax [...]      datum in {A, saddl
 Single-threaded (scipy.fft with workers=1).
 """
 import os
-for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
     os.environ[_v] = "1"
 import sys
 import time

@@ -1,6 +1,6 @@
 # Blind reconstruction (level 1) — target tsirelson-moderate (N077)
 
-**Status (2026-12-08, blind reconstructor, level 1): IN PROGRESS — §§0–2 (conventions, lemmas, T4) written; §§3–7 being written.**
+**Status (2026-12-08, blind reconstructor, level 1): IN PROGRESS — §§0–3 (lemmas, T4, a-priori bounds, T1) written; §§4–6 (T2, T3, numerics, final table) being written.**
 
 Reading log. Read: `targets/ROLES.md`, `targets/tsirelson-moderate/blind_statements.md`, `NOTE.md` §§1–5 only (stopped before §6),
 `paper/gef-deviations/main.tex` (whole). Not read: `constructor_A.md`, `code_A/`, NOTE §6, `AUDIT.md`, `audit_hostile.md`, any other audit file.
@@ -179,4 +179,128 @@ block-independent and the true law is needed (NOTE §5: those laws are mutually 
 makes a single level of blocks sufficient in T1. (iii) For the unregularized $\log|v|$ the gradient $1/(2|v|)$ is unbounded and the same computation
 would require tilted negative moments $\mathbb E^\Phi[|\hat F(z)|^{-1}|\hat F(w)|^{-1}]$ (the false route of NOTE §5); the regularization avoids this, and
 its cost $\log|\hat F|\to\psi_\varepsilon(\hat F)$ is paid separately (Prop. 2.2). (iv) Numerical sanity check (evidence only): in the two-point model
-(§6) the ratio of the left side of (1.1) to the right side with constant $1/16$ is at most $0.24$ on a grid of parameters.
+(§5) the ratio of the left side of (1.1) to the right side with constant $1/16$ is at most $0.24$ on a grid of parameters.
+
+---
+
+## 2. A-priori exponential-moment bounds: quadratic in $s$, extensive in area
+
+The zeros of $F$ (the singularities of $\log|\hat F|$ and of $d_\varepsilon(\hat F)$) are never handled pointwise. Lemma 0.2 (Jensen over a lattice
+cell) reduces everything to finitely many values of $\hat F$ on a translated lattice $y+\ell\mathbb Z^2$, Lemma 0.1 with (P4) compares them with
+independent Gaussians, and the singularity then enters only through one-site moments $\mathbb E|\zeta|^{\beta}$ ($|\beta|\le1$, finite since $\beta>-2$)
+and $\mathbb E(1+\varepsilon^2/|\zeta|^2)^{\beta/2}$ ($|\beta|\le1$, finite since $\beta<2$). The cell side $\ell$ is chosen depending on $s$ so that the
+price of the comparison, $N\log\frac{\nu_+}{\nu_-}\approx2N\varepsilon_\ell$, is itself $O(s^2)$; this is what makes the bounds quadratic in $s$.
+
+**Proposition 2.1 (unregularized field).** Let $b$ be Borel, $|b|\le G$, $b=0$ outside a bounded Borel set $S$. Let $0<|s|<1$,
+$\ell=\ell_A(s):=\max\{3,\,2\sqrt{\log(1/|s|)}\}$, and assume $|s|\ell^2G\le1$. Then
+$$\log\mathbb E\exp\Big(s\int b\,\bar u\,dm\Big)\le s^2\,m(S^{+\ell})\,\big(1.2+0.42\,G^2\ell^2\big).$$
+
+*Proof.* By Lemma 0.2 it suffices to bound $\mathbb E\exp(s\ell^2S_b(y))$ for fixed $y$. Let $K_y=\{k:b(y+\ell k)\ne0\}$, $N=|K_y|$, $z_k=y+\ell k\in S$.
+The squares $z_k+[-\frac\ell2,\frac\ell2)^2$, $k\in K_y$, are disjoint and lie in $S^{+\ell}$, so $N\le m(S^{+\ell})/\ell^2$. Put $\beta_k=s\ell^2b(z_k)\in[-1,1]$; then
+$e^{s\ell^2S_b(y)}=\prod_{k\in K_y}|\hat F(z_k)|^{\beta_k}e^{\gamma\beta_k/2}$. By (P1), (P4), Lemma 0.1 applies with $\nu_\pm=1\pm\varepsilon_\ell$, and
+$\mathbb E|\sqrt{\nu_+}\zeta|^{\beta}e^{\gamma\beta/2}=\nu_+^{\beta/2}e^{\phi(\beta/2)}$. Using $\log\frac{1+\varepsilon}{1-\varepsilon}\le\frac{2\varepsilon}{1-\varepsilon}\le2.1\varepsilon$ ($\varepsilon\le0.045$),
+$\log\nu_+\le\varepsilon_\ell$ and (P3):
+$$\log\mathbb Ee^{s\ell^2S_b(y)}\le N\big[2.1\varepsilon_\ell+\tfrac12\varepsilon_\ell+\tfrac{\zeta(2)}4s^2\ell^4G^2\big].$$
+Since $\ell^2\ge4\log(1/|s|)$, $e^{-\ell^2/2}\le s^2$, so $\varepsilon_\ell\le4.05s^2$ (P4). Hence the left side is at most
+$\frac{m(S^{+\ell})}{\ell^2}\big[10.53s^2+0.4113s^2\ell^4G^2\big]=s^2m(S^{+\ell})\big[\frac{10.53}{\ell^2}+0.4113\,G^2\ell^2\big]$, and $\ell^2\ge9$. ∎
+
+**Proposition 2.2 (regularization error).** Let $b,S,G$ be as above, $0<\varepsilon\le\frac12$, $0<\tau\le1$, $0<|s|<1$,
+$\ell=\ell_B(s,\tau):=\max\{3,\sqrt{2\log(1/(\tau s^2))}\}$, and assume $|s|\ell^2G\le1$. Then
+$$\log\mathbb E\exp\Big(s\int b\,\tilde d_\varepsilon\,dm\Big)\le s^2\,m(S^{+\ell})\Big(\frac{10.6\,\tau}{\ell^2}+\frac{C_2}2\,G^2\ell^2\varepsilon^2\Big).$$
+
+*Proof.* Lemma 0.2 with $\Theta=\tilde d_\varepsilon$; fix $y$, with $K_y,N,z_k,\beta_k$ as before. $e^{s\ell^2S_b(y)}=\prod_kw_k(\hat F(z_k))$ with
+$w_k(v)=\exp(\beta_k(d_\varepsilon(v)-c(\varepsilon)))\in[0,\infty]$. Lemma 0.1 and Lemma 0.3 (with $\nu=\nu_+\le1.045$, $|\beta_k|\le1$):
+$\log\mathbb Ee^{s\ell^2S_b(y)}\le N\big[2.1\varepsilon_\ell+\frac12\varepsilon_\ell+\frac12s^2\ell^4G^2C_2\varepsilon^2\big]$. Now $\varepsilon_\ell\le4.05e^{-\ell^2/2}\le4.05\tau s^2$ and
+$N\le m(S^{+\ell})/\ell^2$. ∎
+
+*Remark.* Both bounds carry the factor $\ell^2\asymp\log(1/|s|)$ (the "right order, wrong constant" loss of NOTE §5, last bullet). It is harmless
+below because Prop. 2.1 is applied only to the corridors (relative area $O((w+\ell)/L)$) and Prop. 2.2 only with prefactor $\tau+\ell^2\varepsilon^2$.
+
+---
+
+## 3. Claim T1 — VALID (quantitative form)
+
+**Theorem T1′.** There are $\lambda_*=\lambda_*(h)\in(0,e^{-1}]$ and $C_h<\infty$ such that for all $r\ge r_*$ (§0.1) and all real $\lambda$ with $0<|\lambda|\le\lambda_*$,
+$$\Big|\frac{\log\mathbb Ee^{\lambda X_r}}{\lambda^2V_r/2}-1\Big|\le C_h\,|\lambda|^{1/16}\log^{3/2}(e/|\lambda|).$$
+Hence T1 holds with $r_1:=r_*$ (independent of $\eta$) and any $\lambda_1\le\lambda_*$ with $\sup_{0<x\le\lambda_1}C_hx^{1/16}\log^{3/2}(e/x)\le\eta$.
+(The equivalent limit form follows since $V_r/r^2\to\sigma_X^2\|\Delta h\|_2^2$.)
+
+Throughout, $\mathrm{Lg}:=\log(1/|\lambda|)\ge1$, and
+$$L:=|\lambda|^{-1/8},\quad w:=3\sqrt{\mathrm{Lg}},\quad\varepsilon:=|\lambda|,\quad\tau:=|\lambda|,\quad q:=|\lambda|^{-1/16},\quad p:=\frac q{q-1},\quad\bar\ell:=3+\sqrt{6\,\mathrm{Lg}}.$$
+$\lambda_*$ is chosen (depending only on $G$) so small that for $0<|\lambda|\le\lambda_*$:
+(C1) $q\ge2$ (so $1<p\le2$, $q/p=q-1\ge1$, $p-1=\frac1{q-1}\le2|\lambda|^{1/16}$); (C2) $w+2\bar\ell\le L$; (C3) $2|\lambda|^{15/16}\bar\ell^2G\le1$;
+(C4) $4G|\lambda|^{3/4}\le1$; (C5) $18\pi G|\lambda|^{3/4}\le1$.
+These are all of the form "a fixed negative power of $|\lambda|$ beats a power of $\log(1/|\lambda|)$", so such $\lambda_*$ exists.
+
+### 3.1 Regime (a): $r_*\le r<3L/R_0$
+Lemma 0.5 with $Q=D_r$, $f=g_r$, $\varepsilon=0$ ($Y=X_r$ by (P2)), $M=M_r:=\pi R_0^2Gr^2<9\pi G|\lambda|^{-1/4}$; by (C5), $|\lambda|\le1/(2M_r)$. So
+$|\log\mathbb Ee^{\lambda X_r}-\frac12\lambda^2V_r|\le C_*|\lambda|^3M_r^3$, and with $V_r\ge\frac12a^2r^2$ and $r^4<81|\lambda|^{-1/2}/R_0^4$:
+$$\Big|\frac{\log\mathbb Ee^{\lambda X_r}}{\lambda^2V_r/2}-1\Big|\le\frac{4C_*(\pi R_0^2G)^3|\lambda|r^4}{a^2}\le\frac{324\,\pi^3C_*R_0^2G^3}{a^2}\,|\lambda|^{1/2}.$$
+
+### 3.2 Regime (b): $r\ge\max(r_*,3L/R_0)$
+
+**Geometry.** Period cells $P_k=Lk+[0,L)^2$, blocks $Q'_k=Lk+[\frac w2,L-\frac w2]^2$ (closed squares of side $L-w>0$, by (C2)), $B=\bigcup_kQ'_k$,
+corridors $\mathcal C=\mathbb C\setminus B$. Distinct blocks are at distance $\ge w$ (they are separated, in one coordinate, by a strip of width $w$).
+Active indices $K_r=\{k:P_k\cap D_r\ne\emptyset\}$, $N_b=|K_r|$. As $\bar\ell\le L$ and $r\ge3L/R_0$, $R_0r+\bar\ell+\sqrt2L\le R_0r+2.5L<2R_0r$. Hence:
+- (G1) $N_b\le\pi(R_0r+\sqrt2L)^2/L^2\le4\pi R_0^2r^2/L^2$, and the same bound holds for the number of cells meeting $D(0,R_0r+\rho)$, $\rho\le\bar\ell$.
+- (G2) for $0<\rho\le\bar\ell$: $m((D_r\cap\mathcal C)^{+\rho})\le8\pi R_0^2r^2(w+2\rho)/L$; in particular $m(D_r\cap\mathcal C)\le8\pi R_0^2r^2w/L$.
+  [A point of $Lk+(\frac w2+\rho,L-\frac w2-\rho)^2$ has its $\rho$-disc inside $Q'_k$, so $\mathcal C^{+\rho}\cap P_k$ has area $\le L^2-(L-w-2\rho)_+^2\le2(w+2\rho)L$;
+  and $(D_r\cap\mathcal C)^{+\rho}$ lies in the cells meeting $D(0,R_0r+\rho)$.]
+- (G3) $m(D_r^{+\rho})\le\pi(R_0r+\rho)^2\le4\pi R_0^2r^2$ for $\rho\le\bar\ell$.
+- (G4) for $z\in Q'_k$: $\int_{\bigcup_{k'\ne k}Q'_{k'}}e^{-|z-w'|^2/2}dm(w')\le\int_{|y|\ge w}e^{-|y|^2/2}dm(y)=2\pi e^{-w^2/2}=2\pi|\lambda|^{9/2}$.
+
+**Decomposition.** For $k\in K_r$ let $Y_k=\int_{Q'_k}g_r\bar u_\varepsilon\,dm$; $A=\sum_{k\in K_r}Y_k$; $R_1=\int g_r\mathbf 1_{\mathcal C}\bar u\,dm$;
+$R_2=\int g_r\mathbf 1_B\tilde d_\varepsilon\,dm$; $R=R_1-R_2$. Since $\bar u=\bar u_\varepsilon-\tilde d_\varepsilon$ and $\operatorname{supp}g_r\cap B\subset\bigcup_{k\in K_r}Q'_k$,
+$X_r=A+R$ a.s. (all integrals absolutely convergent a.s.). $\Sigma_V:=\sum_{k\in K_r}\operatorname{Var}Y_k$.
+
+**(M) Main term.** For real $\mu$ with $\frac12|\lambda|\le|\mu|\le2|\lambda|$:
+$$\big|\log\mathbb Ee^{\mu A}-\tfrac12\mu^2\Sigma_V\big|\le\mu^2r^2E_A,\qquad E_A:=\tfrac{\pi^2}2G^2R_0^2|\lambda|^{5/2}+8\pi C_*R_0^2G^3|\lambda|^{1/2}.$$
+*Proof.* Decoupling: T4′ with the squares $Q'_k$ ($k\in K_r$), $f_k=g_r|_{Q'_k}$, $M=G$, $\varepsilon=|\lambda|$ (the variables of T4′ are $Y_k+c(\varepsilon)\int_{Q'_k}g_r$;
+the constants cancel in the difference), with (G4) and (G1):
+$|\log\mathbb Ee^{\mu A}-\sum_k\log\mathbb Ee^{\mu Y_k}|\le\frac{\mu^2G^2}{16\lambda^2}N_bL^2\cdot2\pi|\lambda|^{9/2}\le\mu^2r^2\frac{\pi^2}2G^2R_0^2|\lambda|^{5/2}$.
+Per block: Lemma 0.5 with $Q=Q'_k$, $M_k=G\,m(Q'_k)\le GL^2=G|\lambda|^{-1/4}$ and $|\mu|\le2|\lambda|\le1/(2M_k)$ by (C4):
+$\sum_k|\log\mathbb Ee^{\mu Y_k}-\frac12\mu^2\operatorname{Var}Y_k|\le N_bC_*|\mu|^3G^3L^6\le4\pi R_0^2C_*G^3|\mu|^3L^4r^2\le\mu^2r^2\cdot8\pi R_0^2C_*G^3|\lambda|^{1/2}$. ∎
+
+**(R) Remainder.** For real $\sigma$ with $|\lambda|\le|\sigma|\le|\lambda|^{15/16}$:
+$$\log\mathbb Ee^{\sigma R}\le2\sigma^2r^2(E_1+E_2),\quad E_1:=8\pi R_0^2(7\sqrt{\mathrm{Lg}}+6)|\lambda|^{1/8}\big(1.2+0.42G^2(3+2\sqrt{\mathrm{Lg}})^2\big),\quad
+E_2:=4\pi R_0^2\big(1.18|\lambda|+\tfrac{C_2}2G^2\bar\ell^2\lambda^2\big).$$
+*Proof.* Cauchy–Schwarz: $\log\mathbb Ee^{\sigma R}\le\frac12\log\mathbb Ee^{2\sigma R_1}+\frac12\log\mathbb Ee^{-2\sigma R_2}$. Let $s=\pm2\sigma$, so $2|\lambda|\le|s|\le2|\lambda|^{15/16}$.
+Prop. 2.1 with $b=g_r\mathbf 1_{\mathcal C}$, $S=D_r\cap\mathcal C$: $\ell_A(s)\le3+2\sqrt{\mathrm{Lg}}\le\bar\ell$ (as $|s|\ge|\lambda|$), $|s|\ell_A^2G\le1$ by (C3), and (G2) gives
+$\log\mathbb Ee^{sR_1}\le s^2r^2E_1$. Prop. 2.2 with $b=g_r\mathbf 1_B$, $S=D_r$, $\varepsilon=\tau=|\lambda|$: $\tau s^2\ge|\lambda|^3$, so $\ell_B\le\max(3,\sqrt{6\mathrm{Lg}})\le\bar\ell$,
+$|s|\ell_B^2G\le1$ by (C3), and (G3) gives $\log\mathbb Ee^{sR_2}\le s^2r^2E_2$ (using $10.6/\ell_B^2\le1.18$). Then $\frac12(2\sigma)^2=2\sigma^2$. ∎
+
+**(V) Variances.** $|\Sigma_V-V_r|\le r^2E_V$, $E_V:=R_0^2G^2\big(101|\lambda|+130\,w/L+8.2\,e^{-w^2/2}\big)=R_0^2G^2\big(101|\lambda|+390\sqrt{\mathrm{Lg}}\,|\lambda|^{1/8}+8.2|\lambda|^{9/2}\big)$.
+*Proof.* By Fubini, $\operatorname{Var}Y_k=\iint_{Q'_k\times Q'_k}g_r(z)g_r(w)k_\varepsilon(z,w)$ and $V_r=\iint g_r(z)g_r(w)k(z,w)$. Lemma 0.4(b):
+$|\Sigma_V-\sum_k\iint_{Q'_k\times Q'_k}g_rg_rk|\le5.1\varepsilon\,G\cdot2\pi\int|g_r|\le10.2\pi^2R_0^2G^2|\lambda|r^2$. The rest of $V_r$ is the integral over pairs
+$(z,w)$ not in a common block (one of them in $\mathcal C$, or two different blocks); by Lemma 0.4(a) ($\int\frac{\pi^2}{24}e^{-|y|^2/2}dm=\frac{\pi^3}{12}$), (G2), (G4):
+$\le2G^2\frac{\pi^3}{12}m(D_r\cap\mathcal C)+G^2\pi R_0^2r^2\frac{\pi^2}{24}2\pi e^{-w^2/2}\le G^2R_0^2r^2\big(\frac{8\pi^4}6\frac wL+\frac{\pi^4}{12}e^{-w^2/2}\big)$. ∎
+
+**Assembly (Hölder, $\frac1p+\frac1q=1$).** *Upper bound:* $\log\mathbb Ee^{\lambda X_r}\le\frac1p\log\mathbb Ee^{p\lambda A}+\frac1q\log\mathbb Ee^{q\lambda R}$; (M) with $\mu=p\lambda$
+($|\lambda|\le|\mu|\le2|\lambda|$) and (R) with $\sigma=q\lambda$ ($|\sigma|=|\lambda|^{15/16}$) give
+$\log\mathbb Ee^{\lambda X_r}\le\frac12p\lambda^2\Sigma_V+p\lambda^2r^2E_A+2q\lambda^2r^2(E_1+E_2)$.
+*Lower bound:* $\mathbb Ee^{(\lambda/p)A}=\mathbb E[e^{(\lambda/p)X_r}e^{-(\lambda/p)R}]\le(\mathbb Ee^{\lambda X_r})^{1/p}(\mathbb Ee^{-(q/p)\lambda R})^{1/q}$, so
+$\log\mathbb Ee^{\lambda X_r}\ge p\log\mathbb Ee^{(\lambda/p)A}-\frac pq\log\mathbb Ee^{-(q/p)\lambda R}$; (M) with $\mu=\lambda/p$ ($\frac12|\lambda|\le|\mu|\le|\lambda|$) and (R) with
+$\sigma=-(q-1)\lambda$ ($|\lambda|\le|\sigma|\le|\lambda|^{15/16}$) give $\log\mathbb Ee^{\lambda X_r}\ge\frac{\lambda^2\Sigma_V}{2p}-\frac{\lambda^2r^2E_A}p-2\frac qp\lambda^2r^2(E_1+E_2)$.
+(Finiteness of all exponential moments involved follows from these bounds.) Since $1-\frac1p\le p-1$, $p\le2$, $\frac qp\le q$:
+$$\big|\log\mathbb Ee^{\lambda X_r}-\tfrac12\lambda^2\Sigma_V\big|\le\tfrac12(p-1)\lambda^2\Sigma_V+2\lambda^2r^2E_A+2q\lambda^2r^2(E_1+E_2).$$
+With (V), $\Sigma_V\le V_r+r^2E_V$ and $V_r\ge\frac12a^2r^2$:
+$$\Big|\frac{\log\mathbb Ee^{\lambda X_r}}{\lambda^2V_r/2}-1\Big|\le(p-1)\Big(1+\frac{2E_V}{a^2}\Big)+\frac8{a^2}\big(E_A+qE_1+qE_2\big)+\frac{2E_V}{a^2}=:\varepsilon_b(\lambda).$$
+Orders: $p-1\le2|\lambda|^{1/16}$; $E_A\le C|\lambda|^{1/2}$; $qE_1\le8\pi R_0^2\cdot13(1.2+10.5G^2)\,|\lambda|^{1/16}\mathrm{Lg}^{3/2}$ (using $7\sqrt{\mathrm{Lg}}+6\le13\sqrt{\mathrm{Lg}}$,
+$(3+2\sqrt{\mathrm{Lg}})^2\le25\,\mathrm{Lg}$); $qE_2\le C|\lambda|^{15/16}$; $E_V\le C\sqrt{\mathrm{Lg}}\,|\lambda|^{1/8}$. So $\varepsilon_b(\lambda)\le C_h|\lambda|^{1/16}\log^{3/2}(e/|\lambda|)$.
+
+### 3.3 Conclusion
+For $r\ge r_*$ and $0<|\lambda|\le\lambda_*$ either $r<3L/R_0$ (regime (a), relative error $O(|\lambda|^{1/2})$) or $r\ge3L/R_0$ (regime (b), relative
+error $\varepsilon_b(\lambda)$). Both are $\le C_h|\lambda|^{1/16}\log^{3/2}(e/|\lambda|)$ with $C_h$ depending only on $G,R_0,a$. This proves T1′, hence T1. ∎
+
+### 3.4 The critical points listed in the task file
+- *(i) Uniformity in $r$.* In regime (b) every error is $\lambda^2r^2\cdot E(\lambda)$ with $E$ depending on $\lambda$ and $h$ only; (G1)–(G4) hold for all
+  $r\ge3L/R_0$. The complementary range $r<3L/R_0=3|\lambda|^{-1/8}/R_0$ is not small in absolute terms; it is covered by the direct expansion of
+  regime (a), whose relative error $O(|\lambda|r^4)=O(|\lambda|^{1/2})$ is again a function of $\lambda$ only. No relation between $\lambda$ and $r$ is assumed.
+- *(ii) Parts not covered by blocks; regularization.* $R_1$ (corridors, unregularized field) and $R_2$ (the cost of $\log|\hat F|\to\psi_\varepsilon(\hat F)$ on the
+  blocks) are controlled by Props. 2.1–2.2, whose bounds are quadratic in the exponent and proportional to the area; they enter through Hölder with
+  conjugate exponent $q=|\lambda|^{-1/16}$, which multiplies the small prefactors $E_1=O(|\lambda|^{1/8}\mathrm{Lg}^{3/2})$ and $E_2=O(|\lambda|)$, while the main
+  term pays only $p-1=O(|\lambda|^{1/16})$. A bound merely linear in the exponent would not survive the division by $\lambda^2r^2$.
+- *(iii) Per-block expansion.* Third-order Taylor formula for the block cgf with $|\Lambda'''|\le8\sqrt{e_1\mu_6}(GL^2)^3$; total error
+  $N_b\,O(|\lambda|^3L^6)=\lambda^2r^2\,O(|\lambda|L^4)=\lambda^2r^2\,O(|\lambda|^{1/2})$. The blocks are small on the scale $|\lambda|^{-1/4}$ of the cgf, so no cumulant bounds are needed.
+- *(iv) Why there is no $\log^2r$.* The Gaussian decoupling error (T4′) is quadratic in $\lambda$, with prefactor $e^{-w^2/2}/\varepsilon^2$ made small by corridors of
+  width only $3\sqrt{\log(1/|\lambda|)}$; the block size depends on $\lambda$ only, and there is a single level of blocks, so nothing is paid per dyadic scale.

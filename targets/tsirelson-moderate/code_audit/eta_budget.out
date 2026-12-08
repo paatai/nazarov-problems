@@ -1,0 +1,43 @@
+== test function h=(1-|z|^2)^3/12: G=1 R0=1.01 ||Dh||^2=0.41888 s_h^2=0.39546 C1=18.4625 c4=7.5053 c5=1.4684e+02
+  A(0) = 0.41888 (exact ||Delta h||^2 = 0.41888)
+  r=0.5   V_r/r^2 = 0.00220   s_h^2 = 0.39546   ratio = 0.0056
+  r=1     V_r/r^2 = 0.02533   s_h^2 = 0.39546   ratio = 0.0641
+  r=2     V_r/r^2 = 0.13877   s_h^2 = 0.39546   ratio = 0.3509
+  r=3     V_r/r^2 = 0.23235   s_h^2 = 0.39546   ratio = 0.5875
+  r=5     V_r/r^2 = 0.31901   s_h^2 = 0.39546   ratio = 0.8067
+  r=10    V_r/r^2 = 0.37261   s_h^2 = 0.39546   ratio = 0.9422
+  r=30    V_r/r^2 = 0.39259   s_h^2 = 0.39546   ratio = 0.9927
+== conditions (V1)-(V5) on a log grid of lambda
+  all conditions hold for every grid lambda <= lambda_0 = 5.623e-05
+  at the previous grid point 1.000e-04 failing: ['V4']
+== eta_I(lambda) from (4.2) [rel. error bound in Regime I]
+  lambda=1e-4   eta_I=2.758e+06  [lam^1/8=3.16e-01, 8/s_h^2*eta_1..6 = 1.3e+05 4.3e-01 3.2e-40 2.6e+06 1.1e-01 2.7e+02]
+  lambda=1e-6   eta_I=5.250e+05  [lam^1/8=1.78e-01, 8/s_h^2*eta_1..6 = 4.2e+04 6.0e-03 2.6e-61 4.8e+05 2.0e-04 6.9e+01]
+  lambda=1e-8   eta_I=8.584e+04  [lam^1/8=1.00e-01, 8/s_h^2*eta_1..6 = 1.1e+04 7.7e-05 2.2e-82 7.4e+04 3.1e-07 2.1e+01]
+  lambda=1e-10  eta_I=1.324e+04  [lam^1/8=5.62e-02, 8/s_h^2*eta_1..6 = 2.8e+03 9.4e-07 2.0e-103 1.0e+04 4.2e-10 6.5e+00]
+  lambda=1e-15  eta_I=1.304e+02  [lam^1/8=1.33e-02, 8/s_h^2*eta_1..6 = 7.0e+01 1.4e-11 5.2e-156 6.0e+01 2.4e-17 4.0e-01]
+  lambda=1e-20  eta_I=1.749e+00  [lam^1/8=3.16e-03, 8/s_h^2*eta_1..6 = 1.4e+00 1.8e-16 1.4e-208 2.9e-01 1.2e-24 2.4e-02]
+  lambda=1e-25  eta_I=3.008e-02  [lam^1/8=7.50e-04, 8/s_h^2*eta_1..6 = 2.7e-02 2.2e-21 4.0e-261 1.3e-03 5.1e-32 1.4e-03]
+  lambda=1e-30  eta_I=7.335e-04  [lam^1/8=1.78e-04, 8/s_h^2*eta_1..6 = 4.7e-04 2.7e-26 1.2e-313 5.4e-06 2.1e-39 8.4e-05]
+  lambda=1e-40  eta_I=1.041e-05  [lam^1/8=1.00e-05, 8/s_h^2*eta_1..6 = 1.3e-07 3.5e-36 0.0e+00 8.3e-11 3.3e-54 2.8e-07]
+  lambda=1e-50  eta_I=5.633e-07  [lam^1/8=5.62e-07, 8/s_h^2*eta_1..6 = 3.2e-11 4.4e-46 0.0e+00 1.2e-15 4.6e-69 9.5e-10]
+  lambda=1e-60  eta_I=3.163e-08  [lam^1/8=3.16e-08, 8/s_h^2*eta_1..6 = 7.4e-15 5.2e-56 0.0e+00 1.5e-20 6.0e-84 3.2e-12]
+  lambda=1e-80  eta_I=1.000e-10  [lam^1/8=1.00e-10, 8/s_h^2*eta_1..6 = 3.6e-22 7.0e-76 0.0e+00 2.4e-30 9.2e-114 3.4e-17]
+== eta_II(r) from (4.3) [rel. error bound in Regime II] and r_0' conditions
+  r=1e+02 eta_II=2.591e+05  r_0' conditions hold: True
+  r=1e+03 eta_II=4.760e+04  r_0' conditions hold: True
+  r=1e+04 eta_II=7.328e+03  r_0' conditions hold: True
+  r=1e+06 eta_II=1.346e+02  r_0' conditions hold: True
+  r=1e+08 eta_II=2.073e+00  r_0' conditions hold: True
+  r=1e+10 eta_II=2.897e-02  r_0' conditions hold: True
+== sympy: Hoelder identities and Section 6 algebra
+  1/p+1/q-1 = 0 ; p/q-delta = 0 ; q/p-1/delta = 0
+  delta/2 - 1/(2(q-1)) = 0 ; 1/q - delta/2 =  -delta*(delta - 1)/(2*(delta + 1)) (>=0 iff delta<=1)
+  E1 = eta*tau**2/2 + eta*tau + eta - tau**2/2 
+  E2 = 5*eta*tau**2/2 + 3*eta*tau + eta - 3*tau**2/2 
+  E3 = eta*tau**2/2 + eta*tau + eta/2 + 5*tau**2/2 + 3*tau + 1/2
+  max over tau in (0, 4*sqrt(3e-4)] of [E1 - bound, E2 - bound, E3 - bound] = [np.float64(-9.367787170231165e-14), np.float64(-3.436933593038394e-13), np.float64(-9.370282327836321e-14)] (all must be <= 0)
+  E1 bound at tau=4sqrt(eta'): -tau^2/2+5eta'/2 = -11*eta/2
+  E2 bound at tau=4sqrt(eta'): -3tau^2/2+13eta'/2 = -35*eta/2
+  gef-units: 1/(2 sigma^2 ||Dh||^2) - 8pi/(zeta3 ||Dh||^2) = 0
+  s_h^2 = (pi zeta3/4)||Dh||^2 equals (2 pi sigma ||Dh||)^2: True

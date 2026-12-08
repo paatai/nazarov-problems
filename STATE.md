@@ -25,9 +25,8 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 - sphere-skeletons version 2 (N069 second pass: Lemma P for N = 3, dumbbell excluded): writer running (bc-21706606…).
 - quasisymmetry-scale (N083): paper drafted (16:37 PT; 14 pp.); paper audit 1 (17:02 PT): PASS WITH FIXES (no mathematical error; scope
   sentence in §8; NPS printed numbers and hypotheses; Remark 6.1 proof; Cor. B′ only r ≤ π/2; wording); audit 2 (bc-7fd11313…) running.
-- sqg-gradient-growth (N165): paper written (15 pp.; 11 beyond-the-list items); paper audit 1 (bc-9f4e3fad…) running; paper audit 2
-  (16:20 PT): PASS WITH MINOR REVISIONS (R1–R7: Lemma 4.1 formula; Wu 1997 re-attribution; conditional wording in §1.4/§1.5; "In particular";
-  §7 sentence; Remark 8.5 divergence-free) — revise after audit 1.
+- sqg-gradient-growth (N165): paper written (15 pp.); paper audits 1 (17:04 PT) and 2 (16:20 PT): both PASS WITH MINOR REVISIONS;
+  revision 1 applied by the coordinator (REVISIONS.md; 15 pp.); confirmation by both auditors: running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with

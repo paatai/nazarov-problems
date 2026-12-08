@@ -1,4 +1,4 @@
-STATUS (2026-12-08 00:41 UTC): paper audit 1 IN PROGRESS (draft). Duties 1, 2, 3, 5 and 6 done; duty 4 nearly done (still running: saddle at $M=64$ with $N=1024$, and the inviscid saddle run). Audited: `main.tex` (md5 c5b944eee0203f953c19267737d83d73), `main.pdf`, `STATUS.md`, `code/`.
+STATUS (2026-12-08 01:03 UTC): paper audit 1 COMPLETE. Verdict: PASS WITH MINOR REVISIONS (R1–R4 required, O1–O16 optional). Audited: `main.tex` (md5 c5b944eee0203f953c19267737d83d73), `main.pdf`, `STATUS.md`, `code/`.
 
 # Paper audit 1 — "Lower bounds for gradient growth in the critical surface quasi-geostrophic equation"
 
@@ -122,7 +122,7 @@ The arXiv sources and the Wu 1997 journal PDF were downloaded to `/tmp/audit1_sr
 
 The docstring says it runs in "about 10 seconds"; this is harmless (O11).
 
-**§7 growth ratios.** No script in `code/` reproduces Table 1, so I wrote an independent solver, `code_audit1/sqg_rerun.py`. It is pseudo-spectral with 2/3 dealiasing, Lawson IF-RK4 that integrates $\eps\Lambda$ exactly, CFL 0.4, single-threaded FFTs, and grid maxima. It runs in turnover time $s$ with viscosity $1/M$. Results so far:
+**§7 growth ratios.** No script in `code/` reproduces Table 1, so I wrote an independent solver, `code_audit1/sqg_rerun.py`. It is pseudo-spectral with 2/3 dealiasing, Lawson IF-RK4 that integrates $\eps\Lambda$ exactly, CFL 0.4, single-threaded FFTs, and grid maxima. It runs in turnover time $s$ with viscosity $1/M$. Results:
 
 | datum, $M$, $N$, $s_{\max}$ | this audit: $\cR_{\max}$ (at $s$) | Table 1 |
 |---|---|---|
@@ -223,4 +223,4 @@ The reason: the hypothesis $\Gamma\ge2Ka$ of Theorem C gives only $\lim G_\T\ge\
 
 ## Verdict
 
-(draft) PASS WITH MINOR REVISIONS — required changes R1–R5 as above; optional changes O1–O15.
+PASS WITH MINOR REVISIONS — required changes R1–R4 as above (a misprinted identity in the proof of Lemma 4.1; a false sentence about fixed data in §7; the missing "divergence-free" in Remark 8.5; "in the proof of" Theorem C in §1.3); optional changes O1–O16. Theorems A, B, C, Corollary E and all 11 BEYOND items are correct (item 11 after R3); Theorem D is correctly and clearly conditional on the exactly quoted DEJ v3 statement; citations, build, metadata and hygiene pass; every number in §7 is reproduced.
