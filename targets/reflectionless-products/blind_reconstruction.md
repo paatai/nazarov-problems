@@ -151,3 +151,100 @@ iff $\lim_{R\to\infty}[E_R(p)-E_R(q)]=0$ for all $p,q\in P$.
 finite sum. Each atom has positive mass, so "$W_\nu$ constant $\nu$-a.e." means "$W_\nu$ constant on $P$"; combine
 Lemma 3(c) with Lemma 4. $\square$
 
+## 2. H1 (reduction) — reconstruction
+
+Write $x=(x',t)$, $y=(y',\tau)\in\mathbb R^{d-1}\times\mathbb R$, $\mu=m_{d-1}\otimes\nu$, $\sigma_{d-2}:=\mathcal H^{d-2}(S^{d-2})$
+($\sigma_0=2$), and
+$$c_{d,s}:=\int_{\mathbb R^{d-1}}(1+|u|^2)^{-\frac{s+1}2}du=\pi^{\frac{d-1}2}\frac{\Gamma(\frac{s+1}2-\frac{d-1}2)}{\Gamma(\frac{s+1}2)}
+=\pi^{\frac{d-1}2}\frac{\Gamma(\frac{\beta+1}2)}{\Gamma(\frac{s+1}2)}$$
+(the standard formula $\int_{\mathbb R^n}(1+|u|^2)^{-a}du=\pi^{n/2}\Gamma(a-\frac n2)/\Gamma(a)$, $a>\frac n2$; here
+$a-\frac n2=\frac{s-d+2}2=\frac{\beta+1}2>0$). Exponents used repeatedly: $d-1-s=-\beta<0$, $d-s>0$, $s>1$.
+
+**(a) $\mu$ is a measure in the sense of [JNRT].** It is a locally finite Borel measure on $\mathbb R^d$ and
+$\mu(\{x\})=m_{d-1}(\{x'\})\nu(\{t\})=0$.
+
+**(b) Diffuse.** Let $Q=[-A,A]^d$. Since $1-s<0$, $(|z|^2+h^2)^{\frac{1-s}2}\le|z|^{1-s}$, so by Tonelli
+$$\iint_{Q\times Q}\frac{d\mu\,d\mu}{|x-y|^{s-1}}\le\nu([-A,A])^2(2A)^{d-1}\int_{|z|\le2A\sqrt{d-1}}|z|^{1-s}dz
+=\nu([-A,A])^2(2A)^{d-1}\sigma_{d-2}\frac{(2A\sqrt{d-1})^{d-s}}{d-s}<\infty .$$
+Every compact set lies in some such $Q$.
+
+**(c) Restricted growth.** By Tonelli $\int_{|x|\ge1}|x|^{-s-1}d\mu=\int\rho(t)\,d\nu(t)$ with
+$\rho(t):=\int_{\mathbb R^{d-1}}\chi_{\{|x'|^2+t^2\ge1\}}(|x'|^2+t^2)^{-\frac{s+1}2}dx'$. For $|t|\ge1$ the substitution
+$x'=|t|u$ gives $\rho(t)=c_{d,s}|t|^{d-1-(s+1)}=c_{d,s}|t|^{-1-\beta}$, and
+$(1+|t|)^{-1-\beta}\le|t|^{-1-\beta}\le2^{1+\beta}(1+|t|)^{-1-\beta}$. For $|t|<1$:
+$\rho(t)\ge\int_{|x'|\ge1}(|x'|^2+1)^{-\frac{s+1}2}dx'=:c_2>0$, and (integrand $\le1$ on the domain, $\le|x'|^{-s-1}$ for
+$|x'|\ge1$) $\rho(t)\le m_{d-1}(B'(0,1))+\sigma_{d-2}/(s+2-d)<\infty$, while $(1+|t|)^{-1-\beta}\in[2^{-1-\beta},1]$. Thus
+$\rho(t)\asymp(1+|t|)^{-1-\beta}$ uniformly, and restricted growth of $\mu$ $\iff\int(1+|t|)^{-1-\beta}d\nu<\infty$.
+
+**(d) Three kernel identities** ($h\ne0$, $j\le d-1$, $z\in\mathbb R^{d-1}$):
+
+* (I1) $\int h(|z|^2+h^2)^{-\frac{s+1}2}dz=c_{d,s}k(h)$, and $\int|h|(|z|^2+h^2)^{-\frac{s+1}2}dz=c_{d,s}|h|^{-\beta}$ (substitute $z=|h|u$).
+* (I2) $\int|z|(|z|^2+h^2)^{-\frac{s+1}2}dz=|h|^{-\beta}\int|u|(1+|u|^2)^{-\frac{s+1}2}du<\infty$ (at infinity the radial
+  integrand is $\asymp r^{d-2-s}$, $d-2-s<-1$), hence $\int z_j(|z|^2+h^2)^{-\frac{s+1}2}dz=0$ by $z\mapsto-z$. Also
+  $\int(|z|^2+h^2)^{-s/2}dz=|h|^{-\beta}\int(1+|u|^2)^{-s/2}du<\infty$ (as $s>d-1$).
+* (I3) For $\phi_0\in\operatorname{Lip}_0(\mathbb R^{d-1})$:
+  $\iint(x'_j-y'_j)|x'-y'|^{-s-1}[\phi_0(y')-\phi_0(x')]\,dx'dy'=0$, absolutely convergent. Indeed the integrand is
+  bounded by $|x'-y'|^{-s}\min\{\operatorname{Lip}\phi_0|x'-y'|,2\|\phi_0\|_\infty\}[\chi_{P'}(x')+\chi_{P'}(y')]$,
+  $P'=\operatorname{supp}\phi_0$, and $\int|z|^{-s}\min\{|z|,1\}dz<\infty$ ($d-s>0$ at $0$, $d-1-s<0$ at $\infty$);
+  substituting $x'=y'+z$ and integrating first in $y'$ gives $\int z_j|z|^{-s-1}\big[\int(\phi_0(y')-\phi_0(y'+z))dy'\big]dz=0$.
+
+**(e) The pairing.** Assume 1D restricted growth. Let $f\in\operatorname{Lip}_0(\mathbb R^d)$, $\int f\,d\mu=0$,
+$\operatorname{supp}f\subset B'(0,r_0)\times[-T_0,T_0]$, $\rho_0:=\max_{\operatorname{supp}f}|y|$. Put
+$F(t):=\int f(x',t)dx'$. Then $F\in\operatorname{Lip}_0(\mathbb R)$ ($\operatorname{Lip}F\le\operatorname{Lip}f\cdot m_{d-1}(B'(0,r_0))$,
+$\operatorname{supp}F\subset[-T_0,T_0]$), and $\int F\,d\nu=\int f\,d\mu=0$.
+Fix $\varphi\in\operatorname{Lip}_0(\mathbb R)$, $0\le\varphi\le1$, $\varphi\equiv1$ on $[-T_0-1,T_0+1]$,
+$\operatorname{supp}\varphi\subset[-T,T]$; fix $\chi\in\operatorname{Lip}_0(\mathbb R^{d-1})$, $0\le\chi\le1$, $\chi\equiv1$ on
+$B'(0,1)$, and $\chi_R:=\chi(\cdot/R)$. For $R\ge r_0+1$, $\psi_R(x):=\chi_R(x')\varphi(t)$ is in $\operatorname{Lip}_0(\mathbb R^d)$
+and $\equiv1$ on $B'(0,R)\times[-T_0-1,T_0+1]$, a neighbourhood of $\operatorname{supp}f$. By the definition
+(independence of the cut-off is part of [JNRT]'s definition; the proof is the $d$-dimensional copy of Lemma 0)
+$$\langle\mathcal R(f\mu),1\rangle_\mu=A_R+B_R,\quad A_R:=\iint K(x-y)H_{f,\psi_R}(x,y)\,d\mu\,d\mu,\quad
+B_R:=\int\mathcal R(f\mu)(1-\psi_R)\,d\mu .$$
+
+*Decay.* If $\psi_R(x)\ne1$ then $\operatorname{dist}(x,\operatorname{supp}f)\ge1$, so
+$|\mathcal R(f\mu)(x)|\le\|f\|_{L^1(\mu)}$; if moreover $|x|\ge2\rho_0$ then, by $\mathcal R(f\mu)(x)=\int[K(x-y)-K(x)]f(y)d\mu(y)$
+and $\|DK(u)\|\le s|u|^{-s-1}$, $|\mathcal R(f\mu)(x)|\le s2^{s+1}\rho_0\|f\|_{L^1(\mu)}|x|^{-s-1}$. So
+$|\mathcal R(f\mu)(x)|\le C_f(1+|x|)^{-s-1}$ on $\{\psi_R\ne1\}$, uniformly in $R$, and $\int(1+|x|)^{-s-1}d\mu<\infty$ by (c).
+
+*The term $B_R$.* $1-\psi_R=(1-\varphi(t))+\varphi(t)(1-\chi_R(x'))$, and both summands are supported in $\{\psi_R\ne1\}$.
+So $B_R=B^{(1)}+B^{(2)}_R$ with absolutely convergent integrals, and
+$|B^{(2)}_R|\le C_f\,\nu([-T,T])\int_{|x'|\ge R}|x'|^{-s-1}dx'=C_f\,\nu([-T,T])\,\sigma_{d-2}R^{d-2-s}/(s+2-d)\to0$.
+In $B^{(1)}=\int(1-\varphi(t))\mathcal R(f\mu)(x)\,d\mu(x)$ we have $|t-\tau|\ge1$ for all $\tau\in[-T_0,T_0]$ whenever
+$\varphi(t)<1$; by (I2), $\iint|K(x-y)||f(y)|dx'd\mu(y)\le\|f\|_{L^1(\mu)}\int(|z|^2+1)^{-s/2}dz<\infty$ for such $t$, so Fubini
+and (I1), (I2) give $\int\mathcal R(f\mu)_d(x',t)dx'=c_{d,s}\int k(t-\tau)f(y)d\mu(y)=c_{d,s}\,k(F\nu)(t)$ and
+$\int\mathcal R(f\mu)_j(x',t)dx'=0$ for $j<d$. Hence $B^{(1)}=c_{d,s}\big(\int k(F\nu)(1-\varphi)\,d\nu\big)e_d$.
+
+*The term $A_R$.* Let $H_\infty(x,y):=\tfrac12[f(y)\varphi(t)-\varphi(\tau)f(x)]$. It vanishes on the diagonal, is bounded by
+$M_f:=\|f\|_\infty$, is Lipschitz in $x$ with constant $L:=\frac12(\|f\|_\infty\operatorname{Lip}\varphi+\operatorname{Lip}f)$, and is
+supported in $\{y\in\operatorname{supp}f,|t|\le T\}\cup\{x\in\operatorname{supp}f,|\tau|\le T\}$. With the nonincreasing
+function $g_0(r):=r^{-s}\min\{Lr,M_f\}$,
+$\int_{|t|\le T}g_0(|x-y|)d\mu(x)\le\nu([-T,T])\int_{\mathbb R^{d-1}}g_0(|z|)dz=:\nu([-T,T])M_0$, with
+$M_0\le\sigma_{d-2}[L/(d-s)+M_f/(s+1-d)]<\infty$. Hence
+$\iint|K(x-y)H_\infty|\,d\mu\,d\mu\le2\mu(\operatorname{supp}f)\nu([-T,T])M_0<\infty$, and $A_\infty:=\iint KH_\infty\,d\mu\,d\mu$
+is well defined. Moreover
+$H_{f,\psi_R}-H_\infty=-\tfrac12[f(y)\varphi(t)(1-\chi_R(x'))-f(x)\varphi(\tau)(1-\chi_R(y'))]$, and for $R\ge2r_0$,
+$y\in\operatorname{supp}f$, $|x'|\ge R$ we have $|x-y|\ge|x'|/2$; so
+$|A_R-A_\infty|\le\|f\|_{L^1(\mu)}2^s\nu([-T,T])\int_{|x'|\ge R}|x'|^{-s}dx'=O(R^{d-1-s})\to0$.
+Therefore $\langle\mathcal R(f\mu),1\rangle_\mu=\lim_R(A_R+B^{(1)}+B_R^{(2)})=A_\infty+B^{(1)}$.
+
+*Computing $A_\infty$.* By Fubini, $A_\infty=\iint I(t,\tau)\,d\nu(t)d\nu(\tau)$ with
+$I(t,\tau):=\iint K(x-y)H_\infty(x,y)\,dx'dy'$, absolutely convergent for $\nu\times\nu$-a.e. $(t,\tau)$.
+- $t\ne\tau$: the two halves of $H_\infty$ give separately absolutely convergent integrals (by (I1), (I2):
+  $\iint|K(x-y)||f(y',\tau)|dx'dy'\le C|t-\tau|^{-\beta}\int|f(y',\tau)|dy'$). Integrating first in $x'$ (resp. $y'$),
+  (I1) gives $I_d(t,\tau)=c_{d,s}k(t-\tau)\frac12[F(\tau)\varphi(t)-\varphi(\tau)F(t)]=c_{d,s}k(t-\tau)H_{F,\varphi}(t,\tau)$, and (I2)
+  gives $I_j(t,\tau)=0$ for $j<d$.
+- $t=\tau$ (relevant only at atoms of $\nu$): $K_d(x-y)=(t-\tau)|x-y|^{-s-1}=0$, so $I_d(t,t)=0$; and
+  $I_j(t,t)=\frac12\varphi(t)\iint(x'_j-y'_j)|x'-y'|^{-s-1}[f(y',t)-f(x',t)]dx'dy'=0$ by (I3) with $\phi_0=f(\cdot,t)$.
+
+So $A_\infty=c_{d,s}\big(\iint_{t\ne\tau}k(t-\tau)H_{F,\varphi}\,d\nu\,d\nu\big)e_d=c_{d,s}B_\nu(F,\varphi)e_d$ — the diagonal
+is excluded automatically, matching the 1D convention. Since $\varphi\equiv1$ near $\operatorname{supp}F$,
+$$\boxed{\ \langle\mathcal R(f\mu),1\rangle_\mu=c_{d,s}\Big[B_\nu(F,\varphi)+\int k(F\nu)(1-\varphi)d\nu\Big]e_d=c_{d,s}\,\ell_\nu(F)\,e_d\ }.$$
+
+**(f) Equivalence.** Under 1D restricted growth, $\mu$ is diffuse with restricted growth by (b), (c). If $\nu$ is
+1D-reflectionless, every pairing vanishes by (e). Conversely, given admissible $g$, let $f(x',t):=\chi_1(x')g(t)$ with
+$\chi_1\in\operatorname{Lip}_0(\mathbb R^{d-1})$, $\int\chi_1=1$; then $f\in\operatorname{Lip}_0(\mathbb R^d)$, $\int f\,d\mu=0$, $F=g$,
+so $0=c_{d,s}\ell_\nu(g)$, and $c_{d,s}>0$. Without 1D restricted growth $\mu$ is not reflectionless (no restricted
+growth), and $\ell_\nu$ is undefined.
+
+**Verdict H1: VALID.** All parts were reconstructed, including the constant $c_{d,s}$ (numerically confirmed for
+$d=2,3$, `code_blind/checks.py`). Nothing needed to change.
+

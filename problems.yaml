@@ -2545,8 +2545,20 @@ problems:
   year: 2026
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: rigidity near D = 1/2. If origin-symmetric planar convex bodies K_n satisfy K_n^(D_n) = lambda_n K_n with D_n tending to 1/2 and, after linear normalisation, converge in C^2, then the limit is an ellipse (new as far as we can tell). Hence the natural route to a counterexample, continuing a smooth non-elliptic solution of the limiting equation (a Radon body, such as those of N124) to symmetric solutions with D near 1/2, fails in the C^2 topology: at second order the centro-affine curvature would have to agree at conjugate points, while on a Radon body its product at conjugate points is constant. Open: the symmetric global case for a single D, local rigidity near ellipses uniform as D tends to 1/2, and non-smooth Radon limits such as the affine-regular hexagon'
   openness_file: catalog/openness/D_convex.md
+  target: flotation-homothety
+  progress: partial
+  result: partial
+  short_title: Rigidity of symmetric flotation homotheties near D = 1/2
+  keywords:
+  - convex bodies of flotation
+  - homothety conjecture
+  - Radon curves
+  - centro-affine curvature
+  - floating bodies
+  - ellipse characterization
+  - planar convex geometry
 - id: N124
   slug: a-continuum-of-affinely-inequivalent-non-ellipti
   title: a continuum of affinely inequivalent non-elliptic solutions

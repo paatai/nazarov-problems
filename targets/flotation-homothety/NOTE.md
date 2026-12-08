@@ -1,3 +1,5 @@
+STATUS (2026-12-08 07:48 PT): VERIFIED (hostile + blind): Theorem 9 (C² limits of symmetric solutions with D → 1/2 are ellipses) and Corollary 10 (the continuation route from non-elliptic Radon bodies fails in C²). N123 PARTIAL; open: global symmetric case for a single D, Lemma L*, non-smooth Radon limits.
+
 # Target flotation-homothety — restricted homothety conjecture, origin-symmetric planar case near D = 1/2 (P144-Q1 / N123)
 
 Status: literature verdict STILL OPEN (`catalog/openness/D_convex.md`, block "P144-Q1", lines 445–467). Note written 2026-12-08.

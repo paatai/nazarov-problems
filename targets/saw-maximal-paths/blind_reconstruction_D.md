@@ -197,5 +197,107 @@ P(F, N_n ≤ 2^{n/1000}) ≤ (n/136+3)(1−λ)^{−2} e^{−1.5258(n/136+1)} + e
 Only the first term involves R: for R = ⌊εn⌋ with any fixed ε > 0 the same proof gives C1 with δ_1 = min(1/1000, ε). So the
 constant 136 plays no role, and δ_1, n_1 are uniform in q ∈ [0.99, 1). (DKNPS Theorem 1 is not used.)
 
-<!-- C1 proof continues below -->
+### 4.2 Two counting estimates
+**Lemma S.** Let L be a set of N sites and S_L := Σ |K|, the sum over the distinct closed *-clusters K meeting L. Then
+P(S_L ≥ N/2) ≤ e^{−0.0432 N}.
+
+*Proof.* A.s. every closed *-cluster is finite (P(|K(x)| ≥ s) ≤ λ^s → 0). If S_L ≥ N/2, let K_1,…,K_j be the distinct clusters
+meeting L and x_i ∈ K_i ∩ L (distinct, since the K_i are disjoint). So there exist j ≤ N, distinct x_1,…,x_j ∈ L, and pairwise
+disjoint *-connected sets K_i ∋ x_i of sizes s_i ≥ 1 with Σ s_i ≥ N/2, all closed; for given disjoint sets the probability that all
+are closed is p^{Σ s_i}. Given x_i and s_i there are a_{s_i} choices of K_i. Using 𝟙{Σ s_i ≥ N/2} ≤ e^{θ(Σ s_i − N/2)},
+P(S_L ≥ N/2) ≤ e^{−θN/2} Σ_{j} C(N,j) G^j = e^{−θN/2}(1+G)^N,  G := Σ_{s≥1} a_s p^s e^{θs} ≤ p e^θ + Σ_{s≥2} (λe^θ)^s
+(a_1 = 1 and a_s p^s ≤ λ^s). With e^θ = 3/2, p ≤ 0.01, λ ≤ 0.21747: λe^θ ≤ 0.32620, G ≤ 0.015 + 0.32620²/0.67380 ≤ 0.17292,
+ln(1+G) ≤ 0.15949, θ/2 ≥ 0.20273; so the bound is ≤ e^{−0.0432N}. ∎
+
+**Binomial bound.** If Z is the number of closed sites in a fixed set of N sites, P(Z ≥ N/20) ≤ C(N,k)p^k with k = ⌈N/20⌉,
+≤ (eNp/k)^k ≤ (20ep)^k ≤ (0.2e)^{N/20} = e^{−0.03047N}.
+
+### 4.3 The ray walk with detours
+Write r_x := (x,0) and, for a finite set K, I_K := {min_x K − 1, …, max_x K + 1} (min_x, max_x = extreme abscissae). Since the
+abscissae of a *-connected set form an integer interval, the number of columns met by K, ext(K) := max_x K − min_x K + 1, is ≤ |K|.
+Every site of Δ(K) has abscissa in I_K.
+
+Fix n and assume **(H)**: |C(0)| = ∞ and every closed *-cluster meeting {r_0,…,r_n} is finite. Define a finite walk ψ:
+put f_0 := 0. Given an open ray site r_{f_{i−1}} with f_{i−1} < n already reached: if r_x is open for all f_{i−1} ≤ x ≤ n, walk right
+to r_n and stop. Otherwise let c_i := min{x > f_{i−1} : r_x closed} (≤ n), K_i := K(r_{c_i}), g_i := max{x : r_x ∈ K_i}, f_i := g_i + 1;
+walk right from r_{f_{i−1}} to r_{c_i−1}, then follow a path D_i inside Δ(K_i) from r_{c_i−1} to r_{f_i} (fixed deterministic rule,
+e.g. lexicographically first shortest path); stop if f_i ≥ n, otherwise continue. As c_{i+1} > f_i > c_i the procedure stops.
+
+*Validity.* (a) r_0 = 0 is open (|C(0)| = ∞). (b) r_{c_i−1} ∈ Δ(K_i): it is open (ray sites in [f_{i−1}, c_i−1] are open by the choice
+of c_i), nn-adjacent to r_{c_i} ∈ K_i, and joined to 0 by the open walk built so far, so it lies in C(0); C(0) is nn-connected,
+infinite and disjoint from K_i, hence C(0) ⊆ U(K_i). (c) r_{f_i} ∈ Δ(K_i) and is open: r_{f_i} ∉ K_i (maximality of g_i), it is
+nn-adjacent to r_{g_i} ∈ K_i, a closed site *-adjacent to K_i would belong to K_i, and the ray {r_x : x ≥ f_i} avoids K_i, so
+r_{f_i} ∈ U(K_i). (d) Δ(K_i) is nn-connected by (T2) and consists of open sites (same maximality argument), so D_i exists, is open, and
+has at most |Δ(K_i)| − 1 ≤ 8|K_i| steps. (e) The K_i are pairwise distinct (r_{c_{i+1}} lies to the right of every ray site of
+K_1,…,K_i) and all meet {r_0,…,r_n}.
+
+So ψ is an open nn-walk from 0 to a ray site r_X with X ≥ n. Its ray sites are visited only during the "ray segments"
+[f_{i−1}, c_i−1] (and the final one), traversed left to right; the skipped ray positions [c_i, g_i] lie in I_{K_i}; the detour D_i lies
+in the columns of I_{K_i}, and I_{K_i} ∋ c_i − 1, c_i, f_i.
+
+**Lemma 4.2 (clean positions).** Let x ≥ 0 with x+1 ≤ n and x, x+1 ∉ ∪_i I_{K_i}. Then (i) ψ visits r_x and r_{x+1} exactly once, at
+consecutive times τ, τ+1; (ii) ψ[0,τ] lies in {abscissa ≤ x}, ψ[τ+1, end] lies in {abscissa ≥ x+1}, and the only sites of ψ in
+the columns x, x+1 are r_x and r_{x+1}; (iii) τ+1 ≤ (x+1) + 8 Σ_{i : c_i ≤ x} |K_i|.
+
+*Proof.* x is not a skipped position, so it lies in a ray segment [f_{i−1}, c_i − 1] (or the final one); x ≠ c_i − 1 since otherwise
+x+1 = c_i ∈ I_{K_i}; so x+1 lies in the same segment and ψ steps r_x → r_{x+1}. Each I_{K_l} is an integer interval avoiding x and
+x+1: for l < i it contains f_l ≤ x, hence I_{K_l} ⊆ (−∞, x−1]; for l ≥ i it contains c_l ≥ c_i ≥ x+2, hence I_{K_l} ⊆ [x+2, ∞).
+Detours D_l with l < i occur before time τ and lie in columns ≤ x−1; those with l ≥ i occur after τ+1 and lie in columns ≥ x+2;
+ray segments before τ (after τ+1) lie at positions ≤ x (≥ x+1). This gives (i) and (ii). For (iii), the ray steps before time τ+1
+are ≤ x+1 in number (disjoint sub-intervals of [0, x+1]) and the detours before are D_l, l < i, each with ≤ 8|K_l| steps; for
+l < i one has c_l ≤ g_l < f_l ≤ f_{i−1} ≤ x, and conversely c_l ≤ x forces l < i (as c_i ≥ x+2). ∎
+
+**Lemma 4.3 (loop erasure).** Let LE(ψ) be the chronological loop erasure: LE_0 = ψ_0, σ_k := max{t : ψ_t = LE_k},
+LE_{k+1} := ψ_{σ_k+1}, until LE_k = ψ_end. It is an open SAW from 0 to r_X, so it has ≥ n steps, and σ_0 < σ_1 < …, so the
+LE-index k of a site is ≤ σ_k. If x is as in Lemma 4.2, then r_x, r_{x+1} are consecutive in LE(ψ), the LE-index of r_{x+1} is
+≤ τ+1, and (x,1), (x+1,1) ∉ LE(ψ).
+
+*Proof.* Let k be the first index with σ_k ≥ τ. If k = 0, all visits of ψ_0 = 0 lie in ψ[0,τ] by Lemma 4.2(ii), so σ_0 ≤ τ. If k ≥ 1,
+then σ_{k−1}+1 ≤ τ, so LE_k ∈ ψ[0,τ] and again all its visits are ≤ τ (Lemma 4.2(ii): ψ[0,τ] and ψ[τ+1,end] are disjoint). Hence
+σ_k = τ, LE_k = r_x, LE_{k+1} = ψ_{τ+1} = r_{x+1} and σ_{k+1} = τ+1 (single visit). The last statement follows from Lemma 4.2(ii)
+since LE(ψ) ⊆ ψ. ∎
+
+### 4.4 Proof of Proposition 4.1
+Parameters: s_0 := ⌈n/200⌉, ℓ := ⌊(⌊n/2⌋ − 4s_0 − 12)/5⌋, ℓ_2 := ℓ + s_0 + 2, N_2 := ℓ_2 + 1. Good event 𝒢:
+- (g1) every closed *-cluster meeting {r_0,…,r_n} has fewer than s_0 sites;
+- (g2) S := Σ |K| over the closed *-clusters K meeting {r_0,…,r_{ℓ_2}} satisfies S < N_2/2;
+- (g3) Z_0 := #closed sites in {r_0,…,r_{ℓ_2}} satisfies Z_0 < N_2/20;
+- (g4) Z_1 := #closed sites in {(x,1) : 0 ≤ x ≤ ℓ} satisfies Z_1 < (ℓ+1)/20.
+
+*Probability.* By Peierls, Lemma S and the binomial bound,
+P(𝒢^c) ≤ (n+1)λ^{s_0} + e^{−0.0432N_2} + e^{−0.03047N_2} + e^{−0.03047(ℓ+1)}. For n ≥ 10^4: s_0 ≥ n/200, ℓ ≥ 0.096n − 4.3,
+N_2 ≥ 0.101n − 1.3, so P(𝒢^c) ≤ (n+1)e^{−0.00762n} + e^{−0.00436n+0.06} + e^{−0.00307n+0.04} + e^{−0.00292n+0.11} ≤ e^{−n/400}
+for n ≥ n_* (absolute; nothing depends on q beyond p ≤ 0.01).
+
+*Deterministic part.* Assume 𝒢 ∩ {|C(0)| = ∞}; then (H) holds by (g1), and ψ, LE(ψ) are defined. Let π be the first n steps of
+LE(ψ) (an open SAW of n steps from 0). Call x ∈ {0,…,ℓ−1} *clean* if x, x+1 ∉ ∪_i I_{K_i} and (x,1), (x+1,1) are open.
+1. *Far clusters are harmless.* If c_i > ℓ_2 then, by (g1), min_x K_i ≥ max_x K_i − (|K_i|−1) ≥ c_i − s_0 + 2 ≥ ℓ + 5, so
+   I_{K_i} ⊆ [ℓ+4, ∞) contains no x, x+1 ≤ ℓ. The K_i with c_i ≤ ℓ_2 are among the clusters meeting {r_0,…,r_{ℓ_2}}.
+2. *Counting.* A cluster K excludes at most |I_K| + 1 = ext(K) + 3 ≤ |K| + 3 values of x (those with x ∈ I_K or x+1 ∈ I_K); the
+   number of clusters meeting {r_0,…,r_{ℓ_2}} is ≤ Z_0; a closed site (y,1) excludes ≤ 2 values. Hence
+   #clean ≥ ℓ − S − 3Z_0 − 2Z_1 ≥ ℓ − 0.65 N_2 − 0.1(ℓ+1) ≥ 0.25ℓ − 0.00325n − 2.7 ≥ 0.02075n − 3.8   (n ≥ 10^4).
+3. *Early position.* For clean x, Lemma 4.2(iii), (g2) and item 1 give τ+1 ≤ ℓ + 8S ≤ ℓ + 4N_2 = 5ℓ + 4s_0 + 12 ≤ ⌊n/2⌋. By
+   Lemma 4.3, r_x = π_i, r_{x+1} = π_{i+1} for some i with i+1 ≤ ⌊n/2⌋, and (x,1), (x+1,1) are open and off π.
+4. *Moves.* For clean x the bump at i with w = e_2 (⊥ π_{i+1} − π_i = e_1), a' = (x,1), b' = (x+1,1), is admissible, with support
+   {r_x, r_{x+1}, (x,1), (x+1,1)} ⊆ {π_0,…,π_{⌊n/2⌋}} ∪ (ℤ²∖π). Choosing clean positions pairwise ≥ 2 apart (every second one in
+   increasing order) gives k ≥ #clean/2 ≥ 0.0103n − 1.9 bumps with pairwise disjoint supports (in the sense of §1.1, path parts
+   {i,i+1} disjoint).
+5. By C4(a), N_n ≥ 2^{min(k,⌊n/4⌋)} ≥ 2^{n/100} for n ≥ 10^4.
+
+Hence {|C(0)| = ∞, N_n < 2^{n/100}} ⊆ 𝒢^c for n ≥ n_*, and Proposition 4.1 follows. With §4.1 this proves C1 (δ_1 = 10^{−3},
+any R = ⌊εn⌋, in particular R = ⌊n/136⌋). ∎
+
+Arithmetic check of item 2: with s_0 ≤ n/200 + 1, N_2 = ℓ + s_0 + 3 ≤ ℓ + n/200 + 4, so
+ℓ − 0.65N_2 − 0.1(ℓ+1) ≥ 0.25ℓ − 0.65(n/200 + 4) − 0.1, and ℓ ≥ (n/2 − 1/2 − 4(n/200+1) − 12)/5 − 1 = 0.096n − 4.3.
+Item 3: S < N_2/2 gives 8S < 4N_2. Item 5: k ≥ (0.02075n − 3.8)/2 ≥ 0.010375n − 1.9 ≥ n/100 for n ≥ 5100, and ⌊n/4⌋ ≥ n/100;
+so items 2–5 hold for all n ≥ 10^4.
+
+### 4.5 Remarks on C1
+- What is really proved: P(|C(0)| = ∞, N_n < 2^{n/100}) ≤ e^{−n/400} (uniformly in q ∈ [0.99,1)); the event {0 ↔ ∂B_R} enters
+  only through P(0 ↔ ∂B_R, |C(0)| < ∞) ≤ poly(R)·λ^{R}. So the "136" is inessential, and C1 holds with R = ⌊εn⌋ for every ε > 0.
+- Tools used: Peierls with the (8e)^k animal bound, (T1), (T2), independence (union bounds over disjoint closed sets — BK is not
+  needed), and C4(a) with bumps only. DKNPS Theorem 1 is not needed (it would only give a q-dependent δ).
+- The constants (1/100, 1/400, 1/1000) are crude; the Monte Carlo in §5 shows the actual fraction of usable bumps is much larger.
+
+<!-- numerics below -->
 
