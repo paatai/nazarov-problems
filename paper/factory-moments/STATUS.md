@@ -1,17 +1,18 @@
 # Paper status: factory-moments (P047-Q2, problem N186)
 
-**Status: awaiting two independent paper audits.**
+**Status: awaiting confirmation of revision 1 by both paper auditors.**
 
 - Title: *Finite moments of the number of tosses in Bernoulli factories: the Besov condition is
   sufficient but not necessary*
 - Author line: Curated by Paata Ivanisvili (amsart, `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`;
   PDF author set, empty Creator/Producer; no affiliation, address or e-mail). `\NoCaseChange` is the
   LaTeX kernel command; the companion paper does not define it either.
-- `main.tex`: 788 lines, md5 `d7664c69673134439cd2e4ec64d5e8df`.
-- `main.pdf`: 18 pages, md5 `486e39e7a9869f47c0602cbccaa877f8`. Compiled with pdflatex, four passes
-  after the last edit, in a scratch directory; only `main.pdf` was copied here, so this directory
-  holds no auxiliary files. The log has no warnings, no undefined references or citations and no
-  overfull or underfull boxes.
+- `main.tex` (revision 1): 788 lines, md5 `9ea6c89d47e929bfbb3892bbfb89e915`. The audited version
+  had md5 `d7664c69673134439cd2e4ec64d5e8df`; the changes are listed in `REVISIONS.md`.
+- `main.pdf` (revision 1): 18 pages, md5 `6412808d4fa19d5398e09af09c14db3b`. The audited version had
+  md5 `486e39e7a9869f47c0602cbccaa877f8`. Compiled with pdflatex, four passes after the last edit, in
+  a scratch directory; only `main.pdf` was copied here, so this directory holds no auxiliary files.
+  The log has no warnings, no undefined references or citations and no overfull or underfull boxes.
 
 ## Target
 
@@ -47,7 +48,8 @@ alpha > 0 (Theorem B), and, for 0 < alpha < 1, that no monotone or asymptoticall
 on (E_k(f)) characterizes (U_alpha) (Proposition C, Corollary C1). The following are stated as open
 in the abstract, in the Scope paragraph of Section 1 and in Section 7 (7.3 and 7.4):
 - Conjecture D (local characterization);
-- the cusp for alpha >= 1, and Corollary C1 for alpha >= 1;
+- the cusp for alpha >= 1 with 2 alpha not in 2N (for integer alpha the cusp is a polynomial), and
+  whether Corollary C1 holds for such alpha (Problem 2 in 7.4);
 - the pointwise version (P_alpha), about which nothing is proved beyond Section 7.1;
 - a summable form of Taylor's necessity theorem (Problem 4 in 7.4).
 
@@ -57,7 +59,7 @@ The numerics of Section 6 are evidence only.
 
 | Result (paper) | Statement | Source | Verification status |
 |---|---|---|---|
-| Theorem A (Sec. 3; (1.3), (1.4)) | (B_alpha) implies (U_alpha), with the explicit uniform tail sup_p P_p(N > n) <= 8 T_j + 2^(1-n) for K 4^j <= n < K 4^(j+1), and an explicit moment bound | constructor_A §2; proof by blind_reconstruction I1 (Lemma 2.9, constant gaps at levels K 4^j) | VERIFIED (hostile audit + blind reconstruction). Credited in the abstract, in Sec. 1 and in Remark 3.1 as a routine consequence of Taylor's mixture construction, in his counting and in HNP's |
+| Theorem A (Sec. 3; (1.3), (1.4)) | (B_alpha) implies (U_alpha), with the explicit uniform tail sup_p P_p(N > n) <= 8 T_j + 2^(1-n) for K 4^j <= n < K 4^(j+1), and an explicit moment bound | constructor_A §2; proof by blind_reconstruction I1 (Lemma 2.9, constant gaps at levels K 4^j) | VERIFIED (hostile audit + blind reconstruction). Credited in the abstract and in Sec. 1 as a routine consequence of Taylor's mixture construction, in Taylor's counting and in HNP's; that derivation is only sketched, in Remark 3.1 |
 | Lemma 2.9 | for P of degree m and n >= 4m^2, the degree-n Bernstein coefficients satisfy \|c_k^(n)(P)\| <= 2 \|\|P\|\| and \|c_k^(n)(P) - P(k/n)\| <= (4m^2/n) \|\|P\|\| | blind_reconstruction I1; the one-coin case of [Ta, Lemma 3.1] | VALID (blind); proof re-derived by the writer; numerical check in Sec. 6 |
 | Theorem B (Sec. 4.3) | for every alpha > 0, a sum f_eps of separated bumps satisfies (U_alpha) when eps <= eps_0, and E_k(f_eps) is of exact order k^(-2 alpha), so (B_alpha) fails. Main new result | constructor_A §4 (Lemma B1, Theorem B) | VERIFIED (hostile audit, fixes F1 and F4; blind I2). Some constants re-derived by the writer, see the points for the auditors |
 | Lemma 4.1 (Sec. 4.2) | one-bump consistent sandwich (S1)-(S5) with per-bump moment K_5 eps min{1, (w/delta)^alpha} | constructor_A §4 (Lemma B1) | VALID WITH FIXES (hostile audit, F1); every step re-derived by the writer |
@@ -68,7 +70,7 @@ The numerics of Section 6 are evidence only.
 | Proposition 7.1 (Sec. 7.2) | local approximation numbers are bounded by best approximation numbers | constructor_A, Lemma A1 | VALID (hostile audit) |
 | Proposition 7.2 (Sec. 7.2) | consistency of Conjecture D with Theorems A, B and Proposition C | constructor_A §7 | VALID WITH FIXES (hostile audit, F8); not blind-reconstructed |
 | Conjecture D (Sec. 7.3) | (U_alpha) iff (L_alpha), with weight exponent 2q+2 | constructor_A §7 | conjecture, not claimed; plans (D1), (D2) and Remark 7.3 are heuristic |
-| Remarks 3.1, 3.2, 3.3, 4.2, 4.3, 5.2, 5.3, 5.4 | remarks | constructor_A, audit_hostile §§3, 5, 6 | remark level; Remark 3.1 is a sketch |
+| Remarks 3.1, 3.2, 3.3, 4.2, 4.3, 5.2, 5.3, 5.4 | remarks | constructor_A, audit_hostile §§3, 5, 6 | remark level; Remark 3.1 is labelled a sketch and is not used |
 
 ## Fixes F1-F8 of the hostile audit and where they are applied
 
@@ -142,7 +144,8 @@ from timing lines.
   only for 0 < alpha < 1, while the Besov statements hold for every alpha > 0.
 - Reading of the question (Sec. 1): HNP's parenthetical identity, and counting by rounds.
 - Theorem A is credited plainly to Taylor's construction. Remark 3.1, the transfer to HNP's
-  counting, is a sketch. Theorem A itself is proved independently in Sec. 3.
+  counting, is a sketch, and since revision 1 it is labelled as one. Theorem A itself is proved
+  independently in Sec. 3.
 - Constants and steps re-derived by the writer (differences from `constructor_A.md` noted):
   - K_3 = 2^(2 beta) D (theta+1)(1 + C_(2 beta)) in Lemma 4.1 (S4); the constructor has
     2^(beta+1) D (theta+1)(1 + C_(2 beta)^(1/2)).
@@ -156,8 +159,10 @@ from timing lines.
   this also follows from Taylor's necessity theorem.
 - Citations to check against the books and papers:
   - [DL, Chapter 4] for the Bernstein and Markov inequalities, and [DL, Chapters 7 and 8] for
-    Jackson's theorem for algebraic polynomials. These are chapter-level citations; the chapter
-    titles were checked against the book's table of contents.
+    Jackson's theorem for algebraic polynomials. These are chapter-level citations. The chapter
+    numbers and titles were checked against the chapter list in a published review of the book
+    (Acta Sci. Math. (Szeged) 59 (1994)) and in online catalogue records of the book, not against the
+    book itself. Paper audit 2 confirmed them independently.
   - [DT, Theorems 7.2.1 and 7.2.4]; [Ho, (4.16)]; [Lo, Theorem 3].
   - [NP, Propositions 22, 23 and Question 3].
   - [Ta, Lemmas 3.1, 3.2, Propositions 3.3, 4.3 and Theorem 1.1].
@@ -170,8 +175,9 @@ from timing lines.
 - `hypertexnames=false` is set so that the lettered results (A, B, C, C1, D) get unique anchors;
   the companion paper does not need this.
 - Numerics: the one-bump test uses theta = 1, outside the hypothesis of [BF, Lemma 6.1], so it tests
-  the structure of the construction and not its constants. The linear program for M = 16 has not
-  converged in the computed range; the paper says so.
+  the structure of the construction and not its constants. None of the linear-program runs shows
+  the limit as J -> infinity. Since revision 1, Section 6 says so for every run and gives the
+  per-step decrease at the largest J computed.
 - Proposition 7.2(b) for general q relies on Step 1 of the proof of Lemma 4.1.
 
 ## Audits
