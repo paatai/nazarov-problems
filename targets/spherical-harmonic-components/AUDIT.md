@@ -46,3 +46,14 @@ P, D and the reduction are verified by the hostile audit.
 would give c_N ≥ 1/4 + 0.00108 and disprove Leydold's 1993 conjecture for large even degree; it then needs an independent blind check.
 Corrections made by the coordinator: NOTE §5 ("perturbing separable harmonics cannot beat 1/4") reworded — Theorem 3 holds only in a small
 (non-quantified, at most exponentially small) neighbourhood; the same remark in the openness block of P067-Q14 annotated.
+
+## Theorem 4 (after Lemma T): independent checks
+- Lemma T written in full by constructor A (`constructor_A_lemmaT.md`, md5 eefbebd5…, commit 4380792; finished 13:00 PT). Statements-only file for the
+  level-2 blind check: `blind_statements_T4.md`.
+- Blind reconstruction, level 1 (bc-026d2016…, `blind_reconstruction_T4_L1.md`, md5 4aff1059…), finished 13:42 PT: claim c_N > 1/4 **VALID** with an
+  independent construction and proof: n ∈ 28ℕ, g = Ŷ^m − δŶ^n + εŶ^k with m = n/2, k = n/28, δ ≍ 1/n, ε = ½δ sinⁿ(π/6 + η); band crossings resolved by
+  −δŶ^n (≈ n²/4 components); in the polar caps (θ < θ* ≈ 0.0971, Φ(θ*) = log 2, Riccati comparison) the grid of εŶ^k dominates and Ŷ^m − δŶ^n is
+  negative at its crossings (m/k = 14 = twice an odd number); amplitude bounds by Prüfer and energy arguments only; components counted with
+  octagonal Jordan discs. Result c_N ≥ 1/4 + c_0 = 0.2510820…, certified c_N ≥ 0.2510807 by a rigorous one-sided quadrature; numerically the count
+  exceeds m(m+1) from n = 2240.
+- Pending: hostile audit of Lemma T and Theorem 4 (bc-5eb96163…, `audit_hostile_lemmaT.md`); blind reconstruction, level 2 (bc-20de0fac…).

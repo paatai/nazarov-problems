@@ -57,3 +57,15 @@ hostile audit of Theorem S and an independent level-1 blind reconstruction of it
   (2δ/e)^{2(1−c)}; write out the general-δ computation or cite constructor B's Theorem 3(b); one sentence on continuity of m ↦ |E_m|; the upper constant
   depends on δ; Ransford citation to be checked). Novelty: new as far as we can tell (the method is classical). The auditor sketches a uniform-in-δ
   Theorem S′ (unaudited). Independent blind reconstruction of Theorem S (bc-b90e80c8…) pending.
+- Theorem S, independent blind reconstruction, level 1 (bc-b90e80c8…, `blind_reconstruction_N146_S.md`, md5 1038478e…), finished 13:42 PT: S1 (the
+  lower bound κ|E|^c(log(1/|E|))^{−2(1−c)} for δ ≥ δ_0, |E| ≤ s_0) and S2 (sharpness at every fixed δ) both **VALID**, by a different method (at scale
+  D ≍ (δ/L)², u = a − N with a the circle mean, 1/D-Lipschitz and ≤ 2√D by Bernstein–Walsh, and N ≥ 0 controlled by a Cartan-type estimate; a dyadic
+  stopping time), with explicit constants κ = (1−c)e^{−(1−c)/2}τ_0^{2(1−c)}/(32e(3−2c)), τ_0 = min{(1−c)δ_0/8, ½}; S2 via u_m = g_{Ω_m}(·,∞) − m g_{Ω_m}(·,0),
+  Ω_m = ℂ̂∖[m²,1], with ratio → (4e^{−2}δ²)^{1−c}, so κ ≍ δ_0^{2(1−c)} is sharp.
+
+## Coordinator's verdict on Theorem S (2026-12-08 13:43 PT)
+**VERIFIED (hostile audit + independent blind reconstruction):** Theorem S and its sharpness. For fixed c ∈ (0,1) and δ ≥ δ_0 > 0, the minimal length
+of {u ≤ −cδ} over admissible u with |{u ≤ −δ}| = |E| small is of exact order |E|^c (log(1/|E|))^{−2(1−c)} (lower constant depending on c and δ_0, upper
+on c and δ). **N146 SOLVED with the sharp order** (beyond the |E|^{c+ε} bound). Fixes for the paper: the general-δ computation (or a citation of
+constructor B's Theorem 3(b)), continuity of m ↦ |E_m|, the δ-dependence of the upper constant, the Ransford citation. The uniform-in-δ Theorem S′
+sketched by the hostile auditor is not verified. Next: a paper on N146 (standalone).

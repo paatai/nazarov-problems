@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 13:42 PT (= 21:42 UTC; hour ~66 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 13:43 PT (= 21:43 UTC; hour ~66 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -451,7 +451,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Theorem 4 claimed unconditional, c_N ≥ 1/4 + c_0(1/28) = 0.2510821 (n ∈ 28ℕ, n ≥ 1008), which would disprove Leydold's 1993 conjecture for large
   even degree. Checks running: hostile audit of Lemma T + Thm 4 (audit_hostile_lemmaT.md; bc-5eb96163…), blind level 1 on c_N > 1/4 from the
   statement only (blind_reconstruction_T4_L1.md; bc-026d2016…) and, in parallel because of the stakes, blind level 2 with the statements-only file
-  blind_statements_T4.md (blind_reconstruction_T4_L2.md; bc-20de0fac…). Paper after the verdict.
+  blind_statements_T4.md (blind_reconstruction_T4_L2.md; bc-20de0fac…). Blind L1 (13:42 PT): VALID — independent construction, c_N ≥ 0.2510820…,
+  certified ≥ 0.2510807. Waiting for the hostile audit of Lemma T (and blind L2). Paper after the verdict.
 - barker-larman-planar (P137-Q5 / N116): the planar Barker–Larman problem. Constructor A done (12:54 PT; unaudited; commit f8c0757, md5 36d60ad3…):
   Thm A (first-variation kernel trivial for irrational / odd-denominator rotation numbers), Prop 2 (reproof of Barker–Larman Lemma 2: equal rotation
   numbers p/N, N even ≥ 4), Thm C (uniqueness near discs with q odd in finite-dimensional classes; ≤ 3 intersection components ⇒ K₁ = K₂), Prop 4
@@ -481,7 +482,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   order. **VERIFIED Thm 1–3 → N146 SOLVED (progress full)** (13:04 PT; mini-observations AUDIT.md). Theorem S (one proof): hostile
   (audit_hostile_N146_S.md; 13:28 PT: Lemma 1.2 and Theorem S VALID; sharpness VALID WITH FIXES — at every fixed δ the endpoint example gives
   |F|/φ(|E|) → (2δ/e)^{2(1−c)}; upper constant depends on δ; new AFAWCT; the auditor sketches a uniform-in-δ Theorem S′, unaudited) and
-  independent blind level 1 (blind_reconstruction_N146_S.md; bc-b90e80c8…) running. Paper (standalone, or
+  independent blind level 1 (13:42 PT): S1 and S2 VALID (circle means + Cartan + dyadic stopping; explicit constants). **Theorem S VERIFIED
+  (13:43 PT): sharp order |E|^c(log 1/|E|)^{−2(1−c)}.** Paper (standalone, or
   v2 of mini-observations) after Theorem S is settled.
 - gradient-curve-tail / N064: Lemma RS (robust spiral) ⇒ Λ(R) ≤ CR^{3/2}(log R)^{1/4}; constructor B done (12:48 PT; unaudited; commit 290a911,
   md5 4a2c83a4…): A's Lemma RS is FALSE as stated (cut-off end gives a fixed tangential error while v → 0); corrected Theorem RS′ proved (s_a = 2g,

@@ -1,0 +1,3 @@
+Lemma 1: max g/(2 sqrt dist) over random points = 0.9999985663799074
+Lemma 2: max over trials of a(y)/(2 sqrt D) (should be <= 1) = 0.29370831039288425
+Lemma 2: max Lipschitz quotient |a(y)-a(y')| D/|y-y'| (should be <= 1) = 0.8626880820827485

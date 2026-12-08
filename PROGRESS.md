@@ -702,3 +702,5 @@
 - 2026-12-08 13:36 PT — barker-larman-planar (N116): interim verdict VERIFIED → N116 partial (modest): rigidity results near odd-denominator discs; numerical near-counterexamples near the disc of radius √2 (exact solution open, phase 2 running).
 - 2026-12-08 13:38 PT — lpp-weights hostile audit B: all valid; Lemma (M) and (M′) under a heavy lower tail, Question q:lower answered positively (new as far as we can tell). Blind reconstruction B pending.
 - 2026-12-08 13:40 PT — lpp-weights (N211) second pass: blind B valid, hostile B valid → VERIFIED → N211 SOLVED: the DKNPS theorems hold for countable value sets and unbounded integrable weights exactly under an exponential upper tail.
+- 2026-12-08 13:43 PT — N146 Theorem S: independent blind reconstruction valid → VERIFIED: the sharp order |E|^c (log 1/|E|)^{−2(1−c)} of the minimal sublevel length.
+- 2026-12-08 13:42 PT — N089 Theorem 4: blind reconstruction (level 1, statement only) VALID with an independent construction; c_N ≥ 0.2510807 certified. Hostile audit of Lemma T pending.
