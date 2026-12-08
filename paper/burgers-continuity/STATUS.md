@@ -73,8 +73,8 @@ the equation and page numbers of arXiv:0804.3549v1 and gives the journal numbers
 journal PDF. Alibaud–Andreianov, Prop. 3.1 (Oleĭnik's inequality) was checked against arXiv:0907.3695v3.
 
 ## Status
-**Revisions applied, awaiting confirmation by both auditors.** All required changes of both paper audits and most optional ones are
-applied; every change is recorded in `REVISIONS.md`.
+**FINAL**: both paper audits PASS on the current version (14 pp.; re-reviews 2026-12-06 14:53 and 14:55 PT, see Audits below). All
+required changes of both paper audits and most optional ones are applied; every change is recorded in `REVISIONS.md`.
 
 ## Audits
 - 2026-12-06 13:36 PT: paper audit 1 (bc-e81979b8…) and paper audit 2 (bc-3f9089b5…) launched, with explicit checks of the corrected Oleinik-bound

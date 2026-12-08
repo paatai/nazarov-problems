@@ -412,4 +412,4 @@ new as far as we can tell; N123 PARTIAL. Marked final 2026-12-08 09:51 PT.
 
 (Coordinator, 2026-12-08: `code/test_radon.out` renamed `code/test_radon_output.txt` so that it is tracked (project rule: paper outputs are .txt); content unchanged.)
 
-**Revision 1: awaiting confirmation of revision 1 by both paper auditors.**
+(History) Revision 1 was awaiting confirmation by both paper auditors; both re-reviews returned PASS.

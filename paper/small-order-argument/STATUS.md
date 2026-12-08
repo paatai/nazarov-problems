@@ -54,7 +54,7 @@ All files are < 1 MB; every output is `.txt`. Nothing in `code/` is used in the 
   (16000, 0.05)).
 
 ## Status
-**revisions applied, awaiting confirmation by both auditors.**
+**FINAL**: both paper audits PASS on the current version (13 pp.; re-reviews 2026-12-06 14:57 and 14:58 PT, see Audits below).
 
 ## Audits
 - 2026-12-06 13:18 PT: paper audit 1 (bc-233517cb…) and paper audit 2 (bc-c4e079c9…) launched.

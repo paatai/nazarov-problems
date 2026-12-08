@@ -242,7 +242,7 @@ Corollaries D.1–D.2 new as far as we can tell; Q5 open, reduced to (L*) for n 
 
 # Version 2
 
-**Version 2: awaiting two independent paper audits.**
+(History) Version 2 was awaiting two independent paper audits; it is now FINAL (see "Version 2: status" below).
 
 - Files: `main.tex` md5 1d83ab3d4714d534e0fc1d85f93cc9db (912 lines); `main.pdf` md5 74098e9a249de70b89de21c2c4fddfc6; **21 pp.**
   (version 1: 16 pp.).
