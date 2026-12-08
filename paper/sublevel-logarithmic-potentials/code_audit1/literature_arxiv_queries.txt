@@ -1,0 +1,24 @@
+QUERY abs:"logarithmic potential" AND abs:"sublevel": 0 results
+QUERY abs:"logarithmic potentials" AND abs:"Remez": 0 results
+QUERY abs:"subharmonic" AND abs:"Remez" AND abs:"interval": 0 results
+QUERY abs:"spreading lemma": 5 results
+   2022 | A second moment proof of the spread lemma | 2209.11347v2
+   2020 | On the size of maximal intersecting families | 2010.02541v2
+   2022 | High-velocity tails of the inelastic and the multi-species mixture Boltzmann equations | 2210.09793v1
+   2003 | Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions | math/0301217v2
+   2025 | Nearly Tight Lower Bounds for Relaxed Locally Decodable Codes via Robust Daisies | 2511.21659v1
+QUERY abs:"comparison lemma" AND abs:"quasianalytic": 1 results
+   2003 | Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions | math/0301217v2
+QUERY abs:"Bernstein quasianalytic": 0 results
+QUERY abs:"logarithmic potential" AND abs:"level set" AND abs:"Lebesgue measure": 0 results
+QUERY abs:"Riesz measure" AND abs:"Remez": 0 results
+QUERY abs:Remez AND abs:subharmonic: 0 results
+QUERY abs:Remez AND abs:logarithmic AND abs:potential: 1 results
+   2026 | Wavelength-scale optional stopping, critical Feynman-Kac gauges, and capacitary spectral inequalities | 2608.15650v1
+QUERY ti:Remez AND abs:capacity: 0 results
+QUERY abs:Cartan AND abs:Remez: 3 results
+   2011 | Generalized Remez Inequality for $(s,p)$-Valent Functions | 1102.2580v1
+   2026 | A Disk-Growth Remez Principle and a Modular Proof of the Measurable Turán-Nazarov Inequality | 2606.24823v1
+   2024 | Observability inequality, log-type Hausdorff content and heat equations | 2411.11573v2
+QUERY abs:"incomplete polynomials" AND abs:potential: 0 results
+QUERY abs:Borichev AND abs:Nazarov AND abs:Sodin: 0 results

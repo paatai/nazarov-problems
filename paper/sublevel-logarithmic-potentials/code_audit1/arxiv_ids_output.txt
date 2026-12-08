@@ -1,0 +1,12 @@
+http://arxiv.org/abs/math/0301217v2
+  title: Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions
+  authors: Alexander Borichev; Fedor Nazarov; Mikhail Sodin
+  journal_ref: Math. Scand. 95 (2004), 44--58.
+http://arxiv.org/abs/math/9903199v1
+  title: Local inequalities for plurisubharmonic functions
+  authors: Alexander Brudnyi
+  journal_ref: Ann. of Math. (2) 149 (1999), no. 2, 511-533
+http://arxiv.org/abs/math/0601680v1
+  title: Constructive Function Theory on Sets of the Complex Plane through Potential Theory and Geometric Function Theory
+  authors: Vladimir Andrievskii
+  journal_ref: Surveys in Approximation Theory, 2(2006), 1-52

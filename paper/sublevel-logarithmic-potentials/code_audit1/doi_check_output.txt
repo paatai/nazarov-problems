@@ -1,0 +1,50 @@
+[An1] 10.1080/17476930108815367
+  title: A remez-type inequality in terms of capacity
+  authors/editors: V.V. Andrievskii
+  container: Complex Variables, Theory and Application: An International Journal
+  volume: 45  issue: 1  page: 35-46  year: 2001  type: journal-article
+[BNS] 10.7146/math.scand.a-14448
+  title: Lower bounds for quasianalytic functions, II The Bernstein quasianalytic functions.
+  authors/editors: A. Borichev; F. Nazarov; M. Sodin
+  container: MATHEMATICA SCANDINAVICA
+  volume: 95  issue: 1  page: 44  year: 2004  type: journal-article
+[Br] 10.2307/120973
+  title: Local Inequalities for Plurisubharmonic Functions
+  authors/editors: Alexander Brudnyi
+  container: The Annals of Mathematics
+  volume: 149  issue: 2  page: 511  year: 1999  type: journal-article
+[ELS] 10.1137/S0036141092234888
+  title: Remez- and Nikolskii-Type Inequalities for Logarithmic Potentials
+  authors/editors: Tamás Erdélyi; Xin Li; E. B. Saff
+  container: SIAM Journal on Mathematical Analysis
+  volume: 25  issue: 2  page: 365-383  year: 1994  type: journal-article
+[KL] 10.1016/S1385-7258(79)80004-9
+  title: Bounds for polynomials with applications
+  authors/editors: J.H.B. Kemperman; G.G. Lorentz
+  container: Indagationes Mathematicae (Proceedings)
+  volume: 82  issue: 1  page: 13-26  year: 1979  type: journal-article
+[Lo] 10.1016/B978-0-12-614150-4.50031-9
+  title: APPROXIMATION BY INCOMPLETE POLYNOMIALS (PROBLEMS AND RESULTS)
+  authors/editors: G.G. Lorentz
+  container: Pade and Rational Approximation
+  volume: None  issue: None  page: 289-302  year: 1977  type: book-chapter
+[MS] 10.1007/BF01890023
+  title: Where does the sup norm of a weighted polynomial live?
+  authors/editors: H. N. Mhaskar; E. B. Saff
+  container: Constructive Approximation
+  volume: 1  issue: 1  page: 71-91  year: 1985  type: journal-article
+[Ra] 10.1017/CBO9780511623776
+  title: Potential Theory in the Complex Plane
+  authors/editors: Thomas Ransford
+  container: []
+  volume: None  issue: None  page: None  year: 1995  type: monograph
+[ST] 10.1007/978-3-662-03329-6
+  title: Logarithmic Potentials with External Fields
+  authors/editors: Edward B. Saff; Vilmos Totik
+  container: Grundlehren der mathematischen Wissenschaften
+  volume: None  issue: None  page: None  year: 1997  type: book
+[SV] 10.1090/S0002-9947-1979-0526316-X
+  title: The sharpness of Lorentz’s theorem on incomplete polynomials
+  authors/editors: E. B. Saff; R. S. Varga
+  container: Transactions of the American Mathematical Society
+  volume: 249  issue: 1  page: 163-186  year: 1979  type: journal-article

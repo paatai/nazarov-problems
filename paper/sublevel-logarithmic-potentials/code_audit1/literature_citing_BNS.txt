@@ -1,0 +1,6 @@
+Works citing BNS (doi:10.7146/math.scand.a-14448) in an open bibliographic index, record W1784963091; cited_by_count: 4
+2011 | Remez-type inequality for discrete sets | https://doi.org/10.1007/s11856-011-0131-4
+2018 | A critical topology for $$L^p$$ L p -Carleman classes with $$0<p<1$$ 0 < p < 1 | https://doi.org/10.1007/s00208-018-1654-3
+2013 | Identity principles for Bernstein quasianalytic functions | https://doi.org/10.14708/cm.v53i2.783
+2022 | Analyzing the Asymptotic Properties of Zero Sets of Multivariate Polynomials and Their Practical Applications | None
+total listed: 4
