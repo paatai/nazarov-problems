@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 11:02 PT (= 19:02 UTC; hour ~63 of 135).
+Last updated: 2026-12-08 11:10 PT (= 19:10 UTC; hour ~63 of 135).
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -392,7 +392,20 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - bounded-onb-exponentials (P054-Q1 / N187; STILL OPEN; tractability low-medium): note-writer + constructor A (bc-e897c99e…) running.
 - boundary-doubling-lipschitz (P132-Q1 / N099; STILL OPEN for d ≥ 3; tractability medium-low): note-writer + constructor A (bc-8962e093…) running.
 - The remaining untargeted open problems are rated low tractability or are verification tasks of claimed 2026 preprints (UNCLEAR: N084,
-  N097, N098, N143, N145, N153), which are not targets. Anything not verified by ~16:00 PT is reported as attempted, not papered.
+  N097, N098, N143, N145, N153), which are not targets. (Written before the deadline extension; the 12:45 PT time box stands, and promising
+  results can get a constructor B.)
+
+## Twenty-first wave (launched 2026-12-08 11:08 PT, after the extension; ~3 h time box, ≤ 2 cores at nice 10; all STILL OPEN, low-medium)
+- bilipschitz-factorization (P034-Q2 / N082): can the quasiconformal map in F = φ(U∘h) be bi-Lipschitz? Note-writer + constructor A (bc-9ca75784…).
+- spherical-harmonic-components (P067-Q14 / N089): limsup n^{-2} max N(g) for nodal components of spherical harmonics (known [1/4, 0.691−δ]).
+  Note-writer + constructor A (bc-c2fcd874…).
+- barker-larman-planar (P137-Q5 / N116): the planar Barker–Larman problem. Note-writer + constructor A (bc-ca9da313…).
+- bm-energy-real-variable (P038-Q2 / N151): real-variable proof of the Beurling–Malliavin energy theorem. Note-writer + constructor A (bc-ae712ec8…).
+- Remaining never-attempted STILL OPEN problems (37, all rated low or unassessed): N010 N027 N029 N038 N041 N045 N050 N051 N053 N054 N062 N073
+  N081 N086 N088 N091 N108 N109 N110 N112 N113 N114 N115 N118 N122 N155 N156 N160 N164 N169 N174 N183 N189 N190 N205 N213 N219. Candidates for
+  later waves (precise, plausible partial results): N205, N139 (attempted? check), N189, N190, N109, N110, N174; plus constructor B passes on
+  STILL OPEN problems with partial results.
+- Recurring 90-minute checkpoint timer (subscription nazarov-checkpoint-90min): fetch, port the public README format, commit and push.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
