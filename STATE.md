@@ -147,6 +147,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Junk–Lacoin 2025). New AFAWCT: Theorem D (upper bound), infinite-horizon Theorem A. Open: densities, rest of weak disorder. Paper FINAL
   (10:59 PT; 16 pp.; both re-reviews PASS).
 
+## Sixteenth wave (launched 20:36 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
+- semi-one-sided (P005-Q5 / N134, semi-one-sided uniqueness without the logarithmic factor): a half-line Turán/Remez estimate in place of
+  Lemma 2.5 (bc-8b7fe35c…).
+- density-zero-spectrum (P113-Q1 / N161, Nazarov–Olevskii: spectrum of uniform density zero for a function supported on a set of finite
+  measure) (bc-20cd9989…).
+
 ## Fifteenth wave (launched 18:45 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
 - sat-composition (P044-Q2 / N167, SAT composition operators when φ(0) ≠ 0): constructor A (19:21 PT; unaudited) claims the
   characterization SAT ⟺ β < 1 a.e. on E, with the limit formula lim‖S^{*n}C_φS^n f‖² = ∫_{E∩O_>}|f∘φ|². Blind (19:54 PT): S1–S3 VALID,
@@ -252,7 +258,7 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
-2. More targets from the untargeted medium-tractability list as capacity allows (seventh wave: N006, N022, N135, N152; eighth wave: N036, N209, N137, N233; ninth wave: N031, N163, N004, N105; tenth wave: N032, N104, N223, N170; eleventh wave: N069, N078, N121, N216; twelfth wave: N147, N165, N107, N162; thirteenth wave: N047, N080, N083 (+ N069 constructor B); fourteenth wave: N166 + N228, N077, N140; fifteenth wave: N167, N133; remaining e.g. N084, N134, N062 (≡ Ortel–Smith, skipped)).
+2. More targets from the untargeted medium-tractability list as capacity allows (seventh wave: N006, N022, N135, N152; eighth wave: N036, N209, N137, N233; ninth wave: N031, N163, N004, N105; tenth wave: N032, N104, N223, N170; eleventh wave: N069, N078, N121, N216; twelfth wave: N147, N165, N107, N162; thirteenth wave: N047, N080, N083 (+ N069 constructor B); fourteenth wave: N166 + N228, N077, N140; fifteenth wave: N167, N133; sixteenth wave: N134, N161; remaining e.g. N084, N174, N187, N062 (≡ Ortel–Smith, skipped)).
 3. Cleanup pass of `problems/REVIEW_NOTES.md`: DONE (41 items; report `problems/CLEANUP_REPORT.md`; the 3 proposed yaml changes applied after
    checking the evidence; reported inconsistencies fixed). Remaining: rebuild all PDFs before the final report.
 4. Final (from ~Dec 8 morning): REPORT.md (problems checked, confirmed open, proved, failed), combined paper.pdf of all final papers

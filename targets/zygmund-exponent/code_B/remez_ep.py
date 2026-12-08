@@ -1,4 +1,4 @@
-"""Numerical evidence for the fine Remez inequality (ML4) of constructor_B.md, section 4.
+"""Continuous endpoint-gap Remez constants for exponential sums (constructor_B.md, section 3.6).
 
 For real frequencies lam_1..lam_n, compute (approximately)
     K(lam, rho) = sup { |p(0)| : p(x) = sum_k c_k exp(i lam_k x), |p| <= 1 on [rho, 1] }

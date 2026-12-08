@@ -1,4 +1,4 @@
-r"""Numerical evidence for the discrete Remez inequality (ML4) of constructor_B.md, section 3.
+r"""Single-window discrete Remez constants for exponential sums (constructor_B.md, section 3.6 and Remark B9a).
 
 Window {0,...,Q-1}, gap G = a block of g = ceil(rho*Q) consecutive integers, either centred ("interior") or at the
 start ("endpoint"). For frequencies theta_1..theta_n in [0,1) compute by LP (circumscribed 32-gon, as in remez_ep.py)

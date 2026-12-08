@@ -329,7 +329,7 @@ $\kappa$ of the *original* set (Lemma B6), so the approximation loss is additive
 *Filling order.* Put $\sigma_0=0$, $\sigma_j=d_1+\dots+d_j$, and let $C_j=[\sigma_j,Md_1-\sigma_j)$, so $C_0=I$, $C_j+(-d_j,d_j)\subset C_{j-1}$,
 and $C_L\supset[2d_1,(M-2)d_1)$. Let
 $$A_0=E,\qquad A_j=A_{j-1}\cup\{x\in C_j:\delta_i(x)\notin\mathcal G\text{ for }j<i\le L\}\quad(1\le j\le L).$$
-Then $A_0\subset\dots\subset A_L\supset C_L$. If $y\in C_{j-1}$ and $\delta_i(y)\notin\mathcal G$ for all $i\ge j$, then $y\in A_{j-1}$ (for $j=1$,
+Then $A_0\subset\dots\subset A_L\supset C_L$. If $y\in C_{j-1}$ and $\delta_i(y)\notin\mathcal G$ for $j\le i\le L$, then $y\in A_{j-1}$ (for $j=1$,
 $y\in E$). Since $C_j\subset C_{j-1}$, it follows that
 $$A_j\setminus A_{j-1}\subset\Gamma_j:=\{x\in C_j:\delta_j(x)\in\mathcal G,\ \delta_i(x)\notin\mathcal G\ (j<i\le L)\}.$$
 (The arcs $C_j$ shrink so that the nodes used in §3.5, which lie within distance $d_j$ of a point of $\Gamma_j$, stay in $C_{j-1}$.
@@ -413,7 +413,7 @@ $M\ge16$, $\mu(C_L)\ge(1-\frac4M)(1+\frac1n)^n\mu\ge\frac32\mu$, so the gain is 
 
 **Remark B9a (what is no longer needed).** An earlier draft of this section needed a fine single-window Remez inequality, called (ML4):
 $n$-term exponential sums with one small centred gap in a single period, with constant $n^{O(1)}$ or $e^{o(n)}$. With one-sided
-nodes it could only get the crude bound $2^n$ per level, which leaves $\log C=O(n^2)$. The jump lemma removes the issue. Its nodes
+nodes it could only get a crude factor $e^{O(n)}$ per level, which leaves $\log C=O(n^2)$. The jump lemma removes the issue. Its nodes
 reach into the neighbouring periods, which carry good points of the same level, and solving the recurrence for its largest
 coefficient costs only a factor $n$. Single-window constants remain of independent interest for non-periodic gap patterns; the
 numerics are in §3.6.
