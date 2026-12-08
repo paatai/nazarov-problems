@@ -1,6 +1,6 @@
 # Constructor B — saw-maximal-paths, target (ML-Sat)
 
-Status: first pass, written incrementally. Nothing here is audited.
+Status: complete first pass, written incrementally. Nothing here is audited.
 
 ## 0. Target and summary (updated at the end)
 (ML-Sat): d = 2, site percolation with parameter q ≥ 0.99 (p := 1 − q ≤ 0.01; "open" = weight max Θ). N_n := number of
@@ -258,8 +258,9 @@ n + 2·#(bumps in T) ≤ n + n/2 steps. Let τ(T) be its first n steps. For T �
 along π. π^T and π^{T'} coincide up to μ, and at μ one of them leaves π (to y* or a') while the other does not, at the same
 index, which is ≤ n/2 + 2k' ≤ n. So τ(T) ≠ τ(T'). ∎
 
-*Limits of B9.* An unused open site w adjacent to π_j gives a switch only if w is also adjacent to π_{j±2}; with a second
-unused open site w' it gives a bump only if w' − w is parallel to a straight step at π_j. Unused open sites can sit in
+*Limits of B9.* An unused open site w adjacent to π_j gives a switch only if w is also adjacent to π_{j+2} or π_{j−2}.
+Two unused open sites w, w' give a bump only if {w, w'} is the translate of some step {π_i, π_{i+1}} by a unit vector
+perpendicular to it. Unused open sites can sit in
 pockets that touch π only at single sites; then B9 gives nothing, and the remaining freedom (shortcut a pocket and extend
 at the end, constructor A's "end reservoir") needs a free endpoint. In the *near-Hamiltonian* case (π covers all but o(n)
 sites of C(0)) there are o(n) unused sites and B9 gives only 2^{o(n)} walks. Then counting must come from rearrangements

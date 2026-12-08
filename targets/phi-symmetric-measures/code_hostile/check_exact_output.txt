@@ -1,0 +1,11 @@
+A. Proposition H, exact shell sums (max |sum| over shells; 0 means balanced)
+  w=(1, 1, 0): 41 centres, 7790 shells, worst |shell sum| = 0
+  w=(1, 2, 0): 41 centres, 7790 shells, worst |shell sum| = 0
+  w=(1, 2, 3): 57 centres, 10830 shells, worst |shell sum| = 0
+  w=(5, 1, 1): 57 centres, 10830 shells, worst |shell sum| = 0
+  w=(7, 0, 0): 25 centres, 1775 shells, worst |shell sum| = 0
+  w=(1, 1, 1): 57 centres, 10830 shells, worst |shell sum| = 0
+  w=(2, 3, 0): 41 centres, 7790 shells, worst |shell sum| = 0
+B. Control: honeycomb with one atom doubled; worst |shell sum| = 6
+C. D_3^+ (diamond, doubled coordinates): worst |shell sum| = 0; 2y - x in set for x=0, y=(1,1,1)/2: False
+D. 2v has (m,n)=(2,2); coset index 2 (the honeycomb uses cosets 0 and 1)

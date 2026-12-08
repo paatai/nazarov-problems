@@ -69,3 +69,15 @@ Exact checks (|Λ_n| ≤ 25) and Monte Carlo agree.
 **Coordinator: S14' VERIFIED (hostile audit, where it was proposed with a proof, + blind check C)** — for every d ≥ 2 and every finite law whose top value
 percolates (θ_d(q) > 0, e.g. q > p_c^{site}(ℤ^d)), Q1 ⟺ (Sat). N210 still has no proved case of Q1 (progress none).
 
+## Constructor B (bc-c4196916…, `constructor_B.md`, finished 2026-12-08 05:22 PT) — claims under audit
+(ML-Sat) not closed. Proved (unaudited): Theorem B1 ((ML-Sat) with an exponential rate on {0 ↔ ∂B_{⌊n/136⌋}}: DKNPS Thm 1 for open NE paths (Lemma B3),
+gluing (B4, B5), Peierls bounds (B6), an oriented-contour bound (B7)); Corollary B2 (P(1 ≤ N_n ≤ 2^{δ_1 n}) ≤ e^{−2√n}); Proposition B8 ((ML-Sat) ⟺ the confined
+case; reduction to fat enclosed regions I(Γ)); Lemmas B9, B11 (local moves: switches/bumps, U-turn shortcuts); **Theorem B10 (weak Q1): for every finite law
+with ν({max Θ}) ≥ 0.99 in d = 2, P(|Π_max| ≤ 2^{c_Θ√n/ln n}) ≤ e^{−3c_Θ√n/ln n}** (B2 fed into S8 with an n-dependent δ, plus S14(a)). Numerics: 2–3 well-placed
+holes force a unique longest walk in 5×5 and 6×6 boxes. Main gap (ML-NM): near-longest open walks in fat enclosed regions are exponentially many except with
+probability e^{−δn}.
+
+## Launched (2026-12-08 05:24 PT)
+- Hostile audit B (all of constructor B + literature): bc-b88b8cde… → `audit_hostile_B.md`.
+- Blind reconstruction D, level 1 (C1 = B1, C2 = B2, C3 = B10, C4 = B9 + B11): bc-4ef34322… → `blind_reconstruction_D.md`.
+
