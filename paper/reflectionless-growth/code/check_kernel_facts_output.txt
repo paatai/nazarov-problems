@@ -1,0 +1,4 @@
+C6: max rel err |tr(YAM)-tr(PA)| = 8.588495193241626e-12
+C1-C3: {'DK_fd': np.float64(3.0796239917687553e-09), 'D2K_fd': np.float64(0.00030301393739993023), 'DKnorm': np.float64(7.526182090510046e-16), 'D2sup_ratio_max': np.float64(1.0000000000000018), 'trP_slack_min': np.float64(-2.6645352591003757e-15)}
+C4: max ratio |dpsi||x+y-2m|/|x-y| found = 7.945397909839418  (bound used: 9)
+C5: max|E+2N+2Pair|, max|E| = (np.float64(1.8758328224066645e-12), np.float64(500.63707264886375))

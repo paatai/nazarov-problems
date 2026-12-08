@@ -7,15 +7,37 @@ from mpmath import erfc, findroot, diff, tan, asin
 
 mp.dps = 30
 
+import sys
+from scipy.special import jv
+from scipy.optimize import brentq
+
+
+def jzero1(nu):
+    """First positive zero of J_nu (scipy), bracketed near the DLMF 10.21.40 expansion."""
+    g = nu + 1.8557571 * nu ** (1 / 3) if nu > 0 else 2.4
+    lo, hi = max(nu, 1e-9) + 1e-9, g + 3.0
+    # step from just above nu until the sign changes
+    x, step = lo, 0.01 * max(1.0, nu ** (1 / 3))
+    fx = jv(nu, x)
+    while True:
+        y = x + step
+        fy = jv(nu, y)
+        if fx * fy <= 0:
+            return brentq(lambda t: jv(nu, t), x, y, xtol=1e-14)
+        x, fx = y, fy
+
+
 print("== Bessel zeros ==")
 for k in range(0, 5):
     print(f"j_{{{k},1}} =", besseljzero(k, 1))
+sys.stdout.flush()
 print("j_{0,2} =", besseljzero(0, 2), "  j_{1,2} =", besseljzero(1, 2))
 print("j_{1/2,1} =", besseljzero(mpf(1) / 2, 1), " (pi =", +pi, ")")
 # j_{nu,1} > nu for a range of nu, and the 10.21.40 coefficient
 for nu in [0.5, 1, 2, 5, 10, 50, 100, 1000]:
-    j = besseljzero(nu, 1)
-    print(f"nu={nu}: j={j}, j-nu={j-nu}, (j-nu)/nu^(1/3)={(j-nu)/mpf(nu)**(mpf(1)/3)}")
+    j = jzero1(nu)
+    print(f"nu={nu}: j={j:.6f}, j-nu={j-nu:.6f}, (j-nu)/nu^(1/3)={(j-nu)/nu**(1/3):.6f}")
+sys.stdout.flush()
 
 print("\n== Section 6 (jump function) ==")
 c0 = 1 / (2 * sqrt(3 * pi))
@@ -75,12 +97,15 @@ mx = max(cosh(mpf(i) / 1000 * pi / 2) * cos(mpf(i) / 1000 * pi / 2) for i in ran
 print("max_{[0,pi/2]} cosh x cos x =", mx)
 
 print("\n== Remark 8.7: k(c) ==")
-a = mpf('1.8557571')
-for c in [10, 30, 100, 300, 1000]:
-    k = 1
-    while besseljzero(k, 1) <= c:
+a = 1.8557571
+for c in [10, 30, 100, 300]:
+    k = max(1, int(c - 3 * c ** (1 / 3)))
+    while k > 1 and jzero1(k - 1) > c:
+        k -= 1
+    while jzero1(k) <= c:
         k += 1
-    print(f"c={c}: k(c)={k}, c - a c^(1/3) = {c - a*mpf(c)**(mpf(1)/3)}, ceil(c)={int(mp.ceil(c))}")
+    print(f"c={c}: k(c)={k}, c - a c^(1/3) = {c - a*c**(1/3):.3f}, ceil(c)={int(-(-c//1))}")
+sys.stdout.flush()
 
 print("\n== Section 10 ==")
 print("a_n >= 1 - c^2/(6n^2): sin x >= x - x^3/6 (checked at x=1, 2, 3):",
