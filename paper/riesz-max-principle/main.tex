@@ -329,6 +329,146 @@ Suppose $A>0$. The function $|R^s\mu|$ is continuous and tends to $0$ at infinit
 For $m\ge2$, $1\le s<m$ and real $f$, Corollary~\ref{cor:dual} gives $\sup_{\R^d}|R^s\mu|\le\rho_m(s)\sup_{\R^m}|F|$ without the assumption $s\ge m-1$. So for planar measures with $f\ge0$ the problem in $\R^d$ reduces to the problem in $\R^m$ at the cost of the factor $\rho_m(s)$: the best constant over such measures on $m$-planes is at least $\Cst(m,s)$ and at most $\rho_m(s)\Cst(m,s)$.
 \end{remark}
 
-%%SECTION4%%
+\section{Sharpness and lower bounds}\label{sec:lower}
+
+Throughout this section $m\ge1$ and $0<s<m$. We work in $\R^{m+1}\supset\R^m\times\{0\}$, write $e_N=e_{m+1}$, and put
+\[
+N_0=N_0(m,s)=\int_{\R^m}|w|^{s-m}(1+|w|^2)^{-(s+1)/2}\dd w=\frac{\pi^{(m+1)/2}\,\Gamma(\frac s2)}{\Gamma(\frac m2)\,\Gamma(\frac{s+1}2)}
+\]
+(polar coordinates and a Beta integral).
+
+\subsection{The homogeneous flat field}
+For $x\in\R^{m+1}\setminus\{0\}$ let
+\[
+H(x)=\lim_{R\to\infty}\int_{|w|<R}|w|^{s-m}K((w,0)-x)\dd w,
+\]
+the field of the infinite measure $|w|^{s-m}dw$ on $\R^m\times\{0\}$, summed over balls.
+
+\begin{lemma}\label{lem:H}
+\begin{enumerate}
+\item[(a)] The limit exists locally uniformly on $\R^{m+1}\setminus\{0\}$, and $H$ is continuous there.
+\item[(b)] $H(\lambda x)=H(x)$ for $\lambda>0$, and $H(Ox)=OH(x)$ for every $O=O'\oplus1$ with $O'\in O(m)$.
+\item[(c)] There is $c_F\in\R$ with $H(y,0)=-c_F\,(y/|y|,0)$ for all $y\in\R^m\setminus\{0\}$.
+\item[(d)] $H(e_N)=-N_0e_N$.
+\item[(e)] $e_N\cdot H(x)\ge0$ whenever $x_{m+1}\le0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Fix $\rho_0>0$ and let $|x|\le\rho_0$. By oddness, $\int_{2\rho_0\le|w|<R}|w|^{s-m}K((w,0))\dd w=0$, so the part of the integral over $2\rho_0\le|w|<R$ equals $\int_{2\rho_0\le|w|<R}|w|^{s-m}[K((w,0)-x)-K((w,0))]\dd w$. By Lemma~\ref{lem:kernel}(a) the integrand is at most $C_K\rho_0|w|^{-m-1}$, which is integrable at infinity. So these parts converge uniformly in $|x|\le\rho_0$, and each of them is continuous in $x$. The part over $|w|<2\rho_0$ is continuous at every $x_0\ne0$: split it into $|w|<|x_0|/2$, where the kernel is smooth for $x$ near $x_0$, and the rest, where the density is bounded and Lemma~\ref{lem:cont} applies with $\beta=m$.
+(b) Substitute $w=\lambda w'$ (the factors $\lambda^{s-m}\lambda^{-s}\lambda^m$ cancel and the balls rescale), respectively $w=O'w'$.
+(c) The $e_N$-component of $K((w,0)-(y,0))$ vanishes. If $m\ge2$, the vector $H(y,0)\in\R^m\times\{0\}$ is fixed by every $O'\in O(m)$ fixing $y$, hence parallel to $y$, and its length is constant on $\R^m\setminus\{0\}$ by (b) and the transitivity of $O(m)$ on the unit sphere. If $m=1$, use the reflection $w\mapsto-w$ and (b).
+(d) At $x=e_N$ the tangential integrand $|w|^{s-m}w(|w|^2+1)^{-(s+1)/2}$ is odd, and the normal integrand $-|w|^{s-m}(|w|^2+1)^{-(s+1)/2}$ is absolutely integrable with integral $-N_0$.
+(e) If $x_{m+1}\le0$, the $e_N$-component of each truncated integral is $\int|w|^{s-m}(-x_{m+1})|(w,0)-x|^{-s-1}\dd w\ge0$.
+\end{proof}
+
+\begin{lemma}[log-scale truncation]\label{lem:trunc}
+Let $g(\tau)=(1-|\tau|)_+$ and, for $0<\eps<1$, $f_\eps(y)=|y|^{s-m}g(\eps\log|y|)$ for $y\ne0$, $f_\eps(0)=0$. Then $f_\eps\in C_c(\R^m)$, $f_\eps\ge0$, $f_\eps\not\equiv0$, and $\supp f_\eps\subset\{e^{-1/\eps}\le|y|\le e^{1/\eps}\}$. Let $\mu_\eps=f_\eps\,dH^m$ on $\R^m\times\{0\}$. Then $R^s\mu_\eps(0)=0$ and
+\[
+\eta(\eps):=\sup_{x\in\R^{m+1}\setminus\{0\}}\big|R^s\mu_\eps(x)-g(\eps\log|x|)H(x)\big|\longrightarrow0\qquad(\eps\to0).
+\]
+\end{lemma}
+
+\begin{proof}
+$R^s\mu_\eps(0)=0$ because $f_\eps$ is radial and $K$ is odd. For $x\ne0$ write $x=|x|\hat x$ and $u=\log|x|$. The substitution $z=|x|w$ gives $R^s\mu_\eps(x)=\int|w|^{s-m}g(\eps u+\eps\log|w|)K((w,0)-\hat x)\dd w$, an absolutely convergent integral, while $g(\eps u)H(x)=\lim_R\int_{|w|<R}|w|^{s-m}g(\eps u)K((w,0)-\hat x)\dd w$ by Lemma~\ref{lem:H}(b). So the difference is $\lim_R\int_{|w|<R}|w|^{s-m}h(w)K((w,0)-\hat x)\dd w$ with $h(w)=g(\eps u+\eps\log|w|)-g(\eps u)$. The function $h$ is radial, and $|h(w)|\le\min(1,\eps|\log|w||)$ because $g$ is $1$-Lipschitz with values in $[0,1]$. Subtracting the odd term over $2\le|w|<R$ as in Lemma~\ref{lem:H}(a), we get $|R^s\mu_\eps(x)-g(\eps u)H(x)|\le I_\eps(\hat x)+J_\eps$, where
+\[
+I_\eps(\xi)=\int_{|w|<2}|w|^{s-m}\min(1,\eps|\log|w||)\,|(w,0)-\xi|^{-s}\dd w,\qquad J_\eps=C_K\int_{|w|\ge2}|w|^{-m-1}\min(1,\eps\log|w|)\dd w.
+\]
+$J_\eps\to0$ by dominated convergence. Each $I_\eps$ is continuous on the unit sphere $S^m$ (split as in Lemma~\ref{lem:H}(a)), $I_\eps$ decreases as $\eps\downarrow0$, and $I_\eps\to0$ pointwise by dominated convergence with the integrable majorant $|w|^{s-m}|(w,0)-\xi|^{-s}$. By Dini's theorem $\sup_{S^m}I_\eps\to0$.
+\end{proof}
+
+\begin{proposition}[sharpness]\label{prop:sharp}
+Let $F_\eps$ be the in-plane field of $\mu_\eps$.
+\begin{enumerate}
+\item[(a)] $c_F=N_0/\rho_m(s)$; in particular $c_F>0$.
+\item[(b)] $\sup_{\R^m}|F_\eps|\le c_F+\eta(\eps)$ and $|R^s\mu_\eps(e_N)|\ge N_0-\eta(\eps)$.
+\item[(c)] For every $d\ge m+1$, with $\mu_\eps$ regarded as a measure on $\R^m\times\{0\}\subset\R^d$,
+\[
+\frac{\sup_{\R^d}|R^s\mu_\eps|}{\sup_{\supp\mu_\eps}|R^s\mu_\eps|}\ge\frac{\rho_m(s)c_F-\eta(\eps)}{c_F+\eta(\eps)}\longrightarrow\rho_m(s)\qquad(\eps\to0).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(b) follows from Lemma~\ref{lem:trunc} at the points of the plane, where $|H|=|c_F|$ and $0\le g\le1$, and at $e_N$, where $g(0)=1$ and $|H(e_N)|=N_0$; we use (a) for the sign of $c_F$. (c) follows from (b) and (a), because the field on $\supp\mu_\eps$ is $(F_\eps,0)$, and points of $\R^d$ off the plane reduce to points of $\R^{m+1}$ by a rotation fixing the plane. For (a), the normal component of \eqref{eq:repr} at $x=e_N$ (so $x'=0$, $t=1$) gives
+\[
+-\int f_\eps(z)(|z|^2+1)^{-(s+1)/2}\dd z=\int P_1(v)\,v\cdot F_\eps(v)\dd v.
+\]
+As $\eps\to0$, $f_\eps$ increases to $|z|^{s-m}$, so the left side tends to $-N_0$. On the right, $F_\eps(v)\to H(v,0)=-c_F v/|v|$ for every $v\ne0$ by Lemma~\ref{lem:trunc}, and $|v\cdot F_\eps(v)|\le|v|(|c_F|+\eta(\eps))$. Since $P_1(v)|v|$ is integrable, dominated convergence and Lemma~\ref{lem:moments} give the limit $-c_F\int P_1|v|=-c_F\rho_m(s)$. So $c_F=N_0/\rho_m(s)$.
+\end{proof}
+
+\begin{remark}\label{rem:cF}
+At $(m,s)=(2,1)$ the in-plane kernel $u/|u|^2$ is the two-dimensional Newtonian field, and Gauss's law gives the in-plane field of a radial density $h(|y|)\dd y$ at $y$ as $-|y|^{-1}\big(\int_{|z|<|y|}h(|z|)\dd z\big)\,y/|y|$. For $h(r)=r^{-1}$ this is $-2\pi\,y/|y|$, so $c_F=2\pi$; also $N_0=\pi^2$, and $N_0/c_F=\pi/2=\rho_2(1)$, as Proposition~\ref{prop:sharp}(a) asserts.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+The upper bound and its strictness are Theorem~\ref{thm:Aupper}. For $f\ge0$, Proposition~\ref{prop:sharp}(c) shows that the ratio $\rho_m(s)$ is approached by the measures $\mu_\eps$, which are planar measures on an $m$-plane in $\R^d$. Since each ratio is strictly less than $\rho_m(s)$, the supremum is not attained. The values in $\R^3$ are the case $m=2$, together with Lemma~\ref{lem:rho}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Place $\mu_\eps$ on $\R^m\times\{0\}\subset\R^d$. Since $f_\eps$ is bounded, $\mu_\eps$ satisfies the hypothesis of Lemma~\ref{lem:cont} with $\beta=m>s$. Lemma~\ref{lem:thick} and Proposition~\ref{prop:sharp}(c) give $\Cst(d,s)\ge(\rho_m(s)c_F-\eta(\eps))/(c_F+\eta(\eps))$ for every $\eps$; let $\eps\to0$. The blow-up follows from Lemma~\ref{lem:rho}. Every admissible constant in \cite[Theorem~2.3]{EN18} is at least $\Cst(d,s)\ge\rho_1(s)$, which gives (1). Part (2) is the case $m=d-1$, together with (K1), (K2).
+\end{proof}
+
+\begin{remark}\label{rem:Bconseq}
+(a) Any proof of $\MP(d,s)$ for $s$ close to $d-1$ must lose a factor of order $(d-1-s)^{-1}$; in particular the constant-one mechanism of (K1), (K2) has no continuation below $s=d-1$ with bounded constants. For $d\ge4$ the same happens as $s\uparrow m$ for the integers $m=2,\dots,d-2$ inside the open range. (b) Theorem~\ref{thm:B} says nothing at $s=m$ itself. (c) Theorem~\ref{thm:A} has no analogue for a line ($m=1$) when $s\ge1$: the normal component of the field of $f\,dH^1|_L$ at distance $t$ above a point $y_0$ with $f(y_0)>0$ behaves like a positive multiple of $f(y_0)t^{1-s}$, so the field is discontinuous across $L$ ($s=1$) or unbounded ($s>1$).
+\end{remark}
+
+\section{The curvature boost}\label{sec:curv}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+We work in $\R^{m+1}\subset\R^d$. Fields of measures in $\R^{m+1}$ take values in $\R^{m+1}$ there, and suprema over $\R^d$ are at least suprema over $\R^{m+1}$. Let $\Sigma$ be the unit $m$-sphere, $\sigma$ its surface measure, $p=e_N$, and $L_p=p+\R^m\times\{0\}$ the tangent plane at $p$. Let $\rho=\rho_m(s)$, and let $c_F$, $N_0=\rho c_F$, $f_\eps$, $\mu_\eps$, $\eta$ be as in Section~\ref{sec:lower}.
+
+\emph{The sphere.} By Lemma~\ref{lem:cont} with $\beta=m$, $R^s\sigma$ is continuous. For $x\in\Sigma$, $R^s\sigma(x)$ is fixed by the stabilizer of $x$ in $O(m+1)$, which acts on $x^\perp$ as $O(m)$ and fixes no nonzero vector there; so $R^s\sigma(x)$ is parallel to $x$. For $x,y\in\Sigma$ we have $(y-x)\cdot x=-|y-x|^2/2$, so $x\cdot R^s\sigma(x)=-\frac12\int|y-x|^{1-s}\dd\sigma(y)=:-A$, and $A>0$ does not depend on $x$. Hence $R^s\sigma(x)=-Ax$ on $\Sigma$. Let $\omega_\sigma(r)=\sup_{|x-p|\le r}|R^s\sigma(x)-R^s\sigma(p)|$; then $\omega_\sigma(r)\to0$ as $r\to0$.
+
+\emph{The profile.} For $0<\eps<1/4$ let $r_0=\eps e^{-1/\eps}$ and $\Phi(y)=p+r_0(y,0)$ for $y\in\R^m$. Fix $\lambda>0$ and let $\nu_\eps=\lambda r_0^s\,\Phi_\#\mu_\eps$. Then $\supp\nu_\eps\subset L_p\cap\overline{B(p,\eps)}$, and $K(r_0z)=r_0^{-s}K(z)$ gives $R^s\nu_\eps(p+r_0z)=\lambda R^s\mu_\eps(z)$. By Lemma~\ref{lem:trunc} and the $0$-homogeneity of $H$, for $x\ne p$,
+\[
+R^s\nu_\eps(x)=\lambda\big[\gamma(x)H(x-p)+E(x)\big],\qquad\gamma(x)=g\big(\eps\log(|x-p|/r_0)\big)\in[0,1],\qquad|E(x)|\le\eta(\eps),
+\]
+and $R^s\nu_\eps(p)=0$. If $|x-p|>\eps$, then $\eps\log(|x-p|/r_0)>1$ and $\gamma(x)=0$.
+
+Let $\mu=\sigma+\nu_\eps$. It satisfies the hypothesis of Lemma~\ref{lem:cont} with $\beta=m$, and $\supp\mu=\Sigma\cup\supp\nu_\eps$.
+
+\emph{A point off the support.} Let $x_*=p+r_0e_N$. Then $R^s\nu_\eps(x_*)=\lambda(H(e_N)+E(x_*))=\lambda(-N_0e_N+E(x_*))$ and $R^s\sigma(x_*)=-Ae_N+O(\omega_\sigma(r_0))$. Hence
+\[
+|R^s\mu(x_*)|\ge A+\lambda N_0-\omega_\sigma(r_0)-\lambda\eta(\eps).
+\]
+
+\emph{On $\supp\nu_\eps$.} Write $x=p+(x',0)$ with $|x'|\le\eps$. Then $R^s\nu_\eps(x)=\lambda(F_\eps(x'/r_0),0)$ is tangential, of length at most $\lambda(c_F+\eta(\eps))$ by Proposition~\ref{prop:sharp}(b), and $R^s\sigma(x)=-Ae_N+O(\omega_\sigma(\eps))$. The two main terms are orthogonal, so
+\[
+|R^s\mu(x)|\le\big(A^2+\lambda^2(c_F+\eta(\eps))^2\big)^{1/2}+\omega_\sigma(\eps).
+\]
+
+\emph{On $\Sigma$.} If $|x-p|>\eps$, then $|R^s\mu(x)|\le A+\lambda\eta(\eps)$, and $|R^s\mu(p)|=A$. Let $0<|x-p|\le\eps$ and write $x-p=(x',-h)$ with $h=1-(1-|x'|^2)^{1/2}\in[0,|x'|^2]$. The unit vector $\xi=(x-p)/|x-p|$ has $|\xi_{m+1}|\le|x'|\le\eps$, so it lies within distance $2\eps$ of the equator $\{\xi_{m+1}=0\}$ of $S^m$, where $|H|=c_F$; hence $|H(x-p)|\le c_F+\omega_H(2\eps)$, where $\omega_H$ is the modulus of continuity of $H$ on $S^m$. By Lemma~\ref{lem:H}(e), $e_N\cdot H(x-p)\ge0$, and $x_{m+1}>0$; so $x\cdot H(x-p)\ge-|x'||H(x-p)|\ge-\eps(c_F+\omega_H(2\eps))$. Therefore $V:=-Ax+\lambda\gamma(x)H(x-p)$ satisfies
+\[
+|V|^2=A^2-2A\lambda\gamma(x)\,x\cdot H(x-p)+\lambda^2\gamma(x)^2|H(x-p)|^2\le A^2+2A\lambda\eps(c_F+\omega_H(2\eps))+\lambda^2(c_F+\omega_H(2\eps))^2,
+\]
+and $|R^s\mu(x)|\le|V|+\lambda\eta(\eps)$.
+
+\emph{Conclusion.} As $\eps\to0$, $\sup_{\supp\mu}|R^s\mu|\le(A^2+\lambda^2c_F^2)^{1/2}+o(1)$ and $\sup_{\R^{m+1}}|R^s\mu|\ge A+\lambda\rho c_F-o(1)$. Choose $\lambda=\rho A/c_F$. The ratio tends to $A(1+\rho^2)/(A(1+\rho^2)^{1/2})=(1+\rho^2)^{1/2}$, and Lemma~\ref{lem:thick} transfers the bound to $\cA_d$. The value at $(d,s)=(3,1)$ is the case $m=2$, $\rho_2(1)=\pi/2$. Finally, for $m\ge2$ and $m-1\le s<m$, Theorem~\ref{thm:Aupper} gives ratio $<\rho_m(s)<(1+\rho_m(s)^2)^{1/2}\le\Cst(d,s)$ for every planar measure on an $m$-plane.
+\end{proof}
+
+The choice of $\lambda$ is optimal for this construction by the Cauchy--Schwarz inequality. On the support the field of the sphere is normal and the field of the profile is tangential, so their lengths combine in quadrature; at $x_*$ both fields point along $-e_N$ and their lengths add.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cccc}
+$m$ & $s$ & $\rho_m(s)\ \ge$ & $(1+\rho_m(s)^2)^{1/2}\ \ge$\\ \hline
+2 & 1 & $\pi/2>1.5707$ & $(1+\pi^2/4)^{1/2}>1.8620$\\
+2 & 1.25 & 1.9279 & 2.1718\\
+2 & 1.5 & 2.6220 & 2.8062\\
+2 & 1.75 & 4.6543 & 4.7605\\
+2 & 1.9 & 10.676 & 10.723\\
+3 & 2 & 2 & $\sqrt5>2.2360$\\
+1 & 0.5 & 1.6692 & 1.9458\\
+1 & 0.75 & 2.9630 & 3.1272\\
+1 & 0.9 & 6.7970 & 6.8701\\
+1 & 0.99 & 64.102 & 64.109
+\end{tabular}
+\medskip
+\caption{Lower bounds for $\Cst(d,s)$, $d\ge m+1$, from Theorems~\ref{thm:B} and~\ref{thm:C}. Decimals are rounded down. The rows with $m=2$ apply in $\R^3$; the rows with $m=1$ apply in every $\R^d$, $d\ge2$, and concern the range $0<s<1$ of \cite[Theorem~2.3]{EN18}. The exact value at $(m,s)=(2,1)$ is $1.86209588\ldots$}
+\label{tab:values}
+\end{table}
+
+%%SECTION6%%
 
 \end{document}
