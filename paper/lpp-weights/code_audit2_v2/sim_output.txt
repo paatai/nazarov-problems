@@ -1,0 +1,38 @@
+brute-force check of dp2 on 200 random boxes: mismatches=0
+P1 law=pois2    n=  20 B=2000 mean(log2C/n)=0.0909 q01=0.0000 P(C=1)=0.1845 P(log2C<=0.02n)=0.1845
+P1 law=pois2    n=  40 B=2000 mean(log2C/n)=0.0848 q01=0.0000 P(C=1)=0.0455 P(log2C<=0.02n)=0.0455
+P1 law=pois2    n=  80 B=2000 mean(log2C/n)=0.0812 q01=0.0125 P(C=1)=0.0020 P(log2C<=0.02n)=0.0200
+P1 law=pois2    n= 160 B=2000 mean(log2C/n)=0.0779 q01=0.0306 P(C=1)=0.0000 P(log2C<=0.02n)=0.0005
+P1 law=pois2    n= 320 B=2000 mean(log2C/n)=0.0764 q01=0.0422 P(C=1)=0.0000 P(log2C<=0.02n)=0.0000
+P1 law=poly15   n=  20 B=2000 mean(log2C/n)=0.1285 q01=0.0000 P(C=1)=0.1340 P(log2C<=0.02n)=0.1340
+P1 law=poly15   n=  40 B=2000 mean(log2C/n)=0.1123 q01=0.0000 P(C=1)=0.0380 P(log2C<=0.02n)=0.0380
+P1 law=poly15   n=  80 B=2000 mean(log2C/n)=0.1002 q01=0.0125 P(C=1)=0.0050 P(log2C<=0.02n)=0.0235
+P1 law=poly15   n= 160 B=2000 mean(log2C/n)=0.0904 q01=0.0250 P(C=1)=0.0005 P(log2C<=0.02n)=0.0060
+P1 law=poly15   n= 320 B=2000 mean(log2C/n)=0.0835 q01=0.0299 P(C=1)=0.0000 P(log2C<=0.02n)=0.0035
+P1 law=sqrtexp  n=  20 B=2000 mean(log2C/n)=0.1140 q01=0.0000 P(C=1)=0.1570 P(log2C<=0.02n)=0.1570
+P1 law=sqrtexp  n=  40 B=2000 mean(log2C/n)=0.1032 q01=0.0000 P(C=1)=0.0380 P(log2C<=0.02n)=0.0380
+P1 law=sqrtexp  n=  80 B=2000 mean(log2C/n)=0.0970 q01=0.0125 P(C=1)=0.0035 P(log2C<=0.02n)=0.0155
+P1 law=sqrtexp  n= 160 B=2000 mean(log2C/n)=0.0948 q01=0.0349 P(C=1)=0.0000 P(log2C<=0.02n)=0.0000
+P1 law=sqrtexp  n= 320 B=2000 mean(log2C/n)=0.0929 q01=0.0505 P(C=1)=0.0000 P(log2C<=0.02n)=0.0000
+P2 law=pois2    n=  50 B=1000 -ln P(L unique)/n=0.7926 median(T)/n=1.120
+P2 law=pois2    n= 100 B=1000 -ln P(L unique)/n=1.5251 median(T)/n=1.180
+P2 law=pois2    n= 200 B=1000 -ln P(L unique)/n=3.3022 median(T)/n=1.218
+P2 law=pois2    n= 400 B=1000 -ln P(L unique)/n=4.2378 median(T)/n=1.251
+P2 law=pois2    n= 800 B=1000 -ln P(L unique)/n=5.6044 median(T)/n=1.269
+P2 law=sqrtexp  n=  50 B=1000 -ln P(L unique)/n=0.1798 median(T)/n=3.440
+P2 law=sqrtexp  n= 100 B=1000 -ln P(L unique)/n=0.1771 median(T)/n=3.840
+P2 law=sqrtexp  n= 200 B=1000 -ln P(L unique)/n=0.1377 median(T)/n=4.165
+P2 law=sqrtexp  n= 400 B=1000 -ln P(L unique)/n=0.1012 median(T)/n=4.415
+P2 law=sqrtexp  n= 800 B=1000 -ln P(L unique)/n=0.0739 median(T)/n=4.547
+P2 law=poly15   n=  50 B=1000 -ln P(L unique)/n=0.1427 median(T)/n=4.250
+P2 law=poly15   n= 100 B=1000 -ln P(L unique)/n=0.0951 median(T)/n=6.130
+P2 law=poly15   n= 200 B=1000 -ln P(L unique)/n=0.0552 median(T)/n=8.155
+P2 law=poly15   n= 400 B=1000 -ln P(L unique)/n=0.0315 median(T)/n=11.336
+P2 law=poly15   n= 800 B=1000 -ln P(L unique)/n=0.0176 median(T)/n=15.262
+P3 law=heavy15  n= 30 B=1000 mean(MT/n)=0.4310 q01(MT/n)=0.2667 min(MT/n)=0.2000 mean(log2C/n)=0.3340 q01(log2C/n)=0.1056
+P3 law=heavy15  n= 60 B=1000 mean(MT/n)=0.4292 q01(MT/n)=0.3167 min(MT/n)=0.2667 mean(log2C/n)=0.3285 q01(log2C/n)=0.1415
+P3 law=heavy15  n= 90 B=1000 mean(MT/n)=0.4259 q01(MT/n)=0.3222 min(MT/n)=0.2778 mean(log2C/n)=0.3310 q01(log2C/n)=0.1807
+P3 law=pois2    n= 30 B=1000 mean(MT/n)=0.5237 q01(MT/n)=0.3000 min(MT/n)=0.2667 mean(log2C/n)=0.0973 q01(log2C/n)=0.0000
+P3 law=pois2    n= 60 B=1000 mean(MT/n)=0.5288 q01(MT/n)=0.3833 min(MT/n)=0.3333 mean(log2C/n)=0.0932 q01(log2C/n)=0.0167
+P3 law=pois2    n= 90 B=1000 mean(MT/n)=0.5284 q01(MT/n)=0.4111 min(MT/n)=0.3667 mean(log2C/n)=0.0881 q01(log2C/n)=0.0222
+# P2 pois2 lines: rerun with the log-space Poisson tail (first run underflowed to nan for n >= 400).
