@@ -2,6 +2,7 @@
 
 Single-threaded; runs in well under a minute.  Usage: python3 check_constants.py
 """
+import cmath
 import math
 from fractions import Fraction
 
@@ -35,9 +36,9 @@ ok = True
 for l in [1e-4, 1e-3, 0.01, 0.05, 0.1, 0.3, 0.6]:
     a = math.tan(math.pi * l / 2)
     s0 = -1j  # image of z = infinity under s = -i (z-1)/(z+1)
-    w = (s0 + 1j * math.sqrt(1 + a * a) * (-1)) / a  # branch with |w| > 1
-    if abs(w) < 1:
-        w = (s0 + 1j * math.sqrt(1 + a * a)) / a
+    # Joukowski map of the complement of [-a, a] onto |w| > 1; g(infinity, s0) = log|w(s0)|.
+    root = cmath.sqrt(s0 * s0 - a * a)
+    w = max((s0 + root) / a, (s0 - root) / a, key=abs)
     g = math.log(abs(w))
     ok &= abs(g - math.log(1 / math.tan(math.pi * l / 4))) < 1e-9
 check("Green function max = log cot(pi l/4)", ok)
@@ -78,7 +79,7 @@ check("Lemma 5.6(b) exhaustive (n<=6, Q<=72)", jump_ok())
 # Remark 5.7: n+1 frequencies.
 ok = True
 for n in range(1, 8):
-    s, x0 = 0.37, 0.11
+    s, x0 = mpmath.mpf("0.37"), mpmath.mpf("0.11")
     p = lambda x: sum(mpmath.e ** (2j * mpmath.pi * l * (x - x0) / ((n + 1) * s)) for l in range(n + 1)) / (n + 1)
     ok &= abs(p(x0) - 1) < 1e-40 and all(abs(p(x0 + j * s)) < 1e-40 for j in range(-n, n + 1) if j)
 check("Remark 5.7 counterexample", ok)
@@ -132,17 +133,15 @@ check("Lemma 5.4 on sample sets (min ratio %.4f >= 0.572)" % worst, ok)
 # Proposition 5.3 (obstruction): with rho = 1/(n+1), every progression x + k t*, k <= n, meets a level-L hole.
 ok = True
 for n in range(1, 6):
-    Q = 4 * (n + 1)
-    r = 4
-    L = 2
-    E = swiss(8, 1, Q, r, L)  # one period is enough for P_L; take M d_1 = 8 > 1 artificially avoided below
-    dL = Q  # d_L in d_{L+1}-cells for L=2: d_2 = Q cells
-    # t* = d_L/(n+1) = Q/(n+1) = 4 cells; hole of level L = r = 4 consecutive cells, centred.
-    tstar = dL // (n + 1)
-    lo = (Q - r) // 2
-    for x in range(dL):
-        hit = any(lo <= ((x + k * tstar) % dL) < lo + r for k in range(n + 1))
-        ok &= hit
+    for s in range(1, 4):
+        Q = 4 * (n + 1) * s  # rho*Q = 4s with rho = 1/(n+1)
+        r = 4 * s
+        sub = 7  # test points on a grid finer than the d_{L+1}-cells
+        dL = Q * sub  # d_L in units of d_{L+1}/sub
+        tstar = Fraction(dL, n + 1)
+        lo, hi = Fraction((Q - r) * sub, 2), Fraction((Q + r) * sub, 2)
+        for x in range(dL):
+            ok &= any(lo <= (x + k * tstar) % dL < hi for k in range(n + 1))
 check("Proposition 5.3: every progression with step d_L/(n+1) meets a level-L hole", ok)
 
 

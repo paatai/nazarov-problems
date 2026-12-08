@@ -65,27 +65,34 @@ Amrein–Berthier inequality for the pieces, and a Hilbert–Schmidt off-diagona
 $|E|$ is handled with his propagation lemma (Cor. 3.5). This is a different method from constructor A's.
 
 **Consequences for constructor_A.**
-1. For $\Lambda=\{0\}\cup\{\pm k_j\}$ with $k_{j+1}\ge qk_j$ for some $q>1$, each dyadic block meets at most
-   $\lceil\log2/\log q\rceil+2$ of the intervals $\pm k_j+[-W,W]$. So $\Sigma=\Lambda+[-W,W]$ has
-   $D(\Sigma)\le2W(\lceil\log2/\log q\rceil+2)+2<\infty$, and no example of Q has spectrum in $\Sigma$, for every $W>0$ and every
-   $|S|<\infty$. (L1) gives $q=32$. So Theorem L(ii) follows without (L2) and without any restriction on $|S|$.
+1. Let $\Lambda=\{0\}\cup\{\pm k_j\}$ with $k_{j+1}\ge qk_j$ for some $q>1$. A block $I_n$ of length $2^{n-1}\ge2W$ meets only intervals
+   $k_j+[-W,W]$ with $k_j\in[2^{n-2},5\cdot2^{n-2}]$, at most $\log5/\log q+1$ of them. Shorter blocks have measure $<2W$, and
+   $|I_0|=2$. So $\Sigma=\Lambda+[-W,W]$ has $D(\Sigma)\le2W(\log5/\log q+1)+2<\infty$. Hence no example of Q has spectrum in
+   $\Sigma$, for every $W>0$ and every $|S|<\infty$. (L1) gives $q=32$, so Theorem L(ii) follows without (L2) and without any
+   restriction on $|S|$.
 2. Remark L.1 says "Whether examples exist for such Hadamard skeletons is [open]" (about $k_j=64^j$, $W\le1$). This is false.
-3. Every $\Sigma$ with $D(\Sigma)<\infty$ has $D^*(\Sigma)=0$, since a window $(x-R,x+R)$ meets at most $\log_2R+O(1)$ dyadic blocks.
+3. Every $\Sigma$ with $D(\Sigma)<\infty$ has $D^*(\Sigma)=0$, since a window $(x-R,x+R)$ meets $O(\log R)$ dyadic blocks.
    So §3.5 is already a known partial negative answer to Q: spectra of bounded dyadic measure are excluded. NOTE.md cites the 1993
    paper only for the Amrein–Berthier inequality (K1) and the Turán lemma (K7). The Nazarov–Olevskii source note does not
    mention §3.5 either.
 4. **What §3.5 does not cover.** For $\Lambda^{[d]}$ with $d\ge2$, the cluster near $k_J$ contains $\asymp J^{d-1}$ points inside one or
    two dyadic blocks, so $D(\Sigma)=\infty$. The numerics (§4, check 9) show the block measure growing like $2(2J-1)W$ for $d=2$.
-   Condition (3.4) also fails, for every partition into pieces of bounded measure. For $d=2$, the cluster near $k_J$ is a star
-   $k_J+\{0,\pm k_i:i<J\}$. A piece of bounded measure contains boundedly many leaves of each star. So for each fixed $B$ and all
-   $J$ large, most shifts $t=k_i$ with $i<J$ produce a full overlap of length $2W$ between different pieces in the cluster of $J$.
-   Choosing $i$ outside the boundedly many indices that the centre pieces can absorb gives $H(\Sigma)=\infty$. The same counting
-   works for Riesz skeletons, with $3^{J-1}$ points per cluster when $A_j\equiv1$. Hence Cor L$_d$ ($d\ge2$), Theorem B, Theorem H and
+   Condition (3.4) also fails, for every partition into pieces of measure $\le M$. Here is the proof.
+   - Set $C_J=k_J+[-W,W]$ and $L_{J,i}=k_J+k_i+[-W,W]$ for $i<J$. Both lie in $\Lambda^{[2]}+[-W,W]$, and they are disjoint for distinct $(J,i)$.
+   - For $t=k_i+\varepsilon$, the definition of $H$ counts the points $y\in L_{J,i}$ with $y-t\in C_J$ lying in a different piece from $y-t$.
+     Integrating over $\varepsilon\in(-2W,2W)$ gives, for each $i$,
+     $\sum_{J>i}\big(|C_J||L_{J,i}|-\sum_P|P\cap C_J||P\cap L_{J,i}|\big)\le4W\,H(\Sigma)$.
+   - On the other hand, $\sum_{i\le m}\sum_P|P\cap C_J||P\cap L_{J,i}|\le\sum_P|P\cap C_J|\,M=2WM$ for every $J$.
+   - Summing the first inequality over $i\le m$ with $m>M/(2W)$: every $J>m$ contributes at least $4W^2m-2WM>0$ to the left side.
+     There are infinitely many such $J$, so $H(\Sigma)=\infty$.
+
+   The same argument applies to Riesz skeletons, which contain the same stars. Hence Cor L$_d$ ($d\ge2$), Theorem B, Theorem H and
    Q$_{\rm sep}$ all lie outside §3.5.
 
 **Related recent work (checked, not needed).** Kovrijkine's Conjecture 1 (JMAA 2004) is the Logvinenko–Sereda-type version:
 relatively dense $E$ instead of complements of finite-measure sets. It is proved only for $\Lambda\subset\mathbb R_+$ in an unrefereed
-2026 preprint (M. Saucedo, S. Tikhonov, arXiv:2603.21950, Thm 1.4), and the two-sided case is stated there as open. For one-sided
+2026 preprint (M. Saucedo, S. Tikhonov, arXiv:2603.21950, Thm 1.4: "under the additional condition that $\Lambda\subset\mathbb R_+$"); the
+two-sided case is not covered there. For one-sided
 spectra the qualitative uniqueness relevant to Q is trivial anyway: the Hardy-space / Privalov argument gives it. Neither
 result goes beyond Nazarov §3.5 for Q.
 
@@ -129,9 +136,8 @@ under translations and dilations; components of length $\le2R$ when $D^*<1$) are
 ### 3.3 §2: Lemma 2.1, Lemma 2.2, Prop A, Cor A.3
 - Lemma 2.1: termwise integration is justified by $\sum_m\int_0^p|F(t+mp)|dt=\|F\|_1$. The vanishing off $\operatorname{proj}_pS$ is
   pointwise for the chosen representative. Correct.
-- Lemma 2.2: joint measurability, Tonelli, finiteness of $N_p(t)$ a.e., then (C1). The positive-measure set $B$ lies in one period
-  $[0,1/p)$ of the polynomial in $\alpha$ only after reduction mod $1/p$; the statement does not need this, because (C1) holds on all
-  of $\mathbb R$. Correct.
+- Lemma 2.2: joint measurability, Tonelli, finiteness of $N_p(t)$ a.e., then (C1). A nonzero polynomial in $\alpha$ with frequencies
+  $mp$ has countably many real zeros, so $B$ need not lie in one period. Correct.
 - Prop A (A1): $\widehat F$ is continuous, so $\widehat F=0$ pointwise off the closed set $Q$, and Lemma 2.1 kills all coefficients of
   $g_\alpha$ for $\alpha\in B$. (A2): checked as above. Both are correct.
 - Cor A.3: both parts follow from (A1) and (A2) respectively. Correct.
@@ -187,7 +193,8 @@ under translations and dilations; components of length $\le2R$ when $D^*<1$) are
 - Step 2: $\mathbb E|Y_j|^4=(|b|^2+|c|^2)^2+2|b|^2|c|^2\le\frac32(\mathbb E|Y_j|^2)^2$, so the claimed bound with 4 holds. The pairing
   count ($\le\sum\mathbb E|Y_j|^4+3(\sum\mathbb E|Y_j|^2)^2$, using $|\mathbb EY_j^2|\le\mathbb E|Y_j|^2$) and $(a+b)^4\le8(a^4+b^4)$ give 56. Correct. The sharp
   constant is 3, the supremum attained in the real-Gaussian limit; see numerics check 2. With a constant term $B$ it is still $\le3$,
-  because $(B^2+s)^2\cdot3\ge B^4+6B^2s+3s^2$ in the real case.
+  also for complex coefficients: writing $X=B+Z$ and $s=\mathbb E|Z|^2$, one has $\mathbb E[Z|Z|^2]=0$ (odd net index),
+  $\mathbb E(\operatorname{Re}\bar BZ)^2\le|B|^2s$ and $\mathbb E|Z|^4\le3s^2$, so $\mathbb E|X|^4\le|B|^4+6|B|^2s+3s^2\le3(|B|^2+s)^2$.
 - Step 3: (a) uses the pairwise separations $|x-y|-2W_J>w$ for distinct pieces, including the pair ($B$, $b_xe_x$). On $[-w,w]$,
   $\widehat F*\widetilde{\widehat F}$ equals $\widehat{\sigma^2}$, and Parseval $\int\psi g=\int\widehat\psi(-\xi)\widehat g(\xi)d\xi$ holds for $g\in L^1$.
   (b) The net-index bookkeeping is exact: products with net index $0$ are precisely the terms that survive in $\mathbb E|X^{(N)}|^4$.
@@ -324,7 +331,8 @@ None of these supports any claim beyond the specific finite computations.
 Other sources checked, with nothing relevant to Theorems B, H or Cor L$_d$:
 - Logvinenko–Sereda and Kovrijkine (Proc. AMS 2001; JMAA 2004; his 2000 thesis);
 - Saucedo–Tikhonov (unrefereed 2026 preprint);
-- Shubin–Vakilian–Wolff;
+- Shubin–Vakilian–Wolff (GAFA 8 (1998), Thm 2.1) and Kovrijkine's extension: their $\varepsilon$-thinness is measured in balls of
+  radius $\min(1,1/|x|)$, and every $\Lambda+[-W,W]$ has full density in such balls near each point of $\Lambda$, so they never apply here;
 - Olevskii–Ulanovskii (C. R. 2011; the book *Functions with Disconnected Spectrum*, 2016; arXiv:1609.04571);
 - Nazarov 1993 §4.2 ($L^p$, $p>2$, concentration for spectra of finite measure);
 - the Nazarov–Olevskii source note, which poses the uniform-density question and does not mention §3.5.

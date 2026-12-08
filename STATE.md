@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (34, version 2), sqg-gradient-growth (15), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), wat-conjecture (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
+- zygmund-exponent (N133): paper drafted (22:46 PT; 17 pp.); paper audits running.
 - small-order-argument (N061): SOLVED; paper FINAL.
 - burgers-continuity (N171): SOLVED; paper FINAL.
 - triangle-dissection (W001-Q2 / N230): no new admissible n; certified finite impossibility results (side 7, 11; heptiamonds); PAUSED.
@@ -167,7 +168,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   VALID (14 wording fixes; "Sidon" = B₂); new AFAWCT: K-arc and span-N bounds, Swiss cheese; arcs known (Mandelbrojt–Belov–Mikheev). Blind
   (21:46 PT): Z1, Z2, Z4–Z6 VALID; Z3 (Swiss cheese) inconclusive → level 2 (bc-379589eb…) running. **VERIFIED (Z1, Z2, Z4–Z6) → N133 PARTIAL
   in repo.** Level 2 (22:04 PT): Z3 VALID (L-B8(a) with ≤ n frequencies) → Swiss cheese verified.
-  Paper writer (paper/zygmund-exponent/): bc-edc652c9… running.
+  Paper drafted (22:46 PT; 17 pp.); paper audits 1 (bc-3c581146…), 2 (bc-20141897…) running.
 
 ## Fourteenth wave (launched 16:02 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
 - wat-conjecture (P044-Q1 / N166 + W001-Q10 / N228, the WAT conjecture of Nazarov–Shapiro; k = 0 is Shapiro's question): constructor A

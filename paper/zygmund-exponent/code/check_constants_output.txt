@@ -1,0 +1,27 @@
+PASS 1941504 = 2*632*6*8*16*2
+PASS 1941504*e < 5.28e6 < A''
+PASS 384e/pi <= 333
+PASS (4n+5)^(1/2) <= 3^n, 1<=n<=500
+PASS 8(n+1)^2(4n+5)/632 <= 4^n, 1<=n<=500
+PASS 4(n+1)(16e/pi)^(2n)+1 <= (4n+5)(16e/pi)^(2n)
+PASS Green function max = log cot(pi l/4)
+PASS (4/pi) arctan(delta/4e) < delta for delta in (0,1/16]
+PASS 1/2 + (9/8)(128/119) < 1.711
+PASS 1.711/4 < 0.428
+PASS 2*36/35 = 72/35
+PASS 1 - 72/280 >= 0.742 >= 8/11
+PASS (11/8)^5 <= 5 and (11/8)^2 <= 2
+PASS 192*64 = 12288 <= 5 A_1
+PASS 1+n(n+1) <= 3n^2, n>=1
+PASS 8 e R < 22 R
+PASS (1+1/n)^n < e
+PASS Lemma 5.6(b) exhaustive (n<=6, Q<=72)
+PASS Remark 5.7 counterexample
+PASS Lemma 5.4 on sample sets (min ratio 0.6667 >= 0.572)
+PASS Proposition 5.3: every progression with step d_L/(n+1) meets a level-L hole
+PASS Lemma 6.1: R(S_p)=1, gaps >= p+1, S_p in [0,2p^2), odd p <= 60
+PASS Proposition 6.3: R(B_1 u B_2) = 1 (p_1=3, p_2=127)
+PASS Proposition 6.2: C(J_p,S_p) >= (3pi/2) e^{2p}, p in {3,5,7,11,13}
+PASS Proposition 6.5: >= ceil(p/2) eigenvalues <= mu p 4^(1-p), p in {3,5,7,11,13}
+
+25 checks, 0 failed
