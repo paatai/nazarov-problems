@@ -1,0 +1,53 @@
+== A. S_w diagonal via Laguerre polynomials
+ w=1: n=100: 0.0772, n=200: 0.0543, n=400: 0.00921, n=800: 0.0268   (60 vs 120 digits max rel diff 1.1e-60)
+        quoted: 0.077, 0.054, 0.0092, 0.027
+        FFT at n=400 (N=32768, r=0.999, alias bound 5.8e-15): |FFT - Laguerre| = 1.2e-15
+ w=1.9: n=100: 0.127, n=200: 0.071, n=400: 0.0432, n=800: 0.0187   (60 vs 120 digits max rel diff 3.1e-60)
+        quoted: 0.127, 0.071, 0.043, 0.019
+        FFT at n=400 (N=32768, r=0.999, alias bound 5.8e-15): |FFT - Laguerre| = 2.4e-15
+ w=2: n=100: 0.121, n=200: 0.0964, n=400: 0.0765, n=800: 0.0607   (60 vs 120 digits max rel diff 8.5e-60)
+        quoted: 0.121, 0.096, 0.076, 0.061
+        n^(1/3)|c_n| = 0.564, 0.564, 0.564, 0.564
+        FFT at n=400 (N=32768, r=0.999, alias bound 5.8e-15): |FFT - Laguerre| = 3.7e-15
+ w=2.1: n=100: 0.0189, n=200: 0.00313, n=400: 0.000119, n=800: 2.37e-7   (60 vs 120 digits max rel diff 5.9e-60)
+        quoted: 0.019, 0.0031, 1.2e-4, 2.4e-7
+        FFT at n=400 (N=32768, r=0.999, alias bound 5.8e-15): |FFT - Laguerre| = 3.5e-16
+ w=3: n=100: 4.92e-20, n=200: 3.27e-38, n=400: 2.04e-74, n=800: 1.12e-146   (60 vs 120 digits max rel diff 1.0e-59)
+        quoted: 4.9e-20, ..., 1.1e-146
+        FFT at n=400 (N=32768, r=0.999, alias bound 5.8e-15): |FFT - Laguerre| = 4.1e-16
+== B. sqrt(n)|c_n| for two table rows (FFT; N = 16 n, r = 1 - 2/n, alias bound e^-32)
+ automorphism a=1/2: 0.717, 0.192, 0.717, 0.192, 0.717   range 0.192 to 0.717
+ S_1: 0.684, 0.234, 0.149, 0.732, 0.026   range 0.026 to 0.732
+ quoted ranges: automorphism 0.19 to 0.72; S_1 0.026 to 0.73
+== C. Remark 5.5(i) square-root window averages, automorphism a = 1/2
+ eps=1e-01: sqrt(eps)*average density = 1.1770
+ eps=1e-02: sqrt(eps)*average density = 1.2680
+ eps=1e-03: sqrt(eps)*average density = 1.3005
+ eps=1e-04: sqrt(eps)*average density = 1.3111
+ kappa = |d beta/d theta|(theta_+) = 1.15470; predicted limit 2/sqrt(2 kappa) = 1.3161
+ quoted: 1.177, 1.268, 1.301, 1.311; limit 1.316
+== D. Explicit lens for S_1 at zeta_0 = e^{i pi/3} (Lemmas 5.1-5.3)
+ beta(zeta_0) = 2.000000
+ sampled 201073 points of G: min J = 1.6870 (need > c = 1.5); min (|z| - |S_1(z)|)/(1 - |z|) = 0.6870 (> 0 means |S_1(z)| < |z|)
+   zeta = e^{1.047 i}: phi'/(conj(zeta) phi) = 2.000000-1.0e-16i, beta = 2.000000
+   zeta = e^{0.300 i}: phi'/(conj(zeta) phi) = 22.389642-4.3e-15i, beta = 22.389642
+   zeta = e^{2.500 i}: phi'/(conj(zeta) phi) = 0.555203+2.6e-17i, beta = 0.555203
+   inf of J over D cap D(zeta_0, 1e-02) (sampled) = 1.96448
+   inf of J over D cap D(zeta_0, 1e-03) (sampled) = 1.99640
+   inf of J over D cap D(zeta_0, 1e-04) (sampled) = 1.99964
+ sector: theta_1 = 3.0416, alpha = 1.6208; sampled interior args lie in (0, alpha): True
+ Lambda(D) inside G (sampled): True; round trip |h(Lambda(s)) - s| max = 1.1e-14
+ h maps L' into the unit circle: max ||h|-1| = 3.0e-15
+ Lambda(0) = 0.47898+0.82961j, |g(0)| = 0.95808, M(L') = 0.0824
+ Lemma 5.3 constant C = 3.849 >= true max density of psi_*(m|L') = 1.1926: True
+== E. Proposition 8.1(b) for phi = M_0.6(z^2 M_0.3(z))
+ fixed-point residual 3.7e-16; max_(n<=80) |[w^n] 1/(1-Theta) - c_n| = 8.4e-14
+ max_(|w|=0.95) |Theta| = 0.7573 (quoted 0.757); phi(0) = 0.6
+== F. Proposition 6.1 for S_3
+ sampled min of J on 0.9 <= |z| < 1: 1.4606 (beta >= 1.5 on T)
+  r=0.95, c=1.4: n=50: |c_n| = 7.17e-11 <= q^n = 3.45e-01: True
+  r=0.95, c=1.4: n=200: |c_n| = 2.01e-16 <= q^n = 1.42e-02: True
+  r=0.95, c=1.4: n=800: |c_n| = 7.99e-17 <= q^n = 4.05e-08: True
+  r=0.99, c=1.4: n=50: |c_n| = 7.17e-11 <= q^n = 8.17e-01: True
+  r=0.99, c=1.4: n=200: |c_n| = 2.01e-16 <= q^n = 4.45e-01: True
+  r=0.99, c=1.4: n=800: |c_n| = 7.99e-17 <= q^n = 3.92e-02: True

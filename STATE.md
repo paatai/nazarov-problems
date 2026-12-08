@@ -152,8 +152,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - sat-composition (P044-Q2 / N167, SAT composition operators when φ(0) ≠ 0): constructor A (19:21 PT; unaudited) claims the
   characterization SAT ⟺ β < 1 a.e. on E, with the limit formula lim‖S^{*n}C_φS^n f‖² = ∫_{E∩O_>}|f∘φ|². Hostile (bc-4a303715…), blind
   (bc-54f85707…): running.
-- zygmund-exponent (P005-Q4 / N133, optimal exponent β* in the quantitative Zygmund theorem, 1 ≤ β* ≤ 2): a dimension/counting improvement
-  in the spirit of rademacher-exponent (bc-f7e157c2…).
+- zygmund-exponent (P005-Q4 / N133, optimal exponent β* in the quantitative Zygmund theorem, 1 ≤ β* ≤ 2): constructor A (19:26 PT;
+  unaudited): no β* < 2 in general; exponent 2 = 1 + 1 explained; the dimension route fails; exponent 1 (up to logs) for unions of K arcs and
+  bounded-span spectra, conditional on (N93-P) inside Nazarov's proof. Constructor B (bc-d43afc56…): proving (N93-P); Swiss-cheese gain.
 
 ## Fourteenth wave (launched 16:02 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
 - wat-conjecture (P044-Q1 / N166 + W001-Q10 / N228, the WAT conjecture of Nazarov–Shapiro; k = 0 is Shapiro's question): constructor A

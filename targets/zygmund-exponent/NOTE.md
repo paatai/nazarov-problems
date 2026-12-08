@@ -1,5 +1,5 @@
-STATUS (2026-12-08 03:05 UTC, note-writer): NOTE v1 (sections 1–5 complete; ledger §6 = launch plan, to be updated
-after constructor_A.md).
+STATUS (2026-12-08 03:26 UTC, note-writer): NOTE v2. Sections 1–5 complete; §4 and the §6 ledger are updated with the results
+of constructor_A.md (first pass, not yet audited). Next: killer / literature / audit of A2, A3–A3d, A4.
 
 # Target zygmund-exponent — optimal exponent $\beta^*$ in Nazarov's quantitative Zygmund theorem (N133, catalogue P005-Q4)
 
@@ -156,10 +156,16 @@ whole Zygmund class; only subclasses (N95, Sartori 2023).
 By the set $E$:
 - (E1) arcs: settled, $\beta^*_{\rm arc}=1$ (upper: Mandelbrojt; lower: §3.3).
 - (E2) unions of arcs of length $\ge\ell$, more generally sets whose $(C_\tau)$-scale $\tau_E$ is not tiny ("one-step sets").
-- (E3) multi-scale sets ("Swiss cheese": holes of density $\asymp1/n$ at $\asymp n$ well-separated scales) — where both the iteration
-  and the one-step bound give exactly $\exp(\Theta(n^2))$; the core.
+  Constructor A, Theorem A [conditional on (N93-P)]: $\log C\le2n\log\frac{A''n^2}{\tau_E\mu}+\log(1+\frac{4(n+1)}\mu)$, $n=[8R/\mu]$. So exponent
+  1 (up to logs) when $\log\frac1{\tau_E}=\mu^{-o(1)}$, e.g. unions of $K$ arcs: $\log C\le\frac{32R}\mu\log\frac{A_1R^3K}{\mu^5}+\log\frac{A_1R}{\mu^2}$.
+- (E3) multi-scale sets ("Swiss cheese": holes of density $\asymp1/n$ at $\asymp n$ well-separated scales). Here the iteration,
+  the one-step bound and the $K$-arc bound all give exactly $\exp(\Theta(n^2\log\frac n\mu))$ (constructor_A §5). This is the core; the
+  bound $C(E_{\rm SC},\Lambda)\le e^{o(n^2)}$ ("(ML3)") is a necessary special case of $\beta^*<2$.
 - (E4) general measurable $E$.
-By the spectrum: Sidon ($R=1$); $D\Lambda\in\Lambda(p)$ (N95: $4/p$); Hadamard ($\log^{10}$); block/super-lacunary unions of finite blocks.
+By the spectrum: Sidon ($R=1$); $D\Lambda\in\Lambda(p)$ (N95: $4/p$); Hadamard ($\log^{10}$); block/super-lacunary unions of finite blocks;
+spectra of span $N$ (constructor_A Cor. A4 [conditional on (N93-P)]: $\log C\le\frac{32R}\mu\log\frac{A_1R^3N}{\mu^5}+\log\frac{A_1R}{\mu^2}$ for
+every $E$, via bathtub and $\le N$ arcs). Consequence: a near-extremizer with $\log C\ge\mu^{-\beta}$, $\beta>1$, needs spectral span
+$\ge e^{c\mu^{1-\beta}/R}$ and $\tau_E\le e^{-c\mu^{1-\beta}/R}$.
 By the proof budget: (B1) dimension $n$ of the bad subspace; (B2) Turán cost $e^{O(n\log)}$ per step; (B3) gain per step / number of
 steps (the $(C_\tau)$ union bound, l. 4087–4095).
 By the goal: (U) $\beta<2$ for all $E$; (U1) $\beta^*=1$ via a doubling lemma; (L) $\beta^*>1$ via a non-arc example (E3 as a candidate).
@@ -173,13 +179,31 @@ By the goal: (U) $\beta<2$ for all $E$; (U1) $\beta^*=1$ via a doubling lemma; (
 - Weakening $(C_\tau)$ to $\mu(E_t)\ge\mu(E)^{A}$ or to "most $t$": circular (the dimension of the bad subspace of $E_t$ grows like
   $1/\mu(E_t)$), and on random/periodic dust the union bound is sharp (constructor_A §5).
 - Single-scale spreading with $\mu(E)$ as the potential: cannot beat 2 on the multi-scale Swiss cheese (constructor_A §5).
+- Shifts restricted to the lattices $d_{j+1}\mathbb Z$ (one per level of the Swiss cheese): they make a discrete $(C_\tau)$ hold at every level,
+  but need one pass of the order-$n$ machinery per level, so again $e^{\Theta(n^2\log n)}$ (constructor_A §8, item 6).
 - Density of $\Lambda$ in windows (Mandelbrojt) controls arcs only; it says nothing about fine-structured $E$.
 
-## 6. Claim ledger (launch plan; updated after constructor_A.md)
+## 6. Claim ledger (updated after constructor_A.md, first pass)
+"[proved]" = complete proof written in the pointed file. Per `targets/ROLES.md` nothing is final until a hostile audit and a blind
+reconstruction are recorded in `AUDIT.md`; none has been done yet. (N93-P) = the case $M\tau>1$ of N93's periodic Corollary 3.5
+(l. 3854–3876), used by N93 inside a proof but not stated as a numbered result (statement in constructor_A §3).
+
 | # | Claim | Tag | Pointer |
 |---|---|---|---|
 | K1 | N93 Thm 3.6: $C\le\exp\{B(\varepsilon,R)\mu^{-2-\varepsilon}\}$; proof gives $\exp\{B'R^2\mu^{-2}\log(BR/\mu)\}$ | source (+ reading) | §3.1 |
 | K2 | $\beta^*\ge1$ (random $\Lambda$ + Mandelbrojt), arcs | source | §3.3 |
 | K3 | $\beta^*_{\rm arc}\le1$ via Mandelbrojt's theorem (constants untracked) | source | §3.2 |
 | K4 | $D\Lambda\in\Lambda(p)\Rightarrow 4/p+\varepsilon$; Hadamard $\log^{10}$ | source (N95, Sartori) | §3.2 |
-| A* | constructor results | pending | constructor_A.md |
+| A1 | Budget: $\log C\le\log\frac{8R+2}{4R}+30720\frac{R^2}{\mu^2}\log\frac{BR}\mu$; $2=1$ (Turán exponent $n\asymp R/\mu$) $+1$ (gain $\frac\mu{4n}$ per step) | [proved] (bookkeeping of N93) | constructor_A §1 |
+| A2 | $D_1(m)\ge e^{c_1/m}$, $c_1=\frac2{3\pi e^2}$, $m\le\frac1{9\pi e^2}$ (Sidon blocks $S_p$, arcs); one infinite Sidon set; so $\beta^*\ge1$ already for $R=1$ | [proved] | constructor_A §2 |
+| A3 | Theorem A: $\log C\le2n\log\frac{A''n^2}{\tau_E\mu}+\log(1+\frac{4(n+1)}\mu)$ | [conditional on (N93-P)] | constructor_A §3 |
+| A3a | Arcs: $\log C\le\frac{16R}\mu\log\frac{1024A''R^3}{\mu^5}+\log(1+\frac{36R}{\mu^2})$ | [conditional on (N93-P)] | Cor. A1 |
+| A3b | Arcs of length $\ge\ell$; $K$ arcs: $\log C\le\frac{32R}\mu\log\frac{A_1R^3K}{\mu^5}+\log\frac{A_1R}{\mu^2}$ | [conditional on (N93-P)] | Cor. A2–A3 |
+| A3c | Spectra in an interval of length $N$, every $E$: $\log C\le\frac{32R}\mu\log\frac{A_1R^3N}{\mu^5}+\log\frac{A_1R}{\mu^2}$ | [conditional on (N93-P)] | Cor. A4 |
+| A3d | Near-extremizers for $\beta>1$: span $\ge e^{c\mu^{1-\beta}}$, $\tau_E\le e^{-c\mu^{1-\beta}}$, not $\le e^{c\mu^{1-\beta}}$ arcs ($c=\frac1{64R}$) | [conditional on (N93-P)] | Cor. A5 |
+| A4 | Dimension route closed: for $S_p$ and arcs of length $\mu=\frac1{12\pi ep}$, $T_E$ has $\ge\frac1{24\pi e\mu}$ eigenvalues $\le\mu p4^{1-p}$ | [proved] | constructor_A §4 |
+| A5 | Swiss cheese: $\tau_{E_{\rm SC}}\le\frac{d_L}{n+1}$; $M^{n-1}$ loss of N93 Lemma 3.2 sharp; all known bounds give $e^{\Theta(n^2\log)}$ on $E_{\rm SC}$ | [proved] (Lemma 5.1, Chebyshev); last part [heuristic] | constructor_A §5 |
+| A6 | (ML1) doubling $\Rightarrow\beta^*=1$; (ML2) gain $c\mu(\mu/R)^\alpha$ at cost $e^{O(\frac R\mu\log)}$ $\Rightarrow\beta^*\le1+\alpha$ | implications [proved]; (ML1), (ML2) [open] | constructor_A §6 |
+| A7 | (ML3) $C(E_{\rm SC},\Lambda)\le e^{o(n^2)}$ uniformly in $\Lambda\in\mathcal Z_R$; necessary for $\beta^*<2$ | [open] | constructor_A §6 |
+| A8 | $\beta^*<2$ for general $E$ | [open] (not obtained) | — |
+| N1 | Margins of A2 ($\ell_p\log C\approx0.175$ vs proved $0.057$) and A4 (count $\approx0.75p$ vs $p/2$), $p\le23$; Lemma 5.1 sharp up to factor $\approx2$ | [numerical] | constructor_A §7 |

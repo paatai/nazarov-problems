@@ -1,5 +1,5 @@
-STATUS (2026-12-08 03:25 UTC, constructor A): full pass written (§§0–8); numerics §7 done; self-audit done (citations to N93
-re-checked line by line). Open: (ML1)–(ML3), β<2 for general E.
+STATUS (2026-12-08 03:26 UTC, constructor A): full pass written (§§0–8); numerics §7 done; self-audit done (citations to N93
+re-checked line by line); not yet audited (AUDIT.md). Open: (ML1)–(ML3), β<2 for general E.
 
 # Constructor A — zygmund-exponent (N133 / P005-Q4): optimal exponent $\beta^*$ in Nazarov's quantitative Zygmund theorem
 
@@ -128,9 +128,8 @@ $f\in EP^n_{\rm loc}(\tau,\kappa)$, viewed as a 1-periodic function on $\mathbb 
 correction…"). They give an essential spectrum $\lambda_1,\dots,\lambda_n\in\mathbb R$ and $\Phi$ with $\|\Phi\|_{L^2(0,1)}\le\{200(n+1)\}^{2n}\kappa$
 such that on every interval $J$ of length $\le M\tau$ ($M\ge1$), $|f-p^{(J)}|\le M^n\Phi$ for an exponential polynomial $p^{(J)}$ with
 spectrum $\{\lambda_j\}$.
-(3) Take $M'=1/\tau\ge1$ and $J=[0,1)$, a single "white" interval: $\mu(J\setminus\tilde E)=\mu(E)=:\gamma'$ for $\tilde E=\mathbb T\setminus E$.
-This is exactly N93's case "$M\tau>1$" (l. 3854–3866). The white-interval estimate preceding (**) (Lemma 3.3 on $J$ with $e=E\cap J$)
-gives $\int_0^1|f|^2\le(A''n^2M'/\gamma')^{2n}(\tilde\kappa^2+\kappa^2)$, i.e. the claim. ∎
+(3) Apply (N93-P) with $\tilde E=\mathbb T\setminus E$, $M'=1/\tau\ge1$, $\gamma'=\mu(E)=\mu$: the single period $J=[0,1)$ is white, and
+$\int_0^1|f|^2\le(A''n^2/(\tau\mu))^{2n}(\tilde\kappa^2+\kappa^2)=(A''n^2/(\tau\mu))^{2n}(1+\frac{4(n+1)}\mu)\int_E|f|^2$. ∎
 
 (The point is to use the case $M\tau>1$ of N93's periodic Corollary 3.5 at the first step, with an arbitrary admissible $\tau$, instead
 of iterating. N93 states the case but never uses it this way.)
@@ -310,17 +309,34 @@ $L^2_{S_p}$ for $J=[-\ell/2,\ell/2]$ has entries $\ell$ on the diagonal and $\si
    nothing guarantees.
 5. **Λ(p)/local Λ(p) for $D\Lambda$.** Only arcs see $D\Lambda\cap[-1/\mu,1/\mu]$. General $E$ have Fourier mass at all frequencies, and
    $D\Lambda$ can contain $\mathbb N$ (§4(d)).
+6. **Lattice-restricted shifts on the periodic Swiss cheese (attack on (ML3)).** Fix a level $j<L$ and steps $t\in d_{j+1}\mathbb Z\cap(0,\frac{d_j}{4n}]$.
+   Then $x+kt\equiv x\pmod{d_i}$ for every finer level $i>j$. The progression $x,\dots,x+nt$ has length $\le d_j/4$, so it can enter a hole
+   of level $i\le j$ only if $x$ lies within $nt$ to the left of it. These left neighbourhoods are unions of whole $d_{j+1}$-periods, where
+   the levels $>j$ have density exactly $(1-\rho)^{L-j}$. Counting as in Lemma 5.1 (assume $L\le n$, so $(1-\rho)^{-j}\le e$; $\rho\le\frac19$;
+   $Q\ge9$): level $j$ contributes $\le\frac{nt}{(1-\rho)d_j}\mu(E)\le\frac{\mu(E)}{4(1-\rho)}$, level $i<j$ contributes $\le\frac e4Q^{-(j-i)}\mu(E)$,
+   and the right end of $I$ contributes $\le nt\le\frac{d_1}4<\frac{\mu(E)}8$. So $\mu(E\setminus E_t)\le(\frac9{32}+\frac e{32}+\frac18)\mu(E)<\frac12\mu(E)$
+   [proved], i.e. a discrete $(C_\tau)$ holds along the lattice $d_{j+1}\mathbb Z$. A discrete analogue of N93 §§3.1–3.3
+   on the cosets $x+d_{j+1}\mathbb Z$ would then fill level $j$ at cost $e^{O(n\log n)}$ [heuristic, not carried out]. But each level needs
+   its own lattice. Steps that are not multiples of $d_{j+1}$ hit level-$(j+1)$ holes for most $x$, by the spacing argument of Lemma 5.1.
+   So the route makes $L\asymp n$ separate passes of the order-$n$ machinery and again gives $e^{\Theta(n^2\log n)}$. A Turán-type
+   lemma valid simultaneously along nested lattices would be needed; we could not formulate one that is both plausible and sufficient.
+   The obstruction is the local-to-global step: on all of $I$, an $n$-term exponential polynomial would satisfy Turán with cost
+   $e^{O(n)}$ (the set has relative density $\approx e^{-1}$). Here $f$ is an $n$-term exponential polynomial only on windows of length
+   $\lesssim\tau_E$, and extending the approximation costs $M^{n-1}$ (§5.1).
 
 ## Ledger (constructor A)
+Per `targets/ROLES.md`, "[proved]" below means "complete proof written here". None of these claims has been through a hostile
+audit or blind reconstruction (`AUDIT.md`) yet. Novelty of A3a–A3d and A2 is not yet checked (`literature.md`).
+
 | # | Claim | Tag | Where |
 |---|---|---|---|
 | A1 | Budget $2=1+1$; explicit $\exp\{B'R^2\mu^{-2}\log(BR/\mu)\}$ | [proved] (bookkeeping of N93) | §1 |
 | A2 | $D_1(m)\ge e^{c_1/m}$; infinite Sidon $\Lambda_\infty$ with $C(J_{p_l})\ge e^{c/\mu}$; $\beta^*_{\rm arc}=1$ (with Mandelbrojt) | [proved] (upper half: source) | §2 |
-| A3 | Theorem A (one-step bound) | [proved modulo N93 (**), periodic form, and shift step] | §3 |
-| A3a | Arcs: $\log C\lesssim\frac R\mu\log\frac R\mu$ | [proved modulo A3] | Cor. A1 |
-| A3b | Unions of arcs of length $\ge\ell$; $K$ arcs: $\log C\le\frac{32R}\mu\log\frac{A_1R^3K}{\mu^5}+O(\log\frac R\mu)$ | [proved modulo A3] | Cor. A2–A3 |
-| A3c | Spectra of span $N$: $\log C\le\frac{32R}\mu\log\frac{A_1R^3N}{\mu^5}+O(\log\frac R\mu)$ for all $E$ | [proved modulo A3] | Cor. A4 |
-| A3d | Near-extremizers for $\beta>1$ need span $\ge e^{c\mu^{1-\beta}}$, $\tau_E\le e^{-c\mu^{1-\beta}}$ | [proved modulo A3] | Cor. A5 |
+| A3 | Theorem A (one-step bound) | [conditional on (N93-P)]; shift step re-proved | §3 |
+| A3a | Arcs: $\log C\lesssim\frac R\mu\log\frac R\mu$ | [conditional on (N93-P)] | Cor. A1 |
+| A3b | Unions of arcs of length $\ge\ell$; $K$ arcs: $\log C\le\frac{32R}\mu\log\frac{A_1R^3K}{\mu^5}+O(\log\frac R\mu)$ | [conditional on (N93-P)] | Cor. A2–A3 |
+| A3c | Spectra of span $N$: $\log C\le\frac{32R}\mu\log\frac{A_1R^3N}{\mu^5}+O(\log\frac R\mu)$ for all $E$ | [conditional on (N93-P)] | Cor. A4 |
+| A3d | Near-extremizers for $\beta>1$ need span $\ge e^{c\mu^{1-\beta}}$, $\tau_E\le e^{-c\mu^{1-\beta}}$ | [conditional on (N93-P)] | Cor. A5 |
 | A4 | Bad-subspace dimension $\ge\frac1{24\pi e\mu}$ (Sidon, arcs); dimension route closed | [proved] | §4 |
 | A5 | $M^{n-1}$ loss sharp; $\tau_{E_{\rm SC}}\le d_L/(n+1)$; all known bounds give $e^{\Theta(n^2\log)}$ on $E_{\rm SC}$ | [proved] (Lemma 5.1, Chebyshev); iteration count [heuristic]; sharpness of Lemma 5.1 up to factor 2 [numerical] | §5, §7 |
 | A2n, A4n | Margins in Prop. 2.3 ($\ell_p\log C\approx0.175$ vs $0.057$) and Prop. 4.1 (count $\approx0.75p$ vs $p/2$), $p\le23$ | [numerical] | §7 |
