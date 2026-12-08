@@ -305,7 +305,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - reflectionless-growth (P104-Q3 / N055): constructor A done (04:57 PT; unaudited): no power bound; isolated clusters light (Thm 4.1) and nearly
   (⌊s⌋+1)-flat (Thm 5.1); lacunary thin shells rigid (Cor 6.2); LAL ⇒ power growth along a sequence [conditional]. Blind (05:16 PT): W1–W8 all
   VALID (better constants in 5.1, 7.1). Hostile (05:19 PT): no fatal error, fixes F1–F5, S1 (LAL with threshold ≍ D/Λ); 3.2, 4.1, 5.1, 6.1–6.2
-  new AFAWCT (short). **VERIFIED → N055 PARTIAL (modest).** Paper writer (bc-dffa3cbe…) running; constructor B on LAL (bc-c29513f1…) running.
+  new AFAWCT (short). **VERIFIED → N055 PARTIAL (modest).** Paper drafted (06:05 PT; 13 pp.; md5 6e4c3e22… / 864eec0e…); paper audits 1 (bc-e1baba60…)
+  and 2 (bc-3a9b1102…) running; constructor B on LAL (bc-c29513f1…) running.
   Problem sheet N055 to sync (batch with N059/N191 when verified).
 - homogeneous-czo-wolff (P108-Q2 / N056): first pass done (04:53 PT; unaudited): not solved; structural lemmas + no-go facts; RH_hom ⇒ 𝕎_p
   [conditional]; missing lemma ML and base case BC. No claim worth auditing (nothing answers Q2 or a sub-case); **target paused**.

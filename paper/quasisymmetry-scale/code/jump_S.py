@@ -111,7 +111,7 @@ def main():
     J = JumpS(A, h)
     e3 = math.exp(-3 * A * A) / A
     eta = (2.2 * math.exp(-2 * A * A) + 4.9 * math.exp(-3 * A * A)) / A
-    print(f"A={A} h={h}: ||g||_inf = {J.linf:.3e} (bound {0.163*e3:.3e}), ||g||_1 = {J.l1:.3e} (bound {1.71*e3/A:.3e}); eta_A = {eta:.4e}")
+    print(f"A={A} h={h}: ||g||_inf = {J.linf:.3e} (bound {0.163*e3:.3e}), ||g||_1 = {J.l1:.3e} (bound {1.72*e3/A:.3e}); eta_A = {eta:.4e}")
     # quadrature check: compare h and h/2 at a few points
     if h >= 0.01:
         J2 = JumpS(A, h / 2)
