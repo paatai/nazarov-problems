@@ -33,13 +33,16 @@
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
 \textbf{Source:} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583, DOI~10.4171/JEMS/844; arXiv:1507.08329; \S10 ``Behaviour at Infinity'', Question~10.4, p.~28 (context p.~25) \cite{JN19}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial (modest): no power lower bound is proved; a ball
-separated from the rest of $\mu$ by an empty annulus $\{\rho_1<|x-p|<\rho_2\}$ has mass at most $c(s)\Lambda\rho_1^{s+1}/\rho_2$ and lies, up to a relative
-error $O(\rho_1/\rho_2)$, near an affine plane of dimension $\lfloor s\rfloor+1$; an empty annulus of ratio $\Gamma$ around a ball forces the density at
-some larger scale to be at least $\Gamma/c(s)$ times the density of the ball; lacunary thin-shell supports carry no nonzero reflectionless measure; the
-mass bound survives annuli carrying at most a fraction $\asymp D/\Lambda$ of the inner mass, $D$ the density of the inner ball, and the same bound with a
-fixed fraction would give power growth along a sequence of radii, with an exponent at most $\frac12$; Question~10.4 remains open; paper under paper
-audit --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- the first power lower bound: every nonzero
+$\Lambda$-nice reflectionless measure $\mu$ for $R^s$, $1<s<d-1$, satisfies $\mu(B(0,R))\ge cR^b$ for all large $R$, for every $b<(s-1)/(s+3)$ if
+$s\le2$ (so every $b<\frac15$ at $s=2$) and for an explicit $b=b(s)>0$ if $s>2$; if $\mu(B(0,1))\ge1$, this holds for all $R\ge1$ with $c$ depending only on
+$s$, $b$ and $\Lambda$; along a sequence of radii every exponent below $\min\{(s-1)/2,1/s\}$ is reached; the ingredients are the virial identity tested
+with radial cut-offs placed at radii where a dyadic cut-energy estimate holds, a light-annulus lemma for $1<s<2$, and a far cut under a slow mass
+profile (new as far as we can tell; the constants are astronomical); Question~10.4, with the exponent $s/2+\varepsilon$, remains open; first pass (also
+verified): a ball separated from the rest of $\mu$ by an empty annulus $\{\rho_1<|x-p|<\rho_2\}$ has mass at most $c(s)\Lambda\rho_1^{s+1}/\rho_2$ and lies,
+up to a relative error $O(\rho_1/\rho_2)$, near an affine plane of dimension $\lfloor s\rfloor+1$, empty annuli force density growth, and lacunary
+thin-shell supports carry no nonzero reflectionless measure; paper version~1 (first pass) final, version~2 (both passes) under paper audit --- see the
+section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -66,19 +69,22 @@ For integer $s$ the flat measures $c\,\mathcal H^s|_L$ are reflectionless and ha
 \item \emph{Lemma~10.1} \cite{JN19}: if $\mu$ is reflectionless for a CZO $T$, \emph{uniformly diffuse at infinity} (for every $\eta>0$ there is $\delta>0$ with $\frac{1}{\mu(B(0,R))}\iint_{x,y\in B(0,R),\,|x-y|<\delta R}\frac{d\mu(y)\,d\mu(x)}{R|x-y|^{s-1}}<\eta$ for all large $R$), and $\int(1+|x|)^{-s}\,d\mu(x)<\infty$, then $\langle T(\varphi\mu),1\rangle_\mu=0$ for \emph{all} $\varphi\in\operatorname{Lip}_0(\R^d)$, not only those of $\mu$-mean zero. Uniform diffuseness holds, e.g., under finite energy $\iint|x-y|^{1-s}d\mu\,d\mu<\infty$.
 \item \emph{Proposition~10.2} \cite{JN19}: for every $s\in(0,d)$, the only reflectionless measure for the $s$-Riesz transform with $\iint|x-y|^{1-s}\,d\mu(x)\,d\mu(y)<\infty$ is the zero measure (test Lemma~10.1 with $\varphi(x)=x_j$ and sum over $j$).
 \item \emph{Remark~10.3} \cite{JN19}: the arcsine measure $\frac1\pi(1-x_1^2)^{-1/2}\chi_{[-1,1]}(x_1)\,dm_1(x_1)$ on a line in $\R^2$ has vanishing principal-value $1$-Riesz transform on its support (recalled from \cite{MPoV08}) but is not reflectionless, by Proposition~10.2.
-\item \emph{What is known about growth:} beyond these remarks, no power-type lower bound for $\mu(B(0,R))$ valid for all large $R$ is known for nonzero reflectionless measures when $1<s<d-1$. For non-integer $s\in(d-1,d)$ and $s\in(0,1)$ all such measures vanish (problem N052).
+\item \emph{What is known about growth:} beyond these remarks, the literature gives no power-type lower bound for $\mu(B(0,R))$ valid for all large $R$ for nonzero reflectionless measures when $1<s<d-1$ (for ours see the section \emph{Our progress}). For non-integer $s\in(d-1,d)$ and $s\in(0,1)$ all such measures vanish (problem N052).
 \item \emph{Most recent confirmation of openness:} the source \cite{JN19} (2019) is the latest statement found; none of the 15 works citing \cite{JN19} addresses Question~10.4 (openness check, 2026-12-06).
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial (modest).
+verified (passed hostile audit and blind reconstruction) --- partial result (two passes).
 
 \begin{quote}
-\textbf{Answer (partial): Question~10.4 remains open.} No power lower bound for $\mu(B(0,R))$ is proved, neither for all large $R$ nor along a
-sequence of radii; the results restrict the configurations that slow growth would require, namely clusters surrounded by empty or light annuli.
-Let $\mu$ be a $\Lambda$-nice reflectionless measure for $R^s$, $1<s<d-1$; except for the second half of (3) and the example in (5), every
-statement below holds for all $1\le s<d$. For $p\in\R^d$ and $t>0$ put $D(p,t)=\mu(\bar B(p,t))/t^s$ and $S(p,t)=\sup_{\tau\ge t}D(p,\tau)\le\Lambda$. Say that $\mu$ has a \emph{gap}
-between $\rho_1$ and $\rho_2$ around $p$ if $\mu(\{\rho_1<|x-p|<\rho_2\})=0$, and put $c_4=s(s+1)2^{2s+1}$.
+\textbf{Answer (partial): every nonzero $\mu$ satisfies $\mu(B(0,R))\ge cR^b$ for all large $R$, with an exponent $0<b<\frac12$; Question~10.4, with
+the exponent $s/2+\varepsilon$, remains open.} Let $\mu$ be a $\Lambda$-nice reflectionless measure for $R^s$, $1<s<d-1$; except for the second half of
+(3) and the example in (5), every statement of the first pass holds for all $1\le s<d$, and every statement of the second pass for all $1<s<d$. For
+$p\in\R^d$ and $t>0$ put $D(p,t)=\mu(\bar B(p,t))/t^s$, $S(p,t)=\sup_{\tau\ge t}D(p,\tau)\le\Lambda$ and
+$I_>(p,t)=\int_{\{|x-p|>t\}}|x-p|^{-s-1}\,d\mu(x)$. Say that $\mu$ has a \emph{gap} between $\rho_1$ and $\rho_2$ around $p$ if
+$\mu(\{\rho_1<|x-p|<\rho_2\})=0$, and put $c_4=s(s+1)2^{2s+1}$.
+
+\emph{First pass: isolated clusters and gaps.}
 \begin{itemize}
 \item[(1)] \emph{Matrix virial identity.} Let $\mu$ have a gap between $\rho_1$ and $\rho_2\ge2\rho_1$ around $p$, let $C=\bar B(p,\rho_1)$ with
 $\mu(C)>0$, and let $m$ be the barycentre of $\mu|_C$. Then
@@ -111,7 +117,41 @@ $C_*<\infty$, depending only on $d$, $s$ and $\Lambda$, such that for every $\mu
 $\mu(\bar B(p,\lambda\rho/2)\setminus\bar B(p,\rho))\le\eta\,\mu(\bar B(p,\rho))$ implies $D(p,\rho)\le(C_*/\lambda)\,S(p,\lambda\rho/2)$ (by (2) and
 (6), this holds with $\eta=0$, and with $\eta=\eta_0$, which depends on $D$). Then for every $\mu\ne0$ and every $\lambda\ge8$ with $\lambda>C_*$,
 $\limsup_{R\to\infty}R^{-a_0}\mu(B(0,R))>0$, where $a_0=\log(1+\eta)/\log(\lambda/2)\le\frac12$. This is growth along a sequence of radii only, and
-with an exponent below the $s/2$ of Question~10.4.
+with an exponent below the $s/2$ of Question~10.4. For $1<s<2$ the hypothesis is proved in (9) below, and (8) gives more.
+\end{itemize}
+
+\emph{Second pass: power growth.} Put
+\[
+a_*(s)=\min\Bigl\{\frac{s-1}2,\frac1s\Bigr\},\qquad
+b_*(s)=\begin{cases}\dfrac{s-1}{s+3}, & 1<s\le2,\\[3mm]
+\displaystyle\max_{0<a<1/s}\frac{a}{1+(s-a)\bigl(1+(2+a)\frac{s-2}{1-as}\bigr)}, & s>2,\end{cases}
+\]
+so that $b_*(\frac32)=\frac19$, $b_*(2)=\frac15$, $b_*(\frac52)\approx0.025$, $b_*(3)\approx0.0105$, $b_*(4)\approx0.0033$, and
+$0<b_*(s)<a_*(s)\le\frac12<\frac s2$.
+\begin{itemize}
+\item[(8)] \emph{Power growth.} Let $\mu\ne0$, $p\in\R^d$, $\rho_0>0$ and $M_0=\mu(\bar B(p,\rho_0))>0$.
+(i) For every $a\in(0,a_*(s))$ there are radii $t_i\to\infty$ with $\mu(\bar B(p,t_i))\ge(t_i/\rho_0)^aM_0$; in particular
+$\limsup_{R\to\infty}R^{-a}\mu(B(0,R))>0$.
+(ii) For every $b\in(0,b_*(s))$ there is $c>0$ with $\mu(\bar B(p,R))\ge cR^b$ for all $R\ge\rho_0$. If $1<s<2$, then
+$\mu(\bar B(p,R))\ge\bigl(D(p,\rho_0)/(\lambda\Lambda)\bigr)^b(R/\rho_0)^bM_0$ for all $R\ge\rho_0$, where $\lambda=\lambda(s,b)$ depends only on $s$
+and $b$.
+(iii) If $\mu(B(0,1))\ge1$, then $\mu(B(0,R))\ge cR^b$ for all $R\ge1$, with $c>0$ depending only on $s$, $b$ and $\Lambda$, not on $d$.
+\item[(9)] \emph{Light annuli with a fixed fraction, $1<s<2$.} Let $1<s<2$, $\lambda\ge16$ and
+$\eta_*=\min\bigl\{2^{-s}/14,\,\bigl(2^{-2-s}/(\frac14+6\cdot2^{-s}A_s)\bigr)^{1/2}\bigr\}$, with $A_s$ as in (10), so that
+$\eta_*(\frac32)\approx10^{-3}$. If $\mu(\bar B(p,\rho))>0$ and $\mu(\bar B(p,\lambda\rho/2)\setminus\bar B(p,\rho))\le\eta_*\,\mu(\bar B(p,\rho))$,
+then $I_>(p,\lambda\rho/2)\ge D(p,\rho)/(s2^{2s+3}\rho)$ and $D(p,\rho)\le(C_*/\lambda)\,S(p,\lambda\rho/2)$ with $C_*=s(s+1)2^{2s+4}$. The
+constants depend only on $s$, not on $d$ or $\Lambda$. For $s\ge2$ the same conclusions are proved only for fractions that depend on
+$D(p,\rho)/\Lambda$: of order $(1+\log_2(\Lambda/D(p,\rho)))^{-1/2}$ at $s=2$ and $(D(p,\rho)/\Lambda)^{(s-2)/s}$ for $s>2$.
+\item[(10)] \emph{Cut lemma.} Let $0<s<2$, $\beta=1-\frac s2$ and $A_s=1+2^{4+s}/\bigl((1-2^{-\beta})(1-2^{-\beta/2})^2\bigr)$ (so
+$A_{3/2}\approx4.1\cdot10^4$). For every finite measure $\nu$ on $\R^d$, with no density bound, every $p\in\R^d$ and every interval $[T_1,T_2]$ of
+length $L$, the cut energy $Y_\nu(t)=\iint_{\{|x-p|\le t<|y-p|\}}|x-y|^{-s}\,d\nu(x)\,d\nu(y)$ satisfies $Y_\nu(t)\le A_s\,\nu(\R^d)^2L^{-s}$ for
+all $t\in[T_1,T_2]$ outside a set of measure at most $L/2$. This fails for $s\ge2$. For $\Lambda$-nice $\nu$ it holds with a constant growing
+logarithmically in $\Lambda L^2/\nu(\R^d)$ at $s=2$, and with the bound $\asymp\nu(\R^d)^{s/(s-1)}\Lambda^{(s-2)/(s-1)}L^{-s/(s-1)}$ for $s>2$; these
+forms are sharp.
+\item[(11)] \emph{Dichotomy with a fixed exponent.} Let $0<a<a_*(s)$, $\rho>0$ and $\mu(\bar B(p,\rho))>0$. There is $\lambda$, depending only on $s$
+and $a$ if $s<2$, and in addition polynomially on $1+\log(\Lambda/D(p,\rho))$ if $s=2$ and on $\Lambda/D(p,\rho)$ if $s>2$, such that
+$\mu(\bar B(p,t))\ge(t/\rho)^a\mu(\bar B(p,\rho))$ for some $t\in[2\rho,\lambda\rho\Lambda/D(p,\rho)]$: either the mass grows at this rate before
+radius $\lambda\rho/2$, or the density exceeds $D(p,\rho)$ at some radius in $[\lambda\rho/2,\lambda\rho\Lambda/D(p,\rho)]$.
 \end{itemize}
 
 \emph{Proof in brief.} As in the proof of \cite[Proposition~10.2]{JN19}, the reflectionless property is tested against coordinate functions, and

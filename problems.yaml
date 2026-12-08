@@ -4582,10 +4582,26 @@ problems:
   source: Hurth–Khanin–Lameda–Nazarov, On a factorization formula for the partition function of directed polymers, Journal of Statistical Physics 190, no. 10, Paper No. 165, 32 p. (2023), arXiv:2107.12738
   source_short: Hurth–Khanin–Lameda–Nazarov
   year: 2021
-  literature_status: STILL OPEN
+  literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): for Brownian polymers in white-in-time Gaussian noise mollified in space (d ≥ 3, the whole open L² region) the factorization holds for |x−y| ≤ (t−s)^sigma with a polynomial rate for every sigma < 1, uniformly over endpoints after tilting by the drift, and it fails along every ballistic ray, so the sub-ballistic range is sharp. The range sigma < 3/4 was already known (Cosco–Nakajima–Nakashima 2022, Theorem B.1); new as far as we can tell are the rates for 3/4 ≤ sigma < 1, the full sub-ballistic statement and the sharpness. Open: fields correlated in time, non-Gaussian fields, and weak disorder beyond the L² region'
   openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: 'C. Cosco, S. Nakajima, M. Nakashima, Stochastic Process. Appl. (2022); factorization with a rate for sigma < 3/4 (white-in-time noise, L² region)'
+    url: https://arxiv.org/abs/2005.12689
+    locator: Thm B.1, Rem. B.2
+  target: continuous-factorization
+  progress: partial
+  result: partial
+  short_title: Factorization for continuum Brownian polymers in the whole sub-ballistic range
+  keywords:
+  - directed polymers
+  - Brownian polymer
+  - weak disorder
+  - factorization formula
+  - Wiener chaos
+  - shear invariance
+  - local limit theorem
 - id: N216
   slug: tails-of-ln-z-and-growth-of-the-moments-of-z
   title: Tails of Φ = −ln Z^∞ and growth of the moments of Z^∞

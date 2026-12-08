@@ -1,7 +1,8 @@
 # Status — paper/reflectionless-growth
 
-**Current: version 2 (2026-12-08), see "# Version 2" at the end of this file. Version 2: awaiting two independent paper
-audits.** Everything between this paragraph and "# Version 2" is the version-1 record, unchanged.
+**Current: version 2, revision 1 (2026-12-08), see "# Version 2" at the end of this file. Version 2: awaiting confirmation
+of revision 1 by both paper auditors.** Everything between this paragraph and "# Version 2" is the version-1 record,
+unchanged.
 
 - Target: reflectionless-growth (P104-Q3; problem N055).
   - The question is Question 10.4 of B. Jaye and F. Nazarov, *Reflectionless measures for Calderón–Zygmund operators II:
@@ -235,15 +236,18 @@ from the Jaye–Nazarov virial mechanism); N055 PARTIAL (modest); Question 10.4 
 
 # Version 2
 
-**Version 2: awaiting two independent paper audits.**
+**Version 2: awaiting confirmation of revision 1 by both paper auditors.**
 
 ## Paper
 - Date: 2026-12-08 (built 17:28 UTC). `main.tex` was edited in place from version 1.
 - Title: "Power growth of reflectionless measures for Riesz transforms" (short title "Power growth of reflectionless measures");
   `pdftitle` changed accordingly. Version 1 was "Isolated clusters and gaps in reflectionless measures for Riesz transforms". The
   title does not say "non-integer dimension", because Theorem 1 holds for every real s ∈ (1, d), integers included.
-- `main.tex` md5 **197bbc325e48643e7dba015c0ccb0772**, `main.pdf` md5 **e88870248c097b67c08643f2d0941833**, **25 pp.**
-  Version 1 had 13 pp., with the md5 values recorded above; copies of the version-1 files are kept in /tmp only.
+- Revision 1 (current): `main.tex` md5 **def5dd6777232e9309c7583c82ec1763**, `main.pdf` md5 **0fea57a789323a170ba1bced23183cf2**,
+  **25 pp.** See "Version 2, revision 1" below and `REVISIONS.md`.
+- Version 2 as audited (revision 0): `main.tex` md5 197bbc325e48643e7dba015c0ccb0772, `main.pdf` md5
+  e88870248c097b67c08643f2d0941833, 25 pp. Version 1 had 13 pp., with the md5 values recorded above. Copies of the version-1
+  files and of version 2, revision 0, are kept in /tmp only.
 - Unchanged:
   - the author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor`;
   - the acknowledgment line, which is the only mention of companies or software agents;
@@ -480,8 +484,10 @@ the output files were written by a wrapper kept in /tmp. Runtimes are wall-clock
 - Scripts from `code_B/`. They were rewritten in the paper notation (A_s, η_*, C_*, λ₀, a₀, b₀; Z_s instead of Q_s). The printed
   numbers are identical to the constructor's (`farcut_constants.out`; `constants.py` re-run).
 - Numbers quoted in §13.2:
-  - (d): the median ratio is at most 6.9 for all test measures (Cantor ratio 0.45, s = 1.95); the uniform measure gives 19.3 at
-    s = 1.95; the pointwise maximal-function bound holds with ratio at most 0.048.
+  - (d): the median ratio is at most 6.9 for all test measures (Cantor ratio 0.45, s = 1.95).
+    - Since revision 1 the paper separates two values at s = 1.95: the normalized length measure gives 19.3 (exact formula), and
+      its approximation by 1500 equally spaced atoms, a test measure, gives 5.9.
+    - The pointwise maximal-function bound holds with ratio at most 0.048.
   - (e): all contribution-to-bound ratios are below 0.41.
   - (f): the two sides are both ≈ 67.35 and differ by 1.3·10⁻⁴ after Richardson extrapolation; Main ≈ 721.48, Cross ≈ −654.13.
   - (g): the normalized cut energies lie between 1.08 and 3.1.
@@ -490,5 +496,46 @@ the output files were written by a wrapper kept in /tmp. Runtimes are wall-clock
 - The version-1 auditors' directories `code_audit1/` and `code_audit2/` and the files `AUDIT_paper_1.md` and `AUDIT_paper_2.md`
   were not changed.
 
+## Version 2, revision 1
+- Date: 2026-12-08, 18:00 UTC.
+- `main.tex` md5 **def5dd6777232e9309c7583c82ec1763**, `main.pdf` md5 **0fea57a789323a170ba1bced23183cf2**, **25 pp.**
+- It applies the required fixes of the two version-2 paper audits, with the auditors' texts. `REVISIONS.md`, section "Version 2,
+  revision 1", gives each change, its location, the audit it comes from, and why the combined text was chosen.
+
+Audit record:
+
+| Item | File (md5) | Version | Verdict / result | Required fixes | Optional suggestions |
+|---|---|---|---|---|---|
+| Paper audit 1, version 2 | `AUDIT_paper_1_v2.md` (7bb1a1ea21eadf31d8f9f9425760ea4f) | version 2: `main.tex` 197bbc32…, `main.pdf` e8887024… | **PASS WITH FIXES**: no mathematical error; every new statement and proof checked line by line, constants recomputed, Proposition 10.8 re-derived, flagged items 1–10 correct; PDF reproduced byte for byte | 1: R1 (§13.2(d) wording) | O1–O3; remarks on `STATUS.md` (§8) |
+| Paper audit 2, version 2 | `AUDIT_paper_2_v2.md` (fe52879bb74c81849a96682b245dc6b0) | version 2: `main.tex` 197bbc32…, `main.pdf` e8887024… | **PASS WITH FIXES**: no mathematical error; the analytic core of §§9–12 re-derived independently; scope, credit, author line, metadata and build correct | 2: Fix 1 (§13.2(d) wording, = R1), Fix 2 (Proposition 12.1) | O1–O3 |
+| Version 2, revision 1 | `REVISIONS.md` | `main.tex` def5dd67…, `main.pdf` 0fea57a7…, 25 pp. | the required fixes are applied: R1 = Fix 1, as one combined text; Fix 2 verbatim | R1, Fixes 1–2 | none applied |
+
+Changes in the paper:
+1. §13.2(d) (audit 1 R1 and audit 2 Fix 1). The list of tested measures now names "$1500$ equally spaced atoms" instead of
+   "uniform". The sentence on the uniform measure now says two things: 19.3 is the value for the normalized length measure, the
+   limit of equally spaced atoms; and its approximation by 1500 equally spaced atoms gives only 5.9 at s = 1.95, because most of
+   the value comes from pairs closer than the spacing.
+2. Proposition 12.1 (audit 2 Fix 2): "(this inequality holds without \eqref{eq:Ha})" after "$(3\tau)^aM\le\Lambda T^s$".
+
+No statement, proof or constant changed. The numbering, the page of every label and the beginning of every page are as in
+version 2.
+
+Build: in /tmp, four pdflatex passes plus a fifth to confirm that the `.aux` file is stable. Passes 4 and 5 have no warnings,
+no undefined references or citations and no over- or underfull boxes. The PDF metadata, the author line and the acknowledgment
+line are unchanged. There are no auxiliary files in this directory, and `code/` is unchanged.
+
+Correction of this record (audit 1 §8, records only). Flagged item 9 of version 2 lists the changed text of §§1–8, but it omits
+the following passages, all checked by audit 1 and found correct:
+- §1.2: S(p,t) is written with the variable u, and the definition of I_>(p,t) is new;
+- §1.5, besides the last paragraph:
+  - the first paragraph ("This was the starting point of this work, …");
+  - the first sentence of "Light annuli";
+  - the sentence introducing (LAL) ("The light annulus lemma asks for a constant instead");
+  - the paragraph after (LAL) ("For 1 < s < 2, (LAL) holds …; for s ≥ 2 it is open").
+
+Audit 1 also confirms that the statement "§§2–8: … three changes and nothing else" is exact.
+
 ## Status
-**Version 2: awaiting two independent paper audits.**
+**Version 2: awaiting confirmation of revision 1 by both paper auditors.**
+
+(History) Version 2 was awaiting two independent paper audits; both returned PASS WITH FIXES.

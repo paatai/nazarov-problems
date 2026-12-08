@@ -5,7 +5,7 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 122, PARTIALLY SOLVED: 46, UNCLEAR: 40, SOLVED: 48 (total 256).
+Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 256).
 
 ## Summary
 
@@ -108,7 +108,6 @@ Counts: STILL OPEN: 122, PARTIALLY SOLVED: 46, UNCLEAR: 40, SOLVED: 48 (total 25
 | P127-Q1 | Order of growth of $\operatorname{Var}N(f_n)$ (Bogomolny–Schmit: $n^{2\pm\epsilon}$) | STILL OPEN |
 | P130-Q1 | / P137-Q8: the fifth Busemann–Petty problem | STILL OPEN |
 | P130-Q2 | the eighth Busemann–Petty problem | STILL OPEN |
-| P131-Q2 | Factorization formula in the fully continuous setting | STILL OPEN |
 | P132-Q1 | Is the boundary doubling index uniformly bounded in Lipschitz domains? | STILL OPEN |
 | P134-Q1 | Bounded decaying solutions of $(Ax)'=-x+\mathcal G(x)$ that are not small in $H^1$ | STILL OPEN |
 | P134-Q2 | Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2) | STILL OPEN |
@@ -174,6 +173,7 @@ Counts: STILL OPEN: 122, PARTIALLY SOLVED: 46, UNCLEAR: 40, SOLVED: 48 (total 25
 | P120-Q2 | Best constants c_p, T_p in the L^p Poincaré/Sobolev inequalities on the cube, 1 ≤ p < 2 | PARTIALLY SOLVED |
 | P129-Q1 | Lebesgue constants of Leja points in the complex plane | PARTIALLY SOLVED |
 | P131-Q1 | Uniqueness of global solutions (one force, one solution) in weak disorder | PARTIALLY SOLVED |
+| P131-Q2 | Factorization formula in the fully continuous setting | PARTIALLY SOLVED |
 | P131-Q3 | Tails of Φ = −ln Z^∞ and growth of the moments of Z^∞ | PARTIALLY SOLVED |
 | P132-Q2 | Boundary uniqueness conjecture (Lin) for harmonic functions in Lipschitz domains | PARTIALLY SOLVED |
 | P138-Q1 | Schwartz-convergent interpolation formula for supercritical pairs | PARTIALLY SOLVED |
@@ -4248,7 +4248,7 @@ Counts: STILL OPEN: 122, PARTIALLY SOLVED: 46, UNCLEAR: 40, SOLVED: 48 (total 25
 
 ### P131-Q2: Factorization formula in the fully continuous setting
 - Statement: For Brownian polymers in a space-time random field on ℝ^d × ℝ (d ≥ 3, weak disorder, fast-decaying correlations), is Z_{x,s}^{y,t} = p_{t−s}(y−x)(Z_{x,s}^∞ Z_{−∞}^{y,t} + δ) with δ → 0 (in L¹, at a polynomial rate) uniformly for ‖x − y‖ < (t−s)^σ, for every σ < 1?
-- Status: STILL OPEN (the semi-discrete analogue is now proved).
+- Status: PARTIALLY SOLVED (corrected 2026-12-08). The semi-discrete analogue is proved (HKNL 2026); for the continuous model with white-in-time mollified Gaussian noise (d ≥ 3, whole L² region), Cosco–Nakajima–Nakashima (Stochastic Process. Appl. 2022, arXiv:2005.12689, Thm B.1, Rem. B.2) give the factorization with a rate for |x−y| ≤ (t−s)^σ, σ < 3/4 (found by the project's hostile audit of `targets/continuous-factorization/`); an earlier version of this block said "continuous only at diffusive scale". A December 2026 preprint (Shmalo) treats the Poisson environment without rates.
 - Evidence:
   - Hurth–Khanin–Navarro Lameda, "A factorization formula for the partition function in the semi-discrete parabolic Anderson model", arXiv:2605.09377 (10 May 2026). Continuous-time walk on ℤ^d, d ≥ 3, Wiener potentials, high temperature: the factorization is "valid up to any sub-ballistic scale".
   - Fully continuous: only the diffusive scale (Kifer 1997).

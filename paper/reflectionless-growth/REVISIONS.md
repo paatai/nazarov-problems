@@ -50,3 +50,58 @@ response to paper audits. It follows the coordinator's verdict on the second pas
 - The new title, the numbering map, the sources, the new results and their verification status, the fixes of hostile audit B,
   the flagged items and the changes in §§1–8 are recorded in `STATUS.md`, section "# Version 2". In §§2–8 only three passages
   changed: the variable in (M2), Remark 8.1(d) and the last sentence of Remark 8.2(c).
+
+## Version 2, revision 1
+2026-12-08, 18:00 UTC. This revision follows the two version-2 paper audits, both PASS WITH FIXES and both without a
+mathematical error.
+- Audit files: `AUDIT_paper_1_v2.md` (md5 7bb1a1ea21eadf31d8f9f9425760ea4f; required fix R1 in §6) and `AUDIT_paper_2_v2.md`
+  (md5 fe52879bb74c81849a96682b245dc6b0; required Fixes 1 and 2 in §5).
+- Before (version 2): `main.tex` md5 197bbc325e48643e7dba015c0ccb0772, `main.pdf` md5 e88870248c097b67c08643f2d0941833,
+  25 pp.
+- After (version 2, revision 1): `main.tex` md5 def5dd6777232e9309c7583c82ec1763, `main.pdf` md5
+  0fea57a789323a170ba1bced23183cf2, 25 pp.
+
+Every required fix is applied: audit 1 R1, and audit 2 Fixes 1 and 2. Audit 1 R1 and audit 2 Fix 1 concern the same passage, and
+for it one text combining both auditors' wording was used (explained below). Line numbers refer to version 2, as in both
+audits.
+
+No statement, proof or constant changed, and no other text changed. A token diff against version 2 shows exactly the three edits
+below. The numbering is unchanged. Every label has the same number and page as in version 2, and every page begins as before.
+
+| Request | Location | Change |
+|---|---|---|
+| Audit 1 R1 (first replacement) | §13.2(d), list of tested measures (l. 1122) | "computed exactly: uniform, power-law, …" → "computed exactly: $1500$ equally spaced atoms, power-law, …". This is audit 1's text, verbatim. |
+| Audit 1 R1 (second replacement) = audit 2 Fix 1 (combined text) | §13.2(d), the sentence on the uniform measure (l. 1122) | "For the uniform measure on the interval the ratio equals …, which is $19.3$ for $s=1.95$ and grows like $(2-s)^{-1}$ (Remark~\ref{rem:cut}(a))." → "For the normalized length measure on the interval, the limit of equally spaced atoms, the ratio equals …, which is $19.3$ for $s=1.95$ and grows like $(2-s)^{-1}$ (Remark~\ref{rem:cut}(a)); its approximation by $1500$ equally spaced atoms, one of the measures above, gives only $5.9$ for $s=1.95$, because for $s$ close to $2$ most of this value comes from pairs at distance less than the spacing of the atoms." The formula is unchanged. |
+| Audit 2 Fix 2 | Proposition 12.1, first sentence of the conclusion (l. 962) | "Then $(3\tau)^aM\le\Lambda T^s$, and there is a Borel set" → "Then $(3\tau)^aM\le\Lambda T^s$ (this inequality holds without \eqref{eq:Ha}), and there is a Borel set". This is audit 2's text, verbatim. |
+
+How the combined text of §13.2(d) was chosen:
+- Both audits require the same thing. The tested "uniform" measures are 1500 equally spaced atoms (median ratio 5.8653 at s = 1.95
+  in `code/cut_lemma_tests_output.txt`), while 19.3 is the exact value for the length measure (19.342). Both audits have the
+  value 5.9 and leave the formula and "grows like $(2-s)^{-1}$ (Remark~\ref{rem:cut}(a))" unchanged.
+- The list of tested measures is audit 1's text. With it the list names the atomic measure, so audit 2's phrase "one of the
+  measures above" refers to an item of the list.
+- The sentence begins with audit 1's text "For the normalized length measure on the interval, the limit of equally spaced
+  atoms", which names the measure precisely and says how it relates to the atoms. It replaces audit 2's "For the uniform (length)
+  measure on the interval itself".
+- The sentence then continues with the unchanged "which is $19.3$ … (Remark~\ref{rem:cut}(a))", followed by audit 2's clause,
+  verbatim from the semicolon on.
+- Audit 2's clause replaces audit 1's parenthesis "(for $1500$ equally spaced atoms it is $5.9$, because the limit is approached
+  slowly when $s$ is close to $2$)". It states the same value and adds the reason why the limit is approached slowly.
+- That reason was checked. For the normalized length measure, the pairs at distance less than δ contribute (δ/L)^{2−s}/(2−s) to
+  the ratio at every cut away from the ends of the interval. For δ = L/1500 and s = 1.95 this is 13.87 of 19.34, as audit 2
+  states (13.9).
+
+Not applied, because this revision is restricted to the required fixes:
+- audit 1's optional O1 (Theorem 12.5: the reference for (3τ)^aM ≤ Λ(τρ)^s). After audit 2's Fix 2, Proposition 12.1 states
+  this inequality without (12.2), which is the form that Theorem 12.5 cites;
+- audit 1's optional O2 (§1.5, "$a_0\le\frac12<\frac s2$") and O3 (Lemma 9.9, a smaller factor);
+- audit 2's optional O1 (§1.6, the far cut for 1 < s < 2), O2 (global cut-lemma constants in §13.2(d)) and O3 (the exponent
+  b_*(s) itself for s > 2).
+
+Audit 1 §8 (remarks on `STATUS.md`, records only) is addressed in `STATUS.md`, "Version 2, revision 1".
+
+Build: four pdflatex passes plus a fifth to confirm that the `.aux` file is stable, each with exit code 0. Passes 4 and 5 have no
+warnings, no undefined references or citations and no over- or underfull boxes; 25 pp.
+- The PDF metadata are unchanged: Title, Author "Curated by Paata Ivanisvili", and empty Creator and Producer.
+- The author line and the acknowledgment line are unchanged.
+- The build was done in /tmp, and there are no auxiliary files in this directory. `code/` is unchanged.

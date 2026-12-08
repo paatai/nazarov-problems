@@ -2,7 +2,7 @@
 
 Auditor role: hostile referee (targets/ROLES.md). Version audited: `constructor_A.md` as of 2026-12-08 17:37 (file
 mtime), with `NOTE.md` (17:36) and `code_A/checks.py`, `code_A/checks_output.txt`. Scratch code:
-`code_hostile/`. Status: IN PROGRESS (saved incrementally).
+`code_hostile/`. Status: COMPLETE (2026-12-08).
 
 ## Verdict table
 | item | verdict |
@@ -20,9 +20,9 @@ mtime), with `NOTE.md` (17:36) and `code_A/checks.py`, `code_A/checks_output.txt
 | Corollary (L² truncations) | VALID |
 | **Prop. 8** | **VALID WITH FIXES** (add β ≠ 0) |
 | Novelty claim in constructor_A.md §6.1 and NOTE.md §3 | **INCORRECT AS WRITTEN** (prior continuum result missed; see §N) |
-| Overall (mathematics) | (see end) |
-| Scope | (see end) |
-| Novelty | (see end) |
+| Overall (mathematics) | **VALID WITH FIXES** (β ≠ 0 in Prop. 8; no other gap; see §O) |
+| Scope | **FAITHFUL**: complete answer for model (W) in the open L² region; time-correlated fields open (see §S) |
+| Novelty | **INCREMENTAL**: σ < 3/4 known (CNN 2022 Thm B.1); shear + Cameron–Martin route known for the Poisson model (Shmalo 2026); new as far as we can tell: rates for 3/4 ≤ σ < 1 and sub-ballistic form in model (W), Prop. 6 exponent, Prop. 8 (see §N) |
 
 ## A. Line-by-line check
 
@@ -169,3 +169,117 @@ Lemma 2 with finite T, S (shear does not touch the time indicators) + Prop. 6's 
 - **Gap (trivial):** the conclusion ⟨(Â−Â′)²⟩ ≥ 2β²(J_1(0)−J_1(v)) > 0 needs **β ≠ 0**; at β = 0 everything is 1 and
   c_∞(v) = 0, while (A) holds at β = 0. Fix: add "β ≠ 0" to the hypotheses of Prop. 8 (and of item N in NOTE).
 **Verdict: VALID WITH FIXES** (fix fully specified above).
+
+### A.12 Form of the statement vs HKLN
+HKLN's theorem (data/src/P131/Factorization_discrete_v2.tex, line 657) is the L¹ statement
+lim (t−s)^θ sup_{‖x−y‖<(t−s)^σ} ⟨|δ^{y,t}_{x,s}|⟩ = 0, with δ normalized by the heat kernel (line 1031). Theorems 1–2 are
+stated in exactly this form (normalization by p_{t−s}(y−x), sup outside the expectation). No a.s. or uniform-in-ω claim
+is made, and none is needed to match HKLN.
+
+## B. Independent numerics (first order in β², d = 3, φ = 1_{B(0,1/2)})
+Code: `code_hostile/first_order.py`; output: `code_hostile/first_order_output.txt` (about 3 s). The β¹ kernel of δ is
+f_1 − g_1 − h_1 (tilted: g_1^{(v)}, h_1^{(v)}); Q(t,y) := its squared norm is the β²-coefficient of ⟨δ²⟩, computed from
+‖F‖² = ∫dr (2π)^{−3}∫R̂(k)|K̂(r,k)|²dk with R̂ = φ̂² radial, angular integrals in closed form, log grids. Independent of
+`code_A/`.
+1. Fourier formula of Prop. 8 vs the constructor's real-space formula: J_1(0) = 0.05235988 vs π/60 (rel. err. 2e−8);
+   D_1(v) = J_1(0) − J_1(v) agrees to ≤ 3e−6 (relative) for v ∈ {0.05, 0.2, 1, 3}. Confirms the representation
+   J_1(v) = (2π)^{−d}∫R̂|k|²/(|k|⁴+(k·v)²) used in the positivity step.
+2. Tilted error. At first order the three Fourier phases coincide exactly when v = y/t, so y-independence
+   (Theorem 1) is an algebraic identity at this order, as Lemma 2 predicts. Q_tilt·t^{1/2} = 0.03500, 0.03507,
+   0.03510, 0.03513 for t = 10², 10³, 10⁴, 10⁵: ⟨δ̃²⟩ ≈ 0.0351β²t^{−1/2}, so ‖δ̃‖₂ ≍ βt^{−1/4} at first order, against the
+   proven L¹ rate t^{−1/5} (consistent; Prop. 6 is not sharp).
+3. Untilted, ballistic ray y = vt: Q → 4D_1(v) (v = 0.2: 8.4349e−3 vs 8.4360e−3 at t = 10⁴; v = 1: 3.7136e−2 vs
+   3.7120e−2). So ⟨δ²⟩ → 4β²D_1(v) + O(β⁴) > 0, consistent with Prop. 8 and with its lower bound
+   ⟨(Â−Â′)²⟩ ≥ 2β²(J_1(0) − J_1(v)).
+4. Untilted, |y| = t^σ (σ = 0.75, 0.9; t ≤ 10⁵): Q → 0 and Q ≈ 4D_1(t^{σ−1}) + Q_tilt (within 4.4% and 0.8% at
+   t = 10⁵), with 4D_1(a) ≈ 4‖R‖₁a/(8π). So ⟨δ²⟩ ≈ β²(0.0436t^{σ−1} + 0.0351t^{−1/2}), i.e. ‖δ‖₂ ≍ t^{−(1−σ)/2} at
+   first order for σ > 1/2, against the proven exponent (1−σ)/4 (consistent; the second branch of θ(σ) is not sharp).
+These are small-β checks of the formulas and of the direction of each claim; they do not test the constants.
+
+## N. Novelty check (searches recorded)
+Searches run on 2026-12-08: general web search; arXiv full texts; OpenAlex (works citing HKLN: 3; works citing
+Cosco–Nakajima–Nakashima 2022: 40; titles screened). Queries combined "factorization formula" / "local limit theorem" /
+"point-to-point partition function" with "directed polymer", "Brownian polymer", "stochastic heat equation",
+"white in time", "mollified", "sub-ballistic", "sublinear", "shear", plus author searches for every name in the brief.
+Sources read (the relevant statements were opened, not just abstracts):
+
+| source | model | what it gives | bearing on this target |
+|---|---|---|---|
+| Sinai 1995 | lattice | factorization, diffusive scale, small β | discrete only |
+| Kifer 1997 (Thm 6.1) | continuum, white in time, smooth fast-decaying spatial covariance, Gaussian | factorization, diffusive scale, no rate | the "continuous setting" HKLN/HKNL cite; essentially model (W) |
+| Vargas 2006 (AIHP) | lattice and Brownian polymer in Poisson environment | local limit theorem, diffusive scale, L² region | continuum but Poisson; diffusive only |
+| Mukherjee–Shamov–Zeitouni 2016 | model (W) | weak/strong disorder for the mollified SHE | no factorization |
+| Comets–Cosco survey (arXiv 1805.10899) | Brownian polymer, Poisson | shear invariance (4.1.5); LLT conjectures | shear known |
+| Comets–Cosco–Mukherjee 2020 (arXiv 1902.04104, Lemma 2.3) | model (W) | factorization at diffusive scale, no rate | diffusive only |
+| **Cosco–Nakajima–Nakashima 2022 (SPA; arXiv 2005.12689), Thm B.1, Rem. B.2, (4.16)** | **model (W), whole L² region** | L² bound for point-to-point minus product of horizon-ℓ factors: Cℓ^{−(d−2)/2} + C(1+\|x−y\|²)e^{cℓ\|x−y\|²/T}(ℓ/T)^{1/2}, endpoints √T x, √T y; shear invariance (4.16) | **implies (F_σ) with a polynomial rate for every σ < 3/4** (ℓ = T^a, 0 < a < 3−4σ); at x = y, an L¹ rate (d−2)/(4(d−1)) (d = 3: 1/8) for the HKLN form; Rem. B.2 asserts the range √T\|x−y\| = o(T), but the displayed bound does not give σ ≥ 3/4 |
+| Gu–Ryzhik–Zeitouni 2018 (arXiv 1710.00344); Dunlap–Gu–Ryzhik–Zeitouni 2020 (arXiv 1808.07557); Mukherjee 2022 (AAP; arXiv 1706.09345) | time-correlated potentials (model (C)) | homogenization with effective diffusivity a_eff ≠ I; annealed path CLT with σ²(β) ∈ (0,1) | the literal HKLN prefactor p_{t−s} is wrong in model (C); no factorization beyond diffusive scale |
+| Junk 2023 (arXiv 2307.05097; AoP 2025) | lattice | LLT beyond the L² phase, endpoints up to n^{3/4−ε} | discrete |
+| Junk–Lacoin 2026 (arXiv 2611.02998) | lattice | LLT in L^p in the whole weak-disorder region, disjoint windows | discrete |
+| HKLN (catalogue P131; TeX in data/src/P131) | lattice (Sinai's setting) | sub-ballistic factorization with rate, L¹ | the source result |
+| HKNL 2026 (arXiv 2605.09377, 2605.23222); Navarro Lameda thesis (Toronto, hdl 1807/101338, Thm 1.8) | semi-discrete (ℤ^d, continuous time, Wiener potentials) | sub-ballistic factorization; remarks: "In continuous space, this extension would be a simple consequence of shear-invariance"; white in time is a "purely technical" condition | semi-discrete; flags the shear route as expected |
+| Chen–Ouyang–Tindel–Xia 2026 (arXiv 2603.06574) | continuum, white in time, Dalang condition | structure of polymer measure; diffusivity at high temperature | no factorization or LLT |
+| arXiv 2402.06874 (SHE/KPZ fluctuations, entire L² regime, d ≥ 3) | model (W), general R | uses CNN (4.16) shear invariance | no beyond-diffusive factorization |
+| EJP 28 (2023) paper 1, Thm 2.10 | 2d, intermediate disorder | 2d LLT; for d ≥ 3 refers to CNN 2022, Sinai, Vargas | not d ≥ 3 |
+| **Shmalo, Dec 2026 preprint (open-access repository record 24847035), "Directional half moments for the Brownian polymer in a Poisson environment"** | **continuum, Poisson** | Thm 1.3(i): tilted factorization uniform in **all** x (finite disjoint windows, L^p, whole weak-disorder region, no rate); Thm 1.3(ii), Cor. 1.4: untilted factorization uniformly in \|x\| ≤ ε_t t, via "the shear moves general endpoints to 0, and a Cameron–Martin estimate removes the drift for x = o(t)" (Lemma 5.4: fixed horizon, Cameron–Martin, Cauchy–Schwarz); Thm 1.5: L¹ form with two infinite overlapping factors fails at some weak-disorder points outside the L² region | **same mechanism as Theorem 1 + Prop. 7 + Theorem 2, in the Poisson model, without rates** (contemporaneous) |
+
+Per-item novelty:
+| claim | status |
+|---|---|
+| Lemmas 1, 3, 4, 5, Cor. 5′ | standard techniques (replica second moments, Khasminskii, long-gap/last-renewal bounds) |
+| Lemma 2 (shear) | KNOWN (Comets–Cosco survey (4.1.5), Poisson; CNN 2022 (4.16), model (W)) |
+| Prop. 6 | statement KNOWN with weaker rate (from CNN Thm B.1: (d−2)/(4(d−1)), d = 3: 1/8); exponent (d−2)/(d+2) (d = 3: 1/5) new as far as we can tell (minor) |
+| Prop. 7 | mechanism KNOWN (Cameron–Martin at a finite horizon; Shmalo 2026 Lemma 5.4, Poisson); optimized horizon and explicit rate in model (W) new as far as we can tell (minor) |
+| Theorem 1 | Poisson analogue KNOWN without rate (Shmalo Thm 1.3(i)); called "a simple consequence of shear-invariance" (HKNL 2026); explicit statement with rate for model (W) NOT FOUND (new as stated, folklore level) |
+| Theorem 2, σ < 3/4 | **KNOWN** (CNN 2022 Thm B.1, polynomial rate, whole L² region) |
+| Theorem 2, 3/4 ≤ σ < 1, and (F_sb), model (W) | NOT FOUND for model (W) (CNN Rem. B.2 asserts the sub-linear range without a bound that proves it); Poisson analogue without rate in Shmalo 2026 by the same mechanism. New as stated; incremental |
+| Prop. 8 | NOT FOUND; new as far as we can tell; elementary |
+
+**Required correction.** constructor_A.md §6.1 ("Not found in the sources we read: (F_σ) for σ > 1/2 in a fully
+continuous model") and NOTE.md §3 ("none (as far as we checked) states (F_σ) for σ > 1/2") are incorrect. Replacement
+text: "Cosco–Nakajima–Nakashima (SPA 2022, Thm B.1 and Rem. B.2) prove for model (W), in the whole L² region, an L²
+factorization bound that implies (F_σ) with a polynomial rate for σ < 3/4; their Remark B.2 asserts the sub-linear range,
+but the stated bound does not reach σ ≥ 3/4. For the Brownian polymer in a Poisson environment, Shmalo (Dec 2026
+preprint) proves the tilted factorization for all endpoints and the untilted one for |x| = o(t), in L^p and without
+rates, by shear plus a Cameron–Martin estimate. Our contribution for model (W): explicit polynomial rates for every
+σ < 1 and in the sub-ballistic form, the exponent (d−2)/(d+2) at zero displacement, and the ballistic obstruction
+(Prop. 8)."
+
+**Novelty verdict: INCREMENTAL.** The σ < 3/4 part is known, and the route to the full sub-ballistic range is already
+used for the Poisson continuum model. What remains new, as far as we can tell, is the version for model (W) with
+explicit rates for 3/4 ≤ σ < 1 and in the sub-ballistic form, the improved exponent of Prop. 6, and Prop. 8. All of these
+use elementary mechanisms.
+
+## S. Scope
+- **Is model (W) a faithful instance?** Yes, for the white-in-time Gaussian case. It is Kifer's continuous model
+  (Gaussian, white in time, fast-decaying spatial covariance), which is exactly the setting HKLN and HKNL cite as "the
+  continuous setting"; HKNL call white in time a purely technical condition. Model (W) also assumes
+  R = φ∗φ̌ with φ ≥ 0 bounded and compactly supported (so R ≥ 0, compactly supported, positive definite), and the open
+  L² region (which contains the Khasminskii region).
+- **Does it answer P131-Q2 for this model?** Yes. For every β in the open L² region, HKLN's formula holds in L¹ with
+  rate θ(σ) for |y−x| ≤ (t−s)^σ, for every σ < 1, and in the sub-ballistic form. The tilted version holds uniformly in
+  all y. Prop. 8 shows that the untilted formula fails on ballistic rays, so the sub-ballistic range is the right one.
+- **What white in time hides.** White in time is a limiting case of fast decay in time, but the proof uses exact
+  δ-correlation in three places: the annealed kernel equals p_{t−s}; the exact replica identity (Lemma 1); and shear
+  invariance (Lemma 2). None of the three survives time correlations.
+- **Open.**
+  1. Time-correlated fields (model (C)). The annealed kernel is not p_{t−s} (effective diffusivity a_eff ≠ I; GRZ 2018,
+     Mukherjee 2022) and there is no shear invariance, so the formula must be restated with the annealed
+     point-to-point kernel. Open at every scale beyond the diffusive one.
+  2. Non-Gaussian fields. The Poisson case is done without rates by Shmalo 2026.
+  3. Sign-changing or non-compactly supported R. Lemmas 3(i) and 4 use R ≥ 0 and compact support; this is likely
+     technical.
+  4. Weak disorder outside the L² region. In the Poisson model the L¹ form with infinite factors can fail there
+     (Shmalo Thm 1.5).
+  5. Sharp exponents. §B suggests 1/4 at zero displacement and (1−σ)/2 for σ > 1/2 in d = 3, against the proven
+     1/5 and (1−σ)/4.
+
+**Scope verdict: FAITHFUL; complete answer for model (W) (Gaussian, white in time, open L² region); the general
+"fast-decaying correlations in time" case of the question remains open.**
+
+## O. Overall verdict
+- **Mathematics: VALID WITH FIXES.** The only required fix is to add β ≠ 0 to Prop. 8 (and to item N of NOTE). I found no
+  gap in Prop. 6, Theorem 1, Theorem 2 or the Corollary. Every chaos computation, interchange, L² vs L¹ step and the
+  choice τ = (t−s)^{4/(d+2)} checks out. Optional remarks: the Lemma 4 constant is lossy; Prop. 8's two-step Fubini
+  should be stated as such; the rates are not sharp (§B).
+- **Novelty statements must be corrected** as specified in §N. CNN 2022 Thm B.1 already covers σ < 3/4 in model (W).
+- **Scope: faithful**, with the limits in §S.

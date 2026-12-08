@@ -640,3 +640,4 @@
 - 2026-12-08 09:54 PT — nodal-concentration-bf blind reconstruction: the lower tail at speed R², its optimality and the upper-tail obstruction all valid. Hostile audit pending.
 - 2026-12-08 09:56 PT — nodal-concentration-bf (N095): hostile audit — valid with minor fixes. VERIFIED → N095 partial: the lower tail of the planar nodal component count at the optimal speed R² (Bargmann–Fock and white-noise fields).
 - 2026-12-08 09:59 PT — continuous-factorization blind reconstruction: the tilted factorization, the HKLN form for every σ < 1 (even with a better exponent) and the ballistic sharpness (for β > 0) all valid. Hostile audit pending.
+- 2026-12-08 10:03 PT — continuous-factorization (N215): hostile audit — valid; novelty incremental (σ < 3/4 already in Cosco–Nakajima–Nakashima 2022). VERIFIED → N215 partial (modest); literature status corrected to PARTIALLY SOLVED (openness block and problems.yaml).

@@ -1,3 +1,5 @@
+STATUS (2026-12-08 10:03 PT): VERIFIED (hostile + blind): factorization for white-in-time mollified Gaussian noise, d ≥ 3, L² region, every σ < 1 with polynomial rate; sharp along ballistic rays (β > 0). Correction: σ < 3/4 was already known (Cosco–Nakajima–Nakashima 2022, Thm B.1). N215 PARTIAL (modest); time-correlated fields open.
+
 # continuous-factorization — locked note (N215 = P131-Q2: factorization formula, fully continuous setting)
 
 ## 1. Source and exact quotes

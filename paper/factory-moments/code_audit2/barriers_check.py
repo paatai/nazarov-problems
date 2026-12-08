@@ -33,9 +33,11 @@ def theta0(al):
 
 def hyp_law(n, k):
     """law of J ~ H_{2n,n}(k,.) on its support (window)."""
+    n, k = int(n), int(k)
     lo, hi = max(0, k - n), min(k, n)
     if hi - lo > 4000:
-        sd = np.sqrt(k * (2 * n - k) * n * n / ((2 * n) ** 2 * (2 * n - 1)))
+        kf, nf = float(k), float(n)
+        sd = np.sqrt(kf * (2 * nf - kf) * nf * nf / ((2 * nf) ** 2 * (2 * nf - 1)))
         lo, hi = max(lo, int(k / 2 - 40 * sd - 10)), min(hi, int(k / 2 + 40 * sd + 10))
     j = np.arange(lo, hi + 1)
     pm = hypergeom(2 * n, k, n).pmf(j)
@@ -43,8 +45,13 @@ def hyp_law(n, k):
     return j[keep], pm[keep]
 
 
+_CACHE = {}
+
+
 def est_C(s, nmax=512):
     """numerical lower estimates of C_s: binomial and hypergeometric (2m,m) forms of (M)."""
+    if s in _CACHE:
+        return _CACHE[s]
     best = 1.0
     for n in [1, 2, 3, 4, 5, 8, 16, 32, 64, 128, 256, nmax]:
         xs = np.linspace(0, 1, 201)
@@ -58,6 +65,7 @@ def est_C(s, nmax=512):
             j, pm = hyp_law(m, k)
             v = np.sum(pm * np.abs(j / m - x) ** s) / Delta(m, x) ** s
             best = max(best, v)
+    _CACHE[s] = best
     return best
 
 

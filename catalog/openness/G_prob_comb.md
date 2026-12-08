@@ -544,7 +544,7 @@
 
 ### P131-Q2: Factorization formula in the fully continuous setting
 - Statement: For Brownian polymers in a space-time random field on ℝ^d × ℝ (d ≥ 3, weak disorder, fast-decaying correlations), is Z_{x,s}^{y,t} = p_{t−s}(y−x)(Z_{x,s}^∞ Z_{−∞}^{y,t} + δ) with δ → 0 (in L¹, at a polynomial rate) uniformly for ‖x − y‖ < (t−s)^σ, for every σ < 1?
-- Status: STILL OPEN (the semi-discrete analogue is now proved).
+- Status: PARTIALLY SOLVED (corrected 2026-12-08). The semi-discrete analogue is proved (HKNL 2026); for the continuous model with white-in-time mollified Gaussian noise (d ≥ 3, whole L² region), Cosco–Nakajima–Nakashima (Stochastic Process. Appl. 2022, arXiv:2005.12689, Thm B.1, Rem. B.2) give the factorization with a rate for |x−y| ≤ (t−s)^σ, σ < 3/4 (found by the project's hostile audit of `targets/continuous-factorization/`); an earlier version of this block said "continuous only at diffusive scale". A December 2026 preprint (Shmalo) treats the Poisson environment without rates.
 - Evidence:
   - Hurth–Khanin–Navarro Lameda, "A factorization formula for the partition function in the semi-discrete parabolic Anderson model", arXiv:2605.09377 (10 May 2026). Continuous-time walk on ℤ^d, d ≥ 3, Wiener potentials, high temperature: the factorization is "valid up to any sub-ballistic scale".
   - Fully continuous: only the diffusive scale (Kifer 1997).

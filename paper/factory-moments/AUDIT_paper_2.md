@@ -10,7 +10,9 @@ Scratch code: `paper/factory-moments/code_audit2/`.
 ## Progress log
 - Read `targets/ROLES.md` (writing rule), `STATUS.md`, the whole paper.
 - Compile, metadata, literature checks done (sections A, B below).
-- Hand re-derivation of Sec. 2-5 and 7 done (no error found so far; section C to be written). Own numerics in progress.
+- Hand re-derivation of Sec. 2-5 and 7 done: no mathematical error (section C). Own numerics: cusp E_k done,
+  barrier check rerunning (section D). Found: wrong pronoun for the author of [Ta] (l. 151) and an
+  imprecise open-problem statement for the cusp at integer alpha (abstract, l. 146); see section G.
 - [Oc] quote checked verbatim against saved copies of the notes ("This version of the document is dated
   2026-12-05"). All five DOIs resolve (Crossref) to the cited title, journal, volume, issue and pages.
 - Section 6 of the paper vs the shipped outputs in `code/`: every number quoted (1.134, 0.142, 1.018; margins
@@ -65,9 +67,128 @@ Scratch code: `paper/factory-moments/code_audit2/`.
     > 2^{-t} number O(1+t) because the tail mass is o(4^{-j alpha}); each lies in one dyadic interval of length
     2^{-t}; the rest lie in the last interval). The paper calls it a sketch inside a remark; Theorem A has a
     full independent proof. Acceptable.
+  - **Author reference (required fix F1).** The preprint's title page and the arXiv record give the author as
+    "Jessica Taylor"; the arXiv title "Dice enterprises and polynomial approximation: uniform query tails"
+    matches the bibliography entry. Sec. 1, "Context", l. 151, refers to the author twice with the pronoun
+    "his" ("In his counting ...", "His necessity part ..."). The first name is conventionally female, so the
+    pronoun is very likely wrong, and a gendered pronoun is unnecessary anyway. Lines 109 and 385 already say
+    "Taylor's counting"; the same neutral wording should be used at l. 151 (exact text in section G). The internal `targets/factory-moments/AUDIT.md` (l. 19) has the same pronoun; not part of the
+    paper.
+  - Novelty spot check (arXiv API, all entries containing "Bernoulli factory", newest first, up to
+    2026-11-12): no entry other than [Ta] treats moments or tails of N for a single-coin factory. The only
+    recent entry that mentions an expected number of flips (arXiv:2611.17223, combinatorial factories for
+    polytopes) concerns a different problem. Consistent with the novelty paragraph.
 - **[BF]** (companion paper, compiled PDF of `paper/bernoulli-factory/`): Lemma 2.1 (hypergeometric elevation,
   mean), Lemma 2.2 (a)-(c), Lemma 2.3 (binomial and hypergeometric moments), Proposition 2.4 (fair-coin Result
   3, both directions, on a set S), Definition 5.1 / Lemma 5.2 ((R), (Loc), (Lambda), n >= max{q, 2q-2}, q = 1
   gives B_n), (6.1) and Lemma 6.1 (theta >= theta_0(alpha) >= 1, gamma = (2^{alpha/2}-1)/2, valid for every
   alpha > 0), Lemmas 7.2 and 7.3 (filling, rounding with + 2^{1-n}), Theorem 1.1 (integer order, Zygmund): all
   numbers and statements as used in the paper.
+- **[DL] chapter citations.** The file `/tmp/fm/dl_book.html` named in STATUS.md as the table of contents is
+  only a bot-challenge page, so I re-checked independently: the zbMATH review of DeVore-Lorentz lists the
+  chapters (4) Properties of polynomials, (7) Central theorems of approximation, (8) Influence of endpoints in
+  polynomial approximation. The citations [DL, Chapter 4] (Bernstein and Markov inequalities) and [DL,
+  Chapters 7 and 8] (Jackson's theorem for algebraic polynomials) are consistent with this. HNP's Result 11
+  is `\cite[Theorem 3]{Lorentz_paper}` in the HNP source, i.e. [Lo, Theorem 3]: as cited.
+- [DT, Theorems 7.2.1 and 7.2.4] and [Ho, (4.16)]: the book and the 1963 paper are not available offline here.
+  The numbering agrees with my knowledge of these sources (DT Ch. 7: 7.2.1 the direct estimate
+  E_n(f) <= M omega^r_phi(f, 1/n), 7.2.4 the weak converse; Hoeffding (4.16) is the exponential bound for a
+  bounded centred variable). Both uses are inessential: the DT equivalence is explicitly "not used", and
+  Hoeffding's lemma is standard. Not a required fix.
+- **Bibliography form.** Ten entries, all cited (counts: BF 22, DL 6, DT 4, HNP 33, Ho 1, KO 1, Lo 1, NP 9,
+  Oc 1, Ta 15); no uncited entry. [BF] is cited as "Curated by Paata Ivanisvili", as the writing rule requires
+  for the project's own papers; its title agrees with `paper/bernoulli-factory/main.tex`. [Ta] title agrees
+  with the arXiv PDF. Publishers omitted throughout (consistent).
+
+## C. Independent re-derivation of the core (by hand, line by line)
+
+Every displayed inequality of Sections 2-5 and 7 was re-derived. Summary of what was checked, with the
+points where I had to think:
+
+1. **Moments and reformulation (Lemma 2.2, Proposition 2.5, Lemma 2.4).** Identity (1.1) by Tonelli; the
+   two-sided bound a_alpha n^{alpha-1} <= (n+1)^alpha - n^alpha <= b_alpha n^{alpha-1}. In Proposition 2.5 the
+   monotonicity of T_n = h_n - g_n (from (iv) and (E)) is what makes the dyadic restriction cost a factor: for
+   2^{t-1} <= n < 2^t, n^{alpha-1} >= 2^{-|alpha-1|} 2^{t(alpha-1)} in both cases alpha >= 1 and alpha < 1, and
+   2^{t-1} terms give 2^{t alpha} T_{2^t} <= 2^{1+|alpha-1|} sum n^{alpha-1} T_n. Correct. Lemma 2.4: the three
+   cases of (iv), and the telescoping sum G_t - G_s in B^+_{lambda_t} subset B^+_n; rounding adds 2^{1-n}; the
+   moment bound uses sum_{n=lambda_t}^{lambda_{t+1}-1} ((n+1)^alpha - n^alpha) = lambda_{t+1}^alpha - lambda_t^alpha.
+   Correct. The "moment identity" sum n^{alpha-1}(h_n - g_n) is thus exactly equivalent (up to constants
+   depending on alpha) to E_p N^alpha, pointwise and uniformly.
+2. **Lemma 2.1 (a)-(d).** (b): D^2 <= d^2 + t d, the two cases d >= D/2 and d < D/2 (then D <= (4/3)(t/D) d),
+   and the product form of the weight via d <= D + t. (c): Var H_{2m,m}(k, .) = m x(1-x) m/(2m-1). (d):
+   Hoeffding's lemma per summand. Correct.
+3. **Lemma 2.7 (weighted Bernstein).** On I = [u/2, 1-u/2], v(1-v) >= (u/2)(1-u/2) >= 3u/8, and at u,
+   (u/2)(1 - 3u/2) >= u/8; hence Gamma_{s+1} = sqrt 8 (8/3)^{s/2} Gamma_s; the second form by Markov.
+   Correct. **Lemma 2.8 (inverse estimate).** ||Q_i|| <= 2^{1+lambda} V 2^{-i lambda}; on [1/4,3/4] the weight is
+   >= sqrt3/4; P_0 in Pi_1 is killed by r >= 2 derivatives; geometric sum. Correct.
+4. **Lemma 2.9 (Bernstein inversion).** T''(theta) = x(1-x)P''(x) + (1/2 - x)P'(x) under x = (1-cos theta)/2;
+   x(1-x)|P''| <= 2m^2||P||. The monotonicity of u -> (y-u)/(u(1-u)) (derivative -((u-y)^2 + y(1-y))/(u(1-u))^2)
+   gives |integral remainder| <= 2m^2||P||(y-x)^2/(x(1-x)) also when y in {0,1}; Neumann series with
+   ||I - B_n|| <= 1/2 for n >= 4m^2. This is the one-coin case of [Ta, Lemma 3.1] with C = 2 (Taylor:
+   |c - P(a/n)| <= eta/(1-eta) ||P||, eta = C k^2/n): consistent. Correct.
+5. **Lemma 2.10 (quasi-interpolant).** Node bound 1 + |z-x|/D <= (3/2)(1 + |j/n - x|/D) from (Loc) and (Delta);
+   (1+s)^mu <= 2^{mu-1}(1+s^mu); (b) by (R) and (E) the polynomial part cancels; hypergeometric moments in
+   Delta_n(x). Correct, with C_Q(mu) as stated.
+6. **Theorem A.** (Tsum); Lemma 2.9 at degree n_j = K 4^j >= 4 (2^j)^2 gives coefficient error 8/K <= delta/4;
+   coefficient range [delta/4, 1 - delta/4] for j >= j_0; consistency G_{j+1} - G_j = (Q_{j+1} - Q_j) + 4 e_j
+   with |c(Q_{j+1} - Q_j)| <= 2 * 2 e_j; (4^alpha - 1)/(1 - 4^{-alpha}) = 4^alpha. Both (1.3) and (1.4) are
+   reproduced exactly. Correct.
+7. **Lemma 4.1 (one bump), all seven steps.** Parameters: beta c_* <= gamma 2^{-2beta-2} < 1; A >= 2*3^beta >=
+   2^{beta/2+1}; |(log K)'| <= beta/2.
+   - Step 0: Delta_n <= n^{-1/2} <= c_* w for n >= N_b; minimality of N_b gives sqrt(n) w < 1/c_* <= c_0 and
+     1 <= rho_n < (c_* w)^{-alpha} for n < N_b. (4.4) from the 1-Lipschitz property of log(1+s).
+   - Step 1: Taylor case uses W(x) >= 3^{-beta} a w^{-beta} for |x - xi| <= 2w; far case: |y-x| >= w and
+     |y - x| >= |x - xi|/2 give 1 + |x-xi|/w <= 3|y-x|/w, so K_psi W(x)|y-x|^beta >= a >= |b(y)|. Correct.
+   - Step 2(a): with Delta_n(x) <= c_* w, (beta/w) E[|Y-x| phi_n(Y)] <= beta(theta+1)2^{beta-1}(C_1 + C_{beta+1})
+     c_* Delta_n^beta = gamma 2^{-beta-1} Delta_n^beta <= (gamma/2) Delta_{2n}^beta: margin (1 + gamma/2). Step 2(b):
+     Jensen (beta/2 >= 1) and E[Y(1-Y)] = (1 - 1/n) p(1-p) >= p(1-p)/2 (n >= n_0 >= 2); gamma 2^{-beta-1} <
+     2^{-beta/2}/4 because gamma < 2^{beta/2}/2. Correct.
+   - Step 3: D (3/4) 2^{-beta/2} >= 3 C_Q K_psi; and C_Q K_psi = D gamma 2^{-beta-1} exactly, so the consistency
+     margin of the barrier cancels the quasi-interpolant increment exactly. Correct.
+   - Step 4 (unresolved; the "barriers with decreasing heights"): one hypergeometric averaging step loses at most
+     the factor 1 - beta/(4c_0) (log-Lipschitz bound and E|Y - x| <= 1/(2 sqrt n)), and the height drops by
+     rho_{2n}/rho_n = 2^{-alpha/2}; the choice c_0 >= beta/(4(1 - 2^{-alpha/2})) makes 1 - beta/(4c_0) >= 2^{-alpha/2},
+     and K is decreasing in |u| so Phi_{2n} <= 2^{-alpha/2} Phi_n pointwise. (S1): Phi_n >= A a 2^{-beta/2} on the
+     support and B_n Phi_n >= Phi_n/2. Correct.
+   - Step 5 (transition n = N_b/2): c(H_n) >= Phi_n(x)/2 >= (A/2) a (1+s)^{-beta} (using rho_n = 1, c_* c_0 >= 1,
+     1 + s^2 <= (1+s)^2), and |lambda_{2n,k}(b)| + D(W phi_{2n})(x) <= (3^beta Lambda_q + D(theta+1)) a (1+s)^{-beta}
+     (nodes within w/2 of x; lambda(b) = 0 for s >= 3/2). Both coefficient inequalities follow. Steps 3-5
+     cover all pairs (n, 2n) in L. Correct.
+   - Step 6: K_2 = 5A from 4 e^{1/8} < 5 (Hoeffding with n t^2/8 = beta^2/(32 c_0^2) <= 1/8);
+     **K_3 = 2^{2beta} D(theta+1)(1 + C_{2beta}) re-derived**: tau_n = 2D E[(W phi_n)(Y)], W(Y) <= a w^{-beta}
+     (1+delta/w)^{-beta}(1+t)^beta, phi_n(Y) <= (theta+1) Delta_n(p)^beta (1+t)^beta, E(1+t)^{2beta} <=
+     2^{2beta-1}(1 + C_{2beta}). Correct (the STATUS note that this differs from the constructor's constant is
+     immaterial; the paper's value is right).
+   - Step 7: resolved degrees sum n^{alpha - beta/2} from N_b >= (c_* w)^{-2}; unresolved degrees
+     n^alpha rho_n = (N_b/2)^{alpha/2} n^{alpha/2}, split at sqrt n = c_0/delta, using beta - alpha > alpha; the
+     first bound uses c_0 >= 1/c_*. K_5 as stated. Correct.
+8. **Theorem B.** (4.6): (1 - 2^{-1/2})/4 = 0.0732 > 1/14 = 0.0714; 2^{j/2} > 28 for j >= 10 gives disjoint
+   supports; at most one j with delta_j < 2^{-j/2}/28 (two such would be within 2^{-j/2}/14 of each other);
+   sum_{j >= 10} 28^alpha 2^{-j alpha/2} <= (28/32)^alpha/(1 - 2^{-alpha/2}). eps_0 = (1 - 2^{-alpha})/(4 K_4)
+   keeps all coefficients in [1/4, 3/4]. (b) upper: subadditivity and Jackson with r = 2 floor(alpha) + 2;
+   lower: the r-th difference at step w_j centred at xi_j sees only b_j (by the choice of j_0:
+   2^{-m/2}/14 > (1 + r/2) 2^{-m} for m >= j_0) and equals (-1)^{r/2} binom(r, r/2) a_j because psi vanishes at
+   the nonzero integers; Lemma 2.8 with m = j - sigma, and 2^{-rj} 2^{(j-sigma)(r-2alpha)} = 2^{-2alpha j}
+   2^{-sigma(r - 2alpha)}. Correct, including the passage to all k >= 1 by monotonicity.
+9. **Lemma 5.1 (replacement of Lorentz's inequality).** The formula p''_{m,k} = p_{m,k}(d^2 - d(1-2x) -
+   m x(1-x))/(x(1-x))^2 (I re-derived k(1-x)^2 + (m-k)x^2 = d(1-2x) + m x(1-x)); log(1+t) >= t - t^2 on
+   |t| <= 1/2; 16 m u^2 = 1/4 for u = 1/(8 sqrt m); cosh z_k >= max{1, d_k^2/(8m)}; 8m + sqrt(8m) + m/4 <= 16m
+   for m >= 1; K_0 = 2 (16/3)^2 8 e^{1/4} = 584.4 < 600. Correct.
+10. **Proposition C.** (a) both Jackson cases (for 1 < 2alpha < 2, omega(u', t) <= 2alpha 2^{2-2alpha} t^{2alpha-1}
+    from a^g + b^g <= 2^{1-g}(a+b)^g); lower bound via Lemma 2.8 with r = 2. (b) **the second-difference sign
+    argument**: 2e(1/2) = e(1/2+s) + e(1/2-s) - Delta^2_s h + Delta^2_s f_0 with e = h_{2^J} - f_0 >= 0 on S, so the
+    two outer terms can be dropped (this is exactly where r = 2 is needed: both outer coefficients of Delta^2 are
+    +1); **the derivative bound** |h''_{2^J}| <= 2 K_0 M sum_{i<J} 2^{i(1-alpha)} <= K_9 2^{J(1-alpha)} on
+    [1/4,3/4] from P_i = h_{2^i} - h_{2^{i+1}} in B^+_{2^{i+1}}, P_i <= M 2^{-i alpha} on S and Lemma 5.1 (here
+    alpha < 1 is used); with s = eta 2^{-J/2}, K_9 eta^2 <= c eta^{2alpha} gives e(1/2) >= c_8 2^{-J alpha}, hence
+    P_{1/2}(N > 2^J) >= c_8 2^{-J alpha} and divergence of the dyadic moment sum. (c) by Markov. Correct.
+    The proof uses the algorithm only through [BF, Proposition 2.4(a)] on S = [1/8, 7/8], as Remark 5.3 says.
+11. **Corollary C1.** E_0(f_1) = (1/2) eps_0 2^{-2alpha j_0}; c := min{c_1/C_0, eps_0 2^{2alpha(1-j_0)}} < 2^{2alpha-1}
+    and E_0(f_0) = (1/2) c 2^{-2alpha} <= E_0(f_1); C_0 depends only on alpha, so choosing c after C_0 is legitimate.
+    Correct.
+12. **Section 7.** (7.1) from Lemma 2.1(b) with exponent 2q+2. Proposition 7.1: Delta_{4^i}(u) >=
+    (sqrt n/2^i) D/(2(1+t)) and the Taylor remainder give (1+t)^{2q+2} exactly; Proposition 7.2(a): J =
+    floor(l/2), both sums evaluated exactly; (b): the three regimes; the bound for delta >= 2w carries a
+    harmless extra factor 2^alpha (my computation gives the second fraction without it), an upper bound, so
+    correct; (c): kappa > 0 iff |t|^{2alpha} is not a polynomial, i.e. 2alpha not in 2N; Delta_{2^l}(1/2) =
+    2^{-1-l/2} for l >= 2. Correct. (D1), (D2), Remark 7.3 are labelled heuristic: acceptable.

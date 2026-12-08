@@ -357,7 +357,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   **VERIFIED → N095 PARTIAL.** Paper writer (bc-edc0d15c…) running.
 - continuous-factorization (P131-Q2 / N215): constructor A done (09:38 PT; unaudited): factorization for white-in-time mollified noise, d ≥ 3, open L²
   region, every σ < 1 with polynomial rate; sharp (ballistic rays); time-correlated fields open. Blind (09:59 PT): M1–M3 VALID (M2 even with exponent
-  (d−2)/d; M3 needs β > 0). Hostile (bc-41c45f01…): running.
+  (d−2)/d; M3 needs β > 0). Hostile (10:03 PT): valid (β ≠ 0 fix); scope faithful; INCREMENTAL — σ < 3/4 known (Cosco–
+  Nakajima–Nakashima 2022 Thm B.1); new: 3/4 ≤ σ < 1 rates, sub-ballistic statement, sharpness. **VERIFIED → N215 PARTIAL (modest)**; literature status
+  corrected to PARTIALLY SOLVED. Paper writer next.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

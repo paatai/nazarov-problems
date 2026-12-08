@@ -1,0 +1,26 @@
+Lemma 2.9 check (Chebyshev T_m(2x-1), ||P||=1):
+m= 1 n=   4 max|c_k|=1.0000 (bound 2)  max|c_k-P(k/n)|=0.0000 (bound 1.00)
+m= 2 n=  16 max|c_k|=1.1333 (bound 2)  max|c_k-P(k/n)|=0.1333 (bound 1.00)
+m= 3 n=  36 max|c_k|=1.1336 (bound 2)  max|c_k-P(k/n)|=0.1369 (bound 1.00)
+m= 4 n=  64 max|c_k|=1.1336 (bound 2)  max|c_k-P(k/n)|=0.1390 (bound 1.00)
+m= 5 n= 100 max|c_k|=1.1325 (bound 2)  max|c_k-P(k/n)|=0.1401 (bound 1.00)
+m= 6 n= 144 max|c_k|=1.1333 (bound 2)  max|c_k-P(k/n)|=0.1407 (bound 1.00)
+m= 7 n= 196 max|c_k|=1.1331 (bound 2)  max|c_k-P(k/n)|=0.1411 (bound 1.00)
+m= 8 n= 256 max|c_k|=1.1332 (bound 2)  max|c_k-P(k/n)|=0.1413 (bound 1.00)
+m= 9 n= 324 max|c_k|=1.1332 (bound 2)  max|c_k-P(k/n)|=0.1415 (bound 1.00)
+m=10 n= 400 max|c_k|=1.1335 (bound 2)  max|c_k-P(k/n)|=0.1416 (bound 1.00)
+m=11 n= 484 max|c_k|=1.1333 (bound 2)  max|c_k-P(k/n)|=0.1417 (bound 1.00)
+m=12 n= 576 max|c_k|=1.1332 (bound 2)  max|c_k-P(k/n)|=0.1418 (bound 1.00)
+Lemma 2.9 check (random integer polynomials):
+worst ratio max|c_k|/||P|| at n=4m^2: 1.018
+Hypergeometric tail check:
+n=    4 R=   5 max_k P(|2I-k|>R)=0.000e+00  bound 2n^-2=1.250e-01
+n=    8 R=   9 max_k P(|2I-k|>R)=0.000e+00  bound 2n^-2=3.125e-02
+n=   16 R=  14 max_k P(|2I-k|>R)=5.656e-08  bound 2n^-2=7.812e-03
+n=   32 R=  22 max_k P(|2I-k|>R)=8.353e-09  bound 2n^-2=1.953e-03
+n=   64 R=  33 max_k P(|2I-k|>R)=2.331e-09  bound 2n^-2=4.883e-04
+n=  128 R=  50 max_k P(|2I-k|>R)=2.416e-10  bound 2n^-2=1.221e-04
+n=  256 R=  76 max_k P(|2I-k|>R)=1.311e-11  bound 2n^-2=3.052e-05
+n=  512 R= 114 max_k P(|2I-k|>R)=8.404e-13  bound 2n^-2=7.629e-06
+n= 1024 R= 169 max_k P(|2I-k|>R)=7.121e-14  bound 2n^-2=1.907e-06
+exit=0
