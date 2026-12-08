@@ -718,3 +718,4 @@
 - 2026-12-08 14:39 PT — bounded-onb-exponentials (N187): both confirmations of revision 1 PASS → paper FINAL (13 pp.). 79 final papers. scripts/build_index.py now links a paper PDF only once it is tracked by git (no dead links to drafts).
 - 2026-12-08 14:41 PT — spherical-harmonic-components (N089): paper drafted (22 pp., "Spherical harmonics with more than n²/4 nodal components, and a conjecture of Leydold"); two independent paper audits launched.
 - 2026-12-08 14:43 PT — sublevel-logarithmic-potentials (N146): standalone paper drafted (12 pp., "Sublevel sets of logarithmic potentials on an interval: the sharp order"); two independent paper audits launched. problems.yaml: optional `paper` field (paper directory when it differs from the target).
+- 2026-12-08 14:47 PT — gradient-curve-tail (N064): paper version 2 (23 pp.; Theorem D, Λ(R) ≤ 26R^{3/2}(log R)^{1/4} via a robust spiral); two independent paper audits launched.
