@@ -2156,6 +2156,7 @@ problems:
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): the boundary doubling index is bounded at every boundary point of a Lipschitz graph cone whose lateral boundary is Dini-flat, in every dimension and for every Lipschitz constant (for example circular cones of every aperture and their complements, and their products with Euclidean factors), and for every Lipschitz domain in the plane (conformal method, folklore-level). Recovered with explicit constants: vertex monotonicity for exact cones (classical), polytopes of any Lipschitz constant (known: Cai and Zhuge 2024) and C^{1,Dini} domains (known: Adolfsson and Escauriaza, Kukavica and Nystrom), with explicit growth bounds for C^1 moduli. Open: general Lipschitz, even C^1, domains in dimension d at least 3'
   openness_file: catalog/openness/C2_nodal.md
   target: boundary-doubling-lipschitz
+  paper: boundary-doubling-cones
   progress: partial
   result: partial
   short_title: Boundary doubling index at conical points - cones with Dini-flat sides
