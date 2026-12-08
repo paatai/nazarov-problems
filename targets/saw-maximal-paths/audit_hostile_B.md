@@ -1,11 +1,11 @@
-# Hostile audit B — constructor B's attack on (ML-Sat) (`constructor_B.md`, version of 2026-12-08 13:22 PT)
+# Hostile audit B — constructor B's attack on (ML-Sat) (`constructor_B.md`, version of 2026-12-08 05:22 PT = 13:22 UTC)
 
-Auditor: hostile auditor B. 2026-12-08 05:24–06:20 PT. Written incrementally. Scratch code in `code_hostileB/`.
+Auditor: hostile auditor B. 2026-12-08 05:24–05:50 PT. Written incrementally. Scratch code in `code_hostileB/`.
 Material audited: A0, B3, B4, B5, B6, B7, Theorem B1, Corollary B2, Proposition B8, Lemmas B9, B11, Theorem B10 (all of
 `constructor_B.md` §§1–3), the §4 numbers (spot check), and a literature check. Not read: `blind_reconstruction_D.md`.
 
 **Bottom line.** I found no fatal error. Every proof was checked line by line, and every deterministic step was also tested
-numerically (about 35,000 random instances, no failure). Items A0, B3, B4, B5, B6, B7, B1, B2, B8, B9 and B11 are **VALID**.
+numerically (about 34,000 random instances, no failure). Items A0, B3, B4, B5, B6, B7, B1, B2, B8, B9 and B11 are **VALID**.
 B10 is **VALID WITH FIXES**: two cosmetic fixes (F1, F2), with the conclusion unchanged. One more cosmetic fix (F3) concerns a
 rate stated in §5. Overall verdict: **VALID WITH FIXES**. Novelty: B1, B2 and B10 are **NEW AS FAR AS WE CAN TELL**, but modest.
 B1 combines known tools; B2 adds a classical cluster-size bound to B1; B10 combines B2 with the verified S5, S8 and S14(a).
@@ -87,14 +87,14 @@ Nothing here proves Q1, (ML-Sat) or (ML-Conf). (ML-NM) is correctly marked open.
 - Cosmetic: "ρ_t is open" holds by induction (it is 0, the target of an axis step, or the end of a detour); this is implicit in
   the text.
 
-Numerics (`check_B6_B1.py`): 263 runs of the construction on {0 ↔ ∂B_R} ∖ Bad_1, with closed densities 0.01–0.2 and
-R = 60–200, giving 2580 detours. Every assertion held:
+Numerics (`check_B6_B1.py`): 292 stress runs of the construction on {0 ↔ ∂B_R} ∖ Bad_1 (closed densities 0.01–0.2,
+R = 60–200, 2580 detours in total), plus the 138 runs inside the B1 chain below (R = 1–3). Every assertion held:
 - no K ∈ 𝒦 surrounds 0;
 - ρ_t and ρ_{t'} lie in the outer *-boundary;
 - the outer *-boundary contains no closed site and is nn-connected between them, with detour ≤ 8|K| − 1;
 - no cluster is used twice;
 - the path is open and nn;
-- it ends at ρ_t with t ≥ R and has length < 17R. The worst ratio observed was length/R = 1.8.
+- it ends at ρ_t with t ≥ R and has length < 17R. The worst ratio length/R was 1.8 in the stress runs and 4.0 for R = 1.
 
 ### B7 (oriented contour) — VALID
 I checked every geometric step: (i) balance, (ii) ∂U = ∪E with unicoherence, (iii) Euler circuit without reversal, (iv)
@@ -149,7 +149,7 @@ Numerics (`check_B6_B1.py`, full chain with the proof's constants: n = 136R, R =
 - P is a SAW from 0 to b with f ≤ f(b), |P| ≤ 2ℓ + 1 and |P| < n/4 + 1;
 - m is in range;
 - 40,200 sampled glued walks were open SAWs of exactly n steps;
-- the exact count log₂|Open_{m+1}(b)|/(m+1) was ≥ 0.81 in every run.
+- the exact count log₂|Open_{m+1}(b)|/(m+1) was ≥ 0.80 in every run (minimum 0.809, at closed density 0.1).
 
 ### Corollary B2 (P(1 ≤ N_n ≤ 2^{δ_1 n}) ≤ e^{−2√n}) — VALID
 - N_n ≥ 1 ⇒ |C(0)| ≥ n + 1. If {0 ↔ ∂B_R} fails, then C(0) ⊂ B_{R−1}, which is finite.
@@ -246,7 +246,8 @@ Searches:
     media, plus Lacoin 1203.6051;
   - "open self-avoiding": 0;
   - "self-avoiding" ∧ "supercritical percolation": 2 (Lacoin; a copolymer model);
-  - "connective constant" ∧ percolation: 9 (Lacoin ×2, Grimmett–Li type works; none on lower tails);
+  - "connective constant" ∧ percolation: 9 (Lacoin ×2; two Grimmett / Grimmett–Li papers on connective constants of
+    graphs; 5 unrelated; none on lower tails);
   - "number of open paths": 4 (oriented ρ-percolation, Fukushima–Junk, trees, linear systems);
   - "open paths" ∧ "large deviation": 1 (chemical distance, Garet–Marchand 2004);
   - "maximal paths" ∧ "self-avoiding": 0; "greedy lattice path": 1; "self-avoiding" ∧ "last passage": 2 (complete graph;

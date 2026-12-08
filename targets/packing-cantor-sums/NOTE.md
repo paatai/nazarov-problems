@@ -1,3 +1,5 @@
+STATUS (2026-12-08 05:50 PT): VERIFIED (hostile + blind): Theorem A (P^s(C_a+C_b) > 0 for a.e. pair, d_a + d_b < 1), critical line negative for every pair, finiteness, density criterion. §6 (fixed pair: exact reduction to a shrinking-target sum; Liouville obstruction) awaiting a level-2 blind check. N191 PARTIAL; fixed irrational pair open.
+
 # packing-cantor-sums — locked note (catalogue P058-Q4 / problem N191)
 
 Status: STILL OPEN (subcritical case s < 1, fixed pair (a, b)). Critical case s = 1 is settled negatively (see 2.4, 3, ledger L3).

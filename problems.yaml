@@ -4024,8 +4024,20 @@ problems:
   year: 2009
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for every a and almost every b with d_a + d_b < 1 (hence for almost every pair), the sum C_a + C_b has positive packing measure in its dimension (the subcopy C_a + b^m C_b moves transversally in b for every digit sequence; new as far as we can tell, a routine combination of the transversality method of Peres–Solomyak with the packing-measure argument of Peres–Simon–Solomyak). On the critical line d_a + d_b = 1 the packing measure is zero for every pair, by the theorem of Eroğlu, so the range printed in the question is negative there; the packing measure is always finite. Open: positivity for a single given pair with irrational log b/log a; it is equivalent to a shrinking-target statement for the rotation by log a/log b'
   openness_file: catalog/openness/G_prob_comb.md
+  target: packing-cantor-sums
+  progress: partial
+  result: partial
+  short_title: Positive packing measure of C_a + C_b for almost every pair
+  keywords:
+  - Cantor sets
+  - arithmetic sums
+  - packing measure
+  - transversality
+  - self-similar measures
+  - irrational rotation
+  - correlation dimension
 - id: N192
   slug: furstenberg-s-projection-question-for-the-one-di
   title: Furstenberg's projection question for the one-dimensional Sierpiński gasket

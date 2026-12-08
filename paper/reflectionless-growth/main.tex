@@ -81,7 +81,7 @@ We would be especially interested if one could answer this question with $\eps=\
 This paper does not answer Question~10.4. It studies the configurations that a slowly growing reflectionless measure would have to contain, and proves that some of them are impossible; see \S\ref{subsec:scope} for a precise statement of what is and what is not proved.
 
 \subsection{Definitions and notation}\label{subsec:defs}
-We use the definitions of \cite[\S\S2.1 and 2.3, pp.~5 and 7--8]{JN2} (see also \cite[\S\S3--4]{JN1}), specialized to the kernel $K$. Throughout, $d\ge2$ is an integer and $1\le s<d$ is real; Question~10.4 concerns $d\ge3$ and $1<s<d-1$, but most of our statements hold for all $s\in[1,d)$. A \emph{measure} is a non-negative locally finite Borel measure on $\R^d$. We write $B(x,r)$ and $\bB(x,r)$ for the open and the closed ball. A measure $\mu$ is \emph{$\Lambda$-nice} if $\mu(B(x,r))\le\Lambda r^s$ for every ball $B(x,r)$. We denote by $\Lipo$ the space of compactly supported Lipschitz functions on $\R^d$, and for $f\in\Lipo$ we put
+We use the definitions of \cite[\S\S2.1 and 2.3, pp.~5 and 7--8]{JN2} (see also \cite[\S\S3--5]{JN1}), specialized to the kernel $K$. Throughout, $d\ge2$ is an integer and $1\le s<d$ is real; Question~10.4 concerns $d\ge3$ and $1<s<d-1$, but most of our statements hold for all $s\in[1,d)$. A \emph{measure} is a non-negative locally finite Borel measure on $\R^d$. We write $B(x,r)$ and $\bB(x,r)$ for the open and the closed ball. A measure $\mu$ is \emph{$\Lambda$-nice} if $\mu(B(x,r))\le\Lambda r^s$ for every ball $B(x,r)$. We denote by $\Lipo$ the space of compactly supported Lipschitz functions on $\R^d$, and for $f\in\Lipo$ we put
 \[
 \cR(f\mu)(x)=\int K(x-y)f(y)\dd\mu(y)\in\R^d,\qquad x\notin\supp f.
 \]
@@ -238,7 +238,10 @@ The second bound follows from $|x-p|^{-s-2}\le t^{-1}|x-p|^{-s-1}$ for $|x-p|\ge
 \begin{itemize}
 \item[(K1)] $DK(w)=|w|^{-s-1}\bigl(\Id-(s+1)\hat w\hat w^\tp\bigr)$. Its eigenvalues are $|w|^{-s-1}$ on $\hat w^\perp$ and $-s|w|^{-s-1}$ on $\R\hat w$; hence $\|DK(w)\|=s|w|^{-s-1}$.
 \item[(K2)] $|D^2K(w)[h,h]|\le s(s+1)|w|^{-s-2}|h|^2$. Consequently, if $|w|\ge r_0>0$ for every $w\in[a,b]$, then $|K(a)-K(b)-DK(b)(a-b)|\le\frac12s(s+1)r_0^{-s-2}|a-b|^2$.
-\item[(K3)] If $\mP$ is the orthogonal projection onto a $k$-dimensional subspace of $\R^d$, then $\tr(\mP\,DK(w))=|w|^{-s-1}\bigl(k-(s+1)|\mP\hat w|^2\bigr)\ge(k-s-1)|w|^{-s-1}$.
+\item[(K3)] If $\mP$ is the orthogonal projection onto a $k$-dimensional subspace of $\R^d$, then
+\[
+\tr(\mP\,DK(w))=|w|^{-s-1}\bigl(k-(s+1)|\mP\hat w|^2\bigr)\ge(k-s-1)|w|^{-s-1}.
+\]
 \item[(K4)] $(x-y)\cdot K(x-y)=|x-y|^{1-s}$.
 \end{itemize}
 
@@ -397,7 +400,7 @@ and therefore $\lambda_k\le k\,c_5(s,k)^2(\rho_1/\rho_2)^2\rho_1^2\mu(C)$. This 
 \end{remark}
 
 \begin{remark}\label{rem:flatdim}
-(a) For $k=d$, (K3) is the identity $\operatorname{div}K(w)=(d-s-1)|w|^{-s-1}$, and the proof of Theorem~\ref{thm:C} with $k=d$ gives $\lambda_d\le c_5(s,d)(\rho_1/\rho_2)\rho_1^2\mu(C)$ for every $s<d-1$.
+(a) For $k=d$, (K3) is the identity $\operatorname{div}K(w)=\tr DK(w)=(d-s-1)|w|^{-s-1}$, and the case $k=d$ of Theorem~\ref{thm:C}, which needs only this identity, says that for $s<d-1$ every isolated cluster is close to a hyperplane.
 
 (b) A $\Lambda$-nice measure gives no mass to affine planes of dimension less than $s$. For non-integer $s$ the dimension $\lfloor s\rfloor+1=\lceil s\rceil$ in Theorem~\ref{thm:C} is therefore the smallest dimension of a plane that can carry mass. We do not know whether $\lfloor s\rfloor+1$ can be replaced by $s$ when $s$ is an integer.
 \end{remark}
@@ -419,7 +422,7 @@ For $k\ge2$ let $\sigma_k=\sup_{j\ge k}D_j\le\Lambda$. For every $j\ge k$ we hav
 \end{proof}
 
 \begin{example}[lacunary spheres]\label{ex:shells}
-Let $1\le s\le d-1$, $\Theta\ge3$ and $p\in\R^d$, let $\sigma_k$ be the normalized surface measure on the sphere $\partial B(p,\Theta^k)$, and let $\mu=\sum_{k\ge1}m_k\sigma_k$ with $0<m_k\le\Theta^{ks}$. Then $\mu$ is $\Lambda$-nice with $\Lambda=c_d+(1-\Theta^{-s})^{-1}$, where $c_d$ is such that $\sigma(B(x,r))\le c_d(r/\varrho)^{d-1}$ for the normalized surface measure $\sigma$ on any sphere of radius $\varrho\ge r$. Indeed, let $B=B(x,r)$. The spheres of radius $\Theta^k\le r$ contribute at most $\sum_{\Theta^k\le r}\Theta^{ks}\le r^s/(1-\Theta^{-s})$. Two spheres of radii $\Theta^l>\Theta^k>r$ are at distance $\Theta^l-\Theta^k\ge\frac23\Theta^l>2r$, so at most one sphere of radius $\Theta^k>r$ meets $B$, and it contributes at most $\Theta^{ks}c_d(r/\Theta^k)^{d-1}\le c_dr^s$ because $s\le d-1$. Choosing $m_k=\Theta^{ka}$ with $0<a\le s$, or $m_k=k$, one obtains nice measures with $\mu(B(p,R))\asymp R^a$, or with logarithmic growth. By Corollary~\ref{cor:D}(ii) with $a_k=b_k=\Theta^k$ and $\beta=1$, none of them is reflectionless for the $s$-Riesz transform if $\Theta>c_4$.
+Let $1\le s\le d-1$, $\Theta\ge3$ and $p\in\R^d$, let $\sigma_k$ be the normalized surface measure on the sphere $\partial B(p,\Theta^k)$, and let $\mu=\sum_{k\ge1}m_k\sigma_k$ with $0<m_k\le\Theta^{ks}$. Then $\mu$ is $\Lambda$-nice with $\Lambda=c_d+(1-\Theta^{-s})^{-1}$, where $c_d$ is such that $\sigma(B(x,r))\le c_d(r/\varrho)^{d-1}$ for the normalized surface measure $\sigma$ on any sphere of radius $\varrho\ge r$. Indeed, let $B=B(x,r)$. The spheres of radius $\Theta^k\le r$ contribute at most $\sum_{\Theta^k\le r}\Theta^{ks}\le r^s/(1-\Theta^{-s})$. Two spheres of radii $\Theta^l>\Theta^k>r$ are at distance $\Theta^l-\Theta^k\ge\frac23\Theta^l>2r$, so at most one sphere of radius $\Theta^k>r$ meets $B$, and it contributes at most $\Theta^{ks}c_d(r/\Theta^k)^{d-1}\le c_dr^s$ because $s\le d-1$. Choosing $m_k=\Theta^{ka}$ with $0<a\le s$, or $m_k=1$, one obtains nice measures with $\mu(B(p,R))\asymp R^a$, or $\mu(B(p,R))\asymp\log R$, for large $R$. By Corollary~\ref{cor:D}(ii) with $a_k=b_k=\Theta^k$ and $\beta=1$, none of them is reflectionless for the $s$-Riesz transform if $\Theta>c_4$.
 \end{example}
 
 \section{Light annuli}\label{sec:annuli}
@@ -468,7 +471,7 @@ The inequality \eqref{eq:cutoff-ineq} is far from sharp for flat measures. Let $
 \[
 X\ge\Bigl(\frac32\Bigr)^{1-s}\omega_s(2^s-1)\rho^s\cdot s\omega_s\Bigl(\frac{\rho_2}2-4\rho\Bigr)\ge\Bigl(\frac32\Bigr)^{1-s}s\,\omega_s^2(2^s-1)\,\frac{\rho^s\rho_2}{4},
 \]
-whereas $\frac12\cE(\mu|_{\bB(p,\rho)})\le s\omega_s^2\rho^{s+1}$ by (M1) with $\Lambda=\omega_s$. So for flat measures the term $\frac94X$ exceeds the left side of \eqref{eq:cutoff-ineq} by a factor of order $\rho_2/\rho$; in this case the two terms on the left of \eqref{eq:cutoff-id} are each of order $\rho^s\rho_2$ and nearly cancel (see \S\ref{subsec:numerics}). The inequality \eqref{eq:cutoff-ineq} is informative only when the annulus $\Omega\setminus\bB(p,\rho)$ is light, and this is how it is used below.
+whereas $\frac12\cE(\mu|_{\bB(p,\rho)})\le s\omega_s^2\rho^{s+1}$ by (M1) with $\Lambda=\omega_s$. So for flat measures the term $\frac94X$ exceeds the left side of \eqref{eq:cutoff-ineq} by a factor at least of order $\rho_2/\rho$; in the computations of \S\ref{subsec:numerics}(b) the two terms on the left of \eqref{eq:cutoff-id} are large and nearly cancel. The inequality \eqref{eq:cutoff-ineq} is informative only when the annulus $\Omega\setminus\bB(p,\rho)$ is light, and this is how it is used below.
 \end{remark}
 
 In the rest of this section the hypotheses of Proposition~\ref{prop:cutoff} are in force, and we write
@@ -572,7 +575,7 @@ None of the following is used elsewhere in the paper.
 
 (b) Energy. Lower bounds for $\cE(\mu|_{B(0,R)})$ lose a factor $R$ when converted into lower bounds for the mass, since $\cE(\mu|_{B(0,R)})\le2s\Lambda R\,\mu(B(0,R))$ by (M1).
 
-(c) Blow-downs. The measures $\mu_R=R^{-s}\mu(R\,\cdot\,)$ are $\Lambda$-nice and reflectionless (by the homogeneity of $K$), but $\mu_R(B(0,1))\to0$ if $\mu(B(0,R))=o(R^s)$. The normalized measures $\mu(R\,\cdot\,)/\mu(B(0,R))$ have mass one in $B(0,1)$ but are only $\Lambda R^s/\mu(B(0,R))$-nice, so the weak limit results of \cite[\S8]{JN1}, which concern sequences of uniformly nice measures, do not apply to them directly when $\mu(B(0,R))=o(R^s)$.
+(c) Blow-downs. The measures $\mu_R=R^{-s}\mu(R\,\cdot\,)$ are $\Lambda$-nice and reflectionless (by the homogeneity of $K$), but $\mu_R(B(0,1))\to0$ if $\mu(B(0,R))=o(R^s)$. The normalized measures $\mu(R\,\cdot\,)/\mu(B(0,R))$ have mass one in $B(0,1)$ but are only $\Lambda R^s/\mu(B(0,R))$-nice. The weak convergence results of \cite[\S8]{JN1} require sequences that are uniformly diffuse and have uniformly restricted growth at infinity, as sequences of $\Lambda$-nice measures do; when $\mu(B(0,R))=o(R^s)$ they cannot be applied to these normalized measures without further information.
 
 \subsection{Numerical checks}\label{subsec:numerics}
 The following computations were carried out as checks of signs, factors and constants; they are evidence only, and no proof uses them. The scripts and their outputs are in the directory \texttt{code/} accompanying this paper.

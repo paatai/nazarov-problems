@@ -23,5 +23,21 @@ No fatal error; **overall VALID WITH FIXES**. VALID: Propositions 2.1, 3.1 (Ero�
 CAN TELL but routine — they combine the transversality method of Peres–Solomyak 1998 with Peres–Simon–Solomyak 2000 (self-similar sets of zero Hausdorff and
 positive packing measure); the write-up must cite both and Orponen 2013. Propositions 2.1–3.2 and Lemmas 4.1–4.2 standard; §6 new but elementary. The fixed
 irrational pair remains open.
-Status: hostile passed; blind reconstruction (bc-4d4edaef…) and constructor B (bc-d994035a…) running.
+Status: hostile passed.
+
+## Blind reconstruction, level 1 (bc-4d4edaef…, `blind_reconstruction.md`), finished 2026-12-08 05:50 PT — recorded by the coordinator
+- V1 (Prop. 2.1) **VALID**, even P^s_0(C_a+C_b) ≤ 4^{1+s}. V2 (Prop. 3.1) **VALID** (Eroğlu Thm 2.13 applies, no dimension hypothesis: ℋ^1 = 0 ⇒ Lebesgue 0 ⇒
+  P^1 = 0). V3 (Lemma 4.1) **VALID once ν ≠ 0** is added (the zero measure is a trivial counterexample as stated).
+- V4 (Theorem A, Corollary A) **VALID as stated**: the bound holds for all r > 0 with a constant of order 2^m (m(1−2b₂) ≥ 4 makes b ↦ b^m(Y_b − Y′_b) strictly
+  monotone); the a.e.-(a,b) corollary needed a measurability fix, supplied in the file.
+- V5 (Prop. 6.4, Liouville obstruction) **INCONCLUSIVE**: proved only under limsup log(1/‖qα‖)/(q·2^{(1+α)q}) = ∞; the reconstructor's block mechanism gains only
+  a factor 1 + 2^{1−q−p} per near-coincidence level. (The constructor's proof uses the corner-spike lower bound Lemma 6.2(b) / Prop. 6.3, which the level-1
+  statement did not include; the hostile audit found it VALID WITH FIXES.) → level-2 blind check of §6 launched.
+
+## Coordinator's verdict (2026-12-08 05:50 PT)
+**VERIFIED (hostile audit + blind reconstruction): Theorem A and Corollary A** — for every a and Lebesgue-a.e. b with d_a + d_b < 1 (and for a.e. pair),
+P^{d_a+d_b}(C_a + C_b) > 0; **Proposition 3.1** — on the critical line d_a + d_b = 1, P^1(C_a + C_b) = 0 for every pair (so the printed range "≤ 1" is negative
+there); Proposition 2.1 (finiteness, even ≤ 4^{1+s}); Lemma 4.1 (with ν ≠ 0). Proposition 3.2 (rational ratio) conditional on cited results, hostile-checked.
+Not yet blind-verified: Lemma 6.1, Lemma 6.2, Propositions 6.3, 6.4 (level-2 check running). Credit: Theorem A new AFAWCT but routine (Peres–Solomyak 1998 +
+Peres–Simon–Solomyak 2000; cite Orponen 2013). **N191 PARTIAL**: the fixed irrational pair remains open.
 
