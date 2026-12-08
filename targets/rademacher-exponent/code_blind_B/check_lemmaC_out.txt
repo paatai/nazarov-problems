@@ -1,0 +1,11 @@
+N = 2^15, trials = 2686
+check (i): passed 2686 / 2686
+check (ii): passed 2686 / 2686
+check (iii): passed 2686 / 2686
+check (iv): passed 2686 / 2686
+check (v): passed 2686 / 2686
+check (vi): passed 755 / 755
+check (vii): passed 984 / 984
+(vii) gen_bernoulli: worst ratio gain / (3|F|/(8n)) at the AP-failure step = 3.609
+(vii) gen_cantor_eta_n: worst ratio gain / (3|F|/(8n)) at the AP-failure step = 2.581
+(vii) gen_intervals: worst ratio gain / (3|F|/(8n)) at the AP-failure step = 21.767

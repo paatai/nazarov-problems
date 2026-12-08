@@ -49,3 +49,10 @@ not extremal). Remaining gap: (DI₃) and DL exactly need cheaper steps or large
 (conjectured). Openness re-check: nothing newer.
 Launched 15:28 PT: hostile audit B (bc-3808fd3b…, `audit_hostile_B.md`) and blind reconstruction B, level 1 (bc-74157796…, `blind_reconstruction_B.md`;
 H1 = κ* ≤ 3, H2 = exponent 2 for coarse sets).
+- Blind reconstruction B, level 1 (bc-74157796…, `blind_reconstruction_B.md`, md5 9be558c0…), finished 15:50 PT: H1 **VALID** under the paper's
+  normalisation with two corrections to the coordinator's statement — b must be a small random constant (unrestricted b fails), and log log(2/μ) must be
+  max{1, log log(2/μ)} — proving log D(ν) ≤ C log³(12/ν)(1 + log log(12/ν)), so (DI_κ) for every κ > 3 and κ* ≤ 3 (key idea, found independently:
+  black intervals cost measure proportional to μ(E); filling their densest dyadic subintervals at least doubles that part, so every step gains
+  ≥ 3μ/(8n) at cost exp(O(n log n))); exact-arithmetic check of the counting lemma on 2686 random sets. H2 **VALID** (exponent 2): arcs of length ≥ ℓ give
+  the progression condition at scale ℓ/(2n), and one step over whole sections gives exp(cL(L + log(1/ℓ))), L = log(12/μ).
+- Pending: hostile audit B (bc-3808fd3b…).

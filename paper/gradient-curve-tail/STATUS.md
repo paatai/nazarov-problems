@@ -162,7 +162,7 @@ Dep(a_0) with the Palm model; the final run, whose first batches are those sampl
 
 # Version 2
 
-**Version 2, revision 1 — awaiting confirmation by both paper auditors.** Both version-2 paper audits returned PASS WITH
+**Version 2: FINAL** (2026-12-08 15:49 PT; both version-2 paper audits passed with fixes and both confirmed version 2, revision 1 with PASS: `AUDIT_paper_1_v2.md` and `AUDIT_paper_2_v2.md`, sections "Confirmation round (version 2, revision 1)"; `main.tex` md5 e20ec8df9d1dafe4cf089f5d8d2c8849, `main.pdf` md5 dca6fb2e08963f6475e011c4b2317c2c, 23 pp., commit 9242c6e2). (History:) Version 2, revision 1 was awaiting confirmation by both paper auditors. Both version-2 paper audits returned PASS WITH
 FIXES; revision 1 applies their required fixes and the cheap optional suggestions (see "Version 2: audits and revision 1" below
 and `REVISIONS.md`, section "Version 2, revision 1").
 
@@ -404,7 +404,7 @@ also found constructor B's Lemma C, G1–G5, Lemmas 3.1–3.3, Proposition A, Le
   - The flagged items above refer to the audited text of version 2.
 
 ## Version 2: status
-- **Version 2, revision 1 — awaiting confirmation by both paper auditors.** `main.tex` md5 e20ec8df9d1dafe4cf089f5d8d2c8849,
+- **Version 2: FINAL** (2026-12-08 15:49 PT; both version-2 paper audits passed with fixes and both confirmed version 2, revision 1 with PASS: `AUDIT_paper_1_v2.md` and `AUDIT_paper_2_v2.md`, sections "Confirmation round (version 2, revision 1)"; `main.tex` md5 e20ec8df9d1dafe4cf089f5d8d2c8849, `main.pdf` md5 dca6fb2e08963f6475e011c4b2317c2c, 23 pp., commit 9242c6e2). (History:) Version 2, revision 1 was awaiting confirmation by both paper auditors. `main.tex` md5 e20ec8df9d1dafe4cf089f5d8d2c8849,
   `main.pdf` md5 dca6fb2e08963f6475e011c4b2317c2c, 23 pp.
 - Version 2 as audited (commit 59151efa): `main.tex` md5 1d483bff8094f3feb099d357083e4177, `main.pdf` md5
   d0a00d64b1ba448952f8fa2ae79f399d, 23 pp.; both paper audits PASS WITH FIXES.

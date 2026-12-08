@@ -491,3 +491,80 @@ The push deviates by 2.5·10⁻⁴, which matches (R_* ∓ ¼)/(R_* ∓ ½).
   - New: `now with $w_m\ge\frac32g-\frac32\ge14$ (as $g\ge10.5$)`
 - **O5** (`main.tex` line 89, after "See also the survey \cite{NS10}."). For context, consider adding a sentence such as:
   `The diameter of a basin has a much heavier tail, of order $e^{-R(\log R)^{3/2}}$ \cite[Theorem~1.3]{NSV07}; this does not bound $\ell_z$, since a basin of large diameter may have very little area far from its zero.`
+
+## Confirmation round (version 2, revision 1)
+
+- **Version checked:** commit 9242c6e2. `main.tex` md5 e20ec8df9d1dafe4cf089f5d8d2c8849 (1078 lines) and `main.pdf` md5
+  dca6fb2e08963f6475e011c4b2317c2c (23 pp.) both match the stated values.
+- **Code checksums:** `check_spiral.py` 3322f1d82d11d89efa7bf364ab9ec40c, `check_spiral.txt`
+  0e6c3cdcc603470080140c6b762ecfec, `sim_flow.py` 44c654e42ac159b0b2f98ff3809358ac and `check_grid.py`
+  10bbd58318923b6673b1ffb05e73cd8b match `REVISIONS.md` and `STATUS.md`. `check_constants.py`, `check_constants.txt`,
+  `sim_flow.txt` and `check_grid.txt` are unchanged since version 2.
+- **This report:** the text above this section is unchanged; its md5 was 7cad7226f9c98297287ee047436013e6, as recorded in
+  `REVISIONS.md`.
+- **Read:** `REVISIONS.md`, section "Version 2, revision 1"; the diff 59151efa → 9242c6e2 of `code/` (`git diff`); the
+  same diff of `main.tex`, word by word, using Python `difflib` on the two extracted versions; and the lines of `STATUS.md`
+  that are concerned. The other auditor's report was not read.
+
+### Verdict: **PASS**
+
+All three required fixes are correctly applied, every other change is correct and adds no overclaim, and the build and
+all reruns are clean. No problem remains.
+
+**1. Required fixes.**
+- **R1 (direction of the field).**
+  - Line 596 now has exactly my new text: "the field $X$ points out of $S$ across its long sides (so that backward
+    gradient curves cannot leave $S$ there)".
+  - The Lemma 6.1 row of the `STATUS.md` results table (now line 270) reads "(T2) X points out of S across the long
+    sides".
+- **R2 (section references).** Line 2 of `sim_flow.py` and line 1 of `check_grid.py` now cite Section 7, with exactly my
+  new text. No other line of either script changed, so the committed outputs remain valid.
+- **R3 (printed bound).**
+  - The script now prints q_up = ⌈10⁹q⌉/10⁹ = 1.025731378. My 50-digit value of q = log L/log R at R = 5·10¹¹ (with
+    L = 2R + 2√R) is 1.0257313771842…. So the printed value is a valid upper bound, which the old 1.025731 was not.
+  - The computed test `q <= 1.025732` gives True. This is the inequality used on line 959, log L ≤ 1.025732 log R,
+    evaluated at the worst case: q decreases in R (checked from 5·10¹¹ to 10³⁰⁰), and the paper's own chain gives it
+    for every R ≥ 5·10¹¹ (its middle quantity is 1.02573138037 log R).
+  - The next step in the paper also holds: 1.025732^{1/4} = 1.0063718 ≤ 1.0064. The printed fourth root, 1.006371688,
+    is that of q and is also ≤ 1.0064; the label there is a fixed literal, but true.
+  - Only line 88 of `check_spiral.txt` changed. Going beyond my literal fix (rounding up and computing the test) is an
+    improvement.
+
+**2. Other changes.** Exactly seven lines of `main.tex` changed: 137, 174, 596, 814, 889, 970 and 974. No other line
+changed, and the line count is the same.
+- **137 (proof of Corollary 1.1):** "with the constants $c,C$ of (1.2)" is correct. The bound
+  C⁻¹exp(cR^{8/5} − 26R^{3/2}(log R)^{1/4}) uses exactly the upper bound in (1.2).
+- **174 (§1.3):** "makes the cost $6L/v$ ... and the cost $vgL^2/\pi$ ... of the same order $\sqrt g\,L^{3/2}$" is
+  correct for v = (gL)^{−1/2}: the two costs are 6√g L^{3/2} and √g L^{3/2}/π. The imprecise "balances" is gone.
+- **814 (Lemma 6.7):** "by Lemma 6.4(b) and its proof, and (C2)" is correct. The sign κ < 0, which makes R_* positive,
+  is shown in the proof of 6.4(b), where κ = −(θ²+2)/(b(θ²+1)^{3/2}). R_* ≥ 500 follows from |κ| ≤ κ̄ ≤ 0.002.
+- **889 (Lemma 6.9):** "≥ 13" follows from (C1), since g ≥ 10 gives 13.5. The argument needs only w_m ≥ 2, because
+  T(w+1) ≤ ½T(w) and T is decreasing there. My report cited this line as 888; the correct number is 889.
+- **970 (Remark 6.12):**
+  - "choose $L_1(C)\ge10^{12}$" is my O2.
+  - "The limit of a straight crest, and numerical experiments not reported here, suggest that ... but we have not
+    proved this" is weaker and more accurate than "indicate". There is no overclaim.
+- **974 (Remark 6.13):** "at most 2.23 and at least 0.999" is correct. With the bounds of Theorem 6.10, the backward
+  rate is at least 0.9v/(1 + κ̄/2), so the factor that replaces 6 is 2(1 + κ̄/2)/0.9 ≤ 2.2245 ≤ 2.23. And
+  |Ż| ≥ (1 − κ̄/2)|ṡ| ≥ 0.999|ṡ| replaces ½. The statement stays conditional ("would give").
+- **Not adopted:** O5, and the remark in O1 about optimising v. Both were optional and given for information only, so
+  this is acceptable.
+
+**3. Build, metadata and code.**
+- **Fresh build** in `/tmp/aud2v2r1/build`, four pdflatex passes. Pass 1 gave 23 pp.; passes 2–4 gave 23 pp. and 609717
+  bytes. The final log has no warnings, no undefined references or citations, no overfull or underfull boxes and no
+  rerun request: the only hits are package-loading lines, and rerunfilecheck reports that `main.out` has not changed.
+- **PDF identity.** `cmp -l` against the committed PDF: same size, and 70 differing bytes, all in /CreationDate and
+  /ModDate (4 + 4) and the two /ID strings (62). So the committed PDF equals a fresh build up to dates and /ID.
+- **Metadata.** Title is the paper title, Author is "Curated by Paata Ivanisvili", and Creator, Producer, Subject and
+  Keywords are empty; there is no metadata stream; 23 pages, letter size.
+- **Author line and acknowledgment.** The author line (line 57) and pdfauthor (line 6) are unchanged. The acknowledgment
+  line (line 1039) is unchanged and is still the only mention of software tools.
+- **Name scan.** There are no e-mail addresses or company names in `main.tex`, `STATUS.md`, `REVISIONS.md` or `code/`.
+  The only at-signs in `code/` are Python decorators.
+- **Reruns** (copies in `/tmp/aud2v2r1/code`, at nice 10, with 2 threads, each under `timeout 600`):
+  - `check_spiral.py` (31.7 s wall time) reproduces the new committed `check_spiral.txt` byte for byte.
+  - `check_constants.py` reproduces its committed output byte for byte.
+  - `sim_flow.py 400000 400000` reproduces my earlier reduced run (`code_audit2_v2/sim_flow_400k.txt`) except the two
+    timing lines.
+  - `check_grid.py 100000` reproduces my earlier `code_audit2_v2/check_grid_100k.txt` except the timing line.

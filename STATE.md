@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 15:48 PT (= 23:48 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 15:50 PT (= 23:50 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -549,7 +549,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   X points "out of" the strip, not "into"); Remark 6.12's 0.52 holds rigorously; 6 optional.
   v2 paper audit 2 (15:18 PT; AUDIT_paper_2_v2.md): PASS WITH FIXES, 3 required (l. 596 "out of"; two code docstrings cite Section 6, now 7;
   check_spiral.py line 222 prints 1.025731, should be 1.025732); no mathematical error. v2 revision 1 done (15:38 PT; md5 e20ec8df… / dca6fb2e…;
-  23 pp.); confirmation by v2 auditor 1: PASS (15:47 PT); by v2 auditor 2 running.
+  23 pp.); confirmations: v2 auditor 1 PASS (15:47 PT), v2 auditor 2 PASS (15:49 PT) → **paper v2 FINAL** (23 pp.).
 - gef-deviations / N078: sharp log-asymptotics of huge deviations at polynomial scales t = r^β, β > 2 (lower bound by re-centred overcrowding);
   constructor B done (12:25 PT; unaudited; commit ab95bb4, md5 090cfd3f…): Thm B1 (uniform in r ≥ 1 as λ/r² → ∞, continuous h), Thm B4 (rate
   log log Q/log Q), Cor B2 (the target), Cor B3 (t = cr³: (c²/2M²) log c as c → ∞); Lemma U (overcrowding upper bound proved from scratch;
@@ -604,7 +604,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (14:23 PT): VALID WITH FIXES (F1: range of B(b) should read D ∈ (23/50, ½), matching ε = 1/25; F2–F4 minor), all new AFAWCT; blind B level 1
   (14:51 PT): H1, H2 VALID (different route; m = 5). **VERIFIED (14:52 PT): Theorem B, (C1), (C2) → N123 PARTIAL (stronger)**; paper v2 drafted
   (15:28 PT; 22 pp.; md5 75b71810… / 2fee416f…; commit c2d59a59; Thm 1.5, Cor 1.6, 1.7; flagged: §§5.2–5.9 rewrite, 1.5(a) constants and Cor 1.6
-  hostile-only, Remark 6.5 (m = 5) single-source, unread 2026 survey); v2 paper audits 1 (bc-5ee444eb…) and 2 (bc-af57a631…) running; sheets synced);
+  hostile-only, Remark 6.5 (m = 5) single-source, unread 2026 survey); v2 paper audit 2 (bc-af57a631…) running; v2 paper audit 1 (15:49 PT): PASS WITH
+  FIXES, 1 required (§6.5: the proof also closes at M = 8, so "m < 9" → "m < 8" at l. 914, 920, 930); the survey is not yet released (due April 2027);
+  sheets synced);
   N068 configuration Θ (skeleton-topology constructor_B.md; bc-c7aee015…; done 14:20 PT: Θ certified to occur with positive probability, computer-assisted
   (Arb, degree-199 real polynomial; answers [Iva1, Q12.4] negatively; NSV Q12.5 open); hostile B (15:06 PT): VALID WITH FIXES, certification
   trustworthy (code fixes: w(s₂) from Arb, P₁ in the distance check, exact box_in_disk); independent re-certification (15:16 PT): VALID (own disk
@@ -613,8 +615,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (saw-maximal-paths constructor_C.md; bc-3bc2e83c…; done 15:18 PT: (NM) open; proved counting reductions, Theorem 5.3 (staircase obstruction),
   (NM) for tight regions conditional on AvgFlex; hostile C (bc-5a42c90d…) and blind C (bc-fe400eb4…) running). Launched 14:35 PT (checkpoint): N069 Statement B on a subregion of Ω / certified barrier
   (sphere-skeletons constructor_C.md; bc-6e5ace54…); N080 Problem DL (rademacher-exponent constructor_B.md; bc-51bfe3e7…; done 15:26 PT: Theorem B
-  κ* ≤ 3 (DL up to a log log factor; Lemma B1: losses ∝ μ(E)); exponent 2 for coarse sets and for (sign event) × G; hostile B (bc-3808fd3b…) and
-  blind B (bc-74157796…) running).
+  κ* ≤ 3 (DL up to a log log factor; Lemma B1: losses ∝ μ(E)); exponent 2 for coarse sets and for (sign event) × G; blind B (15:49 PT): H1, H2 VALID
+  (b a small random constant; max{1, log log}); hostile B (bc-3808fd3b…) running).
 - Problem-sheet sync for N078 (second pass), N082, N089, N099, N146 (solved), N187: bc-f3de021a… done (15ba3de0); N089 re-synced for Theorem 4 by the coordinator (13:58 PT).
 
 - Checkpoint 14:32 PT: no external commits; README intro and disks already ours; a runaway sed (13 GB, a paper auditor's word-diff of a PDF) killed

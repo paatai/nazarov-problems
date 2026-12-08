@@ -1,0 +1,45 @@
+== Lemma 5.2(b): sigma0 bound 34/55 = 0.6181818181818182 > 3/5: True ; sigma* = 9/11
+== Table 1 constants re-derived from the proofs
+  Q_-    = 243/1250                                 ~ 0.194400   matches printed exact value
+  c1     = 50/27                                    ~ 1.851852   matches printed exact value
+  c2     = 95000/6561                               ~ 14.479500   matches printed exact value
+  c3     = 32/27                                    ~ 1.185185   matches printed exact value
+  c4     = 36050/6561                               ~ 5.494589   matches printed exact value
+  c5     = 117500/6561                              ~ 17.908855   matches printed exact value
+  c6     = 197/27                                   ~ 7.296296   matches printed exact value
+  c7     = 658700/6561                              ~ 100.396281   matches printed exact value
+  c8     = 100/27                                   ~ 3.703704   matches printed exact value
+  c9     = 573437500/1594323                        ~ 359.674608   printed ~359.7; rounding ok: True
+  Xi0    = 1250/243                                 ~ 5.144033   matches printed exact value
+  Xi1    = 307812500/1594323                        ~ 193.067841   printed ~193.1; rounding ok: True
+  Xi2    = 179386562500000/10460353203              ~ 17149.187892   printed ~17149.2; rounding ok: True
+  cPhi   = 11249/1215                               ~ 9.258436   matches printed exact value
+  cE     = 126890319927250/31381059609              ~ 4043.532038   printed ~4043.53; rounding ok: True
+  cE'    = 396507925/4782969                        ~ 82.899957   printed ~82.9; rounding ok: True
+  cpsi0  = 110/81                                   ~ 1.358025   matches printed exact value
+  cpsi1  = 220/81                                   ~ 2.716049   matches printed exact value
+== Section 5.8 constants (50 digits)
+  C_G = 1358.03790915  < 1359: True
+  C_A = 8.69023280763 ; Table writes c_Phi/(sqrt3 - 2/3): 8.69023280763
+  C_B = 4588.38911935
+  C_F = 1415.1745452  < 1416: True ; C_F from Step B: True
+  sqrt3/2 - 1/3 = 0.532692070451 > 0.53: True ; 16/pi^2 = 1.62113893828
+  M=9: Lemma 5.7 constant 8(2+1/(M-4)) = 17.6, exponent 2(1-4/M) = 1.11111
+        closing factor Cint^2*1416*2e-6 = 0.87724032 (< 1 means Step C closes); threshold 1/(Cint^2 C_F) = 2.28121e-6
+  M=8: Lemma 5.7 constant 8(2+1/(M-4)) = 18.0, exponent 2(1-4/M) = 1.0
+        closing factor Cint^2*1416*2e-6 = 0.917568 (< 1 means Step C closes); threshold 1/(Cint^2 C_F) = 2.18095e-6
+  M=7: Lemma 5.7 constant 8(2+1/(M-4)) = 18.66666667, exponent 2(1-4/M) = 0.857143
+  121 pi/2025 = 0.1877198573 < 0.188: True
+  309.76*1416*2e-6 = 0.87724032
+== Lemma 5.4(b): m_k lower bounds, lambda in (0, 1/2]
+  min m_k/(sqrt3/2-1/3), k=0 mod 4 : 1.2193143 at k, lambda = 8 0.5
+  min m_k/(16 lambda^2/pi^2), k=2 mod 4, k>=6 : 1.8315703 at k, lambda = 14 0.5
+  Lemma 5.4(a) at lambda=0.3, k=2: m_k - cot(beta) mu_k = -4.0091e-51
+  Lemma 5.4(a) at lambda=0.3, k=4: m_k - cot(beta) mu_k = 5.3455e-51
+  Lemma 5.4(a) at lambda=0.3, k=6: m_k - cot(beta) mu_k = 4.0091e-51
+  Lemma 5.4(a) at lambda=0.3, k=10: m_k - cot(beta) mu_k = 1.0691e-50
+== Remark 6.5: det(y', y'') for y = (F/h) e'
+  det(y,y') - F^2/h^2 = 0
+  det(y',y'') - F^2 r (1+e1)/h^3 = 0
+  det(x,x') - r h = 0 ; det(x',x'') - r^2 = 0
+  hence kappa[y] = q(1+e1)/F^4 with q = r h^3, i.e. q (q o psi) = F^4/(1+e1)
