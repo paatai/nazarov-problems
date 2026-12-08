@@ -1,4 +1,8 @@
-STATUS (2026-12-08 06:55 UTC, hostile auditor): COMPLETE (first full version). No fatal error in any proof. One literature error with consequences: Theorem L is a special case of Nazarov 1993, §3.5, and the "[open]" label for Hadamard skeletons (Remark L.1, §9, §11) is false. The main question is not claimed and is not audited.
+STATUS (2026-12-08 07:05 UTC, hostile auditor): COMPLETE (second version). No fatal error in any proof. Errors with consequences are all in novelty and frontier statements:
+(1) Theorem L and Cor L$_d$ are not new. Both follow in a few lines from the constructor's own Cor A.3 (periodic gaps, via a nested-interval lemma; §2.2). Theorem L is also a special case of Nazarov 1993 §3.5 (§2.1).
+(2) The "[open]" labels are false: Remark L.1's example $k_j=64^j$ is excluded by Cor A.3 itself.
+(3) Remark B.3's heuristic is false for fast-growing skeletons, the "consequently" clause of Cor L.2 is vacuous, and §9 M1 as stated contains trivially settled cases.
+Theorems B and H stand and appear new. The main question is not claimed and is not audited.
 
 # Hostile audit of constructor_A.md (target density-zero-spectrum, N161 / P113-Q1)
 
@@ -22,22 +26,24 @@ Scope: every claim in §1–§7 and in the claim list §11, plus the Remarks whe
 | Theorem B | VALID | none |
 | Cor B.1 | VALID WITH FIXES | the clause "for every $W$" needs the dilation step written out (fix 5) |
 | Cor B.2, Cor B.6, Cor B.7 | VALID | none |
-| Remarks B.3, B.4, B.5 | VALID | none |
+| Remarks B.4, B.5; Remark B.3 bullets 1, 3, 4 | VALID | none |
+| Remark B.3 bullet 2 ("Prop A does not cover Theorem B"; projections mod every $c$ "should have full measure") | **INVALID** as stated | false for fast growth: if $k_1\ge9W$ and $k_{j+1}\ge(2^{j+2}+1)A_jk_j$, then $\Lambda+[-W,W]\subset P^{-1}(\mathbb Z+[-\frac14,\frac14])$ for some $P>0$, also for $\mathbb Q$-independent $k_j$, and Cor A.3 excludes all $F$ (§2.2; fix 12) |
 | Remark B.8 ($\mathbb R^d$) | VALID WITH FIXES | separation must be in the norm whose $W$-ball is the smear set, not "any norm" (fix 6) |
-| Theorem L (all $F$, $\Lambda=\{0,\pm k_j\}$, (L1)+(L2)) | VALID as mathematics; **NOT NEW** | special case of Nazarov 1993, §3.5; relabel as "known; new proof" (fix 1) |
-| Remark L.1 and §9/§11 statements that Hadamard skeletons $\{0,\pm k_j\}$ are [open] | **INVALID** | false: Nazarov 1993 §3.5 excludes every such skeleton, for every ratio $q>1$, every $W$ and every $\lvert S\rvert<\infty$ (fixes 2–4) |
-| Cor L$_d$ (bounded total degree $d$) | VALID | $d=1$ is known (Nazarov); for $d\ge2$ Nazarov's hypothesis fails and the result appears new; constant $16\cdot9^d$ can be $9^d$ (fix 10) |
+| Theorem L (all $F$, $\Lambda=\{0,\pm k_j\}$, (L1)+(L2)) | VALID as mathematics; **NOT NEW** | (ii) follows from Cor A.3 and the nested-interval lemma (§2.2), with no (L2) and for every $\lvert S\rvert$; it is also a special case of Nazarov 1993 §3.5. Relabel it as known, with a different proof (fix 1) |
+| Remark L.1 and §9/§11 statements that Hadamard skeletons $\{0,\pm k_j\}$ are [open] | **INVALID** | the stated example $k_j=64^j$, $W\le1$ has $\Lambda\subset64\mathbb Z$, so the constructor's own Cor A.3 excludes it. Every Hadamard skeleton is excluded: by §2.2 for ratio $\ge5$, and by Nazarov §3.5 for every ratio $q>1$, every $W$ and every $\lvert S\rvert<\infty$ (fixes 2–4) |
+| Cor L$_d$ (bounded total degree $d$) | VALID; **NOT NEW in substance** | its hypotheses give ratio $\ge32d\ge4d+1$ and $k_1\ge32dW$, so it follows from Cor A.3 and the nested-interval lemma, and the growth condition is superfluous (§2.2; fix 1). It lies outside Nazarov's (3.3)–(3.4) for $d\ge2$. The constant $16\cdot9^d$ can be $9^d$ (fix 10) |
 | (C6) hypercontractivity, as quoted and as used | VALID | none |
-| Cor L.2 | VALID | none |
+| Cor L.2 | VALID WITH FIXES | the main (conditional) statement is correct. The "consequently" clause is vacuous: its growth hypothesis gives periodic gaps, so by Cor A.3 there are no examples at all (§2.2; fix 13) |
 | Remark L.1: the $(35/18)^J$ computation | VALID | none |
 | Prop E | VALID | none |
 | Prop F | VALID WITH FIXES | "$2+$" should be "$3+$" when $R=1$ (immaterial; fix 7) |
 | Lemma 7.2 | VALID | none |
 | §7.3 norm identity | VALID WITH FIXES | write $\lvert F_0\rvert^2$, or require $F_0$ real (fix 8) |
 | Lemma 7.4 (tail lemma) | VALID | label as folklore (fix 11) |
-| Theorem H (no zero divisors) | VALID | none |
+| Theorem H (no zero divisors) | VALID | none required. Optional strengthening: $\mathbb Q$-independence can be replaced by (S1), by lifting through box coordinates (§3.13; fix 15) |
 | Cor H.1, Cor H.2 | VALID | none |
 | §8.2 torus concentration, $\kappa$ | VALID | none |
+| §9 M1 (Q$_{\rm sep}$) as formulated; §9 "integer $k_j$ are already excluded by Cor A.3" | VALID WITH FIXES | M1 includes fast-growing skeletons for which the answer "no" follows from Cor A.3 and §2.2. Add the hypothesis "$Q+c\mathbb Z$ has full measure for every $c$" (necessary by (A1)) or an upper growth bound. The integer clause needs $2W<\gcd$ (fixes 3, 14) |
 
 **Fatal errors: none.** Every proof was checked line by line; every limiting argument closes; every cited theorem is used
 within its hypotheses. The serious problem is a literature omission that makes Theorem L known and makes the stated frontier

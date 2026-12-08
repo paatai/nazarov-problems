@@ -266,4 +266,120 @@ $m=-1,\dots,-M$: the head is a block *adjacent* to the target, of length $M=O(a\
 cost $r^{-M}=e^{O(a\Lambda)}$, no count of head points and no factor $\log\frac1\rho$ per point. (For a general $\Sigma$ the
 head may sit at distance $D\gg ab$ below the target, and $r^{-D}$ is useless.)
 
+---
+
+## 3. P3 (Theorem 2.4 with $64+\varepsilon$) — VALID
+
+**Theorem 3.1.** If $a_k,b_k\to\infty$ and $e^{Ca_kb_k\log(a_kb_k)}\big(\alpha_f(a_k)+\beta_f(b_k)\big)\to0$ with $C>16$, then
+$f\equiv0$. In particular this holds for every $C>64$ (the claim), and for Nazarov's $97$.
+
+*Proof.* Normalize $\|f\|=1$; fix $\eta\in\mathbb R$ and $\eta'>0$ with $16(1+\eta')<C$. Take $E_k$ and $\Sigma_k\subset\mathbb R_-$
+from (R2) ($\lvert E_k\rvert\le a_k$, $\lvert\Sigma_k\rvert\le b_k$, errors $\alpha_f(a_k)$, $\beta_f(b_k)$),
+$\delta_k:=\alpha_f(a_k)+\beta_f(b_k)$. Apply Lemma R to $f^{\langle\eta\rangle}$, $\Sigma_k^{\langle\eta\rangle}$ (Shifts):
+$h_1:=h/\sqrt{K_1}$ has $\|h_1\|\le1$, $\int_F\lvert h_1\rvert^2\le\rho_k^2:=K_2\delta_k/K_1$, $\mu(F)\ge\frac12$, at most
+$n_k\le4(1+\eta')a_k(b_k+\eta^+)$ head positions below $D$, and $c_D(h_1)=(\varepsilon v/K_1)^{1/2}\hat f_{E_k}(\eta)$. By (T1),
+$G(h_1)\le\sqrt2\rho_k^{1/2}=:G_k\le1$ (large $k$). Apply (T3) with the list "head positions, then $D,D+1,\dots$": the target
+has list index $n_k$, so $\lvert c_D(h_1)\rvert\le e^{n_k}(1+L_k)^{n_k}e^{-L_k}$, $L_k:=\log\frac1{G_k}=\frac14\log\frac1{\delta_k}+O(1)$.
+For large $k$, $L_k\ge L_k^0:=\frac C4a_kb_k\log(a_kb_k)-O(1)\ge n_k-1$, and $x\mapsto n\log(1+x)-x$ decreases on $[n-1,\infty)$, so
+$$\log\lvert c_D(h_1)\rvert\le n_k+n_k\log(1+L_k^0)-L_k^0\le a_kb_k\log(a_kb_k)\Big[4(1+\eta')(1+o(1))-\frac C4\Big]\to-\infty ,$$
+using $n_k\le4(1+\eta')a_kb_k(1+\eta^+/b_k)$ and $\log(1+L_k^0)=\log(a_kb_k)+O(\log\log(a_kb_k))$. Then
+$\lvert\hat f_{E_k}(\eta)\rvert\le(4a_kK_1)^{1/2}\lvert c_D(h_1)\rvert\to0$; Lemma U. $\square$
+
+**Bookkeeping of the constant.** The loss is $e^{n\log(ab)(1+o(1))}$ and the gain is $\delta^{\theta_\delta}$, where
+$\theta_\delta$ is the exponent of $\delta$ in the final bound; so the threshold is $(n/ab)/\theta_\delta$. With
+$\mu(F)\ge\frac12$:
+
+| Turán estimate used | head count event | threshold for $C$ |
+|---|---|---|
+| Lemma 2.5 corollary $(4en)^n\sqrt G$, $G\le e\rho^{1/2}$ (Nazarov's text) | $n\le12ab$ | $96$ (Nazarov states $97$) |
+| same | $n\le4(1+\eta')ab$ | $32(1+\eta')$ |
+| Lemma 2.5 in $G$-form, $G\le\sqrt2\rho^{1/2}$ | $n\le12ab$ | $48$ |
+| same | $n\le4(1+\eta')ab$ | $16(1+\eta')$ |
+| Lemma M with $S\le n$ (exponent $\to\frac12$) | $n\le4(1+\eta')ab$ | $16(1+\eta')$ |
+
+So the claimed $64+\varepsilon$ is valid with room to spare. (Nazarov's remark that $97$ can be replaced by $1+\varepsilon$ is
+**not** reconstructed here; it is not among the claims.)
+
+**Where the logarithm enters.** For an arbitrary $\Sigma$ of measure $b$ the lattice points $m\varepsilon v\in\Sigma$ can be
+spread over $[-D,0)$ with $D$ unbounded, e.g. one per dyadic scale; the head then occupies $S\asymp n\asymp ab$ scales, and
+every available estimate — Lemma 2.5 (one factor $\log\frac1G\asymp ab\log(ab)$ per head point) or Lemma M (factor $S\asymp ab$
+per head point) — loses $e^{n\log(ab)}$. Nothing in the hypothesis of P3 controls the geometry of $\Sigma$, so the proof
+keeps the $\log(ab)$ in the exponent.
+
+---
+
+## 4. P4 (polynomially close spectra: $\log\log$) — VALID
+
+**Theorem 4.1.** Let $K\ge0$ be fixed, $a_k,b_k\to\infty$, $\Sigma_k\subset[-b_k(a_kb_k)^K,0)$ measurable, $\lvert\Sigma_k\rvert\le b_k$,
+$\delta_k:=\alpha_f(a_k)+\int_{\mathbb R_-\setminus\Sigma_k}\lvert\hat f\rvert^2$, and
+$\exp\big(C_0a_kb_k\log\log(a_kb_k)\big)\delta_k\to0$ with $C_0>16$. Then $f\equiv0$. In particular for $C_0>1600$ (the claim).
+
+*Proof.* Normalize $\|f\|=1$; fix $\eta\in\mathbb R$ and $\eta'>0$, $\sigma\in(0,1)$, $\vartheta\in(0,0.4]$ with
+$C_0>8(1+\eta')/\theta_\infty$, $\theta_\infty:=\frac{1-\sigma}2-\vartheta$ (possible as $C_0>16$). Take $E_k$ from (R2). The shifted
+set $\Sigma_k^{\langle\eta\rangle}\subset[-T_k,0)$, $T_k:=b_k(a_kb_k)^K+\eta^+$, has measure $\le b_k+\eta^+$. Lemma R gives $h$,
+$h_1=h/\sqrt{K_1}$, $\rho_k^2=K_2\delta_k/K_1$, $\mu(F)\ge\frac12$, $n_k\le4(1+\eta')a_k(b_k+\eta^+)$ head positions, and the target
+position $N:=D=\max\{\lvert m\rvert:m\varepsilon v\in\Sigma_k^{\langle\eta\rangle}\}\le T_k/(\varepsilon v)\le4a_kT_k\le8(a_kb_k)^{K+1}$
+(large $k$). Lemma M with $\eta=\frac12$ (scale ratio; not the shift) and $\nu=\frac12$:
+$$\lvert c_D(h_1)\rvert\le\sqrt2\Big(\frac{88S_k}{\vartheta}\Big)^{n_k}\rho_k^{\theta_k},\qquad S_k\le1+\log_2N\le4+(K+1)\log_2(a_kb_k),
+\qquad\theta_k=(1-\sigma)(\tfrac12-\rho_k^{2\sigma})-\vartheta\to\theta_\infty .$$
+Now $n_k\log(88S_k/\vartheta)\le4(1+\eta')a_kb_k(1+o(1))\big[\log\log(a_kb_k)+O_{K,\vartheta}(1)\big]$, and for large $k$
+$\frac{\theta_k}2\log\frac1{\rho_k^2}\ge\frac{\theta_k}2\big(C_0a_kb_k\log\log(a_kb_k)-O(1)\big)$. Hence
+$$\log\lvert c_D(h_1)\rvert\le a_kb_k\log\log(a_kb_k)\Big[4(1+\eta')-\frac{\theta_kC_0}2+o(1)\Big]\to-\infty ,$$
+so $\lvert\hat f_{E_k}(\eta)\rvert\le(4a_kK_1)^{1/2}\lvert c_D(h_1)\rvert\to0$ ($\log a_k=o(a_kb_k\log\log(a_kb_k))$), and
+$\|f-f_{E_k}\|^2\le\delta_k\to0$; Lemma U. $\square$
+
+**Remark 4.2 (general window).** The same proof shows: if $\Sigma_k\subset[-T_k,0)$ with $T_k\ge b_k$, $\lvert\Sigma_k\rvert\le b_k$ and
+$\exp\big(C_0a_kb_k\log\log(a_kT_k)\big)\delta_k\to0$ with $C_0>16$, then $f\equiv0$ (the scale count is
+$S\le1+\log_2(4aT)$). $T=\mathrm{poly}(ab)$ is P4; $T=\exp((\log ab)^A)$ costs a factor $A$ inside $\log\log$ only through
+$\log S\approx A\log\log(ab)$, i.e. threshold $16A$ for the hypothesis $e^{C_0ab\log\log(ab)}\delta\to0$; arbitrary $T$ gives
+back only $S\le n$ (P3).
+
+**Why the logarithm is (almost) avoided.** The head has $n\asymp ab$ points, but they lie in the window $[0,N)$ with
+$N\le8(ab)^{K+1}$, hence in only $S=O(\log ab)$ dyadic scales relative to the target. Lemma M pays $(C/\kappa_i)^{d_i}$ per
+scale plus $e^{1.6\kappa_i\lambda}$; spreading $\sum\kappa_i\asymp\vartheta$ over the scales costs $(CS/\vartheta)^n=e^{n\log\log(ab)+O(n)}$.
+Lemma 2.5 alone would still pay $\log\frac1\rho\asymp ab\log\log(ab)$ per point, i.e. $e^{n\log(ab)}$, and gives nothing here.
+
+---
+
+## 5. P5 ((L\*) ⇒ Q5) — VALID
+
+**Theorem 5.1.** Assume (L\*) with constants $(C,\vartheta)$: for every $n,N$, every $h\in H^2$ with $\|h\|_2\le1$ and at most
+$n$ nonzero Taylor coefficients below $N$, and every $F\subset\mathbb T$ with $\mu(F)\ge\frac12$ and $\int_F\lvert h\rvert^2\le\rho^2$:
+$\lvert c_N(h)\rvert\le C^n\rho^\vartheta$. Then Q5 holds with every constant $C_Q>8\log\max(C,1)/\vartheta$.
+
+*Proof.* Enlarging $C$ weakens (L\*), so assume $C\ge1$. Let $a_k,b_k\to\infty$ with
+$e^{C_Qa_kb_k}\delta_k\to0$, $\delta_k:=\alpha_f(a_k)+\beta_f(b_k)$; normalize $\|f\|=1$; fix $\eta\in\mathbb R$ and $\eta'>0$ with
+$8(1+\eta')\log C/\vartheta<C_Q$. Exactly as in §3, Lemma R (applied to $f^{\langle\eta\rangle}$, $\Sigma_k^{\langle\eta\rangle}$) gives
+$h_1=h/\sqrt{K_1}$ with $\|h_1\|\le1$, at most $n_k\le4(1+\eta')a_k(b_k+\eta^+)$ nonzero coefficients below $N:=D$, $\mu(F)\ge\frac12$,
+$\int_F\lvert h_1\rvert^2\le\rho_k^2:=K_2\delta_k/K_1$ and $c_D(h_1)=(\varepsilon v/K_1)^{1/2}\hat f_{E_k}(\eta)$. By (L\*),
+$\lvert c_D(h_1)\rvert\le C^{n_k}\rho_k^\vartheta$, so
+$$\log\lvert\hat f_{E_k}(\eta)\rvert\le O(\log a_k)+4(1+\eta')a_k(b_k+\eta^+)\log C-\tfrac\vartheta2C_Qa_kb_k+O(1)\to-\infty .$$
+Lemma U gives $f=0$. $\square$
+
+*Remarks.* (i) The reduction needs (L\*) only in the form produced by Lemma R (smallness in $L^2(F)$, $\mu(F)\ge\frac12$, at most
+$n\le4(1+\eta')ab$ head positions anywhere below the target); the $G$-form (L\*$_G$) also suffices, via (T1)
+($G(h_1)\le\sqrt2\rho_k^{1/2}$), with threshold $16(1+\eta')\log C/\vartheta$. (ii) With P1: (L\*) can hold only if
+$8\log\max(C,1)/\vartheta\ge\pi$. (iii) Necessarily $\vartheta\le\frac12$ in (L\*) ($n=0$, $h$ outer with $\lvert h\rvert=\rho$ on
+an arc $F$ of measure $\frac12$ and $\lvert h\rvert=1$ elsewhere, normalized: $\lvert h(0)\rvert=G(h)\asymp\rho^{1/2}$).
+(iv) In Lemma-M language, (L\*) says that the factor $S^n$ (scale count) can be replaced by $C^n$ uniformly in the head
+geometry; P2 (adjacent block, Lemma A) and P4 ($S=O(\log ab)$) are the two cases settled here.
+
+---
+
+## 6. Summary: where the logarithm enters, and why each hypothesis avoids it
+
+After periodization (Lemma R) every claim is a bound for the target coefficient $c_D(h)$ of an $h\in H^2$, $\|h\|\le1$, small
+($\le\rho$ in $L^2$) on a set of measure $\ge\frac12$, with a head of $n\le4(1+\eta')ab$ positions in $[0,D)$, $\rho^2\asymp\delta$.
+
+| Situation | head geometry | estimate | loss | final exponent |
+|---|---|---|---|---|
+| P2: $\Sigma=[-\Lambda,0)$ | full block $[0,M)$, $M\le4a\Lambda$, adjacent to target | Lemma A | $r^{-M}=e^{O(a\Lambda)}$ | $a\Lambda$: log-free, $C>32$ ($>16$) |
+| P4: $\Sigma\subset[-b(ab)^K,0)$ | $n$ points in $[0,8(ab)^{K+1})$: $S=O(\log ab)$ scales | Lemma M | $(CS/\vartheta)^n$ | $ab\log\log(ab)$, $C_0>16$ |
+| P3: $\Sigma$ arbitrary | $n$ points anywhere, $S\le n$ scales | Lemma 2.5 ($G$-form) or Lemma M | $(C\log\frac1\rho)^n$ or $(Cn)^n$ | $ab\log(ab)$, $C>16$ |
+| P5: (L\*) | arbitrary | (L\*) | $C^n$ | $ab$: Q5 |
+
+The passage from distribution hypotheses to sets uses only (R1)–(R3); the random periodization is used only through (PA)–(PD)
+and Markov's inequality (Lemma R); the only place where the geometry of $\Sigma$ matters is the position set
+$\{D+m:m\in\mathfrak M_1\}$ of the head, and the logarithm is exactly the cost of a head spread over many scales.
+
 <!-- APPEND -->

@@ -1,0 +1,50 @@
+--- F = arc, measure 1/2 ---
+dense block [0,N)            n=  2 N=   2 S(1/2)= 1 rho=1e-03 primal=4.324e-01 dual=4.324e-01 | A=3.06e+00 Naz=5.57e+00 M=9.58e+04 | all bounds hold: True
+dense block [0,N)            n=  4 N=   4 S(1/2)= 2 rho=1e-03 primal=6.201e-01 dual=6.201e-01 | A=7.06e+00 Naz=6.95e+02 M=7.42e+10 | all bounds hold: True
+dense block [0,N)            n=  8 N=   8 S(1/2)= 3 rho=1e-03 primal=6.702e-01 dual=6.702e-01 | A=1.17e+01 Naz=1.08e+07 M=7.13e+22 | all bounds hold: True
+dense block [0,N)            n= 16 N=  16 S(1/2)= 4 rho=1e-03 primal=6.882e-01 dual=6.882e-01 | A=1.76e+01 Naz=2.61e+15 M=2.56e+47 | all bounds hold: True
+dyadic N-k_j=2^j             n=  2 N=   8 S(1/2)= 1 rho=1e-03 primal=1.501e-01 dual=1.501e-01 | A=1.17e+01 Naz=5.57e+00 M=9.58e+04 | all bounds hold: True
+dyadic N-k_j=2^j             n=  4 N=  32 S(1/2)= 2 rho=1e-03 primal=1.514e-01 dual=1.514e-01 | A=2.57e+01 Naz=6.95e+02 M=7.42e+10 | all bounds hold: True
+dyadic N-k_j=2^j             n=  6 N= 128 S(1/2)= 3 rho=1e-03 primal=1.515e-01 dual=1.515e-01 | A=5.24e+01 Naz=8.66e+04 M=1.64e+17 | all bounds hold: True
+single scale k_j<=N/2        n=  2 N= 128 S(1/2)= 1 rho=1e-03 primal=4.339e-02 dual=4.339e-02 | A=5.24e+01 Naz=5.57e+00 M=9.58e+04 | all bounds hold: True
+single scale k_j<=N/2        n=  4 N= 128 S(1/2)= 1 rho=1e-03 primal=4.340e-02 dual=4.340e-02 | A=5.24e+01 Naz=6.95e+02 M=4.64e+09 | all bounds hold: True
+single scale k_j<=N/2        n=  6 N= 128 S(1/2)= 1 rho=1e-03 primal=4.341e-02 dual=4.341e-02 | A=5.24e+01 Naz=8.66e+04 M=2.24e+14 | all bounds hold: True
+random sparse                n=  3 N= 200 S(1/2)= 2 rho=1e-03 primal=4.342e-02 dual=4.342e-02 | A=6.57e+01 Naz=6.22e+01 M=1.69e+08 | all bounds hold: True
+random sparse                n=  6 N= 200 S(1/2)= 3 rho=1e-03 primal=4.354e-02 dual=4.354e-02 | A=6.57e+01 Naz=8.66e+04 M=1.64e+17 | all bounds hold: True
+dense block [0,N)            n=  2 N=   2 S(1/2)= 1 rho=1e-06 primal=4.924e-02 dual=4.924e-02 | A=4.31e-01 Naz=5.97e-01 M=1.90e+04 | all bounds hold: True
+dense block [0,N)            n=  4 N=   4 S(1/2)= 2 rho=1e-06 primal=3.024e-01 dual=3.024e-01 | A=3.86e+00 Naz=2.52e+02 M=5.82e+10 | all bounds hold: True
+dense block [0,N)            n=  8 N=   8 S(1/2)= 3 rho=1e-06 primal=5.885e-01 dual=5.885e-01 | A=9.95e+00 Naz=4.50e+07 M=5.59e+22 | all bounds hold: True
+dense block [0,N)            n= 16 N=  16 S(1/2)= 4 rho=1e-06 primal=6.537e-01 dual=6.537e-01 | A=1.65e+01 Naz=1.43e+18 M=2.01e+47 | all bounds hold: True
+dyadic N-k_j=2^j             n=  2 N=   8 S(1/2)= 1 rho=1e-06 primal=1.346e-02 dual=1.346e-02 | A=9.95e+00 Naz=5.97e-01 M=1.90e+04 | all bounds hold: True
+dyadic N-k_j=2^j             n=  4 N=  32 S(1/2)= 2 rho=1e-06 primal=1.770e-02 dual=1.770e-02 | A=2.49e+01 Naz=2.52e+02 M=5.82e+10 | all bounds hold: True
+dyadic N-k_j=2^j             n=  6 N= 128 S(1/2)= 3 rho=1e-06 primal=1.777e-02 dual=1.777e-02 | A=5.20e+01 Naz=1.07e+05 M=1.28e+17 | all bounds hold: True
+single scale k_j<=N/2        n=  2 N= 128 S(1/2)= 1 rho=1e-06 primal=1.254e-03 dual=1.254e-03 | A=5.20e+01 Naz=5.97e-01 M=1.90e+04 | all bounds hold: True
+single scale k_j<=N/2        n=  4 N= 128 S(1/2)= 1 rho=1e-06 primal=1.255e-03 dual=1.255e-03 | A=5.20e+01 Naz=2.52e+02 M=3.64e+09 | all bounds hold: True
+single scale k_j<=N/2        n=  6 N= 128 S(1/2)= 1 rho=1e-06 primal=1.255e-03 dual=1.255e-03 | A=5.20e+01 Naz=1.07e+05 M=1.76e+14 | all bounds hold: True
+random sparse                n=  3 N= 200 S(1/2)= 2 rho=1e-06 primal=1.255e-03 dual=1.255e-03 | A=6.54e+01 Naz=1.23e+01 M=6.68e+07 | all bounds hold: True
+random sparse                n=  6 N= 200 S(1/2)= 3 rho=1e-06 primal=1.275e-03 dual=1.275e-03 | A=6.54e+01 Naz=1.07e+05 M=1.28e+17 | all bounds hold: True
+--- F = 8 arcs, measure 1/2 ---
+dense block [0,N)            n=  2 N=   2 S(1/2)= 1 rho=1e-03 primal=3.482e-02 dual=3.482e-02 | A=3.06e+00 Naz=5.57e+00 M=9.58e+04 | all bounds hold: True
+dense block [0,N)            n=  4 N=   4 S(1/2)= 2 rho=1e-03 primal=3.482e-02 dual=3.482e-02 | A=7.06e+00 Naz=6.95e+02 M=7.42e+10 | all bounds hold: True
+dense block [0,N)            n=  8 N=   8 S(1/2)= 3 rho=1e-03 primal=1.589e-01 dual=1.589e-01 | A=1.17e+01 Naz=1.08e+07 M=7.13e+22 | all bounds hold: True
+dense block [0,N)            n= 16 N=  16 S(1/2)= 4 rho=1e-03 primal=3.723e-01 dual=3.723e-01 | A=1.76e+01 Naz=2.61e+15 M=2.56e+47 | all bounds hold: True
+dyadic N-k_j=2^j             n=  2 N=   8 S(1/2)= 1 rho=1e-03 primal=3.482e-02 dual=3.482e-02 | A=1.17e+01 Naz=5.57e+00 M=9.58e+04 | all bounds hold: True
+dyadic N-k_j=2^j             n=  4 N=  32 S(1/2)= 2 rho=1e-03 primal=3.723e-01 dual=3.723e-01 | A=2.57e+01 Naz=6.95e+02 M=7.42e+10 | all bounds hold: True
+dyadic N-k_j=2^j             n=  6 N= 128 S(1/2)= 3 rho=1e-03 primal=5.117e-01 dual=5.117e-01 | A=5.24e+01 Naz=8.66e+04 M=1.64e+17 | all bounds hold: True
+single scale k_j<=N/2        n=  2 N= 128 S(1/2)= 1 rho=1e-03 primal=3.558e-02 dual=3.558e-02 | A=5.24e+01 Naz=5.57e+00 M=9.58e+04 | all bounds hold: True
+single scale k_j<=N/2        n=  4 N= 128 S(1/2)= 1 rho=1e-03 primal=3.558e-02 dual=3.558e-02 | A=5.24e+01 Naz=6.95e+02 M=4.64e+09 | all bounds hold: True
+single scale k_j<=N/2        n=  6 N= 128 S(1/2)= 1 rho=1e-03 primal=3.558e-02 dual=3.558e-02 | A=5.24e+01 Naz=8.66e+04 M=2.24e+14 | all bounds hold: True
+random sparse                n=  3 N= 200 S(1/2)= 2 rho=1e-03 primal=3.482e-02 dual=3.482e-02 | A=6.57e+01 Naz=6.22e+01 M=1.69e+08 | all bounds hold: True
+random sparse                n=  6 N= 200 S(1/2)= 3 rho=1e-03 primal=3.482e-02 dual=3.482e-02 | A=6.57e+01 Naz=8.66e+04 M=1.64e+17 | all bounds hold: True
+dense block [0,N)            n=  2 N=   2 S(1/2)= 1 rho=1e-06 primal=5.159e-04 dual=5.160e-04 | A=4.31e-01 Naz=5.97e-01 M=1.90e+04 | all bounds hold: True
+dense block [0,N)            n=  4 N=   4 S(1/2)= 2 rho=1e-06 primal=5.159e-04 dual=5.159e-04 | A=3.86e+00 Naz=2.52e+02 M=5.82e+10 | all bounds hold: True
+dense block [0,N)            n=  8 N=   8 S(1/2)= 3 rho=1e-06 primal=4.398e-03 dual=4.399e-03 | A=9.95e+00 Naz=4.50e+07 M=5.59e+22 | all bounds hold: True
+dense block [0,N)            n= 16 N=  16 S(1/2)= 4 rho=1e-06 primal=2.134e-02 dual=2.134e-02 | A=1.65e+01 Naz=1.43e+18 M=2.01e+47 | all bounds hold: True
+dyadic N-k_j=2^j             n=  2 N=   8 S(1/2)= 1 rho=1e-06 primal=5.159e-04 dual=5.160e-04 | A=9.95e+00 Naz=5.97e-01 M=1.90e+04 | all bounds hold: True
+dyadic N-k_j=2^j             n=  4 N=  32 S(1/2)= 2 rho=1e-06 primal=2.134e-02 dual=2.134e-02 | A=2.49e+01 Naz=2.52e+02 M=5.82e+10 | all bounds hold: True
+dyadic N-k_j=2^j             n=  6 N= 128 S(1/2)= 3 rho=1e-06 primal=6.706e-02 dual=6.707e-02 | A=5.20e+01 Naz=1.07e+05 M=1.28e+17 | all bounds hold: True
+single scale k_j<=N/2        n=  2 N= 128 S(1/2)= 1 rho=1e-06 primal=5.496e-04 dual=5.497e-04 | A=5.20e+01 Naz=5.97e-01 M=1.90e+04 | all bounds hold: True
+single scale k_j<=N/2        n=  4 N= 128 S(1/2)= 1 rho=1e-06 primal=5.496e-04 dual=5.496e-04 | A=5.20e+01 Naz=2.52e+02 M=3.64e+09 | all bounds hold: True
+single scale k_j<=N/2        n=  6 N= 128 S(1/2)= 1 rho=1e-06 primal=5.496e-04 dual=5.496e-04 | A=5.20e+01 Naz=1.07e+05 M=1.76e+14 | all bounds hold: True
+random sparse                n=  3 N= 200 S(1/2)= 2 rho=1e-06 primal=5.159e-04 dual=5.159e-04 | A=6.54e+01 Naz=1.23e+01 M=6.68e+07 | all bounds hold: True
+random sparse                n=  6 N= 200 S(1/2)= 3 rho=1e-06 primal=5.158e-04 dual=5.158e-04 | A=6.54e+01 Naz=1.07e+05 M=1.28e+17 | all bounds hold: True

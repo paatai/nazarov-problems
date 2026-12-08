@@ -1,0 +1,11 @@
+b, e^{pi ab}(alpha+beta) on a=2b, times b, 3/(4pi)= 0.23873241
+1 0.2230723863 0.2230723863
+2 0.1171207976 0.2342415951
+4 0.05939058686 0.2375623474
+8 0.02980458446 0.2384366757
+16 0.01491614212 0.2386582739
+32 0.007459808328 0.2387138665
+C slightly above pi: e^{C ab}(alpha+beta) minimized over a for fixed b (should grow):
+C=3.2987 b=2 min_a value=0.391746 at a=4.0600000000000005
+C=3.2987 b=4 min_a value=8.83003 at a=8.04
+C=3.2987 b=8 min_a value=1.60802e+7 at a=16.0

@@ -11,9 +11,11 @@ Sections:
   7  torus concentration (Section 8.2) by Monte Carlo
   8  Theorem L Step 3 identities with J = 2 (three levels), trapezoid rule exact for band-limited integrands
   9  Nazarov's dyadic condition D(Sigma) for {0,+-k_j} (bounded) and for Lambda^[2] (unbounded)
+ 10  periodic gaps by nested intervals (Hadamard, degree 2, fast Riesz skeleton), exact rationals
 """
 import itertools
 import math
+from fractions import Fraction
 
 import mpmath as mp
 import numpy as np
@@ -354,3 +356,51 @@ for j, kj in enumerate(kd2, start=1):
     peaks.append(round(float(max(prof2[kb - 2:kb + 1])), 1))
 print("Lambda^[2] (d=2, k_{j+1} >= 64(sum k_i + 1)), W=1: max |Sigma cap I_k| near k_J for J=1..8:", peaks,
       "(grows like 2(2J-1)W: (3.3) fails)")
+
+
+# ---------------------------------------------------------------- 10
+sec("10. Periodic gaps by nested intervals (exact rational arithmetic): P with PW + sup_Lambda ||P lambda|| <= 1/4")
+
+
+def dist_z(x):
+    return abs(x - round(x))
+
+
+def nested_P(ks, eps, W):
+    """Closed intervals [(m-e)/k, (m+e)/k] nested inside (0, 1/(8W)]; returns P (left end) or None."""
+    lo, hi = Fraction(0), Fraction(1, 8) / W
+    for k, e in zip(ks, eps):
+        m = math.ceil(lo * k + e)
+        if (m + e) / k > hi:
+            return None
+        lo, hi = (m - e) / k, (m + e) / k
+    return lo
+
+
+def generic_seq(J, ratio_fn, k1, den=997):
+    ks = [k1]
+    for j in range(1, J):
+        ks.append(ratio_fn(j) * ks[-1] + Fraction(int(rng.integers(1, den)), den))
+    return ks
+
+
+W = Fraction(1)
+cases = []
+ks = generic_seq(40, lambda j: 5, Fraction(9) + Fraction(1, 3))
+P = nested_P(ks, [Fraction(1, 8)] * len(ks), W)
+lam = [0] + [s * k for k in ks for s in (1, -1)]
+cases.append(("{0,+-k_j}, ratio 5, k_1=9.33, J=40", P, max(dist_z(P * x) for x in lam)))
+ks = generic_seq(20, lambda j: 9, Fraction(9) + Fraction(1, 7))
+P = nested_P(ks, [Fraction(1, 16)] * len(ks), W)
+base = [0] + [s * k for k in ks for s in (1, -1)]
+lam = {a_ + b_ for a_ in base for b_ in base}
+cases.append(("Lambda^[2], ratio 9, k_1=9.14, J=20", P, max(dist_z(P * x) for x in lam)))
+ks = generic_seq(9, lambda j: 2 ** (j + 2) + 1, Fraction(9) + Fraction(1, 11))
+eps = [Fraction(1, 2 ** (j + 3)) for j in range(1, 10)]
+P = nested_P(ks, eps, W)
+lam = [sum(m * k for m, k in zip(ms, ks)) for ms in itertools.product((-1, 0, 1), repeat=len(ks))]
+cases.append(("Riesz A_j=1, k_{j+1}=(2^{j+2}+1)k_j+r_j, J=9 (3^9 points)", P, max(dist_z(P * x) for x in lam)))
+for name, P, mx in cases:
+    print("%-58s P=%.6g  PW=%.4f  max||P lambda||=%.4f  -> sup_Q ||Pq|| <= %.4f < 1/2" % (
+        name, float(P), float(P * W), float(mx), float(mx + P * W)))
+print("k_j=64^j, W<=1: Lambda in 64Z, Q in 64Z+[-1,1]; Cor A.3 applies with c=64, b=1 directly")
