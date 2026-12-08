@@ -94,7 +94,7 @@ if __name__ == "__main__":
     tgrid = TWO_PI * np.arange(Mc) / Mc
     Egrid = in_E(tgrid)
     chit = np.imag(H1)                         # conjugate function chi~ on the grid
-    for w in [0.8, 1.2, 2.0]:
+    for w in [0.8, 1.2, 2.0, 4.0, 8.0]:
         b = beta_E(sE, w)
         P = np.sum(b > 1) / NS
         b2 = beta_E(sE[::64], w, nodes=1024)

@@ -23,7 +23,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 ## Papers in progress
 - wat-conjecture (N166, N228): paper drafted (19:08 PT; 12 pp.); paper audit 1 (19:41 PT): PASS WITH FIXES (all proofs and the 13 beyond-list
   items correct; 12 citation/presentation fixes incl. NS attributions, Folland Thm 2.33, [Sh10] page, \texorpdfstring heading); audit 2
-  (bc-15218b9d…) running.
+  (19:44 PT): PASS WITH FIXES (Theorem A re-derived, no gap; M1 Ex. 7.5 proof sentence; C1–C4 NS attributions). Revision 1 by the writer: running.
 - small-order-argument (N061): SOLVED; paper FINAL.
 - burgers-continuity (N171): SOLVED; paper FINAL.
 - triangle-dissection (W001-Q2 / N230): no new admissible n; certified finite impossibility results (side 7, 11; heptiamonds); PAUSED.

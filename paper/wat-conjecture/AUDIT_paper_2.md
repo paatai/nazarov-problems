@@ -15,13 +15,22 @@ Audited files, as found on 2026-12-08 (md5 values match `STATUS.md`):
 - `main.pdf` d29c7ab1d52c2e3bf102b13ecca8d554;
 - `STATUS.md` b4fdc94134bd436f731aa4d060861409.
 
-Numbering below is the compiled numbering of `main.pdf`. Line numbers refer to `main.tex`.
+Numbering below is the compiled numbering of `main.pdf`. Line numbers refer to `main.tex`. References are named by their labels
+in the PDF:
+- [Sh1] Shapiro's 1993 book, [Sh2] his 2007 paper, [Sh3] his 2010 survey, [Sh4] his 2012 notes;
+- [AK1] the 2019 journal paper of Abi-Khuzam, [AK2] his 2019 preprint;
+- [Shy] Shayya 2011.
+
+The LaTeX keys (`Sh07`, `Sh10`, `AK19`, ...) appear only inside replacement texts.
 
 ---------------------------------------------------------------------------------------------------------------------------
 
 ## 1. Required fixes
 
-Exact texts are LaTeX as it should appear in `main.tex`. "Replace A with B" means a verbatim substitution at the stated line.
+Exact texts are LaTeX as it should appear in `main.tex`. "Replace A with B" means a verbatim substitution at the stated line;
+each A occurs exactly once in `main.tex`. I applied all required and optional replacements together to a /tmp copy. Three
+pdflatex passes give no errors, no warnings and 12 pages, with the same three underfull boxes in the bibliography; P1 removes
+the hyperref warnings.
 
 ### 1.1 Mathematical
 
@@ -165,7 +174,7 @@ Each item was checked line by line. All are fully proved, except the side claim 
 | 6 | Remark 7.4 | Proved. |
 | 7 | Example 7.5 | β ≥ 2^{k−1}/k², β ≡ ∞, \(E_{fin}=\emptyset\), \(\lambda_0\le Cm\) and exponential decay: all proved. "Blaschke product" is not proved; see **M1**. |
 | 8 | Remark 4.6, written proofs | Proved. In (a), the analytic continuation gives a bounded φ′ on the segment. In (b), Nevanlinna-class radial limits come from (F1) and (F3). In (c), I checked \(\lvert\zeta-z_n\rvert\le2\lvert\zeta-rz_n\rvert\), which gives β ≤ 8Σ, and the integrability of \(\Sigma^a\) for a < 1/2. In (a), the reference to [NS, Corollary 2.4] needs **C1**. |
-| 9 | Proposition 8.1 | Proved. |Θ| < 1 because Θ(w) is the multiplier at the attracting fixed point of a non-automorphism. If Θ were inner, then {Θ = 1} would be null by (F3), the Poisson integral of σ would have nontangential limit 0 a.e., σ would be singular, and this contradicts σ ≪ m. |
+| 9 | Proposition 8.1 | Proved. The bound \(\lvert\Theta\rvert<1\) holds because Θ(w) is the multiplier at the attracting fixed point of a non-automorphism. If Θ were inner, then {Θ = 1} would be null by (F3), the Poisson integral of σ would have nontangential limit 0 a.e., σ would be singular, and this contradicts σ ≪ m. |
 | 10 | Lemma 4.4, covering constant d/4 | Correct (\(\arcsin x\le\pi x/2\)). |
 | 11 | Lemma 5.2, explicit construction | Correct (see §2). |
 | 12 | §9 | Correct. For d = 1 the half-spaces of lattice points are exactly {ξ > 0} and {ξ < 0}; the reduction to Proposition 6.2 is right (optional P2 for the sign of ν). \(\varphi_t(z)=z(z+t)/(1+tz)\) has \(c_n=t^n\). "The averaged bounds of [Shy, AK1, AK2] have constants depending only on φ(0)" is supported by all three papers (§4). |
@@ -246,9 +255,9 @@ The script is `code_audit2/audit2_checks.py`. It runs single-threaded, and its o
 | A. \(S_w\): \(c_n=e^{-nw}L_n^{(-1)}(2nw)\), 60 vs 120 digits; FFT at n = 400 | values for w = 1, 1.9, 2, 2.1, 3; \(n^{1/3}\lvert c_n\rvert\approx0.56\) at w = 2; FFT agreement 4e−15 | all values agree to the quoted digits; 0.564; FFT agreement ≤ 3.7e−15 |
 | B. Table rows, \(\sqrt n\lvert c_n\rvert\), n = 250…4000 | automorphism 0.19–0.72; \(S_1\) 0.026–0.73 | 0.192–0.717; 0.026–0.732 |
 | C. Remark 5.5(i), √ε × window-average density | 1.177, 1.268, 1.301, 1.311 → 1.316 | 1.1770, 1.2680, 1.3005, 1.3111; limit 2/√(2κ) = 1.3161 |
-| D. Lemmas 5.1–5.3 on an explicit lens for \(S_1\) at \(e^{i\pi/3}\) (β = 2) | J > c, ψ maps the lens into 𝔻, Λ maps 𝔻 into G, constant ≥ density | min J = 1.687 > 1.5; margin 0.687; inf J → 2 on shrinking lenses; \(\varphi'/(\bar\zeta\varphi)=\beta\) to 1e−15; round trip 1e−14; C = 3.849 ≥ 1.1926 |
+| D. Lemmas 5.1–5.3 on an explicit lens for \(S_1\) at \(e^{i\pi/3}\) (β = 2) | J > c, ψ maps the lens into 𝔻, Λ maps 𝔻 into G, constant ≥ density | min J = 1.687 > 1.5; min of \((\lvert z\rvert-\lvert S_1(z)\rvert)/(1-\lvert z\rvert)\) = 0.687 > 0; inf J → 2 on shrinking lenses; \(\varphi'/(\bar\zeta\varphi)=\beta\) to 1e−15; round trip 1e−14; C = 3.849 ≥ 1.1926 |
 | E. Proposition 8.1(b), \(\varphi=M_{0.6}(z^2M_{0.3}(z))\) | agreement 5e−10 (n ≤ 80); max \(\lvert\Theta\rvert\) = 0.757 | 8.4e−14; 0.7573 |
-| F. Proposition 7.1 for \(S_3\) | \(\lvert c_n\rvert\le r^0q^n\) | sampled min J = 1.46 > c = 1.4 on 0.9 ≤ \(\lvert z\rvert\) < 1; bound holds at all tested n, r |
+| F. Proposition 7.1 for \(S_3\) | the case k = 0: \(\lvert c_n\rvert\le q^n\) | sampled min J = 1.46 > c = 1.4 on 0.9 ≤ \(\lvert z\rvert\) < 1; bound holds at all tested n, r |
 | G. Appendix A, \(\max_{\lvert z\rvert=0.8}\lvert G\rvert\) | 0.736 | 0.7360; sampled \(\lvert G\rvert/\lvert z\rvert\) < 1 on the annulus |
 
 ---------------------------------------------------------------------------------------------------------------------------
@@ -258,7 +267,7 @@ The script is `code_audit2/audit2_checks.py`. It runs single-threaded, and its o
 Files: `targets/wat-conjecture/AUDIT.md`, `constructor_A.md`, `audit_hostile.md`, `blind_reconstruction.md`.
 
 **Verified verdict.** The coordinator records the main theorem as VERIFIED (hostile audit and blind reconstruction): N166 SOLVED,
-N228 SOLVED (case k = 0), and rates open. Required wording fixes R1–R4, with R2 recommended.
+N228 SOLVED (case k = 0), and rates open. The verified audits required wording fixes R1, R3 and R4, and recommended R2.
 
 **The paper's claims match this verdict.**
 - Theorem A and Corollary B are proved; "rotations are the only exceptions".
@@ -293,8 +302,9 @@ N228 SOLVED (case k = 0), and rates open. Required wording fixes R1–R4, with R
   AI-lab names. The only hits are in the prescribed acknowledgment sentence; there were otherwise only false positives inside
   ordinary words.
 - **Clean build.** pdflatex was run three times in a /tmp copy. There are no errors, no undefined references or citations, and no
-  overfull boxes. The underfull boxes are at lines 1117, 2035 and 1242 of the log, as stated in `STATUS.md`. The three hyperref
-  warnings of P1 are harmless. The text of the rebuilt PDF is identical to that of the committed `main.pdf`.
+  overfull boxes. There are three underfull boxes, with badness 1117, 2035 and 1242, as stated in `STATUS.md`; they are in
+  bibliography entries (`main.tex` lines 527–528, 539–540 and 593–594). The three hyperref warnings of P1 are harmless. The
+  text of the rebuilt PDF is identical to that of the committed `main.pdf`.
 - **md5 values.** All match `STATUS.md` (see the header).
 - **This audit.** It wrote only this file and `code_audit2/` (24 KB, single-threaded). Third-party sources stayed in /tmp. No git
   write command was run, and the other paper audit was not read.
