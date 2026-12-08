@@ -312,3 +312,62 @@ $A_1,A_2$ agree with directly summed series (12 digits at $\beta=0.5$).
 
 **Verdict H3: VALID.** Nothing needed to change.
 
+## 5. H4 (families of N-periodic configurations) — reconstruction
+
+**Set-up.** Let $U:=\{(x,y)\in\mathbb R^{2N}:|x_r|<\frac14,\ |y_r|<\frac12\}$. For $(x,y)\in U$ put
+$q_r:=r+x_r$, $w_r:=1+y_r>0$ ($r=0,\dots,N-1$) and $\nu_{x,y}:=\sum_{r}w_r\sum_{m\in\mathbb Z}\delta_{q_r+Nm}$; this is the
+configuration $p_i=i+x_{i\bmod N}$, $w_i=1+y_{i\bmod N}$. The points $q_r+Nm$ are distinct and in increasing order,
+$\Lambda<\infty$, and Lemma 6 applies. As in §4 (Lemma 5(ii) on each sublattice),
+$$E_r(x,y):=\lim_{R\to\infty}E_R(q_r)=\sum_{\sigma=0}^{N-1}(1+y_\sigma)\,S_N(r-\sigma+x_r-x_\sigma),$$
+and $E$ is $N$-periodic along the configuration. By Lemma 6, $\nu_{x,y}$ is 1D-reflectionless iff
+$$F(x,y):=\big(E_r(x,y)-E_0(x,y)\big)_{r=1}^{N-1}=0 .$$
+For $\sigma\ne r$ the argument $r-\sigma+x_r-x_\sigma$ stays in a compact subset of $\mathbb R\setminus N\mathbb Z$ (it lies
+within $\frac12$ of $r-\sigma\in\{\pm1,\dots,\pm(N-1)\}$), and the $\sigma=r$ term is $(1+y_r)S_N(0)=0$. By Lemma 5(iii),
+$F$ is real-analytic on $U$ (polynomial in $y$, analytic in $x$).
+
+**Jacobian at $0$.** Since $S_N$ is odd and $N$-periodic, $S_N'$ is even and $N$-periodic. With
+$\omega_j:=e^{2\pi ij/N}$ and $v_j:=(\omega_j^r)_{r}$:
+* $J_y:=\big(\partial_{y_\sigma}E_r(0)\big)=\big(S_N(r-\sigma)\big)_{r,\sigma}$ is a real antisymmetric circulant with
+  $J_yv_j=\lambda^y_jv_j$, $\lambda^y_j=\sum_{u=0}^{N-1}S_N(u)\omega_j^{-u}=-i\sum_{u=1}^{N-1}S_N(u)\sin(2\pi ju/N)$.
+* $J_x:=\big(\partial_{x_\rho}E_r(0)\big)$, with $\partial_{x_\rho}E_r(0)=\delta_{r\rho}\sum_{\sigma\ne r}S_N'(r-\sigma)-(1-\delta_{r\rho})S_N'(r-\rho)$,
+  is a real symmetric circulant with $J_xv_j=\lambda^x_jv_j$,
+  $\lambda^x_j=\sum_{u=1}^{N-1}S_N'(u)\big(1-\omega_j^{-u}\big)=\sum_{u=1}^{N-1}S_N'(u)\big(1-\cos\tfrac{2\pi ju}N\big)$
+  (the sine part cancels because $S_N'(N-u)=S_N'(u)$).
+
+By Lemma 5(iii), $S_N'(u)<0$ for $u=1,\dots,N-1$, and $1-\cos(2\pi j/N)>0$ for $j\not\equiv0$. So $\lambda^x_0=0$
+and $\lambda^x_j<0$ for $j=1,\dots,N-1$: $\ker J_x=\mathbb R\mathbf 1$ (translations) and
+$\operatorname{Im}J_x=\mathbf 1^\perp$. Let $P(v):=(v_r-v_0)_{r\ge1}$, so $DF(0)=P\circ[J_x\,|\,J_y]$. Restricted to
+$\{v:v_0=0\}$, $P\circ J_x$ is injective: $PJ_xv=0$ forces $J_xv\in\mathbb R\mathbf 1\cap\mathbf 1^\perp=\{0\}$, so
+$v\in\mathbb R\mathbf 1$, and $v_0=0$ gives $v=0$. Hence $\partial F/\partial(x_1,\dots,x_{N-1})(0)$ is an invertible
+$(N-1)\times(N-1)$ matrix.
+
+**Manifold.** By the real-analytic implicit function theorem (e.g. Krantz–Parks, *The Implicit Function Theorem*,
+Thm. 2.3.5; or the holomorphic implicit function theorem applied to the complexification of $F$) there are a
+neighbourhood $U_0\subset U$ of $0$ and a real-analytic map $X$ defined near $0\in\mathbb R^{N+1}$ such that
+$$F^{-1}(0)\cap U_0=\{(x_0,X(x_0,y),y)\}\cap U_0,$$
+a real-analytic embedded submanifold of dimension $2N-(N-1)=N+1$. (For $N=1$ there are no equations and the set is all
+of $U$.)
+
+**Non-AP members for $N\ge3$.** *(i) Which members have AP support.* Near $0$ the support
+$\{i+x_{i\bmod N}:i\in\mathbb Z\}$ has $L+O(1)$ points in $[0,L)$, so an AP $a+h\mathbb Z$ equal to it must have $h=1$; then all
+consecutive gaps $1+x_{r+1}-x_r$ and $1+x_0-x_{N-1}$ equal $1$, i.e. $x=x_0\mathbf 1$. Conversely $x=x_0\mathbf 1$ gives AP
+support. *(ii) The AP members.* For $x=x_0\mathbf 1$, $E_r=\sum_\sigma(1+y_\sigma)S_N(r-\sigma)=(J_y(\mathbf 1+y))_r$ exactly.
+Since $J_y$ is antisymmetric with $J_y\mathbf 1=(\sum_uS_N(u))\mathbf 1=0$, we have $\operatorname{Im}J_y\subset\mathbf 1^\perp$, so
+"$J_y(\mathbf 1+y)\in\mathbb R\mathbf 1$" iff $\mathbf 1+y\in\ker J_y$. *(iii) $\operatorname{rank}J_y\ge2$ for $N\ge3$.* In
+$\sum_{u=1}^{N-1}S_N(u)\sin(2\pi u/N)$ every term is $\ge0$, since $S_N$ and $\sin(2\pi\cdot/N)$ are both $>0$ on $(0,N/2)$
+and both $<0$ on $(N/2,N)$. The term $u=1$ is $>0$ because $1<N/2$. So $\lambda^y_1\ne0$, and
+$\lambda^y_{N-1}=\overline{\lambda^y_1}\ne0$ with $N-1\ne1$. *(iv) Conclusion.* If every point of the manifold near $0$ had
+AP support, then $\mathbf 1+y\in\ker J_y$ for all $y$ in a neighbourhood of $0$ (the $y$-coordinates of the graph are
+free), forcing $\ker J_y=\mathbb R^N$, which contradicts (iii). So arbitrarily close to $0$ the manifold contains
+reflectionless configurations with non-AP support. (Equivalently, the AP members form a linear piece of dimension
+$1+\dim\ker J_y\le N-1<N+1$.) For $N=2$, $S_2(1)=0$, so $J_y=0$ and the manifold is exactly $\{x_0=x_1\}$: the two-weight
+lattices of H2. This is consistent with H2 and shows that "$N\ge3$" is needed.
+
+Numerics: finite-difference Jacobians at $0$ have rank $N-1$ for $N=1,\dots,6$ and $\beta\in\{0.3,0.7\}$; the
+eigenvalues $\lambda^x_j<0$ and $\lambda^y_1\ne0$ ($N\ge3$) are as predicted. A Newton solve with $y=(0,0.01,0)$, $N=3$,
+$\beta=0.5$ gives the reflectionless configuration with gaps $(1.0015139,1.0015139,0.9969723)$ (residual $10^{-31}$), and
+similarly for $N=4$.
+
+**Verdict H4: VALID.** Nothing needed to change. (Of the $N+1$ dimensions, two are the trivial ones: translation
+$x\mapsto x+c\mathbf 1$ and weight scaling.)
+

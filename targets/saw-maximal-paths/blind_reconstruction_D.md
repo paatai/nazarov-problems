@@ -33,8 +33,11 @@ Status of the write-up: in progress (saved incrementally).
   ∂^out A := {y ∈ U(A) : y ~ a for some a ∈ A} is *-connected.
 - (T2) [Timár 2013, Theorem 4, specialised to ℤ²] If K is finite and *-connected, then
   Δ(K) := {y ∈ U(K) : y ≈ k for some k ∈ K} is nn-connected.
-  (Connectivity to infinity is in both cases through nn-paths in the complement. These are the standard ℤ² instances of the
-  quoted statements "outer boundaries of finite connected sets are *-connected, resp. of *-connected sets are connected".)
+  (Connectivity to infinity is in both cases through nn-paths in the complement. Checked against the arXiv version of Timár's
+  paper (arXiv:0711.1713): Lemma 2, "in particular, any finite connected subset of ℤ^d has a *-connected exterior ℤ^d-boundary",
+  where the exterior part consists of boundary vertices starting an infinite path with no vertex in the set; Theorem 4, "in
+  particular, if C ⊂ ℤ^d is finite and *-connected, then the subset of its exterior outer boundary in ℤ^{d*} that is accessible
+  by an infinite path in ℤ^d∖C is ℤ^d-connected". These are exactly (T1) and (T2).)
 
 ## 1. C4 (combinatorial lemma)
 
@@ -299,5 +302,29 @@ so items 2–5 hold for all n ≥ 10^4.
   needed), and C4(a) with bumps only. DKNPS Theorem 1 is not needed (it would only give a q-dependent δ).
 - The constants (1/100, 1/400, 1/1000) are crude; the Monte Carlo in §5 shows the actual fraction of usable bumps is much larger.
 
-<!-- numerics below -->
+---
+
+## 5. Numerics (evidence only; code in `code_blindD/`)
+- `c4_minimal_counterexample.py`: exhaustive enumeration of the §1.3 example: N_12 = 7 < 8 (the 7 walks are listed).
+- `c4_check.py`: (A) staircases with r = 2,…,5 (k = 2r−1 consecutive switches, small-support convention): N_n = 7, 24, 81, 274
+  versus 2^k = 8, 32, 128, 512, i.e. that reading of C4(a) fails in every case (growth ≈ 3.4 per two turns, below 4). (B) 300 random
+  configurations with the §1.1 convention: no violation of C4(a). (C) 200 random straight-line-with-U-turn walks: no violation
+  of C4(b).
+- `ray_detour_sim.py`: the construction of §4.3 at q = 0.99 (the worst q allowed), 20 samples each for n = 2000 and n = 20000:
+  the construction never failed, every clean position gave an admissible bump (asserted in the code), and the number of chosen
+  bumps in the first half was k ≥ 0.22n in all samples (the proof only guarantees n/100). Loop erasure removed almost nothing
+  (mean |ψ| = 20398, mean |LE(ψ)| = 20394 for n = 20000).
+
+## 6. Points a referee should check / possible weak spots
+1. The meaning of "support" in C4(a) (§1.3): the statement is false with the small convention. My proof of C1 only uses bumps
+   whose path parts {i,i+1} are pairwise disjoint, so it is unaffected; an official proof that uses switches at adjacent turns
+   would not be.
+2. (T2) is applied to closed *-clusters K and requires the starting/ending sites of each detour to be in U(K); this is where
+   |C(0)| = ∞ is used (§4.3 (b)); without it (finite C(0)) the detour may not exist, which is why C1 needs the event
+   {0 ↔ ∂B_R} and the separate bound P(0 ↔ ∂B_R, |C(0)| < ∞) ≤ poly(R)λ^R.
+3. Loop erasure: Lemma 4.3 uses only that ψ[0,τ] and ψ[τ+1,end] are disjoint, which Lemma 4.2(ii) gives via the column
+   separation; far-away clusters are excluded by (g1) (item 1 of §4.4).
+4. C3 relies on the exact constant 2 in C2 (Remark (i) of §2); my C2 proof gives any constant < 3.05.
+5. Uniformity: all constants in C1–C2 are uniform in q ∈ [0.99,1) (only p ≤ 0.01 is used); in C3 the threshold n_0 depends on
+   ν through c_Θ.
 
