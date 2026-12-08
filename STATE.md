@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (34, version 2), sqg-gradient-growth (15), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), wat-conjecture (12), weak-boundedness (21), zygmund-exponent (18), zygmund-union (16).
 
 ## Papers in progress
+- hinf-large version 2 (N140 second pass: exponent 2, C ≤ 27.1β^{−2}; real-part sharpness): writer running (bc-8dfd76fd…).
 - semi-one-sided version 2 (N134 second pass: (L*) for arcs/combs; Q5 for interval concentration sets): writer running (bc-2db4f51e…).
 - Problem-sheet sync: DONE (01:26 PT) for N047, N077, N083, N133, N134, N140, N161, N166, N167, N228; all 80 verified problems' sheets current.
 - small-order-argument (N061): SOLVED; paper FINAL.
@@ -157,7 +158,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - hinf-large (N140): constructor B done (02:10 PT; unaudited): exponent 2, C_*(β) ≤ 27.1β^{−2}; real-part form exactly of order β^{−2}
   (lower bound 0.675β^{−2} − 0.451). Blind B (02:38 PT): E1–E4 VALID, even K = π√6 ≈ 7.7 (Euler–Lagrange L² identity; constructor's
   27.09 not reproduced). Hostile B (02:45 PT): Thm B.3 VALID (27.0848 recomputed; credits to Nazarov's L^p functional); exponent 2 new
-  AFAWCT. **VERIFIED (second pass).** Paper version 2 writer: launching.
+  AFAWCT. **VERIFIED (second pass).** Paper version 2 writer (bc-8dfd76fd…): running.
 
 ## Sixteenth wave (launched 20:36 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
 - semi-one-sided (P005-Q5 / N134, semi-one-sided uniqueness without the logarithmic factor): constructor A (22:07 PT; unaudited): Q5 open;
