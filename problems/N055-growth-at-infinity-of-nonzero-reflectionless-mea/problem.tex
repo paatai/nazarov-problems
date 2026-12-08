@@ -140,7 +140,7 @@ and $b$.
 $\eta_*=\min\bigl\{2^{-s}/14,\,\bigl(2^{-2-s}/(\frac14+6\cdot2^{-s}A_s)\bigr)^{1/2}\bigr\}$, with $A_s$ as in (10), so that
 $\eta_*(\frac32)\approx10^{-3}$. If $\mu(\bar B(p,\rho))>0$ and $\mu(\bar B(p,\lambda\rho/2)\setminus\bar B(p,\rho))\le\eta_*\,\mu(\bar B(p,\rho))$,
 then $I_>(p,\lambda\rho/2)\ge D(p,\rho)/(s2^{2s+3}\rho)$ and $D(p,\rho)\le(C_*/\lambda)\,S(p,\lambda\rho/2)$ with $C_*=s(s+1)2^{2s+4}$. The
-constants depend only on $s$, not on $d$ or $\Lambda$. For $s\ge2$ the same conclusions are proved only for fractions that depend on
+constants depend only on $s$, not on $d$ or $\Lambda$. For $s\ge2$ conclusions of the same form are proved only for fractions that depend on
 $D(p,\rho)/\Lambda$: of order $(1+\log_2(\Lambda/D(p,\rho)))^{-1/2}$ at $s=2$ and $(D(p,\rho)/\Lambda)^{(s-2)/s}$ for $s>2$.
 \item[(10)] \emph{Cut lemma.} Let $0<s<2$, $\beta=1-\frac s2$ and $A_s=1+2^{4+s}/\bigl((1-2^{-\beta})(1-2^{-\beta/2})^2\bigr)$ (so
 $A_{3/2}\approx4.1\cdot10^4$). For every finite measure $\nu$ on $\R^d$, with no density bound, every $p\in\R^d$ and every interval $[T_1,T_2]$ of
@@ -165,6 +165,15 @@ $\operatorname{div}K(w)=(d-s-1)|w|^{-s-1}$: in more than $s+1$ directions the fa
 error term, the cross energy between the inner ball and the annulus; it is controlled by the potential bound
 $\int_{\bar B(p,\rho_2/2)}|x-y|^{1-s}\,d\mu(y)\le s\Lambda\rho+\rho^{1-s}\mu(\bar B(p,\rho_2/2))$ for $\rho<|x-p|\le\rho_2/2$, which gives (6).
 (7) iterates the dichotomy: either the annulus is heavy, and the mass grows by the factor $1+\eta$, or it is light, and the density grows.
+In the second pass the coordinates are cut off by a radial profile $\psi(x)=|\mathcal G\cap(|x-p|,\infty)|/|\mathcal G|$ whose transition set
+$\mathcal G$ of radii is chosen by (10), so that the energy of the pairs separated by a sphere $\{|x-p|=t\}$, $t\in\mathcal G$, is controlled by the
+mass of the annulus alone; with $\mathcal G\subset[2\rho,4\rho]$ this removes the dependence on $D/\Lambda$ in (6) and gives (9). For (11) the transition
+set is placed far out, in $[\tau\rho,2\tau\rho]$ with $\lambda\asymp\tau^{2+a}$: if $\mu(\bar B(p,r))<(r/\rho)^a\mu(\bar B(p,\rho))$ for all
+$r\in[2\rho,\lambda\rho/2]$, the cut and cross energies are small compared with the self-energy of $\mu|_{\bar B(p,\rho)}$ (this needs $2a<s-1$; for
+$s>2$ the $\Lambda$-nice cut bound forces $\tau$ to be a power of $\Lambda/D(p,\rho)$, which needs $a<1/s$), so the virial identity gives
+$I_>(p,\lambda\rho/2)\gtrsim D(p,\rho)/(\tau^{2+a}\rho)$, and a layer-cake estimate shows that the density then exceeds $D(p,\rho)$ before radius
+$\lambda\rho\Lambda/D(p,\rho)$. Iterating (11) gives (8)(i); since $\Lambda/D(p,t_i)$ grows at most polynomially in $t_i$ along the sequence, the
+iteration also gives (8)(ii), at the price of the exponent $b=a/(1+s-a)$ for $s<2$.
 
 \emph{Credit.} That $\mu(\R^d)=\infty$ for $\mu\ne0$ is known; it follows at once from \cite[Proposition~10.2]{JN19}, whose proof (the
 trace identity for reflectionless measures of finite energy) is the model for (1). (1) for nice measures with a gap and a far field, which needs no
@@ -172,18 +181,22 @@ energy assumption, and (2)--(5) are new as far as we can tell; they are short de
 most original step is the rank-$k$ trace argument behind (3). (6) and (7) are routine. The closest related work we found, an unrefereed 2026
 preprint, states for integer dimensions that a reflectionless measure with finite energy in the directions orthogonal to a plane and with an
 \emph{assumed} lower growth bound lies in a translate of that plane; it assumes a growth bound of the kind asked for here rather than proving one,
-and we have not checked its proof. No work on Question~10.4 itself was found.
+and we have not checked its proof. No work on Question~10.4 itself was found. In the second pass, (8), (9) and (11) are new as far as we can
+tell; (8) is the first power lower bound for nonzero reflectionless measures with $1<s<d-1$ that we know of. (10) is a routine maximal-function
+estimate; what is new is its use to choose the transition set. The constants are astronomically large but finite: for $s=\frac32$ and $a=0.2$,
+$\tau\approx10^{68}$ and $\lambda\approx10^{153}$.
 
-\noindent\emph{Still open:} Question~10.4 itself, and any power lower bound for $\mu(B(0,R))$, for all large $R$ or along a sequence of radii (the
-only known growth is $\mu(B(0,R))\to\infty$); the light-annulus lemma of (7) with a fraction independent of $D(p,\rho)/\Lambda$, where the obstruction
-is mass in the annulus that is dense at scales much smaller than $\rho$; and, even under that lemma, growth for all large $R$ or with an exponent
-above $s/2$.
+\noindent\emph{Still open:} Question~10.4 itself, i.e.\ an exponent above $s/2$, even along a sequence of radii (the method stops at
+$a_*(s)\le\frac12$ along sequences and at $b_*(s)$ for all large $R$), and its strong form $\mu(B(0,R))\gtrsim R^s$; the smallest missing step is the
+dichotomy (11) for one exponent $a>s/2$. Also open: the light-annulus lemma (9) for $s\ge2$ with a fraction independent of $D(p,\rho)/\Lambda$; there
+chains of dense balls along a ray (radial filaments) make the cut bounds of (10) sharp.
 \end{quote}
 
 {\raggedright
-Audit record: \texttt{targets/reflectionless-growth/AUDIT.md}.\\
-Paper: Curated by Paata Ivanisvili, \emph{Isolated clusters and gaps in reflectionless measures for Riesz transforms}
-(\texttt{paper/reflectionless-growth/main.pdf}; paper final, passed two independent paper audits).\par}
+Audit record: \texttt{targets/reflectionless-growth/AUDIT.md} (both passes).\\
+Paper: Curated by Paata Ivanisvili, \emph{Power growth of reflectionless measures for Riesz transforms} (\texttt{paper/reflectionless-growth/main.pdf};
+version~2, 25~pp., covers both passes; under paper audit). Version~1, Curated by Paata Ivanisvili, \emph{Isolated clusters and gaps in reflectionless
+measures for Riesz transforms} (13~pp., first pass), is final and passed two independent paper audits.\par}
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{JN19} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
