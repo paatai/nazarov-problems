@@ -1,0 +1,719 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Maximal self-avoiding paths in random environments: a reduction and a stretched-exponential count},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\newtheorem{question}[equation]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[equation]{Definition}
+\newtheorem{example}[equation]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+
+\theoremstyle{plain}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{thmL}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\SAW}{\mathrm{SAW}}
+\newcommand{\Pimax}{\Pi_{\max}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathfrak{M}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\bif}{\mathrm{bif}}
+\newcommand{\LE}{\mathrm{LE}}
+\newcommand{\Sat}{\textup{(Sat)}}
+\newcommand{\QQ}{\textup{(Q1)}}
+\DeclareMathOperator{\ext}{ext}
+\raggedbottom
+
+\begin{document}
+
+\title[Maximal self-avoiding paths]{Maximal self-avoiding paths in random environments: a reduction and a stretched-exponential count}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 60K35; Secondary 82B43, 60K37}
+\keywords{last-passage percolation, self-avoiding paths, maximal paths, site percolation, multi-valued map principle, van den Berg--Kesten inequality}
+
+\begin{abstract}
+Duminil-Copin, Kesten, Nazarov, Peres and Sidoravicius proved that in directed last-passage percolation on $\Z^d$ with i.i.d.\ weights taking finitely many values, there are more than $2^{\delta n}$ maximal paths of length $n$ outside an event of probability at most $e^{-\delta n}$, and they wrote that the theorem very likely generalizes to self-avoiding paths. We do not prove this for any law of the weights; we prove a reduction and a weak form of it. Normalise the weights so that their smallest value is $0$ and their largest value is $1$, let $q$ be the probability of the value $1$, and let $\theta_d(q)$ be the probability that the origin lies in an infinite cluster of Bernoulli site percolation with parameter $q$. We show that the maximal weight $M_n$ of a self-avoiding path of $n$ steps from the origin satisfies $\Prob(M_n\le n+1-m)\le(1-\theta_d(q))^m$ for all $m$ and $n$; the proof applies the van den Berg--Kesten inequality to disjoint closed cutsets. Consequently, whenever $\theta_d(q)>0$, the exponential count for self-avoiding paths is equivalent to the corresponding statement for open self-avoiding paths in site percolation, and so depends on the law only through $q$. In dimension two and for every law with $q\ge0.99$ we show that there are more than $2^{t_n}$ maximal self-avoiding paths, with $t_n=c\sqrt n/\ln n$, outside an event of probability at most $e^{-3t_n}$, where $c$ is the gap between the two largest values. The main input is that, if the origin lies in the infinite cluster, there are at least $2^{n/100}$ open self-avoiding paths of $n$ steps from the origin, except with probability at most $e^{-n/400}$. We also record which steps of the directed proof transfer, explicit configurations in which its local surgery fails for self-avoiding paths, and a reduction of the remaining gap to counting near-longest open paths in large finite clusters. The exponential count remains open for every law of the weights.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{subsec:question}
+Let $d\ge2$ and let $(\omega_z)_{z\in\Z^d}$ be i.i.d.\ random variables, the \emph{weights}, whose common law $\nu$ is supported on a finite set $\Theta\subset\R$ with at least two elements. For $n\ge1$ let $\SAW_n$ be the set of self-avoiding nearest-neighbour paths $\pi=(\pi_0,\dots,\pi_n)$ in $\Z^d$ with $\pi_0=0$; such a path has $n$ steps and $n+1$ distinct sites. The weight of $\pi$ is $W_\pi:=\sum_{i=0}^n\omega_{\pi_i}$, and we put
+\[
+M_n:=\max_{\pi\in\SAW_n}W_\pi,\qquad \Pimax^{(n)}:=\{\pi\in\SAW_n:\ W_\pi=M_n\}.
+\]
+The first-order behaviour of $M_n$ is classical: $M_n$ is the greedy lattice path functional of Gandolfi and Kesten, and $M_n/n$ converges almost surely \cite{GK94}. The question studied here concerns the number of maximisers.
+
+For directed paths, whose steps belong to $\{e_1,\dots,e_d\}$, Duminil-Copin, Kesten, Nazarov, Peres and Sidoravicius \cite[Theorem~1]{DKNPS} proved that there is $\delta>0$, depending on the law, such that the number of maximal directed paths of length $n$ from the origin exceeds $2^{\delta n}$ outside an event of probability at most $e^{-\delta n}$. After the outline of their proof they write, in Section~1 on p.~2:\footnote{We quote from, and use the numbering of results of, the arXiv version arXiv:1801.05777v1 of \cite{DKNPS}: Theorems~1--2, Propositions~3--4, Corollary~5, Lemma~6, Definition~7, Lemma~8, Lemmas~9--10, Definition~11, Lemma~12, and Claims~1--2 in the proofs of Lemma~9 and Theorem~2. In \cite{DKNPS} the length of a path is its number of sites; we count steps, which shifts $n$ by one and is immaterial for all statements below.}
+\begin{quote}
+It also seems very likely that the theorem can be generalized to the non-directed case. In this case, the maximization problem is done on self-avoiding paths of length $n$. The techniques applied here should extend, even though one should be careful to modify them accordingly, which would require a certain amount of work.
+\end{quote}
+
+Every path in $\SAW_n$ has $n+1$ sites, so an affine change $\omega\mapsto a\omega+b$ with $a>0$ does not change $\Pimax^{(n)}$. We therefore assume throughout that
+\[
+\min\Theta=0,\qquad \max\Theta=1,\qquad q:=\nu(\{1\})\in(0,1),\qquad c_\Theta:=1-\max(\Theta\setminus\{1\})\in(0,1].
+\]
+
+\begin{question}[the non-directed version of {\cite[Theorem~1]{DKNPS}}]\label{q:Q1}
+Is there $\delta>0$ such that $\Prob\big(|\Pimax^{(n)}|\le2^{\delta n}\big)\le e^{-\delta n}$ for all sufficiently large $n$?
+\end{question}
+
+We say that $\nu$ satisfies \QQ{} if the answer is yes. We do not know the answer for any law $\nu$.
+
+\smallskip
+\emph{Top weights and percolation.} Call a site $z$ \emph{open} if $\omega_z=1$ and \emph{closed} otherwise. Open sites form Bernoulli site percolation with parameter $q$; let $C(0)$ be the open cluster of the origin ($C(0)=\emptyset$ if $0$ is closed), $\theta_d(q):=\Prob(|C(0)|=\infty)$, and let $N_n$ be the number of open paths in $\SAW_n$, that is, of paths all of whose $n+1$ sites are open. Since
+\begin{equation}\label{eq:deficit}
+W_\pi=n+1-\sum_{i=0}^n(1-\omega_{\pi_i})\qquad(\pi\in\SAW_n)
+\end{equation}
+and every term of the sum is nonnegative, $M_n\le n+1$, with equality if and only if $N_n\ge1$; and if $N_n\ge1$, then $\Pimax^{(n)}$ is the set of open paths in $\SAW_n$, so $|\Pimax^{(n)}|=N_n$. Hence \QQ{} for $\nu$ implies the following statement, which concerns site percolation only and depends only on $d$ and $q$:
+\begin{equation*}
+\Sat\qquad\text{there is }\delta_1>0\text{ such that }\Prob\big(1\le N_n\le 2^{\delta_1n}\big)\le e^{-\delta_1n}\text{ for all sufficiently large }n.
+\end{equation*}
+We say that \Sat{} holds for $q$. In the directed setting, the analogue of \Sat{} is the case of Bernoulli weights of \cite[Theorem~1]{DKNPS}; the point-to-point version is \cite[Lemma~9]{DKNPS}.
+
+\subsection{Main results}\label{subsec:main}
+Our first result is a weak form of \QQ{} in the plane.
+
+\begin{thmL}{A}\label{thm:A}
+Let $d=2$ and $q\ge0.99$, and put $t_n:=c_\Theta\sqrt n/\ln n$. There is $n_0$, depending only on $c_\Theta$, such that for all $n\ge n_0$,
+\[
+\Prob\big(|\Pimax^{(n)}|\le 2^{t_n}\big)\le e^{-3t_n}.
+\]
+\end{thmL}
+
+The second result reduces \QQ{} to \Sat{} whenever the top weight percolates.
+
+\begin{thmL}{B}\label{thm:B}
+Let $d\ge2$ and let $\nu$ be as above.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For all $n\ge1$ and $m\ge0$,
+\[
+\Prob(M_n\le n+1-m)\le\big(1-\theta_d(q)\big)^m .
+\]
+\item If $\theta_d(q)>0$, then $\nu$ satisfies \QQ{} if and only if \Sat{} holds for $q$.
+\end{enumerate}
+\end{thmL}
+
+\begin{corollary}\label{cor:onlyq}
+Let $d\ge2$ and let $q\in(0,1)$ satisfy $\theta_d(q)>0$. Either every law $\nu$ as above with $\nu(\{\max\Theta\})=q$ satisfies \QQ{}, or none does. In particular, \QQ{} for $\nu$ is equivalent to \QQ{} for the Bernoulli law $(1-q)\delta_0+q\delta_1$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:B}(b), \QQ{} for $\nu$ is equivalent to \Sat{} for $q$, which does not depend on $\nu$ otherwise.
+\end{proof}
+
+In particular, Corollary~\ref{cor:onlyq} applies to every $q>p_c^{\mathrm{site}}(\Z^d)$, the critical probability of site percolation on $\Z^d$ \cite{Gri99}, and, in dimension two, to every $q\ge0.99$ (Lemma~\ref{lem:theta2}).
+
+The third result is \Sat{} on the infinite cluster, and \Sat{} with a stretched-exponential rate, in highly supercritical planar percolation. Let $B_R:=\{z\in\Z^2:\|z\|_\infty\le R\}$ and $\partial B_R:=\{z:\|z\|_\infty=R\}$, and write $0\leftrightarrow\partial B_R$ if $0$ is joined to $\partial B_R$ by an open path.
+
+\begin{thmL}{C}\label{thm:C}
+Let $d=2$ and $q\in[0.99,1)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For all $n\ge10^4$,
+\[
+\Prob\big(|C(0)|=\infty,\ N_n<2^{n/100}\big)\le e^{-n/400}.
+\]
+\item For every $\eps\in(0,1]$ there is $n_1(\eps)$ such that, with $\delta_1:=\min(10^{-3},\eps)$, for all $n\ge n_1(\eps)$,
+\[
+\Prob\big(0\leftrightarrow\partial B_{\lfloor\eps n\rfloor},\ N_n\le2^{\delta_1n}\big)\le e^{-\delta_1n}.
+\]
+\item There is an absolute constant $n_2$ such that for all $n\ge n_2$,
+\[
+\Prob\big(1\le N_n\le 2^{n/1000}\big)\le e^{-2\sqrt n}.
+\]
+\end{enumerate}
+The constants $10^4$, $n_1(\eps)$ and $n_2$ do not depend on $q$.
+\end{thmL}
+
+By the Borel--Cantelli lemma, part (a) implies that for $q\ge0.99$, almost surely on $\{|C(0)|=\infty\}$, $N_n\ge 2^{n/100}$ for all large $n$.
+
+The three theorems fit together as follows. Theorem~\ref{thm:A} is deduced from Theorem~\ref{thm:C}(c), from Theorem~\ref{thm:B}(a), and from a transfer of \cite[Lemma~10]{DKNPS} (Lemma~\ref{lem:raise}), which raises the weights of the few non-maximal sites of a nearly saturated maximal path; the price of these sites is a factor $(n+2)^{O(t_n)}$, which the rate $e^{-2\sqrt n}$ of Theorem~\ref{thm:C}(c) absorbs. An exponential rate in Theorem~\ref{thm:C}(c) would be \Sat{} for $q$, and hence, by Theorem~\ref{thm:B}(b), \QQ{} for every law with $q\ge0.99$ in dimension two. The rate in (c) comes from the event that $0$ lies in a finite open cluster with at least $n+1$ sites, whose probability we bound by $e^{-3\sqrt n}$ (Corollary~\ref{cor:finite}); controlling the number of open paths on this event is the remaining gap (Section~\ref{sec:gap}).
+
+\subsection{Supporting results}\label{subsec:supporting}
+Section~\ref{sec:transfer} records the parts of \cite{DKNPS} that transfer to self-avoiding paths with routine changes: maximal paths have a positive density of turns (Propositions~\ref{prop:S1}--\ref{prop:S2}, Corollary~\ref{cor:S3}), bifurcations produce exponentially many maximal paths (Lemma~\ref{lem:S4}), the counting lemma for local maps (Lemma~\ref{lem:S7}), and the reduction of nearly saturated paths to saturated ones (Lemma~\ref{lem:raise}, Corollary~\ref{cor:S8}). Section~\ref{sec:surgery} studies the local surgery of \cite{DKNPS} at a free turn: an explicit configuration shows that it can make the original maximal path non-maximal (Example~\ref{ex:E1}); a modified surgery keeps the useful properties (Lemma~\ref{lem:S10}) but creates new maximal paths that are not switches of old ones (Example~\ref{ex:E2}), and its success depends on a global condition that local hypotheses do not guarantee (Example~\ref{ex:H1}). Section~\ref{sec:obstructions} contains two obstructions: self-avoiding paths all of whose turns are blocked are exponentially numerous (Lemma~\ref{lem:combs}), and on the non-backtracking tree the conclusion of \QQ{} fails whenever $(2d-1)q<1$ (Proposition~\ref{prop:tree}), so that any proof must use the unit squares of $\Z^d$. Section~\ref{sec:gap} reduces \Sat{} in dimension two, $q\ge0.99$, to a statement about open paths inside large finite regions (Proposition~\ref{prop:B8}) and reports small exact enumerations in which two or three closed sites force a unique longest open path.
+
+\subsection{Related work and novelty}\label{subsec:related}
+In first-passage percolation, a minimisation problem without a constraint on the number of steps, Nakajima \cite{Nak19} proved that the number of optimal paths grows exponentially when the weight distribution has an atom, using the configuration-flipping argument of van den Berg and Kesten \cite{vdBK93}; Zhang \cite{Zha19} studies the number of optimal paths between two distant points on the square lattice and shows a phase transition between the subcritical and the critical case. For Bernoulli weights, the number $Z_N$ of self-avoiding paths of $N$ steps from the origin on the infinite cluster of supercritical percolation was studied by Lacoin \cite{Lac14a,Lac14b}: the quenched connective constant $\limsup_N Z_N^{1/N}$ is almost surely non-random, and it is strictly smaller than the annealed one, $\lim_N(\E Z_N)^{1/N}$, in the planar case \cite{Lac14a} and, in high dimensions, for parameters close to the critical point \cite{Lac14b}. For oriented percolation, Garet, Gou\'er\'e and Marchand \cite{GGM17} proved that the number of open paths of length $n$ satisfies $N_n^{1/n}\to\mu>0$ almost surely on the percolation event, and Fukushima and Junk \cite{FJ22} showed that the free energy of the directed polymer in a Bernoulli environment converges to this growth rate in the zero-temperature limit, with rates of convergence that are uniform in the temperature. These works concern growth rates, or the first-passage problem; as far as we can tell, none gives a lower-tail bound for the number of open self-avoiding paths of the type of Theorem~\ref{thm:C} or \Sat{}, and none treats maximal self-avoiding paths for general weights. A companion paper \cite{Iva26} treats the other extension proposed in \cite{DKNPS}, to countable sets $\Theta$ and unbounded weights, for directed paths.
+
+The results of Section~\ref{sec:transfer} are routine transfers of \cite{DKNPS}. Theorem~\ref{thm:B}(a) is proved with the van den Berg--Kesten inequality \cite{BK85} applied to disjoint closed cutsets, a standard device; its combination with the transfer of \cite[Lemma~10]{DKNPS} gives Theorem~\ref{thm:B}(b). Theorems~\ref{thm:A} and~\ref{thm:C}, the surgery lemmas and examples of Section~\ref{sec:surgery}, and the obstructions of Section~\ref{sec:obstructions} are new as far as we can tell, but each of them is modest.
+
+\subsection{Scope}\label{subsec:scope}
+Question~\ref{q:Q1} remains open for every law $\nu$: for no $d\ge2$ and no non-degenerate law with finite support do we prove that there are $2^{\delta n}$ maximal self-avoiding paths outside an event of probability $e^{-\delta n}$. What we prove is (i) a reduction: when the top weight percolates, \QQ{} is equivalent to the percolation statement \Sat{}, which depends on the law only through $q$ (Theorem~\ref{thm:B}); (ii) a weak form of \QQ{} in dimension two for $q\ge0.99$, with $2^{c_\Theta\sqrt n/\ln n}$ maximal paths and failure probability $e^{-3c_\Theta\sqrt n/\ln n}$ (Theorem~\ref{thm:A}), based on \Sat{} on the infinite cluster and \Sat{} with the rate $e^{-2\sqrt n}$ (Theorem~\ref{thm:C}); (iii) transfers of parts of \cite{DKNPS}, examples, and obstructions to other parts. \Sat{} itself is proved only in the elementary regime $(2d-1)q<1$ (Remark~\ref{rem:subcritical}), where $\theta_d(q)=0$ and Theorem~\ref{thm:B}(b) does not apply; it is open for every $q>p_c^{\mathrm{site}}(\Z^d)$. All results concern the point-to-anywhere problem; we do not consider maximal self-avoiding paths with a prescribed endpoint.
+
+\subsection{Organisation}
+Section~\ref{sec:prelim} collects notation and tools. Section~\ref{sec:transfer} contains the transfers from \cite{DKNPS}, Section~\ref{sec:thmB} the proof of Theorem~\ref{thm:B}, Section~\ref{sec:thmC} the proof of Theorem~\ref{thm:C}, and Section~\ref{sec:thmA} the proof of Theorem~\ref{thm:A}. Sections~\ref{sec:surgery}--\ref{sec:gap} contain the supporting results described above, and Section~\ref{sec:open} lists open questions.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation}
+Sites $x,y\in\Z^d$ are \emph{adjacent}, $x\sim y$, if $\|x-y\|_1=1$; paths and connected sets refer to this adjacency unless stated otherwise. In dimension two, $x$ and $y$ are \emph{$*$-adjacent} if $\|x-y\|_\infty=1$, and $*$-connected sets and $*$-paths are defined accordingly. We write $\|z\|:=\|z\|_1$, $\Lambda_n:=\{z:\|z\|\le n\}$ and $S_n:=\{z:\|z\|=n\}$; every path in $\SAW_n$ lies in $\Lambda_n$. We identify a path with its set of sites when convenient, and write $\Pimax$ for $\Pimax^{(n)}$ when $n$ is fixed. When a second configuration $\omega'$ is considered, $W'_\pi$, $M_n(\omega')$, $\Pimax(\omega')$ and $N_n(\omega')$ refer to $\omega'$. Events defined in terms of open and closed sites have the same probability under $\Prob$ and under Bernoulli site percolation with parameter $q$, and we use $\Prob$ for both.
+
+By \eqref{eq:deficit}, if $\pi\in\Pimax$, then the set $A_\pi:=\{z\in\pi:\omega_z\ne1\}$ satisfies
+\begin{equation}\label{eq:Api}
+c_\Theta|A_\pi|\le\sum_{z\in A_\pi}(1-\omega_z)=n+1-M_n .
+\end{equation}
+
+\emph{Turns.} A \emph{turn} of $\pi\in\SAW_n$ is a site $y=\pi_k$, $0<k<n$, with $\pi_{k+1}-\pi_k\ne\pi_k-\pi_{k-1}$. The two steps at a turn are orthogonal, since a self-avoiding path never reverses a step, and $y^*:=\pi_{k-1}+\pi_{k+1}-\pi_k$ is the fourth corner of the unit square spanned by $\pi_{k-1},\pi_k,\pi_{k+1}$. The turn is \emph{free} if $y^*\notin\pi$ and \emph{blocked} if $y^*\in\pi$. At a free turn, replacing $\pi_k$ by $y^*$ gives a path $\pi^y\in\SAW_n$, the \emph{switch} of $\pi$ at $y$. If $\pi\in\Pimax$ and $y$ is free, then $W_{\pi^y}=W_\pi-\omega_y+\omega_{y^*}\le W_\pi$, so $\omega_y\ge\omega_{y^*}$; the turn $y$ is a \emph{bifurcation} of $\pi$ (in $\omega$) if it is free and $\omega_y=\omega_{y^*}$, and $\bif(\pi,\omega)$ denotes the set of bifurcations. Every turn of a directed path is free, and for directed paths this is the notion of bifurcation of \cite{DKNPS}.
+
+\emph{Binomial sums.} Let $H(s):=-s\ln s-(1-s)\ln(1-s)$. For $N\ge1$, $0\le s\le\frac12$ and every integer $K\ge0$,
+\begin{equation}\label{eq:binom}
+\sum_{0\le j\le sN}\binom Nj\le e^{NH(s)},\qquad \sum_{j=0}^K\binom Nj\le(N+1)^K .
+\end{equation}
+The first bound follows from $1\ge\sum_{j\le sN}\binom Nj s^j(1-s)^{N-j}\ge e^{-NH(s)}\sum_{j\le sN}\binom Nj$, since $s/(1-s)\le1$; the second from $\binom Nj\le\binom Kj N^j$ for $0\le j\le K$.
+
+\emph{Hoeffding's inequality} \cite[Theorem~2]{Hoe63}: if $X_1,\dots,X_N$ are independent with values in $[0,1]$ and $t\ge0$, then
+\begin{equation}\label{eq:hoeffding}
+\Prob\Big(\sum_{i=1}^N(X_i-\E X_i)\ge t\Big)\le e^{-2t^2/N},\qquad \Prob\Big(\sum_{i=1}^N(X_i-\E X_i)\le -t\Big)\le e^{-2t^2/N}.
+\end{equation}
+
+\subsection{The multi-valued map principle}
+All events considered below depend only on the weights in a finite set $\Lambda$; we then work on the finite probability space $\Theta^\Lambda$ with the product measure, and write $\Prob(\omega):=\prod_{z\in\Lambda}\nu(\{\omega_z\})$ for $\omega\in\Theta^\Lambda$.
+
+\begin{lemma}[{\cite[Lemma~6]{DKNPS}}]\label{lem:principle}
+Let $\cE,\cE'\subset\Theta^\Lambda$ with $\cE\ne\emptyset$, let $\cF$ be a set, let $\cS$ assign to each $\omega\in\cE$ a finite nonempty set $\cS(\omega)\subset\cF$, and let $T$ assign to each pair $(\omega,F)$ with $\omega\in\cE$ and $F\in\cS(\omega)$ a configuration $T(\omega,F)\in\cE'$. Suppose that $\eps>0$ and that for all $\omega'\in\cE'$ and $F\in\cF$,
+\begin{equation}\label{eq:condition}
+\Prob(\omega')\ge\eps\,\Prob\big(\{\omega\in\cE:\ F\in\cS(\omega),\ T(\omega,F)=\omega'\}\big).
+\end{equation}
+Let $\cT(\omega'):=\{F\in\cF:\ F\in\cS(\omega)\text{ and }T(\omega,F)=\omega'\text{ for some }\omega\in\cE\}$. Then
+\begin{equation}\label{eq:principle}
+\Prob(\cE)\le\frac{\max_{\omega'\in\cE'}|\cT(\omega')|}{\eps\cdot\min_{\omega\in\cE}|\cS(\omega)|}\,\Prob(\cE').
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We have
+\[
+\Prob(\cE)=\sum_{\omega\in\cE}\sum_{F\in\cS(\omega)}\frac{\Prob(\omega)}{|\cS(\omega)|}
+\le\frac{1}{\min|\cS|}\sum_{\omega'\in\cE'}\sum_{F\in\cT(\omega')}\Prob\big(\{\omega\in\cE:F\in\cS(\omega),\,T(\omega,F)=\omega'\}\big)
+\le\frac{1}{\eps\min|\cS|}\sum_{\omega'\in\cE'}|\cT(\omega')|\,\Prob(\omega'),
+\]
+which gives \eqref{eq:principle}.
+\end{proof}
+
+\subsection{Tools in dimension two}\label{subsec:tools2}
+In this subsection $d=2$, $p:=1-q$ is the probability that a site is closed, and $\lambda:=8ep$. For a closed site $x$ let $K(x)$ be its \emph{closed $*$-cluster}, the maximal $*$-connected set of closed sites containing $x$, and put $K(x):=\emptyset$ if $x$ is open. For a finite set $A\subset\Z^2$, $U(A)$ denotes the unique infinite connected component of $\Z^2\setminus A$.
+
+\begin{lemma}\label{lem:animals}
+Let $a(s)$ be the number of $*$-connected sets of $s$ sites of $\Z^2$ containing a fixed site. Then $a(s)\le\binom{8s}{s-1}\le e(8e)^{s-1}$ for $s\ge1$. Consequently, $\Prob(|K(x)|\ge s)\le a(s)p^s\le\lambda^s/8$ for every site $x$ and every $s\ge1$.
+\end{lemma}
+
+\begin{proof}
+Order the eight $*$-neighbours of each site in a fixed way. Given a $*$-connected set $A$ of $s$ sites containing the fixed site $v$, explore $A$ from $v$: keep a queue of discovered sites, initially $(v)$; repeatedly remove the first site of the queue and examine its eight $*$-neighbours in the fixed order, writing $1$ for each neighbour that lies in $A$ and has not been discovered (it is then discovered and appended to the queue) and $0$ otherwise. Since $A$ is $*$-connected, every site of $A$ is discovered, so exactly $s$ sites are examined and the word has length $8s$ and exactly $s-1$ ones; running the same exploration on the word recovers $A$. Hence $a(s)\le\binom{8s}{s-1}\le(8es/(s-1))^{s-1}\le e(8e)^{s-1}$ for $s\ge2$, and $a(1)=1$. If $|K(x)|\ge s$, the first $s$ sites discovered by the exploration of $K(x)$ from $x$ form a closed $*$-connected set of $s$ sites containing $x$, whence $\Prob(|K(x)|\ge s)\le a(s)p^s\le e(8e)^{s-1}p^s=\lambda^s/8$.
+\end{proof}
+
+\begin{lemma}[{\cite[Lemma~2 and Theorem~4]{Tim13}}]\label{lem:timar}
+\begin{enumerate}[label=\textup{(T\arabic*)}]
+\item If $A\subset\Z^2$ is finite and connected, then $\partial^{\mathrm{out}}A:=\{y\in U(A):\ y\sim a\text{ for some }a\in A\}$ is $*$-connected.
+\item If $K\subset\Z^2$ is finite and $*$-connected, then $\Delta(K):=\{y\in U(K):\ y\text{ is $*$-adjacent to some site of }K\}$ is connected.
+\end{enumerate}
+\end{lemma}
+
+In \cite{Tim13} these statements are proved for $\Z^d$ and for more general pairs of graphs, generalising theorems of Kesten and of Deuschel and Pisztora; we use the case $d=2$.
+
+\begin{lemma}\label{lem:outer}
+Let $C\subset\Z^2$ be finite and connected with $0\in C$, let $h$ and $w$ be the numbers of rows and of columns of $\Z^2$ that meet $C$, and let $\Gamma:=\partial^{\mathrm{out}}C$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\Gamma$ is $*$-connected, and every path that starts in $C$ and visits infinitely many sites meets $\Gamma$; in particular, the connected component of $0$ in $\Z^2\setminus\Gamma$ is finite and contains $C$;
+\item $|\Gamma|\ge h+w\ge2\sqrt{|C|}$;
+\item $|\Gamma|\ge4$, and $\Gamma$ contains a site $(-j,0)$ with $1\le j\le\min(w,|\Gamma|-2)$;
+\item if $C=C(0)$, then every site of $\Gamma$ is closed.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) $\Gamma$ is $*$-connected by Lemma~\ref{lem:timar}(T1). Let $(\gamma_t)_{t\ge0}$ be a path with $\gamma_0\in C$ that visits infinitely many sites. Since $\Z^2\setminus U(C)$ is finite, $\gamma$ visits $U(C)$; let $s\ge1$ be the first time with $\gamma_s\in U(C)$. If $\gamma_{s-1}\notin C$, then $\gamma_{s-1}$ would lie in the component of $\Z^2\setminus C$ containing $\gamma_s$, that is, in $U(C)$; so $\gamma_{s-1}\in C$ and $\gamma_s\in\Gamma$. The component of $0$ in $\Z^2\setminus\Gamma$ contains the connected set $C$, which is disjoint from $\Gamma\subset U(C)$; if it were infinite, it would contain a self-avoiding path from $0$ visiting infinitely many sites and avoiding $\Gamma$.
+
+(ii) For a row $\{(x,y_0):x\in\Z\}$ meeting $C$ let $x_L(y_0)$ and $x_R(y_0)$ be the smallest and the largest abscissa of a site of $C$ in that row, and put $L_{y_0}:=(x_L(y_0)-1,y_0)$, $R_{y_0}:=(x_R(y_0)+1,y_0)$. These sites are not in $C$, are adjacent to $C$, and the horizontal ray from $L_{y_0}$ to the left (from $R_{y_0}$ to the right) avoids $C$; so $L_{y_0},R_{y_0}\in\Gamma$. Likewise, for a column meeting $C$ the sites just above the highest and just below the lowest site of $C$ in that column lie in $\Gamma$. The $2h$ sites $L_{y_0},R_{y_0}$ are pairwise distinct, and so are the $2w$ column sites; a site of $\Gamma$ is at most one of the row sites and at most one of the column sites. Hence $2h+2w\le2|\Gamma|$. Finally $|C|\le hw\le((h+w)/2)^2$.
+
+(iii) The four sites $L_0,R_0$ and the two column sites in column $0$ are distinct: the first two lie on the horizontal axis and the last two on the vertical axis, all different from $0$. So $|\Gamma|\ge4$. Write $L_0=(-j,0)$ with $j=1-x_L(0)$; since $0\in C$ we have $x_L(0)\le0$, and since the columns meeting $C$ form an interval of length $w$ containing $0$, $x_L(0)\ge-(w-1)$; so $1\le j\le w$. As $x_R(0)\ge0$, $\|R_0-L_0\|_\infty\ge j+1$, so a shortest $*$-path in $\Gamma$ from $L_0$ to $R_0$ has at least $j+1$ steps and $j+2$ distinct sites, and $|\Gamma|\ge j+2$.
+
+(iv) A site of $\Gamma$ is adjacent to $C(0)$ and does not belong to it, so it is closed.
+\end{proof}
+
+\begin{corollary}\label{cor:finite}
+Let $q\ge0.99$, and let $h$ and $w$ be the numbers of rows and of columns met by $C(0)$. For every integer $r\ge1$,
+\[
+\Prob\big(0\text{ open},\ |C(0)|<\infty,\ h+w\ge r\big)\le\sum_{\ell\ge\max(r,4)}(\ell-2)\,a(\ell)\,p^\ell\le\sum_{\ell\ge r}\ell\lambda^\ell\le\frac{(r+1)\lambda^r}{(1-\lambda)^2}.
+\]
+Moreover, $\Prob\big(N_n\ge1,\ |C(0)|<\infty\big)\le(2\sqrt{n+1}+1)\lambda^{2\sqrt{n+1}}(1-\lambda)^{-2}$ for $n\ge1$, and the right-hand side is at most $e^{-3\sqrt n}$ for all $n$ larger than an absolute constant.
+\end{corollary}
+
+\begin{proof}
+On the event, $\Gamma:=\partial^{\mathrm{out}}C(0)$ is a closed $*$-connected set (Lemma~\ref{lem:outer}(i),(iv)) of some size $\ell\ge\max(h+w,4)\ge\max(r,4)$ containing a site $(-j,0)$ with $1\le j\le\ell-2$ (Lemma~\ref{lem:outer}(ii),(iii)). For fixed $\ell$ and $j$ there are at most $a(\ell)$ such sets, each closed with probability $p^\ell$. The second inequality uses $a(\ell)p^\ell\le\lambda^\ell$ (Lemma~\ref{lem:animals}), and the third $\sum_{\ell\ge r}\ell\lambda^\ell=\lambda^r(r(1-\lambda)+\lambda)(1-\lambda)^{-2}$. On $\{N_n\ge1,|C(0)|<\infty\}$ the finite cluster $C(0)$ contains the $n+1$ sites of an open path, so $h+w\ge2\sqrt{n+1}$ by Lemma~\ref{lem:outer}(ii); apply the first part with $r:=\lceil2\sqrt{n+1}\rceil$, and use that $t\mapsto(t+1)\lambda^t$ is decreasing on $[0,\infty)$ because $\lambda<e^{-1}$. If $q\ge0.99$, then $\lambda\le0.08e<0.2175$ and $\ln(1/\lambda)>1.525$, so the bound is $\le e^{-3\sqrt n}$ for large $n$.
+\end{proof}
+
+\subsection{The van den Berg--Kesten inequality}
+Let $\Lambda$ be finite and consider $\{0,1\}^\Lambda$ with a product measure. For $\eta\in\{0,1\}^\Lambda$ and $J\subset\Lambda$ let $[\eta]_J:=\{\eta':\eta'|_J=\eta|_J\}$. For events $A,C$, let $A\,\square\, C$ be the set of $\eta$ for which there are disjoint sets $J,J'\subset\Lambda$ with $[\eta]_J\subset A$ and $[\eta]_{J'}\subset C$. An event $A$ is \emph{decreasing} if $\eta\in A$ and $\eta'\le\eta$ (coordinatewise) imply $\eta'\in A$, and \emph{increasing} if its complement is decreasing.
+
+\begin{lemma}[{\cite{BK85}}]\label{lem:BK}
+If $A$ and $C$ are both increasing or both decreasing, then $\Prob(A\,\square\, C)\le\Prob(A)\Prob(C)$. If $A$ and $C$ are decreasing, then so is $A\,\square\, C$.
+\end{lemma}
+
+\begin{proof}
+For increasing events the inequality is the van den Berg--Kesten inequality \cite{BK85}. The map $\eta\mapsto 1-\eta$ sends decreasing events to increasing ones, commutes with $\square$, and maps a product measure to a product measure; this gives the decreasing case. Let $A,C$ be decreasing, $\eta\in A\,\square\, C$ with witnesses $J,J'$, and $\eta'\le\eta$. For $\xi\in[\eta']_J$, the configuration $\hat\xi$ equal to $\eta$ on $J$ and to $\xi$ off $J$ lies in $[\eta]_J\subset A$ and satisfies $\xi\le\hat\xi$, so $\xi\in A$. Thus $[\eta']_J\subset A$, likewise $[\eta']_{J'}\subset C$, and $\eta'\in A\,\square\, C$.
+\end{proof}
+
+\section{Parts of the directed proof that transfer}\label{sec:transfer}
+
+In this section $d\ge2$ and $\nu$ is as in Section~\ref{sec:intro}. The results are routine transfers of \cite[Propositions~3--4, Corollary~5, Lemmas~6, 8 and~10]{DKNPS}; we include the proofs because the changes for self-avoiding paths are not always literal.
+
+\subsection{Maximal paths have many turns}
+Let $\omega_0'$ be an independent copy of $\omega_0$ and $\Delta_\nu:=\E\max(\omega_0,\omega_0')-\E\omega_0=\E(\omega_0'-\omega_0)^+$, which is positive because $\nu$ is non-degenerate.
+
+\begin{proposition}\label{prop:S1}
+Let $\mu:=\E\omega_0+\Delta_\nu/8$. For $n\ge8$, $\Prob(M_n<\mu n)\le\exp(-\Delta_\nu^2n/16)$.
+\end{proposition}
+
+\begin{proof}
+Let $\pi^\circ\in\SAW_n$ be the staircase with steps alternately $e_1$ and $e_2$, so $\pi^\circ_{2i}=i(e_1+e_2)$ and $\pi^\circ_{2i+1}=\pi^\circ_{2i}+e_1$. It is directed, so $\|\pi^\circ_k\|=k$, and every $\pi^\circ_k$ with $0<k<n$ is a turn. Let $S^\circ:=\{\pi^\circ_k:\ k\text{ odd},\ 0<k<n\}$; then $|S^\circ|\ge(n-2)/2$. For $y=\pi^\circ_k$ the site $y^*$ satisfies $\|y^*\|=k$ and $y^*\ne\pi^\circ_k$, so $y^*\notin\pi^\circ$, because a directed path has one site on each level $\{\|z\|=k\}$; distinct $y\in S^\circ$ have distinct $y^*$. Since no two elements of $S^\circ$ have consecutive indices, for every $T\subset S^\circ$ the path obtained by switching all $y\in T$ lies in $\SAW_n$. Choosing $T:=\{y\in S^\circ:\omega_{y^*}>\omega_y\}$ gives $M_n\ge Y:=\sum_{y\in S^\circ}\max(\omega_y,\omega_{y^*})+\sum_{z\in\pi^\circ\setminus S^\circ}\omega_z$. The $n+1$ summands depend on disjoint sets of sites, so they are independent with values in $[0,1]$, and $\E Y=(n+1)\E\omega_0+|S^\circ|\Delta_\nu\ge n\E\omega_0+(n-2)\Delta_\nu/2$. For $n\ge8$ we get $\E Y-\mu n\ge(3n/8-1)\Delta_\nu\ge n\Delta_\nu/4$, and \eqref{eq:hoeffding} gives $\Prob(Y<\mu n)\le\exp(-2(n\Delta_\nu/4)^2/(n+1))\le\exp(-\Delta_\nu^2n/16)$.
+\end{proof}
+
+\begin{proposition}\label{prop:S2}
+For every $\mu>\E\omega_0$ there is $\kappa\in(0,\frac12]$ such that for all sufficiently large $n$,
+\[
+\Prob\big(\exists\,\pi\in\SAW_n\text{ with fewer than }\kappa n\text{ turns and }W_\pi\ge\mu n\big)\le e^{-\kappa n}.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $\pi\in\SAW_n$. For $n\ge2/(\mu-\E\omega_0)$ we have $\mu n-(n+1)\E\omega_0\ge(\mu-\E\omega_0)n/2$, so \eqref{eq:hoeffding} gives $\Prob(W_\pi\ge\mu n)\le e^{-c'n}$ with $c':=(\mu-\E\omega_0)^2/4$. A path in $\SAW_n$ with exactly $j$ turns is determined by its first step ($2d$ choices), the set of indices of its turns ($\binom{n-1}{j}$ choices) and the new direction at each turn (at most $2d-2$ choices). By \eqref{eq:binom}, for $\kappa\le\frac12$ the number of paths in $\SAW_n$ with fewer than $\kappa n$ turns is at most $2d\exp(n[\kappa\ln(2d-2)+H(\kappa)])$. Choose $\kappa\in(0,\min(\frac12,c'/4)]$ with $\kappa\ln(2d-2)+H(\kappa)\le c'/2$; the union bound gives the probability bound $2de^{-c'n/2}\le e^{-\kappa n}$ for large $n$.
+\end{proof}
+
+\begin{corollary}\label{cor:S3}
+There is $\kappa_0>0$ such that for all sufficiently large $n$,
+$\Prob\big(\exists\,\pi\in\Pimax\text{ with fewer than }\kappa_0 n\text{ turns}\big)\le e^{-\kappa_0 n}$.
+\end{corollary}
+
+\begin{proof}
+Let $\mu$ be as in Proposition~\ref{prop:S1}, $\kappa=\kappa(\mu)$ as in Proposition~\ref{prop:S2}, and $\kappa_0:=\frac12\min(\Delta_\nu^2/16,\kappa)$. The event is contained in $\{M_n<\mu n\}\cup\{\exists\,\pi\text{ with fewer than }\kappa n\text{ turns and }W_\pi\ge\mu n\}$, whose probability is at most $e^{-\Delta_\nu^2n/16}+e^{-\kappa n}\le e^{-\kappa_0n}$ for large $n$.
+\end{proof}
+
+\subsection{Bifurcations}
+The following lemma replaces the elementary fact, used in \cite[Lemma~8]{DKNPS}, that $k$ bifurcations of a maximal directed path produce at least $2^{k/2}$ maximal paths.
+
+\begin{lemma}\label{lem:S4}
+Let $\pi\in\SAW_n$ and let $B$ be a set of free turns of $\pi$. There is $B'\subset B$ with $|B'|\ge|B|/(2d+1)$ such that for every $T\subset B'$ the path $\pi^T$ obtained by switching every $y\in T$ belongs to $\SAW_n$. Consequently, if some $\pi\in\Pimax$ has $k$ bifurcations, then $|\Pimax|\ge2^{\lceil k/(2d+1)\rceil}$; equivalently, if $|\Pimax|\le2^{\delta n}$, then every maximal path has at most $(2d+1)\delta n$ bifurcations.
+\end{lemma}
+
+\begin{proof}
+Join $y=\pi_k$ and $y'=\pi_{k'}$ in $B$ if $|k-k'|=1$ or $y^*=y'^*$. Fix $y=\pi_k\in B$. At most two elements of $B$ have index $k\pm1$. If $y'=\pi_{k'}$ satisfies $y'^*=y^*=:w$, then $\pi_{k'-1}$ and $\pi_{k'+1}$ are adjacent to $w$ while $\pi_{k'}$ is not; so if $m_1<\dots<m_r$ ($r\le2d$) are the indices of the sites of $\pi$ adjacent to $w$, then $(k'-1,k'+1)=(m_i,m_{i+1})$ for some $i$. This leaves at most $r-1\le2d-1$ values of $k'$, one of which is $k$. Hence every vertex of this graph has degree at most $2d$, a greedy colouring uses at most $2d+1$ colours, and the largest colour class $B'$ has $|B'|\ge|B|/(2d+1)$. For $T\subset B'$, the switched sites have pairwise non-consecutive indices, so the two path neighbours $\pi_{k\pm1}$ of a switched site $\pi_k$ are not switched and are adjacent to $y^*$; the sites $y^*$ ($y\in T$) are off $\pi$ and pairwise distinct. So $\pi^T\in\SAW_n$. If $\pi\in\Pimax$ and $B$ is its set of bifurcations, then $W_{\pi^T}=W_\pi$ for all $T\subset B'$, and the $2^{|B'|}$ paths $\pi^T$ are distinct.
+\end{proof}
+
+\subsection{Local maps}
+For fixed $n$, all events below depend only on the weights in a finite set $\Lambda\supset\Lambda_n$ that contains all sites modified by the maps considered, and we use Lemma~\ref{lem:principle} on $\Theta^\Lambda$.
+
+\begin{definition}\label{def:local}
+Let $\cE,\cE'\subset\Theta^\Lambda$, let $\cS(\omega)$, for $\omega\in\cE$, consist of pairs $(\pi,S)$ with $\pi\in\Pimax(\omega)$ and $S$ a set of free turns of $\pi$, and let $T(\omega,\pi,S)\in\cE'$ be defined for $(\pi,S)\in\cS(\omega)$. Let $K\ge1$ be an integer. We call $T$ \emph{SAW-local with $K$ options} if for every $\omega\in\cE$, $(\pi,S)\in\cS(\omega)$ and $\omega':=T(\omega,\pi,S)$:
+\begin{enumerate}[label=\textup{(L\arabic*)}]
+\item $\pi\in\Pimax(\omega')$, every $y\in S$ is a bifurcation of $\pi$ in $\omega'$, and every bifurcation of $\pi$ in $\omega'$ outside $S$ is a bifurcation of $\pi$ in $\omega$;
+\item there is a set $\cM(\omega,\pi,S)$ of at most $K^{|S|}$ maps from $\SAW_n$ to $\SAW_n$ such that every $\sigma\in\Pimax(\omega')$ equals $\Psi(\tilde\sigma)$ for some $\tilde\sigma\in\Pimax(\omega)$ and some $\Psi\in\cM(\omega,\pi,S)$.
+\end{enumerate}
+\end{definition}
+
+For directed paths, the local maps of \cite[Definition~7]{DKNPS} have the property used in the proof of \cite[Lemma~8]{DKNPS} that every maximal path of $\omega'$ coincides with a maximal path of $\omega$ except at some sites $y\in S$, where it visits $y^*$ instead of $y$; this is (L2) with $K=2$, the maps being the switches at subsets of $S$.
+
+\begin{remark}\label{rem:L2}
+Since $\Pimax(\omega)\ne\emptyset$, (L2) is equivalent to the cardinality bound $|\Pimax(\omega')|\le K^{|S|}|\Pimax(\omega)|$: if the bound holds, assign to the elements of $\Pimax(\omega')$ distinct pairs $(j,\tilde\sigma)$ with $1\le j\le K^{|S|}$ and $\tilde\sigma\in\Pimax(\omega)$, and let the $j$-th map send $\tilde\sigma$ to the element assigned to $(j,\tilde\sigma)$, if there is one, and fix all other paths.
+\end{remark}
+
+\begin{lemma}\label{lem:S7}
+Let $\delta>0$ and let $T$ be SAW-local with $K$ options. Assume that for every $\omega\in\cE$, $|\Pimax(\omega)|\le2^{\delta n}$ and $|S|\le\delta n$ for all $(\pi,S)\in\cS(\omega)$. Then $|\cT(\omega')|\le2^{(2d+3+\log_2K)\delta n}$ for every $\omega'\in\cE'$.
+\end{lemma}
+
+\begin{proof}
+Fix $\omega'$ with $\cT(\omega')\ne\emptyset$ and one preimage $(\omega^0,\pi^0,S^0)$. By (L2), $|\Pimax(\omega')|\le K^{|S^0|}|\Pimax(\omega^0)|\le K^{\delta n}2^{\delta n}$. By (L1), every $(\pi,S)\in\cT(\omega')$ has $\pi\in\Pimax(\omega')$, so there are at most $K^{\delta n}2^{\delta n}$ choices of $\pi$. Fix such a $\pi$ and one preimage $(\omega^1,\pi,S^1)$. By (L1), the bifurcations of $\pi$ in $\omega'$ are contained in $S^1\cup\bif(\pi,\omega^1)$, and $|\bif(\pi,\omega^1)|\le(2d+1)\delta n$ by Lemma~\ref{lem:S4}; so $\pi$ has at most $(2d+2)\delta n$ bifurcations in $\omega'$. By (L1) again, for every preimage $(\omega,\pi,S)$ the set $S$ consists of bifurcations of $\pi$ in $\omega'$, which leaves at most $2^{(2d+2)\delta n}$ choices of $S$.
+\end{proof}
+
+\subsection{Nearly saturated maximal paths}
+The next lemma is the self-avoiding version of the second part of the proof of \cite[Lemma~10]{DKNPS}, with explicit constants; it raises the weights of the sites of a maximal path that are not open. The first part of that proof, which treats endpoints outside a cone, has no counterpart in the point-to-anywhere problem.
+
+\begin{lemma}\label{lem:raise}
+Let $u>0$, $L\ge1$ and $K_u:=\lceil u/c_\Theta\rceil-1$. Then
+\[
+\Prob\big(M_n>n+1-u,\ |\Pimax|\le L\big)\le L\cdot\sum_{j=0}^{K_u}\binom{n+1}{j}\cdot\max\Big(1,\Big(\frac{1-q}{q}\Big)^{K_u}\Big)\cdot\Prob\big(1\le N_n\le L\big).
+\]
+\end{lemma}
+
+\begin{proof}
+We apply Lemma~\ref{lem:principle} on $\Theta^{\Lambda_n}$ with $\cE:=\{M_n>n+1-u,\ |\Pimax|\le L\}$ (if $\cE=\emptyset$ there is nothing to prove), $\cE':=\{1\le N_n\le L\}$, $\cF:=\{(\pi,A):\pi\in\SAW_n,\ A\subset\pi\}$, $\cS(\omega):=\{(\pi,A_\pi):\pi\in\Pimax(\omega)\}$, and $T(\omega,(\pi,A))$ equal to $1$ on $A$ and to $\omega$ elsewhere.
+
+\emph{$T$ maps into $\cE'$.} Let $\omega\in\cE$, $\pi\in\Pimax(\omega)$, $A=A_\pi$ and $\omega':=T(\omega,(\pi,A))$. The path $\pi$ is open in $\omega'$, so $N_n(\omega')\ge1$. If $\pi''\in\SAW_n$ is open in $\omega'$, then $\omega_z=1$ for $z\in\pi''\setminus A$, so by \eqref{eq:deficit}
+\[
+W_{\pi''}(\omega)=n+1-\sum_{z\in A\cap\pi''}(1-\omega_z)\ge n+1-\sum_{z\in A}(1-\omega_z)=W_\pi(\omega)=M_n(\omega),
+\]
+and $\pi''\in\Pimax(\omega)$. Hence $N_n(\omega')\le|\Pimax(\omega)|\le L$.
+
+\emph{Condition \eqref{eq:condition}.} On $\cE$, \eqref{eq:Api} gives $c_\Theta|A_\pi|\le n+1-M_n<u$, so $|A_\pi|\le K_u$ for every $\pi\in\Pimax$. Fix $\omega'\in\cE'$ and $F=(\pi,A)$, and suppose that some $\omega\in\cE$ satisfies $F\in\cS(\omega)$ and $T(\omega,F)=\omega'$; then $|A|\le K_u$. Every such $\omega$ agrees with $\omega'$ off $A$ and satisfies $\omega_z\ne1$ on $A$, while $\omega'=1$ on $A$. So the probability of the set of such $\omega$ is at most $\Prob(\omega')((1-q)/q)^{|A|}$, and \eqref{eq:condition} holds with $\eps:=1/\max(1,((1-q)/q)^{K_u})$.
+
+\emph{Counting.} $|\cS(\omega)|=|\Pimax(\omega)|\ge1$. If $(\pi,A)\in\cT(\omega')$, then $\pi$ is one of the $N_n(\omega')\le L$ open paths of $\omega'$, and $A\subset\pi$ with $|A|\le K_u$; so $|\cT(\omega')|\le L\sum_{j\le K_u}\binom{n+1}j$. Now \eqref{eq:principle} gives the claim.
+\end{proof}
+
+\begin{corollary}[{SAW version of \cite[Lemma~10]{DKNPS}}]\label{cor:S8}
+If \Sat{} holds for $q$, then there is $\delta_2>0$ such that for all sufficiently large $n$,
+\[
+\Prob\big(M_n>(1-\delta_2)n,\ |\Pimax|\le2^{\delta_2n}\big)\le e^{-\delta_2n}.
+\]
+\end{corollary}
+
+\begin{proof}
+Let $\delta_1$ be as in \Sat{}, and choose $\delta\in(0,\min(\delta_1,c_\Theta/4)]$ with $\delta\ln2+2H(2\delta/c_\Theta)+(2\delta/c_\Theta)\ln(1/q)\le\delta_1/2$. Apply Lemma~\ref{lem:raise} with $u:=\delta n+1$ and $L:=2^{\delta n}$. For $n\ge1/\delta$ we have $K_u<u/c_\Theta\le2\delta n/c_\Theta$, so by \eqref{eq:binom} with $s:=2\delta/c_\Theta\le\frac12$, $\sum_{j\le K_u}\binom{n+1}j\le e^{(n+1)H(s)}$, and $\max(1,((1-q)/q)^{K_u})\le q^{-K_u}\le e^{(2\delta n/c_\Theta)\ln(1/q)}$. Since $\delta\le\delta_1$, \Sat{} gives $\Prob(1\le N_n\le2^{\delta n})\le e^{-\delta_1n}$ for large $n$. As $n+1-u=(1-\delta)n$, we obtain $\Prob(M_n>(1-\delta)n,|\Pimax|\le2^{\delta n})\le e^{-\delta_1n/2}$ for large $n$, and $\delta_2:=\min(\delta,\delta_1/2)$ works.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:B}}\label{sec:thmB}
+
+Let $\theta_n:=\Prob(0\leftrightarrow S_n)$ be the probability that some open path joins $0$ to $S_n=\{z:\|z\|=n\}$. If $|C(0)|=\infty$, then $C(0)$ contains sites outside $\Lambda_n$, and a path in $C(0)$ from $0$ to such a site meets $S_n$; so $\theta_n\ge\theta_d(q)$. For a path $\gamma$ let $c(\gamma)$ be the number of closed sites in the set of sites of $\gamma$. For $x\in\Lambda_n$ let $D(x)$ be the minimum of $c(\gamma)$ over paths $\gamma$ in $\Lambda_n$ from $0$ to $x$, and let
+\[
+T_n:=\min_{\pi\in\SAW_n}c(\pi),\qquad D_n:=\min_{x\in S_n}D(x).
+\]
+
+\begin{theorem}\label{thm:Ba}
+For all $n\ge1$ and $m\ge0$,
+\[
+\Prob(M_n\le n+1-m)\le\Prob(T_n\ge m)\le\Prob(D_n\ge m)\le(1-\theta_n)^m\le(1-\theta_d(q))^m .
+\]
+In particular, Theorem~\ref{thm:B}(a) holds.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1.} By \eqref{eq:deficit}, $W_\pi\ge n+1-c(\pi)$ for $\pi\in\SAW_n$, so $M_n\ge n+1-T_n$, and $\{M_n\le n+1-m\}\subset\{T_n\ge m\}$.
+
+\emph{Step 2.} Let $\gamma$ be a path in $\Lambda_n$ from $0$ to $S_n$ with $c(\gamma)=D_n$. Its loop erasure is a self-avoiding path from $0$ to $S_n$ whose sites are sites of $\gamma$; it has at least $n$ steps, and its first $n$ steps form some $\pi\in\SAW_n$ with $c(\pi)\le c(\gamma)$. Hence $T_n\le D_n$.
+
+\emph{Step 3.} We may assume $m\ge1$. We work on $\{0,1\}^{\Lambda_n}$, with coordinate $1$ for an open site, under the Bernoulli product measure with parameter $q$; all events below depend only on the sites of $\Lambda_n$. Let $A:=\{D_n\ge1\}$, the event that no open path in $\Lambda_n$ joins $0$ to $S_n$. Since an open path from $0$ to $S_n$ may be stopped at its first visit to $S_n$, $\Prob(A)=1-\theta_n$; and $A$ is decreasing. Call $\Gamma\subset\Lambda_n$ a \emph{closed cutset} if all its sites are closed and every path in $\Lambda_n$ from $0$ to $S_n$ meets $\Gamma$.
+
+\emph{Claim 1: if $D_n\ge m$, there are $m$ pairwise disjoint closed cutsets.} Let $L_k:=\{x\in\Lambda_n:\ x\text{ closed},\ D(x)=k\}$ for $1\le k\le m$; these sets are disjoint and consist of closed sites. Let $\gamma=(\gamma_0=0,\dots,\gamma_t)$ be a path in $\Lambda_n$ from $0$ to $S_n$. Then $D(\gamma_0)=\one\{0\text{ closed}\}$, $D(\gamma_{i+1})\le D(\gamma_i)+\one\{\gamma_{i+1}\text{ closed}\}$, and $D(\gamma_t)\ge D_n\ge k$. Let $i$ be the first index with $D(\gamma_i)\ge k$. If $i=0$, then $0$ is closed and $D(0)=1=k$. If $i\ge1$, then $D(\gamma_{i-1})\le k-1$, so $\gamma_i$ is closed and $D(\gamma_i)=k$. In both cases $\gamma_i\in L_k$, so $L_k$ is a closed cutset.
+
+\emph{Claim 2: if there are $k$ pairwise disjoint closed cutsets, then $\eta\in E_k$,} where $E_1:=A$ and $E_k:=A\,\square\, E_{k-1}$. If $\Gamma$ is a closed cutset of $\eta$, then every configuration that agrees with $\eta$ on $\Gamma$ lies in $A$, that is, $[\eta]_\Gamma\subset A$. This gives the case $k=1$. If $\Gamma_1,\dots,\Gamma_k$ are disjoint closed cutsets of $\eta$, then $[\eta]_{\Gamma_1}\subset A$, and every configuration agreeing with $\eta$ on $\Gamma_2\cup\dots\cup\Gamma_k$ has the $k-1$ disjoint closed cutsets $\Gamma_2,\dots,\Gamma_k$, so $[\eta]_{\Gamma_2\cup\dots\cup\Gamma_k}\subset E_{k-1}$ by induction; thus $\eta\in E_k$.
+
+By Lemma~\ref{lem:BK} and induction, each $E_k$ is decreasing and $\Prob(E_k)\le\Prob(A)\Prob(E_{k-1})\le\Prob(A)^k$. By the two claims, $\Prob(D_n\ge m)\le\Prob(E_m)\le(1-\theta_n)^m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}(b)]
+If $\nu$ satisfies \QQ{} with $\delta$, then $\Prob(1\le N_n\le2^{\delta n})\le\Prob(|\Pimax|\le2^{\delta n})\le e^{-\delta n}$, because $|\Pimax|=N_n$ on $\{N_n\ge1\}$; so \Sat{} holds. Conversely, assume \Sat{} and $\theta:=\theta_d(q)>0$, let $\delta_2$ be as in Corollary~\ref{cor:S8}, and put $c:=-\ln(1-\theta)\in(0,\infty)$ (note $\theta\le q<1$). With $m:=\lfloor\delta_2n\rfloor+1$ we have $n+1-m\ge(1-\delta_2)n$, so Theorem~\ref{thm:Ba} gives $\Prob(M_n\le(1-\delta_2)n)\le(1-\theta)^m\le e^{-c\delta_2n}$. Let $\delta:=\frac12\min(\delta_2,c\delta_2)$. For large $n$,
+\[
+\Prob(|\Pimax|\le2^{\delta n})\le\Prob\big(M_n\le(1-\delta_2)n\big)+\Prob\big(M_n>(1-\delta_2)n,\ |\Pimax|\le2^{\delta_2n}\big)\le e^{-c\delta_2n}+e^{-\delta_2n}\le e^{-\delta n}.\qedhere
+\]
+\end{proof}
+
+\subsection{The case of dimension two}
+\begin{lemma}\label{lem:theta2}
+Let $d=2$ and $q\ge0.99$, and let $p=1-q$ and $\lambda=8ep$. Then
+\[
+1-\theta_2(q)\le p+\frac{ep\lambda^3(2-\lambda)}{(1-\lambda)^2}\le0.010814<\frac1{92}.
+\]
+\end{lemma}
+
+\begin{proof}
+$1-\theta_2(q)=p+\Prob(0\text{ open},|C(0)|<\infty)$. By the first inequality of Corollary~\ref{cor:finite} with $r=1$ and Lemma~\ref{lem:animals},
+\[
+\Prob(0\text{ open},|C(0)|<\infty)\le\sum_{\ell\ge4}(\ell-2)e(8e)^{\ell-1}p^\ell=ep\sum_{j\ge3}(j-1)\lambda^j=\frac{ep\lambda^3(2-\lambda)}{(1-\lambda)^2}.
+\]
+The right-hand side is increasing in $p$, and at $p=0.01$ it is smaller than $0.000814$.
+\end{proof}
+
+\begin{corollary}\label{cor:92}
+Let $d=2$ and $q\ge0.99$. Then $\Prob(M_n\le n+1-m)\le92^{-m}$ for all $n\ge1$ and $m\ge0$.
+\end{corollary}
+
+\begin{proof}
+Combine Theorem~\ref{thm:Ba} with Lemma~\ref{lem:theta2}.
+\end{proof}
+
+\begin{remark}\label{rem:subcritical}
+If $(2d-1)q<1$, then \Sat{} holds for $q$ for an elementary reason: there are at most $2d(2d-1)^{n-1}$ paths in $\SAW_n$, so $\Prob(N_n\ge1)\le2d(2d-1)^{n-1}q^{n+1}$, which decays exponentially. In this regime $\theta_d(q)=0$, so Theorem~\ref{thm:B}(b) does not apply, and \QQ{} remains open there as well.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:C}}\label{sec:thmC}
+
+In this section $d=2$, $q\in[0.99,1)$, $p=1-q\le0.01$, and $\lambda=8ep\le0.08e<0.21747$, so that $\ln(1/\lambda)\ge1.5257$. All constants below are uniform in $q\in[0.99,1)$.
+
+\subsection{Local moves}
+Let $\pi\in\SAW_n$ be open.
+\begin{itemize}
+\item A \emph{switch at $j$} ($1\le j\le n-1$) exists if $\pi_j$ is a turn and $\pi_j^*:=\pi_{j-1}+\pi_{j+1}-\pi_j$ is open and not on $\pi$. Its \emph{path part} is $\{j-1,j,j+1\}$, its \emph{new site} is $\pi_j^*$, and its \emph{support} is $\{\pi_{j-1},\pi_j,\pi_{j+1},\pi_j^*\}$.
+\item A \emph{bump at $i$} ($0\le i\le n-1$) exists if, for a unit vector $w$ orthogonal to $\pi_{i+1}-\pi_i$, the sites $a':=\pi_i+w$ and $b':=\pi_{i+1}+w$ are open and not on $\pi$. Its path part is $\{i,i+1\}$, its new sites are $a',b'$, and its support is $\{\pi_i,\pi_{i+1},a',b'\}$.
+\end{itemize}
+Performing a switch replaces $\pi_j$ by $\pi_j^*$; performing a bump inserts $a',b'$ between $\pi_i$ and $\pi_{i+1}$, which adds two steps. Moves have \emph{pairwise disjoint supports contained in $\{\pi_0,\dots,\pi_{\lfloor n/2\rfloor}\}\cup(\Z^2\setminus\pi)$} if their path parts are pairwise disjoint subsets of $[0,\lfloor n/2\rfloor]$ and the new sites of distinct moves are distinct.
+
+\begin{lemma}\label{lem:moves}
+If an open path $\pi\in\SAW_n$ admits $k$ moves with pairwise disjoint supports contained in $\{\pi_0,\dots,\pi_{\lfloor n/2\rfloor}\}\cup(\Z^2\setminus\pi)$, then $N_n\ge2^{\min(k,\lfloor n/4\rfloor)}$.
+\end{lemma}
+
+\begin{proof}
+Let $m:=\min(k,\lfloor n/4\rfloor)$; if $m=0$ the claim holds because $\pi$ is counted. Otherwise fix $m$ of the moves, $\mu_1,\dots,\mu_m$, labelled so that their path parts satisfy $P_1<\dots<P_m$. For $A\subset\{1,\dots,m\}$ let $\pi^A$ be obtained from $\pi$ by performing every $\mu_r$ with $r\in A$, and let $b(A)$ be the number of bumps among them.
+
+\emph{Claim 1: $\pi^A$ is an open self-avoiding path from $0$ with $n+2b(A)$ steps.} If $\pi_j$ is replaced by a switch $\mu_r$, then $\pi_{j\pm1}$ belong to the support of $\mu_r$, so no other move replaces them or inserts sites next to them, and $\pi^A$ reads $\dots,\pi_{j-1},\pi_j^*,\pi_{j+1},\dots$ there; $\pi_j^*$ is adjacent to $\pi_{j\pm1}$. If $a',b'$ are inserted by a bump $\mu_r$ at $i$, then $\pi_i,\pi_{i+1}$ are untouched by other moves, and $\pi^A$ reads $\dots,\pi_i,a',b',\pi_{i+1},\dots$, a path because $a'-\pi_i=w$, $b'-a'=\pi_{i+1}-\pi_i$ and $\pi_{i+1}-b'=-w$. All other consecutive pairs of $\pi^A$ are steps of $\pi$. The sites of $\pi^A$ are the sites of $\pi$ that are not replaced, which are distinct, and the new sites of the moves in $A$, which are off $\pi$ and pairwise distinct. All of them are open, and $\pi_0=0$ is never replaced.
+
+\emph{Claim 2: if $A\ne A'$, the first $n$ steps of $\pi^A$ and $\pi^{A'}$ differ.} Let $r:=\min(A\triangle A')$, say $r\in A\setminus A'$, and $s:=\min P_r$. The moves $\mu_{r'}$ with $r'<r$ are performed in both paths or in neither, and their path parts lie in $[0,s-1]$; moves with $r'>r$ have path parts in $[s+1,\infty)$. The site $\pi_s$ is not replaced in either path (if $\mu_r$ is a switch at $j$ then $s=j-1$; if it is a bump at $i$ then $s=i$). So both paths coincide up to their visit of $\pi_s$, which occurs in both at time $\tau=s+2\beta$, with $\beta$ the number of bumps $\mu_{r'}$, $r'<r$, $r'\in A$; thus $\beta\le m-1$. At time $\tau+1$ the path $\pi^A$ is at $\pi^*_{s+1}$ or at $a'$, and $\pi^{A'}$ is at $\pi_{s+1}$; these sites differ. Finally $\tau+1\le\lfloor n/2\rfloor+2(\lfloor n/4\rfloor-1)\le n-2$, since $s+1\le\max P_r\le\lfloor n/2\rfloor$.
+
+By the two claims the first $n$ steps of the $2^m$ paths $\pi^A$ are distinct open paths in $\SAW_n$.
+\end{proof}
+
+\begin{remark}\label{rem:support}
+The path neighbours $\pi_{j\pm1}$ must belong to the support of a switch: with the smaller supports $\{\pi_j,\pi_j^*\}$ the statement is false. Let $n=12$ and $\pi=(0,0),(1,0),(1,1),(2,1),(2,2),(2,3),\dots,(2,10)$, and let the open sites be the sites of $\pi$ and $(0,1),(2,0),(1,2)$, which are $\pi_1^*,\pi_2^*,\pi_3^*$. The sets $\{\pi_j,\pi_j^*\}$, $j=1,2,3$, are pairwise disjoint and contained in $\{\pi_0,\dots,\pi_6\}\cup(\Z^2\setminus\pi)$, but $N_{12}=7<8$. Indeed, an open path of $12$ steps cannot stay in the eight sites of $[0,2]^2\setminus\{(0,2)\}$, so it reaches $(2,2)$ at some step $j$ and then runs up the dead-end column; this forces $j\in\{4,6\}$ by parity, and there are five such paths with $j=4$ and two with $j=6$. (Exhaustive check: \texttt{code/local\_moves/c4\_minimal\_counterexample.py}.) With the supports of Lemma~\ref{lem:moves} these three switches pairwise overlap.
+\end{remark}
+
+The following lemma is a counterpart of Lemma~\ref{lem:moves} for paths with slack; it is used only in Section~\ref{sec:gap}. A \emph{U-turn} of a path $W=(W_0,\dots,W_L)$ is an index $i$ with $W_{i+3}\sim W_i$.
+
+\begin{lemma}\label{lem:uturn}
+Let $W=(W_0=0,\dots,W_L)$ be an open self-avoiding path, let $i_1<\dots<i_k$ be U-turns of $W$ with $i_{j+1}\ge i_j+3$ and $i_k\le n-1$, and let $t\ge0$ be an integer with $L-2t\ge n$. Then $N_n\ge\sum_{s=0}^{\min(k,t)}\binom ks$.
+\end{lemma}
+
+\begin{proof}
+For $A\subset\{1,\dots,k\}$ with $|A|\le t$, delete the sites $W_{i_j+1},W_{i_j+2}$ for $j\in A$. The deleted pairs are disjoint and never contain an index $i_{j'}$ or $i_{j'}+3$, by the spacing condition. So the remaining sequence $W^A$ is a path ($W_{i_j}\sim W_{i_j+3}$), self-avoiding and open as a subsequence of $W$, starts at $0$, and has $L-2|A|\ge n$ steps. If $A\ne A'$, let $j:=\min(A\triangle A')$, say $j\in A$. The two paths coincide up to their visit of $W_{i_j}$, which occurs in both at time $i_j-2|A\cap[1,j)|\le n-1$; at the next time $W^A$ is at $W_{i_j+3}$ and $W^{A'}$ at $W_{i_j+1}$. So the first $n$ steps of the paths $W^A$ are distinct.
+\end{proof}
+
+\subsection{Two counting estimates}
+\begin{lemma}\label{lem:S}
+Let $L$ be a set of $N\ge1$ sites, and let $S_L$ be the sum of $|K|$ over the distinct closed $*$-clusters $K$ that meet $L$. Then $\Prob(S_L\ge N/2)\le e^{-0.0432N}$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:animals}, all closed $*$-clusters are finite almost surely. If $S_L\ge N/2$, let $X\subset L$ consist of the first site of $L$, in a fixed order, of each closed $*$-cluster meeting $L$. Then the clusters $K(x)$, $x\in X$, are pairwise disjoint closed $*$-connected sets with $x\in K(x)$ and $\sum_{x\in X}|K(x)|\ge N/2$. Given $X$ with $|X|=j$ and the sizes $s_x\ge1$, there are at most $\prod_x a(s_x)$ choices of the sets, and disjoint sets are all closed with probability $p^{\sum s_x}$. Using $\one\{\sum s_x\ge N/2\}\le e^{\theta(\sum s_x-N/2)}$ with $e^\theta=3/2$,
+\[
+\Prob(S_L\ge N/2)\le e^{-\theta N/2}\sum_{j=0}^N\binom NjG^j=e^{-\theta N/2}(1+G)^N,\qquad G:=\sum_{s\ge1}a(s)p^se^{\theta s}\le pe^\theta+\sum_{s\ge2}(\lambda e^\theta)^s,
+\]
+since $a(1)=1$ and $a(s)p^s\le\lambda^s$. Here $\lambda e^\theta\le0.326194$, so $G\le0.015+0.326194^2/0.673806\le0.17292$, $\ln(1+G)\le0.1595$ and $\theta/2\ge0.20273$; the bound is at most $e^{-0.0432N}$.
+\end{proof}
+
+\begin{lemma}\label{lem:binomial}
+If $Z$ is the number of closed sites in a fixed set of $N\ge1$ sites, then $\Prob(Z\ge N/20)\le e^{-0.03047N}$.
+\end{lemma}
+
+\begin{proof}
+With $k:=\lceil N/20\rceil$, $\Prob(Z\ge k)\le\binom Nkp^k\le(eNp/k)^k\le(20ep)^k\le(0.2e)^{N/20}=e^{-(\ln5-1)N/20}$, and $(\ln5-1)/20>0.03047$.
+\end{proof}
+
+\subsection{A walk along the horizontal axis}
+Write $r_x:=(x,0)$. For a finite set $K$ let $\min_xK$ and $\max_xK$ be the smallest and largest abscissae of its sites, $I_K:=\{\min_xK-1,\dots,\max_xK+1\}$, and $\ext(K):=\max_xK-\min_xK+1$, the number of columns met by $K$. If $K$ is $*$-connected, its abscissae form an integer interval, so $\ext(K)\le|K|$. Every site of $\Delta(K)$ (Lemma~\ref{lem:timar}) has its abscissa in $I_K$.
+
+Fix $n$ and assume
+\begin{equation*}
+\textup{(H)}\qquad|C(0)|=\infty,\ \text{and every closed $*$-cluster meeting }\{r_0,\dots,r_n\}\text{ is finite.}
+\end{equation*}
+We define an open walk $\psi$ from $0$ in stages. Put $f_0:=0$. At the beginning of stage $i\ge1$ the walk is at the open site $r_{f_{i-1}}$, with $f_{i-1}<n$. If $r_x$ is open for all $f_{i-1}\le x\le n$, the walk goes right to $r_n$ and stops. Otherwise let $c_i:=\min\{x>f_{i-1}:r_x\text{ closed}\}\le n$, $K_i:=K(r_{c_i})$, $g_i:=\max\{x:r_x\in K_i\}$ and $f_i:=g_i+1$. The walk goes right from $r_{f_{i-1}}$ to $r_{c_i-1}$ (the \emph{ray segment} of stage $i$), then follows a shortest path $\gamma_i$ in $\Delta(K_i)$ from $r_{c_i-1}$ to $r_{f_i}$, chosen by a fixed rule (the \emph{detour}), and stops if $f_i\ge n$. Since $c_{i+1}>f_i>c_i$, the construction stops.
+
+\emph{Validity.} (a) $r_0=0$ is open since $|C(0)|=\infty$. (b) $r_{c_i-1}\in\Delta(K_i)$: it is open, adjacent to $r_{c_i}\in K_i$, and joined to $0$ by the open walk built so far, so it lies in $C(0)$; and $C(0)$ is connected, infinite and disjoint from $K_i$, so $C(0)\subset U(K_i)$. (c) $r_{f_i}\in\Delta(K_i)$ and is open: $r_{f_i}\notin K_i$ by the maximality of $g_i$, it is adjacent to $r_{g_i}\in K_i$, a closed site $*$-adjacent to $K_i$ would belong to $K_i$, and the ray $\{r_x:x\ge f_i\}$ avoids $K_i$, so $r_{f_i}\in U(K_i)$. (d) $\Delta(K_i)$ is connected by Lemma~\ref{lem:timar}(T2) and consists of open sites, as in (c); so $\gamma_i$ exists, is open, and has at most $|\Delta(K_i)|-1\le8|K_i|$ steps. (e) The clusters $K_i$ are pairwise distinct, since $c_{i+1}>g_l$ for all $l\le i$, and all of them meet $\{r_0,\dots,r_n\}$.
+
+So $\psi$ is an open walk from $0$ to a site $r_X$ with $X\ge n$. The positions $0,\dots,n$ are covered by the ray segments $[f_{i-1},c_i-1]$, the final ray segment (if any), and the skipped intervals $[c_i,g_i]\subset I_{K_i}$; the detour $\gamma_i$ lies in the columns with abscissa in $I_{K_i}$, and $c_i-1,f_i\in I_{K_i}$.
+
+\begin{lemma}\label{lem:clean}
+Assume \textup{(H)}. Let $0\le x\le n-1$ with $x,x+1\notin\bigcup_iI_{K_i}$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\psi$ visits $r_x$ and $r_{x+1}$ exactly once, at consecutive times $\tau$ and $\tau+1$;
+\item $\psi$ lies in $\{$abscissa $\le x\}$ up to time $\tau$ and in $\{$abscissa $\ge x+1\}$ from time $\tau+1$ on, and its only sites in the columns $x$ and $x+1$ are $r_x$ and $r_{x+1}$;
+\item $\tau+1\le(x+1)+8\sum_{i:\,c_i\le x}|K_i|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The position $x$ is not skipped, so it lies in a ray segment, say that of stage $i$ (or in the final one); $x\ne c_i-1$, since otherwise $x+1=c_i\in I_{K_i}$. So $x+1$ lies in the same segment, and $\psi$ steps from $r_x$ to $r_{x+1}$. Each $I_{K_l}$ is an integer interval avoiding $x$ and $x+1$. For $l<i$ it contains $f_l\le f_{i-1}\le x$, so $I_{K_l}\subset(-\infty,x-1]$; for $l\ge i$ it contains $c_l\ge c_i\ge x+2$, so $I_{K_l}\subset[x+2,\infty)$. Hence the detours $\gamma_l$, $l<i$, occur before time $\tau$ in the columns $\le x-1$, the detours $\gamma_l$, $l\ge i$, occur after time $\tau+1$ in the columns $\ge x+2$, and the ray segments before (after) the step from $r_x$ to $r_{x+1}$ lie at positions $\le x$ ($\ge x+1$). This proves (i) and (ii). For (iii), the ray steps up to time $\tau+1$ are at most $x+1$ in number, and the detours before time $\tau$ are the $\gamma_l$ with $l<i$, each of at most $8|K_l|$ steps; finally $l<i$ if and only if $c_l\le x$.
+\end{proof}
+
+Let $\LE(\psi)$ be the chronological loop erasure of $\psi$: $\LE_0:=\psi_0$, and, as long as $\LE_k\ne\psi_{\mathrm{end}}$, $\sigma_k:=\max\{t:\psi_t=\LE_k\}$ and $\LE_{k+1}:=\psi_{\sigma_k+1}$. It is an open self-avoiding path from $0$ to $r_X$, so it has at least $n$ steps, and $\sigma_0<\sigma_1<\cdots$, so that $k\le\sigma_k$.
+
+\begin{lemma}\label{lem:LE}
+Assume \textup{(H)}, and let $x$ be as in Lemma~\ref{lem:clean}. Then $r_x$ and $r_{x+1}$ are consecutive sites of $\LE(\psi)$, the index of $r_{x+1}$ in $\LE(\psi)$ is at most $\tau+1$, and $(x,1),(x+1,1)\notin\LE(\psi)$.
+\end{lemma}
+
+\begin{proof}
+Let $k$ be the first index with $\sigma_k\ge\tau$. If $k=0$, all visits of $\psi_0=0$ occur up to time $\tau$ by Lemma~\ref{lem:clean}(ii). If $k\ge1$, then $\sigma_{k-1}+1\le\tau$, so $\LE_k$ is visited at a time $\le\tau$, and hence, by Lemma~\ref{lem:clean}(ii), only at times $\le\tau$. In both cases $\sigma_k=\tau$, so $\LE_k=r_x$, $\LE_{k+1}=\psi_{\tau+1}=r_{x+1}$, and $\sigma_{k+1}=\tau+1$ by Lemma~\ref{lem:clean}(i); thus $k+1\le\tau+1$. The last statement follows from Lemma~\ref{lem:clean}(ii), since $\LE(\psi)\subset\psi$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:C}(a)}
+Let $n\ge10^4$ and put
+\[
+s_0:=\lceil n/200\rceil,\qquad\ell:=\big\lfloor(\lfloor n/2\rfloor-4s_0-12)/5\big\rfloor,\qquad\ell_2:=\ell+s_0+2,\qquad N_2:=\ell_2+1.
+\]
+Let $\cG$ be the event that
+\begin{enumerate}[label=\textup{(g\arabic*)}]
+\item every closed $*$-cluster meeting $\{r_0,\dots,r_n\}$ has fewer than $s_0$ sites;
+\item the sum $S$ of $|K|$ over the closed $*$-clusters $K$ meeting $\{r_0,\dots,r_{\ell_2}\}$ satisfies $S<N_2/2$;
+\item the number $Z_0$ of closed sites among $r_0,\dots,r_{\ell_2}$ satisfies $Z_0<N_2/20$;
+\item the number $Z_1$ of closed sites among $(x,1)$, $0\le x\le\ell$, satisfies $Z_1<(\ell+1)/20$.
+\end{enumerate}
+
+\emph{Probability.} By Lemmas~\ref{lem:animals}, \ref{lem:S} and~\ref{lem:binomial},
+\[
+\Prob(\cG^c)\le(n+1)\lambda^{s_0}+e^{-0.0432N_2}+e^{-0.03047N_2}+e^{-0.03047(\ell+1)}.
+\]
+For $n\ge10^4$ we have $\ell\ge0.096n-4.3$ and $N_2\ge0.101n-1.3$, so
+\[
+\Prob(\cG^c)\le(n+1)e^{-0.00762n}+e^{-0.00436n+0.06}+e^{-0.00307n+0.04}+e^{-0.00292n+0.11}\le e^{-n/400}.
+\]
+
+\emph{Deterministic part.} Assume $\cG\cap\{|C(0)|=\infty\}$. Then (H) holds by (g1), and $\psi$ and $\LE(\psi)$ are defined; let $\pi$ consist of the first $n$ steps of $\LE(\psi)$. Call $x\in\{0,\dots,\ell-1\}$ \emph{clean} if $x,x+1\notin\bigcup_iI_{K_i}$ and $(x,1),(x+1,1)$ are open.
+\begin{enumerate}[label=\textup{\arabic*.}]
+\item \emph{Far clusters.} If $c_i>\ell_2$, then by (g1) $\min_xK_i\ge c_i-s_0+2\ge\ell+5$, so $I_{K_i}\subset[\ell+4,\infty)$ excludes no position $x\le\ell-1$. The $K_i$ with $c_i\le\ell_2$ are among the clusters meeting $\{r_0,\dots,r_{\ell_2}\}$.
+\item \emph{Counting.} A cluster $K$ excludes at most $|I_K|+1=\ext(K)+3\le|K|+3$ values of $x$; at most $Z_0$ clusters meet $\{r_0,\dots,r_{\ell_2}\}$; and a closed site $(x',1)$ excludes at most two values of $x$. Hence
+\[
+\#\{\text{clean }x\}\ge\ell-S-3Z_0-2Z_1\ge\ell-0.65N_2-0.1(\ell+1)\ge0.25\ell-0.00325n-2.7\ge0.02075n-3.8 .
+\]
+\item \emph{Early position.} For clean $x$, Lemma~\ref{lem:clean}(iii), item~1 and (g2) give $\tau+1\le\ell+8S<\ell+4N_2=5\ell+4s_0+12\le\lfloor n/2\rfloor$. By Lemma~\ref{lem:LE}, $r_x=\pi_i$ and $r_{x+1}=\pi_{i+1}$ for some $i$ with $i+1\le\lfloor n/2\rfloor$, and $(x,1),(x+1,1)$ are open and not on $\pi$.
+\item \emph{Moves.} For clean $x$, the bump at $i$ with $w=e_2$, $a'=(x,1)$ and $b'=(x+1,1)$ exists, and its support $\{r_x,r_{x+1},(x,1),(x+1,1)\}$ lies in $\{\pi_0,\dots,\pi_{\lfloor n/2\rfloor}\}\cup(\Z^2\setminus\pi)$. Taking every second clean position in increasing order gives $k\ge0.010375n-1.9\ge n/100$ bumps. Two chosen positions differ by at least $2$, so their sites $r_x,r_{x+1}$ and their new sites are distinct, and the supports are pairwise disjoint.
+\item By Lemma~\ref{lem:moves}, $N_n\ge2^{\min(k,\lfloor n/4\rfloor)}\ge2^{n/100}$.
+\end{enumerate}
+Hence $\{|C(0)|=\infty,\ N_n<2^{n/100}\}\subset\cG^c$, and Theorem~\ref{thm:C}(a) follows. \qed
+
+\subsection{Proof of Theorem~\ref{thm:C}(b) and (c)}
+\emph{Part (b).} Let $R:=\lfloor\eps n\rfloor$, assume $n$ is so large that $R\ge1$, and let $F:=\{0\leftrightarrow\partial B_R\}$. Since $\delta_1\le10^{-3}$,
+\[
+\Prob(F,\ N_n\le2^{\delta_1n})\le\Prob(F,\ |C(0)|<\infty)+\Prob(|C(0)|=\infty,\ N_n<2^{n/100}).
+\]
+The second term is at most $e^{-n/400}$ by part (a). On $F\cap\{|C(0)|<\infty\}$, $0$ is open and $C(0)$ contains $0$ and a site $z$ with $\|z\|_\infty=R$, so it meets at least $R+1$ rows or at least $R+1$ columns, and $h+w\ge R+2$ in the notation of Corollary~\ref{cor:finite}. That corollary gives $\Prob(F,|C(0)|<\infty)\le(R+3)\lambda^{R+2}(1-\lambda)^{-2}\le(\eps n+2)\lambda^{\eps n+1}(1-\lambda)^{-2}$, using again that $t\mapsto(t+1)\lambda^t$ is decreasing. As $\ln(1/\lambda)\ge1.5257>1$, both terms are at most $\frac12e^{-\delta_1n}$ for $n\ge n_1(\eps)$.
+
+\emph{Part (c).} By part (a) and Corollary~\ref{cor:finite},
+\[
+\Prob(1\le N_n\le2^{n/1000})\le\Prob(|C(0)|=\infty,\ N_n<2^{n/100})+\Prob(N_n\ge1,\ |C(0)|<\infty)\le e^{-n/400}+e^{-3\sqrt n},
+\]
+which is at most $e^{-2\sqrt n}$ for all $n$ larger than an absolute constant $n_2$. \qed
+
+\begin{remark}
+The proof of part (a) uses only the bounds of Section~\ref{subsec:tools2}, the two results of \cite{Tim13} in Lemma~\ref{lem:timar}, and Lemma~\ref{lem:moves} with bumps; it does not use \cite[Theorem~1]{DKNPS}. The constants $1/100$, $1/400$ and $1/1000$ are crude, and the exponent $2$ in part (c) may be replaced by any constant smaller than $3.05$, by Corollary~\ref{cor:finite}. The rate in part (c) is stretched exponential because on the event $\{|C(0)|<\infty\}$ the proof uses nothing but the cost of the closed circuit $\partial^{\mathrm{out}}C(0)$, which has at least $2\sqrt{n+1}$ sites.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:A}}\label{sec:thmA}
+
+Let $d=2$, $q\ge0.99$, $n\ge3$, $t_n=c_\Theta\sqrt n/\ln n$ and $m:=\lceil t_n\rceil$. Then
+\[
+\{|\Pimax|\le2^{t_n}\}\subset\{M_n\le n+1-m\}\cup\{M_n>n+1-m,\ |\Pimax|\le2^{t_n}\}.
+\]
+By Corollary~\ref{cor:92}, the first event has probability at most $92^{-m}\le e^{-4.52t_n}$. For the second event we apply Lemma~\ref{lem:raise} with $u:=m$ and $L:=2^{t_n}$. Then $K_u=\lceil m/c_\Theta\rceil-1<m/c_\Theta$, so $\sum_{j\le K_u}\binom{n+1}j\le(n+2)^{m/c_\Theta}$ by \eqref{eq:binom}, and $\max(1,((1-q)/q)^{K_u})=1$ because $q\ge\frac12$. For $n\ge n_2$ with $t_n\le n/1000$, Theorem~\ref{thm:C}(c) gives $\Prob(1\le N_n\le2^{t_n})\le e^{-2\sqrt n}$. Hence the second event has probability at most
+\[
+\exp\Big(t_n\ln2+\frac{m}{c_\Theta}\ln(n+2)-2\sqrt n\Big)\le\exp\Big(-\sqrt n+t_n\ln2+1+\frac{\ln(n+2)}{c_\Theta}\Big),
+\]
+where we used $m/c_\Theta<\sqrt n/\ln n+1/c_\Theta$ and $\ln(n+2)\le\ln n+2/n$. Since $t_n$ and $\ln(n+2)/c_\Theta$ are $o(\sqrt n)$, the right-hand side is at most $e^{-4t_n}$ for $n\ge n_0(c_\Theta)$, and then $\Prob(|\Pimax|\le2^{t_n})\le e^{-4.52t_n}+e^{-4t_n}\le e^{-3t_n}$. \qed
+
+\begin{remark}
+The argument needs the exponent $2>1$ in Theorem~\ref{thm:C}(c): a maximal path with $M_n>n+1-m$ may carry up to $m/c_\Theta$ sites that are not open, and the choice of their positions costs the factor $(n+2)^{m/c_\Theta}$, which is about $e^{\sqrt n}$ for $m\approx t_n$. An exponential rate in Theorem~\ref{thm:C}(c) is \Sat{} for $q$, and would give \QQ{} for every law with $q\ge0.99$ in dimension two, by Theorem~\ref{thm:B}(b) and Lemma~\ref{lem:theta2}.
+\end{remark}
+
+\section{Local surgery at a free turn}\label{sec:surgery}
+
+The last step of the proof of \cite[Theorem~2]{DKNPS} modifies the weights near a set $S$ of selected turns $y$ of a maximal directed path $\pi$ (the $R$-good turns of \cite{DKNPS}): every site $z$ within $\ell^1$-distance $R$ of $y\in S$ gets weight $1$ if $z\in\pi\cup\{y^*\}$ and weight $0$ otherwise. This makes $y$ a bifurcation, and Claim~2 in that proof shows that the map is local in the sense of \cite[Definition~7]{DKNPS}. In this section we test this mechanism, at a single turn, for self-avoiding paths.
+
+Throughout, $d=2$ in the examples, and we fix $\omega$, a path $\pi\in\Pimax(\omega)$, a free turn $y=\pi_k$ of $\pi$ with $\omega_y>\omega_{y^*}$, and a finite set $V\subset\Z^d$ containing $\pi_{k-1},y,\pi_{k+1},y^*$. For $\sigma\in\SAW_n$ let $\cD(\sigma):=W_\pi-W_\sigma\ge0$.
+
+\begin{lemma}\label{lem:comparison}
+If $\omega'=\omega$ off $V$, then $W'_\tau=W_\tau+\rho(\tau)$ with $\rho(\tau):=\sum_{z\in\tau\cap V}(\omega'_z-\omega_z)$ for every $\tau\in\SAW_n$. Hence $W'_\sigma-W'_\pi=-\cD(\sigma)+\rho(\sigma)-\rho(\pi)$.
+\end{lemma}
+
+\subsection{The surgery of the directed proof}
+Let $\omega'=\Phi^D(\omega)$ be equal to $1$ on $(\pi\cap V)\cup\{y^*\}$, to $0$ on $V\setminus(\pi\cup\{y^*\})$, and to $\omega$ off $V$. By Lemma~\ref{lem:comparison}, for $\sigma\in\SAW_n$,
+\begin{equation}\label{eq:PhiD}
+W'_\sigma-W'_\pi=-\cD(\sigma)+(1-\omega_{y^*})\one\{y^*\in\sigma\}-\sum_{z\in(\pi\cap V)\setminus\sigma}(1-\omega_z)-\sum_{z\in(\sigma\cap V)\setminus(\pi\cup\{y^*\})}\omega_z .
+\end{equation}
+In the directed setting a path through $y^*$ cannot visit $y$, and the proof of Claim~2 in \cite{DKNPS} compares an excursion of a competing path between two sites of $\pi$ with the piece of $\pi$ between them, which has the same length. Both facts fail for self-avoiding paths: a path can visit $y$, $y^*$ and all of $\pi\cap V$ at the price of two extra steps, which it can recover elsewhere, and then the second term in \eqref{eq:PhiD} wins.
+
+\begin{example}\label{ex:E1}
+Let $n=8$, $\Theta=\{0,1\}$,
+\[
+\pi=(0,0),(1,0),(2,0),(3,0),(3,1),(3,2),(4,2),(5,2),(6,2),
+\]
+$\omega=1$ exactly on $\pi_0,\dots,\pi_6$, and $V=y+\{-1,0,1\}^2$ with $y=\pi_3=(3,0)$. Then $\pi\in\Pimax(\omega)$ with $M_8(\omega)=7$, and $y$ is a free turn with $y^*=(2,1)$ and $\omega_y=1>0=\omega_{y^*}$. The surgery $\Phi^D$ changes only $\omega_{y^*}$, to $1$; the same configuration $\omega'$ is obtained when $V$ is the $\ell^1$-ball of radius $2$ around $y$, as in \cite{DKNPS}. The path
+\[
+\sigma=(0,0),(1,0),(2,0),(3,0),(3,1),(2,1),(2,2),(3,2),(4,2)
+\]
+contains all eight sites of weight $1$ in $\omega'$, so $W'_\sigma=8>7=W'_\pi$ and $\pi\notin\Pimax(\omega')$. The path $\sigma$ visits $y$ and $y^*$, makes a detour through $(2,2)$, where $\omega'=0$, and pays for it by dropping the last two sites of $\pi$, which have weight $0$. An exhaustive enumeration of $\SAW_8$ gives $|\Pimax(\omega)|=19$ and $|\Pimax(\omega')|=2$ (\texttt{code/surgery/check\_B5.py}, \texttt{code/surgery\_h1/check\_E1\_E2\_H1.py}).
+\end{example}
+
+\subsection{A neutralising surgery}
+Let $\omega'=\Phi^N(\omega)$ be equal to $0$ at $y$ and $y^*$, to $1$ on the \emph{corridor} $\cC:=(\pi\cap V)\setminus\{y\}$, to $0$ on $V\setminus(\pi\cup\{y^*\})$, and to $\omega$ off $V$. Put $g:=\sum_{z\in\cC}(1-\omega_z)$ and, for $\sigma\in\SAW_n$,
+\[
+\cL(\sigma):=\sum_{z\in\cC\setminus\sigma}(1-\omega_z)+\omega_{y^*}\one\{y^*\in\sigma\}+\sum_{z\in(\sigma\cap V)\setminus(\pi\cup\{y^*\})}\omega_z\ \ge0 .
+\]
+
+\begin{lemma}\label{lem:S10}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every $\sigma\in\SAW_n$, $W'_\sigma-W'_\pi=-\cD(\sigma)-\cL(\sigma)+\omega_y\one\{y\notin\sigma\}$.
+\item $\pi\in\Pimax(\omega')$ if and only if $\cD(\sigma)+\cL(\sigma)\ge\omega_y$ for every $\sigma\in\SAW_n$ with $y\notin\sigma$. For $\sigma$ with $\sigma\cap V=\emptyset$ this inequality reads $\cD(\sigma)\ge\omega_y-g$, which holds automatically if $g\ge\omega_y$.
+\end{enumerate}
+Assume now that $\pi\in\Pimax(\omega')$. Then:
+\begin{enumerate}[label=\textup{(\alph*)},resume]
+\item $y$ is a bifurcation of $\pi$ in $\omega'$;
+\item every $\sigma\in\Pimax(\omega')$ with $y\in\sigma$ lies in $\Pimax(\omega)$;
+\item every $\sigma\in\Pimax(\omega')$ with $y\notin\sigma$ that contains $\pi_{k-1},y^*,\pi_{k+1}$ consecutively, in either order, equals $\tilde\sigma^y$ for some $\tilde\sigma\in\Pimax(\omega)$ that contains $\pi_{k-1},y,\pi_{k+1}$ consecutively;
+\item every other $\sigma\in\Pimax(\omega')$ satisfies $y\notin\sigma$, does not contain $\pi_{k-1},y^*,\pi_{k+1}$ consecutively, and $\cD(\sigma)+\cL(\sigma)=\omega_y$.
+\end{enumerate}
+We say that the paths in (f) are \emph{of class \textup{(f)}}.
+\end{lemma}
+
+\begin{proof}
+(a) On $V$, $\omega'-\omega$ equals $1-\omega_z$ on $\cC$, $-\omega_y$ at $y$, $-\omega_{y^*}$ at $y^*$ and $-\omega_z$ on $V\setminus(\pi\cup\{y^*\})$. So $\rho(\pi)=g-\omega_y$ and $\rho(\sigma)-\rho(\pi)=\omega_y\one\{y\notin\sigma\}-\cL(\sigma)$; apply Lemma~\ref{lem:comparison}. (b) follows from (a), since for $\sigma\ni y$ the right-hand side of (a) is $\le0$, and $\cL(\sigma)=g$ if $\sigma\cap V=\emptyset$. (c) $y$ is a free turn of $\pi$ and $\omega'_y=\omega'_{y^*}$. (d) If $\sigma\in\Pimax(\omega')$ and $y\in\sigma$, then (a) gives $\cD(\sigma)+\cL(\sigma)=0$, so $\cD(\sigma)=0$. (e) Let $\sigma_j=y^*$ with $\{\sigma_{j-1},\sigma_{j+1}\}=\{\pi_{k-1},\pi_{k+1}\}$, and let $\tilde\sigma$ be $\sigma$ with $\sigma_j$ replaced by $y$. Since $y\notin\sigma$ and $y\sim\pi_{k\pm1}$, $\tilde\sigma\in\SAW_n$; $y$ is a free turn of $\tilde\sigma$ with corner $y^*$, and $\tilde\sigma^y=\sigma$. By (a), $\cD(\sigma)+\cL(\sigma)=\omega_y$, and $\cL(\sigma)\ge\omega_{y^*}$ as $y^*\in\sigma$; so $\cD(\tilde\sigma)=\cD(\sigma)-\omega_y+\omega_{y^*}=\omega_{y^*}-\cL(\sigma)\le0$, and $\tilde\sigma\in\Pimax(\omega)$. (f) follows from (a), (d) and (e).
+\end{proof}
+
+So, granted $\pi\in\Pimax(\omega')$ --- a global condition, by (b), which can fail even when $\pi\cap V$ is a single strand of $\pi$ (a set of consecutive sites of $\pi$) and $g\ge\omega_y>\omega_{y^*}$ (Example~\ref{ex:H1}) --- the surgery $\Phi^N$ gives (c)--(e); the paths of class (f) remain unexplained.
+
+\begin{example}\label{ex:E2}
+Let $n=10$, $\Theta=\{0,1\}$,
+\[
+\pi=(0,0),(1,0),(2,0),(3,0),(3,1),(3,2),\dots,(3,7),
+\]
+$\omega=1$ exactly on $(0,0),(1,0),(2,0),(3,0),(3,2),(3,3)$, $y=\pi_3=(3,0)$, $y^*=(2,1)$ and $V=y+\{-1,0,1\}^2$. Then $\pi\in\Pimax(\omega)$ with $M_{10}(\omega)=6$, $\pi\cap V=\{(2,0),(3,0),(3,1)\}$ is a single strand of $\pi$, and $g=1=\omega_y$. After $\Phi^N$ the sites of weight $1$ are $(0,0),(1,0),(2,0),(3,1),(3,2),(3,3)$, all on $\pi$, so $\pi\in\Pimax(\omega')$ and $M_{10}(\omega')=6$. An exhaustive enumeration of $\SAW_{10}$ gives $|\Pimax(\omega)|=230$ and $|\Pimax(\omega')|=364$: $210$ paths of $\Pimax(\omega')$ contain $y$ (Lemma~\ref{lem:S10}(d)), $138$ contain $\pi_2,y^*,\pi_4$ consecutively (Lemma~\ref{lem:S10}(e)), and $16$ are of class (f) (\texttt{code/surgery/check\_B5.py}, \texttt{code/surgery/check\_B5\_classf.py}). One of them is
+\[
+\sigma=(0,0),(1,0),(2,0),(2,-1),(3,-1),(4,-1),(4,0),(4,1),(3,1),(3,2),(3,3),
+\]
+which contains all six sites of weight $1$ in $\omega'$, avoids $y$ and $y^*$, and has $W_\sigma=5$; so $\sigma\notin\Pimax(\omega)$, and $\cD(\sigma)=1$, $\cL(\sigma)=0$. The path $\sigma$ is not of the form $\tilde\sigma^y$ with $\tilde\sigma\in\Pimax(\omega)$ passing through $\pi_2,y,\pi_4$ consecutively, since every such switch contains $y^*$. It is, however, of the form $\tau^y$ for three $\omega$-maximal paths $\tau$ that pass through $y$ in other ways, for instance $\tau=(0,0),(1,0),(2,0),(3,0),(3,-1),(4,-1),(4,0),(4,1),(3,1),(3,2),(3,3)$, whose corner at $y$ is $(2,-1)$. The path $\sigma$ violates item~2 of \cite[Definition~7]{DKNPS}: its excursion off $\pi$ between $z_0=(2,0)$ and $z_1=(3,1)$ is $\{(2,-1),(3,-1),(4,-1),(4,0),(4,1)\}$, of $\omega$-weight $0$, while the part $\pi(z_0,z_1)=\{(3,0)\}$ of $\pi$ strictly between $z_0$ and $z_1$ has $\omega$-weight $1$, and the excursion is not $\{y^*\}$. Of the $16$ paths of class (f), $15$ pass through $y^*$, none of them with $\pi_2,y^*,\pi_4$ consecutive, and $14$ are not of the form $\tau^z$ for any $\tau\in\Pimax(\omega)$ and any free turn $z$ of $\tau$; for example
+\[
+(0,0),(1,0),(2,0),(2,1),(1,1),(1,2),(2,2),(2,3),(3,3),(3,2),(3,1).
+\]
+Indeed, each of these $14$ paths has $\omega$-weight $5$ and misses exactly one site of weight $1$ in $\omega$, namely $y$, so a switch $\tau^z$ of an $\omega$-maximal $\tau$ equal to it would need $z=y$, and the enumeration excludes this.
+\end{example}
+
+The next lemma explains $\sigma$, using the free endpoint of the point-to-anywhere problem. For an ordered pair $(u,v)\in\{(\pi_{k-1},\pi_{k+1}),(\pi_{k+1},\pi_{k-1})\}$ and a self-avoiding path $\gamma=(u,p_1,\dots,p_{2s+1},v)$ in $V$, define $\Psi_{u,\gamma}:\SAW_n\to\SAW_n$ as follows: if $\tau_j=y$ and $(\tau_{j-1},\tau_{j+1})=(u,v)$ for some $j$, and the sequence $(\tau_0,\dots,\tau_{j-1},p_1,\dots,p_{2s+1},\tau_{j+1},\dots,\tau_n)$, truncated to its first $n+1$ terms, is self-avoiding, then $\Psi_{u,\gamma}(\tau)$ is this truncation; otherwise $\Psi_{u,\gamma}(\tau):=\tau$. There are at most $2N(V)$ such maps, where $N(V)$ is the number of self-avoiding paths in $V$; this bound does not depend on $n$.
+
+\begin{lemma}\label{lem:reservoir}
+Assume $\pi\in\Pimax(\omega')$ with $\omega'=\Phi^N(\omega)$, and let $\sigma\in\Pimax(\omega')$ be of class \textup{(f)}. Suppose that $\sigma$ visits $\pi_{k-1}$ and $\pi_{k+1}$ at times $a<b$, that the interior $\gamma^\circ:=\{\sigma_{a+1},\dots,\sigma_{b-1}\}$ of the subpath $\gamma:=(\sigma_a,\dots,\sigma_b)$ lies in $V\setminus(\pi\cup\{y^*\})$, and that, with $b-a=:2+2s$, there is a self-avoiding path $\xi=(\xi_1,\dots,\xi_{2s})$ with $\xi_1\sim\sigma_n$ that avoids $(\sigma\setminus\gamma^\circ)\cup\{y\}$. Then $s\ge1$,
+\[
+\tilde\sigma:=(\sigma_0,\dots,\sigma_a,y,\sigma_b,\dots,\sigma_n,\xi_1,\dots,\xi_{2s})\in\Pimax(\omega),
+\]
+and $\sigma=\Psi_{\sigma_a,\gamma}(\tilde\sigma)$.
+\end{lemma}
+
+\begin{proof}
+The difference $b-a$ is even, and $b-a=2$ would make $\sigma_{a+1}$ a common neighbour of $\pi_{k-1}$ and $\pi_{k+1}$, that is, $y$ or $y^*$, both excluded; so $s\ge1$. The sequence $\tilde\sigma$ has $a+2+(n-b)+2s=n$ steps, consecutive terms are adjacent, it starts at $0$, and its sites are those of $\sigma\setminus\gamma^\circ$, the site $y\notin\sigma$, and the sites of $\xi$; so $\tilde\sigma\in\SAW_n$. Next, $W_{\tilde\sigma}=W_\sigma-\sum_{z\in\gamma^\circ}\omega_z+\omega_y+\sum_i\omega_{\xi_i}$. Since $\sigma$ is of class (f), $\omega_y=\cD(\sigma)+\cL(\sigma)$, and $\cL(\sigma)\ge\sum_{z\in\gamma^\circ}\omega_z$ because $\gamma^\circ\subset(\sigma\cap V)\setminus(\pi\cup\{y^*\})$. Hence $W_{\tilde\sigma}\ge W_\pi$, and $\tilde\sigma\in\Pimax(\omega)$. Finally, in $\tilde\sigma$ the site $y$ is visited at time $a+1$ between $\sigma_a$ and $\sigma_b$; replacing it by $\sigma_{a+1},\dots,\sigma_{b-1}$ and truncating gives $\sigma$, which is self-avoiding, so $\Psi_{\sigma_a,\gamma}(\tilde\sigma)=\sigma$.
+\end{proof}
+
+\begin{remark}\label{rem:F3}
+In Example~\ref{ex:E2}, Lemma~\ref{lem:reservoir} applies to $\sigma$ with $\gamma=(2,0),(2,-1),(3,-1),(4,-1),(4,0),(4,1),(3,1)$, $s=2$ and $\xi=(3,4),(3,5),(3,6),(3,7)$, and gives $\tilde\sigma=\pi$. It does not explain the other $15$ paths of class (f) of Example~\ref{ex:E2}: each of them passes through $y^*$, and the subpath between its visits to $\pi_2$ and $\pi_4$ contains $y^*$ and sites of $\pi$ in its interior. Thus adding the maps $\Psi_{u,\gamma}$, whose number is bounded independently of $n$, to the switches in (L2) explains the detour competitor $\sigma$, but not the paths of class (f) that cross $V$ in other ways, nor competitors whose endpoint admits no continuation $\xi$.
+\end{remark}
+
+\begin{example}\label{ex:H1}
+The condition $g\ge\omega_y$ does not imply $\pi\in\Pimax(\omega')$, even when $\pi\cap V$ is a single strand. Let $R\ge2$, $a\ge1$, $n\ge a+2R+1$ and $\Theta=\{0,1\}$. Let $\pi$ make $a$ steps $+e_1$ from $0$ to $(a,0)$, then $R$ steps $-e_2$ to $y:=(a,-R)=\pi_{a+R}$, and then steps $-e_1$ until it has $n$ steps; let $\sigma$ make the same $a$ steps and then steps $+e_2$. Let $\omega:=1$ on $(\pi\cup\sigma)\setminus\{u\}$, where $u:=(a-1,0)$, and $\omega:=0$ elsewhere, and let $V:=y+\{-R,\dots,R\}^2$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $W_\pi=W_\sigma=n$, and no path in $\SAW_n$ is open, because the open cluster of $0$ is contained in $\{(0,0),\dots,(a-2,0)\}$ (the sites $(x,\pm1)$ with $x\le a-1$ have weight $0$ because $R\ge2$); so $M_n(\omega)=n$ and $\pi,\sigma\in\Pimax(\omega)$;
+\item $y$ is a free turn of $\pi$ with $y^*=(a-1,1-R)$, and $\omega_y=1>0=\omega_{y^*}$;
+\item $\pi\cap V$ consists of the consecutive sites $\pi_{\max(0,a-R)},\dots,\pi_{a+2R}$, and $g=1-\omega_u=1=\omega_y$;
+\item $\sigma\cap V\subset\{(x,0):a-R\le x\le a\}\subset\pi$ and $y\notin\sigma$, so $\cL(\sigma)=0$ and $\cD(\sigma)=0$.
+\end{enumerate}
+By Lemma~\ref{lem:S10}(a), $W'_\sigma-W'_\pi=\omega_y=1$ for $\omega'=\Phi^N(\omega)$, so $\pi\notin\Pimax(\omega')$. Here the second maximal path $\sigma$ shares the part of the corridor that carries the deficit $g$ and leaves $V$ without visiting $y$; after the surgery it receives the bonus $g$ and does not pay $\omega_y$. For $a=3$ and $R=2,3,4$ (with $n=8,10,12$) this was confirmed by exhaustive enumeration (\texttt{code/surgery\_h1/check\_E1\_E2\_H1.py}). In particular, an attempt to complete the argument of \cite{DKNPS} for self-avoiding paths by assuming that $\Phi^N$, applied at free turns with $g\ge\omega_y$ at which $\pi\cap V$ is a single strand, keeps $\pi$ maximal, fails already for a single turn.
+\end{example}
+
+%%SECTION8%%
+
+\end{document}

@@ -1,0 +1,18 @@
+(U) unresolved consistency, margin min_k (E K_n - 2^(-a/2) K_2n)/K_2n  (>=0 required)
+
+  alpha=0.25 L=2 c0(formula)=  6.024 margin=  0.0791   smallest working c0 ~  1.167
+
+  alpha=0.50 L=2 c0(formula)=  3.143 margin=  0.1452   smallest working c0 ~  0.749
+
+  alpha=0.90 L=2 c0(formula)=  1.866 margin=  0.2310   smallest working c0 ~  0.466
+
+  alpha=1.50 L=4 c0(formula)=  2.467 margin=  0.3625   smallest working c0 ~  0.473
+
+  alpha=3.00 L=7 c0(formula)=  3.500 margin=  0.6084   smallest working c0 ~  0.322
+(R) resolved barrier with margin: largest grid c with min ratio - (1+gamma/2) >= 0
+  beta=2 theta=   32768.0 gamma=0.500: holds for c = 4
+  beta=2 theta=       1.0 gamma=0.500: holds for c = 1
+  beta=3 theta=   69789.3 gamma=0.914: holds for c = 4
+  beta=3 theta=       1.0 gamma=0.914: holds for c = 1
+  beta=4 theta=   65536.0 gamma=1.500: holds for c = 2
+  beta=4 theta=       1.0 gamma=1.500: holds for c = 1

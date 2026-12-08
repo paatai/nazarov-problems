@@ -1,0 +1,607 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Symmetric planar bodies homothetic to their convex bodies of flotation: C\texttwosuperior{} limits as the density tends to one half are ellipses},
+  pdfauthor={Curated by Paata Ivanisvili},
+  pdfsubject={},
+  pdfkeywords={},
+  pdfcreator={},
+  pdfproducer={}
+}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\relax\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\vol}{vol}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\rc}{\mathsf{r}}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\begin{document}
+
+\title[Symmetric flotation homotheties near density one half]{Symmetric planar bodies homothetic to their convex bodies of flotation: \texorpdfstring{$C^2$}{C2} limits as the density tends to one half are ellipses}
+
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52A10; Secondary 52A20, 53A15}
+\keywords{Convex body of flotation, floating body, homothety conjecture, Radon curve, centro-affine curvature}
+
+\begin{abstract}
+The planar homothety conjecture for convex bodies of flotation asks whether every convex body $K$ with $K^D=\lambda K$ for some density $D$ and some $\lambda>0$ is an ellipse. Alfonseca, Nazarov, Ryabogin, Stancu and Yaskin proved this for origin-symmetric bodies close to the disc, with $D$ in a fixed compact subinterval of $(0,\frac12)$, and found asymmetric counterexamples with $D$ accumulating at $\frac12$. We study origin-symmetric solutions as $D\to\frac12$. After linear normalisation their limits are Radon bodies, i.e.\ $h_K(\theta)\rho_K(\theta+\frac\pi2)$ is constant, and some non-elliptic Radon bodies have $C^\infty$ support functions. We prove that if origin-symmetric solutions with $D_n\to\frac12$ converge, after linear maps, to a convex body $K_0$ in the $C^2$ topology of support functions, then $K_0$ is an ellipse. Consequently, an origin-symmetric body with a $C^2$ support function that satisfies $K^{D_n}=\lambda_nK$ along a sequence $D_n\to\frac12$ is an ellipse, and no non-elliptic body with a $C^2$ support function is such a limit: continuing a smooth non-elliptic Radon body to symmetric counterexamples fails in the $C^2$ topology. The proof combines a second-order expansion in $\lambda$ with an elementary inequality and the conjugacy involution of Radon curves; the obstruction is the difference $k(x)-k(x^*)$ of the centro-affine curvatures at conjugate points, whereas $k(x)k(x^*)$ is constant on every smooth Radon curve. We do not answer the question for a single density: the symmetric case without closeness to the disc, local rigidity near ellipses uniform as $D\to\frac12$, and solutions with non-smooth Radon limits such as the affine-regular hexagon remain open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Bodies of flotation and the question}\label{ss:question}
+Following \cite{ANRSY}, a \emph{body} in $\R^2$ is a nonempty compact set $K$ whose interior is connected and whose closure of the interior is $K$. For $\theta\in\R$ let $e(\theta)=(\cos\theta,\sin\theta)$ and, for $t\in\R$,
+\[
+W^{\pm}(\theta,t)=\{x\in\R^2:\ \pm(\ip{x}{e(\theta)}-t)\ge 0\}.
+\]
+If $0<D<1$, then for every $\theta$ there is a unique $t(\theta)$ with $\vol_2(W^+(\theta,t(\theta))\cap K)=D\vol_2(K)$, and the \emph{convex body of flotation} of $K$ is
+\[
+K^D=\bigcap_{\theta\in\R}W^-(\theta,t(\theta));
+\]
+moreover $K^D=\emptyset$ for $D\in(\frac12,1)$ \cite[p.~93]{ANRSY}. In terms of the cut-off area $\delta=D\vol_2(K)$ one writes $K_\delta=K^D$ \cite[p.~94]{ANRSY}; for convex $K$ this is the convex floating body of Sch\"utt and Werner \cite{SW90}, see also \cite{BL88}. Since affine bijections $A$ preserve ratios of areas, $(AK)^D=A(K^D)$. As $B^D$ is a disc concentric with the unit disc $B=\{|x|\le1\}$ for $D\in(0,\frac12)$, every ellipse is homothetic to each of its convex bodies of flotation with $D<\frac12$.
+
+In the words of \cite[p.~94]{ANRSY}:
+\begin{quote}
+``The homothety conjecture in $\R^2$ says that if a convex body is homothetic to one of its convex bodies of flotation, then it is an ellipse. To the best of our knowledge, the question was first raised in 1994 (see [5]). The homothety condition means that $K^D=\lambda K$ for some $D\in(0,1)$, $\lambda>0$. While the full homothety conjecture looks too strong to be true (we will show that it is actually false in $\R^2$), one can also consider various restricted versions of it, imposing additional assumptions on $K$, $D$, and/or $\lambda$.''
+\end{quote}
+Here [5] is \cite{SW94} in our list. Positive results are known for small cut-off areas: Sch\"utt and Werner \cite{SW94} proved that $K$ is an ellipsoid if $K_{\delta_k}$ is homothetic to $K$, with a common center of homothety, along a sequence $\delta_k\to0$; Stancu \cite{St06} proved the conjecture for bodies with boundary of class $C^{\ge4}$ and sufficiently small $\delta$; and Werner and Ye \cite{WY11} proved it for every convex body and $\delta\le\delta(K)$, and for the unit balls of $\ell_p^n$ and all $\delta$. Fish, Ryabogin, Sun and Yaskin proved that a planar convex body $K$ with $0\in\operatorname{int}K$ and $K_\delta=\lambda(\delta)K$ for every $\delta$ in a non-empty open interval is an ellipse \cite[Theorem~5.2]{FRSY}. The two theorems of \cite{ANRSY} are:
+\begin{quote}
+\cite[Theorem~1.1, p.~94]{ANRSY}. \emph{For every compact interval $I\subset(0,\frac12)$, there exists $\gamma>0$ such that if $K^D=\lambda K$ for some $D\in I$ and $\lambda>0$, $K\subset\R^2$ is origin-symmetric, and $(1-\gamma)B\subset K\subset(1+\gamma)B$, then $K$ is an ellipse.}
+
+\cite[Theorem~1.2, p.~94]{ANRSY}. \emph{The equation $K^D=\lambda K$ has infinitely many affinely non-equivalent asymmetric convex solutions $K\subset\R^2$. Moreover, these solutions can be chosen as small perturbations of the unit disk with the corresponding densities $D$ and homothety coefficients $\lambda$ accumulating at $\frac12$ and $0$, respectively.}
+\end{quote}
+The project's companion paper \cite{Iv} shows that the construction behind \cite[Theorem~1.2]{ANRSY} gives, for each admissible symmetry order, a continuous curve of pairwise affinely non-equivalent bodies. These bodies are not origin-symmetric. The restricted version of the conjecture that we consider is the origin-symmetric one.
+
+\begin{quote}
+\textbf{Question (Q).} \emph{Let $K\subset\R^2$ be an origin-symmetric convex body such that $K^D=\lambda K$ for some $D\in(0,\frac12)$ and $\lambda>0$. Must $K$ be an ellipse?}
+\end{quote}
+
+For origin-symmetric $K$ the body $K^D$ is origin-symmetric, so ``$K^D$ is homothetic to $K$'' and ``$K^D=\lambda K$ for some $\lambda>0$'' are the same condition. \cite[Theorem~1.1]{ANRSY} answers (Q) affirmatively for bodies close to the disc and densities in a fixed compact subinterval of $(0,\frac12)$; without these restrictions (Q) is open.
+
+\subsection{The regime \texorpdfstring{$D\to\frac12$}{D -> 1/2} and Radon bodies}\label{ss:regime}
+Let $h_K(\theta)=\max_{x\in K}\ip{x}{e(\theta)}$ and $\rho_K(\varphi)=\max\{t\ge0:\ te(\varphi)\in K\}$ be the support and the radial function of $K$. For origin-symmetric $K$, the relation $K^D=\lambda K$ is equivalent to an equation $\Phi_\lambda(K)\equiv\mathrm{const}$ for an explicit functional built from cap areas (Proposition~\ref{prop:reform}), and $\Phi_\lambda(K)$ tends, as $\lambda\to0$, to
+\[
+\Phi_0(K)(\theta)=h_K(\theta)\,\rho_K\bigl(\theta+\tfrac\pi2\bigr)=\tfrac12\,h_K(\theta)\vol_1\bigl(K\cap e(\theta)^\perp\bigr).
+\]
+Solutions with $D\to\frac12$ have $\lambda\to0$, and after linear normalisation their Hausdorff limits $K_0$ satisfy $\Phi_0(K_0)\equiv c$ (Proposition~\ref{prop:limit}). This limit equation says that $K_0$ is homothetic to its polar intersection body, the planar case of the fifth problem of Busemann and Petty \cite{BP56}. Zawalski \cite[\S3.3]{Za} identified this limit and observed that its solutions are exactly the bodies bounded by Radon curves \cite[Remark after Theorem~4.19]{Za}. We call them \emph{Radon bodies} (Definition~\ref{def:radon}). They are the unit balls of the planar norms in which Birkhoff orthogonality is symmetric \cite{Ra16,Day47,MS06}, and they form a $\GL(2)$-invariant class that contains, besides the ellipses, the affine-regular hexagon and non-elliptic bodies with $C^\infty$ support functions (Example~\ref{ex:radon}). So the answer to the limiting problem is negative \cite[Remark after Theorem~4.19]{Za}.
+
+This suggests a route to symmetric counterexamples to (Q) for $D$ near $\frac12$: continue a smooth non-elliptic Radon body to genuine solutions with $\lambda>0$. \cite[Theorem~1.1]{ANRSY} does not exclude this, because its neighbourhood of the disc is not uniform as $D\to\frac12$ (Remark~\ref{rem:multipliers}). Our results show that this route fails in the $C^2$ topology.
+
+\subsection{Main results}\label{ss:main}
+We write $\T=\R/2\pi\Z$, identify functions on $\T$ with $2\pi$-periodic functions on $\R$, and use $\nrm f=\sup|f|$ and $\nrm f_{C^m}=\sum_{j=0}^m\nrm{f^{(j)}}$. Support functions are regarded as functions on $\T$. An \emph{ellipse centred at the origin} is a set $TB$ with $T\in\GL(2)$.
+
+\begin{theorem}\label{thm:main}
+Let $K_n\subset\R^2$ be origin-symmetric convex bodies with $K_n^{D_n}=\lambda_nK_n$, where $D_n\in(0,\frac12)$, $\lambda_n>0$ and $D_n\to\frac12$. Suppose that there are $A_n\in\GL(2)$ and a convex body $K_0$ such that $h_{A_nK_n}\in C^2(\T)$ for all $n$ and
+\[
+\nrm{h_{A_nK_n}-h_{K_0}}_{C^2}\to0 .
+\]
+Then $K_0$ is an ellipse centred at the origin.
+\end{theorem}
+
+Nothing is assumed about the curvature of $K_0$, and the theorem does not say that the bodies $K_n$ are ellipses. Every origin-symmetric convex body has a linear image $AK$ with $B\subset AK\subset\sqrt2B$ (John's theorem). So, for any sequence of solutions as in Theorem~\ref{thm:main}, suitable linear images have Hausdorff limits along subsequences, and these limits are Radon bodies by Proposition~\ref{prop:limit}. The content of the theorem is that $C^2$ limits are ellipses. Applied to a constant sequence, it gives the following.
+
+\begin{corollary}\label{cor:single}
+Let $K\subset\R^2$ be an origin-symmetric convex body with $h_K\in C^2(\T)$. If $K^{D_n}=\lambda_nK$ for some $D_n\in(0,\frac12)$ and $\lambda_n>0$ with $D_n\to\frac12$, then $K$ is an ellipse.
+\end{corollary}
+
+\begin{corollary}\label{cor:isolation}
+Let $K_0\subset\R^2$ be an origin-symmetric convex body with $h_{K_0}\in C^2(\T)$ that is not an ellipse. There exist $\eta>0$ and $\varepsilon>0$ such that no origin-symmetric convex body $K$ with $K^D=\lambda K$ for some $D\in(\frac12-\varepsilon,\frac12)$ and $\lambda>0$ satisfies $h_{AK}\in C^2(\T)$ and $\nrm{h_{AK}-h_{K_0}}_{C^2}<\eta$ for some $A\in\GL(2)$. In particular, this holds for every non-elliptic Radon body $K_0$ with $h_{K_0}\in C^2(\T)$, such as those of Example~\ref{ex:radon}: no sequence of origin-symmetric solutions with $D\to\frac12$ converges to $K_0$ in $C^2$ modulo $\GL(2)$.
+\end{corollary}
+
+Thus the continuation route described in Section~\ref{ss:regime} fails in the $C^2$ topology (modulo $\GL(2)$). Solutions that converge to $K_0$ only in a weaker topology are not excluded.
+
+\begin{corollary}\label{cor:compact}
+Let $m\ge2$, $\alpha\in(0,1]$, $0<r\le R$ and $M>0$, and let $\mathcal C$ be the class of origin-symmetric convex bodies $K$ with $rB\subset K\subset RB$ and $\nrm{h_K}_{C^{m,\alpha}}\le M$. For every $\eta>0$ there is $\varepsilon>0$ such that, if $K\in\mathcal C$ and $K^D=\lambda K$ for some $D\in(\frac12-\varepsilon,\frac12)$ and $\lambda>0$, then $\nrm{h_K-h_E}_{C^m}<\eta$ for some ellipse $E$ centred at the origin.
+\end{corollary}
+
+Here $\nrm f_{C^{m,\alpha}}=\nrm f_{C^m}+\sup_{\theta\ne\theta'}|f^{(m)}(\theta)-f^{(m)}(\theta')|/|\theta-\theta'|^\alpha$, the supremum being over $\theta,\theta'\in\R$ with $0<|\theta-\theta'|\le\pi$. By John's theorem, Corollary~\ref{cor:compact} with $r=1$ and $R=\sqrt2$ applies to every body whose image in John position (which is unique up to orthogonal transformations) satisfies the $C^{m,\alpha}$ bound.
+
+\subsection{Idea of the proof}\label{ss:idea}
+For a body $K$ with $h_K\in C^2$ and positive radius of curvature, the functional of Section~\ref{ss:regime} has the expansion $\Phi_\lambda=\Phi_0+\lambda^2\Psi_2+o(\lambda^2)$, with an explicit $\Psi_2$ that involves the radius of curvature at the endpoint of the chord through the origin (Lemmas~\ref{lem:chord}--\ref{lem:sequences}). Let $\psi$ map $\theta$ to the normal angle of $\partial K$ at the point $\rho_K(\theta+\frac\pi2)e(\theta+\frac\pi2)$. Two exact facts drive the proof:
+\begin{itemize}
+\item[(a)] for \emph{every} such body, $\Phi_0(K)\ge\Phi_0(K)\circ\psi$ (Lemma~\ref{lem:FFpsi}), an elementary consequence of $\Phi_0(K)(\theta)=\max_{p\in K}\det(\rho_K(\theta+\frac\pi2)e(\theta+\frac\pi2),p)$;
+\item[(b)] on a Radon body with $h_K\in C^2$, $\psi\circ\psi=\mathrm{id}+\pi$, the radius of curvature is positive, and $q=(h_K+h_K'')h_K^3$ satisfies $q\cdot(q\circ\psi)=c^4$, where $c$ is the value of $\Phi_0(K)$ (Lemma~\ref{lem:radon}).
+\end{itemize}
+For solutions, $\Phi_0(K_n)=c_n-\lambda_n^2\Psi_2(K_n)+o(\lambda_n^2)$, so (a) gives $\Psi_2(K_n)\circ\psi_n\ge\Psi_2(K_n)-o(1)$. In the limit, $\Psi_2(K_0)\circ\psi_0\ge\Psi_2(K_0)$, and since $\psi_0$ is an involution modulo $\pi$, equality holds. By (b), $\Psi_2(K_0)=-q_0/(6c_0)$ and $\Psi_2(K_0)\circ\psi_0=-c_0^3/(6q_0)$, so $q_0\equiv c_0^2$, and this forces an ellipse (Lemma~\ref{lem:ellipse}). In centro-affine terms, $1/q$ is the centro-affine curvature $k$ and $\psi$ encodes the conjugate point $x^*$ of $x\in\partial K$. The order-$\lambda^2$ obstruction is $k(x)-k(x^*)$, while $c^4k(x)k(x^*)=1$ on every Radon body with $C^2$ support function. Section~\ref{ss:linearization} explains why this is the expected solvability condition.
+
+\subsection{Relation to earlier work}\label{ss:earlier}
+Proposition~\ref{prop:MR}, the fact that for origin-symmetric $K$ every support line of $K_\delta$ cuts off area exactly $\delta$, is the planar case of a theorem of Meyer and Reisner \cite{MR91}. Proposition~\ref{prop:limit} is known in substance: Zawalski \cite[\S3.3]{Za} showed that, for origin-symmetric $K\subset\R^n$, the floating bodies with cut-off volume $\frac12\vol_n(K)-\varepsilon$, rescaled by $\varepsilon^{-1}$, converge to the polar intersection body as $\varepsilon\to0$, and \cite[Remark after Theorem~4.19]{Za} relates the planar limit problem to \cite[Problem~5]{BP56} and to Radon curves \cite{Ra16}. Only the explicit bounds in Proposition~\ref{prop:limit} are added here. Lemma~\ref{lem:radon}(i)--(ii) are classical (conjugate diameters and the symmetry of Birkhoff orthogonality on Radon curves, \cite{Ra16,Day47,MS06}). The identity of Lemma~\ref{lem:radon}(iv), $c^4k(x)k(x^*)=1$, follows in one line from Theorems~5.4 and~5.5 of Balestro, Martini and Teixeira \cite{BMT} (Remark~\ref{rem:BMT}); we did not find it stated explicitly. Lemma~\ref{lem:ellipse} is classical. Theorem~\ref{thm:main} and Corollaries~\ref{cor:single}--\ref{cor:compact} are new as far as we can tell. Corollary~\ref{cor:single} and \cite[Theorem~5.2]{FRSY} are not comparable: Corollary~\ref{cor:single} needs only a sequence of densities accumulating at $\frac12$ instead of an open interval of cut-off areas, but it assumes origin-symmetry and $h_K\in C^2$, which \cite[Theorem~5.2]{FRSY} does not. In higher dimensions, \cite[Theorem~5.1]{FRSY} treats origin-symmetric infinitely smooth bodies $K\subset\R^n$, $n\ge3$, with $K_\delta$ homothetic to $K$ for every $\delta$ in an interval $(\delta_0,\frac12\vol_n(K))$. For the body of buoyancy, the analogue of the limiting problem has only ellipses as solutions: Zawalski \cite[Theorem~4.17]{Za} proved that a symmetric convex body $K\subset\R^2$ with boundary of class $C^2$ whose curve of buoyancy for $\delta=\frac12\vol_2(K)$ is homothetic to its polar intersection body is an ellipse. In a related direction, Rodriguez Marcondes and Stancu \cite{RMS} ``prove new results in which the homothety between a smooth convex body with positive Gauss curvature and certain small parameter deformation of it implies that the convex body is an ellipsoid'' (from their abstract).
+
+\subsection{Scope}\label{ss:scope}
+This paper does not answer Question~(Q). The symmetric case for a single density $D\in(0,\frac12)$, without closeness to the disc, remains open. So does local rigidity near ellipses with a neighbourhood that is uniform as $D\to\frac12$ (Problem~\ref{prob:local}). Our results say nothing about symmetric solutions whose normalised support functions are not precompact in $C^2$; their limits are Radon bodies that may be non-smooth, such as the affine-regular hexagon. Nor do they exclude non-elliptic solutions that converge in $C^2$ to an ellipse. Section~\ref{sec:remarks} discusses these points. The numerical computations in Section~\ref{ss:numerics} are evidence only and are not used in any proof.
+
+\subsection{Organisation and conventions}
+Section~\ref{sec:reform} recalls the convex floating body of a symmetric body, reformulates $K^D=\lambda K$ and treats the limit $\lambda\to0$. Section~\ref{sec:smooth} contains the second-order expansion for bodies with $C^2$ support functions, Section~\ref{sec:radon} the facts about Radon bodies, Section~\ref{sec:proofs} the proofs of the main results, and Section~\ref{sec:remarks} remarks, numerical evidence and open problems. Page and statement numbers of \cite{ANRSY} refer to the journal version; those of \cite{BMT}, \cite{FRSY} and \cite{Za} refer to the arXiv versions listed in the bibliography.
+
+Throughout, $|\cdot|=\vol_2$, $e'(\theta)=e(\theta+\frac\pi2)$, $J$ is the rotation by $\frac\pi2$, so that $Je(\theta)=e'(\theta)$ and $Je'(\theta)=-e(\theta)$, and $\det(v,w)=\ip{Jv}{w}$. For a convex body $K$ with $0\in\operatorname{int}K$, $K^\circ=\{y:\ \ip xy\le1\text{ for all }x\in K\}$ is its polar body, so that $\rho_{K^\circ}=1/h_K$.
+
+\section{The convex floating body of a symmetric body}\label{sec:reform}
+
+In this section $K$ is an origin-symmetric convex body, that is, a compact convex set with nonempty interior and $K=-K$; then $0\in\operatorname{int}K$. We write $h=h_K$, $\rho=\rho_K$ and, for $\theta,u\in\R$,
+\[
+\ell(\theta,u)=\vol_1\bigl(K\cap\{\ip{x}{e(\theta)}=u\}\bigr),\qquad A(\theta,t)=|K\cap W^+(\theta,t)|.
+\]
+By symmetry, $h(\theta+\pi)=h(\theta)$, $\rho(\varphi+\pi)=\rho(\varphi)$, $\ell(\theta,-u)=\ell(\theta,u)$ and $\ell(\theta,0)=2\rho(\theta+\frac\pi2)$. The section of $K$ at a convex combination of two levels contains the corresponding convex combination of the sections, so $\ell(\theta,\cdot)$ is concave on $[-h(\theta),h(\theta)]$. It is positive on $(-h(\theta),h(\theta))$ and vanishes outside $[-h(\theta),h(\theta)]$. Being even and concave, it is non-increasing on $[0,h(\theta)]$. By Fubini's theorem $A(\theta,t)=\int_t^\infty\ell(\theta,u)\,du$, so $A(\theta,\cdot)$ is continuous and strictly decreasing on $[-h(\theta),h(\theta)]$, with $A(\theta,0)=\frac12|K|$ and $A(\theta,h(\theta))=0$. Hence, for $0<\delta<\frac12|K|$ and every $\theta$, there is a unique $t_\delta(\theta)\in(0,h(\theta))$ with $A(\theta,t_\delta(\theta))=\delta$, and
+\[
+K_\delta=\bigcap_{\theta\in\R}W^-(\theta,t_\delta(\theta)),\qquad K^D=K_\delta\ \text{ for }\delta=D|K|,\ D\in(0,\tfrac12).
+\]
+Since $K\cap W^+(\theta+\pi,t)=-(K\cap W^+(\theta,t))$, we have $t_\delta(\theta+\pi)=t_\delta(\theta)$, and $K_\delta$ is origin-symmetric.
+
+\begin{lemma}[reflected cap]\label{lem:reflect}
+Let $\theta\in\R$ and $0<t<h(\theta)$, let $m$ be the midpoint of the chord $K\cap\{\ip{x}{e(\theta)}=t\}$, and let $\sigma_m(x)=2m-x$. Then $\sigma_m\bigl(K\cap W^+(\theta,t)\bigr)\subset K\cap W^-(\theta,t)$.
+\end{lemma}
+
+\begin{proof}
+Write points as $x=ue(\theta)+we'(\theta)$. For $|u|\le h(\theta)$ the section of $K$ at level $u$ is $\{ue(\theta)+we'(\theta):\ a(u)\le w\le b(u)\}$, where $b$ is concave and $a$ is convex on $[-h(\theta),h(\theta)]$, and $a(u)=-b(-u)$ because $K=-K$. The midpoint is $m=te(\theta)+w_me'(\theta)$ with $2w_m=a(t)+b(t)=b(t)-b(-t)$. A point $ue(\theta)+we'(\theta)$ of the cap, with $t\le u\le h(\theta)$ and $a(u)\le w\le b(u)$, is mapped by $\sigma_m$ to $u'e(\theta)+w'e'(\theta)$ with $u'=2t-u$ and $w'=2w_m-w$. Put $s=u-t\in[0,h(\theta)-t]$. Then $u'=t-s\in[-h(\theta),t]$, and it remains to show that $a(t-s)\le w'\le b(t-s)$. It suffices that $2w_m-a(t+s)\le b(t-s)$ and $2w_m-b(t+s)\ge a(t-s)$. By the formulas for $w_m$ and $a$, these two inequalities read
+\[
+b(t)-b(t-s)\le b(-t)-b(-t-s),\qquad b(s-t)-b(-t)\ge b(t+s)-b(t).
+\]
+Both hold because the increment $v\mapsto b(v+s)-b(v)$ of the concave function $b$ is non-increasing, and $-t-s<t-s$, $-t<t$. All points involved lie in $[-h(\theta),h(\theta)]$ since $0\le s\le h(\theta)-t$.
+\end{proof}
+
+\begin{lemma}\label{lem:halfplane}
+Let $0<\delta<\frac12|K|$, $\theta\in\R$, and let $m$ be the midpoint of the chord $K\cap\{\ip{x}{e(\theta)}=t_\delta(\theta)\}$. Then $|K\cap H|\ge\delta$ for every closed half-plane $H$ whose boundary line contains $m$.
+\end{lemma}
+
+\begin{proof}
+Let $Q=K\cap W^+(\theta,t_\delta(\theta))$, so $|Q|=\delta$, and $Q'=\sigma_m(Q)$. By Lemma~\ref{lem:reflect}, $Q'\subset K\cap W^-(\theta,t_\delta(\theta))$, so $Q\cap Q'$ is contained in a line. The half-plane $H'=\sigma_m(H)$ is the closed half-plane complementary to $H$. Hence
+\[
+|K\cap H|\ge|Q\cap H|+|Q'\cap H|=|Q\cap H|+|Q\cap H'|\ge|Q|=\delta.\qedhere
+\]
+\end{proof}
+
+\begin{proposition}[planar case of \cite{MR91}]\label{prop:MR}
+Let $0<\delta<\frac12|K|$. Then $h_{K_\delta}=t_\delta$, and for every $\theta$ the midpoint of the chord $K\cap\{\ip{x}{e(\theta)}=t_\delta(\theta)\}$ lies in $K_\delta$. In particular, every support line of $K_\delta$ cuts off area exactly $\delta$ from $K$.
+\end{proposition}
+
+\begin{proof}
+Since $K_\delta\subset W^-(\theta,t_\delta(\theta))$, $h_{K_\delta}\le t_\delta$. Let $m$ be the midpoint of the chord at level $t_\delta(\theta)$ in direction $\theta$. Suppose that $\ip{m}{e(\varphi)}>t_\delta(\varphi)$ for some $\varphi$, and let $H=\{x:\ \ip{x}{e(\varphi)}\ge\ip{m}{e(\varphi)}\}$. Then $m\in\partial H$, so $|K\cap H|\ge\delta$ by Lemma~\ref{lem:halfplane}. On the other hand, $|K\cap H|=A(\varphi,\ip{m}{e(\varphi)})<A(\varphi,t_\delta(\varphi))=\delta$, since $A(\varphi,\cdot)$ is strictly decreasing on $[-h(\varphi),h(\varphi)]$ and vanishes beyond $h(\varphi)$. This contradiction shows that $m\in K_\delta$. As $\ip{m}{e(\theta)}=t_\delta(\theta)$, we get $h_{K_\delta}(\theta)\ge t_\delta(\theta)$.
+\end{proof}
+
+Proposition~\ref{prop:MR} is the planar case of a theorem of Meyer and Reisner \cite{MR91} on symmetric convex bodies; the proof above is included for completeness. The next proposition reformulates the homothety relation.
+
+\begin{proposition}\label{prop:reform}
+For $\lambda\in(0,1]$ and $\theta\in\R$ let
+\begin{equation}\label{eq:Phi}
+\Phi_\lambda(\theta)=\frac12\int_0^{h(\theta)}\ell(\theta,\lambda v)\,dv=\frac{\frac12|K|-A(\theta,\lambda h(\theta))}{2\lambda},\qquad \Phi_0(\theta)=\frac12h(\theta)\ell(\theta,0)=h(\theta)\rho\bigl(\theta+\tfrac\pi2\bigr).
+\end{equation}
+Let $D\in(0,\frac12)$, $\lambda>0$ and $\delta=D|K|$. Then $K^D=\lambda K$ if and only if $\lambda<1$ and $A(\theta,\lambda h(\theta))=\delta$ for every $\theta$, if and only if $\lambda<1$ and
+\begin{equation}\label{eq:reform}
+\Phi_\lambda(\theta)=\frac{(\frac12-D)|K|}{2\lambda}\qquad\text{for every }\theta\in\R .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The second expression for $\Phi_\lambda$ follows from $\int_0^{\lambda h}\ell(\theta,u)\,du=A(\theta,0)-A(\theta,\lambda h)$ and the substitution $u=\lambda v$. Hence, for $\lambda<1$, $A(\theta,\lambda h(\theta))=\delta$ for all $\theta$ if and only if \eqref{eq:reform} holds. If $\lambda<1$ and $A(\theta,\lambda h(\theta))=\delta$ for all $\theta$, then $t_\delta=\lambda h$ by uniqueness, so $K_\delta=\bigcap_\theta W^-(\theta,\lambda h(\theta))=\lambda K$. Conversely, if $K_\delta=\lambda K$, then Proposition~\ref{prop:MR} gives $t_\delta=h_{K_\delta}=\lambda h$. Since $t_\delta<h$, this forces $\lambda<1$, and $A(\theta,\lambda h(\theta))=A(\theta,t_\delta(\theta))=\delta$.
+\end{proof}
+
+\begin{remark}\label{rem:midpoint}
+If $K$ is strictly convex, the support line of $\lambda K$ with normal $e(\theta)$ touches $\lambda K$ at one point, $\lambda x(\theta)$, where $x(\theta)$ is the point of $\partial K$ with outer normal $e(\theta)$. So, by Proposition~\ref{prop:MR}, $K^D=\lambda K$ implies that the chord $K\cap\{\ip x{e(\theta)}=\lambda h(\theta)\}$ has midpoint $\lambda x(\theta)$ for every $\theta$; this is the Dupin property used in the proof of \cite[Theorem~5.2]{FRSY}. We do not use this remark.
+\end{remark}
+
+The limit $\lambda\to0$ of \eqref{eq:reform} is governed by $\Phi_0$. The following bounds are uniform in $\lambda$.
+
+\begin{proposition}\label{prop:limit}
+Let $K$ be an origin-symmetric convex body with $rB\subset K\subset RB$, $0<r\le R$.
+\begin{itemize}
+\item[(a)] For every $\lambda\in(0,1]$, $0\le\Phi_0-\Phi_\lambda\le\frac\lambda2\Phi_0\le\frac{\lambda R^2}2$.
+\item[(b)] If $K^D=\lambda K$ with $D\in(0,\frac12)$ and $\lambda>0$, and $c=\frac{(1/2-D)|K|}{2\lambda}$, then
+\[
+\nrm{\Phi_0-c}\le\frac{\lambda R^2}{2},\qquad \frac{r^2}{2}\le c\le R^2,\qquad \frac{r^2}{\pi R^2}\,\lambda\le\frac12-D\le\frac{2R^2}{\pi r^2}\,\lambda .
+\]
+\item[(c)] Let $K_n$ be origin-symmetric convex bodies with $rB\subset K_n\subset RB$ and $K_n^{D_n}=\lambda_nK_n$, $D_n\in(0,\frac12)$, $\lambda_n>0$, and let $c_n=\frac{(1/2-D_n)|K_n|}{2\lambda_n}$. Then $D_n\to\frac12$ if and only if $\lambda_n\to0$. In that case, if a subsequence $K_{n_j}$ converges in the Hausdorff metric to a convex body $K_0$, then $c_{n_j}$ converges to some $c_0\ge r^2/2$ and $\Phi_0(K_0)\equiv c_0$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+(a) Fix $\theta$ and write $h=h(\theta)$ and $\ell(u)=\ell(\theta,u)$. Since $\ell$ is concave on $[0,h]$, non-increasing there and nonnegative at $h$, we have $(1-\frac uh)\ell(0)\le\ell(u)\le\ell(0)$ for $u\in[0,h]$. For $v\in[0,h]$ we have $\lambda v\in[0,h]$, hence
+\[
+0\le\Phi_0-\Phi_\lambda=\frac12\int_0^h\bigl(\ell(0)-\ell(\lambda v)\bigr)\,dv\le\frac12\int_0^h\frac{\lambda v}{h}\,\ell(0)\,dv=\frac{\lambda h\,\ell(0)}{4}=\frac\lambda2\Phi_0 .
+\]
+Finally $\Phi_0=h\rho(\theta+\frac\pi2)\le R^2$.
+
+(b) By Proposition~\ref{prop:reform}, $\lambda<1$ and $\Phi_\lambda\equiv c$. By (a), $c\le\Phi_0\le c+\frac{\lambda R^2}2$, and $c\ge(1-\frac\lambda2)\Phi_0\ge\frac12\Phi_0\ge\frac{r^2}2$ because $\Phi_0\ge r^2$. Also $c\le\Phi_0\le R^2$. The bounds for $\frac12-D=2\lambda c/|K|$ follow from $\pi r^2\le|K|\le\pi R^2$.
+
+(c) The equivalence follows from the last inequalities in (b). Suppose $\lambda_n\to0$ and $K_{n_j}\to K_0$. Then $K_0$ is origin-symmetric, $rB\subset K_0\subset RB$, and $h_{K_{n_j}}\to h_{K_0}$ uniformly. If $L,L'$ are convex bodies containing $rB$ and contained in $RB$, and $\nrm{h_L-h_{L'}}\le\varepsilon$, then $L'\subset L+\varepsilon B\subset(1+\frac\varepsilon r)L$, so $\rho_{L'}\le(1+\frac\varepsilon r)\rho_L$ and, by symmetry in $L,L'$,
+\begin{equation}\label{eq:radial}
+\nrm{\rho_L-\rho_{L'}}\le\frac Rr\,\nrm{h_L-h_{L'}} .
+\end{equation}
+Hence $\Phi_0(K_{n_j})\to\Phi_0(K_0)$ uniformly. By (b), $\nrm{\Phi_0(K_{n_j})-c_{n_j}}\le\lambda_{n_j}R^2/2\to0$. Therefore $c_{n_j}$ converges to $c_0=\Phi_0(K_0)(0)$, and $\Phi_0(K_0)\equiv c_0\ge r^2/2$.
+\end{proof}
+
+\begin{definition}\label{def:radon}
+An origin-symmetric convex body $K\subset\R^2$ is a \emph{Radon body} if $\Phi_0(K)(\theta)=h_K(\theta)\rho_K(\theta+\frac\pi2)$ is constant; the constant $c>0$ is called the \emph{constant} of $K$.
+\end{definition}
+
+\begin{remark}\label{rem:radon}
+(i) Since $\rho_K(\theta+\frac\pi2)=\rho_{J^{-1}K}(\theta)$, $\rho_{K^\circ}=1/h_K$ and $J^{-1}K=JK$, the body $K$ is a Radon body with constant $c$ if and only if $JK=cK^\circ$. In the plane the intersection body of $K$ is $IK=2JK$, because $\vol_1(K\cap e(\theta)^\perp)=2\rho_K(\theta+\frac\pi2)$; so $K$ is a Radon body if and only if it is a dilate of its polar intersection body $(IK)^\circ$, which is the condition of \cite[Problem~5]{BP56} in the plane, see \cite[Remark after Theorem~4.19]{Za}.
+
+(ii) The class of Radon bodies is invariant under $\GL(2)$. Indeed, for $A\in\GL(2)$ one has $A^{-T}=(\det A)^{-1}JAJ^{-1}$, so $(AK)^\circ=A^{-T}K^\circ$ and $JK=cK^\circ$ give $J(AK)=c\,|\det A|\,(AK)^\circ$. Since $JB=B=B^\circ$, every ellipse centred at the origin is a Radon body. Let $H$ be the regular hexagon with vertices $e(k\pi/3)$, $k=0,\dots,5$. Then $JH$ is the regular hexagon with vertices $e(\frac\pi6+\frac{k\pi}3)$, and $H^\circ$, whose edges have normals $e(k\pi/3)$ and distance $1$ from the origin, is the regular hexagon with vertices $\frac2{\sqrt3}e(\frac\pi6+\frac{k\pi}3)$. Hence $JH=\frac{\sqrt3}2H^\circ$, and $H$ and every affine-regular hexagon are Radon bodies. More examples, including non-elliptic bodies with $C^\infty$ support functions, are in Example~\ref{ex:radon}.
+
+(iii) The boundaries of Radon bodies are the Radon curves, that is, the unit circles of the planar norms for which Birkhoff orthogonality is symmetric. Radon constructed such norms by means of polarity and a rotation by a right angle, and showed that his construction gives all of them \cite{Ra16}; see \cite{MS06} for this and for later constructions, among them Day's \cite{Day47}. We only use Definition~\ref{def:radon}.
+\end{remark}
+
+\section{Bodies with \texorpdfstring{$C^2$}{C2} support functions}\label{sec:smooth}
+
+\subsection{Support functions}
+Let $K$ be a convex body and $h=h_K$. We use three elementary facts.
+
+\smallskip\noindent\textbf{(S1)} If $h\in C^1(\T)$, then for every $\beta$ the support line $\{\ip x{e(\beta)}=h(\beta)\}$ meets $K$ only at
+\[
+x(\beta)=h(\beta)e(\beta)+h'(\beta)e'(\beta).
+\]
+Indeed, if $p\in K$ lies on this line, then $g(\gamma)=h(\gamma)-\ip p{e(\gamma)}\ge0$ and $g(\beta)=0$, so $g'(\beta)=0$, i.e.\ $\ip p{e'(\beta)}=h'(\beta)$, and $p=x(\beta)$.
+
+\smallskip\noindent\textbf{(S2)} If $h\in C^2(\T)$, then $x\in C^1$ and $x'=\rc\,e'$, where $\rc=h+h''$. Moreover, for all $\beta,\gamma\in\R$,
+\begin{equation}\label{eq:sinrep}
+h(\gamma)-\ip{x(\beta)}{e(\gamma)}=\int_\beta^\gamma\sin(\gamma-s)\,\rc(s)\,ds,
+\end{equation}
+and $\rc\ge0$. Indeed, $g_\beta(\gamma)=h(\gamma)-\ip{x(\beta)}{e(\gamma)}$ satisfies $g_\beta+g_\beta''=\rc$ and $g_\beta(\beta)=g_\beta'(\beta)=0$, which gives \eqref{eq:sinrep}; and $g_\beta\ge0$ has a minimum at $\beta$, so $\rc(\beta)=g_\beta''(\beta)\ge0$. The function $\rc$ is the radius of curvature of $\partial K$ as a function of the normal angle.
+
+\smallskip\noindent\textbf{(S3)} Conversely, if $g\in C^2(\T)$ is positive and $g+g''\ge0$, then $g$ is the support function of the convex body $L=\bigcap_\gamma\{x:\ \ip x{e(\gamma)}\le g(\gamma)\}$. Indeed, $L$ is compact and contains $(\min g)B$, and $h_L\le g$. For fixed $\beta$ let $z=g(\beta)e(\beta)+g'(\beta)e'(\beta)$ and $f(\gamma)=g(\gamma)-\ip z{e(\gamma)}$. Then $f+f''=g+g''\ge0$ and $f(\beta)=f'(\beta)=0$, so $f(\gamma)=\int_\beta^\gamma\sin(\gamma-s)(g+g'')(s)\,ds\ge0$ for $|\gamma-\beta|\le\pi$, hence for all $\gamma$. Thus $z\in L$ and $h_L(\beta)\ge\ip z{e(\beta)}=g(\beta)$.
+
+\subsection{The class \texorpdfstring{$\cK$}{K}}
+For $0<r\le R$ and $0<\rc_-\le\rc_+$ let $\cK(r,R,\rc_-,\rc_+)$ be the set of origin-symmetric convex bodies $K$ with $h=h_K\in C^2(\T)$,
+\[
+r\le h\le R\qquad\text{and}\qquad \rc_-\le\rc=h+h''\le\rc_+ .
+\]
+Then $rB\subset K\subset RB$. Let $\gamma_0=\arccos(r/R)\in[0,\frac\pi2)$. For $K\in\cK(r,R,\rc_-,\rc_+)$ we record the following facts.
+
+\smallskip\noindent\textbf{(K1)} The map $\beta\mapsto x(\beta)$ is a bijection of $\T$ onto $\partial K$, $x'=\rc e'\ne0$, and $x(\beta+\pi)=-x(\beta)$. In particular every boundary point has exactly one outer normal, and $K$ is strictly convex. Indeed, every $p\in\partial K$ has an outer normal $e(\beta)$, and then $p=x(\beta)$ by (S1). If $p$ had two outer normals, it would have all outer normals in an arc between them, and $x$ would be constant on that arc, contradicting $x'\ne0$. A segment in $\partial K$ would have a single outer normal $e(\beta)$ at all its points, contradicting (S1).
+
+\smallskip\noindent\textbf{(K2)} The polar angle of $x(\beta)$ is $\phi(\beta)=\beta+\arctan(h'(\beta)/h(\beta))$, so that $x(\beta)=|x(\beta)|\,e(\phi(\beta))$. The function $\phi$ is $C^1$, $\phi(\beta+\pi)=\phi(\beta)+\pi$,
+\[
+\phi'=\frac{h\,\rc}{|x|^2}\in\Bigl[\frac{\rc_-r}{R^2},\frac{\rc_+R}{r^2}\Bigr],\qquad |\phi(\beta)-\beta|\le\gamma_0 ,
+\]
+because $r\le h\le|x|\le R$ and $\cos(\phi(\beta)-\beta)=h(\beta)/|x(\beta)|$. Thus $\phi$ is an increasing $C^1$ diffeomorphism of $\R$.
+
+\smallskip\noindent\textbf{(K3)} Let $y(\theta)=\rho(\theta+\frac\pi2)e'(\theta)$, the boundary point in the direction $e'(\theta)$, and $\psi(\theta)=\phi^{-1}(\theta+\frac\pi2)$. Then $x(\psi(\theta))=y(\theta)$, so $e(\psi(\theta))$ is the outer normal at $y(\theta)$. The function $\psi$ is $C^1$, $\psi(\theta+\pi)=\psi(\theta)+\pi$, $|\psi(\theta)-\theta-\frac\pi2|\le\gamma_0$ and $\sin(\psi(\theta)-\theta)\ge\cos\gamma_0=r/R$. Moreover,
+\begin{equation}\label{eq:Fdet}
+F:=\Phi_0(K),\qquad F(\theta)=h(\theta)\rho\bigl(\theta+\tfrac\pi2\bigr)=\det\bigl(x(\theta),y(\theta)\bigr),\qquad h(\psi(\theta))=\rho\bigl(\theta+\tfrac\pi2\bigr)\sin\bigl(\psi(\theta)-\theta\bigr).
+\end{equation}
+Indeed, $x(\psi(\theta))$ is the point of $\partial K$ with polar angle $\theta+\frac\pi2$, and $|\psi(\theta)-\theta-\frac\pi2|=|\psi(\theta)-\phi(\psi(\theta))|\le\gamma_0$. The first formula in \eqref{eq:Fdet} follows from $\det(e,e')=1$ and $\det(e',e')=0$, and the second from $h(\psi(\theta))=\ip{y(\theta)}{e(\psi(\theta))}$.
+
+\subsection{The second-order expansion}
+
+\begin{lemma}[chord endpoints]\label{lem:chord}
+Let $K\in\cK(r,R,\rc_-,\rc_+)$, $\theta\in\R$ and $|u|<h(\theta)$. There is a unique $\beta_+=\beta_+(\theta,u)\in(\theta,\theta+\pi)$ such that $x(\beta_+)$ is the endpoint of the chord $K\cap\{\ip x{e(\theta)}=u\}$ with the larger $e'(\theta)$-coordinate. Write $x(\beta_+)=ue(\theta)+b(\theta,u)e'(\theta)$. Then the chord is $\{ue(\theta)+we'(\theta):\ -b(\theta,-u)\le w\le b(\theta,u)\}$, so that
+\[
+\ell(\theta,u)=b(\theta,u)+b(\theta,-u).
+\]
+The function $\beta_+$ is $C^1$ on $\{(\theta,u):\ |u|<h(\theta)\}$, $b(\theta,\cdot)$ is $C^2$ on $(-h(\theta),h(\theta))$, and
+\[
+\partial_u\beta_+=-\frac{1}{\rc(\beta_+)\sin(\beta_+-\theta)},\qquad \partial_ub=-\cot(\beta_+-\theta),\qquad \partial_u^2b=-\frac{1}{\rc(\beta_+)\sin^3(\beta_+-\theta)} .
+\]
+Moreover $\beta_+(\theta,0)=\psi(\theta)$, and $\sin(\beta_+(\theta,u)-\theta)\ge r/(2R)$ for $|u|\le r/2$.
+\end{lemma}
+
+\begin{proof}
+Let $p_+=ue(\theta)+b\,e'(\theta)$ be the endpoint with the larger $e'(\theta)$-coordinate and let $e(\beta)$ be its outer normal, so $p_+=x(\beta)$. Since $p_+-se'(\theta)\in K$ for $0\le s\le\ell(\theta,u)$ and $\ell(\theta,u)>0$, we get $\sin(\beta-\theta)=\ip{e(\beta)}{e'(\theta)}\ge0$. Equality would give $e(\beta)=\pm e(\theta)$, whose support lines are at the levels $\pm h(\theta)\ne u$. So $\beta$ can be chosen in $(\theta,\theta+\pi)$. On this interval $G(\beta)=\ip{x(\beta)}{e(\theta)}$ satisfies $G'(\beta)=-\rc(\beta)\sin(\beta-\theta)<0$, $G(\theta)=h(\theta)$ and $G(\theta+\pi)=-h(\theta)$. Hence $\beta_+(\theta,u)=G^{-1}(u)$ is unique, and it is $C^1$ in $(\theta,u)$ by the implicit function theorem. Since $b=\ip{x(\beta_+)}{e'(\theta)}$, $x'=\rc e'$ and $\ip{e'(\beta)}{e'(\theta)}=\cos(\beta-\theta)$, we get $\partial_ub=\rc(\beta_+)\cos(\beta_+-\theta)\,\partial_u\beta_+=-\cot(\beta_+-\theta)$ and $\partial_u^2b=\sin^{-2}(\beta_+-\theta)\,\partial_u\beta_+$. The chord at level $u$ is the reflection through the origin of the chord at level $-u$, which gives the description of the chord and the formula for $\ell$. At $u=0$ the upper endpoint is $y(\theta)=x(\psi(\theta))$, and $\psi(\theta)\in(\theta,\theta+\pi)$ by (K3). Finally, $r\le h(\beta_+)=\ip{p_+}{e(\beta_+)}=u\cos(\beta_+-\theta)+b\sin(\beta_+-\theta)\le|u|+R\sin(\beta_+-\theta)$, since $b\le|p_+|\le R$.
+\end{proof}
+
+For $K\in\cK(r,R,\rc_-,\rc_+)$ we define
+\begin{equation}\label{eq:Psi2}
+\Psi_2(K)(\theta)=-\frac{h(\theta)^3}{6\,\rc(\psi(\theta))\sin^3(\psi(\theta)-\theta)} .
+\end{equation}
+
+\begin{lemma}\label{lem:psi2}
+Let $K\in\cK(r,R,\rc_-,\rc_+)$ and $F=\Phi_0(K)$. Then $\Psi_2(K)(\theta)=\frac1{12}h(\theta)^3\partial_u^2\ell(\theta,0)$,
+\[
+\Psi_2(K)=-\frac{F^3}{6\,(\rc h^3)\circ\psi},
+\]
+and $\Psi_2(K)(\theta+\pi)=\Psi_2(K)(\theta)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:chord}, $\partial_u^2\ell(\theta,0)=2\partial_u^2b(\theta,0)=-2/(\rc(\psi)\sin^3(\psi-\theta))$. By \eqref{eq:Fdet}, $h^3/\sin^3(\psi-\theta)=F^3/h(\psi)^3$. The periodicity follows from that of $h$ and $\rc$ and from $\psi(\theta+\pi)=\psi(\theta)+\pi$.
+\end{proof}
+
+\begin{lemma}[expansion]\label{lem:expansion}
+Let $K\in\cK(r,R,\rc_-,\rc_+)$, and let $\omega:[0,r]\to[0,\infty)$ be non-decreasing with
+\[
+|\partial_u^2b(\theta,u)-\partial_u^2b(\theta,u')|\le\omega(|u-u'|)\qquad\text{for all }\theta\in\R\text{ and }u,u'\in[-\tfrac r2,\tfrac r2].
+\]
+Then, for $0<\lambda\le r/(2R)$,
+\[
+\nrm{\Phi_\lambda-\Phi_0-\lambda^2\Psi_2(K)}\le\frac{R^3}{6}\,\lambda^2\,\omega(R\lambda).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $\theta$. By Lemma~\ref{lem:chord}, $\ell(\theta,\cdot)$ is $C^2$ on $[-\frac r2,\frac r2]\subset(-h(\theta),h(\theta))$ and even, so $\partial_u\ell(\theta,0)=0$, and $|\partial_u^2\ell(\theta,s)-\partial_u^2\ell(\theta,0)|\le2\omega(|s|)$. Taylor's formula with integral remainder gives, for $|u|\le\frac r2$,
+\[
+\Bigl|\ell(\theta,u)-\ell(\theta,0)-\frac{u^2}2\,\partial_u^2\ell(\theta,0)\Bigr|=\Bigl|\int_0^u(u-s)\bigl(\partial_u^2\ell(\theta,s)-\partial_u^2\ell(\theta,0)\bigr)\,ds\Bigr|\le u^2\,\omega(|u|).
+\]
+For $0\le v\le h(\theta)\le R$ we have $\lambda v\le\frac r2$. By \eqref{eq:Phi} and Lemma~\ref{lem:psi2},
+\[
+\Phi_\lambda-\Phi_0-\lambda^2\Psi_2(K)=\frac12\int_0^{h(\theta)}\Bigl(\ell(\theta,\lambda v)-\ell(\theta,0)-\frac{\lambda^2v^2}{2}\,\partial_u^2\ell(\theta,0)\Bigr)\,dv ,
+\]
+whose absolute value is at most $\frac12\int_0^{h(\theta)}\lambda^2v^2\omega(\lambda v)\,dv\le\frac16\lambda^2h(\theta)^3\omega(\lambda h(\theta))\le\frac{R^3}6\lambda^2\omega(R\lambda)$.
+\end{proof}
+
+For a single $K\in\cK(r,R,\rc_-,\rc_+)$ such a function $\omega$ with $\omega(s)\to0$ as $s\to0$ exists, because $\partial_u^2b$ is continuous and $2\pi$-periodic in $\theta$ on $\R\times[-\frac r2,\frac r2]$ (Lemma~\ref{lem:chord}). So $\Phi_\lambda=\Phi_0+\lambda^2\Psi_2(K)+o(\lambda^2)$ uniformly. For sequences we need a common $\omega$.
+
+\begin{lemma}[$C^2$-convergent sequences]\label{lem:sequences}
+Let $K_n$ and $K_0$ be origin-symmetric convex bodies with $h_n=h_{K_n}$ and $h_0=h_{K_0}$ in $C^2(\T)$, $\nrm{h_n-h_0}_{C^2}\to0$, and $\rc_0=h_0+h_0''>0$. Let $r=\frac12\min h_0$, $R=2\max h_0$, $\rc_-=\frac12\min\rc_0$ and $\rc_+=2\max\rc_0$. There is $n_1$ such that the following hold.
+\begin{itemize}
+\item[(a)] $K_0\in\cK(r,R,\rc_-,\rc_+)$, and $K_n\in\cK(r,R,\rc_-,\rc_+)$ for $n\ge n_1$.
+\item[(b)] Let $F_n=\Phi_0(K_n)$, $\psi_n=\psi_{K_n}$, $F_0=\Phi_0(K_0)$ and $\psi_0=\psi_{K_0}$. As $n\to\infty$, uniformly on $\R$,
+\[
+F_n\to F_0,\qquad \psi_n\to\psi_0,\qquad \Psi_2(K_n)\to\Psi_2(K_0),\qquad \Psi_2(K_n)\circ\psi_n\to\Psi_2(K_0)\circ\psi_0 .
+\]
+\item[(c)] Let $b_n$ be the function $b$ of Lemma~\ref{lem:chord} for $K_n$. There is a non-decreasing $\omega:[0,r]\to[0,\infty)$ with $\omega(s)\to0$ as $s\to0$ such that $|\partial_u^2b_n(\theta,u)-\partial_u^2b_n(\theta,u')|\le\omega(|u-u'|)$ for all $n\ge n_1$, $\theta\in\R$ and $u,u'\in[-\frac r2,\frac r2]$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) follows from the uniform convergence of $h_n$ and of $\rc_n=h_n+h_n''$.
+
+(b) By \eqref{eq:radial}, $\rho_{K_n}\to\rho_{K_0}$ uniformly, hence $F_n\to F_0$. Let $\phi_n$ and $\phi_0$ be the functions of (K2). Then $\phi_n\to\phi_0$ uniformly, since $h_n\to h_0$ and $h_n'\to h_0'$ uniformly and $h_n\ge r$. Fix $\theta$ and let $\beta_n=\psi_n(\theta)$, $\beta_0=\psi_0(\theta)$. Since $\phi_n(\beta_n)=\theta+\frac\pi2=\phi_0(\beta_0)$ and $\phi_0'\ge\rc_-r/R^2$,
+\[
+\frac{\rc_-r}{R^2}\,|\beta_n-\beta_0|\le|\phi_0(\beta_n)-\phi_0(\beta_0)|=|\phi_0(\beta_n)-\phi_n(\beta_n)|\le\nrm{\phi_n-\phi_0}.
+\]
+So $\psi_n\to\psi_0$ uniformly. As $\rc_0$ and $h_0$ are uniformly continuous, $\rc_n\circ\psi_n\to\rc_0\circ\psi_0$ and $h_n\circ\psi_n\to h_0\circ\psi_0$ uniformly; for instance $|\rc_n(\psi_n)-\rc_0(\psi_0)|\le\nrm{\rc_n-\rc_0}+|\rc_0(\psi_n)-\rc_0(\psi_0)|$. By Lemma~\ref{lem:psi2}, $\Psi_2(K_n)=-F_n^3/(6(\rc_n\circ\psi_n)(h_n\circ\psi_n)^3)$, and the denominators are at least $6\rc_-r^3$. Hence $\Psi_2(K_n)\to\Psi_2(K_0)$ uniformly. Finally,
+\[
+|\Psi_2(K_n)(\psi_n)-\Psi_2(K_0)(\psi_0)|\le\nrm{\Psi_2(K_n)-\Psi_2(K_0)}+|\Psi_2(K_0)(\psi_n)-\Psi_2(K_0)(\psi_0)|\to0
+\]
+uniformly, because the continuous periodic function $\Psi_2(K_0)$ is uniformly continuous.
+
+(c) The sequence $(\rc_n)_{n\ge n_1}$ converges uniformly to the continuous function $\rc_0$, so it is equicontinuous: $\omega_\rc(s)=\sup_{n\ge n_1}\sup_{|\beta-\beta'|\le s}|\rc_n(\beta)-\rc_n(\beta')|$ tends to $0$ as $s\to0$. By Lemma~\ref{lem:chord}, for $n\ge n_1$ and $|u|\le\frac r2$,
+\[
+\partial_u^2b_n(\theta,u)=\Xi\bigl(\rc_n(\beta),\sin(\beta-\theta)\bigr),\qquad \Xi(\varrho,\sigma)=-\frac{1}{\varrho\sigma^3},\qquad \beta=\beta_{+,n}(\theta,u),
+\]
+with $(\varrho,\sigma)$ in the rectangle $[\rc_-,\rc_+]\times[\frac r{2R},1]$. On this rectangle $|\partial_\varrho\Xi|\le L_1=(2R/r)^3\rc_-^{-2}$ and $|\partial_\sigma\Xi|\le L_2=3(2R/r)^4\rc_-^{-1}$. Also $|\partial_u\beta_{+,n}|\le L_\beta=2R/(\rc_-r)$. Hence
+\[
+|\partial_u^2b_n(\theta,u)-\partial_u^2b_n(\theta,u')|\le L_1\,\omega_\rc(L_\beta|u-u'|)+L_2L_\beta|u-u'|=:\omega(|u-u'|).\qedhere
+\]
+\end{proof}
+
+\section{Radon bodies}\label{sec:radon}
+
+The following inequality holds for every body in $\cK$; it is the only property of non-Radon bodies used in the proof of Theorem~\ref{thm:main}.
+
+\begin{lemma}\label{lem:FFpsi}
+Let $K\in\cK(r,R,\rc_-,\rc_+)$, $F=\Phi_0(K)$ and $\psi=\psi_K$. Then $F(\theta)=\max_{p\in K}\det(y(\theta),p)$, and $F(\psi(\theta))\le F(\theta)$ for every $\theta$.
+\end{lemma}
+
+\begin{proof}
+For $p\in K$ we have $\det(y(\theta),p)=\ip{Jy(\theta)}{p}=\rho(\theta+\frac\pi2)\ip{-e(\theta)}{p}\le\rho(\theta+\frac\pi2)h(\theta+\pi)=F(\theta)$, with equality for $p=-x(\theta)$. By (K3), $x(\psi(\theta))=y(\theta)$, so by \eqref{eq:Fdet}
+\[
+F(\psi(\theta))=\det\bigl(x(\psi(\theta)),y(\psi(\theta))\bigr)=\det\bigl(y(\theta),y(\psi(\theta))\bigr)\le F(\theta).\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:radon}
+Let $K$ be a Radon body with constant $c$ and $h=h_K\in C^2(\T)$. Let $x(\theta)$ be as in \textup{(S1)}, $y(\theta)=\rho_K(\theta+\frac\pi2)e'(\theta)$, $\rc=h+h''$ and $q=\rc h^3$.
+\begin{itemize}
+\item[(i)] $y=\frac ch\,e'$, $y\in C^1$ and $y'=-\frac c{h^2}\,x$. The outer normal of $K$ at $y(\theta)$ is $e(\psi(\theta))$, where $\psi(\theta)=\theta+\frac\pi2+\arctan(h'(\theta)/h(\theta))$. Thus the tangent of $\partial K$ at $y(\theta)$ is parallel to $x(\theta)$, $x(\psi(\theta))=y(\theta)$, and $h(\psi(\theta))=c/|x(\theta)|$.
+\item[(ii)] $y(\psi(\theta))=-x(\theta)$ and $\psi(\psi(\theta))=\theta+\pi$ for every $\theta$.
+\item[(iii)] $\rc(\theta)\,\rc(\psi(\theta))=c\,|x(\theta)|^3/h(\theta)^3$ for every $\theta$. In particular $\rc>0$, $K\in\cK(\min h,\max h,\min\rc,\max\rc)$, and $\psi$ is the function $\psi_K$ of \textup{(K3)}.
+\item[(iv)] $q(\theta)\,q(\psi(\theta))=c^4$ for every $\theta$.
+\item[(v)] $\Psi_2(K)=-q/(6c)$ and $\Psi_2(K)\circ\psi=-c^3/(6q)$. In particular, $\Psi_2(K)\circ\psi=\Psi_2(K)$ if and only if $q\equiv c^2$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) Since $h(\theta)\rho_K(\theta+\frac\pi2)=c$, we have $y=\frac ch e'$, and $y'=-\frac{ch'}{h^2}e'-\frac che=-\frac c{h^2}x$. So $\theta\mapsto y(\theta)$ is a $C^1$ parametrisation of $\partial K$ with non-vanishing derivative. If $n$ is an outer unit normal at $y(\theta_0)$, then $\ip{y(\theta)-y(\theta_0)}{n}\le0$ for all $\theta$, with equality at $\theta_0$; hence $\ip{y'(\theta_0)}{n}=0$ and $n=\pm Jx(\theta_0)/|x(\theta_0)|$. As $\ip{n}{y(\theta_0)}=h_K(n)>0$ and $\ip{Jx}{y}=\det(x,y)=h\rho_K(\cdot+\frac\pi2)=c>0$, we get $n=Jx(\theta_0)/|x(\theta_0)|$. Since $x(\theta)=|x(\theta)|e(\theta+\arctan(h'/h))$, this is $e(\psi(\theta_0))$. By (S1), $x(\psi(\theta))=y(\theta)$, and $h(\psi(\theta))=\ip{y(\theta)}{Jx(\theta)}/|x(\theta)|=c/|x(\theta)|$.
+
+(ii) By (i), $e'(\psi(\theta))=Je(\psi(\theta))=-x(\theta)/|x(\theta)|$, so $y(\psi(\theta))$ is the boundary point in the direction of $-x(\theta)$, that is, $y(\psi(\theta))=-x(\theta)$. The outer normal at $-x(\theta)$ is $e(\theta+\pi)$, and by (i) it is also $e(\psi(\psi(\theta)))$. Hence $\psi(\psi(\theta))-\theta-\pi\in2\pi\Z$. Since $\psi(\alpha)\in(\alpha,\alpha+\pi)$ for every $\alpha$, $\psi(\psi(\theta))\in(\theta,\theta+2\pi)$, and therefore $\psi(\psi(\theta))=\theta+\pi$.
+
+(iii) Now $x\in C^1$ with $x'=\rc e'$ by (S2), and $\psi\in C^1$ with $\psi'=1+\frac{hh''-h'^2}{h^2+h'^2}=\frac{h\rc}{|x|^2}$. Differentiating $y=x\circ\psi$ gives $y'=\rc(\psi)\,\psi'\,e'(\psi)$. Comparing the lengths of the two expressions for $y'$, we obtain $\frac c{h^2}|x|=\rc(\psi)\frac{h\rc}{|x|^2}$, which is the identity. Its right-hand side is positive, so $\rc(\theta)\ne0$, and $\rc>0$ by (S2). Thus $K\in\cK(\min h,\max h,\min\rc,\max\rc)$. Both $\psi$ and $\psi_K$ give the normal angle at $y(\theta)$ in $(\theta,\theta+\pi)$, so they coincide.
+
+(iv) By (i), $q(\psi)=\rc(\psi)c^3/|x|^3$, so by (iii) $q\cdot(q\circ\psi)=\rc\,\rc(\psi)\,h^3c^3/|x|^3=c^4$.
+
+(v) By Lemma~\ref{lem:psi2} with $F\equiv c$ and by (iv), $\Psi_2(K)=-c^3/(6\,q\circ\psi)=-q/(6c)$. Hence $\Psi_2(K)\circ\psi=-q\circ\psi/(6c)=-c^3/(6q)$. The two functions agree if and only if $q^2=c^4$, that is, $q=c^2$, since $q>0$.
+\end{proof}
+
+\begin{remark}[centro-affine form]\label{rem:BMT}
+For a convex body with $h_K\in C^2$ and $\rc>0$, the centro-affine curvature of $\partial K$ at $x(\theta)$ is $k(x(\theta))=\kappa/\ip{x}{e(\theta)}^3=1/(\rc(\theta)h(\theta)^3)=1/q(\theta)$, where $\kappa=1/\rc$ is the curvature; $k$ is invariant under $SL(2)$. On a Radon body the \emph{conjugate} of $x=x(\theta)$ is $x^*=y(\theta)$, the boundary point in the direction of the tangent at $x$. Lemma~\ref{lem:radon} says that the tangent at $x^*$ is parallel to $x$, that $x^{**}=-x$, that $c^4k(x)k(x^*)=1$, and that $\Psi_2(K)(\theta)=-\frac{c^3}6k(x^*)$ and $\Psi_2(K)(\psi(\theta))=-\frac{c^3}6k(x)$. So
+\[
+\Psi_2(K)-\Psi_2(K)\circ\psi=\tfrac{c^3}{6}\bigl(k(x)-k(x^*)\bigr).
+\]
+The identity $c^4k(x)k(x^*)=1$ follows in one line from \cite[Theorems~5.4 and~5.5]{BMT}. Let $X$ be the parametrisation of $\partial K$ with $\det(X,X')\equiv1$; it has period $2|K|$ and satisfies $X(t+|K|)=-X(t)$. If $X(t)=x(\theta)$, then $dt/d\theta=\det(x,x')=\rc h$, hence $X'(t)=e'(\theta)/h(\theta)$ and $X''(t)=-x(\theta)/(\rc h^3)(\theta)$; that is, $X$ solves the Hill equation $X''=-k(X)X$. By Lemma~\ref{lem:radon}(i), the conjugate point of $X(t)=x(\theta)$ is $y(\theta)=cX'(t)$. Thus $X\circ\sigma=cX'$ for an increasing $C^1$ function $\sigma$, and $\sigma\circ\sigma=\mathrm{id}+|K|$ by Lemma~\ref{lem:radon}(ii). For $c=1$, which is the normalisation of \cite{BMT} in which the norm and the anti-norm with respect to $\det$ coincide, these are \cite[Theorem~5.4]{BMT}, whose proof gives $\sigma(t)=t+m(t)$, and \cite[Theorem~5.5]{BMT}, which states that $m(t)+m(t+m(t))$ is half the period. Differentiating $X\circ\sigma=cX'$ gives $\sigma'\,X'\circ\sigma=cX''=-ck(X)X$, while $X'\circ\sigma=c^{-1}X\circ\sigma\circ\sigma=-c^{-1}X$. Hence $\sigma'=c^2k(X)$, and $(\sigma\circ\sigma)'=1$ gives $c^4k(X\circ\sigma)\,k(X)=1$.
+\end{remark}
+
+\begin{lemma}\label{lem:ellipse}
+Let $K$ be an origin-symmetric convex body with $h=h_K\in C^2(\T)$ and $\rc=h+h''>0$, and suppose that $\rc h^3\equiv c^2$ for a constant $c>0$. Then $K=TB$ for a symmetric positive definite matrix $T$; in particular $K$ is an ellipse centred at the origin.
+\end{lemma}
+
+\begin{proof}
+The equation $h''+h=c^2h^{-3}$ gives $\frac{d}{d\theta}\bigl(h'^2+h^2+c^2h^{-2}\bigr)=2h'(h''+h-c^2h^{-3})=0$, so $h'^2+h^2+c^2h^{-2}\equiv E$ for a constant $E$. The function $u=h^2$ satisfies
+\[
+u''=2h'^2+2hh''=2h'^2+2c^2h^{-2}-2h^2=2E-4u .
+\]
+Hence $u(\theta)=\frac E2+a\cos2\theta+b\sin2\theta=\ip{Me(\theta)}{e(\theta)}$ with the symmetric matrix $M=\bigl(\begin{smallmatrix}E/2+a&b\\ b&E/2-a\end{smallmatrix}\bigr)$. Since $u>0$, $M$ is positive definite. With $T=M^{1/2}$ we get $h(\theta)=|Te(\theta)|=h_{TB}(\theta)$, so $K=TB$.
+\end{proof}
+
+\begin{example}[smooth non-elliptic Radon bodies]\label{ex:radon}
+The following is Radon's construction \cite{Ra16} (see also \cite{MS06}): an arc in one quadrant is completed by rotated polarity. We give the details in the smooth case. Let $g\in C^\infty(\R)$ be supported in $[\frac\pi8,\frac{3\pi}8]$, $g\not\equiv0$, and let $\varepsilon>0$ be so small that $\varepsilon\nrm g<\frac12$ and $\varepsilon\nrm{g+g''}<\frac12$. Put $h_1=1+\varepsilon g$, so that $h_1>0$, $\rc_1=h_1+h_1''>0$, and $h_1\equiv1$ near $0$ and near $\frac\pi2$. For $s\in[0,\frac\pi2]$ let $x_1(s)=h_1(s)e(s)+h_1'(s)e'(s)$ and let $\phi_1(s)=s+\arctan(h_1'(s)/h_1(s))$ be its polar angle. As in (K2), $\phi_1'=h_1\rc_1/|x_1|^2>0$, and $\phi_1(0)=0$, $\phi_1(\frac\pi2)=\frac\pi2$. Let $\rho_1(\phi_1(s))=|x_1(s)|$. Define a $\pi$-periodic function $\rho$ by
+\[
+\rho(\varphi)=\rho_1(\varphi)\quad(0\le\varphi\le\tfrac\pi2),\qquad \rho(\varphi)=\frac{1}{h_1(\varphi-\frac\pi2)}\quad(\tfrac\pi2\le\varphi\le\pi).
+\]
+Both pieces are identically $1$ near $0$, $\frac\pi2$ and $\pi$, so $\rho$ is $C^\infty$ and positive. Let $K=\{te(\varphi):\ 0\le t\le\rho(\varphi)\}$. Then $K$ is an origin-symmetric convex body, $h_K\in C^\infty(\T)$, $K$ is a Radon body with constant $1$, and $K$ is not an ellipse.
+
+Indeed, let $u=1/\rho$. On $[\frac\pi2,\pi]$, $u(\varphi)=h_1(\varphi-\frac\pi2)$ and $u+u''=\rc_1(\varphi-\frac\pi2)>0$. On $[0,\frac\pi2]$, $\varphi\mapsto e(\varphi)/u(\varphi)$ reparametrises the curve $x_1$, whose curvature at $x_1(s)$ is $1/\rc_1(s)>0$ and whose distance from the origin to the tangent at $x_1(s)$ is $h_1(s)$. The classical formulas $\kappa=u^3(u+u'')(u^2+u'^2)^{-3/2}$ for the curvature of $\varphi\mapsto e(\varphi)/u(\varphi)$ and $(u^2+u'^2)^{-1/2}$ for the distance from the origin to its tangent give
+\[
+(u+u'')(\phi_1(s))=\frac{\rho_1(\phi_1(s))^3}{\rc_1(s)\,h_1(s)^3}>0 .
+\]
+By (S3), $u$ is the support function of a convex body $L$, and $\rho_{L^\circ}=1/h_L=\rho$, so $K=L^\circ$ is a convex body. For $s\in[0,\frac\pi2]$, the boundary of $K$ near $x_1(s)$ is a $C^1$ curve with tangent $e'(s)$ at $x_1(s)$, so $h_K(s)=\ip{x_1(s)}{e(s)}=h_1(s)$. The points of $\partial K$ with polar angles in $[\frac\pi2,\pi]$ are $z(s)=e'(s)/h_1(s)$, $s\in[0,\frac\pi2]$. Since $z'(s)=-x_1(s)/h_1(s)^2$ and $\det(x_1(s),z(s))=1>0$, the outer normal at $z(s)$ is $Jx_1(s)/|x_1(s)|=e(\phi_1(s)+\frac\pi2)$, and $h_K(\phi_1(s)+\frac\pi2)=\det(x_1(s),z(s))/|x_1(s)|=1/|x_1(s)|$. So $h_K(\nu)=1/\rho_1(\nu-\frac\pi2)$ for $\nu\in[\frac\pi2,\pi]$. Both expressions for $h_K$ are $C^\infty$ and identically $1$ near the junctions, so $h_K\in C^\infty(\T)$. For $\theta\in[0,\frac\pi2]$ we get $h_K(\theta)\rho(\theta+\frac\pi2)=h_1(\theta)/h_1(\theta)=1$, and for $\theta\in[\frac\pi2,\pi]$ we get $h_K(\theta)\rho(\theta+\frac\pi2)=\rho(\theta-\frac\pi2)/\rho_1(\theta-\frac\pi2)=1$. Finally, $\partial K$ contains an arc of the unit circle around $(1,0)$; an ellipse that contains such an arc is the unit disc, because two distinct conics meet in at most four points; and $K\ne B$ because $h_K=h_1\not\equiv1$. By Lemmas~\ref{lem:radon}(v) and~\ref{lem:ellipse}, $\Psi_2(K)\circ\psi_K\ne\Psi_2(K)$.
+\end{example}
+
+\section{Proofs of the main results}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Since $(A_nK_n)^{D_n}=A_n(K_n^{D_n})=\lambda_nA_nK_n$ and $A_nK_n$ is origin-symmetric, we may replace $K_n$ by $A_nK_n$ and assume $A_n=\mathrm{id}$. Write $h_n=h_{K_n}$ and $h_0=h_{K_0}$, so $\nrm{h_n-h_0}_{C^2}\to0$.
+
+\emph{Step 1: $K_0$ is a Radon body.} The functions $h_n$ are $\pi$-periodic, so $h_0$ is $\pi$-periodic and $K_0$ is origin-symmetric; hence $0\in\operatorname{int}K_0$ and $\min h_0>0$. Let $r=\frac12\min h_0$ and $R=2\max h_0$. For large $n$, $rB\subset K_n\subset RB$, and $K_n\to K_0$ in the Hausdorff metric. By Proposition~\ref{prop:limit}(c), $\lambda_n\to0$, $c_n=\frac{(1/2-D_n)|K_n|}{2\lambda_n}\to c_0$, and $\Phi_0(K_0)\equiv c_0>0$.
+
+\emph{Step 2: $K_0\in\cK$.} By Lemma~\ref{lem:radon}(iii), $\rc_0=h_0+h_0''>0$. Let $\rc_-=\frac12\min\rc_0$ and $\rc_+=2\max\rc_0$. By Lemma~\ref{lem:sequences}(a), $K_0$ and $K_n$ ($n\ge n_1$) belong to $\cK(r,R,\rc_-,\rc_+)$. Let $\omega$ be the function of Lemma~\ref{lem:sequences}(c).
+
+\emph{Step 3: expansion.} By Proposition~\ref{prop:reform}, $\Phi_{\lambda_n}(K_n)\equiv c_n$. Let $F_n=\Phi_0(K_n)$ and $\psi_n=\psi_{K_n}$. For $n\ge n_1$ with $\lambda_n\le r/(2R)$, Lemma~\ref{lem:expansion} gives
+\[
+F_n=c_n-\lambda_n^2\Psi_2(K_n)-\varepsilon_n,\qquad \nrm{\varepsilon_n}\le\frac{R^3}6\lambda_n^2\,\omega(R\lambda_n).
+\]
+
+\emph{Step 4: the inequality.} By Lemma~\ref{lem:FFpsi}, $F_n\ge F_n\circ\psi_n$. Inserting Step~3 and dividing by $\lambda_n^2$,
+\[
+\Psi_2(K_n)\circ\psi_n-\Psi_2(K_n)\ge\frac{\varepsilon_n-\varepsilon_n\circ\psi_n}{\lambda_n^2}\ge-\frac{R^3}3\,\omega(R\lambda_n).
+\]
+
+\emph{Step 5: the limit.} Let $f=\Psi_2(K_0)$ and $\psi_0=\psi_{K_0}$. By Lemma~\ref{lem:sequences}(b) and $\omega(R\lambda_n)\to0$, Step~4 gives $f\circ\psi_0\ge f$ on $\R$. By Lemma~\ref{lem:psi2}, $f$ is $\pi$-periodic, and by Lemma~\ref{lem:radon}(ii), $\psi_0(\psi_0(\theta))=\theta+\pi$. Applying $f\circ\psi_0\ge f$ at the point $\psi_0(\theta)$ we get
+\[
+f(\theta)=f(\theta+\pi)=f(\psi_0(\psi_0(\theta)))\ge f(\psi_0(\theta))\ge f(\theta),
+\]
+so $f\circ\psi_0=f$.
+
+\emph{Step 6: conclusion.} By Lemma~\ref{lem:radon}(v), $\rc_0h_0^3\equiv c_0^2$, and by Lemma~\ref{lem:ellipse}, $K_0$ is an ellipse centred at the origin.
+\end{proof}
+
+Only the inequality $F\ge F\circ\psi$ of Lemma~\ref{lem:FFpsi} is used for the bodies $K_n$; its reverse, quantitative form (Remark~\ref{rem:defect}) is not needed.
+
+\begin{proof}[Proof of Corollary~\ref{cor:single}]
+Apply Theorem~\ref{thm:main} with $K_n=K$, $A_n=\mathrm{id}$ and $K_0=K$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:isolation}]
+If the statement fails, then for every $j\ge1$ there are an origin-symmetric convex body $K_j$ with $K_j^{D_j}=\lambda_jK_j$, $D_j\in(\frac12-\frac1j,\frac12)$, $\lambda_j>0$, and $A_j\in\GL(2)$ with $h_{A_jK_j}\in C^2(\T)$ and $\nrm{h_{A_jK_j}-h_{K_0}}_{C^2}<\frac1j$. By Theorem~\ref{thm:main}, $K_0$ is an ellipse, a contradiction. Non-elliptic Radon bodies with $C^2$ support functions exist by Example~\ref{ex:radon}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:compact}]
+If the statement fails for some $\eta>0$, there are $K_j\in\mathcal C$ with $K_j^{D_j}=\lambda_jK_j$, $D_j\to\frac12$, and $\nrm{h_{K_j}-h_E}_{C^m}\ge\eta$ for every ellipse $E$ centred at the origin. The functions $h_{K_j}$ are bounded in $C^{m,\alpha}(\T)$, so by the Arzel\`a--Ascoli theorem a subsequence converges in $C^m(\T)$ to some $h_0$. As a uniform limit of support functions, $h_0$ is the support function of a convex body $K_0$ with $rB\subset K_0\subset RB$. Since $m\ge2$, Theorem~\ref{thm:main} (with $A_j=\mathrm{id}$) shows that $K_0=E_0$ is an ellipse centred at the origin. Then $\nrm{h_{K_j}-h_{E_0}}_{C^m}\to0$ along the subsequence, a contradiction.
+\end{proof}
+
+\section{Remarks, numerical evidence and open problems}\label{sec:remarks}
+
+\subsection{The obstruction as a solvability condition}\label{ss:linearization}
+The following heuristic explains why $\Psi_2-\Psi_2\circ\psi$ is the natural obstruction; it is not used in the proofs. Let $K_0$ be a Radon body with constant $c$ and $h_0=h_{K_0}\in C^2(\T)$, let $\psi=\psi_{K_0}$, and let $v\in C^2(\T)$ be $\pi$-periodic. By Lemma~\ref{lem:radon}(iii) and (S3), $h_s=h_0+sv$ is the support function of an origin-symmetric convex body $K_s$ for small $|s|$. Its radial function is $\rho_{K_s}(\varphi)=\min_{|\vartheta-\varphi|<\pi/2}h_s(\vartheta)/\cos(\vartheta-\varphi)$, and for $s=0$ the minimum is attained only at the normal angle of the boundary point in the direction $e(\varphi)$. A standard envelope (Danskin) argument and \eqref{eq:Fdet} give $\partial_s\rho_{K_s}(\theta+\frac\pi2)|_{s=0}=\rho_{K_0}(\theta+\frac\pi2)\,v(\psi(\theta))/h_0(\psi(\theta))$, hence, with $g=v/h_0$,
+\[
+\frac{d}{ds}\Big|_{s=0}\Phi_0(K_s)=c\,(g+g\circ\psi).
+\]
+Since $\psi\circ\psi=\mathrm{id}+\pi$, the operator $g\mapsto g+g\circ\psi$ on $\pi$-periodic functions vanishes on the $\psi$-odd functions ($g\circ\psi=-g$), and its range consists of $\psi$-even functions ($f\circ\psi=f$). Suppose that solutions $K_\lambda$ had $h_{K_\lambda}=h_0+\lambda^2v+o(\lambda^2)$ in $C^2$. Then $\Phi_\lambda(K_\lambda)=c+\lambda^2\bigl(c(g+g\circ\psi)+\Psi_2(K_0)\bigr)+o(\lambda^2)$ would be constant, so $\Psi_2(K_0)$ would be $\psi$-even; by Lemmas~\ref{lem:radon}(v) and~\ref{lem:ellipse} this happens only for ellipses. Theorem~\ref{thm:main} makes this rigorous without any ansatz for $K_\lambda$ and without a Lyapunov--Schmidt reduction; Lemma~\ref{lem:FFpsi} takes the place of the projection onto $\psi$-odd functions.
+
+\subsection{The multipliers of \texorpdfstring{\cite{ANRSY}}{[ANRSY]} as \texorpdfstring{$D\to\frac12$}{D -> 1/2}}
+
+\begin{remark}\label{rem:multipliers}
+For the disc, $K^D=\lambda K$ holds with $\lambda=\cos\alpha$ and $D=\delta(\alpha)/\pi$, where $\delta(\alpha)=\alpha-\sin\alpha\cos\alpha$. The quasi-differential at the disc of the map $F_\alpha(\rho)=\cos\alpha\,\rho-\rho_\delta$ is the multiplier operator acting on the $k$-th frequency as multiplication by $\mu_k(\alpha)=\cos\alpha-\frac{\sin k\alpha}{k\sin\alpha}$ \cite[p.~103]{ANRSY}, and the proof of \cite[Theorem~1.1]{ANRSY} uses the constant \cite[p.~101]{ANRSY}
+\[
+c(\alpha)=\min_{k\ge4,\ k\text{ even}}\Bigl(\cos\alpha-\frac{\sin(k\alpha)}{k\sin\alpha}\Bigr)^2>0 .
+\]
+Write $\alpha=\frac\pi2-\beta$. Then $\lambda=\sin\beta$ and $\frac12-D=(\beta+\sin\beta\cos\beta)/\pi$, so $D\to\frac12$ if and only if $\beta\to0$. For $k\beta\le1$, a Taylor expansion gives, with absolute implied constants,
+\[
+\begin{aligned}
+\mu_k(\alpha)&=\sin\beta-\frac{\sin k\beta}{k\cos\beta}=\frac{(k^2-4)\beta^3}{6}+O(k^4\beta^5)&&(k\equiv2\bmod4),\\
+\mu_k(\alpha)&=\sin\beta+\frac{\sin k\beta}{k\cos\beta}=2\beta+O(k^2\beta^3)&&(k\equiv0\bmod4).
+\end{aligned}
+\]
+In particular $c(\alpha)\le\mu_6(\alpha)^2=\frac{256}{9}\beta^6(1+O(\beta^2))\to0$ as $D\to\frac12$. So the argument of \cite{ANRSY} does not give a neighbourhood of the disc that is uniform as $D\to\frac12$. For fixed $k\ge6$ with $k\equiv2\pmod4$ the multiplier $\mu_k(\alpha)$ is of order $\lambda^3$, while $\mu_2\equiv0$.
+\end{remark}
+
+\subsection{A quantitative form of Lemma~\ref{lem:FFpsi}}
+
+\begin{remark}\label{rem:defect}
+For $K\in\cK(r,R,\rc_-,\rc_+)$ and $F=\Phi_0(K)$, the function $F$ is $C^1$ and
+\[
+0\le F-F\circ\psi\le C_*\,(F')^2,\qquad C_*=\frac{R\,\rc_+L^2}{2c_1^2r^4},\quad L=\frac{R^2}{\rc_-r},\quad c_1=\frac{\sin2\gamma_0}{2\gamma_0}
+\]
+($c_1=1$ if $\gamma_0=0$). This is not used in the proof of Theorem~\ref{thm:main}. To prove it, fix $\theta$, and let $\gamma=\theta+\pi$, $\beta=\psi(\psi(\theta))$ and $\Delta=\psi(\theta)-\phi(\theta)-\frac\pi2$. Since $F(\theta)=\det(y(\theta),x(\gamma))$ and $F(\psi(\theta))=\det(y(\theta),x(\beta))$, and $Jy(\theta)=\rho(\theta+\frac\pi2)e(\gamma)$,
+\[
+F(\theta)-F(\psi(\theta))=\rho\bigl(\theta+\tfrac\pi2\bigr)\bigl(h(\gamma)-\ip{x(\beta)}{e(\gamma)}\bigr)\le R\,\frac{\rc_+}2(\gamma-\beta)^2
+\]
+by \eqref{eq:sinrep}, as $|\gamma-\beta|\le2\gamma_0<\pi$ by (K3). Next, $\phi(\gamma)=\phi(\theta)+\pi$ and $\phi(\beta)=\psi(\theta)+\frac\pi2$, so $\phi(\gamma)-\phi(\beta)=-\Delta$ and $|\gamma-\beta|\le L|\Delta|$ by (K2). Finally, $F=\det(x,y)$ with $y=x\circ\psi$ and $\det(x',y)=0$, so $F'=\det(x,y')=\rc(\psi)\psi'\ip{x}{e(\psi)}=-|x|\,|y'|\sin\Delta$. Here $|y'|=\rc(\psi)\psi'=|y|^2/h(\psi)\ge|y|\ge r$ by (K2), and $|\Delta|\le2\gamma_0$, so $|F'|\ge r^2|\sin\Delta|\ge c_1r^2|\Delta|$. Combining the three estimates gives the claim.
+\end{remark}
+
+\subsection{Numerical evidence}\label{ss:numerics}
+The computations in this subsection are evidence only; no proof uses them. The script \texttt{code/test\_radon.py} (with \texttt{code/geom.py}; output in \texttt{code/test\_radon.out}) builds the Radon body of Example~\ref{ex:radon} from the quarter arc with support function $h_1(s)=1+0.05\sin^4(2s)(1+0.7\cos2s)$, $s\in[0,\frac\pi2]$. Here $h_1-1$ vanishes to fourth order at $0$ and $\frac\pi2$ instead of near them, and $\min\rc_1\approx0.0817$. The computation is in double precision: chord endpoints are found by Brent's method, $\Phi_\lambda$ is computed by $48$-point Gauss--Legendre quadrature, and curvatures by central differences. On a grid of $23$ angles, $\max|\Phi_0-1|=2.2\cdot10^{-16}$, $\max|\psi\circ\psi-\mathrm{id}-\pi|=2.2\cdot10^{-15}$ and $\max|c^4k(x)k(x^*)-1|=1.0\cdot10^{-10}$, in agreement with Lemma~\ref{lem:radon}. At $200$ sample points, $k$ ranges over $[0.157,10.49]$, and on the grid $\max|\Psi_2-\Psi_2\circ\psi|=1.11$, so the obstruction is far from zero. At each of five test angles the ratio $(\Phi_\lambda-\Phi_0)/\lambda^2$ approaches $\Psi_2$ as $\lambda\to0$, in agreement with Lemma~\ref{lem:expansion}. For example, at $\theta=0.3$ it equals $-0.26989$, $-0.27185$, $-0.27235$, $-0.27247$ for $\lambda=0.1,0.05,0.025,0.0125$, while $\Psi_2(0.3)=-0.27251$.
+
+\subsection{Open problems}
+Question~(Q) remains open: we do not know whether an origin-symmetric convex body $K$ with $K^D=\lambda K$ for a single $D\in(0,\frac12)$ must be an ellipse, without closeness to the disc. Near $D=\frac12$, Corollary~\ref{cor:compact} reduces rigidity in $C^{m,\alpha}$-bounded classes to a local statement near ellipses with a neighbourhood that is uniform in $D$.
+
+\begin{problem}\label{prob:local}
+Are there $m\ge2$, $\gamma>0$ and $\varepsilon>0$ such that every origin-symmetric convex body $K$ with $K^D=\lambda K$ for some $D\in(\frac12-\varepsilon,\frac12)$ and $\lambda>0$, and with $\nrm{h_{AK}-1}_{C^m}<\gamma$ for some $A\in\GL(2)$, is an ellipse?
+\end{problem}
+
+A positive answer, combined with Corollary~\ref{cor:compact} and a linear change of variables taking the approximating ellipse to $B$, would show that for every class $\mathcal C$ as in Corollary~\ref{cor:compact} (with the same $m$) there is $\varepsilon>0$ such that every $K\in\mathcal C$ with $K^D=\lambda K$ and $D\in(\frac12-\varepsilon,\frac12)$ is an ellipse. By Remark~\ref{rem:multipliers}, the linearisation at the disc degenerates as $D\to\frac12$, so Problem~\ref{prob:local} does not follow from the method of \cite{ANRSY}.
+
+By Proposition~\ref{prop:limit} and Blaschke's selection theorem, normalised origin-symmetric solutions with $D\to\frac12$ always have Radon bodies as Hausdorff limit points, but these need not have $C^2$ support functions. Examples are the affine images of the regular $(4n+2)$-gons, such as the affine-regular hexagon, and the unit circles of the mixed $\ell_p$-$\ell_q$ norms, which consist of $\ell_p$-arcs in the quadrants $\{\xi_1\xi_2\ge0\}$ and $\ell_q$-arcs in the quadrants $\{\xi_1\xi_2\le0\}$, with $1<p<\infty$, $p\ne2$ and $\frac1p+\frac1q=1$ \cite{MS06}. The latter curves are $C^1$ and strictly convex, but at the points where the arcs meet the curvature tends to $0$ on one side and to $\infty$ on the other, so their support functions are not of class $C^2$. Our results say nothing about solutions that converge to such bodies, about solutions whose normalised support functions are not precompact in $C^2$, or about non-elliptic solutions that converge in $C^2$ to an ellipse; the last possibility would be excluded by a positive answer to Problem~\ref{prob:local}. In summary, the symmetric case of the homothety conjecture for a single density, local rigidity near ellipses uniform as $D\to\frac12$, and solutions with non-smooth Radon limits, such as the affine-regular hexagon, remain open.
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{ANRSY}
+
+\bibitem[ANRSY]{ANRSY}
+M.~A. Alfonseca, F. Nazarov, D. Ryabogin, A. Stancu, and V. Yaskin, \emph{Two results on the homothety conjecture for convex bodies of flotation on the plane}, Rev. Un. Mat. Argentina \textbf{69} (2026), no.~1, 93--108, \href{https://doi.org/10.33044/revuma.5089}{doi:10.33044/revuma.5089}.
+
+\bibitem[BL]{BL88}
+I. B\'ar\'any and D.~G. Larman, \emph{Convex bodies, economic cap coverings, random polytopes}, Mathematika \textbf{35} (1988), no.~2, 274--291.
+
+\bibitem[BMT]{BMT}
+V. Balestro, H. Martini, and R. Teixeira, \emph{A new geometric view on Sturm--Liouville eigenvalue problems}, Monatsh. Math. \textbf{190} (2019), no.~2, 213--236, \href{https://doi.org/10.1007/s00605-019-01291-9}{doi:10.1007/s00605-019-01291-9}; preprint arXiv:1809.02975v1 (2018), titled \emph{A new geometric viewpoint on Sturm--Liouville eigenvalue problems}. Theorem numbers refer to the arXiv version.
+
+\bibitem[BP]{BP56}
+H. Busemann and C.~M. Petty, \emph{Problems on convex bodies}, Math. Scand. \textbf{4} (1956), 88--94, \href{https://doi.org/10.7146/math.scand.a-10457}{doi:10.7146/math.scand.a-10457}.
+
+\bibitem[Day]{Day47}
+M.~M. Day, \emph{Some characterizations of inner-product spaces}, Trans. Amer. Math. Soc. \textbf{62} (1947), 320--337, \href{https://doi.org/10.1090/S0002-9947-1947-0022312-9}{doi:10.1090/S0002-9947-1947-0022312-9}.
+
+\bibitem[FRSY]{FRSY}
+A. Fish, D. Ryabogin, W.~R. Sun, and V. Yaskin, \emph{On determination of convex bodies by their section functions}, preprint, arXiv:2610.10229v1 (2026).
+
+\bibitem[Iv]{Iv}
+Curated by Paata Ivanisvili, \emph{A continuous family of pairwise affinely non-equivalent planar bodies homothetic to their convex bodies of flotation}, companion preprint, 2026.
+
+\bibitem[MR]{MR91}
+M. Meyer and S. Reisner, \emph{A geometric property of the boundary of symmetric convex bodies and convexity of flotation surfaces}, Geom. Dedicata \textbf{37} (1991), no.~3, 327--337, \href{https://doi.org/10.1007/BF00181409}{doi:10.1007/BF00181409}.
+
+\bibitem[MS]{MS06}
+H. Martini and K.~J. Swanepoel, \emph{Antinorms and Radon curves}, Aequationes Math. \textbf{72} (2006), no.~1--2, 110--138, \href{https://doi.org/10.1007/s00010-006-2825-y}{doi:10.1007/s00010-006-2825-y}.
+
+\bibitem[Ra]{Ra16}
+J. Radon, \emph{\"Uber eine besondere Art ebener konvexer Kurven}, Ber. Verh. S\"achs. Ges. Wiss. Leipzig, Math.-Phys. Kl. \textbf{68} (1916), 123--128 (JFM 46.1114.08).
+
+\bibitem[RMS]{RMS}
+J. Rodriguez Marcondes and A. Stancu, \emph{On certain infinitesimal homothetic conditions in affine geometry}, unpublished manuscript (2026), Spectrum Research Repository, Concordia University, \url{https://spectrum.library.concordia.ca/id/eprint/997132/}.
+
+\bibitem[St]{St06}
+A. Stancu, \emph{The floating body problem}, Bull. London Math. Soc. \textbf{38} (2006), no.~5, 839--846.
+
+\bibitem[SW1]{SW90}
+C. Sch\"utt and E. Werner, \emph{The convex floating body}, Math. Scand. \textbf{66} (1990), no.~2, 275--290.
+
+\bibitem[SW2]{SW94}
+C. Sch\"utt and E. Werner, \emph{Homothetic floating bodies}, Geom. Dedicata \textbf{49} (1994), no.~3, 335--348.
+
+\bibitem[WY]{WY11}
+E.~M. Werner and D. Ye, \emph{On the homothety conjecture}, Indiana Univ. Math. J. \textbf{60} (2011), no.~1, 1--20.
+
+\bibitem[Za]{Za}
+B. Zawalski, \emph{On the homothety conjecture for the body of flotation and the body of buoyancy on a plane}, preprint, arXiv:2507.11850v1 (2025).
+
+\end{thebibliography}
+
+\end{document}
+
+
+

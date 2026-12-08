@@ -2,7 +2,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
 \usepackage[hidelinks,hypertexnames=false]{hyperref}
-\hypersetup{pdftitle={Isolated clusters and gaps in reflectionless measures for Riesz transforms},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\hypersetup{pdftitle={Power growth of reflectionless measures for Riesz transforms},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
 
 \numberwithin{equation}{section}
 \newtheorem{theorem}[equation]{Theorem}
@@ -46,10 +46,15 @@
 \newcommand{\mY}{\mathbf{Y}}
 \newcommand{\mP}{\mathbf{P}}
 \newcommand{\LAL}{\textup{(LAL)}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\Main}{\operatorname{Main}}
+\newcommand{\Cross}{\operatorname{Cross}}
+\newcommand{\Far}{\operatorname{Far}}
+\newcommand{\Ups}{\Upsilon}
 
 \begin{document}
 
-\title[Isolated clusters in reflectionless measures]{Isolated clusters and gaps in reflectionless measures for Riesz transforms}
+\title[Power growth of reflectionless measures]{Power growth of reflectionless measures for Riesz transforms}
 
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
 
@@ -58,7 +63,7 @@
 \keywords{Reflectionless measures, Riesz transform, Calder\'on--Zygmund operators, virial identity, growth at infinity}
 
 \begin{abstract}
-Jaye and Nazarov asked whether every nonzero $\Lambda$-nice reflectionless measure $\mu$ for the $s$-Riesz transform in $\R^d$, $1<s<d-1$, satisfies $\mu(B(0,R))\ge R^{s/2+\eps}$ for some $\eps>0$ and all large $R$. We do not answer this question, which remains open: no power lower bound for $\mu(B(0,R))$ is proved here, neither for all large $R$ nor along a sequence of radii. We study the configurations that slow growth would require, namely clusters of mass surrounded by empty or light annuli. Testing the reflectionless property against the coordinate functions of a cluster gives a matrix virial identity: if $\mu$ has no mass in the annulus $\rho_1<|x-p|<\rho_2$, $\rho_2\ge2\rho_1$, then the energy tensor of $\mu$ restricted to $\bB(p,\rho_1)$ equals $-2$ times the first moment, about the barycentre, of the tidal field of the remaining mass. Consequently such a cluster is light, $\mu(\bB(p,\rho_1))\le s(s+1)2^{2s+1}\Lambda\rho_1^{s+1}/\rho_2$, and, up to a relative error $O(\rho_1/\rho_2)$, it lies near an affine plane of dimension $\lfloor s\rfloor+1$. Hence, if $\mu$ has no mass in $\rho<|x-p|<\Gamma\rho$, $\Gamma\ge2$, then the supremum of the density $t^{-s}\mu(\bB(p,t))$ over $t\ge\Gamma\rho$ is at least $\Gamma/(s(s+1)2^{2s+1})$ times its value at $t=\rho$; and no nonzero reflectionless measure is supported in sufficiently lacunary thin spherical shells. If the annulus is light rather than empty, a similar conclusion, with a larger constant, holds as long as the annulus carries at most a fraction of order $D/\Lambda$ of the mass of the inner ball, where $D$ is the density of the inner ball. If this fraction could be replaced by a constant, a lower bound $\mu(B(0,R))\ge cR^{a}$ with $a\le\frac12$ would follow along a sequence of radii.
+Jaye and Nazarov asked whether every nonzero $\Lambda$-nice reflectionless measure $\mu$ for the $s$-Riesz transform in $\R^d$, $1<s<d-1$, satisfies $\mu(B(0,R))\ge R^{s/2+\eps}$ for some $\eps>0$ and all large $R$. We prove a power lower bound, the first one as far as we know, for every $s>1$: for every $b<b_*(s)$ there is $c>0$ with $\mu(B(0,R))\ge cR^b$ for all large $R$, where $b_*(s)=(s-1)/(s+3)$ for $1<s\le2$ and $b_*(s)>0$ is explicit for $s>2$ (for example $b_*(3)\approx0.0105$); if $\mu(B(0,1))\ge1$, the bound holds for all $R\ge1$ with $c$ depending only on $s$, $b$ and $\Lambda$. Along a sequence of radii we obtain every exponent below $\min\{(s-1)/2,1/s\}$. These exponents are smaller than $s/2$, so Question~10.4 remains open, and so does the question whether $\liminf_{R\to\infty}R^{-s}\mu(B(0,R))>0$; the constants are astronomically large but finite. The test functions are the cut-off coordinate functions $(x-m)\psi(x)$, where $\psi$ is a radial profile whose transition set is chosen by a cut lemma: for $0<s<2$, every finite measure $\nu$ satisfies $\iint_{\{|x-p|\le t<|y-p|\}}|x-y|^{-s}\dd\nu(x)\dd\nu(y)\le A_s\nu(\R^d)^2L^{-s}$ for at least half of the radii $t$ in any interval of length $L$, and for $s\ge2$ sharp analogues hold for measures with $\nu(B(x,r))\le\Lambda r^s$. For $1<s<2$ this gives a light annulus lemma with constants depending only on $s$: if $\bB(p,\lambda\rho/2)\setminus\bB(p,\rho)$ carries at most a fixed fraction of the mass of $\bB(p,\rho)$, then the density $t^{-s}\mu(\bB(p,t))$ at some $t\ge\lambda\rho/2$ is at least $\lambda/C_*(s)$ times its value at $t=\rho$. For every $s>1$, placing the transition far out shows that $\mu(\bB(p,t))$ cannot stay below $(t/\rho)^a\mu(\bB(p,\rho))$ on a long range of radii unless the density soon exceeds its value at $t=\rho$. We also prove that clusters isolated by empty annuli are light and nearly flat, and that no nonzero reflectionless measure is supported in sufficiently lacunary thin spherical shells.
 \end{abstract}
 
 \maketitle
@@ -78,7 +83,7 @@ Jaye and Nazarov \cite{JN1,JN2} developed a theory of reflectionless measures fo
 \]
 We would be especially interested if one could answer this question with $\eps=\tfrac{s}{2}$.
 \end{quote}
-This paper does not answer Question~10.4. It studies the configurations that a slowly growing reflectionless measure would have to contain, and proves that some of them are impossible; see \S\ref{subsec:scope} for a precise statement of what is and what is not proved.
+This paper does not answer Question~10.4: it proves that $\mu(B(0,R))$ grows at least like a power of $R$ for every $s>1$, but with exponents smaller than $\frac s2$; see \S\ref{subsec:scope} for a precise statement of what is and what is not proved.
 
 \subsection{Definitions and notation}\label{subsec:defs}
 We use the definitions of \cite[\S\S2.1 and 2.3, pp.~5 and 7--8]{JN2} (see also \cite[\S\S3--5]{JN1}), specialized to the kernel $K$. Throughout, $d\ge2$ is an integer and $1\le s<d$ is real; Question~10.4 concerns $d\ge3$ and $1<s<d-1$, but most of our statements hold for all $s\in[1,d)$. A \emph{measure} is a non-negative locally finite Borel measure on $\R^d$. We write $B(x,r)$ and $\bB(x,r)$ for the open and the closed ball. A measure $\mu$ is \emph{$\Lambda$-nice} if $\mu(B(x,r))\le\Lambda r^s$ for every ball $B(x,r)$. We denote by $\Lipo$ the space of compactly supported Lipschitz functions on $\R^d$, and for $f\in\Lipo$ we put
@@ -101,9 +106,9 @@ No $L^2(\mu)$-boundedness is assumed.
 
 For $p\in\R^d$ and $t>0$ we write
 \[
-D(p,t)=\frac{\mu(\bB(p,t))}{t^s},\qquad S(p,t)=\sup_{\tau\ge t}D(p,\tau),\qquad I(p,t)=\int_{\{|x-p|\ge t\}}\frac{\dd\mu(x)}{|x-p|^{s+1}},
+D(p,t)=\frac{\mu(\bB(p,t))}{t^s},\qquad S(p,t)=\sup_{u\ge t}D(p,u),\qquad I(p,t)=\int_{\{|x-p|\ge t\}}\frac{\dd\mu(x)}{|x-p|^{s+1}},
 \]
-and for a measure $\nu$ we write $\cE(\nu)=\iint|x-y|^{1-s}\dd\nu(x)\dd\nu(y)$ for its energy. If $\mu$ is $\Lambda$-nice, then $D(p,t)\le S(p,t)\le\Lambda$ and $I(p,t)\le(s+1)S(p,t)/t$ (see \S\ref{sec:prelim}). For $u,v\in\R^d$, $uv^\tp$ is the $d\times d$ matrix with entries $u_jv_k$; $\tr$ is the trace, $\|\cdot\|$ the operator norm and $\Id$ the identity matrix; for a symmetric matrix $\mY$, $\mY\succeq0$ means that $\mY$ is positive semidefinite.
+and $I_>(p,t)=\int_{\{|x-p|>t\}}|x-p|^{-s-1}\dd\mu(x)\le I(p,t)$; for a measure $\nu$ we write $\cE(\nu)=\iint|x-y|^{1-s}\dd\nu(x)\dd\nu(y)$ for its energy. If $\mu$ is $\Lambda$-nice, then $D(p,t)\le S(p,t)\le\Lambda$ and $I(p,t)\le(s+1)S(p,t)/t$ (see \S\ref{sec:prelim}). For $u,v\in\R^d$, $uv^\tp$ is the $d\times d$ matrix with entries $u_jv_k$; $\tr$ is the trace, $\|\cdot\|$ the operator norm and $\Id$ the identity matrix; for a symmetric matrix $\mY$, $\mY\succeq0$ means that $\mY$ is positive semidefinite.
 
 \subsection{Precise form of the question}\label{subsec:precise}
 Let $d\ge3$, $1<s<d-1$, and let $\mu\neq0$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform. Consider the following statements, in which the constants may depend on $\mu$:
@@ -113,10 +118,66 @@ Let $d\ge3$, $1<s<d-1$, and let $\mu\neq0$ be a $\Lambda$-nice reflectionless me
 \item[(P)] there are $a>0$ and $c>0$ such that $\mu(B(0,R))\ge cR^a$ for all large $R$;
 \item[(P$'$)] there is $a>0$ such that $\limsup_{R\to\infty}R^{-a}\mu(B(0,R))>0$.
 \end{itemize}
-Question~10.4 asks whether (Q$_{\rm JN}$) holds for every such $\mu$; indeed (Q$_{\rm JN}$) is equivalent to the existence of $\eps>0$ with $\mu(B(0,R))\ge R^{s/2+\eps}$ for all large $R$. The case $\eps=\frac s2$ reads $\mu(B(0,R))\ge R^s$; since $c\mu$ is a $c\Lambda$-nice reflectionless measure whenever $\mu$ is a $\Lambda$-nice one, we read it in the scale-invariant form (Q$_s$). Clearly (Q$_s$)$\Rightarrow$(Q$_{\rm JN}$)$\Rightarrow$(P)$\Rightarrow$(P$'$), and the centre $0$ may be replaced by any point, since $B(p,R)\subset B(0,R+|p|)$. For integer $s$ the measures $c\mathcal H^s|_L$, $L$ an $s$-plane, are nice and reflectionless \cite[\S1.1, p.~2]{JN2}, and they satisfy $\mu(B(0,R))\asymp R^s$; so the exponent $s$ in (Q$_s$) cannot be increased. As far as we know, none of the statements (P$'$), (P), (Q$_{\rm JN}$), (Q$_s$) has been proved for any $s\in(1,d-1)$; what is known is that $\mu(\R^d)=\infty$ (Lemma~\ref{lem:infinite}).
+Question~10.4 asks whether (Q$_{\rm JN}$) holds for every such $\mu$; indeed (Q$_{\rm JN}$) is equivalent to the existence of $\eps>0$ with $\mu(B(0,R))\ge R^{s/2+\eps}$ for all large $R$. The case $\eps=\frac s2$ reads $\mu(B(0,R))\ge R^s$; since $c\mu$ is a $c\Lambda$-nice reflectionless measure whenever $\mu$ is a $\Lambda$-nice one, we read it in the scale-invariant form (Q$_s$). Clearly (Q$_s$)$\Rightarrow$(Q$_{\rm JN}$)$\Rightarrow$(P)$\Rightarrow$(P$'$), and the centre $0$ may be replaced by any point, since $B(p,R)\subset B(0,R+|p|)$. For integer $s$ the measures $c\mathcal H^s|_L$, $L$ an $s$-plane, are nice and reflectionless \cite[\S1.1, p.~2]{JN2}, and they satisfy $\mu(B(0,R))\asymp R^s$; so the exponent $s$ in (Q$_s$) cannot be increased. We also consider a uniform version of (P):
+\begin{itemize}
+\item[(U)] there are $b>0$ and $c>0$, depending only on $d$, $s$ and $\Lambda$, such that every $\Lambda$-nice reflectionless measure $\mu$ for the $s$-Riesz transform with $\mu(B(0,1))\ge1$ satisfies $\mu(B(0,R))\ge cR^b$ for all $R\ge1$.
+\end{itemize}
+Some normalization is needed in (U), since the class of $\Lambda$-nice reflectionless measures is invariant under translations. As far as we know, before this paper none of the statements (P$'$), (P), (U), (Q$_{\rm JN}$), (Q$_s$) had been proved for any $s\in(1,d-1)$; what was known is that $\mu(\R^d)=\infty$ (Lemma~\ref{lem:infinite}). Theorem~\ref{thm:1} below proves (P$'$), (P) and (U) for all $d\ge3$ and $s\in(1,d-1)$; (Q$_{\rm JN}$) and (Q$_s$) remain open.
 
-\subsection{Results}\label{subsec:results}
-Throughout this subsection $1\le s<d$ and $\mu$ is a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform. If $\mu(B(0,R))$ grew slower than every power of $R$, then for many scales the annuli $\bB(p,\lambda\rho)\setminus\bB(p,\rho)$ would carry only a small fraction of the mass of the balls $\bB(p,\rho)$ that they surround. We therefore study balls surrounded by empty or light annuli. We say that $\mu$ has a \emph{gap} around $p\in\R^d$ between the radii $\rho_1<\rho_2$ if
+\subsection{Main results}\label{subsec:main}
+Put
+\[
+a_*(s)=\min\Bigl\{\frac{s-1}{2},\frac1s\Bigr\}\quad(s>1),\qquad b_*(s)=\frac{s-1}{s+3}\quad(1<s\le2),
+\]
+and, for $s>2$,
+\[
+b_*(s)=\max_{0<a<1/s}\frac{a}{1+(s-a)\bigl(1+(2+a)\vartheta_{s,a}\bigr)},\qquad\vartheta_{s,a}=\frac{s-2}{1-as};
+\]
+the maximum exists because the quotient is a positive continuous function of $a\in(0,1/s)$ that tends to $0$ at both ends. We have $a_*(s)=\frac{s-1}2$ for $s\le2$, $a_*(s)=\frac1s$ for $s\ge2$, and $0<b_*(s)<a_*(s)<\frac s2$.
+
+\begin{thmL}{1}[power growth]\label{thm:1}
+Let $d\ge2$, $1<s<d$, and let $\mu\neq0$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform in $\R^d$.
+\begin{enumerate}
+\item[(i)] For every $a\in(0,a_*(s))$, $\limsup_{R\to\infty}R^{-a}\mu(B(0,R))>0$.
+\item[(ii)] For every $b\in(0,b_*(s))$ there is $c>0$ such that $\mu(B(0,R))\ge cR^b$ for all sufficiently large $R$.
+\item[(iii)] For every $b\in(0,b_*(s))$ there is $c>0$, depending only on $s$, $b$ and $\Lambda$, such that $\mu(B(0,R))\ge cR^b$ for all $R\ge1$ if $\mu(B(0,1))\ge1$.
+\end{enumerate}
+If $1<s<2$, then for every $b\in(0,b_*(s))$ there is $\lambda=\lambda(s,b)$, depending only on $s$ and $b$, such that for all $p\in\R^d$, $\rho_0>0$ and $R\ge\rho_0$,
+\[
+\mu(\bB(p,R))\ge\Bigl(\frac{D(p,\rho_0)}{\lambda\Lambda}\Bigr)^b\Bigl(\frac R{\rho_0}\Bigr)^b\mu(\bB(p,\rho_0)).
+\]
+\end{thmL}
+
+Thus (P$'$), (P) and (U) hold for all $d\ge3$ and $s\in(1,d-1)$, and in (U) one may take any $b<b_*(s)$, with $c$ independent of $d$. The exponents are small: $b_*(1.5)=\frac19$, $b_*(2)=\frac15$, $b_*(2.5)\approx0.025$, $b_*(3)\approx0.0105$ and $b_*(4)\approx0.0033$, and $a_*(s)\le\frac12$ for all $s$. They are smaller than $\frac s2$, so Question~10.4 remains open (see \S\ref{subsec:scope}). The constants are astronomically large but finite and explicit: for $s=1.5$ and $a=0.2$, for example, the ratios $\tau$ and $\lambda$ of Theorem~\ref{thm:dichotomy} are about $10^{68}$ and $10^{153}$.
+
+\emph{The cut energy.} The proofs rest on the following quantity. For a finite measure $\nu$ on $\R^d$, a point $p$ and $t\in\R$ let
+\[
+Y_\nu(t)=\iint_{\{|x-p|\le t<|y-p|\}}\frac{\dd\nu(x)\dd\nu(y)}{|x-y|^{s}},
+\]
+the interaction energy, with the kernel $|x-y|^{-s}$, between the parts of $\nu$ inside and outside the closed ball $\bB(p,t)$. If $0<s<2$, then for every $L>0$ the set of $t\in\R$ with $Y_\nu(t)>A_s\nu(\R^d)^2L^{-s}$ has measure at most $L/2$, where $A_s$ depends only on $s$ (Lemma~\ref{lem:cut}); no density bound on $\nu$ is needed. For $s\ge2$ no such bound holds, and Lemmas~\ref{lem:cut2} and~\ref{lem:cut3} give substitutes for measures with $\nu(B(x,r))\le\Lambda r^s$; they are sharp up to constants (Remark~\ref{rem:sharpnice}).
+
+\emph{The test functions.} We test the reflectionless property against the functions $(x-m)_k\psi(x)$, $k=1,\dots,d$, where $\psi(x)=|\cG\cap[|x-p|,\infty)|/|\cG|$ for a bounded set $\cG\subset(0,\infty)$ of radii of positive measure, and $m$ is the barycentre of $\psi\mu$. Then
+\[
+\psi(x)-\psi(y)=\frac1{|\cG|}\int_\cG\mathbf 1_{\{|x-p|\le t<|y-p|\}}\dd t\qquad\text{if }|x-p|\le|y-p|,
+\]
+so the error term in the resulting virial identity is controlled by $\sup_{t\in\cG}Y_\nu(t)$ for a suitable part $\nu$ of $\mu$ (Lemma~\ref{lem:radial} and Proposition~\ref{prop:select}), and the cut lemmas allow us to choose $\cG$, of length comparable to its distance from $p$, with this supremum small. With $\cG\subset[2\rho,4\rho]$ we obtain, for $1<s<2$, the light annulus lemma \LAL\ of \S\ref{subsec:gaps} with constants depending only on $s$:
+
+\begin{thmL}{2}[light annulus lemma for $1<s<2$]\label{thm:2}
+Let $d\ge2$ and $1<s<2$, let $A_s$ be the constant of Lemma~\ref{lem:cut}, and put
+\[
+\eta_*=\min\Bigl\{\frac{2^{-s}}{14},\Bigl(\frac{2^{-2-s}}{1/4+6\cdot2^{-s}A_s}\Bigr)^{1/2}\Bigr\},\qquad c_1=\frac1{s2^{2s+3}},\qquad C_*=s(s+1)2^{2s+4}.
+\]
+Let $\mu$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform, and let $p\in\R^d$, $\rho>0$ and $\lambda\ge8$ satisfy
+\[
+\mu\bigl(\bB(p,\lambda\rho/2)\setminus\bB(p,\rho)\bigr)\le\eta_*\,\mu(\bB(p,\rho)).
+\]
+Then $D(p,\rho)\le(C_*/\lambda)S(p,\lambda\rho/2)$. If moreover $\lambda\ge16$, then $I_>(p,\lambda\rho/2)\ge c_1D(p,\rho)/\rho$.
+\end{thmL}
+
+The constants $\eta_*$, $c_1$ and $C_*$ depend only on $s$, not on $d$ or $\Lambda$; for example $\eta_*(1.5)\approx1.0\cdot10^{-3}$, and $\eta_*(s)\asymp(2-s)^{3/2}$ as $s\to2$. With Theorem~\ref{thm:E}, Theorem~\ref{thm:2} gives growth along a sequence of radii. Its second statement bounds the far field rather than the density, and this bounds the radius at which the density jumps (Lemma~\ref{lem:stall}); the result is a bound for all large $R$ with a small exponent (Corollary~\ref{cor:allR}). For $s\ge2$ we prove \LAL\ only with thresholds that depend on $D(p,\rho)/\Lambda$ (Proposition~\ref{prop:LALlarge}). For Theorem~\ref{thm:1} the transition set is placed far out, in $[\tau\rho,2\tau\rho]$ with $\tau$ large, under the hypothesis that $\mu(\bB(p,r))<(r/\rho)^a\mu(\bB(p,\rho))$ for all $r\in[2\rho,\lambda\rho/2]$, where $a<a_*(s)$ and $\lambda\asymp\tau^{2+a}$. Under this hypothesis the interaction energies near the transition are small compared with the self-energy of $\bB(p,\rho)$, and the virial identity forces the density to exceed $D(p,\rho)$ at some radius in $[\lambda\rho/2,\lambda\rho\Lambda/D(p,\rho)]$ (Theorem~\ref{thm:dichotomy}). Iterating this dichotomy gives Theorem~\ref{thm:1}.
+
+\subsection{Gaps and isolated clusters}\label{subsec:gaps}
+Throughout this subsection $1\le s<d$ and $\mu$ is a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform. If $\mu(B(0,R))$ grew slower than every power of $R$, then for many scales the annuli $\bB(p,\lambda\rho)\setminus\bB(p,\rho)$ would carry only a small fraction of the mass of the balls $\bB(p,\rho)$ that they surround. This was the starting point of this work, and the results of this subsection concern balls surrounded by empty or light annuli. We say that $\mu$ has a \emph{gap} around $p\in\R^d$ between the radii $\rho_1<\rho_2$ if
 \begin{equation}\label{eq:gap}
 \supp\mu\cap\{x\in\R^d:\rho_1<|x-p|<\rho_2\}=\emptyset .
 \end{equation}
@@ -173,18 +234,18 @@ Then $\mu=0$.
 
 Part (ii) is not a consequence of growth considerations alone: for $s\le d-1$ and $\Theta\ge3$, sums of surface measures on the spheres $\partial B(p,\Theta^k)$ are nice and can have any growth rate (Example~\ref{ex:shells}); by Corollary~\ref{cor:D}(ii) none of them is reflectionless when $\Theta>c_4$.
 
-\emph{Light annuli.} If the annulus is not empty, the coordinate functions must be cut off, and the cross energy between the inner ball and the annulus enters as an error term (Proposition~\ref{prop:cutoff}). The most useful consequence is Corollary~\ref{cor:S1}: if $\rho_2\ge8\rho$, $D=D(p,\rho)>0$ and
+\emph{Light annuli.} If the annulus is not empty, the coordinate functions must be cut off, and the cross energy between the inner ball and the annulus enters as an error term (Proposition~\ref{prop:cutoff}). For the fixed linear cut-off of Proposition~\ref{prop:cutoff}, the most useful consequence is Corollary~\ref{cor:S1}: if $\rho_2\ge8\rho$, $D=D(p,\rho)>0$ and
 \begin{equation}\label{eq:intro-light}
 \mu\bigl(\bB(p,\rho_2/2)\setminus\bB(p,\rho)\bigr)\le\eta_0\,\mu(\bB(p,\rho)),\qquad\eta_0=\frac{2^{-s}}{9(s\Lambda/D+3)}\ \Bigl(\ge\frac{2^{-s}D}{9(s+3)\Lambda}\Bigr),
 \end{equation}
-then $D(p,\rho)\le c_7(\rho/\rho_2)S(p,\rho_2/2)$ with $c_7=s(s+1)2^{2s+6}$. Thus the conclusion of Theorem~\ref{thm:B} survives a light annulus, but the admissible fraction $\eta_0$ is proportional to the relative density $D/\Lambda$ of the inner ball, which is small exactly when the growth is slow. We do not know whether it can be replaced by a constant, that is, whether the following \emph{light annulus lemma} holds:
+then $D(p,\rho)\le c_7(\rho/\rho_2)S(p,\rho_2/2)$ with $c_7=s(s+1)2^{2s+6}$. Thus the conclusion of Theorem~\ref{thm:B} survives a light annulus, but the admissible fraction $\eta_0$ is proportional to the relative density $D/\Lambda$ of the inner ball, which is small exactly when the growth is slow. The \emph{light annulus lemma} asks for a constant instead:
 \begin{itemize}
 \item[\LAL] There are $\eta\in(0,1]$ and $C_*<\infty$, depending only on $d$, $s$ and $\Lambda$, such that for every $\Lambda$-nice reflectionless measure $\mu$ for the $s$-Riesz transform, every $p\in\R^d$, every $\rho>0$ and every $\lambda\ge8$,
 \[
 \mu\bigl(\bB(p,\lambda\rho/2)\setminus\bB(p,\rho)\bigr)\le\eta\,\mu(\bB(p,\rho))\quad\Longrightarrow\quad D(p,\rho)\le\frac{C_*}{\lambda}\,S(p,\lambda\rho/2).
 \]
 \end{itemize}
-The implication holds for empty annuli (with $\eta=0$ and $C_*=2c_4$, by Theorem~\ref{thm:B}), and with $\eta$ replaced by $\eta_0$ (with $C_*=c_7$, by Corollary~\ref{cor:S1}); see Remark~\ref{rem:LALknown}. Whether \LAL\ holds is Problem~\ref{prob:LAL}. It would give power growth along a sequence of radii, with a small exponent:
+The implication holds for empty annuli (with $\eta=0$ and $C_*=2c_4$, by Theorem~\ref{thm:B}), and with $\eta$ replaced by $\eta_0$ (with $C_*=c_7$, by Corollary~\ref{cor:S1}); see Remark~\ref{rem:LALknown}. For $1<s<2$, \LAL\ holds with $\eta$ and $C_*$ depending only on $s$ (Theorem~\ref{thm:2}); for $s\ge2$ it is open (Problem~\ref{prob:LAL}). It gives power growth along a sequence of radii, with a small exponent:
 
 \begin{thmL}{E}[conditional growth along a sequence]\label{thm:E}
 Let $1\le s<d$. Assume that \LAL\ holds with constants $\eta$ and $C_*$, fix $\lambda\ge8$ with $\lambda>C_*$, and put $a_0=\log(1+\eta)/\log(\lambda/2)\in(0,\frac12]$. Let $\mu\neq0$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform, and let $p\in\R^d$ and $\rho_0>0$ be such that $\mu(\bB(p,\rho_0))>0$. Then there are radii $t_i\to\infty$ such that
@@ -194,18 +255,20 @@ Let $1\le s<d$. Assume that \LAL\ holds with constants $\eta$ and $C_*$, fix $\l
 In particular $\limsup_{R\to\infty}R^{-a_0}\mu(B(0,R))>0$.
 \end{thmL}
 
-Even under \LAL, Theorem~\ref{thm:E} gives only (P$'$), with an exponent $a_0\le\frac12<\frac s2$; it gives neither the exponent of Question~10.4 nor a bound for all large $R$.
+Theorem~\ref{thm:E} gives only (P$'$), with an exponent $a_0\le\frac12<\frac s2$. For $1<s<2$, Corollary~\ref{cor:allR} also gives a bound for all large $R$, and Theorem~\ref{thm:1} gives larger exponents for every $s>1$.
 
 \subsection{Method and relation to earlier work}\label{subsec:method}
-All proofs use one mechanism, that of \cite[Proposition~10.2]{JN2}: the reflectionless property is tested against coordinate functions, and the identity $(x-y)\cdot K(x-y)=|x-y|^{1-s}$ turns the result into an energy identity. For a finite reflectionless measure with finite energy, Jaye and Nazarov use the test function $x_j$ (justified through \cite[Lemma~10.1]{JN2} and an approximation) and obtain, for every $j$, the vector identity $\iint(x_j-y_j)(x-y)|x-y|^{-s-1}\dd\mu(x)\dd\mu(y)=0$; its $j$-th component, summed over $j$, gives $\cE(\mu)=0$, hence $\mu=0$ \cite[pp.~27--28]{JN2}. These vector identities are the columns of the matrix identity $\mE=0$. A nonzero nice reflectionless measure has infinite mass (Lemma~\ref{lem:infinite}) and infinite energy \cite[\S1.3, p.~5]{JN2}, so the coordinate functions cannot be used globally. A gap \eqref{eq:gap} allows us to localize them: the functions $(x-m)_k\theta(x)$, with $\theta$ a cut-off equal to $1$ on $C$ and vanishing near $\{|x-p|\ge\rho_2\}$, are admissible test functions which coincide with $(x-m)_k\mathbf 1_C$ on $\supp\mu$. Proposition~\ref{prop:A} is the outcome. The tidal field $G$ is of order $\rho_1I(p,\rho_2)\lesssim\rho_1\Lambda/\rho_2$ on $C$, while the self-energy of $\mu_C$ is at least $(2\rho_1)^{1-s}\mu(C)^2$; this gives Theorem~\ref{thm:B}. For Theorem~\ref{thm:C} we linearize $G$ at $m$; the inequality for $\tr(\mP\,DK(w))$ quoted above is a rank-$k$ version of the positivity of $\operatorname{div}K(w)=(d-s-1)|w|^{-s-1}$ for $s<d-1$, which is also used in \cite[Lemma~9.3]{JN2}.
+All our results on reflectionless measures rest on one mechanism, that of \cite[Proposition~10.2]{JN2}: the reflectionless property is tested against coordinate functions, and the identity $(x-y)\cdot K(x-y)=|x-y|^{1-s}$ turns the result into an energy identity. For a finite reflectionless measure with finite energy, Jaye and Nazarov use the test function $x_j$ (justified through \cite[Lemma~10.1]{JN2} and an approximation) and obtain, for every $j$, the vector identity $\iint(x_j-y_j)(x-y)|x-y|^{-s-1}\dd\mu(x)\dd\mu(y)=0$; its $j$-th component, summed over $j$, gives $\cE(\mu)=0$, hence $\mu=0$ \cite[pp.~27--28]{JN2}. These vector identities are the columns of the matrix identity $\mE=0$. A nonzero nice reflectionless measure has infinite mass (Lemma~\ref{lem:infinite}) and infinite energy \cite[\S1.3, p.~5]{JN2}, so the coordinate functions cannot be used globally. A gap \eqref{eq:gap} allows us to localize them: the functions $(x-m)_k\theta(x)$, with $\theta$ a cut-off equal to $1$ on $C$ and vanishing near $\{|x-p|\ge\rho_2\}$, are admissible test functions which coincide with $(x-m)_k\mathbf 1_C$ on $\supp\mu$. Proposition~\ref{prop:A} is the outcome. The tidal field $G$ is of order $\rho_1I(p,\rho_2)\lesssim\rho_1\Lambda/\rho_2$ on $C$, while the self-energy of $\mu_C$ is at least $(2\rho_1)^{1-s}\mu(C)^2$; this gives Theorem~\ref{thm:B}. For Theorem~\ref{thm:C} we linearize $G$ at $m$; the inequality for $\tr(\mP\,DK(w))$ quoted above is a rank-$k$ version of the positivity of $\operatorname{div}K(w)=(d-s-1)|w|^{-s-1}$ for $s<d-1$, which is also used in \cite[Lemma~9.3]{JN2}.
 
-Concerning credits: Lemma~\ref{lem:infinite} ($\mu(\R^d)=\infty$ for $\mu\neq0$) is known; it follows at once from \cite[Proposition~10.2]{JN2}, and Jaye and Nazarov state in \cite[\S1.3, p.~5]{JN2} that such measures have infinite energy. The trace identity $\cE(\mu)=0$ for reflectionless measures with finite energy is \cite[Proposition~10.2]{JN2} (more precisely, its proof), and the full matrix version follows from the same argument. Proposition~\ref{prop:A}, which concerns nice measures with a gap and a far field and needs no energy assumption, Theorems~\ref{thm:B} and~\ref{thm:C} and Corollary~\ref{cor:D} are new as far as we can tell; they are short derivations from the virial mechanism of \cite[\S10]{JN2}. Lemmas~\ref{lem:diffuse} and~\ref{lem:split}, Proposition~\ref{prop:cutoff} and its corollaries, and Theorem~\ref{thm:E} are routine. The closest related work we found is the recent preprint \cite{CLL}. Its Theorem~1.1 states that, for an integer $n$, a reflectionless measure for the $n$-dimensional Riesz transform that satisfies $\mu(B(x,r))\le A_0r^n$, a lower bound $\mu(B(O,r))\ge a_0r^n$ for large $r$, and a finiteness condition on the energy in the directions orthogonal to an $n$-plane $P$, is supported in a translate of $P$; according to \cite{CLL}, its proof uses the coordinate tests and cut-off functions of \cite[\S10]{JN2}. In \cite{CLL}, reflectionless measures are in addition required to have uniformly $L^2(\mu)$-bounded truncated Riesz transforms \cite[Definition~2.1]{CLL}, a condition not assumed here. That theorem assumes a lower bound of the kind asked for in Question~10.4 rather than proving one; we have not checked its proof and do not use it. We found no work on Question~10.4 itself or on lower bounds for the growth of reflectionless measures.
+Light annuli require a cut-off inside the annulus. With the fixed linear cut-off of Proposition~\ref{prop:cutoff}, the error term is the cross energy $X$ at the cut-off, which contains the local energy of pieces of the annulus that carry little mass but are dense at small scales; this is why the threshold in Corollary~\ref{cor:S1} is proportional to $D/\Lambda$. The test functions of \S\S\ref{sec:lal} and~\ref{sec:farcut} are cut off only across a set $\cG$ of radii, chosen by the cut lemmas of \S\ref{sec:cut} so that, at every radius of $\cG$, the interaction across the sphere is controlled by the mass alone ($s<2$) or by the mass and $\Lambda$ ($s\ge2$). For $s\ge2$ the latter bounds are sharp, and for Theorem~\ref{thm:1} the cut is therefore placed far out. The price, a large moment of inertia of $\psi\mu$, is paid for by a long range $[2\rho,\lambda\rho/2]$ of slow growth, and the radius at which the density then jumps is controlled by a layer cake estimate (Lemma~\ref{lem:stall}).
+
+Concerning credits: Lemma~\ref{lem:infinite} ($\mu(\R^d)=\infty$ for $\mu\neq0$) is known; it follows at once from \cite[Proposition~10.2]{JN2}, and Jaye and Nazarov state in \cite[\S1.3, p.~5]{JN2} that such measures have infinite energy. The trace identity $\cE(\mu)=0$ for reflectionless measures with finite energy is \cite[Proposition~10.2]{JN2} (more precisely, its proof), and the full matrix version follows from the same argument. Proposition~\ref{prop:A}, which concerns nice measures with a gap and a far field and needs no energy assumption, Theorems~\ref{thm:B} and~\ref{thm:C} and Corollary~\ref{cor:D} are new as far as we can tell; they are short derivations from the virial mechanism of \cite[\S10]{JN2}. Lemmas~\ref{lem:diffuse} and~\ref{lem:split}, Proposition~\ref{prop:cutoff} and its corollaries, and Theorem~\ref{thm:E} are routine. Theorems~\ref{thm:1} and~\ref{thm:2}, Corollary~\ref{cor:allR}, Propositions~\ref{prop:select}, \ref{prop:LALlarge} and~\ref{prop:farcut} and Theorem~\ref{thm:dichotomy} are new as far as we can tell. They are built on the radial virial identity of Lemma~\ref{lem:radial}, which is the identity \eqref{eq:cutoff-id} for general radial profiles and, like Proposition~\ref{prop:A}, a localization of the mechanism of \cite[Proposition~10.2]{JN2}. The cut lemmas (Lemmas~\ref{lem:cut}, \ref{lem:cut2} and~\ref{lem:cut3}) are routine estimates of maximal function type (Remark~\ref{rem:cut}); what is new, as far as we can tell, is their use to choose the transition set of the test functions. Lemma~\ref{lem:stall} is an elementary layer cake estimate. The closest related work we found is the recent preprint \cite{CLL}. Its Theorem~1.1 states that, for an integer $n$, a reflectionless measure for the $n$-dimensional Riesz transform that satisfies $\mu(B(x,r))\le A_0r^n$, a lower bound $\mu(B(O,r))\ge a_0r^n$ for large $r$, and a finiteness condition on the energy in the directions orthogonal to an $n$-plane $P$, is supported in a translate of $P$; according to \cite{CLL}, its proof uses the coordinate tests and cut-off functions of \cite[\S10]{JN2}. In \cite{CLL}, reflectionless measures are in addition required to have uniformly $L^2(\mu)$-bounded truncated Riesz transforms \cite[Definition~2.1]{CLL}, a condition not assumed here. That theorem assumes a lower bound of the kind asked for in Question~10.4 rather than proving one; we have not checked its proof and do not use it. Apart from $\mu(\R^d)=\infty$, we found no lower bound for the growth of reflectionless measures in the literature, and no work on Question~10.4 itself.
 
 \subsection{Scope}\label{subsec:scope}
-This paper does not answer Question~10.4, which remains open. It proves no lower bound for $\mu(B(0,R))$ beyond $\mu(B(0,R))\to\infty$ (Lemma~\ref{lem:infinite}): neither for all large $R$ nor along a sequence of radii, and for no exponent $a>0$; that is, none of the statements of \S\ref{subsec:precise} is proved. What is proved unconditionally concerns configurations with empty annuli (Proposition~\ref{prop:A}, Theorems~\ref{thm:B} and~\ref{thm:C}, Corollary~\ref{cor:D}) or light annuli (Proposition~\ref{prop:cutoff} and Corollaries~\ref{cor:weak}, \ref{cor:diffuse} and~\ref{cor:S1}). Theorem~\ref{thm:E} is conditional on \LAL, which we do not prove; even under \LAL\ it gives growth only along a sequence of radii and only with an exponent $a_0\le\frac12<\frac s2$. Section~\ref{sec:open} describes what is missing. The numerical computations mentioned in \S\ref{subsec:numerics} are evidence only; no proof uses them.
+This paper does not answer Question~10.4, which remains open, and it does not prove (Q$_s$). Theorem~\ref{thm:1} proves (P$'$), (P) and (U) for every $s\in(1,d-1)$, but only with exponents $a<a_*(s)$ along sequences of radii and $b<b_*(s)$ for all large $R$. Since $a_*(s)=\min\{\frac{s-1}2,\frac1s\}<\frac s2$, neither (Q$_{\rm JN}$) nor its analogue along a sequence of radii follows, for any $s$. The exponents are limited by the method; the reasons are explained, heuristically, in Remark~\ref{rem:exponents}. The constants in Theorem~\ref{thm:1} are astronomically large, but finite and explicit. Theorem~\ref{thm:2} proves \LAL\ only for $1<s<2$; for $s\ge2$, \LAL\ is open (Problem~\ref{prob:LAL}), and Proposition~\ref{prop:LALlarge} proves it only with thresholds that depend on $D(p,\rho)/\Lambda$. The results on empty and light annuli (Proposition~\ref{prop:A}, Theorems~\ref{thm:B} and~\ref{thm:C}, Corollary~\ref{cor:D}, Proposition~\ref{prop:cutoff} and Corollaries~\ref{cor:weak}, \ref{cor:diffuse} and~\ref{cor:S1}) are unconditional; Theorem~\ref{thm:E} is conditional on \LAL, which is proved here for $1<s<2$. Section~\ref{sec:open} describes what is missing. The numerical computations mentioned in \S\ref{subsec:numerics} are evidence only; no proof uses them.
 
 \subsection{Organization}
-Section~\ref{sec:prelim} collects kernel and measure estimates and two elementary lemmas. Section~\ref{sec:virial} proves a splitting formula for the pairing and Proposition~\ref{prop:A}. Theorems~\ref{thm:B} and~\ref{thm:C} are proved in Sections~\ref{sec:light} and~\ref{sec:flat}, and Corollary~\ref{cor:D} in Section~\ref{sec:lacunary}. Light annuli are treated in Section~\ref{sec:annuli} and Theorem~\ref{thm:E} in Section~\ref{sec:conditional}. Section~\ref{sec:open} lists open problems and describes the numerical checks.
+Section~\ref{sec:prelim} collects kernel and measure estimates and two elementary lemmas. Section~\ref{sec:virial} proves a splitting formula for the pairing and Proposition~\ref{prop:A}. Theorems~\ref{thm:B} and~\ref{thm:C} are proved in Sections~\ref{sec:light} and~\ref{sec:flat}, and Corollary~\ref{cor:D} in Section~\ref{sec:lacunary}. Light annuli with a fixed cut-off are treated in Section~\ref{sec:annuli} and Theorem~\ref{thm:E} in Section~\ref{sec:conditional}. Sections~\ref{sec:cut}--\ref{sec:farcut} contain the power lower bounds: the cut lemmas (Section~\ref{sec:cut}), the radial virial identity and Theorem~\ref{thm:2} (Section~\ref{sec:lal}), Corollary~\ref{cor:allR} (Section~\ref{sec:allR}), and the far cut and Theorem~\ref{thm:1} (Section~\ref{sec:farcut}); apart from remarks, they depend on the earlier sections only through Section~\ref{sec:prelim} and Lemma~\ref{lem:split}. Section~\ref{sec:open} lists open problems and describes the numerical checks.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -225,9 +288,9 @@ In \S\S\ref{sec:prelim}--\ref{sec:conditional}, $d\ge2$, $1\le s<d$, and $\mu$ i
 \]
 The bound for $\bB(x,r)$ follows by letting $r'\downarrow r$ in the bound for $B(x,r')$.
 
-(M2) For $|x-p|\ge t$ we have $|x-p|^{-s-1}=(s+1)\int_t^\infty\mathbf 1_{\{\tau>|x-p|\}}\tau^{-s-2}\dd\tau$. By Tonelli's theorem,
+(M2) For $|x-p|\ge t$ we have $|x-p|^{-s-1}=(s+1)\int_t^\infty\mathbf 1_{\{u>|x-p|\}}u^{-s-2}\dd u$. By Tonelli's theorem,
 \[
-I(p,t)\le(s+1)\int_t^\infty\tau^{-s-2}\mu(\bB(p,\tau))\dd\tau=(s+1)\int_t^\infty\frac{D(p,\tau)}{\tau^2}\dd\tau\le\frac{(s+1)S(p,t)}{t}.
+I(p,t)\le(s+1)\int_t^\infty u^{-s-2}\mu(\bB(p,u))\dd u=(s+1)\int_t^\infty\frac{D(p,u)}{u^2}\dd u\le\frac{(s+1)S(p,t)}{t}.
 \]
 The second bound follows from $|x-p|^{-s-2}\le t^{-1}|x-p|^{-s-1}$ for $|x-p|\ge t$.
 
@@ -536,6 +599,8 @@ Let $\mu$ be $\Lambda$-nice and reflectionless, $p\in\R^d$, $\rho>0$ with $D(p,\
 (b) Corollary~\ref{cor:S1} with $\rho_2=\lambda\rho$ gives $D(p,\rho)\le(c_7/\lambda)S(p,\lambda\rho/2)$ whenever $\mu(\bB(p,\lambda\rho/2)\setminus\bB(p,\rho))\le\eta_0\mu(\bB(p,\rho))$, with $\eta_0$ as in Corollary~\ref{cor:S1}. This is \LAL\ with the constant $\eta$ replaced by a threshold proportional to $D(p,\rho)/\Lambda$.
 
 (c) Corollary~\ref{cor:diffuse} with $\rho_2=\lambda\rho$ gives \LAL\ with $\eta=2^{1-s}/(18(\kappa+1))$ and $C_*=c_7$ for annuli satisfying its diffuseness hypothesis, and Corollary~\ref{cor:weak} gives it with a threshold proportional to $\lambda^{-1}D(p,\rho)/\Lambda$.
+
+(d) If $1<s<2$, Theorem~\ref{thm:2} gives \LAL\ with $\eta=\eta_*(s)$ and $C_*=C_*(s)$. If $s\ge2$, Proposition~\ref{prop:LALlarge} gives the implication of \LAL\ for $\lambda\ge16$ with thresholds depending on $D(p,\rho)/\Lambda$; they are larger than $\eta_0$ when $D(p,\rho)/\Lambda$ is small.
 \end{remark}
 
 \begin{proof}[Proof of Theorem~\ref{thm:E}]
@@ -549,7 +614,7 @@ Now let $t_0=\rho_0$, and, given $t_i$, let $t_{i+1}$ be the radius provided by 
 
 (b) \LAL\ is consistent with the flat measures $\mu=c\mathcal H^s|_V$ of integer dimension $s$. If $h=\dist(p,V)<\rho$, then $\mu(\bB(p,t))=c'(t^2-h^2)^{s/2}$ for $t\ge h$, so $\mu(\bB(p,\lambda\rho/2))\ge(\lambda/2)^s\mu(\bB(p,\rho))$ and the annulus carries at least $(\lambda/2)^s-1\ge3$ times the mass of the inner ball; the hypothesis of \LAL\ is never satisfied when $\mu(\bB(p,\rho))>0$.
 
-(c) Theorem~\ref{thm:E} gives growth only along a sequence: in the second alternative of the proof we have no upper bound for the radius $t$, and the masses $\mu(\bB(p,t))$ for radii between $t_i$ and $t_{i+1}$ are not controlled.
+(c) Theorem~\ref{thm:E} gives growth only along a sequence: in the second alternative of the proof we have no upper bound for the radius $t$, and the masses $\mu(\bB(p,t))$ for radii between $t_i$ and $t_{i+1}$ are not controlled. For $1<s<2$, the second statement of Theorem~\ref{thm:2} and Lemma~\ref{lem:stall} provide such an upper bound; see Corollary~\ref{cor:allR}.
 \end{remark}
 
 \section{Open problems}\label{sec:open}

@@ -1,0 +1,395 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Finite moments of the number of tosses in Bernoulli factories: the Besov condition is sufficient but not necessary},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{thmL}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+\newtheorem{innerprop}{Proposition}
+\newenvironment{propL}[1]{\renewcommand\theinnerprop{#1}\innerprop}{\endinnerprop}
+\newtheorem{innercor}{Corollary}
+\newenvironment{corL}[1]{\renewcommand\theinnercor{#1}\innercor}{\endinnercor}
+\newtheorem{innerconj}{Conjecture}
+\newenvironment{conjL}[1]{\renewcommand\theinnerconj{#1}\innerconj}{\endinnerconj}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Bp}{\mathcal{B}^+}
+\newcommand{\QI}{\mathrm{QI}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Ucond}{\textup{(U$_\alpha$)}}
+\newcommand{\Pcond}{\textup{(P$_\alpha$)}}
+\newcommand{\Bcond}{\textup{(B$_\alpha$)}}
+\newcommand{\Lcond}{\textup{(L$_\alpha$)}}
+\raggedbottom
+
+\begin{document}
+
+\title[Finite moments for Bernoulli factories]{Finite moments of the number of tosses in Bernoulli factories: the Besov condition is sufficient but not necessary}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 41A10; Secondary 41A25, 65C10, 68W20}
+\keywords{Bernoulli factory, moments of the running time, Bernstein polynomials, best polynomial approximation, Besov space, consistent approximation}
+
+\begin{abstract}
+Holtz, Nazarov and Peres asked which functions $f$ can be simulated by a Bernoulli factory whose number $N$ of tosses has a finite $\alpha$-th moment, and suggested that the answer should involve the Besov smoothness of $f$. We study the uniform version $\sup_p\E_pN^\alpha<\infty$ in their model, in which each round uses one toss of the $p$-coin and one fair toss. The Besov-type condition $\sum_kk^{2\alpha-1}E_k(f)<\infty$, where $E_k(f)$ is the error of best uniform approximation of $f$ by polynomials of degree at most $k$, is sufficient, with an explicit uniform bound on the tails of $N$; this is a routine consequence of a mixture construction of Taylor, and we give a direct proof by consistent polynomial sandwiches. The condition is not necessary: a sum of separated bumps has $E_k(f)\asymp k^{-2\alpha}$ and still admits a factory with $\sup_p\E_pN^\alpha<\infty$. For $0<\alpha<1$ the cusp $\frac12+c|x-\frac12|^{2\alpha}$ has the same order of approximation but admits no such factory; in fact every factory for it whose tails are $O(n^{-\alpha})$ uniformly near $\frac12$ has $\E_{1/2}N^\alpha=\infty$. Hence, for $0<\alpha<1$, no condition on the sequence $(E_k(f))$ that is monotone or invariant under $\asymp$ characterizes uniformly finite $\alpha$-th moments. The characterization remains open. We conjecture one in terms of local polynomial approximation at the scale $\Delta_n(p)=\max\{\sqrt{p(1-p)/n},1/n\}$, uniformly in $p$, and show that it is consistent with all these examples; the conjecture, the cusp for $\alpha\ge1$, and the pointwise version of the question are open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection*{The question}
+Let $f\colon[0,1]\to(0,1)$ be continuous. A \emph{Bernoulli factory} for $f$ turns independent tosses of a coin with unknown probability $p$ of heads (a \emph{$p$-coin}) into one toss of an $f(p)$-coin \cite{KO,NP}. We work in the model of Holtz, Nazarov and Peres \cite{HNP}. In each round the algorithm tosses the $p$-coin once and a fair coin once, all tosses being independent, and decides on the basis of all tosses seen so far whether to stop and, if so, whether to output $1$ or $0$. We call such an algorithm a \emph{factory} for $f$ if, for every $p\in[0,1]$, the number $N$ of rounds is finite almost surely and the output is $1$ with probability $f(p)$. Throughout,
+\[
+\Delta_n(x):=\max\Bigl\{\sqrt{x(1-x)/n},\ 1/n\Bigr\},\qquad x\in[0,1],\ n\ge1 .
+\]
+For $\beta>0$ with $\beta\notin\N$, Holtz, Nazarov and Peres proved that $f$ has a factory with $\Pb_p(N>n)\le C\Delta_n(p)^\beta$ for all $n\ge1$ and $p\in[0,1]$ if and only if $f\in C^\beta[0,1]$ \cite[Theorem~8]{HNP}. For integer $\beta$ the H\"older class is replaced by a Zygmund class \cite[Theorem~13]{HNP}, \cite[Theorem~1.1]{BF}. At the end of their paper they ask a question about moments, which we quote verbatim from \cite[Section~7, ``Further questions and remarks'', last paragraph, p.~28]{HNP}. Page numbers of \cite{HNP} refer to arXiv:0808.1936v3, whose numbering of results we use; the published version is \cite{HNP}. The reference in the quotation is \cite{DL}.
+
+\begin{quote}
+Finally, we note that that for any $\alpha>0$, it is natural to ask which functions $f$ can be simulated with a finite $\alpha$ moment, i.e., when is there a simulation algorithm for an $f(p)$-coin such that the number $N$ of tosses of $p$-coins and fair coins it uses satisfies
+\[
+{\mathbf E}_p(N^\alpha)\;(=\sum_{n=1}^\infty n^\alpha\,\Pb_p(N>n))\;<\;\infty.
+\]
+We suspect that the precise criterion should involve the Besov smoothness of $f$, with proper attention to boundary effects; see, e.g., \cite[pp.~54--57]{DL} for the definition and basic properties of Besov spaces.
+\end{quote}
+
+In this model a factory that stops after $N$ rounds has used $N$ tosses of each coin, so we work with the number $N$ of rounds; constant factors do not affect the finiteness of moments. The identity in the display is not correct as written. Since $N^\alpha=\sum_{n=0}^{N-1}((n+1)^\alpha-n^\alpha)$, Tonelli's theorem gives
+\begin{equation}\label{eq:moment}
+\E_pN^\alpha=\sum_{n\ge0}\bigl((n+1)^\alpha-n^\alpha\bigr)\,\Pb_p(N>n),
+\end{equation}
+and $(n+1)^\alpha-n^\alpha\asymp n^{\alpha-1}$ for $n\ge1$ (Lemma~\ref{lem:moment}), whereas $\sum_{n\ge1}n^\alpha\Pb_p(N>n)$ is finite if and only if $\E_pN^{\alpha+1}$ is finite. We read the question as a question about $\E_p(N^\alpha)$, the quantity on the left of the display.
+
+\subsection*{Three conditions}
+For $k\ge0$ let $\Pi_k$ be the space of real polynomials of degree at most $k$, let $\|\cdot\|$ be the supremum norm on $[0,1]$, and let $E_k(f):=\min_{P\in\Pi_k}\|f-P\|$. For $\alpha>0$ and continuous $f\colon[0,1]\to(0,1)$ we consider:
+\begin{itemize}
+\item[\Ucond] some factory for $f$ satisfies $\sup_{p\in[0,1]}\E_pN^\alpha<\infty$;
+\item[\Pcond] some factory for $f$ satisfies $\E_pN^\alpha<\infty$ for every $p\in[0,1]$;
+\item[\Bcond] $\sum_{k\ge1}k^{2\alpha-1}E_k(f)<\infty$.
+\end{itemize}
+Since $E_k(f)$ is nonincreasing in $k$, grouping the terms with $2^j\le k<2^{j+1}$ shows that \Bcond is equivalent to
+\begin{equation}\label{eq:Bdyadic}
+\sum_{j\ge0}4^{j\alpha}E_{2^j}(f)<\infty .
+\end{equation}
+Condition \Bcond is our formalization of ``Besov smoothness of $f$, with proper attention to boundary effects''. Let $\omega^r_\varphi(f,t)$ be the modulus of smoothness of Ditzian and Totik \cite{DT} of order $r$ with the step weight $\varphi(x)=\sqrt{x(1-x)}$. For $r>2\alpha$, the Jackson-type theorem \cite[Theorem~7.2.1]{DT}, its weak converse \cite[Theorem~7.2.4]{DT} and a summation by parts show that \Bcond holds if and only if $\sum_{j\ge0}4^{j\alpha}\omega^r_\varphi(f,2^{-j})<\infty$, that is, if and only if $f$ belongs to the Besov space $B^{2\alpha}_{\infty,1}$ defined by this modulus. The step weight accounts for the boundary: polynomials of degree $k$ resolve the scale $\varphi(x)/k+1/k^2$ near $x$, which is comparable to $\Delta_{k^2}(x)$. We do not use this equivalence.
+
+\subsection*{Results}
+The first result is the expected sufficiency of \Bcond, with an explicit uniform tail.
+
+\begin{thmL}{A}\label{thm:A}
+Let $\alpha>0$ and let $f\colon[0,1]\to(0,1)$ be continuous with $\sum_{k\ge1}k^{2\alpha-1}E_k(f)<\infty$. Let $\delta:=\min_{[0,1]}\min\{f,1-f\}$, $e_j:=E_{2^j}(f)$ and $T_j:=\sum_{i\ge j}e_i$. Let $K$ be the least power of $4$ with $K\ge32/\delta$, and $j_0$ the least $j\ge0$ with $e_j+4T_j\le\delta/2$. Then $f$ has a factory with
+\begin{equation}\label{eq:A-tail}
+\sup_{p\in[0,1]}\Pb_p(N>n)\le8T_j+2^{1-n}\qquad\text{for }K4^j\le n<K4^{j+1},\ j\ge j_0,
+\end{equation}
+and
+\begin{equation}\label{eq:A-moment}
+\sup_{p\in[0,1]}\E_pN^\alpha\le(K4^{j_0})^\alpha+\varkappa_\alpha+8(4K)^\alpha\sum_{j\ge0}4^{j\alpha}E_{2^j}(f)<\infty,
+\end{equation}
+where $\varkappa_\alpha:=\sum_{n\ge1}((n+1)^\alpha-n^\alpha)\,2^{1-n}$. In particular \Bcond implies \Ucond.
+\end{thmL}
+
+Theorem~\ref{thm:A} is a routine consequence of the mixture construction of Taylor \cite[Lemmas~3.1 and~3.2 and Proposition~3.3]{Ta}, both in Taylor's counting, in which fair tosses are free, and in the counting of \cite{HNP}, in which every round contains one fair toss (Remark~\ref{rem:taylor}). We give a direct proof in the model of \cite{HNP} by consistent polynomial sandwiches (Section~\ref{sec:A}). It yields the explicit bound \eqref{eq:A-tail} and sets up the formalism used for Theorem~\ref{thm:B}.
+
+The main new result is that \Bcond is not necessary for \Ucond. Fix $\psi\in C^\infty(\R)$ with support in $(-1,1)$, $0\le\psi\le1$ and $\psi(0)=1$.
+
+\begin{thmL}{B}\label{thm:B}
+Let $\alpha>0$. There are an integer $j_0\ge10$, depending only on $\alpha$, and a number $\eps_0\in(0,1/4]$, depending only on $\alpha$ and $\psi$, such that for $0<\eps\le1/4$ the function
+\[
+f_\eps(x):=\frac12+\eps\sum_{j\ge j_0}2^{-2\alpha j}\,\psi\bigl(2^j(x-\xi_j)\bigr),\qquad\xi_j:=\frac12+\frac{2^{-j/2}}4,
+\]
+is continuous with values in $[1/2,3/4]$ and has the following properties.
+\begin{itemize}
+\item[(a)] If $\eps\le\eps_0$, then $f_\eps$ has a factory with $\sup_{p\in[0,1]}\E_pN^\alpha<\infty$; that is, $f_\eps$ satisfies \Ucond.
+\item[(b)] There are $0<c\le C$ such that $ck^{-2\alpha}\le E_k(f_\eps)\le Ck^{-2\alpha}$ for all $k\ge1$. In particular $\sum_kk^{2\alpha-1}E_k(f_\eps)=\infty$, so $f_\eps$ does not satisfy \Bcond.
+\end{itemize}
+\end{thmL}
+
+The mechanism is the position of the supremum. By \eqref{eq:moment}, \Ucond asks for a bound on $\sup_p\sum_nn^{\alpha-1}\Pb_p(N>n)$, whereas a bound in terms of best approximation, as in Theorem~\ref{thm:A}, controls $\sum_nn^{\alpha-1}\sup_p\Pb_p(N>n)$. In $f_\eps$ the bump of width $2^{-j}$ is at distance about $2^{-j/2}$ from its neighbours, so that every $p$ sees essentially one scale. The key step is a consistent sandwich for a single bump of width $w$ and height $\eps w^{2\alpha}$ whose contribution to $\sum_nn^\alpha(h_n-g_n)(p)$ along dyadic $n$ is $O(\eps\min\{1,(w/|p-\xi|)^\alpha\})$, where $\xi$ is the centre of the bump (Lemma~\ref{lem:B1}).
+
+For $0<\alpha<1$ the order of best approximation does not determine \Ucond.
+
+\begin{propL}{C}\label{prop:C}
+Let $0<\alpha<1$, $0<c<2^{2\alpha-1}$ and $f_0(x):=\frac12+c|x-\frac12|^{2\alpha}$, a continuous function from $[0,1]$ to $(0,1)$.
+\begin{itemize}
+\item[(a)] $E_k(f_0)\asymp k^{-2\alpha}$ for $k\ge1$.
+\item[(b)] Let an algorithm in the model of \cite{HNP} output $1$ with probability $f_0(p)$ for every $p\in[1/8,7/8]$, and suppose that $\Pb_p(N>n)\le Mn^{-\alpha}$ for all $n\ge1$ and $p\in[1/8,7/8]$. Then $\E_{1/2}N^\alpha=\infty$.
+\item[(c)] $f_0$ does not satisfy \Ucond.
+\end{itemize}
+\end{propL}
+
+Here and below $a_k\asymp b_k$ means that $c'\le a_k/b_k\le C'$ for all $k$ in question, with positive constants $c',C'$. The hypothesis of (b) can be met: by \cite[Theorem~8]{HNP} and \cite[Theorem~1.1]{BF}, $f_0$ has factories with $\Pb_p(N>n)\le C\Delta_n(p)^{2\alpha}\le Cn^{-\alpha}$ (Remark~\ref{rem:satisfiable}).
+
+\begin{corL}{C1}\label{cor:C1}
+Let $0<\alpha<1$. There are continuous functions $f_0,f_1\colon[0,1]\to(0,1)$ with $E_k(f_0)\le E_k(f_1)$ for all $k\ge0$ and $E_k(f_0)\asymp E_k(f_1)\asymp k^{-2\alpha}$ for $k\ge1$, such that $f_1$ satisfies \Ucond and $f_0$ does not. Consequently there is no property $\Phi$ of sequences of nonnegative numbers such that, for every continuous $f\colon[0,1]\to(0,1)$, $f$ satisfies \Ucond if and only if $(E_k(f))_{k\ge0}$ has $\Phi$, and such that $\Phi$ is monotone (if $b$ has $\Phi$ and $0\le a_k\le b_k$ for all $k$, then $a$ has $\Phi$) or invariant under $\asymp$ (if $b$ has $\Phi$ and $a_k\asymp b_k$ for $k\ge0$, then $a$ has $\Phi$).
+\end{corL}
+
+Proposition~\ref{prop:C}(b) uses its hypotheses only for $p$ in a neighbourhood of $1/2$, and it applies to algorithms that ignore the fair coin; see Remark~\ref{rem:local} for a consequence related to a question of Nacu and Peres \cite[Question~3]{NP}. For $\alpha\ge1$ we do not know whether the cusp satisfies \Ucond, and nothing proved here excludes that, for $\alpha\ge1$, \Ucond is equivalent to $E_k(f)=O(k^{-2\alpha})$.
+
+In Section~\ref{sec:D} we propose a characterization, Conjecture~\ref{conj:D}, in terms of local approximation numbers $e_n(f;p)$, the error of approximation of $f$ near $p$ by polynomials of a fixed degree $q$, with weight $(1+|y-p|/\Delta_n(p))^{-(2q+2)}$. The conjecture asks for a bound on $\sup_p\sum_\ell2^{\ell\alpha}e_{2^\ell}(f;p)$, with the supremum outside the sum. We prove that it is consistent with Theorems~\ref{thm:A} and~\ref{thm:B} and Proposition~\ref{prop:C} (Proposition~\ref{prop:D}).
+
+\subsection*{Context}
+Nacu and Peres \cite[Propositions~22 and~23]{NP} proved, for algorithms that toss only the $p$-coin, that a finite $k$-th moment of $N$ on an open set $S\subset(0,1)$, with tails of the moments that decrease uniformly on $S$, forces $f\in C^k(S)$, and that $\sup_{p\in I}\E_pN<\infty$ on a closed interval $I\subset(0,1)$ forces $f$ to be Lipschitz on $I$. They asked whether, possibly subject to some technical conditions, a simulation with uniformly bounded $k$-th moment exists if and only if $f$ has $k$ continuous derivatives \cite[Question~3]{NP}. On the sufficient side, \cite[Theorem~8]{HNP} and \cite[Theorem~1.1]{BF} give \Ucond whenever $f\in C^\beta[0,1]$ for some $\beta>2\alpha$, because $\Delta_n\le n^{-1/2}$.
+
+Taylor \cite[Theorem~1.1]{Ta} proved that for continuous $f\colon[0,1]\to(0,1)$ and $q>0$ some algorithm has $\sup_p\Pb_p(N>n)=O((1+n)^{-q})$ if and only if $E_k(f)=O(k^{-2q})$. In his counting only the tosses of the $p$-coin count. His necessity part \cite[Proposition~4.3]{Ta} applies to arbitrary adaptive algorithms, and a factory in the model of \cite{HNP} is such an algorithm, whose number of $p$-tosses is $N$. By Markov's inequality, \Ucond implies $\sup_p\Pb_p(N>n)\le Cn^{-\alpha}$. Hence
+\begin{equation}\label{eq:landscape}
+\Bcond\ \Longrightarrow\ \Ucond\ \Longrightarrow\ E_k(f)=O(k^{-2\alpha}),
+\end{equation}
+and Theorem~\ref{thm:B} and Proposition~\ref{prop:C} show that neither implication can be reversed, the second one for $0<\alpha<1$. In the terminology above, \Bcond is the Besov space $B^{2\alpha}_{\infty,1}$ of the Ditzian--Totik modulus and $E_k(f)=O(k^{-2\alpha})$ is the corresponding space $B^{2\alpha}_{\infty,\infty}$ (Remark~\ref{rem:DT}). We use the tools of the companion paper \cite{BF}: the fair-coin form of Result~3 of \cite{HNP}, the filling and rounding lemmas, the barrier of \cite{HNP} and a local quasi-interpolant.
+
+\subsection*{Scope}
+This paper does not answer the question of Holtz, Nazarov and Peres: we do not characterize \Ucond or \Pcond. We prove that the Besov-type condition \Bcond is sufficient for \Ucond (Theorem~\ref{thm:A}, not new in substance) but not necessary (Theorem~\ref{thm:B}), and that for $0<\alpha<1$ no monotone or $\asymp$-invariant condition on the best approximation numbers characterizes \Ucond (Proposition~\ref{prop:C} and Corollary~\ref{cor:C1}). Theorem~\ref{thm:B} refutes the formalization ``\Ucond if and only if \Bcond'' of their suggestion. It does not refute a Besov-type criterion that is local, at the scale $\Delta_n(p)$, and uniform in $p$. Conjecture~\ref{conj:D} is such a criterion, and we prove only that it is consistent with our examples. Open are: Conjecture~\ref{conj:D}; whether the cusp $\frac12+c|x-\frac12|^{2\alpha}$ fails \Ucond when $\alpha\ge1$ and $2\alpha\notin2\N$; and the pointwise condition \Pcond, about which we prove nothing beyond the remarks of Section~\ref{sec:pointwise}, not even for the cusp with $0<\alpha<1$. The computations of Section~\ref{sec:num} are evidence only and are not used in the proofs.
+
+\subsection*{Novelty}
+As far as we can tell, Theorem~\ref{thm:B}, Proposition~\ref{prop:C}(b) and~(c), and Corollary~\ref{cor:C1} are new; Theorem~\ref{thm:A} is not new in substance, and Proposition~\ref{prop:C}(a) is classical. Among the works citing \cite{HNP} or \cite{NP} that we found (search up to December 2026), none contains results on finite moments of $N$ beyond \cite[Propositions~22 and~23]{NP}, the consequences of \cite[Theorem~8]{HNP} and \cite[Theorem~1.1]{BF} mentioned above, and the bound $\sup_p\E_pN<\infty$ for $q>1$ in \cite[Theorem~1.1]{Ta}. The online notes \cite{Oc} (version of 5 December 2026) list the following as open: ``For each $r>0$, characterize the functions $f(\lambda)$ that admit a Bernoulli factory where the expected number of coin flips, raised to the power of $r$, is finite.'' The unrefereed preprint \cite{Ta} treats uniform power tails; such tails do not determine the finiteness of moments at the critical exponent, as Proposition~\ref{prop:C}(b) shows.
+
+\subsection*{Organization}
+Section~\ref{sec:prelim} collects facts about Bernstein polynomials, factories and polynomial inequalities. Section~\ref{sec:A} proves Theorem~\ref{thm:A}, Section~\ref{sec:B} Theorem~\ref{thm:B}, and Section~\ref{sec:C} Proposition~\ref{prop:C} and Corollary~\ref{cor:C1}. Section~\ref{sec:pointwise} discusses \Pcond, Section~\ref{sec:D} states Conjecture~\ref{conj:D} with what we can prove towards it and lists open problems, and Section~\ref{sec:num} describes numerical checks.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Bernstein form and the scale \texorpdfstring{$\Delta_n$}{Delta n}}
+Let $p_{n,k}(x)=\binom nk x^k(1-x)^{n-k}$. Every $P\in\Pi_n$ has a unique expansion $P=\sum_{k=0}^nc^{(n)}_k(P)\,p_{n,k}$; the numbers $c^{(n)}_k(P)$ are its \emph{degree-$n$ Bernstein coefficients}. Let $\Bp_n$ be the set of $P\in\Pi_n$ with $c^{(n)}_k(P)\ge0$ for all $k$, and write $P\preceq_nQ$ if $Q-P\in\Bp_n$ \cite[Definition~2]{HNP}. For $F\colon[0,1]\to\R$ let $B_nF=\sum_kF(k/n)\,p_{n,k}$. We write $\|F\|_I$ for the supremum of $|F|$ over an interval $I$, and $\|F\|=\|F\|_{[0,1]}$. We use the following facts from \cite[Section~2]{BF}.
+\begin{itemize}
+\item[(E)] \cite[Lemma~2.1]{BF}. Let $1\le m\le n$, $P\in\Pi_m$ and $0\le k\le n$. Then $c^{(n)}_k(P)=\sum_jH_{n,m}(k,j)\,c^{(m)}_j(P)$, where $H_{n,m}(k,\cdot)$ is the hypergeometric law of the number of marked items among $m$ items drawn without replacement from $n$ items, $k$ of which are marked; its mean is $mk/n$. Consequently $\Bp_m\subset\Bp_n$, $P\preceq_mQ$ implies $P\preceq_nQ$, and $P\preceq_nQ$ implies $P\le Q$ on $[0,1]$. A constant $c$ has $c^{(n)}_k(c)=c$ for all $n$ and $k$.
+\item[($\Delta$)] \cite[Lemma~2.2]{BF}. For $n\ge1$ and $x,y\in[0,1]$: $1/n\le\Delta_n(x)\le n^{-1/2}$; $\Delta_n(y)\le\Delta_n(x)+|y-x|$; and $\Delta_n(x)\le\Delta_m(x)\le2\Delta_n(x)$ if $m\le n\le2m$.
+\item[(M)] \cite[Lemma~2.3]{BF}. For every real $s\ge1$ there is $C_s\ge1$ such that $\sum_k|k/n-x|^s\,p_{n,k}(x)\le C_s\Delta_n(x)^s$ for $n\ge1$ and $x\in[0,1]$, and $\sum_jH_{n,m}(k,j)\,|j/m-x|^s\le C_s\Delta_m(x)^s$ for $1\le m\le n$, $0\le k\le n$ and $x=k/n$.
+\end{itemize}
+The letter $C_s$ is reserved for the constants in (M).
+
+\begin{lemma}\label{lem:elem}
+Let $1\le m\le n$ and $x,u,z\in[0,1]$.
+\begin{itemize}
+\item[(a)] $\Delta_n(u)\le\sqrt{m/n}\,\Delta_m(u)$, and $\Delta_{2n}(u)\le2^{-1/2}\Delta_n(u)$.
+\item[(b)] $\Delta_n(x)\le2\bigl(1+|u-x|/\Delta_n(x)\bigr)\Delta_n(u)$, and
+\[
+1+\frac{|z-x|}{\Delta_n(x)}\le\Bigl(1+\frac{|u-x|}{\Delta_n(x)}\Bigr)\Bigl(1+\frac{|z-u|}{\Delta_n(u)}\Bigr).
+\]
+\item[(c)] Let $0\le k\le2m$, $x=k/(2m)$, and let $J$ have the law $H_{2m,m}(k,\cdot)$. Then $T:=J/m-x$ satisfies $\E T=0$ and $\E|T|\le1/(2\sqrt m)$.
+\item[(d)] Let $K$ be binomial with parameters $n$ and $p\in[0,1]$. Then $\E|K/n-p|\le1/(2\sqrt n)$, and $\E e^{t|K-np|}\le2e^{nt^2/8}$ for $t\ge0$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) Compare the entries of the maxima: $\sqrt{u(1-u)/n}=\sqrt{m/n}\sqrt{u(1-u)/m}$ and $1/n\le\sqrt{m/n}/m$; similarly $\sqrt{u(1-u)/(2n)}=2^{-1/2}\sqrt{u(1-u)/n}$ and $1/(2n)\le2^{-1/2}/n$.
+
+(b) Let $D=\Delta_n(x)$, $d=\Delta_n(u)$ and $t=|u-x|$. Since $x(1-x)-u(1-u)=(x-u)(1-x-u)\le t$ and $1/n\le d$, we have $x(1-x)/n\le d^2+td$; also $1/n^2\le d^2$. Hence $D^2\le d^2+td$. If $d\ge D/2$, then $D\le2d$. Otherwise $td\ge D^2-d^2\ge\frac34D^2$, so $D\le\frac43(t/D)\,d$. In both cases $D\le2(1+t/D)\,d$. For the second claim, $|z-x|\le|z-u|+t$ and $d\le D+t$ by ($\Delta$), so $1+|z-x|/D\le1+t/D+(1+t/D)|z-u|/d$.
+
+(c) The law $H_{2m,m}(k,\cdot)$ has mean $k/2$ and variance $m\,x(1-x)\,m/(2m-1)$. Hence $\E T=0$ and $\E T^2=x(1-x)/(2m-1)\le1/(4m)$.
+
+(d) $\E(K/n-p)^2=p(1-p)/n\le1/(4n)$. By Hoeffding's lemma \cite[(4.16)]{Ho}, $\E e^{s(X-\E X)}\le e^{s^2/8}$ for every $s\in\R$ and every random variable $X$ with values in $[0,1]$. Applied to the $n$ independent summands of $K$ with $s=\pm t$, it gives $\E e^{\pm t(K-np)}\le e^{nt^2/8}$, and $e^{t|y|}\le e^{ty}+e^{-ty}$.
+\end{proof}
+
+\subsection{Factories and consistent sandwiches}\label{sec:factories}
+
+\begin{lemma}\label{lem:moment}
+Let $\alpha>0$, $a_\alpha:=\alpha\min\{1,2^{\alpha-1}\}$ and $b_\alpha:=\alpha\max\{1,2^{\alpha-1}\}$. Then $a_\alpha n^{\alpha-1}\le(n+1)^\alpha-n^\alpha\le b_\alpha n^{\alpha-1}$ for $n\ge1$, and \eqref{eq:moment} holds for every random variable $N$ with values in $\{0,1,2,\dots\}$. In particular, $\sup_p\E_pN^\alpha<\infty$ if and only if $\sup_p\sum_{n\ge1}n^{\alpha-1}\Pb_p(N>n)<\infty$, and, for each $p$, $\E_pN^\alpha<\infty$ if and only if $\sum_{n\ge1}n^{\alpha-1}\Pb_p(N>n)<\infty$.
+\end{lemma}
+
+\begin{proof}
+By the mean value theorem $(n+1)^\alpha-n^\alpha=\alpha\xi^{\alpha-1}$ for some $\xi\in[n,n+1]$, and $\xi^{\alpha-1}$ lies between $n^{\alpha-1}$ and $(n+1)^{\alpha-1}$, hence between $n^{\alpha-1}$ and $2^{\alpha-1}n^{\alpha-1}$. The identity follows from $N^\alpha=\sum_{n=0}^{N-1}((n+1)^\alpha-n^\alpha)$ and Tonelli's theorem. The term $n=0$ of \eqref{eq:moment} is at most $1$.
+\end{proof}
+
+Result~3 of \cite{HNP}, the reduction of Nacu and Peres \cite{NP}, concerns polynomials
+\begin{equation}\label{eq:gh}
+g_n(x)=\sum_{k=0}^n\binom nka(n,k)\,x^k(1-x)^{n-k},\qquad h_n(x)=\sum_{k=0}^n\binom nkb(n,k)\,x^k(1-x)^{n-k},
+\end{equation}
+so that $a(n,k)=c^{(n)}_k(g_n)$ and $b(n,k)=c^{(n)}_k(h_n)$, and the conditions \cite[pp.~3--4]{HNP}
+\begin{itemize}
+\item[(i)] $0\le a(n,k)\le b(n,k)\le1$;
+\item[(ii$'$)] $\binom nka(n,k)$ and $\binom nkb(n,k)$ are integer multiples of $2^{-n}$;
+\item[(iii)] $g_n(p)\le f(p)\le h_n(p)$;
+\item[(iv)] for all $m<n$ we have $g_m\preceq_ng_n$ and $h_m\succeq_nh_n$.
+\end{itemize}
+
+\begin{proposition}[{\cite[Proposition~2.4]{BF}}]\label{prop:result3}
+Let $S\subset[0,1]$ and $f\colon S\to[0,1]$.
+\begin{itemize}
+\item[(a)] If an algorithm in the model of \cite{HNP} outputs $1$ with probability $f(p)$ for every $p\in S$, then $g_n(p):=\Pb_p(N\le n,\ \text{output }1)$ and $h_n(p):=1-\Pb_p(N\le n,\ \text{output }0)$ are polynomials of the form \eqref{eq:gh} satisfying {\rm(i)}, {\rm(ii$'$)}, {\rm(iv)}, and {\rm(iii)} for $p\in S$, and $h_n(p)-g_n(p)=\Pb_p(N>n)$.
+\item[(b)] Conversely, let $g_n,h_n$ $(n\ge1)$ be of the form \eqref{eq:gh} and satisfy {\rm(i)}, {\rm(ii$'$)}, {\rm(iv)}, and suppose that $g_n(p)\le f(p)\le h_n(p)$ and $h_n(p)-g_n(p)\to0$ for all $p\in S$. Then there is an algorithm in the model of \cite{HNP} that outputs $1$ with probability $f(p)$ and satisfies $\Pb_p(N>n)=h_n(p)-g_n(p)$ for all $n\ge1$ and $p\in S$.
+\end{itemize}
+\end{proposition}
+
+The next lemma combines the filling lemma \cite[Lemma~7.2]{BF} (cf.\ \cite[Lemma~9]{HNP}), stated there for dyadic levels, with the rounding lemma \cite[Lemma~7.3]{BF} (cf.\ \cite[p.~4]{HNP}).
+
+\begin{lemma}\label{lem:fill}
+Let $f\colon[0,1]\to(0,1)$, let $\lambda_0<\lambda_1<\cdots$ be positive integers, and for $t\ge0$ let $G_t,H_t\in\Pi_{\lambda_t}$ satisfy
+\begin{itemize}
+\item[(a)] $0\le c^{(\lambda_t)}_k(G_t)\le c^{(\lambda_t)}_k(H_t)\le1$ for $0\le k\le\lambda_t$;
+\item[(b)] $G_t\le f\le H_t$ on $[0,1]$;
+\item[(c)] $G_t\preceq_{\lambda_{t+1}}G_{t+1}$ and $H_{t+1}\preceq_{\lambda_{t+1}}H_t$;
+\item[(d)] $(H_t-G_t)(p)\to0$ as $t\to\infty$, for every $p\in[0,1]$.
+\end{itemize}
+Then $f$ has a factory with $\Pb_p(N>n)\le(H_t-G_t)(p)+2^{1-n}$ for $\lambda_t\le n<\lambda_{t+1}$, $t\ge0$ and $p\in[0,1]$. Consequently, for every $\alpha>0$ and $p\in[0,1]$,
+\begin{equation}\label{eq:fill-moment}
+\E_pN^\alpha\le\lambda_0^\alpha+\varkappa_\alpha+\sum_{t\ge0}\bigl(\lambda_{t+1}^\alpha-\lambda_t^\alpha\bigr)(H_t-G_t)(p),\qquad\varkappa_\alpha=\sum_{n\ge1}\bigl((n+1)^\alpha-n^\alpha\bigr)2^{1-n}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $n<\lambda_0$ put $g_n:=0$ and $h_n:=1$. For $\lambda_t\le n<\lambda_{t+1}$ let $g_n$ and $h_n$ be the polynomials $G_t$ and $H_t$, written in degree $n$. By (E), the degree-$n$ coefficients of $g_n$ and $h_n$ are averages, with the same weights $H_{n,\lambda_t}(k,\cdot)$, of those of $G_t$ and $H_t$, so (i) follows from (a). Condition (iii) follows from (b) for $n\ge\lambda_0$ and from $0<f<1$ for $n<\lambda_0$. For (iv) let $m<n$. If $m$ and $n$ are both smaller than $\lambda_0$, or lie in the same interval $[\lambda_t,\lambda_{t+1})$, then $g_m=g_n$ and $h_m=h_n$. If $m<\lambda_0\le n$, then $g_n-g_m=g_n$ and $h_m-h_n=1-h_n$ have the nonnegative degree-$n$ coefficients $a(n,k)$ and $1-b(n,k)$. Otherwise $\lambda_s\le m<\lambda_{s+1}\le\lambda_t\le n<\lambda_{t+1}$ with $s<t$, and $g_n-g_m=\sum_{i=s}^{t-1}(G_{i+1}-G_i)\in\Bp_n$ by (c) and (E); similarly $h_m-h_n\in\Bp_n$.
+
+Thus $g_n,h_n$ satisfy (i), (iii), (iv), with $h_n-g_n=1$ for $n<\lambda_0$ and $h_n-g_n=H_t-G_t$ for $\lambda_t\le n<\lambda_{t+1}$. The rounding lemma \cite[Lemma~7.3]{BF} gives polynomials $\tilde g_n,\tilde h_n$ satisfying (i), (ii$'$), (iii), (iv) and $\tilde h_n-\tilde g_n\le h_n-g_n+2^{1-n}$ on $[0,1]$. By (d), $\tilde h_n-\tilde g_n\to0$ pointwise, and Proposition~\ref{prop:result3}(b) with $S=[0,1]$ gives a factory with $\Pb_p(N>n)=\tilde h_n(p)-\tilde g_n(p)$. This proves the tail bound. For \eqref{eq:fill-moment} insert it, and $\Pb_p(N>n)\le1$ for $n<\lambda_0$, into \eqref{eq:moment}, and use $\sum_{n=\lambda_t}^{\lambda_{t+1}-1}((n+1)^\alpha-n^\alpha)=\lambda_{t+1}^\alpha-\lambda_t^\alpha$.
+\end{proof}
+
+\begin{proposition}\label{prop:reform}
+Let $\alpha>0$ and let $f\colon[0,1]\to(0,1)$ be continuous.
+\begin{itemize}
+\item[(a)] $f$ satisfies \Ucond if and only if there are polynomials $g_n,h_n$ $(n\ge1)$ of the form \eqref{eq:gh} satisfying {\rm(i)}, {\rm(iii)}, {\rm(iv)} and $\sup_{p\in[0,1]}\sum_{n\ge1}n^{\alpha-1}(h_n-g_n)(p)<\infty$.
+\item[(b)] $f$ satisfies \Pcond if and only if there are such polynomials with $\sum_{n\ge1}n^{\alpha-1}(h_n-g_n)(p)<\infty$ for every $p\in[0,1]$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+If $f$ has a factory, Proposition~\ref{prop:result3}(a) gives polynomials satisfying (i)--(iv) with $h_n-g_n=\Pb_\cdot(N>n)$, and Lemma~\ref{lem:moment} gives the ``only if'' parts. Conversely, let $g_n,h_n$ be as in (a) or (b) and put $T_n:=h_n-g_n$. By (iv) and (E), $g_m\le g_n$ and $h_n\le h_m$ on $[0,1]$ for $m<n$, so $T_n(p)$ is nonincreasing in $n$; since $\sum_nn^{\alpha-1}T_n(p)<\infty$, it tends to $0$ for every $p$. Lemma~\ref{lem:fill} with $\lambda_t=2^t$, $G_t=g_{2^t}$ and $H_t=h_{2^t}$ applies: (a) and (b) of the lemma follow from (i) and (iii), (c) from (iv), and (d) was just shown. By \eqref{eq:fill-moment}, $\E_pN^\alpha\le1+\varkappa_\alpha+(2^\alpha-1)\sum_{t\ge0}2^{t\alpha}T_{2^t}(p)$. For $t\ge1$ and $2^{t-1}\le n<2^t$ we have $n^{\alpha-1}\ge2^{-|\alpha-1|}2^{t(\alpha-1)}$ and $T_n\ge T_{2^t}$, so
+\[
+2^{t\alpha}T_{2^t}(p)\le2^{1+|\alpha-1|}\sum_{2^{t-1}\le n<2^t}n^{\alpha-1}T_n(p).
+\]
+Together with $T_1\le1$ this gives $\E_pN^\alpha\le1+\varkappa_\alpha+(2^\alpha-1)\bigl(1+2^{1+|\alpha-1|}\sum_{n\ge1}n^{\alpha-1}T_n(p)\bigr)$, which is finite for every $p$, and bounded uniformly in $p$ under the hypothesis of (a).
+\end{proof}
+
+Proposition~\ref{prop:reform} reduces \Ucond and \Pcond to the existence of consistent Bernstein-positive sandwiches; the integrality condition (ii$'$) costs nothing. The monotonicity of $T_n$, which comes from (iv), is what allows the restriction to dyadic degrees.
+
+\subsection{Polynomial inequalities}\label{sec:polyineq}
+Best approximations exist because $\Pi_k$ is finite-dimensional. The functional $E_k$ is subadditive, and $E_k(\sum_jF_j)\le\sum_jE_k(F_j)$ whenever $\sum_j\|F_j\|<\infty$: if $P_j\in\Pi_k$ is a best approximation of $F_j$, then $\|P_j\|\le2\|F_j\|$, so $\sum_jP_j$ converges in $\Pi_k$.
+
+\begin{lemma}[Jackson's theorem]\label{lem:jackson}
+There are constants $J$ and, for each integer $s\ge1$, $J_s$, such that for all $k\ge1$: $E_k(g)\le J\,\omega(g,1/k)$ for $g\in C[0,1]$; $E_k(g)\le Jk^{-1}\omega(g',1/k)$ for $g\in C^1[0,1]$; and $E_k(g)\le J_sk^{-s}\|g^{(s)}\|$ for $g\in C^s[0,1]$ and $k\ge s$. Here $\omega(g,t)=\sup\{|g(x)-g(y)|:|x-y|\le t\}$.
+\end{lemma}
+
+This is \cite[Chapter~7]{DL}, stated there on $[-1,1]$; an affine change of variable gives $[0,1]$.
+
+\begin{lemma}[weighted Bernstein inequality]\label{lem:wB}
+Let $\Gamma_1:=1$, $\Gamma_{s+1}:=\sqrt8\,(8/3)^{s/2}\,\Gamma_s$ and $\Gamma'_s:=\max\{\Gamma_s,2^s\}$ for integers $s\ge1$. For $d\ge1$, $Q\in\Pi_d$ and $s\ge1$,
+\[
+|Q^{(s)}(u)|\le\Gamma_s\Bigl(\frac d{\sqrt{u(1-u)}}\Bigr)^s\|Q\|\quad(0<u<1),\qquad|Q^{(s)}(u)|\le\Gamma'_s\,\|Q\|\,\Delta_{d^2}(u)^{-s}\quad(0\le u\le1).
+\]
+\end{lemma}
+
+\begin{proof}
+We use Bernstein's inequality $|P'(x)|\le d\,\|P\|_{[a,b]}/\sqrt{(x-a)(b-x)}$ for $P\in\Pi_d$ and $a<x<b$, and Markov's inequality $\|P'\|\le2d^2\|P\|$ on $[0,1]$ \cite[Chapter~4]{DL}. For $s=1$ the first claim is Bernstein's inequality on $[0,1]$. Assume it for some $s$, let $0<u\le1/2$ (the case $u>1/2$ follows by symmetry) and let $I=[u/2,1-u/2]$. For $v\in I$ we have $v(1-v)\ge\frac u2(1-\frac u2)\ge\frac38u\ge\frac38u(1-u)$, so the induction hypothesis gives $\|Q^{(s)}\|_I\le\Gamma_s(8/3)^{s/2}(d/\sqrt{u(1-u)})^s\|Q\|$. Bernstein's inequality on $I$ at $u$, where $(u-\frac u2)(1-\frac u2-u)\ge\frac u8\ge\frac18u(1-u)$, gives $|Q^{(s+1)}(u)|\le\sqrt8\,d\,(u(1-u))^{-1/2}\|Q^{(s)}\|_I$, and the first claim follows for $s+1$. For the second claim, if $\sqrt{u(1-u)}/d\ge1/d^2$ then $\Delta_{d^2}(u)=\sqrt{u(1-u)}/d$ and the first claim applies; otherwise $\Delta_{d^2}(u)=d^{-2}$, and $s$ applications of Markov's inequality give $|Q^{(s)}(u)|\le(2d^2)^s\|Q\|=2^s\Delta_{d^2}(u)^{-s}\|Q\|$.
+\end{proof}
+
+For $r\ge1$, $h>0$ and $t\in\R$ let $\Delta^r_hF(t):=\sum_{i=0}^r(-1)^{r-i}\binom riF(t+ih)$.
+
+\begin{lemma}[inverse estimate]\label{lem:inverse}
+Let $r\ge2$ be an integer, $0<\lambda<r$, $V>0$, and let $F\in C[0,1]$ satisfy $E_k(F)\le Vk^{-\lambda}$ for all $k\ge1$. Let
+\[
+C_I:=\frac{2^{1+\lambda}\,\Gamma_r\,(4/\sqrt3)^r}{1-2^{\lambda-r}}.
+\]
+Then for all integers $m\ge0$ and all $t,h>0$ with $[t,t+rh]\subset[1/4,3/4]$,
+\[
+|\Delta^r_hF(t)|\le2^rE_{2^m}(F)+C_I\,V\,h^r\,2^{m(r-\lambda)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $P_i\in\Pi_{2^i}$ be best approximations of $F$ and $Q_i:=P_i-P_{i-1}$ for $i\ge1$. Then $\|Q_i\|\le E_{2^i}(F)+E_{2^{i-1}}(F)\le2^{1+\lambda}V2^{-i\lambda}$. On $[1/4,3/4]$ we have $\sqrt{u(1-u)}\ge\sqrt3/4$, so Lemma~\ref{lem:wB} with $d=2^i$ gives $\|Q_i^{(r)}\|_{[1/4,3/4]}\le\Gamma_r(4/\sqrt3)^r2^{1+\lambda}V2^{i(r-\lambda)}$. Since $P_0\in\Pi_1$ and $r\ge2$, $P_m^{(r)}=\sum_{i=1}^mQ_i^{(r)}$, and $\sum_{i=1}^m2^{i(r-\lambda)}\le2^{m(r-\lambda)}/(1-2^{\lambda-r})$; hence $\|P_m^{(r)}\|_{[1/4,3/4]}\le C_IV2^{m(r-\lambda)}$. Finally $|\Delta^r_h(F-P_m)(t)|\le2^r\|F-P_m\|=2^rE_{2^m}(F)$, and $\Delta^r_hP_m(t)=h^rP_m^{(r)}(\vartheta)$ for some $\vartheta\in[t,t+rh]$.
+\end{proof}
+
+The next lemma is the case of one coin of Taylor's Bernstein inversion \cite[Lemma~3.1]{Ta}, with explicit constants.
+
+\begin{lemma}[Bernstein inversion]\label{lem:K}
+Let $m\ge1$, $P\in\Pi_m$ and $n\ge4m^2$. Then $|c^{(n)}_k(P)|\le2\|P\|$ and $|c^{(n)}_k(P)-P(k/n)|\le(4m^2/n)\|P\|$ for $0\le k\le n$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: $x(1-x)|P''(x)|\le2m^2\|P\|$ on $[0,1]$.} The function $T(\vartheta):=P((1-\cos\vartheta)/2)$ is a trigonometric polynomial of degree $m$ with $\sup|T|=\|P\|$. With $x=(1-\cos\vartheta)/2$ we have $\frac{\dd x}{\dd\vartheta}=\frac12\sin\vartheta$, $\frac14\sin^2\vartheta=x(1-x)$ and $\frac12\cos\vartheta=\frac12-x$, so
+\[
+T''(\vartheta)=x(1-x)P''(x)+\tfrac12(1-2x)P'(x).
+\]
+Bernstein's inequality for trigonometric polynomials, applied twice, gives $\sup|T''|\le m^2\|P\|$, and Markov's inequality gives $\|P'\|\le2m^2\|P\|$ \cite[Chapter~4]{DL}. Hence $x(1-x)|P''(x)|\le m^2\|P\|+\frac12\cdot2m^2\|P\|$.
+
+\emph{Step 2: $\|B_nP-P\|\le(2m^2/n)\|P\|$ for $n\ge1$.} At $x\in\{0,1\}$ we have $B_nP(x)=P(x)$. Let $0<x<1$, let $K$ be binomial with parameters $n$ and $x$, and $y=K/n$. Taylor's formula gives $P(y)-P(x)=P'(x)(y-x)+\int_x^y(y-u)P''(u)\dd u$. For $u$ strictly between $x$ and $y$ we have $|y-u|/(u(1-u))\le|y-x|/(x(1-x))$, because the derivative of $u\mapsto(y-u)/(u(1-u))$ is $-((u-y)^2+y(1-y))/(u(1-u))^2\le0$. By Step~1 the integral is therefore at most $2m^2\|P\|(y-x)^2/(x(1-x))$ in absolute value. Taking expectations and using $\E(y-x)=0$ and $\E(y-x)^2=x(1-x)/n$ gives the claim.
+
+\emph{Step 3.} The operator $B_n$ maps $\Pi_m$ into itself, because $B_n(y^i)(x)=\E(K/n)^i$ is a polynomial of degree at most $i$ in $x$. By Step~2, $\|(I-B_n)Q\|\le\frac{2m^2}n\|Q\|\le\frac12\|Q\|$ for $Q\in\Pi_m$. Hence $B_n$ is invertible on $\Pi_m$ with $B_n^{-1}=\sum_{i\ge0}(I-B_n)^i$, $\|B_n^{-1}P\|\le2\|P\|$ and $\|B_n^{-1}P-P\|\le\sum_{i\ge1}(2m^2/n)^i\|P\|\le(4m^2/n)\|P\|$. Since $P=B_n(B_n^{-1}P)=\sum_k(B_n^{-1}P)(k/n)\,p_{n,k}$, uniqueness of the Bernstein expansion gives $c^{(n)}_k(P)=(B_n^{-1}P)(k/n)$, and both claims follow.
+\end{proof}
+
+\subsection{The local quasi-interpolant}\label{sec:qi}
+Fix an integer $q\ge1$. For $n\ge\max\{q,2q-2\}$ and $0\le k\le n$, \cite[Definition~5.1 and Lemma~5.2]{BF} provide linear functionals $\lambda_{n,k}(g)=\sum_{i=0}^qw_{k,i}\,g(z_{k,i})$ on functions $g\colon[0,1]\to\R$ with the following properties.
+\begin{itemize}
+\item[(R)] $\lambda_{n,k}(P)=c^{(n)}_k(P)$ for every $P\in\Pi_q$.
+\item[(Loc)] $z_{k,i}\in[0,1]$ and $|z_{k,i}-k/n|\le\Delta_n(k/n)/2$.
+\item[($\Lambda$)] $\sum_i|w_{k,i}|\le\Lambda_q$, where $\Lambda_q\ge1$ depends only on $q$.
+\end{itemize}
+Let $\QI_ng:=\sum_k\lambda_{n,k}(g)\,p_{n,k}\in\Pi_n$. By (R), $\QI_nP=P$ for $P\in\Pi_q$. For $q=1$ one has $\QI_n=B_n$ \cite[Lemma~5.2]{BF}.
+
+\begin{lemma}\label{lem:QI}
+Let $q\ge1$, $\mu\ge1$, $C_Q(\mu):=\Lambda_q(3/2)^\mu\bigl[1+2^{\mu-1}(1+C_\mu)\bigr]$ and $n\ge\max\{q,2q-2\}$. Let $x\in[0,1]$, let $F\colon[0,1]\to\R$ be bounded, $P\in\Pi_q$ and $\eta\ge0$ with
+\begin{equation}\label{eq:QIhyp}
+|F(y)-P(y)|\le\eta\Bigl(1+\frac{|y-x|}{\Delta_n(x)}\Bigr)^\mu\qquad\text{for all }y\in[0,1].
+\end{equation}
+Then:
+\begin{itemize}
+\item[(a)] $|\QI_nF(x)-F(x)|\le C_Q(\mu)\,\eta$;
+\item[(b)] if $x=k/(2n)$ with $0\le k\le2n$, then $|c^{(2n)}_k(\QI_{2n}F-\QI_nF)|\le C_Q(\mu)\,\eta$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Let $R:=F-P$ and $D:=\Delta_n(x)$. (a) Since $\QI_nP=P$, we have $\QI_nF(x)-F(x)=\QI_nR(x)-R(x)$, and $|R(x)|\le\eta$. Let $0\le j\le n$ and let $z$ be a node of $\lambda_{n,j}$. By (Loc) and ($\Delta$), $|z-j/n|\le\frac12(D+|j/n-x|)$, so $1+|z-x|/D\le\frac32(1+|j/n-x|/D)$. Hence, by ($\Lambda$) and $(1+s)^\mu\le2^{\mu-1}(1+s^\mu)$,
+\begin{equation}\label{eq:lambdaR}
+|\lambda_{n,j}(R)|\le\Lambda_q\,\eta\,(3/2)^\mu2^{\mu-1}\bigl(1+|j/n-x|^\mu/D^\mu\bigr).
+\end{equation}
+Summing against $p_{n,j}(x)$ and using (M) gives $|\QI_nR(x)|\le\Lambda_q(3/2)^\mu2^{\mu-1}(1+C_\mu)\eta$, and (a) follows because $\Lambda_q(3/2)^\mu\ge1$.
+
+(b) By (E) and (R), $c^{(2n)}_k(\QI_{2n}P-\QI_nP)=0$, so $c^{(2n)}_k(\QI_{2n}F-\QI_nF)=\lambda_{2n,k}(R)-\sum_jH_{2n,n}(k,j)\lambda_{n,j}(R)$. The nodes of $\lambda_{2n,k}$ lie within $\Delta_{2n}(x)/2\le D/2$ of $x$, so $|\lambda_{2n,k}(R)|\le\Lambda_q(3/2)^\mu\eta$. For the second term use \eqref{eq:lambdaR} and the hypergeometric bound in (M), $\sum_jH_{2n,n}(k,j)|j/n-x|^\mu\le C_\mu D^\mu$. Adding gives $C_Q(\mu)\eta$.
+\end{proof}
+
+% -- sections continue --
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{HNP}
+
+\bibitem[BF]{BF}
+Curated by Paata Ivanisvili, \emph{New coins from old at integer smoothness: a conjecture of Holtz, Nazarov and Peres}, companion preprint, 2026.
+
+\bibitem[DL]{DL}
+R.~A.~DeVore and G.~G.~Lorentz, \emph{Constructive Approximation}, Grundlehren Math. Wiss. 303, Springer-Verlag, Berlin, 1993.
+
+\bibitem[DT]{DT}
+Z.~Ditzian and V.~Totik, \emph{Moduli of Smoothness}, Springer Ser. Comput. Math. 9, Springer-Verlag, New York, 1987.
+
+\bibitem[HNP]{HNP}
+O.~Holtz, F.~Nazarov and Y.~Peres, \emph{New coins from old, smoothly}, Constr. Approx. \textbf{33} (2011), no.~3, 331--363, \href{https://doi.org/10.1007/s00365-010-9108-5}{doi:10.1007/s00365-010-9108-5}; arXiv:0808.1936v3.
+
+\bibitem[Ho]{Ho}
+W.~Hoeffding, \emph{Probability inequalities for sums of bounded random variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), no.~301, 13--30, \href{https://doi.org/10.1080/01621459.1963.10500830}{doi:10.1080/01621459.1963.10500830}.
+
+\bibitem[KO]{KO}
+M.~S.~Keane and G.~L.~O'Brien, \emph{A Bernoulli factory}, ACM Trans. Model. Comput. Simul. \textbf{4} (1994), no.~2, 213--219, \href{https://doi.org/10.1145/175007.175019}{doi:10.1145/175007.175019}.
+
+\bibitem[Lo]{Lo}
+G.~G.~Lorentz, \emph{The degree of approximation by polynomials with positive coefficients}, Math. Ann. \textbf{151} (1963), no.~3, 239--251, \href{https://doi.org/10.1007/BF01398235}{doi:10.1007/BF01398235}.
+
+\bibitem[NP]{NP}
+{\c S}.~Nacu and Y.~Peres, \emph{Fast simulation of new coins from old}, Ann. Appl. Probab. \textbf{15} (2005), no.~1A, 93--115, \href{https://doi.org/10.1214/105051604000000549}{doi:10.1214/105051604000000549}.
+
+\bibitem[Oc]{Oc}
+P.~Occil, \emph{Open questions on the Bernoulli factory problem}, online notes, version of 5 December 2026.
+
+\bibitem[Ta]{Ta}
+J.~Taylor, \emph{Dice enterprises and polynomial approximation: uniform query tails}, unrefereed preprint, arXiv:2610.38964, 2026.
+
+\end{thebibliography}
+
+\end{document}
