@@ -13,15 +13,15 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 58
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 59
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), centers-mean-width (18), chemotaxis-bound (13), convex-body-domination (17),
 cww-constant (17), dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-deviations (17), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16), intersection-twisted (17),
 jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), leja-complex (15), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
-nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), polymer-tails (16), random-sparse-zygmund (18), respectable-interior (16), rough-burgers (18), schwartz-interpolation (20),
+nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), polymer-tails (16), rademacher-exponent (16), random-sparse-zygmund (18), respectable-interior (16), rough-burgers (18), schwartz-interpolation (20),
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (21), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
-- rademacher-exponent (N080): writer running (bc-9dec2a55…).
+- quasisymmetry-scale (N083): writer running (bc-5ac209bd…).
 - sqg-gradient-growth (N165): paper written (15 pp.; 11 beyond-the-list items); paper audit 1 (bc-9f4e3fad…) running; paper audit 2
   (16:20 PT): PASS WITH MINOR REVISIONS (R1–R7: Lemma 4.1 formula; Wu 1997 re-attribution; conditional wording in §1.4/§1.5; "In particular";
   §7 sentence; Remark 8.5 divergence-free) — revise after audit 1.
@@ -174,7 +174,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   κ* ≤ 4 (from 6; new AFAWCT) via the dimension lemma (bad subspace O(log 1/μ), Hanson–Wright; sharp); 2 ≤ κ* ≤ 4; open: sharp value (DL ⇒ 3).
   Paper drafted (15:53 PT; paper/rademacher-exponent/, 16 pp.; 14 items beyond the verified list, numbered in STATUS.md).
   Paper audits 1 and 2 (16:23 PT): both PASS WITH FIXES (wording only; f_N uses ξ_{2n}). Revision 1 applied by the coordinator
-  (REVISIONS.md; 16 pp.); re-review: audit 2 PASS (16:28 PT); audit 1 running.
+  (REVISIONS.md; 16 pp.); re-review: both PASS → **paper FINAL** (16:30 PT; 16 pp.).
 - quasisymmetry-scale (P034-Q3 / N083, local asymmetry of spherical harmonics at the wavelength scale): constructor A (15:07 PT;
   unaudited): question (b) YES for every c < j_{0,1} (ratio ≤ 35/log λ on caps of radius c/n at a zero); obstruction beyond j_{0,1} for sign-definite
   backgrounds; open: (a) beyond j_{0,1}. Blind (15:46 PT): (b) YES confirmed (u depending on r; ratio ≤ 3/log n); Q3 transcription

@@ -240,3 +240,58 @@ All 11 entries exist, and none is invented. Bibliographic data was checked as fo
 
 - `AUDIT_paper_1.md` (this file).
 - `code_audit1/audit_checks.py` and its output `code_audit1/audit_checks.txt` (36/36 PASS; single-threaded; < 1 MB).
+
+## Re-review of revision 1
+
+**Verdict: PASS.** No required fix remains.
+
+- Both required fixes of this audit (S1, P1) are applied correctly.
+- The other changes listed in `REVISIONS.md` introduce no error.
+- The PDF builds cleanly from `main.tex`, and the md5 values in `STATUS.md` match.
+
+**Files and method.**
+
+- Revised files: `main.tex` md5 c574e09b60128e598950c026fe1cf650 and `main.pdf` md5 79d41c836bcb14544c94456786dc4ac1. Both values
+  match `STATUS.md` (l.18) and `REVISIONS.md`. The paper still has 16 pages.
+- I read `REVISIONS.md`, `STATUS.md` and the revised paper. I did not open `AUDIT_paper_2.md`.
+- I compared the revised `main.tex` word by word with the audited original (md5 75375672…, the copy I kept in /tmp). The diff
+  contains exactly the seven changes listed in `REVISIONS.md` and nothing else.
+
+| Change | Location | Check | Result |
+|---|---|---|---|
+| Audit 1 S1 | Abstract | Added: "Thus the optimal power κ* in this inequality satisfies 2 ≤ κ* ≤ 4; its exact value remains open." The statement holds under either reading of κ*: with b = 0 as in (DI_κ), or with random constants. In both cases the upper bound is Theorem 1.1, and the lower bound is the NNS example with b = 0, which is an admissible random constant. The sentence renders correctly on p. 1. | applied, correct |
+| Audit 1 S1 | §1.2, after Corollary 1.2 | Added: "The exact value of κ* remains open; see Section 8." The reference resolves to Section 8. | applied, correct |
+| Audit 1 P1 | §1.3, last sentence | The sentence now reads "…the bad subspace for the threshold ½μ(E) cannot in general be taken smaller, and within this scheme a further improvement has to come from a larger gain per step or a cheaper step". This is now accurate. Any V with ∫_E\|g\|² ≥ (μ/2)‖g‖² for g ⊥ V has V^⊥ ∩ W_E = {0}, so dim V ≥ dim W_E, and the converse part of Theorem 1.3 makes this order log(1/μ) for some sets. The sentence is also consistent with l.743. | applied, correct |
+| f_N with ξ_{2n} | §1.5, "The bounds 2 ≤ κ* ≤ 6"; Remark 7.6(iii) | (1) f_N = Σ a_n φ_{2n} = Σ ξ_{2n} a_n e(2nθ) now lies in RF. (2) X_N = {ξ_{2n} = 1 for all \|n\| ≤ N} has probability 2^{−(2N+1)}, since the 2N + 1 indices 2n are distinct. (3) f_N = g_N on X_N × T. (4) μ(E_N), ‖f_N‖² = ∫\|g_N\|², the ratio, and the count of 2N + 1 nonzero coefficients are unchanged. (5) Remark 7.6(iii) stays consistent: μ(E) = 2^{−2N−1}·2s. (6) The note "(in [NNS] the sign at the frequency 2n is written ξ_n)" is accurate: NNS write f_N = Σ ξ_n a_n e(2nθ) (`section_Two-examples_v1_1.tex`, l.22). | no error |
+| Tao–Vu / Rudelson–Vershynin wording | §1.5 "Tools" | Both citations checked against the sources; details below the table. The wording "for real subspaces … for example" makes no priority claim. | no error |
+| same | Remark 3.6 | Same sources. "Norm of the projection, equivalently distance to the orthogonal complement" is correct. In TV's lemma the range 1 ≤ dim W ≤ n − 4 corresponds to projections of dimension 4 ≤ d ≤ n − 1. This is immaterial for a credit remark. | no error |
+| "need not be preserved" | After Lemma 7.3 | "The structure of E … need not be preserved by the step, so the lemma cannot be iterated as it stands." This is my former O4. | no error |
+
+**Citation details for the Tao–Vu and Rudelson–Vershynin wording.**
+
+- [TV, Lemma 2.2], checked in arXiv math/0411095v5 (journal ref. RSA 28 (2006), 1–23):
+  - The numbering is right. Lemmas share the subsection counter and §2 has no subsections, so the lemma labelled "Tal" is
+    Lemma 2.2. The arXiv comment also refers to "Lemma 2.2".
+  - The statement fits the wording: for a fixed W ⊂ R^n with 1 ≤ dim W ≤ n − 4, dist(X, W) concentrates near √(n − dim W).
+  - It is proved with Talagrand's inequality for convex Lipschitz functions, a consequence of the convex-distance inequality
+    [Ta, Theorem 4.1.1].
+- [RV, Corollary 3.1] concerns the distance from X to a fixed real subspace. It is deduced from RV Theorem 2.1, which in turn rests
+  on the Hanson–Wright inequality.
+
+**Build and hygiene.**
+
+- A fresh copy of `main.tex` in /tmp, built with three pdflatex passes, exits 0 each time.
+  - There are no warnings: the only log line containing "warning" is the description of the `infwarerr` package.
+  - There are no undefined references or citations, and no overfull or underfull boxes.
+  - The PDF has 16 pages, and its extracted text is identical to that of the committed `main.pdf`.
+- The PDF Author field is "Curated by Paata Ivanisvili", and Creator and Producer are empty.
+- The author line and the prescribed acknowledgment (l.760) are unchanged.
+- There is no address or email, and no other company or product names.
+
+**Non-blocking remarks.**
+
+- In the abstract, "Consequently μ{…}" now follows "its exact value remains open". It still clearly refers to the inequality with
+  the power 4. Moving the new sentence after the sentence on the corollaries would read more smoothly.
+- The "Not inspected" list in `STATUS.md` (l.147–151) still names [Ho] Theorem 2, [Ta], [Ka] p. xii and the published [NNS]. This
+  audit inspected all of them (§3.4). This is bookkeeping only.
+- My optional suggestions O1–O3 and O5–O11 were not taken. This agrees with `REVISIONS.md`, and none of them is required.

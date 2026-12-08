@@ -168,4 +168,6 @@ Eleven items.
   P1 "need not be preserved").
 - Revision 1 applies every required fix (`REVISIONS.md`); 16 pp., clean build (three pdflatex passes; no warnings, no undefined
   references, no over- or underfull boxes).
-- **Awaiting confirmation of revision 1 by both paper auditors.**
+- **FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS on main.tex md5 c574e09b…, main.pdf md5 79d41c83…,
+  16 pp.). Credit as recorded: Theorem 1.1 and Corollary 1.2 (exponent 4) and the dimension lemma new as far as we can tell; the lower-tail
+  estimate known in substance (Tao–Vu, Rudelson–Vershynin); κ* remains open (2 ≤ κ* ≤ 4). Marked final 2026-12-07 16:30 PT.
