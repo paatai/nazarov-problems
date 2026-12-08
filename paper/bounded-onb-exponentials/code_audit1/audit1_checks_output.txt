@@ -1,0 +1,85 @@
+A. Constants of Lemma 4.8, Lemma 4.9, Proposition 4.10 on a grid of steps delta
+  max |B^2 - (1/2)(sin(3d/8)/sin(d/4))^2|: 5.48125e-26  at delta = 2.1186471e-8
+  max |M - (d/2pi) rho/(1-a)|: 1.64363e-26  at delta = 2.1931009e-8
+  max |1-a^2 - (1-y)(4y-1)^2|: 1.60213e-40  at delta = 0.0016257682
+  max |c^2-a^2 - 8y(1-y)(2y-1)|: 1.60213e-40  at delta = 0.0016257682
+  max |(M/m)^2 - (4y-1)^2/(8(2y-1))|: 8.68342e-26  at delta = 2.5180167e-8
+  max h(a)/(7/3)          [Lemma 4.8(a), must be <= 1]: 0.999999999998  (1 - max = 1.795e-12)  at delta = 2.0943951
+  max B^2/(9/8)           [Lemma 4.8(c), must be < 1]: 1.0  (1 - max = 1.142e-17)  at delta = 2.0943951e-8
+  max M/(4/(3pi))         [Lemma 4.9(ii), must be < 1]: 1.0  (1 - max = 2.056e-17)  at delta = 2.0943951e-8
+  max (4sqrt3/(3pi^2))/m  [Lemma 4.9(iii), must be < 1]: 0.701973751806  (1 - max = 0.298)  at delta = 2.0943951
+  max (M/m)^2/(9/8)       [Lemma 4.9(iv), must be < 1]: 1.0  (1 - max = 1.828e-17)  at delta = 2.0943951e-8
+  max B^2 M/(pi/(3sqrt3)) [Lemma 4.9(iv), must be < 1]: 0.789720470782  (1 - max = 0.2103)  at delta = 2.0943951e-8
+  max C_delta/(9/8)^(1/4) [Prop. 4.10, must be < 1]: 1.0  (1 - max = 4.569e-18)  at delta = 2.0943951e-8
+  delta=1e-6: (M/m)^(1/2) = 1.02988357195, (9/8)^(1/4) = 1.02988357195
+  (pi/(3sqrt3))^(1/2) = 0.7775601508 (paper: < 0.7776)
+
+B. Direct check of the Geronimus construction (Lemma 4.1(b), formula (4.7) of Lemma 4.5,
+   Lemma 4.8(c), Lemma 4.9(i)-(iii)), using the Szego recursion with alpha_n = -a and
+   quadrature against the density (4.2), not formula (4.7)
+  delta=0.001 : mass(mu_a)-1=+9.7e-11  max|Gram-I|(n<40)=9.4e-09  max|recursion-(4.7)|(n<400)=5.5e-08
+      sup_(n<3000, x in I)|u_n| = 1.060660   B_delta = 1.060660   ratio = 1.000000
+      max W = 0.42441316 vs M_delta = 0.42441316;  min_I W = 0.40014057 vs m_delta = 0.40014057
+  delta=0.05  : mass(mu_a)-1=-5.6e-14  max|Gram-I|(n<40)=3.7e-12  max|recursion-(4.7)|(n<400)=2.3e-11
+      sup_(n<3000, x in I)|u_n| = 1.060626   B_delta = 1.060626   ratio = 1.000000
+      max W = 0.42436344 vs M_delta = 0.42436344;  min_I W = 0.40011453 vs m_delta = 0.40011453
+  delta=0.3   : mass(mu_a)-1=-2.0e-14  max|Gram-I|(n<40)=5.5e-14  max|recursion-(4.7)|(n<400)=5.1e-13
+      sup_(n<3000, x in I)|u_n| = 1.059385   B_delta = 1.059417   ratio = 0.999970
+      max W = 0.42262118 vs M_delta = 0.42262118;  min_I W = 0.39919602 vs m_delta = 0.39919602
+  delta=1.0   : mass(mu_a)-1=-2.0e-14  max|Gram-I|(n<40)=2.3e-14  max|recursion-(4.7)|(n<400)=1.4e-13
+      sup_(n<3000, x in I)|u_n| = 1.046846   B_delta = 1.046846   ratio = 1.000000
+      max W = 0.40432977 vs M_delta = 0.40432977;  min_I W = 0.38884550 vs m_delta = 0.38884550
+  delta=1.7   : mass(mu_a)-1=-2.0e-14  max|Gram-I|(n<40)=2.4e-14  max|recursion-(4.7)|(n<400)=1.8e-13
+      sup_(n<3000, x in I)|u_n| = 1.020714   B_delta = 1.020714   ratio = 1.000000
+      max W = 0.36529786 vs M_delta = 0.36529786;  min_I W = 0.36180692 vs m_delta = 0.36180692
+  delta=2.0   : mass(mu_a)-1=-2.0e-14  max|Gram-I|(n<40)=2.4e-14  max|recursion-(4.7)|(n<400)=2.0e-13
+      sup_(n<3000, x in I)|u_n| = 1.005352   B_delta = 1.005352   ratio = 1.000000
+      max W = 0.34168216 vs M_delta = 0.34168216;  min_I W = 0.34142565 vs m_delta = 0.34142565
+  delta=2.09  : mass(mu_a)-1=-2.0e-14  max|Gram-I|(n<40)=2.5e-14  max|recursion-(4.7)|(n<400)=2.1e-13
+      sup_(n<3000, x in I)|u_n| = 1.000255   B_delta = 1.000255   ratio = 1.000000
+      max W = 0.33373211 vs M_delta = 0.33373211;  min_I W = 0.33373151 vs m_delta = 0.33373151
+
+C. Numerical constants (Prop. 3.1, Remarks 2.3/3.3, Theorems A and C, Remark 5.5)
+  Prop 3.1  (sqrt2/pi)^(1/2)  [< 0.671]                      = 0.670938266965
+  Rem 2.3   min_I W0 = (4/3pi)(8/9)^(1/2)  [> 0.400]         = 0.400140584959
+  Rem 2.3   max W0 = 4/(3pi)  [<= 0.425]                     = 0.424413181578
+  Rem 2.3   1/min_I W0  [> 2.49]                             = 2.49912165271
+  Rem 3.3   3/cos^2(3/4)  [< 5.61]                           = 5.60361589254
+  Thm A     (pi/sqrt3)^(1/2)                                 = 1.34677368709
+  Thm A     (7/3)^(1/2) (mM)^(1/4)                           = 0.857502733764
+  Lem 5.4   K_W  [< 0.857383]                                = 0.857382758105
+  Thm C     zeta(3/2)  [< 2.61238]                           = 2.61237534869
+  Thm C     (2/3)^(3/2)  [< 0.544332]                        = 0.544331053952
+  Thm C     4 K_W zeta(3/2) (2/3)^(3/2)  [< 4.877]           = 4.87678293165
+  Thm C     4.6^(3/2)  [> 9.8659]                            = 9.86590087118
+  Thm C     4.877/4.6^(3/2)  [< 0.4944]                      = 0.494328907586
+  Thm C     (3/2)(mM)^(1/4), m=8sqrt2/(9pi), M=4/(3pi)       = 0.962923145205
+  Thm C     (9/8)^(1/4)                                      = 1.02988357195
+  Rem 5.5a  4 c_L zeta(4/3) (2/3)^(4/3)  [< 6.592]           = 6.59128240685
+  Rem 5.5a  6.592/7^(4/3)  [< 0.4923]                        = 0.492288637561
+
+D. Bessel bounds of Lemma 5.4 (integer nu)
+  max sqrt(x)|J_nu(x)|/K_W over 1<=nu<=300, 2nu<=x<2nu+3000: 0.999992 (nu=125, x=250.00)
+  max (pi/2)(x^2-nu^2)^(1/2)(J^2+Y^2) over nu<x<2nu+3000 (Watson: <= 1): 0.99999999 (nu=300, x=3599.80)
+  max x^(1/3)|J_nu(x)| over 0<x<2nu+3000 (Landau: <= 0.7857468704): 0.72801342 (nu=1, x=2.070)
+  for comparison, nu=0.0: max_x x^(1/3)|J_nu(x)| = 0.78574687 at x = 0.7837  (Landau's constant is approached as nu -> 0)
+  for comparison, nu=0.001: max_x x^(1/3)|J_nu(x)| = 0.78559805 at x = 0.7852  (Landau's constant is approached as nu -> 0)
+  for comparison, nu=0.1: max_x x^(1/3)|J_nu(x)| = 0.77296695 at x = 0.9281  (Landau's constant is approached as nu -> 0)
+
+E. Cross-term formula (5.3), direct quadrature in t with U_k from the three-term recurrence
+  max |quadrature - right side of (5.3)| over 7 test cases: 2.34e-13
+
+F. Column sums and Lowdin bases for equally spaced clusters at gap 4.6 n^2 (Theorem C, Remark 5.5(b))
+  n=1   r=41: max column sum = 0.1548   (Hermitian defect 0.0e+00)
+  n=2   r=41: max column sum = 0.1949   (Hermitian defect 0.0e+00)
+  n=3   r=41: max column sum = 0.1717   (Hermitian defect 0.0e+00)
+  n=4   r=41: max column sum = 0.1357   (Hermitian defect 0.0e+00)
+  n=6   r=41: max column sum = 0.1347   (Hermitian defect 0.0e+00)
+  n=8   r=41: max column sum = 0.1397   (Hermitian defect 0.0e+00)
+  n=12  r=41: max column sum = 0.1264   (Hermitian defect 0.0e+00)
+  n=16  r=41: max column sum = 0.1229   (Hermitian defect 0.0e+00)
+  (n,r)=(3,5): eta=0.1135, min eig G=0.9323, sup_I of Lowdin basis = 1.0261
+  (n,r)=(6,4): eta=0.0753, min eig G=0.9643, sup_I of Lowdin basis = 1.0404
+  (n,r)=(10,3): eta=0.0623, min eig G=0.9707, sup_I of Lowdin basis = 1.0551
+
+done
