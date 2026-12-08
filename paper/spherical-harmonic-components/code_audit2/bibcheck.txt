@@ -1,0 +1,95 @@
+== DOI registry metadata ==
+BJ26: 10.5802/ahl.266
+   title  : On the number of nodal domains of homogeneous caloric polynomials
+   authors: Badger, Jeznach
+   venue  : Annales Henri Lebesgue
+   vol 9 issue None pages 261-298 year 2026
+BH16: 10.1007/s00605-015-0788-6
+   title  : A. Stern’s analysis of the nodal sets of some families of spherical harmonics revisited
+   authors: Bérard, Helffer
+   venue  : Monatshefte für Mathematik
+   vol 180 issue 3 pages 435-468 year 2015
+Bou15: 10.1093/imrn/rnt241
+   title  : On Pleijel's Nodal Domain Theorem
+   authors: Bourgain
+   venue  : International Mathematics Research Notices
+   vol None issue None pages None year 2013
+Don14: 10.1007/s10455-013-9408-7
+   title  : Counting nodal domains in Riemannian manifolds
+   authors: Donnelly
+   venue  : Annals of Global Analysis and Geometry
+   vol 46 issue 1 pages 57-61 year 2014
+EJN07: 10.5802/aif.2335
+   title  : On nodal sets and nodal domains on
+                    <mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML">
+                      <mml:msup>
+                        <mml:mi mathvariant="bold">S</mml:mi>
+                        <mml:mn mathvariant="bold">2</mml:mn>
+                      </mml:msup>
+                    </mml:math>
+                    and
+                    <mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML">
+                      <mml:msup>
+                        <mml:mrow>
+                          <mml:mi>ℝ</mml:mi>
+                        </mml:mrow>
+                        <mml:mn mathvariant="bold">2</mml:mn>
+                      </mml:msup>
+                    </mml:math>
+   authors: Eremenko, Jakobson, Nadirashvili
+   venue  : Annales de l'Institut Fourier
+   vol 57 issue 7 pages 2345-2360 year 2007
+Lew77: 10.1080/03605307708820059
+   title  : On the mininum number of domains in which the nodal lines of spherical harmonics divide the sphere
+   authors: Lewy
+   venue  : Communications in Partial Differential Equations
+   vol 2 issue 12 pages 1233-1244 year 1977
+Ley96: 10.1016/0040-9383(95)00028-3
+   title  : On the number of nodal domains of spherical harmonics
+   authors: Leydold
+   venue  : Topology
+   vol 35 issue 2 pages 301-321 year 1996
+Mae84: 10.2307/2323369
+   title  : The Jordan Curve Theorem Via the Brouwer Fixed Point Theorem
+   authors: Maehara
+   venue  : The American Mathematical Monthly
+   vol 91 issue 10 pages 641-643 year 1984
+Mil64: 10.1090/S0002-9939-1964-0161339-9
+   title  : On the Betti numbers of real varieties
+   authors: Milnor
+   venue  : Proceedings of the American Mathematical Society
+   vol 15 issue 2 pages 275-280 year 1964
+NS10: 10.1142/9789814324359_0106
+   title  : Random Complex Zeroes and Random Nodal Lines
+   authors: Nazarov, Sodin
+   venue  : Proceedings of the International Congress of Mathematicians 2010 (ICM 2010)
+   vol None issue None pages 1450-1484 year 2011
+Ple56: 10.1002/cpa.3160090324
+   title  : Remarks on courant's nodal line theorem
+   authors: Pleijel
+   venue  : Communications on Pure and Applied Mathematics
+   vol 9 issue 3 pages 543-550 year 1956
+Ste14: 10.1007/s00023-013-0310-4
+   title  : A Geometric Uncertainty Principle with an Application to Pleijel’s Estimate
+   authors: Steinerberger
+   venue  : Annales Henri Poincaré
+   vol 15 issue 12 pages 2299-2319 year 2013
+== arXiv ==
+BJ26: arXiv:2401.07268
+   title  : On the number of nodal domains of homogeneous caloric polynomials
+   authors: Matthew Badger, Cole Jeznach
+BH16: arXiv:1407.5564
+   title  : A. Stern's analysis of the nodal sets of some families of spherical harmonics revisited
+   authors: Pierre Bérard, Bernard Helffer
+Bou15: arXiv:1308.4422
+   title  : On Pleijel's nodal domain theorem
+   authors: Jean Bourgain
+EJN07: arXiv:math/0611627
+   title  : On nodal sets and nodal domains on S^2 and R^2
+   authors: Alexandre Eremenko, Dmitry Jakobson, Nikolai Nadirashvili
+NS10: arXiv:1003.4237
+   title  : Random Complex Zeroes and Random Nodal Lines
+   authors: Fedor Nazarov, Mikhail Sodin
+Ste14: arXiv:1306.3103
+   title  : A geometric uncertainty principle with an application to Pleijel's estimate
+   authors: Stefan Steinerberger

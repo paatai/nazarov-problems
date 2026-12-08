@@ -103,3 +103,14 @@ P(|Π_max| ≤ 2^{c_Θ√n/ln n}) ≤ e^{−3c_Θ√n/ln n}), Proposition B8, Le
 Together with constructor A's verified reduction (S14': Q1 ⟺ (Sat) when the top weight percolates) and obstructions, **N210 PARTIAL**: a weak form of Q1 for a
 class of laws; the exponential count ((ML-Sat) in the confined case, (ML-NM)) remains open.
 
+
+## Third pass (constructor C, condition (NM); finished 2026-12-08 15:18 PT; `constructor_C.md`, md5 5c242fc8cce25ac9c67fca19231cef20)
+Outcome: (NM) still open. Claims [proved]: Lemma 2.1 (a set system in which every element has k neighbours with pairwise disjoint differences has
+≥ 2^k elements) and Lemma 2.2 (averaged/entropy version); Lemma 3.2 (re-linking a longest path inside a window it fully covers before time n changes
+only the window's edges in its n-prefix) with Propositions 3.4–3.5 (log₂ N_n^I ≥ the average number of flexible tiles over n-prefixes of longest paths;
+no sites opened, no opening map or locality needed); **Theorem 5.3** (obstruction: "staircase" Hamiltonian paths with no re-linkage in any bulk window of
+any size, so no argument can assume every longest path has many local moves); Lemma 5.1 (the boustrophedon has ≈ m²/9 disjoint re-linkages).
+[conditional on AvgFlex]: (NM) and (Fat) when |I(Γ)| ≤ (1+a)n and |Γ| ≤ ηn, including lattice squares (Theorem 4.2). [failed]/[numerical]: a fixed K×K
+window is not always re-linkable (92%, 61%, 19% rigid for K = 2, 3, 4); annealing (14×14, 18×18) found no paths with few flexible windows.
+Missing lemma: AvgFlex (except with probability e^{−δn}, typical longest-path prefixes are locally flexible).
+Launched: hostile audit C (`audit_hostile_C.md`) and blind reconstruction C, level 1 (`blind_reconstruction_C.md`).

@@ -1,0 +1,29 @@
+== recurrence vs mpmath.legenp (n = 12, m = 5), normalisation ==
+  th = 0.3: recurrence 3.356123598684778e-01, legenp 3.356123598684793e-01
+  th = 1.1: recurrence 7.122602150434266e-01, legenp 7.122602150434277e-01
+  th = 2.0: recurrence -8.676847668901859e-01, legenp -8.676847668901874e-01
+  n = 1008, mu = 36: int_0^pi p^2 sin = 1.0000000000 (trapezoid)
+  n = 1008, mu = 504: int_0^pi p^2 sin = 1.0000000000 (trapezoid)
+
+== cap zeros of p_n^{n/28} in I_n = [arcsin(1/28)+eta, theta_1 - n^-1/2] ==
+  n = 1008, eta = 0.005: rho_n = 6 zeros in I_n (paper: >= ceil(rho^-) = 4); min |p'| at them = 2868.86 (beta'_* = 272.97, ratio 10.510); min spacing of zeros in (arcsin mu, 0.12) = 0.003272 >= pi/(n+1/2) = 0.003115: True
+  n = 2128, eta = 0.005: rho_n = 18 zeros in I_n (paper: >= ceil(rho^-) = 16); min |p'| at them = 5814.13 (beta'_* = 576.28, ratio 10.089); min spacing of zeros in (arcsin mu, 0.12) = 0.001548 >= pi/(n+1/2) = 0.001476: True
+  n = 2268, eta = 0.002: rho_n = 20 zeros in I_n (paper: >= ceil(rho^-) = 18); min |p'| at them = 5945.05 (beta'_* = 411.03, ratio 14.464); min spacing of zeros in (arcsin mu, 0.12) = 0.001452 >= pi/(n+1/2) = 0.001385: True
+  n = 6188, eta = 0.001: rho_n = 71 zeros in I_n (paper: >= ceil(rho^-) = 68); min |p'| at them = 14240.34 (beta'_* = 809.02, ratio 17.602); min spacing of zeros in (arcsin mu, 0.12) = 0.000532 >= pi/(n+1/2) = 0.000508: True
+
+== band zeros of p_n^{n/2}, n = 1008 ==
+  number of zeros = 504 (expected m = 504); tau_1 = 0.538811, theta_c(m) = 0.523312, tau_1 < pi/4: True
+  min |p'(tau_i)| = 537.624 vs beta_* = 65.933 (ratio 8.154); min spacing = 0.003596 vs pi/(n+1/2) = 0.003115
+  Lemma 4.10(4): min over rows of min |p| on [tau_i + r_b/2, tau_(i+1) - r_b/2] = 9.710e-06 vs c_1 beta_* r_b = 6.374e-07
+
+== polar cap behaviour of p_n^{n/2}, n = 1008 (mpmath, 30 digits) ==
+  Lemma 4.3: max over 12 points in (0, 0.1] of p / bound = 0.00600006 (must be <= 1)
+  Lemma 4.4: max of |p'|/p * 2 sin / (n+4) = 0.995998 (must be <= 1)
+  Lemma 7.3 (eta = 0.005): sup over 41 points of Omega_c of p + eps sin^n = 3.97405e-389 ; pi_1^c = 1.22936e-371 ; ratio 3.23262e-18
+  t = 2^-n n^-10 = 3.36635e-334; P_cap / t at the inner edge theta_a - r_c: 2.22809e-159
+
+== Sonin-Polya value F(pi/2) >= 1/pi ==
+  n = 1008, mu = 504: F(pi/2) = 0.734984 >= 1/pi = 0.318310: True
+  n = 1008, mu = 36: F(pi/2) = 0.637026 >= 1/pi = 0.318310: True
+  n = 2268, mu = 81: F(pi/2) = 0.637026 >= 1/pi = 0.318310: True
+  n = 1009, mu = 36: F(pi/2) = 0.637025 >= 1/pi = 0.318310: True

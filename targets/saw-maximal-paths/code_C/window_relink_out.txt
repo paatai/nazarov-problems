@@ -1,0 +1,2 @@
+K=2: internal edge sets 15, port patterns X 65, admissible (X,M) pairs 400, violations (unique linkage) 368
+K=3: internal edge sets 434, port patterns X 868, admissible (X,M) pairs 34896, violations (unique linkage) 21280

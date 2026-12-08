@@ -1,0 +1,1 @@
+staircase J=5 M=5, all fully covered 3x3/3x4/4x3 boxes (incl. boundary): number of valid linkages -> count: {1: 191}

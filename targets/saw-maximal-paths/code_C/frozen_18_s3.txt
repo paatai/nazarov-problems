@@ -1,0 +1,1 @@
+box 18x18, steps 3000, seed 3: deep region 196 sites; min greedy disjoint flexible family 12 (flexible windows 88)

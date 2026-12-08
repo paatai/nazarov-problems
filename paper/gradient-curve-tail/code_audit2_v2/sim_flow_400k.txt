@@ -1,0 +1,87 @@
+sim_flow.py: gradient flow of U = log|f| - |z|^2/2 for the GEF
+numba threads: 2
+self-test f(z)=z (exact radial flow): max error 3.70e-10
+
+[flow] samples 400000, reached a sink 400000, max steps 0, left |z|<7.5 0, step underflow 0, depth undefined 0; time 55 s
+[flow] max |Z| along all curves 2.818
+
+== travel time tau_0 (Theorem B(a): Exp(2)) ==
+mean 0.50011 +- 0.00079 (1/2),  variance 0.24981 (1/4)
+KS test against Exp(2): D = 1.09e-03, p = 0.729
+ t     P(tau>t)     e^{-2t}      z-score
+ 0.25 6.0693e-01  6.0653e-01  +0.51
+ 0.5  3.6782e-01  3.6788e-01  -0.08
+ 1.0  1.3547e-01  1.3534e-01  +0.25
+ 1.5  5.0002e-02  4.9787e-02  +0.63
+ 2.0  1.7968e-02  1.8316e-02  -1.64
+ 2.5  6.7375e-03  6.7379e-03  -0.00
+ 3.0  2.5100e-03  2.4788e-03  +0.40
+ 3.5  9.2750e-04  9.1188e-04  +0.33
+
+== length ell_0 (Proposition C: E ell = pi/4) ==
+mean 0.78541 +- 0.00059,  pi/4 = 0.78540, z-score +0.01
+mean |a_0| 0.74780;  max ell 3.176, max |a_0| 2.818
+ R     P(ell>R)     P(|a_0|>R)   -log P(ell>R)
+ 0.5  7.6040e-01  7.5417e-01  0.27
+ 1.0  2.6832e-01  2.2271e-01  1.32
+ 1.5  3.8628e-02  1.7505e-02  3.25
+ 2.0  3.1675e-03  8.3250e-04  5.75
+ 2.5  1.4250e-04  3.2500e-05  8.86
+ 3.0  5.0000e-06  0.0000e+00  12.21
+ 3.5  0.0000e+00  0.0000e+00  inf
+
+== cone radius rho(a_0) (8 x 48 grid test) ==
+ rho = 2^-1: flow   275915   Palm   275674
+ rho = 2^-2: flow   116088   Palm   116275
+ rho = 2^-3: flow     7477   Palm     7545
+ rho = 2^-4: flow      489   Palm      475
+ rho = 2^-5: flow       29   Palm       28
+ rho = 2^-6: flow        2   Palm        3
+ rho = 2^-7: flow        0   Palm        0
+ rho < 2^-7: flow 0   Palm 0
+
+== depth Dep(a_0) (Lemma 4.6: P(Dep>K) <= 14620 e^(-2K); Lemma 4.7: P(Dep>K) >= e^(-2K)/600 for K >= 9); Palm samples 400000, time 29 s ==
+two-sample KS, Dep at the sink of 0 vs Palm model: D = 1.45e-03, p = 0.797
+median Dep: flow 0.8900, Palm 0.8896; min Dep: flow -0.472, Palm -0.490
+ K     P_flow(Dep>K)  P_Palm(Dep>K)  e^{2K} P_Palm
+ 0     9.8993e-01     9.8978e-01     0.99
+ 1     4.3619e-01     4.3600e-01     3.22
+ 2     9.4045e-02     9.4867e-02     5.18
+ 3     1.3997e-02     1.3862e-02     5.59
+ 4     1.8125e-03     1.7900e-03     5.34
+ 5     2.3750e-04     2.1500e-04     4.74
+ 6     4.0000e-05     3.0000e-05     4.88
+ 7     5.0000e-06     5.0000e-06     6.01
+
+== |f'(a_0)|^2 exp(-|a_0|^2) = |(T_{a_0} f)'(0)|^2 (Corollary 4.5: Gamma(2,1)) ==
+mean 2.00213 (2), variance 2.00354 (2)
+KS test against Gamma(2,1): D = 1.26e-03, p = 0.552
+
+== independence of tau_0 and the landscape at the sink (Theorem B(b)) ==
+Pearson corr(tau, Dep) = -0.0019,  Spearman = -0.0012
+Pearson corr(tau, rho) = +0.0015
+Pearson corr(tau, |(T_a f)'(0)|^2) = +0.0000,  Spearman = +0.0010
+control: Pearson corr(tau, U(0)) = +0.5524,  Spearman = +0.7219
+chi-square tests of independence on 5 x 5 quantile bins:
+ (tau, Dep)               chi2 =       10.6 (16 d.f.),  p = 0.831
+ (tau, |(T_a f)'(0)|^2)   chi2 =       14.9 (16 d.f.),  p = 0.534
+ control (tau, U(0))      chi2 =   253792.9 (16 d.f.),  p = 0
+ condition          n          P(tau>0.5|.)  P(tau>1|.)   KS p vs Exp(2)
+ all                   400000   0.3678       0.1355       0.729
+ Dep > 1               174476   0.3676       0.1348       0.935
+ Dep > 2                37618   0.3613       0.1308       0.0217
+ Dep > 3                 5599   0.3538       0.1336       0.0761
+ Dep < 0                 4027   0.3757       0.1343       0.103
+ rho = 1/2             275915   0.3683       0.1359       0.692
+ rho <= 1/8              7997   0.3585       0.1334       0.204
+ control U(0) > 0.5     26607   0.8986       0.5069       0
+ (e^-1 = 0.3679, e^-2 = 0.1353)
+
+== Lemma 4.2(iv): ell <= sqrt(tau (U(0)+Dep)_+) + 1 ==
+violations 0,  max ell/bound 0.7980
+
+== product formula of Section 5: P(tau (M+Dep) > r^2, M+Dep > 0) vs E h(Dep) ==
+ R    M=log R   direct        E h(Dep) (empirical law of Dep)
+ 2.0  0.6931    2.9765e-01    2.9779e-01
+ 3.0  1.0986    3.0523e-02    3.0677e-02
+ 4.0  1.3863    1.8075e-03    1.7707e-03

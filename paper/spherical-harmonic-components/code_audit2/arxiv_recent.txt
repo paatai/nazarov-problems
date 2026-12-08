@@ -1,0 +1,32 @@
+2026-01-20 2601.14526v2 | 3D bulk-resolved $g$-wave altermagnetic order parameter in CrSb
+2025-12-22 2512.18962v1 | Superconductivity in multi-Weyl semimetals: Conditions for the coexistence of topological and conventional pha
+2022-08-08 2208.04208v1 | On the universality of the Nazarov-Sodin constant
+2021-11-19 2111.10454v1 | Spherical harmonic shape descriptors of nodal force demands for quantifying spatial truss connection complexit
+2021-07-31 2108.00229v2 | On the correlation between critical points and critical values for random spherical harmonics
+2021-07-20 2107.09430v2 | Some Recent Developments on the Geometry of Random Spherical Eigenfunctions
+2021-02-25 2102.13021v2 | Semi-implicit Hybrid Discrete $\left(\text{H}^T_N\right)$ Approximation of Thermal Radiative Transfer
+2020-12-18 2012.10302v1 | Concentration for nodal component count of Gaussian Laplace eigenfunctions
+2020-11-03 2011.01571v1 | Nodal deficiency of random spherical harmonics in presence of boundary
+2020-06-13 2006.07730v1 | Fluctuations in the number of nodal domains
+2020-06-09 2006.05290v2 | Moderate Deviation estimates for Nodal Lengths of Random Spherical Harmonics
+2019-08-02 1908.00979v1 | Topology of the nodal set of random equivariant spherical harmonics on $S^3$
+2019-07-12 1907.05810v2 | On the Correlation of Critical Points and Angular Trispectrum for Random Spherical Harmonics
+2019-05-28 1905.11648v2 | Unimodal value distribution of Laplace eigenfunctions and a monotonicity formula
+2019-02-15 1902.05789v1 | A polynomial spectral method for the spatially homogeneous Boltzmann equation
+2019-02-15 1902.05750v1 | On the correlation between nodal and boundary lengths for random spherical harmonics
+2018-10-25 1810.11046v1 | Asymptotic profile and Morse index of nodal radial solutions to the Hénon problem
+2018-09-05 1809.01595v2 | Tangent nodal sets for random spherical harmonics
+2018-07-31 1807.11787v2 | Nodal Lengths in Shrinking Domains for Random Eigenfunctions on $\mathbb{S}^2$
+2018-03-26 1803.09716v1 | Random Nodal Lengths and Wiener Chaos
+2017-09-15 1709.05120v1 | Calculation of SPH and VSH Expansions
+2017-05-16 1705.05747v1 | The Asymptotic Equivalence of the Sample Trispectrum and the Nodal Length for Random Spherical Harmonics
+2015-10-01 1510.00339v1 | Fluctuations of the total number of critical points of random spherical harmonics
+2014-07-21 1407.5564v3 | A. Stern's analysis of the nodal sets of some families of spherical harmonics revisited
+2011-03-01 1103.0150v1 | On the nodal lines of random and deterministic Laplace eigenfunctions
+2010-03-22 1003.4237v1 | Random Complex Zeroes and Random Nodal Lines
+2009-07-09 0907.1648v3 | Fluctuations of the nodal length of random spherical harmonics, erratum
+2008-05-19 0805.2768v2 | On the distribution of the nodal sets of random spherical harmonics
+2007-06-18 0706.2409v1 | On the Number of Nodal Domains of Random Spherical Harmonics
+2007-06-01 0706.0088v1 | Spherical harmonics and the icosahedron
+2007-05-17 0705.2547v3 | Some remarks on spherical harmonics
+2006-11-21 0611627v2 | On nodal sets and nodal domains on S^2 and R^2

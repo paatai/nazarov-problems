@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 15:17 PT (= 23:17 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 15:18 PT (= 23:18 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -484,9 +484,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
   even degree) DISPROVED for n ∈ 28ℕ, n ≥ 2128 → N089 PARTIAL (substantial)** (b222755f; problems.yaml, sheet, openness block, README updated).
   Paper drafted (14:41 PT; 22 pp.; md5 0f062806… / 48c6e199…; Thm 1.1, Cor 1.2 (liminf form), Cor 1.3 (n ≥ 2128; Leydold 1993 disproved), Thm 1.4,
   Prop 1.5; flagged: rewritten octagon proof §§5–7 and the 2128 argument unseen by verifiers; condition ratios checked in floating point (tightest
-  0.992); Remark 8.2 code-only); commit 634bdbc9; paper audit 2 (bc-19ec249a…) running. Paper audit 1 (15:07 PT; AUDIT_paper_1.md): PASS WITH FIXES,
+  0.992); Remark 8.2 code-only); commit 634bdbc9. Paper audit 1 (15:07 PT; AUDIT_paper_1.md): PASS WITH FIXES,
   4 required (state rigorous verification and ship a certifying script — its interval check confirms every condition; label Remark 8.2 numerical; one false
   sentence in the proof of Prop 7.5; undefined internal names in three proposition titles); all main results hold.
+  Paper audit 2 (15:18 PT; AUDIT_paper_2.md): PASS WITH FIXES, 5 required (abstract's range of n; credit to Leydold for the band construction; one
+  quotation label; Remark 8.2 numerical; an interval-verification statement in §9); all inequalities hold in interval arithmetic (tightest 0.99212).
+  Revision 1 launched.
 - barker-larman-planar (P137-Q5 / N116): the planar Barker–Larman problem. Constructor A done (12:54 PT; unaudited; commit f8c0757, md5 36d60ad3…):
   Thm A (first-variation kernel trivial for irrational / odd-denominator rotation numbers), Prop 2 (reproof of Barker–Larman Lemma 2: equal rotation
   numbers p/N, N even ≥ 4), Thm C (uniqueness near discs with q odd in finite-dimensional classes; ≤ 3 intersection components ⇒ K₁ = K₂), Prop 4
@@ -536,8 +539,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Blind B level 1 (13:33 PT): H1–H4 all VALID (incl. A's Lemma 5.1, Prop 5.2; own cost bound giving 25.435 < 26). **VERIFIED (second pass;
   13:34 PT): RS′ and Λ(R) ≤ 26R^{3/2}(log R)^{1/4}. N064 stays PARTIAL (stronger).** Paper v2 drafted (14:47 PT; 23 pp., v1 13 pp.; md5 1d483bff… /
   d0a00d64…; commit 59151efa; Theorem D in a new Section 6; flagged: Lemma 6.8, Remark 6.12 (0.52 vs audited 1.79), Lemmas 6.4, 6.5(c), 6.9, Section 8's
-  α ≤ 1 heuristic); v2 paper audit 2 (bc-2b07f959…) running; v2 paper audit 1 (15:14 PT; AUDIT_paper_1_v2.md): PASS WITH FIXES, 1 required (l. 596:
+  α ≤ 1 heuristic); v2 paper audit 1 (15:14 PT; AUDIT_paper_1_v2.md): PASS WITH FIXES, 1 required (l. 596:
   X points "out of" the strip, not "into"); Remark 6.12's 0.52 holds rigorously; 6 optional.
+  v2 paper audit 2 (15:18 PT; AUDIT_paper_2_v2.md): PASS WITH FIXES, 3 required (l. 596 "out of"; two code docstrings cite Section 6, now 7;
+  check_spiral.py line 222 prints 1.025731, should be 1.025732); no mathematical error. v2 revision 1 launched.
 - gef-deviations / N078: sharp log-asymptotics of huge deviations at polynomial scales t = r^β, β > 2 (lower bound by re-centred overcrowding);
   constructor B done (12:25 PT; unaudited; commit ab95bb4, md5 090cfd3f…): Thm B1 (uniform in r ≥ 1 as λ/r² → ∞, continuous h), Thm B4 (rate
   log log Q/log Q), Cor B2 (the target), Cor B3 (t = cr³: (c²/2M²) log c as c → ∞); Lemma U (overcrowding upper bound proved from scratch;
@@ -594,7 +599,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   trustworthy (code fixes: w(s₂) from Arb, P₁ in the distance check, exact box_in_disk); independent re-certification (15:16 PT): VALID (own disk
   arithmetic + mpmath.iv, flow-box chains, winding numbers). **VERIFIED (15:17 PT): Theorem B, Corollary B → N068 PARTIAL (stronger)**; paper v2 writer
   of skeleton-topology (bc-9626c23c…; applies the three code fixes) and sheet sync (bc-4c6f4d6d…) running); N210 (NM)
-  (saw-maximal-paths constructor_C.md; bc-3bc2e83c…). Launched 14:35 PT (checkpoint): N069 Statement B on a subregion of Ω / certified barrier
+  (saw-maximal-paths constructor_C.md; bc-3bc2e83c…; done 15:18 PT: (NM) open; proved counting reductions, Theorem 5.3 (staircase obstruction),
+  (NM) for tight regions conditional on AvgFlex; hostile C and blind C launched). Launched 14:35 PT (checkpoint): N069 Statement B on a subregion of Ω / certified barrier
   (sphere-skeletons constructor_C.md; bc-6e5ace54…); N080 Problem DL (rademacher-exponent constructor_B.md; bc-51bfe3e7…).
 - Problem-sheet sync for N078 (second pass), N082, N089, N099, N146 (solved), N187: bc-f3de021a… done (15ba3de0); N089 re-synced for Theorem 4 by the coordinator (13:58 PT).
 
