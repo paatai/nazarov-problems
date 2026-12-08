@@ -1930,7 +1930,8 @@ problems:
   year: 2010
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (substantial): the limsup of n^-2 times the maximal number of nodal components is at least 1/4 + 0.00108 = 0.25108 (a two-scale construction in degrees n divisible by 28: the separable harmonic of order n/2, plus n^-6 times a sectorial term that resolves the crossings in the band, plus an exponentially small separable harmonic of order n/28 that draws extra ovals in the polar caps); for every such n >= 2128 this beats (n/2)(n/2+1), so there are nonsingular harmonics of degree 2k with more than k^2+k+1 nodal domains (e.g. degree 2268: at least 1,287,577 > 1,287,091), which disproves the conjecture in Leydold''s 1993 thesis that k^2+k+1 is the maximum for nonsingular harmonics of even degree (new as far as we can tell). Also: near every separable harmonic P_n^m(cos theta) cos(m phi), every harmonic in a small neighbourhood has at most m(n-m+1) nodal components, so small perturbations of separable harmonics cannot beat 1/4; the maximum is attained by nonsingular harmonics (folklore). Open: the value of the limsup; no upper bound below 0.691 for components'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (substantial): the limsup of n^-2 times the maximal number of nodal components is at least 1/4 + 0.00108 = 0.25108 (a two-scale construction in degrees n divisible by 28: the separable harmonic of order n/2, plus n^-6 times a sectorial term that resolves the crossings in the band, plus an exponentially small separable harmonic of order n/28 that draws extra ovals in the polar caps); for every such n >= 2128 this beats (n/2)(n/2+1), so there are nonsingular harmonics of degree 2k with more than k^2+k+1 nodal domains (e.g. degree 2268: at least 1,287,577 > 1,287,091), which disproves the conjecture in Leydold''s 1993 thesis that k^2+k+1 is the maximum for nonsingular harmonics of even degree (new as far as we can tell). Also: near every separable harmonic P_n^m(cos theta) cos(m phi), every harmonic in a small neighbourhood has at most m(n-m+1) nodal components, so small perturbations of separable harmonics cannot
+    beat 1/4; the maximum is attained by nonsingular harmonics (folklore). Open: the value of the limsup; no upper bound below 0.691 for components'
   openness_file: catalog/openness/C2_nodal.md
   target: spherical-harmonic-components
   progress: partial
@@ -2632,7 +2633,8 @@ problems:
   year: 2026
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: rigidity near D = 1/2. (1) If origin-symmetric planar convex bodies K_n satisfy K_n^(D_n) = lambda_n K_n with D_n tending to 1/2 and, after linear normalisation, converge in C^2, then the limit is an ellipse. (2) Local rigidity uniform as D tends to 1/2: there is an absolute gamma > 0 such that every origin-symmetric K with K^D = lambda K for some D in (23/50, 1/2) and |h_(AK) - 1|_(C^9) < gamma for some linear map A is an ellipse; with the local rigidity of Alfonseca-Nazarov-Ryabogin-Slomka-Yaskin away from 1/2, for every D_0 > 0 there is a C^9-neighbourhood of the ellipses, uniform for D in [D_0, 1/2), containing no other solutions (both new as far as we can tell). Hence the natural route to a counterexample, continuing a smooth non-elliptic solution of the limiting equation (a Radon body, such as those of N124) to symmetric solutions with D near 1/2, fails. Open: the symmetric global case for a single D, local rigidity in C^2 (m = 2), and non-smooth Radon limits such as the affine-regular hexagon'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: rigidity near D = 1/2. (1) If origin-symmetric planar convex bodies K_n satisfy K_n^(D_n) = lambda_n K_n with D_n tending to 1/2 and, after linear normalisation, converge in C^2, then the limit is an ellipse. (2) Local rigidity uniform as D tends to 1/2: there is an absolute gamma > 0 such that every origin-symmetric K with K^D = lambda K for some D in (23/50, 1/2) and |h_(AK) - 1|_(C^9) < gamma for some linear map A is an ellipse; with the local rigidity of Alfonseca-Nazarov-Ryabogin-Slomka-Yaskin away from 1/2, for every D_0 > 0 there is a C^9-neighbourhood of the ellipses, uniform for D in [D_0, 1/2), containing no other solutions (both new as far as we can tell). Hence the natural route to a counterexample, continuing a smooth non-elliptic solution of the limiting equation (a Radon body, such as those of N124) to symmetric solutions with D near 1/2, fails. Open: the symmetric global case for a single D,
+    local rigidity in C^2 (m = 2), and non-smooth Radon limits such as the affine-regular hexagon'
   openness_file: catalog/openness/D_convex.md
   target: flotation-homothety
   progress: partial
@@ -5032,7 +5034,8 @@ problems:
   openness_file: catalog/openness/W001_unsolved_page.md
   target: mini-observations
   paper: almost-periodic-centre
-  recorded_commit: 1a36a78
+  recorded_commit: 0c078bd
+  recorded: 2026-12-08 14:53 PT
 - id: N232
   slug: the-salem-ingham-inequality-in-l-p-0-p-2-for-spe
   title: The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps
