@@ -687,3 +687,5 @@
 - 2026-12-08 12:58 PT — smooth-backward-uniqueness blind reconstruction B (level 1): time regularity, backward uniqueness for quasi-analytic classes, and the example class all valid. Hostile audit B pending.
 - 2026-12-08 12:59 PT — mini-observations N146 hostile audit: valid with fixes (attributions), no gap; the |E|^{c+ε} theorem new as far as we can tell. Blind reconstruction pending.
 - 2026-12-08 13:00 PT — spherical-harmonic-components (N089): Lemma T proved in full by constructor A; the two-scale construction claims c_N ≥ 0.2510821 unconditionally (would disprove Leydold's 1993 conjecture). Hostile audit of Lemma T and Theorem 4, and blind reconstructions at levels 1 and 2 (in parallel) launched.
+- 2026-12-08 13:03 PT — mini-observations N146 blind reconstruction: all valid, by a different route that gives a stronger sharp-order bound (Theorem S, one proof).
+- 2026-12-08 13:16 PT — N146: VERIFIED → SOLVED in this repository: the |E|^{c+ε} bound of Borichev–Nazarov–Sodin holds (with the ideal and log-corrected bounds failing). Theorem S (sharp order |E|^c (log 1/|E|)^{−2(1−c)}) under hostile audit and an independent blind reconstruction.

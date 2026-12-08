@@ -27,3 +27,28 @@ Hostile + blind both VALID ⇒ **verified (passed hostile audit and blind recons
 question of P077-Q2: one-sided bump insufficient; folklore-level), O2′ (P026-Q1: no bound κ(c)|E|^c with κ(c) > 0 — the "ideal" bound fails
 even up to constants; the question with exponent c+ε remains open), O4 (P089-Q1 endpoint p = n/(n−2) fails for balls; outside the
 asked range), O5 (W001-Q3 literal question false; natural bounded version open).
+
+## Second pass on N146 (constructor B, finished 2026-12-08 12:27 PT; `constructor_B_N146.md`, md5 fef0241414e686463e7ad710a45f501e, commit d81ee89)
+Claims: Theorem 1 (for c ∈ (0,1), ε ∈ (0,1−c), δ_0 > 0 there is s_0 with |{u ≤ −cδ}| ≥ |E|^{c+ε} whenever δ ≥ δ_0 and 0 < |E| ≤ s_0; u = U^μ + C,
+μ ≥ 0 compactly supported, μ(ℂ) ≤ 1, u ≤ 0 on [0,1], E = {u ≤ −δ}) via the BNS spreading and comparison lemmas with degree-free constants,
+equal-mass atomisation and the principle of descent; Corollary 5.2; Theorem 2 (s_0 must depend on δ_0); Theorem 3 (the log-corrected bound
+κ(c)|E|^c(log(e/|E|))^{c−1} is false: endpoint atom plus balayage).
+- Hostile audit (bc-23db5b24…, `audit_hostile_N146.md`, md5 fb080644…), finished 12:59 PT: overall VALID WITH FIXES, no mathematical gap. VALID:
+  §2, Lemmas 3.1–3.5 (no degree dependence; the cited BNS statements, pp. 46, 50, 57, are what BNS prove), Lemmas 4.1–4.5, Theorem 1 (every
+  inclusion between sublevel sets points the right way), Corollary 5.2, Theorem 2, Fact E. VALID WITH FIXES: Theorem 3 (attribution: the measure is
+  the extremal measure of Lorentz's incomplete polynomials, Mhaskar–Saff 1985, Saff–Varga 1979). Further fixes: cite Erdélyi–Li–Saff (1994) and
+  Brudnyi (1999) as related work; reword "answers the question as posed"; add the null set where u or u_n is −∞ to the exceptional set B_n.
+  Novelty: Theorem 1 NEW AS FAR AS WE CAN TELL (BNS only conjectured it); Lemmas 3.3–3.5 known (BNS); Theorem 2 new but elementary; the use of the
+  incomplete-polynomial measure to refute the log-corrected bound new as far as we can tell.
+- Blind reconstruction, level 1 (bc-01b35876…, `blind_reconstruction_N146.md`, md5 757b4e98…), finished 13:03 PT: H1 (= Theorem 1), H2 (= Theorem 2),
+  H3 (= Theorem 3) all **VALID**, by a different route for H1 (no atomisation: Bernstein–Walsh u ≤ 2√dist(z,[0,1]), a two-constants comparison with
+  the equilibrium measure of a compact K ⊂ E, an 8-adic stopping time). That route gives the stronger **Theorem S**: |{u ≤ −cδ}| ≥ κ_2|E|^c
+  (log(1/|E|))^{−2(1−c)} for δ ≥ δ_0, 0 < |E| ≤ e^{−2}, κ_2 = 4^{−c}e^{−2/δ_0}/32; with the H3 example this gives the sharp order
+  |E|^c(log(e/|E|))^{−2(1−c)} at fixed δ. Theorem S has one proof only.
+
+## Coordinator's verdict on N146, second pass (2026-12-08 13:16 PT)
+**VERIFIED (hostile audit + blind reconstruction):** Theorem 1 (the |E|^{c+ε} bound; new as far as we can tell), Theorem 2 (s_0 must depend on δ_0),
+Theorem 3 (the log-corrected bound κ(c)|E|^c(log(e/|E|))^{c−1} fails), with the fixes above. **N146 SOLVED** in the form recorded (the exponent c + ε
+version, left open by the first pass, is proved; with the first pass, the exponent c is optimal and the ideal bound κ(c)|E|^c fails).
+**One proof only:** Theorem S (the sharp lower bound κ_2|E|^c(log(1/|E|))^{−2(1−c)}, which with Theorem 3 would determine the sharp order). Launched:
+hostile audit of Theorem S and an independent level-1 blind reconstruction of it.

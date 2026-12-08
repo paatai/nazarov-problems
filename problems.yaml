@@ -3159,10 +3159,10 @@ problems:
   year: 2003
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: verified (passed hostile audit and blind reconstruction) — the ideal bound fails even up to constants (κ(c)=0); the exponent c+ε version remains open
-  progress: partial
-  result: partial
-  short_title: Level sets of logarithmic potentials and the ideal bound |E|^c
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: for every c in (0,1), every epsilon > 0 and every delta_0 > 0 there is s_0 > 0 such that |{u <= -c delta}| >= |E|^{c+epsilon} whenever delta >= delta_0 and 0 < |E| <= s_0 (the bound expected by Borichev, Nazarov and Sodin; new as far as we can tell), while the ideal bound kappa(c)|E|^c fails even up to constants, the dependence of s_0 on delta_0 is necessary, and the logarithmically corrected bound kappa(c)|E|^c (log(e/|E|))^{c-1} fails. A sharp lower bound of order |E|^c (log(1/|E|))^{-2(1-c)}, matching the counterexample, is claimed and under audit'
+  progress: full
+  result: solved
+  short_title: Level sets of logarithmic potentials - the |E|^(c+eps) bound holds, the ideal bound fails
   keywords:
   - logarithmic potentials
   - level sets
