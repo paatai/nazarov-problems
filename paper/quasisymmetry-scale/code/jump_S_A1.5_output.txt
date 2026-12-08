@@ -1,4 +1,4 @@
-A=1.5 h=0.01: ||g||_inf = 1.182e-05 (bound 1.272e-04), ||g||_1 = 3.573e-05 (bound 8.899e-04); eta_A = 2.0118e-02
+A=1.5 h=0.01: ||g||_inf = 1.182e-05 (bound 1.272e-04), ||g||_1 = 3.573e-05 (bound 8.951e-04); eta_A = 2.0118e-02
   quadrature: max |v_h - v_(h/2)| at 5 points = 4.34e-11 (|v| there up to 5.00e-06)
   (1) max |v| = 6.774e-06 (claimed <= 6.869e-04);  max |z v| = 2.282e-05 (claimed <= 3.825e-03)
   (2) circle z0=(0.3+2.4j), R=0.9: |mean(S) - S(z0)| = 7.05e-10;  |mean(H) - H(z0)| = 2.36e-06

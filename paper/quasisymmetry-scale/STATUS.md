@@ -235,16 +235,20 @@ Remark 5.2 are stated instead.
 # Version 2 (kinked backgrounds)
 
 Written 2026-12-08, finished 13:34 UTC by the system clock; the writer performed no git operations. The version-1 record above
-(FINAL; `main.tex` 027c8ed2…, `main.pdf` 07bde101…, 14 pp.) is kept as it was. Version 2 edits `main.tex` in place.
+(FINAL; `main.tex` 027c8ed2…, `main.pdf` 07bde101…, 14 pp.) is kept as it was. Version 2 edits `main.tex` in place. Revision 1
+of version 2 (the fixes from the two version-2 paper audits) is recorded below and in `REVISIONS.md`.
 
 - Paper: `main.tex` / `main.pdf`, **28 pp.**, same title. Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, PDF
   Author "Curated by Paata Ivanisvili", no affiliation, address or e-mail; Creator and Producer empty. The acknowledgment line is
   byte-identical to version 1 and is still the only mention of companies or software agents in the paper, this file,
   `REVISIONS.md` and `code/`.
-- Build: four pdflatex passes (in /tmp, then in place); no warnings, no undefined references, no over- or underfull boxes.
-  Auxiliary files removed.
-- **md5 (version 2; current files): `main.tex` 8980155f1b81fc4c17b6fa508e216ef5 (1190 lines); `main.pdf`
-  62a9038816bc6bf38d777a3aa66d0d2a; 28 pp.**
+- Build: four pdflatex passes (in /tmp, then in place; version 2 at 13:19 UTC, revision 1 at 14:06 UTC); no warnings, no
+  undefined references, no over- or underfull boxes. Auxiliary files removed.
+- md5 (version 2, audited): `main.tex` 8980155f1b81fc4c17b6fa508e216ef5 (1190 lines); `main.pdf`
+  62a9038816bc6bf38d777a3aa66d0d2a; 28 pp.
+- **md5 (version 2, revision 1; current files): `main.tex` ba78288bd008a1f1d3719bb80039b0c3 (1190 lines); `main.pdf`
+  8592ac02a074bf792f73fe5448fa506b; 28 pp.** Revision 1 applies required fixes 1 and 2 of paper audit 2 and optional notes O1
+  and O2 of paper audit 1 (`REVISIONS.md`, "Version 2, revision 1"); no statement, proof or constant changes.
 - Answer and scope: N083 stays **PARTIAL** (coordinator's verdict on the second pass, `AUDIT.md`, 2026-12-08 04:13 PT). New:
   Question (b_c) (caps of radius c/n centred at a zero, in particular r√λ_n = c, ratio ≤ C/log λ) has a positive answer for
   every c > 0, with C = 8.1k(c) ≍ c (Corollary C); on caps of radius c_n/n with c_n → ∞ the ratio is at most
@@ -302,7 +306,7 @@ reconstruction B). "Item n" refers to the next list.
 | Cor. 10.6 | (i) k lines; (ii) m ≥ 2 rays; (iii) one ray; (iv) one ray with widths → 0: c ≤ π; (v) Theorem B_k satisfies (i) with w_n = πc/ρ_n | constructor B Cor. 5.4 | (i), (ii), (v) verified with F1, F4; the forms of (ii)–(v) and their proofs are item 2 |
 | Remark 10.7 | vein width | constructor B Cor. 5.4(ii), last sentence | heuristic (F4), "The following is not a statement." |
 | Prop. 10.9 | L¹ limits of rescaled harmonics are real analytic solutions of Δb + b = 0; positive part forces a positive ratio; ratio → 0 forces b ≤ 0, and b = 0 if c > j_{0,1} | constructor B Prop. 5.5 | verified with F7; written proof item 7 |
-| Remark 10.10 | kinked limits b_1 = −(4/c)J_1(\|Y\|)\|sin φ\|; no L¹-convergent subsequence; the C² hypothesis of Prop. 10.8 cannot be dropped | hostile B F7 (reading) | item 7 |
+| Remark 10.10 | kinked limits b_1 = −(4/c)J_1(\|Y\|)\|sin φ\|; no L¹-convergent subsequence; the hypothesis of Prop. 10.8 (b ∈ C²(B_K), Δb + b = 0 on B_K) cannot be weakened to b ∈ C(B_K) ∩ C²(B_K∖V), Δb + b = 0 on B_K∖V (wording of revision 1) | hostile B F7 (reading) | item 7 |
 | §10.4 | veins, why our constants grow with c, networks of veins, superpositions | constructor B §6 | heuristic; begins "Nothing in this subsection is proved." |
 | Problem 3 | is m_n(K) comparable to min{1, K/log n}? | constructor B Conjecture B.1 | open; posed as a question (item 8) |
 | Appendix A (g), (h), Table 2 | the jump function for A = 1.5; certified signs of T_n of the surrogate for k = 1, 2, 3 | `code_auditB/`, `code_B/` | evidence only, for k = 1, 2 only (F8) |
@@ -358,8 +362,10 @@ reconstruction B). "Item n" refers to the next list.
    liminf ratio ≥ β/(2πc²), β = |{b > δ}|, using the area factor n^{−2} sin(|Y|/n)/(|Y|/n) ∈ [n^{−2}a_n, n^{−2}]. The
    paragraph after it is the audit's replacement sentence in substance. Remark 10.10: for Theorem B with r = c/n,
    ρ_n^{−1}u_n ∘ Ψ_{𝐧,n} → b_1 = −(4/c)J_1(|Y|)|sin φ| uniformly on |Im Y| ≥ δ, the normal derivative of b_1 jumps across the
-   diameter, so no subsequence converges in L¹; for j_{0,1} < c < j_{1,1} this shows that the hypothesis b ∈ C²(B_K) cannot be
-   dropped from Proposition 10.8; for Theorem B_k the limit is −2^{k+1}k! c^{−k}J_k(|Y|)|sin kφ|. Also new: the sentence
+   diameter, so no subsequence converges in L¹; for j_{0,1} < c < j_{1,1} this shows that the hypothesis of Proposition 10.8
+   that b ∈ C²(B_K) satisfies Δb + b = 0 on B_K cannot be weakened to b ∈ C(B_K) ∩ C²(B_K∖V) with Δb + b = 0 on B_K∖V
+   (revision 1, audit 2 fix 2; version 2 said that the hypothesis b ∈ C²(B_K) "cannot be dropped", which b_1 does not show,
+   since Δb_1 + b_1 is a nonzero measure on V); for Theorem B_k the limit is −2^{k+1}k! c^{−k}J_k(|Y|)|sin kφ|. Also new: the sentence
    "Limits that are singular across V do occur (Remark 10.10 below)." after Proposition 10.8.
 8. **Text.** The abstract, §1.2 (the name Question (b_c)) and §§1.3–1.8 rewritten for the new results; the commentary after
    Problems 1–3 (Problem 3: "for all K and n ≥ 2" for
@@ -369,8 +375,15 @@ reconstruction B). "Item n" refers to the next list.
    strip |Im ζ| ≤ 3π/2"), made precise by Lemmas 2.9 and 6.7.
 9. **Appendix A (g), (h), Table 2.** Numbers taken from the outputs in `code/` (see "Version 2: code"); the sentences "off the
    strips u differs from the background b by at most 0.18" (k = 1, 2), "sign changes between c = 3.82 and 3.83 (k = 1) and
-   between 5.12 and 5.16 (k = 2)", "rim background about −0.002 at c = 3.83", and "deviation about 0.10 and 0.033, roughly in
-   the ratio (2.5/1.5)²". The entry +0.0072 at c = 3.82 (A = 1.5) is declared unresolved.
+   between 5.12 and 5.16 (k = 2)", and "deviation about 0.10 and 0.033, roughly in the ratio (2.5/1.5)²". Revision 1 (audit 2
+   fix 1, the auditor's text) replaced three sentences of version 2 that were wrong: "negative below the Bessel zero and
+   positive above it" (contradicted by +0.0072 at c = 3.82, A = 1.5, and +0.0018 at c = 3.83, A = 2.5), "these intervals
+   contain j_{1,1} and j_{2,1}" (false for k = 1, since j_{1,1} ≈ 3.8317 > 3.83) and "rim background about −0.002 at c = 3.83"
+   (too large in absolute value). They now say: the maximum of u off the strips is negative at the tabulated values
+   c ≤ j_{k,1} − 0.03 and positive at those with c ≥ j_{k,1} + 0.03; for A = 2.5 the k = 1 sign change lies just below j_{1,1},
+   and the k = 2 interval (5.12, 5.16) contains j_{2,1}; the rim background at c = 3.83 (k = 1, n = 2000) is less than 10⁻³ in
+   absolute value (F_{2000,1}(sin²(3.83/4000)) = 1.574·10⁻⁴ and |Im ζ₁| ≤ 3 give |b| ≤ 9.45·10⁻⁴). Both entries +0.0072 and
+   +0.0018 are declared unresolved.
 10. **Renaming and moves.** The constant I₀(2c) of §4 and §10.1, called A in version 1, is now I (A is the parameter of the
     jump function); no value changes. Proposition B, Corollary B′ and Lemma C of version 1 are now unlettered in §9
     (Proposition 9.1, Corollary 9.2, Lemma 9.3), with unchanged statements and proofs.
@@ -411,10 +424,14 @@ reconstruction B). "Item n" refers to the next list.
 ## Version 2: code
 New in `code/` (version 2): `jump_S.py`, `sign_check.py`, `kinked_sign.py` and ten output files. The folder `code/` is now
 140 KB on disk (75 KB of data). The new scripts are single-threaded (python-flint for `sign_check.py` and `kinked_sign.py`;
-numpy and scipy, elementwise only, for `jump_S.py`). Each script differs from its source only in the docstring.
-- `jump_S.py` (from `code_auditB/jump_S.py`; output `jump_S_A1.5_output.txt`, byte-identical to `code_auditB/out_jump_S_A1.5.txt`):
-  Appendix A(g). It prints the reference bound 1.71e^{−3A²}/A² for ‖g‖₁, while (6.8) has 1.72e^{−3A²}/A²; the measured value
-  3.6·10⁻⁵ is far below both, and the paper does not quote it.
+numpy and scipy, elementwise only, for `jump_S.py`). Each script differs from its source only in the docstring, and
+`jump_S.py` in addition in one printed reference constant (revision 1).
+- `jump_S.py` (from `code_auditB/jump_S.py`; output `jump_S_A1.5_output.txt`): Appendix A(g). In version 2 it printed the
+  reference bound 1.71e^{−3A²}/A² for ‖g‖₁, while (6.8) has 1.72e^{−3A²}/A², and its output was byte-identical to
+  `code_auditB/out_jump_S_A1.5.txt`. In revision 1 (audit 1, note O1) line 114 prints 1.72e^{−3A²}/A²; the script was rerun as
+  `python3 jump_S.py 1.5` (2 min 36 s), and the new output differs from the old one only in "(bound 8.899e-04)" →
+  "(bound 8.951e-04)". The measured value 3.6·10⁻⁵ is far below both, and the paper does not quote it. The run's stderr (not
+  saved) has two numpy divide-by-zero warnings at the end points of the cut-off, where exp(−1/0) = 0 is the intended value.
 - `sign_check.py` (from `code_auditB/sign_check.py`; outputs `sign_check_k1_n600`, `_k2_n600`, `_k1_n2000`, `_k1_n2000_A2.5`,
   `_k2_n2000_A2.5`, `_k3_n2000` `_output.txt`): Table 2. Regenerated; every printed value agrees with the auditor's outputs in
   `code_auditB/`, which in addition contain shell timing lines. One field differs: for k = 1, n = 600 the maximal ball radius
@@ -426,8 +443,8 @@ numpy and scipy, elementwise only, for `jump_S.py`). Each script differs from it
   byte-identical to `code_B/`; the k = 1, n = 600 output was regenerated because `code_B/out_k1_n600.txt` came from an earlier
   version of the script: all values of u, |u − b| and the fractions agree, and only the ball radii (now about 7·10⁻⁶¹) and an
   added count of off-strip points differ.
-- md5: `jump_S.py` 1e946ef0…, `sign_check.py` 7f683a24…, `kinked_sign.py` 3fe02f9a…. The version-1 scripts and outputs are
-  unchanged.
+- md5: `jump_S.py` d4c37c4b… (1e946ef0… in version 2), `jump_S_A1.5_output.txt` f6428187… (15c20cae… in version 2),
+  `sign_check.py` 7f683a24…, `kinked_sign.py` 3fe02f9a…. The version-1 scripts and outputs are unchanged.
 
 ## Version 2: references
 Sixteen items (twelve in version 1). New, each checked against zbMATH and, where noted, the publisher's page:
@@ -435,15 +452,23 @@ Sixteen items (twelve in version 1). New, each checked against zbMATH and, where
 - [Bar]: J. Barta, C. R. Acad. Sci. Paris 204 (1937), 472–473 (JFM 63.0762.02; the note itself was not read).
 - [MP]: W. F. Moss and J. Piepenbrink, Pacific J. Math. 75 (1978), no. 1, 219–226, doi:10.2140/pjm.1978.75.219
   (Zbl 0381.35026; MSP page).
-- [Pi]: J. Piepenbrink, J. Differential Equations 15 (1974), 541–550, doi:10.1016/0022-0396(74)90072-2 (Zbl 0289.35026).
+- [Pi]: J. Piepenbrink, J. Differential Equations 15 (1974), no. 3, 541–550, doi:10.1016/0022-0396(74)90072-2
+  (Zbl 0289.35026). The issue number was added in revision 1 (audit 1, note O2), from the registration metadata of the DOI.
 - [DLMF]: the newly cited 10.2.2, 10.6.6, 10.21.2, 10.21.3 (which gives j_{ν,1} > ν), §10.21(iv), 10.21.40, 10.16.1, 7.2.1
   and 7.2.2 were checked on saved pages (Version 1.2.8, release date 2026-09-15), kept in /tmp only.
 
 ## Version 2: audit record
 | Version | Files | Paper audit 1 | Paper audit 2 | Status |
 |---|---|---|---|---|
-| Version 2 | `main.tex` 8980155f…, `main.pdf` 62a90388…, 28 pp. | pending | pending | awaiting audits |
+| Version 2 | `main.tex` 8980155f…, `main.pdf` 62a90388…, 28 pp. | PASS (`AUDIT_paper_1_v2.md`): no required fixes; optional notes O1 (reference constant printed by `jump_S.py`) and O2 (issue number of [Pi]) | PASS WITH FIXES (`AUDIT_paper_2_v2.md`): the mathematics of version 2 is correct; two required wording fixes (Appendix A(h), paragraph after Table 2; Remark 10.10) | required fixes and notes O1, O2 applied in revision 1 |
+| Version 2, revision 1 (`REVISIONS.md`) | `main.tex` ba78288b…, `main.pdf` 8592ac02…, 28 pp. | pending | pending | awaiting confirmation |
+
+The optional suggestions of audit 2 (§13: the wording of the abstract; the word "roughly" in Appendix A(h), which the auditor
+says needs no change) are not applied; see `REVISIONS.md`.
 
 ## Version 2: status
-**Version 2: awaiting two independent paper audits** (version 2 finished 13:34 UTC). Items 1–10 above are flagged for the
-auditors.
+**Version 2: awaiting confirmation of revision 1 by both paper auditors** (revision 1 finished 2026-12-08 14:10 UTC by the
+system clock; the writer performed no git operations).
+
+(History) Version 2: awaiting two independent paper audits (version 2 finished 13:34 UTC); audit 1 returned PASS, audit 2 PASS
+WITH FIXES. Items 1–10 above were flagged for the auditors.

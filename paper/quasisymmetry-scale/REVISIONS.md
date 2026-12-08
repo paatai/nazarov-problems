@@ -105,3 +105,52 @@ F1 Lemma 10.4, Proposition E (a_n = (n/c) sin(c/n)); F2 Corollary D; F3 Lemma 6.
 Proposition E (α_* = min{α, π}), Corollary 10.6(ii)–(iv), Remark 10.7 (heuristic); F5 docstring of `code/kinked_sign.py`;
 F6 Remark 7.5; F7 Proposition 10.9 and the paragraph after it, Remark 10.10; F8 Remark 8.8, Appendix A(h). Cosmetic: n log n ≥
 202 in (B1) and (B1_k). Details in `STATUS.md`.
+
+## Version 2, revision 1
+
+- **Audited version:** `main.tex` md5 8980155f1b81fc4c17b6fa508e216ef5, 1190 lines; `main.pdf` md5
+  62a9038816bc6bf38d777a3aa66d0d2a, 28 pp. Paper audit 1 of version 2 (`AUDIT_paper_1_v2.md`, md5
+  95d8071c93d3c09a6c3194f2ddab9a52): PASS, no required fixes, two optional notes O1 and O2. Paper audit 2 of version 2
+  (`AUDIT_paper_2_v2.md`, md5 16ace9ae6b05c907cb93f0da339debb1): PASS WITH FIXES, two required fixes, both wording only.
+- **Revision 1:** `main.tex` md5 ba78288bd008a1f1d3719bb80039b0c3, 1190 lines; `main.pdf` md5
+  8592ac02a074bf792f73fe5448fa506b, 28 pp. Finished 2026-12-08 14:10 UTC by the system clock; the writer performed no git
+  operations.
+- **Build:** four pdflatex passes, with no warnings, no undefined references and no over- or underfull boxes. Auxiliary files
+  removed. The author line, the PDF metadata and the acknowledgment line are unchanged.
+
+Both required fixes of audit 2 are applied with the auditor's exact replacement texts (its §12), and audit 1's optional notes
+O1 and O2 are applied as worded there. No statement, proof or constant changes. A line diff against the audited version shows
+changes on lines 1006, 1133 and 1177 only.
+
+### Required fixes (audit 2)
+
+| Audit, item | Location (line in the audited version) | Change |
+|---|---|---|
+| 2, fix 1 | Appendix A(h), first three sentences of the paragraph after Table 2 (1133) | The maximum of u off the strips is "negative at the tabulated values c ≤ j_{k,1} − 0.03 and positive at those with c ≥ j_{k,1} + 0.03" (was "negative below the Bessel zero and positive above it", which the entries +0.0072 at c = 3.82, A = 1.5, and +0.0018 at c = 3.83, A = 2.5, contradict). The k = 1 sign change between c = 3.82 and 3.83 is "just below j_{1,1} ≈ 3.8317", and (5.12, 5.16) is "an interval that contains j_{2,1}" (was "these intervals contain j_{1,1} and j_{2,1}", false for k = 1). The rim background is "less than 10⁻³ in absolute value at c = 3.83 for k = 1 and n = 2000" (was "about −0.002"). Both entries named above are now declared unresolved, "both below j_{1,1}". The rest of the paragraph is unchanged. |
+| 2, fix 2 | Remark 10.10 (1006) | "If c > j_{0,1}, this example also shows, with K = c and V = D(0,c) ∩ ℝ, that in Proposition 10.8 the hypothesis that b ∈ C²(B_K) satisfies Δb + b = 0 on B_K cannot be weakened to b ∈ C(B_K) ∩ C²(B_K∖V) with Δb + b = 0 on B_K∖V." (was "… the hypothesis b ∈ C²(B_K) cannot be dropped from Proposition 10.8, with K = c and V = D(0,c) ∩ ℝ"). |
+
+Checks of fix 1. The new first sentence agrees with Table 2. For k = 1 the entries with c ≤ 3.8017 (2.00, 3.00, 3.50, 3.75 at
+A = 1.5; 3.50, 3.80 at A = 2.5) are negative and those with c ≥ 3.8617 (4.00, 4.30; 3.90) are positive. For k = 2 the entries
+with c ≤ 5.1056 (4.00, 5.00, 5.10; 4.80) are negative and those with c ≥ 5.1656 (5.20, 5.40, 5.80; 5.25) are positive.
+F_{2000,1}(sin²(3.83/4000)) = 1.574·10⁻⁴ (mpmath), and |Im ζ₁| ≤ ρ = 3 on the rim, so there |b| ≤ 9.45·10⁻⁴.
+
+### Optional notes applied (audit 1)
+
+| Audit, item | Location (line in the audited version) | Change |
+|---|---|---|
+| 1-O1 | `code/jump_S.py`, line 114 | The printed reference bound for ‖g‖₁ is now `1.72*e3/A`, that is 1.72e^{−3A²}/A², the constant of (6.8) (was `1.71*e3/A`; the exact coefficient of the chain in (6.8) is 1.710066). |
+| 1-O2 | Bibliography, [Pi] (1177) | "J. Differential Equations 15 (1974), no. 3, 541–550". The issue number is taken from the registration metadata of doi:10.1016/0022-0396(74)90072-2 (volume 15, issue 3, pages 541–550, May 1974); audit 1 found the same. |
+
+### Other files
+
+| File | Change |
+|---|---|
+| `code/jump_S.py`, `code/jump_S_A1.5_output.txt` | Note 1-O1 above. The script was rerun as `python3 jump_S.py 1.5` (single-threaded, 2 min 36 s) and its output replaces the saved file. The only change in the output is "(bound 8.899e-04)" → "(bound 8.951e-04)" on the first line; every computed value is the same. md5: `jump_S.py` d4c37c4bd875a6725a78aeb411267e84 (was 1e946ef0…), `jump_S_A1.5_output.txt` f642818719470588acefab14303d9c36 (was 15c20cae…). The other scripts and outputs are unchanged. |
+| `STATUS.md` | Version 2 part: md5 values of revision 1; the wording of Remark 10.10 in the table and in item 7; the sentences quoted in item 9; the `jump_S.py` bullet and the code md5 values; the issue number of [Pi]; the version-2 audit record; the status line "Version 2: awaiting confirmation of revision 1 by both paper auditors". |
+
+### Optional suggestions declined
+
+| Audit, item | Reason |
+|---|---|
+| 2, §13, first item (abstract: "we transplant instead iζ^k times an entire function …") | Not among the changes requested for revision 1; the abstract is unchanged. |
+| 2, §13, second item (the ratio 0.1018/0.0334 = 3.05, called "roughly" (2.5/1.5)²) | The auditor says no change is needed. |

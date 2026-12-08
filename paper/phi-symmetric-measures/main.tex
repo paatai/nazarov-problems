@@ -162,3 +162,225 @@ We answer the question of \cite[\S4]{JNT} as it is posed: the expectation is tru
 \subsection{Organization}
 Section~\ref{sec:prelim} collects elementary facts: shell measures, a sign lemma, symmetry groups, the structure of the members of $\cJ_d$, measures with bounded support, and products. Section~\ref{sec:line} proves Theorem~\ref{thm:A}. Section~\ref{sec:discrete} proves Theorem~\ref{thm:C}. Section~\ref{sec:honeycomb} treats the three-coset lattices and proves Theorem~\ref{thm:B}. Section~\ref{sec:growth} proves Theorems~\ref{thm:D} and~\ref{thm:E} and Corollary~\ref{cor:F}. Section~\ref{sec:open} contains the corrected question and open problems. Appendix~\ref{app:numerics} reports numerical checks; they are evidence only, and no proof depends on them.
 
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $\mu$ is a measure on $\R^d$ and $S=\supp\mu$. The set $S$ is closed, $\mu(\R^d\setminus S)=0$ (the complement of $S$ is covered by countably many $\mu$-null open balls), and every open set that meets $S$ has positive measure. If $\varphi$ is bounded, Borel and vanishes on $(b,\infty)$, then the integrand of $H_\mu(x,t)$ is bounded by $bt\|\varphi\|_\infty$ and vanishes outside $\bar B(x,bt)\setminus\{x\}$.
+
+\begin{lemma}[shell measures]\label{lem:shell}
+Let $x\in\R^d$. For bounded Borel sets $A\subset(0,\infty)$ put
+\[
+\rho_x(A)=\int_{\{y:\,|x-y|\in A\}}(x-y)\dd\mu(y)\in\R^d .
+\]
+\begin{enumerate}
+\item[(a)] For every $R>0$ the coordinates of $\rho_x$ are finite signed Borel measures on $(0,R]$, and $|\rho_x(A)|\le R\,\mu(\bar B(x,R))$ for $A\subset(0,R]$.
+\item[(b)] For every bounded Borel function $\psi\colon[0,\infty)\to\R$ with bounded support,
+\[
+\int(x-y)\psi(|x-y|)\dd\mu(y)=\int_{(0,\infty)}\psi(r)\dd\rho_x(r);
+\]
+in particular $H^\varphi_\mu(x,t)=\int\varphi(r/t)\dd\rho_x(r)$.
+\item[(c)] If $\eps>0$ and $\int_{B(x,r)}(x-y)\dd\mu(y)=0$ for all $r\in(0,\eps]$, then $\rho_x(A)=0$ for every Borel set $A\subset(0,\eps)$.
+\item[(d)] The following are equivalent: \textup{(1)} $x\in\Sym(\mu)$; \textup{(2)} $\int_{\bar B(x,r)}(x-y)\dd\mu(y)=0$ for every $r>0$; \textup{(3)} $\rho_x=0$; \textup{(4)} $\int(x-y)\psi(|x-y|)\dd\mu(y)=0$ for every bounded Borel function $\psi\colon[0,\infty)\to\R$ with bounded support.
+\end{enumerate}
+In particular, a symmetric measure is $\varphi$-symmetric for every bounded Borel function $\varphi$ with bounded support.
+\end{lemma}
+
+\begin{proof}
+(a) On $(0,R]$, the coordinate $\rho_x^{(i)}$ is the image of the finite signed measure $(x_i-y_i)\one_{\bar B(x,R)\setminus\{x\}}(y)\dd\mu(y)$ under $y\mapsto|x-y|$, and $|x-y|\le R$ on $\bar B(x,R)$.
+
+(b) For $\psi=\one_A$ this is the definition, since the point $y=x$ does not contribute to the left side. By linearity it holds for simple functions, and since a bounded Borel function vanishing on $(R,\infty)$ is a uniform limit of such simple functions, it holds in general by (a).
+
+(c) The point $y=x$ does not contribute, so $\int_{B(x,r)}(x-y)\dd\mu(y)=\rho_x((0,r))$. Fix a coordinate $i$ and let $\alpha-\beta$ be the Jordan decomposition of $\rho_x^{(i)}$ on $(0,\eps)$. The finite measures $\alpha$ and $\beta$ agree on the $\pi$-system $\{(0,r):0<r\le\eps\}$, which contains $(0,\eps)$ and generates its Borel sets. By Dynkin's $\pi$--$\lambda$ theorem, $\alpha=\beta$.
+
+(d) (1) implies (3) by (c), applied for every $\eps>0$. The same argument with the $\pi$-systems $\{(0,r]:0<r\le R\}$ shows that (2) implies (3), since $\int_{\bar B(x,r)}(x-y)\dd\mu(y)=\rho_x((0,r])$. (3) implies (4) by (b), and (4) implies (1) and (2) with $\psi=\one_{[0,r)}$ and $\psi=\one_{[0,r]}$. The last sentence is (4) with $\psi=\varphi(\cdot/t)$.
+\end{proof}
+
+\begin{lemma}[sign lemma]\label{lem:sign}
+Let $\varphi\in\fF$, $b=b_\varphi$, $x\in\R^d$, $t>0$, and let $n$ be a unit vector. If $\langle y-x,n\rangle\ge0$ for $\mu$-almost every $y\in\bar B(x,bt)$, then $\langle H_\mu(x,t),n\rangle\le0$, with equality only if $\mu(\{y\in B(x,bt):\langle y-x,n\rangle>0\})=0$.
+\end{lemma}
+
+\begin{proof}
+We have $\langle H_\mu(x,t),n\rangle=-\int_{\bar B(x,bt)}\langle y-x,n\rangle\varphi(|x-y|/t)\dd\mu(y)$, and the integrand is non-negative $\mu$-almost everywhere because $\varphi\ge0$. If the integral vanishes, the integrand vanishes $\mu$-almost everywhere. Since $\varphi(|x-y|/t)>0$ for $y\in B(x,bt)$, this gives $\langle y-x,n\rangle=0$ for $\mu$-almost every $y\in B(x,bt)$.
+\end{proof}
+
+\begin{lemma}[symmetry groups]\label{lem:group}
+Let $\Gamma$ be a group of isometries of $\R^d$ with $g_\#\mu=\mu$ for all $g\in\Gamma$. Suppose that for every $x\in\supp\mu$ the linear parts of the elements of $\Gamma$ that fix $x$ have no common non-zero fixed vector. Then $\mu$ is symmetric and $\varphi$-symmetric for every bounded Borel function $\varphi$ with bounded support.
+\end{lemma}
+
+\begin{proof}
+Let $x\in\supp\mu$, let $\psi\colon[0,\infty)\to\R$ be bounded and Borel with bounded support, and put $J=\int(x-y)\psi(|x-y|)\dd\mu(y)$. If $g\in\Gamma$ fixes $x$ and has linear part $T$, then $x-g(y)=g(x)-g(y)=T(x-y)$ and $|x-g(y)|=|x-y|$, so $g_\#\mu=\mu$ gives
+\[
+J=\int(x-g(y))\psi(|x-g(y)|)\dd\mu(y)=TJ .
+\]
+Thus $J$ is a common fixed vector of these linear parts, and $J=0$. Lemma~\ref{lem:shell}(d) concludes the proof.
+\end{proof}
+
+\begin{lemma}[the members of $\cJ_d$]\label{lem:JNTform}
+Let $\mu=\sum_{e\in E}f(e)\cH^k|_{V+e}\in\cJ_d$, and let $\sigma_x(y)=2x-y$.
+\begin{enumerate}
+\item[(a)] For $x,y\in E$ we have $E+2(y-x)\subset E$ and $f(z+2(y-x))=f(z)$ for $z\in E$. In particular $2(e-e')\in E$ for $e,e'\in E$, and the planes $V+e$, $e\in E$, are pairwise distinct.
+\item[(b)] $\supp\mu=\bigcup\{V+e:e\in E,\ f(e)>0\}$; in particular $0\in\supp\mu$ if and only if $f(0)>0$.
+\item[(c)] $(\sigma_x)_\#\mu=\mu$ for every $x\in\supp\mu$. Consequently $\mu$ is symmetric and $\varphi$-symmetric for every bounded Borel function $\varphi$ with bounded support.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The maps $\sigma_x$ and $\sigma_y$ map $E$ into $E$, and $\sigma_y\sigma_x(z)=z+2(y-x)$. Moreover $f(\sigma_y\sigma_xz)=f(\sigma_xz)=f(z)$. Since $0\in E$, we get $2(e-e')\in E$. If $V+e=V+e'$, then $e-e'\in V$, so $2(e-e')\in E\cap V=\{0\}$.
+
+(b) Let $\Lambda$ be the group generated by $E$. Since $0\in E$, it is generated by the differences of elements of $E$, so (a) gives $E+2\Lambda\subset E$ and, by the same argument, $f(z+2\lambda)=f(z)$ for $z\in E$ and $\lambda\in\Lambda$. In particular $2\Lambda\subset E$ is uniformly discrete, so $\Lambda$ is a discrete subgroup of $\R^d$ and $\Lambda/2\Lambda$ is finite. Hence $E\subset\Lambda$ is a finite union of cosets of $2\Lambda$, $f$ is constant on each of them, and $m=\min\{f(e):f(e)>0\}$ is positive if $\mu\ne0$. Let $z\in\R^d$ and $r>0$. Each plane $V+e$ that meets $B(z,r)$ contains a $k$-dimensional disc of radius $r$ in $B(z,2r)$. If $N$ of the planes $V+e$ with $f(e)>0$ meet $B(z,r)$, they are distinct by (a), so $\mu(B(z,2r))\ge Nm\,\omega_kr^k$, and $N<\infty$ because $\mu$ is locally finite. Hence the union in (b) is closed. It is contained in $\supp\mu$, because $\mu\ge f(e)\cH^k|_{V+e}$, and its complement is $\mu$-null, so it equals $\supp\mu$. Finally, $0\in V+e$ if and only if $e\in V\cap E=\{0\}$.
+
+(c) Let $x\in V+e_0$ with $f(e_0)>0$. For $e\in E$ we have $\sigma_x(V+e)=V+2x-e=V+(2e_0-e)$, because $2x-2e_0\in V$. Moreover $2e_0-e\in E$, $f(2e_0-e)=f(e)$, and $e\mapsto2e_0-e$ is a bijection of $E$. Since $\sigma_x$ is an isometry, $(\sigma_x)_\#\cH^k|_{V+e}=\cH^k|_{V+2e_0-e}$, and so $(\sigma_x)_\#\mu=\mu$. The linear part $-I$ of $\sigma_x$ has no non-zero fixed vector, and Lemma~\ref{lem:group} applies to the group generated by the maps $\sigma_x$, $x\in\supp\mu$.
+\end{proof}
+
+\begin{lemma}[bounded support]\label{lem:bounded}
+Let $\varphi\in\fF$, and let $\mu\ne0$ be a $\varphi$-symmetric measure on $\R^d$ with bounded support. Then $\mu=c\,\delta_p$ for some $c>0$ and $p\in\R^d$.
+\end{lemma}
+
+\begin{proof}
+Let $b=b_\varphi$. The support $S$ is compact and non-empty. Fix $q\in S$ and suppose that $S\ne\{q\}$. Then $\varrho=\max_{y\in S}|y-q|>0$ is attained at some $x\in S$, and $x\ne q$. For $y\in S$,
+\[
+\langle x-y,x-q\rangle=\varrho^2-\langle y-q,x-q\rangle\ge\varrho^2-|y-q|\varrho\ge0,
+\]
+with equality only if $|y-q|=\varrho$ and $y-q$ is a non-negative multiple of $x-q$, that is, only if $y=x$. Take $t>\diam S/b$. Then $\varphi(|x-y|/t)>0$ for $y\in S$, and
+\[
+0=\langle H_\mu(x,t),x-q\rangle=\int_{S\setminus\{x\}}\langle x-y,x-q\rangle\varphi(|x-y|/t)\dd\mu(y),
+\]
+where the integrand is positive on $S\setminus\{x\}$. Hence $\mu(S\setminus\{x\})=0$, so $S=\{x\}$, which contradicts $q\in S$. Therefore $S=\{q\}$ and $\mu=\mu(\{q\})\delta_q$ with $\mu(\{q\})>0$.
+\end{proof}
+
+\begin{lemma}[products]\label{lem:product}
+Let $1\le k\le d-1$, let $V$ be a $k$-dimensional linear subspace of $\R^d$, let $\nu$ be a measure on $V^\perp$, and let $\mu=\nu\otimes\cH^k|_V$, that is, $\mu(B)=\int_{V^\perp}\cH^k(\{v\in V:w+v\in B\})\dd\nu(w)$. For a bounded Borel function $\varphi\colon[0,\infty)\to\R$ with bounded support put
+\[
+\tilde\varphi(u)=\int_V\varphi\bigl(\sqrt{u^2+|z|^2}\bigr)\dd\cH^k(z),\qquad u\ge0 .
+\]
+\begin{enumerate}
+\item[(a)] $\tilde\varphi$ is bounded and Borel with bounded support, and $H^\varphi_\mu(w+v_0,t)=t^kH^{\tilde\varphi}_\nu(w,t)$ for $w\in V^\perp$, $v_0\in V$ and $t>0$, where $H^{\tilde\varphi}_\nu$ is computed in $V^\perp$.
+\item[(b)] $\supp\mu=\supp\nu+V$.
+\item[(c)] If $\varphi\in\fF$, then $\tilde\varphi\in\fF$ with $b_{\tilde\varphi}=b_\varphi$, and $\mu$ is $\varphi$-symmetric if and only if $\nu$ is $\tilde\varphi$-symmetric.
+\item[(d)] If $\nu$ is symmetric, then $\mu$ is symmetric and $\varphi$-symmetric for every bounded Borel function $\varphi$ with bounded support.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $\varphi$ vanishes on $(b,\infty)$, then $|\tilde\varphi|\le\|\varphi\|_\infty\omega_kb^k$ and $\tilde\varphi=0$ on $(b,\infty)$; $\tilde\varphi$ is Borel by Fubini's theorem. For $y=w'+v$ with $w'\in V^\perp$ and $v\in V$ we have $x-y=(w-w')+(v_0-v)$ and $|x-y|^2=|w-w'|^2+|v_0-v|^2$, where $x=w+v_0$. By Fubini's theorem, the $V$-component of $H^\varphi_\mu(x,t)$ is
+\[
+\int_{V^\perp}\int_V(v_0-v)\,\varphi\Bigl(\frac{\sqrt{|w-w'|^2+|v_0-v|^2}}t\Bigr)\dd\cH^k(v)\dd\nu(w')=0,
+\]
+because the inner integrand is odd in $v-v_0$. Substituting $v=v_0+tz$ in the inner integral of the $V^\perp$-component gives $t^k\tilde\varphi(|w-w'|/t)$, so the $V^\perp$-component is $t^k\int(w-w')\tilde\varphi(|w-w'|/t)\dd\nu(w')=t^kH^{\tilde\varphi}_\nu(w,t)$.
+
+(b) For $x=w+v_0$ as above, $\mu(B(x,r))=\int\omega_k\bigl(r^2-|w-w'|^2\bigr)_+^{k/2}\dd\nu(w')$, which is positive if and only if $\nu$ gives positive measure to the ball of radius $r$ about $w$ in $V^\perp$.
+
+(c) If $u<b$, the integrand defining $\tilde\varphi(u)$ is positive on the set $\{|z|<(b^2-u^2)^{1/2}\}$ of positive measure, so $\tilde\varphi(u)>0$; and $\tilde\varphi\ge0$. The equivalence follows from (a) and (b).
+
+(d) By Lemma~\ref{lem:shell}(d), applied to $\nu$ in $V^\perp$ with $\psi=\tilde\varphi(\cdot/t)$, we have $H^{\tilde\varphi}_\nu(w,t)=0$ for $w\in\supp\nu$; so (a) and (b) show that $\mu$ is $\varphi$-symmetric. With $\varphi=\one_{[0,1)}$ this says that $\mu$ is symmetric.
+\end{proof}
+
+\section{The line}\label{sec:line}
+
+Throughout this section $\varphi\in\fF$, $b=b_\varphi$, and $\mu\ne0$ is a $\varphi$-symmetric measure on $\R$ with support $S$. For $x\in S$ put
+\[
+r_+(x)=\inf\{y-x:y\in S,\ y>x\},\qquad r_-(x)=\inf\{x-y:y\in S,\ y<x\},
+\]
+with $\inf\emptyset=\infty$. Then $S\cap(x,x+r_+(x))=\emptyset$, and $x+r_+(x)\in S$ if $r_+(x)<\infty$, because $S$ is closed; similarly on the left. The proof of Theorem~\ref{thm:A} below uses neither Fourier analysis nor Titchmarsh's theorem nor a growth bound.
+
+\begin{lemma}[first contact]\label{lem:contact}
+Let $x\in S$ and $t>0$ with $\mu((x,x+bt])=0$. Then $\mu((x-bt,x))=0$. The same holds with left and right exchanged.
+\end{lemma}
+
+\begin{proof}
+The integrand of $H_\mu(x,t)$ vanishes at $y=x$ and for $|x-y|>bt$, so
+\[
+0=H_\mu(x,t)=\int_{[x-bt,x)}(x-y)\varphi\Bigl(\frac{x-y}t\Bigr)\dd\mu(y)+\int_{(x,x+bt]}(x-y)\varphi\Bigl(\frac{y-x}t\Bigr)\dd\mu(y).
+\]
+The second integral vanishes by hypothesis. The integrand of the first is non-negative, and it is positive on $(x-bt,x)$. Hence $\mu((x-bt,x))=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:contact}
+\begin{enumerate}
+\item[(i)] If $S$ is bounded above or below, then $\mu=c\,\delta_p$ with $c>0$.
+\item[(ii)] If $x\in S$ and $\max\{r_+(x),r_-(x)\}>0$, then $r_+(x)=r_-(x)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) If $S$ is bounded above, then $x=\max S$ exists and $\mu((x,\infty))=0$. Lemma~\ref{lem:contact}, applied for every $t>0$, gives $\mu((-\infty,x))=0$, so $\mu=\mu(\{x\})\delta_x$, and $\mu(\{x\})>0$ because $\mu\ne0$. The other case is the mirror image.
+
+(ii) Suppose $r_+(x)>0$. If $0<bt<r_+(x)$, then $\mu((x,x+bt])=0$, so $\mu((x-bt,x))=0$ by Lemma~\ref{lem:contact}, that is, $(x-bt,x)\cap S=\emptyset$ and $r_-(x)\ge bt$. Letting $bt\uparrow r_+(x)$ gives $r_-(x)\ge r_+(x)>0$. The mirror argument, now available because $r_-(x)>0$, gives $r_+(x)\ge r_-(x)$. The case $r_-(x)>0$ is symmetric.
+\end{proof}
+
+\begin{proposition}[a gap forces a progression]\label{prop:gap}
+If $S$ is unbounded above and below and $S\ne\R$, then $S=a+\ell\Z$ for some $a\in\R$ and $\ell>0$, and $\mu=\sum_{n\in\Z}w_n\delta_{a+n\ell}$ with $w_n>0$ and $w_{n+2}=w_n$ for all $n$.
+\end{proposition}
+
+\begin{proof}
+Let $(a,a')$ be a connected component of the non-empty open set $\R\setminus S$. Since $S$ is unbounded on both sides, $-\infty<a<a'<\infty$ and $a,a'\in S$. Put $\ell=a'-a$ and $x_n=a+n\ell$. We show by induction that $x_n\in S$ and $(x_n,x_{n+1})\cap S=\emptyset$ for every $n\in\Z$; for $n=0$ this is the choice of $(a,a')$. If $x_n,x_{n+1}\in S$ and $(x_n,x_{n+1})\cap S=\emptyset$, then $r_-(x_{n+1})=\ell>0$, so $r_+(x_{n+1})=\ell$ by Corollary~\ref{cor:contact}(ii); hence $x_{n+2}\in S$ and $(x_{n+1},x_{n+2})\cap S=\emptyset$. Similarly $r_+(x_n)=\ell$ gives $r_-(x_n)=\ell$, hence $x_{n-1}\in S$ and $(x_{n-1},x_n)\cap S=\emptyset$. Thus $S=a+\ell\Z$. Each $x_n$ is isolated in $S$, so $w_n=\mu(\{x_n\})>0$ and $\mu=\sum_nw_n\delta_{x_n}$. Finally fix $m$ and $t$ with $\ell<bt<2\ell$. The only points of $S\setminus\{x_m\}$ in $\bar B(x_m,bt)$ are $x_{m\pm1}$, so
+\[
+0=H_\mu(x_m,t)=\ell\,\varphi(\ell/t)\,(w_{m-1}-w_{m+1}),
+\]
+and $\varphi(\ell/t)>0$ because $\ell/t<b$. Hence $w_{m-1}=w_{m+1}$ for every $m$.
+\end{proof}
+
+\begin{proposition}[full support]\label{prop:full}
+If $S=\R$, then $\mu=c\,m_1$ with $c=\mu([0,1))\in(0,\infty)$.
+\end{proposition}
+
+\begin{proof}
+Now $H_\mu(z,t)=0$ for every $z\in\R$ and $t>0$. Put $K_t(u)=u\,\varphi(|u|/t)$, so that $H_\mu(x,t)=\int K_t(x-y)\dd\mu(y)$.
+
+\emph{Step 1.} Fix $\chi\in C^1_c(\R)$ and put $g(x)=\int\chi(x-y)\dd\mu(y)$. Since $\mu$ is finite on bounded sets and $\chi$ and $\chi'$ are bounded, uniformly continuous and compactly supported, $g\in C^1(\R)$ and $g'(x)=\int\chi'(x-y)\dd\mu(y)$.
+
+\emph{Step 2.} For fixed $x$ and $t$, the function $(w,y)\mapsto\chi(w)K_t(x-w-y)$ is bounded and vanishes unless $w\in\supp\chi\subset[-M,M]$ and $|y-x|\le M+bt$. By Fubini's theorem,
+\[
+(K_t*g)(x)=\iint\chi(w)K_t(x-w-y)\dd w\dd\mu(y)=\int\chi(w)H_\mu(x-w,t)\dd w=0 .
+\]
+
+\emph{Step 3.} Splitting the integral into $u>0$ and $u<0$,
+\[
+(K_t*g)(x)=\int_0^{bt}u\,\varphi(u/t)\bigl[g(x-u)-g(x+u)\bigr]\dd u .
+\]
+By the mean value theorem, $g(x-u)-g(x+u)=-2ug'(x)+u\,\eps(u)$ with $|\eps(u)|\le2\omega(u)$, where $\omega(u)=\sup_{|\xi-x|\le u}|g'(\xi)-g'(x)|\to0$ as $u\to0$. Put $I=\int_0^bv^2\varphi(v)\dd v$, which is positive; then $\int_0^{bt}u^2\varphi(u/t)\dd u=t^3I$, and Step 2 gives
+\[
+0=-2g'(x)\,t^3I+E_t,\qquad|E_t|\le2\omega(bt)\,t^3I .
+\]
+Dividing by $t^3I$ and letting $t\to0$ gives $g'(x)=0$. So $g$ is constant.
+
+\emph{Step 4.} Thus $\int\chi(x-y)\dd\mu(y)$ does not depend on $x$, for every $\chi\in C^1_c(\R)$. With $\psi(u)=\chi(-u)$ this says that $\int\psi(y-x)\dd\mu(y)=\int\psi\dd\mu$ for all $\psi\in C^1_c(\R)$ and $x\in\R$, and by uniform approximation with supports in a fixed compact set also for all $\psi\in C_c(\R)$. By the uniqueness part of the Riesz representation theorem, $\mu(B+x)=\mu(B)$ for all Borel sets $B$ and $x\in\R$. Put $c=\mu([0,1))<\infty$. Additivity and invariance give $\mu([0,1/q))=c/q$, hence $\mu([p/q,p'/q))=(p'-p)c/q$ for integers $p<p'$ and $q\ge1$. So $\mu$ and $c\,m_1$ agree on the intervals with rational end points, and therefore $\mu=c\,m_1$. Finally $c>0$ since $\mu\ne0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:A}}]
+Let $\mu\ne0$ be $\varphi$-symmetric. If $S$ is bounded on at least one side, $\mu=c\,\delta_p$ by Corollary~\ref{cor:contact}(i). If $S$ is unbounded on both sides and $S\ne\R$, Proposition~\ref{prop:gap} gives (iii). If $S=\R$, Proposition~\ref{prop:full} gives (ii). Conversely, the measures (i)--(iii) are $\varphi$-symmetric, and in fact symmetric and $\varphi$-symmetric for every bounded Borel $\varphi$ with bounded support. For (i) this is trivial. For (ii), $H_\mu(x,t)=c\int u\,\varphi(|u|/t)\dd u=0$, since the integrand is odd and integrable. For (iii) and $x=p+mh$,
+\[
+H_\mu(x,t)=\sum_{j\ge1}jh\,\varphi(jh/t)\,(w_{m-j}-w_{m+j})=0,
+\]
+a finite sum whose terms vanish because $m-j$ and $m+j$ have the same parity.
+\end{proof}
+
+\begin{lemma}\label{lem:J1}
+The members of $\cJ_1$ with $0$ in their support are exactly the measures of the list of Theorem~\textup{\ref{thm:A}} with $0$ in their support.
+\end{lemma}
+
+\begin{proof}
+Let $\mu=\sum_{e\in E}f(e)\cH^k|_{V+e}\in\cJ_1$ with $0\in\supp\mu$, so $f(0)>0$ by Lemma~\ref{lem:JNTform}(b). If $k=1$, then $V=\R$ and $E=E\cap V=\{0\}$, so $\mu=f(0)\,m_1$. Let $k=0$, so $\mu=\sum_{e\in E}f(e)\delta_e$. If $E=\{0\}$, then $\mu=f(0)\delta_0$. Otherwise $-e=2\cdot0-e\in E$ for $e\in E$, so $E\cap(0,\infty)\ne\emptyset$, and $h=\min E\cap(0,\infty)$ exists because $E$ is uniformly discrete. By Lemma~\ref{lem:JNTform}(a), $E+2h\Z\subset E$, so $E\supset2h\Z\cup(h+2h\Z)=h\Z$. If $e\in E\setminus h\Z$, then translating by a multiple of $2h$ and, if necessary, reflecting about $h$ gives a point of $E$ in $(0,h)$, which contradicts the choice of $h$. So $E=h\Z$. The symmetry of $f$ with $x=nh$ and $y=(n+1)h$ gives $f(nh)=f((n+2)h)$. Hence $\mu=\sum_nf(nh)\delta_{nh}$ is of the form (iii) with step $h$ if $f(h)>0$, and of the form (iii) with step $2h$ and constant weights if $f(h)=0$. Conversely, $c\,\delta_0$ and $c\,m_1$ belong to $\cJ_1$ (with $E=\{0\}$ and $V=\{0\}$, respectively $V=\R$), and a measure (iii) with $0$ in its support is $\sum_nw_n\delta_{nh}$ after re-indexing, which belongs to $\cJ_1$ with $V=\{0\}$, $E=h\Z$ and $f(nh)=w_n$; this $f$ is symmetric because $2m-n\equiv n\pmod2$.
+\end{proof}
+
+\begin{corollary}\label{cor:Q1}
+Let $\varphi\in\fF$. A measure $\mu$ on $\R$ with $0\in\supp\mu$ is $\varphi$-symmetric if and only if $\mu\in\cJ_1$. In particular, Question~\textup{\ref{q:JNT}} has a positive answer for $d=1$.
+\end{corollary}
+
+\begin{proof}
+Combine Theorem~\ref{thm:A} with Lemma~\ref{lem:J1}.
+\end{proof}
+
+Since $f$ may vanish, the restriction to measures with $0$ in their support is needed on both sides: $\cJ_1$ contains the zero measure and $\sum_{n\text{ odd}}\delta_n$ (with $E=\Z$ and $f=\one_{2\Z+1}$), whose support does not contain $0$, while $\delta_1$ is $\varphi$-symmetric but does not belong to $\cJ_1$.
+
+\begin{corollary}\label{cor:hyperplane}
+Let $d\ge2$, $\varphi\in\fF$, let $V$ be a hyperplane through $0$, and let $\nu$ be a measure on the line $V^\perp$. If $\mu=\nu\otimes\cH^{d-1}|_V$ is $\varphi$-symmetric and $0\in\supp\mu$, then $\mu\in\cJ_d$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:product}, $\nu$ is $\tilde\varphi$-symmetric on $V^\perp$ with $\tilde\varphi\in\fF$, and $0\in\supp\nu$. Let $e$ be a unit vector spanning $V^\perp$. By Theorem~\ref{thm:A}, $\nu$ is $c\,\delta_0$, or $c\,\cH^1|_{V^\perp}$, or $\sum_nw_n\delta_{nhe}$ with $w_{n+2}=w_n>0$. Correspondingly $\mu$ is $c\,\cH^{d-1}|_V$, or $c\,m_d$, or $\sum_nw_n\cH^{d-1}|_{V+nhe}$, which belongs to $\cJ_d$ with $E=\{0\}$ (and $k=d-1$), $E=\{0\}$ (and $k=d$), and $E=h\Z e$ (and $k=d-1$), respectively.
+\end{proof}
+
+\begin{remark}[which scales are used]\label{rem:scales}
+The proof of Theorem~\ref{thm:A} uses all $t>0$ in Corollary~\ref{cor:contact}(i), the scales with $bt<r_+(x)$ in Corollary~\ref{cor:contact}(ii), the scales with $\ell<bt<2\ell$ in Proposition~\ref{prop:gap}, and $t\to0$ in Proposition~\ref{prop:full}. Small scales alone do not suffice: if $T>0$ and the points of a set $S\subset\R$ have mutual distances larger than $bT$, then every measure $\sum_{s\in S}w_s\delta_s$ satisfies $H_\mu(x,t)=0$ for all $x\in S$ and $t\in(0,T]$, because $\bar B(x,bt)\cap S=\{x\}$; an example is $\delta_0+2\delta_{2bT}$, which is not in the list of Theorem~\ref{thm:A}. Whether large scales alone suffice is Problem~\ref{prob:large}. Corollary~\ref{cor:contact}(i) holds under the large-scale hypothesis, since its proof uses arbitrarily large $t$.
+\end{remark}
+
