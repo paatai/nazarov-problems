@@ -1,0 +1,50 @@
+(1) ring values, closed-form residues, 40 digits
+  N=  2: B(1) =                 -0.5  1-H_N =                 -0.5  |diff| = 2.07e-43;  |B(0) - (1/N - 1/(N-1))| = 4.13e-43
+  N=  3: B(1) =   -0.833333333333333  1-H_N =   -0.833333333333333  |diff| = 3.16e-41;  |B(0) - (1/N - 1/(N-1))| = 1.03e-41
+  N=  7: B(1) =    -1.59285714285714  1-H_N =    -1.59285714285714  |diff| = 7.81e-41;  |B(0) - (1/N - 1/(N-1))| = 5.88e-41
+  N= 11: B(1) =    -2.01987734487734  1-H_N =    -2.01987734487734  |diff| = 1.05e-40;  |B(0) - (1/N - 1/(N-1))| = 4.47e-41
+  N= 25: B(1) =    -2.81595817775351  1-H_N =    -2.81595817775351  |diff| = 1.59e-40;  |B(0) - (1/N - 1/(N-1))| = 5.46e-41
+  N= 50: B(1) =    -3.49920533832943  1-H_N =    -3.49920533832943  |diff| = 6.53e-40;  |B(0) - (1/N - 1/(N-1))| = 3.09e-41
+  N=100: B(1) =    -4.18737751763962  1-H_N =    -4.18737751763962  |diff| = 5.74e-40;  |B(0) - (1/N - 1/(N-1))| = 1.57e-40
+  N=200: B(1) =    -4.87803094812144  1-H_N =    -4.87803094812144  |diff| = 5.89e-39;  |B(0) - (1/N - 1/(N-1))| = 8.21e-41
+  N=400: B(1) =    -5.56992969117651  1-H_N =    -5.56992969117651  |diff| = 2.04e-38;  |B(0) - (1/N - 1/(N-1))| = 3.74e-40
+  max deviations: 2.04e-38, 3.74e-40
+
+(2) direct p.v. quadrature (nested adaptive, polar about z0) vs residue formula
+  G_4, z0=1.0, D(0.25-0.15i, 2.3): quadrature -1.083333333-3.7e-16i  exact -1.083333333  |diff| = 4.3e-16
+  G_4, z0=0.0, D(0.25-0.15i, 2.3): quadrature -0.083333333-2.5e-16i  exact -0.083333333  |diff| = 8.7e-16
+  G_7, z0=1.0, D(0.25-0.15i, 2.3): quadrature -1.592857143-8.0e-17i  exact -1.592857143  |diff| = 8.0e-17
+  G_7, z0=0.0, D(0.25-0.15i, 2.3): quadrature -0.023809524-5.0e-16i  exact -0.023809524  |diff| = 5.9e-16
+  control G_5, z0=1, D(1, 0.9) (zeros e^(+-2pi i/5) inside, e^(+-4pi i/5) outside): -0.970766-4.9e-16i  (Section 9(b): -0.9708; 1-H_5 = -1.283333)
+  z0 double zero              : quadrature +0.032278893+0.094095576i  formula +0.032278893+0.094095576i  |diff| = 3.6e-12
+  double zero away from z0    : quadrature +0.733656468-0.165732297i  formula +0.733656468-0.165732297i  |diff| = 2.5e-16
+  simple zeros, z0 near a zero: quadrature +0.758755994+0.272759124i  formula +0.758755994+0.272759124i  |diff| = 1.3e-15
+
+(3) Remark 5.2 in exact arithmetic
+  N=0 M=2 a=1/2 + I: formula - closed form = 0
+  N=2 M=3 a=-3/4 + I/3: formula - closed form = 0
+  N=4 M=1 a=2 - I: formula - closed form = 0
+  N=1 M=5 a=1/7 + I/3: formula - closed form = 0
+
+(4) (S6), left Mori inequality, radial stretch h(z) = z|z|^(K-1), z1 = 1/2, z2 = -1/2
+  K=1.5: |h(z1)-h(z2)| = 0.707107;  (1/16)|z1-z2|^K = 0.062500 (holds);  16^(-K)|z1-z2|^K = 1.56e-02 (holds)
+  K=2: |h(z1)-h(z2)| = 0.500000;  (1/16)|z1-z2|^K = 0.062500 (holds);  16^(-K)|z1-z2|^K = 3.91e-03 (holds)
+  K=4: |h(z1)-h(z2)| = 0.125000;  (1/16)|z1-z2|^K = 0.062500 (holds);  16^(-K)|z1-z2|^K = 1.53e-05 (holds)
+  K=5: |h(z1)-h(z2)| = 0.062500;  (1/16)|z1-z2|^K = 0.062500 (holds);  16^(-K)|z1-z2|^K = 9.54e-07 (holds)
+  K=6: |h(z1)-h(z2)| = 0.031250;  (1/16)|z1-z2|^K = 0.062500 (FAILS);  16^(-K)|z1-z2|^K = 5.96e-08 (holds)
+  K=8: |h(z1)-h(z2)| = 0.007812;  (1/16)|z1-z2|^K = 0.062500 (FAILS);  16^(-K)|z1-z2|^K = 2.33e-10 (holds)
+  K=6, z=(0.3+0.4j): |mu| = 0.714286  ((K-1)/(K+1) = 0.714286)
+  K=6, z=(-0.2+0.1j): |mu| = 0.714286  ((K-1)/(K+1) = 0.714286)
+
+(5) Lemma 7.2: max over t in [0,T] of |E_j(t)-1| / bound and |E_j'(t)| / bound
+  worst ratio (must be <= 1): 0.9876
+
+(6) Theorem D(iii) and Remark 3.3(b)
+  max |kappa(1+conj c) - (1-c)| = 4.0e-14;  disagreements between (a) and |kappa| <= k: 0
+  max of |1-c| - k|1+c| with c = phi^2 + delta, |delta| <= eps, k = (k_phi+eps)/(1-eps): -1.246e-03 (must be <= 0)
+
+(7) Proposition E(a), n = 200, |b| = 0.95
+  angle map at 1e5 random angles: min Theta' = 0.0256 > 0; max relative |Theta' - (1-|w|^2)/|1+w|^2| / Theta' = 3.6e-06
+  ratios on 2e5 random pairs in [0.0257, 38.4169]  vs [1/L_b, L_b] = [0.0256, 39.0000]
+
+runtime 43.6 s

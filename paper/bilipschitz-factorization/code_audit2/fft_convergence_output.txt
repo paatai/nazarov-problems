@@ -1,0 +1,5 @@
+N=16 cutoff A n=1024: D(+0.6) = -1.29929 (57 iterations);  D(-0.6) = +1.58134 (57 iterations)   [table at 2048^2: -1.286, +1.579]
+N=16 cutoff A n=2048: D(+0.6) = -1.28606 (57 iterations);  D(-0.6) = +1.57920 (57 iterations)   [table at 2048^2: -1.286, +1.579]
+N=16 cutoff A n=4096: D(+0.6) = -1.28612 (58 iterations);  D(-0.6) = +1.57949 (58 iterations)   [table at 2048^2: -1.286, +1.579]
+
+runtime 73.4 s

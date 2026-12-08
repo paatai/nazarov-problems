@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 14:32 PT (= 22:32 UTC; hour ~67 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 14:34 PT (= 22:34 UTC; hour ~67 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -450,6 +450,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   local scale factor). **VERIFIED → N082 PARTIAL (modest)** (12:38 PT; AUDIT.md). Recorded 12:34 PT (a316000); README rebuilt (54 repo
   partials). Paper drafted (13:52 PT; 14 pp.; md5 57bb93b9… / 74c974fa…; commit c57f9973); paper audit 2 (bc-349a2815…) running; paper audit 1
   (bc-09c2ef83…) stopped by a content filter at 14:16 PT after writing only a stub; relaunched as a fresh agent (bc-79a7d678…).
+  Paper audit 2 (14:34 PT; AUDIT_paper_2.md): PASS WITH FIXES, 2 required: (S6) lower Mori bound with 1/16 false for K > 5 → 16^{−K} (unused in
+  proofs); the condition ‖q‖ < ε₀ in (1.1) excludes most of the range of Theorem A and Proposition F → one added sentence. All main results re-derived.
 - spherical-harmonic-components (P067-Q14 / N089): limsup n^{-2} max N(g) for nodal components of spherical harmonics (known [1/4, 0.691−δ]).
   Constructor A done (11:50 PT; unaudited; commit 7d33e95, constructor_A.md md5 58db3c21…): Prop 1 (N lower semicontinuous; max N = max over
   nonsingular g of D − 1), Prop 2 (resolution formula), Thm 3 (g near Y_{n,m} has N ≤ m(n−m+1): the EJN count is exactly optimal near separable
