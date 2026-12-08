@@ -182,4 +182,29 @@ from timing lines.
 
 ## Audits
 
-- (none yet) Status: awaiting two independent paper audits.
+- 2026-12-08 10:05 PT: paper audit 1 finished (`AUDIT_paper_1.md`, on main.tex md5 d7664c69…,
+  main.pdf md5 486e39e7…): **PASS WITH FIXES**. No mathematical error; every proof checked line by
+  line, including the re-derived constants; F1-F8 applied; quotation, credits, bibliography, author
+  line, acknowledgment and build correct. Required:
+  - Fix 1: label Remark 3.1 as a sketch (title, first sentence, and "sketched in" at l. 109);
+  - Fix 2: the last sentence of Section 6 must say that no linear-program run shows the limit.
+
+  Recommended (optional): R1 (round count in Remark 3.1), R2 (wording in Remark 5.2), R3 (n range of
+  the Step 2(a) check).
+- 2026-12-08 10:11 PT: paper audit 2 finished (`AUDIT_paper_2.md`, same version): **PASS WITH
+  FIXES**. No mathematical error; every displayed inequality re-derived; independent numerics in
+  `code_audit2/` reproduce Section 6. Required:
+  - R1: neutral reference to the author of [Ta] at l. 151;
+  - R2: the cusp question is open only for alpha >= 1 with 2 alpha not in 2N (abstract l. 53,
+    l. 144).
+
+  Optional: O1 (abstract: [1/8, 7/8] in place of "near 1/2"), O2 (normalization of the Step 4 margins
+  in Section 6). It also noted, for this file, "the cusp for alpha >= 1", "in his counting" and the
+  source of the [DL] chapter check; all three are corrected above.
+- 2026-12-08 10:15 PT: revision 1 applied (`REVISIONS.md`).
+  - Applied with the auditors' exact texts: all required fixes (audit 1 Fixes 1-2; audit 2 R1, R2)
+    and the optional pure-wording fixes (audit 1 R2, R3; audit 2 O1, O2).
+  - Declined: audit 1 R1, which adds an argument to Remark 3.1 rather than rewording it.
+  - No statement, proof or constant changed.
+  - Clean four-pass build: main.tex md5 9ea6c89d…, main.pdf md5 6412808d…, 18 pages.
+  - Status: awaiting confirmation of revision 1 by both paper auditors.

@@ -250,3 +250,29 @@ verified line by line. The framing, credits, bibliography, author line, acknowle
 
 Required are the three wording fixes F1 (§1.2, the "nice" sentence), F2 (Remark 4.4(a), pairwise distinct weights)
 and F3 (paragraph after Corollary E, a common bound for countable lists), with the exact replacement texts in §9.
+
+## Re-review of revision 1
+
+Reviewed: revision 1, `main.tex` md5 e35809192222fc94b2c5cf9d10759adf, `main.pdf` md5 3df94d5b95085339465a25632bf15b59,
+20 pp. It was compared with the audited draft (commit ce28f89, `main.tex` md5 690cad7f…). I read `REVISIONS.md`;
+`AUDIT_paper_2.md` was not read. Sections 1–11 above are unchanged. Before this appendix the file had md5
+45b7ba058df2feec6d800272d92205f6, the value cited in STATUS.md and REVISIONS.md.
+
+- Diff: `git diff ce28f89 -- paper/reflectionless-products/main.tex` changes exactly three lines: l. 78 (§1.2), l. 186
+  (paragraph after Corollary E) and l. 573 (Remark 4.4(a)). The file has 836 lines before and after.
+- Fixes: I applied the three replacement texts of §9 (F1, F2, F3) verbatim to the ce28f89 file. Each old text occurs
+  exactly once there, and the result is the revised `main.tex` byte for byte. So F1–F3 are applied exactly, and nothing
+  else in `main.tex` changed: statements, proofs, constants, numbering, bibliography, author line and acknowledgment line
+  are untouched. The committed PDF text shows the three new passages and none of the replaced ones.
+- Other files: `code/` is unchanged since ce28f89. The other changed or added files are `main.pdf`, `STATUS.md`,
+  `REVISIONS.md`, the two audit records and their scratch directories.
+- Build: `main.tex` was copied alone to a fresh /tmp directory and built with four pdflatex passes, each with exit code 0.
+  The final log has no warnings, no undefined references or citations, and no over- or underfull boxes; the output has
+  20 pages. PDF metadata: Title = paper title, Author "Curated by Paata Ivanisvili", Creator and Producer empty. The
+  rebuilt PDF has the same size as the committed `main.pdf` (483879 bytes). It is byte-identical after masking
+  /CreationDate, /ModDate and /ID, and the pdftotext output is identical.
+- Checksums: the md5 values of `main.tex` and `main.pdf` equal those in STATUS.md (l. 41) and REVISIONS.md.
+- REVISIONS.md describes the changes accurately. The optional remarks of §10 were not applied, which is appropriate for a
+  revision restricted to required fixes; none of them is needed for correctness.
+
+**Verdict: PASS.**

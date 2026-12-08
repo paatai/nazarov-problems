@@ -59,23 +59,33 @@ For every such law of $\omega_0$ there is $\delta>0$ such that, for all $n$ larg
 \end{itemize}
 
 \section{Our progress}
-claimed, audit pending. Nothing below has been audited, and none of it is claimed as proved.
+verified (passed hostile audit and blind reconstruction) --- partial result.
 
 \begin{quote}
-\textbf{Claimed partial results} (first-pass notes, unaudited). A turn $x=\pi_i$ of $\pi\in\mathrm{SAW}_n$ is \emph{free} if
-$x^*=\pi_{i-1}+\pi_{i+1}-\pi_i\notin\pi$. If $\pi$ is maximal, replacing $x$ by $x^*$ gives another path in $\mathrm{SAW}_n$, so
-$\omega_x\ge\omega_{x^*}$; a free turn is a \emph{bifurcation} if $\omega_x=\omega_{x^*}$.
-\begin{itemize}
-\item[(i)] \emph{The steps of \cite{DKNPS} that do not use directedness transfer.} For large $n$, except with probability $e^{-\kappa_0n}$,
-every maximal self-avoiding path has at least $\kappa_0n$ turns; a maximal path with $k$ bifurcations gives
-$|\Pi^{(n)}_{\max}|\ge2^{\lceil k/(2d+1)\rceil}$; the multi-valued map principle and the counting lemma (Lemmas~6 and~8 of \cite{DKNPS}), and
-the reduction of the near-saturated case to the saturated case (Lemma~10 there), carry over.
-\item[(ii)] \emph{Reduction for a dominant top value in $d=2$.} Call a site $x$ open if $\omega_x=\max\Theta$, and a path open if all its
-sites are open. If $d=2$ and $\P(\omega_0=\max\Theta)\ge0.99$, the conjecture is equivalent to the site-percolation statement (Sat): there is
-$\delta>0$ such that for all large $n$
+\textbf{Answer (partial): a weak form of the conjecture in $d=2$ for laws whose top value has probability at least $0.99$, and, in every dimension, a reduction to a statement about site percolation whenever the top value percolates; the exponential count is not proved for any law.} In this section $n$ counts steps, as in the audit record: a \emph{walk of $n$ steps} is an element of $\mathrm{SAW}_{n+1}$, and we write $\Pi_n=\Pi^{(n+1)}_{\max}$ and $M_n=\max_{\pi\in\mathrm{SAW}_{n+1}}W_\pi$; the shift by one is immaterial for the conjecture. Assume that $\omega_0$ is not a.s.\ constant and let $\Theta$ be its support. An affine change $\omega\mapsto a\omega+b$ with $a>0$ does not change $\Pi_n$, so we normalise $\min\Theta=0$ and $\max\Theta=1$, and put $q=\P(\omega_0=1)\in(0,1)$ and $c_\Theta=1-\max(\Theta\setminus\{1\})$. A site $x$ is \emph{open} if $\omega_x=1$, so the open sites form Bernoulli site percolation with parameter $q$, and $\theta_d(q)$ is the probability that $0$ lies in an infinite open cluster. Let $N_n$ be the number of \emph{open} walks of $n$ steps (all $n+1$ sites open). Then $M_n\le n+1$, with equality if and only if $N_n\ge1$, and in that case $\Pi_n$ is the set of open walks. So the conjecture implies
 \[
-\P\bigl(\text{some path in }\mathrm{SAW}_n\text{ is open, but at most }2^{\delta n}\text{ of them are}\bigr)\le e^{-\delta n}.
+\text{(Sat)}\qquad\text{there is }\delta>0\text{ such that }\P\bigl(1\le N_n\le2^{\delta n}\bigr)\le e^{-\delta n}\text{ for all large }n,
 \]
+a statement about site percolation that depends only on $d$ and $q$. A turn $x=\pi_i$ of a walk $\pi$ is \emph{free} if $x^*=\pi_{i-1}+\pi_{i+1}-\pi_i\notin\pi$. Replacing $x$ by $x^*$ then gives another walk, so $\omega_x\ge\omega_{x^*}$ if $\pi$ is maximal; the free turn is a \emph{bifurcation} if $\omega_x=\omega_{x^*}$.
+\begin{itemize}
+\item[(1)] \emph{Weak form of the conjecture in $d=2$.} Let $d=2$ and $q\ge0.99$, and put $t_n=c_\Theta\sqrt n/\ln n$. For all large $n$,
+\[
+\P\bigl(|\Pi_n|\le2^{t_n}\bigr)\le e^{-3t_n}.
+\]
+The conjecture asks for $2^{\delta n}$ maximal walks with failure probability $e^{-\delta n}$.
+\item[(2)] \emph{The unconfined case} ($d=2$, $0.99\le q<1$). Let $B_R=\{z:\|z\|_\infty\le R\}$, and write $0\leftrightarrow\partial B_R$ if an open path joins $0$ to a site $z$ with $\|z\|_\infty=R$. There are $\delta_1>0$ and $n_1$ such that, for all $n\ge n_1$,
+\[
+\P\bigl(0\leftrightarrow\partial B_{\lfloor n/136\rfloor},\ N_n\le2^{\delta_1n}\bigr)\le e^{-\delta_1n},
+\]
+and $1/136$ may be replaced by any fixed positive fraction. So (Sat) holds on the event that $0$ is joined to distance $n/136$ by an open path.
+\item[(3)] \emph{(Sat) with a stretched-exponential rate; the confined case} ($d=2$, $0.99\le q<1$). For all large $n$, $\P(1\le N_n\le2^{\delta_1n})\le e^{-2\sqrt n}$. The remaining event is that $0$ lies in a finite open cluster with more than $n$ sites, which has probability at most $e^{-3\sqrt n}$ for large $n$. Moreover, (Sat) follows from the same statement for walks confined to fat enclosed regions: there are $\delta_F>0$ and $n_F$ such that $\P(1\le N^{I(\Gamma)}_n\le2^{\delta_Fn})\le e^{-\delta_Fn}$ for all $n\ge n_F$ and all $\Gamma$ as follows. Here $\Gamma\subset B_{\lfloor n/136\rfloor}$ is a $*$-connected set surrounding $0$ with $2\sqrt{n+1}\le|\Gamma|\le\eta n$ (any fixed $\eta>0$), $I(\Gamma)$ is the component of $0$ in $\Z^2\setminus\Gamma$, and $N^{I(\Gamma)}_n$ is the number of open walks of $n$ steps inside $I(\Gamma)$.
+\item[(4)] \emph{Reduction when the top value percolates} (any $d\ge2$). For all $n\ge1$ and $m\ge1$,
+\[
+\P(M_n\le n+1-m)\le\bigl(1-\theta_d(q)\bigr)^{m-1},
+\]
+and for $d=2$, $q\ge0.99$, also $\P(M_n\le n+1-m)\le40^{-(m-1)}$. Consequently, if $\theta_d(q)>0$, for instance if $q>p_c^{\mathrm{site}}(\Z^d)$, the conjecture holds for the law of $\omega_0$ if and only if (Sat) holds; in particular, it depends on the law only through $q$.
+\item[(5)] \emph{The steps of \cite{DKNPS} that do not use directedness carry over} (any $d\ge2$ and finite $\Theta$). There is $\kappa_0>0$ such that, except with probability $e^{-\kappa_0n}$, every maximal walk of $n$ steps has at least $\kappa_0n$ turns. A maximal walk with $k$ bifurcations gives $|\Pi_n|\ge2^{\lceil k/(2d+1)\rceil}$. The multi-valued map principle and the counting lemma (Lemmas~6 and~8 of \cite{DKNPS}) hold for maps that modify walks locally. Finally, (Sat) implies the near-saturated case (Lemma~10 there): there is $\delta_2>0$ with $\P(M_n>(1-\delta_2)n,\ |\Pi_n|\le2^{\delta_2n})\le e^{-\delta_2n}$ for all large $n$.
+\item[(6)] \emph{Obstructions.} (a) In $d=2$, at least $\varphi^{n-2}$ walks of $n$ steps, $\varphi=\frac{1+\sqrt5}2$, have no free turn, so counting alone cannot produce free turns on maximal walks. (b) The local surgery of \cite{DKNPS} at a free turn can make the walk non-maximal (an explicit configuration with $d=2$, $n=8$). A modified, neutralising surgery of the weights creates maximal walks that are not single switches of maximal walks for the old weights. (c) On the tree of non-backtracking walks (the root has $2d$ children, every other vertex $2d-1$) with i.i.d.\ weights, if $(2d-1)q<1$ then the number of maximal paths of $n$ steps from the root satisfies $\P(|\Pi_n|>2^{\delta n})\to0$ for every $\delta>0$. So a proof must use the unit squares of $\Z^d$.
 \end{itemize}
 \textbf{Open:} the conjecture itself, in every dimension $d\ge2$. The notes reduce it, conditionally and unaudited, to (Sat) and two missing
 lemmas (\S6 of \texttt{constructor\_A.md}, listed below): (ML-A) abundance: away from the near-saturated regime, with probability
