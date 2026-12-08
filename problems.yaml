@@ -1147,13 +1147,12 @@ problems:
   year: 2015
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): no power lower bound, but the reflectionless identity tested with coordinate fields gives an exact matrix virial identity for any part of the measure separated from the rest by an empty annulus; consequently such an isolated cluster of radius r1 inside an empty annulus out to r2 has mass at most a constant times r1^(s+1)/r2 and lies close to an affine plane of dimension floor(s)+1, an empty annulus of ratio G forces the density at some larger scale to exceed G/c times the density inside, and measures supported on lacunary thin spherical shells (natural slow-growth candidates of any growth exponent) cannot be nonzero and reflectionless (new as far as we can tell; short derivations from the virial mechanism of Jaye and Nazarov). A light-annulus lemma would give power growth along a sequence; it holds when the annulus is empty or carries mass below a threshold proportional to the inner density. Open:
-    any power lower bound, along a sequence or for all large R'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the first power lower bound. Every nonzero reflectionless measure for R^s with 1 < s < d−1 satisfies mu(B(0,R)) ≥ c R^b for all large R, for every b < (s−1)/(s+3) when s < 2, every b < 1/5 when s = 2, and an explicit b(s) > 0 when s > 2 (along a sequence of radii every exponent below min((s−1)/2, 1/s) is reached), uniformly after normalising mu(B(0,1)) ≥ 1; the question asks for the exponent s/2 + epsilon, which remains open. Ingredients: the virial identity tested with radial cut-offs placed at radii where a dyadic cut-energy estimate holds, a light-annulus lemma for 1 < s < 2, and a far-cut argument under a slow mass profile (new as far as we can tell; constants astronomical). First pass (also verified): a part of the measure isolated by an empty annulus is light and nearly flat, gaps force density growth, and measures on lacunary thin shells are not reflectionless'
   openness_file: catalog/openness/B_riesz.md
   target: reflectionless-growth
   progress: partial
   result: partial
-  short_title: No long gaps for reflectionless measures of non-integer dimension
+  short_title: Power growth of reflectionless measures of non-integer dimension
   keywords:
   - reflectionless measures
   - Riesz transform

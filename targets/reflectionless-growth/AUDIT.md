@@ -67,3 +67,18 @@ a₁ = log(1+η₀)/log K ≈ 10⁻⁷ by its own route via first-passage radii 
 **Coordinator: for 1 < s < 2, Lemma 2.1, Theorem 4.1 and Theorem 6.2 / Corollary 6.3 VERIFIED (hostile B + blind B1)** — the first power lower bound,
 µ(B(0,R)) ≥ cR^{a₁} for all large R, for 1 < s < 2. Pending blind B2: §7, §8 (all s > 1, better exponents).
 
+## Blind reconstruction B2, level 1 (bc-a8a119e7…, `blind_reconstruction_B2.md`), finished 2026-12-08 08:33 PT — recorded by the coordinator
+All three claims **VALID**, exponents exactly as claimed: K1 (Λ-nice cut lemmas: s = 2 with C = 1153 off a set of measure ≤ L/4, the logarithm attained by a thin
+planar sector; s > 2 order sharp by staggered dense clusters; the same argument proves the s < 2 cut lemma without niceness); K2 (dichotomy for every
+a < min{(s−1)/2, 1/s}; τ, λ explicit — depending only on (s,a) for s < 2, polynomially in log(Λ/D) for s = 2, λ ≍ (Λ/D)^{(2+a)(s−2)/(1−as)} for s > 2); K3
+((a) for every a < a*(s); (b) b = a/(1+s−a): every b < (s−1)/(s+3) for 1 < s < 2, every b < 1/5 for s = 2; for s > 2 the explicit b(s) ≈ 0.025 at s = 2.5,
+0.0105 at s = 3; with µ(B(0,1)) ≥ 1, c depends only on (s, b, Λ) for all R > 1).
+
+## Coordinator's verdict on the second pass (08:33 PT)
+**VERIFIED (hostile audit B + blind reconstructions B1 and B2): the first power lower bound for nonzero reflectionless measures for R^s, every s ∈ (1, d−1)**
+(Corollary 8.3: limsup µ(B(0,R))/R^a > 0 for every a < min{(s−1)/2, 1/s}; µ(B(0,R)) ≥ cR^b for all large R with every b < (s−1)/(s+3) for s < 2, every b < 1/5 at
+s = 2, explicit b(s) > 0 for s > 2; uniform version (U)), together with Lemma 2.1 (cut lemma), Theorem 4.1 (Light Annulus Lemma for 1 < s < 2, resolving the
+first-pass conjecture LAL in that range), Theorems 5.1, 6.2, Corollary 6.3, §7 (Λ-nice cut lemmas, sharp), Proposition 8.1, Theorem 8.2. Fixes: the cosmetic fixes
+of hostile B. Question 10.4 as stated (exponent s/2 + ε) remains open (the method stops at min{(s−1)/2, 1/s}). N055 stays PARTIAL (much stronger). Paper version 2:
+make Corollary 8.3 the headline.
+

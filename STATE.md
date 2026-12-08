@@ -315,7 +315,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Problem sheet N055 to sync (batch with N059/N191 when verified).
   Constructor B (07:59 PT; unaudited): LAL for 1 < s < 2; **first power lower bound: (P_b), (U) for every s > 1** (b < (s−1)/(s+3), s < 2; < 1/5 at s = 2;
   b(s) > 0 for s > 2). Hostile B (08:23 PT): no gap (cosmetic fixes), power bound new AFAWCT. Blind B1 (bc-bc39f16d…), blind B2 (bc-a8a119e7…):
-  running. Blind B1 (08:24 PT): J1–J3 VALID ⇒ the 1 < s < 2 power bound VERIFIED. Paper v2 writer (bc-fa3f053b…) running (all-s part pending blind B2). If verified → paper version 2.
+  running. Blind B1 (08:24 PT): J1–J3 VALID ⇒ the 1 < s < 2 power bound VERIFIED. Blind B2 (08:33 PT): K1–K3 VALID
+  (exponents as claimed) ⇒ **power lower bound for every s > 1 VERIFIED**. Paper v2 writer (bc-fa3f053b…) running (headline: Cor. 8.3). If verified → paper version 2.
 - homogeneous-czo-wolff (P108-Q2 / N056): first pass done (04:53 PT; unaudited): not solved; structural lemmas + no-go facts; RH_hom ⇒ 𝕎_p
   [conditional]; missing lemma ML and base case BC. No claim worth auditing (nothing answers Q2 or a sub-case); **target paused**.
 - packing-cantor-sums (P058-Q4 / N191): constructor A done (05:13 PT; unaudited): Theorem A — P^s(C_a + C_b) > 0 for a.e. pair (d_a + d_b < 1);

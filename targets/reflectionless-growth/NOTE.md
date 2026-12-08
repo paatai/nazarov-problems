@@ -1,4 +1,4 @@
-STATUS (2026-12-08 05:19 PT): constructor A VERIFIED (hostile audit + blind reconstruction, fixes F1–F5): virial identity for isolated clusters, isolated clusters are light and nearly (⌊s⌋+1)-flat, empty annuli force density growth, lacunary thin shells are rigid; LAL ⇒ growth along a sequence (exponent ≤ 1/2) [conditional]. No power lower bound; N055 PARTIAL (modest). Constructor B on LAL running.
+STATUS (2026-12-08 08:33 PT): second pass VERIFIED (hostile B + blind B1 + blind B2): first power lower bound µ(B(0,R)) ≥ cR^b for all large R and every s ∈ (1, d−1) (b < (s−1)/(s+3) for s < 2, b < 1/5 at s = 2, explicit for s > 2; along sequences every a < min{(s−1)/2, 1/s}); Light Annulus Lemma for 1 < s < 2. First pass: isolated clusters, gaps, lacunary shells. Question 10.4 (exponent s/2 + ε) open. N055 PARTIAL.
 
 # NOTE — reflectionless-growth (P104-Q3 / N055)
 
