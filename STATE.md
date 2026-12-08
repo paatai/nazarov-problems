@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 12:18 PT (= 20:18 UTC; hour ~64 of 135). Checkpoint 11:30 PT: nothing stalled.
+Last updated: 2026-12-08 12:22 PT (= 20:22 UTC; hour ~64 of 135). Checkpoint 11:30 PT: nothing stalled.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -404,7 +404,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   H1–H5 all VALID, with better constants: APs C = (9/8)^{1/4} ≈ 1.030 (Verblunsky coefficients −cos(3δ/4)); separated as claimed; lattice C = 1;
   limits valid (ODE parametrisation + weak compactness); clusters with gaps g ≥ 8n_*² (van der Corput; no Bessel bound needed). Hostile (12:12 PT):
   no fatal error; fixes F1–F5 minor; Thm 6.3 and 6.3′ unconditional (Landau 2000; Watson §13.74 (1)); Thm 5.1 NEW AFAWCT (Lemmas 5.2–5.3 classical
-  Geronimus; Lemma 5.4 not in the literature); Thm 4.3 = the source's separated case. **VERIFIED → N187 PARTIAL** (12:16 PT; AUDIT.md). Paper next.
+  Geronimus; Lemma 5.4 not in the literature); Thm 4.3 = the source's separated case. **VERIFIED → N187 PARTIAL** (12:16 PT; AUDIT.md). Recorded
+  12:14 PT (9506559); README rebuilt (52 repo partials). Paper writer (paper/bounded-onb-exponentials; bc-549f311b…) running.
 - boundary-doubling-lipschitz (P132-Q1 / N099; STILL OPEN for d ≥ 3; tractability medium-low): constructor A done (11:19 PT; unaudited; commit a072d88):
   Thm A (d = 2, any L), Thm B (vertex monotonicity for exact cones, any d), Thm C (polyhedral Lipschitz graphs, any d, any L: S(h) < ∞), Thm D
   (LMNN Lemma 4 at one scale, N(ρ) ≤ (1+84τ)N(2ρ); uniformly Dini-flat ⇒ bounded; explicit growth for C¹ moduli), Thm E (cones with Dini-flat
@@ -426,7 +427,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   commit 0b78445): forced phase of every admissible h (Thm 1); NPS map not C¹ at critical points where φ ≠ 1 (Cor 2.3); exact bi-Lipschitz models
   (one critical point of any order, plane waves; Thm 3, Prop 3.4); residue formula, B(conj(G_N)/G_N)(1) = 1 − H_N (ring with a gap); constant-
   amplitude maps not uniformly bi-Lipschitz (Thm 5); **the NPS map is not uniformly bi-Lipschitz, already for q ≡ λ (Cor 5.1)**. Open: another
-  amplitude choice (Q2-int). Hostile audit (bc-ff80436a…) and blind reconstruction level 1, H1–H5 (bc-cd64635e…) running.
+  amplitude choice (Q2-int). Blind level 1 (12:12 PT): H1–H5 all VALID (H1 as phrased is nearly tautological and needs F ≠ cφ; H5 by a soft
+  blow-up + Runge argument, independent of H4). Hostile audit (bc-ff80436a…) running.
 - spherical-harmonic-components (P067-Q14 / N089): limsup n^{-2} max N(g) for nodal components of spherical harmonics (known [1/4, 0.691−δ]).
   Constructor A done (11:50 PT; unaudited; commit 7d33e95, constructor_A.md md5 58db3c21…): Prop 1 (N lower semicontinuous; max N = max over
   nonsingular g of D − 1), Prop 2 (resolution formula), Thm 3 (g near Y_{n,m} has N ≤ m(n−m+1): the EJN count is exactly optimal near separable
