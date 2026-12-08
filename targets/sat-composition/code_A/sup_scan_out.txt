@@ -1,0 +1,12 @@
+w=1.0: sup_T |phi_w'| = 0.73593
+w=1.1: sup_T |phi_w'| = 0.79994
+w=1.2: sup_T |phi_w'| = 0.86340
+w=1.3: sup_T |phi_w'| = 0.92638
+w=1.4: sup_T |phi_w'| = 0.98892
+w=1.5: sup_T |phi_w'| = 1.05107
+w=1.6: sup_T |phi_w'| = 1.11286
+w=1.7: sup_T |phi_w'| = 1.17432
+w=1.8: sup_T |phi_w'| = 1.23548
+w=1.9: sup_T |phi_w'| = 1.29635
+w=2.0: sup_T |phi_w'| = 1.35697
+crossing sup_T |phi_w'| = 1 at w* = 1.4178

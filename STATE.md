@@ -149,8 +149,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (10:59 PT; 16 pp.; both re-reviews PASS).
 
 ## Fifteenth wave (launched 18:45 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
-- sat-composition (P044-Q2 / N167, SAT composition operators when φ(0) ≠ 0): test/prove "SAT ⟺ β < 1 a.e. on E" with the WAT machinery
-  (bc-a9f8f810…).
+- sat-composition (P044-Q2 / N167, SAT composition operators when φ(0) ≠ 0): constructor A (19:21 PT; unaudited) claims the
+  characterization SAT ⟺ β < 1 a.e. on E, with the limit formula lim‖S^{*n}C_φS^n f‖² = ∫_{E∩O_>}|f∘φ|². Hostile (bc-4a303715…), blind
+  (bc-54f85707…): running.
 - zygmund-exponent (P005-Q4 / N133, optimal exponent β* in the quantitative Zygmund theorem, 1 ≤ β* ≤ 2): a dimension/counting improvement
   in the spirit of rademacher-exponent (bc-f7e157c2…).
 

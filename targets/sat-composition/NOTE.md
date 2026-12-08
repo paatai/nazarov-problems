@@ -1,5 +1,7 @@
-STATUS (2026-12-08 03:05 UTC, note-writer + constructor A; first version, AUDIT PENDING): open in the literature. Constructor A
-is attacking the conjecture "SAT ⟺ β < 1 a.e. on E" (§2). Ledger §6 is preliminary; see `constructor_A.md` for the current state.
+STATUS (2026-12-08 03:20 UTC, note-writer + constructor A; AUDIT PENDING): open in the literature. Constructor A claims a complete
+proof of the §2 conjecture, in `constructor_A.md`. Theorem A proves (★) for every non-rotation φ, and Theorem B shows that for
+φ ≠ id, C_φ is SAT iff β < 1 a.e. on E. No hostile audit or blind reconstruction has been run, so all [proved] tags in §6 are
+unverified. §§1–5 are unchanged; §6 is updated.
 
 # sat-composition — strongly asymptotically Toeplitz composition operators (N167 = P044-Q2)
 
@@ -128,9 +130,32 @@ Heuristic: where φ is smooth on E, ψ^n = e^{in(θ(t)−t)} has local frequency
 - **‖φ′‖_∞ < 1 on all of 𝔻 is a red herring.** Only the angular derivative on E matters.
 - Do not try to prove SAT through the adjoint or through UAT/compactness: UAT ⟺ compact or identity (NS Thm 1.1).
 
-## 6. Claim ledger (preliminary; constructor A in progress)
+## 6. Claim ledger (after constructor A; audit pending)
+
+Numbers A1–A19 match `constructor_A.md` §9, and pointers refer to that file. "[proved]" means a complete written proof exists
+there; it has not been audited. Theorem B uses NS Thm 2.2 (published) and, through m{β = 1} = 0, WAT Lemma 2.2 (VERIFIED in
+`targets/wat-conjecture/AUDIT.md`). The main audit risk is Lemma 2.2 (Cauchy's theorem on truncated sawtooth regions and the
+limit s ↑ 1); see constructor_A §8.
 
 | # | Claim | Tag | Pointer |
 |---|-------|-----|---------|
 | K1 | Known results of §3 | literature | §3 |
-| N1 | (★) for f = 1 matches numerics for automorphisms (a = 0.2, 0.5, 0.8; error ≤ 2.3e−4 at n = 3200) and degree-2 Blaschke products | [numerical] | `code_A/sat_check.py` |
+| A1 | T_nf = P_+(ψ^n·(f∘φ)); for φ ≠ id, SAT ⟺ T_nf → 0 for every f (asymptotic symbol 0) | [proved] | Lemmas 1.1, 1.2 |
+| A2 | Privalov sawtooth Ω(K, h): arclength σ on ∂Ω ∩ 𝔻 is Carleson; \|∫_K F p ζ dm\| ≤ C_1(∫\|F\|²dσ)^{1/2}‖p‖_2 for F bounded holomorphic near Ω̄ ∩ 𝔻 with radial limits on K | [proved] | Lemmas 2.1, 2.2 |
+| A3 | β(ζ_1) > 1 ⇒ \|φ(z)\| < \|z\| on Ω̄(K, h_1) ∩ 𝔻 for compact K near ζ_1 | [proved] | Lemma 3.1 |
+| A4 | Forward part stays in H²: ‖P_−(1_Kψ^ng)‖ → 0 for such K | [proved] | Prop 3.2 |
+| A5 | J → β nontangentially at every point of E_fin | [proved] | Lemma 4.1 |
+| A6 | Egorov compacta K ⊂ E ∩ {β ≤ 1 − 2η}, of almost full measure, with J < 1 − η on a sawtooth over K | [proved] | Lemma 4.2 |
+| A7 | Backward part leaves H²: ‖P_+(1_Kψ^ng)‖ → 0 (z/φ maps the sawtooth into 𝔻) | [proved] | Prop 4.3 |
+| **A8** | **Theorem A: for φ not a rotation, P_+(ψ^ng) − 1_{E∩{β>1}}ψ^ng → 0 in L²; hence (★) lim‖S^{*n}C_φS^nf‖² = ∫_{E∩{β>1}}\|f∘φ\|²dm** | **[proved]** | §5 |
+| **A9** | **Theorem B (answer to N167): for φ ≠ id, C_φ SAT ⟺ m(E ∩ {β ≥ 1}) = 0 ⟺ a.e. on E the angular derivative exists with \|φ′\| < 1 ⟺ a.e. on E, lim_{r→1}φ′(rζ) exists with modulus < 1** | **[proved]** | §5 |
+| A10 | T_{ψ^n}^*T_{ψ^n} → T_{1_{E∩{β>1}}} in the weak operator topology | [proved] | Remark 5.2 |
+| A11 | φ(0) = 0: recovers NS Props 3.1–3.2 | [proved] | Cor 6.1 |
+| A12 | Arc setting of NS Thm 3.4 (φ continuous on 𝔻 ∪ V, \|φ\| = 1 on V, \|φ\| < 1 a.e. off V): SAT ⟺ \|φ′\| ≤ 1 on V, which gives the converse of NS Thm 3.4 | [proved] | Cor 6.2 |
+| A13 | Inner non-rotation φ: lim‖S^{*n}φ^n‖² = m{β > 1} ≥ arccos\|φ(0)\|/π, with equality for automorphisms (quantitative NS Thm 3.3) | [proved] (the bound has two proofs: NS (17), or Prop 6.3′) | Cor 6.3, Prop 6.3′ |
+| A14 | m(E ∖ E_fin) > 0 (infinite angular derivative on a set of positive measure) ⇒ not SAT | [proved] | Cor 6.4 |
+| A15 | Outer family φ_w = exp(−wH), H the Herglotz integral of cos²t·1_{\|t\|<π/2}, m(E) = 1/2: SAT ⟺ w ≤ 2 [proved]; sup_𝔻\|φ_w′\| > 1 for w ∈ (1.418, 2] [numerical] | [proved] / [numerical] | Ex 6.5; `code_A/sup_scan.py` |
+| A16 | (★) with f = 1 matches numerics: automorphisms (a = 0.2, 0.5, 0.8; error ≤ 2.4e−4 at n = 3200), degree-2 Blaschke products, φ_w (w = 1, 3, 4, 5, 10) | [numerical] | §7; `code_A/sat_check.py`, `code_A/outer_check.py` |
+| A17 | Direct function-theoretic proof that m{β > 1} ≥ arccos\|φ(0)\|/π for inner φ: write φ = τ∘ω with ω(0) = 0, so β_φ = \|τ′∘ω\|β_ω ≥ \|τ′∘ω\|, then apply Löwner's lemma | [proved] | Prop 6.3′ |
+| A18 | A4, A7 and Theorem A hold for every g ∈ L²(𝕋), not only g ∈ H² | [proved] | Remarks 4.4, 5.3 |
+| A19 | Rates of convergence in (★); uniformity in φ | [open] | §8 |
