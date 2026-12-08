@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 11:56 PT (= 19:56 UTC; hour ~64 of 135). Checkpoint 11:30 PT: nothing stalled.
+Last updated: 2026-12-08 12:00 PT (= 20:00 UTC; hour ~64 of 135). Checkpoint 11:30 PT: nothing stalled.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -431,6 +431,16 @@ any statement a writer adds beyond the verified list gets its own blind check be
   later waves (precise, plausible partial results): N205, N139 (attempted? check), N189, N190, N109, N110, N174; plus constructor B passes on
   STILL OPEN problems with partial results.
 - Recurring 90-minute checkpoint timer (subscription nazarov-checkpoint-90min): fetch, port the public README format, commit and push.
+
+## Twenty-second wave: second passes (launched 2026-12-08 11:58 PT; ~3 h; ranked list `targets/SECOND_PASS_CANDIDATES.md`, all STILL OPEN)
+- mini-observations / N146: the |E|^{c+ε} sublevel bound of Borichev–Nazarov–Sodin via equal-mass atomisation + BNS comparison lemma;
+  constructor_B_N146.md (bc-1adf1869…).
+- gradient-curve-tail / N064: Lemma RS (robust spiral) ⇒ Λ(R) ≤ CR^{3/2}(log R)^{1/4}; constructor_B.md (bc-c76cfca5…).
+- gef-deviations / N078: sharp log-asymptotics of huge deviations at polynomial scales t = r^β, β > 2 (lower bound by re-centred overcrowding);
+  constructor_B.md (bc-c94dffd2…).
+- smooth-backward-uniqueness / N181: Theorem A and Corollary B for quasi-analytic Denjoy–Carleman nonlinearities; constructor_B.md (bc-9c6304f5…).
+- lpp-weights / N211: Lemma (M) (linearly many turns) under heavy lower tails; constructor_B.md (bc-e9017420…).
+- Tier B next (when slots free): N069 Statement B on a subregion; N231 natural uniformly bounded version; N210 (NM); N068 Θ; N123 local; N080 DL.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
