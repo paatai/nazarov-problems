@@ -243,7 +243,9 @@ Code in `code_auditB/` (single-threaded numpy/scipy/mpmath, written independentl
 * `t4_wall60.py`: the wall Π_60 (Proposition 10.1(c), the only wall where the alternative theta / map (5) is not decided):
   w_c = t e^{iπ/3}, t² + ρ² > 1. Coarse grid 60 × 60 (t ∈ [0.01, 30], ρ ∈ [0.005, 30]): 147 points with five critical points,
   all in t < 0.26, 1.0 < ρ < 4.42; order m′, s′, m₀ on the ray at 60° in all; δ(s′) = {1, ω} (theta) in all 147, never
-  {ω², ω²}. Fine grid 150 × 150 of t ∈ [1e−4, 0.3], ρ ∈ [1, 4.6]: [pending].
+  {ω², ω²}. Fine geometric grid 150 × 150 of t ∈ [1e−4, 0.3], ρ ∈ [1, 4.6]: 17678 points with five critical points (4822 with
+  three, none with another count); order m′, s′, m₀ on the ray in all; δ(s′) = {1, ω} in all 17678, never {ω², ω²}. So no
+  numerical sign of map (5) on Π_60, where Proposition 10.1(c) leaves it open.
 
 ## 4. Literature
 
@@ -257,7 +259,7 @@ relaxed Newton method); point vortices on the sphere (Kidambi, PhD thesis 1999; 
 
 | Claim | Status | Comment |
 |---|---|---|
-| Proposition 1 (gradient formula) | known in substance | h(z) = z − Np/p′ is Laguerre's centre of mass of the zeros with respect to z, and D_y p(z) = 0 ⇔ y = h(z) (polar derivative). Bôcher (1904), Theorems I–II: for particles on the sphere with total mass zero, the spherical field is the stereographic image of the plane field, intensity multiplied by (1 + r²)/2. Putting mass −N at −x (radial at x, so it does not change ∇_S U(x)), projecting from −x, and using that the plane field at 0 of unit masses at b_i equals that of mass N at the harmonic mean N/Σb_i⁻¹ (Laguerre's centroid) gives Proposition 1 in a few lines. Marden proves Laguerre's theorem with spherical force fields. No explicit statement of the cot formula was found. |
+| Proposition 1 (gradient formula) | known in substance | h(z) = z − Np/p′ is Laguerre's centre of mass of the zeros with respect to z, and D_y p(z) = 0 ⇔ y = h(z) (polar derivative). Bôcher (1904), Theorems I–II: for particles on the sphere with total mass zero, the spherical field is the stereographic image of the plane field, intensity multiplied by (1 + r²)/2. Putting mass −N at −x (radial at x, so it does not change ∇_S U(x)), projecting from −x, and using that the plane field at 0 of unit masses at b_i equals that of mass N at the harmonic mean N/Σb_i⁻¹ (Laguerre's centroid) gives Proposition 1 in a few lines. Proofs of Laguerre's theorem through spherical force fields are classical (see the references in Aziz 1986). No explicit statement of the cot formula was found. |
 | Proposition 2 (conjugacy to 1/w²) | known in substance | Laguerre's centroid is Möbius covariant (Prasolov defines it through a Möbius map sending z to ∞ and shows independence of the choice); any three points are Möbius equivalent to 1, ω, ω², and there h(w) = w − (w³ − 1)/w² = 1/w². Lemma 3.1 is the uniqueness part of the multiplier description of quadratic rational maps. Not found stated for the N-relaxed Newton map of a cubic. |
 | Moduli ≅ H³, D3h chamber, Proposition 2′ | standard tools | conformal barycentre / visual metric; new in this application. |
 | 3 or 5 critical points for N = 3 | known | Kidambi 1999 (stagnation points of three identical vortices on the sphere; the paper cites it); torus analogue: Lin–Wang, Bergweiler–Eremenko. |

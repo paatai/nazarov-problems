@@ -15,7 +15,8 @@
   - **Open:** the value of κ*. A doubling lemma (Problem 7.4) would give κ* ≤ 3 (Proposition 7.5(a)). The lower bound stays 2.
   - The abstract, §1.2, §1.4 and §8 all say this.
 - Paper: `main.tex` / `main.pdf`, **16 pp.**, titled "An improved exponent in the distributional inequality for Rademacher Fourier
-  series" (`main.tex` md5 75375672d5fe631c98704b7c693df767; `main.pdf` md5 cd1cfc0d919a9a687c49dddf1a798265).
+  series" (revision 1: `main.tex` md5 c574e09b60128e598950c026fe1cf650; `main.pdf` md5 79d41c836bcb14544c94456786dc4ac1;
+  the first draft had `main.tex` md5 75375672d5fe631c98704b7c693df767, `main.pdf` md5 cd1cfc0d919a9a687c49dddf1a798265).
   - Structure: §1 Introduction (question and verbatim quote, results, where the exponents come from, further results, known results,
     organization); §2 Preliminaries; §3 The dimension lemma; §4 The class Exp_loc and the spreading lemma (NNS results used verbatim);
     §5 Proof of Theorem 1.1 (parameters, small shifts, spreading step, long sections, recursion, corollaries, Table 1 comparing with
@@ -144,8 +145,8 @@ Eleven items.
   Mathematics 5, CUP 1985. The translation of [Na] (St. Petersburg Math. J. 5 (1994), 663–717) and the 1985 edition of [Ka] are as in
   the NNS bibliography; the arXiv journal-ref of [NNS] is "Algebra i Analiz 25 (2013), no. 3, 147–184".
 - Not inspected:
-  - the text of [TV] (the projection lemma and its proof via Talagrand's inequality). This attribution follows the hostile audit's
-    literature report, and the paper's wording is neutral;
+  - (checked by paper audit 2) [TV, Lemma 2.2] is the cited statement (real subspaces; proved with Talagrand's convex-distance
+    inequality, from Talagrand, Ann. Probab. 24 (1996)); the wording was corrected in revision 1 (`REVISIONS.md`);
   - the texts of [Ho] (Theorem 2), [Ta] and [Ka] (p. xii is cited as in NNS);
   - the published version of [NNS]. Section, theorem and page numbers refer to the arXiv version, as the bibliography entry says.
 
@@ -162,4 +163,9 @@ Eleven items.
 - the K_H formula of Remark 3.5, and the doubling inequality of Remark 7.6(iii).
 
 ## Status
-**Awaiting two independent paper audits.**
+- Paper audit 1 (`AUDIT_paper_1.md`): PASS WITH FIXES (S1 scope in the abstract and §1.2; P1 §1.3 sentence). Paper audit 2
+  (`AUDIT_paper_2.md`): PASS WITH FIXES (M1 the example f_N uses ξ_{2n}; S1 §1.3 sentence; C1 [TV, Lemma 2.2], real subspaces, Talagrand;
+  P1 "need not be preserved").
+- Revision 1 applies every required fix (`REVISIONS.md`); 16 pp., clean build (three pdflatex passes; no warnings, no undefined
+  references, no over- or underfull boxes).
+- **Awaiting confirmation of revision 1 by both paper auditors.**
