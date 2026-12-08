@@ -24,7 +24,13 @@
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (Bernoulli factories; constrained polynomial approximation; Besov spaces).\\
 \textbf{Source:} O.~Holtz, F.~Nazarov, Y.~Peres, \emph{New coins from old, smoothly}, Constr.\ Approx.\ \textbf{33} (2011), no.~3, 331--363; arXiv:0808.1936, DOI 10.1007/s00365-010-9108-5 \cite{HNP}. Section~7 ``Further questions and remarks'', last paragraph (p.~28 of arXiv v3).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- for the uniform version (U), in the model of
+\cite{HNP}, the Besov-type condition $\sum_kk^{2\alpha-1}E_k(f)<\infty$ on best polynomial approximation is sufficient (a routine consequence of a
+construction of Taylor) but not necessary: a sum of small separated bumps admits a factory with $\sup_p\E_pN^\alpha<\infty$ although $E_k(f)$ decays
+only like $k^{-2\alpha}$; for $0<\alpha<1$ the cusp $\frac12+c|x-\frac12|^{2\alpha}$ has approximation numbers of the same order but admits no such
+factory, so no condition on the approximation numbers alone characterizes (U), and the characterization must be local (new as far as we can tell);
+open: a local characterization (conjectured), the cusp for $\alpha\ge1$, and the pointwise version (P); paper in preparation (under paper audit) ---
+see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -80,7 +86,74 @@ Taylor's $N$ counts tosses of the input coin only, whereas \cite{HNP} count roun
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result.
+
+\begin{quote}
+\textbf{Answer (partial), for the uniform version (U): the Besov-type condition is sufficient but not necessary, and for $0<\alpha<1$ no condition
+on the approximation numbers $E_k(f)$ alone characterizes (U); the characterization, which must be local, remains open.} Throughout, $N$ counts
+rounds as in the Setting above, $f:[0,1]\to(0,1)$ is continuous, $E_k(f)$ is the error of best uniform approximation of $f$ by polynomials of degree
+at most $k$, and
+\[
+\text{(B)}\qquad\sum_{k\ge1}k^{2\alpha-1}E_k(f)<\infty .
+\]
+By the direct and converse theorems of Ditzian and Totik \cite{DT}, (B) says that $f$ lies in the Besov space $B^{2\alpha}_{\infty,1}$ defined with
+the modulus of smoothness $\omega^r_\varphi$, $\varphi(x)=\sqrt{x(1-x)}$, $r>2\alpha$, whose step is adapted to the boundary; it is the natural
+formalization of the criterion suggested in the source.
+\begin{itemize}
+\item[(1)] \emph{(B) is sufficient.} If $f$ satisfies (B), then $f$ has a factory with $\sup_p\E_pN^\alpha<\infty$, with an explicit uniform bound
+for the tails $\P_p(N>n)$. The same construction gives $\sup_p\P_p(N>n)=O(n^{-\gamma})$ whenever $E_k(f)=O(k^{-2\gamma})$, $\gamma>0$: the
+sufficiency half of Taylor's theorem \cite[Theorem~1.1]{Tay}, with the fair tosses counted.
+\item[(2)] \emph{(B) is not necessary.} Let $\psi\in C^\infty(\R)$ with $\operatorname{supp}\psi\subset(-1,1)$, $0\le\psi\le1$ and $\psi(0)=1$, and
+put
+\[
+f_\varepsilon(x)=\tfrac12+\varepsilon\sum_{j\ge j_0}2^{-2\alpha j}\,\psi\bigl(2^j(x-\xi_j)\bigr),\qquad\xi_j=\tfrac12+\tfrac14\,2^{-j/2},
+\]
+with $j_0\ge10$ large enough depending on $\alpha$; the bumps have disjoint supports and $\frac12\le f_\varepsilon\le\frac12+\varepsilon$. (a) For all
+sufficiently small $\varepsilon>0$, $f_\varepsilon$ has a factory with $\sup_p\E_pN^\alpha<\infty$. (b) For every $\varepsilon>0$,
+$E_k(f_\varepsilon)\asymp k^{-2\alpha}$ for $k\ge1$, so (B) fails. This holds for every $\alpha>0$.
+\item[(3)] \emph{The cusp.} Let $0<\alpha<1$, $0<c<2^{2\alpha-1}$ and $f_0(x)=\frac12+c|x-\frac12|^{2\alpha}$. (a) $E_k(f_0)\asymp k^{-2\alpha}$
+for $k\ge1$. (b) If a factory for $f_0$ satisfies $\P_p(N>n)\le Mn^{-\alpha}$ for all $n\ge1$ and $p\in[0,1]$ (such factories exist, by (1)), then
+$\P_{1/2}(N>2^J)\ge c'\,2^{-J\alpha}$ for all $J\ge0$, with $c'=c'(\alpha,c,M)>0$; hence $\E_{1/2}N^\alpha=\infty$. (c) Consequently $f_0$ fails (U).
+\item[(4)] \emph{No characterization by approximation numbers.} For $0<\alpha<1$ there are $f_1$ satisfying (U) and $f_0$ failing (U) with
+$E_k(f_0)\le E_k(f_1)$ for every $k\ge0$ and $E_k(f_0)\asymp E_k(f_1)\asymp k^{-2\alpha}$ (take $f_1$ from (2) and $f_0$ from (3) with $c$ small). So
+(U) is not characterized by any condition on $(E_k(f))_k$ that is preserved under termwise decrease, such as a Besov- or Lorentz-type sequence
+condition, nor by any condition invariant under $\asymp$.
+\end{itemize}
+Together with Taylor's necessary condition (Section~\ref{sec:prev}): (B) $\Rightarrow$ (U) $\Rightarrow$ $E_k(f)=O(k^{-2\alpha})$, and neither
+implication can be reversed, the second one for $0<\alpha<1$.
+
+\emph{Conjecture (local characterization; conjectural).} Fix an integer $q\ge1$ with $q+1>2\alpha$, put $M=2q+2$ and
+\[
+e_n(f;p)=\min_{\deg P\le q}\ \sup_{y\in[0,1]}|f(y)-P(y)|\Bigl(1+\frac{|y-p|}{\Delta_n(p)}\Bigr)^{-M}.
+\]
+Then (U) holds if and only if $\sup_{p\in[0,1]}\sum_{\ell\ge0}2^{\ell\alpha}e_{2^\ell}(f;p)<\infty$. This condition is implied by (B), holds for the
+functions of (2) and fails for $\frac12+c|x-\frac12|^{2\alpha}$ whenever $2\alpha\notin2\N$, so the conjecture is consistent with (1)--(4).
+
+\emph{Proof in brief.} (1): consistent sandwiches $g_n\le f\le h_n$ as in the Reformulation are built at the dyadic degrees with barriers of the size
+of the worst local polynomial approximation error at scale $\Delta_n(x)$, which is controlled by the errors $E_{2^i}(f)$ with $2^i\le\sqrt n$; the
+barrier costs are summable exactly under (B). (2)(a): each bump of width $w$ and centre $\xi$ gets its own localized sandwich, whose contribution to
+$\sum_nn^{\alpha-1}(h_n-g_n)(p)$ is $O(\varepsilon\min\{1,(w/|p-\xi|)^\alpha\})$. The supremum over $p$ is outside the sum, and the centres are
+separated at the scales $2^{-j/2}$, so every $p$ is close to at most one bump and the contributions of the others form a convergent geometric
+series. (2)(b) and (3)(a): Jackson's theorem, and a Stechkin-type lower bound from second differences at the centres, resp.\ at $\frac12$. (3)(b): the
+differences $h_{2^i}-h_{2^{i+1}}$ of the upper sandwich polynomials have nonnegative Bernstein coefficients and are $O(2^{-i\alpha})$; Lorentz's
+theorem on polynomials with positive coefficients \cite[Result~11]{HNP} bounds their second derivatives near $\frac12$ by $O(2^{i(1-\alpha)})$, and
+summing over $i<J$, which converges geometrically only from above because $\alpha<1$, gives $|h_{2^J}''|=O(2^{J(1-\alpha)})$ near $\frac12$. Since
+$h_{2^J}\ge f_0$ and $f_0$ has a cusp of order $2\alpha<2$ at $\frac12$, this forces $\P_{1/2}(N>2^J)\ge h_{2^J}(\frac12)-f_0(\frac12)\gtrsim2^{-J\alpha}$.
+
+\emph{Credit.} (1) is not new in substance: in both counting conventions it is a routine consequence of Taylor's mixture construction
+\cite[Proposition~3.3]{Tay} with budgets $E_{2^j}(f)$; the explicit statement in the model of \cite{HNP} and the sandwich proof are ours. (2), (3)(b),
+(3)(c) and (4) are new as far as we can tell; their approximation-theoretic parts, (2)(b) and (3)(a), are standard, and the tool behind (3)(b),
+Lorentz's theorem combined with positivity, is the one used for necessity in \cite{HNP} and \cite{Tay}.
+
+\noindent\emph{Still open:} the conjecture above; whether the cusp $\frac12+c|x-\frac12|^{2\alpha}$ fails (U) for $\alpha\ge1$, $2\alpha\notin2\N$ (the
+argument of (3) breaks down there); and the pointwise version (P), even for the cusp with $0<\alpha<1$, since the proof of (3) uses a tail bound
+that is uniform in $p$. For (P) the sufficient H\"older thresholds that follow from \cite[Theorem~8]{HNP} are $\beta>\alpha$ at the endpoints and
+$\beta>2\alpha$ in the interior.
+\end{quote}
+
+{\raggedright
+Audit record: \texttt{targets/factory-moments/AUDIT.md}.\\
+Paper: Curated by Paata Ivanisvili, paper in preparation (under paper audit), \texttt{paper/factory-moments/}.\par}
 
 \begin{thebibliography}{99}
 \bibitem{HNP} O.~Holtz, F.~Nazarov, Y.~Peres, \emph{New coins from old, smoothly}, Constr.\ Approx.\ \textbf{33} (2011), no.~3, 331--363; arXiv:0808.1936.

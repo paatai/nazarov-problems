@@ -5,15 +5,15 @@ Version audited: `main.tex` md5 `d7664c69673134439cd2e4ec64d5e8df` (788 lines), 
 `486e39e7a9869f47c0602cbccaa877f8` (18 pages). Both checksums verified at the start of the audit.
 Scratch code: `paper/factory-moments/code_audit2/`.
 
-**Verdict: (in progress)**
+**Verdict: PASS WITH FIXES** (two required wording fixes R1 and R2, no mathematical error; optional
+O1, O2; exact text in section G).
 
 ## Progress log
 - Read `targets/ROLES.md` (writing rule), `STATUS.md`, the whole paper.
 - Compile, metadata, literature checks done (sections A, B below).
-- Hand re-derivation of Sec. 2-5 and 7 done: no mathematical error (section C). Own numerics: cusp E_k done,
-  barrier check rerunning (section D). Found: wrong pronoun for the author of [Ta] (l. 151) and an
-  imprecise open-problem statement for the cusp at integer alpha (abstract l. 53, Sec. 1 l. 144); see
-  section G.
+- Hand re-derivation of Sec. 2-5 and 7 done: no mathematical error (section C). Own numerics done
+  (section D). Found: wrong pronoun for the author of [Ta] (l. 151) and an imprecise open-problem
+  statement for the cusp at integer alpha (abstract l. 53, Sec. 1 l. 144); see section G. Audit complete.
 - [Oc] quote checked verbatim against saved copies of the notes ("This version of the document is dated
   2026-12-05"). All five DOIs resolve (Crossref) to the cited title, journal, volume, issue and pages.
 - Section 6 of the paper vs the shipped outputs in `code/`: every number quoted (1.134, 0.142, 1.018; margins
@@ -352,5 +352,28 @@ by
 
     whose tails are $O(n^{-\alpha})$ uniformly for $p\in[\frac18,\frac78]$ has
 
+**O2 (optional; clarity of Sec. 6).** Sec. 6, paragraph "The two barrier inequalities of Lemma 4.1", l. 641.
+The quoted margins are normalized by K((x - xi) sqrt(2n)/c_0), not by the right side (section D). Replace
+
+    holds with minimal relative margins $0.079$, $0.145$, $0.231$, $0.363$ and $0.608$ for
+
+by
+
+    holds with minimal margins $0.079$, $0.145$, $0.231$, $0.363$ and $0.608$, measured as (left side minus right side) divided by $\cK((x-\xi)\sqrt{2n}/c_0)$, for
+
+Test application: each of the five quoted "old" strings occurs exactly once in `main.tex`; with all of R1,
+R2(a), R2(b), O1 and O2 applied to a copy in `/tmp/audit2_fixtest/`, four `pdflatex` passes succeed, the log has
+no warning, overfull/underfull box or undefined reference, and the PDF still has 18 pages.
+
 After the fixes: recompile (four passes), check that the log is still clean, and update the md5 values and
-the page count in STATUS.md.
+the page count in STATUS.md (and, there, "the cusp for alpha >= 1" and "in his counting").
+
+## Verdict
+
+**PASS WITH FIXES.** The mathematics is correct: the sandwich reformulation and the moment identity, Theorem A,
+the one-bump construction with decreasing-height barriers, Theorem B (uniform moment bound and the
+Stechkin-type lower bound), Lemma 5.1, Proposition C (second-difference sign argument and the h'' bound),
+Corollary C1, and Sec. 7 were re-derived without finding an error, and independent numerics reproduce
+Sec. 6. The build is clean, and the author line, metadata and acknowledgment follow the writing rule. Credit
+to [Ta] is accurate. Required: R1 (l. 151, neutral reference to the author of [Ta]) and R2 (abstract l. 53 and
+l. 144: the cusp question is open only for alpha >= 1 with 2 alpha not in 2N). Optional: O1, O2.
