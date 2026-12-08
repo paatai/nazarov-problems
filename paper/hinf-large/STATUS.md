@@ -175,9 +175,9 @@ df07c301…, `main.pdf` 7eb603f0…, 15 pp.) is kept as it was. Version 2 edits 
 - Paper: `main.tex` / `main.pdf`, **22 pp.**, same title. Author line and PDF Author "Curated by Paata Ivanisvili"; Creator and
   Producer empty. The acknowledgment line is byte-identical to v1 and is still the only mention of companies or software agents in
   the paper and the code.
-- Build: pdflatex until the cross-references are stable; no warnings, no undefined references, no over- or underfull boxes
-  (rechecked at 11:26 UTC on a copy of the final `main.tex` in a scratch directory, four passes, 22 pp.). Auxiliary files removed.
-- **md5 (version 2): `main.tex` 6437bee44e4b9ad93ccd9a1daa7781a0 (974 lines); `main.pdf` cffb9b3fddfb8a4ee11b08cef7dc6a43.**
+- Build: four pdflatex passes (final build 11:28 UTC); no warnings, no undefined references, no over- or underfull boxes.
+  Auxiliary files removed.
+- **md5 (version 2): `main.tex` de8f32928bd39f44741b6f163efc6544 (974 lines); `main.pdf` cd0c7e0de3134eb4cd6f42dfa189a020.**
 - Numbering: new §1.4 "Exponent 2" (Theorems 1.8, 1.9, Proposition 1.10) and new §9 "Exponent 2" (Lemmas 9.1–9.7, Theorems 9.8–9.9,
   Lemma 9.10, Corollary 9.11, Lemma 9.12). The old §1.4–§1.7 are now §1.5–§1.8; the old §9 is now §10 (Problem 10.1, Remarks
   10.2–10.5, new Remark 10.6). The proof of Proposition 1.10 is at the end of §8.
@@ -220,8 +220,11 @@ df07c301…, `main.pdf` 7eb603f0…, 15 pp.) is kept as it was. Version 2 edits 
 1. **Theorem 1.9 and its proof** (§9.5: Lemma 9.10, Corollary 9.11, Lemma 9.12): K = π√6, K' = π√6/2, and 7.70β⁻² in the disc
    algebra. This is the route of blind reconstruction B. By `AUDIT.md` it rests on Lemma L2, which the hostile auditor re-derived,
    and it may be used only with its complete proof, which the paper gives. The proof of Lemma 9.10 uses two numerical evaluations,
-   √(1+1.43²) ≤ 1.745 < 1/(π/2 − 1) = 1.7519… and G(1/1.43) = 0.0257… > 0, which `code/constants_v2.py` checks. The abstract, §1.4
-   and §10 quote π√6. If Theorem 1.9 is not accepted, these places must fall back to 27.09β⁻² and 13.543.
+   √(1+1.43²) ≤ 1.745 < 1/(π/2 − 1) = 1.7519… and G(1/1.43) = 0.0257… > 0, which `code/constants_v2.py` checks. Places that quote
+   Theorem 1.9: the abstract (π√6β⁻² < 7.70β⁻², and π√6/2 for the non-uniform form), the paragraph after Proposition 1.6, the
+   display after Proposition 1.10 in §1.4, Remark 6.1(a), the display at the start of §10, Remark 10.3 (last two sentences) and
+   Remark 10.5 (7.70). If Theorem 1.9 is not accepted, these places must fall back to 27.09β⁻² and 13.543 (in Remark 10.3, to
+   S = 16 + 2c₂ only).
 2. **Streamlined proofs for Theorem 1.8.** The statements and constants are the verified ones, but the proofs are shorter than the
    audited ones. (a) Lemma 9.4(a) has no λ-term, because the λ cross terms in identity (9.1) cancel exactly (blind B, Remark 2.1);
    the constructor's Lemma B.1 carried an extra 8√λ‖f‖²/φ'(R). (b) Lemma 9.7 uses the plain norming function ν_ψ and the
@@ -241,7 +244,8 @@ df07c301…, `main.pdf` 7eb603f0…, 15 pp.) is kept as it was. Version 2 edits 
    conclusion is worded "suggests, but does not prove" (F5).
 7. **Immediate consequences added for consistency:** Remark 6.1(a) (π√6 for inner functions); Remark 6.2 (Cβ⁻²log²(e/β) with
    Theorem 1.8); Remark 7.2 and the paragraph after Proposition 1.6 (admissible constants of order β⁻² now exist, by a different
-   argument); Remark 10.5 (143 improved to 27.09 and 7.70 in Ball's question).
+   argument); Remark 10.5 (143 improved to 27.09 and 7.70 in Ball's question); Appendix A, paragraph "Minimizers", whose last
+   sentence now points to Corollary 9.11 instead of the hypothesis of the old Remark 9.3.
 8. **Constants at α = 0.8407** (24.19 and 12.091). Hostile B recomputed 24.1813 by quadrature; the Riemann-sum upper bound is new
    here. §9.3 states that the numerical constants of Theorem 1.8 rest on these computations, and that the order β⁻² needs only
    σ_α < ∞ (F7).

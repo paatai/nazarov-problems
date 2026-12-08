@@ -362,8 +362,13 @@ Fourteen items; [EV], [Ko] and [PW] are new.
   `code/check_constants_output.txt`.
 
 ## Version 2: status
-- **Version 2: awaiting two independent paper audits.**
-- `main.tex` md5 1d83ab3d4714d534e0fc1d85f93cc9db, `main.pdf` md5 74098e9a249de70b89de21c2c4fddfc6, 21 pp.
+- Version 2 paper audits: audit 1 (`AUDIT_paper_1_v2.md`) PASS WITH FIXES (M1 translation in §9.3; C1 Egidi–Veselić state, not prove; P1 "half
+  the length"); audit 2 (`AUDIT_paper_2_v2.md`) PASS WITH FIXES (S1–S3: arcs only with constants depending on the length, in the abstract, §1.6 and §10;
+  C1; P1). Both found no mathematical error.
+- Version 2, revision 1 applies all required fixes (`REVISIONS.md`): `main.tex` md5 5082bc3013f94738230855b9a402ee97, `main.pdf` md5
+  c3139111112bf76b69a04c44754cb357, 21 pp.; clean build.
+- **Version 2: awaiting confirmation of revision 1 by both paper auditors.**
+- (First v2 draft: `main.tex` md5 1d83ab3d4714d534e0fc1d85f93cc9db, `main.pdf` md5 74098e9a249de70b89de21c2c4fddfc6.)
 - Version 1 (FINAL): `main.tex` md5 df86c0547260a22048075401f5919e22, `main.pdf` md5 7057deef818de5d876541f81bdec5947, 16 pp.
 - Weakened relative to the sources: the auditor's C > 432 for q = 1 is replaced by an absolute constant 24π(1 + κ) (item 4 above);
   Corollary F.1 assumes f ∈ L²; Proposition 9.6 assumes ρ > 0.

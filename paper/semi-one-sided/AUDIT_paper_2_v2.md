@@ -6,9 +6,9 @@ constant. The required fixes are all minor: three scope qualifiers (the abstract
 an arc" without saying that the constants depend on the length of the arc), one citation verb (Egidi–Veselić state Kovrijkine's lemma,
 they do not prove it), and one wording slip ("slightly shorter arc" should say half the length). There are no mathematical fixes.
 
-- Audited object: the working-tree version 2 (uncommitted at audit time) of `paper/semi-one-sided/main.tex` (md5
-  1d83ab3d4714d534e0fc1d85f93cc9db, 912 lines) and `main.pdf` (md5 74098e9a249de70b89de21c2c4fddfc6, 21 pp.). Version 1 (FINAL) is
-  commit `e1a545c`. Audit date: 2026-12-08.
+- Audited object: version 2 of `paper/semi-one-sided/main.tex` (commit `fba5abd`; md5 1d83ab3d4714d534e0fc1d85f93cc9db, 912 lines)
+  and `main.pdf` (md5 74098e9a249de70b89de21c2c4fddfc6, 21 pp.). Both are unchanged in the working tree. Version 1 (FINAL) is commit
+  `e1a545c`. Audit date: 2026-12-08.
 - Order of work, as instructed: Section 9 first, from the paper alone; then numerics; only afterwards the verified scope
   (`targets/semi-one-sided/AUDIT.md`, the coordinator's verdict "on the second pass", and `constructor_B.md`, `audit_hostile_B.md`,
   `blind_reconstruction_B.md`). `AUDIT_paper_1_v2.md` was not read.
@@ -76,7 +76,7 @@ the ε_j ≤ ℓ/(2n), so it lies in [0, ℓ/2]. Coinciding atoms only lower ‖
 - if m_j < X, then πm_jε_j = πm_j/(2X) ∈ (0, π/2), and Jordan's inequality gives a factor ≥ m_j/X.
 
 The m_j < X are s ≤ n distinct positive integers, so their product is ≥ s!. Then X^s/s! ≤ X^n/n!, because ∏_{i=s+1}^{n}(X/i) ≥ 1, and
-n! ≥ (n/e)^n gives (e/ℓ)^n. The lemma also holds for N − m_j < 0, although this is not needed.
+n! ≥ (n/e)^n gives (e/ℓ)^n.
 
 **Theorem E(i) — correct.** Positions k_j < N give distinct m_j ∈ [1, N]. The bound increases in n because e/ℓ > 1. Then:
 - e^{2πit}I′ ⊂ I for t ∈ [0, ℓ/2].

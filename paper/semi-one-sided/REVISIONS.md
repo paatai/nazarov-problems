@@ -149,3 +149,16 @@ Open questions (4) and (5) are the former (3) and (4), unchanged.
 - 21 pp. `pdfinfo` gives Author "Curated by Paata Ivanisvili", with Creator and Producer empty.
 - A grep over `main.tex`, `STATUS.md`, `REVISIONS.md` and `code/check_v2.py` with its output for names of companies or software agents
   finds only the mandated acknowledgment line.
+
+## Version 2, revision 1 (after both version-2 paper audits; both PASS WITH FIXES)
+
+| Fix | Location | New text (summary) |
+|---|---|---|
+| Audit 2 S1 | Abstract | "when F contains an arc of fixed length (with constants depending on its length) or a comb of equally spaced arcs (with absolute constants)" |
+| Audit 2 S2 | §1.6 | "which remains open in general; we prove it when F contains a comb, and when F contains an arc of length bounded below, with constants depending on that bound (Theorem E)." |
+| Audit 2 S3 | §10 | same qualification ("… contains a comb, and when F contains an arc of length bounded below, with constants depending on that bound (Theorem E).") |
+| Audit 1 C1 = Audit 2 C1 | Remark 9.4 | Egidi–Veselić "state this inequality …, referring to Kovrijkine's work [Ko] for the proof; they remark that they could reproduce the proof only with this extra factor 2 in the exponent." |
+| Audit 1 P1 = Audit 2 P1 | §1.3 | "which preserve smallness on an arc of half the length" |
+| Audit 1 M1 | §9.3, first sentence | "we may assume, after translating f, that E ⊂ [−a/2, a/2]; then f̂_E is entire of exponential type πa …" |
+
+No statement or constant of a theorem changed. Build clean, 21 pp. `main.tex` md5 5082bc3013f94738230855b9a402ee97; `main.pdf` md5 c3139111112bf76b69a04c44754cb357.
