@@ -1,1 +1,31 @@
 == python3 check_s8.py 1 3000
+Prop 8.1 gradient formula (rel): 2.74e-14
+mu_A(zeta_k) = a_k: 3.46e-14
+X0 = (1-|c|^2)^(-1/2): 2.33e-12
+Prop 8.4(a) mu^# formula (rel): 9.86e-14
+Lemma 8.3 h_A(mu_A(w)) = mu_A(1/w^2) (chordal): 6.45e-14
+Prop 8.4(b) U_A o mu_A - U_c constant: 5.51e-14
+Lemma 8.9 n.X_c formula: 1.88e-11
+Lemma 8.8: |X_c*(w)(w)|: 2.87e-14
+Lemma 8.8(c): |small eig|/|large eig| at fold: 1.65e-07
+Lemma 8.12: large eig at fold is negative (max of large eig): 0.00e+00
+Lemma 8.8(c) max/saddle on the two sides of c*: failures: 0.00e+00
+Lemma 8.10: c*(w) in Ch <=> w in S0in, mismatches: 0.00e+00
+Theorem 8.14 chamber samples: {'samples': 3000, 'fail': 0, 'M=1': 2897, 'M=2': 103, 'maxres': np.float64(1.0867960933518377e-11)}
+Proposition 8.23(c) wall Pi_60: {'five': 297, 'order_ok': 297, 's2s5_mirror_ok': 297}
+
+== python3 check_s8.py 2 20000
+Prop 8.1 gradient formula (rel): 4.03e-14
+mu_A(zeta_k) = a_k: 1.12e-13
+X0 = (1-|c|^2)^(-1/2): 4.12e-13
+Prop 8.4(a) mu^# formula (rel): 2.95e-14
+Lemma 8.3 h_A(mu_A(w)) = mu_A(1/w^2) (chordal): 5.83e-14
+Prop 8.4(b) U_A o mu_A - U_c constant: 1.91e-14
+Lemma 8.9 n.X_c formula: 5.99e-12
+Lemma 8.8: |X_c*(w)(w)|: 2.32e-14
+Lemma 8.8(c): |small eig|/|large eig| at fold: 3.25e-07
+Lemma 8.12: large eig at fold is negative (max of large eig): 0.00e+00
+Lemma 8.8(c) max/saddle on the two sides of c*: failures: 0.00e+00
+Lemma 8.10: c*(w) in Ch <=> w in S0in, mismatches: 0.00e+00
+Theorem 8.14 chamber samples: {'samples': 20000, 'fail': 0, 'M=1': 19296, 'M=2': 704, 'maxres': np.float64(3.639759468309189e-10)}
+Proposition 8.23(c) wall Pi_60: {'five': 277, 'order_ok': 277, 's2s5_mirror_ok': 277}

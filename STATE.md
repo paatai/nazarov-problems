@@ -32,7 +32,8 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
   §8.2 converse as a sketch, (a,b) ≠ 0 in Thm 3.8, scope sentences, two quote tags, thin-shell wording). Revision 1 done (18:27 PT; 15 fixes;
   16 pp.); confirmation by both auditors: running.
 - sphere-skeletons version 2 (N069 second pass: Lemma P for N = 3, dumbbell excluded): v2 drafted (18:00 PT; 33 pp.; new §8; v1 = commit
-  ceb7129); v2 paper audits 1 (bc-134b41a0…), 2 (bc-1515860f…) running.
+  ceb7129); v2 paper audit 1 (18:29 PT): PASS WITH FIXES (§8 correct; M1 proof of Thm 1.10(c); S1 wording; C1 Kidambi 1/3/5; P1 step
+  reference; P2 justify ∂Ω ∩ Ch ⊂ Σ₀); v2 audit 2 (bc-1515860f…) running.
 - small-order-argument (N061): SOLVED; paper FINAL.
 - burgers-continuity (N171): SOLVED; paper FINAL.
 - triangle-dissection (W001-Q2 / N230): no new admissible n; certified finite impossibility results (side 7, 11; heptiamonds); PAUSED.

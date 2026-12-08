@@ -33,14 +33,16 @@ Both md5s match `STATUS.md`. The comparison is against version 1, commit `ceb712
 
 | # | Location | Problem | Exact replacement text |
 |---|---|---|---|
-| C1 | §1.4, line 247: "That the number of critical points for $N=3$ is three or five in the nondegenerate case is in Kidambi's thesis~\cite[Proposition~4.3]{Kid99}." | The only first-hand reading of the thesis in this project is v1 audit 1 (`AUDIT_paper_1.md`, item 11 and Duty 3). It reports that Proposition 4.3 lists **1, 3 or 5** nondegenerate stagnation points for three vortices. That is the general-strength count; compare [KiN00], whose three-vortex charts are for vortices of general strength and have 0, 1 or 2 saddles. For identical vortices the value 1 is excluded only by the extra remark that $U_A$ has a local maximum (so $M\ge1$ and $M+S=2M+1$). I could not re-read the thesis: the USC digital library record, DOI 10.25549/usctheses-c17-434444, returns HTTP 403. The replacement below is correct whichever way Proposition 4.3 is phrased. | Replace by: "Kidambi's thesis describes the possible numbers of nondegenerate stagnation points of three point vortices~\cite[Proposition~4.3]{Kid99}; for three identical vortices, whose stream function is a multiple of $U_A$ and has a local maximum, this gives three or five critical points in the nondegenerate case." |
+| C1 | §1.4, line 247: "That the number of critical points for $N=3$ is three or five in the nondegenerate case is in Kidambi's thesis~\cite[Proposition~4.3]{Kid99}." | The only first-hand reading of the thesis in this project is v1 audit 1 (`AUDIT_paper_1.md`, item 11 and Duty 3). It reports that Proposition 4.3 lists **1, 3 or 5** nondegenerate stagnation points for three vortices. That is the general-strength count; compare [KiN00], whose three-vortex charts are for vortices of general strength and have 0, 1 or 2 saddles. For identical vortices the value 1 is excluded only by the extra remark that $U_A$ has a local maximum (so $M\ge1$ and $M+S=2M+1$). I could not re-read the thesis: the USC digital library record, DOI 10.25549/usctheses-c17-434444, returns HTTP 403. The unchanged v1 sentence on line 245 ("Proposition 4.3 of [Kid99] describes the possible numbers …") is neutral and can stay. The replacement below is correct whichever way Proposition 4.3 is phrased. | Replace by: "That the number of critical points for $N=3$ is three or five in the nondegenerate case follows from Kidambi's count of the stagnation points of three vortices~\cite[Proposition~4.3]{Kid99}, since $U_A$ has a local maximum." |
 
 ### Presentation
 
 | # | Location | Problem | Exact replacement text |
 |---|---|---|---|
 | P1 | Proof of Theorem 8.21, paragraph "Conclusion" (line 1066) | "By Steps~2 and~3, no $\Delta_k$ vanishes identically" is incomplete. Step 3 only gives $V=\emptyset$ or $V=\Omega$, and Step 4 is needed to get $V=\emptyset$, hence that no $\Delta_k$ vanishes on the ball $\mathcal N$. | Replace "By Steps~2 and~3, no $\Delta_k$ vanishes identically, so" with "By Steps~3 and~4, $V=\emptyset$, so no $\Delta_k$ of Step~2 vanishes identically on the ball $\mathcal N$ (otherwise $\mathcal N\subset E$); hence" |
-| P2 | Sentence after the proof of Proposition 8.23 (line 1112), "Thus a hypothetical open set …" | The list of possible approach points is correct. It uses, without saying so, that $\partial\Omega\cap\mathrm{Ch}\subset\Sigma_0$. This holds because a parameter of $\mathrm{Ch}\setminus\Sigma_0$ with $M=1$ has three nondegenerate critical points, so its neighbours in $\mathrm{Ch}$ also have $M=1$. It also uses that $\Pi_{120}$ meets $\overline{\mathrm{Ch}}$ only on the vertical axis. | Replace "Thus a hypothetical open set" with "Since $\partial\Omega\cap\mathrm{Ch}\subset\Sigma_0$ by Theorem~\ref{thm:A}(b) and $\Pi_{120}$ meets the closure of $\mathrm{Ch}$ only on the vertical axis, a hypothetical open set" |
+| P2 | Sentence after the proof of Proposition 8.23 (line 1112), "Thus a hypothetical open set …" | The list of possible approach points is correct. It uses, without saying so, that $\partial\Omega\cap\mathrm{Ch}\subset\Sigma_0$. This holds because a parameter of $\mathrm{Ch}\setminus\Sigma_0$ with $M=1$ has three nondegenerate critical points, so its neighbours in $\mathrm{Ch}$ also have $M=1$. It also uses that $\Pi_{120}$ meets $\overline{\mathrm{Ch}}$ only on the vertical axis. | Replace "Thus a hypothetical open set" with "Since $\partial\Omega\cap\mathrm{Ch}\subset\Sigma_0$ (a parameter of $\mathrm{Ch}\setminus\Sigma_0$ with one maximum has three nondegenerate critical points, and so have the parameters near it) and $\Pi_{120}$ meets the closure of $\mathrm{Ch}$ only on the vertical axis, a hypothetical open set" |
+
+I test-applied M1, S1, C1, P1 and P2 verbatim to a copy in `/tmp/a1v2/patched`. Every anchor text matched exactly once. The copy compiles in three passes with no warnings, no overfull or underfull boxes and no undefined references, at 34 pages. The paper itself was not edited.
 
 ## Optional suggestions (not required)
 
@@ -195,3 +197,25 @@ The other entries were checked against Crossref, DataCite and arXiv. All data ag
 - No company or AI-lab names elsewhere in the source. The grep matched only the acknowledgment and the word "addresses" in the HPZ quotation ✓.
 - Build in `/tmp/a1v2/build` (three `pdflatex` passes): 33 pages. The log has no "Warning", no overfull or underfull boxes, and no undefined references or citations ✓. The text of the /tmp PDF is identical to the committed `main.pdf` (`pdftotext` diff empty).
 - md5s match STATUS v2 (see header) ✓.
+
+### Independent spot checks (`code_audit1_v2/check_s8.py`; evidence only)
+
+The script is single-threaded numpy, 20 KB including `results.txt`. Run as `python3 check_s8.py 1 3000` and `python3 check_s8.py 2 20000`. It uses only the definitions of $U_A$, $U_c$, $\mu_A$, $c(\mu)$, $\mathrm{Ch}$ and the sectors, with derivatives evaluated directly in $\R^3$ or in conformal charts. It does not use the paper's formulas (8.5)–(8.6). Worst errors over both runs:
+
+- Proposition 8.1 for $N=3,4,5$ (1200 points): relative error $4\cdot10^{-14}$.
+- Proposition 8.4(a), the formula for $\mu^\#$: $10^{-13}$.
+- Proposition 8.4(b), $U_A\circ\mu_A-U_c$ constant: $6\cdot10^{-14}$.
+- Lemma 8.3, $h_A\circ\mu_A=\mu_A\circ h_0$: $7\cdot10^{-14}$.
+- Lemma 8.9, the formula for $n\cdot X_c$ on the four mirror circles: $2\cdot10^{-11}$.
+- Lemmas 8.8(c), 8.12 and 8.10 (fold points):
+  - at $c^*(w)$, $w$ is critical, with residual $3\cdot10^{-14}$;
+  - the Hessian has eigenvalues $\approx0$ (ratio $\le4\cdot10^{-7}$, the finite-difference level) and $<0$;
+  - $w$ is a maximum on $(\xi,c^*)$ and a saddle on $(c^*,\eta)$, with 0 failures;
+  - $c^*(w)\in\mathrm{Ch}\Leftrightarrow w\in S_0^{\rm in}$ for about 4000 random $w$, with 0 mismatches.
+- Theorem 8.14, for 23 000 random $c\in\mathrm{Ch}$:
+  - the critical points are found as the fixed points of $w\mapsto\overline{g(w)}$ with $g(w)=(\bar b-(1+c_3)w^2)/((1-c_3)-bw^2)$, $b=c_1+ic_2$. I derived this equation from $\partial_w\big(\log|w^3-1|-\tfrac32\log Q_c\big)=0$, and residuals of $X_c$ are $\le4\cdot10^{-10}$;
+  - a maximum in $S_0^{\rm out}$, saddles in $S_2^{\rm in}$ (with $5\pi/6<\arg<\pi$) and in $S_5^{\rm in}$, and nothing or a maximum and a saddle in $S_0^{\rm in}$, all in **23 000/23 000**;
+  - $M=1$ in 22 193 samples and $M=2$ in 807.
+- Proposition 8.23(c), for 574 parameters on $\Pi_{60}$ with five critical points:
+  - maximum, saddle, maximum on the ray at $60^\circ$ in this order from $0$ to $\infty$, with the first inside and the last outside $C_0$: 574/574;
+  - the other two saddles exchanged by $w\mapsto\omega\bar w$: 574/574.

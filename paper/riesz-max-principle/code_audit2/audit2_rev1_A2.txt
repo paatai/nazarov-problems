@@ -1,0 +1,13 @@
+== A.2: max|F_eps|, max_t N_eps(t), Q(eps); value, 4-decimal truncation, revision-1 entry ==
+eps=1: 3.205177699 -> 3.2051 (paper 3.2051) ok | 2.91580538 -> 2.9158 (paper 2.9158) ok | 0.9097172304 -> 0.9097 (paper 0.9097) ok
+eps=0.5: 4.325717797 -> 4.3257 (paper 4.3257) ok | 4.96304031 -> 4.963 (paper 4.9630) ok | 1.147333354 -> 1.1473 (paper 1.1473) ok
+eps=0.25: 5.208843604 -> 5.2088 (paper 5.2088) ok | 7.049551752 -> 7.0495 (paper 7.0495) ok | 1.353381343 -> 1.3533 (paper 1.3533) ok
+eps=0.1: 5.847682352 -> 5.8476 (paper 5.8476) ok | 8.71862514 -> 8.7186 (paper 8.7186) ok | 1.490953957 -> 1.4909 (paper 1.4909) ok
+eps=0.05: 6.065426698 -> 6.0654 (paper 6.0654) ok | 9.294086246 -> 9.294 (paper 9.2940) ok | 1.532305427 -> 1.5323 (paper 1.5323) ok
+eps=0.02: 6.196081864 -> 6.196 (paper 6.1960) ok | 9.639397139 -> 9.6393 (paper 9.6393) ok | 1.555724626 -> 1.5557 (paper 1.5557) ok
+A.2 all entries are correct truncations: True
+
+== A.5: ratios from the blind reconstruction's table (max off-plane / max on support) ==
+s=1.0: ratio 1.0359408 -> truncated 1.035 (paper 1.035)
+s=1.5: ratio 1.1132944 -> truncated 1.113 (paper 1.113)
+s=1.8: ratio 1.3832487 -> truncated 1.383 (paper 1.383)

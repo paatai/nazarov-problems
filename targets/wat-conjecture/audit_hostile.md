@@ -1,13 +1,18 @@
-STATUS (2026-12-08 02:30 UTC, hostile auditor, FINAL): line-by-line audit of `constructor_A.md` (version "2026-12-08 01:45
+STATUS (2026-12-08 02:35 UTC, hostile auditor, FINAL): line-by-line audit of `constructor_A.md` (version "2026-12-08 01:45
 UTC") is complete. **No fatal error found.**
 - The Main Theorem (§4; NOTE C6), and with it the WAT conjecture (N166) and Shapiro's question (N228), is **VALID**. Every
   step of the main chain was checked against the exact hypotheses of the cited theorems: §1.1, Thm 1, Lemmas 2.1–2.4, Thm 2,
   Lemmas 3.1–3.2, Thm 3 and §4.
-- The document as a whole is **VALID WITH FIXES**: two required minor fixes and one recommended fix, all outside the main
-  chain (Remark 3.3, ledger wording A14/N1, Remark 2.5), plus five optional presentational fixes.
+- The document as a whole is **VALID WITH FIXES**: three required minor fixes and one recommended fix, none affecting the
+  logic of the main chain, plus four optional presentational fixes.
+  - Required: Remark 3.3; ledger wording A14/N1; the wording "locally bounded density" in Thm 3.
+  - Recommended: Remark 2.5.
+- The coordinator's level-1 blind reconstruction (W1–W3 VALID, W4 VALID WITH FIXES for the same Thm 3 wording) agrees.
+  I read it only after this audit was finished.
 - **Literature:** both problems are open in the literature, with explicit "open" statements in 2007, 2010, 2012 and 2019.
   The result is NEW AS FAR AS WE CAN TELL.
-- Per ROLES.md the claim is not final until the blind reconstruction also rates it VALID.
+- **ROLES.md.** The hostile audit and the blind reconstruction both rate the main claim VALID. The claim can be marked final
+  once R1, R3 and R4 are applied; that decision belongs to the coordinator.
 
 # wat-conjecture — Hostile audit (with literature check) of constructor A
 
@@ -20,7 +25,7 @@ UTC") is complete. **No fatal error found.**
 - `NOTE.md` (version "2026-12-08 01:50 UTC").
 - The standard statements of the cited theorems (see §3.1).
 
-**Auditor's code.** `code_audit/` contains four single-threaded scripts with their outputs, 44 KB in total; see §5.
+**Auditor's code.** `code_audit/` contains four single-threaded scripts with their outputs, about 22 KB in total; see §5.
 
 **Abbreviations.**
 - JC = Julia–Carathéodory theorem, (F2) of the constructor.
@@ -46,11 +51,11 @@ UTC") is complete. **No fatal error found.**
 | Remark 2.5 | Nevanlinna-class φ'; Blaschke products with Σ(1−\|z_n\|)^α < ∞, α < 1/2 | VALID WITH FIXES (claims true, proofs not written) | R2 (recommended) |
 | Lemma 3.1 | β(ζ_1) > 1 ⇒ \|φ(z)\| < \|z\| on a polar box | VALID | — |
 | Lemma 3.2 | Local Löwner: ψ_*(m\|_{E∩I'}) ≤ C·m | VALID | optional O3 (C can be astronomically large; only finiteness is used) |
-| Thm 3 | ψ_*(m\|_{E∩O_>}) ≪ m for every φ | VALID | optional O4 (wording of "locally bounded density") |
+| Thm 3 | ψ_*(m\|_{E∩O_>}) ≪ m for every φ | VALID (proof); the phrase "locally bounded density" needs a wording fix | **R4 (required, wording)** |
 | Remark 3.3 | O_> = 𝕋 when φ(0) = 0 | VALID WITH FIXES (conclusion true, justification is a non sequitur; not used elsewhere) | **R1 (required)** |
 | **Main Theorem (i)** | **λ_0 ≪ m for every non-rotation φ** | **VALID** | — |
 | Main Theorem (ii) | λ_k ≪ m | VALID | — |
-| Main Theorem (iii) | WAT conjecture | VALID | optional O5 (state the monomial-to-WOT step) |
+| Main Theorem (iii) | WAT conjecture | VALID | optional O4 (state the monomial-to-WOT step) |
 | Main Theorem (iv) | Shapiro's question | VALID | — |
 | Remark 4.1 | Tools used | VALID | — |
 | Prop 5.1 | Lacunary rate \|c_n\| ≤ exp(−N_Kτ_K) | VALID | — |
@@ -61,7 +66,8 @@ UTC") is complete. **No fatal error found.**
 | Remark 6.1 | Density bounded uniformly in K for truncated lacunary products | VALID (the annulus 0.8 < \|z\| < 1 is verified numerically) | — |
 | §6 numerics | Histograms, Prop 5.1 ratio 0.738, decay | VALID as evidence (reproduced independently) | **R3 (required, wording)** |
 | §7 | Checklist; β_rad = β | VALID | — |
-| NOTE C1–C9, M1 | Ledger entries mirroring A1–A13 | VALID | — |
+| NOTE C1–C4, C6–C9, M1 | Ledger entries mirroring A1–A13 | VALID | — |
+| NOTE C5 / constructor A8 and Summary | "with locally bounded density" | VALID WITH FIXES | **R4 (required, wording)** |
 | NOTE N1 / constructor A14 | "Bounded densities ... random-zero Blaschke products" | VALID WITH FIXES | **R3 (required, wording)** |
 
 Fix labels: R = required or recommended (§7.1); O = optional (§7.2).
@@ -77,9 +83,10 @@ Any counterexample would have to break one of three steps:
 - the bi-Lipschitz pieces of Theorem 2;
 - Lemma 3.2: subordination on a box.
 
-Each step rests on one classical theorem whose hypotheses hold at **every** point where it is applied, not merely a.e.:
-- Lemma 2.2 rests on JC and LP. JC gives genuine nontangential limits of φ and φ' at every point of Z.
-- Theorem 2 rests on Egorov and Lusin.
+Each step rests on classical theorems whose hypotheses I checked exactly:
+- Lemma 2.2 rests on JC and LP. JC gives genuine nontangential limits of φ and φ' at **every** point of Z, not merely
+  a.e.
+- Theorem 2 rests on JC at the points of a Lusin–Egorov compact set, plus a lower-Lipschitz criterion.
 - Lemma 3.2 rests on Löwner's subordination argument. It needs only V* ≥ 0 on the three sides of the box that lie inside
   𝔻, so no information on φ there is required.
 
@@ -173,8 +180,8 @@ Neither half needs any regularity of φ on 𝕋. Earlier approaches did need it:
 - **Counterexample attempts.**
   - φ = zg gives J_φ = 1 + |z|J_g ≥ 1 + (1−|g(0)|)/(1+|g(0)|) near 𝕋, so β > 1 everywhere.
   - Automorphisms: Z consists of two points, which is null.
-  - Singular inner functions with dense atoms: {β = 1} is a level set of a real-analytic function off the atoms, hence
-    null.
+  - Singular inner functions with finitely many atoms: {β = 1} is a level set of a nonconstant real-analytic function off
+    the atoms, hence null. With infinitely many dense atoms, only LP excludes a fat set.
 
   Nothing breaks the lemma, and LP forbids it in general.
 
@@ -265,6 +272,12 @@ Neither half needs any regularity of φ on 𝕋. Earlier approaches did need it:
 - For Borel A with m(A) = 0, m(E ∩ O_> ∩ ψ^{−1}A) ≤ Σ C_{il}·m(A) = 0. The set is Borel because O_> is open and ψ is Borel
   on E. Correct.
 - Theorem 3 holds for every φ: for rotations O_> = ∅. It uses neither φ(0) ≠ 0 nor Lemma 2.2.
+- **Wording ("the density is locally bounded on each box").** What is proved is local in the **source**:
+  ψ_*(m|_{E∩I'}) ≤ C(I')·m for each compact I'.
+  - Read in the target variable, the statement "the density of ψ_*(m|_{E∩O_>}) is locally bounded" is false.
+  - For an automorphism, O_> is an arc whose endpoints are the two critical points of arg ψ (where β = 1). There the
+    push-forward has fold singularities ~|θ − θ_c|^{−1/2}: integrable but unbounded.
+  - Fix R4. The blind reconstruction (W4) flags the same point.
 
 ### 3.11 Main Theorem: the cover
 
@@ -273,7 +286,7 @@ Neither half needs any regularity of φ on 𝕋. Earlier approaches did need it:
 - **(ii)** |λ_k| ≤ λ_0.
 - **(iii)** Use §1.1 and Riemann–Lebesgue. Then ⟨S^{*n}C_φS^n z^α, z^β⟩ = \widehat{φ^{n+α}}(n+β) → 0 for all α, β ≥ 0.
   - The bound ‖S^{*n}C_φS^n‖ ≤ ‖C_φ‖ upgrades this to WOT convergence to 0 by density (NS Remark (a), p. 7).
-  - The constructor's "That is" leaves this step implicit; optional fix O5 states it.
+  - The constructor's "That is" leaves this step implicit; optional fix O4 states it.
 - **(iv)** A holomorphic f: 𝔻 → 𝔻̄ is either a self-map of 𝔻 or a unimodular constant. Correct.
 - **Verdict:** VALID.
 
@@ -400,9 +413,14 @@ They use methods different from `code_A`:
   - These agree with code_A's 512-bin histograms to ≤ 0.2%. At K = 8 the histogram shows 1.504 against the exact 1.5022.
     A 16× finer θ grid gives the same exact values, and 512-bin averages of the exact density give 1.5022. The 1e−3
     difference is the histogram's equispaced-sample quadrature noise (about 500 preimages per bin).
-  - Base point and arc: z0 = 0.9, I' = {|t| ≤ π/8}.
-- Part C (negative control): φ = (a−z)/(1−az). Here max over |z| = r0 of |φ|/|z| is 1.0728 > 1, so the hypothesis fails,
-  and at z0 = 0.513+0.799i the sharp ratio is 1.798 > 1. So the test can detect a failure of the hypothesis.
+  - Base points: z0 = s·e^{iα} with s ∈ {0.85, 0.9} and α ∈ {0, 0.7, 2.1, 4.0}, 8 points in all. Each uses the arc
+    I' = {|t − α| ≤ π/8}. The table shows the worst case over the 8 points.
+- Part C (negative control): φ = (a−z)/(1−az) with a = 0.5, on the annulus r0 = 0.9. The density is a weighted histogram
+  with 2^22 samples and 720 bins.
+  - max over |z| = r0 of |φ|/|z| is 1.0728 > 1, so the hypothesis fails.
+  - At z0 = 0.95e^{i} = 0.513+0.799i the sharp ratio is 1.798 > 1.
+
+  So the test can detect a failure of the hypothesis.
 
 **(b) `lowner_noninner.py`, Lemma 3.2 with E ≠ 𝕋.**
 - φ = B_K·O_C, where O_C is outer with |O_C| = 1 on C (three arcs, m(C) = 0.665775) and 1/2 off C. Then φ(0) ≠ 0 and
@@ -451,6 +469,8 @@ form, the uniformity of Remark 6.1, and the side results. All of them pass.
   - "This measure, obtained as an application of Herglotz's theorem, is only available when k = 0." This confirms the
     constructor's Remark 1.2.
 - **Čučković–Nikpour**, J. Math. Anal. Appl. 408 (2013). The adjoint route is closed.
+- **Matache**, Oper. Matrices 9 (2015) 277–303, Thm 4 (citing his earlier work). C_φ*C_φ is always WAT, with symbol
+  dm_{φ^{−1}}/dm. This concerns a different operator and implies nothing for C_φ.
 - **OpenAlex, checked 2026-12-08.**
   - NS = W2134736558 has 21 citing works (2007–2026). Titles were screened, and the abstracts of the 2017–2026 items were
     checked where available. None claims the conjecture or its k = 0 case.
@@ -518,6 +538,12 @@ form, the uniformity of Remark 6.1, and the side results. All of them pass.
   > singularities at critical points of arg ψ)
 
   For the lacunary products, the exact values in §5(a) of this audit may be cited instead.
+- **R4 (required, wording; Thm 3, the Summary line for Thm 3, ledger A8, NOTE C5).** Replace "and the density is locally
+  bounded on each box" and "with locally bounded density" with:
+
+  > and ψ_*(m|_{E∩I'}) ≤ C(I')·m for every compact subarc I' of the outer side of each box. This bound is local in the
+  > source; the density of ψ_*(m|_{E∩O_>}) itself can be unbounded, e.g. near the images of the two critical points of an
+  > automorphism.
 
 ### 7.2 Optional (presentation only; no effect on validity)
 
@@ -526,10 +552,8 @@ form, the uniformity of Remark 6.1, and the side results. All of them pass.
 - **O2 ((F3), Lemma 2.2).** Apply LP to the holomorphic G = zφ' − φ, whose angular limit on Z is (β−1)φ(ζ) = 0. Give a
   theorem number for LP from one of the cited books.
 - **O3 (Lemma 3.2 / Theorem 3).** Add one sentence: C = C(I') can be astronomically large, and only finiteness is used.
-  Any quantitative use, such as O1 rates or L^p bounds, must control it.
-- **O4 (Theorem 3).** Replace "the density is locally bounded on each box" with "ψ_*(m|_{E∩I'}) ≤ C(I')·m for each compact
-  subarc I' of the outer side of each box".
-- **O5 (Main Theorem (iii)).** Add: matrix entries are \widehat{φ^{n+α}}(n+β) (k = α − β), and the bound
+  Any quantitative use, such as the rates or L^p bounds of NOTE O1, must control it.
+- **O4 (Main Theorem (iii)).** Add: matrix entries are \widehat{φ^{n+α}}(n+β) (k = α − β), and the bound
   ‖S^{*n}C_φS^n‖ ≤ ‖C_φ‖ gives WOT convergence to 0 (NS Remark (a), p. 7).
 
 ---------------------------------------------------------------------------------------------------------------------------
@@ -541,10 +565,15 @@ form, the uniformity of Remark 6.1, and the side results. All of them pass.
   statement they can test.
 - **Remaining risk.** The literature search cannot exclude an unpublished resolution or a counterexample that is not
   indexed. No resolution or counterexample was found in any of the searches of §6.
-- **Required by ROLES.md before the claim is final:**
-  - the blind reconstruction (`blind_statements.md`, levels W1–W4) must also rate it VALID;
-  - fixes R1 and R3 must be applied, and R2 should be.
-- **Suggested next step for the blind reconstructor.** Reconstruct independently:
-  - the dichotomy β ≤ 1 versus β > 1;
-  - Lemma 2.2 with G = zφ' − φ;
-  - the local subordination of Lemma 3.2, which is the only non-textbook step.
+- **Status against ROLES.md.**
+  - `AUDIT.md` records a level-1 blind reconstruction (`blind_reconstruction.md`): W1 VALID, W2 VALID, W3 VALID, W4 VALID
+    WITH FIXES (the wording of R4). I read it only after this audit was complete; its independent route agrees with this
+    audit at every step.
+  - The ROLES.md standard (hostile audit plus blind reconstruction, both VALID) is therefore met once R1, R3 and R4 are
+    applied. R2 should be applied as well.
+- **Suggested next steps.**
+  - Apply R1, R3 and R4 (and R2) in `constructor_A.md` and `NOTE.md`.
+  - A write-up can then rely on the verified main chain: the dichotomy β ≤ 1 versus β > 1, Lemma 2.2 via G = zφ' − φ, and
+    the local subordination of Lemma 3.2, which is the only step not taken from a textbook.
+  - The natural open follow-up is NOTE O1 (rates; L^p bounds for dλ_0/dm). There note O3 applies: the size of C(I') must
+    be controlled.
