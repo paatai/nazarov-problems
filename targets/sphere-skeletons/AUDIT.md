@@ -92,3 +92,22 @@ Literature: h is Laguerre's centre of mass of the zeros; Proposition 1 follows f
 the 3-or-5 count is known (Kidambi 1999); Theorem A, Theorem 8.3, Theorem P3 and Proposition 10.1 new as far as we can tell.
 Status: hostile B passed; blind B level 2 (bc-9b4cc496…) running for K3 (Theorem 8.3) and K4 (Theorem P3).
 
+## Blind reconstruction B2, level 2 (bc-9b4cc496…, `blind_reconstruction_B2.md`), finished 2026-12-07 16:59 PT — recorded by the coordinator
+Given the statements of the key lemmas only (no proofs), own proofs: L1 (Tube Lemma) VALID WITH FIXES (closed down-set, saddle in the interior, no critical
+point on the boundary); L2 (fixed separatrices) VALID (at every chamber parameter: the flow crosses each mirror circle strictly, away from c's side);
+L3 (trapping of δ(s′), endpoint table, dumbbell excluded) VALID WITH FIXES (orientation: in the level-1 chamber convention the flow crosses C_0 outwards, so
+T0 lies outside the disc); L4 (five steps of Lemma P) VALID WITH FIXES (all steps hold on the two-maxima region; double connections a → x → b never occur
+since L2 holds everywhere). **K3 VALID** (no Morse–Smale configuration is a dumbbell; one maximum ⇒ figure-eight; 𝒯₃ ⊆ {(1), (2), (3), (5), (6)});
+**K4 VALID** (almost every three-point configuration is Morse–Smale: Conjecture P holds for N = 3); K2 fix confirmed (no fold point for w ∈ {0, ∞}).
+Numerics (evidence only): all 3,100 two-maxima samples gave theta.
+
+## Coordinator's verdict on the second pass (2026-12-07 16:59 PT)
+**VERIFIED (passed hostile audit B and blind reconstruction B at levels 1–2):** Proposition 1 and the conjugacy h = φ∘h_0∘φ^{−1}, h_0 = 1/w² (known in
+substance: Laguerre's centre of mass, Bôcher 1904, Möbius covariance); Lemma 4.1 (critical points ⇔ geodesics; fold point, none for w = 0, ∞); Theorem A
+(positions of all critical points; Ω open, connected, nondegenerate; degenerate-maximum convention fixed); Theorem 8.3 (the dumbbell never occurs;
+𝒯₃ ⊆ {figure-eight, theta, digon with a loop, map (5), map (6)}; M = 1 ⇒ figure-eight); **Theorem P3: Conjecture P holds for N = 3, so almost every
+configuration of three points is Morse–Smale** (removes the conditional status of the paper's Corollary cor:conditional for N = 3); Proposition 10.1
+(Statement B on parts of ∂Ω). New as far as we can tell: Theorem A, Theorem 8.3, Theorem P3, Proposition 10.1. Open: Conjecture C (only figure-eight and
+theta for N = 3), reduced to Statement B (B ⇔ B′ ⇒ C; C ⇔ B on Ω ∖ E), and N ≥ 4. N069 stays PARTIAL (stronger). Next: version 2 of
+`paper/sphere-skeletons/` with a section on N = 3, then two paper audits.
+

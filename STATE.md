@@ -187,7 +187,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - sphere-skeletons constructor B (N069 follow-up; 15:45 PT, unaudited): Conjecture C reduced to Statement B; proved: Lemma P for N = 3, dumbbell
   excluded (𝒯₃ within five maps), M = 1 ⇒ figure-eight, positions of critical points (Theorem A). Blind B level 1 (16:23 PT): K1, K5 valid,
   K2 valid with fix, K3/K4 inconclusive → level 2 (bc-9b4cc496…) running; hostile B (16:55 PT): no fatal error, all valid (fixes:
-  degenerate max in M, one sentence in P3, B ⇒ C not ⇔); Thms A, 8.3, P3, Prop 10.1 new AFAWCT; Props 1–2 known in substance.
+  degenerate max in M, one sentence in P3, B ⇒ C not ⇔); Thms A, 8.3, P3, Prop 10.1 new AFAWCT; Props 1–2 known in substance. Blind B2
+  level 2 (16:59 PT): K3, K4 VALID. **VERIFIED: Lemma P for N = 3 (a.e. three-point configuration Morse–Smale), dumbbell excluded (𝒯₃ within five
+  maps), Theorem A.** Conjecture C open (Statement B). Paper v2 writer: launching.
 
 ## Twelfth wave (launched 10:46 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
 - disc-capacity (P026-Q2 / N147, BNS disc version with capacity): **N147 PARTIAL (modest)** (hostile + blind; 14:15 PT): precise form Q-δ₀
