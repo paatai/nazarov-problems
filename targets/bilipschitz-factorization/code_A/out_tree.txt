@@ -1,0 +1,7 @@
+trees (depth, branch, shrink):
+  d=2 b=3 s=0.2: nzeros=9 sup=1.4575
+  d=3 b=3 s=0.15: nzeros=27 sup=1.6833
+  d=4 b=2 s=0.2: nzeros=16 sup=1.3930
+  d=3 b=4 s=0.1: nzeros=64 sup=1.9718
+  d=5 b=2 s=0.15: nzeros=32 sup=1.4780
+  d=6 b=2 s=0.1: nzeros=64 sup=1.4290

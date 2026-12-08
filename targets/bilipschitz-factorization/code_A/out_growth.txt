@@ -1,0 +1,16 @@
+n=40 trial=0: sup=1.4701 at -0.3520+0.4306j; dist to 3 nearest zeros=[0.11635 0.15324 0.165  ]; nearest-zero gap=0.20328
+n=40 trial=1: sup=1.5895 at 0.2630-0.7229j; dist to 3 nearest zeros=[0.05496 0.11635 0.13134]; nearest-zero gap=0.07021
+n=40 trial=2: sup=1.5389 at -0.5677-0.5672j; dist to 3 nearest zeros=[0.11635 0.11786 0.15481]; nearest-zero gap=0.11268
+n=40 trial=3: sup=1.5271 at -0.7113+0.1191j; dist to 3 nearest zeros=[0.05989 0.11635 0.13779]; nearest-zero gap=0.12281
+n=40: max over trials 1.5895
+n=80 trial=0: sup=1.6941 at 0.6159-0.5459j; dist to 3 nearest zeros=[0.02707 0.0391  0.08541]; nearest-zero gap=0.05484
+n=80 trial=1: sup=1.6760 at -0.2215-0.3942j; dist to 3 nearest zeros=[0.07527 0.08873 0.11635]; nearest-zero gap=0.08857
+n=80 trial=2: sup=1.7282 at 0.3428-0.1288j; dist to 3 nearest zeros=[0.10935 0.12961 0.15086]; nearest-zero gap=0.09421
+n=80 trial=3: sup=1.5774 at 0.4412+0.3608j; dist to 3 nearest zeros=[0.02433 0.02707 0.14507]; nearest-zero gap=0.04107
+n=80: max over trials 1.7282
+n=160 trial=0: sup=1.5188 at -0.5795-0.7738j; dist to 3 nearest zeros=[0.01177 0.01708 0.03804]; nearest-zero gap=0.02883
+n=160 trial=1: sup=1.6897 at -0.3870+0.2184j; dist to 3 nearest zeros=[0.04417 0.05227 0.15768]; nearest-zero gap=0.09534
+n=160: max over trials 1.6897
+n=320 trial=0: sup=27857695405470720390163477167534355323732293917485605966627995648.0000 at 1.2000+1.2000j; dist to 3 nearest zeros=[0.74402 0.75122 0.76787]; nearest-zero gap=0.02506
+n=320 trial=1: sup=8327720473039222733691531338358408452874233997078749746561024.0000 at -1.2000+1.2000j; dist to 3 nearest zeros=[0.71285 0.73908 0.74852]; nearest-zero gap=0.05634
+n=320: max over trials 27857695405470720390163477167534355323732293917485605966627995648.0000

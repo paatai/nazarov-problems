@@ -1,0 +1,12 @@
+zero at z0: False  n=2: best |B nu(0)| found = 0.8333
+zero at z0: False  n=3: best |B nu(0)| found = 1.0833
+zero at z0: False  n=4: best |B nu(0)| found = 1.2149
+zero at z0: False  n=6: best |B nu(0)| found = 1.5929
+zero at z0: False  n=8: best |B nu(0)| found = 1.7522
+zero at z0: False  n=10: best |B nu(0)| found = 1.9255
+zero at z0: True  n=2: best |B nu(0)| found = 0.3233
+zero at z0: True  n=3: best |B nu(0)| found = 0.4632
+zero at z0: True  n=4: best |B nu(0)| found = 0.5878
+zero at z0: True  n=6: best |B nu(0)| found = 0.7020
+zero at z0: True  n=8: best |B nu(0)| found = 0.8037
+zero at z0: True  n=10: best |B nu(0)| found = 0.8118

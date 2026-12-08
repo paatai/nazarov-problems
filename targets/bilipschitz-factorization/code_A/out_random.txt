@@ -1,0 +1,6 @@
+random uniform in disc:
+  n=  5: max sup|Bnu| = 1.2895
+  n= 10: max sup|Bnu| = 1.4137
+  n= 20: max sup|Bnu| = 1.6678
+  n= 40: max sup|Bnu| = 1.6104
+  n= 80: max sup|Bnu| = 2.1371
