@@ -1,0 +1,83 @@
+# Revisions — paper/zygmund-exponent
+
+## Revision 1
+
+Revision 1 answers the two paper audits of the version with `main.tex` md5 b7e697bcd409929077dddd796171a0be and `main.pdf` md5
+72d04bd96a03673a2e813dc94bc64e89 (17 pp.):
+
+- `AUDIT_paper_1.md` (audit 1): PASS WITH FIXES; required items M1, M2, S1–S4, C1, P1.
+- `AUDIT_paper_2.md` (audit 2): PASS WITH FIXES; required items M1, M2, S1–S3, P1–P3.
+
+Every required item of both audits is applied, with the auditors' replacement texts. Where both audits address the same passage, the two
+texts are merged so that the result contains the content of both; the row says how. Each change replaces text inside one source line, so
+the line numbers below are valid for both versions of `main.tex` (780 lines). Item ids such as "1-M1" mean audit 1, item M1; "1-§8.2" is
+item 2 of §8 of audit 1 and "2-§2.4" is item 4 of §2 of audit 2 (the optional lists).
+
+Revised version: `main.tex` md5 60eaa1b059091b4321d0d8a51df759d4, `main.pdf` md5 a8f26972a21a278c1b62cb75ee8d7938, 18 pp.
+
+### Required fixes
+
+| Audit | Item | Location | New text (brief) |
+|---|---|---|---|
+| 1 | M1 | Remark 4.6, last sentence (l. 441) | Merged with 2-M2. The supremum "grows with exponent at most 1 (Corollary 4.5), and with exponent exactly 1 if moreover N(μ) ≥ 8/(9π²e⁴μ²) for small μ (Proposition 6.2: the set S_p in the proof of Proposition 6.2(ii) lies in [0, 2p²) with 2p² ≤ 8/(9π²e⁴μ²) < μ⁻²)". New last sentence: "Some lower bound on N(μ) is needed: if N(μ) is bounded, then Λ has boundedly many elements, and Theorem 1.4 of [Na1] gives log C(E,Λ) = O(log 1/μ)." The two-part form and the threshold are those of 2-M2; the parenthesis and the last sentence are those of 1-M1. The threshold of 2-M2 is smaller than the μ⁻² of 1-M1, and the parenthesis of 1-M1 shows that it suffices. |
+| 1 | M2 | Proposition 6.5: statement, last sentence (l. 644); proof, last sentence (l. 648) | Statement, merged with 2-M1: "The bound for dim V holds for every Λ ⊃ S_p + N, N ∈ ℤ, and so does the eigenvalue count if moreover Λ ∈ 𝒵_R for some R, that is, R(Λ) < ∞ (for such Λ the operator T_J − μI is Hilbert–Schmidt, as in the proof of Lemma 2.1, so the spectrum of T_J in [0, μ/4] consists of eigenvalues of finite multiplicity); for instance for Λ_∞ and arcs of length 1/(12πep_l)." Proof, added after "use the subspace e_NW ⊂ L²_Λ.": "If moreover R(Λ) < ∞, then T_J − μI is a Hilbert–Schmidt operator (proof of Lemma 2.1), so the spectrum of T_J in [0, μ) consists of eigenvalues of finite multiplicity, and the min–max principle applies there." |
+| 1 | S1 | Abstract (l. 46) | Merged with 2-S1: "for a family of periodic multi-scale ("Swiss cheese") sets with at most n = [8R/μ(E)] levels of holes of relative size at most 1/(n+1) (under mild divisibility and size conditions), uniformly in the ratio of consecutive scales; for holes of relative size exactly 1/(n+1) the one-step bound gives nothing uniform for these sets." The parenthesis is from 2-S1, the rest from 1-S1. |
+| 1 | S2 | §8, "Summary of the scope" (l. 732) | Merged with 2-S3: "and for the periodic Swiss-cheese sets of Corollary 5.9, with at most n levels of holes of relative size at most 1/(n+1) and the side conditions 4 ∣ ρQ, d₁ < μ/2, M ≥ 8 (uniformly in the ratio of scales);". The side conditions are added as the revision request asks. |
+| 1 | S3 | Problem 8.5 (l. 729); Remark 7.2, last sentence (l. 695) | Problem 8.5, merged with 2-S3: "by Corollary 5.9 its sets E cannot be periodic Swiss-cheese sets satisfying the hypotheses of that corollary (at most n levels, holes of relative size at most 1/(n+1), 4 ∣ ρQ, d₁ < μ/2, M ≥ 8)." Remark 7.2, with the wording of 2-§2.4: "Corollary 5.9 verifies the bound C(E,Λ) ≤ e^{w_{A′}(μ)}, which (ML1) gives through Proposition 7.1(a), on the periodic Swiss-cheese sets of that corollary (at most n levels, holes of relative size at most 1/(n+1), 4 ∣ ρQ, d₁ < μ/2, M ≥ 8)." |
+| 1 | S4 | §1.2, item (4) (l. 140) | The parenthesis ends "…, the scales decreasing by a factor Q, under the side conditions 4 ∣ ρQ, d₁ < μ/2 and M ≥ 8 of Theorem 5.8 and Corollary 5.9)". This text contains 2-S2. |
+| 1 | C1 | Bibliography, [Ma] (l. 752) | "Cited as in [Be], whose abstract refers to a theorem of Mandelbrojt on p. 84 of this book." |
+| 1 | P1 | §1.2, item (1) (l. 130) | "Let n ≥ 1 and 0 < τ ≤ 1." inserted after "(Theorem 3.1)."; "on a set G of measure γ > 0". This text contains 2-P1. |
+| 2 | M1 | Proposition 6.5, statement, last sentence (l. 644) | Merged with 1-M2 (text in that row). The bound for dim V is stated for every Λ ⊃ S_p + N, the eigenvalue count for Λ ∈ 𝒵_R, with the parenthesis of 2-M1 (T_J − μI is Hilbert–Schmidt; the spectrum in [0, μ/4] consists of eigenvalues of finite multiplicity). The example Λ_∞ is kept. |
+| 2 | M2 | Remark 4.6, last sentence (l. 441) | Merged with 1-M1 (text in that row): "grows with exponent at most 1 (Corollary 4.5), and with exponent exactly 1 if moreover N(μ) ≥ 8/(9π²e⁴μ²) for small μ (Proposition 6.2: …)". |
+| 2 | S1 | Abstract (l. 46) | Merged with 1-S1 (text in that row); "(under mild divisibility and size conditions)" is from 2-S1. |
+| 2 | S2 | §1.2, item (4) (l. 140) | Covered by 1-S4: "under the side conditions 4 ∣ ρQ, d₁ < μ/2 and M ≥ 8 of Theorem 5.8 and Corollary 5.9". |
+| 2 | S3 | Problem 8.5 (l. 729); §8, "Summary of the scope" (l. 732) | Merged with 1-S3 and 1-S2 (texts in those rows): "its sets E cannot be periodic Swiss-cheese sets satisfying the hypotheses of that corollary (…)"; "with at most n levels of holes of relative size at most 1/(n+1) and the side conditions …". |
+| 2 | P1 | §1.2, item (1) (l. 130) | Covered by 1-P1: "Let n ≥ 1 and 0 < τ ≤ 1." |
+| 2 | P2 | §1.2, item (5) (l. 141) | "in particular D₁(m) ≥ exp(c₁/m) for 0 < m ≤ 1/(9πe²), with c₁ = 2/(3πe²)"; "On arcs of length μ = 1/(12πep)". |
+| 2 | P3 | Remark 3.8(2) (l. 373) | Begins "(2) (Sketch, not used in this paper.) An alternative proof …". The last sentence is shortened as in 1-§8.6 (below). |
+
+### Edits for consistency with the scope fixes
+
+The audits list the abstract, §1.2(4), Remark 7.2, Problem 8.5 and the §8 summary. Two further sentences summarized the Swiss-cheese
+result in the same way and were changed for the same reason.
+
+| Audit | Item | Location | New text (brief) |
+|---|---|---|---|
+| 1, 2 | 1-S1–S4, 2-S1–S3 | §1.2, "Credits and novelty" (l. 145) | "… and for the Swiss-cheese sets of Corollary 5.9 are new" (was "for Swiss-cheese sets"). |
+| 1, 2 | 1-S1–S4, 2-S1–S3 | §1.3, end (l. 152) | "… by a different argument, for the periodic Swiss-cheese sets of Corollary 5.9" (was "for periodic Swiss cheese"). |
+
+### Optional items taken (no change of content)
+
+| Audit | Item | Location | New text (brief) |
+|---|---|---|---|
+| 1 | §8.2 | Remark 4.6, first sentence (l. 441) | "the proof of Theorem 3.6 (§1.3), log C ≲ R²μ⁻² log(R/μ)" (was "Theorem 3.6, …"). |
+| 1 | §8.3 | §1.3 (l. 148) | "(l. 4088–4095)" (was 4087–4095). |
+| 1 | §8.4 | §1.1, quotation of Mandelbrojt's theorem (l. 107) | "[the source prints [0, ℕ] here]" after "for each N = 1, 2, …". |
+| 1, 2 | 1-§8.5, 2-§2.1 | Remark 5.10(1) (l. 594) | "The proof uses only Q ≥ 36, which follows from ρQ ≥ 4 and ρ ≤ 1/9;" (text of 2-§2.1). |
+| 1 | §8.6 | Remark 3.8(2), last sentence (l. 373) | "This route gives Theorem 3.1 with another absolute constant." |
+| 1, 2 | 1-§8.8, 2-§2.2 | Corollary 4.7(ii) (l. 449) | "; and, by Corollary 4.3, E is not a union of at most exp(cμ^{1−β}) arcs" (text of 2-§2.2). |
+| 2 | §2.4 | Remark 7.2, last sentence (l. 695) | Merged into 1-S3 (above). |
+| 2 | §2.5 | Bibliography, [Ma] (l. 752) | Superseded by 1-C1 (above). |
+| 2 | §2.6 | Bibliography, [Zy] (l. 776) | "(Zbl 0032.06301)" added; the identifier was checked on zbMATH. |
+| 2 | §2.7 | Proposition 6.5, proof (l. 648) | Covered by the sentence of 1-M2 (the min–max principle below the essential spectrum). |
+
+### Optional items not taken
+
+- 1-§8.1 and 2-§2.3 (how Mandelbrojt's constant depends on R). Either change would alter content: weakening "exp(B(R)/μ)" in §1.2 and
+  "≲ RK/μ", "≲ RN/μ" in Remarks 4.4 and 4.6, or adding the gluing argument that B depends on Λ only through R.
+- 1-§8.7 (abstract: "up to logarithmic factors (depending on K only through log K)", and the same for N). It changes how the abstract
+  states the results.
+- 1-§8.9 (writing \cite[Theorem~3.6]{Na1} at the first use in each section). This is a presentation change spread over several sections and
+  is not needed for correctness.
+
+### Not changed
+
+The title, the author line and the acknowledgment line are unchanged. No theorem, lemma or corollary statement changes except the
+extension clause of Proposition 6.5; Corollary 4.7(ii) only changes its justification ("by Corollary 4.3" instead of "in particular"). No
+proof changes except the added last sentence of the proof of Proposition 6.5. `code/` is unchanged (25 checks, all pass).
+
+### Build
+
+Three pdflatex passes in /tmp (the PDF was copied here). The log has no warnings, no undefined references and no overfull or underfull
+boxes. There are no auxiliary files in this directory. The paper has 18 pp. (17 before); the bibliography now starts on p. 18. The PDF
+Author is "Curated by Paata Ivanisvili"; Creator and Producer are empty.

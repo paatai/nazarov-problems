@@ -565,3 +565,4 @@
 - 2026-12-07 22:57 PT — density-zero-spectrum VERIFIED (hostile + blind): no indicator on separated Riesz skeletons (which can have density zero) and no zero divisors on them (support recurrent) — new as far as we can tell; the lacunary exclusion is known (Nazarov 1993). N161 → PARTIAL in repo.
 - 2026-12-07 23:19 PT — zygmund-exponent paper audit 2: PASS WITH FIXES (no gap in any proof; eight local text changes). Waiting for audit 1.
 - 2026-12-07 23:20 PT — zygmund-exponent paper audit 1: PASS WITH FIXES (all proofs correct; overlapping local fixes). Revision 1 delegated to the paper writer (both audits merged).
+- 2026-12-07 23:34 PT — zygmund-exponent paper revision 1 (all required fixes of both audits; 18 pp.). Sent to both auditors for confirmation.

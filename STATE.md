@@ -25,7 +25,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 - semi-one-sided (N134): writer running (bc-ab04a407…).
 - zygmund-exponent (N133): paper drafted (22:46 PT; 17 pp.); paper audit 2 (23:19 PT): PASS WITH FIXES (no gap; Prop. 6.5 restricted to Λ ∈ 𝒵_R;
   Remark 4.6 "exponent at most 1"; Swiss-cheese hypotheses in the abstract, §1.2(4), §8; three presentation points); audit 1 (23:20 PT):
-  PASS WITH FIXES (same points + [Ma] note, τ ≤ 1). Revision 1 by the writer (bc-edc652c9…): running.
+  PASS WITH FIXES (same points + [Ma] note, τ ≤ 1). Revision 1 done (23:33 PT; 18 pp.); confirmation by both auditors: running.
 - small-order-argument (N061): SOLVED; paper FINAL.
 - burgers-continuity (N171): SOLVED; paper FINAL.
 - triangle-dissection (W001-Q2 / N230): no new admissible n; certified finite impossibility results (side 7, 11; heptiamonds); PAUSED.

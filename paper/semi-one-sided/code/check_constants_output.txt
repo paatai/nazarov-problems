@@ -1,0 +1,49 @@
+PASS  e^{4/(3e)} < 1.634  1.633142
+PASS  Lemma 2.2: sum_{x/2<m<x} 1/m <= 1 (grid x <= 400)  max 1.000000
+PASS  Lemma 2.2: x sum_{x/2<m<x} 1/m^2 <= 2 (grid x <= 400)  max 1.999000
+PASS  Lemma 2.2(c): 3/8 + 2 = 2.375 < 2.4  
+PASS  Prop 4.1: 2 sqrt(9.6) e^{4/(3e)} 2^{1/6} (5/3)^{1/12} < 11.9  11.8536
+PASS  Prop 4.3: c(1/2) = 48 log 2  33.271065
+PASS  Prop 4.3: c(0.9) close to 32 + (8/3)(1-r)^2  c=32.02959676, 32+(8/3)(1-r)^2=32.02666667
+PASS  Prop 4.3: c(0.99) close to 32 + (8/3)(1-r)^2  c=32.00026936, 32+(8/3)(1-r)^2=32.00026667
+PASS  Prop 4.3: c(0.999) close to 32 + (8/3)(1-r)^2  c=32.00000267, 32+(8/3)(1-r)^2=32.00000267
+PASS  Lemma 5.1(ii): series coefficients 1/(j(j+1)) - 1/(j 2^j) >= 0, 2 <= j <= 1000  
+PASS  Lemma 5.1(ii): log(mu_N/2) + 1 >= -1e-12 for 2 <= N <= 2e5 (floating point)  min 4.167e-12
+PASS  Lemma 5.1(ii): identity for log(mu_N/2), N=2  -0.9547712524
+PASS  Lemma 5.1(ii): identity for log(mu_N/2), N=3  -0.9808292530
+PASS  Lemma 5.1(ii): identity for log(mu_N/2), N=10  -0.9983283094
+PASS  Lemma 5.1(ii): identity for log(mu_N/2), N=1000  -0.9999998333
+PASS  Lemma 5.1(iii): 1 + 2/e < 2  
+PASS  Prop 5.3: sqrt2 (5/3)^{1/4} < 1.61  1.60686
+PASS  Prop 5.3: 1.61 (1/20)^{1/4} <= 1  0.76132
+PASS  Prop 5.3: 2 sqrt(9.6) e^{4/(3e)} 1.61^{1/3} < 12  11.8613
+PASS  Prop 5.4: (1/2)log2 + (1/4)log(5/3) + (1/4)log2 < 1  0.6476
+PASS  Lemma 6.1: 5 + 2/e <= 5.74  5.73576
+PASS  Lemma 6.1: 6 e^{4/(3e)} 3^{1/6} < 11.8  11.7678
+PASS  Lemma 6.1: 5.74 < 16/e  16/e=5.8861
+PASS  Lemma 6.1: 4 sqrt3 < 7  6.9282
+PASS  Lemma 6.1: -log(1-x) <= 2x on [0,1/2]  
+PASS  Prop 6.2: 2 sqrt(9.6) 23.6 (5/3)^{1/24} < 150  149.390
+PASS  Prop 7.2: e^{4/(3e)} 3^{1/6} < 2  1.9613
+PASS  Prop 7.2: 1 + 2/e <= 2  
+PASS  Prop 7.2: 3 e^{1/100}/100 <= 0.031 and 3 + it <= 3.05  0.03030
+PASS  Prop 7.2: 1/6 - 0.031 > 1/8  
+PASS  Prop 7.2: 1800 e < 4900  4892.9
+PASS  Prop 7.2: 3 * 600 = 1800  
+PASS  Theorem D: 2 sqrt(9.6) 2 (5/3)^{1/16} < 13  12.7956
+PASS  Theorem D: 3.05 * 16 = 48.8 < 49  
+PASS  Cor D.1: 98 * 16 = 1568 < 1600  
+PASS  Cor D.2: 4900 * 4 = 19600  
+PASS  Section 8: e^{4/(3e)} 2^{1/6} <= 2  1.8331
+PASS  Prop 1.1: e^(pi ab)(alpha+beta) <= 3/(4 pi b) at b=1.0  2.231e-01 <= 2.387e-01
+PASS  Prop 1.1: e^(pi ab)(alpha+beta) <= 3/(4 pi b) at b=2.0  1.171e-01 <= 1.194e-01
+PASS  Prop 1.1: e^(pi ab)(alpha+beta) <= 3/(4 pi b) at b=4.0  5.939e-02 <= 5.968e-02
+PASS  Prop 1.1: e^(pi ab)(alpha+beta) <= 3/(4 pi b) at b=8.0  2.980e-02 <= 2.984e-02
+PASS  Remark 8.3: |h'(0)| formula consistent, y=10.0  ratio=0.41587, 4/(pi e)=0.46840
+PASS  Remark 8.3: |h'(0)| formula consistent, y=100.0  ratio=0.46238, 4/(pi e)=0.46840
+PASS  Remark 8.3: |h'(0)| formula consistent, y=1000.0  ratio=0.46779, 4/(pi e)=0.46840
+INFO  48 log 2 = 33.2711
+INFO  384 log 192 = 2018.9 (Theorem C, eta=1, kappa=0)
+INFO  784 log 19600 = 7748.5 (Corollary D.2, q0=1, eta->1, kappa=0)
+
+44/44 checks passed
