@@ -714,3 +714,4 @@
 - 2026-12-08 14:20 PT — gef-deviations (N078) paper version 2 FINAL (both v2 paper audits PASS, 0 required fixes; 25 pp.).
 - 2026-12-08 14:20 PT — skeleton-topology (N068) constructor B: computer-assisted certification that configuration Θ occurs with positive probability (answers the project's own earlier Question 12.4 negatively; NSV Question 12.5 stays open), unaudited; hostile audit and independent re-certification launched.
 - 2026-12-08 14:20 PT — N231 (almost periodicity at the centre): hostile audit of constructor B VALID WITH FIXES (Theorem A answers the natural bounded version positively); blind reconstruction pending.
+- 2026-12-08 14:27 PT — lpp-weights (N211): paper version 2 (29 pp.; DKNPS properties iff exponential upper tail for integrable atomic laws); two independent paper audits launched.
