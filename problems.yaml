@@ -4038,6 +4038,8 @@ problems:
   - self-similar measures
   - irrational rotation
   - correlation dimension
+  recorded: 2026-12-08 05:50 PT
+  recorded_commit: 98b7f17
 - id: N192
   slug: furstenberg-s-projection-question-for-the-one-di
   title: Furstenberg's projection question for the one-dimensional Sierpiński gasket
