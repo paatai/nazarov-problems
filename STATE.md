@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 13:03 PT (= 21:03 UTC; hour ~65 of 135). Checkpoint 11:30 PT: nothing stalled.
+Last updated: 2026-12-08 13:04 PT (= 21:04 UTC; hour ~65 of 135). Checkpoint 11:30 PT: nothing stalled.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -480,7 +480,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   unaudited; commit 4415d4b, md5 a45e60b8…): Lemma W (weighted Faà di Bruno), Thm A_M (time regularity for M_l/l! log-convex, no quasi-analyticity;
   Gevrey bonus), Cor B_M/B′_M/C_M (backward uniqueness for quasi-analytic such M; half-line Denjoy–Carleman identity theorem via Rudin 19.11);
   classes covered (Denjoy's l!∏log_i^l, l!(log l)^l, dominated; Rainer–Schindl); limitation example M♯; plain log-convex case [failed].
-  Hostile B (bc-77a49f3c…) and blind B level 1, H1–H3 (bc-a17b265e…) running.
+  Blind B level 1 (12:58 PT): H1–H3 all VALID (H1 with Q = 40 + 6400ζ²K²M₂(ε/ρ)²(1+C/ρ)²; H2 via t = e^s and Rudin 19.11 on ℝ; H3 needs the
+  rescaling M_l/M_1^l). Hostile B (bc-77a49f3c…) running.
 - lpp-weights / N211: Lemma (M) (linearly many turns) under heavy lower tails; constructor_B.md (bc-e9017420…).
 - Tier B next (when slots free): N069 Statement B on a subregion; N231 natural uniformly bounded version; N210 (NM); N068 Θ; N123 local; N080 DL.
 
