@@ -574,3 +574,4 @@
 - 2026-12-08 00:13 PT — semi-one-sided paper audit 2: PASS WITH FIXES (no mathematical error or gap; citation and naming fixes). Revision 1 delegated to the paper writer (both audits merged).
 - 2026-12-08 00:22 PT — semi-one-sided paper revision 1 (all required fixes of both audits; 16 pp.). Sent to both auditors for confirmation.
 - 2026-12-08 00:26 PT — density-zero-spectrum paper audit 2: PASS WITH FIXES (no mathematical error); scope correction: the known density-zero skeletons are already excluded for all functions by periodization, so Theorem 1 is new only in its generality. Waiting for audit 1; the N161 status wording will be toned down.
+- 2026-12-08 00:28 PT — semi-one-sided paper FINAL (paper 68; both paper auditors PASS on revision 1; 16 pp.; "On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem"). README and REPORT updated.

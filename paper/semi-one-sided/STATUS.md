@@ -233,4 +233,6 @@ Both audits are of the first draft: `main.tex` md5 284332af827ab2a2163b243e76404
 - First draft (audited): `main.tex` md5 284332af827ab2a2163b243e764045f0, `main.pdf` md5 35274c98e2709d6482f6c3ecb97c709f, 16 pp.
 - The author line and the acknowledgment line are unchanged. The author line is checked: "Curated by Paata Ivanisvili" in
   `\author{\NoCaseChange{...}}` and in the PDF Author field.
-- **Awaiting confirmation of revision 1 by both paper auditors.**
+- **FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS on main.tex md5 df86c054…, main.pdf md5 7057deef…, 16 pp.).
+Credit as recorded in `targets/semi-one-sided/AUDIT.md`: Theorem A new as stated but of low novelty (classical one-sided analogues credited); Theorems C, D and
+Corollaries D.1–D.2 new as far as we can tell; Q5 open, reduced to (L*) for n ≥ 1 (N134 PARTIAL). Marked final 2026-12-08 00:28 PT.

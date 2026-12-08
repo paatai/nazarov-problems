@@ -11,7 +11,7 @@ This report summarizes a 72-hour research hunt (December 6–8, 2026) for still-
 - **Solved in this repository:** 37 (29 answered positively or constructively, 8 disproved).
 - **Partially solved in this repository:** 42 (the question itself remains open).
 - **Open, with no verified result of this project:** 115 (55 still open in the literature, 25 partially solved by others, 35 of unclear status).
-- **Papers:** 67 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 68 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -73,7 +73,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N131 | partial | Sharp exponent in the Amrein–Berthier–Nazarov uncertainty principle | partial: sharp exponent π when one set is an interval (corollary of Tikhonov–Yuditskii 2020); the π/2 conjecture fails for intervals (essentially known: Reznikov 2010) | [On the exponent in the Amrein–Berthier–Nazarov uncertainty inequality](paper/abn-constant/main.pdf) |
 | N132 | partial | Quantitative Zygmund theorem for a union of two spectra | partial: the weak and strong forms are equivalent; a bound depending only on μ(E) for Λ2 ⊂ Λ1 + r uniformly in r (fixed r was known) and for finitely many translates of one Zygmund set, for anchored unions including any two lacunary sequences, and, for every … | [On Nazarov's question about unions of two Zygmund spectra](paper/zygmund-union/main.pdf) |
 | N133 | partial | Exponent 1 in the quantitative Zygmund theorem for finite unions of arcs and bounded spectra | partial: the optimal exponent beta* in the quantitative Zygmund theorem still lies in [1, 2], but the exponent 1 (up to a logarithm) is proved for natural classes. A one-step bound depending on the finest scale of E (using the periodic estimate inside the … | [On the optimal exponent in Nazarov's quantitative Zygmund theorem](paper/zygmund-exponent/main.pdf) |
-| N134 | partial | Semi-one-sided uniqueness: removing the logarithm in special cases | partial: the question (can the factor log(ab) in the exponent of Nazarov's semi-one-sided uniqueness theorem be removed?) remains open, but: any admissible constant must exceed pi (Gaussian example); the logarithm is not needed when the far part of the … | [On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided/main.pdf) (in preparation) |
+| N134 | partial | Semi-one-sided uniqueness: removing the logarithm in special cases | partial: the question (can the factor log(ab) in the exponent of Nazarov's semi-one-sided uniqueness theorem be removed?) remains open, but: any admissible constant must exceed pi (Gaussian example); the logarithm is not needed when the far part of the … | [On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided/main.pdf) |
 | N135 | solved | Lebesgue constants of polygonal Fourier sums with an irrational slope | answer YES: for the triangle W_α with α of irrationality exponent 2 (e.g. the golden ratio), L_λ(W_α)/log²λ → 8/π³ (the irrational side counts twice); equivalently lim I_λ(α)/log²λ = 2/π³, and for irrational α this limit exists iff the exponent is 2; polygons … | [On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with irrational slopes](paper/polygon-lebesgue/main.pdf) |
 | N136 | solved | Almost-sure liminf and limsup of I_λ(α)/log²λ coincide | answer YES: ω = Ω = 2/π³; indeed for every irrational α of irrationality exponent 2 (almost every α, e.g. the golden ratio) lim I_λ(α)/log²λ = 2/π³, and for irrational α the limit exists iff the exponent is 2; paper final | [On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with irrational slopes](paper/polygon-lebesgue/main.pdf) |
 | N137 | solved | Discrete versus continuous Lebesgue constants for convex domains | answer NO: there are no absolute constants. For the axis-parallel ellipses E_{a,b} = {x²/a² + y²/b² ≤ 1} the limits of λ^{−1/2}L_λ and λ^{−1/2}L̃_λ exist (an exact random-phase formula), and max{1, 0.0864 log(a/2b)} ≤ lim L_λ/L̃_λ ≤ 3.12 + 0.434 log⁺(a/2b), … | [Discrete and continuous Lebesgue constants for convex domains: an answer to a question of Nazarov and Podkorytov](paper/dirichlet-convex/main.pdf) |
@@ -131,7 +131,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-67 final papers (each passed two independent paper audits), 1119 pages in total.
+68 final papers (each passed two independent paper audits), 1135 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -189,7 +189,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Non-uniqueness of rough-data solutions of the critical fractal Burgers equation](paper/rough-burgers/main.pdf) | N170 | 18 | final |
 | [Strongly asymptotically Toeplitz composition operators](paper/sat-composition/main.pdf) | N167 | 13 | final |
 | [Schwartz-convergent Fourier interpolation for all supercritical pairs](paper/schwartz-interpolation/main.pdf) | N163 | 20 | final |
-| [On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided/main.pdf) | N134 | 16 | in preparation |
+| [On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided/main.pdf) | N134 | 16 | final |
 | [On the topology of the skeleton of the gradient flow of the Gaussian entire function potential](paper/skeleton-topology/main.pdf) | N068 | 25 | final |
 | [On the coarse equidistribution of the argument of entire functions of small order](paper/small-order-argument/main.pdf) | N061 | 13 | final |
 | [Analyticity in time and backward uniqueness for a degenerate evolution equation](paper/smooth-backward-uniqueness/main.pdf) | N181 | 16 | final |
