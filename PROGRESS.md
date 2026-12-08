@@ -564,3 +564,4 @@
 - 2026-12-07 22:55 PT — semi-one-sided VERIFIED (hostile + blind): C > π necessary; log-free under actual-tail / monotone-majorant hypotheses; Nazarov's theorem with 64 + ε; log log for polynomially close spectra and log-free for boundedly many scales; (L*) ⇒ Q5. N134 → PARTIAL in repo.
 - 2026-12-07 22:57 PT — density-zero-spectrum VERIFIED (hostile + blind): no indicator on separated Riesz skeletons (which can have density zero) and no zero divisors on them (support recurrent) — new as far as we can tell; the lacunary exclusion is known (Nazarov 1993). N161 → PARTIAL in repo.
 - 2026-12-07 23:19 PT — zygmund-exponent paper audit 2: PASS WITH FIXES (no gap in any proof; eight local text changes). Waiting for audit 1.
+- 2026-12-07 23:20 PT — zygmund-exponent paper audit 1: PASS WITH FIXES (all proofs correct; overlapping local fixes). Revision 1 delegated to the paper writer (both audits merged).
