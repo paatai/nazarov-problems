@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 12:42 PT (= 20:42 UTC; hour ~65 of 135). Checkpoint 11:30 PT: nothing stalled.
+Last updated: 2026-12-08 12:45 PT (= 20:45 UTC; hour ~65 of 135). Checkpoint 11:30 PT: nothing stalled.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -463,7 +463,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   constructor B done (12:25 PT; unaudited; commit ab95bb4, md5 090cfd3f…): Thm B1 (uniform in r ≥ 1 as λ/r² → ∞, continuous h), Thm B4 (rate
   log log Q/log Q), Cor B2 (the target), Cor B3 (t = cr³: (c²/2M²) log c as c → ∞); Lemma U (overcrowding upper bound proved from scratch;
   Krishnapur's arXiv text omits it), Lemma R (Rouché lower bound). Hostile B (bc-0bc164cc…) and blind B level 1, H1–H3 (bc-60cef946…) running.
-- smooth-backward-uniqueness / N181: Theorem A and Corollary B for quasi-analytic Denjoy–Carleman nonlinearities; constructor_B.md (bc-9c6304f5…).
+- smooth-backward-uniqueness / N181: Theorem A and Corollary B for quasi-analytic Denjoy–Carleman nonlinearities; constructor B done (12:36 PT;
+  unaudited; commit 4415d4b, md5 a45e60b8…): Lemma W (weighted Faà di Bruno), Thm A_M (time regularity for M_l/l! log-convex, no quasi-analyticity;
+  Gevrey bonus), Cor B_M/B′_M/C_M (backward uniqueness for quasi-analytic such M; half-line Denjoy–Carleman identity theorem via Rudin 19.11);
+  classes covered (Denjoy's l!∏log_i^l, l!(log l)^l, dominated; Rainer–Schindl); limitation example M♯; plain log-convex case [failed].
+  Hostile B (bc-77a49f3c…) and blind B level 1, H1–H3 (bc-a17b265e…) running.
 - lpp-weights / N211: Lemma (M) (linearly many turns) under heavy lower tails; constructor_B.md (bc-e9017420…).
 - Tier B next (when slots free): N069 Statement B on a subregion; N231 natural uniformly bounded version; N210 (NM); N068 Θ; N123 local; N080 DL.
 
