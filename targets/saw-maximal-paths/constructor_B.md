@@ -158,7 +158,8 @@ L ≥ 2(max_W s − min_W s), and likewise L ≥ 2(max_W u − min_W u). W conta
 max(|z_1 − z_2|, |z_1 + z_2|) = |z_1| + |z_2| ≥ R, so L ≥ 2(R + 2).
 
 (v) *Root.* Let s* := min{s : (0, s) ∈ W} ≤ −1. The ray below (0, s*) lies in U, so (0, s*) ∈ ∂U, and a point of an edge
-with first coordinate 0 is a vertex. Γ visits s* and the top of D(0), so |s*| ≤ L/2. At most L/2 choices.
+with first coordinate 0 is a vertex; so Γ passes through the vertex (0, s*). By (iv), max_W s − min_W s ≤ L/2, and
+(0, 1) ∈ D(0) ⊂ W, so 1 − L/2 ≤ s* ≤ −1: at most L/2 choices for the root (0, s*).
 
 (vi) *Closed sites.* Σ Δu = 0 along Γ, so exactly L/2 edges of E are upper edges of their F-diamond D(z). The diamond across
 is D(z + e_1) or D(z + e_2); it is outer, so its site is not in F although it is a forward neighbour of z ∈ F; hence it is
