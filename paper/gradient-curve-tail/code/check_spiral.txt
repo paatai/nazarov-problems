@@ -1,0 +1,108 @@
+Part A (Lemma 6.3: the conditions (C1)-(C13))
+  g      = 10.5130435395
+  b      = 1.67320284625
+  rin    = 1000.0
+  rout   = 1829318.36827
+  v      = 3.08415196246e-7
+  th_in  = 597.656167176
+  th_out = 1093303.40453
+  kb     = 0.00100000279961
+  kpb    = 1.6732215835e-9
+  eps2   = 0.000647367670888
+  eps1   = 1.93817294623e-6
+  g1     = 10.5130072287
+  Larm   = 999999701178.0
+  log Omegabar = -31.983271,  log(v/20) = -17.987551
+  log(60 eta (rho_out+4.5)) = -36.748241,  log S2bar = -135.79052
+  L - pi sqrt(L)/g = 999999701171.9164 <= L_arm <= L
+  values at L = 1e12 (the table after Lemma 6.3):
+    C1  g >= 10                                            10.513  OK
+    C2  kbar <= 0.002                                       0.001  OK
+    C3  eps2 <= 0.01                                  0.000647368  OK
+    C4  v <= 0.01                                      3.08415e-7  OK
+    C5  g/rho_in <= 0.3                                  0.010513  OK
+    C5  g^3/(16 rho_in^2) <= 1                         7.26215e-5  OK
+    C6  theta_in >= 10                                    597.656  OK
+    C7  eps1 <= 0.01                                   1.93817e-6  OK
+    C8  51.2 kbar'/v <= 1                                0.277771  OK
+    C9  log(20 Omegabar/v) <= 0                          -13.9957  OK
+    C10 log(20 eps_h/v) <= 0                             -18.7607  OK
+    C11 log eps0 <= log 1e-40                              -223.4  OK
+    C12 (3g/2+1.5)/rho_out <= 1e-4                     9.44044e-6  OK
+    C13 ((rho_out+3g/2)^2+1)/rho_out^2 - 1 <= 1e-3      1.7241e-5  OK
+  all conditions hold on the grid L = 10^12 ... 10^300 (6721 points): True
+  the monotone quantities of the proof, at x = log L = 27.63, 30, 50, 100, 690:
+    x= 27.631: log(20 Om/v) =   -13.9957, 20 eps_h/v <=   7.118e-9, 51.2 kbar'/v = 0.27777
+    x=   30.0: log(20 Om/v) =   -16.8461, 20 eps_h/v <=   6.94e-10, 51.2 kbar'/v = 0.16341
+    x=   50.0: log(20 Om/v) =   -41.8723, 20 eps_h/v <=  1.847e-18, 51.2 kbar'/v = 0.001615
+    x=  100.0: log(20 Om/v) =   -108.039, 20 eps_h/v <=  5.037e-40, 51.2 kbar'/v = 1.0122e-8
+    x=  690.0: log(20 Om/v) =   -946.376, 20 eps_h/v <= 7.724e-296, 51.2 kbar'/v = 3.7668e-72
+
+Part B (one-dimensional constants)
+  C_1 = int e^(0.01|s|-0.495 s^2)(s^2/4+|s|^3/6) ds = 1.339669172  (<= 1.4: True)
+  C_chi = int e^(0.01|s|-0.495 s^2)(0.834|s|^3+s^2/4) ds = 4.115214906  (<= 4.12: True)
+  1/2 + (2+kbar/2)/6 at kbar = 0.002: 0.8335  (<= 0.834: True)
+  sqrt(2 pi) e^(-1/8) = 2.212091688;  sqrt(2 pi) e^(0.01^2/2) = 2.506753609;  sqrt(2 pi/0.99) = 2.519256205
+  2 sqrt(pi)/10 = 0.3544907702 (<= 0.36);  e^(0.01+sqrt(pi)/10+1/8) = 1.366489968 (<= 1.367);  2.01*1.367 = 2.74767
+  Lemma 6.5(c): int_0^oo (1+w)^2 e^(-8w) dw = 0.16015625 (<= 0.161);  2.75*90*int = 39.6387 (<= 39.9);  (165 + 2.734/g^2) at g = 10: 165.027 (<= 170)
+  Lemma 6.4(c): (2/pi) sqrt(0.85) (2/1.005) = 1.168028715 (>= 1)
+  Lemma 6.4(d): 2 (pi/3) 1.005 1.5 = 3.1573006 (<= 3.2);  9 pi = 28.274334 (<= 30);  3.2 R (2R/g + 1.17) = 6.4 R^2/g + 3.744 R <= 30 R (R/g + 1)
+  G(t) = (1+t)^2 e^(0.36t-t^2/2): argmax 1.2492036, max 3.6350064 (<= 3.6351: True), G(1) = 3.4774329, sum_(m>=1) G(m) = 6.5393829, sum_(m>=1) (m+1) G(m) = 16.73737
+  lattice bounds: 27.9345 (<= 28: True), 76.580307 (<= 77: True);  28(2r+1)+154 <= 60(r+4) for r >= 0
+  e^0.188 = 1.2068335 (<= 1.22);  sqrt(pi)/10*(1+1e-4) + 0.01 = 0.18726311 (<= 0.188);  3 sqrt(pi) 1.0001 = 5.3178933 (<= 5.32)
+  tail groups: max over w in [2,22] of T(w+1)/T(w) at L = 1e12: 0.0150902 (<= 1/2)
+  c_t = -sum_(k>=2) log(1-e^(-(1+log k)^2)) = 0.07607797;  1.06 e^-1 (pi^2/6-1) = 0.25149346 (<= 0.26)
+
+Part C (Lemmas 6.6, 6.8 and Theorem 6.10, worst case under (C1)-(C13))
+  |J - J_0| <= 1.4 kbar + Omegabar + eps0 <= 0.0033 (<= 0.0034);  |J| >= 2.2087917 (>= 2.20);  e^(-1/8) 2.20 = 1.9414932 (>= 1.94)
+  |Xi|/v <= (4.12/51.2 + 1/20)/2.2 = 0.059303977 (<= 0.06)
+  R_*/(R_*+y) in [0.999001, 1.001001] for R_* >= 500, |y| <= 1/2
+  model drift in [0.939061 v, 1.06106 v] (within [0.939 v, 1.062 v])
+  normal push of the model at y = 1/2: >= 0.9988999;  at y = -1/2: >= 0.9998999 (>= 0.998)
+  |y(2R_*+y)/(R_*+y)| <= 1.0005005 on |y| <= 1/2;  |grad U_F| <= 1.0117211 (<= 1.02)
+  |h^flat| <= 1.22 eps_h <= 0.00061 e^(-v s0);  perturbation <= 0.641645 eps_h <= 0.0320823 v (<= 0.6417 eps_h <= 0.033 v)
+  drift of f in [0.906 v, 1.095 v] within [0.9 v, 1.1 v];  push >= 0.99767 (>= 0.99)
+  upper bound |F^flat| <= e^(-v s0)(sqrt(2pi) e^(v^2/2) + 0.0034) = 2.51015 e^(-v s0);  log(2.511 + 0.00061) = 0.920924 (< 1)
+
+Part D (Remark 6.12: s_a = C fixed, z = p(C))
+  J^tr = int_(-C)^oo e^(-v s - s^2/2) ds in [1.2433765, 2.5067536] for C >= 0, 0 < v <= 0.01
+  |J - J^tr| <= 0.0034, |omega| <= 0.00273449, |J| >= 1.23998 (>= 1.23)
+  Re(e^(vC+Theta(-C))/J) >= 0.393844 e^(-C^2/2) (>= 0.389)
+  (4.12/51.2 + 1/20)/1.23 = 0.106072 (<= 0.107): model drift <= 1.107 v - 0.389 e^(-C^2/2)
+  |Xi| <= e^0.02 e^(-1/2)/1.23 + 0.107 v <= 0.504137, |grad U_F(p(C))| = |v + Xi| <= 0.514137 (<= 0.52)
+  perturbation <= 1.22 eps_h/1.2294 = 0.992362 eps_h <= 0.0496181 v;  with the bound 1.79 instead of 1: 1.77633 eps_h <= 0.0888164 v
+  drift of f at p(C) <= (1.107 + 0.05) v - 0.389 e^(-C^2/2) <= 1.22 v - 0.389 e^(-C^2/2)  (with the bound 1.79: (1.107 + 0.089) v <= 1.22 v)
+
+Part E (Lemma 6.11 and the proof of Theorem D)
+  4.004/pi = 1.2745128 (<= 1.28)
+  2(K_0+1) max eta_k^2 <= 2.002 (gL/pi) L^-4 e^10.64 = 2.799e-31 (<= 1)
+  2.0001 (pi/(gL)) sqrt(g) L^1.5/pi = 616861.23 vs 3 sqrt(L/g) = 925245.59
+  log(8 pi (rho_out+1)^2) = 32.06308 <= 2 log L = 55.262042
+    R = 1e11.699: (lambda-R)/sqrt(R) >= 0.78867, other terms/leading = 1.84e-5, B(L)/(R^1.5 (log R)^0.25) = 25.434795
+    R = 1e11.771: (lambda-R)/sqrt(R) >= 0.7893, other terms/leading = 1.706e-5, B(L)/(R^1.5 (log R)^0.25) = 25.433779
+    R = 1e14.582: (lambda-R)/sqrt(R) >= 0.81026, other terms/leading = 8.68e-7, B(L)/(R^1.5 (log R)^0.25) = 25.402701
+    R = 1e40.5291: (lambda-R)/sqrt(R) >= 0.88545, other terms/leading = 3.232e-19, B(L)/(R^1.5 (log R)^0.25) = 25.320039
+    R = 1e155.849: (lambda-R)/sqrt(R) >= 0.94142, other terms/leading = 0.0, B(L)/(R^1.5 (log R)^0.25) = 25.285435
+    R = 1e300.0: (lambda-R)/sqrt(R) >= 0.95776, other terms/leading = 0.0, B(L)/(R^1.5 (log R)^0.25) = 25.279577
+  lambda(L) > R on the grid: True;  max ratio on the grid = 25.434795 (<= 25.44)
+  at R = 5e11: log L/log R <= 1.025731377 (<= 1.025731), its 4th root = 1.006371688 (<= 1.0064);  1.026^(1/4) = 1.006437569
+  (L/(2R))^1.5 - 1 at R = 5e11: 2.12132e-6 (<= 2.2e-6)
+  4(6+1/pi) = 25.27323954;  4(6+1/pi) 1.0064 (1+2.2e-6) = 25.43504423 (<= 25.436);  25.436 (1+1.2e-4) = 25.439052 (<= 25.44)
+  constant for 2 <= R < 5e11: 26 R0^1.5 (log R0)^0.25 / (2^1.5 (log 2)^0.25) = 8.11461e+18 (<= 1e19)
+
+Part F (evidence only: the identity of Lemma 6.7 and the drift of F, L = 1e12, window |s-s0| <= 30)
+  s0 = 26.02608708, y = -0.5: |identity residual|/|F^flat| = 1.27e-40, <X,t0>/v = 1.0000003 (formula 1.0000003), <X,n0> = -1.0000001 (formula -1.0000001), |Xi|/v = 3.693e-14
+  s0 = 26.02608708, y =  0.0: |identity residual|/|F^flat| = 9.8e-41, <X,t0>/v = 1.0 (formula 1.0), <X,n0> = 4.2148821e-26 (formula 4.2148821e-26), |Xi|/v = 1.587e-19
+  s0 = 26.02608708, y =  0.5: |identity residual|/|F^flat| = 1.27e-40, <X,t0>/v = 0.99999973 (formula 0.99999973), <X,n0> = 0.99999986 (formula 0.99999986), |Xi|/v = 3.693e-14
+    max over the window of |chi|/(kbar'(0.834|s|^3 + |y|s^2/2)) = 9.02979e-11 (<= 1)
+  s0 = 500000.0, y = -0.5: |identity residual|/|F^flat| = 6.43e-41, <X,t0>/v = 1.0000003 (formula 1.0000003), <X,n0> = -1.0000001 (formula -1.0000001), |Xi|/v = 3.693e-14
+  s0 = 500000.0, y =  0.0: |identity residual|/|F^flat| = 6.68e-41, <X,t0>/v = 1.0 (formula 1.0), <X,n0> = 4.2148852e-26 (formula 4.2148852e-26), |Xi|/v = 1.587e-19
+  s0 = 500000.0, y =  0.5: |identity residual|/|F^flat| = 6.43e-41, <X,t0>/v = 0.99999973 (formula 0.99999973), <X,n0> = 0.99999986 (formula 0.99999986), |Xi|/v = 3.693e-14
+    max over the window of |chi|/(kbar'(0.834|s|^3 + |y|s^2/2)) = 9.02979e-11 (<= 1)
+  s0 = 9.999997012e+11, y = -0.5: |identity residual|/|F^flat| = 6.44e-41, <X,t0>/v = 1.0007274 (formula 1.0007274), <X,n0> = -1.0002501 (formula -1.0002501), |Xi|/v = 0.0002271
+  s0 = 9.999997012e+11, y =  0.0: |identity residual|/|F^flat| = 1.37e-40, <X,t0>/v = 1.0000009 (formula 1.0000009), <X,n0> = -1.8412658e-15 (formula -1.8412658e-15), |Xi|/v = 9.041e-7
+  s0 = 9.999997012e+11, y =  0.5: |identity residual|/|F^flat| = 2.05e-41, <X,t0>/v = 0.99927544 (formula 0.99927544), <X,n0> = 0.99975014 (formula 0.99975014), |Xi|/v = 0.0002249
+    max over the window of |chi|/(kbar'(0.834|s|^3 + |y|s^2/2)) = 0.552705 (<= 1)
+
+Part G (evidence only: |e_k(z)| e^(-r^2/2) <= e^(-gamma(u) u^2), u = sqrt(k) - r)
+  max of log(|e_k| e^(-r^2/2)) + gamma(u) u^2 over the grid: 0.0 (<= 0)

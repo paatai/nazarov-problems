@@ -1,5 +1,8 @@
 # gradient-curve-tail (P037-Q2): paper status
 
+`main.tex` and `main.pdf` are now **version 2** (23 pp.); see the part "Version 2" at the end of this file. Everything before that
+part is the unchanged record of version 1 (FINAL, 13 pp.).
+
 **Title.** Tails of the length of the gradient curve to the sink for the Gaussian entire function potential
 **Author.** Curated by Paata Ivanisvili
 **Files.** `main.tex` (654 lines), `main.pdf` (13 pages, amsart; pdflatex run three times, no warnings, no undefined
@@ -156,3 +159,212 @@ Dep(a_0) with the Palm model; the final run, whose first batches are those sampl
 - 2026-12-06 14:52 PT: blind check of Lemma 4.7: **VALID** (constant 1/347 ≥ 1/600). Lemma 4.7 verified (audit 1 + blind). Awaiting audit 2's re-review.
 - 2026-12-06 14:56 PT: audit 2 re-review: **PASS** (Lemma 4.7 checked step by step and by 40,000 conditioned samples; importance sampling gives
   e^{2K}P{Dep > K} ≈ 4.9–5.7). **FINAL**: both paper audits PASS on the current version (13 pp.); Lemma 4.7 also passed a blind check.
+
+# Version 2
+
+**Version 2: awaiting two independent paper audits.**
+
+- Files: `main.tex` md5 1d483bff8094f3feb099d357083e4177 (1078 lines); `main.pdf` md5 d0a00d64b1ba448952f8fa2ae79f399d;
+  **23 pp.** (version 1: 13 pp.). New: `code/check_spiral.py` (md5 f83d172dfa00a4717c480a1f45cf8ed8) and its output
+  `code/check_spiral.txt` (md5 d09de63d90b658fe9cae70887e9e658b). Unchanged: the other three scripts and their outputs,
+  `REVISIONS.md`, `AUDIT_paper_1.md` and `AUDIT_paper_2.md`.
+- Version 1 (FINAL after two paper audits) = commit 36e3c214: `main.tex` md5 972f7dc2c8bfabbb0e474534d24360d5, `main.pdf` md5
+  3b5a3d8f5a2c2813e9b7292247296212, 13 pp. Note for the record: in commit 36e3c214 itself `main.tex` has this md5, but the
+  stored `main.pdf` is an earlier 12-page build (md5 2742ffd5d2ea41d8a72c9c9f77b18b8b). The 13-page PDF 3b5a3d8f… was committed
+  in acfaa182; it is the PDF in the FINAL commit 6b8c0b57 and the one replaced by this revision.
+- Build: four pdflatex passes at `nice -n 10` in a fresh directory under /tmp, with only `main.pdf` copied back; there are no
+  auxiliary files in the paper directory. The log has no warnings, no undefined references or citations, no over- or underfull
+  boxes and no rerun request. `pdfinfo` gives Author "Curated by Paata Ivanisvili", with Creator and Producer empty. The title,
+  `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, pdfauthor and the acknowledgment line are unchanged. A grep of `main.tex`,
+  this file and `code/check_spiral.*` for names of companies, laboratories and products, and for e-mail addresses, finds only the
+  acknowledgment line of `main.tex`.
+- Sources: `targets/gradient-curve-tail/AUDIT.md`, sections "Second pass" and "Coordinator's verdict, second pass"
+  (2026-12-08 13:34 PT); `constructor_B.md` (md5 4a2c83a40136faa1392b66ab9b74ac42); `constructor_A.md` §5 (Lemma 5.1 with fix F5,
+  Proposition 5.2 with fix F6; the fixes are those of `audit_hostile.md`); `audit_hostile_B.md` (fixes B1–B5);
+  `blind_reconstruction_B.md` (H1–H4). NSV §9.2 was re-read in `data/pdf/P037.txt`. The paper does not refer to any of these
+  files, and no third-party file was added to the repository.
+- Answer: still **PARTIAL; Question 12.2 remains open.** Version 2 proves Λ(R) ≤ 26R^{3/2}(log R)^{1/4} for R ≥ 5·10¹¹
+  (Theorem D). With Theorem A this gives 4R − 4 log R − log(1.5·10⁶) ≤ Λ(R) ≤ 10¹⁹R^{3/2}(log R)^{1/4} for R ≥ 2, and
+  P{ℓ_z > R}/P{|z − a_z| > R} → ∞ (Corollary 1.1). So the tail of ℓ_z is much heavier than the NSV distance tail
+  exp(−Θ(R^{8/5})). Version 1 had the upper side C_0R^{8/5}, from ℓ_z ≥ |z − a_z|. The R^{3/2} bound was then conditional on a
+  robust-spiral lemma and was not in the paper (see "Scope decisions" above), whose §7 said only that winding curves "might be
+  cheaper". Still open: a superlinear lower bound. Λ(R) = R^{3/2+o(1)} is stated only as an expectation, with a heuristic (§8).
+
+## Version 2: numbering map
+- §§1–5: unchanged. All 42 labels of version 1 keep their numbers, except the two section labels below; Table 1 is unchanged.
+- New: Theorem D (§1.2) and Section 6, which contains Lemma 6.1 – Remark 6.13 and equations (6.1)–(6.7). The table of conditions
+  after Lemma 6.3 is not numbered and does not float, so Table 1 keeps its number.
+- Corollary 1.1 keeps its number and label, with a new statement.
+- Version 1's §6 "Numerical evidence" is now §7, and version 1's §7 "The remaining gap" is now §8.
+
+## Version 2: what changed and where
+- **Abstract.**
+  - The window, now with the upper side CR^{3/2}(log R)^{1/4} (R ≥ 2), and C = 26 for R ≥ 5·10¹¹.
+  - The comparison with the NSV distance tail (of order R^{8/5} in the exponent).
+  - One sentence on the construction: pinned Taylor coefficients, a crest along an Archimedean spiral of length about 2R with
+    turns about 2√(log R) apart, and the NSV flux argument extended to curved strips.
+  - "The order of decay remains open: we expect that −log P{ℓ_z > R} = R^{3/2+o(1)}, but we do not know whether it grows faster
+    than linearly." The version-1 sentences on the lower bound are unchanged.
+- **§1.2.**
+  - Theorem D (new): P{ℓ_z > R} ≥ exp(−26R^{3/2}(log R)^{1/4}) for R ≥ 5·10¹¹, and limsup Λ(R)/(R^{3/2}(log R)^{1/4}) ≤
+    4(6 + 1/π) < 25.28.
+  - Corollary 1.1 (same number): the window for R ≥ 2 with C_0 = 10¹⁹, and the ratio statement. The proof uses Theorem D for
+    R ≥ 5·10¹¹ and the monotonicity of Λ below that, with 26R_1^{3/2}(log R_1)^{1/4}/(2^{3/2}(log 2)^{1/4}) ≤ 8.2·10¹⁸.
+  - The paragraph after the corollary: ℓ_z ≥ |z − a_z| gives only R^{8/5}; the long curves of Theorem D wind along a spiral of
+    length about 2R in a disc of radius of order (R√(log R))^{1/2}.
+  - Novelty paragraph:
+    - "Theorems A and D are new as far as we can tell."
+    - The proof of Theorem D follows NSV §9.2, the proof of the lower bound in (1.2): the potential of
+      z^n e^{zR^{δ−1}−R^δ}/√(n!) (n = R², δ = 2/5) has a crest along |z| = R with a drift of size about R^{δ−1}; the probability
+      of a small perturbation is bounded below by pinning Taylor coefficients [NSV07, Lemma 9.5]; and a flux argument
+      [NSV07, Lemma 9.3] bounds the area of the set of points whose curves follow the crest.
+    - "Our tentacle lemma (Lemma 6.1) is this flux argument, extended to curved strips."
+    - New ingredients: the spiral crest, the coherent-state model function, and Theorem 6.10.
+- **§1.3.** A new paragraph on the ideas behind Theorem D:
+  - F = ∫e^{−vs+iψ}k_{p(s)} ds and |F^♭| ≈ √(2π)e^{−vs−y²};
+  - the curvature (at least about √π·v, up to L^{−1/4}) does not enter the drift; only κ′ does, by the identity of Lemma 6.7;
+  - neighbouring turns contribute L^{−2+o(1)};
+  - the pinning costs about (√g/π)L^{3/2}, and the flux area is at least e^{−6L/v}/8;
+  - the total is (6 + 1/π)√g L^{3/2}(1 + o(1)), and v balances 6L/v against vgL²/π.
+- **§1.4** (organization) and **§2.3**: Section 6 proves Theorem D. NSV Theorem 1.5 is now used only for the comparison in
+  Corollary 1.1.
+- **New §6 "Winding gradient curves: proof of Theorem D"** (pp. 12–21):
+  - §6.1: the tentacle lemma (Lemma 6.1) and its probabilistic form (Proposition 6.2).
+  - §6.2: parameters, the model function (6.3), the pinning event (6.4), and Lemma 6.3 with the table of (C1)–(C13) at L = 10¹².
+  - §6.3: the geometry of the spiral (Lemma 6.4).
+  - §6.4: the model function (Lemmas 6.5–6.8).
+  - §6.5: the pinned remainder (Lemma 6.9).
+  - §6.6: the robust spiral theorem (Theorem 6.10).
+  - §6.7: the cost of the pinning event (Lemma 6.11).
+  - §6.8: the proof of Theorem D.
+  - Remark 6.12 "The naive spiral lemma", and Remark 6.13 on the constants, with a heuristic marked as not used.
+- **§7** (version 1's §6): one clause, "the construction of Section 6 uses R ≥ 5·10¹¹"; otherwise unchanged.
+- **§8** (version 1's §7):
+  - The window, and "What is missing is a superlinear lower bound."
+  - "Where the method stops": adds the curves of Theorem D (U decreases at rate v along them, down to about −(R/√(log R))^{1/2},
+    with travel time of order L/v).
+  - "What seems to be needed for the lower side": the remark on diameters versus lengths now cites the curves of Theorem D, and
+    adds that by Section 6 such a length estimate can hold only with α ≤ 1.
+  - New "The expected order": a heuristic for R^{3/2}, labelled as such, with the two unproved steps named.
+  - "The upper side" is replaced by "Open problems": Is Λ(R)/R → ∞? Is Λ(R) = R^{3/2+o(1)}? Is the factor (log R)^{1/4} needed?
+- **Bibliography**: unchanged; no new entries, so no new DOI or arXiv checks were needed. The new pointers are NSV §9.2,
+  Lemma 9.3 and Lemma 9.5 (arXiv v3, pp. 35–36). They were checked in `data/pdf/P037.txt`, with the function
+  F(z) = z^n e^{zR^{δ−1}−R^δ}/√(n!), δ = 2/5, and Lemma 9.5's bound e^{−CR^{1+3δ/2}}.
+
+## Version 2: new results and their verification status
+"VERIFIED" means listed in the coordinator's second-pass verdict as verified by hostile audit B and blind reconstruction B:
+Theorem RS′, Corollary 5.3′, constructor A's Lemma 5.1 (tentacle lemma, with F5) and Proposition 5.2 (with F6). Hostile audit B
+also found constructor B's Lemma C, G1–G5, Lemmas 3.1–3.3, Proposition A, Lemma P and Lemma 7.1 VALID, as parts of that chain.
+
+| Paper | Statement | Source | Status |
+|---|---|---|---|
+| Lemma 6.1 (tentacle lemma) | Curved strip S of half-width ω along p, s_b ≥ s_a + 1, \|κ\| ≤ κ_0, κ_0ω ≤ ½; (T1) no zeros on S and Ψ injective, (T2) X points into S across the long sides, (T3) drift in [v/2, 2v]. Then 𝒯 is compact, m_2(𝒯 ∩ S_a) ≥ (ω/4)e^{−6(s_b−s_a)/v}, and ℓ_z ≥ ½(s_b − s_a − 1) on 𝒯 ∩ S_a | constructor A's Lemma 5.1 with F5; the proof is blind H1's parametrisation (x, τ) ↦ Φ^{−τ}(q_x), with Jacobian e^{−2τ}⟨X, t⟩ | **VERIFIED** |
+| Proposition 6.2 | P{ℓ_z ≥ ½(s_b − s_a − 1)} ≥ P(ℰ)(ω/(4πr²))e^{−6(s_b−s_a)/v} | constructor A's Prop. 5.2 with F6 | **VERIFIED** |
+| Lemma 6.3 | (C1)–(C13) hold for L ≥ 10¹² | constructor B's Lemma C: (Ci) = (Ai), with Φ̄ renamed Ω̄ and a = 3g/2; (C11) is ε_0 = T_0 ≤ 10^{−40} (T_1 is not used) | part of RS′ (VERIFIED); proof rewritten in x = log L, table recomputed |
+| Lemma 6.4 | spiral geometry (a)–(e) | constructor B's G1–G5 | part of RS′; see flagged item 3 |
+| Lemma 6.5 | expansion of Θ near s_0, far field, Ω ≤ Ω̄ | constructor B's Lemmas 3.1–3.3 | part of RS′; see flagged item 4 |
+| Lemma 6.6 | \|J − √(2π)e^{(iy−v)²/2}\| ≤ 0.0034 and 1.94e^{−vs_0} ≤ \|F^♭\| ≤ 2.511e^{−vs_0} on the strip | constructor B's Prop. A | part of RS′ |
+| Lemma 6.7 | the exact identity around the centre of the osculating circle | blind H3 | part of the blind proof of RS′ |
+| Lemma 6.8 | \|Ξ\| ≤ 0.06v; drift in [0.939v, 1.062v]; push ≥ 0.998 at y = ±½; \|∇U_F\| ≤ 1.02 | constructor B's Prop. A, proved by Lemma 6.7 with constructor B's constants | see flagged item 1 |
+| Lemma 6.9 | \|h^♭\| + \|h^♯\| ≤ 1.22e^{−vs_0}ε_h | constructor B's Lemma P | part of RS′; see flagged item 5 |
+| Theorem 6.10 | robust spiral: every f ∈ ℰ has no zeros on S, drift in [0.9v, 1.1v], push ≥ 0.99, so (T1)–(T3) hold | Theorem RS′ | **VERIFIED** |
+| Lemma 6.11 | Σ\|c_k\|² ≤ 2.53L; −log P(ℰ) ≤ (√g/π)L^{3/2} + 3√(L/g) + 1.28gL log L + 5.06L + 1.26 | constructor B's Lemma 7.1; blind H4 has −log P(ℰ) ≤ π^{−1}√g L^{3/2}(1 + o(1)) | part of Cor. 5.3′ (VERIFIED) |
+| Theorem D (§6.8) | Λ(R) ≤ 26R^{3/2}(log R)^{1/4} for R ≥ 5·10¹¹; limsup ≤ 4(6 + 1/π) | Corollary 5.3′ with fix B3 | **VERIFIED** |
+| Corollary 1.1 | window for R ≥ 2 with C_0 = 10¹⁹; P{ℓ_z > R}/P{\|z − a_z\| > R} → ∞ | Cor. 5.3′, Theorem A and (1.2) | the absolute C is verified; C_0 = 10¹⁹ and the ratio are elementary (item 8) |
+| Remark 6.12 | the naive spiral lemma (s_a = C) fails for the untapered amplitude: ⟨−∇U_f(p(C)), t(C)⟩ ≤ 1.22v − 0.389e^{−C²/2} < 0 for f ∈ ℰ and L ≥ L_1(C); for a smooth taper, failure is indicated numerically but not proved | constructor B's Remark 6.1 with B1, B2 | hostile audit B: VALID WITH FIXES; see item 2 |
+| Remark 6.13 | constants and a heuristic for the exponent 3/2 | — | heuristic; item 9 |
+
+## Version 2: credits
+- Theorem D (and Theorem 6.10) is "new as far as we can tell", as in the coordinator's verdict. Hostile audit B screened all 71
+  works citing NSV.
+- The method is credited to NSV §9.2: the crest of the potential, pinning of Taylor coefficients [NSV07, Lemma 9.5], and the
+  flux argument [NSV07, Lemma 9.3]. The paper says that the tentacle lemma is this flux argument, extended to curved strips. The
+  paragraph before the proof of Lemma 6.1 compares the proof with NSV Lemma 9.3.
+- New ingredients named in the paper: the spiral crest, the coherent-state model function, and the estimates that keep the crest
+  under the pinning (Theorem 6.10).
+- Provenance inside the project, not in the paper:
+  - constructor A: the spiral idea, the tentacle lemma, Proposition 5.2, and the naive Lemma RS;
+  - constructor B: the parameters, Lemma C, G1–G5, Lemmas 3.1–3.3, Proposition A, Lemma P, RS′, Lemma 7.1 and Cor. 5.3′;
+  - blind reconstruction B: the identity of Lemma 6.7, the parametrisation proof of Lemma 6.1, and the form of the cost bound;
+  - hostile audit B: the fixes B1–B5.
+
+## Version 2: fixes applied
+- **B1** (Remark 6.12, the gradient at p(C)). The paper does not use 1.72 or 1.79.
+  - At y = 0, the identity of Lemma 6.7 gives −∇U_F(p(C)) = (v + Ξ̄)t(C). So both components of ∇U_F(p(C)) are bounded by
+    |v + Ξ| ≤ 1.107v + e^{0.02−C²/2}/1.23 ≤ 0.52, and the perturbation changes the drift by at most 1.22ε_h/1.229 ≤ 0.05v.
+  - This is stronger than B1, which bounds the normal component by 1.708 and the Euclidean norm by 1.79, with perturbation
+    ≤ 0.089v. Both give 1.22v − 0.389e^{−C²/2}.
+  - `check_spiral.py` Part D prints both versions. Flagged (item 2).
+- **B2** (the claim about the naive lemma). Remark 6.12 is phrased neutrally, as a remark on the naive version of the spiral
+  lemma, without reference to internal files.
+  - Proved: with s_a = C and the untapered amplitude, the naive version fails.
+  - Not proved: for an amplitude that rises smoothly over a fixed length, "numerical experiments and the limit of a straight crest
+    indicate that the drift at a fixed distance from the end is then still negative … but we have not proved this."
+- **B3** (rounding in Cor. 5.3′). §6.8 uses log L ≤ log R + log 2 + 1.5·10⁻⁶ ≤ 1.025732 log R, so (log L/log R)^{1/4} ≤ 1.0064.
+  As the audit found, 1.026^{1/4} = 1.006438 > 1.0064. The constants 25.436, 25.44 and 26 stand (`check_spiral.py` Part E).
+- **B4** (optional). Lemma 6.1 states that 𝒯 is compact, with a proof: 𝒦 is closed and Π is continuous.
+- **B5** (cosmetic).
+  - (C11) is ε_0 ≤ 10⁻⁴⁰, with ε_0 = T_0 computed at the actual v: log ε_0 = −223.4 at L = 10¹².
+  - (C12) uses 3g/2 + 1.5 = a + 1.5.
+  - constructor B's scripts are not used; `check_spiral.py` is new.
+- **F5**: s_b ≥ s_a + 1 is a hypothesis of Lemma 6.1, proved in Lemma 6.4(e).
+- **F6**: Proposition 6.2 and its proof use {ℓ_z ≥ λ}.
+
+## Version 2: items flagged for the version-2 paper audits
+1. **Lemma 6.8: the identity combined with constructor B's constants.** This combination is the writer's:
+   - |χ| ≤ κ̄′(0.834|σ|³ + σ²/4) on the window, and |χ| ≤ 2.001(1 + d) everywhere;
+   - ∫(0.834|σ|³ + σ²/4)e^{0.01|σ|−0.495σ²}dσ = 4.1152 ≤ 4.12;
+   - |Ξ| ≤ (4.12κ̄′ + Ω̄)/2.2 ≤ 0.0593v, so the drift is in [0.939v, 1.062v], the push is ≥ 0.998 and |∇U_F| ≤ 1.02.
+
+   Hostile audit B has drift in [0.916v, 1.085v] by constructor B's route; blind B has the drift within 0.0098v of v.
+2. **Remark 6.12: rederived constants.**
+   - J^tr = ∫_{−C}^∞ e^{−vσ−σ²/2}dσ ∈ [1.243, 2.507] (the lower end is valid for C ≥ 0), so |J| ≥ 1.23;
+   - Re(e^{vC+Θ(−C)}/J) ≥ 0.389e^{−C²/2} (0.3938 computed);
+   - the other terms of Ξ are at most 0.107v;
+   - all components of ∇U_F(p(C)) are at most 0.52, and the perturbation is at most 0.05v.
+
+   The fix B1 has 1.79 and 0.089v instead, with the same conclusion. The remark uses Lemmas 6.5, 6.7 and 6.9 at s_0 = C, outside
+   [s_a, s_b]; they are stated for s_0 ∈ [0, L_arm].
+3. **Lemma 6.4.**
+   - (b): the polynomial identity (θ² + 1)⁵ − (θ² + 2)²θ⁶ = θ⁸ + 6θ⁶ + 10θ⁴ + 5θ² + 1.
+   - (d): a sharper per-crossing bound, 3.2R, from arcsin x ≤ (π/3)x on [0, ½]. Constructor B's G4 has 4.74R per window and
+     9.5R(R/g + 1) in total. The stated bound 30R(R/g + 1) is the same.
+   - (e): injectivity by the angle bound |α| ≤ 0.18.
+4. **Lemma 6.5(c).** The layer-cake bound follows constructor B's (F4), with 2.734 for 2 sup Υ (B: 2.74). The last step uses
+   δ = d_0 − (g − 1) ∈ [0, ½] instead of the monotonicity of (d + 1)²e^{q(d)}.
+5. **Lemma 6.9.**
+   - It is stated and proved for every s_0 ∈ [0, L_arm]; constructor B's Lemma P is for z ∈ S.
+   - The maximum of G(t) = (1 + t)²e^{0.36t−t²/2} is 3.6350064, so the paper uses 3.6351; constructor B wrote 3.635. The
+     lattice sums 27.93 ≤ 28 and 76.58 ≤ 77 are unaffected.
+6. **Lemma 6.3.** The monotonicity proofs are rewritten in x = log L. In particular, (C10) uses the logarithmic-derivative bound
+   1/(4x) + ½ + 2.002 + 1/x − 9 + 5.04/√x < 0 for the second term.
+7. **§8.** Two writer's additions to check:
+   - The consequence "such an estimate can hold only with α ≤ 1", argued from Section 6 (|f^♭| ≤ 2.52e^{−vs} on the strip, arcs
+     of length ≥ L/5 in {U < −M} with M = ⅓√(L/g) − 1, ρ = L/(5β)).
+   - The heuristic "The expected order": the packing statement and the large deviation bound for regions of large area are named
+     as unproved.
+8. **Corollary 1.1.** The constant C_0 = 10¹⁹ (8.11·10¹⁸ computed) and the ratio statement, which uses the upper bound in (1.2).
+9. **Remark 6.13.** The values "about 2.23 and 0.99" for the factors 6 and ½ with the bounds of Theorem 6.10 are not written out.
+   The heuristic on the exponent 3/2 and the factor (log R)^{1/4} is labelled as not used.
+10. **Expository text.** The overview in §1.3 and the abstract's "we expect that −log P{ℓ_z > R} = R^{3/2+o(1)}", which matches
+    §8 ("We expect …, but the following argument is heuristic").
+11. **`code/check_spiral.py`** (new). Single-threaded, 40-digit `mpmath`, about 23 s at `nice -n 10`.
+    - Part A: (C1)–(C13) at L = 10¹² (the table) and on 6721 values of L up to 10³⁰⁰, all of which pass.
+    - Part B: the one-dimensional constants of §§6.3–6.5 (C_χ = 4.1152, G max 3.6350064, lattice bounds 27.93 and 76.58,
+      c_t = 0.0761).
+    - Part C: Lemmas 6.6 and 6.8 and Theorem 6.10 at the worst values allowed by (C1)–(C13).
+    - Part D: Remark 6.12, with both the 0.52 and the 1.79 versions.
+    - Part E: Lemma 6.11 and §6.8 (maximum ratio 25.434795 at R = 5·10¹¹; log L/log R ≤ 1.025731377 and its fourth root
+      1.006371688; 4(6 + 1/π)·1.0064·(1 + 2.2·10⁻⁶) = 25.43504; constant 8.11·10¹⁸ for 2 ≤ R < 5·10¹¹).
+    - Parts F and G (evidence only): the identity of Lemma 6.7 by quadrature at L = 10¹² (residual ≤ 1.4·10⁻⁴⁰, |Ξ|/v ≤
+      2.3·10⁻⁴), and the Stirling bound (6.6) on a grid.
+
+## Version 2: status
+- **Version 2: awaiting two independent paper audits.** `main.tex` md5 1d483bff8094f3feb099d357083e4177, `main.pdf` md5
+  d0a00d64b1ba448952f8fa2ae79f399d, 23 pp.
+- Version 1 (FINAL) = commit 36e3c214: `main.tex` md5 972f7dc2c8bfabbb0e474534d24360d5, `main.pdf` md5
+  3b5a3d8f5a2c2813e9b7292247296212, 13 pp. (the PDF as in acfaa182 and 6b8c0b57; see the note at the top of this part).
+- N064 stays PARTIAL, now stronger: 4R − 4 log R − C ≤ Λ(R) ≤ CR^{3/2}(log R)^{1/4}. Open: the superlinear lower side,
+  conjecturally Λ(R) = R^{3/2+o(1)}.
+- No git command that writes was used. Only `main.tex`, `main.pdf`, this file, `code/check_spiral.py` and
+  `code/check_spiral.txt` were changed or added.
