@@ -16,7 +16,7 @@ def chk(name, lhs, op, rhs):
 
 
 E43 = mp.exp(4 / (3 * e))
-chk("Lemma 2.9(ii) e^{4/(3e)}", E43, "<", mp.mpf("1.634"))
+chk("Lemma 2.5(ii) e^{4/(3e)}", E43, "<", mp.mpf("1.634"))
 chk("Prop 4.1 constant", 2 * mp.sqrt(9.6) * E43 * mp.mpf(2) ** (mp.mpf(1) / 6) * (mp.mpf(5) / 3) ** (mp.mpf(1) / 12), "<", mp.mpf("11.9"))
 Gd = mp.sqrt(2) * (mp.mpf(5) / 3) ** mp.mpf(0.25)
 chk("Prop 5.3 G_delta constant", Gd, "<", mp.mpf("1.61"))
@@ -39,8 +39,8 @@ chk("Prop 7.2 (1+1/(100q))^q <= e^{1/100} (q=1)", 1 + mp.mpf(1) / 100, "<=", mp.
 chk("Thm D constant", 2 * mp.sqrt(9.6) * 2 * (mp.mpf(5) / 3) ** (mp.mpf(1) / 16), "<", 13)
 chk("Thm D 16*3.05", 16 * mp.mpf("3.05"), "<=", mp.mpf("48.8"))
 chk("Cor D.1 needs C0/16 > 2*49 = 98, i.e. C0 > 1568", 16 * 98, "<=", 1568)
-chk("Lemma 2.6(c) 3/8 + 2", mp.mpf(3) / 8 + 2, "<=", mp.mpf("2.375"))
-chk("Lemma 2.7 (u/2.4)(4 delta/u) = 5/3 delta", 4 / mp.mpf("2.4"), "<=", mp.mpf(5) / 3)
+chk("Lemma 2.2(c) 3/8 + 2", mp.mpf(3) / 8 + 2, "<=", mp.mpf("2.375"))
+chk("Lemma 2.6 (u/2.4)(4 delta/u) = 5/3 delta", 4 / mp.mpf("2.4"), "<=", mp.mpf(5) / 3)
 # Lemma 6.1 absorption: max_l [d log(4l/d) - th*l] = d log(4/(e th))
 for d in (1, 3, 10):
     for th in (mp.mpf(1) / 4, mp.mpf(1) / 12):
@@ -61,18 +61,17 @@ chk("Prop 5.4 (1/4)log2 + log(sqrt2 (5/3)^{1/4}) <= 1", mp.log(2) / 4 + mp.log(G
 # Lemma 5.1(ii): mu_N >= 2/e
 worst = min((N * (1 - mp.mpf(N - 1) / (N + 1)) * mp.sqrt(mp.mpf(N - 1) / (N + 1)) ** (N - 1), N) for N in list(range(2, 3000)) + [10 ** k for k in range(4, 13)])
 chk(f"Lemma 5.1 min mu_N over tested N (at N={worst[1]})", worst[0], ">=", 2 / e)
-# Lemma 2.9(ii): log x <= x^2/(2e)
+# Lemma 2.5(ii): log x <= x^2/(2e)
 xs = [mp.mpf(k) / 100 for k in range(1, 1000)]
-chk("Lemma 2.9 max(log x - x^2/(2e))", max(mp.log(x) - x * x / (2 * e) for x in xs), "<=", mp.mpf(10) ** -20)
+chk("Lemma 2.5 max(log x - x^2/(2e))", max(mp.log(x) - x * x / (2 * e) for x in xs), "<=", mp.mpf(10) ** -20)
 # Lemma 6.1 Step 1: (log^+ x)^k <= (k/(2e))^k x^2
 worstk = max(((mp.log(x)) ** k / x ** 2 / (k / (2 * e)) ** k) for k in (1, 2, 5, 20) for x in [mp.mpf(1) + mp.mpf(j) / 10 for j in range(1, 20000)])
 chk("Lemma 6.1 max (log x)^k/(x^2 (k/2e)^k)", worstk, "<=", 1 + mp.mpf(10) ** -20)
-# Lemma 2.6: sum_{x/2<m<x} 1/m <= 1 (all x>0 tested on a grid incl. near integers)
+# Lemma 2.2: sum_{x/2<m<x} 1/m <= 1 (all x>0 tested on a grid incl. near integers)
 mx = 0
 for j in range(1, 60001):
     x = mp.mpf(j) / 200
     s = mp.fsum(mp.mpf(1) / m for m in range(int(mp.floor(x / 2)) + 1, int(mp.ceil(x))) if x / 2 < m < x)
     mx = max(mx, s)
-chk("Lemma 2.6 max_x sum_{x/2<m<x} 1/m (grid)", mx, "<=", 1)
-# Remark 8.3 arithmetic: loss >= 2^{n^2}/2^{n(n+1)/2} = 2^{n(n-1)/2}
+chk("Lemma 2.2 max_x sum_{x/2<m<x} 1/m (grid)", mx, "<=", 1)
 print("ALL OK" if ok else "SOME CHECK FAILED")
