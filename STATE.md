@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 12:05 PT (= 20:05 UTC; hour ~64 of 135). Checkpoint 11:30 PT: nothing stalled.
+Last updated: 2026-12-08 12:13 PT (= 20:13 UTC; hour ~64 of 135). Checkpoint 11:30 PT: nothing stalled.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -411,8 +411,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Hostile (12:00 PT; audit of md5 b2ed59bd…): no fatal error, all VALID or VALID WITH FIXES (B wording; D.3/D.4 measurability; Theorem E δ_p at
   spine points; E.2 rescaling by Λ_λ and sup_t N_h(0,t)); Lemma G fully proved by the auditor. Novelty: C KNOWN in substance (Cai–Zhuge,
   arXiv:2403.00279, Lemma 4.1: polytopes, any Lipschitz constant); B classical (Kriventsov–Li); D.1 = LMNN Lemma 4; uniformly Dini-flat ⇔ C^{1,Dini}
-  (so D.3 known; D.4 explicit constants only); A new AFAWCT but folklore-level; E.1, E, E.2 new AFAWCT, elementary. Blind level 1 (bc-53753834…)
-  running. To do at verdict: add Cai–Zhuge to the N099 known results (openness block / problems.yaml).
+  (so D.3 known; D.4 explicit constants only); A new AFAWCT but folklore-level; E.1, E, E.2 new AFAWCT, elementary. Blind level 1 (12:08 PT):
+  H1–H5 all VALID (H4 with C = 32 by a better centring; 84 holds). **VERIFIED → N099 PARTIAL (modest)** (12:12 PT; AUDIT.md): claim Theorem E
+  (cones with Dini-flat sides, any d, any L) and Theorem A (planar, folklore-level); E.2 hostile only (paper audits must check it); credit B, C, D.
+  Cai–Zhuge added to the P132-Q1 openness block (OPEN_STATUS.md rebuilt). Paper writer next.
 - The remaining untargeted open problems are rated low tractability or are verification tasks of claimed 2026 preprints (UNCLEAR: N084,
   N097, N098, N143, N145, N153), which are not targets. (Written before the deadline extension; the 12:45 PT time box stands, and promising
   results can get a constructor B.)

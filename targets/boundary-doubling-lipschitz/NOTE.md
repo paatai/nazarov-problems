@@ -98,6 +98,11 @@ Ambiguities and the interpretation fixed here:
   cylinder frame, the zero-energy identity leaves a sign-indefinite gyroscopic term $4\beta\|u\|^2\langle Wu,Ju\rangle$ (constructor_A §7, H3).
 
 ## 6. Claims ledger
+**Coordinator's verdict (2026-12-08 12:12 PT; `AUDIT.md`):** C1–C5 below are VERIFIED (hostile audit + blind reconstruction), with the fixes listed
+in `AUDIT.md`; Proposition E.2 is hostile-only (Lemma G proved in `audit_hostile.md`). Credit: Theorem C known in substance (Cai–Zhuge,
+arXiv:2403.00279, Lemma 4.1); Theorem B classical; Lemma D.1 = LMNN Lemma 4; uniformly Dini-flat ⇔ C^{1,Dini} (known); new as far as we can tell:
+Theorem E, Proposition E.2, the explicit bounds of D.4, Theorem A as written (folklore-level). **N099 PARTIAL (modest).**
+
 | # | Claim | Tag | Where |
 |---|---|---|---|
 | C1 | Theorem A: $d=2$, any $L$: $S(h)<\infty$ | [proved, audit pending] | constructor_A §2 |
