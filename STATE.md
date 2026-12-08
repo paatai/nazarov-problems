@@ -440,7 +440,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   β ≤ 1/(68(1+L²)), constants depending only on L; Theorem G: S(h) < ∞ for stratified uniformly Dini-conical domains (twisting cones, curved
   polyhedral cones, ℝ³ cones over curvilinear polygons); blind B (15:42 PT): H1–H3 VALID (β_0 = 1/(100√(1+L²)), C = 41√(1+L²), d-independent);
   hostile B (15:47 PT): VALID WITH FIXES (7 fixes; Cor F.2 known in substance). **VERIFIED (15:49 PT): Theorem F, Cor F.1, Theorem G → N099 PARTIAL
-  (stronger)**; paper v2 and sheet sync launched).
+  (stronger)**; paper v2 writer (bc-801d856f…) and sheet sync (bc-c9a74636…) running).
 - The remaining untargeted open problems are rated low tractability or are verification tasks of claimed 2026 preprints (UNCLEAR: N084,
   N097, N098, N143, N145, N153), which are not targets. (Written before the deadline extension; the 12:45 PT time box stands, and promising
   results can get a constructor B.)
