@@ -1,0 +1,470 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{thmA}{Theorem A}
+\newtheorem*{corA1}{Corollary A.1}
+\newtheorem*{corA2}{Corollary A.2}
+\newtheorem*{thmB}{Theorem B}
+\newtheorem*{corB1}{Corollary B.1}
+\newtheorem*{thmC}{Theorem C}
+\newtheorem*{thmD}{Theorem D}
+\newtheorem*{corD1}{Corollary D.1}
+\newtheorem*{corD2}{Corollary D.2}
+\theoremstyle{definition}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem*{problemQ}{Problem Q}
+\newtheorem*{Lstar}{Statement (L$^*$)}
+\newtheorem*{LstarA}{Statement (L$^*_A$)}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Rm}{\mathbb{R}_-}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\far}{\mathrm{far}}
+\newcommand{\Sf}{\Sigma_{\mathrm{far}}}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\raggedbottom
+
+\begin{document}
+
+\title[The logarithmic factor in Nazarov's semi-one-sided theorem]{On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A38; Secondary 30H10, 42A05}
+\keywords{Uncertainty principle, one-sided decay, distribution majorants, random periodization, Tur\'an lemma, Hardy space, Euler operator}
+
+\begin{abstract}
+Nazarov proved that if $f\in L^2(\mathbb R)$, $\Phi$ majorizes $|f|$ in distribution on $\mathbb R$, $\Psi$ majorizes $|\hat f|$ in distribution on the half-line $(-\infty,0)$, and $\liminf_{a,b\to\infty}e^{97ab\log ab}(\int_a^\infty\Phi^2+\int_b^\infty\Psi^2)=0$, then $f\equiv0$. He remarked that even the logarithmic factor might be superfluous. Whether $e^{Cab}$ suffices is open. This paper is a partial answer: it does not settle the question. After Nazarov's random periodization the problem becomes an estimate of one Taylor coefficient of a function in $H^2$ of the disc that is small on half of the circle and has a sparse set of nonzero earlier coefficients, the head. We show that the logarithm comes only from heads spread over many distance scales. The logarithm can be removed when the large values of $\hat f$ on $(-\infty,0)$ stay within distance $O(b)$ of the origin up to an $L^2$-small error, in particular when $|\hat f|$ has a decreasing pointwise majorant there; this case is close to classical pointwise results. It can also be removed when the remaining large values occupy boundedly many dyadic scales, with any structure inside each scale, and it can be replaced by $\log\log ab$ when they stay within distance polynomial in $ab$. The main new tool removes all head terms of one scale at once by a polynomial in the operator $z\,d/dz$, conjugated by an outer function. We also prove Nazarov's theorem with $64+\varepsilon$ in place of $97$, show that no constant $C\le\pi$ can work in the question, and reduce the question to an explicit Tur\'an-type lemma for $H^2$ functions with a sparse head.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{sec:question}
+We use $\hat f(\xi)=\int_\R f(x)e^{-2\pi i\xi x}\,dx$, write $|\cdot|$ for Lebesgue measure, and put $\Rm=(-\infty,0)$. Quotations from Nazarov's paper \cite{Na} are taken from the file described in the bibliography, and ``l.''\ refers to its line numbers. Nazarov \cite[\S2.2, l.~2100--2111]{Na} says that a decreasing function $\Phi\colon(0,+\infty)\to[0,+\infty]$ \emph{majorizes $|f|$ in distribution} if
+\[
+|\{t\in\R:|f(t)|>y\}|\le|\{t\in(0,+\infty):\Phi(t)>y\}|\qquad\text{for all }y>0 .
+\]
+A function $\Psi$ majorizes $|\hat f|$ in distribution on $\Rm$ if the same holds with $\{t\in\Rm:|\hat f(t)|>y\}$ on the left. We write $\Phi_a^2=\int_a^\infty\Phi^2$. If $\Phi$ and $\Psi$ majorize $|f|$ and $|\hat f|$ in distribution on all of $\R$, then \cite[Corollary~2.3, l.~2116--2127]{Na}
+\[
+\Phi_a^2+\Psi_b^2\ge\tfrac1{130}e^{-66ab}\|f\|_2^2\qquad(a,b>0),
+\]
+so $\liminf_{a,b\to\infty}e^{66ab}(\Phi_a^2+\Psi_b^2)=0$ implies $f\equiv0$. At the end of \cite[\S2.3]{Na} (l.~2339--2365) Nazarov writes:
+
+\begin{quote}
+Comparing the statements of the Morgan theorem and Theorem 2.3, it is quite natural to ask the following question: What happens if the condition of fast distribution decrease is one-sided (i.e., it holds only on one of the semiaxis)? All I know about that is presented in \S4 and \S5. \S4 is devoted to the case where $f$ rapidly decreases on the whole real line $\R$, while $\hat f$ only on $\R_-$. In this case the following uniqueness theorem, rather close to Theorem 2.3, can be proved.
+
+\textsc{Theorem 2.4.} \emph{Let $f\in L^2(\R)$. If $\Phi$ majorizes the distribution of $|f|$ on the whole real line $\R$ and $\Psi$ majorizes the distribution of $|\hat f|$ on the left semiaxis $\R_-$, then the condition}
+\[
+\varliminf_{a,b\to+\infty}e^{97ab\log ab}\biggl(\int_a^{+\infty}\Phi^2+\int_b^{+\infty}\Psi^2\biggr)=0
+\]
+\emph{implies $f\equiv0$.}
+
+The constant 97 in the exponent can be replaced by $1+\eps$, but this is of no value because even the logarithmic factor might have been superfluous.
+\end{quote}
+
+In this quotation ``\S4'' and ``\S5'' are \S2.4 and \S2.5 of \cite{Na}, and ``Theorem 2.3'' is the result printed as Corollary~2.3. No proof of the claim about $1+\eps$ is given in \cite{Na}. The question is whether the logarithmic factor can be removed.
+
+\subsection{Reformulation}\label{sec:reform}
+For $f\in L^2(\R)$ and $a,b>0$ let
+\[
+\alpha_f(a)=\inf_{|E|\le a}\int_{\R\setminus E}|f|^2,\qquad
+\beta_f(b)=\inf_{\Sigma\subset\Rm,\ |\Sigma|\le b}\int_{\Rm\setminus\Sigma}|\hat f|^2 .
+\]
+By Lemma~\ref{lem:rearr} both infima are attained, $\alpha_f(a)\le\Phi_a^2$ whenever $\Phi$ majorizes $|f|$ in distribution on $\R$, $\beta_f(b)\le\Psi_b^2$ whenever $\Psi$ majorizes $|\hat f|$ in distribution on $\Rm$, and equality holds for the decreasing rearrangements. So the hypothesis of Theorem~2.4 depends only on $\alpha_f$ and $\beta_f$. For $X(a,b)\ge0$ we write $\liminf_{a,b\to\infty}X(a,b)=0$ if $X(a_k,b_k)\to0$ along some sequences $a_k\to\infty$, $b_k\to\infty$.
+
+\begin{problemQ}
+Is there an absolute constant $C<\infty$ such that every $f\in L^2(\R)$ with $\liminf_{a,b\to\infty}e^{Cab}(\alpha_f(a)+\beta_f(b))=0$ vanishes identically?
+\end{problemQ}
+
+Problem Q is a statement about one function at many scales. For fixed $a,b$ there is no constant $K$ with $\|f\|_2^2\le K(\alpha_f(a)+\beta_f(b))$ for all $f$: if $f$ is the outer function in the upper half-plane with $|f|=1$ on $[-\frac a2,\frac a2]$ and $|f(x)|=\eta/(1+x^2)$ elsewhere, then $\hat f$ vanishes on $\Rm$, so $\beta_f\equiv0$, while $\alpha_f(a)\le\eta^2\int_\R(1+x^2)^{-2}dx=\frac\pi2\eta^2$ and $\|f\|_2^2\ge a$.
+
+\subsection{Results}\label{sec:results}
+Throughout, $\tau(\Lambda)=\int_{-\infty}^{-\Lambda}|\hat f|^2$. The first result is a lower bound for the admissible constants.
+
+\begin{proposition}[Gaussian threshold]\label{prop:gauss}
+For $f(x)=e^{-\pi x^2}$ one has $\liminf_{a,b\to\infty}e^{\pi ab}(\alpha_f(a)+\beta_f(b))=0$. Hence every constant that works in Problem~Q is larger than $\pi$. Since $\tau=\beta_f$ for this $f$, the same holds for the constants in Theorem~A and Corollary~A.1 below.
+\end{proposition}
+
+\emph{The near window.} If the large values of $\hat f$ on $\Rm$ lie in a window $[-\Lambda,0)$, up to the $L^2$ tail $\tau(\Lambda)$, the logarithm is not needed.
+
+\begin{thmA}
+Let $f\in L^2(\R)$ and let $\Phi$ majorize $|f|$ in distribution on $\R$. If $\liminf_{a,\Lambda\to\infty}e^{Ca\Lambda}(\Phi_a^2+\tau(\Lambda))=0$ for some $C>48\log2$ $(\approx33.3)$, then $f\equiv0$.
+\end{thmA}
+
+\begin{corA1}
+Let $\Phi$ majorize $|f|$ in distribution on $\R$, and let $\Psi\colon(0,\infty)\to[0,\infty]$ be decreasing with $|\hat f(\xi)|\le\Psi(|\xi|)$ for almost every $\xi<0$. If $\liminf_{a,b\to\infty}e^{Cab}(\Phi_a^2+\Psi_b^2)=0$ for some $C>48\log2$, then $f\equiv0$.
+\end{corA1}
+
+Such a $\Psi$ majorizes $|\hat f|$ in distribution on $\Rm$. So Corollary~A.1 is the case of Theorem~2.4 in which the majorant of $\hat f$ is pointwise, and there the logarithm can be removed.
+
+\begin{corA2}
+Let $\kappa>0$, $K<\infty$, and let $f\in L^2(\R)$ satisfy $\tau(\kappa b)\le K\beta_f(b)$ for all large $b$. If $\liminf_{a,b\to\infty}e^{Cab}(\alpha_f(a)+\beta_f(b))=0$ for some $C>48\kappa\log2$, then $f\equiv0$.
+\end{corA2}
+
+Proposition~\ref{prop:better32} improves $48\log2$ to $32$. By Proposition~\ref{prop:gauss} the best constant in Theorem~A lies between $\pi$ and $32$.
+
+\emph{The far part.} In general the large values of $\hat f$ on $\Rm$ lie in a set $\Sigma\subset\Rm$ of measure $b$ that may be far from the origin. We split $\Sigma$ into a near part inside a window $[-\Lambda,0)$ and a far part $\Sigma\cap(-\infty,-\Lambda)$. Nazarov's argument pays the logarithm only for the far part.
+
+\begin{thmB}
+Let $\Phi$ majorize $|f|$ in distribution on $\R$, and let $\kappa\ge0$, $\sigma>0$. Suppose that there are $a_k,b_k\to\infty$, measurable sets $\Sigma_k\subset\Rm$ with $|\Sigma_k|\le b_k$, and numbers $\Lambda_k\in[0,\kappa b_k]$ such that $|\Sigma_k\cap(-\infty,-\Lambda_k)|\le\sigma b_k/\log(a_kb_k)$ and
+\[
+e^{Ca_kb_k}\Bigl(\Phi_{a_k}^2+\int_{\Rm\setminus\Sigma_k}|\hat f|^2\Bigr)\to0\qquad\text{for some }C>48\kappa\log2+64\sigma .
+\]
+Then $f\equiv0$.
+\end{thmB}
+
+\begin{corB1}
+Theorem~2.4 of \cite{Na} holds with every constant $C>64$ in place of $97$.
+\end{corB1}
+
+Proposition~\ref{prop:better16} gives every $C>16$. This does not reach Nazarov's claim $1+\eps$.
+
+\emph{One far scale.} The next theorem is the first new mechanism: the logarithm is not needed if the far part lies in one scale $[-T,-\eta T]$, at any distance $T$ from the origin.
+
+\begin{thmC}
+Let $\Phi$ majorize $|f|$ in distribution on $\R$, and let $0<\eta\le1$, $\kappa\ge0$. Suppose that there are $a_k,b_k\to\infty$, measurable sets $\Sigma_k\subset\Rm$ with $|\Sigma_k|\le b_k$, numbers $\Lambda_k\in[0,\kappa b_k]$ and $T_k>0$ such that $\Sigma_k\cap(-\infty,-\Lambda_k)\subset[-T_k,-\eta T_k]$ and
+\[
+e^{Ca_kb_k}\Bigl(\Phi_{a_k}^2+\int_{\Rm\setminus\Sigma_k}|\hat f|^2\Bigr)\to0\qquad\text{for some }C>96\kappa\log2+384\log\tfrac{192}\eta .
+\]
+Then $f\equiv0$.
+\end{thmC}
+
+\emph{Several scales.} For $\Lambda>0$ and $0<\eta<1$ let $I_i=[-\eta^{-i}\Lambda,-\eta^{1-i}\Lambda)$, $i\ge1$; these intervals partition $(-\infty,-\Lambda)$. The cost of the far part is governed by the number of intervals $I_i$ that it meets.
+
+\begin{thmD}
+Let $\|f\|_2=1$, $a>0$, $E\subset\R$ with $|E|\le a$, $\Lambda>0$, $0<\eta<1$, and let $\Sf\subset(-\infty,-\Lambda)$ be measurable. Let $q\ge1$ be an integer such that $\Sf$ has positive measure in at most $q$ of the intervals $I_i$. If
+\[
+\int_{\R\setminus E}|f|^2+\int_{(-\infty,-\Lambda)\setminus\Sf}|\hat f|^2\le\delta\le\tfrac12,
+\]
+then
+\[
+\Bigl|\int_Ef\Bigr|\le13\sqrt a\;2^{4a\Lambda}\Bigl(\frac{4900\,q^2}\eta\Bigr)^{49a|\Sf|}\delta^{1/16}.
+\]
+\end{thmD}
+
+\begin{corD1}
+Let $\Phi$ majorize $|f|$ in distribution on $\R$ and let $K\ge0$. Suppose that there are $a_k,b_k\to\infty$ and measurable sets $\Sigma_k\subset[-b_k(a_kb_k)^K,0)$ with $|\Sigma_k|\le b_k$ such that
+\[
+\exp\bigl(C_0a_kb_k\log\log(a_kb_k)\bigr)\Bigl(\Phi_{a_k}^2+\int_{\Rm\setminus\Sigma_k}|\hat f|^2\Bigr)\to0\qquad\text{for some }C_0>1600 .
+\]
+Then $f\equiv0$.
+\end{corD1}
+
+\begin{corD2}
+Let $\Phi$ majorize $|f|$ in distribution on $\R$, and let $0<\eta<1$, $\kappa\ge1$, $q_0\in\N$. Suppose that there are $a_k,b_k\to\infty$, measurable sets $\Sigma_k\subset\Rm$ with $|\Sigma_k|\le b_k$ and numbers $\Lambda_k\in[b_k,\kappa b_k]$ such that $\Sigma_k\cap(-\infty,-\Lambda_k)$ has positive measure in at most $q_0$ of the intervals $[-\eta^{-i}\Lambda_k,-\eta^{1-i}\Lambda_k)$, $i\ge1$, and
+\[
+e^{Ca_kb_k}\Bigl(\Phi_{a_k}^2+\int_{\Rm\setminus\Sigma_k}|\hat f|^2\Bigr)\to0\qquad\text{for some }C>64\kappa\log2+784\log\frac{19600\,q_0^2}\eta .
+\]
+Then $f\equiv0$.
+\end{corD2}
+
+Corollary~D.1 is the weak form of Problem~Q with $e^{C_0ab\log\log ab}$ for functions whose spectral mass on $\Rm$ stays polynomially close to the origin. Corollary~D.2 contains Theorem~C up to the constants, since an interval $[-T,-\eta T]$ meets at most two of the intervals $I_i$. Inside each scale the far part may have any structure. None of the constants is optimized.
+
+\emph{The missing lemma.} Problem~Q reduces to the following statement about $H^2=H^2(\D)$, where $\T$ carries the normalized Lebesgue measure.
+
+\begin{Lstar}
+There are absolute constants $C\ge1$ and $\vartheta>0$ with the following property. Let $n\ge1$ and $N\ge0$ be integers, let $h\in H^2$ with $\|h\|_2\le1$ be such that its Taylor coefficients $\hat h(k)$, $0\le k<N$, vanish except for at most $n$ values of $k$, let $F\subset\T$ be measurable with $|F|\ge\frac12$, and let $0<\rho\le1$ with $\int_F|h|^2\le\rho^2$. Then $|\hat h(N)|\le C^n\rho^\vartheta$.
+\end{Lstar}
+
+The restriction $n\ge1$ is needed: for $n=0$, $N=0$ and $h\equiv1$ the inequality fails. Proposition~\ref{prop:Lstar} shows that (L$^*$) implies an affirmative answer to Problem~Q with every constant $C_Q>32\log C/\vartheta$. Statement (L$^*$) holds for fixed $n$ by Nazarov's Lemma~2.5, for heads in one block next to $N$, and for heads in boundedly many distance scales (Section~\ref{sec:Lstar}). The first open case is the lacunary head $\{N-2^j:1\le j\le n\}$.
+
+\subsection{Where the logarithm comes from}\label{sec:mechanism}
+Let $E$ and $\Sigma\subset\Rm$ be sets of measure $a$ and $b$ that carry most of the mass of $f$ and of $\hat f|_{\Rm}$. Nazarov's proof periodizes $f\chi_E$ at a random scale $\omega\asymp1/a$ \cite[\S2.1]{Na}. With positive probability this gives a function $h\in H^2$ with $\|h\|_2\le1$ that is small in $L^2(F)$ for a set $F\subset\T$ with $|F|\ge\frac12$, whose coefficient at some position $N$ is a fixed multiple of $\int_Ef$, and whose coefficients below $N$ vanish except at the positions $N+m$, $m<0$, $m\omega\in\Sigma$; there are $O(ab)$ such positions (Lemma~\ref{lem:reduction}). We call these positions the \emph{head}. Nazarov's Lemma~2.5 (quoted in Section~\ref{sec:block}) removes the head terms one at a time, and each step costs a factor $1+\log\frac1G$, where $G$ is the geometric mean of $|h|$. At the critical rate $\log\frac1G\asymp ab\log ab$, so the total loss is about $e^{O(ab)\log ab}$. One such step must lose a logarithm (Remark~\ref{rem:sharp1}).
+
+The cost of a head depends on where it lies relative to $N$. If $\Sigma\subset[-\Lambda,0)$, the head is a block of at most $4a\Lambda$ consecutive positions just below $N$, and Cauchy's estimate on the circle of radius $\frac12$ removes it at the cost $2^{4a\Lambda}$; this gives Theorem~A. If the head lies in $[0,(1-\eta)N]$, one polynomial $p(\theta)=\prod_j(\theta-k_j)$ in the Euler operator $\theta=z\frac d{dz}$ kills all head terms $z^{k_j}$ at once and multiplies $z^N$ by $p(N)\ge(\eta N)^d$. After conjugation by an outer function and a dilation the cost is $(C/\eta)^d$ for $d$ head terms, without a logarithm (Lemma~\ref{lem:euler}); this gives Theorem~C. Iterating over the scales of the head costs about $n\log q$ for $n$ terms in $q$ scales (Proposition~\ref{prop:iter}); this gives Theorem~D. A head with one term in each of $n$ scales, such as $\{N-2^j\}$, is not covered.
+
+\subsection{Known results and credit}\label{sec:known}
+For pointwise conditions the two-sided theory is classical: Hardy's theorem \cite{Ha}, Morgan's theorem \cite{Mo} (stated in \cite[\S2.3, l.~2140--2168]{Na}) and Beurling's theorem \cite{Ho}; see \cite{HJ} and \cite{FBM} for surveys. Nazarov's Theorem~2.2 and Corollary~2.3 \cite{Na} are the corresponding results for distribution majorants. One-sided uniqueness theorems under pointwise or weighted conditions are also classical: part (B) of Morgan's theorem, in which both $f$ and $\hat f$ decrease only as $x\to-\infty$, with a sharp constant \cite{Mo}, \cite[l.~2150--2168]{Na}; Dzhrbashyan's one-sided theorems, see \cite[\S2.2]{Hv}; and the one-sided Hardy and Morgan theorems for tempered distributions of Demange \cite[\S1.6]{De}. Their proofs use analytic continuation, which is not available when only distribution majorants are known. Theorem~A and Corollaries~A.1 and A.2 are distribution analogues of these pointwise statements in the near-window case. We have not found them stated, but their proofs are short modifications of Nazarov's argument and their novelty is low. Corollary~B.1 only makes the constant of \cite[Theorem~2.4]{Na} explicit and smaller. Lemma~\ref{lem:euler} and the results that depend on it (Theorems~C and D and Corollaries~D.1 and D.2) are new as far as we can tell; annihilation by a polynomial in a differential operator is classical in Tur\'an-type arguments, and Nazarov uses $\prod_j(\cdot-\lambda_j)$ in \cite[\S2.5, l.~2934--2945]{Na}. When $\hat f$ vanishes on a half-line, the log-integral theorem for $H^2$ of a half-plane gives uniqueness under much weaker conditions on $f$ \cite[Ch.~II]{Ga}. Later one-sided work concerns other conclusions, for example Malman's theorem on spectral clumping for functions decreasing rapidly on a half-line \cite{Mal}. As far as we know, no improvement of the logarithmic factor in Theorem~2.4 has been published.
+
+\subsection{Scope and organization}\label{sec:scope}
+We do not answer Problem~Q: this paper is a partial answer. Problem~Q is reduced to Statement (L$^*$), which remains open. Section~\ref{sec:prelim} collects the preliminaries and the common reduction (Lemma~\ref{lem:reduction}). Section~\ref{sec:gauss} proves Proposition~\ref{prop:gauss}, Section~\ref{sec:near} proves Theorem~A, Section~\ref{sec:block} proves Theorem~B, Section~\ref{sec:onescale} proves Lemma~\ref{lem:euler} and Theorem~C, Section~\ref{sec:scales} proves Theorem~D and its corollaries, Section~\ref{sec:Lstar} discusses Statement (L$^*$), and Section~\ref{sec:open} summarizes the open questions.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation}
+We identify $\T=\R/\Z$ with the unit circle via $t\mapsto e^{2\pi it}$, write $|F|$ for the normalized Lebesgue measure of $F\subset\T$, and $\int_\T\varphi$ for $\int_0^1\varphi(e^{2\pi it})\,dt$. For $h\in H^2$ let $\hat h(k)$ be its Taylor coefficients, $\|h\|_2^2=\sum_k|\hat h(k)|^2$, $G(h)=\exp\int_\T\log|h|$ its geometric mean, $h_r(z)=h(rz)$, and $\theta=z\frac d{dz}$, so that $\theta z^k=kz^k$. For $w\in\D$ let $P_w(\zeta)=(1-|w|^2)/|\zeta-w|^2$ be the Poisson kernel, and for real $\varphi_1\in L^1(\T)$ let $P[\varphi_1](w)=\int_\T P_w\varphi_1$ and $\cH[\varphi_1](w)=\int_\T\frac{\zeta+w}{\zeta-w}\varphi_1(\zeta)$, so that $\re\cH[\varphi_1]=P[\varphi_1]$ and $\im\cH[\varphi_1](0)=0$. We use the following standard facts \cite[Ch.~II]{Ga}.
+\begin{itemize}
+\item[(H1)] If $0\ne h\in H^2$, then $\log|h|\in L^1(\T)$ and $\log|h(w)|\le P[\log|h|](w)$ for $w\in\D$; in particular $|h(0)|\le G(h)$.
+\item[(H2)] If $\varphi_1\in L^1(\T)$ is real, then $e^{\cH[\varphi_1]}$ is an outer function with modulus $e^{\varphi_1}$ a.e.\ on $\T$ and geometric mean $\exp\int_\T\varphi_1$. If moreover $h\in H^2$ and $|h|\le e^{\varphi_1}$ a.e.\ on $\T$, then $he^{-\cH[\varphi_1]}\in H^\infty$ and $\|he^{-\cH[\varphi_1]}\|_\infty\le1$.
+\item[(H3)] $G$ is multiplicative, and $G(\psi)\le\|\psi\|_{L^1(\T)}$ by Jensen's inequality.
+\end{itemize}
+On $\R$ we write $f_E=f\chi_E$, $\delta_E=\int_{\R\setminus E}|f|^2$, $\tau(\Lambda)=\int_{-\infty}^{-\Lambda}|\hat f|^2$ and $e_m(t)=e^{2\pi imt}$. Since $\hat f_E=\hat f-\widehat{f-f_E}$, for every measurable $S\subset\R$
+\begin{equation}\label{eq:fE}
+\int_S|\hat f_E|^2\le2\int_S|\hat f|^2+2\delta_E .
+\end{equation}
+
+\subsection{Rearrangements}
+Let $f^*$ be the decreasing rearrangement of $|f|$ on $(0,\infty)$, $f^*(t)=\inf\{y>0:d(y)\le t\}$ with $d(y)=|\{|f|>y\}|$.
+
+\begin{lemma}\label{lem:rearr}
+Let $f\in L^2(\R)$ and $a>0$.
+\begin{itemize}
+\item[(i)] If a decreasing $\Phi$ majorizes $|f|$ in distribution on $\R$, then $f^*\le\Phi$ on $(0,\infty)$.
+\item[(ii)] There is $E\subset\R$ with $|E|\le a$ and $\int_{\R\setminus E}|f|^2=\int_a^\infty(f^*)^2=\alpha_f(a)$. In particular $\alpha_f(a)\le\Phi_a^2$ in \textup{(i)}, and $f^*$ majorizes $|f|$ in distribution with $\int_a^\infty(f^*)^2=\alpha_f(a)$.
+\item[(iii)] Statements \textup{(i)} and \textup{(ii)} hold with $|\hat f|\chi_{\Rm}$ in place of $|f|$, sets $\Sigma\subset\Rm$ in place of $E$, and $\beta_f$ in place of $\alpha_f$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) Let $\Phi(t)<\infty$ and $y>\Phi(t)$. Since $\Phi$ decreases, $\{s>0:\Phi(s)>y\}\subset(0,t)$, so $d(y)\le t$ and $f^*(t)\le y$. Let $y\downarrow\Phi(t)$.
+(ii) For $|E|\le a$ we have $\int_E|f|^2\le\int_0^a(f^*)^2$, hence $\int_{\R\setminus E}|f|^2\ge\int_a^\infty(f^*)^2$. Let $y_0=f^*(a)$. If $y_0=0$, then $d(0)\le a$ and $E=\{|f|>0\}$ gives equality. If $y_0>0$, then $d(y_0)\le a\le|\{|f|\ge y_0\}|<\infty$, and any $E$ with $\{|f|>y_0\}\subset E\subset\{|f|\ge y_0\}$ and $|E|=a$ gives equality, since $|f|\chi_{\R\setminus E}$ and $f^*\chi_{(a,\infty)}$ are equimeasurable. The rest follows from (i) and from the equimeasurability of $|f|$ and $f^*$. (iii) is the same argument.
+\end{proof}
+
+\subsection{Random periodization}
+The following is Nazarov's construction \cite[\S2.1, Lemma~2.1, Proposition~2.2]{Na}, with constants for our normalization.
+
+\begin{lemma}\label{lem:period}
+Let $\|f\|_2=1$, $a>0$, $E\subset\R$ with $|E|\le a$, $\eps=\frac1{4a}$, let $v$ be uniformly distributed on $(1,2)$, $\omega=\eps v$, and $g(t)=\omega^{-1/2}\sum_{k\in\Z}f_E((t+k)/\omega)$. Then:
+\begin{itemize}
+\item[(a)] $\hat g(m)=\omega^{1/2}\hat f_E(m\omega)$ for $m\in\Z$;
+\item[(b)] $|\{t\in\T:g(t)\ne0\}|\le\omega a\le\frac12$;
+\item[(c)] $\E\|g\|_2^2\le2.375$, where $\|g\|_2^2=\sum_m|\hat g(m)|^2$;
+\item[(d)] $\E\sum_{m\ne0,\ m\omega\in S}|\hat g(m)|^2\le2\int_S|\hat f_E|^2$ for every measurable $S\subset\R$;
+\item[(e)] $\E\,\#\{m\ne0:m\omega\in S\}\le4a|S|$ for every measurable $S\subset\R$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Since $\|f_E\|_1\le\sqrt a$, the series converges in $L^1(\T)$, and (a) follows by unfolding the integral. The set $\{g\ne0\}$ is contained in the image of $\omega E$ in $\T$, which gives (b). For $x>0$ outside a countable set, $\sum_{x/2<m<x}\frac1m\le1$ \cite[l.~1732]{Na}, and hence $x\sum_{x/2<m<x}m^{-2}\le2$. For $m\ge1$ the substitution $\xi=m\eps v$ gives
+\[
+\E\bigl[\omega|\hat f_E(m\omega)|^2\chi_S(m\omega)\bigr]=\int_{m\eps}^{2m\eps}\frac{\xi}{m^2\eps}|\hat f_E(\xi)|^2\chi_S(\xi)\,d\xi ;
+\]
+summing over $m\ge1$, the weight at $\xi>0$ is $x\sum_{x/2<m<x}m^{-2}\le2$ with $x=\xi/\eps$. Negative $m$ are treated in the same way, which proves (d). Similarly $\sum_{m\ge1}\mathbb P(m\omega\in S)=\int_{S\cap(0,\infty)}\eps^{-1}\sum_{x/2<m<x}\frac1m\,d\xi\le|S\cap(0,\infty)|/\eps$, which gives (e) (this is \cite[Lemma~2.1]{Na}). Finally $\E\omega=\frac32\eps$ and $|\hat f_E(0)|^2\le\|f_E\|_1^2\le a$, so the term $m=0$ contributes at most $\frac38$, and (d) with $S=\R$ gives (c).
+\end{proof}
+
+\begin{lemma}\label{lem:conclude}
+Let $f\in L^2(\R)$ and let $E_k\subset\R$ be sets with $\|f-f_{E_k}\|_2\to0$ and $\hat f_{E_k}(\lambda)\to0$ for every $\lambda\in\R$. Then $f\equiv0$.
+\end{lemma}
+
+\begin{proof}
+$\hat f_{E_k}\to\hat f$ in $L^2(\R)$, so a subsequence converges almost everywhere, and the limit is $0$.
+\end{proof}
+
+\emph{Modulation.} For $\lambda\in\R$ let $f^{(\lambda)}(x)=e^{-2\pi i\lambda x}f(x)$. Then $|f^{(\lambda)}|=|f|$, $\widehat{f^{(\lambda)}}(\xi)=\hat f(\xi+\lambda)$, $\int_Ef^{(\lambda)}=\hat f_E(\lambda)$, and $\int_S|\widehat{f^{(\lambda)}}|^2=\int_{S+\lambda}|\hat f|^2$. To prove $\hat f_{E_k}(\lambda)\to0$ we bound $\int_{E_k}f^{(\lambda)}$, and we only have to follow how the sets $\Sigma$ move.
+
+\subsection{Two estimates in the disc}
+
+\begin{lemma}\label{lem:geom}
+Let $h$ be measurable on $\T$ with $\int_\T|h|^2\le1$, and let $F\subset\T$ with $|F|\ge\frac12$ and $\int_F|h|^2\le\rho^2\le1$. Then $G(h)\le\sqrt2\,\rho^{1/2}$, and $\exp\int_\T\log\max(|h|,\beta)\le\sqrt3\,\rho^{1/2}$ for $0<\beta\le\rho$.
+\end{lemma}
+
+\begin{proof}
+Let $\nu=|F|$. Jensen's inequality on $F$ and on $\T\setminus F$ gives $\int_\T\log|h|^2\le\nu\log\frac{\rho^2}\nu+(1-\nu)\log\frac1{1-\nu}\le\nu\log\rho^2+\log2\le\log\rho+\log2$. For the second claim, $\max(|h|^2,\beta^2)\le|h|^2+\rho^2$, so $\int_\T\log\max(|h|,\beta)^2\le\nu\log\frac{\rho^2(1+\nu)}\nu+(1-\nu)\log\frac{2-\nu}{1-\nu}\le\nu\log\rho^2+\log3$, by concavity of the logarithm (the weighted mean of $1+\frac1\nu$ and $1+\frac1{1-\nu}$ with weights $\nu,1-\nu$ is $3$).
+\end{proof}
+
+\begin{lemma}\label{lem:half}
+\textup{(i)} If $\varphi_1\in L^1(\T)$ is real and $|w|\le\frac12$, then $P[\varphi_1](w)\le\frac83\int_\T\varphi_1^++\frac13\int_\T\varphi_1$.
+\textup{(ii)} If $h\in H^2$ and $\|h\|_2\le1$, then $|\hat h(L)|\le2^L\max_{|z|=1/2}|h(z)|\le2^Le^{4/(3e)}G(h)^{1/3}$ for every $L\ge0$; here $e^{4/(3e)}<1.634$.
+\end{lemma}
+
+\begin{proof}
+(i) For $|w|\le\frac12$ the Poisson kernel takes values in $[\frac13,3]$, so $P[\varphi_1](w)\le3\int\varphi_1^+-\frac13\int\varphi_1^-$, and $\int\varphi_1^-=\int\varphi_1^+-\int\varphi_1$. (ii) Since $\log x\le x^2/(2e)$, $\int_\T\log^+|h|\le\frac1{2e}$. Apply (i) to $\log|h|$, use (H1), and Cauchy's estimate on $|z|=\frac12$.
+\end{proof}
+
+\subsection{The reduction}
+All results except Proposition~\ref{prop:gauss} are proved from the following lemma, which is Nazarov's reduction \cite[l.~2550--2632]{Na} with a near window and a far part.
+
+\begin{lemma}\label{lem:reduction}
+Let $\|f\|_2=1$, $a>0$, $E\subset\R$ with $|E|\le a$, $\Lambda\ge0$, let $\Sf\subset(-\infty,-\Lambda)$ be measurable, and let
+\[
+\delta_E+\int_{(-\infty,-\Lambda)\setminus\Sf}|\hat f|^2\le\delta\le\tfrac12 .
+\]
+Let $L=\lfloor4a\Lambda\rfloor$, let $u,u_3>0$ with $2u+u_3\le1$, and let $Z\subset\R$ be a null set. Then there are $\omega\in[\frac1{4a},\frac1{2a}]$, a measurable set $F\subset\T$ with $|F|\ge\frac12$, a finite set $\cM\subset\{m\in\Z:m\le-L-1,\ m\omega\in\Sf\setminus Z\}$ with $\#\cM\le4a|\Sf|/u_3$, and $h\in H^2$ such that, with $D=\max(\{L\}\cup\{|m|:m\in\cM\})$,
+\begin{gather*}
+\|h\|_2\le1,\qquad\int_F|h|^2\le\rho^2:=\tfrac53\delta,\qquad h=\sum_{m\in\cM}c_mz^{D+m}+z^{D-L}B\quad(c_m\in\C,\ B\in H^2),\\
+|\hat f_E(0)|\le2\sqrt{2.4\,a/u}\;|\hat B(L)| .
+\end{gather*}
+The head positions $D+m$, $m\in\cM$, lie in $[0,D-L-1]$. For $u=u_3=\frac14$: $\#\cM\le16a|\Sf|$ and $|\hat f_E(0)|\le2\sqrt{9.6\,a}\,|\hat B(L)|$.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:period}. If $m\le-L-1$, then $|m|>4a\Lambda$ and $|m|\omega\ge|m|/(4a)>\Lambda$, so $m\omega\in(-\infty,-\Lambda)$. Let $\cM'=\{m\le-L-1:m\omega\in\Sf\}$ and $X=\sum|\hat g(m)|^2$ over $m\le-L-1$ with $m\omega\notin\Sf$; these $m$ have $m\omega\in S:=(-\infty,-\Lambda)\setminus\Sf$. By Lemma~\ref{lem:period}(d) and \eqref{eq:fE}, $\E X\le2\int_S|\hat f_E|^2\le4\delta$, and by Lemma~\ref{lem:period}(e), $\E\#\cM'\le4a|\Sf|$. By Markov's inequality and Lemma~\ref{lem:period}(c),
+\[
+\mathbb P(\|g\|_2^2>2.4/u)<u,\qquad\mathbb P(X>4\delta/u)\le u,\qquad\mathbb P(\#\cM'>4a|\Sf|/u_3)\le u_3
+\]
+(if $\delta=0$ then $X=0$ a.s., and if $|\Sf|=0$ then $\cM'=\emptyset$ a.s.). Also $\mathbb P(m\omega\in Z\text{ for some }m\ne0)=0$. Since $2u+u_3\le1$, we can fix $v$ such that none of these events occurs. Put $\cM=\cM'$, $F=\{g=0\}$ (so $|F|\ge\frac12$ by Lemma~\ref{lem:period}(b)), $p=\sum_{m\ge-L}\hat g(m)e_m+\sum_{m\in\cM}\hat g(m)e_m$ and $h(e^{2\pi it})=(u/2.4)^{1/2}e^{2\pi iDt}p(t)$. All frequencies of $p$ are $\ge-D$, so $h\in H^2$, and $\|h\|_2^2\le(u/2.4)\|g\|_2^2\le1$. On $F$ we have $p=-(g-p)$ and $\|g-p\|_2^2=X$, so $\int_F|h|^2\le(u/2.4)(4\delta/u)=\frac53\delta$. The decomposition holds with $c_m=(u/2.4)^{1/2}\hat g(m)$ and $B=(u/2.4)^{1/2}\sum_{j\ge0}\hat g(j-L)z^j$, and $\hat B(L)=(u/2.4)^{1/2}\hat g(0)$. Finally $|\hat f_E(0)|=\omega^{-1/2}|\hat g(0)|\le2\sqrt a\,|\hat g(0)|$.
+\end{proof}
+
+\section{The Gaussian threshold}\label{sec:gauss}
+
+\begin{proof}[Proof of Proposition~\ref{prop:gauss}]
+Let $f(x)=e^{-\pi x^2}$, so $\hat f=f$. For $0<y<1$, $|\{|f|>y\}|=2\sqrt{\log(1/y)/\pi}$, hence $f^*(t)=e^{-\pi t^2/4}$ and, by Lemma~\ref{lem:rearr} and the bound $\int_x^\infty e^{-cs^2}ds\le e^{-cx^2}/(2cx)$,
+\[
+\alpha_f(a)=\int_a^\infty e^{-\pi t^2/2}\,dt\le\frac{e^{-\pi a^2/2}}{\pi a}.
+\]
+On $\Rm$, $|\hat f(\xi)|=e^{-\pi\xi^2}$ is increasing in $\xi$, so its rearrangement is $e^{-\pi t^2}$ and $\beta_f(b)=\tau(b)=\int_b^\infty e^{-2\pi t^2}dt\le e^{-2\pi b^2}/(4\pi b)$. On the ray $a=2b$ we have $\frac{\pi a^2}2=2\pi b^2=\pi ab$, so $e^{\pi ab}(\alpha_f(a)+\beta_f(b))\le\frac1{2\pi b}+\frac1{4\pi b}\to0$. Thus the hypothesis of Problem~Q holds with $C=\pi$ (hence with every $C\le\pi$) for a function that is not zero. With $\Phi=f^*$, $\Lambda=b$ and $\Psi(t)=e^{-\pi t^2}$ the same computation applies to Theorem~A and Corollary~A.1.
+\end{proof}
+
+\begin{remark}\label{rem:gaussclass}
+Rescaled Gaussians give the same threshold, since $ab$ is invariant under dilations. If $\alpha_f(a)\le Ke^{-2Aa^2}$ and $\beta_f(b)\le Ke^{-2Bb^2}$ for all $a,b$, then the choice $a/b=\sqrt{B/A}$ shows that an affirmative answer to Problem~Q with constant $C$ forces $f\equiv0$ whenever $AB>C^2/4$; the Gaussian has $AB=\pi^2/4$. Theorem~2.4 gives nothing for such classes, because $Aa^2+Bb^2$ can be as small as $2\sqrt{AB}\,ab$, which is $o(ab\log ab)$.
+\end{remark}
+
+\section{The near window: Theorem A}\label{sec:near}
+
+\begin{proposition}\label{prop:near}
+Let $\|f\|_2=1$, $a>0$, $|E|\le a$, $\Lambda\ge0$, and $\delta_E+\tau(\Lambda)\le\delta\le\frac12$. Then
+\[
+|\hat f_E(0)|\le12\sqrt a\;2^{4a\Lambda}\,\delta^{1/12}.
+\]
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:reduction} with $\Sf=\emptyset$ and $u=u_3=\frac14$. Then $\cM=\emptyset$, $D=L$ and $h=B$, with $\|B\|_2\le1$ and $\int_F|B|^2\le\rho^2=\frac53\delta\le1$. By Lemma~\ref{lem:geom}, $G(B)\le\sqrt2\rho^{1/2}$, and by Lemma~\ref{lem:half}(ii), $|\hat B(L)|\le2^Le^{4/(3e)}2^{1/6}\rho^{1/6}$. Hence
+\[
+|\hat f_E(0)|\le2\sqrt{9.6}\,e^{4/(3e)}2^{1/6}(5/3)^{1/12}\,\sqrt a\,2^L\delta^{1/12}\le12\sqrt a\,2^{4a\Lambda}\delta^{1/12},
+\]
+since $2\sqrt{9.6}\,e^{4/(3e)}2^{1/6}(5/3)^{1/12}<11.9$ and $L\le4a\Lambda$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~A]
+Suppose $f\ne0$; replacing $f$ and $\Phi$ by $f/\|f\|_2$ and $\Phi/\|f\|_2$ we may assume $\|f\|_2=1$. Take $a_k,\Lambda_k\to\infty$ with $e^{Ca_k\Lambda_k}\delta_k\to0$, where $\delta_k=\Phi_{a_k}^2+\tau(\Lambda_k)$, and by Lemma~\ref{lem:rearr} sets $E_k$ with $|E_k|\le a_k$ and $\delta_{E_k}\le\Phi_{a_k}^2$. Fix $\lambda\in\R$. If $\lambda\ge0$, apply Proposition~\ref{prop:near} to $f^{(\lambda)}$ with the window $\Lambda_k+\lambda$; its tail is $\int_{-\infty}^{-\Lambda_k-\lambda}|\hat f(\xi+\lambda)|^2d\xi=\tau(\Lambda_k)$. If $\lambda<0$, use the window $\Lambda_k$; the tail is $\tau(\Lambda_k+|\lambda|)\le\tau(\Lambda_k)$. In both cases $\delta_k$ is admissible (it is at least the defining quantity, and $\delta_k\le\frac12$ for large $k$), so
+\[
+\log|\hat f_{E_k}(\lambda)|\le\log12+\tfrac12\log a_k+4\log2\,a_k(\Lambda_k+|\lambda|)-\tfrac C{12}a_k\Lambda_k+\tfrac1{12}\log\bigl(e^{Ca_k\Lambda_k}\delta_k\bigr).
+\]
+Since $C/12>4\log2$ and $a_k\Lambda_k\to\infty$, the right-hand side tends to $-\infty$. Also $\|f-f_{E_k}\|_2^2\le\delta_k\to0$, and Lemma~\ref{lem:conclude} gives $f\equiv0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollaries~A.1 and A.2]
+For A.1, $\tau(b)=\int_b^\infty|\hat f(-s)|^2ds\le\Psi_b^2$; apply Theorem~A with $\Lambda=b$. For A.2, apply Theorem~A to $\Phi=f^*$ (Lemma~\ref{lem:rearr}) with $\Lambda=\kappa b$ and the constant $C/\kappa>48\log2$: $e^{(C/\kappa)a\Lambda}(\alpha_f(a)+\tau(\kappa b))\le\max(1,K)\,e^{Cab}(\alpha_f(a)+\beta_f(b))$ for large $b$.
+\end{proof}
+
+The structure of $E$ plays no role in these proofs; only $|F|\ge\frac12$ is used. Replacing Lemmas~\ref{lem:geom} and \ref{lem:half} by the following two-constants bound on a circle of radius $r$ close to $1$ improves the constant.
+
+\begin{lemma}\label{lem:twoconst}
+Let $h\in H^2$ with $\|h\|_2\le1$, let $F\subset\T$ with $|F|\ge\nu>0$ and $\int_F|h|^2\le\rho^2\le1$, and let $0<r<1$. Then for $|z|=r$ and every integer $M\ge0$
+\[
+|h(z)|\le\Bigl(\frac{2(1+r)}{1-r}\Bigr)^{1/2}\rho^{\nu\frac{1-r}{1+r}},\qquad
+|\hat h(M)|\le r^{-M}\Bigl(\frac{2(1+r)}{1-r}\Bigr)^{1/2}\rho^{\nu\frac{1-r}{1+r}} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $P_{\max}=\frac{1+r}{1-r}$, $P_{\min}=\frac{1-r}{1+r}$, so $P_{\min}\le P_z\le P_{\max}$, and $w=\int_FP_z\in[\nu P_{\min},1]$. By (H1) and Jensen's inequality for the probability measures $P_z\chi_F/w$ and $P_z\chi_{\T\setminus F}/(1-w)$, together with $\int_FP_z|h|^2\le P_{\max}\rho^2$ and $\int_\T P_z|h|^2\le P_{\max}$,
+\[
+2\log|h(z)|\le w\log\frac{P_{\max}\rho^2}w+(1-w)\log\frac{P_{\max}}{1-w}\le\log P_{\max}+\log2+w\log\rho^2 ,
+\]
+and $w\log\rho^2\le\nu P_{\min}\log\rho^2$. The second bound follows by Cauchy's estimate.
+\end{proof}
+
+\begin{proposition}\label{prop:better32}
+Theorem~A and Corollary~A.1 hold for every $C>32$, and Corollary~A.2 for every $C>32\kappa$.
+\end{proposition}
+
+\begin{proof}
+Let $c(r)=16\log\frac1r\cdot\frac{1+r}{1-r}$. Then $c(\frac12)=48\log2$ and $c(r)=32+\frac83(1-r)^2+O((1-r)^3)\to32$ as $r\to1$. Given $C>32$, fix $r$ with $c(r)<C$. In the proof of Proposition~\ref{prop:near} use Lemma~\ref{lem:twoconst} with $\nu=\frac12$ and $M=L$ instead of Lemmas~\ref{lem:geom} and \ref{lem:half}:
+\[
+|\hat f_E(0)|\le2\sqrt{9.6\,a}\;r^{-L}\Bigl(\frac{2(1+r)}{1-r}\Bigr)^{1/2}\bigl(\tfrac53\delta\bigr)^{\frac{1-r}{4(1+r)}} .
+\]
+In the proof of Theorem~A this gives $\log|\hat f_{E_k}(\lambda)|\le O_r(1)+\frac12\log a_k+4\log\frac1r\,a_k(\Lambda_k+|\lambda|)+\frac{1-r}{4(1+r)}\log\delta_k$, and $\log\delta_k\le-Ca_k\Lambda_k+o(1)$. The coefficient of $a_k\Lambda_k$ is $\frac{1-r}{4(1+r)}(c(r)-C)<0$, so $\hat f_{E_k}(\lambda)\to0$ and Lemma~\ref{lem:conclude} applies. The corollaries follow as before.
+\end{proof}
+
+Proposition~\ref{prop:better32} is not used elsewhere in the paper. Together with Proposition~\ref{prop:gauss} it shows that the best constant in Theorem~A lies in $[\pi,32]$. We do not know its value; another method may give a better constant.
+
+\section{Nazarov's step and the far part: Theorem B}\label{sec:block}
+
+Nazarov's Lemma~2.5 \cite[l.~2388--2396]{Na} reads: \emph{Let $f(z)=c_0z^{m_0}+c_1z^{m_1}+\dots+c_nz^{m_n}+\dots\in H^2(\D)$ $(0\le m_0<m_1<\dots)$, $\|f\|_{H^2(\D)}\le1$. Let $G(f)$ be the geometric mean of $|f|$ over $\T$. If $G(f)\le G\le1$, then $|c_n|\le e^n(1+\log\frac1G)^nG$.} The proof never divides by a coefficient, so the list $m_0<m_1<\dots$ only has to contain the positions of the nonzero coefficients. The proof rests on the following step.
+
+\begin{lemma}[{\cite[l.~2420--2511]{Na}}]\label{lem:step}
+Let $h\in H^2$ with $\|h\|_2\le1$ and $G(h)\le G\le1$, let $N\ge1$ be an integer, $r=\bigl(\frac{N-1}{N+1}\bigr)^{1/2}$, and $\Phi_rh=(1-r^2)(h')_r$. Then
+\begin{itemize}
+\item[(i)] $\|\Phi_rh\|_2\le\|h\|_2$;
+\item[(ii)] $\Phi_rh=\sum_{k\ge1}\mu_k\hat h(k)z^{k-1}$ with $\mu_k=k(1-r^2)r^{k-1}$, and $\mu_N\ge\frac2e$;
+\item[(iii)] $G(\Phi_rh)\le G':=\min\{1,2(1+\log\frac1G)G\}$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) The kernel of $\Phi_r$, $(1-r^2)\zeta/(\zeta-rz)^2$, has modulus equal to the Poisson kernel at $rz$ \cite[l.~2427--2446]{Na}. (ii) The formula for the coefficients is immediate. For $N=1$, $\mu_1=1$. For $N\ge2$ put $t=\frac2{N+1}\in(0,1)$; then $\mu_N/2=(1-\frac t2)(1-t)^{1/t-1}$ and
+\[
+\log\frac{\mu_N}2=\log\Bigl(1-\frac t2\Bigr)+\Bigl(\frac1t-1\Bigr)\log(1-t)=-1+\sum_{j\ge2}t^j\Bigl(\frac1{j(j+1)}-\frac1{j2^j}\Bigr)\ge-1,
+\]
+since the coefficient of $t$ vanishes and $2^j\ge j+1$. (iii) Choose $\beta\in[0,1]$ with $\int_\T\log\max(|h|,\beta)=\log G$, let $\varphi_1=\log\max(|h|,\beta)$, $\varphi=\cH[\varphi_1]$ and $u=he^{-\varphi}$, so $\|u\|_\infty\le1$ by (H2). Then $\Phi_rh=(\Phi_ru+(\Phi_r\varphi)u_r)e^{\varphi_r}$, $G(e^{\varphi_r})=G$, $\|\Phi_ru\|_{L^1}\le1$, and $\|\Phi_r\varphi\|_{L^1}\le2\|\varphi_1\|_{L^1}\le2(\log\frac1G+\frac1e)$, because $\int\varphi_1^+=\int\log^+|h|\le\frac1{2e}$. By (H3), $G(\Phi_rh)\le(1+\frac2e+2\log\frac1G)G<2(1+\log\frac1G)G$, and $G(\Phi_rh)\le\|\Phi_rh\|_2\le1$; see \cite[l.~2461--2505]{Na}.
+\end{proof}
+
+\begin{lemma}[block form of Lemma~2.5]\label{lem:block}
+Let $h\in H^2$ with $\|h\|_2\le1$ and $G(h)\le G\le1$, and let $h=\sum_{j=1}^sa_jz^{k_j}+z^KB$ with $0\le k_1<\dots<k_s<K$ and $B\in H^2$. Then for every $L\ge0$
+\[
+|\hat B(L)|\le\Bigl(\frac e2\Bigr)^s2^Le^{4/(3e)}\Bigl(2^s\bigl(1+\log\tfrac1G\bigr)^sG\Bigr)^{1/3}.
+\]
+\end{lemma}
+
+\begin{proof}
+Induction on $s$. For $s=0$, $B=z^{-K}h$ satisfies $\|B\|_2\le1$ and $G(B)=G(h)$, and Lemma~\ref{lem:half}(ii) applies. Let $s\ge1$. Dividing by $z^{k_1}$ changes neither $\|h\|_2$ nor $G(h)$, so we may assume $k_1=0$. Apply Lemma~\ref{lem:step} with $N=K+L$, the position of $\hat B(L)$ in $h$. The function $\Phi_rh$ has norm $\le1$, geometric mean $\le G'\le1$, and the form $\sum_{j\ge2}\mu_{k_j}a_jz^{k_j-1}+z^{K-1}B_1$ with $\hat B_1(l)=\mu_{K+l}\hat B(l)$; the term $a_1$ is killed. By the induction hypothesis,
+\[
+\mu_{K+L}|\hat B(L)|\le\Bigl(\frac e2\Bigr)^{s-1}2^Le^{4/(3e)}\Bigl(2^{s-1}\bigl(1+\log\tfrac1{G'}\bigr)^{s-1}G'\Bigr)^{1/3}.
+\]
+Since $G\le G'\le2(1+\log\frac1G)G$, the bracket is at most $2^s(1+\log\frac1G)^sG$. Divide by $\mu_{K+L}\ge\frac2e$.
+\end{proof}
+
+The block $z^KB$ costs only $2^L$, however long it is.
+
+\begin{proposition}\label{prop:far}
+Let $\|f\|_2=1$, $a>0$, $|E|\le a$, $\Lambda\ge0$, let $\Sf\subset(-\infty,-\Lambda)$ be measurable, and let $\delta_E+\int_{(-\infty,-\Lambda)\setminus\Sf}|\hat f|^2\le\delta\le\frac1{20}$. Then
+\[
+|\hat f_E(0)|\le12\sqrt a\;2^{4a\Lambda}\,\delta^{1/12}\Bigl[\frac e2\Bigl(2+\frac12\log\frac1\delta\Bigr)^{1/3}\Bigr]^{16a|\Sf|}.
+\]
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:reduction} with $u=u_3=\frac14$, and let $s=\#\cM\le16a|\Sf|$. By Lemma~\ref{lem:geom}, $G(h)\le G_\delta:=\sqrt2(\frac53)^{1/4}\delta^{1/4}<1.61\,\delta^{1/4}$, and $G_\delta\le1$ because $\delta\le\frac1{20}$. Also $\log\frac1{G_\delta}\le\frac14\log\frac1\delta$. Lemma~\ref{lem:block} with $K=D-L$ and $s$ head terms gives
+\[
+|\hat B(L)|\le2^Le^{4/(3e)}G_\delta^{1/3}\Bigl[\frac e2\Bigl(2+\frac12\log\frac1\delta\Bigr)^{1/3}\Bigr]^{s}.
+\]
+The bracket is at least $1$, so $s$ may be replaced by $16a|\Sf|$. Finally $2\sqrt{9.6}\,e^{4/(3e)}(1.61)^{1/3}<12$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~B]
+Normalize $\|f\|_2=1$, take $E_k$ with $|E_k|\le a_k$ and $\delta_{E_k}\le\Phi_{a_k}^2$, and put $\Sf=\Sigma_k\cap(-\infty,-\Lambda_k)$ and
+\[
+\delta_k=\Phi_{a_k}^2+\int_{\Rm\setminus\Sigma_k}|\hat f|^2+e^{-2Ca_kb_k}.
+\]
+Then $\delta_k$ is at least the defining quantity of Proposition~\ref{prop:far}, $\log\frac1{\delta_k}\le2Ca_kb_k$, $e^{Ca_kb_k}\delta_k\to0$, and $\delta_k\le\frac1{20}$ for large $k$. Fix $\lambda$. For $\lambda\ge0$ apply Proposition~\ref{prop:far} to $f^{(\lambda)}$ with the window $\Lambda_k+\lambda$ and the far part $\Sf-\lambda$; for $\lambda<0$ use the window $\Lambda_k$ and the far part $(\Sf+|\lambda|)\cap(-\infty,-\Lambda_k)$. In both cases the far part has measure at most $\sigma b_k/\log(a_kb_k)$ and the smallness integral is at most $\int_{(-\infty,-\Lambda_k)\setminus\Sf}|\hat f|^2$. The logarithm of the last factor in Proposition~\ref{prop:far} is at most
+\[
+16\sigma\frac{a_kb_k}{\log(a_kb_k)}\Bigl(\log\frac e2+\frac13\log(2+Ca_kb_k)\Bigr)=\Bigl(\frac{16}3\sigma+o(1)\Bigr)a_kb_k .
+\]
+Hence $\log|\hat f_{E_k}(\lambda)|\le O(1)+\frac12\log a_k+4\log2\,a_k(\kappa b_k+|\lambda|)+(\frac{16}3\sigma+o(1))a_kb_k-\frac C{12}a_kb_k\to-\infty$, because $C/12>4\kappa\log2+\frac{16}3\sigma$. Lemma~\ref{lem:conclude} gives $f\equiv0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~B.1]
+By Lemma~\ref{lem:rearr} we may assume $\Phi_a^2+\Psi_b^2\ge\alpha_f(a)+\beta_f(b)$ with $E$ and $\Sigma$ attaining $\alpha_f(a)$ and $\beta_f(b)$. Let $C>64$, $\|f\|_2=1$, and let $a_k,b_k\to\infty$ with $e^{Ca_kb_k\log(a_kb_k)}(\Phi_{a_k}^2+\Psi_{b_k}^2)\to0$. Put $\delta_k=\Phi_{a_k}^2+\Psi_{b_k}^2+e^{-2Ca_kb_k\log(a_kb_k)}$. For $\lambda\ge0$ apply Proposition~\ref{prop:far} to $f^{(\lambda)}$ with $\Lambda=\lambda$ and $\Sf=\Sigma_k-\lambda$; for $\lambda<0$ with $\Lambda=0$ and $\Sf=(\Sigma_k+|\lambda|)\cap\Rm$. The far part has measure at most $b_k$, the window costs $2^{4a_k|\lambda|}=e^{O(a_k)}$, and the last factor in Proposition~\ref{prop:far} is at most $\exp((\frac{16}3+o(1))a_kb_k\log(a_kb_k))$, while $\delta_k^{1/12}\le\exp(-(\frac C{12}+o(1))a_kb_k\log(a_kb_k))$. Since $C/12>16/3$, $\hat f_{E_k}(\lambda)\to0$, and Lemma~\ref{lem:conclude} applies.
+\end{proof}
+
+Theorem~B with $\Lambda_k=0$ and $\sigma=0$ is empty, and Corollary~B.1 is the case $\kappa=0$ in which the whole of $\Sigma$ is far and the loss $\frac{16}3ab\log ab$ is not absorbed. Applying Nazarov's Lemma~2.5 directly, with a sharper choice of the events in Lemma~\ref{lem:reduction}, gives a better constant.
+
+\begin{proposition}\label{prop:better16}
+Corollary~B.1 holds with every constant $C>16$.
+\end{proposition}
+
+\begin{proof}
+Let $\|f\|_2=1$, fix $\eta'>0$ with $16(1+\eta')<C$, and let $a_k,b_k,E_k,\Sigma_k$ be as in the proof of Corollary~B.1, with $\delta_k=\Phi_{a_k}^2+\Psi_{b_k}^2+e^{-2Ca_kb_k\log(a_kb_k)}$; for large $k$, $\delta_k\le2e^{-Ca_kb_k\log(a_kb_k)}$. Fix $\lambda$ and apply Lemma~\ref{lem:reduction} to $f^{(\lambda)}$ with $\Lambda=0$, the far part $\Sf=(\Sigma_k-\lambda)\cup[-\lambda,0)$ if $\lambda\ge0$ and $\Sf=(\Sigma_k+|\lambda|)\cap\Rm$ if $\lambda<0$ (so $|\Sf|\le b_k+|\lambda|$ and the smallness integral is at most $\Psi_{b_k}^2$), and with $u=\frac{\eta'}{2(1+\eta')}$, $u_3=\frac1{1+\eta'}$. Then $L=0$, $h=\sum_{m\in\cM}c_mz^{D+m}+z^DB$, and the coefficients of $h$ below $D$ vanish except at $s=\#\cM\le n_k:=4(1+\eta')a_k(b_k+|\lambda|)$ positions. By Lemma~\ref{lem:geom}, $G(h)\le G_k:=\sqrt2(\frac53\delta_k)^{1/4}\le1$. Apply Nazarov's Lemma~2.5 with the list consisting of the head positions followed by $D,D+1,\dots$: the coefficient $\hat h(D)=\hat B(0)$ has index $s\le n_k$, and the bound $e^s(1+\log\frac1{G_k})^sG_k$ increases with $s$. With $\ell_k=\log\frac1{G_k}\ge\ell_k^0:=\frac C4a_kb_k\log(a_kb_k)-1$ we get, since $x\mapsto n\log(1+x)-x$ decreases on $[n-1,\infty)$ and $\ell_k^0\ge n_k-1$ for large $k$,
+\[
+\log|\hat B(0)|\le n_k+n_k\log(1+\ell_k^0)-\ell_k^0\le a_kb_k\log(a_kb_k)\Bigl[4(1+\eta')-\frac C4+o(1)\Bigr]\to-\infty .
+\]
+As $|\hat f_{E_k}(\lambda)|\le2\sqrt{2.4\,a_k/u}\,|\hat B(0)|$, Lemma~\ref{lem:conclude} gives $f\equiv0$.
+\end{proof}
+
+Proposition~\ref{prop:better16} is not used elsewhere in the paper.
+
+%%CONTINUE%%
+
+\end{document}

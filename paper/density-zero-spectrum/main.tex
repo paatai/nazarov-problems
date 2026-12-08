@@ -1,0 +1,248 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Spectra on separated skeletons and a question of Nazarov and Olevskii},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\newtheorem{question}{Question}
+\newtheorem{problem}{Problem}
+\theoremstyle{definition}
+\newtheorem{definition}[equation]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+\newtheorem{example}[equation]{Example}
+
+\theoremstyle{plain}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{thmL}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\wh}{\widehat}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\Dstar}{D^{*}}
+\newcommand{\PW}{\mathrm{PW}}
+\newcommand{\Bx}{\mathrm{Box}}
+\providecommand{\doi}[1]{doi:\href{https://doi.org/#1}{#1}}
+\raggedbottom
+
+\begin{document}
+
+\title[Spectra on separated skeletons]{Spectra on separated skeletons and a question of Nazarov and Olevskii}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A38; Secondary 42A55, 43A25, 42A63}
+\keywords{uncertainty principle, support of finite measure, spectrum, uniform density, indicator function, Riesz product, periodization}
+
+\begin{abstract}
+Nazarov and Olevskii constructed a set $S\subset\R$ of finite measure whose indicator function has a spectrum $Q$ of density zero, in the sense that $|Q\cap(-R,R)|=o(R)$, and asked whether a nonzero function in $L^2(\R)$ vanishing off a set of finite measure can have a spectrum of \emph{uniform} density zero. We do not answer this question. We study spectra contained in a smeared skeleton $\Lambda+[-W,W]$. Our first result is that if $\Lambda\cup(\Lambda+\Lambda)$ is $4W$-separated, then no indicator function of a set of finite positive measure has its spectrum in $\Lambda+[-W,W]$. Riesz-type skeletons $\Lambda=\{\sum_j m_jk_j:|m_j|\le A_j\}$ satisfy this separation condition when $k_j$ grows fast enough, and they can have uniform density zero; some of them also carry the Fourier transform of a nonzero singular measure. Our second result is that the space of $L^2$ functions with spectrum in such a smeared skeleton has no zero divisors; consequently the support of any such function meets each of its translates and reflections in a set of positive measure. We also record known facts that delimit the question: a periodization argument of Benedicks excludes every spectrum that misses a set of positive measure modulo some period, and therefore excludes skeletons of bounded degree and fast growth; and the set of Amit and Olevskii, which carries functions with arbitrarily small energy off it, has uniform density zero, so no quantitative inequality can hold for all pairs of sets with these properties. The question remains open; our results are partial.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{ssec:question}
+We use the Fourier transform $\wh F(\xi)=\int_\R F(x)e^{-2\pi i x\xi}\dd x$ and write $|E|$ for the Lebesgue measure of a set $E\subset\R$. The \emph{spectrum} $\spec F$ of a function $F\in L^2(\R)$ is the closed support of $\wh F$, that is, the smallest closed set off which $\wh F$ vanishes almost everywhere. If $F$ vanishes almost everywhere off a set $S$ of finite measure, then $F\in L^1(\R)$, $\wh F$ is continuous, and $\spec F$ is the closure of $\{\xi:\wh F(\xi)\ne0\}$.
+
+By the theorem of Benedicks \cite{Be} and of Amrein and Berthier \cite{AB}, if $F$ vanishes off a set of finite measure and $|\spec F|<\infty$, then $F=0$. Nazarov and Olevskii \cite{NO} proved that the second condition cannot be weakened to a density condition: there is a set $S\subset\R$ of finite measure such that the spectrum $Q$ of its indicator function $\one_S$ satisfies $|Q\cap(-R,R)|=o(R)$ as $R\to\infty$. At the end of the proof of this theorem they wrote \cite[Remark at the end of \S2; p.~4 of arXiv:1701.09114v1]{NO}:
+\begin{quote}
+It remains an open question, however, if $Q$ can have {\em uniform} density $0$, i.e., if it is possible that $\lim_{R\to\infty}\sup_{x\in\R}\frac 1{2R}|Q \cap (x-R,x+R)|=0$.
+\end{quote}
+In this remark $Q$ denotes the spectrum of a function $F\in L^2(\R)$ that vanishes almost everywhere off a set $S$ of finite measure, as in their theorem, and the remark makes clear that $F$ is meant to be nonzero and not necessarily an indicator function. For a closed set $Q\subset\R$ and $R>0$ put
+\[
+D_Q(R)=\sup_{x\in\R}\frac{|Q\cap(x-R,x+R)|}{2R},\qquad \Dstar(Q)=\lim_{R\to\infty}D_Q(R).
+\]
+The limit exists (Lemma~\ref{lem:fekete}). We call $\Dstar(Q)$ the \emph{uniform density} of $Q$.
+
+\begin{question}[Nazarov--Olevskii]\label{q:NO}
+Is there a nonzero $F\in L^2(\R)$ that vanishes almost everywhere off a set of finite measure and satisfies $\Dstar(\spec F)=0$?
+\end{question}
+
+We call such a function an \emph{example}. We do not answer Question~\ref{q:NO}. This paper proves two new restrictions on examples whose spectrum lies in a smeared skeleton, and collects known facts that show where examples cannot be found.
+
+\subsection{Known results}\label{ssec:known}
+The following facts are known.
+\begin{enumerate}
+\item \emph{Finite measure.} By \cite{Be,AB}, $|\spec F|=\infty$ for every nonzero $F$ vanishing off a set of finite measure. Nazarov's quantitative form of the Amrein--Berthier theorem \cite{Na} gives $\|f\|_2^2\le Ce^{C|E||\Sigma|}\bigl(\|f\|^2_{L^2(\R\setminus E)}+\|\wh f\|^2_{L^2(\R\setminus\Sigma)}\bigr)$ for all $f\in L^2(\R)$ and all sets $E,\Sigma$ of finite measure.
+\item \emph{Indicator functions with spectral gaps.} Kargaev \cite{Ka} constructed sets $S$ of finite positive measure such that $\wh{\one_S}$ vanishes on an interval, and Kargaev and Volberg \cite{KV} showed that one can have $|\R\setminus\spec\one_S|=\infty$. Kislyakov \cite{Ki} and Kislyakov and Perstneva \cite{KP} showed that every set of finite positive measure can be changed on a set of small measure into a set $E$ with $\spec\one_E\subset K\cup\bigcup_k(I_k\cup(-I_k))$, where $K$ is compact and the $I_k$ are disjoint intervals with $|I_k|\to\infty$.
+\item \emph{Density zero.} In \cite{NO} the spectrum of $\one_S$ is contained in the set $Q_0\cup\bigcup_n\bigl((k_n+2Q_{n-1})\cup(-k_n+2Q_{n-1})\bigr)$, where $Q_0=[-1,1]$ and $Q_n$ are intervals whose lengths tend to infinity. This set, like the set $K\cup\bigcup_k(I_k\cup(-I_k))$ in \cite{Ki,KP}, has uniform density $1$; these constructions give no information on the uniform density of the spectrum itself.
+\item \emph{Periodic gaps.} Amit and Olevskii \cite[Theorem~1]{AO} proved that if $S$ has periodic gaps, that is, $S\cap(J+p\Z)=\emptyset$ for some interval $J$ and some $p>0$, and $Q$ has density zero, then every $F\in L^2(\R)$ vanishing off $S$ with $\spec F\subset Q$ is zero; their proof uses uniqueness sets for functions with unbounded spectra \cite{OU1,OU2}. Hence the support of an example has no periodic gaps. They also showed \cite[Theorem~2]{AO} that there is no strong annihilation for such pairs: there are a set $S$ with periodic gaps and a set $Q$ of density zero on which functions supported in $S$ can have an arbitrarily large proportion of their energy.
+\item \emph{Sparse spectra in the sense of Zygmund.} Nazarov \cite[\S3.5]{Na} extended Zygmund's theorem on lacunary series to the line: let $I_0=[-1,1)$, $I_k=[2^{k-1},2^k)$ and $I_{-k}=[-2^k,-2^{k-1})$ for $k\ge1$; if $\Sigma\subset\R$ satisfies $\sup_k|\Sigma\cap I_k|<\infty$, then $\|f\|_2^2\le C\int_{\R\setminus E}|f|^2$ for every $f\in L^2(\R)$ with $\spec f\subset\Sigma$ and every set $E$ of finite measure, with $C$ depending only on $|E|$ and on $\sup_k|\Sigma\cap I_k|$. Every such $\Sigma$ has $\Dstar(\Sigma)=0$, and no example has its spectrum in such a $\Sigma$. For instance, no example has its spectrum in $\{0,\pm k_1,\pm k_2,\dots\}+[-W,W]$ when $\inf_j k_{j+1}/k_j>1$.
+\end{enumerate}
+The theorems of Logvinenko and Sereda \cite{LS} and Kovrijkine \cite{Ko} concern spectra contained in a bounded set, and do not apply here. Background on the uncertainty principle can be found in \cite{HJ}.
+
+\subsection{Results}\label{ssec:results}
+Let $W>0$. A set $\Lambda\subset\R$ is \emph{$\rho$-separated} if $|\lambda-\lambda'|>\rho$ for all distinct $\lambda,\lambda'\in\Lambda$. We write $\Lambda+\Lambda=\{\lambda+\lambda':\lambda,\lambda'\in\Lambda\}$ and consider spectra contained in the smeared skeleton $\Lambda+[-W,W]$. Every closed set $Q$ is contained in $\Lambda+[-W,W]$ for a maximal $W$-separated subset $\Lambda$ of $Q$, so the content of the following theorem lies in the additive condition on $\Lambda$.
+
+\begin{thmL}{1}\label{thm:B}
+Let $W>0$, and let $\Lambda\subset\R$ be such that $\Lambda\cup(\Lambda+\Lambda)$ is $4W$-separated. If $S\subset\R$ is measurable, $|S|<\infty$, and $\spec\one_S\subset\Lambda+[-W,W]$, then $|S|=0$.
+\end{thmL}
+
+The main examples of such skeletons are the following. Let $(A_j)_{j\ge1}$ be positive integers and $(k_j)_{j\ge1}$ positive numbers, and put
+\[
+\Lambda=\Bigl\{\sum_{j}m_jk_j:\ m_j\in\Z,\ |m_j|\le A_j,\ m_j=0\text{ for all but finitely many }j\Bigr\},\qquad r_J=\sum_{j<J}A_jk_j,\qquad C_J=\prod_{j<J}(2A_j+1).
+\]
+We call $\Lambda$ a \emph{Riesz skeleton} and consider the conditions
+\[
+\text{(S1)}\quad k_J>4(r_J+W)\ \text{ for all } J\ge1;\qquad\qquad \text{(S2)}\quad C_J/k_J\to0\ \text{ as } J\to\infty.
+\]
+Under (S1) the set $\Lambda\cup(\Lambda+\Lambda)$ is $4W$-separated, and under (S1) and (S2) the set $\Lambda+[-W,W]$ has uniform density zero (Lemma~\ref{lem:S}).
+
+\begin{corollary}\label{cor:B1intro}
+For every $W>0$ and every sequence $(A_j)$ of positive integers there are Riesz skeletons $\Lambda$ satisfying \textup{(S1)} and \textup{(S2)}; for each of them $\Dstar(\Lambda+[-W,W])=0$ and no indicator function of a set of finite positive measure has its spectrum in $\Lambda+[-W,W]$. Moreover, $(k_j)$ can be chosen so that $\Lambda+[-W,W]$ also contains the support of the Fourier transform of a nonzero finite positive measure concentrated on a Lebesgue null set.
+\end{corollary}
+
+This is Corollary~\ref{cor:B1} below. Theorem~\ref{thm:B} extends to functions with finitely many values (Corollaries~\ref{cor:B6} and~\ref{cor:B7}). For general functions we have the following.
+
+\begin{thmL}{2}\label{thm:H}
+Let $\Lambda$ be a Riesz skeleton satisfying \textup{(S1)}, and let $H_{\Lambda,W}=\{F\in L^2(\R):\spec F\subset\Lambda+[-W,W]\}$. If $F,G\in H_{\Lambda,W}$ and $FG=0$ almost everywhere, then $F=0$ or $G=0$.
+\end{thmL}
+
+\begin{corollary}\label{cor:H1intro}
+Let $\Lambda$ be a Riesz skeleton satisfying \textup{(S1)}. If $F\in H_{\Lambda,W}$ is nonzero and vanishes almost everywhere off a measurable set $S$, then $|S\cap(S-s)|>0$ and $|S\cap(s-S)|>0$ for every $s\in\R$.
+\end{corollary}
+
+This is Corollary~\ref{cor:H1} below. No arithmetic independence of the $k_j$ is needed. A further consequence (Corollary~\ref{cor:H2}) says that the generic member of a natural torus of modulations of $F$ is nonzero almost everywhere.
+
+\subsection{Scope}\label{ssec:scope}
+Question~\ref{q:NO} remains open, and our results are partial. Theorem~\ref{thm:B} shows that indicator functions cannot be examples with spectra in separated skeletons; it says nothing about general functions on these skeletons. Theorem~\ref{thm:H} constrains the support of any function with spectrum in a Riesz skeleton but does not exclude examples. On the other side, the periodization argument of Benedicks (Section~\ref{sec:periodic}) shows that the spectrum $Q$ of an example satisfies $|\R\setminus(Q+c\Z)|=0$ for every $c>0$. Riesz skeletons that grow fast enough violate this, and so do skeletons of bounded degree with fast growth (Corollary~\ref{cor:fast}); for such skeletons no example exists. The new content of Theorem~\ref{thm:B} therefore concerns skeletons for which $\Lambda+[-W,W]+c\Z$ has full measure for every $c>0$. We do not prove that such Riesz skeletons satisfying (S1) and (S2) exist, although we expect that they do; see Problem~\ref{prob:dioph}. The remaining case of Question~\ref{q:NO} for Riesz skeletons is formulated as Problem~\ref{prob:M1}.
+
+\subsection{Novelty and credits}\label{ssec:credits}
+As far as we can tell, Theorems~\ref{thm:B} and~\ref{thm:H} and their corollaries in Sections~\ref{sec:B} and~\ref{sec:H} are new. The following results are known or are known in substance, and we include them with proofs because they delimit the question and the proofs are short. Lemma~\ref{lem:zak} and Proposition~\ref{prop:A} are consequences of the periodization argument of Benedicks \cite{Be}. Lemma~\ref{lem:nested} is the nested-interval argument used for Rajchman's sets of uniqueness \cite[\S VI.3]{Kah}, \cite[Vol.~I, p.~317]{Zy}. Corollary~\ref{cor:fast}(a) is a special case of Nazarov's theorem \cite[\S3.5]{Na} quoted above. Proposition~\ref{prop:C} is a direct use of Riesz products \cite[Vol.~I, Ch.~V, \S7]{Zy}, \cite{Pe}. Proposition~\ref{prop:D} is a direct check on the construction of Amit and Olevskii \cite{AO}. Proposition~\ref{prop:E} is a minor variant of \cite[Theorem~1]{AO}, proved with Nazarov's Turán-type lemma \cite{Na}. Proposition~\ref{prop:F} adapts the iteration of Nazarov and Olevskii \cite{NO} to the circle. The zero-one law in Lemma~\ref{lem:01} is folklore.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects notation and basic facts. Section~\ref{sec:periodic} contains the periodization argument and its consequences. Section~\ref{sec:riesz} studies Riesz skeletons. Sections~\ref{sec:B} and~\ref{sec:H} prove Theorems~\ref{thm:B} and~\ref{thm:H}. Section~\ref{sec:further} contains further observations, and Section~\ref{sec:open} lists open problems.
+
+\section{Preliminaries}\label{sec:prelim}
+
+We write $e_\gamma(x)=e^{2\pi i\gamma x}$, $\|t\|$ for the distance from $t\in\R$ to $\Z$, and $E+c\Z=\{e+cn:e\in E,n\in\Z\}$. A function \emph{vanishes off} $S$ if it vanishes almost everywhere on $\R\setminus S$. For $W>0$ let $\PW_W=\{g\in L^2(\R):\spec g\subset[-W,W]\}$.
+
+\begin{lemma}\label{lem:fekete}
+For every closed set $Q\subset\R$ the limit $\Dstar(Q)=\lim_{R\to\infty}D_Q(R)$ exists and equals $\inf_{R>0}D_Q(R)$.
+\end{lemma}
+
+\begin{proof}
+Let $h(R)=\sup_x|Q\cap(x-R,x+R)|$. Since $(x-R_1-R_2,x+R_1+R_2)$ is covered by an interval of radius $R_1$ and an interval of radius $R_2$, the nondecreasing function $h$ satisfies $h(R_1+R_2)\le h(R_1)+h(R_2)$, and $h(R)\le2R$. Fix $R_0>0$ and write $R=nR_0+s$ with $n\in\Z_{\ge0}$ and $0\le s<R_0$. Then $h(R)\le nh(R_0)+2R_0$, so $\limsup_{R\to\infty}h(R)/R\le h(R_0)/R_0$. Hence $\limsup_R D_Q(R)\le\inf_{R_0}D_Q(R_0)\le\liminf_R D_Q(R)$.
+\end{proof}
+
+\begin{lemma}\label{lem:PW}
+Let $W>0$ and $g\in\PW_W$. Then $g$ agrees almost everywhere with the restriction to $\R$ of an entire function, and we always use this representative; if $g\ne0$, its real zeros are isolated. Moreover, for all $x,y\in\R$,
+\[
+|g(x)|\le(2W)^{1/2}\|g\|_2,\qquad |g(x)-g(y)|\le2\pi W(2W)^{1/2}\|g\|_2\,|x-y|.
+\]
+If $g_1,g_2\in\PW_W$, then $g_1g_2\in L^1(\R)\cap L^\infty(\R)$ and $\spec(g_1g_2)\subset[-2W,2W]$.
+\end{lemma}
+
+\begin{proof}
+We have $g(x)=\int_{-W}^W\wh g(\xi)e^{2\pi ix\xi}\dd\xi$ with $\|\wh g\|_{L^1}\le(2W)^{1/2}\|g\|_2$, and the right-hand side is entire in $x$. The two inequalities follow from $|e^{2\pi ix\xi}-e^{2\pi iy\xi}|\le2\pi|\xi||x-y|$. The Fourier transform of $g_1g_2$ is $\wh g_1*\wh g_2$, which vanishes outside $[-2W,2W]$.
+\end{proof}
+
+\begin{lemma}\label{lem:blocks}
+Let $W>0$, let $\Lambda\subset\R$ be $2W$-separated, and let $F\in L^2(\R)$ satisfy $\spec F\subset\Lambda+[-W,W]$. For $\lambda\in\Lambda$ let $f_\lambda\in\PW_W$ be defined by $\wh{f_\lambda}(\xi)=\wh F(\xi+\lambda)\one_{[-W,W]}(\xi)$. Then $F=\sum_\lambda e_\lambda f_\lambda$ in $L^2(\R)$, $\sum_\lambda\|f_\lambda\|_2^2=\|F\|_2^2$, and $\sum_\lambda|f_\lambda(x)|^2\le2W\|F\|_2^2$ for every $x\in\R$. If $F\ne0$, then $f_\lambda\ne0$ for some $\lambda$.
+\end{lemma}
+
+\begin{proof}
+The closed intervals $I_\lambda=\lambda+[-W,W]$ are pairwise disjoint, so $\wh F=\sum_\lambda\wh F\one_{I_\lambda}$ almost everywhere, and $\wh F\one_{I_\lambda}$ is the Fourier transform of $e_\lambda f_\lambda$. The first two claims follow from Plancherel's theorem, and the third from Lemma~\ref{lem:PW}.
+\end{proof}
+
+We call the $f_\lambda$ the \emph{amplitudes} of $F$. We also use the following standard facts about a countable discrete abelian group $\Gamma$ with compact dual group $K=\wh\Gamma$ and normalized Haar measure $m_K$ \cite[Ch.~1]{Ru}: the characters $\chi_\gamma$, $\gamma\in\Gamma$, form an orthonormal basis of $L^2(K)$; if $\Phi=\sum_\gamma a(\gamma)\chi_\gamma$ and $\Psi=\sum_\gamma b(\gamma)\chi_\gamma$ with $a,b\in\ell^2(\Gamma)$, then $\Phi\Psi\in L^1(K)$ and its Fourier coefficients are $\sum_{\gamma_1+\gamma_2=\gamma}a(\gamma_1)b(\gamma_2)$; and a function in $L^1(K)$ whose Fourier coefficients all vanish is zero.
+
+\section{Periodization and periodic gaps}\label{sec:periodic}
+
+The results of this section are known in substance; see Section~\ref{ssec:credits}. The following lemma is the periodization argument of Benedicks \cite{Be}.
+
+\begin{lemma}\label{lem:zak}
+Let $F\in L^2(\R)$ vanish off a set $S$ of finite measure, and fix a representative of $F$ that vanishes at every point of $\R\setminus S$. Let $p>0$, and for $\alpha,t\in\R$ put
+\[
+g_\alpha(t)=\sum_{m\in\Z}F(t+mp)\,e^{-2\pi i\alpha(t+mp)}.
+\]
+\begin{enumerate}
+\item[(i)] For almost every $t$ only finitely many terms are nonzero. The function $g_\alpha$ is $p$-periodic, $\int_0^p|g_\alpha|\le\|F\|_1$, and $\frac1p\int_0^pg_\alpha(t)e^{-2\pi ikt/p}\dd t=\frac1p\wh F(\alpha+k/p)$ for $k\in\Z$.
+\item[(ii)] $g_\alpha(t)=0$ whenever $(t+p\Z)\cap S=\emptyset$.
+\item[(iii)] If $g_\alpha=0$ almost everywhere for every $\alpha$ in a set of positive measure, then $F=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since $\int_0^p\sum_m\one_S(t+mp)\dd t=|S|<\infty$, the set $M(t)=\{m:t+mp\in S\}$ is finite for almost every $t$. The bound on $\int_0^p|g_\alpha|$ is clear, and the formula for the Fourier coefficients follows from Fubini's theorem and $e^{-2\pi ikt/p}=e^{-2\pi ik(t+mp)/p}$. (ii) is clear. (iii) Let $B$ be the set of such $\alpha$. By Fubini's theorem, for almost every $t$ we have $g_\alpha(t)=0$ for almost every $\alpha\in B$ and $M(t)$ is finite. For such $t$, the function $\alpha\mapsto e^{2\pi i\alpha t}g_\alpha(t)=\sum_{m\in M(t)}F(t+mp)e^{-2\pi i\alpha mp}$ is a finite exponential sum with distinct frequencies that vanishes on a set of positive measure; hence all its coefficients vanish, that is, $F=0$ on $t+p\Z$. Thus $F=0$ almost everywhere.
+\end{proof}
+
+\begin{corollary}[Benedicks]\label{cor:benedicks}
+Let $F\in L^2(\R)$ vanish off a set of finite measure, let $c>0$, and let $G\subset\R$ be a set of positive measure such that $\wh F(\xi+nc)=0$ for all $\xi\in G$ and $n\in\Z$. Then $F=0$.
+\end{corollary}
+
+\begin{proof}
+Take $p=1/c$ in Lemma~\ref{lem:zak}. For $\alpha\in G$ all Fourier coefficients of $g_\alpha\in L^1(\R/p\Z)$ vanish, so $g_\alpha=0$ almost everywhere. Now apply Lemma~\ref{lem:zak}(iii).
+\end{proof}
+
+\begin{proposition}\label{prop:A}
+Let $F\in L^2(\R)$ be nonzero and vanish off a set $S$ of finite measure, and let $Q=\spec F$.
+\begin{enumerate}
+\item[(A1)] For every $c>0$ the set $Q+c\Z$ has full measure, that is, $|\R\setminus(Q+c\Z)|=0$.
+\item[(A2)] If $c>0$ and $c|S|<1$, then for almost every $\alpha\in\R$ both sets $\{n\ge0:\alpha+nc\in Q\}$ and $\{n\le0:\alpha+nc\in Q\}$ are infinite.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(A1) If $G=\R\setminus(Q+c\Z)$ had positive measure, then $\wh F(\xi+nc)=0$ for $\xi\in G$ and $n\in\Z$, and Corollary~\ref{cor:benedicks} would give $F=0$.
+
+(A2) Let $p=1/c>|S|$. The set $E=[0,p)\setminus(S+p\Z)$ has measure at least $p-|S|>0$, and $g_\alpha=0$ on $E$ for every $\alpha$ by Lemma~\ref{lem:zak}(ii). Let $B$ be the set of $\alpha$ for which $\{n\ge0:\alpha+nc\in Q\}$ is finite; it is a countable union of countable intersections of open sets, hence Borel. For $\alpha\in B$ there is $N$ with $\wh F(\alpha+nc)=0$ for $n>N$, so by Lemma~\ref{lem:zak}(i) the function $u(t)=e^{2\pi iNt/p}\,\overline{g_\alpha(t)}$ lies in $L^1(\R/p\Z)$, has vanishing Fourier coefficients of negative index, and vanishes on $E$. By the theorem of F.~and M.~Riesz and Privalov, such a function is zero: after rescaling the circle, $\sum_{k\ge0}\wh u(k)z^k$ belongs to the Hardy space $H^1$ of the disc and has boundary function $u$, and the boundary function of a nonzero function in $H^1$ vanishes only on a null set \cite[Theorem~2.2]{Du}; see \cite[Ch.~1--3]{Du}. Hence $g_\alpha=0$ for every $\alpha\in B$, and if $|B|>0$, Lemma~\ref{lem:zak}(iii) gives $F=0$, a contradiction. The case $n\le0$ is the same, with $u(t)=e^{2\pi iNt/p}g_\alpha(t)$.
+\end{proof}
+
+\begin{corollary}\label{cor:A3}
+Let $c>0$ and $0\le b<c/2$.
+\begin{enumerate}
+\item[(a)] No nonzero $F\in L^2(\R)$ vanishing off a set of finite measure has $\spec F\subset c\Z+[-b,b]$. In particular, if $\Lambda\subset c\Z$ and $2W<c$, no such $F$ has $\spec F\subset\Lambda+[-W,W]$.
+\item[(b)] Let $L\ge0$. No nonzero $F\in L^2(\R)$ vanishing off a set $S$ with $c|S|<1$ has $\spec F\subset[-L,L]\cup(c\Z+[-b,b])$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) The set $c\Z+[-b,b]$ is invariant under translation by $c\Z$ and misses $(b,c-b)+c\Z$, so (A1) fails. (b) For $\alpha\in(b,c-b)$ we have $\alpha+nc\notin c\Z+[-b,b]$ for all $n$, and $\alpha+nc\notin[-L,L]$ for all large $n$, so (A2) fails.
+\end{proof}
+
+Corollary~\ref{cor:A3}(a) excludes, for instance, every Riesz skeleton with integer $k_j$ and $W<1/2$. Spectra with periodic gaps also arise from fast growth, through the following nested-interval lemma.
+
+\begin{lemma}\label{lem:nested}
+Let $P_0>0$, let $k_j>0$ and $\eta_j\in(0,1/2)$ for $j\ge1$, and assume that $k_1\ge(1+\eta_1)/P_0$ and $k_{j+1}\ge(1+2\eta_{j+1})k_j/(2\eta_j)$ for all $j\ge1$. Then there is $P\in(0,P_0]$ with $\|Pk_j\|\le\eta_j$ for all $j$.
+\end{lemma}
+
+\begin{proof}
+For $k>0$ and $\eta\in(0,1/2)$ the set $V(k,\eta)=\{P:\|Pk\|\le\eta\}$ is the union of the intervals $[(n-\eta)/k,(n+\eta)/k]$, $n\in\Z$. Every closed interval $[a,a+\ell]$ with $\ell\ge(1+2\eta)/k$ contains one of them: take the least integer $n\ge ak+\eta$. Let $J_1=[(1-\eta_1)/k_1,(1+\eta_1)/k_1]\subset(0,P_0]$. Given a component $J_j$ of $V(k_j,\eta_j)$, its length $2\eta_j/k_j$ is at least $(1+2\eta_{j+1})/k_{j+1}$, so it contains a component $J_{j+1}$ of $V(k_{j+1},\eta_{j+1})$. Any point of $\bigcap_jJ_j$ will do.
+\end{proof}
+
+For $d\in\N$ and $k_j>0$ let $\Lambda^{[d]}=\{\sum_jm_jk_j:m_j\in\Z,\ \sum_j|m_j|\le d\}$; note that $\Lambda^{[1]}=\{0\}\cup\{\pm k_j:j\ge1\}$.
+
+\begin{corollary}\label{cor:fast}
+Let $W>0$. No nonzero $F\in L^2(\R)$ vanishing off a set of finite measure has $\spec F\subset\Lambda+[-W,W]$ in either of the following cases.
+\begin{enumerate}
+\item[(a)] $\Lambda=\Lambda^{[d]}$ for some $d\in\N$, where $k_1\ge9W$ and $k_{j+1}\ge(4d+1)k_j$ for all $j$.
+\item[(b)] $\Lambda$ is a Riesz skeleton with $k_1\ge9W$ and $k_{j+1}\ge9j^2A_jk_j$ for all $j$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Let $P_0=1/(8W)$. In case (a) take $\eta_j=1/(8d)$; then $(1+\eta_1)/P_0\le9W$ and $(1+2\eta_{j+1})/(2\eta_j)=4d+1$. In case (b) take $\eta_j=1/(16j^2A_j)$; then $(1+\eta_1)/P_0\le9W$ and $(1+2\eta_{j+1})/(2\eta_j)\le\frac{33}{32}\cdot8j^2A_j\le9j^2A_j$. Lemma~\ref{lem:nested} gives $P\in(0,1/(8W)]$ with $\|Pk_j\|\le\eta_j$, so that $\|P\lambda\|\le\sum_j|m_j|\eta_j\le1/8$ for every $\lambda=\sum_jm_jk_j\in\Lambda$; in case (b) we used $\sum_jA_j\eta_j=\sum_j1/(16j^2)<1/8$. Hence $\|Pq\|\le1/8+PW\le1/4$ for every $q\in\Lambda+[-W,W]$. The set $\{\xi:\|P\xi\|>1/4\}$ has positive measure, is invariant under translation by $P^{-1}\Z$, and is disjoint from $\Lambda+[-W,W]$. So (A1) fails for $c=1/P$.
+\end{proof}
+
+\begin{remark}\label{rem:fast}
+(1) Only the tail of the skeleton matters: if $\Lambda$ is a Riesz skeleton and $\Lambda_{\ge j_0}$ denotes the Riesz skeleton built from $(k_j,A_j)_{j\ge j_0}$, then $\Lambda+[-W,W]\subset\Lambda_{\ge j_0}+[-W',W']$ with $W'=r_{j_0}+W$. Hence case (b) applies whenever $k_{j_0}\ge9W'$ and $k_{j+1}\ge9(j-j_0+1)^2A_jk_j$ for all $j\ge j_0$.
+
+(2) The case $d=1$ of (a) is a special case of Nazarov's theorem \cite[\S3.5]{Na} quoted in Section~\ref{ssec:known}, which only needs $\inf_jk_{j+1}/k_j>1$. For $d\ge2$, and for Riesz skeletons, the dyadic condition of that theorem fails: under the assumptions of (a), the set $\Lambda^{[2]}+[-W,W]$ contains the $2j+1$ disjoint intervals $k_{j+1}+\{0,\pm k_1,\dots,\pm k_j\}+[-W,W]$, which lie in $[k_{j+1}/2,2k_{j+1})$ and hence in at most three of the dyadic intervals $I_k$.
+
+(3) Lemma~\ref{lem:nested} is the nested-interval argument that produces points $P$ with $\|Pk_j\|$ small for all $j$; it is used to show that Rajchman's sets are sets of uniqueness for fast-growing sequences \cite[\S VI.3]{Kah}, \cite[Vol.~I, p.~317]{Zy}.
+\end{remark}
+
