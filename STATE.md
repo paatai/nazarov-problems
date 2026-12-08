@@ -23,7 +23,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 ## Papers in progress
 - wat-conjecture (N166, N228): writer running (bc-026c4c7a…).
 - hinf-large (N140): paper drafted (18:01 PT; 15 pp.); paper audits 1 (18:30 PT) and 2 (18:24 PT): both PASS WITH FIXES (no mathematical
-  gap; local fixes); revision 1 by the writer (bc-f2f627c6…): running.
+  gap; local fixes); revision 1 done (18:37 PT; 15 pp.; REVISIONS.md); confirmation by both auditors: running.
 - tsirelson-moderate (N077): paper drafted (18:05 PT; 15 pp.); paper audit 1 (18:34 PT): PASS WITH FIXES (all proofs incl. the strengthened
   uniform Theorem 1 and decoupling constant 1/16 check out; fixes: 3% threshold ≈ 7e−25, [BG17] credit, page range, λ_0 small); audit 2
   (18:35 PT): PASS WITH FIXES (same points); revision 1 applied by the coordinator (REVISIONS.md; 15 pp.); confirmation by both auditors: running.
