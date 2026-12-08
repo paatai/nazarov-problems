@@ -212,7 +212,13 @@ are single-threaded (`OMP_NUM_THREADS=1`) and write only to standard output. The
   - The theorem statements, numbering and page count are unchanged.
 
 ## Status
-**Awaiting confirmation of revision 1 by both paper auditors.** Revision 1 was written on 2026-12-08 against `AUDIT_paper_1.md`
+- Re-reviews of revision 1: audit 1 PASS; audit 2 PASS (optional, pre-existing: the proof of Lemma 5.2 overlooked the pole −i of the Cayley map).
+- Revision 2 (one-clause fix in the proof of Lemma 5.2, the auditor's wording: the power map sends the rest of the sector into the closed lower
+  half-plane minus [0, ∞) ∪ {−i}, since επ/α < π/2; no statement or constant changed): `main.tex` md5 cca3860f5ae7031871596cc5811f6983,
+  `main.pdf` md5 899052b98d2a2cdb37ce8d7ff8375924; 12 pp.; build as before (three pre-existing underfull boxes in the bibliography, no overfull boxes).
+- **Awaiting confirmation of revision 2 by both paper auditors.**
+
+(History) **Awaiting confirmation of revision 1 by both paper auditors.** Revision 1 was written on 2026-12-08 against `AUDIT_paper_1.md`
 and `AUDIT_paper_2.md`; the original was written against `AUDIT.md` (N166 and N228 SOLVED), with all verified fixes (R1–R4).
 Nothing in the verified list was weakened except by the required rewording of Theorem 3 (now Theorem 5.4(a), per compact set).
 The paper is not final.

@@ -218,3 +218,112 @@ Every number in Appendix A matches the shipped outputs in `code/`:
 - Hygiene search (a list of company, product and AI-lab names, run on `main.tex`, the PDF text, `STATUS.md` and `code/`):
   the only hits are the two names in the prescribed acknowledgment sentence. Institutions in citations (a university, two
   university presses, a standards institute) are bibliographic and fine.
+
+## Re-review of revision 1
+
+**VERDICT: PASS** (paper auditor 1, 2026-12-08). All twelve of my required fixes are applied correctly or settled, and no
+required fix remains. The other changes introduce no error, no theorem or constant changed, and the build is clean.
+
+Reviewed version: `main.tex` md5 6513adb26ac2bb355ad99d88e55bae03 and `main.pdf` md5 24e420ded2d86535b487fb813b14fa59, as
+listed in `REVISIONS.md`. I compared it with the audited version (c045b9bd289e06dec322ae5cc7604024) by a word-level diff.
+Exactly 15 lines differ: 91, 118, 146, 286, 312, 353, 363, 411, 413, 416, 435, 469, 474, 482 and 506. Every change is one
+of the 19 items of `REVISIONS.md`, and there are no other changes. `AUDIT_paper_2.md` was not read. The paper was not edited.
+
+### My twelve required fixes
+| ID | Location (revision 1) | Result |
+|---|---|---|
+| C-1 | l. 91 | Applied verbatim. |
+| C-2 | l. 91, l. 286 | Applied verbatim at both places. |
+| C-3 | l. 91, l. 363, l. 411 | Applied; l. 411 uses the other audit's variant (accepted, see below). |
+| C-4 | l. 91 | Applied as a merged text; the new claim was checked (see below). |
+| C-5 | l. 146 | Applied verbatim. |
+| C-6 | l. 91, l. 118 | Settled by verification; I confirmed the quotation myself (see below). |
+| P-1 | l. 506 | Applied verbatim; the three hyperref warnings are gone. |
+| P-2 | l. 312 | Applied verbatim. |
+| P-3 | l. 435 | Settled differently: "Blaschke product" is kept and is now proved (see below). |
+| P-4 | l. 353 | Applied verbatim. |
+| P-5 | l. 118 | Applied verbatim; it compiles to "Lemma 3.1 and Corollary 3.2 only recall it". |
+| P-6 | l. 474 | Applied verbatim. |
+
+Notes on the four items that are not verbatim:
+- C-3 at l. 411 reads "here $c_n=\varphi'(0)^n$, since $\varphi^n=z^n(\varphi/z)^n$; compare [NS, Proposition 2.1]". The
+  formula now comes with its one-line reason, and "compare" points to the related result without attributing the formula to
+  it. That is what C-3 asked for.
+- C-4. The merged sentence adds that "for every α > 0 the (C, α) means of S^{*n}C_φS^n converge in the strong operator
+  topology". This is a corollary of the main result of [Sh07], as described in its zbMATH review (Zbl 1119.47023). The
+  review says that every composition operator is (C, α)-asymptotically Toeplitz for α > 0, where A-asymptotically Toeplitz
+  means that A transforms (S^{*n}TS^n) into a strongly convergent sequence. The second clause, that for a non-rotation the diagonals tend to 0 in the
+  (C, α) sense, is [Shy, §1] ("converges to zero in the Cesàro (C, α) sense for any α > 0"). The sentence attributes both
+  claims to [Sh07] and cites [Shy, §1] only as a pointer, which is correct.
+  - "In particular" is gone.
+  - The mean-square statement is credited to the proof of [NS, Theorem 2.2], with [Shy, (2)] and [AK19, (1.2)] as pointers,
+    as C-4 asked.
+  - Leaving out my words "by Wiener's theorem" is fine, since the preceding (unchanged) sentence says that this proof uses
+    Wiener's theorem.
+- C-6. I read p. 137 in a copy of the publisher's offprint that was already in /tmp on this machine (262,165 bytes, md5
+  b7e17c9209ce80122f121f2ba4e88aa1). I could not download it myself: the author's current web pages return 404 or a bot
+  check, and the web archive did not keep the PDF. Five facts establish that the copy is genuine:
+  - its internal title `conm10366.dvi` matches the DOI 10.1090/conm/525/10366;
+  - it has 23 pages, the published pagination 117–139;
+  - every page carries the footer "This is a free offprint provided to the author by the publisher";
+  - the author's archived page for this chapter (16 August 2011) links a ".pdf file (262KB)";
+  - p. 137 (PDF page 21) has the running head with page number 137.
+
+  That page reads: "I conjecture that in this result the requirement that ϕ fix the origin can be dropped, i.e., that every
+  composition operator not induced by a (non-identity) rotation is weakly asymptotically Toeplitz, with "weak asymptotic
+  symbol" equal to zero. This proble, too, appears to be open." The typo "proble" is in the original. So "Shapiro restated
+  the conjecture as open in [Sh10, p. 137]" (l. 91) and "[Sh10, Sh12, AK19] describe the problem as open" (l. 118) are
+  correct, and the check is recorded in `STATUS.md`.
+- P-3. The added sentence is "The singular inner factor of B is also that of R_K = B/P_K, since P_K is a finite Blaschke
+  product, so its value at 0 has modulus at least R_K(0); since R_K(0) → 1, this factor is trivial." The proof is correct:
+  1. P_K = ∏_{2≤k≤K} M_{s_k}(z^{2^k}) is a finite Blaschke product: each factor has 2^k simple zeros, at the 2^k-th roots of
+     s_k, and modulus 1 on 𝕋.
+  2. B is inner by the preceding Jensen argument, so R_K = B/P_K is in H^∞ with |R_K| = 1 a.e., hence inner. By uniqueness
+     of the canonical factorization, R_K has the same singular inner factor S_μ as B, since P_K has none.
+  3. Write R_K = c·B_K′·S_μ with |c| = 1, where B_K′ is the Blaschke product of the zeros of R_K, so that |B_K′(0)| ≤ 1.
+     Then |S_μ(0)| ≥ R_K(0) = ∏_{k>K} s_k.
+  4. This holds for every K, and R_K(0) → 1, so e^{−μ(𝕋)} = |S_μ(0)| = 1 and μ = 0.
+
+  "Its value at 0" refers to the singular factor; that is clear in context. The change "Its zeros" → "The zeros of B" is
+  needed after the inserted sentence. My alternative wording ("an inner function") is no longer needed.
+
+### The other changes
+- l. 413 (the other audit's optional fix: β(ζ) < ∞ before (F2) is used). At ζ ∈ 𝕋 ∖ {1}, S_w continues analytically with
+  |S_w(ζ)| = 1, so the pointwise argument of Remark 4.6(a), with V = 𝕋 ∖ {1}, gives β(ζ) ≤ max|S_w′| < ∞, the maximum being
+  over the segment [rζ, ζ]. Correct.
+- l. 416 (my O-3) and l. 474 (P-6): "the decay is exponential unless the closed set {β ≤ 1} is nonempty" restates
+  Proposition 7.1 (if that set is empty, then β > 1 on all of 𝕋), and no converse is claimed. Correct.
+- l. 469 (my O-1). I checked again against arXiv:1609.05988 that Gessel's (2.1.4) reads
+  [x^n] ψ(f)/(1 − xR′(f)) = [t^n] ψ(t)R(t)^n. So the renaming to H and "(Gessel writes ψ for H)" are accurate. With H ≡ 1,
+  R = φ and f = z(w), it is Proposition 8.1(b). Correct.
+- l. 482 (the other audit's optional fix: the change of variables in Shayya's conjecture for d = 1). If the half-space is
+  ℤ_{>0}, then g(x) = f(−x) has ĝ = 0 on ℤ_{<0}. The substitution x = −y turns ∫_E f(x)^n e^{−2πi(n−k)νx} dx into
+  ∫_{−E} g(y)^n e^{−2πi(n−k)(−ν)y} dy, so ν is replaced by −ν ≥ 1, as the new text says. Correct; the old text did not
+  mention the change of sign of ν.
+- l. 286 (C-2) widens the case of Remark 4.6(a) from an open arc to an open set. The proof of that case is pointwise and
+  covers it.
+
+### No theorem or constant changed
+- The 16 theorem, lemma, proposition and corollary environments are character for character identical to the audited
+  version.
+- All labels are identical and compile to the same numbers. The only layout change is that §8 now starts on p. 10 instead of
+  p. 9; the paper still has 12 pages.
+- No number was removed. The numbers added are citation locators (§1, (2), Theorem 2.2, Theorem 2.33, Exercise 2.44) and
+  the 0s and 1s of the new wording (|φ| < 1 on 𝕋 ∖ V, α > 0, "tend to 0", g(0), R_K(0) → 1).
+- No citation was removed. Added: [NS] once, [Shy] twice and [Fo] once.
+
+### Build, records and hygiene
+- Three pdflatex passes on a /tmp copy of `main.tex` (md5 6513adb26ac2bb355ad99d88e55bae03):
+  - exit 0 and 12 pages;
+  - zero LaTeX, package or class warnings (the three hyperref warnings of P-1 are gone);
+  - zero undefined references and zero overfull boxes;
+  - the same three underfull boxes in bibliography entries as before (badness 1117, 2035, 1242), as `STATUS.md` says.
+- The text of my PDF (pdftotext -layout) is identical to that of the committed `main.pdf`.
+- `STATUS.md` records `main.tex` md5 6513adb26ac2bb355ad99d88e55bae03 and `main.pdf` md5 24e420ded2d86535b487fb813b14fa59.
+  Both match the files. Its build line, its records of C-6 and of the Example 7.5 proof, and its statement on book theorem
+  numbers agree with what I found; this completes my O-6.
+- Author line: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, with no address, e-mail or thanks. PDF Author is
+  "Curated by Paata Ivanisvili"; Creator and Producer are empty.
+- The acknowledgment block is unchanged from the audited version.
+- A search of the 15 changed lines for a list of company, product and AI-lab names found nothing.
+- My optional suggestions O-2, O-4 and O-5 were not taken. That is acceptable: none of them was required.

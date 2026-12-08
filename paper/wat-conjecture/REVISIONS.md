@@ -53,3 +53,11 @@ were removed.
 - Audit 1 O-5 (renaming the Möbius map T in Lemma 5.2): cosmetic.
 - Audit 1 O-6 concerns `STATUS.md`, not the paper. It is done there: md5 values, build line, and the audits' evidence for the
   book theorem numbers.
+
+## Revision 2 (after both re-reviews of revision 1 passed)
+
+| Point | Location | Change |
+|---|---|---|
+| Audit 2 re-review, optional (pre-existing) | Proof of Lemma 5.2 | "and, since επ/α < π/2, it maps the rest of the sector into the closed lower half-plane minus [0, ∞) ∪ {−i};" and "the closed lower half-plane minus [0, ∞) ∪ {−i} into" (the pole −i of the Cayley map is avoided) |
+
+No statement, constant or label changed. `main.tex` md5 cca3860f5ae7031871596cc5811f6983; `main.pdf` md5 899052b98d2a2cdb37ce8d7ff8375924 (12 pp.).
