@@ -542,3 +542,4 @@
 - 2026-12-07 19:41 PT — wat-conjecture paper audit 1: PASS WITH FIXES (all proofs and beyond-list items correct; 12 citation/presentation fixes). Waiting for audit 2.
 - 2026-12-07 19:44 PT — wat-conjecture paper audit 2: PASS WITH FIXES (Theorem A and Corollary B re-derived from the paper alone, no gap; minor citation fixes and one proof sentence). Revision 1 delegated to the paper writer (both audits merged).
 - 2026-12-07 19:52 PT — wat-conjecture paper revision 1 (all required fixes of both audits; Example 7.5 keeps "Blaschke product" with the auditor's proof; 12 pp.). Sent to both auditors for confirmation.
+- 2026-12-07 19:54 PT — sat-composition blind reconstruction: the limit formula, the characterization (SAT ⟺ β < 1 a.e. on {|φ| = 1}) and the inner-function bound valid with independent proofs; the arc corollary valid once rotations are excluded. Hostile audit pending.

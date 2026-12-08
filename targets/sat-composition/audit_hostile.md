@@ -1,4 +1,4 @@
-STATUS (2026-12-08 03:58 UTC, hostile auditor, complete draft — final check of §7 pending): `constructor_A.md` (version
+STATUS (2026-12-08 03:56 UTC, hostile auditor, FINAL): `constructor_A.md` (version
 "2026-12-08 03:20 UTC") audited line by line. NO FATAL ERROR. Theorem A, Theorem B and every lemma and proposition: VALID.
 Document: VALID WITH FIXES (four required wording fixes R1–R4: the Summary/ledger omit "not a rotation" in Cor. 6.2/6.3,
 "converse of NS Thm 3.4" is imprecise, Example 6.5's "w = 2 is covered only by Cor. 6.2" is false, "4–5 digits" is overstated).
@@ -28,7 +28,7 @@ Thm 3.4 and its proof pp. 15–18); `targets/wat-conjecture/constructor_A.md` wi
 | Lemma 1.3 | ‖P_±u‖ as sups over 𝒫, z𝒫 | VALID | — |
 | Lemma 2.1 | sawtooth geometry; σ Carleson with N = 1 + √2 | VALID | — |
 | Lemma 2.2 | Cauchy–Carleson bound, incl. index argument | VALID | O3 (remark: contour piecewise C¹ for fixed s) |
-| Lemma 3.1 | β > 1 ⇒ \|φ/z\| < 1 on a full box | VALID | — |
+| Lemma 3.1 | β(ζ_1) > 1 ⇒ \|φ\| < \|z\| on the sawtooth over every compact K ⊂ I_1 | VALID | — |
 | Prop 3.2 | ‖P_−(1_Kψ^ng)‖ → 0 on K ⊂ I_1 | VALID | — |
 | Lemma 4.1 | J → β nontangentially on E_fin | VALID | — |
 | Lemma 4.2 | Egorov compacta with sawtooth J < 1 − η | VALID | — |
@@ -300,8 +300,9 @@ Thm 3.4 and its proof pp. 15–18); `targets/wat-conjecture/constructor_A.md` wi
      arccos(e^{−c})/π.
    - S·φ_w with the atom **inside** E (at −1): not SAT, although β < 1 on most of E. The limit is m(E ∩ {β_S + β_w > 1}), as
      predicted to 1e−4.
-   - S·φ_w with the atom **outside** E (at +1): SAT despite a singular inner factor, since β ≤ c/2 + w/2 < 1 on int E (sup 1
-     not attained). The tails → 0.
+   - S·φ_w with the atom **outside** E (at +1, c = 0.5, w = 1): SAT despite a singular inner factor. On int E,
+     β = β_S + β_w with β_S = 2c/|1 − ζ|² ≤ c and β_w < w/2, so β < c + w/2 = 1 (sup 1 approached only at the endpoints).
+     The tails → 0.
    - Both are consistent with Theorem B: only (E, β|_E) matters (Remark 5.1).
 4. **Infinite angular derivative on E of positive measure.** E∖E_fin ⊂ O_> is immediate (β = ∞ > 1). WAT Example 5.1′
    (β ≡ ∞) gives lim = 1. No mechanism by which such points could escape the forward argument: Lemma 3.1 only needs
@@ -353,7 +354,8 @@ and (ii) of Theorem A decay like n^{−1/2}.
 
 **5.3 Cantor-like E** (`cantor_outer_check.py`; 6 Smith–Volterra–Cantor steps, 63 gaps, smallest 1.5e−3, m(E) = 0.5078;
 β ≥ (w/π)(16κ/3) at every gap endpoint).
-- w = 0.5: P = 6e−5 (8 tiny components). S_n = 0.0086 → 0.0010 (n = 256 → 16384), tracking the off-E mass.
+- w = 0.5: P = 6e−5 (8 tiny components). S_n = 0.0086, 0.0049, 0.0022, 0.0010 (n = 256 → 16384), → 0 like n^{−1/2}.
+  This is about a fifth of the off-E mass (0.042 → 0.0047); most of that mass sits below frequency n.
 - w = 1.0: P = 0.04367, with **124** components of E ∩ O_> and 61 of E∖O_>.
   - S_n − P = +0.0177, +0.0106, +0.0050, +0.0029 (n = 256, 1024, 4096, 16384); off-E mass 0.0033 at n = 16384.
   - (i) 1.7e−2 → 2.9e−3 and (ii) 2.8e−2 → 2.5e−3.
@@ -410,8 +412,11 @@ No numerical anomaly was found.
    doi 10.1080/17476933.2023.2196417), weighted and Hardy–Orlicz settings.
    - The abstract claims characterizations of uniform and mean-weak asymptotic Toeplitzness, and only "investigates" strong
      and weak.
-   - **The full text was not accessible**, and no preprint version was found. A partial SAT result there cannot be excluded;
-     the abstract does not claim a characterization.
+   - **The full text was not accessible**, and no preprint version was found. The open 2023 doctoral thesis of one author
+     (Åbo Akademi) does not contain the article.
+   - An unverifiable machine-generated search summary attributes to the article the criterion "SAT ⟺ m(E_φ) = 0". For all φ
+     this would contradict NS Thm 3.4, so it can only hold under an extra hypothesis such as φ(0) = 0, as in item 8.
+   - A partial SAT result there cannot be excluded; the abstract does not claim a characterization.
 10. **Other works**: Yao 2017 (Dirichlet series), Mustafayev 2020 (norm convergence), Matache (S-Toeplitz; 2017/18 problem
     chapter), Abi-Khuzam, Shayya (WAT averages), and works on Bergman, Fock and other spaces or operators (2012–2026). None
     addresses SAT of C_φ on H² with φ(0) ≠ 0.

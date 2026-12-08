@@ -77,7 +77,7 @@ def main():
                 out = out + H_arc(z, a, b)
             return -cA * out
 
-        for n in [256, 1024, 4096, 16384]:
+        for n in [256, 1024, 4096, 16384, 65536]:
             norm2 = mC + (1 - mC) * np.exp(-2 * cA * n)
             q = Q(logphi, n, N, norm2)
             print(f"  n={n:6d}  ||T_n 1||^2 = {q:.5f}   (off-E mass {(1 - mC) * np.exp(-2 * cA * n):.1e})")

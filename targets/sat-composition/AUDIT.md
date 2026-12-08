@@ -11,3 +11,12 @@ automorphisms; infinite angular derivative ⇒ not SAT. Constructor's risk point
 - Hostile audit (maximally skeptical; every lemma + literature): bc-4a303715… → `audit_hostile.md`.
 - Blind reconstruction, level 1 (`blind_statements.md`: S1 = Theorem A, S2 = Theorem B, S3 = Corollary 6.3, S4 = Corollary 6.2; may cite the verified
   WAT work): bc-54f85707… → `blind_reconstruction.md`.
+
+## Blind reconstruction, level 1 (bc-54f85707…, `blind_reconstruction.md`), finished 2026-12-07 19:54 PT — recorded by the coordinator
+Own proofs (citing the verified WAT lemmas). S1 VALID (on arcs where β > 1 Cauchy's theorem moves the negative frequencies onto curves with |φ/z| < 1;
+on compacta in {β < 1} sawtooth regions with |z/φ| < 1 kill the positive frequencies; {β = 1} null by the WAT lemma). S2 VALID (by S1 the strong limit
+must be 0 unless φ = id; Julia–Carathéodory turns β < 1 into an angular derivative with |φ′| < 1). S3 VALID (φ = φ_a∘u with u inner, u(0) = 0;
+β_φ ≥ P(a, u); u preserves m; m(O_>) ≥ arccos|a|/π, equality for automorphisms). S4 VALID WITH FIXES (false for rotations ω ≠ 1 with V = 𝕋 ∖ {1};
+with rotations excluded it holds, needing only continuity of φ on 𝔻 ∪ V). Numerics (evidence only, incl. a 32-arc Cantor-like set) agree.
+Status: blind passed (S4 with the rotation exclusion); hostile audit (bc-4a303715…) running.
+

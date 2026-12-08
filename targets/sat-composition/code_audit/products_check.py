@@ -5,7 +5,8 @@
         beta = beta_S + beta_w,  beta_S = 2c/|zeta0 - zeta|^2,  beta_w = 2w int chi/|xi - zeta|^2 dm   (both factors unimodular
     and analytic across the arc, zeta f'/f = |f'| > 0, so the angular derivatives add); beta(zeta0) = infinity.
     (a1) zeta0 = -1 in int E: prediction m(E0 cap {beta > 1}) > 0 -> NOT SAT although beta < 1 on most of E.
-    (a2) zeta0 = +1 off E: beta <= c/2 + w/2 on E0; with c = 0.5, w = 1 this is < 1 -> SAT despite the singular factor.
+    (a2) zeta0 = +1 off E: on int E0, beta_S = 2c/|1 - zeta|^2 <= c (|1 - zeta|^2 >= 2) and beta_w < w/2, so with c = 0.5,
+         w = 1 we get beta < 1 on int E0 (sup 1 approached only at the endpoints) -> SAT despite the singular factor.
 (b) The threshold of Example 6.5: w = 2.0 (SAT, beta < 1 on int E0, sup = 1 not attained) versus w = 2.2 (not SAT).
 (c) (*) with f != 1 for an automorphism: lim ||T_n f||^2 = int_{O>} |f o phi|^2 dm, f(z) = 1 + z, phi = (a - z)/(1 - a z).
 S_n = int |phi|^{2n} |g|^2 dm - sum_{k<n} |hat{phi^n g}(k)|^2 (g = f o phi), low coefficients on |z| = r = 1 - 30/M (aliasing

@@ -1,6 +1,6 @@
-STATUS (2026-12-08 03:50 UTC, blind reconstructor, level 1; COMPLETE): S1 VALID, S2 VALID, S3 VALID, S4 VALID WITH FIXES. As
+STATUS (2026-12-08 03:54 UTC, blind reconstructor, level 1; COMPLETE): S1 VALID, S2 VALID, S3 VALID, S4 VALID WITH FIXES. As
 stated, S4 is false for the rotations z ↦ ωz with ω ≠ 1 when V = 𝕋∖{point}, so they must be excluded. All proofs below are my own.
-The numerics (evidence only) agree with the predicted limits to 4–7 digits.
+The numerics (evidence only, including a 32-arc Cantor-like E) agree with the predicted limits, to 4–7 digits in the smooth cases.
 
 # sat-composition — blind reconstruction, level 1
 
@@ -12,7 +12,8 @@ The numerics (evidence only) agree with the predicted limits to 4–7 digits.
 **Not read:**
 - this target's `constructor_A.md` and `code_A/`;
 - NOTE §6;
-- any audit file of this target;
+- any audit file of this target. A final directory listing, run for the hygiene check, showed their file names; none was opened.
+  The Cantor-like test of §5 was designed before that listing;
 - the Nazarov–Shapiro preprint itself (only the NOTE quotes).
 
 **Level:** 1 (statements only). The blindness rule forbids comparing with the constructor's written proof; §7 lists the checkpoints for the coordinator.
@@ -482,7 +483,7 @@ Script `code_blind/sat_numerics.py`; output `code_blind/sat_numerics_out.txt`. S
   resolution 2^{−16}. There is no violation, and equality holds in degree 1.
 - **Split test (automorphism, a = 0.6, computed on 𝕋 itself).** ‖P_−(1_{O_>}ψ^n)‖² and ‖P_+(1_{𝕋∖O_>}ψ^n)‖² both tend to 0, and
   √n·(their sum) ≈ 0.147 for n = 64 … 4096. This is the n^{−1/2} rate expected from the stationary points {β = 1}.
-- **Cantor-like E: both mechanisms on many small arcs** (`code_blind/cantor_check.py`, output `cantor_check_out.txt`, about 30 s).
+- **Cantor-like E: both mechanisms on many small arcs** (`code_blind/cantor_check.py`, output `cantor_check_out.txt`, about 40 s).
   - E = C_5 is the depth-5 Smith–Volterra–Cantor set in [−π/2, π/2]: 32 arcs, m(E) = 0.25781, smallest gap 3.1e−3 rad.
   - φ = exp(−cA·H_G), where H_G is the Herglotz integral of the indicator of the gaps. So |φ| = 1 on E and e^{−cA} on the gaps.
   - On E, β(t) = (cA/2π)Σ_gaps[cot((a_g−t)/2) − cot((b_g−t)/2)], with a_g − t and b_g − t taken in (0, 2π). β → ∞ at every gap
@@ -492,10 +493,11 @@ Script `code_blind/sat_numerics.py`; output `code_blind/sat_numerics_out.txt`. S
     - Also ∫_a^b ds/(2sin²((s−t)/2)) = cot((a−t)/2) − cot((b−t)/2). The radial limit equals β by (T2b) and §1.4. With the single
       gap (π/2, 3π/2) this gives the value c/(π cos t) used for the jump example above.
   - cA = 0.02: m(E ∩ {β<1}) = 0.211 and the predicted limit is m(E ∩ {β>1}) = 0.04658. ‖T_n1‖² = 0.05675, 0.04613, 0.04649,
-    0.04663 at n = 256, 1024, 4096, 16384. So P_+ removes about four fifths of the mass on E, as Proposition B predicts for the part
-    on B.
+    0.04663, 0.04659 at n = 256, 1024, 4096, 16384, 65536. So P_+ removes about four fifths of the mass on E, as Proposition B
+    predicts for the part on B.
   - cA = 0.1: β ≥ 0.948 on E, so a large part of E is close to the critical value; predicted 0.24688. ‖T_n1‖² = 0.23682, 0.24584,
-    0.24721, 0.24622, with slower, oscillating convergence, as expected near {β = 1}.
+    0.24721, 0.24622, 0.24679 at the same n. Convergence is slower and oscillating, as expected near {β = 1}: the error is −6.6e−4
+    at n = 16384 and −9e−5 at n = 65536.
   - cA = 0.5: β ≥ 4.7 on E; predicted m(E) = 0.25781, and ‖T_n1‖² = 0.25781 for every n tested.
 
 **What the numerics do not show.** The Cantor-like test still uses a finite union of 32 arcs. A genuine fat Cantor set (empty
