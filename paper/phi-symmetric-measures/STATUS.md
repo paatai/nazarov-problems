@@ -232,7 +232,12 @@ the outputs were regenerated on 2026-12-08: every number agrees with the earlier
 - `AUDIT_paper_1.md`, `AUDIT_paper_2.md`, `code_audit1/` and `code_audit2/` were not changed by the writer.
 
 ## Status
-**Awaiting confirmation of revision 1 by both paper auditors** (`main.tex` md5 355c4ff9…, `main.pdf` md5 f6c8b613…, 19 pp.).
+**FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS on `main.tex` md5 355c4ff9…, `main.pdf` md5 f6c8b613…,
+19 pp.: audit 1 — only the seven listed lines changed, byte-identical rebuild; audit 2 — its three fixes applied, the [Ma2] credit matches JNT TeX lines
+912–923, clean build). Credit as recorded in `targets/phi-symmetric-measures/AUDIT.md`: N059 SOLVED (no for d ≥ 2, yes on the line); the planar
+examples, Lemma T and Theorem E (= Theorem P) new as far as we can tell. Marked final 2026-12-08 07:20 PT.
+
+(History) **Awaiting confirmation of revision 1 by both paper auditors** (`main.tex` md5 355c4ff9…, `main.pdf` md5 f6c8b613…, 19 pp.).
 
 (History) Awaiting two independent paper audits (`main.tex` md5 29fba21c…, `main.pdf` md5 d978f08a…, 19 pp.); both audits
 returned PASS WITH FIXES.

@@ -13,10 +13,10 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 70
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 71
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), centers-mean-width (18), chemotaxis-bound (13), convex-body-domination (17),
 cww-constant (17), density-zero-spectrum (15), dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-deviations (17), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16), hinf-large (22, version 2), intersection-twisted (17),
-jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), leja-complex (15), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
+jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), leja-complex (15), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10), phi-symmetric-measures (19),
 nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), polymer-tails (16), quasisymmetry-scale (28, version 2), rademacher-exponent (16), random-sparse-zygmund (18), reflectionless-growth (13), respectable-interior (16), riesz-max-principle (16), rough-burgers (18), sat-composition (13), schwartz-interpolation (20), semi-one-sided (21, version 2),
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (34, version 2), sqg-gradient-growth (15), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), wat-conjecture (12), weak-boundedness (21), zygmund-exponent (18), zygmund-union (16).
 
@@ -305,7 +305,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   yes for d = 1).** Blind B (05:48 PT): Lemma 1.5, Lemmas 2.6–2.7, Prop. D, Theorem P all VALID → VERIFIED. Paper drafted (06:32 PT; 19 pp.; md5 29fba21c… /
   d978f08a…); paper audit 1 (07:03 PT): PASS WITH FIXES (F1–F6: abstract support claim for
   three positive weights, an unsourced credit, Theorem D translation step, scope, §6.3 wording); audit 2 (07:05 PT): PASS WITH FIXES (3, overlapping); revision 1 done (07:12 PT; md5 355c4ff9… / f6c8b613…;
-  audited draft = commit d63dcc8); confirmations by both auditors running.
+  audited draft = commit d63dcc8); both confirmations PASS → **paper FINAL** (07:20 PT; 19 pp.).
 - reflectionless-growth (P104-Q3 / N055): constructor A done (04:57 PT; unaudited): no power bound; isolated clusters light (Thm 4.1) and nearly
   (⌊s⌋+1)-flat (Thm 5.1); lacunary thin shells rigid (Cor 6.2); LAL ⇒ power growth along a sequence [conditional]. Blind (05:16 PT): W1–W8 all
   VALID (better constants in 5.1, 7.1). Hostile (05:19 PT): no fatal error, fixes F1–F5, S1 (LAL with threshold ≍ D/Λ); 3.2, 4.1, 5.1, 6.1–6.2
