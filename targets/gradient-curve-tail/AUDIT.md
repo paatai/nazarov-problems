@@ -39,3 +39,28 @@ Conjecture Λ(R) = R^{3/2+o(1)}. Exact order open.
 ## Lemma 4.7 of the paper (depth lower bound) — blind check (level 1), finished 2026-12-06 14:51 PT (`blind_reconstruction_3.md`)
 - P{Dep(a_0) > K} ≥ e^{−2K}/600 for K ≥ 9: **VALID** (independent proof: |g| ≤ 1.605 s² on |z| = ρ(0), so Dep ≥ 2 log(1/s) − 0.473, giving
   ≥ e^{−2K}/347; its own upper bound ≤ 1010 e^{−2K} is consistent with 14620; Monte Carlo ≈ 5.3 e^{−2K}). With paper audit 1's full check: VERIFIED.
+
+## Second pass (constructor B, finished 2026-12-08 12:48 PT; `constructor_B.md`, md5 4a2c83a40136faa1392b66ab9b74ac42, commit 290a911)
+Claims: constructor A's Lemma RS is false as stated (Remark 6.1); Theorem RS′ (corrected robust spiral: s_a = 2g, no taper, η = L^{−2}, a = 3√log L,
+L ≥ 10¹²: every f in the pinning event E has no zeros on the strip, drift in [0.9v, 1.1v], outward push ≥ 0.99, so A's Lemma 5.1 applies); Lemma C
+(numerical conditions (A1)–(A13)); Lemmas 3.1–3.3, Proposition A, Lemma P; Lemma 7.1 (cost of E); Corollary 5.3′: Λ(R) ≤ 26R^{3/2}(log R)^{1/4} for
+R ≥ 5·10¹¹, limsup ≤ 4(6 + 1/π), hence Λ(R) ≤ CR^{3/2}(log R)^{1/4} for R ≥ 2 (the chain uses A's Lemma 5.1 with fix F5 and Proposition 5.2).
+- Hostile audit B (bc-bbee7abe…, `audit_hostile_B.md`, md5 68282901…), finished 13:25 PT: overall VALID WITH FIXES (minor). VALID: Lemma C (all
+  conditions recomputed at 40 digits), G1–G5, Lemmas 3.1–3.3, Proposition A, Lemma P (including the circle cancellation), Theorem RS′ (drift in
+  [0.916v, 1.085v], push ≥ 0.99), Lemma 7.1, A's Lemma 5.1 (with F5) and Proposition 5.2 (with F6), re-derived independently. VALID WITH FIXES:
+  Remark 6.1 (the bound |∇U_*(p(C))| ≤ 1.72 covers only the normal component; the correct bound is 1.79, conclusion unchanged; and "A's Lemma RS is
+  false as stated [proved]" overstates — the proof covers the untapered amplitude with B's parameters, for A's actual taper the failure is heuristic,
+  supported by numerics); Corollary 5.3′ (one rounding step wrong, 1.026^{1/4} > 1.0064; the constants 25.44 and 26 stand). Novelty: Theorem RS′ and
+  Corollary 5.3′ NEW AS FAR AS WE CAN TELL (all 71 works citing NSV screened).
+- Blind reconstruction B, level 1 (bc-f5c9f885…, `blind_reconstruction_B.md`, md5 c52597ed…), finished 13:33 PT: H1 (= A's Lemma 5.1, tentacle
+  lemma with s_b ≥ s_a + 1), H2 (= Proposition 5.2), H3 (= Theorem RS′), H4 (= Corollary 5.3′) all **VALID** with independent proofs (H1 via a
+  parametrisation of 𝒯 by (point on J(s_b), time) with Jacobian e^{−2τ}⟨X,t⟩; H3 via an exact integration-by-parts identity around the osculating
+  centre — drift within 0.0098v of v, push ≥ 0.9997; H4 with its own bound −log P(E) ≤ π^{−1}√g L^{3/2}(1 + o(1)), giving 25.435 < 26).
+
+## Coordinator's verdict, second pass (2026-12-08 13:34 PT)
+**VERIFIED (hostile audit B + blind reconstruction B):** Theorem RS′, Corollary 5.3′ (Λ(R) ≤ 26R^{3/2}(log R)^{1/4} for R ≥ 5·10¹¹; ≤ CR^{3/2}(log R)^{1/4}
+for R ≥ 2), and now also constructor A's Lemma 5.1 (tentacle lemma, with F5) and Proposition 5.2. With the paper's window: 4R − 4 log R − C ≤ Λ(R) ≤
+CR^{3/2}(log R)^{1/4}; so the length tail is strictly heavier than the NSV distance tail e^{−Θ(R^{8/5})}. Remark 6.1 is to be stated as: constructor A's
+Lemma RS fails for the untapered amplitude (proved); for A's taper the failure is heuristic. New as far as we can tell.
+**N064 stays PARTIAL**, now stronger. Open: the superlinear lower side (Lemma SL; conjecturally Λ(R) = R^{3/2+o(1)}). Next: version 2 of
+`paper/gradient-curve-tail/` (v1 = commit 36e3c214).

@@ -93,3 +93,6 @@ The catalogue entry P037-Q2 cites the distance theorem as "Thm 1.4"; the correct
     1/7 of the margin).
   - [conditional on Lemma SL] $\Lambda(R)\ge cR^{3/2}(\log R)^{-C}$. [heuristic] Conjecture: $\Lambda(R)=R^{3/2+o(1)}$.
   - Forbidden route confirmed: plain Cauchy–Schwarz stops at exponent 1 (cheap deep sinks).
+
+## Second pass (2026-12-08): verdict
+Constructor B: Theorem RS′ and Corollary 5.3′ (Λ(R) ≤ 26R^{3/2}(log R)^{1/4}) VERIFIED (hostile B + blind B); A's Lemma 5.1 and Prop 5.2 now blind-checked too. N064 stays PARTIAL (stronger). See AUDIT.md.

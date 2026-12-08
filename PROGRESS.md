@@ -697,3 +697,4 @@
 - 2026-12-08 13:25 PT — gradient-curve-tail hostile audit B: valid with minor fixes; the corrected robust-spiral theorem and Λ(R) ≤ 26R^{3/2}(log R)^{1/4} new as far as we can tell. Blind reconstruction B pending.
 - 2026-12-08 13:25 PT — bounded-onb-exponentials (N187): paper drafted (13 pp.); two independent paper audits launched.
 - 2026-12-08 13:28 PT — N146 Theorem S hostile audit: valid (sharp order |E|^c (log 1/|E|)^{−2(1−c)} at every fixed δ, with wording fixes); independent blind reconstruction pending.
+- 2026-12-08 13:34 PT — gradient-curve-tail (N064) second pass: blind B valid, hostile B valid with minor fixes → VERIFIED: Λ(R) ≤ 26R^{3/2}(log R)^{1/4}, the length tail of gradient curves is heavier than the distance tail (N064 stays partial, stronger). Paper version 2 next.
