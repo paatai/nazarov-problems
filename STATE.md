@@ -21,8 +21,10 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (34, version 2), sqg-gradient-growth (15), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), wat-conjecture (12), weak-boundedness (21), zygmund-exponent (18), zygmund-union (16).
 
 ## Papers in progress
-- density-zero-spectrum (N161): paper drafted (23:48 PT; 14 pp.; 16 beyond-list items); paper audits 1 (bc-0bec4476…), 2 (bc-195de720…)
-  running.
+- density-zero-spectrum (N161): paper drafted (23:48 PT; 14 pp.); paper audit 2 (00:26 PT): PASS WITH FIXES (no error; SCOPE: periodization
+  also excludes fast Riesz/lattice skeletons, so Theorem 1 is new only where every periodization has full measure — none known; the density-zero
+  skeletons of Cor. 1.1 lie in 4Wℤ and are excluded for all functions by Cor. 3.4(a); Problem 2 restricted; two wording fixes); audit 1 running.
+  → problems.yaml N161 wording to be toned down after audit 1.
 - semi-one-sided (N134): paper drafted (23:34 PT; 16 pp.); paper audit 1 (00:02 PT): PASS WITH FIXES (Props 4.3, 5.4 check out; δ > 0 in
   Prop. 5.3; one scope sentence; two source locators); audit 2 (00:12 PT): PASS WITH FIXES (no error; Ch. 3 locator; "Nazarov's Lemma 2.5";
   STATUS labels). Revision 1 done (00:21 PT; 16 pp.); confirmation by both auditors: running.

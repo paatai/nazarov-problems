@@ -272,3 +272,71 @@ Line references to [Na], each checked in `data/pdf/arch_paper.tex`:
   threshold arithmetic of Theorems B and C and Corollaries D.1 and D.2, the Section 8 constants, Remark 8.3 and the §1.2 integral.
   All pass.
 - The paper's own `code/check_constants.py` passes 44/44.
+
+## Re-review of revision 1
+
+**Verdict: PASS.** No required fix remains.
+
+Revision 1 is `main.tex` md5 df86c0547260a22048075401f5919e22 and `main.pdf` md5 7057deef818de5d876541f81bdec5947 (16 pp.). Both
+values match STATUS.md (l. 23 and l. 232) and REVISIONS.md. I read REVISIONS.md, STATUS.md and the revised paper. I did not open the
+other paper audit.
+
+### How the revision was compared
+
+I diffed the revised `main.tex` line by line against my saved copy of the audited draft (md5 284332af827ab2a2163b243e764045f0).
+Both have 747 lines. Exactly 14 lines differ: 99, 189, 197, 300, 387, 406, 424, 537, 610, 663, 674, 681, 685 and 696. Every other
+line is byte-identical.
+
+### My required fixes
+
+| Item | Where | Applied? |
+|---|---|---|
+| M1a | l. 424 | Yes, with my exact text. The statement of Proposition 5.3 now ends "≤ δ ≤ 1/20, δ > 0. Then". |
+| M1b | l. 300 | Yes, with my exact text. The claim that all four bounds increase with δ is gone. Each part of the new paragraph is true: Proposition 5.3 is now stated only for δ > 0, and Propositions 4.1 and 6.3 and Theorem D have the upper limit ½ and bounds that are positive powers of δ. |
+| S1 | l. 696 | Yes, with my exact text ("Our arguments need … only for …"). |
+| C1 | l. 197 | Yes, with my exact text (`introduction to Ch.~3, l.~2934--2945`). |
+| C2 | l. 663 | Yes, with my exact text (`l.~2513--2546`). |
+| STATUS.md follow-up | STATUS.md l. 71, 169, 171, 23, 232 and item 4 (l. 139) | Yes. Both annihilation pointers now say "introduction to Ch. 3", the range is 2513–2546, the md5 values are those of revision 1, and the new description of item 4 is accurate. |
+
+### Other changes
+
+- **"Nazarov's Lemma 2.5" in nine places** (l. 406, 537, 610, 663 twice, 674, 681, 685 twice). Each place means Nazarov's lemma:
+  the title of the block form (Lemma 5.2), Remark 6.2, the remark after Proposition 7.2, the proof of Proposition 8.1(b), the list
+  after Proposition 8.1, Remark 8.2 and Remark 8.3. All 14 mentions of "Lemma~2.5" in the paper now say "Nazarov's". The paper's own
+  Lemma 2.5 is cited only through `\ref{lem:half}`, in seven places. No error is introduced.
+- **Optional items.** All are content-neutral and correct.
+  - P1 (l. 99): ε replaces η, and the sentence ends "; let ε → 0". Here ε is a local parameter, and the bound (π/2)ε² keeps its
+    form.
+  - P2 (l. 189): with |F| = ½ and ρ = 2^{−1/2}, the hypothesis ∫_F |h|² ≤ ρ² holds with equality, and
+    |ĥ(0)| = 1 > 2^{−ϑ/2} = C⁰ρ^ϑ. So the example is right.
+  - P3 (l. 387): "states:" replaces "reads:".
+  - P4 (l. 197): the pointer is now `l.~2151--2168`.
+- **STATUS.md relabels** of Lemma 6.1 (l. 108) and Theorem C (l. 111), with item 11 (l. 154). They are accurate:
+  - the coordinator's verified list in `targets/semi-one-sided/AUDIT.md` names neither result;
+  - `audit_hostile.md` marks constructor Lemma 5.1 and Theorem C as VALID in its verdict table;
+  - the proof of Lemma 7.1, which Theorem D uses, reuses Steps 2, 3 and 5 of Lemma 6.1;
+  - Theorem C is contained in Corollary D.2 up to constants (Remark 7.3, checked in my first review).
+
+  I did not check the clauses about what the other paper audit did, because I may not read that file.
+- **STATUS.md "Inspected by the paper audits"** (l. 181–187): the sentence about this audit is accurate.
+
+### No other change of statements or constants
+
+- The only change to a statement is the added hypothesis δ > 0 in Proposition 5.3. It is used only in the proofs of Theorem B
+  (l. 443) and Corollary B.1 (l. 451). There δ_k contains e^{−2Ca_kb_k} or e^{−2Ca_kb_k log(a_kb_k)}, so it is positive.
+- No proof changed except the paragraph after Lemma 2.6, and no constant changed.
+- All 49 labels and 11 citations, with their numbers and pages, are identical in the builds of the draft and of revision 1.
+- `code/` is unchanged in the revision commit. Rerun from a /tmp copy, `check_constants.py` passes 44/44, with output identical to
+  `code/check_constants_output.txt`.
+
+### Build and hygiene
+
+- I copied `main.tex` to a fresh, uniquely named /tmp directory and ran pdflatex three times; every run exited with 0. The log has
+  no warnings (the only match for "warning" is the package name `infwarerr`), no undefined references or citations, no overfull or
+  underfull boxes and no rerun request.
+- The PDF has 16 pages. The PDF Author field is "Curated by Paata Ivanisvili", and Creator and Producer are empty.
+- The committed `main.pdf` has the same text as the fresh build. A word-level diff of the PDF text against the first draft shows
+  changes of substance only at the listed passages. The other differences come from text extraction of reflowed lines (fraction
+  rendering, running heads, spacing) whose source is unchanged.
+- The author line and the acknowledgment line are unchanged. Apart from the mandated acknowledgment sentence in the paper, no
+  company, AI-lab or product name occurs in `main.tex`, the PDF text, STATUS.md or REVISIONS.md.
