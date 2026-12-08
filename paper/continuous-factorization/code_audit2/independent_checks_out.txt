@@ -1,0 +1,8 @@
+(a) C0 = 2.504156; limit of t^(1/2) * Q_tilt = 0.03478 (paper: 0.035; script at t=1e5: 0.03513)
+(b) drift Green's function: max relative error over 6 random (z, a) = 1.39e-08
+(c) a=0.1: (e_1 - e_1^a)/a = 0.010724   ||R||_1/(8 pi) = 0.010908
+(c) a=0.01: (e_1 - e_1^a)/a = 0.010890   ||R||_1/(8 pi) = 0.010908
+(c) a=0.001: (e_1 - e_1^a)/a = 0.010906   ||R||_1/(8 pi) = 0.010908
+(d) K = 0.05235988, pi/60 = 0.05235988, bound R(0) rho^2/2 = pi/12 = 0.261799
+(e) paper script Q_tilt * sqrt(t) at t=1e5 with nr=500: 0.03513
+(e) paper script Q_tilt * sqrt(t) at t=1e5 with nr=2000: 0.03489
