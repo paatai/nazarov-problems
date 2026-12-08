@@ -195,3 +195,111 @@ proof above is simpler than the route through §3.2: on the single interval $J=[
 $\int_0^1|g_k|\le\|g_k\|_2$, so no maximal function and no white/black decomposition are needed. The hypothesis $\tau\le1$ is used
 only to absorb $(6\pi/\tau)^{n_k}\le(6\pi/\tau)^n$ and the coefficient $2(A_3/\mu)^{2n-1}$ of $\int_e|f|^2$ into $(A''n^2/(\tau\mu))^{2n}$
 (for $\tau\to\infty$ the bound must not tend to $0$: $f=$ one exponential has $\kappa=0$ for all $\tau$).
+
+---
+
+## 2. Z2 (consequences) — VALID
+
+Throughout, for $\mu(E)>\frac{4R}{4R+1}$ Lemma 1.1 gives $C(E,\Lambda)\le2/\mu$, which is below every bound stated (all have
+$\log C\ge\log(A_1R/\mu^2)\ge\log(2/\mu)$); so assume $\mu\le\frac{4R}{4R+1}$, $n=[8R/\mu]$. We use $1+\frac{4(n+1)}\mu\le1+\frac{32R}{\mu^2}+\frac4\mu\le\frac{37R}{\mu^2}$
+and $n\le8R/\mu$. Put $A_1:=1024A''$ ($\ge37$).
+
+**(a) Arcs.** If $E=[a,a+\mu)$, then for $0<t$ and $x\in[a,a+\mu-nt)$ all $x+kt$ ($0\le k\le n$) lie in $E$, so $E_t\supset[a,a+\mu-nt)$ and
+$(C_\tau)$ holds with $\tau=\mu/(2n)\le1$. Z1 gives
+$$\log C(E,\Lambda)\le2n\log\frac{2A''n^3}{\mu^2}+\log\frac{37R}{\mu^2}\le\frac{16R}\mu\log\frac{A_1R^3}{\mu^5}+\log\frac{A_1R}{\mu^2}
+\le B_0\frac R\mu\log\frac R\mu$$
+with an absolute $B_0$ (use $\log(A_1R^3/\mu^5)\le5\log(A_1R/\mu)$ and $R/\mu\ge\frac54$). Hence for every $\beta>1$ and every $R$,
+$C(E,\Lambda)\le\exp(B\mu^{-\beta})$ on arcs, i.e. $\beta^*_{\rm arc}\le1$. Conversely Z4 (§4) gives, for $R=1$, arcs $J_p$ with
+$\log C(J_p,S_p)\ge2p=\frac4{3\pi e^2\mu(J_p)}$; for $\beta<1$ no $B$ satisfies $\exp(B\mu(J_p)^{-\beta})\ge C(J_p,S_p)$ for all $p$. So the
+exponent on arcs is exactly $1$ (already within $\mathcal Z_1$). [The upper bound also follows from Mandelbrojt's theorem quoted in
+NOTE §1, but with untracked constants; the proof here is self-contained modulo [T1.4], [L2.1], [L3.3].]
+
+**(b) Unions of at most $K$ arcs.** Merging overlapping arcs, $E=\bigsqcup_{i\le K'}[a_i,b_i)$ mod 1 with $K'\le K$ (null sets do not
+affect $C$; $E\ne\mathbb T$ as $\mu<1$). For $0\le s<1$: $[a_i,b_i)\setminus([a_i,b_i)-s)\subset[b_i-s,b_i)$. If $x\in E\setminus E_t$, then $x\in[a_i,b_i)$
+for some $i$ and $x+kt\notin E\supset[a_i,b_i)$ for some $1\le k\le n$, so $x\in[b_i-kt,b_i)\subset[b_i-nt,b_i)$. Hence $\mu(E\setminus E_t)\le Knt$ and
+$(C_\tau)$ holds with $\tau=\mu/(2Kn)\le1$. Z1 gives
+$$\log C(E,\Lambda)\le2n\log\frac{2KA''n^3}{\mu^2}+\log\frac{37R}{\mu^2}\le\frac{16R}\mu\log\frac{A_1R^3K}{\mu^5}+\log\frac{A_1R}{\mu^2},$$
+which is the claim with $16$ in place of $32$ (the logarithm is $\ge0$, so the claimed bound with $32R/\mu$ follows).
+
+**(c) Spectra of bounded span.** Let $\Lambda\in\mathcal Z_R$, $\Lambda\subset[a,a+N]$, $N\ge1$, $E$ measurable with $0<\mu<1$, and $0\ne f\in L^2_\Lambda$
+(a trigonometric polynomial). $h=|f|^2=\sum_{\lambda,\lambda'}\hat f(\lambda)\overline{\hat f(\lambda')}e_{\lambda-\lambda'}$ is a real trigonometric polynomial of degree
+$\le N$. If $h$ is constant, $\int_E|f|^2=\mu\|f\|^2$. Otherwise every level set $\{h=s\}$ is finite, so $s\mapsto\mu\{h<s\}$ is continuous,
+nondecreasing, from $0$ to $1$; choose $s$ with $\mu(G)=\mu$, $G=\{h<s\}$. Bathtub:
+$\int_Eh-\int_Gh=\int_{E\setminus G}h-\int_{G\setminus E}h\ge s(\mu(E\setminus G)-\mu(G\setminus E))=0$. As in Step (1a), $G$ (open, $\ne\mathbb T$, endpoints of its
+arcs are zeros of the degree-$\le N$ real trigonometric polynomial $h-s\not\equiv0$, shared endpoints have even multiplicity) is a
+union of at most $N$ arcs. By (b) with $K=N$: $\|f\|^2\le C(G,\Lambda)\int_G|f|^2\le C(G,\Lambda)\int_E|f|^2$ with
+$\log C(G,\Lambda)\le\frac{32R}\mu\log\frac{A_1R^3N}{\mu^5}+\log\frac{A_1R}{\mu^2}$. Taking the supremum over $f$ gives the claim. $\square$
+
+---
+
+## 4. Z4 (lower bound on arcs for Sidon spectra) — VALID
+
+Let $p\ge3$ be prime, $r_k=k^2\bmod p\in[0,p-1]$, $a_k=2pk+r_k$ ($0\le k<p$), $S_p=\{a_k\}$ (distinct: $a_k\in[2pk,2pk+p-1]$).
+
+*$S_p$ is Sidon and $R(S_p)=1$.* If $a_k+a_l=a_{k'}+a_{l'}$, then $2p(k+l-k'-l')=r_{k'}+r_{l'}-r_k-r_l\in(-2p,2p)$, so $k+l=k'+l'$ and
+$r_k+r_l=r_{k'}+r_{l'}$; hence $k^2+l^2\equiv k'^2+l'^2$ and $2kl\equiv2k'l'$ (mod $p$), so $kl\equiv k'l'$ ($p$ odd), and $\{k,l\},\{k',l'\}$ are
+the root multisets in $\mathbb F_p$ of the same quadratic; as $0\le k,l,k',l'<p$, $\{k,l\}=\{k',l'\}$. If $a_k-a_l=a_{k'}-a_{l'}\ne0$ then
+$a_k+a_{l'}=a_{k'}+a_l$, so $\{k,l'\}=\{k',l\}$; $k=l$ is impossible, hence $(k,l)=(k',l')$. So $N_{S_p}(r)\le1$ for $r\ne0$, with equality
+for some $r$ ($p\ge2$ elements): $R(S_p)=1$.
+
+*The test function.* Let $c=\frac12(\min S_p+\max S_p)$; since $\max S_p-\min S_p\le2p(p-1)+p-1<2p^2$, $|a_k-c|<p^2$ for all $k$. Choose
+$0\ne(c_k)_{k<p}$ with $\sum_kc_k(a_k-c)^j=0$ for $j=0,1,\dots,p-2$ ($p-1$ homogeneous equations, $p$ unknowns), and
+$f=\sum_kc_ke_{a_k}\in L^2_{S_p}$, $\|f\|_2^2=\sum|c_k|^2>0$. For real $y$ and $m\ge1$, $|e^{iy}-\sum_{j<m}(iy)^j/j!|\le|y|^m/m!$. The moment conditions
+kill the Taylor terms of order $\le p-2$ of $e^{-2\pi icx}f(x)=\sum_kc_ke^{2\pi i(a_k-c)x}$, so
+$$|f(x)|\le\sum_k|c_k|\frac{(2\pi|a_k-c||x|)^{p-1}}{(p-1)!}.$$
+On $J_p=\{|x|\le\frac1{3\pi e^2p}\}$ (length $\mu(J_p)=\frac2{3\pi e^2p}$): $2\pi|a_k-c||x|<\frac{2\pi p^2}{3\pi e^2p}=\frac{2p}{3e^2}\le\frac{p-1}{e^2}$ (as $p\ge3$), and
+$(p-1)!\ge((p-1)/e)^{p-1}$, so $|f(x)|\le e^{-(p-1)}\sum_k|c_k|\le e^{-(p-1)}\sqrt p\,\|f\|_2$. Therefore
+$\int_{J_p}|f|^2\le\mu(J_p)\,p\,e^{-2(p-1)}\|f\|_2^2$ and
+$$C(J_p,S_p)\ge\frac{e^{2p-2}}{p\,\mu(J_p)}=\frac{e^{2p-2}\cdot3\pi e^2p}{2p}=\frac{3\pi}2e^{2p}.\qquad\square$$
+Consequence: $\log C(J_p,S_p)\ge2p=\frac4{3\pi e^2}\mu(J_p)^{-1}$ with $\mu(J_p)\to0$, so for $\beta<1$ no $B$ works even for $R=1$ and arcs:
+$\beta^*\ge\beta^*_{1,\rm arc}\ge1$. (Numerically the true $C(J_p,S_p)$ is much larger; see §8.)
+
+---
+
+## 5. Z5 (the dimension route fails) — VALID
+
+Let $p\ge3$ be prime, $\mu=\frac1{12\pi ep}$, $J$ an arc of length $\mu$. Translating $J$ by $s$ conjugates $T_J$ by the unitary
+$e_\lambda\mapsto e^{2\pi i\lambda s}e_\lambda$ of $L^2_{S_p}$, so assume $J=\{|x|\le\mu/2\}$. Let $m=\frac{p-1}2=\lfloor p/2\rfloor$ and
+$W=\{\sum_kc_ke_{a_k}:\sum_kc_k(a_k-c)^j=0,\ 0\le j\le m-1\}$, so $\dim W\ge p-m=\lceil p/2\rceil$. For $f\in W$ and $x\in J$, as in §4,
+$|f(x)|\le\sqrt p\|f\|_2\,(2\pi p^2\cdot\frac\mu2)^m/m!$, and $\pi p^2\mu=\frac p{12e}$, $m!\ge(m/e)^m$, $m\ge p/3$ give
+$(\frac p{12e})^m(\frac em)^m=(\frac p{12m})^m\le4^{-m}$. Hence $\int_J|f|^2\le\mu\,p\,16^{-m}\|f\|^2=\mu\,p\,4^{-(p-1)}\|f\|^2\le\frac\mu4\|f\|^2$
+(since $p\le4^{p-2}$ for $p\ge3$). By the min–max principle for the self-adjoint $T_J$ on the $p$-dimensional $L^2_{S_p}$, the $k$-th
+smallest eigenvalue is $\le\max_{f\in W,\|f\|=1}\langle T_Jf,f\rangle\le\mu/4$ for $k\le\dim W$: at least $\lceil p/2\rceil\ge\frac p2=\frac1{24\pi e\mu}$
+eigenvalues are $\le\mu/4$. $\square$
+
+Meaning, made precise: if $V\subset L^2_{S_p}$ is any subspace with $\int_J|g|^2\ge\frac\mu2\|g\|^2$ for all $g\perp V$, then $W\cap V^\perp=0$, so
+$\dim V\ge\dim W\ge\frac1{24\pi e\mu}$. Since $R(S_p)=1$, the dimension $N(J)=[4(1-\mu)/\mu]$ of Lemma 1.1 is optimal up to the
+absolute factor $\approx96\pi e$ for this spectrum: no argument that keeps N93's scheme "(*) off a bad subspace" can use a bad
+subspace of dimension $o(1/\mu)$ for the whole class $\mathcal Z_1$. (The comparison with the Rademacher setting in the claim is
+interpretive and was not checked.)
+
+---
+
+## 6. Z6 (implications) — VALID
+
+Facts used: $D_R$ is nonincreasing, $D_R\ge1$, and $D_R(m)<\infty$ for $m>0$ by [T3.6] ($R(\Lambda)\in\{0,\dots,R\}$ for $\Lambda\in\mathcal Z_R$, so
+$B(\varepsilon,R(\Lambda))$ takes finitely many values; $\#\Lambda\le1$ gives $C=1/\mu(E)$). $\mu_*:=\frac{4R}{4R+1}$; $\log D_R\le\log(2/\mu_*)$ on
+$[\mu_*,1]$ by Lemma 1.1. The hypotheses are read "for every $R$, with constants that may depend on $R$" (this is what $\beta^*$
+needs).
+
+**(a)** Assume: for each $R$ there are $A\ge1$, $c>0$, $\mu_0\in(0,1)$ with $D_R(\mu)\le\exp\{A\frac R\mu\log\frac{AR}\mu\}D_R((1+c)\mu)$ for
+$0<\mu\le\mu_0$. Let $\mu_k=(1+c)^k\mu$ and $K=\min\{k:\mu_k>\mu_0\}$. For $k<K$ the hypothesis applies at $\mu_k$; summing,
+$$\log D_R(\mu)\le\sum_{k<K}A\frac R{\mu_k}\log\frac{AR}{\mu_k}+\log D_R(\mu_K)\le\frac{A(1+c)}c\,\frac R\mu\log\frac{AR}\mu+\log D_R(\mu_0)$$
+($\log\frac{AR}{\mu_k}\le\log\frac{AR}\mu$, geometric sum, $D_R(\mu_K)\le D_R(\mu_0)<\infty$). For $\mu\ge\mu_0$, $\log D_R(\mu)\le\log D_R(\mu_0)$. So for
+every $\beta>1$ there is $B$ with $C(E,\Lambda)\le D_R(\mu(E))\le\exp(B\mu(E)^{-\beta})$: $\beta^*\le1$, and with Z4, $\beta^*=1$. $\square$
+
+**(b)** Hypothesis: $\alpha\ge0$, and for each $R$ there are $A\ge e$, $c\in(0,1]$ such that for all $\Lambda\in\mathcal Z_R$ and $E$ with
+$0<\mu=\mu(E)<\mu_*$ there is $E_1\supset E$ with $\mu(E_1\setminus E)\ge d(\mu):=c\mu(\mu/R)^\alpha$ and
+$\int_{E_1}|f|^2\le\exp\{A\frac R\mu\log\frac{AR}\mu\}\int_E|f|^2$ for $f\in L^2_\Lambda$ (enlarging $A$ only weakens the hypothesis, so $A\ge e$ is
+harmless; the hypothesis forces $\mu+d(\mu)\le\mu(E_1)\le1$). Put $\psi=\log D_R$ and $w(m)=A\frac Rm\log\frac{AR}m$; $w$ is decreasing on
+$(0,1]$ and $m\mapsto m+d(m)$ is increasing. If $\mu(E)=m'\in[\mu,\mu_*)$ then $C(E,\Lambda)\le e^{w(m')}C(E_1,\Lambda)\le e^{w(\mu)}D_R(\mu+d(\mu))$; if
+$m'\ge\mu_*$ then $C(E,\Lambda)\le2/\mu_*$. Hence, for $\mu<\mu_*$, $\psi(\mu)\le w(\mu)+\max\{\psi(\mu+d(\mu)),\log\frac2{\mu_*}\}$ (the
+difference inequality of N93, l. 4180–4211, re-proved here). Iterate $\mu_0=\mu$, $\mu_{k+1}=\mu_k+d(\mu_k)$ until $\mu_K\ge\mu_*$
+($d\ge d(\mu)>0$ on $[\mu,1]$, so $K<\infty$, and $\mu_K\le1$): $\psi(\mu)\le\sum_{k<K}w(\mu_k)+\log\frac2{\mu_*}$ (using $\psi\le\log\frac2{\mu_*}$ on
+$[\mu_*,1]$). Let $F(x)=x^{-2-\alpha}\log\frac{AR}x$, decreasing on $(0,1]$ (its derivative is $-x^{-3-\alpha}[(2+\alpha)\log\frac{AR}x+1]<0$). Then
+$w(\mu_k)=\frac{AR^{1+\alpha}}c\,d(\mu_k)F(\mu_k)$. Since $d(m)\le cm$ for $m\le1\le R$, $\mu_{k+1}\le2\mu_k$; and since
+$\log\frac{AR}{\mu_{k+1}}\ge\log A\ge1$, $\log\frac{AR}{\mu_k}\le\log\frac{AR}{\mu_{k+1}}+\log2\le2\log\frac{AR}{\mu_{k+1}}$. So $F(\mu_k)\le P\,F(\mu_{k+1})$ with
+$P=2^{3+\alpha}$, and $d(\mu_k)F(\mu_k)\le P\,d(\mu_k)F(\mu_{k+1})\le P\int_{\mu_k}^{\mu_{k+1}}F$ ($F$ decreasing). Summing,
+$$\psi(\mu)\le\frac{PAR^{1+\alpha}}c\int_\mu^1F(x)dx+\log\frac2{\mu_*}\le\frac{PAR^{1+\alpha}}{c(1+\alpha)}\mu^{-1-\alpha}\log\frac{AR}\mu+\log\frac2{\mu_*}.$$
+Hence for every $\beta>1+\alpha$ some $B=B(R,\beta)$ gives $C(E,\Lambda)\le\exp(B\mu(E)^{-\beta})$: $\beta^*\le1+\alpha$. $\square$
+(Sanity check: N93's step has $\alpha=1$, $c=1/32$ and gives $\beta^*\le2$.)

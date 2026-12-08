@@ -1,0 +1,35 @@
+Part 1 (Z4): C(J_p,S_p) vs (3pi/2)e^{2p}
+  p= 3 mu=0.00957301  log C_true=15.400874  log(1/RQ_test)=14.597504  log claimed bound=7.550195  test>=bound: True
+  p= 5 mu=0.00574381  log C_true=27.888702  log(1/RQ_test)=24.951537  log claimed bound=11.550195  test>=bound: True
+  p= 7 mu=0.00410272  log C_true=40.708217  log(1/RQ_test)=35.392708  log claimed bound=15.550195  test>=bound: True
+  p=11 mu=0.00261082  log C_true=65.851137  log(1/RQ_test)=55.500716  log claimed bound=23.550195  test>=bound: True
+  p=13 mu=0.00220916  log C_true=78.12787  log(1/RQ_test)=65.189757  log claimed bound=27.550195  test>=bound: True
+Part 2 (Z5): #eig(T_J) <= mu/4 vs ceil(p/2), mu = 1/(12 pi e p)
+  p= 3: count= 2  ceil(p/2)= 2  ok=True
+  p= 5: count= 4  ceil(p/2)= 3  ok=True
+  p= 7: count= 6  ceil(p/2)= 4  ok=True
+  p=11: count=10  ceil(p/2)= 6  ok=True
+  p=13: count=12  ceil(p/2)= 7  ok=True
+  p=17: count=15  ceil(p/2)= 9  ok=True
+  p=19: count=17  ceil(p/2)=10  ok=True
+  p=23: count=21  ceil(p/2)=12  ok=True
+  p=29: count=27  ceil(p/2)=15  ok=True
+  p=31: count=29  ceil(p/2)=16  ok=True
+Part 3 (Z3): Swiss cheese, ratio mu(E_t)/mu(E)
+  rho=1/9, Q=1152, L=2, M=8, d1=1/64: mu=0.098765 (formula 0.098765); grid unit u=d_L/18
+    t =  1 u (0.056 d_L): ratio = 0.4995
+    t =  2 u (0.111 d_L): ratio = 0.0000
+    t =  3 u (0.167 d_L): ratio = 0.3745
+    t =  5 u (0.278 d_L): ratio = 0.1247
+    t =  9 u (0.500 d_L): ratio = 0.8712
+    t = 18 u (1.000 d_L): ratio = 0.9912
+    lattice t =  1 d_2 (= 0.0009 d_1): ratio = 0.9912
+    lattice t =  4 d_2 (= 0.0035 d_1): ratio = 0.9648
+    lattice t =  8 d_2 (= 0.0069 d_1): ratio = 0.9297
+    lattice t = 12 d_2 (= 0.0104 d_1): ratio = 0.8945
+    lattice t = 16 d_2 (= 0.0139 d_1): ratio = 0.8594
+    lattice t = 18 d_2 (= 0.0156 d_1): ratio = 0.8418
+    lattice t = 24 d_2 (= 0.0208 d_1): ratio = 0.7891
+    lattice t = 36 d_2 (= 0.0312 d_1): ratio = 0.6836
+    lattice t = 72 d_2 (= 0.0625 d_1): ratio = 0.3828
+  rho=1/192 (n L rho = 0.0833 <= 1/(4e) = 0.0920), mu=0.4948: min ratio over 13 shifts t < mu/(4n) = 0.7015

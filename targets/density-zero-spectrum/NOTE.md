@@ -1,4 +1,4 @@
-STATUS (2026-12-08 05:10 UTC, note-writer): §1–§5 locked; §6 ledger initialised (planned claims [to prove]); constructor A in progress.
+STATUS (2026-12-08 05:25 UTC, note-writer / constructor A): §1–§5 locked; §6 ledger updated after constructor A's first full draft (main question [open]).
 
 # density-zero-spectrum — Spectrum of uniform density zero for a function supported on a set of finite measure (N161 / P113-Q1)
 
@@ -153,12 +153,20 @@ question is the existence of one example. Nothing else is ambiguous.
 
 ## 6. Claim ledger
 
+"[proved]" = complete written proof by constructor A; hostile audit and blind reconstruction pending (ROLES.md).
+
 | id | claim | status | pointer |
 |----|-------|--------|---------|
-| L1 | $D^*(Q)=\lim D_Q(R)=\inf_RD_Q(R)$ (Fekete) | [to prove] | constructor_A §1 |
-| L2 | Prop A (Benedicks-type necessary conditions on $Q$: full projections mod every $c$; infinite two-sided fibres for $c<1/|S|$) | [to prove] | constructor_A §2 |
-| L3 | Prop D: Amit–Olevskii's $Q$ (Thm 2) has uniform density zero; approximate version of Q is positive | [to prove] | constructor_A §3 |
-| L4 | Prop C: measure version Q$_{\rm meas}$ positive (Riesz products) | [to prove] | constructor_A §4 |
-| L5 | Theorem B: no indicator with spectrum in $\Lambda+[-W,W]$, $\Lambda\cup(\Lambda+\Lambda)$ $4W$-separated; such $Q$ can have $D^*=0$ | [to prove] | constructor_A §5 |
-| L6 | Prop E: Amit–Olevskii Thm 1 via Zak + Turán–Nazarov, with "lower density $<\varepsilon_0(\sigma)$" | [to prove] | constructor_A §6 |
-| L7 | Main question Q / Q$_{\rm ind}$ | [open] | — |
+| L1 | $D^*(Q)=\lim D_Q(R)=\inf_RD_Q(R)$ (Fekete) | [proved] | constructor_A §1 |
+| L2 | Prop A (Benedicks-type necessary conditions on $Q$: full projections mod every $c$; infinite two-sided fibres for $c|S|<1$; no lattice skeleton with smear $<c/2$) | [proved] (method known) | constructor_A §2 |
+| L3 | Prop D: Amit–Olevskii's $Q$ (Thm 2) has uniform density zero; approximate version of Q is positive | [proved, given their Lemma 5] | constructor_A §3 |
+| L4 | Prop C: measure version Q$_{\rm meas}$ positive (Riesz products); Lemma S (Riesz skeletons: $\Lambda^{(2)}$ $4W$-separated, $D^*(\Lambda+[-W,W])=0$) | [proved, citing Riesz-product singularity] | constructor_A §4 |
+| L5 | Theorem B: no indicator of a set of finite positive measure has spectrum in $\Lambda+[-W,W]$ when $\Lambda\cup(\Lambda+\Lambda)$ is $4W$-separated; such $Q$ can have $D^*=0$ and carry singular measures (Cor B.1) | [proved] (new as far as known) | constructor_A §5 |
+| L6 | Prop E: periodic gap of relative length $\sigma$ and $d_*(Q)<\pi^2\sigma^2/(18\log(3A/\sigma))$ $\Rightarrow F=0$ (implies Amit–Olevskii Thm 1) | [proved] | constructor_A §6 |
+| L7 | Main question Q / Q$_{\rm ind}$ | [open] | constructor_A §9 |
+| L8 | Prop F: indicator on $\mathbb T$ whose spectrum meets a zero-density set of blocks at every scale (per-fibre Zak route cannot work) | [proved] | constructor_A §7.1 |
+| L9 | Doubling lemma for sumsets; norm identity for Riesz-type products over separated skeletons | [proved]; their use as obstructions [heuristic] | constructor_A §7.2–§7.3 |
+| L10 | Uniform Logvinenko–Sereda inequality for separated-skeleton classes | [failed] (false: torus-model concentration [proved], line transfer [heuristic]) | constructor_A §8.2 |
+| L11 | Level-by-level quantitative uncertainty; Bohr lift for general $F$ | [failed] | constructor_A §8.1, §8.3 |
+| L12 | M1 = Q$_{\rm sep}$: general $F$ with spectrum in a separated ($\mathbb Q$-independent) Riesz skeleton | [open] | constructor_A §9 |
+| L13 | M2 (negative-direction lemma for coherent Zak families); M3 = Q$_{<1}$ for indicators | [open] | constructor_A §9 |

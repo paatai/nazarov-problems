@@ -22,3 +22,13 @@ Also a progression-form Remez step for arbitrary E (ledger CB9). Open: general E
 - Blind reconstruction, level 1 (`blind_statements.md`: Z1 = Theorem A with (N93-P), Z2 = Corollaries A1, A3, A4, Z3 = Theorem B9, Z4 = Prop. 2.3,
   Z5 = Prop. 4.1, Z6 = Prop. 6.1): bc-fa4d15ad… → `blind_reconstruction.md`.
 
+## Hostile audit (bc-2a203847…, `audit_hostile.md`), finished 2026-12-07 21:32 PT — recorded by the coordinator
+No fatal error. VALID: Theorem B (N93's periodic estimate, A″ = 5.3·10⁶) and Lemma B0; Theorem A and Corollaries A1–A5 (unconditional); the Swiss-cheese
+Lemmas B6, B7, B8, B10 and Theorem B9; constructor A's Propositions 2.3, 4.1, 6.1 and Lemma 5.1. VALID WITH FIXES: Lemma 2.4, Remark B9a, the progression
+form (CB9), the N93 typo list. 14 required fixes (wording/bookkeeping/consistency): "Sidon" must mean B₂ sets (R = 1) throughout — for Sidon sets in the
+harmonic-analysis sense "β* ≥ 1 on arcs" is false; NOTE is out of date (statements refuted/superseded by Theorem B9); N93 l. 3138–3140 is not wrong (true
+by Bernstein–Walsh; only its justification is incomplete).
+Literature: Theorem B and Lemma B0 are in N93 (not new); the arc bound and β*_arc = 1 are known in a stronger form without the log (Mandelbrojt–Belov–Mikheev);
+Theorem A and the B₂ lower bound partly known; the K-arc and span-N bounds (log K, log N) and the Swiss-cheese theorem appear new; β* < 2 open.
+Status: hostile passed; blind reconstruction (bc-fa4d15ad…) running.
+

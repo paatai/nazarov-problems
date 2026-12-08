@@ -1,0 +1,8 @@
+(i) A=1, W=0.25, k_j=38^j (j=1..4); #Lambda=81; min gap of Lambda u (Lambda+Lambda) = 38.000 (> 4W = 1.0)
+    ell=        38: max window density = 1.316e-02, bound 8W C_J/k_J = 5.263e-02, ok=True
+    ell=       114: max window density = 1.316e-02, bound 8W C_J/k_J = 5.263e-02, ok=True
+    ell=      1444: max window density = 1.039e-03, bound 8W C_J/k_J = 4.155e-03, ok=True
+    ell=      4332: max window density = 1.039e-03, bound 8W C_J/k_J = 4.155e-03, ok=True
+    ell=     54872: max window density = 8.201e-05, bound 8W C_J/k_J = 3.280e-04, ok=True
+    ell=    164616: max window density = 8.201e-05, bound 8W C_J/k_J = 3.280e-04, ok=True
+(ii) int rho = 1.000000000000; kappa = int rho log rho = 0.541574 (quad error 7.6e-09)

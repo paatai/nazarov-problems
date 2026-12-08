@@ -160,7 +160,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - zygmund-exponent (P005-Q4 / N133, optimal exponent β* in the quantitative Zygmund theorem, 1 ≤ β* ≤ 2): constructor A (19:26 PT;
   unaudited): no β* < 2 in general; exponent 2 = 1 + 1 explained; the dimension route fails; exponent 1 (up to logs) for unions of K arcs and
   bounded-span spectra, conditional on (N93-P) inside Nazarov's proof. Constructor B (20:53 PT; unaudited): (N93-P) proved ⇒ Theorem A and
-  Corollaries A1–A5 unconditional; Theorem B9: exponent 1 on periodic Swiss cheese. Hostile (bc-2a203847…), blind (bc-fa4d15ad…): running.
+  Corollaries A1–A5 unconditional; Theorem B9: exponent 1 on periodic Swiss cheese. Hostile (21:32 PT): no fatal error, all main claims
+  VALID (14 wording fixes; "Sidon" = B₂); new AFAWCT: K-arc and span-N bounds, Swiss cheese; arcs known (Mandelbrojt–Belov–Mikheev). Blind
+  (bc-fa4d15ad…): running.
 
 ## Fourteenth wave (launched 16:02 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
 - wat-conjecture (P044-Q1 / N166 + W001-Q10 / N228, the WAT conjecture of Nazarov–Shapiro; k = 0 is Shapiro's question): constructor A

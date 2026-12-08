@@ -1,4 +1,4 @@
-STATUS (2026-12-08 05:40 UTC, constructor A): §0–§5 written (Theorem B with full proof); §6–§9 in progress. Main question still [open].
+STATUS (2026-12-08 05:23 UTC, constructor A): §0–§11 written (first full draft; Theorem B with full proof); self-audit and work on Q$_{\rm sep}$ in progress. Main question still [open].
 
 # density-zero-spectrum — Constructor A
 
@@ -322,4 +322,240 @@ with slices in $PW_W$ and $\int\|\Psi(t,\cdot)\|^2_{L^2(K)}dt=\|F\|^2$, and $F(t
 $\theta_t=(\lambda\mapsto e_\lambda(t))\in K$. But $F=0$ on $S^c$ is a condition on the curve $t\mapsto(t,\theta_t)$, which is
 $dt\,dm$-null, and it does not transfer to $\Psi$. This is the open sub-question **Q$_{\rm sep}$** (§9).
 
+**Corollary B.6 (finitely-valued functions) [proved].** Let $F\in L^2$ vanish off a set of finite measure and take a.e. values in
+a finite set $V\ni0$, $|V|=d\ge2$. Let $\operatorname{spec}F\subset\Lambda+[-W,W]$, where the set
+$\bigcup_{i=1}^{2d-2}i\Lambda$ ($i\Lambda$ = $i$-fold sumset) is $4(d-1)W$-separated. Then $F=0$.
+
+*Proof.* For $v\in V\setminus\{0\}$ let $L_v$ be the Lagrange polynomial with $L_v(v)=1$ and $L_v(w)=0$ for $w\in V\setminus\{v\}$.
+Since $0\in V$, $L_v$ has no constant term, so $1_{\{F=v\}}=L_v(F)=\sum_{i=1}^{d-1}c_iF^i$. Each $F^i$ is in $L^2$ (bounded,
+finite-measure support) with spectrum in $i\Lambda+[-iW,iW]$. Hence $\operatorname{spec}1_{\{F=v\}}\subset\Lambda'+[-W',W']$ with
+$\Lambda'=\bigcup_{i\le d-1}i\Lambda$ and $W'=(d-1)W$. Since $\Lambda'\cup(\Lambda'+\Lambda')\subset\bigcup_{i\le2d-2}i\Lambda$ is
+$4W'$-separated, Theorem B gives $|\{F=v\}|=0$ for every $v\ne0$. ∎
+
+**Corollary B.7 ($|F|$ finitely valued, e.g. unimodular on $S$) [proved].** Let $F\in L^2$ vanish off a set of finite measure
+with $|F|^2$ taking finitely many values, $r+1$ of them including $0$ ($r\ge1$), and $\operatorname{spec}F\subset\Lambda+[-W,W]$.
+If $\bigcup_{i=1}^{2r}i(\Lambda-\Lambda)$ is $8rW$-separated, then $F=0$.
+
+*Proof.* $|F|^2=F\overline F$ has spectrum in $\overline{Q-Q}\subset(\Lambda-\Lambda)+[-2W,2W]$. Apply Corollary B.6 to $|F|^2$
+($d=r+1$, skeleton $\Lambda-\Lambda$, smear $2W$). ∎
+
+For Riesz skeletons, $\bigcup_{i\le n}i\Lambda$ and $\bigcup_{i\le n}i(\Lambda-\Lambda)$ lie in
+$\Lambda^{(2n)}=\{\sum m_jk_j:|m_j|\le2nA_j\}$, whose distinct points differ by more than $k_{j_0}-4nr_{j_0}$
+($j_0$ the top index of the difference). So the hypotheses hold when $k_J>4n\,r_J+\rho$ for all $J$, with $\rho$ the required
+separation. This is compatible with (S2), so Corollaries B.6–B.7 also come with $D^*=0$ skeletons.
+
+**Remark B.8 (dimension).** Theorem B and Corollaries B.6–B.7 hold verbatim in $\mathbb R^d$ (pieces band-limited to a cube of
+side $2W$, separation in any norm, same proof; a continuous $\{0,1\}$-valued $L^2$ function on $\mathbb R^d$ is $0$).
+
+**Remark B.5 (the support-level condition is weaker) [proved].** For any indicator example, $\widehat F=\widehat F*\widehat F$
+gives $\{\widehat F\ne0\}\subset Q+Q$, so $Q\subset\overline{Q+Q}$ (and $Q\subset\overline{nQ}$ for all $n$). Riesz skeletons
+with $0\in\Lambda$ satisfy this (as $\Lambda\subset\Lambda+\Lambda$). So Theorem B uses the *values* of $\widehat F$ (the
+convolution identity of Step 2), not only supports.
+
 ---------------------------------------------------------------------------------------------------------------------------------
+
+## §6. Periodic gaps: a Turán–Nazarov proof of Amit–Olevskii Theorem 1 with lower density (L6)
+
+**Proposition E [proved; probably new but minor].** Let $F$ be an example. Suppose $S$ has a periodic gap: there are $p>0$ and
+an interval $J$ with $(J+p\mathbb Z)\cap S=\emptyset$; put $\sigma=|J|/p$. If
+$$d_*(Q)<\varepsilon_E(\sigma):=\frac{\pi^2\sigma^2}{18\log(3A/\sigma)}\qquad(A\ge1\text{ the constant of (C3)}),$$
+then $F=0$. In particular Amit–Olevskii Theorem 1 (density zero, i.e. $\lim_R|Q\cap(-R,R)|/2R=0$) follows, without
+Beurling–Malliavin or Olevskii–Ulanovskii, and only the *lower* centred density is needed.
+
+*Proof.*
+1. If $\sigma\ge1$ then $S$ is null. Let $\sigma<1$. Replacing $F$ by $F(p\,\cdot+x_0)$ (support $(S-x_0)/p$, spectrum $pQ$,
+   $d_*$ unchanged; translation only multiplies $\widehat F$ by a unimodular factor) we may assume $p=1$ and $J=[0,\sigma]$.
+2. By Lemma 2.1 (period $1$), each $g_\alpha$ vanishes on $J+\mathbb Z$ and has spectrum in $K(\alpha)=\{k:\alpha+k\in Q\}$.
+3. Kernel: $\Phi_N(x)=c_N\cos^{2N}(\pi x)$ with $c_N=4^N/\binom{2N}N\le2\sqrt N$. It is $1$-periodic, $\Phi_N\ge0$,
+   $\int_0^1\Phi_N=1$, its spectrum lies in $[-N,N]$, and $\Phi_N$ is an approximate identity. For $\|x\|\ge d$ ($\|\cdot\|$ =
+   distance to $\mathbb Z$, $d\le1/2$): $\cos^{2N}(\pi x)\le\cos^{2N}(\pi d)\le e^{-\pi^2d^2N}$, using $\log\cos y\le-y^2/2$ on
+   $[0,\pi/2)$.
+4. Fix $\alpha$ with $g_\alpha\ne0$ and let $p_N=g_\alpha*\Phi_N$. It is a trigonometric polynomial with frequencies in
+   $K(\alpha)\cap[-N,N]$; let $n_N\le\#(K(\alpha)\cap[-N,N])$ be the number of its terms.
+5. Upper bound on $J'=[\sigma/3,2\sigma/3]$: for $x\in J'$ and $y\notin J+\mathbb Z$ we have $\|x-y\|\ge\sigma/3$, so
+   $|p_N(x)|=|\int_{\mathbb T\setminus J}g_\alpha(y)\Phi_N(x-y)dy|\le2\sqrt N\,e^{-\pi^2\sigma^2N/9}\|g_\alpha\|_1$.
+6. Turán–Nazarov (C3) with $I=[0,1]$, $E=J'$: $\sup|p_N|\le(3A/\sigma)^{n_N-1}\sup_{J'}|p_N|$.
+7. Lower bound: $\|p_N-g_\alpha\|_1\to0$, so $\sup|p_N|\ge\|p_N\|_1\ge\|g_\alpha\|_1/2$ for $N\ge N_0(\alpha)$ (in particular
+   $n_N\ge1$). Combining 5–7: $n_N\log(3A/\sigma)\ge\pi^2\sigma^2N/9-\log(4\sqrt N)$, hence
+   $\liminf_N\#(K(\alpha)\cap[-N,N])/N\ge2\varepsilon_E(\sigma)$.
+8. Averaging: $\int_0^1\#(K(\alpha)\cap[-N,N])\,d\alpha=\sum_{|k|\le N}|Q\cap[k,k+1)|=|Q\cap[-N,N+1)|$. With
+   $a(R)=|Q\cap(-R,R)|/2R$ we have $a(N+1)\le a(R)+1/(N+1)$ for $R\in[N,N+1]$, so
+   $\liminf_N|Q\cap[-N,N+1)|/N\le2\liminf_Na(N+1)\le2d_*(Q)$.
+9. Let $B=\{\alpha\in[0,1):g_\alpha\ne0\}$ (measurable by Tonelli). By Fatou and steps 7–8, $2\varepsilon_E(\sigma)|B|\le2d_*(Q)$.
+   If $d_*(Q)<\varepsilon_E(\sigma)$ then $|B|<1$, so $g_\alpha=0$ on a set of positive measure, and $F=0$ by Lemma 2.2. ∎
+
+*Remarks.* (1) Replacing step 6 by Beurling–Malliavin on dyadic blocks (as Amit–Olevskii do) should give a threshold linear in
+$\sigma$; not written. (2) The proof breaks down exactly when $[0,p)\setminus\operatorname{proj}_pS$ has no interior: step 5
+needs a whole interval on which $g_\alpha$ vanishes. This is the case for every example of Q (by Amit–Olevskii Theorem 1 or
+Prop E), so the remaining difficulty is a circle uniqueness problem on sets without interior; §7.1 shows the per-fibre version of
+that problem is false.
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+## §7. Obstructions
+
+### 7.1 Single Zak fibres: averaged sparsity does not give uniqueness
+
+In the Zak reduction (period $1$, $|S|<1$ after dilation), each $g_\alpha$ vanishes on $E=[0,1)\setminus\operatorname{proj}_1S$,
+$|E|\ge1-|S|$, with spectrum in $K(\alpha)$. Uniform density zero of $Q$ gives, for every block $I=\{k_0,\dots,k_0+R-1\}$,
+$\int_0^1\#(K(\alpha)\cap I)\,d\alpha=|Q\cap[k_0,k_0+R)|\le R\,D_Q(R/2)$, uniformly in $k_0$. So most blocks are sparse for most
+$\alpha$, but a single $K(\alpha)$ can contain arbitrarily long intervals (thin lattice-aligned pieces of $Q$ that sweep all
+$\alpha$ have $D^*=0$). The strongest per-fibre information of this kind is "the blocks meeting $K(\alpha)$ have density zero at
+every scale". It is not enough:
+
+**Proposition F [proved].** There is $A\subset\mathbb T=\mathbb R/\mathbb Z$ with $|A|=1/4$ whose spectrum $K\subset\mathbb Z$
+satisfies, for every $R\in\mathbb N$: $\#\{j:|j|\le X,\ K\cap[jR,(j+1)R)\ne\emptyset\}=o(X)$ as $X\to\infty$.
+
+*Proof (the Nazarov–Olevskii construction on $\mathbb T$ with integer frequencies).*
+1. $F_0(x)=(1+\cos2\pi x)/4\in[0,\tfrac12]$, $q_0=1$. Recursively $k_n=4nq_{n-1}+1$, $q_n=k_n+2q_{n-1}$,
+   $G_n=F_{n-1}(1-F_{n-1})\cos2\pi k_nx$, $F_n=F_{n-1}+G_n$.
+2. Induction: $0\le F_n\le1$ (as $x+x(1-x)c\in[0,1]$ for $x\in[0,1]$, $|c|\le1$) and $\operatorname{spec}F_n\subset[-q_n,q_n]$.
+3. Since $k_n>4q_{n-1}$: $\int G_n=0$ (spectrum of $F_{n-1}(1-F_{n-1})$ in $[-2q_{n-1},2q_{n-1}]$), $\int F_{n-1}G_n=0$ (degree
+   $3$, $[-3q_{n-1},3q_{n-1}]$), $\int G_n^2=\frac12\int F_{n-1}^2(1-F_{n-1})^2$ (degree $4$, $2k_n>4q_{n-1}$). The pieces
+   $\operatorname{spec}G_n\subset\pm k_n+[-2q_{n-1},2q_{n-1}]$ are disjoint from $[-q_{n-1},q_{n-1}]\supset\operatorname{spec}F_{n-1}$,
+   so $F_0,G_1,G_2,\dots$ are orthogonal.
+4. $I_n=\int F_n(1-F_n)=I_{n-1}-\int G_n^2\ge0$, so $\sum_n\int F_{n-1}^2(1-F_{n-1})^2\le2I_0$. Hence $F_n\to F$ in $L^2$,
+   $\int F^2(1-F)^2=0$ (Fatou along an a.e. subsequence), $F\in\{0,1\}$ a.e., and $\int F=\int F_0=1/4$. So $F=1_A$, $|A|=1/4$.
+5. $K\subset[-1,1]\cup\bigcup_n\pm(k_n+[-2q_{n-1},2q_{n-1}])$. Blocks of length $R$ meeting $K$ inside $[-XR,(X+1)R)$ number
+   at most $2+\sum_{n\le n(X)}2(4q_{n-1}/R+2)$, where $n(X)=\max\{n:k_n-2q_{n-1}<(X+1)R\}$, so $X+1>k_{n(X)}/(2R)$ and
+   $n(X)=O(\log X)$. As $q_n\ge4q_{n-1}$, $\sum_{n\le N}q_{n-1}\le\frac43q_{N-1}$. Hence the count over $2X+1$ is
+   $\le O(\log X/X)+\frac{64}3\,q_{n(X)-1}/k_{n(X)}=O(\log X/X)+O(1/n(X))\to0$. ∎
+
+So a negative answer cannot come from a circle uniqueness theorem applied to one fibre at a time with block statistics. It must
+use the coherence of the family $(g_\alpha)$ (as Lemma 2.2 does) or finer properties of $Q$.
+
+### 7.2 Doubling (NO-type iterations) [heuristic, with a trivial rigorous core]
+
+**Lemma 7.2 [proved].** If $x_0,x_1\in X$ and $x_i+[-W,W]\subset X$, then the $m$-fold sumset $mX$ contains
+$\{(m-i)x_0+ix_1:0\le i\le m\}+[-mW,mW]$, which contains an interval of length $\ge2mW$. In particular any set that contains
+$mX$ for infinitely many $m$ has $D^*=1$.
+
+For $F_n=F_{n-1}+F_{n-1}(1-F_{n-1})c_n$ (any multipliers $c_n$), the natural bound for $\operatorname{spec}F_n$ contains
+$2^{n-j}$-fold sumsets of $\operatorname{spec}F_j\supset[-W,W]$, so by Lemma 7.2 it contains intervals of length
+$\ge2^{n-j+1}W$. This bounds the true spectrum only from above, so it is an obstruction to the *bookkeeping*, not a theorem.
+Every polynomial $P$ with $P(0)=P(1)=0$ has degree $\ge2$, so the smear at least doubles at every step in any scheme of this kind.
+
+### 7.3 Feedback and products [heuristic, with a rigorous norm identity]
+
+- *Feedback principle.* In the martingale reading of NO (NOTE K3) the step $x_{n-1}(1-x_{n-1})\cos k_nt$ must see the exact
+  current value $x_{n-1}=F_{n-1}(t)$ for the walk to be absorbed at $\{0,1\}$. Replacing $F_{n-1}(1-F_{n-1})$ by a band-limited
+  approximation (fixed smear) amounts to conditioning on slow variables only; the increments then no longer vanish at $0$
+  and $1$, and the walk is not absorbed. So exactness seems to need multiplication by functions of the full current state,
+  i.e. sumsets of the full previous spectrum (§7.2). Theorem B is a rigorous instance for indicators.
+- *Products.* **Norm identity [proved].** Let $k_j$ satisfy (S1) with $A_j=1$ and with $W$ replaced by
+  $W'=W_0+\sum_jW_j<\infty$. Let $F_0\in PW_{W_0}$ and $a_j\in PW_{W_j}$ be real, with $\|a_j\|_\infty\le1$, and
+  $F_J=F_0\prod_{j\le J}(1+a_j\cos2\pi k_jt)$. Then
+  $\|F_J\|_2^2=\int F_0(t)^2\prod_{j\le J}(1+a_j(t)^2/2)\,dt$.
+  *Proof:* expand $\prod(1+a_j\cos\theta_j)^2=\prod(1+\frac{a_j^2}2+2a_j\cos\theta_j+\frac{a_j^2}2\cos2\theta_j)$. Every
+  non-constant term is $e_{\pm m\cdot k}$ with $m\in\{-2,\dots,2\}^J\setminus\{0\}$ times a function with spectrum in
+  $[-2W',2W']$, and $|m\cdot k|\ge k_{j_0}-2r_{j_0}>4W'$ ($j_0$ the top index), so it integrates to $0$. ∎
+  Hence $\sup_J\|F_J\|<\infty$ forces $\sum_ja_j(t)^2<\infty$ for a.e. $t$ (as $F_0\ne0$ a.e.). Where $\sum a_j^2<\infty$
+  the product should converge to a nonzero limit [heuristic: needs a.e. convergence of lacunary products with variable
+  coefficients]. So multiplicative constructions over separated skeletons should not vanish on sets of positive measure, the
+  $L^2$ face of the Kakutani dichotomy behind Prop C.
+
+### 7.4 The lifted picture: exact zeros are impossible in the lift, small values are not
+
+**Lemma 7.4 (tail lemma) [proved].** Let $\Psi\in L^2(\mathbb T^{\mathbb N})$ (product Haar measure) have Fourier support in
+$\{m\in\mathbb Z^{(\mathbb N)}:|m_j|\le A_j\ \forall j\}$ (bounded degree in each coordinate). If $\Psi=0$ on a set of positive
+measure, then $\Psi=0$ a.e.
+
+*Proof.*
+1. Fix $J$ and write $\theta=(\theta_{\le J},\theta_{>J})$. For a.e. $\theta_{>J}$, the section
+   $\theta_{\le J}\mapsto\Psi(\theta_{\le J},\theta_{>J})$ is a trigonometric polynomial in $J$ variables (its coefficients
+   are the $L^2(\mathbb T^{>J})$-functions $\sum_{m_{>J}}\widehat\Psi(m)e^{2\pi im_{>J}\cdot\theta_{>J}}$, evaluated at a
+   point, a.e. finite).
+2. A trigonometric polynomial in finitely many variables that vanishes on a set of positive measure is $0$ (it is real-analytic).
+3. Let $Z=\{\Psi=0\}$. By 1–2 and Fubini, for a.e. $\theta_{>J}$ the section of $Z$ is either null or everything. So $Z$
+   coincides up to a null set with $\mathbb T^J\times B_J$ for some $B_J$. This holds for every $J$, so $Z$ is a tail event mod
+   null sets, and $m(Z)\in\{0,1\}$ by Kolmogorov's 0–1 law. ∎
+
+For Riesz skeletons with $\mathbb Q$-independent $k_j$ we have $K=\mathbb T^{\mathbb N}$, and every slice $\Psi(t,\cdot)$ of the
+lift of any $F$ (spectrum in $\Lambda+[-W,W]$) satisfies Lemma 7.4. So in the lift nothing vanishes on positive measure. (For
+indicators this reproves Theorem B for such skeletons without Step 4: $\Phi_t\in\{0,1\}$ a.e. is then a.e. constant, so
+$\Phi_t=a_0(t)\in\{0,1\}$ for every $t$, and $a_0\in PW_W$ forces $a_0=0$.) But
+$F(t)=\Psi(t,\theta_t)$ is evaluated along the curve $\theta_t=(k_jt)_j$, which is equidistributed in the fast coordinates.
+Equidistribution only compares $|\{t\in I:|F(t)|<\varepsilon\}|$ with $m\{|\Psi(t_0,\cdot)|<\varepsilon\}$. By §8.2 the latter
+can be close to $1$ for bounded-degree functions. So the passage "no exact zeros in the lift $\Rightarrow$ no exact zeros on
+the curve" is exactly the missing step in Q$_{\rm sep}$ [open].
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+## §8. Failed routes (recorded so they are not retried)
+
+- **8.1 Level-by-level quantitative uncertainty [failed].** For spectra in a skeleton, split $F=F_{\le J}+F_{>J}$ by levels.
+  $F_{\le J}$ has spectrum in $[-r_{J+1}-W,r_{J+1}+W]$ and $\|F_{\le J}\|_{L^2(S^c)}\le\tau_J:=\|F_{>J}\|_2$. Nazarov's
+  inequality (NOTE K1) gives only $\|F_{\le J}\|^2\le Ce^{C|S|(r_{J+1}+W)}\tau_J^2$, i.e. the known lower bound
+  $\|\widehat F\|^2_{L^2(|\xi|>\rho)}\ge C^{-1}e^{-2C|S|\rho}\|F\|^2$. That is a rate condition on the tails, not a contradiction.
+  The variant "freeze slow variables on windows, Turán in the fast phases, Kovrijkine in $t$" loses the same factor
+  $e^{C|S|r_J}$ against $\tau_J$.
+- **8.2 Uniform Logvinenko–Sereda for skeleton classes [failed].** A bound $\|F\|_2\le C(W,M)\|F\|_{L^2(E^c)}$ for all $F$ with
+  spectrum in a fixed separated skeleton and all $|E|\le M$ would settle Q$_{\rm sep}$ negatively, but it is false because
+  Riesz products concentrate. *Torus model [proved]:* with $\rho(\theta)=\frac23(1+\cos2\pi\theta)^2$ (a probability density on
+  $\mathbb T$) and $\kappa=\int\rho\log\rho>0$, the function $\prod_{j\le J}(1+\cos2\pi\theta_j)$ on $\mathbb T^J$ carries a
+  fraction $1-o(1)$ of its $L^2$ mass on a set of Haar measure $\le e^{-\kappa J/2}$. (The log-density $\sum_j\log\rho(\theta_j)$
+  is an i.i.d. sum with mean $\kappa$ under $\prod\rho(\theta_j)d\theta_j$; apply the weak law of large numbers, and
+  $\operatorname{Haar}(\{\sum\log\rho\ge\kappa J/2\})\le e^{-\kappa J/2}$.) Numerically $\kappa\approx0.5416$ (code_A).
+  *Transfer to the line [heuristic]:* $F_J(t)=\varphi(t/L)\prod_{j\le J}(1+\cos2\pi k_jt)$ with $L=Me^{\kappa J/2}$ and
+  equidistribution of $(k_1t,\dots,k_Jt)$ on windows gives mass fraction $\to1$ on sets of measure $\approx M$. This is the
+  skeleton analogue of Prop D.
+- **8.3 Bohr lift for general $F$ [failed].** See Remark B.4: the support condition lives on a null curve of $\mathbb R\times K$.
+  Also tried: products $F\overline{F(\cdot+s)}$ and $|F|^2$ (their spectra lie in the separated set $\Lambda^{(2)}+[-2W,2W]$),
+  but nonnegativity and support conditions for these lift to nothing usable.
+- **8.4 One fibre at a time [failed].** Prop F.
+- **8.5 Positive direction: multi-frequency NO multipliers, smoothed feedback, products [failed].** §7.2–§7.3; and Riesz-type
+  indicators are excluded by Theorem B.
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+## §9. Smallest missing lemmas and open sub-questions
+
+- **M1 = Q$_{\rm sep}$ [open].** Let $\Lambda=\{\sum_jm_jk_j:m_j\in\{-1,0,1\}\}$ with $k_j$ linearly independent over
+  $\mathbb Q$ and (S1)–(S2) for some $W>0$. Is there $F\in L^2\setminus\{0\}$, vanishing off a set of finite measure, with
+  $\operatorname{spec}F\subset\Lambda+[-W,W]$?
+  - "Yes" answers Q positively (Lemma S gives $D^*=0$).
+  - "No" for all $4W$-separated $\Lambda\cup(\Lambda+\Lambda)$ would extend Theorem B to all $F$ and exclude every Riesz-type
+    construction.
+  - Evidence for "no": Theorem B; the norm identity and the Kakutani picture (§7.3); the feedback principle.
+  - Why it is hard: no quantitative route (§8.2), and the lift loses the support condition (Remark B.4).
+  - Integer $k_j$ (lattice skeletons) are already excluded by Corollary A.3. The $\mathbb Q$-independent case is the first
+    genuinely open one.
+- **M2 (negative direction, general $Q$) [open].** A uniqueness theorem for the coherent Zak family $(g_\alpha)$: for a.e. $t$,
+  $\alpha\mapsto g_\alpha(t)$ is a short trigonometric polynomial (Lemma 2.2); each $g_\alpha$ vanishes on the fixed set
+  $E=[0,1)\setminus\operatorname{proj}_1S$, which has positive measure and, by Prop E, no periodic structure that Turán could
+  use. Prop F rules out per-fibre statements. No one-variable reduction is known. I could not isolate a smaller lemma that
+  is both plausible and sufficient.
+- **M3 (positive direction for indicators) [open].** An exact $\{0,1\}$ mechanism whose spectral cost does not compound. By
+  Theorem B and Corollary A.3 its skeleton must be non-lattice and must have near-coincidences
+  $\lambda_1+\lambda_2\approx\lambda_3$ at every scale. The weakest open case is **Q$_{<1}$ for indicators**: is there $S$ with
+  $0<|S|<\infty$ and $D^*(\operatorname{spec}1_S)<1$? All known examples have $D^*=1$.
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+## §10. Numerics (evidence only; code in `code_A/`)
+
+See `code_A/checks.py` and its output `code_A/checks_out.txt`: (i) a brute-force check of the bound of Lemma S(b) for a finite
+Riesz skeleton; (ii) the value of $\kappa$ in §8.2. These are sanity checks only and support no claim beyond them.
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+## §11. Claim list
+
+| id | claim | tag |
+|----|-------|-----|
+| 1.1 | Fekete: $D^*=\lim=\inf$ | [proved] |
+| 2.2 | Lemma A0 (trigonometric polynomials in $\alpha$) | [proved] |
+| A | (A1) full projections mod every $c$; (A2) two-sided infinite fibres for $c|S|<1$; Cor A.3 | [proved] (method known) |
+| D | Amit–Olevskii's $Q$ has $D^*=0$; approximate Q holds | [proved, given their Lemma 5] |
+| S | Riesz skeleton separation and $D^*(\Lambda+[-W,W])=0$ | [proved] |
+| C | measure version Q$_{\rm meas}$ | [proved, citing (C5)] |
+| B | Theorem B and Cor B.1, B.2; Remark B.5 | [proved] (new as far as I know) |
+| E | Prop E (lower density $<\varepsilon_E(\sigma)$ + periodic gap $\Rightarrow F=0$) | [proved] |
+| F | Prop F (block-sparse spectrum, indicator on $\mathbb T$) | [proved] |
+| 7.2 | doubling of NO-type bookkeeping | [proved] (Lemma 7.2) / [heuristic] (application) |
+| 7.3 | norm identity for products | [proved]; nonvanishing of limits [heuristic] |
+| 8.2 | torus-model concentration | [proved]; line transfer [heuristic]; $\kappa\approx0.5416$ [numerical] |
+| 8.1, 8.3–8.5 | routes | [failed] |
+| M1 | Q$_{\rm sep}$ | [open] |
+| M2, M3 | negative-direction lemma; Q$_{<1}$ for indicators | [open] |
+| Q | main question | [open] |

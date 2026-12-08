@@ -552,3 +552,4 @@
 - 2026-12-07 21:03 PT — sat-composition paper audit 2: PASS WITH FIXES (no mathematical error or gap; wording and credit fixes). Revision 1 delegated to the paper writer (both audits merged).
 - 2026-12-07 21:13 PT — sat-composition paper revision 1 (all required fixes of both audits; 13 pp.). Sent to both auditors for confirmation.
 - 2026-12-07 21:19 PT — sat-composition paper FINAL (paper 66; both paper auditors PASS on revision 1; 13 pp.; "Strongly asymptotically Toeplitz composition operators"). README links it as final.
+- 2026-12-07 21:32 PT — zygmund-exponent hostile audit: no fatal error; all main claims valid (14 wording/bookkeeping fixes); new as far as we can tell: the K-arc and bounded-span bounds and the Swiss-cheese theorem (the arc case is known in stronger form). Blind reconstruction pending.

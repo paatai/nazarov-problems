@@ -1,4 +1,5 @@
-STATUS (2026-12-08 05:40 UTC): constructor A, pass 1 in progress. §§0–3 written (setup, lower bounds, Theorem A). §§4–7 next.
+STATUS (2026-12-08 05:40 UTC): constructor A, pass 1. §§0–7 written (setup, lower bounds, Theorems A–D, missing lemma (L\*),
+failed routes). Next: self-check of §§5–6, numerics in `code_A/` (evidence only), ledger in `NOTE.md` §6.
 
 # Constructor A — semi-one-sided uniqueness without the logarithm (P005-Q5, N134)
 
@@ -18,7 +19,7 @@ Nothing here is "proved" in the protocol sense until audited and blind-reconstru
 | 2.3 | Lemma 2.5 of the source is sharp for $n=1$: the factor $1+\log\frac1G$ cannot be replaced by a constant | [proved] |
 | 3.1 | **Theorem A** (near case): if $\liminf_{a,\Lambda\to\infty}e^{Ca\Lambda}\bigl(\Phi_a^2+\int_{-\infty}^{-\Lambda}|\hat f|^2\bigr)=0$ with $C>48\log2$, then $f\equiv0$. In particular Q5 holds (log-free) when $\lvert\hat f\rvert$ has a decreasing majorant on $\mathbb R_-$ | [proved] |
 | 4.2 | **Theorem B**: the logarithm is charged only to the part of $\Sigma$ beyond the near window; log-free if that part has measure $O(b/\log ab)$; recovers Theorem 2.4 with $64+\varepsilon$ | [proved] |
-| 5.1 | **Lemma C** (new, one-shot Euler operator): an $H^2$ function small on half the circle, with $d$ head terms at distance $\ge\eta N$ below the target position $N$, has target coefficient $\le C\rho^{1/4}(33/\eta)^d$ — no logarithm | [proved] |
+| 5.1 | **Lemma C** (new, one-shot Euler operator): an $H^2$ function small on half the circle, with $d$ head terms at distance $\ge\eta N$ below the target position $N$, has target coefficient $\le7\rho^{1/4}(32/\eta)^d$ — no logarithm | [proved] |
 | 5.3 | **Theorem C**: Q5-type uniqueness, log-free, when the far part of $\Sigma$ lies in one $\eta$-scale $[-T,-\eta T]$ | [proved] |
 | 6.1 | **Theorem D**: far part in $q$ occupied $\eta$-adic scales: loss $(Cq/\eta)^{Cab}$; gives $e^{Cab\log\log ab}$ when $\Sigma\subset[-(ab)^K,0)$ | [proved-sketch] |
 | 6.2 | Missing lemma (L\*) ($C^n$ instead of $n^n$ in Lemma 2.5, smallness form) ⇒ Q5 | [proved] (reduction); (L\*) itself [open] |
@@ -150,5 +151,270 @@ $C>48\kappa\log2$.
 
 Remarks. (1) Optimizing the free parameters (the measure $1-\vartheta_0$ of $F$ via $\varepsilon=\vartheta_0/(2a)$, and the radius
 $r$ in Lemma 1.3) gives the condition $C>4\log(1/r)(1+r)/(\vartheta_0(1-\vartheta_0)(1-r))$, whose infimum is $32$
-($\vartheta_0=\frac12$, $r\to1$); the gap to the Gaussian threshold $\pi$ is a factor $\approx10$. (2) Nothing about the
-structure of $E$ is used; only $|F|\ge\frac12$.
+($\vartheta_0=\frac12$, $r\to1$); the gap to the Gaussian threshold $\pi$ is a factor $\approx10$ (this remark is a
+computation only, [proved-sketch]). (2) Nothing about the structure of $E$ is used; only $|F|\ge\frac12$.
+
+## 4. Theorem B: the logarithm is paid only for the far part of $\Sigma$
+
+**Lemma 4.0 (Nazarov's step; source lines 2412–2504) [proved there; rechecked].** Let $h\in H^2$, $\|h\|_2\le1$, $G(h)\le G\le1$,
+$N\ge1$, $r^2=\frac{N-1}{N+1}$ and $\Phi_rh:=(1-r^2)(h')_r$. Then (i) $\|\Phi_rh\|_2\le\|h\|_2$; (ii) the coefficient of
+$z^{k-1}$ in $\Phi_rh$ is $\mu_k\hat h(k)$, $\mu_k=k(1-r^2)r^{k-1}$, and $\mu_N\ge2/e$; (iii)
+$G(\Phi_rh)\le G':=\min\{1,2(1+\log\frac1G)G\}$.
+*Proof (check).* (i) $\Phi_rh(z)=\int_{\mathbb T}\frac{(1-r^2)\zeta}{(\zeta-rz)^2}h(\zeta)dm(\zeta)$ and the modulus of the kernel is
+the Poisson kernel at $rz$. Also $\int\frac{(1-r^2)\zeta}{(\zeta-rz)^2}\bar\zeta^{\,j}dm=0$ for $j\ge0$ (expand
+$(1-r^2)\sum_k(k+1)(rz)^k\zeta^{-k-1}$), so $\Phi_r\psi=2\Phi_r[\mathrm{Re}\,\psi]$ (kernel applied to $\mathrm{Re}\,\psi$) and
+$\|\Phi_r\psi\|_1\le2\|\mathrm{Re}\,\psi\|_1$ for analytic $\psi$. (ii) With $t=\frac2{N+1}\in(0,1]$:
+$\log\mu_N=\log(1-\frac t2)+(\frac1t-1)\log(1-t)=-1+\sum_{j\ge2}t^j\bigl(\frac1{j(j+1)}-\frac1{j2^j}\bigr)\ge-1$ (the $j=1$
+coefficient vanishes, the others are $\ge0$ as $2^j\ge j+1$; $N=1$ gives $\mu_1=1$). (iii) Choose $\beta\in[0,1]$ with
+$\int\log\max(|h|,\beta)=\log G$, $\phi_1=\log\max(|h|,\beta)$ on $\mathbb T$, $\phi$ its Herglotz extension ($\mathrm{Im}\,\phi(0)=0$),
+$u=he^{-\phi}$, $\|u\|_\infty\le1$. Then $\Phi_rh=(\Phi_ru+(\Phi_r\phi)u_r)e^{\phi_r}$, $G(e^{\phi_r})=e^{\phi_1(0)}=G$, and
+$G(\Phi_ru+(\Phi_r\phi)u_r)\le1+2\|\phi_1\|_1\le1+2(\log\frac1G+\frac1e)<2(1+\log\frac1G)$, using
+$\int\phi_1^+=\int\log^+|h|\le\frac1{2e}$. Also $G(\Phi_rh)\le\|\Phi_rh\|_2\le1$. ∎
+
+**Lemma 4.1 (block form of Lemma 2.5) [proved].** Let $h\in H^2$, $\|h\|_2\le1$, $G(h)\le G\le1$, and
+$h=\sum_{j=1}^sa_jz^{k_j}+z^KB$ with $0\le k_1<\dots<k_s<K$, $B\in H^2$. Then for every $L\ge0$
+$$|\hat B(L)|\le\bigl(\tfrac e2\bigr)^s\,2^L\,e^{4/(3e)}\Bigl(2^s\bigl(1+\log\tfrac1G\bigr)^sG\Bigr)^{1/3}.$$
+*Proof.* Induction on $s$. $s=0$: $B=z^{-K}h\in H^2$, $\|B\|\le1$, $G(B)=G(h)$; Lemma 1.3(ii) applied to $B$. Step: divide by
+$z^{k_1}$ (norm, $G$ and the structure are unchanged; rename $k_j-k_1\to k_j$, $K-k_1\to K$), so $k_1=0$; apply Lemma 4.0 with
+$N=K+L$, the current position of the target. $g=\Phi_rh$ has $\|g\|\le1$, $G(g)\le G'$, and $g=\sum_{j\ge2}\mu_{k_j}a_jz^{k_j-1}+z^{K-1}B_1$ with
+$\hat B_1(l)=\mu_{K+l}\hat B(l)$; the constant term $a_1$ is killed. By induction,
+$\mu_{K+L}|\hat B(L)|=|\hat B_1(L)|\le(\frac e2)^{s-1}2^Le^{4/(3e)}(2^{s-1}(1+\log\frac1{G'})^{s-1}G')^{1/3}$, and
+$G\le G'\le2(1+\log\frac1G)G$ gives $1+\log\frac1{G'}\le1+\log\frac1G$. Divide by $\mu_{K+L}\ge\frac2e$. ∎
+(The point compared with Lemma 2.5: the block $z^KB$ costs only $2^L$, however long it is and however far it sits above the head.)
+
+**Proposition 4.2 [proved].** Let $\|f\|=1$, $|E|\le a$, $\Lambda\ge0$, $\Sigma_{\rm far}\subset(-\infty,-\Lambda)$ measurable,
+$\delta:=\delta_E+\int_{(-\infty,-\Lambda)\setminus\Sigma_{\rm far}}|\hat f|^2\le\frac1{20}$. Then
+$$|\hat f_E(0)|\le12\sqrt a\,2^{4a\Lambda}\,\delta^{1/12}\Bigl[\tfrac e2\bigl(2+\tfrac12\log\tfrac1\delta\bigr)^{1/3}\Bigr]^{16a|\Sigma_{\rm far}|}.$$
+*Proof.* Periodize, $L=\lfloor4a\Lambda\rfloor$, $M_{\rm far}=\{m\le-L-1:\ m\omega\in\Sigma_{\rm far}\}$,
+$M_{\rm sm}=\{m\le-L-1\}\setminus M_{\rm far}$; for $m\in M_{\rm sm}$, $m\omega\in S:=(-\infty,-\Lambda)\setminus\Sigma_{\rm far}$.
+By Lemma 1.1(c),(d),(e) and (1.0) each of the events $\|g\|^2\le9.6$, $\sum_{M_{\rm sm}}|\hat g(m)|^2\le16\delta$,
+$s:=\#M_{\rm far}\le16a|\Sigma_{\rm far}|$ fails with probability $\le\frac14$; fix $v$ for which all hold. Let
+$p=\sum_{m\ge-L}\hat g(m)e_m+\sum_{m\in M_{\rm far}}\hat g(m)e_m$, $D=\max(\{L\}\cup\{|m|:m\in M_{\rm far}\})$,
+$h=z^Dp/\sqrt{9.6}$. Then $\|h\|\le1$, $\int_F|h|^2\le\rho^2=\frac53\delta$, $G(h)\le G_\delta:=\sqrt2(\frac53)^{1/4}\delta^{1/4}
+<1.62\,\delta^{1/4}\le1$, and $h=\sum_{m\in M_{\rm far}}\frac{\hat g(m)}{\sqrt{9.6}}z^{D+m}+z^{D-L}B$ with head positions
+$D+m\le D-L-1$ and $\hat B(L)=\hat g(0)/\sqrt{9.6}$. Lemma 4.1 with $s$ head terms, $\log\frac1{G_\delta}\le\frac14\log\frac1\delta$,
+and $|\hat f_E(0)|\le2\sqrt a\sqrt{9.6}|\hat B(L)|$ give the claim (numerical factor $2\cdot3.10\cdot1.634\cdot1.62^{1/3}<12$). ∎
+
+**Theorem B [proved].** Let $\Phi$ majorize $|f|$ in distribution on $\mathbb R$. Suppose there are $a_k,b_k\to\infty$,
+$\Sigma_k\subset\mathbb R_-$ with $|\Sigma_k|\le b_k$, and $\Lambda_k\in[0,\kappa b_k]$ with
+$|\Sigma_k\cap(-\infty,-\Lambda_k)|\le\eta\,b_k/\log(a_kb_k)$, such that
+$e^{Ca_kb_k}\bigl(\Phi_{a_k}^2+\int_{\mathbb R_-\setminus\Sigma_k}|\hat f|^2\bigr)\to0$ with $C>48\kappa\log2+64\eta$. Then $f\equiv0$.
+*Proof.* $\delta_k\le\Phi_{a_k}^2+\int_{\mathbb R_-\setminus\Sigma_k}|\hat f|^2$; replace $\delta_k$ by
+$\delta_k'=\delta_k+e^{-2Ca_kb_k}$ (the hypotheses are monotone in $\delta$), so $\log\frac1{\delta_k'}\le2Ca_kb_k$. Then the
+exponent in Proposition 4.2 is at most $4\kappa\log2\,ab+16\eta\frac{ab}{\log ab}\bigl(\log\frac e2+\frac13\log(2+Cab)\bigr)
+=(4\kappa\log2+\frac{16}3\eta+o(1))ab$. Modulation by $\lambda$ (§1) enlarges the near window to $\Lambda+|\lambda|$ and does not
+increase $|\Sigma_{\rm far}|$. Lemma 1.4 with $\vartheta=\frac1{12}$. ∎
+
+**Corollary B.1 (Theorem 2.4 with $64+\varepsilon$) [proved].** Taking $\Lambda=0$, $\Sigma_{\rm far}=\Sigma$: if
+$\liminf e^{Cab\log ab}(\Phi_a^2+\Psi_b^2)=0$ with $C>64$, then $f\equiv0$. (Loss $(\frac{16}3+o(1))ab\log ab$ against gain
+$\frac C{12}ab\log ab$.) This only re-derives the source's theorem with explicit, slightly better constants; the source claims
+$1+\varepsilon$ without proof.
+
+## 5. Lemma C: one far scale is log-free (new mechanism)
+
+Idea. Lemma 2.5 removes head terms one at a time and pays $1+\log\frac1G$ each time (Proposition 2.3 shows this is forced for a
+one-term step in $G$-form). Here a whole group of $d$ head terms is removed **at once** by the Euler-operator polynomial
+$p(\theta)=\prod_j(\theta-k_j)$, which kills $z^{k_j}$ exactly and multiplies $z^N$ by $p(N)$. The conjugated operator
+$e^{-\phi}p(\theta)e^{\phi}$ is controlled in $L^1$ after a dilation $r$ with $N(1-r)\asymp d$, and the only large factor,
+$\prod_j(k_j+O(\lambda+d)N/d)$, is compensated by $p(N)=\prod_j(N-k_j)$ when all $k_j\le(1-\eta)N$.
+
+**Lemma 5.1 [proved].** Let $h\in H^2$, $\|h\|_2\le1$, $F\subset\mathbb T$ with $|F|\ge\frac12$, $\int_F|h|^2\le\rho^2\le1$,
+$\lambda:=\log\frac1\rho$, $0<\eta\le1$, $d\ge1$, and
+$$h=\sum_{j=1}^da_jz^{k_j}+z^{N-L}B,\qquad 0\le k_1<\dots<k_d\le(1-\eta)N,\quad k_d<N-L,\ L\ge0,\ B\in H^2 .$$
+Then, with $A_d(\lambda):=\bigl(e(5.74+4\lambda/d)/\eta\bigr)^d$:
+(i) if $L=0$: $|\hat B(0)|\le2\sqrt3\,\rho^{1/2}A_d(\lambda)\le7\rho^{1/4}(32/\eta)^d$;
+(ii) in general: $|\hat B(L)|\le11.8\cdot2^L\rho^{1/6}A_d(\lambda)\le23.6\cdot2^L\rho^{1/12}(96/\eta)^d$.
+
+*Proof.* **Step 1 (factorization).** $\beta:=\rho$, $\phi_1:=\log\max(|h|,\beta)$ on $\mathbb T$, $\phi$ the Herglotz extension,
+$u:=he^{-\phi}\in H^\infty$, $\|u\|_\infty\le1$. By Lemma 1.2, $G(e^\phi)=e^{\phi_1(0)}\le\sqrt3\rho^{1/2}$. Pointwise
+$|\phi_1|\le\log^+|h|+\lambda$, and $\int(\log^+|h|)^k\le\sup_{x\ge1}\frac{(\log x)^k}{x^2}=(\frac k{2e})^k$, so
+$$\|\phi_1\|_{L^k}\le\lambda+\gamma k,\qquad\gamma=\tfrac1{2e},\qquad k\ge1. \tag{5.1}$$
+**Step 2 (derivative bounds after dilation).** For $0<r<1$, $j\ge1$, $1\le q\le\infty$:
+$$\|(\theta^ju)_r\|_\infty\le j!(1-r)^{-j},\qquad\|(\theta^j\phi)_r\|_{L^q}\le(j-1)!\,2^j(1-r)^{-j}\|\phi_1\|_{L^q}. \tag{5.2}$$
+For $|z|=1$, $w(t)=u(rze^t)$ is analytic and bounded by $1$ for $\mathrm{Re}\,t<\log\frac1r$ and $(\theta^ju)(rz)=w^{(j)}(0)$;
+Cauchy on $|t|<\log\frac1r$ and $\log\frac1r\ge1-r$ give the first bound. For the second, $(\theta\phi)(\varrho z)=
+\int\frac{2\varrho z\zeta}{(\zeta-\varrho z)^2}\phi_1(\zeta)dm(\zeta)$ is a convolution with a kernel of $L^1$-norm
+$\int\frac{2\varrho}{|1-\varrho z|^2}dm=\frac{2\varrho}{1-\varrho^2}$, so $\|(\theta\phi)_\varrho\|_q\le\frac{2\varrho}{1-\varrho^2}\|\phi_1\|_q$.
+Write $(\theta^j\phi)(rz)=\frac{(j-1)!}{2\pi i}\oint_{|t|=R}\frac{(\theta\phi)(rze^t)}{t^j}dt$ with $R=\frac12\log\frac1r$, use
+Minkowski's inequality and rotation invariance ($|rze^t|\le r^{1/2}$), and $\frac{2r^{1/2}}{1-r}\le\frac2{1-r}$,
+$R^{-(j-1)}\le2^{j-1}(1-r)^{-(j-1)}$.
+**Step 3 (conjugated operator).** $\theta$ is a derivation, so $e^{-\phi}\theta^i(e^\phi u)=\sum_{l=0}^i\binom il
+Y_l(\theta\phi,\dots,\theta^l\phi)\,\theta^{i-l}u$ with $Y_l$ the complete Bell polynomial,
+$Y_l(x_1,\dots,x_l)=\sum_\pi\prod_{B\in\pi}x_{|B|}$ (sum over set partitions of $\{1,\dots,l\}$). For a partition with $k$ blocks,
+Hölder with $k$ factors in $L^k$, (5.2) and (5.1) give $\|\prod_B(\theta^{|B|}\phi)_r\|_1\le2^l(1-r)^{-l}\prod_B(|B|-1)!\,
+(\lambda+\gamma k)^k$; $\sum_{|\pi|=k}\prod_B(|B|-1)!=c(l,k)$ (unsigned Stirling numbers of the first kind) and
+$\sum_kc(l,k)x^k=x(x+1)\cdots(x+l-1)$, so
+$$\|(Y_l)_r\|_1\le\Bigl(\frac{2(\lambda+(\gamma+1)l)}{1-r}\Bigr)^l .$$
+Put $X:=2(\lambda+(\gamma+1)d)$. For $i\le d$ (so $X\ge2i$):
+$\|[e^{-\phi}\theta^i(e^\phi u)]_r\|_1\le(1-r)^{-i}\sum_{l\le i}\frac{i!}{l!}X^l\le(1-r)^{-i}X^i\sum_{m\ge0}(i/X)^m\le
+2\bigl(\frac X{1-r}\bigr)^i$. Expanding $p(x)=\prod_j(x-k_j)=\sum_i(-1)^{d-i}e_{d-i}(k)x^i$ (elementary symmetric functions
+$e_m(k)\ge0$),
+$$\|\Psi\|_{L^1(\mathbb T)}\le2\prod_{j=1}^d\Bigl(k_j+\frac X{1-r}\Bigr),\qquad\Psi:=[e^{-\phi}p(\theta)(e^\phi u)]_r . \tag{5.3}$$
+**Step 4 (the target).** $p(\theta)h=\sum_{k\ge N-L}p(k)\hat h(k)z^k$ (the head is killed), so
+$V:=z^{-(N-L)}(p(\theta)h)_r$ is analytic on a neighbourhood of $\bar{\mathbb D}$ with $\hat V(L)=r^Np(N)\hat B(L)$, and
+$V=e^{\phi_r}\tilde\Psi$ with $\tilde\Psi=z^{-(N-L)}\Psi$ analytic and $|\tilde\Psi|=|\Psi|$ on $\mathbb T$.
+(i) $L=0$: $|r^Np(N)\hat B(0)|=|V(0)|\le G(V)=G(e^{\phi_r})G(\tilde\Psi)\le G(e^\phi)\|\Psi\|_1$.
+(ii) For $|z|=\frac12$: $|e^{\phi(rz)}|\le e^{4/(3e)}G(e^\phi)^{1/3}$ (Lemma 1.3(i) with $\int\phi_1^+\le\frac1{2e}$) and
+$|\tilde\Psi(z)|\le3\|\Psi\|_1$ (Poisson bound for $H^1$); Cauchy gives $|\hat V(L)|\le2^L\cdot3e^{4/(3e)}G(e^\phi)^{1/3}\|\Psi\|_1$.
+**Step 5 (choice of $r$).** $N\ge d$ (the $k_j$ are distinct integers in $[0,N)$). Take $1-r=\frac d{2N}\le\frac12$, so
+$r^{-N}\le e^{d}$ ($-\log(1-x)\le2x$ for $x\le\frac12$). Since $p(N)=\prod(N-k_j)\ge\prod\eta N$ and $k_j\le N$:
+$$\frac{\|\Psi\|_1}{r^N|p(N)|}\le2e^d\prod_j\frac{k_j+2XN/d}{\eta N}\le2\Bigl(\frac{e(1+2X/d)}\eta\Bigr)^d=2A_d(\lambda),$$
+as $1+2X/d=1+4\lambda/d+4(1+\frac1{2e})\le5.74+4\lambda/d$. With $G(e^\phi)\le\sqrt3\rho^{1/2}$ this gives the first bounds in (i)
+and (ii) ($6\cdot1.634\cdot3^{1/6}<11.8$). **Absorbing $\lambda$:** $(5.74+4\lambda/d)^d\le2^d(5.74^d+(4\lambda/d)^d)$ and
+$(4\lambda/d)^d\le(\frac4{e\vartheta})^d\rho^{-\vartheta}$ (maximize $d\log\frac{4\lambda}d-\vartheta\lambda$ over $\lambda$). Since
+$5.74<\frac{16}e<\frac{48}e$ and $\rho\le1$, $(5.74+4\lambda/d)^d\le2\,(\frac{8}{e\vartheta})^d\rho^{-\vartheta}$; so
+$A_d(\lambda)\le2(\frac8{\vartheta\eta})^d\rho^{-\vartheta}$. Take $\vartheta=\frac14$ in (i) ($2\sqrt3\cdot2<7$) and
+$\vartheta=\frac1{12}$ in (ii) ($11.8\cdot2=23.6$). ∎
+
+Remarks. (1) There is no $\log\frac1\rho$ per head term: the dilation cost $e^{d}$, the operator cost $\prod(k_j+O(\lambda+d)N/d)$
+and the gain $\prod(N-k_j)$ balance because all head terms are at distance $\ge\eta N$ from the target. The term $4\lambda/d$ is
+harmless: it is absorbed once, at the price $\rho^{-\vartheta}$, for the whole group. (2) The lemma needs nothing about $F$
+beyond $|F|\ge\frac12$, and the head positions are otherwise arbitrary (any gaps, any clustering inside $[0,(1-\eta)N]$).
+(3) Single-scale heads are exactly where Lemma 2.5's proof loses most: it would pay $(1+\log\frac1G)^d$ for them.
+
+**Proposition 5.2 [proved].** Let $\|f\|=1$, $|E|\le a$, $\Lambda\ge0$, $0<\eta\le1$, $T>0$,
+$\Sigma_{\rm far}\subset[-T,-\eta T]\cap(-\infty,-\Lambda)$, $\delta:=\delta_E+\int_{(-\infty,-\Lambda)\setminus\Sigma_{\rm far}}|\hat f|^2
+\le\frac12$. Then
+$$|\hat f_E(0)|\le150\sqrt a\;2^{4a\Lambda}\Bigl(\frac{96}\eta\Bigr)^{16a|\Sigma_{\rm far}|}\delta^{1/24}.$$
+*Proof.* As in Proposition 4.2 (same three events, same $h=z^Dp/\sqrt{9.6}$, $\rho^2=\frac53\delta$). If $M_{\rm far}=\emptyset$
+use Proposition 3.0. Otherwise $D=\max_{M_{\rm far}}|m|$; every $m\in M_{\rm far}$ has $|m|\omega\in[\eta T,T]$, hence
+$|m|\ge\eta T/\omega\ge\eta D$, i.e. the head positions $k=D+m=D-|m|$ satisfy $k\le(1-\eta)D$; the target position is $N=D$ and
+the block $z^{D-L}B$ starts above the head ($|m|>L$). Lemma 5.1(ii) with $d=s\le16a|\Sigma_{\rm far}|$ and
+$|\hat f_E(0)|\le2\sqrt a\sqrt{9.6}|\hat B(L)|$ ($2\cdot3.099\cdot23.6\cdot(5/3)^{1/24}<150$). ∎
+
+**Theorem C [proved].** Let $\Phi$ majorize $|f|$ in distribution on $\mathbb R$ and $0<\eta\le1$, $\kappa\ge0$. Suppose there are
+$a_k,b_k\to\infty$, $\Sigma_k\subset\mathbb R_-$ with $|\Sigma_k|\le b_k$, $\Lambda_k\in[0,\kappa b_k]$ and $T_k>0$ with
+$\Sigma_k\cap(-\infty,-\Lambda_k)\subset[-T_k,-\eta T_k]$, such that
+$e^{Ca_kb_k}\bigl(\Phi_{a_k}^2+\int_{\mathbb R_-\setminus\Sigma_k}|\hat f|^2\bigr)\to0$ with $C>96\kappa\log2+384\log\frac{192}\eta$.
+Then $f\equiv0$.
+*Proof.* Modulation by $\lambda>0$: $\Sigma^{(\lambda)}=(\Sigma-\lambda)\cup[-\lambda,0)$, near window $\Lambda+\lambda$, far part
+$\Sigma_{\rm far}-\lambda\subset[-T',-\eta T']$ with $T'=T+\lambda$. By $\lambda<0$: take the near window
+$\Lambda'=\Lambda+2|\lambda|/\eta$; a far point of $(\Sigma+|\lambda|)\cap(-\infty,-\Lambda')$ is $x+|\lambda|$ with
+$x\in[-T,-\eta T]$; if $\eta T<2|\lambda|$ then $x+|\lambda|>-\Lambda'$, impossible, so $\eta T\ge2|\lambda|$ and
+$x+|\lambda|\in[-T,-\frac\eta2T]$. In both cases the smallness integral does not increase and $|\Sigma_{\rm far}|\le b$. Proposition
+5.2 with $\eta/2$ gives $|\hat f_{E_k}(\lambda)|\le150\sqrt{a_k}\,2^{4a_k(\kappa b_k+(1+2/\eta)|\lambda|)}(192/\eta)^{16a_kb_k}
+\delta_k^{1/24}$; Lemma 1.4 with $\vartheta=\frac1{24}$. ∎
+
+So the logarithm is not needed when the large part of $\hat f$ on $\mathbb R_-$ lives in a window $[-\kappa b,0)$ plus one
+$\eta$-scale $[-T,-\eta T]$ at arbitrary distance $T$; e.g. when $\Sigma_k\cap(-\infty,-\kappa b_k)$ lies in a single dyadic interval.
+
+## 6. Several scales; what is missing
+
+### 6.1 Stage lemma and iteration
+
+**Lemma 6.1 (stage lemma) [proved].** Let $\phi$ be the Herglotz extension of a real $\phi_1$ with
+$\|\phi_1\|_{L^k}\le\lambda+\gamma k$ for all $k\ge1$ ($\lambda\ge0$, $\gamma>0$), $u\in H^\infty$, $\|u\|_\infty\le1$, $h=e^\phi u$.
+Suppose $h=\sum_{j=1}^da_jz^{k_j}+z^KR$ with $0\le k_1<\dots<k_d\le(1-\eta)N$, $k_d<K\le N$, $R$ analytic in $\mathbb D$; $N$ is
+the position of the target. Let $p=\prod_j(x-k_j)$, $1-r=\frac d{2N}$, $\mathfrak m=r^Np(N)$ and
+$V:=\mathfrak m^{-1}z^{-K}(p(\theta)h)_r$. Then $V$ is analytic near $\bar{\mathbb D}$, $\hat V(N-K)=\hat h(N)$, and
+$V=e^{\phi_r}\tilde\Psi$ with $\|\tilde\Psi\|_{L^1(\mathbb T)}\le R_d:=2\bigl(e(1+4\lambda/d+4(\gamma+1))/\eta\bigr)^d$. Moreover
+$V=e^{\phi'}u'$, $\|u'\|_\infty\le1$, $\phi'=\phi_r+\mathcal H[\log^+|\tilde\Psi|]$ ($\mathcal H$ = Herglotz extension), and
+$$\|\phi_1'\|_{L^k}\le\lambda+\log(1+R_d)+(\gamma+1)k,\quad\int\phi_1'\le\int\phi_1+\log(1+R_d),\quad
+\int(\phi_1')^+\le\int\phi_1^++\log(1+R_d).$$
+*Proof.* Steps 2–5 of Lemma 5.1 use (5.1) only through $\|\phi_1\|_k\le\lambda+\gamma k$; with general $\gamma$ they give
+$\|\tilde\Psi\|_1=\|\Psi\|_1/\mathfrak m\le R_d$ (now $X=2(\lambda+(\gamma+1)d)$). $u':=\tilde\Psi/O$ with $O$ outer,
+$|O|=\max(|\tilde\Psi|,1)$. The function $x\mapsto(\log(e^k+x))^k$ is concave on $[0,\infty)$ (its second derivative has the sign
+of $k-1-\log(e^k+x)<0$), so Jensen gives $\|\log^+|\tilde\Psi|\|_k\le\log(e^k+\|\tilde\Psi\|_1)\le k+\log(1+R_d)$. The boundary
+values of $\phi_r$ are $P_r*\phi_1$, which does not increase $L^k$ norms, keeps the mean, and satisfies
+$(P_r*\phi_1)^+\le P_r*\phi_1^+$. ∎
+
+**Proposition 6.2 (iteration over $q$ scales) [proved; bookkeeping not yet audited].** Let $h\in H^2$, $\|h\|\le1$, $|F|\ge\frac12$,
+$\int_F|h|^2\le\rho^2\le1$, and $h=\sum_{i=1}^q\sum_{j\in J_i}a_jz^{k_j}+z^{N-L}B$, where the groups $J_1,\dots,J_q$ (sizes
+$d_i\ge1$, $\sum d_i=n$) occupy successive position ranges from below, all below $N-L$, and each group lies in one $\eta$-scale
+with respect to the target: $N-k_j\ge\eta D_i$ for $j\in J_i$, $D_i:=N-\min_{J_i}k_j$. Then
+$$|\hat B(L)|\le2\cdot2^L\rho^{1/8}\Bigl(\frac{4900\,q^2}\eta\Bigr)^{3.05\,n}.$$
+*Proof.* Stage 1 data from Step 1 of Lemma 5.1: $\lambda_1=\log\frac1\rho$, $\gamma_1=\frac1{2e}$, $\int\phi_1^+\le\frac1{2e}$,
+$e^{\int\phi_1}\le\sqrt3\rho^{1/2}$. At stage $i$ divide by $z^{\min_{J_i}k_j}$ (exact: all lower coefficients vanish), so the
+target sits at $D_i$ and $J_i$ satisfies the hypothesis of Lemma 6.1 with $N=D_i$; $p_i(\theta)$ and the dilation act diagonally
+on monomials, so the later groups and the block keep their relative order. Lemma 6.1 gives $R_i\le2(e(2+4i+4\lambda_i/d_i)/\eta)^{d_i}$
+(as $\gamma_i=\frac1{2e}+i-1$), $\lambda_{i+1}=\lambda_i+\log(1+R_i)$, $\gamma_{i+1}=\gamma_i+1$, the target coefficient unchanged.
+After stage $q$ the function is the (normalized, multiplied) block, with target coefficient $\hat B(L)$ at position $L$, and
+Lemma 1.3(i) gives $|\hat B(L)|\le2^Le^{4/(3e)}(\sqrt3\rho^{1/2})^{1/3}\prod_i(1+R_i)^3$. Using $\log(1+y)\le\vartheta y+\log\frac1\vartheta$
+($0<\vartheta\le1$) with $\vartheta_i=\frac1{100q}$: $\log(1+R_i)\le c_i+\vartheta_i\lambda_i$, $c_i=\log3+d_i\log\frac{e(2+4i)}{\eta\vartheta_i}$.
+Hence $\lambda_i\le e^{1/100}(\lambda_1+S)$, $S=\sum c_i\le n\log(1800e\,q^2/\eta)$, and
+$3\sum\log(1+R_i)\le3S+\frac3{100}e^{1/100}(\lambda_1+S)\le3.05S+0.031\lambda_1$. Since $\frac16-0.031>\frac18$ and
+$1.634\cdot3^{1/6}<2$, the claim follows ($1800e<4900$). ∎
+
+**Theorem D [proved; bookkeeping not yet audited].** Let $\|f\|=1$, $|E|\le a$, $\Lambda>0$, $0<\eta<1$,
+$\Sigma_{\rm far}\subset(-\infty,-\Lambda)$, $\delta=\delta_E+\int_{(-\infty,-\Lambda)\setminus\Sigma_{\rm far}}|\hat f|^2\le\frac12$, and let
+$q=q_\eta(\Sigma_{\rm far})$ be the number of $i\ge1$ with $|\Sigma_{\rm far}\cap[-\eta^{-i}\Lambda,-\eta^{1-i}\Lambda)|>0$. Then
+$$|\hat f_E(0)|\le13\sqrt a\;2^{4a\Lambda}\Bigl(\frac{4900\,q^2}\eta\Bigr)^{49\,a|\Sigma_{\rm far}|}\delta^{1/16}.$$
+*Proof.* As in Proposition 4.2 (three good events). A far lattice point $m$ has $|m|\omega\in\Sigma_{\rm far}$; group the points by the
+interval $[\eta^{1-i}\Lambda,\eta^{-i}\Lambda)$ containing $|m|\omega$; within a group the distances $|m|$ to the target differ by a
+factor $<1/\eta$, so $N-k_j=|m|\ge\eta D_i$; at most $q$ groups are non-empty (a.s.); $n=s\le16a|\Sigma_{\rm far}|$. Proposition 6.2
+and $|\hat f_E(0)|\le2\sqrt{9.6a}\,|\hat B(L)|$, $\rho=((5/3)\delta)^{1/2}$ ($2\cdot3.1\cdot2\cdot(5/3)^{1/16}<13$; $3.05\cdot16<49$). ∎
+
+**Corollary D.1 (log log) [proved; not audited].** Suppose $a_k,b_k\to\infty$, $\Sigma_k\subset[-b_k(a_kb_k)^K,0)$, $|\Sigma_k|\le b_k$
+($K$ fixed), and $e^{\omega_k}\bigl(\Phi_{a_k}^2+\int_{\mathbb R_-\setminus\Sigma_k}|\hat f|^2\bigr)\to0$ with
+$\omega_k=C_0a_kb_k\log\log(a_kb_k)$, $C_0>1600$. Then $f\equiv0$. (Take $\Lambda=b$, $\eta=\frac12$: $q\le K\log_2(ab)+2$, the
+loss is $\exp((97.6+o(1))ab\log\log ab)$ against the gain $\omega/16$; shifts as in Theorem B.) This is Q5′ with
+$\omega=O(ab\log\log ab)$ for the class where the large part of $\hat f$ on $\mathbb R_-$ stays polynomially close to the origin.
+
+Where the iteration loses (and why it does not give Q5). (a) *Entropy/absorption:* every stage contains the factor
+$(1+\lambda_i/d_i)^{d_i}$, absorbed at the price $\rho^{-\vartheta_i}$ with $\sum\vartheta_i$ bounded, which costs
+$\sum d_i\log\frac1{\vartheta_i}$, at least $n\cdot H(w)$ with $H(w)=\sum\frac{d_i}n\log\frac n{d_i}$ (scale entropy). (b) *Growth of
+$\gamma$:* after each stage only an $L^1$ bound is available, so $\|\log^+|\tilde\Psi|\|_k$ grows by $k$ and the base grows like
+$i$; the order of stages is forced (farthest first: a group can be removed by Lemma 6.1 only if it sits at distance
+$\asymp D_i$ from the target and nothing lies below it). Both losses are $O(n\log q)$, and $q$ can be $\asymp n$.
+For $d_i=1$ the stage lemma is Nazarov's step and the product $\prod_i(1+\lambda_i)$ is exactly Lemma 2.5.
+
+### 6.2 The missing lemma
+
+Let $\mathcal S_n$ be the set of $h\in H^2$ with $\|h\|_2\le1$ having at most $n$ non-zero Taylor coefficients below a position $N$
+(the *target*); write $c_N(h)=\hat h(N)$.
+
+**(L\*)** There are absolute $C,\vartheta>0$: for $h\in\mathcal S_n$, $F\subset\mathbb T$, $|F|\ge\frac12$, $\int_F|h|^2\le\rho^2$:
+$|c_N(h)|\le C^n\rho^\vartheta$.
+
+**(L\*_A)** There are $A<\infty$, $\epsilon>0$: if in addition $\rho\le e^{-An}$, then $|c_N(h)|\le e^{-\epsilon n}$.
+
+**Proposition 6.3 [proved].** (a) (L\*) ⇒ (L\*_A) with $A=2\log C/\vartheta$, $\epsilon=\log C$ (if $C>1$); (L\*_A) ⇒ (L\*) with
+$C=e^{2\epsilon}$, $\vartheta=\epsilon/A$. (b) For any $A$, (L\*) holds automatically when $\log\frac1\rho\le An$ (with
+$C=e^{\vartheta A}$), and by Lemma 2.5 it holds when $\log\frac1\rho\ge8n\log(4en)$ (with $C=e$, $\vartheta=\frac18$); so (L\*) is a
+statement about the critical window $An\le\log\frac1\rho\le8n\log(4en)$, i.e. smallness $e^{-\Theta(n)}$ up to $n^{-O(n)}$.
+(c) (L\*) with constants $C,\vartheta$ implies Q5 with every constant $>32\log C/\vartheta$; hence (L\*_A) implies Q5 with every
+constant $>64A$.
+*Proof.* (b) $|c_N|\le\|h\|\le1\le e^{\vartheta An}\rho^\vartheta$ if $\rho\ge e^{-An}$. If $c_N\ne0$ it is the $n'$-th non-zero
+coefficient with $n'\le n$, and the final remark of Lemma 2.5 (source lines 2528–2545) gives $|c_N|\le(4en)^ne\rho^{1/4}\le
+e\rho^{1/8}$ when $\rho^{1/8}\le(4en)^{-n}$. (a) If $\rho\le e^{-An}$, (L\*) gives $|c_N|\le e^{(\log C-\vartheta A)n}=e^{-n\log C}$.
+Conversely, given (L\*_A) and $\lambda=\log\frac1\rho$: if $\lambda\le An$, $|c_N|\le1\le e^{\epsilon n}\rho^{\epsilon/A}$; if
+$\lambda>An$, apply (L\*_A) with $n'=\lfloor\lambda/A\rfloor\ge n$ ($\mathcal S_n\subset\mathcal S_{n'}$, $\rho\le e^{-An'}$):
+$|c_N|\le e^{-\epsilon n'}\le e^\epsilon\rho^{\epsilon/A}$. In both cases $|c_N|\le e^{2\epsilon n}\rho^{\epsilon/A}$.
+(c) Periodize with $\Lambda=0$ (no near window, Lemma 1.1, two good events plus $s\le16ab$): $h=z^Dp/\sqrt{9.6}$ has the head
+$\{D+m:\ m\in M_{\rm far}\}$, $n=s\le16ab$, target $\hat g(0)/\sqrt{9.6}$ at $N=D$, and $\rho^2=\frac53\delta$; so
+$|\hat f_E(0)|\le2\sqrt{9.6a}\,C^{16ab}((5/3)\delta)^{\vartheta/2}$. Modulation by $\lambda$ replaces $b$ by $b+|\lambda|$ (§1).
+Lemma 1.4 with $c=16\log C$ and exponent $\vartheta/2$. ∎
+
+Evidence for (L\*). [proved] fixed $n$ (Lemma 2.5); dense heads (Lemma 1.3, $C=2$); heads in one $\eta$-scale (Lemma 5.1, $C=33/\eta$);
+heads in $q$ scales with $C=(4900q^2/\eta)^{3.05}$ (Proposition 6.2). [heuristic, not a proof] In the limit where the scales are
+infinitely separated the head terms act like independent unimodular variables, and iterating Jensen's inequality over the scales
+loses nothing; this is the reason to expect (L\*). Against: nothing found; Proposition 2.3 shows only that the exponent $\vartheta$
+must be $<\frac12$ already for $n=1$.
+
+**The decisive test case (lacunary head near the target) [open].** $h=\sum_{j=1}^na_jz^{N-2^j}+z^NH$, $N\ge2^{n+1}$. Equivalently,
+$W=\bar z^{\,N}h=\sum_ja_j\bar z^{2^j}+H$ on $\mathbb T$: a lacunary anti-analytic polynomial plus an $H^2$ function, small on $F$;
+is $|\hat W(0)|\le C^n\rho^\vartheta$? Here every scale contains one point, $q=n$, and Proposition 6.2 gives $(Cn)^{Cn}$, no better
+than Lemma 2.5. A single operator $p(\theta)$ for the whole head fails badly: the target multiplier is
+$r^Np(N)=r^N\prod_j2^j=r^N2^{n(n+1)/2}$ while (5.3) is at least $\prod_jk_j\ge(N/2)^n\ge2^{n^2}$, a loss
+$\ge2^{n(n-1)/2}$ [proved: this is the computation; it shows the method fails, not that (L\*) fails].
+
+**Smallest missing lemma (precise).** (L\*_A) for heads with one term per dyadic scale (the lacunary case above) together with a
+version of Lemma 6.1 whose output keeps $\gamma$ bounded and does not re-pay $\log\frac1\rho$ per stage would give (L\*) by
+Proposition 6.2's bookkeeping; I could not prove either. The cleanest single statement whose proof would settle Q5 is (L\*_A).
+
+## 7. Routes that failed (with the reason)
+
+- **[failed] One-shot operator for multi-scale heads** (§6.2, lacunary computation).
+- **[failed] Subtract-and-Jensen.** Remove the head term $a_1z^{k_1}$ by estimating $|a_1|$ first (Jensen) and subtracting: the
+  smallness on $F$ degrades from $\rho$ to $\rho^{1/2}$-type at each step, so after $n$ steps the exponent is $2^{-n}$.
+- **[failed] $G$-form iteration with a better one-step constant.** Impossible by Proposition 2.3 ($n=1$ is sharp).
+- **[failed] Smoothing the truncation $\log\max(|h|,\beta)$.** The jumps of size $\lambda=\log\frac1\rho$ at the boundary of the
+  smallness set produce $|\theta\phi_r|\sim\lambda/(1-r)$ on a set of measure $\sim(1-r)\cdot\#\{\text{components of }F\text{ at scale }1-r\}$;
+  for porous $F$ this is of order $\lambda/(1-r)$ in every $L^k$. Partial observation [heuristic]: if $F$ is an arc (i.e. $E$ an
+  interval) one can use the majorant $\exp(-\lambda\psi)$ with $\psi$ a trigonometric polynomial of degree 2 positive on $F$ and
+  $\le0$ off $F$ (e.g. $\psi=\frac14\cos2\pi s\,(1+\cos2\pi s)$ for $F=\{|s|<\frac14\}$), after discarding the Chebyshev set
+  $\{|h|>e^{-\lambda/2}\}\cap F$ of measure $\le e^{-\lambda}$; the smooth part then costs $(1+C\lambda d/N)^d$ per stage instead of
+  $(1+\lambda/d)^d$, which is harmless for scales at distance $N\gg\lambda d$ but not for distances $\lesssim\lambda d$, and in the
+  application $\lambda\asymp ab$, so the bad range $[ab,(ab)^2]$ still contains $\asymp\log(ab)$ scales. Not pursued further.
+- **[failed] Pointwise one-sided theory** (Phragmén–Lindelöf, Morgan B): distribution majorants give no analytic continuation.
+- **[failed] Uniform inequality** (Proposition 2.2).
