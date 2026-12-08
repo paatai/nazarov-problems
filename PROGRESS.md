@@ -533,3 +533,4 @@
 - 2026-12-07 18:37 PT — hinf-large paper revision 1 (all required fixes of both audits; unproved constants worded as unproved; real-part sentence; 15 pp.). Sent to both auditors for confirmation.
 - 2026-12-07 18:41 PT — tsirelson-moderate paper FINAL (paper 63; both paper auditors PASS on revision 1; 15 pp.; "Moderate deviations of smooth linear statistics of zeros of the Gaussian entire function in the full range t = o(r)"). README links it as final.
 - 2026-12-07 18:41 PT — sphere-skeletons v2 revision 1 (all six required fixes of both v2 audits: proof of Theorem 1.10, the case ∞ ∈ A, wording, Kidambi count, a step reference, one justification; 34 pp.). Sent to both v2 auditors for confirmation.
+- 2026-12-07 18:44 PT — hinf-large paper FINAL (paper 64; both paper auditors PASS on revision 1 and confirm the cosmetic revision 2; 15 pp.; "On the largeness of H^∞ in H²: an answer to a question of Nazarov"). README links it as final.

@@ -158,7 +158,9 @@ audit 2); only Appendix A refers to it.
 - Re-reviews of revision 1: audit 1 PASS (cosmetic note: a blank line lost in the proof of Proposition 1.7); audit 2 PASS (optional polish
   "gives" → "would give" in Remark 4.11).
 - Revision 2 (cosmetic only; no mathematical text changed) applies these two points.
-- **Awaiting confirmation of revision 2 by both paper auditors.**
+- **FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS and both confirmations of the cosmetic revision 2 PASS on
+  main.tex md5 df07c301…, main.pdf md5 7eb603f0…, 15 pp.). Credit as recorded in `targets/hinf-large/AUDIT.md`: Theorems 1.2–1.4 new as far as
+  we can tell (the case ψ_j = z^j is due to Kislyakov); N140 SOLVED; the sharp exponent of 1/β (between 1 and 4) open. Marked final 2026-12-07 18:44 PT.
 
 (History) **Awaiting confirmation of revision 1 by both paper auditors** (revision 1 written 2026-12-08 02:36 UTC by the system clock; draft
 written 02:00 UTC; no git operations performed). The paper is not final.
