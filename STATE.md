@@ -13,19 +13,16 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 66
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 67
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), centers-mean-width (18), chemotaxis-bound (13), convex-body-domination (17),
 cww-constant (17), dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-deviations (17), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16), hinf-large (15), intersection-twisted (17),
 jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), leja-complex (15), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
 nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), polymer-tails (16), quasisymmetry-scale (14), rademacher-exponent (16), random-sparse-zygmund (18), respectable-interior (16), riesz-max-principle (16), rough-burgers (18), sat-composition (13), schwartz-interpolation (20),
-skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (34, version 2), sqg-gradient-growth (15), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), wat-conjecture (12), weak-boundedness (21), zygmund-union (16).
+skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (34, version 2), sqg-gradient-growth (15), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), wat-conjecture (12), weak-boundedness (21), zygmund-exponent (18), zygmund-union (16).
 
 ## Papers in progress
 - density-zero-spectrum (N161): writer running (bc-280a08a5…).
 - semi-one-sided (N134): paper drafted (23:34 PT; 16 pp.); paper audits 1 (bc-dc2ed960…), 2 (bc-a5834e68…) running.
-- zygmund-exponent (N133): paper drafted (22:46 PT; 17 pp.); paper audit 2 (23:19 PT): PASS WITH FIXES (no gap; Prop. 6.5 restricted to Λ ∈ 𝒵_R;
-  Remark 4.6 "exponent at most 1"; Swiss-cheese hypotheses in the abstract, §1.2(4), §8; three presentation points); audit 1 (23:20 PT):
-  PASS WITH FIXES (same points + [Ma] note, τ ≤ 1). Revision 1 done (23:33 PT; 18 pp.); re-review: audit 1 PASS (23:38 PT); audit 2 running.
 - small-order-argument (N061): SOLVED; paper FINAL.
 - burgers-continuity (N171): SOLVED; paper FINAL.
 - triangle-dissection (W001-Q2 / N230): no new admissible n; certified finite impossibility results (side 7, 11; heptiamonds); PAUSED.
@@ -175,7 +172,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   VALID (14 wording fixes; "Sidon" = B₂); new AFAWCT: K-arc and span-N bounds, Swiss cheese; arcs known (Mandelbrojt–Belov–Mikheev). Blind
   (21:46 PT): Z1, Z2, Z4–Z6 VALID; Z3 (Swiss cheese) inconclusive → level 2 (bc-379589eb…) running. **VERIFIED (Z1, Z2, Z4–Z6) → N133 PARTIAL
   in repo.** Level 2 (22:04 PT): Z3 VALID (L-B8(a) with ≤ n frequencies) → Swiss cheese verified.
-  Paper drafted (22:46 PT; 17 pp.); paper audits 1 (bc-3c581146…), 2 (bc-20141897…) running.
+  Paper FINAL (23:38 PT; 18 pp.; both paper audits pass revision 1).
 
 ## Fourteenth wave (launched 16:02 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
 - wat-conjecture (P044-Q1 / N166 + W001-Q10 / N228, the WAT conjecture of Nazarov–Shapiro; k = 0 is Shapiro's question): constructor A

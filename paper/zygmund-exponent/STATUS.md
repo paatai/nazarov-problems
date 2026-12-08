@@ -183,4 +183,6 @@ Both audits are of revision 0: `main.tex` md5 b7e697bcd409929077dddd796171a0be, 
 
 ## Status
 Revision 1 complete: 18 pp., clean build.
-Awaiting confirmation of revision 1 by both paper auditors
+**FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS on main.tex md5 60eaa1b0…, main.pdf md5 a8f26972…, 18 pp.).
+Credit as recorded in `targets/zygmund-exponent/AUDIT.md`: the K-arc and bounded-span bounds and the Swiss-cheese theorem new as far as we can tell; Nazarov's
+periodic estimate credited to N93; the arc case known (Mandelbrojt, Belov–Mikheev); β* < 2 open (N133 PARTIAL). Marked final 2026-12-07 23:38 PT.
