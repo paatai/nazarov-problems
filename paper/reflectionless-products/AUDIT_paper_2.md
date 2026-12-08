@@ -114,7 +114,23 @@ $\int_0^\infty y^{-\beta}\sin\omega y\,dy=\Gamma(1-\beta)\sin(\frac{\pi(1-\beta)
 Lebesgue-a.e. admissibility by Tonelli. Remark 7.1(a) ($\delta_{\mathbb Z}$) and 7.1(b)
 ($W_{\nu_{1/P}}(t)=P^\beta W_\nu(Pt)+\text{const}$) are correct.
 
-(numerical confirmation of $\hat\Phi_1$, of Lemma 8.2 and of a direct evaluation of $\ell_\nu(g)$ from (2.7): pending)
+**Further numerical confirmations (own scripts).**
+- $\hat\Phi_1(m)$ by quadrature equals $-2i\operatorname{sign}(m)\Gamma(1-\beta)\cos(\frac{\pi\beta}2)(2\pi|m|)^{\beta-1}$ to 15 digits for
+  $m=1,2,-3$ and $\beta=0.3,0.7$ (`audit2_core.py`, (6)).
+- Lemma 8.2: $\max|F(x)-C_\beta x|$ with $C_\beta=\pi\beta/\sin(\pi\beta/2)$ is $7\cdot10^{-28}$ for $\beta=0.2$ and $10^{-17}$ for
+  $\beta=0.5$ ($5\cdot10^{-4}$ for $\beta=0.9$, limited by the quadrature). The singular integral
+  $\int(\rho(y)-\rho(v))|y-v|^{-1-\beta}dv$ at $y=0.4$ equals $B(-\frac\beta2,1+\frac\beta2)=-\pi/\sin(\frac{\pi\beta}2)$ to 12 digits for
+  $\beta=0.2,0.5,0.9$ (`audit2_core.py`, (7)).
+- Proposition G (`audit2_theta.py`):
+  - At $t=1.7$, the field satisfies $|V|\le2\cdot10^{-24}$ for $\gamma=\lambda$ and has opposite signs at $\lambda\mp0.05$.
+  - $\int_0^\infty e(x)x^\lambda dx$ equals the closed form of $\Theta$ to $10^{-13}$ ($\beta=0.8$), $3\cdot10^{-8}$ ($\beta=0.5$) and
+    $2.4\cdot10^{-4}$ ($\beta=0.3$, limited by the quadrature near $x=0$). Here $e$ is computed from its definition on $[1,\infty)$,
+    and on $(0,1)$ by the form given by part (i).
+- A direct evaluation of $\ell_\nu(g)$ from (2.7) (`audit2_ell.py`) uses $\nu=t_+^\lambda dt$ and $g=$ (tent at 0) $-\,c\,$(tent at 2),
+  with half-width 1 and $\int g\,d\nu=0$, so $g(0)=1$, and $J=(-2,4)$. The near part is
+  $\iint_{0<\tau<t<4}(t-\tau)^{-\beta}[g(\tau)-g(t)]d\nu d\nu$ and the far part is $\int_4^\infty k(g\nu)\,d\nu$. The result is
+  $44.7499921698$, $16.4748734997$ and $6.98008051784$ for $\beta=0.3,0.5,0.8$. This equals $\Theta g(0)$ to all 12 digits
+  shown, so the defect constant of Proposition G(ii) is confirmed from the definition of the pairing.
 
 ## 2. Framing, literature, credit, scope
 
@@ -139,8 +155,74 @@ Checked so far:
   and call the description open. No sentence of the paper claims to disprove a conjecture.
 - Companion papers: [RG] title = `paper/reflectionless-growth/main.tex` l. 57; [SM] title =
   `paper/phi-symmetric-measures/main.tex` l. 45. Both match.
-
-(more pending)
+- The abstract paraphrases JNRT accurately. JNRT: "If one could provide a full description of the reflectionless
+  measures ..., then it is likely that a much more straightforward proof of Theorem 4.1 could be found. This, however,
+  remains an interesting open problem." The three examples, including $\sum_j\mathcal H^{d-1}|_{L+jv}$ with $v\perp L$, are
+  described correctly.
+- **"No finite list" is stated precisely.** Corollary E is a precise statement: countably many locally Lipschitz maps
+  from open subsets of $\mathbb R^{M_j}$, $M_j\le N$, into $\mathbb R^{2N}$ miss points of $Z$ in every neighbourhood of
+  $(0,0)$. The proof is correct (§1 above). The "In words" paragraph after it, the paragraph after Theorem D (invariance
+  under translations and weight scalings, hence $N-1$ ratios), Theorem D(i) (distinct points give distinct measures) and
+  the abstract ("in a sense made precise in Corollary E") are all consistent with it. The informal last sentence of the
+  "In words" paragraph refers back to "such families", meaning those parametrized in a locally Lipschitz way by positions
+  and weights. That is adequate.
+- **Two-weight lattices are presented as folklore.** The paragraph after Proposition B says "we regard Proposition B as
+  folklore", and the abstract calls it "a folklore example".
+  - [SM, Theorem A] with $\varphi=\mathbf 1_{[0,1)}\in\mathfrak F$ (checked in `paper/phi-symmetric-measures/main.tex`,
+    l. 82–90 and 104–111): the nonzero Mattila-symmetric measures on $\mathbb R$ are $c\delta_p$, $c\,m_1$ and
+    $\sum_nw_n\delta_{p+nh}$ with $w_{n+2}=w_n>0$. These are exactly the nonzero measures of Proposition B, because a lattice
+    with $a=0$ or $b=0$ is the case of spacing $2h$ with equal weights. So the identification stated there is correct.
+  - The §1.4 claim that the unequal-gap measures of Theorems C and D are not symmetric follows from the same theorem.
+  - [Ma, p. 283] for $d=2$ is consistent with the verbatim excerpt of Mattila's text after Definition 20.5 in
+    `targets/phi-symmetric-measures/NOTE.md` (item K9, pp. 283–285). That excerpt lists $cL^2$, $c\mathcal H^1\llcorner L$ and
+    $\sum_m(a\mathcal H^1\llcorner(L+2mv)+b\mathcal H^1\llcorner(L+(2m+1)v))$ as the only continuous symmetric measures in the plane. I
+    did not see the book, so the page number is not independently verified (as STATUS item 5 says).
+- **The rigidity result is credited to the JN II mechanism.** §1.4 (second paragraph) and Remark 5.2(a) describe the
+  sources accurately:
+  - [JN2, Proposition 10.2]: finite energy, $s\in(0,d)$, coordinate test functions;
+  - [JN2, Lemma 10.1, p. 25]: removal of the mean-zero restriction.
+  They also mark which parts are the paper's own: dimension one with atoms and $k(0)=0$; bounded clamps, which remove
+  the energy hypothesis; and the need for Theorem A in $\mathbb R^d$, because products have infinite mass and energy. There
+  is no overclaim. The credit for Proposition G ([JN2, Remark 10.3], arcsine density and the 1-Riesz transform in the
+  plane, p. 28) is also accurate.
+- **The Getoor citation is correct.** I checked it in a scan of the journal article (a copy left in /tmp by an earlier
+  run).
+  - [Ge, Theorem 5.2] (p. 83) shows that $g(x)=K(\alpha,N)(1-|x|^2)^{\alpha/2}$ on $|x|<1$, and $g=0$ outside, lies in the
+    domain of the killed generator with $A'g=-1$.
+  - [Ge, (5.5)] (p. 84) is $E_x(T)=K(\alpha,N)(1-|x|^2)^{\alpha/2}$ for $0<\alpha<2$, $|x|\le1$, where $N$ is the dimension.
+  - Hence "the case $N=1$ of Getoor's formula" (§1.4 and the remark after Lemma 8.2) and the probabilistic reading are
+    correct.
+  - Getoor's introduction notes that for $N=1$ and $0<\alpha<1$ (exactly the paper's range $\alpha=\beta$), the formula
+    was obtained earlier by J. Elliott. Adding this is optional (§5(a)).
+- **The Dyda citation is correct.** I checked arXiv:1103.3387v2 myself.
+  - Theorem 1, formula (1) (normalization $A_{d,-\alpha}$), formulas (4) and (5), and the paragraph after Theorem 1 (for
+    $d=1$, $\Delta^{\alpha/2}(P(x)(1-x^2)_+^{\alpha/2})$ is a polynomial of degree $\deg P$ on $(-1,1)$) are used exactly as
+    stated in Lemma 8.2 and Remark 8.3.
+  - With $d=1$, $\alpha=\beta$, $p=\beta/2$, the second hypergeometric parameter $-p+\alpha/2$ is $0$, and
+    $B(-\frac\beta2,1+\frac\beta2)=\Gamma(-\frac\beta2)\Gamma(1+\frac\beta2)=-\pi/\sin\frac{\pi\beta}2$.
+  - The bibliography entry says that the numbering is that of arXiv v2, which is the latest version.
+- **[RG] sentence.** "The same virial mechanism is the starting point of the companion paper [RG] on nice
+  reflectionless measures" is accurate. That paper's abstract and Proposition A (a matrix virial identity, cut-off
+  coordinate test functions) concern $\Lambda$-nice reflectionless measures.
+- **Literature claims** are hedged ("new as far as we can tell", "We are not aware of other examples", "known to us").
+  They are consistent with the cited sources. I did not do a literature search beyond the cited works.
+- **The open problems are accurate.**
+  - Problem 1: Proposition H covers only periodic $\nu$ with the field constant Lebesgue-a.e. The remark that this
+    covers periodic $\nu$ with (H1) that are mutually absolutely continuous with $m_1$ is correct (Lemma 3.4). Remark 7.1(a)
+    shows that the gap between "Lebesgue-a.e." and "$\nu$-a.e." matters.
+  - Problem 2: Theorem F settles the finite case and Proposition G rules out the natural candidate. The reformulation in
+    $\mathbb R^d$ is right, since a half-space containing $\mathbb R^{d-1}\times\operatorname{supp}\nu$ is $\{\pm x_d\ge c\}$.
+  - Problem 3: I rechecked Lemma 8.1, $W_\nu'=-\beta\int|t-\tau|^{-1-\beta}d\nu<0$, with dominated differentiation by restricted
+    growth. The limits $W_\nu(a+)=+\infty$ and $W_\nu(b-)=-\infty$ at atoms are right, and the conditional statement at the end
+    of that paragraph is correct.
+  - Problem 4: the equivalence holds because $m_{d-1}\otimes\nu\ll m_d$ iff $\nu\ll m_1$, and $m_{d-1}\otimes\nu\perp m_d$ iff
+    $\nu\perp m_1$.
+  - Problem 5: every known example is a rigid image of a product.
+  - No problem is answered in the paper or in the cited sources. The abstract, §1.1, §1.5 and §8 consistently say that
+    the full description remains open.
+- **Scope.** The slab-and-atom configurations are labelled numerical evidence (§8.2). The case $l=0.45$ is reported as
+  "not converged ... we draw no conclusion there", and the small-$l$ heuristic is labelled as such. Remark 4.4(b) is
+  explicitly not claimed.
 
 ## 3. STATUS.md flagged items
 

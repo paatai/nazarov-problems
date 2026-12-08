@@ -332,3 +332,48 @@ $|v|\le1$), matching M2; for $d=3$ the remark after M2 gives $E(F_1G_1-F_2G_2)^2
 so in $d=3$ the $L^2$ size of the limit lies between $c|v|^{1/2}$ and $C|v|^{1/3}$ for small $|v|$ (the $L^1$ size
 $c_\infty(v)$ is only bounded above by it; no lower bound of the same order is claimed).
 
+---
+
+## 5. Numerics (evidence only) — `code_blind/check_d3.py`
+
+$d=3$, $\phi=\mathbf 1_{B(0,1/2)}$ ($\rho=1$, $R$ = volume of the intersection of two balls), scipy quadrature
+(relative accuracy $\sim10^{-8}$):
+* Slope term: $(e_1-e_1^v)/(|v|\|R\|_1/8\pi)=0.951,\,0.983,\,0.995,\,0.998,\,0.9995$ for
+  $|v|=0.3,0.1,0.03,0.01,0.003$, confirming the $d=3$ lower bound in the remark after M2.
+* Bridge, first order ($k=1$): $\int_0^TE R(X^{\rm br}_r)dr=0.1025,\,0.1045,\,0.1047$ ($T=10,100,1000$) $\to2e_1=0.1047$,
+  below the Lemma 8(1) bound $2^{3/2}\cdot2e_1=0.296$; middle part $\int_\ell^{T-\ell}$ times $\ell^{1/2}$ is
+  $\approx0.021$–$0.024$ for $\ell=1,3,10$ (the $\ell^{-(d-2)/2}$ rate of Lemma 8(2)), below the bound
+  $2^{3/2}\cdot2b_1(\ell)$; $b_1(\ell)\le c_1\ell^{-1/2}$ holds (0.01201 ≤ 0.01231, etc.).
+These check constants and rates of the first-order terms only; they are not part of any proof.
+
+## 6. Issues and notes for the coordinator
+
+1. **M3 needs $\beta\ne0$** (and $\phi\not\equiv0$, already in NOTE §2.1). At $\beta=0$, (A) holds trivially and
+   $\delta\equiv0$, so "$c_\infty(v)>0$" fails. Fix: add "$\beta>0$".
+2. **M1 is uniform in the slope.** No restriction $|y-x|\le t-s$ is needed for M1; only M2's second term uses $|v|\le1$.
+   "$t-s$ large enough" can be dropped (all $t-s\ge1$, larger constant).
+3. **M2 exponent.** The proof gives slope exponent $(d-2)/d$, which is better than the claimed $(d-2)/(2(d-1))$; the
+   gain comes from the reflection symmetry ($R$ even), which kills the first-order Girsanov term. The plain Girsanov
+   argument gives exactly the claimed exponent. So $\theta(\sigma)=\min\{(d-2)/(d+2),(1-\sigma)(d-2)/d\}$ is available.
+   In $d=3$ the true $L^2$ slope exponent of $\|Z^{\infty,(v)}-Z^\infty\|_2$ is at most $1/2$ (rigorous lower bound
+   above), so $1/3$ is not sharp either.
+4. **Conventions that matter.** (i) The backward drifted kernel "with $p$ replaced by $p^{(a)}$" corresponds to the path
+   $y-(t-r)a+\hat B_{t-r}$ (forward-in-time velocity $+a$); with this convention the tilt in M1 is $+v$ on both factors.
+   (ii) $\delta$ is defined through the bridge-normalized $\mathcal W=Z/p_{t-s}(y-x)$; all statements are about
+   $\mathcal W$.
+5. **Ingredients worth checking in an audit** (all proved above): Lemma 8 (largest-gap factorization of the bridge,
+   which is where (A)'s geometric decay absorbs the $(k+1)^{d/2}$ pinning cost); the exact density
+   $\psi=p_{T-2\ell}(B_{T-\ell}-B_\ell)/p_T(0)$ of the bridge on $[0,\ell]\cup[T-\ell,T]$ relative to the product of
+   forward and backward Brownian motions; and the Hölder step in M1 Step 3, which uses only $p<1/\varrho$ (each Hölder
+   application involves a single exponential factor, never $e^{2\beta^2I}$).
+6. **Not used:** positivity of $Z$, Chapman–Kolmogorov for the chaos-defined $Z$, or anything beyond (A); the
+   L²-region remark of the task (that (A) holds for $\beta^2<\beta^2_{L^2}$) was not needed.
+
+## 7. Final verdicts
+
+* **M1: VALID**, exponent $(d-2)/(d+2)$ (as claimed), uniform in $x,y$.
+* **M2: VALID**, with $\langle|\delta|\rangle\le C_F(t-s)^{-(d-2)/(d+2)}+C(|y-x|/(t-s))^{(d-2)/d}$ for $|y-x|\le t-s$
+  (which implies the claimed $(d-2)/(2(d-1))$ form), $\theta(\sigma)=\min\{\frac{d-2}{d+2},(1-\sigma)\frac{d-2}d\}$, and the
+  strong form $\lim_{\varepsilon\to0}\limsup_{T}\sup_{|x-y|\le\varepsilon T}\langle|\delta|\rangle=0$.
+* **M3: VALID for $\beta\ne0$** (false as literally stated at $\beta=0$): $\langle|\delta^{x+vT,s+T}_{x,s}|\rangle\to
+  c_\infty(v)=E|F_1G_1-F_2G_2|>0$ (independent pairs, see §4), at rate $T^{-(d-2)/(d+2)}$ uniformly in $v$.
