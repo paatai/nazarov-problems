@@ -1,10 +1,14 @@
-STATUS (2026-12-08 10:40 UTC): DRAFT, substantive (final pass pending) — hostile audit B, with literature check, of
+STATUS (2026-12-08 10:45 UTC): FINAL — hostile audit B, with literature check, of
 `constructor_B.md` (417 lines, md5 prefix ebd24eb5d025, STATUS line stamped 2026-12-08 10:25 UTC, file mtime 10:08 UTC).
 **No fatal error found.** Lemma B.1, Corollary B.2, Lemma B.4, Theorem B.3 (C_*(β) ≤ 27.09β^{−2}, and ≤ 24.19β^{−2}),
 Corollaries B.4 and B.5 and Proposition B.10 are VALID as proved. The document as a whole is VALID WITH FIXES. The fixes are
-expository, concern credit, or concern side claims of §7. None touches the proof of Theorem B.3. Literature: exponent 2 for
-H^∞ is new as far as we can tell. Proposition B.10 is known in substance (Nazarov's Remark 1; paper Prop. 1.7(b)). Under
-ROLES.md a blind reconstruction is still required before B1–B5 count as proved.
+expository, concern credit, correct a ledger status, or concern side claims of §7. None touches the proof of Theorem B.3.
+The status "[open]" of Remark B.9 (Hypothesis 4.3) is obsolete. The same Euler–Lagrange identity, tested against every zⁿ,
+gives a uniform L² bound (Lemma L2 of blind reconstruction B, re-derived here). The paper's own Remark 9.3 then gives order
+β^{−2}, which independently corroborates the exponent (fix F9). Literature: exponent 2 for H^∞ is new as far as we can
+tell. Proposition B.10 is known in substance (Nazarov's Remark 1; paper Prop. 1.7(b)). Under ROLES.md a blind
+reconstruction is still required before B1–B5 count as proved. Blind reconstruction B (level 1, statements E1–E4) was
+recorded while this audit ran; its comparison with this audit is left to the coordinator.
 
 # Hostile audit B — hinf-large (N140 / P014-Q2), second pass: the exponent
 
@@ -17,6 +21,10 @@ Nazarov's AMS-TeX draft `coe.tex` and the survey source, both kept in `/tmp` onl
 Notation as in the constructor's file. X_R(u) = ∫(u − R)_+ dm. N(x) = m{v > x}. The paper's functional is φ' = arctan.
 Φ_{α,s} is the new functional, with φ'' = ω_{α,s} = (1 + r²/s²)^{−α}.
 
+Scope. The paper's own lemmas were audited in pass 1 (`audit_hostile.md`). Here only their transfer to the assumptions (G)
+is checked (§2.2), together with every new statement of constructor B. Not audited: Remark B.7 (a sketch, unused) and the
+`code_B` scripts as code (their claims are evidence only, and §3 re-tests them independently).
+
 ---------------------------------------------------------------------------------------------------------------------
 
 ## 1. Verdict table
@@ -27,7 +35,7 @@ Notation as in the constructor's file. X_R(u) = ∫(u − R)_+ dm. N(x) = m{v > 
 | Φ_{α,s} satisfies (G), C^∞ (L77–85) | VALID | ω_{α,s} is even and real-analytic, ω(0) = 1, decreasing, ≤ 1. M_φ = s m_α < ∞ iff α > ½. m_α closed form checked to 15 digits. |
 | Transfer of paper Lemmas 3.2, 4.2–4.6(ii), §4.8, Lemma 4.9 (L61–74) | VALID | Each proof uses only convexity, C², \|∇Φ\| < M_φ, (G3), (G4) and H² ⊥ K. Splitting identity and the weighted Cauchy–Schwarz form of Lemma 4.5 re-derived (§2.2). |
 | Lemma B.1(a), the Euler–Lagrange equation tested against F_λ(O − 1) | VALID | Test function in H² (not bounded, which is not needed). Identity (3.1) exact. All integrals absolutely convergent. Signs re-checked. |
-| Lemma B.1(b), weak-L² tails | VALID | Uniform in λ: the only λ-dependence is the additive 8√λ‖f‖²/φ'(R). Never violated numerically (worst ratio 0.158 over 20 input/functional pairs, Szegő kernels included). |
+| Lemma B.1(b), weak-L² tails | VALID | Uniform in λ: the only λ-dependence is the additive 8√λ‖f‖²/φ'(R). Never violated numerically (worst ratio 0.158 over 20 input/functional pairs, Szegő kernels included). Weaker than the uniform L² bound that the same identity gives (§2.9). |
 | Cor. B.2, moment bound | VALID | Layer cake and integration by parts legitimate (X_x Lipschitz, X' = −N a.e.). σ_α independent of s by scaling. The integral is finite iff α < 1. |
 | Lemma B.4, new key estimate | VALID | The defect bound equals θ²b₀²/4 + 3θ²b₀²/4 exactly (checked symbolically and numerically). Pointwise weight bound for V > Y, and subadditivity, correct. |
 | Thm. B.3: C_*(β) ≤ s m_α(1 + 2σ_α/s²)β^{−2} | VALID | Y and λ₀ depend only on (α, s, θ, β). The limit λ → 0, countable J and θ → 0 are correct. Proves the real-part form. |
@@ -37,7 +45,7 @@ Notation as in the constructor's file. X_R(u) = ∫(u − R)_+ dm. N(x) = m{v > 
 | Remark B.6 (arctan plus Lemma B.1: log loss) | VALID | Constant re-derived: 2π(33 + 2c₂) = 221.66 ≤ 222 and 64π = 201.06 ≤ 202. The term "c₂ + 16" can be c₂ + 8 (loose; no fix needed). |
 | Remark B.7 (β^{−5/2}) | NOT AUDITED | Sketch, not used, correctly tagged. It must not enter the ledger as proved. |
 | Remark B.8 | VALID | 0.10667776 + 5.2602581·(3·10^{−4}) = 0.10825584 < 0.10830989. The margin is 5.4·10^{−5}, small but real. |
-| Remark B.9; "Hypothesis 4.3 is no longer needed" | VALID | Theorem B.3 never uses a uniform L² bound on the minimizers. The hypothesis itself stays open, as stated. |
+| Remark B.9; "Hypothesis 4.3 is no longer needed" | VALID; status of B.9 obsolete | Theorem B.3 never uses a uniform L² bound on the minimizers, so "not needed" is correct. But the hypothesis is not open. Testing the constructor's own identity (3.1) against every zⁿ gives ‖g‖₂² ≤ 2M_φ²‖f‖²/φ'(1)² + 1/(2φ(1)), uniformly in λ (§2.9). This is Lemma L2 of blind reconstruction B, recorded while this audit ran, and re-derived here. Fix F9. |
 | Prop. B.10, real-part lower bound | VALID; KNOWN IN SUBSTANCE | Fix F2: credit Nazarov's Remark 1 (coe.tex L336–370) and paper Prop. 1.7(b). What is new is the remark that the real-part form constrains every F ∈ H^∞, and the value β = (3/(2n))^{1/2} in place of n^{−1/2}. |
 | The profile ω = (1 + r²)^{−α} | VALID; credit missing | It is Nazarov's L^p functional Φ'' = (1+x²)^{2/p−1} with α = 1 − 2/p (coe.tex L410–442); α = ¾ is p = 8. Its use here (bounded gradient for α > ½, integrable against weak-L² tails for α < 1) differs from Nazarov's. Fix F3. |
 | §7(a), (b) | VALID | |
@@ -162,7 +170,8 @@ No input came within a factor of 6 of violating (b), or within a factor of 1.5 o
   through b_j ≥ β.
 - *Constants.* Minimizing s m(1 + 2σ/s²) over s gives s = √(2σ) and C = 2m√(2σ). Independent values are in §3.1.
 - *Sanity checks.* For β = √3/2: 0.675·(4/3) − 0.451 = 0.449 ≤ C_*^{Re} ≤ 36.1. Nazarov's real L^∞ constant is
-  (3π/2)β^{−2} ≈ 4.71β^{−2} (paper (1.2)), so 24.19β^{−2} for the harder analytic problem is plausible. The two extreme
+  (3π/2)β^{−2} ≈ 4.71β^{−2} (paper §1, the display of Nazarov's theorem), so 24.19β^{−2} for the harder analytic problem
+  is plausible. The two extreme
   regimes s → 0 and s → ∞ blow up, as they must.
 
 ### 2.7 Corollary B.4
@@ -174,7 +183,10 @@ in the statement (fix F4; both are valid upper bounds).
 
 ### 2.8 Corollary B.5 (audit target (vi))
 
-The three changes to the paper's proof of Theorem 5.1 are correct. M_φ replaces π/2 everywhere (Lipschitz constant of I and
+Steps 0–3 of the paper's proof of Theorem 5.1 were re-read in this pass. Lemma 4.8 enters only in Step 2, for k ≥ k(j) with
+b = ‖D_{r_k}ψ_j‖_* ≥ (1−η)β. Step 1 uses only that Ψ_λ is Lipschitz and 0 ≤ Ψ_λ(D_rf) ≤ ½. Step 3 uses only |G| ≤ M_φ and
+‖P_−G‖ ≤ √λ. So the three changes listed are the only ones needed, and they are correct. The new (5.2) carries
+(1−θ)²(1−η)²β² in place of (1−η)⁴β⁴/K₀. M_φ replaces π/2 everywhere (Lipschitz constant of I and
 Ψ_λ; bounds for |G^{(k)}| and ‖H‖_∞). b₀ = (1−η)β makes Y and λ₀ independent of j and k. D_{r_k} is a contraction of H², so
 ‖D_{r_k}f‖, ‖D_{r_k}f'_j‖, ‖D_{r_k}ψ_j‖ ≤ 1, and ‖D_{r_k}ψ_j‖_* ≥ (1−η)β for k ≥ k(j), as in the paper. λ_i := min(1/i, λ₀)
 respects Lemma B.4. The continuity of the multi-scale functional uses only that Ψ_λ is M_φ-Lipschitz in L¹. ✓
@@ -193,9 +205,23 @@ respects Lemma B.4. The continuity of the multi-scale functional uses only that 
   minimizers").
 - *B.9 and Hypothesis 4.3.* Hypothesis 4.3 (paper Remark 9.3) asks for ‖g‖² + ‖g'_j‖² ≤ S uniformly. Theorem B.3 uses only
   Lemma B.1 (weak-L²) and Corollary B.2, and never an L² bound on g. So "no longer needed" is correct for the exponent-2
-  conclusion. The constructor correctly keeps the hypothesis itself [open]. Remark: Theorem B.3 also improves the constant of
-  paper Remark 9.5 (Ball's question, Z = L¹/H¹_0) from 143‖w‖ to 24.19‖w‖, at β = 1 in the real-part form. That is a
-  consequence for a revised paper, not a claim of constructor B.
+  conclusion.
+  **However, the hypothesis is true, and B.9's "[open]" is obsolete.** The identity behind it is Lemma L2 of
+  `blind_reconstruction_B.md`, which was recorded at 10:40 UTC while this audit ran; only its status block was read. I
+  re-derived the identity and the crude bound below independently. g\bar F_λ = |g|φ'(|g|) + λ|k|² + λf\bar k, so
+  R := |g|φ'(|g|) + λ|k|² = f\bar G + k\bar F_λ. For n ≥ 0, (k\bar F_λ)^(n) = ⟨k, z^nF_λ⟩ = 0, because z^nF_λ ∈ H² and k ⊥ H².
+  This is the constructor's (3.1) tested against every zⁿ instead of the single function F_λ(O−1). So R̂(n) = (f\bar G)^(n)
+  for n ≥ 0. Since R is real, ‖R‖₂² + R̂(0)² = 2‖P₊(f\bar G)‖₂² ≤ 2M_φ²‖f‖₂² (R ∈ L¹ with ℓ² coefficients, hence R ∈ L²).
+  For |g| ≥ 1, |g| ≤ |g|φ'(|g|)/φ'(1). For |g| < 1, (G5) and I(g) ≤ ½ apply. Together, for ‖f‖ ≤ 1:
+  ‖g‖₂² ≤ 2M_φ²/φ'(1)² + 1/(2φ(1)), uniformly in λ.
+  For arctan this is 8 + c₂ ≈ 9.14. So Hypothesis 4.3 holds with S ≈ 18.3, and the paper's own Remark 9.3 gives
+  C_*(β) ≤ (π/2)(1+S)β^{−2} ≈ 30.3β^{−2} with the paper's functional. This is a second, independent route to exponent 2.
+  It corroborates Theorem B.3, and it shows that the α < 1 device and Lemma B.1 are correct but not needed for the exponent.
+  The blind reconstruction's sharper constants (‖g‖² ≤ 3‖f‖², K = π√6) are not audited here. Numerical spot check in §3.5.
+  Fix F9.
+- *Remark on paper Remark 9.5.* Theorem B.3 also improves the constant of paper Remark 9.5 (Ball's question, Z = L¹/H¹_0)
+  from 143‖w‖ to 24.19‖w‖, at β = 1 in the real-part form. That is a consequence for a revised paper, not a claim of
+  constructor B.
 
 ### 2.10 Proposition B.10 (audit target (vii))
 
@@ -286,12 +312,22 @@ the exact gradient P_−(G + λk). Discrete outer function exp(2P₊log w − me
 
 The test functions are 0, z, z⁵, a Blaschke factor with zero 0.9, and the outer cutoffs at R = 0.5, 1, …, 32. B.1(b) was tested
 at 50 geometric R values in [0.25, max|g|]. Corollary B.2 is far from tight on these inputs (≤ 5%), as §8.2 also reports.
+The constructor's §8.1 ratios for B.1(b) (0.106 at s = 1, 0.042 at s = 5.165, narrowest spike of width 2) are of the same
+size as ours. Ours are a little larger (0.158, 0.067) because they include a spike of width 1.
 
 *Lemma B.4 chain.* ψ = Szegő kernel (ν_ψ = 1, b = (1−r²)^{1/2}), f = 0.5ψ + 0.7·spike at the same point, f' = f − tψ, for
 (r,t) ∈ {(0.98, 0.5), (0.995, 0.5), (0.995, 1)}, θ ∈ {0.3, 0.5}, s ∈ {1, 5.165}. In all 12 cases
 Br ≥ (Cauchy–Schwarz bound with the actual weight) ≥ (Lemma B.4 bound). The actual weight integral is 1.31–1.39 at s = 1
-(bound ≈ 28.2) and 1.02–1.03 at s = 5.165 (bound ≈ 2.01). The outer cutoff of Lemma B.4 is never active at grid scale
-(Y = 254–843 > max V ≈ 31–41), so the defect bound is checked only analytically (§2.5). This is a limitation of the test.
+(bound ≈ 28.2) and 1.02–1.03 at s = 5.165 (bound ≈ 2.01). In these runs the outer cutoff is never active
+(Y = 254–843 > max V ≈ 31–41).
+
+*Lemma B.4 with the cutoff active* (`cutoff_auditB.py`). ψ = 1 (b = 1, ν_ψ = 1) makes Y = 8m/(p(1)θ) ≈ 26.6–28.1 for
+θ ∈ {0.9, 0.95}, below max V = 42–84 for inputs f = c₀ + c₁e^{0.4i}h, where h is the mean-zero analytic part of a spike of
+width 1–2, and f' = f − t. Four (w, c₀, t) configurations, two functionals and two θ give 16 cases, with m{V > Y} = 1–2 grid
+points. Every link held in all 16 cases:
+‖1−O‖² ≤ 2∫log⁺(V/Y) ≤ 2Σ_i(√2/Y)X_{Y/√2}(u_i) ≤ 16m²/(p(1)²Y²) + 32√2√λ/(s p(1)Y) ≤ θ², together with
+|⟨τ,ψ⟩| ≥ 1−θ, weight ≤ D_λ and Br ≥ CS ≥ the Lemma B.4 bound. Typical sizes: ‖1−O‖² ≈ 4–9·10^{−4}, against the Lemma B.1
+bound ≈ 0.20 and θ² ≥ 0.81.
 
 ### 3.4 Proposition B.10 (`prop_b10_auditB.py`)
 
@@ -299,11 +335,21 @@ For n ∈ {2, 3, 4, 6, 10, 25, 100}: the frame operator is exactly I₂; min_j�
 c₀ + c₁z computed exactly; the brute-force minimal ρ equals 1/(√2 sin(π/(2n))). The final inequality holds on a β-grid, with
 minimal margin 4.4·10^{−3}.
 
+### 3.5 The identity behind the uniform L² bound (`l2identity_auditB.py`)
+
+Same model and inputs as §3.3, with α = ¾ and s ∈ {1, 5.165}, 20 cases. ‖R‖₂² + (∫R)² and 2‖P₊(f\bar G)‖₂² agree to a
+relative 10^{−14}–2·10^{−9} on smooth inputs: Szegő kernels r ≤ 0.99, the half-order kernel, multi-kernels, and a kernel
+plus a spike. They differ by up to a factor 2.7 for full-band spikes. That is aliasing of the product k\bar F_λ on the
+periodic grid, which the continuum argument does not see. The inequality ‖R‖₂² ≤ 2M_φ²‖f‖₂² held in all 20 cases (worst
+9.87 ≤ 13.75 at s = 1), and ‖g‖₂² ≤ 1.77 throughout.
+
 ---------------------------------------------------------------------------------------------------------------------
 
 ## 4. Literature
 
-Searched: the arXiv listing and full-text API, an open scholarly-metadata index (title, abstract and author queries; Nazarov's
+Searched: the arXiv listing and full-text API (rate-limited during the final pass), an open scholarly-metadata index (title,
+abstract and author queries, including recency-filtered queries 2015–2026 for "coefficient problem", "plank problem Hardy
+space", "de Leeuw Kahane Katznelson analytic" and Bessel-system variants; Nazarov's
 paper is not indexed there, so citing-works queries are impossible, as `audit_hostile.md` already found), the zbMATH review
 and citing query recorded in `audit_hostile.md`, the survey source (arXiv:2203.05540, versions 1–2), and Nazarov's draft
 `coe.tex`. A second citation index was rate-limited and gave nothing.
@@ -315,7 +361,8 @@ and citing query recorded in `audit_hostile.md`, the survey source (arXiv:2203.0
 | S. V. Kislyakov, Trudy MIAN 155 (1981); Ann. Inst. Fourier 38 (1988) | Disc algebra: every ℓ² sequence is dominated by Taylor coefficient moduli. ℤ₊ is "massive" | System z^j, β = 1. No β-dependence, so no exponent question |
 | E. D. Gluskin, M. Meyer, A. Pajor, Israel J. Math. 87 (1994) 225–242 | Zeros of analytic functions and norms of inverse matrices (Schäffer's question) | Unrelated to the β-exponent |
 | F. Lust-Piquard, "On the coefficient problem: a version of the Kahane–Katznelson–de Leeuw theorem for spaces of matrices", J. Funct. Anal. 149 (1997) 352–376 | Noncommutative coefficient problem, order β^{−3} | Different setting; no H^∞ |
-| W. Verreault, survey of plank problems, arXiv:2203.05540 (journal version 2025/26), §5.3 | Presents Nazarov's theorem; no Hardy spaces | Confirms no H^∞ result as of the survey |
+| W. Verreault, "Plank theorems and their applications: a survey", Bull. London Math. Soc. (2025); arXiv:2203.05540, §5.3 | Presents Nazarov's theorem; no Hardy spaces | Confirms no H^∞ result as of the survey |
+| G. Ajjanagadde, thesis "Fourier analysis on the hypercube, the coefficient problem, and applications" (2020), and a 2019 signal-processing conference paper with coauthors | Applications of Nazarov's real theorem on the Boolean cube | Real setting; no H^∞, no exponent question |
 | Kulikov–Saucedo–Tikhonov (2026 preprint, sparse spectra); Saucedo–Tikhonov (2025) | de Leeuw–Kahane–Katznelson-type results | Unrelated to the exponent |
 | Project paper (`paper/hinf-large`) | 1.144β^{−1} ≤ C_*(β) < 143β^{−4}; Remark 9.3: β^{−2} conditional on Hypothesis 4.3 | B3 is the unconditional version of Remark 9.3 |
 
@@ -330,6 +377,8 @@ and citing query recorded in `audit_hostile.md`, the survey source (arXiv:2203.0
 - *Proposition B.10, the real-part form is of exact order β^{−2}:* **known in substance** (Nazarov's Remark 1; paper
   Prop. 1.7(b)). The observation that it applies to all F ∈ H^∞ in the real-part form is immediate.
 - *The modulus form:* the exponent remains open between 1 and 2. No literature addresses it.
+- *The uniform L² bound for the partial minimizers (§2.9):* no prior source found. It is a short consequence of the
+  Euler–Lagrange equation and Parseval.
 
 ---------------------------------------------------------------------------------------------------------------------
 
@@ -355,3 +404,9 @@ and citing query recorded in `audit_hostile.md`, the survey source (arXiv:2203.0
   σ_α < ∞, which is proved analytically.
 - **F8** (Remark B.6, optional). "c₂ + 16 + 16 log R" can be "c₂ + 8 + 16 log R". The stated constants remain valid as they
   are.
+- **F9** (Remark B.9, §0 B9, the remarks after Lemma B.1, §2, Remark B.6's last sentence, §9 item 4). Replace "[open]" for
+  the uniform L² bound with the following [proved] statement, crediting blind reconstruction B, Lemma L2. Testing (3.1)
+  against every zⁿ gives R̂(n) = (f\bar G)^(n) for n ≥ 0, where R = |g|φ'(|g|) + λ|k|². Hence ‖R‖₂² ≤ 2M_φ²‖f‖₂² and
+  ‖g‖₂² ≤ 2M_φ²/φ'(1)² + 1/(2φ(1)) for ‖f‖ ≤ 1. State that the paper's Remark 9.3 then already gives order β^{−2} with the
+  paper's functional. Lemma B.1 and the α < 1 functional remain valid but are not needed for the exponent; "This is the
+  reason for α < 1" holds only for the Lemma B.1 route. Theorem B.3 is unaffected.

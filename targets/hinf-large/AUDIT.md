@@ -57,3 +57,19 @@ directions force ‖F‖_∞ ≥ 1/(√2 sin(π/2n))). Note: the reconstructor c
 are about 21–42) — the hostile audit should check these constants.
 Status: blind B passed (exponent 2 confirmed with K = π√6); hostile audit B (bc-6a0eb8ed…) running.
 
+## Hostile audit B (bc-6a0eb8ed…, `audit_hostile_B.md`), finished 2026-12-08 02:45 PT — recorded by the coordinator
+No fatal error. VALID: Lemma B.1, Corollary B.2, Lemma B.4, Theorem B.3 (C_*(β) ≤ 27.09β^{−2}), Corollaries B.4, B.5, Proposition B.10. Constants recomputed:
+27.0848 (α = ¾), 24.1813 (α ≈ 0.8407), near-rigorous upper bound 27.0850. Adversarial numerics (Szegő kernels, spikes, active cutoff) never violated Lemma B.1
+or the Lemma B.4 chain. Document VALID WITH FIXES (none touching Theorem B.3): B.10 should credit Nazarov's Remark 1 and the paper's Prop. 1.7(b); the profile
+(1 + x²)^{−α} is Nazarov's L^p functional (credit); §7(c) "at best C ≍ β^{−2}" is heuristic; slips (13.55 vs 13.543; κ undefined; Hessian wording).
+Remark B.9: Hypothesis 4.3 is not open — testing the Euler–Lagrange identity against every z^n bounds the minimizers in L² (re-derived from blind B's Lemma L2);
+the paper's Remark 9.3 then gives about 30β^{−2}, a second route to exponent 2.
+Literature: exponent 2 for H^∞ new as far as we can tell (Nazarov, Bang/Ball, Kislyakov, Gluskin–Meyer–Pajor, Lust-Piquard, Verreault 2025 silent); the exact
+order of the real-part form known in substance.
+
+## Coordinator's verdict on the second pass (2026-12-08 02:45 PT)
+**VERIFIED (hostile audit B + blind reconstruction B): exponent 2 — C_*(β) ≤ C_*^{Re}(β) ≤ 27.09β^{−2} (24.18β^{−2} optimized)**, Corollary B.4 (non-uniform),
+Corollary B.5 (disc algebra), Proposition B.10 (the real-part form is exactly of order β^{−2}; known in substance; credit Nazarov's Remark 1 and the paper's
+Prop. 1.7(b)). The blind's sharper constant K = π√6 ≈ 7.70 rests on its Lemma L2, which the hostile auditor re-derived; it may be used in the paper with the
+complete proof, flagged for the paper audits. N140 stays SOLVED; the sharp exponent for the modulus form is open in [1, 2]. Next: version 2 of paper/hinf-large/.
+
