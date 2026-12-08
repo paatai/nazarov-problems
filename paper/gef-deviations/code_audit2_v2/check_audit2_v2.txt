@@ -1,0 +1,14 @@
+[ok] Lemma 6.7(b): y_n <= 1/(3N) and exact log P >= sum log(y_n^2/2) + ... >= stated bound: 40 cases (N from 80 to 3000, rho_1 from 0.01 to sqrt(N/144)); max log(3N y_n) = -2.48, min gap = 55.5
+[ok] Lemma 6.7(a): sum_{n != N} |xi_n||e_n(z)| / |e_N(z)| < 1 on rho_1 <= |z| <= rho_2 (worst moduli): max ratio = 0.523293 <= 190/363 = 0.523416
+[ok] Lemma 6.9: Theta_0 (exact sums, exact x) <= Theta: 115 cases; max(Theta_0 - Theta) = -26.86
+[ok] Remark 6.5(c): log L_eta (root of (6.6) with equality): eta=0.3: 19.0374, eta=0.2: 31.2592, eta=0.1: 71.7604, eta=0.05: 162.0046, eta=0.01: 1024.6149
+[ok] Cor. 6.10: log(1.582 e^{-4N^2 log L} + e^Theta) <= -(1/2 - eta) N^2 log L at L >= L_eta: 27 cases; max of (log bound + (1/2-eta)N^2 log L)/(N^2 log L) = -0.000242
+[ok] Thm 6.4: -log(Lemma 6.9 bound with eps = 1/log L) >= (1/2)N^2 log L (1 - 2(log log L + 5)/log L), L >= e^(e^2): 18 cases; max normalized excess = -0.00112
+[ok] Thm 6.4: (1-y)^(-2) <= 1 + 6y on [0, 1/2]: grid of 501 points
+[ok] Thm 6.1: (1+eta)(1-eta/4)^2 - 1 = eta/2 - 7eta^2/16 + eta^3/16: difference expands to 0
+[ok] Remark 6.6: delta^4 Z_{nu/delta^2} = (nu^2/4)(2 log nu + 4 log(1/delta) - 1); Z_p = int_0^p x log x dx for p >= e: differences 0, 0
+[ok] Table 2 (independent optimizer) and the text below it: Q=10^6: lower 0.2548, upper 1.4177, best delta 0.09303; Q=10^10: lower 0.5109, upper 1.2679, best delta 0.07599; Q=10^20: lower 0.7262, upper 1.1468, best delta 0.05635; Q=10^100: lower 0.9314, upper 1.0359, best delta 0.02645; Q=10^1000: lower 0.9911, upper 1.0046, best delta 0.008489; Q=10^10000: lower 0.9989, upper 1.0006, best delta 0.00269; lower at Q=10^4: -0.0368
+[ok] Table 2: finite-r bounds at Q = 10^6 approach the stated limits: upper at r=10,100,1000: 1.41772, 1.41772, 1.41772; lower: 0.25483, 0.25483, 0.25483
+[ok] (6.2) up to N = 10^6 (relative, float): max rel. excess -1.04e-06, 0.00e+00 (negative = bound holds)
+
+ALL AUDIT CHECKS PASSED
