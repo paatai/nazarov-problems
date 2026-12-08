@@ -295,3 +295,90 @@ I checked all ten DOIs against Crossref; title, journal, volume, issue, pages, y
     40 digits; the construction rebuilt from the Szegő recursion and quadrature; all numerical constants; the Watson
     and Landau bounds; (5.3) by quadrature; the column sums and Löwdin bases.
   - `audit1_gluing_scale.py` → `audit1_gluing_scale_output.txt` (40 s): η(n) and D_* for n ≤ 128.
+
+## Confirmation round (revision 1)
+
+- Checked: revision 1 (commit d89c7c5b), 13 pp. `main.tex` md5 294b91b8c3804a7ecb828d002659f1e2 and `main.pdf` md5
+  5ee41c453300803c76b3bce33ba244b6, checked at the start and at the end of this round; both equal the files of d89c7c5b.
+- Read: `REVISIONS.md`, and `git diff 187843e7 d89c7c5b` for `main.tex`, `code/check_clusters.py`,
+  `code/check_clusters_output.txt` and `STATUS.md`. I did not read the other auditor's report or scratch files. I judged
+  its fix G1 and suggestions S1–S5 from the texts quoted in `REVISIONS.md` and from the diff.
+- Scratch work in `/tmp` only. No file other than this report was edited.
+
+### Verdict: PASS
+
+R1 and R2 are correctly applied, including the deviations the reviser reports. The paper's gluing numbers match the
+output of the rerun script. No other change introduces an error or an overclaim. The build is clean and reproduces the
+committed PDF.
+
+### 1. Required fixes R1 and R2
+
+- R1 (Remark 6.1, l. 519, p. 11): applied verbatim with my text.
+- R2 (§6, l. 530, p. 12): the ten numbers are exactly those of R2. η(D) at D = n is 1.040, 1.496, 1.983, 2.720, 3.669,
+  and D_* = 0.905, 0.840, 0.733, 0.714, 0.698 times n². The three deviations the reviser reports are correct:
+  - S2's wording, "η(D) at D = n equals", is fine.
+  - The clause "(the quantity η of Proposition 5.1 for these two blocks)" is correct. Proposition 5.1 defines
+    η = ‖X‖_{1→1}, the largest column sum of the off-diagonal part X. For two blocks, the columns of X are those of the
+    cross-Gram matrix A and those of A*. By (5.3), |A_{kl}| depends only on |k − l| and min(k, l), so the row sums of A
+    equal its column sums, and η is the column-sum norm of A, which is what the script computes.
+  - "So, numerically, the scale ..." is the first part of my O1.
+- Code: part (6) of `code/check_clusters.py` now does the following.
+  - It evaluates η at D = n itself.
+  - It scans [0.02n², 3n²] with step 0.01, refines every local maximum above 0.45 after the last sampled crossing of 1/2
+    (bounded Brent), and locates the crossing by bisection.
+  - It checks that the scan extends past Dg = (2/3)(2K_W n²(n+1))^{2/3}, beyond which the analytic bound applies, and
+    that 3Dg/2 ≥ 2(2n − 1), which is Watson's hypothesis |Λ| ≥ 2ν.
+  - The vectorised η uses step-2 prefix sums of i^m (m+1) J_{m+1}(Λ), which reproduces (5.3); its maximum deviation from
+    `cross_block` is 5.6·10^{−17}.
+  - I checked the logic. A refined peak above 1/2 can only move the crossing to the right, and every sample after the
+    last sampled crossing is at most 1/2, so the bisection bracket is valid.
+- Rerun on a copy in `/tmp`, at nice 10 with one thread: exit 0 in 80.2 s.
+  - The output is identical to the committed `check_clusters_output.txt` except the total-time line (79.9 s against
+    79.3 s), and parts (1)–(5) are identical to revision 0.
+  - Part (6) gives exactly the paper's numbers. It also agrees with my independent `code_audit1/audit1_gluing_scale.py`:
+    D_* = 3.621, 13.447, 46.930, 182.905, 714.813 against 3.62, 13.45, 46.93, 182.91, 714.81.
+  - The largest local maxima of η after D_* lie between 0.3656 and 0.4989, all below 1/2.
+
+### 2. The other changes
+
+Every change lies inside one source line (11 lines changed; 597 lines before and after), as `REVISIONS.md` says. All are
+correct.
+- G1 (l. 46, 119, 522): "smallest" is removed in all three places. The two remaining uses are correct: "smallest
+  eigenvalue" in Remark 3.3, and "the smallest D_*" in §6.
+  - The new parenthetical at l. 522, "already the point 0 with multiplicity n ≥ 2 together with the single point D = n is
+    not covered", is correct as a statement about a uniform constant, which is the sense of Problem 2.
+  - That multiset is not a progression and is not covered by Theorem B, because it has a multiple point. Nor is it
+    covered by Theorem C, because the gap n is less than 4.6n².
+  - Gluing with Proposition 5.1 and Chebyshev blocks fails too. By (5.3), the column sum at D = n is
+    (2/Λ)Σ_{k<n}(k+1)|J_{k+1}(3n/2)|. I computed 0.874 for n = 2, 1.033 for n = 10, 1.721 for n = 32 and 3.397 for
+    n = 128, so it exceeds 1 from n = 10 on.
+- O2 (l. 46): my wording.
+- O4 (l. 85, and Remark 3.3 at l. 259 for consistency): "§§2–5" is correct.
+- S3 (l. 421, Remark 4.11(b)): correct.
+  - The script's C_δ column does not increase along the eleven steps; it goes from 1.029884 down to 1.000000 at
+    δ = 2.09439.
+  - The limit 1 as δ → 2π/3 follows from the closed forms: a → 0, M_δ/m_δ → 1 and B_δ → 1.
+- S1 = O5 (l. 473): "p. 447 of the 1922 edition" is correct; that is the edition in which I checked the page.
+- S5 (l. 528): for n = 1 the multiset {0, D} is a two-term progression, covered by Theorem A.
+- S4 (l. 552): the further test case, multiplicities n and 1, is indeed not an instance of Problem 2. The paper does not
+  settle it (see G1 above), so listing it as open is accurate.
+- `STATUS.md`: the changes agree with the paper and with `REVISIONS.md`.
+- One remark that requires no fix, about l. 119: "whereas the open case of Problem 2 concerns gaps of order n_*". As §6
+  says, Problem 2 is also open for larger gaps below 4.6n², apart from small D for each fixed n. This was my optional O3,
+  and the reviser gave a reasonable argument for declining it.
+
+### 3. Build, metadata, author line, acknowledgment
+
+- Build: a fresh copy in `/tmp`, four pdflatex passes, all exit 0.
+  - The log has no warnings, no undefined references or citations, and no overfull or underfull boxes. The only lines
+    matching "warning", "error" or "rerun" are package information lines.
+  - The PDF has 13 pages. PDF Info: Title is the paper title, Author is "Curated by Paata Ivanisvili", and Subject,
+    Keywords, Creator and Producer are empty.
+  - After masking /CreationDate, /ModDate and /ID, the rebuilt PDF is byte-identical to the committed `main.pdf` (both
+    are 454889 bytes), and the extracted texts are identical.
+  - Every changed passage appears on the page stated in `REVISIONS.md` (pp. 1, 2, 3, 6, 9, 10, 11, 12).
+- Author line unchanged: l. 39 `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and l. 5
+  `pdfauthor={Curated by Paata Ivanisvili}`.
+- Acknowledgment: the line at l. 555 is unchanged and is still the only mention of software agents, both in `main.tex`
+  and in the PDF text.
+- There are no e-mail addresses. `code/`, `STATUS.md` and `REVISIONS.md` contain no company, lab or product names.

@@ -14,6 +14,7 @@ this repo (green), partially solved in this repo (half), and open (red) split by
 rows do not sum to the number of problems."""
 import os
 import re
+import subprocess
 import sys
 import yaml
 
@@ -127,12 +128,18 @@ def paper_title(target):
     return " ".join(t.split())
 
 
+def tracked(path):
+    """A paper PDF is linked only once it is in the git index, so drafts never produce dead links."""
+    return subprocess.run(["git", "-C", ROOT, "ls-files", "--error-unmatch", path],
+                          capture_output=True).returncode == 0
+
+
 def paper_info(p):
     target = p.get("target")
     if not target or p.get("our_status", "").startswith("No progress"):
         return None
     pdf = os.path.join("paper", target, "main.pdf")
-    if not os.path.exists(os.path.join(ROOT, pdf)):
+    if not os.path.exists(os.path.join(ROOT, pdf)) or not tracked(pdf):
         return None
     status_file = os.path.join(ROOT, "paper", target, "STATUS.md")
     final = os.path.exists(status_file) and "FINAL" in open(status_file).read()

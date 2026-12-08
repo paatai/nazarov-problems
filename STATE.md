@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 14:37 PT (= 22:37 UTC; hour ~67 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 14:40 PT (= 22:40 UTC; hour ~67 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -410,7 +410,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   md5 38be2e03…): PASS WITH FIXES, 2 required fixes: R1 (Remark 6.1, l. 519: "asks whether" → "has a positive answer if"; converse needs
   inf λ > 0, unproved; (1.1) bounds the barrier by 1), R2 (§6 l. 530: gluing-scale numbers off in the 3rd digit; fix check_clusters.py part (6)).
   Revision 1 done (14:23 PT; md5 294b91b8… / 5ee41c45…; 13 pp.; R1, R2, G1 + S1–S5, O1 (part), O2, O4; check_clusters.py part (6) fixed and rerun;
-  REVISIONS.md); confirmation by paper auditor 2: PASS (14:29 PT); confirmation by paper auditor 1 (resumed) running.
+  REVISIONS.md); confirmations: auditor 2 PASS (14:29 PT), auditor 1 PASS (14:39 PT) → **paper FINAL** (13 pp.; 79 final papers).
   Paper audit 2 (13:58 PT; AUDIT_paper_2.md, md5 479790dd…): PASS WITH FIXES, 1 required fix G1 (drop "smallest open case" at main.tex l. 46,
   119, 522: one cluster of n frequencies plus one frequency at distance ≍ n is smaller and also uncovered); optional S1–S5; Theorems A, B, C,
   Prop 4.10 ((9/8)^{1/4}) and the flagged one-proof items independently re-derived. Revision 1 launched (see below).

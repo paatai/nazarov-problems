@@ -296,7 +296,7 @@ with `nice -n 10`; runtimes are wall clock as printed by the scripts.
   grid), rewritten as one self-contained script.
 
 ## Status
-**Revision 1 — awaiting confirmation by both paper auditors** (revision 1: `main.tex` md5
+**FINAL** (2026-12-08 14:39 PT; passed two independent paper audits: both PASS WITH FIXES on revision 0, and both confirmed revision 1 with PASS — `AUDIT_paper_1.md` and `AUDIT_paper_2.md`, sections "Confirmation round (revision 1)"; the (9/8)^{1/4} constant, Lemmas 4.8(b), 4.9(iv) and Theorem C now have an independent second check by paper audit 2; commit of revision 1: d89c7c5b). (History) Revision 1 was awaiting confirmation by both paper auditors (revision 1: `main.tex` md5
 294b91b8c3804a7ecb828d002659f1e2, `main.pdf` md5 5ee41c453300803c76b3bce33ba244b6, 13 pp.; revision 0: `main.tex` md5
 f22458014a4df7d41ef8b71992c1bff0, `main.pdf` md5 acb2bf8fe593d7e49be9d59e1bf52c09, 13 pp., written 2026-12-08 13:20 PT;
 both paper audits of revision 0: PASS WITH FIXES; changes in `REVISIONS.md`). Credit as recorded in `AUDIT.md`: Theorem A new as far
