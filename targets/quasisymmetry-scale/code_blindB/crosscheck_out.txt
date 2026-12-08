@@ -1,0 +1,6 @@
+(1) max rel. diff series vs hyp2f1: 9.18e-48
+(2) max rel. diff z^j F_{n,j} vs closed form: 5.33e-48
+(3) n*theta=3.4, phi=1.9: zeta=-0.785+2.298j, |Im zeta|>pi/2: True;  u*rho/eps = -5.360931e-01, background*rho/eps = -4.809812e-01
+(3) n*theta=1.0, phi=1.2: zeta=0.259+0.666j, |Im zeta|>pi/2: False;  u*rho/eps = -1.019699e+00, background*rho/eps = -1.171583e+00
+(3) n*theta=3.0, phi=0.3: zeta=2.047+0.633j, |Im zeta|>pi/2: False;  u*rho/eps = -9.062757e+03, background*rho/eps = -2.852567e-01
+(3) n*theta=2.0, phi=0.05: zeta=1.427+0.071j, |Im zeta|>pi/2: False;  u*rho/eps = +1.276767e+02, background*rho/eps = -8.227083e-02

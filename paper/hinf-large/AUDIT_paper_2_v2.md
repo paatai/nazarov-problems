@@ -25,9 +25,13 @@ None.
 
 | # | Location | Problem | Exact replacement text |
 |---|---|---|---|
-| P1 | §9.3: the definitions before Lemma 9.6, the numerical paragraph, Lemma 9.6 and its proof, and the proof of Lemma 9.7 (`main.tex` lines 726–771) | The symbol Ψ_α(x) = (1+x²)^α − 1 collides with Ψ_λ, the partial-minimum functional. Ψ_λ is used in the same section (Lemma 9.2 and the proof of Theorem 9.9) and in Remark 10.6. For example, Ψ_{3/4} reads like Ψ_λ at λ = 3/4. | Replace every `\Psi_\alpha` by `\Upsilon_\alpha`, including `\Psi_\alpha'` and `\Psi_\alpha''`. There are 23 occurrences, all on lines 726, 728, 732, 737, 748, 750, 752, 756 and 771. Make no other change. `\Upsilon` is not used anywhere else in the paper. The same rename applies to the new text of P3. |
+| P1 | §9.3 (the definitions before Lemma 9.6, the numerical paragraph, Lemma 9.6 and its proof) and the proof of Lemma 9.7 in §9.4 (`main.tex` lines 726–771) | The symbol Ψ_α(x) = (1+x²)^α − 1 collides with Ψ_λ, the partial-minimum functional. Section 9 also uses Ψ_λ: it is defined for Φ_{α,s} in the paragraph before Lemma 9.2 (line 657) and used in the proof of Theorem 9.9 (line 795). It appears again in Remark 10.6 (line 910). For example, Ψ_{3/4} reads like Ψ_λ at λ = 3/4. | Replace every `\Psi_\alpha` by `\Upsilon_\alpha`, including `\Psi_\alpha'` and `\Psi_\alpha''`. There are 27 occurrences, all on lines 726, 728, 732, 737, 748, 750, 752, 756 and 771. Make no other change. `\Upsilon` is not used anywhere else in the paper. The same rename applies to the new text of P3. |
 | P2 | §1.5, line 208, the two sentences beginning "With the $L^2$ bound, the norming function" | By contrast, the text suggests that the proof of Theorem 1.8 still needs a cutoff. It does not: Lemma 9.7 also uses τ = ν_ψ with no cutoff, and the weak-L² bound enters through Lemma 9.6. | Replace `With the $L^2$ bound, the norming function $\nu_\psi$ itself serves as test function for the Bregman term, and no cutoff is needed (Theorem~\ref{thm:pisix}). For Theorem~\ref{thm:exp2} we combine the weak-$L^2$ bound with the functionals` by `With these bounds the norming function $\nu_\psi$ itself serves as test function for the Bregman term, and no cutoff is needed: for Theorem~\ref{thm:pisix} we combine the $L^2$ bound with the functional $\Phi$, and for Theorem~\ref{thm:exp2} the weak-$L^2$ bound with the functionals`. The rest of the sentence, from `$\Phi_{\alpha,s}(z)=` onward, is unchanged. |
 | P3 | §9.3, line 732, the sentence ending "…gives $\sigma_{3/4}<13.3377$ and $2m_{3/4}(2\sigma_{3/4})^{1/2}<27.085$" | The numerical constants of Theorem 1.8 rest on this computation, and the text says so. However, it describes only the upper bound for the integral. It does not say how the other two ingredients of σ_α are bounded: q_α(1) (inside A_α) from below, and p_α (inside b_α) from below. It also gives no form for the tail. `code/constants_v2.py` handles all three, and the paper should say how. | Replace `left Riemann sums bound the integral from above; such a computation in floating-point arithmetic with explicit margins, with an explicit bound for the tail, gives` by `left Riemann sums on a geometric grid in $[1,X]$, $X=10^{16}$, bound the integral over $[1,X]$ from above; since $\Psi_\alpha''(x)\le2\alpha x^{2\alpha-2}$ and $b_\alpha(x)\le2m_\alpha^2/(p_\alpha(X)^2x)$ for $x\ge X$, the integral over $[X,\infty)$ is at most $2\alpha m_\alpha^2X^{2\alpha-2}/((1-\alpha)p_\alpha(X)^2)$; and right Riemann sums of the decreasing function $(1-t)(1+t^2)^{-\alpha}$ bound $q_\alpha(1)=\int_0^1(1-t)(1+t^2)^{-\alpha}\,dt$ from below. Such a computation in floating-point arithmetic, with $p_\alpha$ evaluated through the regularized incomplete beta function and decreased by the relative margin $10^{-9}$, gives`. With P1 applied, write `\Upsilon_\alpha''` in place of `\Psi_\alpha''`. |
+
+I checked that P1–P3 apply verbatim: each "replace" string occurs exactly once in `main.tex`. I applied all three to a
+copy in `/tmp/fixcheck` and compiled it. It builds cleanly: 22 pp., no warnings, no undefined references and no over- or
+underfull boxes. The paper itself was not edited.
 
 ## Details
 
@@ -55,13 +59,18 @@ Notation: ⟨u,v⟩ = ∫u v̄ dm; K̄ is the anti-analytic part; g = f+k with k
 - **Lemma 9.4(a) (weak-L² tail).** Take w = O−1, where O is outer with |O| = min(1, R/|g|); O exists because
   log⁺(|g|/R) ≤ |g|/R. The real part of (9.1) gives ∫(v+λ|k|²)(1−Re O) ≤ M‖f‖·‖1−O‖. Since 1−Re O ≥ 1−|O| and
   v(1−|O|) ≥ φ′(R)(|g|−R)₊, the left side is at least φ′(R)·X_R. Also ‖1−O‖² ≤ 2(1−O(0)) ≤ 2X_R/R. Together these give
-  X_R ≤ 2M²‖f‖²/(φ′(R)²R). The paper's bound has no λ-term, and that is correct because the λ-terms enter with the right sign.
+  X_R ≤ 2M²‖f‖²/(φ′(R)²R). The paper's bound has no λ-term, and that is correct: the λ cross terms cancel in (9.1), and the
+  remaining term λ∫|k|²(1−Re O) is nonnegative, so it can be dropped.
 - **Lemma 9.4(b) (L² identity).** Take w = zⁿ, n ≥ 0. With W = v+λ|k|², which is real and in L², we get Ŵ(n) = (fḠ)^(n)
   for n ≥ 0. Parseval then gives ‖W‖² + (∫W)² = 2‖P₊(fḠ)‖² ≤ 2M²‖f‖², and ∫v² ≤ ∫W² because 0 ≤ v ≤ W.
-- **Corollary 9.5.** For the plain Φ, ‖f‖ ≤ 1, |g| ≤ 1 on one set and |g|arctan|g| ≥ … on its complement. The bound is
-  ‖g‖² ≤ 2M²/φ′(1)² + 1/(2φ(1)) = 8 + c₂. Correct.
+- **Corollary 9.5.** Take the plain Φ and ‖f‖ ≤ 1.
+  - On {|g| ≥ 1}, |g| ≤ 4v/π. Lemma 9.4(b) with M = π/2 then bounds this part by (16/π²)(π²/2) = 8.
+  - On {|g| < 1}, I(g) ≤ ½ and Lemma 3.2(iv) bound this part by c₂.
+
+  This is correct. It is the F9 bound 2M²/φ′(1)² + 1/(2φ(1)) = 8 + c₂, since c₂ = 1/(2φ(1)) = 1.13941.
 - **Lemma 9.6 (moment bound ∫Ψ_α(|g|/s) ≤ σ_α/s²).** I checked every step:
-  - the layer-cake formula with Y_x = s⁻²X_{sx};
+  - the layer-cake formula with y = |g|/s, N(x) = m{y > x} and Y_x = ∫(y−x)₊ = s⁻¹X_{sx};
+  - Y_x ≤ s⁻²b_α(x), from Lemma 9.4(a) with R = sx and φ′(sx) = s·p_α(x);
   - the integration by parts on [1,∞), including the boundary terms and the a.e. derivative −N of Y;
   - (log Ψ″_α)′ < 0 and the formula for Ψ″_α;
   - the inequality 0 < 1−(1−α)2^α ≤ 1;
