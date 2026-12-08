@@ -1,0 +1,8 @@
+s=0.861354 L=1 c=0.077667 x*=3.53554e-7 j0=2 p=1 eta=1.41421e-6
+(4.1): True
+j_b=707107 k_b=707108 |err_b|=4.41049e-8 <= tau=0.000310668: True
+n=707110
+i=0: j=707107 k=707108 n-j=3 condition holds: True
+i=1: j=707108 k=707109 n-j=2 condition holds: True
+i=2: j=707109 k=707110 n-j=1 condition holds: True
+N(a^n) (scanning n-j <= L+40) = 6 >= M=3: True

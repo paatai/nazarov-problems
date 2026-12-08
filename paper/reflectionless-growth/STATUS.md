@@ -9,19 +9,23 @@
     this question with ε = s/2" (checked against `data/src/P104/main.tex` and `data/pdf/P104.txt`).
   - Every number cited from [JN2] is a printed number of arXiv:1507.08329v1, and the bibliography entry says so. Checked
     there: the quotation "The growth of a reflectionless measure at infinity is something we do not yet understand particularly
-    well" (p. 25), the hope that this sheds light on Question 1.2 (p. 25; Question 1.2 itself on p. 3), Lemma 10.1 and the
+    well" (p. 25), the hope that this sheds light on Question 1.2 (p. 25; Question 1.2 itself on p. 4), Lemma 10.1 and the
     extended pairing for non-mean-zero φ (p. 25), the remark that Λ-reasonable measures are uniformly diffuse at infinity
-    (p. 25), condition (10.1), Proposition 10.2 (p. 27) and its proof by the coordinate tests x_j (pp. 27–28; the proof is
-    written for finite measures), §1.1 (flat measures cH^s|_L are reflectionless, p. 2), §1.3 ("infinite energy", p. 5),
-    §§2.1 and 2.3 (definitions, pp. 5 and 7–8), Lemma 9.3 (divergence of the Riesz field, p. 24), Proposition 3.3 is not cited.
+    (p. 25), condition (10.1) (p. 25), Proposition 10.2 (p. 27) and its proof by the coordinate tests x_j (pp. 27–28; the
+    proof is written for finite measures), §1.1 (flat measures cH^s|_L are reflectionless, p. 2), §1.3 ("infinite energy",
+    p. 5; §1.3 runs from p. 3 to §2 on p. 5), §§2.1 and 2.3 (definitions, pp. 5 and 7–8), Lemma 9.3 (divergence of the
+    Riesz field, p. 24). PDF page numbers equal printed page numbers in arXiv v1.
   - [JN1] numbers are those of arXiv:1409.8556v1, checked against `data/src/P097/main.tex` and `data/pdf/P097.txt`:
     §§3–5 (bilinear forms, reflectionless measures, nice measures) and §8 "Weak convergence results" (uniformly diffuse
     sequences with uniformly restricted growth).
 - Answer, with the scope of `targets/reflectionless-growth/AUDIT.md` (coordinator's verdict, 2026-12-08 05:19 PT):
   **N055 is PARTIAL (modest).**
-  - Question 10.4 remains open. No power lower bound for µ(B(0,R)) is proved, neither for all large R nor along a sequence
-    of radii, for no exponent a > 0. The only known lower bound, µ(ℝ^d) = ∞, is Lemma 2.4 (known).
-  - The abstract (second sentence), §1.1 (last paragraph), §1.6 (Scope) and §9 (first sentence) all say this.
+  - Question 10.4 remains open. No power lower bound for µ(B(0,R)) is proved, for any exponent a > 0, neither for all large
+    R nor along a sequence of radii. The only unconditional lower bound for the growth of µ in the paper is µ(ℝ^d) = ∞
+    (Lemma 2.4, known).
+  - The abstract (second sentence: "We do not answer this question, which remains open"), §1.1 (last paragraph: "This paper
+    does not answer Question 10.4"), §1.6 (Scope: "This paper does not answer Question 10.4, which remains open") and §9
+    (first sentence: "Question 10.4 of [JN2] remains open") all say this.
   - Proved unconditionally: statements about isolated clusters (empty annuli) and light annuli. Theorem E is conditional on
     the light annulus lemma (LAL), which is stated as Problem 1 and not proved; even under (LAL) it gives growth only along a
     sequence and with an exponent a₀ ≤ 1/2 < s/2.
@@ -32,12 +36,12 @@
     `\NoCaseChange` is the LaTeX kernel command; none of the existing papers defines it, and neither does this one. The PDF
     Author is "Curated by Paata Ivanisvili"; Creator and Producer are empty; Title is the paper title. hyperref is loaded with
     `hidelinks` and `hypertexnames=false`. The preamble is that of `paper/quasisymmetry-scale/main.tex`, plus an `example`
-    environment and notation macros.
-  - Built with four pdflatex passes (TeX Live 2023): no warnings, no undefined references, no over- or underfull boxes.
-    Auxiliary files removed.
+    environment and notation macros, minus the unused lettered-lemma environment.
+  - Built with four pdflatex passes: no warnings, no undefined references, no over- or underfull boxes. Auxiliary files
+    removed.
   - The only mention of companies or software agents is the required last line before the bibliography (unnumbered
-    Acknowledgments subsection): "This work was done with Grok Bot and Cursor agents." A search of `main.tex`, the PDF text
-    and `code/` for company, product and lab names finds nothing else.
+    Acknowledgments subsection), in the required wording. A search of `main.tex`, the PDF text and `code/` for company,
+    product and lab names finds nothing else.
   - Numbering: the main results are lettered (Proposition A, Theorems B, C, Corollary D, Theorem E; stated in §1.4, proved
     in §§3–6 and 8). Everything else is numbered by section with one shared counter (equations included).
   - Structure:
@@ -67,7 +71,7 @@
     Corollary 7.3 → Corollary 7.7 (constant called κ instead of K₀); hostile S1 → Corollary 7.9.
   - LAL → (LAL) in §1.4, Remark 8.1, Problem 1. Theorem 8.1 → Theorem E.
   - Constructor §9 (failed routes) → only the first-moment, energy and blow-down remarks of §9.1 (each with its one-line
-    reason); the hostile audit's zero-net-force derivation → Remark 3.4.
+    reason); the constructor's "zero net force" identity (§9.1 there; re-derived in hostile §14) → Remark 3.4.
   - Changes of presentation: Prop. 7.1 uses the scale-invariant cut-off θ = min{1, max{0, (ρ₂/2+ρ−|x−p|)/ρ}} of the blind
     reconstruction (the constructor's "+1" was not scale invariant; harmless). The proof of Proposition A uses
     ε = (ρ₂−ρ₁)/3 as in the constructor. The estimate X ≤ 2∫_𝒜∫_Ω|x−y|^{1−s} with 𝒜 = Ω∖B̄(p,ρ) follows the blind reconstruction.
@@ -91,27 +95,27 @@ coordinator's verdict). "BEYOND" means beyond that verified list.
 
 | Item | Statement | Source in target files | Status |
 |---|---|---|---|
-| §1.1 | Verbatim quote of [JN2, Question 10.4] and of two sentences of [JN2, §10] | `data/src/P104/main.tex`, `data/pdf/P104.txt` | checked against the source (pp. 25, 28 of arXiv v1) |
+| §1.1 | Verbatim quote of [JN2, Question 10.4] with the sentence after it; the title and first sentence of [JN2, §10] quoted, the last clause of its second sentence paraphrased | `data/src/P104/main.tex`, `data/pdf/P104.txt` | checked against the source (pp. 25, 28 of arXiv v1) |
 | §1.2 | Definitions; independence of the pairing from ψ | NOTE §2, constructor §1; hostile §0 | definitions as in [JN2, §§2.1, 2.3]; the independence argument (swap of halves) is elementary, written out in the paper |
-| §1.3 | (Q_s), (Q_JN), (P), (P′); implications; flat measures show exponent s optimal; none proved | NOTE §§1–2 | faithful reading as in NOTE; "none proved" rests on hostile §N |
-| (M1)–(M3), (K1)–(K4) | measure and kernel estimates | constructor §1; blind W1–W5; hostile §§1–2 | verified (hostile: VALID; blind) |
-| Lemma 2.1 | Λ-nice ⇒ uniformly diffuse at infinity, quotient ≤ sΛδ | constructor 2.1; blind W1 | verified; routine (hostile §N) |
-| Remark 2.2 | [JN2, Lemma 10.1] applies to Λ-nice µ under (10.1); (10.1) holds if µ(B(0,R)) = O(R^a), a < s | constructor 2.1 | verified (blind W1) |
-| Lemma 2.4 | µ ≠ 0 ⇒ µ(ℝ^d) = ∞ | constructor 2.2; blind W1 | verified; KNOWN ([JN2, §1.3 and Prop. 10.2]); the remark that JN2's proof is written for finite measures is from the source |
-| Lemma 3.1 | splitting formula (3.2) | constructor 3.1; blind W2 | verified; routine |
-| Prop. A | gap ⇒ 𝐄 = −2𝐍 | constructor 3.2; blind W3; hostile §4 | verified; NEW as far as we can tell (short derivation from the JN2 virial mechanism) |
-| Remark 3.3 | (a) identity without reflectionlessness; (b) bounded support ⇒ µ = 0 | (a) hostile `check_split_virial_discrete.py`; (b) immediate | (a) from the proof; (b) BEYOND, one line |
-| Remark 3.4 | zero net force under (10.1) | hostile audit (re-derivation of constructor's first-moment route) | BEYOND the verified list (hostile only); not used |
-| Thm B | µ(B̄(p,ρ₁)) ≤ s2^{2s+1}ρ₁^{s+1}I ≤ c₄ρ₁^{s+1}S/ρ₂, c₄ = s(s+1)2^{2s+1} | constructor 4.1; blind W4 (c₄ exact) | verified; NEW as far as we can tell |
+| §1.3 | (Q_s), (Q_JN), (P), (P′); implications; flat measures show exponent s optimal; none proved | NOTE §2 (precise statements fixed for this target) | faithful reading as in NOTE; "none proved" rests on hostile §N |
+| (M1)–(M3), (K1)–(K4) | measure and kernel estimates | constructor §1; blind §0 and W1–W5; hostile §1 | verified (hostile: VALID; blind) |
+| Lemma 2.1 | Λ-nice ⇒ uniformly diffuse at infinity, quotient ≤ sΛδ | constructor 2.1; blind W1(a); hostile §2 | verified; routine (hostile §N) |
+| Remark 2.2 | [JN2, Lemma 10.1] applies to Λ-nice µ under (10.1); (10.1) holds if µ(B(0,R)) = O(R^a), a < s | constructor 2.1; blind W1(b) | verified (blind W1: hypotheses of [JN2, Lemma 10.1] checked) |
+| Lemma 2.4 | µ ≠ 0 ⇒ µ(ℝ^d) = ∞ | constructor 2.2; blind W1(c); hostile §3 | verified; KNOWN ([JN2, §1.3 and Prop. 10.2]); the remark that JN2's proof is written for finite measures is from the source |
+| Lemma 3.1 | splitting formula (3.2) | constructor 3.1; blind W2; hostile §4 | verified; routine |
+| Prop. A | gap ⇒ 𝐄 = −2𝐍 | constructor 3.2; blind W3; hostile §5 | verified; NEW as far as we can tell (short derivation from the JN2 virial mechanism) |
+| Remark 3.3 | (a) pairing = −½𝐄 − 𝐍 without reflectionlessness; (b) bounded support ⇒ µ = 0 | (a) the proof of Prop. A; checked numerically in hostile `check_split_virial_discrete.py` (A) and blind `checks.py` (C5); (b) immediate | (a) read off from the proof; (b) BEYOND, one line (the compactly supported case of Lemma 2.4) |
+| Remark 3.4 | zero net force under (10.1) | constructor §9.1 (route tried, not claimed); re-derived in hostile §14 | BEYOND the verified list (hostile only); not used |
+| Thm B | µ(B̄(p,ρ₁)) ≤ s2^{2s+1}ρ₁^{s+1}I ≤ c₄ρ₁^{s+1}S/ρ₂, c₄ = s(s+1)2^{2s+1} | constructor 4.1; blind W4 (c₄ exact); hostile §6 | verified; NEW as far as we can tell |
 | Remark 4.1 | c₄ ≥ 16; I > 0 if µ(C) > 0 | — | elementary |
 | Thm C | λ_k ≤ c₅(s,k)(ρ₁/ρ₂)ρ₁²µ(C), c₅ = s(s+1)2^{s+2}(3/2)^{s+1}/(k−s−1); summed form (F1) | constructor 5.1; blind W5 (smaller c₅); hostile §7 (F1) | verified; NEW as far as we can tell; **constant from the blind reconstruction (flagged)** |
 | Remark 5.1 | λ_k ≤ k c₅(s,k)²(ρ₁/ρ₂)²ρ₁²µ(C) | blind W5 "sharper form" | BEYOND (blind only; flagged) |
 | Remark 5.2 | k = d: hyperplane; planes of dimension < s carry no mass | — | elementary |
-| Cor. D | (i) S(p,Γρ) ≥ (Γ/c₄)D(p,ρ); (ii) lacunary shells ⇒ µ = 0 (F2) | constructor 6.1, 6.2; blind W6; hostile §9 | verified; NEW as far as we can tell |
+| Cor. D | (i) S(p,Γρ) ≥ (Γ/c₄)D(p,ρ); (ii) lacunary shells ⇒ µ = 0 (F2) | constructor 6.1, 6.2; blind W6; hostile §§8–9 | verified; NEW as far as we can tell |
 | Example 6.1 | lacunary sphere measures are nice, any growth R^a (0 < a ≤ s) | constructor 6.2 Example; hostile §9 ("The Example is correct") | verified; the explicit Λ = c_d + (1−Θ^{−s})^{−1} and the variant m_k = 1 (growth ≍ log R) are BEYOND, elementary |
 | Prop. 7.1 | identity (7.2), inequality (7.3) with s(s+1)2^{s+4} | constructor 7.1; blind W7 (2^{s+4}); hostile §10 | verified; routine; **constant 2^{s+4} from the blind reconstruction (flagged)** |
 | Remark 7.4 | flat measures: X ≥ (3/2)^{1−s} s ω_s²(2^s−1)ρ^sρ₂/4 (ρ₂ ≥ 16ρ) vs ½𝓔 ≤ sω_s²ρ^{s+1} | hostile F3 (order ρ^sρ₂ and numerics) | F3 applied; the explicit lower bound is the paper's polar-coordinate computation (BEYOND, elementary; flagged) |
-| Cor. 7.6 | weak threshold ⇒ D ≤ (289/108)s(s+1)2^{2s+3}(ρ/ρ₂)S′ ≤ c₇(ρ/ρ₂)S′ | constructor 7.2; blind W7 | verified; routine; constants from the blind reconstruction (flagged) |
+| Cor. 7.6 | weak threshold ⇒ D ≤ (289/108)s(s+1)2^{2s+3}(ρ/ρ₂)S′ ≤ c₇(ρ/ρ₂)S′ | constructor 7.2; blind W7; hostile §11 | verified; routine; constants from the blind reconstruction (flagged) |
 | Cor. 7.7 | diffuse annuli ⇒ D ≤ (19/18)s(s+1)2^{2s+5}(ρ/ρ₂)S′ ≤ c₇(ρ/ρ₂)S′ | constructor 7.3; blind W7; hostile §12 | verified; routine; constants from the blind reconstruction (flagged) |
 | Remark 7.8 | κ ≥ 3^{1−s} (F4) | hostile F4 | F4 applied |
 | Cor. 7.9 | µ(𝒜) ≤ η₀µ₁, η₀ = 2^{−s}/(9(sΛ/D+3)) ⇒ D ≤ c₇(ρ/ρ₂)S′, c₇ = s(s+1)2^{2s+6} | hostile S1; coordinator (AUDIT.md) | **checked by hostile auditor and coordinator, not blind-reconstructed (flagged)**; constant c₇ via Cor. 7.7 with the blind constant |
@@ -120,7 +124,7 @@ coordinator's verdict). "BEYOND" means beyond that verified list.
 | Thm E | (LAL), λ ≥ 8, λ > C_* ⇒ µ(B̄(p,t_i)) ≥ (t_i/ρ₀)^{a₀}µ(B̄(p,ρ₀)), a₀ = log(1+η)/log(λ/2) ≤ 1/2 | constructor 8.1; blind W8; hostile §13 (F5) | verified as an implication from (LAL); routine conditional iteration |
 | Remark 8.2 | (a) F5; (b) (LAL) consistent with flat measures; (c) sequence only | hostile F5; constructor §8 | (a) F5; (b) elementary computation; (c) interpretive |
 | §9, Problems 1–2 | (LAL); growth along a sequence; comments | constructor §10; hostile S1 | open; the heuristic after Problem 1 is labelled heuristic |
-| §9.1 | first moments; 𝓔(µ\|_{B(0,R)}) ≤ 2sΛRµ(B(0,R)); blow-downs | constructor §9; NOTE | elementary one-line facts; not used |
+| §9.1 | first moments; 𝓔(µ\|_{B(0,R)}) ≤ 2sΛRµ(B(0,R)); blow-downs | constructor §9; NOTE §5 | elementary one-line facts; not used; the description of [JN1, §8] checked against arXiv:1409.8556v1 |
 | §9.2 | numerical checks | `code_hostile/`, `code_blind/` → `code/` | evidence only |
 
 ## Items flagged for the paper auditors
@@ -138,18 +142,23 @@ coordinator's verdict). "BEYOND" means beyond that verified list.
      7.6, 7.7, 7.9, in (1.4) and in Remark 8.1 (constructor: 2^{2s+8}).
    - (K2) in the sharp form s(s+1) (constructor: trilinear constant (s+1)(s+6)).
 3. **Remark 5.1** (quadratic variant λ_k ≤ k c₅(s,k)²(ρ₁/ρ₂)²ρ₁²µ(C)): from the blind reconstruction only; not used.
-4. **Remark 3.4** (zero net force under (10.1)): from the hostile audit; not in the verified list; not used.
+4. **Remark 3.4** (zero net force under (10.1)): from the constructor's §9.1, re-derived in the hostile audit (§14); not in the
+   verified list; not used.
 5. **Remark 7.4**: the explicit lower bound for X on flat measures is the paper's computation (F3 gives the order and numerics).
 6. Elementary additions, each proved in the paper in a few lines: the ψ-independence argument (§1.2), Remark 3.3(b),
    Remark 4.1, Remark 5.2, the explicit Λ and the m_k = 1 variant in Example 6.1, Remark 7.10(a), Remark 8.1,
    Remark 8.2(b), §9.1(b)–(c).
-7. Literature statements rest on hostile §N (15 citing works of JN2 via OpenAlex, citing works of JN1, arXiv searches): "none
+7. Literature statements rest on hostile §N (the 15 works citing JN2 and the works citing JN1 in a citation index, arXiv
+   searches, full-text checks): "none
    of (P′), (P), (Q_JN), (Q_s) has been proved" (§1.3) and "We found no work on Question 10.4 itself or on lower bounds"
-   (§1.5). The description of [CLL, Theorem 1.1] was checked against the preprint (arXiv v1, p. 1–2), kept in /tmp only.
+   (§1.5). The description of [CLL, Theorem 1.1] was checked against the preprint (arXiv v1: Theorem 1.1, hypotheses
+   (1.2)–(1.4), and the sentence "The proof uses the coordinate tests and normalized cutoff functions of [7, Section 10]",
+   where [7] is JN2), kept in /tmp only. Their notion of reflectionless includes a standing L²-boundedness condition
+   (their Definition 2.1); the paper's summary does not repeat it.
 8. Not included: the blind reconstruction's alternative proof of Theorem 8.1 (record radius, weaker condition on λ); the
-   hostile audit's folklore pointer for moment identities of odd kernels (not needed; reference not checked); constructor B on
-   (LAL) had not delivered `constructor_B.md` when this paper was written. If it lands, Problem 1 and Remark 8.1 may need an
-   update.
+   hostile audit's folklore pointer for moment identities of odd kernels (not needed; reference not checked). Constructor B
+   on (LAL) (launched according to `AUDIT.md`, "running" according to `NOTE.md`) had not delivered `constructor_B.md` when
+   this paper was written; nothing from it is used. If it lands and is verified, Problem 1 and Remark 8.1 may need an update.
 
 ## Credits (as printed in §1.5)
 Exactly as in `audit_hostile.md` §N and `AUDIT.md`: Lemma 2.4 (µ(ℝ^d) = ∞) known ([JN2, Prop. 10.2] and [JN2, §1.3, p. 5]);

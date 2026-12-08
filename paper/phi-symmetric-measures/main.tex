@@ -1,0 +1,164 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={On the structure of phi-symmetric measures: the line, the honeycomb, and growth in the plane},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\newtheorem{problem}{Problem}
+\theoremstyle{definition}
+\newtheorem{definition}[equation]{Definition}
+\newtheorem{question}[equation]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+
+\theoremstyle{plain}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{thmL}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+\newtheorem{innercor}{Corollary}
+\newenvironment{corL}[1]{\renewcommand\theinnercor{#1}\innercor}{\endinnercor}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\fF}{\mathfrak{F}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ch}{\operatorname{ch}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\raggedbottom
+
+\begin{document}
+
+\title[The structure of $\varphi$-symmetric measures]{On the structure of $\varphi$-symmetric measures: the line, the honeycomb, and growth in the plane}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 28A75; Secondary 42B20, 42B25, 52C07}
+\keywords{symmetric measures, $\varphi$-symmetric measures, square functions, reflectionless measures, honeycomb, theorem of supports}
+
+\begin{abstract}
+Jaye, Nazarov and Tolsa call a measure $\mu$ on $\R^d$ $\varphi$-symmetric if $\int(x-y)\varphi(|x-y|/t)\dd\mu(y)=0$ for every $x$ in the support of $\mu$ and every $t>0$, where $\varphi$ is a smooth radial cut-off. They expect that, for reasonably non-degenerate $\varphi$, every $\varphi$-symmetric measure with $0$ in its support is of the form $\sum_{x\in E}f(x)\cH^k|_{V+x}$, where $V$ is a $k$-dimensional subspace and $E$ is a uniformly discrete set that is symmetric about each of its points. We show that this is true on the line and false in every dimension $d\ge2$. On $\R$, for every bounded Borel function $\varphi\ge0$ that is positive on some interval $[0,b)$ and vanishes on $(b,\infty)$, the non-zero $\varphi$-symmetric measures are exactly the single atoms, the multiples of Lebesgue measure, and the measures $\sum_{n\in\Z}w_n\delta_{p+nh}$ with $w_{n+2}=w_n>0$; no growth condition is needed, and for $\varphi=\mathbf 1_{[0,1)}$ this is Mattila's description of symmetric measures on the line. In the plane, the counting measure on the vertices of the regular hexagonal tiling, and more generally a triangular lattice with weights that are constant on the three cosets of a sublattice of index three, is $\varphi$-symmetric for every $\varphi$, but its support is not symmetric about each of its points. Products with $\Z^{d-2}$ and with Lebesgue measure on $\R^{d-2}$ give counterexamples in every dimension $d\ge2$, without atoms when $d\ge3$. Behind the examples is a rotation by $2\pi/3$ about every point of the support. We also show that at an isolated point of the support $\varphi$-symmetry implies symmetry in Mattila's sense, so that for discrete measures the two notions coincide. Finally, a $\varphi$-symmetric measure with $\mu(B(x,R))=O(R^s)$, $s<2$, is of the expected form, which is sharp by the honeycomb, and every $\varphi$-symmetric measure on $\R^2$ with $\mu(B(0,R))\le Ce^{AR^2}$ is symmetric in Mattila's sense; by Mattila's description of symmetric measures in the plane, the non-atomic ones are then of the expected form. We propose a corrected question and list open problems.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Throughout, a \emph{measure} on $\R^d$ is a non-negative, locally finite Borel measure, as in \cite[\S2.1]{JNT}. Jaye, Nazarov and Tolsa \cite{JNT} characterized the measures $\mu$ for which a square function operator built from a radial cut-off is bounded in $L^2(\mu)$. Following \cite[\S1.3]{JNT}, we call a function $\varphi$ \emph{admissible} if $\varphi\in C^\infty([0,\infty))$ is non-negative and non-increasing, $\supp\varphi\subset[0,2)$ and $\varphi\equiv1$ on $[0,1)$. The measures for which every constituent of this square function vanishes are the subject of Section~4 of \cite{JNT} (p.~15 of arXiv:1612.04754v1), which begins as follows:
+\begin{quote}
+A measure $\mu$ is called \emph{$\varphi$-symmetric} if
+\[
+\int_{\R^d}(x-y)\varphi\Bigl(\frac{|x-y|}{t}\Bigr)d\mu(y)=0 \text{ for every }x\in \supp(\mu) \text{ and }t>0.
+\]
+We followed Mattila in the nomenclature: A measure is called symmetric if $\int_{B(x,r)}(x-y)d\mu(y)=0$ for every $x\in \supp(\mu)$ and $r>0$. Of course this is a closely related object to the $\varphi$-symmetric measure, and we will lean heavily on the theory of symmetric measures developed by Mattila \cite{Ma2} and Mattila-Preiss \cite{MP}.
+
+The reader may want to keep in mind the following example of a $\varphi$-symmetric measure: For a linear subspace $V$ of dimension $k\in \{0,\dots ,d\}$, a uniformly discrete set $E$ with $E\cap V=\{0\}$ that is symmetric about each of its points (that is, if $x\in E$, and $y\in E$, then $2y-x\in E$), and a non-negative symmetric function $f$ on $E$ (symmetry here means that if $x,y\in E$, then $f(x) = f(2y-x)$), form the measure
+\[
+\mu = \sum_{x\in E}f(x)\mathcal{H}^k|_{V+x}.
+\]
+Then $\mu$ is $\varphi$-symmetric. Provided that $\varphi$ is reasonably `non-degenerate', we expect that every $\varphi$-symmetric measure (with $0\in \supp(\mu)$) takes the above form, but we do not explore this too much here.
+\end{quote}
+This is lines 828--842 of the \TeX{} source of arXiv:1612.04754v1; the citation labels have been adapted to our bibliography. The source also contains an earlier version of the question, for Mattila's symmetric measures (lines 865--871), but only inside a commented-out passage, so it is not printed.
+
+Mattila's book lists the description of symmetric measures in $\R^n$, $n\ge3$, and of the discrete symmetric measures in $\R^2$ as open \cite[p.~283]{Ma1}, and his recent survey \cite[\S11, ``Principal values'']{Ma3} records that little is known about symmetric measures in $\R^n$ beyond the flatness of the Ahlfors--David regular ones.
+
+\subsection{Precise form}\label{subsec:precise}
+We write $B(x,r)=\{y:|y-x|<r\}$ for the open and $\bar B(x,r)$ for the closed ball, $m_d$ for Lebesgue measure on $\R^d$, $\cH^k$ for $k$-dimensional Hausdorff measure, normalized so that $\cH^k=m_k$ on $k$-planes ($\cH^0$ is counting measure), and $\omega_k=m_k(B(0,1))$. The support $S=\supp\mu$ is the set of points all of whose neighbourhoods have positive measure.
+
+\begin{definition}\label{def:main}
+(a) $\fF$ is the class of bounded Borel functions $\varphi\colon[0,\infty)\to[0,\infty)$ for which there is $b=b_\varphi\in(0,\infty)$ with $\varphi>0$ on $[0,b)$ and $\varphi=0$ on $(b,\infty)$.
+
+(b) For a measure $\mu$ on $\R^d$, a bounded Borel function $\varphi\colon[0,\infty)\to\R$ with bounded support, $x\in\R^d$ and $t>0$ put
+\[
+H_\mu(x,t)=H^\varphi_\mu(x,t)=\int(x-y)\varphi\Bigl(\frac{|x-y|}t\Bigr)\dd\mu(y)\in\R^d .
+\]
+The measure $\mu$ is \emph{$\varphi$-symmetric} if $H_\mu(x,t)=0$ for all $x\in\supp\mu$ and $t>0$.
+
+(c) A point $x\in\R^d$ is a \emph{symmetric point} of $\mu$ if $\int_{B(x,r)}(x-y)\dd\mu(y)=0$ for every $r>0$; $\Sym(\mu)$ is the set of symmetric points. The measure $\mu$ is \emph{symmetric} (in Mattila's sense) if $\supp\mu\subset\Sym(\mu)$, that is, if $\mu$ is $\one_{[0,1)}$-symmetric.
+
+(d) $\cJ_d$ is the class of locally finite measures $\mu=\sum_{x\in E}f(x)\cH^k|_{V+x}$, where $V$, $E$ and $f$ are as in the quotation: $V$ is a linear subspace of dimension $k\in\{0,\dots,d\}$, $E$ is uniformly discrete ($\inf\{|x-y|:x,y\in E,\ x\ne y\}>0$), $E\cap V=\{0\}$, $2y-x\in E$ for all $x,y\in E$, and $f\colon E\to[0,\infty)$ satisfies $f(2y-x)=f(x)$ for all $x,y\in E$.
+\end{definition}
+
+The integral defining $H_\mu(x,t)$ converges absolutely, since its integrand is bounded and vanishes outside a bounded set. Every admissible $\varphi$ belongs to $\fF$, with $b_\varphi=\inf\{u:\varphi(u)=0\}\in(1,2)$: we have $\varphi(1)=1$ by continuity, $\varphi$ vanishes near $2$ because $\supp\varphi$ is a compact subset of $[0,2)$, and $\varphi>0$ on $[0,b_\varphi)$ by monotonicity. Mattila's $\one_{[0,1)}$ belongs to $\fF$ with $b=1$. With closed balls in (c), as in \cite[20.5]{Ma1}, one obtains the same notion (Lemma~\ref{lem:shell}). Since $f$ may vanish, $0\in\supp\mu$ means $f(0)>0$ for $\mu\in\cJ_d$ (Lemma~\ref{lem:JNTform}). The expectation of \cite{JNT} is then a positive answer to the following question.
+
+\begin{question}\label{q:JNT}
+Let $\varphi$ be admissible. Does every $\varphi$-symmetric measure $\mu$ on $\R^d$ with $0\in\supp\mu$ belong to $\cJ_d$?
+\end{question}
+
+The source does not say what ``reasonably non-degenerate'' means. All our results hold for every admissible $\varphi$, most of them for every $\varphi\in\fF$, and our counterexamples are $\varphi$-symmetric for every bounded Borel $\varphi$ with bounded support. So the answers below do not depend on how the proviso is read as a condition on $\varphi$.
+
+\subsection{The line and the counterexamples}
+\begin{thmL}{A}\label{thm:A}
+Let $\varphi\in\fF$. A non-zero measure $\mu$ on $\R$ is $\varphi$-symmetric if and only if it is of one of the following forms:
+\begin{enumerate}
+\item[(i)] $\mu=c\,\delta_p$ with $c>0$ and $p\in\R$;
+\item[(ii)] $\mu=c\,m_1$ with $c>0$;
+\item[(iii)] $\mu=\sum_{n\in\Z}w_n\delta_{p+nh}$ with $p\in\R$, $h>0$, and $w_n>0$, $w_{n+2}=w_n$ for all $n\in\Z$.
+\end{enumerate}
+\end{thmL}
+
+No growth, doubling or regularity assumption on $\mu$ is made, and the list does not depend on $\varphi\in\fF$. Since the measures of the list with $0$ in their support are exactly the members of $\cJ_1$ with $0$ in their support (Lemma~\ref{lem:J1}), Question~\ref{q:JNT} has a positive answer for $d=1$, even for every $\varphi\in\fF$ (Corollary~\ref{cor:Q1}). We prove Theorem~\ref{thm:A} for the class $\fF$ rather than for admissible $\varphi$ also because products reduce to it: if $\nu\otimes\cH^{d-1}|_V$ is $\varphi$-symmetric, then $\nu$ is $\tilde\varphi$-symmetric on the line $V^\perp$ for some $\tilde\varphi\in\fF$ that is in general not admissible (Lemma~\ref{lem:product}, Corollary~\ref{cor:hyperplane}).
+
+\begin{thmL}{B}\label{thm:B}
+Let $d\ge2$. There is a measure $\mu$ on $\R^d$ with $0\in\supp\mu$ and $\mu(B(0,R))\le CR^d$ for $R\ge1$ that is symmetric and $\varphi$-symmetric for every bounded Borel function $\varphi\colon[0,\infty)\to\R$ with bounded support, but does not belong to $\cJ_d$. One can take $\mu$ purely atomic with uniformly discrete support, and for $d=2$ the counting measure on the vertex set of the regular hexagonal tiling of the plane. For $d\ge3$ one can also take $\mu$ without atoms.
+\end{thmL}
+
+Thus the answer to Question~\ref{q:JNT} is negative for every $d\ge2$ and every admissible $\varphi$, also under the power growth condition \cite[(4.1)]{JNT} used in \cite[\S4]{JNT}, and the unprinted version of the question for symmetric measures has a negative answer as well. The examples are the following. Let $A^\sharp$ be a triangular lattice and $A\subset A^\sharp$ a triangular sublattice of index $3$, with cosets $C_0=A$, $C_1$, $C_2$. For weights $w_0,w_1,w_2\ge0$, not all zero, let $\mu_w$ give mass $w_j$ to every point of $C_j$. The rotation by $2\pi/3$ about any point of $A^\sharp$ maps each coset onto itself (Lemma~\ref{lem:rot}), and this forces $\mu_w$ to be $\varphi$-symmetric for every $\varphi$ (Proposition~\ref{prop:Hsym}). The members of $\cJ_d$ are invariant under the point reflection about each point of their support (Lemma~\ref{lem:JNTform}), and $\mu_w$ is not, unless the three weights are equal or two of them vanish (Proposition~\ref{prop:Hnot}). The honeycomb is $\mu_{(1,1,0)}$. The examples in higher dimensions are products (Proposition~\ref{prop:Hhigher}).
+
+The next result explains why discrete examples are the natural place to look.
+
+\begin{thmL}{C}\label{thm:C}
+Let $\varphi\in\fF$, let $\mu$ be a measure on $\R^d$ and let $x\in\R^d$ with $H_\mu(x,t)=0$ for every $t>0$. If there is $\eps>0$ with $\int_{B(x,r)}(x-y)\dd\mu(y)=0$ for all $r\in(0,\eps]$ (for instance, if $\mu(B(x,\eps)\setminus\{x\})=0$), then $x$ is a symmetric point of $\mu$. Consequently:
+\begin{enumerate}
+\item[(a)] every isolated point of the support of a $\varphi$-symmetric measure is a symmetric point;
+\item[(b)] a measure $\mu=\sum_{s\in S}w_s\delta_s$ with $w_s>0$, whose support $S$ has only finitely many points in each bounded set, is $\varphi$-symmetric if and only if it is symmetric, if and only if $\sum_{s\in S,\,|s-x|=r}w_s(x-s)=0$ for every $x\in S$ and $r>0$.
+\end{enumerate}
+\end{thmL}
+
+So for discrete measures $\varphi$-symmetry does not depend on $\varphi\in\fF$, and Question~\ref{q:JNT} becomes the problem of describing the discrete symmetric measures, which is open already in the plane \cite[p.~283]{Ma1}; Theorem~\ref{thm:B} shows that the answer contains measures outside $\cJ_d$. The hypothesis on $(0,\eps]$ cannot be dropped for general $\varphi\in\fF$ (Remark~\ref{rem:eps}). We also note that a $\varphi$-symmetric measure with bounded support is a single atom (Lemma~\ref{lem:bounded}).
+
+\subsection{Growth and the plane}
+\begin{thmL}{D}\label{thm:D}
+Let $\varphi$ be admissible and let $\mu\ne0$ be $\varphi$-symmetric on $\R^d$. If $\liminf_{R\to\infty}R^{-s}\mu(B(x_0,R))<\infty$ for some $x_0\in\supp\mu$ and some $s\ge0$, then $\supp\mu$ lies in an affine subspace of dimension at most $s$. In particular, if $s<2$, then $\supp\mu$ lies in a line, $\mu$ is one of the measures of Theorem~\ref{thm:A} placed on that line, and $\mu\in\cJ_d$ if $0\in\supp\mu$.
+\end{thmL}
+
+The honeycomb satisfies $\mu(B(0,R))\le CR^2$ and is not in $\cJ_2$, so $s<2$ cannot be replaced by $s=2$.
+
+\begin{thmL}{E}\label{thm:E}
+Let $\varphi$ be admissible and let $\mu$ be a $\varphi$-symmetric measure on $\R^2$ such that $\mu(B(0,R))\le Ce^{AR^2}$ for all $R\ge1$, for some constants $C$ and $A$. Then $\mu$ is symmetric.
+\end{thmL}
+
+Power growth is a special case of this Gaussian growth condition. Mattila \cite{Ma2} described the non-atomic symmetric measures in the plane; we use his result in the form in which it is stated in \cite[p.~283]{Ma1} and \cite[\S1]{Vi}, and we have not consulted \cite{Ma2}. With this proviso, Theorem~\ref{thm:E} gives the following.
+
+\begin{corL}{F}\label{cor:F}
+Let $\varphi$ and $\mu$ be as in Theorem~\textup{\ref{thm:E}}, and assume Mattila's description of symmetric measures in the plane as stated in \cite[p.~283]{Ma1} and \cite[\S1]{Vi}. If $\mu$ has no atoms, then $\mu$ is $c\,m_2$, or $c\,\cH^1|_L$ for a line $L$, or $\sum_{m\in\Z}\bigl(a\,\cH^1|_{L+2mv}+b\,\cH^1|_{L+(2m+1)v}\bigr)$ for a line $L$, a vector $v\ne0$ orthogonal to $L$ and $a,b>0$; in particular $\mu\in\cJ_2$ if $0\in\supp\mu$. If $\mu$ has an atom, then $\mu$ is purely atomic, and $\sum_{s\in S,\,|s-x|=r}\mu(\{s\})(x-s)=0$ for every $x\in S=\supp\mu$ and $r>0$.
+\end{corL}
+
+So, for planar measures with Gaussian growth, the failure of the expectation is confined to purely atomic measures. Theorem~\ref{thm:D} rests on the maximal growth lemma of \cite{JNT}, whose proof needs no growth hypothesis. Theorem~\ref{thm:E} starts from the real-analytic function of \cite[Lemma~4.6]{JNT}, which needs power growth there; under Gaussian growth we replace its Fourier step by a dilation argument, and then combine Theorem~\ref{thm:C}, a Baire category argument and a supporting half-plane at points of non-zero curvature. We do not know whether every $\varphi$-symmetric measure on $\R^2$ has Gaussian growth.
+
+\subsection{Relation to earlier work}
+For $\varphi=\one_{[0,1)}$, that is, for symmetric measures, Theorem~\ref{thm:A} is due to Mattila: it is Exercise~2 of Chapter~20 of \cite{Ma1}, and it is obtained in the proof of \cite[Lemma~3.6]{Ma2}. For general $\varphi\in\fF$ we did not find it in the literature, but the proof is routine; we give an elementary one, without Fourier analysis or growth conditions. Mattila \cite{Ma2} described the non-atomic symmetric measures in the plane, and Mattila and Preiss \cite{MP} showed that symmetric measures in $\R^n$ with comparable lower and upper density bounds are flat; see \cite[Theorem~20.9]{Ma1}. Villa \cite{Vi} studied measures in the plane that are symmetric with respect to more general kernels. Jaye and Nazarov \cite[Proposition~9.1 and the remark after it]{JN} showed that the measures in $\cJ_d$, written without the condition $E\cap V=\{0\}$, are exactly the measures $\mu$ for which $\int\psi(x-y)\dd\mu(y)$ is constant on $\supp\mu$ for every odd Lipschitz function $\psi$ with compact support. The kernels $(x-y)\varphi(|x-y|/t)$ are odd, which makes the expectation of \cite{JNT} natural; Theorem~\ref{thm:B} shows that the radial ones do not suffice.
+
+Theorem~\ref{thm:C} is, as far as we know, new; it is a short consequence of Titchmarsh's convolution theorem \cite{Ti}, in the form of the theorem of supports \cite[Theorem~4.3.3]{Ho}. The planar examples behind Theorem~\ref{thm:B} are elementary and, as far as we can tell, new: we found no statement connecting the honeycomb or the three-coset lattices with symmetric measures. That every vertex of the honeycomb is in equilibrium under every radial pair interaction is folklore. In odd dimensions $n\ge3$, discrete symmetric measures outside $\cJ_n$ also follow from the work of Coulangeon and Schürmann \cite{CS} on energy-critical periodic sets: by \cite[Proposition~6.1 and Theorem~4.3]{CS}, the periodic set $\mathsf D_n^+$ (the diamond packing for $n=3$) has a balanced shell about each of its points at every radius, and its counting measure is not in $\cJ_n$ when $n$ is odd (Remark~\ref{rem:CS}). This connection is not made in \cite{CS}. The examples without atoms for $d\ge3$ are products of the planar ones with Lebesgue measure.
+
+Lemma~\ref{lem:open} (open pieces of the support carry a multiple of Lebesgue measure) is, as far as we know, new but routine. For symmetric measures the global case $R=\infty$ of Lemma~\ref{lem:halfspace} is \cite[Chapter~20, Exercise~3]{Ma1}, and Lemma~\ref{lem:bounded} follows from it; for $\varphi\in\fF$ these lemmas are routine, as are Lemma~\ref{lem:segment} (compare \cite[Chapter~20, Exercise~4]{Ma1}) and Lemma~\ref{lem:product}. Theorem~\ref{thm:D} is a routine consequence of \cite[Lemma~4.4]{JNT}, and Corollary~\ref{cor:AD} is known in substance for symmetric measures \cite{MP}, \cite[Theorem~20.9]{Ma1}. Theorem~\ref{thm:E} is, as far as we know, new; it is our main new technical result.
+
+\subsection{Scope}
+We answer the question of \cite[\S4]{JNT} as it is posed: the expectation is true on the line, for every $\varphi\in\fF$ and without growth conditions, and false in every dimension $d\ge2$, for every admissible $\varphi$ and under power growth. We do not determine all $\varphi$-symmetric measures in any dimension $d\ge2$. In the plane, our results on measures with an accumulation point in their support assume Gaussian growth, and the identification of the non-atomic ones with members of $\cJ_2$ relies on Mattila's description of symmetric measures in the plane, used as stated in \cite[p.~283]{Ma1} and \cite[\S1]{Vi}. Whether every $\varphi$-symmetric measure on $\R^2$ has Gaussian growth, the description of discrete symmetric measures in the plane, and the non-discrete case in dimensions $d\ge3$ remain open; Section~\ref{sec:open} formulates a corrected question and lists open problems.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects elementary facts: shell measures, a sign lemma, symmetry groups, the structure of the members of $\cJ_d$, measures with bounded support, and products. Section~\ref{sec:line} proves Theorem~\ref{thm:A}. Section~\ref{sec:discrete} proves Theorem~\ref{thm:C}. Section~\ref{sec:honeycomb} treats the three-coset lattices and proves Theorem~\ref{thm:B}. Section~\ref{sec:growth} proves Theorems~\ref{thm:D} and~\ref{thm:E} and Corollary~\ref{cor:F}. Section~\ref{sec:open} contains the corrected question and open problems. Appendix~\ref{app:numerics} reports numerical checks; they are evidence only, and no proof depends on them.
+

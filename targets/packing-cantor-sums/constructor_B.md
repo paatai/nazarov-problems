@@ -133,3 +133,131 @@ explicit constant), obtained from the ergodic theorem instead of Fubini over $\l
 is exactly the question whether **$x_0=0$ is a Birkhoff-regular point (in the weak liminf sense) for the fixed function
 $\phi$**. The set of regular $x_0$ has full measure and is invariant under $x_0\mapsto x_0\pm\alpha$ (where $\phi$ is finite),
 which is NOTE F3 in dynamical language.
+
+## 3. Structure of $\phi$: the direction measure
+
+Let $W:=\tilde X/\tilde Y\in[1-2a,\frac1{1-2b}]$ and $\Omega:=\frac1{\ell_b}\log W$; let $\kappa$ be the law of $\Omega$ mod 1
+on $\mathbb T=\mathbb R/\mathbb Z$, and $\|\cdot\|$ the distance to the nearest integer. Geometrically, if $p=(x,y)$ is a
+$\eta$-random point of $[\text{right}_a]\times[\text{left}_b]$ and $p'=(x',y')$ an independent one of
+$[\text{left}_a]\times[\text{right}_b]$, then $W=(x-x')/(y'-y)$, and $\Pi_\mu p=\Pi_\mu p'$ iff $W=\mu$. So $\kappa$ is the
+distribution of the **directions** between the two off-diagonal pieces of $E$, in logarithmic coordinates mod $\ell_b$.
+For $\epsilon\ge0$ write $U^\epsilon_s\kappa(x):=\int\max(\|x-y\|,\epsilon)^{-s}d\kappa(y)$ and $U_s=U_s^0$.
+
+**Proposition 3.1 ($\phi\asymp$ Riesz potential of $\kappa$) [proved].** For all $x\in\mathbb R$, $\epsilon\ge0$:
+$$c_1\,U^\epsilon_s\kappa(x)\ \le\ \phi_\epsilon(x)\ \le\ C_1\,U^\epsilon_s\kappa(x)+C_2,$$
+with $c_1=(1-2a)^{d_b}b^{d_b/2}\max(1,\ell_bb^{-1/2})^{-s}$, $C_1=(1-2b)^{-d_b}b^{-d_b/2}\big((1-2a)(1-b)\big)^{-s}$,
+$C_2=(1-2b)^{-d_b}\big((1-2a)(1-\sqrt b)\big)^{-s}\big(\frac{2^{-1/(2\alpha)}}{1-2^{-1/\alpha}}+\sqrt2\big)$.
+
+*Proof.* Fix a realisation, $w=W$, $\omega=\Omega\in\mathbb R$; for $m\in\mathbb Z$ put $z_m=x+m-\omega$. Then
+$e^{\ell_b(x+m)}=we^{\ell_bz_m}$ and $D_{e^{\ell_b(x+m)}}=\tilde X(1-e^{\ell_bz_m})$, so the $m$-th term of $\phi_\epsilon$
+(before expectation) is $T_m:=w^{d_b}e^{d_b\ell_bz_m}\max(\tilde X|1-e^{\ell_bz_m}|,\epsilon)^{-s}$. Elementary bounds:
+(i) $|z|\le\frac12$: $(1-b)|z|\le|1-e^{\ell_bz}|\le\ell_bb^{-1/2}|z|$ (for $z\ge0$ use $e^u-1\ge u$ and $\ell_b\ge1-b$; for
+$z\le0$, $1-e^{\ell_bz}$ is concave, so it dominates its chord $2(1-\sqrt b)|z|\ge(1-b)|z|$ on $[-\frac12,0]$; the upper bound
+is the mean value theorem); (ii) $z\ge\frac12$: $e^{\ell_bz}-1\ge(1-\sqrt b)e^{\ell_bz}$; (iii) $z\le-\frac12$:
+$1-e^{\ell_bz}\ge1-\sqrt b$. Let $m_0$ satisfy $|z_{m_0}|=\|x-\omega\|$. Using $\tilde X\in[1-2a,1]$,
+$w\in[1-2a,(1-2b)^{-1}]$, and $\max(cu,\epsilon)\ge\min(c,1)\max(u,\epsilon)$, $\max(cu,\epsilon)\le\max(c,1)\max(u,\epsilon)$:
+$T_{m_0}\le C_1\max(\|x-\omega\|,\epsilon)^{-s}$ and $T_{m_0}\ge c_1\max(\|x-\omega\|,\epsilon)^{-s}$. The $m$ with
+$z_m\ge\frac12$ are $z^++i$, $z^+\in[\frac12,\frac32)$, $i\ge0$, and by (ii)
+$T_m\le w^{d_b}((1-2a)(1-\sqrt b))^{-s}e^{-d_a\ell_bz_m}$, with $e^{-d_a\ell_b}=2^{-1/\alpha}$; the $m$ with $z_m\le-\frac12$
+give, by (iii), $T_m\le w^{d_b}((1-2a)(1-\sqrt b))^{-s}e^{d_b\ell_bz_m}$, with $e^{-d_b\ell_b}=\frac12$. Summing the two
+geometric series gives the constant $C_2$. Take expectations. ∎
+
+These tail bounds also give the local uniform convergence used in Lemma 2.1(b).
+
+**Proposition 3.2 (heavy points) [proved].** (a) For every pair of finite signed-digit sums
+$u=(1-a)\sum_{i<n}\epsilon_ia^i$, $v=(1-b)\sum_{i<m}\epsilon'_ib^i$ ($\epsilon_i,\epsilon'_i\in\{-1,0,1\}$), let
+$\omega_{u,v}=\frac1{\ell_b}\log\frac{(1-a)+au}{(1-b)-bv}$. Then $\kappa(B(\omega_{u,v},r))\ge c_{u,v}r^s$ for
+$0<r\le r_{u,v}$, with $c_{u,v},r_{u,v}>0$. Hence $U_s\kappa(\omega_{u,v})=\phi(\omega_{u,v})=+\infty$.
+(b) The points $\omega_{u,v}$ are dense in $\operatorname{supp}\kappa$. So $\phi$ is lower semicontinuous, integrable, and
+$+\infty$ on a dense subset of $\operatorname{supp}\kappa$; in particular $\phi$ is unbounded and not Riemann integrable.
+(c) Main corner ($u=v=0$, $\omega_*=\frac1{\ell_b}\log\frac{1-a}{1-b}$): with $\rho_1:=\min(\frac12,\frac4{\ell_b})$, for
+$\|x-\omega_*\|<\rho_1/2$,
+$$\phi(x)\ \ge\ c_1\,\frac s4\Big(\frac{\ell_b}8\Big)^s\log\frac{\rho_1}{2\|x-\omega_*\|}.$$
+(d) $\operatorname{supp}\kappa$ has upper box dimension $\le\frac{\log3}{\log2}s$. So for $s<\log2/\log3\approx0.631$ it is
+a closed, nowhere dense, Lebesgue-null set, and $\phi$ is real-analytic off it.
+
+*Proof.* (a) With probability $p_u=\prod_{i<n}P(\varepsilon=\epsilon_i)>0$ the first $n$ digits of $A_1$ are
+$\epsilon_0,\dots,\epsilon_{n-1}$, and then $A_1=u+a^nA'$ with $A'\sim A$ independent; similarly $B_1=v+b^mB'$ with
+probability $p_v$. On $\{|A'|\le t,|B'|\le t\}$ ($t\le\frac12$), $|\log W-\log w_{u,v}|\le C_{u,v}t$ because $\log$ is
+Lipschitz on $[1-2a,1]$ and $[1-2b,1]$. As in A's Lemma 6.2(b), $P(|A'|\le t)\ge\frac12t^{d_a}$ and $P(|B'|\le t)\ge\frac12
+t^{d_b}$; so $\kappa(B(\omega_{u,v},r))\ge\frac14p_up_v(\ell_br/C_{u,v})^s$ for $r\le C_{u,v}/(2\ell_b)$. Then
+$U_s\kappa(\omega_{u,v})=s\int_0^\infty\rho^{-s-1}\kappa(B(\omega_{u,v},\rho))d\rho=\infty$, and Proposition 3.1 gives
+$\phi=\infty$ there.
+(b) The finite sums are dense in the supports of the laws of $A_1$, $B_1$, and $(A_1,B_1)\mapsto\Omega$ is continuous.
+(c) For $u=v=0$: $\log W-\log\frac{1-a}{1-b}=\log(1+\frac a{1-a}A_1)-\log(1-\frac b{1-b}B_1)$, and $|\log(1+z)|\le2|z|$ for
+$|z|\le\frac12$; so $|A_1|,|B_1|\le t\le\frac12$ implies $|\log W-\log\lambda_*|\le4t$, whence
+$\kappa(B(\omega_*,r))\ge\frac14(\ell_br/4)^s$ for $r\le\frac2{\ell_b}$. If $\delta:=\|x-\omega_*\|\le r_*$ then
+$B(x,\rho)\supseteq B(\omega_*,\rho/2)$ for $\rho\ge2\delta$, and
+$U_s\kappa(x)\ge s\int_{2\delta}^{1/2}\rho^{-s-1}\frac14(\ell_b\rho/8)^sd\rho=\frac s4(\frac{\ell_b}8)^s\log\frac1{4\delta}$
+(we used $\rho/2\le\frac14\le\frac2{\ell_b}$ when $\ell_b\le8$; for $\ell_b>8$ restrict to $\rho\le\frac4{\ell_b}$, which is
+why $r_*\le\frac1{2\ell_b}$, at the cost of replacing $\frac12$ by $\frac4{\ell_b}$ in the upper limit, harmless for the
+stated bound when $\delta\le r_*$). Then use Proposition 3.1.
+(d) $\Omega=G(A_1,B_1)$ with $G$ Lipschitz on $[-1,1]^2$; the support of the law of $A_1$ is the attractor of the three maps
+$t\mapsto at+(1-a)e$, $e\in\{-1,0,1\}$, of upper box dimension $\le\log3/\ell_a$; similarly for $B_1$; products and Lipschitz
+images do not increase upper box dimension beyond the sum. Off $\operatorname{supp}\kappa$, $|D_\mu|$ is bounded below
+uniformly in the digits and $\Phi$ is a uniformly convergent average of real-analytic functions of $\mu$. ∎
+
+**Consequence for the strategy.** Unique ergodicity gives convergence of Birkhoff averages at every point only for Riemann
+integrable functions. Here $\phi$ is $+\infty$ exactly at (at least) the log-images of all exact corner coincidences, a dense
+subset of $\operatorname{supp}\kappa$; and the orbit of $0$ is algebraically related to these points (an orbit point
+$j\alpha$ is close to $\omega_{u,v}$ iff there is a *sparse* signed-digit near-relation
+$(1-a)a^j(1+\ldots)\approx(1-b)b^k(1+\ldots)$ in the original problem). This is the precise sense in which the fixed-pair
+problem is "arithmetic".
+
+## 4. Badly approximable $\alpha$: the coarse scales are free
+
+Let $c_\alpha:=\inf_{q\ge1}q\|q\alpha\|$. $\alpha$ is badly approximable iff $c_\alpha>0$.
+
+**Lemma 4.1 (separation) [proved].** If $c_\alpha>0$, $N\ge2$, $x_0\in\mathbb R$, then the points $x_0+j\alpha$,
+$0\le j<N$, are pairwise at circle distance $>c_\alpha/N$, and for every $y\in\mathbb T$, $\epsilon\ge0$:
+$$\sum_{j<N}\max(\|x_0+j\alpha-y\|,\epsilon)^{-s}\ \le\ \max(\delta_N(y),\epsilon)^{-s}+\frac{(2/c_\alpha)^s}{1-s}\,N,\qquad
+\delta_N(y):=\min_{j<N}\|x_0+j\alpha-y\|.$$
+
+*Proof.* For $0\le j<j'<N$: $\|(j'-j)\alpha\|\ge c_\alpha/(j'-j)>c_\alpha/N$. Order the distances
+$\delta_1\le\dots\le\delta_N$ of the points to $y$. The $i$ closest points lie on an arc of length $2\delta_i$ and are pairwise
+$>c_\alpha/N$ apart, so $2\delta_i\ge(i-1)c_\alpha/N$. Hence
+$\sum_{i\ge2}\max(\delta_i,\epsilon)^{-s}\le(2N/c_\alpha)^s\sum_{l=1}^{N-1}l^{-s}\le(2N/c_\alpha)^sN^{1-s}/(1-s)$. ∎
+
+**Theorem B3 (coarse scales, uniformly in the starting point) [proved].** If $c_\alpha>0$, then for all $x_0$, $N\ge2$ and
+$\epsilon\ge1/N$:
+$$\sum_{j<N}\phi_\epsilon(x_0+j\alpha)\ \le\ C_3N,\qquad C_3:=C_1\Big(1+\frac{(2/c_\alpha)^s}{1-s}\Big)+C_2 .$$
+
+*Proof.* Proposition 3.1, Tonelli and Lemma 4.1 with $y=\Omega$:
+$\sum_{j<N}\phi_\epsilon(x_0+j\alpha)\le C_1\mathbb E[\epsilon^{-s}+\frac{(2/c_\alpha)^s}{1-s}N]+C_2N$, and $\epsilon^{-s}\le N^s\le N$. ∎
+
+In words: for badly approximable $\alpha$, every corner spike contributes only through its part at relative depth
+$\rho=t/a^j<1/N$; everything coarser is controlled by $\int\phi$-type bounds **at every starting point**, including $x_0=0$.
+
+**Proposition B4 (badly approximable: ML-E $\iff$ LL) [proved].** Define the long-lived part
+$$\mathcal L(N):=\sum_{j=0}^{N}\sum_{k\ge0}\lambda_{jk}^{d_b}\int_{a^{N-j}/2}^{1/N}g(\lambda_{jk},\rho)\frac{d\rho}\rho
+\qquad(\textstyle\int_u^v:=0\text{ if }u\ge v).$$
+If $c_\alpha>0$ then for $N\ge2$
+$$\tfrac18\mathcal L(N)\ \le\ \int_{a^N/2}^{1/2}E(t)\frac{dt}t\ \le\ C_R\log\frac2{a^N}+\frac{C_3(N+1)}{8s}+\tfrac18\mathcal L(N).$$
+So ML-E $\iff$ $\mathcal L(N)=O(N)$, and **LL: $\liminf_N\mathcal L(N)/N<\infty$ implies ML, hence $P^s(C_a+C_b)>0$.**
+
+*Proof.* Upper bound: as in Theorem B1, split each $\int_{a^{N-j}/2}^{1/2}g\frac{d\rho}\rho$ at $\rho=1/N$. The part over
+$[\max(a^{N-j}/2,1/N),\frac12]$ is $\le\frac1s\Phi_{1/N}(\lambda_{jk})$ by Lemma 2.1(a); summing over $k$ and $j\le N$ and
+applying Theorem B3 to the $N+1$ points $j\alpha$, $j\le N$, with $\epsilon=1/N\ge1/(N+1)$, gives $\le C_3(N+1)/s$. Lower
+bound: Remark 2.2 and $\int_{a^{N-j}/2}^{1/2}\ge\int_{a^{N-j}/2}^{1/N}$. ∎
+
+**Lemma 4.2 (closest-approach form of LL) [proved].** Let $\kappa_0:=\frac{1}{(1-2a)(1-b)}$ and assume $c_\alpha>0$,
+$N\ge4\kappa_0$. Then
+$$\mathcal L(N)\ \le\ \frac{C_1}{s}\,\mathbb E\Big[\delta_{N+1}(\Omega)^{-s}\,\mathbf 1\{\delta_{N+1}(\Omega)<\kappa_0/N\}\Big]
++\frac{C_1}{s}\cdot\frac{4\kappa_0}{c_\alpha}\Big(\frac{2(N+1)}{c_\alpha}\Big)^s,$$
+with $\delta_{N+1}(\omega)=\min_{0\le j\le N}\|j\alpha-\omega\|$. Hence LL follows from
+$$\textbf{(LL*)}\qquad\liminf_{N\to\infty}\frac1N\int_{\{\delta_N<\kappa_0/N\}}\delta_N(\omega)^{-s}\,d\kappa(\omega)<\infty .$$
+
+*Proof.* $\int_{u}^{1/N}\rho^{-s-1}\mathbf 1\{|D|\le\rho\}d\rho\le\frac1s|D|^{-s}\mathbf 1\{|D|<1/N\}$. In the notation of
+the proof of Proposition 3.1, $|D_{e^{\ell_b(x+m)}}|<1/N$ forces $|z_m|<\kappa_0/N\le\frac14$ (see the last sentence), so
+for each $j$ at most one $k$ contributes, its weight is $\lambda_{jk}^{d_b}|D|^{-s}\le C_1\|j\alpha-\Omega\|^{-s}$, and
+$\|j\alpha-\Omega\|<\kappa_0/N$. By Lemma 4.1 (with $N+1$ points), the closest such $j$ contributes at most
+$C_1\delta_{N+1}(\Omega)^{-s}$; every other one is at distance $\ge c_\alpha/(2(N+1))$ from $\Omega$ and there are at most
+$2\kappa_0(N+1)/(Nc_\alpha)\le4\kappa_0/c_\alpha$ of them. Take expectations. (For the bound $|z|<\kappa_0/N$: if
+$|z|\ge\frac12$ then $|D|\ge(1-2a)(1-\sqrt b)\ge\frac{1}{2\kappa_0}>1/N$; if $|z|\le\frac12$ then $|D|\ge|z|/\kappa_0$.) ∎
+
+**Reading of LL\*.** It concerns only the fixed measure $\kappa$ and the orbit: the $\kappa$-mass in the disjoint
+$\kappa_0/N$-neighbourhoods of the first $N$ orbit points, weighted by $\delta^{-s}$, must be $O(N)$ along a subsequence.
+If $\kappa$ had a bounded density the left side would be $O(N^s)$; if $\kappa$ had dimension $\gamma>s$ at every orbit point,
+uniformly at scales $<1/N$, it would be $O(N^{1+s-\gamma})$. The only way LL\* can fail is through orbit points that are very
+close to points where $\kappa$ has local dimension $s$: a single orbit point at distance $\delta$ from a heavy point
+$\omega_{u,v}$ of weight $c_{u,v}$ contributes $\asymp c_{u,v}\log^+\frac{1}{N\delta}$.

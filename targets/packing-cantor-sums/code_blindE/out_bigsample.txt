@@ -1,0 +1,6 @@
+a=0.3 b=0.1 r=0.003 seed=1: direct=0.006844 via=0.006827 rel.diff=-0.0026
+a=0.3 b=0.1 r=0.003 seed=2: direct=0.006829 via=0.006826 rel.diff=-0.0004
+a=0.3 b=0.1 r=0.003 seed=3: direct=0.006857 via=0.006829 rel.diff=-0.0042
+a=0.25 b=0.2 r=0.003 seed=1: direct=0.007031 via=0.007029 rel.diff=-0.0003
+a=0.25 b=0.2 r=0.003 seed=2: direct=0.007036 via=0.007027 rel.diff=-0.0014
+a=0.25 b=0.2 r=0.003 seed=3: direct=0.007040 via=0.007023 rel.diff=-0.0024
