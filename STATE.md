@@ -348,8 +348,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   fixes); Thm A routine (Taylor), Thm B, Prop. C, Cor. C1 new AFAWCT. Blind (08:24 PT): I1–I4 VALID. **VERIFIED → N186 PARTIAL.** Paper writer (bc-d5df1b5e…) running.
 
 ## Nineteenth wave (launched 2026-12-08 09:08 PT; constructors time-boxed ~2.5 h because of the deadline)
-- nodal-concentration-bf (P100-Q3 / N095): note + constructor A (bc-a776f730…): concentration of the number of nodal components for the planar
-  Bargmann–Fock field (non-eigenfunction case); builds on N087.
+- nodal-concentration-bf (P100-Q3 / N095): constructor A done (09:34 PT; unaudited): **lower tail at the optimal speed R²** for Bargmann–Fock and white-noise
+  fields q∗W (decay β > 2); optimality; upper tail conditional on Lemma U. Hostile (bc-7fdc70af…), blind (bc-48699b97…): running.
 - continuous-factorization (P131-Q2 / N215): note + constructor A (bc-8fac31dc…): HKLN factorization formula for Brownian polymers in a continuous
   space-time field beyond the diffusive scale; builds on N216.
 

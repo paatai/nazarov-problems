@@ -297,4 +297,44 @@ standard. Against: the effective diffusivity depends on $v$, so the annealed ker
 scale; the replica interaction is nonlocal in time, so Lemma 1(ii) (the exact $y$-independence) fails. [open]
 
 ## 7. Numerical sanity checks [numerical; evidence only]
-Code: `code_A/checks.py`. Results in §7.1 below.
+Code: `code_A/checks.py` (runs in about 12 s); output: `code_A/checks_output.txt`. Results in §7.1 below.
+
+### 7.1 Results
+1. Identity $p_r(e)p_r(e')=p_{r/2}(\frac{e+e'}2)p_{2r}(e-e')$ (Lemma 1(ii)), d=3, 1000 random cases: max relative
+   error $2.3\cdot10^{-14}$.
+2. Bridge/shear identity of Lemma 2(a), d=3, 300 random cases ($n\le5$), in log form: max error $7.7\cdot10^{-16}$.
+3. Example $d=3$, $\phi=\mathbf 1_{B(0,1/2)}$ ($\rho=1$), $R(z)=\frac\pi{12}(2+s)(1-s)^2$ for $s=|z|<1$ (lens volume);
+   $\|R\|_1=(\pi/6)^2$ is reproduced. Exact first-order term (elementary, d=3): the coefficient of $\beta^2$ in
+   $\|Z^{\infty,(a)}_{0,0}-Z^\infty_{0,0}\|_2^2=2(E_0e^{\beta^2I}-E_0e^{\beta^2\int_0^\infty R(X_r+ra)dr})$ is $2D_1(a)$,
+   $D_1(a)=\int R\,(g-G^{(a)})=\int_0^1sR(s)\big[1-\frac{1-e^{-s|a|}}{s|a|}\big]ds$, using
+   $G^{(a)}(z)=\int_0^\infty p_{2r}(z-ra)dr=e^{(z\cdot a-|z||a|)/2}/(4\pi|z|)$. Numerically $D_1(a)/|a|=1.0202,\
+   1.0545,\ 1.0724,\ 1.0815,\ 1.0862,\ 1.0885\ (\times10^{-2})$ for $|a|=0.4,0.2,0.1,0.05,0.025,0.0125$, approaching
+   $\|R\|_1/(8\pi)=1.0908\cdot10^{-2}$. So at first order the squared distance is linear in $|a|$ ($=|a|^{d-2}$),
+   i.e. the distance scales like $|a|^{1/2}$, whereas Prop. 7 proves $|a|^{1/4}$ in d=3.
+4. Monte Carlo (same example, $\beta^2=2$, 4000 paths, $T=200$, step $0.01$, common random numbers):
+   $E_0[e^{\beta^2I(0,T)}]\approx1.111$ and $\frac12\|Z^{T,(a)}-Z^T\|_2^2=E_0[e^{\beta^2I(0,T)}-e^{\beta^2\int_0^T
+   R(X_r+ra)dr}]\approx0.0024\pm0.0009,\ 0.0041\pm0.0011,\ 0.0098\pm0.0012,\ 0.0197\pm0.0014$ for $|a|=0.1,0.2,0.4,0.8$;
+   the ratio to $|a|$ is $0.021$–$0.025$, close to the first-order value $\beta^2\|R\|_1/(8\pi)\approx0.022$. This is
+   consistent with the heuristic exponent of §6.2 (evidence only).
+5. Constants of §8 in the same example with $\beta^2=1$ (Khasminskii case; here $K=\int_0^1sR(s)ds=\pi/60\approx0.052$):
+   $t_0=1024$, $\varrho=0.052$, $\mathfrak m=1.055$, $C_A=1.4\cdot10^{-2}$, $C_G=0.21$, $C_E=1.7\cdot10^3$,
+   $C_F=41.8$, $C_D=2.8$. Thus Theorem 1 gives $\langle|\tilde\delta|\rangle\le41.8\,(t-s)^{-1/5}$ for $t-s\ge1024$:
+   explicit, but useful (less than 1) only for $t-s>41.8^5\approx1.3\cdot10^8$. The constants are far from sharp.
+
+## 8. Constants (all explicit; dependence only on $d,\rho,R(0),\|R\|_1,\beta,M,\varrho$)
+- Model: $\operatorname{supp}\phi\subset\bar B(0,\rho/2)$, $\operatorname{supp}R\subset\bar B(0,\rho)$, $0\le R\le
+  R(0)$, $\|R\|_1=(\int\phi)^2$.
+- (A): $\beta^{2k}a_k\le M\varrho^k$; $\mathfrak m=M/(1-\varrho)$. Khasminskii case: $M=1$, $\varrho=\beta^2K$,
+  $K\le R(0)\rho^2/(2(d-2))$ (Lemma 3(i)). L² case: $\varrho=\beta^2/\gamma$ for any $\gamma\in(\beta^2,
+  \beta^2_{L^2})$, $M=M_\gamma\le2e^{\gamma R(0)\delta+3\rho^2/(2\delta)}E_0e^{\gamma I(0,\infty)}$ with δ as in Lemma 4.
+- $c_1=2\|R\|_1(4\pi)^{-d/2}/(d-2)$ (Lemma 5); $c_2=d\,2^{d/2+1}$ (Prop. 6).
+- $C_A=\beta^2c_1M^2\sum_{k\ge1}k^{d/2}\varrho^{k-1}$ (Cor. 5′).
+- $C_G=2\beta^2c_1M^3\sum_{n\ge1}(n+1)^{d/2+1}n^{d/2}\varrho^{n-1}$, $C_E=\mathfrak m^2(2c_2^2+64d(d+2)+16\rho^4)$
+  (Prop. 6).
+- $t_0=4^{(d+2)/(d-2)}$ (d=3: 1024), $\tau=(t-s)^{4/(d+2)}$, $C_F=(C_G+C_E)^{1/2}+2(\mathfrak mC_A)^{1/2}$ (Prop. 6,
+  Theorem 1).
+- $p_0=\frac{1+\varrho}{2\varrho}$, $p_0'=\frac{1+\varrho}{1-\varrho}$ (conjugate exponents, $p_0\varrho=\frac{1+\varrho}2
+  <1$), $\mu_q=E|N(0,1)|^q=2^{q/2}\Gamma(\frac{q+1}2)/\sqrt\pi$, $c_m=(\mu_{2m}^{1/(2m)}+\frac12)(1+e^{(2m-1)/2})$,
+  $C_D=2C_A^{1/2}+2^{1/4}\big((2M/(1-\varrho))^{1/p_0}c_{p_0'}\big)^{1/2}$ (Prop. 7).
+- Theorem 2: for $|x-y|\le(t-s)^\sigma$, $t-s\ge t_0$: $\langle|\delta|\rangle\le(C_F+2\mathfrak m^{1/2}C_D)
+  (t-s)^{-\theta(\sigma)}$, $\theta(\sigma)=\min\{\frac{d-2}{d+2},\frac{(1-\sigma)(d-2)}{2(d-1)}\}$.
