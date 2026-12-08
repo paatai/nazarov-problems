@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 10:36 PT (= 18:36 UTC; hour ~63 of 72; deadline Tue 2026-12-08 20:00 PT = 2026-12-09 04:00 UTC).
+Last updated: 2026-12-08 10:40 PT (= 18:40 UTC; hour ~63 of 72; deadline Tue 2026-12-08 20:00 PT = 2026-12-09 04:00 UTC).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
 (This file was reconstructed at 15:52 PT: an automated edit at 14:55 PT had cut its later sections; content restored from commit b14f10d and updated.)
 
@@ -365,7 +365,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   region, every σ < 1 with polynomial rate; sharp (ballistic rays); time-correlated fields open. Blind (09:59 PT): M1–M3 VALID (M2 even with exponent
   (d−2)/d; M3 needs β > 0). Hostile (10:03 PT): valid (β ≠ 0 fix); scope faithful; INCREMENTAL — σ < 3/4 known (Cosco–
   Nakajima–Nakashima 2022 Thm B.1); new: 3/4 ≤ σ < 1 rates, sub-ballistic statement, sharpness. **VERIFIED → N215 PARTIAL (modest)**; literature status
-  corrected to PARTIALLY SOLVED. Paper writer (bc-37db8723…) running.
+  corrected to PARTIALLY SOLVED. Paper drafted (10:28 PT; 11 pp.; md5 2c03e970… / 8129ee87…; commit 57eda8f); paper audits 1 (bc-52ea8a81…)
+  and 2 (bc-6e4a7493…) running.
 
 ## Twentieth wave (launched 2026-12-08 10:35 PT; constructors time-boxed ~2 h, to 12:45 PT, because of the deadline)
 - bounded-onb-exponentials (P054-Q1 / N187; STILL OPEN; tractability low-medium): note-writer + constructor A (bc-e897c99e…) running.
