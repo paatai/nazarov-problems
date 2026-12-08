@@ -184,3 +184,69 @@ Started 2026-12-08 15:20 UTC. Status: IN PROGRESS (saved incrementally).
 - §6 (formal Lyapunov–Schmidt picture): spot-checked the multiplier $(k^2-4)/3$ on $k\equiv2\ (4)$: from R2-type formulas on a near-disc quarter arc,
   $\mathcal G=-\frac1{6c}[h^3r-c^4/(rh^3)]\approx\frac{k^2-4}3\varepsilon\cos k\theta$ for $h=1+\varepsilon\cos k\theta$. Consistent. Formal only.
 - §8 numerics: not re-run (my own numerics above cover Lemmas 1, 4, 5, 7, 8 independently).
+
+## 2. Literature / novelty check
+
+### Searches done (2026-12-08; third-party downloads kept in `/tmp`, none in the repository)
+1. Citation index, `filter=cites:<Wid>` on the source paper (DOI 10.33044/revuma.5089; 4 citing works): Zawalski 2025
+   (arXiv:2507.11850, full text read); Fish–Ryabogin–Sun–Yaskin 2026 (arXiv:2610.10229, "FRSY", full text read); Marcondes–Stancu 2026,
+   "On certain infinitesimal homothetic conditions in affine geometry" (full text not accessible, abstract only); Ayala Figueroa et al. 2026,
+   triangular width (title only; out of scope).
+2. Same filter on Zawalski 2025 (4 citing works: two on illumination bodies, a Scottish Book history, Marcondes–Stancu): nothing relevant.
+3. Same filter on Schütt–Werner 1994, "Homothetic floating bodies" (40 citing works), and Werner–Ye 2011, "On the homothety conjecture"
+   (22 citing works): all titles scanned. Abstracts or text checked where relevant: Florentin–Schütt–Werner–Zhang 2022, "Convex floating bodies of
+   equilibrium" (text); Liu–Werner–Ye–Zhang 2025, survey "Archimedes' principle of flotation and floating bodies" (publisher page only, no text);
+   Soltan 2025, survey "Classes of homothetic convex sets" (abstract: projections, sections, homothety classes); Martinez-Maure–Rochera 2026
+   (Zindler curves, Ulam's problem). None treats homothety with $D\to\frac12$ beyond what is listed below.
+4. arXiv API: "Radon curve" AND curvature; "Radon curves" AND affine; homothety AND flotation; "floating body" AND homothetic;
+   "Busemann-Petty" AND Radon; "intersection body" AND "floating body"; title "Ulam floating bodies" (Huang–Slomka–Werner, arXiv:1803.08224:
+   a different construction, related to $p$-affine surface area and Ulam's problem; not relevant).
+5. Normed-plane literature on Radon curves and curvature: Martini–Swanepoel, "Antinorms and Radon curves" (Aequationes Math. 2006);
+   Martini–Swanepoel–Weiss, Minkowski-geometry survey, Parts I–II; Balestro–Martini–Teixeira, "A new construction of Radon curves and related
+   topics" (arXiv:1602.06567), the survey of curvature concepts in normed planes, and "A new geometric viewpoint on Sturm–Liouville eigenvalue
+   problems" (arXiv:1809.02975, "BMT"); web searches on Radon curves and curvature, planar Busemann–Petty Problem 5, and the homothety
+   conjecture near $D=\frac12$.
+6. Borůvka's dispersion theory of $y''=q(t)y$ (§17), for the conjugacy/dispersion structure.
+
+### Findings, claim by claim
+- **Lemma 1(b)** ($h_{K_\delta}=t$ for symmetric $K$; chord midpoints lie on $\partial K_\delta$): **KNOWN.** Meyer–Reisner 1991 (Geom. Dedicata 37),
+  quoted in Florentin–Schütt–Werner–Zhang 2022 as "for a symmetric convex body $K$, $K_{[\delta]}=K_\delta$"; Dupin's midpoint property is classical.
+  The planar proof with $t+t''=\frac\ell4(c_+-c_-)$ is a self-contained re-derivation, not a new result. Lemma 1(a),(c),(d): routine
+  reformulations (compare the functional in ANRSY §2 and Zawalski §3.3).
+- **Proposition 2:** **KNOWN in substance.** Zawalski 2025, §3.3: for symmetric $K\subset\mathbb R^n$ and $\delta=\frac12|K|-\varepsilon$,
+  $\varepsilon^{-1}F_\delta(K)\to I^*K$ in Hausdorff distance (via $|K\cap\xi^\perp|\,h_{F_\delta(K)}(\xi)=\varepsilon+o(\varepsilon)$). In the remark
+  after his Thm 4.19: in the plane, $K$ is homothetic to $I^*K$ iff $\partial K$ is a Radon curve (Busemann–Petty 1956, Problem 5; Radon 1916),
+  so "the answer to the limiting case … is negative". Only the explicit $O(\lambda)$ bound in (a) and the bookkeeping for sequences of
+  solutions in (b) go beyond this, and both are routine.
+- **Lemma 5** (conjugacy involution, $\psi\circ\psi=\mathrm{id}+\pi$): **KNOWN (classical).** Birkhoff orthogonality is symmetric exactly on Radon
+  curves (Radon 1916; Day 1947; Martini–Swanepoel 2006). In parametric form: BMT Thm 5.5 ($m(t)+m(t+m(t))=\frac l2$) and Zawalski's remark
+  ($\gamma'(t)\parallel\gamma(s)$).
+- **Lemma 7** ($c^4k(x)k(x^*)=1$): **ingredients KNOWN; the identity itself NEW AS FAR AS WE CAN TELL as an explicit statement (elementary).**
+  Zawalski Prop. 3.23: $\gamma'/(2\det(\gamma,\gamma'))$ parametrizes $\partial I^*K$; his remark differentiates the conjugacy relation once.
+  BMT Thms 5.4–5.5: on Radon planes the Hill equation $u''+fu=0$ attached to the norm has $u'(t)=u(t+m(t))$ for every solution and
+  $m(t)+m(t+m(t))=\frac l2$. Here $f$ is the centro-affine curvature in the $\det(X,X')=1$ parametrization, which by their Thm 6.2 is the
+  inverse Minkowski curvature. The product identity follows in one line: with $\sigma=t+m$, differentiating $u'=u\circ\sigma$ gives
+  $\sigma'=f$, and $(\sigma\circ\sigma)'=1$ gives $f(\sigma(t))f(t)=1$. It is not stated in any source checked: BMT 2016/2018,
+  Martini–Swanepoel 2006, the Minkowski-geometry surveys, the curvature-concepts survey, or Borůvka §17. A write-up should present it as a
+  short corollary of BMT Thms 5.4–5.5 and Zawalski Prop. 3.23, not as a main result.
+- **Lemmas 3, 4, 6, 8:** technical (implicit-function calculus and Taylor expansion of chord functions; Lemma 8 is elementary). NEW AS FAR AS WE
+  CAN TELL in this form, but not results in their own right. Theorem 9 needs neither Lemma 8 nor the derivative estimate in Lemma 4 (R1).
+- **Theorem 9** ($C^2$ rigidity at $D\to\frac12$): **NEW AS FAR AS WE CAN TELL.** Closest results:
+  - ANRSY Thm 1.1: symmetric, $\gamma$-close to the disc, $D$ in a compact subset of $(0,\frac12)$. The asymmetric counterexamples of their
+    Thm 1.2 have $D\to\frac12$.
+  - FRSY Thm 5.2 (plane): homothety for **every** $\delta$ in an open interval. FRSY Thm 5.1 ($n\ge3$, symmetric, $C^\infty$): every
+    $\delta\in(\delta_0,\frac12|K|)$. Neither has a statement for a sequence.
+  - Zawalski 2025: identifies the limit problem and its non-elliptic Radon solutions, and proves the buoyancy analogue (his Thm 4.17); he has
+    no result about actual homotheties with $D_n\to\frac12$.
+  - Schütt–Werner 1994, Stancu 2006, Werner–Ye 2011: the $\delta\to0$ end.
+  - Marcondes–Stancu 2026: abstract only. It says homothety between a smooth body of positive Gauss curvature and "certain small parameter
+    deformation" of it implies an ellipsoid, which most plausibly means the small-$\delta$ end. Residual risk: the full text should be checked
+    before any public claim.
+
+  The mechanism (the second-order obstruction $\Psi_2-\Psi_2\circ\psi=\frac{c^3}6(k(x)-k(x^*))$ on the conjugacy involution) appears in none
+  of these sources.
+- **Corollary 10** (with F2, F3): **NEW AS FAR AS WE CAN TELL** (same searches). It sharpens Zawalski's negative answer for the limit problem:
+  non-elliptic Radon bodies solve the limit equation, but they are not $C^2$ limits (mod $GL(2)$) of genuine symmetric solutions.
+- **Single-body special case** (Theorem 9 with a constant sequence): an origin-symmetric $C^2_+$ body $K$ with $K^{D_n}=\lambda_nK$ for some
+  sequence $D_n\to\frac12$ is an ellipse. **NEW AS FAR AS WE CAN TELL.** It is incomparable with FRSY Thm 5.2: it needs only a sequence
+  accumulating at $\frac12$ instead of an open interval of densities, but it assumes symmetry and $C^2_+$, which FRSY do not.
