@@ -591,3 +591,13 @@ lacunary 7 A=8 rnd11:  3.0468 (arcs 53)
 lacunary 7 A=8 rnd12:  3.0359 (arcs 68)
 lacunary 7 A=8 rnd13:  3.0338 (arcs 65)
 lacunary 7 A=8 rnd14:  3.1133 (arcs 55)
+lacunary 7 A=8 rnd15:  3.0784 (arcs 62)
+lacunary 7 A=8 rnd16:  2.9292 (arcs 55)
+lacunary 7 A=8 rnd17:  3.0823 (arcs 65)
+lacunary 7 A=8 rnd18:  2.9545 (arcs 64)
+lacunary 7 A=8 rnd19:  2.8486 (arcs 47)
+lacunary 7 A=8 rnd20:  2.9074 (arcs 69)
+lacunary 7 A=8 rnd21:  2.9139 (arcs 69)
+lacunary 7 A=8 rnd22:  2.9499 (arcs 54)
+lacunary 7 A=8 min:  2.8486
+DONE

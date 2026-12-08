@@ -1,0 +1,11 @@
+closed-form vs grid E|X|^4: 40.403936828675 40.403936828675
+closed-form vs grid E|X|^4: 7.705623017047 7.705623017047
+closed-form vs grid E|X|^4: 294.553731217434 294.553731217434
+closed-form vs grid E|X|^4: 306.092967361125 306.092967361125
+closed-form vs grid E|X|^4: 27.031239628786 27.031239628786
+max observed E|X|^4 / sigma^4 over 20000 random coefficient sets: 2.3718 (bound used: 56)
+x=+0.00: int psi|F|^2=4.7433589992 int psi sigma^2=4.7433589992 | int psi|F|^4=30.9506238601 int psi E|X|^4=30.9506238601
+x=+0.37: int psi|F|^2=3.0131417796 int psi sigma^2=3.0131417796 | int psi|F|^4=14.9153051083 int psi E|X|^4=14.9153051083
+x=+1.90: int psi|F|^2=4.5253745394 int psi sigma^2=4.5253745394 | int psi|F|^4=27.7778392253 int psi E|X|^4=27.7778392253
+x=-2.60: int psi|F|^2=0.0031699997 int psi sigma^2=0.0031699997 | int psi|F|^4=0.0003047342 int psi E|X|^4=0.0003047342
+global: int|F|^4=113.5998226090 int E|X|^4=113.5998226090

@@ -1,4 +1,4 @@
-STATUS (2026-12-08 05:23 UTC, constructor A): §0–§11 written (first full draft; Theorem B with full proof); self-audit and work on Q$_{\rm sep}$ in progress. Main question still [open].
+STATUS (2026-12-08 05:59 UTC, constructor A): complete draft for audit. §0–§11 written; Theorem B, Theorem H and Theorem L (§5A, growth $k_J/k_{J-1}\gg e^{TJ^2}$) with full proofs; numerics in §10. Main question still [open]; hostile audit and blind reconstruction pending.
 
 # density-zero-spectrum — Constructor A
 
@@ -14,10 +14,11 @@ $D^*(Q)=\lim_{R\to\infty}\sup_x|Q\cap(x-R,x+R)|/(2R)=0$? **Q$_{\rm ind}$**: the 
     any construction of Q$_{\rm ind}$ with bounded smear needs additively unstructured skeletons. The same proof covers
     finitely-valued $F$ and $F$ with $|F|$ finitely valued (Cor B.6, B.7).
   - **Theorem L (§5A, new):** *no* $F$ at all (not only indicators) has spectrum in $\Lambda+[-W,W]$ when
-    $\Lambda=\{0,\pm k_j\}$ with $k_{j+1}\ge32(\sum_{i\le j}k_i+W)$ and $k_J$ eventually huge compared with
-    $e^{Ck_{J-1}}$ (e.g. $k_J\ge e^{k_{J-1}^2}$); likewise for skeletons of bounded total degree (Cor L$_d$, citing
+    $\Lambda=\{0,\pm k_j\}$ with $k_{j+1}\ge32(\sum_{i\le j}k_i+W)$ and $k_J/k_{J-1}$ beating $e^{TJ^2}$ for every $T$
+    along a subsequence (e.g. $k_J\ge e^{J^3}k_{J-1}$); likewise for skeletons of bounded total degree (Cor L$_d$, citing
     hypercontractivity). These sets have $D^*=0$. The proof is local Hölder on $S$ plus a fourth-moment bound for a random
-    model, plus Nazarov's inequality for the regrouped local energy.
+    model, plus Nazarov's inequality for the regrouped local energy, whose spectrum has measure $O(WJ^2)$.
+  - **Cor L.2 (§5A):** on fast Riesz skeletons, every example must have unbounded local kurtosis in its random model.
   - **Theorem H (§7.5, new):** for $\mathbb Q$-independent Riesz skeletons with $\Lambda+\Lambda$ $4W$-separated, the space
     $H_{\Lambda,W}$ of $L^2$ functions with spectrum in $\Lambda+[-W,W]$ has no zero divisors. Consequently the support of any
     example in $H_{\Lambda,W}$ satisfies $|S\cap(S-s)|>0$ and $|S\cap(s-S)|>0$ for every $s$ (Cor H.1).
@@ -369,14 +370,14 @@ convolution identity of Step 2), not only supports.
 
 **Theorem L [proved; new as far as I know].** Let $W>0$ and $k_0=0<k_1<k_2<\cdots$ satisfy
 - (L1) $k_{j+1}\ge32\big(\sum_{i\le j}k_i+W\big)$ for all $j\ge0$;
-- (L2) $\sup_J k_J\,W_J^{-2}e^{-TW_J}=\infty$ for every $T>0$, where $W_J:=k_{J-1}+W$ (e.g. $k_J\ge\exp(k_{J-1}^2)$ and (L1)).
+- (L2) $\sup_J\dfrac{k_J}{k_{J-1}+W}\,e^{-TJ^2}=\infty$ for every $T>0$ (e.g. $k_1\ge32W$ and $k_J\ge e^{J^3}k_{J-1}$).
 
 Let $\Lambda=\{0\}\cup\{\pm k_j:j\ge1\}$. Then (i) $D^*(\Lambda+[-W,W])=0$, and (ii) no $F\in L^2\setminus\{0\}$ vanishing a.e. off a set
 of finite measure has $\operatorname{spec}F\subset\Lambda+[-W,W]$. Quantitatively, with absolute constants $C_N$ (Nazarov's
-inequality, NOTE K1) and $C_0$ (below): if (L1) holds and some $J\ge1$ has
-$$k_J>224\,C_0C_N\,|S|\,W_J^2\,e^{448C_N|S|W_J},$$
+inequality, NOTE K1) and $C_0$ (Step 5): if (L1) holds, $W_J:=k_{J-1}+W$, and some $J\ge1$ has
+$$k_J>448\,C_0C_N\,(2J-1)\,W|S|\,W_J\,e^{448C_NW(2J-1)^2|S|},$$
 then every $F$ vanishing off $S$ with spectrum in $\Lambda+[-W,W]$ is $0$. (L1) alone already excludes all $S$ with
-$|S|$ small compared to the skeleton, e.g. via $J=1$.
+$|S|$ small compared to the skeleton, e.g. via $J=1$: $k_1>448C_0C_NW^2|S|e^{448C_NW|S|}$.
 
 *Proof of (i).* By (L1) $k_{j+1}\ge32k_j$, so an interval of length $L$ contains at most one $k_j>L/31$ and at most
 $O(\log L)$ points of $\Lambda$ overall. So $|(\Lambda+[-W,W])\cap I|\le2W\cdot O(\log|I|)=o(|I|)$.
@@ -386,9 +387,13 @@ $O(\log L)$ points of $\Lambda$ overall. So $|(\Lambda+[-W,W])\cap I|\le2W\cdot 
 *Step 0 (regrouping).* Write $F=\sum_{x\in\Lambda}b_xe_x$ with pieces $b_x\in PW_W$, as in Theorem B Step 1 (the intervals
 $x+[-W,W]$ are disjoint by (L1)). Put $B=\sum_{|x|<k_J}b_xe_x\in PW_{W_J}$ and $\Lambda_J=\{0\}\cup\{\pm k_j:j\ge J\}$. So
 $F=B+\sum_{|x|\ge k_J}b_xe_x$; all pieces, demodulated, lie in $PW_{W_J}$, and the spectra $[-W_J,W_J]$ and $x+[-W,W]$
-($|x|\ge k_J$) are disjoint since $k_J\ge32W_J$. Let $\sigma^2=|B|^2+\sum_{|x|\ge k_J}|b_x|^2$. Then $\int\sigma^2=\|F\|_2^2$,
-$\operatorname{spec}\sigma^2\subset[-2W_J,2W_J]$, $\operatorname{spec}\sigma^4\subset[-4W_J,4W_J]$, and
-$0\le\sigma^2\le2W_J\|F\|^2$ (each piece $f$ has $|f|^2\le|\operatorname{supp}\widehat f|\,\|f\|^2$).
+($|x|\ge k_J$) are disjoint since $k_J\ge32W_J$. Let $\sigma^2=|B|^2+\sum_{|x|\ge k_J}|b_x|^2$. Then:
+- $\int\sigma^2=\|F\|_2^2$;
+- $\operatorname{spec}\sigma^2\subset[-2W_J,2W_J]$ and $\operatorname{spec}\sigma^4\subset[-4W_J,4W_J]$;
+- more precisely, $\operatorname{spec}\sigma^2\subset\Sigma_J:=\bigcup_{|x|,|y|<k_J,\ x,y\in\Lambda}(x-y+[-2W,2W])$, so
+  $|\Sigma_J|\le4W(2J-1)^2$;
+- $0\le\sigma^2\le V_J\|F\|^2$ with $V_J:=2W(2J-1)$. Indeed, each piece has $\|b_x\|_\infty^2\le2W\|b_x\|_2^2$, so
+  $\|B\|_\infty^2\le(2J-1)\,2W\sum_{|x|<k_J}\|b_x\|^2$ by Cauchy–Schwarz.
 
 *Step 1 (lacunarity).* Each $x\in\Lambda_J$ is $n\cdot k$ with $n\in\mathbb Z^{[J,\infty)}$, $|n|_1\le1$. If $n\ne0$ is supported in
 $[J,\infty)$ with $|n|_1\le4$ and $j_0=\max\{j:n_j\ne0\}$, then by (L1)
@@ -423,47 +428,75 @@ $a(x)^2=(\int\psi_x|F|^21_S)^2\le\int\psi_x|F|^4\cdot\int\psi_x1_S\le56\,b(x)c(x
 
 *Step 5 (the local energy is small where $S$ is sparse).* Taylor's formula with the even kernel and Bernstein's inequality
 ($\|g''\|_\infty\le(2\pi\Omega)^2\|g\|_\infty$ if $\operatorname{spec}g\subset[-\Omega,\Omega]$) give
-$\delta_1:=\|a-\sigma^2\|_\infty\le\frac12(4\pi W_J)^2\cdot2W_J\|F\|^2\cdot\frac{c_2}{w^2}$ and
-$\delta_2:=\|b-\sigma^4\|_\infty\le\frac12(8\pi W_J)^2\cdot4W_J^2\|F\|^4\cdot\frac{c_2}{w^2}$.
+$\delta_1:=\|a-\sigma^2\|_\infty\le\frac12(4\pi W_J)^2\cdot V_J\|F\|^2\cdot\frac{c_2}{w^2}$ and
+$\delta_2:=\|b-\sigma^4\|_\infty\le\frac12(8\pi W_J)^2\cdot V_J^2\|F\|^4\cdot\frac{c_2}{w^2}$.
 On $\{c\le1/112\}$ Step 4 gives $a^2\le b/2$. Either $\sigma^2\le\delta_1$, or
 $(\sigma^2-\delta_1)^2\le(\sigma^4+\delta_2)/2$, i.e. $\sigma^4-4\delta_1\sigma^2+2\delta_1^2-\delta_2\le0$. In both cases
 $\sigma^2\le4\delta_1+\sqrt{\delta_2}=:\eta_0$. Since $w=k_J/4\ge8W_J$:
-$\eta_0\le C_0W_J^2\|F\|^2/w$ with $C_0=8\pi^2c_2+8\pi\sqrt{2c_2}$.
+$\eta_0\le C_0W_JV_J\|F\|^2/w$ with $C_0=4\pi^2c_2+4\pi\sqrt{2c_2}$.
 
-*Step 6 (Nazarov for the local energy).* Let $E_0=\{c>1/112\}$, so $|E_0|\le112|S|$. Nazarov's inequality (NOTE K1, with
-the set $E_0$ and $\Sigma=[-2W_J,2W_J]$, $\widehat{\sigma^2}=0$ off $\Sigma$) gives
-$\int\sigma^4\le C_Ne^{C_N|E_0|\cdot4W_J}\int_{\mathbb R\setminus E_0}\sigma^4\le C_Ne^{448C_N|S|W_J}\,\eta_0\,\|F\|^2$.
+*Step 6 (Nazarov for the local energy).* Let $E_0=\{c>1/112\}$, so $|E_0|\le112|S|$. Apply Nazarov's inequality (NOTE K1)
+to $\sigma^2\in L^2$ with the set $E_0$ and the spectral set $\Sigma_J$ of Step 0 ($\widehat{\sigma^2}=0$ off $\Sigma_J$). It
+depends only on $|E_0|\,|\Sigma_J|\le112|S|\cdot4W(2J-1)^2$, not on the diameter of $\Sigma_J$:
+$\int\sigma^4\le C_Ne^{448C_NW(2J-1)^2|S|}\int_{\mathbb R\setminus E_0}\sigma^4\le C_Ne^{448C_NW(2J-1)^2|S|}\,\eta_0\,\|F\|^2$.
 
 *Step 7 (conclusion).* By Cauchy–Schwarz on $S$ and Step 3(b):
-$\|F\|_2^4\le|S|\int|F|^4\le56|S|\int\sigma^4\le56|S|\,C_Ne^{448C_N|S|W_J}\,C_0\frac{W_J^2}{k_J/4}\,\|F\|_2^4$.
-If $k_J>224C_0C_N|S|W_J^2e^{448C_N|S|W_J}$, this forces $F=0$. By (L2) such a $J$ exists for every finite $|S|$. ∎
+$\|F\|_2^4\le|S|\int|F|^4\le56|S|\int\sigma^4\le56|S|\,C_Ne^{448C_NW(2J-1)^2|S|}\,C_0\frac{W_J\cdot2W(2J-1)}{k_J/4}\,\|F\|_2^4$.
+If $k_J>448C_0C_N(2J-1)W|S|W_Je^{448C_NW(2J-1)^2|S|}$, this forces $F=0$. Given $|S|$, put $T=1792C_NW|S|+1$. By (L2)
+there are arbitrarily large $J$ with $k_J>W_Je^{TJ^2}$ (a supremum of finite numbers is infinite only along $J\to\infty$).
+For such $J$ with $e^{J^2}>448C_0C_N(2J-1)W|S|$ the threshold holds, because $(2J-1)^2\le4J^2$. ∎
 
 **Corollary L$_d$ (bounded total degree) [proved, citing (C6) below].** Fix $d\ge1$ and let
-$\Lambda^{[d]}=\{\sum_jm_jk_j:\ m\in\mathbb Z^{(\mathbb N)},\ \sum_j|m_j|\le d\}$ with $k_{j+1}\ge32d(\sum_{i\le j}k_i+W)$ and (L2) for
-$W_J:=d\sum_{i<J}k_i+W$. Then $D^*(\Lambda^{[d]}+[-W,W])=0$ and no $F\in L^2\setminus\{0\}$ vanishing off a set of finite
-measure has spectrum in $\Lambda^{[d]}+[-W,W]$.
+$\Lambda^{[d]}=\{\sum_jm_jk_j:\ m\in\mathbb Z^{(\mathbb N)},\ \sum_j|m_j|\le d\}$. Assume $k_{j+1}\ge32d(\sum_{i\le j}k_i+W)$ and
+$\sup_J(k_J/W_J)e^{-TJ^{2d}}=\infty$ for every $T>0$, where $W_J:=d\sum_{i<J}k_i+W$. Then $D^*(\Lambda^{[d]}+[-W,W])=0$, and no
+$F\in L^2\setminus\{0\}$ vanishing off a set of finite measure has spectrum in $\Lambda^{[d]}+[-W,W]$.
 
-*Proof (changes only).* Density: Lemma S(b) with $A_j=d$ ((S1) holds; $C_J/k_J\le((2d+1)/(32d))^{J-1}/k_1\to0$). Regroup
+*Proof (changes only).* Density: Lemma S(b) with $A_j=d$ ((S1) holds; $C_J/k_J\le((2d+1)/(32d))^{J-1}/k_1\to0$). The
+estimate of Step 1 shows that $\Lambda^{[d]}$ is $2W$-separated, so $F=\sum_ma_me_{m\cdot k}$ with pieces $a_m\in PW_W$. Regroup
 by the high part of the index: $F=\sum_nB_n(t)e_{n\cdot k}(t)$ over $n\in\mathbb Z^{[J,\infty)}$ with $|n|_1\le d$, where
 $B_n=\sum_{m:\,m_{\ge J}=n}a_me_{m_{<J}\cdot k}\in PW_{W_J}$. Step 1 holds for $|n|_1\le4d$ with the same bound $\frac78k_J$. In Step 2,
 $X_t=\sum_nB_n(t)e^{2\pi in\cdot\varphi}$ has Fourier support in $\{|n|_1\le d\}$. By (C6) applied to $\operatorname{Re}X_t$
-and $\operatorname{Im}X_t$, $\mathbb E|X_t|^4\le16\cdot9^d(\mathbb E|X_t|^2)^2$. Steps 3–7 then go through with $56$
-replaced by $16\cdot9^d$. ∎
+and $\operatorname{Im}X_t$, $\mathbb E|X_t|^4\le16\cdot9^d(\mathbb E|X_t|^2)^2$. Steps 3–7 then go through with
+$56\to C:=16\cdot9^d$ and $2J-1\to N_J:=\#\{m\in\mathbb Z^{J-1}:|m|_1\le d\}\le(2J-1)^d$. Each $B_n$ has at most $N_J$
+terms, so $V_J=2WN_J$ and $|\Sigma_J|\le4WN_J^2$. The general threshold is
+$$(\star)\qquad k_J>8CC_0C_N\,N_J\,W|S|\,W_J\,e^{8CC_NWN_J^2|S|},$$
+which holds for arbitrarily large $J$ by the growth assumption. (Theorem L is the case $C=56$, $N_J=2J-1$.) ∎
 
 - **(C6) Hypercontractivity on the circle** (F. B. Weissler, J. Funct. Anal. 37 (1980) 218–234; tensorised to
   $\mathbb T^{\mathbb N}$ in the standard way). For real-valued $f\in L^2(\mathbb T^{\mathbb N})$ with Fourier support in
   $\{|n|_1\le d\}$: $\|f\|_4\le3^{d/2}\|f\|_2$ (the Poisson semigroup $P_r$ is a contraction $L^2\to L^4$ for $r\le1/\sqrt3$).
 
+**Corollary L.2 (examples on Riesz skeletons need unbounded local kurtosis) [proved].** Let $\Lambda$ be a Riesz skeleton
+(§4) with $k_J\ge32(r_J+W)$ for all $J$, where $r_J=\sum_{j<J}A_jk_j$, and put $W_J=r_J+W$. Let $F$ be an example in
+$H_{\Lambda,W}$ vanishing off $S$. Regroup at level $J$ as in Cor L$_d$: $F=\sum_nB_ne_{n\cdot k}$ over
+$n\in\prod_{j\ge J}\{-A_j,\dots,A_j\}$ with finite support, $B_n\in PW_{W_J}$. Let $X^{(J)}_t=\sum_nB_n(t)e^{2\pi in\cdot\varphi}$,
+$\sigma_J^2(t)=\mathbb E|X^{(J)}_t|^2$ and $M_J(t)=\mathbb E|X^{(J)}_t|^4\in[0,\infty]$. If for some $C\ge1$ and $J\ge1$
+$$M_J\le C\sigma_J^4\ \text{a.e.}\qquad\text{and}\qquad(\star)\text{ holds with }N_J:=C_J=\prod_{j<J}(2A_j+1),$$
+then $F=0$. Consequently, if $(k_J/W_J)e^{-TC_J^2}\to\infty$ for every $T$ (for $A_j\equiv1$: $C_J^2=9^{J-1}$), every example has
+$\operatorname{ess\,sup}_tM_J(t)/\sigma_J(t)^4\to\infty$ as $J\to\infty$.
+
+*Proof.* Step 1 holds for $n$ with $|n_j|\le4A_j$: $|n\cdot k|\ge k_{j_0}-4r_{j_0}\ge\frac78k_{j_0}$. In Step 3(b) the truncation
+$X^{(J,N)}_t$ (keep $n$ supported in $[J,N]$) is the conditional expectation of $X^{(J)}_t$ given $\varphi_J,\dots,\varphi_N$. So
+$\mathbb E|X^{(J,N)}_t|^4\le M_J(t)$ by conditional Jensen, and Fatou gives $\int\psi_x|F|^4\le\int\psi_xM_J\le C\int\psi_x\sigma_J^4$.
+Steps 4–7 then go through verbatim with $56$ replaced by $C$ and $2J-1$ by $C_J$ (each $B_n$ has at most $C_J$ terms). ∎
+
+So Step 2 is the *only* place where the structure of the skeleton enters Theorem L. For the Riesz-product coefficients
+$B_n=2^{-|n|_1}$ on $L$ levels, the ratio $M_J/\sigma_J^4$ equals $(35/18)^{|L|}$. Interpretation [open] (heuristic): any
+example on a fast Riesz skeleton must be "product-like at many levels" on a large set of points, with the singular measures
+of Prop C as the limiting case.
+
 **Remark L.1 (where the method stops).** The proof needs a fourth-moment bound $\mathbb E|X_t|^4\le C(\mathbb E|X_t|^2)^2$ for
 the random model of the skeleton, i.e. no concentration. For Riesz skeletons (unbounded total degree) this fails:
 $\prod_{j\le J}(1+\cos2\pi\theta_j)$ has $\|\cdot\|_4^4/\|\cdot\|_2^4=(35/18)^J\to\infty$, which is the concentration of §8.2.
 So the frontier is now precise:
-- bounded total degree: no examples at all (Theorem L, Corollary L$_d$);
+- bounded total degree, fast growth ($k_J/k_{J-1}\gg e^{TJ^{2d}}$): no examples at all (Theorem L, Corollary L$_d$);
 - unbounded degree (Riesz skeletons): no indicators (Theorem B), no zero divisors (Theorem H); general $F$ open
   (Q$_{\rm sep}$, §9).
 
-The growth condition (L2) comes from Nazarov's constant $e^{C|S|W_J}$ for the regrouped local energy. Merely Hadamard
-$k_j$ (e.g. $k_j=3^j$) are not covered.
+The growth condition (L2) comes from Nazarov's constant $e^{C|E_0||\Sigma_J|}$, where $|\Sigma_J|\asymp WJ^2$ counts the
+difference frequencies of the low part, and from the loss $W_J/k_J$ in Step 5. Sequences with (L1) but bounded ratios
+$k_J/k_{J-1}$ (e.g. $k_j=64^j$, $W\le1$) are not covered. For them Theorem L still excludes every $S$ with
+$448C_0C_NW^2|S|e^{448C_NW|S|}<k_1$ (take $J=1$). Whether examples exist for such Hadamard skeletons is [open].
 
 ---------------------------------------------------------------------------------------------------------------------------------
 
@@ -678,10 +711,21 @@ with $1_{S^c}\notin H_{\Lambda,W}$) is still out of reach; that is Q$_{\rm sep}$
   - "Yes" answers Q positively (Lemma S gives $D^*=0$).
   - "No" for all $4W$-separated $\Lambda\cup(\Lambda+\Lambda)$ would extend Theorem B to all $F$ and exclude every Riesz-type
     construction.
-  - Evidence for "no": Theorem B; the norm identity and the Kakutani picture (§7.3); the feedback principle.
-  - Why it is hard: no quantitative route (§8.2), and the lift loses the support condition (Remark B.4).
-  - Integer $k_j$ (lattice skeletons) are already excluded by Corollary A.3. The $\mathbb Q$-independent case is the first
-    genuinely open one.
+  - Evidence for "no": Theorem B (indicators, finitely-valued $F$); Theorem L and Cor L$_d$ (all $F$, but bounded total
+    degree and very fast growth); Theorem H and Cor H.1 (no zero divisors, recurrence of $S$); the norm identity and the
+    Kakutani picture (§7.3); the feedback principle.
+  - Why it is hard: Theorem L's proof needs $\mathbb E|X_t|^4\lesssim(\mathbb E|X_t|^2)^2$ for the random model, and here
+    $\|\prod_{j\le J}(1+\cos2\pi\theta_j)\|_4^4/\|\cdot\|_2^4=(35/18)^J\to\infty$. The same exponential growth occurs for every
+    $L^q$, $q>2$, so no *uniform* moment comparison can replace Step 2 of Theorem L. The qualitative mechanism that does
+    survive concentration on $\mathbb T^{\mathbb N}$ (the tail lemma 7.4) does not transfer to the line, because the curve
+    $t\mapsto\theta_t$ is null (Remark B.4); see also §8.2.
+  - Reformulation that isolates the difficulty (not a reduction). By Cor H.2, "no" for a given skeleton is equivalent to the
+    following: whenever $F\in H_{\Lambda,W}$ vanishes off a set of finite measure, its lift $\Psi$ vanishes on a set of
+    positive measure of $\mathbb R\times K$. For indicators, $F^2=F$ supplies exactly this in Theorem B. What is missing is a
+    mechanism, neither an algebraic identity nor a uniform moment bound, that transfers vanishing on the null curve
+    $\{(t,\theta_t):t\notin S\}$ to positive measure. [open]
+  - Integer $k_j$ (lattice skeletons) are already excluded by Corollary A.3. The $\mathbb Q$-independent case of unbounded
+    total degree is the first genuinely open one; bounded total degree with fast growth is settled by Theorem L.
 - **M2 (negative direction, general $Q$) [open].** A uniqueness theorem for the coherent Zak family $(g_\alpha)$: for a.e. $t$,
   $\alpha\mapsto g_\alpha(t)$ is a short trigonometric polynomial (Lemma 2.2); each $g_\alpha$ vanishes on the fixed set
   $E=[0,1)\setminus\operatorname{proj}_1S$, which has positive measure and, by Prop E, no periodic structure that Turán could
@@ -697,7 +741,16 @@ with $1_{S^c}\notin H_{\Lambda,W}$) is still out of reach; that is Q$_{\rm sep}$
 ## §10. Numerics (evidence only; code in `code_A/`)
 
 See `code_A/checks.py` and its output `code_A/checks_out.txt`: (i) a brute-force check of the bound of Lemma S(b) for a finite
-Riesz skeleton; (ii) the value of $\kappa$ in §8.2. These are sanity checks only and support no claim beyond them.
+Riesz skeleton; (ii) the value of $\kappa$ in §8.2.
+
+See also `code_A/check_L.py` and its output `code_A/check_L_out.txt`, for Theorem L on a toy $F$ with $W=1$, $k=(40,1400)$,
+$J=1$, $w=10$:
+- the closed form for $\mathbb E|X_t|^4$ agrees with exact phase quadrature;
+- the identities $\int\psi_x|F|^2=\int\psi_x\sigma^2$ and $\int\psi_x|F|^4=\int\psi_x\mathbb E|X_t|^4$ (Step 3) hold to 10 digits
+  at four centres $x$, and globally;
+- over 20000 random coefficient sets, the largest $\mathbb E|X_t|^4/\sigma^4$ observed is $2.37$ (bound used: 56).
+
+These are sanity checks only and support no claim beyond them. [numerical]
 
 ---------------------------------------------------------------------------------------------------------------------------------
 
@@ -712,6 +765,10 @@ Riesz skeleton; (ii) the value of $\kappa$ in §8.2. These are sanity checks onl
 | S | Riesz skeleton separation and $D^*(\Lambda+[-W,W])=0$ | [proved] |
 | C | measure version Q$_{\rm meas}$ | [proved, citing (C5)] |
 | B | Theorem B; Cor B.1, B.2, B.6 (finitely-valued $F$), B.7 ($|F|$ finitely valued); Remarks B.5, B.8 | [proved] (new as far as I know) |
+| L | Theorem L (all $F$; $\Lambda=\{0,\pm k_j\}$ with (L1), (L2); $D^*(\Lambda+[-W,W])=0$) | [proved] (new as far as I know) |
+| L$_d$ | Cor L$_d$ (bounded total degree $d$) | [proved, citing (C6) hypercontractivity] |
+| L.2 | Cor L.2: an example on a fast Riesz skeleton has $\operatorname{ess\,sup}M_J/\sigma_J^4\to\infty$ (unbounded local kurtosis) | [proved] |
+| L.1 | failure of the fourth-moment step for Riesz skeletons, ratio $(35/18)^J$ | [proved] (the computation); "frontier" reading [open] (heuristic) |
 | E | Prop E (lower density $<\varepsilon_E(\sigma)$ + periodic gap $\Rightarrow F=0$) | [proved] |
 | F | Prop F (block-sparse spectrum, indicator on $\mathbb T$) | [proved] |
 | 7.2 | Lemma 7.2 (sumsets contain long intervals); its use against NO-type bookkeeping | [proved]; application [open] (heuristic) |
@@ -721,6 +778,6 @@ Riesz skeleton; (ii) the value of $\kappa$ in §8.2. These are sanity checks onl
 | H-rem | $n$-fold recurrence for bounded $F$; existence of recurrent finite-measure $S$ | [open] (outline / heuristic) |
 | 8.2 | torus-model concentration; line transfer; $\kappa$ | [proved]; transfer [open] (heuristic); $\kappa\approx0.5416$ [numerical] |
 | 8.1, 8.3–8.5 | routes | [failed] |
-| M1 | Q$_{\rm sep}$ | [open] |
+| M1 | Q$_{\rm sep}$ (unbounded total degree; bounded degree with fast growth settled by L, L$_d$) | [open] |
 | M2, M3 | negative-direction lemma; Q$_{<1}$ for indicators | [open] |
 | Q | main question | [open] |

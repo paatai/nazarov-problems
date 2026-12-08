@@ -150,7 +150,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - semi-one-sided (P005-Q5 / N134, semi-one-sided uniqueness without the logarithmic factor): a half-line Turán/Remez estimate in place of
   Lemma 2.5 (bc-8b7fe35c…).
 - density-zero-spectrum (P113-Q1 / N161, Nazarov–Olevskii: spectrum of uniform density zero for a function supported on a set of finite
-  measure) (bc-20cd9989…).
+  measure): constructor A (21:59 PT; unaudited): open; negative partial results (Theorem B: no indicator on separated skeletons; Theorem L: no
+  function on fast lacunary spectra; Theorem H: no zero divisors). Hostile (bc-2ac12872…), blind (bc-a3229914…): running.
 
 ## Fifteenth wave (launched 18:45 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
 - sat-composition (P044-Q2 / N167, SAT composition operators when φ(0) ≠ 0): constructor A (19:21 PT; unaudited) claims the

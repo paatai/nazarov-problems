@@ -1,4 +1,4 @@
-STATUS (2026-12-08 05:25 UTC, note-writer / constructor A): §1–§5 locked; §6 ledger updated after constructor A's first full draft (main question [open]).
+STATUS (2026-12-08 05:59 UTC, note-writer / constructor A): §1–§5 locked; §6 ledger final for constructor A (L1–L17); main question [open]; audit pending.
 
 # density-zero-spectrum — Spectrum of uniform density zero for a function supported on a set of finite measure (N161 / P113-Q1)
 
@@ -165,8 +165,12 @@ question is the existence of one example. Nothing else is ambiguous.
 | L6 | Prop E: periodic gap of relative length $\sigma$ and $d_*(Q)<\pi^2\sigma^2/(18\log(3A/\sigma))$ $\Rightarrow F=0$ (implies Amit–Olevskii Thm 1) | [proved] | constructor_A §6 |
 | L7 | Main question Q / Q$_{\rm ind}$ | [open] | constructor_A §9 |
 | L8 | Prop F: indicator on $\mathbb T$ whose spectrum meets a zero-density set of blocks at every scale (per-fibre Zak route cannot work) | [proved] | constructor_A §7.1 |
-| L9 | Doubling lemma for sumsets; norm identity for Riesz-type products over separated skeletons | [proved]; their use as obstructions [heuristic] | constructor_A §7.2–§7.3 |
-| L10 | Uniform Logvinenko–Sereda inequality for separated-skeleton classes | [failed] (false: torus-model concentration [proved], line transfer [heuristic]) | constructor_A §8.2 |
+| L9 | Doubling lemma for sumsets; norm identity for Riesz-type products over separated skeletons | [proved]; their use as obstructions [open] (heuristic) | constructor_A §7.2–§7.3 |
+| L10 | Uniform Logvinenko–Sereda inequality for separated-skeleton classes | [failed] (false: torus-model concentration [proved], line transfer [open] (heuristic)) | constructor_A §8.2 |
 | L11 | Level-by-level quantitative uncertainty; Bohr lift for general $F$ | [failed] | constructor_A §8.1, §8.3 |
-| L12 | M1 = Q$_{\rm sep}$: general $F$ with spectrum in a separated ($\mathbb Q$-independent) Riesz skeleton | [open] | constructor_A §9 |
+| L12 | M1 = Q$_{\rm sep}$: general $F$ with spectrum in a separated ($\mathbb Q$-independent) Riesz skeleton of unbounded total degree; the bounded-degree, fast-growth case is settled by L15 | [open] | constructor_A §9 |
 | L13 | M2 (negative-direction lemma for coherent Zak families); M3 = Q$_{<1}$ for indicators | [open] | constructor_A §9 |
+| L14 | Tail lemma (an $L^2(\mathbb T^{\mathbb N})$ function of bounded per-coordinate degree vanishing on positive measure is $0$); Theorem H (no zero divisors in $H_{\Lambda,W}$, $\mathbb Q$-independent Riesz skeleton, $\Lambda+\Lambda$ $4W$-separated); Cor H.1 ($|S\cap(S-s)|>0$, $|S\cap(s-S)|>0$ for all $s$); Cor H.2 (lift nonvanishing a.e.) | [proved] (new as far as known) | constructor_A §7.4–§7.5 |
+| L15 | Theorem L: no $F\in L^2\setminus\{0\}$ vanishing off a set of finite measure has spectrum in $\{0,\pm k_j\}+[-W,W]$ when $k_{j+1}\ge32(\sum_{i\le j}k_i+W)$ and $\sup_J\frac{k_J}{k_{J-1}+W}e^{-TJ^2}=\infty$ for all $T$, e.g. $k_J\ge e^{J^3}k_{J-1}$ (a set with $D^*=0$); Cor L$_d$: the same for bounded total degree $d$ (with $e^{-TJ^{2d}}$) | Theorem L [proved] (new as far as known); Cor L$_d$ [proved, citing hypercontractivity on the circle] | constructor_A §5A |
+| L16 | Failure of the fourth-moment step for Riesz skeletons (ratio $(35/18)^J$); reading it as the frontier between L15 and L12 | computation [proved]; frontier reading [open] (heuristic) | constructor_A §5A Remark L.1, §9 |
+| L17 | Cor L.2: every example on a Riesz skeleton with $(k_J/W_J)e^{-TC_J^2}\to\infty$ for all $T$ ($W_J=\sum_{j<J}A_jk_j+W$, $C_J=\prod_{j<J}(2A_j+1)$) has unbounded local kurtosis $\operatorname{ess\,sup}_t\mathbb E|X^{(J)}_t|^4/(\mathbb E|X^{(J)}_t|^2)^2\to\infty$ of its level-$J$ random model | [proved] | constructor_A §5A |

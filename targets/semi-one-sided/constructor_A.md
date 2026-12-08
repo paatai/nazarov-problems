@@ -1,5 +1,8 @@
-STATUS (2026-12-08 05:40 UTC): constructor A, pass 1. §§0–7 written (setup, lower bounds, Theorems A–D, missing lemma (L\*),
-failed routes). Next: self-check of §§5–6, numerics in `code_A/` (evidence only), ledger in `NOTE.md` §6.
+STATUS (2026-12-08 05:58 UTC): constructor A, pass 1, complete.
+- Written: §§0–8 (setup, lower bounds, Theorems A–D, Corollary D.2, the missing lemma (L\*), the $1/n!$ warning, failed routes,
+  numerics as evidence only).
+- Checked: §§1–6 self-checked once; nothing has been independently audited.
+- Ledger: `NOTE.md` §6.
 
 # Constructor A — semi-one-sided uniqueness without the logarithm (P005-Q5, N134)
 
@@ -21,8 +24,11 @@ Nothing here is "proved" in the protocol sense until audited and blind-reconstru
 | 4.2 | **Theorem B**: the logarithm is charged only to the part of $\Sigma$ beyond the near window; log-free if that part has measure $O(b/\log ab)$; recovers Theorem 2.4 with $64+\varepsilon$ | [proved] |
 | 5.1 | **Lemma C** (new, one-shot Euler operator): an $H^2$ function small on half the circle, with $d$ head terms at distance $\ge\eta N$ below the target position $N$, has target coefficient $\le7\rho^{1/4}(32/\eta)^d$ — no logarithm | [proved] |
 | 5.3 | **Theorem C**: Q5-type uniqueness, log-free, when the far part of $\Sigma$ lies in one $\eta$-scale $[-T,-\eta T]$ | [proved] |
-| 6.1 | **Theorem D**: far part in $q$ occupied $\eta$-adic scales: loss $(Cq/\eta)^{Cab}$; gives $e^{Cab\log\log ab}$ when $\Sigma\subset[-(ab)^K,0)$ | [proved-sketch] |
+| 6.1 | **Theorem D**: far part in $q$ occupied $\eta$-adic scales: loss $(Cq/\eta)^{Cab}$; gives $e^{Cab\log\log ab}$ when $\Sigma\subset[-b(ab)^K,0)$ | [proved] (bookkeeping self-checked once) |
+| 6.1′ | **Corollary D.2**: log-free when the far part of $\Sigma$ meets at most $q_0$ $\eta$-adic scales (any structure inside each scale); $C>64\kappa\log2+784\log(19600q_0^2/\eta)$ | [proved] |
 | 6.2 | Missing lemma (L\*) ($C^n$ instead of $n^n$ in Lemma 2.5, smallness form) ⇒ Q5 | [proved] (reduction); (L\*) itself [open] |
+| 6.2′ | Lemma 2.5 with an extra $1/n!$ is false in general (flat polynomial); restricted to $\log\frac1G\ge An$ it would imply Q5 | [proved] (both); the restricted form [open] |
+| 8 | Exact extremal constant of the head problem: no violation of (L\*_A) found ($n\le9$; dense, lacunary, one-scale heads; arcs, porous and random multi-scale $F$); the example of Proposition 2.3 is asymptotically extremal for $n=1$ | [numerical] |
 
 ## 1. Common set-up
 
@@ -353,6 +359,29 @@ at most $|\lambda|$ to $|\Sigma_{\rm far}|$ and to the window, an extra loss $O(
 Lemma 1.4 applies verbatim with $e^{Ca_kb_k}$ replaced by $e^{\omega_k}$.) This is Q5′ with
 $\omega=O(ab\log\log ab)$ for the class where the large part of $\hat f$ on $\mathbb R_-$ stays polynomially close to the origin.
 
+**Corollary D.2 (boundedly many scales: log-free) [proved].** Let $\Phi$ majorize $|f|$ in distribution on $\mathbb R$, $0<\eta<1$,
+$\kappa\ge1$, $q_0\in\mathbb N$. Suppose:
+- $a_k,b_k\to\infty$, $\Sigma_k\subset\mathbb R_-$ with $|\Sigma_k|\le b_k$, and $\Lambda_k\in[b_k,\kappa b_k]$;
+- $\Sigma_k\cap(-\infty,-\Lambda_k)$ has positive measure in at most $q_0$ of the intervals $[-\eta^{-i}\Lambda_k,-\eta^{1-i}\Lambda_k)$,
+  $i\ge1$;
+- $e^{Ca_kb_k}\bigl(\Phi_{a_k}^2+\int_{\mathbb R_-\setminus\Sigma_k}|\hat f|^2\bigr)\to0$ with $C>64\kappa\log2+784\log(19600\,q_0^2/\eta)$.
+
+Then $f\equiv0$.
+
+*Proof.* Fix $\lambda$ and let $k$ be large, so that $(1-\eta)\Lambda_k>|\lambda|$ and $\Lambda_k(1-\eta)\ge\eta|\lambda|$.
+- *$\lambda>0$.* Take the window $\Lambda'=\Lambda+\lambda$. A far point $y=x-\lambda$ with $|x|\in[\eta^{1-i}\Lambda,\eta^{-i}\Lambda)$ has
+  $|y|<\eta^{-i}\Lambda'$, and $|y|\ge\eta^{1-i}\Lambda+\lambda\ge\eta^{2-i}\Lambda'$. So $|y|$ lies in scale $i$ or $i-1$ for $\Lambda'$.
+- *$\lambda<0$.* Keep the window $\Lambda$. The far points are $y=x+|\lambda|$ with $x$ far and $|y|\ge\Lambda$, and
+  $|y|>\eta^{1-i}\Lambda-|\lambda|\ge\eta^{2-i}\Lambda$ (for $i=1$, $|y|\ge\Lambda$ directly). So again $|y|$ lies in scale $i$ or $i-1$.
+
+In both cases $q\le2q_0$, the far measure is $\le b_k+|\lambda|$, the window is $\le\kappa b_k+|\lambda|$, and the smallness integral
+does not increase (§1). Theorem D gives
+$|\hat f_{E_k}(\lambda)|\le13\sqrt{a_k}\,2^{4a_k(\kappa b_k+|\lambda|)}(19600q_0^2/\eta)^{49a_k(b_k+|\lambda|)}\delta_k^{1/16}$.
+Conclude with Lemma 1.4: $c=4\kappa\log2+49\log(19600q_0^2/\eta)$, exponent $\frac1{16}$. ∎
+
+This contains Theorem C up to constants: an interval $[-T,-\eta T]$ meets at most two grid scales, so $q_0=2$. Each scale may hold any number of lattice
+points, with any internal structure; the logarithm can only come from the number of occupied scales.
+
 Where the iteration loses (and why it does not give Q5). (a) *Entropy/absorption:* every stage contains the factor
 $(1+\lambda_i/d_i)^{d_i}$, absorbed at the price $\rho^{-\vartheta_i}$ with $\sum\vartheta_i$ bounded, which costs
 $\sum d_i\log\frac1{\vartheta_i}$, at least $n\cdot H(w)$ with $H(w)=\sum\frac{d_i}n\log\frac n{d_i}$ (scale entropy). (b) *Growth of
@@ -388,11 +417,16 @@ $\{D+m:\ m\in M_{\rm far}\}$, $n=s\le16ab$, target $\hat g(0)/\sqrt{9.6}$ at $N=
 $|\hat f_E(0)|\le2\sqrt{9.6a}\,C^{16ab}((5/3)\delta)^{\vartheta/2}$. Modulation by $\lambda$ replaces $b$ by $b+|\lambda|$ (§1).
 Lemma 1.4 with $c=16\log C$ and exponent $\vartheta/2$. ∎
 
-Evidence for (L\*). [proved] fixed $n$ (Lemma 2.5); dense heads (Lemma 1.3, $C=2$); heads in one $\eta$-scale (Lemma 5.1, $C=33/\eta$);
-heads in $q$ scales with $C=(4900q^2/\eta)^{3.05}$ (Proposition 6.2). [heuristic, not a proof] In the limit where the scales are
+Evidence for (L\*). [proved] in these cases:
+- fixed $n$ (Lemma 2.5);
+- dense heads, i.e. head inside $[N-n,N)$ (Lemma 1.3: $C=4$, $\vartheta=\frac16$);
+- heads in one $\eta$-scale, i.e. inside $[0,(1-\eta)N]$ (Lemma 5.1(i): $C=224/\eta$, $\vartheta=\frac14$);
+- heads in $q$ scales, with $C=2(4900q^2/\eta)^{3.05}$, $\vartheta=\frac18$ (Proposition 6.2), so log-free for bounded $q$. [heuristic, not a proof] In the limit where the scales are
 infinitely separated the head terms act like independent unimodular variables, and iterating Jensen's inequality over the scales
-loses nothing; this is the reason to expect (L\*). Against: nothing found; Proposition 2.3 shows only that the exponent $\vartheta$
-must be $<\frac12$ already for $n=1$.
+loses nothing; this is the reason to expect (L\*). [numerical] §8: the exact extremal constant was computed for $n\le9$ on arcs,
+porous and random multi-scale sets $F$, and no violation of (L\*_A) with $A=4$ was found. For lacunary heads the cost per head term
+decreases with $n$. Against: nothing found; Proposition 2.3 shows only that the exponent $\vartheta$ must be $<\frac12$ already for
+$n=1$.
 
 **The decisive test case (lacunary head near the target) [open].** $h=\sum_{j=1}^na_jz^{N-2^j}+z^NH$, $N\ge2^{n+1}$. Equivalently,
 $W=\bar z^{\,N}h=\sum_ja_j\bar z^{2^j}+H$ on $\mathbb T$: a lacunary anti-analytic polynomial plus an $H^2$ function, small on $F$;
@@ -401,9 +435,37 @@ than Lemma 2.5. A single operator $p(\theta)$ for the whole head fails badly: th
 $r^Np(N)=r^N\prod_j2^j=r^N2^{n(n+1)/2}$ while (5.3) is at least $\prod_jk_j\ge(N/2)^n\ge2^{n^2}$, a loss
 $\ge2^{n(n-1)/2}$ [proved: this is the computation; it shows the method fails, not that (L\*) fails].
 
-**Smallest missing lemma (precise).** (L\*_A) for heads with one term per dyadic scale (the lacunary case above) together with a
-version of Lemma 6.1 whose output keeps $\gamma$ bounded and does not re-pay $\log\frac1\rho$ per stage would give (L\*) by
-Proposition 6.2's bookkeeping; I could not prove either. The cleanest single statement whose proof would settle Q5 is (L\*_A).
+**A sharper form in the language of Lemma 2.5, and a warning.** The tempting strengthening of Lemma 2.5 by a factor $1/n!$,
+"$|c_n|\le C^n(1+\log\frac1G)^nG/n!$", is **false** [proved].
+- *Counterexample.* $h=N^{-1/2}\sum_{k<N}z^k$ has $\|h\|_2=1$ and $G(h)=N^{-1/2}$, because $G(1-z^N)=G(1-z)=1$. Its $(N-1)$-st
+  non-zero coefficient equals $G$, while $(1+\frac12\log N)^{N-1}/(N-1)!\to0$.
+- *Where it sits.* The example lies far outside the critical window of Proposition 6.3(b): $\log\frac1G=\frac12\log N\ll N$.
+
+The window-restricted form is not refuted by this example:
+
+**(L\*\*_{G,A})** If $\|h\|_2\le1$, $G(h)\le G$, $\log\frac1G\ge An$, and $c$ is the $n$-th non-zero coefficient, then
+$|c|\le C^n(1+\log\frac1G)^nG/n!$.
+
+- *Implication [proved].* For $\lambda=\log\frac1G=\mu n$ with $\mu\ge A\ge1$,
+  $(1+\lambda)^nG/n!\le(e(1+\lambda)/n)^ne^{-\lambda}\le e^{n(2+\log\mu-\mu)}$. So (L\*\*_{G,A}) with $A$ large in terms of $C$
+  gives $|c|\le e^{-\epsilon n}$ for $\log\frac1G\ge An$. With $G\le\sqrt2\rho^{1/2}$ (Lemma 1.2) this is (L\*_{2A+1}), hence Q5
+  (Proposition 6.3).
+- *Status:* [open].
+- *Numerical evidence [numerical].* In smallness form, the statement reads $K_P(\rho;F)\le C^n\rho^{1/2}(1+\log\frac1\rho)^n/n!$.
+  Over all §8 outputs, $\max\log\bigl(K\,n!/(\rho^{1/2}(1+\log\frac1\rho)^n)\bigr)=-0.22$, attained by the dense head with $n=1$,
+  $A=8$, on the half circle. So $C=1$ suffices on the tested range.
+
+**Smallest missing lemma (precise).**
+- *The lemma.* (L\*_A), equivalently (L\*), for heads spread over $\asymp n$ distance scales: if $h\in\mathcal S_n$, $|F|\ge\frac12$
+  and $\int_F|h|^2\le e^{-2An}$, then $|c_N(h)|\le e^{-\epsilon n}$. By Proposition 6.3(c) this gives Q5 with any constant
+  $>64A$.
+- *Where the difficulty lies.* By Theorem D and Corollary D.2, everything is log-free when the head occupies boundedly many scales,
+  with any structure inside each scale [proved]. So the obstruction is exactly the number of occupied scales.
+- *First open instance.* The lacunary head $N-2^j$ above, with one term per scale.
+- *Possible extension [heuristic, not a proof].* A proof of the lacunary case that stays stable when each scale holds many terms,
+  combined with Lemma 5.1 inside each scale, would be expected to give the general case. I have not proved such a combination: in
+  Lemma 6.1 each stage re-pays the entropy/absorption cost and $\gamma$ grows.
+- *A stronger target.* (L\*\*_{G,A}) above, which is Lemma 2.5 with $1/n!$ in the critical window.
 
 ## 7. Routes that failed (with the reason)
 
@@ -421,3 +483,98 @@ Proposition 6.2's bookkeeping; I could not prove either. The cleanest single sta
   application $\lambda\asymp ab$, so the bad range $[ab,(ab)^2]$ still contains $\asymp\log(ab)$ scales. Not pursued further.
 - **[failed] Pointwise one-sided theory** (Phragmén–Lindelöf, Morgan B): distribution majorants give no analytic continuation.
 - **[failed] Uniform inequality** (Proposition 2.2).
+
+## 8. Numerics for the head problem (evidence only)
+
+Everything in this section is [numerical]. Nothing in §§1–7 uses it. Code: `code_A/extremal_head.py` (half circle),
+`code_A/extremal_general.py` (unions of arcs), `code_A/adversarial_F.py` (search over $F$); single-threaded, mpmath with 80–300
+digits; outputs `code_A/out_*.txt`.
+
+**Quantity.** For a finite head pattern $P\subset\{1,2,\dots\}$ (depths below the target), $F\subset\mathbb T$ with $|F|=\frac12$
+and $0<\rho<1$, let
+$$K_P(\rho;F)=\sup\Bigl\{|\hat W(0)|:\ W\in L^2(\mathbb T),\ \|W\|_2\le1,\ \textstyle\int_F|W|^2\le\rho^2,\
+\operatorname{spec}W\subset(-P)\cup[0,\infty)\Bigr\}.$$
+With $W=\bar z^Nh$ this is $\sup|c_N(h)|$ over the $h$ whose head occupies the positions $N-m$, $m\in P$. So (L\*) asserts
+$K_P(\rho;F)\le C^{|P|}\rho^\vartheta$ uniformly in $P$ and $F$, and (L\*_A) asserts $-\frac1n\log K_P(e^{-An};F)\ge\epsilon$ for
+$|P|=n$. Without a head the extremal function is outer with two values, and $K_\emptyset=(2\rho)^{1/2}(1-\rho^2)^{1/4}$. So
+$-\frac1n\log K_P(e^{-An};F)\approx\frac A2$ means that the head costs nothing, and $\frac A2-(-\frac1n\log K)$ is the cost per head
+term. This cost includes the baseline $\frac{\log2}{2n}$ of $K_\emptyset$.
+
+**Exact reduction.** For $t\ge0$ let $O_t$ be outer with $|O_t|^2=1+t\mathbf 1_F$, with Taylor coefficients $c_k$.
+- *Duality.* For every $t$, $K_P^2\le(1+t\rho^2)/I(t)$, where
+  $I(t)=\min\{\int(1+t\mathbf 1_F)|W|^2:\ \hat W(0)=1,\ \operatorname{spec}W\subset(-P)\cup[0,\infty)\}$. By the two-constraint
+  S-lemma, the minimum over $t$ equals $K_P^2$.
+- *Gram form.* Write $O_tW=\sum_{m\in P}w_m\bar z^mO_t+Y$ with $Y\in H^2$ and $\hat Y(0)=c_0$, and let $Y$ cancel all positive
+  frequencies. Then $I(t)=1/(\Gamma^{-1})_{00}$, where $\Gamma$ is the Gram matrix of the vectors $u_d=(c_d,c_{d-1},\dots,c_0)$
+  (frequencies $0,-1,\dots,-d$), $d\in\{0\}\cup P$, i.e. $\Gamma_{dd'}=\sum_{s=0}^{\min(d,d')}c_{d-s}\overline{c_{d'-s}}$. This is a
+  finite computation; nothing is truncated.
+- *Computing $c_k$.* For a finite union of arcs, the Herglotz coefficients of $\mathbf 1_F$ are explicit, and
+  $kO_k=\sum_{j\le k}jL_jO_{k-j}$ with $L=\frac12\log(1+t)\,\mathcal H[\mathbf 1_F]$. For the half circle,
+  $O_t=(1+t)^{1/4}\exp(\beta\arctan z)$ with $\beta=\log(1+t)/\pi$.
+- *Minimizing over $t$.* The minimum is taken on a grid followed by golden-section search. Every $t$ gives an upper bound for $K$,
+  so the reported values of $-\frac1n\log K$ are lower bounds up to rounding.
+
+Checks:
+- $P=\emptyset$ reproduces $K_\emptyset$ to 8 digits.
+- The general-$F$ code reproduces the half-circle code to 4 digits.
+- For $P=\{1\}$ and the half circle, $K_{\{1\}}(\rho)/(\rho^{1/2}\log\frac1\rho)=0.9100,\ 0.9025,\ 0.9008,\ 0.9004,\ 0.9003$ at
+  $\log\frac1\rho=5,10,20,40,80$. The limit is $2\sqrt2/\pi=0.9003$, which is exactly the constant of the example in Proposition 2.3
+  in smallness form. So that example is asymptotically extremal, and the logarithm for $n=1$ is real.
+
+**Head patterns.**
+- *dense*, $P=\{1,\dots,n\}$: one scale at the target; (L\*) is proved here with $C=4$, $\vartheta=\frac16$ (Lemma 1.3).
+- *lacunary*, $P=\{2,4,\dots,2^n\}$: the decisive case of §6.2.
+- *one-scale*, $P=\{2^{n+1}-n+1,\dots,2^{n+1}\}$: proved by Lemma 5.1.
+
+**Sets $F$.**
+- (a) The half circle.
+- (b) $F_7=\{\prod_{j\le7}\operatorname{sgn}\cos2\pi2^js>0\}$ (255 arcs).
+- (c) The half of a fine grid on which $\sum_{j\le J}\cos2\pi2^js$ is smallest, or largest; $J=7,9$ (48–200 arcs).
+- (d) For each $P$ and $A$, 24 sets: the half circle, and the half of a grid ($16\max P$ cells) on which
+  $\sum_{m\in P}\cos(2\pi ms+\varphi_m)$ is smallest, for $\varphi=0$ and 22 random phase vectors.
+
+For (d) I also tried the greedy update: replace $F$ by the half of the grid on which the current extremal $|W^*|^2$ is smallest. To
+first order this cannot decrease $K$. It left every tested set unchanged, so each of them is a local maximum of $K$ under exchanges
+of cells. The reason is visible in the formula $|W^*|^2=|X|^2/(1+t\mathbf 1_F)$, where $X$ is a polynomial in $\bar z$: $W^*$ is
+about $\rho|X|$ on $F$.
+
+**Results.** The tables give $-\frac1n\log K_P(e^{-An};F)$. Larger values are better, and $\frac A2$ means no cost.
+
+| half circle, $A=8$ | $n=1$ | 3 | 5 | 7 | 9 |
+|---|---|---|---|---|---|
+| dense | 2.022 | 1.757 | 1.656 | 1.602 | 1.567 |
+| lacunary | 2.676 | 2.511 | 2.727 | 2.898 | 3.026 |
+| one-scale | 3.423 | 3.840 | 3.927 | 3.950 | 3.961 |
+
+At $A=2$ and $A=4$ the order is the same: dense < lacunary < one-scale. The dense values decrease in $n$ (at $A=4$, from 0.701 to
+0.288), and the lacunary values increase after $n=3$ (at $A=4$, from 1.095 to 1.340). See `out_halfcircle.txt`.
+
+| worst over the 24 sets of (d) | $n=2$ | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|
+| dense, $A=4$ | 0.538 | 0.454 | 0.402 | 0.366 | 0.339 | 0.318 |
+| dense, $A=8$ | 1.850 | 1.757 | 1.698 | 1.656 | 1.626 | 1.602 |
+| lacunary, $A=4$ | 0.806 | 0.794 | 0.955 | 1.004 | 1.122 | 1.254 |
+| lacunary, $A=8$ | 2.261 | 2.195 | 2.475 | 2.588 | 2.699 | 2.849 |
+
+For dense heads the worst set is always the half circle. For lacunary heads the worst set is one of the random level sets, and the
+half circle is better. For (b), $K\le e^{0.03n}K_\emptyset$ for $n\le7$, $A\in\{2,4,8\}$ and both patterns. The reason is that
+$\mathbf 1_{F_7}$ has no Fourier mass below frequency 2 and very little at low frequencies, so $O_t$ is almost constant to high
+order. For (c) with $J=9$ and the lower level set, the lacunary values at $A=8$ are $3.11, 2.78, 2.85, 2.84, 2.90, 2.93, 2.97, 3.03,
+3.11$ for $n=1,\dots,9$ (`out_sumcos_low9.txt`).
+
+**Reading.**
+1. In every computed case, $-\frac1n\log K\ge0.28$ at $A=4$ and $\ge1.56$ at $A=8$. So no computed case violates (L\*_A) with
+   $A=4$.
+2. The worst cases found are dense heads on the half circle, which is exactly where (L\*) is proved. Their cost per term grows
+   slowly: at $A=8$ it is 1.98 at $n=1$ and 2.43 at $n=9$. Lemma 1.3 bounds it by about $3.36$ for large $n$ ($\frac A2-\frac A6+\log2$).
+3. For lacunary heads, the worst value over the tested sets *increases* with $n$, i.e. the cost per head term goes down. At $A=8$ it
+   falls from 1.74 at $n=2$ to 1.15 at $n=7$. This matches the heuristic of §6.2 that separated scales act independently.
+   It shows nothing like the per-term growth of order $\log n$ that a counterexample to (L\*) would need.
+4. Limits of this evidence:
+   - $n\le9$ (depth $\le512$), and $n\log n$ cannot be separated from $Cn$ with moderate $C$ on this range by the numbers alone.
+   - $F$ ranges over a structured and random family with a local-optimality check, not over all sets of measure $\frac12$.
+   - Only $\rho=e^{-An}$ with $A\in\{2,4,8\}$ was tested.
+
+   This is evidence for (L\*_A), not a proof.
+5. The numerics point to the case the proofs do not cover: porous multi-scale $F$ combined with heads at intermediate distances.
+   An arc $F$ is not adversarial for lacunary heads, which agrees with the smooth-majorant heuristic of §7.
