@@ -461,7 +461,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   precision check of the near-counterexample (bc-a00223de…) running; blind level 1 (13:14 PT): Thm A, Prop 2, Thm C all VALID (unique ergodicity of
   σ² for irrational ρ; sign alternation; at least 4 intersection components; bonus: area-identity reproof of Barker–Larman Lemma 2). Hostile (13:35
   PT): no fatal error; near-counterexample confirmed at 40 digits; auditor's own pairs: (K, R_{π/2}K) differing by 0.78 with defect 3.6e−14, (K, −K)
-  with 5e−15; Thm A(ii)–(iii), C(b)–(c), Props 3–6 new AFAWCT. **Interim verdict (13:38 PT): VERIFIED Thm A, Prop 2, Thm C(b)–(d) → N116 PARTIAL
+  with 5e−15; Thm A(ii)–(iii), C(b)–(c), Props 3–6 new AFAWCT. **Interim verdict (13:36 PT): VERIFIED Thm A, Prop 2, Thm C(b)–(d) → N116 PARTIAL
   (modest)**; Props 3–6 hostile only; L* open (phase 2 running).
 - bm-energy-real-variable (P038-Q2 / N151): real-variable proof of the Beurling–Malliavin energy theorem. Note-writer + constructor A (bc-ae712ec8…).
 - Remaining never-attempted STILL OPEN problems (37, all rated low or unassessed): N010 N027 N029 N038 N041 N045 N050 N051 N053 N054 N062 N073

@@ -2500,6 +2500,8 @@ problems:
   - rotation number
   - circle diffeomorphisms
   - uniqueness
+  recorded: 2026-12-08 13:36 PT
+  recorded_commit: 15ba3de
 - id: N117
   slug: lutwak-s-question-ik-ck
   title: Lutwak's question IK = cK

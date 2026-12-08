@@ -35,7 +35,7 @@ attribution fixes. Novelty: Proposition 1 and Theorem C(d) known in substance; t
 (iii), Theorem C(b)–(c), Propositions 3–6 and the planar near-counterexamples NEW AS FAR AS WE CAN TELL. Added: a compactness reformulation — a
 counterexample exists iff the minimum of the chord defect over a compact class of bodies is zero. Lemma L* is unproved; the problem remains open.
 
-## Coordinator's verdict (interim, 2026-12-08 13:38 PT)
+## Coordinator's verdict (interim, 2026-12-08 13:36 PT)
 **VERIFIED (hostile audit + blind reconstruction):** Theorem A (first-variation kernel: trivial for irrational or odd-denominator rotation numbers;
 the even case; the disc case), Proposition 2 (equal rotation numbers and sign alternation; parity = Barker–Larman Lemma 2), Theorem C(b) (near a
 disc sec β·B with β/π = p/q, q odd, two distinct bodies with equal chords have at least π/(qη) boundary-intersection components) and its consequence

@@ -79,7 +79,7 @@ in both axes. Finite-dimensional classes (trigonometric-polynomial radial functi
 - Pairs of centred ellipses $(E,R_{\pi/2}E)$: $\ell_E=2ab\sqrt{h^2-1}/h^2$, $h^2=a^2\cos^2\theta+b^2\sin^2\theta$, is not $\pi/2$-periodic unless $a=b$ [proved, elementary].
 
 ## 6. Claims ledger (constructor A; proofs in `constructor_A.md`)
-**Coordinator's verdict (interim, 2026-12-08 13:38 PT; `AUDIT.md`):** VERIFIED (hostile + blind): Theorem A, Proposition 2, Theorem C(b)–(d). Hostile only: Propositions 3–6. Near-counterexamples numerical (confirmed at 40 digits). **N116 PARTIAL (modest).** Lemma L* open (phase 2 running). Tags below are constructor A's.
+**Coordinator's verdict (interim, 2026-12-08 13:36 PT; `AUDIT.md`):** VERIFIED (hostile + blind): Theorem A, Proposition 2, Theorem C(b)–(d). Hostile only: Propositions 3–6. Near-counterexamples numerical (confirmed at 40 digits). **N116 PARTIAL (modest).** Lemma L* open (phase 2 running). Tags below are constructor A's.
 - A1 [proved, unaudited; §2 Prop 1] Coordinates: $r_K\circ\sigma_K=\tilde r_K$, $\sigma_K$ an orientation-preserving circle homeomorphism; $T_\ell$
   preserves $d\theta\,dr$; $\ell=\tau(\sigma-\mathrm{id})+\tau(\mathrm{id}-\sigma^{-1})$, $\tau(x)=\tan(x/2)$.
 - A2 [proved, unaudited; §3 Thm A] First variation $\dot\ell=h+(h\circ\sigma)\sigma'$, $h=\dot r$; kernel $=\{h:\sigma^*(h\,d\theta)=-h\,d\theta\}$; it is $0$ if
