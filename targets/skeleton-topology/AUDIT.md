@@ -68,4 +68,18 @@ constructor's scripts (bc-836236c1…, `blind_reconstruction_B.md`).
   `box_in_disk` exact. Independent checks with own code (different enclosures, own W and exclusion) reproduce (C1)–(C6) with 0 failures; mpmath confirms
   the Krawczyk tests, the signs of w(s₂) and w(t₂), and the 12 tightest tube walls (smallest margin 9.2·10⁻⁵). Novelty: nothing newer; Q12.5 and
   Conjecture A open. Paper changes listed in its §5 (abstract, l. 222, 846, 858–860, §10(2), Figure 1(d) bend 40 → 20).
-- Pending: independent re-certification (bc-836236c1…).
+- Independent re-certification, level 1 (bc-836236c1…, `blind_reconstruction_B.md`, md5 81a6e5f4…), finished 15:17 PT: **VALID**. Own code, blind to the
+  constructor's scripts (only the coefficient file was read): own complex disk arithmetic with rounding-error bounds and Krawczyk inclusions in
+  mpmath.iv; complete enclosure of zeros and critical points in [2.5, 8.5]×[−2.4, 2.4] with uniqueness and types; cone conditions at the saddles;
+  separatrices by flow-box chains (15 917 segment inequalities) ending in trapping discs at the maxima; the real edge [m, v] by a one-dimensional
+  argument; faces by exact rational winding numbers plus a written topological argument (θ-curve theorem, Euler, faces = basins). A run with different
+  parameters passes; a 30-digit mpmath cross-check agrees with all certified bounds. Cosmetic: Figure 1(d)'s bent m–v arcs cross the triangle sides.
+
+## Coordinator's verdict, second pass (15:17 PT)
+**VERIFIED (hostile audit + independent re-certification):** **Theorem B** [computer-assisted, rigorous] — the configuration Θ (a degree-3 vertex on the
+boundary of two two-edge faces) occurs with positive probability in the GEF gradient-flow skeleton (explicit real degree-199 polynomial g satisfying
+(S1)–(S4) of Theorem soft with patch Θ), and **Corollary B** — with positive probability K has a local maximum m with deg(m) − M(m) > ℓ(m), so
+[Iva1, Question 12.4] (the project's own earlier question) has a negative answer. Fixes for the paper and code: the hostile audit's wording fixes and the
+three code fixes (certify w(s₂) from the Arb enclosure; add P₁ to the critical-point distance check; exact `box_in_disk`); the paper's statements that
+Θ is undecided (abstract, l. 222, 846, 858–860, §10(2)) and Figure 1(d). **N068 stays PARTIAL (stronger)**: NSV Question 12.5 and Conjecture A remain
+open (isthmuses still undecided). Paper: version 2 of `paper/skeleton-topology/`.

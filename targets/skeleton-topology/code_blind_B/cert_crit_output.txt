@@ -1,0 +1,43 @@
+approx zeros: 8, approx critical points: 13 (in enlarged R)
+certified: 8 zeros, 13 critical points (Krawczyk)  [3.2s]
+level 0 h=5.00e-02 squares=2880 unresolved=2276
+level 1 h=2.50e-02 squares=9104 unresolved=5696
+level 2 h=1.25e-02 squares=22784 unresolved=3032
+level 3 h=6.25e-03 squares=12128 unresolved=888
+level 4 h=3.13e-03 squares=3552 unresolved=308
+level 5 h=1.56e-03 squares=1232 unresolved=158
+level 6 h=7.81e-04 squares=632 unresolved=100
+level 7 h=3.91e-04 squares=400 unresolved=60
+level 8 h=1.95e-04 squares=240 unresolved=42
+level 9 h=9.77e-05 squares=168 unresolved=28
+level 10 h=4.88e-05 squares=112 unresolved=16
+level 11 h=2.44e-05 squares=64 unresolved=4
+level 12 h=1.22e-05 squares=16 unresolved=0
+subdivision complete: 53312 squares processed  [4.2s]
+# Part A certificate (rigorous). Region R = [2.5,8.5] x [-2.4,2.4].
+# All zeros of g in R lie in the disks below (each contains exactly one simple zero);
+# all critical points of U_g in R lie in the squares below (each contains exactly one, with the type shown).
+# A disk/square may stick out of R; points listed whose center is outside R are marked out.
+ZERO 3.710218639170038 -2.5732531452359928 disk_radius 0.02 out
+ZERO 3.710218639170038 2.5732531452359928 disk_radius 0.02 out
+ZERO 4.4657691147503655 -0.73192552737308503 disk_radius 0.05 in
+ZERO 4.4657691147503655 0.73192552737308503 disk_radius 0.05 in
+ZERO 6.0908805988978543 -1.4770084758567685 disk_radius 0.02 in
+ZERO 6.0908805988978543 1.4770084758567685 disk_radius 0.02 in
+ZERO 6.2737048670356241 0 disk_radius 0.02 in
+ZERO 7.6651849119074349 0 disk_radius 0.02 in
+CRIT 2.7868700578102015 0 half_side 0.005 max |w| in [-0.016110, 0.174430] detJ in [-5.156e+04, -7.493e+03] in
+CRIT 4.7630956809437652 0 half_side 0.001 saddle |w| in [2.008085, 2.093295] detJ in [7.100e+09, 2.224e+10] in
+CRIT 5.0551603342778373 0 half_side 0.001 max |w| in [0.053049, 0.141777] detJ in [-1.715e+11, -1.261e+10] in
+CRIT 5.2940194067993511 -0.65976417117929786 half_side 0.0002 saddle |w| in [1.283778, 1.289578] detJ in [4.922e+11, 1.257e+12] in
+CRIT 5.2940194067993511 0.65976417117929786 half_side 0.0002 saddle |w| in [1.283778, 1.289578] detJ in [4.922e+11, 1.257e+12] in
+CRIT 5.9529499668947015 2.2523025758670885 half_side 0.0005 saddle |w| in [2.712667, 2.765833] detJ in [7.074e+17, 1.786e+18] in
+CRIT 5.9529499668947023 -2.2523025758670885 half_side 0.0005 saddle |w| in [2.712667, 2.765833] detJ in [7.074e+17, 1.786e+18] in
+CRIT 6.15809436416703 -0.78568649622118214 half_side 0.001 saddle |w| in [3.368016, 3.561696] detJ in [7.327e+16, 2.975e+17] in
+CRIT 6.15809436416703 0.78568649622118214 half_side 0.001 saddle |w| in [3.368016, 3.561696] detJ in [7.327e+16, 2.975e+17] in
+CRIT 6.972121046665877 0 half_side 0.001 saddle |w| in [4.158819, 4.476484] detJ in [1.723e+21, 8.199e+21] in
+CRIT 8.0928925915121841 -1.9832333245825802 half_side 0.0001 max |w| in [0.384258, 0.389363] detJ in [-7.651e+30, -2.925e+30] in
+CRIT 8.0928925915121841 1.9832333245825802 half_side 0.0001 max |w| in [0.384258, 0.389363] detJ in [-7.651e+30, -2.925e+30] in
+CRIT 8.1953997590123215 0 half_side 0.0005 saddle |w| in [5.421719, 5.623444] detJ in [1.664e+29, 4.872e+29] in
+
+total time 4.2s

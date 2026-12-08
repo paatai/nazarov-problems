@@ -1,0 +1,19 @@
+max disk m: center 2.786870057810+0.000000000000i radius 0.040: inward on circle True (max <Y,z-c> upper bound -1.381e-03), inside R True, isolated True
+max disk v: center 5.055160334278+0.000000000000i radius 0.040: inward on circle True (max <Y,z-c> upper bound -1.229e-03), inside R True, isolated True
+max disk u: center 8.092892591512+1.983233324583i radius 0.030: inward on circle True (max <Y,z-c> upper bound -5.145e-04), inside R True, isolated True
+saddle box s1: s~=5.294019406799+0.659764171179i |w(s~)|=1.28668 r=0.01 rho_N=0.005695 mu=0.50: Re(omega)>=1.2604, |Im omega|<=0.0436; alpha>0 True, cone-invariance True, vertical-expansion True; isolated True, inside R True
+saddle box s3: s~=6.158094364167+0.785686496221i |w(s~)|=3.46486 r=0.02 rho_N=0.01273 mu=0.50: Re(omega)>=3.3913, |Im omega|<=0.0879; alpha>0 True, cone-invariance True, vertical-expansion True; isolated True, inside R True
+saddle box s5: s~=6.972121046666+0.000000000000i |w(s~)|=4.31765 r=0.02 rho_N=0.01273 mu=0.50: Re(omega)>=4.2670, |Im omega|<=0.0662; alpha>0 True, cone-invariance True, vertical-expansion True; isolated True, inside R True
+chain s1+1 (s1 side +1 -> m): 1553 quads, path length 4.017, width in [1.50e-03, 5.70e-03]; segment checks 4660/4660 ok (max pieces 1, min margin 5.26e-07); last segment in max disk True; quads in R True; quads disjoint from all zero disks/crit squares True (min bbox gap 0.010)  => OK
+chain s1-1 (s1 side -1 -> v): 417 quads, path length 0.675, width in [1.50e-03, 5.70e-03]; segment checks 1252/1252 ok (max pieces 1, min margin 5.25e-07); last segment in max disk True; quads in R True; quads disjoint from all zero disks/crit squares True (min bbox gap 0.010)  => OK
+chain s3+1 (s3 side +1 -> u): 817 quads, path length 2.295, width in [1.50e-03, 1.27e-02]; segment checks 2452/2452 ok (max pieces 2, min margin 2.96e-06); last segment in max disk True; quads in R True; quads disjoint from all zero disks/crit squares True (min bbox gap 0.017)  => OK
+chain s3-1 (s3 side -1 -> m): 1728 quads, path length 4.797, width in [1.50e-03, 1.27e-02]; segment checks 5185/5185 ok (max pieces 2, min margin 3.09e-06); last segment in max disk True; quads in R True; quads disjoint from all zero disks/crit squares True (min bbox gap 0.012)  => OK
+chain s5-1 (s5 side -1 -> u): 789 quads, path length 2.398, width in [1.50e-03, 1.27e-02]; segment checks 2368/2368 ok (max pieces 2, min margin 2.29e-06); last segment in max disk True; quads in R True; quads disjoint from all zero disks/crit squares True (min bbox gap 0.017)  => OK
+mp vs float Y at 5+0.3i: (0.2919146703759949-0.35204699124013994j) vs (0.2919146703759967-0.35204699124013855j)
+segments sampled 400; violations (true min <= 0 or < certified margin) 0; min true value 5.251e-07; certified margin / sampled min in [0.096, 1.000]
+max disk m: sampled max <Y, z-c> = -1.4231e-03 (certified upper bound in the output file)
+max disk v: sampled max <Y, z-c> = -1.2793e-03 (certified upper bound in the output file)
+max disk u: sampled max <Y, z-c> = -5.5178e-04 (certified upper bound in the output file)
+saddle box s1: sampled min Re(omega) 1.2627, max |Im omega| 0.0417
+saddle box s3: sampled min Re(omega) 3.4068, max |Im omega| 0.0724
+saddle box s5: sampled min Re(omega) 4.2945, max |Im omega| 0.0397

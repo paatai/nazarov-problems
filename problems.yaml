@@ -1446,7 +1446,7 @@ problems:
   year: 2005
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the skeleton is almost surely a connected, locally finite plane multigraph whose faces are exactly the basins; an edge with the same basin on both sides (an isthmus) is exactly a loop saddle, and a vertex of degree 1 forces a loop saddle with a zero-free bulb; a vertex carrying a loop has degree at least 4 or is incident to an isthmus; stable entire models make their configurations occur with positive probability, so vertices of every degree d ≥ 3, monogon faces and every finite patch of the square, hexagonal and triangular tilings occur; whether isthmuses ever occur is open (reduced to a Neumann hot-spot problem in one direction); open; paper final'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the skeleton is almost surely a connected, locally finite plane multigraph whose faces are exactly the basins; an edge with the same basin on both sides (an isthmus) is exactly a loop saddle, and a vertex of degree 1 forces a loop saddle with a zero-free bulb; a vertex carrying a loop has degree at least 4 or is incident to an isthmus; stable entire models make their configurations occur with positive probability, so vertices of every degree d >= 3, monogon faces and every finite patch of the square, hexagonal and triangular tilings occur; the configuration theta (a degree-3 vertex on two two-edge faces) occurs with positive probability (computer-assisted, rigorous; an explicit real polynomial of degree 199), so the degree of a maximum can exceed the number of adjacent basins by more than its number of loops (new as far as we can tell); whether isthmuses ever occur is open (reduced to a Neumann hot-spot problem in one direction); open; paper final (version 2 in preparation)'
   progress: partial
   result: partial
   short_title: Topological restrictions on finite parts of the gradient-flow skeleton of the Gaussian entire function
@@ -1458,6 +1458,7 @@ problems:
   - planar graphs
   - Morse theory
   - realisation with positive probability
+  - computer-assisted proof
   openness_file: catalog/openness/C1_random_zeros.md
   target: skeleton-topology
   recorded: 2026-12-06 20:09 PT
