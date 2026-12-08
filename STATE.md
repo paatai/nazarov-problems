@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 13:19 PT (= 21:19 UTC; hour ~65 of 135). Checkpoint 11:30 PT: nothing stalled.
+Last updated: 2026-12-08 13:12 PT (= 21:12 UTC; hour ~65 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -493,7 +493,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Blind B level 1 (12:58 PT): H1–H3 all VALID (H1 with Q = 40 + 6400ζ²K²M₂(ε/ρ)²(1+C/ρ)²; H2 via t = e^s and Rudin 19.11 on ℝ; H3 needs the
   rescaling M_l/M_1^l). Hostile B (bc-77a49f3c…) running.
 - lpp-weights / N211: Lemma (M) (linearly many turns) under heavy lower tails; constructor_B.md (bc-e9017420…).
-- Tier B next (when slots free): N069 Statement B on a subregion; N231 natural uniformly bounded version; N210 (NM); N068 Θ; N123 local; N080 DL.
+- Tier B launched 13:10 PT (~3 h, all STILL OPEN): N231 natural uniformly bounded version (constructor_B_N231.md; bc-fe5374ab…); N123 Problem local
+  (flotation-homothety constructor_B.md; bc-69661e7b…); N068 configuration Θ (skeleton-topology constructor_B.md; bc-c7aee015…); N210 (NM)
+  (saw-maximal-paths constructor_C.md; bc-3bc2e83c…). Still queued: N069 Statement B on a subregion; N080 Problem DL.
+- Problem-sheet sync for N078 (second pass), N082, N089, N099, N146 (solved), N187: bc-f3de021a… running.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
