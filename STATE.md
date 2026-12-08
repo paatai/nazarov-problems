@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 11:27 PT (= 19:27 UTC; hour ~63 of 135).
+Last updated: 2026-12-08 11:30 PT (= 19:30 UTC; hour ~64 of 135).
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -380,7 +380,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   RV19 quote (= audit 2's fix), §8(2) BMR20 bound (same sentence as audit 2's fix 4), 'conditional on Lemma U' in §1.6 and the §7.2 heading,
   Kolmogorov–Chentsov in place of NS16 App. A.9 in Lemma 2.1); revision 1 done (11:02 PT; 15 pp.; md5 9ede8b96… / d4c7d2e1…; commit 0a3e59a;
   audited draft = commit 66f34a7; optional O1, O3, O4, O6, O7 (adapted) and audit 2's optional 4 applied); both confirmations PASS → **paper FINAL**
-  (11:11 PT; 15 pp.). README rebuilt (11:16 PT; N095 rows now 'final'). Sheet sync for N095 and N215 (bc-392f5c10…) running.
+  (11:11 PT; 15 pp.). README rebuilt (11:16 PT; N095 rows now 'final'). Sheets of N095 and N215 synced (11:30 PT): both paper final; N215's
+  Previous results now include CNN22 (σ < 3/4; Remark B.2 asserted, not proved, beyond (t−s)^{3/4}); N095's [Pri26] corrected to M. E. Lakshmi Priya
+  (title and data as on Crossref).
 - continuous-factorization (P131-Q2 / N215): constructor A done (09:38 PT; unaudited): factorization for white-in-time mollified noise, d ≥ 3, open L²
   region, every σ < 1 with polynomial rate; sharp (ballistic rays); time-correlated fields open. Blind (09:59 PT): M1–M3 VALID (M2 even with exponent
   (d−2)/d; M3 needs β > 0). Hostile (10:03 PT): valid (β ≠ 0 fix); scope faithful; INCREMENTAL — σ < 3/4 known (Cosco–

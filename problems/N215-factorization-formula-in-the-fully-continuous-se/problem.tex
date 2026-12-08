@@ -24,8 +24,8 @@
 
 \noindent\textbf{Area:} Probability (topic: directed polymers in weak disorder; Brownian polymers).\\
 \textbf{Source:} T.~Hurth, K.~Khanin, B.~Navarro Lameda, F.~Nazarov, \emph{On a factorization formula for the partition function of directed polymers}, J.\ Stat.\ Phys.\ \textbf{190} (2023), no.~10, Paper No.~165, 32~pp.; arXiv:2107.12738, DOI 10.1007/s10955-023-03172-w \cite{HKNN}. Section~1, concluding remark~2, p.~3 of arXiv v1.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} PARTIALLY SOLVED: Cosco--Nakajima--Nakashima \cite[Theorem~B.1]{CNN22} (2022), the factorization with a polynomial rate for every $\sigma<3/4$, for Gaussian noise white in time and mollified in space, in the $L^2$ region (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (modest) --- for the Brownian polymer in Gaussian noise that is white in time and mollified in space by a bounded, non-negative, compactly supported kernel (Kifer's continuous setting), $d\ge3$, in the whole open $L^2$ region (which contains all small $\beta$): the factorization of the Question holds for $|x-y|\le(t-s)^\sigma$ with the rate $(t-s)^{-\theta(\sigma)}$, $\theta(\sigma)=\min\{\frac{d-2}{d+2},(1-\sigma)\frac{d-2}d\}$, for every $\sigma<1$, and also in the full sub-ballistic range $|y-x|=o(t-s)$; with the point-to-line limits tilted by the velocity $(y-x)/(t-s)$ it holds at every endpoint with $L^1$ error at most $C(t-s)^{-(d-2)/(d+2)}$; for $\beta>0$ the untilted formula fails along every ballistic ray, so the sub-ballistic range is optimal; the range $\sigma<3/4$ with a polynomial rate is due to Cosco--Nakajima--Nakashima, and new as far as we can tell are the rates for $3/4\le\sigma<1$, a proof of the full sub-ballistic statement, the exponent $(d-2)/(d+2)$ at zero displacement and the failure along ballistic rays; open: fields correlated in time, non-Gaussian fields and weak disorder beyond the $L^2$ region; paper final --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -51,16 +51,51 @@ Let $B$ be Brownian motion in $\R^d$, $d\ge3$, with heat kernel $p_t$. Let $\xi(
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \textbf{Diffusive scale.} Sinai \cite{Sin} proved the discrete formula for $\|y-x\|=O(\sqrt{t-s})$, and Kifer \cite[Theorem~6.1]{Kif} extended it to the continuous setting at the same scale. This remains the only fully continuous result.
+\item \textbf{Diffusive scale.} Sinai \cite{Sin} proved the discrete formula for $\|y-x\|=O(\sqrt{t-s})$, and Kifer \cite[Theorem~6.1]{Kif} extended it to the continuous setting at the same scale.
+\item \textbf{Continuous setting beyond the diffusive scale.} Cosco, Nakajima and Nakashima \cite[Theorem~B.1]{CNN22} proved the factorization with a polynomial rate for $\|y-x\|\le(t-s)^\sigma$, every $\sigma<3/4$, for the Brownian polymer in Gaussian noise white in time and mollified in space, $d\ge3$, in the whole $L^2$ region. Their Remark~B.2 states that the range extends to $\|y-x\|=o(t-s)$, but the displayed bound of their Theorem~B.1 tends to zero only if $\|y-x\|=o((t-s)^{3/4})$.
 \item \textbf{Discrete space-time beyond the diffusive scale.} Theorem~2.3 of \cite{HKNN} (above), for $\|x-y\|<(t-s)^\sigma$, any $\sigma<1$.
 \item \textbf{Semi-discrete (continuous time, discrete space).} Hurth, Khanin and Navarro Lameda \cite{HKN26b} (10 May 2026) consider continuous-time simple random walk on $\Z^d$, $d\ge3$, in a potential given by two-sided Wiener processes, at high temperature. They prove $L^2$ and almost sure convergence of the point-to-line partition functions, positivity of the limits, and a factorization formula ``valid up to any sub-ballistic scale''. It is used in \cite{HKN26} to prove uniqueness of global solutions (see N214).
 \item \textbf{Full weak-disorder phase (discrete).} Junk and Lacoin \cite{JL26} prove the factorization (local limit theorem) for $|x|=O(\sqrt n)$ throughout the weak-disorder phase, including $\beta_c$. They state as a conjecture that it should hold as soon as $|x|=o(n)$.
 \item \textbf{Most recent confirmation of openness.} \cite{HKN26} (May 2026): ``We certainly believe that our results and methods can be extended to the continuous-space setting, and plan to address this problem in the future.''
-\item \textbf{What remains open.} Any factorization in continuous space beyond the diffusive scale, with the hypotheses on $\xi$ to be identified. The expected difficulty is replacing the discrete local estimates by heat-kernel estimates for a correlated (e.g.\ mollified) noise.
+\item \textbf{What remains open.} In continuous space: a proof of the factorization for $(t-s)^{3/4}\lesssim\|y-x\|=o(t-s)$ (asserted in \cite[Remark~B.2]{CNN22}), rates beyond $\sigma<3/4$, and fields correlated in time, non-Gaussian fields and weak disorder beyond the $L^2$ region.
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result (modest).
+
+\begin{quote}
+\textbf{Answer (partial): yes for Gaussian fields that are white in time and smooth in space with a compactly supported covariance, $d\ge3$, in the whole open $L^2$ region, for every $\sigma<1$ and in the full sub-ballistic range; fields correlated in time remain open.} Let $W$ be a Gaussian white noise on $\R\times\R^d$ (time $\times$ space), $d\ge3$, with expectation $\langle\cdot\rangle$; fix a bounded measurable $\phi\ge0$, not almost everywhere zero, supported in the closed ball $\bar B(0,\rho/2)$, and let $\xi(r,x)=\int\phi(x-w)\,W(r,dw)$. Then $\langle\xi(r,x)\xi(r',x')\rangle=\delta(r-r')R(x-x')$ with $R(x)=\int\phi(x+w)\phi(w)\,dw$; this is Kifer's continuous setting \cite{Kif}. Let $p_r$ be the heat kernel. The point-to-point partition function
+\[
+Z^{y,t}_{x,s}=p_{t-s}(y-x)\,\E^{y,t}_{x,s}\exp\Bigl(\beta\int_s^t\!\!\int_{\R^d}\phi(B_r-w)\,W(dr,dw)-\frac{\beta^2}2(t-s)R(0)\Bigr)
+\]
+($\E^{y,t}_{x,s}$ the Brownian-bridge expectation) is defined by its Wiener chaos expansion and has mean $p_{t-s}(y-x)$. For $a\in\R^d$ let $Z^{\infty,(a)}_{x,s}$ and $Z^{y,t,(a)}_{-\infty}$ be the limits of the forward and backward point-to-line partition functions of Brownian motion with drift $a$ (the \emph{tilted} limits); for $a=0$ these are $Z^\infty_{x,s}$ and $Z^{y,t}_{-\infty}$, and $\delta^{y,t}_{x,s}$ is defined by $Z^{y,t}_{x,s}=p_{t-s}(y-x)(Z^\infty_{x,s}Z^{y,t}_{-\infty}+\delta^{y,t}_{x,s})$, as in the Question. The \emph{$L^2$ region} is $\beta^2<\beta_{L^2}^2:=\sup\{\gamma\ge0:E_0e^{\gamma\int_0^\infty R(X_r)\,dr}<\infty\}$, where $X$ is a Brownian motion with covariance matrix $2I$ started at $0$; since $\beta^2_{L^2}\ge2(d-2)/(R(0)\rho^2)>0$, it contains all small $\beta$. Put $t_0=4^{(d+2)/(d-2)}$; $|\cdot|$ is the Euclidean norm.
+\begin{itemize}
+\item[(1)] \emph{Tilted factorization} (Theorem~1.1 of the paper). Let $\beta\ge0$ with $\beta^2<\beta^2_{L^2}$. There is $C_F$ such that for all $s<t$ with $t-s\ge t_0$ and all $x,y\in\R^d$, with $v=(y-x)/(t-s)$,
+\[
+\Bigl\langle\Bigl|\frac{Z^{y,t}_{x,s}}{p_{t-s}(y-x)}-Z^{\infty,(v)}_{x,s}\,Z^{y,t,(v)}_{-\infty}\Bigr|\Bigr\rangle\le C_F\,(t-s)^{-\frac{d-2}{d+2}}.
+\]
+\item[(2)] \emph{The formula of the Question} (Theorem~1.2). Let $\beta\ge0$ with $\beta^2<\beta^2_{L^2}$. There are $C_F,C'$ such that for all $s<t$ with $t-s\ge t_0$ and all $x,y$ with $|y-x|\le t-s$,
+\[
+\langle|\delta^{y,t}_{x,s}|\rangle\le C_F\,(t-s)^{-\frac{d-2}{d+2}}+C'\Bigl(\frac{|y-x|}{t-s}\Bigr)^{\frac{d-2}d}.
+\]
+Consequently: (a) for every $\sigma\in(0,1)$ and $t-s\ge t_0$,
+\[
+\sup_{|x-y|\le(t-s)^\sigma}\langle|\delta^{y,t}_{x,s}|\rangle\le(C_F+C')(t-s)^{-\theta(\sigma)},\qquad\theta(\sigma)=\min\Bigl\{\frac{d-2}{d+2},\,(1-\sigma)\frac{d-2}d\Bigr\}
+\]
+so the factorization asked for in the Question holds with every $\theta\in(0,\theta(\sigma))$; for $d=3$, $\theta(\sigma)=\min\{\frac15,\frac{1-\sigma}3\}$. (b) If $\varepsilon(T)\to0$ as $T\to\infty$, then $\sup_{|x-y|\le\varepsilon(t-s)\,(t-s)}\langle|\delta^{y,t}_{x,s}|\rangle\to0$ as $t-s\to\infty$; this is the full sub-ballistic regime $|y-x|=o(t-s)$ (see the remark after the Question).
+\item[(3)] \emph{Ballistic rays} (Proposition~1.3). Let $0<\beta^2<\beta^2_{L^2}$ and $v\in\R^d\setminus\{0\}$, let $(F_1,F_2)$ and $(G_1,G_2)$ be independent random vectors with the laws of $(Z^{\infty,(v)}_{0,0},Z^\infty_{0,0})$ and $(Z^{0,0,(v)}_{-\infty},Z^{0,0}_{-\infty})$, and let $c_\infty(v)=\langle|F_1G_1-F_2G_2|\rangle$. Then $c_\infty(v)>0$, and there is $C_3$, not depending on $v$, such that $|\langle|\delta^{y,t}_{x,s}|\rangle-c_\infty(v)|\le C_3(t-s)^{-(d-2)/(d+2)}$ for all $s<t$ with $t-s\ge t_0$ and all $x$, with $y=x+v(t-s)$. So the sub-ballistic range is optimal for the untilted formula. By (2), $c_\infty(v)\le C'|v|^{(d-2)/d}$ for $0<|v|\le1$; at $\beta=0$, $\delta\equiv0$.
+\end{itemize}
+
+\emph{Proof in brief.} The shear $(r,w)\mapsto(r,w-rv)$ preserves the law of the noise, because it is white in time, and it maps the Brownian bridge from $(0,0)$ to $(vt,t)$ and the Brownian motions with drift $v$ to the bridge from $(0,0)$ to $(0,t)$ and to Brownian motions without drift; so the tilted error at any endpoint has the law of the error at zero displacement, and (1) reduces to $x=y=0$. There the chaos kernels of $Z^{0,t}_{0,0}/p_t(0)$ are compared with those of the product $Z^\tau_{0,0}Z^{0,t}_{t-\tau}$ of point-to-line partition functions on the disjoint windows $(0,\tau)$ and $(t-\tau,t)$. Second moments are exponential functionals of the difference of two independent Brownian motions, whose expected overlap after time $\tau$ is $O(\tau^{1-d/2})$; so discarding the kernels with a time in the middle window costs $O(\tau^{-(d-2)/4})$ in $L^2$, the heat-kernel mismatch across the long gap costs $O(\tau/t)$ in $L^2$, replacing the truncated factors by their limits costs $O(\tau^{-(d-2)/4})$ in $L^1$, and $\tau=t^{4/(d+2)}$ balances the errors. For (2) it remains to remove the tilt: $\|Z^{\infty,(v)}_{0,0}-Z^\infty_{0,0}\|_{L^2}=O(|v|^{(d-2)/d})$ by a Cameron--Martin estimate at the horizon $|v|^{-4/d}$, in which the evenness of $R$ cancels the first-order term. For (3), the truncated pairs on disjoint windows are independent, and a first-chaos (Plancherel) computation shows that the tilted and untilted limits differ.
+
+\emph{Credit.} For every $\sigma<3/4$ the factorization of the Question, with a polynomial rate, in this model and in the whole $L^2$ region, is due to Cosco, Nakajima and Nakashima \cite[Theorem~B.1]{CNN22}; in \cite[Remark~B.2]{CNN22} they assert the extension to $|y-x|=o(t-s)$, but their displayed bound tends to zero only if $|y-x|=o((t-s)^{3/4})$. Shear invariance of white-in-time noise is known (see \cite{CNN22}), and an unrefereed preprint of Shmalo \cite{Sh26} uses the same shear and Cameron--Martin route for the Brownian polymer in a Poisson environment, obtaining, without rates (in $L^p$ for some $p>1$, with factors on disjoint time windows, in the whole weak-disorder region), the tilted factorization at all endpoints and the untilted one for $|y-x|=o(t-s)$. New as far as we can tell: the rates for $3/4\le\sigma<1$; a proof of the full sub-ballistic statement, with the explicit bound in (2); the exponent $(d-2)/(d+2)$ at zero displacement; and (3). All mechanisms are elementary; (1) is a direct consequence of shear invariance and the estimate at zero displacement.
+
+\noindent\emph{Still open:} fields correlated in time, for which shear invariance fails and the annealed kernel $\langle Z^{y,t}_{x,s}\rangle$ must replace $p_{t-s}(y-x)$; non-Gaussian fields, for instance rates for the Poisson environment; the part of the weak-disorder region outside the $L^2$ region; and the optimal exponents in (1) and in the estimate for the tilt.
+\end{quote}
+
+{\raggedright
+Audit record: \texttt{targets/continuous-factorization/AUDIT.md}.\\
+Paper: Curated by Paata Ivanisvili, \emph{The factorization formula for continuum Brownian polymers in the sub-ballistic range} (\texttt{paper/continuous-factorization/main.pdf}, 12~pp.; paper final, passed two independent paper audits).\par}
 
 \begin{thebibliography}{99}
 \bibitem{HKNN} T.~Hurth, K.~Khanin, B.~Navarro Lameda, F.~Nazarov, \emph{On a factorization formula for the partition function of directed polymers}, J.\ Stat.\ Phys.\ \textbf{190} (2023), no.~10, Paper No.~165; arXiv:2107.12738.
@@ -69,5 +104,7 @@ No progress yet.
 \bibitem{HKN26b} T.~Hurth, K.~Khanin, B.~Navarro Lameda, \emph{A factorization formula for the partition function in the semi-discrete parabolic Anderson model}, arXiv:2605.09377 (2026).
 \bibitem{HKN26} T.~Hurth, K.~Khanin, B.~Navarro Lameda, \emph{On global solutions to the semidiscrete stochastic heat equation}, arXiv:2605.23222 (2026).
 \bibitem{JL26} S.~Junk, H.~Lacoin, \emph{Local limit theorem for directed polymers in a random environment in the full weak disorder regime}, arXiv:2611.02998 (2026).
+\bibitem{CNN22} C.~Cosco, S.~Nakajima, M.~Nakashima, \emph{Law of large numbers and fluctuations in the sub-critical and $L^2$ regions for SHE and KPZ equation in dimension $d\ge3$}, Stochastic Process.\ Appl.\ \textbf{151} (2022), 127--173, DOI 10.1016/j.spa.2022.05.010; arXiv:2005.12689. Theorem numbers are those of the published version.
+\bibitem{Sh26} Y.~Shmalo, \emph{Directional half moments for the Brownian polymer in a Poisson environment}, unrefereed preprint, 4 December 2026.
 \end{thebibliography}
 \end{document}

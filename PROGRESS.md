@@ -660,3 +660,4 @@
 - 2026-12-08 11:19 PT — boundary-doubling-lipschitz (N099): constructor A — d = 2 any Lipschitz constant; exact-cone vertex monotonicity; polyhedral Lipschitz graphs in every dimension; LMNN Lemma 4 at one scale (Dini-flat boundaries, explicit growth for C¹ moduli); cones with Dini-flat sides (unaudited). Hostile audit and blind reconstruction launched.
 - 2026-12-08 11:23 PT — Owner request: the bare work-domain word removed from STATE.md (normal commit, no history rewrite); nzsanitize.py now redacts that word in any case as well as such addresses, on every line.
 - 2026-12-08 11:27 PT — continuous-factorization (N215): both confirmations of revision 1 PASS → paper FINAL (12 pp.). 78 final papers.
+- 2026-12-08 11:30 PT — Problem sheets N095 and N215 synced (both papers final; N215 previous results corrected for Cosco–Nakajima–Nakashima 2022; N095 reference author corrected).
