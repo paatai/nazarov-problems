@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 11:16 PT (= 19:16 UTC; hour ~63 of 135).
+Last updated: 2026-12-08 11:24 PT (= 19:24 UTC; hour ~63 of 135).
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -394,7 +394,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
 
 ## Twentieth wave (launched 2026-12-08 10:35 PT; constructors time-boxed ~2 h, to 12:45 PT, because of the deadline)
 - bounded-onb-exponentials (P054-Q1 / N187; STILL OPEN; tractability low-medium): note-writer + constructor A (bc-e897c99e…) running.
-- boundary-doubling-lipschitz (P132-Q1 / N099; STILL OPEN for d ≥ 3; tractability medium-low): note-writer + constructor A (bc-8962e093…) running.
+- boundary-doubling-lipschitz (P132-Q1 / N099; STILL OPEN for d ≥ 3; tractability medium-low): constructor A done (11:19 PT; unaudited; commit a072d88):
+  Thm A (d = 2, any L), Thm B (vertex monotonicity for exact cones, any d), Thm C (polyhedral Lipschitz graphs, any d, any L: S(h) < ∞), Thm D
+  (LMNN Lemma 4 at one scale, N(ρ) ≤ (1+84τ)N(2ρ); uniformly Dini-flat ⇒ bounded; explicit growth for C¹ moduli), Thm E (cones with Dini-flat
+  sides; log-spiral cones reduce to the vertex, modulo a sketched Lemma G). Gap: general Lipschitz/C¹ in d ≥ 3 (ML1: conical almost-monotonicity).
+  Novelty doubts: A ≈ Vita's conformal method; B likely classical; D.3 likely equivalent to C^{1,Dini} (known). Hostile audit (bc-1d4886b5…) and
+  blind reconstruction level 1, H1–H5 (bc-53753834…) running.
 - The remaining untargeted open problems are rated low tractability or are verification tasks of claimed 2026 preprints (UNCLEAR: N084,
   N097, N098, N143, N145, N153), which are not targets. (Written before the deadline extension; the 12:45 PT time box stands, and promising
   results can get a constructor B.)
