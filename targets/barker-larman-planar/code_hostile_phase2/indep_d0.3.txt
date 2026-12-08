@@ -1,0 +1,6 @@
+# ../code_A/hp_gn_coeffs_d0.3_M256.txt: 129 coefficients, k = 0..256
+(1) sum|c_k| = 1.7740987984 (exact rational, rounded)   S1 = 0.755458  S2 = 2.000819  S3 = 7.066062
+(2) grid G=20000: min rho >= 1.1692315, max rho <= 1.7577228, min f >= 0.5119900  (Lipschitz const of f <= 19.7510)
+    rho(0) - rho(pi/2) = 0.588431942039  (exact rational)
+(3) max over 200 random theta in [0, 2pi) of |ell_K(theta) - ell_K(theta - pi/2)| = 2.8222e-57
+    sample: ell_K(1/3) = 2.02393289151335826537062174791;  ell_K(1/3 + pi) - ell_K(1/3) = 0.0

@@ -57,3 +57,12 @@ theorem; the linear tail behaves like a Fourier integral operator, numerically w
 of the coefficients up to M = 256.
 Launched 14:58 PT: hostile audit of phase 2 (bc-0275b37f…, `audit_hostile_phase2.md`) and an independent re-certification of Theorem 3 with own code,
 blind to the constructor's scripts (bc-ad39adac…, `blind_reconstruction_phase2.md`).
+- Hostile audit of phase 2 (bc-0275b37f…, `audit_hostile_phase2.md`), finished 15:31 PT: no fatal error. **Theorem 3** (with Theorems 1–2, Lemmas 1–2,
+  Corollaries 1–2) **VALID**, certification trustworthy: all six 512-bit runs reproduce the stored logs exactly; an independent 220-digit evaluator built
+  on a different chord equation agrees at random θ; perturbed inputs move the bound as expected; the script refuses when the strip hypothesis fails;
+  every step from the nodes to all θ holds (cosmetic: `raise` instead of `assert`; certify Σ|c_k| inside the script). **Proposition 11** VALID but routine
+  (the "iff" covers only pairs (K, R_{π/2}K) in the stated class). §2: Props 7, 9 VALID; Prop 8 VALID WITH FIXES (a missing hypothesis, notation);
+  Prop 10 valid as a conditional result. §3 VALID WITH FIXES: rules out only the fixed-space scheme with a Lipschitz Z₂ bound for the ℓ-form ("whatever A
+  is" needs A injective; the "≥ 1" tail claim is heuristic — the ℓ² rows give 2^{−1/2}; the §0 heading overstates). L*₁ description VALID WITH FIXES
+  ("Equivalently" → "Alternatively"; Hamilton's Nash–Moser theorem gives no explicit smallness threshold). §0 overstates the numerics for (H_lin).
+- Pending: independent re-certification (bc-ad39adac…).

@@ -1,0 +1,4 @@
+prec=128: (arb('0.1')*10).contains(1) = True;  (arb(0.1)*10).contains(1) = False
+   c_0 string (149 chars): exact rational inside ball: True;  radius = 1.25e-39
+prec=512: (arb('0.1')*10).contains(1) = True;  (arb(0.1)*10).contains(1) = False
+   c_0 string (149 chars): exact rational inside ball: True;  radius = 3.36e-155
