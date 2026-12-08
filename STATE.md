@@ -317,7 +317,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Constructor B (07:59 PT; unaudited): LAL for 1 < s < 2; **first power lower bound: (P_b), (U) for every s > 1** (b < (s−1)/(s+3), s < 2; < 1/5 at s = 2;
   b(s) > 0 for s > 2). Hostile B (08:23 PT): no gap (cosmetic fixes), power bound new AFAWCT. Blind B1 (bc-bc39f16d…), blind B2 (bc-a8a119e7…):
   running. Blind B1 (08:24 PT): J1–J3 VALID ⇒ the 1 < s < 2 power bound VERIFIED. Blind B2 (08:33 PT): K1–K3 VALID
-  (exponents as claimed) ⇒ **power lower bound for every s > 1 VERIFIED**. Paper v2 writer (bc-fa3f053b…) running (headline: Cor. 8.3). If verified → paper version 2.
+  (exponents as claimed) ⇒ **power lower bound for every s > 1 VERIFIED**. Paper version 2 drafted (09:37 PT; 25 pp.; 'Power growth of reflectionless
+  measures for Riesz transforms'; md5 197bbc32… / e8887024…; v1 = commit d63dcc8); v2 paper audits 1 (bc-7656df5e…) and 2 (bc-15d43382…) running. If verified → paper version 2.
 - homogeneous-czo-wolff (P108-Q2 / N056): first pass done (04:53 PT; unaudited): not solved; structural lemmas + no-go facts; RH_hom ⇒ 𝕎_p
   [conditional]; missing lemma ML and base case BC. No claim worth auditing (nothing answers Q2 or a sub-case); **target paused**.
 - packing-cantor-sums (P058-Q4 / N191): constructor A done (05:13 PT; unaudited): Theorem A — P^s(C_a + C_b) > 0 for a.e. pair (d_a + d_b < 1);

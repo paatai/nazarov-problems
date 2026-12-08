@@ -1,6 +1,6 @@
 # Paper audit 1 — paper/flotation-homothety
 
-Auditor: paper auditor 1. Started 2026-12-08 17:06 UTC, finished 17:45 UTC (system clock).
+Auditor: paper auditor 1. Started 2026-12-08 17:06 UTC, finished 17:39 UTC (system clock).
 
 Audited version: `main.tex` md5 4e5ed65a249a6401f3552b3717a6ce6a (607 lines), `main.pdf` md5
 487fa72627ae46d7a65dc917c5d7dd69 (checked at the start and again at the end; unchanged). Line numbers below refer to this
