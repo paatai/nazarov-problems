@@ -89,4 +89,56 @@ Status: IN PROGRESS (saved incrementally).
   rectangles, each condition is closed in $p$).
 - Verdict: VALID.
 
-(sections for Theorem A, Corollary A, §6 and literature: in progress)
+(sections for Theorem A, Corollary A, §6: in progress)
+
+## Literature / novelty searches (recorded 2026-12-08)
+
+Searches done:
+1. OpenAlex `filter=cites:W2140035157` (NPS 2012, DOI 10.1007/s11856-011-0164-8): 31 citing works, titles all read. None
+   concerns packing measure of $C_a+C_b$ or of $\mu_a*\mu_b$-type sums. Closest: dimension/absolute-continuity papers
+   (Hochman–Shmerkin 2012, Shmerkin–Solomyak 2016, Shmerkin 2019, Takahashi 2019 "Sums of two homogeneous Cantor sets",
+   2026 preprints on absolutely continuous convolutions/projections) — none about packing measure.
+2. OpenAlex `filter=cites:W2593801860` (Eroğlu 2007): 21 citing works. Relevant ones opened:
+   - Pourbarat, arXiv:1306.5880 ("Measure theoretic structure of the sum of two affine Cantor sets"): Hausdorff measure only
+     ($\mathcal H^s(K+K')<\infty$; $\mathcal H^s=0$ for a.e. pair in a thickness region). `grep packing` on the source: no hits.
+   - Liang, arXiv:2609.04684 (2026, Hausdorff measure of projections of the four-corner set): Hausdorff measure only;
+     packing appears only in the bibliography (PSS).
+3. OpenAlex `filter=cites:W2048678421` (Peres–Simon–Solomyak 2000): 40 citing works, titles read. Relevant:
+   - Orponen, Nonlinearity 26 (2013), arXiv:1212.4813, "On the packing measure of self-similar sets": a self-similar set
+     $K\subset\mathbb R$ (three maps of ratio $1/4$, translation $u=\sum_j4^{-\lambda_j}$, $\lambda_j\approx3^{3^j}$) with
+     $\dim_HK=s\in(0,1)$ and $P^s(K)=0$, via $\Theta^s_*(\mu,x)=\infty$ $\mu$-a.e. caused by tower-type (super-Liouville)
+     near-overlaps; answers Peres–Solomyak's Question 2.3 (whether all self-similar sets with $\dim_H=s<1$ have $P^s>0$)
+     negatively. **Not cited in NOTE/constructor_A; it is the closest known analogue of Prop 6.4 and is evidence that the
+     "every irrational $\theta$" reading (S1) may be false for suitably Liouville $\theta$.**
+   - Solomyak, "Notes on the transversality method for IFS — a survey", Math. Comput. Appl. 28 (2023) 65 (open access, read):
+     describes PSS 2000 as proving, for transversal families of *homogeneous self-similar IFS* in the subcritical region,
+     that the attractor has positive finite packing measure for a.e. parameter. Nothing on sums $K+\Lambda_\lambda$.
+   - Orponen, arXiv:1204.2121 (packing dimension of exceptional projections) and Shmerkin's projections survey
+     arXiv:1501.00875 (`grep packing`: only packing *dimension*): not about packing measure of sums.
+4. Peres–Solomyak, Trans. AMS 350 (1998) "Self-similar measures and intersections of Cantor sets" (full text read via the
+   DOI page): Thm 1.1 ($\dim_H(K+C_\lambda)=\dim K+\dim C_\lambda$ / positive Lebesgue measure for a.e. $\lambda$) and
+   Thm 2.1. Their proof restricts $\mu$ to a cylinder $W$ of order $N_I$ (support $K+\Pi_\lambda(W)\subset K+C_\lambda$),
+   proves $|\phi'_{\omega,\tau}|\ge\frac12k\delta_I\lambda^{k-1}$ for $|\omega\wedge\tau|=k\ge N_I$ (Lemma 2.2) and
+   $\mathcal L\{\lambda:|y-z+\phi_{\omega,\tau}(\lambda)|\le r\}\le C\min(1,r\lambda_0^{-k})$ (Lemma 2.3), and for $s=1$
+   uses Fatou on the lower density exactly as in Lemma 4.1/§5.4. **The constructor's subcopy trick $C_a+b^mC_b$ and
+   Lemmas 5.1–5.2 are this device (cylinder $[0^m]$ of $C_b$).** No packing-measure statement there.
+5. arXiv API searches: `ti:"positive packing measure"`; `abs:"packing measure" AND abs:Cantor` (7 hits: exact packing
+   measure of single Cantor sets — Qiu 2012, Zuberman, Llorente–Mera–Morán, etc.); `abs:"packing measure" AND
+   abs:projections` (0); `abs:"packing measure" AND abs:transversality` (1, solenoids); `abs:"packing measure" AND
+   abs:"arithmetic sum"` (0).
+6. Web searches: PSS 2000 abstract/review (zbMATH-type review on the MaRDI portal: "general complement to Marstrand's
+   projection theorem, relating the Hausdorff measure of an arbitrary Borel set to the packing measure of its projections";
+   explicit parameters were then unsolved); "packing measure" + "arithmetic sum" + Cantor; NPS question + packing.
+   No paper answering or partially answering the NPS packing question was found. The 2013 Oulu thesis exposition of PSS
+   is behind a bot challenge and could not be read (the NOTE's second-hand claims from it remain second-hand).
+
+Novelty assessment (details per claim in the verdict table):
+- Theorem A / Corollary A: no prior statement found ⇒ NEW AS FAR AS WE CAN TELL. But the method is a direct combination of
+  Peres–Solomyak 1998 (deep-cylinder transversality, Fatou on lower densities) and PSS 2000 (packing density theorem
+  instead of $L^2$ density). The one step not literally in those papers is handling the parameter-dependent exponent
+  $s(b)$ at the sharp level: localising $b$ to $T_k(A)$, the identity $2^{-k}=b^{kd_b}$, and the $\sum_k1/(m+k)$ count
+  (Lemma 5.3). A referee would regard Theorem A as a correct but routine adaptation; the write-up should say so and cite
+  PS 1998 Lemmas 2.2–2.3 explicitly (constructor_A Remark (4) cites only PSS).
+- Props 2.1, 3.1, 3.2 and Lemmas 4.1, 4.2: standard or immediate consequences of cited results (not novelty claims).
+- §6 (6.1–6.4): new as far as we can tell, elementary; Prop 6.4 is the analogue for $C_a+C_b$ of the Liouville-type
+  obstruction in Orponen 2013 (which goes further: there even $\Theta^s_*=\infty$ a.e., i.e. the liminf fails).

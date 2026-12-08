@@ -159,8 +159,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - quasisymmetry-scale (N083): constructor B done (03:26 PT; unaudited): (b_c) for EVERY c > 0 (c < j_{1,1} with C = 8.1; k(c) diameters with C = 8.1k(c));
   ratio → 0 at radii c_n/n → ∞ (not fixed C); star obstructions sharp. Blind B (04:01 PT): W1–W5 all VALID. Hostile B (04:13 PT): no fatal
   error, VALID WITH FIXES (F1: n > c/√6 in Lemma 5.2 / Prop. 5.3; F2: one step of Cor. D; F3: S odd; F4: Cor. 5.4(ii) gaps > π; F5–F8 wording,
-  code comment); main results new AFAWCT, Lemma 5.1 = Barta (known). **VERIFIED (second pass).** Paper version 2: writer (bc-f88bad74…)
-  running (v1 = commit 44ccab1, md5 027c8ed2…). Sheet sync for the second passes of N069, N083, N134, N140: DONE (04:33 PT; PDFs rebuilt).
+  code comment); main results new AFAWCT, Lemma 5.1 = Barta (known). **VERIFIED (second pass).** Paper version 2 drafted (05:37 PT;
+  28 pp.; md5 8980155f… / 62a90388…; v1 = commit 44ccab1); v2 paper audits 1 (bc-8804c055…) and 2 (bc-8d527e51…) running. Sheet sync for the second passes of N069, N083, N134, N140: DONE (04:33 PT; PDFs rebuilt).
 - hinf-large (N140): constructor B done (02:10 PT; unaudited): exponent 2, C_*(β) ≤ 27.1β^{−2}; real-part form exactly of order β^{−2}
   (lower bound 0.675β^{−2} − 0.451). Blind B (02:38 PT): E1–E4 VALID, even K = π√6 ≈ 7.7 (Euler–Lagrange L² identity; constructor's
   27.09 not reproduced). Hostile B (02:45 PT): Thm B.3 VALID (27.0848 recomputed; credits to Nazarov's L^p functional); exponent 2 new
