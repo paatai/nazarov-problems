@@ -1,8 +1,22 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 10:57 PT (= 18:57 UTC; hour ~63 of 72; deadline Tue 2026-12-08 20:00 PT = 2026-12-09 04:00 UTC).
+Last updated: 2026-12-08 11:02 PT (= 19:02 UTC; hour ~63 of 135).
+**DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
+deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
 (This file was reconstructed at 15:52 PT: an automated edit at 14:55 PT had cut its later sections; content restored from commit b14f10d and updated.)
+
+## Owner directives (2026-12-08 10:55 PT, with the extension)
+- Continue from the current state and the pending audits, blind reconstructions and revisions; do not restart.
+- Attack only problems verified STILL OPEN (literature_status STILL OPEN after the openness check).
+- Green (or half) disks only after a hostile audit AND a blind reconstruction.
+- Author line exactly 'Curated by Paata Ivanisvili'. Commits by Paata Ivanishvili <ivanishvili.paata@gmail.com>, no Co-authored-by; never any
+  teachx address anywhere (nzsanitize.py redacts teachx addresses since 2026-12-08 11:00 PT).
+- The repository is being made PUBLIC. Another agent changes the README intro to 'A public collection of open problems found in Fedor
+  Nazarov's papers, assembled by Grok Bot' with smaller status disks so rows fit. Keep that intro and table formatting in every README update:
+  port it into scripts/build_index.py before the next rebuild (do not run build_index.py or scripts/build.sh until then); nzsanitize.py allows
+  the line 'assembled by Grok Bot'. Pull/rebase before push.
+- Commit and push at least every 2 hours.
 
 ## Phases
 - Catalogue: DONE (144 papers + Nazarov's own page W001 + 26 attributed problems). `CATALOG.md` via `scripts/build_catalog.py`.
@@ -390,7 +404,7 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
 2. More targets from the untargeted medium-tractability list as capacity allows (seventh wave: N006, N022, N135, N152; eighth wave: N036, N209, N137, N233; ninth wave: N031, N163, N004, N105; tenth wave: N032, N104, N223, N170; eleventh wave: N069, N078, N121, N216; twelfth wave: N147, N165, N107, N162; thirteenth wave: N047, N080, N083 (+ N069 constructor B); fourteenth wave: N166 + N228, N077, N140; fifteenth wave: N167, N133; sixteenth wave: N134, N161; seventeenth wave: N059, N055, N056, N191 (+ N210 audit and constructor B); eighteenth wave: N060, N123, N186; nineteenth wave: N095, N215; twentieth wave: N187, N099; remaining e.g. N174 (vague), N084 (UNCLEAR), N062 (≡ Ortel–Smith, skipped)).
 3. Cleanup pass of `problems/REVIEW_NOTES.md`: DONE (41 items; report `problems/CLEANUP_REPORT.md`; the 3 proposed yaml changes applied after
    checking the evidence; reported inconsistencies fixed). Remaining: rebuild all PDFs before the final report.
-4. Final (from ~Dec 8 morning): `python3 scripts/build_report.py` writes REPORT.md (problems checked, what was proved, confirmed open,
+4. Final (on Fri Dec 11: start ~05:00 PT, done well before 11:00 PT; NOT on Dec 8): `python3 scripts/build_report.py` writes REPORT.md (problems checked, what was proved, confirmed open,
    what failed, papers; draft committed 2026-12-07 23:10 PT); `python3 scripts/build_combined.py` builds paper.pdf (cover with table of
    contents + all FINAL papers; pdfunite → Ghostscript → pypdf metadata; ≈ 20 MB, tested; build ONCE at the end to keep the history small);
    README refresh; final STATE.md.

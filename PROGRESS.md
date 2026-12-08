@@ -642,3 +642,12 @@
 - 2026-12-08 09:59 PT — continuous-factorization blind reconstruction: the tilted factorization, the HKLN form for every σ < 1 (even with a better exponent) and the ballistic sharpness (for β > 0) all valid. Hostile audit pending.
 - 2026-12-08 10:03 PT — continuous-factorization (N215): hostile audit — valid; novelty incremental (σ < 3/4 already in Cosco–Nakajima–Nakashima 2022). VERIFIED → N215 partial (modest); literature status corrected to PARTIALLY SOLVED (openness block and problems.yaml).
 - 2026-12-08 10:10 PT — reflectionless-growth (N055): both confirmations of v2 revision 1 PASS → paper version 2 FINAL ("Power growth of reflectionless measures for Riesz transforms", 25 pp.).
+- 2026-12-08 10:18 PT — reflectionless-products (N060): both confirmations of revision 1 PASS → paper FINAL (20 pp.). 74 final papers. Stale "awaiting" lines removed from the status sections of four final papers.
+- 2026-12-08 10:20 PT — nodal-concentration-bf (N095): paper drafted (15 pp.); two independent paper audits launched.
+- 2026-12-08 10:22 PT — problem sheets synced: N055 (second pass; version 2 final), N060, N123, N186, N210.
+- 2026-12-08 10:26 PT — saw-maximal-paths (N210) and factory-moments (N186): both confirmations of revision 1 PASS → papers FINAL (19 and 18 pp.). 76 final papers. Sheets of N060, N186, N210 marked paper final.
+- 2026-12-08 10:28 PT — continuous-factorization (N215): paper drafted (11 pp.); two independent paper audits launched.
+- 2026-12-08 10:35 PT — twentieth wave launched (2 h time box): bounded-onb-exponentials (N187), boundary-doubling-lipschitz (N099).
+- 2026-12-08 10:49 PT — continuous-factorization paper audit 2: PASS WITH FIXES (5 wording/citation fixes, no mathematical error; CNN Remark B.2 is not implied by the bound of their Theorem B.1).
+- 2026-12-08 10:54 PT — nodal-concentration-bf paper audits 2 and 1: PASS WITH FIXES (4 wording/citation fixes each, two of them shared; no mathematical error). Revision 1 launched.
+- 2026-12-08 10:55 PT — The owner extended the project: new hard deadline Fri 2026-12-11 11:00 PT (PST). Continue from the current state; do not finalize on Dec 8. Only problems verified STILL OPEN are attacked. The repository is being made public, and its README intro becomes "A public collection of open problems found in Fedor Nazarov's papers, assembled by Grok Bot" with smaller status disks.
