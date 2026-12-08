@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 15:52 PT (= 23:52 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 15:54 PT (= 23:54 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -511,7 +511,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Done 15:12 PT: Theorem A (one-sided class V_β^→ ⊋ V_β gives full admissibility), Proposition B (the two-step method cannot prove the energy theorem),
   Theorem D (quantized test handles log-spike finite-energy weights), missing lemma (QN), Proposition F (a naive local (QN) is false); AUDIT.md created;
   hostile (15:52 PT): nothing invalid; Theorem A known in substance, Prop B NEW AFAWCT, Theorem 1′ known (Baranov–Havin 2006), Theorem D new (modest),
-  §8 example wrong (fixed); blind level 1 (bc-0f276f63…) running.
+  §8 example wrong (fixed); blind level 1 (15:53 PT): H1 as posed INVALID (block-endpoint spikes), VALID with the endpoint condition = constructor's (A1);
+  H2 VALID. **VERIFIED (15:55 PT): Proposition B (new), Theorem A (known in substance) → N151 PARTIAL (modest, negative)**; sheet sync launched.
 - Remaining never-attempted STILL OPEN problems (37, all rated low or unassessed): N010 N027 N029 N038 N041 N045 N050 N051 N053 N054 N062 N073
   N081 N086 N088 N091 N108 N109 N110 N112 N113 N114 N115 N118 N122 N155 N156 N160 N164 N169 N174 N183 N189 N190 N205 N213 N219. Candidates for
   later waves (precise, plausible partial results): N205, N139 (attempted? check), N189, N190, N109, N110, N174; plus constructor B passes on

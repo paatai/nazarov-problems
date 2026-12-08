@@ -3286,8 +3286,19 @@ problems:
   year: 2006
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest, negative): the two-step real-variable method of Mashreghi-Nazarov-Havin and Vasilyev (find a majorant whose Hilbert transform has derivative bounded above, then apply the real-variable admissibility theorem) cannot prove the Beurling-Malliavin energy theorem: there are weights of finite energy and finite logarithmic integral with no such majorant (new as far as we can tell); a one-sided extension of Vasilyev''s class of admissible weights (known in substance). Open: a real-variable proof of the energy theorem; a quantized replacement for the majorant step is identified'
   openness_file: catalog/openness/E2_approx_fourier.md
+  target: bm-energy-real-variable
+  progress: partial
+  result: partial
+  short_title: Real-variable Beurling-Malliavin energy theorem - the two-step method cannot reach finite energy
+  keywords:
+  - Beurling-Malliavin theorem
+  - admissible majorants
+  - Hilbert transform
+  - logarithmic integral
+  - Dirichlet energy
+  - Paley-Wiener spaces
 - id: N152
   slug: does-the-set-of-respectable-matrix-functions-hav
   title: Does the set of respectable matrix functions have nonempty interior in L^p?

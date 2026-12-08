@@ -1,0 +1,1 @@
+max over tests of  f - P_y f - y*max(hf)'  = -3.600e-05   (Lemma N: <= 0 up to discretisation error)

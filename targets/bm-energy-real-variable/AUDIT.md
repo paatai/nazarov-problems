@@ -27,4 +27,20 @@ H1 = Theorem A, H2 = Proposition B).
   (h_j = 1, L_j = j²) is wrong (the smoothed peak is ≈ 2^j ln2/j = o(2^j); confirmed numerically) → h_j = 1, L_j = j/2 at j = 2^m only; credit
   Baranov–Havin for Theorem 1′ and R(ii); minor wording (#N(a) ≤ 11; the cell system in Lemma 1 is finite). Not checked against source: the
   Havin–Mashreghi papers themselves.
-- Pending: blind reconstruction (bc-0f276f63…).
+- Blind reconstruction, level 1 (bc-0f276f63…, `blind_reconstruction.md`), finished 15:54 PT. H1 as posed by the coordinator (one-sided Hölder inside
+  half-open blocks only) is **INVALID** — spikes of height 4^j/j² at the left ends of the blocks are monotone on each block (κ_j = 0), have finite
+  logarithmic integral, and by Borichev's lemma force ∫log|f| dP = −∞, so ω is not admissible for any σ. With the condition extended across each block's
+  left endpoint (automatic for continuous Ω) — which is exactly constructor A's definition (A1), x ∈ J_j, y ∈ J_j ∪ J_j⁺ — H1 is **VALID**: a one-sided
+  shadow majorant is blockwise Hölder with at most 12 times the mass (Vitali), then the Nazarov–Vasilyev construction and MNH Theorem 1. The continuous
+  example has a Lipschitz majorant, so it adds no new case of the energy theorem. H2 (Proposition B) **VALID**: Lemma N gives Ω₁ ≤ P_y*Ω₁ + C₁y when
+  (hΩ₁)′ ≤ C₁, so a spike of height H at 2^j costs the majorant ≳ H²/4^j; the spikes 2^j·min(1, j^{−2}log₊(1/|x − 2^j|)) have finite energy while these
+  costs sum to infinity.
+
+## Coordinator's verdict (15:54 PT)
+**VERIFIED (hostile audit + blind reconstruction):** **Proposition B** — there are weights ω = e^{−Ω} with Ω ∈ L¹(P) of finite energy (and finite
+logarithmic integral) admitting no majorant Ω₁ ≥ Ω − C in L¹(P) with (hΩ₁)′ bounded above; hence the two-step real-variable method of
+Mashreghi–Nazarov–Havin and Vasilyev (a majorant with Lipschitz Hilbert transform, then MNH Theorem 1) cannot prove the Beurling–Malliavin energy theorem.
+NEW AS FAR AS WE CAN TELL. **Theorem A** (one-sided class V_β^→ ⊋ V_β gives full admissibility) — verified, KNOWN IN SUBSTANCE (reduces to BM1 /
+Vasilyev by a one-sided envelope). **Hostile only:** Theorem 1′ (known: Baranov–Havin 2006), Theorem D (quantized test for log-spike weights; new,
+modest; minor fixes), Proposition F, Theorem R; the §8 example as written is wrong (corrected by the hostile audit). **N151 PARTIAL (modest,
+negative)** in the repository; the question (a real-variable proof of the energy theorem) remains open; the missing lemma (QN) is identified.
