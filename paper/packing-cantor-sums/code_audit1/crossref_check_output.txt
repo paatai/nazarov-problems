@@ -1,0 +1,36 @@
+[Er] 10.1088/0951-7715/20/5/005
+    paper:    On the arithmetic sums of Cantor sets | Nonlinearity 20(5) 1145-1161, 2007
+    crossref: On the arithmetic sums of Cantor sets | Nonlinearity 20(5) 1145-1161, 2007 | Kemal Ilgar Eroğlu
+    volume/issue/pages/year match: True
+[Fa] 10.1090/S0002-9939-1989-0969315-8
+    paper:    Dimensions and measures of quasi self-similar sets | Proc. Amer. Math. Soc. 106(2) 543-554, 1989
+    crossref: Dimensions and measures of quasi self-similar sets | Proceedings of the American Mathematical Society 106(2) 543-554, 1989 | K. J. Falconer
+    volume/issue/pages/year match: True
+[Ma04] 10.5565/PUBLMAT_48104_01
+    paper:    Hausdorff dimension, projections, and the Fourier transform | Publ. Mat. 48(1) 3-48, 2004
+    crossref: Hausdorff dimension, projections, and the Fourier transform | Publicacions Matemàtiques 48(None) 3-48, 2004 | P. Mattila
+    volume/issue/pages/year match: False
+[NPS] 10.1007/s11856-011-0164-8
+    paper:    Convolutions of Cantor measures without resonance | Israel J. Math. 187(1) 93-116, 2012
+    crossref: Convolutions of cantor measures without resonance | Israel Journal of Mathematics 187(1) 93-116, 2012 | Fedor Nazarov, Yuval Peres, Pablo Shmerkin
+    volume/issue/pages/year match: True
+[Or] 10.1088/0951-7715/26/11/2929
+    paper:    On the packing measure of self-similar sets | Nonlinearity 26(11) 2929-2934, 2013
+    crossref: On the packing measure of self-similar sets | Nonlinearity 26(11) 2929-2934, 2013 | Tuomas Orponen
+    volume/issue/pages/year match: True
+[PS] 10.1017/S0143385708000369
+    paper:    Resonance between Cantor sets | Ergodic Theory Dynam. Systems 29(1) 201-221, 2009
+    crossref: Resonance between Cantor sets | Ergodic Theory and Dynamical Systems 29(1) 201-221, 2009 | YUVAL PERES, PABLO SHMERKIN
+    volume/issue/pages/year match: True
+[PSS] 10.1007/BF02773577
+    paper:    Self-similar sets of zero Hausdorff measure and positive packing measure | Israel J. Math. 117(1) 353-379, 2000
+    crossref: Self-similar sets of zero Hausdorff measure and positive packing measure | Israel Journal of Mathematics 117(1) 353-379, 2000 | Yuval Peres, Károly Simon, Boris Solomyak
+    volume/issue/pages/year match: True
+[PSo] 10.1090/S0002-9947-98-02292-2
+    paper:    Self-similar measures and intersections of Cantor sets | Trans. Amer. Math. Soc. 350(10) 4065-4087, 1998
+    crossref: Self-similar measures and intersections of Cantor sets | Transactions of the American Mathematical Society 350(10) 4065-4087, 1998 | Yuval Peres, Boris Solomyak
+    volume/issue/pages/year match: True
+[TT] 10.1090/S0002-9947-1985-0776398-8
+    paper:    Packing measure, and its evaluation for a Brownian path | Trans. Amer. Math. Soc. 288(2) 679-699, 1985
+    crossref: Packing measure, and its evaluation for a Brownian path | Transactions of the American Mathematical Society 288(2) 679-679, 1985 | S. James Taylor, an AI tool Tricot
+    volume/issue/pages/year match: False

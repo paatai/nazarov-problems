@@ -1,0 +1,9 @@
+b-average, grid of 200 midpoints, r=1e-2: mean in [5.419,5.462], |I|*mean <= 0.546, max 7.24 at b=0.19975
+b-average, grid of 200 midpoints, r=1e-4: mean in [29.677,29.780], |I|*mean <= 2.978, max 48.30 at b=0.19975
+b-average, grid of 200 midpoints, r=1e-6: mean in [90.565,90.716], |I|*mean <= 9.072, max 138.56 at b=0.19625
+b-average, grid of 200 midpoints, r=1e-8: mean in [103.023,103.198], |I|*mean <= 10.320, max 151.70 at b=0.19925
+b-average, grid of 200 midpoints, r=1e-10: mean in [105.566,106.089], |I|*mean <= 10.609, max 185.95 at b=0.10125
+
+real	0m0.436s
+user	0m0.995s
+sys	0m0.113s

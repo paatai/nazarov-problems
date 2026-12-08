@@ -1,0 +1,37 @@
+(a,b)=(0.1,0.13) r=0.1: E in [1.0084,1.0099]; sum of the partition in [1.0087,1.0098]
+   main (unscaled) [0.3409,0.3410]  main (1/8 sum lambda^d_b g) [0.3409,0.3410]
+   R in [0.6678,0.6687] (C_R=4.8986); same-sign <= 0.2265 (bound 0.8446); opposite, a^j<2r <= 0.4423 (bound 4.0541)
+(a,b)=(0.1,0.13) r=0.01: E in [0.8882,0.8895]; sum of the partition in [0.8885,0.8894]
+   main (unscaled) [0.2188,0.2190]  main (1/8 sum lambda^d_b g) [0.2188,0.2190]
+   R in [0.6696,0.6704] (C_R=4.8986); same-sign <= 0.2222 (bound 0.8446); opposite, a^j<2r <= 0.4482 (bound 4.0541)
+(a,b)=(0.1,0.13) r=0.001: E in [0.7376,0.7383]; sum of the partition in [0.7379,0.7381]
+   main (unscaled) [0.1054,0.1054]  main (1/8 sum lambda^d_b g) [0.1054,0.1054]
+   R in [0.6326,0.6327] (C_R=4.8986); same-sign <= 0.2333 (bound 0.8446); opposite, a^j<2r <= 0.3994 (bound 4.0541)
+(a,b)=(0.2,0.3) r=0.1: E in [1.3844,1.3864]; sum of the partition in [1.3844,1.3864]
+   main (unscaled) [0.7726,0.7742]  main (1/8 sum lambda^d_b g) [0.7726,0.7742]
+   R in [0.6118,0.6122] (C_R=9.5833); same-sign <= 0.2879 (bound 2.0833); opposite, a^j<2r <= 0.3242 (bound 7.5000)
+(a,b)=(0.2,0.3) r=0.01: E in [1.6083,1.6102]; sum of the partition in [1.6083,1.6102]
+   main (unscaled) [0.8397,0.8410]  main (1/8 sum lambda^d_b g) [0.8397,0.8410]
+   R in [0.7686,0.7691] (C_R=9.5833); same-sign <= 0.3100 (bound 2.0833); opposite, a^j<2r <= 0.4591 (bound 7.5000)
+(a,b)=(0.2,0.3) r=0.001: E in [2.2287,2.2323]; sum of the partition in [2.2293,2.2316]
+   main (unscaled) [1.3279,1.3296]  main (1/8 sum lambda^d_b g) [1.3279,1.3296]
+   R in [0.9014,0.9020] (C_R=9.5833); same-sign <= 0.2570 (bound 2.0833); opposite, a^j<2r <= 0.6451 (bound 7.5000)
+(a,b)=(0.05,0.4) r=0.1: E in [1.1171,1.1181]; sum of the partition in [1.1171,1.1181]
+   main (unscaled) [0.1345,0.1346]  main (1/8 sum lambda^d_b g) [0.1345,0.1346]
+   R in [0.9826,0.9834] (C_R=17.7778); same-sign <= 0.3951 (bound 2.7778); opposite, a^j<2r <= 0.5883 (bound 15.0000)
+(a,b)=(0.05,0.4) r=0.01: E in [1.4777,1.4795]; sum of the partition in [1.4777,1.4795]
+   main (unscaled) [0.6411,0.6422]  main (1/8 sum lambda^d_b g) [0.6411,0.6422]
+   R in [0.8366,0.8373] (C_R=17.7778); same-sign <= 0.3877 (bound 2.7778); opposite, a^j<2r <= 0.4495 (bound 15.0000)
+(a,b)=(0.05,0.4) r=0.001: E in [1.7002,1.7027]; sum of the partition in [1.7003,1.7027]
+   main (unscaled) [0.9998,1.0014]  main (1/8 sum lambda^d_b g) [0.9998,1.0014]
+   R in [0.7005,0.7013] (C_R=17.7778); same-sign <= 0.3285 (bound 2.7778); opposite, a^j<2r <= 0.3728 (bound 15.0000)
+Lemma 6.2(b): min over a grid of the lower bracket of g(lambda, rho), |lambda-lambda_*| <= rho/(2(1-b)), rho <= rho_*
+  (a,b)=(0.1,0.13): rho_*=0.13, min g >= 2.2357 (paper's bound 1/36 = 0.0278)
+  (a,b)=(0.2,0.3): rho_*=0.25, min g >= 2.5386 (paper's bound 1/36 = 0.0278)
+  (a,b)=(0.05,0.4): rho_*=0.2, min g >= 2.0950 (paper's bound 1/36 = 0.0278)
+  (a,b)=(0.01,0.1001): rho_*=0.04, min g >= 2.0396 (paper's bound 1/36 = 0.0278)
+  (a,b)=(0.3,0.45): rho_*=0.25, min g >= 3.6685 (paper's bound 1/36 = 0.0278)
+
+real	0m11.377s
+user	0m8.297s
+sys	0m3.746s

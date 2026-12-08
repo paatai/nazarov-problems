@@ -1,7 +1,9 @@
 STATUS (2026-12-08, note-writer = constructor A, first version): the "conjectural list" is FALSE already for product
 measures (two-weight lattices; non-equally-spaced 3-periodic hyperplane families; (N+1)-dimensional families of N-periodic
-configurations). Reduction to 1D, pointwise criterion, rigidity for compact support, and a half-line counter-warning are
-written in `constructor_A.md`. All constructor claims: audit pending.
+configurations). Reduction to 1D, pointwise criterion, rigidity for finite measures with a $(1-\beta)$-moment, and a
+half-line counter-warning are written in `constructor_A.md`. Numerically, mixed "periodic slabs + hyperplanes"
+reflectionless measures also exist (constructor_A §6.2), so even "$c\,m_1$ or discrete" fails. All constructor claims:
+audit pending.
 
 # NOTE — reflectionless-products (catalogue P111-Q2 / problem N060)
 
@@ -153,13 +155,17 @@ Hence $\mu$ is reflectionless for $R^s$ iff $\nu$ is 1D-reflectionless for $k$.
 
 ## 6. Case split for (Q_prod), $S:=\operatorname{supp}\nu$
 
-* **P1** $S$ compact (equivalently $\mu$ in a slab) ⇒ $\nu=c\delta_p$. [proved, constructor_A §4]
+* **P1** $\nu$ finite with $\int|t|^{1-\beta}d\nu<\infty$ (in particular $S$ compact, i.e. $\mu$ in a slab) ⇒ $\nu=c\delta_p$.
+  [proved, constructor_A §4]
 * **P2** $S$ discrete (locally finite set of atoms): reflectionless ⇔ equilibrium equations $W_\nu(p)=\mathrm{const}$ on
-  $S$ [proved, constructor_A §2]. Contains lattices, two-weight lattices, non-lattice periodic families (§7). Full
-  description = solution set of an infinite system; no finite list.
-* **P3** $S=\mathbb R$ ⇒ $\nu=c\,m_1$? (open; Fourier route needs $W=\mathrm{const}$ Lebesgue-a.e., see F3.)
-* **P4** $S\ne\mathbb R$ with a non-atomic part or with accumulation points of atoms ⇒ impossible? (open; the
-  free-boundary core.) Sub-case: $S$ bounded on one side ⇒ single atom? (open.)
+  $S$ [proved, constructor_A §2]. Contains lattices, two-weight lattices, non-lattice periodic families (constructor_A
+  §3). Full description = solution set of an infinite system; no finite list.
+* **P3** $S=\mathbb R$ ⇒ $\nu=c\,m_1$? Open in general. Proved for 1-periodic $\nu$ with (H1) whose field is constant
+  Lebesgue-a.e. (constructor_A Prop. 6.3); the general Fourier route needs $W=\mathrm{const}$ Lebesgue-a.e. (see F3).
+* **P4** $S\ne\mathbb R$ with a non-atomic part: **not** impossible. Numerically, periodic slabs (density
+  $\asymp\operatorname{dist}^{\beta/2}$ at the faces) alternating with atoms are reflectionless (constructor_A §6.2, [numerical]).
+  The refined open question: does every bounded gap of $S$ have an atom at one endpoint? (Gap monotonicity, constructor_A
+  Lemma 6.1.) Sub-case: $S$ bounded on one side ⇒ single atom? (open.)
 * **P5** Non-product measures (general (Q)): not attacked.
 
 ## 7. Forbidden / false routes (with reasons)
@@ -167,10 +173,10 @@ Hence $\mu$ is reflectionless for $R^s$ iff $\nu$ is 1D-reflectionless for $k$.
 * **F1 (pointwise field vanishing ≠ reflectionless).** For $\nu=t_+^{\beta/2-1}dt$ the absolutely convergent field
   $W_\nu(t)=\int k(t-\tau)d\nu(\tau)$ vanishes for **every** $t>0$, yet $\ell_\nu(g)=\Theta\,g(0)$ with
   $\Theta=\pi\cot(\pi\beta/2)B(\beta/2,1-\beta)>0$ (constructor_A §5). Any argument "the field is constant at
-  $\nu$-a.e. point, hence reflectionless" must control boundary layers (hypothesis (P1) of the pointwise criterion).
+  $\nu$-a.e. point, hence reflectionless" must control boundary layers (hypothesis (H1) of the pointwise criterion).
   In $\mathbb R^d$: $(x_d)_+^{(s-d-1)/2}dm_d$ has $\mathcal R(\mu)=0$ on the open half-space but is **not** reflectionless.
 * **F2 (rigidity by counting).** One scalar equation per atom against two unknowns (position, weight): discrete
-  solutions come in large families (§7 of constructor_A: $(N+1)$-dimensional manifolds of $N$-periodic solutions).
+  solutions come in large families (constructor_A §3.3: $(N+1)$-dimensional manifolds of $N$-periodic solutions).
   Any proof that "discrete reflectionless ⇒ lattice" is wrong. Mattila-type symmetric-measure arguments (K8) do not
   transfer.
 * **F3 (Fourier / Wiener).** $\ell_\nu\equiv0$ gives information on $W_\nu$ only $\nu$-a.e. (and only weakly); deducing
@@ -196,5 +202,10 @@ Hence $\mu$ is reflectionless for $R^s$ iff $\nu$ is 1D-reflectionless for $k$.
 | E3 | $N$-periodic reflectionless configurations near $\mathbb Z$ form a real-analytic manifold of dimension $N+1$ | [proved] | constructor_A §3.3 |
 | H | Half-line measure $t_+^{\beta/2-1}dt$: field $\equiv0$ on $(0,\infty)$, not reflectionless, $\ell_\nu(g)=\Theta g(0)$ | [proved] | constructor_A §5 |
 | Hn | $\Theta$ numerically (two quadratures) | [numerical] | code_A/check_halfline.py |
-| P1 | compact support ⇒ $c\delta_p$ (slab ⇒ one hyperplane) | [proved] | constructor_A §4 |
-| P3, P4 | full support ⇒ $c\,m_1$; non-atomic part with $S\ne\mathbb R$ impossible | OPEN | constructor_A §6 (missing lemmas) |
+| P1 | $\nu$ finite with $\int|t|^{1-\beta}d\nu<\infty$ (e.g. compact support) ⇒ $c\delta_p$ (slab ⇒ one hyperplane) | [proved] | constructor_A §4 |
+| G | gap monotonicity: $W_\nu$ strictly decreasing on each bounded gap of $S$ | [proved] | constructor_A Lemma 6.1 |
+| MX | periodic slabs ($\rho\asymp\operatorname{dist}^{\beta/2}$) + atoms at the mid-gaps have field $\equiv0$ on the support (residual $10^{-15}$–$10^{-6}$, independent check); if exact, reflectionless (implication proved) | [numerical] | constructor_A Prop. 6.2; code_A/slab_atom*.py |
+| P | $k*[(1-v^2)_+^{\beta/2}v^{2j}]$ is an odd polynomial of degree $2j+1$ on $(-1,1)$ (needed to make MX rigorous for small $l$). For $j=0$: $=\frac{\pi\beta}{\sin(\pi\beta/2)}x$, via integration by parts + Getoor's exit-time formula | $j=0$ [proved] (Lemma 6.4, uses Getoor 1961); $j=1$ [numerical]; general $j$ [literature, Dyda 2012, to check] | constructor_A §6.2 |
+| PER | 1-periodic $\nu$ with (H1) and field constant Lebesgue-a.e. ⇒ $c\,m_1$ | [proved] | constructor_A Prop. 6.3 |
+| Q'_prod | "$c\,m_1$ or discrete with $\Delta\equiv0$": the "if" direction holds; "only if" expected FALSE (by MX) | [proved] / [numerical] | constructor_A §6.4 |
+| P3, P4 | full support ⇒ $c\,m_1$ (general); one-sided support ⇒ one atom; every bounded gap has an atom at an endpoint | OPEN | constructor_A §6.4 (missing lemmas) |

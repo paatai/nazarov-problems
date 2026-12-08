@@ -1,0 +1,44 @@
+median of Y over [T1,T2] / (m^2 L^-s)
+--- s = 1.2  (A_s = 9.060e+03)
+   uniform annulus n=1500           0.0939
+   radial chain N=2                 0.0000
+   radial chain N=64                0.7506
+   radial chain N=1024              0.7740
+   1 dense blob                    -0.0000
+   20 dense blobs                   0.1065
+   200 tiny blobs                   0.1046
+   covering chain of blobs          0.1062
+   tube 2^10                        0.7736
+--- s = 1.5  (A_s = 4.129e+04)
+   uniform annulus n=1500           0.0753
+   radial chain N=2                 0.0000
+   radial chain N=64                1.2817
+   radial chain N=1024              1.4185
+   1 dense blob                     0.0000
+   20 dense blobs                   0.1133
+   200 tiny blobs                   0.0978
+   covering chain of blobs          0.1163
+   tube 2^10                        1.4149
+--- s = 1.8  (A_s = 7.170e+05)
+   uniform annulus n=1500           0.0665
+   radial chain N=2                 0.0000
+   radial chain N=64                2.4559
+   radial chain N=1024              3.2778
+   1 dense blob                     0.0000
+   20 dense blobs                   0.0792
+   200 tiny blobs                   0.0910
+   covering chain of blobs          0.2416
+   tube 2^10                        3.2494
+--- failure for s >= 2: radial chains and tubes at fixed mass
+   s=2.0 chain N=   16: median/(m^2 L^-s) =      2.681   (N^(s-2) =    1.000)
+   s=2.0 chain N=   64: median/(m^2 L^-s) =      4.062   (N^(s-2) =    1.000)
+   s=2.0 chain N=  256: median/(m^2 L^-s) =      5.448   (N^(s-2) =    1.000)
+   s=2.0 chain N= 1024: median/(m^2 L^-s) =      6.835   (N^(s-2) =    1.000)
+   s=2.5 chain N=   16: median/(m^2 L^-s) =      7.587   (N^(s-2) =    4.000)
+   s=2.5 chain N=   64: median/(m^2 L^-s) =     18.027   (N^(s-2) =    8.000)
+   s=2.5 chain N=  256: median/(m^2 L^-s) =     38.925   (N^(s-2) =   16.000)
+   s=2.5 chain N= 1024: median/(m^2 L^-s) =     80.723   (N^(s-2) =   32.000)
+   s=2 tube 2^ 4 atoms: median/(m^2 L^-2) =    2.562
+   s=2 tube 2^ 6 atoms: median/(m^2 L^-2) =    3.993
+   s=2 tube 2^ 8 atoms: median/(m^2 L^-2) =    5.278
+   s=2 tube 2^10 atoms: median/(m^2 L^-2) =    6.711

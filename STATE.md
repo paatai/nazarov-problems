@@ -325,8 +325,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   reduction to a sparse-near-relation lemma (SNR) for badly approximable α; no soft argument (model counterexample).
 
 ## Eighteenth wave (launched 2026-12-08 06:45 PT; constructors time-boxed ~3 h)
-- reflectionless-products (P111-Q2 / N060): note + constructor A (bc-dfdf6715…): product sub-case μ = ℋ^{d−1} × ν (1D kernel sign(t)|t|^{−β}); is the
-  conjectured list complete (two alternating weights?).
+- reflectionless-products (P111-Q2 / N060): constructor A done (07:29 PT; unaudited): reduction to 1D; two-weight lattices and an explicit non-equally-spaced
+  3-periodic family of hyperplanes are reflectionless; (N+1)-dim families of N-periodic configurations (no finite list); finite measures rigid. (JNRT only
+  list examples; the completeness 'conjecture' was the catalogue's inference.) Hostile (bc-bedde563…), blind (bc-9067f3a7…): running.
 - flotation-homothety (P144-Q1 / N123): constructor A done (07:18 PT; unaudited): no counterexample; Theorem 9 — C² limits (C²_+) of symmetric solutions
   with D → 1/2 are ellipses, so the continuation route fails (obstruction k(x) = k(x*), k(x)k(x*) = c^{−4}); gap: Lemma L* (local rigidity uniform in D).
   Hostile (bc-44fc5471…), blind (bc-df539bbb…): running.

@@ -31,12 +31,20 @@ $c_{d,s}=\pi^{(d-1)/2}\Gamma(\frac{\beta+1}2)/\Gamma(\frac{s+1}2)$, $m_{d-1}=\ma
 * **Proposition 5.1 (warning example)** [proved, §5]. $\nu=t_+^{\beta/2-1}dt$: the field $\int k(t-\tau)d\nu(\tau)$ is $0$
   for every $t>0$, but $\ell_\nu(g)=\Theta\,g(0)$ with $\Theta=\pi\cot(\frac{\pi\beta}2)B(\frac\beta2,1-\beta)>0$, so
   $\nu$ is **not** reflectionless. Same for the half-space measure $(x_d)_+^{(s-d-1)/2}dm_d$ in $\mathbb R^d$.
-* **Remaining gap** (§6): the corrected conjecture "$\nu=c\,m_1$ or $\nu$ is discrete and satisfies the equilibrium
-  equations" needs (M1) no non-atomic part / no accumulation of atoms when $\operatorname{supp}\nu\ne\mathbb R$, and (M2)
-  full support $\Rightarrow c\,m_1$. A heuristic count leaves room for mixed "slab + hyperplanes" examples, so (M1) may
-  itself be false; a gap-monotonicity lemma (§6.2) is the first concrete step.
+* **Mixed examples** [numerical, §6.2]. A 1-periodic measure made of slabs $[m-l,m+l]$ with an even density
+  $\asymp\operatorname{dist}^{\beta/2}$ at the faces, alternating with atoms at $m+\frac12$, has field $\equiv0$ on its support. The
+  residual is $10^{-15}$ to $10^{-6}$; there is an independent check, and the density is positive. If exact, it is
+  reflectionless (this implication is [proved]). In $\mathbb R^d$ that means periodic slabs alternating with hyperplanes.
+  The free-field identity behind the mechanism, $\int_{-1}^1k(x-v)(1-v^2)^{\beta/2}dv=\frac{\pi\beta}{\sin(\pi\beta/2)}x$, is proved
+  (Lemma 6.4, using Getoor's formula).
+  So even the natural corrected conjecture (Q'_prod) "$c\,m_1$ or discrete" (§6.4) is expected to be false.
+* **Proposition 6.3** [proved]: a 1-periodic $\nu$ with (H1) whose field is constant Lebesgue-a.e. is $c\,m_1$.
+* **Remaining gap** (§6.4): no finite list exists. The open structural statements are (M3) one-sided support $\Rightarrow$
+  single atom; (M2) full support $\Rightarrow c\,m_1$ in general; (M1') every bounded gap has an atom at an endpoint (Lemma 6.1
+  is the start); and a rigorous version of the mixed examples, which needs formula (P) for $j\ge1$ and a small-$l$
+  perturbation.
 * Numerics [numerical]: `code_A/check_3periodic.py`, `code_A/check_3periodic_convergence.py`, `code_A/check_halfline.py`,
-  `code_A/newton_periodic.py` (§7).
+  `code_A/slab_atom.py`, `code_A/slab_atom_check.py` (§7).
 
 ---------------------------------------------------------------------------------------------------------------
 
@@ -335,7 +343,7 @@ gives the formula. The rest is clear. $\square$
 **Corollary 3.6.** For $N\ge3$ the $N$-periodic families of Theorem 3.4 give, via Theorem R, reflectionless measures
 $\sum_iw_i\mathcal H^{d-1}|_{L+p_iv}$ for $R^s$ depending on $N+1$ parameters. In particular no finite list of
 families describes the reflectionless measures, even among measures invariant under $d-1$ independent translations.
-A symmetric 5-periodic non-lattice example is computed in §7 [numerical].
+(Theorem 3.3 is an explicit curve in the case $N=3$.)
 
 ## 4. Rigidity for finite measures [proved]
 
@@ -406,3 +414,125 @@ $\int K(x-y)d\mu(y)=c_{d,s}V(x_d)e_d=0$. $\square$
 applies only to "regular" endpoints, e.g. densities $O(\operatorname{dist}^{\gamma})$ with $\gamma>\frac\beta2-1$, which make (H1)
 hold. Numerics [numerical, `code_A/check_halfline.py`]: $M(\lambda)=0$ to machine precision at $\lambda=\frac\beta2-1$;
 $e(10^{-6})\approx2/\beta$; $\Theta(0.5)=16.4746$, $\Theta(0.8)=6.98008$, matching $\pi\cot(\pi\beta/2)B(\beta/2,1-\beta)$.
+
+## 6. Structure beyond the examples; what is missing
+
+### 6.1 Gaps
+
+**Lemma 6.1 (gap monotonicity)** [proved]. Let $(a,b)$ be a bounded component of $\mathbb R\setminus\operatorname{supp}\nu$. Then
+every $t\in(a,b)$ is admissible, $W_\nu\in C^\infty(a,b)$ and $W_\nu'(t)=-\beta\int|t-\tau|^{-1-\beta}d\nu(\tau)<0$. Hence
+$W_\nu(a+)\in(-\infty,+\infty]$ and $W_\nu(b-)\in[-\infty,+\infty)$ exist and $W_\nu(a+)>W_\nu(b-)$.
+
+*Proof.* Fix a compact $[a',b']\subset(a,b)$; then $|t-\tau|\ge\eta>0$ for $t\in[a',b']$, $\tau\in\operatorname{supp}\nu$, and the
+atom term of $W_\nu$ vanishes. For $j\ge1$, $|\partial_t^jk(t-\tau)|=C_j|t-\tau|^{-\beta-j}\le C_j\min\big(\eta^{-\beta-j},\,(|\tau|/2)^{-\beta-j}\big)$
+when $|\tau|\ge2\max(|a'|,|b'|)$. This is $\nu$-integrable by restricted growth, which justifies differentiating under the integral sign.
+Then use strict monotonicity. $\square$
+
+So if $\nu$ is reflectionless with $W_\nu=c$ $\nu$-a.e., then no bounded gap can have both endpoints at which $W_\nu$ is
+continuous from outside with the value $c$. An atom at $a$ gives $W_\nu(a+)=+\infty$ and an atom at $b$ gives
+$W_\nu(b-)=-\infty$, as in all the examples. A gap between two "regular" endpoints of absolutely continuous parts is
+excluded, provided the field is continuous there (not proved here in general).
+
+### 6.2 Mixed examples: slabs plus hyperplanes [numerical]
+
+**Proposition 6.2** [numerical]. Let $b=1$. For $\beta\in\{0.3,0.5,0.8\}$ and $l\in\{0.05,0.2,0.35\}$, the code finds an even
+$\rho_l(t)=(1-t^2/l^2)_+^{\beta/2}p_l(t^2/l^2)$, with $p_l$ a polynomial of degree $\le8$ and $p_l>0$ on $[0,1]$, such that the
+1-periodic measure
+$$\nu_l=\sum_{m\in\mathbb Z}\big(\rho_l(t-m)\,dt+b\,\delta_{m+1/2}\big)$$
+has symmetric periodic field vanishing on the slabs $[m-l,m+l]$. The relative residual $\max|F|/\max|\text{atom field}|$
+is $\approx2\cdot10^{-15}$ for $l=0.05$, $2$–$14\cdot10^{-11}$ for $l=0.2$ ($n=6$), and $7\cdot10^{-9}$ to $2\cdot10^{-6}$ for $l=0.35$ ($n=6$–$8$),
+with spectral convergence in $n$ (`code_A/slab_atom.py`). There is an independent check by paired lattice sums with
+Gauss–Jacobi quadrature and no zeta functions, at $\beta=0.5$, $l=0.2$: $|F|\le6.4\cdot10^{-11}$ at five points of the slab,
+against an atom field of size $0.9$ (`code_A/slab_atom_check.py`). Slab masses for $l=0.05,0.2,0.35$:
+$0.0650,\,0.528,\,2.019$ ($\beta=0.3$); $0.0432,\,0.438,\,1.797$ ($\beta=0.5$); $0.0213,\,0.312,\,1.446$ ($\beta=0.8$). At $l=0.45$
+($\beta=0.5,0.8$) the residual is $3$–$7\cdot10^{-4}$ and the coefficients are not yet converged; this is not claimed.
+
+*Why the computed objects would be reflectionless if exact* [proved implication]. The configuration is symmetric about
+$0$ and about $\frac12$. Hence the symmetric periodic field $F$ is odd about both points, and it vanishes at the atoms.
+$\rho_l$ is bounded and the atoms are at positive distance from the slabs, so (H1) holds. For admissible $t,t'$,
+$W_\nu(t)-W_\nu(t')=F(t)-F(t')$: the paired sums converge absolutely, as in the proof of Proposition 6.3 below. If
+$F\equiv0$ on the slabs, Lemma 2.2 makes $\nu_l$ reflectionless. Via Theorem R,
+$$\mu_l=\sum_{m\in\mathbb Z}\Big(\rho_l(x_d-m)\,\chi_{\{|x_d-m|<l\}}\,dm_d+\mathcal H^{d-1}|_{\{x_d=m+1/2\}}\Big)$$
+would then be a reflectionless measure for $R^s$ that is neither $c\,m_d$ nor a sum of hyperplanes.
+
+*Mechanism and small-$l$ heuristic* [conditional on (P) for $j\ge1$].
+(P) For $j\ge0$, $\int_{-1}^1k(x-v)(1-v^2)^{\beta/2}v^{2j}dv$ is an odd polynomial of degree $2j+1$ in $x\in(-1,1)$.
+
+**Lemma 6.4** [proved, using a classical formula]. For $x\in(-1,1)$,
+$$\int_{-1}^1k(x-v)(1-v^2)^{\beta/2}dv=C_\beta\,x,\qquad C_\beta=\frac{\pi\beta}{\sin(\pi\beta/2)} .$$
+*Proof.* Let $\rho(v)=(1-v^2)_+^{\beta/2}$, $F(x)=\int k(x-v)\rho(v)dv$. $\rho$ is continuous, $\rho'\in L^1$, and $\operatorname{supp}\rho'\subset[-1,1]$.
+By Fubini, $F(x)-F(0)=\int_0^xG$ with $G(y)=\int k(y-v)\rho'(v)dv$. For $y\in(-1,1)$, integrate by parts on
+$\mathbb R\setminus(y-\varepsilon,y+\varepsilon)$ against $\rho(v)-\rho(y)$. The boundary terms are $O(\varepsilon^{1-\beta})$ at $y\pm\varepsilon$ and
+$\rho(y)k(y-v)\to0$ at $\pm\infty$, and $\partial_vk(y-v)=\beta|y-v|^{-1-\beta}$. So
+$G(y)=\beta\int_{\mathbb R}(\rho(y)-\rho(v))|y-v|^{-1-\beta}dv$, an absolutely convergent integral that is continuous in $y$.
+By Getoor's formula for the symmetric $\beta$-stable exit time (R. K. Getoor, Trans. Amer. Math. Soc. 101 (1961)), in the
+normalisation $(-\Delta)^{\sigma}u=C_{1,\sigma}\int(u(y)-u(v))|y-v|^{-1-2\sigma}dv$ with $C_{1,\sigma}=4^\sigma\Gamma(\frac12+\sigma)/(\sqrt\pi|\Gamma(-\sigma)|)$,
+one has $(-\Delta)^{\sigma}(1-y^2)_+^{\sigma}=4^\sigma\Gamma(1+\sigma)\Gamma(\frac12+\sigma)/\sqrt\pi$ on $(-1,1)$. With $\sigma=\beta/2$ this gives
+$\int(\rho(y)-\rho(v))|y-v|^{-1-\beta}dv=\Gamma(1+\sigma)|\Gamma(-\sigma)|=\pi/\sin(\pi\beta/2)$. So $G\equiv C_\beta$. Finally $F$ is odd. $\square$
+
+Numerically [numerical, `code_A/slab_atom.py`], $C_{0.3}=2.0759857235$, $C_{0.5}=2.2214414691$ and $C_{0.8}=2.6426127994$ agree with
+$\pi\beta/\sin(\pi\beta/2)$ to 10 digits. For $j=1$ an odd cubic fits to $10^{-15}$. For general $j$, (P) should follow in the same way
+from the polynomial formulas for $(-\Delta)^{\sigma}[(1-y^2)_+^{\sigma}P]$ (Dyda, Fract. Calc. Appl. Anal. 15 (2012); statement
+still to be checked [literature]).
+Given (P), the free operator maps the even regular class $(1-u^2)^{\beta/2}\cdot\{\text{even polynomials}\}$ onto the odd
+polynomials. The periodic images and the atoms add a field that is analytic near $[-l,l]$ and, after $t=lx$, of lower order
+as $l\to0$. To leading order, $\rho_l\approx\frac{|E'(0)|}{C_\beta}l^\beta(1-t^2/l^2)^{\beta/2}$ with
+$E'(0)=b\,\Phi'(-\frac12)+(\text{slab mass})\,\Phi_{\rm reg}'(0)<0$, because $k'<0$ everywhere. Hence positivity for small $l$.
+Check at $\beta=0.5$, $l=0.05$: $b\Phi'(-\frac12)=-2\beta(2^{1+\beta}-1)\zeta(1+\beta)=-4.7766$ gives $p_l(0)\approx0.4808$ from the atoms
+alone. The computed value is $0.4929$, and the 2.5% difference matches the slab-image term $0.0432\cdot2\beta\zeta(1+\beta)=0.113$.
+The singular density $(1-u^2)^{\beta/2-1}$ is expected to have zero free field on $(-1,1)$. This is the two-sided analogue
+of Proposition 5.1 and the continuation of the Riesz equilibrium density; it is not proved here. It is exactly the part that
+the regular class excludes, and it would carry boundary terms.
+Making Proposition 6.2 rigorous for small $l$ needs (P) for all $j$ (or Jacobi-polynomial diagonalisation of the free
+operator) plus a Neumann-series estimate in a norm that controls $\sup|p_l|$. This is the most promising **new rigorous
+target** of this pass.
+
+### 6.3 Full support, periodic case
+
+**Proposition 6.3** [proved]. Let $\nu$ be 1-periodic and satisfy (H1), and suppose that a.e. $t$ (Lebesgue) is admissible
+with $W_\nu(t)=c$ (e.g. $\nu$ reflectionless, (H1), and $\nu$ mutually absolutely continuous with $m_1$). Then $\nu=c'\,m_1$.
+
+*Proof.* Let $\Phi$ be the 1-periodic odd function with $\Phi(x)=\zeta(\beta,x)-\zeta(\beta,1-x)$ on $(0,1)$. It is the limit of
+$\Phi_N(x)=\sum_{|n|\le N}k(x+n)$, with $|\Phi_N-\Phi|\le CN^{-\beta}$ on $(0,1)$ because pairing $\pm n$ gives $O(n^{-1-\beta})$ terms.
+Also $\Phi\in L^1(\mathbb T)$, since $|\Phi(x)|\le|x|^{-\beta}+|1-x|^{-\beta}+C$.
+Let $\nu_0=\nu|_{[0,1)}$. For admissible non-atoms $t,t'$, $\sum_n\int|k(t-\tau-n)-k(t'-\tau-n)|d\nu_0<\infty$: finitely many terms
+are controlled by admissibility, the rest are $O(n^{-1-\beta})$. By Fubini,
+$W_\nu(t)-W_\nu(t')=F(t)-F(t')$ with $F=\Phi*\nu_0$ (convolution on $\mathbb T$, absolutely convergent at admissible $t$). So
+$F$ is a.e. constant and $\hat\Phi(m)\hat\nu_0(m)=0$ for $m\ne0$. By the uniform convergence,
+$\hat\Phi(m)=\lim_N\int_{-N}^{N+1}k(x)e^{-2\pi imx}dx=-2i\,\operatorname{sign}(m)\,\Gamma(1-\beta)\cos\frac{\pi\beta}2\,(2\pi|m|)^{\beta-1}\ne0$.
+Hence $\hat\nu_0(m)=0$ for $m\ne0$, and $\nu_0$ is a multiple of Lebesgue measure on $\mathbb T$. $\square$
+
+Proposition 6.2 shows that "a.e. with respect to $m_1$" cannot be replaced by "$\nu$-a.e." here.
+
+### 6.4 Corrected picture and missing lemmas
+
+* (L_cat) is false (Corollary 3.2, Theorem 3.3) [proved]. In the product case the reflectionless measures include
+  infinite-dimensional families of discrete configurations (Theorem 3.4) [proved]. They apparently also include mixed
+  slab + hyperplane measures (Proposition 6.2) [numerical]. Consider the natural corrected conjecture
+  **(Q'_prod)**: $\nu$ is 1D-reflectionless iff $\nu=c\,m_1$ or $\nu$ is discrete with $\Delta\equiv0$ on its atoms. Its "if"
+  direction is proved (Proposition 3.1, Corollary 2.3). Its "only if" direction is expected to be **false** because of
+  Proposition 6.2.
+* A realistic classification is structural, not a list. The smallest open statements, in increasing difficulty:
+  - **(M3) one-sided support**: $\operatorname{supp}\nu\subset[0,\infty)$ ⇒ $\nu=c\delta_p$. Known here: the finite case with
+    a $(1-\beta)$-moment (Proposition 4.1). The power-law candidate $t_+^{\beta/2-1}$ fails (Proposition 5.1). A virial
+    argument with $h=t\varphi_R$ needs control of $\iint_{t\ne\tau}|t-\tau|^{1-\beta}\varphi_R$-type terms against the boundary
+    term at infinity; this is the concrete missing estimate.
+  - **(M2) full support** ⇒ $c\,m_1$. Proved for periodic $\nu$ equivalent to Lebesgue (Proposition 6.3). The general case
+    needs a non-periodic Fourier/Wiener argument for tempered $\nu$ with $W_\nu$ constant Lebesgue-a.e. (route F3 in `NOTE.md`),
+    plus a separate argument when $\nu$ has full support but is singular.
+  - **(M1') gaps**: every bounded component of $\mathbb R\setminus\operatorname{supp}\nu$ has an atom at an endpoint, or a
+    singular endpoint with compensating boundary terms. Lemma 6.1 is the starting point.
+  - Rigorous version of Proposition 6.2: prove (P) and the small-$l$ perturbation.
+* Suggestions for the killer / computation roles: (i) audit Proposition 1.2, Steps "diagonal" and dominated convergence,
+  and Lemma 2.5 (b); (ii) push `code_A/slab_atom.py` to $l\to\frac12$ (atom touching the slab) and to asymmetric
+  configurations; (iii) test (M2) on quasi-periodic full-support candidates.
+
+## 7. Numerics index [numerical]
+
+| file | what it checks | result |
+|---|---|---|
+| `code_A/check_3periodic.py` | signs of $A_1,A_2$ via Hurwitz zeta; brute-force windowed field | $A_1>0>A_2$ on $\delta\in(-0.24,0.49)$ for all $\beta$ tested |
+| `code_A/check_3periodic_convergence.py` | field differences of $\nu_\delta$ with window $M$ | $M^\beta\times$difference constant to 4 digits; wrong ratio leaves nonzero limit |
+| `code_A/check_halfline.py` | Proposition 5.1: $M(\lambda)$, $e(x)$, $\Theta$ | $M=0$ to machine precision; $\Theta$ matches the closed form |
+| `code_A/slab_atom.py` | Proposition 6.2; formula (P) for $j=0,1$ | residuals $10^{-15}$–$10^{-6}$, $p_l>0$; (P) to $10^{-15}$ |
+| `code_A/slab_atom_check.py` | independent field evaluation for $\beta=0.5,l=0.2$ | $|F|\le6.4\cdot10^{-11}$ on the slab |

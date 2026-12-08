@@ -143,3 +143,240 @@ $4^{i\alpha}E_{2^i}\le c_\alpha^{-1}\sum_{2^{i-1}<k\le2^i}k^{2\alpha-1}E_k$ for 
 3. *Pointwise.* Theorem A gives (P$_\alpha$) under (B$_\alpha$) as well; nothing sharper is claimed for (P$_\alpha$) (§6).
 4. *Why a constant barrier suffices here and nowhere else.* The barrier $c_n$ is the same at every $p$, so the moment is controlled
    by $\sum_nn^{\alpha}\sup_x(\text{local error})$: "sup inside". Theorem B shows that the true class is larger.
+
+## 3. Why "only if" should fail: sup and sum do not commute
+
+(U$_\alpha$) asks for $\sup_p\sum_nn^{\alpha-1}T_n(p)<\infty$ ($T_n=h_n-g_n$), while Theorem A's hypothesis is essentially
+$\sum_nn^{\alpha-1}\sup_pT_n(p)<\infty$; indeed Proposition A0 gives $\sum_mm^{\alpha-1}\sup_p\P_p(N>m)<\infty$ under (B$_\alpha$).
+A function whose irregularities at different scales sit at *different, well-separated places* lets each $p$ see only $O(1)$ scales.
+The danger is that a sharp feature of width $w$ forces large tails at all $p$ within distance $\gg w$ (a polynomial of degree
+$n\ll w^{-2}$ cannot resolve it), and consistency forces these tails to persist over many degrees. Lemma B1 shows that the damage
+can be confined: at distance $\delta$ from a bump of width $w$ and height $\varepsilon w^{2\alpha}$ the moment contribution is
+$O(\varepsilon\min\{1,(w/\delta)^\alpha\})$.
+
+## 4. Theorem B: (U$_\alpha$) does not imply (B$_\alpha$)
+
+**Parameters** (depending only on $\alpha$, a chosen integer $q\ge1$ with $\beta:=q+1>2\alpha$, and a bump profile $\psi$).
+$L:=\beta$; $\theta:=\theta_0(\beta)$, $\gamma:=\gamma_\beta=(2^{\beta/2}-1)/2$, $\varphi_n:=\varphi^{(\beta)}_n$ [BF, Lemma 6.1];
+$\psi\in C^\infty(\mathbb R)$, $\operatorname{supp}\psi\subset(-1,1)$, $0\le\psi\le1$, $\psi(0)=1$;
+$$c_*:=\frac{\gamma}{L(\theta+1)2^{2\beta}(C_1+C_{\beta+1})},\quad K_\psi:=3^L\max\Bigl\{1,\frac{\|\psi^{(\beta)}\|_\infty}{\beta!}\Bigr\},\quad
+C'_B:=\Lambda_q(3/2)^L[1+2^{L-1}(1+C_L)],\quad D:=\frac{2^{\beta+1}C'_BK_\psi}{\gamma},$$
+$$c_0:=\max\Bigl\{\frac L2,\ \frac{L}{4(1-2^{-\alpha/2})},\ \frac1{c_*}\Bigr\},\qquad A:=2\bigl(3^L\Lambda_q+D(\theta+1)\bigr),$$
+$n_0$ := least power of two $\ge\max\{2,q,2q-2\}$, $\mathcal L:=\{n_02^\ell:\ell\ge0\}$, $\mathcal K(u):=(1+u^2)^{-L/2}$ (even, decreasing in
+$|u|$, $0<\mathcal K\le1$, $|(\log\mathcal K)'|\le L/2$). Note $c_*\le1$ and $Lc_*\le1$.
+
+**Lemma B1 (one bump)** [proved]. Let $0<w\le1/16$, $\xi\in[1/4,3/4]$, $0<\varepsilon\le1$, $a:=\varepsilon w^{2\alpha}$, $b(y):=a\psi((y-\xi)/w)$.
+Let $N_b:=\min\{n\in\mathcal L:n\ge(c_*w)^{-2}\}$, $\rho_n:=(N_b/2n)^{\alpha/2}$, $W(y):=aw^{-\beta}(1+|y-\xi|/w)^{-L}$, and for $n\in\mathcal L$:
+- *unresolved* ($n<N_b$): $\Phi_n(y):=Aa\rho_n\mathcal K((y-\xi)\sqrt n/c_0)$, $G_n:=-B_n\Phi_n$, $H_n:=B_n\Phi_n$;
+- *resolved* ($n\ge N_b$): $G_n:=\mathrm{QI}_nb-D\,B_n[W\varphi_n]$, $H_n:=\mathrm{QI}_nb+D\,B_n[W\varphi_n]$.
+
+Then for all $n\in\mathcal L$ and $p\in[0,1]$, with $\tau_n:=H_n-G_n$ and $\delta:=|p-\xi|$:
+- (S1) $G_n\le b\le H_n$ on $[0,1]$;
+- (S2) $G_n\preceq_{2n}G_{2n}$ and $H_{2n}\preceq_{2n}H_n$;
+- (S3) $\tau_n\in\mathcal B^+_n$, and every degree-$n$ Bernstein coefficient of $G_n,H_n$ has modulus $\le K_4\varepsilon w^\alpha$, $K_4:=Ac_*^{-\alpha}$;
+- (S4) $\tau_n(p)\le K_2a\rho_n\mathcal K(\delta\sqrt n/c_0)$ if $n<N_b$, and $\tau_n(p)\le K_3a(\Delta_n(p)/w)^\beta(1+\delta/w)^{-L}$ if $n\ge N_b$,
+  where $K_2:=5A$, $K_3:=2^{\beta+1}D(\theta+1)(1+C_{2\beta}^{1/2})$;
+- (S5) $\sum_{n\in\mathcal L}n^\alpha\tau_n(p)\le K_5\,\varepsilon\min\{1,(w/\delta)^\alpha\}$, where
+  $K_5:=\frac{K_3c_*^{\beta-2\alpha}}{1-2^{\alpha-\beta/2}}+\frac{2K_2c_0^\alpha c_*^{-\alpha}}{1-2^{-\alpha/2}}$.
+
+*Proof.* Throughout, if $N_b>n_0$ then $N_b/2\in\mathcal L$ and, by minimality, $N_b/2<(c_*w)^{-2}$; for $n\ge N_b$,
+$\Delta_n\le n^{-1/2}\le c_*w\le w$ ([BF, Lemma 2.2(a)]). $W$ is log-Lipschitz with constant $L/w$:
+$W(y)\ge W(x)e^{-L|y-x|/w}$; $\Phi_n$ is log-Lipschitz with constant $L\sqrt n/(2c_0)$.
+
+*Step 1 (local error, $\Delta:=\Delta_n(x)\le w$).* There is $P_x\in\Pi_q$ with $P_x(x)=b(x)$ and
+$$|b(y)-P_x(y)|\le K_\psi W(x)\Delta^\beta(1+|y-x|/\Delta)^L\qquad(y\in[0,1]).\tag{4.1}$$
+If $|x-\xi|\le2w$, let $P_x$ be the Taylor polynomial of degree $q$ of $b$ at $x$: $|b(y)-P_x(y)|\le\frac{\|\psi^{(\beta)}\|}{\beta!}aw^{-\beta}|y-x|^\beta$,
+and $W(x)\ge3^{-L}aw^{-\beta}$, $|y-x|^\beta\le\Delta^\beta(1+|y-x|/\Delta)^\beta$. If $|x-\xi|>2w$, let $P_x=0$; then $b(x)=0$, and $b(y)\ne0$
+forces $|y-\xi|<w$, hence $|y-x|\ge|x-\xi|/2$; also $1+|x-\xi|/w\le\frac32|x-\xi|/w$, so (with $L=\beta$)
+$K_\psi W(x)\Delta^\beta(1+|y-x|/\Delta)^\beta\ge3^\beta aw^{-\beta}(\tfrac{2w}{3|x-\xi|})^{\beta}\Delta^\beta(\tfrac{|x-\xi|}{2\Delta})^\beta=a\ge|b(y)|$.
+
+*Step 2 (barrier with margin, $\Delta_n\le c_*w$).* (a) For $x=k/2n$, $J\sim H_{2n,n}(k,\cdot)$, $T=J/n-x$:
+$\mathbf E[(W\varphi_n)(J/n)]\ge(1+\gamma/2)W(x)\varphi_{2n}(x)$. (b) For $K\sim\mathrm{Bin}(n,p)$:
+$B_n[W\varphi_n](p)\ge\frac342^{-\beta/2}W(p)\Delta_n(p)^\beta$.
+For (a): $\mathbf E[(W\varphi_n)(J/n)]\ge W(x)\{\mathbf E\varphi_n(J/n)-\frac Lw\mathbf E[\varphi_n(J/n)|T|]\}$ by $e^{-t}\ge1-t$. The first term is
+$\ge(1+\gamma)\varphi_{2n}(x)$ [BF, Lemma 6.1]. By $\varphi_n\le(\theta+1)\Delta_n^\beta$, [BF, Lemma 2.2(b)] and convexity,
+$\varphi_n(J/n)\le(\theta+1)2^{\beta-1}(\Delta_n(x)^\beta+|T|^\beta)$, so [BF, Lemma 2.3] gives
+$\frac Lw\mathbf E[\varphi_n(J/n)|T|]\le\frac Lw(\theta+1)2^{\beta-1}(C_1+C_{\beta+1})\Delta_n(x)^{\beta+1}\le\gamma2^{-\beta-1}\Delta_n(x)^\beta\le\frac\gamma2\Delta_{2n}(x)^\beta\le\frac\gamma2\varphi_{2n}(x)$,
+using $\Delta_n(x)\le c_*w$ and $\Delta_n\le2\Delta_{2n}$. For (b): $\beta\ge2$, Jensen and $\mathbf E[\frac Kn(1-\frac Kn)]=p(1-p)(1-\frac1n)$ give
+$\mathbf E\varphi_n(K/n)\ge\theta n^{-\beta}+(\frac{p(1-p)}{2n})^{\beta/2}\ge2^{-\beta/2}\Delta_n(p)^\beta$ ($n\ge2$, $\theta\ge1$); the error term is
+$\le\gamma2^{-\beta-1}\Delta_n(p)^\beta$ as in (a) (binomial moments), and $\gamma2^{-\beta-1}=(2^{\beta/2}-1)2^{-\beta-2}\le\frac142^{-\beta/2}$.
+
+*Step 3 (resolved regime: (S1), (S2) for $n\ge N_b$).* As in (B′) of Proposition A0 with $M=L$ and $R=b-P_x$ ($x=k/2n$, scale
+$\Delta_n(x)$), (4.1) gives $|d_{2n,k}|\le C'_BK_\psi W(x)\Delta_n(x)^\beta$, where $d_{2n,k}:=c^{(2n)}_k(\mathrm{QI}_{2n}b-\mathrm{QI}_nb)$. By
+[BF, Lemma 2.1], $c^{(2n)}_k(G_{2n}-G_n)=d_{2n,k}+D\{\mathbf E[(W\varphi_n)(J/n)]-W(x)\varphi_{2n}(x)\}$, and Step 2(a) with
+$\varphi_{2n}\ge\Delta_{2n}^\beta\ge2^{-\beta}\Delta_n^\beta$ bounds the brace below by $\frac\gamma22^{-\beta}W(x)\Delta_n(x)^\beta$; by the choice of $D$
+this is $\ge|d_{2n,k}|/D$. The same for $H_n-H_{2n}$ (with $-d_{2n,k}$). Sandwich: as in (A′) (now $R(p)=0$ because $P_p(p)=b(p)$),
+$|\mathrm{QI}_nb(p)-b(p)|\le C'_BK_\psi W(p)\Delta_n(p)^\beta$, and by Step 2(b),
+$D\,B_n[W\varphi_n](p)\ge\frac34 2^{-\beta/2}D\,W(p)\Delta_n(p)^\beta=\frac{3\cdot2^{\beta/2}}{2\gamma}C'_BK_\psi W(p)\Delta_n(p)^\beta\ge C'_BK_\psi W(p)\Delta_n(p)^\beta$.
+
+*Step 4 (unresolved regime).* By log-Lipschitz continuity and $\mathbf E|T|,\mathbf E|K/n-p|\le1/(2\sqrt n)$ ((Δ)(iii)):
+$$\mathbf E\,\Phi_n(J/n)\ge(1-\tfrac L{4c_0})\Phi_n(x),\qquad B_n\Phi_n(p)\ge(1-\tfrac L{4c_0})\Phi_n(p),\qquad 1-\tfrac L{4c_0}\ge\max\{\tfrac12,2^{-\alpha/2}\}.\tag{4.2}$$
+(S2) for $n,2n<N_b$: $\mathcal K$ decreasing gives $\Phi_{2n}\le2^{-\alpha/2}\Phi_n$ pointwise, so
+$c^{(2n)}_k(H_n-H_{2n})=\mathbf E\Phi_n(J/n)-\Phi_{2n}(x)\ge(2^{-\alpha/2}-2^{-\alpha/2})\Phi_n(x)=0$; the same number is $c^{(2n)}_k(G_{2n}-G_n)$.
+(S1): $G_n\le0\le b$. If $|p-\xi|<w$: $\rho_n\ge1$ (as $n\le N_b/2$) and $|p-\xi|\sqrt n/c_0\le w\sqrt{N_b/2}/c_0<1/(c_*c_0)\le1$, so
+$H_n(p)\ge\frac12Aa\,\mathcal K(1)=\frac12Aa2^{-L/2}\ge a\ge b(p)$; if $|p-\xi|\ge w$, $b(p)=0\le H_n(p)$.
+
+*Step 5 (transition $n=N_b/2$, $2n=N_b$; only if $N_b>n_0$).* Let $x=k/N_b$. Nodes of $\lambda_{N_b,k}$ lie within $c_*w/2$ of $x$, so
+$|\lambda_{N_b,k}(b)|\le\Lambda_qa\mathbf 1\{|x-\xi|<2w\}\le3^L\Lambda_qa(1+|x-\xi|/w)^{-L}$; and
+$DW(x)\varphi_{N_b}(x)\le D(\theta+1)aw^{-\beta}(c_*w)^\beta(1+|x-\xi|/w)^{-L}\le D(\theta+1)a(1+|x-\xi|/w)^{-L}$. Hence
+$|c^{(N_b)}_k(G_{N_b})|,|c^{(N_b)}_k(H_{N_b})|\le\frac A2a(1+|x-\xi|/w)^{-L}$. On the other side, by (4.2), $\rho_{N_b/2}=1$ and
+$\sqrt{N_b/2}/c_0<1/(c_*c_0w)\le1/w$:
+$c^{(N_b)}_k(H_{N_b/2})=\mathbf E\Phi_{N_b/2}(J/n)\ge\frac12Aa(1+(x-\xi)^2\tfrac{N_b}{2c_0^2})^{-L/2}\ge\frac A2a(1+|x-\xi|/w)^{-L}$.
+So $c^{(N_b)}_k(H_{N_b/2}-H_{N_b})\ge0$ and $c^{(N_b)}_k(G_{N_b}-G_{N_b/2})=c^{(N_b)}_k(G_{N_b})+\mathbf E\Phi_{N_b/2}(J/n)\ge0$.
+
+*Step 6 ((S3), (S4)).* $\tau_n=2B_n\Phi_n$ or $2DB_n[W\varphi_n]$, both in $\mathcal B^+_n$. Coefficients: unresolved, $|\cdot|\le Aa\rho_n\le
+Aa\rho_{n_0}\le Aa(c_*w)^{-\alpha}=K_4\varepsilon w^\alpha$ (using $N_b/2<(c_*w)^{-2}$, $n_0\ge1$); resolved,
+$|\cdot|\le\Lambda_qa+D(\theta+1)a\le Aa\le K_4\varepsilon w^\alpha$. Tails, unresolved: $\Phi_n(K/n)\le\Phi_n(p)e^{\frac{L}{2c_0\sqrt n}|K-np|}$ and Hoeffding
+with $t=L/(2c_0\sqrt n)$, $nt^2/8\le1/8$: $\tau_n(p)\le2\cdot2e^{1/8}Aa\rho_n\mathcal K(\delta\sqrt n/c_0)\le K_2a\rho_n\mathcal K(\cdot)$. Resolved:
+$\tau_n(p)\le2D(\theta+1)W(p)2^{\beta-1}\mathbf E[e^{L|V|/w}(\Delta^\beta+|V|^\beta)]$, $V=K/n-p$, $\Delta=\Delta_n(p)$; Cauchy–Schwarz, Hoeffding with
+$t=2L/(wn)$, $nt^2/8=L^2/(2w^2n)\le(Lc_*)^2/2\le\frac12$, and Minkowski with [BF, Lemma 2.3] give
+$\le2D(\theta+1)2^{\beta-1}(2e^{1/2})^{1/2}(1+C_{2\beta}^{1/2})W(p)\Delta^\beta\le K_3a(\Delta/w)^\beta(1+\delta/w)^{-L}$.
+
+*Step 7 ((S5)).* Resolved part: $\Delta_n(p)\le n^{-1/2}$, $\alpha-\beta/2<0$, $N_b^{\alpha-\beta/2}\le(c_*w)^{\beta-2\alpha}$:
+$\sum_{n\ge N_b}n^\alpha\tau_n(p)\le\frac{K_3aw^{-\beta}N_b^{\alpha-\beta/2}}{1-2^{\alpha-\beta/2}}(1+\delta/w)^{-L}\le\frac{K_3c_*^{\beta-2\alpha}}{1-2^{\alpha-\beta/2}}\varepsilon(1+\delta/w)^{-L}$,
+and $(1+\delta/w)^{-L}\le\min\{1,(w/\delta)^\alpha\}$. Unresolved part (present only if $N_b>n_0$): $n^\alpha\rho_n=(N_b/2)^{\alpha/2}n^{\alpha/2}$ and
+$\mathcal K(\delta\sqrt n/c_0)\le\min\{1,(\nu/n)^{L/2}\}$ with $\nu:=c_0^2/\delta^2$. Splitting $n\le\nu$ / $n>\nu$ (geometric sums over $n\in\mathcal L$,
+$n\le N_b/2$, ratios $2^{\alpha/2}$ and $2^{(\alpha-L)/2}\le2^{-\alpha/2}$):
+$\sum_{n<N_b}n^{\alpha/2}\min\{1,(\nu/n)^{L/2}\}\le\frac{2\min\{\nu,N_b/2\}^{\alpha/2}}{1-2^{-\alpha/2}}$. With $N_b/2<(c_*w)^{-2}$:
+$K_2a(N_b/2)^{\alpha/2}\min\{\nu,N_b/2\}^{\alpha/2}\le K_2\varepsilon c_*^{-\alpha}w^{\alpha}\min\{c_0/\delta,1/(c_*w)\}^\alpha\le K_2\varepsilon c_0^\alpha c_*^{-\alpha}\min\{1,(w/\delta)^\alpha\}$
+(as $c_0c_*\ge1$). ∎
+
+**The function.** Fix an even integer $r>2\alpha$ and $j_0\ge10$ with $2^{j_0/2}>14(1+r/2)$. For $j\ge j_0$ let $w_j=2^{-j}$,
+$\xi_j=\frac12+\frac142^{-j/2}$, $a_j=\varepsilon w_j^{2\alpha}$, $b_j(y)=a_j\psi((y-\xi_j)/w_j)$, and
+$$f:=\tfrac12+\sum_{j\ge j_0}b_j .$$
+*Separation:* for $j<j'$, $\xi_j-\xi_{j'}\ge\xi_j-\xi_{j+1}=\frac{1-2^{-1/2}}42^{-j/2}>\frac1{14}2^{-j/2}$. Hence the supports
+$(\xi_j-w_j,\xi_j+w_j)$ are disjoint ($2^{-j/2}/14>2\cdot2^{-j}$ for $j\ge10$), the series converges uniformly, $f$ is continuous,
+$C^\infty$ off $\{1/2\}$, and $\frac12\le f\le\frac12+\varepsilon$.
+
+**Theorem B** [proved]. Let $\alpha>0$ and $f$ as above.
+- (a) If $\varepsilon\le\varepsilon_0:=(1-2^{-\alpha})/(4K_4)$, then $f$ has a factory (HNP model) with
+  $\sup_p\mathbf E_pN^\alpha\le n_0^\alpha+c'_\alpha+(2^\alpha-1)K_5\varepsilon\bigl(1+\frac{64^\alpha}{1-2^{-\alpha/2}}\bigr)<\infty$.
+- (b) For every $\varepsilon>0$ there are $0<c\le C$ with $ck^{-2\alpha}\le E_k(f)\le Ck^{-2\alpha}$ for all $k\ge1$. Hence
+  $\sum_kk^{2\alpha-1}E_k(f)=\infty$: (B$_\alpha$) fails, and the "only if" half of the suggested conjecture is false for every $\alpha>0$.
+
+*Proof of (a).* Apply Lemma B1 to each $b_j$ ($w_j\le2^{-10}$, $\xi_j\in[\frac12,\frac58]$; the constants and $\mathcal L$ do not depend on
+$j$), obtaining $G^{(j)}_n,H^{(j)}_n,\tau^{(j)}_n$. For $n\in\mathcal L$ put $g_n:=\frac12+\sum_jG^{(j)}_n$, $h_n:=\frac12+\sum_jH^{(j)}_n$. By (S3)
+the coefficient series converge absolutely, $\sum_jK_4\varepsilon w_j^\alpha\le K_4\varepsilon/(1-2^{-\alpha})\le\frac14$, so $g_n,h_n\in\Pi_n$ have all
+coefficients in $[\frac14,\frac34]$ and $c^{(n)}_k(h_n-g_n)=\sum_jc^{(n)}_k(\tau^{(j)}_n)\ge0$. Summing (S1) and, coefficientwise, (S2) gives
+$g_n\le f\le h_n$, $g_n\preceq_{2n}g_{2n}$, $h_{2n}\preceq_{2n}h_n$. By (S5),
+$\sum_{n\in\mathcal L}n^\alpha(h_n-g_n)(p)\le K_5\varepsilon\sum_j\min\{1,(w_j/|p-\xi_j|)^\alpha\}$. Call $j$ *close* if $|p-\xi_j|<2^{-j/2}/64$. Two
+close indices $j<j'$ would give $\xi_j-\xi_{j'}<2^{-j/2}/32$, contradicting separation; so at most one $j$ is close, and for the others
+$(w_j/|p-\xi_j|)^\alpha\le64^\alpha2^{-j\alpha/2}$. Hence the sum is $\le K_5\varepsilon(1+64^\alpha/(1-2^{-\alpha/2}))$ for every $p$; in particular
+$h_n-g_n\to0$. Now (F) and (0.1) give the factory and the bound. ∎
+
+*Proof of (b).* Upper bound: Jackson's theorem ($E_k(g)\le\mathrm{J}_sk^{-s}\|g^{(s)}\|$ for $g\in C^s[0,1]$, $k\ge s$; DeVore–Lorentz Ch. 7)
+with an integer $s>2\alpha$, and $E_k(b_j)\le\|b_j\|=a_j$, give for $k\ge s$
+$E_k(f)\le\sum_j\min\{\varepsilon w_j^{2\alpha},\mathrm J_s\|\psi^{(s)}\|\varepsilon k^{-s}w_j^{2\alpha-s}\}\le\varepsilon k^{-2\alpha}\bigl(\frac1{1-4^{-\alpha}}+\frac{\mathrm J_s\|\psi^{(s)}\|}{1-2^{2\alpha-s}}\bigr)$
+(split at $w_j\le1/k$; subadditivity of $E_k$ over a norm-convergent series), and $E_k(f)\le\|f-\frac12\|\le\varepsilon\le\varepsilon s^{2\alpha}k^{-2\alpha}$
+for $k<s$. So $E_k(f)\le C_U\varepsilon k^{-2\alpha}$ for all $k\ge1$, with $C_U$ independent of $\varepsilon$.
+Lower bound (Stechkin type). Let $\Delta^r_hF(t)=\sum_{i=0}^r(-1)^{r-i}\binom riF(t+ih)$, $t_j:=\xi_j-\frac r2w_j$. The stencil
+$\{\xi_j+(i-\frac r2)w_j\}$ lies in $[\frac14,\frac34]$, meets $\operatorname{supp}b_j$ only at $\xi_j$ ($\operatorname{supp}\psi\subset(-1,1)$), and misses
+$\operatorname{supp}b_{j'}$ for $j'\ne j$, because $|\xi_j-\xi_{j'}|>\frac1{14}2^{-\min(j,j')/2}>(\frac r2+1)2^{-\min(j,j')}\ge\frac r2w_j+w_{j'}$ (choice of
+$j_0$). Hence $|\Delta^r_{w_j}f(t_j)|=\binom r{r/2}a_j$. Let $P_i$ be best approximations of degree $2^i$, $Q_i=P_i-P_{i-1}$; $P_0^{(r)}=0$ and
+$\|Q_i\|\le2E_{2^{i-1}}\le2C_U\varepsilon4^{-(i-1)\alpha}$. On $[\frac14,\frac34]$, $\varphi\ge\sqrt3/4$, so Lemma 0.1 gives
+$\|P_m^{(r)}\|_{[1/4,3/4]}\le\sum_{i=1}^mC_r(4\cdot2^i/\sqrt3)^r2C_U\varepsilon4^{-(i-1)\alpha}\le C_6\varepsilon2^{m(r-2\alpha)}$,
+$C_6:=2C_rC_U(4/\sqrt3)^r4^\alpha/(1-2^{-(r-2\alpha)})$. Since $|\Delta^r_hP(t)|\le h^r\|P^{(r)}\|_{[t,t+rh]}$ and $|\Delta^r_h(f-P)|\le2^r\|f-P\|$,
+for $m=j-\sigma\ge0$:
+$$\tbinom r{r/2}\varepsilon2^{-2\alpha j}\le2^rE_{2^m}(f)+C_6\varepsilon2^{-jr}2^{m(r-2\alpha)}=2^rE_{2^m}(f)+C_6\varepsilon2^{-2\alpha j}2^{-\sigma(r-2\alpha)}.$$
+Fix $\sigma$ (independent of $\varepsilon$) with $C_62^{-\sigma(r-2\alpha)}\le\frac12\binom r{r/2}$. Then $E_{2^m}(f)\ge c_7\varepsilon4^{-m\alpha}$ for all
+$m\ge m_0:=\max\{j_0,\sigma\}-\sigma$, $c_7:=2^{-r-1}\binom r{r/2}4^{-\alpha\sigma}$. Monotonicity of $E_k$ gives $E_k(f)\ge c_7\varepsilon4^{-\alpha}k^{-2\alpha}$ for
+$k\ge2^{m_0}$, and $E_k(f)\ge E_{2^{m_0}}(f)>0$ for smaller $k$. ∎
+
+**Remarks on Theorem B.**
+1. In DT terms, $f$ lies in the Zygmund-type class $\omega^r_\varphi(f,t)=O(t^{2\alpha})$ but not in $B^{2\alpha}_{\infty,1}(\varphi)$. By Markov's
+   inequality any factory for any $f\in$(U$_\alpha$) has $\sup_p\P_p(N>n)=O(n^{-\alpha})$, so Taylor's Theorem 1.1 already forces
+   $E_k=O(k^{-2\alpha})$; Theorem B shows that nothing beyond this "weak-type" information on $(E_k)$ is necessary.
+2. The obstruction is spatial: Proposition A0 shows that (B$_\alpha$) gives $\sum_mm^{\alpha-1}\sup_p\P_p(N>m)<\infty$. Whether conversely
+   $\sum_mm^{\alpha-1}\sup_p\P_p(N>m)<\infty$ for some factory implies (B$_\alpha$) (a summable form of Taylor's Proposition 4.3) is **[open]**;
+   if true, Theorem B says exactly that $\sup_p$ and $\sum_n$ cannot be interchanged in (U$_\alpha$).
+3. The decreasing heights $\rho_n$ in the unresolved regime are forced: averaging a profile at its maximum strictly lowers it, so a
+   barrier of constant height cannot be consistent (cf. [BF, Remark 7.4] for the analogous phenomenon in consecutive degrees).
+
+## 5. Proposition C: for $0<\alpha<1$, (U$_\alpha$) is not determined by $(E_k(f))_k$
+
+**Proposition C** [proved; uses HNP Result 11 = Lorentz 1963, Theorem 3]. Let $0<\alpha<1$, $0<c<2^{2\alpha-1}$ and
+$f_0(x):=\frac12+c|x-\frac12|^{2\alpha}$ (values in $[\frac12,1)$).
+- (a) $E_k(f_0)\asymp k^{-2\alpha}$ ($k\ge1$).
+- (b) If a factory for $f_0$ satisfies $\P_p(N>n)\le Mn^{-\alpha}$ for all $n\ge1$, $p\in[0,1]$, then $\P_{1/2}(N>2^J)\ge c_8\,2^{-J\alpha}$ for all
+  $J\ge0$, with $c_8=c_8(\alpha,c,M)>0$; hence $\mathbf E_{1/2}N^\alpha=\infty$.
+- (c) $f_0\notin$(U$_\alpha$).
+
+*Proof.* (c) follows from (b): $\sup_p\mathbf E_pN^\alpha\le M$ implies $\P_p(N>n)\le Mn^{-\alpha}$ (Markov).
+(a) Upper bound: Jackson's theorem for $g=|x-\frac12|^{2\alpha}$, which is $2\alpha$-Hölder if $2\alpha\le1$ and has a $(2\alpha-1)$-Hölder
+derivative if $1<2\alpha<2$ (DeVore–Lorentz Ch. 7). Lower bound: the Stechkin argument of Theorem B(b) with $r=2>2\alpha$, the single
+point $\frac12$ and steps $h=2^{-j}$, $j\ge2$: $f_0(\frac12+h)+f_0(\frac12-h)-2f_0(\frac12)=2ch^{2\alpha}$.
+(b) Let $g_n,h_n$ be the polynomials of [BF, Prop. 2.4(a)] for this factory: (i), (iii), (iv) hold and $T_n:=h_n-g_n=\P_\cdot(N>n)$.
+For $i\ge0$ put $P_i:=h_{2^i}-h_{2^{i+1}}$. By (iv), $P_i\in\mathcal B^+_{2^{i+1}}$; by (iii), $0\le P_i\le h_{2^i}-f_0\le T_{2^i}\le M2^{-i\alpha}$.
+Apply Result 11 with $r=2$, degree $m=2^{i+1}$ and $\Omega(h)=M2^{-i\alpha}(1+h)$ (increasing, positive, $\Omega(2h)\le2\Omega(h)$):
+$|P_i''|\le K_2(2)\Delta_m^{-2}\cdot2M2^{-i\alpha}$; on $[\frac14,\frac34]$, $\Delta_m^{-2}\le\frac{16}3m$, so
+$\sup_{[1/4,3/4]}|P_i''|\le\frac{64}3K_2(2)M2^{i(1-\alpha)}$. Since $h_1\in\Pi_1$ and $h_{2^J}=h_1-\sum_{i<J}P_i$, and $1-\alpha>0$,
+$$\sup_{[1/4,3/4]}|h_{2^J}''|\le K_9\,2^{J(1-\alpha)},\qquad K_9:=\frac{64K_2(2)M}{3(2^{1-\alpha}-1)}.$$
+Let $n=2^J$, $\eta:=\min\{\frac14,(c/K_9)^{1/(2-2\alpha)}\}$, $s:=\eta n^{-1/2}$, $e:=h_n-f_0\ge0$. With
+$\delta^2_sF:=F(\frac12+s)+F(\frac12-s)-2F(\frac12)$:
+$2e(\frac12)=e(\frac12+s)+e(\frac12-s)-\delta^2_sh_n+\delta^2_sf_0\ge0-s^2K_9n^{1-\alpha}+2cs^{2\alpha}=(2c\eta^{2\alpha}-K_9\eta^2)n^{-\alpha}\ge c\eta^{2\alpha}n^{-\alpha}.$
+(The point is the sign pattern of $\delta^2_s$: its off-centre coefficients are $+1$, so $e\ge0$ can be dropped there.) Hence
+$T_n(\frac12)\ge e(\frac12)\ge c_8n^{-\alpha}$, $c_8:=\frac c2\eta^{2\alpha}$. Since $T_m$ is nonincreasing in $m$,
+$\mathbf E_{1/2}N^\alpha\ge\sum_{J\ge1}((2^J)^\alpha-(2^{J-1})^\alpha)T_{2^J}(\frac12)\ge\sum_J(1-2^{-\alpha})c_8=\infty$. ∎
+
+**Corollary C1** [proved]. Let $0<\alpha<1$. There are continuous $f_1\in$(U$_\alpha$) and $f_0\notin$(U$_\alpha$), $[0,1]\to(0,1)$, with
+$E_k(f_0)\le E_k(f_1)$ for every $k\ge0$, and $E_k(f_0)\asymp E_k(f_1)\asymp k^{-2\alpha}$. Hence (U$_\alpha$) is not characterized by any
+condition "$(E_k(f))_k\in\mathcal S$" with $\mathcal S$ closed under termwise decrease (e.g. any Besov/Lorentz-type sequence condition), nor by any
+$\asymp$-invariant condition.
+*Proof.* $f_1$ := Theorem B with $\varepsilon=\varepsilon_0$: $E_k(f_1)\ge c_1k^{-2\alpha}$ ($k\ge1$), $E_0(f_1)=\frac12\varepsilon_02^{-2\alpha j_0}$. Proposition C
+holds for every $c\in(0,2^{2\alpha-1})$, and $E_k(f_0)=c\,E_k(|x-\frac12|^{2\alpha})\le cC_0k^{-2\alpha}$, $E_0(f_0)=c2^{-2\alpha-1}$. Take
+$c\le\min\{c_1/C_0,\ \varepsilon_02^{2\alpha(1-j_0)}\}$. ∎
+
+**Remarks.** 1. For $\alpha\ge1$ the argument breaks: $\sum_i2^{i(1-\alpha)}$ no longer grows, and higher differences $\delta^r_s$
+($r\ge4$) have off-centre coefficients of both signs, so $e\ge0$ cannot be discarded. Whether $|x-\frac12|^{2\alpha}$
+($2\alpha\notin2\mathbb N$) fails (U$_\alpha$) for $\alpha\ge1$ is **[open]** (NOTE FM6). Localizing a Bernstein-positive polynomial at scale
+$K\Delta_n$ costs a Gaussian factor $e^{-cK^2}$; making that $\le n^{-\alpha}$ needs $K\asymp\sqrt{\log n}$, which loses $e^{C\sqrt{\log n}}$ and
+destroys the borderline divergence $\sum_J1$. **[failed]** as a route.
+2. Proposition C shows more than (c): for $f_0$, the uniform tail rate $n^{-\alpha}$ is achievable (Taylor's Theorem 1.1, or Theorem A's
+Remark 1 in HNP's model), but every factory achieving it has an infinite $\alpha$-moment at the cusp.
+3. Whether $f_0\in$(P$_\alpha$) (finite moments at every $p$, non-uniformly) is **[open]**: the proof uses the *global* hypothesis of
+Result 11.
+
+## 6. The pointwise version (P$_\alpha$)
+
+- [proved] (B$_\alpha$) ⇒ (U$_\alpha$) ⇒ (P$_\alpha$) (Theorem A); Theorem B's $f$ is in (P$_\alpha$) with $E_k\asymp k^{-2\alpha}$.
+- [proved, by citation] Endpoint gain: HNP Theorem 8 ($\beta\notin\mathbb N$) and [BF, Theorem 1.1] ($\beta\in\mathbb N$, $C^{\beta*}$) give one factory with
+  $\P_p(N>n)\le C\Delta_n(p)^\beta$ for all $p$. Since $\Delta_n(0)=\Delta_n(1)=1/n$ and $\Delta_n(p)\le n^{-1/2}$, this gives
+  $\mathbf E_pN^\alpha<\infty$ at $p\in\{0,1\}$ when $\beta>\alpha$, and at every $p$ (uniformly) when $\beta>2\alpha$. So uniform and endpoint
+  requirements differ by a factor $2$ in smoothness.
+- [open] No pointwise necessary condition beyond continuity is established. Pointwise data at one $p$ control only
+  $|\delta^2_sf(p)|\le C(s/\Delta_n(p))^2+2T_n(p)$ (coefficients in $[0,1]$ give $|h_n''|\lesssim\Delta_n^{-2}$), which is too weak to force divergence.
+
+## 7. Conjecture D and the smallest missing lemmas
+
+**Pointwise local numbers.** $e_n(f;p):=\min_{P\in\Pi_q}\sup_y|f(y)-P(y)|(1+|y-p|/\Delta_n(p))^{-M}$, so that $\varepsilon_n(f)=\sup_pe_n(f;p)$.
+For $q+1>2\alpha$ and $M\ge q+1$ consider the *sup-outside* (uniformly local, Triebel–Lizorkin-type) condition
+$$\text{(L}_\alpha)\qquad\sup_{p\in[0,1]}\ \sum_{\ell\ge0}2^{\ell\alpha}e_{2^\ell}(f;p)<\infty .$$
+- [proved] (B$_\alpha$) ⇒ (L$_\alpha$) (Lemma A1 and the summation in Theorem A, since $e_n\le\varepsilon_n$).
+- [proved] Theorem B's $f$ satisfies (L$_\alpha$) ($M=L=\beta$). $e_n$ is subadditive. For one bump, with $\delta=|p-\xi|$: if $\Delta_n(p)\le w$, (4.1)
+  gives $e_n(b;p)\le K_\psi a(\Delta_n(p)/w)^\beta(1+\delta/w)^{-\beta}$; if $\Delta_n(p)>w$, $P=0$ gives $e_n(b;p)\le a\min\{1,(2\Delta_n(p)/\delta)^M\}$
+  when $\delta\ge2w$, and $\le a$ always. With $\Delta_{2^\ell}\le2^{-\ell/2}$ and $\beta,M>2\alpha$:
+  $\sum_\ell2^{\ell\alpha}e_{2^\ell}(b;p)\le C\varepsilon(\min\{1,(w/\delta)^{2\alpha}\}+(1+\delta/w)^{-\beta})$. The separation argument of Theorem B(a) sums this
+  over $j$.
+- [proved] $f_0=\frac12+c|x-\frac12|^{2\alpha}$ ($2\alpha\notin2\mathbb N$, any $\alpha>0$) fails (L$_\alpha$): restricting to $|y-\frac12|\le\Delta_n(\frac12)$ and
+  rescaling, $e_n(f_0;\frac12)\ge2^{-M}c\,\kappa\,\Delta_n(\frac12)^{2\alpha}$ with $\kappa:=E_q(|t|^{2\alpha};[-1,1])>0$, so each dyadic $n$ contributes $\gtrsim1$.
+
+**Conjecture D** [conjectural]. For every $\alpha>0$: (U$_\alpha$) ⟺ (L$_\alpha$). It is consistent with Theorems A and B and with
+Proposition C. For $\alpha\ge1$ it predicts FM6.
+
+*Caution (where our method is lossy).* At distance $\delta\gg w$ from one bump, Lemma B1 pays $\varepsilon(w/\delta)^\alpha$, while (L$_\alpha$) charges
+only $\varepsilon(w/\delta)^{2\alpha}$. The loss comes from the height decay $\rho_n=(N_b/2n)^{\alpha/2}$ needed for consistency. A decay
+$(N_b/2n)^\kappa$ with small $\kappa$ needs wider kernels ($c_0\gtrsim1/\kappa$) and pays $\varepsilon\,c_0^{2\alpha}(w/\delta)^{2\alpha}(\delta/w)^{2\kappa}$.
+Flat-topped profiles of width $R/\sqrt n$ lose only $\approx e^{-cR^2}$ of their peak under one averaging step [heuristic, not checked].
+This suggests that the loss can be reduced to a power of $\log\log(1/w)$, but no more. So for bump configurations with
+$\sum_j(w_j/\delta_j)^{2\alpha}<\infty=\sum_j(w_j/\delta_j)^{2\alpha-}$, Conjecture D is untested; a log-type correction to (L$_\alpha$) is possible.
+
+**Smallest missing lemmas.**
+- (D1, sufficiency: localized consistent barrier.) Let $u_n\ge0$ ($n\in\mathcal L$) satisfy $u_n(y)\le u_n(x)(1+|y-x|/\Delta_n(x))^M$.
+  Construct $\Phi_n\ge u_n$ with $\sum_jH_{2n,n}(k,j)\Phi_n(j/n)-\Phi_{2n}(k/2n)\ge u_n(k/2n)$ and
+  $\sup_p\sum_nn^\alpha B_n\Phi_n(p)\le C\sup_p\sum_nn^\alpha u_n(p)$. With $u_n:=C\,e_n(f;\cdot)$ (log-Lipschitz at scale $\Delta_n$ up to
+  a factor $(1+|y-x|/\Delta_n(x))^{2M}$, by (Δ)(ii)), the proof of Proposition A0 with $c_n$ replaced by $B_n\Phi_n$ gives (L$_\alpha$) ⇒ (U$_\alpha$).
+  (A0's estimates (A′), (B′) are pointwise in $x$.) The naive choice $\Phi_n=\sum_{m\ge n}u_m$ fails: one averaging step at scale $\Delta_n$ flattens
+  peaks of width $\Delta_m\ll\Delta_n$. Lemma B1 is (D1) for one bump, with the lossy cost above.
+- (D2, necessity: localized inverse inequality.) For a consistent sandwich with $\sup_p\sum_nn^{\alpha-1}T_n(p)<\infty$ (so also
+  $T_n\le Mn^{-\alpha}$ uniformly), bound $e_n(f;p)$ by a rapidly decaying average of $T_m$, $m\ge n$, over a $\Delta_n(p)$-neighbourhood of
+  $p$, without $e^{C\sqrt{\log n}}$ losses. Proposition C is the second-order case at a cusp with $\alpha<1$.
