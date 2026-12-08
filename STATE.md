@@ -167,7 +167,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   κ → 0). Blind (17:09 PT): T1–T4 all VALID (independent proofs; T1 with error |λ|^{1/16}log^{3/2}). Hostile (17:17 PT): VALID, no fixes;
   new AFAWCT. **VERIFIED → N077 SOLVED in repo.** Paper writer (paper/tsirelson-moderate/): bc-009384e7… running.
 - hinf-large (P014-Q2 / N140, is H^∞ large in H²?): constructor A (16:55 PT; unaudited) claims the full answer YES (‖F‖_∞ < 143β^{−4};
-  disc algebra large too; via anti-analytic partial minimization of Nazarov's functional). Hostile (bc-386102df…), blind (bc-21a79c42…): running.
+  disc algebra large too; via anti-analytic partial minimization of Nazarov's functional). Hostile (17:24 PT): no fatal error; main
+  theorems VALID (fixes expository; the conditional exponent-2 reading of §6.2 is wrong); new AFAWCT (ψ_j = z^j: Kislyakov 1981). Blind
+  (bc-21a79c42…): running.
 
 ## Thirteenth wave (launched 14:08 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h; plus one follow-up constructor B)
 - riesz-max-principle (P118-Q1 / N047, maximum principle for s-Riesz transforms, 1 ≤ s < d − 1): constructor A (15:58 PT; unaudited): not refuted;

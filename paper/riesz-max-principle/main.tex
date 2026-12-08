@@ -147,6 +147,188 @@ As far as we can tell, Theorems~\ref{thm:A}, \ref{thm:B} and~\ref{thm:C} are new
 
 \emph{Organization.} Section~\ref{sec:known} lists the known results and the preliminaries. Section~\ref{sec:planar} proves the representation formula for planar measures and Theorem~\ref{thm:A} except sharpness. Section~\ref{sec:lower} proves sharpness and Theorem~\ref{thm:B}, Section~\ref{sec:curv} Theorem~\ref{thm:C}, Section~\ref{sec:sphere} Theorem~\ref{thm:D}, and Section~\ref{sec:density} Theorem~\ref{thm:E}. Section~\ref{sec:open} contains the open problems.
 
-%%SECTION2%%
+\section{Known results and preliminaries}\label{sec:known}
+
+\subsection{Known results}\label{sec:knownlist}
+The following facts are known; we use the notation of Section~\ref{sec:precise}.
+\begin{enumerate}
+\item[(K1)] $s=d-1$ \cite[\S1]{EN18}. Here $R^s\mu=\nabla U^s_\mu$ with $U^s_\mu(x)=(s-1)^{-1}\int|y-x|^{1-s}\dd\mu(y)$ for $s\ne1$ and $U^1_\mu(x)=-\int\log|y-x|\dd\mu(y)$. Each component of $R^s\mu$ is harmonic in $\R^d\setminus\supp\mu$, and the maximum principle for harmonic functions gives (f2) for each component with $C=1$.
+\item[(K2)] $d-1<s<d$. Eiderman, Nazarov and Volberg \cite{ENV14} proved (f2) for each component with $C=1$, for densities in $C^\infty$; see \cite[\S1]{EN18}, where it is added that ``this method does not work for $s<d-1$''. Proposition~\ref{prop:inplane} below, applied with $m=d$, gives the same conclusion for continuous densities of any sign. Thus $\Cst(d,s)=1$ for $d-1\le s<d$.
+\item[(K3)] $0<s<1$ \cite[Theorem~2.3]{EN18}: (f2) holds with a constant depending only on $d$ and $s$. The proof is by contradiction; a counterexample sequence is shown to produce a nonzero reflectionless measure, which does not exist for $0<s<1$ by a theorem of Prat and Tolsa \cite{PT15}. No value of the constant is given.
+\item[(K4)] Radial densities \cite[Proposition~3.1]{EN18}: for $d\mu=h(|x|)\dd m_d$ with $h$ continuous and $0<s<d-1$, (f2) holds. With (K1) and (K2) this covers radial densities for all $s\in(0,d)$ ($C^\infty$ densities when $d-1<s<d$).
+\item[(K5)] Componentwise failure \cite[Proposition~2.1]{EN18}: for $d\ge2$, $0<s<d-1$ and every $M>0$ there is $\mu\ge0$ with $C^\infty$ density such that $\sup_{\R^d}|R^s_1\mu|>M\sup_{\supp\mu}|R^s_1\mu|$, where $R^s_1\mu$ is the first component.
+\item[(K6)] Signed measures \cite[\S4]{EN18}: in $\R^5$ with $s=2$ there are radial signed measures $\nu$ with $C^\infty$ density, supported in $\{1-\eps\le|x|\le1+\eps\}$, with $|R^2\nu|<\eps$ on $\supp\nu$ and $|R^2\nu|>a>0$ on $\{|x|=2\}$. This disproves \cite[Conjecture~7.3]{VE13}, where (f2) was formulated for signed measures.
+\item[(K7)] Flux estimate \cite[Lemma~2.2]{EN18}: for $0<s<d-1$, $\mu$ with continuous density and compact support, and every ball $B=B(x_0,r)$,
+$\big|\int_{\partial B}R^s\mu\cdot\mathbf n\dd\sigma\big|\approx r^{d-s-1}\mu(B)+r^d\int_r^\infty t^{-s-1}\dd\mu(B(x_0,t))$, with constants depending on $d$ and $s$.
+\end{enumerate}
+
+\subsection{Kernel estimates and continuity}
+For $0<s<d$ put $C_K=C_K(s)=\max(1,s)\,2^{s+1}$.
+
+\begin{lemma}\label{lem:kernel}
+Let $0<s<d$ and let $\mu$ be a positive Borel measure with $\theta_\mu<\infty$.
+\begin{enumerate}
+\item[(a)] If $a,b\in\R^d$, $b\ne0$ and $|a-b|\le|b|/2$, then $|K(a)-K(b)|\le C_K|a-b|\,|b|^{-s-1}$.
+\item[(b)] For $z\in\R^d$ and $t>0$, $\int_{|y-z|\ge t}|y-z|^{-s-1}\dd\mu(y)\le(s+1)\theta_\mu t^{-1}$.
+\item[(c)] For $w\in\R^d$ and $t>0$, $\int_{B(w,t)}|y-w|^{1-s}\dd\mu(y)\le\max(1,s)\theta_\mu t$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $DK(z)=|z|^{-s-1}(I-(s+1)\hat z\otimes\hat z)$ has operator norm $\max(1,s)|z|^{-s-1}$, and $|z|\ge|b|/2$ on the segment $[a,b]$. (b) By the layer-cake formula the integral is at most $\int_0^{t^{-s-1}}\mu(B(z,\lambda^{-1/(s+1)}))\dd\lambda\le\theta_\mu\int_0^{t^{-s-1}}\lambda^{-s/(s+1)}\dd\lambda=(s+1)\theta_\mu t^{-1}$. (c) If $s\le1$, the integrand is at most $t^{1-s}$ and $\mu(B(w,t))\le\theta_\mu t^s$. If $s>1$, the layer-cake formula gives at most $t^{1-s}\mu(B(w,t))+\int_{t^{1-s}}^\infty\mu(B(w,\lambda^{-1/(s-1)}))\dd\lambda\le\theta_\mu t+(s-1)\theta_\mu t$.
+\end{proof}
+
+\begin{lemma}[continuity]\label{lem:cont}
+Let $\nu$ be a finite positive Borel measure with compact support, and assume $\nu(B(x,r))\le\Lambda r^\beta$ for all $x\in\R^d$, $r>0$, with some $\beta\in(s,d]$. Then $R^s\nu(x)$ is an absolutely convergent integral for every $x$, $R^s\nu$ is bounded and uniformly continuous on $\R^d$, and $|R^s\nu(x)|\le\nu(\R^d)\dist(x,\supp\nu)^{-s}$. The hypothesis holds with $\beta=d$ for $\mu\in\cA_d$; with $\beta=m$ for $f\,dH^m|_L$ with $f$ bounded and $L$ an $m$-plane, and for $g\,d\sigma$ with $\sigma$ the surface measure of a round $m$-sphere and $g$ bounded; and for finite sums of such measures.
+\end{lemma}
+
+\begin{proof}
+By the layer-cake formula, $\int_{B(x,r)}|y-x|^{-s}\dd\nu(y)\le\Lambda r^{\beta-s}+\int_{r^{-s}}^\infty\Lambda\lambda^{-\beta/s}\dd\lambda=\Lambda\beta(\beta-s)^{-1}r^{\beta-s}=:\eps(r)$ for every $x$. Let $K^{(r)}(z)=z\max(|z|,r)^{-s-1}$; it is bounded and Lipschitz, so $x\mapsto\int K^{(r)}(y-x)\dd\nu(y)$ is Lipschitz. Since $|K(z)-K^{(r)}(z)|\le2|z|^{-s}$ for $|z|<r$ and $K=K^{(r)}$ elsewhere, this function differs from $R^s\nu$ by at most $2\eps(r)$ everywhere. So $R^s\nu$ is a uniform limit of bounded Lipschitz functions as $r\to0$; hence it is bounded and uniformly continuous. The bound in terms of $\dist(x,\supp\nu)$ is immediate.
+\end{proof}
+
+\begin{lemma}[thickening]\label{lem:thick}
+Let $\nu\ne0$ satisfy the hypothesis of Lemma~\ref{lem:cont}. Let $\varphi\in C_c(\R^d)$ with $\varphi\ge0$, $\int\varphi=1$, $\supp\varphi\subset\overline{B(0,1)}$, put $\varphi_\delta=\delta^{-d}\varphi(\cdot/\delta)$, and let $\nu_\delta=\nu*\varphi_\delta$, the measure with density $\int\varphi_\delta(x-y)\dd\nu(y)$. Then $\nu_\delta\in\cA_d$, $R^s\nu_\delta=(R^s\nu)*\varphi_\delta\to R^s\nu$ uniformly on $\R^d$ as $\delta\to0$, and
+\[
+\sup_{\R^d}|R^s\nu_\delta|\to\sup_{\R^d}|R^s\nu|,\qquad\limsup_{\delta\to0}\,\sup_{\supp\nu_\delta}|R^s\nu_\delta|\le\sup_{\supp\nu}|R^s\nu|.
+\]
+Consequently, if $\sup_{\supp\nu}|R^s\nu|>0$, then $\Cst(d,s)\ge\sup_{\R^d}|R^s\nu|/\sup_{\supp\nu}|R^s\nu|$. If moreover $\varphi>0$ near $0$, then $\supp\nu\subset\supp\nu_\delta$, and the ratio for $\nu_\delta$ converges to the ratio for $\nu$.
+\end{lemma}
+
+\begin{proof}
+The density of $\nu_\delta$ is continuous, nonnegative, supported in $\supp\nu+\overline{B(0,\delta)}$, and has integral $\nu(\R^d)>0$. Tonelli's theorem applies because $\iint|y+z-x|^{-s}\varphi_\delta(z)\dd z\dd\nu(y)\le\|\varphi_\delta\|_\infty\nu(\R^d)\int_{B(0,\delta)}|w|^{-s}\dd w<\infty$, so $R^s\nu_\delta(x)=\iint K(y+z-x)\varphi_\delta(z)\dd z\dd\nu(y)=(R^s\nu*\varphi_\delta)(x)$. If $\omega$ is a modulus of continuity of $R^s\nu$ (Lemma~\ref{lem:cont}), then $\|R^s\nu_\delta-R^s\nu\|_\infty\le\omega(\delta)$. Every point of $\supp\nu_\delta$ lies within $\delta$ of $\supp\nu$, so $\sup_{\supp\nu_\delta}|R^s\nu_\delta|\le\sup_{\supp\nu}|R^s\nu|+2\omega(\delta)$. If $\varphi>0$ on $B(0,\eps_0)$ and $x\in\supp\nu$, the density of $\nu_\delta$ at $x$ is at least $\int_{B(x,\eps_0\delta)}\varphi_\delta(x-y)\dd\nu(y)>0$; hence $\supp\nu\subset\supp\nu_\delta$ and $\sup_{\supp\nu_\delta}|R^s\nu_\delta|\ge\sup_{\supp\nu}|R^s\nu|-\omega(\delta)$.
+\end{proof}
+
+\begin{remark}[smooth densities]\label{rem:smooth}
+Applying the last statement of Lemma~\ref{lem:thick} to $\nu=\mu\in\cA_d$ and a smooth $\varphi$ with $\varphi(0)>0$ shows that the ratio of every $\mu\in\cA_d$ is a limit of ratios of measures with $C^\infty$ densities. So $\Cst(d,s)$ does not change if continuous densities are replaced by smooth ones, as in Jaye's formulation. The same argument shows that $\Cst(d,s)=1$ for $d-1<s<d$ follows from the $C^\infty$ result of \cite{ENV14}.
+\end{remark}
+
+\begin{corollary}[heredity]\label{cor:hered}
+If $0<s<m\le d$, then $\Cst(m,s)\le\Cst(d,s)$.
+\end{corollary}
+
+\begin{proof}
+Let $m<d$ and $\mu\in\cA_m$, and let $\nu$ be its image on $\R^m\times\{0\}\subset\R^d$. Then $\nu$ satisfies the hypothesis of Lemma~\ref{lem:cont} with $\beta=m>s$, $\supp\nu=\supp\mu\times\{0\}$, $R^s\nu=(R^s\mu,0)$ on $\R^m\times\{0\}$, and $\sup_{\R^d}|R^s\nu|\ge\sup_{\R^m}|R^s\mu|$. Lemma~\ref{lem:thick} gives $\Cst(d,s)\ge\sup_{\R^m}|R^s\mu|/\sup_{\supp\mu}|R^s\mu|$.
+\end{proof}
+
+\begin{lemma}[the constants $\rho_m(s)$]\label{lem:rho}
+Let $m\ge1$. On $(0,m)$, $\frac{d}{ds}\log\rho_m(s)=\frac12[\psi(\frac{m+1-s}2)-\psi(\frac{m-s}2)]>0$, where $\psi=\Gamma'/\Gamma$; so $\rho_m$ is strictly increasing, with $\rho_m(0+)=1$. As $s\uparrow m$,
+\[
+\rho_m(s)\sim\frac{2\,\Gamma(\frac{m+1}2)}{\sqrt\pi\,\Gamma(\frac m2)}\cdot\frac1{m-s}.
+\]
+Moreover $\rho_1(s)=\Gamma(\frac{1-s}2)/(\sqrt\pi\,\Gamma(1-\frac s2))\sim\frac2{\pi(1-s)}$, $\rho_2(s)=\frac{\sqrt\pi}2\Gamma(1-\frac s2)/\Gamma(\frac{3-s}2)\sim\frac1{2-s}$, $\rho_2(1)=\frac\pi2$, $\rho_3(1)=\frac4\pi$ and $\rho_3(2)=2$.
+\end{lemma}
+
+\begin{proof}
+The derivative formula is immediate from \eqref{eq:rho}, and $\psi$ is increasing. As $s\uparrow m$ only $\Gamma(\frac{m-s}2)\sim\frac2{m-s}$ is singular, and $\Gamma(\frac{m+1-s}2)\to\Gamma(\frac12)=\sqrt\pi$. The particular values follow from $\Gamma(\frac12)=\sqrt\pi$, $\Gamma(\frac32)=\frac{\sqrt\pi}2$ and $\Gamma(2)=1$.
+\end{proof}
+
+\section{The planar extension identity and the sharp planar constant}\label{sec:planar}
+
+Throughout this section $m\ge1$, $0<s<m$, and
+\[
+\alpha=m+1-s\in(1,m+1),\qquad P_t(v)=c_{m,\alpha}\,\frac{t^\alpha}{(|v|^2+t^2)^{(m+\alpha)/2}}\quad(v\in\R^m,\ t>0),\qquad c_{m,\alpha}=\frac{\Gamma(\frac{m+\alpha}2)}{\pi^{m/2}\Gamma(\frac\alpha2)}.
+\]
+Write $k(u)=u|u|^{-s-1}$ for the $s$-Riesz kernel on $\R^m$. For $m-1<s<m$ we have $\alpha\in(1,2)$, and $P_t$ is the Poisson kernel of the Caffarelli--Silvestre extension for $(-\Delta)^{\alpha/2}$ on $\R^m$ \cite{CS07}; for the other values of $s$ we use the same formula.
+
+\begin{lemma}[moments]\label{lem:moments}
+$P_t>0$, $P_t(v)=t^{-m}P_1(v/t)$ and $\int P_t=1$. For $-m<\gamma<\alpha$,
+\[
+\int_{\R^m}P_1(v)|v|^\gamma\dd v=\frac{\Gamma(\frac{m+\gamma}2)\Gamma(\frac{\alpha-\gamma}2)}{\Gamma(\frac m2)\Gamma(\frac\alpha2)}.
+\]
+In particular $\int P_1(v)|v|\dd v=\rho_m(s)$, and, for $m\ge2$, $\int P_1(v)|v|^{-1}\dd v=\rho_m(s)\,\frac{m-s}{m-1}$.
+\end{lemma}
+
+\begin{proof}
+In polar coordinates the integral is $c_{m,\alpha}|S^{m-1}|\int_0^\infty r^{m+\gamma-1}(1+r^2)^{-(m+\alpha)/2}\dd r$. The radial integral is the Beta integral $\Gamma(\frac{m+\gamma}2)\Gamma(\frac{\alpha-\gamma}2)/(2\Gamma(\frac{m+\alpha}2))$, and $c_{m,\alpha}|S^{m-1}|=2\Gamma(\frac{m+\alpha}2)/(\Gamma(\frac\alpha2)\Gamma(\frac m2))$. The case $\gamma=0$ gives $\int P_1=1$, and $\gamma=1$ gives $\rho_m(s)$ because $\frac{\alpha-1}2=\frac{m-s}2$. For $\gamma=-1$ use $\Gamma(\frac{m+1}2)=\frac{m-1}2\Gamma(\frac{m-1}2)$ and $\Gamma(\frac{\alpha+1}2)=\frac{\alpha-1}2\Gamma(\frac{\alpha-1}2)$; the ratio of the cases $\gamma=-1$ and $\gamma=1$ is $\frac{\alpha-1}{m-1}=\frac{m-s}{m-1}$.
+\end{proof}
+
+\begin{proposition}[kernel identities]\label{prop:ident}
+For $w\in\R^m$ and $t>0$, with absolutely convergent integrals,
+\begin{align}
+\int P_t(v)|w-v|^{1-s}\dd v&=(|w|^2+t^2)^{(1-s)/2},\tag{I0}\label{I0}\\
+\int P_t(v)\,k(w-v)\dd v&=w\,(|w|^2+t^2)^{-(s+1)/2},\tag{I1}\label{I1}\\
+\int P_t(v)\,v\cdot k(w-v)\dd v&=-t^2(|w|^2+t^2)^{-(s+1)/2}.\tag{I2}\label{I2}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+For $a>0$ let $P^{(a)}_t=c_{m,a}t^a(|v|^2+t^2)^{-(m+a)/2}$, so that $P_t=P^{(\alpha)}_t$.
+
+\emph{Step 1: $0<a<m$.} We claim
+\begin{equation}\label{eq:sub}
+\int P^{(a)}_t(v)|w-v|^{a-m}\dd v=(|w|^2+t^2)^{(a-m)/2}.
+\end{equation}
+Let $g_\lambda(v)=(\lambda/\pi)^{m/2}e^{-\lambda|v|^2}$ and let $\pi_t$ be the probability measure $t^a\Gamma(\frac a2)^{-1}\lambda^{a/2-1}e^{-\lambda t^2}\dd\lambda$ on $(0,\infty)$. The Gamma integral gives $P^{(a)}_t=\int g_\lambda\dd\pi_t(\lambda)$. With $b=m-a\in(0,m)$, also $|u|^{-b}=\Gamma(\frac b2)^{-1}\int_0^\infty\tau^{b/2-1}e^{-\tau|u|^2}\dd\tau$ and $(g_\lambda*e^{-\tau|\cdot|^2})(w)=(\frac\lambda{\lambda+\tau})^{m/2}e^{-\lambda\tau|w|^2/(\lambda+\tau)}$. All integrands are positive, so by Tonelli the left side of \eqref{eq:sub} equals $\Gamma(\frac b2)^{-1}\int\dd\pi_t(\lambda)\int_0^\infty\tau^{b/2-1}(\frac\lambda{\lambda+\tau})^{m/2}e^{-\lambda\tau|w|^2/(\lambda+\tau)}\dd\tau$. Substitute $\kappa=\lambda\tau/(\lambda+\tau)\in(0,\lambda)$; the inner integral becomes $\lambda^{1-a/2}\int_0^\lambda\kappa^{b/2-1}(\lambda-\kappa)^{a/2-1}e^{-\kappa|w|^2}\dd\kappa$. Integrating against $\pi_t$ and using $\int_\kappa^\infty(\lambda-\kappa)^{a/2-1}e^{-\lambda t^2}\dd\lambda=\Gamma(\frac a2)t^{-a}e^{-\kappa t^2}$, we are left with $\Gamma(\frac b2)^{-1}\int_0^\infty\kappa^{b/2-1}e^{-\kappa(|w|^2+t^2)}\dd\kappa=(|w|^2+t^2)^{-b/2}$.
+
+\emph{Step 2: analytic continuation.} Both sides of \eqref{eq:sub} are holomorphic in $a$ on the half-plane $\operatorname{Re}a>0$. For the left side, $c_{m,a}$ and $t^a(|v|^2+t^2)^{-(m+a)/2}$ are holomorphic, and on a compact set of $a$ with $a_1\le\operatorname{Re}a\le a_2$, $a_1>0$, $a_2-a_1<m$, the integrand is dominated by $C(1+|v|)^{-m-a_1}(|w-v|^{a_1-m}+|w-v|^{a_2-m})$, which is integrable. The right side is entire. The two sides agree on $(0,m)$, hence for all $a>0$. Taking $a=\alpha$, so that $a-m=1-s$, gives \eqref{I0}.
+
+\emph{Step 3: \eqref{I1} and \eqref{I2} for $s\ne1$.} Put $\beta=s-1\in(-1,m-1)\setminus\{0\}$, so $|u|^{1-s}=|u|^{-\beta}$ and $\nabla|u|^{-\beta}=-\beta k(u)$. Write the left side of \eqref{I0} as $\int P_t(w-u)|u|^{-\beta}\dd u$ and differentiate in $w$ under the integral, which is legitimate because $|\nabla P_t(v)|\le C(1+|v|)^{-m-\alpha-1}$. Then integrate by parts in $u$. There are no boundary terms: at infinity $P_t(w-u)|u|^{-\beta}|u|^{m-1}=O(|u|^{-m-1})$, and near $u=0$ the product $|u|^{-\beta}\eps^{m-1}$ on $|u|=\eps$ tends to $0$ because $\beta<m-1$. This gives $-\beta\int P_t(w-u)k(u)\dd u=\nabla_w(|w|^2+t^2)^{-\beta/2}=-\beta w(|w|^2+t^2)^{-(s+1)/2}$, which is \eqref{I1} after the substitution $u=w-v$. For \eqref{I2}, the scaling $P_t=t^{-m}P_1(\cdot/t)$ gives $\partial_tP_t(v)=-t^{-1}\operatorname{div}_v(vP_t(v))$. Differentiate \eqref{I0} in $t$ (the derivative is dominated) and integrate by parts; the boundary terms are $O(|v|^{-m})$ at infinity and vanish at $v=w$ as before. Since $\nabla_v|w-v|^{-\beta}=\beta k(w-v)$, we obtain $\frac\beta t\int P_t(v)v\cdot k(w-v)\dd v=\partial_t(|w|^2+t^2)^{-\beta/2}=-\beta t(|w|^2+t^2)^{-(s+1)/2}$, which is \eqref{I2}.
+
+\emph{Step 4: $s=1$.} Both sides of \eqref{I1} and \eqref{I2} are continuous in $s$ by dominated convergence, so the identities extend to $s=1$. Absolute convergence holds because $P_t$ is bounded, $s<m$, and $P_t(v)|v||w-v|^{-s}=O(|v|^{-2m})$ at infinity.
+\end{proof}
+
+\begin{theorem}[representation formula]\label{thm:repr}
+Let $m<d$, $L=\R^m\times\{0\}\subset\R^d$, $f\in C_c(\R^m)$ real-valued, and $\mu=f\,dH^m|_L$. Let $F(y)=\int f(z)k(z-y)\dd z\in\R^m$ be the in-plane field, so that $R^s\mu(y,0)=(F(y),0)$. Let $x=(x',x'')\in\R^m\times\R^{d-m}$ with $t=|x''|>0$ and $n=x''/t$. Then
+\begin{equation}\label{eq:repr}
+R^s\mu(x)=\Big(\int P_t(v)F(x'+v)\dd v,\ \ \frac nt\int P_t(v)\,v\cdot F(x'+v)\dd v\Big).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By definition $R^s\mu(x)=\int f(z)\,(z-x',-x'')\,(|z-x'|^2+t^2)^{-(s+1)/2}\dd z$. For the first component insert \eqref{I1} with $w=z-x'$ and exchange the integrals; Fubini's theorem applies because $\sup_w\int P_t(v)|w-v|^{-s}\dd v<\infty$. For the second component use \eqref{I2} in the form $(|w|^2+t^2)^{-(s+1)/2}=-t^{-2}\int P_t(v)v\cdot k(w-v)\dd v$, and apply Fubini's theorem again, using that $\int P_t(v)|v||w-v|^{-s}\dd v$ is bounded for $w$ in compact sets.
+\end{proof}
+
+The tangential component of $R^s\mu$ is thus the $P_t$-average of the in-plane field, and the normal component is the average of its radial part $v\cdot F(x'+v)/t$.
+
+\begin{corollary}[duality bound]\label{cor:dual}
+Let $\Theta_m(s)=\sup\{\int P_1(u)|a+bu|\dd u:\ a\in\R^m,\ b\in\R,\ |a|^2+b^2=1\}$. In the setting of Theorem~\ref{thm:repr}, $|R^s\mu(x)|\le\Theta_m(s)\sup_{\R^m}|F|$ for every $x\notin L$. If $m\ge2$ and $s\ge1$, then $\Theta_m(s)=\rho_m(s)$.
+\end{corollary}
+
+\begin{proof}
+Let $e=(a,e'')\in\R^m\times\R^{d-m}$ be a unit vector and $b=e''\cdot n$, so that $|a|^2+b^2\le1$. By \eqref{eq:repr} and the substitution $v=tu$, $e\cdot R^s\mu(x)=\int P_t(v)(a+bv/t)\cdot F(x'+v)\dd v$, so $|e\cdot R^s\mu(x)|\le\sup|F|\int P_1(u)|a+bu|\dd u$. The map $(a,b)\mapsto\int P_1|a+bu|$ is a seminorm, so its supremum over the unit ball is attained on the unit sphere. This proves the bound.
+
+Now let $m\ge2$, $s\ge1$ and $|a|^2+b^2=1$. By the Cauchy--Schwarz inequality with the weight $|u|$ and Lemma~\ref{lem:moments},
+\[
+\Big(\int P_1|a+bu|\dd u\Big)^2\le\int P_1|u|\dd u\cdot\int P_1\frac{|a+bu|^2}{|u|}\dd u=\rho_m(s)\Big(|a|^2\rho_m(s)\frac{m-s}{m-1}+b^2\rho_m(s)\Big)\le\rho_m(s)^2,
+\]
+where the cross term $2b\int P_1(u)\,a\cdot u\,|u|^{-1}\dd u$ vanishes because $P_1$ is even, and the last step uses $\frac{m-s}{m-1}\le1$. The choice $(a,b)=(0,1)$ gives $\int P_1|u|=\rho_m(s)$.
+\end{proof}
+
+\begin{proposition}[in-plane maximum principle]\label{prop:inplane}
+Let $m\ge1$ and $\max(0,m-1)\le s<m$, $s>0$. Let $f\in C_c(\R^m)$ be real-valued and $F(y)=\int f(z)k(z-y)\dd z$. Then for every unit vector $e\in\R^m$,
+\[
+\sup_{\R^m}e\cdot F\le\max\Big\{0,\ \sup_{\supp f}e\cdot F\Big\},\qquad\text{hence}\qquad\sup_{\R^m}|F|=\sup_{\supp f}|F|.
+\]
+\end{proposition}
+
+For $m-1<s<m$ this is the componentwise principle of \cite{ENV14}; the following proof uses the extension kernel instead.
+
+\begin{proof}
+The function $G=e\cdot F$ is continuous and tends to $0$ at infinity (Lemma~\ref{lem:cont} with $\beta=m$). Suppose $M:=\sup G>\max\{0,\sup_{\supp f}G\}$. Then $M$ is attained at a point $x_0\notin\supp f$; let $\delta_0=\dist(x_0,\supp f)>0$.
+
+\emph{Case $m-1<s<m$, so $1<\alpha<2$.} For $t>0$ put $W(t)=\int P_t(v)G(x_0+v)\dd v$. By \eqref{I1} and Fubini's theorem, $W(t)=\int f(z)\,e\cdot(z-x_0)\,(|z-x_0|^2+t^2)^{-(s+1)/2}\dd z$. Since $|z-x_0|\ge\delta_0$ on $\supp f$, this is a smooth even function of $t\in\R$ with value $G(x_0)=M$ at $t=0$, so $|W(t)-M|\le C_0t^2$ for $0<t\le1$. On the other hand $M-W(t)=\int P_t(v)(M-G(x_0+v))\dd v$, and $M-G(x_0+\cdot)$ is continuous, nonnegative, and not identically $0$ because $G\to0<M$ at infinity. Choose $R_1$ with $\kappa:=\int_{|v|\le R_1}(M-G(x_0+v))\dd v>0$. For $0<t\le1$ and $|v|\le R_1$ we have $P_t(v)\ge c_{m,\alpha}t^\alpha(R_1^2+1)^{-(m+\alpha)/2}$, hence $M-W(t)\ge c_1t^\alpha$ with $c_1>0$. So $c_1t^\alpha\le C_0t^2$ for all small $t>0$, which is impossible because $\alpha<2$.
+
+\emph{Case $s=m-1$, so $m\ge2$.} Here $k=\nabla\Phi$ with $\Phi(u)=\log|u|$ if $m=2$ and $\Phi(u)=-|u|^{2-m}/(m-2)$ if $m\ge3$. So $G$ is harmonic on $\Omega=\R^m\setminus\supp f$, and by the strong maximum principle $G\equiv M$ on the component $\Omega_0$ of $\Omega$ containing $x_0$. If $\Omega_0$ is unbounded, then $M=\lim_\infty G=0$, a contradiction. Otherwise $\emptyset\ne\partial\Omega_0\subset\supp f$ and $G=M$ on $\partial\Omega_0$ by continuity, again a contradiction.
+
+Finally, if $F(y)\ne0$, take $e=F(y)/|F(y)|$; then $|F(y)|=e\cdot F(y)\le\max\{0,\sup_{\supp f}e\cdot F\}\le\sup_{\supp f}|F|$.
+\end{proof}
+
+Applied with $m=d$ (the extension to $\R^{d+1}$ is only a device in the proof), Proposition~\ref{prop:inplane} gives $\Cst(d,s)=1$ for $d-1\le s<d$, for continuous densities of any sign.
+
+\begin{theorem}[upper bound in Theorem~\ref{thm:A}]\label{thm:Aupper}
+Let $2\le m<d$, $m-1\le s<m$, $L\subset\R^d$ an affine $m$-plane, $f\in C_c(L)$ real-valued and $\mu=f\,dH^m|_L$. Then $\sup_{\R^d}|R^s\mu|\le\rho_m(s)\sup_{\supp\mu}|R^s\mu|$, with strict inequality whenever $\sup_{\supp\mu}|R^s\mu|>0$.
+\end{theorem}
+
+\begin{proof}
+After a rigid motion, $L=\R^m\times\{0\}$. Note that $s\ge m-1\ge1$. Let $A=\sup_{\supp\mu}|R^s\mu|$; on $L$ the field is $(F,0)$, and Proposition~\ref{prop:inplane} gives $\sup_{\R^m}|F|=\sup_{\supp f}|F|=A$. Off $L$, Corollary~\ref{cor:dual} gives $|R^s\mu|\le\rho_m(s)A$. This proves the inequality.
+
+Suppose $A>0$. The function $|R^s\mu|$ is continuous and tends to $0$ at infinity (Lemma~\ref{lem:cont} with $\beta=m$), so its supremum is attained. On $L$ it is at most $A<\rho_m(s)A$, since $\rho_m(s)>1$. At a point $x\notin L$, let $e$ be the direction of $R^s\mu(x)$ and $(a,b)$ as in the proof of Corollary~\ref{cor:dual}. Then $|R^s\mu(x)|\le\int P_t(v)|a+bv/t|\,|F(x'+v)|\dd v$, and $|a+bv/t|>0$ for almost every $v$. If $|R^s\mu(x)|=\rho_m(s)A$, then $|F(x'+v)|=A$ for almost every $v\in\R^m$, which contradicts $F\to0$ at infinity. So the supremum is less than $\rho_m(s)A$.
+\end{proof}
+
+\begin{remark}\label{rem:planarstructure}
+For $m\ge2$, $1\le s<m$ and real $f$, Corollary~\ref{cor:dual} gives $\sup_{\R^d}|R^s\mu|\le\rho_m(s)\sup_{\R^m}|F|$ without the assumption $s\ge m-1$. So for planar measures with $f\ge0$ the problem in $\R^d$ reduces to the problem in $\R^m$ at the cost of the factor $\rho_m(s)$: the best constant over such measures on $m$-planes is at least $\Cst(m,s)$ and at most $\rho_m(s)\Cst(m,s)$.
+\end{remark}
+
+%%SECTION4%%
 
 \end{document}
