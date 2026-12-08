@@ -118,6 +118,11 @@ and must be (see §5).
 
 ## 6. Claims ledger
 
+**Coordinator's verdict (2026-12-08 12:16 PT; `AUDIT.md`):** VERIFIED (hostile audit + blind reconstruction): Theorem 5.1 (all arithmetic
+progressions; new as far as we can tell), Theorem 4.3 (the source's separated case, explicit constants), Proposition 3.1, Lemma 1.4 with
+Proposition 2.1, Theorem 6.3 (unconditional); Theorem 6.3′ unconditional by Watson §13.74 (hostile + one proof). Fixes F1–F5 in `audit_hostile.md`.
+**N187 PARTIAL.** The tags below are constructor A's original tags.
+
 Tags: [proved] (pointer; all constructor A, NOT yet audited) / [conditional on X] / [numerical] / [failed] / [to prove] / [open].
 - L1 [proved, constructor_A §1, Lemmas 1.1–1.4, Cor 1.5, Rem 1.6] A(w_0) ⟹ A ⟹ B ⟹ Nikolskii; rescaling lemma; good pairs
   pass to limits incl. confluent ones; reduction to lattice subsets; 3I∖I is necessary and no ONB is bounded on all of 3I.

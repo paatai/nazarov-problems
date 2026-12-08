@@ -1,0 +1,9 @@
+nu=0.1   max F = 0.999971401287806  1-F(x_max) = 2.8599e-5  strictly increasing on grid: True
+nu=0.5   max F = 0.999984737834145  1-F(x_max) = 1.5262e-5  strictly increasing on grid: True
+nu=1.0   max F = 0.999991459234418  1-F(x_max) = 8.5408e-6  strictly increasing on grid: True
+nu=2.0   max F = 0.999996223303007  1-F(x_max) = 3.7767e-6  strictly increasing on grid: True
+nu=7.5   max F = 0.999999532560974  1-F(x_max) = 4.6744e-7  strictly increasing on grid: True
+nu=20.0  max F = 0.999999923575667  1-F(x_max) = 7.6424e-8  strictly increasing on grid: True
+nu=64.0  max F = 0.999999992030429  1-F(x_max) = 7.9696e-9  strictly increasing on grid: True
+scipy nu=199.0: 6114 non-monotone steps (first at x=4004), 0 points with F>1 (first at x=nan); at x=4004: scipy 1-F=7.93e-09, mpmath 1-F=7.9306e-9
+scipy nu=500.0: 9057 non-monotone steps (first at x=4524), 584 points with F>1 (first at x=5.959e+04); at x=5.959e+04: scipy 1-F=-1.13e-13, mpmath 1-F=3.5216e-11

@@ -1,0 +1,56 @@
+(1) Verblunsky coefficients of the claimed density (monic Szego recursion on Gauss nodes, m=6000)
+  delta=0.0001  a=0.999999997187 mass-1=+1.11e-09  max_n<150 |alpha_n + a| = 1.37e+03
+  delta=0.001   a=0.999999718750 mass-1=+9.34e-11  max_n<150 |alpha_n + a| = 6.95e+03
+  delta=0.01    a=0.999971875132 mass-1=-5.17e-13  max_n<150 |alpha_n + a| = 1.41e+02
+  delta=0.1     a=0.997188818112 mass-1=+3.51e-13  max_n<150 |alpha_n + a| = 9.01e+00
+  delta=0.5     a=0.930507621912 mass-1=+3.58e-13  max_n<150 |alpha_n + a| = 1.43e+01
+  delta=1       a=0.731688868874 mass-1=+3.57e-13  max_n<150 |alpha_n + a| = 4.82e+00
+  delta=1.5     a=0.431176516799 mass-1=+3.58e-13  max_n<150 |alpha_n + a| = 2.47e+00
+  delta=2       a=0.070737201668 mass-1=+3.58e-13  max_n<150 |alpha_n + a| = 4.91e-11
+  delta=2.09    a=0.003296320825 mass-1=+3.58e-13  max_n<150 |alpha_n + a| = 4.75e-15
+  delta=2.094   a=0.000296326791 mass-1=+3.58e-13  max_n<150 |alpha_n + a| = 4.25e-15
+(2) Lemma 5.3 explicit formula vs Szego recursion, mpmath 50 digits, n <= 300
+  max relative |formula - recursion| = 8.6742e-39
+(3) Lemma 5.4: max |phi_n| on the closed middle third |theta-pi|<=delta/2, n < 20000 (double precision)
+  delta=1e-06   max|phi_n|=1.05919  max sqrt(1+P^2+Q^2)=1.06066  sqrt(h(a))=1.15470  max|cos kappa|=0.3333
+  delta=0.0001  max|phi_n|=1.06071  max sqrt(1+P^2+Q^2)=1.06066  sqrt(h(a))=1.15470  max|cos kappa|=0.3333
+  delta=0.001   max|phi_n|=1.06066  max sqrt(1+P^2+Q^2)=1.06066  sqrt(h(a))=1.15470  max|cos kappa|=0.3333
+  delta=0.01    max|phi_n|=1.06066  max sqrt(1+P^2+Q^2)=1.06067  sqrt(h(a))=1.15470  max|cos kappa|=0.3333
+  delta=0.05    max|phi_n|=1.06063  max sqrt(1+P^2+Q^2)=1.06079  sqrt(h(a))=1.15470  max|cos kappa|=0.3334
+  delta=0.1     max|phi_n|=1.06052  max sqrt(1+P^2+Q^2)=1.06119  sqrt(h(a))=1.15470  max|cos kappa|=0.3336
+  delta=0.3     max|phi_n|=1.05938  max sqrt(1+P^2+Q^2)=1.06542  sqrt(h(a))=1.15489  max|cos kappa|=0.3358
+  delta=0.6     max|phi_n|=1.05569  max sqrt(1+P^2+Q^2)=1.08008  sqrt(h(a))=1.15763  max|cos kappa|=0.3436
+  delta=1       max|phi_n|=1.04685  max sqrt(1+P^2+Q^2)=1.11748  sqrt(h(a))=1.17688  max|cos kappa|=0.3630
+  delta=1.4     max|phi_n|=1.03358  max sqrt(1+P^2+Q^2)=1.18183  sqrt(h(a))=1.23687  max|cos kappa|=0.3953
+  delta=1.8     max|phi_n|=1.01587  max sqrt(1+P^2+Q^2)=1.28849  sqrt(h(a))=1.36756  max|cos kappa|=0.4458
+  delta=2       max|phi_n|=1.00535  max sqrt(1+P^2+Q^2)=1.36773  sqrt(h(a))=1.46930  max|cos kappa|=0.4806
+  delta=2.09    max|phi_n|=1.00025  max sqrt(1+P^2+Q^2)=1.41189  sqrt(h(a))=1.52466  max|cos kappa|=0.4991
+  delta=2.0943  max|phi_n|=1.00001  max sqrt(1+P^2+Q^2)=1.41416  sqrt(h(a))=1.52746  max|cos kappa|=0.5000
+  global max |phi_n| on middle thirds = 1.06071; claimed bound (7/3)^(1/2) = 1.52753
+(4) Lemma 5.5: weight bounds over delta in (0, 2pi/3)
+  min_I W = 0.333333 (claimed lower bound 0.233991);  max W = 0.428048 (claimed upper bound 0.424413)
+(5) End-to-end Arnoldi in x on [-1,2], weight W (no recursion, no formula); sup over 401-point grid of I
+  delta=0.001  N=10   mass=1.0000000001 max_n sup_I|u_n|=1.0570  C_delta=1.0299 (claimed C=1.3468)
+  delta=0.001  N=50   mass=1.0000000001 max_n sup_I|u_n|=1.0606  C_delta=1.0299 (claimed C=1.3468)
+  delta=0.001  N=200  mass=1.0000000001 max_n sup_I|u_n|=1.0606  C_delta=1.0299 (claimed C=1.3468)
+  delta=0.01   N=10   mass=1.0000000000 max_n sup_I|u_n|=1.0570  C_delta=1.0299 (claimed C=1.3468)
+  delta=0.01   N=50   mass=1.0000000000 max_n sup_I|u_n|=1.0606  C_delta=1.0299 (claimed C=1.3468)
+  delta=0.01   N=200  mass=1.0000000000 max_n sup_I|u_n|=1.0606  C_delta=1.0299 (claimed C=1.3468)
+  delta=0.1    N=10   mass=1.0000000000 max_n sup_I|u_n|=1.0571  C_delta=1.0298 (claimed C=1.3468)
+  delta=0.1    N=50   mass=1.0000000000 max_n sup_I|u_n|=1.0603  C_delta=1.0298 (claimed C=1.3468)
+  delta=0.1    N=200  mass=1.0000000000 max_n sup_I|u_n|=1.0605  C_delta=1.0298 (claimed C=1.3468)
+  delta=0.5    N=10   mass=1.0000000000 max_n sup_I|u_n|=1.0568  C_delta=1.0272 (claimed C=1.3468)
+  delta=0.5    N=50   mass=1.0000000000 max_n sup_I|u_n|=1.0568  C_delta=1.0272 (claimed C=1.3468)
+  delta=0.5    N=200  mass=1.0000000000 max_n sup_I|u_n|=1.0572  C_delta=1.0272 (claimed C=1.3468)
+  delta=1      N=10   mass=1.0000000000 max_n sup_I|u_n|=1.0427  C_delta=1.0197 (claimed C=1.3468)
+  delta=1      N=50   mass=1.0000000000 max_n sup_I|u_n|=1.0467  C_delta=1.0197 (claimed C=1.3468)
+  delta=1      N=200  mass=1.0000000000 max_n sup_I|u_n|=1.0468  C_delta=1.0197 (claimed C=1.3468)
+  delta=1.5    N=10   mass=1.0000000000 max_n sup_I|u_n|=1.0295  C_delta=1.0090 (claimed C=1.3468)
+  delta=1.5    N=50   mass=1.0000000000 max_n sup_I|u_n|=1.0295  C_delta=1.0090 (claimed C=1.3468)
+  delta=1.5    N=200  mass=1.0000000000 max_n sup_I|u_n|=1.0296  C_delta=1.0090 (claimed C=1.3468)
+  delta=2      N=10   mass=1.0000000000 max_n sup_I|u_n|=1.0052  C_delta=1.0004 (claimed C=1.3468)
+  delta=2      N=50   mass=1.0000000000 max_n sup_I|u_n|=1.0054  C_delta=1.0004 (claimed C=1.3468)
+  delta=2      N=200  mass=1.0000000000 max_n sup_I|u_n|=1.0054  C_delta=1.0004 (claimed C=1.3468)
+  delta=2.09   N=10   mass=1.0000000000 max_n sup_I|u_n|=1.0002  C_delta=1.0000 (claimed C=1.3468)
+  delta=2.09   N=50   mass=1.0000000000 max_n sup_I|u_n|=1.0002  C_delta=1.0000 (claimed C=1.3468)
+  delta=2.09   N=200  mass=1.0000000000 max_n sup_I|u_n|=1.0003  C_delta=1.0000 (claimed C=1.3468)

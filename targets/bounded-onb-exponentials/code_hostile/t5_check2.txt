@@ -1,0 +1,26 @@
+(1') mpmath extraction of alpha_n, dps=400, Gauss-Legendre m=400 in phi
+  delta=0.001  mass-1=-1.94e-399 max_n<40 |alpha_n + a| = 2.46e-124
+  delta=0.01   mass-1=2.13e-401  max_n<40 |alpha_n + a| = 4.06e-202
+  delta=0.1    mass-1=-2.13e-401 max_n<40 |alpha_n + a| = 3.49e-280
+  delta=0.5    mass-1=-2.13e-401 max_n<40 |alpha_n + a| = 1.5e-326
+  delta=1.0    mass-1=1.9e-342   max_n<40 |alpha_n + a| = 3.78e-268
+  delta=1.5    mass-1=-5.55e-268 max_n<40 |alpha_n + a| = 8.89e-226
+(1'') Gram matrix of recursion polynomials phi_n (alpha = -a), n < 300, double precision, m = 8000 nodes
+  delta=0.0001  mass-1=+2.1e-13  max|G - I| (n<300) = 2.95e-06
+  delta=0.001   mass-1=+2.1e-13  max|G - I| (n<300) = 3.03e-08
+  delta=0.01    mass-1=+2.1e-13  max|G - I| (n<300) = 3.20e-10
+  delta=0.1     mass-1=+2.1e-13  max|G - I| (n<300) = 5.68e-12
+  delta=0.5     mass-1=+2.1e-13  max|G - I| (n<300) = 2.18e-13
+  delta=1       mass-1=+2.1e-13  max|G - I| (n<300) = 2.39e-13
+  delta=1.5     mass-1=+2.1e-13  max|G - I| (n<300) = 2.14e-13
+  delta=2       mass-1=+2.1e-13  max|G - I| (n<300) = 2.10e-13
+  delta=2.09    mass-1=+2.1e-13  max|G - I| (n<300) = 2.10e-13
+(4') Lemma 5.5 weight bounds, cancellation-free formulas
+  min_I W = 0.333333 at delta=2.094 (claimed lower bound 0.233991)
+  max W   = 0.4244132 at delta=1.06e-07 (claimed upper bound 4/(3pi) = 0.4244132)
+  sup_delta (delta/2pi) cot(3delta/8) = 0.4244132
+(5') Arnoldi (x variable) basis vs recursion basis on a grid of I: max_n max_x ||u_n| - |phi_n||
+  delta=0.01  N=120: 1.25e-10
+  delta=0.3   N=120: 1.34e-13
+  delta=1     N=120: 1.40e-13
+  delta=2     N=120: 1.31e-13

@@ -1,0 +1,18 @@
+(a) Prop 2.1: max_n<3000 sup_I |u_n| = 0.67094 (claimed < 0.82173)
+(b) Thm 4.3 [AP step gamma0, N=400]: max column sum |G-I| = 0.2240 (<= 0.5), sup_[-3,4] |u_k| = 1.0359 (<= 1.4142)
+(b) Thm 4.3 [random gaps in [g0, 1.3 g0], N=400]: max column sum |G-I| = 0.1822 (<= 0.5), sup_[-3,4] |u_k| = 1.0439 (<= 1.4142)
+(b) Thm 4.3 [random gaps in [g0, 3 g0], N=400]: max column sum |G-I| = 0.1428 (<= 0.5), sup_[-3,4] |u_k| = 1.0659 (<= 1.4142)
+(c) Lemma 6.2: max |quadrature - formula| = 3.01e-13;  max |X|/(2c_L(k+1)(l+1)|lam|^(-4/3)) = 0.8425 (<= 1)
+(d) n=1   r=41: max column sum at g=7n^(9/4): 0.1117;  at g=4.6n^2: 0.1548  (both must be < 0.5)
+(d) n=2   r=41: max column sum at g=7n^(9/4): 0.0826;  at g=4.6n^2: 0.1949  (both must be < 0.5)
+(d) n=4   r=41: max column sum at g=7n^(9/4): 0.0484;  at g=4.6n^2: 0.1357  (both must be < 0.5)
+(d) n=8   r=41: max column sum at g=7n^(9/4): 0.0317;  at g=4.6n^2: 0.1396  (both must be < 0.5)
+(d) n=16  r=41: max column sum at g=7n^(9/4): 0.0219;  at g=4.6n^2: 0.1228  (both must be < 0.5)
+(d) n=24  r=41: max column sum at g=7n^(9/4): 0.0214;  at g=4.6n^2: 0.1233  (both must be < 0.5)
+(d') end-to-end n=3, r=5, g=4.6n^2: lambda_min(G)=0.9323, sup_I|u| = 1.0261 (claimed <= 1.5)
+(d') end-to-end n=6, r=4, g=4.6n^2: lambda_min(G)=0.9643, sup_I|u| = 1.0404 (claimed <= 1.5)
+(d') end-to-end n=10, r=3, g=4.6n^2: lambda_min(G)=0.9707, sup_I|u| = 1.0551 (claimed <= 1.5)
+(e) (W): max (pi/2)(x^2-nu^2)^(1/2)(J^2+Y^2) = 1.000000000056 (< 1);  decreasing steps found: 15171
+(f) zeta(4/3)=3.600938, (2/3)^(4/3)=0.582387, 4 c_L zeta(4/3)(2/3)^(4/3) = 6.5913 (claimed <= 6.60), times 7^(-4/3) = 0.4922 (< 0.5)
+    (2/pi)^(1/2)(4/3)^(1/4) = 0.857383; 6.3' constant = 4.8768 (claimed 4.878); threshold (2*c)^(2/3) = 4.5650 (claimed < 4.567)
+    Thm 6.3 weight: m=0.40014, M=0.42441, (M/m)^(1/2)=1.02988, 1.5(mM)^(1/4)=0.96292
