@@ -42,3 +42,14 @@ Not yet blind-verified: Lemma 6.1, Lemma 6.2, Propositions 6.3, 6.4 (level-2 che
 Peres–Simon–Solomyak 2000; cite Orponen 2013). **N191 PARTIAL**: the fixed irrational pair remains open.
 - Launched 05:52 PT: blind reconstruction E, level 2 (E1 = Lemma 6.1, E2 = Lemma 6.2, E3 = Prop. 6.3 with k ≥ 0, E4 = Prop. 6.4 with α irrational, j₁ ≥ 1): bc-47a606d2… → `blind_reconstruction_E.md`; paper writer bc-b68b0dce… → `paper/packing-cantor-sums/`.
 
+## Blind reconstruction E, level 2 (bc-47a606d2…, `blind_reconstruction_E.md`), finished 2026-12-08 06:06 PT — recorded by the coordinator
+All four claims **VALID** with complete own proofs (statements of the key lemmas given, proofs not):
+- E1 (Lemma 6.1, exact decomposition) VALID; fix: the support statement for Γ holds only for λ ≥ 0 (fails e.g. at a = b = 1/5, λ = −3/2, ρ = 2; negative λ
+  never used); sharper remainder R < 3/(2(1−2b)) + 1/(2(1−2a)(1−2b)).
+- E2 (Lemma 6.2, corner spike) VALID, even g > 1/9; only ρ ≤ 1/4 needed.
+- E3 (Prop. 6.3, with k ≥ 0) VALID, even E(r) ≥ N(r)/32.
+- E4 (Prop. 6.4, α irrational, j₁ ≥ 1) VALID (one denominator q with very small ‖qα‖ and an arithmetic progression of step q).
+Numerics: the E1 decomposition matches exact enumeration of digit-truncated variables to machine precision (evidence only).
+**Coordinator: §6 (Lemma 6.1, Lemma 6.2, Propositions 6.3, 6.4) VERIFIED (hostile audit + blind E, level 2).** Paper: keep the fixed-pair section (with the λ ≥ 0
+fix; the better constants may be used with their proofs).
+
