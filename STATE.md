@@ -22,8 +22,8 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 
 ## Papers in progress
 - hinf-large version 2 (N140 second pass: exponent 2, C ≤ 27.1β^{−2}; real-part sharpness): writer running (bc-8dfd76fd…).
-- semi-one-sided version 2 (N134 second pass): v2 drafted (03:01 PT; 21 pp.; v1 = commit e1a545c); v2 paper audits 1 (bc-bc17d106…),
-  2 (bc-013d1c00…) running.
+- semi-one-sided version 2 (N134 second pass): v2 drafted (03:01 PT; 21 pp.; v1 = commit e1a545c); v2 audit 1 (03:24 PT): PASS WITH FIXES
+  (no error; all §9 proofs hold with the stated constants; translation in §9.3; Egidi–Veselić citation; "half the length"); v2 audit 2 running.
 - Problem-sheet sync: DONE (01:26 PT) for N047, N077, N083, N133, N134, N140, N161, N166, N167, N228; all 80 verified problems' sheets current.
 - small-order-argument (N061): SOLVED; paper FINAL.
 - burgers-continuity (N171): SOLVED; paper FINAL.

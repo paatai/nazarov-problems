@@ -76,6 +76,9 @@ def main():
             lo = x1
     ao = (lo + hi) / 2
     print(f"  optimum alpha = {mp.nstr(ao, 8)}, C = {mp.nstr(f(ao), 10)};  alpha = 0.8407: C = {mp.nstr(f('0.8407'), 10)}")
+    s_up2, C_up2 = sigma_upper(0.8407)
+    print(f"  alpha=0.8407  monotone Riemann sums: sigma <= {s_up2:.9f}, C <= {C_up2:.6f}, C/2 <= {C_up2/2:.6f}")
+    assert C_up2 < 24.19 and C_up2 / 2 < 12.091
     mp.mp.dps = 30
     m1 = mp.sqrt(mp.pi) / 2 * mp.gamma(half) / mp.gamma(1)
     print(f"  alpha = 1: m = {mp.nstr(m1, 12)} (= pi/2 = {mp.nstr(mp.pi/2, 12)})")

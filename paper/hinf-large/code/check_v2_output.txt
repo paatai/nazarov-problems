@@ -1,0 +1,44 @@
+alpha=1.0 s=1.0 M_phi=1.5708 grid=1024 lam=0.01
+  Szego r=0.9       EL=4e-09 max|g|=   5.82 ||g||^2=1.113 | (a) 0.057 | (b) rel.diff 2.1e-12, ratio 0.401 | (d) 0.371
+  Szego r=0.99      EL=1e-08 max|g|=  21.35 ||g||^2=1.299 | (a) 0.109 | (b) rel.diff 4.2e-05, ratio 0.600 | (d) 0.433
+  P+ spike w=2      EL=2e-09 max|g|=  25.07 ||g||^2=1.285 | (a) 0.139 | (b) rel.diff 3.2e-02, ratio 0.631 | (d) 0.428
+  P+ spike w=8      EL=2e-08 max|g|=  15.88 ||g||^2=1.217 | (a) 0.109 | (b) rel.diff 1.0e-02, ratio 0.550 | (d) 0.406
+  8 kernels r=0.99  EL=4e-09 max|g|=   7.74 ||g||^2=1.133 | (a) 0.065 | (b) rel.diff 4.1e-05, ratio 0.430 | (d) 0.378
+  kernel+spike      EL=1e-08 max|g|=  28.28 ||g||^2=1.297 | (a) 0.124 | (b) rel.diff 7.3e-03, ratio 0.628 | (d) 0.432
+alpha=1.0 s=1.0 M_phi=1.5708 grid=1024 lam=1e-05
+  Szego r=0.9       EL=8e-09 max|g|=   5.89 ||g||^2=1.120 | (a) 0.057 | (b) rel.diff 3.9e-11, ratio 0.403 | (d) 0.373
+  Szego r=0.99      EL=8e-10 max|g|=  22.42 ||g||^2=1.354 | (a) 0.114 | (b) rel.diff 6.8e-06, ratio 0.609 | (d) 0.451
+  P+ spike w=2      EL=6e-11 max|g|=  25.97 ||g||^2=1.359 | (a) 0.149 | (b) rel.diff 5.0e-02, ratio 0.642 | (d) 0.453
+  P+ spike w=8      EL=4e-09 max|g|=  16.24 ||g||^2=1.244 | (a) 0.112 | (b) rel.diff 1.1e-02, ratio 0.554 | (d) 0.415
+  8 kernels r=0.99  EL=4e-09 max|g|=   7.66 ||g||^2=1.139 | (a) 0.064 | (b) rel.diff 6.6e-05, ratio 0.429 | (d) 0.380
+  kernel+spike      EL=4e-09 max|g|=  29.57 ||g||^2=1.354 | (a) 0.129 | (b) rel.diff 1.4e-02, ratio 0.631 | (d) 0.451
+alpha=0.75 s=1.0 M_phi=2.6221 grid=1024 lam=0.01
+  Szego r=0.9       EL=5e-09 max|g|=   5.47 ||g||^2=1.070 | (a) 0.025 | (b) rel.diff 3.5e-11, ratio 0.202 | (c) 0.040
+  Szego r=0.99      EL=4e-09 max|g|=  20.19 ||g||^2=1.217 | (a) 0.062 | (b) rel.diff 6.3e-05, ratio 0.379 | (c) 0.026
+  P+ spike w=2      EL=2e-10 max|g|=  24.17 ||g||^2=1.217 | (a) 0.088 | (b) rel.diff 1.9e-02, ratio 0.434 | (c) 0.020
+  P+ spike w=8      EL=1e-08 max|g|=  15.36 ||g||^2=1.156 | (a) 0.060 | (b) rel.diff 1.2e-02, ratio 0.344 | (c) 0.026
+  8 kernels r=0.99  EL=5e-09 max|g|=   7.22 ||g||^2=1.078 | (a) 0.030 | (b) rel.diff 2.7e-05, ratio 0.224 | (c) 0.037
+  kernel+spike      EL=6e-09 max|g|=  27.18 ||g||^2=1.234 | (a) 0.078 | (b) rel.diff 3.7e-03, ratio 0.428 | (c) 0.021
+alpha=0.75 s=1.0 M_phi=2.6221 grid=1024 lam=1e-05
+  Szego r=0.9       EL=5e-09 max|g|=   5.51 ||g||^2=1.073 | (a) 0.025 | (b) rel.diff 1.4e-12, ratio 0.203 | (c) 0.040
+  Szego r=0.99      EL=1e-08 max|g|=  20.79 ||g||^2=1.244 | (a) 0.064 | (b) rel.diff 4.8e-05, ratio 0.384 | (c) 0.026
+  P+ spike w=2      EL=1e-10 max|g|=  24.65 ||g||^2=1.252 | (a) 0.092 | (b) rel.diff 2.5e-02, ratio 0.440 | (c) 0.020
+  P+ spike w=8      EL=1e-08 max|g|=  15.60 ||g||^2=1.170 | (a) 0.061 | (b) rel.diff 1.2e-02, ratio 0.346 | (c) 0.026
+  8 kernels r=0.99  EL=3e-09 max|g|=   6.68 ||g||^2=1.086 | (a) 0.029 | (b) rel.diff 1.3e-05, ratio 0.221 | (c) 0.038
+  kernel+spike      EL=8e-09 max|g|=  28.02 ||g||^2=1.267 | (a) 0.080 | (b) rel.diff 6.6e-03, ratio 0.433 | (c) 0.022
+alpha=0.75 s=5.16479299 M_phi=13.5424 grid=1024 lam=0.01
+  Szego r=0.9       EL=3e-11 max|g|=   4.52 ||g||^2=1.001 | (a) 0.002 | (b) rel.diff 1.7e-13, ratio 0.025 | (c) 0.054
+  Szego r=0.99      EL=2e-09 max|g|=  16.55 ||g||^2=1.033 | (a) 0.014 | (b) rel.diff 1.0e-04, ratio 0.118 | (c) 0.045
+  P+ spike w=2      EL=7e-12 max|g|=  21.50 ||g||^2=1.056 | (a) 0.031 | (b) rel.diff 1.7e-02, ratio 0.190 | (c) 0.038
+  P+ spike w=8      EL=2e-09 max|g|=  13.34 ||g||^2=1.020 | (a) 0.012 | (b) rel.diff 1.3e-02, ratio 0.103 | (c) 0.046
+  8 kernels r=0.99  EL=4e-09 max|g|=   5.70 ||g||^2=1.002 | (a) 0.003 | (b) rel.diff 3.1e-04, ratio 0.032 | (c) 0.053
+  kernel+spike      EL=7e-10 max|g|=  23.66 ||g||^2=1.060 | (a) 0.024 | (b) rel.diff 1.4e-02, ratio 0.176 | (c) 0.040
+alpha=0.75 s=5.16479299 M_phi=13.5424 grid=1024 lam=1e-05
+  Szego r=0.9       EL=1e-09 max|g|=   4.52 ||g||^2=1.001 | (a) 0.002 | (b) rel.diff 1.6e-11, ratio 0.025 | (c) 0.054
+  Szego r=0.99      EL=2e-09 max|g|=  16.61 ||g||^2=1.034 | (a) 0.014 | (b) rel.diff 1.1e-04, ratio 0.119 | (c) 0.045
+  P+ spike w=2      EL=2e-10 max|g|=  21.55 ||g||^2=1.059 | (a) 0.031 | (b) rel.diff 1.8e-02, ratio 0.190 | (c) 0.038
+  P+ spike w=8      EL=8e-12 max|g|=  13.38 ||g||^2=1.020 | (a) 0.012 | (b) rel.diff 1.3e-02, ratio 0.104 | (c) 0.046
+  8 kernels r=0.99  EL=3e-08 max|g|=   5.48 ||g||^2=1.002 | (a) 0.003 | (b) rel.diff 2.7e-04, ratio 0.031 | (c) 0.053
+  kernel+spike      EL=7e-09 max|g|=  23.81 ||g||^2=1.063 | (a) 0.024 | (b) rel.diff 1.5e-02, ratio 0.177 | (c) 0.040
+worst: (a) 0.149; (b) relative identity defect 5.0e-02, ratio to 2M^2||f||^2 0.642; (c) 0.054; (d) 0.453  (each ratio <= 1 predicted)
+DONE

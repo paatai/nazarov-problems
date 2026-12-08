@@ -1,0 +1,51 @@
+PASS Lemma 9.1: atoms in [0, l/2]
+PASS Lemma 9.1: ||mu|| <= 1
+PASS Lemma 9.1: mu_hat(k_j) = 0  max |mu_hat(k_j)| = 5.46e-14
+PASS Lemma 9.1: |mu_hat(N)| >= (l/e)^n  min ratio |mu_hat(N)|/(l/e)^n over 400 trials = 2.7183
+  dense head m_j=1..n, ratio |mu_hat(N)|/(l/e)^n: l=1.00 n= 1 ratio=2.718; l=1.00 n= 2 ratio=5.225; l=1.00 n= 4 ratio=13.650; l=1.00 n= 8 ratio=65.870; l=1.00 n=16 ratio=1084.730; l=1.00 n=32 ratio=208002.495; l=0.25 n= 1 ratio=4.161; l=0.25 n= 2 ratio=8.826; l=0.25 n= 4 ratio=29.691; l=0.25 n= 8 ratio=244.575; l=0.25 n=16 ratio=11909.265; l=0.25 n=32 ratio=20115413.144
+PASS optimizer sanity (n=0, half circle): L <= exact two-constants extremal  rho=1e-01 L=4.3937e-01 exact=4.4609e-01; rho=1e-03 L=3.8976e-02 exact=4.4721e-02; rho=1e-06 L=8.0918e-04 exact=1.4142e-03; rho=1e-10 L=2.6581e-06 exact=1.4142e-05
+Theorem E(i), arcs: lower bound L for sup|h^(N)| (polynomial h, tail length 36) vs bound B=sqrt2 (e/l)^n rho^(l/2)
+  l=0.50 lacunary n=0: rho=1e-01 L=4.39e-01 B=7.95e-01; rho=1e-03 L=3.90e-02 B=2.51e-01; rho=1e-06 L=8.09e-04 B=4.47e-02; rho=1e-10 L=2.66e-06 B=4.47e-03
+  l=0.50 lacunary n=1: rho=1e-01 L=5.01e-01 B=4.32e+00; rho=1e-03 L=8.94e-02 B=1.37e+00; rho=1e-06 L=3.53e-03 B=2.43e-01; rho=1e-10 L=1.97e-05 B=2.43e-02
+  l=0.50 lacunary n=2: rho=1e-01 L=5.25e-01 B=2.35e+01; rho=1e-03 L=1.33e-01 B=7.43e+00; rho=1e-06 L=8.39e-03 B=1.32e+00; rho=1e-10 L=7.69e-05 B=1.32e-01
+  l=0.50 lacunary n=3: rho=1e-01 L=5.33e-01 B=1.28e+02; rho=1e-03 L=1.33e-01 B=4.04e+01; rho=1e-06 L=1.04e-02 B=7.19e+00; rho=1e-10 L=1.36e-04 B=7.19e-01
+  l=0.50 lacunary n=4: rho=1e-01 L=5.35e-01 B=6.95e+02; rho=1e-03 L=1.34e-01 B=2.20e+02; rho=1e-06 L=1.06e-02 B=3.91e+01; rho=1e-10 L=1.39e-04 B=3.91e+00
+  l=0.50 dense    n=0: rho=1e-01 L=4.39e-01 B=7.95e-01; rho=1e-03 L=3.90e-02 B=2.51e-01; rho=1e-06 L=8.09e-04 B=4.47e-02; rho=1e-10 L=2.66e-06 B=4.47e-03
+  l=0.50 dense    n=1: rho=1e-01 L=7.08e-01 B=4.32e+00; rho=1e-03 L=1.74e-01 B=1.37e+00; rho=1e-06 L=7.14e-03 B=2.43e-01; rho=1e-10 L=4.07e-05 B=2.43e-02
+  l=0.50 dense    n=2: rho=1e-01 L=7.41e-01 B=2.35e+01; rho=1e-03 L=4.02e-01 B=7.43e+00; rho=1e-06 L=3.30e-02 B=1.32e+00; rho=1e-10 L=3.17e-04 B=1.32e-01
+  l=0.50 dense    n=3: rho=1e-01 L=7.47e-01 B=1.28e+02; rho=1e-03 L=5.90e-01 B=4.04e+01; rho=1e-06 L=1.01e-01 B=7.19e+00; rho=1e-10 L=1.59e-03 B=7.19e-01
+  l=0.50 dense    n=4: rho=1e-01 L=7.56e-01 B=6.95e+02; rho=1e-03 L=6.13e-01 B=2.20e+02; rho=1e-06 L=2.28e-01 B=3.91e+01; rho=1e-10 L=6.58e-03 B=3.91e+00
+  l=0.25 lacunary n=0: rho=1e-01 L=7.36e-01 B=1.06e+00; rho=1e-03 L=2.11e-01 B=5.96e-01; rho=1e-06 L=2.61e-02 B=2.51e-01; rho=1e-10 L=1.16e-03 B=7.95e-02
+  l=0.25 lacunary n=1: rho=1e-01 L=8.54e-01 B=1.15e+01; rho=1e-03 L=4.80e-01 B=6.48e+00; rho=1e-06 L=1.06e-01 B=2.73e+00; rho=1e-10 L=7.49e-03 B=8.65e-01
+  l=0.25 lacunary n=2: rho=1e-01 L=8.56e-01 B=1.25e+02; rho=1e-03 L=6.77e-01 B=7.05e+01; rho=1e-06 L=2.34e-01 B=2.97e+01; rho=1e-10 L=2.65e-02 B=9.40e+00
+  l=0.25 lacunary n=3: rho=1e-01 L=8.56e-01 B=1.36e+03; rho=1e-03 L=7.38e-01 B=7.67e+02; rho=1e-06 L=3.41e-01 B=3.23e+02; rho=1e-10 L=5.26e-02 B=1.02e+02
+  l=0.25 lacunary n=4: rho=1e-01 L=8.56e-01 B=1.48e+04; rho=1e-03 L=7.39e-01 B=8.34e+03; rho=1e-06 L=3.72e-01 B=3.52e+03; rho=1e-10 L=7.25e-02 B=1.11e+03
+  l=0.25 dense    n=0: rho=1e-01 L=7.36e-01 B=1.06e+00; rho=1e-03 L=2.11e-01 B=5.96e-01; rho=1e-06 L=2.61e-02 B=2.51e-01; rho=1e-10 L=1.16e-03 B=7.95e-02
+  l=0.25 dense    n=1: rho=1e-01 L=8.79e-01 B=1.15e+01; rho=1e-03 L=6.56e-01 B=6.48e+00; rho=1e-06 L=1.76e-01 B=2.73e+00; rho=1e-10 L=1.36e-02 B=8.65e-01
+  l=0.25 dense    n=2: rho=1e-01 L=8.96e-01 B=1.25e+02; rho=1e-03 L=7.57e-01 B=7.05e+01; rho=1e-06 L=4.92e-01 B=2.97e+01; rho=1e-10 L=7.55e-02 B=9.40e+00
+  l=0.25 dense    n=3: rho=1e-01 L=8.97e-01 B=1.36e+03; rho=1e-03 L=7.97e-01 B=7.67e+02; rho=1e-06 L=6.95e-01 B=3.23e+02; rho=1e-10 L=2.44e-01 B=1.02e+02
+  l=0.25 dense    n=4: rho=1e-01 L=8.99e-01 B=1.48e+04; rho=1e-03 L=8.00e-01 B=8.34e+03; rho=1e-06 L=6.96e-01 B=3.52e+03; rho=1e-10 L=4.88e-01 B=1.11e+03
+PASS Theorem E(i): numerical lower bounds never exceed the bound  max L/B = 6.937e-01
+Theorem E(ii), combs A_{M,alpha}: lower bound L vs B=sqrt2 (2e)^n rho^(1/4), lacunary head N-2^j, rho=1e-4
+  n=1 B=7.688e-01: M=1 L=3.107e-02; M=2 L=4.476e-02; M=3 L=2.727e-03; M=5 L=6.883e-04
+  n=2 B=4.180e+00: M=1 L=5.477e-02; M=2 L=1.430e-01; M=3 L=2.727e-03; M=5 L=6.883e-04
+  n=3 B=2.272e+01: M=1 L=5.600e-02; M=2 L=2.587e-01; M=3 L=2.727e-03; M=5 L=6.883e-04
+PASS Theorem E(ii): numerical lower bounds never exceed the bound  max L/B = 5.822e-02
+PASS Theorem F: complement of image of omega*E contains an arc of length >= 1/(2q)  min over 20000 trials of (largest gap)*(2q) = 1.008075
+PASS Prop 9.5: closed form of K equals its definition  max err 1.1e-15
+PASS Prop 9.5: int K = 1  int K = 1.0000000000
+PASS Prop 9.5: ||K||_2^2 = 2/pi^2  0.2026423673 vs 0.2026423673
+PASS Prop 9.5: int x^2/sinh^2 = pi^2/6, int x^2/cosh^2 = pi^2/12  1.6449340668 0.8224670334
+PASS Prop 9.5: circle averages 2/pi and -log 2
+  constant of the consequence with R=c*b: c=32/pi^2 gives 51.8764 (=512/pi^2=51.8764); optimal c=1.8238 (18/pi^2=1.8238) gives 43.7708 (432/pi^2=43.7708)
+PASS Prop 9.5: inequality holds for modulated bumps (288 cases)  min(rhs - lhs) = 1.688; delta range [2.5e-08, 4.8e-03]
+PASS weights: Re(1+e^{it})^2 = 2 cos t (1+cos t)
+PASS weights: min_{|w|<=1/2} Re(1+w)^2 = 1/4  sampled min 0.250015
+PASS weights: Re W >= -log(1/rho) on T and Re W >= 0 off the half circle
+  128 log(2e) = 216.723 ; 512/pi^2 = 51.876 ; 192 log2 + 384 log384 = 2418.1 ; kappa_EV = 2 log2 72 = 12.340 ; 24 pi (1+kappa_EV) = 1005.8
+PASS constants: 128 log(2e) ~ 216.7 and 512/pi^2 ~ 51.9
+PASS constants: Theorem F threshold for q=1 equals 128 q log(2eq)  216.72
+PASS constants: Theorem F threshold for q=2 equals 128 q log(2eq)  610.89
+PASS constants: Theorem F threshold for q=3 equals 128 q log(2eq)  1072.04
+PASS constants: Theorem F threshold for q=10 equals 128 q log(2eq)  5114.54
+SUMMARY: 0 failures

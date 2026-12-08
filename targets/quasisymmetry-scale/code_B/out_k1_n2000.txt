@@ -1,0 +1,6 @@
+k=1 n=2000 A=1.5 rho=3.8: truncation N=1278 (tail < 1e-15), largest term ~1e39.4, prec=344 bits; tail check |p_n| rho^n = 3.4e-101
+  c=3.000: max u off strips = -0.7912 | max |u - background| off strips = 0.0611 | frac(u>0) = 0.1683 | frac(strips) = 0.5089 | max radius 5.5e-62, uncertified signs 0/4608 (off strips 0/1508)
+  c=3.600: max u off strips = -0.2244 | max |u - background| off strips = 0.0746 | frac(u>0) = 0.1751 | frac(strips) = 0.5089 | max radius 5.3e-62, uncertified signs 0/4608 (off strips 0/1508)
+  c=3.800: max u off strips = -0.0682 | max |u - background| off strips = 0.0791 | frac(u>0) = 0.1747 | frac(strips) = 0.5089 | max radius 5.3e-62, uncertified signs 0/4608 (off strips 0/1508)
+  c=3.900: max u off strips = +0.0028 | max |u - background| off strips = 0.0812 | frac(u>0) = 0.1798 | frac(strips) = 0.5089 | max radius 5.3e-62, uncertified signs 0/4608 (off strips 0/1508)
+  c=4.100: max u off strips = +0.2591 | max |u - background| off strips = 0.0865 | frac(u>0) = 0.2912 | frac(strips) = 0.5089 | max radius 5.6e-62, uncertified signs 0/4608 (off strips 0/1508)

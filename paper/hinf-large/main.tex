@@ -41,7 +41,7 @@
 \keywords{Coefficient problem, large spaces, Bessel systems, Hardy spaces, bounded analytic functions, disc algebra, outer functions, plank problem}
 
 \begin{abstract}
-Let $\{\psi_j\}$ be functions in the Hardy space $H^2(\D)$ that satisfy the Bessel inequality $\|\sum_jc_j\psi_j\|_2\le(\sum_jc_j^2)^{1/2}$ for real coefficients $c_j$, and suppose that $\|\psi_j\|_*\ge\beta>0$ for all $j$, where $\|\psi\|_*$ is the norm of the functional $f\mapsto(f,\psi)$ on $H^\infty(\D)$; this lower bound is a necessary condition. In his paper on the Bang solution of the coefficient problem, Nazarov remarked that it was not known whether $H^\infty(\D)$ is large in $H^2(\D)$, that is, whether for every sequence of positive numbers $a_j$ with $\sum_ja_j^2=1$ there is $F\in H^\infty(\D)$ with $|(F,\psi_j)|\ge a_j$ for every $j$. We answer this question affirmatively: $F$ can be chosen with $\|F\|_\infty\le143\beta^{-4}$. The disc algebra is large as well, with the same bound, and without any lower bound on $\|\psi_j\|_*$ there is $F$ with $\|F\|_\infty\le\pi/2$ and $|(F,\psi_j)|\ge a_j\|\psi_j\|_*^4/91$ for every $j$. The proof applies Nazarov's smooth convex functional not to the sums $\sum_j\pm a_j\psi_j$ themselves but to their corrections by anti-analytic functions obtained from a regularized partial minimization, so that the gradient stays bounded and becomes analytic in the limit as the regularization is removed, and it bounds the second-order term from below by testing it against bounded analytic functions built from outer functions. We also obtain solutions in BMOA, and in $H^p$ with constants that depend on $p$, with bounds of order $\beta^{-2}$, and we show that the best constant is at least $1.144\,\beta^{-1}$. Thus Nazarov's question is answered; the order of growth of the best constant as $\beta\to0$, which lies between $\beta^{-1}$ and $\beta^{-4}$, remains open.
+Let $\{\psi_j\}$ be functions in the Hardy space $H^2(\D)$ that satisfy the Bessel inequality $\|\sum_jc_j\psi_j\|_2\le(\sum_jc_j^2)^{1/2}$ for real coefficients $c_j$, and suppose that $\|\psi_j\|_*\ge\beta>0$ for all $j$, where $\|\psi\|_*$ is the norm of the functional $f\mapsto(f,\psi)$ on $H^\infty(\D)$; this lower bound is a necessary condition. In his paper on the Bang solution of the coefficient problem, Nazarov remarked that it was not known whether $H^\infty(\D)$ is large in $H^2(\D)$, that is, whether for every sequence of positive numbers $a_j$ with $\sum_ja_j^2=1$ there is $F\in H^\infty(\D)$ with $|(F,\psi_j)|\ge a_j$ for every $j$. We answer this question affirmatively. A first argument gives $F$ with $\|F\|_\infty\le143\beta^{-4}$; a refinement gives $\|F\|_\infty\le27.09\,\beta^{-2}$, and a variant of it gives $\|F\|_\infty\le\pi\sqrt6\,\beta^{-2}<7.70\,\beta^{-2}$. The disc algebra is large as well, with bounds of the same orders, and without any lower bound on $\|\psi_j\|_*$ there is $F$ with $\|F\|_\infty\le\pi\sqrt6/2$ and $|(F,\psi_j)|\ge a_j\|\psi_j\|_*^2/2$ for every $j$. The proofs apply Nazarov's smooth convex functional not to the sums $\sum_j\pm a_j\psi_j$ themselves but to their corrections by anti-analytic functions obtained from a regularized partial minimization, so that the gradient stays bounded and becomes analytic in the limit as the regularization is removed, and they bound the second-order term from below by testing it against bounded analytic functions. For the order $\beta^{-2}$ we also test the first-order condition of the partial minimization against bounded analytic functions; this bounds the minimizers in weak $L^2$ and in $L^2$, uniformly in the regularization. We show that the best constant is at least $1.144\,\beta^{-1}$, and that for the conclusion $|\Re(F,\psi_j)|\ge a_j$, which all our proofs give, the order $\beta^{-2}$ is optimal. The order of growth of the best constant as $\beta\to0$ lies between $\beta^{-1}$ and $\beta^{-2}$ and remains open.
 \end{abstract}
 
 \maketitle
@@ -138,7 +138,7 @@ Under the hypotheses of Theorem~\ref{thm:main}, for every family $(a_j)$ of posi
 so that $F\in\mathrm{BMOA}$, and $\|F\|_{H^p}\le\pi\beta^{-2}/\sin(\pi/p)\le\frac p2\pi\beta^{-2}$ for every $p\in[2,\infty)$.
 \end{proposition}
 
-The $H^p$ bounds in Proposition~\ref{prop:weak} are not uniform in $p$. A bound uniform in $p$, even for solutions that depend on $p$, would give a bound for solutions in $H^\infty$ (Remark~\ref{rem:puniform}); in particular we do not prove that $3\pi\beta^{-2}$ is an admissible constant in Theorem~\ref{thm:main}.
+The $H^p$ bounds in Proposition~\ref{prop:weak} are not uniform in $p$. A bound uniform in $p$, even for solutions that depend on $p$, would give a bound for solutions in $H^\infty$ (Remark~\ref{rem:puniform}); in particular, Proposition~\ref{prop:weak} does not show that $3\pi\beta^{-2}$ is an admissible constant in Theorem~\ref{thm:main}. Theorem~\ref{thm:pisix} below gives the smaller constant $\pi\sqrt6\,\beta^{-2}$ by a different argument.
 
 For $0<\beta\le1$ let $C_*(\beta)$ be the infimum of the constants $C$ such that the conclusion of Theorem~\ref{thm:main} holds with $\|F\|_\infty\le C$ for every countable $J$, every system satisfying $(B_\R)$ and $(N_\beta)$, and every admissible $(a_j)$. By Theorem~\ref{thm:main}, $C_*(\beta)\le\frac\pi2K_0\beta^{-4}$.
 
@@ -150,16 +150,62 @@ For $0<\beta\le1$ let $C_*(\beta)$ be the infimum of the constants $C$ such that
 \end{enumerate}
 \end{proposition}
 
-So $1.144\,\beta^{-1}<C_*(\beta)<143\,\beta^{-4}$, and by (c) a lower bound of a better order than $\beta^{-1}$ would require systems that are not contained in a fixed finite-dimensional space of polynomials.
+So $1.144\,\beta^{-1}<C_*(\beta)<143\,\beta^{-4}$; Subsection~\ref{ssec:exp2intro} improves the upper bound to the order $\beta^{-2}$. By (c), a lower bound of a better order than $\beta^{-1}$ would require systems that are not contained in a fixed finite-dimensional space of polynomials.
 
-\emph{Scope.} Theorem~\ref{thm:main} answers Nazarov's question about $H^\infty$ affirmatively, with a uniform constant. The order of growth of $C_*(\beta)$ as $\beta\to0$ is open; we only know that it lies between $\beta^{-1}$ and $\beta^{-4}$ (Section~\ref{sec:open}). Nazarov's question about $U(\T)$ in the same passage is not addressed here.
+\subsection{Exponent 2}\label{ssec:exp2intro}
+Let $C_*^{\Re}(\beta)$ be defined as $C_*(\beta)$, but with $|\Re\ip F{\psi_j}|\ge a_j$ in place of $|\ip F{\psi_j}|\ge a_j$. Then $C_*(\beta)\le C_*^{\Re}(\beta)$, and the proof of Theorem~\ref{thm:main} gives $C_*^{\Re}(\beta)\le\frac\pi2K_0\beta^{-4}$. By testing the first-order condition of the partial minimization against analytic functions, we obtain bounds for the minimizers in weak $L^2$ and in $L^2$ (Lemma~\ref{lem:apriori}), and with them Nazarov's order $\beta^{-2}$.
+
+\begin{theorem}\label{thm:exp2}
+Let $J$ be a countable set and let $\psi_j\in H^2$, $j\in J$, satisfy $(B_\R)$.
+\begin{enumerate}
+\item[(a)] For every family $(a_j)$ of nonnegative numbers with $\sum_ja_j^2\le1$ there is $F\in H^\infty$ with
+\[
+\|F\|_\infty\le13.543\qquad\text{and}\qquad|\Re\ip F{\psi_j}|\ge\tfrac12a_j\nst{\psi_j}^2\quad\text{for every }j\in J.
+\]
+\item[(b)] If $0<\beta\le1$ and $(N_\beta)$ holds, then for every family $(a_j)$ of positive numbers with $\sum_ja_j^2=1$ there is $F$ in the disc algebra $A$ with
+\[
+\|F\|_\infty\le27.09\,\beta^{-2}\qquad\text{and}\qquad|\Re\ip F{\psi_j}|\ge a_j\quad\text{for every }j\in J.
+\]
+\end{enumerate}
+In particular, $C_*(\beta)\le C_*^{\Re}(\beta)\le27.09\,\beta^{-2}$. The constants $13.543$ and $27.09$ can be replaced by $12.091$ and $24.19$.
+\end{theorem}
+
+The constants are values of explicit one-dimensional integrals (Section~\ref{sec:exp2}). A variant of the argument, which uses an $L^2$ bound for the minimizers, gives smaller constants.
+
+\begin{theorem}\label{thm:pisix}
+In Theorem~\ref{thm:exp2}(a) the bound $13.543$ can be replaced by $\pi\sqrt6/2<3.848$. In Theorem~\ref{thm:exp2}(b) the bound $27.09\,\beta^{-2}$ can be replaced by $7.70\,\beta^{-2}$, and by $\pi\sqrt6\,\beta^{-2}$ if $F$ is only required to lie in $H^\infty$. In particular, $C_*(\beta)\le C_*^{\Re}(\beta)\le\pi\sqrt6\,\beta^{-2}<7.70\,\beta^{-2}$.
+\end{theorem}
+
+For the real-part form the order $\beta^{-2}$ is optimal.
+
+\begin{proposition}\label{prop:relower}
+For $0<\beta\le\sqrt3/2$,
+\[
+C_*^{\Re}(\beta)\ge\frac3{\sqrt2\,\pi}\beta^{-2}-\frac{\sqrt2}\pi>0.675\,\beta^{-2}-0.451.
+\]
+More precisely, for $n=\lfloor3/(2\beta^2)\rfloor$ the system of Proposition~\ref{prop:lower}(b) satisfies $(B_\R)$ and $(N_\beta)$, and for $a_j=n^{-1/2}$ every $F\in H^\infty$ with $|\Re\ip F{\psi_j}|\ge a_j$ for $1\le j\le n$ satisfies $\|F\|_\infty\ge\sqrt2\,n/\pi$.
+\end{proposition}
+
+Thus $C_*^{\Re}(\beta)$ is of exact order $\beta^{-2}$, and
+\[
+1.144\,\beta^{-1}<C_*(\beta)\le C_*^{\Re}(\beta)\le\pi\sqrt6\,\beta^{-2}\qquad(0<\beta\le1).
+\]
+For the modulus form the order of growth is open; it lies between $\beta^{-1}$ and $\beta^{-2}$. All our proofs give the real-part form, so by Proposition~\ref{prop:relower} an order better than $\beta^{-2}$ for $C_*(\beta)$ would require a different argument. We keep Theorem~\ref{thm:main} and its proof, which is simpler and uses only $I(f+k)\le\frac12$ as information about the minimizers.
+
+\emph{Scope.} Theorem~\ref{thm:main} answers Nazarov's question about $H^\infty$ affirmatively, with a uniform constant, and Theorem~\ref{thm:exp2} gives a uniform constant of order $\beta^{-2}$, the order of Nazarov's theorem for real $L^\infty$. The order of growth of $C_*(\beta)$ as $\beta\to0$ is open; we only know that it lies between $\beta^{-1}$ and $\beta^{-2}$ (Section~\ref{sec:open}). Nazarov's question about $U(\T)$ in the same passage is not addressed here.
 
 \subsection{The method}
 Nazarov's proof for $L^\infty$ maximizes $\int_T\Phi(f)\,d\mu$ over the sums $f_\eps=\sum_j\eps_ja_j\psi_j$, $\eps_j=\pm1$, where $\Phi$ is even and $\Phi''(x)=(1+x^2)^{-1}$; for the maximizing $f$, comparison with the sum in which one sign is flipped shows that $F=A\,\Phi'(f)$ is a solution for a suitable constant $A$, and $|\Phi'|<\pi/2$. For $H^\infty$ the gradient is bounded but not analytic, and its Riesz projection is not bounded in general. We use the radial function $\Phi(z)=\varphi(|z|)$ on $\C$, $\varphi'=\arctan$, and replace the functional $I(f)=\int_\T\Phi(f)\,dm$ by its partial minimization over the anti-analytic part,
 \[
 \Psi_\lambda(f)=\min_{k\in\Kb}\Bigl(I(f+k)+\frac\lambda2\|k\|_2^2\Bigr),\qquad \lambda>0,
 \]
-where $\Kb=L^2\ominus H^2$. The first-order condition for the minimizer $k$ says that $\nabla\Phi(f+k)+\lambda k$ is analytic, so the gradient $G=\nabla\Phi(f+k)$, which is bounded by $\pi/2$, has an anti-analytic part of norm at most $\sqrt\lambda$, and its weak limits as $\lambda\to0$ lie in the ball of radius $\pi/2$ of $H^\infty$. An exact identity splits $\Psi_\lambda(f)-\Psi_\lambda(f')$ into a first-order term, which involves only the analytic part of $G$, and a Bregman term. The Bregman term contains the unknown difference of the two anti-analytic corrections, and we remove it by testing against bounded analytic functions $\tau$, which are orthogonal to $\Kb$. The test function is $\tau=\nu_\psi O$, where $\nu_\psi$ is a norming function of $\psi=\psi_j$ in the unit ball of $H^\infty$ and $O$ is the outer function with $|O|=\min(1,R/V)$, which cuts off the large values $V$ of the minimizers. The minimizers are controlled only in an $L^1$-type norm, through $I(f+k)\le\frac12$, so we take the cutoff height $R\asymp\beta^{-2}$ (by Remark~\ref{rem:limits}, with only this information the test-function bound cannot be improved by more than a logarithm); this costs a factor $\beta^{-2}$ and is the source of the exponent $4$ instead of Nazarov's $2$. For the disc algebra we use Nazarov's multi-scale argument for $C(T)$ \cite[Part~3, lines 639--709]{Na}, with dilations $F(rz)$ as the scales.
+where $\Kb=L^2\ominus H^2$. The first-order condition for the minimizer $k$ says that $\nabla\Phi(f+k)+\lambda k$ is analytic, so the gradient $G=\nabla\Phi(f+k)$, which is bounded by $\pi/2$, has an anti-analytic part of norm at most $\sqrt\lambda$, and its weak limits as $\lambda\to0$ lie in the ball of radius $\pi/2$ of $H^\infty$. An exact identity splits $\Psi_\lambda(f)-\Psi_\lambda(f')$ into a first-order term, which involves only the analytic part of $G$, and a Bregman term. The Bregman term contains the unknown difference of the two anti-analytic corrections, and we remove it by testing against bounded analytic functions $\tau$, which are orthogonal to $\Kb$. The test function is $\tau=\nu_\psi O$, where $\nu_\psi$ is a norming function of $\psi=\psi_j$ in the unit ball of $H^\infty$ and $O$ is the outer function with $|O|=\min(1,R/V)$, which cuts off the large values $V$ of the minimizers. In the proof of Theorem~\ref{thm:main} the minimizers are controlled only in an $L^1$-type norm, through $I(f+k)\le\frac12$, so we take the cutoff height $R\asymp\beta^{-2}$ (by Remark~\ref{rem:limits}, with only this information the test-function bound cannot be improved by more than a logarithm); this costs a factor $\beta^{-2}$ and is the source of the exponent $4$ in Theorem~\ref{thm:main}. For the disc algebra we use Nazarov's multi-scale argument for $C(T)$ \cite[Part~3, lines 639--709]{Na}, with dilations $F(rz)$ as the scales.
+
+For Theorems~\ref{thm:exp2} and~\ref{thm:pisix} we test the first-order condition itself against analytic functions. Since the minimizer $k$ is orthogonal to $F_\lambda w$ for every $w\in H^\infty$, where $F_\lambda=G+\lambda k$, we get the identity
+\[
+\int_\T v\,\bar w\,dm+\lambda\int_\T|k|^2\,\bar w\,dm=\ip f{Gw},\qquad v=g\bar G\ge0,\quad g=f+k
+\]
+(Lemma~\ref{lem:EL}). With $w=O-1$, where $O$ is the outer function with $|O|=\min(1,R/|g|)$, it gives a weak-$L^2$ bound for the minimizers, and with $w=z^n$ it gives $\int_\T v^2\,dm\le2(\sup|G|)^2\|f\|_2^2$ and hence an $L^2$ bound (Lemma~\ref{lem:apriori} and Corollaries~\ref{cor:L2crude} and~\ref{cor:L2}). With the $L^2$ bound, the norming function $\nu_\psi$ itself serves as test function for the Bregman term, and no cutoff is needed (Theorem~\ref{thm:pisix}). For Theorem~\ref{thm:exp2} we combine the weak-$L^2$ bound with the functionals $\Phi_{\alpha,s}(z)=\varphi(|z|)$, $\varphi''(r)=(1+r^2/s^2)^{-\alpha}$, $\frac12<\alpha<1$; this profile is that of Nazarov's functional for $L^p$ \cite[Part~2, lines 410--442]{Na}.
 
 \subsection{What does not work}
 (1) \emph{Projection.} Applying the Riesz projection to a bounded solution of the coefficient problem in $L^\infty(\T)$ keeps the coefficients but leads only to BMOA (Proposition~\ref{prop:weak}).
@@ -167,7 +213,7 @@ where $\Kb=L^2\ominus H^2$. The first-order condition for the minimizer $k$ says
 (3) \emph{Analytic truncation.} The map $f\mapsto fO_f$, where $O_f$ is the outer function with $|O_f|=\min(1,s/|f|)$, maps $H^2$ into $sB_{H^\infty}$ and is a natural substitute for truncation. But a numerical check, not reproduced here, shows that its derivative is in general not self-adjoint, so it is not the gradient of a functional on $H^2$; in particular, it is not the metric projection onto $sB_{H^\infty}$, which is the gradient of the convex functional $\frac12\|f\|_2^2-\frac12\operatorname{dist}(f,sB_{H^\infty})^2$. So Bang's inequality $\Phi_B(f)-\Phi_B(f')\le2(P_Bf,f-f')-\|P_Bf-P_Bf'\|^2$ \cite[Part~3, lines 524--538]{Na} is not available for it. In our proof outer functions appear only in test functions.
 
 \subsection{Related work and credit}
-For the standard system $\psi_j=z^j$, $j\ge0$, the conclusion of Theorem~\ref{thm:disc} is classical: Kislyakov \cite{Ki1} proved that every square-summable sequence is dominated by the moduli of the Taylor coefficients of a function in the disc algebra (see also \cite{Ki2}); this is the analytic counterpart of the theorem of de~Leeuw, Kahane and Katznelson \cite{dLKK}. The method of ``minor corrections'' of de~Leeuw, Kahane and Katznelson requires, as Nazarov explains \cite[Part~1, lines 205--248]{Na}, that the space be dense in $L^2$ and that the functions $\psi_j$ almost belong to it; for non-orthogonal Bessel systems ``it seems that the entire idea of `minor corrections' fails'' (lines 247--248). For normalized reproducing kernels of $H^2$ the problem is trivial (Remark~\ref{rem:classes}). The survey of plank theorems \cite[\S5.3]{Ve} presents Nazarov's theorem and does not mention Hardy spaces, and we found no later work on the question. Proposition~\ref{prop:weak} is known in substance: it follows from Nazarov's theorem applied to the real system $(\sqrt2\,\Re\psi_j,\sqrt2\,\Im\psi_j)$ on $\T\times\{1,2\}$ and from the boundedness of the Riesz projection; our direct argument improves the constant from $3\pi$ to $\pi$. The ingredients of the proof of Theorem~\ref{thm:nonuniform} are classical: Nazarov's sign maximization, the duality between $H^\infty$ and $L^1/H^1_0$, and outer functions with prescribed modulus \cite[Ch.~II and~IV]{Ga}. As far as we can tell, Theorems~\ref{thm:main}, \ref{thm:disc} and~\ref{thm:nonuniform} and the combination of ingredients in their proofs are new.
+For the standard system $\psi_j=z^j$, $j\ge0$, the conclusion of Theorem~\ref{thm:disc} is classical: Kislyakov \cite{Ki1} proved that every square-summable sequence is dominated by the moduli of the Taylor coefficients of a function in the disc algebra (see also \cite{Ki2}); this is the analytic counterpart of the theorem of de~Leeuw, Kahane and Katznelson \cite{dLKK}. The method of ``minor corrections'' of de~Leeuw, Kahane and Katznelson requires, as Nazarov explains \cite[Part~1, lines 205--248]{Na}, that the space be dense in $L^2$ and that the functions $\psi_j$ almost belong to it; for non-orthogonal Bessel systems ``it seems that the entire idea of `minor corrections' fails'' (lines 247--248). For normalized reproducing kernels of $H^2$ the problem is trivial (Remark~\ref{rem:classes}). The survey of plank theorems \cite[\S5.3]{Ve} presents Nazarov's theorem and does not mention Hardy spaces, and we found no later work on the question. Proposition~\ref{prop:weak} is known in substance: it follows from Nazarov's theorem applied to the real system $(\sqrt2\,\Re\psi_j,\sqrt2\,\Im\psi_j)$ on $\T\times\{1,2\}$ and from the boundedness of the Riesz projection; our direct argument improves the constant from $3\pi$ to $\pi$. The ingredients of the proof of Theorem~\ref{thm:nonuniform} are classical: Nazarov's sign maximization, the duality between $H^\infty$ and $L^1/H^1_0$, and outer functions with prescribed modulus \cite[Ch.~II and~IV]{Ga}. The functionals $\Phi_{\alpha,s}$ of Section~\ref{sec:exp2} have the profile of Nazarov's functional for $L^p$ \cite[Part~2, lines 410--442]{Na}, with $s=1$ and $\alpha=1-\frac2p$. Proposition~\ref{prop:relower} is known in substance: it is Nazarov's lower bound for real $L^\infty$ \cite[Part~2, Remark~1, lines 335--370]{Na}, transferred to the real-part form as in the proof of Proposition~\ref{prop:lower}(b); the new point is the lower bound $(3/(2n))^{1/2}$ for the dual norms, which gives the constant $0.675$. As far as we can tell, Theorems~\ref{thm:main}, \ref{thm:disc}, \ref{thm:nonuniform}, \ref{thm:exp2} and~\ref{thm:pisix} and the combination of ingredients in their proofs are new.
 
 \subsection{Notation}
 $P_+$ is the orthogonal (Riesz) projection of $L^2=L^2(\T)$ onto $H^2$, and $P_-=I-P_+$ is the orthogonal projection onto $\Kb=\{u\in L^2:\hat u(n)=0\text{ for }n\ge0\}$. $H^1_0=\{h\in H^1:\hat h(0)=0\}$, $A$ is the disc algebra, and $B_{H^\infty}$ is the closed unit ball of $H^\infty$. We identify $\C$ with $\R^2$ and use the real inner product $\Re(z\bar w)$; for a $C^1$ function $\Theta:\C\to\R$ the gradient $\nabla\Theta$ is the complex number $\partial_x\Theta+i\partial_y\Theta$, so that $\frac d{dt}\Theta(z+tv)|_{t=0}=\Re(\nabla\Theta(z)\bar v)$, and for a $C^2$ function $\nabla^2\Theta(z)[v,v]=\frac{d^2}{dt^2}\Theta(z+tv)|_{t=0}$ is the Hessian quadratic form; inequalities between Hessians are in the sense of quadratic forms. For a function $g$ on $\T$, $\nabla\Phi(g)$ denotes the function $\zeta\mapsto\nabla\Phi(g(\zeta))$.
@@ -433,11 +479,11 @@ Let $\{\psi_j\}_{j\in J}$ satisfy $(B_\R)$, and let $a_j\ge0$ with $\sum_ja_j^2\
 \end{proof}
 
 \begin{remark}[The case $\lambda=0$]\label{rem:lambda0}
-For $\lambda>0$ the gradient $G=\nabla\Phi(g)$ is bounded by $\pi/2$ but has the anti-analytic part $P_-G=-\lambda k$, with $\|P_-G\|_2\le\sqrt\lambda$, and $F_\lambda=P_+G$ lies in $H^2$ but need not be bounded. Analyticity and boundedness hold for the weak limits as $\lambda\to0$. If for some $f$ the infimum of $k\mapsto I(f+k)$ over $\Kb$ were attained at some $k_0$, the argument of Lemma~\ref{lem:partial}(a) would show that $\nabla\Phi(f+k_0)$ is analytic, and the proof could be run with $\lambda=0$. Since $\Phi$ grows only linearly, minimizing sequences are bounded in $L^1$ but not obviously in $L^2$, and we do not know whether the infimum is attained. We neither claim nor use this.
+For $\lambda>0$ the gradient $G=\nabla\Phi(g)$ is bounded by $\pi/2$ but has the anti-analytic part $P_-G=-\lambda k$, with $\|P_-G\|_2\le\sqrt\lambda$, and $F_\lambda=P_+G$ lies in $H^2$ but need not be bounded. Analyticity and boundedness hold for the weak limits as $\lambda\to0$. If for some $f$ the infimum of $k\mapsto I(f+k)$ over $\Kb$ is attained at some $k_0$, the argument of Lemma~\ref{lem:partial}(a) shows that $\nabla\Phi(f+k_0)$ is analytic, and the proof could be run with $\lambda=0$. Since $\Phi$ grows only linearly, minimizing sequences are bounded in $L^1$ but not obviously in $L^2$. For $\|f\|_2\le1$, however, the minimizers $k_\lambda(f)$ are bounded in $L^2$, uniformly in $\lambda$, by Corollary~\ref{cor:L2crude} below. A weak limit point $k_0$ of $k_\lambda(f)$ as $\lambda\to0$ then attains the infimum, since $I$ is convex and continuous, hence weakly lower semicontinuous, on $L^2$, and $I(f+k_\lambda(f))\le\Psi_\lambda(f)\le I(f+k)+\frac\lambda2\|k\|_2^2$ for every $k\in\Kb$. We do not use this.
 \end{remark}
 
 \begin{remark}[The constant]\label{rem:constant}
-We have not tried to optimize $K_0$. An independent argument, not reproduced here, would give a smaller constant. In it the anti-analytic correction ranges over anti-analytic polynomials of bounded degree, so that the infimum is attained, and the Bregman term is bounded from below by weak duality, through the convex conjugate $\Phi^*(w)=-\log\cos|w|$, $|w|<\pi/2$, with a dual test function obtained by perturbing the gradient by a bounded analytic function with an outer cutoff of the single minimizer. That argument would give the constant $K=16(1+8c_2^2/e)/(1-\tan^2(e/(32c_2^2)))\approx77.47$ in place of $K_0$ in Theorem~\ref{thm:nonuniform}, and hence the bound $\frac\pi2K\beta^{-4}\approx121.7\,\beta^{-4}$ in Theorem~\ref{thm:main} and every $C>\frac\pi2K\beta^{-4}$ in Theorem~\ref{thm:disc}. Since the argument is not reproduced and we have not verified it in full, these constants are not claimed in this paper, and nothing in the paper depends on them.
+We have not tried to optimize $K_0$. An independent argument, not reproduced here, would give a smaller constant. In it the anti-analytic correction ranges over anti-analytic polynomials of bounded degree, so that the infimum is attained, and the Bregman term is bounded from below by weak duality, through the convex conjugate $\Phi^*(w)=-\log\cos|w|$, $|w|<\pi/2$, with a dual test function obtained by perturbing the gradient by a bounded analytic function with an outer cutoff of the single minimizer. That argument would give the constant $K=16(1+8c_2^2/e)/(1-\tan^2(e/(32c_2^2)))\approx77.47$ in place of $K_0$ in Theorem~\ref{thm:nonuniform}, and hence the bound $\frac\pi2K\beta^{-4}\approx121.7\,\beta^{-4}$ in Theorem~\ref{thm:main} and every $C>\frac\pi2K\beta^{-4}$ in Theorem~\ref{thm:disc}. Since the argument is not reproduced and we have not verified it in full, these constants are not claimed in this paper, and nothing in the paper depends on them. Theorems~\ref{thm:exp2} and~\ref{thm:pisix} give bounds of the better order $\beta^{-2}$ by a different argument (Section~\ref{sec:exp2}).
 \end{remark}
 
 \section{The disc algebra}\label{sec:disc}
@@ -502,7 +548,7 @@ If $\inf_j\nst{\psi_j}=\beta>0$, then $H^\infty$ and $A$ are large by Theorems~\
 Theorem~\ref{thm:nonuniform} applies whenever a lower bound for $\nst{\psi_j}$ is available in some form.
 
 \begin{remark}[Special classes]\label{rem:classes}
-(a) If $\psi\in H^\infty$ and $\psi\ne0$, testing with $\psi/\|\psi\|_\infty$ gives $\nst\psi\ge\|\psi\|_2^2/\|\psi\|_\infty$. So if $\{\psi_j\}$ satisfies $(B_\R)$, $\|\psi_j\|_2\ge\gamma>0$ and $\|\psi_j\|_\infty\le M$, then Theorems~\ref{thm:main} and~\ref{thm:disc} apply with $\beta=\gamma^2/M$. If the $\psi_j$ are inner functions, then $\nst{\psi_j}=1$ and the bound is $\frac\pi2K_0<143$.
+(a) If $\psi\in H^\infty$ and $\psi\ne0$, testing with $\psi/\|\psi\|_\infty$ gives $\nst\psi\ge\|\psi\|_2^2/\|\psi\|_\infty$. So if $\{\psi_j\}$ satisfies $(B_\R)$, $\|\psi_j\|_2\ge\gamma>0$ and $\|\psi_j\|_\infty\le M$, then Theorems~\ref{thm:main} and~\ref{thm:disc} apply with $\beta=\gamma^2/M$. If the $\psi_j$ are inner functions, then $\nst{\psi_j}=1$ and the bound is $\frac\pi2K_0<143$, or $\pi\sqrt6<7.70$ by Theorem~\ref{thm:pisix}.
 
 (b) For normalized reproducing kernels $\psi_j=(1-|w_j|^2)^{1/2}/(1-\bar w_jz)$, $w_j\in\D$, we have $\ip F{\psi_j}=(1-|w_j|^2)^{1/2}F(w_j)$ and $\nst{\psi_j}=(1-|w_j|^2)^{1/2}$. Under $(N_\beta)$ the constant function $F=1/\beta$ is a solution for every $(a_j)$ with $a_j\le1$, with no Bessel condition at all.
 
@@ -514,7 +560,7 @@ In the quoted passage, the necessary condition for $U(\T)$ is written as $\int_\
 \[
 \beta\le\|\psi\|_1=\int_0^\infty m\{|\psi|>s\}\,ds\le\int_0^\infty\min\Bigl(1,\frac\kappa s,\frac1{s^2}\Bigr)ds=2\kappa\Bigl(1+\log\frac1\kappa\Bigr).
 \]
-Hence $\nst\psi=\delta\ge c\beta/\log(e/\beta)$ for an absolute constant $c>0$ (if $\kappa\ge1$ this is trivial), and Theorems~\ref{thm:main} and~\ref{thm:disc} apply with $c\beta/\log(e/\beta)$ in place of $\beta$.
+Hence $\nst\psi=\delta\ge c\beta/\log(e/\beta)$ for an absolute constant $c>0$ (if $\kappa\ge1$ this is trivial), and Theorems~\ref{thm:main} and~\ref{thm:disc} apply with $c\beta/\log(e/\beta)$ in place of $\beta$. With Theorem~\ref{thm:exp2} in place of Theorems~\ref{thm:main} and~\ref{thm:disc}, the bound becomes $C\beta^{-2}\log^2(e/\beta)$.
 \end{remark}
 
 \section{Weaker conclusions}\label{sec:weak}
@@ -552,7 +598,7 @@ Similarly, for every analytic polynomial $h$ we have $|\ip hF|=|\ip hG|\le\|h\|_
 \end{proof}
 
 \begin{remark}[Uniformity in $p$]\label{rem:puniform}
-The bounds for $\|F\|_{H^p}$ in Proposition~\ref{prop:weak} grow linearly in $p$, and we cannot make them uniform. Suppose that for a fixed system and a fixed $(a_j)$ there were, for a sequence $p_i\to\infty$, functions $F_i\in H^{p_i}$ with $\|F_i\|_{p_i}\le C$ and $|\ip{F_i}{\psi_j}|\ge a_j$ for all $j$. A subsequence converges weakly in $H^2$ to some $F$ with $|\ip F{\psi_j}|\ge a_j$ for all $j$. For each $q<\infty$ the set $\{u\in L^2:\|u\|_q\le C\}$ is convex and, by Fatou's lemma, closed in $L^2$, hence weakly closed, and it contains $F_i$ once $p_i\ge q$. So $\|F\|_q\le C$ for all $q<\infty$, and $\|F\|_\infty\le C$. Thus a bound for $\|F\|_{H^p}$ that is uniform in $p$ would give the same bound in Theorem~\ref{thm:main}. In particular, Proposition~\ref{prop:weak} does not show that $3\pi\beta^{-2}$, or any other quantity of order $\beta^{-2}$, is an admissible constant in Theorem~\ref{thm:main}; it gives the bound $3\pi\beta^{-2}$ for $\|F\|_{H^p}$ only when $1/\sin(\pi/p)\le3$, that is, for $2\le p\le\pi/\arcsin(1/3)=9.244\ldots$.
+The bounds for $\|F\|_{H^p}$ in Proposition~\ref{prop:weak} grow linearly in $p$, and we cannot make them uniform. Suppose that for a fixed system and a fixed $(a_j)$ there were, for a sequence $p_i\to\infty$, functions $F_i\in H^{p_i}$ with $\|F_i\|_{p_i}\le C$ and $|\ip{F_i}{\psi_j}|\ge a_j$ for all $j$. A subsequence converges weakly in $H^2$ to some $F$ with $|\ip F{\psi_j}|\ge a_j$ for all $j$. For each $q<\infty$ the set $\{u\in L^2:\|u\|_q\le C\}$ is convex and, by Fatou's lemma, closed in $L^2$, hence weakly closed, and it contains $F_i$ once $p_i\ge q$. So $\|F\|_q\le C$ for all $q<\infty$, and $\|F\|_\infty\le C$. Thus a bound for $\|F\|_{H^p}$ that is uniform in $p$ would give the same bound in Theorem~\ref{thm:main}. In particular, Proposition~\ref{prop:weak} does not show that $3\pi\beta^{-2}$, or any other quantity of order $\beta^{-2}$, is an admissible constant in Theorem~\ref{thm:main}; it gives the bound $3\pi\beta^{-2}$ for $\|F\|_{H^p}$ only when $1/\sin(\pi/p)\le3$, that is, for $2\le p\le\pi/\arcsin(1/3)=9.244\ldots$. Admissible constants of order $\beta^{-2}$ in Theorem~\ref{thm:main} are given by Theorems~\ref{thm:exp2} and~\ref{thm:pisix}, by a different argument.
 \end{remark}
 
 \section{Lower bounds}\label{sec:lower}
@@ -565,18 +611,260 @@ The bounds for $\|F\|_{H^p}$ in Proposition~\ref{prop:weak} grow linearly in $p$
 (c) We use Ball's complex plank theorem \cite{Ba1}: if $v_1,\dots,v_N$ are unit vectors in a complex Hilbert space and $t_1,\dots,t_N\ge0$ satisfy $\sum_jt_j^2=1$, then there is a unit vector $w$ with $|\ip w{v_j}|\ge t_j$ for every $j$. Let $\mathcal P_k=\spn\{1,z,\dots,z^{k-1}\}$ with the inner product of $H^2$; for $F\in\mathcal P_k$, $\|F\|_\infty\le\sum_n|\hat F(n)|\le\sqrt k\|F\|_2$. By Lemma~\ref{lem:dual}(d), $\|\psi_j\|_2\ge\nst{\psi_j}\ge\beta$. If $J$ is finite, apply Ball's theorem in $\mathcal P_k$ to $v_j=\psi_j/\|\psi_j\|_2$ and $t_j=a_j$, and let $F=w/\beta$. Then $|\ip F{\psi_j}|=\|\psi_j\|_2|\ip w{v_j}|/\beta\ge a_j$ and $\|F\|_\infty\le\sqrt k\|F\|_2=\sqrt k/\beta$. If $J$ is infinite, take finite sets $J_N\uparrow J$, apply the finite case to the normalized families $(a_j/\|a\mathbf 1_{J_N}\|_2)_{j\in J_N}$, and let $F$ be a limit point of the resulting functions in the compact set $\{F\in\mathcal P_k:\|F\|_2\le1/\beta\}$.
 \end{proof}
 
+\begin{proof}[Proof of Proposition~\ref{prop:relower}]
+Let $n=\lfloor3/(2\beta^2)\rfloor$. Then $n\ge2$, since $\beta\le\sqrt3/2$, and the system of Proposition~\ref{prop:lower}(b), that is, $\psi_j=(2/n)^{1/2}(\cos\alpha_j+z\sin\alpha_j)$ with $\alpha_j=\pi j/n$ for $1\le j\le n$, satisfies $(B_\R)$ by the proof of Proposition~\ref{prop:lower}(b). We show that $\nst{\psi_j}\ge(3/(2n))^{1/2}$, which is at least $\beta$ by the choice of $n$. Let $u=|\cos\alpha_j|$ and $v=|\sin\alpha_j|$, and let $\sigma_1,\sigma_2\in\{-1,1\}$ with $\sigma_1\cos\alpha_j=u$ and $\sigma_2\sin\alpha_j=v$. If $u\ge2v$, the constant function $h=\sigma_1$ gives $\nst{\psi_j}\ge|\ip h{\psi_j}|=(2/n)^{1/2}u\ge(2/n)^{1/2}\cdot2/\sqrt5$. If $u<2v$, let $\xi=u/(2v)\in[0,1)$ and $h(z)=\sigma_1(\xi+\sigma_1\sigma_2z)/(1+\xi\sigma_1\sigma_2z)$. This is a M\"obius map of $\D$ onto $\D$, so $\|h\|_\infty=1$, and $\hat h(0)=\sigma_1\xi$, $\hat h(1)=\sigma_2(1-\xi^2)$. Since $u^2=1-v^2$,
+\[
+\ip h{\psi_j}=\Bigl(\frac2n\Bigr)^{1/2}\bigl(\xi u+(1-\xi^2)v\bigr)=\Bigl(\frac2n\Bigr)^{1/2}\Bigl(\frac1{4v}+\frac{3v}4\Bigr)\ge\Bigl(\frac2n\Bigr)^{1/2}\frac{\sqrt3}2,
+\]
+by the inequality between the arithmetic and geometric means. Since $2/\sqrt5>\sqrt3/2$, in both cases $\nst{\psi_j}\ge(3/(2n))^{1/2}\ge\beta$.
+
+Let $a_j=n^{-1/2}$, and let $F\in H^\infty$ satisfy $|\Re\ip F{\psi_j}|\ge a_j$ for $1\le j\le n$. With $x=(\Re\hat F(0),\Re\hat F(1))\in\R^2$ and $u_j=(\cos\alpha_j,\sin\alpha_j)$ we have $\Re\ip F{\psi_j}=(2/n)^{1/2}\,x\cdot u_j$, so $|x\cdot u_j|\ge2^{-1/2}$ for all $j$, and the argument in the proof of Proposition~\ref{prop:lower}(b) gives $|x|\ge\sqrt2n/\pi$. Hence $\|F\|_\infty\ge\|F\|_2\ge|x|\ge\sqrt2n/\pi$. Since $n>3/(2\beta^2)-1$, we get $C_*^{\Re}(\beta)\ge\frac{\sqrt2}\pi\bigl(\frac3{2\beta^2}-1\bigr)=\frac3{\sqrt2\,\pi}\beta^{-2}-\frac{\sqrt2}\pi$.
+\end{proof}
+
+\section{Exponent 2}\label{sec:exp2}
+
+We prove Theorems~\ref{thm:exp2} and~\ref{thm:pisix}. Both proofs follow the scheme of Section~\ref{sec:main}: partial minimization over $\Kb$, the splitting identity, sign maximization, a lower bound for the Bregman term by Lemma~\ref{lem:test}, and the limit $\lambda\to0$. The new ingredient is a priori information about the minimizers, which we obtain by testing the first-order condition of the partial minimization against analytic functions (Subsection~\ref{ssec:firstorder}). The proof of Theorem~\ref{thm:exp2} combines a weak-$L^2$ bound with a functional whose second derivative decays more slowly than that of $\Phi$; the proof of Theorem~\ref{thm:pisix} combines an $L^2$ bound with the functional $\Phi$ of Section~\ref{sec:functional}.
+
+\subsection{A family of functionals}
+For $\frac12<\alpha\le1$ and $s>0$ let
+\[
+\omega_{\alpha,s}(r)=\Bigl(1+\frac{r^2}{s^2}\Bigr)^{-\alpha},\qquad \varphi_{\alpha,s}(r)=\int_0^r(r-t)\,\omega_{\alpha,s}(t)\,dt=r^2\int_0^1(1-u)\,\omega_{\alpha,s}(ru)\,du\qquad(r\ge0),
+\]
+and $\Phi_{\alpha,s}(z)=\varphi_{\alpha,s}(|z|)$ for $z\in\C$. Let
+\[
+p_\alpha(x)=\int_0^x\frac{dt}{(1+t^2)^\alpha},\qquad q_\alpha(x)=\int_0^xp_\alpha(t)\,dt,\qquad m_\alpha=\int_0^\infty\frac{dt}{(1+t^2)^\alpha}=\frac{\sqrt\pi\,\Gamma(\alpha-\frac12)}{2\,\Gamma(\alpha)},
+\]
+so that $\varphi_{\alpha,s}'(r)=s\,p_\alpha(r/s)$, $\varphi_{\alpha,s}(r)=s^2q_\alpha(r/s)$ and $\varphi_{\alpha,s}''=\omega_{\alpha,s}$. Since $p_1=\arctan$, the functional $\Phi_{1,1}$ is the functional $\Phi$ of Section~\ref{sec:functional}, and $m_1=\pi/2$. For $s=1$ and $\alpha=1-\frac2p$ the function $\omega_{\alpha,1}(x)=(1+x^2)^{\frac2p-1}$ is the second derivative of the functional in Nazarov's proof for $L^p$ \cite[Part~2, lines 410--442]{Na}. There it is used, through the bound $|\Phi'(x)|\le(\frac\pi2)^{1-2/p}|x|^{2/p}$ and H\"older's inequality, against $\|\psi_j\|_q$; here $\alpha\in(\frac12,1)$ is chosen so that the gradient is bounded ($\alpha>\frac12$) and the weight $1/\omega_{\alpha,s}$ is integrable against weak-$L^2$ tails ($\alpha<1$).
+
+\begin{lemma}\label{lem:phialpha}
+Let $\frac12<\alpha\le1$, $s>0$, $\Phi=\Phi_{\alpha,s}$, $\varphi=\varphi_{\alpha,s}$, $\omega=\omega_{\alpha,s}$ and $M=s\,m_\alpha$.
+\begin{enumerate}
+\item[(i)] $\Phi\in C^\infty(\R^2)$, $\nabla\Phi(z)=\varphi'(|z|)\,z/|z|$ for $z\ne0$ and $\nabla\Phi(0)=0$. The function $\varphi'$ is increasing, $|\nabla\Phi(z)|=\varphi'(|z|)<M$ and $|\nabla\Phi(z)|\le|z|$.
+\item[(ii)] $\omega(|z|)I\le\nabla^2\Phi(z)\le I$ for all $z$.
+\item[(iii)] $0\le\Phi(z)\le|z|^2/2$, $|\Phi(z)-\Phi(w)|\le M|z-w|$, and $|\nabla\Phi(z)-\nabla\Phi(w)|\le|z-w|$.
+\item[(iv)] $\frac12|z'-z|^2\,\omega\bigl((|z|^2+|z'|^2)^{1/2}\bigr)\le D_\Phi(z',z)\le\frac12|z'-z|^2$, where $D_\Phi$ is defined as in Lemma~\ref{lem:phi}(iv).
+\item[(v)] $q_\alpha(x)\ge q_\alpha(1)\min(x,x^2)$ for $x\ge0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By the second formula for $\varphi$, $\Phi(z)=|z|^2\int_0^1(1-u)(1+|z|^2u^2/s^2)^{-\alpha}\,du$ is a smooth function of $|z|^2$. The gradient of a radial function is $\varphi'(|z|)z/|z|$, and $\varphi'(r)=\int_0^r\omega$ is increasing, smaller than $\int_0^\infty\omega=M$, and at most $r$, since $0<\omega\le1$.
+(ii) For $z\ne0$ the Hessian has the eigenvalues $\varphi''(r)=\omega(r)$ and $\varphi'(r)/r=r^{-1}\int_0^r\omega$, where $r=|z|$; since $\omega$ is decreasing and $\omega\le\omega(0)=1$, both lie in $[\omega(r),1]$. At $z=0$ the Hessian is $\omega(0)I=I$, by continuity.
+(iii), (iv) As in the proof of Lemma~\ref{lem:phi}(iii), (iv), using (i), (ii) and the monotonicity of $\omega$.
+(v) $q_\alpha(x)/x^2=\int_0^1(1-u)(1+x^2u^2)^{-\alpha}\,du$ is nonincreasing, and $q_\alpha$ is convex with $q_\alpha(0)=0$; conclude as in the proof of Lemma~\ref{lem:phi}(v).
+\end{proof}
+
+For $\Phi=\Phi_{\alpha,s}$ we define $I$, $\Br$, $J_f$, $k_\lambda(f)$, $\Psi_\lambda$ and $F_\lambda$ as in Sections~\ref{sec:functional} and~\ref{sec:main}, with $\Phi_{\alpha,s}$ in place of $\Phi$.
+
+\begin{lemma}\label{lem:transfer}
+Let $\frac12<\alpha\le1$, $s>0$ and $M=s\,m_\alpha$. For $\Phi=\Phi_{\alpha,s}$, Lemmas~\ref{lem:I}(i)--(iii), \ref{lem:partial}, \ref{lem:split}, \ref{lem:signs} and~\ref{lem:test} hold with $\pi/2$ replaced by $M$, with the lower bound in Lemma~\ref{lem:I}(iii) replaced by $\frac12\int_\T|g'-g|^2\,\omega_{\alpha,s}(V)\,dm$, where $V=(|g|^2+|g'|^2)^{1/2}$, and with the weight $1+V^2$ in Lemma~\ref{lem:test} replaced by $1/\omega_{\alpha,s}(V)=(1+V^2/s^2)^\alpha$. The limit argument in the proof of Theorem~\ref{thm:finite} applies with $\pi/2$ replaced by $M$.
+\end{lemma}
+
+\begin{proof}
+The proofs of Lemmas~\ref{lem:I}(i)--(iii), \ref{lem:partial}, \ref{lem:split} and~\ref{lem:signs} use only the convexity of $\Phi$, the properties in Lemma~\ref{lem:phi}(i)--(iv), and the orthogonality of $H^2$ and $\Kb$; by Lemma~\ref{lem:phialpha}(i)--(iv) these properties hold with the stated changes. In the proof of Lemma~\ref{lem:test} we apply the Cauchy--Schwarz inequality with the weights $1/\omega_{\alpha,s}(V)$ and $\omega_{\alpha,s}(V)$; the integral $\int_\T|\tau|^2/\omega_{\alpha,s}(V)\,dm$ is finite, since $1/\omega_{\alpha,s}(V)\le1+V^2/s^2$ and $V\in L^2$. The limit argument uses only $|G_i|\le M$ and $\|P_-G_i\|_2\to0$.
+\end{proof}
+
+\subsection{\texorpdfstring{The first-order condition tested on $H^\infty$}{The first-order condition tested on H-infinity}}\label{ssec:firstorder}
+
+\begin{lemma}\label{lem:EL}
+Let $\frac12<\alpha\le1$, $s>0$, $\Phi=\Phi_{\alpha,s}$, $\lambda>0$ and $f\in L^2$, and let $k=k_\lambda(f)$, $g=f+k$, $G=\nabla\Phi(g)$ and $v=|g|\,\varphi_{\alpha,s}'(|g|)=g\bar G$. Then for every $w\in H^\infty$
+\begin{equation}\label{eq:EL}
+\int_\T v\,\bar w\,dm+\lambda\int_\T|k|^2\,\bar w\,dm=\ip f{Gw}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:partial}(a), $F_\lambda=G+\lambda k\in H^2$, so $F_\lambda w\in H^2$. Since $k\in\Kb$, $\ip k{F_\lambda w}=0$, that is, $\ip g{F_\lambda w}=\ip f{F_\lambda w}$; this is the first-order condition tested against $F_\lambda w$. Since $\bar F_\lambda=\bar G+\lambda\bar k$ and $g\bar k=f\bar k+|k|^2$,
+\[
+\ip g{F_\lambda w}=\int_\T v\,\bar w\,dm+\lambda\int_\T f\bar k\,\bar w\,dm+\lambda\int_\T|k|^2\,\bar w\,dm,\qquad \ip f{F_\lambda w}=\ip f{Gw}+\lambda\int_\T f\bar k\,\bar w\,dm.
+\]
+Subtracting gives \eqref{eq:EL}. All integrands are integrable, since $f,g,k\in L^2$, $0\le v\le M|g|$ with $M=s\,m_\alpha$, and $G,w\in L^\infty$.
+\end{proof}
+
+\begin{lemma}\label{lem:apriori}
+In the setting of Lemma~\ref{lem:EL}, let $M=s\,m_\alpha$.
+\begin{enumerate}
+\item[(a)] For every $R>0$, the quantity $X_R=\int_\T(|g|-R)_+\,dm$ satisfies $X_R\le2M^2\|f\|_2^2/\bigl(\varphi_{\alpha,s}'(R)^2R\bigr)$.
+\item[(b)] The function $W=v+\lambda|k|^2$ lies in $L^2$, and
+\[
+\|W\|_2^2+\Bigl(\int_\T W\,dm\Bigr)^2=2\|P_+(f\bar G)\|_2^2\le2M^2\|f\|_2^2;\qquad\text{in particular,}\quad\int_\T v^2\,dm\le2M^2\|f\|_2^2.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) We may assume that $X_R>0$. Since $\log^+(|g|/R)\le|g|/R$, (F1) gives an outer function $O$ with $|O|=\min(1,R/|g|)$ a.e.\ on $\T$ (with $|O|=1$ where $g=0$); $O\in H^\infty$, $|O|\le1$ and $O(0)=\exp(-\int_\T\log^+(|g|/R)\,dm)$. Take $w=O-1$ in \eqref{eq:EL}, that is, test the first-order condition against $F_\lambda(O-1)$, and take real parts. Since $\Re\bar w=-(1-\Re O)$,
+\[
+\int_\T v\,(1-\Re O)\,dm+\lambda\int_\T|k|^2(1-\Re O)\,dm=-\Re\ip f{G(O-1)}\le M\|f\|_2\|1-O\|_2.
+\]
+Both terms on the left are nonnegative, since $\Re O\le|O|\le1$. Since $1-\Re O\ge1-|O|=(1-R/|g|)_+$ and $\varphi_{\alpha,s}'$ is increasing,
+\[
+\int_\T v\,(1-\Re O)\,dm\ge\int_\T\varphi_{\alpha,s}'(|g|)\,(|g|-R)_+\,dm\ge\varphi_{\alpha,s}'(R)\,X_R.
+\]
+As in the proof of Lemma~\ref{lem:outer}(ii), $\|1-O\|_2^2\le2(1-O(0))\le2\int_\T\log^+(|g|/R)\,dm\le2X_R/R$, because $\log y\le y-1$. Hence $\varphi_{\alpha,s}'(R)X_R\le M\|f\|_2(2X_R/R)^{1/2}$, which is (a).
+
+(b) For $n\ge0$, \eqref{eq:EL} with $w=z^n$ says that the $n$th Fourier coefficients of $W$ and of $f\bar G$ coincide: $\hat W(n)=\widehat{f\bar G}(n)$. Since $W$ is real, $\hat W(-n)=\overline{\hat W(n)}$, so
+\[
+\sum_{n\in\mathbb Z}|\hat W(n)|^2=2\sum_{n\ge0}|\widehat{f\bar G}(n)|^2-|\hat W(0)|^2=2\|P_+(f\bar G)\|_2^2-\Bigl(\int_\T W\,dm\Bigr)^2<\infty.
+\]
+An integrable function whose Fourier coefficients are square summable lies in $L^2$, so $W\in L^2$, and Parseval's identity gives the equality. Finally, $\|P_+(f\bar G)\|_2\le\|f\bar G\|_2\le M\|f\|_2$, and $0\le v\le W$.
+\end{proof}
+
+For the functional of Section~\ref{sec:functional}, Lemma~\ref{lem:apriori}(b) bounds the minimizers in $L^2$, uniformly in $\lambda$.
+
+\begin{corollary}\label{cor:L2crude}
+Let $\Phi$ be the functional of Section~\ref{sec:functional}, let $\lambda>0$ and $f\in L^2$ with $\|f\|_2\le1$, and let $g=f+k_\lambda(f)$. Then $\|g\|_2^2\le8+c_2$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:partial}(b), $I(g)\le\frac12$, so $\int_{\{|g|<1\}}|g|^2\,dm\le\mathcal A(|g|)\le c_2$ by Lemma~\ref{lem:I}(iv). On the set $\{|g|\ge1\}$ we have $|g|\le v/\arctan1=4v/\pi$, where $v=|g|\arctan|g|$, so Lemma~\ref{lem:apriori}(b) with $M=\pi/2$ gives $\int_{\{|g|\ge1\}}|g|^2\,dm\le\frac{16}{\pi^2}\cdot\frac{\pi^2}2=8$.
+\end{proof}
+
+\subsection{The moment bound}
+For $\frac12<\alpha<1$ and $x>0$ let
+\[
+\Psi_\alpha(x)=(1+x^2)^\alpha-1,\qquad b_\alpha(x)=\frac{2m_\alpha^2}{p_\alpha(x)^2\,x},\qquad A_\alpha=\frac1{2q_\alpha(1)},\qquad \sigma_\alpha=\alpha2^\alpha A_\alpha+\int_1^\infty\Psi_\alpha''(x)\,b_\alpha(x)\,dx.
+\]
+Then $1/\omega_{\alpha,s}=1+\Psi_\alpha(\cdot/s)$ is the weight in Lemma~\ref{lem:test} for $\Phi_{\alpha,s}$. The integral is finite: for $x\ge1$ we have $\Psi_\alpha''(x)=2\alpha(1+x^2)^{\alpha-2}(1+(2\alpha-1)x^2)\le2\alpha(1+x^2)^{\alpha-1}\le2\alpha x^{2\alpha-2}$ and $b_\alpha(x)\le2m_\alpha^2/(p_\alpha(1)^2x)$, and $2\alpha-3<-1$. For $\alpha=\frac34$, numerical quadrature of these explicit one-dimensional integrals gives
+\[
+m_{3/4}=2.622058\ldots,\quad q_{3/4}(1)=0.452482\ldots,\quad\sigma_{3/4}=13.33754\ldots,\quad 2m_{3/4}(2\sigma_{3/4})^{1/2}=27.08477\ldots,
+\]
+and $m_{3/4}(2\sigma_{3/4})^{1/2}=13.54238\ldots$. Since $\Psi_\alpha''$ is decreasing on $(0,\infty)$, because $(\log\Psi_\alpha'')'(x)=2(\alpha-1)x(3+(2\alpha-1)x^2)/((1+x^2)(1+(2\alpha-1)x^2))<0$, and $b_\alpha$ is decreasing, left Riemann sums bound the integral from above; such a computation in floating-point arithmetic with explicit margins, with an explicit bound for the tail, gives $\sigma_{3/4}<13.3377$ and $2m_{3/4}(2\sigma_{3/4})^{1/2}<27.085$. For $\alpha=0.8407$, quadrature gives $2m_\alpha(2\sigma_\alpha)^{1/2}=24.1813\ldots$, which is close to the minimum over $\alpha$, and the Riemann sums give $2m_\alpha(2\sigma_\alpha)^{1/2}<24.1815$. The script \texttt{code/constants\_v2.py} carries out these computations. The numerical constants in Theorem~\ref{thm:exp2} rest on them; the order $\beta^{-2}$, with some absolute constant, needs only the finiteness of $\sigma_\alpha$.
+
+\begin{lemma}\label{lem:moment}
+Let $\frac12<\alpha<1$, $s>0$, $\Phi=\Phi_{\alpha,s}$ and $\lambda>0$, let $f\in L^2$ with $\|f\|_2\le1$, and let $g=f+k_\lambda(f)$. Then
+\[
+\int_\T\Psi_\alpha(|g|/s)\,dm\le\frac{\sigma_\alpha}{s^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $y=|g|/s$, and for $x>0$ let $N(x)=m\{y>x\}$ and $Y_x=\int_\T(y-x)_+\,dm=\int_x^\infty N(t)\,dt$.
+(i) By Lemma~\ref{lem:partial}(b) (Lemma~\ref{lem:transfer}), $\int_\T s^2q_\alpha(y)\,dm=I(g)\le\frac12$, so Lemma~\ref{lem:phialpha}(v) gives
+\begin{equation}\label{eq:moment1}
+\int_{\{y\le1\}}y^2\,dm+N(1)+Y_1=\int_\T\min(y,y^2)\,dm\le s^{-2}A_\alpha.
+\end{equation}
+(ii) We have $Y_x=s^{-1}X_{sx}$, where $X_R$ is the quantity of Lemma~\ref{lem:apriori}(a). Since $M=s\,m_\alpha$ and $\varphi_{\alpha,s}'(sx)=s\,p_\alpha(x)$, Lemma~\ref{lem:apriori}(a) with $R=sx$ gives $Y_x\le s^{-2}b_\alpha(x)$ for $x>0$.
+(iii) The function $\Psi_\alpha(x)/x^2$ is nonincreasing, because $y\mapsto(1+y)^\alpha-1$ is concave and vanishes at $0$; hence $\Psi_\alpha(y)\le(2^\alpha-1)y^2$ on $\{y\le1\}$. On $\{y>1\}$, $\Psi_\alpha(y)=\Psi_\alpha(1)+\int_1^\infty\Psi_\alpha'(x)\mathbf 1_{\{x<y\}}\,dx$. By Tonelli's theorem, and by an integration by parts on $[1,X]$, in which $x\mapsto Y_x$ is Lipschitz with derivative $-N$ a.e., $\Psi_\alpha'\ge0$ and $\Psi_\alpha''>0$, followed by $X\to\infty$,
+\[
+\int_{\{y>1\}}\Psi_\alpha(y)\,dm=\Psi_\alpha(1)N(1)+\int_1^\infty\Psi_\alpha'(x)N(x)\,dx\le\Psi_\alpha(1)N(1)+\Psi_\alpha'(1)Y_1+\int_1^\infty\Psi_\alpha''(x)Y_x\,dx.
+\]
+Since $\Psi_\alpha(1)=2^\alpha-1$ and $\Psi_\alpha'(1)=\alpha2^\alpha$, \eqref{eq:moment1} gives
+\[
+(2^\alpha-1)\Bigl(\int_{\{y\le1\}}y^2\,dm+N(1)\Bigr)+\alpha2^\alpha Y_1\le(2^\alpha-1)s^{-2}A_\alpha+\bigl(1-(1-\alpha)2^\alpha\bigr)Y_1\le\alpha2^\alpha s^{-2}A_\alpha,
+\]
+where we used $0<1-(1-\alpha)2^\alpha\le1$ and $Y_1\le s^{-2}A_\alpha$. Together with (ii) this gives $\int_\T\Psi_\alpha(y)\,dm\le s^{-2}\bigl(\alpha2^\alpha A_\alpha+\int_1^\infty\Psi_\alpha''b_\alpha\,dx\bigr)=s^{-2}\sigma_\alpha$.
+\end{proof}
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:exp2}}{Proof of Theorem 1.8}}
+
+\begin{lemma}\label{lem:keyalpha}
+Let $\frac12<\alpha<1$, $s>0$, $\Phi=\Phi_{\alpha,s}$ and $\lambda>0$. Let $f,\psi\in H^2$, $t\in\R$ and $f'=f-t\psi$, and suppose that $\|f\|_2\le1$, $\|f'\|_2\le1$ and $b=\nst\psi>0$. Let $g=f+k_\lambda(f)$ and $g'=f'+k_\lambda(f')$. Then
+\[
+\Br(g',g)\ge\frac{t^2b^2}{2(1+2\sigma_\alpha/s^2)}.
+\]
+\end{lemma}
+
+\begin{proof}
+We have $g'-g=-t\psi+h$ with $h=k_\lambda(f')-k_\lambda(f)\in\Kb$. Let $V=(|g|^2+|g'|^2)^{1/2}$ and $\tau=\nu_\psi$ (Lemma~\ref{lem:dual}(b)), so that $|\tau|\le1$ and $\ip\tau\psi=b$. The function $y\mapsto(1+y)^\alpha-1$ is concave on $[0,\infty)$ and vanishes at $0$, hence subadditive; therefore
+\[
+\frac1{\omega_{\alpha,s}(V)}=1+\Psi_\alpha(V/s)\le1+\Psi_\alpha(|g|/s)+\Psi_\alpha(|g'|/s).
+\]
+By Lemma~\ref{lem:moment}, applied to $f$ and to $f'$, $\int_\T|\tau|^2/\omega_{\alpha,s}(V)\,dm\le1+2\sigma_\alpha/s^2$, and Lemma~\ref{lem:test}, in the form of Lemma~\ref{lem:transfer}, gives the claim.
+\end{proof}
+
+\begin{theorem}\label{thm:finitealpha}
+Let $\frac12<\alpha<1$ and $s>0$, let $n\ge1$, let $\psi_1,\dots,\psi_n\in H^2$ satisfy $(B_\R)$, and let $a_1,\dots,a_n\ge0$ with $\sum_ja_j^2\le1$. Then there is $F^*\in H^\infty$ with $\|F^*\|_\infty\le s\,m_\alpha$ and
+\[
+|\Re\ip{F^*}{\psi_j}|\ge\frac{a_j\nst{\psi_j}^2}{1+2\sigma_\alpha/s^2}\qquad(1\le j\le n).
+\]
+\end{theorem}
+
+\begin{proof}
+We repeat the proof of Theorem~\ref{thm:finite} with $\Phi_{\alpha,s}$ in place of $\Phi$ (Lemma~\ref{lem:transfer}) and with Lemma~\ref{lem:keyalpha} in place of Lemma~\ref{lem:key}. Let $\Delta=1+2\sigma_\alpha/s^2$. Fix $\lambda>0$, and let $\bar\eps$, $f$, $f_j'$, $g$, $g_j'$ and $F_\lambda$ be as in Lemma~\ref{lem:signs}; then $\|f\|_2\le1$ and $\|f_j'\|_2\le1$. Let $b_j=\nst{\psi_j}$. If $a_jb_j>0$, Lemma~\ref{lem:keyalpha} with $\psi=\psi_j$ and $t=2\bar\eps_ja_j$ gives $\Br(g_j',g)\ge2a_j^2b_j^2/\Delta$, and Lemma~\ref{lem:signs} gives $\bar\eps_j\Re\ip{F_\lambda}{\psi_j}\ge a_jb_j^2/\Delta$. For $j$ with $a_jb_j=0$ we use only $|\Re\ip{F_\lambda}{\psi_j}|\ge0$. The limit $\lambda=1/i\to0$ is taken as in the proof of Theorem~\ref{thm:finite}, with $\pi/2$ replaced by $s\,m_\alpha$: a subsequence of the gradients $G_i=\nabla\Phi_{\alpha,s}(g)$ converges weakly in $L^2$ to some $F^*\in H^\infty$ with $\|F^*\|_\infty\le s\,m_\alpha$, and $|\Re\ip{F^*}{\psi_j}|=\lim_i|\Re\ip{G_i}{\psi_j}|\ge a_jb_j^2/\Delta$ along the subsequence.
+\end{proof}
+
+\begin{theorem}\label{thm:discalpha}
+Let $J$, $\beta$ and $\{\psi_j\}$ be as in Theorem~\ref{thm:main}, let $\frac12<\alpha<1$, $s>0$, $0<\theta<\frac12$ and $0<\eta<1$, and let $\Delta=1+2\sigma_\alpha/s^2$. For every family $(a_j)$ of positive numbers with $\sum_ja_j^2=1$ there is $F\in A$ with
+\[
+\|F\|_\infty\le\frac{s\,m_\alpha\Delta}{(1-2\theta)^{1/2}(1-\eta)^2}\,\beta^{-2}\qquad\text{and}\qquad|\Re\ip F{\psi_j}|\ge a_j\quad\text{for every }j\in J.
+\]
+\end{theorem}
+
+\begin{proof}
+We follow the proof of Theorem~\ref{thm:disc2}, with $\Phi_{\alpha,s}$ in place of $\Phi$ and with three changes. (1) In Steps~1 and~3, $\pi/2$ is replaced by $s\,m_\alpha$: $\Psi_\lambda$ is $s\,m_\alpha$-Lipschitz, $|G^{(k)}|\le s\,m_\alpha$, and $\|H\|_\infty\le s\,m_\alpha$. (2) In Step~2, for $k\ge k(j)$ we apply Lemma~\ref{lem:keyalpha} instead of Lemma~\ref{lem:key}, to $D_{r_k}f$, $\psi=D_{r_k}\psi_j$ and $t=2\bar\eps_j\tilde a_j$. This is allowed: $D_{r_k}$ is a contraction of $H^2$, so $\|D_{r_k}f\|_2\le1$ and $\|D_{r_k}f_j'\|_2\le1$, and $\nst{D_{r_k}\psi_j}\ge(1-\eta)\beta$. It gives $\Br(g_j'^{(k)},g^{(k)})\ge2\tilde a_j^2(1-\eta)^2\beta^2/\Delta$, so that \eqref{eq:discbound} becomes
+\[
+\bar\eps_j\Re\ip{H_\lambda}{\psi_j}\ge\frac{\tilde a_jT_{k(j)}(1-\eta)^2\beta^2}\Delta=\frac{(1-2\theta)^{1/2}(1-\eta)^2\beta^2}\Delta\,a_j.
+\]
+(3) Step~3 then gives $H\in A$ with $\|H\|_\infty\le s\,m_\alpha$ and $|\Re\ip H{\psi_j}|\ge(1-2\theta)^{1/2}(1-\eta)^2\beta^2a_j/\Delta$, and $F=\Delta(1-2\theta)^{-1/2}(1-\eta)^{-2}\beta^{-2}H$ is the required function.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exp2}]
+Let $\alpha=\frac34$ and $s=(2\sigma_{3/4})^{1/2}$, so that $1+2\sigma_\alpha/s^2=2$ and $s\,m_\alpha=m_{3/4}(2\sigma_{3/4})^{1/2}<13.543$. (a) Every finite subsystem of $\{\psi_j\}$ satisfies $(B_\R)$, so Theorem~\ref{thm:finitealpha} and Lemma~\ref{lem:countable}, with $C=s\,m_\alpha$ and $c_j=\frac12a_j\nst{\psi_j}^2$, give (a). (b) If $(N_\beta)$ holds and $F$ is the function of (a), then $\|2\beta^{-2}F\|_\infty\le2m_{3/4}(2\sigma_{3/4})^{1/2}\beta^{-2}$ and $|\Re\ip{2\beta^{-2}F}{\psi_j}|\ge a_j(\nst{\psi_j}/\beta)^2\ge a_j$; this is the bound for $C_*^{\Re}(\beta)$. Since $2m_{3/4}(2\sigma_{3/4})^{1/2}<27.09$, Theorem~\ref{thm:discalpha} with $\theta$ and $\eta$ small enough gives $F\in A$ with $\|F\|_\infty\le27.09\,\beta^{-2}$ and $|\Re\ip F{\psi_j}|\ge a_j$ for every $j$. For $\alpha=0.8407$ and $s=(2\sigma_\alpha)^{1/2}$ the same argument gives the constants $m_\alpha(2\sigma_\alpha)^{1/2}<12.091$ and $2m_\alpha(2\sigma_\alpha)^{1/2}<24.19$.
+\end{proof}
+
+\subsection{\texorpdfstring{An $L^2$ bound and the proof of Theorem~\ref{thm:pisix}}{An L2 bound and the proof of Theorem 1.9}}
+In this subsection $\Phi$ is the functional of Section~\ref{sec:functional}, that is, $\alpha=s=1$. Corollary~\ref{cor:L2crude} bounds the minimizers in $L^2$; the following pointwise inequality gives a better bound.
+
+\begin{lemma}\label{lem:pointwise}
+For $r\ge0$, $r^2\le2\varphi(r)+\frac4{\pi^2}(r\arctan r)^2$.
+\end{lemma}
+
+\begin{proof}
+Let $a=\arctan r$ and $E(r)=2\varphi(r)+\frac4{\pi^2}r^2a^2-r^2$. Then $E(0)=0$ and $E'(r)=2\gamma(r)$, where
+\[
+\gamma(r)=(a-r)+\frac4{\pi^2}\,r\,a\Bigl(a+\frac r{1+r^2}\Bigr),
+\]
+so it suffices to show that $\gamma(r)>0$ for $r>0$. For fixed $r>0$ the right-hand side is increasing in $a>0$, so we may replace $a$ by a positive lower bound.
+(i) $0<r\le1.43$. Let $q=(1+r^2)^{1/2}$; then $1<q\le1.745<1/(\frac\pi2-1)=1.7519\ldots$. We have $a\ge r/q$, since both sides vanish at $r=0$ and their derivatives satisfy $(1+r^2)^{-1}\ge(1+r^2)^{-3/2}$. Replacing $a$ by $r/q$ and using $r^2=(q-1)(q+1)$ we get
+\[
+\gamma(r)\ge\frac rq-r+\frac4{\pi^2}\,\frac{r^3}{q^2}\Bigl(1+\frac1q\Bigr)=\frac{r(q-1)}q\Bigl(\frac4{\pi^2}\Bigl(1+\frac1q\Bigr)^2-1\Bigr)>0,
+\]
+because $1+1/q>\pi/2$.
+(ii) $r\ge1.43$. Let $\delta=1/r\le1/1.43$. Then $a=\frac\pi2-\arctan\delta\ge\frac\pi2-\delta>0$. Replacing $a$ by $\frac\pi2-\delta$ and using $r=1/\delta$ and $r/(1+r^2)=\delta/(1+\delta^2)$, we get, after simplification,
+\[
+\gamma(r)\ge\frac\pi2-\delta-\frac2\pi\Bigl(1+\frac{\delta^2}{1+\delta^2}\Bigr)+\frac4{\pi^2}\,\frac{\delta^3}{1+\delta^2}\ge\frac\pi2-\delta-\frac2\pi\Bigl(1+\frac{\delta^2}{1+\delta^2}\Bigr).
+\]
+The last expression is decreasing in $\delta$, and at $\delta=1/1.43$ it equals $0.0257\ldots>0$.
+\end{proof}
+
+\begin{corollary}\label{cor:L2}
+Let $\lambda>0$, $f\in L^2$ and $g=f+k_\lambda(f)$. Then $\|g\|_2^2\le3\|f\|_2^2$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:pointwise} with $r=|g|$, $\|g\|_2^2\le2I(g)+\frac4{\pi^2}\int_\T v^2\,dm$, where $v=|g|\arctan|g|$. By Lemma~\ref{lem:partial}(b), $2I(g)\le\|f\|_2^2$, and by Lemma~\ref{lem:apriori}(b) with $M=\pi/2$, $\int_\T v^2\,dm\le\frac{\pi^2}2\|f\|_2^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:keyL2}
+Let $\rho>0$ and $\lambda>0$, let $f,\psi\in H^2$, $t\in\R$ and $f'=f-t\psi$, and suppose that $\|f\|_2\le\rho$, $\|f'\|_2\le\rho$ and $b=\nst\psi>0$. Let $g=f+k_\lambda(f)$ and $g'=f'+k_\lambda(f')$. Then
+\[
+\Br(g',g)\ge\frac{t^2b^2}{2(1+6\rho^2)}.
+\]
+\end{lemma}
+
+\begin{proof}
+We have $g'-g=-t\psi+h$ with $h\in\Kb$. Take $\tau=\nu_\psi$ in Lemma~\ref{lem:test}: then $\ip\tau\psi=b$, and by Corollary~\ref{cor:L2}, $\int_\T|\tau|^2(1+V^2)\,dm\le1+\|g\|_2^2+\|g'\|_2^2\le1+6\rho^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pisix}]
+Let $n\ge1$, let $\psi_1,\dots,\psi_n\in H^2$ satisfy $(B_\R)$, and let $a_j\ge0$ with $\sum_ja_j^2\le1$. We run the proof of Theorem~\ref{thm:finite} with the amplitudes $\hat a_j=a_j/\sqrt6$ in place of $a_j$; then $\|f_\eps\|_2\le\rho=6^{-1/2}$ for all signs, and $1+6\rho^2=2$. Fix $\lambda>0$, let $\bar\eps$, $f$, $f_j'$, $g$, $g_j'$ and $F_\lambda$ be as in Lemma~\ref{lem:signs} for the amplitudes $\hat a_j$, and let $b_j=\nst{\psi_j}$. If $a_jb_j>0$, Lemma~\ref{lem:keyL2} with $\psi=\psi_j$ and $t=2\bar\eps_j\hat a_j$ gives $\Br(g_j',g)\ge\hat a_j^2b_j^2$, and Lemma~\ref{lem:signs} gives $\bar\eps_j\Re\ip{F_\lambda}{\psi_j}\ge\hat a_jb_j^2/2=a_jb_j^2/(2\sqrt6)$. The limit $\lambda\to0$, as in the proof of Theorem~\ref{thm:finite}, gives $F^*\in H^\infty$ with $\|F^*\|_\infty\le\pi/2$ and $|\Re\ip{F^*}{\psi_j}|\ge a_j\nst{\psi_j}^2/(2\sqrt6)$ for $1\le j\le n$.
+
+For a countable system, Lemma~\ref{lem:countable} with $C=\pi/2$ gives such an $F^*$ for all $j\in J$. Then $F=\sqrt6F^*$ satisfies $\|F\|_\infty\le\pi\sqrt6/2$ and $|\Re\ip F{\psi_j}|\ge\frac12a_j\nst{\psi_j}^2$; under $(N_\beta)$, $F=2\sqrt6\beta^{-2}F^*$ satisfies $\|F\|_\infty\le\pi\sqrt6\,\beta^{-2}$ and $|\Re\ip F{\psi_j}|\ge a_j$. For the disc algebra we follow the proof of Theorem~\ref{thm:disc2} with the amplitudes $\tilde a_j/\sqrt6$ in place of $\tilde a_j$ in Steps~1 and~2, and with Lemma~\ref{lem:keyL2} ($\rho=6^{-1/2}$) in place of Lemma~\ref{lem:key}. For $k\ge k(j)$ it gives $\Br(g_j'^{(k)},g^{(k)})\ge\tilde a_j^2(1-\eta)^2\beta^2/6$, so \eqref{eq:discbound} becomes $\bar\eps_j\Re\ip{H_\lambda}{\psi_j}\ge(1-2\theta)^{1/2}(1-\eta)^2\beta^2a_j/(2\sqrt6)$, and Step~3 gives $F\in A$ with $\|F\|_\infty\le\pi\sqrt6(1-2\theta)^{-1/2}(1-\eta)^{-2}\beta^{-2}$ and $|\Re\ip F{\psi_j}|\ge a_j$ for every $j$. Since $\pi\sqrt6<7.70$, we may take $\|F\|_\infty\le7.70\,\beta^{-2}$.
+\end{proof}
+
 \section{Open problems}\label{sec:open}
 
-Theorem~\ref{thm:main} answers Nazarov's question about $H^\infty$ affirmatively; what remains open is the sharp constant. By Theorem~\ref{thm:main} and Proposition~\ref{prop:lower}(a),
+Theorems~\ref{thm:main} and~\ref{thm:exp2} answer Nazarov's question about $H^\infty$ affirmatively; what remains open is the order of growth of the best constant. By Theorems~\ref{thm:exp2} and~\ref{thm:pisix} and Propositions~\ref{prop:lower}(a) and~\ref{prop:relower},
 \[
-1.144\,\beta^{-1}<C_*(\beta)<143\,\beta^{-4}\qquad(0<\beta\le1).
+1.144\,\beta^{-1}<C_*(\beta)\le C_*^{\Re}(\beta)\le\pi\sqrt6\,\beta^{-2}\quad(0<\beta\le1),\qquad C_*^{\Re}(\beta)>0.675\,\beta^{-2}-0.451\quad\Bigl(0<\beta\le\frac{\sqrt3}2\Bigr).
 \]
 
 \begin{problem}\label{prob:exponent}
-Determine the order of growth of $C_*(\beta)$ as $\beta\to0$. In particular, is $C_*(\beta)\le C\beta^{-2}$, as in Nazarov's theorem \eqref{eq:nazarov} for real $L^\infty$?
+Determine the order of growth of $C_*(\beta)$ as $\beta\to0$. In particular, does $\beta^2C_*(\beta)$ tend to $0$ as $\beta\to0$, and is $\beta\,C_*(\beta)$ bounded?
 \end{problem}
 
-Proposition~\ref{prop:weak} gives solutions of order $\beta^{-2}$ in BMOA. Nazarov's lower bound of order $\beta^{-2}$ for real $L^\infty$ \cite[Part~2, lines 335--370]{Na} does not transfer (Proposition~\ref{prop:lower}(b)), and by Proposition~\ref{prop:lower}(c) a lower bound for $C_*(\beta)$ of a better order than $\beta^{-1}$ would require systems that do not lie in a fixed space of polynomials. The next two remarks explain where the exponent $4$ comes from.
+Nazarov's lower bound of order $\beta^{-2}$ for real $L^\infty$ \cite[Part~2, lines 335--370]{Na} does not transfer to $C_*(\beta)$ (Proposition~\ref{prop:lower}(b)), but it does transfer to $C_*^{\Re}(\beta)$ (Proposition~\ref{prop:relower}). All our proofs give the real-part form, so an order better than $\beta^{-2}$ for $C_*(\beta)$ requires an argument that does not go through the real-part form (Remark~\ref{rem:phases}). By Proposition~\ref{prop:lower}(c), a lower bound for $C_*(\beta)$ of a better order than $\beta^{-1}$ would require systems that do not lie in a fixed space of polynomials. The next two remarks explain where the exponent $4$ in Theorem~\ref{thm:main} comes from, and how the bounds of Section~\ref{sec:exp2} remove it.
 
 \begin{remark}[Limits of the estimate of the Bregman term]\label{rem:limits}
 For $\psi\in H^2$ and $V\ge0$ in $L^2$ let
@@ -603,11 +891,11 @@ Now $\ell\le\frac1{10}\log10<0.24$, so $\pi^2\ell^2/2<1$, and therefore
 \[
 (1+2H^2)^{-\omega}\le\Bigl(\frac{\pi^2\ell^2}2\Bigr)^\omega\le\Bigl(\frac{\pi^2\ell^2}2\Bigr)^{1-1/L}\le\frac{\pi^2\ell^2}2\,\ell^{-2/L}\le\frac{e^2\pi^2}2\,\ell^2,
 \]
-because $\log(1/\ell)=L-\log L\le L$. This is the first inequality in \eqref{eq:Qupper}. The second follows from $\eps\le b^2=\eps(2-\eps)\le2\eps$, which gives $\eps\le b^2$ and $L\le2\log(\sqrt2/b)$. Since $2e^2\pi^2<146$, for such data the lower bound for $\Br(g',g)$ that Lemma~\ref{lem:test} gives, with any test function, is at most $73\,t^2b^4\log^2(\sqrt2/b)$. So an improvement of the exponent $4$ requires more information about the minimizers than $I(g),I(g')\le\frac12$. We do not know whether functions like $u$ can occur as minimizers. Numerically, the smallest value of $(1+2H^2)^{-\omega}$ over the length of $E$ is about $1.25\,b^4\log^2(1/b)$ (Appendix~\ref{app:numerics}).
+because $\log(1/\ell)=L-\log L\le L$. This is the first inequality in \eqref{eq:Qupper}. The second follows from $\eps\le b^2=\eps(2-\eps)\le2\eps$, which gives $\eps\le b^2$ and $L\le2\log(\sqrt2/b)$. Since $2e^2\pi^2<146$, for such data the lower bound for $\Br(g',g)$ that Lemma~\ref{lem:test} gives, with any test function, is at most $73\,t^2b^4\log^2(\sqrt2/b)$. So an improvement of the exponent $4$ requires more information about the minimizers than $I(g),I(g')\le\frac12$. Section~\ref{sec:exp2} supplies such information. For instance, by Lemma~\ref{lem:apriori}(b) with $M=\pi/2$, every minimizer $g=f+k_\lambda(f)$ with $\|f\|_2\le1$ satisfies $\int_\T(|g|\arctan|g|)^2\,dm\le\pi^2/2$. For the function $u$ this integral equals $\ell(H\arctan H)^2\ge\arctan^2(1/(\pi\ell))/(\pi^2\ell)$, which is larger than $5.29>\pi^2/2$ if $\ell\le\frac1{25}$, in particular if $\eps\le0.008$; for such $r$ the function $u$ is not a minimizer. Numerically, the smallest value of $(1+2H^2)^{-\omega}$ over the length of $E$ is about $1.25\,b^4\log^2(1/b)$ (Appendix~\ref{app:numerics}).
 \end{remark}
 
-\begin{remark}[A conditional bound of order $\beta^{-2}$]\label{rem:conditional}
-Suppose that there is a constant $S$ such that the functions $g$ and $g_j'$ of Lemma~\ref{lem:signs} satisfy $\|g\|_2^2+\|g_j'\|_2^2\le S$ for every $\lambda\in(0,1]$, every finite system satisfying $(B_\R)$, every admissible $(a_j)$ and every $j$. Then $C_*(\beta)\le\frac\pi2(1+S)\beta^{-2}$. Indeed, with $\tau=\nu_{\psi_j}$ in Lemma~\ref{lem:test} we get $|\ip\tau{\psi_j}|=\nst{\psi_j}\ge\beta$ and $\int_\T|\tau|^2(1+V^2)\,dm\le1+S$, hence $\Br(g_j',g)\ge2a_j^2\beta^2/(1+S)$, and Lemma~\ref{lem:signs} gives $\bar\eps_j\Re\ip{F_\lambda}{\psi_j}\ge a_j\beta^2/(1+S)$; the rest of the proofs of Theorem~\ref{thm:finite} and of Theorem~\ref{thm:main} applies without change. We do not know whether such an $S$ exists. The bound $I(g)\le\frac12$ controls $\int_\T\min(|g|,|g|^2)\,dm$ but not $\|g\|_2$: the function $u$ of Remark~\ref{rem:limits} has $I(u)=\frac12$ and $\|u\|_2^2=\ell H^2\ge1/(\pi^2\ell)$. In the numerical experiments of Appendix~\ref{app:numerics} the minimizers were much tamer than such functions.
+\begin{remark}[Bounds of order $\beta^{-2}$ from $L^2$ bounds]\label{rem:conditional}
+Suppose that there is a constant $S$ such that the functions $g$ and $g_j'$ of Lemma~\ref{lem:signs} satisfy $\|g\|_2^2+\|g_j'\|_2^2\le S$ for every $\lambda\in(0,1]$, every finite system satisfying $(B_\R)$, every admissible $(a_j)$ and every $j$. Then $C_*(\beta)\le\frac\pi2(1+S)\beta^{-2}$. Indeed, with $\tau=\nu_{\psi_j}$ in Lemma~\ref{lem:test} we get $|\ip\tau{\psi_j}|=\nst{\psi_j}\ge\beta$ and $\int_\T|\tau|^2(1+V^2)\,dm\le1+S$, hence $\Br(g_j',g)\ge2a_j^2\beta^2/(1+S)$, and Lemma~\ref{lem:signs} gives $\bar\eps_j\Re\ip{F_\lambda}{\psi_j}\ge a_j\beta^2/(1+S)$; the rest of the proofs of Theorem~\ref{thm:finite} and of Theorem~\ref{thm:main} applies without change. The bound $I(g)\le\frac12$ alone controls $\int_\T\min(|g|,|g|^2)\,dm$ but not $\|g\|_2$: the function $u$ of Remark~\ref{rem:limits} has $I(u)=\frac12$ and $\|u\|_2^2=\ell H^2\ge1/(\pi^2\ell)$. Such an $S$ exists. By Corollary~\ref{cor:L2crude}, $S=16+2c_2$ is admissible, which gives $C_*(\beta)\le\frac\pi2(17+2c_2)\beta^{-2}<30.3\,\beta^{-2}$; by Corollary~\ref{cor:L2}, $S=6$ is admissible, which gives $C_*(\beta)\le\frac{7\pi}2\beta^{-2}<11\,\beta^{-2}$. Rescaling the amplitudes, as in the proof of Theorem~\ref{thm:pisix}, improves $\frac{7\pi}2$ to $\pi\sqrt6$.
 \end{remark}
 
 \begin{remark}[The space $U(\T)$]
@@ -615,7 +903,11 @@ Nazarov's main question in the quoted passage, whether $U(\T)$ is large under th
 \end{remark}
 
 \begin{remark}[A question of K.~Ball]\label{rem:ball}
-Let $Z=L^1/H^1_0$, regarded as a real Banach space. By the proof of Lemma~\ref{lem:dual}(a), its dual is $H^\infty$, where $F$ acts by $\phi_F(u+H^1_0)=\Re\int_\T Fu\,dm$ with $\|\phi_F\|=\|F\|_\infty$, and $Z$ has cotype~$2$ by a theorem of Bourgain \cite{Bo}. If $\psi_j\in H^2$ satisfy $(B_\R)$ and $\nst{\psi_j}=1$, then $z_j=\bar\psi_j+H^1_0$ are unit vectors in $Z$ with an upper $2$-estimate with constant $1$, since $\|\sum_jc_jz_j\|_Z=\nst{\sum_jc_j\psi_j}\le\|\sum_jc_j\psi_j\|_2$ for real $c$. Since $\phi_F(z_j)=\Re\ip F{\psi_j}$, Theorem~\ref{thm:main} with $\beta=1$, in the form with $|\Re\ip F{\psi_j}|$ obtained in its proof (Section~\ref{sec:main}), gives for every square-summable sequence $(w_j)$ of positive numbers some $\phi\in Z^*$ with $\|\phi\|\le143\|w\|_2$ and $|\phi(z_j)|>w_j$ for every $j$. This is the conclusion of a question of K.~Ball \cite[\S3.4]{Ba2}, quoted in \cite[Section~6]{CP}, who asks for which spaces it holds for all sequences of unit vectors with an upper $2$-estimate and suggests the spaces of cotype~$2$. For the space $Z$ and sequences of unit vectors with an upper $2$-estimate in the norm of $Z$ that does not come from $(B_\R)$, we do not know the answer.
+Let $Z=L^1/H^1_0$, regarded as a real Banach space. By the proof of Lemma~\ref{lem:dual}(a), its dual is $H^\infty$, where $F$ acts by $\phi_F(u+H^1_0)=\Re\int_\T Fu\,dm$ with $\|\phi_F\|=\|F\|_\infty$, and $Z$ has cotype~$2$ by a theorem of Bourgain \cite{Bo}. If $\psi_j\in H^2$ satisfy $(B_\R)$ and $\nst{\psi_j}=1$, then $z_j=\bar\psi_j+H^1_0$ are unit vectors in $Z$ with an upper $2$-estimate with constant $1$, since $\|\sum_jc_jz_j\|_Z=\nst{\sum_jc_j\psi_j}\le\|\sum_jc_j\psi_j\|_2$ for real $c$. Since $\phi_F(z_j)=\Re\ip F{\psi_j}$, Theorem~\ref{thm:main} with $\beta=1$, in the form with $|\Re\ip F{\psi_j}|$ obtained in its proof (Section~\ref{sec:main}), gives for every square-summable sequence $(w_j)$ of positive numbers some $\phi\in Z^*$ with $\|\phi\|\le143\|w\|_2$ and $|\phi(z_j)|>w_j$ for every $j$; Theorems~\ref{thm:exp2} and~\ref{thm:pisix}, which are stated in the real-part form, improve $143$ to $27.09$ and to $7.70$. This is the conclusion of a question of K.~Ball \cite[\S3.4]{Ba2}, quoted in \cite[Section~6]{CP}, who asks for which spaces it holds for all sequences of unit vectors with an upper $2$-estimate and suggests the spaces of cotype~$2$. For the space $Z$ and sequences of unit vectors with an upper $2$-estimate in the norm of $Z$ that does not come from $(B_\R)$, we do not know the answer.
+\end{remark}
+
+\begin{remark}[Real signs and complex phases]\label{rem:phases}
+The proofs of Theorems~\ref{thm:main}, \ref{thm:exp2} and~\ref{thm:pisix} maximize over real signs and compare one sign at a time, which controls $\Re\ip F{\psi_j}$; by Proposition~\ref{prop:relower}, no proof of the real-part form gives an order better than $\beta^{-2}$. One may instead maximize $\Psi_\lambda(f_\eps)$ over complex phases $\eps\in\T^n$, where $f_\eps=\sum_j\eps_ja_j\psi_j$ and $\|f_\eps\|_2\le\sqrt2$ by (A1). Let $\bar\eps$ be a maximizer, let $g$ be the corresponding minimizer and $r_j=\overline{\bar\eps_j}\ip{F_\lambda}{\psi_j}$, and for $\eta\in\T$ let $g_\eta$ be the minimizer for the phases in which $\bar\eps_j$ is replaced by $\eta\bar\eps_j$. By Lemma~\ref{lem:split}, $a_j\Re((1-\bar\eta)r_j)\ge\Br(g_\eta,g)\ge0$ for all $\eta\in\T$, so $r_j$ is real and nonnegative if $a_j>0$. The proof of Lemma~\ref{lem:test}, which works for complex $t$, gives $\Br(g_\eta,g)\ge\frac12a_j^2|1-\eta|^2Q(\psi_j,V_\eta)$, with $Q$ as in Remark~\ref{rem:limits} and $V_\eta=(|g|^2+|g_\eta|^2)^{1/2}$; since $\Re((1-\bar\eta)r_j)=\frac12|1-\eta|^2r_j$, we get $|\ip{F_\lambda}{\psi_j}|=r_j\ge a_jQ(\psi_j,V_\eta)$ for $\eta\ne1$. By the Cauchy--Schwarz inequality, $Q(\psi,V)\le\|\psi\|_2^2$, and for the system in the proof of Proposition~\ref{prop:relower}, $\|\psi_j\|_2^2=2/n<4\beta^2/(3-2\beta^2)$. So for that system this lower bound is of order at most $a_j\beta^2$, although the system has a solution with $\|F\|_\infty=\sqrt2$ (Proposition~\ref{prop:lower}(b)). This suggests, but does not prove, that comparisons of one phase at a time lead at best to constants of order $\beta^{-2}$; other functionals and other ways of passing to the limit are not covered by this observation.
 \end{remark}
 
 \appendix
@@ -630,7 +922,9 @@ The computations below are evidence only; no statement of the paper depends on t
 
 \emph{The example of Remark~\ref{rem:limits}.} For $\psi$ the normalized Szeg\H{o} kernel at $r$ and $V=\sqrt2H\mathbf 1_E$ with $I(H\mathbf 1_E)=\frac12$, the classical formula for the weighted infimum gives $Q(\psi,V)=(1+2H^2)^{-\omega}$, which a direct discrete weighted least-squares computation confirmed ($M=2048$, $r=0.97$, relative agreement better than $5\cdot10^{-3}$). Minimizing over the length of $E$ gives $Q/(b^4\log^2(1/b))$ between $1.25$ and $1.27$ for $1-r$ from $10^{-2}$ to $10^{-8}$. The script \texttt{code/constants.py} checks \eqref{eq:Qupper} for the specific choice $\ell=\eps\log(1/\eps)$ and $1-r=10^{-k}$, $k\in\{1,2,3,4,6,8,12,16\}$; the ratio of $Q$ to the right-hand side was between $0.011$ and $0.049$.
 
-\emph{Minimizers.} For a single function $\psi_1=P_+u$, where $u$ is a real spike of width $w\in\{2,4,\dots,64\}$ grid points on $M=2048$ points with mean $u^2=1$, the minimizer $g$ at $\lambda=0$ had $\|g\|_2\le0.83$ and $\max|g|$ between $7.8$ and $26$. This is weak evidence, on one family only, for the hypothesis of Remark~\ref{rem:conditional}.
+\emph{Minimizers.} For a single function $\psi_1=P_+u$, where $u$ is a real spike of width $w\in\{2,4,\dots,64\}$ grid points on $M=2048$ points with mean $u^2=1$, the minimizer $g$ at $\lambda=0$ had $\|g\|_2\le0.83$ and $\max|g|$ between $7.8$ and $26$. These values are consistent with Corollaries~\ref{cor:L2crude} and~\ref{cor:L2}, which give $\|g\|_2^2\le3\|f\|_2^2$ for $\lambda>0$.
+
+\emph{Section~\ref{sec:exp2}.} The script \texttt{code/check\_v2.py} computes the partial minimizer for $\Phi_{1,1}$, $\Phi_{3/4,1}$ and $\Phi_{3/4,s}$ with $s=(2\sigma_{3/4})^{1/2}$ on $1024$ grid points, for $\lambda\in\{10^{-2},10^{-5}\}$ and six normalized inputs: Szeg\H{o} kernels at radii $0.9$ and $0.99$, Riesz projections of spikes of widths $2$ and $8$ grid points, a sum of eight kernels with random phases, and a kernel plus a spike. The ratio of $X_R$ to the bound of Lemma~\ref{lem:apriori}(a), maximized over $60$ values of $R$, was at most $0.15$; the ratio of $\|W\|_2^2+(\int_\T W\,dm)^2$ to the bound of Lemma~\ref{lem:apriori}(b) was at most $0.65$; the identity in Lemma~\ref{lem:apriori}(b) held to relative accuracy $4\cdot10^{-11}$ for the kernel at radius $0.9$, $4\cdot10^{-4}$ for the other kernel inputs, and about $5\cdot10^{-2}$ for the inputs with spikes, whose discrete products alias; the ratio in Lemma~\ref{lem:moment} was at most $0.055$; and the ratio $\|g\|_2^2/(3\|f\|_2^2)$ in Corollary~\ref{cor:L2} was at most $0.46$. In an independent implementation of the whole argument of Theorem~\ref{thm:finitealpha} ($512$ grid points, $\lambda=10^{-4}$, $n=6$, all $64$ sign patterns, $\alpha=\frac34$, $s\in\{1,5.165\}$, five families including the system of Proposition~\ref{prop:relower}), the splitting identity held with error at most $1.1\cdot10^{-10}$, and $\bar\eps_j\Re\ip G{\psi_j}$ was at least $1.97$ times the lower bound $a_j\beta_j^2/(1+2\sigma_\alpha/s^2)$, where $\beta_j$ is the discrete dual norm; the minimum occurred for the system of Proposition~\ref{prop:relower}.
 
 \emph{The variant of Remark~\ref{rem:constant}.} An implementation of the variant, which is not proved in this paper, gave solutions with $\max|F|\le1.44$ and $\min_k\bar\eps_k\Re\ip F{\psi_k}/(a_kb_k^4)=92$ on systems of reproducing kernels.
 

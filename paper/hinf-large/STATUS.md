@@ -164,3 +164,110 @@ audit 2); only Appendix A refers to it.
 
 (History) **Awaiting confirmation of revision 1 by both paper auditors** (revision 1 written 2026-12-08 02:36 UTC by the system clock; draft
 written 02:00 UTC; no git operations performed). The paper is not final.
+
+---
+
+# Version 2 (exponent 2)
+
+Written 2026-12-08, finished 11:25 UTC by the system clock; no git operations performed. The v1 record above (FINAL; `main.tex`
+df07c301…, `main.pdf` 7eb603f0…, 15 pp.) is kept as it was. Version 2 edits `main.tex` in place.
+
+- Paper: `main.tex` / `main.pdf`, **22 pp.**, same title. Author line and PDF Author "Curated by Paata Ivanisvili"; Creator and
+  Producer empty. The acknowledgment line is byte-identical to v1 and is still the only mention of companies or software agents in
+  the paper and the code.
+- Build: four pdflatex passes; no warnings, no undefined references, no over- or underfull boxes. Auxiliary files removed.
+- **md5 (version 2): `main.tex` 6437bee44e4b9ad93ccd9a1daa7781a0 (974 lines); `main.pdf` cffb9b3fddfb8a4ee11b08cef7dc6a43.**
+- Numbering: new §1.4 "Exponent 2" (Theorems 1.8, 1.9, Proposition 1.10) and new §9 "Exponent 2" (Lemmas 9.1–9.7, Theorems 9.8–9.9,
+  Lemma 9.10, Corollary 9.11, Lemma 9.12). The old §1.4–§1.7 are now §1.5–§1.8; the old §9 is now §10 (Problem 10.1, Remarks
+  10.2–10.5, new Remark 10.6). The proof of Proposition 1.10 is at the end of §8.
+- Sources: `targets/hinf-large/constructor_B.md` (Lemma B.1, Corollary B.2, Theorem B.3, Lemma B.4, Corollaries B.4 and B.5,
+  Proposition B.10, §7(c), §8.2), `audit_hostile_B.md` (fixes F1–F9, Remark B.9, literature), `blind_reconstruction_B.md`
+  (Lemma L2, Lemma P, Corollary J′, Lemma K2, E1–E4), and the coordinator's verdict on the second pass in `AUDIT.md`.
+- Answer and scope: N140 stays SOLVED. New: the uniform constant has Nazarov's order β⁻². C_*(β) ≤ C_*^{Re}(β) ≤ 27.09β⁻²
+  (24.19β⁻² optimized) is verified; C_*^{Re}(β) ≤ π√6β⁻² < 7.70β⁻² is flagged (item 1 below). The real-part form is of exact order
+  β⁻² (Proposition 1.10). For the modulus form the order is open, between β⁻¹ and β⁻²; the paper says this in the abstract, in §1.4
+  ("Scope") and in §10.
+
+## Version 2: new results and their sources
+| Item (v2 numbering) | Statement | Source | Status |
+|---|---|---|---|
+| Thm. 1.8(a), Thm. 9.8 | (B_ℝ) only: F ∈ H^∞, ‖F‖_∞ ≤ m_{3/4}(2σ_{3/4})^{1/2} < 13.543, \|Re⟨F,ψ_j⟩\| ≥ a_j‖ψ_j‖_*²/2. Finite form: ‖F‖_∞ ≤ s·m_α, \|Re⟨F,ψ_j⟩\| ≥ a_j‖ψ_j‖_*²/(1+2σ_α/s²) | constructor Cor. B.4 | VERIFIED (hostile B; blind B E2). "13.55" corrected to 13.543 (F4) |
+| Thm. 1.8(b), Thm. 9.9 | (B_ℝ) + (N_β): F ∈ A, ‖F‖_∞ ≤ 27.09β⁻², \|Re⟨F,ψ_j⟩\| ≥ a_j; with α = 0.8407: 24.19 and 12.091 | constructor Thm. B.3, Cor. B.5 | VERIFIED (hostile B; blind B E1 and E3, with its own constant) |
+| Lemmas 9.1, 9.2 | properties of Φ_{α,s}, φ'' = (1+r²/s²)^{−α}; transfer of Lemmas 3.2(i)–(iii), 4.2–4.5 and of the limit argument | constructor Lemma 1.1 (class (G)) | verified in substance (hostile B). Hessian at 0 written as ω(0)I = I (F1). Lemma 9.1(iii), (iv) also list the Lipschitz bound for ∇Φ and the upper Bregman bound, so the transfer covers every property of Lemma 3.1(i)–(iv) |
+| Lemma 9.3 | identity (9.1): ∫v w̄ dm + λ∫\|k\|² w̄ dm = ⟨f, Gw⟩ for w ∈ H^∞, v = gḠ | constructor (proof of Lemma B.1); blind B (Remark 2.1, Lemma L2) | stated here as a separate lemma (item 2) |
+| Lemma 9.4(a) | weak L²: X_R ≤ 2M²‖f‖₂²/(φ'(R)²R), with no λ-term | constructor Lemma B.1 (which has an extra 8√λ‖f‖²/φ'(R)) | streamlined (item 2) |
+| Lemma 9.4(b), Cor. 9.5 | ‖W‖₂² + (∫W)² = 2‖P₊(fḠ)‖₂² ≤ 2M²‖f‖₂²; ‖g‖₂² ≤ 8 + c₂ for ‖f‖₂ ≤ 1 | blind B Lemma L2; hostile B Remark B.9 and F9 (re-derived) | item 3 |
+| Lemma 9.6 | moment bound ∫Ψ_α(\|g\|/s) dm ≤ σ_α/s² | constructor Cor. B.2 | VERIFIED. σ_α is defined directly as α2^αA_α + ∫₁^∞Ψ_α''b_α; this equals the constructor's σ, since min(A₁, B₁) = A₁ |
+| Lemma 9.7 | Br(g',g) ≥ t²b²/(2(1+2σ_α/s²)) | constructor Lemma B.4 | statement VERIFIED; proof streamlined (item 2) |
+| Lemma 9.10, Cor. 9.11, Lemma 9.12, Thm. 1.9 | r² ≤ 2φ(r) + (4/π²)(r arctan r)²; ‖g‖₂² ≤ 3‖f‖₂²; Br ≥ t²b²/(2(1+6ρ²)); π√6/2 (non-uniform), π√6β⁻² (H^∞), 7.70β⁻² (A) | blind B (Lemma P, Cor. J′, Lemma K2, E1–E3) | **beyond the double-verified list** (item 1) |
+| Prop. 1.10 (proof in §8) | C_*^{Re}(β) ≥ (3/(√2π))β⁻² − √2/π > 0.675β⁻² − 0.451 for 0 < β ≤ √3/2 | constructor Prop. B.10; blind B E4 | VERIFIED; known in substance (credits below). The proof of ‖ψ_j‖_* ≥ (3/(2n))^{1/2} uses the Möbius map of the constructor and the arithmetic–geometric mean inequality |
+| Constants (§9.3) | m_{3/4} = 2.622058…, q_{3/4}(1) = 0.452482…, σ_{3/4} = 13.33754…, 27.08477…, 13.54238…; Riemann-sum upper bounds σ_{3/4} < 13.3377 and 27.085; α = 0.8407: 24.1813…, upper bound < 24.1815 | constructor; hostile B (F7) | recomputed in `code/constants_v2.py`. The Riemann-sum bound at α = 0.8407 is new here (C ≤ 24.181449, C/2 ≤ 12.090725) |
+
+## Version 2: credits (as printed in the paper)
+- The profile φ'' = (1 + r²/s²)^{−α}, ½ < α < 1, is Nazarov's L^p functional (coe.tex Part 2, lines 410–442, with s = 1 and
+  α = 1 − 2/p). Credited in §1.5, §1.7 and §9.1, with the difference in use: Hölder's inequality against ‖ψ_j‖_q there; a bounded
+  gradient and integrability against weak-L² tails here (F3).
+- Proposition 1.10 is "known in substance": it is Nazarov's lower bound for real L^∞ (coe.tex Part 2, Remark 1, lines 335–370),
+  transferred to the real-part form as in the paper's Proposition 1.7(b); the new point is the bound (3/(2n))^{1/2} for the dual
+  norms. Credited in §1.7 (F2).
+- The L² identity of Lemma 9.4(b) is due to blind reconstruction B (Lemma L2) and was re-derived in hostile audit B (Remark B.9).
+  The paper does not cite internal documents; the credit is recorded here.
+- Novelty: §1.7 says that Theorems 1.2–1.4, 1.8 and 1.9 and the combination of ingredients in their proofs are new as far as we
+  can tell. Hostile audit B found no earlier bound of order β⁻² for H^∞.
+
+## Version 2: items beyond the double-verified list (flagged for the paper audits)
+1. **Theorem 1.9 and its proof** (§9.5: Lemma 9.10, Corollary 9.11, Lemma 9.12): K = π√6, K' = π√6/2, and 7.70β⁻² in the disc
+   algebra. This is the route of blind reconstruction B. By `AUDIT.md` it rests on Lemma L2, which the hostile auditor re-derived,
+   and it may be used only with its complete proof, which the paper gives. The proof of Lemma 9.10 uses two numerical evaluations,
+   √(1+1.43²) ≤ 1.745 < 1/(π/2 − 1) = 1.7519… and G(1/1.43) = 0.0257… > 0, which `code/constants_v2.py` checks. The abstract, §1.4
+   and §10 quote π√6. If Theorem 1.9 is not accepted, these places must fall back to 27.09β⁻² and 13.543.
+2. **Streamlined proofs for Theorem 1.8.** The statements and constants are the verified ones, but the proofs are shorter than the
+   audited ones. (a) Lemma 9.4(a) has no λ-term, because the λ cross terms in identity (9.1) cancel exactly (blind B, Remark 2.1);
+   the constructor's Lemma B.1 carried an extra 8√λ‖f‖²/φ'(R). (b) Lemma 9.7 uses the plain norming function ν_ψ and the
+   subadditivity of y ↦ (1+y)^α − 1, without the outer cutoff, θ, Y or λ₀ of the constructor's Lemma B.4. (c) σ_α is defined
+   without min(A₁, B₁); the value is unchanged. (d) Identity (9.1) is stated once (Lemma 9.3) and used for both parts of Lemma 9.4.
+3. **Lemma 9.4(b), Corollary 9.5 and Remark 10.3.** Remark 10.3 now says that S = 16 + 2c₂ is admissible, giving
+   (π/2)(17 + 2c₂)β⁻² < 30.3β⁻²; that S = 6 is admissible, giving (7π/2)β⁻² < 11β⁻²; and that rescaling gives π√6. These come from
+   blind B Lemma L2 and hostile B Remark B.9 and F9; they are not in the coordinator's VERIFIED list.
+4. **Remark 4.10** (consistency update). For ‖f‖₂ ≤ 1 the minimizers k_λ(f) are bounded in L² uniformly in λ (Corollary 9.5), so a
+   weak limit point attains the infimum at λ = 0, by weak lower semicontinuity of I. This is new, with a short proof in the remark,
+   and it is not used. In v1 the remark said that attainment was unknown.
+5. **Remark 10.2** (new last sentences). By Lemma 9.4(b), ∫(|g| arctan|g|)² dm ≤ π²/2 for minimizers with ‖f‖₂ ≤ 1, while the
+   function u gives ℓ(H arctan H)² ≥ arctan²(1/(πℓ))/(π²ℓ) > 5.29 when ℓ ≤ 1/25, in particular when ε ≤ 0.008. New; the numbers are
+   in `code/constants_v2.py`.
+6. **Remark 10.6** (real signs and complex phases). The proved parts (r_j ≥ 0, r_j ≥ a_jQ(ψ_j, V_η), Q ≤ ‖ψ‖₂², and
+   ‖ψ_j‖₂² = 2/n < 4β²/(3 − 2β²) on the system of Proposition 1.10) follow constructor §7(c), which hostile B marked valid. The
+   conclusion is worded "suggests, but does not prove" (F5).
+7. **Immediate consequences added for consistency:** Remark 6.1(a) (π√6 for inner functions); Remark 6.2 (Cβ⁻²log²(e/β) with
+   Theorem 1.8); Remark 7.2 and the paragraph after Proposition 1.6 (admissible constants of order β⁻² now exist, by a different
+   argument); Remark 10.5 (143 improved to 27.09 and 7.70 in Ball's question).
+8. **Constants at α = 0.8407** (24.19 and 12.091). Hostile B recomputed 24.1813 by quadrature; the Riemann-sum upper bound is new
+   here. §9.3 states that the numerical constants of Theorem 1.8 rest on these computations, and that the order β⁻² needs only
+   σ_α < ∞ (F7).
+9. **Appendix A, paragraph "Section 9"**: the new script `code/check_v2.py` (discrete model, evidence only) and the constructor's
+   pipeline (§8.2: splitting identity to 1.1·10⁻¹⁰; the final ratio is at least 1.97 against a prediction of at least 1).
+
+## Version 2: fixes of hostile audit B
+F1: Lemma 9.1(ii), Hessian ω(0)I = I at 0. F2: §1.7, credit for Proposition 1.10. F3: §1.5, §1.7 and §9.1, credit for the L^p
+profile. F4: 13.543 in Theorem 1.8(a). F5: Remark 10.6, conclusion labelled as not proved. F6: no undefined exponent symbol; the
+orders are written out ("between β⁻¹ and β⁻²", "exact order β⁻²"). F7: §9.3 (quadrature, Riemann-sum upper bounds, the order needs
+only σ_α < ∞). F8: optional and not applicable (it concerns the constructor's Remark B.6, which the paper does not use). F9:
+Lemma 9.4(b), Corollary 9.5 and Remark 10.3.
+
+## Version 2: weakened or not included
+- Nothing from version 1 is weakened. Theorems 1.2–1.4 and 5.1, Propositions 1.6 and 1.7 and their proofs are unchanged.
+  Theorem 1.2 (143β⁻⁴) stays as the first, simpler bound.
+- The abstract no longer mentions BMOA and H^p; Proposition 1.6 is unchanged.
+- Not included: the constructor's Remark B.6; the condition (ME_γ) and the discussion of non-local estimates in its §7; any choice
+  of s other than s = (2σ_α)^{1/2}; the numerics of blind B and of hostile B §3 (Appendix A reports `code/check_v2.py` and the
+  constructor's §8.2 only).
+
+## Version 2: code
+`code/constants_v2.py` (about 5 s on one core; output `code/constants_v2_output.txt`) computes the constants of §9.3 (quadrature, a
+ternary search for the optimal α, monotone Riemann sums at α = ¾ and α = 0.8407) and checks the numbers in Lemma 9.10, Remarks 10.2
+and 10.3 and Proposition 1.10. `code/check_v2.py` (a few minutes on one core; output `code/check_v2_output.txt`) tests Lemma 9.4(a)
+and (b), Lemma 9.6 and Corollary 9.11 on 1024 grid points; every predicted ratio is below 1 (worst values 0.149, 0.642, 0.054 and
+0.453). `code/constants.py` is unchanged. The code folder is 40 KB.
+
+## Version 2: status
+**Version 2: awaiting two independent paper audits**

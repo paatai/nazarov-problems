@@ -14,6 +14,7 @@ Section 9, Route 1 (functional Phi_{alpha,s}, phi'' = (1+r^2/s^2)^(-alpha)):
   alpha=3/4  nonunif   = 13.5423844767819
   alpha=3/4  monotone Riemann sums: sigma <= 13.337685913, C <= 27.084914, C/2 <= 13.542457
   optimum alpha = 0.84066881, C = 24.1813254;  alpha = 0.8407: C = 24.18132575
+  alpha=0.8407  monotone Riemann sums: sigma <= 17.070270433, C <= 24.181449, C/2 <= 12.090725
   alpha = 1: m = 1.57079632679 (= pi/2 = 1.57079632679)
 
 Section 9, Route 2 (functional of Section 3) and Remark 10.3:

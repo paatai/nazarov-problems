@@ -1,0 +1,46 @@
+PASS  Lemma 9.1 on 250 (n, ell, pattern) cases: atoms in [0, ell/2], <= 2^n atoms, ||mu|| <= 1, mu^(k_j) = 0, |mu^(N)| >= (ell/e)^n  max (ell/e)^n/|mu^(N)| = 3.679e-01
+PASS  Theorem E(i): head of T_mu h vanishes, multiplier identity, ||T_mu h||_{L2(I')} <= ||mu|| ||h||_{L2(I)} (6 random h)
+PASS  Theorem E(ii): z^r h#(z^M) = M^-1 sum zeta^-r h(zeta z); h#^(N') = h^(N); comb = preimage of A_{1,alpha}; int_{A_1}|h#|^2 <= int_{A_M}|h|^2 (6 random h)
+PASS  Theorem E(i), truncated extremal value (head + 400 block coefficients, Lagrange dual upper bound) <= sqrt2 (e/ell)^n rho^(ell/2) in 24 cases  max ratio 5.245e-01
+      ell=0.50 rho=1e-02 n=0           V_trunc<=1.407e-01  bound=4.472e-01
+      ell=0.50 rho=1e-02 dense n=2     V_trunc<=6.362e-01  bound=1.322e+01
+      ell=0.50 rho=1e-02 lacunary n=3  V_trunc<=2.966e-01  bound=7.186e+01
+      ell=0.50 rho=1e-02 dense n=3     V_trunc<=6.523e-01  bound=7.186e+01
+      ell=0.50 rho=1e-03 n=0           V_trunc<=4.418e-02  bound=2.515e-01
+      ell=0.50 rho=1e-03 dense n=2     V_trunc<=4.376e-01  bound=7.433e+00
+      ell=0.50 rho=1e-03 lacunary n=3  V_trunc<=1.533e-01  bound=4.041e+01
+      ell=0.50 rho=1e-03 dense n=3     V_trunc<=6.108e-01  bound=4.041e+01
+      ell=0.50 rho=1e-04 n=0           V_trunc<=1.384e-02  bound=1.414e-01
+      ell=0.50 rho=1e-04 dense n=2     V_trunc<=2.416e-01  bound=4.180e+00
+      ell=0.50 rho=1e-04 lacunary n=3  V_trunc<=7.818e-02  bound=2.272e+01
+      ell=0.50 rho=1e-04 dense n=3     V_trunc<=4.576e-01  bound=2.272e+01
+      ell=0.25 rho=1e-02 n=0           V_trunc<=4.171e-01  bound=7.953e-01
+      ell=0.25 rho=1e-02 dense n=2     V_trunc<=8.092e-01  bound=9.402e+01
+      ell=0.25 rho=1e-02 lacunary n=3  V_trunc<=7.801e-01  bound=1.022e+03
+      ell=0.25 rho=1e-02 dense n=3     V_trunc<=8.303e-01  bound=1.022e+03
+      ell=0.25 rho=1e-03 n=0           V_trunc<=2.332e-01  bound=5.964e-01
+      ell=0.25 rho=1e-03 dense n=2     V_trunc<=7.621e-01  bound=7.051e+01
+      ell=0.25 rho=1e-03 lacunary n=3  V_trunc<=7.590e-01  bound=7.666e+02
+      ell=0.25 rho=1e-03 dense n=3     V_trunc<=8.089e-01  bound=7.666e+02
+      ell=0.25 rho=1e-04 n=0           V_trunc<=1.300e-01  bound=4.472e-01
+      ell=0.25 rho=1e-04 dense n=2     V_trunc<=7.493e-01  bound=5.287e+01
+      ell=0.25 rho=1e-04 lacunary n=3  V_trunc<=6.800e-01  bound=5.749e+02
+      ell=0.25 rho=1e-04 dense n=3     V_trunc<=7.555e-01  bound=5.749e+02
+PASS  Theorem F: complement of the image of omega E (E = q intervals, |E| <= a) contains an arc >= 1/(2q) (3000 random cases)  min longest*2q = 1.0386
+PASS  Theorem F, q = 1: 128 log(2e) = 216.7228 (paper: approx 216.7)
+PASS  Theorem F implies constructor Theorem 2 (128q log(2eq) below 1024 log 51200 and 6144 q^2 log(100*8^(576 q^4)), q <= 1000)
+PASS  Theorem E(i) implies constructor Corollary 4.3 (e/ell <= 100*8^(m^2), ell/2 >= 1/(8m), m = ceil(6/ell^2)), 2000 values of ell
+PASS  Theorem E(ii) implies constructor Theorem 1: 2e < 51200 and 1/4 >= 1/32
+PASS  Remark 9.3: 96*2*log2 + 384 log(192/(1/2)) = 2418.13
+PASS  Remark 9.4: kappa = 2 log2 72 = 12.3399, 24 pi (1 + kappa) = 1005.80
+PASS  Remark 9.4: X <= (Y0/X)^kappa 2 delta^(1/2), Y0 >= 1, implies X <= 2 Y0 delta^(1/(2+2kappa)) (random tests)
+PASS  Proposition 9.5: R = 32b/pi^2 gives (1/pi)(2b/R)^(1/2) = 1/4; threshold 8*64/pi^2 = 51.8764
+PASS  Proposition 9.5: K(sigma) equals the circle average of the half-plane Poisson kernel (5 values)
+PASS  Proposition 9.5: int K = 1.0, ||K||_2^2 = 0.202642367284676, 2/pi^2 = 0.202642367284676
+PASS  Proposition 9.5: int x^2/sinh^2 = pi^2/6, int x^2/cosh^2 = pi^2/12
+PASS  Proposition 9.5: circle averages of |sin t| and log|sin t| are 2/pi and -log 2
+PASS  Proposition 9.5: K is even and positive (sample points)
+PASS  Section 9.4: Re(1+e^{it})^2 = 2cos t(1+cos t) <= 4 on T and <= 0 where cos t <= 0; min Re(1+w)^2 on |w|<=1/2 is 1/4
+PASS  Proposition 9.6: |v_r|^2 = P_{r zeta0} on T and ||v_r||_2 = 1
+
+20 of 20 checks passed.
