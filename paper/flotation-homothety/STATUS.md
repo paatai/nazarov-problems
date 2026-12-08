@@ -413,3 +413,257 @@ new as far as we can tell; N123 PARTIAL. Marked final 2026-12-08 09:51 PT.
 (Coordinator, 2026-12-08: `code/test_radon.out` renamed `code/test_radon_output.txt` so that it is tracked (project rule: paper outputs are .txt); content unchanged.)
 
 (History) Revision 1 was awaiting confirmation by both paper auditors; both re-reviews returned PASS.
+
+# Version 2
+
+**Version 2: awaiting two independent paper audits.**
+
+Written 2026-12-08, from 22:56 to 23:28 UTC by the system clock. The writer performed no git write operations; only the
+read-only `status`, `log`, `diff` and `check-ignore` were used. The two new files in `code/` are not git-ignored. Everything above this heading (the version-1 record, 415 lines, md5
+b2fec6052578df270d31a0a00737043b before this part was appended) is unchanged.
+
+- Files:
+  - **`main.tex` md5 75b718102ca59a6f1a7abc1e4306610e (990 lines); `main.pdf` md5 2fee416f9074125b1614ec20154bceac; 22 pp.**
+  - Version 1 (FINAL, revision 1): `main.tex` fc13e059a9ea1c62dd4c1ab99892e919 (607 lines), `main.pdf`
+    0e79ef47eaa0e0cfceb559ba99c8df5d, 13 pp. `REVISIONS.md`, `AUDIT_paper_1.md`, `AUDIT_paper_2.md`, `code_audit1/` and
+    `code_audit2/` are unchanged and refer to version 1.
+  - New in `code/`: `constants_local.py` (md5 78232b2691bc5e0435f6ecc066f6939a) and `constants_local_output.txt` (md5
+    4f4b5c08cb342a98683ee42070d40284). The three version-1 files in `code/` are unchanged.
+- Title: "Symmetric planar bodies homothetic to their convex bodies of flotation: local rigidity and C² limits as the density
+  tends to one half" (version 1: "… C² limits as the density tends to one half are ellipses"). The running head ("Symmetric
+  flotation homotheties near density one half"), the author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, the
+  acknowledgment line and the bibliography (sixteen items, none new) are unchanged.
+- Build (pdfTeX 1.40.25, TeX Live 2023): four passes of `timeout 600 nice -n 10 pdflatex -interaction=nonstopmode main.tex` in a
+  fresh /tmp directory, with `SOURCE_DATE_EPOCH=1796772190` (2026-12-08 23:23:10 UTC, the PDF's CreationDate) and
+  `FORCE_SOURCE_DATE=1`; only `main.pdf` was copied back, so there are no auxiliary files in the paper directory.
+  - The log has no warnings, no undefined references or citations, no over- or underfull boxes and no rerun request.
+  - A second build in another fresh directory with the same epoch gives the same md5.
+  - `pdfinfo`: Title as above (`C\texttwosuperior{}` in `pdftitle`), Author "Curated by Paata Ivanisvili", and Subject,
+    Keywords, Creator and Producer empty.
+  - An intermediate build had one underfull vbox (p. 4). Joining the new credit sentences of §1.5 to the preceding paragraph
+    removed it.
+- A case-insensitive search of `main.tex`, the text of `main.pdf`, the two new files in `code/` and this part for names of
+  companies, labs, products or software agents and for e-mail addresses finds only the mandated acknowledgment line in the paper.
+  The only other hits are "llm" inside `\smallmatrix`.
+- Answer and scope, as in the coordinator's verdict, second pass (`targets/flotation-homothety/AUDIT.md`, 14:52 PT): **N123
+  stays PARTIAL (stronger).**
+  - New and verified: Theorem 1.5 (= Theorem B), Corollary 1.6 (= (C1)) and Corollary 1.7 (= (C2)). Problem 6.3 of version 1
+    is answered positively.
+  - Open:
+    - the symmetric global case for a single D (Question (Q));
+    - smaller m, in particular m = 2 (Problem 6.4, new);
+    - non-smooth Radon limits such as the affine-regular hexagon.
+  - The abstract (last sentence), §1.6 (Scope) and the last paragraph of §6.5 say this.
+
+## Version 2: sources
+All in `targets/flotation-homothety/`:
+- `AUDIT.md` (md5 08023cdf0f2d6984203f8631847c23ef): the parts "Second pass" and "Coordinator's verdict, second pass" (14:52 PT),
+  followed for the scope.
+- `constructor_B.md` (md5 607831ba831a06ef4fd184e898af675e, commit 9e47c29f): the statements, the proofs (Lemmas B0–B6,
+  Theorem B, (C1), (C2)) and the constant ledger.
+- `audit_hostile_B.md` (md5 8ba79e306ae74d1c0fd85788705c1f4c): VALID WITH FIXES. Fixes F1–F4 and the optional sentence on the
+  sum norm are applied (see below).
+- `blind_reconstruction_B.md` (md5 6f9bf95083f93c49350f02dd5b095015): VALID by a different route, with m = 5. It is one proof
+  only, so it is used only for Remark 6.5, which is labelled an outline that the paper does not claim.
+- `code_B/constants.txt` (md5 eb4a651b5d00dbb6ace985d94bb6921d) and `code_hostile_B/constants_hostile.txt` (md5
+  a0b42f2bf0bb5fae9a008e2fe86f900b). Every value in Table 1 agrees with both files to the printed digits.
+
+## Version 2: new results and their status
+"Verified" means in the coordinator's second-pass verified list (hostile audit B and blind reconstruction B). The proofs in
+§§5.2–5.9 are the writer's write-up of constructor B §§3–10, with the constructor's constants, chosen in the same order.
+
+| Item | Statement | Source | Status |
+|---|---|---|---|
+| Theorem 1.5(a) | h_K = 1 + f, f ∈ C⁹, f̂_0 = f̂_{±2} = 0, ‖f‖_{C⁹} ≤ 2·10⁻⁶, K^D = λK with D ∈ (0, ½), λ ∈ (0, 1/5] ⟹ K = B | constructor B Theorem B(a) | verified (hostile B VALID; the blind proves (b) by another route, not (a) with these constants: item 2); NEW as far as we can tell |
+| Theorem 1.5(b) | absolute γ > 0: origin-symmetric, K^D = λK with D ∈ (23/50, ½), ‖h_{AK} − 1‖_{C⁹} < γ ⟹ ellipse; γ = min{0.06, 2·10⁻⁶/C₉}, not explicit | constructor B Theorem B(b), with F1 | verified (hostile B VALID WITH FIXES; blind B H1 VALID); NEW as far as we can tell |
+| Corollary 1.6 | rigidity in the C^{9,α}-bounded classes of Corollary 1.4 for D ∈ (½ − ε, ½) | constructor B (C1), with F1, F2 | verified (hostile B VALID WITH FIXES); NEW as far as we can tell; item 2 |
+| Corollary 1.7 | for every D₀ ∈ (0, ½), one C⁹-neighbourhood γ(D₀) of the ellipses for all D ∈ [D₀, ½) | constructor B (C2); ANRSY Thm 1.1 | verified (hostile B VALID; blind B H2 VALID); NEW as far as we can tell |
+| Lemma 5.1 | the segment h_s = 1 + sf stays in 𝒦(7/8, 9/8, 7/8, 9/8), resp. 𝒦(9/10, 11/10, 9/10, 11/10) | constructor B Lemma B0 | hostile B VALID |
+| Lemma 5.2, Table 1 | chord endpoints along the segment: regularity, angles σ₀ = 3/5, σ* = 9/11, formulas, bounds c₁–c₉, Ξ₀–Ξ₂ | constructor B Lemma B2 | hostile B VALID; constants recomputed (`code/constants_local.py`) |
+| Lemma 5.3 | (a) Φ_λ − Φ₀ = λ²𝓔_λ exactly; (b)–(e) bounds uniform in λ ≤ 1/5 | constructor B Lemma B3 | hostile B VALID; (a) generalised (item 4) |
+| Lemma 5.4 | m_k = cot β·μ_k(π/2 − β); m_k ≥ √3/2 − 1/3 (k ≡ 0 mod 4), m_k ≥ 16λ²/π² (k ≡ 2 mod 4, \|k\| ≥ 6) for λ ≤ ½; the linearisation 𝓛_λ | constructor B Lemma B1; [ANRSY, p. 103] | hostile B VALID (independent numerics in `code_hostile_B/multipliers_hostile`) |
+| Lemma 5.5 | ∫𝒢ψ′ = ∫(𝓔 − 𝓔(θ₀))(1 − ψ′); 𝒢 ≥ 0 for solutions (Lemma 4.1); ‖𝒢‖_{L¹} ≤ C_𝒢a₂a₃, C_𝒢 < 1359 | constructor B Lemma B4, with F4 | hostile B VALID |
+| Lemma 5.6 | normalisation: ‖Y‖ ≤ 3η, f̂_0 = f̂_{±2} = 0, ‖f‖_{C^M} ≤ C_Mη; C_M not computed | constructor B Lemma B5, with F3 | hostile B VALID; standard |
+| Lemma 5.7 | interpolation: ‖f‖_{C³} ≤ 8(2 + 1/(M − 4))a^{1−4/M}Γ^{4/M} | constructor B Lemma B6 | hostile B VALID; standard |
+| Problem 6.4 | Theorem 1.5(b) with C² instead of C⁹? | verdict ("smaller m (m = 2)") | open |
+| Remark 6.5 | outline of the blind route to m = 5, with the identity q·(q∘ψ) = F⁴/(1 + e₁) | blind B Lemma I and §§4–5 | one proof only; outline, not claimed (item 6) |
+
+## Version 2: what changed and where
+Line numbers refer to version 2 of `main.tex` (md5 75b71810…). Sections 2–4 are unchanged, apart from one sentence in Lemma 3.1.
+§§6.1–6.4 are unchanged apart from the two additions listed below. The version-1 proofs of §5 and the bibliography are unchanged.
+- Preamble: the title and `pdftitle` (l. 6, 42); new macros `\cE`, `\cG`, `\cL` (l. 33–35).
+- Abstract (l. 49–51):
+  - New sentences on Theorem 1.5 and Corollaries 1.6–1.7, and one on the mechanism of the second proof.
+  - The last sentence now lists the open problems as in the verdict.
+  - Dropped from the version-1 abstract: "whereas k(x)k(x*) is constant on every smooth Radon curve". It is still in §1.4.
+- §1.3 (l. 124–145), after the version-1 text:
+  - an introductory sentence and the Fourier convention;
+  - Theorem 1.5;
+  - a paragraph on the constants: those of (a) are explicit, C₉ is not computed, so γ is not explicit, and "The proof of
+    Theorem 1.5 does not use Theorem 1.1" (F2); it also says that Problem 6.3 is answered;
+  - Corollaries 1.6 and 1.7;
+  - a paragraph saying that Corollary 1.6 uses Theorem 1.1 through Corollary 1.4 (F2), that [ANRSY, Theorem 1.1] covers
+    D ≤ 23/50, and what is new.
+- §1.4 (l. 153): a new paragraph on the idea of the proof of Theorem 1.5.
+- §1.5 (end of l. 156): new sentences:
+  - what the earlier version contained;
+  - the multipliers credited to [ANRSY, p. 103], times cot β;
+  - Corollary 1.7 uses [ANRSY, Theorem 1.1] exactly as stated;
+  - Lemmas 5.6 and 5.7 are standard;
+  - "Theorem 1.5 and Corollaries 1.6–1.7 are new as far as we can tell".
+- §1.6 Scope (l. 159), rewritten:
+  - local rigidity uniform as D → ½ is now proved, in C⁹;
+  - whether C² suffices is open (Problem 6.4);
+  - solutions with D → ½ that converge to an ellipse in C² but not in C⁹ are not excluded.
+  The version-1 sentence "So does local rigidity near ellipses … (Problem 6.3)" is removed, and "closeness to the disc" is
+  now "closeness to an ellipse".
+- §1.7 (l. 162): the organisation now names §5.1 and §§5.2–5.9.
+- Lemma 3.1 (l. 323): the statement records sin(β₊ − θ) ≥ (r − |u|)/R. The last line of the version-1 proof already gives this
+  (r ≤ |u| + R sin(β₊ − θ)). The version-1 bound r/(2R) for |u| ≤ r/2 is kept as a special case. It is used in Lemma 5.2(b).
+- §5:
+  - The version-1 §5 is now §5.1, with a heading added (l. 481) and the text unchanged.
+  - New §§5.2–5.9 (l. 523–858): the set-up with the sum-norm sentence, the Fourier bound (5.1) and the standing assumptions;
+    Lemmas 5.1–5.7; Table 1; (5.2) = the definition of 𝓔_λ; the proofs of Theorem 1.5 and Corollaries 1.6–1.7.
+- §6.1 (l. 867): one sentence added at the end. The proof of Theorem 1.5 uses Lemma 4.1 on the solution itself.
+- Remark 6.1 (l. 873–886): the version-1 text is kept. A new paragraph explains that m_k = cot β·μ_k, that a direct inversion
+  loses λ⁻² on k ≡ 2 (mod 4), and how the proof of Theorem 1.5 avoids it.
+- §6.5 (l. 905–930):
+  - The first paragraph says "closeness to an ellipse" and ends "An earlier version of this paper therefore asked the
+    following question."
+  - Problem 6.3 is unchanged.
+  - The version-1 paragraph after Problem 6.3 is replaced by four paragraphs:
+    - Problem 6.3 is answered, and every ε ∈ (0, ½) is admissible for m = 9 by Corollary 1.7;
+    - the reduction is Corollary 1.6;
+    - the method of [ANRSY] does not give it;
+    - why the proof needs m = 9 (M > 8 in Lemma 5.7).
+    That version-1 paragraph was the reduction to C^{m,α} classes with audit 1's Fix E proof.
+  - New: Problem 6.4 and the paragraph after it (what a positive answer would exclude; the C⁹ case), and Remark 6.5.
+  - In the last paragraph, the text up to "not of class C²" is unchanged. Its last two sentences now read "converge to an
+    ellipse in C² but not in C⁹", refer to Problem 6.4 and give the summary of open problems.
+
+## Version 2: numbering map
+Every version-1 number is kept.
+
+| Version 1 | Version 2 |
+|---|---|
+| Theorem 1.1, Corollaries 1.2–1.4; §2 (Lemma 2.1 to Remark 2.8); §3 (Lemmas 3.1–3.4); §4 (Lemma 4.1 to Example 4.5); equations (2.1)–(3.x); §§6.1–6.4 with Remarks 6.1, 6.2; Problem 6.3; subsection numbers of §§1–4 and §6 | same numbers |
+| §5 (proofs of Theorem 1.1 and Corollaries 1.2–1.4) | §5.1, same text |
+| §6.5, the paragraph after Problem 6.3 (reduction to C^{m,α}-bounded classes; audit 1, Fix E) | first paragraph of the proof of Corollary 1.6 (§5.9), for C⁹; §6.5 now points to it |
+| — | Theorem 1.5, Corollaries 1.6, 1.7 (§1.3); §§5.2–5.9: Lemmas 5.1–5.7, Table 1, equations (5.1), (5.2); Problem 6.4, Remark 6.5 (§6.5) |
+
+| constructor_B.md | paper |
+|---|---|
+| §3 standing assumptions (SA), (3.1), facts (P1)–(P10) | §5.2 (standing assumptions, (5.1)); (P5) = Lemma 3.1, (P7) = Lemma 3.2, Lemma lem:FFpsi = Lemma 4.1 |
+| Lemma B0 | Lemma 5.1 |
+| Lemma B1 (multipliers) | Lemma 5.4 |
+| Lemma B2 (chord endpoints along the segment) | Lemma 5.2 and Table 1 |
+| Lemma B3 (the functionals) | Lemma 5.3 |
+| Lemma B4 (sign condition, integral identity) | Lemma 5.5 |
+| Lemma B5 (normalisation) | Lemma 5.6 |
+| Lemma B6 (interpolation) | Lemma 5.7 |
+| Theorem B(a), (b) | Theorem 1.5(a), (b); proofs in §5.8 (Steps A–C) |
+| (C1), (C2) | Corollaries 1.6, 1.7; proofs in §5.9 |
+| constant ledger | Table 1, `code/constants_local.py` |
+
+Notation changed from constructor B: ω → ζ (ω is a modulus in Lemma 3.3); Λ = ∂²_uℓ is written out; the integration variable
+σ → v; ρ₊ → 11/10; in Lemma B5, S, S_z → Y, Y_z (S = sin(β − θ) in §5.3), Γ, Γ₀ → Υ, Υ₀ (Γ = ‖f‖_{C⁹} in §5.8), γ₂ → g₂, ρ → ϱ,
+and A, B → cosh 2ν, sinh 2ν. C_* of the ledger is C_F.
+
+## Version 2: hostile-audit fixes (`audit_hostile_B.md`), all applied
+- **F1** (range): Theorem 1.5(b) has D ∈ (23/50, ½), and the abstract and §1.3 agree. The proof of (b) uses ½ − D < 1/25, so
+  λ ≤ π(11/9)²(½ − D) < 121π/2025 < 0.188 < 1/5. Corollary 1.6 takes ε = min{ε₁, 1/25}. Version 1's Problem 6.3 is answered "with
+  m = 9 and ε = 1/25".
+- **F2** ("Theorem thm:main is not used" is false for (C1)): §1.3 and §5.2 say that the proof of Theorem 1.5 does not use
+  Theorem 1.1. §1.3 says that the proof of Corollary 1.6 uses Corollary 1.4, and hence Theorem 1.1.
+- **F3** (‖S‖ ≤ 3η): Lemma 5.6 states ‖Y‖ ≤ 3η, with Y = 0 if f₁ = 0. The proof gives ‖Y‖ < 3‖f₁‖ ≤ 3η otherwise.
+- **F4** (ledger value): Lemma 5.5(c) states C_𝒢 = (11π²/18)c′_𝓔c_ψ1 < 1359 (≈ 1358.04, Table 1).
+- **Optional** (sum norm): §5.2 recalls the sum norm of §1.3 and says that several bounds depend on it.
+
+## Version 2: items flagged for the paper audits
+1. **Title.** "… are ellipses" no longer describes the whole paper. The new title is the writer's; the running head is
+   unchanged.
+2. **Checked by one verifier only.**
+   - Theorem 1.5(a) with its explicit constants (2·10⁻⁶, λ ≤ 1/5, C_F < 1416, threshold ≈ 2.28·10⁻⁶) and Lemmas 5.1–5.7 were
+     checked by hostile B (with its independent `code_hostile_B/`). Blind B proves Theorem 1.5(b) and Corollary 1.7 by another
+     route, with non-explicit constants.
+   - Corollary 1.6 ((C1)) was checked by hostile B only. Its reduction step is the version-1 paragraph after Problem 6.3, which
+     both version-1 paper audits checked. It is now inside the proof of Corollary 1.6, for C⁹, with the quantifiers in this order:
+     η < min{r/2, γ/C}, then ε₁ from Corollary 1.4, then ε = min{ε₁, 1/25}.
+3. **§§5.2–5.9 are the writer's write-up** of constructor B, with the notation changes listed above. The mathematics and the
+   constants are the constructor's; the writer re-derived every formula and constant. Points worth rechecking:
+   - Lemma 5.2(d), steps 2–8: each step uses a₀ ≤ … ≤ a₃ ≤ 1/10 and Lemma 5.1(ii);
+   - the boundary terms and |λv| ≤ u₀ in Lemma 5.3(b)–(d);
+   - Lemma 5.4(b) (the sinc argument) and (c) (Fubini and translation invariance);
+   - osc 𝓔 ≤ (π/2)‖𝓔′‖ in Lemma 5.5(c);
+   - the coefficient identity (i^k − 1)𝓔̂_k = −2λ⁻²m_kf̂_k − 2(N_𝓔)^_k for k ≡ 2 (mod 4) in Step B;
+   - the degree argument in Lemma 5.6;
+   - the arithmetic of Step C.
+4. **Generalised or added statements (not in constructor B as written).**
+   - Lemma 5.3(a) is stated for every K ∈ 𝒦(r, R, 𝗋₋, 𝗋₊) and λ ∈ (0, 1), instead of along the segment. The proof is the same:
+     Taylor's formula with ℓ(θ, ·) ∈ C² on (−h, h), from Lemma 3.1. Its last sentence (𝓔_λ → Ψ₂ as λ → 0) is marked as not used.
+   - The extension of Lemma 3.1 (see above).
+   - The remark after Lemma 5.5 is the writer's, deduced from Step B. It says that without the sign condition ∫𝒢ψ′ does not
+     bound ‖𝒢‖_{L¹}, because the linear part of 𝒢 has the coefficients −2λ⁻²m_kf̂_k on k ≡ 2 (mod 4).
+   - The sentence after the proof of Theorem 1.5(a) states the threshold 1/(17.6²C_F) ≈ 2.28·10⁻⁶ (the constructor's Γ₀
+     critical value).
+   - "Fact (a) quantitatively" in §1.4, the sentence added to §6.1, and the new paragraph of Remark 6.1 are the writer's wording
+     of constructor B §2. That paragraph includes the conditional "loses a factor λ⁻² … unless the quadratic remainder carries a
+     factor λ²".
+5. **Deduced claims beyond the verdict's wording.**
+   - §6.5: "every ε ∈ (0, ½) is admissible for m = 9, with γ depending on ε". This is Corollary 1.7 with D₀ = ½ − ε; blind B H2
+     says the same.
+   - §6.5, the paragraph after Problem 6.4, and §1.6:
+     - a positive answer to Problem 6.4 would exclude non-elliptic solutions with D → ½ that converge in C² modulo GL(2);
+     - if the convergence in Theorem 1.1 holds in C⁹, Theorems 1.1 and 1.5(b) show that K_n is an ellipse for all large n;
+     - hence the remaining gap is convergence in C² but not in C⁹.
+   - The proof of Corollary 1.7 is written by the writer. In the case D₀ > 23/50 it takes γ(D₀) = γ. It also uses the step from
+     ‖h_{K′} − 1‖ < γ_I to (1 − γ_I)B ⊂ K′ ⊂ (1 + γ_I)B.
+6. **Remark 6.5 (blind route to m = 5).**
+   - It rests on blind B only, so it is one proof.
+   - The identity q·(q∘ψ) = F⁴/(1 + e₁), with e₁ = (2hF′² − hFF″ − 2h′FF′)/(F²𝗋), was checked by the writer by hand (through
+     det(y, y′) = g² and det(y′, y″) = g² + 2g′² − gg″ with g = F/h), and by blind B numerically. The claim that F ∈ C² when
+     h ∈ C³ is the writer's (ψ ∈ C² because φ ∈ C²).
+   - The rest of the route is summarised from blind B §§4–5 and is labelled as an outline that the paper does not claim. This
+     covers the bound ‖f‖_{C²} ≤ Cλ²(‖f‖_{C⁴} + ‖f‖²_{C³}), the stability of 𝗋h³ = const off the modes 0, ±2, the different
+     normalisation (blind B: mean 1 and P_{±2}(h⁻⁴) = 0), the step to ‖f‖_{C²} ≤ Cγλ³, and the final inversion with
+     m_k ≥ cλ².
+7. **C₉ is not explicit.** Lemma 5.6 does not compute C_M, so γ in Theorem 1.5(b) is not explicit, and the paper says so (§1.3,
+   after Lemma 5.6). The hostile's numerics (`code_hostile_B/normalise_hostile`) suggest C₉ of order 1 on test bodies. This is
+   evidence only and is not in the paper.
+8. **"An earlier version of this paper"** (§1.3, §1.5, §6.5) refers to version 1, which posed Problem 6.3. Problem 6.3 is
+   kept, with its version-1 statement, so the answer can be read in place.
+9. **Citations not fully checked by the writer in this pass.**
+   - [ANRSY, Theorem 1.1] (p. 94) is quoted in §1.1, as in version 1, where it was checked against `data/pdf/P144.txt`. Hostile B
+     checked the quote again against the same text (its (P10)). Blind B (H2) notes that Corollary 1.7 uses it exactly as stated
+     (sup-norm closeness, compact D-interval). The writer did not reopen `P144.txt` in this pass.
+   - The attribution of μ_k to [ANRSY, p. 103] is as in version 1. The relation m_k = cot β·μ_k(π/2 − β) is computed in Lemma
+     5.4(a).
+   - Novelty ("new as far as we can tell") follows hostile B. Hostile B could not access the survey by Alfonseca, Ryabogin,
+     Stancu and Yaskin, "On flotation, stability and related questions: a survey" (Bolyai Society Mathematical Studies 32, 2026),
+     and judged it very unlikely to contain Theorem B. This is a residual novelty risk.
+   - No reference was added. John's theorem, Blaschke selection, Arzelà–Ascoli, Faà di Bruno and Leibniz are used without
+     citation, as in version 1.
+10. **Interaction with the version-1 audit trail.** The version-1 paragraph after Problem 6.3, which contained audit 1's Fix E
+    proof, is no longer in §6.5; its argument is the first paragraph of the proof of Corollary 1.6. The audit-2 Fix 3 phrase
+    "with m = 2" is replaced by a reference to Problem 6.4. The other revision-1 fixes (§1.2, §6.4) are unchanged.
+
+## Version 2: code (`code/`)
+- `code/constants_local.py` uses only the standard library: `fractions` and `math`. Run it as
+  `python3 constants_local.py > constants_local_output.txt`; it takes under a second. Its output is byte-identical to
+  `constants_local_output.txt`, and it was run at `nice -n 10`.
+- It computes every constant of Table 1 in exact rational arithmetic, except C_𝒢, C_A, C_B, C_F and the threshold, which
+  involve π or √3. It then checks every numerical inequality that the paper states:
+  - σ₀ ≤ 34/55;
+  - λH < 7/8;
+  - C_𝒢 < 1359 and C_F < 1416;
+  - 309.76·1416·2·10⁻⁶ < 0.88, and threshold > 2·10⁻⁶;
+  - √3/2 − 1/3 > 0.53 ≥ 2.12λ² for λ ≤ ½, and 2.12 > 16/π²;
+  - 121π/2025 < 0.188;
+  - e^{0.36} < 1.5, e^{−0.18}·0.94 > 0.78, 1/0.78 < 1.29.
+  All checks pass. Values: C_𝒢 = 1358.04, C_F = 1415.17, threshold 2.2812·10⁻⁶.
+- The script is new code in the paper's folder, not a copy of `code_B/constants.py`. Its output agrees with
+  `code_B/constants.txt` and `code_hostile_B/constants_hostile.txt` in every common constant.
+- Table 1's caption names the script. The numerics of §6.4 (`code/test_radon.py`) are unchanged.
+
+## Version 2: status
+**Version 2: awaiting two independent paper audits.**
