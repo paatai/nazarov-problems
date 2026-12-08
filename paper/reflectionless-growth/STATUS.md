@@ -236,7 +236,11 @@ from the Jaye–Nazarov virial mechanism); N055 PARTIAL (modest); Question 10.4 
 
 # Version 2
 
-**Version 2: awaiting confirmation of revision 1 by both paper auditors.**
+**Version 2 FINAL** (passed two independent paper audits; both confirmations of revision 1 PASS on `main.tex` md5 def5dd67…, `main.pdf` md5 0fea57a7…,
+25 pp.). Credit as recorded in `targets/reflectionless-growth/AUDIT.md` (second pass): the power lower bound new as far as we can tell; N055 PARTIAL; Question 10.4
+(exponent s/2 + ε) open. Marked final 2026-12-08 10:10 PT. Version 2 replaces version 1 as the paper of N055.
+
+(History) **Version 2: awaiting confirmation of revision 1 by both paper auditors.**
 
 ## Paper
 - Date: 2026-12-08 (built 17:28 UTC). `main.tex` was edited in place from version 1.

@@ -1,0 +1,10 @@
+s = 1.95, N = 1500, delta = L/1500
+length measure: median ratio (formula, Y(1/4))  = 19.3421
+length measure: median ratio (grid median)      = 19.3421
+pairs at distance < delta, at t = L/4: formula (delta/L)^(2-s)/(2-s) = 13.8748, numerical = 13.8748  (71.7% of 19.34)
+pairs at distance >= delta, at t = L/4 (length measure) = 5.4674
+1500 equally spaced atoms: median ratio = 5.8653  (code/cut_lemma_tests_output.txt: 5.8653)
+  s = 1.5: fraction of the length-measure median from pairs closer than L/1500 = 0.035
+  s = 1.8: fraction of the length-measure median from pairs closer than L/1500 = 0.264
+  s = 1.95: fraction of the length-measure median from pairs closer than L/1500 = 0.717
+  s = 1.99: fraction of the length-measure median from pairs closer than L/1500 = 0.936

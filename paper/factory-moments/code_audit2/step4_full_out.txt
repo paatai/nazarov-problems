@@ -1,0 +1,9 @@
+alpha=0.25 beta=2 c0=6.024: min rel. margin 0.0863; holds already for c0 >= 1.167 (bisection; assumes monotonicity in c0)
+alpha=0.50 beta=2 c0=3.143: min rel. margin 0.1727; holds already for c0 >= 0.750 (bisection; assumes monotonicity in c0)
+alpha=0.90 beta=2 c0=1.866: min rel. margin 0.3155; holds already for c0 >= 0.466 (bisection; assumes monotonicity in c0)
+alpha=1.50 beta=4 c0=2.467: min rel. margin 0.6097; holds already for c0 >= 0.473 (bisection; assumes monotonicity in c0)
+alpha=3.00 beta=7 c0=3.500: min rel. margin 1.7207; holds already for c0 >= 0.322 (bisection; assumes monotonicity in c0)
+
+real	0m14.836s
+user	0m16.334s
+sys	0m0.068s

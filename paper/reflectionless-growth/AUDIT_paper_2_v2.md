@@ -299,3 +299,39 @@ Fix 1 (§13.2(d) wording, l. 1122) and Fix 2 (Proposition 12.1, l. 962), with th
 
 Status of this file: COMPLETE.
 
+## Re-review of version 2, revision 1
+
+Reviewed: revision 1, `main.tex` md5 def5dd6777232e9309c7583c82ec1763, `main.pdf` md5 0fea57a789323a170ba1bced23183cf2,
+25 pp., against the audited version 2 in commit ce28f89 (`main.tex` md5 197bbc325e48643e7dba015c0ccb0772, recomputed).
+I read `REVISIONS.md` ("Version 2, revision 1") and the version-2 part of `STATUS.md`. I did not read `AUDIT_paper_1_v2.md`.
+
+- **Diff.** `git diff ce28f89 -- paper/reflectionless-growth/main.tex` changes exactly two source lines, 962 and 1122.
+  Nothing else in `main.tex` changed, including the author line, the PDF metadata and the acknowledgment.
+- **Fix 2 (Proposition 12.1, l. 962)** is applied verbatim: "Then $(3\tau)^aM\le\Lambda T^s$ (this inequality holds without
+  \eqref{eq:Ha}), and there is a Borel set". Correct.
+- **Fix 1 (§13.2(d), l. 1122)** is applied as a text combined with the other audit's fix for the same passage.
+  - My clause from the semicolon on is verbatim ("its approximation by $1500$ equally spaced atoms, one of the measures
+    above, gives only $5.9$ for $s=1.95$, because …").
+  - My opening "For the uniform (length) measure on the interval itself" became "For the normalized length measure on the
+    interval, the limit of equally spaced atoms,".
+  - In the list of tested measures, "uniform," became "$1500$ equally spaced atoms,".
+  - I checked the combined text against `code/cut_lemma_tests.py` and its output:
+    - the "uniform" family is `uniform(a, b, 1500)`: 1500 atoms of mass 1/1500 at the midpoints of 1500 equal subintervals,
+      i.e. equally spaced;
+    - the one on the interval itself gives the median ratio 5.8653 at s = 1.95, hence "5.9";
+    - the normalized length measure is the weak limit of these atomic measures, and for s < 2 the discrete cut energies
+      converge to its value;
+    - the formula, "19.3" and "grows like $(2-s)^{-1}$" are unchanged;
+    - "6.9 for all these measures" remains true;
+    - the contradiction that Fix 1 addressed is gone.
+  - Correct.
+- **Build.** A /tmp copy of `main.tex` builds with four pdflatex passes, each with exit code 0. The final log has no warnings,
+  no over- or underfull boxes and no undefined references, the `.aux` file is unchanged by a fifth pass, and the PDF has
+  25 pp. With `SOURCE_DATE_EPOCH` set to the recorded build time (2026-12-08 17:59:56 UTC) and `FORCE_SOURCE_DATE=1`, the
+  rebuild reproduces `main.pdf` byte for byte (md5 0fea57a789323a170ba1bced23183cf2). The extracted text differs from that of
+  the version-2 PDF only in the two edited passages, and the first line of every page is the same as in version 2.
+- **Records.** The md5 values in `STATUS.md` (current version and "Version 2, revision 1") and in `REVISIONS.md` match the
+  files. The md5 recorded for this report (fe52879b…) was that of this file before this section was appended.
+
+**Re-review verdict: PASS.**
+

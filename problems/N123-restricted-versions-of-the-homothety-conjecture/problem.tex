@@ -35,7 +35,14 @@
 conjecture for convex bodies of flotation on the plane}, Rev. Un. Mat. Argentina \textbf{69} (2026), no.~1, 93--108, DOI
 10.33044/revuma.5089; no arXiv version; \S1 (Introduction), p.~94 \cite{ANRSY26}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- rigidity near $D=\frac12$ in the $C^2$
+topology: if origin-symmetric planar convex bodies $K_n$ satisfy $K_n^{D_n}=\lambda_nK_n$ with $D_n\to\frac12$ and, after linear normalisation, their
+support functions converge in $C^2$, then the limit is an ellipse; hence an origin-symmetric body with a $C^2$ support function that satisfies
+$K^{D_n}=\lambda_nK$ along a sequence $D_n\to\frac12$ is an ellipse, and continuing a smooth non-elliptic Radon body (a solution of the limiting
+problem) to symmetric counterexamples fails in the $C^2$ topology: at second order in $\lambda$ the centro-affine curvature would have to agree at
+conjugate points, while on a Radon body its product at conjugate points is constant (new as far as we can tell); the symmetric case for a single
+$D$, local rigidity near ellipses uniform as $D\to\frac12$, and solutions with non-smooth Radon limits such as the affine-regular hexagon remain open;
+paper final --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -99,7 +106,67 @@ intervals of $\delta$; the openness check (December 2026) found no global result
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result.
+
+\begin{quote}
+\textbf{Answer (partial): rigidity as $D\to\frac12$ in the $C^2$ topology; the question for a single $D$ remains open.} Let $h_K$ and
+$\rho_K(\varphi)=\max\{t\ge0:\ te(\varphi)\in K\}$ be the support and radial functions of $K$, regarded as functions on $\mathbb T=\R/2\pi\Z$, and
+$\|f\|_{C^m}=\sum_{j\le m}\sup|f^{(j)}|$. Let $B$ be the unit disc; an ellipse centred at the origin is a set $TB$ with $T\in GL(2)$. An
+origin-symmetric convex body $K$ is a \emph{Radon body} if $h_K(\theta)\rho_K(\theta+\frac\pi2)$ is constant. These are the bodies bounded by Radon
+curves, i.e.\ the unit balls of the planar norms in which Birkhoff orthogonality is symmetric \cite{Day47}; besides the ellipses they include the
+affine-regular hexagon and non-elliptic bodies with $C^\infty$ support functions.
+\begin{itemize}
+\item[(1)] \emph{Limits are Radon bodies} (known in substance \cite[\S3.3]{Zaw25}). For origin-symmetric $K$ every support line of $K_\delta$
+cuts off area exactly $\delta$ \cite{MR91}, and $K^D=\lambda K$ is equivalent to $\Phi_\lambda(K)\equiv\mathrm{const}$ for an explicit cap-area
+functional with $\Phi_\lambda(K)\to\Phi_0(K)(\theta)=h_K(\theta)\rho_K(\theta+\frac\pi2)$ as $\lambda\to0$. Solutions with $D_n\to\frac12$ have
+$\lambda_n\to0$, and after linear normalisation their Hausdorff limits are Radon bodies.
+\item[(2)] \emph{$C^2$ limits are ellipses.} Let $K_n\subset\R^2$ be origin-symmetric convex bodies with $K_n^{D_n}=\lambda_nK_n$, where
+$D_n\in(0,\frac12)$, $\lambda_n>0$ and $D_n\to\frac12$. If there are $A_n\in GL(2)$ and a convex body $K_0$ with $h_{A_nK_n}\in C^2(\mathbb T)$ for
+all $n$ and $\|h_{A_nK_n}-h_{K_0}\|_{C^2}\to0$, then $K_0$ is an ellipse centred at the origin. No curvature assumption on $K_0$ is needed, and the
+$K_n$ themselves are not claimed to be ellipses.
+\item[(3)] \emph{A single body.} If $K$ is origin-symmetric, $h_K\in C^2(\mathbb T)$ and $K^{D_n}=\lambda_nK$ for some $D_n\in(0,\frac12)$ and
+$\lambda_n>0$ with $D_n\to\frac12$, then $K$ is an ellipse.
+\item[(4)] \emph{Isolation: the continuation route fails in $C^2$.} Let $K_0$ be origin-symmetric with $h_{K_0}\in C^2(\mathbb T)$ and not an
+ellipse, for instance a non-elliptic Radon body with a $C^2$ support function. There are $\eta,\varepsilon>0$ such that no origin-symmetric convex
+body $K$ with $K^D=\lambda K$ for some $D\in(\frac12-\varepsilon,\frac12)$ and $\lambda>0$ satisfies $h_{AK}\in C^2(\mathbb T)$ and
+$\|h_{AK}-h_{K_0}\|_{C^2}<\eta$ for some $A\in GL(2)$. So no sequence of symmetric solutions with $D\to\frac12$ converges to such a $K_0$ in $C^2$
+modulo $GL(2)$, and the route to counterexamples suggested in the openness check fails in this topology; convergence in a weaker topology is not
+excluded.
+\item[(5)] \emph{Compactness form.} Let $m\ge2$, $\alpha\in(0,1]$, $0<r\le R$ and $M>0$, and let $\mathcal C$ be the class of origin-symmetric convex
+bodies $K$ with $rB\subset K\subset RB$ and $\|h_K\|_{C^{m,\alpha}}\le M$. For every $\eta>0$ there is $\varepsilon>0$ such that every $K\in\mathcal C$
+with $K^D=\lambda K$ for some $D\in(\frac12-\varepsilon,\frac12)$ and $\lambda>0$ satisfies $\|h_K-h_E\|_{C^m}<\eta$ for some ellipse $E$ centred at
+the origin.
+\end{itemize}
+
+\emph{Proof in brief.} For $h_K\in C^2$ with positive radius of curvature, $\Phi_\lambda=\Phi_0+\lambda^2\Psi_2+o(\lambda^2)$, with an explicit
+$\Psi_2$ involving the radius of curvature at the endpoint of the chord through the origin. Let $\psi(\theta)$ be the normal angle of $\partial K$ at
+the point $\rho_K(\theta+\frac\pi2)e(\theta+\frac\pi2)$. Two exact facts drive the proof: $\Phi_0(K)\ge\Phi_0(K)\circ\psi$ for every such body; and on
+a Radon body with $C^2$ support function, $\psi\circ\psi=\mathrm{id}+\pi$, the radius of curvature is positive, and $q=(h_K+h_K'')h_K^3$ satisfies
+$q\cdot(q\circ\psi)=c^4$, where $c$ is the value of $\Phi_0(K)$. For solutions $\Phi_0(K_n)=c_n-\lambda_n^2\Psi_2(K_n)+o(\lambda_n^2)$, so the first
+fact gives $\Psi_2(K_0)\circ\psi_0\ge\Psi_2(K_0)$ in the limit, with equality because $\psi_0$ is an involution modulo $\pi$; since
+$\Psi_2(K_0)=-q_0/(6c_0)$, the second fact forces $q_0\equiv c_0^2$, and $K_0$ is an ellipse. In centro-affine terms, $k=1/q$ is the centro-affine
+curvature and $\psi$ encodes the conjugate point $x^*$ of $x\in\partial K$: the order-$\lambda^2$ obstruction is $k(x)-k(x^*)$, while
+$c^4k(x)k(x^*)=1$ on every Radon body with $C^2$ support function. (3)--(5) follow from (2) by compactness.
+
+\emph{Credit.} (1) is known in substance: Zawalski \cite[\S3.3]{Zaw25} identified the limit, and only explicit bounds are added; the cut-off
+property of $K_\delta$ is the planar case of a theorem of Meyer and Reisner \cite{MR91}. The conjugate-diameter properties of Radon curves are
+classical, and the identity $c^4k(x)k(x^*)=1$ follows in one line from Theorems~5.4 and~5.5 of Balestro, Martini and Teixeira \cite{BMT19}, where we
+did not find it stated. (2)--(5) are new as far as we can tell. A 2026 manuscript of Rodriguez Marcondes and Stancu on infinitesimal homothety
+conditions in affine geometry was available to us in abstract only. Numerical evidence only: on an explicit smooth non-elliptic Radon body the
+expansion and the identities above are confirmed, and the obstruction $\Psi_2-\Psi_2\circ\psi$ is far from zero.
+
+\noindent\emph{Still open:} the Question above, i.e.\ the symmetric case for a single $D\in(0,\frac12)$ without closeness to the disc; local
+rigidity near ellipses with a neighbourhood uniform as $D\to\frac12$ (are there $m\ge2$, $\gamma>0$ and $\varepsilon>0$ such that every
+origin-symmetric solution with $D\in(\frac12-\varepsilon,\frac12)$ and $\|h_{AK}-1\|_{C^m}<\gamma$ for some $A\in GL(2)$ is an ellipse? with (5)
+this would give rigidity for $D$ near $\frac12$ in every class $\mathcal C$ with the same $m$); symmetric solutions whose normalised support functions are not
+precompact in $C^2$, whose Radon limits may be non-smooth, such as the affine-regular hexagon; and non-elliptic solutions that converge in $C^2$ to an
+ellipse.
+\end{quote}
+
+{\raggedright
+Audit record: \texttt{targets/flotation-homothety/AUDIT.md}.\\
+Paper: Curated by Paata Ivanisvili, \emph{Symmetric planar bodies homothetic to their convex bodies of flotation: $C^2$ limits as the density
+tends to one half are ellipses} (\texttt{paper/flotation-homothety/main.pdf}, 13~pp.; paper final, passed two independent paper audits).\par}
 
 \begin{thebibliography}{ANRSY26}
 \bibitem[ANRSY26]{ANRSY26} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, A.~Stancu, V.~Yaskin, \emph{Two results on the
@@ -108,10 +175,14 @@ homothety conjecture for convex bodies of flotation on the plane}, Rev. Un. Mat.
 \bibitem[ANRY21]{ANRY21} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{A solution to the fifth and the eighth
 Busemann--Petty problems in a small neighborhood of the Euclidean ball}, Adv. Math. \textbf{390} (2021), 107920, DOI
 10.1016/j.aim.2021.107920; arXiv:2101.08384.
+\bibitem[BMT19]{BMT19} V.~Balestro, H.~Martini, R.~Teixeira, \emph{A new geometric view on Sturm--Liouville eigenvalue problems}, Monatsh.
+Math. \textbf{190} (2019), 213--236, DOI 10.1007/s00605-019-01291-9; arXiv:1809.02975 (theorem numbers refer to the arXiv version).
 \bibitem[Day47]{Day47} M.~M.~Day, \emph{Some characterizations of inner-product spaces}, Trans. Amer. Math. Soc.
 \textbf{62} (1947), 320--337.
 \bibitem[FRSY26]{FRSY26} A.~Fish, D.~Ryabogin, W.~R.~Sun, V.~Yaskin, \emph{On determination of convex bodies by their
 section functions}, arXiv:2610.10229 (2026).
+\bibitem[MR91]{MR91} M.~Meyer, S.~Reisner, \emph{A geometric property of the boundary of symmetric convex bodies and convexity of flotation
+surfaces}, Geom. Dedicata \textbf{37} (1991), 327--337, DOI 10.1007/BF00181409.
 \bibitem[Sta06]{Sta06} A.~Stancu, \emph{The floating body problem}, Bull. London Math. Soc. \textbf{38} (2006), 839--846,
 DOI 10.1112/S0024609306018728.
 \bibitem[Sta09]{Sta09} A.~Stancu, \emph{Two volume product inequalities and their applications}, Canad. Math. Bull.

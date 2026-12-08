@@ -66,12 +66,85 @@ Describe all diffuse measures with restricted growth at infinity that are reflec
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result.
+
+\begin{quote}
+\textbf{Answer (partial): the second question of the Problem has a negative answer, already among product measures; the full description remains
+open.} The source \cite{JNRT20} lists examples and conjectures nothing; the results below show that the reflectionless measures are much richer than
+the list. Put $\beta=s-d+1\in(0,1)$, $k(t)=\operatorname{sign}(t)|t|^{-\beta}$ with $k(0)=0$, and
+$c_{d,s}=\pi^{(d-1)/2}\Gamma(\frac{\beta+1}2)/\Gamma(\frac{s+1}2)$. For a locally finite measure $\nu$ on $\R$, atoms allowed, let
+$\mu=m_{d-1}\otimes\nu$ on $\R^d=\R^{d-1}\times\R$; up to rigid motions these \emph{product measures} are the locally finite measures invariant under
+all translations parallel to a hyperplane, and $m_{d-1}\otimes\sum_jw_j\delta_{p_j}=\sum_jw_j\mathcal H^{d-1}|_{L+p_je_d}$ with
+$L=\R^{d-1}\times\{0\}$. Call $\nu$ \emph{$k$-reflectionless} if $\int(1+|t|)^{-1-\beta}\,d\nu(t)<\infty$ and $\ell_\nu(g)=0$ for every
+$g\in\operatorname{Lip}_0(\R)$ with $\int g\,d\nu=0$, where $\ell_\nu(g)=\langle k(g\nu),1\rangle_\nu$ is the one-dimensional pairing, defined as in
+the Precise restatement with $K$ replaced by $k$; since $k(0)=0$, an atom does not interact with itself.
+\begin{itemize}
+\item[(1)] \emph{Reduction to one dimension.} Every product measure $\mu=m_{d-1}\otimes\nu$ is diffuse; it has restricted growth at infinity if and
+only if $\int(1+|t|)^{-1-\beta}\,d\nu(t)<\infty$; and then $\langle R(f\mu),1\rangle_\mu=c_{d,s}\,\ell_\nu(F)\,e_d$ for every
+$f\in\operatorname{Lip}_0(\R^d)$ with $\int f\,d\mu=0$, where $F(t)=\int_{\R^{d-1}}f(x',t)\,dx'$. Hence $\mu$ is reflectionless if and only if $\nu$
+is $k$-reflectionless. For $\nu=\sum_jw_j\delta_{p_j}$ with locally finite support this says that the renormalized field of $\nu$, with the
+self-interaction of each atom excluded, takes the same value at all atoms: these are the equilibrium equations of a one-dimensional Riesz gas with pair potential $-|t|^{1-\beta}$.
+\item[(2)] \emph{Two-weight lattices} (folklore). For a hyperplane $L$, a unit normal $v$, $h>0$ and $a,b\ge0$, the measure
+$\sum_{j\in\Z}\bigl(a\,\mathcal H^{d-1}|_{L+2jhv}+b\,\mathcal H^{d-1}|_{L+(2j+1)hv}\bigr)$ is reflectionless. For $a,b>0$ with $a\ne b$ it is not a
+multiple of any of the three examples.
+\item[(3)] \emph{Unequal gaps: an explicit family.} For $\delta\in(-\frac14,\frac12)$ put
+$A_1(\delta)=\sum_{n\ge0}\bigl[(3n+1+\delta)^{-\beta}-(3n+2-\delta)^{-\beta}\bigr]>0$,
+$A_2(\delta)=\sum_{n\ge0}\bigl[(3n+2+2\delta)^{-\beta}-(3n+1-2\delta)^{-\beta}\bigr]<0$, $a=-A_2(\delta)$ and $b=A_1(\delta)$. Then
+\[
+\sum_{m\in\Z}\Bigl(a\,\mathcal H^{d-1}|_{L+3mv}+b\,\mathcal H^{d-1}|_{L+(3m+1+\delta)v}+b\,\mathcal H^{d-1}|_{L+(3m+2-\delta)v}\Bigr)
+\]
+is reflectionless. Its consecutive gaps are $1+\delta,1-2\delta,1+\delta$, repeated with period $3$, so for $\delta\ne0$ the hyperplanes are not
+equally spaced.
+\item[(4)] \emph{Families of every finite dimension.} Fix $N\ge1$. For $x\in(-\frac14,\frac14)^N$ and $y\in(-\frac12,\frac12)^N$ (indices mod $N$) let
+$\nu_{x,y}=\sum_{i\in\Z}(1+y_{i\bmod N})\,\delta_{i+x_{i\bmod N}}$, an $N$-periodic perturbation of the lattice $\Z$ with unit weights; the map
+$(x,y)\mapsto\nu_{x,y}$ is injective. Near $(0,0)$ the set $Z$ of $(x,y)$ for which $\nu_{x,y}$ is $k$-reflectionless is a real-analytic submanifold
+of $\R^{2N}$ of dimension $N+1$, and its members with equally spaced support form a linear subspace of dimension at most $3$ (at most $2$ if $N$ is
+odd). So for $N\ge3$ there are reflectionless configurations of parallel hyperplanes that are not equally spaced arbitrarily close to the lattice;
+for $N=2$, $Z$ consists near $(0,0)$ of two-weight lattices. Consequently the reflectionless product measures contain injectively and
+real-analytically parametrized families of every finite dimension, and no finite list of finitely parametrized smooth families exhausts them; modulo
+translations and scalar multiples, the $N$-periodic families still have $N-1$ essential parameters (the weight ratios), and $N$ is arbitrary.
+\item[(5)] \emph{Rigidity for finite measures.} A nonzero finite $k$-reflectionless $\nu$ is $c\,\delta_p$ (the first proof assumed
+$\int|t|^{1-\beta}\,d\nu<\infty$; the blind reconstruction removed this condition). Hence a reflectionless product measure carried by a slab
+$\{|x_d-t_0|\le T\}$ is $c\,\mathcal H^{d-1}|_{L+pe_d}$, a single hyperplane.
+\item[(6)] \emph{A vanishing field is not enough.} The measure $(x_d)_+^{(s-d-1)/2}\,dm_d$ is diffuse with restricted growth at infinity, and its Riesz
+field $\int K(x-y)\,d\mu(y)$ converges absolutely and vanishes at every point of the open half-space $\{x_d>0\}$, hence $\mu$-almost everywhere;
+but it is not reflectionless: in one dimension, $\nu=t_+^{\beta/2-1}\,dt$ has $\ell_\nu(g)=\Theta\,g(0)$ for every
+$g\in\operatorname{Lip}_0(\R)$ with $\int g\,d\nu=0$, where $\Theta=\pi\cot(\frac{\pi\beta}2)\,B(\frac\beta2,1-\beta)>0$.
+\item[(7)] \emph{Periodic measures.} Let $\nu\ne0$ be $1$-periodic and $k$-reflectionless, with
+$\iint_{I\times I,\,t\ne\tau}|t-\tau|^{-\beta}\,d\nu(t)\,d\nu(\tau)<\infty$ for every bounded interval $I$. If $\nu$ and $m_1$ are mutually absolutely
+continuous, then $\nu=\nu([0,1))\,m_1$, so the product measure is a multiple of $m_d$. More generally, a $1$-periodic $\nu$ with this integrability
+whose field is constant Lebesgue-almost everywhere is a multiple of $m_1$.
+\end{itemize}
+
+\emph{Proof in brief.} (1): integrating $K$ over a hyperplane at height $u\ne0$ gives $c_{d,s}k(u)e_d$, and the pairing is computed through
+truncations. (2): every atom is a centre of symmetry of the configuration, so the field vanishes there. (3): the configuration is symmetric about
+every point $3m$ and about $\frac32$, so all equilibrium equations reduce to the one at $1+\delta$; pairing the atoms to the left and to the right of
+$1+\delta$ turns it into $aA_1(\delta)+bA_2(\delta)=0$. (4): the $N-1$ equilibrium equations are real-analytic in $(x,y)$, and their derivative at
+the lattice, a circulant computation, has rank $N-1$, so the implicit function theorem applies. (5) tests the reflectionless property with clamped
+coordinate functions, as in \cite[Proposition~10.2]{JN19}. (6): $\nu$ is the classical Riesz equilibrium density of the half-line for this kernel,
+and $\Theta$ is computed with Beta integrals. (7) is a Fourier-series argument.
+
+\emph{Credit.} (1) is new as far as we can tell, but routine (including the constant $c_{d,s}$ and the treatment of atoms of $\nu$). (2) is folklore:
+two-weight lattices are symmetric measures in the sense of Mattila \cite[p.~283]{Mat95}. (3) and (4) are new as far as we can tell, but elementary;
+after (1) they are statements about equilibria of a weighted periodic Riesz gas. The mechanism of (5) is that of \cite[Proposition~10.2]{JN19}, and
+(6) is a variant of \cite[Remark~10.3]{JN19}, where the arcsine measure plays this role. (7) is new but routine. Numerical evidence only: periodic
+configurations of slabs alternating with hyperplanes whose field vanishes on the support to within $10^{-6}$; if exact, they would be reflectionless.
+
+\noindent\emph{Still open:} the full description, even for product measures; whether every reflectionless measure with full support is a multiple
+of $m_d$; whether a reflectionless product measure supported in a half-space is a single hyperplane; whether every bounded gap of $\operatorname{supp}\nu$
+has an atom of $\nu$ at an endpoint; whether mixed configurations of slabs and hyperplanes, or other mixtures of absolutely continuous and singular
+parts, are reflectionless; and measures that are not product measures, which we have not studied.
+\end{quote}
+
+{\raggedright
+Audit record: \texttt{targets/reflectionless-products/AUDIT.md}.\\
+Paper: Curated by Paata Ivanisvili, paper in preparation (under paper audit), \texttt{paper/reflectionless-products/}.\par}
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{JNRT20} B.~Jaye, F.~Nazarov, M.~C.~Reguera, X.~Tolsa, \emph{The Riesz transform of codimension smaller than one and the Wolff energy}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{266} (2020), no.~1293; arXiv:1602.02821.
 \bibitem{JN19} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
 \bibitem{ENV14} V.~Eiderman, F.~Nazarov, A.~Volberg, \emph{The $s$-Riesz transform of an $s$-dimensional measure in $\R^2$ is unbounded for $1<s<2$}, J.\ Anal.\ Math.\ \textbf{122} (2014), 1--23; arXiv:1109.2260.
 \bibitem{RT16} M.~C.~Reguera, X.~Tolsa, \emph{Riesz transforms of non-integer homogeneity on uniformly disconnected sets}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{368} (2016), no.~10, 7045--7095.
+\bibitem{Mat95} P.~Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces. Fractals and Rectifiability}, Cambridge Studies in Advanced Mathematics~44, Cambridge University Press, Cambridge, 1995.
 \end{thebibliography}
 \end{document}

@@ -257,3 +257,52 @@ no warnings and no over- or underfull boxes, and the paper still has 25 pages.
 - The build and the byte-for-byte rebuild were done in `/tmp/a1v2_build` (not in the repository).
 
 **Status of this file: complete.**
+
+## Re-review of version 2, revision 1
+
+**PASS.**
+
+Revision checked: `main.tex` md5 def5dd6777232e9309c7583c82ec1763, `main.pdf` md5 0fea57a789323a170ba1bced23183cf2, 25 pp.,
+against the audited draft in commit ce28f89 (`main.tex` md5 197bbc325e48643e7dba015c0ccb0772). I read `REVISIONS.md`
+("Version 2, revision 1") and the matching section of `STATUS.md`; I did not read `AUDIT_paper_2_v2.md`.
+
+1. **Only §13.2(d) and Proposition 12.1 changed.** `git diff ce28f89 -- paper/reflectionless-growth/main.tex` has two changed
+   lines, 962 (statement of Proposition 12.1) and 1122 (§13.2(d)). Nothing else changed in the source, so no other statement,
+   proof or constant changed, and the author line, the acknowledgment line and the bibliography are untouched. The `.aux` file of
+   the revision is byte-identical to that of version 2, so every label has the same number and page. A word diff of the text of
+   the two PDFs shows only the two edited passages; "Cantortype" in the extracted text and one moved "of Remark 9.7(a)." come from
+   hyphenation and reflow, and the source there is unchanged. Since ce28f89, `code/` is unchanged.
+2. **R1 is applied correctly, and the combined text is more precise than mine.**
+   - The list of tested measures is my first replacement, verbatim: "$1500$ equally spaced atoms, power-law, …".
+   - The sentence on the length measure begins with my text: "For the normalized length measure on the interval, the limit of
+     equally spaced atoms, the ratio equals …, which is $19.3$ for $s=1.95$ and grows like $(2-s)^{-1}$
+     (Remark~\ref{rem:cut}(a))". Then, instead of my parenthesis, it continues: "; its approximation by $1500$ equally spaced
+     atoms, one of the measures above, gives only $5.9$ for $s=1.95$, because for $s$ close to $2$ most of this value comes from
+     pairs at distance less than the spacing of the atoms."
+   - This clause contains everything in my parenthesis (the value 5.9 and the reason), and adds two things: s = 1.95 explicitly,
+     and the fact that these atoms are an item of the list. It also replaces my qualitative reason with the actual mechanism.
+   - I checked the mechanism independently (`code_audit1_v2/check_r1_revision.py`, output `check_r1_revision_output.txt`).
+     - At the median cut t = L/4, the pairs of the length measure at distance less than δ = L/1500 contribute
+       (δ/L)^{2−s}/(2−s) = 13.8748 to the ratio (formula and quadrature agree). That is 71.7 % of 19.3421, so "most" is correct.
+     - The atomic measure has no such pairs. My own computation of its Lebesgue median ratio gives 5.8653, the value in
+       `code/cut_lemma_tests_output.txt`.
+     - The fraction from close pairs tends to 1 as s → 2 (0.936 at s = 1.99) but is only 0.035 at s = 1.5, so the qualifier "for
+       s close to 2" is needed, and it is there.
+3. **The other change is correct.** The proof of Proposition 12.1 (l. 980) derives (3τ)^aM ≤ ΛT^s from:
+   - M ≤ Λρ^s, which holds because μ is Λ-nice for every ball and M is the mass of a closed ball;
+   - τ ≥ 2;
+   - the standing assumption 0 < a < a_*(s) of §12, which gives s − a > 1 and a < 1/2, hence τ^{s−a} ≥ 2 > 3^a.
+
+   None of this uses (12.2). So the parenthesis "(this inequality holds without (12.2))" is true, and it compiles with the correct
+   equation number. It also makes the citation in the proof of Theorem 12.5 (l. 1007) fully accurate, which settles my optional O1.
+4. **Build.** A clean copy of `main.tex` in `/tmp/a1v2r1_build` was built with SOURCE_DATE_EPOCH set to the CreationDate of
+   `main.pdf` (2026-12-08 17:59:56 UTC) and FORCE_SOURCE_DATE=1.
+   - Five pdflatex passes all exit with code 0, and the `.aux` file is stable from pass 4 to pass 5.
+   - The final log has no warnings, no undefined references or citations, and no over- or underfull boxes.
+   - The PDF has 25 pages and Author "Curated by Paata Ivanisvili", with empty Creator and Producer.
+   - The PDF is byte-identical to `main.pdf` (md5 0fea57a789323a170ba1bced23183cf2).
+5. **md5 values.** `STATUS.md` (lines 246 and 501) and `REVISIONS.md` give `main.tex` def5dd67… and `main.pdf` 0fea57a7…, which
+   match the files and the rebuild. The version-2 values 197bbc32… and e8887024…, and the md5 7bb1a1ea… of this report before this
+   section, are also recorded correctly. My `STATUS.md` remark (§8) is addressed there.
+
+No further fixes are required.

@@ -12,7 +12,8 @@ Scratch code: `paper/factory-moments/code_audit2/`.
 - Compile, metadata, literature checks done (sections A, B below).
 - Hand re-derivation of Sec. 2-5 and 7 done: no mathematical error (section C). Own numerics: cusp E_k done,
   barrier check rerunning (section D). Found: wrong pronoun for the author of [Ta] (l. 151) and an
-  imprecise open-problem statement for the cusp at integer alpha (abstract, l. 146); see section G.
+  imprecise open-problem statement for the cusp at integer alpha (abstract l. 53, Sec. 1 l. 144); see
+  section G.
 - [Oc] quote checked verbatim against saved copies of the notes ("This version of the document is dated
   2026-12-05"). All five DOIs resolve (Crossref) to the cited title, journal, volume, issue and pages.
 - Section 6 of the paper vs the shipped outputs in `code/`: every number quoted (1.134, 0.142, 1.018; margins
@@ -67,13 +68,14 @@ Scratch code: `paper/factory-moments/code_audit2/`.
     > 2^{-t} number O(1+t) because the tail mass is o(4^{-j alpha}); each lies in one dyadic interval of length
     2^{-t}; the rest lie in the last interval). The paper calls it a sketch inside a remark; Theorem A has a
     full independent proof. Acceptable.
-  - **Author reference (required fix F1).** The preprint's title page and the arXiv record give the author as
+  - **Author reference (required fix R1).** The preprint's title page and the arXiv record give the author as
     "Jessica Taylor"; the arXiv title "Dice enterprises and polynomial approximation: uniform query tails"
     matches the bibliography entry. Sec. 1, "Context", l. 151, refers to the author twice with the pronoun
     "his" ("In his counting ...", "His necessity part ..."). The first name is conventionally female, so the
     pronoun is very likely wrong, and a gendered pronoun is unnecessary anyway. Lines 109 and 385 already say
-    "Taylor's counting"; the same neutral wording should be used at l. 151 (exact text in section G). The internal `targets/factory-moments/AUDIT.md` (l. 19) has the same pronoun; not part of the
-    paper.
+    "Taylor's counting"; the same neutral wording should be used at l. 151 (exact text in section G). The
+    internal `targets/factory-moments/AUDIT.md` (l. 19) and STATUS.md (Results table, Theorem A row) use the
+    same pronoun; they are not part of the paper.
   - Novelty spot check (arXiv API, all entries containing "Bernoulli factory", newest first, up to
     2026-11-12): no entry other than [Ta] treats moments or tails of N for a single-coin factory. The only
     recent entry that mentions an expected number of flips (arXiv:2611.17223, combinatorial factories for
@@ -235,16 +237,16 @@ These are independent of the shipped scripts (written from the text of the paper
   directory): all confirmed (section A).
 - Target, verbatim quotation, page and section, reading of the identity, counting by rounds: confirmed
   (section B).
-- Scope list: matches the Scope paragraph (l. 157) and Sec. 7.3-7.4, which say "alpha >= 1 and
+- Scope list: matches the Scope paragraph (l. 158) and Sec. 7.3-7.4, which say "alpha >= 1 and
   2 alpha not in 2N". STATUS.md and the abstract say only "the cusp for alpha >= 1"; for integer alpha the cusp is a
-  polynomial with values in (0,1), hence satisfies (B_alpha) and (U_alpha) by Theorem A. See fix F2.
+  polynomial with values in (0,1), hence satisfies (B_alpha) and (U_alpha) by Theorem A. See fix R2.
 - Results table: every statement agrees with the paper; the verification claims are consistent with my own
   re-derivation (section C).
 - Fixes F1-F8 of the hostile audit: each is present at the stated place (C_s vs Gamma_s, Gamma'_s, C'', C_I, C_U;
   monotonicity of T_n in Proposition 2.5; credit in the abstract, Sec. 1, Remark 3.1 and Novelty; [DT]
   citations; Lemma 5.1 replacing [Lo, Theorem 3] with Proposition C(b) stated on [1/8, 7/8]; Remark 5.3 wording;
   the factor 2 sentence in Sec. 7.1; exponent 2q+2 in Sec. 7.2). The recommended note after Corollary C1 is at
-  l. 146.
+  l. 144 (its first clause needs fix R2(b)).
 - Code section: the five scripts and outputs are present; the numbers quoted in Sec. 6 match the outputs
   (progress log). I did not rerun the shipped scripts (217 s claimed); my own independent checks are in
   section D.
@@ -276,7 +278,7 @@ These are independent of the shipped scripts (written from the text of the paper
 No mathematical error was found. The fixes concern one credit sentence and one imprecise statement of what
 is open. Line numbers refer to `main.tex` md5 `d7664c69...`.
 
-**F1 (required; credit wording).** Sec. 1, paragraph "Context", l. 151. Replace
+**R1 (required; credit wording).** Sec. 1, paragraph "Context", l. 151. Replace
 
     In his counting only the tosses of the $p$-coin count. His necessity part \cite[Proposition~4.3]{Ta} applies
 
@@ -287,7 +289,7 @@ by
 Reason: the author of [Ta] is Jessica Taylor (title page of arXiv:2610.38964v1); the gendered pronoun is very
 likely wrong and is not needed. The replacement matches the wording of l. 109 and l. 385.
 
-**F2 (required; scope statement).** For integer alpha the cusp 1/2 + c|x - 1/2|^{2 alpha} is a polynomial with
+**R2 (required; scope statement).** For integer alpha the cusp 1/2 + c|x - 1/2|^{2 alpha} is a polynomial with
 values in (0,1); it satisfies (B_alpha), hence (U_alpha) by Theorem A. So "for alpha >= 1 ... open / we do
 not know" is false at alpha = 1, 2, .... The Scope paragraph (l. 158), Remark 5.4 (l. 633), Sec. 7.3 (l. 723)
 and Sec. 7.4 item 2 (l. 744) already restrict to 2 alpha not in 2N; two places do not.
@@ -306,7 +308,7 @@ and Sec. 7.4 item 2 (l. 744) already restrict to 2 alpha not in 2N; two places d
 
   by
 
-      For $\alpha\ge1$ with $2\alpha\notin2\N$ we do not know whether the cusp satisfies \Ucond{} (for $2\alpha\in2\N$ it is a polynomial), and nothing proved here
+      For $\alpha\ge1$ with $2\alpha\notin2\N$ we do not know whether the cusp satisfies \Ucond{} (for $2\alpha\in2\N$ it is a polynomial and satisfies \Ucond{} by Theorem~\ref{thm:A}), and nothing proved here
 
   (the rest of the sentence, "excludes that, for $\alpha\ge1$, \Ucond{} is equivalent to
   $E_k(f)=O(k^{-2\alpha})$.", is correct as it stands and stays unchanged).

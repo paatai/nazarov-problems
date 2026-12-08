@@ -1,0 +1,10 @@
+beta=2 theta=theta_0  min rel. margin of 2(a): c=1: +1.0775  c=2: +0.5708  c=4: +0.0714  c=8: -0.3324
+beta=2 theta=1        min rel. margin of 2(a): c=1: +0.0485  c=2: -0.2072  c=4: -0.4592  c=8: -0.6630
+beta=3 theta=theta_0  min rel. margin of 2(a): c=1: +1.7223  c=2: +0.8764  c=4: +0.1581  c=8: -0.3363
+beta=3 theta=1        min rel. margin of 2(a): c=1: +0.0598  c=2: -0.2694  c=4: -0.5490  c=8: -0.7415
+beta=4 theta=theta_0  min rel. margin of 2(a): c=1: +0.6966  c=2: +0.0913  c=4: -0.3663  c=8: -0.6473
+beta=4 theta=1        min rel. margin of 2(a): c=1: +0.0601  c=2: -0.3180  c=4: -0.6040  c=8: -0.7796
+
+real	0m12.244s
+user	0m13.544s
+sys	0m0.040s
