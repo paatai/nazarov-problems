@@ -3,10 +3,56 @@
 Auditor role: hostile referee (`targets/ROLES.md`). Version audited: `constructor_A.md` as of 2026-12-08 (first pass), with `NOTE.md` §§1–7.
 Scratch code: `code_hostile/` (written from scratch; no code shared with `code_A/`). Source definitions re-checked against
 `data/pdf/P144.txt` pp. 93–94 ($K^D=\bigcap_\theta W^-(\theta,t(\theta))$, cap $W^+\cap K$ of area $D|K|$; $K_\delta=K^D$ for $\delta=D|K|$).
-Started 2026-12-08 15:20 UTC. Status: IN PROGRESS (saved incrementally).
+Started 2026-12-08 15:20 UTC. Status: FINAL (first pass complete, 2026-12-08 15:50 UTC).
 
-## 0. Verdict summary (filled in at the end)
-(pending)
+## 0. Verdict summary
+
+| Item | Verdict |
+|---|---|
+| Lemma 1 | VALID WITH FIXES (F1) |
+| Proposition 2 | VALID |
+| Lemma 3 | VALID |
+| Lemma 4 | VALID |
+| Lemma 5 | VALID |
+| Lemma 6 | VALID (formal tool; not used in Theorem 9) |
+| Lemma 7 | VALID |
+| Lemma 8 | VALID (not needed for Theorem 9, see R1) |
+| Theorem 9 | VALID |
+| Corollary 10 | VALID WITH FIXES (F2, F3) |
+
+Fixes (all minor, fully specified in §1):
+- **F1** (Lemma 1(b), Step 2, justification only). Replace "$\partial_tA_{K_j}\le-c<0$ near the relevant levels (all $K_j\supset rB$)" by: $\ell(\theta,\cdot)$ is
+  even and concave, so $\ell(\theta,t)\ge A(\theta,t)/(2R)\ge\delta/(4R)$ at all levels with $A\ge\delta/2$, uniformly in $j$; hence
+  $\|t_{K_j}-t_K\|_\infty\le4R\,\|A_{K_j}-A_K\|_\infty/\delta\to0$.
+- **F2** (Corollary 10(a), the sentence "Equivalently, every $C^2$ neighbourhood … contains no symmetric solution …", which is false as written
+  because large neighbourhoods contain ellipses). Replace by: there exist $\eta,\varepsilon>0$ such that no origin-symmetric solution with
+  $D>\frac12-\varepsilon$ satisfies $\|h_{AK}-h_{K_0}\|_{C^2}<\eta$ for any $A\in GL(2)$.
+- **F3** (`NOTE.md` A6; `constructor_A.md` §0 and §9). Change "the continuation route fails" to "the continuation route fails in the $C^2$
+  topology (mod $GL(2)$)". Branches that converge only in a weaker topology are not excluded.
+
+Optional strengthenings (auditor):
+- **R1.** Theorem 9 follows from the trivial inequality $F\ge F\circ\psi$ together with $\psi\circ\psi=\mathrm{id}+\pi$. Lemma 8's upper bound and the
+  derivative estimate in Lemma 4 are not needed.
+- **R2.** The hypothesis "$K_0$ of class $C^2_+$" is automatic: $K_0$ is Radon and $h_0\in C^2$, which forces $r_0>0$.
+
+The remaining issue is an imprecise sentence in constructor §7 about the room left by Theorem 9. The $\ell_p/\ell_q$ Radon curves have neither
+corners nor segments; a suggested rewording is in §1.
+
+**Overall verdict: VALID WITH FIXES.** Theorem 9 is correct as stated, and so is Corollary 10 after the F2 rewording. No gap was found. The
+key identities were confirmed by independent numerics (`code_hostile/`):
+- Lemma 1(b) on non-smooth symmetric polygons, with a non-symmetric control that fails as it should;
+- the expansion of Lemma 4;
+- Lemmas 5 and 7 on an exact non-elliptic $C^2_+$ Radon body ($c^4k(x)k(x^*)=1$ to $10^{-10}$);
+- the quadratic defect of Lemma 8.
+
+**Novelty verdict.** Theorem 9, Corollary 10 and the single-body corollary: **NEW AS FAR AS WE CAN TELL** (searches in §2). Supporting facts:
+- Proposition 2 is KNOWN: Zawalski 2025, §3.3 and the remark after his Thm 4.19; Busemann–Petty Problem 5; Radon 1916.
+- Lemma 1(b) is KNOWN: Meyer–Reisner 1991.
+- Lemma 5 is classical.
+- The product identity of Lemma 7 is not stated anywhere we looked, but it is a one-line consequence of Balestro–Martini–Teixeira 2018,
+  Thms 5.4–5.5. Cite it; do not claim it.
+
+Residual risk: Marcondes–Stancu 2026 was read in abstract only.
 
 ## 1. Line-by-line audit
 

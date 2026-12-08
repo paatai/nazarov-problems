@@ -149,3 +149,53 @@ Remarks. (i) The factor 2 in e^{−2√n} of C2 is what beats the entropy (n+2)^
 with C2 in the weaker form e^{−c√n}, c ≤ 1, this argument would need a smaller t_n. (ii) The only property of p_1 used in (G1) is
 p_1 ≥ 1/2 (ε = 1); p_1 ≥ 0.99 enters through C2 and (G2).
 
+---
+
+## 3. Finite clusters; C2 from C1  [VALID]
+
+**Lemma B.** Suppose C := C(0) is finite and non-empty. Let h (resp. w) be the number of rows (resp. columns) of ℤ² that meet C,
+and Γ := ∂^out C (notation of §0). Then (i) every site of Γ is closed; (ii) Γ is *-connected; (iii) |Γ| ≥ h + w;
+(iv) Γ contains a site (−j, 0) with 1 ≤ j ≤ w.
+
+*Proof.* (i) y ∈ Γ is nn-adjacent to C and y ∉ C; an open such y would belong to C. (ii) is (T1). (iii) For a row y meeting C let
+x_L(y), x_R(y) be the smallest and largest abscissae of C in that row, and L_y := (x_L(y)−1, y), R_y := (x_R(y)+1, y). They are not
+in C, are nn-adjacent to C, and the horizontal ray from L_y to the left (from R_y to the right) avoids C, so L_y, R_y ∈ Γ.
+Likewise, for a column x meeting C, the sites T_x, B_x just above the highest and below the lowest site of C in that column are in
+Γ. The 2h sites L_y, R_y are pairwise distinct, and so are the 2w sites T_x, B_x; a site of Γ equals at most one of the L/R sites
+(they are indexed by its row, and L_y ≠ R_y) and at most one of the T/B sites. Hence 2h + 2w ≤ 2|Γ|. (iv) L_0 = (x_L(0)−1, 0)
+with x_L(0) ≤ 0 (as 0 ∈ C) and x_L(0) ≥ min_x C ≥ −(w−1). ∎
+
+**Corollary B.** For every integer r ≥ 1, P(|C(0)| < ∞ and h + w ≥ r) ≤ Σ_{ℓ≥r} ℓ λ^ℓ ≤ (r+1) λ^r/(1−λ)².
+
+*Proof.* On this event Γ is a closed *-connected set of some size ℓ ≥ r containing a site (−j,0), 1 ≤ j ≤ w ≤ ℓ. For fixed ℓ
+there are ≤ ℓ choices of that site and ≤ (8e)^ℓ *-connected sets of size ℓ containing it, each closed with probability p^ℓ.
+(Σ_{ℓ≥r} ℓλ^ℓ = λ^r (r(1−λ)+λ)/(1−λ)².) ∎
+
+**Proof of C2 (given C1).** Let n ≥ n_1, R = ⌊n/136⌋, F := {0 ↔ ∂B_R}. On F^c the cluster C(0) is contained in B_{R−1}, hence
+finite; on {N_n ≥ 1} it contains the n+1 distinct sites of an open SAW, so n+1 ≤ |C(0)| ≤ hw and h + w ≥ 2√(hw) ≥ 2√(n+1).
+Therefore, by C1 and Corollary B with r = ⌈2√(n+1)⌉,
+P(1 ≤ N_n ≤ 2^{δ_1 n}) ≤ P(F, N_n ≤ 2^{δ_1 n}) + P(n+1 ≤ |C(0)| < ∞) ≤ e^{−δ_1 n} + (2√(n+1)+2)(1−λ)^{−2} e^{−1.5258·2√(n+1)}.
+The last term is ≤ e^{−3√n} for n large (3.05 > 3), and e^{−δ_1 n} + e^{−3√n} ≤ e^{−2√n} for n large. ∎
+
+(The constant 2 in C2 is not sharp for this argument: any constant < 2 ln(1/λ) ≈ 3.05 works, uniformly in q ∈ [0.99,1).)
+
+---
+
+## 4. C1  [VALID]
+
+### 4.1 Reduction
+Let F := {0 ↔ ∂B_R}. Then P(F, N_n ≤ 2^{δ_1 n}) ≤ P(F, |C(0)| < ∞) + P(|C(0)| = ∞, N_n ≤ 2^{δ_1 n}).
+On F ∩ {|C(0)| < ∞}, C(0) contains 0 and a site z with ‖z‖_∞ ≥ R, so h ≥ R+1 or w ≥ R+1, whence h + w ≥ R+2, and Corollary B gives
+**P(F, |C(0)| < ∞) ≤ (R+3) λ^{R+2}/(1−λ)².**
+So C1 follows from:
+
+**Proposition 4.1.** There is an absolute n_* such that for all q ∈ [0.99, 1) and n ≥ n_*,
+P(|C(0)| = ∞, N_n < 2^{n/100}) ≤ e^{−n/400}.
+
+Given Proposition 4.1, with δ_1 := 1/1000 and R = ⌊n/136⌋ (so R+2 ≥ n/136 + 1):
+P(F, N_n ≤ 2^{n/1000}) ≤ (n/136+3)(1−λ)^{−2} e^{−1.5258(n/136+1)} + e^{−n/400} ≤ e^{−n/1000} for n ≥ n_1 (absolute).
+Only the first term involves R: for R = ⌊εn⌋ with any fixed ε > 0 the same proof gives C1 with δ_1 = min(1/1000, ε). So the
+constant 136 plays no role, and δ_1, n_1 are uniform in q ∈ [0.99, 1). (DKNPS Theorem 1 is not used.)
+
+<!-- C1 proof continues below -->
+

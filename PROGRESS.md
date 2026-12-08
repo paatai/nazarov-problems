@@ -623,3 +623,4 @@
 - 2026-12-08 07:20 PT — phi-symmetric-measures (N059): both confirmations of revision 1 PASS → paper FINAL (19 pp.). 71 final papers.
 - 2026-12-08 07:31 PT — reflectionless-products (N060): constructor A — reflectionless product measures for R^s, s ∈ (d−1,d), are far richer than the known examples (two-weight lattices, non-equally-spaced periodic hyperplanes, (N+1)-parameter families); finite ones are single hyperplanes. Hostile audit and blind reconstruction launched.
 - 2026-12-08 07:38 PT — factory-moments (N186): constructor A — the Besov condition suffices for uniformly finite α-th moments but is not necessary (separated bumps), and for 0 < α < 1 no condition on the approximation numbers alone characterises the property (cusp). Hostile audit and blind reconstruction launched.
+- 2026-12-08 07:47 PT — flotation-homothety hostile audit: no gap; the rigidity theorem (C² limits with D → 1/2 are ellipses) valid and new as far as we can tell; minor fixes.

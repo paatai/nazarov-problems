@@ -6,18 +6,18 @@ message) were used. Files read: `targets/ROLES.md`; `NOTE.md` §§1–3 only (so
 `AUDIT.md`, `code_*` folders of other roles, `NOTE.md` §4 onwards, PROGRESS/STATE/REPORT, problems entries. Scratch code:
 `code_blind/`. Numerics are evidence only and are not used in any proof.
 
-Status: IN PROGRESS (file saved incrementally).
+Status: COMPLETE (2026-12-08). Level 1 sufficed; level 2 was not needed.
 
-## 0. Verdicts (summary; filled in at the end)
+## 0. Verdicts (summary)
 
 | claim | verdict | changes needed |
 |---|---|---|
-| G1 | pending | |
-| G2 | pending | |
-| G3 | pending | |
-| G4 | pending | |
-| G5 | pending | |
-| G6 | pending | |
+| G1 | VALID | None of substance. Key step: for symmetric $K$ the cap reflected through the chord midpoint stays in $K$, so $h_{K_\delta}=t_\delta$ (Prop. 2.3). Parenthetical: read with $\lambda\in(0,1)$ and $D:=A(\theta,\lambda h(\theta))/\lvert K\rvert$ (the midpoint condition does not involve $D$); strict convexity suffices, $C^1$ not needed. |
+| G2 | VALID | (a) holds in the stronger form $\|\Phi_\lambda-\Phi_0\|_\infty\le\frac\lambda2\|\Phi_0\|_\infty\le\frac\lambda2R^2$ for **all** $\lambda\in(0,1)$; the restriction $\lambda\le r/(2R)$ is not needed for (a). (b) quantitative: $\frac{r^2}{\pi R^2}\lambda\le\frac12-D\le\frac{2R^2}{\pi r^2}\lambda$. |
+| G3 | VALID | Hypothesis made precise: $\omega$ is a common modulus of $u\mapsto\partial_u^2b(\theta,u)$ on $\lvert u\rvert\le r/2$, and $\lambda\le r/(2R)$. Explicit constants: $\frac{R^3}6\lambda^2\omega(R\lambda)$, and $\frac{M_2R^3(1+M_1)}2\lambda^2+\frac{R^3}2\lambda\omega(R\lambda)$ for the derivative. No separate modulus for mixed derivatives is needed. |
+| G4 | VALID | None. By-product: $\Psi_2(K)=-\frac16\Phi_0(K)^3\,k(y(\theta))$ for every $C^2_+$ symmetric body. |
+| G5 | VALID | None. Explicit $C_*=r_{\max}R^7/(2r_{\min}^2r^8c_1^2)$, $c_1=\sin(2\gamma_0)/(2\gamma_0)$, $\gamma_0=\arccos(r/R)$. |
+| G6 | VALID | None. Proof: G1 + G2(b) + G3 + G5 applied to $A_nK_n$, then the limit, then G4 at $K_0$ gives $k\equiv c^{-2}$, then the Ermakov–Pinney ODE gives an ellipse. $C^2$ convergence is used to get the uniform class and the common modulus. |
 
 ## 1. Conventions and elementary facts
 
@@ -340,3 +340,34 @@ common modulus of continuity (needed for the $o(\lambda^2)$ and $o(\lambda)$ err
 and Lemma 8.1. Nothing is claimed about solutions that converge only in Hausdorff distance or in $C^1$, or to non-$C^2_+$ Radon bodies
 (e.g. the affine-regular hexagon or the $\ell_p/\ell_q$ Radon curves); in particular this does **not** settle the symmetric case of the
 homothety conjecture near $D=\frac12$.
+
+## 9. Numerical evidence (not used in any proof)
+
+`code_blind/blind_checks.py` (output `blind_checks.out`): three random origin-symmetric $C^2_+$ bodies (trigonometric support functions,
+curvature radii down to $0.02$), double precision, chords by root finding, cap areas by boundary integrals.
+- Lemma 2.1/Prop. 2.3: for 12 random chords, $\max_q\max_\beta(\langle 2m-q,e(\beta)\rangle-h(\beta))$ over 400 points $q$ of the cap boundary was
+negative in every case (between $-2\cdot10^{-7}$ and $-6\cdot10^{-10}$). It is $\approx0$ rather than clearly negative because $\sigma_m$ swaps
+the two chord endpoints, which lie on $\partial K$. The minimum cap area over 721 lines through $m$ equals $\delta$ to grid accuracy, attained
+at $\varphi\approx\theta$.
+- Lemma 3.1: $\max_\theta(\Phi_0-\Phi_\lambda)/(\lambda\Phi_0)\in[0.013,0.12]\le\frac12$, and $\Phi_0-\Phi_\lambda>0$, for $\lambda=0.3,0.1,0.03$.
+- G3: $\max_\theta|(\Phi_\lambda-\Phi_0)/\lambda^2-\Psi_2|$ tends to $0$, roughly like $\lambda^2$ once $\lambda$ is small (e.g. $8.6\cdot10^{-3}\to2.0\cdot10^{-3}$
+for $\lambda=0.02\to0.01$; for the body with $r_{\min}=0.024$ the decrease starts only at $\lambda\le0.04$). $\max|(\Phi_\lambda-\Phi_0)'|/\lambda^2$ stays
+bounded (smooth bodies, so $\omega(s)=O(s)$).
+- G5: $\min_\theta(F-F\circ\psi)\ge10^{-6}>0$ and $\max(F-F\circ\psi)/F'^2\in[4.5,6.8]$; the analytic formula for $F'$ agrees with finite
+differences to $10^{-6}$.
+- G4 (`code_blind/radon_check.py`): a Radon curve built by rotated polarity from the arc with $h_1=1+0.03\cos4\beta+0.004\cos8\beta$:
+$\max|h\rho(\cdot+\frac\pi2)-c|=1.3\cdot10^{-9}$; the tangent at $y(\theta)$ is antiparallel to $x(\theta)$ (to $4\cdot10^{-9}$);
+$\max|k(x)k(y)c^4-1|=3\cdot10^{-7}$.
+
+## 10. Comparison with the written proof; what changed
+
+Under the blindness rules of this task, the constructor's written proof was not opened, so the "compare with the written proof" step of
+`ROLES.md` is left to the coordinator. This file is self-contained. Changes relative to the claims as stated:
+1. G1, parenthetical: a wording point. The equivalence holds with $\lambda\in(0,1)$ and $D$ defined as $A(\theta,\lambda h(\theta))/|K|$.
+Strict convexity suffices.
+2. G2(a): the claimed bound is true but weak. The correct bound is $\frac\lambda2\Phi_0\le\frac\lambda2R^2$, for all $\lambda\in(0,1)$.
+3. G3: the hypothesis "common modulus of continuity of the second derivatives of the chord-endpoint functions" is read as in §5
+(modulus of $\partial_u^2b$ on $|u|\le r/2$, with $\lambda\le r/(2R)$). Under this reading the statement holds with explicit constants, and no
+assumption on mixed derivatives is needed.
+4. No claim needed a substantive repair. The load-bearing new ingredients are: Prop. 2.3 (planar symmetric convex floating body equals the
+Dupin body), the identity $\Psi_2=-\frac16F^3k(y)$, and the Lyapunov-type inequality G5 ($G\circ J\le G$ for $G(p)=\det(p,p^*)$).

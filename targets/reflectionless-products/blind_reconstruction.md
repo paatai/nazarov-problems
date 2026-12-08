@@ -18,3 +18,136 @@ Status: IN PROGRESS (written incrementally).
 | H6 | pending |
 | H7 | pending |
 
+## 1. Conventions and general one-dimensional lemmas
+
+Throughout $\beta=s-d+1\in(0,1)$, $k(t)=\operatorname{sign}(t)|t|^{-\beta}$, $k'(u)=-\beta|u|^{-1-\beta}$ for $u\ne0$.
+$\nu$ is a locally finite (positive) Borel measure on $\mathbb R$, atoms allowed. Definitions of $B_\nu$, $k(g\nu)$,
+$\ell_\nu$, 1D-reflectionless and $W_\nu$ are those of NOTE §2.1. Fixed cut-off:
+$$\Psi(t):=\min\{1,\max\{0,2-|t|\}\},\qquad \psi_R(t):=\Psi(t/R).$$
+$\Psi$ is even, $0\le\Psi\le1$, $\operatorname{Lip}\Psi=1$, $\Psi\equiv1$ on $[-1,1]$, $\operatorname{supp}\Psi=[-2,2]$.
+"Admissible $g$" means $g\in\operatorname{Lip}_0(\mathbb R)$ with $\int g\,d\nu=0$; $T_0$ denotes a number with
+$\operatorname{supp}g\subset[-T_0,T_0]$.
+
+**(F1) Mean-value bound.** If $|\tau|\le T_0\le |t|/2$ then every point $u$ of the segment $[t-\tau,t]$ has
+$|u|\ge|t|/2$, so $|k(t-\tau)-k(t)|\le \beta T_0 (|t|/2)^{-1-\beta}$. Hence for admissible $g$ and $|t|\ge 2T_0$,
+$k(g\nu)(t)=\int[k(t-\tau)-k(t)]g(\tau)\,d\nu(\tau)$ satisfies
+$$|k(g\nu)(t)|\le 2^{1+\beta}\beta T_0\|g\|_{L^1(\nu)}|t|^{-1-\beta}. \tag{1.1}$$
+For $t\notin\operatorname{supp}g$ with $\operatorname{dist}(t,\operatorname{supp}g)\ge\delta$ also
+$|k(g\nu)(t)|\le\delta^{-\beta}\|g\|_{L^1(\nu)}$. With 1D restricted growth this makes every integral
+$\int k(g\nu)(1-\psi)\,d\nu$ in the definition of $\ell_\nu$ absolutely convergent.
+
+**Lemma 0 (independence of the cut-off).** If $\psi_1,\psi_2\in\operatorname{Lip}_0$ are both $\equiv1$ on a
+neighbourhood of $\operatorname{supp}g$, the two expressions for $\ell_\nu(g)$ agree.
+
+*Proof.* $\theta:=\psi_1-\psi_2\in\operatorname{Lip}_0$ vanishes on an open $V\supset\operatorname{supp}g$; let
+$\delta:=\operatorname{dist}(\operatorname{supp}g,\mathbb R\setminus V)>0$. $B_\nu$ is bilinear (each $B_\nu$ is absolutely
+convergent because $|H_{g,h}(t,\tau)|\le C|t-\tau|$ and $H_{g,h}$ has compact support), so
+$B_\nu(g,\psi_1)-B_\nu(g,\psi_2)=B_\nu(g,\theta)=\tfrac12\iint k(t-\tau)g(\tau)\theta(t)-\tfrac12\iint k(t-\tau)\theta(\tau)g(t)$;
+the splitting is legitimate since on the support of each piece $|t-\tau|\ge\delta$, so the integrands are bounded by
+$\delta^{-\beta}\|g\|_\infty\|\theta\|_\infty$ times the indicator of a compact set (and the restriction $t\ne\tau$ is
+automatic). Renaming $t\leftrightarrow\tau$ in the second piece and using $k(\tau-t)=-k(t-\tau)$ shows that both pieces
+equal $\tfrac12\int\theta\,k(g\nu)\,d\nu$. So $B_\nu(g,\theta)=\int\theta\,k(g\nu)\,d\nu$, which is exactly
+$-\big[\int k(g\nu)(1-\psi_1)d\nu-\int k(g\nu)(1-\psi_2)d\nu\big]$. $\square$
+
+**Lemma 1 (limit formula).** Let $\nu$ have 1D restricted growth and $g$ be admissible. For $R\ge2T_0+1$,
+$\ell_\nu(g)=B_\nu(g,\psi_R)+\int k(g\nu)(1-\psi_R)d\nu$ and
+$\big|\int k(g\nu)(1-\psi_R)d\nu\big|\le 2^{1+\beta}\beta T_0\|g\|_{L^1(\nu)}\int_{|t|\ge R}|t|^{-1-\beta}d\nu\to0$.
+Hence $\ell_\nu(g)=\lim_{R\to\infty}B_\nu(g,\psi_R)$.
+
+*Proof.* $\psi_R\equiv1$ on $[-R,R]\supset(-T_0-1,T_0+1)$; apply Lemma 0, and (1.1) on $\{|t|\ge R\}\supset\operatorname{supp}(1-\psi_R)$,
+together with dominated convergence ($\int_{|t|\ge1}|t|^{-1-\beta}d\nu<\infty$). $\square$
+
+**Lemma 2 (finite measures).** Let $0<\nu(\mathbb R)<\infty$. For every bounded Lipschitz $g$ the integral
+$Q_\nu(g):=\iint_{t\ne\tau}k(t-\tau)[g(\tau)-g(t)]\,d\nu(t)d\nu(\tau)$ converges absolutely, and:
+(a) $\ell_\nu(g)=\tfrac12Q_\nu(g)$ for admissible $g$;
+(b) if $\nu$ is 1D-reflectionless then $Q_\nu(g)=0$ for **every** bounded Lipschitz $g$.
+
+*Proof.* $|k(t-\tau)||g(\tau)-g(t)|\le|t-\tau|^{-\beta}\min\{\operatorname{Lip}(g)|t-\tau|,2\|g\|_\infty\}\le\max\{\operatorname{Lip}g,2\|g\|_\infty\}$,
+a constant, and $\nu\times\nu$ is finite. (a) By Lemma 1, $\ell_\nu(g)=\lim_R B_\nu(g,\psi_R)$. Pointwise
+$H_{g,\psi_R}(t,\tau)\to\frac12[g(\tau)-g(t)]$, and $H_{g,\psi_R}$ is bounded by $\|g\|_\infty$ and Lipschitz with
+constant $\le\frac12(\|g\|_\infty+\operatorname{Lip}g)$ uniformly in $R\ge1$ (as $\operatorname{Lip}\psi_R=1/R$), and vanishes
+on the diagonal; so $|k\,H_{g,\psi_R}|\le C$ uniformly and dominated convergence gives (a).
+(b) Let $g$ be bounded Lipschitz, $\tilde g:=g-\nu(\mathbb R)^{-1}\int g\,d\nu$ (bounded Lipschitz, $\int\tilde g\,d\nu=0$,
+$Q_\nu(\tilde g)=Q_\nu(g)$). Fix $h\in\operatorname{Lip}_0$ with $\int h\,d\nu=1$ (e.g. $\psi_A/\int\psi_Ad\nu$ for large $A$).
+Put $g_M:=\tilde g\psi_M-(\int\tilde g\psi_Md\nu)h$: admissible, so $0=2\ell_\nu(g_M)=Q_\nu(\tilde g\psi_M)-(\int\tilde g\psi_Md\nu)Q_\nu(h)$.
+As $M\to\infty$: $\int\tilde g\psi_Md\nu\to\int\tilde g\,d\nu=0$ (dominated convergence), and
+$Q_\nu(\tilde g\psi_M)\to Q_\nu(\tilde g)$ by dominated convergence, since $\tilde g\psi_M\to\tilde g$ pointwise with
+$\|\tilde g\psi_M\|_\infty\le\|\tilde g\|_\infty$ and $\operatorname{Lip}(\tilde g\psi_M)\le\operatorname{Lip}\tilde g+\|\tilde g\|_\infty$ for $M\ge1$.
+Hence $Q_\nu(g)=Q_\nu(\tilde g)=0$. $\square$
+
+**Lemma 3 (pointwise criterion).** Let $\nu$ have 1D restricted growth and finite local $\beta$-energy:
+$\mathcal E_A:=\iint_{[-A,A]^2,\ t\ne\tau}|t-\tau|^{-\beta}d\nu\,d\nu<\infty$ for all $A$. Then
+(a) $W_\nu(\tau)$ is an absolutely convergent integral for $\nu$-a.e. $\tau$ and $W_\nu\in L^1_{\rm loc}(\nu)$;
+(b) $\ell_\nu(g)=-\int gW_\nu\,d\nu$ for admissible $g$;
+(c) $\nu$ is 1D-reflectionless iff $W_\nu$ is $\nu$-a.e. equal to a constant.
+
+*Proof.* (a) Split the integral defining $W_\nu(\tau)$, $|\tau|\le A$, into $\{|t-\tau|<1\}$, $\{|t-\tau|\ge1,|t|\le2A+2\}$ and
+$\{|t|>2A+2\}$. On the middle set the integrand is bounded by $2$ and the mass is finite. On the last set
+$\chi_{|t|>1}=1$ and $|k(\tau-t)-k(-t)|\le2^{1+\beta}\beta A|t|^{-1-\beta}$ by (F1), integrable by restricted growth. The
+first set gives $\int_{|t-\tau|<1,t\ne\tau}|\tau-t|^{-\beta}d\nu(t)$ (plus a bounded term), and
+$\int_{[-A,A]}\big(\int_{|t-\tau|<1,t\ne\tau}|\tau-t|^{-\beta}d\nu(t)\big)d\nu(\tau)\le\mathcal E_{A+1}<\infty$ (Tonelli).
+The atom correction $\nu(\{\tau\})k(-\tau)\chi_{|\tau|>1}$ is bounded on $[-A,A]$. This gives (a).
+
+(b) Take $R\ge 2T_0+2$. Each half of $B_\nu(g,\psi_R)$ is absolutely convergent, because
+$\iint_{t\ne\tau}|t-\tau|^{-\beta}|g(\tau)|\psi_R(t)\,d\nu\,d\nu\le\|g\|_\infty\mathcal E_{2R}$. Renaming variables in the
+second half, $B_\nu(g,\psi_R)=\iint_{t\ne\tau}k(t-\tau)g(\tau)\psi_R(t)\,d\nu(t)d\nu(\tau)=-\int g(\tau)\Phi_R(\tau)\,d\nu(\tau)$
+with $\Phi_R(\tau):=\int_{t\ne\tau}k(\tau-t)\psi_R(t)\,d\nu(t)$. For $|\tau|\le T_0$ with $W_\nu(\tau)$ defined,
+since $\psi_R(\tau)=1$,
+$$\Phi_R(\tau)-W_\nu(\tau)=\underbrace{\int_{t\ne\tau}[k(\tau-t)-k(-t)\chi_{|t|>1}](\psi_R(t)-1)\,d\nu(t)}_{=:\varepsilon_R(\tau)}
++\underbrace{\int k(-t)\chi_{|t|>1}\psi_R(t)\,d\nu(t)}_{=:C_R}, \tag{1.2}$$
+where the atom term $\nu(\{\tau\})k(-\tau)\chi_{|\tau|>1}$ of $W_\nu$ has been absorbed into $C_R$ (the point $t=\tau$
+is included in $C_R$). All three integrals converge absolutely ($C_R$: compact support, $|k(-t)|\le1$ for $|t|>1$).
+On $\operatorname{supp}(\psi_R-1)\subset\{|t|\ge R\}$ we have $|t|\ge2|\tau|$, so (F1) gives
+$|\varepsilon_R(\tau)|\le\eta_R:=2^{1+\beta}\beta T_0\int_{|t|\ge R}|t|^{-1-\beta}d\nu\to0$. $C_R$ does not depend on $\tau$
+and $\int g\,d\nu=0$, so $B_\nu(g,\psi_R)=-\int gW_\nu\,d\nu-\int g\varepsilon_R\,d\nu$, $|\int g\varepsilon_R\,d\nu|\le\|g\|_{L^1(\nu)}\eta_R$.
+Lemma 1 gives (b).
+
+(c) "If" is immediate from (b). "Only if": assume $\nu\ne0$, take $g_0\in\operatorname{Lip}_0$ with $\int g_0d\nu=1$ and
+$c:=\int g_0W_\nu d\nu$. For every $g\in\operatorname{Lip}_0$, $g-(\int g\,d\nu)g_0$ is admissible, so
+$\int g(W_\nu-c)\,d\nu=0$. The locally finite signed measure $(W_\nu-c)\nu$ annihilates $\operatorname{Lip}_0$, hence
+$C_c(\mathbb R)$ (uniform approximation with supports in a fixed compact set), hence vanishes: $W_\nu=c$ $\nu$-a.e. $\square$
+
+**Lemma 4 (re-centred symmetric truncation).** Assume $\Lambda:=\sup_x\nu([x,x+1])<\infty$ (this implies 1D restricted
+growth). Let $\tau$ satisfy $\int_{|t-\tau|<1,t\ne\tau}|\tau-t|^{-\beta}d\nu(t)<\infty$ and put
+$E_R(\tau):=\int_{t\ne\tau}k(\tau-t)\Psi\big(\tfrac{t-\tau}{R}\big)d\nu(t)$. Then $W_\nu(\tau)=\lim_{R\to\infty}[E_R(\tau)-C_R]$
+with $C_R$ as in (1.2). In particular $W_\nu(p)-W_\nu(q)=\lim_{R\to\infty}[E_R(p)-E_R(q)]$.
+
+*Proof.* Identity (1.2) with its bound used only $\psi_R(\tau)=1$ and $|t|\ge 2|\tau|$ on $\{|t|\ge R\}$ (take
+$T_0:=|\tau|$, $R\ge2|\tau|+2$), so $\Phi_R(\tau)-C_R\to W_\nu(\tau)$. Next,
+$|\Psi(t/R)-\Psi((t-\tau)/R)|\le|\tau|/R$, and the difference vanishes unless one of $|t|/R,|t-\tau|/R$ exceeds $1$ and the
+other is below $2$, which forces $R-|\tau|<|t|<2R+|\tau|$. For $R\ge4|\tau|$ this gives $|t-\tau|\ge R/2$ there, and the
+$\nu$-mass of $\{|t|<2R+|\tau|\}$ is $\le\Lambda(4R+2|\tau|+2)$. Hence
+$|\Phi_R(\tau)-E_R(\tau)|\le (R/2)^{-\beta}(|\tau|/R)\Lambda(4R+2|\tau|+2)=O(R^{-\beta})\to0$. $\square$
+
+**Lemma 5 (paired lattice sums).** For $N>0$ define $S_N(y):=0$ for $y\in N\mathbb Z$, and otherwise
+$S_N(y):=\sum_{n\ge0}\big[(y_0+Nn)^{-\beta}-(N-y_0+Nn)^{-\beta}\big]$, where $y_0\in(0,N)$, $y_0\equiv y\pmod N$. Then:
+(i) the series converges absolutely;
+(ii) for every $y\in\mathbb R$: $\lim_{R\to\infty}\sum_{m\in\mathbb Z,\ y\ne Nm}k(y-Nm)\Psi\big(\tfrac{y-Nm}{R}\big)=S_N(y)$;
+(iii) $S_N$ is $N$-periodic and odd; it is real-analytic on $\mathbb R\setminus N\mathbb Z$ with
+$S_N'(y)=-\beta\sum_{n\ge0}[(y_0+Nn)^{-1-\beta}+(N-y_0+Nn)^{-1-\beta}]<0$; $S_N>0$ on $(0,N/2)$ and $S_N<0$ on $(N/2,N)$.
+
+*Proof.* (i) For $0<a\le b$, $0\le a^{-\beta}-b^{-\beta}\le\beta(b-a)a^{-1-\beta}$; here $|b-a|=|N-2y_0|<N$ and
+$\min\ge Nn$, so the $n$-th term is $O(n^{-1-\beta})$. (ii) If $y=Nm_0$, the sum is
+$\sum_{m\ne m_0}k(N(m_0-m))\Psi(N(m_0-m)/R)=0$ by oddness of $k$ and evenness of $\Psi$. Otherwise the points $y-Nm$ are
+$y_0+Nn$ ($n\ge0$) and $-(N-y_0+Nn)$ ($n\ge0$), so with $f_R(u):=u^{-\beta}\Psi(u/R)$ the (finite) sum equals
+$\sum_{n\ge0}[f_R(a_n)-f_R(b_n)]$, $a_n=y_0+Nn$, $b_n=N-y_0+Nn$. Write
+$f_R(a_n)-f_R(b_n)=(a_n^{-\beta}-b_n^{-\beta})\Psi(a_n/R)+b_n^{-\beta}[\Psi(a_n/R)-\Psi(b_n/R)]$. The first part tends to the
+series by dominated convergence (by (i)); the second is $\le b_n^{-\beta}N/R$ and is nonzero only for
+$R-N\le Nn\le 2R$, at most $R/N+2$ values of $n$, each with $b_n^{-\beta}\le (R-N)^{-\beta}$; total $O(R^{-\beta})$.
+(iii) Periodicity is built in; $y_0\mapsto N-y_0$ swaps the two terms, so $S_N(-y)=-S_N(y)$. On
+$\{z\in\mathbb C:|z-y|<\alpha/2\}$ with $y\in[\alpha,N-\alpha]$ the terms $(z+Nn)^{-\beta}-(N-z+Nn)^{-\beta}$ (principal branch)
+are holomorphic and $O(n^{-1-\beta})$ uniformly, so the series is holomorphic there (Weierstrass), and may be
+differentiated termwise; this gives the formula for $S_N'$. For $y\in(0,N/2)$ every term is $>0$ since $y<N-y$;
+oddness and periodicity give the sign on $(N/2,N)$. $\square$
+
+(Remark: $S_N(y)=N^{-\beta}[\zeta(\beta,y_0/N)-\zeta(\beta,1-y_0/N)]$ with the Hurwitz zeta function; used only in the
+numerics.)
+
+**Lemma 6 (discrete criterion).** Let $\nu=\sum_{q\in P}w_q\delta_q$ with $P$ locally finite, $w_q>0$ and
+$\Lambda<\infty$. Then $\nu$ satisfies the hypotheses of Lemmas 3 and 4 at every atom, and $\nu$ is 1D-reflectionless
+iff $\lim_{R\to\infty}[E_R(p)-E_R(q)]=0$ for all $p,q\in P$.
+
+*Proof.* $\mathcal E_A$ is a finite sum over pairs of distinct atoms in $[-A,A]$; the local integral in Lemma 4 is a
+finite sum. Each atom has positive mass, so "$W_\nu$ constant $\nu$-a.e." means "$W_\nu$ constant on $P$"; combine
+Lemma 3(c) with Lemma 4. $\square$
+
