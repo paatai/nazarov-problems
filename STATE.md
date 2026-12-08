@@ -322,7 +322,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   V5 (Prop. 6.4) INCONCLUSIVE → level-2 check of §6. **VERIFIED → N191 PARTIAL** (Theorem A; critical line negative). Blind E (06:06 PT, level 2): §6
   (6.1–6.4) VALID → verified. Paper drafted (07:10 PT; 14 pp.; md5 28eb6ace… / 6a02727a…); paper audit 1 (07:39 PT): PASS WITH
   FIXES (2: §1.5 'every pair with s < 1'; Appendix A pair count); audit 2 (07:45 PT): PASS WITH FIXES (3, §1.5: Peres–Solomyak dimension result,
-  'with d_a + d_b < 1', PSS packing theorem + Solomyak 2023 survey); revision 1 (writer bc-b68b0dce…) running. Constructor B (06:18 PT; unaudited, not used): fixed pair not solved;
+  'with d_a + d_b < 1', PSS packing theorem + Solomyak 2023 survey); revision 1 done (07:55 PT; 15 pp.; md5 798c03a4… /
+  8d8248f7…; audited draft = commit 86a49a7); confirmations by both auditors running. Constructor B (06:18 PT; unaudited, not used): fixed pair not solved;
   reduction to a sparse-near-relation lemma (SNR) for badly approximable α; no soft argument (model counterexample).
 
 ## Eighteenth wave (launched 2026-12-08 06:45 PT; constructors time-boxed ~3 h)

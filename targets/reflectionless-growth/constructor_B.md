@@ -612,3 +612,41 @@ minimum, not the average, of the cut energy.
 which is polynomial in t_i along the sequence; this suffices (Theorem 6.2), at the price of the
 exponent a₁ = a₀/(1+s−a₀) instead of a₀.
 
+## 11. Strongest proved statement and the remaining gap
+
+**Strongest proved statement (Corollary 8.3; audit pending).** Let d ≥ 3, s ∈ (1, d−1) (the
+proofs use only s > 1), Λ > 0, and let µ ≠ 0 be Λ-nice and reflectionless for the s-Riesz transform
+in R^d. Then for every p ∈ R^d and ρ₀ > 0 with µ(B̄(p,ρ₀)) > 0:
+ * along a sequence t_i → ∞: µ(B̄(p,t_i)) ≥ (t_i/ρ₀)^a µ(B̄(p,ρ₀)) for every a < a*(s) = min{(s−1)/2, 1/s};
+ * for all R ≥ ρ₀: µ(B̄(p,R)) ≥ cR^b, for every b < (s−1)/(s+3) if 1 < s < 2, every b < 1/5 if
+   s = 2, and b = a/q(s,a) > 0 (any a < 1/s) if s > 2; for 1 < s < 2 with the explicit constant
+   c = (D(p,ρ₀)/(λΛ))^b ρ₀^{−b} µ(B̄(p,ρ₀)), where b = a/(1+s−a) and λ = λ(s,a);
+ * uniformly: µ(B(0,1)) ≥ 1 ⇒ µ(B(0,R)) ≥ c(s,b,Λ)R^b for all R ≥ 1.
+In particular (P'_a), (P_a) and (U) of NOTE §2 hold for every d ≥ 3 and s ∈ (1,d−1) (ledger A9
+for these three items: claimed here, audit pending). (Q_JN) and (Q_s) remain open: a*(s) < s/2.
+Ingredients: the cut lemma for radial cut energies (Lemma 2.1, with Λ-nice versions 7.1 and 7.4),
+the selected transition set (Proposition 3.1), the far cut with the slow-profile dichotomy
+(Proposition 8.1, Theorem 8.2), and the stall control (Lemma 6.1). Theorem 4.1 (constructor_A.md's
+Light Annulus Lemma for 1 < s < 2) is also proved, but is no longer needed for (P_a).
+
+**Remaining gap (exponents).** The smallest statement that would give (Q_JN) through the same
+iteration is Theorem 8.2 for one exponent a > s/2:
+ (D_a) there are λ, C (depending on d, s, Λ, a, and polynomially on Λ/D) such that, if
+ µ(B̄(p,r)) < (r/ρ)^a µ(B̄(p,ρ)) for all r ∈ [2ρ, λρ/2], then D(p,t) > D(p,ρ) for some
+ t ∈ [λρ/2, CλρΛ/D(p,ρ)].
+Then (P'_a) with a > s/2 follows as in Corollary 8.3(a). For (Q_JN) itself (all large R), the stall
+control of §6 with D-independent λ gives b = a/(1+s−a), which exceeds s/2 only if
+a > s(s+1)/(s+2); otherwise a better control of the jump location is needed (e.g. t ≤ Cλρ).
+ Evidence for: (D_a) is proved for a < a*(s); it holds trivially for flat measures (the hypothesis
+ fails for a < s); it is equivalent in spirit to JN's question.
+ Evidence against: the radial virial identity with one cut cannot reach a ≥ (s−1)/2 (§8.4: for a
+ regular profile the cut cost and the self-energy inside the cut scale alike), and for s > 2 the
+ filament configurations of §7.4 cap the method at 1/s. Reaching s/2 needs input beyond a single
+ identity of type (1.1), for instance several test fields or the weak porosity of [JN2, §9].
+
+**On the light-annulus route for s ≥ 2.** The Uniform Cut Energy statement (UCE) is no longer
+needed for (P_a). UCE says: there are η₁, c > 0 such that a light annulus (µ(A) ≤ η₁µ(B̄(p,ρ))) has
+Y_{µ|A}(t) ≤ 2^{−s−6}ρ^{−s}µ(B̄(p,ρ))² on a subset of [2ρ,4ρ] of measure ≥ cρ. With (7.1) it would
+give LAL with constants independent of D for s ≥ 2. It is false for general Λ-nice measures
+(filaments, Lemmas 7.1 and 7.4 are sharp), and the filament cost is intrinsic to test fields equal
+to x − m on the core and cut at distance ≍ ρ (§7.4). It is open for reflectionless measures.
