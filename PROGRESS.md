@@ -695,3 +695,4 @@
 - 2026-12-08 13:14 PT — barker-larman-planar blind reconstruction (level 1): first-variation kernel, equal rotation numbers and the intersection counts all valid. Hostile audit and phase 2 pending.
 - 2026-12-08 13:22 PT — boundary-doubling-cones (N099): paper drafted (13 pp.); two independent paper audits launched.
 - 2026-12-08 13:25 PT — gradient-curve-tail hostile audit B: valid with minor fixes; the corrected robust-spiral theorem and Λ(R) ≤ 26R^{3/2}(log R)^{1/4} new as far as we can tell. Blind reconstruction B pending.
+- 2026-12-08 13:25 PT — bounded-onb-exponentials (N187): paper drafted (13 pp.); two independent paper audits launched.
