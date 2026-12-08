@@ -243,6 +243,12 @@ def main():
         lines.append(f"| {p['id']} | {esc(p['title'])} | {esc(p['source_short'])} ({p['year']}) | {sol} | "
                      f"{disk_img(disk(p))} |")
     lines.append("")
+    lines.append("## How to contribute")
+    lines.append("")
+    lines.append(
+        "Solved one of these problems, or know that it is already solved in the literature? You are welcome to fork this repository and open a pull request (or an issue) with a complete proof or a precise citation. A problem's disk turns green only after a hostile audit and an independent blind reconstruction; a solution found in the literature gets a yellow disk. Pull requests are reviewed before merging."
+    )
+    lines.append("")
     open(os.path.join(ROOT, "README.md"), "w").write("\n".join(lines))
 
 
