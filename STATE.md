@@ -457,8 +457,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (F1 Fact Z only for μ ≥ 1; F2 one line in Lemma T0; cosmetic C1–C3); Prop C, Thm 4 VALID; explicit: proved count > m(m+1) for every n ∈ 28ℕ, n ≥ 2128;
   n = 2268: nonsingular harmonic with ≥ 1 287 577 > 1 287 091 = k²+k+1 nodal domains; NEW AFAWCT.
   **VERDICT (13:58 PT): VERIFIED Theorem 4 — c_N ≥ 1/4 + c_0(1/28) = 0.2510820723…; Leydold's 1993 thesis conjecture (Remark p. 66; nonsingular,
-  even degree) DISPROVED for n ∈ 28ℕ, n ≥ 2128 → N089 PARTIAL (substantial)** (problems.yaml, sheet, openness block, README updated). Paper writer
-  (paper/spherical-harmonic-components/) launched.
+  even degree) DISPROVED for n ∈ 28ℕ, n ≥ 2128 → N089 PARTIAL (substantial)** (b222755f; problems.yaml, sheet, openness block, README updated).
+  Paper writer (paper/spherical-harmonic-components/; bc-b655bed2…) running.
 - barker-larman-planar (P137-Q5 / N116): the planar Barker–Larman problem. Constructor A done (12:54 PT; unaudited; commit f8c0757, md5 36d60ad3…):
   Thm A (first-variation kernel trivial for irrational / odd-denominator rotation numbers), Prop 2 (reproof of Barker–Larman Lemma 2: equal rotation
   numbers p/N, N even ≥ 4), Thm C (uniqueness near discs with q odd in finite-dimensional classes; ≤ 3 intersection components ⇒ K₁ = K₂), Prop 4
