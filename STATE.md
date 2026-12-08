@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 13:00 PT (= 21:00 UTC; hour ~65 of 135). Checkpoint 11:30 PT: nothing stalled.
+Last updated: 2026-12-08 13:03 PT (= 21:03 UTC; hour ~65 of 135). Checkpoint 11:30 PT: nothing stalled.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -445,7 +445,13 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (Thm 1 p. 63; Remark p. 66 conjectures k²+k+1 maximal for nonsingular even degree ⇔ c_N = 1/4): Thm 4 would disprove it.
   **Interim verdict (12:34 PT): VERIFIED Prop 1, Thm 3 → N089 PARTIAL (modest)**; Thm 4 conditional; NOTE §5 and the openness block corrected;
   Leydold added to the openness block. Waiting for Lemma T (bc-c2fcd874…), then its audit + a blind check of Thm 4, then a paper.
-- barker-larman-planar (P137-Q5 / N116): the planar Barker–Larman problem. Note-writer + constructor A (bc-ca9da313…).
+- barker-larman-planar (P137-Q5 / N116): the planar Barker–Larman problem. Constructor A done (12:54 PT; unaudited; commit f8c0757, md5 36d60ad3…):
+  Thm A (first-variation kernel trivial for irrational / odd-denominator rotation numbers), Prop 2 (reproof of Barker–Larman Lemma 2: equal rotation
+  numbers p/N, N even ≥ 4), Thm C (uniqueness near discs with q odd in finite-dimensional classes; ≤ 3 intersection components ⇒ K₁ = K₂), Prop 4
+  (exact reduction ℓ_K = ℓ_{R_{π/2}K} ⇔ P(v+w) = P(v−w)), formal solution to all orders; NUMERICAL near-counterexample: convex K, R_{π/2}K with chord
+  defect ≤ 2·10⁻¹³, bodies differing by up to 0.5. Missing: Lemma L* (an exact solution; one counterexample suffices). Phase 2 (constructor A resumed,
+  computer-assisted Newton–Kantorovich or analytic Newton scheme; constructor_A_phase2.md; bc-ca9da313…), hostile audit incl. independent high-
+  precision check of the near-counterexample (bc-a00223de…), blind level 1 on Thm A, Prop 2, Thm C (bc-8303ae02…) running.
 - bm-energy-real-variable (P038-Q2 / N151): real-variable proof of the Beurling–Malliavin energy theorem. Note-writer + constructor A (bc-ae712ec8…).
 - Remaining never-attempted STILL OPEN problems (37, all rated low or unassessed): N010 N027 N029 N038 N041 N045 N050 N051 N053 N054 N062 N073
   N081 N086 N088 N091 N108 N109 N110 N112 N113 N114 N115 N118 N122 N155 N156 N160 N164 N169 N174 N183 N189 N190 N205 N213 N219. Candidates for
