@@ -618,3 +618,4 @@
 - 2026-12-08 06:06 PT — packing-cantor-sums blind reconstruction E (level 2): the fixed-pair section (exact decomposition, corner spike, shrinking-target bound, Liouville obstruction) valid; all N191 claims now verified.
 - 2026-12-08 06:16 PT — quasisymmetry-scale (N083): both confirmations of v2 revision 1 PASS → paper version 2 FINAL (28 pp.).
 - 2026-12-08 06:40 PT — reflectionless-growth (N055): both confirmations of revision 1 PASS → paper FINAL (13 pp.). 70 final papers.
+- 2026-12-08 06:42 PT — eighteenth wave launched: reflectionless-products (N060, product sub-case), flotation-homothety (N123, continuation from the N124 limit solutions), factory-moments (N186, moment conditions, building on N185).

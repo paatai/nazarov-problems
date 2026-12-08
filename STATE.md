@@ -321,6 +321,14 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (6.1–6.4) VALID → verified. Paper writer (bc-b68b0dce…) running. Constructor B (06:18 PT; unaudited, not used): fixed pair not solved;
   reduction to a sparse-near-relation lemma (SNR) for badly approximable α; no soft argument (model counterexample).
 
+## Eighteenth wave (launched 2026-12-08 06:45 PT; constructors time-boxed ~3 h)
+- reflectionless-products (P111-Q2 / N060): note + constructor A (bc-dfdf6715…): product sub-case μ = ℋ^{d−1} × ν (1D kernel sign(t)|t|^{−β}); is the
+  conjectured list complete (two alternating weights?).
+- flotation-homothety (P144-Q1 / N123): note + constructor A (bc-437f3700…): continuation from the N124 continuum of non-elliptic limit solutions to a
+  symmetric non-elliptic K with K^D = λK for D near 1/2 (counterexample attempt).
+- factory-moments (P047-Q2 / N186): note + constructor A (bc-f0b00e37…): Besov-type sufficient (and necessary) conditions for finite α-th moments of the
+  number of tosses (builds on N185).
+
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
 (C(1) > 0?); basin-tails exact order; smooth backward uniqueness, general C^∞ case (ML∞); cww exact value; N087 optimal exponent (≤ 3 now);
@@ -328,7 +336,7 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
-2. More targets from the untargeted medium-tractability list as capacity allows (seventh wave: N006, N022, N135, N152; eighth wave: N036, N209, N137, N233; ninth wave: N031, N163, N004, N105; tenth wave: N032, N104, N223, N170; eleventh wave: N069, N078, N121, N216; twelfth wave: N147, N165, N107, N162; thirteenth wave: N047, N080, N083 (+ N069 constructor B); fourteenth wave: N166 + N228, N077, N140; fifteenth wave: N167, N133; sixteenth wave: N134, N161; seventeenth wave: N059, N055, N056, N191 (+ N210 audit and constructor B); remaining e.g. N084, N174, N187, N062 (≡ Ortel–Smith, skipped)).
+2. More targets from the untargeted medium-tractability list as capacity allows (seventh wave: N006, N022, N135, N152; eighth wave: N036, N209, N137, N233; ninth wave: N031, N163, N004, N105; tenth wave: N032, N104, N223, N170; eleventh wave: N069, N078, N121, N216; twelfth wave: N147, N165, N107, N162; thirteenth wave: N047, N080, N083 (+ N069 constructor B); fourteenth wave: N166 + N228, N077, N140; fifteenth wave: N167, N133; sixteenth wave: N134, N161; seventeenth wave: N059, N055, N056, N191 (+ N210 audit and constructor B); eighteenth wave: N060, N123, N186; remaining e.g. N084, N174, N187, N062 (≡ Ortel–Smith, skipped)).
 3. Cleanup pass of `problems/REVIEW_NOTES.md`: DONE (41 items; report `problems/CLEANUP_REPORT.md`; the 3 proposed yaml changes applied after
    checking the evidence; reported inconsistencies fixed). Remaining: rebuild all PDFs before the final report.
 4. Final (from ~Dec 8 morning): `python3 scripts/build_report.py` writes REPORT.md (problems checked, what was proved, confirmed open,
