@@ -283,3 +283,60 @@ Sources were read in `/tmp/audit2v2_lit/`.
 - Names: a case-insensitive scan of `main.tex` and of the PDF text found no company names, AI-lab names, product names or e-mail domains, apart from the required acknowledgment. The matches for `@` are a tabular column specification. Iva1 and Iva3 carry the required author line.
 - Build: a copy was built in `/tmp/audit2v2_build` with three pdflatex passes. The exit code is 0. There are no warnings, no undefined references and no over- or underfull boxes; the only match for "warn" is the package name `infwarerr`. The rebuilt PDF has the same text as the committed `main.pdf`, and no auxiliary files were left in the paper folder.
 - `STATUS.md` v2 md5 values match the files. The page count (33) and the numbering map from `constructor_B.md` to the paper are correct.
+
+## Re-review of revision 1
+
+**Verdict: PASS.** No required fix remains.
+
+### Audited files
+
+- Revised files: `main.tex`, md5 `60028d5b8ed80f9eea9f6fd60255381f`, and `main.pdf`, md5 `5022f8623b7a56da73436d5b706e79dc`, 34 pp., at HEAD.
+- The source changes came in with commits `0ed77ee` and `55bfce5`. I compared them with the v2 text audited above (commit `0240282`, md5 `b4731d9b…`).
+- I read `REVISIONS.md`, section "Version 2, revision 1", and the revised paper. I did not open `AUDIT_paper_1_v2.md`.
+
+### My required fix M1
+
+It is applied verbatim, in both places.
+
+- **Proof of Proposition 8.1.** It now reads: "So we may assume that $x=-e_3$, which is the point $z=0$ of the chart; a point of $A$ may lie at $\infty$, and $p$ is as in (eq:pR)." The rest of the proof is valid with deg p = N − 1. Since p(0) ≠ 0, h₀ ≠ 0, and (eq:dU) holds in every chart.
+- **§8.1.** After "defined by (8.1) also when a point of $A$ is at $\infty$" comes the inserted text. For ∞ ∈ A, it gives h_A(z) = z − Np(z)/p′(z) = −1/R(z) with deg p = N − 1, and ends "So this formula holds in every chart." This also covers the paragraph after Proposition 8.1, which uses h_A = −1/R in an arbitrary chart.
+- **Effect.** Proposition 8.1 is now proved for every x ∉ A, including the case −x ∈ A. The proof of Lemma 8.8 uses it for the configuration Z to obtain formula (8.6), and Lemma 8.9 uses it through (8.6). Both are now covered at ξ = −1 and ξ = e^{±iπ/3}.
+
+### The other changes
+
+None of them introduces an error.
+
+- **New proof of Theorem 1.10** (unnumbered, after Proposition 8.22).
+  - (a) is Theorem 8.19 and (b) is Theorem 8.21.
+  - (c): c ∈ Ω ⊂ Ch lies on none of the four planes. On Ch, c₃ > 0, c₂ > 0 and √3c₁ − c₂ > 0, and hence also √3c₁ + c₂ > 0.
+  - So by the last sentence of Remark 8.7, A has three distinct mutual distances and does not lie on a great circle.
+  - U_A ∘ μ_A = U_c + C(A) gives U_A two local maxima.
+  - By the hypothesis, U_A has no saddle connection. Hence U_c has none either, since the conformal map μ_A carries gradient curves onto gradient curves, up to a time change.
+  - So E = ∅, which is (B′), and Proposition 8.22 gives Conjecture 10.1.
+  - The proof is complete, and every result it cites comes earlier in the paper.
+- **§10.** The new wording is "the computations in Remark 8.24 indicate that a comparison of critical values would not suffice". It is correct, and it is no stronger than the evidence. Remark 8.24 reports that in 300 of 300 samples U_c(s′) exceeds both U_c(s₂) and U_c(s₅).
+- **§1.4, Kidambi.** The new wording is "follows from Kidambi's count of the stagnation points of three vortices [Kid99, Prop 4.3], since U_A has a local maximum". It is correct. Of the possible counts 1, 3 and 5, the count 1 is excluded: by Poincaré–Hopf S = M + 1 for N = 3, so a local maximum forces at least three critical points.
+- **Proof of Theorem 8.21, Conclusion.** The new wording is "By Steps 3 and 4, V = ∅, so no Δ_k of Step 2 vanishes identically on the ball 𝒩 (otherwise 𝒩 ⊂ E)". It is correct. If some Δ_k vanished identically, the formula of Step 2 would give 𝒩 ⊂ E, so 𝒩 ⊂ int E = V = ∅. The step numbers now match the proof: Step 3 shows that V is open and closed, and Step 4 that V ≠ Ω.
+- **After Proposition 8.23.**
+  - "∂Ω ∩ Ch ⊂ Σ₀" is correct. For c ∈ Ch ∖ Σ₀ with M(c) = 1, Theorem 8.14(a),(b) give exactly three critical points, all nondegenerate. As in the paragraph before Proposition 8.23, they persist and no other critical points appear nearby, so c is not in the closure of Ω. Parameters of Ch with M = 2 lie in the open set Ω.
+  - "Π₁₂₀ meets the closure of Ch only on the vertical axis" is also correct. On the closure, c₂ ≥ 0 and √3c₁ ≥ c₂, so √3c₁ + c₂ = 0 forces c₁ = c₂ = 0.
+  - This justifies the list of places where a non-theta open set could approach ∂Ω.
+
+### Nothing else changed
+
+- `git diff 0240282 HEAD -- main.tex` has 7 hunks, with 10 insertions and 6 deletions. These are exactly the six required fixes listed in `REVISIONS.md`, with my M1 in two places.
+- The author line, the acknowledgment and the bibliography are unchanged, and the added text contains no company or product names.
+- All 93 label numbers in `main.aux` are identical to those of the v2 build; only page numbers moved.
+
+### Build
+
+- I built a copy in `/tmp/audit2v2r1_build` with three pdflatex passes; each exited with code 0.
+- There are no warnings, no undefined references and no over- or underfull boxes. The only matches are the package names `infwarerr` and `rerunfilecheck`.
+- The PDF has 34 pages. `pdfinfo` reports Author "Curated by Paata Ivanisvili", with Creator and Producer empty.
+- The rebuilt text is identical to the committed `main.pdf`, and no auxiliary files are in the paper folder.
+
+### `STATUS.md`
+
+The version-2 md5 values match:
+- revision 1: `60028d5b…` and `5022f862…`, 34 pp.;
+- before revision 1: `b4731d9b…` and `2e18083d…`, 33 pp.
