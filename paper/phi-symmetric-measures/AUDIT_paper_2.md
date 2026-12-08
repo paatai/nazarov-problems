@@ -41,7 +41,9 @@ Each target string occurs exactly once in `main.tex` (checked with grep).
    `$\varphi>0$ on $[0,b_\varphi)$ by the definition of $b_\varphi$, and $\varphi=0$ on $(b_\varphi,\infty)$ because $\varphi$ is non-negative and non-increasing.`
 
 After the fixes: recompile (four passes), check that the log is still clean and update the md5 sums and, if it changes, the
-page count in STATUS.md.
+page count in STATUS.md. Test: the three replacements applied to a copy in `/tmp/audit2_fixtest/` compile in four passes with
+no warning, undefined reference or bad box (the only match for "warning" in the log is the banner of the infwarerr package, as
+in the original build); still 19 pages; Title and Author metadata unchanged.
 
 ## Optional suggestions (not required)
 - O1 (line 631, clarity). "only [JNT, Lemma 4.1] ... assumes power growth" could be read as a statement about all of JNT §4,
