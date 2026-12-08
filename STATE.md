@@ -320,8 +320,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Hostile (05:48 PT): no fatal error; Theorem A, Cor. A valid (new AFAWCT, routine: Peres–Solomyak 1998 + Peres–Simon–Solomyak 2000; cite also
   Orponen 2013); fixes in Props 6.3, 6.4. Blind (05:50 PT): V1–V4 VALID (finiteness ≤ 4^{1+s}; ν ≠ 0 in 4.1; measurability fix in Cor. A),
   V5 (Prop. 6.4) INCONCLUSIVE → level-2 check of §6. **VERIFIED → N191 PARTIAL** (Theorem A; critical line negative). Blind E (06:06 PT, level 2): §6
-  (6.1–6.4) VALID → verified. Paper drafted (07:10 PT; 14 pp.; md5 28eb6ace… / 6a02727a…); paper audits 1 (bc-e92be81a…)
-  and 2 (bc-63e16e37…) running. Constructor B (06:18 PT; unaudited, not used): fixed pair not solved;
+  (6.1–6.4) VALID → verified. Paper drafted (07:10 PT; 14 pp.; md5 28eb6ace… / 6a02727a…); paper audit 1 (07:39 PT): PASS WITH
+  FIXES (2: §1.5 'every pair with s < 1'; Appendix A pair count); audit 2 (bc-63e16e37…) running. Constructor B (06:18 PT; unaudited, not used): fixed pair not solved;
   reduction to a sparse-near-relation lemma (SNR) for badly approximable α; no soft argument (model counterexample).
 
 ## Eighteenth wave (launched 2026-12-08 06:45 PT; constructors time-boxed ~3 h)

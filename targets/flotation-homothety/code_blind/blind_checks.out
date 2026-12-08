@@ -6,3 +6,42 @@
   the requested tolerance from being achieved.  The error may be 
   underestimated.
   arc = quad(lambda b: 0.5 * self.h(b) * self.r(b), bm, bp, limit=400, epsabs=1e-14, epsrel=1e-14)[0]
+=== body 0: h in [0.865,1.130], r in [0.060,2.442], area 3.05057
+  midpoint: th=1.674 t/h=0.78 max support violation of 2m-Q: -1.02e-08 ; delta=0.199891 min cap through m=0.199893 at phi=1.676 (th=1.674)
+  midpoint: th=1.215 t/h=0.17 max support violation of 2m-Q: -6.20e-10 ; delta=1.198967 min cap through m=1.198967 at phi=1.213 (th=1.215)
+  midpoint: th=0.576 t/h=0.59 max support violation of 2m-Q: -1.40e-08 ; delta=0.434389 min cap through m=0.434389 at phi=0.576 (th=0.576)
+  midpoint: th=5.371 t/h=0.59 max support violation of 2m-Q: -9.44e-08 ; delta=0.398187 min cap through m=0.398198 at phi=5.367 (th=5.371)
+  G2a: lam=0.3: max (F-Phi_lam)/(lam F) = 0.1204 (claim <= 0.5), min(F-Phi_lam) = 7.75e-03 (claim >= 0)
+  G2a: lam=0.1: max (F-Phi_lam)/(lam F) = 0.0567 (claim <= 0.5), min(F-Phi_lam) = 8.43e-04 (claim >= 0)
+  G2a: lam=0.03: max (F-Phi_lam)/(lam F) = 0.0127 (claim <= 0.5), min(F-Phi_lam) = 7.57e-05 (claim >= 0)
+  G3: lam=0.08: max |(Phi_lam-Phi_0)/lam^2 - Psi2| = 1.735e-01;  max |d/dth(Phi_lam-Phi_0)|/lam^2 = 9.361
+  G3: lam=0.04: max |(Phi_lam-Phi_0)/lam^2 - Psi2| = 5.545e-02;  max |d/dth(Phi_lam-Phi_0)|/lam^2 = 11.761
+  G3: lam=0.02: max |(Phi_lam-Phi_0)/lam^2 - Psi2| = 8.606e-03;  max |d/dth(Phi_lam-Phi_0)|/lam^2 = 7.063
+  G3: lam=0.01: max |(Phi_lam-Phi_0)/lam^2 - Psi2| = 2.004e-03;  max |d/dth(Phi_lam-Phi_0)|/lam^2 = 6.580
+  G5: min_th F(th)-F(psi(th)) = 1.131e-06 (claim >= 0);  max (F-F o psi)/F'^2 = 4.4778
+=== body 1: h in [0.962,1.033], r in [0.024,1.955], area 3.11837
+  midpoint: th=0.032 t/h=0.62 max support violation of 2m-Q: -4.44e-08 ; delta=0.407760 min cap through m=0.407766 at phi=0.035 (th=0.032)
+  midpoint: th=1.774 t/h=0.11 max support violation of 2m-Q: -1.21e-09 ; delta=1.344110 min cap through m=1.344111 at phi=1.772 (th=1.774)
+  midpoint: th=3.876 t/h=0.21 max support violation of 2m-Q: -8.22e-09 ; delta=1.150825 min cap through m=1.150826 at phi=3.875 (th=3.876)
+  midpoint: th=1.913 t/h=0.45 max support violation of 2m-Q: -1.20e-08 ; delta=0.723277 min cap through m=0.723278 at phi=1.911 (th=1.913)
+  G2a: lam=0.3: max (F-Phi_lam)/(lam F) = 0.1217 (claim <= 0.5), min(F-Phi_lam) = 7.51e-03 (claim >= 0)
+  G2a: lam=0.1: max (F-Phi_lam)/(lam F) = 0.0741 (claim <= 0.5), min(F-Phi_lam) = 8.13e-04 (claim >= 0)
+  G2a: lam=0.03: max (F-Phi_lam)/(lam F) = 0.0364 (claim <= 0.5), min(F-Phi_lam) = 7.30e-05 (claim >= 0)
+  G3: lam=0.08: max |(Phi_lam-Phi_0)/lam^2 - Psi2| = 2.291e-01;  max |d/dth(Phi_lam-Phi_0)|/lam^2 = 12.917
+  G3: lam=0.04: max |(Phi_lam-Phi_0)/lam^2 - Psi2| = 2.819e-01;  max |d/dth(Phi_lam-Phi_0)|/lam^2 = 34.122
+  G3: lam=0.02: max |(Phi_lam-Phi_0)/lam^2 - Psi2| = 6.562e-02;  max |d/dth(Phi_lam-Phi_0)|/lam^2 = 36.631
+  G3: lam=0.01: max |(Phi_lam-Phi_0)/lam^2 - Psi2| = 9.809e-03;  max |d/dth(Phi_lam-Phi_0)|/lam^2 = 20.128
+  G5: min_th F(th)-F(psi(th)) = 1.441e-06 (claim >= 0);  max (F-F o psi)/F'^2 = 6.7877
+=== body 2: h in [0.713,1.236], r in [0.067,3.085], area 2.82076
+  midpoint: th=3.987 t/h=0.21 max support violation of 2m-Q: -2.11e-07 ; delta=1.045939 min cap through m=1.045939 at phi=3.988 (th=3.987)
+  midpoint: th=1.559 t/h=0.67 max support violation of 2m-Q: -1.32e-07 ; delta=0.281716 min cap through m=0.281718 at phi=1.562 (th=1.559)
+  midpoint: th=0.508 t/h=0.84 max support violation of 2m-Q: -4.15e-08 ; delta=0.101085 min cap through m=0.101086 at phi=0.506 (th=0.508)
+  midpoint: th=2.694 t/h=0.61 max support violation of 2m-Q: -6.71e-08 ; delta=0.350929 min cap through m=0.350937 at phi=2.697 (th=2.694)
+  G2a: lam=0.3: max (F-Phi_lam)/(lam F) = 0.1143 (claim <= 0.5), min(F-Phi_lam) = 6.59e-03 (claim >= 0)
+  G2a: lam=0.1: max (F-Phi_lam)/(lam F) = 0.0619 (claim <= 0.5), min(F-Phi_lam) = 7.09e-04 (claim >= 0)
+  G2a: lam=0.03: max (F-Phi_lam)/(lam F) = 0.0216 (claim <= 0.5), min(F-Phi_lam) = 6.36e-05 (claim >= 0)
+  G3: lam=0.08: max |(Phi_lam-Phi_0)/lam^2 - Psi2| = 4.145e-02;  max |d/dth(Phi_lam-Phi_0)|/lam^2 = 3.526
+  G3: lam=0.04: max |(Phi_lam-Phi_0)/lam^2 - Psi2| = 1.292e-02;  max |d/dth(Phi_lam-Phi_0)|/lam^2 = 2.757
+  G3: lam=0.02: max |(Phi_lam-Phi_0)/lam^2 - Psi2| = 3.423e-03;  max |d/dth(Phi_lam-Phi_0)|/lam^2 = 2.604
+  G3: lam=0.01: max |(Phi_lam-Phi_0)/lam^2 - Psi2| = 8.668e-04;  max |d/dth(Phi_lam-Phi_0)|/lam^2 = 2.569
+  G5: min_th F(th)-F(psi(th)) = 1.452e-05 (claim >= 0);  max (F-F o psi)/F'^2 = 4.9828

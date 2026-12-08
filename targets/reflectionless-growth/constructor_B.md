@@ -137,8 +137,11 @@ p + (T₁ + (j+½)L/N)e, j = 0,…,N−1 (e a unit vector). For t between two co
 pair of neighbours is separated, so Y_ν(t) ≥ (m/N)²(L/N)^{−s} = m²L^{−s}N^{s−2} for all
 t ∈ [T₁+L/(2N), T₂−L/(2N)). For N = 2 this is 2^{s−2}m²L^{−s} on the middle half of [T₁,T₂].
 (c) The same example shows that for s > 2 the lemma fails: at fixed mass, Y_ν ≥ m²L^{−s}N^{s−2} → ∞
-on most of [T₁,T₂] as N → ∞. At s = 2 it gives no blow-up, but a self-similar version (a thin radial
-tube) gives a logarithm. Replacing the atoms by small Λ-dense balls gives the Λ-nice versions (§7).
+on most of [T₁,T₂] as N → ∞. At s = 2 the neighbour pairs give no blow-up, but summing over all
+separated pairs (for t between atoms j₀ and j₀+1 there are h separated pairs at distance hL/N, for
+h ≤ min(j₀+1, N−1−j₀)) gives Y_ν(t) ≥ m²L^{−2}Σ_{h≤N/4}h^{−1} ≳ m²L^{−2}log N on the middle half of
+[T₁,T₂]; so the lemma fails at s = 2 too. Replacing the atoms by small Λ-dense balls gives the
+Λ-nice versions (§7).
 
 ## 3. The virial inequality with a selected transition set
 
