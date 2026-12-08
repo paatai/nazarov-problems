@@ -1,0 +1,597 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Bounded orthonormal bases of exponential sums after a change of density: arithmetic progressions},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\newtheorem{problem}{Problem}
+\theoremstyle{definition}
+\newtheorem{definition}[equation]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+
+\theoremstyle{plain}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{thmL}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\begin{document}
+
+\title[Bounded orthonormal bases of exponential sums]{Bounded orthonormal bases of exponential sums after a change of density: arithmetic progressions}
+
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42C05; Secondary 42A05, 33C10, 42B20}
+
+\keywords{Exponential sums, uniformly bounded orthonormal bases, Christoffel function, orthogonal polynomials on the unit circle, Geronimus polynomials, Calder\'on--Zygmund decomposition}
+
+\begin{abstract}
+Nazarov, Oberlin and Thiele observed that the bad parts of their multi-frequency Calder\'on--Zygmund decomposition could be estimated with an orthonormal basis of $\operatorname{span}\{e^{i\xi_jx}\}_{j\le N}$, after a bounded change of density on the tripled interval, that consists of functions bounded by a constant independent of $N$. They wrote that this is easy for well separated frequencies, that they could do it for well localized ones, and that they did not know a construction in general. We give such a construction for every arithmetic progression $\xi_j=\xi_0+j\delta$, of every step $\delta>0$ and every length $N$, with the absolute constant $(\pi/\sqrt3)^{1/2}$; a sharper choice of parameters gives $(9/8)^{1/4}$. The density is a Geronimus measure on a circular arc (the orthogonality measure of constant Verblunsky coefficients) transplanted to the tripled interval, and the basis consists of its orthonormal polynomials; the new ingredient is a bound for these polynomials on the middle third of the arc that is uniform in the length of the arc. We also treat unions of polynomial clusters separated by gaps of at least $4.6$ times the square of the largest cluster size, give complete proofs with explicit constants of the separated case and of several known reductions, and isolate the smallest open case, two clusters of $n$ frequencies at distance comparable to $n$, for which we report numerical evidence. The general question remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{subsec:question}
+Nazarov, Oberlin and Thiele \cite{NOT} introduced a Calder\'on--Zygmund decomposition adapted to several frequencies. Their Theorem~1.1 states that there is a universal constant $C$ such that for all real $\xi_1<\dots<\xi_N$, $f\in L^1(\R)$ and $\lambda>0$ there is a decomposition $f=g+\sum_{I\in\mathcal I}b_I$ over a disjoint collection $\mathcal I$ of intervals with $\sum_{I\in\mathcal I}|I|\le CN^{1/2}\|f\|_1\lambda^{-1}$ such that, for every $I\in\mathcal I$ and $1\le j\le N$, with $f_I=f\one_I$,
+\[
+\|g\|_2^2\le C\|f\|_1N^{1/2}\lambda,\qquad \|f_I\|_1\le C|I|\lambda N^{-1/2},\qquad \|f_I-b_I\|_2\le C|I|^{1/2}\lambda,\qquad \int b_I(x)e^{i\xi_jx}\dd x=0,
+\]
+and the support of $b_I$ is $3I$, the interval with the same center as $I$ and three times the length; these are the conditions (2)--(5) of \cite{NOT}. Immediately after the theorem (\cite[p.~530]{NOT}, \S1) they write:
+\begin{quote}
+The exponents of $N$ in this theorem are optimal. Condition (5) means that the functions $f_I$ and $f_I-b_I$ induce the same linear functional on the subspace $H$ of $L^2(3I)$ spanned by the functions $e^{i\xi_jx}$. Therefore the Riesz representation theorem provides the optimal choice of $f_I-b_I$ as an element in $H$. The desired bounds for $f_I-b_I$ follow from an elegant estimate by Borwein and Erdelyi [1]. A different approach to proving these bounds is to find an (almost) orthonormal basis of the Hilbert space - or an appropriate perturbation of the Hilbert space - which consists of functions with universally bounded $L^\infty$ norm, independent of $N$. It is easy to construct such a basis in the well separated case, $\xi_j-\xi_{j-1}>|I|^{-1}$ for all $j$, which is thoroughly discussed in [4]. We can also construct such a basis in the well localized case when $\xi_N-\xi_1\le C_\epsilon N^{1-\epsilon}|I|^{-1}$. However, we do not know a construction for such a basis in general, and the strength of the argument by Borwein and Erdelyi is to circumvent the need for it.
+\end{quote}
+Here (5) is the cancellation condition $\int b_Ie^{i\xi_jx}\dd x=0$, [1] is \cite{BE} and [4] is \cite{De}. The estimate of Borwein and Erd\'elyi is \cite[(9)]{NOT}:
+\begin{equation}\label{eq:BE}
+\|v\|_{L^\infty(I)}\le N^{1/2}|I|^{-1/2}\|v\|_{L^2(3I)},\qquad v\in\operatorname{span}\{e^{i\xi_jx}:1\le j\le N\}.
+\end{equation}
+No proof of the separated or of the localized construction is given in \cite{NOT}, and the question is not formulated more precisely there. In the arXiv version (arXiv:0912.3010v1) the same paragraph regards $H$ as a subspace of $L^2(I)$ and asks for ``a perturbation of the inner product of $H$ which permits an orthonormal basis consisting of functions with universally bounded $L^\infty$ norm, independent of $N$''; its Theorem~1.1 carries the factor $N^{1/2}$ in the bound for $\|f_I-b_I\|_2$ instead of the factor $N^{-1/2}$ in the bound for $\|f_I\|_1$.
+
+\subsection{Formulation}\label{subsec:formulation}
+Throughout, $I=[0,1]$, $3I=[-1,2]$, $e_\xi(x)=e^{i\xi x}$, and $\ip fg_w=\int f\bar g\,w$. For a finite multiset $\Xi$ of $N$ real numbers, consisting of points $\eta$ with multiplicities $m(\eta)$, we put
+\[
+\cH(\Xi)=\operatorname{span}\{x^re^{i\eta x}:\ \eta\in\Xi,\ 0\le r<m(\eta)\},\qquad \dim\cH(\Xi)=N;
+\]
+if $\Xi$ is a set, $\cH(\Xi)=\operatorname{span}\{e_\xi:\xi\in\Xi\}$. Multisets arise as limits of sets (Proposition~\ref{prop:limits}). $\cP_m$ denotes the polynomials of degree at most $m$, so that $\cH(\Xi)=e_\eta\cP_{N-1}$ if $\Xi$ is the point $\eta$ with multiplicity $N$.
+
+\begin{definition}\label{def:good}
+Let $C\ge1$. A measurable function $w$ on $\R$ is a \emph{$C$-admissible weight} if $C^{-1}\one_I\le w\le C\one_{3I}$ almost everywhere. A \emph{$C$-good pair} for a multiset $\Xi$ of $N$ points is a pair $(w,(u_1,\dots,u_N))$ where $w$ is a $C$-admissible weight, $(u_j)$ is an orthonormal basis of $\cH(\Xi)$ in $L^2(w)$, and $\sup_{x\in I}|u_j(x)|\le C$ for all $j$.
+\end{definition}
+
+\begin{problem}\label{prob:main}
+Is there an absolute constant $C$ such that every finite set $\Xi\subset\R$ has a $C$-good pair?
+\end{problem}
+
+We read the passage of \cite{NOT} as Problem~\ref{prob:main}. Three comments on this reading.
+
+(a) \emph{Interval and normalisation.} By an affine change of variables (Lemma~\ref{lem:invariance}(iii)) a $C$-good pair for $|I|\Xi$ on $[0,1]$ gives, on a general interval $I$, a weight $w$ with $C^{-1}\one_I\le w\le C\one_{3I}$ and an orthonormal basis of $\operatorname{span}\{e^{i\xi_jx}\}$ in $L^2(w)$ bounded by $C|I|^{-1/2}$ on $I$; this is the scale-invariant form of ``universally bounded $L^\infty$ norm''. As in \cite[Theorem~1.1]{NOT} and in the quoted passage we use $e^{i\xi x}$; the proofs in \cite[\S\S2--4]{NOT} also contain $e^{2\pi i\xi x}$. Since all real configurations are allowed, the normalisation does not affect Problem~\ref{prob:main}; it does affect the separated special case (Remark~\ref{rem:literal}).
+
+(b) \emph{Perturbation.} We read ``an appropriate perturbation of the Hilbert space'' as the replacement of $L^2(3I)$ by $L^2(w)$ with an admissible weight $w$. A $C$-good pair gives an ``almost orthonormal'' basis $(u_j)$ of $\cH(\Xi)$ in the sense that $\sup_I|u_j|\le C$ and $C^{-1}\|v\|_{L^2(I)}^2\le\sum_j|a_j|^2\le C\|v\|_{L^2(3I)}^2$ for $v=\sum_ja_ju_j$ (Lemma~\ref{lem:implications}), and a fixed weight $w_0$ with $m\one_I\le w_0\le M\one_{3I}$ for which every $\cH(\Xi)$ has a uniformly bounded orthonormal basis gives a positive answer to Problem~\ref{prob:main} (Remark~\ref{rem:fixed}). All constructions of this paper produce $C$-good pairs.
+
+(c) \emph{Relevance and size.} A $C$-good pair yields the bound for $\|f_I-b_I\|_2$ by the route indicated in the passage, with the constant multiplied by $C^{3/2}$ (Remark~\ref{rem:application}); the lower bound $w\ge C^{-1}$ on $I$ is not needed for that. Conversely, \eqref{eq:BE} shows that every orthonormal basis of $\cH(\Xi)$ in $L^2(3I)$ is bounded by $N^{1/2}$ on $I$, so Problem~\ref{prob:main} asks for the removal of the factor $N^{1/2}$.
+
+\subsection{Results}\label{subsec:results}
+The main result settles Problem~\ref{prob:main} for arithmetic progressions.
+
+\begin{thmL}{A}\label{thm:A}
+For every $N\ge1$, $\xi_0\in\R$ and $\delta>0$ the arithmetic progression $\Xi=\{\xi_0+j\delta:0\le j<N\}$ has a $C$-good pair with
+\[
+C=(\pi/\sqrt3)^{1/2}\approx1.3468 .
+\]
+The weight depends only on $\delta$, not on $N$ or $\xi_0$, and the basis is, up to unimodular factors, the Gram--Schmidt orthonormalisation of $e_{\xi_0},e_{\xi_1},\dots,e_{\xi_{N-1}}$ in $L^2(w)$. If $\delta\ge2\pi/3$, one can take $C=1$.
+\end{thmL}
+
+A sharper choice of the parameters in the same construction gives the constant $(9/8)^{1/4}\approx1.0299$ (Proposition~\ref{prop:sharp}); within this construction $(9/8)^{1/4}$ cannot be improved (Remark~\ref{rem:A}(b)). For $0<\delta<2\pi/3$ the weight is the Geronimus measure with all Verblunsky coefficients equal to $-\cos(3\delta/4)$, carried from the unit circle to $3I$ by $x\mapsto-e^{i\delta(x-1/2)}$; its support is exactly the image of $3I$, and its orthonormal polynomials are bounded on the image of $I$ uniformly in $\delta$ and $N$ (Lemma~\ref{lem:bounds}).
+
+The second result is the separated case of \cite{NOT}, with explicit constants.
+
+\begin{thmL}{B}\label{thm:B}
+Let $\gamma_0=\pi(32/27)^{1/2}\approx3.4201$. If $\xi_1<\dots<\xi_N$ and $\xi_{j+1}-\xi_j\ge\gamma_0$ for all $j$, then $\Xi=\{\xi_j\}$ has a $C$-good pair with $C=(3/2)^{1/2}\approx1.2247$.
+\end{thmL}
+
+In the normalisation $e^{2\pi i\xi x}$, the hypothesis of Theorem~\ref{thm:B} reads $\xi_{j+1}-\xi_j\ge(8/27)^{1/2}\approx0.5443$; it contains the separated case ``$\xi_j-\xi_{j-1}>|I|^{-1}$'' read in that normalisation (Remark~\ref{rem:literal}). The third result concerns spectra made of polynomial clusters.
+
+\begin{thmL}{C}\label{thm:C}
+Let $\eta_1<\dots<\eta_r$ be real, $n_1,\dots,n_r\ge1$, $n_*=\max_in_i$, and let $\Xi$ be the multiset consisting of the points $\eta_i$ with multiplicities $n_i$, so that $\cH(\Xi)=\bigoplus_ie_{\eta_i}\cP_{n_i-1}$. If $\eta_{i+1}-\eta_i\ge4.6\,n_*^2$ for all $i$, then $\Xi$ has a $C$-good pair with $C=(9/8)^{1/4}$. Moreover, $\Xi$ has a neighbourhood in $\R^N$ ($N=\sum_in_i$) such that every set of $N$ distinct real numbers in it has a $1.04$-good pair.
+\end{thmL}
+
+\subsection{What is new and what is known}\label{subsec:credits}
+Theorem~\ref{thm:A} is new as far as we can tell. The objects it uses are classical: the measure with constant Verblunsky coefficients and its orthonormal polynomials (the Geronimus polynomials) go back to Geronimus \cite{Ge} and are studied in \cite{GNV,Go}, \cite[Example~1.6.12]{Si1} and \cite{Sm}; the formula for the polynomials that we use is \cite[Theorem~3.1]{Sm}. We include short proofs of these classical facts (Lemmas~\ref{lem:geronimus} and~\ref{lem:formula}) to fix normalisations. What is new, as far as we can tell, is the choice of the arc so that the support of the measure is exactly the image of $3I$, the bound on the middle third that is uniform in the length of the arc (Lemma~\ref{lem:bounds}; the bound \cite[(21)]{GNV} has an unspecified constant and a majorant of order $\delta^{-1}$ on the middle third), and the observation that this answers the question of \cite{NOT} for all arithmetic progressions. The localized case claimed in \cite{NOT} contains a progression of step $\delta$ only when $(N-1)\delta\le C_\epsilon N^{1-\epsilon}$, i.e.\ $\delta\lesssim C_\epsilon N^{-\epsilon}$, and the separated case only when $\delta>2\pi$ (reading the separation in the normalisation $e^{2\pi i\xi x}$) or $\delta>1$ (the literal reading of Remark~\ref{rem:literal}); Theorem~\ref{thm:A} covers all steps $\delta>0$ with one constant.
+
+Theorem~\ref{thm:B} is the separated case of \cite{NOT}, which they call easy. We prove it by the method that \cite[\S3, after (13)]{NOT} indicates for a related estimate (a weight supported on a larger interval than $I$, and almost orthogonality of the exponentials in $L^2(w)$), combined with the symmetric orthonormalisation of Lemma~\ref{lem:lowdin}; only the explicit constants are new. Theorem~\ref{thm:C} is new as far as we can tell but modest: the gaps are required to be of order $n_*^2$, whereas the smallest open case concerns gaps of order $n_*$ (Section~\ref{sec:open}). Propositions~\ref{prop:poly} (polynomials) and~\ref{prop:lattice} (coarse lattices), the symmetric orthonormalisation of Lemma~\ref{lem:lowdin}, the gluing of Proposition~\ref{prop:glue} and the Christoffel-function bound of Remark~\ref{rem:barrier} are known or standard; the closure under limits (Proposition~\ref{prop:limits}) is a routine compactness argument.
+
+We do not solve Problem~\ref{prob:main}. Its general case, the localized case of \cite{NOT} beyond arithmetic progressions, and the two-cluster case of Problem~\ref{prob:two} below remain open.
+
+\subsection{Organisation}
+Section~\ref{sec:prelim} contains reductions and tools. Section~\ref{sec:easy} treats polynomials, coarse lattices and separated frequencies (Theorem~\ref{thm:B}). Section~\ref{sec:AP} proves Theorem~\ref{thm:A}, Section~\ref{sec:clusters} proves Theorem~\ref{thm:C}, and Section~\ref{sec:open} discusses the open two-cluster case with numerical evidence. The numerical values quoted in Remarks~\ref{rem:A} and~\ref{rem:landau} and in Section~\ref{sec:open} come from short scripts in the directory \texttt{code/} that accompanies this paper; no proof depends on them.
+
+\section{Preliminaries}\label{sec:prelim}
+
+For a matrix $A=(A_{jk})$ we write $\|A\|_{1\to1}=\max_k\sum_j|A_{jk}|$ (maximal column sum); this norm is submultiplicative. For a finite-dimensional space $\cH$ of continuous functions and a weight $w$ such that $\ip\cdot\cdot_w$ is positive definite on $\cH$, the Christoffel function is $K_w(x,x)=\max_{v\in\cH\setminus\{0\}}|v(x)|^2/\int|v|^2w$; for every orthonormal basis $(u_j)$ of $\cH$ in $L^2(w)$,
+\begin{equation}\label{eq:kernel}
+\sum_j|u_j(x)|^2=K_w(x,x),
+\end{equation}
+since $|\sum_ja_ju_j(x)|^2\le\sum_j|a_j|^2\sum_j|u_j(x)|^2$ with equality for $a_j=\overline{u_j(x)}$.
+
+\begin{lemma}[rescaling the weight]\label{lem:rescale}
+Let $0<m\le M$, let $w$ be a weight with $m\one_I\le w\le M\one_{3I}$, and let $(u_j)$ be an orthonormal basis of an $N$-dimensional space $\cH$ in $L^2(w)$ with $\sup_I|u_j|\le B$. Put $\lambda=(mM)^{-1/2}$. Then $(\lambda w,(\lambda^{-1/2}u_j))$ consists of an $(M/m)^{1/2}$-admissible weight and an orthonormal basis of $\cH$ in $L^2(\lambda w)$ bounded by $B(mM)^{1/4}$ on $I$. In particular it is a $C$-good pair with $C=\max\{(M/m)^{1/2},B(mM)^{1/4}\}$ if $\cH=\cH(\Xi)$.
+\end{lemma}
+
+\begin{proof}
+$\lambda w\ge\lambda m=(m/M)^{1/2}$ on $I$ and $\lambda w\le\lambda M\one_{3I}=(M/m)^{1/2}\one_{3I}$; $\int\lambda^{-1/2}u_j\overline{\lambda^{-1/2}u_k}\,\lambda w=\ip{u_j}{u_k}_w$; and $\lambda^{-1/2}=(mM)^{1/4}$.
+\end{proof}
+
+\begin{remark}[fixed weights]\label{rem:fixed}
+If $m\one_I\le w_0\le M\one_{3I}$ and $\cH(\Xi)$ has an orthonormal basis in $L^2(w_0)$ bounded by $B$ on $I$, then $\Xi$ has a $C$-good pair with $C=\max\{(M/m)^{1/2},B(mM)^{1/4}\}$ by Lemma~\ref{lem:rescale}; for $w_0=\one_{3I}$ this is $\max\{1,B\}$. The weight $w_0$ itself need not be $C$-admissible: the semicircle weight $W_0$ of Section~\ref{sec:clusters} satisfies $0.400<W_0\le0.425$ on $I$ and is $C$-admissible only for $C\ge1/\min_IW_0>2.49$, while Theorem~\ref{thm:C} gives $(9/8)^{1/4}$-good pairs with the rescaled weight.
+\end{remark}
+
+\begin{lemma}\label{lem:implications}
+Let $(w,(u_j))$ be a $C$-good pair for a multiset $\Xi$ of $N$ points. Then for all $a\in\C^N$ and $v=\sum_ja_ju_j$,
+\[
+C^{-1}\|v\|_{L^2(I)}^2\le\sum_j|a_j|^2\le C\|v\|_{L^2(3I)}^2\qquad\text{and}\qquad\|v\|_{L^\infty(I)}\le C^{3/2}N^{1/2}\|v\|_{L^2(3I)}.
+\]
+\end{lemma}
+
+\begin{proof}
+$\sum_j|a_j|^2=\int|v|^2w$, and $C^{-1}\one_I\le w\le C\one_{3I}$. For $x\in I$, $|v(x)|\le(\sum_j|a_j|^2)^{1/2}(\sum_j|u_j(x)|^2)^{1/2}\le CN^{1/2}(\sum_j|a_j|^2)^{1/2}$.
+\end{proof}
+
+The last inequality is \eqref{eq:BE} with the constant $C^{3/2}$ instead of $1$.
+
+\begin{lemma}[invariances]\label{lem:invariance}
+Let $(w,(u_j))$ be a $C$-good pair for a multiset $\Xi$.
+\begin{enumerate}
+\item[(i)] For $c\in\R$, $(w,(e_cu_j))$ is a $C$-good pair for $\Xi+c$.
+\item[(ii)] $(w(1-\cdot),(u_j(1-\cdot)))$ is a $C$-good pair for $-\Xi$.
+\item[(iii)] Let $\ell>0$, $\alpha\in\R$, $I'=[\alpha,\alpha+\ell]$ and $3I'=[\alpha-\ell,\alpha+2\ell]$. The functions $\ell^{-1/2}u_j((\cdot-\alpha)/\ell)$ form an orthonormal basis of $\cH(\Xi/\ell)$ in $L^2(w')$, $w'=w((\cdot-\alpha)/\ell)$, bounded by $C\ell^{-1/2}$ on $I'$, and $C^{-1}\one_{I'}\le w'\le C\one_{3I'}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Multiplication by $e_c$ maps $\cH(\Xi)$ onto $\cH(\Xi+c)$, preserves moduli and is unitary in every $L^2(w)$. (ii) $x\mapsto1-x$ preserves $I$ and $3I$ and maps $\cH(\Xi)$ onto $\cH(-\Xi)$. (iii) The substitution $y=\alpha+\ell x$ maps $I,3I$ onto $I',3I'$, maps $\cH(\Xi)$ onto $\cH(\Xi/\ell)$, and $\int|f((y-\alpha)/\ell)|^2w'(y)\dd y=\ell\int|f|^2w$.
+\end{proof}
+
+\begin{remark}[the route indicated in \cite{NOT}]\label{rem:application}
+Let $\Xi=\{\xi_1,\dots,\xi_N\}$, let $I$ be an interval and $f_I\in L^1$ with $\supp f_I\subset I$. Suppose that $-|I|\Xi$ has a $C$-good pair. By Lemma~\ref{lem:invariance}(iii) there are a weight $w'\le C\one_{3I}$ and an orthonormal basis $(U_k)$ of $\cH(-\Xi)=\operatorname{span}\{e^{-i\xi_jx}\}$ in $L^2(w')$ with $\sup_I|U_k|\le C|I|^{-1/2}$. Put
+\[
+h=w'\sum_ka_kU_k,\qquad a_k=\int f_I\overline{U_k},\qquad b_I=f_I-h.
+\]
+Then $\int h\overline{U_k}=a_k=\int f_I\overline{U_k}$ for all $k$, hence $\int b_I(x)e^{i\xi_jx}\dd x=0$ for all $j$ (as $e^{i\xi_jx}=\overline{e^{-i\xi_jx}}$), and $\supp b_I\subset3I$. Since $|a_k|\le C|I|^{-1/2}\|f_I\|_1$,
+\[
+\|f_I-b_I\|_2^2=\int w'^2\Bigl|\sum_ka_kU_k\Bigr|^2\le C\int w'\Bigl|\sum_ka_kU_k\Bigr|^2=C\sum_k|a_k|^2\le C^3N|I|^{-1}\|f_I\|_1^2 .
+\]
+With $\|f_I\|_1\le C'|I|\lambda N^{-1/2}$ this gives $\|f_I-b_I\|_2\le C^{3/2}C'|I|^{1/2}\lambda$, the bound for $\|f_I-b_I\|_2$ in \cite[Theorem~1.1]{NOT}. The Riesz representation in $L^2(3I)$ combined with \eqref{eq:BE} gives the same bound with $C^{3/2}$ replaced by $1$; this is the argument of \cite{NOT}.
+\end{remark}
+
+\begin{lemma}[symmetric orthonormalisation]\label{lem:lowdin}
+Let $G=\Id+E$ be a Hermitian $N\times N$ matrix with $\|E\|_{1\to1}\le\eta<1$. Then $G$ is positive definite and $\|G^{-1/2}\|_{1\to1}\le(1-\eta)^{-1/2}$. Consequently, if $f_1,\dots,f_N$ is a basis of a space $\cH$ whose Gram matrix $G_{jk}=\ip{f_k}{f_j}_w$ is of this form and $|f_j|\le B$ on a set $S$, then $u_k=\sum_j(G^{-1/2})_{jk}f_j$ defines an orthonormal basis of $\cH$ in $L^2(w)$ with $|u_k|\le B(1-\eta)^{-1/2}$ on $S$.
+\end{lemma}
+
+\begin{proof}
+Since $E$ is Hermitian, its maximal row sum equals its maximal column sum, so $\|E\|_{2\to2}\le\eta$ by the Schur test and the spectrum of $G$ lies in $[1-\eta,1+\eta]$. Let $c_n=\binom{-1/2}{n}$; then $(-1)^nc_n=\binom{2n}{n}4^{-n}>0$ and $\sum_n|c_n|t^n=(1-t)^{-1/2}$ for $0\le t<1$. The series $\sum_nc_nE^n$ converges absolutely in the norm $\|\cdot\|_{1\to1}$, and it equals $G^{-1/2}$ by the spectral theorem, since $\sum_nc_nt^n=(1+t)^{-1/2}$ for $|t|\le\eta$. Hence $\|G^{-1/2}\|_{1\to1}\le\sum_n|c_n|\eta^n=(1-\eta)^{-1/2}$. With $A=G^{-1/2}$, which is Hermitian, $\ip{u_k}{u_l}_w=\sum_{j,j'}A_{jk}\overline{A_{j'l}}\,G_{j'j}=(A^*GA)_{lk}=\delta_{kl}$, and $|u_k(x)|\le\sum_j|A_{jk}||f_j(x)|\le B\|A\|_{1\to1}$ for $x\in S$.
+\end{proof}
+
+\begin{proposition}[closure under limits]\label{prop:limits}
+Let $\xi^{(k)}\to\xi$ in $\R^N$, where $\xi^{(k)}$ and $\xi$ are nondecreasing vectors, regarded as multisets. If every $\xi^{(k)}$ has a $C$-good pair, then $\xi$ has a $C$-good pair. The same holds with ``$C$-good pair'' replaced by ``orthonormal basis in $L^2(w_0)$ bounded by $B$ on $I$'' for a fixed weight $w_0$ with $m\one_I\le w_0\le M\one_{3I}$, $0<m\le M$.
+\end{proposition}
+
+\begin{proof}
+For a multiset $\eta=(\eta_1,\dots,\eta_N)$ let $p_\eta(s)=\prod_{j=1}^N(s-i\eta_j)=s^N+\sum_{r<N}c_r(\eta)s^r$. The coefficient vector $c(\eta)$ depends continuously on $\eta$, and $\cH(\eta)$ is the space of solutions of the differential equation $p_\eta(d/dx)f=0$, since a root $i\eta$ of multiplicity $m$ contributes the solutions $x^re^{i\eta x}$, $r<m$. Let $A(c)$ be the companion matrix, so that $f$ is a solution if and only if $F=(f,f',\dots,f^{(N-1)})^T$ solves $F'=A(c(\eta))F$, and define
+\[
+\Phi_\eta:\C^N\to\cH(\eta),\qquad\Phi_\eta(v)(x)=\bigl[\exp\bigl((x-\tfrac12)A(c(\eta))\bigr)v\bigr]_1 .
+\]
+By uniqueness for the initial value problem at $x=1/2$, $\Phi_\eta$ is a linear bijection, and $(\eta,v,x)\mapsto\Phi_\eta(v)(x)$ is continuous. Let $\mathcal K=\{\xi\}\cup\{\xi^{(k)}:k\ge1\}$, a compact set. The function $(\eta,v)\mapsto\|\Phi_\eta(v)\|_{L^2(I)}$ is continuous and positive on $\mathcal K\times\{|v|=1\}$, because a nonzero element of $\cH(\eta)$ is real-analytic and does not vanish almost everywhere on $I$; hence $\|\Phi_\eta(v)\|_{L^2(I)}\ge c_0|v|$ for $\eta\in\mathcal K$, with $c_0>0$.
+
+Let $(w_k,(u_j^{(k)}))$ be $C$-good pairs for $\xi^{(k)}$ and write $u_j^{(k)}=\Phi_{\xi^{(k)}}(v_j^{(k)})$. Since $|u_j^{(k)}|\le C$ on $I$, $|v_j^{(k)}|\le C/c_0$. The restrictions $w_k|_{3I}$ lie in $\cA=\{w\in L^2(3I):C^{-1}\one_I\le w\le C\text{ a.e.}\}$, a bounded, closed and convex, hence weakly compact, subset of $L^2(3I)$. Passing to a subsequence, $w_k|_{3I}\to w$ weakly in $L^2(3I)$ and $v_j^{(k)}\to v_j$ for every $j$. Extended by $0$ outside $3I$, $w$ is $C$-admissible. Put $u_j=\Phi_\xi(v_j)$; then $u_j^{(k)}\to u_j$ uniformly on $3I$, so $\sup_I|u_j|\le C$, and
+\[
+\bigl|\ip{u_j^{(k)}}{u_l^{(k)}}_{w_k}-\ip{u_j}{u_l}_w\bigr|\le3C\sup_{3I}\bigl|u_j^{(k)}\overline{u_l^{(k)}}-u_j\overline{u_l}\bigr|+\Bigl|\int_{3I}u_j\overline{u_l}\,(w_k-w)\Bigr|\to0 .
+\]
+Thus $(u_j)$ is an orthonormal family of $N$ elements of the $N$-dimensional space $\cH(\xi)$ in $L^2(w)$, and $(w,(u_j))$ is a $C$-good pair. For a fixed weight the same argument applies without the extraction of the weights.
+\end{proof}
+
+\begin{corollary}[reductions]\label{cor:reduction}
+\begin{enumerate}
+\item[(a)] Problem~\ref{prob:main} has a positive answer with constant $C\ge1$ if and only if, for every $\delta\in(0,2\pi/3)$ and every finite $K\subset\Z$, the set $\delta K$ has a $C$-good pair. In that case every finite multiset has a $C$-good pair.
+\item[(b)] Let $0<\delta<2\pi/3$ and $z(x)=-e^{i\delta(x-1/2)}$. Then $z$ maps $3I$ onto the arc $\Gamma_\delta=\{e^{i\theta}:|\theta-\pi|\le3\delta/2\}$ and $I$ onto its middle third $\Gamma'_\delta$, $\cH(\delta K)=\{P\circ z:P\in\operatorname{span}\{z^k:k\in K\}\}$, and $w(x)\dd x$ corresponds to $3w\dd\sigma$, where $\sigma$ is the normalised arc length on $\Gamma_\delta$. Consequently Problem~\ref{prob:main} is equivalent, up to a factor $3$ in the constants, to the following statement: there is $C'$ such that for every $\delta\in(0,2\pi/3)$ and every finite $K\subset\Z$ the space $\operatorname{span}\{z^k:k\in K\}$ has an orthonormal basis, with respect to a measure $\varrho\dd\sigma$ on $\Gamma_\delta$ with $\varrho\ge C'^{-1}$ on $\Gamma'_\delta$ and $\varrho\le C'$, that is bounded by $C'$ on $\Gamma'_\delta$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) Sets $\delta K$ with $\delta\ge2\pi/3$ have $1$-good pairs by Proposition~\ref{prop:lattice}. A finite set $\Xi$ is the limit of $\Xi^{(q)}=\{\lfloor q\xi\rfloor/q:\xi\in\Xi\}\subset q^{-1}\Z$, whose points are distinct for large $q$, and a multiset is a limit of sets; apply Proposition~\ref{prop:limits}. (b) $e^{i\delta kx}=e^{ik(\delta/2-\pi)}z(x)^k$, and $\theta=\pi+\delta(x-1/2)$ gives $\dd\theta=\delta\dd x$; the arc has length $3\delta$, so $\dd\sigma=\dd x/3$. A $C$-good pair gives $\varrho=3w$ with $C'=3C$, and conversely $w=\varrho/3$ gives $C=3C'$.
+\end{proof}
+
+\begin{remark}[the margin $3I\setminus I$]\label{rem:margin}
+The margin is necessary, and boundedness cannot be asked on all of $3I$. Let $\cH=\cP_{N-1}$ (the point $0$ with multiplicity $N$) and let $w\le C\one_{3I}$ be positive on $I$. Since $\int|p|^2w\le C\int_{3I}|p|^2$, \eqref{eq:kernel} and the Legendre basis of Proposition~\ref{prop:poly} give, for every orthonormal basis $(u_j)$ in $L^2(w)$,
+\[
+\sum_j|u_j(2)|^2=K_w(2,2)\ge C^{-1}K_{\one_{3I}}(2,2)=C^{-1}\sum_{n<N}\frac{2n+1}{3}=\frac{N^2}{3C},
+\]
+so $\max_j|u_j(2)|\ge(N/(3C))^{1/2}$. If $w\le C\one_I$, the same argument with the Legendre basis of $L^2(I)$ gives $\max_j|u_j(1)|\ge(N/C)^{1/2}$. By the continuity used in Proposition~\ref{prop:limits}, for fixed $N$ the same lower bounds hold up to a factor $1-o(1)$ for sets of $N$ distinct frequencies in a sufficiently short interval.
+\end{remark}
+
+\section{Polynomials, coarse lattices and separated frequencies}\label{sec:easy}
+
+\begin{proposition}[polynomials]\label{prop:poly}
+Let $\eta\in\R$, $t(x)=(2x-1)/3$ and $u_n(x)=e^{i\eta x}((2n+1)/3)^{1/2}P_n(t(x))$, $0\le n<N$, where $P_n$ are the Legendre polynomials. Then $(\one_{3I},(u_n))$ is a $1$-good pair for the point $\eta$ with multiplicity $N$, and $\sup_I|u_n|<(\sqrt2/\pi)^{1/2}<0.671$ for all $n$.
+\end{proposition}
+
+\begin{proof}
+With $\dd x=\frac32\dd t$ and $\int_{-1}^1P_nP_m=2\delta_{nm}/(2n+1)$ the $u_n$ are orthonormal in $L^2(3I)$, and they span $e_\eta\cP_{N-1}$. By the case $\lambda=1/2$ of \cite[(18.14.7)]{DLMF} (an inequality of Lorch; $C^{(1/2)}_n=P_n$), $(n+\frac12)^{1/2}(1-t^2)^{1/4}|P_n(t)|<(2/\pi)^{1/2}$ for $-1\le t\le1$. For $x\in I$ we have $|t|\le1/3$, hence $|u_n(x)|<(2/3)^{1/2}(2/\pi)^{1/2}(9/8)^{1/4}=(\sqrt2/\pi)^{1/2}<0.671$.
+\end{proof}
+
+\begin{proposition}[coarse lattices]\label{prop:lattice}
+Let $\delta\ge2\pi/3$, $\xi_0\in\R$, and let $\Xi\subset\xi_0+\delta\Z$ be finite. Then there is an interval $J$ with $I\subset J\subset3I$ such that $(\one_J,(|J|^{-1/2}e_\xi)_{\xi\in\Xi})$ is a $1$-good pair.
+\end{proposition}
+
+\begin{proof}
+Let $T=2\pi/\delta\le3$, $m=\lceil1/T\rceil$ and $L=mT$. Then $1\le L\le3$ (if $T\ge1$ then $L=T$; if $T<1$ then $L<1+T<2$). Let $J=[(1-L)/2,(1+L)/2]$, so $I\subset J\subset3I$. For $\xi\ne\xi'$ in $\Xi$, $(\xi-\xi')L\in2\pi\Z\setminus\{0\}$, hence $\int_Je_\xi\overline{e_{\xi'}}=0$, while $\int_J|e_\xi|^2=L$. So $(L^{-1/2}e_\xi)$ is an orthonormal basis of $\cH(\Xi)$ in $L^2(\one_J)$, bounded by $L^{-1/2}\le1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Let $w_T(x)=\frac23(1-\frac23|x-\frac12|)_+$, the density of $\frac12+V_1+V_2$ with $V_1,V_2$ independent and uniformly distributed on $[-\frac34,\frac34]$. Then $\supp w_T=3I$, $w_T\le\frac23$, $w_T\ge\frac23(1-\frac13)=\frac49$ on $I$, and $\int w_T(x)e^{i\tau x}\dd x=e^{i\tau/2}\bigl(\sin(3\tau/4)/(3\tau/4)\bigr)^2$. The Gram matrix of $(e_{\xi_j})$ in $L^2(w_T)$ is
+\[
+G_{jk}=\ip{e_{\xi_k}}{e_{\xi_j}}_{w_T}=e^{i(\xi_k-\xi_j)/2}\Bigl(\frac{\sin(3(\xi_k-\xi_j)/4)}{3(\xi_k-\xi_j)/4}\Bigr)^2,
+\]
+so $G_{jj}=1$ and $|G_{jk}|\le16/(9(\xi_k-\xi_j)^2)\le16/(9\gamma_0^2|j-k|^2)$. Hence $\|G-\Id\|_{1\to1}\le2\sum_{m\ge1}16/(9\gamma_0^2m^2)=16\pi^2/(27\gamma_0^2)=1/2$. Lemma~\ref{lem:lowdin} with $B=1$ and $S=\R$ gives an orthonormal basis of $\cH(\Xi)$ in $L^2(w_T)$ bounded by $2^{1/2}$ on $\R$, and Lemma~\ref{lem:rescale} with $m=4/9$, $M=2/3$ and $B=2^{1/2}$ gives
+\[
+C=\max\{(3/2)^{1/2},2^{1/2}(8/27)^{1/4}\}=\max\{1.2247\ldots,1.0433\ldots\}=(3/2)^{1/2}.\qedhere
+\]
+\end{proof}
+
+\begin{remark}[normalisation of the separated case]\label{rem:literal}
+In the normalisation $e^{2\pi i\xi x}$ of \cite[\S\S2--4]{NOT}, ``$\xi_j-\xi_{j-1}>|I|^{-1}$'' with $|I|=1$ means separation $>2\pi$ for $e^{i\xi x}$, which is covered by Theorem~\ref{thm:B}. In the literal reading with $e^{i\xi x}$ and separation $>1$, no argument based on almost orthogonality of the exponentials themselves can work: for every $\sigma\in(0,2\pi/3)$, every weight $w$ with $0\le w\le C\one_{3I}$ and every $N$, the Gram matrix of $e^{ij\sigma x}$, $0\le j<N$, in $L^2(w)$ has smallest eigenvalue at most $3C/(N\cos^2(3\sigma/4))$; for $\sigma=1$ this is less than $5.61\,C/N$. Indeed, let $x_0=\frac12+\pi/\sigma$ and $p(x)=N^{-1/2}\sum_{j<N}e^{ij\sigma(x-x_0)}$, whose coefficient vector has norm $1$. For $x\in3I$ we have $\pi-\frac32\sigma\le|\sigma(x-x_0)|\le\pi+\frac32\sigma$, so
+\[
+|p(x)|^2=\frac{\sin^2(N\sigma(x-x_0)/2)}{N\sin^2(\sigma(x-x_0)/2)}\le\frac1{N\cos^2(3\sigma/4)}\qquad\text{and}\qquad\int|p|^2w\le\frac{3C}{N\cos^2(3\sigma/4)} .
+\]
+Progressions of step $\sigma$ are nevertheless covered by Theorem~\ref{thm:A}; general sets with separation between $1$ and $\gamma_0$ are not covered by any result of this paper.
+\end{remark}
+
+\section{Arithmetic progressions}\label{sec:AP}
+
+For $\delta\ge2\pi/3$, Theorem~\ref{thm:A} with $C=1$ is a special case of Proposition~\ref{prop:lattice}. In this section $0<\delta<2\pi/3$, and by Lemma~\ref{lem:invariance}(i) we may take $\xi_0=0$. Put
+\[
+\beta=\tfrac32\delta\in(0,\pi),\qquad a=\cos(\beta/2)=\cos(3\delta/4)\in(0,1),\qquad\rho=(1-a^2)^{1/2}=\sin(3\delta/4),\qquad c=\cos(\delta/4).
+\]
+For $\theta\in[0,2\pi)$ write $s=s(\theta)=\sin(\theta/2)\ge0$. The closed arc $\Gamma=\{e^{i\theta}:|\theta-\pi|\le\beta\}$ is $\{s\ge a\}$, its interior $\Gamma^\circ$ is $\{s>a\}$, and its middle third is $\Gamma_0=\{e^{i\theta}:|\theta-\pi|\le\delta/2\}$, on which $s\ge c>a$. The map
+\[
+\theta(x)=\pi+\delta(x-\tfrac12),\qquad z(x)=e^{i\theta(x)}=-e^{i\delta(x-1/2)},
+\]
+sends $3I$ onto $\Gamma$ and $I$ onto $\Gamma_0$, and $e^{ij\delta x}=e^{ij(\delta/2-\pi)}z(x)^j$, so $\cH(\{j\delta:0\le j<N\})=\{P\circ z:P\in\cP_{N-1}\}$.
+
+\subsection{The Geronimus measure}
+We use the following facts about a probability measure $\mu$ on $\partial\D$ (see \cite{Si2} and \cite{Si1}). Its Carath\'eodory function $F(z)=\int\frac{e^{i\theta}+z}{e^{i\theta}-z}\dd\mu(\theta)$ is analytic in $\D$ with $F(0)=1$ and $\operatorname{Re}F>0$, every such function arises from a unique $\mu$ (Herglotz), and $\mu$ is the weak limit of $\operatorname{Re}F(re^{i\theta})\frac{d\theta}{2\pi}$ as $r\uparrow1$ \cite[(2.2), (2.6)]{Si2}, \cite[(1.3.30)]{Si1}. The Schur function $f$ of $\mu$ is defined by $F=(1+zf)/(1-zf)$; this is a bijection between probability measures and analytic $f$ with $\sup_\D|f|\le1$, and $\mu$ has finite support if and only if $f$ is a finite Blaschke product \cite[(2.4), (2.9)]{Si2}. The Schur algorithm $f_0=f$, $\gamma_n=f_n(0)$, $f_n(z)=(\gamma_n+zf_{n+1}(z))/(1+\bar\gamma_nzf_{n+1}(z))$ defines the Schur parameters $\gamma_n$ \cite[(3.2)]{Si2}. If $\mu$ has infinite support, its monic orthogonal polynomials satisfy the Szeg\H{o} recursion $\Phi_{n+1}(z)=z\Phi_n(z)-\bar\alpha_n\Phi_n^*(z)$ with $\Phi_n^*(z)=z^n\overline{\Phi_n(1/\bar z)}$ and Verblunsky coefficients $\alpha_n\in\D$, and $\|\Phi_n\|_{L^2(\mu)}=\prod_{k<n}(1-|\alpha_k|^2)^{1/2}$ \cite[(2.17), (2.20)]{Si2}; every sequence in $\D$ is the sequence of Verblunsky coefficients of exactly one such $\mu$ (Verblunsky's theorem, \cite[Theorem~2.3]{Si2}, \cite[Theorem~1.7.11]{Si1}); and $\gamma_n=\alpha_n$ for all $n$ (Geronimus' theorem, \cite[Theorem~3.1]{Si2}, \cite[\S3.1]{Si1}).
+
+\begin{lemma}[the Geronimus measure; classical]\label{lem:geronimus}
+Let $0<a<1$, let $R$ be the branch of $q(z)^{1/2}$, $q(z)=(1-z)^2+4a^2z$, on $\D$ with $R(0)=1$, and let $f(z)=((1-z)-R(z))/(2az)$.
+\begin{enumerate}
+\item[(a)] $f$ is a Schur function, not a finite Blaschke product, and all its Schur parameters equal $-a$.
+\item[(b)] The probability measure $\mu_a$ on $\partial\D$ with Verblunsky coefficients $\alpha_n=-a$ for all $n$ is
+\begin{equation}\label{eq:wa}
+\dd\mu_a=w_a(\theta)\frac{d\theta}{2\pi},\qquad w_a(\theta)=\frac{(\sin^2(\theta/2)-a^2)^{1/2}}{(1-a)\sin(\theta/2)}\ \text{ if }\ \sin(\theta/2)>a,\qquad w_a(\theta)=0\ \text{ otherwise.}
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+By \eqref{eq:wa} the support of $\mu_a$ is the arc $\{2\arcsin a\le\theta\le2\pi-2\arcsin a\}$; with $a=\cos(3\delta/4)$ this is exactly $\Gamma$. (For a general constant coefficient $\alpha\in\D$ the measure is supported on this arc with $|\alpha|$ in place of $a$ and possibly one point outside it \cite[\S3]{Sm}, \cite[\S1.6]{Si1}.) The density is displayed in \cite[p.~7]{GNV}, with a reference to \cite[(XI.26)--(XI.27)]{Ge}, without the factor $(1-a)^{-1}$; this factor is forced by the normalisation $\mu_a(\partial\D)=1$, i.e.\ by $F(0)=1$ in the proof below.
+
+\begin{proof}
+(a) The roots of $q(z)=z^2-2(1-2a^2)z+1$ are $e^{\pm i\theta_a}$ with $\cos\theta_a=1-2a^2$, so $R$ is analytic in $\D$ and continuous on $\overline\D$. Since $R(z)=1+(2a^2-1)z+O(z^2)$, $f$ is analytic in $\D$ with $f(0)=-a$. The two values $((1-z)\pm R)/(2az)$ are the roots of $azX^2-(1-z)X-a=0$, so $g=zf$ satisfies
+\begin{equation}\label{eq:quad}
+ag^2-(1-z)g-az=0 .
+\end{equation}
+For $z=e^{i\theta}$, $1-z=-2ise^{i\theta/2}$, and the substitution $g=-ie^{i\theta/2}Y/a$ turns \eqref{eq:quad} into $Y^2-2sY+a^2=0$. On $\partial\D\setminus\Gamma^\circ$ ($s\le a$) both roots have $|Y|=a$, so $|g|=1$. On $\Gamma^\circ$ the roots are $Y=s\mp S$, $S=(s^2-a^2)^{1/2}>0$, with $0<s-S<a<s+S$. The continuous function $g$ takes one of these two distinct values at each point of the connected arc $\Gamma^\circ$, hence follows one branch. At $z=-1$: $q(r)=(1+r)^2-4r(1-a^2)>0$ for $r\in[-1,0]$, so $R$ is real and positive on $[-1,0]$, $R(-1)=2\rho$, and $g(-1)=(1-\rho)/a$, which is the value of $-ie^{i\theta/2}(s-S)/a$ at $\theta=\pi$. Therefore
+\begin{equation}\label{eq:gboundary}
+g(e^{i\theta})=-ie^{i\theta/2}\frac{s-S}{a}\quad\text{on }\Gamma^\circ,\qquad |g|<1\text{ on }\Gamma^\circ,\qquad|g|=1\text{ on }\partial\D\setminus\Gamma^\circ.
+\end{equation}
+By the maximum principle $|g|\le1$ on $\D$, and since $g(0)=0$, the Schwarz lemma gives $|f|\le1$: $f$ is a Schur function. Its boundary values satisfy $|f|<1$ on $\Gamma^\circ$, so it is not a finite Blaschke product. Finally \eqref{eq:quad} is equivalent to $f=(-a+zf)/(1-azf)$, so the Schur algorithm returns $\gamma_0=f(0)=-a$ and $f_1=f$, and inductively $\gamma_n=-a$ for all $n$.
+
+(b) Let $F=(1+g)/(1-g)$ and let $\mu$ be its Herglotz measure, so that $f$ is the Schur function of $\mu$. If $g(z)=1$ for some $z\in\overline\D$, then \eqref{eq:quad} gives $(1-a)(z-1)=0$; but $R$ is real and positive on $[0,1]$ with $R(1)^2=4a^2$, so $g(1)=-1$. Hence $F$ is continuous on $\overline\D$ and $\dd\mu=\operatorname{Re}F(e^{i\theta})\frac{d\theta}{2\pi}$, with $\operatorname{Re}F=(1-|g|^2)/|1-g|^2$. This vanishes off $\Gamma^\circ$. On $\Gamma^\circ$ put $\Delta=s-S$; by \eqref{eq:gboundary} and $ie^{i\theta/2}=-s+i\cos(\theta/2)$,
+\[
+\operatorname{Re}F=\frac{a^2-\Delta^2}{|a+ie^{i\theta/2}\Delta|^2}=\frac{a^2-\Delta^2}{a^2-2as\Delta+\Delta^2}=\frac{2S\Delta}{2s\Delta(1-a)}=\frac{S}{(1-a)s}=w_a(\theta),
+\]
+where we used $\Delta^2=2s^2-a^2-2sS$, so that $a^2+\Delta^2=2s\Delta$ and $a^2-\Delta^2=2S\Delta$. Thus $\mu=w_a\frac{d\theta}{2\pi}$; it has infinite support, so by Geronimus' theorem its Verblunsky coefficients are the Schur parameters $-a$ of $f$, and $\mu=\mu_a$ by Verblunsky's theorem.
+\end{proof}
+
+\subsection{The orthonormal polynomials}
+
+\begin{lemma}[classical; {\cite[Theorem~3.1]{Sm}}]\label{lem:formula}
+The orthonormal polynomials $\varphi_n=\Phi_n/\|\Phi_n\|_{L^2(\mu_a)}$ of $\mu_a$ satisfy $\varphi_0=\varphi_0^*=1$ and
+\begin{equation}\label{eq:recursion}
+\varphi_{n+1}=\rho^{-1}(z\varphi_n+a\varphi_n^*),\qquad\varphi_{n+1}^*=\rho^{-1}(\varphi_n^*+az\varphi_n).
+\end{equation}
+For $e^{i\theta}\in\Gamma^\circ$ define $\kappa\in(0,\pi)$ by $\cos\kappa=\cos(\theta/2)/\rho$. Then for all $n\ge0$
+\begin{equation}\label{eq:formula}
+e^{-in\theta/2}\varphi_n(e^{i\theta})=\cos n\kappa+\frac{\sin n\kappa}{\sin\kappa}\Bigl(a\cos\kappa+i\frac{(1-a)s}{\rho}\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\alpha_n=-a$, the Szeg\H{o} recursion reads $\Phi_{n+1}=z\Phi_n+a\Phi_n^*$, hence $\Phi_{n+1}^*=\Phi_n^*+az\Phi_n$, and $\|\Phi_n\|=\rho^n$; dividing by $\rho^{n+1}$ gives \eqref{eq:recursion}. On $\Gamma^\circ$, $\cos^2(\theta/2)=1-s^2<1-a^2=\rho^2$, so $\kappa$ is well defined. Let $\zeta=e^{i\theta/2}$, so $z=\zeta^2$. Then $(\varphi_{n+1},\varphi_{n+1}^*)^T=\zeta\mathsf S(\varphi_n,\varphi_n^*)^T$ with
+\[
+\mathsf S=\rho^{-1}\begin{pmatrix}\zeta&a\zeta^{-1}\\ a\zeta&\zeta^{-1}\end{pmatrix},\qquad\det\mathsf S=1,\qquad\operatorname{tr}\mathsf S=2\cos\kappa .
+\]
+By the Cayley--Hamilton theorem $\mathsf S^2=2\cos\kappa\,\mathsf S-\Id$, and induction gives $\mathsf S^n=U_{n-1}\mathsf S-U_{n-2}\Id$ for $n\ge1$, where $U_m=\sin((m+1)\kappa)/\sin\kappa$ and $U_{-1}=0$. Hence $e^{-in\theta/2}\varphi_n=U_{n-1}(\mathsf S\one)_1-U_{n-2}$ with $(\mathsf S\one)_1=\rho^{-1}(\zeta+a\zeta^{-1})=(1+a)\cos\kappa+i(1-a)s/\rho$, and $\cos\kappa\,U_{n-1}-U_{n-2}=\cos n\kappa$ gives \eqref{eq:formula} for $n\ge1$; the case $n=0$ is trivial.
+\end{proof}
+
+In the notation of \cite[Theorem~3.1]{Sm}, with $\alpha=-a$ and $x=(z+1)/(2\rho\sqrt z)=\cos\kappa$, the formula there is $\varphi_n=z^{n/2}[U_n(\cos\kappa)-(1-a)(\rho\zeta)^{-1}U_{n-1}(\cos\kappa)]$, which is \eqref{eq:formula} after $U_n(\cos\kappa)=\cos n\kappa+\cot\kappa\sin n\kappa$.
+
+\begin{lemma}[uniform bounds on the middle third]\label{lem:bounds}
+Let $n\ge0$.
+\begin{enumerate}
+\item[(a)] If $e^{i\theta}\in\Gamma_0$, then $|\varphi_n(e^{i\theta})|^2\le1+\frac{a^2}3+\frac43\,\frac{1-a}{1+a}\le\frac73$.
+\item[(b)] If $e^{i\theta}\in\Gamma^\circ$, then $|\varphi_n(e^{i\theta})|^2\le(1-a)s/(s-a)$.
+\item[(c)] If $e^{i\theta}\in\Gamma_0$, then $|\varphi_n(e^{i\theta})|^2\le B_\delta^2:=\dfrac{(1-a)c}{c-a}=\dfrac12\Bigl(\dfrac{\sin(3\delta/8)}{\sin(\delta/4)}\Bigr)^2<\dfrac98$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write \eqref{eq:formula} as $e^{-in\theta/2}\varphi_n=\cos n\kappa+P\sin n\kappa+iQ\sin n\kappa$ with the real numbers $P=a\cot\kappa$ and $Q=(1-a)s/(\rho\sin\kappa)$, so that
+\[
+|\varphi_n|^2=(\cos n\kappa+P\sin n\kappa)^2+Q^2\sin^2n\kappa .
+\]
+(a) By the Cauchy--Schwarz inequality, $|\varphi_n|^2\le1+P^2+Q^2$. On $\Gamma_0$ write $\psi=\theta-\pi$, $|\psi|\le\delta/2$; then $\cos(\theta/2)=-\sin(\psi/2)$ and
+\[
+|\cos\kappa|=\frac{\sin(|\psi|/2)}{\sin(3\delta/4)}\le\frac{\sin(\delta/4)}{\sin(3\delta/4)}=\frac1{3-4\sin^2(\delta/4)}\le\frac12,
+\]
+because $\delta/4<\pi/6$. So $\sin\kappa\ge\sqrt3/2$, $P^2\le a^2/3$, and, using $s\le1$, $Q^2\le\frac43(1-a)^2/\rho^2=\frac43(1-a)/(1+a)$. The function $h(a)=1+a^2/3+\frac43(1-a)/(1+a)$ has $h'(a)=\frac23a-\frac83(1+a)^{-2}\le0$ on $[0,1]$, since $a(1+a)^2\le4$; hence $h(a)\le h(0)=7/3$.
+
+(b) $|\varphi_n|^2=v^TMv$ with $v=(\cos n\kappa,\sin n\kappa)^T$ and $M=\begin{pmatrix}1&P\\P&P^2+Q^2\end{pmatrix}$, so $|\varphi_n|^2\le\lambda_{\max}(M)=\frac12(\tau+(\tau^2-4Q^2)^{1/2})$ with $\tau=1+P^2+Q^2$. From $\cos^2\kappa=(1-s^2)/\rho^2$ and $\sin^2\kappa=(s^2-a^2)/\rho^2$,
+\[
+P^2=\frac{a^2(1-s^2)}{s^2-a^2},\quad Q^2=\frac{(1-a)^2s^2}{s^2-a^2},\quad\tau=\frac{2(1-a)s^2}{s^2-a^2},\quad\tau^2-4Q^2=\frac{4a^2(1-a)^2s^2}{(s^2-a^2)^2},
+\]
+hence $\lambda_{\max}(M)=(1-a)s(s+a)/(s^2-a^2)=(1-a)s/(s-a)$.
+
+(c) On $\Gamma_0$, $s\ge c$, and $s\mapsto s/(s-a)$ is decreasing, so (b) gives $|\varphi_n|^2\le(1-a)c/(c-a)$. Since $1-a=2\sin^2(3\delta/8)$ and $c-a=2\sin(\delta/2)\sin(\delta/4)=4c\sin^2(\delta/4)$, this equals $\frac12(\sin(3\delta/8)/\sin(\delta/4))^2$. With $u=\cos(\delta/8)\in(0,1)$,
+\[
+\frac{\sin(3\delta/8)}{\sin(\delta/4)}=\cos(\delta/8)+\frac{\cos(\delta/4)}{2\cos(\delta/8)}=2u-\frac1{2u}<\frac32 .\qedhere
+\]
+\end{proof}
+
+\subsection{Transplanting to \texorpdfstring{$3I$}{3I}}
+Define
+\[
+W(x)=\frac{\delta}{2\pi}\,w_a(\theta(x))\quad(-1<x<2),\qquad W(x)=0\quad\text{otherwise},\qquad u_n(x)=\varphi_n(z(x)).
+\]
+
+\begin{lemma}\label{lem:transplant}
+\begin{enumerate}
+\item[(i)] For every $N\ge1$, $(u_n)_{0\le n<N}$ is an orthonormal basis of $\cH(\{j\delta:0\le j<N\})$ in $L^2(W)$.
+\item[(ii)] $W\le M_\delta:=\frac{\delta}{2\pi}\cot\frac{3\delta}8<\frac4{3\pi}$ on $\R$.
+\item[(iii)] $W\ge m_\delta:=W(0)=W(1)$ on $I$, and $m_\delta>\frac{4\sqrt3}{3\pi^2}$.
+\item[(iv)] $M_\delta/m_\delta<(9/8)^{1/2}$ and $B_\delta^2M_\delta<\pi/(3\sqrt3)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since $\theta(x)$ is a bijection of $(-1,2)$ onto $(\pi-\beta,\pi+\beta)$ with $\dd\theta=\delta\dd x$ and $\mu_a$ is carried by $\Gamma$, $\int F(z(x))W(x)\dd x=\int F\dd\mu_a$ for every continuous $F$ on $\partial\D$; hence $\ip{u_n}{u_m}_W=\delta_{nm}$. As $\deg\varphi_n=n$, $\operatorname{span}\{u_n:n<N\}=\{P\circ z:P\in\cP_{N-1}\}=\cH(\{j\delta:j<N\})$.
+
+(ii) With $\psi=\theta(x)-\pi$, $s=\cos(\psi/2)\in[a,1]$ and $w_a=(1-a)^{-1}(1-a^2/s^2)^{1/2}$ is increasing in $s$, so $w_a\le\rho/(1-a)=\cot(\beta/4)$ and $W\le\frac\delta{2\pi}\cot\frac{3\delta}8<\frac\delta{2\pi}\cdot\frac8{3\delta}=\frac4{3\pi}$, using $\cot u<1/u$ for $0<u<\pi/2$.
+
+(iii) On $I$, $|\psi|\le\delta/2$, so $s\ge c$ with equality at $x\in\{0,1\}$, and $W\ge m_\delta=\frac\delta{2\pi}\cdot\frac{(c^2-a^2)^{1/2}}{(1-a)c}$. Now $c^2-a^2=\cos^2(\delta/4)-\cos^2(3\delta/4)=\sin\delta\,\sin(\delta/2)$, $c\le1$ and $1-a=2\sin^2(3\delta/8)<9\delta^2/32$. By concavity of the sine on $[0,\pi]$ and $\delta<2\pi/3$, $\sin\delta\ge\frac{3\sqrt3}{4\pi}\delta$ and $\sin(\delta/2)\ge\frac{3\sqrt3}{4\pi}\delta$. Hence
+\[
+m_\delta>\frac\delta{2\pi}\cdot\frac{3\sqrt3\,\delta}{4\pi}\cdot\frac{32}{9\delta^2}=\frac{4\sqrt3}{3\pi^2}.
+\]
+(iv) $M_\delta/m_\delta=\rho c/(c^2-a^2)^{1/2}$. Let $y=c^2\in(3/4,1)$. Since $a=\cos(3\delta/4)=c(4c^2-3)$, we have $1-a^2=(1-y)(4y-1)^2$ and $c^2-a^2=8y(1-y)(2y-1)$, so
+\[
+\Bigl(\frac{M_\delta}{m_\delta}\Bigr)^2=\frac{(1-a^2)c^2}{c^2-a^2}=\frac{(4y-1)^2}{8(2y-1)},\qquad\frac{d}{dy}\frac{(4y-1)^2}{2y-1}=\frac{2(4y-1)(4y-3)}{(2y-1)^2}>0,
+\]
+and the value at $y=1$ is $9/8$. Next, $B_\delta^2M_\delta=\frac\delta{2\pi}\cdot\frac{\rho c}{c-a}$ with $\rho<3\delta/4$, $c\le1$, $c-a=2\sin(\delta/2)\sin(\delta/4)$, and, by concavity, $\sin(\delta/2)\ge\frac{3\sqrt3}{4\pi}\delta$ and $\sin(\delta/4)\ge\frac3{4\pi}\delta$. Hence $B_\delta^2M_\delta<\frac\delta{2\pi}\cdot\frac{3\delta}4\cdot\frac{8\pi^2}{9\sqrt3\,\delta^2}=\frac\pi{3\sqrt3}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+The case $\delta\ge2\pi/3$ was treated above. Let $0<\delta<2\pi/3$ and $\xi_0=0$. Since $z(I)=\Gamma_0$, Lemmas~\ref{lem:transplant}(i) and~\ref{lem:bounds}(a) give an orthonormal basis $(u_n)$ of $\cH(\Xi)$ in $L^2(W)$ with $\sup_I|u_n|\le(7/3)^{1/2}$, and Lemma~\ref{lem:transplant}(ii),(iii) give $m\one_I\le W\le M\one_{3I}$ with $m=4\sqrt3/(3\pi^2)$ and $M=4/(3\pi)$. Since $M/m=\pi/\sqrt3$, Lemma~\ref{lem:rescale} gives a $C$-good pair with
+\[
+C=\max\bigl\{(\pi/\sqrt3)^{1/2},(7/3)^{1/2}(mM)^{1/4}\bigr\}=\max\{1.3467\ldots,0.8575\ldots\}=(\pi/\sqrt3)^{1/2}.
+\]
+The weight $(mM)^{-1/2}W$ depends only on $\delta$. The polynomial $\varphi_n$ has degree $n$ and positive leading coefficient, so $u_n$ is a combination of $z^0,\dots,z^n$ with positive coefficient of $z^n$, and $z^j=e^{ij(\pi-\delta/2)}e_{j\delta}$; hence $(u_n)$ is the Gram--Schmidt orthonormalisation of $e_0,e_\delta,\dots,e_{(N-1)\delta}$ in $L^2(W)$ up to unimodular factors.
+\end{proof}
+
+\begin{proposition}[the sharper constant]\label{prop:sharp}
+For $0<\delta<2\pi/3$ the construction above, rescaled with the constants $m_\delta$, $M_\delta$ and $B_\delta$, gives a $C_\delta$-good pair for every progression of step $\delta$ with $C_\delta<(9/8)^{1/4}$. Consequently Theorem~\ref{thm:A} holds with $C=(9/8)^{1/4}\approx1.0299$.
+\end{proposition}
+
+\begin{proof}
+By Lemmas~\ref{lem:bounds}(c) and~\ref{lem:transplant}, $m_\delta\one_I\le W\le M_\delta\one_{3I}$ and $\sup_I|u_n|\le B_\delta$. Lemma~\ref{lem:rescale} gives $C_\delta=\max\{(M_\delta/m_\delta)^{1/2},B_\delta(m_\delta M_\delta)^{1/4}\}$. Since $m_\delta\le M_\delta$,
+\[
+B_\delta(m_\delta M_\delta)^{1/4}\le(B_\delta^2M_\delta)^{1/2}<(\pi/(3\sqrt3))^{1/2}<0.7776,
+\]
+and $(M_\delta/m_\delta)^{1/2}<(9/8)^{1/4}$ by Lemma~\ref{lem:transplant}(iv). Hence $C_\delta<(9/8)^{1/4}$.
+\end{proof}
+
+\begin{remark}\label{rem:A}
+(a) \emph{Limits.} As $\delta\to0$, $W$ tends to the semicircle weight $W_0(x)=\frac4{3\pi}(1-t^2)^{1/2}$, $t=(2x-1)/3$, on $3I$, and $u_n(x)$ tends to $(-i)^nU_n(t)$, where $U_n$ are the Chebyshev polynomials of the second kind; as $\delta\to2\pi/3$, $a\to0$, $W\to\frac13\one_{3I}$ and $|u_n|\to1$. So a single formula interpolates between the Chebyshev bases of Section~\ref{sec:clusters} and the exponential bases of Proposition~\ref{prop:lattice} for progressions of step $2\pi/3$. Theorem~\ref{thm:A} contains Proposition~\ref{prop:lattice} only for progressions, not for subsets of lattices with gaps.
+
+(b) \emph{Sharpness within the construction.} Rescaling a fixed weight $W$ cannot make it $C$-admissible with $C<(\max W/\min_IW)^{1/2}=(M_\delta/m_\delta)^{1/2}$, and $(M_\delta/m_\delta)^{1/2}\to(9/8)^{1/4}$ as $\delta\to0$; also $\sup_n\sup_I|u_n|\to(9/8)^{1/2}=\sup_n\sup_{|t|\le1/3}|U_n(t)|$. Numerically (script \texttt{check\_ap\_construction.py}), for eleven steps $\delta$ between $10^{-4}$ and $2\pi/3$, the maximum of $|u_n|$ over $n<3000$ and $2001$ points of $I$ is within $4\cdot10^{-5}$ of $B_\delta$, so Lemma~\ref{lem:bounds}(c) is essentially sharp, and $C_\delta$ decreases from $1.029884$ at $\delta=10^{-4}$ to $1$ at $\delta=2\pi/3$ along these steps.
+
+(c) \emph{Mechanism.} For a general finite $K\subset\Z$ the space $\operatorname{span}\{z^k:k\in K\}$ of Corollary~\ref{cor:reduction}(b) is not spanned by monomials of consecutive degrees, and the Szeg\H{o} recursion, on which Lemmas~\ref{lem:formula} and~\ref{lem:bounds} rest, is not available; this is why the method does not extend directly beyond progressions.
+\end{remark}
+
+\section{Polynomial clusters}\label{sec:clusters}
+
+\begin{proposition}[gluing]\label{prop:glue}
+Let $\Xi$ be a multiset which is the disjoint union of multisets $\Xi_1,\dots,\Xi_r$ with pairwise disjoint supports, let $m\one_I\le w\le M\one_{3I}$, and for each $i$ let $(u_k^{(i)})_k$ be an orthonormal basis of $\cH(\Xi_i)$ in $L^2(w)$ with $\sup_I|u_k^{(i)}|\le B$. Let $X$ be the Hermitian matrix indexed by pairs $(i,k)$ with $X_{(i,k),(i',l)}=\ip{u_l^{(i')}}{u_k^{(i)}}_w$ for $i\ne i'$ and $0$ for $i=i'$. If $\eta:=\|X\|_{1\to1}<1$, then $\cH(\Xi)$ has an orthonormal basis in $L^2(w)$ bounded by $B(1-\eta)^{-1/2}$ on $I$, and $\Xi$ has a $C$-good pair with $C=\max\{(M/m)^{1/2},B(1-\eta)^{-1/2}(mM)^{1/4}\}$.
+\end{proposition}
+
+\begin{proof}
+The $N$ functions $u_k^{(i)}$ span $\cH(\Xi)=\sum_i\cH(\Xi_i)$, which has dimension $N$, so they form a basis; their Gram matrix is $\Id+X$. Apply Lemmas~\ref{lem:lowdin} and~\ref{lem:rescale}.
+\end{proof}
+
+Theorem~\ref{thm:B} is the case of one-point blocks. The blocks must share one weight; since the weight of Section~\ref{sec:AP} depends on the step, progressions of different steps cannot be glued in this way without new bases.
+
+Let $t(x)=(2x-1)/3$ and let $W_0(x)=\frac4{3\pi}(1-t(x)^2)^{1/2}$ for $x\in3I$, $W_0=0$ otherwise, so that $W_0\dd x=\frac2\pi(1-t^2)^{1/2}\dd t$. Let $U_k$ be the Chebyshev polynomials of the second kind, $U_k(\cos\phi)=\sin((k+1)\phi)/\sin\phi$, and $J_\nu$ the Bessel functions.
+
+\begin{lemma}[Chebyshev blocks]\label{lem:cheb}
+\begin{enumerate}
+\item[(a)] For $\eta\in\R$ and $n\ge1$, $(e_\eta U_k(t(x)))_{0\le k<n}$ is an orthonormal basis of $e_\eta\cP_{n-1}$ in $L^2(W_0)$, and $|U_k(t(x))|\le(9/8)^{1/2}$ for $x\in I$.
+\item[(b)] For $k,l\ge0$ and real $D\ne0$, with $\Lambda=3D/2$ and $m_j=|k-l|+2j$,
+\begin{equation}\label{eq:cross}
+\int e^{iDx}U_k(t(x))U_l(t(x))W_0(x)\dd x=e^{iD/2}\,\frac2\Lambda\sum_{j=0}^{\min(k,l)}i^{m_j}(m_j+1)J_{m_j+1}(\Lambda),\qquad\sum_{j=0}^{\min(k,l)}(m_j+1)=(k+1)(l+1).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\int U_kU_l\frac2\pi(1-t^2)^{1/2}\dd t=\frac2\pi\int_0^\pi\sin((k+1)\phi)\sin((l+1)\phi)\dd\phi=\delta_{kl}$. For $x\in I$, $|t|\le1/3$ and $|U_k(t)|\le(1-t^2)^{-1/2}\le(9/8)^{1/2}$.
+
+(b) Since $x=(3t+1)/2$, $e^{iDx}=e^{iD/2}e^{i\Lambda t}$, and with $t=\cos\phi$ the integral equals
+\[
+e^{iD/2}\frac2\pi\int_0^\pi e^{i\Lambda\cos\phi}\sin((k+1)\phi)\sin((l+1)\phi)\dd\phi=e^{iD/2}\frac1\pi\int_0^\pi e^{i\Lambda\cos\phi}\bigl(\cos((k-l)\phi)-\cos((k+l+2)\phi)\bigr)\dd\phi .
+\]
+By \cite[(10.9.2)]{DLMF},
+\[
+\int_0^\pi e^{i\Lambda\cos\phi}\cos(m\phi)\dd\phi=\pi i^mJ_m(\Lambda)\qquad(m\in\Z),
+\]
+so the integral is $e^{iD/2}(i^{m_0}J_{m_0}(\Lambda)-i^{k+l+2}J_{k+l+2}(\Lambda))$. Since $m_{\min(k,l)}=k+l$ and $i^{m+2}=-i^m$, this telescopes into $e^{iD/2}\sum_ji^{m_j}(J_{m_j}(\Lambda)+J_{m_j+2}(\Lambda))$, and \cite[(10.6.1)]{DLMF}, $J_{\nu-1}(\Lambda)+J_{\nu+1}(\Lambda)=(2\nu/\Lambda)J_\nu(\Lambda)$, gives \eqref{eq:cross}. Finally $\sum_{j=0}^{\mu}(|k-l|+2j+1)=(\mu+1)(|k-l|+\mu+1)$ with $\mu=\min(k,l)$ equals $(k+1)(l+1)$.
+\end{proof}
+
+\begin{lemma}[two Bessel bounds]\label{lem:bessel}
+Let $\nu\ge1$ be an integer and $\Lambda\in\R\setminus\{0\}$.
+\begin{enumerate}
+\item[(a)] If $|\Lambda|\ge2\nu$, then $|J_\nu(\Lambda)|\le K_W|\Lambda|^{-1/2}$, where $K_W=(2/\pi)^{1/2}(4/3)^{1/4}<0.857383$.
+\item[(b)] $|J_\nu(\Lambda)|\le c_L|\Lambda|^{-1/3}$ with $c_L=0.7857468704\ldots$ (Landau \cite{La}).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $J_\nu(-\Lambda)=(-1)^\nu J_\nu(\Lambda)$, let $\Lambda>0$. (a) Watson \cite[\S13.74, inequality (1), p.~447]{Wa} proves $J_\nu^2(\Lambda)+Y_\nu^2(\Lambda)\le2/(\pi(\Lambda^2-\nu^2)^{1/2})$ for $\Lambda>\nu\ge\frac12$: by Nicholson's integral, $(\Lambda^2-\nu^2)^{1/2}(J_\nu^2(\Lambda)+Y_\nu^2(\Lambda))$ increases in $\Lambda$, and its limit is $2/\pi$ (an elementary proof of the inequality is attributed there to Schafheitlin). For $\Lambda\ge2\nu$, $\Lambda^2-\nu^2\ge\frac34\Lambda^2$, so $J_\nu(\Lambda)^2\le\frac2\pi(4/3)^{1/2}\Lambda^{-1}$. (b) is stated in the abstract of \cite{La}, for all $\nu>0$ and $\Lambda>0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Let $g=4.6\,n_*^2$, so $\eta_{i+1}-\eta_i\ge g$. The blocks $u_k^{(i)}=e_{\eta_i}U_k(t)$, $k<n_i$, are orthonormal bases of $e_{\eta_i}\cP_{n_i-1}$ in $L^2(W_0)$ bounded by $B=(9/8)^{1/2}$ on $I$ (Lemma~\ref{lem:cheb}(a)). For $i\ne i'$, Lemma~\ref{lem:cheb}(b) with $D=\eta_{i'}-\eta_i$ gives $X_{(i,k),(i',l)}$; here $\Lambda_{ii'}=\frac32(\eta_{i'}-\eta_i)$ satisfies $|\Lambda_{ii'}|\ge\frac32g|i-i'|\ge6.9\,n_*^2$, and the orders $\nu=m_j+1$ satisfy $1\le\nu\le k+l+1\le2n_*-1$, so $2\nu<|\Lambda_{ii'}|$. Lemma~\ref{lem:bessel}(a) and \eqref{eq:cross} give
+\[
+|X_{(i,k),(i',l)}|\le\frac2{|\Lambda_{ii'}|}\,(k+1)(l+1)\,K_W|\Lambda_{ii'}|^{-1/2}.
+\]
+For a column $(i',l)$ we have $l+1\le n_*$ and $\sum_{k<n_i}(k+1)\le n_*(n_*+1)/2\le n_*^2$, hence
+\[
+\sum_{(i,k):\,i\ne i'}|X_{(i,k),(i',l)}|\le2K_Wn_*^3\sum_{i\ne i'}\Bigl(\frac32g|i-i'|\Bigr)^{-3/2}\le4K_W\zeta(3/2)\Bigl(\frac23\Bigr)^{3/2}\frac{n_*^3}{g^{3/2}}<4.877\,\frac{n_*^3}{g^{3/2}}<0.4944 ,
+\]
+because $K_W<0.857383$, $\zeta(3/2)<2.61238$, $(2/3)^{3/2}<0.544332$ and $4.6^{3/2}>9.8659$. Proposition~\ref{prop:glue} with $\eta<1/2$ gives an orthonormal basis of $\cH(\Xi)$ in $L^2(W_0)$ bounded on $I$ by $2^{1/2}(9/8)^{1/2}=3/2$. On $I$, $W_0\ge m:=\frac4{3\pi}(8/9)^{1/2}=\frac{8\sqrt2}{9\pi}$, and $W_0\le M:=\frac4{3\pi}$; so $M/m=(9/8)^{1/2}$, and Lemma~\ref{lem:rescale} gives $C=\max\{(9/8)^{1/4},\frac32(mM)^{1/4}\}=\max\{1.0298\ldots,0.9629\ldots\}=(9/8)^{1/4}$. The last assertion of the theorem is Corollary~\ref{cor:open}.
+\end{proof}
+
+\begin{remark}\label{rem:landau}
+(a) With Lemma~\ref{lem:bessel}(b) instead of (a), the same computation gives $|X_{(i,k),(i',l)}|\le2c_L(k+1)(l+1)|\Lambda_{ii'}|^{-4/3}$ and column sums at most $4c_L\zeta(4/3)(2/3)^{4/3}n_*^3g^{-4/3}<6.592\,n_*^3g^{-4/3}$, which is $<0.4923$ for $g\ge7n_*^{9/4}$; this proves Theorem~\ref{thm:C} under the stronger hypothesis $\eta_{i+1}-\eta_i\ge7n_*^{9/4}$ without Watson's inequality.
+
+(b) The exact column sums are much smaller than these bounds: for $41$ equally spaced clusters of equal size $n\in\{1,2,3,4,6,8,12,16\}$ at gap $4.6n^2$ the largest column sum is at most $0.195$, and the bases given by Lemma~\ref{lem:lowdin} for $r$ clusters of size $n$ at gap $4.6n^2$, $(n,r)\in\{(3,5),(6,4),(10,3)\}$, are bounded by $1.056$ on $I$ (script \texttt{check\_clusters.py}).
+\end{remark}
+
+\begin{lemma}[openness]\label{lem:open}
+Let $\Xi_0$ be a multiset of $N$ points with a $C$-good pair $(w,(u_j^0))$. For every $\varepsilon>0$ there is a neighbourhood $\mathcal U$ of $\Xi_0$ in $\R^N$ such that every multiset $\Xi\in\mathcal U$ has a $(C+\varepsilon)$-good pair with the same weight $w$.
+\end{lemma}
+
+\begin{proof}
+With $\Phi$ as in the proof of Proposition~\ref{prop:limits}, write $u_j^0=\Phi_{\Xi_0}(v_j)$ and put $v_j^\Xi=\Phi_\Xi(v_j)\in\cH(\Xi)$. As $\Xi\to\Xi_0$, $v_j^\Xi\to u_j^0$ uniformly on $3I$, so the Gram matrix $G(\Xi)$ of $(v_j^\Xi)$ in $L^2(w)$ tends to $\Id$. For $\Xi$ close to $\Xi_0$, $G(\Xi)$ is invertible, $(v_j^\Xi)$ is a basis of $\cH(\Xi)$, and $u_j=\sum_k(G(\Xi)^{-1/2})_{kj}v_k^\Xi$ is an orthonormal basis of $\cH(\Xi)$ in $L^2(w)$ with $u_j\to u_j^0$ uniformly on $3I$; hence $\sup_I|u_j|\le C+\varepsilon$ for $\Xi$ close to $\Xi_0$.
+\end{proof}
+
+\begin{corollary}\label{cor:open}
+Every multiset $\Xi$ as in Theorem~\ref{thm:C} has a neighbourhood in $\R^N$ such that every set of $N$ distinct real numbers in it (clusters of $n_i$ distinct points near $\eta_i$) has a $1.04$-good pair.
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{lem:open} with $C=(9/8)^{1/4}<1.03$ and $\varepsilon=0.01$.
+\end{proof}
+
+The neighbourhood is not explicit and depends on the configuration; Theorem~\ref{thm:C} is therefore not a uniform statement about clusters of positive width.
+
+\section{The open case}\label{sec:open}
+
+\begin{remark}[Christoffel barrier; known]\label{rem:barrier}
+By \eqref{eq:kernel}, every orthonormal basis $(u_j)$ of an $N$-dimensional $\cH(\Xi)$ in $L^2(w)$ satisfies
+\[
+\max_j\sup_I|u_j|\ge\lambda_w(\Xi):=\sup_{x\in I}\bigl(K_w(x,x)/N\bigr)^{1/2}.
+\]
+For $w=\one_{3I}$, \eqref{eq:BE} says exactly that $K_{\one_{3I}}(x,x)\le N$ on $I$, so $\lambda_{\one_{3I}}(\Xi)\le1$ for every $\Xi$. Hence the fixed-weight version of Problem~\ref{prob:main} with $w_0=\one_{3I}$ asks whether every $\cH(\Xi)$ has an orthonormal basis in $L^2(3I)$ that is \emph{flat} on $I$, i.e.\ bounded by a constant multiple of the barrier $\lambda_{\one_{3I}}(\Xi)$; the inequality \eqref{eq:BE} gives the size of the barrier, and what is missing is flatness.
+\end{remark}
+
+The arguments of Sections~\ref{sec:AP} and~\ref{sec:clusters} use explicit bases of single blocks and glue blocks only when the cross terms are small. The smallest configuration not covered by them is the following.
+
+\begin{problem}\label{prob:two}
+Is there an absolute constant $C$ such that for all $n\ge1$ and $D>0$ the multiset consisting of $0$ and $D$, each with multiplicity $n$, has a $C$-good pair, i.e.\ such that $\cH_{n,D}=\cP_{n-1}\oplus e_D\cP_{n-1}$ has an orthonormal basis bounded by $C$ on $I$ in $L^2(w)$ for some $C$-admissible weight $w$?
+\end{problem}
+
+What is known about Problem~\ref{prob:two} is the following. For $D\ge4.6n^2$ Theorem~\ref{thm:C} gives $C=(9/8)^{1/4}$. As $D\to0$ the multiset tends to the point $0$ with multiplicity $2n$, which has a $1$-good pair by Proposition~\ref{prop:poly}. A negative answer to Problem~\ref{prob:two} would give a negative answer to Problem~\ref{prob:main}, since by Proposition~\ref{prop:limits} a positive answer to Problem~\ref{prob:main} with constant $C$ gives $C$-good pairs for all multisets. A positive answer would not settle Problem~\ref{prob:main}: one would also need a mechanism that can be iterated over many clusters without loss in the constant.
+
+\emph{The gluing method stops at the scale $n^2$.} For the Chebyshev blocks of Lemma~\ref{lem:cheb}, let $\eta(D)$ be the column-sum norm of the cross-Gram matrix of two blocks of size $n$ at distance $D$. Numerically (script \texttt{check\_clusters.py}), $\eta(n)=1.040$, $1.498$, $1.995$, $2.751$, $3.714$ for $n=2,4,8,16,32$, and the smallest $D_*$ with $\eta(D)\le1/2$ for all $D\ge D_*$ is $0.905n^2$, $0.841n^2$, $0.733n^2$, $0.707n^2$, $0.691n^2$ for the same $n$. So the scale $n^2$ in Theorem~\ref{thm:C} cannot be lowered within this method (Chebyshev blocks, the weight $W_0$ and the criterion $\eta\le1/2$). A heuristic explanation, which we do not prove: near the endpoints of $3I$ the space $\cP_{n-1}$ contains functions oscillating with local frequency up to about $\frac{2n}3(1-t^2)^{-1/2}$, which exceeds $D$ in layers of width of order $(n/D)^2$ at the endpoints; these layers are resolved by $\cP_{n-1}$ unless they are thinner than the Markov scale $n^{-2}$, i.e.\ unless $D\gtrsim n^2$. In such layers the two cluster spaces contain nearly parallel functions, which makes the cross terms large; these functions are small on $I$, so the obstruction concerns the gluing method rather than Problem~\ref{prob:two}.
+
+\emph{Numerical evidence for the fixed weight $\one_{3I}$.} Table~\ref{tab:evidence} concerns the sets $\{0.05j:0\le j<n\}\cup\{D+0.05j:0\le j<n\}$ with $D=n$ and $D=n/2$ (so $N=2n$), which approximate the multisets of Problem~\ref{prob:two}, and the progression $\{0.05j:0\le j<N\}$. For each set it reports the supremum on $I$ of two orthonormal bases of $\cH(\Xi)$ in $L^2(3I)$, the frequency-ordered Gram--Schmidt basis (GS) and a numerically optimised basis (opt: the maximum of the moduli over a grid of $I$ is minimised over unitary changes of basis, and the result is evaluated on a finer grid), together with the barrier $\lambda=\lambda_{\one_{3I}}(\Xi)$ of Remark~\ref{rem:barrier}, which is a lower bound for every orthonormal basis. The computations use 300 to 420 significant digits, since the Gram matrices have condition numbers far beyond $10^{16}$; details are in the script \texttt{two\_cluster\_evidence.py}.
+
+\begin{table}[ht]
+\begin{tabular}{lrcccc}
+configuration & $N$ & GS & opt & $\lambda$ & opt$/\lambda$\\ \hline
+two clusters, $D=n$ & $16$ & $0.8243$ & $0.4996$ & $0.4902$ & $1.0194$\\
+ & $32$ & $0.9757$ & $0.4971$ & $0.4895$ & $1.0155$\\
+ & $64$ & $1.1601$ & $0.4937$ & $0.4882$ & $1.0113$\\
+ & $128$ & $1.3179$ & $0.4939$ & $0.4876$ & $1.0128$\\
+two clusters, $D=n/2$ & $16$ & $0.6819$ & $0.4877$ & $0.4818$ & $1.0122$\\
+ & $32$ & $0.6940$ & $0.4889$ & $0.4814$ & $1.0155$\\
+ & $64$ & $0.7025$ & $0.4826$ & $0.4777$ & $1.0103$\\
+progression, step $0.05$ & $16$ & $0.6667$ & $0.4863$ & $0.4791$ & $1.0152$\\
+ & $32$ & $0.6707$ & $0.4843$ & $0.4783$ & $1.0125$\\
+ & $64$ & $0.6707$ & $0.4856$ & $0.4748$ & $1.0228$
+\end{tabular}
+\medskip
+\caption{Suprema on $I$ of orthonormal bases of $\cH(\Xi)$ in $L^2(3I)$, and the barrier $\lambda$ (numerical evidence).}\label{tab:evidence}
+\end{table}
+
+The Gram--Schmidt basis grows slowly in the two-cluster family with $D=n$, while the optimised bases stay within $2.3\%$ of the barrier in all cases of the table, and within $1.3\%$ at $N=128$. This is evidence, not proof, that Problem~\ref{prob:two}, and even its version with the fixed weight $\one_{3I}$, has a positive answer, with bases that are flat on $I$; it says nothing about $N\gg128$, and it does not suggest a construction. The open questions are therefore: Problem~\ref{prob:main} in general; the localized case of \cite{NOT}, $\xi_N-\xi_1\le C_\epsilon N^{1-\epsilon}$, beyond arithmetic progressions; separated sets with separation between $1$ and $\gamma_0$ in the normalisation $e^{i\xi x}$; and Problem~\ref{prob:two}.
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{DLMF}
+
+\bibitem[BE]{BE}
+P.~Borwein and T.~Erd\'elyi, \emph{Nikolskii-type inequalities for shift invariant function spaces}, Proc. Amer. Math. Soc. \textbf{134} (2006), no.~11, 3243--3246, \href{https://doi.org/10.1090/S0002-9939-06-08533-9}{doi:10.1090/S0002-9939-06-08533-9}.
+
+\bibitem[De]{De}
+C.~Demeter, \emph{On some maximal multipliers in {$L^p$}}, Rev. Mat. Iberoam. \textbf{26} (2010), no.~3, 947--964, \href{https://doi.org/10.4171/RMI/622}{doi:10.4171/RMI/622}.
+
+\bibitem[DLMF]{DLMF}
+\emph{NIST Digital Library of Mathematical Functions}, \url{https://dlmf.nist.gov/}, Release 1.2.8 of 2026-09-15, F.~W.~J. Olver, A.~B. Olde Daalhuis, D.~W. Lozier, B.~I. Schneider, R.~F. Boisvert, C.~W. Clark, B.~R. Miller, B.~V. Saunders, H.~S. Cohl, and M.~A. McClain, eds.
+
+\bibitem[Ge]{Ge}
+Ya.~L. Geronimus, \emph{Orthogonal polynomials}, in: Two papers on special functions, Amer. Math. Soc. Transl. (2) \textbf{108} (1977), 37--130, \href{https://doi.org/10.1090/trans2/108/02}{doi:10.1090/trans2/108/02} (translation of the appendix to the Russian edition of Szeg\H{o}'s \emph{Orthogonal polynomials}, Fizmatgiz, Moscow, 1961).
+
+\bibitem[GNV]{GNV}
+L.~Golinskii, P.~Nevai, and W.~Van Assche, \emph{Perturbation of orthogonal polynomials on an arc of the unit circle}, J. Approx. Theory \textbf{83} (1995), no.~3, 392--422, \href{https://doi.org/10.1006/jath.1995.1128}{doi:10.1006/jath.1995.1128}; arXiv:math/9510211 (page numbers cited refer to this version).
+
+\bibitem[Go]{Go}
+L.~Golinskii, \emph{Geronimus polynomials and weak convergence on a circular arc}, Methods Appl. Anal. \textbf{6} (1999), no.~4, 421--436, \href{https://doi.org/10.4310/MAA.1999.v6.n4.a1}{doi:10.4310/MAA.1999.v6.n4.a1}.
+
+\bibitem[La]{La}
+L.~J. Landau, \emph{Bessel functions: monotonicity and bounds}, J. London Math. Soc. (2) \textbf{61} (2000), no.~1, 197--215, \href{https://doi.org/10.1112/S0024610799008352}{doi:10.1112/S0024610799008352}.
+
+\bibitem[NOT]{NOT}
+F.~Nazarov, R.~Oberlin, and C.~Thiele, \emph{A {C}alder\'on {Z}ygmund decomposition for multiple frequencies and an application to an extension of a lemma of {B}ourgain}, Math. Res. Lett. \textbf{17} (2010), no.~3, 529--545, \href{https://doi.org/10.4310/MRL.2010.v17.n3.a11}{doi:10.4310/MRL.2010.v17.n3.a11}; arXiv:0912.3010v1. Page, theorem and equation numbers cited refer to the published version.
+
+\bibitem[Si1]{Si1}
+B.~Simon, \emph{Orthogonal polynomials on the unit circle. {P}art 1: {C}lassical theory}, Amer. Math. Soc. Colloq. Publ. \textbf{54}, Part~1, Amer. Math. Soc., Providence, RI, 2005, \href{https://doi.org/10.1090/coll054.1}{doi:10.1090/coll054.1}.
+
+\bibitem[Si2]{Si2}
+B.~Simon, \emph{O{PUC} on one foot}, Bull. Amer. Math. Soc. (N.S.) \textbf{42} (2005), no.~4, 431--460, \href{https://doi.org/10.1090/S0273-0979-05-01075-X}{doi:10.1090/S0273-0979-05-01075-X}; arXiv:math/0502485.
+
+\bibitem[Sm]{Sm}
+B.~Simanek, \emph{Universality at an endpoint for orthogonal polynomials with {G}eronimus-type weights}, Proc. Amer. Math. Soc. \textbf{146} (2018), no.~9, 3995--4007, \href{https://doi.org/10.1090/proc/14085}{doi:10.1090/proc/14085}; arXiv:1708.05781v1 (section and theorem numbers cited refer to this version).
+
+\bibitem[Wa]{Wa}
+G.~N. Watson, \emph{A treatise on the theory of {B}essel functions}, Cambridge University Press, Cambridge, 1922; 2nd ed., 1944.
+
+\end{thebibliography}
+
+\end{document}

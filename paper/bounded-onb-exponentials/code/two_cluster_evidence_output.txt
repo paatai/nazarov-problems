@@ -1,0 +1,19 @@
+two_cluster_evidence.py -- Section 6, weight 1_[-1,2]
+====================================================================================================
+configuration               N      GS     opt  opt fine  lambda opt/lambda    time
+two clusters, D = n        16  0.8243  0.4996    0.4996  0.4902     1.0194      1s
+two clusters, D = n        32  0.9757  0.4970    0.4971  0.4895     1.0155      4s
+two clusters, D = n        64  1.1601  0.4937    0.4937  0.4882     1.0113     16s
+two clusters, D = n/2      16  0.6819  0.4877    0.4877  0.4818     1.0122      1s
+two clusters, D = n/2      32  0.6940  0.4889    0.4889  0.4814     1.0155      4s
+two clusters, D = n/2      64  0.7025  0.4825    0.4826  0.4777     1.0103     16s
+progression, step 0.05     16  0.6667  0.4863    0.4863  0.4791     1.0152      1s
+progression, step 0.05     32  0.6707  0.4842    0.4843  0.4783     1.0125      4s
+progression, step 0.05     64  0.6707  0.4844    0.4856  0.4748     1.0228     16s
+two clusters, D = n       128  1.3179  0.4933    0.4939  0.4876     1.0128     76s
+
+precision check: Gram-Schmidt values on a coarse grid with more digits
+  two clusters, D = n, N = 64: max |values(300 digits) - values(420 digits)| = 0.0e+00
+  two clusters, D = n, N = 128: max |values(420 digits) - values(540 digits)| = 0.0e+00
+
+total time 166.2 s
