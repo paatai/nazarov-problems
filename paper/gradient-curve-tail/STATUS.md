@@ -162,22 +162,30 @@ Dep(a_0) with the Palm model; the final run, whose first batches are those sampl
 
 # Version 2
 
-**Version 2: awaiting two independent paper audits.**
+**Version 2, revision 1 — awaiting confirmation by both paper auditors.** Both version-2 paper audits returned PASS WITH
+FIXES; revision 1 applies their required fixes and the cheap optional suggestions (see "Version 2: audits and revision 1" below
+and `REVISIONS.md`, section "Version 2, revision 1").
 
-- Files: `main.tex` md5 1d483bff8094f3feb099d357083e4177 (1078 lines); `main.pdf` md5 d0a00d64b1ba448952f8fa2ae79f399d;
-  **23 pp.** (version 1: 13 pp.). New: `code/check_spiral.py` (md5 f83d172dfa00a4717c480a1f45cf8ed8) and its output
-  `code/check_spiral.txt` (md5 d09de63d90b658fe9cae70887e9e658b). Unchanged: the other three scripts and their outputs,
-  `REVISIONS.md`, `AUDIT_paper_1.md` and `AUDIT_paper_2.md`.
+- Files (revision 1): `main.tex` md5 e20ec8df9d1dafe4cf089f5d8d2c8849 (1078 lines); `main.pdf` md5
+  dca6fb2e08963f6475e011c4b2317c2c; **23 pp.** (version 1: 13 pp.). New in version 2: `code/check_spiral.py` (md5
+  3322f1d82d11d89efa7bf364ab9ec40c) and its output `code/check_spiral.txt` (md5 0e6c3cdcc603470080140c6b762ecfec). Changed in
+  revision 1 (docstrings only): `code/sim_flow.py` (md5 44c654e42ac159b0b2f98ff3809358ac) and `code/check_grid.py` (md5
+  10bbd58318923b6673b1ffb05e73cd8b). Unchanged since version 1: `code/check_constants.py`, the outputs `check_constants.txt`,
+  `sim_flow.txt` and `check_grid.txt`, `AUDIT_paper_1.md` and `AUDIT_paper_2.md`. `REVISIONS.md` has a new section "Version 2,
+  revision 1" appended; its earlier records are unchanged.
+- Version 2 as audited (commit 59151efa): `main.tex` md5 1d483bff8094f3feb099d357083e4177 (1078 lines), `main.pdf` md5
+  d0a00d64b1ba448952f8fa2ae79f399d (23 pp.), `code/check_spiral.py` md5 f83d172dfa00a4717c480a1f45cf8ed8, `code/check_spiral.txt`
+  md5 d09de63d90b658fe9cae70887e9e658b; the other files of `code/` as in version 1.
 - Version 1 (FINAL after two paper audits) = commit 36e3c214: `main.tex` md5 972f7dc2c8bfabbb0e474534d24360d5, `main.pdf` md5
   3b5a3d8f5a2c2813e9b7292247296212, 13 pp. Note for the record: in commit 36e3c214 itself `main.tex` has this md5, but the
   stored `main.pdf` is an earlier 12-page build (md5 2742ffd5d2ea41d8a72c9c9f77b18b8b). The 13-page PDF 3b5a3d8f… was committed
-  in acfaa182; it is the PDF in the FINAL commit 6b8c0b57 and the one replaced by this revision.
+  in acfaa182; it is the PDF in the FINAL commit 6b8c0b57 and the one replaced by version 2.
 - Build: four pdflatex passes at `nice -n 10` in a fresh directory under /tmp, with only `main.pdf` copied back; there are no
   auxiliary files in the paper directory. The log has no warnings, no undefined references or citations, no over- or underfull
   boxes and no rerun request. `pdfinfo` gives Author "Curated by Paata Ivanisvili", with Creator and Producer empty. The title,
   `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, pdfauthor and the acknowledgment line are unchanged. A grep of `main.tex`,
   this file and `code/check_spiral.*` for names of companies, laboratories and products, and for e-mail addresses, finds only the
-  acknowledgment line of `main.tex`.
+  acknowledgment line of `main.tex`. All of this holds again for the build of revision 1.
 - Sources: `targets/gradient-curve-tail/AUDIT.md`, sections "Second pass" and "Coordinator's verdict, second pass"
   (2026-12-08 13:34 PT); `constructor_B.md` (md5 4a2c83a40136faa1392b66ab9b74ac42); `constructor_A.md` §5 (Lemma 5.1 with fix F5,
   Proposition 5.2 with fix F6; the fixes are those of `audit_hostile.md`); `audit_hostile_B.md` (fixes B1–B5);
@@ -225,7 +233,8 @@ Dep(a_0) with the Palm model; the final run, whose first batches are those sampl
   - the curvature (at least about √π·v, up to L^{−1/4}) does not enter the drift; only κ′ does, by the identity of Lemma 6.7;
   - neighbouring turns contribute L^{−2+o(1)};
   - the pinning costs about (√g/π)L^{3/2}, and the flux area is at least e^{−6L/v}/8;
-  - the total is (6 + 1/π)√g L^{3/2}(1 + o(1)), and v balances 6L/v against vgL²/π.
+  - the total is (6 + 1/π)√g L^{3/2}(1 + o(1)), and v makes 6L/v and vgL²/π of the same order √g L^{3/2} (wording of
+    revision 1; version 2 said that v "balances" the two costs).
 - **§1.4** (organization) and **§2.3**: Section 6 proves Theorem D. NSV Theorem 1.5 is now used only for the comparison in
   Corollary 1.1.
 - **New §6 "Winding gradient curves: proof of Theorem D"** (pp. 12–21):
@@ -258,7 +267,7 @@ also found constructor B's Lemma C, G1–G5, Lemmas 3.1–3.3, Proposition A, Le
 
 | Paper | Statement | Source | Status |
 |---|---|---|---|
-| Lemma 6.1 (tentacle lemma) | Curved strip S of half-width ω along p, s_b ≥ s_a + 1, \|κ\| ≤ κ_0, κ_0ω ≤ ½; (T1) no zeros on S and Ψ injective, (T2) X points into S across the long sides, (T3) drift in [v/2, 2v]. Then 𝒯 is compact, m_2(𝒯 ∩ S_a) ≥ (ω/4)e^{−6(s_b−s_a)/v}, and ℓ_z ≥ ½(s_b − s_a − 1) on 𝒯 ∩ S_a | constructor A's Lemma 5.1 with F5; the proof is blind H1's parametrisation (x, τ) ↦ Φ^{−τ}(q_x), with Jacobian e^{−2τ}⟨X, t⟩ | **VERIFIED** |
+| Lemma 6.1 (tentacle lemma) | Curved strip S of half-width ω along p, s_b ≥ s_a + 1, \|κ\| ≤ κ_0, κ_0ω ≤ ½; (T1) no zeros on S and Ψ injective, (T2) X points out of S across the long sides, (T3) drift in [v/2, 2v]. Then 𝒯 is compact, m_2(𝒯 ∩ S_a) ≥ (ω/4)e^{−6(s_b−s_a)/v}, and ℓ_z ≥ ½(s_b − s_a − 1) on 𝒯 ∩ S_a | constructor A's Lemma 5.1 with F5; the proof is blind H1's parametrisation (x, τ) ↦ Φ^{−τ}(q_x), with Jacobian e^{−2τ}⟨X, t⟩ | **VERIFIED** |
 | Proposition 6.2 | P{ℓ_z ≥ ½(s_b − s_a − 1)} ≥ P(ℰ)(ω/(4πr²))e^{−6(s_b−s_a)/v} | constructor A's Prop. 5.2 with F6 | **VERIFIED** |
 | Lemma 6.3 | (C1)–(C13) hold for L ≥ 10¹² | constructor B's Lemma C: (Ci) = (Ai), with Φ̄ renamed Ω̄ and a = 3g/2; (C11) is ε_0 = T_0 ≤ 10^{−40} (T_1 is not used) | part of RS′ (VERIFIED); proof rewritten in x = log L, table recomputed |
 | Lemma 6.4 | spiral geometry (a)–(e) | constructor B's G1–G5 | part of RS′; see flagged item 3 |
@@ -298,8 +307,9 @@ also found constructor B's Lemma C, G1–G5, Lemmas 3.1–3.3, Proposition A, Le
 - **B2** (the claim about the naive lemma). Remark 6.12 is phrased neutrally, as a remark on the naive version of the spiral
   lemma, without reference to internal files.
   - Proved: with s_a = C and the untapered amplitude, the naive version fails.
-  - Not proved: for an amplitude that rises smoothly over a fixed length, "numerical experiments and the limit of a straight crest
-    indicate that the drift at a fixed distance from the end is then still negative … but we have not proved this."
+  - Not proved: for an amplitude that rises smoothly over a fixed length, "the limit of a straight crest, and numerical
+    experiments not reported here, suggest that the drift at a fixed distance from the end is then still negative … but we have
+    not proved this" (wording of revision 1; version 2 had "numerical experiments and the limit of a straight crest indicate").
 - **B3** (rounding in Cor. 5.3′). §6.8 uses log L ≤ log R + log 2 + 1.5·10⁻⁶ ≤ 1.025732 log R, so (log L/log R)^{1/4} ≤ 1.0064.
   As the audit found, 1.026^{1/4} = 1.006438 > 1.0064. The constants 25.436, 25.44 and 26 stand (`check_spiral.py` Part E).
 - **B4** (optional). Lemma 6.1 states that 𝒯 is compact, with a proof: 𝒦 is closed and Π is continuous.
@@ -354,17 +364,54 @@ also found constructor B's Lemma C, G1–G5, Lemmas 3.1–3.3, Proposition A, Le
       c_t = 0.0761).
     - Part C: Lemmas 6.6 and 6.8 and Theorem 6.10 at the worst values allowed by (C1)–(C13).
     - Part D: Remark 6.12, with both the 0.52 and the 1.79 versions.
-    - Part E: Lemma 6.11 and §6.8 (maximum ratio 25.434795 at R = 5·10¹¹; log L/log R ≤ 1.025731377 and its fourth root
-      1.006371688; 4(6 + 1/π)·1.0064·(1 + 2.2·10⁻⁶) = 25.43504; constant 8.11·10¹⁸ for 2 ≤ R < 5·10¹¹).
+    - Part E: Lemma 6.11 and §6.8 (maximum ratio 25.434795 at R = 5·10¹¹; log L/log R ≤ 1.025731378, printed rounded up since
+      revision 1, and its fourth root 1.006371688; 4(6 + 1/π)·1.0064·(1 + 2.2·10⁻⁶) = 25.43504; constant 8.11·10¹⁸ for
+      2 ≤ R < 5·10¹¹).
     - Parts F and G (evidence only): the identity of Lemma 6.7 by quadrature at L = 10¹² (residual ≤ 1.4·10⁻⁴⁰, |Ξ|/v ≤
       2.3·10⁻⁴), and the Stirling bound (6.6) on a grid.
 
+## Version 2: audits and revision 1
+- 2026-12-08 15:13 PT: paper audit 1 of version 2 (`AUDIT_paper_1_v2.md`, md5 35afdc14a13dec6617ff36ca70c7991e): **PASS WITH
+  FIXES**. One required fix: the sentence after (T1)–(T3) (main.tex line 596) said that X points "into" S across the long sides,
+  while (T2) means "out of". Six optional suggestions on wording. Theorem D, all of Section 6, the bound 0.52 of Remark 6.12,
+  Section 8 and Corollary 1.1 confirmed.
+- 2026-12-08 15:17 PT: paper audit 2 of version 2 (`AUDIT_paper_2_v2.md`, md5 7cad7226f9c98297287ee047436013e6): **PASS WITH
+  FIXES**. Required: R1, the same "into" (also in the results table above); R2, the docstrings of `code/sim_flow.py` and
+  `code/check_grid.py` cite Section 6 for the numerics, now Section 7; R3, `code/check_spiral.py` printed the false bound
+  1.025731 for log L/log R = 1.0257313772…. Optional suggestions O1–O5. Section 6 re-derived, and the bound 0.52 confirmed.
+- 2026-12-08 15:36 PT: **revision 1** (old and new texts with line numbers in `REVISIONS.md`, section "Version 2, revision 1").
+  - Required fixes:
+    - main.tex line 596: "into" → "out of", with audit 2's parenthetical "(so that backward gradient curves cannot leave S
+      there)"; the same correction in the Lemma 6.1 row of the results table above.
+    - The two docstrings now cite Section 7.
+    - `check_spiral.py`, Part E: log L/log R is printed rounded up (1.025731378), and the paper's constant 1.025732 is tested in
+      the code (": True"). The rerun changes only line 88 of `check_spiral.txt`.
+  - Optional suggestions adopted, all on wording:
+    - line 174 (§1.3): the two costs are "of the same order √g L^{3/2}";
+    - line 137 (proof of Corollary 1.1): the constants c, C of (1.2) are named;
+    - line 814 (Lemma 6.7): "by Lemma 6.4(b) and its proof, and (C2)";
+    - line 889 (Lemma 6.9): ≥ 14 becomes ≥ 13, which follows from (C1);
+    - line 970 (Remark 6.12): "choose L_1(C) ≥ 10¹²", and "numerical experiments not reported here" now "suggest" the claim;
+    - line 974 (Remark 6.13): "at most 2.23 and at least 0.999", a merge of the texts of audit 1 and audit 2.
+  - Not adopted: audit 2's O5 (a sentence on NSV Theorem 1.3; new content, not a correction), the remark in O1 on optimising v
+    (it would change the construction), and audit 2's alternative texts for O1 and O4 (audit 1's wording was used).
+  - No theorem statement and no proof step changed. Every number that the paper takes from `check_spiral.py` was checked
+    against the rerun, with the direction of each bound; none is wrong.
+  - Build: four pdflatex passes, clean log, 23 pp., the same metadata. Reruns at `nice -n 10` with at most 2 threads:
+    `check_spiral.py` (full, 23 s), `check_constants.py` (full, byte-identical output), `sim_flow.py` with 4·10⁵ curves and Palm
+    samples and `check_grid.py` with 10⁵ samples. The two reduced reruns are identical to audit 2's reduced reruns up to the
+    timing line and consistent with the committed outputs, which are kept.
+  - The flagged items above refer to the audited text of version 2.
+
 ## Version 2: status
-- **Version 2: awaiting two independent paper audits.** `main.tex` md5 1d483bff8094f3feb099d357083e4177, `main.pdf` md5
-  d0a00d64b1ba448952f8fa2ae79f399d, 23 pp.
+- **Version 2, revision 1 — awaiting confirmation by both paper auditors.** `main.tex` md5 e20ec8df9d1dafe4cf089f5d8d2c8849,
+  `main.pdf` md5 dca6fb2e08963f6475e011c4b2317c2c, 23 pp.
+- Version 2 as audited (commit 59151efa): `main.tex` md5 1d483bff8094f3feb099d357083e4177, `main.pdf` md5
+  d0a00d64b1ba448952f8fa2ae79f399d, 23 pp.; both paper audits PASS WITH FIXES.
 - Version 1 (FINAL) = commit 36e3c214: `main.tex` md5 972f7dc2c8bfabbb0e474534d24360d5, `main.pdf` md5
   3b5a3d8f5a2c2813e9b7292247296212, 13 pp. (the PDF as in acfaa182 and 6b8c0b57; see the note at the top of this part).
 - N064 stays PARTIAL, now stronger: 4R − 4 log R − C ≤ Λ(R) ≤ CR^{3/2}(log R)^{1/4}. Open: the superlinear lower side,
   conjecturally Λ(R) = R^{3/2+o(1)}.
-- No git command that writes was used. Only `main.tex`, `main.pdf`, this file, `code/check_spiral.py` and
-  `code/check_spiral.txt` were changed or added.
+- No git command that writes was used. Version 2 changed or added only `main.tex`, `main.pdf`, this file, `code/check_spiral.py`
+  and `code/check_spiral.txt`. Revision 1 changed only `main.tex`, `main.pdf`, `code/check_spiral.py`, `code/check_spiral.txt`,
+  `code/sim_flow.py`, `code/check_grid.py` and the part "Version 2" of this file, and appended a section to `REVISIONS.md`.

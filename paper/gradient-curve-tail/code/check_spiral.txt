@@ -85,7 +85,7 @@ Part E (Lemma 6.11 and the proof of Theorem D)
     R = 1e155.849: (lambda-R)/sqrt(R) >= 0.94142, other terms/leading = 0.0, B(L)/(R^1.5 (log R)^0.25) = 25.285435
     R = 1e300.0: (lambda-R)/sqrt(R) >= 0.95776, other terms/leading = 0.0, B(L)/(R^1.5 (log R)^0.25) = 25.279577
   lambda(L) > R on the grid: True;  max ratio on the grid = 25.434795 (<= 25.44)
-  at R = 5e11: log L/log R <= 1.025731377 (<= 1.025731), its 4th root = 1.006371688 (<= 1.0064);  1.026^(1/4) = 1.006437569
+  at R = 5e11: log L/log R <= 1.025731378 (<= 1.025732: True), its 4th root = 1.006371688 (<= 1.0064);  1.026^(1/4) = 1.006437569
   (L/(2R))^1.5 - 1 at R = 5e11: 2.12132e-6 (<= 2.2e-6)
   4(6+1/pi) = 25.27323954;  4(6+1/pi) 1.0064 (1+2.2e-6) = 25.43504423 (<= 25.436);  25.436 (1+1.2e-4) = 25.439052 (<= 25.44)
   constant for 2 <= R < 5e11: 26 R0^1.5 (log R0)^0.25 / (2^1.5 (log 2)^0.25) = 8.11461e+18 (<= 1e19)

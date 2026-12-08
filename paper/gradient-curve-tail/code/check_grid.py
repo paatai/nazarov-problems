@@ -1,4 +1,4 @@
-"""Grid check of the cone radius in sim_flow.py (Section 6 of the paper; not used in any proof).
+"""Grid check of the cone radius in sim_flow.py (Section 7 of the paper; not used in any proof).
 
 sim_flow.py decides the cone condition C(a, rho) of (4.1) on a staggered polar grid of
 8 radii x 48 angles, with 192 points for the winding number.  This script regenerates the

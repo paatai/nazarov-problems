@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 15:33 PT (= 23:33 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 15:39 PT (= 23:39 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -544,7 +544,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   α ≤ 1 heuristic); v2 paper audit 1 (15:14 PT; AUDIT_paper_1_v2.md): PASS WITH FIXES, 1 required (l. 596:
   X points "out of" the strip, not "into"); Remark 6.12's 0.52 holds rigorously; 6 optional.
   v2 paper audit 2 (15:18 PT; AUDIT_paper_2_v2.md): PASS WITH FIXES, 3 required (l. 596 "out of"; two code docstrings cite Section 6, now 7;
-  check_spiral.py line 222 prints 1.025731, should be 1.025732); no mathematical error. v2 revision 1 (bc-3db7780c…) running, then confirmations.
+  check_spiral.py line 222 prints 1.025731, should be 1.025732); no mathematical error. v2 revision 1 done (15:38 PT; md5 e20ec8df… / dca6fb2e…;
+  23 pp.); confirmations by both v2 auditors running.
 - gef-deviations / N078: sharp log-asymptotics of huge deviations at polynomial scales t = r^β, β > 2 (lower bound by re-centred overcrowding);
   constructor B done (12:25 PT; unaudited; commit ab95bb4, md5 090cfd3f…): Thm B1 (uniform in r ≥ 1 as λ/r² → ∞, continuous h), Thm B4 (rate
   log log Q/log Q), Cor B2 (the target), Cor B3 (t = cr³: (c²/2M²) log c as c → ∞); Lemma U (overcrowding upper bound proved from scratch;

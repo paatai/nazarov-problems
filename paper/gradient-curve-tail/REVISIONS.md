@@ -164,3 +164,163 @@ completeness and to fix the normalisation."
 - **Compilation.** pdflatex was run three times in /tmp, with a clean log: no warnings, no undefined references, no
   overfull or underfull boxes. The result has 13 pages. PDF metadata: title and author "Curated by Paata Ivanisvili";
   Creator and Producer empty. The acknowledgment sentence is still the last line before the bibliography.
+
+# Version 2, revision 1
+
+Both version-2 paper audits returned **PASS WITH FIXES**: `AUDIT_paper_1_v2.md` (md5 35afdc14a13dec6617ff36ca70c7991e; one
+required fix, six optional suggestions) and `AUDIT_paper_2_v2.md` (md5 7cad7226f9c98297287ee047436013e6; required fixes R1–R3,
+optional suggestions O1–O5). This section records what was done; the records above are unchanged.
+
+- **Audited version** (version 2, commit 59151efa): `main.tex` md5 1d483bff8094f3feb099d357083e4177 (1078 lines), `main.pdf`
+  md5 d0a00d64b1ba448952f8fa2ae79f399d (23 pp.).
+- **Revised version:** `main.tex` md5 e20ec8df9d1dafe4cf089f5d8d2c8849 (1078 lines), `main.pdf` md5
+  dca6fb2e08963f6475e011c4b2317c2c (23 pp.).
+- Every change to `main.tex` lies inside one source line, so each old line number equals the new one. No statement of a theorem,
+  lemma, proposition or corollary changed, no step of a proof changed, and no equation, label or bibliography entry was added or
+  removed. The quoted texts are exact substrings of the old and the new files.
+
+## Required fixes
+
+### 1. Direction of the field across the long sides of the strip (audit 1, required fix 1; audit 2, R1)
+- **Location:** `main.tex` line 596 → line 596 (§6.1, the sentence after (T1)–(T3); PDF p. 12).
+- **Old:** `So $S$ is a curved strip of width $2\omega$ along $p$, the field $X$ points into $S$ across its long sides, and it drifts along $S$ at a speed between $\frac v2$ and $2v$.`
+- **New:** `So $S$ is a curved strip of width $2\omega$ along $p$, the field $X$ points out of $S$ across its long sides (so that backward gradient curves cannot leave $S$ there), and it drifts along $S$ at a speed between $\frac v2$ and $2v$.`
+- **Wording:** audit 2's new text. It is audit 1's new text plus the parenthetical, which says how (T2) is used in the proof of
+  Lemma 6.1.
+- **STATUS.md:** as audit 2 asks, the same error is corrected in the results table of the part "Version 2" (Lemma 6.1 row).
+  Old: `(T2) X points into S across the long sides`. New: `(T2) X points out of S across the long sides`.
+
+### 2. Section references in two docstrings (audit 2, R2)
+- `code/sim_flow.py` line 2 → line 2.
+  Old: `"""Monte Carlo evidence for Section 6 of the paper (not used in any proof).`
+  New: `"""Monte Carlo evidence for Section 7 of the paper (not used in any proof).`
+- `code/check_grid.py` line 1 → line 1.
+  Old: `"""Grid check of the cone radius in sim_flow.py (Section 6 of the paper; not used in any proof).`
+  New: `"""Grid check of the cone radius in sim_flow.py (Section 7 of the paper; not used in any proof).`
+- Audit 2's exact texts. The outputs `code/sim_flow.txt` and `code/check_grid.txt` do not contain these lines and are unchanged
+  (see the reduced reruns below).
+
+### 3. Printed bound in `code/check_spiral.py`, Part E (audit 2, R3)
+- **Location:** `code/check_spiral.py` lines 222–223 → lines 222–224 (line 221, which computes `q`, is unchanged); output
+  `code/check_spiral.txt` line 88 → line 88.
+- **Old code:**
+
+```python
+    print(f"  at R = 5e11: log L/log R <= {mp.nstr(q, 10)} (<= 1.025731), its 4th root = {mp.nstr(q ** M('0.25'), 10)} (<= 1.0064);"
+          f"  1.026^(1/4) = {mp.nstr(M('1.026') ** M('0.25'), 10)}")
+```
+
+- **New code:**
+
+```python
+    q_up = mp.ceil(q * 10 ** 9) / 10 ** 9  # rounded up, so that the printed value is an upper bound
+    print(f"  at R = 5e11: log L/log R <= {mp.nstr(q_up, 10)} (<= 1.025732: {q <= M('1.025732')}), its 4th root = "
+          f"{mp.nstr(q ** M('0.25'), 10)} (<= 1.0064);  1.026^(1/4) = {mp.nstr(M('1.026') ** M('0.25'), 10)}")
+```
+
+- **Old output:** `  at R = 5e11: log L/log R <= 1.025731377 (<= 1.025731), its 4th root = 1.006371688 (<= 1.0064);  1.026^(1/4) = 1.006437569`
+- **New output:** `  at R = 5e11: log L/log R <= 1.025731378 (<= 1.025732: True), its 4th root = 1.006371688 (<= 1.0064);  1.026^(1/4) = 1.006437569`
+- **Rounding.** At R = 5·10¹¹ and L = 2R + 2√R, log L/log R = 1.0257313771842…. The old line printed this value rounded to the
+  nearest ten-digit number, 1.025731377, which lies below it, and then claimed the bound 1.025731, which is false. The new line
+  rounds the value up, so the printed 1.025731378 is an upper bound, and it tests the paper's constant 1.025732 in the code
+  instead of printing a fixed literal.
+- **Beyond audit 2's text,** which changes only the literal `(<= 1.025731)` to `(<= 1.025732)`: the upward rounding of the
+  ten-digit value and the computed test (`: True`). No other line of the output changes.
+- **The paper's digits.** §6.8 (line 959) uses log L ≤ log R + log 2 + 1.5·10⁻⁶ ≤ 1.025732 log R and 1.025732^{1/4} ≤ 1.0064.
+  Both hold: at R = 5·10¹¹ the middle quantity is 1.0257313804… log R, and 1.025732^{1/4} = 1.0063718…. Every other number that
+  the paper takes from `check_spiral.py` was compared with fresh values in 40-digit arithmetic, taking into account the direction
+  of each bound (a scratch script in /tmp, not saved): the 18 values at L = 10¹² in the text and the table after Lemma 6.3, and
+  47 bounds of Section 6, Theorem D and the proof of Corollary 1.1 (8.2·10¹⁸). None is wrong.
+
+## Optional suggestions adopted
+
+### 4. "balances" in §1.3 (audit 1, optional suggestion 1; audit 2, O1)
+- **Location:** `main.tex` line 174 → line 174 (end of the paragraph on Theorem D).
+- **Old:** `The value of $v$ balances the cost $6L/v$ of the flux argument against the cost $vgL^2/\pi$ of the pinning.`
+- **New:** `The value of $v$ makes the cost $6L/v$ of the flux argument and the cost $vgL^2/\pi$ of the pinning of the same order $\sqrt g\,L^{3/2}$.`
+- Audit 1's text; audit 2's text for the same point is not used (see the last section). The value of v is unchanged.
+
+### 5. The constants c, C in the proof of Corollary 1.1 (audit 1, optional suggestion 2)
+- **Location:** `main.tex` line 137 → line 137.
+- **Old:** `Finally, by the upper bound in \eqref{eq:nsv-distance} and Theorem~D, the ratio is at least $C^{-1}\exp\big(cR^{8/5}-26R^{3/2}(\log R)^{1/4}\big)$ for $R\ge R_1$.`
+- **New:** `Finally, by the upper bound in \eqref{eq:nsv-distance} and Theorem~D, with the constants $c,C$ of \eqref{eq:nsv-distance}, the ratio is at least $C^{-1}\exp\big(cR^{8/5}-26R^{3/2}(\log R)^{1/4}\big)$ for $R\ge R_1$.`
+- Audit 1's text.
+
+### 6. The sign of κ in Lemma 6.7 (audit 1, optional suggestion 3)
+- **Location:** `main.tex` line 814 → line 814.
+- **Old:** `Let $R_*=-1/\kappa(s_0)$, which is positive and at least $500$ by Lemma~\ref{lem:geometry}(b) and \textup{(C2)}, and let $c_*=p(s_0)-R_*n_0$ be the centre of the osculating circle, so that $z-c_*=(R_*+y)n_0$.`
+- **New:** `Let $R_*=-1/\kappa(s_0)$, which is positive and at least $500$ by Lemma~\ref{lem:geometry}(b) and its proof, and \textup{(C2)}, and let $c_*=p(s_0)-R_*n_0$ be the centre of the osculating circle, so that $z-c_*=(R_*+y)n_0$.`
+- Audit 1's text.
+
+### 7. The bound 14 in Lemma 6.9 (audit 1, optional suggestion 4; audit 2, O4)
+- **Location:** `main.tex` line 889 → line 889 (audit 2 cites it as line 888).
+- **Old:** `Grouping as before, now with $w_m\ge\frac32g-\frac32\ge14$ and $2m+1\le L+2w_m$, group $m$ contributes at most $e^{-\cD(r)}\mathsf T(w_m)$, where $\mathsf T(w)=(L+2w)(3L+2w+2)(w+2)^2e^{0.36w-w^2}$.`
+- **New:** `Grouping as before, now with $w_m\ge\frac32g-\frac32\ge13$ and $2m+1\le L+2w_m$, group $m$ contributes at most $e^{-\cD(r)}\mathsf T(w_m)$, where $\mathsf T(w)=(L+2w)(3L+2w+2)(w+2)^2e^{0.36w-w^2}$.`
+- Audit 1's remedy: 13 follows from (C1) directly (g ≥ 10 gives 13.5), and the proof uses only w_m ≥ 2. Audit 2's text, which
+  keeps 14 and adds "(as $g\ge10.5$)", is not used.
+
+### 8. The unreported experiments in Remark 6.12 (audit 1, optional suggestion 5)
+- **Location:** `main.tex` line 970 → line 970.
+- **Old:** `Numerical experiments and the limit of a straight crest indicate that the drift at a fixed distance from the end is then still negative, by an amount that does not depend on $L$, but we have not proved this.`
+- **New:** `The limit of a straight crest, and numerical experiments not reported here, suggest that the drift at a fixed distance from the end is then still negative, by an amount that does not depend on $L$, but we have not proved this.`
+- Audit 1's text.
+
+### 9. The standing assumption L ≥ 10¹² in Remark 6.12 (audit 2, O2)
+- **Location:** `main.tex` line 970 → line 970.
+- **Old:** `Indeed, choose $L_1(C)$ so that $C<\sigma_c$, $vC\le0.01$, $\kb C^3\le0.06$ and $v<0.3e^{-C^2/2}$ for $L\ge L_1(C)$, and take $s_0=C$ and $y=0$ in Lemma~\ref{lem:identity}, so that $R_*/(R_*+y)=1$.`
+- **New:** `Indeed, choose $L_1(C)\ge10^{12}$ so that $C<\sigma_c$, $vC\le0.01$, $\kb C^3\le0.06$ and $v<0.3e^{-C^2/2}$ for $L\ge L_1(C)$, and take $s_0=C$ and $y=0$ in Lemma~\ref{lem:identity}, so that $R_*/(R_*+y)=1$.`
+- Audit 2's text.
+
+### 10. The values 2.23 and 0.99 in Remark 6.13 (audit 1, optional suggestion 6; audit 2, O3)
+- **Location:** `main.tex` line 974 → line 974.
+- **Old:** `The factor $6$ in the exponent and the factor $\frac12$ in the length bound of Lemma~\ref{lem:tentacle} come from the crude bounds in (T3) and $\kappa_0\omega\le\frac12$; with the bounds of Theorem~\ref{thm:rs} the same argument would give about $2.23$ and $0.99$ instead.`
+- **New:** `The factor $6$ in the exponent and the factor $\frac12$ in the length bound of Lemma~\ref{lem:tentacle} come from the crude bounds in (T3) and $\kappa_0\omega\le\frac12$; with the bounds of Theorem~\ref{thm:rs} the same argument would give at most $2.23$ and at least $0.999$ instead.`
+- **Merged wording.** Audit 1 proposes "at most 2.23 and at least 0.99", audit 2 "about 2.23 and 0.999". The argument gives
+  2(1 + κ̄/2)/0.9 ≤ 2.2245 for the factor 6 and 1 − κ̄/2 ≥ 0.999 for the factor ½, so the new text takes "at most" and "at
+  least" from audit 1 and 0.999 from audit 2.
+
+## Suggestions not adopted
+- **Audit 2, O5** (a sentence after "See also the survey [NS10]." on the tail e^{−R(log R)^{3/2}} of the basin diameter, [NSV07,
+  Theorem 1.3]): it adds literature content rather than correcting or clarifying the text, and audit 2 finds nothing missing.
+- **Audit 2, O1, the remark on optimising v** (v = c(gL)^{−1/2} with c = √(6π)): it would change the construction and require
+  rechecking (C1)–(C13); audit 2 gives it for information only, and Remark 6.13 already says that the constants are not optimised.
+- **Audit 2's texts for O1 and O4:** the same two points are fixed with audit 1's wording (items 4 and 7).
+
+## STATUS.md (part "Version 2")
+- The status is now "Version 2, revision 1 — awaiting confirmation by both paper auditors", with the new md5s and the page count.
+- The Lemma 6.1 row of the results table is corrected (item 1). Where the part quotes or paraphrases the sentences changed in
+  items 4 and 8, or the value printed in item 3, the quotation is updated.
+- A new subsection "Version 2: audits and revision 1" summarises the verdicts and this revision.
+
+## Build
+- Four pdflatex passes at `nice -n 10`, each under `timeout 600`, in the fresh directory `/tmp/rev1/build`. Only `main.pdf` was
+  copied back; there are no auxiliary files in the paper directory.
+- The final log has no warnings, no undefined references or citations, no overfull or underfull boxes and no rerun request;
+  rerunfilecheck reports that `main.out` has not changed.
+- 23 pages, letter size, 609717 bytes. Section 6 still runs from p. 12 to p. 21. The paragraphs with the edits of items 1 and
+  8–10 reflow onto pp. 13 and 21, but every page ends where it did before, except pp. 12 and 20.
+- `pdfinfo`: the Title is the paper title and the Author is "Curated by Paata Ivanisvili"; Creator, Producer, Subject and Keywords
+  are empty, and there is no XMP stream. `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor` and the
+  acknowledgment line (line 1039, the only mention of software tools) are unchanged.
+- A scan of `main.tex`, `STATUS.md`, this file and `code/` for company and product names and for e-mail addresses finds only
+  the acknowledgment line of `main.tex`.
+
+## Code reruns
+Copies of the scripts in `/tmp/rev1/code`, run at `nice -n 10`, each under `timeout 600`, with at most 2 threads.
+- `check_spiral.py`: full run, 23.0 s. The output is identical to the committed one except line 88 (item 3), and it replaces
+  `code/check_spiral.txt`.
+- `check_constants.py`: full run, 1.1 s. The output is byte-identical to `code/check_constants.txt`.
+- `sim_flow.py 400000 400000`: 87 s. The committed run used 8·10⁶ curves and 8·10⁶ Palm samples, which do not fit into 600 s on
+  2 threads. All curves reached a sink, and the self-test error is 3.70e-10. The output is identical to audit 2's run with the
+  same arguments (`code_audit2_v2/sim_flow_400k.txt`) except the timing line, and it agrees with `code/sim_flow.txt` within
+  sampling error: E ℓ_0 = 0.78541 ± 0.00059 (π/4 = 0.78540), mean τ_0 = 0.50011 ± 0.00079 with KS p = 0.729 against Exp(2),
+  and no violation of Lemma 4.2(iv). The committed `code/sim_flow.txt` is kept.
+- `check_grid.py 100000` (committed run: 10⁶ samples): 92 s. The output is identical to audit 2's
+  `code_audit2_v2/check_grid_100k.txt`: the coarse radius is larger than the fine one in 0.178% of the samples (committed
+  0.188%), and the mean depth difference there is −0.353 (committed −0.352). The committed `code/check_grid.txt` is kept.
+
+## Files changed in revision 1
+`main.tex`, `main.pdf`, `code/check_spiral.py` (md5 3322f1d82d11d89efa7bf364ab9ec40c), `code/check_spiral.txt` (md5
+0e6c3cdcc603470080140c6b762ecfec), `code/sim_flow.py` (md5 44c654e42ac159b0b2f98ff3809358ac), `code/check_grid.py` (md5
+10bbd58318923b6673b1ffb05e73cd8b), `STATUS.md` (part "Version 2" only) and this file (this section appended). The other files of
+`code/` are unchanged. No git command that writes was used.

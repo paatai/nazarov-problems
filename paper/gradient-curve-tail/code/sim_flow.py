@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monte Carlo evidence for Section 6 of the paper (not used in any proof).
+"""Monte Carlo evidence for Section 7 of the paper (not used in any proof).
 
 f(z) = sum_k xi_k z^k / sqrt(k!) is the Gaussian entire function and
 U = log|f| - |z|^2/2.  For each sample we integrate the gradient curve of

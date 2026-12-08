@@ -219,8 +219,9 @@ def part_e():
     print(f"  lambda(L) > R on the grid: {ok};  max ratio on the grid = {mp.nstr(worst, 8)} (<= 25.44)")
     LL = 2 * R0 + 2 * mp.sqrt(R0)
     q = 1 + mp.log(2 * (1 + R0 ** M('-0.5'))) / mp.log(R0)
-    print(f"  at R = 5e11: log L/log R <= {mp.nstr(q, 10)} (<= 1.025731), its 4th root = {mp.nstr(q ** M('0.25'), 10)} (<= 1.0064);"
-          f"  1.026^(1/4) = {mp.nstr(M('1.026') ** M('0.25'), 10)}")
+    q_up = mp.ceil(q * 10 ** 9) / 10 ** 9  # rounded up, so that the printed value is an upper bound
+    print(f"  at R = 5e11: log L/log R <= {mp.nstr(q_up, 10)} (<= 1.025732: {q <= M('1.025732')}), its 4th root = "
+          f"{mp.nstr(q ** M('0.25'), 10)} (<= 1.0064);  1.026^(1/4) = {mp.nstr(M('1.026') ** M('0.25'), 10)}")
     print(f"  (L/(2R))^1.5 - 1 at R = 5e11: {mp.nstr((LL / (2 * R0)) ** M('1.5') - 1, 6)} (<= 2.2e-6)")
     lead = 4 * (6 + 1 / pi) * M('1.0064') * (1 + M('2.2e-6'))
     print(f"  4(6+1/pi) = {mp.nstr(4 * (6 + 1 / pi), 10)};  4(6+1/pi) 1.0064 (1+2.2e-6) = {mp.nstr(lead, 10)} (<= 25.436);"
