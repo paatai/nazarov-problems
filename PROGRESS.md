@@ -693,3 +693,4 @@
 - 2026-12-08 13:09 PT — lpp-weights (N211) constructor B: Lemma (M) and (M′) under a heavy lower tail by zigzag detour families; Question q:lower of the published paper answered positively (unaudited). Hostile audit B and blind reconstruction B launched.
 - 2026-12-08 13:12 PT — smooth-backward-uniqueness (N181) second pass: hostile audit B valid with fixes, blind B valid → VERIFIED: backward uniqueness for quasi-analytic Denjoy–Carleman nonlinearities (N181 stays partial, stronger). Paper version 2 next.
 - 2026-12-08 13:14 PT — barker-larman-planar blind reconstruction (level 1): first-variation kernel, equal rotation numbers and the intersection counts all valid. Hostile audit and phase 2 pending.
+- 2026-12-08 13:22 PT — boundary-doubling-cones (N099): paper drafted (13 pp.); two independent paper audits launched.
