@@ -153,3 +153,82 @@ $0=c_{d,s}\ell_\nu(G)e_d$, $c_{d,s}>0$. $\square$
 is where $s>d-1$ (integrability of $K(\cdot,u)$ on $\mathbb R^{d-1}$) is used. (2) A locally finite $\mu$ invariant under
 all translations parallel to $L=\mathbb R^{d-1}$ is of the form $m_{d-1}\otimes\nu$: for bounded Borel $B\subset\mathbb R$,
 $A\mapsto\mu(A\times B)$ is a translation-invariant Radon measure on $\mathbb R^{d-1}$, hence $\nu(B)m_{d-1}$.
+
+## 2. One-dimensional toolbox [proved]
+
+Standing assumption: $\nu$ locally finite on $\mathbb R$ with 1D restricted growth $\int(1+|t|)^{-1-\beta}d\nu<\infty$.
+
+### 2.1 The regularised field and field differences
+
+Call $t$ *admissible* if $\int_{0<|\tau-t|<1}|t-\tau|^{-\beta}d\nu(\tau)<\infty$. For admissible $t$ put
+$$W_\nu(t):=\int_{\tau\ne t}\big[k(t-\tau)-k(-\tau)\chi_{|\tau|>1}\big]d\nu(\tau)-\nu(\{t\})\,k(-t)\chi_{|t|>1}.$$
+The integral converges absolutely: near $t$ by admissibility; on bounded sets the remaining terms are bounded; for
+$|\tau|\ge2|t|+2$ the mean value theorem gives $|k(t-\tau)-k(-\tau)|\le\beta|t|(|\tau|/2)^{-1-\beta}$, integrable by restricted
+growth. For $R>1$, $J=(-R,R)$ and admissible $t\in J$ put
+$$W^{(J)}(t):=\int_{J\setminus\{t\}}k(t-\tau)d\nu(\tau)+\int_{J^c}[k(t-\tau)-k(-\tau)]d\nu(\tau).$$
+**Lemma 2.0.** $W^{(J)}(t)=W_\nu(t)+C_J$ with $C_J=\int_{J\cap\{|\tau|>1\}}k(-\tau)d\nu(\tau)$ (independent of $t$). Hence for
+admissible $p\ne q$,
+$$\Delta(p,q):=W_\nu(p)-W_\nu(q)=\int_{\tau\notin\{p,q\}}[k(p-\tau)-k(q-\tau)]d\nu(\tau)+\nu(\{q\})k(p-q)-\nu(\{p\})k(q-p).$$
+*Proof.* Split the integral defining $W_\nu(t)$ into $J\setminus\{t\}$ and $J^c$ (on $J^c$, $|\tau|\ge R>1$); the terms
+$-\int_{J\setminus\{t\},|\tau|>1}k(-\tau)d\nu-\nu(\{t\})k(-t)\chi_{|t|>1}$ add up to $-C_J$ (finite, $|k(-\tau)|\le1$ there). The
+formula for $\Delta$ follows by subtracting (all integrals absolutely convergent). $\square$
+
+(Without the atom term $-\nu(\{t\})k(-t)\chi_{|t|>1}$ the function would differ from $W^{(J)}$ by a $t$-dependent amount at
+atoms; this is why it is included.)
+
+### 2.2 Truncated-field formula
+
+**Lemma 2.1.** Let $g\in\operatorname{Lip}_0$, $\int g\,d\nu=0$, $R>1$ with $\operatorname{supp}g\subset(-R+1,R-1)$, $J=(-R,R)$. For
+$0<\varepsilon<1$, $t\in J$, let $W^{(J)}_\varepsilon(t):=\int_{\tau\in J,|t-\tau|>\varepsilon}k(t-\tau)d\nu(\tau)+\int_{J^c}[k(t-\tau)-k(-\tau)]d\nu(\tau)$.
+Then $\ell_\nu(g)=-\lim_{\varepsilon\to0}\int g\,W^{(J)}_\varepsilon\,d\nu$.
+
+*Proof.* By Lemma 1.1', $\ell_\nu(g)=I_J+\int_{J^c}k(g\nu)d\nu$, and by dominated convergence (majorant
+$\operatorname{Lip}(g)|t-\tau|^{1-\beta}$ on $J\times J$) $I_J=\lim_\varepsilon I_J^\varepsilon$, $I^\varepsilon_J$ the same integral over
+$|t-\tau|>\varepsilon$. For fixed $\varepsilon$ the two halves converge absolutely and the swap $t\leftrightarrow\tau$ gives
+$I_J^\varepsilon=-\int_Jg(t)\int_{J,|t-\tau|>\varepsilon}k(t-\tau)d\nu(\tau)d\nu(t)$. For $t\in\operatorname{supp}g$ and $\tau\in J^c$,
+$|k(t-\tau)-k(-\tau)|\le C_R|\tau|^{-1-\beta}$, so Fubini and $\int g\,d\nu=0$ give
+$-\int g(t)\int_{J^c}[k(t-\tau)-k(-\tau)]d\nu(\tau)d\nu(t)=-\int_{J^c}\int g(t)k(t-\tau)d\nu(t)d\nu(\tau)=\int_{J^c}k(g\nu)d\nu$.
+Adding: $-\int gW^{(J)}_\varepsilon d\nu=I^\varepsilon_J+\int_{J^c}k(g\nu)d\nu\to\ell_\nu(g)$. $\square$
+
+### 2.3 Pointwise criterion
+
+**Lemma 2.2.** Assume **(H1)**: $\iint_{I\times I,\,t\ne\tau}|t-\tau|^{-\beta}d\nu(t)d\nu(\tau)<\infty$ for every bounded interval $I$.
+Then $\nu$-a.e. $t$ is admissible, $W_\nu\in L^1_{\rm loc}(\nu)$, and $\ell_\nu(g)=-\int gW_\nu\,d\nu$ for every
+$g\in\operatorname{Lip}_0$ with $\int g\,d\nu=0$. Consequently $\nu$ is 1D-reflectionless iff $W_\nu$ is $\nu$-a.e. constant.
+
+*Proof.* Tonelli and (H1) give $\int_{I\setminus\{t\}}|t-\tau|^{-\beta}d\nu(\tau)<\infty$ for $\nu$-a.e. $t\in I$. With $J$ as in
+Lemma 2.1, for admissible $t\in\operatorname{supp}g$: $W^{(J)}_\varepsilon(t)\to W^{(J)}(t)$ and
+$|W^{(J)}_\varepsilon(t)|\le\int_{J\setminus\{t\}}|k(t-\tau)|d\nu(\tau)+C$, a $|g|\nu$-integrable majorant by (H1). Dominated
+convergence and Lemma 2.0: $\ell_\nu(g)=-\int gW^{(J)}d\nu=-\int g(W_\nu+C_J)d\nu=-\int gW_\nu d\nu$. The same majorant shows
+$W_\nu\in L^1_{\rm loc}(\nu)$. If $W_\nu=c$ $\nu$-a.e., $\ell_\nu(g)=-c\int g=0$. Conversely, if $\nu\ne0$ is reflectionless,
+take $e\in\operatorname{Lip}_0$ with $\int e\,d\nu=1$, $c=\int eW_\nu d\nu$; for $h\in\operatorname{Lip}_0$ apply the identity to
+$h-(\int h\,d\nu)e$ to get $\int h(W_\nu-c)d\nu=0$; the signed Radon measure $(W_\nu-c)\nu$ annihilates $\operatorname{Lip}_0$,
+hence $C_c$, hence vanishes. $\square$
+
+**Corollary 2.3 (discrete measures).** Let $\nu=\sum_{p\in S}w_p\delta_p$, $S$ locally finite, $w_p>0$, with 1D restricted
+growth. Then (H1) holds (finitely many pairs of distinct atoms in each $I\times I$), every point of $S$ is admissible, and
+$\nu$ is reflectionless iff $\Delta(p,q)=0$ for all $p,q\in S$ (the **equilibrium equations**).
+
+**Lemma 2.4 (symmetric sums).** If moreover $M_1:=\sup_x\nu([x,x+1])<\infty$, put $S_R(q)=\sum_{p\in S,\,0<|p-q|\le R}w_pk(q-p)$.
+Then $\Delta(p,q)=\lim_{R\to\infty}[S_R(p)-S_R(q)]$ for $p,q\in S$.
+
+*Proof.* $\Delta(p,q)=\sum_ra_r$ (absolutely convergent), $a_r=w_r[k(p-r)-k(q-r)]$ for $r\notin\{p,q\}$, $a_q=w_qk(p-q)$,
+$a_p=-w_pk(q-p)$. So $\Delta(p,q)=\lim_R\sum_{|r-p|\le R}a_r=\lim_R\big[S_R(p)-\sum_{|r-p|\le R,r\ne q}w_rk(q-r)\big]$, and the last
+sum differs from $S_R(q)$ by at most $\sum_{r\in[p-R,p+R]\triangle[q-R,q+R]}w_r|k(q-r)|\le2(|p-q|+1)M_1(R-|p-q|)^{-\beta}\to0$. $\square$
+
+### 2.4 Weak limits
+
+**Lemma 2.5.** Let $\nu_n\to\nu$ vaguely, with $\lim_{T\to\infty}\sup_n\int_{|t|>T}|t|^{-1-\beta}d\nu_n=0$. If all $\nu_n$ are
+1D-reflectionless, so is $\nu$.
+
+*Proof.* Assume $\nu\ne0$. Vague convergence gives $\sup_n\nu_n(I)<\infty$ for bounded $I$, and $\nu$ inherits restricted
+growth. Fix $g\in\operatorname{Lip}_0$ with $\int gd\nu=0$, $e\in\operatorname{Lip}_0$, $e\ge0$, $\int ed\nu=1$, and put
+$g_n=g-c_ne$, $c_n=\int gd\nu_n/\int ed\nu_n\to0$ (for large $n$). Fix $\psi\in\operatorname{Lip}_0$, $\psi\equiv1$ near
+$\operatorname{supp}g\cup\operatorname{supp}e$. Then $0=\ell_{\nu_n}(g_n)=B_{\nu_n}(g_n,\psi)+\int k(g_n\nu_n)(1-\psi)d\nu_n$.
+(a) $B_{\nu_n}(g_n,\psi)=\iint\Phi_nd\nu_nd\nu_n$, where $\Phi_n=k(t-\tau)H_{g_n,\psi}$, extended by $0$ on the diagonal, is
+**continuous** on $\mathbb R^2$ (it is $O(|t-\tau|^{1-\beta})$), supported in a fixed compact set, and $\Phi_n\to\Phi$
+uniformly. Since $\nu_n\times\nu_n\to\nu\times\nu$ vaguely (Stone–Weierstrass on products plus uniform mass bounds),
+$B_{\nu_n}(g_n,\psi)\to B_\nu(g,\psi)$. (In $\mathbb R^d$ this step needs uniform diffuseness; in 1D it is free because
+$1-\beta>0$.) (b) On $\operatorname{supp}(1-\psi)$ the functions $k(g_n\nu_n)$ are continuous, converge locally uniformly
+to $k(g\nu)$, and are bounded by $C(1+|t|)^{-1-\beta}$ uniformly in $n$; with the uniform tail bound and vague
+convergence on $\{|t|\le T\}$ this gives $\int k(g_n\nu_n)(1-\psi)d\nu_n\to\int k(g\nu)(1-\psi)d\nu$. So $\ell_\nu(g)=0$. $\square$
