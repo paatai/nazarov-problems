@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 11:34 PT (= 19:34 UTC; hour ~64 of 135).
+Last updated: 2026-12-08 11:38 PT (= 19:38 UTC; hour ~64 of 135). Checkpoint 11:30 PT: nothing stalled; 8 agents running.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -54,7 +54,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
   sup ⇔ L² (E). Hostile also VALID (with fixes) for Theorem M, P8–P10 and the cluster tools; blind B timed out (no file); relaunched at level 2: B2 VALID ⇒ P9 VERIFIED (21:11 PT); B1 VALID ⇒ Theorem M VERIFIED (21:17 PT). Paper written (22 pp.); paper audits running.
 - skeleton-topology (P037-Q6 / N068): VERIFIED partial (20:09 PT; hostile + blind): K connected, locally finite, faces = basins; isthmus = loop saddle;
   degree-1 vertex ⇒ loop saddle with zero-free bulb; bridge vertices of degree ≥ 4 unless an isthmus; soft realisation; any degree, monogons, all finite
-  patches of the three regular tilings occur. Question open. Paper (25 pp.): both audits PASS WITH MINOR REVISIONS; revised; re-reviews running.
+  patches of the three regular tilings occur. Question open. Paper (25 pp.): both audits PASS WITH MINOR REVISIONS; revised; re-reviews PASS → FINAL.
 - bernoulli-factory (P047-Q1 / N185): SOLVED (16:49 PT): HNP Conjecture 34 VERIFIED (all r ≥ 0; fair-coin reading). Paper FINAL (18:59 PT; 14 pp.).
 - zygmund-union (P005-Q3 / N132): VERIFIED partial (17:45 PT; hostile + blind): weak ⇔ strong; shifted case uniform in r and J translates;
   anchored unions incl. two lacunary sequences; k-arc sets uniformly in the spectra; essential spectrum; (S) ⇔ Lemma S ⇔ k-uniformity. Question open.
@@ -69,7 +69,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - respectable-interior (P045-Q1 / N152, interior of the respectable matrix functions in L^p; is diag(z̄, 0) interior?): constructor A claims a FULL
   answer NO (19:19 PT): weird functions are dense in L^p (Möbius concentration V_r of a weird W decouples from any fixed Φ), so the respectable set has
   empty interior and diag(z̄, 0) is not interior; BNP's relative claim holds with radius 1/2; L^∞-topology version open. Hostile: no fatal error,
-  new AFAWCT (20:05 PT); blind VALID ⇒ **N152 SOLVED (answer no)** (21:41 PT). Paper (16 pp.): both audits PASS WITH MINOR REVISIONS; reviser running.
+  new AFAWCT (20:05 PT); blind VALID ⇒ **N152 SOLVED (answer no)** (21:41 PT). Paper (16 pp.): both audits PASS WITH MINOR REVISIONS; revised → FINAL (respectable-interior).
 - green-potential (P011-Q3 / N006, necessity of the Green-potential conditions for the two-weight Hilbert transform): constructor A claims answer NO
   (20:22 PT): only (8.1) is necessary; (8.2), (8.3), M ≤ Cw, N ≤ Cv fail for smeared atoms (also with w, v > 0 a.e.); (8.4) fails for an a.c. version
   of the Lacey–Sawyer–Uriarte-Tuero Cantor pair (arc-supported weights; via the 2014 characterisation); open: (8.4) for a.e.-positive or doubling
@@ -79,7 +79,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   for μ(α) = 2 (golden ratio included) lim I_λ(α)/log²λ = 2/π³ and L_λ(W_α)/log²λ → 8/π³; the limit exists iff μ(α) = 2; hence ω = Ω = 2/π³ (N136);
   polygons with exponent-2 slopes. Hostile: no fatal error (20:44 PT); blind A VALID ⇒ VERIFIED (20:45 PT): triangle asymptotics, limit iff μ(α) = 2,
   **N136 SOLVED** (ω = Ω = 2/π³); blind B VALID ⇒ **N135 SOLVED** (20:53 PT): L_λ(W_α)/log²λ → 8/π³ for μ(α) = 2 (golden ratio). Corollary 5 (general
-  polygons) conditional on Theorem 2′ — now blind-checked by paper audit 2 (§7). Paper (20 pp.): both audits PASS WITH MINOR REVISIONS; reviser running.
+  polygons) conditional on Theorem 2′ — now blind-checked by paper audit 2 (§7). Paper (20 pp.): both audits PASS WITH MINOR REVISIONS; revised → FINAL (polygon-lebesgue).
 
 ## Ninth wave (launched 01:16 PT 2026-12-07; note-writer + constructor A each, ~3 h, incremental saving, ≤ 2 cores)
 - sparse-matrix-weights (P114-Q2 / N031, matrix-weighted bounds for positive sparse operators: α < 3/2?): constructor A (02:15 PT;
