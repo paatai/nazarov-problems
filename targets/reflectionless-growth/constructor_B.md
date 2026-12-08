@@ -4,7 +4,8 @@ Target (NOTE §2): µ ≠ 0 Λ-nice reflectionless for R^s, d ≥ 3, s ∈ (1,d�
 (P_a) (some power, all large R), (P'_a) (some power, along a sequence), (U) (uniform version).
 Mechanism of this file: Constructor A's cut-off virial identity (constructor_A.md, (7.1)) with a
 *selected* transition set (random/pigeonholed cut), plus an elementary "cut lemma" on radial
-cut energies of finite measures, valid for s < 2.
+cut energies of finite measures (valid for s < 2; Λ-nice versions for s ≥ 2), and (§8) a cut
+placed far out, at T = τρ, under a slow-mass-profile hypothesis.
 
 Status: complete draft, all claims audit pending. Section numbers below refer to this file unless
 "A" (= constructor_A.md) is said.
@@ -25,12 +26,16 @@ Status: complete draft, all claims audit pending. Section numbers below refer to
 | 7.2 | LAL at s = 2 with threshold η₂(D) ≍ (1+log₂(Λ/D))^{−1/2} | [proved] |
 | 7.3 | s = 2: µ(B̄(p,R)) ≥ M₀ exp(κ[√(B+ln(R/ρ₀)−ln(λΛ/D₀)) − √B]) for R ≥ ρ₀λΛ/D₀, i.e. growth ≥ exp(c√log R); no power | [proved] |
 | 7.4 | s > 2 cut lemma for Λ-nice ν with bound ≍ m^{s/(s−1)}Λ^{(s−2)/(s−1)}L^{−s/(s−1)} (sharp) | [proved] |
-| 7.5 | s > 2: LAL with threshold c₂(D/Λ)^{(s−2)/s} (improves A's Cor. 7.2), gives no growth | [proved]; growth [failed] |
-| 11 | Uniform Cut Energy Lemma (UCE) for reflectionless µ, s ≥ 2 ⇒ (P_a), (U) for all s ∈ (1,d−1) | missing lemma (open) |
+| 7.5 | s > 2: LAL with threshold c₂(D/Λ)^{(s−2)/s} (improves A's Cor. 7.2); by itself gives no growth | [proved]; growth [failed] |
+| 8.1 | Far-cut virial inequality under a slow mass profile (H_a), all s > 1 | [proved] |
+| 8.2 | **Dichotomy with fixed exponent a < a*(s) = min{(s−1)/2, 1/s}**: either µ(B̄(p,t)) ≥ (t/ρ)^aµ(B̄(p,ρ)) for some t ∈ [2ρ,λρ/2], or the density jumps in [λρ/2, λρΛ/D] | [proved] |
+| 8.3 | **(P'_a) for every a < a*(s); (P_b) and (U) for every s > 1**: b < (s−1)/(s+3) (s<2), b < 1/5 (s=2), b = a/q > 0 (s>2) | [proved] |
+| 11 | Theorem 8.2 for some a > s/2 (would give (Q_JN) along sequences) | open |
 
-For d = 3 the range s ∈ (1,2) is the whole range (1,d−1) of the question. The exponents are tiny
-(a₀(1.5) ≈ 1.5·10^{−4}, a₁(1.5) ≈ 6·10^{−5}, §5, §9) and far from JN's s/2 + ε. The case s ∈ [2,d−1) is
-not closed (§7, §11).
+Main result: Corollary 8.3, i.e. (P_a), (P'_a) and (U) for all d ≥ 3 and s ∈ (1,d−1). §§4–6 give
+the same for 1 < s < 2 with tiny exponents (a₀(1.5) ≈ 1.5·10^{−4}) via the Light Annulus Lemma; §8
+gives the exponents above (constants astronomically large but explicit). JN's s/2 + ε (Q_JN) and
+(Q_s) remain open (§8.4, §11).
 
 ## 1. Setting, conventions, the identity used
 
@@ -425,7 +430,9 @@ independently of how f decreases (sharp or smooth cut, any position). With σ �
 type (1.1), which exceeds the main term ρ^{1−s}M² when D(p,ρ) ≪ Λ even if the filament mass is ≤ ηM.
 For s < 2 the same computation gives ∫_w^L h^{1−s}dh ≈ L^{2−s}/(2−s) (long range dominates, L the
 filament length), i.e. a cost ≈ σ²L^{2−s}ρ = (σL)²L^{−s}ρ controlled by the filament mass: this is
-the mechanism behind Lemma 2.1.
+the mechanism behind Lemma 2.1. The far cut of §8 bypasses the obstruction: f then goes from ≍ T to
+0 at radius T = τρ, and under the slow profile (H_a) a filament near radius T has linear density
+σ ≲ τ^{a−1}M/ρ, so its cost ≍ σ^{s/(s−1)}Λ^{(s−2)/(s−1)}T ∝ τ^{(as−1)/(s−1)} decays when a < 1/s.
 
 ## 8. Far cut and slow profile: a power for every s > 1
 
@@ -444,6 +451,7 @@ Q_s := 13·2^{2s+1} + 13·2^{s+3} = 2^{2+s}(13·2^{s−1} + 26). For T > 0 and 0
                  (13056 + 12800 log₂(ΛT²/m')) m'² T^{−2}            (s = 2),
                  A'_s m'^{s/(s−1)} Λ^{(s−2)/(s−1)} T^{−s/(s−1)}       (s > 2).
 
+(For s < 2 the restriction m' ≤ ΛT^s is not needed.)
 Each is non-decreasing in m' ∈ (0, ΛT^s] (for s = 2: d/dm'[m'²(c₀ + c₁log₂(X/m'))] =
 m'(2c₀ + 2c₁log₂(X/m') − c₁/ln 2) > 0 for m' ≤ X, as 2·13056 > 12800/ln 2). By Lemmas 2.1, 7.1, 7.4
 (for s = 2: K ≤ 1 + log₂(ΛL²/m) when m ≤ ΛL², as ⌈x⌉ ≤ x + 1, so A₂ ≤ 13056 + 12800 log₂(ΛL²/m)),
@@ -589,6 +597,9 @@ the flat exponent.
   and with the sharpness Remark 2(b). For s = 2 the normalised median of chains grows like log N
   (2.68, 4.06, 5.45, 6.84 for N = 16, 64, 256, 1024; increments ≈ ln 4); for s = 2.5 like N^{1/2}
   (7.6, 18.0, 38.9, 80.7), consistent with Lemma 7.1, Remark 2(c) and Lemma 7.4's sharpness.
+* code_B/farcut_constants.py (output farcut_constants.out): τ, λ and the exponents of §8, and a
+  check of the identity (13·2^{s−1}+26)2^{2+s} = Q_s. Examples: s = 1.5, a = 0.2: log₁₀τ ≈ 68,
+  log₁₀λ ≈ 153, b ≈ 0.087; s = 1.95, a = 0.45: log₁₀τ ≈ 211, b ≈ 0.18; s = 3: best b ≈ 0.010.
 
 ## 10. Routes tried that fail or were not needed
 
@@ -599,10 +610,10 @@ pairs see Φ'' < 0, near the outer end of the transition Φ'/r → 0 while Φ'' 
 filament computation of §7.4 shows the total radial cost is independent of the profile. Also a
 gradient field must be mean-zero, which requires the centre to be a critical point of
 p ↦ ∫(Φ(|x−p|) − Φ(∞))dµ, not available near a prescribed point. Not pursued.
-10.2 [not needed for s < 2] Multiscale/stopping-time treatment of dense light pieces (idea 3):
-for s < 2 the cut lemma makes it unnecessary; for s ≥ 2 the dense pieces that matter are radial
-filaments, which are heavy around their own points (1-dimensional growth), so LAL at their scale
-says nothing about them; a successful induction would need a statement about filaments (§11).
+10.2 [not needed] Multiscale/stopping-time treatment of dense light pieces (idea 3): for s < 2
+the cut lemma makes it unnecessary; for s ≥ 2 the relevant dense pieces are radial filaments, which
+are heavy around their own points, so LAL at their scale says nothing about them. The far cut of
+§8 makes it unnecessary for every s > 1 (the multiscale information enters through (H_a) instead).
 10.3 [failed] Averaging the cut uniformly over [T₁,T₂] (idea 1 literally). This equals the fixed
 smooth profile with transition [T₁,T₂] and bounds the sharp-cut term by (T₂/L)×(energy of the
 transition region), which reproduces A's obstruction (threshold ≍ (D/Λ)^{(s−1)/(s+1)}). The gain

@@ -351,3 +351,79 @@ rounding). Outputs are in the `*_output.txt` files of the same directory.
   Lemma 6.1 gives a bounded term R(r) plus that sum, as §1.4 correctly says (optional O4).
 - The abstract's rational case says "d_a+d_b<1" while Proposition 3.2 has ≤ 1; both are true, no change needed.
 
+## Re-review of revision 1
+**Verdict: PASS.** Re-reviewed 2026-12-08, about 15:58 UTC. Sections 0–7 above are unchanged; before this section was
+appended, the report had md5 b16a657429f0068a8ac7c1d6976cced6, the value recorded in `REVISIONS.md`.
+
+- Files reviewed:
+  - Audited draft: the copy in commit 86a49a7. `git show` gives `main.tex` md5 28eb6ace73920c8d8b934be1f24f0318.
+  - Revision 1: `main.tex` md5 798c03a416d40d40a05c5cda0304e672 (699 lines) and `main.pdf` md5
+    8d8248f7ee2871610428f4fa04581902, 15 pp. Both values were recomputed from the files.
+
+### 1. The three fixes are applied exactly
+- `git diff 86a49a7 -- paper/packing-cantor-sums/main.tex` has 5 insertions and 2 deletions. Only three places change:
+  - line 132, the second paragraph of §1.5;
+  - line 645, in Appendix A;
+  - lines 690–692, the new entry [So23].
+- Revision 1 is byte-identical to my own test copy of revision 0, except at line 645. That copy is `/tmp/aud2_pcs/fixtest`,
+  the one whose build §0 reports, and it applies Fixes 1, 2, 3(a), 3(b) and 3(c) by exact single-occurrence replacement.
+  So each of my texts is in the paper character for character and at the place I specified:
+  - Fix 1: the sentence on [PSo, Theorem 1.1(a)] follows "In Theorem~\ref{thm:A} the parameter is the contraction ratio
+    $b$ instead." It ends "Theorem~\ref{thm:A} is the analogue of this statement for packing measure."
+  - Fix 2: "for almost every $\lambda>0$ and every pair with $d_a+d_b<1$ (Remark~\ref{rem:lambda})".
+  - Fix 3(a): the sentence on the contraction-ratio results of [PSS], with the {0,1,3} example and
+    `\cite[\S\S4.1, 5]{So23}`, follows "… positive and finite packing measure in its dimension."
+  - Fix 3(b): the claim "The one step that we did not find in those papers …" is gone. It is replaced by "As in the
+    families of \cite{PSS} just mentioned, the exponent $s(b)=d_a+d_b$ varies with the parameter; here this is handled by
+    …".
+  - Fix 3(c): the entry [So23] sits between [PSo] and [TT].
+- The bibliographic data of [So23] were checked again on Crossref (doi:10.3390/mca28030065):
+  - title "Notes on the Transversality Method for Iterated Function Systems—A Survey", sole author Boris Solomyak;
+  - Mathematical and Computational Applications, volume 28, issue 3, article 65, published 2023-05-04;
+  - the survey's own header reads "Math. Comput. Appl. 2023, 28, 65".
+  The entry agrees, with its title in sentence case like the other entries. As the inserted sentence says, §4.1 of the
+  survey has the {0,1,3} result of Peres, Simon and Solomyak, and §5 has their result on transversal families.
+- The rendered PDF shows the [So23] entry correctly and contains no "??".
+
+### 2. The Appendix A change introduces no error
+- The sentence changed from "For the four irrational pairs with $s<0.8$" to "For the first four pairs of
+  Table~\ref{tab:corr}, which are irrational with $s<0.8$". It renders as "Table 1".
+- Rows 1–4 of Table 1 are (0.05,0.07), (0.1,0.13), (0.1,0.2) and (0.15,0.2):
+  - Their values of s are 0.4920, 0.6408, 0.7317 and 0.7960, all below 0.8 (recomputed).
+  - For each pair, θ = log b/log a is irrational. A relation a^p = b^q with integers p, q > 0 is impossible by unique
+    factorization; for example, 0.13^q = 0.1^p would force 13^q = 10^{2q−p}.
+  - Their ranges are [0.5599,0.9579], [0.6417,1.1202], [0.7912,1.1842] and [0.9052,1.2505], so "the values stay in a
+    bounded range" is unchanged in content.
+- The new wording is more precise than the old one. Row 6, (0.01,0.1001), is also irrational with s = 0.4517 < 0.8, and
+  the same paragraph treats it separately.
+- The §7 sentence "between 0.55 and 1.26 for four irrational pairs with s<0.8" says "four", not "the four". It remains
+  accurate.
+
+### 3. Nothing else changed
+- The diff has no other hunks. Line 132 is prose of §1.5 and line 645 is prose of Appendix A.
+- No statement, proof, constant, display or label changed.
+- Lines 1–60 are unchanged: preamble, metadata, the author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`
+  and the abstract. The acknowledgment line and §§2–7 are also unchanged.
+- Apart from the required acknowledgment line (line 659), `main.tex` writes no company or product name. `REVISIONS.md`
+  and `STATUS.md` write none.
+
+### 4. Build from a fresh /tmp copy (`/tmp/aud2_pcs/rev1build`)
+- Four pdflatex passes, each with exit code 0. The log has no warnings, no undefined references and no over- or underfull
+  boxes.
+- The PDF has 15 pp. Its Title is unchanged, its Author is "Curated by Paata Ivanisvili", and Creator and Producer are
+  empty.
+- The `pdftotext` output is identical to that of the committed `main.pdf`.
+- A rebuild with `SOURCE_DATE_EPOCH=1796745015` and `FORCE_SOURCE_DATE=1` reproduces md5
+  8d8248f7ee2871610428f4fa04581902 exactly. That epoch is 2026-12-08 15:50:15 UTC, the CreationDate of the PDF.
+- With `\fixedpairfalse`, the build takes four clean passes and gives 11 pp.
+
+### 5. md5 values in STATUS.md
+- `STATUS.md` records the revision 1 values in its file list (lines 40–41) and in its Status section: `main.tex`
+  798c03a416d40d40a05c5cda0304e672 (699 lines), `main.pdf` 8d8248f7ee2871610428f4fa04581902, 15 pp. These match the
+  files. `REVISIONS.md` records the same values.
+- Both files record the revision 0 values correctly: 28eb6ace73920c8d8b934be1f24f0318, 6a02727ace0f07527c1ceabfdb3d13c8,
+  14 pp.
+- The bibliography count in `STATUS.md` is updated to eleven items.
+
+My optional suggestions O1–O4 were not applied, as `REVISIONS.md` says. None of them is required.
+

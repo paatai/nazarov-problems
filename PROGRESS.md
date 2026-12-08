@@ -626,3 +626,4 @@
 - 2026-12-08 07:47 PT — flotation-homothety hostile audit: no gap; the rigidity theorem (C² limits with D → 1/2 are ellipses) valid and new as far as we can tell; minor fixes.
 - 2026-12-08 07:48 PT — flotation-homothety (N123): blind reconstruction — all six claims valid. VERIFIED → N123 partial: C² limits of symmetric flotation homotheties with D → 1/2 are ellipses.
 - 2026-12-08 07:53 PT — saw-maximal-paths (N210): blind reconstruction D — constructor B's results valid. VERIFIED → N210 partial: at least 2^{c√n/ln n} maximal self-avoiding walks for laws with dominant top value in d = 2, plus the verified reduction and obstructions.
+- 2026-12-08 07:59 PT — reflectionless-growth constructor B: Light Annulus Lemma for 1 < s < 2 and a power lower bound µ(B(0,R)) ≥ cR^b for every s > 1 (exponents below s/2), unaudited; hostile audit and two blind reconstructions launched.

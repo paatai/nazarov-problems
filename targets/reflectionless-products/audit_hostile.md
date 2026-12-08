@@ -186,8 +186,10 @@ periodic **negative-Riesz gas** ("Riesz $s=-a\in(-1,0)$", the regime studied in 
 Periodise: $g_N(x)=g(x)+\sum_{m\ge1}[g(x+mN)+g(x-mN)-2g(mN)]$. It is even, continuous on $\mathbb R$, and
 $g_N''(x)=\sum_ng''(x+nN)=a(1-a)\sum_n|x+nN|^{a-2}>0$ on $(0,N)$, with $g_N'(0+)=-\infty$. For $N$-periodic weights $w_i>0$ and
 positions in the chamber $\mathcal C=\{p_0<\dots<p_{N-1}<p_0+N\}$ put $E(p)=\sum_{0\le j<i\le N-1}w_iw_jg_N(p_i-p_j)$. Then:
-1. $\partial_{p_i}E=-(1-\beta)w_iF(p_i)$, where $F(p_i)=\sum_jw_j\Phi_N(p_i-p_j)=\lim_RS_R(p_i)$ is the symmetric periodic
-   field. Since $\sum_iw_iF(p_i)=0$ ($\Phi_N$ odd), "$F(p_i)$ independent of $i$" is equivalent to "$F\equiv0$". So
+1. $g_N'=-(1-\beta)\Phi^{[N]}$ with $\Phi^{[N]}(x)=\sum_nk(x+nN)$ (symmetric summation)
+   $=N^{-\beta}[\zeta(\beta,\frac xN)-\zeta(\beta,1-\frac xN)]$ on $(0,N)$. Hence $\partial_{p_i}E=-(1-\beta)w_iF(p_i)$, where
+   $F(p_i)=\sum_{j\ne i}w_j\Phi^{[N]}(p_i-p_j)=\lim_RS_R(p_i)$ is the symmetric periodic field; the self-images contribute
+   $\sum_{n\ne0}k(nN)=0$. Since $\sum_iw_iF(p_i)=0$ ($\Phi^{[N]}$ odd), "$F(p_i)$ independent of $i$" is equivalent to "$F\equiv0$". So
    reflectionless $\iff\nabla E=0$ (Corollary 2.3 and Lemma 2.4).
 2. $E$ is strictly convex on $\mathcal C$ modulo translations: the Hessian is $\sum_{i>j}w_iw_jg_N''(p_i-p_j)(e_i-e_j)(e_i-e_j)^{T}$, a
    weighted Laplacian of the complete graph with kernel $\mathbb R\mathbf 1$.
@@ -198,10 +200,14 @@ Hence **for every $N$ and every positive $N$-periodic weight sequence there is, 
 reflectionless $N$-periodic configuration**. It depends real-analytically on $w$ (the Hessian is nondegenerate on
 $\{p_0=0\}$). The set $Z$ of Theorem 3.4 is therefore globally a graph over the weights, of dimension $N+1$, and not
 only near $(0,0)$. Theorem 3.3 is the case $w=(a,b,b)$: uniqueness forces the symmetric configuration, and $a/b$ sweeps
-$(0,\infty)$ as $\delta$ runs over $(-\frac14,\frac12)$. Numerical check (`code_hostile/check_global_convexity.py`):
-weights $(1,10,0.1)$, $(1,5,0.2,2)$ and $(3,0.05,1,7,0.5,1)$ at $\beta=0.3,0.8$. Newton from 4 random chambers converges
-to the same configuration (spread $\le7\cdot10^{-13}$), the residual is $\le3\cdot10^{-12}$, the Hurwitz-kernel field is
-$\le3\cdot10^{-10}$ at every atom (so the common value is $0$, as item 1 predicts), and the gaps range from $0.20$ to $1.86$.
+$(0,\infty)$ as $\delta$ runs over $(-\frac14,\frac12)$. (At $\delta=-\frac14$ the $b$-atoms form the lattice $\frac34+\frac32\mathbb Z$, so
+$A_2=0$; as $\delta\to\frac12$, $A_1\to0^+$ and $A_2\to-\infty$.) The reflection $t\mapsto-t$ maps a $(a,b,b)$ configuration to
+another one, and uniqueness gives the symmetry that the constructor imposes. Numerical check
+(`code_hostile/check_global_convexity.py`): weights $(1,10,0.1)$, $(1,5,0.2,2)$ and $(3,0.05,1,7,0.5,1)$ at $\beta=0.3,0.8$.
+Newton from 4 random chambers converges to the same configuration (spread $\le7\cdot10^{-13}$), the residual is
+$\le3.2\cdot10^{-12}$, the Hurwitz-kernel field is $\le2.5\cdot10^{-10}$ at every atom (so the common value is $0$, as item 1
+predicts), and the gaps range from $0.20$ to $1.86$, i.e. far from the lattice. The equal-weight case of this convexity
+argument is classical (§9): Ventevogel 1978, and Sandier–Serfaty 2015, Prop. 2.3.
 Recommendation: replace or supplement the local proof of Theorem 3.4 by this global statement. It is shorter,
 global, and makes the "no finite list" statement concrete: the $N$-periodic reflectionless configurations are in
 bijection with (positive $N$-periodic weights)×(translations).
@@ -209,12 +215,13 @@ bijection with (positive $N$-periodic weights)×(translations).
 ## 4. Rigidity for finite measures (constructor_A §4)
 
 ### Proposition 4.1 — VALID (novelty: essentially known, see §9)
-* Step 0: the integrand of $\tilde\ell(h)$ is bounded by $\frac12\max(\operatorname{Lip}h,2\|h\|_\infty)$; $\nu$ is finite. The split
+* Step 0: $|k(t-\tau)[h(\tau)-h(t)]|\le\max(\operatorname{Lip}h,2\|h\|_\infty)$, and $\nu$ is finite. The split
   of $\mathbb R^2$ reproduces Lemma 1.1′, and the mixed pieces add up to $\int_{J^c}k(g\nu)d\nu$. Correct.
 * Step 1: a linear functional vanishing on $\{\int g\,d\nu=0\}$ is a multiple of $h\mapsto\int h\,d\nu$. Correct.
-* Step 2: the integrand of $\tilde\ell(\varphi_R)$ is bounded by $1$ and tends to $0$ pointwise; dominated convergence
-  ($\nu\times\nu$ finite) gives $\gamma\nu(\mathbb R)=0$. Correct.
-* Step 3: $\operatorname{Lip}(t\varphi_R)\le3$. Majorant $\frac32(|t|^{1-\beta}+|\tau|^{1-\beta})$, integrable exactly by the hypothesis
+* Step 2: the integrand of $\tilde\ell(\varphi_R)$ is bounded by $2$ and tends to $0$ pointwise; dominated convergence
+  ($\nu\times\nu$ finite) gives $\gamma\nu(\mathbb R)=0$. Correct. (Cosmetic: it is even uniformly $\le R^{-\beta}$, since
+  $|\varphi_R(\tau)-\varphi_R(t)|\le\min(|t-\tau|/R,1)$.)
+* Step 3: $\operatorname{Lip}(t\varphi_R)\le3$. Majorant $3(|t|^{1-\beta}+|\tau|^{1-\beta})$, integrable exactly by the hypothesis
   $\int|t|^{1-\beta}d\nu<\infty$ and finiteness ($|a+b|^{1-\beta}\le|a|^{1-\beta}+|b|^{1-\beta}$). Pointwise limit
   $k(t-\tau)(\tau-t)=-|t-\tau|^{1-\beta}$. Dominated convergence gives $\iint_{t\ne\tau}|t-\tau|^{1-\beta}d\nu\,d\nu=0$, so $\nu\times\nu$
   is carried by the diagonal and $\nu(\mathbb R)^2=\sum_p\nu(\{p\})^2$ gives a single atom. Correct (if $\nu$ has no atoms
@@ -239,7 +246,8 @@ bijection with (positive $N$-periodic weights)×(translations).
   $(t,\infty)$ are checked; the second needs $\lambda<\beta-1$. Strict monotonicity of $a\mapsto B(a,1-\beta)$ gives uniqueness.
   Numerically $V(1.7)=10^{-4}$–$10^{-10}$ (quadrature-limited) at $\lambda=\frac\beta2-1$, and of opposite signs, size
   $O(1)$, at $\lambda\pm0.05$, for $\beta=0.3,0.5,0.8$.
-* (b) Checked: $W^{(J)}_\varepsilon=C'_J-E_\varepsilon$ on $(0,R-1)$; scaling exponent $2+2\lambda-\beta=0$; the bounds on $e(x)$ on $(0,1)$,
+* (b) Checked: $W^{(J)}=V-\int_{J^c}k(-\tau)d\nu=C'_J$ on $(0,R)$ (absolutely convergent since $\lambda<\beta-1$), and
+  $W^{(J)}_\varepsilon=C'_J-E_\varepsilon$ on $\operatorname{supp}g\cap(0,\infty)$; scaling exponent $2+2\lambda-\beta=0$; the bounds on $e(x)$ on $(0,1)$,
   $[1,2]$ and $[2,\infty)$; integrability of $e(x)x^\lambda$ (near $0$, $\lambda>-1$; at $\infty$, $x^{2\lambda-1}$ with $2\lambda-1=\beta-3$).
   Closed form: the antisymmetric part over $\{x,y>\delta\}$ is absolutely convergent and vanishes; $1-\beta+2\lambda=-1$;
   $-\partial_aB=B[\psi(a+b)-\psi(a)]$; $\psi(1-z)-\psi(z)=\pi\cot\pi z$. Correct.
@@ -277,8 +285,9 @@ face $W(l+)=c$ and at the atom $W(\frac12-)=-\infty$, as Lemma 6.1 requires.
   $\Gamma(1+\sigma)|\Gamma(-\sigma)|=\Gamma(1+\sigma)\Gamma(1-\sigma)/\sigma=\pi/\sin\pi\sigma$ is correct.
 * Numerics (`code_hostile/check_lemma64_precise.py`, singularity-removing substitution): $\max|F(x)-C_\beta x|\le3\cdot10^{-30}$
   for $\beta\in\{0.2,0.5,0.8,0.95\}$ and $10^{-24}$ for $\beta=0.99$, at five points of $(-1,1)$. The Getoor constant
-  $\int(\rho(y)-\rho(v))|y-v|^{-1-\beta}dv=\pi/\sin(\pi\beta/2)$ holds to $3\cdot10^{-17}$ at $\beta=0.5$ and to $10^{-9}$ at $\beta=0.8$; the
-  error near $\beta\to1$ is quadrature-limited.
+  $\int(\rho(y)-\rho(v))|y-v|^{-1-\beta}dv=\pi/\sin(\pi\beta/2)$ holds at $y=0.3,-0.7$ to $3\cdot10^{-17}$ ($\beta=0.5$), $10^{-9}$ ($\beta=0.8$)
+  and $1.4\cdot10^{-6}$ ($\beta=0.2$), and to $10^{-4}$–$10^{-3}$ for $\beta\ge0.95$. These errors are quadrature-limited, because
+  the second-difference integrand is singular at $v=\pm1$; the direct check of $F$ is the sharp one.
 * Citation check. R. K. Getoor, *First passage times for symmetric stable processes in space*, Trans. Amer. Math. Soc.
   101 (1961), 75–90, DOI 10.1090/S0002-9947-1961-0137148-5. The paper proves
   $E_x\tau=K(\alpha,N)(r^2-|x|^2)^{\alpha/2}$ for the ball, for $0<\alpha<2$ (its formula (A), §5; in $N=1$, $0<\alpha<1$ it was
@@ -290,8 +299,8 @@ face $W(l+)=c$ and at the atom $W(\frac12-)=-\infty$, as Lemma 6.1 requires.
   record the normalisation of the stable process (characteristic exponent $|\xi|^\alpha$) to make the constant traceable.
 
 ### Proposition 6.3 — VALID WITH FIXES (one remark, F6)
-* $\Phi_N\to\Phi$ uniformly on $(0,1)$ at rate $N^{-\beta}$ (the pairing tail plus the single term $(N+x)^{-\beta}$). It is also
-  locally uniform on bounded sets minus $\mathbb Z$, which is what the convolution step uses. $\Phi\in L^1(\mathbb T)$.
+* $\Phi_N\to\Phi$ uniformly on $(0,1)$ at rate $N^{-\beta}$: pairing $\pm n$ leaves the tail $\sum_{n>N}O(n^{-1-\beta})$. Here $\Phi_N$ is
+  the constructor's partial sum $\sum_{|n|\le N}k(x+n)$, not the $N$-periodic kernel $\Phi^{[N]}$ of §3. $\Phi\in L^1(\mathbb T)$.
   Fubini at admissible non-atoms. $F=\Phi*\nu_0$ is Lebesgue-a.e. constant, so $\hat\Phi(m)\hat\nu_0(m)=0$. Correct.
 * $\hat\Phi(m)=-2i\operatorname{sign}(m)\Gamma(1-\beta)\cos(\pi\beta/2)(2\pi|m|)^{\beta-1}$ is checked numerically to 10 digits ($\beta=0.3,0.7$,
   $m=1,2,5$). The improper integral converges as $A,B\to\infty$ independently, so the limit along $[-N,N+1]$ is legitimate.

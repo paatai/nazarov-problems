@@ -41,3 +41,15 @@ relative error O(ρ₁/ρ₂)), Corollary 6.1 (an empty annulus of ratio Γ forc
 nonzero reflectionless measure), Proposition 7.1 and Corollaries 7.2–7.3 (with F3, F4; S1 as a flagged remark), Theorem 8.1 as an implication from LAL (with F5:
 exponent a₀ ≤ 1/2), Lemmas 2.1 (routine), 2.2 (known), 3.1 (routine). No power lower bound: Question 10.4 remains open. **N055 PARTIAL (modest).**
 
+## Constructor B (bc-c29513f1…, `constructor_B.md`, finished 2026-12-08 07:57 PT) — claims under audit
+First power lower bound claimed: Lemma 2.1 (cut lemma, s ∈ (0,2), no density assumption); Theorem 4.1 (Light Annulus Lemma for 1 < s < 2, constants depending
+only on s); Lemma 6.1, Theorem 6.2, Corollary 6.3 ((P_{a₁}) and (U) for 1 < s < 2); §7 (Λ-nice cut lemmas at s = 2 (logarithm) and s > 2 (filament exponent),
+sharp); Proposition 8.1, Theorem 8.2, **Corollary 8.3: for every s > 1, (P′_a) for every a < min{(s−1)/2, 1/s}, and (P_b), (U) with b < (s−1)/(s+3) (s < 2),
+b < 1/5 (s = 2), explicit b(s) > 0 (s > 2)**. Exponents stay below s/2 (Question 10.4 itself open); constants astronomical but finite.
+
+## Launched (2026-12-08 07:59 PT)
+- Hostile audit B (all of constructor B + literature): bc-29492ae1… → `audit_hostile_B.md`.
+- Blind reconstruction B1, level 1 (J1 = cut lemma, J2 = LAL for 1 < s < 2, J3 = growth for all large R, 1 < s < 2): bc-bc39f16d… → `blind_reconstruction_B1.md`.
+- Blind reconstruction B2, level 1 (K1 = Λ-nice cut lemmas s ≥ 2, K2 = fixed-exponent dichotomy, K3 = power growth for every s > 1): bc-a8a119e7… →
+  `blind_reconstruction_B2.md`.
+
