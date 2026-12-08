@@ -155,6 +155,14 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Junk–Lacoin 2025). New AFAWCT: Theorem D (upper bound), infinite-horizon Theorem A. Open: densities, rest of weak disorder. Paper FINAL
   (10:59 PT; 16 pp.; both re-reviews PASS).
 
+## Fourteenth wave (launched 16:02 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
+- wat-conjecture (P044-Q1 / N166 + W001-Q10 / N228, the WAT conjecture of Nazarov–Shapiro; k = 0 is Shapiro's question): new classes or a
+  counterexample (φ(0) ≠ 0, m{|φ| = 1} > 0) (bc-f660713c…).
+- tsirelson-moderate (P067-Q7 / N077, moderate deviations of smooth linear statistics of GEF zeros under t/r → 0): cumulant bounds via the chaos
+  expansion, or an improvement of the log² r condition (bc-9240650c…).
+- hinf-large (P014-Q2 / N140, is H^∞ large in H²?): analytic truncation in Bang's functional, special Bessel systems or weaker conclusions
+  (bc-42549e28…).
+
 ## Thirteenth wave (launched 14:08 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h; plus one follow-up constructor B)
 - riesz-max-principle (P118-Q1 / N047, maximum principle for s-Riesz transforms, 1 ≤ s < d − 1): constructor A (15:58 PT; unaudited): not refuted;
   sharp planar constant ρ_m(s); C*(d,s) ≥ ρ_m(s) → ∞ as s ↑ m (every integer m ≤ d−1; EN18 constant unbounded near s = 1); C*(d,s) ≥ (1+ρ_m²)^{1/2}
@@ -230,7 +238,7 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
-2. More targets from the untargeted medium-tractability list as capacity allows (seventh wave: N006, N022, N135, N152; eighth wave: N036, N209, N137, N233; ninth wave: N031, N163, N004, N105; tenth wave: N032, N104, N223, N170; eleventh wave: N069, N078, N121, N216; twelfth wave: N147, N165, N107, N162; thirteenth wave: N047, N080, N083 (+ N069 constructor B); remaining e.g. N140, N084, N089).
+2. More targets from the untargeted medium-tractability list as capacity allows (seventh wave: N006, N022, N135, N152; eighth wave: N036, N209, N137, N233; ninth wave: N031, N163, N004, N105; tenth wave: N032, N104, N223, N170; eleventh wave: N069, N078, N121, N216; twelfth wave: N147, N165, N107, N162; thirteenth wave: N047, N080, N083 (+ N069 constructor B); fourteenth wave: N166 + N228, N077, N140; remaining e.g. N084, N133, N134).
 3. Cleanup pass of `problems/REVIEW_NOTES.md`: DONE (41 items; report `problems/CLEANUP_REPORT.md`; the 3 proposed yaml changes applied after
    checking the evidence; reported inconsistencies fixed). Remaining: rebuild all PDFs before the final report.
 4. Final (from ~Dec 8 morning): REPORT.md (problems checked, confirmed open, proved, failed), combined paper.pdf of all final papers

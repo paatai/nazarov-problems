@@ -1,6 +1,7 @@
 # AUDIT_paper_2 — paper/sqg-gradient-growth (independent paper audit 2 of 2)
 
-STATUS: DRAFT OF FINAL REPORT (started 2026-12-07 23:23 UTC; interim save 4 at 23:53 UTC; one numerical rerun pending).
+STATUS: DRAFT OF FINAL REPORT (started 2026-12-07 23:23 UTC; interim save 5 at 00:04 UTC on 2026-12-08; one numerical rerun
+pending).
 Audited version: `main.tex` md5 c5b944eee0203f953c19267737d83d73 (699 lines), `main.pdf` md5 10444337a0450e98798eaaa8461a8941
 (15 pp.); both unchanged during the audit.
 
@@ -91,7 +92,8 @@ G_𝕋(M) ≥ K. a > 0 because a solution with constant datum is global. VALID. 
 3. Prop. 3.4 explicit bounds 8M/R, 6M/R², 8M/R + 16/(√3R²): VALID (ρ = R/4 kills the first two parts of (2.2); the operator norm
    is at most the Frobenius norm 2·4M/R; |∂_k|z|⁻³| ≤ 3|z|⁻⁴; boundary terms vanish).
 4. Remark 3.3(c), M₁(f): VALID. ½osc θ_0 = M; (ξ,ξ) is a maximum point of |∇θ_0|; rate (M/osc f)(−Λf(ξ)) − (Λf)′(ξ)/f′(ξ); (G3)
-   handles ‖θ_0‖_∞ > M.
+   handles ‖θ_0‖_∞ > M. For f = sin x + c cos 2x, closed form (s = sin ξ = (1 − √(1 + 128c²))/(16c), osc f = 1 + 2c + 1/(8c) for
+   c ≥ ¼): M₁ = osc f·(1 − 8cs)/((1 − 4cs)(−s − 2c(1 − 2s²))); minimum 10.58239 at c = 0.28887, M₁(¼) = 32/3, as stated.
 5. Remark 4.4: VALID (for m′ > 32/3 take M ∈ (32/3, m′]).
 6. C₀ = (27/4)√(6/π) = 9.3283: re-derived, VALID (see Theorem C above).
 7. Remark 5.3: VALID (see above).
@@ -196,7 +198,7 @@ Hypothesis 6.2 a single shape gives G_𝕋 → ∞ by the proof of Theorem D —
   and at the start of the paragraph after the theorem (line 214) replace
   `Since the criterion does not involve $r$,`
   by
-  `Local existence and uniqueness for $H^k$ data, $k\ge3$, are also stated in \cite[Prop.~2.1]{Wu97}, where the continuation criterion is attributed to \cite{CMT94}. Since the criterion does not involve $r$,`
+  `Local existence and uniqueness for $H^k$ data, $k\ge3$, are also stated in \cite[Prop.~2.1]{Wu97}; \cite[\S2]{Wu97} attributes the continuation criterion to \cite{CMT94}. Since the criterion does not involve $r$,`
 - **R3** (§1.5, line 184). Replace
   `Theorems~\ref{thm:A}--\ref{thm:D} do not decide the order of growth of $G$: there is no explicit lower bound tending to infinity, and $G_\R(M)\to\infty$ is not proved.`
   by
@@ -219,6 +221,8 @@ Hypothesis 6.2 a single shape gives G_𝕋 → ∞ by the proof of Theorem D —
   by
   `transported by a steady divergence-free velocity field $u$ with the same symmetries`
 
+Each old string occurs exactly once in the audited `main.tex`. A scratch copy with R1–R7 applied (`/tmp/sqgaud2/rtest`) builds in
+three passes without warnings, undefined references or bad boxes (15 pages), and the new passages render as intended.
 After R1–R7, rebuild (three passes) and update `STATUS.md` (its claim that §1.5 states the conditional status; its note that
 [Wu97, Prop. 2.1] was not checked; the docstring runtime if O7 is taken).
 
@@ -234,10 +238,12 @@ After R1–R7, rebuild (three passes) and update `STATUS.md` (its claim that §1
 - **O4** Theorem C: add "$S>0$" to the hypotheses (for S = 0, M_K = 0 and "every M ≥ M_K" includes M = 0).
 - **O5** Lemma 5.2 header: "[$L^2$ stability of the inviscid limit; compare Wu {\cite[Theorem~2.3]{Wu97}}]", since the explicit
   bound is not in Wu.
-- **O6** Lemma 2.3 proof: after the Fourier-transform parenthesis add "; in the notation of \cite{St70} this operator is $-R_j$".
+- **O6** Lemma 2.3 proof: replace "(the Fourier transform of the principal value of $z_j|z|^{-3}$ is $-2\pi i\xi_j/|\xi|$)" by
+  "(the Fourier transform of the principal value of $z_j|z|^{-3}$ is $-2\pi i\xi_j/|\xi|$; the Riesz transforms of \cite{St70} are
+  $-R_j$)".
 - **O7** `code/check_constants.py` docstring: "about 10 seconds" → "under 1 second".
 - **O8** §7: say that the time-stepped check in the script is of log|∇θ(x̄,t)| at the diagonal maximum point x̄.
 - **O9** §1.4: "growth of $H^s$ norms" → "growth of $H^s$ norms for large $s$".
 - **O10** If the writing rule is to be read as covering every company, drop the publisher's name from [KN12] (keep "Heidelberg").
 
-VERDICT: PASS WITH MINOR REVISIONS (R1–R7).
+VERDICT: PASS WITH MINOR REVISIONS (required R1–R7; optional O1–O10).
