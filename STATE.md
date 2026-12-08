@@ -147,8 +147,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (10:59 PT; 16 pp.; both re-reviews PASS).
 
 ## Sixteenth wave (launched 20:36 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
-- semi-one-sided (P005-Q5 / N134, semi-one-sided uniqueness without the logarithmic factor): a half-line Turán/Remez estimate in place of
-  Lemma 2.5 (bc-8b7fe35c…).
+- semi-one-sided (P005-Q5 / N134, semi-one-sided uniqueness without the logarithmic factor): constructor A (22:07 PT; unaudited): Q5 open;
+  C > π necessary; log-free for actual tails / monotone pointwise majorants; 64 + ε; log log for polynomially close spectra; missing lemma (L*).
+  Hostile (bc-60400643…), blind (bc-787862ed…): running.
 - density-zero-spectrum (P113-Q1 / N161, Nazarov–Olevskii: spectrum of uniform density zero for a function supported on a set of finite
   measure): constructor A (21:59 PT; unaudited): open; negative partial results (Theorem B: no indicator on separated skeletons; Theorem L: no
   function on fast lacunary spectra; Theorem H: no zero divisors). Hostile (bc-2ac12872…), blind (bc-a3229914…): running.
