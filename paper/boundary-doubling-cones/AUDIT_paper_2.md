@@ -453,3 +453,205 @@ and on almost every vertical segment: $\tilde F$ is locally Lipschitz on $\C\set
 
 All main results are correct and fully proved; the gap in R1 is a local justification, and its repair is a standard
 Fubini argument. After R1 is applied (optionally with O1–O7) and the PDF is rebuilt, this audit's requirements are met.
+
+## Confirmation round (revision 1)
+
+- **Revision checked:** revision 1, commit 0982f6da, 13 pp. The working copy is byte-identical to the commit, and
+  `git status` shows no local changes in the paper folder.
+- **md5 checked:**
+  - `main.tex` 9800061bec7e0d5c7fbe40650ff6d6fa and `main.pdf` c0be8608f4726804882aa667bca79605, as stated in the
+    task and in `REVISIONS.md`.
+  - `REVISIONS.md` 581bb00e2cacebb0064bd28c733b6587 and `STATUS.md` 65504bc731ce1d2ab24df86361d3cd21.
+  - `code/constants_check.py` 35e6280ae780de647a356df71af5eafc and `code/constants_check_output.txt`
+    7f9aff7989f2554a7d965c3684b2569b, both unchanged since revision 0.
+  - `REVISIONS.md` answers this report at md5 5f46983e10eb8fd27ea7283310b495fe, which is its text before this section
+    was appended.
+- **Read:** `REVISIONS.md` and `git diff 29dad358 0982f6da -- paper/boundary-doubling-cones/main.tex`. I did not read
+  `AUDIT_paper_1.md`; I know audit 1's items only from the quotations in `REVISIONS.md`.
+- **Extent of the change:** 12 single-line replacements (l. 132, 139, 144, 215, 358, 408, 462, 514, 520, 536 and the
+  [KZ1] and [Po] entries) and the new three-line entry [KZ2]. No statement of a theorem, proposition, lemma,
+  corollary or problem changed.
+- **Status:** COMPLETE.
+- **Verdict: PASS.**
+
+### 1. R1 in the merged quasiconformality paragraph (proof of Theorem C, l. 462)
+
+The merged paragraph contains all of R1, and its order removes any risk of circularity.
+- **Area bound first.** \(\int_{Q\setminus\R}|D\tilde F|^2\le K_L|\tilde F(Q\setminus\R)|<\infty\) uses only that
+  \(\tilde F\) is differentiable almost everywhere off \(\R\) (smooth above, locally Lipschitz below) and the area
+  formula for the injective map \(\tilde F\). It does not presuppose Sobolev regularity.
+- **Horizontal lines.** Each horizontal line other than \(\R\) lies in one open half-plane, where \(\tilde F\) is
+  locally Lipschitz, so \(\tilde F\) is absolutely continuous on its compact segments.
+- **Vertical segments.** \(|\partial_2\tilde F|\le|D\tilde F|\in L^2(Q)\subset L^1(Q)\), so by Fubini's theorem
+  \(\partial_2\tilde F\) is integrable on almost every vertical segment of \(Q\).
+  - On almost every such segment it is also the derivative of the restriction almost everywhere, since the
+    non-differentiability set of \(\tilde F\) is null.
+  - On such a segment \(\tilde F\) is locally absolutely continuous on each open half, has an integrable derivative
+    there, and is continuous at the point on \(\R\).
+  - So \(\tilde F(y_1,s)-\tilde F(y_1,0)=\int_0^s\partial_2\tilde F\) on each closed half, and \(\tilde F\) is
+    absolutely continuous on the whole segment.
+- **Conclusion.** ACL with partial derivatives in \(L^2_{\rm loc}\) gives \(\tilde F\in W^{1,2}_{\rm loc}(\C)\). With
+  \(|D\tilde F|^2\le K_LJ_{\tilde F}\) almost everywhere, the homeomorphism \(\tilde F\) is \(K_L\)-quasiconformal. The
+  rest of the proof is unchanged.
+
+**R1: resolved.**
+
+### 2. Remark 4.9 (l. 358), line by line
+
+The remark is now a complete proof; no sketch label is needed. By the definition on l. 71–74,
+\(\Omega\cap B(x_0,17t)=\Theta(\{y_d>\varphi(y')\})\) for an isometry Θ. So the image e of \(e_d\) under the linear part
+of Θ points into Ω, and \(\partial\Omega\cap B(x_0,17t)\) is the graph of φ over \(e^\perp\).
+1. **\(\tau^*\).** \(\tau^*\le\bar\tau<1/64\) on \((0,\rho_0]\), \(\tau^*\) is nondecreasing,
+   \(\int_0^{\rho_0}\tau^*(t)\,dt/t\le I<\infty\), and \(\tau^*(t)\to0\), since a positive limit would make the integral
+   diverge.
+2. **Graph points.** Graph points over \(B^{d-1}(0,r_L)\) lie in ¼B:
+   \(|(y',f(y'))|\le\sqrt{1+L^2}\,|y'|<R/4\).
+3. **The τ′ clause.** Let \(t\le\rho_0\) and \(x_0\in\partial\Omega\cap\frac14B\).
+   - Every \(\tau'\in(\tau^*(t),1)\) exceeds the infimum \(\tau_\Omega(x_0,t)\), so
+     \(\partial\Omega\cap B(x_0,17t)\in Lip(\tau')\).
+   - The bound \(|\nu(x_0)-\nu(x_1)|\le2\tau'\) does not involve e, which may depend on τ′. Letting
+     \(\tau'\downarrow\tau^*(t)\) gives \(2\tau^*(t)\).
+   - The clause added by the reviser states exactly this.
+4. **Secants.** For P, Q on the graph of φ, \(|(P-Q)\cdot e|=|\varphi(p)-\varphi(q)|\le\tau'|p-q|
+   =\tau'|(P-Q)-((P-Q)\cdot e)e|\). So P − Q lies in the closed double cone
+   \(\Gamma=\{w:|w\cdot e|\le\tau'|w-(w\cdot e)e|\}\).
+5. **Tangent planes.** Let f be differentiable at z′ and \(x_i=(z',f(z'))\).
+   - Each tangent vector \((w',\nabla f(z')\cdot w')\) is the limit, as \(s\downarrow0\), of
+     \(s^{-1}[(z'+sw',f(z'+sw'))-x_i]\).
+   - For small s this graph point lies on \(\partial\Omega\cap B(x_0,17t)\), because \(x_i\) lies in this open ball
+     (for \(x_1\) because \(|x_0-x_1|<17t\)).
+   - Γ is closed and invariant under positive scaling, so \(\nu(x_i)^\perp\subset\Gamma\).
+   - This step replaces the blow-up of revision 0 and is complete.
+6. **Angle.** Let θ be the angle between ν and the line ℝe. The vector \(v=e-(e\cdot\nu)\nu\) lies in \(\nu^\perp\),
+   with \(|v\cdot e|=\sin^2\theta\) and \(|v-(v\cdot e)e|=\sin\theta\cos\theta\). So \(v\in\Gamma\) gives
+   \(\tan\theta\le\tau'<1\).
+7. **Sign ("ν and e both point into Ω").** Let \(n=\sqrt{1+|\nabla f|^2}\).
+   - \(x_i+s\nu\in\Omega\) for small s > 0, because \(f(z')+s/n-f(z'-s\nabla f/n)=sn+o(s)\).
+   - If \(\nu\cdot e<0\), then \(\nu\cdot e<-\tau'|\nu-(\nu\cdot e)e|\), because \(\tan\theta\le\tau'<1/\tau'\).
+   - The Lipschitz bound for φ then puts \(x_i+s\nu\) strictly below the graph of φ, outside Ω, a contradiction.
+   - Hence \(\nu\cdot e>0\) and \(|\nu-e|=2\sin(\theta/2)\le\theta\le\tan\theta\le\tau'\).
+   - The text compresses steps 6 and 7 into one clause, but both are elementary, and the clause names the fact that
+     decides the sign.
+8. **Cap map.** On \(\{\nu_d\ge\mu\}\),
+   \(|\nu'/\nu_d-\tilde\nu'/\tilde\nu_d|\le|\nu-\tilde\nu|/\mu+|\nu-\tilde\nu|/\mu^2\le2(1+L^2)|\nu-\tilde\nu|\) (using
+   \(|\tilde\nu'|\le1\)), and \(\nabla f=-\nu'/\nu_d\).
+9. **Conclusion.** With \(t=|y'-z'|/(16\mu)\le\rho_0\), \(|x_0-x_1|\le\mu^{-1}|y'-z'|=16t<17t\). So
+   \(|\nabla f(y')-\nabla f(z')|\le4(1+L^2)\tau^*(t)\) for all pairs of points of differentiability.
+   - The gradient is therefore uniformly continuous on a set of full measure, so it has a continuous extension.
+   - A Lipschitz function whose gradient agrees almost everywhere with a continuous map is \(C^1\).
+   - The modulus is Dini by the substitution \(v=u/(16\mu)\).
+
+A numerical cross-check (in /tmp only) confirms the angle step on \(2\cdot10^5\) random normals and the cap bound
+\(2(1+L^2)\). **Remark 4.9: airtight.**
+
+### 3. §9 (l. 514 and l. 520) and l. 144
+
+- **l. 514.** "The following statement has two special cases treated above" is accurate. The paragraph after
+  Problem 2 names them: the half-space (Proposition 4.3) and β = 0 (Proposition 3.1).
+- **Star-shapedness criterion.** It is correct. Let \(c=a\rho\).
+  - Θ(0) = 0 lies on \(\partial\Theta(T)\), so \(F(0)=0<c\).
+  - For y in the set and \(s\in(0,1]\), the point \(ce_d+s(y-ce_d)\) has horizontal part \(sy'\), with
+    \(|sy'|<\sigma\), and height \((1-s)c+sy_d>(1-s)c+sF(y')\).
+  - It therefore suffices that \(F(sy')\le(1-s)c+sF(y')\), that is, that \(\chi(s)=(F(sy')-c)/s\) is nondecreasing
+    on (0, 1].
+  - The derivative of χ is \((c-[F(w')-w'\cdot\nabla F(w')])/s^2\) with \(w'=sy'\). Under the hypothesis it is
+    positive almost everywhere on almost every ray, by Fubini's theorem in polar coordinates.
+  - Continuity of F extends the inequality to every y′, and the ball \(B(ce_d,\sigma)\) is convex.
+- **Euler's identity.** Differentiating \(g(sy')=s\,g(y')\) at s = 1 gives \(y'\cdot\nabla g(y')=g(y')\) at every
+  point where g is differentiable.
+- **The bound \(|F-Y'\cdot\nabla F|\le C_L\beta|Y'|\).** It is correct.
+  - Write Θ = id + E with \(\Lip(E)\le\beta\) and E(0) = 0, and \(\gamma(y')=(y',g(y'))\).
+  - The boundary point \(\Theta(\gamma(y'))\) has horizontal part \(Y'=\phi(y'):=y'+E'(\gamma(y'))\) and height
+    \(F(Y')=g(y')+E_d(\gamma(y'))\).
+  - Since \(\Lip(E\circ\gamma)\le\beta\sqrt{1+L^2}\le1/2\), φ is bi-Lipschitz with φ(0) = 0 and \(|y'|\le2|Y'|\),
+    and \(\Lip F\le2L+1\).
+  - Differentiate \(F\circ\phi=g+E_d\circ\gamma\) in the direction y′ and use Euler's identity. Almost everywhere
+    this gives \(F-Y'\cdot\nabla F=E_d\circ\gamma-y'\cdot\nabla(E_d\circ\gamma)+\nabla F\cdot[D(E'\circ\gamma)y'
+    -E'\circ\gamma]\).
+  - Hence \(|F-Y'\cdot\nabla F|\le2\sqrt{1+L^2}(4L+4)\beta|Y'|\), which is the \(C_L\) of `REVISIONS.md`.
+  - The chain rule holds almost everywhere because φ maps null sets to null sets. Working with \(E\circ\gamma\)
+    avoids differentiating Θ on ∂T, where Θ need not be differentiable.
+- **Not overclaiming.** "May extend" and "We have not written out the details" describe a route, and the two facts
+  stated are true. The text claims no answer to Problem 2. The remaining steps (smoothing F while keeping the
+  criterion, and choosing a in terms of \(C_L\beta\)) are not claimed.
+- **Numerical cross-check** (in /tmp only).
+  - Setup: 40 random perturbed cones in ℝ³, with \(g=|y'|\psi(\theta)\), ψ trigonometric, E a random smooth map with
+    \(\Lip(E)\le\beta\), and \(\beta\sqrt{1+L^2}\le1/2\).
+  - The largest value of \(|F-Y'\cdot\nabla F|/(\beta|Y'|)\) is 1.99, at most 6% of \(C_L\).
+  - Star-shapedness failed at 0 of 880,750 sampled segment points.
+- **Consistency.**
+  - l. 144 now reads "states open problems and the constraints that our results impose on a counterexample", which
+    matches §9.
+  - The abstract (l. 46), "We state a conical almost monotonicity problem that would extend these results", is
+    still accurate.
+  - No "missing lemma", "heuristic" or "what our methods lack" remains in `main.tex`.
+
+### 4. Optional suggestions and the reviser's deviations
+
+- **O1** (l. 408). Adopted in my alternative form, "\(\omega_0=0\) on [0, 2) and \(\omega_0(2)=2|a|\)". This is
+  correct: for d = 2, \(S^0=\{\pm1\}\) and \(|\nabla g(1)-\nabla g(-1)|=2|a|\).
+- **O2** (l. 132). The reviser's "(only under those for which \(\beta\log s\) is a period of ψ)" is correct, and my
+  "\(\beta\log s\in2\pi\mathbb Z\)" was wrong (see the corrections below).
+  - \(sT=\{y_3>s\,g(y'/s)\}\) and \(s\,g(y'/s)=|y'|\psi(\theta-\beta\log|y'|+\beta\log s)\), so sT = T exactly when
+    \(\beta\log s\) is a period of ψ.
+  - A nonconstant continuous ψ has a discrete group of periods, so "not invariant under all dilations" remains true.
+  - Numerically, for ψ = cos 3θ and β = 0.7, \(\max|s\,g(y'/s)-g(y')|\) is about \(10^{-14}\) for
+    \(\beta\log s=2\pi/3\) and \(2\pi\), and about 5.5 for π/3 and 1.
+- **O3** (l. 358). Adopted verbatim; see item 2.
+- **O4** (l. 215). Adopted verbatim and correct: \(B(z,8)\subset B(0,32)\) for \(|z|<24\).
+- **O5** ([Po]). "Grundlehren der mathematischen Wissenschaften **299**", with the volume in bold as in [AIM]. Fine.
+- **O6** ([KZ1]/[KZ2]). Only the Kenig–Zhao survey is added, as [KZ2], at the end of "Earlier work" (l. 139).
+  - Crossref confirms the entry: "Interior and Boundary Unique Continuation", C. E. Kenig and Z. Zhao, La Matematica
+    5 (2026), issue 2, article 34.
+  - The old entry is relabelled [KZ1] with its key unchanged. The PDF prints "[KZ1, §3]" and "[KZ1, Theorem 1.6]",
+    and no bare "[KZ]" remains.
+  - Not citing Li is reasonable: Crossref and arXiv list arXiv:2305.00612 as an expository extended abstract
+    (Trends in Mathematics, Extended Abstracts 2021/2022, 2024, pp. 125–131).
+- **O7.** `STATUS.md` now gives "§6 (pp. 9–11)", which the revision-1 PDF confirms. The remaining "(pp. 9–10)" on
+  l. 80 of `STATUS.md` is a historical note.
+- **Audit 1's clause at l. 536.** I re-derived it, and it is correct. \(\Omega\cap B(p,\rho)\) is a bounded convex
+  domain, hence Lipschitz, and \(B(x_0,3\rho/4)\subset B(p,\rho)\) for \(x_0\in B(p,\rho/4)\). So [CZ, Lemma 2.3]
+  applies with \(2R=3\rho/4\).
+
+### 5. Build, metadata, author line, acknowledgment, `code/`
+
+- **Build.** Fresh build in /tmp: four passes of `timeout 600 nice -n 10 pdflatex -interaction=nonstopmode
+  -halt-on-error main.tex`, each with exit status 0.
+  - The final log has no warning, no undefined reference or citation and no over- or underfull box; the only match
+    for "warning" is the `infwarerr` package line.
+  - `rerunfilecheck` reports `main.out` unchanged.
+- **Reproducibility.** The fresh PDF has 443922 bytes, like the committed one, and is byte-identical to it after
+  masking /CreationDate, /ModDate and /ID.
+- **pdfinfo.** 13 pages, letter size. Title is the paper title and Author is "Curated by Paata Ivanisvili"; Subject,
+  Keywords, Creator and Producer are empty.
+- **Author line and acknowledgment.**
+  - The author line (l. 41) is exactly `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, and `pdfauthor` (l. 5)
+    is unchanged.
+  - The acknowledgment (l. 539) is unchanged. It is the only line, in `main.tex` and in the PDF text, that matches my
+    name list or the agent-word pattern, and there is no e-mail address.
+- **`code/`.** `constants_check.py` was rerun on a /tmp copy (one thread, `nice -n 10`). Its output is byte-identical
+  to `code/constants_check_output.txt`.
+
+### Corrections to my round-1 report
+
+- **O2.** The parenthetical "(only under those with \(\beta\log s\in2\pi\mathbb Z\))" was wrong whenever ψ has a
+  period 2π/n with n ≥ 2, for example ψ = cos 3θ. Invariance under dilation by \(e^{2\pi/|\beta|}\) (§D.3) is still
+  right.
+- **The old l. 520 sentence.** In §C (l. 284–285) and §F (l. 372) I accepted it because it was labelled a heuristic,
+  but it was false.
+  - At the vertex, the proof of Proposition 4.3 needs star-shapedness with respect to the points \(a\rho e_d\).
+  - Every Lipschitz graph cone \(\{y_d>g(y')\}\) is star-shaped with respect to each of them, since
+    \(g(sy')=s\,g(y')\le(1-s)a\rho+s\,g(y')\).
+  - Audit 1 was right to require its removal.
+- **O6.** I described arXiv:2305.00612 as "another single-point result"; it is an expository extended abstract.
+
+None of these affects a result of the paper.
+
+### Verdict (revision 1): PASS
+
+- The one required fix of this audit (R1) is correctly applied in the merged paragraph.
+- Remark 4.9 is now a complete proof.
+- The new §9 text is correct, does not overclaim, and agrees with l. 144 and the abstract.
+- The adopted optional suggestions and the reviser's deviations are correct.
+- The build is clean and reproducible, and the formal requirements hold.
+- No problem remains.

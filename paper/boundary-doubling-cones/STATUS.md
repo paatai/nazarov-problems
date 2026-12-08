@@ -313,4 +313,4 @@ against the arXiv API, which lists the cited version as the latest one in every 
 - No theorem statement changed, and the page count is still 13.
 
 ## Status
-Status: revision 1 — awaiting confirmation by both paper auditors.
+**FINAL** (2026-12-08 14:49 PT; passed two independent paper audits: both PASS WITH FIXES on revision 0, and both confirmed revision 1 with PASS — `AUDIT_paper_1.md` and `AUDIT_paper_2.md`, sections "Confirmation round (revision 1)"; revision 1: `main.tex` md5 9800061bec7e0d5c7fbe40650ff6d6fa, `main.pdf` md5 c0be8608f4726804882aa667bca79605, 13 pp., commit 0982f6da). Problem 2 (conical almost monotonicity) is under attack separately (`targets/boundary-doubling-lipschitz/constructor_B.md`); a verified answer would go into a version 2. (History) Status: revision 1 — awaiting confirmation by both paper auditors.
