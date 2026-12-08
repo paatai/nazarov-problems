@@ -1,0 +1,780 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={On the optimal exponent in Nazarov's quantitative Zygmund theorem},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\EP}{\mathrm{EP}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\SC}{\mathrm{SC}}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\card}{card}
+\DeclareMathOperator{\re}{Re}
+\raggedbottom
+
+\begin{document}
+
+\title[The optimal exponent in Nazarov's Zygmund theorem]{On the optimal exponent in Nazarov's quantitative Zygmund theorem}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A55; Secondary 42A05, 26D05}
+\keywords{Zygmund theorem, lacunary Fourier series, uncertainty principle, Tur\'an lemma, Remez-type inequality, $B_2$ sets}
+
+\begin{abstract}
+Let $\Lambda\subset\mathbb Z$ be a set in which every nonzero integer has at most $R$ representations as a difference of two elements of $\Lambda$. Nazarov proved that every $f\in L^2(\mathbb T)$ with spectrum in $\Lambda$ satisfies $\|f\|_2^2\le\exp(B\mu(E)^{-2-\varepsilon})\int_E|f|^2\,d\mu$ for every set $E\subset\mathbb T$ of positive measure, with $B$ depending only on $\varepsilon$ and $R$, and he noted that the power cannot be taken below $1$. The optimal power $\beta^*$ is not known. This paper is a partial answer: it does not determine $\beta^*$. We give a complete proof, with an explicit constant, of a periodic estimate that Nazarov states inside the proof of his Corollary~3.5. Combined with his shift step, it gives a bound in one step whose cost depends on the finest scale of $E$. Consequences are the power $1$, up to a factor $\log K$, for unions of at most $K$ arcs, and the power $1$, up to a factor $\log N$, for every measurable set $E$ when $\Lambda$ lies in an interval of length $N$. We prove the power $1$, up to a logarithmic factor, for periodic multi-scale (``Swiss cheese'') sets with at most $8R/\mu(E)$ levels of holes, uniformly in the ratio of consecutive scales, although the one-step bound gives nothing uniform for these sets. We also give an elementary lower bound $\exp(c/\mu(E))$ on arcs for $B_2$ spectra, show that the dimension of the exceptional subspace in Nazarov's argument cannot be lowered, and isolate two lemmas, either of which would improve the bound $\beta^*\le2$. Whether $\beta^*<2$ remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}\label{sec:problem}
+Let $\T=\R/\Z$ with the normalized Lebesgue measure $\mu$. For $\Lambda\subset\Z$ let $L^2_\Lambda$ be the space of all $f\in L^2(\T)$ with $\hat f(m)=0$ for $m\notin\Lambda$, put $N_\Lambda(r)=\#\{(\lambda,\lambda')\in\Lambda^2:\lambda-\lambda'=r\}$ and $R(\Lambda)=\sup_{r\ne0}N_\Lambda(r)$. Quotations from Nazarov's paper \cite{Na1} are taken from the file described in the bibliography, and ``l.''\ refers to its line numbers. In \cite[\S3.4]{Na1} (l.~3697--3718) Zygmund's theorem \cite{Zy} is recalled as follows.
+
+\begin{quote}
+In 1948, Zygmund proved the following uniqueness theorem.
+
+\textsc{Theorem.} \emph{Let a set $\Lambda=\{m_k\}_{k=-\infty}^\infty\subset\Z$ satisfy the condition}
+\[
+\sup_{r\ne0}\card\bigl\{(k',k''):m_{k'}-m_{k''}=r\bigr\}\overset{\mathrm{def}}{=}R(\Lambda)<+\infty. \tag{3.1}
+\]
+\emph{If $f\in L^2(\T)$ and $\spec f\subset\Lambda$, then}
+\[
+\|f\|_{L^2(\T)}^2\le C(E,\Lambda)\int_E|f|^2\,d\mu, \tag{3.2}
+\]
+\emph{where $E\subset\T$ is an arbitrary set of positive measure and the constant $C(E,\Lambda)$ depends on $E$ and $\Lambda$ but not on $f$.}
+\end{quote}
+
+Nazarov proved that the constant can be chosen depending only on $\mu(E)$ and $R(\Lambda)$ (l.~3754--3776):
+
+\begin{quote}
+\textsc{Theorem 3.6} (the Zygmund theorem). \emph{If a spectrum $\Lambda$ satisfies \textup{(3.1)}, then, for an arbitrarily small $\eps>0$, in inequality \textup{(3.2)} we can take}
+\[
+C(E,\Lambda)=\exp\Bigl\{\frac{B(\eps,R(\Lambda))}{\mu(E)^{2+\eps}}\Bigr\},
+\]
+\emph{where $B(\eps,R(\Lambda))$ is a constant depending only on $\eps$ and $R(\Lambda)$.}
+
+\textsc{Corollary 3.7} (the ``logarithm summability'' theorem). \emph{Under the same assumptions on $\Lambda$, if $f\in L^2(\T)$ and $\spec f\subset\Lambda$, then for each $\eps>0$}
+\[
+\int_\T\log^{\frac12-\eps}\Bigl(1+\frac1{|f|}\Bigr)\,d\mu<+\infty
+\]
+\emph{unless $f\equiv0$.}
+\end{quote}
+
+About sharpness he writes (l.~3785--3793):
+
+\begin{quote}
+As to the sharpness of Theorem 3.6, it is not so bad as one could think: from a result due to Mandelbrojt it follows that for each $\eps>0$ there exists a spectrum $\Lambda$ satisfying (3.1) for which the constant $C(E,\Lambda)$ cannot be taken less than $\exp\bigl\{\frac{B}{\mu(E)^{1-\eps}}\bigr\}$ even if we restrict ourselves to arcs $E\subset\T$.
+\end{quote}
+
+The result of Mandelbrojt is stated in \cite[\S4.3]{Na1} (l.~5326--5362), where it is introduced as a theorem ``on the behavior of functions with `thin' spectrum on small arcs''; the letter $\mathfrak L$ denotes an arc:
+
+\begin{quote}
+\textsc{Theorem.} \emph{Let $0<\sigma<1$, $\Lambda\subset\Z$. The following statements are equivalent:}
+
+\emph{(a) Among every $N$ successive integers there is at most $\mathrm{const}\,N^\sigma$ elements of $\Lambda$;}
+
+\emph{(b) For every function $f\in L^2(\T)$ with spectrum contained in $\Lambda$ and every $\mathfrak L\subset\T$}
+\[
+\int_{\mathfrak L}|f|^2\,d\mu\le\mathrm{const}\,|\mathfrak L|^{1-\sigma}\|f\|_{L^2(\T)}^2;
+\]
+\emph{(c) For every function $f\in L^2(\T)$ with spectrum contained in $\Lambda$ and every $\mathfrak L\subset\T$}
+\[
+\|f\|_{L^2(\T)}^2\le\exp\bigl\{\mathrm{const}\,|\mathfrak L|^{-\frac{\sigma}{1-\sigma}}\bigr\}\int_{\mathfrak L}|f|^2\,d\mu.
+\]
+Clearly, this theorem implies that to prove the sharpness of Theorem 3.6 (stated in \S4 of Chapter 3) it suffices to construct a set $\Lambda\subset\Z$ satisfying the Zygmund condition and such that $\card\Lambda\cap[0,N]\ge cN^{\frac12-\eps}$ for each $N=1,2,\dots$. Simple computations show that as $\Lambda$ we can take the random set $\{n\in\N:\xi_n=1\}$, where $\xi_n$ are independent random variables defined by $P(\xi_n=1)=n^{-\frac12-\eps}$, $P(\xi_n=0)=1-n^{-\frac12-\eps}$.
+\end{quote}
+
+Let $C(E,\Lambda)$ be the best constant in (3.2), that is, $C(E,\Lambda)=\sup\{\|f\|_2^2/\int_E|f|^2\dd\mu:0\ne f\in L^2_\Lambda\}$. For an integer $R\ge1$ let $\cZ_R=\{\Lambda\subset\Z:R(\Lambda)\le R\}$ and
+\[
+D_R(m)=\sup\{C(E,\Lambda):\Lambda\in\cZ_R,\ E\subset\T\text{ measurable},\ \mu(E)\ge m\},\qquad 0<m\le1 .
+\]
+We study the exponent
+\[
+\beta^*=\inf\bigl\{\beta>0:\ \text{for every }R\ge1\text{ there is }B\text{ with }D_R(m)\le\exp(Bm^{-\beta})\text{ for }0<m\le1\bigr\}.
+\]
+Theorem~3.6 gives $\beta^*\le2$. The sharpness remark gives $\beta^*\ge1$: if $\beta<1$, choose $\eps$ with $1-\eps>\beta$; the spectrum provided for this $\eps$ lies in $\cZ_R$ for some $R$, and for this $R$ no constant $B$ works. Both bounds are repeated in Nazarov's preprint \cite{Na2} (l.~44--52), which improves the power to $\frac4p+\eps$ when the difference set of $\Lambda$ is a $\Lambda(p)$ set. A bound $C(E,\Lambda)\le\exp(B\mu(E)^{-\beta})$ applied to $E=\{|f|<e^{-\lambda}\|f\|_2\}$ gives $\mu(E)\le(B/2\lambda)^{1/\beta}$, hence the integrability of $\log^{s}(1+1/|f|)$ for $s<1/\beta$. So $\beta^*<2$ would improve the power $\frac12$ in Corollary~3.7 for the whole class.
+
+\emph{Scope.} We do not determine $\beta^*$; this paper is a partial answer. We prove the power $1$ (up to logarithmic factors) for several classes of sets and spectra, give lower bounds and an obstruction, and reduce the improvement of $\beta^*\le2$ to two explicit lemmas. The question whether $\beta^*<2$ for general measurable sets remains open.
+
+\subsection{Results}\label{sec:results}
+Throughout, $R\ge1$ is an integer. This is no loss: if $\#\Lambda\ge2$ then $R(\Lambda)\ge1$, and if $\#\Lambda\le1$ then $C(E,\Lambda)=1/\mu(E)$. For a set $E$ with $0<\mu=\mu(E)<1$ we put
+\[
+n=\Bigl[\frac{8R}{\mu}\Bigr],\qquad E_t=\bigcap_{k=0}^n(E-kt),\qquad \tau_E=\sup\Bigl\{\tau\in(0,1]:\mu(E_t)\ge\frac\mu2\text{ for all }t\in(0,\tau)\Bigr\},
+\]
+where $E-s=\{x:x+s\in E\}$. The number $\tau_E$ is positive, and it is the finest scale of $E$ seen by Nazarov's argument. The absolute constants are $A''=5.3\cdot10^6$ and $A_1=1024A''$.
+
+\begin{enumerate}
+\item \emph{Nazarov's periodic estimate} (Theorem~\ref{thm:B}). A function $f\in L^2(\T)$ for which every family of $n+1$ shifts $f(\cdot+kt)$, $0\le k\le n$, $0<t<\tau$, has a normalized linear combination of norm at most $\kappa$, and which has $\int_G|f|^2\le\tilde\kappa^2$ on a set of measure $\gamma$, satisfies $\|f\|_2^2\le(A''n^2/(\tau\gamma))^{2n}(\tilde\kappa^2+\kappa^2)$. This estimate is stated inside the proof of Corollary~3.5 of \cite{Na1}, with an unspecified absolute constant. We give a complete proof.
+\item \emph{One step} (Theorem~\ref{thm:A}). For $\Lambda\in\cZ_R$ and $0<\mu(E)<1$,
+\[
+\log C(E,\Lambda)\le2n\log\frac{A''n^2}{\tau_E\,\mu}+\log\Bigl(1+\frac{4(n+1)}{\mu}\Bigr).
+\]
+\item \emph{Unions of arcs and spectra of bounded span} (Corollaries~\ref{cor:arcs} and~\ref{cor:span}). For $\Lambda\in\cZ_R$: if $E$ is a union of at most $K$ arcs, then
+\[
+\log C(E,\Lambda)\le\frac{16R}{\mu}\log\frac{A_1KR^3}{\mu^5}+\log\frac{A_1R}{\mu^2};
+\]
+if $\Lambda$ lies in an interval of length $N\ge1$, the same bound with $N$ in place of $K$ holds for \emph{every} measurable set $E$.
+\item \emph{Periodic Swiss cheese} (Theorem~\ref{thm:B9} and Corollary~\ref{cor:Z3}). For the sets of Definition~\ref{def:SC} (an arc with $L\le n$ levels of periodic holes of relative size $\rho\le\frac1{n+1}$, the scales decreasing by a factor $Q$), $\log C(E,\Lambda)\le\frac{30R}{\mu}\log\frac{5A_1R^3}{\mu^5}+\log\frac{18A_1R}{\mu^3}$, uniformly in $Q$. For $\rho=\frac1{n+1}$ these sets have $\tau_E\le d_L/(n+1)$, which can be arbitrarily small at fixed $\mu$ (Proposition~\ref{prop:obstruction}), so item~(2) gives nothing uniform; and the power $1$ is attained on this family (Remark~\ref{rem:SC-lower}).
+\item \emph{Lower bound and the exceptional subspace} (Propositions~\ref{prop:lower}, \ref{prop:infinite} and~\ref{prop:dimension}). For the Erd\H{o}s--Tur\'an sets $S_p$, which have $R(S_p)=1$, and arcs $J_p$ of length $\frac{2}{3\pi e^2p}$, one has $C(J_p,S_p)\ge\frac{3\pi}2e^{2p}$; in particular $D_1(m)\ge\exp(c_1/m)$ with $c_1=\frac{2}{3\pi e^2}$. On arcs of length $\mu\asymp1/p$ the compression of multiplication by $\chi_J$ to $L^2_{S_p}$ has at least $\frac{1}{24\pi e\mu}$ eigenvalues $\le\frac\mu4$, so the exceptional subspace of dimension about $4R/\mu$ in Nazarov's argument cannot be made smaller.
+\item \emph{Implications} (Proposition~\ref{prop:implications}). A doubling inequality $D_R(\mu)\le\exp\{A\frac R\mu\log\frac{AR}\mu\}D_R((1+c)\mu)$ for every $R$ would give $\beta^*=1$; a gain of measure $c\mu(\mu/R)^\alpha$ per step at cost $\exp\{A\frac R\mu\log\frac{AR}\mu\}$ would give $\beta^*\le1+\alpha$.
+\end{enumerate}
+
+\emph{Credits and novelty.} Theorem~\ref{thm:B} is Nazarov's statement; what we add is a complete proof with an explicit constant. Theorem~\ref{thm:A} combines it with Nazarov's shift step; it is implicit in \cite{Na1} but not stated there. For a single arc, the bound $\exp(B(R)/\mu)$, without the logarithm, is classical: it follows from Mandelbrojt's theorem \cite{Ma} quoted above, which Nazarov \cite{Na2} calls the Mandelbrojt--Belov--Miheev theorem (see \cite{Be}, \cite{Mi}); we do not claim the case of arcs. As far as we can tell, the bounds for $K\ge2$ arcs, for spectra of bounded span, and for Swiss-cheese sets are new. The lower bound $\beta^*\ge1$ is known (it is the sharpness remark above); Proposition~\ref{prop:lower} gives it with $R=1$, an explicit constant and the power exactly $1$ by an elementary argument. The fact that the exceptional subspace cannot be small is an instance of a known phenomenon for concentration operators (Remark~\ref{rem:LW}).
+
+\subsection{Where the exponent 2 comes from}\label{sec:budget}
+Nazarov's proof of Theorem~3.6 enlarges $E$ step by step. One step gains measure $\frac{\mu}{4n}\ge\frac{\mu^2}{32R}$ at a cost $\exp(O(n\log\frac n\mu))$, where $n=[8R/\mu]$ is the dimension of an exceptional subspace. About $n$ steps double the measure, so $\log C\asymp n\cdot n\log\frac n\mu\asymp(R/\mu)^2\log\frac R\mu$: one factor $\frac1\mu$ comes from the Tur\'an exponent $n$, the other from the number of steps. Nazarov explains the second factor himself (l.~4087--4095):
+\begin{quote}
+Unfortunately, the above restriction $\mu(E_t)\ge\frac12\mu(E)$ for every $t\in(0,\tau)$ hinders us in making $\nu$ large: to ensure this condition we must demand $\mu(\tilde E\setminus e^{2\pi is}\tilde E)\le\frac{\mu(E)}{2n}$ for every $s\in(0,n\tau)$ (at least I cannot devise anything better), and this does not allow us to take $\nu>\frac{\mu(E)}{2n}$.
+\end{quote}
+Proposition~\ref{prop:dimension} shows that the first factor cannot be lowered within this scheme, even for $R=1$ and arcs. Our upper bounds avoid the second factor by using the periodic estimate once, at the scale $\tau_E$, instead of iterating. This works when $\tau_E$ is not too small, and, by a different argument, for periodic Swiss cheese. Sets with structure at many scales and no periodicity (``multi-scale dust'') are the remaining obstacle; see Section~\ref{sec:open}.
+
+\subsection{Related work}\label{sec:related}
+Besides \cite{Na1} and \cite{Na2}: Mandelbrojt's theorem and its proofs by Belov \cite{Be} (see also Mikheev \cite{Mi}) settle the case of arcs. Nazarov \cite{Na2} proves the power $\frac4p+\eps$ when the difference set of $\Lambda$ is a $\Lambda(p)$ set, and the bound $\exp\{B\log^{10}\frac2{\mu(E)}\}$ for spectra with Hadamard gaps; Sartori \cite{Sa} gives a proof of the former and uses it for toral eigenfunctions. In a different setting, Nazarov, Nishry and Sodin \cite{NNS} proved a distributional inequality for Rademacher Fourier series with the power $6$ of $\log\frac2{\mu(E)}$; the companion paper \cite{Iv} lowers it to $4$ by a dimension bound for the exceptional subspace. We compare the two settings in Remark~\ref{rem:companion}.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects notation, the exceptional subspace and the shift step, and the results of \cite{Na1} that we use. Section~\ref{sec:B} proves Nazarov's periodic estimate. Section~\ref{sec:A} proves the one-step bound and its corollaries. Section~\ref{sec:SC} treats periodic Swiss cheese. Section~\ref{sec:lower} contains the lower bounds and the dimension obstruction, Section~\ref{sec:implications} the conditional statements, and Section~\ref{sec:open} the open problems.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation}
+We identify $\T$ with $[0,1)$ and functions on $\T$ with $1$-periodic functions on $\R$. We write $e_r(x)=e^{2\pi irx}$, $\hat f(m)=\int_\T f\,e_{-m}\dd\mu$, $\|\cdot\|=\|\cdot\|_{L^2(\T)}$, $(S_sf)(x)=f(x+s)$, and $E-s=\{x:x+s\in E\}$. Arcs are images in $\T$ of intervals of length less than $1$. We use the following elementary properties of $C(E,\Lambda)$: it does not increase when $E$ is enlarged; it is invariant under translations of $E$ (translations act unitarily on $L^2_\Lambda$) and under translations of $\Lambda$ (multiplication by $e_N$); and $C(E,\Lambda')\le C(E,\Lambda)$ if $\Lambda'\subset\Lambda$. For $\tau>0$ we write $\theta_\tau(x)=\min(1,\tau|x|)$.
+
+For $E$ with $0<\mu=\mu(E)<1$ we use $n$, $E_t$ and $\tau_E$ as in \S\ref{sec:results}, and we say that $E$ satisfies $(C_\tau)$ if $\mu(E_t)\ge\mu/2$ for all $t\in(0,\tau)$. Since $\mu(E\setminus E_t)\le\sum_{k=1}^n\mu(E\setminus(E-kt))\to0$ as $t\to0$, $\tau_E>0$; and $(C_{\tau_E})$ holds, because each $t<\tau_E$ lies in $(0,\tau)$ for some $\tau$ for which $(C_\tau)$ holds.
+
+\subsection{The exceptional subspace and the shift step}
+The next two lemmas are Nazarov's (l.~3911--4073); we include the short proofs.
+
+\begin{lemma}[exceptional subspace]\label{lem:bad}
+Let $\Lambda\in\cZ_R$ and let $F\subset\T$ be measurable with $m=\mu(F)\in(0,1)$. Put $N(F)=[4R(1-m)/m]$. There is a subspace $V_F\subset L^2_\Lambda$ with $\dim V_F\le N(F)$ such that $\int_F|g|^2\dd\mu\ge\frac m2\|g\|^2$ for all $g\in L^2_\Lambda\ominus V_F$. If $m\ge\frac{4R}{4R+1}$, one can take $V_F=\{0\}$, and then $C(F,\Lambda)\le2/m$.
+\end{lemma}
+
+\begin{proof}
+Let $T_F$ be the compression to $L^2_\Lambda$ of multiplication by $\chi_F$; its matrix is $\langle T_Fe_{\lambda'},e_\lambda\rangle=\hat\chi_F(\lambda-\lambda')$. The operator $Q_F=T_F-mI$ is self-adjoint with zero diagonal, and by Parseval
+\[
+\|Q_F\|_{HS}^2=\sum_{\lambda\ne\lambda'}|\hat\chi_F(\lambda-\lambda')|^2=\sum_{r\ne0}N_\Lambda(r)|\hat\chi_F(r)|^2\le R\sum_{r\ne0}|\hat\chi_F(r)|^2=Rm(1-m).
+\]
+Let $s_1\ge s_2\ge\dots$ be the moduli of the eigenvalues of $Q_F$, with multiplicity. Then $(N+1)s_{N+1}^2\le Rm(1-m)$, and for $N=N(F)$ we have $N+1>4R(1-m)/m$, hence $s_{N+1}<m/2$. Let $V_F$ be spanned by eigenvectors for the $N(F)$ eigenvalues of largest modulus. For $g\perp V_F$ we get $|\langle Q_Fg,g\rangle|\le s_{N+1}\|g\|^2$ and $\int_F|g|^2=\langle T_Fg,g\rangle\ge(m-s_{N+1})\|g\|^2\ge\frac m2\|g\|^2$. If $m\ge\frac{4R}{4R+1}$, then $\|Q_F\|\le\|Q_F\|_{HS}\le(Rm(1-m))^{1/2}\le\frac m2$.
+\end{proof}
+
+\begin{lemma}[shift step]\label{lem:shift}
+Let $\Lambda\in\cZ_R$, let $E\subset\T$ with $0<\mu=\mu(E)<1$, $n=[8R/\mu]$, and let $t>0$ satisfy $\mu(E_t)\ge\mu/2$. Then for every $f\in L^2_\Lambda$ there is a unit vector $a\in\C^{n+1}$ with
+\[
+\Bigl\|\sum_{k=0}^na_kS_{kt}f\Bigr\|^2\le\kappa^2:=\frac{4(n+1)}{\mu}\int_E|f|^2\dd\mu .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $F=E_t$ and $m=\mu(F)\in[\mu/2,\mu]$. Then $N(F)\le[4R/m]\le[8R/\mu]=n$. The linear map $a\mapsto P_{V_F}\sum_ka_kS_{kt}f$ from $\C^{n+1}$ to $V_F$ has a nontrivial kernel; let $a$ be a unit vector in it and $g=\sum_ka_kS_{kt}f$. Then $g\in L^2_\Lambda$ and $g\perp V_F$. For $x\in F$ all the points $x+kt$, $0\le k\le n$, lie in $E$, and $|g(x)|^2\le\sum_k|f(x+kt)|^2$ by Cauchy--Schwarz; hence $\int_F|g|^2\le\sum_{k=0}^n\int_{F+kt}|f|^2\le(n+1)\int_E|f|^2$. Lemma~\ref{lem:bad} gives $\|g\|^2\le\frac2m\int_F|g|^2\le\frac{4(n+1)}\mu\int_E|f|^2$.
+\end{proof}
+
+Only the single shift $t$ enters Lemma~\ref{lem:shift}; this is used in Section~\ref{sec:SC}. For $a\in\C^{n+1}$ let $q_a(z)=\sum_{k=0}^na_kz^k$. Since $(\sum_ka_kS_{kt}f)^\wedge(m)=q_a(e^{2\pi imt})\hat f(m)$,
+\begin{equation}\label{eq:multiplier}
+\Bigl\|\sum_{k=0}^na_kS_{kt}f\Bigr\|^2=\sum_{m\in\Z}|\hat f(m)|^2\,|q_a(e^{2\pi imt})|^2 .
+\end{equation}
+
+\begin{definition}[{periodic version of Nazarov's class $\EP^n_{\rm loc}(\tau,\kappa)$, l.~2916--2926 and l.~3795--3804}]\label{def:EP}
+Let $n\ge1$ and $\tau,\kappa>0$. A function $f\in L^2(\T)$ belongs to $\EP^n(\tau,\kappa)$ if for every $t\in(0,\tau)$ there is a unit vector $a(t)\in\C^{n+1}$ with $\|\sum_{k=0}^na_k(t)S_{kt}f\|\le\kappa$.
+\end{definition}
+
+By Lemma~\ref{lem:shift}, if $E$ satisfies $(C_\tau)$, then every $f\in L^2_\Lambda$ belongs to $\EP^n(\tau,\kappa)$ with $\kappa^2=\frac{4(n+1)}{\mu}\int_E|f|^2$.
+
+\subsection{Results of \texorpdfstring{\cite{Na1}}{[Na1]} that we use}
+Besides the two lemmas above, we use three numbered results of \cite{Na1}, quoted here.
+
+\begin{quote}
+\textsc{Theorem 1.4} (the Turan lemma for polynomials on the unit circumference; l.~1114--1125). \emph{Let $p(z)=\sum_{k=1}^nc_kz^{m_k}$ \textup($c_k\in\C$, $m_1<\dots<m_n\in\Z$\textup) be a trigonometric polynomial on the unit circumference $\T$, and let $E$ be a measurable subset of $\T$. Then}
+\[
+\|p\|_W\overset{\mathrm{def}}{=}\sum_{k=1}^n|c_k|\le\Bigl\{\frac{16e}{\pi}\frac1{\mu(E)}\Bigr\}^{n-1}\sup_{z\in E}|p(z)|\le\Bigl\{\frac{14}{\mu(E)}\Bigr\}^{n-1}\sup_{z\in E}|p(z)|.
+\]
+
+\textsc{Theorem 1.5} (the Turan lemma; l.~1237--1245). \emph{Let $p(t)=\sum_{k=1}^nc_ke^{i\lambda_kt}$, where $c_k\in\C$ and $\lambda_1<\dots<\lambda_n\in\R$. If $E$ is a measurable subset of the segment $I=[-\frac12,\frac12]$, then}
+\[
+\sup_{t\in I}|p(t)|\le\Bigl\{\frac{316}{\mu(E)}\Bigr\}^{n-1}\sup_{t\in E}|p(t)|.
+\]
+
+\textsc{Lemma 2.1} (the lattice averaging lemma; l.~1703--1713), second inequality. \emph{Let $\varphi:\R\to\R_+$ be a positive summable function, and let $\eps>0$ be fixed. Then}
+\[
+\int_1^2\sum_{k\in\Z\setminus\{0\}}\varphi\Bigl(\frac k{\eps v}\Bigr)dv\le4\eps\int_\R\varphi(t)\,dt.
+\]
+\end{quote}
+
+We apply Lemma~2.1 to indicators $\chi_G$ of sets of finite measure; this is allowed, since the inequality for $\chi_G+\eps'e^{-t^2}$ implies it for $\chi_G$ as $\eps'\to0$. With $\eps=\tau/2$ and $t=\frac\tau2v$ it reads
+\begin{equation}\label{eq:lattice}
+\int_{\tau/2}^{\tau}\sum_{k\ne0}\chi_G\Bigl(\frac kt\Bigr)dt\le\tau^2\mu(G).
+\end{equation}
+We also use that a real trigonometric polynomial of degree at most $d$ that is not identically zero has at most $2d$ zeros in a period, counted with multiplicity.
+
+\section{Nazarov's periodic estimate}\label{sec:B}
+
+In the proof of Theorem~3.6, Nazarov first transfers the results of \cite[\S\S3.1--3.3]{Na1} to $1$-periodic functions and then re-examines Corollary~3.5 in this setting. For the case $M\tau>1$ he writes (l.~3854--3866):
+\begin{quote}
+If $M\tau>1$, then we take $M'=\frac1\tau$. Since $\mu_{\rm per}(E\setminus(E+n\tau))=\nu$, we have, at any rate, $\mu_{\rm per}(E)\ge\nu$ and $\mu_{\rm per}(\R\setminus E)\ge\nu$. Let $\gamma'\overset{\mathrm{def}}{=}\mu_{\rm per}(\R\setminus E)$. Now our decomposition of the real line into intervals of length $M'\tau$ is a decomposition into periods, each period being white. Inequality $(**)$ takes the form
+\[
+\int_0^1|f|^2\le\Bigl(\frac{A''n^2M'}{\gamma'}\Bigr)^{2n}(\tilde\kappa^2+\kappa^2)\le\dots
+\]
+\end{quote}
+Here $f$ belongs to the periodic class of Definition~\ref{def:EP} and $\int_{\R\setminus E}|f|^2\le\tilde\kappa^2$ on a period; $A''$ is an absolute constant that is not specified. The following theorem is this estimate, with $M'=1/\tau$, $G$ in the role of $\R\setminus E$, and an explicit constant.
+
+\begin{theorem}[Nazarov's periodic estimate]\label{thm:B}
+Let $n\ge1$, $0<\tau\le1$, $\kappa,\tilde\kappa\ge0$ and $f\in\EP^n(\tau,\kappa)$. Let $G\subset\T$ be measurable with $\gamma=\mu(G)>0$ and $\int_G|f|^2\dd\mu\le\tilde\kappa^2$. Then
+\[
+\|f\|^2\le8(n+1)^2\Bigl(\frac{632}{\gamma}\Bigr)^{2n-1}\Bigl(\frac{6\pi}{\tau}\Bigr)^{2n}K_1(n)^2\,(\tilde\kappa^2+\kappa^2)\le\Bigl(\frac{A''n^2}{\tau\gamma}\Bigr)^{2n}(\tilde\kappa^2+\kappa^2),
+\]
+where $K_1(n)^2=(8n(n+1))^{2n}\bigl(4(n+1)(16e/\pi)^{2n}+1\bigr)$ and $A''=5.3\cdot10^6$.
+\end{theorem}
+
+The proof follows Nazarov's route through \cite[\S\S3.1--3.3]{Na1}: concentration of $\hat f$ near $n$ points, an essential spectrum, approximation by an exponential polynomial, and a Tur\'an lemma. Since the whole period is one interval, the decomposition into white and black intervals and the maximal function are not needed. Fix $n\ge1$ and put
+\[
+\delta=\frac1{8n(n+1)},\qquad\eta=\frac{\pi\delta}{16e}.
+\]
+
+\begin{lemma}[concentration of $\hat f$; periodic form of {\cite[Lemma~3.1]{Na1}}]\label{lem:B1}
+Let $\tau>0$, $f\in\EP^n(\tau,\kappa)$ and $\kappa_1>\kappa$. There are closed intervals $I_1,\dots,I_n\subset\R$ of length $2\delta/\tau$ each such that
+\[
+\sum_{m\in\Z\setminus\bigcup_kI_k}|\hat f(m)|^2\le4(n+1)\,\eta^{-2n}\kappa_1^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Step 0: a measurable choice.} For $s\in(0,\tau)$ the map $t\mapsto\|\sum_ka_k(s)S_{kt}f\|$ is continuous, so it is smaller than $\kappa_1$ on an open interval $U_s\ni s$. Countably many of these intervals, $U_{s_1},U_{s_2},\dots$, cover $(0,\tau)$. Put $b(t)=a(s_i)$ for the least $i$ with $t\in U_{s_i}$. Then $b$ takes countably many values on Borel sets, $|b(t)|=1$, and $\|\sum_kb_k(t)S_{kt}f\|\le\kappa_1$ for all $t\in(0,\tau)$. Let
+\[
+\rho^2(\lambda)=\frac1\tau\int_0^\tau|q_{b(t)}(e^{2\pi it\lambda})|^2\,dt,\qquad\lambda\in\R .
+\]
+By \eqref{eq:multiplier} and Tonelli's theorem,
+\begin{equation}\label{eq:rho}
+\sum_{m}|\hat f(m)|^2\rho^2(m)\le\kappa_1^2 .
+\end{equation}
+
+\emph{Step 1: small values of one polynomial.} Let $a\in\C^{n+1}$ be a unit vector and $U=\{z\in\T:|q_a(z)|<\eta^n\}$. We claim that $U$ is a union of at most $n$ open arcs, each of normalized length at most $\delta$. Since $\sup_\T|q_a|\ge\|q_a\|_{L^2(\T)}=1>\eta^n$, $U\ne\T$, and every component of $U$ is an open arc $F$ with $|q_a|\le\eta^n$ on $F$. Let $n'\le n+1$ be the number of nonzero coefficients of $q_a$. If $n'=1$, then $|q_a|\equiv1$ and $U=\emptyset$. Otherwise Theorem~1.4 of \cite{Na1}, applied to $q_a$ and $F$, gives
+\[
+1\le\sum_k|a_k|\le\Bigl(\frac{16e}{\pi\mu(F)}\Bigr)^{n'-1}\eta^n\le\Bigl(\frac{16e\,\eta}{\pi\mu(F)}\Bigr)^n,
+\]
+that is, $\mu(F)\le16e\eta/\pi=\delta$. To count the arcs, note that $h(\vartheta)=|q_a(e^{2\pi i\vartheta})|^2-\eta^{2n}$ is a real trigonometric polynomial of degree at most $n$ with mean $1-\eta^{2n}>0$; so it has at most $2n$ zeros in a period, counted with multiplicity. The two endpoints of each component of $U$ are zeros of $h$, and an endpoint shared by two components is a zero at which $h$ does not change sign, hence a zero of multiplicity at least $2$. Therefore $2\cdot\#\{\text{components}\}\le2n$. Finally, for $t>0$ the preimage of an arc $\{e^{2\pi i\vartheta}:\vartheta_1<\vartheta<\vartheta_2\}$ under $\xi\mapsto e^{2\pi it\xi}$ is $J+\frac1t\Z$ with $J=(\vartheta_1/t,\vartheta_2/t)$ and $|J|\le\delta/t$.
+
+\emph{Step 2: no $n+1$ separated points are simultaneously bad.} Let $\xi_1<\dots<\xi_{n+1}$ be real with $\xi_{j+1}-\xi_j\ge2\delta/\tau$. Let $G$ be the union of the $\frac{n(n+1)}2$ open intervals of length $4\delta/\tau$ centred at the points $\xi_{j''}-\xi_{j'}$, $j'<j''$; then $\mu(G)\le2\delta n(n+1)/\tau=\frac1{4\tau}$. Let $t\in(\tau/2,\tau)$ be such that $\sum_j|q_{b(t)}(e^{2\pi it\xi_j})|^2<\eta^{2n}$. Then all the points $e^{2\pi it\xi_j}$ lie in $\{|q_{b(t)}|<\eta^n\}$, and by Step~1 and the pigeonhole principle two of them, $\xi_{j'}<\xi_{j''}$, lie in the same set $J+\frac1t\Z$. So $|\xi_{j''}-\xi_{j'}-\frac kt|<\frac\delta t<\frac{2\delta}\tau$ for some $k\in\Z$; since $\xi_{j''}-\xi_{j'}\ge\frac{2\delta}\tau$, we have $k\ge1$, and $\frac kt\in G$. By \eqref{eq:lattice} the set of such $t$ has measure at most $\tau^2\mu(G)\le\tau/4$. Hence
+\begin{equation}\label{eq:separated}
+\sum_{j=1}^{n+1}\rho^2(\xi_j)\ge\frac1\tau\Bigl(\frac\tau2-\frac\tau4\Bigr)\eta^{2n}=\frac{\eta^{2n}}4 .
+\end{equation}
+
+\emph{Step 3: covering.} Let $S=\{\lambda\in\R:\rho^2(\lambda)<\frac{\eta^{2n}}{4(n+1)}\}$. By \eqref{eq:separated}, $S$ contains no $n+1$ points with consecutive gaps at least $h=2\delta/\tau$. Such a set is covered by $n$ closed intervals of length $h$. Indeed, we argue by induction on $n$; for $n=0$ the set is empty. If $S\ne\emptyset$, it is bounded below (otherwise it contains $n+1$ points with gaps at least $h$). Let $s=\inf S$ and $S'=S\cap(s+h,\infty)$. If $S'$ contained points $\zeta_1<\dots<\zeta_n$ with gaps at least $h$, then, since $\zeta_1-h>s$, there would be $\xi\in S$ with $\xi<\zeta_1-h$, and $\xi,\zeta_1,\dots,\zeta_n$ would contradict the hypothesis. So $S'$ is covered by $n-1$ intervals, and $S\subset[s,s+h]\cup S'$. Let $I_1,\dots,I_n$ be the intervals covering $S$. By \eqref{eq:rho},
+\[
+\sum_{m\notin\bigcup I_k}|\hat f(m)|^2\le\sum_{m\notin S}|\hat f(m)|^2\le\frac{4(n+1)}{\eta^{2n}}\sum_m|\hat f(m)|^2\rho^2(m)\le4(n+1)\eta^{-2n}\kappa_1^2.\qedhere
+\]
+\end{proof}
+
+\begin{remark}[on l.~3120--3140 of \cite{Na1}]\label{rem:BW}
+In the corresponding step Nazarov uses the threshold $(\delta/4e)^n$ in place of $\eta^n$ and states (l.~3138--3140) that the length of each arc of $\{|q_t|<(\delta/4e)^n\}$ ``can be estimated from above by $2\pi\delta$, in accordance with the Turan lemma''. This is correct. A short justification uses the Bernstein--Walsh inequality \cite[Theorem~5.5.7]{Ra}: if $F$ is a closed arc of normalized length $\ell$ and $g$ is the Green function of $\widehat\C\setminus F$ with pole at $\infty$, then $|q(z)|\le\sup_F|q|\,e^{d\,g(z)}$ for every polynomial $q$ of degree $d$, and $\max_\T g=\log\cot\frac{\pi\ell}4$, attained at the point of $\T$ opposite to the midpoint of $F$. (With $s=-i\frac{z-1}{z+1}$, the arc $\{e^{i\vartheta}:|\vartheta|\le\pi\ell\}$ becomes the segment $[-\tan\frac{\pi\ell}2,\tan\frac{\pi\ell}2]$ and $z=\infty$ becomes $s=-i$, so $g(-1)$ is the Green function of the complement of the segment at $s=\infty$ with pole at $s=-i$, which equals $\log\cot\frac{\pi\ell}4$.) If $|q_t|\le(\delta/4e)^n$ on $F$ and $\sup_\T|q_t|\ge1$, this gives $\tan\frac{\pi\ell}4\le\frac\delta{4e}$, hence $\ell\le\frac4\pi\arctan\frac\delta{4e}<\delta$, which is the stated bound $2\pi\delta$ for the length in radians. In the proof above we use the smaller threshold $\eta^n$, for which the bound follows directly from Theorem~1.4 as quoted; this changes only absolute constants.
+\end{remark}
+
+\begin{lemma}[essential spectrum; periodic form of {\cite[l.~3221--3335]{Na1}}]\label{lem:B2}
+Under the hypotheses of Lemma~\ref{lem:B1} there are $\lambda_1,\dots,\lambda_n\in\R$ with
+\[
+\sum_{m\in\Z}|\hat f(m)|^2\prod_{j=1}^n\theta_\tau(m-\lambda_j)^2\le K_1(n)^2\kappa_1^2,\qquad K_1(n)^2=\delta^{-2n}\bigl(4(n+1)(16e/\pi)^{2n}+1\bigr)\le(333\,n(n+1))^{2n}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $I_1,\dots,I_n$ be as in Lemma~\ref{lem:B1}, let $\tilde I_k$ be the closed $\frac\delta\tau$-neighbourhood of $I_k$, $\tilde S=\bigcup_k\tilde I_k$ and $\tilde G=\tilde S-\tilde S$. Then $\tilde G=-\tilde G$ is a union of $n^2$ intervals of length $8\delta/\tau$, so $\mu(\tilde G)\le8\delta n^2/\tau$.
+
+\emph{Choice of $t_0$.} By \eqref{eq:lattice}, $\int_{\tau/2}^\tau\sum_{k\ne0}\chi_{\tilde G}(k/t)\,dt\le8\delta n^2\tau$, so the set of $t\in(\tau/2,\tau)$ with $\sum_{k\ne0}\chi_{\tilde G}(k/t)\ge2$ has measure at most $4\delta n^2\tau=\frac{n}{2(n+1)}\tau<\frac\tau2$. Choose $t_0\in(\tau/2,\tau)$ outside this set. Since $\tilde G$ is symmetric, the number $\sum_{k\ne0}\chi_{\tilde G}(k/t_0)$ is even, hence zero. Consequently every progression $\xi+\frac1{t_0}\Z$ meets $\tilde S$ in at most one point.
+
+\emph{Factorization.} Let $a=a(t_0)$, so that $\sum_m|\hat f(m)|^2|q(e^{2\pi it_0m})|^2\le\kappa^2$ with $q=q_a$, and write $q(z)=\alpha\prod_{j=1}^d(z-z_j)$ with $d\le n$, $\alpha\ne0$. Put $\zeta_j=z_j/|z_j|$ ($\zeta_j=1$ if $z_j=0$) and $P(z)=\prod_{j=1}^d(z-\zeta_j)$. For $|z|=1$ and $r=|z_j|$ we have $|z-\zeta_j|\le\frac2{1+r}|z-z_j|$: with $c=\re(z\bar\zeta_j)$, the ratio $\frac{2-2c}{1+r^2-2rc}$ has derivative $-2(1-r)^2/(1+r^2-2rc)^2\le0$ in $c$, so it is maximal at $c=-1$. Since $1\le\sup_\T|q|\le|\alpha|\prod_j(1+|z_j|)$, we get $|P|\le2^d|q|$ on $\T$, and therefore
+\begin{equation}\label{eq:P}
+\sum_m|\hat f(m)|^2|P(e^{2\pi it_0m})|^2\le4^d\kappa^2 .
+\end{equation}
+
+\emph{Choice of the $\lambda_j$.} Write $\zeta_j=e^{2\pi i\vartheta_j}$ and $\Pi_j=\vartheta_j/t_0+\frac1{t_0}\Z$. Let $\lambda_j$ be the point of $\Pi_j\cap\tilde S$ if there is one, and $\lambda_j=\vartheta_j/t_0$ otherwise; for $d<j\le n$ let $\lambda_j=0$. Then $|P(e^{2\pi it_0\lambda})|=\prod_{j\le d}2|\sin\pi t_0(\lambda-\lambda_j)|$. Let $\lambda\in\bigcup_kI_k$. Points of $\Pi_j$ at distance at most $\delta/\tau$ from $\lambda$ lie in $\tilde S$, and $\Pi_j\cap\tilde S\subset\{\lambda_j\}$; hence $\dist(\lambda,\Pi_j)\ge\min(|\lambda-\lambda_j|,\delta/\tau)\ge\frac\delta\tau\theta_\tau(\lambda-\lambda_j)$. Since $\dist(t_0(\lambda-\lambda_j),\Z)=t_0\dist(\lambda,\Pi_j)$, $|\sin\pi y|\ge2\dist(y,\Z)$ and $t_0>\tau/2$, we get $|\sin\pi t_0(\lambda-\lambda_j)|\ge\delta\,\theta_\tau(\lambda-\lambda_j)$, and so $|P(e^{2\pi it_0\lambda})|\ge2^d\delta^n\prod_{j=1}^n\theta_\tau(\lambda-\lambda_j)$ on $\bigcup_kI_k$. With \eqref{eq:P},
+\[
+\sum_{m\in\bigcup I_k}|\hat f(m)|^2\prod_j\theta_\tau(m-\lambda_j)^2\le\delta^{-2n}\kappa^2 .
+\]
+For $m\notin\bigcup I_k$ we use $\theta_\tau\le1$ and Lemma~\ref{lem:B1}. Adding, the sum is at most $(4(n+1)\eta^{-2n}+\delta^{-2n})\kappa_1^2=K_1(n)^2\kappa_1^2$. Finally $4(n+1)(16e/\pi)^{2n}+1\le(4n+5)(16e/\pi)^{2n}$ and $(4n+5)^{1/2}\le3^n$, so $K_1(n)\le(\frac{384e}{\pi}n(n+1))^n\le(333\,n(n+1))^n$.
+\end{proof}
+
+For real $\lambda_1,\dots,\lambda_r$ (repetitions allowed) let $D=\prod_{j=1}^r(\frac d{dx}-2\pi i\lambda_j)$. The kernel of $D$ consists of the quasi-polynomials $\sum_\nu P_\nu(x)e^{2\pi i\nu x}$, where $\nu$ runs over the distinct $\lambda_j$ and $\deg P_\nu$ is less than the multiplicity of $\nu$; when the $\lambda_j$ are distinct, these are the exponential polynomials with spectrum $\lambda_1,\dots,\lambda_r$.
+
+\begin{lemma}[{\cite[Lemma~3.2]{Na1}}]\label{lem:B3}
+Let $J=[a,b]$, $\phi\in C^r(J)$ and $D\phi=g$ on $J$. There is $u\in\ker D$ with $\sup_J|\phi-u|\le|J|^{r-1}\int_J|g|$.
+\end{lemma}
+
+\begin{proof}
+The operator $(R_\lambda h)(x)=e^{2\pi i\lambda x}\int_a^xe^{-2\pi i\lambda s}h(s)\,ds$ satisfies $(\frac d{dx}-2\pi i\lambda)R_\lambda h=h$ and $\sup_J|R_\lambda h|\le\int_J|h|\le|J|\sup_J|h|$. The factors of $D$ commute, so $\psi=R_{\lambda_1}\cdots R_{\lambda_r}g$ satisfies $D\psi=g$ and $\sup_J|\psi|\le|J|^{r-1}\int_J|g|$. Put $u=\phi-\psi$.
+\end{proof}
+
+\begin{lemma}[approximation on a period]\label{lem:B4}
+Let $0<\tau\le1$, $f\in L^2(\T)$ and $\lambda_1,\dots,\lambda_n\in\R$ with
+\[
+\sum_m|\hat f(m)|^2\prod_{j=1}^n\theta_\tau(m-\lambda_j)^2\le K^2,
+\]
+and let $D=\prod_{j=1}^n(\frac d{dx}-2\pi i\lambda_j)$. There is $u\in\ker D$ with
+\[
+\|f-u\|_{L^2(0,1)}\le(n+1)\Bigl(\frac{6\pi}{\tau}\Bigr)^nK .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $W_k=(\lambda_k-\frac1\tau,\lambda_k+\frac1\tau)$, $\tilde W_k=(\lambda_k-\frac2\tau,\lambda_k+\frac2\tau)$, $E_0=\R\setminus\bigcup_kW_k$ and $E_k=W_k\setminus\bigcup_{j<k}W_j$ for $1\le k\le n$; these sets partition $\R$. Let $f_k=\sum_{m\in E_k\cap\Z}\hat f(m)e_m$, so that $f=\sum_{k=0}^nf_k$ and $\|\hat f_k\prod_j\theta_\tau(\cdot-\lambda_j)\|_{\ell^2}\le K$ for each $k$. On $E_0$ all the factors $\theta_\tau(m-\lambda_j)$ equal $1$, so $\|f_0\|\le K$. For $k\ge1$, $f_k$ is a trigonometric polynomial. Let $D_k=\prod_{j:\lambda_j\in\tilde W_k}(\frac d{dx}-2\pi i\lambda_j)$, with the multiplicities of the list; its order $n_k$ is at least $1$, since $\lambda_k\in\tilde W_k$. Let $g_k=D_kf_k$, so that $\hat g_k(m)=\hat f_k(m)\prod_{\lambda_j\in\tilde W_k}2\pi i(m-\lambda_j)$. For $m\in W_k$: if $\lambda_j\in\tilde W_k$ then $|m-\lambda_j|<3/\tau$, hence $|m-\lambda_j|\le\frac3\tau\theta_\tau(m-\lambda_j)$; if $\lambda_j\notin\tilde W_k$ then $|m-\lambda_j|>1/\tau$ and $\theta_\tau(m-\lambda_j)=1$. Therefore $\|g_k\|\le(6\pi/\tau)^{n_k}K\le(6\pi/\tau)^nK$. Lemma~\ref{lem:B3} on $J=[0,1]$ gives $u_k\in\ker D_k$ with $\sup_{[0,1]}|f_k-u_k|\le\int_0^1|g_k|\le\|g_k\|$. Since $D_k$ divides $D$, $u=\sum_{k\ge1}u_k\in\ker D$, and $\|f-u\|_{L^2(0,1)}\le\|f_0\|+\sum_{k\ge1}\sup_{[0,1]}|f_k-u_k|\le K+n(6\pi/\tau)^nK$.
+\end{proof}
+
+\begin{lemma}[Tur\'an lemma for quasi-polynomials]\label{lem:B5}
+Let $\lambda_1,\dots,\lambda_n\in\R$ \textup(repetitions allowed\textup), $u\in\ker D$, and let $e\subset[0,1]$ be measurable with $|e|>0$. Then
+\textup{(a)} $\sup_{[0,1]}|u|\le(316/|e|)^{n-1}\sup_e|u|$, and
+\textup{(b)} $\int_0^1|u|^2\le(632/|e|)^{2n-1}\int_e|u|^2$.
+\end{lemma}
+
+\begin{proof}
+(a) If the $\lambda_j$ are distinct, this is Theorem~1.5 of \cite{Na1} applied to $p(t)=u(t+\frac12)$, whose frequencies are $2\pi\lambda_j$; fewer than $n$ nonzero terms only lower the exponent, and $316/|e|\ge1$. In general let $\nu_1,\dots,\nu_s$ be the distinct values, with multiplicities $m_i$, and write $u=\sum_i\sum_{r<m_i}c_{i,r}x^re^{2\pi i\nu_ix}$. For $h>0$ put
+\[
+e_{\nu,r,h}(x)=(2\pi ih)^{-r}\sum_{l=0}^r(-1)^{r-l}\binom rle^{2\pi i(\nu+lh)x}=h^{-r}\int_{[0,h]^r}x^re^{2\pi i(\nu+s_1+\dots+s_r)x}\,ds .
+\]
+For $x\in[0,1]$ this gives $|e_{\nu,r,h}(x)-x^re^{2\pi i\nu x}|\le2\pi rh$. So $u_h=\sum_{i,r}c_{i,r}e_{\nu_i,r,h}$ converges to $u$ uniformly on $[0,1]$ as $h\to0$, and $u_h$ is an exponential polynomial with at most $n$ distinct frequencies $\nu_i+lh$, $0\le l<m_i$, once $nh<\min_{i\ne i'}|\nu_i-\nu_{i'}|$. Apply the distinct case to $u_h$ and let $h\to0$.
+(b) The set $e'=\{x\in e:|u(x)|^2\le\frac2{|e|}\int_e|u|^2\}$ has $|e'|\ge|e|/2$ by Chebyshev's inequality. By (a) for $e'$,
+\[
+\int_0^1|u|^2\le\sup_{[0,1]}|u|^2\le\Bigl(\frac{632}{|e|}\Bigr)^{2n-2}\frac2{|e|}\int_e|u|^2\le\Bigl(\frac{632}{|e|}\Bigr)^{2n-1}\int_e|u|^2.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Fix $\kappa_1>\kappa$. Lemma~\ref{lem:B2} gives $\lambda_1,\dots,\lambda_n$, and Lemma~\ref{lem:B4} with $K=K_1(n)\kappa_1$ gives $u\in\ker D$ with $\|f-u\|_{L^2(0,1)}\le\eps_1:=(n+1)(6\pi/\tau)^nK_1(n)\kappa_1$. Regard $G$ as a subset of $[0,1)$. Since $\|u\|_{L^2(G)}\le\tilde\kappa+\eps_1$, Lemma~\ref{lem:B5}(b) and $(632/\gamma)^{n-1/2}\ge1$ give
+\[
+\|f\|\le\|u\|_{L^2(0,1)}+\eps_1\le\Bigl(\frac{632}\gamma\Bigr)^{n-\frac12}(\tilde\kappa+2\eps_1),\qquad\|f\|^2\le2\Bigl(\frac{632}\gamma\Bigr)^{2n-1}(\tilde\kappa^2+4\eps_1^2).
+\]
+Let $\kappa_1\downarrow\kappa$. Since $4(n+1)^2(6\pi/\tau)^{2n}K_1(n)^2\ge1$, the first inequality of the theorem follows. For the second we use $K_1(n)^2\le(8n(n+1))^{2n}(16e/\pi)^{2n}(4n+5)$, $(632/\gamma)^{2n-1}\le\frac{\gamma}{632}(632/\gamma)^{2n}$, $\gamma\le1$, $\frac{8(n+1)^2(4n+5)}{632}\le4^n$ and $n(n+1)\le2n^2$:
+\[
+\|f\|^2\le\Bigl(\frac{2\cdot632\cdot6\pi\cdot8\cdot\frac{16e}{\pi}\cdot2n^2}{\tau\gamma}\Bigr)^{2n}(\tilde\kappa^2+\kappa^2)=\Bigl(\frac{1941504\,e\,n^2}{\tau\gamma}\Bigr)^{2n}(\tilde\kappa^2+\kappa^2),
+\]
+and $1941504\,e<5.28\cdot10^6<A''$.
+\end{proof}
+
+\begin{remark}\label{rem:B-remarks}
+(1) The hypothesis $\tau\le1$ is used only through $6\pi/\tau\ge1$. It cannot simply be dropped: a single exponential $f=e_m$ has $\kappa=0$ for every $\tau$.
+(2) An alternative proof of Lemma~\ref{lem:B5}(b) uses \cite[Lemma~3.3]{Na1} (an $L^2$ Tur\'an lemma for exponential polynomials with an absolute constant) for the distinct frequencies $\lambda_j+j\eps$ and passes to the limit $\eps\to0$, since the solution of $\prod_j(\frac d{dx}-2\pi i(\lambda_j+j\eps))u_\eps=0$ with the Cauchy data of $u$ at $0$ converges to $u$ uniformly on $[0,1]$. With the constant $14$ of Theorem~1.4 in Step~1 of Lemma~\ref{lem:B1} this route gives Theorem~\ref{thm:B} with another absolute constant.
+(3) The text of \cite{Na1} has a few slips that do not affect any statement: at l.~3314 ``$2t_0q(\frac\delta\tau)$'' stands for $2t_0\frac\delta\tau$; at l.~3323 ``$\le\delta^{-2n}\kappa$'' should be $\le\delta^{-2n}\kappa^2$; at l.~3403 ``$\|f_0\|^2_{L^2(\R)}\le\kappa'$'' should be $\|f_0\|_{L^2(\R)}\le\kappa'$; and at l.~4003 the left side ``$|\sigma_{n+1}|$'' should be $|\sigma_{n+1}|^2$ (the conclusion $|\sigma_{n+1}|<\mu(E)/2$ is right). The choice of the coefficients $a_k(t)$ as measurable functions of $t$ (l.~3094--3097) is made precise in Step~0 of Lemma~\ref{lem:B1}.
+\end{remark}
+
+\section{The one-step bound and its consequences}\label{sec:A}
+
+\begin{theorem}[one step]\label{thm:A}
+Let $\Lambda\in\cZ_R$ and $E\subset\T$ with $0<\mu=\mu(E)<1$, let $n=[8R/\mu]$, and let $\tau\in(0,1]$ be such that $E$ satisfies $(C_\tau)$. Then for every $f\in L^2_\Lambda$
+\[
+\|f\|^2\le\Bigl(\frac{A''n^2}{\tau\mu}\Bigr)^{2n}\Bigl(1+\frac{4(n+1)}{\mu}\Bigr)\int_E|f|^2\dd\mu .
+\]
+In particular $\log C(E,\Lambda)\le2n\log\frac{A''n^2}{\tau_E\mu}+\log\bigl(1+\frac{4(n+1)}\mu\bigr)$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:shift}, applied for each $t\in(0,\tau)$, $f\in\EP^n(\tau,\kappa)$ with $\kappa^2=\frac{4(n+1)}\mu\int_E|f|^2$. Apply Theorem~\ref{thm:B} with $G=E$, $\gamma=\mu$ and $\tilde\kappa^2=\int_E|f|^2$. The second statement follows because $(C_{\tau_E})$ holds.
+\end{proof}
+
+Theorem~\ref{thm:A} uses only Nazarov's ingredients: the shift step and the case $M\tau>1$ of the periodic Corollary~3.5. In \cite{Na1} that case is mentioned but not used in this way; the iteration there applies Corollary~3.5$'$ at each step with $\nu=\mu/(2n)$. Here the periodic estimate is used once, at an arbitrary admissible scale $\tau$. Since $n\le8R/\mu$, $R\ge1$ and $\mu\le1$, we have
+\begin{equation}\label{eq:37}
+1+\frac{4(n+1)}\mu\le1+\frac{32R}{\mu^2}+\frac4\mu\le\frac{37R}{\mu^2}.
+\end{equation}
+Recall $A_1=1024A''$; note $A_1\ge37$.
+
+\begin{lemma}\label{lem:Karcs}
+Let $E$ be a union of at most $K$ arcs, up to a null set, with $\mu(E)<1$. Then $\mu(E\setminus E_t)\le Knt$ for every $t>0$; hence $E$ satisfies $(C_\tau)$ with $\tau=\frac{\mu}{2Kn}$.
+\end{lemma}
+
+\begin{proof}
+Merging overlapping arcs, $E=\bigsqcup_{i\le K'}[a_i,b_i)$ modulo $1$ with $K'\le K$. If $x\in E\setminus E_t$, then $x\in[a_i,b_i)$ for some $i$ and $x+kt\notin E$ for some $1\le k\le n$; so $x+kt\notin[a_i,b_i)$, which forces $x\in[b_i-kt,b_i)\subset[b_i-nt,b_i)$. Hence $\mu(E\setminus E_t)\le K'nt\le Knt$, which is at most $\mu/2$ for $t\le\frac{\mu}{2Kn}$.
+\end{proof}
+
+\begin{corollary}[unions of arcs]\label{cor:arcs}
+Let $\Lambda\in\cZ_R$ and let $E$ be a union of at most $K$ arcs with $0<\mu=\mu(E)<1$. Then
+\[
+\log C(E,\Lambda)\le\frac{16R}{\mu}\log\frac{A_1KR^3}{\mu^5}+\log\frac{A_1R}{\mu^2}.
+\]
+In particular, for an arc ($K=1$), $\log C(E,\Lambda)\le\frac{16R}\mu\log\frac{A_1R^3}{\mu^5}+\log\frac{A_1R}{\mu^2}$; and if $E$ is a union of disjoint arcs, each of length at least $\ell$, then $\log C(E,\Lambda)\le\frac{16R}\mu\log\frac{A_1R^3}{\mu^4\ell}+\log\frac{A_1R}{\mu^2}$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:Karcs} and Theorem~\ref{thm:A} with $\tau=\frac\mu{2Kn}\le1$, and by \eqref{eq:37},
+\[
+\log C(E,\Lambda)\le2n\log\frac{2KA''n^3}{\mu^2}+\log\frac{37R}{\mu^2}.
+\]
+Since $n\le8R/\mu$, we have $2KA''n^3/\mu^2\le1024A''KR^3/\mu^5$ and $2n\le16R/\mu$. For the last statement, the number of arcs is at most $\mu/\ell$.
+\end{proof}
+
+\begin{remark}[credits for arcs]\label{rem:arcs-known}
+For a single arc, Corollary~\ref{cor:arcs} is known in a stronger form. If $\Lambda\in\cZ_R$ has $m$ elements among $N$ consecutive integers, these give $m(m-1)$ ordered pairs with differences in $[-(N-1),N-1]\setminus\{0\}$, each difference occurring at most $R$ times; so $m(m-1)\le2R(N-1)$ and $m\le1+\sqrt{2RN}$. Thus (a) of Mandelbrojt's theorem (\S\ref{sec:problem}) holds with $\sigma=\frac12$, and (c) gives $C(\gamma,\Lambda)\le\exp\{B/\mu(\gamma)\}$ on arcs $\gamma$, without the logarithm \cite{Ma}, \cite{Be}, \cite{Mi}. With the lower bound of Proposition~\ref{prop:lower}, the exponent on arcs is exactly $1$; this is also known (Nazarov's sharpness remark in \S\ref{sec:problem}). Corollary~\ref{cor:arcs} for one arc adds only explicit constants. For $K$ arcs the classical route (Mandelbrojt's theorem on the longest arc, of length at least $\mu/K$) gives only $\log C\lesssim RK/\mu$; Corollary~\ref{cor:arcs} depends on $K$ only through $\log K$.
+\end{remark}
+
+\begin{corollary}[spectra of bounded span]\label{cor:span}
+Let $\Lambda\in\cZ_R$ with $\Lambda\subset[a,a+N]$ for some $a\in\Z$ and $N\ge1$. Then for every measurable $E\subset\T$ with $0<\mu=\mu(E)<1$,
+\[
+\log C(E,\Lambda)\le\frac{16R}{\mu}\log\frac{A_1NR^3}{\mu^5}+\log\frac{A_1R}{\mu^2}.
+\]
+\end{corollary}
+
+\begin{proof}
+Let $0\ne f\in L^2_\Lambda$; it is a trigonometric polynomial, and $h=|f|^2$ is a real trigonometric polynomial of degree at most $N$. If $h$ is constant, then $\int_E|f|^2=\mu\|f\|^2$. Otherwise every level set of $h$ is finite, so $s\mapsto\mu\{h<s\}$ is continuous and increases from $0$ to $1$; choose $s$ with $\mu(F)=\mu$, where $F=\{h<s\}$. Then
+\[
+\int_Eh-\int_Fh=\int_{E\setminus F}h-\int_{F\setminus E}h\ge s\bigl(\mu(E\setminus F)-\mu(F\setminus E)\bigr)=0 .
+\]
+As in Step~1 of the proof of Lemma~\ref{lem:B1}, $F$ is an open set different from $\T$ whose components are arcs with endpoints among the zeros of $h-s$, and shared endpoints are zeros of even multiplicity; so $F$ is a union of at most $N$ arcs. By Corollary~\ref{cor:arcs} with $K=N$, $\|f\|^2\le C(F,\Lambda)\int_F|f|^2\le C(F,\Lambda)\int_E|f|^2$, and $C(F,\Lambda)$ is bounded as claimed.
+\end{proof}
+
+\begin{remark}\label{rem:span}
+Other routes give, for $\Lambda\in\cZ_R$ in an interval of length $N$: Theorem~1.4 of \cite{Na1} with at most $1+\sqrt{2RN}$ terms, $\log C\lesssim\sqrt{RN}\log\frac1\mu$; Theorem~3.6, $\log C\lesssim R^2\mu^{-2}\log\frac R\mu$; and the bathtub argument with Mandelbrojt's theorem on the longest arc, $\log C\lesssim RN/\mu$. Corollary~\ref{cor:span} is better than all of them when $\log N\ll1/\mu\ll\sqrt N$, and Proposition~\ref{prop:lower} ($\Lambda=S_p\subset[0,2p^2)$) shows that it is sharp up to the logarithm. In terms of the extremal function: if $\log N(\mu)=\mu^{-o(1)}$, then $\sup\{C(E,\Lambda):\Lambda\in\cZ_R,\ \Lambda\subset[a,a+N(\mu)],\ \mu(E)\ge\mu\}$ grows with exponent $1$.
+\end{remark}
+
+The bounds above also say where extremal examples, if they are much worse than $\exp(B/\mu)$, would have to live.
+
+\begin{corollary}[near-extremizers]\label{cor:near}
+Let $\beta>1$, $c=1/(64R)$, $\Lambda\in\cZ_R$, and let $0\ne f\in L^2_\Lambda$ and $E$ satisfy $\|f\|^2\ge\exp(\mu^{-\beta})\int_E|f|^2$, where $\mu=\mu(E)\le\mu_0(R,\beta)$ is small enough. Then
+\textup{(i)} $\spec f$ is not contained in any interval of length $N$ with $\log N\le c\mu^{1-\beta}$;
+\textup{(ii)} $E$ contains no union of disjoint arcs of length at least $\ell$ and total measure at least $\mu/2$ with $\log\frac1\ell\le c\mu^{1-\beta}$; in particular $E$ is not a union of at most $\exp(c\mu^{1-\beta})$ arcs;
+\textup{(iii)} $\tau_E<\exp(-c\mu^{1-\beta})$.
+\end{corollary}
+
+\begin{proof}
+In each case the corresponding bound for $\log C$ (Corollary~\ref{cor:span} for $\Lambda\cap[a,a+N]$; Corollary~\ref{cor:arcs} for the subset, of measure $\mu'\ge\mu/2$, using $C(E,\Lambda)\le C(E',\Lambda)$ for $E'\subset E$; Theorem~\ref{thm:A}) is at most $\frac{32R}{\mu}c\mu^{1-\beta}+O(\frac R\mu\log\frac R\mu)=\frac12\mu^{-\beta}+O(\frac R\mu\log\frac R\mu)$, which is less than $\mu^{-\beta}$ for small $\mu$.
+\end{proof}
+
+\section{Periodic Swiss cheese}\label{sec:SC}
+
+Theorem~\ref{thm:A} is useful only when $\tau_E$ is not too small. In this section we treat a family of periodic multi-scale sets for which $\tau_E$ is arbitrarily small at fixed measure, and we show that the power $1$ nevertheless holds, uniformly in the ratio of consecutive scales. The argument uses Theorem~\ref{thm:A} only for one arc. At each level of holes it uses one shift step, on a lattice adapted to that level, and a recurrence that fills the holes from the coarsest level to the finest.
+
+\begin{definition}[periodic Swiss cheese]\label{def:SC}
+Let $M,L,Q$ be positive integers with $Q\ge2$, let $d_1>0$ with $1/d_1\in\N$ and $Md_1\le1$, and let $\rho\in(0,1)$ with $\rho Q\in\N$ and $(1-\rho)Q/2\in\N$. Put $d_j=d_1Q^{1-j}$ for $j\ge1$, $I=[0,Md_1)\subset\T$,
+\[
+P_j=\Bigl\{x\in\T:x\bmod d_j\notin\Bigl[\frac{1-\rho}2d_j,\frac{1+\rho}2d_j\Bigr)\Bigr\}\quad(1\le j\le L),\qquad E_\SC=I\cap P_1\cap\dots\cap P_L .
+\]
+\end{definition}
+
+The sets $P_j$ are well defined on $\T$ because $1/d_j\in\N$. A \emph{$d$-cell} is an interval $[cd,(c+1)d)$ with $c\in\Z$. The level-$j$ hole of a $d_j$-cell is the central part of relative length $\rho$; it is a union of $\rho Q$ consecutive $d_{j+1}$-cells and lies strictly inside the $d_j$-cell. Let $P_{>j}=\bigcap_{j<i\le L}P_i$ (with $P_{>L}=\T$) and $W_j=I\cap P_1\cap\dots\cap P_j$ (with $W_0=I$). Then $E_\SC=W_j\cap P_{>j}$ for $0\le j\le L$.
+
+\begin{lemma}[structure]\label{lem:F}
+\textup{(F1)} $W_j$ is a disjoint union of $c_j$ intervals $[\alpha,\beta)\subset[0,Md_1)$ with $\alpha,\beta\in d_{j+1}\Z$; $\mu(W_j)=Md_1(1-\rho)^j$; $c_0=1$ and $c_j=c_{j-1}+\mu(W_{j-1})/d_j$.
+\textup{(F2)} $P_{>j}+d_{j+1}=P_{>j}$, and $\mu(P_{>j}\cap Z)=(1-\rho)^{L-j}d_{j+1}$ for every $d_{j+1}$-cell $Z$.
+In particular $\mu(E_\SC)=Md_1(1-\rho)^L$.
+\end{lemma}
+
+\begin{proof}
+(F1) By induction on $j$; for $j=0$ it is clear. Each component of $W_{j-1}$ is a union of, say, $m$ whole $d_j$-cells. Intersecting with $P_j$ removes the central hole of each cell, so the component becomes $m+1$ intervals with endpoints in $d_{j+1}\Z$ and loses the fraction $\rho$ of its length. Summing over the components, $c_j=c_{j-1}+\mu(W_{j-1})/d_j$. (F2) For $i>j$, $d_{j+1}/d_i=Q^{i-j-1}\in\N$, so each $P_i$ is $d_{j+1}$-periodic. The measure is computed by downward induction on $j$: for $j=L$ it is clear, and $P_{j+1}\cap Z$ consists of $(1-\rho)Q$ whole $d_{j+2}$-cells, each meeting $P_{>j+1}$ in measure $(1-\rho)^{L-j-1}d_{j+2}$.
+\end{proof}
+
+\begin{proposition}[the one-step bound fails here]\label{prop:obstruction}
+Let $n\ge1$ be an integer, $\rho=\frac1{n+1}$ and $t^*=\frac{d_L}{n+1}$. For every measurable $E'\subset E_\SC$ and every integer $n'\ge n$, $\bigcap_{k=0}^{n'}(E'-kt^*)=\emptyset$. Consequently, if $E'\subset E_\SC$ has positive measure and $[8R/\mu(E')]\ge n$ (for instance, if $n=[8R/\mu(E_\SC)]$), then $\tau_{E'}\le t^*$, and the bound of Theorem~\ref{thm:A} for $C(E',\Lambda)$ is at least $2n\log\frac1{t^*}\ge2n(L-1)\log Q$. The bound of Corollary~\ref{cor:arcs} for $E_\SC$ is at least $\frac{16R}{\mu}(L-1)\log Q$.
+\end{proposition}
+
+\begin{proof}
+Let $u=\frac{d_L}{2(n+1)}$; then $t^*=2u$, and the level-$L$ hole is $[nu,(n+2)u)$ modulo $d_L=2(n+1)u$. For $x\in\R$ the residues modulo $d_L$ of the points $x+2ku$, $0\le k\le n$, form a coset of the subgroup $2u\Z/2(n+1)u\Z$, which has $n+1$ elements spaced $2u$ apart; a half-open interval of length $2u$ contains exactly one of them. So $x+kt^*\notin P_L$ for some $k\le n$, and $x\notin E'-kt^*$. If $\tau_{E'}>t^*$, then $(C_\tau)$ for some $\tau>t^*$ would give $\mu(\bigcap_{k\le n'}(E'-kt^*))\ge\mu(E')/2>0$ with $n'=[8R/\mu(E')]$; hence $\tau_{E'}\le t^*$. The bound of Theorem~\ref{thm:A} is at least $2n'\log\frac1{\tau}\ge2n\log\frac1{t^*}$, and $\frac1{t^*}=\frac{(n+1)Q^{L-1}}{d_1}\ge Q^{L-1}$. Finally, every component of $E_\SC$ has length at most $(1-\rho)d_L<d_L$, so $E_\SC$ has $K\ge\mu/d_L\ge\mu Q^{L-1}$ components, and $\log\frac{A_1KR^3}{\mu^5}\ge(L-1)\log Q$.
+\end{proof}
+
+Thus, at fixed $\mu$ and $L\ge2$, the bounds of Section~\ref{sec:A} tend to infinity as $Q\to\infty$. Theorem~\ref{thm:B9} below shows that $C(E_\SC,\Lambda)$ stays bounded.
+
+\begin{lemma}[lattice shifts]\label{lem:B6}
+Assume $\rho\le\frac19$, $Q\ge16$ and $d_1<\mu/2$, where $\mu=\mu(E_\SC)$, and let $n\ge1$ be an integer and $E_t=\bigcap_{k=0}^n(E_\SC-kt)$. For $1\le j\le L$ and every $t\in d_{j+1}\Z\cap(0,\frac{d_j}{4n}]$ we have $\mu(E_t)\ge0.572\,\mu$.
+\end{lemma}
+
+\begin{proof}
+Fix $j$ and $t$. By (F2), $P_{>j}-kt=P_{>j}$, so $E_\SC-kt=(W_j-kt)\cap P_{>j}$ and $E_t=V\cap P_{>j}$ with $V=\bigcap_{k=0}^n(W_j-kt)\subset W_j$. By (F1) and $t\in d_{j+1}\Z$, $V$ is a union of $d_{j+1}$-cells, so by (F2) $\mu(E_t)=(1-\rho)^{L-j}\mu(V)$; also $\mu=(1-\rho)^{L-j}\mu(W_j)$. If $x\in[\alpha,\beta-nt)$ for a component $[\alpha,\beta)$ of $W_j$, then $x+kt\in[\alpha,\beta)$ for $0\le k\le n$ (there is no wrap-around, since $\beta\le1$), so $x\in V$. Hence $\mu(W_j\setminus V)\le c_jnt\le c_jd_j/4$. By (F1), using $\mu(W_{i-1})/\mu(W_j)=(1-\rho)^{i-1-j}$ and $d_j/d_i=Q^{i-j}$,
+\[
+\frac{c_jd_j}{\mu(W_j)}=\frac{d_j}{\mu(W_j)}+\frac1{1-\rho}\sum_{m=0}^{j-1}\bigl((1-\rho)Q\bigr)^{-m}<\frac{d_1}{\mu}+\frac1{1-\rho}\cdot\frac1{1-\frac1{(1-\rho)Q}}<\frac12+\frac98\cdot\frac{128}{119}<1.711,
+\]
+since $\frac1{1-\rho}\le\frac98$ and $(1-\rho)Q\ge\frac{128}9$. So $\mu(W_j\setminus V)<0.428\,\mu(W_j)$, and $\mu(E_t)/\mu=\mu(V)/\mu(W_j)>0.572$.
+\end{proof}
+
+For $j<L$ the lattice condition $t\in d_{j+1}\Z$ cannot be dropped: by Proposition~\ref{prop:obstruction}, $\mu(E_{t^*})=0$ for $t^*=d_L/(n+1)<d_1/(4n)$ when $\rho=\frac1{n+1}$ and $L\ge2$.
+
+\begin{lemma}[root reflection]\label{lem:B10}
+Let $f\in L^2(\T)$, $t_0>0$, $\kappa\ge0$, and let $a\in\C^{n+1}$ be a unit vector with $\|\sum_{k=0}^na_kS_{kt_0}f\|\le\kappa$. Let $K\in\N$ and $T=Kt_0$. There are $d\le n$ and $B\in\C^{d+1}$ with $B_d=1$ such that $G=\sum_{k=0}^dB_kS_{kT}f$ satisfies $\|G\|\le(2K)^d\kappa$. If $|B_{k_1}|=\max_k|B_k|$, then for almost every $x$
+\[
+|f(x)|^2\le(d+1)\Bigl(|G(x-k_1T)|^2+\sum_{k\ne k_1}|f(x+(k-k_1)T)|^2\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:multiplier}, $\sum_m|\hat f(m)|^2|q(e^{2\pi imt_0})|^2\le\kappa^2$ with $q=q_a$, and $\hat G(m)=P(e^{2\pi imT})\hat f(m)$ for $P(W)=\sum_kB_kW^k$. So it suffices to find a monic $P$ of degree $d\le n$ with $|P(w^K)|\le(2K)^d|q(w)|$ for $|w|=1$. Let $d=\deg q$. If $d=0$, take $P=1$. Otherwise $q(w)=\alpha\prod_{i=1}^d(w-w_i)$. Put $v_i=w_i$ if $|w_i|\le1$ and $v_i=1/\bar w_i$ if $|w_i|>1$. For $|w|=1$ and $w_i\ne0$ we have $|w-w_i|=|w_i|\,|w-1/\bar w_i|$, hence $|q(w)|=|\alpha'|\prod_i|w-v_i|$ on $\T$ with $|\alpha'|=|\alpha|\prod_{|w_i|>1}|w_i|$. Since $|a|=1$, $1\le\sup_\T|q|\le|\alpha'|\prod_i(1+|v_i|)\le2^d|\alpha'|$. Let $P(W)=\prod_{i=1}^d(W-v_i^K)$. Since $w^K-v_i^K=(w-v_i)\sum_{l=0}^{K-1}w^{K-1-l}v_i^l$ and the sum has modulus at most $K$ for $|w|=1$, $|v_i|\le1$, we get $|P(w^K)|\le K^d\prod_i|w-v_i|\le(2K)^d|q(w)|$. For the pointwise bound, $S_{-k_1T}G=\sum_kB_kS_{(k-k_1)T}f$, so $|B_{k_1}||f(x)|\le|G(x-k_1T)|+\sum_{k\ne k_1}|B_k||f(x+(k-k_1)T)|$ almost everywhere; divide by $|B_{k_1}|\ge|B_d|=1$ and apply Cauchy--Schwarz to the $d+1$ terms.
+\end{proof}
+
+The offsets $k-k_1$, $k\ne k_1$, in Lemma~\ref{lem:B10} are $d\le n$ distinct nonzero integers in $[-n,n]$. The next lemma explains why such a recurrence can jump out of a hole.
+
+\begin{lemma}[jump lemma]\label{lem:B8}
+\textup{(a)} Let $p(x)=\sum_{l=1}^{n'}c_le^{i\omega_lx}$ be an exponential polynomial with at most $n$ real frequencies \textup($n'\le n$\textup), let $x_0\in\R$ and $s>0$. Then
+\[
+|p(x_0)|\le n\max_{0<|j|\le n}|p(x_0+js)|\quad\text{and}\quad|p(x_0)|^2\le n\sum_{0<|j|\le n}|p(x_0+js)|^2 .
+\]
+\textup{(b)} Let $\rho\le\frac1{n+1}$, let $Q,s\in\N$ with $\rho Q\in\N$ and $\rho Q\le s\le(1-\rho)Q/n$, and let $\cB=\{b,b+1,\dots,b+\rho Q-1\}\bmod Q$. If $N_0\bmod Q\in\cB$ and $0<|j|\le n$, then $(N_0+js)\bmod Q\notin\cB$, and $|js|<Q$.
+\end{lemma}
+
+\begin{proof}
+(a) Let $u_j=p(x_0+js)=\sum_lc_le^{i\omega_lx_0}z_l^j$ with $z_l=e^{i\omega_ls}$, let $z_1',\dots,z_d'$ be the distinct values among the $z_l$ ($d\le n$), and let $\chi(z)=\prod_{r\le d}(z-z_r')=\sum_{k=0}^d\sigma_kz^k$, $\sigma_d=1$. Then $\sum_k\sigma_ku_{m+k}=0$ for all $m\in\Z$. Choose $k_1$ with $|\sigma_{k_1}|=\max_k|\sigma_k|\ge1$ and take $m=-k_1$: $u_0=-\sum_{k\ne k_1}(\sigma_k/\sigma_{k_1})u_{k-k_1}$, a sum of $d$ terms with distinct indices in $[-d,d]\setminus\{0\}$ and coefficients of modulus at most $1$. Both bounds follow (the second by Cauchy--Schwarz).
+(b) Write $N_0\equiv b+r$ with $0\le r<\rho Q$; we show that $r+js$ is congruent modulo $Q$ to an element of $[\rho Q,Q-1]$. If $1\le j\le n$, then $\rho Q\le s\le r+js\le\rho Q-1+(1-\rho)Q=Q-1$. If $-n\le j\le-1$, then $-(1-\rho)Q\le-ns\le r+js\le\rho Q-1-s\le-1$, so $r+js+Q\in[\rho Q,Q-1]$. Finally $|js|\le ns\le(1-\rho)Q<Q$.
+\end{proof}
+
+\begin{remark}\label{rem:n+1}
+Part (a) fails for $n+1$ frequencies: $p(x)=\frac1{n+1}\sum_{l=0}^ne^{2\pi il(x-x_0)/((n+1)s)}$ has $p(x_0)=1$ and $p(x_0+js)=0$ for $0<|j|\le n$. The count matters: the shift step (Lemma~\ref{lem:shift}) gives $n+1$ shifts, that is, a polynomial $q$ of degree at most $n$, so the recurrence of Lemma~\ref{lem:B10} has order $d\le n$; and the range of $s$ in (b) is nonempty exactly when $\rho\le\frac1{n+1}$. The proof of Theorem~\ref{thm:B9} uses (b) together with the inhomogeneous recurrence of Lemma~\ref{lem:B10}, not (a).
+\end{remark}
+
+\begin{theorem}[periodic Swiss cheese]\label{thm:B9}
+Let $\Lambda\in\cZ_R$, let $E=E_\SC$ be as in Definition~\ref{def:SC} with $\mu=\mu(E)$, and let $n=[8R/\mu]$. Assume
+\[
+\rho\le\frac1{n+1},\qquad4\mid\rho Q,\qquad d_1<\frac\mu2,\qquad M\ge3 .
+\]
+Let $C_L=[\sigma_L,Md_1-\sigma_L)$ with $\sigma_L=\sum_{j=1}^Ld_j$. Then $C_L$ is an arc of length at least $Md_1-\frac{72}{35}d_1$, and for every $f\in L^2_\Lambda$
+\[
+\int_{C_L}|f|^2\dd\mu\le\bigl(1+n(n+1)\bigr)^L\Bigl(1+\frac{8\cdot64^n}{\mu}\Bigr)\int_E|f|^2\dd\mu .
+\]
+\end{theorem}
+
+\begin{proof}
+Since $\mu\le\mu(I)\le1$ and $R\ge1$, we have $n\ge8$, so $\rho\le\frac19$; and $\rho Q\ge4$ gives $Q\ge36$. Thus Lemma~\ref{lem:B6} applies. For $1\le j\le L$ put
+\[
+t_j=\frac{\rho d_j}4=\frac{\rho Q}4\,d_{j+1}\in d_{j+1}\N,\qquad T_j=4t_j=\rho d_j=s\,d_{j+1},\quad s=\rho Q .
+\]
+Then $0<t_j\le\frac{d_j}{4(n+1)}<\frac{d_j}{4n}$, and $T_j$ is the length of a level-$j$ hole.
+
+\emph{The recurrences.} Fix $f\in L^2_\Lambda$ and let $\kappa^2=\frac{4(n+1)}\mu\int_E|f|^2$. By Lemma~\ref{lem:B6}, $\mu(E_{t_j})>\mu/2$; by Lemma~\ref{lem:shift}, there is a unit vector $a^{(j)}$ with $\|\sum_ka^{(j)}_kS_{kt_j}f\|\le\kappa$; by Lemma~\ref{lem:B10} with $K=4$, there are $d_{(j)}\le n$, $G_j$ with $\|G_j\|^2\le64^n\kappa^2$ and an index $k_1$ (all depending on $j$ and $f$) such that, for almost every $x$,
+\begin{equation}\label{eq:rec}
+|f(x)|^2\le(d_{(j)}+1)\Bigl(|G_j(x-k_1T_j)|^2+\sum_{k\ne k_1}|f(x+(k-k_1)T_j)|^2\Bigr).
+\end{equation}
+
+\emph{The arcs $J_j$.} Let $J_0=I$ and let $J_j=[\alpha_j,\beta_j)$ with $\alpha_j=\alpha_{j-1}+d_j$, $\beta_j=\beta_{j-1}-d_j$; that is, $J_j$ is $J_{j-1}$ without its first and last $d_j$-cell. Since $\alpha_j,\beta_j\in d_j\Z$, $J_j$ is a union of $d_j$-cells, and every $d_j$-cell $[c,c+d_j)\subset J_j$ has both neighbours $[c-d_j,c)$ and $[c+d_j,c+2d_j)$ in $J_{j-1}$. We have $C_L=J_L$ and $|J_L|=Md_1-2\sum_jd_j\ge Md_1-2d_1\frac{Q}{Q-1}\ge Md_1-\frac{72}{35}d_1>0$.
+
+\emph{The chain of sets.} Let $A_0=E$, $H^{(j)}=(J_j\setminus P_j)\cap P_{>j}$ and $A_j=A_{j-1}\cup H^{(j)}$.
+
+\emph{Claim 1: $A_j\supset J_j\cap P_{>j}$.} For $j=0$, $A_0=E=J_0\cap P_{>0}$. If the claim holds for $j-1$, then, since $P_j\cap P_{>j}=P_{>j-1}$,
+\[
+J_j\cap P_{>j}\subset(J_{j-1}\cap P_{>j-1})\cup\bigl((J_j\setminus P_j)\cap P_{>j}\bigr)\subset A_{j-1}\cup H^{(j)}=A_j .
+\]
+
+\emph{Claim 2: $H^{(j)}+mT_j\subset A_{j-1}$ for $0<|m|\le n$.} Let $x\in H^{(j)}$, let $[c,c+d_j)\subset J_j$ be its $d_j$-cell, and write $x=c+(N_0+\vartheta)d_{j+1}$ with $N_0\in\{0,\dots,Q-1\}$ and $\vartheta\in[0,1)$. Since $x\notin P_j$, $N_0$ lies in the block $\cB=\{\frac{1-\rho}2Q,\dots,\frac{1+\rho}2Q-1\}$ of $\rho Q$ residues. Now $x+mT_j=c+(N_0+ms+\vartheta)d_{j+1}$. By Lemma~\ref{lem:B8}(b), applicable because $\rho Q\le s\le(1-\rho)Q/n$ is equivalent to $\rho\le\frac1{n+1}$, we have $N_0+ms=eQ+r$ with $r\in\{0,\dots,Q-1\}\setminus\cB$, and $e\in\{-1,0,1\}$ because $|ms|<Q$. So $x+mT_j$ lies in the $d_j$-cell $[c+ed_j,c+(e+1)d_j)$, which is contained in $J_{j-1}$, at a position outside the level-$j$ hole; that is, $x+mT_j\in J_{j-1}\cap P_j$. Moreover $x+mT_j\in P_{>j}$ by (F2), as $mT_j\in d_{j+1}\Z$. By Claim~1 for $j-1$, $x+mT_j\in J_{j-1}\cap P_{>j-1}\subset A_{j-1}$. (All points lie in $[0,Md_1)$, so there is no wrap-around.)
+
+\emph{The recursion.} Let $S_j=\int_{A_j}|f|^2$. Integrate \eqref{eq:rec} over $H^{(j)}$. The offsets $(k-k_1)T_j$ are of the form $mT_j$ with $0<|m|\le n$, so by Claim~2, $\int_{H^{(j)}}|f(x+mT_j)|^2dx\le S_{j-1}$; and $\int_{H^{(j)}}|G_j(x-k_1T_j)|^2dx\le\|G_j\|^2$. Hence
+\[
+S_j\le S_{j-1}+\int_{H^{(j)}}|f|^2\le\bigl(1+n(n+1)\bigr)S_{j-1}+(n+1)64^n\kappa^2 .
+\]
+With $X=1+n(n+1)$ and $Y=(n+1)64^n\kappa^2$ this reads $S_j+\frac Y{X-1}\le X(S_{j-1}+\frac Y{X-1})$, so $S_L\le X^L(S_0+\frac Y{X-1})$. Since $\frac Y{X-1}=\frac{64^n\kappa^2}{n}=\frac{4(n+1)}{n}\frac{64^n}{\mu}\int_E|f|^2\le\frac{8\cdot64^n}{\mu}\int_E|f|^2$ and $S_0=\int_E|f|^2$, and since $C_L=J_L\cap P_{>L}\subset A_L$ by Claim~1, the theorem follows.
+\end{proof}
+
+Level $j$ is filled at step $j$, from the coarsest level to the finest. The jump $T_j=\rho d_j$ equals the length of a level-$j$ hole and $nT_j\le(1-\rho)d_j$, so of the points $x+mT_j$, $|m|\le n$, only $x$ lies in a level-$j$ hole; the finer structure $P_{>j}$ is invariant under these jumps; and the coarser levels are already filled inside $J_{j-1}$. Every level uses the same $\kappa$, that of $E$, and the factor $64^n$ from Lemma~\ref{lem:B10} enters only additively. No measurability in the shift parameter is needed here: each level uses the single shift $t_j$, and $a^{(j)}$, $G_j$ and $k_1$ depend only on $f$ and $j$.
+
+\begin{corollary}[exponent $1$ on periodic Swiss cheese]\label{cor:Z3}
+Under the hypotheses of Theorem~\ref{thm:B9}, assume moreover $M\ge8$ and $L\le n$. Then
+\[
+\log C(E_\SC,\Lambda)\le\frac{30R}{\mu}\log\frac{5A_1R^3}{\mu^5}+\log\frac{18A_1R}{\mu^3}=O\Bigl(\frac R\mu\log\frac{2R}\mu\Bigr),
+\]
+uniformly in $Q$, $M$, $d_1$, $L\le n$ and $\Lambda\in\cZ_R$.
+\end{corollary}
+
+\begin{proof}
+Since $M\ge8$, $\ell=|C_L|\ge(1-\frac{72}{280})Md_1\ge0.742\,Md_1\ge\frac8{11}\mu$, and $\ell<Md_1\le1$. By Corollary~\ref{cor:arcs} for the arc $C_L$,
+\[
+\log C(C_L,\Lambda)\le\frac{16R}{\ell}\log\frac{A_1R^3}{\ell^5}+\log\frac{A_1R}{\ell^2}\le\frac{22R}{\mu}\log\frac{5A_1R^3}{\mu^5}+\log\frac{2A_1R}{\mu^2}.
+\]
+By Theorem~\ref{thm:B9}, $\|f\|^2\le C(C_L,\Lambda)\int_{C_L}|f|^2\le C(C_L,\Lambda)(1+n(n+1))^L(1+8\cdot64^n/\mu)\int_E|f|^2$. Since $L\le n\le8R/\mu$, $1+n(n+1)\le3n^2\le192R^2/\mu^2$ and $1+8\cdot64^n/\mu\le9\cdot64^n/\mu$, the last two factors contribute at most $\frac{8R}{\mu}\log\frac{12288R^2}{\mu^2}+\log\frac9\mu\le\frac{8R}\mu\log\frac{5A_1R^3}{\mu^5}+\log\frac9\mu$.
+\end{proof}
+
+\begin{remark}[hypotheses, examples and a lower bound]\label{rem:SC-lower}
+(1) The proof uses $Q\ge16$ only, which is automatic; the ratio $Q$ of consecutive scales is otherwise arbitrary. The condition $4\mid\rho Q$ places $t_j$ on the lattice $d_{j+1}\Z$; $M\ge8$ is used only for $|C_L|\ge0.742|I|$; and $L\le n$ is used only in the final count, so for general $L$ one gets $\log C(E_\SC,\Lambda)\le O(\frac R\mu\log\frac{2R}\mu)+L\log(3n^2)$. Also $(1-\rho)^{-L}\le(1+\frac1n)^n<e$ when $\rho\le\frac1{n+1}$ and $L\le n$, so $|I|<e\mu$.
+(2) Such sets exist for every $R$, every $n\ge22R$, every $1\le L\le n$ and arbitrarily large $Q$: take $\rho=\frac1{n+1}$ and $Q=4(n+1)s$ with $s\in\N$, so that $\rho Q=4s$ and $(1-\rho)Q/2=2ns$; then choose $d_1=1/N_1$ and $M=\lfloor bN_1\rfloor$ with $b=8R(1+\frac1n)^L/n$, which is less than $1$ because $n\ge22R>8eR$, and with $N_1$ large, so that $M\ge8$ and $\mu=Md_1(1-\rho)^L\in(\frac{8R}{n+1},\frac{8R}n]$, that is, $[8R/\mu]=n$; finally $d_1=|I|/M\le e\mu/8<\mu/2$. For $\rho=\frac1{n+1}$ and $L\ge2$, Proposition~\ref{prop:obstruction} applies to these sets.
+(3) The power $1$ is attained on this family. If $|I|\le\frac1{6\pi e^2}$, Bertrand's postulate gives a prime $p\in(x,2x]$, $x=\frac1{3\pi e^2|I|}\ge2$; then $p\ge3$ and the arc $J_p$ of Proposition~\ref{prop:lower} has length $\frac{2}{3\pi e^2p}\ge|I|$. By the monotonicity and translation invariance of $C(\cdot,\Lambda)$, $C(E_\SC,S_p)\ge C(I,S_p)\ge C(J_p,S_p)\ge\frac{3\pi}2e^{2p}$, so $\log C(E_\SC,S_p)\ge2p\ge\frac{2}{3\pi e^2|I|}\ge\frac{2}{3\pi e^3\mu}$, with $S_p\in\cZ_1$.
+(4) At fixed $\mu$, Proposition~\ref{prop:obstruction} and Corollary~\ref{cor:Z3}, applied to the sets in (2) with $L\ge2$, show that $\tau_E$ can tend to $0$ while $\sup_{\Lambda\in\cZ_R}C(E,\Lambda)$ stays bounded. So the factor $\log\frac1{\tau_E}$ in Theorem~\ref{thm:A} does not reflect the size of $C(E,\Lambda)$ for general sets.
+\end{remark}
+
+\section{Lower bounds and the exceptional subspace}\label{sec:lower}
+
+A set $\Lambda$ with $R(\Lambda)\le1$ is called a \emph{$B_2$ set} (a Sidon set in the sense of additive number theory). We use the Erd\H{o}s--Tur\'an sets.
+
+\begin{lemma}[Erd\H{o}s--Tur\'an \cite{ET}]\label{lem:ET}
+For an odd prime $p$, the set $S_p=\{a_k=2pk+(k^2\bmod p):0\le k\le p-1\}\subset[0,2p^2)$ satisfies $R(S_p)=1$, and consecutive elements of $S_p$ differ by at least $p+1$.
+\end{lemma}
+
+\begin{proof}
+Write $a_k=2pk+r_k$ with $0\le r_k<p$, $r_k\equiv k^2$. If $a_{k_1}-a_{k_2}=a_{k_3}-a_{k_4}$, then $2p(k_1-k_2-k_3+k_4)=r_{k_2}+r_{k_3}-r_{k_1}-r_{k_4}\in(-2p,2p)$, so $k_1+k_4=k_2+k_3=:\sigma$ and $r_{k_1}+r_{k_4}=r_{k_2}+r_{k_3}$. Hence $k_1^2+k_4^2\equiv k_2^2+k_3^2$ and, as $p$ is odd, $k_1k_4\equiv k_2k_3\pmod p$. So $\{k_1,k_4\}$ and $\{k_2,k_3\}$ are the multisets of roots in $\mathbb F_p$ of the same polynomial $z^2-\sigma z+k_1k_4$, hence equal. Either $(k_1,k_4)=(k_2,k_3)$, and the difference is $0$, or $(k_1,k_2)=(k_3,k_4)$, and the two representations coincide. Thus $N_{S_p}(r)\le1$ for $r\ne0$. Consecutive elements differ by $2p+r_{k+1}-r_k\ge p+1$.
+\end{proof}
+
+\begin{proposition}[lower bound on arcs for $B_2$ spectra]\label{prop:lower}
+\textup{(i)} For every odd prime $p$ and the arc $J_p=[-\ell_p/2,\ell_p/2]$ with $\ell_p=\frac{2}{3\pi e^2p}$,
+\[
+C(J_p,S_p)\ge\frac{3\pi}{2}e^{2p},\qquad\text{so}\qquad\log C(J_p,S_p)\ge\frac{4}{3\pi e^2\,\mu(J_p)} .
+\]
+\textup{(ii)} $D_1(m)\ge\exp(c_1/m)$ for $0<m\le\frac1{9\pi e^2}$, where $c_1=\frac{2}{3\pi e^2}$. In particular $\beta^*\ge1$ already for $R=1$ and arcs.
+\end{proposition}
+
+\begin{proof}
+(i) Let $\bar a=\frac12(\min S_p+\max S_p)$; then $|a_k-\bar a|<p^2$. Choose $0\ne(c_k)\in\C^p$ with $\sum_kc_k(a_k-\bar a)^j=0$ for $0\le j\le p-2$ (these are $p-1$ equations in $p$ unknowns) and let $f=\sum_kc_ke_{a_k}$, so $\|f\|^2=\sum_k|c_k|^2$. For real $y$, $|e^{iy}-\sum_{j<m}(iy)^j/j!|\le|y|^m/m!$; since the moment conditions cancel the Taylor terms of order at most $p-2$ of $e^{-2\pi i\bar ax}f(x)=\sum_kc_ke^{2\pi i(a_k-\bar a)x}$,
+\[
+|f(x)|\le\sum_k|c_k|\frac{(2\pi|a_k-\bar a||x|)^{p-1}}{(p-1)!}.
+\]
+On $J_p$, $2\pi|a_k-\bar a||x|<\frac{2\pi p^2}{3\pi e^2p}=\frac{2p}{3e^2}\le\frac{p-1}{e^2}$ (as $p\ge3$), and $(p-1)!\ge((p-1)/e)^{p-1}$; so $|f(x)|\le e^{-(p-1)}\sum_k|c_k|\le e^{-(p-1)}\sqrt p\,\|f\|$. Hence $\int_{J_p}|f|^2\le\ell_p\,p\,e^{-2(p-1)}\|f\|^2$ and $C(J_p,S_p)\ge\frac{e^{2p-2}}{p\ell_p}=\frac{3\pi}2e^{2p}$. Also $2p=\frac{4}{3\pi e^2\ell_p}$.
+(ii) Let $x=\frac{1}{3\pi e^2m}\ge3$. By Bertrand's postulate there is a prime $p\in(x,2x]$; it is odd, and $\ell_p\ge\frac{2}{3\pi e^2\cdot2x}=m$. So $D_1(m)\ge C(J_p,S_p)\ge e^{2p}\ge e^{2x}=e^{c_1/m}$.
+\end{proof}
+
+The family $S_p$ depends on $\mu$. One spectrum suffices.
+
+\begin{proposition}[one infinite $B_2$ spectrum]\label{prop:infinite}
+Let $p_1$ be an odd prime and $X_1=0$. For $l\ge1$ let $B_l=5p_l^2+S_{p_l}$, $X_{l+1}=\max B_l$, and let $p_{l+1}$ be a prime with $p_{l+1}>\max(2X_{l+1}+1,p_l)$. Then $\Lambda_\infty=\bigcup_lB_l$ satisfies $R(\Lambda_\infty)=1$, and $C(J_{p_l},\Lambda_\infty)\ge\frac{3\pi}2e^{2p_l}$ for every $l$.
+\end{proposition}
+
+\begin{proof}
+All $p_l$ are odd ($p_l>2X_l+1\ge91$ for $l\ge2$), and $B_l\subset[5p_l^2,7p_l^2)$. Let $r>0$ and $r=x-y$ with $x\in B_l$, $y\in B_{l'}$; since the blocks are increasing, $l\ge l'$. If $l=l'$, then $r\in[p_l+1,2p_l^2)$ by Lemma~\ref{lem:ET}. If $l>l'$, then $y\le X_l<p_l/2$ and $r\in(4p_l^2,7p_l^2)$. Since $p_{l+1}>2X_{l+1}\ge10p_l^2$, the intervals $[p_l+1,2p_l^2)$, $(4p_l^2,7p_l^2)$, $[p_{l+1}+1,2p_{l+1}^2)$, \dots\ are disjoint and increasing, so $r$ determines $l$ and whether $l=l'$. If $l=l'$, the representation is unique by Lemma~\ref{lem:ET}. If $l>l'$ and $x-y=x'-y'$ with $x,x'\in B_l$ and $y,y'\le X_l$, then $|x-x'|=|y-y'|\le X_l<p_l+1$, so $x=x'$ and $y=y'$. Hence $R(\Lambda_\infty)=1$. The last claim follows from Proposition~\ref{prop:lower}, since $C(E,\Lambda_\infty)\ge C(E,B_l)=C(E,S_{p_l})$.
+\end{proof}
+
+\begin{remark}[credits; $B_2$ sets versus Sidon sets]\label{rem:sidon}
+The lower bound $\beta^*\ge1$ is in \cite{Na1}, via Mandelbrojt's theorem and random spectra (\S\ref{sec:problem}). Mandelbrojt's theorem, direction (c)$\Rightarrow$(a), applied to $\Lambda_\infty$ also shows that no bound $\exp(B\mu^{-\beta})$ with $\beta<1$ holds on arcs for this one spectrum, since $\Lambda_\infty$ has $p_l$ elements in an interval of length $2p_l^2$. What Propositions~\ref{prop:lower} and~\ref{prop:infinite} add is an elementary proof with $R=1$, an explicit constant, and the bound $e^{c/\mu}$ itself rather than $e^{c/\mu^{1-\eps}}$. The mechanism is that a block of $k$ frequencies of span of order $k^2$, which is the largest density allowed by \textup{(3.1)}, supports $k-1$ vanishing moments, so a function in its span can be as small as $e^{-ck}$ on an arc of length of order $1/k$. Throughout, ``$B_2$'' cannot be replaced by ``Sidon'' in the sense of harmonic analysis. For instance, a Hadamard lacunary sequence $\{m_k\}$, $m_{k+1}\ge qm_k>0$, is such a Sidon set, satisfies \textup{(3.1)} (see \cite{Na2}, l.~53--55), and has at most $1+\log_q(N+1)$ elements in any interval of length $N$; Mandelbrojt's theorem then gives, for every $\sigma\in(0,1)$, a constant $C_\sigma$ with $C(\gamma,\Lambda)\le\exp(C_\sigma\mu(\gamma)^{-\sigma/(1-\sigma)})$ for all arcs $\gamma$, and Nazarov \cite{Na2} proves $C(E,\Lambda)\le\exp\{B\log^{10}\frac2{\mu(E)}\}$ for all $E$. More generally, a Sidon set $\Lambda$ in the sense of harmonic analysis satisfies $\|g\|_p\le C\sqrt p\,\|g\|_2$ for $g\in L^2_\Lambda$ and $p\ge2$ (Rudin \cite{Ru}). If $\Lambda$ has $k$ elements in an interval of length $N\ge3$, their sum $g$ satisfies $|g|\ge k/2$ on an arc of length $\frac1{3N}$, and $p=\log(3N)$ gives $\frac k{2e}\le C\sqrt{pk}$; so $k=O(\log N)$, and Mandelbrojt's theorem applies as for Hadamard sequences.
+\end{remark}
+
+\begin{proposition}[the exceptional subspace cannot be small]\label{prop:dimension}
+Let $p$ be an odd prime and $J$ an arc of length $\mu=\frac1{12\pi ep}$. Then the compression $T_J$ of multiplication by $\chi_J$ to $L^2_{S_p}$ has at least $\lceil p/2\rceil\ge\frac1{24\pi e\mu}$ eigenvalues in $[0,\mu p4^{1-p}]\subset[0,\frac\mu4]$, counted with multiplicity. Consequently, if $V\subset L^2_{S_p}$ is a subspace with $\int_J|g|^2\ge\frac\mu2\|g\|^2$ for all $g\perp V$, then $\dim V\ge\frac1{24\pi e\mu}$. The same holds for every $\Lambda\supset S_p+N$, $N\in\Z$; for instance for $\Lambda_\infty$ and arcs of length $\frac1{12\pi ep_l}$.
+\end{proposition}
+
+\begin{proof}
+By translation invariance we may take $J=[-\mu/2,\mu/2]$. Let $m=\frac{p-1}2$, $\bar a$ as in the proof of Proposition~\ref{prop:lower}, and $W=\{\sum_kc_ke_{a_k}:\sum_kc_k(a_k-\bar a)^j=0,\ 0\le j\le m-1\}$, so $\dim W\ge p-m=\lceil p/2\rceil$. For $f\in W$ and $x\in J$, as before, $|f(x)|\le\sqrt p\,\|f\|(2\pi p^2\frac\mu2)^m/m!$. Since $\pi p^2\mu=\frac p{12e}$, $m!\ge(m/e)^m$ and $m\ge p/3$, we get $(\frac p{12e})^m(\frac em)^m=(\frac p{12m})^m\le4^{-m}$. Hence $\int_J|f|^2\le\mu p16^{-m}\|f\|^2=\mu p4^{1-p}\|f\|^2\le\frac\mu4\|f\|^2$, as $p\le4^{p-2}$. By the min--max principle, the $k$-th smallest eigenvalue of $T_J$ on the $p$-dimensional space $L^2_{S_p}$ is at most $\mu p4^{1-p}$ for $k\le\dim W$. If $V$ is as stated, then $W\cap V^\perp=\{0\}$, so $\dim V\ge\dim W\ge p/2=\frac{1}{24\pi e\mu}$. For $\Lambda\supset S_p+N$ use the subspace $e_NW\subset L^2_\Lambda$.
+\end{proof}
+
+Since $R(S_p)=1$, Lemma~\ref{lem:bad} gives an exceptional subspace of dimension at most $[4(1-\mu)/\mu]$, so for the class $\cZ_1$ its dimension bound is sharp up to an absolute factor (about $96\pi e$), already on arcs. Lowering the threshold $\frac\mu2$ to $\eta\mu$ does not help as long as $\eta>p4^{1-p}$, a quantity of size $e^{-O(1/\mu)}$.
+
+\begin{remark}\label{rem:LW}
+The phenomenon behind Proposition~\ref{prop:dimension} is classical: for frequencies in a window of length $W$ and an arc of measure $\mu$, all but about $W\mu$ eigenvalues of the corresponding concentration operator are small (Landau and Widom \cite{LW} prove precise asymptotics for the analogous operator on the real line), and by the Cauchy interlacing theorem the same holds for the compression to any subset of the window. Proposition~\ref{prop:dimension} is an elementary version for $S_p$, with exponentially small eigenvalues.
+\end{remark}
+
+\begin{remark}[comparison with the Rademacher setting]\label{rem:companion}
+For Rademacher Fourier series, Nazarov, Nishry and Sodin \cite{NNS} used an exceptional subspace of dimension of order $\log^2\frac2{\mu(E)}$, given by a Hilbert--Schmidt argument; the companion paper \cite{Iv} shows that the spectral subspace of the corresponding operator for $[0,\frac12\mu(E))$ has dimension $O(\log\frac2{\mu(E)})$, and this lowers the power of $\log\frac2{\mu(E)}$ from $6$ to $4$. Proposition~\ref{prop:dimension} shows that the analogous improvement is not available here: in the Zygmund setting the Hilbert--Schmidt bound $\dim V_E\le[4R(1-\mu)/\mu]$ is sharp up to a constant for the whole class $\cZ_1$. So, within Nazarov's scheme, the gap between the powers $1$ and $2$ lies entirely in the number of steps, that is, in the gain of measure per step (\S\ref{sec:budget}).
+\end{remark}
+
+\section{What would improve the exponent}\label{sec:implications}
+
+Let $\mu_*=\frac{4R}{4R+1}$. By Lemma~\ref{lem:bad}, $D_R(m)\le2/\mu_*$ for $m\ge\mu_*$, and $D_R(m)<\infty$ for every $m>0$ by Theorem~3.6. Nazarov's iteration is a gain of measure $d(\mu)=\mu^2/(32R)$ per step at a cost $\exp\{O(\frac R\mu\log\frac R\mu)\}$; via his difference lemma (l.~4180--4211) this gives $\beta^*\le2$. The next proposition records what a larger gain, or a doubling inequality, would give. For $A\ge1$ write $w_A(m)=A\frac Rm\log\frac{AR}m$.
+
+\begin{proposition}[implications]\label{prop:implications}
+\textup{(a)} Suppose that for some $R$ there are $A\ge1$, $c>0$ and $\mu_0\in(0,1)$ with
+\[
+D_R(\mu)\le e^{w_A(\mu)}D_R((1+c)\mu)\qquad(0<\mu\le\mu_0).\tag{ML1}
+\]
+Then $\log D_R(\mu)\le\frac{(1+c)A}{c}\frac R\mu\log\frac{AR}\mu+\log D_R(\mu_0)$ for $0<\mu\le\mu_0$. If this holds for every $R$, then $\beta^*=1$.
+
+\textup{(b)} Let $\alpha\ge0$. Suppose that for some $R$ there are $A\ge1$ and $c\in(0,1]$ such that for every $\Lambda\in\cZ_R$, every $E$ with $0<\mu=\mu(E)<\mu_*$ and every $f\in L^2_\Lambda$ there is a set $E_1\supset E$ \textup(which may depend on $f$\textup) with
+\[
+\mu(E_1\setminus E)\ge c\mu\Bigl(\frac\mu R\Bigr)^\alpha\quad\text{and}\quad\int_{E_1}|f|^2\le e^{w_A(\mu)}\int_E|f|^2 .\tag{ML2}
+\]
+Then $\log D_R(\mu)\le\frac{2^{2+\alpha}AR^{1+\alpha}}{c(1+\alpha)}\mu^{-1-\alpha}\log\frac{AR}\mu+\log\frac2{\mu_*}$ for $0<\mu<\mu_*$. If this holds for every $R$, then $\beta^*\le1+\alpha$.
+\end{proposition}
+
+\begin{proof}
+(a) Let $m_k=(1+c)^k\mu$ and $K=\min\{k:m_k>\mu_0\}$. Applying (ML1) at $m_0,\dots,m_{K-1}$ and using that $D_R$ is nonincreasing,
+\[
+\log D_R(\mu)\le\sum_{k<K}A\frac R{m_k}\log\frac{AR}{m_k}+\log D_R(m_K)\le A\frac R\mu\log\frac{AR}\mu\sum_{k\ge0}(1+c)^{-k}+\log D_R(\mu_0).
+\]
+For $\beta>1$ this gives $D_R(\mu)\le\exp(B\mu^{-\beta})$, so $\beta^*\le1$, and $\beta^*\ge1$ by Proposition~\ref{prop:lower}.
+
+(b) Let $d(m)=cm(m/R)^\alpha$ and $\psi=\log D_R$. The function $w_A$ is decreasing on $(0,1]$ and $m\mapsto m+d(m)$ is increasing. Let $E$ have measure $m'\ge\mu$. If $m'<\mu_*$, then for each $f$ the set $E_1$ of (ML2) has $\mu(E_1)\ge\mu+d(\mu)$, so $\|f\|^2\le D_R(\mu+d(\mu))e^{w_A(\mu)}\int_E|f|^2$; if $m'\ge\mu_*$, then $C(E,\Lambda)\le2/\mu_*$. Hence $\psi(\mu)\le w_A(\mu)+\max\{\psi(\mu+d(\mu)),\log\frac2{\mu_*}\}$ for $\mu<\mu_*$. Let $m_0=\mu$ and $m_{k+1}=m_k+d(m_k)$, and let $K$ be the first index with $m_K\ge\mu_*$; then $m_k<\mu_*<1$ for $k<K$, and $\psi(\mu)\le\sum_{k<K}w_A(m_k)+\log\frac2{\mu_*}$. Let $F(x)=x^{-2-\alpha}\log\frac{AR}x$, which is positive and decreasing on $(0,1)$; then $w_A(m_k)=\frac{AR^{1+\alpha}}c\,d(m_k)F(m_k)$. For $1\le k<K$ we have $m_k\le2m_{k-1}$, as $d(m)\le m$; hence $d(m_k)\le2^{1+\alpha}d(m_{k-1})=2^{1+\alpha}(m_k-m_{k-1})$ and $d(m_k)F(m_k)\le2^{1+\alpha}\int_{m_{k-1}}^{m_k}F$. Also $w_A(m_0)\le\frac{AR^{1+\alpha}}c\mu^{-1-\alpha}\log\frac{AR}\mu$. Summing, and using $\int_\mu^1F\le\frac{\mu^{-1-\alpha}}{1+\alpha}\log\frac{AR}\mu$ and $1+\frac{2^{1+\alpha}}{1+\alpha}\le\frac{2^{2+\alpha}}{1+\alpha}$,
+\[
+\psi(\mu)\le\frac{AR^{1+\alpha}}c\Bigl(\mu^{-1-\alpha}\log\frac{AR}\mu+2^{1+\alpha}\int_\mu^1F(x)\,dx\Bigr)+\log\frac2{\mu_*}\le\frac{2^{2+\alpha}AR^{1+\alpha}}{c(1+\alpha)}\mu^{-1-\alpha}\log\frac{AR}\mu+\log\frac2{\mu_*}.\qedhere
+\]
+\end{proof}
+
+Nazarov's step is (ML2) with $\alpha=1$ and $c=\frac1{32}$, and (b) then gives $\beta^*\le2$. In (b) only $A\ge1$ is needed, because each step is compared with the preceding interval $[m_{k-1},m_k]$, on which $F$ is evaluated inside $(0,1)$.
+
+\begin{remark}[a local form of (ML1)]\label{rem:local}
+(ML1) for all $R$ is equivalent, up to the values of the constants, to the following relative Zygmund--Remez inequality: for every $R$ there are $A$, $c$ and $\mu_0$ such that for all $\Lambda\in\cZ_R$, $E$ with $\mu(E)=\mu\le\mu_0$ and $f\in L^2_\Lambda$ there is $E^+\supset E$ with $\mu(E^+)\ge(1+c)\mu$ and $\int_{E^+}|f|^2\le e^{w_A(\mu)}\int_E|f|^2$. Indeed, this inequality gives $\|f\|^2\le D_R((1+c)\mu)e^{w_A(\mu)}\int_E|f|^2$, which is (ML1) for $\mu\le\mu_0/(1+c)$; conversely, (ML1) gives $D_R(\mu)\le e^{w_{A'}(\mu)}$ for $\mu\le\mu_0$ by (a), with $A'$ depending on $R$, and one can take $E^+=\T$. Corollary~\ref{cor:Z3} verifies the conclusion of (ML1), $C(E,\Lambda)\le e^{w_{A'}(\mu)}$, on periodic Swiss cheese.
+\end{remark}
+
+\begin{remark}[what would not suffice]\label{rem:notsuffice}
+(i) A smaller exceptional subspace is impossible for the class $\cZ_1$, by Proposition~\ref{prop:dimension}. (ii) Better absolute constants do not change the exponents. (iii) A one-step bound in terms of $\mu$ and $\tau_E$ alone cannot be uniform: by Proposition~\ref{prop:obstruction} with $L=2$ and $Q\to\infty$, $\tau_E$ can be arbitrarily small at fixed $\mu$. A uniform argument has to be insensitive to the finest scale of $E$, as Nazarov's measure-based iteration is, but with a gain larger than $\mu/n$ per step.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+The main question remains open.
+
+\begin{problem}\label{prob:main}
+Is $\beta^*<2$? Equivalently, is there $\beta<2$ such that for every $R$ some $B$ gives $C(E,\Lambda)\le\exp(B\mu(E)^{-\beta})$ for all $\Lambda\in\cZ_R$ and all measurable $E$?
+\end{problem}
+
+By Proposition~\ref{prop:implications}, each of the following lemmas would answer Problem~\ref{prob:main} positively.
+
+\begin{problem}[doubling lemma]\label{prob:ML1}
+Prove (ML1): for every $R$ there are $A$, $c$ and $\mu_0$ such that
+\[
+D_R(\mu)\le\exp\Bigl\{A\frac R\mu\log\frac{AR}\mu\Bigr\}D_R((1+c)\mu)\qquad(0<\mu\le\mu_0).
+\]
+This would give $\beta^*=1$.
+\end{problem}
+
+\begin{problem}[larger gain per step]\label{prob:ML2}
+Prove (ML2) for some $\alpha<1$: from any $E$ with $\mu(E)=\mu$, a set of measure at least $c\mu(\mu/R)^\alpha$ can be added at a cost $\exp\{A\frac R\mu\log\frac{AR}\mu\}$. This would give $\beta^*\le1+\alpha$.
+\end{problem}
+
+\begin{problem}[multi-scale dust]\label{prob:dust}
+Let $E$ be obtained from an arc $I$ by removing, at each of $L\asymp n$ levels $d_j=d_1Q^{1-j}$, one hole of length $\rho d_j$, $\rho=\frac1{n+1}$, in each $d_j$-cell, at independent uniformly random positions. Is $\log C(E,\Lambda)=o(n^2)$, with high probability and uniformly in $Q$ and $\Lambda\in\cZ_R$? For these sets there is no common lattice of good shifts, so the argument of Theorem~\ref{thm:B9} does not apply. Heuristically, for a shift $t$ much larger than $d_j$, the $n+1$ points $x+kt$ fall into level-$j$ holes independently, each with probability $\rho$, so only a fraction about $(1-\rho)^{n+1}\approx e^{-1}$ of the progressions survives each level, and $\mu(E_t)$ is exponentially small in $L$. Since $n\asymp R/\mu$, a positive answer is necessary for $\beta^*<2$; Theorem~3.6 gives $\log C(E,\Lambda)=O(n^{2+\eps})$.
+\end{problem}
+
+\begin{problem}\label{prob:beta>1}
+Is $\beta^*>1$? By Corollary~\ref{cor:near}, a sequence of examples with $\log C(E,\Lambda)\ge\mu(E)^{-\beta}$, $\beta>1$, must have $\tau_E<\exp(-c\mu^{1-\beta})$ and spectra of span larger than $\exp(c\mu^{1-\beta})$; by Corollary~\ref{cor:Z3} it cannot be built from periodic Swiss cheese with at most $n$ levels.
+\end{problem}
+
+\emph{Summary of the scope.} We have not determined $\beta^*$. We have proved the power $1$, up to logarithmic factors, for unions of $K$ arcs (with $\log K$), for spectra of span $N$ (with $\log N$), and for periodic Swiss cheese with at most $n$ levels (uniformly in the ratio of scales); a lower bound $\exp(c/\mu)$ for $B_2$ spectra on arcs; and the sharpness of the dimension of the exceptional subspace. The bound $\beta^*\le2$ of Theorem~3.6 has not been improved for general measurable sets.
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{NNS}
+
+\bibitem[Be]{Be}
+A.~S.~Belov, \emph{Quasianalyticity of the sum of a lacunary series}, Mat. Sb. \textbf{99(141)} (1976), no.~3, 433--467 (Russian); English transl. in Math. USSR-Sb. \textbf{28} (1976), no.~3, 389--419, \href{https://doi.org/10.1070/SM1976v028n03ABEH001659}{doi:10.1070/SM1976v028n03ABEH001659}.
+
+\bibitem[ET]{ET}
+P.~Erd\H{o}s and P.~Tur\'an, \emph{On a problem of Sidon in additive number theory, and on some related problems}, J. London Math. Soc. \textbf{16} (1941), no.~4, 212--215, \href{https://doi.org/10.1112/jlms/s1-16.4.212}{doi:10.1112/jlms/s1-16.4.212}.
+
+\bibitem[Iv]{Iv}
+Curated by Paata Ivanisvili, \emph{An improved exponent in the distributional inequality for Rademacher Fourier series}, preprint, 2026.
+
+\bibitem[LW]{LW}
+H.~J.~Landau and H.~Widom, \emph{Eigenvalue distribution of time and frequency limiting}, J. Math. Anal. Appl. \textbf{77} (1980), no.~2, 469--481, \href{https://doi.org/10.1016/0022-247X(80)90241-3}{doi:10.1016/0022-247X(80)90241-3}.
+
+\bibitem[Ma]{Ma}
+S.~Mandelbrojt, \emph{Quasianalytic classes of functions}, ONTI, Leningrad--Moscow, 1937 (Russian). Cited as in \cite{Be}, where the theorem quoted in \S\ref{sec:problem} is located on p.~84.
+
+\bibitem[Mi]{Mi}
+I.~M.~Mikheev, \emph{On lacunary series}, Mat. Sb. \textbf{98(140)} (1975), no.~4, 538--563 (Russian); English transl. in Math. USSR-Sb. \textbf{27} (1975), no.~4, 481--502, \href{https://doi.org/10.1070/SM1975v027n04ABEH002525}{doi:10.1070/SM1975v027n04ABEH002525}.
+
+\bibitem[Na1]{Na1}
+F.~L.~Nazarov, \emph{Local estimates of exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl. in St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717 (Zbl 0822.42001). Quoted from the English AMS-\TeX{} file \texttt{paper.tex}, dated 28 December 1992, posted on the author's web page, Michigan State University; archived copy of 22 March 2023: \url{https://web.archive.org/web/20230322034253/https://users.math.msu.edu/users/fedja/Published/paper.tex}. Line numbers refer to this file.
+
+\bibitem[Na2]{Na2}
+F.~L.~Nazarov, \emph{Summability of large powers of logarithm of classic lacunary series and its simplest consequences}, preprint, 1995. Plain \TeX{} file \texttt{logp.tex} posted on the author's web page, Michigan State University; archived copy of 22 March 2023: \url{https://web.archive.org/web/20230322021940/https://users.math.msu.edu/users/fedja/Preprints/logp.tex}. Line numbers refer to this file.
+
+\bibitem[NNS]{NNS}
+F.~Nazarov, A.~Nishry and M.~Sodin, \emph{Log-integrability of Rademacher Fourier series, with applications to random analytic functions}, Algebra i Analiz \textbf{25} (2013), no.~3, 147--184; English transl. in St. Petersburg Math. J. \textbf{25} (2014), no.~3, 467--494, \href{https://doi.org/10.1090/S1061-0022-2014-01300-3}{doi:10.1090/S1061-0022-2014-01300-3}; arXiv:1301.0529.
+
+\bibitem[Ra]{Ra}
+T.~Ransford, \emph{Potential Theory in the Complex Plane}, London Math. Soc. Student Texts \textbf{28}, Cambridge Univ. Press, Cambridge, 1995, \href{https://doi.org/10.1017/CBO9780511623776}{doi:10.1017/CBO9780511623776}.
+
+\bibitem[Ru]{Ru}
+W.~Rudin, \emph{Trigonometric series with gaps}, J. Math. Mech. \textbf{9} (1960), no.~2, 203--227, \href{https://doi.org/10.1512/iumj.1960.9.59013}{doi:10.1512/iumj.1960.9.59013}.
+
+\bibitem[Sa]{Sa}
+A.~Sartori, \emph{Asymptotic nodal length and log-integrability of toral eigenfunctions}, Comm. Math. Phys. \textbf{402} (2023), no.~2, 1513--1549, \href{https://doi.org/10.1007/s00220-023-04752-3}{doi:10.1007/s00220-023-04752-3}; arXiv:2101.06985.
+
+\bibitem[Zy]{Zy}
+A.~Zygmund, \emph{On a theorem of Hadamard}, Ann. Soc. Polon. Math. \textbf{21} (1948), 52--69.
+
+\end{thebibliography}
+
+\end{document}

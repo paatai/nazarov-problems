@@ -1,0 +1,36 @@
+L1.1 weight bounds: max sum 1/m = 1.000000 (<=1 OK), max x sum 1/m^2 = 1.999352 (<=2 OK)
+L1.1(c): 2 + 3/8 = 2.375 < 2.4 OK
+e^(4/(3e)) = 1.633142 < 1.634 OK; log x <= x^2/(2e): max = -5.40e-10
+Prop 3.0: 2 sqrt(9.6) e^(4/3e) 2^(1/6) (5/3)^(1/12) = 11.8536 <= 12 OK
+L4.0(ii): min_N (mu_N - 2/e) over N<=3000 and N=1e4..1e8 = 1.2263e-17 (>0 OK; mu_N decreases to 2/e)
+L4.0(ii) displayed identity at t=0.3: log(1-t/2)+(1/t-1)log(1-t) = -0.994760, log mu_N = -0.301613, difference = 0.693147 (= log 2 = 0.693147)  -> typo: identity is for log(mu_N/2)
+L4.0(iii): 1 + 2/e = 1.7358 < 2 OK
+Prop 4.2: G_delta const sqrt2 (5/3)^(1/4) = 1.60686 < 1.62 OK; delta<=1/20 => G<=1: OK; prefactor 11.8536 < 12 OK
+Thm B / Cor B.1: 12*(4 kappa log2 + 16 eta/3) = 48 kappa log2 + 64 eta; Cor B.1: 12*16/3 = 64.0
+L5.1: 1 + 4(1 + 1/(2e)) = 5.73576 <= 5.74 OK; 16/e = 5.8861 > 5.74 OK
+L5.1(ii): 6 e^(4/3e) 3^(1/6) = 11.7678 < 11.8 OK; (i): 2 sqrt3 * 2 = 6.9282 < 7 OK
+L5.1 absorption (4 lam/d)^d <= (4/(e th))^d rho^-th: OK on grid
+L5.1 absorbed form: max of log LHS - log RHS = -1.0275 (<=0 OK)
+Prop 5.2: 2 sqrt(9.6) 23.6 (5/3)^(1/24) = 149.390 < 150 OK
+Thm C: 24*(4 kappa log2 + 16 log(192/eta)) = 96 kappa log2 + 384 log(192/eta)
+P6.2: (1+1/(100q))^q <= e^0.01 OK; 3 e^0.01/100 = 0.03030 <= 0.031 OK; 3 + 0.0303 <= 3.05 OK; 1800e = 4892.9 < 4900 OK; 1/6 - 0.031 = 0.1357 > 1/8 OK; e^(4/3e) 3^(1/6) = 1.9613 < 2 OK
+P6.2: max log(1+R_i) - (c_i + th lam_i) on grid = -1.796 (<=0 OK)
+Thm D: 2 sqrt(9.6) * 2 * (5/3)^(1/16) = 12.796 < 13 OK; 3.05*16 = 48.8 < 49
+Cor D.1: loss 3.05*16*2 = 97.6 loglog; gain C0/16 => C0 > 1561.6 (<1600 OK); with 49: 1568
+Cor D.2: 16*(4 kappa log2 + 49 log(4900 (2q0)^2/eta)) -> 64 kappa log2 + 784 log(19600 q0^2/eta)
+L6.1: (log(e^k+x))^k concave on grid: OK
+P2.3 L=0.5: |h'(0)| = 0.41746098, formula 4/pi G(log1/G+K) = 0.41746098, norm^2 = 1.0
+P2.3 L=3: |h'(0)| = 0.56504255, formula 4/pi G(log1/G+K) = 0.56504255, norm^2 = 1.0
+P2.3 L=10: |h'(0)| = 0.05277907, formula 4/pi G(log1/G+K) = 0.05277907, norm^2 = 1.0
+flat N=5: log G = -0.80471896, -0.5 log N = -0.80471896
+   (C(1+0.5 log N))^(N-1)/(N-1)! with C=3: 3.580e+01
+flat N=17: log G = -1.41660667, -0.5 log N = -1.41660667
+   (C(1+0.5 log N))^(N-1)/(N-1)! with C=3: 2.784e+00
+flat N=64: log G = -2.07944154, -0.5 log N = -2.07944154
+   (C(1+0.5 log N))^(N-1)/(N-1)! with C=3: 3.429e-27
+P2.1 b=1: e^(pi ab)(alpha+beta) = 0.22307, bound 1/(2pi b)+1/(4pi b) = 0.23873
+P2.1 b=2: e^(pi ab)(alpha+beta) = 0.11712, bound 1/(2pi b)+1/(4pi b) = 0.11937
+P2.1 b=4: e^(pi ab)(alpha+beta) = 0.05938, bound 1/(2pi b)+1/(4pi b) = 0.05968
+P2.1 b=8: e^(pi ab)(alpha+beta) = 0.02980, bound 1/(2pi b)+1/(4pi b) = 0.02984
+P2.1 rearrangement check: f*(t) at t=1.2381 = 0.3000 (y = 0.3)
+(L*) n=0: K_empty(rho=1/sqrt2) = 1.000000 > rho^(1/8) = 0.957603

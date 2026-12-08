@@ -1,0 +1,10 @@
+a=1.0 Lambda=0.5 delta=0.1145: running max log(lhs/rhs) = -1.9719
+a=1.0 Lambda=1.0 delta=0.07652: running max log(lhs/rhs) = -1.9719
+a=1.0 Lambda=1.5 delta=0.07632: running max log(lhs/rhs) = -1.9719
+a=2.0 Lambda=0.5 delta=0.03855: running max log(lhs/rhs) = -1.9719
+a=2.0 Lambda=1.0 delta=0.0005891: running max log(lhs/rhs) = -1.9719
+a=2.0 Lambda=1.5 delta=0.0003928: running max log(lhs/rhs) = -1.9719
+a=3.0 Lambda=0.5 delta=0.03816: running max log(lhs/rhs) = -1.9719
+a=3.0 Lambda=1.0 delta=0.0001965: running max log(lhs/rhs) = -1.9719
+a=3.0 Lambda=1.5 delta=1.579e-7: running max log(lhs/rhs) = -1.9719
+max over all tested cases of log(|F_+|^2 / bound) = -1.97192 (must be <= 0)

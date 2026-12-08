@@ -1,0 +1,52 @@
+# half circle; dps=150; columns: pattern n A  -logK/n (from primal lower bound)  -logK/n (from dual upper bound)  log10 t*
+dense     1 A=2  primal 0.286579  dual 0.286579  log10t=1.06
+dense     1 A=4  primal 0.700627  dual 0.700627  log10t=3.02
+dense     1 A=8  primal 2.021724  dual 2.021724  log10t=6.73
+dense     2 A=2  primal 0.203917  dual 0.203917  log10t=2.23
+dense     2 A=4  primal 0.538029  dual 0.538029  log10t=6.48
+dense     2 A=8  primal 1.850450  dual 1.850450  log10t=13.68
+dense     3 A=2  primal 0.151382  dual 0.151382  log10t=3.51
+dense     3 A=4  primal 0.454123  dual 0.454123  log10t=9.94
+dense     3 A=8  primal 1.756846  dual 1.756846  log10t=20.62
+dense     4 A=2  primal 0.122368  dual 0.122368  log10t=4.98
+dense     4 A=4  primal 0.401839  dual 0.401839  log10t=13.40
+dense     4 A=8  primal 1.697588  dual 1.697588  log10t=27.57
+dense     5 A=2  primal 0.103684  dual 0.103684  log10t=6.68
+dense     5 A=4  primal 0.365651  dual 0.365651  log10t=16.87
+dense     5 A=8  primal 1.656324  dual 1.656324  log10t=34.52
+lacunary  1 A=2  primal 0.564414  dual 0.564414  log10t=1.50
+lacunary  1 A=4  primal 1.243369  dual 1.243369  log10t=3.17
+lacunary  1 A=8  primal 2.676236  dual 2.676236  log10t=6.75
+lacunary  2 A=2  primal 0.538599  dual 0.538599  log10t=3.00
+lacunary  2 A=4  primal 1.094687  dual 1.094687  log10t=6.60
+lacunary  2 A=8  primal 2.503126  dual 2.503126  log10t=13.69
+lacunary  3 A=2  primal 0.533093  dual 0.533093  log10t=4.82
+lacunary  3 A=4  primal 1.115492  dual 1.115492  log10t=10.07
+lacunary  3 A=8  primal 2.510619  dual 2.510619  log10t=20.64
+lacunary  4 A=2  primal 0.542862  dual 0.542862  log10t=6.56
+lacunary  4 A=4  primal 1.158262  dual 1.158262  log10t=13.60
+lacunary  4 A=8  primal 2.636022  dual 2.636022  log10t=27.57
+lacunary  5 A=2  primal 0.549434  dual 0.549434  log10t=8.29
+lacunary  5 A=4  primal 1.199117  dual 1.199117  log10t=17.11
+lacunary  5 A=8  primal 2.726929  dual 2.726929  log10t=34.55
+onescale  1 A=2  primal 0.631005  dual 0.631005  log10t=1.69
+onescale  1 A=4  primal 1.649897  dual 1.649897  log10t=3.50
+onescale  1 A=8  primal 3.423289  dual 3.423289  log10t=6.77
+onescale  2 A=2  primal 0.818991  dual 0.818991  log10t=3.50
+onescale  2 A=4  primal 1.782316  dual 1.782316  log10t=7.00
+onescale  2 A=8  primal 3.520044  dual 3.520044  log10t=13.69
+onescale  3 A=2  primal 0.873656  dual 0.873656  log10t=5.20
+onescale  3 A=4  primal 1.872974  dual 1.872974  log10t=10.44
+onescale  3 A=8  primal 3.840368  dual 3.840368  log10t=20.91
+onescale  4 A=2  primal 0.909735  dual 0.909735  log10t=6.93
+onescale  4 A=4  primal 1.904886  dual 1.904886  log10t=13.91
+onescale  4 A=8  primal 3.901437  dual 3.901437  log10t=27.80
+onescale  5 A=2  primal 0.929298  dual 0.929298  log10t=8.68
+onescale  5 A=4  primal 1.928396  dual 1.928396  log10t=17.38
+onescale  5 A=8  primal 3.926750  dual 3.926750  log10t=34.75
+# P={1}: K/(rho^{1/2} log(1/rho)) at log(1/rho)=5,10,20,40,80; limit 2sqrt2/pi = 0.9003163161571061
+  L=5: primal 0.910000  dual 0.910000
+  L=10: primal 0.902492  dual 0.902492
+  L=20: primal 0.900847  dual 0.900847
+  L=40: primal 0.900448  dual 0.900448
+  L=80: primal 0.900349  dual 0.900349
