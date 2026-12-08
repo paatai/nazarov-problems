@@ -81,3 +81,11 @@ probability e^{−δn}.
 - Hostile audit B (all of constructor B + literature): bc-b88b8cde… → `audit_hostile_B.md`.
 - Blind reconstruction D, level 1 (C1 = B1, C2 = B2, C3 = B10, C4 = B9 + B11): bc-4ef34322… → `blind_reconstruction_D.md`.
 
+## Hostile audit B (bc-b88b8cde…, `audit_hostile_B.md`, constructor B), finished 2026-12-08 05:52 PT — recorded by the coordinator
+No fatal error; **overall VALID WITH FIXES** (all cosmetic). VALID: A0, B3, B4, B5, B6, B7, **B1**, **B2**, B8, B9, B11. **B10** VALID WITH FIXES: F1 the binomial-sum
+bound is true but its stated justification loses a factor ≈ s_n (absorbed); F2 state the normalisation min Θ = 0, max Θ = 1. §5: F3 the rate for (ML-Sat) must
+also include B1's δ₁. Cited statements (DKNPS Thm 1; Timár Lemma 2 / Thm 4) quoted correctly. ≈ 34,000 random tests of the deterministic steps (incl. 40,200 glued
+walks): no failure. Novelty: B1, B2, B10 NEW AS FAR AS WE CAN TELL but modest (closest: Lacoin 2014; Garet–Gouéré–Marchand 2017; Fukushima–Junk 2022 —
+polynomial or directed, no exponential lower-tail bound). Q1, (ML-Sat), (ML-NM) open.
+Status: hostile B passed; blind D (bc-4ef34322…) running.
+
