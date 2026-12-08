@@ -1,0 +1,46 @@
+== abs:"local Remez"   [total 1]
+   1102.2580v1  2011-02-13  Generalized Remez Inequality for $(s,p)$-Valent Functions
+== abs:"Remez" AND abs:"logarithmic potential"   [total 0]
+== abs:"Remez" AND abs:"subharmonic"   [total 0]
+== abs:"Remez" AND abs:"incomplete polynomials"   [total 0]
+== abs:"sublevel" AND abs:"incomplete polynomials"   [total 0]
+== abs:"sublevel" AND abs:"logarithmic potential"   [total 0]
+== abs:"sublevel" AND abs:"subharmonic" AND abs:"interval"   [total 0]
+== abs:"level sets" AND abs:"logarithmic potentials"   [total 1]
+   2611.12015v1  2026-11-09  A Poisson-bracket operator for Hamiltonian separability: intrinsic geometry and exact defects
+== abs:"small values" AND abs:"polynomials" AND abs:"interval" AND abs:"measure"   [total 1]
+   2303.12885v1  2023-03-22  Quantum computing of analytical functions by linear optics methods
+== abs:"two-constant" AND abs:"capacity" AND abs:"Lebesgue measure"   [total 0]
+== abs:"two constants theorem" AND abs:"polynomials"   [total 0]
+== abs:"Bernstein-Walsh" AND abs:"Remez"   [total 0]
+== abs:"Remez" AND abs:"square root" AND abs:"endpoint"   [total 0]
+== abs:"distribution function" AND abs:"logarithmic potential"   [total 13]
+   2610.41422v1  2026-10-30  Ullman--Stahl--Totik regularity for conjugacy measures
+   2311.14144v1  2023-11-23  Cosmic string influence on a 2D hydrogen atom and its relationship with the Rytova-Keldysh logarithmic approximation in semiconduc
+   2109.07501v1  2021-09-15  Regular and chaotic orbits in axisymmetric stellar systems
+   1707.07871v1  2017-07-25  On the sharpness of the weighted Bernstein-Walsh inequality, with applications to the superlinear convergence of conjugate gradien
+   1603.05815v2  2016-03-18  Minkowski's Question Mark Measure
+   1506.00642v1  2015-06-01  A probability theory for non-equilibrium gravitational systems
+   1406.3730v1  2014-06-14  A Very Simple Cusped Halo Model
+   1106.0458v2  2011-06-02  Approach to equilibrium of diffusion in a logarithmic potential
+   0911.2232v6  2009-11-12  Black holes and Galactic density cusps -- I. Radial orbit cusps and bulges
+   0705.2756v2  2007-05-18  Black Hole Motion as Catalyst of Orbital Resonances
+   9601044v1  1996-01-10  Scale-free dynamical models for galaxies: flattened densities in spherical potentials
+   9512082v1  1995-12-13  Jeans and Boltzmann Solutions for Oblate Galaxies with Flat Rotation Curves
+   9409123v1  1994-10-02  Non-Universality in Random Matrix Ensembles with Soft Level Confinement
+== abs:"spreading lemma"   [total 5]
+   2511.21659v1  2025-11-26  Nearly Tight Lower Bounds for Relaxed Locally Decodable Codes via Robust Daisies
+   2210.09793v1  2022-10-18  High-velocity tails of the inelastic and the multi-species mixture Boltzmann equations
+   2209.11347v2  2022-09-22  A second moment proof of the spread lemma
+   2010.02541v2  2020-10-06  On the size of maximal intersecting families
+   0301217v2  2003-01-20  Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions
+== abs:"Borichev" AND abs:"Sodin"   [total 5]
+   2608.14834v1  2026-08-14  Christoffel functions of measures on the real line with divergent logarithmic integral
+   2607.25616v1  2026-07-28  Stealthy point processes and lattice induction
+   1908.09161v1  2019-08-24  The "pits effect" for entire functions of exponential type and the Wiener spectrum
+   1707.04328v1  2017-07-13  Generalized stealthy hyperuniform processes : maximal rigidity and the bounded holes conjecture
+   0802.3930v2  2008-02-26  Growth Gap vs. smoothness for diffeomorphisms of the interval
+== abs:"Bernstein quasianalytic"   [total 0]
+== abs:"Remez inequality" AND abs:"sharp" AND abs:"small sets"   [total 0]
+== abs:"measure of the set where" AND abs:"polynomial" AND abs:"small"   [total 0]
+== abs:"Remez" AND abs:"lemniscate" AND abs:"measure"   [total 0]

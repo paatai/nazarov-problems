@@ -1,0 +1,2 @@
+(1) max of g/(2 sqrt(dist)) over samples: 0.9999606108802779
+(2) 30564 tests; max of [sup_I u - bound] = -0.0473 (should be <= ~0 up to grid error)

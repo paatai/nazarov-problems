@@ -1,0 +1,72 @@
+== cites:W1784963091
+count 4
+  2011 W2024669050 Remez-type inequality for discrete sets
+  2013 W2272443619 Identity principles for Bernstein quasianalytic functions
+  2018 W3014166444 A critical topology for $$L^p$$ L p -Carleman classes with $$0<p<1$$ 0 < p < 1
+  2022 W7218184985 Analyzing the Asymptotic Properties of Zero Sets of Multivariate Polynomials and Their Practical Applications
+== cites:W1968097151
+count 21
+  1997 W2112185731 Small values of polynomials: Cartan, Pólya and others
+  1999 W1597920834 Small values of polynomials and potentials with $L_p$ normalization
+  2001 W2069625852 Polynomial inequalities on measurable sets and their applications
+  2001 W1793962491 On Remez-type inequalities for polynomials in R m and C m
+  2001 W2282010226 A remez-type inequality in terms of capacity
+  2005 W2088415001 Pointwise Remez-Type Inequalities in the Unit Disk
+  2006 W1988317436 Remez-Type Inequalities in the Complex Plane
+  2006 W2080952662 Remez-Type Inequalities in Terms of Linear Measure
+  2006 W2133289285 Constructive Function Theory on Sets of the Complex Plane through Potential Theory and Geometric Function Theory
+  2006 W2138815733 A REMEZ-TYPE THEOREM FOR HOMOGENEOUS POLYNOMIALS
+  2006 W2070372731 Local Remez-type inequalities for exponentials of a potential on a piecewise analytic ARC
+  2007 W2331850941 Large Sieve Inequalities via Subharmonic Methods and the Mahler Measure of the Fekete Polynomials
+  2010 W1971555031 Sieve-Type Lower Bounds for the Mahler Measure of Polynomials on Subarcs
+  2012 W2090539272 Weighted polynomial inequalities in the complex plane
+  2013 W1966805741 Application of the Liouville–Steklov Method to Estimation of Error of a Hilb Type Formula for Jacobi Polynomials
+  2014 W1970385026 Sums of monomials with large Mahler measure
+  2015 W576391154 Remez-type inequality on sets with cusps
+  2018 W2737569945 Weighted Remez- and Nikolskii-Type Inequalities on a Quasismooth Curve
+  2019 W2891979659 The Sharp Remez-Type Inequality for Even Trigonometric Polynomials on the Period
+  2021 W3214704722 Pointwise Remez inequality
+  2024 W4405030133 Estimating the numerical range with a Krylov subspace
+== cites:W2160773544
+count 35
+  None W3106529610 Norming Sets and Related Remez-type Inequalities
+  None W3102620161 Polya’s inequalities, global uniform integrability and the size of plurisubharmonic lemniscates
+  1999 W1978237696 On Local Behavior of Analytic Functions
+  1999 W2071321323 Cartwright's Type Theorems for a Class of Plurisubharmonic Functions
+  1999 W1510610720 Traces of Subharmonic Functions to Fractal Sets
+  1999 W1654034976 Limit Cycles and the Distribution of Zeros of Families of Analytic Functions
+  2001 W2053102906 Small Amplitude Limit Cycles and the Distribution of Zeros of Families of Analytic Functions
+  2001 W1634786830 A Tangential Markov Inequality on Exponential Curves
+  2002 W2063419230 On a BMO-Property for Subharmonic Functions
+  2003 W2076677123 Local dimension-free estimates for volumes of sublevel sets of analytic functions
+  2003 W135311073 Tangential Markov Inequalities on Transcendental Curves
+  2004 W1902737501 Lower bounds for quasianalytic functions, I. How to control smooth functions
+  2005 W1966181768 Polya's inequalities, global uniform integrability and the size of plurisubharmonic lemniscates
+  2007 W2056056133 Transcendence measures and algebraic growth of entire functions
+  2008 W1997370593 On local behavior of holomorphic functions along complex submanifolds of ℂ N
+  2009 W2122977648 Concentration inequalities for $s$-concave measures of dilations of Borel sets and applications
+  2009 W2083925726 On covering numbers of sublevel sets of analytic functions
+  2009 W1636504376 Local growth of pluri-subharmonic functions
+  2013 W2000157702 Lq norm inequalities for analytic functions revisited
+  2015 W1550281741 NORMING SETS AND RELATED REMEZ-TYPE INEQUALITIES
+  2015 W576391154 Remez-type inequality on sets with cusps
+  2016 W2514358918 of families of analytic functions
+  2018 W1785121925 Sampling of real multivariate polynomials and pluripotential theory
+  2020 W3000937384 Planar Sampling Sets for the Short-Time Fourier Transform
+  2020 W3006115713 Geometry of holomorphic mappings and Hölder continuity of the pluricomplex Green function
+  2020 W2998092210 Weighted Bergman Kernel, Directional Lelong Number and John–Nirenberg Exponent
+  2020 W3039080977 Bergman kernel and oscillation theory of plurisubharmonic functions
+  2021 W4286911888 Sampling constants in generalized Fock spaces
+  2022 W3134897424 A sufficient condition for mobile sampling in terms of surface density
+  2023 W3177545443 Dominating Sets in Bergman Spaces on Strongly Pseudoconvex Domains
+  2023 W4386591003 Quantitative tame properties of differentiable functions with controlled derivatives
+  2024 W4393942215 Sampling constants for dominating sets in generalized Fock spaces
+  2025 W4407569774 Time change rigidity for unipotent flows
+  2026 W7125852116 Equivalence between VMO functions and plurisubharmonic functions with zero Lelong numbers
+  2026 W7164019966 Effective quasianalytic Remez inequalities on tame sets
+== cites:W3214704722
+count 4
+  2021 W3081428876 Asymptotics of Chebyshev polynomials, V. residual polynomials
+  2026 W4407698857 Bounds for weighted Chebyshev and residual polynomials on subsets of $${\mathbb {R}}$$
+  2026 W7222538206 Asymptotics of $$L^r$$ Extremal Polynomials for $${0<r\le \infty }$$ on $$C^{1+}$$ Jordan Regions
+  2026 W4416050548 Unbounded Widom factors for orthogonal and residual polynomials

@@ -1,0 +1,4 @@
+/workspace/targets/mini-observations/code_blind_N146/lemma_algebra_check.py:18: RuntimeWarning: divide by zero encountered in log
+  logl = np.log(kap1) + c * logk - 2 * (1 - c) * np.log(Lam)
+violations of l <= R/2: 0
+max over samples of [ (M-(M+delta)theta)/delta + c ]  (must be <= 0): -0.0007021366455293103

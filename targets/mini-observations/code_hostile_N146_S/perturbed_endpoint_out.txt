@@ -1,0 +1,46 @@
+/workspace/targets/mini-observations/code_hostile_N146_S/perturbed_endpoint.py:18: RuntimeWarning: overflow encountered in divide
+  tau = (2.0 / xi - al - be) / (be - al)
+/workspace/targets/mini-observations/code_hostile_N146_S/perturbed_endpoint.py:19: RuntimeWarning: overflow encountered in square
+  logx_plus = np.log((2.0 - xi * (al + be)) / 4.0) + np.log1p(np.sqrt(np.maximum(0.0, 1.0 - 1.0 / tau ** 2)))
+/workspace/targets/mini-observations/code_hostile_N146_S/random_configs.py:131: RuntimeWarning: invalid value encountered in scalar subtract
+  r = np.exp(lF - log_phi(lE, c))
+delta = 1, c = 1/2, each configuration: |F|/phi(|E|)  (exact endpoint example: m=0.2 -> 1.486, 0.1 -> 1.197, 0.05 -> 1.016 with log(e/|E|);
+  with log(1/|E|) as here the values are slightly smaller)
+   e:p0=0.0*m^2 m=0.2                       ratio=  1.3345   log|E|=   -8.817
+   e:p0=-0.001*m^2 m=0.2                    ratio=  1.5827   log|E|=   -9.131
+   e:p0=-0.1*m^2 m=0.2                      ratio=     nan   log|E|=     -inf
+   e:p0=0.1*m^2 m=0.2                       ratio=  1.7331   log|E|=   -8.081
+   e:p0=0.5*m^2 m=0.2                       ratio=  1.8668   log|E|=   -7.886
+   e:b=0.5*m^2 m=0.1414 m'=0.1414           ratio=  1.2194   log|E|=  -11.590
+   e:b=0.8*m^2 m=0.1789 m'=0.1789           ratio=  1.2955   log|E|=   -9.634
+   e:b=1.25*m^2 m=0.2000 m'=0.2236          ratio=  1.4186   log|E|=   -8.661
+   e:b=2.0*m^2 m=0.2000 m'=0.2828           ratio=  1.6043   log|E|=   -8.342
+   e:p0=0.0*m^2 m=0.1                       ratio=  1.1234   log|E|=  -15.216
+   e:p0=-0.001*m^2 m=0.1                    ratio=     inf   log|E|=     -inf
+   e:p0=-0.1*m^2 m=0.1                      ratio=     nan   log|E|=     -inf
+   e:p0=0.1*m^2 m=0.1                       ratio=  1.5460   log|E|=  -14.473
+   e:p0=0.5*m^2 m=0.1                       ratio=  1.6943   log|E|=  -14.260
+   e:b=0.5*m^2 m=0.0707 m'=0.0707           ratio=  1.0444   log|E|=  -20.052
+   e:b=0.8*m^2 m=0.0894 m'=0.0894           ratio=  1.0963   log|E|=  -16.620
+   e:b=1.25*m^2 m=0.1000 m'=0.1118          ratio=  1.2003   log|E|=  -15.063
+   e:b=2.0*m^2 m=0.1000 m'=0.1414           ratio=  1.3697   log|E|=  -14.759
+   e:p0=0.0*m^2 m=0.05                      ratio=  0.9791   log|E|=  -26.604
+   e:p0=-0.001*m^2 m=0.05                   ratio=     nan   log|E|=     -inf
+   e:p0=-0.1*m^2 m=0.05                     ratio=     nan   log|E|=     -inf
+   e:p0=0.1*m^2 m=0.05                      ratio=  1.3803   log|E|=  -25.861
+   e:p0=0.5*m^2 m=0.05                      ratio=  1.5256   log|E|=  -25.644
+   e:b=0.5*m^2 m=0.0354 m'=0.0354           ratio=  0.9258   log|E|=  -35.582
+   e:b=0.8*m^2 m=0.0447 m'=0.0447           ratio=  0.9607   log|E|=  -29.188
+   e:b=1.25*m^2 m=0.0500 m'=0.0559          ratio=  1.0502   log|E|=  -26.453
+   e:b=2.0*m^2 m=0.0500 m'=0.0707           ratio=  1.2069   log|E|=  -26.152
+
+minimum over the perturbed family:
+   delta=0.5  c=0.25  min ratio=   0.4200  at [e:b=0.5*m^2 m=0.0354 m'=0.0354], log|E|=  -21.440; ratio/kappa2=    1037.7
+   delta=0.5  c=0.5   min ratio=   0.5580  at [e:b=0.5*m^2 m=0.0354 m'=0.0354], log|E|=  -21.440; ratio/kappa2=    1949.7
+   delta=0.5  c=0.75  min ratio=   0.7469  at [e:b=0.5*m^2 m=0.0354 m'=0.0354], log|E|=  -21.440; ratio/kappa2=    3690.9
+   delta=1.0  c=0.25  min ratio=   0.8910  at [e:b=0.5*m^2 m=0.0354 m'=0.0354], log|E|=  -35.582; ratio/kappa2=     297.9
+   delta=1.0  c=0.5   min ratio=   0.9258  at [e:b=0.5*m^2 m=0.0354 m'=0.0354], log|E|=  -35.582; ratio/kappa2=     437.8
+   delta=1.0  c=0.75  min ratio=   0.9622  at [e:b=0.5*m^2 m=0.0354 m'=0.0354], log|E|=  -35.582; ratio/kappa2=     643.5
+   delta=2.0  c=0.25  min ratio=   2.1421  at [e:b=0.5*m^2 m=0.0354 m'=0.0354], log|E|=  -63.866; ratio/kappa2=     263.5
+   delta=2.0  c=0.5   min ratio=   1.6617  at [e:b=0.5*m^2 m=0.0354 m'=0.0354], log|E|=  -63.866; ratio/kappa2=     289.1
+   delta=2.0  c=0.75  min ratio=   1.2891  at [e:b=0.5*m^2 m=0.0354 m'=0.0354], log|E|=  -63.866; ratio/kappa2=     317.2

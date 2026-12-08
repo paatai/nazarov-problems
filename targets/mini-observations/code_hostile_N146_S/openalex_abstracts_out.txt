@@ -1,0 +1,24 @@
+## 2006 Local Remez-type inequalities for exponentials of a potential on a piecewise analytic ARC | Vladimir V. Andrievskii | Journal d Analyse Mathématique
+   (no abstract)
+## 1999 Small values of polynomials and potentials with $L_p$ normalization | Doron Shaul Lubinsky | Proceedings of the American Mathematical Society
+   For a polynomial $P$ of degree $\leq n$, normalized by the condition \[ \frac 1{2\pi }\int _0^{2\pi }\mid P(re^{i\theta })\mid ^pd\theta =1, \] we show that $E(P;r;\varepsilon ):=\{z:\mid z\mid \leq r,\mid P(z)\mid \leq \varepsilon ^n\}$ has $cap$ at most $r\varepsilon \kappa _{np}$, where $\kappa _{np}\leq 2$ is explicitly given and sharp for each $n,r$. Similar estimates are given for other normalizations, such as $p=0$, and for planar measure, and for generalized polynomials and potentials, thereby extending work of Cuyt, Driver and the author for $p=\infty$. The relation to Remez inequalities is briefly discussed.
+## 1997 Small values of polynomials: Cartan, Pólya and others | DS Lubinsky | Journal of Inequalities and Applications
+   (no abstract)
+## 2001 Polynomial inequalities on measurable sets and their applications | Michael Iosifovich Ganzburg | Constructive Approximation
+   (no abstract)
+## 2001 A remez-type inequality in terms of capacity | Vladimir V. Andrievskii | Complex Variables Theory and Application An International Journal
+   We obtain sharp uniform bounds for exponentials of logarithmic potentials if the logarithmic capacity of the subset, where they are at most 1, is known.
+## 2002 On a BMO-Property for Subharmonic Functions | Alexander Brudnyi | Journal of Fourier Analysis and Applications
+   (no abstract)
+## 2009 On covering numbers of sublevel sets of analytic functions | Alexander Brudnyi | Journal of Approximation Theory
+   (no abstract)
+## 2003 Local dimension-free estimates for volumes of sublevel sets of analytic functions | Fëdor Nazarov, Mikhail Sodin, Alexander Volberg | Israel Journal of Mathematics
+   (no abstract)
+## 2006 Remez-Type Inequalities in the Complex Plane | Vladimir V. Andrievskii, Stephan Ruscheweyh | Constructive Approximation
+   (no abstract)
+## 2005 Pointwise Remez-Type Inequalities in the Unit Disk | Vladimir V. Andrievskii | Constructive Approximation
+   (no abstract)
+## 2021 Pointwise Remez inequality | Benjamin Eichinger, Peter Yuditskii | Constructive Approximation
+   The standard well-known Remez inequality gives an upper estimate of the values of polynomials on $$[-1,1]$$ [- 1, 1] if they are bounded by 1 on a subset of $$[-1,1]$$ [- 1, 1] of fixed Lebesgue measure. The extremal solution is given by the rescaled Chebyshev polynomials for one interval. Andrievskii asked about the maximal value of polynomials at a fixed point, if they are again bounded by 1 on a set of fixed size. We show that the extremal polynomials are either Chebyshev (one interval) or Akhiezer polynomials (two intervals) and prove Totik–Widom bounds for the extremal value, thereby providing a complete asymptotic solution to the Andrievskii problem.
+## 2011 Remez-type inequality for discrete sets | Yosef Yomdin | Israel Journal of Mathematics
+   (no abstract)

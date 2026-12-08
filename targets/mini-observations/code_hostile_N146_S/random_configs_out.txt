@@ -1,0 +1,62 @@
+/workspace/targets/mini-observations/code_hostile_N146_S/random_configs.py:31: RuntimeWarning: overflow encountered in divide
+  return arcsine_pot(x, b, 1.0) - mp_ * (np.log(np.abs(x)) + arcsine_pot(1.0 / x, 1.0, 1.0 / b) - U0)
+/workspace/targets/mini-observations/code_hostile_N146_S/random_configs.py:21: RuntimeWarning: overflow encountered in multiply
+  tau = np.abs(2 * x - al - be) / (be - al)
+/workspace/targets/mini-observations/code_hostile_N146_S/random_configs.py:131: RuntimeWarning: invalid value encountered in scalar subtract
+  r = np.exp(lF - log_phi(lE, c))
+Exact endpoint family limit (2 delta/e)^(2(1-c)):
+  delta 0.5 [0.2231, 0.3679, 0.6065]
+  delta 1.0 [0.6311, 0.7358, 0.8578]
+  delta 2.0 [1.785, 1.4715, 1.2131]
+
+== family a:atoms 0,1: minimum over the family of |F|/phi(|E|) (only configurations with |E| <= e^-2)
+   delta=1.0  c=0.25  min ratio=   2.3901  at [a:atoms 0,1 m=0.3], log|E|=   -2.210; ratio/kappa2=     799.2
+   delta=1.0  c=0.5   min ratio=   1.7002  at [a:atoms 0,1 m=0.3], log|E|=   -2.210; ratio/kappa2=     804.0
+   delta=1.0  c=0.75  min ratio=   1.2845  at [a:atoms 0,1 m=0.3], log|E|=   -2.210; ratio/kappa2=     859.0
+   delta=2.0  c=0.25  min ratio=   2.8474  at [a:atoms 0,1 m=0.003], log|E|=   -2.026; ratio/kappa2=     350.3
+   delta=2.0  c=0.5   min ratio=   2.0077  at [a:atoms 0,1 m=0.003], log|E|=   -2.026; ratio/kappa2=     349.3
+   delta=2.0  c=0.75  min ratio=   1.4167  at [a:atoms 0,1 m=0.003], log|E|=   -2.026; ratio/kappa2=     348.6
+
+== family b:atoms 0,2: minimum over the family of |F|/phi(|E|) (only configurations with |E| <= e^-2)
+   delta=0.5  c=0.25  min ratio=   2.4148  at [b:atoms 0,2 m=0.3], log|E|=   -2.948; ratio/kappa2=    5966.7
+   delta=0.5  c=0.5   min ratio=   1.7149  at [b:atoms 0,2 m=0.3], log|E|=   -2.948; ratio/kappa2=    5992.4
+   delta=0.5  c=0.75  min ratio=   1.2925  at [b:atoms 0,2 m=0.3], log|E|=   -2.948; ratio/kappa2=    6386.9
+   delta=1.0  c=0.25  min ratio=   4.3106  at [b:atoms 0,2 m=0.3], log|E|=   -4.665; ratio/kappa2=    1441.4
+   delta=1.0  c=0.5   min ratio=   2.5223  at [b:atoms 0,2 m=0.3], log|E|=   -4.665; ratio/kappa2=    1192.8
+   delta=1.0  c=0.75  min ratio=   1.5712  at [b:atoms 0,2 m=0.3], log|E|=   -4.665; ratio/kappa2=    1050.8
+   delta=2.0  c=0.25  min ratio=   8.8069  at [b:atoms 0,2 m=0.3], log|E|=   -8.009; ratio/kappa2=    1083.4
+   delta=2.0  c=0.5   min ratio=   4.1367  at [b:atoms 0,2 m=0.3], log|E|=   -8.009; ratio/kappa2=     719.7
+   delta=2.0  c=0.75  min ratio=   2.0265  at [b:atoms 0,2 m=0.3], log|E|=   -8.009; ratio/kappa2=     498.6
+
+== family c:discretised endpoint: minimum over the family of |F|/phi(|E|) (only configurations with |E| <= e^-2)
+   delta=0.5  c=0.25  min ratio=   0.4995  at [c:disc m=0.05 n=400], log|E|=  -16.572; ratio/kappa2=    1234.2
+   delta=0.5  c=0.5   min ratio=   0.6209  at [c:disc m=0.05 n=400], log|E|=  -16.572; ratio/kappa2=    2169.6
+   delta=0.5  c=0.75  min ratio=   0.7873  at [c:disc m=0.05 n=400], log|E|=  -16.572; ratio/kappa2=    3890.8
+   delta=1.0  c=0.25  min ratio=   0.9924  at [c:disc m=0.05 n=400], log|E|=  -26.572; ratio/kappa2=     331.9
+   delta=1.0  c=0.5   min ratio=   0.9937  at [c:disc m=0.05 n=400], log|E|=  -26.572; ratio/kappa2=     469.9
+   delta=1.0  c=0.75  min ratio=   0.9968  at [c:disc m=0.05 n=400], log|E|=  -26.572; ratio/kappa2=     666.7
+   delta=2.0  c=0.25  min ratio=   2.2984  at [c:disc m=0.05 n=400], log|E|=  -46.572; ratio/kappa2=     282.7
+   delta=2.0  c=0.5   min ratio=   1.7416  at [c:disc m=0.05 n=400], log|E|=  -46.572; ratio/kappa2=     303.0
+   delta=2.0  c=0.75  min ratio=   1.3197  at [c:disc m=0.05 n=400], log|E|=  -46.572; ratio/kappa2=     324.7
+
+== family e:perturbed endpoint: minimum over the family of |F|/phi(|E|) (only configurations with |E| <= e^-2)
+   delta=0.5  c=0.25  min ratio=   0.0000  at [e:p0=-0.1*m^2 m=0.05], log|E|= -709.090; ratio/kappa2=       0.0
+   delta=0.5  c=0.5   min ratio=   0.0000  at [e:p0=-0.1*m^2 m=0.1], log|E|= -709.090; ratio/kappa2=       0.0
+   delta=0.5  c=0.75  min ratio=   0.0000  at [e:p0=-0.1*m^2 m=0.2], log|E|= -709.090; ratio/kappa2=       0.0
+   delta=1.0  c=0.25  min ratio=   0.0000  at [e:p0=-0.1*m^2 m=0.1], log|E|= -709.090; ratio/kappa2=       0.0
+   delta=1.0  c=0.5   min ratio=   0.0000  at [e:p0=-0.1*m^2 m=0.2], log|E|= -709.090; ratio/kappa2=       0.0
+   delta=1.0  c=0.75  min ratio=   0.0000  at [e:p0=-0.1*m^2 m=0.2], log|E|= -709.090; ratio/kappa2=       0.0
+   delta=2.0  c=0.25  min ratio=   0.0000  at [e:p0=-0.1*m^2 m=0.2], log|E|= -709.090; ratio/kappa2=       0.0
+   delta=2.0  c=0.5   min ratio=   0.0000  at [e:p0=-0.1*m^2 m=0.2], log|E|= -709.090; ratio/kappa2=       0.0
+   delta=2.0  c=0.75  min ratio=   0.0000  at [e:p0=-0.001*m^2 m=0.2], log|E|= -709.090; ratio/kappa2=       0.0
+
+== family d:random: minimum over the family of |F|/phi(|E|) (only configurations with |E| <= e^-2)
+   delta=0.5  c=0.25  min ratio=   1.8971  at [d:trial 25], log|E|=   -2.072; ratio/kappa2=    4687.4
+   delta=0.5  c=0.5   min ratio=   1.3942  at [d:trial 310], log|E|=   -2.026; ratio/kappa2=    4871.7
+   delta=0.5  c=0.75  min ratio=   1.1243  at [d:trial 310], log|E|=   -2.026; ratio/kappa2=    5555.8
+   delta=1.0  c=0.25  min ratio=   1.8849  at [d:trial 996], log|E|=   -2.055; ratio/kappa2=     630.3
+   delta=1.0  c=0.5   min ratio=   1.4056  at [d:trial 996], log|E|=   -2.055; ratio/kappa2=     664.7
+   delta=1.0  c=0.75  min ratio=   1.1493  at [d:trial 996], log|E|=   -2.055; ratio/kappa2=     768.6
+   delta=2.0  c=0.25  min ratio=   2.6388  at [d:trial 1211], log|E|=   -2.016; ratio/kappa2=     324.6
+   delta=2.0  c=0.5   min ratio=   1.7813  at [d:trial 1211], log|E|=   -2.016; ratio/kappa2=     309.9
+   delta=2.0  c=0.75  min ratio=   1.2789  at [d:trial 1211], log|E|=   -2.016; ratio/kappa2=     314.6
