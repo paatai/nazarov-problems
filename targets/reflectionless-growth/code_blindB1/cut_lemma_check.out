@@ -1,0 +1,8 @@
+A_proven: {0.5: '533', 1.2: '4.53e+03', 1.5: '2.06e+04', 1.8: '3.59e+05', 1.95: '2.42e+07'}
+s=0.5: A_emp -> ball N=2000: 0.1 | ray N=1000: 0.301 | ray N=3000: 0.301 | clusters 20x60 eps=1e-3: 0.095 | clusters 200x8 eps=1e-4: 0.14 | close spheres N=2000 delta=1e-2: 0.0332 | cantor dim s/2 depth=9: 0.258 | cantor dim s/2 depth=11: 0.258
+s=1.2: A_emp -> ball N=2000: 0.119 | ray N=1000: 0.774 | ray N=3000: 0.776 | clusters 20x60 eps=1e-3: 0.101 | clusters 200x8 eps=1e-4: 0.106 | close spheres N=2000 delta=1e-2: 0.00243 | cantor dim s/2 depth=9: 0.597 | cantor dim s/2 depth=11: 0.597
+s=1.5: A_emp -> ball N=2000: 0.145 | ray N=1000: 1.42 | ray N=3000: 1.44 | clusters 20x60 eps=1e-3: 0.0619 | clusters 200x8 eps=1e-4: 0.0963 | close spheres N=2000 delta=1e-2: 0.000921 | cantor dim s/2 depth=9: 1.29 | cantor dim s/2 depth=11: 1.29
+s=1.8: A_emp -> ball N=2000: 0.167 | ray N=1000: 3.27 | ray N=3000: 3.49 | clusters 20x60 eps=1e-3: 0.0695 | clusters 200x8 eps=1e-4: 0.0792 | close spheres N=2000 delta=1e-2: 0.000405 | cantor dim s/2 depth=9: 3.33 | cantor dim s/2 depth=11: 3.92
+s=1.95: A_emp -> ball N=2000: 0.175 | ray N=1000: 5.59 | ray N=3000: 6.32 | clusters 20x60 eps=1e-3: 0.0563 | clusters 200x8 eps=1e-4: 0.075 | close spheres N=2000 delta=1e-2: 0.000289 | cantor dim s/2 depth=9: 5.21 | cantor dim s/2 depth=11: 6.31
+s=2.0 (J1 must fail): ray N=250: 5.43 | N=500: 6.12 | N=1000: 6.81 | N=2000: 7.5 | N=4000: 8.2
+s=2.2 (J1 must fail): ray N=250: 11.1 | N=500: 13.6 | N=1000: 16.5 | N=2000: 19.8 | N=4000: 23.6

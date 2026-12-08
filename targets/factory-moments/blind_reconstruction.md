@@ -11,7 +11,7 @@ problems entries for N186. No git write commands. Scratch code: `code_blind/`.
 |---|---|---|
 | I1 (B_α) ⇒ (U_α) | **VALID** | complete proof §1; key new tool: Lemma K (Bernstein coefficients of $P\in\Pi_m$ at degree $n\ge4m^2$ are $\le2\|P\|$). |
 | I2 (U_α) ⇏ (B_α), with $E_k\asymp k^{-2\alpha}$ | **VALID** | complete proof §4 with an explicit $f$ (polynomial bumps $h_jB_{n_j}\psi_j$, explicit "dilated-max" upper majorants). |
-| I3 cusp $f_0$ | **VALID** | complete proof §3; uses Lorentz's inequality (HNP Result 11) for $r=1,2$, applied to $G\cdot(4x(1-x))^{\lceil\alpha\rceil}$; the obstruction is on the **upper** approximants at the cusp. |
+| I3 cusp $f_0$ | **VALID** | complete proof §3; the obstruction is on the **upper** approximants at the cusp; the key Lemma L ($G\in\mathcal B^+_n$, $G\le\varepsilon$ ⇒ $|G''|\lesssim\varepsilon n$ on $[\frac14,\frac34]$) is proved twice: via Lorentz's inequality (HNP Result 11, $r=1,2$) applied to $G\cdot(4x(1-x))^{\lceil\alpha\rceil}$, and by a direct elementary argument. |
 | I4 | **VALID** | §5, from I2 and I3 after shrinking $c$. |
 
 Nothing in the four statements had to change (one harmless reading: in I4 the inequality $E_k(f_0)\le E_k(f_1)$ can even be
@@ -120,8 +120,8 @@ $$\sum_{n\ge1}n^{\alpha-1}\psi_n\le\sum_{n<n_{j_0}}n^{\alpha-1}+\sum_{n\ge1}n^{\
 and $\sum_{n=n_j}^{n_{j+1}-1}n^{\alpha-1}\le3n_j\cdot4^{|\alpha-1|}n_j^{\alpha-1}=3\cdot4^{|\alpha-1|}K^\alpha4^{j\alpha}$. So the sum is finite and independent
 of $p$, and by the moment identity $\sup_p\mathbb E_pN^\alpha<\infty$. $\square$
 
-*Remarks.* (1) Only $\sum_j4^{j\alpha}e_j<\infty$ was used, which is equivalent to (B_α). (2) The proof is uniform-in-$p$ by design (the
-gap is a constant at each degree); this is exactly why it cannot go beyond (B_α), and I2 shows that spatially non-uniform gaps can.
+*Remarks.* (1) Only $\sum_j4^{j\alpha}e_j<\infty$ was used, which is equivalent to (B_α). (2) Here the gap does not depend on $p$
+(it is a constant at each degree); in I2 the gap is spatially non-uniform, which is how (U_α) can hold without (B_α).
 
 ---
 
@@ -174,9 +174,19 @@ $$P(x)\le\varepsilon(4x(1-x))^\alpha\le\varepsilon(4N)^\alpha\Delta_N(x)^{2\alph
 For $\eta>0$, $\Omega_\eta(h):=\varepsilon(4N)^\alpha(h^{2\alpha}+\eta)$ is positive, increasing, and $\Omega_\eta(2h)\le4^\alpha\Omega_\eta(h)$. T4 with
 $H=4^\alpha$ gives $|P^{(r)}(x)|\le K_r\Delta_N(x)^{-r}\Omega_\eta(\Delta_N(x))$; letting $\eta\to0$ ($K_r$ does not depend on $\eta$),
 $|P^{(r)}|\le K_r\varepsilon(4N)^\alpha\Delta_N^{2\alpha-r}$ ($r=1,2$). On $[1/4,3/4]$, $\sqrt{3/(16N)}\le\Delta_N\le N^{-1/2}$, hence
-$\Delta_N^\gamma\le(16/3)^{|\gamma|/2}N^{-\gamma/2}$ for every real $\gamma$, and $|P^{(r)}|\le K_r4^\alpha(16/3)^{|\alpha-r/2|}\varepsilon N^{r/2}$; also $0\le P\le\varepsilon$.
+$\Delta_N^\gamma\le(16/3)^{|\gamma|/2}N^{-\gamma/2}$ for every real $\gamma$, and $|P^{(r)}|\le K_r'\varepsilon N^{r/2}$ with $K_r':=K_r4^\alpha(16/3)^{|\alpha-r/2|}$;
+also $0\le P\le\varepsilon$.
 On $[1/4,3/4]$, $G=P\cdot w^{-1}$ with $w^{-1}$ smooth, $|w^{-1}|,|(w^{-1})'|,|(w^{-1})''|\le U_s$; so
 $|G''|\le U_s(|P''|+2|P'|+|P|)\le U_s(K_2'+2K_1'+1)\varepsilon N$, and $N\le(1+2s)n$. $\square$
+
+*Alternative proof of Lemma L without T4 (self-contained; gives $C_L$ absolute).* If $n<64$, Markov twice gives $|G''|\le4n^4\varepsilon\le4\cdot64^3n\varepsilon$.
+Let $n\ge64$, $x\in[1/4,3/4]$, $G=\sum_kc_kp_{n,k}$, $c_k\ge0$, and $\ell_k=\log p_{n,k}$, so $\ell_k'(y)=\frac{k-ny}{y(1-y)}$,
+$\ell_k''(y)=-\frac k{y^2}-\frac{n-k}{(1-y)^2}\in[-64n,0]$ on $[1/8,7/8]$. (1) $|p_{n,k}''(x)|=p_{n,k}(x)|\ell_k'(x)^2+\ell_k''(x)|\le
+p_{n,k}(x)[(16/3)^2(k-nx)^2+16n]\le29n\,p_{n,k}(x)(t_k^2+1)$, $t_k:=|k-nx|/\sqrt n$. (2) Let $J=[x-n^{-1/2},x+n^{-1/2}]\subset[1/8,7/8]$. For
+$y=x+\sigma s$, $\sigma=\mathrm{sgn}(k-nx)$, $s\in[\frac1{2\sqrt n},\frac1{\sqrt n}]$: $\ell_k(y)-\ell_k(x)\ge s|\ell_k'(x)|-32ns^2\ge4st_k\sqrt n-32ns^2\ge2t_k-32$,
+so $\frac1{|J|}\int_Jp_{n,k}\ge\frac14e^{2t_k-32}p_{n,k}(x)\ge\frac{e^{-32}}4(1+t_k^2)p_{n,k}(x)$. (3) Hence
+$|G''(x)|\le29n\sum_kc_kp_{n,k}(x)(1+t_k^2)\le29\cdot4e^{32}\,n\,\frac1{|J|}\int_JG\le116e^{32}\,n\varepsilon$. $\square$
+So I3 does not depend on Lorentz's theorem at all; the T4 route is kept because the task suggested it.
 
 (This is the only place Lorentz's inequality is used. The weight $w$ is what makes a *uniform* bound $\varepsilon$ fit the
 $\Delta_N$-adapted hypothesis of T4: applied to $G$ itself, the admissible $\Omega$ must satisfy $\Omega(1/n)\ge\varepsilon$ because
@@ -209,3 +219,149 @@ $2\alpha-1$), so HNP Thm 8 (for $2\alpha\notin\mathbb N$) or paper Thm 1.1 (for 
 $\mathbb P_p(N>n)\le C\Delta_n^{2\alpha}\le Cn^{-\alpha}$; for every such factory $\mathbb E_{1/2}N^\alpha=\infty$. (3) $c<2^{2\alpha-1}$ is only
 used for $f_0<1$; $\alpha<1$ is used in Step 1 (increasing geometric sum) and in Step 2 (cusp exponent $2\alpha<2$, so $\theta^{2-2\alpha}$
 can be made small).
+
+---
+
+## 4. I2 — VALID (explicit construction)
+
+Fix $\alpha>0$. Let $r:=2\lfloor\alpha\rfloor+2$ (even, $r\ge2$, $r>2\alpha$) and $\psi(z):=(1-z^2)^{r+1}$ for $|z|<1$, $\psi(z)=0$ otherwise; so
+$\psi\in C^r(\mathbb R)$, $0\le\psi\le1$, $\psi(0)=1$, $\psi>0$ exactly on $(-1,1)$.
+
+**Parameters.** $w_0\in(0,1/800]$ and $n_0$ a power of $4$ with
+(P1) $n_0w_0^2\ge2^{r-2}\|\psi''\|$; (P2) $(r/2+1)w_0+4r/n_0\le1/200$ (so $n_0\ge800r$ and $w_0\le1/(4r)$);
+$\kappa>0$ with (P3) $\sum_jh_j=\kappa w_0^{2\alpha}/(4^\alpha-1)\le1/3$. (Compatible: take $w_0=\min\{1/800,1/(400(r/2+1))\}$, then $n_0$ a
+power of $4$ with $n_0\ge\max\{1600r,\,2^{r-2}\|\psi''\|/w_0^2\}$, then $\kappa$.) For $j\ge1$:
+$$w_j=w_02^{-j},\quad n_j=n_04^j,\quad h_j=\kappa w_j^{2\alpha},\quad x_j=\tfrac12-\tfrac182^{-j/8},\quad\psi_j(y)=\psi\Bigl(\frac{y-x_j}{w_j}\Bigr),\quad F_j:=h_jB_{n_j}\psi_j,$$
+$$f:=\tfrac12+\sum_{j\ge1}F_j .$$
+So $F_j\in\mathcal B^+_{n_j}$ with coefficients $h_j\psi_j(k/n_j)\in[0,h_j]$, nonzero only for $|k/n_j-x_j|<w_j$; $n_j$ is a power of $2$, $\ge16$;
+$\kappa':=h_jn_j^\alpha=\kappa(n_0w_0^2)^\alpha$ does not depend on $j$; $x_j\in[0.38,0.5)$; and for $i<j$,
+$x_j-x_i\ge2^{-i/8}(1-2^{-1/8})/8\ge2^{-i/8}/100$. $f$ is continuous (uniform convergence) with $\frac12\le f\le\frac56$.
+
+Two classical facts about $B_n$: (B1) $(B_ng)^{(r)}(y)=(n)_r\sum_{k=0}^{n-r}\Delta^r_{1/n}g(k/n)\,p_{n-r,k}(y)$ (forward differences;
+$(n)_r=n(n-1)\cdots(n-r+1)$), and $|\Delta^r_{1/n}g|\le n^{-r}\|g^{(r)}\|$, hence $\|(B_ng)^{(r)}\|\le\|g^{(r)}\|$; (B2) $|B_ng-g|\le\|g''\|/(8n)$
+(Taylor, $\mathbb E(X/n-x)^2=x(1-x)/n$).
+
+### 4.1 Upper bound $E_k(f)\le\kappa A'k^{-2\alpha}$ ($k\ge1$; $A'$ depends only on $\alpha,\psi,w_0$)
+$E_k(f)\le\sum_jE_k(F_j)$ (near-best approximants $P_j$ have $\|P_j\|\le2h_j$, so $\sum_jP_j$ converges in $\Pi_k$). By (B1),
+$\|F_j^{(r)}\|\le h_jw_j^{-r}\|\psi^{(r)}\|$, so by T5, for $k\ge r$: $E_k(F_j)\le\min\{h_j,C_{J,r}\|\psi^{(r)}\|\kappa w_j^{2\alpha-r}k^{-r}\}$. Summing the second
+bound over $\{j:w_j\ge1/k\}$ (geometric, increasing in $j$, last term $\le k^{r-2\alpha}$) and the first over $\{j:w_j<1/k\}$:
+$E_k(f)\le\kappa k^{-2\alpha}\bigl[C_{J,r}\|\psi^{(r)}\|/(1-2^{2\alpha-r})+1/(1-4^{-\alpha})\bigr]$. For $1\le k<r$: $E_k(f)\le\sum_jh_j\le
+\kappa\frac{w_0^{2\alpha}}{4^\alpha-1}r^{2\alpha}k^{-2\alpha}$.
+
+### 4.2 Lower bound $E_k(f)\ge ck^{-2\alpha}$ ($k\ge1$)
+*Interference.* Let $H_j=[x_j-\frac r2w_j,x_j+\frac r2w_j]$ and $i\ne j$, $y\in H_j$. In (B1) for $g=\psi_i$, $n=n_i$, the term $k$ vanishes unless
+$k/n_i\in(x_i-w_i-r/n_i,\,x_i+w_i)$; with $m=n_i-r\ge n_i/2$, such $k$ satisfy $|k/m-x_i|<w_i+2r/n_i$. Hence, by T7,
+$|F_i^{(r)}(y)|\le h_iw_i^{-r}\|\psi^{(r)}\|\cdot2e^{-2mD^2}$ with $D=|y-x_i|-w_i-2r/n_i$. Since $|y-x_i|\ge2^{-\min(i,j)/8}/100-\frac r2w_j$ and
+$w_j,w_i\le w_02^{-\min(i,j)/8}$, $2r/n_i\le(2r/n_0)2^{-\min(i,j)/8}$, (P2) gives $D\ge2^{-\min(i,j)/8}/200$, so
+$2mD^2\ge n_iD^2\ge n_02^{7i/4}/40000$. Therefore
+$$\sum_{i\ne j}|\bar\Delta^r_{w_j}F_i(x_j)|\le w_j^r\sum_{i}2h_iw_i^{-r}\|\psi^{(r)}\|e^{-n_02^{7i/4}/40000}=\kappa Sw_j^r,\quad
+S:=2\|\psi^{(r)}\|w_0^{2\alpha-r}\sum_{i\ge1}2^{i(r-2\alpha)}e^{-n_02^{7i/4}/40000}<\infty .$$
+*Main term.* The stencil of $\bar\Delta^r_{w_j}$ at $x_j$ has only its middle point in $\{\psi_j>0\}$, so
+$\bar\Delta^r_{w_j}\psi_j(x_j)=(-1)^{r/2}\binom r{r/2}$; by (B2) and (P1), $|\bar\Delta^r_{w_j}(B_{n_j}\psi_j-\psi_j)(x_j)|\le2^r\|\psi''\|/(8n_0w_0^2)\le\frac12$.
+Hence $|\bar\Delta^r_{w_j}f(x_j)|\ge h_j(\binom r{r/2}-\frac12)-\kappa Sw_j^r\ge h_j$ for $j\ge j_1$, where $Sw_{j_1}^{r-2\alpha}\le\frac12$.
+*Conclusion.* By 4.1, Lemma I applies with $F=f$, $\beta=2\alpha$, $A=\kappa A'$ ($x_j\in[1/4,3/4]$, $w_j\le1/(4r)$). Choose $\lambda\in(0,1]$ with
+$C_IA'\lambda^{r-2\alpha}\le2^{-2\alpha-1}$ and let $k\ge k_1:=\lceil\lambda/w_{j_1}\rceil+1$. Let $j=\min\{i:w_i\le\lambda/k\}$; then $j>j_1$ and
+$\lambda/(2k)<w_j\le\lambda/k$. So
+$\kappa(\lambda/2k)^{2\alpha}\le h_j\le|\bar\Delta^r_{w_j}f(x_j)|\le2^rE_k(f)+C_I\kappa A'w_j^rk^{r-2\alpha}\le2^rE_k(f)+C_I\kappa A'\lambda^rk^{-2\alpha}$, whence
+$E_k(f)\ge\kappa\lambda^{2\alpha}2^{-2\alpha-1-r}k^{-2\alpha}=:c'k^{-2\alpha}$ for $k\ge k_1$; for $1\le k<k_1$, $E_k(f)\ge E_{k_1}(f)\ge c'k_1^{-2\alpha}k^{-2\alpha}$.
+So $ck^{-2\alpha}\le E_k(f)\le Ck^{-2\alpha}$ for all $k\ge1$, and (B_α) fails ($\sum_kk^{2\alpha-1}E_k\ge c\sum1/k$).
+
+### 4.3 The factory: (U_α) holds
+*Upper majorants of one bump ("dilated max").* For $n=2^\ell$, $\ell\ge2$: $A_n:=(1-2n^{-2})^{-1}$, $R_n:=\lceil2\sqrt{n\ln n}\rceil$;
+$\prod_{\ell\ge2}A_{2^\ell}\le\exp(\sum_{\ell\ge2}\frac{2\cdot4^{-\ell}}{1-1/8})\le e^{0.2}<\frac32$. For each $j$, with $\nu_j=\log_2n_j$, define vectors
+$d^{(j,\ell)}\in[0,\infty)^{2^\ell+1}$, $2\le\ell\le\nu_j$:
+$$d^{(j,\nu_j)}_k=h_j\psi_j(k/n_j),\qquad d^{(j,\ell)}_i=A_{2^\ell}\max\{d^{(j,\ell+1)}_k:0\le k\le2^{\ell+1},\ |k-2i|\le R_{2^\ell}\}\quad(\ell<\nu_j),$$
+$\Phi_j^{(2^\ell)}:=\sum_id^{(j,\ell)}_ip_{2^\ell,i}$ (so $\Phi_j^{(n_j)}=F_j$), and $\Phi_j^{(1)}=\Phi_j^{(2)}:\equiv c_j:=\max_id^{(j,2)}_i$.
+
+**Lemma M.** (a) $\Phi_j^{(n)}\succeq_{2n}\Phi_j^{(2n)}$ for $n=2^\ell<n_j$. (b) all coefficients are in $[0,c_j]$ and $c_j\le\frac32h_j$.
+(c) $d^{(j,\ell)}_i=0$ unless $|i/2^\ell-x_j|<\rho_{j,\ell}\le w_j+C_\rho\sqrt{\ell2^{-\ell}}$ ($C_\rho$ absolute). (d) For $\ell\ge2$ and
+$|p-x_j|>\rho_{j,\ell}$: $\Phi_j^{(2^\ell)}(p)\le2c_je^{-2^{\ell+1}(|p-x_j|-\rho_{j,\ell})^2}$.
+*Proof.* (a) $\ell\ge2$: by T3 the $k$-th degree-$2n$ coefficient of $\Phi^{(n)}_j$ is $\sum_iH_{2n,n}(k,i)d^{(j,\ell)}_i\ge A_nd^{(j,\ell+1)}_k\,\mathbb P(|2I-k|\le R_n)$,
+$I\sim H_{2n,n}(k,\cdot)$ (a sample of size $n$ from $2n$ items, $k$ marked). T7: $\mathbb P(|2I-k|>R_n)\le2e^{-R_n^2/(2n)}\le2n^{-2}$, so the
+coefficient is $\ge d^{(j,\ell+1)}_k$. $\ell=1$: $c_j\ge d^{(j,2)}_i$ for all $i$; $\ell=0$: equal constants. (b) $\max d^{(j,\ell)}\le A_{2^\ell}\max d^{(j,\ell+1)}$
+and $\max d^{(j,\nu_j)}\le h_j$. (c) By downward induction, $\rho_{j,\ell}=w_j+\sum_{m=\ell}^{\nu_j-1}R_{2^m}/2^{m+1}$, and
+$R_n/(2n)\le\sqrt{\ln n/n}+1/(2n)$; $\sum_{m\ge\ell}\sqrt{m2^{-m}}\le\sqrt{\ell2^{-\ell}}\sum_{i\ge0}\sqrt{1+i}\,2^{-i/2}$ and $\sum_{m\ge\ell}2^{-m-1}\le\sqrt{\ell2^{-\ell}}$.
+(d) $\Phi^{(n)}_j(p)\le c_j\mathbb P(|X/n-x_j|<\rho)\le c_j\mathbb P(|X/n-p|>|p-x_j|-\rho)$, $X\sim\mathrm{Bin}(n,p)$, and T7. $\square$
+
+*Global approximants* (dyadic $n=2^\ell$, $\ell\ge0$):
+$$g_n:=\tfrac12+\sum_{j:\,n_j\le n}F_j,\qquad h_n:=g_n+\sum_{j:\,n_j>n}\Phi^{(n)}_j\qquad(\text{coefficientwise convergent by M(b)}).$$
+* (i): each $j$ contributes to $a(n,k)$ at most $h_j$ (if $n_j\le n$) or to $b-a$ at most $\frac32h_j$ (if $n_j>n$), never both; so
+  $\frac12\le a\le b\le\frac12+\frac32\sum_jh_j\le1$ by (P3).
+* (iii): $f-g_n=\sum_{n_j>n}F_j\ge0$; $h_n-f=\sum_{n_j>n}(\Phi_j^{(n)}-F_j)\ge0$ since by M(a) $\Phi^{(n)}_j-F_j$ is a telescoping sum of
+  elements of $\mathcal B^+_{2m}\subset\mathcal B^+_{n_j}$ (T3).
+* dyadic consistency: $g_{2n}-g_n=\sum_{n<n_j\le2n}F_j\in\mathcal B^+_{2n}$ and
+  $h_n-h_{2n}=\sum_{n_j>2n}(\Phi_j^{(n)}-\Phi_j^{(2n)})+\sum_{n_j=2n}(\Phi_j^{(n)}-F_j)\in\mathcal B^+_{2n}$ by M(a).
+
+Lemma F (levels $2^\ell$, $\ell\ge0$) gives (i), (iii), (iv) for all $n$, with $h_n-g_n=h_{2^\ell}-g_{2^\ell}$ for $2^\ell\le n<2^{\ell+1}$, and
+$h_n-g_n\le\frac32\sum_{n_j>n}h_j\to0$ uniformly. T2 and T1(b) give a factory with $\mathbb P_p(N>n)\le(h_n-g_n)(p)+2^{1-n}$. With
+$C_\alpha=2^{|\alpha-1|}$,
+$$\sum_{n\ge1}n^{\alpha-1}(h_n-g_n)(p)\le C_\alpha\sum_{\ell\ge0}2^{\ell\alpha}(h_{2^\ell}-g_{2^\ell})(p)=C_\alpha\sum_jS_j(p),\qquad S_j(p):=\sum_{\ell<\nu_j}2^{\ell\alpha}\Phi^{(2^\ell)}_j(p).$$
+
+**Lemma N (one bump).** There is $C_N=C_N(\alpha)$ with $S_j(p)\le C_N\kappa'$ for all $p$, and $S_j(p)\le C_N\kappa'(n_jd^2)^{-\alpha}\ln^\alpha(e/d)$ if
+$d:=|p-x_j|\ge4w_j$.
+*Proof.* Always $S_j\le\frac32h_j\sum_{\ell<\nu_j}2^{\ell\alpha}\le\frac32h_jn_j^\alpha/(2^\alpha-1)$. Let $d\ge4w_j$. For $\ell\ge2$ with $\rho_{j,\ell}<d/2$, M(d) gives
+$\Phi^{(2^\ell)}_j(p)\le2c_je^{-2^\ell d^2/2}$, and $\sum_{\ell\in\mathbb Z}2^{\ell\alpha}e^{-2^\ell d^2/2}\le\Gamma_\alpha d^{-2\alpha}$ with
+$\Gamma_\alpha:=\sup_{t>0}\sum_{\ell\in\mathbb Z}(2^\ell t)^\alpha e^{-2^\ell t/2}<\infty$. The remaining $\ell$ are $\ell\le1$, or $\ell\ge2$ with
+$C_\rho\sqrt{\ell2^{-\ell}}\ge d/2-w_j\ge d/4$, i.e. $2^\ell/\ell\le X:=16C_\rho^2d^{-2}$; since $2^\ell/\ell\ge2^{\ell/2}$ for $\ell\ge4$, these satisfy
+$2^\ell\le\max\{16,2X\log_2X\}\le C d^{-2}\ln(e/d)$, so their contribution is $\le c_j(1-2^{-\alpha})^{-1}(Cd^{-2}\ln(e/d))^\alpha$. With
+$c_j\le\frac32\kappa'n_j^{-\alpha}$ both parts are $\le C_N\kappa'(n_jd^2)^{-\alpha}\ln^\alpha(e/d)$. $\square$
+
+*Summing over bumps.* For any $p$, at most one $j$ has $d_j:=|p-x_j|<2^{-j/8}/200$ (two such $i<j$ would give
+$|x_i-x_j|<2^{-i/8}/100$). For every other $j$: $d_j\ge2^{-j/8}/200\ge4w_j$ (as $w_0\le1/800$), $n_jd_j^2\ge n_02^{7j/4}/40000$ and
+$\ln(e/d_j)\le7+j$. Hence
+$$\sum_jS_j(p)\le C_N\kappa'\Bigl(1+\sum_{j\ge1}(n_02^{7j/4}/40000)^{-\alpha}(7+j)^\alpha\Bigr)<\infty\quad\text{uniformly in }p,$$
+so $\sup_p\sum_nn^{\alpha-1}\mathbb P_p(N>n)<\infty$, i.e. (U_α) (moment identity). Together with 4.2: (U_α) holds, $E_k(f)\asymp k^{-2\alpha}$,
+(B_α) fails. $\square$
+
+*Remark (why this works and I1's method cannot).* At each degree $n$ the gap is $\asymp h_j$ only within $\approx\sqrt{\ln n/n}$ of the
+not-yet-resolved bumps; a given $p$ sees $\asymp n_j^\alpha h_j=\kappa'$ from at most one bump and a summable amount from the
+others. The uniform tail is not small: in this construction $\sup_p(h_n-g_n)(p)\ge\Phi^{(n)}_j(x_j)\gtrsim h_j\asymp n^{-\alpha}$ for the bump
+with $n_j\in(n,4n]$ whenever such a $j$ exists (by M(a) and (iii), $\Phi^{(n)}_j\ge F_j$, and $F_j(x_j)\ge h_j/2$ by (B2), (P1)), so
+$\sum_nn^{\alpha-1}\sup_p(h_n-g_n)(p)=\infty$ here: the supremum and the sum cannot be interchanged.
+
+---
+
+## 5. I4 — VALID
+
+Let $0<\alpha<1$. Let $f_1$ be the function of §4 for this $\alpha$; by §4, $f_1$ has (U_α) and $c_1k^{-2\alpha}\le E_k(f_1)\le C_1'k^{-2\alpha}$ for
+$k\ge1$, and $E_0(f_1)\ge E_1(f_1)\ge c_1$. With $u=|x-\frac12|^{2\alpha}$, $E_k(u)\le A_0k^{-2\alpha}$ ($k\ge1$, §3.1) and $E_0(u)=2^{-2\alpha-1}$. Take
+$$c:=\min\{c_1/A_0,\ c_12^{2\alpha+1},\ 2^{2\alpha-2}\}\in(0,2^{2\alpha-1}),\qquad f_0=\tfrac12+cu .$$
+Then $E_k(f_0)=cE_k(u)\le c_1k^{-2\alpha}\le E_k(f_1)$ for $k\ge1$, and $E_0(f_0)=c2^{-2\alpha-1}\le c_1\le E_0(f_1)$; $E_k(f_0)\asymp k^{-2\alpha}$ (§3.1),
+and $f_0$ fails (U_α) (§3.3). If a property $\mathcal C$ of sequences characterised (U_α) (i.e. $f$ has (U_α) iff $(E_k(f))_k\in\mathcal C$, for
+all continuous $f:[0,1]\to(0,1)$), then: if $\mathcal C$ is closed under termwise decrease, $(E_k(f_1))\in\mathcal C$ forces
+$(E_k(f_0))\in\mathcal C$; if $\mathcal C$ is invariant under $\asymp$, the same follows from $E_k(f_0)\asymp E_k(f_1)$. Either way $f_0$ would have
+(U_α) — contradiction. (Examples of such $\mathcal C$: (B_α); $E_k=O(\varepsilon_k)$; $\sum_k\phi(k)E_k<\infty$ with $\phi\ge0$.) $\square$
+
+Remark: I4 is restricted to $\alpha<1$ only through I3. (For $\alpha\ge1$ the analogue would need a cusp of order $2\alpha\ge2$ that is
+not a polynomial, e.g. $|x-\frac12|^{2\alpha}$ with $2\alpha\notin2\mathbb N$, and Step 1 of §3.3 with derivatives of order $r>2\alpha$; not
+attempted here.)
+
+---
+
+## 6. Numerics (evidence only; `code_blind/`)
+
+* `check_lemmaK_hyp.py`: Lemma K for $P=T_m(2x-1)$, $m\le12$, $n=4m^2$, exact rational coefficients: $\max_k|c^{(n)}_k(P)|$ rises to
+  $1.133\approx e^{1/8}$ (bound $2$), $\max_k|c_k-P(k/n)|\approx0.14$ (bound $1$); 40 random integer polynomials ($m\le9$): worst ratio
+  $1.018$. Exact hypergeometric tails $\max_k\mathbb P(|2I-k|>R_n)$ for $n=4,\dots,1024$: $\le5.7\cdot10^{-8}$, far below $2n^{-2}$.
+  (The value $e^{1/8}=e^{m^2/(2n)}$ matches the heuristic that $B_n^{-1}$ acts on degree-$m$ polynomials like the multiplier $e^{m^2/(2n)}$.)
+* `check_dilated_max.py`: one bump ($\alpha=0.6$, $n_*=4096$, $w=2/\sqrt{n_*}$, $x_0=0.43$): the dilated-max chain satisfies the
+  consistency of Lemma M(a) at every level and coefficient (minimum ratio $1.0$, floating point); maximal coefficient $\le1.19h$
+  (Lemma M(b): $\le1.5h$); the per-bump moment sum $S(p)$ is $4.44$ at the bump ($h n_*^\alpha=2.30$) and decreases to $0.83$ at
+  distance $0.47$ — bounded as Lemma N asserts, with slow decay at this moderate degree because of the $\sqrt{\ln n/n}$ spreading.
+
+---
+
+## 7. Notes for the coordinator
+
+* Blindness respected; I could not compare with `constructor_A.md` (forbidden). My routes, for comparison by whoever may read both:
+  I1 — Lemma K via $B_n^{-1}$ on $\Pi_m$ (Neumann series from $\|B_nP-P\|\le2m^2\|P\|/n$), dyadic levels $K4^j$, constant gaps $8T_j$.
+  I2 — $f=\frac12+\sum_jh_jB_{n_j}\psi_j$ with $h_j=\kappa w_j^{2\alpha}$, $n_j\asymp w_j^{-2}$, centres $x_j=\frac12-2^{-j/8}/8$; lower approximants
+  are partial sums; upper approximants use "dilated-max" majorants (Lemma M) spreading by $\sqrt{\ln n/n}$ per dyadic step;
+  $E_k$ lower bound via an inverse (Bernstein-type) estimate (Lemma I) at the centre of the bump of width $\asymp1/k$.
+  I3 — obstruction on the **upper** approximants at the minimum of the cusp: $h_n''\lesssim n^{1-\alpha}$ on $[\frac14,\frac34]$
+  (Lemma L, by Lorentz or by the direct argument), then a second difference at scale $n^{-1/2}$.
+* External results used, with the form used: T1/T2 (project paper Prop. 2.4, Lemma 7.4; I re-read their proofs), T3, T4 (only
+  as an optional route), T5 Jackson, T6 Bernstein/Markov, T7 Hoeffding (binomial; hypergeometric via his Thm 4). Nothing from
+  the unrefereed 2026 preprint is used in any proof (only in a remark).
+* Points a hostile auditor should look at: the uniformity in $p$ in Lemma N and the "at most one exceptional bump" count (§4.3);
+  the interference estimate in §4.2 (support bookkeeping for $(B_n\psi_i)^{(r)}$); the claim $c^{(n)}_k(P)=(B_n^{-1}P)(k/n)$ in Lemma K.

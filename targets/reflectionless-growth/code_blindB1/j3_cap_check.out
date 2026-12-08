@@ -1,0 +1,2 @@
+max over trials of P_N r_N/(C2 Lam)     = 0.9390   (claim (v): <= 1)
+max over trials of I(p,r_(j+1))/(q P_(j+1)) = 0.4582   (claim (vi) decomposition: <= 1)

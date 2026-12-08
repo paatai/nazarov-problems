@@ -630,3 +630,4 @@
 - 2026-12-08 08:00 PT — packing-cantor-sums (N191): both confirmations of revision 1 PASS → paper FINAL (15 pp.). 72 final papers.
 - 2026-12-08 08:09 PT — reflectionless-products (N060): hostile audit — nothing invalid. VERIFIED → N060 partial (modest): reflectionless measures for R^s, s ∈ (d−1,d), include two-weight and non-equally-spaced periodic hyperplane families, with no finite list; catalogue wording ("conjectural list") corrected.
 - 2026-12-08 08:18 PT — factory-moments hostile audit: all results valid (minor fixes); the bump and cusp examples (no characterisation of finite moments by approximation numbers alone) new as far as we can tell.
+- 2026-12-08 08:23 PT — reflectionless-growth hostile audit B: no gap in the power lower bound (cosmetic fixes); new as far as we can tell. Two blind reconstructions pending.

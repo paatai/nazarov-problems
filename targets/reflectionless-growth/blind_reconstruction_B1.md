@@ -15,7 +15,7 @@ since the only one that exists is in a file I may not open.
 |---|---|---|
 | J1 (cut lemma, 0<s<2) | **VALID** | complete proof in §2; explicit A_s; the bound even holds on all of ℝ; it fails for s ≥ 2 |
 | J2 (Light Annulus Lemma, 1<s<2) | **VALID** | complete proof in §3, from (V) + J1; η₀, c₁, C_* explicit, depend only on s (not on Λ, d) |
-| J3 (growth for all R ≥ ρ₀, 1<s<2) | **VALID** | complete proof in §4, from J2 + (M2) only; a₁, λ explicit (a₁ is tiny) |
+| J3 (growth for all R ≥ ρ₀, 1<s<2) | **VALID** | complete proof in §4, from J2, (M2) and F(t) ≤ Λt^s only; a₁, λ explicit (a₁ is tiny) |
 
 Nothing in the statements had to change. Minor remarks (none affects the statements): in J2,
 λ ≥ 8 would suffice; in J3, µ(ℝ^d) = ∞ (needed for the stopping radii to be finite) follows
@@ -231,12 +231,12 @@ c₁F(ρ)ρ^{−s−1} ≤ I_>(p,λ'ρ/2) ≤ F(∞)(λ'ρ/2)^{−s−1}. Lettin
 **Stopping radii.** Let r₀ := ρ₀ and, for i ≥ 1, r_i := inf{t ≥ ρ₀ : F(t) ≥ q^iM₀}. These are finite
 by Lemma 4.1, and:
 
-* (i) ρ₀ = r₀ ≤ r₁ ≤ r₂ ≤ …; F(r_i) ≥ q^iM₀ (F is right-continuous; equality for i = 0); and
-  F(t) < q^iM₀ for ρ₀ ≤ t < r_i (i ≥ 1).
+* (i) ρ₀ = r₀ < r₁ ≤ r₂ ≤ …; F(r_i) ≥ q^iM₀ (F is right-continuous; equality for i = 0); and
+  F(t) < q^iM₀ for ρ₀ ≤ t < r_i (i ≥ 1). (r₁ > ρ₀ because F(t) → F(ρ₀) = M₀ < qM₀ as t ↓ ρ₀.)
 * (ii) r_i ≥ (q^iM₀/Λ)^{1/s} → ∞, because q^iM₀ ≤ F(r_i) ≤ Λr_i^s.
 * (iii) For t ≥ ρ₀ and i ≥ 0: r_i ≤ t ⟺ F(t) ≥ q^iM₀. (⇒ by (i) and monotonicity; ⇐ by the definition
   of r_i, or trivially for i = 0.)
-* (iv) If r_{i+1} > ρ₀, then µ(B(p,r_{i+1})) = lim_{t↑r_{i+1}} F(t) ≤ q^{i+1}M₀, by (i).
+* (iv) For i ≥ 0, µ(B(p,r_{i+1})) = lim_{t↑r_{i+1}} F(t) ≤ q^{i+1}M₀, by (i) (note r_{i+1} > ρ₀).
 
 Put x_i := q^iM₀ r_i^{−s−1} > 0 and P_j := Σ_{i≥j} x_i. Then x₀ = M₀ρ₀^{−s−1} = D₀/ρ₀.
 
@@ -252,7 +252,7 @@ I_>(p,T) ≥ c₁F(r_j)r_j^{−s−1} ≥ c₁x_j. As T ↑ r_{j+1}, 1{r_x > T} 
 the integrable majorant 1{r_x > 8r_j}r_x^{−s−1} (by (M2)); hence I(p,r_{j+1}) ≥ c₁x_j. By (ii),
 {r_x ≥ r_{j+1}} is the disjoint union over i ≥ j+1 of {r_i ≤ r_x < r_{i+1}}. On the i-th piece
 r_x^{−s−1} ≤ r_i^{−s−1}, and the piece has mass at most µ(B(p,r_{i+1})) ≤ q^{i+1}M₀ by (iv). (The piece
-is empty when r_{i+1} = r_i, in particular when r_{i+1} = ρ₀.) Therefore
+is empty when r_{i+1} = r_i.) Therefore
 I(p,r_{j+1}) ≤ Σ_{i≥j+1} q^{i+1}M₀r_i^{−s−1} = qP_{j+1}.
 
 **(vii) Controlled decay: P_j ≤ K P_{j+1} for every j ≥ 0.** We have P_j = x_j + P_{j+1}. If
@@ -292,4 +292,56 @@ Condition (vi) then reads c₁ ≲ q·q^{1−(s+1)/a}, so J2 excludes such profi
 (s+1)log q/log(1/c₁). This is the same order as a₁ (both are ≍ η₀/log(1/c₁)).
 (d) J3 gives the statement (P_a) of NOTE §2 for every s ∈ (1,2), and its uniform version (U), with
 a₁ = a₁(s) very small. It says nothing about the exponent s/2 of Question 10.4.
+(e) Scope. For d = 3 the range 1 < s < 2 is the whole range (1, d−1) of Question 10.4. For d ≥ 4 and
+2 ≤ s < d−1 the argument breaks already at J1, which is false for s ≥ 2 (§2, Remark (c)).
+
+## 5. Numerical evidence (evidence only; no proof uses it)
+
+Scripts and outputs are in `code_blindB1/`.
+
+* `constants.py` → `constants.out`: the explicit constants. For example, at s = 1.5: A_s = 2.07·10⁴,
+  η₀ = 4.8·10⁻⁷, c₁ = 2.6·10⁻³, C_* = 1.9·10³, K = 566, a₁ = 7.5·10⁻⁸, λ = 3.0·10⁹.
+* `cut_lemma_check.py` → `cut_lemma_check.out` (J1). For atomic measures, Y_ν is a step function in t,
+  so the measure of the bad set is computed exactly. Reported quantity:
+  A_emp = min{A : |{t ∈ I : Y_ν > Am²L^{−s}}| ≤ L/2}. Test measures: uniform ball; radial segment;
+  radial Cantor set of dimension s/2 (the critical case for the dyadic argument); 20 or 200 tiny dense
+  clusters in a shell together with an inner ball; two concentric spheres at distance 10⁻². For
+  s ∈ {0.5, 1.2, 1.5, 1.8, 1.95}, every A_emp is ≤ 6.4, while the proven A_s is between 5.3·10² and
+  2.4·10⁷. A_emp is stable under refinement (segment N = 1000 → 3000; Cantor depth 9 → 11). For s = 2
+  and s = 2.2, A_emp for the discretized segment grows without bound under refinement (s = 2:
+  5.4 → 8.2 for N = 250 → 4000, i.e. like log N; s = 2.2: 11 → 24, like a power of N). This matches
+  §2, Remark (c).
+* `cross_term_check.py` → `cross_term_check.out` (J2, Steps 2–4). These inequalities hold for every
+  finite measure; the identity (V) itself is not tested. Test measures: inner ball plus a light annulus
+  that is diffuse, has 12 dense pieces, has one piece at the inner boundary, or has one very dense piece
+  (radius 10⁻⁵) at radius 1.5ρ. Checked: (i) |Cross| ≤ (2|G|)^{−1}∫_G Z for a random G; (ii)
+  Z ≤ 9ρY_Ω + ρ^{1−s}µ(Ω)µ(A) on [ρ,2ρ] (largest violation always negative); (iii) for the good set G,
+  |Cross| ≤ (18A+1)ρ^{1−s}Mm_A, with A the smallest admissible threshold. All held, for
+  s = 1.2, 1.5, 1.8. Illustration of the mechanism with the very dense piece at s = 1.8: the linear
+  cut-off of constructor A gives |Cross|/(ρ^{1−s}Mm_A) = 28.1, while the cut-off built from G gives 0.175.
+* `j3_cap_check.py` → `j3_cap_check.out` (J3 (v) and the decomposition in (vi)). For 300 random radial
+  step functions with F ≤ Λt^s and q ∈ {1.05, 1.3, 2}: max P_Nr_N/(C₂Λ) = 0.939 ≤ 1 (so the cap (v) is
+  nearly attained), and max I(p,r_{j+1})/(qP_{j+1}) = 0.458 ≤ 1.
+
+## 6. Issues found and what had to change
+
+No step failed, and none of J1–J3 had to change. Points a hostile reader should check, all addressed
+above:
+
+1. J1 is used in J2 through the weighting trick (Step 1), not with ν = µ|_Ω directly. With
+   ν = µ|_Ω, J1 would give the threshold ≍ M²ρ^{−s} and no smallness. The weighted measure
+   ν = µ|_{B̄(p,ρ)} + (M/m_A)µ|_A gives the bilinear threshold ≍ Mm_Aρ^{−s}. This needs m_A ≤ M, which
+   holds because η₀ ≤ 1.
+2. The cut-off must be built from a positive-measure set G of good radii (it is (2/ρ)-Lipschitz), and
+   one has to use the exact radial formula (3.1) for ψ(x) − ψ(y), not the bound |x−y|/ρ.
+3. In J3 the radii r_i must be finite, i.e. µ(ℝ^d) = ∞. Lemma 4.1 derives this from J2. One also needs
+   the limit T ↑ r_{j+1} (from I_> to I), justified in (vi) by dominated convergence.
+4. Closed and open balls: F is right-continuous; µ(B(p,r)) = lim_{t↑r}F(t) is used in (iv); the
+   "in particular" statements for open balls follow by taking the supremum over t < R.
+5. The constants are tiny (a₁ ≈ 10⁻⁷ at s = 1.5). They depend only on s, as claimed. Λ enters J3 only
+   through D₀/Λ, as stated.
+
+Comparison with the written proof: not performed. Blindness forbids reading `constructor_B.md`. So
+the verdicts mean that an independent reconstruction from the statements (level 1) succeeded, using
+only the virial identity (V) and (M1)–(M3) of the verified first pass.
 

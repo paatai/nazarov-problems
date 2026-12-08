@@ -53,3 +53,11 @@ b < 1/5 (s = 2), explicit b(s) > 0 (s > 2)**. Exponents stay below s/2 (Question
 - Blind reconstruction B2, level 1 (K1 = Λ-nice cut lemmas s ≥ 2, K2 = fixed-exponent dichotomy, K3 = power growth for every s > 1): bc-a8a119e7… →
   `blind_reconstruction_B2.md`.
 
+## Hostile audit B (bc-29492ae1…, `audit_hostile_B.md`), finished 2026-12-08 08:23 PT — recorded by the coordinator
+No mathematical gap; **overall VALID WITH FIXES** (cosmetic). VALID: Lemma 1.1 and (1.2), **Lemma 2.1** (a routine maximal-function estimate; the constant can
+be improved to order 1/(2−s)), Proposition 3.1, **Theorem 4.1**, Theorem 5.1, Lemma 6.1, **Theorem 6.2, Corollary 6.3**, §7, **Proposition 8.1, Theorem 8.2,
+Corollary 8.3**. Fixes: a summary-table row cites a non-existent "Lemma 2.3"; ℓ, κ, T, A each have two meanings; the §8.4 cone remark is vacuous; c₂ in
+Theorem 7.5 should be explicit. Numerics: the cut lemma never failed on adversarial measures; the bounds of Props 3.1 and 8.1 held; the s ≥ 2 sharpness examples
+behave as claimed. Novelty: the power lower bound is NEW AS FAR AS WE CAN TELL; the question as stated (exponent s/2 + ε) remains open.
+Status: hostile B passed; blind B1 (bc-bc39f16d…) and B2 (bc-a8a119e7…) running.
+

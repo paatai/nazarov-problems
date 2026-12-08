@@ -6,7 +6,8 @@ Context used: NOTE.md, AUDIT.md, constructor_A.md (identity (7.1), splitting for
 (K1)–(K4), (M1)–(M3)), audit_hostile.md (definitions checked against the JN sources there).
 Scratch code: `code_hostileB/`. Not read: blind_reconstruction_B1.md / _B2.md.
 
-Status: IN PROGRESS (saved incrementally).
+Status: COMPLETE (2026-12-08). Overall verdict: VALID WITH FIXES (cosmetic only, §7); novelty: the
+power lower bound is NEW AS FAR AS WE CAN TELL; the cut lemma is a routine maximal-function estimate.
 
 ---------------------------------------------------------------------------------------------
 
@@ -95,9 +96,10 @@ for R > 2|p|; (U) with p = 0, ρ₀ = 1, M₀ = D₀ ≥ 1, limit R' ↑ R. Corr
 ## 2. §7: s ≥ 2
 
 ### (7.1) (Prop. 3.1(ii) for all s ≥ 1) — VALID
-Split A² pairs at |x−y| = L: |x−y|^{1−s} ≤ L|x−y|^{−s} below (then Tonelli gives ≤ 2L·avg_G Y_ν),
-≤ L^{1−s} above (|ψ_x−ψ_y| ≤ 1). With L = 2ρ: ρY* + ¼(2ρ)^{1−s}η²M². The other pieces of Prop. 3.1
-use only s ≥ 1. Correct.
+Split A² pairs at |x−y| = L: below, |x−y|^{1−s} ≤ L|x−y|^{−s} and Tonelli (both orders of the pair)
+give ∬ ≤ 2L·avg_G Y_ν; above, |x−y|^{1−s} ≤ L^{1−s} and |ψ_x−ψ_y| ≤ 1 give ≤ L^{1−s}m_A². With the
+factor ¼ of (1.1)/(1.2) and L = 2ρ: ρY* + ¼(2ρ)^{1−s}η²M². The other pieces of Prop. 3.1 use only
+s ≥ 1. Correct.
 
 ### Lemma 7.1 (cut lemma, s = 2, Λ-nice) — VALID
 Pairs at dyadic distance [δ_{k+1},δ_k) inside S_k(t) have ν×ν-measure ≤ ∫_{S_k}ν(B(x,δ_k))dν ≤
@@ -129,6 +131,8 @@ m²L^{−s} ≤ y/A'_s (δ_* ≤ L, 2−s < 0) re-derived. ∫T = 2^{s+2}Λδ_Km
 K = 0 (m = ΛL^s) is harmless.
 
 ### Theorem 7.5 (D-dependent LAL, s > 2) — VALID
+|cross| ≤ ρ^{1−s}M²[(7/2)η + ¼2^{1−s}η²] + 7ρY* (6ρY* from Prop. 3.1(ii), ρY* from (7.1)); Lemma 7.4
+applies (m_A ≤ ηM ≤ Λρ^s ≤ ΛL^s, bound increasing in m_A) and
 7ρY* ≤ 7A'_s2^{−s/(s−1)}η^{s/(s−1)}(Λ/D)^{(s−2)/(s−1)}ρ^{1−s}M² (exponent of ρ: 1 + s(2−s)/(s−1) −
 s/(s−1) = 1−s, checked); with η ≤ c₂(D/Λ)^{(s−2)/s} the product is ≤ c₂^{s/(s−1)}. c₂ is not made
 explicit but obviously exists (e.g. c₂ ≤ min{1/16, 2^{1−s}/42} and 7A'_s2^{−s/(s−1)}c₂^{s/(s−1)} ≤
@@ -233,4 +237,112 @@ so "excludes homogeneous cones with a < a*(s)" says nothing new; it is not used 
   necessary); s = 2.5: Y·w^{1/2} = 1.93, 2.03, 2.12, 2.15 (Y ∝ w^{2−s} ∝ Λ^{(s−2)/(s−1)}: Lemma 7.4's
   exponent is attained).
 
-(Literature and final verdict: to follow.)
+## 6. Literature / novelty check (searches 2026-12-08)
+
+Searches done:
+1. OpenAlex `filter=cites:W2046368230` (JN2): 15 works, unchanged since audit_hostile.md
+   (Dąbrowski–Tolsa memoir 2026; Tolsa ICM 2026 survey and arXiv:2512.14534, 2106.00680; Hoffman–Jaye
+   2025; David–Mayboroda 2022; JNRT memoir 2020; JN1; Jaye–Nazarov–Tolsa 2018; Mattila survey 2021;
+   Perstneva ×2; Jaye–Nazarov 1604.02014; Engelstein–Jeznach–Mayboroda 2024; Chen–Liu–Liu
+   arXiv:2609.32179). OpenAlex `cites:W2884476344` (JN1): 11 works, same circle (+ a 2023 square
+   function paper). None states a lower growth bound for reflectionless Riesz measures.
+2. arXiv API: `abs:reflectionless AND abs:Riesz` (4: 2609.32179, Prat–Tolsa 1502.01483, JN 1309.6661,
+   one unrelated); `abs:reflectionless AND abs:growth` (3; only 2609.32179 relevant);
+   `all:"reflectionless measures"` (12; the rest are JN papers or spectral theory of Jacobi/CMV
+   operators); `abs:"Riesz transform" AND abs:"growth at infinity"` (0).
+3. OpenAlex full-text search "reflectionless Riesz growth" and "reflectionless measure" from 2025 on
+   (11 + 11; only the three Riesz papers above are relevant; the others are spectral theory).
+4. Full-text greps: arXiv:2609.32179 (unrefereed 2026 preprint): it ASSUMES polynomial upper growth
+   and "a lower mass bound at large scales about one point", µ(B(O,r)) ≥ a₀rⁿ for r ≥ R_* (its (1.3)),
+   for integer n; no growth theorem, no mention of JN2 Question 10.4. Tolsa's ICM 2026 survey
+   (arXiv:2607.16457 and the proceedings PDF): reflectionless measures only in connection with
+   flatness (its Question 4.10); nothing on growth. Tolsa arXiv:2512.14534: nothing on growth.
+5. Web searches: "reflectionless measure s-Riesz transform growth at infinity lower bound … Question
+   10.4" (only the JN papers); "reflectionless Riesz growth infinity 2026 non-integer" (only the
+   papers above); "Riesz energy of pairs separated by a sphere … maximal function, fractional
+   perimeter" (fractional perimeter / coarea / maximal-function literature, no reflectionless hit).
+   Eiderman–Nazarov–Volberg (J. Anal. Math. 2014, d − 1 < s < d) and Dąbrowski–Tolsa contain no
+   growth statement for reflectionless measures (already recorded in audit_hostile.md §N).
+
+Findings:
+* Power lower bound (Thm 6.2 / Cor. 6.3 for 1 < s < 2; Cor. 8.3 for all s > 1, (P'_a), (P_b), (U)):
+  NEW AS FAR AS WE CAN TELL. No lower growth bound of any kind (power, along a sequence, or the
+  exp(c√log R) of Thm 7.3) was found; the only recent related work assumes one. JN2 Question 10.4
+  (exponent s/2 + ε) itself is NOT answered: the exponents are b < (s−1)/(s+3) < s/2 (s < 2), b < 1/5
+  (s = 2), b ≈ 0.025 at s = 2.5.
+* Light Annulus Lemma for 1 < s < 2 (Thm 4.1), far-cut virial inequality (Prop. 8.1) and the
+  dichotomy (Thm 8.2): NEW AS FAR AS WE CAN TELL; they are built from constructor A's audited
+  cut-off identity (7.1) (itself a localisation of the coordinate-test mechanism of JN2 Prop. 10.2).
+* Cut lemma (Lemmas 2.1, 7.1, 7.4): ROUTINE in technique. Y_ν(t) is the ν-"fractional perimeter" of
+  the ball B̄(p,t); its average over t is the fractional coarea identity (∫Y_ν dt = ∬|r_x−r_y||x−y|^{−s},
+  cf. Visintin's coarea formula for W^{σ,1}); the median bound for s < 2 is a two-line consequence of
+  the weak-(1,1) Hardy–Littlewood maximal inequality for the radial push-forward (auditor's proof in
+  §1, with the better constant ≍ (2−s)^{−1}); Lemma 7.1 is the same with a Vitali covering. We found
+  no statement of exactly this lemma in the literature, but it should be presented as an elementary
+  tool, not as a novelty. The novelty is its use: choosing the transition set of the virial test
+  field by the cut lemma (Prop. 3.1), which removes constructor A's obstruction (light but locally
+  dense annulus mass) for s < 2, and the far cut under a slow profile (§8).
+* Stall control (Lemma 6.1): elementary layer cake; new in this context.
+
+## 7. Verdicts
+
+| item | verdict | remark |
+|------|---------|--------|
+| Lemma 1.1 (radial virial identity) | VALID | checked numerically with a kinked G-profile on a flat 2-plane (relative defect 1.75·10^{−7}) |
+| (1.2) | VALID | |
+| Lemma 2.1 (cut lemma, s ∈ (0,2)) | VALID | routine; constant improvable to ≍ (2−s)^{−1} (§1) |
+| Remark 2(b),(c) (sharpness, failure for s ≥ 2) | VALID | |
+| Prop. 3.1 (selected transition set) | VALID | G Borel of measure ≥ ρ, Lip ψ ≤ 1/ρ; every term re-derived |
+| Thm 4.1 (LAL, 1 < s < 2, constants depend only on s) | VALID | c₁, C_*, η₀ recomputed |
+| Thm 5.1 ((P'_{a₀}), 1 < s < 2) | VALID | |
+| Lemma 6.1 (stall control) | VALID | |
+| Thm 6.2, Cor. 6.3 ((P_{a₁}), (U), 1 < s < 2) | VALID | |
+| (7.1), Lemma 7.1, Thm 7.2, Thm 7.3 (s = 2) | VALID | 7.3 superseded by 8.3(c) |
+| Lemma 7.4, Thm 7.5 (s > 2) | VALID (7.5: fix B4, cosmetic) | sharpness confirmed numerically |
+| Prop. 8.1 (far-cut virial inequality under (H_a)) | VALID | |
+| Thm 8.2 (dichotomy, fixed a < a*(s)) | VALID | admissible τ re-derived for s < 2, = 2, > 2 |
+| Cor. 8.3 ((P'_a), (P_b), (U), all s > 1) | VALID | b-values recomputed |
+| §8.4 cone remark | VALID WITH FIX B3 | vacuous as stated |
+| summary table / notation | VALID WITH FIXES B1, B2 | cosmetic |
+
+### Fixes (all cosmetic; none changes a statement, constant or proof step of a main result)
+* B1. Summary table row "2.3" refers to a non-existent Lemma 2.3: point it to Remark 2(c) and the
+  sharpness remarks after Lemmas 7.1 and 7.4.
+* B2. Notation clashes to remove in any write-up: ℓ = 1 + log₂(Λ/D) in Thm 7.2 but ℓ = log₂(Λ/D) in
+  Thm 8.2; κ = 10^{−4}/(3 ln 2048) in Thm 7.3, κ = (s−1)/(s−1−a) in (8.2), κ₀ in Cor. 8.3; T is a
+  radius in §8 and the tail term T(t) in Lemmas 7.1/7.4; A is the annulus and also A_s, A₂, A'_s.
+* B3. §8.4: "the heavy alternative … excludes homogeneous cones µ(tE) = t^aµ(E) with vertex p and
+  a < a₀ (resp. a*(s))" is vacuous, since a cone of degree a < s is never Λ-nice
+  (µ(B(p,r)) = cr^a > Λr^s for small r). Replace by "profiles with µ(B̄(p,r)) ≍ r^a for all large r
+  and a < a*(s) are excluded", which is what Thm 8.2 gives.
+* B4. Thm 7.5: make c₂ explicit, e.g. c₂(s) := min{2^{1−s}/42, (2^{1−s+s/(s−1)}/(84A'_s))^{(s−1)/s}}
+  (each of the three terms is then ≤ (1/12)(2ρ)^{1−s}M², and c₂ ≤ 1/16).
+* Optional O1. Replace A_s by A'_s = 1 + 2^{s+6}/(1−2^{s−2}) (maximal-function proof, §1); then
+  η₀ ≍ (2−s)^{1/2} and all §4–§8 constants for s < 2 improve (exponents' limits unchanged).
+* Optional O2. Cor. 8.3(c): say explicitly that C_ε depends on (ε, a, κ₀, ρ₀) (allowed by the stated
+  dependence of c).
+
+## 8. Overall verdict
+
+**VALID WITH FIXES** (fixes B1–B4 are cosmetic; no mathematical gap found). After a line-by-line
+check of every inequality, constant, Tonelli/measurability step, the construction of G and ψ, all
+layer-cake estimates, the iterations and the passage from sequences to all R ≥ ρ₀, and after the
+numerical tests of §5, I could not break any claim. In particular:
+* Lemma 2.1 (cut lemma) VALID; Theorem 4.1 (LAL for 1 < s < 2, constants depending only on s) VALID;
+  Theorem 6.2 / Cor. 6.3 VALID; Proposition 8.1, Theorem 8.2, Corollary 8.3 VALID.
+* Consequently, for every d ≥ 3 and s ∈ (1, d−1), every nonzero Λ-nice reflectionless µ for R^s
+  satisfies µ(B(0,R)) ≥ cR^b for all large R, with b = b(s) > 0 explicit (any b < (s−1)/(s+3) for
+  s < 2, any b < 1/5 at s = 2, b = a/q(s,a) for s > 2), and uniformly (U) after µ(B(0,1)) ≥ 1; along
+  sequences, every a < a*(s) = min{(s−1)/2, 1/s}.
+* JN2 Question 10.4 (exponent s/2 + ε) and (Q_s) remain OPEN (a*(s) < s/2).
+
+**Novelty verdict:** the power lower bound (P_b)/(P'_a)/(U) is NEW AS FAR AS WE CAN TELL (no lower
+growth bound for reflectionless Riesz measures exists in JN2's citing works, Tolsa's 2026 surveys,
+Dąbrowski–Tolsa, ENV, or the 2026 preprint arXiv:2609.32179, which assumes a lower bound). The cut
+lemma is a routine maximal-function/Chebyshev estimate (standard technique, not a novelty claim);
+the new ideas are the cut-lemma-selected transition set and the far cut under a slow profile.
+
+Recommendation for the claims ledger (NOTE.md §6): new rows for constructor B's Lemma 2.1, Prop. 3.1,
+Thm 4.1, Thm 5.1, Lemma 6.1, Thm 6.2/Cor. 6.3, §7 and Prop. 8.1/Thm 8.2/Cor. 8.3 may be tagged
+[proved] once blind reconstructions B1/B2 agree (ROLES.md); row A9 should then be split: (P'_a) and
+(P_a) unconditionally → proved by constructor B (with (U)); (Q_JN), (Q_s) → still OPEN.
