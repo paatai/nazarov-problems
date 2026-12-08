@@ -285,3 +285,65 @@ done after the independent pass above.
     coordinator's VERIFIED verdict, as hedged there.
   - No rate or uniformity is claimed, and H^p, Bergman spaces and adjoints are listed as open.
   - Nothing in the verified list is weakened. No scope fix is needed.
+
+## Re-review of revision 1
+
+**Verdict: PASS.** No required fix remains.
+
+Audited files: `main.tex` (md5 b915598a2a34448d87d7437b828d565f) and `main.pdf` (md5 ae3de05d31f734c07575ce03a264667a). These
+are the values recorded in `STATUS.md`. `REVISIONS.md` was read; `AUDIT_paper_1.md` was not.
+
+### Method
+- **Diff.** A word-level diff of revision 1 against my stored copy of revision 0 (md5 65669d12a39c74b719f36a23dee34baa) has 16 hunks,
+  with 17 changes. Each is listed in `REVISIONS.md`, and there is no unlisted change.
+- **Unchanged parts.** There is no hunk in any theorem, lemma, proposition or corollary statement, in any proof other than the
+  wording of Corollary 8.3's proof, in the numbering, in any displayed equation, constant or table, or in Appendix A.
+
+### My required fixes
+| Fix | Location in revision 1 | Result |
+|---|---|---|
+| C1 | §1.1, line 58 | `\cite[Introduction; p.~2 of the authors' preprint dated December~1, 2005]{NS}`, verbatim. Correct. |
+| C2 | §1.2, line 72 | `\cite[p.~15 of the preprint]{NS}`, verbatim. Correct. |
+| C3(a) | Remark 7.2 | S-C3a verbatim, followed by "; for φ(0) = 0 the equivalence also follows from these propositions together with Corollary 8.2". The added clause is true. For φ(0) = 0 and φ ≠ id, Propositions 3.1–3.2 (with weight u) give W SAT ⟺ \|φ\| < 1 a.e. For non-rotations, Corollary 8.2 gives the same criterion for C_φ. The rotations ωz, ω ≠ 1, are covered by the same propositions with weight 1. Correct. |
+| C3(b) | §1.2, last sentence | "weighted composition operators on $H^2$ \cite{Sa} and on Banach spaces of holomorphic functions \cite{LMMN}", verbatim. Correct. |
+| C3(c) | Bibliography, between [Ru] and [Sh1] | S-C3c verbatim; it renders as "M. Salehi Sarvestani, Toeplitzness of weighted composition operators, Math. Anal. Contemp. Appl. 2 (2020), no. 1, 1–8. doi:10.30495/MACA.2020.679850". There are 19 bibitems. Correct. |
+| C4 | Sentence before Lemma 8.5 | S-C4 verbatim. Correct. |
+| P1 | §9, Problem 1 | S-P1 verbatim, followed by ", since \|G\| on 𝕋 can be prescribed". The clause is true: for $h\in L^1$ the outer function $G=\exp(-H_h)$, with $H_h$ the Herglotz integral of h, has $\|G\|=e^{-h}$ a.e. Correct. |
+
+### Other changes (all checked; no error introduced)
+- **Abstract.** The arc consequence now reads "for maps other than rotations that extend continuously to an open set V of the
+  circle on which they are unimodular and that have radial limits of modulus less than 1 almost everywhere off V, the criterion
+  |φ′| ≤ 1 on V". These are exactly the hypotheses and the conclusion of Corollary 8.3. The inner-function part ("inner functions φ
+  that are not rotations", the value of the limit, the lower bound arccos|φ(0)|/π "attained by automorphisms") matches
+  Corollary 8.6.
+- **§1.3, the sentence after Theorem B.** "For φ other than the identity, whether C_φ is SAT depends only on E and on β restricted to
+  E." This is correct by Theorem B. The restriction is needed: the identity and the rotations ωz, ω ≠ 1, have the same E = 𝕋 and
+  β ≡ 1, but only the identity is SAT.
+- **§1.3, first bullet.** "(take V the interior of the arc J ≠ 𝕋)" is consistent with Remark 8.4(b).
+- **§1.2, the sentence on [WAT].**
+  - Lemmas 2.2 and 2.3 are indeed proved in §2.4 ("we recall the short proofs").
+  - The main theorem of [WAT] is cited only in the illustration after Corollary 8.10 (line 467). The other citations of [WAT] are
+    to its Lemmas 2.2, 4.1 and 5.1, to (2.1), §2.2, Remark 5.6, and Examples 7.2(b) and 7.5.
+
+  The sentence is correct.
+- **§1.1, WAT definition.** "only" is deleted. WAT means weak convergence, which includes SAT; this is NS's definition. Correct.
+- **(F1).** "[ABR, Theorems 6.13 and 6.39]" was checked in the authors' free edition. Theorem 6.13 says that P is an isometry of
+  L^p(S) onto h^p(B) for 1 < p ≤ ∞, which is the Poisson representation of bounded harmonic functions. Theorem 6.39 gives
+  nontangential limits of P[f] for f ∈ L¹. Correct.
+- **Proof of Corollary 8.3.** "Since |φ| = 1 on V, V ⊂ E, and β = |φ′| on V by (8.1);" is my optional suggestion O2. Correct.
+- **Remark 8.4(c).** The added sentence "This is only a sketch of an alternative proof; Corollary 8.3 is proved above." is my O3.
+  Correct.
+- **Example 8.11.** "sin x + cos x ≤ √2 < π/2 ≤ (π/2)(1 + cos x)" is correct on (0, π/2], where cos x ≥ 0.
+- **§9, Problem 2.** "mainly through Lemma 3.2, Lemma 3.3 (via [NS, Theorem 2.2]) and the Cauchy–Schwarz inequality in Lemma 4.2"
+  is an accurate description; Lemma 3.3 rests on NS Theorem 2.2.
+
+### Build and hygiene
+- **Build.** A /tmp copy of `main.tex` built with three pdflatex passes: exit 0 and 13 pages. The log has no LaTeX or package
+  warning, no undefined reference or citation, and no overfull or underfull box; the only "Rerun" matches are info lines saying
+  the auxiliary file is unchanged.
+- **Comparison with the repository PDF.** The text (pdftotext) is identical, and so is the byte size. The md5 differs only through
+  build metadata.
+- **PDF metadata.** Title is the paper's title, Author is "Curated by Paata Ivanisvili", and Creator and Producer are empty.
+- **Names.** The author line, `pdfauthor` and the acknowledgment are unchanged from revision 0. The acknowledgment is still the
+  prescribed acknowledgment sentence. A search of `main.tex` and of the PDF text finds company, AI-lab and product names only in
+  that sentence.
