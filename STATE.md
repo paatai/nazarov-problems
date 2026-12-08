@@ -290,8 +290,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Blind B (04:40 PT): S10, S11 (cosmetic), S12, S13 VALID; E2 sub-claim FALSE (σ is a switch at y of three ω-maximal walks); S15 valid as an
   implication but (ML-B) FALSE as stated (exhaustive counterexample n = 10, R = 2; two-sided repair fails too). S14 unaffected.
   Hostile (04:59 PT): no fatal error; S1–S14 valid (fixes F1–F6), S15 vacuous ((ML-B) false); S14' (any d, θ_d(q) > 0) proposed with proof.
-  **VERIFIED: transfers S1–S8, surgery S9–S11, S12, S13, E1, E2 (reworded), reduction S14; S15 withdrawn.** No case of Q1 ⇒ progress none (red); blind
-  check of S14' next; decision on a paper after constructor B.
+  **VERIFIED: transfers S1–S8, surgery S9–S11, S12, S13, E1, E2 (reworded), reduction S14; S15 withdrawn.** No case of Q1 ⇒ progress none (red). S14'
+  VERIFIED (05:09 PT, blind C): any d, top weight percolates ⇒ Q1 ⟺ (Sat). Decision on a paper after constructor B.
 - phi-symmetric-measures (P110-Q4 / N059): constructor A done (05:04 PT; unaudited): Q YES for d = 1 (complete list, every φ ∈ 𝔉, no growth);
   Q NO for every d ≥ 2 (honeycomb / three-coset lattices are φ-symmetric for every φ, not in 𝒥_2; non-discrete for d ≥ 3); growth s < 2 ⇒ 𝒥_d (sharp);
   Theorem P (planar Gaussian growth ⇒ Mattila-symmetric). Hostile (bc-943fcc10…), blind A (bc-b222d590…), blind B (bc-6049c6e9…): running.

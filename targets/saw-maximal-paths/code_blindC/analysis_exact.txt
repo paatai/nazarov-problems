@@ -1,0 +1,28 @@
+# d=2 n=1 V=5 nsaw=4 violations_T_gt_D=0
+  1-theta_n(q) = (q - 1)*(q**4 - 3*q**3 + 3*q**2 - q - 1)
+  m=1: (B) P(D>=m)<=(1-th_n)^m: True;  (C') P(T>=m)<=(1-th_n)^m: True;  (C) P(T>=m)<=(1-th_n)^(m-1): True;  max_q P(D>=m)/(1-th_n)^m on grid = 1.0000
+  m=2: (B) P(D>=m)<=(1-th_n)^m: True;  (C') P(T>=m)<=(1-th_n)^m: True;  (C) P(T>=m)<=(1-th_n)^(m-1): True;  max_q P(D>=m)/(1-th_n)^m on grid = 0.9517
+# d=3 n=1 V=7 nsaw=6 violations_T_gt_D=0
+  1-theta_n(q) = (q - 1)*(q**6 - 5*q**5 + 10*q**4 - 10*q**3 + 5*q**2 - q - 1)
+  m=1: (B) P(D>=m)<=(1-th_n)^m: True;  (C') P(T>=m)<=(1-th_n)^m: True;  (C) P(T>=m)<=(1-th_n)^(m-1): True;  max_q P(D>=m)/(1-th_n)^m on grid = 1.0000
+  m=2: (B) P(D>=m)<=(1-th_n)^m: True;  (C') P(T>=m)<=(1-th_n)^m: True;  (C) P(T>=m)<=(1-th_n)^(m-1): True;  max_q P(D>=m)/(1-th_n)^m on grid = 0.9332
+# d=4 n=1 V=9 nsaw=8 violations_T_gt_D=0
+  1-theta_n(q) = (q - 1)*(q**8 - 7*q**7 + 21*q**6 - 35*q**5 + 35*q**4 - 21*q**3 + 7*q**2 - q - 1)
+  m=1: (B) P(D>=m)<=(1-th_n)^m: True;  (C') P(T>=m)<=(1-th_n)^m: True;  (C) P(T>=m)<=(1-th_n)^(m-1): True;  max_q P(D>=m)/(1-th_n)^m on grid = 1.0000
+  m=2: (B) P(D>=m)<=(1-th_n)^m: True;  (C') P(T>=m)<=(1-th_n)^m: True;  (C) P(T>=m)<=(1-th_n)^(m-1): True;  max_q P(D>=m)/(1-th_n)^m on grid = 0.9149
+# d=2 n=2 V=13 nsaw=12 violations_T_gt_D=0
+  1-theta_n(q) = (q - 1)*(q**12 - 3*q**11 - 5*q**10 + 31*q**9 - 39*q**8 - 7*q**7 + 53*q**6 - 35*q**5 - 5*q**4 + 11*q**3 - q**2 - q - 1)
+  m=1: (B) P(D>=m)<=(1-th_n)^m: True;  (C') P(T>=m)<=(1-th_n)^m: True;  (C) P(T>=m)<=(1-th_n)^(m-1): True;  max_q P(D>=m)/(1-th_n)^m on grid = 1.0000
+  m=2: (B) P(D>=m)<=(1-th_n)^m: True;  (C') P(T>=m)<=(1-th_n)^m: True;  (C) P(T>=m)<=(1-th_n)^(m-1): True;  max_q P(D>=m)/(1-th_n)^m on grid = 0.9977
+  m=3: (B) P(D>=m)<=(1-th_n)^m: True;  (C') P(T>=m)<=(1-th_n)^m: True;  (C) P(T>=m)<=(1-th_n)^(m-1): True;  max_q P(D>=m)/(1-th_n)^m on grid = 0.8776
+# d=2 n=3 V=25 nsaw=36 violations_T_gt_D=0
+  1-theta_n(q) = (q - 1)*(2*q**22 + 2*q**21 - 74*q**20 + 206*q**19 + 36*q**18 - 988*q**17 + 1448*q**16 + 24*q**15 - 1644*q**14 + 684*q**13 + 1119*q**12 - 737*q**11 - 441*q**10 + 227*q**9 + 333*q**8 - 179*q**7 - 33*q**6 - 9*q**5 + 27*q**4 - q**3 - q**2 - q - 1)
+  m=1: (B) P(D>=m)<=(1-th_n)^m: True;  (C') P(T>=m)<=(1-th_n)^m: True;  (C) P(T>=m)<=(1-th_n)^(m-1): True;  max_q P(D>=m)/(1-th_n)^m on grid = 1.0000
+  m=2: (B) P(D>=m)<=(1-th_n)^m: True;  (C') P(T>=m)<=(1-th_n)^m: True;  (C) P(T>=m)<=(1-th_n)^(m-1): True;  max_q P(D>=m)/(1-th_n)^m on grid = 0.9999
+  m=3: (B) P(D>=m)<=(1-th_n)^m: True;  (C') P(T>=m)<=(1-th_n)^m: True;  (C) P(T>=m)<=(1-th_n)^(m-1): True;  max_q P(D>=m)/(1-th_n)^m on grid = 0.9929
+  m=4: (B) P(D>=m)<=(1-th_n)^m: True;  (C') P(T>=m)<=(1-th_n)^m: True;  (C) P(T>=m)<=(1-th_n)^(m-1): True;  max_q P(D>=m)/(1-th_n)^m on grid = 0.7778
+# d=3 n=2 V=25 nsaw=30 violations_T_gt_D=0
+  1-theta_n(q) = (q - 1)*(q**24 - 11*q**23 + 37*q**22 + 73*q**21 - 1100*q**20 + 4624*q**19 - 11080*q**18 + 15776*q**17 - 9019*q**16 - 13649*q**15 + 40132*q**14 - 48632*q**13 + 31097*q**12 - 3595*q**11 - 12106*q**10 + 10996*q**9 - 3566*q**8 - 704*q**7 + 992*q**6 - 250*q**5 - 43*q**4 + 29*q**3 - q**2 - q - 1)
+  m=1: (B) P(D>=m)<=(1-th_n)^m: True;  (C') P(T>=m)<=(1-th_n)^m: True;  (C) P(T>=m)<=(1-th_n)^(m-1): True;  max_q P(D>=m)/(1-th_n)^m on grid = 1.0000
+  m=2: (B) P(D>=m)<=(1-th_n)^m: True;  (C') P(T>=m)<=(1-th_n)^m: True;  (C) P(T>=m)<=(1-th_n)^(m-1): True;  max_q P(D>=m)/(1-th_n)^m on grid = 0.9950
+  m=3: (B) P(D>=m)<=(1-th_n)^m: True;  (C') P(T>=m)<=(1-th_n)^m: True;  (C) P(T>=m)<=(1-th_n)^(m-1): True;  max_q P(D>=m)/(1-th_n)^m on grid = 0.7779

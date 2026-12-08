@@ -62,3 +62,10 @@ blind B §B6.4, hostile H1, H1''). **Pending:** S14' (blind check). No case of Q
 weight percolates) plus obstructions, so N210 keeps progress none (red disk) unless (ML-Sat) is proved for some regime (constructor B running).
 - Blind check of S14', level 1 (statement only): bc-125ef045… → `blind_reconstruction_C.md` (launched 05:02 PT).
 
+## Blind check of S14', level 1 (bc-125ef045…, `blind_reconstruction_C.md`), finished 2026-12-08 05:09 PT — recorded by the coordinator
+**VALID**, no hypothesis changed; even stronger: P(M_n ≤ n+1−m) ≤ (1 − θ_n)^m ≤ (1 − θ_d(q))^m with θ_n = P(0 ↔ {‖x‖_1 = n}) (m disjoint closed cutsets;
+van den Berg–Kesten for decreasing events on the finite ball; any d ≥ 1; finiteness of Θ not needed for (a)); (b) follows from (a) and S8 (Q1 ⇒ (Sat) is trivial).
+Exact checks (|Λ_n| ≤ 25) and Monte Carlo agree.
+**Coordinator: S14' VERIFIED (hostile audit, where it was proposed with a proof, + blind check C)** — for every d ≥ 2 and every finite law whose top value
+percolates (θ_d(q) > 0, e.g. q > p_c^{site}(ℤ^d)), Q1 ⟺ (Sat). N210 still has no proved case of Q1 (progress none).
+
