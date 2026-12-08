@@ -268,3 +268,59 @@ These are independent of the shipped scripts (written from the text of the paper
   - Proposition 7.2(b) (l. 704) says that Step 1 of Lemma 4.1 holds for every integer q >= 1 with beta = q + 1:
     true, since Step 1 uses only the Taylor polynomial of degree beta - 1, ||b^{(beta)}|| <= a w^{-beta}
     ||psi^{(beta)}|| and K_psi 3^{-beta} >= 1; and beta <= 2q + 2 converts |y - p|^beta into the weight of e_n.
+- Note for the coordinator (not a fix of the paper): STATUS.md says "the cusp for alpha >= 1" in its Scope list
+  and claims that the [DL] chapter titles were checked against the table of contents; see the two bullets above.
+
+## G. Required fixes (exact text) and optional suggestions
+
+No mathematical error was found. The fixes concern one credit sentence and one imprecise statement of what
+is open. Line numbers refer to `main.tex` md5 `d7664c69...`.
+
+**F1 (required; credit wording).** Sec. 1, paragraph "Context", l. 151. Replace
+
+    In his counting only the tosses of the $p$-coin count. His necessity part \cite[Proposition~4.3]{Ta} applies
+
+by
+
+    In Taylor's counting only the tosses of the $p$-coin count. Taylor's necessity part \cite[Proposition~4.3]{Ta} applies
+
+Reason: the author of [Ta] is Jessica Taylor (title page of arXiv:2610.38964v1); the gendered pronoun is very
+likely wrong and is not needed. The replacement matches the wording of l. 109 and l. 385.
+
+**F2 (required; scope statement).** For integer alpha the cusp 1/2 + c|x - 1/2|^{2 alpha} is a polynomial with
+values in (0,1); it satisfies (B_alpha), hence (U_alpha) by Theorem A. So "for alpha >= 1 ... open / we do
+not know" is false at alpha = 1, 2, .... The Scope paragraph (l. 158), Remark 5.4 (l. 633), Sec. 7.3 (l. 723)
+and Sec. 7.4 item 2 (l. 744) already restrict to 2 alpha not in 2N; two places do not.
+
+- (a) Abstract, l. 53, last sentence. Replace
+
+      the conjecture, the cusp for $\alpha\ge1$, and the pointwise version of the question are open.
+
+  by
+
+      the conjecture, the cusp for $\alpha\ge1$ with $2\alpha\notin2\N$, and the pointwise version of the question are open.
+
+- (b) Sec. 1, end of the paragraph after Corollary C1, l. 144. Replace
+
+      For $\alpha\ge1$ we do not know whether the cusp satisfies \Ucond, and nothing proved here
+
+  by
+
+      For $\alpha\ge1$ with $2\alpha\notin2\N$ we do not know whether the cusp satisfies \Ucond{} (for $2\alpha\in2\N$ it is a polynomial), and nothing proved here
+
+  (the rest of the sentence, "excludes that, for $\alpha\ge1$, \Ucond{} is equivalent to
+  $E_k(f)=O(k^{-2\alpha})$.", is correct as it stands and stays unchanged).
+
+**O1 (optional; precision).** Abstract, l. 53. Proposition C(b) is proved for the tail hypothesis on
+[1/8, 7/8]. Remark 5.3 calls this "a uniform hypothesis on a neighbourhood of 1/2", so the abstract's "uniformly
+near 1/2" is defensible; the extension to an arbitrary neighbourhood is routine (Lemma 5.1 with 1/8 replaced
+by a smaller constant) but not written. For exact agreement, replace
+
+    whose tails are $O(n^{-\alpha})$ uniformly near $\frac12$ has
+
+by
+
+    whose tails are $O(n^{-\alpha})$ uniformly for $p\in[\frac18,\frac78]$ has
+
+After the fixes: recompile (four passes), check that the log is still clean, and update the md5 values and
+the page count in STATUS.md.
