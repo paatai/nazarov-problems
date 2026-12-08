@@ -1,3 +1,5 @@
+STATUS (2026-12-08 04:59 PT): constructor A's lemmas VERIFIED (hostile audit + blind A + blind B): transfers S1–S8, surgery S9–S11 (with fixes), combs S12, tree no-go S13, E1, E2 (reworded), and the reduction S14 (d = 2, dominant top: Q1 ⟺ (Sat)); S15 WITHDRAWN ((ML-B) is false); strengthening S14' (any d, top weight percolates) pending a blind check. No case of Q1 proved; (ML-Sat) open (constructor B running).
+
 # saw-maximal-paths — locked note (P121-Q1: maximal self-avoiding paths, non-directed case)
 
 ## 1. Source

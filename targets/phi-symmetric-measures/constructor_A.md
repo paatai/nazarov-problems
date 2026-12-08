@@ -397,30 +397,53 @@ lies in $(-\delta/2,\delta/2)\subset S'$, where the condition holds. So $\mu'=c\
 
 ---
 
-## 3. The plane: $\varphi$-symmetric $\Rightarrow$ Mattila-symmetric under power growth
+## 3. The plane: $\varphi$-symmetric $\Rightarrow$ Mattila-symmetric under a growth condition
 
-**Theorem P** [proved; relies on the argument of JNT Lemma 4.6, re-derived in §3.1 with its hypotheses]. Let $\varphi$ be admissible
-and let $\mu$ be a $\varphi$-symmetric measure on $\mathbb R^2$ with power growth ($\mu(B(0,R))\le C(1+R)^\lambda$). Then every point of $S$ is a
-symmetric point of $\mu$: $\int_{B(x,r)}(x-y)\,d\mu(y)=0$ for all $x\in S$, $r>0$.
+**Theorem P** [proved; §3.1 adapts the analytic function of JNT Lemma 4.6, with JNT's Fourier step replaced by a dilation argument].
+Let $\varphi$ be admissible and let $\mu$ be a $\varphi$-symmetric measure on $\mathbb R^2$ with **Gaussian growth**: $\mu(B(0,R))\le Ce^{AR^2}$ for
+$R\ge1$ (power growth is a special case). Then every point of $S$ is a symmetric point of $\mu$:
+$\int_{B(x,r)}(x-y)\,d\mu(y)=0$ for all $x\in S$, $r>0$.
 
-### 3.1 The analytic function (JNT Lemma 4.6, re-derived)
+### 3.1 The analytic functions (after JNT Lemma 4.6)
 
 Let $\psi(t)=\varphi(1/t)-\varphi(2/t)$ for $t>0$. Then $\psi\ge0$ ($\varphi$ non-increasing) and $\psi$ is continuous. Also $\psi=0$ off $[1/2,2]$: for
 $t\le1/2$ both terms vanish because $\varphi=0$ on $[2,\infty)$, and for $t\ge2$ both equal $1$ because $\varphi=1$ on $[0,1]$. Finally
 $\psi\not\equiv0$: otherwise $\varphi(u)=\varphi(2^nu)=0$ for all $u>0$. Let $w(z)=\int_{1/2}^2e^{-\pi(z\cdot z)t^2}\psi(t)\frac{dt}t$ for
-$z\in\mathbb C^2$ ($z\cdot z=z_1^2+z_2^2$) and $v(z)=z\,w(z)$; then $w$ is entire and $w>0$ on $\mathbb R^2$. For $z=x+iy$ and $t\in[1/2,2]$,
-$|e^{-\pi(z\cdot z)t^2}|=e^{-\pi(|x|^2-|y|^2)t^2}\le e^{-\pi|x|^2/4+4\pi|y|^2}$, so
-$|v(x+iy)|\le C(|x|+|y|)e^{-\pi|x|^2/4+4\pi|y|^2}$. With power growth, $u(\zeta)=\int v(\zeta-y)\,d\mu(y)$ converges absolutely and locally
-uniformly on $\{|\operatorname{Im}\zeta|<1\}$, so it is holomorphic there and $u|_{\mathbb R^2}$ is real-analytic.
+$z\in\mathbb C^2$ ($z\cdot z=z_1^2+z_2^2$). Then $w$ is entire, radial and $>0$ on $\mathbb R^2$. For $z=x+iy$ and $t\in[1/2,2]$,
+$|e^{-\pi(z\cdot z)t^2}|=e^{-\pi(|x|^2-|y|^2)t^2}\le e^{-\pi|x|^2/4+4\pi|y|^2}$, so $|w(x+iy)|\le C_\psi e^{-\pi|x|^2/4+4\pi|y|^2}$. For $\lambda>0$ put
+$v_\lambda(z)=z\,w(\sqrt\lambda z)$ and $u_\lambda(\zeta)=\int v_\lambda(\zeta-y)\,d\mu(y)$. Fix $\lambda_0>\max(1,8A/\pi)$. For $\lambda\ge\lambda_0$, $\zeta=\xi+i\eta$ and
+$|\eta|<1$, we have $|v_\lambda(\zeta-y)|\le C_\lambda(1+|\xi-y|)e^{-\pi\lambda|\xi-y|^2/4}$. As $\pi\lambda/4>A$, the integral converges absolutely and
+locally uniformly on $\{|\operatorname{Im}\zeta|<1\}$, so $u_\lambda$ is holomorphic there and $u_\lambda|_{\mathbb R^2}$ is real-analytic.
 
-*$u=0$ on $S$.* For $r>0$ substitute $s=\tau/r$: $w(z)=\int_0^\infty e^{-\pi\tau^2}[\varphi(r/\tau)-\varphi(2r/\tau)]\frac{d\tau}\tau$ with $r=|z|$. Hence for
-$x\in S$, $u(x)=\int_0^\infty e^{-\pi\tau^2}[H(x,\tau)-H(x,\tau/2)]\frac{d\tau}\tau=0$. Fubini is justified because the bracket is $\le1$ and vanishes
-unless $\tau\in[|x-y|/2,2|x-y|]$, so the double integral is $\le\log4\int|x-y|e^{-\pi|x-y|^2/4}d\mu(y)<\infty$ by power growth.
+*$u_\lambda=0$ on $S$.* For $r=|z|>0$ the substitution $s=\tau/r$ gives
+$w(\sqrt\lambda z)=\int_0^\infty e^{-\pi\lambda\tau^2}[\varphi(r/\tau)-\varphi(2r/\tau)]\frac{d\tau}\tau$. Hence for every $x\in\mathbb R^2$
+$$u_\lambda(x)=\int_0^\infty e^{-\pi\lambda\tau^2}D(x,\tau)\frac{d\tau}\tau,\qquad D(x,\tau):=H(x,\tau)-H(x,\tau/2),\tag{3.1}$$
+and in particular $u_\lambda=0$ on $S$. Fubini is justified because the bracket is $\le1$ and vanishes unless $\tau\in[|x-y|/2,2|x-y|]$, so
+the double integral is $\le\log4\int|x-y|e^{-\pi\lambda|x-y|^2/4}d\mu(y)<\infty$.
 
-*Dichotomy.* If $u\equiv0$, JNT's Fourier argument (TeX l. 1105–1119; it uses temperedness, i.e. power growth) gives $\mu=c\,m_2$. In
-outline: $\hat u=\hat v\hat\mu$ with $\hat v(\xi)=c\,\xi\,m(|\xi|)$, $m>0$, so $\operatorname{supp}\hat\mu\subset\{0\}$; hence $\mu=P\,m_2$ with $P\ge0$ a
-polynomial, and a non-constant $P$ would give $\int\langle a,y\rangle^2w(y)dy=0$. Then $S=\mathbb R^2$ and every point is symmetric. Otherwise some
-component $U$ of $u$ is a real-analytic function $\not\equiv0$ with $S\subset Z(U)$.
+*Dichotomy.*
+- (A) Some $u_\lambda$ with $\lambda\ge\lambda_0$ is not identically zero. Then one of its components, $U$, is real-analytic with
+  $U\not\equiv0$ and $S\subset Z(U)$. Go to §3.2.
+- (B) $u_\lambda\equiv0$ on $\mathbb R^2$ for every $\lambda\ge\lambda_0$. Then $\mu=c\,m_2$, so $S=\mathbb R^2$ and every point is symmetric.
+
+*Proof of (B)* (this replaces JNT's Fourier argument, which needs temperedness). Let $W(z)=\int_{|z|}^\infty r\,w(r)\,dr$ on $\mathbb R^2$ (with
+$w(r):=w(re_1)$). $W$ is radial, smooth, $>0$ and strictly decreasing in $|z|$, with $\nabla W(z)=-zw(z)$ and $W(z)\le Ce^{-\pi|z|^2/4}$. For
+$\kappa=\sqrt\lambda\ge\kappa_0:=\sqrt{\lambda_0}$ let $F_\kappa(x)=\int W(\kappa(x-y))\,d\mu(y)$. Differentiating under the integral (dominated, by the
+Gaussian bounds) gives $\nabla F_\kappa=-\kappa^2u_{\kappa^2}\equiv0$, so $F_\kappa\equiv C(\kappa)$ on all of $\mathbb R^2$. Let $\kappa\to\infty$ in
+$\kappa^2F_\kappa(x)$, splitting at $|x-y|=1$.
+- *Far part.* For $r=|x-y|\ge1$, $\kappa^2W(\kappa r)\le C'e^{-\pi\kappa^2r^2/8}\le C'e^{-\pi\lambda_0r^2/8}$, because $\kappa^2e^{-\pi\kappa^2r^2/8}$ is bounded for
+  $\kappa,r\ge1$. The bound is $\mu$-integrable since $\pi\lambda_0/8>A$, and the integrand tends to $0$ pointwise, so the far part tends to $0$.
+- *Near part.* As in Step 3 of Lemma 1.5, use the layer cake with the balls $\{W>\eta\}=B(0,\rho(\eta))$, truncated at radius $1$; the
+  domination uses $\int_0^{W(0)}\rho(\eta)^2d\eta=\|W\|_1/\pi<\infty$. The near part tends to $f(x)\|W\|_1$ wherever the density $D(x)=f(x)$ is
+  finite, and it is $\ge W(1)\kappa^2\mu(B(x,1/\kappa))\to\infty$ wherever $D(x)=\infty$.
+
+Since $C(\kappa)$ does not depend on $x\in\mathbb R^2$, Lemma 1.5(c) gives $\mu_s=0$ and $f$ a.e. constant on $\mathbb R^2$. So $\mu=c\,m_2$ with
+$c>0$.
+
+*Remark (weaker growth)* [sketch, not written in full]. Replacing $e^{-\pi\lambda\rho}$ ($\rho=\tau^2$) by $G(\lambda\rho)$ with
+$G(\rho)=\exp(-\cosh(a\sqrt\rho))$ should give the same conclusion under $\log\log\mu(B(0,R))=O(R)$. The function $G$ is entire, positive on
+$[0,\infty)$, and decays doubly exponentially on parabolic regions $\{|\operatorname{Im}\rho|\le c\sqrt{\operatorname{Re}\rho}\}$, $ac<\pi$, which contain
+$\{(x+iy)\cdot(x+iy):|y|<\varepsilon\}$ for small $\varepsilon$. By Phragmén–Lindelöf in a strip, this approach cannot go beyond doubly exponential growth.
 
 ### 3.2 Proof of Theorem P
 
@@ -454,9 +477,9 @@ Hence $G=\emptyset$. $\square$
 
 **Corollary P** [conditional on Mattila 1995, NOTE K9 (non-atomic case, verbatim from Mattila's book) and K10 (dichotomy, verbatim
 from Villa 2021); the original paper was not accessed]. Let $\varphi$ be admissible and $\mu$ a $\varphi$-symmetric measure on $\mathbb R^2$ with
-power growth.
+Gaussian growth (in particular, with power growth).
 - If $\mu$ has no atoms, then $\mu$ is $c\,m_2$, or $c\mathcal H^1|_L$, or $\sum_m(a\mathcal H^1|_{L+2mv}+b\mathcal H^1|_{L+(2m+1)v})$ ($v\perp L$, $a,b>0$). These are
-  exactly the non-atomic members of $\mathcal J_2$ (up to translation). So **$Q(2,\varphi)$ holds for non-atomic measures with power growth.**
+  exactly the non-atomic members of $\mathcal J_2$ (up to translation). So **$Q(2,\varphi)$ holds for non-atomic measures with Gaussian growth.**
 - If $\mu$ has an atom, then by the dichotomy $\mu$ is discrete. By Corollary T.2 it is then a discrete Mattila-symmetric measure, and
   conversely every discrete Mattila-symmetric measure is $\varphi$-symmetric for every $\varphi$. This class strictly contains the discrete
   part of $\mathcal J_2$ (Proposition H).

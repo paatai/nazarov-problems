@@ -40,5 +40,24 @@ Own proofs and two independent exhaustive enumerations (#SAW_8 = 5916, #SAW_10 =
   every σ ∌ y.
 Consequence for the claims: S10–S13 and E1 stand; E2's sub-claim must be reworded (its role as an obstruction is reduced to DKNPS-type non-locality); S15 is a
 valid but (as formulated) vacuous implication. The reduction S14 does not use S15 (it uses S8 and the Peierls bound only) and is unaffected.
-Status: blind B done; hostile audit running.
+Status: blind B done.
+
+## Hostile audit (bc-35020d9b…, `audit_hostile.md`), finished 2026-12-08 04:59 PT — recorded by the coordinator
+No fatal error in any proved lemma. S1–S3, S4, S8, S12, S13, E1, S14 **VALID**; S5–S7 VALID (cosmetic F1); S9–S11 **VALID WITH FIXES** (F2, F3: two overstatements
+in the surrounding text, including the claim that (ML-B) is proved for walks through y); E2 VALID WITH FIXES (F3; numbers re-verified); §5.2 VALID WITH FIXES (F6,
+citation precision). S15: the implication is VALID (minor fixes F4, F5) but **(ML-B) is FALSE** (counterexample H1; still false on the event where S15 uses it,
+family H1''), so C7b is vacuous and must be withdrawn or restated with a safe-selection hypothesis. Recommended strengthening with full proof: **S14'** — for every
+d ≥ 2 and finite Θ with q := ν({max Θ}), P(M_n ≤ n+1−m) ≤ (1 − θ_d(q))^{m−1} (outer vertex boundaries of the sets A_j are disjoint closed cutsets between 0 and
+{‖x‖_1 = n}; van den Berg–Kesten); hence Q1 ⟺ (Sat) for every law with θ_d(q) > 0, in particular for q > p_c^{site}(ℤ^d), in every d ≥ 2 (checked by the coordinator;
+blind check pending). Novelty: Q1 open (NEW AFAWCT); (Sat)/(ML-Sat) open; S1–S8 routine transfers of DKNPS; S9–S14, E1, E2 new as statements but of modest weight
+(closest: Nakajima 2019, Zhang 2019, Lacoin 2014, Fukushima–Junk 2022; none implies Q1 or these statements).
+
+## Coordinator's verdict (2026-12-08 04:59 PT)
+**VERIFIED (hostile audit + blind reconstructions A and B):** S1–S3 (maximal SAWs have ≥ κ_0 n turns), S4 (k bifurcations ⇒ 2^{⌈k/(2d+1)⌉} maximal SAWs), S5–S7
+(multi-valued map principle and counting for SAW-local maps; state 𝒮 ≠ ∅, ε > 0, K ≥ 1), S8 ((Sat) ⇒ near-saturated case), S9–S11 (comparison identity,
+neutralising surgery, end reservoir; with F2, F3 and the total-map extension), S12 (combs), S13 (tree no-go), E1, E2 (reworded as in blind B §B5 / F3: σ is not a
+switch through (π_2, y, π_4) and not ω-maximal; the configuration has 14 class-(f) walks that are not single switches of maximal walks), §5.2 (F6), and **S14**
+(d = 2, ν({max Θ}) ≥ 0.99: P(M_n ≤ n+1−m) ≤ 40^{−(m−1)} (blind A: even 92^{−m}), and Q1 ⟺ (Sat)). **Withdrawn:** S15 / C7b (its hypothesis (ML-B) is false:
+blind B §B6.4, hostile H1, H1''). **Pending:** S14' (blind check). No case of Q1 is proved: this is a reduction (Q1 ⟺ the percolation statement (Sat) when the top
+weight percolates) plus obstructions, so N210 keeps progress none (red disk) unless (ML-Sat) is proved for some regime (constructor B running).
 

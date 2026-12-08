@@ -289,6 +289,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Blind A (04:30 PT): A1–A5 (S1–S8, S14) all VALID (state 𝒮 ≠ ∅, ε > 0, K ≥ 1 in S5–S7; S14(a) even with 92^{−m}).
   Blind B (04:40 PT): S10, S11 (cosmetic), S12, S13 VALID; E2 sub-claim FALSE (σ is a switch at y of three ω-maximal walks); S15 valid as an
   implication but (ML-B) FALSE as stated (exhaustive counterexample n = 10, R = 2; two-sided repair fails too). S14 unaffected.
+  Hostile (04:59 PT): no fatal error; S1–S14 valid (fixes F1–F6), S15 vacuous ((ML-B) false); S14' (any d, θ_d(q) > 0) proposed with proof.
+  **VERIFIED: transfers S1–S8, surgery S9–S11, S12, S13, E1, E2 (reworded), reduction S14; S15 withdrawn.** No case of Q1 ⇒ progress none (red); blind
+  check of S14' next; decision on a paper after constructor B.
 - phi-symmetric-measures (P110-Q4 / N059): note + constructor A (bc-3cc232f0…): d = 1 classification for all admissible φ; d = 2 partial.
 - reflectionless-growth (P104-Q3 / N055): constructor A done (04:57 PT; unaudited): no power bound; isolated clusters light (Thm 4.1) and nearly
   (⌊s⌋+1)-flat (Thm 5.1); lacunary thin shells rigid (Cor 6.2); LAL ⇒ power growth along a sequence [conditional]. Hostile (bc-dda2ac3d…), blind level 1
