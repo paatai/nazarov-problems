@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 11:24 PT (= 19:24 UTC; hour ~63 of 135).
+Last updated: 2026-12-08 11:27 PT (= 19:27 UTC; hour ~63 of 135).
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -27,8 +27,8 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces). Sheets of N055, N060, N123, N186, N210 synced at 10:22 PT (Dec 8); N060, N186, N210 marked paper final at 10:26 PT.
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 77
-abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), centers-mean-width (18), chemotaxis-bound (13), convex-body-domination (17),
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 78
+abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), centers-mean-width (18), chemotaxis-bound (13), continuous-factorization (12), convex-body-domination (17),
 cww-constant (17), density-zero-spectrum (15), dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), factory-moments (18), five-conditions (15), flotation-continuum (12), flotation-homothety (13), gef-basins (23), gef-deviations (17), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16), hinf-large (22, version 2), intersection-twisted (17),
 jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), leja-complex (15), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10), phi-symmetric-measures (19),
 nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-concentration-bf (15), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), packing-cantor-sums (15), polygon-lebesgue (20), polymer-tails (16), quasisymmetry-scale (28, version 2), rademacher-exponent (16), random-sparse-zygmund (18), reflectionless-growth (25, version 2), reflectionless-products (20), respectable-interior (16), riesz-max-principle (16), rough-burgers (18), sat-composition (13), saw-maximal-paths (19), schwartz-interpolation (20), semi-one-sided (21, version 2),
@@ -390,7 +390,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   since the bound of CNN Thm B.1 vanishes only for |y−x| = o((t−s)^{3/4}); [Sh26] described in full and its Theorem 1.5 added to Problem 7.3;
   four uses of δ-correlation in time; Remark 5.3 retitled); paper audit 1 (11:03 PT): PASS WITH FIXES (5 fixes, none affecting a theorem:
   CNN22 asserted the sub-ballistic range (abstract, §1.5), Problem 7.3 beyond L², §1.3 wording, Remark 5.3 title, Lemma 2.2 at β = 0).
-  Revision 1 (writer bc-37db8723…) running, one text per passage where the audits overlap (choices listed in the request and in REVISIONS.md).
+  Revision 1 done (11:13 PT; 12 pp.; md5 8c3d1489… / 07fde044…; commit 891b809; one text per passage where the audits overlap); both
+  confirmations PASS → **paper FINAL** (11:27 PT; 12 pp.).
 
 ## Twentieth wave (launched 2026-12-08 10:35 PT; constructors time-boxed ~2 h, to 12:45 PT, because of the deadline)
 - bounded-onb-exponentials (P054-Q1 / N187; STILL OPEN; tractability low-medium): note-writer + constructor A (bc-e897c99e…) running.

@@ -1,0 +1,16 @@
+Re-review of revision 1 (commit 891b809)
+audited draft main.tex md5 2c03e970d891d62d7341e9194fe47bae
+revision 1   main.tex md5 8c3d1489d0c29255d154da5416a74263
+old->new pairs listed in REVISIONS.md: 15 | each old text unique in the draft: True
+draft + listed replacements == revision 1 (byte for byte): True
+committed main.pdf md5 07fde04473a6e4750103690818990db1 | fresh 4-pass /tmp build md5 c11823cbec549fd1773e0a633eb745c8
+identical after masking /CreationDate, /ModDate, /ID: True | masked size 433869
+labels (draft, revision): 43 43 | same numbers: True
+bibliography keys identical: True
+all \newlabel lines (draft, revision): 48 48 | of which tocindent: 5 5
+same key set: True | same order apart from tocindent lines: True
+same number for all 43 labels: True
+page changed only: [('cor:tail', '6', '7'), ('cor:L2', '8', '9'), ('prob:nonG', '10', '11')]
+title field changed: [('rem:lower', 'The exponent is not sharp in $d=3$', 'An upper bound for the drift exponent in $d=3$')]
+anchor field changed: []
+tocindent values identical: True

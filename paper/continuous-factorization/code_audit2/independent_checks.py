@@ -66,6 +66,8 @@ def check_d():
 def check_e():
     import importlib.util
     import os
+    import sys
+    sys.dont_write_bytecode = True
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "code", "first_order.py")
     spec = importlib.util.spec_from_file_location("first_order", path)
     fo = importlib.util.module_from_spec(spec)

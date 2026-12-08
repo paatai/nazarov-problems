@@ -111,6 +111,12 @@
   - `main.pdf` md5 `07fde04473a6e4750103690818990db1`
 - A word diff against commit 57eda8f shows 12 changed lines (38, 79, 121, 123, 138, 176, 177, 363, 368, 409, 428 and 458), all
   listed in `REVISIONS.md`.
+- **Re-review of revision 1, paper audit 2** (appendix of `AUDIT_paper_2.md`, file md5 now cd7d1608…; 2026-12-08 11:22 PT): **PASS**.
+  RF1, RF2, RF4 and RF5 applied; the new Problem 7.3 (audit 1's R2) covers RF3; nothing else changed; the build reproduces the
+  committed PDF; no required fix remains.
+- **Re-review of revision 1, paper audit 1** (appendix of `AUDIT_paper_1.md`, file md5 now 0432de5b…; 2026-12-08 11:23 PT): **PASS**.
+  All five fixes applied or correctly replaced by the chosen texts; only the listed passages changed; numbering, `code/` and the
+  md5 values check out; the 12-page PDF rebuilds cleanly and matches; no required fix remains.
 
 ## Fixes and where they were applied
 1. Hostile audit, Prop. 8 needs β ≠ 0. Proposition 1.3 assumes 0 < β² < β²_{L²}. The sentence after it explains that δ ≡ 0 at
@@ -285,4 +291,11 @@ drift constant. Evidence only; no proof depends on it.
   - `main.pdf` md5 `8129ee876d58cbf1fd9d84e5ec7d17d2`
 
 ## Status
-**awaiting confirmation of revision 1 by both paper auditors**
+**FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS on `main.tex` md5 8c3d1489…, `main.pdf` md5
+07fde044…, 12 pp.). Credit as recorded in `targets/continuous-factorization/AUDIT.md` and printed in the paper: σ < 3/4 with a polynomial
+rate is due to Cosco–Nakajima–Nakashima, who also assert the full sub-ballistic range; new as far as we can tell: the rates for
+3/4 ≤ σ < 1, a proof of the full sub-ballistic statement with an explicit bound, the zero-displacement exponent and the ballistic-ray
+failure (β > 0); N215 PARTIAL (modest). Marked final 2026-12-08 11:27 PT.
+
+(History) The draft was awaiting two independent paper audits; both returned PASS WITH FIXES. Revision 1 was awaiting confirmation by
+both paper auditors; both re-reviews returned PASS.

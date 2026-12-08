@@ -420,3 +420,142 @@ I checked authors and titles against the arXiv API, and journal, volume, issue, 
   found. Sh26 Theorem 1.5 identified as relevant to Problem 7.3 (R2).
 - 18:55 Script rerun identical; writing-rule check clean; HKLN source compiled (remarks on p. 3).
 - 18:58 Report written; status COMPLETE.
+
+## Re-review of revision 1
+
+- Revision: commit 891b809 ("paper revision 1"). HEAD has since moved to 05113801, which changes only top-level files
+  and nothing in `paper/continuous-factorization/`.
+- md5 checked at the start of the re-review and again at the end (19:22 UTC), both times as stated:
+  - `main.tex` 8c3d1489d0c29255d154da5416a74263
+  - `main.pdf` 07fde04473a6e4750103690818990db1
+- Read: `REVISIONS.md`, `STATUS.md` and the diff. `AUDIT_paper_2.md` was still not read, and there was no coordination.
+- Scratch: `code_audit1/rr1_checks.txt` (replay of the listed replacements, PDF comparison, label comparison). Builds
+  and third-party sources are in `/tmp` only.
+
+### Verdict: PASS
+
+All five required fixes are applied, either in my wording or in a replacement text. I checked each replacement: it is
+correct and at least as accurate as mine. The optional changes introduce no error and change no statement, proof or
+constant.
+
+The other checks also pass:
+- Only the passages listed in `REVISIONS.md` changed, and the numbering is unchanged.
+- The PDF rebuilds cleanly to 12 pages and matches the committed one up to dates and /ID.
+- `code/` is unchanged, and the md5 values in `STATUS.md` match.
+
+No required fix remains.
+
+### Diff check
+- `git diff 57eda8f -- paper/continuous-factorization/main.tex` has 9 hunks and changes 12 lines (38, 79, 121, 123,
+  138, 176, 177, 363, 368, 409, 428 and 458): 12 insertions and 12 deletions, so every other line keeps its number.
+  The word diff has 35 changed segments, each inside one of the 14 items of `REVISIONS.md`.
+- **Replay.** `REVISIONS.md` lists 15 old→new pairs (all text before "Suggestions for STATUS.md only"). Applying them to
+  the audited draft reproduces the revised `main.tex` byte for byte, and each old text occurs exactly once in the draft.
+  So nothing outside the listed passages changed.
+- Elsewhere in the paper directory since 57eda8f:
+  - added: the two audit reports, their scratch files and `REVISIONS.md`;
+  - changed: `STATUS.md` and `main.pdf`;
+  - nothing else.
+
+### My required fixes
+- **R1, abstract (line 38):** my text, verbatim ✓.
+- **R1, "What is new" (line 123):** my text, verbatim ✓.
+- **R1, the §1.5 sentence on [CNN22, Remark B.2] (line 121):** replaced by the other audit's text, "… but the right side
+  of the bound of [CNN22, Theorem B.1] is, for every horizon, at least a positive constant times
+  min{1, |y−x|²(t−s)^{−3/2}}, so it tends to zero only if |y−x| = o((t−s)^{3/4})". **This replacement is correct and at
+  least as accurate as mine.** Proof of the bound:
+  - Write T = t−s, D = |y−x| and ℓ for the horizon. In the paper's variables, the right side of Theorem B.1 is
+    Cℓ^{−(d−2)/2} + C(1+D²/T)e^{cℓD²/T²}(ℓ/T)^{1/2}.
+  - If ℓ ≤ 1, the first term is at least C. If ℓ ≥ 1, the second term is at least C·(D²/T)·T^{−1/2} = C·D²T^{−3/2}.
+  - So the right side is at least C·min{1, D²T^{−3/2}} for every ℓ. It can tend to zero only if D = o(T^{3/4}).
+
+  My text ("can be made small only when …") made the same claim without the bound; the replacement also gives the reason.
+- **R2, Problem 7.3 (line 409):** my text, verbatim, and the last sentence ("What is missing is …") is kept ✓. The new
+  §1.5 description of [Sh26] (the other audit's text) cites the same Theorem 1.5, and the two passages agree.
+- **R3, §1.3 (line 79):** replaced by the other audit's "four places" text, whose second item is my wording verbatim.
+  **This replacement is correct and at least as accurate as mine.** It adds the independence of the noise in disjoint
+  time windows (§2.1) as a fourth use, which also covers my optional O2. Both of its claims are correct:
+  - The first three uses fail under correlations in time: the annealed kernel, the locality in time of second moments,
+    and shear invariance.
+  - The fourth survives only for windows farther apart than the range of the correlations, because uncorrelated jointly
+    Gaussian restrictions are independent.
+- **R4, title of Remark 5.3 (line 363):** replaced by "[An upper bound for the drift exponent in $d=3$]".
+  **This replacement is correct and at least as accurate as mine** ("A lower bound in $d=3$").
+  - For β > 0 the remark proves ‖Z^{∞,(a)}−Z^∞‖_{L²} ≥ β(‖R‖₁|a|/(4π))^{1/2}(1+O(|a|)), so no exponent above ½ is
+    possible.
+  - The new title names what is bounded, and it agrees with the remark's last sentence and with Problem 7.4.
+  - It no longer suggests that the exponent ⅓ is not sharp.
+- **R5, Lemma 2.2 (lines 176–177):** my text, verbatim ✓.
+
+The other audit's required fixes also changed the §1.5 sentence on [Sh26] (line 121). I checked it against [Sh26,
+Theorems 1.3 and 1.5] ✓:
+- Theorem 1.3 covers the whole weak-disorder region in L^p for some p > 1, with factors on disjoint windows. It gives the
+  tilted factorization for all endpoints and the untilted one for |y−x| = o(t−s), without rates.
+- Theorem 1.5 shows, for d ≥ 3, that the L¹ form with two infinite, overlapping factors fails at some weak-disorder
+  points outside the L² region.
+
+### Optional changes
+None of them introduces an error or changes a statement, proof or constant.
+- **O1, §2.1 (line 138):** the sentence on the L² convergence of the product series is my O1, and the argument is
+  correct. Independence gives ‖(F−F_K)G‖ = ‖F−F_K‖‖G‖ and ‖F_K(G−G_K)‖ = ‖F_K‖‖G−G_K‖, and the projection onto each
+  chaos is continuous.
+- **O3, line 79:** "For these fields and in this region" ✓.
+- **O4, line 368:** "for $d=3$ and $\beta>0$:" only qualifies the remark, since at β = 0 both sides vanish. No constant
+  changed ✓.
+- **O5, line 458:** the publisher and place of [Nu06] are added. Edition, series, year and DOI are unchanged ✓.
+- **[CNN22] numbering note (line 428):** "Theorem and equation numbers are those of the published version; its (4.16) is
+  (4.17) in the arXiv version." This matches what I found: (4.16) in the accepted manuscript and (4.17) in arXiv v1 ✓.
+- **Kifer's setting (line 79):** the parenthetical "(Gaussian, white in time, fast-decaying spatial covariance)" was
+  removed. What remains, "the continuous setting of Kifer [Ki97], to which [HKLN] compare their formula", is correct ✓.
+  - The full text of [Ki97] was readable this time. Its forcing is a mean-zero, temporally and spatially homogeneous
+    C³-valued Brownian motion with sufficiently fast decreasing spatial covariance, in d ≥ 3. That is Gaussian and white
+    in time, so the removed parenthetical was also accurate, and either version is correct.
+  - His Theorem 6.1 is an L¹ factorization, under small coupling, uniformly for |y−x| ≤ R(t−s)^{1/2}, with no rate. This
+    confirms the unchanged descriptions in §1 (line 50) and §1.5 (line 121): "diffusive scale, without a rate".
+  - The abstract's "which is the continuous setting of Kifer" is accurate as a description of the type of model. Kifer
+    also assumes spatial C³ regularity, which the paper's bounded φ does not need; no change is needed.
+
+### Numbering
+I compared the fresh `.aux` with that of the audited draft. Both have 48 `\newlabel` entries: 43 labels and 5
+`tocindent` entries.
+- All 43 labels keep their number, anchor and order, and all 17 bibliography keys are identical ✓.
+- The only changed title field is that of Remark 5.3 (R4).
+- Three labels moved one page later because of the added text: Corollary 3.3 (p. 6→7), Corollary 4.2 (p. 8→9) and
+  Problem 7.2 (p. 10→11).
+
+### Compilation
+- I built a fresh `/tmp` copy of `main.tex` on its own with four pdflatex passes; all exited 0.
+- The log is clean: no warnings, no undefined references or citations, no over- or underfull boxes ✓.
+- The PDF has 12 pages ✓. Title and Author are as before, and Creator and Producer are empty ✓.
+- The fresh md5 (c11823cb…) differs from the committed one only in /CreationDate, /ModDate and /ID. After masking these,
+  the two files are byte-identical (433869 bytes each) ✓.
+
+### `code/`
+- `git diff 57eda8f HEAD -- paper/continuous-factorization/code/` is empty.
+- `first_order.py` (1942b7bd…) and `first_order_out.txt` (acdd07bd…) have the same md5 values as in 57eda8f.
+- The directory holds only these two files: the ignored `__pycache__/` noted in §7 is gone ✓.
+
+### `STATUS.md`
+- The revision md5 values at lines 110–111 and 281–282 are 8c3d1489d0c29255d154da5416a74263 and
+  07fde04473a6e4750103690818990db1, the same as on disk ✓. The audited-draft values at lines 65–66 and 284–285 are also
+  correct ✓.
+- The md5 it records for this report (8387f883b9d872d55c32d7c0548a7dae) matched the file before this section was
+  appended ✓.
+- Its summary of R1–R5 and its table of the chosen texts agree with `REVISIONS.md` and with the diff ✓.
+- Optional; no action needed: "48 labels" (line 60) counts the 5 `tocindent` entries, so there are 43 labels.
+
+### Writing rule
+- The author line (line 32) and `pdfauthor` (line 5) are unchanged and exactly as required ✓.
+- In `main.tex` and in the text of the PDF, the only mention of software agents is the final acknowledgment line ✓.
+- I scanned `main.tex`, the PDF text, `STATUS.md`, `REVISIONS.md` and `code/`. They contain no other company, lab or
+  product name and no e-mail address ✓.
+
+### Remaining required fixes
+None.
+
+### Re-review log
+- md5 of the revision files checked against the stated values; `REVISIONS.md` read.
+- Diff, word diff and replay of the listed replacements checked.
+- Each changed passage checked for content: R1–R5, the [Sh26] sentence and the optional items, including [Ki97] in full.
+- Fresh build, PDF comparison, label comparison, `code/`, `STATUS.md` and the writing rule checked.
+- 19:22 UTC md5 values re-checked; section appended; verdict PASS.

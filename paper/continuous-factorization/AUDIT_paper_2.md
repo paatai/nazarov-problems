@@ -420,3 +420,104 @@ New:
 **PASS WITH FIXES.** There are 5 required fixes (RF1–RF5). All are wording or citation corrections; none affects a proof. All
 theorems, propositions, lemmas and explicit constants were independently re-derived and are correct. This includes the BEYOND
 items (Proposition 5.1 with exponent (d−2)/d and its constants, Remark 5.3, and the disjoint-window paragraph).
+
+## Re-review of revision 1
+
+- Revision: commit 891b809, 12 pp.
+  - `main.tex` md5 8c3d1489d0c29255d154da5416a74263 (matches).
+  - `main.pdf` md5 07fde04473a6e4750103690818990db1 (matches).
+- Read for this re-review: `REVISIONS.md`, `STATUS.md`, and the diff and word diff of `main.tex` against 57eda8f. Paper audit 1
+  was still not read. Its fixes are known here only through `REVISIONS.md` and `STATUS.md`.
+- **Verdict: PASS.** No required fix remains.
+
+### 1. Only the listed passages changed
+- `git diff 57eda8f -- main.tex` and its word diff change exactly 12 source lines: 38, 79, 121, 123, 138, 176, 177, 363, 368,
+  409, 428 and 458.
+- Every change belongs to one of items 1–14 of `REVISIONS.md` and has the text stated there. No display, macro, label or other
+  line changed.
+
+### 2. My required fixes
+- **RF1** (line 121, the qualification of [CNN22, Rem. B.2]) and **RF2** (line 121, the description of [Sh26]): applied
+  verbatim.
+- **RF5** (the title of Remark 5.3, "An upper bound for the drift exponent in $d=3$"): applied verbatim.
+- **RF4** (§1.3, "four places"): applied, with the second item reworded to "second moments are exponential functionals, local
+  in time, of the difference of two independent Brownian motions". **The reworded item is correct.**
+  - In this model every second moment used in the proofs has the form E₀exp(β²∫R(X_r + r(a−b))dr), with bridge and drift
+    variants (line 206 and Lemma 3.1). Here X is the difference of the two paths, and the exponent is a single time integral
+    of a function of (r, X_r).
+  - With correlations in time the exponent becomes ∬C(r−r′, B_r−B′_{r′})dr dr′. This is neither local in time nor a functional
+    of the difference alone. So "the first three do not survive correlations in time" is right.
+  - The parenthetical on the fourth use is also right: independence holds only for windows farther apart than the range of
+    the correlations.
+  - The four uses are a complete list for the proofs.
+- **RF3** (Problem 7.3): replaced by audit 1's text (`REVISIONS.md` item 8); my sentence was not added. **The new text,
+  including its derivation, is correct, and it covers RF3.**
+  - The identity. In weak disorder the point-to-line martingales are non-negative and uniformly integrable, so
+    E[Z^∞_{0,0} | F_{(−∞,t]}] = Z^t_{0,0} and E[Z^{0,t}_{−∞} | F_{[0,∞)}] = Z^{0,t}_0. Here Z^{0,t}_{−∞} is
+    F_{(−∞,t]}-measurable and Z^t_{0,0} is F_{[0,∞)}-measurable.
+  - Conditioning first on F_{(−∞,t]} and then on F_{[0,∞)} gives ⟨Z^∞_{0,0}Z^{0,t}_{−∞}⟩ = ⟨Z^t_{0,0}Z^{0,t}_0⟩. All variables
+    are non-negative, so no prior integrability is needed.
+  - The consequence. Since ⟨𝒵^{0,t}_{0,0}⟩ = 1, we have ⟨|δ^{0,t}_{0,0}|⟩ ≥ |1 − ⟨Z^t_{0,0}Z^{0,t}_0⟩|. So the L¹ statement of
+    Theorem 1.2 requires ⟨Z^t_{0,0}Z^{0,t}_0⟩ → 1.
+  - The citations are accurate. [Sh26, Thm 1.5(b)] gives E[W_t·W_t∘θ^{t,0}] ≥ e^{ct} at some weak-disorder points of the
+    Poisson model in d ≥ 3, and [Sh26] notes that these points lie outside the L² region. [Sh26, Thm 1.3] is the L^p form on
+    disjoint windows in the whole weak-disorder region. "Unrefereed preprint" is the right qualification.
+  - RF3 asked for this obstruction and for the conclusion that, beyond L², the question should be posed for factors on disjoint
+    windows. The new text states both, and in addition derives why it is an obstruction.
+
+### 3. The other fixes and the optional suggestions
+- **Items 1 and 4** (abstract and "What is new", audit 1 R1; they cover my O3): correct. [CNN22, Rem. B.2] does assert the full
+  sub-ballistic range, and the paper now claims a proof of it, not the statement itself.
+- **Item 7** (Lemma 2.2, audit 1 R5; it covers my O1): correct.
+  - At β = 0, (A) reads a₀ = 1 ≤ M and 0 ≤ Mϱ^k for k ≥ 1. So M = 1 and any ϱ ∈ (0,1) work.
+  - The added hypotheses 0 < β²K and 0 < β² make the stated values ϱ = β²K and ϱ = β²/γ lie in (0,1).
+  - Nothing changes for β ≠ 0. The constants 𝔪, c₁ and C_A are unchanged, and C_A = 0 at β = 0.
+- **Item 9** ("For these fields and in this region"): an accurate restriction to the L² region.
+- **Item 10** (my O7): the parenthetical on Kifer's setting is gone. The remaining phrase, the continuous setting of [Ki97] to
+  which [HKLN] compare their formula, is supported by [HKLN] (source line 664) and [HKN26b] (lines 239–240).
+- **Item 11** (§2.1; audit 1 O1, used instead of my O6): the argument is correct.
+  - By independence, ‖(F−F_K)G‖₂ = ‖F−F_K‖₂‖G‖₂ and ‖F_K(G−G_K)‖₂ = ‖F_K‖₂‖G−G_K‖₂.
+  - Each F_KG_K is a finite sum of terms I_{k+m}(g_k⊗h_m). Continuity of the chaos projections then identifies the n-th chaos
+    of FG.
+- **Item 12** (Remark 5.3, "for $d=3$ and $\beta>0$"; my O4): correct.
+- **Item 13** (the note in the [CNN22] bibitem; it covers my O2): consistent with the evidence available.
+  - arXiv v1 numbers the shear-based display (4.17).
+  - arXiv:2402.06874, which cites the published version, refers to the same items as "Theorem B.1", "Remark B.2" and "(4.16)".
+  - The published version itself could not be opened (paywalled). The note therefore rests on this secondary evidence, which
+    is enough for a bibliographic note. This is not a required fix.
+- **Item 14** ([Nu06], "Springer-Verlag, Berlin,"): matches Crossref (publisher Springer-Verlag, Berlin/Heidelberg; ISBN
+  3540283285).
+- No applied suggestion changes a theorem, proposition, proof or constant.
+  - The only statements that changed are Lemma 2.2 (the case β = 0 and the positivity hypotheses), Remark 5.3 (title and
+    β > 0) and Problem 7.3 (an open problem, not a result).
+  - The declined suggestions (my O5, and the alternative forms of my O1, O2 and O6) were optional. Declining them leaves no
+    gap.
+
+### 4. Numbering, build, `code/`, STATUS.md, names
+- **Numbering.** I rebuilt the audited draft (57eda8f) and the revision (891b809). Both have the same 48 `\newlabel` entries
+  (43 cross-reference labels and 5 amsart TOC entries), with identical numbers.
+  - Only page fields changed: Corollary 3.3 moved from p. 6 to p. 7, Corollary 4.2 from p. 8 to p. 9, and Problem 7.2 from
+    p. 10 to p. 11. The stored title of Remark 5.3 also changed (RF5).
+  - The 17 `\bibcite` entries are identical.
+- **Build.** I copied `main.tex` to /tmp and ran four pdflatex passes. Each pass exited with status 0.
+  - There are no errors, no undefined references or citations, and no overfull or underfull boxes. The only warning-like line
+    is the `infwarerr` banner.
+  - The PDF has 12 pages. The title and author metadata are correct, and the creator and producer fields are empty.
+  - After masking /CreationDate, /ModDate and /ID, the PDF is byte-identical to the committed `main.pdf` (433975 bytes).
+- **`code/`.** `git diff 57eda8f 891b809 -- code/` is empty, and the working tree matches 891b809.
+  - My first-audit scratch script imports `code/first_order.py` (check (e)), and that run left a git-ignored
+    `code/__pycache__/`, which was never committed.
+  - I removed that directory in this re-review and set the script to write no bytecode. Its output is unchanged.
+- **STATUS.md.**
+  - The revision-1 md5 values (lines 110–111 and 280–282) match the files, and STATUS.md gives the length as 12 pp.
+  - The md5 it records for this report (630cc6c…) matches the committed version. It changes with this appendix, as expected.
+  - Its account of revision 1 agrees with `REVISIONS.md` and the diff.
+  - My O8 is applied: the line numbers 376–377 and 381–382, flagged item 5, and the [Sh26] description.
+- **Names.** I scanned the revised `main.tex`, the PDF text, `STATUS.md`, `REVISIONS.md` and `code/`.
+  - The author line is exactly "Curated by Paata Ivanisvili", in `\author` and in `pdfauthor`.
+  - The only mention of software agents is the unchanged acknowledgment line (line 417).
+
+### Re-review verdict
+
+**PASS.** All five required fixes are applied (RF1, RF2, RF4, RF5) or adequately replaced (RF3, by the new Problem 7.3). The
+revision introduces no error, changes no theorem, proof, constant or number, and builds reproducibly. No required fix remains.
