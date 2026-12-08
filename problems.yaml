@@ -4595,6 +4595,8 @@ problems:
   - random environment
   openness_file: catalog/openness/G_prob_comb.md
   target: lpp-weights
+  recorded: 2026-12-08 13:40 PT
+  recorded_commit: 29a7028
 - id: N212
   slug: weissler-s-conjecture-on-the-hamming-cube-comple
   title: Weissler's conjecture on the Hamming cube (complex hypercontractivity, p < q)
