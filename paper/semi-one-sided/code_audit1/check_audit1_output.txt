@@ -1,0 +1,22 @@
+INFO  Prop 5.3 log-bound, s=16a|S_far|=10: delta=1e-6 -> 9.2070, delta=1/20 -> 6.9927
+PASS  Prop 5.3 bound is NOT increasing in delta (value at 1e-6 exceeds value at 1/20)  
+INFO  increasing only for log(1/delta) > 4s-4, i.e. delta < 2.320e-16
+PASS  Prop 5.3 bound -> 0 as delta -> 0 (so the delta = 0 case is still a limit)  
+PASS  Prop 4.3: c(r) > 32 on a grid of r in (0,1)  
+PASS  Prop 4.3: c(1/2) = 48 log 2  
+PASS  Prop 4.3: c(r) decreasing in r (grid)  
+PASS  Lemma 4.2: binary entropy <= log 2  
+PASS  Prop 5.4: offset (1/2)log2 + (1/4)log(5/3) + (1/4)log2 < 1  0.6476
+PASS  Prop 5.4: 2u + u3 = 1 for eta'=0.01  
+PASS  Prop 5.4: 2u + u3 = 1 for eta'=0.5  
+PASS  Prop 5.4: 2u + u3 = 1 for eta'=3.0  
+PASS  Thm B: 12 * (16/3) = 64  
+PASS  Thm C: 24*4 = 96 and 24*16 = 384  
+PASS  Cor D.2: 16*4 = 64 and 16*49 = 784; 4900*4 = 19600  
+PASS  Cor D.1: 49*2*16 = 1568 < 1600  
+PASS  Sec 8: 7*(32/eta)^d <= (224/eta)^n, 1<=d<=n<=30, eta in {1, 0.5, 0.01}  
+PASS  Rem 8.3: ratio close to 4/(pi e) at y=1e4  0.46834
+PASS  Rem 8.3: int_{|t|<1/4} e^{-2 pi i t} dt = 1/pi  
+PASS  Sec 1.2: int (1+x^2)^{-2} = pi/2  1.570796
+
+ALL PASS

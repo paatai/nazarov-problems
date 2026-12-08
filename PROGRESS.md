@@ -570,3 +570,4 @@
 - 2026-12-07 23:38 PT — zygmund-exponent paper FINAL (paper 67; both paper auditors PASS on revision 1; 18 pp.; "On the optimal exponent in Nazarov's quantitative Zygmund theorem"). README and REPORT updated.
 - 2026-12-07 23:49 PT — density-zero-spectrum paper drafted (paper/density-zero-spectrum/, 14 pp., "Spectra on separated skeletons and a question of Nazarov and Olevskii"); two independent paper audits launched.
 - 2026-12-07 23:50 PT — semi-one-sided constructor B launched on the missing lemma (L*) (which would settle Q5).
+- 2026-12-08 00:02 PT — semi-one-sided paper audit 1: PASS WITH FIXES (no error affecting any result; the beyond-list Propositions 4.3 and 5.4 check out; four local fixes). Waiting for audit 2.

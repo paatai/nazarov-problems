@@ -23,7 +23,8 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 ## Papers in progress
 - density-zero-spectrum (N161): paper drafted (23:48 PT; 14 pp.; 16 beyond-list items); paper audits 1 (bc-0bec4476…), 2 (bc-195de720…)
   running.
-- semi-one-sided (N134): paper drafted (23:34 PT; 16 pp.); paper audits 1 (bc-dc2ed960…), 2 (bc-a5834e68…) running.
+- semi-one-sided (N134): paper drafted (23:34 PT; 16 pp.); paper audit 1 (00:02 PT): PASS WITH FIXES (Props 4.3, 5.4 check out; δ > 0 in
+  Prop. 5.3; one scope sentence; two source locators); audit 2 (bc-a5834e68…) running.
 - small-order-argument (N061): SOLVED; paper FINAL.
 - burgers-continuity (N171): SOLVED; paper FINAL.
 - triangle-dissection (W001-Q2 / N230): no new admissible n; certified finite impossibility results (side 7, 11; heptiamonds); PAUSED.
