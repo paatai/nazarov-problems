@@ -629,6 +629,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Theorems 2, 3 (rigorous ε-counterexamples) → N116 PARTIAL (modest), record upgraded**; sheet synced (15:47 PT; it still said "No progress yet" —
   the first-pass result had never reached it; now 6 pp.).
 
+- Sheet consistency (15:50 PT): N064's sheet still showed only the first pass and had no Paper line; sync of N064, N181, N211 sheets against problems.yaml
+  and the second-pass verdicts launched (bc-2c9744b2…).
+
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
 (C(1) > 0?); basin-tails exact order; smooth backward uniqueness, general C^∞ case (ML∞); cww exact value; N087 optimal exponent (≤ 3 now);
