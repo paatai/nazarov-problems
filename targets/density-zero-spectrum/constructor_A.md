@@ -11,7 +11,16 @@ $D^*(Q)=\lim_{R\to\infty}\sup_x|Q\cap(x-R,x+R)|/(2R)=0$? **Q$_{\rm ind}$**: the 
   - **Theorem B (§5, new):** an indicator $1_S$, $0<|S|<\infty$, can never have its spectrum inside $\Lambda+[-W,W]$ when
     $\Lambda\cup(\Lambda+\Lambda)$ is $4W$-separated. Such skeletons can have $D^*(\Lambda+[-W,W])=0$ (Lemma S), and for the
     same skeletons the *measure* version holds (Prop C). So Riesz-product-type constructions cannot give Q$_{\rm ind}$, and
-    any construction of Q$_{\rm ind}$ with bounded smear needs additively unstructured skeletons.
+    any construction of Q$_{\rm ind}$ with bounded smear needs additively unstructured skeletons. The same proof covers
+    finitely-valued $F$ and $F$ with $|F|$ finitely valued (Cor B.6, B.7).
+  - **Theorem L (§5A, new):** *no* $F$ at all (not only indicators) has spectrum in $\Lambda+[-W,W]$ when
+    $\Lambda=\{0,\pm k_j\}$ with $k_{j+1}\ge32(\sum_{i\le j}k_i+W)$ and $k_J$ eventually huge compared with
+    $e^{Ck_{J-1}}$ (e.g. $k_J\ge e^{k_{J-1}^2}$); likewise for skeletons of bounded total degree (Cor L$_d$, citing
+    hypercontractivity). These sets have $D^*=0$. The proof is local Hölder on $S$ plus a fourth-moment bound for a random
+    model, plus Nazarov's inequality for the regrouped local energy.
+  - **Theorem H (§7.5, new):** for $\mathbb Q$-independent Riesz skeletons with $\Lambda+\Lambda$ $4W$-separated, the space
+    $H_{\Lambda,W}$ of $L^2$ functions with spectrum in $\Lambda+[-W,W]$ has no zero divisors. Consequently the support of any
+    example in $H_{\Lambda,W}$ satisfies $|S\cap(S-s)|>0$ and $|S\cap(s-S)|>0$ for every $s$ (Cor H.1).
   - **Prop A (§2):** Benedicks-type necessary conditions on $Q$ for every example (full projections modulo every $c>0$;
     infinitely many points on both sides in almost every coset $\alpha+c\mathbb Z$ when $c|S|<1$). Standard method.
   - **Prop D (§3):** the set $Q$ of Amit–Olevskii's Theorem 2 has uniform density zero. Hence the *approximate* version of Q
@@ -21,8 +30,10 @@ $D^*(Q)=\lim_{R\to\infty}\sup_x|Q\cap(x-R,x+R)|/(2R)=0$? **Q$_{\rm ind}$**: the 
     $<\pi^2\sigma^2/(18\log(3A/\sigma))$ ($\sigma$ = relative length of the periodic gap). Minor strengthening.
   - **Prop F (§7):** "averaged" sparsity of a single Zak fibre cannot imply uniqueness (the circle form of the
     Nazarov–Olevskii construction is a counterexample), so a negative answer must use the coherence of the whole Zak family.
-- Main remaining gap (§9): the general (non-indicator) $F$ with spectrum in a separated skeleton (**Q$_{\rm sep}$**, open), and
-  an exact-zero mechanism for additively unstructured skeletons.
+- Main remaining gap (§9): general (non-indicator) $F$ with spectrum in a Riesz skeleton of *unbounded* total degree
+  (**Q$_{\rm sep}$**, open). There the fourth-moment bound behind Theorem L fails (Riesz-product concentration, Remark L.1),
+  and Theorem B's algebraic identity $F^2=F$ is not available. Also open: an exact-zero mechanism for additively
+  unstructured skeletons.
 
 ---------------------------------------------------------------------------------------------------------------------------------
 
