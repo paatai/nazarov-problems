@@ -40,8 +40,10 @@ for the kernel $\operatorname{sign}(t)|t|^{-\beta}$, $\beta=s-d+1$; periodic fam
 reflectionless (folklore); an explicit $3$-periodic family of parallel hyperplanes that are not equally spaced is reflectionless; near the lattice
 the $N$-periodic reflectionless configurations form an $(N+1)$-parameter family, so no finite list describes them even among product measures (new
 as far as we can tell, elementary); rigidity: a reflectionless product measure carried by a slab is a single hyperplane; the full description
-remains open, e.g.\ whether measures with full support are multiples of Lebesgue measure and whether mixed slab and hyperplane configurations exist;
-paper final --- see the section \emph{Our progress} below.
+remains open; second pass: a half-space with the power density $(x_d)_+^{(s-d+1)/2}$ is reflectionless (the reflectionless reading of a classical
+identity), as are atomic families of hyperplanes accumulating at a hyperplane and an atom plus an explicit density, while a half-line measure with
+finite moment of order $-\beta$ at infinity is a single atom and a field constant almost everywhere forces Lebesgue measure; paper final (first pass),
+version~2 with the second pass in preparation --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -114,6 +116,9 @@ $g\in\operatorname{Lip}_0(\R)$ with $\int g\,d\nu=0$, where $\Theta=\pi\cot(\fra
 $\iint_{I\times I,\,t\ne\tau}|t-\tau|^{-\beta}\,d\nu(t)\,d\nu(\tau)<\infty$ for every bounded interval $I$. If $\nu$ and $m_1$ are mutually absolutely
 continuous, then $\nu=\nu([0,1))\,m_1$, so the product measure is a multiple of $m_d$. More generally, a $1$-periodic $\nu$ with this integrability
 whose field is constant Lebesgue-almost everywhere is a multiple of $m_1$.
+\item[(8)] \emph{Half-spaces with a power density} (second pass). $\nu=t_+^{\beta/2}\,dt$ is $k$-reflectionless: its field is constant ($-2/(2-\beta)$) on $(0,\infty)$, and $\beta/2$ is the only exponent $\gamma\in(-1,\beta)$ for which $t_+^\gamma\,dt$ is reflectionless. Hence $(x_d)_+^{(s-d+1)/2}\,dm_d$ is reflectionless for $R^s$, and a reflectionless product measure supported in a half-space need not be a single hyperplane.
+\item[(9)] \emph{Atomic half-line examples and mixtures} (second pass). For every $\lambda>1$ there is $\kappa\in(\beta,1+\beta)$ such that $\sum_{j\in\Z}\lambda^{-j\kappa}\delta_{\lambda^{-j}}$ is $k$-reflectionless (in $\R^d$: parallel hyperplanes with geometric weights accumulating at a hyperplane); and $\delta_{-1}+c_\beta t_+^{\beta/2}\bigl(\frac1{1+t}+\frac{2-\beta}{2\beta}\bigr)dt$, $c_\beta=\sin(\pi\beta/2)/\pi$, is $k$-reflectionless, so absolutely continuous and atomic parts can coexist.
+\item[(10)] \emph{Rigidity} (second pass). A $k$-reflectionless $\nu\ne0$ with $\operatorname{supp}\nu\subset[0,\infty)$ and $\int^\infty\tau^{-\beta}\,d\nu(\tau)<\infty$ is a single atom; and a locally finite $\nu$ of restricted growth whose field is constant Lebesgue-almost everywhere is a multiple of $m_1$ (by Fall's Liouville theorem for the fractional Laplacian, and independently by a Fourier argument).
 \end{itemize}
 
 \emph{Proof in brief.} (1): integrating $K$ over a hyperplane at height $u\ne0$ gives $c_{d,s}k(u)e_d$, and the pairing is computed through
@@ -127,19 +132,19 @@ and $\Theta$ is computed with Beta integrals. (7) is a Fourier-series argument.
 \emph{Credit.} (1) is new as far as we can tell, but routine (including the constant $c_{d,s}$ and the treatment of atoms of $\nu$). (2) is folklore:
 two-weight lattices are symmetric measures in the sense of Mattila \cite[p.~283]{Mat95}. (3) and (4) are new as far as we can tell, but elementary;
 after (1) they are statements about equilibria of a weighted periodic Riesz gas. The mechanism of (5) is that of \cite[Proposition~10.2]{JN19}, and
-(6) is a variant of \cite[Remark~10.3]{JN19}, where the arcsine measure plays this role. (7) is new but routine. Numerical evidence only: periodic
+(6) is a variant of \cite[Remark~10.3]{JN19}, where the arcsine measure plays this role. (7) is new but routine. In (8), the identity behind the example is the classical fact that $x_+^\sigma$ is $\sigma$-harmonic on the half-line (Bucur--Valdinoci; Abatangelo--Valdinoci); its reading as a reflectionless measure, and (9), (10), are new as far as we can tell. Numerical evidence only: periodic
 configurations of slabs alternating with hyperplanes whose field vanishes on the support to within $10^{-6}$; if exact, they would be reflectionless.
 
 \noindent\emph{Still open:} the full description, even for product measures; whether every reflectionless measure with full support is a multiple
-of $m_d$; whether a reflectionless product measure supported in a half-space is a single hyperplane; whether every bounded gap of $\operatorname{supp}\nu$
+of $m_d$ (known when the field is constant almost everywhere, (10)); which half-line measures are reflectionless when their growth lies between $R^\beta$ and $R^{1+\beta/2}$; whether every bounded gap of $\operatorname{supp}\nu$
 has an atom of $\nu$ at an endpoint; whether mixed configurations of slabs and hyperplanes, or other mixtures of absolutely continuous and singular
 parts, are reflectionless; and measures that are not product measures, which we have not studied.
 \end{quote}
 
 {\raggedright
-Audit record: \texttt{targets/reflectionless-products/AUDIT.md}.\\
+Audit record: \texttt{targets/reflectionless-products/AUDIT.md} (first and second pass).\\
 Paper: Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of codimension smaller than one: product measures}
-(\texttt{paper/reflectionless-products/main.pdf}, 20~pp.; paper final, passed two independent paper audits).\par}
+(\texttt{paper/reflectionless-products/main.pdf}, 20~pp.; paper final, passed two independent paper audits); version~2, with the second pass (items (8)--(10)): in preparation.\par}
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{JNRT20} B.~Jaye, F.~Nazarov, M.~C.~Reguera, X.~Tolsa, \emph{The Riesz transform of codimension smaller than one and the Wolff energy}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{266} (2020), no.~1293; arXiv:1602.02821.

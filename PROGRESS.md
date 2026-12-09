@@ -772,3 +772,4 @@
 - 2026-12-08 21:52 PT — second passes launched on N060 (reflectionless measures on a half-line) and N234 (progressions of clusters).
 - 2026-12-08 22:35 PT — reflectionless-products (N060): constructor B answers the paper's half-line problem negatively (power density and atomic examples) and the mixed problem positively (unaudited); hostile audit and blind reconstruction launched.
 - 2026-12-08 23:07 PT — bounded-onb-exponentials (N187): both confirmations of version 2, revision 1 PASS → paper version 2 FINAL (18 pp.; one point plus a cluster).
+- 2026-12-08 23:15 PT — reflectionless-products (N060): second pass VERIFIED (hostile + blind) — half-spaces with power density and atomic accumulating hyperplanes are reflectionless; rigidity results; N060 stays partial (stronger).

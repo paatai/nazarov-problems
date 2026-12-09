@@ -1,0 +1,22 @@
+=== beta = 0.5
+  lam= 1.5: kappa* = 1.25960073924   delta0(lam, beta/2) = 1.1632e-25   delta0(lam, (beta/2+beta)/2) = 0.697465
+  lam=   2: kappa* = 1.27094647737   delta0(lam, beta/2) = 9.6935e-26   delta0(lam, (beta/2+beta)/2) = 0.7081
+  lam=   5: kappa* = 1.31514935611   delta0(lam, beta/2) = -3.7159e-26   delta0(lam, (beta/2+beta)/2) = 0.740297
+  lam= 100: kappa* = 1.4129638064   delta0(lam, beta/2) = 5.1295e-26   delta0(lam, (beta/2+beta)/2) = 0.833184
+=== beta = 0.3
+  lam= 1.5: kappa* = 1.15391408902   delta0(lam, beta/2) = 1.4217e-25   delta0(lam, (beta/2+beta)/2) = 0.680049
+  lam=   2: kappa* = 1.15945329369   delta0(lam, beta/2) = -1.6156e-26   delta0(lam, (beta/2+beta)/2) = 0.686934
+  lam=   5: kappa* = 1.18376013298   delta0(lam, beta/2) = -2.7465e-26   delta0(lam, (beta/2+beta)/2) = 0.708303
+  lam= 100: kappa* = 1.24376392246   delta0(lam, beta/2) = 2.2214e-27   delta0(lam, (beta/2+beta)/2) = 0.773574
+=== beta = 0.8
+  lam= 1.5: kappa* = 1.42546051908   delta0(lam, beta/2) = -5.1699e-26   delta0(lam, (beta/2+beta)/2) = 0.746229
+  lam=   2: kappa* = 1.44822820489   delta0(lam, beta/2) = 3.8774e-26   delta0(lam, (beta/2+beta)/2) = 0.759239
+  lam=   5: kappa* = 1.52478295925   delta0(lam, beta/2) = 2.4234e-26   delta0(lam, (beta/2+beta)/2) = 0.797811
+  lam= 100: kappa* = 1.67375485813   delta0(lam, beta/2) = 7.5226e-27   delta0(lam, (beta/2+beta)/2) = 0.90229
+=== direct pairing, beta = 0.5
+  lam=2,       kappa* (kap=1.2709465): ell(g) = -1.762282446e-23   predicted -2.100303452e-25   [mean -3.6e-28, N=122]
+  lam=2,  kappa*+0.01 (kap=1.2809465): ell(g) = 0.0253202647   predicted 0.0253202647   [mean 4.3e-27, N=121]
+  lam=2,   beta/2+0.1 (kap=0.35): ell(g) = -4.314169324   predicted -4.314169324   [mean 1.2e-26, N=432]
+  lam=5,       kappa* (kap=1.3151494): ell(g) = -8.893807172e-24   predicted -5.418474515e-26   [mean -9.3e-27, N=53]
+  lam=5,  kappa*+0.01 (kap=1.3251494): ell(g) = 0.007086349324   predicted 0.007086349324   [mean 1.1e-26, N=53]
+  lam=5,   beta/2+0.1 (kap=0.35): ell(g) = -1.105679818   predicted -1.105679818   [mean 1.6e-27, N=188]

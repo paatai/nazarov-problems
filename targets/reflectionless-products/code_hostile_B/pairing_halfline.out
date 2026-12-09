@@ -1,0 +1,12 @@
+=== beta = 0.5
+  gamma = b/2      : ell(g) = -1.1926224e-18   (g(0) = -0.625164; B1 predicts 0)
+  gamma = b/2 - 1  : ell(g) = -3.839545406  Theta g(0) = -3.839566342  (Prop. G)
+  gamma = b/2 + .1 : ell(g) = 0.270950507  -N int g t^(1-b+2g) = 0.270950507
+=== beta = 0.8
+  gamma = b/2      : ell(g) = -1.4094628e-18   (g(0) = -0.659373; B1 predicts 0)
+  gamma = b/2 - 1  : ell(g) = -2.273194309  Theta g(0) = -2.273194315  (Prop. G)
+  gamma = b/2 + .1 : ell(g) = 0.1404709171  -N int g t^(1-b+2g) = 0.1404709171
+=== beta = 0.3
+  gamma = b/2      : ell(g) = -7.0473141e-19   (g(0) = -0.600383; B1 predicts 0)
+  gamma = b/2 - 1  : ell(g) = -6.960505937  Theta g(0) = -6.966981854  (Prop. G)
+  gamma = b/2 + .1 : ell(g) = 0.8207680378  -N int g t^(1-b+2g) = 0.8207680378

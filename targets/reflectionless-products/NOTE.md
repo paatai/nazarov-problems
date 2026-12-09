@@ -1,3 +1,4 @@
+STATUS (2026-12-08 23:15 PT): VERIFIED (hostile + blind), second pass: t_+^(β/2)dt is k-reflectionless (half-spaces with power density; credit the classical σ-harmonicity of x_+^σ), atomic half-line examples, an atom plus a density, rigidity for finite (−β)-moment, constant field a.e. ⇒ Lebesgue (AUDIT.md). N060 PARTIAL (stronger).
 STATUS (2026-12-08, note-writer = constructor A, first version): the "conjectural list" is FALSE already for product
 measures (two-weight lattices; non-equally-spaced 3-periodic hyperplane families; (N+1)-dimensional families of N-periodic
 configurations). Reduction to 1D, pointwise criterion, rigidity for finite measures with a $(1-\beta)$-moment, and a

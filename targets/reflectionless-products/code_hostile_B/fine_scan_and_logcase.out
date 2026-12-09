@@ -1,0 +1,12 @@
+beta=0.3 lam=1.05: sign changes of delta0 in (beta/2, 1+beta): [('1.149', '1.151')]
+beta=0.3 lam=2: sign changes of delta0 in (beta/2, 1+beta): [('1.159', '1.161')]
+beta=0.3 lam=100: sign changes of delta0 in (beta/2, 1+beta): [('1.243', '1.245')]
+beta=0.5 lam=1.05: sign changes of delta0 in (beta/2, 1+beta): [('1.249', '1.251')]
+beta=0.5 lam=2: sign changes of delta0 in (beta/2, 1+beta): [('1.269', '1.271')]
+beta=0.5 lam=100: sign changes of delta0 in (beta/2, 1+beta): [('1.411', '1.413')]
+beta=0.8 lam=1.05: sign changes of delta0 in (beta/2, 1+beta): [('1.401', '1.403')]
+beta=0.8 lam=2: sign changes of delta0 in (beta/2, 1+beta): [('1.447', '1.449')]
+beta=0.8 lam=100: sign changes of delta0 in (beta/2, 1+beta): [('1.673', '1.675')]
+gamma = beta-1, beta=0.3: W(e) - W(1) = 1.0000000439  (prediction A = 1)
+gamma = beta-1, beta=0.5: W(e) - W(1) = 1.0  (prediction A = 1)
+gamma = beta-1, beta=0.8: W(e) - W(1) = 0.999998138221  (prediction A = 1)
