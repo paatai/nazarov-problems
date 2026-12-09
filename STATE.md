@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-09 01:01 PT (= 09:01 UTC; hour ~79 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-09 01:42 PT (= 09:42 UTC; hour ~79 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -43,8 +43,8 @@ rademacher-exponent (33, version 3), random-sparse-zygmund (18), reflectionless-
 respectable-interior (16), riesz-max-principle (16), rough-burgers (18), sat-composition (13), saw-maximal-paths (19), schwartz-interpolation (20),
 semi-one-sided (21, version 2), skeleton-topology (33, version 2), small-order-argument (13), smooth-backward-uniqueness (26, version 2),
 sparse-matrix-weights (23), sphere-skeletons (34, version 2), spherical-harmonic-components (22), sqg-gradient-growth (15),
-sublevel-logarithmic-potentials (12), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), wat-conjecture (12),
-weak-boundedness (21), zygmund-exponent (18), zygmund-union (16).
+sublevel-logarithmic-potentials (12), tsirelson-moderate (15), turan-constant (16), turan-small-sets (30, version 2), two-point-bellman (12),
+wat-conjecture (12), weak-boundedness (21), zygmund-exponent (18), zygmund-union (16).
 (page counts of the final main.pdf; "version k": the final version is a later version)
 
 ## Papers in progress
@@ -872,7 +872,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   state the size, interval, density conditions); no mathematical error.
   Revision 1 done (01:33 PT; md5 5494e4f7… / b8f7bdd5…; 30 pp.; all F1–F7, R1–R6, most optional; deviations: l. 828 merged F6+R2, l. 177 F7 + O5,
   'a constant multiple of s+w+1' (O4), and the same restriction applied to nine further sentences — auditors to check); confirmations: v2 auditor 1
-  PASS (01:40 PT; the nine extra restrictions correct), v2 auditor 2 running.
+  PASS; v2 auditor 2 PASS (01:42 PT) → **paper v2 FINAL** (30 pp.; PDF committed; sheet synced).
   N060 constructor B done (22:34 PT; unaudited): prob:halfline answered NEGATIVELY — t_+^(β/2)dt is k-reflectionless (so (x_d)_+^((s−d+1)/2)dm_d is
   reflectionless for R^s; the paper's Prop G had excluded t_+^(β/2−1)); atomic self-similar half-line examples ν_{λ,κ} for every λ > 1 (hyperplanes
   accumulating at a hyperplane); prob:mixed YES (δ_{−1} + c_β t_+^(β/2)(1/(1+t) + (2−β)/(2β))dt); half-line + ∫^∞τ^(−β)dν < ∞ ⇒ single atom;

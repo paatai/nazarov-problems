@@ -251,3 +251,81 @@ The §11.1 numbers agree with these outputs:
   - `thp_66.txt` and `thp_88.txt` contain solver warnings that quote a path in `targets/…/code_B/../code_A/` (harmless).
   - `theorem_p_check.py` still inserts `../code_A` into `sys.path`, which is a dead path from `code/`.
   - Both could be cleaned in a later version.
+
+## Confirmation round (version 2, revision 1)
+
+- **Audited.** Source commit da449156:
+  - `main.tex`: md5 5494e4f70837d406d4e685deed562db7, 1284 lines;
+  - `main.pdf` (working tree, not committed): md5 b8f7bdd5304e0afbe248123f92ee0376, 30 pages.
+- **Method.** I read the changes from the text diff `git diff 54e61e30 da449156 -- paper/turan-small-sets/main.tex` only, and checked them against `REVISIONS.md`, "Version 2, revision 1".
+
+### Verdict: **PASS**
+
+R1–R6 are resolved. The merged texts, the nine further changes, audit 1's F4 and the optional suggestions that were applied are all correct, and none of them introduces an error or an overclaim. Nothing else changed, and the build is clean. There are no required fixes.
+
+### What changed
+- 18 lines changed, each in place: ll. 167, 177, 197, 205, 690, 796, 828, 852, 960, 978, 1031, 1148, 1162, 1164, 1171, 1175, 1183 and 1185. The file still has 1284 lines.
+- A word-level comparison of these lines gives 75 changed segments, and each belongs to an item of `REVISIONS.md`.
+- ll. 1–60, which contain `pdfauthor` and `\author`, are identical, and so are ll. 1195–1284, which contain the acknowledgment and the bibliography.
+- No theorem, proof, constant or quoted number changed, and `code/` is unchanged since 54e61e30. The theorem numbers in the fresh `.aux` are unchanged.
+
+### R1–R6
+- **R1 (l. 197): resolved.** The sentence now ends "…is needed for the classes of Theorem~F and Corollary~\ref{cor:G}." Audit 1's word "classes" replaces my "configurations"; the meaning is the same.
+- **R2 (l. 828): resolved** by the merged text checked below.
+- **R3 (l. 1148): resolved verbatim.** The quoted values are unchanged.
+- **R4 (l. 1162): resolved verbatim** ("moreover").
+- **R5 (l. 1171): resolved.** The new text is mine followed by "(Remark~\ref{rem:G}(b))", which is the right reference.
+- **R6 (l. 1183): resolved.** Part (a) is merged with F5 and O3. Part (b) is my text with "in intervals of length $O(s)$" added.
+
+### Merged texts
+- **l. 828 (R2 with F6).** Each claim matches a stated result:
+  - "does not remove the bound on the cluster size in general" is Remark 9.11(a);
+  - the progressions with s = o(n), intervals of length O(s) and n ≥ c·ms are Corollary 9.7;
+  - "arbitrary positions with ω_k−ω_1 ≤ κ′(k−1)γ" with n ≥ c·ks are the hypotheses of Corollary 9.10(b). A largest gap at most a constant times the smallest implies this normalization, so "for instance" is right;
+  - under ω_k−ω_1 ≤ κ′(n−1)γ with γ ≥ γ_1(s,w), we have w < γ, so Λ(P) ≤ κ′(n−1)γ + w ≤ (κ′+1)(n−1)γ, and Corollary 9.10(a) applies with κ″ = κ′+1;
+  - "for γ < γ_1(s,w) it does not cover this normalization when the cluster size is unbounded" is Remark 9.11(a). As a statement about the class it is accurate; members that also satisfy the hypotheses of Corollary 9.10(b) are covered by the preceding sentence.
+- **l. 177 (F7 with O5).** "$k$ clusters of at most $s=o(n)$ frequencies in intervals of length $O(s)$ … whose gaps are comparable (for instance, …), provided that $n\ge c\,ks$" is the class of Corollary 9.10(b). The words "for instance" are right for the reason given under l. 828.
+- **l. 197 (R1 with F3, and O4).** "γ_1(s,w) is a constant multiple of s+w+1" is right, since γ_1 = 3840πC_V(s+w+1).
+- **l. 1162 (R4 with F1) and l. 1171 (R5 with F2):** as above.
+- **l. 1183 (R6 with F5 and O3).**
+  - "the mean of ‖h‖² is at least ¼(2A_N)^{−2(s−1)}M_*²" is what the proof of Theorem 9.6 gives. There |G∖F| > ¼ and |h_{j*}| ≥ λM_* off F, with λ = (2A_N)^{−(s−1)}. So ∫_{G∖F}‖h‖² > ¼λ²M_*². Since G is a union of at most 1/T periods, one of them, W, has (1/T)∫_W‖h‖² ≥ ¼λ²M_*².
+  - "the progressions of Theorem F, that is, dense progressions (n ≥ c·ms) of clusters of s = o(n) frequencies in intervals of length O(s)" is the class of Theorem F.
+
+### The nine further changes
+All nine are correct. Each adds exactly the hypotheses of the result it cites, and none claims more.
+1. **l. 167.** "dense progressions of clusters of any size $s=o(n)$ whose frequencies lie in intervals of length $O(s)$" describes Theorem F: frequencies in [0,κs], n ≥ c·ms and s ≤ φ(n). The theorem that follows states the density condition exactly.
+2. **l. 177.** "with frequencies in $[0,\kappa s]$" is the hypothesis of Theorem F. With m, s ≤ a√n one takes c = a^{−2} and φ(n) = a√n, as after Corollary 9.7.
+3. **l. 197.** "in intervals of length $O(s)$". With m ≍ s ≍ √n the density condition holds.
+4. **l. 690, Remark 7.3(b).** γ ≥ γ_1(s,w) and Λ(P) ≤ κ″(n−1)γ are the hypotheses of Theorem 9.9.
+5. **l. 978.** "with frequencies in $[0,\kappa s]$" is a hypothesis of the class 𝒦 of Corollary 9.7.
+6. **l. 1031, Remark 9.11(a).** "in intervals of length $O(s)$" is a hypothesis of Corollary 9.10(b). Here k ≍ s ≍ √n gives n ≥ c·ks.
+7. **l. 1164.** "groups of $s=o(n_\nu)$ frequencies and width $w$ with $s+w$ small compared with $\gamma$" matches γ ≥ 3840πC_V(s+w+1), that is, w ≤ γ/C − s − 1 in item (5). The sentence is qualified by "roughly".
+8. **l. 1171.** "in intervals of length $O(s)$" is a hypothesis of Corollary 9.10(b).
+9. **l. 1185.** "with $\Lambda(P)\le\kappa''(n-1)\gamma$" is a hypothesis of Theorem 9.9.
+
+After these changes, every mention of clusters or groups of size o(n) or ≍ √n states the hypotheses of the result it cites. This covers the unchanged abstract and Remark 9.11(b), and ll. 167, 177, 197, 690, 796, 828, 978, 1031, 1164, 1171, 1183 and 1185.
+
+### Other changes
+- **l. 1175, audit 1's F4.** The new claim is correct: the example h_j = a_j(e^{iΛt}−1) with all a_j ≠ 0 and Λ < D < CΛ is covered.
+  - *Setup.* The frequencies are jD and jD+Λ for 0 ≤ j < m. They are distinct, so n = 2m, and the gaps alternate between Λ and D−Λ. Let c = 1/(2·3840πC_V).
+  - *Case D−Λ ≥ cΛ.* Use Proposition 8.7, which holds for every γ > 0, with s_0 = 1 and Λ_0 = 0. Here γ = min{Λ, D−Λ} ≥ cΛ, and the spread is (m−1)D+Λ < mCΛ ≤ (C/c)(n−1)γ.
+  - *Case D−Λ < cΛ and Λ ≥ 6·3840πC_V.* Take the groups {0}, {jD+Λ, (j+1)D} for 0 ≤ j ≤ m−2, and {(m−1)D+Λ}. Then s = 2 and w = D−Λ. Consecutive left ends differ by Λ or D, so γ = Λ, and Λ ≥ 3·3840πC_V + Λ/2 > γ_1(2,w). Every h_g ≢ 0. Also Λ(P) < (2m−1)Λ = (n−1)γ, so Corollary 9.10(a) applies with κ″ = 1 and φ ≡ 2.
+  - *Case D−Λ < cΛ and Λ < 6·3840πC_V.* Λ(P) < 2mΛ ≤ 12·3840πC_V(n−1), and Corollary 3.2 (Theorem A) applies.
+  - *Consistency.* The phrases "The obstruction to the argument of Theorem~\ref{thm:P} is real" and "Sparse clusters in general are not covered" keep the item consistent with §1.5 and with R6(b).
+- **Optional suggestions applied.**
+  - *l. 177 (S5/O6).* The parameters are right. Since m ≤ κ_D(n−1)+1 ≤ (κ_D+1)n, we get n ≥ c·m·s_0 with c = 1/((κ_D+1)s_0) ∈ (0,1]. Also κs_0 ≥ Λ_0 and φ ≡ s_0. Then ε_n = log(√8n/c) + s_0 log(2A_N) = log n + O(1), against ½log n + O(1) for Theorem D (Remark 8.6).
+  - *l. 205 (S4/O7).* "Both checks identified the wider class" is accurate. The reconstruction reports Corollary G as "not established" for the class Λ(P) ≤ κ″(n−1)γ with s+w unbounded. The adversarial audit's finding M2 says that the coverage argument does not hold under the normalization of Proposition 8.7 when the clusters are large.
+  - *ll. 796, 852, 960 and 1031 (S6/O2, O1, O2, S2/O8).* All correct. At l. 796, (2A_N)^{s−1} = √(C_2/2) with s = s_0 holds for C_2 = 2(2A_N)^{2(s_0−1)} as defined at l. 743.
+
+### Build and writing rules
+- **Fresh build** in `/tmp/build_v2r1`: three pdflatex passes, all exiting 0.
+  - The log has no warnings; the only match for "warning" is the package name `infwarerr`.
+  - There are no overfull or underfull boxes and no undefined references or citations.
+  - 30 pages, letter size. The PDF Author is "Curated by Paata Ivanisvili", and Creator and Producer are empty.
+- **Date-pinned rebuild.** `SOURCE_DATE_EPOCH` was set to the creation date of the working-tree `main.pdf` (2026-12-09 09:27:42 UTC), with `FORCE_SOURCE_DATE=1`. The rebuild has md5 b8f7bdd5304e0afbe248123f92ee0376, bit-identical (compared by md5 only).
+- **Writing rules.** The author line, `pdfauthor` and the acknowledgment (the required sentence) are unchanged. The added text contains no company name, e-mail address or affiliation.
+- **Scripts.** None was rerun, because `code/` is unchanged and no quoted number changed.
+
+### Optional (not required)
+- **l. 796.** The preceding sentence gives an alternative value C_2 = (πs_0/2)², for which (2A_N)^{s−1} = √(C_2/2) fails. Writing "$\sqrt{C_2/2}$ for $C_2=2(2A_N)^{2(s_0-1)}$" would remove the ambiguity.
+- **l. 1175.** "a suitable absolute constant $c>0$" reuses the letter c, which item (5) and Theorem F use for the density constant. Writing $c_0$ would avoid the clash.

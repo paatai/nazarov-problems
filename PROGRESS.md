@@ -782,3 +782,4 @@
 - 2026-12-09 00:38 PT — reflectionless-products (N060): both confirmations of version 2, revision 1 PASS → paper version 2 FINAL (30 pp.; half-line and mixed problems answered).
 - 2026-12-09 01:01 PT — checkpoint; second passes launched on N132 (Zygmund for unions) and N138 (Nazarov's L¹ inequality at Δ → 1).
 - 2026-12-09 01:24 PT — chemotaxis-bound (N178): constructor B proves the paper's Problem kernel (γ-uniform rim bound) and the plateau rate γ^(1/4) (unaudited); hostile audit and blind reconstruction launched.
+- 2026-12-09 01:42 PT — turan-small-sets (N234): both confirmations of version 2, revision 1 PASS → paper version 2 FINAL (30 pp.; progressions of clusters).

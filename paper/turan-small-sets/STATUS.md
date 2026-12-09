@@ -1,6 +1,6 @@
 # Status — paper/turan-small-sets
 
-## Version 2, revision 1 — awaiting confirmation by both paper auditors
+## Version 2: FINAL (2026-12-09 01:42 PT; both version-2 paper audits passed with fixes and both confirmed version 2, revision 1 with PASS: `AUDIT_paper_1_v2.md` and `AUDIT_paper_2_v2.md`, sections "Confirmation round (version 2, revision 1)"; `main.tex` md5 5494e4f70837d406d4e685deed562db7, `main.pdf` md5 b8f7bdd5304e0afbe248123f92ee0376, 30 pp., source commit da449156). History: Version 2, revision 1 — awaiting confirmation by both paper auditors
 
 - Target: turan-small-sets (W001-Q6; problem N234), as for version 1 below. **Q6 remains open**; version 2 says so in the abstract,
   in §1.5 and in §12.
