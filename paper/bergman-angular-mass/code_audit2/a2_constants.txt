@@ -1,0 +1,99 @@
+== Theorem 1(a) ==
+g(1)                                                    [5.09295817894065 +/- 7.45e-16]
+16/pi                                                   [5.09295817894065 +/- 7.45e-16]
+g(1) - 16/pi contains 0: True
+g(1.14)                                                 [5.05422741311206 +/- 2.28e-15]
+g(1.14) < 5.0543: True
+g(alpha_*) with alpha_* = 1.140780061                   [5.05422633173228 +/- 3.70e-16]
+g(alpha_*) < 5.0542264: True
+zero of (log g)' enclosed in [[1.14078006059074 +/- 2.19e-15], [1.14078006059074 +/- 2.19e-15]]
+(log g)' < 0 certified on [0.45, a] with 2063 balls; > 0 on [b, 2.45] with 2430 balls
+g on the root ball [a,b]                                [5.05422633173228 +/- 3.70e-16]
+inf g in [5.0542262499, 5.0542263318]: True
+g(alpha_*) - inf g < [5.1033e-19 +/- 2.10e-24]
+min Gamma on [1,2] (at 1.46163...)                      [0.885603194410889 +/- 3.00e-16]
+2*0.8856*(1+1/0.45)                                     [5.70720000000000 +/- 3e-19]
+root of 3a^2+8a-4                                       [0.430500874043060 +/- 3.94e-16]
+check g(a+2)/g(a) formula at [0.700 +/- 3e-8] True
+check g(a+2)/g(a) formula at [1.30 +/- 3e-7] True
+check g(a+2)/g(a) formula at [2.20 +/- 1e-7] True
+
+== thresholds ==
+C=5.0543: eps_C = arccos(1/(2C-1)) [deg]                [83.6969999344481 +/- 2.51e-14]
+C=5.0543: (OS) threshold pi/2-arctan(1/2C) [deg]        [84.3503586022872 +/- 2.53e-14]
+C=5.0543: Prop 3 threshold arccos(1/C) [deg]            [78.5886610287799 +/- 2.11e-14]
+C=5.0543: crossover 180-eps_C in Thm 2(ii) [deg]        [96.3030000655519 +/- 2.51e-14]
+C=5.0543: eta = 90 - eps_C [deg]                        [6.30300006555187 +/- 5.00e-15]
+C=5.0543: gain eps_OS - eps_C [deg]                     [0.653358667839050 +/- 2.20e-16]
+C=g(alpha_*): eps_C = arccos(1/(2C-1)) [deg]            [83.6968975650668 +/- 2.26e-15]
+C=g(alpha_*): (OS) threshold pi/2-arctan(1/2C) [deg]    [84.3502767882428 +/- 2.03e-14]
+C=g(alpha_*): Prop 3 threshold arccos(1/C) [deg]        [78.5884924671881 +/- 4.49e-14]
+C=g(alpha_*): crossover 180-eps_C in Thm 2(ii) [deg]    [96.3031024349332 +/- 2.27e-15]
+C=g(alpha_*): eta = 90 - eps_C [deg]                    [6.30310243493320 +/- 2.25e-15]
+C=g(alpha_*): gain eps_OS - eps_C [deg]                 [0.653379223175977 +/- 4.95e-16]
+C=g(1.14): eps_C = arccos(1/(2C-1)) [deg]               [83.6968990677756 +/- 2.7e-16]
+C=g(1.14): (OS) threshold pi/2-arctan(1/2C) [deg]       [84.3502779892119 +/- 4.37e-14]
+C=g(1.14): Prop 3 threshold arccos(1/C) [deg]           [78.5884949415475 +/- 6.05e-15]
+C=g(1.14): crossover 180-eps_C in Thm 2(ii) [deg]       [96.3031009322244 +/- 2.6e-16]
+C=g(1.14): eta = 90 - eps_C [deg]                       [6.30310093222440 +/- 2.50e-16]
+C=g(1.14): gain eps_OS - eps_C [deg]                    [0.653378921436257 +/- 3.87e-16]
+C=7: eps_C = arccos(1/(2C-1)) [deg]                     [85.5882742142298 +/- 2.36e-14]
+C=7: (OS) threshold pi/2-arctan(1/2C) [deg]             [85.9143832200251 +/- 2.35e-14]
+C=7: Prop 3 threshold arccos(1/C) [deg]                 [81.7867892982618 +/- 1.13e-14]
+C=7: crossover 180-eps_C in Thm 2(ii) [deg]             [94.4117257857702 +/- 2.36e-14]
+C=7: eta = 90 - eps_C [deg]                             [4.41172578577018 +/- 3.55e-15]
+C=7: gain eps_OS - eps_C [deg]                          [0.326109005795300 +/- 6.78e-17]
+C=2.135: eps_C = arccos(1/(2C-1)) [deg]                 [72.1930740005318 +/- 4.39e-14]
+C=2.135: (OS) threshold pi/2-arctan(1/2C) [deg]         [76.8193268101566 +/- 2.72e-14]
+C=2.135: Prop 3 threshold arccos(1/C) [deg]             [62.0705456257646 +/- 2.04e-14]
+C=2.135: crossover 180-eps_C in Thm 2(ii) [deg]         [107.806925999468 +/- 1.57e-13]
+C=2.135: eta = 90 - eps_C [deg]                         [17.8069259994682 +/- 4.39e-14]
+C=2.135: gain eps_OS - eps_C [deg]                      [4.62625280962473 +/- 9.43e-16]
+C=2.1457: eps_C = arccos(1/(2C-1)) [deg]                [72.3126884389411 +/- 3.01e-14]
+C=2.1457: (OS) threshold pi/2-arctan(1/2C) [deg]        [76.8827770037603 +/- 4.47e-14]
+C=2.1457: Prop 3 threshold arccos(1/C) [deg]            [62.2219077471632 +/- 4.00e-14]
+C=2.1457: crossover 180-eps_C in Thm 2(ii) [deg]        [107.687311561059 +/- 7.00e-14]
+C=2.1457: eta = 90 - eps_C [deg]                        [17.6873115610589 +/- 3.01e-14]
+C=2.1457: gain eps_OS - eps_C [deg]                     [4.57008856481919 +/- 4.57e-15]
+eps_C(5.0543) < 83.70: True ; < 83.697: True ; 2 eps_C < 167.394: True
+eps_C(g(alpha_*)) in (83.6968975, 83.6968976): True
+crossover 180-eps_C(5.0543) > 96.30 (so 'for eps >= 96.30 deg (ii)-term dominates' fails just above 96.30): True
+crossover 180-eps_C(g(alpha_*)) > 96.30: True
+delta(pi/2) >= 1/(2 g(alpha_*))                         [0.0989271091523578 +/- 3.78e-17]
+1/(2 g(alpha_*)) > 0.098927: True
+1/(2*5.0543)                                            [0.0989256672536256 +/- 2.58e-17]
+1/2.135                                                 [0.468384074941452 +/- 9.39e-18]
+1/5.0543                                                [0.197851334507251 +/- 2.52e-16]
+0.468901 >= 1/2.135: True ; 0.197952 >= 1/5.0543: True
+
+== Table 1 (C = 5.0543) ==
+eps= 84  Thm2 = [0.005290790123 +/- 2.80e-13]  entry 0.005290  entry<=exact: True  rounded-down (exact < entry+1ulp): True  increase with g(alpha_*): [1.779e-6 +/- 4.76e-10] (<2e-6: True)
+eps= 85  Thm2 = [0.02233882105 +/- 3.27e-12]  entry 0.02233  entry<=exact: True  rounded-down (exact < entry+1ulp): True  increase with g(alpha_*): [1.717e-6 +/- 2.36e-10] (<2e-6: True)
+eps= 86  Thm2 = [0.03877468448 +/- 2.55e-13]  entry 0.03877  entry<=exact: True  rounded-down (exact < entry+1ulp): True  increase with g(alpha_*): [1.658e-6 +/- 1.48e-10] (<2e-6: True)
+eps= 88  Thm2 = [0.06991875594 +/- 1.67e-12]  entry 0.06991  entry<=exact: True  rounded-down (exact < entry+1ulp): True  increase with g(alpha_*): [1.546e-6 +/- 1.82e-10] (<2e-6: True)
+eps= 90  Thm2 = [0.09892566725 +/- 3.63e-12]  entry 0.09892  entry<=exact: True  rounded-down (exact < entry+1ulp): True  increase with g(alpha_*): [1.442e-6 +/- 1.02e-10] (<2e-6: True)
+eps=100  Thm2 = [0.1479559045 +/- 2.10e-11]  entry 0.1479  entry<=exact: True  rounded-down (exact < entry+1ulp): True  increase with g(alpha_*): [+/- 9.79e-77] (<2e-6: True)
+eps=120  Thm2 = [0.3333333333 +/- 3.34e-11]  entry 0.3333  entry<=exact: True  rounded-down (exact < entry+1ulp): True  increase with g(alpha_*): [+/- 1.20e-76] (<2e-6: True)
+eps=150  Thm2 = [0.4641016151 +/- 3.78e-11]  entry 0.4641  entry<=exact: True  rounded-down (exact < entry+1ulp): True  increase with g(alpha_*): [+/- 8.98e-77] (<2e-6: True)
+eps=179  Thm2 = [0.4999619209 +/- 1.08e-11]  entry 0.49996  entry<=exact: True  rounded-down (exact < entry+1ulp): True  increase with g(alpha_*): [+/- 3.28e-77] (<2e-6: True)
+eps= 85  (OS) = [0.01143700373 +/- 2.30e-12]  entry 0.01143  entry<=exact: True  rounded-down: True  increase with g(alpha_*): [1.442e-6 +/- 1.02e-10]
+eps= 86  (OS) = [0.02899885531 +/- 1.16e-13]  entry 0.02899  entry<=exact: True  rounded-down: True  increase with g(alpha_*): [1.442e-6 +/- 1.02e-10]
+eps= 88  (OS) = [0.06400489776 +/- 1.88e-12]  entry 0.06400  entry<=exact: True  rounded-down: True  increase with g(alpha_*): [1.442e-6 +/- 1.02e-10]
+eps= 90  (OS) = [0.09892566725 +/- 3.63e-12]  entry 0.09892  entry<=exact: True  rounded-down: True  increase with g(alpha_*): [1.442e-6 +/- 1.02e-10]
+(OS) at 84 deg (must be negative)                       [-0.00617856801205084 +/- 3.20e-18]
+Thm2(85)/(OS)(85) ('roughly doubles')                   [1.95320571586093 +/- 4.20e-15]
+
+== sign identity (i)-(OS) = (1-t^2) C/t^2 (t-1+1/C) / (2C) with t = tan(eps/2) ==
+84.5 True [0.011256497 +/- 1.53e-10]
+86 True [0.0097758292 +/- 3.04e-11]
+89 True [0.0032069770 +/- 2.71e-11]
+(sqrt(1+4C^2)-1)/(2C)                                   [0.905955563361005 +/- 2.98e-16]
+1-1/C                                                   [0.802148665492749 +/- 2.52e-16]
+
+== Remark A4 and the Axler remark ==
+g(0.69)                                                 [5.58677119636711 +/- 6.55e-16]
+2(a+1)G_a(s^2)+s^-2, a=0.69, s=0.84                     [5.61132898041512 +/- 4.98e-15]
+g(2)                                                    6.00000000000000
+g(alpha_*)+1                                            [6.05422633173228 +/- 3.70e-16]
+3(a+1) at a=0.786 (x=0 value of crude bound)            [5.35800000000000 +/- 3e-19]
+g(0.786)                                                [5.35076183367583 +/- 5.70e-16]

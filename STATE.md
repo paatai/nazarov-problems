@@ -1208,6 +1208,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper audit 1 (11:26 PT, bc-f45ad31f…): PASS WITH FIXES; all theorems and constants independently confirmed. Fixes: abstract — open range
   is every ε ≤ 83.69° (not just 'small sectors'); §7 — open for ε ≤ ε_C = 83.6968975…° (Thm 2 proves (83.6969°, 83.70°]); Table 1 caption 96.30° →
   96.31° (switch at 96.30300007°); §1.1 — MS99's '(1.1)' clashes with the paper's (1.1). OS88 and Axler not accessible. Awaiting audit 2.
+  Paper audit 2 (11:38 PT, bc-099f4ea6…): PASS WITH FIXES; Thm 1(b) re-certified independently (ball arithmetic), 19 scripts reproduce. Fixes:
+  §1.4 — Huang's unseen proof (Hu93) may contain the same sharp argument; abstract 'show no sign that δ(ε) vanishes' → 'do not decide whether δ(ε)
+  vanishes'; §7 open only for ε ≤ 83.6968975…°; Table 1 caption 96.31°. Revision 1 sent to the writer (bc-2cd11322…), merging both audits.
 
 ## Queue (checkpoint 08:30 PT)
 - Load average 22 on 8 cores at this checkpoint (paper audits re-running scripts at nice 0, plus niced constructor searches); new waves deferred
@@ -1232,8 +1235,19 @@ any statement a writer adds beyond the verified list gets its own blind check be
 
 ## Twenty-sixth wave (launched 2026-12-09 10:04 PT; ~3 h time box, ≤ 2 cores at nice 10, save within 20 min; all STILL OPEN)
 - ad-regular-zbar-kernel (N053, third pass): constructor C (bc-fe8d1b19…): self-similar sets with touching cells (OSC), else a non-self-similar class.
+  Constructor C done (11:38 PT; unaudited; 1543 lines, V8): Thm C — Theorems A and B extend to every OSC self-similar 1-set not in a line (touching
+  cells; any G; whole span); among OSC 1-sets T_K bounded iff E in a line; Thm C-GD (graph-directed SOSC); Thm D blow-up principle ⟹ Cor. D′/D‴
+  (Moran sets with a periodic point in the orbit closure; a.e. random Moran set); Thm E — T_K unbounded on every finitely-patterned uniformly SSC
+  Moran set (any pattern sequence; non-stationary Livšic + cone separation); Thm F — touching Moran sets (uniform OSC + SOSC + non-collinear limits);
+  T4/T4R integrals certified. Missing (L4): twist averaging for non-stationary sets. Blind statements C (R1–R6); hostile C and blind C launched.
 - rademacher-exponent (N080, fourth pass): constructor D (bc-9f1d01a7…): the distributional inequality with exponent 3 for all subsets, or a
   larger class / an obstruction / a lower-bound search.
+  Constructor D done (11:38 PT; unaudited): (DI₃) for all sets NOT proved. [proved] D2 — one-polynomial-side products: sections taking ≤ K values
+  (either variable) ⟹ exp(C L(L+log K)); threshold sets power 2; D11 — θ-sections depending on ≤ s varying signs (b = 0): 10(A/ν)^(2s+2); D12 — ≤ s arcs
+  per ω-section ⟹ product ν/2 × ν/(5s) (re-proves Cor. 9.2 elementarily); D13 — spectrum in a window/AP of length N, every E: exp(C log(12/ν) log(20AN/ν))
+  ⟹ a counterexample needs spectral spread ≥ exp(cL^(κ−1)); D3/D4 twisted products on windows; D5 log N necessary; D6 twisted fat Cantor sets have no
+  product subsets; D8 VC-dim-2 example without large products; D9 conditional on (†). [numerical] best sets log ratio ≈ log²(1/μ). Missing: worst-rotation
+  Turán lemma. Blind statements D (R1–R8); hostile D and blind D launched.
 - boundary-doubling-lipschitz (N099, third pass): constructor C (bc-f0d0d06e…): log-spiral vertices (Mellin–Floquet spectral gap), then C¹ in ℝ³.
 - heat-smoothing-real (N213, Mendel–Naor heat smoothing, real case): note-writer + constructor A (bc-54243146…): large-time regime via
   hypercontractivity, special classes (symmetric, few coordinates, d ≥ n − O(1)), numerics.

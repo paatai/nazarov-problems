@@ -1,0 +1,51 @@
+== sanity: B at a few points, against the crude bounds 2G(x) -+ (1-x)^alpha ==
+ x=0      B=1.0000000  2G(x)-(1-x)^a=1.0000000  2G(x)+(1-x)^a=3.0000000
+ x=0.3    B=[1.8422746 +/- 1.87e-8]  2G(x)-(1-x)^a=[1.3962592 +/- 2.64e-8]  2G(x)+(1-x)^a=[2.7280676 +/- 9.00e-9]
+ x=0.6    B=[2.1647137 +/- 1.54e-8]  2G(x)-(1-x)^a=[1.7924915 +/- 1.07e-8]  2G(x)+(1-x)^a=[2.4961766 +/- 3.88e-8]
+ x=0.9    B=[2.2995302 +/- 3.92e-8]  2G(x)-(1-x)^a=[2.2021731 +/- 4.85e-8]  2G(x)+(1-x)^a=[2.3470603 +/- 4.05e-8]
+ x=0.95   B=[2.3225658 +/- 3.54e-8]  2G(x)-(1-x)^a=[2.2766952 +/- 1.69e-9]  2G(x)+(1-x)^a=[2.3424392 +/- 4.73e-8]
+ x=0.99   B=[2.3509382 +/- 4.60e-8]  2G(x)-(1-x)^a=[2.3422586 +/- 4.23e-8]  2G(x)+(1-x)^a=[2.3527548 +/- 8.60e-9]
+ x=0.999  B=[2.3617331 +/- 1.17e-8]  2G(x)-(1-x)^a=[2.3595246 +/- 2.95e-9]  2G(x)+(1-x)^a=[2.3602850 +/- 1.83e-8]
+ x=0.9999  B=[2.3633118 +/- 4.54e-8]
+ x=0.99999 B=[2.3635075 +/- 2.00e-8]
+ B(1-) = sqrt(4 Gamma(beta-2)Gamma(2c-2)/(Gamma(beta/2)^2 Gamma(c)^2)) = [2.3635327 +/- 3.10e-8] > 2G(1) = [2.3617885 +/- 1.09e-8]: True  (so the tail lemma is needed near 1)
+
+== the paper's three certificates ==
+alpha=1.14 beta=3.1 x2=0.95: 2G(1)=[2.3617885 +/- 1.09e-8]  g(alpha)=[5.054227413 +/- 1.13e-10]
+   [0,x2]: adaptive cover of 133 balls, max upper end of B = [2.3616613 +/- 2.23e-8] < 2G(1)
+   [0,x2]: uniform cover of 4000 balls, max upper end of B = [2.3351876 +/- 4.56e-8]  (< 2G(1): True)
+   tail: (1-x2)^(alpha-1) = [0.65743951 +/- 5.69e-10], alpha*(...) = [0.74948104 +/- 2.05e-9], 2G'(x2) = [0.79590473 +/- 3.32e-9]; (P) True  (A) True  alpha>=1: True
+   => certificate HOLDS: C_0 <= g(alpha) = [5.05422741311 +/- 2.06e-12]
+alpha=1 beta=2.9 x2=0.95: 2G(1)=[2.5464791 +/- 1.06e-8]  g(alpha)=[5.092958179 +/- 5.94e-11]
+   [0,x2]: adaptive cover of 87 balls, max upper end of B = [2.5463759 +/- 3.71e-8] < 2G(1)
+   [0,x2]: uniform cover of 4000 balls, max upper end of B = [2.4873459 +/- 3.50e-8]  (< 2G(1): True)
+   tail: (1-x2)^(alpha-1) = 1.0000000, alpha*(...) = 1.0000000, 2G'(x2) = [1.3159959 +/- 2.38e-8]; (P) True  (A) True  alpha>=1: True
+   => certificate HOLDS: C_0 <= g(alpha) = [5.09295817894 +/- 6.51e-13]
+alpha=1.140780061 beta=3.1 x2=0.95: 2G(1)=[2.3609274 +/- 1.33e-8]  g(alpha)=[5.054226332 +/- 2.68e-10]
+   [0,x2]: adaptive cover of 135 balls, max upper end of B = [2.3600575 +/- 5.83e-10] < 2G(1)
+   tail: (1-x2)^(alpha-1) = [0.65590496 +/- 4.18e-9], alpha*(...) = [0.74824331 +/- 4.96e-9], 2G'(x2) = [0.79360890 +/- 4.65e-9]; (P) True  (A) True  alpha>=1: True
+   => certificate HOLDS: C_0 <= g(alpha) = [5.05422633173 +/- 2.28e-12]
+
+== robustness (other beta, x2) ==
+alpha=1.14 beta=3.0 x2=0.95: 2G(1)=[2.3617885 +/- 1.09e-8]  g(alpha)=[5.054227413 +/- 1.13e-10]
+   [0,x2]: adaptive cover of 154 balls, max upper end of B = [2.3617305 +/- 2.08e-8] < 2G(1)
+   tail: (1-x2)^(alpha-1) = [0.65743951 +/- 5.69e-10], alpha*(...) = [0.74948104 +/- 2.05e-9], 2G'(x2) = [0.79590473 +/- 3.32e-9]; (P) True  (A) True  alpha>=1: True
+   => certificate HOLDS: C_0 <= g(alpha) = [5.05422741311 +/- 2.06e-12]
+alpha=1.14 beta=3.2 x2=0.95: 2G(1)=[2.3617885 +/- 1.09e-8]  g(alpha)=[5.054227413 +/- 1.13e-10]
+   [0,x2]: adaptive cover of 149 balls, max upper end of B = [2.3613229 +/- 4.36e-9] < 2G(1)
+   tail: (1-x2)^(alpha-1) = [0.65743951 +/- 5.69e-10], alpha*(...) = [0.74948104 +/- 2.05e-9], 2G'(x2) = [0.79590473 +/- 3.32e-9]; (P) True  (A) True  alpha>=1: True
+   => certificate HOLDS: C_0 <= g(alpha) = [5.05422741311 +/- 2.06e-12]
+alpha=1.14 beta=3.1 x2=0.9: 2G(1)=[2.3617885 +/- 1.09e-8]  g(alpha)=[5.054227413 +/- 1.13e-10]
+   [0,x2]: adaptive cover of 80 balls, max upper end of B = [2.3604385 +/- 1.29e-8] < 2G(1)
+   tail: (1-x2)^(alpha-1) = [0.72443596 +/- 7.51e-11], alpha*(...) = [0.82585699 +/- 4.49e-9], 2G'(x2) = [0.62336757 +/- 3.57e-9]; (P) False  (A) False  alpha>=1: True
+   => certificate FAILS: C_0 <= g(alpha) = [5.05422741311 +/- 2.06e-12]
+alpha=1.14 beta=3.1 x2=0.97: 2G(1)=[2.3617885 +/- 1.09e-8]  g(alpha)=[5.054227413 +/- 1.13e-10]
+   [0,x2]: adaptive cover of 195 balls, max upper end of B = [2.3617508 +/- 2.04e-8] < 2G(1)
+   tail: (1-x2)^(alpha-1) = [0.61206420 +/- 3.44e-9], alpha*(...) = [0.69775318 +/- 4.09e-9], 2G'(x2) = [0.92660312 +/- 4.98e-9]; (P) True  (A) True  alpha>=1: True
+   => certificate HOLDS: C_0 <= g(alpha) = [5.05422741311 +/- 2.06e-12]
+alpha=1.14 beta=2.6 x2=0.95: 2G(1)=[2.3617885 +/- 1.09e-8]  g(alpha)=[5.054227413 +/- 1.13e-10]
+   [0,x2]: FAILED near x=[0.950000 +/- 9.1e-10]
+   tail: (1-x2)^(alpha-1) = [0.65743951 +/- 5.69e-10], alpha*(...) = [0.74948104 +/- 2.05e-9], 2G'(x2) = [0.79590473 +/- 3.32e-9]; (P) True  (A) True  alpha>=1: True
+   => certificate FAILS: C_0 <= g(alpha) = [5.05422741311 +/- 2.06e-12]
+
+summary: C_0 <= g(1.14) < 5.0543: True ; C_0 <= 16/pi: True ; C_0 <= g(alpha_*) < 5.0542264: True

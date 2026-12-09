@@ -1,0 +1,13 @@
+C00 witness deg 16: ||p||/||Re p|| = 2.1457728   (r-panels 40x10, N=2048)
+C00 witness deg 16: ||p||/||Re p|| = 2.1457727   (r-panels 80x10, N=4096)
+sector_min_eps30_hi.json deg 96 eps 30: ratio = 0.034272  claimed 0.0343 (n=96)  stored 0.034248  (r-panels 40x10, N=8192)
+sector_min_eps30_hi.json deg 96 eps 30: ratio = 0.034271  claimed 0.0343 (n=96)  stored 0.034248  (r-panels 80x10, N=16384)
+sector_min_eps45_hi2.json deg 128 eps 45: ratio = 0.077266  claimed 0.0774 (n=128)  stored 0.077309  (r-panels 40x10, N=8192)
+sector_min_eps45_hi2.json deg 128 eps 45: ratio = 0.077310  claimed 0.0774 (n=128)  stored 0.077309  (r-panels 80x10, N=16384)
+sector_min_eps60.json deg 32 eps 60: ratio = 0.168988  claimed 0.1690 (n=32)  stored 0.168934  (r-panels 40x10, N=8192)
+sector_min_eps60.json deg 32 eps 60: ratio = 0.169007  claimed 0.1690 (n=32)  stored 0.168934  (r-panels 80x10, N=16384)
+sector_min_eps90.json deg 24 eps 90: ratio = 0.384316  claimed 0.3843 table / 0.385 text (n=24)  stored 0.384185  (r-panels 40x10, N=8192)
+sector_min_eps90.json deg 24 eps 90: ratio = 0.384297  claimed 0.3843 table / 0.385 text (n=24)  stored 0.384185  (r-panels 80x10, N=16384)
+real_min_eps45 deg 32: ratio = 0.091859 claimed 0.0921 (running min n<=32)  real coeffs: True
+halfplane_eps45 deg 21: ratio = 0.178872 claimed <= 0.1789  stored 0.178737
+halfplane_eps45 deg 21: ratio = 0.178882 claimed <= 0.1789  stored 0.178737

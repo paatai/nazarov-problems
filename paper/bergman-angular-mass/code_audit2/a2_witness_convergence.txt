@@ -1,0 +1,10 @@
+sector_min_eps60.json deg 32: r-panels 80x10, N=16384: ratio = 0.1690066
+sector_min_eps60.json deg 32: r-panels 160x10, N=16384: ratio = 0.1689884
+sector_min_eps60.json deg 32: r-panels 320x10, N=16384: ratio = 0.1689913
+sector_min_eps60.json deg 32: r-panels 640x10, N=16384: ratio = 0.1689889
+sector_min_eps60.json deg 32: r-panels 640x10, N=32768: ratio = 0.1689889
+sector_min_eps90.json deg 24: r-panels 80x10, N=16384: ratio = 0.3842968
+sector_min_eps90.json deg 24: r-panels 160x10, N=16384: ratio = 0.3842810
+sector_min_eps90.json deg 24: r-panels 320x10, N=16384: ratio = 0.3842820
+sector_min_eps90.json deg 24: r-panels 640x10, N=16384: ratio = 0.3842859
+sector_min_eps90.json deg 24: r-panels 640x10, N=32768: ratio = 0.3842859

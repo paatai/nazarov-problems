@@ -1,0 +1,17 @@
+R=512; columns: N | e (mu=2^-e) | best product log ratio (s) | best log ratio | winning start | Kth Kom | #terms with |a_k|>1e-3
+N= 4 | e=4 |   5.08 (s=2) |  11.09 | basin hop     |    5     5 | 4
+N= 6 | e=4 |   5.08 (s=2) |  11.10 | basin hop     |    5     5 | 4
+N= 8 | e=4 |   5.08 (s=2) |  11.10 | basin hop     |    5     5 | 4
+N=10 | e=4 |   5.08 (s=2) |  11.10 | basin hop     |    5     5 | 4
+N=12 | e=4 |   5.08 (s=2) |  11.10 | basin hop     |    5     5 | 4
+N= 4 | e=6 |  12.30 (s=4) |  20.70 | 3-fold zero   |    3     3 | 4
+N= 6 | e=6 |  12.30 (s=4) |  21.01 | 4-fold zero   |    3     3 | 5
+N= 8 | e=6 |  12.30 (s=4) |  21.01 | 4-fold zero   |    3     3 | 5
+N=10 | e=6 |  12.30 (s=4) |  21.01 | 4-fold zero   |    3     3 | 5
+N=12 | e=6 |  12.30 (s=4) |  21.01 | basin hop     |    3     3 | 5
+N= 4 | e=8 |  22.08 (s=4) |  30.40 | random f      |    3     3 | 4
+N= 6 | e=8 |  22.39 (s=5) |  33.87 | basin hop     |    3     3 | 6
+N= 8 | e=8 |  22.39 (s=5) |  33.87 | 5-fold zero   |    3     3 | 6
+N=10 | e=8 |  22.39 (s=5) |  33.87 | 5-fold zero   |    3     3 | 6
+N=12 | e=8 |  22.39 (s=5) |  33.87 | basin hop     |    3     3 | 6
+EXIT 0

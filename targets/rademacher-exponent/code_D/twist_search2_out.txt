@@ -1,0 +1,52 @@
+=== (D) X = Omega: best twisted ratio vs N (one-free-zero prediction log(6/(pi^2 g^3))) ===
+g=1/16 N= 2: log ratio twisted =   7.82   prediction   7.82   untwisted  2.77
+g=1/16 N= 3: log ratio twisted =   7.82   prediction   7.82   untwisted  2.77
+g=1/16 N= 4: log ratio twisted =   7.82   prediction   7.82   untwisted  2.77
+g=1/16 N= 6: log ratio twisted =   7.82   prediction   7.82   untwisted  2.77
+g=1/16 N= 8: log ratio twisted =   7.82   prediction   7.82   untwisted  2.77
+g=1/16 N=10: log ratio twisted =   7.82   prediction   7.82   untwisted  2.77
+g=1/16 N=12: log ratio twisted =   7.82   prediction   7.82   untwisted  2.77
+g=1/64 N= 2: log ratio twisted =  11.98   prediction  11.98   untwisted  4.16
+g=1/64 N= 3: log ratio twisted =  11.98   prediction  11.98   untwisted  4.16
+g=1/64 N= 4: log ratio twisted =  11.98   prediction  11.98   untwisted  4.16
+g=1/64 N= 6: log ratio twisted =  11.97   prediction  11.98   untwisted  4.16
+g=1/64 N= 8: log ratio twisted =  11.97   prediction  11.98   untwisted  4.16
+g=1/64 N=10: log ratio twisted =  11.97   prediction  11.98   untwisted  4.16
+g=1/64 N=12: log ratio twisted =  11.97   prediction  11.98   untwisted  4.16
+
+=== (D') atoms X = {xi_0..xi_{s-1} = 1}, S = {0..N-1}: structured starts ===
+g=1/ 4 s=2 N= 3: untwisted   5.08  best twisted   5.08
+g=1/ 4 s=2 N= 4: untwisted   5.08  best twisted   5.08
+g=1/ 4 s=2 N= 6: untwisted   5.08  best twisted   5.08
+g=1/ 4 s=2 N=10: untwisted   5.08  best twisted   5.08
+g=1/ 4 s=3 N= 4: untwisted   8.60  best twisted   8.60
+g=1/ 4 s=3 N= 5: untwisted   8.60  best twisted   8.60
+g=1/ 4 s=3 N= 7: untwisted   8.60  best twisted   8.60
+g=1/ 4 s=3 N=10: untwisted   8.60  best twisted   8.60
+g=1/ 4 s=4 N= 5: untwisted  12.30  best twisted  12.30
+g=1/ 4 s=4 N= 6: untwisted  12.30  best twisted  12.30
+g=1/ 4 s=4 N= 8: untwisted  12.30  best twisted  12.30
+g=1/ 4 s=4 N=10: untwisted  12.30  best twisted  12.30
+g=1/16 s=2 N= 3: untwisted   9.21  best twisted   9.21
+g=1/16 s=2 N= 4: untwisted   9.21  best twisted   9.21
+g=1/16 s=2 N= 6: untwisted   9.21  best twisted   9.21
+g=1/16 s=2 N=10: untwisted   9.21  best twisted   9.21
+g=1/16 s=3 N= 4: untwisted  15.57  best twisted  15.57
+g=1/16 s=3 N= 5: untwisted  15.57  best twisted  15.57
+g=1/16 s=3 N= 7: untwisted  15.57  best twisted  15.57
+g=1/16 s=3 N=10: untwisted  15.57  best twisted  15.57
+g=1/16 s=4 N= 5: untwisted  22.08  best twisted  22.08
+g=1/16 s=4 N= 6: untwisted  22.08  best twisted  22.08
+g=1/16 s=4 N= 8: untwisted  22.08  best twisted  22.08
+g=1/16 s=4 N=10: untwisted  22.08  best twisted  22.08
+
+=== (E) window dimension: max #eig(M) < 1/2 found, X = Omega, S = {0..N-1} ===
+N= 2: best counts for target d=1..4: [1]   (log N = 0.69)
+N= 3: best counts for target d=1..4: [2, 2]   (log N = 1.10)
+N= 4: best counts for target d=1..4: [2, 2, 2]   (log N = 1.39)
+N= 5: best counts for target d=1..4: [2, 2, 3, 3]   (log N = 1.61)
+N= 6: best counts for target d=1..4: [2, 2, 3, 3]   (log N = 1.79)
+N= 7: best counts for target d=1..4: [2, 2, 3, 4]   (log N = 1.95)
+N= 8: best counts for target d=1..4: [1, 2, 3, 4]   (log N = 2.08)
+N= 9: best counts for target d=1..4: [1, 2, 3, 4]   (log N = 2.20)
+N=10: best counts for target d=1..4: [1, 2, 3, 4]   (log N = 2.30)

@@ -1,0 +1,29 @@
+== M(eps) by LP (0.05 deg atoms and directions), compare Table 2 ==
+eps= 20: LP 0.63662  exact-min of LP measure 0.63662  Table 2 2/pi=0.63662  upper bound 2c/(1+c) = 0.96891
+eps= 30: LP 0.63662  exact-min of LP measure 0.63662  Table 2 2/pi=0.63662  upper bound 2c/(1+c) = 0.92820
+eps= 40: LP 0.63492  exact-min of LP measure 0.63492  Table 2 0.6349  upper bound 2c/(1+c) = 0.86753
+eps= 50: LP 0.62037  exact-min of LP measure 0.62037  Table 2 0.6204  upper bound 2c/(1+c) = 0.78256
+eps= 60: LP 0.57735  exact-min of LP measure 0.57735  Table 2 0.5774  upper bound 2c/(1+c) = 0.66667
+eps= 70: LP 0.47897  exact-min of LP measure 0.47897  Table 2 0.479  upper bound 2c/(1+c) = 0.50971
+eps= 75: LP 0.39720  exact-min of LP measure 0.39720  Table 2 0.3972  upper bound 2c/(1+c) = 0.41121
+eps= 80: LP 0.29142  exact-min of LP measure 0.29142  Table 2 0.2914  upper bound 2c/(1+c) = 0.29591
+eps= 84: LP 0.18824  exact-min of LP measure 0.18824  Table 2 0.1882  upper bound 2c/(1+c) = 0.18927
+
+== threshold claims (numerical in the paper) ==
+eps=70.7 deg: LP value 0.468901 (2 atom pairs), float exact-min 0.468901; rigorous: |balance residual| <= [1.07e-17 +/- 4.06e-20], min_beta >= [0.46890105 +/- 6.97e-10] vs 1/C = [0.46838407 +/- 4.95e-9] -> M(eps) >= 1/C certified: True
+eps=83.65 deg: LP value 0.197952 (2 atom pairs), float exact-min 0.197952; rigorous: |balance residual| <= [1.52e-16 +/- 4.69e-19], min_beta >= [0.19795235 +/- 4.42e-9] vs 1/C = [0.19785133 +/- 4.51e-9] -> M(eps) >= 1/C certified: True
+check that the cap is below 1/C just above the Theorem 2 threshold (float LP):
+  eps=83.7: LP 0.196572 vs 1/5.0543 = 0.197851
+  eps=83.75: LP 0.195190 vs 1/5.0543 = 0.197851
+
+== Remark 3.1: four-atom measure (ball arithmetic) ==
+ eps=84: m1=[0.0052907901 +/- 2.28e-11] side=[0.44789177 +/- 1.32e-9]>=0:True balance=[+/- 3.79e-38] int|cos|=[0.1978513345 +/- 7.26e-12] vs 1/C=[0.1978513345 +/- 7.26e-12]
+ eps=85: m1=[0.022338821 +/- 5.33e-11] side=[0.43936776 +/- 4.16e-9]>=0:True balance=[+/- 3.71e-38] int|cos|=[0.1978513345 +/- 7.26e-12] vs 1/C=[0.1978513345 +/- 7.26e-12]
+ eps=88: m1=[0.069918756 +/- 5.86e-11] side=[0.41557779 +/- 1.60e-9]>=0:True balance=[+/- 3.49e-38] int|cos|=[0.1978513345 +/- 7.26e-12] vs 1/C=[0.1978513345 +/- 7.26e-12]
+
+== Prop. 4(b) measure: density 1/pi on three arcs (ball arithmetic, closed forms) ==
+ mass [1.000000000 +/- 3e-15]  int cos [+/- 4.80e-38]  int sin [+/- 4.55e-38]
+ beta=0.0: int |cos(phi+beta)| dnu = 0.63661977 (2/pi = 0.63661977)
+ beta=0.3: int |cos(phi+beta)| dnu = 0.63661977 (2/pi = 0.63661977)
+ beta=1.0: int |cos(phi+beta)| dnu = 0.63661977 (2/pi = 0.63661977)
+ beta=2.0: int |cos(phi+beta)| dnu = 0.63661977 (2/pi = 0.63661977)

@@ -1,0 +1,16 @@
+(1) Proposition D12(b): max_j P(X_j) / (nu/2), should be >= 1
+    trial   0 s=1 nu=0.0108 K=  371 max_j P(X_j)=0.0750 nu/2=0.0054 ratio=13.879
+    trial   1 s=4 nu=0.0158 K= 1011 max_j P(X_j)=0.1000 nu/2=0.0079 ratio=12.632
+    trial   2 s=7 nu=0.1777 K=  158 max_j P(X_j)=0.2750 nu/2=0.0888 ratio=3.095
+    trial   3 s=5 nu=0.0591 K=  339 max_j P(X_j)=0.1750 nu/2=0.0296 ratio=5.918
+    trial   4 s=4 nu=0.0190 K=  843 max_j P(X_j)=0.0750 nu/2=0.0095 ratio=7.901
+    trial   5 s=3 nu=0.0724 K=  166 max_j P(X_j)=0.1250 nu/2=0.0362 ratio=3.453
+    trial   6 s=8 nu=0.0800 K=  401 max_j P(X_j)=0.2000 nu/2=0.0400 ratio=5.000
+    trial   7 s=5 nu=0.0233 K=  858 max_j P(X_j)=0.1250 nu/2=0.0117 ratio=10.724
+    trial   8 s=1 nu=0.0387 K=  104 max_j P(X_j)=0.0750 nu/2=0.0194 ratio=3.872
+    trial   9 s=8 nu=0.1009 K=  318 max_j P(X_j)=0.2000 nu/2=0.0505 ratio=3.963
+    trial  10 s=1 nu=0.0050 K=  806 max_j P(X_j)=0.0500 nu/2=0.0025 ratio=20.146
+    trial  11 s=7 nu=0.0442 K=  633 max_j P(X_j)=0.1250 nu/2=0.0221 ratio=5.650
+    worst ratio over all trials: 2.706
+(2) Theorem D13: max over trials of (#arcs of {|f|<t}) - 2N, should be <= 0
+    worst excess: -3
