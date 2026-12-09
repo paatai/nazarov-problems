@@ -62,3 +62,15 @@ Three pdflatex passes (stable after the third): no errors, no warnings, no undef
 underfull boxes; 15 pages. PDF Title is the paper title, PDF Author "Curated by Paata Ivanisvili", Creator and Producer empty
 (`pdfinfo`). Auxiliary files removed. The author line and the acknowledgment line are unchanged. The only occurrence of a company
 or product name in the directory outside the auditors' files is the acknowledgment line of `main.tex`.
+
+## Version 2, revision 1 (2026-12-09 01:41 PT, coordinator)
+Applied with the auditors' exact texts (`AUDIT_paper_1_v2.md`, `AUDIT_paper_2_v2.md`):
+- Audit 1 R1: Proposition 8.8, ρ_j taking values in [a, a+κ] with a density bounded by D.
+- Audit 1 R2: Remark 8.9, what the proof uses (ρ_j ∈ [a, a+κ]; non-concentration for (H); densities for linear independence).
+- Audit 1 R3 = audit 2 R2: §1.3, ", when k_1 > 4W".
+- Audit 1 R4 = audit 2 R1: after Proposition 8.13, the a.e. limit only when bounded in L² (audit 1's wording).
+- Audit 1 R5: §1.5, Bugeaud's Cor. 2.6, due to Pisot, Vijayaraghavan and Rédei for λ = 1.
+- Audit 2 R3: abstract and §1.3, F_0 nonzero.
+- Audit 2 R4: abstract and §9, the spectra of the fibres lie in the sets K(α) (Proposition 8.12 is about K(α)).
+No other change. Clean build, 22 pp.
+

@@ -920,6 +920,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper v2 audit 2 (01:40 PT; AUDIT_paper_2_v2.md): PASS WITH FIXES, 4 wording fixes (R1 after Prop 8.13: a.e. limit needs sup_J‖F_J‖₂ < ∞; R2 §1.3
   random ratios need k₁ > 4W; R3 abstract/§1.3 F₀ nonzero; R4 abstract/§9: Prop 8.12 is about the sets K(α) containing the fibre spectra); §8 proofs
   correct; scripts reproduce; clean 22-page build.
+  Paper v2 audit 1: PASS WITH FIXES (R1 Prop 8.8 values in [a,a+κ]; R2 Remark 8.9; R3 k₁ > 4W; R4 L² bound; R5 Bugeaud credit for λ = 1).
+  Revision 1 by the coordinator (01:41 PT; md5 a914b028… / c2b26821…; 22 pp.); confirmations launched.
 
   N178 constructor B done (01:23 PT; unaudited): **Problem prob:kernel PROVED** — e^(H(0)) q_u(r_1,r_1) ≤ 16 + 4√2 u^(−1/2) for all u, γ > 0 (one-
   dimensional resistance argument); Theorem P: plateau sup ≤ 320 + 34γ^(1/4) for radial data, t ≥ 1; Corollary LB: exact order γ^(1/4); boundary layer
