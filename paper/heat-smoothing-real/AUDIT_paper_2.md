@@ -201,3 +201,94 @@ so the blind reconstruction did not treat it. It is also not in the STATUS "both
 | `mass_quantiles_check.py/.txt` | Table 1, last column |
 | `numerics_crosscheck.py/.txt` | the §8 figures |
 | `crossref_bib_check.py/.txt` | the bibliography check |
+
+## Confirmation round (revision 1)
+
+Object: commit 5adb6c41, with `main.tex` md5 `4309da2201f54557b8a723c7a3421dbd` and `main.pdf` md5
+`23337c18be0017a456bccc5ff2af17f8` (working tree). Both md5s were verified. I compared against version 1 with a word diff of `main.tex` (f17f324b → 5adb6c41, 35 lines changed) and read the
+revision notes in `STATUS.md`. I still have not read `AUDIT_paper_1.md` or `code_audit1/`. I judged audit 1's fixes from the diff alone and
+recomputed them independently. No git writes; `main.tex` not edited.
+
+### Verdict: **PASS**
+
+All four of my required fixes are applied, and the legend matches the marks. Audit 1's fixes introduce no new error. The rebuild is
+clean, and the formalities hold. No fix remains.
+
+### 1. The required fixes of my report
+
+Each new text occurs exactly once, and each old text is gone.
+
+- **R1.** The text now reads `\cite[Theorem~1.2]{HMO17} settled $d=1$`. The bibliography entry adds "no. 7, 4843–4863" and "(Numbering of the arXiv version.)".
+- **R2.** The writer merged both audits' wordings: "Eskenazis and Ivanisvili [EI20, Theorem 11] proved, for every \(p>1\) and complex \(f\in\mathcal T^n_d\), the bound with constant one (1.1), where for \(p\in(\frac32,2)\cup(2,3)\) the proof uses the complex hypercontractivity theorem of Ivanisvili and Nazarov [IN22] (the first arXiv version of [EI20] excluded these \(p\); [IN22, Corollary 1.1] is the weaker form quoted above)." I checked each part against the sources:
+  - The current arXiv EI20 Theorem 11 (`thm:smoothingR`) is (1.1) for every \(p\in(1,\infty)\). Its proof uses the theorem "[Weissler, Ivanisvili–Nazarov]", in which IN19 supplies the range \((\frac32,2)\cup(2,3)\).
+  - The EI20 arXiv **v1** source (Feb 2019, fetched to `/tmp/a2refs/1902.02406v1`) states the same theorem only for \(p\in(1,\infty)\setminus\big((\frac32,2)\cup(2,3)\big)\). So the historical parenthetical is accurate.
+  - [IN22, Cor. 1.1] is the \(c_1e^{-c_2d\min\{t,t^{\beta_p}\}}\) bound.
+  
+  The merged sentence is correct, and it says more than my proposed wording did.
+- **R3.** ‡ now follows both "for all \(f\in\mathcal T^n_d\)" (the min-comparison) and "with equality for \(w_S\)" (\(B_p(1)=1\)).
+- **R4.** The text now reads `\begin{proposition}\auditonly\label{prop:large}`.
+- **Legend.** It is consistent with the marks. Enumerating every `\auditonly`, `\blindonly` and `\newinpaper` in `main.tex` gives:
+  - † on Proposition G, Remark 3.3, Remark 4.1, Proposition 5.1(ii), Proposition 7.1, and \(\beta_p\le K_p\);
+  - ∗ on Proposition 5.1(iii);
+  - ‡ on the six-digit bounds (§1.3 and the Table 1 caption), the crossover (Remark 3.1), the proof of \(\varphi_p>\omega_p\) and the closed form of \(\kappa_p\) (Remark 3.2), the dyadic-embedding sentence (Remark 4.1), the min-comparison and \(B_p(1)=1\) (§5), the Krawtchouk check (§8), and the two code entries (§10).
+  
+  This is exactly STATUS note 4 and its item table. The new ‡ clause, "each was checked in, or taken from, the audits of this paper", is now true for every ‡ item. In this round I also reran `code/check_int_krawtchouk.py`, which reproduces its stored output (0 mismatches against the explicit sum for \(n\le60\); 0 orthogonality failures for \(n\in\{50,200\}\), \(m,l<40\)), and `code/table1_quantiles.py` (below). "Unmarked … both verification passes; the standard facts of §2 are not marked" is my O6, as written.
+- **My optional items.**
+  - O1, O3, O4 and O6 were applied as written. The O2 bibliography data match `crossref_bib_check.txt`.
+  - O5 is superseded by audit 1's Table 1 fix, whose convention is precise (see §2 below).
+  - O8 was partly applied. No underfull lines remain; the 1.15pt overfull vbox on the title page remains, which is cosmetic.
+  - The skipped "S8" is audit 1's item, not mine; my report has no S8. Leaving `code/exact_p6_check.py` byte-identical is reasonable. Exact division in its Krawtchouk recurrence is already confirmed by the exact-division assertions of `indep_check_p6.py` in all seven cells, and by `check_int_krawtchouk.py`.
+
+### 2. Audit 1's fixes: no new error
+
+- **Remark 3.1, crossover** (`crossover_rev1_check.py/.txt`, 40 digits).
+  - The identity \(\kappa_p/\kappa_p'=2\ln2\cos(\omega_p/2)\) holds; the residual is \(10^{-40}\).
+  - \(\omega^*=2\arccos\frac1{2\ln2}=1.5301006042\ldots\), \(p_+=\pi/\omega^*=2.0531935252\ldots\), and \(p_-=p_+'=1.9494931141\ldots\).
+  - Root-finding on \(\kappa_p-\kappa_p'\) gives the same two roots, and there are exactly two sign changes on \(p\in(1,21)\).
+  - \(\kappa_2=0.346574\), \(\kappa_2'=0.353553\), \(\kappa_6=0.173287\), \(\kappa_6'=0.129410\), and \(\min_pC_p'=e\).
+  
+  So the following statements are correct: the rate \(\kappa_p\) is larger exactly for \(p<1.94949\ldots\) and \(p>2.05319\ldots\); the rates are equal at those two values; between them the contour rate is larger; and the constant 2 is smaller than \(C_p'\ge e\). "Neither bound implies the other" is also right. Between the two crossover points, \(2<C_p'\) makes Theorem A's bound better at small \(t\), and \(\kappa_p'>\kappa_p\) makes the contour bound better at large \(t\).
+- **Remark 3.2, proof of \(\varphi_p>\omega_p\).**
+  - For \(p>2\), \(1+u^2=\frac{p^2}{4(p-1)}\) with \(u=\frac{p-2}{2\sqrt{p-1}}\), so \(\cos\varphi_p=\frac{u}{\sqrt{1+u^2}}=1-\frac2p\). Also \(\omega_p=\frac\pi p\).
+  - The angle inequality reduces to \(\sin^2\frac{\pi x}2<x\) for \(x=\frac1p\in(0,\frac12)\). This holds because \(f(x)=\sin^2\frac{\pi x}2-x\) has \(f''=\frac{\pi^2}2\cos\pi x\ge0\) on \([0,\frac12]\) and \(f(0)=f(\frac12)=0\).
+  - Both angles are invariant under \(p\mapsto p'\).
+  
+  All of this was checked numerically to \(10^{-40}\).
+- **Remark 4.1** (δ independent of \(n\)). Sending \(f\) to \(\sum_xf(x)1_{I_x}\), with dyadic intervals \(I_x\) of length \(2^{-n}\), is an isometry of \(L^p(\Omega_n;X)\) into \(L^p([0,1];X)\). A modulus of convexity of a space is one for each of its subspaces. The hypothesis is now stated for \(L^p([0,1];X)\). Correct.
+- **Table 1, last column, and caption.**
+  - I reran `code/table1_quantiles.py` single-threaded at `nice -n 10`. The output (`rev1_rerun_table1_quantiles.txt`) is identical to `code/table1_quantiles.txt` apart from timings.
+  - My independent exact recomputation (`table1_rev1_check.py/.txt`) uses the same deterministic candidates. It converts the dyadic \(F_0\) to integers exactly, with a signed-mantissa self-test, and computes the masses \(\binom nj A_j^6\), the cumulative sums and the quantile comparisons in integer arithmetic.
+  - The 5%/95% quantiles on \(j<n/2\) are 5–10, 13–21, 32–42, 71–84, 152–169, 52–62 and 154–169, as in all seven rows.
+  - The low-side shares are 0.50050, 0.49980, 0.49519, 0.50032, 0.49324, 0.50140 and 0.49725. These lie inside the caption's "between 0.493 and 0.502".
+  - The header "mass at \(j\approx\)" and the caption ("5% and 95% quantiles of the \(L^6\) mass \(\binom nj F_0(j)^6\) restricted to \(j<n/2\)") describe exactly what is tabulated.
+  - The new column is ‡ through its §10 code entry, not in the table itself. No action is needed.
+- **§9.** The medians of the low-side mass at \(d=0.32n\) are \(0.0700n\), \(0.0850n\), \(0.0925n\), \(0.0975n\) and \(0.1013n\) for \(n=100,\ldots,1600\), so "from \(0.07n\) to \(0.10n\)" is right. Restricting the "near \(0.1n\)" sentence to \(p=6\), \(d=0.32n\) is also right.
+- **Smaller changes.** None of these introduces an error.
+  - §7: "by (1.1) and the trivial bound for \(t\lesssim\frac1d\) the whole difficulty is the window \(\frac1d\ll t\ll1\)" is correct, since (1.1) gives a linear rate on every half-line \(t\ge\tau_0\).
+  - The §1.2 parenthetical on Lemma 2.4 (real and complex \(X\)) is correct.
+  - The renamings \(\psi\) and \(\xi\) in Remark 3.1 leave no stale \(\phi\) there. The remaining \(\phi\) are local functions in Lemma 2.2 and Proposition 7.2, unchanged since version 1.
+  - The bibliography completions match Crossref.
+
+### 3. Rebuild and formalities
+
+- **Rebuild.** Scratch copy `/tmp/a2rev1build` (`main.tex` md5 `4309da22…`), four pdflatex passes:
+  - every pass exited 0;
+  - no LaTeX or package warnings, and no undefined or multiply defined references;
+  - no overfull or underfull `\hbox`; one overfull `\vbox` of 1.15pt on the title page, which is cosmetic and unchanged;
+  - 12 pages; `pdfinfo` gives Author "Curated by Paata Ivanisvili", with Creator and Producer empty;
+  - the `pdftotext` output is identical to the shipped `main.pdf`, and there is no "??".
+- **Formalities.**
+  - The author line is `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, and `pdfauthor` matches.
+  - The acknowledgment "This work was done with Grok Bot and Cursor agents." occurs exactly once.
+  - A case-insensitive search for company and product names finds only "an AI assistant" and "an AI assistant" in that line, both in the source and in the PDF text. The new code files contain none.
+
+Note for `STATUS.md`, not the paper: the md5 recorded there for `AUDIT_paper_2.md` (`87ee35f8…`) predates this appended section.
+
+Files added in `code_audit2/` this round:
+
+| file | what it does |
+|---|---|
+| `crossover_rev1_check.py/.txt` | the crossover and angle checks |
+| `table1_rev1_check.py/.txt` | the exact Table 1 check |
+| `rev1_rerun_table1_quantiles.txt`, `rev1_rerun_check_int_krawtchouk.txt` | the reruns |
+| `run_rev1.sh`, `run_rev1b.sh`, `rev1.done`, `rev1b.done` | the run scripts and their completion markers |

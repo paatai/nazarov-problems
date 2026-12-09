@@ -1,6 +1,8 @@
 # STATUS — paper/heat-smoothing-real
 
-Status: **Version 1, revision 1** (2026-12-09). Both paper audits (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`, committed in
+Status: **FINAL (version 1; 2026-12-09 13:18 PT). Version 1, revision 1 passed both paper audits: audit 1 (`AUDIT_paper_1.md`) PASS WITH FIXES → confirmation PASS; audit 2 (`AUDIT_paper_2.md`) PASS WITH FIXES → confirmation PASS (sections "Confirmation round (revision 1)").** Paper 92.
+
+Earlier status: **Version 1, revision 1** (2026-12-09). Both paper audits (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`, committed in
 766b7067) returned PASS WITH FIXES. Every required fix of both audits is applied (fix table below). `main.tex` md5
 `4309da2201f54557b8a723c7a3421dbd`, `main.pdf` md5 `23337c18be0017a456bccc5ff2af17f8`, **12 pp.** Version 1 as audited:
 `main.tex` `bda048eb512a15b5e18fb8c919a0be66`, `main.pdf` `bdb9bd7a570f423acd84c8682859f123`. Not committed: the writer ran no

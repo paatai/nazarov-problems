@@ -1,0 +1,11 @@
+omega* = 2 arccos(1/(2 ln2)) = 1.53010060424079
+p_+ = pi/omega* = 2.0531935252379   p_- = p_+' = 1.94949311407333   1 - pi/omega* * ... check pm via omega: 0.0
+roots of kappa_p - kappa'_p: 1.94949311407333 2.0531935252379
+identity kappa/kappa' = 2 ln2 cos(omega/2) at p=1.3, 3, 7: ['0.0', '-2.3e-41', '-2.3e-41']
+sign changes of kappa - kappa' on p in (1, 21), step 0.001: 2
+kappa_2 = 0.346574  kappa'_2 = 0.353553  kappa_6 = 0.173287  kappa'_6 = 0.12941
+min C'_p over grid = 2.718281828 (>= e = 2.718281828 )
+cos(phi_p) - (1 - 2/p) max over p in (2, 21): 2.3e-41
+phi_p invariant under p -> p': max |phi_p - phi_p'| = 4.59e-41
+f(x)=sin^2(pi x/2)-x: f(0) = 0.0  f(1/2) = -5.74e-42  f'' = (pi^2/2)cos(pi x) >= 0 on [0,1/2]; max f on (0,1/2) grid = -5.708e-5
+phi_p > omega_p on grid p != 2: True

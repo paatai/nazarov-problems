@@ -1332,6 +1332,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Revision 1 done (13:04 PT; 12 pp.; md5 4309da22… / 23337c18…): all required fixes; R3 with the exact crossover (p < 1.94949… or p > 2.05319…); R2
   merges both wordings; skipped optional S8 (would alter the certified script) and a DOI. Source committed (PDF held back); confirmations requested.
   Audit 1 confirmation (13:14 PT): PASS (crossover recomputes exactly; table1_quantiles.py matches; ‡/† correct). Awaiting audit 2.
+  Audit 2 confirmation (13:18 PT): PASS → **PAPER FINAL** (Paper 92; 12 pp.; md5 4309da22… / 23337c18…); main.pdf committed; sheet and README updated.
 
 ## Twenty-seventh wave (launched 2026-12-09 11:35 PT; ~3 h time box, ≤ 2 cores at nice 10, save within 20 min; both STILL OPEN, never attempted)
 - uncentered-maximal-dimension (N029 = P107-Q1, dimension dependence of A(n,p,λ) − 1): note-writer + constructor A (bc-d423204c…): numerics for
