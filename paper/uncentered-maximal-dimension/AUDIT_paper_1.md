@@ -437,3 +437,115 @@ without pinning. Everything reproduces.
   (F11).
 * `check_fixes.py`, `check_fixes.txt`: checks that each old text is unique, applies all fixes to a scratch copy, and
   rebuilds it.
+
+## Confirmation round (revision 1)
+
+Revision 1 is commit 2e58be25. `main.tex` has md5 `37e0613f4a3393bed4ad152c3c01a2e1` (confirmed); `main.pdf` in the
+working tree has md5 `023a17b6922abe35f8f6ea74c6e34775` and 12 pages. I read the Revision 1 section of `STATUS.md`
+and the full diff of `main.tex` against version 1 (5ee93ba5). I did not read `AUDIT_paper_2.md`: I checked its fixes
+as they appear in the diff, against the sources. I made no git writes and did not edit `main.tex`.
+
+### Verdict: PASS
+
+All required fixes F1–F11 are applied correctly. The three deviations are correct, and audit 2's fixes introduce no
+new error. The three new scripts reproduce their stored outputs byte for byte, and the clean rebuild meets the
+formal requirements. Nothing further is required.
+
+### The fixes of this report
+
+* **F1–F6 (Trotter).** All applied; F1 and F5 are merged with audit 2's wording, and F2–F4 and F6 are verbatim or
+  equivalent. I rechecked them against the scan of Trotter's p. 321. The quotation now reads exactly "who tried to
+  extend the elementary result that every bounded open subset S of ℝ¹ can be tiled by closed intervals each of which
+  touches the boundary of S." The Ganter–Sands credit and the remark that the proof of Theorem 5 is omitted are
+  accurate. "Needs" is gone from both places.
+* **F7 (exact verification).** "Partitions of 7 sets (2 original, 4 hostile, one further square with two holes),
+  recomputed with an independent enumeration of the admissible cubes and an independent integer program" matches
+  `code/verify_partitions.json` and the source: the script has its own cube enumeration (`my_cubes`) and its own
+  `milp` call. The new §10 sentence is also correct. `rerun_fpl.py`, `fpl_adversarial.py`, `fpl_deep.py` and
+  `trotter_test.py` import `fpl_lp_nd` (and `rerun_fpl.py` also `fpl_lp_2d`) and call its `tau`, while
+  `verify_partitions.py` uses `fpl_lp_nd` only for `ball` (its two original sets), `blob` and `cubes` (the cube-list
+  comparison).
+* **F8.** Applied, with the credit to the project's openness check (deviation 3).
+* **F9 (slab ratio not monotone).** Applied verbatim in the abstract, §1.3 and §7.1. The n = 2 values 4.6747 and 2.9835
+  in `code/ball_slab_gl.txt` agree with my independent 4.6747 and 2.9835, so "from 5 to 4.67 and from 3 to 2.98" is
+  right. After n = 2 every slab ratio increases (n = 3: 5.0461, 3.2290, 1.9522).
+* **F10 (growth of R_p(1_B)).** Applied verbatim. The Table 2 entries at n = 320 give R_p(1_B)^{1/n} = 1.6109, 1.5325
+  and 1.4469, which round to the paper's 1.61, 1.53, 1.45. The sentence added after F10 is correct as a heuristic.
+  * In high dimension, the density of B in B(ae₁, r) is about (max_s ρ(s)/r)ⁿ, where ρ(s)² = min(1 − s², r² − (s − a)²)
+    is the squared radius of the slice {y₁ = s}.
+  * Setting this equal to t = e^{−αn} and maximising a + r gives exactly √(1 + (1+√(1−q))²/q), with q = e^{−2α}.
+  * The limits sup_α e^{−pα}R(α) = 1.612, 1.540 and 1.466 agree with my values in `audit1_checks.txt` [2]. The
+    successive rates in `code/ball_rates.txt` (1.6101, 1.5366, 1.4596 from n = 160 to 320) increase towards them.
+  * The sentence is marked heuristic and new in the paper.
+* **F11 (slab values at p = 4).** Applied verbatim. The stored Gauss–Legendre values in `code/ball_slab_gl.txt` agree
+  with my `slab_quadrature_check.txt` to every printed digit. For example, at n = 10 they are 2.211938, 1.406594 and
+  0.835026, against my 2.21194, 1.40659 and 0.83503. They round to the paper's values at n = 10, 100 and 800. §10
+  now names the script and states the 0.3% trapezoid error.
+
+### Deviations
+
+1. **Count in the Table 1 hostile row (R14).** "2 original, 4 hostile, one further set" is correct.
+   `disc_R23.4_N48` and `3d_ball_R4.6` come from the original runs. `sq20_hole_9_9`, `sq20_hole_5_9`, `3d_cube8_hole`
+   and `4d_cube6_hole` come from the hostile adversarial runs. `sq16_two_holes` is in no LP run. This is the count of
+   my F7.
+2. **"Recomputed" in §5.3 (R13).** "Recomputed 7 partitions with its own code, which it checked in exact arithmetic" is
+   correct: `verify_partitions.py` re-solves the integer programs and does not read stored partitions.
+3. **Credit in F8.** "Noted in the openness check of this project and … we did not find in the literature" is
+   accurate. `problem.tex` calls the bound an elementary observation of the openness check.
+
+### Audit 2's fixes as applied
+
+* **Trotter §4.** The quotation is verbatim (see F1–F6 above). "Motivation" no longer occurs in `main.tex`. "He states
+  no maximal inequality" and "we do not know whether Bennett and Sharpley had a maximal inequality in mind" are
+  accurate.
+* **The λ → 0 qualification (§1.2, §8, Remark 8.1).** Correct.
+  * Ivanisvili–Zbarsky (arXiv:1807.04399, §1) write that comparing Mf ≥ C(n)M_u f with the bound of [IJN] shows that
+    the centered inequality "holds true whenever p is sufficiently close to 1", in every dimension.
+  * Zbarsky (arXiv:1908.08487, §1) repeats this remark, so "(see also [Zb])" is justified.
+  * Zbarsky's Theorem 1 covers d = 1, 2, every K and every p, as §1.2 states.
+* **Füredi–Loeb.** "(FL, as stated in [IJN, §4.2])" is correct. The IJN arXiv source states (1.001)ⁿ ≤ B(n) ≤ 5ⁿ for
+  every origin-symmetric convex body in the appendix subsection on the Besicovitch lemma. That subsection is numbered
+  4.2 there, because the appendices are an unnumbered section after §4.
+* **Lerner.** The locator §4 is dropped in all four places; none remains.
+* **FPL only for the V_j (§4, after the proof of Theorem B).** Matches the proof. (FPL_C) is applied only in (i), to
+  the V_j for f ∈ C_c⁺ and t with |∂U_t| = 0; parts (ii) and (iii) use (i).
+* **Four overstatements softened.** All four new texts are correct.
+  * §5.2: "use … ratios; we do not know whether milder ratios can also obstruct exact tilings".
+  * §6: "appears to grow … (heuristic)", with "a typical point".
+  * §5.4: "at these three levels … (numerically)".
+  * §1.4: the restricted inequality "which Theorem B(iii) gives under (FPL_{n,1})".
+* **Other edits.** All correct.
+  * Theorem E(b) now states the range 0 ≤ λ ≤ 1/(2n). This is enough because n ≥ 3, so 1/(2n) ≤ 1/6.
+  * Remark 4.1: p/((p−1)B(n)) > 1 exactly when p < B(n)/(B(n)−1), and p/((p−1)B) ≤ 1 + 1/((p−1)B) since B ≥ 1.
+  * Table 2 caption: the Gauss–Legendre values match `code/ball_indicator_gl.txt`. The table entries at n = 5 and 20
+    are within 0.02–1.46% of them, so "accurate to about 1.5%" holds.
+  * The abstract's statement on K-radial functions, the renaming V → ξ (no V remains in §7) and the Caps sentence in
+    the proof of Theorem A.
+  * The Theorem 6 bullet, "voxel approximations of the octahedron", and the [BS79] entry.
+
+### Reruns
+
+`code_audit1/conf_rerun_ball_gl.sh` reran `ball_rates.py`, `ball_indicator_gl.py` and `ball_slab_gl.py` in a scratch
+copy of `code/` under `/tmp/audit1_conf_run`. Each ran as one process, with BLAS threads 1 and `nice -n 10`. All three
+exited with code 0 (wall times 0 s, 201 s and 269 s) and rewrote their outputs. `ball_rates.txt`,
+`ball_indicator_gl.txt` and `ball_slab_gl.txt` are byte-identical to the stored files; the log is
+`code_audit1/conf_rerun_ball_gl.txt`.
+
+### Build and formalities
+
+A clean rebuild of `main.tex` in `/tmp/audit1_conf_build` (pdflatex ×4) passes every check:
+
+* no warnings, overfull or underfull boxes, or undefined references;
+* 12 pages, and its text (pdftotext) is identical to the stored `main.pdf`;
+* the author line is `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, and `pdfauthor` matches (pdfinfo: "Curated
+  by Paata Ivanisvili");
+* the acknowledgment is exactly "This work was done with Grok Bot and Cursor agents.";
+* no company names appear in `main.tex` or the new code files.
+
+### Optional suggestions (not required)
+
+1. **§1.3, after Theorem E.** "Explicit positive lower bounds only for λ close to 1 when n is large" holds for fixed p.
+   Remark 8.1 also gives λ = 0 when p is close enough to 1, depending on n, so "for fixed p, only for λ close to 1
+   when n is large" would be exact.
+2. **§1.4.** The restricted inequality |{M_cube 1_E > t}| ≥ |E|/t holds only for 0 < t < 1, as in Theorem B(iii).
+   The range could be stated there.

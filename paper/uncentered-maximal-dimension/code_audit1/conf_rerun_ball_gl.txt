@@ -1,0 +1,11 @@
+rerun of ball_rates.py, ball_indicator_gl.py, ball_slab_gl.py in /tmp/audit1_conf_run, Wed Dec  9 11:39:13 PM UTC 2026
+ball_rates exit=0 wall=0s
+ball_rates.txt: byte-identical to stored
+ball_rates.txt: rewritten by this run
+ball_indicator_gl exit=0 wall=201s
+ball_indicator_gl.txt: byte-identical to stored
+ball_indicator_gl.txt: rewritten by this run
+ball_slab_gl exit=0 wall=269s
+ball_slab_gl.txt: byte-identical to stored
+ball_slab_gl.txt: rewritten by this run
+CONF_FINISHED

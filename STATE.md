@@ -1393,6 +1393,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   not from the literature. Revision 1 sent to the writer (bc-2ee9fa2c…), merging both audits.
   Revision 1 done (15:35 PT; 12 pp.; md5 37e0613f… / 023a17b6…): fixes merged; R14 per stored outputs (2 original, 4 hostile, 1 further set, as F7); R13
   'recomputed'; F8 credits the openness check. Source committed (PDF held back); confirmation requests sent to both auditors.
+  Audit 1 confirmation (15:46 PT): PASS (F1–F11 correct; new scripts byte-identical). Awaiting audit 2.
 - cantor-sums-measure (N190 = P058-Q3, Leb(C_a + C_b) > 0 in the mysterious region; Pisot λ): note-writer + constructor A (bc-5528a556…): exact
   literature map of interval results beyond thickness, computer-assisted interval certification (recurrent-compact-set criterion) for explicit
   pairs/boxes such as (1/4, 1/3), numerics for (b).
