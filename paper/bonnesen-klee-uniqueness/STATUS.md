@@ -1,6 +1,6 @@
 # STATUS — `paper/bonnesen-klee-uniqueness/` (N109)
 
-**Version 1, revision 1 — awaiting confirmation by both paper auditors (2026-12-09 08:42 PT, coordinator: audit 1's required fixes R1–R5; audit 2 PASS with no required fix; `main.tex` md5 4131ea2519c36036bb48df451ad5ba76, `main.pdf` md5 68760f41230fdc450ed38a993d5412a6, 15 pp.; see REVISIONS.md). History: Version 1: draft (awaiting two paper audits)**
+**FINAL (version 1; 2026-12-09 08:45 PT). Version 1, revision 1 passed both paper audits: audit 1 (`AUDIT_paper_1.md`) PASS WITH FIXES → confirmation PASS; audit 2 (`AUDIT_paper_2.md`) PASS → confirmation PASS. `main.tex` md5 4131ea2519c36036bb48df451ad5ba76, `main.pdf` md5 68760f41230fdc450ed38a993d5412a6, 15 pp. History: Version 1: draft (awaiting two paper audits)**
 
 Title: *On Bonnesen's uniqueness question for maximal sections and projections* (amsart).
 Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}` (checked in the PDF metadata).

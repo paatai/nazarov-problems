@@ -208,3 +208,25 @@ Each "old" string is unique in `main.tex`.
 - **O13** (no text change). Before submission, confirm the Gar26 locator (p. 37, Version 3.0) and the book locators in Sch14, Roc70 and Gar06 against the sources themselves. I could check them only against my knowledge of the books and `NOTE.md`.
 
 Scratch files: `code_audit1/rerun_all.sh`, `code_audit1/rerun_report.txt`, `code_audit1/check_binary_and_beta.py` and `code_audit1/check_binary_and_beta.txt`.
+
+## Confirmation round (revision 1)
+
+Object: source commit b1c1ad0b. `main.tex` md5 is `4131ea2519c36036bb48df451ad5ba76`; it matches both the working tree and the blob at `b1c1ad0b`. `main.pdf` md5 is `68760f41230fdc450ed38a993d5412a6`, 15 pages, in the working tree.
+
+### Verdict: PASS
+
+1. **R1–R5 are resolved.** I took the five Old/New blocks under "Required fixes" above (the committed `AUDIT_paper_1.md` is identical to this file) and applied them to `main.tex` at 81b01957. Each old string occurred exactly once. The result is byte-identical to `main.tex` at b1c1ad0b.
+2. **Nothing else changed.** `git diff 81b01957 b1c1ad0b -- paper/bonnesen-klee-uniqueness/main.tex` has four hunks, which together contain exactly R1–R5:
+   - the abstract (R1);
+   - §1.4 (R2 and R3);
+   - §6.1 (R4);
+   - Remark 6.2 (R5).
+
+   The byte-identity check in item 1 rules out any other change. `REVISIONS.md`, "Version 1, revision 1", describes the same changes.
+3. **The rebuild is clean.** I rebuilt from the b1c1ad0b source in `/tmp/aud1-conf` with three pdflatex passes. It produced 15 pages with no errors, no undefined references or citations and no overfull boxes. The one underfull vbox (badness 3088, while the output routine is active) is the same harmless one as in version 1. The `pdftotext` output of the rebuild is identical to that of the shipped `main.pdf`.
+4. **Formalities are unchanged and pass.**
+   - The author line and pdfauthor are "Curated by Paata Ivanisvili", and Creator and Producer are empty.
+   - The acknowledgment is exactly "This work was done with Grok Bot and Cursor agents."
+   - There are no other company names.
+
+The optional suggestions O1–O13 were not applied. That is acceptable, since none of them is required.

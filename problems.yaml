@@ -2413,7 +2413,7 @@ problems:
   year: 2011
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): near the ball in R^3, at second order the maximal section and projection functions determine a body up to reflection and translation within spherical polynomials (the relevant bilinear form has no zero divisors on odd polynomials, via binary forms), and bodies whose support functions are spherical polynomials of bounded degree near the ball are determined up to congruence; a body with the same functions as a body of revolution is a body of revolution in every dimension d ≥ 4, and in d = 3 up to an odd horizontal decoration (new as far as we can tell); open: the question itself; missing step: no zero divisors for smooth odd functions'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): near the ball in R^3, at second order the maximal section and projection functions determine a body up to reflection and translation within spherical polynomials (the relevant bilinear form has no zero divisors on odd polynomials, via binary forms), and bodies whose support functions are spherical polynomials of bounded degree near the ball are determined up to congruence; a body with the same functions as a body of revolution is a body of revolution in every dimension d ≥ 4, and in d = 3 up to an odd horizontal decoration (new as far as we can tell); open: the question itself; missing step: no zero divisors for smooth odd functions; paper final'
   openness_file: catalog/openness/D_convex.md
   target: bonnesen-klee-uniqueness
   progress: partial

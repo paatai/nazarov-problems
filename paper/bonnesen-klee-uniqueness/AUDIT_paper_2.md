@@ -267,3 +267,58 @@ The text of the shipped `main.pdf` (md5 82ab12f1…) is identical to this build 
 | `rerun_all.sh`, `rerun_summary.txt` | Rerun of all 13 runs in `code/`, with diffs against the stored outputs |
 | `binary_form_check.py`, `binary_form_check.txt` | Proposition 3.4(d) and (e), the end-to-end binary-form identity behind Theorem A, and Remark 3.2 |
 | `pair_sup_check.py`, `pair_sup_check.txt` | Sup estimates for the saved pairs and restarts for ν₃. It imports `code/code_A/bilinear_checks.py` read-only, with bytecode writing disabled |
+
+## Confirmation round (revision 1)
+
+**Target:**
+
+| Item | Value |
+|---|---|
+| Source commit | b1c1ad0b |
+| `main.tex` md5 | 4131ea2519c36036bb48df451ad5ba76 (checked against the working tree and `git show b1c1ad0b:…`) |
+| `main.pdf` md5 | 68760f41230fdc450ed38a993d5412a6, 15 pp. |
+
+### Verdict: **PASS**
+
+The five wording fixes introduce no error, and nothing else in `main.tex` changed.
+
+### Diff check
+
+`git diff 81b01957 b1c1ad0b -- paper/bonnesen-klee-uniqueness/main.tex` changes exactly five lines: 59, 152, 158, 478 and 514. The file still has 611 lines. Preamble, labels, statements, proofs, numbers and bibliography are untouched. A word-level comparison shows only the announced insertions and replacements.
+
+### The five fixes
+
+**1. Abstract (line 59).**
+- The new sentence matches the body. Line 158 says that Lemma U is exactly second-order uniqueness near the ball for smooth bodies.
+- Both directions of "equivalent" hold. Polarization (1.1) gives V_φ = V_ψ ⇔ B(φ−ψ, φ+ψ) = 0. Conversely, any smooth odd zero divisor gives φ = ½(a+b) and ψ = ½(b−a), and these are realized by families through Proposition 2.4, whose linear equation for the even terms is always solvable.
+- "Modulo linear functions" (H₁) and "which is open" are correct.
+
+**2. §1.4 (line 152).** "The first missing step, uniqueness at second order" correctly describes Lemma U as stated below it.
+
+**3. §1.4 (line 158).**
+- The statement agrees with Proposition 6.1(b), which assumes Lemma U_m with m the exponent of Lemma R, for families in C^∞(I; C^m(S²)).
+- It also agrees with the remark after Proposition 6.1 that Lemma U suffices for families smooth into every C^k.
+- The parenthetical definition of U_m is consistent with its formal statement in §6.1.
+- This supersedes my optional suggestion O2.
+
+**4. §6.1 (line 478).** "Heuristically is not elliptic" matches §6.3, where non-ellipticity is argued only heuristically ("it is not used").
+
+**5. Remark 6.2 (line 514).** Correct:
+- When α ≠ β, the lower-order leading coefficient is 2(φ₁)_{min(α,β)}, a polynomial. The other factor is a Taylor coefficient of class C^m, so Lemma U_m with one polynomial factor is what is needed.
+- If f₂ is smooth into every C^k, that factor is C^∞, so Lemma U with one polynomial factor suffices.
+- The surrounding sentences, including the case α = β and "Even Lemma U with one polynomial factor is open", are unchanged and consistent.
+
+### Build
+
+I rebuilt `git show b1c1ad0b:paper/bonnesen-klee-uniqueness/main.tex` in `/tmp/bku_a2_rev1_build` with three pdflatex passes:
+- exit code 0, 15 pages;
+- no undefined references and no overfull boxes;
+- one underfull vbox (badness 3088), the same as version 1.
+
+The PDF metadata has Author = "Curated by Paata Ivanisvili", with empty Creator and Producer. Under `pdftotext`, the shipped `main.pdf` is identical to this build. All five new passages render as intended.
+
+### Formalities and remaining suggestions
+
+The author line, `pdfauthor` and the acknowledgment are unchanged and correct.
+
+My optional suggestions O1 (Remark 6.3(b), "hence on [−1,1]") and O3 ("at most a third") were not applied. They remain optional and do not affect the verdict.

@@ -27,9 +27,9 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces). Sheets of N055, N060, N123, N186, N210 synced at 10:22 PT (Dec 8); N060, N186, N210 marked paper final at 10:26 PT.
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 88
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 89
 abn-constant (7), ad-regular-zbar-kernel (18), almost-periodic-centre (16), backward-uniqueness (21, version 2), barker-larman-planar (14),
-basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), bilipschitz-factorization (14), bonnesen-sections (16),
+basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), bilipschitz-factorization (14), bonnesen-klee-uniqueness (15), bonnesen-sections (16),
 boundary-doubling-cones (22, version 2), bounded-onb-exponentials (18, version 2), burgers-continuity (14), centers-mean-width (18),
 chemotaxis-bound (13), continuous-factorization (12), convex-body-domination (17), cww-constant (17), density-zero-spectrum (22, version 2),
 dilation-lifting (21), dilation-transport (24, version 2), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), factory-moments (18),
@@ -1112,7 +1112,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Prop. 6.1 (formal uniqueness, conditional on Lemma R and Lemma U_m), Remark 6.2 (replaces a constructor claim failing for equal orders); Prop. 6.4(b)
   only as Remark 6.3(b) with the hostile fix; book locators unchecked); source, STATUS, code committed, main.pdf held back; paper audits launched.
   Paper audits: 1 PASS WITH FIXES (5 wording: scope of the missing step; Lemma U_m; 'heuristically'); 2 PASS (no required fix). Revision 1
-  (08:42 PT; md5 4131ea25… / 68760f41…; 15 pp.); confirmations launched.
+  (08:42 PT; md5 4131ea25… / 68760f41…; 15 pp.); both confirmations PASS → **PAPER FINAL** (Paper 89; 08:45 PT; 15 pp.).
 - central-section-perimeters (N114, Gardner Problem 7.6 existence: constant perimeters of central sections): note-writer + constructor A
   (bc-c126bb3c…). Mechanism: linearization = Funk transform (injective on even functions) ⟹ formal families trivial, finite-dimensional
   local theorem; attack the derivative loss for genuine local rigidity; bodies of revolution.
