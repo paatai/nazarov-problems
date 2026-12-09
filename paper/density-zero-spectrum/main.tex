@@ -20,6 +20,8 @@
 \theoremstyle{plain}
 \newtheorem{innerthm}{Theorem}
 \newenvironment{thmL}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+\newtheorem{innerprob}{Problem}
+\newenvironment{problemL}[1]{\renewcommand\theinnerprob{#1}\innerprob}{\endinnerprob}
 
 \newcommand{\T}{\mathbb{T}}
 \newcommand{\C}{\mathbb{C}}
@@ -43,11 +45,11 @@
 \title[Spectra on separated skeletons]{Spectra on separated skeletons and a question of Nazarov and Olevskii}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
 
-\subjclass[2020]{Primary 42A38; Secondary 42A55, 43A25, 42A63}
-\keywords{uncertainty principle, support of finite measure, spectrum, uniform density, indicator function, Riesz product, periodization}
+\subjclass[2020]{Primary 42A38; Secondary 42A55, 43A25, 42A63, 11J71, 11K06}
+\keywords{uncertainty principle, support of finite measure, spectrum, uniform density, indicator function, Riesz product, periodization, IP-set, Pisot number}
 
 \begin{abstract}
-Nazarov and Olevskii constructed a set $S\subset\R$ of finite measure whose indicator function has a spectrum $Q$ of density zero, in the sense that $|Q\cap(-R,R)|=o(R)$, and asked whether a nonzero function in $L^2(\R)$ vanishing off a set of finite measure can have a spectrum of \emph{uniform} density zero. We do not answer this question. We study spectra contained in a smeared skeleton $\Lambda+[-W,W]$. Our first result is that if $\Lambda\cup(\Lambda+\Lambda)$ is $4W$-separated, then no indicator function of a set of finite positive measure has its spectrum in $\Lambda+[-W,W]$. Riesz-type skeletons $\Lambda=\{\sum_j m_jk_j:|m_j|\le A_j\}$ satisfy this separation condition when $k_j$ grows fast enough, and they can have uniform density zero; some of them also carry the Fourier transform of a nonzero singular measure. Our second result is that the space of $L^2$ functions with spectrum in such a smeared skeleton has no zero divisors; consequently the support of any such function meets each of its translates and reflections in a set of positive measure. We also record known facts that delimit the question: a periodization argument of Benedicks excludes every spectrum that misses a set of positive measure modulo some period, and therefore excludes skeletons of bounded degree and fast growth; and the set of Amit and Olevskii, on which functions vanishing off a fixed set of finite measure can concentrate all but an arbitrarily small fraction of their energy, has uniform density zero, so no quantitative uncertainty inequality can hold for all pairs consisting of a set of finite measure and a set of uniform density zero. Since the periodization argument also excludes Riesz skeletons of fast growth and skeletons contained in a lattice $p\Z$ with $p>2W$ (among them the skeletons for which we construct singular measures), and a theorem of Nazarov excludes every spectrum contained in a set that satisfies his partition condition, our first result, which needs no growth or arithmetic hypotheses beyond the separation condition, gives new information only for skeletons $\Lambda$ such that $\Lambda+[-W,W]+c\Z$ has full measure for every $c>0$ and $\Lambda+[-W,W]$ violates the partition condition. Riesz skeletons satisfying our growth conditions violate it, but we do not know whether any of them has the first property. The question remains open; our results are partial.
+Nazarov and Olevskii constructed a set $S\subset\R$ of finite measure whose indicator function has a spectrum $Q$ of density zero, in the sense that $|Q\cap(-R,R)|=o(R)$, and asked whether a nonzero function in $L^2(\R)$ vanishing off a set of finite measure can have a spectrum of \emph{uniform} density zero. We do not answer this question. We study spectra contained in a smeared skeleton $\Lambda+[-W,W]$. Our first result is that if $\Lambda\cup(\Lambda+\Lambda)$ is $4W$-separated, then no indicator function of a set of finite positive measure has its spectrum in $\Lambda+[-W,W]$. Riesz-type skeletons $\Lambda=\{\sum_j m_jk_j:|m_j|\le A_j\}$ satisfy this separation condition when $k_j$ grows fast enough, and they can have uniform density zero; some of them also carry the Fourier transform of a nonzero singular measure. Our second result is that the space of $L^2$ functions with spectrum in such a smeared skeleton has no zero divisors; consequently the support of any such function meets each of its translates and reflections in a set of positive measure. We also record known facts that delimit the question: a periodization argument of Benedicks excludes every spectrum that misses a set of positive measure modulo some period, and therefore excludes skeletons of bounded degree and fast growth; and the set of Amit and Olevskii, on which functions vanishing off a fixed set of finite measure can concentrate all but an arbitrarily small fraction of their energy, has uniform density zero, so no quantitative uncertainty inequality can hold for all pairs consisting of a set of finite measure and a set of uniform density zero. Since the periodization argument also excludes Riesz skeletons of fast growth and skeletons contained in a lattice $p\Z$ with $p>2W$ (among them the skeletons for which we construct singular measures), and a theorem of Nazarov excludes every spectrum contained in a set that satisfies his partition condition, our first result, which needs no growth or arithmetic hypotheses beyond the separation condition, gives new information only for skeletons $\Lambda$ such that $\Lambda+[-W,W]+c\Z$ has full measure for every $c>0$ and $\Lambda+[-W,W]$ violates the partition condition. Riesz skeletons satisfying our growth conditions violate it, and, by a density criterion of Berend and a theorem of Pisot, some of them have the first property in the strongest form, $\Lambda+[-W,W]+c\Z=\R$ for every $c>0$: for instance the skeletons with $k_j=W\theta^j$ and $|m_j|\le A$, where $\theta>4A+1$ is not a Pisot number (such as $\theta=11/2$), and almost all skeletons whose ratios $k_{j+1}/k_j$ are independent random variables with bounded densities on $[a,a+\kappa]$, $a>4A+1$, but not those with the Pisot ratio $(5+\sqrt{29})/2$, with integer ratios, or with $\sum_jA_jk_j/k_{j+1}<\infty$. So our first result has content on a non-empty class of skeletons on which all exclusions known to us are silent. For general functions with spectra in the geometric skeletons we show that the fibres of the periodization are unbounded in both directions and grow polynomially. We also show that $L^2$-bounded products $F_0\prod_j(1+a_j\cos(2\pi k_jt+\varphi_j))$ with band-limited $F_0$ and real band-limited $a_j$, whose spectra lie in Riesz skeletons with $A_j=1$, converge to functions that are nonzero almost everywhere. The question remains open; our results are partial.
 \end{abstract}
 
 \maketitle
@@ -128,14 +130,27 @@ Let $\Lambda$ be a Riesz skeleton satisfying \textup{(S1)}. If $F\in H_{\Lambda,
 
 This is Corollary~\ref{cor:H1} below. No arithmetic independence of the $k_j$ is needed. A further consequence (Corollary~\ref{cor:H2}) says that the generic member of a natural torus of modulations of $F$ is nonzero almost everywhere.
 
+By the periodization argument of Benedicks, if an example has its spectrum in $\Lambda+[-W,W]$, then $\Lambda+[-W,W]+c\Z$ has full measure for every $c>0$ (Proposition~\ref{prop:A}). Riesz skeletons satisfying (S1) and (S2) can have this property in the strongest form. Recall that a \emph{Pisot number} is a real algebraic integer $\theta>1$ whose other conjugates all have modulus less than $1$; the integers $\theta\ge2$ are Pisot numbers, and rational numbers that are not integers are not algebraic integers.
+
+\begin{corollary}\label{cor:diophintro}
+Let $W>0$ and $A\in\N$, and let $\theta>4A+1$ be a real number that is not a Pisot number, for instance $\theta=11/2$ when $A=1$. Then the Riesz skeleton $\Lambda$ with $k_j=W\theta^j$ and $A_j=A$ for all $j$ satisfies \textup{(S1)} and \textup{(S2)}, and $\Lambda+[-W,W]+c\Z=\R$ for every $c>0$.
+\end{corollary}
+
+This is part of Corollary~\ref{cor:dioph} below. It is a short consequence of a density criterion of Berend \cite{Brd} and a theorem of Pisot \cite{Pi} (Section~\ref{ssec:credits}). The same holds almost surely for independent random ratios $k_{j+1}/k_j$ with bounded densities on an interval $[a,a+\kappa]$ with $a>4A+1$ (Proposition~\ref{prop:random}), but not for the Pisot ratio $\theta=(5+\sqrt{29})/2$, for integer ratios, or when $\sum_jA_jk_j/k_{j+1}<\infty$ (Proposition~\ref{prop:sharp}). On these skeletons the exclusions known to us give no information, while Theorems~\ref{thm:B} and~\ref{thm:H} apply (Corollary~\ref{cor:class}). For general functions with spectra in them we prove two further restrictions. For the skeletons of Corollary~\ref{cor:diophintro} and $c>2W$, the fibres $\{n\in\Z:\alpha+nc\in\Lambda+[-W,W]\}$ of the periodization are unbounded in both directions and have of the order of $N^s$ elements in $[-N,N]$, where $s=\log(2A+1)/\log\theta$ (Proposition~\ref{prop:fibres}). If $F_0$ and the real functions $a_j$ are band-limited and the partial products of $F_0\prod_j(1+a_j\cos(2\pi k_jt+\varphi_j))$ are bounded in $L^2(\R)$, then they converge to a function that is nonzero almost everywhere (Proposition~\ref{prop:products}, which only uses a growth condition of the type (S1)).
+
 \subsection{Scope}\label{ssec:scope}
-Question~\ref{q:NO} remains open, and our results are partial. Theorem~\ref{thm:B} shows that indicator functions cannot be examples with spectra in separated skeletons; it says nothing about general functions on these skeletons. Theorem~\ref{thm:H} constrains the support of any function with spectrum in a Riesz skeleton but does not exclude examples. On the other side, the periodization argument of Benedicks (Section~\ref{sec:periodic}) shows that the spectrum $Q$ of an example satisfies $|\R\setminus(Q+c\Z)|=0$ for every $c>0$. Skeletons contained in a lattice $p\Z$ with $p>2W$ violate this (Corollary~\ref{cor:A3}(a)), among them the skeletons constructed for Corollary~\ref{cor:B1}(iii), which carry singular measures; so do Riesz skeletons that grow fast enough and skeletons of bounded degree with fast growth (Corollary~\ref{cor:fast}). For such skeletons no example exists, although $\Lambda+[-W,W]$ can have uniform density zero (Remark~\ref{rem:fast}(4)). Nazarov's theorem (Section~\ref{ssec:known}(5)) excludes all examples on skeletons satisfying his partition condition (3.4), for instance when the differences of distinct elements of $\Lambda$ are more than $4W$ apart from each other; Riesz skeletons satisfying (S1) violate (3.4) (Remark~\ref{rem:fast}(2)). The new content of Theorem~\ref{thm:B} therefore concerns skeletons for which $\Lambda+[-W,W]+c\Z$ has full measure for every $c>0$ and $\Lambda+[-W,W]$ violates (3.4). Theorem~\ref{thm:B} is new in its generality, since besides the separation of $\Lambda\cup(\Lambda+\Lambda)$ it needs no growth or arithmetic hypotheses on $\Lambda$, but beyond these known exclusions it gives information only for such skeletons, and no such Riesz skeleton is known: we do not prove that such Riesz skeletons satisfying (S1) and (S2) exist, although we expect that they do; see Problem~\ref{prob:dioph}. The remaining case of Question~\ref{q:NO} for Riesz skeletons is formulated as Problem~\ref{prob:M1}. Theorem~\ref{thm:H} is not affected by these exclusions, which concern functions vanishing off sets of finite measure, while Theorem~\ref{thm:H} concerns all of $H_{\Lambda,W}$.
+Question~\ref{q:NO} remains open, and our results are partial. Theorem~\ref{thm:B} shows that indicator functions cannot be examples with spectra in separated skeletons; it says nothing about general functions on these skeletons. Theorem~\ref{thm:H} constrains the support of any function with spectrum in a Riesz skeleton but does not exclude examples. On the other side, the periodization argument of Benedicks (Section~\ref{sec:periodic}) shows that the spectrum $Q$ of an example satisfies $|\R\setminus(Q+c\Z)|=0$ for every $c>0$. Skeletons contained in a lattice $p\Z$ with $p>2W$ violate this (Corollary~\ref{cor:A3}(a)), among them the skeletons constructed for Corollary~\ref{cor:B1}(iii), which carry singular measures; so do Riesz skeletons that grow fast enough, including all Riesz skeletons with $\sum_jA_jk_j/k_{j+1}<\infty$, and skeletons of bounded degree with fast growth (Corollary~\ref{cor:fast} and Proposition~\ref{prop:sharp}(c)). For such skeletons no example exists, although $\Lambda+[-W,W]$ can have uniform density zero (Remark~\ref{rem:fast}(4)). Nazarov's theorem (Section~\ref{ssec:known}(5)) excludes all examples on skeletons satisfying his partition condition (3.4), for instance when the differences of distinct elements of $\Lambda$ are more than $4W$ apart from each other; Riesz skeletons satisfying (S1) violate (3.4) (Remark~\ref{rem:fast}(2)). The new content of Theorem~\ref{thm:B} therefore concerns skeletons for which $\Lambda+[-W,W]+c\Z$ has full measure for every $c>0$ and $\Lambda+[-W,W]$ violates (3.4). Theorem~\ref{thm:B} is new in its generality, since besides the separation of $\Lambda\cup(\Lambda+\Lambda)$ it needs no growth or arithmetic hypotheses on $\Lambda$, but beyond these known exclusions it gives information only for such skeletons. Riesz skeletons of this kind satisfying (S1) and (S2) exist (Corollary~\ref{cor:diophintro} and Proposition~\ref{prop:random}); on them the exclusions known to us are silent, and Theorem~\ref{thm:B} excludes all indicator functions (Corollary~\ref{cor:class}). Whether they carry examples is the remaining case of Question~\ref{q:NO} for Riesz skeletons, formulated as Problems~\ref{prob:M1} and~\ref{prob:M1p}. Theorem~\ref{thm:H} is not affected by these exclusions, which concern functions vanishing off sets of finite measure, while Theorem~\ref{thm:H} concerns all of $H_{\Lambda,W}$.
 
 \subsection{Novelty and credits}\label{ssec:credits}
-As far as we can tell, Theorems~\ref{thm:B} and~\ref{thm:H} and their corollaries in Sections~\ref{sec:B} and~\ref{sec:H} are new; for Theorem~\ref{thm:B} this refers to the statement in its generality, and Section~\ref{ssec:scope} describes the skeletons for which it adds information to known exclusions. The following results are known or are known in substance, and we include them with proofs because they delimit the question and the proofs are short. Lemma~\ref{lem:zak} and Proposition~\ref{prop:A} are consequences of the periodization argument of Benedicks \cite{Be}. Lemma~\ref{lem:nested} is a classical nested-interval argument, related to Rajchman's $H$-sets \cite[Vol.~I, Ch.~IX]{Zy}. Corollary~\ref{cor:fast} is known in substance: it follows from the argument of Benedicks once Lemma~\ref{lem:nested} provides periodic gaps, and the case $d=1$ of Corollary~\ref{cor:fast}(a) is a special case of Nazarov's theorem \cite[\S3.5]{Na} quoted above. Proposition~\ref{prop:C} is a direct use of Riesz products \cite[Vol.~I, Ch.~V, \S7]{Zy}, \cite{Pe}. Proposition~\ref{prop:D} is a direct check on the construction of Amit and Olevskii \cite{AO}. Proposition~\ref{prop:E} is a minor variant of \cite[Theorem~1]{AO}, proved with Nazarov's Turán-type lemma \cite{Na}. Proposition~\ref{prop:F} adapts the iteration of Nazarov and Olevskii \cite{NO} to the circle. Proposition~\ref{prop:norm} is elementary. Proposition~\ref{prop:L2} is a conditional criterion that combines local fourth moments with Nazarov's inequality; it is new as far as we can tell, but of minor interest. The zero-one law in Lemma~\ref{lem:01} is folklore.
+As far as we can tell, Theorems~\ref{thm:B} and~\ref{thm:H} and their corollaries in Sections~\ref{sec:B} and~\ref{sec:H} are new; for Theorem~\ref{thm:B} this refers to the statement in its generality, and Section~\ref{ssec:scope} describes the skeletons for which it adds information to known exclusions. The following results are known or are known in substance, and we include them with proofs because they delimit the question and the proofs are short. Lemma~\ref{lem:zak} and Proposition~\ref{prop:A} are consequences of the periodization argument of Benedicks \cite{Be}. Lemma~\ref{lem:nested} is a classical nested-interval argument, related to Rajchman's $H$-sets \cite[Vol.~I, Ch.~IX]{Zy}; a closely related statement is \cite[Theorem~3.2(1)]{Brd} (see Proposition~\ref{prop:sharp}(c)). Corollary~\ref{cor:fast} is known in substance: it follows from the argument of Benedicks once Lemma~\ref{lem:nested} provides periodic gaps, and the case $d=1$ of Corollary~\ref{cor:fast}(a) is a special case of Nazarov's theorem \cite[\S3.5]{Na} quoted above. Proposition~\ref{prop:C} is a direct use of Riesz products \cite[Vol.~I, Ch.~V, \S7]{Zy}, \cite{Pe}. Proposition~\ref{prop:D} is a direct check on the construction of Amit and Olevskii \cite{AO}. Proposition~\ref{prop:E} is a minor variant of \cite[Theorem~1]{AO}, proved with Nazarov's Turán-type lemma \cite{Na}. Proposition~\ref{prop:F} adapts the iteration of Nazarov and Olevskii \cite{NO} to the circle. Proposition~\ref{prop:norm} is elementary. Proposition~\ref{prop:L2} is a conditional criterion that combines local fourth moments with Nazarov's inequality; it is new as far as we can tell, but of minor interest. The zero-one law in Lemma~\ref{lem:01} is folklore.
+
+Section~\ref{sec:dioph} rests on known results about sums of sequences modulo one. Proposition~\ref{prop:berend} is Berend's density criterion for IP-sets on the circle \cite[Proposition~2.1(1)]{Brd}, applied to the tails of the sequences $(\alpha k_j)$; its proof, which we include for completeness, is Berend's. Remark~\ref{rem:berend}(1) is the tail form of \cite[Proposition~2.1(2)]{Brd}. Theorem~\ref{thm:pisot} is Pisot's theorem \cite{Pi}, and Lemma~\ref{lem:rational} is a special case of a theorem of Pisot, Vijayaraghavan and R\'edei \cite[Corollary~2.6]{Bu}. Corollary~\ref{cor:dioph}(iii) is proved by the argument of \cite[Proposition~2.2]{Brd}, Proposition~\ref{prop:sharp}(a) follows the computation in \cite[Examples~5.2 and~5.3]{Brd}, and Proposition~\ref{prop:sharp}(c) is \cite[Theorem~3.2(1)]{Brd} with weights $A_j$ and smear $W$, proved by the same nested intervals (compare \cite[Theorem~5]{ET}). Thus the existence of Riesz skeletons satisfying (S1) and (S2) with $\Lambda+[-W,W]+c\Z=\R$ for every $c>0$, which was asked in the first version of this paper, is a short corollary of known results, and so is Proposition~\ref{prop:random}. As far as we can tell, only the application of these facts to Question~\ref{q:NO} (Corollary~\ref{cor:class} and Remark~\ref{rem:dioph}(2)) and Propositions~\ref{prop:fibres} and~\ref{prop:products} are new; the proof of Proposition~\ref{prop:products} combines the classical arguments for lacunary series and for Riesz products \cite[Vol.~I, Ch.~V]{Zy}, \cite{Pe} with the identity of Proposition~\ref{prop:norm}.
+
+\subsection{Verification}\label{ssec:verification}
+The results were checked in two passes. Each pass consisted of an adversarial audit, which tried to refute the statements and their proofs and searched the literature, and an independent blind reconstruction, which proved the statements from their formulations alone, without access to our proofs. In the first pass both checks confirmed Theorems~\ref{thm:B} and~\ref{thm:H}, Corollary~\ref{cor:H1}, and the exclusion of skeletons of bounded degree with fast growth (Lemma~\ref{lem:nested} and Corollary~\ref{cor:fast}(a)); the reconstruction proved the last statement under weaker growth conditions than our first written version, and the form given here follows it. The other results of Sections~\ref{sec:periodic}--\ref{sec:further} were confirmed by the audit, and the statements first written for the first version of this paper, among them Corollary~\ref{cor:fast}(b) and Remarks~\ref{rem:fast} and~\ref{rem:B6riesz}, were checked by two independent audits of that version. In the second pass both checks confirmed Proposition~\ref{prop:berend}, Lemma~\ref{lem:rational}, Corollary~\ref{cor:dioph}(i) and~(ii), and Propositions~\ref{prop:random},~\ref{prop:sharp} and~\ref{prop:products}. The forms given here of Proposition~\ref{prop:random} (bounded densities and $k_1>4W$), of Proposition~\ref{prop:sharp}(c) (no growth condition) and of the convergence in norm in Proposition~\ref{prop:products} follow the reconstruction; the audit checked these statements for uniformly distributed ratios, under (S1), and with weak convergence in $L^2(\R)$, respectively. The reconstruction also showed that the hypothesis $A_j\ge1$ is needed in Proposition~\ref{prop:berend} and that some non-concentration hypothesis is needed in Proposition~\ref{prop:random} (Remarks~\ref{rem:berend}(2) and~\ref{rem:random}). Remark~\ref{rem:berend}(1), Lemma~\ref{lem:twosided}, Corollary~\ref{cor:dioph}(iii), Remark~\ref{rem:dioph}, the linear independence in Proposition~\ref{prop:random}, Corollary~\ref{cor:class} and Proposition~\ref{prop:fibres} were checked by the audit only. The audit of the second pass found no error that affects the statements; it found that most of the Diophantine part of Section~\ref{sec:dioph} is contained in Berend's paper \cite{Brd}, which our first written version of that section did not cite, and it required the attributions given in Section~\ref{ssec:credits}. The computations described in Remark~\ref{rem:numerics} are numerical evidence only; no proof depends on them.
 
 \subsection{Organization}
-Section~\ref{sec:prelim} collects notation and basic facts. Section~\ref{sec:periodic} contains the periodization argument and its consequences. Section~\ref{sec:riesz} studies Riesz skeletons. Sections~\ref{sec:B} and~\ref{sec:H} prove Theorems~\ref{thm:B} and~\ref{thm:H}. Section~\ref{sec:further} contains further observations, and Section~\ref{sec:open} lists open problems.
+Section~\ref{sec:prelim} collects notation and basic facts. Section~\ref{sec:periodic} contains the periodization argument and its consequences. Section~\ref{sec:riesz} studies Riesz skeletons. Sections~\ref{sec:B} and~\ref{sec:H} prove Theorems~\ref{thm:B} and~\ref{thm:H}. Section~\ref{sec:further} contains further observations. Section~\ref{sec:dioph} constructs Riesz skeletons with full periodizations, discusses the consequences for Question~\ref{q:NO}, and proves two restrictions on examples with spectra in such skeletons. Section~\ref{sec:open} lists open problems.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -261,6 +276,8 @@ The terms are nonnegative and $\sum_{i<J}|\Sigma_\nu\cap L_{J,i}|\le M$, so summ
 (3) If the $k_j$ are increasing positive integers and $\eta\in(0,1/2)$, then $\{P\in\R/\Z:\|Pk_j\|\le\eta\text{ for all }j\}$ is an $H$-set in the sense of Rajchman \cite[Vol.~I, Ch.~IX]{Zy}, since $k_jP$ avoids the arc $(\eta,1-\eta)$ modulo $1$ for all $j$. Lemma~\ref{lem:nested} shows by nested intervals that such sets are nonempty when $k_j$ grows fast enough.
 
 (4) The sets excluded by Corollary~\ref{cor:fast} can have uniform density zero. In case (b), $A_jk_j\le k_{j+1}/9\le A_{j+1}k_{j+1}/9$ gives $r_J\le\frac98A_{J-1}k_{J-1}\le k_J/8$ for $J\ge2$; since $4W<k_1/2$, condition (S1) of Section~\ref{ssec:results} holds. Also $C_J/k_J\le k_1^{-1}\prod_{j<J}(3j^2)^{-1}$, so (S2) holds, and $\Dstar(\Lambda+[-W,W])=0$ by Lemma~\ref{lem:S}(b). In case (a) with $k_{j+1}\ge(4d+2)k_j$, the set $\Lambda^{[d]}$ is contained in the Riesz skeleton with $A_j=d$. For it $r_J=d\sum_{j<J}k_j\le\frac{d(4d+2)}{4d+1}k_{J-1}$, so $k_J-4r_J\ge\frac{4d+2}{4d+1}k_{J-1}>4W$, and $C_J/k_J\le2^{1-J}/k_1$; so (S1) and (S2) hold, and $\Dstar(\Lambda^{[d]}+[-W,W])=0$.
+
+(5) Proposition~\ref{prop:sharp}(c), which is due in substance to Berend \cite[Theorem~3.2(1)]{Brd}, excludes every Riesz skeleton with $\sum_jA_jk_j/k_{j+1}<\infty$; case (b) is a special case. Bounded ratios $k_{j+1}/k_j$ do not lead to such exclusions in general: the Riesz skeletons with $k_j=W\theta^j$ and $A_j=A$, where $\theta>4A+1$ is not a Pisot number, satisfy (S1) and (S2), and $\Lambda+[-W,W]+c\Z=\R$ for every $c>0$ (Corollary~\ref{cor:dioph}), so neither Proposition~\ref{prop:A} nor Lemma~\ref{lem:nested} gives information on them. For integer ratios and for the Pisot ratio $(5+\sqrt{29})/2$ periodic gaps do occur (Proposition~\ref{prop:sharp}(a),~(b)).
 \end{remark}
 
 \section{Riesz skeletons}\label{sec:riesz}
@@ -354,7 +371,7 @@ For every $W>0$ and every sequence $(A_j)$ of positive integers there is a seque
 Properties (i) and (ii) follow from Lemma~\ref{lem:S} and Theorem~\ref{thm:B}. For (iii) we dilate. Let $s=4W$ and $W'=W/s=1/4$. By Lemma~\ref{lem:S}(c) with $c=1$ there are positive integers $k'_j$ satisfying (S1) and (S2) for $(A_j)$ and $W'$; put $k_j=sk'_j$. Conditions (S1) and (S2) are invariant under the simultaneous dilation $k_j\mapsto sk_j$, $W\mapsto sW$, because $r_J$ scales by $s$ and $C_J$ does not change; so $(k_j)$ satisfies (S1) and (S2) for $(A_j)$ and $W$. The Riesz skeleton $\Lambda'_1$ built from $(k'_j)$ with all $A_j$ replaced by $1$ is contained in the Riesz skeleton $\Lambda'$ built from $(k'_j)$ and $(A_j)$, and it satisfies (S1) for $W'$, since its numbers $r_J$ are at most those of $\Lambda'$. Proposition~\ref{prop:C} gives a measure $\nu'$ with $\wh{\nu'}$ vanishing outside $\Lambda'_1+[-W',W']\subset\Lambda'+[-W',W']$. Let $\nu$ be the image of $\nu'$ under $x\mapsto x/s$. Then $\wh\nu(\xi)=\wh{\nu'}(\xi/s)$, so $\wh\nu$ vanishes outside $s(\Lambda'+[-W',W'])=\Lambda+[-W,W]$, and $\nu$ is concentrated on a null set. The skeletons constructed for (iii) lie in $4W\Z$; by Corollary~\ref{cor:A3}(a) with $c=4W$ and $b=W$, no nonzero function vanishing off a set of finite measure has its spectrum in $\Lambda+[-W,W]$, so for these skeletons property (ii) also follows from the periodization argument.
 \end{proof}
 
-For a Riesz skeleton satisfying (S1) and (S2), Nazarov's theorem does not apply, since (3.4) fails (Remark~\ref{rem:fast}(2)), but property (ii) follows from the periodization argument unless $\Lambda+[-W,W]+c\Z$ has full measure for every $c>0$; no such Riesz skeleton is known (Section~\ref{ssec:scope} and Problem~\ref{prob:dioph}).
+For a Riesz skeleton satisfying (S1) and (S2), Nazarov's theorem does not apply, since (3.4) fails (Remark~\ref{rem:fast}(2)), but property (ii) follows from the periodization argument unless $\Lambda+[-W,W]+c\Z$ has full measure for every $c>0$. Riesz skeletons satisfying (S1) and (S2) for which $\Lambda+[-W,W]+c\Z=\R$ for every $c>0$ exist (Corollary~\ref{cor:dioph}); for them property (ii) is not available from the known exclusions (Corollary~\ref{cor:class}).
 
 \begin{corollary}\label{cor:B2}
 Let $W,V\ge0$ with $W+V>0$, let $\Lambda\subset\R$ be such that $\Lambda\cup(\Lambda+\Lambda)$ is $4(W+V)$-separated, and let $\Lambda'\subset\Lambda+[-V,V]$. If $|S|<\infty$ and $\spec\one_S\subset\Lambda'+[-W,W]$, then $|S|=0$.
@@ -514,7 +531,7 @@ The functions $F_n$ converge in $L^2(\T)$ to the indicator function of a set $A\
 By induction, $0\le F_n\le1$ and $\spec F_n\subset[-q_n,q_n]$, and $\spec G_n\subset\pm k_n+[-2q_{n-1},2q_{n-1}]$. Since $k_n>4q_{n-1}$, we get $\int G_n=\int F_{n-1}G_n=0$ and $\int G_n^2=\frac12\int F_{n-1}^2(1-F_{n-1})^2$, and the functions $F_0,G_1,G_2,\dots$ are orthogonal. Moreover $I_n=\int F_n(1-F_n)=I_{n-1}-\int G_n^2$, so $\sum_n\int F_{n-1}^2(1-F_{n-1})^2=2\sum_n\int G_n^2\le2I_0$. Hence $F_n$ converges in $L^2(\T)$ to a function $F$ with $F(1-F)=0$ almost everywhere, so $F=\one_A$, and $|A|=\lim\int F_n=\int F_0=1/4$. The spectrum $K$ lies in $[-1,1]\cup\bigcup_n\pm(k_n+[-2q_{n-1},2q_{n-1}])$. Fix $R$ and $X$, and let $n(X)$ be the largest $n$ with $k_n-2q_{n-1}<(X+1)R$. The piece $[-1,1]$ meets at most $3$ blocks $[jR,(j+1)R)$, and each piece $\pm(k_n+[-2q_{n-1},2q_{n-1}])$ meets at most $4q_{n-1}/R+2$ blocks; only pieces with $n\le n(X)$ meet blocks with $|j|\le X$. Since $q_n\ge4q_{n-1}$, we have $\sum_{n\le n(X)}q_{n-1}\le\frac43q_{n(X)-1}$, and $(4n-2)q_{n-1}\le k_n-2q_{n-1}$ gives $q_{n(X)-1}\le(X+1)R/(2n(X))$. So the number of blocks is at most $3+4n(X)+\frac{16(X+1)}{3n(X)}$. As $X\to\infty$, $n(X)\to\infty$, and $n(X)=O(\log X)$ because $q_n\ge4^n$. This gives the claim.
 \end{proof}
 
-Thus a function on the circle can vanish on a set of positive measure while, at every scale $R$, its spectrum meets a set of $R$-blocks of centred density zero. A proof of a negative answer to Question~\ref{q:NO} through the individual fibres $g_\alpha$ of Lemma~\ref{lem:zak} must therefore use more than these two properties of a single fibre.
+Thus a function on the circle can vanish on a set of positive measure while, at every scale $R$, its spectrum meets a set of $R$-blocks of centred density zero. A proof of a negative answer to Question~\ref{q:NO} through the individual fibres $g_\alpha$ of Lemma~\ref{lem:zak} must therefore use more than these two properties of a single fibre. For the skeletons of Section~\ref{sec:dioph} the possible fibres are described in Proposition~\ref{prop:fibres}.
 
 \subsection{Multiplicative constructions}
 The following identity is elementary.
@@ -572,26 +589,231 @@ For (a), expand $\wh{|F|^2}(\xi)=\int\wh F(\eta)\overline{\wh F(\eta-\xi)}\dd\et
 
 Besides the measure of $S$, the function $F$ enters Proposition~\ref{prop:L2} only through the constant $C$ in the hypothesis $M_J\le C\sigma_J^4$, which appears in \eqref{eq:star}. For product-like amplitudes this hypothesis holds only with a constant $C$ that grows exponentially with the number of levels: if $X_t=\beta(t)\prod_{j\in L}(1+\cos2\pi\varphi_j)$ for a finite set $L$ of levels, then $M_J/\sigma_J^4=(35/18)^{|L|}$, because $\mathbb E(1+\cos2\pi\varphi)^2=\frac32$ and $\mathbb E(1+\cos2\pi\varphi)^4=\frac{35}8$. Such amplitudes arise for the truncated Riesz products $F_0\prod_{j=J}^{N}(1+\cos2\pi k_jt)$, with $F_0$ as in Proposition~\ref{prop:C} and $L=\{J,\dots,N\}$.
 
+\section{Riesz skeletons with full periodizations}\label{sec:dioph}
+
+By Proposition~\ref{prop:A}(A1), an example can have its spectrum in $\Lambda+[-W,W]$ only if $\Lambda+[-W,W]+c\Z$ has full measure for every $c>0$. In this section we show that Riesz skeletons satisfying (S1) and (S2) can have this property in the strongest form, we discuss what is then known about examples with spectra in such skeletons, and we prove two restrictions on them. Most of the Diophantine part is known; see Section~\ref{ssec:credits}. For a Riesz skeleton $\Lambda$ and $J\ge1$ we use the sets $\Lambda_{<J}$ and $\Lambda_{\ge J}$ defined in the proof of Lemma~\ref{lem:S}(b); thus $\Lambda=\Lambda_{<J}+\Lambda_{\ge J}$, $\Lambda_{<1}=\{0\}$ and $\Lambda_{\ge1}=\Lambda$. Under (S1) the map $\iota$ is injective on $\Bx_A$ (Lemma~\ref{lem:S}(a)), so $\Lambda_{<J}$ has exactly $C_J$ elements.
+
+\subsection{Berend's criterion}
+For positive numbers $k_j$ consider the condition
+\[
+\textup{(H)}\qquad\text{there is no real }\beta\ne0\text{ with }\sum_{j\ge1}\|\beta k_j\|<\infty.
+\]
+
+\begin{proposition}[Berend]\label{prop:berend}
+Let $(k_j)_{j\ge1}$ be positive numbers satisfying \textup{(H)}, let $(A_j)_{j\ge1}$ be positive integers, and let $\Lambda$ be the Riesz skeleton. Then $\alpha\Lambda_{\ge N}+\Z$ is dense in $\R$ for every real $\alpha\ne0$ and every $N\ge1$. Consequently $\Lambda_{\ge N}+(-\eps,\eps)+c\Z=\R$ for all $c>0$, $\eps>0$ and $N\ge1$; in particular $\Lambda+[-W,W]+c\Z=\R$ for every $c>0$.
+\end{proposition}
+
+\begin{proof}
+Fix $\alpha\ne0$ and $N$, and for $j\ge N$ let $x_j\in[0,1)$ be congruent to $\alpha k_j$ modulo $1$. Since $A_j\ge1$, every sum $\sum_{j\in F}\alpha k_j$ over a finite set $F\subset\{N,N+1,\dots\}$ lies in $\alpha\Lambda_{\ge N}$, so it suffices to show that the set $E$ of the sums $\sum_{j\in F}x_j$ is dense modulo $1$. For $h\in\N$, condition (H) with $\beta=h\alpha$ gives $\sum_{j\ge N}\|hx_j\|=\infty$. This is the situation of Berend's criterion \cite[Proposition~2.1(1)]{Brd}; for completeness we give his argument.
+
+We identify $\T=\R/\Z$ with $[0,1)$. The set $L\subset\T$ of limit points of $(x_j)$ is nonempty. Every finite sum of elements of $L$, with repetitions allowed, is a limit of sums $x_{j_1}+\dots+x_{j_r}$ with distinct indices, so the closure $\overline E$ of $E$ in $\T$ contains the closed subsemigroup of $\T$ generated by $L$. This subsemigroup is a subgroup, since for every $y\in\T$ the point $-y$ is a limit of multiples $ny$ with $n\in\N$. If the closed subgroup generated by $L$ is $\T$, we are done. Otherwise it is finite, and $L\subset q^{-1}\Z/\Z$ for some $q\in\N$. Split the indices $j\ge N$ into the $2q$ classes $I_i=\{j:x_j\in[\frac{i-1}{2q},\frac i{2q})\}$, $1\le i\le2q$. Since $\sum_{j\ge N}\|qx_j\|=\infty$, some class $I=I_i$ satisfies $\sum_{j\in I}\|qx_j\|=\infty$; in particular $I$ is infinite. Exactly one endpoint $e$ of $[\frac{i-1}{2q},\frac i{2q}]$ lies in $q^{-1}\Z$, and since all limit points of $(x_j)$ lie in $q^{-1}\Z/\Z$, we have $x_j\to e$ as $j\to\infty$ in $I$. The numbers $x_j-e$, $j\in I$, all have the same sign or vanish, and $|x_j-e|\le1/(2q)$, so that $\|qx_j\|=q|x_j-e|$. Write $I=\{j_1<j_2<\cdots\}$ and put $\beta_n=\sum_{l=(n-1)q+1}^{nq}(x_{j_l}-e)$. Then $\beta_n\to0$, the $\beta_n$ have a common sign, $\sum_n|\beta_n|=q^{-1}\sum_{j\in I}\|qx_j\|=\infty$, and for every finite set $F\subset\N$ the number $\sum_{n\in F}\beta_n$ is congruent modulo $1$ to an element of $E$, because $qe\in\Z$. Suppose that $\beta_n\ge0$ for all $n$; the other case is symmetric. Given $t\in[0,1)$ and $\delta>0$, choose $n_0$ with $\beta_n<\delta$ for $n\ge n_0$, and add $\beta_{n_0},\beta_{n_0+1},\dots$ as long as the sum does not exceed $t$. Since $\sum_n\beta_n=\infty$, this stops, and the last sum lies in $(t-\delta,t]$. Hence $E$ is dense modulo $1$.
+
+For the consequence, let $c,\eps>0$ and $\xi\in\R$, and apply the density with $\alpha=1/c$: there are $\lambda\in\Lambda_{\ge N}$ and $n\in\Z$ with $|\xi/c-\lambda/c-n|<\eps/c$, that is, $\xi\in\lambda+(-\eps,\eps)+nc$.
+\end{proof}
+
+\begin{remark}\label{rem:berend}
+(1) Conversely, if $\sum_jA_j\|\beta k_j\|<\infty$ for some $\beta>0$, for instance if $\sup_jA_j<\infty$ and (H) fails, choose $N$ with $\sum_{j\ge N}A_j\|\beta k_j\|<\frac14$. Then $\|\beta\lambda\|<\frac14$ for every $\lambda\in\Lambda_{\ge N}$, so $\beta\Lambda_{\ge N}+\Z$ is not dense, and $\Lambda_{\ge N}+(-\eps,\eps)+\beta^{-1}\Z\ne\R$ for $\eps<1/(4\beta)$. This is the tail form of \cite[Proposition~2.1(2)]{Brd}. Thus, for bounded $A_j$, condition (H) holds if and only if $\alpha\Lambda_{\ge N}+\Z$ is dense for all $\alpha\ne0$ and $N\ge1$.
+
+(2) The hypothesis $A_j\ge1$ is needed: if $A_j=0$ were allowed for all $j$, then $\Lambda=\{0\}$, while $(k_j)$ may satisfy (H).
+\end{remark}
+
+\begin{lemma}\label{lem:twosided}
+Let $\Lambda$ be a Riesz skeleton satisfying \textup{(S1)}, and assume that $(k_j)$ satisfies \textup{(H)}. Then for all $c>0$, $\eps>0$ and $\xi\in\R$ the set $\{n\in\Z:\xi+nc\in\Lambda+(-\eps,\eps)\}$ contains infinitely many positive and infinitely many negative integers.
+\end{lemma}
+
+\begin{proof}
+The open sets $U_M=\{x\in\R:\|x-\lambda'/c\|<\eps/c\text{ for some }\lambda'\in\Lambda_{<M}\}$ are invariant under translation by $\Z$, increase with $M$, and cover $\R$ by Proposition~\ref{prop:berend} with $\alpha=1/c$ and $N=1$. By compactness of $\T$, $U_M=\R$ for some $M$. For $J\ge M$ choose $\lambda'\in\Lambda_{<M}$ with $\|(\xi-k_J-\lambda')/c\|<\eps/c$, and put $\lambda=k_J+\lambda'$; then $\lambda\in\Lambda$, since $\lambda'$ involves only indices $j<M\le J$. There is $n\in\Z$ with $|\xi+nc-\lambda|<\eps$, and $nc>\lambda-\xi-\eps\ge k_J-r_J-\xi-\eps$, which tends to $+\infty$ as $J\to\infty$ by (S1). This gives infinitely many positive $n$; for negative $n$ use $\lambda=-k_J+\lambda'$.
+\end{proof}
+
+\subsection{Geometric skeletons}
+For $k_j=W\theta^j$, condition (H) is a statement about the fractional parts of $\lambda\theta^n$. We use two classical results.
+
+\begin{lemma}\label{lem:rational}
+Let $\theta=p/q$ with coprime integers $p>q\ge2$, and let $\lambda\ne0$ be real. Then $\|\lambda\theta^n\|$ does not tend to $0$ as $n\to\infty$.
+\end{lemma}
+
+\begin{proof}
+This is a special case of \cite[Corollary~2.6]{Bu}, which says that the sequence $(\lambda\theta^n)$ has infinitely many limit points modulo $1$. A direct argument: suppose that $\|\lambda\theta^n\|\to0$, and write $\lambda\theta^n=a_n+\delta_n$ with $a_n\in\Z$ and $|\delta_n|=\|\lambda\theta^n\|$. Then $qa_{n+1}-pa_n=p\delta_n-q\delta_{n+1}$ is an integer of modulus less than $1$ for large $n$, hence zero. So $a_{n+1}=(p/q)a_n$ for $n\ge n_0$, and $q^m$ divides $a_{n_0}$ for every $m\in\N$; thus $a_{n_0}=0$, and $a_n=0$ for all $n\ge n_0$, which contradicts $|\lambda\theta^n|\to\infty$.
+\end{proof}
+
+\begin{theorem}[Pisot]\label{thm:pisot}
+Let $\theta>1$ and $\lambda\ne0$ be real numbers such that $\sum_{n\ge0}\|\lambda\theta^n\|^2<\infty$. Then $\theta$ is a Pisot number and $\lambda\in\Q(\theta)$.
+\end{theorem}
+
+This is \cite{Pi}; see \cite[Theorem~2.1]{Bu} and \cite[Ch.~I, \S3, Theorem~A]{Sa}. No algebraicity of $\theta$ is assumed. Under the weaker hypothesis $\|\lambda\theta^n\|\to0$, the same conclusion is known only for algebraic $\theta$ (Hardy; see \cite[Theorem~2.5]{Bu}); we do not use this.
+
+\begin{corollary}\label{cor:dioph}
+Let $W>0$ and $A\in\N$, let $\theta>4A+1$ be a real number that is not a Pisot number, and let $\Lambda$ be the Riesz skeleton with $k_j=W\theta^j$ and $A_j=A$ for all $j\ge1$. Then:
+\begin{enumerate}
+\item[(i)] $\Lambda$ satisfies \textup{(S1)} and \textup{(S2)}; hence $\Lambda\cup(\Lambda+\Lambda)$ is $4W$-separated and $\Dstar(\Lambda+[-W,W])=0$;
+\item[(ii)] $(k_j)$ satisfies \textup{(H)}; hence $\Lambda_{\ge N}+(-\eps,\eps)+c\Z=\R$ for all $c>0$, $\eps>0$ and $N\ge1$, and in particular $\Lambda+[-W,W]+c\Z=\R$ for every $c>0$;
+\item[(iii)] for every $c>0$ the $C_J=(2A+1)^{J-1}$ points $\lambda/c$, $\lambda\in\Lambda_{<J}$, become equidistributed modulo $1$ as $J\to\infty$: $\#\{\lambda\in\Lambda_{<J}:\lambda/c\in I+\Z\}=C_J(|I|+o(1))$ as $J\to\infty$, uniformly over intervals $I\subset\R$ of length at most $1$.
+\end{enumerate}
+\end{corollary}
+
+The hypothesis on $\theta$ holds for every rational $\theta>4A+1$ that is not an integer, for instance $\theta=11/2$ when $A=1$, since such numbers are not algebraic integers. It also holds for $\theta=\sqrt{30}$ when $A=1$, since the conjugate $-\sqrt{30}$ has modulus larger than $1$, and for every transcendental $\theta>4A+1$. As there are only countably many Pisot numbers, for each $A$ the conclusion holds for all $\theta>4A+1$ outside a countable set.
+
+\begin{proof}
+(i) We have $r_J=AW(\theta^J-\theta)/(\theta-1)$. Since $4A<\theta-1$ and $\theta>4$, we get $4(r_J+W)\le W(\theta^J-\theta)+4W<W\theta^J=k_J$, which is (S1). Since $\theta>2A+1$, $C_J/k_J=(2A+1)^{J-1}/(W\theta^J)\to0$, which is (S2). The rest follows from Lemma~\ref{lem:S}(a),~(b).
+
+(ii) Suppose that $\sum_j\|\beta k_j\|<\infty$ for some $\beta\ne0$, and put $\lambda=\beta W\ne0$. Since $\|x\|^2\le\|x\|/2$, we get $\sum_{n\ge0}\|\lambda\theta^n\|^2<\infty$, and Theorem~\ref{thm:pisot} shows that $\theta$ is a Pisot number, a contradiction. (For rational $\theta$, Lemma~\ref{lem:rational} gives the contradiction directly.) So (H) holds, and Proposition~\ref{prop:berend} applies.
+
+(iii) Let $D_A(x)=\sum_{|m|\le A}e^{2\pi imx}=1+2\sum_{m=1}^A\cos2\pi mx$. Since $\iota$ is injective on $\Bx_A$, for $h\in\Z$ we have
+\[
+\frac1{C_J}\sum_{\lambda\in\Lambda_{<J}}e^{2\pi ih\lambda/c}=\prod_{j<J}\frac{D_A(hk_j/c)}{2A+1}.
+\]
+The function $D_A$ is real, $|D_A(x)|<2A+1$ for $x\notin\Z$, and $2A+1-D_A(x)\ge2(1-\cos2\pi x)\ge16\|x\|^2$; by continuity and compactness there is $\kappa_A>0$ with $|D_A(x)|\le(2A+1)(1-\kappa_A\|x\|^2)$ for all $x$. For $h\ne0$ the modulus of the average above is therefore at most $\exp(-\kappa_A\sum_{j<J}\|(hW/c)\theta^j\|^2)$, which tends to $0$ because $\sum_j\|(hW/c)\theta^j\|^2=\infty$ by Theorem~\ref{thm:pisot}. Hence the probability measures $C_J^{-1}\sum_{\lambda\in\Lambda_{<J}}\delta_{\lambda/c+\Z}$ on $\T$ converge weak-$*$ to Haar measure, since trigonometric polynomials are dense in $C(\T)$. As Haar measure has no atoms, their values on arcs converge to the lengths of the arcs, uniformly, because every arc can be squeezed between finite unions of arcs with endpoints in a fixed finite set. This is the argument of \cite[Proposition~2.2]{Brd}.
+\end{proof}
+
+\begin{remark}\label{rem:dioph}
+(1) For $\theta=11/2$ the numbers $k_j=W(11/2)^j$ are linearly dependent over $\Q$, and the group generated by $\Lambda$ is $11W\Z[\frac12]$: it lies in $11W\Z[\frac12]$ because $k_j=11^{j-1}\cdot11W/2^j$, it contains $11W/2=k_1$, and if it contains $11W/2^{j-1}$, then it contains $11W/2^j=k_j-\frac{11^{j-1}-1}2\cdot\frac{11W}{2^{j-1}}$. For transcendental $\theta$, and almost surely in Proposition~\ref{prop:random} below, the $k_j$ are linearly independent over $\Q$. Theorems~\ref{thm:B} and~\ref{thm:H} apply in both cases (Remark~\ref{rem:H}(1)).
+
+(2) For $A=1$ we have $(r_J+W)/k_J=(1-\theta^{-J})/(\theta-1)<1/(\theta-1)$. By Remark~\ref{rem:B6riesz}, Corollary~\ref{cor:B6} applies to these skeletons when $\theta\ge4d-3$, and Corollary~\ref{cor:B7} applies when $\theta\ge8r+1$. For instance, for $\theta=19/2$ and $A=1$ the hypotheses of Corollary~\ref{cor:dioph} hold, and no nonzero function vanishing off a set of finite measure that takes at most three values, one of them $0$, or whose modulus takes only one nonzero value, has its spectrum in $\Lambda+[-W,W]$.
+\end{remark}
+
+\subsection{Random ratios}
+
+\begin{proposition}\label{prop:random}
+Let $W>0$, $A\in\N$, $a>4A+1$, $\kappa>0$, $D>0$ and $k_1>4W$. Let $\rho_1,\rho_2,\dots$ be independent random variables, each with a density that is bounded by $D$ and vanishes outside $[a,a+\kappa]$, and put $k_{j+1}=\rho_jk_j$ and $A_j=A$ for $j\ge1$. Then every realization of the Riesz skeleton $\Lambda$ satisfies \textup{(S1)} and \textup{(S2)}. Almost surely the $k_j$ are linearly independent over $\Q$ and satisfy \textup{(H)}, so that $\Lambda_{\ge N}+(-\eps,\eps)+c\Z=\R$ for all $c>0$, $\eps>0$ and $N\ge1$.
+\end{proposition}
+
+\begin{proof}
+\emph{(S1) and (S2).} Since $k_{j+1}-k_j\ge(a-1)k_j$, we have $\sum_{j<J}k_j\le(k_J-k_1)/(a-1)$. With $b=4A/(a-1)<1$ this gives $k_J-4r_J\ge k_J-b(k_J-k_1)\ge k_1>4W$, which is (S1), and $C_J/k_J\le(2A+1)^{J-1}/(k_1a^{J-1})\to0$, which is (S2).
+
+\emph{Linear independence.} Given $\rho_1,\dots,\rho_{j-1}$, the $\Q$-linear span $V_j$ of $k_1,\dots,k_j$ is countable, and $\rho_j$ is independent of $\rho_1,\dots,\rho_{j-1}$ and has a density. Hence $k_{j+1}=\rho_jk_j\notin V_j$ almost surely, for every $j$.
+
+\emph{Non-concentration.} Let $c_*=1/(4D(\kappa+2))$; note that $D\kappa\ge1$, so $c_*<\frac14$. For every integer $m\ne0$ and every $j$, the set of $\rho\in[a,a+\kappa]$ with $\|\rho m\|<c_*$ is covered by at most $\kappa|m|+2$ intervals of length $2c_*/|m|$, so
+\[
+\mathbb P(\|\rho_jm\|<c_*)\le D(\kappa|m|+2)\frac{2c_*}{|m|}\le2c_*D(\kappa+2)=\frac12.
+\]
+
+\emph{(H).} Suppose that $\beta\ne0$ and $\sum_j\|\beta k_j\|<\infty$, and write $\beta k_j=n_j+\delta_j$ with $n_j\in\Z$ and $|\delta_j|=\|\beta k_j\|$. Then $n_{j+1}-\rho_jn_j=\rho_j\delta_j-\delta_{j+1}$, so $\|\rho_jn_j\|\le(a+\kappa)|\delta_j|+|\delta_{j+1}|$ and $\sum_j\|\rho_jn_j\|<\infty$. Moreover $n_j\ne0$ for large $j$, because $|\beta k_j|\to\infty$, and $|n_{j+1}-\rho_jn_j|<\frac12$ for large $j$, so that $n_{j+1}$ is the integer nearest to $\rho_jn_j$. For $j_1\in\N$ and an integer $n\ne0$ define $m_{j_1}=n$ and, recursively, let $m_{j+1}$ be the integer nearest to $\rho_jm_j$ (the smaller one in case of a tie), and let $\mathcal E(j_1,n)$ be the event that $m_j\ne0$ for all $j\ge j_1$ and $\sum_{j\ge j_1}\|\rho_jm_j\|<\infty$. We have shown that if (H) fails, then some event $\mathcal E(j_1,n)$ occurs. There are countably many such events, and we show that each of them has probability $0$. The integer $m_j$ is a function of $\rho_{j_1},\dots,\rho_{j-1}$, and $\rho_j$ is independent of these variables. By the non-concentration bound, the conditional probability of $\{m_j\ne0,\ \|\rho_jm_j\|<c_*\}$ given $\rho_1,\dots,\rho_{j-1}$ is at most $\frac12$, and by induction the probability that this event occurs for all $j$ with $M\le j\le M+L$ is at most $2^{-L-1}$, for all $M\ge j_1$ and $L\ge0$. So almost surely, for every $M\ge j_1$ there is $j\ge M$ with $m_j=0$ or $\|\rho_jm_j\|\ge c_*$. On $\mathcal E(j_1,n)$ this means that $\|\rho_jm_j\|\ge c_*$ for infinitely many $j$, which contradicts $\sum_j\|\rho_jm_j\|<\infty$. Hence $\mathbb P(\mathcal E(j_1,n))=0$, and (H) holds almost surely. The last assertion follows from Proposition~\ref{prop:berend}.
+\end{proof}
+
+\begin{remark}\label{rem:random}
+Some hypothesis on the laws of the ratios is needed. If $A=1$, $k_1=6W$, and the $\rho_j$ are independent and uniformly distributed on the two-point set $\{6,7\}\subset[6,7]$, then $\Lambda\subset6W\Z$ for every realization, and $\Lambda+[-W,W]+6W\Z$ misses $(W,5W)+6W\Z$ (Corollary~\ref{cor:A3}(a)). The proof of Proposition~\ref{prop:random} only uses that $\mathbb P(\|\rho_jm\|<c_*)\le1-p_*$ for all $j$ and all integers $m\ne0$, for some constants $c_*>0$ and $p_*>0$.
+\end{remark}
+
+\subsection{Sharpness}
+
+\begin{proposition}\label{prop:sharp}
+Let $W>0$.
+\begin{enumerate}
+\item[(a)] Let $\theta=(5+\sqrt{29})/2$, $k_j=W\theta^j$ and $A_j=1$. Then $\Lambda$ satisfies \textup{(S1)} and \textup{(S2)}, and $\|\xi/(W\theta)\|\le\frac1{\theta-1}+\frac1\theta=0.43109\ldots$ for every $\xi\in\Lambda+[-W,W]$.
+\item[(b)] Let $\theta\ge3$ be an integer, let $k_j=W\theta^j$, and let $(A_j)$ be arbitrary. Then $\Lambda\subset W\theta\Z$.
+\item[(c)] Let $\Lambda$ be a Riesz skeleton with $\sum_jA_jk_j/k_{j+1}<\infty$. Then there is $P>0$ with $\|P\xi\|\le\frac14$ for every $\xi\in\Lambda+[-W,W]$.
+\end{enumerate}
+In each case there are $c>0$ and a set of positive measure that is invariant under translation by $c\Z$ and disjoint from $\Lambda+[-W,W]$; so no nonzero function vanishing off a set of finite measure has its spectrum in $\Lambda+[-W,W]$.
+\end{proposition}
+
+\begin{proof}
+(a) The number $\theta$ is the larger root of $x^2-5x-1$, which is irreducible over $\Q$, and the other root is $\theta'=(5-\sqrt{29})/2=-1/\theta$; so $\theta$ is a Pisot number. Since $\theta>5$, (S1) and (S2) hold by the proof of Corollary~\ref{cor:dioph}(i), which only uses $\theta>4A+1$. The numbers $L_n=\theta^n+\theta'^n$ are integers, since $L_0=2$, $L_1=5$ and $L_{n+1}=5L_n+L_{n-1}$. Let $\xi=\sum_j\eps_jW\theta^j+w$ with $\eps_j\in\{-1,0,1\}$, finitely many nonzero, and $|w|\le W$. Then
+\[
+\frac{\xi}{W\theta}=\eps_1+\sum_{j\ge2}\eps_j\bigl(L_{j-1}-\theta'^{j-1}\bigr)+\frac w{W\theta}\equiv-\sum_{j\ge2}\eps_j\theta'^{j-1}+\frac w{W\theta}\pmod1,
+\]
+so $\|\xi/(W\theta)\|\le\sum_{m\ge1}\theta^{-m}+\theta^{-1}=\frac1{\theta-1}+\frac1\theta$. With $c=W\theta$, the set $\{\xi:\|\xi/c\|>0.4311\}$ has the required properties.
+
+(b) Each $k_j$ lies in $W\theta\Z$. Apply Corollary~\ref{cor:A3}(a) with $c=W\theta>2W$ and $b=W$.
+
+(c) Put $a_j=A_jk_j/k_{j+1}$. Since $\sum_ja_j<\infty$ and $A_j\ge1$, we have $k_j/k_{j+1}\le a_j\to0$; hence $k_j\to\infty$, and $r_j/k_j\to0$ because $r_{j+1}/k_{j+1}=a_j+(r_j/k_j)(k_j/k_{j+1})$. Choose $N$ with $\sum_{j\ge N}a_j\le\frac1{16}$ and $k_N\ge17\max\{W,r_N\}$. Apply Lemma~\ref{lem:nested} to the sequence $(k_j)_{j\ge N}$, with $\eta_j=k_j/k_{j+1}\le\frac1{16}$ and $P_0=(1+\eta_N)/k_N$; its hypotheses hold because $(1+2\eta_{j+1})k_j/(2\eta_j)=(1+2\eta_{j+1})k_{j+1}/2\le k_{j+1}$. It gives $P\in(0,P_0]$ with $\|Pk_j\|\le k_j/k_{j+1}$ for all $j\ge N$. Since $P_0\max\{W,r_N\}\le\frac{17}{16}\cdot\frac1{17}=\frac1{16}$, every $\xi=\sum_jm_jk_j+w\in\Lambda+[-W,W]$ satisfies
+\[
+\|P\xi\|\le Pr_N+\sum_{j\ge N}A_j\|Pk_j\|+PW\le\frac1{16}+\frac1{16}+\frac1{16}<\frac14.
+\]
+With $c=1/P$, the set $\{\xi:\|P\xi\|>\frac14\}$ has the required properties. The final assertion follows from Proposition~\ref{prop:A}(A1).
+\end{proof}
+
+In (a), the set $\Lambda+[-W,W]+W\theta\Z$ misses more than $13\%$ of each period. So the hypothesis in Corollary~\ref{cor:dioph} that $\theta$ is not a Pisot number cannot simply be dropped; we have not examined other Pisot numbers. Part (c) contains Corollary~\ref{cor:fast}(b) and needs no condition on the first terms of the skeleton. By (c), every skeleton in Problem~\ref{prob:M1} below has $\sum_jA_jk_j/k_{j+1}=\infty$; for the skeletons of Corollary~\ref{cor:dioph} this sum is $\sum_jA/\theta=\infty$.
+
+\subsection{Consequences for Question~\ref{q:NO}}
+
+\begin{corollary}\label{cor:class}
+Let $\Lambda$ be a skeleton as in Corollary~\ref{cor:dioph}, or a realization of the skeleton of Proposition~\ref{prop:random} that satisfies \textup{(H)}, and let $Q=\Lambda+[-W,W]$. Then:
+\begin{enumerate}
+\item[(i)] $\Lambda$ satisfies the hypotheses of Problem~\ref{prob:M1} below; in fact $Q+c\Z=\R$ for every $c>0$;
+\item[(ii)] for all $c>0$ and $\alpha\in\R$ both sets $\{n\ge0:\alpha+nc\in Q\}$ and $\{n\le0:\alpha+nc\in Q\}$ are infinite; so the necessary conditions (A1) and (A2) of Proposition~\ref{prop:A} hold for $Q$ in the strongest form, for every $c>0$ and every $\alpha$, and Proposition~\ref{prop:A} does not exclude spectra in $Q$;
+\item[(iii)] $Q$ violates Nazarov's condition (3.4), so his theorem quoted in Section~\ref{ssec:known}(5) does not apply;
+\item[(iv)] nevertheless, no indicator function of a set of finite positive measure has its spectrum in $Q$, and Theorem~\ref{thm:H} and Corollaries~\ref{cor:H1} and~\ref{cor:H2} apply to $\Lambda$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) follows from Corollary~\ref{cor:dioph}(i),~(ii) and Proposition~\ref{prop:random}. (ii) is Lemma~\ref{lem:twosided} with $\eps=W$. (iii) is Remark~\ref{rem:fast}(2), since (S1) holds. (iv) follows from Lemma~\ref{lem:S}(a) and Theorems~\ref{thm:B} and~\ref{thm:H}.
+\end{proof}
+
+Thus Theorem~\ref{thm:B} gives information on a non-empty class of skeletons on which the exclusions known to us are silent. The conditional criterion of Proposition~\ref{prop:L2} does not change this. For the skeletons of Corollary~\ref{cor:dioph} with $A=1$, its standing assumption $k_J\ge32(r_J+W)$ fails when $\theta<33$; when $\theta\ge33$, condition \eqref{eq:star} implies $8CC_0C_NW|S|<\theta$, because $k_J/(r_J+W)=\theta^J(\theta-1)/(\theta^J-1)\le\theta$, so it excludes only functions for which $CW|S|$ is small.
+
+\subsection{Two restrictions on examples}
+For the skeletons of Corollary~\ref{cor:dioph}, the fibres of the periodization of Lemma~\ref{lem:zak} have the following structure. If $F$ vanishes off a set of finite measure and $\spec F\subset Q=\Lambda+[-W,W]$, then by Lemma~\ref{lem:zak}(i) with $p=1/c$ the Fourier coefficients of the fibre $g_\alpha$ vanish outside the set $K(\alpha)$ defined below.
+
+\begin{proposition}\label{prop:fibres}
+Let $\Lambda$ be a skeleton as in Corollary~\ref{cor:dioph}, let $Q=\Lambda+[-W,W]$ and $c>2W$, and put $s=\log(2A+1)/\log\theta\in(0,1)$ and $K(\alpha)=\{n\in\Z:\alpha+nc\in Q\}$ for $\alpha\in\R$.
+\begin{enumerate}
+\item[(i)] For every $\alpha$, the set $K(\alpha)$ contains infinitely many positive and infinitely many negative integers.
+\item[(ii)] $\#(K(\alpha)\cap[M-N,M+N])\le c_2N^s$ for all $\alpha,M\in\R$ and $N\ge1$, where $c_2=2(4(c+W)/W)^s$.
+\item[(iii)] There are $c_1>0$ and $N_0$ such that $\#(K(\alpha)\cap[-N,N])\ge c_1N^s$ for all $\alpha\in[0,c)$ and $N\ge N_0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) is Lemma~\ref{lem:twosided} with $\eps=W$, since (H) holds by Corollary~\ref{cor:dioph}(ii).
+
+(ii) If $n\in K(\alpha)\cap[M-N,M+N]$, then $\alpha+nc\in\lambda+[-W,W]$ for some $\lambda\in\Lambda$, and different $n$ give different $\lambda$ because $c>2W$. These $\lambda$ lie in an interval of length $2(Nc+W)$. Let $J\ge0$ be the least integer with $k_{J+1}\ge4(Nc+W)$. The set $\Lambda$ is the disjoint union of the translates $\mu+\Lambda_{<J+1}$, $\mu\in\Lambda_{\ge J+1}$, each of which has $(2A+1)^J$ points and lies in $\mu+[-r_{J+1},r_{J+1}]$, and distinct $\mu$ differ by more than $k_{J+1}/2$ (proof of Lemma~\ref{lem:S}(b)). Since $2r_{J+1}<k_{J+1}/2$, an interval of length at most $k_{J+1}/2$ meets at most two of these translates, so there are at most $2(2A+1)^J$ such $\lambda$. If $J\ge1$, then $W\theta^J=k_J<4(Nc+W)\le4N(c+W)$, so $(2A+1)^J=\theta^{Js}<(4N(c+W)/W)^s$; this also holds if $J=0$. Hence the count is at most $c_2N^s$.
+
+(iii) By Corollary~\ref{cor:dioph}(iii) applied to the intervals $[(\alpha-W)/c,(\alpha+W)/c]$, of length $2W/c<1$, there is $J_0$ such that for all $J\ge J_0$ and all $\alpha$ at least $C_JW/c$ points $\lambda\in\Lambda_{<J}$ lie in $\alpha+[-W,W]+c\Z$. For each such $\lambda$ there is $n\in\Z$ with $\alpha+nc\in\lambda+[-W,W]\subset Q$, and distinct $\lambda$ give distinct $n$, because $\Lambda$ is $4W$-separated. For $\alpha\in[0,c)$ we have $|n|c\le|\lambda|+W+|\alpha|<r_J+W+c$. Given $N$, let $J$ be the largest integer with $r_J+W+c\le Nc$; then all these $n$ lie in $[-N,N]$. By the maximality of $J$ and since $r_{J+1}<k_{J+1}/4$, we have $W\theta^{J+1}/4>Nc-W-c\ge Nc/2$ when $N\ge2(W+c)/c$, and then $C_J=(2A+1)^{J-1}=\theta^{(J-1)s}>(2Nc/(W\theta^2))^s$. Hence $\#(K(\alpha)\cap[-N,N])\ge(W/c)(2c/(W\theta^2))^sN^s$ as soon as $N\ge2(W+c)/c$ and $J\ge J_0$, which holds for all large $N$.
+\end{proof}
+
+For $\theta=11/2$ and $A=1$ the exponent is $s=\log3/\log5.5=0.644\ldots$. So every fibre has density zero, is unbounded in both directions, and has of the order of $N^s$ elements in $[-N,N]$; in particular it is neither bounded on one side, as in the proof of Proposition~\ref{prop:A}(A2), nor lacunary in the sense of Hadamard, since lacunary sets have $O(\log N)$ elements in $[-N,N]$.
+
+The second restriction concerns products as in Proposition~\ref{prop:norm}, with phases. Their partial products have spectra in $\Lambda_1+[-W',W']$, where $\Lambda_1$ is the Riesz skeleton with $A_j=1$, and the growth condition below is (S1) for $\Lambda_1$ with $W'$ in place of $W$.
+
+\begin{proposition}\label{prop:products}
+Let $W_j>0$ for $j\ge0$ with $W'=\sum_{j\ge0}W_j<\infty$, and let $k_j>0$ satisfy $k_J>4(r_J+W')$ for all $J\ge1$, where $r_J=\sum_{j<J}k_j$. Let $F_0\in\PW_{W_0}$ be nonzero, let $a_j\in\PW_{W_j}$ be real-valued and $\varphi_j\in\R$ for $j\ge1$, and put
+\[
+F_J(t)=F_0(t)\prod_{j=1}^J\bigl(1+u_j(t)\bigr),\qquad u_j(t)=a_j(t)\cos(2\pi k_jt+\varphi_j).
+\]
+If $\sup_J\|F_J\|_2<\infty$, then $F_J$ converges in $L^2(\R)$ and almost everywhere to a function $F$ with $F(t)\ne0$ for almost every $t$. In particular, $F$ does not vanish off any set of finite measure.
+\end{proposition}
+
+\begin{proof}
+We use the following fact: if $g\in L^2(\R)$ has $\spec g\subset[-B,B]$ and $h\in\PW_C$, then $gh\in L^2(\R)$ and $\spec(gh)\subset[-B-C,B+C]$. Indeed, $h$ is bounded and $\wh h\in L^1(\R)$ (Lemma~\ref{lem:PW}), the identity $\wh{gh}=\wh g*\wh h$ holds for $g\in L^1(\R)\cap L^2(\R)$, and both sides depend continuously on $g\in L^2(\R)$.
+
+\emph{Step 1: orthogonality.} Put $D_j=F_j-F_{j-1}=F_{j-1}u_j$ for $j\ge1$, and $W'_j=\sum_{i\le j}W_i$. By induction and the fact above, $\spec F_j\subset[-(r_{j+1}+W'_j),r_{j+1}+W'_j]$ for $j\ge0$, and hence $\spec D_j\subset\{\xi:k_j-r_j-W'\le|\xi|\le k_j+r_j+W'\}$ for $j\ge1$. Since $k_j-r_j-W'>3(r_j+W')$ and $k_{j-1}+r_{j-1}+W'=r_j+W'$, these sets and the interval $[-W',W']\supset\spec F_0$ are pairwise disjoint. Hence $F_0,D_1,D_2,\dots$ are pairwise orthogonal, $\|F_J\|_2^2=\|F_0\|_2^2+\sum_{j\le J}\|D_j\|_2^2$, and $F_J$ converges in $L^2(\R)$ to a function $F$.
+
+\emph{Step 2: the norm identity.} The proof of Proposition~\ref{prop:norm} applies verbatim with the phases $\varphi_j$, which do not change the frequencies, and gives $\|F_J\|_2^2=\int|F_0|^2\prod_{j\le J}(1+a_j^2/2)$. Since $\prod_j(1+x_j)\ge1+\sum_jx_j$ for $x_j\ge0$, monotone convergence gives $\sum_j\int|F_0|^2a_j^2\le2\sup_J\|F_J\|_2^2<\infty$; as the real zeros of $F_0$ are isolated, $\sum_ja_j(t)^2<\infty$ for almost every $t$.
+
+\emph{Step 3: almost everywhere convergence of $\sum_ju_j$.} Let $v_j=F_0u_j$. By the fact above, $\spec v_j\subset\{\xi:k_j-W'\le|\xi|\le k_j+W'\}$, and $\|v_j\|_2\le\|F_0a_j\|_2$, so $\sum_j\|v_j\|_2^2<\infty$ by Step~2. These sets are pairwise disjoint, so $V=\sum_jv_j$ converges in $L^2(\R)$. Fix a Schwartz function $\psi$ with $\wh\psi=1$ on $[-1,1]$ and $\wh\psi=0$ outside $[-2,2]$, and put $\psi_R(t)=R\psi(Rt)$. For $R_J=k_J+W'$ we have $\wh{\psi_{R_J}}=1$ on $\spec v_j$ for $j\le J$, and $\wh{\psi_{R_J}}=0$ on $\spec v_j$ for $j>J$, because $k_{J+1}-W'>4k_J+3W'\ge2R_J$. Hence $\sum_{j\le J}v_j=V*\psi_{R_J}$. Since $\psi$ has an integrable radially decreasing majorant and $\int\psi=\wh\psi(0)=1$, $V*\psi_R\to V$ almost everywhere as $R\to\infty$ \cite[Ch.~III, \S2]{St}. So $F_0(t)\sum_{j\le J}u_j(t)$ converges for almost every $t$, and so does $\sum_{j\le J}u_j(t)$, because $F_0(t)\ne0$ for almost every $t$.
+
+\emph{Step 4: the product.} Each $1+u_j$ is the restriction of an entire function that equals $1$ where $\cos(2\pi k_jt+\varphi_j)=0$, so its real zeros are isolated. Let $t$ lie outside the null set where $F_0(t)=0$, or $1+u_j(t)=0$ for some $j$, or $\sum_ja_j(t)^2=\infty$, or $\sum_ju_j(t)$ diverges. Then $\sum_ju_j(t)^2\le\sum_ja_j(t)^2<\infty$, so $|u_j(t)|\le\frac12$ for $j\ge j_*$, and the inequality $|\log(1+x)-x|\le x^2$ for $|x|\le\frac12$ shows that $\sum_{j\ge j_*}\log(1+u_j(t))$ converges. Hence $\prod_j(1+u_j(t))$ converges to a nonzero number, and $F_J(t)\to F_0(t)\prod_j(1+u_j(t))\ne0$. A subsequence of $(F_J)$ converges almost everywhere to the $L^2$ limit $F$, so $F_J\to F$ almost everywhere, and $F\ne0$ almost everywhere.
+\end{proof}
+
+Proposition~\ref{prop:products} does not use the full periodizations of this section. It shows that no example is the limit, in $L^2(\R)$ or almost everywhere, of the partial products of one product of this form, just as Theorem~\ref{thm:B} shows that no example is an indicator function. Products with complex $a_j$, products with several factors at the same level, and general functions with spectra in $\Lambda_1+[-W',W']$ are not covered.
+
+\begin{remark}\label{rem:numerics}
+The directory \texttt{code} accompanying this paper contains two scripts for this section, \texttt{dioph\_\allowbreak numerics.py} and \texttt{audit\_\allowbreak B\_\allowbreak checks.py}, with their outputs; the labels in the scripts refer to an earlier numbering. They verify the margins in (S1) for $J\le80$ in exact rational arithmetic (for $\theta=11/2$ and $A=1$ the infimum over all $J$ of $(k_J-4(r_J+W))/k_J$ is $1/9$); they check that $\Lambda_{<J}+[-W,W]+c\Z=\R$ for truncated skeletons with $\theta=11/2$ and with random ratios and for many periods $c$, and that this fails for the Pisot ratio of Proposition~\ref{prop:sharp}(a) at $c=W\theta$ and for $\theta=6$ at $c=6W$; and they compute the discrepancies in Corollary~\ref{cor:dioph}(iii), the bound in Proposition~\ref{prop:sharp}(a) (the largest value of $\|\lambda/(W\theta)\|$ over $\lambda\in\Lambda_{<15}$ is $0.238516$, while $1/(\theta-1)=0.2385164\ldots$), the fibre counts of Proposition~\ref{prop:fibres} for $\theta=11/2$, and both sides of the identity of Proposition~\ref{prop:norm} with phases. These computations are evidence only; no proof depends on them.
+\end{remark}
+
 \section{Open problems}\label{sec:open}
 
 Question~\ref{q:NO} remains open, and the results of this paper are partial. For spectra contained in smeared skeletons the situation is as follows.
 \begin{itemize}
-\item If $\Lambda+[-W,W]$ satisfies Nazarov's partition condition (3.4) (Section~\ref{ssec:known}(5)), there are no examples, by \cite[\S3.5]{Na}. This covers sets of bounded measure in the dyadic intervals $I_k$ (for instance $\Lambda=\{0,\pm k_j\}$ with $\inf k_{j+1}/k_j>1$) and skeletons whose differences of distinct elements are more than $4W$ apart from each other, but not Riesz skeletons satisfying (S1) (Remark~\ref{rem:fast}(2)). By this item and the next one, Theorem~\ref{thm:B} gives information not available from these known exclusions only for skeletons such that $\Lambda+[-W,W]+c\Z$ has full measure for every $c>0$ and $\Lambda+[-W,W]$ violates (3.4); no such Riesz skeleton is known (Problem~\ref{prob:dioph}).
-\item If $\Lambda+[-W,W]+c\Z$ misses a set of positive measure for some $c>0$, there are no examples, by Proposition~\ref{prop:A}. This covers lattice skeletons $\Lambda\subset c\Z$ with $2W<c$, skeletons of bounded degree with fast growth, and Riesz skeletons with fast growth (Corollaries~\ref{cor:A3} and~\ref{cor:fast}).
-\item If $\Lambda\cup(\Lambda+\Lambda)$ is $4W$-separated, no indicator function and no function with finitely many values (under the separation conditions of Corollaries~\ref{cor:B6} and~\ref{cor:B7}) is an example (Theorem~\ref{thm:B}). For Riesz skeletons satisfying (S1), the support of every nonzero function with spectrum in $\Lambda+[-W,W]$ is recurrent in the sense of Corollary~\ref{cor:H1} (Theorem~\ref{thm:H}).
+\item If $\Lambda+[-W,W]$ satisfies Nazarov's partition condition (3.4) (Section~\ref{ssec:known}(5)), there are no examples, by \cite[\S3.5]{Na}. This covers sets of bounded measure in the dyadic intervals $I_k$ (for instance $\Lambda=\{0,\pm k_j\}$ with $\inf k_{j+1}/k_j>1$) and skeletons whose differences of distinct elements are more than $4W$ apart from each other, but not Riesz skeletons satisfying (S1) (Remark~\ref{rem:fast}(2)). By this item and the next one, Theorem~\ref{thm:B} gives information not available from these known exclusions only for skeletons such that $\Lambda+[-W,W]+c\Z$ has full measure for every $c>0$ and $\Lambda+[-W,W]$ violates (3.4); Riesz skeletons satisfying (S1) and (S2) with these properties exist (Corollary~\ref{cor:class}).
+\item If $\Lambda+[-W,W]+c\Z$ misses a set of positive measure for some $c>0$, there are no examples, by Proposition~\ref{prop:A}. This covers lattice skeletons $\Lambda\subset c\Z$ with $2W<c$, skeletons of bounded degree with fast growth, Riesz skeletons with $\sum_jA_jk_j/k_{j+1}<\infty$, and geometric Riesz skeletons with an integer ratio or with the Pisot ratio $(5+\sqrt{29})/2$ (Corollaries~\ref{cor:A3} and~\ref{cor:fast} and Proposition~\ref{prop:sharp}).
+\item If $\Lambda\cup(\Lambda+\Lambda)$ is $4W$-separated, no indicator function and no function with finitely many values (under the separation conditions of Corollaries~\ref{cor:B6} and~\ref{cor:B7}) is an example (Theorem~\ref{thm:B}). For Riesz skeletons satisfying (S1), the support of every nonzero function with spectrum in $\Lambda+[-W,W]$ is recurrent in the sense of Corollary~\ref{cor:H1} (Theorem~\ref{thm:H}). This applies in particular to the skeletons of Section~\ref{sec:dioph}, on which the first two items give no information (Corollary~\ref{cor:class}).
+\item For the skeletons of Corollary~\ref{cor:dioph}, the fibres of the periodization of an example are unbounded in both directions and have of the order of $N^s$ elements in $[-N,N]$ (Proposition~\ref{prop:fibres}). No example is the limit of the partial products of a product as in Proposition~\ref{prop:products}; these products have their spectra in Riesz skeletons with $A_j=1$ that satisfy (S1).
 \end{itemize}
 
 \begin{problem}\label{prob:M1}
 Let $\Lambda$ be a Riesz skeleton satisfying \textup{(S1)} and \textup{(S2)}, such that $\Lambda+[-W,W]+c\Z$ has full measure for every $c>0$. Is there a nonzero $F\in L^2(\R)$ vanishing off a set of finite measure with $\spec F\subset\Lambda+[-W,W]$?
 \end{problem}
 
-A positive answer for one such skeleton answers Question~\ref{q:NO} positively, by Lemma~\ref{lem:S}(b). The full-measure condition is necessary by Proposition~\ref{prop:A}(A1); without it the answer is negative. By Theorem~\ref{thm:B}, such an $F$ is not an indicator function.
+A positive answer for one such skeleton answers Question~\ref{q:NO} positively, by Lemma~\ref{lem:S}(b). The full-measure condition is necessary by Proposition~\ref{prop:A}(A1); without it the answer is negative. The class of skeletons in Problem~\ref{prob:M1} is not empty: it contains the skeletons of Corollary~\ref{cor:dioph} and almost all skeletons of Proposition~\ref{prop:random} (Corollary~\ref{cor:class}), which answers a question raised in the first version of this paper. Every skeleton in this class has $\sum_jA_jk_j/k_{j+1}=\infty$ (Proposition~\ref{prop:sharp}(c)). By Theorem~\ref{thm:B}, an $F$ as in Problem~\ref{prob:M1} is not an indicator function, and by Proposition~\ref{prop:products} it is not the limit of the partial products of a product as in that proposition. The simplest instance of Problem~\ref{prob:M1} is the following; by dilation, the value of $W>0$ is irrelevant.
 
-\begin{problem}\label{prob:dioph}
-Is there a Riesz skeleton $\Lambda$ satisfying \textup{(S1)} and \textup{(S2)} such that $\Lambda+[-W,W]+c\Z$ has full measure for every $c>0$?
-\end{problem}
-
-For such $\Lambda$, Theorem~\ref{thm:B} excludes indicator functions, while neither the periodization argument of Section~\ref{sec:periodic} nor Nazarov's theorem \cite[\S3.5]{Na} gives information (Remark~\ref{rem:fast}(2)). We expect a positive answer, for instance for Riesz skeletons with $A_j=1$ whose ratios $k_{j+1}/k_j$ are bounded and whose $k_j$ are chosen generically, but we have not proved this.
+\begin{problemL}{1$'$}\label{prob:M1p}
+Is there a nonzero $F\in L^2(\R)$ vanishing off a set of finite measure such that
+\[
+\spec F\subset\Bigl\{W\sum_j\eps_j\Bigl(\frac{11}2\Bigr)^j:\ \eps_j\in\{-1,0,1\},\ \eps_j=0\text{ for all but finitely many }j\Bigr\}+[-W,W]\,?
+\]
+\end{problemL}
 
 \begin{problem}\label{prob:M3}
 Is there a measurable set $S$ with $0<|S|<\infty$ such that $\Dstar(\spec\one_S)<1$?
@@ -611,8 +833,17 @@ T. Amit and A. Olevskii, \emph{On the annihilation of thin sets}, preprint (2017
 \bibitem[Be]{Be}
 M. Benedicks, \emph{On Fourier transforms of functions supported on sets of finite Lebesgue measure}, J. Math. Anal. Appl. \textbf{106} (1985), no.~1, 180--183. \doi{10.1016/0022-247X(85)90140-4}
 
+\bibitem[Brd]{Brd}
+D. Berend, \emph{IP-sets on the circle}, Canad. J. Math. \textbf{42} (1990), no.~4, 575--589. \doi{10.4153/CJM-1990-030-8}
+
+\bibitem[Bu]{Bu}
+Y. Bugeaud, \emph{Distribution Modulo One and Diophantine Approximation}, Cambridge Tracts in Mathematics, vol.~193, Cambridge University Press, Cambridge, 2012. \doi{10.1017/CBO9781139017732}
+
 \bibitem[Du]{Du}
 P.~L. Duren, \emph{Theory of $H^p$ Spaces}, Pure and Applied Mathematics, vol.~38, Academic Press, New York, 1970.
+
+\bibitem[ET]{ET}
+P. Erd\H{o}s and S.~J. Taylor, \emph{On the set of points of convergence of a lacunary trigonometric series and the equidistribution properties of related sequences}, Proc. London Math. Soc. (3) \textbf{7} (1957), 598--615. \doi{10.1112/plms/s3-7.1.598}
 
 \bibitem[HJ]{HJ}
 V. Havin and B. J\"oricke, \emph{The Uncertainty Principle in Harmonic Analysis}, Ergebnisse der Mathematik und ihrer Grenzgebiete (3), vol.~28, Springer, Berlin, 1994. \doi{10.1007/978-3-642-78377-7}
@@ -650,8 +881,17 @@ A.~M. Olevskii and A. Ulanovskii, \emph{Functions with Disconnected Spectrum: Sa
 \bibitem[Pe]{Pe}
 J. Peyri\`ere, \emph{\'Etude de quelques propri\'et\'es des produits de Riesz}, Ann. Inst. Fourier (Grenoble) \textbf{25} (1975), no.~2, 127--169. \doi{10.5802/aif.557}
 
+\bibitem[Pi]{Pi}
+C. Pisot, \emph{La r\'epartition modulo $1$ et les nombres alg\'ebriques}, Ann. Scuola Norm. Super. Pisa (2) \textbf{7} (1938), no.~3--4, 205--248.
+
 \bibitem[Ru]{Ru}
 W. Rudin, \emph{Fourier Analysis on Groups}, Interscience Tracts in Pure and Applied Mathematics, no.~12, Interscience Publishers, New York, 1962.
+
+\bibitem[Sa]{Sa}
+R. Salem, \emph{Algebraic Numbers and Fourier Analysis}, D.~C. Heath and Co., Boston, MA, 1963.
+
+\bibitem[St]{St}
+E.~M. Stein, \emph{Singular Integrals and Differentiability Properties of Functions}, Princeton Mathematical Series, no.~30, Princeton University Press, Princeton, NJ, 1970.
 
 \bibitem[Zy]{Zy}
 A. Zygmund, \emph{Trigonometric Series}, Vols.~I and~II, 2nd ed., Cambridge University Press, Cambridge, 1959.

@@ -1,5 +1,152 @@
 # Status — paper/density-zero-spectrum
 
+## Version 2: draft (awaiting two paper audits)
+
+- Target: density-zero-spectrum (problem **N161** = P113-Q1), as for version 1 below. Written against
+  `targets/density-zero-spectrum/AUDIT.md`, "Coordinator's verdict, second pass (00:37 PT)": the existence question of version 1
+  (its Problem 2, `prob:dioph`: a Riesz skeleton with (S1), (S2) and Λ + [−W, W] + cℤ of full measure for every c > 0) has a
+  positive answer, VERIFIED by the hostile audit and the blind reconstruction; with Berend (1990) and Bugeaud's Cor. 2.6 (and
+  Pisot's theorem for non-Pisot ratios) it is a short corollary of known results; new as far as we can tell are only its
+  application to the question of Nazarov and Olevskii (Corollary 8.11) and Propositions 8.12, 8.13. **N161 stays PARTIAL; the
+  question remains open.** Version 2 says so in the abstract, §1.4, §1.5 and §9.
+- Paper: `main.tex` / `main.pdf`, **22 pp.** (version 1: 15 pp.), same title; author line "Curated by Paata Ivanisvili" (amsart,
+  `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, no affiliation, address or e-mail; pdfauthor identical); PDF Author
+  "Curated by Paata Ivanisvili", PDF Title the title of the paper, Creator and Producer empty (`pdfinfo`). `main.tex` 901 lines,
+  md5 272b4fc32c86bab6d20d69ea63afeba3; `main.pdf` md5 a66f7de8295b1210e58e91811517fa01.
+  - Three pdflatex passes in a scratch directory: no errors, no warnings, no undefined references or citations, no overfull or
+    underfull boxes (none above 5pt, and none at all). The first build had two overfull boxes (9.8pt in Remark 3.7(5); 27.9pt in
+    Remark 8.14, from unbreakable file names); both were removed (rewording; `\allowbreak`). No auxiliary files in the paper
+    directory.
+  - The required acknowledgment line is unchanged and is still the last line before the bibliography; it is the only mention of
+    companies or software agents in `main.tex`, `STATUS.md`, `REVISIONS.md` and `code/` (grep, 2026-12-09).
+- Written from `targets/ROLES.md`, `AUDIT.md` (md5 0e60aaee…), `constructor_B.md` (md5 9177891a…), `audit_hostile_B.md`
+  (md5 bc605ce9…; all fixes applied, list below), `blind_reconstruction_B.md` (md5 80a5b5ac…, level 2; its four precisions
+  applied, list below; its forms of R3(c), of the random part of R4 and of R5 are used) and version 1 of `main.tex`
+  (md5 12770e67…). Berend's paper was read in the published version (copy kept outside the repository); the statements cited from
+  it (Prop. 2.1(1), (2), Prop. 2.2, Thm 3.2(1), Examples 5.2, 5.3) were checked there.
+- Numbering: §1–§7 keep the numbering of version 1 (every label of version 1 that still exists has the same number), except that
+  §1.6 "Verification" is new (version 1 had no verification paragraph) and "Organization" moves from §1.6 to §1.7; the new
+  Corollary 1.3 follows Corollaries 1.1, 1.2. New §8 "Riesz skeletons with full periodizations" (Proposition 8.1 – Remark 8.14).
+  Version-1 §8 "Open problems" → §9: Problem 1 unchanged; Problem 2 of version 1 (`prob:dioph`) removed as answered; Problem 3 of
+  version 1 → Problem 2; new Problem 1′ (the instance θ = 11/2, A = 1 of Problem 1).
+- Other changes from version 1 (text diff against the version-1 source): MSC (11J71, 11K06 added) and keywords (IP-set, Pisot
+  number); abstract (after the scope sentence: Berend's criterion and Pisot's theorem, geometric and random skeletons,
+  sharpness, the non-empty class, the two restrictions); §1.3 (Corollary 1.3 and the paragraph after it); §1.4 (Riesz skeletons
+  with Σ A_jk_j/k_{j+1} < ∞; the class of Corollary 8.11, on which Theorem 1 excludes all indicator functions; Problems 1, 1′);
+  §1.5 ([Brd, Thm 3.2(1)] next to Lemma 3.5; a new paragraph with the credits for §8 and the novelty statement of `AUDIT.md`);
+  §1.6 (new); §1.7 (one sentence on §8); Remark 3.7(5) (new); the paragraph after Corollary 5.3 (the version-1 sentence "no such
+  Riesz skeleton is known" is replaced); one sentence after Proposition 7.3 (pointer to Proposition 8.12); §9 (bullets 1–3
+  updated, bullet 4 new, the paragraph after Problem 1); bibliography 18 → 24 items.
+
+### Contents of version 2 and their status
+Numbering as in the compiled version 2. Categories: **both** = confirmed by the second-pass hostile audit and the blind
+reconstruction (VERIFIED in `AUDIT.md`); **hostile-only**; **blind-only**; **new in the paper** = written for the paper, checked
+by neither; **known (credited)** = known result, attributed in the paper (combined with the check category where both apply).
+Items of §1–§7 and §9 that are not listed are unchanged; their status is in the version-1 record below.
+
+| Item | Content | Category | Notes (constructor_B → paper; checks; credit) |
+|---|---|---|---|
+| Prop. 8.1 (Berend) | (H) and all A_j ≥ 1 ⟹ αΛ_{≥N} + ℤ dense for all α ≠ 0, N ≥ 1; Λ_{≥N} + (−ε, ε) + cℤ = ℝ | known (credited); both | constructor Thm 2; [Brd, Prop. 2.1(1)]; the proof (closed subsemigroup of 𝕋 is a group; finite case by 2q classes, blocks of q consecutive terms, greedy sums) is Berend's and labelled as his; hostile item 1 (S1); blind R1 (Thm 1.1) |
+| Rem. 8.2(1) | converse when Σ A_j‖βk_j‖ < ∞ (e.g. bounded A_j and (H) fails) | known (credited); hostile-only | constructor Rem. 2.5; tail form of [Brd, Prop. 2.1(2)]; hostile item 4 |
+| Rem. 8.2(2) | A_j ≥ 1 is needed | blind-only | blind Rem. 1.2(i); hostile m9 |
+| Lemma 8.3 | under (S1) and (H): {n : ξ + nc ∈ Λ + (−ε, ε)} has infinitely many positive and negative n, for all c, ε, ξ | hostile-only | constructor Cor. 2.1; hostile item 2; proof by compactness of 𝕋 and Prop. 8.1 with N = 1 |
+| Lemma 8.4 | ‖λ(p/q)^n‖ ↛ 0 for coprime p > q ≥ 2, λ ≠ 0 | known (credited); both | constructor Lemma 2.3; blind Lemma 2.2; special case of [Bu, Cor. 2.6] (m3); elementary proof kept |
+| Thm 8.5 (Pisot) | Σ‖λθ^n‖² < ∞ ⟹ θ Pisot and λ ∈ ℚ(θ), for every real θ > 1 | known (credited) | [Pi], [Bu, Thm 2.1], [Sa, Ch. I, §3, Thm A] (m1); the blind proves it in its Appendix A; Hardy's theorem [Bu, Thm 2.5] mentioned, not used |
+| Cor. 1.3 = Cor. 8.6(i), (ii) | k_j = Wθ^j, A_j = A, θ > 4A + 1 not Pisot (11/2; √30 for A = 1; transcendental θ): (S1), (S2), (H), Λ_{≥N} + (−ε, ε) + cℤ = ℝ | both; (ii) a short corollary of known results | constructor Thm 1(1), (2), Cor. 4.2; blind Lemma 2.1, Thm 2.3, Thm 4.1; hostile items 6, 9 |
+| Cor. 8.6(iii) | Λ_{<J}/c equidistributed mod 1, uniformly over intervals | known (credited); hostile-only | constructor Thm 1(3); argument of [Brd, Prop. 2.2]; the constant κ_A (2A + 1 − D_A ≥ 16‖x‖², compactness) written for the paper |
+| Rem. 8.7(1) | θ = 11/2: the group generated by Λ is 11Wℤ[½]; linear independence for transcendental θ and in Prop. 8.8 | hostile-only | constructor Rem. 2.4 (solenoid dual not reproduced); hostile item 7 |
+| Rem. 8.7(2) | Cors. 5.5, 5.6 apply for A = 1 when θ ≥ 4d − 3, resp. θ ≥ 8r + 1 (example θ = 19/2) | hostile-only | hostile item 14; via Remark 5.7 and (r_J + W)/k_J < 1/(θ − 1) |
+| Prop. 8.8 | independent ratios with densities ≤ D on [a, a + κ], a > 4A + 1, k_1 > 4W: (S1), (S2) for every realization; a.s. ℚ-independence and (H) | both (ℚ-independence hostile-only); a short corollary of known results (`AUDIT.md`) | constructor Thm 3 (uniform ratios; hostile item 8, m2); blind Thm 4.2 with Lemma 4.3 (bounded densities, c_* = 1/(4D(κ + 2)), p_* = ½), whose form is used |
+| Rem. 8.9 | a hypothesis on the law is needed (ratios uniform on {6, 7}); only non-concentration is used | blind-only | blind Rems. 4.5, 4.6 |
+| Prop. 8.10(a) | θ = (5 + √29)/2, A_j = 1: (S1), (S2), and ‖ξ/(Wθ)‖ ≤ 1/(θ − 1) + 1/θ = 0.43109… on Λ + [−W, W] | both; method credited | constructor Prop. 4; blind Prop. 3.1; hostile item 10; computation as in [Brd, Examples 5.2, 5.3] |
+| Prop. 8.10(b) | integer θ ≥ 3: Λ ⊂ Wθℤ | both | constructor (integer θ); blind Prop. 3.2; hostile item 11 |
+| Prop. 8.10(c) | Σ A_jk_j/k_{j+1} < ∞ ⟹ ‖Pξ‖ ≤ ¼ on Λ + [−W, W] for some P > 0; no growth condition | known (credited); both | constructor Prop. 5 (under (S1)); blind Prop. 3.3, whose form is used; [Brd, Thm 3.2(1)], compare [ET, Th. 5]; proof via Lemma 3.5 (η_j = k_j/k_{j+1}, P_0 = (1 + η_N)/k_N, bound 3/16) written for the paper |
+| Cor. 8.11 | for these skeletons: hypotheses of Problem 1; (A1), (A2) for every c and α; (3.4) fails; no indicator functions; Theorem 2 and Cors. 6.2, 6.3 apply | hostile-only; new as far as we can tell (application) | constructor Cors. 5.1, 5.2; hostile items 13, 15 (m6); blind Rem. 2.4 notes (i) and the consequence for Theorem 1, without re-checking Remark 3.7(2) |
+| Paragraph after Cor. 8.11 | Prop. 7.5 on the geometric skeletons with A = 1: the standing assumption k_J ≥ 32(r_J + W) fails for θ < 33; for θ ≥ 33, (7.6) forces 8CC_0C_NW·meas(S) < θ | hostile-only in substance; the explicit bound new in the paper | constructor Cor. 5.1 ("Prop. 7.5 non-uniform"); flagged |
+| Prop. 8.12 | fibres K(α), c > 2W: two-sided; ≤ c_2N^s for all N ≥ 1, c_2 = 2(4(c + W)/W)^s; ≥ c_1N^s for large N; s = log(2A + 1)/log θ | hostile-only; new as far as we can tell | constructor Prop. 6; hostile item 16 (m5); constants recomputed for the paper |
+| Prop. 8.13 | L²-bounded products F_0∏(1 + a_j cos(2πk_jt + φ_j)) converge in L² and a.e. to a function nonzero a.e. | both; new as far as we can tell | constructor Prop. 7; blind Thm 5.4 (norm convergence), whose route (Lemmas 5.1–5.3, approximate identity [St, Ch. III, §2]) the proof follows; hostile item 17 (m4, m10) |
+| Paragraph after Prop. 8.13 | scope: not covered are complex a_j, several factors at one level, general functions | new in the paper | m4 |
+| Rem. 8.14 | numerics | evidence only | code table below |
+| Rem. 3.7(5) | Prop. 8.10(c) excludes Σ A_jk_j/k_{j+1} < ∞; bounded ratios give no exclusion in general; periodic gaps for integer and Pisot ratios | new in the paper | summary of Cor. 8.6 and Prop. 8.10 |
+| §1.3 (after Cor. 1.3), §1.4, §1.5, §9, abstract | scope, credits and novelty after the second pass; Problem 1′ | new in the paper | follow the coordinator's verdict and the hostile audit's S1 |
+| §1.6 | verification paragraph (both passes) | new in the paper | flagged |
+
+### Fixes of `audit_hostile_B.md` (all applied)
+- S1 (fixes 1–4, and the paper items of §7): Proposition 8.1 is [Brd, Prop. 2.1(1)], with Berend's proof labelled as his;
+  Remark 8.2(1) is the tail form of [Brd, Prop. 2.1(2)]; Corollary 8.6(iii) is proved by the argument of [Brd, Prop. 2.2];
+  Proposition 8.10(a) follows [Brd, Examples 5.2, 5.3]; Proposition 8.10(c) is [Brd, Thm 3.2(1)], compare [ET, Th. 5]; Lemma 8.4
+  is a special case of [Bu, Cor. 2.6]; [Brd, Thm 3.2(1)] is cited next to Lemma 3.5 in §1.5 (the audit's "l. 135"). The answer
+  is a corollary (Corollary 8.6) derived from [Brd] and Pisot's theorem, not a theorem; the novelty paragraph is rewritten (§1.5,
+  second paragraph); [Brd] and [Bu] are in the bibliography.
+- m1: Theorem 8.5 is called Pisot's theorem, with [Pi], [Bu, Thm 2.1], [Sa, Ch. I, §3, Thm A].
+- m2: Proposition 8.8 assumes k_1 > 4W (the blind's form); this is weaker than the audit's k_1 > 4W(a − 1)/(a − 1 − 4A) and
+  suffices by the proof given (k_J − 4r_J ≥ k_1).
+- m3: [Bu, Cor. 2.6] in Lemma 8.4.
+- m4: the paraphrases of Proposition 8.13 are narrowed (§1.3, §9 bullet 4, the paragraph after Problem 1, the paragraph after
+  Proposition 8.13).
+- m5: Proposition 8.12(ii) for all N ≥ 1 with explicit c_2.
+- m6: no Λ_θ notation; "the Riesz skeleton with k_j = Wθ^j and A_j = A".
+- m7 (summary wording of `constructor_B.md`): the summary sentences of the paper follow the coordinator's verdict.
+- m8: the remark with the Weber reference (constructor Rem. 2.2) is not reproduced; not applicable.
+- m9: A_j ≥ 1 in Proposition 8.1 ("positive integers") and Remark 8.2(2).
+- m10 (optional): [Zy, Vol. I, Ch. V], [Pe] and [St] are cited for Proposition 8.13.
+- Optional pointer of verdict-table item 10 ("cf. [Ber90, Ex. 5.2–5.3]"): taken (§1.5).
+
+### Precisions of `blind_reconstruction_B.md` (all applied)
+1. The criterion needs every A_j ≥ 1: Proposition 8.1 assumes positive integers A_j; Remark 8.2(2) gives the counterexample.
+2. The random statement needs a non-concentration condition: Proposition 8.8 assumes bounded densities; Remark 8.9 gives the
+   two-point counterexample and isolates the property used (P(‖ρ_jm‖ < c_*) ≤ 1 − p_*).
+3. R5 holds with convergence in L² norm: Proposition 8.13 (Step 1), and also almost everywhere.
+4. Pisot's 1938 theorem covers all real θ > 1: Theorem 8.5 ("No algebraicity of θ is assumed"); Hardy's theorem for algebraic θ
+   is only mentioned.
+
+### Flagged for the two paper audits (version 2)
+1. Proof of Proposition 8.1: Berend's argument as written for the paper from [Brd, Prop. 2.1(1)] (block sums in the finite
+   case; signs when some x_j equals the endpoint e); compare with Berend's text.
+2. Proposition 8.10(c): the application of Lemma 3.5 (choice of N with Σ_{j≥N} a_j ≤ 1/16 and k_N ≥ 17 max{W, r_N}; hypotheses
+   of Lemma 3.5; the bound 3/16).
+3. Proposition 8.12: the constants c_2, c_1 and the choice of J in (ii), (iii).
+4. Proposition 8.13: Step 3 (the cut-off ψ_{R_J} with k_{J+1} − W′ > 2R_J) and Step 4 (null sets; isolated real zeros of 1 + u_j).
+5. Corollary 8.6(iii): the constant κ_A and uniformity over intervals.
+6. The paragraph after Corollary 8.11 (Proposition 7.5 on these skeletons; the bound θ).
+7. §1.6, against `AUDIT.md` and the two second-pass reports. It is new; its account of the first pass is taken from the version-1
+   record below (both checks: Theorems 1, 2, Corollary 6.2, Lemma 3.5 / Corollary 3.6(a)).
+8. Locators: [Bu, Thm 2.1, Thm 2.5, Cor. 2.6], [Sa, Ch. I, §3, Thm A] and [St, Ch. III, §2] were checked in texts available
+   online (the last one is also the blind's locator), not in printed copies; [ET, Th. 5] is taken from the audit and was not
+   checked against the source.
+9. Remark 8.14: the scripts use the numbering of `constructor_B.md` (map below); the quoted numbers were checked against the
+   output files.
+10. The version-1 record below contains, in its Status paragraph, the sentence "The paper is not final.", which contradicts the
+    FINAL marking in the same paragraph; it is left unchanged as history.
+
+### References (version 2)
+Twenty-four items: the eighteen of version 1, and [Brd] Canad. J. Math. 42 (1990), no. 4, 575–589, [Bu] Cambridge Tracts in
+Math. 193 (2012), [ET] Proc. London Math. Soc. (3) 7 (1957), 598–615 (the three DOIs as printed resolve to these data on Crossref,
+checked 2026-12-09); [Pi] Ann. Scuola Norm. Sup. Pisa (2) 7 (1938), no. 3–4, 205–248 (Numdam); [Sa] Heath, 1963; [St] Princeton
+Math. Ser. 30, 1970 ([Pi], [Sa], [St] printed without DOI).
+
+### Code (version 2)
+All files are evidence only. Each copied file is byte-identical to its source (checked with `cmp`); both scripts were re-run on
+2026-12-09 (Python 3.12, numpy, mpmath; together about 13 s, single-threaded) and reproduced their outputs byte for byte.
+
+| File | Content | Source |
+|---|---|---|
+| `code/dioph_numerics.py` → `code/dioph_numerics_out.txt` | (S1) margins for J ≤ 14; largest gaps modulo c of truncated skeletons, against 2W, for θ = 11/2, the Pisot ratio, θ = 6 and random ratios; star discrepancies | `code_B/` |
+| `code/audit_B_checks.py` → `code/audit_B_checks_out.txt` | A: exact (S1), (S2) and Remark 5.7 margins (Fractions, J ≤ 80); B: the Pisot example (max ‖λ/(Wθ)‖ = 0.238516 over Λ_{<15}); C: exact coverage at periods 11^aW/2^m; D: fibre counts; E: κ_A; F: the norm identity with phases | `code_hostile_B/` |
+| `code/checks.py` → `code/checks_out.txt` | as in version 1 | unchanged |
+
+Labels in the scripts → version 2: "Problem 2" = Problem 2 of version 1 (`prob:dioph`); "Theorem 1", "Theorem 1(2)" = Corollary
+8.6(ii); "Theorem 1(3)" = Corollary 8.6(iii); "Theorem 3" = Proposition 8.8; "Proposition 4" = Proposition 8.10(a);
+"Proposition 6" = Proposition 8.12; "Proposition 7" = Proposition 8.13; "Remark 5.7" = Remark 5.7.
+
+### Log (version 2)
+- 2026-12-09: version 2 written in place by the paper writer from the second-pass record; build clean (22 pp.). Awaiting two
+  paper audits.
+
+## Version 1 (FINAL, 15 pp.) — history
+The record below is the status of version 1, unchanged except for the heading levels; its numbering is that of version 1 (§8
+there is §9 in version 2; its Problem 2 is answered and removed, its Problem 3 is Problem 2 in version 2).
+
 - Target: density-zero-spectrum (problem **N161** = P113-Q1), `targets/density-zero-spectrum/`.
   - Source: Nazarov and Olevskii, *A function with support of finite measure and "small" spectrum*, in: 50 Years with Hardy
     Spaces, Oper. Theory Adv. Appl. 261 (2018), 389–393; arXiv:1701.09114. The paper quotes verbatim the Remark at the end of §2
@@ -96,7 +243,7 @@
   - The proof of Theorem 1 follows the blind reconstruction's route (block equations, a Lipschitz path of idempotents in L¹(K),
     ‖Φ_x − Φ_y‖_1 = ‖Φ_x − Φ_y‖_2²); the audit records that this route and the constructor's are both valid.
 
-## Numbering: constructor (`constructor_A.md`) → paper
+### Numbering: constructor (`constructor_A.md`) → paper
 | constructor_A.md | paper |
 |---|---|
 | Lemma 1.1 | Lemma 2.1 |
@@ -113,7 +260,7 @@
 | Lemma 7.2 (doubling), §8 (failed routes) | not reproduced |
 | §9 M1, M3 | Problems 1, 3; Problem 2 is the Riesz case of the audit's Diophantine question (revision 1) |
 
-## Contents and status of the results
+### Contents and status of the results
 "Verified" refers to `AUDIT.md`: the hostile audit together with the blind reconstruction. "BEYOND" means beyond the verified
 list; these items are listed below for the paper audits.
 
@@ -143,7 +290,7 @@ list; these items are listed below for the paper audits.
 | Prop 7.5 | Fourth-moment criterion (⋆) | verified (main conditional statement of Corollary L.2; fix 13); new as far as we can tell, minor; the remark after it is item 14 below |
 | §8 | Frontier bullets; Problems 1–3 | from the audit's fixes 2, 3; first bullet and Problem 2 with the paragraph after it are audit 1's blocks S4, S5 (= audit 2 S3) in revision 1; the expectation sentence is labelled ("we expect … we have not proved this") |
 
-## Statements beyond the verified list (flagged for the paper audits)
+### Statements beyond the verified list (flagged for the paper audits)
 Both paper audits checked items 1–16 on revision 0 and found no mathematical error. Revision 1 changes items 10, 14 and 16
 (audit 1 M1, audit 2 P1, audit 1 S5 = audit 2 S3) and adds to item 3 the failure of (3.4) (audit 1 S2). Text written by the
 writer in revision 1, not by an auditor, is limited to the merging of the scope statement (rows 1, 4, 5, 6, 9 and 13 of
@@ -180,7 +327,7 @@ writer in revision 1, not by an auditor, is limited to the merging of the scope 
     A_j = 1 whose ratios k_{j+1}/k_j are bounded and whose k_j are chosen generically, but we have not proved this"
     (heuristic, labelled). In revision 1 Problem 2 asks only for Riesz skeletons with (S1), (S2) (audit 1 S5 = audit 2 S3).
 
-## Weakened or hedged relative to the notes
+### Weakened or hedged relative to the notes
 - [Na, §3.5] is quoted with "C depending only on |E| and on the two bounds" of condition (3.4) (revision 1; revision 0 had
   the dyadic bound sup_k|Σ ∩ I_k|), without an explicit form of the constant.
 - Nazarov's Turán-type lemma is used in a weak form (item 11 above).
@@ -196,7 +343,7 @@ writer in revision 1, not by an auditor, is limited to the merging of the scope 
   Kahane entry was dropped.
 - Nothing in the verified list was weakened.
 
-## References
+### References
 Eighteen items. Bibliographic data checked in this session on Crossref (the twelve DOIs as printed: [AB], [Be], [HJ], [Ka],
 [KV], [Ki], [KP] (Paper No. 33), [Ko], [NO] (Oper. Theory Adv. Appl., *50 Years with Hardy Spaces*, pp. 389–393), [OU1],
 [OU2], [Pe]); [AO] and [NO] arXiv identifiers 1711.04131 and 1701.09114 from the arXiv abstract pages (writing session);
@@ -215,7 +362,7 @@ chapter and section numbers of [Zy] (below). Revision 1: the Russian-original da
     chapter of the 1935 edition (§§11.12, 11.51).
   - [Ru, Ch. 1]: standard facts on compact abelian groups.
 
-## Reproducibility (`code/`)
+### Reproducibility (`code/`)
 `code/checks.py` → `code/checks_out.txt` (9 KB, pure Python, single-threaded, no third-party packages, about 2 s, writes only
 to standard output; run as `python3 -B checks.py`). Evidence only. It checks, mostly in exact rational arithmetic:
 - Lemma 3.5 and Corollary 3.6: the nested-interval point for perturbed sequences with d = 2 (12 levels, max ‖Pλ‖ = 0.1016 ≤ 1/8)
@@ -227,7 +374,7 @@ to standard output; run as `python3 -B checks.py`). Evidence only. It checks, mo
 - the moments E(1 + cos 2πφ)² = 3/2, E(1 + cos 2πφ)⁴ = 35/8;
 - the κ = 6 bound for the explicit Amit–Olevskii sets on sampled intervals (max 3.267).
 
-## Audit record
+### Audit record
 - Revision 0 (2026-12-08): written against `targets/density-zero-spectrum/AUDIT.md` (N161 PARTIAL), with all required fixes of
   the hostile audit and the credits of its literature table. `main.tex` md5 d0f6e5b7af80fca38d7d7f438a80eac6, `main.pdf` md5
   6989ddada2e666aec013191ccefb97c8, 14 pp.
@@ -242,7 +389,7 @@ to standard output; run as `python3 -B checks.py`). Evidence only. It checks, mo
   optional wording and bibliographic items taken or declined as listed in `REVISIONS.md`. `main.tex` md5
   12770e67d3cca47fa024aede222df18d, `main.pdf` md5 da3d1bc7ec8ff2dc6be91e27c85900c1, 15 pp.
 
-## Status
+### Status
 **FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS on main.tex md5 12770e67…, main.pdf md5 da3d1bc7…, 15 pp.).
 Credit as recorded in `targets/density-zero-spectrum/AUDIT.md` and the paper audits: Theorem 1 new in its generality (no known Riesz skeleton where it adds
 information beyond Nazarov's condition (3.4) or periodization); Theorem 2 (no zero divisors; recurrence) new as far as we can tell; the question open

@@ -1,0 +1,56 @@
+# dioph_numerics.py output (evidence only)
+[R] (S1) holds for J<=14: True; max_J 4(r_J+W)/k_J = 0.8889; C_J/k_J at J=1,7,14: 1.818e-01, 4.788e-03, 6.879e-05
+[P] (S1) holds for J<=14: True; max_J 4(r_J+W)/k_J = 0.9541; C_J/k_J at J=1,7,14: 1.926e-01, 7.162e-03, 1.539e-04
+[I6] (S1) holds for J<=14: True; max_J 4(r_J+W)/k_J = 0.8000; C_J/k_J at J=1,7,14: 1.667e-01, 2.604e-03, 2.035e-05
+[RND] (S1) holds for J<=14: True; max_J 4(r_J+W)/k_J = 0.7884; C_J/k_J at J=1,7,14: 4.762e-02, 5.460e-04, 2.354e-06
+
+[R] coverage of Lambda_<=J + [-W,W] + cZ = R for J <= 14: 171 of 171 periods c covered
+  largest excess of needed level over log_3(c): c = 166.3750, J_needed = 9, log_3 c = 4.66
+  special c = 5.500000: covered at level J = 3 (max gap 2.500e-01, 2W/c = 3.636e-01)
+  special c = 11.000000: covered at level J = 3 (max gap 1.250e-01, 2W/c = 1.818e-01)
+  special c = 2.750000: covered at level J = 3 (max gap 5.000e-01, 2W/c = 7.273e-01)
+  special c = 22.000000: covered at level J = 4 (max gap 6.250e-02, 2W/c = 9.091e-02)
+  special c = 30.250000: covered at level J = 5 (max gap 5.682e-02, 2W/c = 6.612e-02)
+  special c = 3.000000: covered at level J = 2 (max gap 5.000e-01, 2W/c = 6.667e-01)
+  special c = 4.000000: covered at level J = 1 (max gap 3.750e-01, 2W/c = 5.000e-01)
+  special c = 6.000000: covered at level J = 3 (max gap 2.083e-01, 2W/c = 3.333e-01)
+  special c = 8.000000: covered at level J = 2 (max gap 1.562e-01, 2W/c = 2.500e-01)
+  special c = 166.375000: covered at level J = 9 (max gap 2.066e-03, 2W/c = 1.202e-02)
+  special c = 176.000000: covered at level J = 6 (max gap 5.859e-03, 2W/c = 1.136e-02)
+
+[RND] coverage of Lambda_<=J + [-W,W] + cZ = R for J <= 14: 160 of 160 periods c covered
+  largest excess of needed level over log_3(c): c = 6181.3194, J_needed = 11, log_3 c = 7.95
+
+[P] coverage of Lambda_<=J + [-W,W] + cZ = R for J <= 14: 160 of 162 periods c covered
+  largest excess of needed level over log_3(c): c = 69.9869, J_needed = 7, log_3 c = 3.87
+  NOT covered by level 14: c = 5.192582, max gap = 0.522967 > 2W/c = 0.385165
+  NOT covered by level 14: c = 5.392582, max gap = 0.392307 > 2W/c = 0.370880
+
+[I6] coverage of Lambda_<=J + [-W,W] + cZ = R for J <= 14: 160 of 162 periods c covered
+  largest excess of needed level over log_3(c): c = 100000.0000, J_needed = 14, log_3 c = 10.48
+  NOT covered by level 14: c = 6.000000, max gap = 1.000000 > 2W/c = 0.333333
+  NOT covered by level 14: c = 36.000000, max gap = 0.666667 > 2W/c = 0.055556
+
+[P] c = theta: max ||lambda/c|| over Lambda_<=14 = 0.238516 (bound 0.2386); W/c = 0.192582; so Lambda+[-W,W] mod c misses an arc of length >= 0.137802 (fraction of c)
+[R] tail Lambda_[4,15], c = 3.0: max gap of lambda/c mod 1 = 2.035e-05; #points = 531441; 3^(15-N+1) = 531441
+[R] tail Lambda_[4,15], c = 11.0: max gap of lambda/c mod 1 = 6.104e-05; #points = 531441; 3^(15-N+1) = 531441
+[R] tail Lambda_[4,15], c = 1000.0: max gap of lambda/c mod 1 = 2.066e-05; #points = 531441; 3^(15-N+1) = 531441
+[R] tail Lambda_[7,15], c = 3.0: max gap of lambda/c mod 1 = 4.883e-04; #points = 19683; 3^(15-N+1) = 19683
+[R] tail Lambda_[7,15], c = 11.0: max gap of lambda/c mod 1 = 3.052e-04; #points = 19683; 3^(15-N+1) = 19683
+[R] tail Lambda_[7,15], c = 1000.0: max gap of lambda/c mod 1 = 5.087e-04; #points = 19683; 3^(15-N+1) = 19683
+[RND] tail Lambda_[4,15], c = 3.0: max gap of lambda/c mod 1 = 1.569e-05; #points = 531441; 3^(15-N+1) = 531441
+[RND] tail Lambda_[4,15], c = 11.0: max gap of lambda/c mod 1 = 1.858e-05; #points = 531441; 3^(15-N+1) = 531441
+[RND] tail Lambda_[4,15], c = 1000.0: max gap of lambda/c mod 1 = 1.993e-05; #points = 531441; 3^(15-N+1) = 531441
+[RND] tail Lambda_[7,15], c = 3.0: max gap of lambda/c mod 1 = 4.318e-04; #points = 19683; 3^(15-N+1) = 19683
+[RND] tail Lambda_[7,15], c = 11.0: max gap of lambda/c mod 1 = 3.905e-04; #points = 19683; 3^(15-N+1) = 19683
+[RND] tail Lambda_[7,15], c = 1000.0: max gap of lambda/c mod 1 = 3.438e-04; #points = 19683; 3^(15-N+1) = 19683
+
+star discrepancy of Lambda_<=J / c mod 1 (equidistribution, Theorem 1(3)):
+  [R] c = 5.5000: J=4: 0.1250, J=6: 0.0312, J=8: 0.0086, J=10: 0.0024, J=12: 0.0010, J=14: 0.0002
+  [R] c = 11.0000: J=4: 0.0656, J=6: 0.0167, J=8: 0.0044, J=10: 0.0012, J=12: 0.0005, J=14: 0.0001
+  [R] c = 3.0000: J=4: 0.0856, J=6: 0.0161, J=8: 0.0068, J=10: 0.0029, J=12: 0.0005, J=14: 0.0001
+  [R] c = 1000.0000: J=4: 0.2191, J=6: 0.0242, J=8: 0.0045, J=10: 0.0020, J=12: 0.0006, J=14: 0.0001
+  [RND] c = 3.0000: J=4: 0.1021, J=6: 0.0229, J=8: 0.0105, J=10: 0.0025, J=12: 0.0002, J=14: 0.0000
+  [RND] c = 1000.0000: J=4: 0.0515, J=6: 0.0164, J=8: 0.0076, J=10: 0.0020, J=12: 0.0003, J=14: 0.0001
+  [P] c = 5.1926: J=4: 0.2817, J=6: 0.2636, J=8: 0.2617, J=10: 0.2615, J=12: 0.2615, J=14: 0.2615
+  [I6] c = 6.0000: J=4: 1.0000, J=6: 1.0000, J=8: 1.0000, J=10: 1.0000, J=12: 1.0000, J=14: 1.0000
