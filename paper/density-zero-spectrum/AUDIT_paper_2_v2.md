@@ -404,3 +404,52 @@ All four of my required fixes are resolved, the other changes are correct, and n
 - My other optional suggestions (O1–O5 and O8–O10) were not applied. None of them affects correctness.
 - Bookkeeping (O11): the 22-page `main.pdf` (md5 c2b26821…) is still only in the working tree. It should be committed with the
   revision.
+
+## Confirmation round 2 (version 2, revision 2)
+
+Date: 2026-12-09. Checked: `main.tex` md5 f0247df9a185fdb32bfcf7a8914ef97f, identical to the blob in commit 5a6e5f66, and the
+working-tree `main.pdf` md5 3d983cee8acf618512a1d0a4e21d076e (22 pp.; pdfinfo only). I read the entry "Version 2, revision 2"
+of `REVISIONS.md` and the text diff `git diff 2cbf5f20 5a6e5f66 -- paper/density-zero-spectrum/main.tex`.
+
+### Verdict: **PASS**
+
+The new wording of §1.3 is correct, and nothing else in `main.tex` changed.
+
+### The phrase in §1.3 (l. 139)
+
+- **The other auditor's objection is right, and my PASS of revision 1 missed it.** My R3 wording, "If $F_0\ne0$ and the real
+  functions $a_j$ are band-limited", attaches "band-limited" only to the a_j. Read that way, the claim is false. For example,
+  F_0 = 1_{[0,1]} with all a_j = 0 gives partial products that are bounded in L², but their limit F_0 vanishes off [0, 1].
+  Proposition 8.13 assumes F_0 ∈ PW_{W_0}.
+- **The new sentence is correct.** It reads: "If $F_0$ is nonzero and band-limited, the real functions $a_j$ are band-limited
+  and the partial products of $F_0\prod_j(1+a_j\cos(2\pi k_jt+\varphi_j))$ are bounded in $L^2(\R)$, then they converge to a
+  function that is nonzero almost everywhere (Proposition 8.13, which only uses a growth condition of the type (S1))."
+  - It is a clean list of three hypotheses, and each matches Proposition 8.13: F_0 ∈ PW_{W_0} is nonzero, the a_j ∈ PW_{W_j}
+    are real-valued, and sup_J‖F_J‖₂ < ∞.
+  - The summability of the bandwidths and the condition k_J > 4(r_J + W′) are covered by the pointer to Proposition 8.13 and
+    its growth condition, as in the versions audited before.
+  - The conclusion matches as well: the partial products converge, in L² and almost everywhere, to a function F with F ≠ 0
+    almost everywhere.
+- The abstract (l. 52) is unchanged. It already reads "with nonzero band-limited $F_0$ and real band-limited $a_j$", which
+  states both properties of F_0.
+
+### Nothing else changed
+
+- The diff consists of a single one-line hunk at l. 139. The only change is "If $F_0\ne0$ and the real functions" →
+  "If $F_0$ is nonzero and band-limited, the real functions", which is the change listed in `REVISIONS.md`.
+- The author line (l. 46), pdfauthor (l. 5) and the acknowledgment are unchanged; the acknowledgment still matches the
+  prescribed sentence (exact string comparison).
+- There is no at-sign.
+
+### Rebuild
+
+- I built the committed `main.tex` (md5 f0247df9…) in `/tmp/a2v2_conf2_build` with three pdflatex passes.
+- The final log is clean: no warnings, no undefined or multiply defined references, and no overfull or underfull boxes.
+- The output has 22 pages. pdfinfo reports the paper title as Title, Author "Curated by Paata Ivanisvili", and empty Creator
+  and Producer.
+- pdfinfo of the working-tree PDF also reports 22 pages and the same author. The PDFs were not compared further.
+
+### Bookkeeping (not required)
+
+- O11 still applies: the 22-page `main.pdf` (md5 3d983cee…) is only in the working tree and should be committed with the
+  revision.

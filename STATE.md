@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-09 01:42 PT (= 09:42 UTC; hour ~79 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-09 01:49 PT (= 09:49 UTC; hour ~79 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -31,7 +31,7 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
 abn-constant (7), ad-regular-zbar-kernel (18), almost-periodic-centre (16), backward-uniqueness (21, version 2), barker-larman-planar (14),
 basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), bilipschitz-factorization (14),
 boundary-doubling-cones (22, version 2), bounded-onb-exponentials (18, version 2), burgers-continuity (14), centers-mean-width (18),
-chemotaxis-bound (13), continuous-factorization (12), convex-body-domination (17), cww-constant (17), density-zero-spectrum (15),
+chemotaxis-bound (13), continuous-factorization (12), convex-body-domination (17), cww-constant (17), density-zero-spectrum (22, version 2),
 dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), factory-moments (18),
 five-conditions (15), flotation-continuum (12), flotation-homothety (27, version 3), gef-basins (23), gef-deviations (25, version 2),
 gef-normality (18), gradient-curve-tail (23, version 2), green-potential (27, version 2), haar-lp-two-weight (16), hinf-large (22, version 2),
@@ -923,8 +923,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper v2 audit 1: PASS WITH FIXES (R1 Prop 8.8 values in [a,a+κ]; R2 Remark 8.9; R3 k₁ > 4W; R4 L² bound; R5 Bugeaud credit for λ = 1).
   Revision 1 by the coordinator (01:41 PT; md5 a914b028… / c2b26821…; 22 pp.); confirmations launched.
   Confirmations of revision 1: v2 auditor 2 PASS; v2 auditor 1 FAIL on one phrase (§1.3 l. 139: F₀ band-limited dropped). Revision 2 (01:46 PT;
-  'If F₀ is nonzero and band-limited, the real functions'; md5 f0247df9… / 3d983cee…; 22 pp.); confirmations of revision 2: v2 auditor 1 PASS (01:48 PT),
-  v2 auditor 2 running.
+  'If F₀ is nonzero and band-limited, the real functions'; md5 f0247df9… / 3d983cee…; 22 pp.); confirmations of revision 2: v2 auditor 1 PASS,
+  v2 auditor 2 PASS (01:49 PT) → **paper v2 FINAL** (22 pp.; PDF committed; sheet synced).
 
   N178 constructor B done (01:23 PT; unaudited): **Problem prob:kernel PROVED** — e^(H(0)) q_u(r_1,r_1) ≤ 16 + 4√2 u^(−1/2) for all u, γ > 0 (one-
   dimensional resistance argument); Theorem P: plateau sup ≤ 320 + 34γ^(1/4) for radial data, t ≥ 1; Corollary LB: exact order γ^(1/4); boundary layer
