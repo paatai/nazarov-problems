@@ -1,0 +1,12 @@
+L = 3.0: window D/n in [0.6667, 0.7071]
+  n=   16: max sup_I|g| = 1.2267 at D/n = 0.7283;  max/n^(1/6) = 0.7728
+  n=   64: max sup_I|g| = 1.6187 at D/n = 0.7283;  max/n^(1/6) = 0.8093  ratio to previous n: 1.3195 (4^(1/6) = 1.2599)
+  n=  256: max sup_I|g| = 2.0699 at D/n = 0.6978;  max/n^(1/6) = 0.8214  ratio to previous n: 1.2788 (4^(1/6) = 1.2599)
+  n= 1024: max sup_I|g| = 2.5855 at D/n = 0.6796;  max/n^(1/6) = 0.8144  ratio to previous n: 1.2491 (4^(1/6) = 1.2599)
+  n= 4096: max sup_I|g| = 3.2456 at D/n = 0.6717;  max/n^(1/6) = 0.8114  ratio to previous n: 1.2553 (4^(1/6) = 1.2599)
+L = 1.24: window D/n in [1.6129, 2.7277]
+  n=   16: max sup_I|g| = 1.3943 at D/n = 2.1248;  max/n^(1/6) = 0.8784
+  n=   64: max sup_I|g| = 1.6770 at D/n = 1.8322;  max/n^(1/6) = 0.8385  ratio to previous n: 1.2027 (4^(1/6) = 1.2599)
+  n=  256: max sup_I|g| = 2.0700 at D/n = 1.6952;  max/n^(1/6) = 0.8215  ratio to previous n: 1.2343 (4^(1/6) = 1.2599)
+  n= 1024: max sup_I|g| = 2.5830 at D/n = 1.6434;  max/n^(1/6) = 0.8136  ratio to previous n: 1.2478 (4^(1/6) = 1.2599)
+  n= 4096: max sup_I|g| = 3.2456 at D/n = 1.6247;  max/n^(1/6) = 0.8114  ratio to previous n: 1.2565 (4^(1/6) = 1.2599)

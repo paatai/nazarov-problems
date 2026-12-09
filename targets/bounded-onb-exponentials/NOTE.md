@@ -1,3 +1,4 @@
+STATUS (2026-12-08 20:50 PT): VERIFIED (hostile + blind), two passes: progressions, separated sets, coarse lattices, limits, clusters with large gaps (first pass); Theorem B1 — a point of multiplicity n plus one point at any distance has a 3.31-good pair — with Lemma 3.3 (Jacobi–Anger partial sums) and Proposition B2 (second pass; AUDIT.md). N187 PARTIAL; open: the general case, two clusters at D ≍ n.
 # NOTE — bounded orthonormal bases of span{e^{iξ_j x}} after a bounded change of density (N187 = P054-Q1)
 
 Status: locked note, version 1 (2026-12-08). Written from `catalog/papers/P054.md`, the openness block "### P054-Q1" in

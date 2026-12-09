@@ -1,0 +1,6 @@
+L=1.1 prec=3000 n=  32 D/n=1.00 ngrid=  241: centre = 1.1304  centre2 = 1.1304  rho = 1.4638  rad=0.0e+00     1.9s
+L=1.1 prec=3000 n=  64 D/n=1.00 ngrid=  241: centre = 1.1227  centre2 = 1.1172  rho = 1.4691  rad=0.0e+00     4.1s
+L=1.1 prec=3000 n=  32 D/n=1.00 ngrid= 4801: centre = 1.1304  centre2 = 1.1304  rho = 1.4638  rad=0.0e+00    37.1s
+L=1.1 prec=3000 n=  16 D/n=1.00 ngrid=  241: centre = 1.1227  centre2 = 1.1073  rho = 1.4554  rad=0.0e+00     0.3s
+L=1.1 prec=3000 n=  16 D/n=1.00 ngrid= 4801: centre = 1.1227  centre2 = 1.1141  rho = 1.4554  rad=0.0e+00     4.9s
+L=1.1 prec=3000 n=  64 D/n=1.00 ngrid= 4801: centre = 1.1303  centre2 = 1.1303  rho = 1.4691  rad=0.0e+00    71.9s

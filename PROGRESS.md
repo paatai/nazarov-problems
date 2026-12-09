@@ -765,3 +765,4 @@
 - 2026-12-08 20:00 PT — bounded-onb-exponentials (N187): constructor B proves a 3.31-good pair for a point of multiplicity n plus one point (unaudited); hostile audit and blind reconstruction launched; two-cluster problem still open.
 - 2026-12-08 20:31 PT — checkpoint; bounded-onb-exponentials (N187): third pass launched on the separated two-cluster regime.
 - 2026-12-08 20:43 PT — rademacher-exponent (N080): both confirmations of version 3, revision 1 PASS → paper version 3 FINAL (33 pp.; exponent 2 for product sets).
+- 2026-12-08 20:50 PT — bounded-onb-exponentials (N187): second pass VERIFIED (hostile + blind) — a point of multiplicity n plus one point has a 3.31-good pair (Theorem B1), new Jacobi–Anger partial-sum bound; N187 stays partial (stronger).

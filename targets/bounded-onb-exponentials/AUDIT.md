@@ -48,3 +48,30 @@ Credit: Theorem 4.3 is the source's separated case (constants new); Propositions
 (Geronimus measures); new as far as we can tell: Theorem 5.1 (with the arc-uniform bound of Lemma 5.4) and Theorems 6.3 / 6.3′ (modest).
 **N187 PARTIAL.** Open: the general case; the smallest open test case is the two-cluster space P_{n−1} ⊕ e^{iDx}P_{n−1} with D ≍ n (numerically
 optimised bases for w = 1_{3I} stay near the Christoffel lower bound, which favours a positive answer).
+
+## Second pass (constructor B, finished 2026-12-08 19:59 PT; `constructor_B.md`, md5 023a6f14f732e6adfde739d9aebb81e0, commit 741cf5b7)
+Target: Problem `prob:two` of the final paper (two clusters P_{n−1} ⊕ e_D P_{n−1}); not solved. Claims: **Theorem B1** — for every n ≥ 1 and every
+real D, H = P_{n−1} ⊕ span{e_D} (0 with multiplicity n plus one point D; the configuration the paper names as not covered) has a 3.31-good pair:
+Gram–Schmidt of 1, x, …, x^{n−1}, e_D under a semicircle weight W_L, L = 1.24 for D ≤ 1.17(n+1) (positivity of J_μ(Λ) for μ ≥ n+1 by a Sturm
+argument, ratio bound by downward induction, geometric tail) and L = 3 above (Lemma 3.2 identity, Lemma 3.3, Watson's inequality, an integral
+comparison for Σ|c_k|²); **Lemma 3.3** (uniform bound for partial sums of the Jacobi–Anger expansion under condition (3.1), by a contour shift);
+**Proposition B2** (L = 3, D ≥ 1.56n: every second-cluster remainder r_l, l < n, is bounded by b_3(1 + a(0.2)) < 4.6 on I). Numerics N1, N2.
+Missing: orthonormalising the remainders for D ≥ 1.56n (M1), the regime D ≤ n (M2), the window n ≲ D ≲ 3n.
+- Blind reconstruction B, level 2 (bc-0a5776c0…, `blind_reconstruction_B.md`, md5 2d5c77a63b8673fee546a440f62528a7), finished 20:25 PT, from
+  `blind_statements_B.md` only: R1 (Theorem B1) proved with C = 2.86 using R2 as stated (2.64 with a sharper R2), constants certified by interval
+  arithmetic; R2 (Lemma 3.3) proved by a contour deformation, in the slightly sharper form (2/π)[log cot(δ/4) + 2 + δ]; R3 (Proposition B2)
+  proved via an exact projection formula. None false. Numerically the construction's true constant is about 1.503.
+- Hostile audit B (bc-a3ed64aa…, `audit_hostile_B.md`, md5 30b8ee51d975cf9c17f56c5a005c1bf5), finished 20:48 PT: nothing fatal; two serious
+  issues. **Theorem B1 VALID WITH FIXES**, C = 3.31 survives: S1 — δ = 0.625 violates hypothesis (3.1) of Lemma 3.3 (sin(φ₀ − 0.625) = 0.56955 <
+  0.5698), so step (i) of the "above" regime fails for n ≥ 4565 near D = 1.17(n+1); fix δ = 0.62 (a(0.62) = 2.85996 < 2.86); three intermediate
+  bounds (3.673, 0.1754, 5.147) are also false as stated; corrected, C < 3.3048. Lemmas 3.1–3.3 and Proposition B2 VALID. Numerics: N1's n^{1/6}
+  growth confirmed to n = 4096, but "the switched bases are ≤ 1.4" INVALID (1.69 on I, C ≈ 1.50); S2 — N2's "flat for D ≥ 3n, sup ≤ 1.33"
+  comes from a too-coarse grid: resolved 1.354 at n = 256, still rising. Novelty: new as far as we can tell.
+
+## Coordinator's verdict, second pass (20:50 PT)
+**VERIFIED (hostile audit + blind reconstruction):** **Theorem B1** — for every n ≥ 1 and every real D, the space P_{n−1} ⊕ span{e_D} has a
+C-good pair with C = 3.31 (with the hostile's fix δ = 0.62 and corrected intermediate bounds, C < 3.3048; the blind reconstruction independently
+gives C = 2.86); **Lemma 3.3** (uniform bound for Jacobi–Anger partial sums); **Proposition B2** (bounded second-cluster remainders for
+D ≥ 1.56n). The numerical claims N1, N2 are corrected as above and are not part of the verified statements. NEW AS FAR AS WE CAN TELL.
+**N187 stays PARTIAL (stronger):** the general case and the two-cluster problem (D ≍ n) remain open. Paper: version 2 of
+`paper/bounded-onb-exponentials/` after the third pass (constructor C, running) reports.

@@ -1,0 +1,52 @@
+== below regime (L = 1.24, D <= 1.17(n+1)) ==
+theta = 0.62*1.17 = 0.72540000;  r = (1 - sqrt(1-theta^2))/theta = 0.4296559590  (doc: 0.429656)
+check r = theta/(2 - theta r): 0.4296559590
+1/(1-r) + r/(3(1-r)^2) = 2.193604456  (doc: 2.19361)
+b_1.24 = 1.691188649  (doc: 1.69119);  b_1.24^(1/2) = 1.3004571
+sup_I|g| bound = b_L * tail = 3.709798958  (doc: < 3.7098)  -> holds: True
+(m_L M_L)^(1/4), L = 1.24: 0.8885793227  (doc: 0.88858)
+C_below = max(b^(1/2), B*(mM)^(1/4)) = max(1.30046, 3.2964506)  (doc: < 3.30)
+(mu^2 - 1/4)^(1/2)/mu at mu = 3: 0.986013  (doc: >= 0.98)
+
+== above regime (L = 3, D >= 1.17(n+1)) ==
+phi0 = arccos(1/3) = 1.230959417;  v_max = 1/1.755 = 0.5698005698  (doc: v <= 0.5698)
+  delta = 0.625: sin(phi0 - delta) = 0.56955094 ; >= 1/1.755 ? False ;  a(delta) = 2.8581105 ; a < 2.86 ? True
+  delta = 0.624: sin(phi0 - delta) = 0.57037261 ; >= 1/1.755 ? True ;  a(delta) = 2.8584764 ; a < 2.86 ? True
+  delta = 0.623: sin(phi0 - delta) = 0.57119371 ; >= 1/1.755 ? True ;  a(delta) = 2.8588440 ; a < 2.86 ? True
+  delta = 0.62: sin(phi0 - delta) = 0.57365358 ; >= 1/1.755 ? True ;  a(delta) = 2.8599568 ; a < 2.86 ? True
+  delta = 0.6: sin(phi0 - delta) = 0.58991972 ; >= 1/1.755 ? True ;  a(delta) = 2.8677699 ; a < 2.86 ? False
+largest admissible delta: phi0 - arcsin(1/1.755) = 0.62469626
+with delta = 0.625, condition (3.1) [Lam sin(phi0-delta) >= n-1] fails at D = 1.17(n+1) for all n >= 4565
+Watson: (2/(pi*5.265))^(1/2)(1-v^2)^(-1/4) = 0.38358560  (doc: <= 0.3836) holds: True
+b_3 = 1.0606602
+2.86 + 2*0.3836*b_3 = 3.6737385  (doc: < 3.673) holds: False
+a(0.625) + 2*J*b_3 = 3.6718184;  a(0.62) + 2*J*b_3 = 3.6736647
+(4/pi)(arcsin v - v sqrt(1-v^2)) at v = 1/1.755: 0.17572072  (doc: <= 0.1754) holds: False
+   same at v = 0.5698: 0.17572014
+kappa >= 0.82427928  (doc: 0.8246)
+  [doc numbers 2.86/0.3836] sup_I|g| <= (1 + 3.67374)/kappa^(1/2) = 5.1478658 ; C = g*(m3M3)^(1/4) = 3.3046661
+  [delta = 0.62 exact] sup_I|g| <= (1 + 3.67366)/kappa^(1/2) = 5.1477846 ; C = g*(m3M3)^(1/4) = 3.3046139
+doc chain: (1+3.673)/0.8246^(1/2) = 5.1460514 (doc < 5.147); x 0.64194876 = 3.3035013 (doc < 3.305)
+(9/8)^(1/4) = 1.0298836
+
+== corrected chain proposed in audit_hostile_B.md (delta = 0.62) ==
+  sin(phi0 - 0.62) > 1/1.755: True
+  a(0.62) < 2.86: True
+  Watson term (2/(pi 5.265))^(1/2)(1 - (1/1.755)^2)^(-1/4) < 0.3836: True
+  2.86 + 2*0.3836*b_3 < 3.6738: True
+  (4/pi)(asin v - v sqrt(1-v^2)) at v = 1/1.755 < 0.17573: True
+  (1 + 3.6738)/0.82427^(1/2) < 5.1480: True
+  5.1480 * (m3 M3)^(1/4) < 3.3048: True
+  3.7098 * (m M)^(1/4) at L = 1.24 < 3.2965: True
+  smallest delta (step 1e-4) with a(delta) < 2.86: 0.6199;  admissible window for delta: [0.6199, 0.624696]
+
+== Lemma 3.3 values ==
+a(0.2) = 3.3082369
+a(0.3) = 3.1144369
+a(0.6) = 2.8677699
+a(0.625) = 2.8581105
+a(1.0) = 2.8059754
+
+== Proposition B2 ==
+sin(phi0 - 0.2) = 0.85779252;  (4/3)/sin(phi0 - 0.2) = 1.5543774  (doc: D >= 1.56 n)
+b_3 (1 + a(0.2)) = 4.5695753  (doc: < 4.6)

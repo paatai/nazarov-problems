@@ -1,0 +1,4 @@
+n=8 D/n=1.0: independent GS sup (161-pt grid) = 1.2881;  code_B two_cluster_gs_L3_a.txt: 1.2881
+n=8 D/n=3.0: independent GS sup (161-pt grid) = 1.1667;  code_B two_cluster_gs_L3_a.txt: 1.1667
+n=16 D/n=1.0: independent GS sup (161-pt grid) = 1.4769;  code_B two_cluster_gs_L3_a.txt: 1.4769
+n=16 D/n=3.0: independent GS sup (161-pt grid) = 1.2231;  code_B two_cluster_gs_L3_a.txt: 1.2231

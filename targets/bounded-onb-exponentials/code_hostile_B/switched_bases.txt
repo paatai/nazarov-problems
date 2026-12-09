@@ -1,0 +1,16 @@
+recurrence check n=16 Lam=3.1: max rel err of J_k/J_(n+1), k<=n+20: 8.0e-15
+recurrence check n=64 Lam=24.8: max rel err of J_k/J_(n+1), k<=n+20: 2.6e-14
+recurrence check n=256 Lam=155.0: max rel err of J_k/J_(n+1), k<=n+20: 1.1e-13
+cross-check with code_B/single_point_scan.g_sup, n=16, D=10.0, L=1.24: 1.635730 vs 1.635730
+cross-check with code_B/single_point_scan.g_sup, n=64, D=70.0, L=1.24: 1.525052 vs 1.525052
+cross-check with code_B/single_point_scan.g_sup, n=64, D=90.0, L=3.0: 1.063643 vs 1.063643
+cross-check with code_B/single_point_scan.g_sup, n=256, D=400.0, L=3.0: 1.035789 vs 1.035789
+
+Theorem B1 bases (L = 1.24 for D <= 1.17(n+1), L = 3 above); grid of 6001 points of I
+n | below: max sup_I|g| (at D/n) | above: max sup_I|g| (at D/n), min kappa | U-block sup (L=1.24 / 3) | C below / above
+n=    2 | 1.6015 (0.002) | 1.1417 (1.755), kappa>=0.9616 | 1.6129 / 1.0000 | 1.4332 / 1.0299
+n=    3 | 1.1021 (1.560) | 1.2072 (1.686), kappa>=0.9408 | 1.6129 / 1.0000 | 1.4332 / 1.0299
+n=    4 | 1.2500 (0.001) | 1.1854 (1.462), kappa>=0.9210 | 1.6129 / 1.0370 | 1.4332 / 1.0299
+n=    8 | 1.3112 (0.001) | 1.1439 (1.369), kappa>=0.9358 | 1.6311 / 1.0370 | 1.4494 / 1.0299
+n=   16 | 1.6645 (0.001) | 1.1383 (1.243), kappa>=0.9188 | 1.6526 / 1.0598 | 1.4790 / 1.0299
+n=   64 | 1.6472 (0.001) | 1.1019 (1.212), kappa>=0.9118 | 1.6899 / 1.0606 | 1.5016 / 1.0299
