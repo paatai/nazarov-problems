@@ -1330,7 +1330,7 @@ problems:
   year: 2005
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: P(ℓ_z > R) ≤ C R⁴ e^{−4R} (so 4R − 4 log R − C ≤ Λ(R) ≤ C R^{8/5}); the travel time τ_z ~ Exp(2) is independent of the sink environment; second pass (verified): Λ(R) ≤ C R^{3/2} (log R)^{1/4} (with C = 26 for R ≥ 5·10^11), by a pinned Archimedean-spiral crest, so the length tail is strictly heavier than the distance tail exp(−Θ(R^{8/5})); exact order open (conjecturally R^{3/2+o(1)}); paper final (version 2 in preparation)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: P(ℓ_z > R) ≤ C R⁴ e^{−4R} (so 4R − 4 log R − C ≤ Λ(R) ≤ C R^{8/5}); the travel time τ_z ~ Exp(2) is independent of the sink environment; second pass (verified): Λ(R) ≤ C R^{3/2} (log R)^{1/4} (with C = 26 for R ≥ 5·10^11), by a pinned Archimedean-spiral crest, so the length tail is strictly heavier than the distance tail exp(−Θ(R^{8/5})); exact order open (conjecturally R^{3/2+o(1)}); paper final (version 2, final)'
   progress: partial
   result: partial
   short_title: Tail of the gradient-curve length to the sink
@@ -1447,7 +1447,7 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the skeleton is almost surely a connected, locally finite plane multigraph whose faces are exactly the basins; an edge with the same basin on both sides (an isthmus) is exactly a loop saddle, and a vertex of degree 1 forces a loop saddle with a zero-free bulb; a vertex carrying a loop has degree at least 4 or is incident to an isthmus; stable entire models make their configurations occur with positive probability, so vertices of every degree d >= 3, monogon faces and every finite patch of the square, hexagonal and triangular tilings occur; the configuration theta (a degree-3 vertex on two two-edge faces) occurs with positive probability (computer-assisted, rigorous; an explicit real polynomial of degree 199), so the degree of a maximum can exceed the number of adjacent basins by more than its number of loops (new as far as we can tell); whether isthmuses ever occur is open (reduced to a Neumann hot-spot problem
-    in one direction); open; paper final (version 2 in preparation)'
+    in one direction); open; paper final (version 2, final)'
   progress: partial
   result: partial
   short_title: Topological restrictions on finite parts of the gradient-flow skeleton of the Gaussian entire function
@@ -2492,7 +2492,7 @@ problems:
   year: 2023
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): two distinct bodies with equal tangent chords have equal rotation numbers p/N with N even and at least 4, and their boundaries meet in at least four components; near a disc of radius sec(pi p/q) with q odd, two distinct such bodies must have many boundary intersections, so uniqueness holds there in finite-dimensional classes; the first-variation kernel is trivial for irrational or odd-denominator rotation numbers (new as far as we can tell). Rigorous (computer-assisted) near-counterexamples near the disc of radius sqrt 2: an explicit centrally symmetric strictly convex body K (129 cosine coefficients) with 1.3379B in K in 1.498B, at radial distance at least 0.1599 from its quarter rotation, whose tangent-chord function agrees with that of its quarter rotation up to 2.44e-90 (independently re-certified: 2.73e-91), and similar bodies for five further parameters; an exact counterexample is not proved
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): two distinct bodies with equal tangent chords have equal rotation numbers p/N with N even and at least 4, and their boundaries meet in at least N (so at least four) components; near a disc of radius sec(pi p/q) with q odd, two distinct such bodies must have many boundary intersections, so uniqueness holds there in finite-dimensional classes; the first-variation kernel is trivial for irrational or odd-denominator rotation numbers (new as far as we can tell). Rigorous (computer-assisted) near-counterexamples near the disc of radius sqrt 2: an explicit centrally symmetric strictly convex body K (129 cosine coefficients) with 1.3379B in K in 1.498B, at radial distance at least 0.1599 from its quarter rotation, whose tangent-chord function agrees with that of its quarter rotation up to 2.44e-90 (independently re-certified: 2.73e-91), and similar bodies for five further parameters; an exact counterexample is not proved
     (the remaining step needs a tame right inverse of Nash-Moser type). Open: the question itself'
   openness_file: catalog/openness/D_convex.md
   target: barker-larman-planar
@@ -3900,7 +3900,7 @@ problems:
   year: 2020
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer: NO, the γ-free bound fails (≳ γ^{1/2}/T general data, γ^{1/4}T^{−1/2} radial); paper final'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer to the main question (a): NO, the γ-free bound fails (≳ γ^{1/2}/T general data, γ^{1/4}T^{−1/2} radial); part (b), removing the log γ delay by other means, overlaps N178 and remains open; paper final'
   progress: full
   result: disproved
   short_title: γ-free L¹ → L^∞ bound for the flat-top logarithmic Fokker–Planck flow
@@ -3952,7 +3952,7 @@ problems:
   year: 2022
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: backward uniqueness for real-analytic 𝒢 (any bounded self-adjoint A, incl. indefinite; bilinear Boltzmann-type 𝒢 = B(x,x) for solutions below 1/(48‖B‖)) via analyticity in time of bounded solutions; linear 𝒢 with ‖L‖ < 1, any A; second pass (verified): backward uniqueness also for nonlinearities in quasi-analytic Denjoy–Carleman classes C{M} with M_l/l! log-convex (for example l!(log(l+e))^l, strictly larger than the analytic class), with time regularity of bounded solutions in the corresponding class (Gevrey bounds as a by-product); general C^∞ case and general log-convex quasi-analytic classes open; paper final (version 2 in preparation)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: backward uniqueness for real-analytic 𝒢 (any bounded self-adjoint A, incl. indefinite; bilinear Boltzmann-type 𝒢 = B(x,x) for solutions below 1/(48‖B‖)) via analyticity in time of bounded solutions; linear 𝒢 with ‖L‖ < 1, any A; second pass (verified): backward uniqueness also for nonlinearities in quasi-analytic Denjoy–Carleman classes C{M} with M_l/l! log-convex (for example l!(log(l+e))^l, strictly larger than the analytic class), with time regularity of bounded solutions in the corresponding class (Gevrey bounds as a by-product); general C^∞ case and general log-convex quasi-analytic classes open; paper final (version 2, final)'
   progress: partial
   result: partial
   short_title: Backward uniqueness for (Ax)′ = −x + 𝒢(x) with smooth 𝒢
@@ -4606,7 +4606,7 @@ problems:
   year: 2018
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the DKNPS theorems (exponentially many maximal paths, point-to-anywhere and point-to-point, with probability at least 1 − e^{−δn}) extend to countable value sets and unbounded weights exactly under an exponential upper tail: for purely atomic non-degenerate laws with E|ω| < ∞ they hold if and only if E e^{tω⁺} < ∞ for some t > 0 (the lower tail needs only integrability; second pass, by zigzag detour families, new as far as we can tell). Not covered: a non-integrable lower tail and laws with a continuous part; paper final (version 2 in preparation)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the DKNPS theorems (exponentially many maximal paths, point-to-anywhere and point-to-point, with probability at least 1 − e^{−δn}) extend to countable value sets and unbounded weights exactly under an exponential upper tail: for purely atomic non-degenerate laws with E|ω| < ∞ they hold if and only if E e^{tω⁺} < ∞ for some t > 0 (the lower tail needs only integrability; second pass, by zigzag detour families, new as far as we can tell). Not covered: a non-integrable lower tail and laws with a continuous part; paper final (version 2, final)'
   progress: full
   result: solved
   short_title: Many maximal paths in last-passage percolation with countable or unbounded weights
