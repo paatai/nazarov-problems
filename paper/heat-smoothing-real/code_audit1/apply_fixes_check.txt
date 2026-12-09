@@ -1,0 +1,33 @@
+source md5 bda048eb512a15b5e18fb8c919a0be66
+R1a: occurrences of old text = 1
+R1b: occurrences of old text = 1
+R2a: occurrences of old text = 1
+R2b: occurrences of old text = 1
+R3: occurrences of old text = 1
+R4a: occurrences of old text = 1
+R4b: occurrences of old text = 1
+R4c: occurrences of old text = 1
+R4d: occurrences of old text = 1
+R4e: occurrences of old text = 1
+R4f: occurrences of old text = 1
+R4g: occurrences of old text = 1
+R4h: occurrences of old text = 1
+R1a: occurrences of new text after applying = 1
+R1b: occurrences of new text after applying = 1
+R2a: occurrences of new text after applying = 1
+R2b: occurrences of new text after applying = 1
+R3: occurrences of new text after applying = 1
+R4a: occurrences of new text after applying = 1
+R4b: occurrences of new text after applying = 1
+R4c: occurrences of new text after applying = 1
+R4d: occurrences of new text after applying = 1
+R4e: occurrences of new text after applying = 1
+R4f: occurrences of new text after applying = 1
+R4g: occurrences of new text after applying = 1
+R4h: occurrences of new text after applying = 1
+all old texts unique: True
+LaTeX warnings: 0
+undefined references/citations: 0
+Title:           The heat smoothing conjecture on the Hamming cube: equivalent forms, top tails and narrow spectra
+Author:          Curated by Paata Ivanisvili
+Pages:           12
