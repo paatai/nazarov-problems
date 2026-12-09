@@ -393,7 +393,7 @@ to standard output; run as `python3 -B checks.py`). Evidence only. It checks, mo
 **FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS on main.tex md5 12770e67…, main.pdf md5 da3d1bc7…, 15 pp.).
 Credit as recorded in `targets/density-zero-spectrum/AUDIT.md` and the paper audits: Theorem 1 new in its generality (no known Riesz skeleton where it adds
 information beyond Nazarov's condition (3.4) or periodization); Theorem 2 (no zero divisors; recurrence) new as far as we can tell; the question open
-(N161 PARTIAL). Marked final 2026-12-08 00:58 PT. The paper is not final. Credit: Theorem 1 new in its generality,
+(N161 PARTIAL). Marked final 2026-12-08 00:58 PT. (A leftover sentence "The paper is not final." from before that date was removed by the coordinator on 2026-12-09; version 1 passed both paper audits.) Credit: Theorem 1 new in its generality,
 with information beyond Nazarov's condition (3.4) and the periodization argument only for separated sets whose periodizations
 all have full measure (no such Riesz skeleton is known); Theorem 2 (constructor's H) new as far as we can tell and not affected;
 Theorem L and Corollary L_d known (Corollary 3.6; Nazarov 1993 §3.5); Propositions 3.3, 4.2, 7.3 known methods; Proposition 7.2
