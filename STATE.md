@@ -27,10 +27,10 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces). Sheets of N055, N060, N123, N186, N210 synced at 10:22 PT (Dec 8); N060, N186, N210 marked paper final at 10:26 PT.
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 89
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 90
 abn-constant (7), ad-regular-zbar-kernel (18), almost-periodic-centre (16), backward-uniqueness (21, version 2), barker-larman-planar (14),
 basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), bilipschitz-factorization (14), bonnesen-klee-uniqueness (15), bonnesen-sections (16),
-boundary-doubling-cones (22, version 2), bounded-onb-exponentials (18, version 2), burgers-continuity (14), centers-mean-width (18),
+boundary-doubling-cones (22, version 2), bounded-onb-exponentials (18, version 2), burgers-continuity (14), centers-mean-width (18), central-section-perimeters (18),
 chemotaxis-bound (13), continuous-factorization (12), convex-body-domination (17), cww-constant (17), density-zero-spectrum (22, version 2),
 dilation-lifting (21), dilation-transport (24, version 2), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), factory-moments (18),
 five-conditions (15), flotation-continuum (12), flotation-homothety (27, version 3), gef-basins (23), gef-deviations (25, version 2),
@@ -1133,7 +1133,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   committed, main.pdf held back; paper audits launched.
   Paper audits: 1 PASS WITH FIXES (11: B(201) digit, 0.2743 vs 0.2772, origin-symmetric ×2, abstract wording ×3, Remark 6.4 control, §8.1, §8.2,
   Gardner attribution (2017 slides: star bodies), GN18); 2 PASS WITH FIXES (9, overlapping; state 0.2743; Theorem C bodies not C¹; Remark 6.4 range).
-  Revision 1 merged (08:51 PT; md5 3df6f501… / 1cc0446c…; 18 pp.); confirmations launched.
+  Revision 1 merged (08:51 PT; md5 3df6f501… / 1cc0446c…; 18 pp.); both confirmations PASS → **PAPER FINAL** (Paper 90; 08:56 PT; 18 pp.).
 - mps-inequality (N138, third pass): constructor C (bc-3be42929…): numerical/rigorous search for a counterexample at the critical length
   among sets with many non-integer gaps (a negative answer needs unboundedly many); otherwise extend Corollary E (k-independent constants).
   Constructor C done (06:57 PT; unaudited): no counterexample (large search; free optimum = tapered dilation, ratio to the integer case

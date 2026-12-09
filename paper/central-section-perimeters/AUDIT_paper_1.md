@@ -412,3 +412,74 @@ mpmath 1.3.0. The long searches were not rerun. Results are in `code_audit1/reru
   - In (ML-X), say that for convex bodies that are not C², W̃ must be read as a measure, since curvature is a measure.
   - The abstract's first sentence ("Gardner asked whether an origin-symmetric convex body…") may need the same adjustment
     as R10 if the book says "star bodies".
+
+---
+
+## Confirmation round (revision 1)
+
+- Revision audited: commit `ef0281a4`.
+  - `main.tex` md5 `3df6f5019e1f845581e63ec0bb321f58`, verified for both the working tree and `git show ef0281a4`.
+  - `main.pdf` (working tree) md5 `1cc0446c9695ddcbee30814584d711ec`, 18 pp.
+
+### Verdict: **PASS**
+
+### 1. My required fixes
+
+| Fix | Status in revision 1 |
+|---|---|
+| R1 | applied verbatim: B(201) = 1.1029673… (Lemma 3.5) |
+| R2 | resolved by the other auditor's option. Theorem A and the abstract state 0.2743. The proof ends "With the blind reconstruction's cruder bound δ² ≤ 0.045356 the same computation gives 0.27717…". §1.5 says the weight bound "improves the constant 0.2772 of the blind reconstruction to the constant 0.2743 of Theorem A". The remaining 0.2772 in §1.5 describes what the blind reconstruction proved, which is correct. No inconsistency is left. |
+| R3 | resolved: "An origin-symmetric star body of revolution" in Corollary B.1(b), and "an origin-symmetric C¹ star body of revolution" in §1.2 |
+| R4 | resolved: the abstract has "$\rho$ satisfies $\|\rho/r-1\|_{C^2}\le0.09$ for some constant $r>0$" |
+| R5 | resolved: "(ML) … together with (A), would settle the existence question for convex bodies in a Hausdorff neighbourhood of the ball", consistent with §1.3 and §8 |
+| R6 | applied verbatim |
+| R7 | applied verbatim: "scaling the slope on $(a+\eta,1]$ by $1.5$" |
+| R8 | resolved: "above 0.6 (the minimum over the runs is 0.609, for k = 4)", matching `weighted_injectivity.txt` (0.6093, k=4, degree ≤ 16) |
+| R9 | applied verbatim |
+| R10(a)–(c) | applied verbatim; [Gar17] is placed between [Gar06] and [Gar26] |
+| R11 | resolved: [GN18], J. Geom. Anal. 28 (2018), 3807–3828, with the arXiv number kept (acceptable) |
+
+The revised wording of §1.1 and Remark 6.5(b) is correct whichever class of bodies p. 289 of [Gar06] uses. The abstract's
+first sentence was left as it was, which was optional.
+
+### 2. Other changes
+
+- **0.2743 is what the proof gives.** √1.103·√0.0429 = 0.2175286 and √(2/π) = 0.7978846. The proof's displayed bound is
+  1/(2π(√(2/π) − √𝒦δ)) = 0.2742368 ≤ 0.2743. With δ² = 0.045356 it is 0.2771692, so "0.27717…" is correct. The
+  ingredients are unchanged and were all verified in round 1:
+  - δ² ≤ 0.0429 from Lemma 4.1 (analytic chain 0.0428836);
+  - 𝒦 ≤ 1.103 from Lemma 3.5 (exact for l ≤ 200, tail bound beyond);
+  - the Funk inversion constant 2√(2π) from Lemma 3.7.
+- **§1.3.** "The radial functions of Theorem C are not C¹: the slope of the profile jumps from 0 to about −2/a at
+  |θ₃| = a, so they violate the C² hypotheses of Theorem A". This is correct:
+  - R ≡ 1 on [−a, a], and |R′ + 2/a| ≤ 1 on (a, a+η) by Theorem C(ii); numerically R′(a+) = −4.00000 for a = ½.
+  - Since a < 1, cos φ = √(1−a²) > 0 at the fold circle, so the jump in R′ is a jump in ∇ρ.
+- **Remark 6.4.** "for a = ½ the conditions (eq:etaconds) require η ≤ 1/(256c_a) ≈ 2.1·10⁻⁶" is correct.
+  - c_{1/2} = 25·76 = 1900, and 1/(256·1900) = 2.056·10⁻⁶.
+  - This is the binding condition in (6.2); the other three allow η up to 3.3·10⁻⁵, 6.6·10⁻⁵ and 3.3·10⁻⁵.
+  - The quoted η values (0.002 to 0.1) are therefore indeed far outside the proved range.
+
+### 3. Nothing else changed
+
+`git diff --word-diff 10a8a06e ef0281a4 -- paper/central-section-perimeters/main.tex` has exactly 15 hunks:
+
+- abstract;
+- §1.1, §1.2 and the statement of Theorem A;
+- Corollary B.1(b);
+- §1.3 and §1.5;
+- Lemma 3.5 and the end of the proof of Theorem A;
+- Remark 6.4 (two edits), Remark 6.5(b);
+- §8.1 and §8.2;
+- [Gar17] and [GN18].
+
+All are the announced changes and agree with `REVISIONS.md` "Version 1, revision 1". There are no other text changes.
+
+### 4. Build
+
+Scratch build of `git show ef0281a4:…/main.tex` in `/tmp/csp_paper1_r1_build_6fEa`:
+
+- 3 pdflatex passes, exit 0, 0 warnings, no undefined references;
+- 3 underfull hboxes (cosmetic), 18 pages;
+- PDF author "Curated by Paata Ivanisvili"; empty creator and producer;
+- acknowledgment exact;
+- text identical (pdftotext) to the working-tree `main.pdf`.

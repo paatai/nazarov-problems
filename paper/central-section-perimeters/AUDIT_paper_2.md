@@ -282,3 +282,35 @@ functions of degree at most $16$ stays above $0.6$ times that of $R$ (the minimu
 | `a2_fold_general_a.py` | `a2_fold_general_a.txt` | independent construction of Theorem C for 5 values of \((a,\eta)\), \(\eta_0(a)\) |
 | `a2_fold_nan_check.py` | `a2_fold_nan_check.txt` | source of the RuntimeWarning (the control run only) |
 | `a2_fix_check.py` | `a2_fix_check.txt` | uniqueness of all old strings, application of the fixes, rebuild |
+
+## Confirmation round (revision 1)
+
+Audited: source commit `ef0281a4`, `main.tex` md5 `3df6f5019e1f845581e63ec0bb321f58`, and `main.pdf` md5 `1cc0446c9695ddcbee30814584d711ec` (18 pp., working tree). I read `REVISIONS.md` ("Version 1, revision 1"), but not `AUDIT_paper_1.md` or `code_audit1/`.
+
+### Verdict: PASS
+
+**1. My fixes are resolved.** I applied the 13 replacements of F1–F9 from `code_audit2/a2_fix_check.py`, with F3 in option (a), to the original source at `10a8a06e`. Each new text occurs exactly once in the revision, and no old text remains.
+
+**2. The other changes introduce no error.** After my replacements, the diff from the result to the revision has exactly 13 token-level differences. All of them are the changes listed in `REVISIONS.md`:
+
+- **Abstract.** "the same holds for origin-symmetric star bodies of revolution with \(C^1\) radial functions" is consistent with Corollary B.1(b) (F1).
+- **§1.1.** The new text says that Gardner's book asks whether "origin-symmetric bodies in \(\R^3\)" are determined by these perimeters, that Yaskin and the authors quoted below state the problem for convex bodies, and that Gardner also stated it for origin-symmetric star bodies [Gar17, Problem 2]. Each part checks against its source:
+  - Yaskin, §1: "Let P and Q be origin-symmetric convex bodies in R³".
+  - RY13, Question 1.1: "Let \(K\) and \(L\) be origin-symmetric convex bodies in \(\mathbb R^3\)".
+  - ANRY23, Problems 3 and 4: both are stated for origin-symmetric convex bodies.
+  - Gardner's slides, dated 4/30/2017: "Problem 2. (R.J.G., 1995; G, Problem 7.6.) If K and L are o-symmetric star bodies in R3 whose sections by every plane through o have equal perimeters, is K = L? Unsolved."
+- **Remark 6.4.** In `code/r5_construct.py`, phase 1 is the fold (steep root) and phase 2 is \((a+\eta,1]\) (small root). The control multiplies the phase-2 slope by 1.5, and the stored output is \(2.375\cdot10^{-2}\). So the new text, "the slope on \((a+\eta,1]\)", and "order \(10^{-2}\)" are both correct.
+- **Remark 6.5(b).** The body \(K\) of Theorem C has a positive Lipschitz radial function, so it is a star body in Gardner's sense. \(K\) and \(B\) have equal section perimeters \(2\pi\), and \(K\ne B\). So [Gar17, Problem 2] is indeed answered negatively, and the convex formulation of [Yas10, RY13, ANRY23] is not affected.
+- **§8.2.** "presumably have analogues …; we have not pursued this" is correctly hedged.
+- **New entry [Gar17].** The title and date match the slides, and the entry sits in alphabetical order between [Gar06] and [Gar26].
+
+**3. Nothing else changed in `main.tex`.** The 13 differences above are the whole diff after my replacements. Outside `main.tex`, the commit changes only the audit reports, `REVISIONS.md`, one line of `STATUS.md`, and the `code_audit1/` and `code_audit2/` folders; `code/` is unchanged.
+
+**4. Rebuild.** I rebuilt in `/tmp/csp_conf/build/` from the committed `main.tex` (md5 checked), with 3 pdflatex passes.
+
+- The build has no warnings, no overfull boxes, no undefined references or citations, and 18 pp.
+- pdfauthor is "Curated by Paata Ivanisvili", and the acknowledgment is exact. There are no company names.
+- The `pdftotext` output is identical to that of the working-tree `main.pdf`.
+- There is one new underfull vbox (badness 2884) during page output. It is cosmetic.
+
+**Optional, not required.** The abstract still opens with "Gardner asked whether an origin-symmetric convex body in \(\R^3\) is determined by the perimeters of its central sections". This attribution is the one used by [Yas10] and by [ANRY23, Problem 4] ("(Gardner [Ga, Problem 7.6]). Let K1 and K2 be two origin-symmetric convex bodies …"), so it is not an error. However, given the revised §1.1 and [Gar17], wording such as "Gardner asked whether origin-symmetric bodies in \(\R^3\) are determined …" would match the paper's own account better.

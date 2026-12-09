@@ -1,6 +1,6 @@
 # STATUS — paper/central-section-perimeters
 
-Status: **Version 1, revision 1 — awaiting confirmation by both paper auditors (2026-12-09 08:51 PT, coordinator: merged both audits' required fixes; `main.tex` md5 3df6f5019e1f845581e63ec0bb321f58, `main.pdf` md5 1cc0446c9695ddcbee30814584d711ec, 18 pp.; see REVISIONS.md). History: Version 1: draft (awaiting two paper audits)** (2026-12-09, 16:11 UTC; `main.tex` md5 99972c417b1427ade4aaac8e8865890e,
+Status: **FINAL (version 1; 2026-12-09 08:56 PT). Version 1, revision 1 passed both paper audits: audit 1 (`AUDIT_paper_1.md`) PASS WITH FIXES → confirmation PASS; audit 2 (`AUDIT_paper_2.md`) PASS WITH FIXES → confirmation PASS. `main.tex` md5 3df6f5019e1f845581e63ec0bb321f58, `main.pdf` md5 1cc0446c9695ddcbee30814584d711ec, 18 pp. History: Version 1: draft (awaiting two paper audits)** (2026-12-09, 16:11 UTC; `main.tex` md5 99972c417b1427ade4aaac8e8865890e,
 `main.pdf` md5 e4a21aaf065c30bdd6e6fb81703d3461, **18 pp.**). Not committed: the writer ran no git commands that write.
 
 - Title: *Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples*
