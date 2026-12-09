@@ -1,6 +1,6 @@
 # Status — paper/reflectionless-products
 
-## Version 2: draft (awaiting two paper audits)
+## Version 2, revision 1 — awaiting confirmation by both paper auditors (2026-12-09 00:34 PT, revision by the coordinator: audit 1 F1 (§1.7: "no fatal and no serious mathematical issue ... among nine minor fixes") and F2 (§9.3(k): the checked pairs), audit 2 Fix 1 (§1.7: two qualifications on the first-pass verification of Theorem D(iii) and Corollary E); `main.tex` md5 03e358babd4e8695467d7a9a9c014223, `main.pdf` md5 ecd5df847dd55a6c4de08101ce49f852, 30 pp.; see REVISIONS.md). History: Version 2: draft (awaiting two paper audits)
 
 - Version 2 is written in place (`main.tex`, `main.pdf`), dated 2026-12-09. Version 1 was FINAL (20 pp.), and its
   record is kept unchanged below ("Version 1: FINAL").

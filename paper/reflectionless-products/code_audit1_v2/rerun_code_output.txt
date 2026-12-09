@@ -1,0 +1,35 @@
+=== comparison with stored outputs
+IDENTICAL  check_atom_and_density_output.txt
+IDENTICAL  check_atom_and_density_pairing_output.txt
+IDENTICAL  check_free_field_output.txt
+IDENTICAL  check_free_field_polynomials_output.txt
+IDENTICAL  check_geometric_hyperplanes_boundary_output.txt
+IDENTICAL  check_geometric_hyperplanes_output.txt
+IDENTICAL  check_geometric_hyperplanes_pairing_output.txt
+IDENTICAL  check_global_uniqueness_output.txt
+IDENTICAL  check_periodic_families_output.txt
+IDENTICAL  check_power_densities_output.txt
+IDENTICAL  check_powerfield_beta_form_output.txt
+IDENTICAL  check_reduction_halfline_fourier_output.txt
+IDENTICAL  check_three_periodic_output.txt
+IDENTICAL  periodic_tools_output.txt
+IDENTICAL  slab_atom_check_output.txt
+IDENTICAL  slab_atom_output.txt
+=== times
+check_atom_and_density_pairing rc=0 26.9s stderr_bytes=0
+check_atom_and_density rc=0 1.8s stderr_bytes=0
+check_free_field_polynomials rc=0 0.4s stderr_bytes=0
+check_free_field rc=0 0.4s stderr_bytes=0
+check_geometric_hyperplanes_boundary rc=0 2.0s stderr_bytes=0
+check_geometric_hyperplanes_pairing rc=0 9.5s stderr_bytes=0
+check_geometric_hyperplanes rc=0 7.6s stderr_bytes=0
+check_global_uniqueness rc=0 4.1s stderr_bytes=0
+check_periodic_families rc=0 9.2s stderr_bytes=0
+check_power_densities rc=0 24.1s stderr_bytes=0
+check_powerfield_beta_form rc=0 1.3s stderr_bytes=0
+check_reduction_halfline_fourier rc=0 29.4s stderr_bytes=0
+check_three_periodic rc=0 0.6s stderr_bytes=0
+periodic_tools rc=0 0.5s stderr_bytes=0
+slab_atom_check rc=0 4.9s stderr_bytes=0
+slab_atom rc=0 111.8s stderr_bytes=0
+RERUN_DONE

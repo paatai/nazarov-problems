@@ -66,3 +66,11 @@ undefined references or citations, and no over- or underfull boxes; the output h
 - The auxiliary files (`main.aux`, `main.log`, `main.out`) were removed.
 - A rebuild of the same `main.tex`, copied alone into a fresh /tmp directory, gives a PDF identical to `main.pdf` after
   masking /CreationDate, /ModDate and /ID.
+
+## Version 2, revision 1 (2026-12-09 00:34 PT, coordinator)
+Applied with the auditors' exact texts:
+- Audit 1 F1 (§1.7, l. 282): "The audit found no fatal and no serious mathematical issue in the second pass; it required the attribution ... and, among nine minor fixes, a correct description of the relation between Theorems K and F."
+- Audit 1 F2 (§9.3(k), l. 1190): the claims D(β/2) = 0 up to 10⁻²⁵ and D < 0 below β/2 restricted to β ∈ {0.3, 0.8}, λ ∈ {1.25, 2, 30} (the pairs the script checks).
+- Audit 2 Fix 1 (§1.7, l. 282): the first-pass verification sentence now has two qualifications (Theorem D(iii): the reconstruction proved only a dimension bound; Corollary E: our formulation, at the audit's request).
+No other change. Clean build, 30 pp.
+

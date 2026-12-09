@@ -1,0 +1,33 @@
+mp.dps = 50
+=== the 21 points of code/check_powerfield_beta_form.py, part (1) ===
+beta=0.3 gamma=  -0.615 p=  0.085  A_Beta=14.2135570459665042341099  |Beta-Gamma|,|Beta-contBeta|<=8.55e-50  |Beta-(W1_indep+1/p)|=0.0
+beta=0.3 gamma=  -0.275 p=  0.425  A_Beta=3.289305664807207410845917  |Beta-Gamma|,|Beta-contBeta|<=5.35e-51  |Beta-(W1_indep+1/p)|=5.35e-51
+beta=0.3 gamma=    0.15 p=   0.85  A_Beta=0.0  |Beta-Gamma|,|Beta-contBeta|<=5.35e-51  |Beta-(W1_indep+1/p)|=8.02e-51
+beta=0.3 gamma=  0.1875 p= 0.8875  A_Beta=-0.7560192132996409397201578  |Beta-Gamma|,|Beta-contBeta|<=5.35e-51  |Beta-(W1_indep+1/p)|=3.21e-50
+beta=0.3 gamma=   0.225 p=  0.925  A_Beta=-2.173348212197164609638337  |Beta-Gamma|,|Beta-contBeta|<=4.28e-50  |Beta-(W1_indep+1/p)|=3.21e-50
+beta=0.3 gamma=  0.2625 p= 0.9625  A_Beta=-6.252659094604686412415134  |Beta-Gamma|,|Beta-contBeta|<=1.18e-49  |Beta-(W1_indep+1/p)|=1.28e-49
+beta=0.3 gamma=  0.2925 p= 0.9925  A_Beta=-38.31313390914351568186254  |Beta-Gamma|,|Beta-contBeta|<=2.57e-49  |Beta-(W1_indep+1/p)|=8.55e-50
+beta=0.5 gamma=  -0.425 p=  0.075  A_Beta=14.74739148496171339178828  |Beta-Gamma|,|Beta-contBeta|<=2.14e-50  |Beta-(W1_indep+1/p)|=2.14e-50
+beta=0.5 gamma=  -0.125 p=  0.375  A_Beta=3.072687270627687810828375  |Beta-Gamma|,|Beta-contBeta|<=5.35e-51  |Beta-(W1_indep+1/p)|=5.35e-51
+beta=0.5 gamma=    0.25 p=   0.75  A_Beta=0.0  |Beta-Gamma|,|Beta-contBeta|<=2.67e-51  |Beta-(W1_indep+1/p)|=5.35e-51
+beta=0.5 gamma=  0.3125 p= 0.8125  A_Beta=-0.8433853947846561807921995  |Beta-Gamma|,|Beta-contBeta|<=1.07e-50  |Beta-(W1_indep+1/p)|=2.14e-50
+beta=0.5 gamma=   0.375 p=  0.875  A_Beta=-2.336971704490562436819376  |Beta-Gamma|,|Beta-contBeta|<=5.35e-51  |Beta-(W1_indep+1/p)|=2.14e-50
+beta=0.5 gamma=  0.4375 p= 0.9375  A_Beta=-6.484509101848645532872348  |Beta-Gamma|,|Beta-contBeta|<=1.07e-50  |Beta-(W1_indep+1/p)|=1.07e-50
+beta=0.5 gamma=  0.4875 p= 0.9875  A_Beta=-38.59543077985619365290099  |Beta-Gamma|,|Beta-contBeta|<=2.05e-48  |Beta-(W1_indep+1/p)|=2.57e-48
+beta=0.8 gamma=   -0.14 p=   0.06  A_Beta=17.10630142290784959560663  |Beta-Gamma|,|Beta-contBeta|<=4.28e-50  |Beta-(W1_indep+1/p)|=0.0
+beta=0.8 gamma=     0.1 p=    0.3  A_Beta=3.007635932304984821728309  |Beta-Gamma|,|Beta-contBeta|<=0.0  |Beta-(W1_indep+1/p)|=0.0
+beta=0.8 gamma=     0.4 p=    0.6  A_Beta=-1.069105884036878258456215e-50  |Beta-Gamma|,|Beta-contBeta|<=1.07e-50  |Beta-(W1_indep+1/p)|=1.87e-50
+beta=0.8 gamma=     0.5 p=    0.7  A_Beta=-1.057020189036234866595402  |Beta-Gamma|,|Beta-contBeta|<=1.07e-50  |Beta-(W1_indep+1/p)|=4.28e-50
+beta=0.8 gamma=     0.6 p=    0.8  A_Beta=-2.721937940086096515134227  |Beta-Gamma|,|Beta-contBeta|<=5.35e-51  |Beta-(W1_indep+1/p)|=5.35e-51
+beta=0.8 gamma=     0.7 p=    0.9  A_Beta=-7.017817175378297917366054  |Beta-Gamma|,|Beta-contBeta|<=5.35e-50  |Beta-(W1_indep+1/p)|=2.03e-49
+beta=0.8 gamma=    0.78 p=   0.98  A_Beta=-39.23945210966574786519284  |Beta-Gamma|,|Beta-contBeta|<=8.55e-50  |Beta-(W1_indep+1/p)|=2.57e-49
+max over the 21 points: |A_Beta - other closed forms| = 2.05e-48   |A_Beta - independent quadrature| = 2.57e-48
+=== the flagged point gamma = 0.2925, beta = 0.3 (p = 0.9925) ===
+A, Beta form            : -38.3131339091435156818625417564970907242792037
+A, Gamma form           : -38.3131339091435156818625417564970907242792037
+A, continued Beta form  : -38.3131339091435156818625417564970907242792037
+W(1)+1/p, independent   : -38.3131339091435156818625417564970907242792037
+W(1)+1/p, code/ quadrature with M= 40 (transformed singularity w^-0.7): |A_Beta - quad| = 2.05e-15
+W(1)+1/p, code/ quadrature with M=200 (transformed singularity w^0.5): |A_Beta - quad| = 1.71e-49
+W(1)+1/p, code/ quadrature with M=400 (transformed singularity w^2.0): |A_Beta - quad| = 1.71e-49
+W(1)+1/p, code/ quadrature with M=800 (transformed singularity w^5.0): |A_Beta - quad| = 1.71e-49

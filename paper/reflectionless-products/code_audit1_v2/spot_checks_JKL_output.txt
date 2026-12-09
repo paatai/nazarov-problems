@@ -1,0 +1,56 @@
+mp.dps = 30
+=== (1) Lemma 8.5: c_b int k(t-tau) rho_1 dtau + (1+t)^-b ===
+beta=0.3 t=0.1: residual -9.86e-32
+beta=0.3 t=1: residual 0.0
+beta=0.3 t=7.5: residual 0.0
+beta=0.5 t=0.1: residual 9.86e-32
+beta=0.5 t=1: residual 9.86e-32
+beta=0.5 t=7.5: residual 0.0
+beta=0.8 t=0.1: residual 9.86e-32
+beta=0.8 t=1: residual 0.0
+beta=0.8 t=7.5: residual 2.47e-32
+max residual 9.86e-32
+=== (2) Theorem J: W(-1) - W(t) ===
+beta=0.3 C=0.0: expected -0.934516014145, max deviation over t in {0.3,2,10}: 9.86e-32
+beta=0.3 C=2.83333: expected 0.0, max deviation over t in {0.3,2,10}: 4.93e-31
+beta=0.3 C=5.66667: expected 0.934516014145, max deviation over t in {0.3,2,10}: 9.86e-31
+beta=0.5 C=0.0: expected -0.834626841674, max deviation over t in {0.3,2,10}: 9.86e-32
+beta=0.5 C=1.5: expected 0.0, max deviation over t in {0.3,2,10}: 1.97e-31
+beta=0.5 C=3.0: expected 0.834626841674, max deviation over t in {0.3,2,10}: 3.94e-31
+beta=0.8 C=0.0: expected -0.639695562544, max deviation over t in {0.3,2,10}: 9.86e-32
+beta=0.8 C=0.75: expected 0.0, max deviation over t in {0.3,2,10}: 3.94e-31
+beta=0.8 C=1.5: expected 0.639695562544, max deviation over t in {0.3,2,10}: 6.9e-31
+=== (3) Lemma 8.11 and Remark 8.12(b) ===
+beta=0.5 lambda=2 kappa=0.5: |W(lambda) - lambda^(kappa-beta)(W(1)+1)| = 7.89e-31;  |(W(lambda)-W(1)) - D_resummed| = 7.89e-31
+beta=0.5 lambda=2 kappa=0.9: |W(lambda) - lambda^(kappa-beta)(W(1)+1)| = 0.0;  |(W(lambda)-W(1)) - D_resummed| = 7.89e-31
+beta=0.5 lambda=2 kappa=1.27: |W(lambda) - lambda^(kappa-beta)(W(1)+1)| = 3.16e-30;  |(W(lambda)-W(1)) - D_resummed| = 3.16e-30
+beta=0.3 lambda=1.25: D(beta) - 1 = 7.89e-31
+beta=0.3 lambda=2: D(beta) - 1 = 0.0
+beta=0.3 lambda=5: D(beta) - 1 = 0.0
+beta=0.3 lambda=30: D(beta) - 1 = 1.97e-31
+beta=0.5 lambda=1.25: D(beta) - 1 = 1.18e-30
+beta=0.5 lambda=2: D(beta) - 1 = 0.0
+beta=0.5 lambda=5: D(beta) - 1 = -9.86e-32
+beta=0.5 lambda=30: D(beta) - 1 = -9.86e-32
+beta=0.8 lambda=1.25: D(beta) - 1 = 4.73e-30
+beta=0.8 lambda=2: D(beta) - 1 = 3.94e-31
+beta=0.8 lambda=5: D(beta) - 1 = -9.86e-32
+beta=0.8 lambda=30: D(beta) - 1 = 1.97e-31
+zero of D for beta=0.5, lambda=2: 1.27094647737428
+sign changes of D on the grid kappa_i = beta + (i+1/2)/100, i = 0..99:
+  beta=0.3 (1+beta/2=1.15): lambda=1.25: 1 change(s), zero 1.151436; lambda=2.0: 1 change(s), zero 1.1594533; lambda=5.0: 1 change(s), zero 1.1837601; lambda=30.0: 1 change(s), zero 1.2264338
+  beta=0.5 (1+beta/2=1.25): lambda=1.25: 1 change(s), zero 1.2539622; lambda=2.0: 1 change(s), zero 1.2709465; lambda=5.0: 1 change(s), zero 1.3151494; lambda=30.0: 1 change(s), zero 1.3856741
+  beta=0.8 (1+beta/2=1.4): lambda=1.25: 1 change(s), zero 1.4124379; lambda=2.0: 1 change(s), zero 1.4482282; lambda=5.0: 1 change(s), zero 1.524783; lambda=30.0: 1 change(s), zero 1.6337123
+D(beta/2) and max D at kappa = beta*f, f in {0.02, 0.1, 0.25, 0.4}, for all 12 combinations:
+  beta=0.3 lambda=1.25: D(beta/2) = 3.94e-31   max of the four values below beta/2 = -0.493207
+  beta=0.3 lambda=2.0: D(beta/2) = 1.73e-31   max of the four values below beta/2 = -0.472374
+  beta=0.3 lambda=5.0: D(beta/2) = -1.17e-31   max of the four values below beta/2 = -0.433872
+  beta=0.3 lambda=30.0: D(beta/2) = -7.63e-32   max of the four values below beta/2 = -0.366843
+  beta=0.5 lambda=1.25: D(beta/2) = 9.86e-31   max of the four values below beta/2 = -0.496792
+  beta=0.5 lambda=2.0: D(beta/2) = 1.48e-31   max of the four values below beta/2 = -0.461064
+  beta=0.5 lambda=5.0: D(beta/2) = -1.05e-31   max of the four values below beta/2 = -0.397774
+  beta=0.5 lambda=30.0: D(beta/2) = -5.01e-33   max of the four values below beta/2 = -0.297547
+  beta=0.8 lambda=1.25: D(beta/2) = 3.94e-31   max of the four values below beta/2 = -0.523227
+  beta=0.8 lambda=2.0: D(beta/2) = 4.93e-32   max of the four values below beta/2 = -0.458406
+  beta=0.8 lambda=5.0: D(beta/2) = -3.08e-32   max of the four values below beta/2 = -0.354295
+  beta=0.8 lambda=30.0: D(beta/2) = 3.06e-32   max of the four values below beta/2 = -0.216279
