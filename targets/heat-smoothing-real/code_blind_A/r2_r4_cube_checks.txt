@@ -1,0 +1,68 @@
+Clarkson (1<p<2) and (p>=2) random check: max LHS/RHS
+  p=1.1: max LHS/RHS = 0.9999998390
+  p=1.5: max LHS/RHS = 1.0000000000
+  p=1.9: max LHS/RHS = 0.9999999999
+  p=2.5: max LHS/RHS = 0.9999999928
+  p=4.0: max LHS/RHS = 0.9999998556
+R2: max of (||Dg||^r + ||(n-D)g||^r)/(n^r ||g||^r)
+  n=3 p=1.1 r=11.00  max ratio = 1.0000000000
+  n=3 p=1.5 r= 3.00  max ratio = 1.0000000000
+  n=3 p=3.0 r= 3.00  max ratio = 1.0000000000
+  n=3 p=6.0 r= 6.00  max ratio = 1.0000000000
+  n=4 p=1.1 r=11.00  max ratio = 0.9999999998
+  n=4 p=1.5 r= 3.00  max ratio = 0.9999999999
+  n=4 p=3.0 r= 3.00  max ratio = 0.9999999999
+  n=4 p=6.0 r= 6.00  max ratio = 1.0000000000
+  n=5 p=1.1 r=11.00  max ratio = 0.9999999989
+  n=5 p=1.5 r= 3.00  max ratio = 0.9999999996
+  n=5 p=3.0 r= 3.00  max ratio = 0.9999999979
+  n=5 p=6.0 r= 6.00  max ratio = 1.0000000000
+  n=6 p=1.1 r=11.00  max ratio = 0.9999999816
+  n=6 p=1.5 r= 3.00  max ratio = 0.9999999704
+  n=6 p=3.0 r= 3.00  max ratio = 0.9999999771
+  n=6 p=6.0 r= 6.00  max ratio = 0.9999999989
+R3: lambda = n - (n^r - a^r)^{1/r} >= a^r/(r n^{r-1}); (C1) constant from (W) with c', d >= theta n
+  p=1.5 r=3.00 theta=0.25 c'=0.1: formula c=2.08334e-05, brute min lambda/d=2.08334e-05, simple lower bound=2.08333e-05
+  p=1.5 r=3.00 theta=0.25 c'=0.5: formula c=0.00260586, brute min lambda/d=0.00260586, simple lower bound=0.00260417
+  p=1.5 r=3.00 theta=0.5 c'=0.1: formula c=8.33368e-05, brute min lambda/d=8.33368e-05, simple lower bound=8.33333e-05
+  p=1.5 r=3.00 theta=0.5 c'=0.5: formula c=0.0104714, brute min lambda/d=0.0104714, simple lower bound=0.0104167
+  p=1.5 r=3.00 theta=1.0 c'=0.1: formula c=0.000333445, brute min lambda/d=0.000333445, simple lower bound=0.000333333
+  p=1.5 r=3.00 theta=1.0 c'=0.5: formula c=0.0435344, brute min lambda/d=0.0435344, simple lower bound=0.0416667
+  p=3.0 r=3.00 theta=0.25 c'=0.1: formula c=2.08334e-05, brute min lambda/d=2.08334e-05, simple lower bound=2.08333e-05
+  p=3.0 r=3.00 theta=0.25 c'=0.5: formula c=0.00260586, brute min lambda/d=0.00260586, simple lower bound=0.00260417
+  p=3.0 r=3.00 theta=0.5 c'=0.1: formula c=8.33368e-05, brute min lambda/d=8.33368e-05, simple lower bound=8.33333e-05
+  p=3.0 r=3.00 theta=0.5 c'=0.5: formula c=0.0104714, brute min lambda/d=0.0104714, simple lower bound=0.0104167
+  p=3.0 r=3.00 theta=1.0 c'=0.1: formula c=0.000333445, brute min lambda/d=0.000333445, simple lower bound=0.000333333
+  p=3.0 r=3.00 theta=1.0 c'=0.5: formula c=0.0435344, brute min lambda/d=0.0435344, simple lower bound=0.0416667
+R4 (dual form): max over random g in P^n_k of ||e^{tD}g||_p / (K_p^k e^{kt} ||g||_p)
+  n=4 k=1 p=1.2: max ratio = 0.4472
+  n=4 k=1 p=1.5: max ratio = 0.7071
+  n=4 k=1 p=3.0: max ratio = 0.7071
+  n=4 k=1 p=5.0: max ratio = 0.5000
+  n=4 k=2 p=1.2: max ratio = 0.1999
+  n=4 k=2 p=1.5: max ratio = 0.4998
+  n=4 k=2 p=3.0: max ratio = 0.5002
+  n=4 k=2 p=5.0: max ratio = 0.2501
+  n=4 k=3 p=1.2: max ratio = 0.0885
+  n=4 k=3 p=1.5: max ratio = 0.3487
+  n=4 k=3 p=3.0: max ratio = 0.3469
+  n=4 k=3 p=5.0: max ratio = 0.1235
+  n=6 k=1 p=1.2: max ratio = 0.4472
+  n=6 k=1 p=1.5: max ratio = 0.7071
+  n=6 k=1 p=3.0: max ratio = 0.7071
+  n=6 k=1 p=5.0: max ratio = 0.5000
+  n=6 k=2 p=1.2: max ratio = 0.2000
+  n=6 k=2 p=1.5: max ratio = 0.4992
+  n=6 k=2 p=3.0: max ratio = 0.4989
+  n=6 k=2 p=5.0: max ratio = 0.2499
+  n=6 k=3 p=1.2: max ratio = 0.0885
+  n=6 k=3 p=1.5: max ratio = 0.3503
+  n=6 k=3 p=3.0: max ratio = 0.3492
+  n=6 k=3 p=5.0: max ratio = 0.1234
+R9: f = w_[d] prod_{i>d}(1 + a x_i), ratio ||T_rho f||_2/||f||_p, brute force vs formula
+  p=1.5 rho=0.75 a=0.3 d=1 n=4: brute=0.7555060647 formula=0.7555060647 phi(a)=1.002441
+  p=1.5 rho=0.75 a=0.3 d=1 n=8: brute=0.7629104147 formula=0.7629104147 phi(a)=1.002441
+  p=1.5 rho=0.75 a=0.3 d=1 n=12: brute=0.7703873312 formula=0.7703873312 phi(a)=1.002441
+  p=1.2 rho=0.5 a=0.4 d=2 n=4: brute=0.2517269669 formula=0.2517269669 phi(a)=1.003448
+  p=1.2 rho=0.5 a=0.4 d=2 n=8: brute=0.2552167722 formula=0.2552167722 phi(a)=1.003448
+  p=1.2 rho=0.5 a=0.4 d=2 n=12: brute=0.2587549582 formula=0.2587549582 phi(a)=1.003448

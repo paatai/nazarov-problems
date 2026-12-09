@@ -1261,6 +1261,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   n − d ≤ (n/20)^(1/α_p) (Thm 3.3, via IN Cor. 1.3), any Banach space 2^(n−d)e^(−dt) and n − d ≤ √(n/2) (Thm 3.4; L^∞ limit, Rem. 3.4′); narrow spectrum
   any Banach space T_m(3)e^(−dt/2) (Thm 3.5); large time e^(−d(t−t_p)) KNOWN. [numerical] no counterexample n ≤ 12; symmetric worst case d ≍ n,
   W_6/d = 0.367 at n = 1600. Missing lemma (L1): ‖Δg‖_p ≤ (1−c)n‖g‖_p for deg g ≤ εn. Blind statements A (R1–R9) written; hostile A and blind A launched.
+  Blind A done (11:45 PT, bc-3f3261ea…; level 1): R1–R9 reconstructed, none false. R1 constants exactly as claimed with Stein's sector π·min(1/p,1/p′)
+  (Stein 1970, Ch. III, Thm 1; Liskevich–Perelmuter gives better constants; real V needs complexification); R3: (C1) constant
+  θ^(−1)[1 − (1 − (c′θ)^r)^(1/r)] ≥ c′^r θ^(r−1)/r, all four statements equivalent; R8 stronger: the L^∞ Bernstein sup equals n once
+  k ≥ π/(2 arcsin n^(−1/2)) (the literal (1+o(1)) reading only numerical). Awaiting hostile A.
 
 ## Twenty-seventh wave (launched 2026-12-09 11:35 PT; ~3 h time box, ≤ 2 cores at nice 10, save within 20 min; both STILL OPEN, never attempted)
 - uncentered-maximal-dimension (N029 = P107-Q1, dimension dependence of A(n,p,λ) − 1): note-writer + constructor A (bc-d423204c…): numerics for
