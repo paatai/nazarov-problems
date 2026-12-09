@@ -39,7 +39,9 @@ Convexity (A.~Koldobsky, A.~Volberg, eds.), Adv. Anal. Geom. \textbf{9}, De Gruy
 10.1515/9783110775389-011; \S7, Problem~2, p.~22, and \S6, p.~19 (page numbers of the authors' preprint)
 \cite{ANRY23}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (modest) --- uniqueness at second order
+and locally near the ball for support functions of bounded degree (up to reflection), and for partners of bodies of revolution; the question
+itself remains open --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -108,7 +110,30 @@ neighborhood of the unit ball'' (\S7).
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+Notation ($d=3$): $h_K=1+f$, $H_k$ the spherical harmonics of degree $k$, $V_\varphi(u)=\int_{C_u}(\partial_u\varphi-m_u)^2$ for $C_u=S^2\cap u^\perp$
+($m_u$ the mean of $\partial_u\varphi$ on $C_u$), and $B$ the associated symmetric bilinear form, $V_\varphi=B(\varphi,\varphi)$. Near the ball
+$P_K-M_K=\frac12V_f+O(\varepsilon^3)$ (problem N110), $P_K$ determines the even part of $f$, and at second order $M_K$ then determines $V_\varphi$ for the
+odd part $\varphi$; note $M_{-K}=M_K$, $P_{-K}=P_K$.
+\begin{itemize}
+\item[(i)] \emph{Second-order uniqueness.} If $\varphi,\psi$ are odd spherical polynomials with $V_\varphi\equiv V_\psi$, then $\psi=\pm\varphi$ modulo
+$H_1$. Equivalently, since $V_\varphi-V_\psi=B(\varphi-\psi,\varphi+\psi)$, the form $B$ has no zero divisors on odd polynomials modulo $H_1$; the
+proof identifies the top-degree part of $B$ with multiplication of binary forms (all the relevant coefficients
+$\beta_{k,l}=2\pi kl[P_{k+l-2}(0)-P_{k-1}(0)P_{l-1}(0)]$ are nonzero for odd $k,l\ge3$) and uses unique factorization.
+\item[(ii)] \emph{Local uniqueness in finite dimension.} For every $L$ there is $\varepsilon_L>0$: if $h_{K_i}-1\in\bigoplus_{k\le L}H_k$,
+$\|h_{K_i}-1\|_{L^2}<\varepsilon_L$ and $M_{K_1}=M_{K_2}$, $P_{K_1}=P_{K_2}$, then $K_2=\pm K_1+x$. Real-analytic families keep one sign.
+\item[(iii)] \emph{Partners of bodies of revolution.} If $K_1$ is a body of revolution about an axis and $M_{K_2}=M_{K_1}$, $P_{K_2}=P_{K_1}$, then for
+$d\ge4$ a translate of $K_2$ is a body of revolution about the same axis; for $d=3$, after a translation, $h_{K_2}$ is a rotation-invariant function plus
+an odd horizontal term, the top and bottom faces of $K_2$ are planar sets of constant width, and $K_2$ is a body of revolution iff that term is
+linear (in particular if $K_2$ is strictly convex). So in odd dimensions the question for partners of bodies of revolution reduces to coaxial
+bodies of revolution (in even dimensions $d\ge4$ such non-congruent pairs exist, Nazarov--Ryabogin--Zvavitch). If $K_1$ has a mirror hyperplane
+with normal $u_0$, then $M_{K_2}(u_0)=P_{K_2}(u_0)$.
+\end{itemize}
+\noindent\emph{Still open:} the uniqueness question itself (also near the ball for general smooth bodies). The smallest missing step: $B$ has no zero
+divisors on smooth odd functions modulo $H_1$ (numerically, near zero divisors exist up to degree 17, so this cannot follow from compactness).
+
+\noindent\emph{Credits.} The binary-form model of spherical harmonics is classical; the statements (i)--(iii) are new as far as we can tell.
+
+Audit record: \texttt{targets/bonnesen-klee-uniqueness/AUDIT.md}. Paper: in preparation.
 
 \begin{thebibliography}{GRYZ12}
 \bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit

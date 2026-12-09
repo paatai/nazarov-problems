@@ -1,0 +1,5 @@
+J=3: zeros 5875; share with r in (2/3,1): all zeros 0.0000, largest zero 0.0000; r in (0,2/3): all 0.999, largest 0.999; max r at largest zero (r<1): 0.2240; quantiles of r at largest zero: [0.146 0.161 0.171]
+J=4: zeros 6703; share with r in (2/3,1): all zeros 0.0000, largest zero 0.0000; r in (0,2/3): all 0.999, largest 0.999; max r at largest zero (r<1): 0.2691; quantiles of r at largest zero: [0.134 0.157 0.17 ]
+J=5: zeros 7216; share with r in (2/3,1): all zeros 0.0000, largest zero 0.0000; r in (0,2/3): all 0.999, largest 0.999; max r at largest zero (r<1): 0.2732; quantiles of r at largest zero: [0.126 0.153 0.169]
+J=6: zeros 7856; share with r in (2/3,1): all zeros 0.0000, largest zero 0.0000; r in (0,2/3): all 0.998, largest 0.998; max r at largest zero (r<1): 0.3376; quantiles of r at largest zero: [0.118 0.15  0.169]
+J=8: zeros 8388; share with r in (2/3,1): all zeros 0.0000, largest zero 0.0000; r in (0,2/3): all 0.998, largest 0.998; max r at largest zero (r<1): 0.2256; quantiles of r at largest zero: [0.109 0.145 0.168]

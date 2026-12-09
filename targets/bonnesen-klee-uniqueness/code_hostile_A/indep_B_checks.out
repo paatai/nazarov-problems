@@ -1,0 +1,19 @@
+(1) top component proj_{k+l} B(a,b) = beta_{k,l} proj_{k+l}(a_k b_l), and proj_n B = 0 for n > k+l
+    a degrees (3, 5, 7), b degrees (3, 5): beta_(7,5) = -28.347965; max|top - beta*proj(a_k b_l)|/max|top| = 2.3e-13; max|top| = 8.725e+06; max|proj_n B|, n>k+l: 2.8e-06
+    a degrees (5, 9), b degrees (3, 7): beta_(9,7) = -49.093521; max|top - beta*proj(a_k b_l)|/max|top| = 1.9e-14; max|top| = 2.592e+10; max|proj_n B|, n>k+l: 8.7e-04
+    a degrees (3,), b degrees (3, 5, 7, 9): beta_(3,9) = -18.555032; max|top - beta*proj(a_k b_l)|/max|top| = 9.2e-15; max|top| = 3.125e+09; max|proj_n B|, n>k+l: 8.2e-06
+    a degrees (7, 11), b degrees (9,): beta_(11,9) = -73.511715; max|top - beta*proj(a_k b_l)|/max|top| = 3.5e-14; max|top| = 2.240e+12; max|proj_n B|, n>k+l: 4.2e-02
+    a degrees (2, 4), b degrees (2,): beta_(4,2) = +18.849556; max|top - beta*proj(a_k b_l)|/max|top| = 2.1e-15; max|top| = 8.628e+03; max|proj_n B|, n>k+l: 2.4e-11
+    a degrees (3, 5), b degrees (2, 4): beta_(5,4) = +0.000000; max|top - beta*proj(a_k b_l)|/max|top| = 1.0e+00; max|top| = 9.239e-12; max|proj_n B|, n>k+l: 5.9e-12
+(2) saved pair pair_L13.txt: ||grad a||^2 = 1.000000000000, ||grad b||^2 = 1.000000000000, ||a|| = 0.1997, ||b|| = 0.2714
+    200 random u, FFT normal derivatives: max|B(a,b)| = 3.817e-05; rms = 1.117e-05; max|T1| = 1.236e-01; mean V_a = 0.2211, mean V_b = 0.1824; max|Da(circle) - sum mu_k a_k(u)| = 6.2e-15
+    L2-normalized: max|B(a,b)|/(||a|| ||b||) = 7.044e-04 (Theorem B's kappa_17 is at most about this, if the max over 200 points approximates the sup)
+    |<a,b>|/(||a|| ||b||) = 0.065 (a, b far from parallel)
+(2) saved pair pair_L15.txt: ||grad a||^2 = 1.000000000000, ||grad b||^2 = 1.000000000000, ||a|| = 0.1815, ||b|| = 0.1878
+    200 random u, FFT normal derivatives: max|B(a,b)| = 9.792e-06; rms = 2.676e-06; max|T1| = 2.096e-01; mean V_a = 0.1900, mean V_b = 0.2033; max|Da(circle) - sum mu_k a_k(u)| = 8.9e-15
+    L2-normalized: max|B(a,b)|/(||a|| ||b||) = 2.873e-04 (Theorem B's kappa_17 is at most about this, if the max over 200 points approximates the sup)
+    |<a,b>|/(||a|| ||b||) = 0.212 (a, b far from parallel)
+(2) saved pair pair_L17.txt: ||grad a||^2 = 1.000000000000, ||grad b||^2 = 1.000000000000, ||a|| = 0.1549, ||b|| = 0.1697
+    200 random u, FFT normal derivatives: max|B(a,b)| = 2.400e-06; rms = 8.291e-07; max|T1| = 8.228e-02; mean V_a = 0.2002, mean V_b = 0.1867; max|Da(circle) - sum mu_k a_k(u)| = 9.9e-15
+    L2-normalized: max|B(a,b)|/(||a|| ||b||) = 9.126e-05 (Theorem B's kappa_17 is at most about this, if the max over 200 points approximates the sup)
+    |<a,b>|/(||a|| ||b||) = 0.112 (a, b far from parallel)

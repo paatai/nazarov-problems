@@ -1,0 +1,2 @@
+Lemma 2.1: all 14641 pairs 1 <= k,l <= 121 pass (closed form, zero set, sign, parity cases); listed values exact.
+Prop 6.5: lambda_3 = 15/2 pi, lambda_5 = 735/32 pi exact; min_(2<=k<=401) lambda_k/(pi k(k+1)) = 5/8 = 0.625000 at k = 3

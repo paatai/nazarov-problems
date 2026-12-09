@@ -1,4 +1,4 @@
-COORDINATOR STATUS (2026-12-09 06:39 PT): constructor A done (unaudited); hostile audit A and blind reconstruction A (R1–R6) running.
+COORDINATOR STATUS (2026-12-09 07:08 PT): VERIFIED (hostile A + blind A): Lemma 2.1, Theorem A (second-order uniqueness for polynomials), Theorem B (finite-dimensional local uniqueness, K_2 = ±K_1 + x), Corollary C, Theorem 6.2 (partners of bodies of revolution), Prop. 6.1. Not claimed: Prop. 6.4(b), Theorem D. N109 PARTIAL (modest); Lemma U open.
 STATUS (2026-12-09, first pass done): note-writer + constructor A (`constructor_A.md`, `code_A/`). Literature status of N109: STILL OPEN
 (checked December 2026). No claim audited yet. Ledger entries are unaudited until `AUDIT.md` records a hostile audit and a blind reconstruction,
 both VALID. Smallest missing lemma: Lemma U (B12).

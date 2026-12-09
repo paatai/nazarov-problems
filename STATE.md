@@ -1096,6 +1096,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   families keep one sign; Theorem 6.2: partner of a body of revolution is one in d ≥ 4, in d = 3 up to an odd horizontal decoration
   (constant-width top/bottom faces); Theorem D (formal uniqueness) conditional on Lemmas R, U; missing Lemma U (no zero divisors of B on
   smooth odd functions mod H_1); near zero divisors numerically. Hostile A (bc-c27d94f3…) and blind A (level 1, bc-ca354736…; R1–R6) launched.
+  Hostile A (07:02 PT): no fatal; Lemmas 1.1, 2.1, Thm A, Thm B + Cor C, Prop 6.1, Thm 6.2, Remark 6.3, Prop 6.5 VALID; Thm D correctly
+  conditional; serious: Prop 6.4(b) unproved as stated. Blind A (07:06 PT; level 1): R1–R6 proved (R2 via V_φ − V_ψ = B(φ−ψ, φ+ψ), no zero divisors
+  on odd polynomials mod H_1). **VERIFIED → N109 PARTIAL (modest)** (07:08 PT; AUDIT.md; problems.yaml, sheet, NOTE updated; README rebuilt).
+  Paper writer launched (paper/bonnesen-klee-uniqueness/).
 - central-section-perimeters (N114, Gardner Problem 7.6 existence: constant perimeters of central sections): note-writer + constructor A
   (bc-c126bb3c…). Mechanism: linearization = Funk transform (injective on even functions) ⟹ formal families trivial, finite-dimensional
   local theorem; attack the derivative loss for genuine local rigidity; bodies of revolution.
