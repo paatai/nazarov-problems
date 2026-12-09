@@ -391,3 +391,96 @@ outside the paper (optional suggestion O6).
 
 A summary of the build and the rerun is in `code_audit1/build_and_checks.txt`; the DOI metadata is in
 `code_audit1/doi_check_out.txt`.
+
+---
+
+## Confirmation round (revision 1)
+
+**Verdict: PASS.** My required fix R1 and the adopted suggestions O1–O3 are applied correctly. Every other change of
+revision 1 is correct and introduces no error or overclaim. The paper builds cleanly (16 pages), and the numerical
+checks reproduce their committed output.
+
+**md5s checked** (revision 1, commit 374e65bd). Working tree and commit agree, and each value matches the one stated in
+`REVISIONS.md`:
+
+| file | md5 |
+|---|---|
+| `main.tex` | 12a446493582d2457513a7a0253985e3 |
+| `main.pdf` | 7a1818b8d10be502af444d99ed64ae73 |
+| `code/checks.py` | 95031fb3903df9d9b9a7c96789b0f49b |
+| `code/checks_out.txt` | c478c279d1d00b5604668179c4ee9c00 |
+
+**What I read.** `REVISIONS.md`, and `git diff 62ed83a7 374e65bd` for `main.tex` and `code/` (text files only). The
+diff of `main.tex` has nine changed lines (128, 148, 227, 276, 318, 410, 438, 550, 572), as listed in `REVISIONS.md`.
+A script confirmed that all 50 old and new snippets quoted in `REVISIONS.md` occur on the stated lines of the revision 0
+and revision 1 files. No statement of a theorem, proposition, lemma, corollary, definition or question changed. All 46
+labels have the same numbers as in my revision 0 build (`.aux` comparison).
+
+### (1) My required fix and adopted suggestions
+
+- **R1 (line 572):** applied verbatim. The old sentence no longer occurs, and the new text begins line 572 exactly as
+  written in R1. The rest of the paragraph is unchanged. The remark after Definition 2.6 ("we do not need the
+  converse") is now true throughout the paper.
+- **O1 (line 550):** applied verbatim. The following sentence ("The following remark reduces this case to spectral
+  rigidity") now refers correctly to the H^∞ case treated in Remark 8.1.
+- **O2 and O3 for Duren (line 410, merged with the other audit's S1):** f^* is now defined for f ∈ N before the
+  definition of N⁺ uses it. N⁺ is cited to [Dur, Section 2.5] and Smirnov's theorem to [Dur, Theorem 2.11], both
+  correct.
+- **O3 for Rudin (line 227):** [Rud62, Theorems 1.7.2 and 2.1.2] is correct. Independent citing works give Theorem
+  1.7.2 (p. 28) as the Pontryagin duality theorem and Theorem 2.1.2 (p. 35) as the identification of the annihilator
+  of H with the dual of G/H. These are exactly the two facts used in Lemma 2.5(i).
+- **O3 for Katznelson (line 276):** [Kat, Section I.7] is correct. Section I.7, "Fourier coefficients of linear
+  functionals", contains "Corollary (Uniqueness theorem). If μ̂(n) = 0 for all n, then μ = 0" (checked in the text of
+  the third edition).
+- **O4 and O5:** not adopted. Both were optional, and the reasons given in `REVISIONS.md` (D) are acceptable.
+
+### (2) The other changes
+
+- **Merged S1/O2 sentence and the added citation (line 410):** correct. §3.1's formula
+  f^*(ζ) = lim_N f((1 − 1/N)ζ), with value 0 where the limit does not exist, defines a Borel function for every
+  f ∈ N. It agrees almost everywhere with the radial limit, which exists almost everywhere by the cited [Dur,
+  Chapter 2]. The proof of Theorem A′ uses f^* only in this sense. The list of standard facts that follows is
+  unchanged apart from the moved clause.
+- **S4 in the reviser's wording (line 148):** "Proposition 3.3 is a short consequence of Lemma 3.2, that is, of [dLG,
+  Theorem 3.1]". This is accurate: Proposition 3.3 follows from Lemma 3.2 by a brief measure-theoretic argument, and
+  Lemma 3.2 is a special case of [dLG, Theorem 3.1]. The sentence lowers the novelty claim and is consistent with the
+  earlier description of Lemma 3.2 in §1.4.
+- **S6 in the reviser's wording (line 148):** "Almost periodic functions on locally compact abelian groups, hence on ℤ,
+  and the Bohr compactification are also discussed in [Kat, Section VII.5] and [Rud62, Section 1.8]". Correct. The
+  publisher's table of contents of Katznelson's third edition lists VII.5, "Almost-periodic functions and the Bohr
+  compactification" (p. 229), and its text treats AP(G) for any locally compact abelian group G. Section 1.8 of Rudin
+  is "The Bohr compactification". The word "also" keeps the sentence consistent with the preceding one, which says the
+  classical sources treat functions on ℝ. No overclaim.
+- **S8 (line 318):** correct. For an inner function θ with θ(0) = 0, the Clark measure σ_α is defined by
+  P[σ_α] = Re((α + θ)/(α − θ)). For θ = z^N it equals Σ_{ξ^N=α} δ_ξ/|θ′(ξ)| = N^{−1} Σ_{ξ^N=α} δ_ξ, which is μ_α
+  written in the coordinate arg.
+- **S2, table row of Theorem B (line 128):** "Φ(t) = o(t) nondecreasing" matches the hypotheses of Theorem B. The cell
+  is split over two lines with a top-aligned nested tabular. On page 3 of my build the first line sits on the row's
+  baseline, the table fits the text width, and the log has no overfull box.
+- **S3, renaming the bumps to χ_l (line 438):** all seven occurrences are renamed. χ_l occurs only on line 438, and ψ_l
+  now occurs only in Remark 5.1 (line 404).
+- **Script changes:** in `code/checks.py`, the variable `psi` and its printed label in section 4b become `chi`, and the
+  remaining `psi` (section 7) is the ψ_l of Remark 5.1, consistent with the paper. The three corrected references
+  (Remark 4.3, (6.2), Proposition 6.1) are right. In `checks_out.txt` only labels change: after undoing the three
+  reference changes and the `chi`/`psi` rename, the new output is byte-identical to the revision 0 output, so every
+  number is unchanged.
+
+### (3) Build, metadata and checks
+
+- **Build:** fresh copy of `main.tex` in `/tmp/audit1_conf/build`, four passes of
+  `timeout 600 nice -n 10 pdflatex -interaction=nonstopmode -halt-on-error main.tex`; all exit 0.
+- **Log:** no warning or error, no overfull or underfull box, no undefined or multiply defined label or citation, and
+  no rerun request. The only grep matches are package-information lines.
+- **PDF:** 16 pages, 512387 bytes. Against the committed `main.pdf`, 68 bytes differ, all inside `/CreationDate`,
+  `/ModDate` and the trailer `/ID`, and the extracted text is identical. The page count rose from 15 to 16 because
+  about eight lines were added, which pushes the last bibliography entries to page 16; the layout was not compressed.
+- **Metadata:** Title is the paper title, Author is "Curated by Paata Ivanisvili", Creator and Producer are empty,
+  letter paper, PDF 1.5.
+- **Author line and acknowledgment:** the author line is unchanged and exactly "Curated by Paata Ivanisvili"
+  (line 44). The acknowledgment is unchanged (lines 574–575) and is still the only mention of software tools in
+  `main.tex` and in the PDF text.
+- **Numerical checks:** `code/checks.py` (md5 95031fb3…) was copied to `/tmp/audit1_conf/code` and run as
+  `OMP_NUM_THREADS=1 nice -n 10 timeout 600 python3 checks.py` (exit 0, 3 s, one core). Its output is byte-identical
+  to the committed `code/checks_out.txt` (md5 c478c279d1d00b5604668179c4ee9c00).
+
+No problem remains.

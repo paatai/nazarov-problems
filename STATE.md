@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 16:23 PT (= 00:23 UTC; hour ~69 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 16:27 PT (= 00:27 UTC; hour ~69 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -607,8 +607,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Theorems A, A′, B, C, Cor C → N231 SOLVED** (standalone paper drafted 15:39 PT: paper/almost-periodic-centre, 15 pp., md5 a2ca6507… / 27c3f094…;
   Theorem A stated for H^∞ and a.e. ζ (more general than the constructor's — auditors to check coverage); flagged: second proof of R, the A′ proof,
   the Nevanlinna example blind-only; commit 62ed83a7; paper audit 2 (16:05 PT): PASS WITH FIXES, 1 required (stale theorem numbers in code/checks.py
-  and its output; main.tex unchanged), both proofs of R correct, 8 optional; revision 1 done (16:21 PT; md5 12a44649… / 7a1818b8…; 16 pp.); confirmations by
-  both auditors running; paper audit 1 (16:04 PT): PASS WITH FIXES, 1 required
+  and its output; main.tex unchanged), both proofs of R correct, 8 optional; revision 1 done (16:21 PT; md5 12a44649… / 7a1818b8…; 16 pp.); confirmation by
+  auditor 1: PASS (16:27 PT); by auditor 2 running; paper audit 1 (16:04 PT): PASS WITH FIXES, 1 required
   (one sentence after Question 3 uses Theorem A(b), which gives only Bochner almost periodicity — replacement from the proof of A(a)); Theorem A proved in
   its full stated scope (H^∞, a.e. ζ, every z); mini-observations paper needs a correction after the paper is final));
   N123 Problem local
