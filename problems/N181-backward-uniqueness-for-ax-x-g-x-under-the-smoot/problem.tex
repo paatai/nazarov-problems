@@ -28,8 +28,11 @@
 \textbf{Source:} F.~Nazarov, K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation}, Kinet.\ Relat.\ Models \textbf{15} (2022), no.~4, 729--752; arXiv:2203.14862, DOI 10.3934/krm.2022012 \cite{NZ}. Location: \S5 ``Discussion and open problems'', second paragraph, p.~18 of arXiv v1.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial: backward uniqueness for real-analytic $\cG$
-and every bounded self-adjoint $A$, including NZ's bilinear model for small solutions; the general smooth case is open; paper final
-(passed two independent paper audits). See the section \emph{Our progress} below.
+and every bounded self-adjoint $A$, including NZ's bilinear model for small solutions; second pass (verified): backward uniqueness also for
+nonlinearities in quasi-analytic Denjoy--Carleman classes $C\{M\}$ with $(M_l/l!)$ log-convex, for instance $M_l=l!\,(\log(l+e))^l$ (a class
+strictly larger than the analytic one), via regularity in time of bounded solutions in the class of the nonlinearity; the general smooth case
+and general log-convex quasi-analytic classes are open; paper version~2 final (passed two independent paper audits). See the section
+\emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -55,7 +58,7 @@ Assume (1.2). Let $x_1,x_2\in L^\infty((0,\infty);\bH)$ be weak $L^2_{loc}$ solu
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction)
+verified (passed hostile audit and blind reconstruction) --- partial result, strengthened in a second pass.
 
 \begin{quote}
 \textbf{Partial answer.} Let $A$ be any bounded self-adjoint operator on $\bH$ (no sign, injectivity or compactness is assumed), let
@@ -77,26 +80,59 @@ $(0,\infty)$. If the estimates hold only on $\{\|z\|\le r\}$, the solutions agre
 symmetric (so $D\cG$ need not be self-adjoint), backward uniqueness holds for weak $L^2_{loc}$ solutions with
 $\operatorname{ess\,sup}_t\|x_i(t)\|<1/(48\|B\|)$, and holds on $(T,\infty)$ for solutions that are this small only for $t>T$. NZ's
 reduction of the Boltzmann equation to this model is used as stated there, not re-examined.
+\item[(D)] \emph{Regularity in time in Denjoy--Carleman classes} (second pass, verified; Theorem~A$_M$ of the paper). Let $M=(M_l)_{l\ge0}$
+satisfy $M_0=M_1=1$, with $(M_l/l!)$ log-convex. Let $x$ and $\varepsilon$ be as in (A), and suppose that
+$\|D^l\cG(z)\|\le C_\cG\,M_l\,\rho^{-l}$ for all $l\ge2$ and all $z$ in a closed ball containing the values of $x$. Then for all $t>0$ and
+$k\ge1$
+\begin{gather*}
+\|x^{(k)}(t)\|\le\frac{\sqrt2\,\varepsilon K\,Q_M^{k-\frac12}}{k(k+1)}\,(M_kM_{k+1})^{1/2}\,t^{-k},\\
+Q_M=40+6400\,\zeta(\tfrac32)^2K^2M_2\Bigl(\frac\varepsilon\rho\Bigr)^2\Bigl(1+\frac{C_\cG}\rho\Bigr)^2 .
+\end{gather*}
+Again $Q_M$ does not depend on $A$. Quasi-analyticity is not used, and $M_l=l!$ gives the bounds of (A).
+\item[(E)] \emph{Backward uniqueness for quasi-analytic nonlinearities} (second pass, verified; Corollary~B$_M$). Let $M_0=1$, let
+$(M_l/l!)$ be log-convex, and let $\sum_{l\ge1}M_{l-1}/M_l=\infty$, so that the Denjoy--Carleman class $C\{M\}$ is quasi-analytic. Then (B)
+holds with the Cauchy estimates replaced by $\|D^l\cG(z)\|\le C_\cG\,M_l\,\rho^{-l}$ ($l\ge2$) on closed balls containing the values of each
+solution. This applies, for instance, to $M_l=l!\,(\log(l+e))^l$, for which $C\{M\}$ is quasi-analytic and these bounds are strictly
+weaker than the Cauchy estimates of (A): some $\cG$ satisfying (1.2) satisfies them on all of $\bH$ but satisfies the Cauchy estimates on
+no ball containing $0$.
 \end{itemize}
+Checked by the hostile audit only (not by a blind reconstruction): the local versions of (E), Corollaries~7.8 and 7.9 of the paper
+(the analogues of the local statement in (B) and of the local result behind (C)); the Gevrey bounds
+$\|x^{(k)}(t)\|\le\varepsilon K(2^{s/2}Q_M/t)^k(k!)^s$ for $M_l=(l!)^s$, $s>1$, which follow from (D); the extension of (E) to Denjoy's
+sequences $l!\prod_{i=1}^p(\log_i(l+c_i))^l$ with $p\ge2$ ($\log_i$ the $i$-fold iterated logarithm, $c_1=e$, $c_{i+1}=e^{c_i}$) and to
+sequences dominated by a sequence as in (E); and an explicit log-convex sequence $M^\sharp$ with quasi-analytic class that is dominated
+by no such sequence, so that (E) does not apply to it.
+
 The linear case $\cG=L$ with $\|L\|<1$ also holds, for every bounded self-adjoint $A$ and all weak $L^2_{loc}$ solutions, by the
 Fourier--Laplace transform method of Lyubi\v{c} \cite{Ly} and Agmon--Nirenberg \cite{AN}. For injective $A$ it follows from their theorem,
 and the cases $L=0$, $A$ with closed range, $A\le0$, and $A\ge0$ injective were known \cite{NZ,Iv}; the result is new, if at all, only in
 this generality.
 
-\textbf{Open:} the Question for general $\cG$ satisfying (1.2). In a counterexample with extinction time $t_*$, the difference
+\textbf{Open:} the Question for general $\cG$ satisfying (1.2), and whether (E) holds for every log-convex $M$ with $M_0=1$ and $C\{M\}$
+quasi-analytic (our uniqueness results do not apply to $M^\sharp$). In a counterexample with extinction time $t_*$, the difference
 $x_1-x_2$ would vanish to infinite order at $t_*$, and $\cG$ would satisfy Cauchy estimates on no closed ball centred at $0$ whose
-radius exceeds $\sup_{t\ge t_*}\|x_1(t)\|$. The Question would follow from backward uniqueness for the linear equation
+radius exceeds $\sup_{t\ge t_*}\|x_1(t)\|$ (nor, by Proposition~7.10 of the paper, checked by the hostile audit only, bounds as in (E)).
+The Question would follow from backward uniqueness for the linear equation
 $\frac{d}{dt}(Ae)=-(I-P(t))e$ with a $C^\infty$, not necessarily self-adjoint coupling, $\|P(t)\|\le\frac14$; this linear problem is
 also open.
 \end{quote}
-Mechanism: the energy estimates of NZ never use the sign of $A$, and they are run here for all derivatives with factorial bookkeeping
-(Fa\`a di Bruno's formula, weighted Taylor coefficients). The operator $A$ is never inverted: the identity
+\noindent\emph{Proofs in brief.} The energy estimates of NZ never use the sign of $A$, and they are run here for all derivatives with
+factorial bookkeeping (Fa\`a di Bruno's formula, weighted Taylor coefficients). The operator $A$ is never inverted: the identity
 $\frac{d}{dt}\langle Ax^{(k)},x^{(k)}\rangle=2\langle Ax^{(k+1)},x^{(k)}\rangle$ and the differentiated equation give a coercive term
 $-2(1-\gamma)\|x^{(k)}\|^2$, which also controls the components in $\ker A$; so $Q$ does not depend on $A$. Backward uniqueness then
 follows from the identity theorem for real-analytic functions, and (C) from a cut-off that makes $B(x,x)$ satisfy (1.2) globally without
-changing it near the values of the solutions.
+changing it near the values of the solutions. For (D) the same scheme is run with $x^{(j)}/M_j$ in place of the Taylor coefficients
+$x^{(j)}/j!$. The Fa\`a di Bruno sums are then controlled by a weighted inequality for compositions (Lemma~7.2 of the paper), which refines the inequality
+behind the classical composition theorem for Denjoy--Carleman classes \cite{RS1}; its loss is geometric in the number of factors and is
+absorbed by powers of $Q_M$, which is why $Q_M$ depends on $M_2$. For (E), the substitution $t=e^s$ turns the scale-invariant bounds of (D)
+into bounds on all of $\R$, to which the Denjoy--Carleman theorem applies.
 
-\noindent Audit record: \texttt{targets/smooth-backward-uniqueness/AUDIT.md}.\\
+\noindent\emph{Credit.} The log-convexity of $(M_l/l!)$ (strong log-convexity, in the terminology of \cite[\S2.2]{Ra}) is the classical
+sufficient condition for the stability of Denjoy--Carleman classes under composition \cite{RS1}. The identity theorem used for (E) is known in substance (a local Denjoy--Carleman theorem, \cite[Theorem~3.6 and
+Remark~3.1]{Ra}), and for $A=I$, where (1.1) is an ordinary differential equation, backward uniqueness is classical. As far as we can tell,
+(A)--(E) are new; no work citing \cite{NZ} was found.
+
+\noindent Audit record: \texttt{targets/smooth-backward-uniqueness/AUDIT.md} (first pass, and ``Second pass'').\\
 Paper: Curated by Paata Ivanisvili, \emph{Analyticity in time and backward uniqueness for a degenerate evolution equation}
 (\texttt{paper/smooth-backward-uniqueness/main.pdf}, version 2, 26~pp.; paper final, passed two independent paper audits, both for version 1 and for version 2).
 
@@ -107,5 +143,7 @@ Paper: Curated by Paata Ivanisvili, \emph{Analyticity in time and backward uniqu
 \bibitem{Ly} Yu.~I.~Lyubi\v{c}, \emph{Conditions for the uniqueness of the solution to Cauchy's abstract problem}, Dokl.\ Akad.\ Nauk SSSR \textbf{130} (1960), no.~5, 969--972 (Russian); English transl., Soviet Math.\ Dokl.\ \textbf{1} (1960), 110--113.
 \bibitem{AN} S.~Agmon, L.~Nirenberg, \emph{Properties of solutions of ordinary differential equations in Banach space}, Comm.\ Pure Appl.\ Math.\ \textbf{16} (1963), 121--239.
 \bibitem{Iv} Curated by Paata Ivanisvili, \emph{Backward uniqueness and non-uniqueness for a degenerate evolution equation}, companion preprint (2026), \texttt{paper/backward-uniqueness/main.pdf}.
+\bibitem{Ra} A.~Rainer, \emph{Ultradifferentiable extension theorems: a survey}, Expo.\ Math.\ \textbf{40} (2022), no.~3, 679--757; arXiv:2107.01061.
+\bibitem{RS1} A.~Rainer, G.~Schindl, \emph{Composition in ultradifferentiable classes}, Studia Math.\ \textbf{224} (2014), no.~2, 97--131; arXiv:1210.5102.
 \end{thebibliography}
 \end{document}

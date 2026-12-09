@@ -35,9 +35,12 @@
 Geom.\ Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654; DOI 10.1007/s00039-007-0613-z~\cite{NSV07},
 Section~12.2 ``Length of the gradient curve and the travel time'', Question~12.2 (p.~51 of the arXiv v3 PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: $\P\{\ell_z>R\}\le CR^4e^{-4R}$, so
-$4R-4\log R-C\le\Lambda(R)\le CR^{8/5}$ for $\Lambda(R)=-\log\P\{\ell_z>R\}$; the travel time $\tau_z\sim\mathrm{Exp}(2)$ is independent of
-the environment seen from the sink; the exact order is open. See the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: $\P\{\ell_z>R\}\le CR^4e^{-4R}$, and the
+travel time $\tau_z\sim\mathrm{Exp}(2)$ is independent of the environment seen from the sink; second pass (verified):
+$\P\{\ell_z>R\}\ge\exp(-26R^{3/2}(\log R)^{1/4})$ for $R\ge5\cdot10^{11}$, from a pinned crest of the potential along an Archimedean spiral;
+so $4R-4\log R-C\le\Lambda(R)\le CR^{3/2}(\log R)^{1/4}$ for $\Lambda(R)=-\log\P\{\ell_z>R\}$ and $R\ge2$, and the tail of $\ell_z$ is much
+heavier than the tail $e^{-\Theta(R^{8/5})}$ of the distance to the sink; the exact order is open (heuristically $\Lambda(R)=R^{3/2+o(1)}$);
+paper version~2 final (passed two independent paper audits). See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -100,28 +103,44 @@ Theorem numbers for~\cite{NSV07} refer to the arXiv v3 version.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result.
+verified (passed hostile audit and blind reconstruction) --- partial result, strengthened in a second pass.
 
 \begin{quote}
-\textbf{Partial result.} Let $\Lambda(R)=-\log\P\{\ell_z>R\}$ (it does not depend on $z$).
+\textbf{Partial result.} Let $\Lambda(R)=-\log\P\{\ell_z>R\}$ (it does not depend on $z$). Then $4R-4\log R-C\le\Lambda(R)\le
+CR^{3/2}(\log R)^{1/4}$ for $R\ge2$; the exact order of decay remains open.
 \begin{itemize}
 \item[(i)] \emph{Travel time.} $\P\{\tau_z>t\}=e^{-2t}$ for all $t\ge0$; this is known (stated in \cite[Section~12.2]{NSV07}, quoted
 above). Moreover (Lemma~I) $\tau_z$ is independent of the environment seen from the sink, i.e.\ of the random function $U(a_z+\cdot\,)$.
-\item[(ii)] \emph{Upper bound for the tail} (Theorem~1$'$). There is an absolute constant $C$ such that
+\item[(ii)] \emph{Upper bound for the tail} (Theorem~1$'$; Theorem~A of the paper). There is an absolute constant $C$ such that
 \[
-\P\{\ell_z>R\}\le C\,R^4e^{-4R}\qquad(R\ge1).
+\P\{\ell_z>R\}\le C\,R^4e^{-4R}\qquad(R\ge1);
 \]
-This makes the heuristic upper bound of Section~\ref{sec:prev} rigorous, with rate $4$ (the first bound, Theorem~1, was
-$CRe^{-2R}$).
-\item[(iii)] \emph{Window.} With the lower bound $\P\{\ell_z>R\}\ge ce^{-CR^{8/5}}$ of Section~\ref{sec:prev}, for $R\ge1$
+the paper gives $C=1.5\cdot10^6$. This makes the heuristic upper bound of Section~\ref{sec:prev} rigorous, with rate $4$ (the first bound,
+Theorem~1, was $CRe^{-2R}$).
+\item[(iii)] \emph{Lower bound for the tail} (second pass, verified: Theorem~RS$'$ and Corollary~5.3$'$; Theorem~D of the paper). For
+$R\ge5\cdot10^{11}$,
 \[
-4R-4\log R-C\;\le\;\Lambda(R)\;\le\;CR^{8/5}.
+\P\{\ell_z>R\}\ge\exp\bigl(-26\,R^{3/2}(\log R)^{1/4}\bigr),
 \]
-\item[(iv)] \emph{Mean length.} $\E\ell_z=\pi/4$, the analogue for the GEF of an identity of \cite{HPZ21} for the sphere.
+and $\limsup_{R\to\infty}\Lambda(R)/\bigl(R^{3/2}(\log R)^{1/4}\bigr)\le4(6+\frac1\pi)<25.28$. The long gradient curves behind this bound wind:
+they follow an Archimedean spiral of length about $2R$ in a disc of radius of order $(R\sqrt{\log R})^{1/2}$.
+\item[(iv)] \emph{Window} (Corollary~1.1 of the paper). By (ii), (iii) and the monotonicity of $\Lambda$, for $R\ge2$
+\[
+4R-4\log R-C\;\le\;\Lambda(R)\;\le\;CR^{3/2}(\log R)^{1/4}
+\]
+with an absolute constant $C$. The upper side improves the bound $CR^{8/5}$ that follows from $\ell_z\ge|z-a_z|$ (Section~\ref{sec:prev}).
+Since $-\log\P\{|z-a_z|>R\}$ is of order $R^{8/5}$ \cite[Theorem~1.5]{NSV07}, $\P\{\ell_z>R\}/\P\{|z-a_z|>R\}\to\infty$ as $R\to\infty$: long
+gradient curves are much more likely than long displacements.
+\item[(v)] \emph{Mean length.} $\E\ell_z=\pi/4$, the analogue for the GEF of an identity of \cite{HPZ21} for the sphere.
 \end{itemize}
-\textbf{Open:} the exact order of decay of $\P\{\ell_z>R\}$, i.e.\ the growth of $\Lambda(R)$ between $4R$ and $R^{8/5}$.
+\textbf{Still open:} the exact order of decay of $\P\{\ell_z>R\}$, i.e.\ the growth of $\Lambda(R)$ between $4R$ and $R^{3/2}(\log R)^{1/4}$.
+What is missing is a superlinear lower bound: is $\Lambda(R)/R\to\infty$? The route of (ii) cannot give one: by the verified lower bound
+$\P\{\mathrm{Dep}(a_z)>K\}\ge e^{-2K}/600$ for $K\ge9$ (Lemma~4.7 of the paper; $\mathrm{Dep}$ is defined below), the event that the
+Cauchy--Schwarz bound behind (ii) cannot exclude has probability $e^{-4R+O(\log R)}$. A heuristic suggests $\Lambda(R)=R^{3/2+o(1)}$, but it
+needs a packing statement for the turns of a gradient curve in a deep sublevel set of $U$ and a large-deviation bound for keeping $U\le-M$ on a
+region of large area, neither of which is proved. Also open: whether the factor $(\log R)^{1/4}$ in (iii) is needed.
 \end{quote}
-Mechanism: along the flow $dU/d\tau=-|\nabla U|^2$, so by Cauchy--Schwarz
+\noindent\emph{Proofs in brief.} (ii): along the flow $dU/d\tau=-|\nabla U|^2$, so by Cauchy--Schwarz
 \[
 \ell_z\le\sqrt{\tau_z\max\{0,U(z)+\mathrm{Dep}(a_z)\}}+1.
 \]
@@ -130,11 +149,34 @@ $\operatorname{Re}\bigl(\nabla U(w)\,\overline{(w-a)}\bigr)\ge\frac12|\nabla U(w
 $\mathrm{Dep}(a)=-\min_{|w-a|=\rho(a)}U(w)$. A Palm (Kac--Rice) computation gives $\P\{\mathrm{Dep}(a_z)>K\}\le14620\,e^{-2K}$, and by (i) the
 costs of a long travel time and of a deep sink multiply, $e^{-2R^2/K}\cdot e^{-2K}\le e^{-4R}$, which gives (ii).
 
-\noindent Audit record: \texttt{targets/gradient-curve-tail/AUDIT.md}.
+\noindent(iii): fix a large $L$ (eventually $L\approx2R$), put $g=2\sqrt{\log L}$ and $v=(gL)^{-1/2}$, and let $p$ be an Archimedean spiral of length
+about $L$ whose turns are $g$ apart. The entire function $F=\int e^{-vs+i\psi(s)}k_{p(s)}\,ds$, a superposition of the coherent states
+$k_q(z)=e^{z\bar q-|q|^2/2}$ along $p$ with a suitable phase $\psi$, satisfies $|F(z)|e^{-|z|^2/2}\approx\sqrt{2\pi}\,e^{-vs-y^2}$ at the point
+at arclength $s$ and signed distance $y$ from the arm, so its potential has a crest along $p$ that descends at the rate $v$. Pin the Taylor
+coefficients $\xi_k$ with $k\lesssim L\sqrt{\log L}$ near those of $F$ and bound the others; this event has probability at least about
+$\exp(-\frac{\sqrt g}\pi L^{3/2})$. On it the crest survives (robust spiral theorem): $f$ has no zeros on a curved strip of width $1$ along the
+arm, the drift of $-\nabla U$ along the arm lies in $[0.9v,1.1v]$, and $-\nabla U$ points out of the strip across its long sides. A flux
+argument (tentacle lemma) then gives a set of area at least $e^{-6L/v}/8$ of points whose gradient curves follow almost the whole arm. The
+total cost is $(6+\frac1\pi)\sqrt g\,L^{3/2}(1+o(1))=4(6+\frac1\pi)R^{3/2}(\log R)^{1/4}(1+o(1))$.
+
+\noindent\emph{Credit.} In (i) the exponential law is known \cite[Section~12.2]{NSV07}; the independence (Lemma~I) does not seem to have been
+stated before. The mechanism of (ii), a bound for the travel time combined with the Cauchy--Schwarz inequality along the curve, is that of the
+length and area estimate \cite[Proposition~8.2]{NSV07} and of the upper bounds in \cite[\S4]{CPPR10b}; (v) is the planar analogue of an
+identity of \cite{HPZ21}. The method of (iii) is that of the proof of the lower bound for the distance to the sink \cite[\S9.2]{NSV07}: a crest
+of the potential with a drift along it, pinning of Taylor coefficients \cite[Lemma~9.5]{NSV07}, and a flux argument \cite[Lemma~9.3]{NSV07},
+which the tentacle lemma extends to curved strips; the spiral crest, the coherent-state model function and the robust spiral theorem are new.
+As far as we can tell, (ii), (iii) and the window (iv) are new (the 71 works citing \cite{NSV07} were screened).
+
+\noindent Audit record: \texttt{targets/gradient-curve-tail/AUDIT.md} (first pass, and ``Second pass'').\\
+Paper: Curated by Paata Ivanisvili, \emph{Tails of the length of the gradient curve to the sink for the Gaussian entire function potential}
+(\texttt{paper/gradient-curve-tail/main.pdf}, version 2, 23~pp.; paper final, passed two independent paper audits, both for version 1 and for
+version 2).
 
 \begin{thebibliography}{99}
 \bibitem{CPPR10} S.~Chatterjee, R.~Peled, Y.~Peres and D.~Romik, \emph{Gravitational allocation to Poisson points}, Ann.\ of
 Math.\ (2) \textbf{172} (2010), 617--671; arXiv:math/0611886.
+\bibitem{CPPR10b} S.~Chatterjee, R.~Peled, Y.~Peres and D.~Romik, \emph{Phase transitions in gravitational allocation}, Geom.\ Funct.\
+Anal.\ \textbf{20} (2010), no.~4, 870--917; arXiv:0903.4647.
 \bibitem{HPZ21} N.~Holden, Y.~Peres and A.~Zhai, \emph{Gravitational allocation for uniform points on the sphere}, Ann.\
 Probab.\ \textbf{49} (2021); DOI 10.1214/20-AOP1452; arXiv:1704.08238.
 \bibitem{NSV07} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom.\

@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 16:08 PT (= 00:08 UTC; hour ~69 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 16:12 PT (= 00:12 UTC; hour ~69 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -646,7 +646,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   the first-pass result had never reached it; now 6 pp.).
 
 - Sheet consistency (15:50 PT): N064's sheet still showed only the first pass and had no Paper line; sync of N064, N181, N211 sheets against problems.yaml
-  and the second-pass verdicts launched (bc-2c9744b2…).
+  and the second-pass verdicts launched (bc-2c9744b2…); done 16:11 PT — all three were behind and are updated (N064 lower bound and window; N181 A_M,
+  B_M; N211 solved); N078 sheet's paper line updated to version 2 final.
 
 - Checkpoint 16:02 PT: no external commits; uncommitted files all belong to running agents. N191 constructor B intentionally unaudited (no status
   change). New launches: N116 paper writer (paper/barker-larman-planar; bc-ae248ec0…) and N089 constructor B (better constant via other order ratios /
