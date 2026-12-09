@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 17:27 PT (= 01:27 UTC; hour ~70 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 17:28 PT (= 01:28 UTC; hour ~70 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -638,8 +638,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (16:06 PT; 33 pp.; md5 322fe5a9… / f34ca6d6…; commit 9ef40f45; Thm 1.11, Cor 1.12; certification rerun CERTIFIED ~67 s; flagged: Step 4 by monotonicity,
   three float checks with margins, new 2- and 5-edge faces claim, Neumaier year); v2 paper audit 1 (16:43 PT): PASS WITH FIXES, 2 required (drop the
   "no zero in the tubes" hypothesis of Lemma 8.7; exact (C6) test, given and rerun; certificate CERTIFIED, five broken copies fail); v2 revision 1
-  done (17:16 PT; md5 dfc8bf41… / 966be0d2…; 33 pp.; exact (C4)–(C6); CERTIFIED in 76 s); confirmation by v2 auditor 2: PASS (17:24 PT); by v2
-  auditor 1 running; v2 paper audit 2
+  done (17:16 PT; md5 dfc8bf41… / 966be0d2…; 33 pp.; exact (C4)–(C6); CERTIFIED in 76 s); confirmations: v2 auditor 2 PASS (17:24 PT), v2 auditor 1
+  PASS (17:28 PT) → **paper v2 FINAL** (33 pp.); v2 paper audit 2
   (16:32 PT):
   PASS WITH FIXES, 4 required (R1: Step 1 wrongly says the tubes contain no zero of g — drop that hypothesis from Lemma 8.7; R2–R4: make the float checks
   (C4)–(C6) exact; the auditor's exact rechecks agree); sheet synced); N210 (NM)

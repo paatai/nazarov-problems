@@ -139,7 +139,7 @@ suggestions.
   `main.pdf` f34ca6d61c5ec27a098d192ae884146f). Four pdflatex passes in `/tmp`: no warnings, no undefined references or citations, no over- or
   underfull boxes; no auxiliary files in this folder. The acknowledgment line is unchanged and is still the only mention of software tools; the
   certification names the open-source libraries it uses (Arb through python-flint, mpmath, NumPy, SciPy).
-- **Status: Version 2, revision 1 — awaiting confirmation by both paper auditors.** Both version-2 audits returned PASS WITH FIXES;
+- **Version 2: FINAL** (2026-12-08 17:28 PT; both version-2 paper audits passed with fixes and both confirmed version 2, revision 1 with PASS: `AUDIT_paper_1_v2.md` and `AUDIT_paper_2_v2.md`, sections "Confirmation round (version 2, revision 1)"; `main.tex` md5 dfc8bf41a9472a4df3626cd78c689622, `main.pdf` md5 966be0d2b9fb36ac6de09de354789859, 33 pp., commit 547201d3; certification CERTIFIED with every check rigorous). (History:) Version 2, revision 1 was awaiting confirmation by both paper auditors. Both version-2 audits returned PASS WITH FIXES;
   revision 1 applies their required fixes (see "Revision 1" below and `REVISIONS.md`, "Version 2, revision 1").
 - N068 stays PARTIAL (stronger): Question 12.5 of [NSV07] and Conjecture 1.10 (= Conjecture A, including "almost surely K has no isthmus") remain
   open. The paper says so in the abstract, at the end of §1.1, after Theorem 1.11 and in §10.
@@ -312,5 +312,5 @@ The outcome of the version-2 audits is added after each flag ("Audits:").
   given and tested. 6 optional suggestions.
 - 2026-12-08 17:15 PT: version 2, revision 1: R1 of both audits (text), exact (C4), (C5) marking and (C6) (code and §8.3), and the
   optional corrections listed in `REVISIONS.md`, "Version 2, revision 1". `main.tex` dfc8bf41…, `main.pdf` 966be0d2… (33 pp.);
-  certification rerun CERTIFIED (76 s), output `cert_theta.txt` a2d4c790…. Status: **Version 2, revision 1 — awaiting confirmation by
+  certification rerun CERTIFIED (76 s), output `cert_theta.txt` a2d4c790…. Status: **Version 2: FINAL** (was: Version 2, revision 1 — awaiting confirmation by
   both paper auditors.**

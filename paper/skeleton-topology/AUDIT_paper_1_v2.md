@@ -289,3 +289,95 @@ The numerics scripts import the Monte Carlo pipeline of the companion paper thro
   - patched certificate: CERTIFIED (66 s);
   - with (C6) moved to the line through s₁: NOT CERTIFIED (68 s), failing only "segment from Re a to a avoids e1";
   - in the patched run the only output line that differs from `cert_theta.txt` is the `[6]` line.
+
+## Confirmation round (version 2, revision 1)
+
+- Revision checked: commit 547201d3. I read `REVISIONS.md` (section "Version 2, revision 1") and the diffs 9ef40f45..547201d3 of `main.tex` (22 changed lines) and of `code/` (`cert_theta.py`, `cert_theta_W.py`, `cert_theta.txt`). I did not read the other auditor's report beyond what `REVISIONS.md` quotes. No diff of the PDF was made.
+- md5 checked (all match the task statement and `REVISIONS.md`):
+  - `main.tex` dfc8bf41a9472a4df3626cd78c689622, `main.pdf` 966be0d2b9fb36ac6de09de354789859 (33 pp.);
+  - `code/cert_theta.txt` a2d4c7905e9a4dc506a61ec79bd15d46, `code/cert_theta.py` a0978b2b41ba63b1692f31d0573ba3dd, `code/cert_theta_W.py` 742a10dbab676d0c7601affec252e350;
+  - unchanged: `code/ballg.py` a3f381d65e0f7abd5eafbaa7d65ee6ba, `code/g125_coeffs.txt` 0dda6dd7caf7f0ee48e6beac6e1f28a5;
+  - this report before this section: 8eb429378f75c1a99e9d70b7ec0d6f42 (the md5 cited in `REVISIONS.md`).
+
+### Verdict: PASS
+
+Both required fixes are applied as written. The new exact (C4) and (C5) tests are correct, and every decisive comparison of the certificate is now one of three kinds: an Arb ball comparison, an exact rational test, or a binary64 computation whose stated margin exceeds its rounding. The certificate reruns to "RESULT: CERTIFIED" and matches the committed output. All four perturbations are detected. The fresh build is clean and agrees with the committed PDF.
+
+### (1) R1 and R2
+
+- **R1, Lemma 8.7 (l. 994) and Step 1 (l. 1014):** my new texts, verbatim.
+  - The lemma now assumes only that the tube contains no critical point of U.
+  - Step 1 places the tube in W⁺ through the enlarged bounding boxes, and gets "no critical point" from (C5) and (C4).
+- **R1, proof (l. 998):** the reviser took audit 2's wording instead of mine; it is correct and equivalent.
+  - P_i ∩ {U ≥ U(γ(0))} is compact and contains no zero of g, since U → −∞ at a zero.
+  - So an ascending curve that stays in P_i would have a nonempty limit set of critical points in P_i, which is excluded.
+  - The vertices where the entrance and the walls meet are now treated explicitly.
+- **The phrase "contains no zero of $g$ and no critical point"** still occurs at l. 957 ((C5)(i), about a grid square) and at l. 1024 (Step 4, about [m, v]). Both uses are correct and unrelated to the lemma.
+- **R2, code:** the (C6) block of `cert_theta_W.py` (l. 187–225, `disk_misses_rect`, `poly_misses_rect`) is my block, character for character, checked by string comparison. Line 75 of `cert_theta.txt` is the rectangle line, "(exact test): True".
+- **R2, text:** the l. 959 text is mine, verbatim, and "(C6)" is now in the l. 921 list of exact decisions.
+
+### (2) The other changes
+
+- **Exact (C4)** (`cert_theta.py` l. 433–445; `seg_dist2` at l. 169):
+  - `fr` converts the binary64 data to fractions exactly, and `seg_dist2` is the exact squared distance to a closed segment, with the projection parameter clamped to [0, 1].
+  - Each known critical point and its mirror image is accepted only if its centre is not strictly inside the polygon (exact `inside_convex`) and its squared distance to every side exceeds 10⁻¹². A centre on the boundary gives 0 and fails.
+  - `inside_convex` needs strictly convex counter-clockwise polygons:
+    - P₁ passes the exact test `convex_ccw` at l. 347;
+    - every tube piece passes it in `verify_piece` (l. 402);
+    - a failed sub-piece sets `nbad > 0`, so its tube fails anyway.
+  - Hence each true critical point, which lies within √2ρ₀ of its centre, is outside the closed polygon at distance more than 10⁻⁶ − √2ρ₀.
+  - The printed minima 0.012750 and 0.042500 match the l. 955 text (0.01275 and 0.0425).
+- **Exact (C5) marking** (`cert_theta_W.py` l. 15–36: `DELTA` = 10⁻⁹, `bbox_mark`, `poly_bbox`, `disk_bbox`):
+  - All arithmetic is in fractions of the binary64 data. With δ = 10⁻⁹ and h = 1/64, i₀ = ⌈(x_min − δ − X₀)/h⌉ − 1 and i₁ = ⌊(x_max + δ − X₀)/h⌋, and the same in y with Y₁. These select exactly the closed squares that meet the enlarged box, as l. 957 defines.
+  - The counts are unchanged: 4168 marked squares, W = 41,024 squares, W⁺ = 41,028. These are the numbers of my exact recount by the paper's definition (§6).
+  - "enclosure leaves the grid" is now a `check` (my O5), so it counts towards the result even under `python3 -O`. The `max(i0, 0)` clamp stops a failing case from wrapping around through negative indices (control N6 below).
+  - W⁺ ∖ W (`EXTRA`, l. 73–77) uses the same exact marking.
+- **Merged l. 921 paragraph:** correct.
+  - It lists the decisions made exactly in rational arithmetic:
+    - convexity and orientation;
+    - the exit-face inclusion, through binary64 corners enlarged by 3ρ₀, where the margin 3ρ₀ − √2ρ₀ absorbs the rounding;
+    - the (C4) test;
+    - the marking and the square-in-disk inclusions of (C5);
+    - the (C6) test.
+  - For the remaining binary64 steps it points to explicit margins. Each is stated where the paragraph says:
+    - 4ρ₀ for the cone disks (l. 907);
+    - √2ρ₀(1 + 10⁻⁹) for the disks of Q_p and 10⁻⁹ for the (C1) order relations (l. 951);
+    - ½|Q − P|(1 + 10⁻⁹) + 10⁻¹³ for the side disks (l. 955);
+    - √2h(1 + 10⁻⁹) for the squares (l. 957).
+- **Sweep for float shortcuts.** I listed every `check` in both scripts and every flag that feeds one. Each is one of the following:
+  - an Arb "upper < lower" comparison: Krawczyk tests, the types of s₂ and t₂, the cone conditions `c1` and `c2`, `seg_ok`, trap disks, uniqueness disks, exclusion;
+  - an exact rational test: `convex_ccw`, `inside_convex`, `seg_dist2`, `bbox_mark`, `box_in_disk`, the (C6) rectangle test, the exit-face corners;
+  - a Boolean array test: the frame and the symmetry of W;
+  - a comparison of centres with margin 10⁻⁹ > 2√2ρ₀: the order relations and m < Re a < v.
+
+  The remaining float comparisons (for example `cert_theta.py` l. 229, 312, 376 and 393) only steer the construction of cones, gates and tubes, which are then certified as above. The float test at l. 393 is followed by the Arb test at l. 396. No float shortcut remains.
+- **Optional suggestions:** O1 (l. 918), O2 (l. 1026), O3 (l. 951), O4 (l. 921), O5 (code) and O6 (`STATUS.md` l. 241–242) are adopted correctly, as is audit 2's "and symmetry" at l. 1042. The l. 921 claim "about 70 seconds on one processor core" agrees with my 76 s.
+
+### (3) Reruns
+
+- **Certificate.** I ran `cert_theta.py` in a fresh /tmp copy of `ballg.py`, `cert_theta.py`, `cert_theta_W.py` and `g125_coeffs.txt`, on one core at nice 10, with timeout 900. It runs `cert_theta_W.py` in the same process (l. 453).
+  - Result: "RESULT: CERTIFIED", exit 0, 76.1 s wall time, empty stderr.
+  - The output equals `cert_theta.txt` except for the timing field at l. 68, which read "time 11s" instead of "time 10s" because the other core was running the controls.
+  - With that one field normalized, both files have md5 4e762f00d0ed476c6ac1228c6ca1a489.
+- **Other scripts.** They do not use the changed files and were not rerun; their outputs were confirmed in §6.
+- **Negative controls.** Each control is one textual change in a fresh /tmp copy, and they ran one after another on the second core.
+
+| control | change | result | failing checks |
+|---|---|---|---|
+| N1 | initial guess of s₂ moved to v (`crit0['s2']` 4.763096 → 5.055160) | NOT CERTIFIED (77 s) | s2 is saddle; types of s2 and t2; order; uniqueness disk s2; exclusion |
+| N3 | P₁ stretched back over the saddle (`eta = 0.15 * A` → `1.5 * A`) | NOT CERTIFIED (75 s) | initial box and tube for all five pairs; the exact (C4) line is False in all five |
+| N6 | grid cut at `Y1 = 2.0` | NOT CERTIFIED (78 s) | "enclosure leaves the grid" (twice) and "frame outside W"; the run ends with a RESULT line, no crash |
+| N5 | (C6) rectangle moved to the vertical line through s₁ | NOT CERTIFIED (71 s) | only "segment from Re a to a avoids e1" |
+
+### (4) Build, metadata, author line, acknowledgment
+
+- **Build.** I built a fresh copy of `main.tex` in /tmp with four pdflatex passes. Each exited with 0, and together they took under 3 s.
+- **Log.** There is no "Warning" line, no overfull or underfull box, no undefined reference or citation, and no error. "warning" occurs only in the infwarerr banner, and "rerun" only in rerunfilecheck info lines. `pdftotext | grep -c '??'` gives 0.
+- **Pages and metadata.** The PDF has 33 pages. pdfinfo shows the Title as in `\hypersetup` and the Author "Curated by Paata Ivanisvili". Subject, Keywords, Creator and Producer are empty, and there is no metadata stream. The committed PDF shows the same.
+- **Comparison with the committed PDF.** The rebuilt PDF has the committed PDF's size (581,342 bytes). After blanking CreationDate, ModDate and /ID in both files, their md5 sums agree (ade82479e1415df21ba8b046c70df428), so the committed PDF is current.
+- **Author line and acknowledgment.** The author line (l. 49) and the one-line acknowledgment (l. 1085) are unchanged. The acknowledgment is still the only line naming software tools other than the open-source libraries of the certification, both in `main.tex` and in the PDF text.
+- **Addresses and links.** The only `@` is the column specification at l. 865, and revision 1 adds no names, addresses or links.
+
+### Remark (no action needed)
+
+- `STATUS.md` l. 241 says that every rerun reproduced "time 10s". This field is wall-clock time and was 11 s here, so "apart from this one timing field" would be safer wording. It does not affect the paper or the certificate.
