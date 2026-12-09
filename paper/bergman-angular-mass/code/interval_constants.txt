@@ -1,0 +1,42 @@
+== A2: C00 <= g(alpha) ==
+  g(1.14) < 5.0543: [5.05422741311 +/- 2.06e-12] < [5.05430000000 +/- 3e-16]  certified=True
+  g(1) = [5.0929581789406507446 +/- 4.29e-21]   16/pi = [5.0929581789406507446 +/- 4.29e-21]   overlap: True
+  g(2) = 6.0000000000000000000
+  alpha* in [ [1.14078006059074 +/- 2.19e-15] , [1.14078006059074 +/- 2.19e-15] ]
+  g(alpha*) = [5.05422633173228 +/- 3.70e-16]
+  g(1.14) - g(alpha*) = [1.08138e-6 +/- 2.23e-13]
+== Lemma 1.3 sanity: Phi_a(0) = 2(a+1) and Phi_a(r) -> g(a) ==
+  a=0.5: Phi(0)=3.000000000  Phi(0.999999)=[6.462230236 +/- 3.42e-10]  g=[6.472231214 +/- 2.61e-10]
+  a=1.14: Phi(0)=[4.280000000 +/- 1e-14]  Phi(0.999999)=[5.054216282 +/- 1.51e-10]  g=[5.054227413 +/- 1.13e-10]
+  a=2: Phi(0)=6.000000000  Phi(0.999999)=6.000000000  g=6.000000000
+== A4: C0 <= max(g(0.69), Phi_0.69(0.84) + 0.84^-2) < 5.6114 ==
+  2F1(0.655,0.655;2;0.7056): arb [1.2408566332320745803 +/- 3.02e-20]  series [1.2408566332320745803 +/- 3.02e-20]  overlap True
+  g(0.69) < 5.6114: [5.58677119637 +/- 2.89e-12] < [5.61140000000 +/- 3e-16]  certified=True
+  Phi_0.69(0.84) + 0.84^-2 < 5.6114: [5.61132898042 +/- 4.89e-12] < [5.61140000000 +/- 3e-16]  certified=True
+  t1 = [5.58677119636711 +/- 6.55e-16]  t2 = [5.61132898041512 +/- 4.98e-15]
+  grid best: alpha=0.69 s=0.84 bound=[5.611328980 +/- 4.16e-10]
+  trivial alternative g(alpha*) + 1 = [6.054226332 +/- 2.68e-10] ; 16/pi + 1 = [6.092958179 +/- 5.94e-11]
+== Thresholds (degrees) ==
+  A2' eps_A = arccos(1/(2*5.0543-1))       = [83.6969999344 +/- 4.82e-11]
+  A2' with C = g(alpha*)                     = [83.6968975651 +/- 3.33e-11]
+  A3  Hu93 + C0<=5.6114: 90-asin(1/(2C-1))   = [84.3863177281 +/- 1.90e-11]
+  A3  Hu93 + C0<7                            = [85.5882742142 +/- 2.99e-11]
+  A3  OS88 + C0<=5.6114: 90-atan(1/(2C))     = [84.9081456522 +/- 4.84e-11]
+  A3  OS88 + C0<7                            = [85.9143832200 +/- 2.52e-11]
+  A3  Hu93 + C0<=16/pi+1 (trivial bound)     = [84.8710171179 +/- 5.1e-13]
+  C2  arccos(1/5.0543)                       = [78.5886610288 +/- 2.01e-11]
+  C2  arccos(1/(pi/2)) (if C00 = pi/2)       = [50.4597762522 +/- 1.02e-11]
+  identity check: arccos(x) = 90 - arcsin(x) at x = 1/(2*5.0543-1): [+/- 6.42e-75]
+== A1 table (C = 5.0543), certified lower ends vs printed entries ==
+  eps= 84: bound=   [0.005290790123 +/- 2.80e-13]  printed   0.0053  printed<=bound certified: False
+  eps= 85: bound=    [0.02233882105 +/- 3.27e-12]  printed   0.0223  printed<=bound certified: True
+  eps= 86: bound=    [0.03877468448 +/- 2.55e-13]  printed   0.0388  printed<=bound certified: False
+  eps= 88: bound=    [0.06991875594 +/- 1.67e-12]  printed   0.0699  printed<=bound certified: True
+  eps= 90: bound=    [0.09892566725 +/- 3.63e-12]  printed   0.0989  printed<=bound certified: True
+  eps=100: bound=     [0.1479559045 +/- 2.10e-11]  printed   0.1479  printed<=bound certified: True
+  eps=120: bound=     [0.3333333333 +/- 3.34e-11]  printed   0.3333  printed<=bound certified: True
+  eps=150: bound=     [0.4641016151 +/- 3.78e-11]  printed   0.4641  printed<=bound certified: True
+  eps=179: bound=     [0.4999619209 +/- 1.08e-11]  printed  0.49996  printed<=bound certified: True
+  with C = g(alpha*) instead:
+   eps=84: bound=[0.005292568647 +/- 3.59e-13]  (printed 0.0053)
+   eps=86: bound=[0.03877634263 +/- 3.27e-12]  (printed 0.0388)

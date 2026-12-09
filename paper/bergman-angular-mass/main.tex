@@ -1,0 +1,441 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={The angular distribution of mass by Bergman functions without univalence: explicit bounds for wide sectors},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\newtheorem{problem}[equation]{Problem}
+\newtheorem*{question*}{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[equation]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+\theoremstyle{plain}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{thmL}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+\newtheorem{innerprop}{Proposition}
+\newenvironment{propL}[1]{\renewcommand\theinnerprop{#1}\innerprop}{\endinnerprop}
+
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\auditonly}{\textup{(\textdagger)}}
+\newcommand{\blindonly}{\textup{($\ast$)}}
+\newcommand{\newinpaper}{\textup{(\textdaggerdbl)}}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+
+\begin{document}
+
+\title[Angular mass of Bergman functions without univalence]{The angular distribution of mass by Bergman functions\\ without univalence: explicit bounds for wide sectors}
+
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 30H20; Secondary 30C62, 33C05, 65G30}
+\keywords{Bergman space, angular distribution of mass, sectors, extremal dilatation, weighted Bergman kernel, Forelli--Rudin estimates, conjugate functions, computer-assisted proof}
+
+\begin{abstract}
+Let $L^1_a$ be the Bergman space of integrable analytic functions in the unit disk and $\Sigma_\eps=\{w:|\arg w|<\eps\}$. Marshall and Smith proved that $\int_{f^{-1}(\Sigma_\eps)}|f|\dd A\ge\delta(\eps)\|f\|_1$ for every univalent $f\in L^1_a$ with $f(0)=0$, and asked, as did Nazarov and Sodin, whether univalence can be dropped. Through a theorem of Ortel and Smith the answer is known to be positive for sectors close to a half-plane, without an explicit range. We make this part explicit. The best constant $C$ in $\|f\|_1\le C\|\Rea f\|_1$ satisfies $C<5.0543$, both under $f(0)=0$ and under $\Ima f(0)=0$; the previous bound was $C<7$. The proof uses weighted Bergman reproducing kernels and the exact $L^1$ norms of their columns, and is computer-assisted in the second case. With the sharp form of the linear-moment argument of Ortel and Smith this gives $\delta(\eps)>0$, with explicit values, for every half-angle $\eps>83.70^\circ$; the Ortel--Smith argument with $C<7$ gives $85.91^\circ$. For instance $\delta(\pi/2)\ge0.098927$. We also prove a bound for pairs of opposite sectors, show that arguments using only $\int f\dd A=0$ and the inequalities $\|f\|_1\le C\|\Rea(e^{i\beta}f)\|_1$ cannot reach $\eps\le30^\circ$, and record the routine positive answers for polynomials of bounded degree and for functions of bounded $L^1$ doubling. These improvements are incremental, and the question for small sectors remains open. Numerical experiments, which are evidence only, show no sign that $\delta(\eps)$ vanishes.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $\D$ be the unit disk, $\dd A$ area measure, and $L^1_a$ the space of analytic functions $f$ in $\D$ with $\|f\|_1=\int_\D|f|\dd A<\infty$. For $0<\eps<\pi$ let $\Sigma_\eps=\{w\in\C\setminus\{0\}:|\arg w|<\eps\}$, the open sector of opening $2\eps$ around the positive axis. For $f\in L^1_a$ and $E\subset\C$ put $\mu_f(E)=\int_{f^{-1}(E)}|f|\dd A$, and let
+\[
+\delta(\eps)=\inf\Big\{\frac{\mu_f(\Sigma_\eps)}{\|f\|_1}:\ f\in L^1_a,\ f(0)=0,\ f\not\equiv0\Big\}.
+\]
+Since $L^1_a$ and the condition $f(0)=0$ are invariant under $f\mapsto e^{-i\theta}f$, $\delta(\eps)$ is the best constant for every sector of opening $2\eps$ with vertex at $0$, and $\delta$ is non-decreasing.
+
+Marshall and Smith \cite[Theorem~1.1]{MS99} proved that for every $\eps>0$ there is $\delta>0$ with $\mu_f(\Sigma_\eps)>\delta\|f\|_1$ for every \emph{univalent} $f\in L^1_a$ with $f(0)=0$, and wrote \cite[p.~94]{MS99}: ``it is an open problem to prove (1.1) without the restriction that $f$ be univalent. This is equivalent to a conjecture regarding quasiconformal mappings made by M.~Ortel and the second author in [OS].'' Nazarov and Sodin \cite[\S1]{NS04} recalled the univalent theorem, as their inequality (1.6), and wrote:
+\begin{quote}
+It remains an open question whether (1.6) persists for arbitrary analytic functions $f$ in $\D$ vanishing at the origin.
+\end{quote}
+\begin{question*}
+Is $\delta(\eps)>0$ for every $\eps\in(0,\pi)$?
+\end{question*}
+The function $f(z)=z$ gives $\delta(\eps)\le\eps/\pi$, and $f\equiv-1$ shows that the condition $f(0)=0$ cannot be dropped. It enters through $\int_\D f\dd A=\pi f(0)=0$ and through the fact that $f$ covers a neighbourhood of $0$. By \cite[Example~4.3]{MS99} the analogue with $|f|^p$, $p>1$, fails even for univalent $f$, so a proof must use the exponent $1$.
+
+\subsection{What is known}\label{sec:known}
+Let $C_0$ be the best constant in
+\begin{equation}\label{eq:C0}
+\|f\|_1\le C\,\|\Rea f\|_1
+\end{equation}
+over $f\in L^1_a$ with $\Ima f(0)=0$ (this is $C(\mathbf B)$ of \cite{OS88} and $C_0$ of \cite[p.~95]{MS99}), and let $C_{00}\le C_0$ be the best constant over $f\in L^1_a$ with $f(0)=0$. That $C_0<\infty$ is a theorem of Hardy--Littlewood type, valid in $L^1(\dd A)$ although its Hardy-space analogue fails. Ortel and Smith \cite[\S3]{OS88} give a simple proof of $C_0<204$ and quote $C_0<7$ from Axler's survey \cite[Theorem~1.21]{Ax88}; we found no better bound in the literature.
+
+\emph{Extremal dilatations.} Ortel and Smith \cite[Theorem~1]{OS88} (see \cite[Theorem~1.3]{MS99}) proved that a dilatation $\kappa$ ($\|\kappa\|_\infty<1$) with values in $\Sigma_\theta\cup\{0\}$, where $\pi/2<\theta<\pi/2+\arctan\frac1{2C_0}$, is extremal if and only if it has the Teichm\"uller form $k\bar f/|f|$ with $f\in L^1_a$ and $0\le k<1$. Huang \cite{Hu93} replaced $\arctan\frac1{2C_0}$ by the larger number $\arcsin\frac1{2C_0-1}$ (see \cite[p.~95]{MS99} and \cite[Theorem~3]{Hu94}). Ortel and Smith conjectured that $\pi$ is admissible, that is, that the arguments of an extremal dilatation not of Teichm\"uller form are dense in the unit circle. Marshall and Smith showed that this conjecture is equivalent to a positive answer to the Question \cite[pp.~95--96]{MS99}. Using the characterization of extremal dilatations due to Hamilton, Krushkal, Reich and Strebel \cite[Theorem~1.2]{MS99}, they deduced from \cite{OS88} that there are positive constants $C,\eta$ with $C\mu_f(\Sigma_{\pi/2-\eta})\ge\|f\|_1$ for all $f\in L^1_a$ with $f(0)=0$ \cite[(1.2)]{MS99}; no values of $C,\eta$ are given.
+
+\emph{The Ortel--Smith argument.} The proof of \cite[Lemma~1]{OS88} contains, in the second of its two alternatives \cite[pp.~500--501]{OS88}, a direct argument that uses only $\int_\D f\dd A=0$ and \eqref{eq:C0} for functions with $f(0)=0$. After a rotation it gives, for $0<\eps\le\pi/2$, $C\ge C_{00}$ and $f\in L^1_a$ with $f(0)=0$,
+\begin{equation}\label{eq:OS}
+\mu_f(\Sigma_\eps)\ge\frac{1-2C\cot\eps}{2C}\,\|f\|_1 ,
+\end{equation}
+which is positive for $\eps>\pi/2-\arctan\frac1{2C}$. With $C=7$ this is every $\eps>85.91^\circ$; this range is not stated as a number in \cite{OS88} or \cite{MS99}.
+
+\emph{Related results.} Nazarov and Sodin \cite[Theorem~1.5]{NS04} proved an unweighted analogue: for analytic $f\not\equiv0$ in $\D$ with $f(0)=0$ and a sector $S$ of opening $\alpha$, the relative area of $f^{-1}(S)$ in $\D$ is at least $c\alpha/\log\beta^*$, where $\beta^*=\max(\beta,2)$ and $\beta=\log(\sup_\D|f|/\max_{\frac12\D}|f|)$ is a doubling exponent of $f$; the half-plane case is \cite[Theorem~2.2]{NPS05}. The works citing \cite{MS99} extend the univalent theorem to other spaces, under univalence or for special classes (\S\ref{sec:credits}).
+
+\subsection{Results}\label{sec:results}
+
+\begin{thmL}{1}\label{thm1}
+For $\alpha>0$ let
+\[
+g(\alpha)=\frac{2(\alpha+1)\Gamma(\alpha)}{\Gamma(1+\alpha/2)^2}.
+\]
+\textup{(a)} $C_{00}\le g(\alpha)$ for every $\alpha>0$. In particular $C_{00}\le g(1)=16/\pi=5.0929\ldots$ and $C_{00}\le g(1.14)=5.0542274\ldots<5.0543$. Moreover $\inf_{\alpha>0}g(\alpha)=5.054226\ldots$, and with $\alpha_*=1.140780061$ one has $g(\alpha_*)<5.0542264$.
+
+\textup{(b)} \blindonly{} $C_0\le16/\pi$ and $C_0\le g(1.14)<5.0543$.
+\end{thmL}
+
+Part (b) is computer-assisted: it rests on a ball-arithmetic certificate for an inequality between hypergeometric functions on an interval (\S\ref{sec:thm1b}). For each $\alpha$ the number $g(\alpha)$ is the exact norm on $L^1(\dd A)$ of the integral operator used in the proof (Remark~\ref{rem:exact}), so the method gives nothing below $\inf g$. In the other direction, $f(z)=z$ gives $C_{00}\ge\pi/2$, and in fact $C_{00}>\pi/2$ \auditonly{} (Remark~\ref{rem:lower}), and numerically $C_{00}\ge2.1457$ (\S\ref{sec:numerics}).
+
+\begin{thmL}{2}[the sharp form of the Ortel--Smith bound]\label{thm2}
+Let $C\ge C_{00}$, let $f\in L^1_a$ with $f(0)=0$, and put $c=\cos\eps$.
+
+\textup{(i)} If $0<\eps\le\pi/2$, then $\displaystyle\mu_f(\Sigma_\eps)\ge\frac{1-(2C-1)c}{2C(1-c)}\,\|f\|_1$.
+
+\textup{(ii)} If $\pi/2\le\eps<\pi$, then $\displaystyle\mu_f(\Sigma_\eps)\ge\max\Big(\frac1{2C},\frac{|c|}{1+|c|}\Big)\|f\|_1$.
+
+\noindent Consequently $\delta(\eps)>0$, with the explicit bounds \textup{(i)}, \textup{(ii)}, for every $\eps>\eps_C:=\arccos\frac1{2C-1}=\frac\pi2-\arcsin\frac1{2C-1}$. By Theorem~\ref{thm1}\textup{(a)} one may take $C=5.0543$, for which $\eps_C=83.69699993\ldots^\circ$, or $C=g(\alpha_*)$, for which $\eps_C=83.6968975\ldots^\circ$. Hence $\delta(\eps)>0$ for every $\eps>83.70^\circ$, that is, for every sector of opening larger than $167.394^\circ$. Moreover $\delta(\pi/2)\ge1/(2g(\alpha_*))>0.098927$.
+\end{thmL}
+
+Table~\ref{tab:delta} lists values. The bound (i) is at least \eqref{eq:OS} wherever the latter is positive \newinpaper: with $t=\tan(\eps/2)$ their difference has the sign of $t-1+\frac1C$, and \eqref{eq:OS} is positive only for $t>\frac{\sqrt{1+4C^2}-1}{2C}\ge1-\frac1C$. The threshold $\eps_C$ is Huang's $\arcsin$ in place of the $\arctan$ of \cite{OS88}; at $\eps=\pi/2$ both bounds equal $1/(2C)$. With $C=5.0543$ the threshold of \eqref{eq:OS} is $84.35^\circ$, so the sharp form gains $0.65^\circ$, and at $85^\circ$ it roughly doubles the bound. In the notation of \cite[(1.2)]{MS99}, Theorem~\ref{thm2} gives every $\eta<6.30^\circ$ with an explicit constant. The bound (i) is the exact value of the linear program behind its proof (Remark~\ref{rem:LP}), but nothing suggests that it is close to $\delta(\eps)$: numerically $\delta(\pi/2)\le0.385$ (\S\ref{sec:numerics}).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lccccccccc}
+\toprule
+$\eps$ & $84^\circ$ & $85^\circ$ & $86^\circ$ & $88^\circ$ & $90^\circ$ & $100^\circ$ & $120^\circ$ & $150^\circ$ & $179^\circ$\\
+\midrule
+Theorem~\ref{thm2} & $0.005290$ & $0.02233$ & $0.03877$ & $0.06991$ & $0.09892$ & $0.1479$ & $0.3333$ & $0.4641$ & $0.49996$\\
+bound \eqref{eq:OS} \auditonly & -- & $0.01143$ & $0.02899$ & $0.06400$ & $0.09892$ & & & & \\
+\bottomrule
+\end{tabular}
+\caption{Lower bounds for $\delta(\eps)$ with $C=5.0543$, rounded down; each entry is certified in ball arithmetic to be at most the exact value of the bound (the table was recomputed for this paper \newinpaper, script \texttt{table\_thm2.py}). The bound \eqref{eq:OS} is negative at $84^\circ$ and is stated for $\eps\le\pi/2$ only. For $\eps\ge96.30^\circ$ the term $|c|/(1+|c|)$ in Theorem~\ref{thm2}\textup{(ii)} dominates, and it does not depend on $C$. With $C=g(\alpha_*)$ the entries increase by less than $2\cdot10^{-6}$.}\label{tab:delta}
+\end{table}
+
+\begin{propL}{3}[two opposite sectors]\label{prop3}
+Let $0<\eps\le\pi/2$, $C\ge C_{00}$, and $f\in L^1_a$ with $f(0)=0$. Then
+\[
+\mu_f\big(\Sigma_\eps\cup(-\Sigma_\eps)\big)\ge\frac{1/C-\cos\eps}{1-\cos\eps}\,\|f\|_1 .
+\]
+The same holds for $f$ with $\Ima f(0)=0$ and $C\ge C_0$. If $f(0)=0$ and $f$ has real Taylor coefficients, then \auditonly{} $\mu_f(i\Sigma_\eps)=\mu_f(-i\Sigma_\eps)\ge\frac{1/C-\cos\eps}{2(1-\cos\eps)}\|f\|_1$. With $C=5.0543$ these bounds are positive for $\eps>\arccos\frac1{5.0543}=78.5886\ldots^\circ$.
+\end{propL}
+
+To state the next result, let $\T=\R/2\pi\R$, and for $f\in L^1_a$, $f\not\equiv0$, let $\nu_f$ be the image of the probability measure $|f|\dd A/\|f\|_1$ under $\arg f$. Then $\mu_f(\Sigma_\eps)=\|f\|_1\,\nu_f(I_\eps)$ with $I_\eps=(-\eps,\eps)$. If $f(0)=0$, then $\nu=\nu_f$ satisfies
+\begin{equation}\label{eq:L}
+\text{(L1)}\ \ \int_\T e^{i\phi}\dd\nu(\phi)=0,\qquad\text{(L2)}\ \ \int_\T|\cos(\phi+\beta)|\dd\nu(\phi)\ge\frac1C\ \ \text{for every }\beta\in\R,
+\end{equation}
+with $C=C_{00}$, because $\int_\D f\dd A=0$ and $e^{i\beta}f(0)=0$. The proofs of Theorem~\ref{thm2} and of \eqref{eq:OS} use only (L1) and the case $\beta=0$ of (L2). Let $\delta_{\rm lin}(\eps;C)$ be the infimum of $\nu(I_\eps)$ over all probability measures $\nu$ on $\T$ that satisfy (L1) and (L2). Then $\delta(\eps)\ge\delta_{\rm lin}(\eps;C)$ for $C\ge C_{00}$.
+
+\begin{propL}{4}[limits of the linear-moment method]\label{prop4}
+\auditonly{} \textup{(a)} Condition \textup{(L2)} can hold only if $C\ge\pi/2$. \textup{(b)} If $C\ge\pi/2$ and $0<\eps\le\pi/6$, then $\delta_{\rm lin}(\eps;C)=0$. Since $C_{00}\ge\pi/2$, arguments that use only \textup{(L1)} and \textup{(L2)} give nothing for $\eps\le30^\circ$, whatever the value of $C_{00}$.
+\end{propL}
+
+Numerically (linear programming, \S\ref{sec:prop4}), $\delta_{\rm lin}(\eps;2.135)=0$ for $\eps\le70.7^\circ$ and $\delta_{\rm lin}(83.65^\circ;5.0543)=0$. So, with the true value of $C_{00}$, which is numerically at least $2.135$, such arguments cannot go below about $70.7^\circ$; with $C=5.0543$ their threshold lies between $83.65^\circ$ and $83.70^\circ$, and using all directions $\beta$ gains less than $0.05^\circ$ over Theorem~\ref{thm2}.
+
+\begin{propL}{5}[bounded degree and bounded doubling]\label{prop5}
+\textup{(a)} For $n\ge1$ let $\delta_n(\eps)$ be the infimum in the definition of $\delta(\eps)$ taken over polynomials of degree at most $n$. Then $\delta_n(\eps)>0$, the infimum is attained, and $\delta_n(\eps)\downarrow\delta(\eps)$ as $n\to\infty$.
+
+\textup{(b)} For $0<r<1$ and $M\ge1$ there is $\delta(\eps,r,M)>0$ such that $\mu_f(\Sigma_\eps)\ge\delta(\eps,r,M)\|f\|_1$ for every $f\in L^1_a$ with $f(0)=0$ and $\|f\|_{L^1(\D)}\le M\|f\|_{L^1(r\D)}$.
+\end{propL}
+
+Part (a) shows that the Question is equivalent to $\inf_n\delta_n(\eps)>0$. Both parts are routine compactness arguments, and neither gives an explicit constant. Part (b) is the $L^1$ analogue of the doubling hypothesis in \cite[Theorem~1.5]{NS04}; an explicit $\delta(\eps,r,M)$, say polynomial in $1/\log M$, would be of interest.
+
+Finally, \S\ref{sec:duality} writes out the duality route of \cite{MS99} conditionally on Huang's theorem (Remark~\ref{rem:duality}). With Theorem~\ref{thm1}(b) it gives the same threshold as Theorem~\ref{thm2} \newinpaper, but no explicit constant.
+
+\subsection{Credits, novelty and verification}\label{sec:credits}
+The results are modest and incremental. Theorem~\ref{thm2} is the sharp form of the argument of Ortel and Smith \cite[\S2]{OS88}: the second alternative in their proof of Lemma~1 uses exactly the two inputs of our proof, and it gives \eqref{eq:OS}. Our contribution is the sharp (linear-programming) form, whose threshold is Huang's, together with explicit constants. Its range $\eps>83.70^\circ$ improves the range $85.91^\circ$ that the 1988 argument gives with $C<7$, and the range $85.59^\circ$ that Huang's theorem gives through the duality of \cite{MS99} with $C_0<7$; both of these ranges are derived by us, since neither paper states a number. Most of the gain comes from the constant: with $C=5.0543$ the 1988 argument already gives $84.35^\circ$. The method of Theorem~\ref{thm1} (weighted Bergman reproducing formulas \cite{FR74,HKZ00} and $L^1$ norms of kernels by hypergeometric functions) is classical. The supremum of the column norms in Lemma~\ref{lem:K} is a special case of \cite[Theorem~1.3(ii) and Corollary~3.2]{Liu15} ($n=1$, $t=0$, $c=\alpha$). \auditonly{} The case $\alpha=2$ of the proof of Theorem~\ref{thm1}(a) gives $C_{00}\le g(2)=6$, and the argument of Remark~\ref{rem:A4} with $s\to1$, which uses only $\pi|f(0)|\le\|\Rea f\|_1$, then gives $C_0\le g(2)+1=7$. So Axler's bound is probably obtained in the same way; we could not check this, since we did not have access to \cite{Ax88}. The optimization over $\alpha$ and the exact column norm of the kernel $2K_\alpha-1$ in Theorem~\ref{thm1}(b) are new as far as we can tell. Propositions~\ref{prop3} and~\ref{prop4} and Proposition~\ref{prop:halfplane} are elementary and new as far as we can tell. Proposition~\ref{prop5} is routine and implicit in the normal-family remark of \cite[p.~96]{MS99}, and Remark~\ref{rem:duality} is the argument sketched in \cite[pp.~95--96]{MS99}. Our literature search covered the works citing \cite{MS99} (12 in OpenAlex) and \cite{OS88} (9), arXiv and web searches, \cite{Hu94}, and \cite{Liu15}. The works citing \cite{MS99} extend the univalent theorem to weighted Bergman, Bergman--Orlicz, Besov and Bloch-type spaces or treat conformal maps; the works citing \cite{OS88} use the Ortel--Smith and Huang ranges. None of them treats non-univalent $f$, states an explicit range of sectors, or improves $C_0<7$.
+
+The results were checked in two independent ways before this paper was written. A \emph{hostile audit} re-derived every proof of the original write-up, recomputed every constant in ball arithmetic (Arb, $200$--$256$ bits), and re-evaluated the stored numerical optimizers on independent grids. It found no fatal error. Its fixes are incorporated: Theorem~\ref{thm2} is credited to \cite[\S2]{OS88} and presented as the sharp form of their argument; Lemma~\ref{lem:K} is credited to \cite{Liu15}; two entries of the original table, which had been rounded up, are rounded down (Table~\ref{tab:delta}); the indices $n_j$ in Remark~\ref{rem:duality} increase; the linear-programming remark is corrected (Remark~\ref{rem:LP}); and the numerical upper bounds of \S\ref{sec:numerics} are rounded outward. A \emph{blind reconstruction}, given only the statements, reproved Theorem~\ref{thm1}(a), Theorem~\ref{thm2}, the first part of Proposition~\ref{prop3} and Proposition~\ref{prop5}, and found the stronger bound $C_0<5.0543$ of Theorem~\ref{thm1}(b) (the original write-up had $C_0\le5.6114$, Remark~\ref{rem:A4}). We follow the blind reconstruction's proofs of Theorem~\ref{thm1}, Theorem~\ref{thm2} and Proposition~\ref{prop5}(b). We reran all certification scripts for this paper and added a floating-point cross-check of Theorem~\ref{thm1}(b) by direct quadrature. Statements marked \auditonly{} were checked by the hostile audit only, statements marked \blindonly{} by the blind reconstruction only, and statements marked \newinpaper{} are new in this write-up and await audit; unmarked statements were established by both. None of the marked statements is used in the proofs of Theorems~\ref{thm1}(a) and~\ref{thm2} or Propositions~\ref{prop3} (first part) and~\ref{prop5}.
+
+\subsection{Organization}
+Section~\ref{sec:thm1} proves Theorem~\ref{thm1}, Section~\ref{sec:thm2} Theorem~\ref{thm2} and Proposition~\ref{prop3}, Section~\ref{sec:prop4} Proposition~\ref{prop4}, and Section~\ref{sec:prop5} Proposition~\ref{prop5}. Section~\ref{sec:duality} discusses the duality route, Section~\ref{sec:open} the open problems and the half-plane model, Section~\ref{sec:numerics} the numerical evidence, and Section~\ref{sec:code} the computations.
+
+\section{Weighted Bergman kernels: proof of \texorpdfstring{Theorem~\ref{thm1}}{Theorem 1}}\label{sec:thm1}
+
+We follow the blind reconstruction. Let $\dd\sigma=\dd A/\pi$, and for $\alpha\ge0$ let $\dd A_\alpha(w)=(\alpha+1)(1-|w|^2)^\alpha\dd\sigma(w)$; both are probability measures on $\D$. Let $K_\alpha(z,w)=(1-z\bar w)^{-2-\alpha}$ (principal branch; $\Rea(1-z\bar w)>0$). For real $a,b$ and $c>0$, ${}_2F_1(a,b;c;x)=\sum_{n\ge0}\frac{(a)_n(b)_n}{(c)_nn!}x^n$, and for $\alpha>0$,
+\[
+G_\alpha(x)={}_2F_1\big(1-\tfrac\alpha2,1-\tfrac\alpha2;2;x\big),\qquad 0\le x\le1 .
+\]
+We use Euler's transformation ${}_2F_1(a,b;c;x)=(1-x)^{c-a-b}{}_2F_1(c-a,c-b;c;x)$ for $0\le x<1$ \cite[15.8.1]{DLMF}, and Gauss's summation ${}_2F_1(a,b;c;1)=\frac{\Gamma(c)\Gamma(c-a-b)}{\Gamma(c-a)\Gamma(c-b)}$ for $c-a-b>0$, which is also the limit as $x\to1^-$ \cite[15.4.20]{DLMF}.
+
+\subsection{Reproducing formulas}
+\begin{lemma}\label{lem:rep}
+Let $f=\sum_na_nz^n\in L^1_a$, $\alpha\ge0$ and $z\in\D$. Then $\int_\D K_\alpha(z,w)f(w)\dd A_\alpha(w)=f(z)$ and $\int_\D K_\alpha(z,w)\overline{f(w)}\dd A_\alpha(w)=\overline{f(0)}$. Consequently, with $u=\Rea f$,
+\begin{align}
+f(z)&=2\int_\D K_\alpha(z,w)\,u(w)\dd A_\alpha(w)&&\text{if }f(0)=0,\label{eq:rep0}\\
+f(z)&=\int_\D\big(2K_\alpha(z,w)-1\big)u(w)\dd A_\alpha(w)&&\text{if }\Ima f(0)=0.\label{eq:rep1}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Since $(1-|w|^2)^\alpha\le1$, $f\in L^1(\dd A_\alpha)$. On $|w|=t$, $\frac1{2\pi}\int_0^{2\pi}e^{\mp in\theta}f(te^{i\theta})\dd\theta$ equals $a_nt^n$, respectively $a_0\delta_{n0}$. Integrating in polar coordinates (Fubini) and using $2(\alpha+1)\int_0^1t^{2n+1}(1-t^2)^\alpha\dd t=\frac{n!}{(\alpha+2)_n}$ gives $\int\bar w^nf\dd A_\alpha=a_n\frac{n!}{(\alpha+2)_n}$ and $\int w^nf\dd A_\alpha=a_0\delta_{n0}$. For fixed $z$ the series $K_\alpha(z,w)=\sum_n\frac{(\alpha+2)_n}{n!}z^n\bar w^n$ converges uniformly in $w\in\D$, so it can be integrated term by term against $f$ and $\bar f$; this gives the two identities. Since $u=\frac12(f+\bar f)$, $\int K_\alpha(z,w)u(w)\dd A_\alpha(w)=\frac12(f(z)+\overline{f(0)})$, and the case $n=0$ gives $\int u\dd A_\alpha=\Rea f(0)$. This gives \eqref{eq:rep0} and \eqref{eq:rep1}.
+\end{proof}
+
+The case $\alpha=0$, $n=0$ gives $\int_\D f\dd A=\pi f(0)$, used repeatedly below.
+
+\subsection{Column norms}
+\begin{lemma}\label{lem:col}
+For real $p,q$ and $w\in\D$ with $|w|^2=x$, $\int_\D(1-z\bar w)^{-p}\,\overline{(1-z\bar w)^{-q}}\dd\sigma(z)={}_2F_1(p,q;2;x)$. In particular $\int_\D|1-z\bar w|^{-2p}\dd\sigma(z)={}_2F_1(p,p;2;x)$.
+\end{lemma}
+
+\begin{proof}
+Expand $(1-\zeta)^{-p}=\sum_n\frac{(p)_n}{n!}\zeta^n$, uniformly for $|\zeta|\le|w|$, and use $\int_\D z^n\bar z^m\dd\sigma=\frac{\delta_{nm}}{n+1}$ and $(n+1)\,n!=(2)_n$.
+\end{proof}
+
+\begin{lemma}[{\cite[Theorem~1.3(ii) and Corollary~3.2]{Liu15}}]\label{lem:K}
+For $\alpha>0$ and $|w|^2=x<1$,
+\[
+(1-x)^\alpha\int_\D|K_\alpha(z,w)|\dd\sigma(z)=G_\alpha(x),
+\]
+and $G_\alpha$ is non-decreasing and convex on $[0,1]$, with $\sup_{0\le x<1}G_\alpha(x)=G_\alpha(1)=\frac{\Gamma(\alpha)}{\Gamma(1+\alpha/2)^2}$.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:col} with $p=1+\frac\alpha2$ gives ${}_2F_1(1+\frac\alpha2,1+\frac\alpha2;2;x)$, and Euler's transformation, with $c-a-b=-\alpha$, turns this into $(1-x)^{-\alpha}G_\alpha(x)$. The Taylor coefficients $(1-\frac\alpha2)_n^2/((2)_nn!)$ of $G_\alpha$ are non-negative, because $(1-\frac\alpha2)_n$ is real and appears squared. Gauss's summation with $c-a-b=\alpha>0$ gives the value at $1$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm1}(a)}
+Let $f\in L^1_a$ with $f(0)=0$, $u=\Rea f$ and $\alpha>0$. By \eqref{eq:rep0}, Tonelli's theorem and Lemma~\ref{lem:K},
+\[
+\|f\|_1\le2\int_\D|u(w)|\Big(\int_\D|K_\alpha(z,w)|\dd A(z)\Big)\dd A_\alpha(w)=2(\alpha+1)\int_\D|u(w)|\,G_\alpha(|w|^2)\dd A(w)\le g(\alpha)\,\|u\|_1 ,
+\]
+since $2(\alpha+1)G_\alpha(1)=g(\alpha)$. Next, $g(1)=4/\Gamma(3/2)^2=16/\pi$. In ball arithmetic, $g(1.14)\in5.05422741311\ldots\pm10^{-46}$ and $g(\alpha_*)\in5.05422633173\ldots\pm10^{-46}$ (scripts \texttt{r2\_c00\_kernel.py} and \texttt{interval\_constants.py}). For the infimum, $g\ge5.707$ on $(0,0.45]$ because $\Gamma(1+\alpha/2)\le1$ and $\Gamma(1+\alpha)>0.8856$ there; for $\alpha\ge0.45$ one has $g(\alpha+2)/g(\alpha)=4\alpha(\alpha+3)/(\alpha+2)^2\ge1$; and an adaptive mean-value bound with a ball enclosure of $g'$ gives $g\ge5.0542262499$ on $[0.45,2.45]$. Hence $\inf g\in[5.0542262499,\,5.0542263318]$. \qed
+
+\begin{remark}[an elementary bound for $C_0$]\label{rem:A4}
+\auditonly{} If $\Ima f(0)=0$, then $f(0)=a\in\R$ and \eqref{eq:rep0}, applied to $f-a$, gives $2\int K_\alpha u\dd A_\alpha=f+a$, while the mean value property gives $a=u(0)=\frac1{\pi s^2}\int_{|w|<s}u\dd A$ for $0<s<1$. Hence $\|f\|_1\le\|f+a\|_1+\pi|a|\le\int_\D|u(w)|\big(2(\alpha+1)G_\alpha(|w|^2)+s^{-2}\mathbf 1_{|w|<s}\big)\dd A(w)$. Since $G_\alpha$ is non-decreasing, $C_0\le\max\{g(\alpha),\,2(\alpha+1)G_\alpha(s^2)+s^{-2}\}$, and $\alpha=0.69$, $s=0.84$ give $C_0<5.6114$ (the two terms are $5.58677\ldots$ and $5.61132\ldots$). The blind reconstruction proved $C_0\le5.358$ \blindonly{} by another elementary route, from $|2K_\alpha-1|\le2|K_\alpha|+1$ and \eqref{eq:rep1} with $\alpha=0.786$.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm1}(b)}\label{sec:thm1b}
+\blindonly{} Let $f\in L^1_a$ with $\Ima f(0)=0$, $u=\Rea f$ and $\alpha>0$. For $0\le x<1$ let
+\[
+\Phi_\alpha(x)=(1-x)^\alpha\int_\D\big|2K_\alpha(z,w)-1\big|\dd\sigma(z),\qquad|w|^2=x ,
+\]
+which depends only on $|w|$. By \eqref{eq:rep1} and Tonelli's theorem, exactly as in part~(a),
+\begin{equation}\label{eq:C0Phi}
+\|f\|_1\le(\alpha+1)\int_\D|u(w)|\,\Phi_\alpha(|w|^2)\dd A(w),\qquad\text{so}\qquad C_0\le(\alpha+1)\sup_{0\le x<1}\Phi_\alpha(x).
+\end{equation}
+
+\begin{lemma}\label{lem:Phi}
+Let $\alpha>0$, $\beta\in\R$, $0\le x<1$, $c=2+\alpha-\beta/2$, and $F(p,q)={}_2F_1(p,q;2;x)$. Then
+\begin{align}
+2G_\alpha(x)-(1-x)^\alpha\le\Phi_\alpha(x)&\le2G_\alpha(x)+(1-x)^\alpha,\label{eq:crude}\\
+\Phi_\alpha(x)&\le B_{\alpha,\beta}(x):=(1-x)^\alpha\Big[F\big(\tfrac\beta2,\tfrac\beta2\big)\Big(4F(c,c)-4F\big(c,-\tfrac\beta2\big)+F\big(-\tfrac\beta2,-\tfrac\beta2\big)\Big)\Big]^{1/2}.\label{eq:CS}
+\end{align}
+If $\alpha\ge1$, $0<x_2<1$ and $(1-x_2)^{\alpha-1}\le2G_\alpha'(x_2)$, then $2G_\alpha(x)+(1-x)^\alpha\le2G_\alpha(1)$ for all $x\in[x_2,1)$.
+\end{lemma}
+
+\begin{proof}
+\eqref{eq:crude} follows from $2|K_\alpha|-1\le|2K_\alpha-1|\le2|K_\alpha|+1$ and Lemma~\ref{lem:K}. For \eqref{eq:CS} write $\zeta=z\bar w$ and apply the Cauchy--Schwarz inequality with the weight $|1-\zeta|^\beta$:
+\[
+\int_\D|2K_\alpha-1|\dd\sigma\le\Big(\int_\D|2K_\alpha-1|^2|1-\zeta|^\beta\dd\sigma\Big)^{1/2}\Big(\int_\D|1-\zeta|^{-\beta}\dd\sigma\Big)^{1/2}.
+\]
+Here $|2K_\alpha-1|^2=4|1-\zeta|^{-4-2\alpha}-4\Rea(1-\zeta)^{-2-\alpha}+1$, and $(1-\zeta)^{-2-\alpha}|1-\zeta|^\beta=(1-\zeta)^{-c}\,\overline{(1-\zeta)^{\beta/2}}$ for the principal branches. Lemma~\ref{lem:col} evaluates the four integrals as $F(c,c)$, $F(c,-\beta/2)$ (which is real), $F(-\beta/2,-\beta/2)$ and $F(\beta/2,\beta/2)$. For the last statement: $G_\alpha$ is convex and continuous on $[0,1]$, so $G_\alpha(1)-G_\alpha(x)\ge(1-x)G_\alpha'(x)$; for $\alpha\ge1$ the function $(1-x)^{\alpha-1}$ is non-increasing and $G_\alpha'$ is non-decreasing, so $(1-x)^{\alpha}\le(1-x)\,2G_\alpha'(x_2)\le2(1-x)G_\alpha'(x)\le2(G_\alpha(1)-G_\alpha(x))$ on $[x_2,1)$.
+\end{proof}
+
+\emph{The certificate.} Take $\alpha=1.14$, $\beta=3.1$ and $x_2=0.95$. Cover $[0,x_2]$ by the $4000$ intervals $[kx_2/4000,(k+1)x_2/4000]$ and evaluate $B_{\alpha,\beta}$ on each of them, as a ball, with the hypergeometric functions of Arb at $128$ bits (script \texttt{r3\_c0\_exact\_kernel.py}). The largest upper end is less than $2.3352<2G_\alpha(1)=2.36178\ldots$. On $[x_2,1)$, $G_\alpha'(x)=\frac{(1-\alpha/2)^2}2\,{}_2F_1(2-\frac\alpha2,2-\frac\alpha2;3;x)$ gives $(1-x_2)^{\alpha-1}=0.65743\ldots\le2G_\alpha'(x_2)=0.79590\ldots$, so Lemma~\ref{lem:Phi} gives $\Phi_\alpha\le2G_\alpha(x)+(1-x)^\alpha\le2G_\alpha(1)$ there. Hence $\sup\Phi_\alpha\le2G_\alpha(1)$, and \eqref{eq:C0Phi} gives $C_0\le2(\alpha+1)G_\alpha(1)=g(1.14)<5.0543$. For $\alpha=1$, $\beta=2.9$ and $x_2=0.95$ the same certificate gives a maximum less than $2.4874<2G_1(1)=8/\pi=2.54647\ldots$ and $1\le2G_1'(0.95)=1.31599\ldots$, so $C_0\le16/\pi$; for $\alpha=\alpha_*$, $\beta=3.1$ it gives $C_0\le g(\alpha_*)<5.0542264$. \qed
+
+As a check that is not part of the proof, a direct polar quadrature of $\Phi_\alpha$, centred at the point $z=1$ with a logarithmic radial variable (script \texttt{c0\_column\_norm\_check.py} \newinpaper), gives for $\alpha=1.14$ the values $2.05809$, $2.29057$, $2.31772$, $2.34891$, $2.36001$, $2.36157$ at $x=0.5$, $0.9$, $0.95$, $0.99$, $0.999$, $0.9999$, increasing to $2G_\alpha(1)=2.36179$ and below $B_{\alpha,\beta}$ wherever both are computed; at $x=0.9$ and $0.95$ it agrees to five digits with the independent quadrature of the blind reconstruction (\texttt{phi\_quadrature\_check.py}).
+
+\begin{remark}[exactness]\label{rem:exact}
+For an integral operator $Tu(z)=\int k(z,w)u(w)\dd A(w)$ the norm on $L^1(\dd A)$ is $\operatorname{ess\,sup}_w\int|k(z,w)|\dd A(z)$. By Lemma~\ref{lem:K}, the operator $u\mapsto2\int K_\alpha(\cdot,w)u(w)\dd A_\alpha(w)$ of \eqref{eq:rep0} has norm exactly $g(\alpha)$, and by \eqref{eq:crude} and the certificate, for $\alpha\in\{1,1.14,\alpha_*\}$ \blindonly{} so does the operator of \eqref{eq:rep1}. Within this method, therefore, the only freedom is the choice of the kernel: every $K(z,w)$ with $\int K(z,w)f(w)\dd A_\alpha(w)=f(z)$ and $\int K(z,w)\overline{f(w)}\dd A_\alpha(w)=\overline{f(0)}$ for all $f\in L^1_a$ gives a valid bound.
+\end{remark}
+
+\begin{remark}[lower bounds]\label{rem:lower}
+\auditonly{} $f(z)=z$ has $\|z\|_1=2\pi/3$ and $\|\Rea z\|_1=4/3$, so $C_{00}\ge\pi/2$. Let $f_t=i(z-tz^3)$. Then $\|f_t\|_1=\frac{2\pi}3+O(t^2)$, because the first variation $-\int_\D|z|\Rea z^2\dd A$ vanishes; and $D(t)=\|\Rea f_t\|_1=\int_\D|\Ima z-t\Ima z^3|\dd A$ is convex with $D'(0)=-\int_\D\operatorname{sgn}(\Ima z)\Ima z^3\dd A=-\frac15\cdot\frac43$. Hence $\|f_t\|_1/\|\Rea f_t\|_1=\frac\pi2(1+\frac t5+o(t))$, and $C_{00}>\pi/2$.
+\end{remark}
+
+\section{Proofs of \texorpdfstring{Theorem~\ref{thm2}}{Theorem 2} and \texorpdfstring{Proposition~\ref{prop3}}{Proposition 3}}\label{sec:thm2}
+
+\begin{proof}[Proof of Theorem~\ref{thm2}]
+We may assume $f\not\equiv0$, so that the zero set of $f$ is countable. Let $u=\Rea f$, $P=\{u>0\}$, $N=\{u<0\}$, $E=f^{-1}(\Sigma_\eps)$, and write $\mu=\mu_f$ and $\mu(S)=\int_S|f|\dd A$ for $S\subset\D$. Since $\int_\D f\dd A=\pi f(0)=0$, we have $\int_\D u\dd A=0$, so $\int_Pu=\int_N|u|=m:=\frac12\|u\|_1$, and $m\ge\|f\|_1/(2C)$ by \eqref{eq:C0} with $C\ge C_{00}$.
+
+(i) Let $0<\eps\le\pi/2$, so $c\in[0,1)$ and $E\subseteq P$. On $E$, $u\le|f|$; on $P\setminus E$, $\eps\le|\arg f|<\pi/2$, so $u\le c|f|$; on $N$, $|f|\ge|u|$, so $\mu(N)\ge m$. Hence $\mu(P\setminus E)\le\|f\|_1-m-\mu(E)$ and
+\[
+m=\int_Pu\le\mu(E)+c\,\mu(P\setminus E)\le\mu(E)+c\big(\|f\|_1-m-\mu(E)\big),
+\]
+that is, $(1-c)\mu(E)\ge(1+c)m-c\|f\|_1$. Since $1+c>0$, $m\ge\|f\|_1/(2C)$ gives $(1-c)\mu(E)\ge\big(\frac{1+c}{2C}-c\big)\|f\|_1$, which is (i).
+
+(ii) Let $\pi/2\le\eps<\pi$, so $c\le0$ and $P\subseteq E$. First, $\mu(E)\ge\int_P|f|\ge\int_Pu=m\ge\|f\|_1/(2C)$. Second, off $E$ and off the zero set, $\eps\le|\arg f|\le\pi$, so $u\le c|f|=-|c||f|$; hence $0=\int_\D u\le\mu(E)-|c|(\|f\|_1-\mu(E))$, which gives $\mu(E)\ge\frac{|c|}{1+|c|}\|f\|_1$.
+
+Both bounds decrease as $C$ increases, so any upper bound for $C_{00}$ may be used. The bound in (i) is positive if and only if $c<\frac1{2C-1}$, and $\arccos x=\frac\pi2-\arcsin x$. The thresholds, $\delta(\pi/2)\ge1/(2g(\alpha_*))=0.0989271\ldots$, and the entries of Table~\ref{tab:delta} were evaluated in ball arithmetic by the scripts \texttt{r4\_threshold.py}, \texttt{interval\_constants.py} and \texttt{table\_thm2.py} (\S\ref{sec:code}).
+\end{proof}
+
+\begin{remark}[the linear program]\label{rem:LP}
+\auditonly{} In terms of $\nu=\nu_f$, the proof of (i) uses only the real part of (L1) and the case $\beta=0$ of (L2). For $\cos\eps<\frac1{2C-1}$ the bound (i), call it $m_1$, is the minimum of $\nu(I_\eps)$ over the probability measures on $\T$ that satisfy these two constraints. It is attained by the four-atom measure with mass $m_1$ at $0$, mass $\frac12(1-m_1-\frac1{2C})$ at each of $\pm\eps$ and mass $\frac1{2C}$ at $\pi$, which is balanced and has $\int|\cos\phi|\dd\nu=1/C$ exactly. At the threshold $\cos\eps=\frac1{2C-1}$ this is the three-atom measure with $m_1=0$. The bound is sharp for this linear program only, not for $\delta(\eps)$. The bound \eqref{eq:OS} of \cite{OS88} comes instead from the cruder pointwise estimate $|\Rea f|\le\cot\eps\,|\Ima f|$ on $N\setminus f^{-1}(-\Sigma_\eps)$, combined with $\|\Ima f\|_1\le\|f\|_1\le C\|\Rea f\|_1$, and applied to $-f$ in place of $f$.
+\end{remark}
+
+\begin{proof}[Proof of Proposition~\ref{prop3}]
+Let $c=\cos\eps\in[0,1)$ and $D=f^{-1}(\Sigma_\eps\cup(-\Sigma_\eps))$. A point $w\ne0$ lies in $\Sigma_\eps\cup(-\Sigma_\eps)$ if and only if $|\Rea w|>c|w|$. So $|u|\le|f|$ on $D$ and $|u|\le c|f|$ off $D$, and \eqref{eq:C0} gives $\|f\|_1/C\le\|u\|_1\le\mu_f(D)+c(\|f\|_1-\mu_f(D))$, which is the claim. No balance condition is used, so the same proof works with $C\ge C_0$ when $\Ima f(0)=0$. \auditonly{} If $f$ has real Taylor coefficients, then $f(\bar z)=\overline{f(z)}$, and $z\mapsto\bar z$ preserves $|f|\dd A$ and maps $f^{-1}(i\Sigma_\eps)$ onto $f^{-1}(-i\Sigma_\eps)$; so $\mu_f(i\Sigma_\eps)=\mu_f(-i\Sigma_\eps)$. Applying the first part to $-if$, whose value at $0$ is $0$, gives $\mu_f(i\Sigma_\eps)+\mu_f(-i\Sigma_\eps)\ge\mu_f(i\Sigma_\eps\cup(-i\Sigma_\eps))\ge\frac{1/C-c}{1-c}\|f\|_1$. The threshold is evaluated in \texttt{table\_thm2.py}.
+\end{proof}
+
+For real coefficients and the sector around the real axis, symmetry gives nothing beyond Theorem~\ref{thm2}, since the extremal measure of Remark~\ref{rem:LP} is already symmetric.
+
+\section{Limits of the linear-moment method: proof of \texorpdfstring{Proposition~\ref{prop4}}{Proposition 4}}\label{sec:prop4}
+
+\begin{proof}[Proof of Proposition~\ref{prop4}]
+\auditonly{} (a) For every $\phi$, $\frac1\pi\int_0^\pi|\cos(\phi+\beta)|\dd\beta=\frac2\pi$. Averaging (L2) over $\beta\in[0,\pi)$ gives $\frac2\pi\ge\frac1C$.
+
+(b) Let $\nu$ have density $\frac1\pi$ on the three arcs $[\frac\pi6,\frac\pi2]$, $[\frac{5\pi}6,\frac{7\pi}6]$ and $[\frac{3\pi}2,\frac{11\pi}6]$, each of length $\frac\pi3$. Then $\nu$ is a probability measure and $\nu(I_{\pi/6})=0$. The centres $\frac\pi3,\pi,\frac{5\pi}3$ of the arcs are equally spaced, so $\int e^{i\phi}\dd\nu=\frac{2\sin(\pi/6)}\pi\sum_ke^{ic_k}=0$, which is (L1). Modulo $\pi$ the arcs tile the interval $[-\frac\pi6,\frac{5\pi}6]$, so the image of $\nu$ on $\R/\pi\R$ is uniform, and $\int|\cos(\phi+\beta)|\dd\nu=\frac1\pi\int_0^\pi|\cos t|\dd t=\frac2\pi\ge\frac1C$ for every $\beta$, which is (L2). Hence $\delta_{\rm lin}(\eps;C)\le\nu(I_\eps)=0$ for $\eps\le\pi/6$. Finally $C_{00}\ge\pi/2$ by Remark~\ref{rem:lower}.
+\end{proof}
+
+\emph{The linear program} (numerical). Let $M(\eps)$ be the maximum of $\min_\beta\int|\cos(\phi+\beta)|\dd\nu$ over probability measures $\nu$ on $\{\eps\le|\phi|\le\pi\}$ that satisfy (L1). If $M(\eps)\ge1/C$, then $\delta_{\rm lin}(\eps;C)=0$. Proposition~\ref{prop4} says that $M(\eps)=2/\pi$ for $\eps\le\pi/6$, and the case $\beta=0$ of the proof of Theorem~\ref{thm2} gives $M(\eps)\le\frac{2\cos\eps}{1+\cos\eps}$ for $\eps<\pi/2$. A discretized linear program ($720$ atoms and $720$ directions in the original write-up, $1440\times1440$ in the hostile audit's independent rerun, which agrees to within $10^{-5}$) gives the values in Table~\ref{tab:M}. For the direction claimed, a lower bound for $M$ is needed: between consecutive breakpoints the function $\beta\mapsto\sum_k\nu_k|\cos(\phi_k+\beta)|$ of a discrete measure is a sinusoid that is non-negative there, hence concave, so its exact minimum over $\beta$ is attained at a breakpoint. For the computed measures this gives $\min_\beta\int|\cos(\phi+\beta)|\dd\nu=0.468901\ge1/2.135$ at $\eps=70.7^\circ$ and $0.197952\ge1/5.0543$ at $\eps=83.65^\circ$, with balance residual at most $2\cdot10^{-13}$ (\texttt{lp\_cap\_check.py}). The atoms are floating-point numbers, so these two statements are numerical; exact rational atoms would make them rigorous.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lcccccccc}
+\toprule
+$\eps$ & $\le30^\circ$ & $40^\circ$ & $50^\circ$ & $60^\circ$ & $70^\circ$ & $75^\circ$ & $80^\circ$ & $84^\circ$\\
+\midrule
+$M(\eps)$ & $2/\pi$ & $0.6349$ & $0.6204$ & $0.5774$ & $0.4790$ & $0.3972$ & $0.2914$ & $0.1882$\\
+\bottomrule
+\end{tabular}
+\caption{The linear-moment cap $M(\eps)$: the value $2/\pi$ for $\eps\le30^\circ$ is exact (Proposition~\ref{prop4}), the others are numerical and rounded. The method says nothing at $\eps$ when $M(\eps)\ge1/C$; for example $1/C=0.468$ for $C=2.135$ and $1/C=0.198$ for $C=5.0543$.}\label{tab:M}
+\end{table}
+
+So smaller sectors need input that is genuinely nonlinear in $f$, and by \cite[Example~4.3]{MS99} also specific to the exponent $p=1$. Improving the upper bound for $C_{00}$ can lower the threshold of Theorem~\ref{thm2} only to $\arccos\frac1{2C_{00}-1}$, which is at least $72.19^\circ$ if $C_{00}\ge2.135$.
+
+\section{Bounded degree and bounded doubling: proof of \texorpdfstring{Proposition~\ref{prop5}}{Proposition 5}}\label{sec:prop5}
+
+Two facts are used. \emph{Normal families:} the sub-mean-value property on $D(z,1-|z|)$ gives $|f(z)|\le\|f\|_1/(\pi(1-|z|)^2)$ for $f\in L^1_a$, so bounded subsets of $L^1_a$ are normal. \emph{Semicontinuity:} since $\Sigma_\eps$ is open, $f_k\to f$ pointwise implies $|f|\mathbf 1_{\Sigma_\eps}(f)\le\liminf_k|f_k|\mathbf 1_{\Sigma_\eps}(f_k)$ pointwise. Also, if $f\not\equiv0$ and $f(0)=0$, then $f$ maps a neighbourhood of $0$ onto a neighbourhood of $0$, so $f^{-1}(\Sigma_\eps)$ is a non-empty open set and $\mu_f(\Sigma_\eps)>0$.
+
+\begin{proof}[Proof of Proposition~\ref{prop5}]
+(b) Suppose the infimum over the class is $0$, and take $f_k$ in the class with $\|f_k\|_1=1$ and $\mu_{f_k}(\Sigma_\eps)\to0$. A subsequence converges locally uniformly to an analytic $f$ with $f(0)=0$. Uniform convergence on $\overline{r\D}$ gives $\|f\|_{L^1(r\D)}\ge1/M$, so $f\not\equiv0$, and Fatou's lemma on each disk $\rho\D$, $\rho<1$, gives $\mu_f(\Sigma_\eps)=0$, a contradiction.
+
+(a) The polynomials $p$ with $p(0)=0$, $\deg p\le n$ and $\|p\|_1=1$ form a compact set (the unit sphere of a finite-dimensional space), and $p\mapsto\mu_p(\Sigma_\eps)$ is lower semicontinuous on it by Fatou's lemma. So the infimum is attained at some $p^*\not\equiv0$, and it is positive. Clearly $\delta_n(\eps)$ is non-increasing and $\delta_n(\eps)\ge\delta(\eps)$. Conversely, let $f\in L^1_a$ with $f(0)=0$, $f\not\equiv0$. The dilations $f_\rho(z)=f(\rho z)$ converge to $f$ pointwise, and $\|f_\rho\|_1\to\|f\|_1$ as $\rho\to1$ by monotone convergence, because the integral means of $|f|$ over circles are non-decreasing in the radius; so $f_\rho\to f$ in $L^1$ by Scheff\'e's lemma. The Taylor polynomials of $f_\rho$ converge to $f_\rho$ uniformly on $\overline\D$, and all these functions vanish at $0$. Finally, $g\mapsto\mu_g(\Sigma_\eps)$ is continuous in $L^1$ at $f$: $|\mu_g(\Sigma_\eps)-\mu_f(\Sigma_\eps)|\le\|g-f\|_1+\int_\D|f|\,|\mathbf 1_{\Sigma_\eps}(g)-\mathbf 1_{\Sigma_\eps}(f)|\dd A$, and along an almost everywhere convergent subsequence the last integrand tends to $0$ off $f^{-1}(\partial\Sigma_\eps)$. This set is null, since it lies in the zero sets of $f$ and of the non-constant harmonic functions $\Ima(e^{\mp i\eps}f)$. Dominated convergence and the subsequence principle give continuity, hence $\inf_n\delta_n(\eps)\le\delta(\eps)$.
+\end{proof}
+
+\section{The duality route}\label{sec:duality}
+A measurable $\kappa$ on $\D$ with $\|\kappa\|_\infty<1$ is \emph{extremal} if the quasiconformal self-map of $\D$ with complex dilatation $\kappa$ has the smallest maximal dilatation among the quasiconformal self-maps with the same boundary values. By the theorem of Hamilton, Krushkal, Reich and Strebel \cite[Theorem~1.2]{MS99}, \cite[Theorem~1]{Hu94}, $\kappa$ is extremal if and only if (1) $\kappa=k\bar f/|f|$ almost everywhere for some $f\in L^1_a$ and $k\in[0,1)$, or (2) there are $f_n\in L^1_a$ with $\|f_n\|_1=1$, $f_n\to0$ locally uniformly and $\int_\D\kappa f_n\dd A\to\|\kappa\|_\infty$. Consider the hypothesis:
+
+\smallskip\noindent(H) \emph{If $\frac\pi2<\theta<\theta_H:=\frac\pi2+\arcsin\frac1{2C_0-1}$ and $\kappa(z)\in\Sigma_\theta\cup\{0\}$ for almost every $z$, then $\kappa$ is extremal if and only if $\kappa=k\bar f/|f|$ with $k\in[0,1)$ and $f\in L^1_a$.}
+
+\smallskip\noindent This is Huang's theorem \cite{Hu93} as quoted in \cite[p.~95]{MS99}; \cite[Theorem~3]{Hu94} states a slightly stronger version. We have not seen the proof in \cite{Hu93}.
+
+\begin{remark}[conditional on (H)]\label{rem:duality}
+\auditonly{} Assume (H). Then $\delta(\eps)>0$ for every $\eps>\frac\pi2-\arcsin\frac1{2C_0-1}$. With Theorem~\ref{thm1}(b) this is every $\eps>83.697^\circ$ \newinpaper, the threshold of Theorem~\ref{thm2}, but conditionally on (H) and without an explicit constant. With \cite[Theorem~1]{OS88} in place of (H) the argument is unconditional; it is the derivation of \cite[(1.2)]{MS99}, and it gives $\eps>\frac\pi2-\arctan\frac1{2C_0}$, which is $84.35^\circ$ by Theorem~\ref{thm1}(b), the same as the direct bound \eqref{eq:OS}.
+
+\emph{Proof.} Suppose $\delta(\eps)=0$ with $\pi-\eps<\theta_H$, and choose $f_n\in L^1_a$ with $f_n(0)=0$, $\|f_n\|_1=1$ and $\mu_{f_n}(\Sigma_\eps)<2^{-n}$. First, $f_n\to0$ locally uniformly: by normality every subsequence has a further subsequence converging locally uniformly to some $f$ with $f(0)=0$, and semicontinuity and Fatou's lemma give $\mu_f(\Sigma_\eps)=0$, so $f\equiv0$ (\S\ref{sec:prop5}). Put $s_0=\frac12$. Given $s_{j-1}$ and $n_{j-1}$, choose $n_j>n_{j-1}$ with $\int_{|z|\le s_{j-1}}|f_{n_j}|\dd A<2^{-j-1}$, and then $s_j\in(s_{j-1},1)$ with $\int_{|z|\ge s_j}|f_{n_j}|\dd A<2^{-j-1}$. The annuli $A_j=\{s_{j-1}<|z|<s_j\}$ are disjoint, and $\int_{\D\setminus A_j}|f_{n_j}|<2^{-j}$. Let $g_j=-f_{n_j}$ and $B_j=A_j\cap\{|\arg g_j|\le\pi-\eps\}$, and define $\kappa=\frac12\bar g_j/|g_j|$ on $B_j$ and $\kappa=0$ elsewhere, in particular on $|z|<\frac12$. Then $\kappa$ takes values in $\frac12\overline{\Sigma_{\pi-\eps}}\cup\{0\}$ and $\|\kappa\|_\infty=\frac12$. Since $\{|\arg g_j|>\pi-\eps\}=\{f_{n_j}\in\Sigma_\eps\}$,
+\[
+\Rea\int_\D\kappa g_j\dd A\ge\frac12\int_{B_j}|g_j|\dd A-\frac12\int_{\D\setminus A_j}|g_j|\dd A\ge\frac12\big(1-2^{-j}-2^{-n_j}\big)-2^{-j-1}\to\frac12 .
+\]
+Since also $|\int_\D\kappa g_j\dd A|\le\frac12$, we get $\int_\D\kappa g_j\dd A\to\frac12=\|\kappa\|_\infty$; here $n_j\to\infty$ because the $n_j$ increase. The $g_j$ tend to $0$ locally uniformly and $\|g_j\|_1=1$, so condition (2) holds, and $\kappa$ is extremal. For $\theta\in(\max(\pi-\eps,\frac\pi2),\theta_H)$ we have $\kappa\in\Sigma_\theta\cup\{0\}$ almost everywhere, so (H) gives $\kappa=k\bar f/|f|$ with $k=\|\kappa\|_\infty=\frac12$, hence $|\kappa|=\frac12$ almost everywhere. This contradicts $\kappa=0$ on $|z|<\frac12$. \qed
+\end{remark}
+
+\section{Open problems and the half-plane model}\label{sec:open}
+
+The Question remains open for $\eps\le83.70^\circ$. By Proposition~\ref{prop4} it needs new, nonlinear input for $\eps\le30^\circ$, and numerically (\S\ref{sec:prop4}) already below about $70.7^\circ$. A counterexample sequence must tend to $0$ locally uniformly (\S\ref{sec:duality}), so its mass escapes to the boundary. The simplest boundary model is the half-plane. Let $H=\{\Rea\zeta>0\}$, let $L^1_a(H)$ be the integrable analytic functions on $H$, and let $\delta_H(\eps)$ be the infimum of $\mu_F(\Sigma_\eps)/\|F\|_{L^1(H)}$ over $F\in L^1_a(H)\setminus\{0\}$.
+
+\begin{proposition}\label{prop:halfplane}
+\auditonly{} \textup{(a)} $\int_HF\dd A=0$ for every $F\in L^1_a(H)$. \textup{(b)} $\delta(\eps)\le\delta_H(\eps)$. \textup{(c)} No $F\in L^1_a(H)\setminus\{0\}$ omits an open sector with vertex $0$.
+\end{proposition}
+
+\begin{proof}
+(a) By Fubini, $I(x)=\int_\R F(x+iy)\dd y$ converges absolutely for almost every $x>0$, and $\int_0^\infty|I|\le\|F\|_1$. Cauchy's theorem on rectangles $[x_1,x_2]\times[-R_k,R_k]$, along a sequence $R_k\to\infty$ on which the horizontal sides tend to $0$, shows that $I$ is constant; being integrable on $(0,\infty)$, it vanishes.
+
+(b) Let $F\in L^1_a(H)\setminus\{0\}$ and $F_t(z)=F((1-z)/t)-F(1/t)$ for $z\in\D$ and $t>0$; $F_t$ is analytic with $F_t(0)=0$, since $\zeta=(1-z)/t$ maps $\D$ onto $D(1/t,1/t)\subset H$, and $\dd A(z)=t^2\dd A(\zeta)$. The mean value property on $D(R,R/2)$ gives $|F(R)|\le\frac4{\pi R^2}\int_{|\zeta|>R/2}|F|\dd A=o(R^{-2})$, so $c_t=F(1/t)=o(t^2)$. Hence $t^{-2}\|F_t\|_{L^1(\D)}=\int_{D(1/t,1/t)}|F-c_t|\dd A\to\|F\|_{L^1(H)}$ as $t\to0$, since the disks increase to $H$; and similarly $t^{-2}\mu_{F_t}(\Sigma_\eps)\to\mu_F(\Sigma_\eps)$, by dominated convergence, because $F^{-1}(\partial\Sigma_\eps)$ is null. So the ratio of $F_t$ tends to that of $F$.
+
+(c) After a rotation, suppose $F\ne0$ omits $\Sigma_\eps$. By the open mapping theorem $F$ has no zeros, so $-F$ takes values in $\{|\arg w|\le\pi-\eps\}$, and $G=(-F)^\gamma$ with $\gamma=\frac\pi{2(\pi-\eps)}$ is analytic with $\Rea G\ge0$. $G$ is not constant, since $F\notin L^1(H)$ would follow; so $\Rea G$ is a positive harmonic function on $H$, and the Herglotz representation gives $\Rea G(\zeta)\ge c\,\frac{\Rea\zeta}{|\zeta|^2+T^2}$ for some $c,T>0$. Hence $|F|\ge c'\big(\frac{\Rea\zeta}{|\zeta|^2+T^2}\big)^{1/\gamma}$, which is not integrable near $\infty$ because $1/\gamma=2(\pi-\eps)/\pi<2$.
+\end{proof}
+
+\begin{problem}[the half-plane lemma]\label{prob:L}
+Is there, for every $\eps\in(0,\pi)$, a constant $c(\eps)>0$ with $\mu_F(\Sigma_\eps)\ge c(\eps)\|F\|_{L^1(H)}$ for all $F\in L^1_a(H)$?
+\end{problem}
+
+By Proposition~\ref{prop:halfplane}(b), a positive answer to the Question implies a positive answer to Problem~\ref{prob:L}, and Proposition~\ref{prop:halfplane}(c) is its qualitative version. A positive answer would not obviously suffice for the Question: one would also need to glue scales along the boundary, as the dominant Whitney squares do in \cite[\S3]{MS99}. Other natural intermediate problems are bounded valence (the proof of \cite{MS99} uses univalence through the Koebe distortion theorem and the comparison of hyperbolic and quasi-hyperbolic distance), an explicit constant in Proposition~\ref{prop5}(b), and the value of $C_{00}$, which lies in $(\pi/2,5.0543)$, numerically in $[2.1457,5.0543)$, and only affects the range of Theorem~\ref{thm2}.
+
+\section{Numerical evidence}\label{sec:numerics}
+The experiments below are evidence only, and nothing in the proofs depends on them. They come from the original write-up and were spot-checked by the hostile audit, which re-evaluated eight stored optimizers on two independent grids. All optimizers are local (L-BFGS from several starts), so their values are upper bounds for the minima within each class, up to quadrature error; the sector indicator is smoothed during optimization, and the reported values are the sharp ratios of the final functions on a finer grid.
+
+\emph{Polynomials.} Table~\ref{tab:poly} lists upper bounds for $\delta_n(\eps)$, the running minimum over degrees at most $n$, rounded up; $\delta_1(\eps)=\eps/\pi$ exactly. The quadrature error is largest at small degree (for $n=1$ the method returns $0.16797$ at $30^\circ$ against the exact $\frac16$, an error of $0.8\%$), and it is about $3\cdot10^{-5}$ absolute for the high-degree optimizers at $30^\circ$. Re-evaluation of the stored optimizers on independent grids reproduces the entries; at $90^\circ$ the value is $0.38429$ on the audit's grids and $0.38432$ on the original check grid. So $\delta(30^\circ)\le0.0343$, $\delta(45^\circ)\le0.0774$, $\delta(60^\circ)\le0.1690$ and $\delta(90^\circ)\le0.385$, against the lower bound $0.0989$ at $90^\circ$ from Theorem~\ref{thm2} and nothing below $83.7^\circ$. The minima are still decreasing at the largest degrees computed. Least-squares fits over $n\ge8$ disfavour a power-law decay to $0$ (residuals $4$--$7$ times the optimizer noise); at $30^\circ$ a decay like $(\log n)^{-q}$ fits about as well as a positive limit, and at $45^\circ$ it fits about $3$ times worse. The optimizers are smooth and folded: they are not univalent (sampled valence $3$--$8$, growing with $n$), have $15$--$68$ critical points, all in $|z|>0.72$, and $31$--$49\%$ of their mass lies in $|z|>0.9$; the image curves $p(re^{it})$ cross the sector where $|p|$ is relatively small.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lccccccccc}
+\toprule
+$n$ & $2$ & $4$ & $8$ & $16$ & $24$ & $32$ & $64$ & $96$ & $128$\\
+\midrule
+$30^\circ$ & $0.1398$ & $0.1002$ & $0.0698$ & $0.0519$ & $0.0457$ & $0.0423$ & $0.0366$ & $0.0343$ & --\\
+$45^\circ$ & $0.2186$ & $0.1699$ & $0.1299$ & $0.1054$ & $0.0964$ & $0.0917$ & $0.0828$ & $0.0793$ & $0.0774$\\
+$60^\circ$ & $0.3022$ & $0.2523$ & $0.2100$ & $0.1843$ & $0.1742$ & $0.1690$ & -- & -- & --\\
+$90^\circ$ & $0.4767$ & $0.4421$ & $0.4141$ & $0.3914$ & $0.3843$ & -- & -- & -- & --\\
+\bottomrule
+\end{tabular}
+\caption{Numerical upper bounds for $\delta_n(\eps)$ (evidence only); the uniform value is $\eps/\pi$.}\label{tab:poly}
+\end{table}
+
+\emph{Explicit families.} Spirals $(1-z)^{-(\gamma+i\lambda)}-1$ and $z(1-z)^{-(\gamma+i\lambda)}$, spirallike Koebe functions, lacunary series, powers of univalent maps, boundary-concentrated maps such as $1-((1+z)/(1-z))^\gamma$, and random polynomials of degree $64$, each minimized over rotations, never go below $0.084$ at $30^\circ$ or $0.146$ at $45^\circ$. Fast rotation of $\arg f$ (large twist, lacunarity, randomness) drives the ratio up to $\eps/\pi$.
+
+\emph{Low valence.} Locally univalent entire maps $f=e^{i\beta}\int_0^ze^{h}$, with $h$ a polynomial of degree at most $7$ and $h(0)=0$, reach $0.1018$ at $45^\circ$ (stored map, $\deg h=4$, sampled valence $2$ with $2000$ samples) and $0.0452$ at $30^\circ$ (stored map, $\deg h=6$, $3$-valent but $2$-valent off a set carrying $0.1\%$ of the mass); an unstored run reached $0.0958$ at $45^\circ$ with $\deg h=7$. These values are far below every univalent map tested and level with polynomials of degree about $25$, so a bounded-valence theorem would already have to handle valence $2$--$3$.
+
+\emph{Real coefficients.} For the sector around the real axis, minimizing over real polynomials gives values within $0.5\%$ of the complex minima at odd degrees $3\le n\le31$ ($45^\circ$), and $0.0921$ against $0.0917$ for $n\le32$; symmetry gives no visible help.
+
+\emph{The half-plane model.} With $\zeta=\frac{1+z}{1-z}$, the map $F\mapsto f=(F\circ\zeta)\,\zeta'^2$ is an isometry of $L^1_a(H)$ onto $L^1_a(\D)$, and $\arg F(\zeta(z))=\arg f(z)+4\arg(1-z)$. So $\delta_H(\eps)$ is the infimum of $\int_\D|f|\mathbf 1_{\Sigma_\eps}(f(z)(1-z)^4)\dd A/\|f\|_1$ over all $f\in L^1_a\setminus\{0\}$, with no condition at $0$, and polynomials $f$ of degree at most $n$ give upper bounds $\delta_{H,n}$. At $45^\circ$, $\delta_{H,21}(45^\circ)\le0.1789$, against $0.0989$ for disk polynomials of the same degree. This is consistent with Problem~\ref{prob:L} having a positive answer with a constant well above the disk minima, but polynomial $f$ only probe functions $F$ with one scale.
+
+\emph{The constant $C_{00}$.} Maximizing $\|p\|_1/\|\Rea p\|_1$ over polynomials with $p(0)=0$ gives best-found values $1.6641$, $1.8442$ (found by the hostile audit), $1.9921$, $2.0893$ and $2.1354$ at degrees $2$, $4$, $8$, $12$ and $16$, increasing with the degree. The degree-$16$ maximizer of the original write-up was stored without phases; a rerun for this paper \newinpaper{} stores a degree-$16$ polynomial with ratio $2.145773$ on the optimization grid and $2.145773$, $2.145772$ on two independent grids (\texttt{c00\_lower\_deg16.py}). So $C_{00}\ge2.1457$ numerically ($2.135$ in the original write-up), and there is a real gap to $5.0543$.
+
+\section{Computations}\label{sec:code}
+\begin{sloppypar}
+The directory \texttt{code/} contains the scripts, their stored data and their outputs, all as small text files; the origin of each file is given in parentheses. For this paper we reran every certification script and the scripts \texttt{kernel\_bounds.py}, \texttt{lemma\_checks.py}, \texttt{linear\_cap.py}, \texttt{c00\_lower.py}, \texttt{c00\_spot.py}, \texttt{sanity\_checks.py}, \texttt{phi\_quadrature\_check.py} and \texttt{spot\_numerics.py}; the stored outputs are the reruns. All of them reproduced their earlier outputs exactly, except that two ratios printed by \texttt{c00\_lower.py} differ in the sixth decimal (optimizer noise) and \texttt{linear\_cap.py} now reports the exact tie at $C=\pi/2$ instead of a bisection artifact. The long optimizations of \S\ref{sec:numerics} were not rerun; their stored logs are included.
+
+\begin{itemize}
+\item \texttt{r2\_c00\_kernel.py} (blind reconstruction): $g(1)=16/\pi$, $g(1.14)<5.0543$, $g(\alpha_*)$, and the enclosure of $\inf g$ (Theorem~\ref{thm1}(a)).
+\item \texttt{r3\_c0\_exact\_kernel.py} (blind reconstruction): the certificate of \S\ref{sec:thm1b} for $\alpha=1.14$, $\alpha_*$ and $1$ (Theorem~\ref{thm1}(b)).
+\item \texttt{r3\_c0\_bound.py} (blind reconstruction): the elementary bound $C_0\le5.358$ of Remark~\ref{rem:A4}.
+\item \texttt{r4\_threshold.py} (blind reconstruction): the thresholds $\eps_C$ and the bounds of Theorem~\ref{thm2} with $C=g(\alpha_*)$.
+\item \texttt{sanity\_checks.py}, \texttt{phi\_quadrature\_check.py} (blind reconstruction): quadrature checks of \eqref{eq:rep0}, \eqref{eq:rep1}, Lemma~\ref{lem:col} and \eqref{eq:CS}, and of Theorem~\ref{thm2} and Proposition~\ref{prop3} on random polynomials (not part of the proofs).
+\item \texttt{interval\_constants.py}, \texttt{lemma\_checks.py}, \texttt{os88\_direct.py} (hostile audit): ball-arithmetic checks of Theorem~\ref{thm1}(a), Remark~\ref{rem:A4}, the thresholds of \S\ref{sec:known}, \S\ref{sec:duality} and Proposition~\ref{prop3}, the original table, quadrature checks of Lemmas~\ref{lem:rep}--\ref{lem:K}, and the bound \eqref{eq:OS}.
+\item \texttt{lp\_cap\_check.py} (hostile audit) and \texttt{linear\_cap.py} (original write-up): Proposition~\ref{prop4}, Table~\ref{tab:M} and the checks of the computed measures.
+\item \texttt{kernel\_bounds.py} (original write-up): closed forms of Lemma~\ref{lem:K} against quadrature, and Remark~\ref{rem:A4}.
+\item \texttt{table\_thm2.py} \newinpaper: Table~\ref{tab:delta}, the thresholds of Theorem~\ref{thm2} and Proposition~\ref{prop3}, and $\delta(\pi/2)\ge0.098927$, in ball arithmetic.
+\item \texttt{c0\_column\_norm\_check.py} \newinpaper: the floating-point cross-check of Theorem~\ref{thm1}(b) by direct quadrature.
+\item \texttt{c00\_lower.py}, \texttt{c00\_spot.py} (original write-up, hostile audit) and \texttt{c00\_lower\_deg16.py} \newinpaper{} with \texttt{c00\_lower\_deg16\_coeffs.txt}: Remark~\ref{rem:lower} and the numerical lower bounds for $C_{00}$.
+\item Numerical evidence of \S\ref{sec:numerics} (original write-up): \texttt{quad.py}, \texttt{sector\_min.py}, \texttt{sector\_min\_hi.py}, \texttt{extrap.py}, \texttt{analyse\_opt.py}, \texttt{families.py}, \texttt{locuni\_min.py}, \texttt{locuni\_check.py}, \texttt{real\_min.py}, \texttt{halfplane\_min.py}, with the stored optimizers (\texttt{*.json}) and logs; and \texttt{spot\_numerics.py} (hostile audit), the re-evaluation of the stored optimizers.
+\end{itemize}
+\end{sloppypar}
+The certification scripts need Python~3 with \texttt{python-flint} (Arb) or \texttt{mpmath}; the searches also need \texttt{numpy} and \texttt{scipy}.
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{NPS05}
+
+\bibitem[Ax88]{Ax88} S.~Axler, \emph{Bergman spaces and their operators}, in: Surveys of Some Recent Results in Operator Theory, Vol.~I, Pitman Res. Notes Math. Ser. \textbf{171}, Longman Sci. Tech., Harlow, 1988, 1--50.
+
+\bibitem[DLMF]{DLMF} F.~W.~J.~Olver, A.~B.~Olde Daalhuis, D.~W.~Lozier, B.~I.~Schneider, R.~F.~Boisvert, C.~W.~Clark, B.~R.~Miller, B.~V.~Saunders, H.~S.~Cohl and M.~A.~McClain (eds.), \emph{NIST Digital Library of Mathematical Functions}, Chapter~15, \texttt{https://dlmf.nist.gov/15}.
+
+\bibitem[FR74]{FR74} F.~Forelli and W.~Rudin, \emph{Projections on spaces of holomorphic functions in balls}, Indiana Univ. Math. J. \textbf{24} (1974/75), 593--602.
+
+\bibitem[HKZ00]{HKZ00} H.~Hedenmalm, B.~Korenblum and K.~Zhu, \emph{Theory of Bergman Spaces}, Grad. Texts in Math. \textbf{199}, Springer, New York, 2000.
+
+\bibitem[Hu93]{Hu93} X.~Huang, \emph{The image domain of an extremal dilatation}, Adv. in Math. (China) \textbf{22} (1993), 435--440.
+
+\bibitem[Hu94]{Hu94} X.~Huang, \emph{On conditions for Teichm\"uller mappings of the unit disk}, RIMS K\^oky\^uroku \textbf{882} (1994), 125--131.
+
+\bibitem[Liu15]{Liu15} C.~Liu, \emph{Sharp Forelli--Rudin estimates and the norm of the Bergman projection}, J. Funct. Anal. \textbf{268} (2015), no.~2, 255--277, doi:10.1016/j.jfa.2014.09.027.
+
+\bibitem[MS99]{MS99} D.~E.~Marshall and W.~Smith, \emph{The angular distribution of mass by Bergman functions}, Rev. Mat. Iberoam. \textbf{15} (1999), no.~1, 93--116, doi:10.4171/rmi/251.
+
+\bibitem[NPS05]{NPS05} F.~Nazarov, L.~Polterovich and M.~Sodin, \emph{Sign and area in nodal geometry of Laplace eigenfunctions}, Amer. J. Math. \textbf{127} (2005), no.~4, 879--910.
+
+\bibitem[NS04]{NS04} F.~Nazarov and M.~Sodin, \emph{Coarse equidistribution of the argument of entire functions of finite order}, Mat. Fiz. Anal. Geom. \textbf{11} (2004), no.~4, 492--506; arXiv:math/0410341.
+
+\bibitem[OS88]{OS88} M.~Ortel and W.~Smith, \emph{The argument of an extremal dilatation}, Proc. Amer. Math. Soc. \textbf{104} (1988), no.~2, 498--502, doi:10.1090/S0002-9939-1988-0962819-2.
+
+\end{thebibliography}
+
+\end{document}

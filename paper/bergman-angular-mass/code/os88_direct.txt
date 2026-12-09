@@ -1,0 +1,6 @@
+C00 <= 5.0543 (A2): OS88-direct threshold [84.35035860 +/- 2.29e-9] deg; A1 threshold [83.69699993 +/- 4.45e-9] deg
+C < 7 (Axler): OS88-direct threshold [85.91438322 +/- 2.7e-11] deg; A1 threshold [85.58827421 +/- 4.24e-9] deg
+eps=85: OS88-direct bound [0.0114370 +/- 3.73e-9]   A1 bound [0.0223388 +/- 2.11e-8]
+eps=86: OS88-direct bound [0.0289989 +/- 4.47e-8]   A1 bound [0.0387747 +/- 1.56e-8]
+eps=88: OS88-direct bound [0.0640049 +/- 2.26e-9]   A1 bound [0.0699188 +/- 4.41e-8]
+eps=90: OS88-direct bound [0.0989257 +/- 3.28e-8]   A1 bound [0.0989257 +/- 3.28e-8]

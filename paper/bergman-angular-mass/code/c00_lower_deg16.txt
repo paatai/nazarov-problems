@@ -1,0 +1,4 @@
+degree 16: ratio on the optimisation grid (160 x 640)        2.145773
+degree 16: ratio of the stored polynomial, Gauss-Legendre 500 x 3000    2.145773
+degree 16: ratio of the stored polynomial, equal-area rings 1500 x 6000 2.145772
+coefficients written to c00_lower_deg16_coeffs.txt

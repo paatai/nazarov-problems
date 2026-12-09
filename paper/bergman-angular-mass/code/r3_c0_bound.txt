@@ -1,0 +1,30 @@
+== R3: certificate  sup_{[0,1)} (2G(x) + (1-x)^alpha) = 3  ==
+
+alpha = 393/500, x0 = 9/10, 1-x1 = 1/2000, pieces = 4000
+   2G(1)                                [2.995947275 +/- 2.95e-10]
+   (c) bound on [x1,1)                  [2.998490533 +/- 3.19e-10]
+   (a) slope alpha - 2(G(x0)-1)/x0      [0.05975202762 +/- 3.53e-12]
+   (b) max piece bound on [x0,x1]       [2.988326078 +/- 3.43e-10]
+   certified (a) True  (b) True  (c) True
+   ==> C0 <= 3(1+alpha) = [5.358000000 +/- 3e-14]
+
+alpha = 79/100, x0 = 9/10, 1-x1 = 1/250, pieces = 2000
+   2G(1)                                [2.984878286 +/- 7.56e-11]
+   (c) bound on [x1,1)                  [2.997631728 +/- 4.62e-10]
+   (a) slope alpha - 2(G(x0)-1)/x0      [0.07014449209 +/- 1.96e-12]
+   (b) max piece bound on [x0,x1]       [2.953810910 +/- 3.63e-10]
+   certified (a) True  (b) True  (c) True
+   ==> C0 <= 3(1+alpha) = [5.370000000 +/- 3e-14]
+
+alpha = 87/100, x0 = 9/10, 1-x1 = 1/1000, pieces = 2000
+   2G(1)                                [2.788020135 +/- 4.98e-10]
+   (c) bound on [x1,1)                  [2.790474843 +/- 4.19e-10]
+   (a) slope alpha - 2(G(x0)-1)/x0      [0.2689929298 +/- 2.31e-11]
+   (b) max piece bound on [x0,x1]       [2.780874305 +/- 2.22e-10]
+   certified (a) True  (b) True  (c) True
+   ==> C0 <= 3(1+alpha) = [5.610000000 +/- 3e-14]
+
+Non-rigorous: root alpha_c of 2*Gamma(a)/Gamma(1+a/2)^2 = 3 (bisection on Arb values):
+   alpha_c ~ [0.784547052421 +/- 1.77e-13]   3(1+alpha_c) ~ [5.35364115726 +/- 2.47e-12]
+   2G(1) at alpha=157/200: [2.998734743 +/- 1.85e-10]
+   2G(1) at alpha=1571/2000: [2.997339992 +/- 4.14e-10]

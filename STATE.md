@@ -1192,6 +1192,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Blind A (09:38 PT; level 1): R1–R6 proved (C₀ < 5.0543, sharper; threshold 83.69699993°). Hostile A (09:59 PT): no fatal; A1, A3 VALID WITH FIXES,
   rest VALID; serious S1 (novelty): A1 is Ortel–Smith 1988 §2 in sharper form (their C < 7 gives 85.91°); new but incremental: constants, 83.70°, C2, A6.
   **VERIFIED → N062 PARTIAL (modest, incremental)** (10:01 PT; AUDIT.md; problems.yaml, sheet, NOTE updated; README rebuilt). Short paper writer launched.
+  Paper v1 drafted (10:57 PT; 11 pp.; md5 02c691f8… / 38d55cea…; clean build; flagged: Theorem 1(b) C₀ < 5.0543 checked only by blind (writer reran
+  certificate + independent quadrature); new items (recomputed Table 1, numerical C₀₀ ≥ 2.1457 witness, one-line comparison with Ortel–Smith); duality
+  remark rests on Huang 1993 (proof not seen); Axler's survey not accessed; LP thresholds numerical only). Source, STATUS, code committed (main.pdf held
+  back); paper audits v1 launched.
 
 ## Queue (checkpoint 08:30 PT)
 - Load average 22 on 8 cores at this checkpoint (paper audits re-running scripts at nice 0, plus niced constructor searches); new waves deferred

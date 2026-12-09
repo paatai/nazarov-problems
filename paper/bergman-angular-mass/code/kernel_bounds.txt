@@ -1,0 +1,25 @@
+alpha* = 1.14078006059074  g(alpha*) = 5.05422633173228
+g(1) = 16/pi = 5.09295817894065  g(2) = 6.0
+g(1.14) = 5.05422741311206 < 5.0543
+alpha=1.14 r=0.0: quadrature 4.28000000  closed form 4.28000000
+alpha=1.14 r=0.5: quadrature 4.38856969  closed form 4.38856969
+alpha=1.14 r=0.9: quadrature 4.76364750  closed form 4.76364750
+alpha=2.0 r=0.0: quadrature 6.00000000  closed form 6.00000000
+alpha=2.0 r=0.5: quadrature 6.00000000  closed form 6.00000000
+alpha=2.0 r=0.9: quadrature 6.00000000  closed form 6.00000000
+alpha=0.5 r=0.0: quadrature 3.00000000  closed form 3.00000000
+alpha=0.5 r=0.5: quadrature 3.24301504  closed form 3.24301504
+alpha=0.5 r=0.9: quadrature 4.34427950  closed form 4.34427950
+C0 bound: alpha = 0.69  s = 0.8400000000000001  bound = 5.61132898
+rigorous decimal: g(0.69) = 5.58677119637  Phi_0.69(0.84) + 0.84^-2 = 5.61132898042  max < 5.6114
+eps_A = 83.69699993 deg; opening 167.3939999 deg
+delta_lin(eps) table, C = 5.0543:
+  eps =   84 deg: delta >= 0.00529079
+  eps =   85 deg: delta >= 0.0223388
+  eps =   86 deg: delta >= 0.0387747
+  eps =   88 deg: delta >= 0.0699188
+  eps =   90 deg: delta >= 0.0989257
+  eps =  100 deg: delta >= 0.147956
+  eps =  120 deg: delta >= 0.333333
+  eps =  150 deg: delta >= 0.464102
+  eps =  179 deg: delta >= 0.499962

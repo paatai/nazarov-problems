@@ -1,0 +1,6 @@
+eps=30.0 n= 40 delta_n <= 0.04011
+eps=30.0 n= 48 delta_n <= 0.03862
+eps=30.0 n= 64 delta_n <= 0.03652
+eps=30.0 n= 80 delta_n <= 0.03519
+eps=30.0 n= 96 delta_n <= 0.03425
+DONE

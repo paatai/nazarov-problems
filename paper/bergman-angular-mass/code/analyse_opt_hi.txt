@@ -1,0 +1,63 @@
+sector_min_eps30_hi.json: n = 96
+  critical points in D: 68  min |crit| = 0.7236
+  zeros in D: 4
+  valence estimate (sampled): 8
+  sharp ratio (independent grid 800x4096) = 0.03427
+  mass fraction in |z| > 0.5: 0.938
+  mass fraction in |z| > 0.8: 0.693
+  mass fraction in |z| > 0.9: 0.494
+  mass fraction in |z| > 0.95: 0.324
+  mass fraction in |z| > 0.99: 0.091
+  angular mass histogram (12 bins from -pi): [0.077 0.078 0.08  0.094 0.153 0.017 0.017 0.153 0.094 0.08  0.078 0.08 ]
+  |coeffs|: [0.186 0.217 0.345 0.34  0.471 0.437 0.575 0.523 0.659 0.604 0.725 0.678
+ 0.778 0.746 0.821 0.803 0.859 0.847 0.895 0.877 0.929 0.895 0.96  0.905
+ 0.984 0.91  0.998 0.912 1.    0.915 0.991 0.916 0.972 0.913 0.947 0.905
+ 0.92  0.89  0.892 0.866 0.865 0.836 0.836 0.802 0.805 0.766 0.769 0.73
+ 0.73  0.694 0.686 0.656 0.641 0.615 0.596 0.573 0.552 0.53  0.508 0.487
+ 0.464 0.447 0.419 0.41  0.374 0.377 0.329 0.344 0.286 0.311 0.247 0.275
+ 0.212 0.238 0.182 0.201 0.155 0.168 0.13  0.139 0.105 0.116 0.08  0.098
+ 0.057 0.082 0.038 0.066 0.024 0.05  0.013 0.034 0.007 0.02  0.003 0.008]
+sector_min_eps45_hi.json: n = 64
+  critical points in D: 41  min |crit| = 0.7383
+  zeros in D: 3
+  valence estimate (sampled): 6
+  sharp ratio (independent grid 800x4096) = 0.08277
+  mass fraction in |z| > 0.5: 0.922
+  mass fraction in |z| > 0.8: 0.635
+  mass fraction in |z| > 0.9: 0.424
+  mass fraction in |z| > 0.95: 0.260
+  mass fraction in |z| > 0.99: 0.066
+  angular mass histogram (12 bins from -pi): [0.072 0.073 0.08  0.121 0.129 0.025 0.025 0.129 0.121 0.08  0.073 0.073]
+  |coeffs|: [0.383 0.32  0.593 0.45  0.742 0.549 0.835 0.645 0.884 0.73  0.914 0.788
+ 0.946 0.813 0.979 0.817 1.    0.818 0.994 0.821 0.961 0.821 0.914 0.81
+ 0.866 0.785 0.821 0.753 0.771 0.721 0.713 0.69  0.646 0.649 0.576 0.596
+ 0.511 0.539 0.448 0.491 0.381 0.457 0.312 0.428 0.249 0.389 0.197 0.335
+ 0.154 0.277 0.115 0.23  0.076 0.199 0.041 0.175 0.03  0.144 0.03  0.102
+ 0.021 0.057 0.008 0.02 ]
+sector_min_eps60.json: n = 32
+  critical points in D: 18  min |crit| = 0.764
+  zeros in D: 1
+  valence estimate (sampled): 4
+  sharp ratio (independent grid 400x2400) = 0.16898
+  mass fraction in |z| > 0.5: 0.907
+  mass fraction in |z| > 0.8: 0.584
+  mass fraction in |z| > 0.9: 0.365
+  mass fraction in |z| > 0.95: 0.207
+  mass fraction in |z| > 0.99: 0.047
+  angular mass histogram (12 bins from -pi): [0.065 0.067 0.083 0.201 0.047 0.038 0.038 0.047 0.201 0.083 0.067 0.065]
+  |coeffs|: [0.659 0.319 0.877 0.364 0.995 0.402 1.    0.448 0.953 0.444 0.924 0.365
+ 0.912 0.258 0.865 0.185 0.756 0.15  0.62  0.111 0.513 0.038 0.444 0.043
+ 0.373 0.079 0.267 0.058 0.142 0.016 0.044 0.006]
+sector_min_eps90.json: n = 24
+  critical points in D: 15  min |crit| = 0.8066
+  zeros in D: 1
+  valence estimate (sampled): 4
+  sharp ratio (independent grid 400x2400) = 0.38432
+  mass fraction in |z| > 0.5: 0.888
+  mass fraction in |z| > 0.8: 0.531
+  mass fraction in |z| > 0.9: 0.314
+  mass fraction in |z| > 0.95: 0.172
+  mass fraction in |z| > 0.99: 0.037
+  angular mass histogram (12 bins from -pi): [0.059 0.071 0.178 0.048 0.043 0.102 0.102 0.043 0.048 0.178 0.071 0.058]
+  |coeffs|: [1.    0.235 0.409 0.876 0.079 0.491 0.774 0.031 0.504 0.636 0.11  0.484
+ 0.476 0.162 0.435 0.318 0.177 0.354 0.174 0.142 0.244 0.052 0.056 0.102]

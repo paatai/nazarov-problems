@@ -1,0 +1,22 @@
+== R3 (strong form): sup_x Phi_alpha(x) = 2 G_alpha(1), hence C0 <= g(alpha) ==
+
+alpha = 57/50, beta = 31/10, x2 = 19/20, pieces = 4000
+   target 2G(1)                         [2.36178851080 +/- 2.71e-14]
+   (I)  max of B over pieces of [0,x2]   [2.33518755444 +/- 4.11e-13]   certified < target: True
+   (II) (1-x2)^(alpha-1) = [0.6574395106 +/- 3.14e-11]  <= 2G'(x2) = [0.7959047267 +/- 1.80e-11]  certified: True
+   ==> C0 <= g(alpha) = [5.05422741311206 +/- 2.28e-15]
+   ==> C0 < 5.0543 : True
+
+alpha = 1140780061/1000000000, beta = 31/10, x2 = 19/20, pieces = 4000
+   target 2G(1)                         [2.36092741324 +/- 1.03e-13]
+   (I)  max of B over pieces of [0,x2]   [2.33450502351 +/- 2.71e-12]   certified < target: True
+   (II) (1-x2)^(alpha-1) = [0.6559049642 +/- 2.06e-11]  <= 2G'(x2) = [0.7936088954 +/- 4.57e-11]  certified: True
+   ==> C0 <= g(alpha) = [5.05422633173228 +/- 3.70e-16]
+   ==> C0 < 5.0543 : True
+
+alpha = 1, beta = 29/10, x2 = 19/20, pieces = 4000
+   target 2G(1)                         [2.54647908947 +/- 3.26e-13]
+   (I)  max of B over pieces of [0,x2]   [2.48734593495 +/- 2.32e-13]   certified < target: True
+   (II) (1-x2)^(alpha-1) = 1.000000000  <= 2G'(x2) = [1.315995924 +/- 2.73e-10]  certified: True
+   ==> C0 <= g(alpha) = [5.09295817894065 +/- 7.45e-16]
+   ==> C0 < 5.0543 : False

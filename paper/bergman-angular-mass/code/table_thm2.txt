@@ -1,0 +1,35 @@
+C1 = 5.0543;  Cs = upper end of g(1.140780061) = [5.05422633173228 +/- 3.70e-16]
+g(1.14) < 5.0543: True  g(1.14) = [5.05422741311206 +/- 2.28e-15]
+
+== thresholds (degrees) ==
+  C = 5.0543           sharp form [83.6969999344 +/- 4.82e-11]   Ortel-Smith form [84.3503586023 +/- 1.29e-11]   two sectors [78.5886610288 +/- 2.01e-11]
+  C = g(1.140780061)   sharp form [83.6968975651 +/- 3.33e-11]   Ortel-Smith form [84.3502767882 +/- 4.28e-11]   two sectors [78.5884924672 +/- 1.19e-11]
+  C = 7 (Axler)        sharp form [85.5882742142 +/- 2.99e-11]   Ortel-Smith form [85.9143832200 +/- 2.52e-11]   two sectors [81.7867892983 +/- 3.83e-11]
+
+  delta(90 deg) >= 1/(2C):  C = 5.0543: [0.0989256672536 +/- 2.57e-14]   C = g(1.140780061): [0.0989271091524 +/- 4.23e-14]
+  1/(2 g(1.140780061)) >= 0.098927: True
+
+== table of Theorem 2 with C = 5.0543 (entries rounded down) ==
+  eps =  84: sharp form [0.00529079012272 +/- 5.27e-16]    printed 0.005290 ok True
+  eps =  85: sharp form [0.0223388210533 +/- 3.04e-14]     printed 0.02233  ok True   | Ortel-Smith form [0.01143700373 +/- 2.30e-12]   printed 0.01143  ok True
+  eps =  86: sharp form [0.0387746844797 +/- 4.61e-14]     printed 0.03877  ok True   | Ortel-Smith form [0.02899885531 +/- 1.16e-13]   printed 0.02899  ok True
+  eps =  87: sharp form [0.0546259834848 +/- 4.24e-14]     printed 0.05462  ok True   | Ortel-Smith form [0.04651788797 +/- 5.85e-13]   printed 0.04651  ok True
+  eps =  88: sharp form [0.0699187559417 +/- 3.57e-14]     printed 0.06991  ok True   | Ortel-Smith form [0.06400489776 +/- 1.88e-12]   printed 0.06400  ok True
+  eps =  89: sharp form [0.0846775792984 +/- 2.77e-14]     printed 0.08467  ok True   | Ortel-Smith form [0.08147060233 +/- 4.60e-12]   printed 0.08147  ok True
+  eps =  90: sharp form [0.0989256672536 +/- 2.57e-14]     printed 0.09892  ok True   | Ortel-Smith form [0.09892566725 +/- 3.63e-12]   printed 0.09892  ok True
+  eps = 100: sharp form [0.147955904479 +/- 7.64e-14]      printed 0.1479   ok True
+  eps = 120: sharp form [0.333333333333 +/- 3.34e-13]      printed 0.3333   ok True
+  eps = 150: sharp form [0.464101615138 +/- 2.46e-13]      printed 0.4641   ok True
+  eps = 179: sharp form [0.499961920889 +/- 2.82e-13]      printed 0.49996  ok True
+  Ortel-Smith form at 84 deg: [-0.006178568012 +/- 5.09e-14] (negative)
+  all printed entries certified: True
+
+  same entries with C = g(1.140780061) (for comparison):
+    eps = 84: [0.00529256864736 +/- 1.38e-15]
+    eps = 86: [0.0387763426267 +/- 3.63e-14]
+    eps = 90: [0.0989271091524 +/- 4.23e-14]
+
+== Proposition 3 (two sectors), C = 5.0543 ==
+  eps = 80: bound [0.02928916738 +/- 1.51e-12]
+  eps = 85: bound [0.1212644883 +/- 6.90e-12]
+  eps = 90: bound [0.1978513345 +/- 7.26e-12]
