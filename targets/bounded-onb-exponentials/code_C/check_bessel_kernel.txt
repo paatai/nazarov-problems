@@ -1,0 +1,5 @@
+n=5 D=7.3: max |S_closed - S_sum| = 6.68e-52, max |G - G_closed| = 1.0e-51
+n=8 D=20.0: max |S_closed - S_sum| = 6.68e-52, max |G - G_closed| = 1.34e-51
+n=12 D=40.0: max |S_closed - S_sum| = 6.68e-52, max |G - G_closed| = 1.52e-51
+n=16 D=31.7: max |S_closed - S_sum| = 6.68e-52, max |G - G_closed| = 1.42e-51
+n=24 D=72.0: max |S_closed - S_sum| = 6.68e-52, max |G - G_closed| = 1.34e-51

@@ -1,0 +1,7 @@
+# order=inter L=3.0 prec=1500: n, D/n, sup_I GS, index of worst function (in the order), lambda, radius
+n=  32 D/n= 0.50 sup=  1.5691 worst=  16 lam=0.7555 rad=2.9e-282    0.7s
+n=  32 D/n= 1.00 sup=  1.7987 worst=  33 lam=0.7752 rad=0.0e+00    0.7s
+n=  32 D/n= 1.50 sup=  1.9047 worst=  52 lam=0.7951 rad=0.0e+00    0.7s
+n=  32 D/n= 2.00 sup=  1.8314 worst=  63 lam=0.8107 rad=0.0e+00    0.7s
+n=  32 D/n= 3.00 sup=  1.2761 worst=  57 lam=0.7735 rad=0.0e+00    0.7s
+n=  32 D/n= 4.00 sup=  1.2121 worst=  60 lam=0.7664 rad=0.0e+00    0.7s

@@ -1,0 +1,3 @@
+# order=block L=3.0 prec=1500: n, D/n, sup_I GS, index of worst function (in the order), lambda, radius
+n=  32 D/n= 1.00 sup=  1.7346 worst=  36 lam=0.7752 rad=0.0e+00    0.7s
+n=  32 D/n= 3.00 sup=  1.2459 worst=  55 lam=0.7735 rad=0.0e+00    0.7s
