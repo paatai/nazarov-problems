@@ -1,0 +1,6 @@
+M = 4, eta = 0.01, s = 2.65: W_s <= 0.428797, A_4/eta <= 302.5511, L_4 <= 4.7544, beta_4 <= 7.5571, m_0 <= 0.041726, C_4 <= 357.5727; <= 357.6: True
+M = 9, eta = 0.01, s = 2.80: W_s <= 0.497261, C_9 <= 1.738959e+08; <= 1.739e8: True; 2e-6/1.739e8 >= 1.150086e-14 >= 1.15e-14: True
+M = 4, s = 2.65: bound/eta is non-increasing as eta decreases from 1e-2 to 1e-15 (53 grid points): True; value at 1e-15: 269.5882
+M = 9, s = 2.80: bound/eta is non-increasing as eta decreases from 1e-2 to 1e-15 (53 grid points): True; value at 1e-15: 517498.7562
+M = 4: smallest bound over s in {2.00, 2.01, ..., 3.19}: 357.571 at s = 2.64
+M = 9: smallest bound over s in {2.00, 2.01, ..., 3.19}: 1.73569e+08 at s = 2.78

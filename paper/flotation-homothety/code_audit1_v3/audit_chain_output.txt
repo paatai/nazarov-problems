@@ -1,0 +1,17 @@
+lambda_0 = 2/5:
+   C_* <= 0.60689  C_S <= 7.82726  xi_0 <= 1.33920  C_E2 <= 1.26610  C_E3 <= 2.39348 (bracket 1.67578)  C_E4 <= 2.56918  M_4^B <= 18.5030
+   A_1 <= 15.4735 E_1 <= 2.6258 delta_max <= 0.003247 kappa_3 <= 4.02281 A_2 <= 11.2637 A_3 <= 15.0492 A_4 <= 24.1737 C_A <= 189.2138
+   beta0/lambda <= 1.02879 C_l <= 3.26291 C_alpha <= 1.53799 C_w <= 5.77954 bar delta_b <= 0.006463 C_aw <= 9.03444 n_12 <= 2.67964
+   Theta_low <= 17.2206 Theta_high <= 1.9597 contraction c0'(Theta_low+Theta_high) <= 0.49869
+   Thm 1.5: C_A*Gamma = 0.0259341 < c0' = 0.026: True ; 357.6*gamma = 1.358880e-04 < Gamma = 0.000137: True ; lambda <= 0.349257 < 0.3493 < lambda_0: True
+   all 39 Table 1 entries for this lambda_0 (and the common ones) are valid bounds: True
+lambda_0 = 1/2:
+   C_* <= 0.60689  C_S <= 7.82726  xi_0 <= 1.60374  C_E2 <= 1.68435  C_E3 <= 3.19547 (bracket 2.32601)  C_E4 <= 5.23265  M_4^B <= 33.9647
+   A_1 <= 31.4992 E_1 <= 3.5133 delta_max <= 0.006749 kappa_3 <= 4.04761 A_2 <= 15.1275 A_3 <= 26.4962 A_4 <= 39.6081 C_A <= 310.0226
+   beta0/lambda <= 1.04720 C_l <= 3.78782 C_alpha <= 1.74990 C_w <= 6.77848 bar delta_b <= 0.009602 C_aw <= 10.58211 n_12 <= 2.96528
+   Theta_low <= 19.8099 Theta_high <= 3.0342 contraction c0'(Theta_low+Theta_high) <= 0.49640
+   Thm 1.5: C_A*Gamma = 0.0217070 < c0' = 0.02173: True ; 357.6*gamma = 6.973200e-05 < Gamma = 7e-05: True ; lambda <= 0.477656 < 0.4777 < lambda_0: True
+   all 39 Table 1 entries for this lambda_0 (and the common ones) are valid bounds: True
+7/18 = 1/2 - 1/9: True ; 1/2 - 0.152 = 0.348
+0.026/189.3 = 1.373481e-04 (>= 1.37e-4); 0.02173/310.1 = 7.007417e-05 (>= 7.0e-5)
+failed checks: none

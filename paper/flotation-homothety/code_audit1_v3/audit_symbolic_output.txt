@@ -1,0 +1,10 @@
+(1) d_theta Xi    matches the paper: True
+(1) d_theta^2 Xi  matches the paper: True
+(1) d_u^2 Xi      matches the paper: True
+(2) disc: d_theta Xi = 0 ; d_theta^2 Xi = 0
+(2) disc: d_u^2 Xi - (Xi^B)'' = 0 ; (Xi^B)'' + 3(1+4u^2)(1-u^2)^(-7/2) = 0
+(3) g', g'' formulas: True True ; h^4(g^2+2g'^2-gg'') = F^2hr + h(2hF'^2-hFF''-2h'FF'): True
+(3) det(x,x') - r h = 0 ; det(x',x'') - r^2 = 0
+(3) det(y,y') - g^2 = 0 ; det(y',y'') - (g^2+2g'^2-gg'') = 0
+(3) kappa[z o chi] - kappa[z] o chi = 0
+(4) d_t b_t - f(beta)/S = 0
