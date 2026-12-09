@@ -923,7 +923,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper v2 audit 1: PASS WITH FIXES (R1 Prop 8.8 values in [a,a+κ]; R2 Remark 8.9; R3 k₁ > 4W; R4 L² bound; R5 Bugeaud credit for λ = 1).
   Revision 1 by the coordinator (01:41 PT; md5 a914b028… / c2b26821…; 22 pp.); confirmations launched.
   Confirmations of revision 1: v2 auditor 2 PASS; v2 auditor 1 FAIL on one phrase (§1.3 l. 139: F₀ band-limited dropped). Revision 2 (01:46 PT;
-  'If F₀ is nonzero and band-limited, the real functions'; md5 f0247df9… / 3d983cee…; 22 pp.); confirmations of revision 2 launched.
+  'If F₀ is nonzero and band-limited, the real functions'; md5 f0247df9… / 3d983cee…; 22 pp.); confirmations of revision 2: v2 auditor 1 PASS (01:48 PT),
+  v2 auditor 2 running.
 
   N178 constructor B done (01:23 PT; unaudited): **Problem prob:kernel PROVED** — e^(H(0)) q_u(r_1,r_1) ≤ 16 + 4√2 u^(−1/2) for all u, γ > 0 (one-
   dimensional resistance argument); Theorem P: plateau sup ≤ 320 + 34γ^(1/4) for radial data, t ≥ 1; Corollary LB: exact order γ^(1/4); boundary layer

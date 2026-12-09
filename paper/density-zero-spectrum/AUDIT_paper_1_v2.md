@@ -451,3 +451,41 @@ revision 0 and not in revision 1, and the new text occurs exactly once in revisi
 
 **Optional (pre-existing, not part of the verdict).** Proposition 8.12 assumes a period $c>2W$, as §1.3 says. The abstract and the
 §9 fourth bullet do not repeat this condition. For example, the bullet could say "for periods $c>2W$".
+
+## Confirmation round 2 (version 2, revision 2)
+
+**Verdict: PASS.** The required fix of the first confirmation round is resolved, and nothing else in `main.tex` changed.
+
+**Inputs.**
+- Source commit 5a6e5f66.
+- `main.tex` md5 f0247df9a185fdb32bfcf7a8914ef97f, the same as `git show 5a6e5f66:paper/density-zero-spectrum/main.tex`.
+- `main.pdf` md5 3d983cee8acf618512a1d0a4e21d076e (working tree); `pdfinfo` gives 22 pages and Author "Curated by Paata
+  Ivanisvili".
+- Only the text diff was used: `git diff 2cbf5f20 5a6e5f66 -- paper/density-zero-spectrum/main.tex`. The PDF was not diffed.
+
+**The fix.** Line 139 (§1.3) now reads: "If $F_0$ is nonzero and band-limited, the real functions $a_j$ are band-limited and the
+partial products of $F_0\prod_j(1+a_j\cos(2\pi k_jt+\varphi_j))$ are bounded in $L^2(\R)$, then they converge to a function that is
+nonzero almost everywhere".
+- This is the replacement from my final reply of the first confirmation round, applied verbatim.
+- It has no comma after "are band-limited", unlike the exact text in the section above. The comma is not needed: the sentence is
+  a list of three conditions, it states that $F_0$ is nonzero and band-limited, and it reads correctly without the comma.
+- The hypotheses now match Proposition 8.13 and the abstract. The old text "If $F_0\ne0$ and the real functions" no longer occurs.
+
+**Nothing else changed.**
+- Diffed word by word, `main.tex` has 902 lines in both revisions. Only line 139 changed, and only in this phrase.
+- The new build has the same 69 label numbers as the revision-1 build (compared from `main.aux`).
+- `code/` is unchanged (empty diff).
+- The entry "Version 2, revision 2" in `REVISIONS.md` describes exactly this change.
+
+**Fresh build** (`/tmp/audit1v2_rev2/`, three `pdflatex` passes, `nice -n 10`, `timeout 600`):
+- the build is from the committed `main.tex` (md5 f0247df9…);
+- no errors, no warnings, no undefined references, no overfull or underfull boxes; 22 pp.;
+- `pdfinfo`: Title is the paper title, Author "Curated by Paata Ivanisvili", Creator and Producer empty.
+
+**Hygiene.**
+- The diff touches neither the author line (l. 46), nor `pdfauthor` (l. 5), nor the acknowledgment.
+- The changed line contains no company or product name, no e-mail and no affiliation.
+
+**Status of all fixes.** Both auditors' required fixes for version 2 are now in place: my R1–R5, the other auditor's R1–R4, and
+the fix from the first confirmation round. The optional note on $c>2W$ at the end of the previous section still stands and is not
+required.
