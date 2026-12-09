@@ -539,3 +539,79 @@ clean. No required fix remains.
   - `beltrami_fft_grid.py 4 8` (285 s) and `beltrami_fft_grid.py 16 32` (200 s), the two documented commands, exit with
     0, and their combined output is identical to `code/beltrami_fft_grid_output.txt` except for the runtime lines.
 - This section names no company or product and contains no e-mail address.
+
+## Confirmation round (revision 2)
+
+- Revision 2, commit 95558b34. md5 checked at the start (2026-12-09 00:24 UTC) and at the end (00:35 UTC) of this
+  round: `main.tex` 836602fc78c3e1695147a091c2b596ce, `main.pdf` 1090230ae9642ebdea81ae84c86503bf, both as stated, and
+  the PDF has 14 pages. No later commit touches the paper directory.
+- Read: the section "Revision 2" of `REVISIONS.md`, `git diff cf5e1ae3 95558b34 -- main.tex` and the same diff for
+  `code/`. I did not read the second audit's report or `code_audit2/`; I used only the values that `REVISIONS.md` quotes.
+- All scratch work of this round is in a new uniquely named /tmp directory. The only file edited is this report, which
+  was committed unchanged (md5 4057b8f98a25edcc9fe8c7f61c1a4533) before this section was appended.
+
+### Verdict: PASS
+
+The rounded N = 32 entries agree with every grid from 2048² to 8192² and with the grid-dependence sentence. Nothing else
+in the paper changed, and the build and code reruns are clean.
+
+### (1) The rounded values
+
+- The new N = 32 entries of D(b) are −0.88, 0.96, −1.69 and 2.00 for b = 0.3, −0.3, 0.6 and −0.6. Each is the
+  two-decimal rounding of the 2048² value (−0.87961, 0.95929, −1.68793, 1.99801). Each is also the rounding of the
+  4096², 6144² and 8192² values from my runs in the first confirmation round:
+
+  | b | 4096² | 6144² | 8192² |
+  |---|---|---|---|
+  | 0.3 | −0.87661 | −0.87695 | −0.87694 |
+  | −0.3 | 0.96048 | 0.96068 | 0.96073 |
+  | 0.6 | −1.68809 | −1.68887 | −1.68769 |
+  | −0.6 | 2.00043 | 1.99989 | 2.00006 |
+
+  Every value from 2048² to 8192² lies at least 1.6·10⁻³ from a rounding boundary; the closest case is −0.87661
+  (b = 0.3, 4096²). So the two-decimal entries do not depend on the grid.
+- The entries are consistent with the grid-dependence sentence. The sentence states changes of up to 3·10⁻³ for N = 32,
+  so the third decimal is not reliable, and the new clause "so for N=32 the table gives D(b) to two decimals" draws
+  exactly this conclusion. The clause is true of the table: it refers only to D(b), and the first-order columns are
+  exact values and rightly keep three decimals. For N ≤ 16 the stated changes are below 6·10⁻⁴, so three decimals remain
+  appropriate there.
+- My rerun of the revised `beltrami_fft_grid.py` prints the same rounding for the 2048² and 4096² values: "2 decimals
+  -0.88 / -0.88", "+0.96 / +0.96", "-1.69 / -1.69" and "+2.00 / +2.00".
+- The only conclusion drawn from the table, that D(b) grows roughly like |b| log N, is unaffected.
+
+### (2) Nothing else changed
+
+- **`main.tex`.** The diff changes exactly two lines and keeps the line count:
+  - l. 522: the clause ", so for $N=32$ the table gives $D(b)$ to two decimals" is inserted after "by up to
+    $3\cdot10^{-3}$ for $N=32$";
+  - l. 530: the four N = 32 entries of D(b) change, and the first-order entries do not.
+
+  The old values no longer occur anywhere in `main.tex`, and "decimals" occurs only on l. 522. The author line (l. 44)
+  and the acknowledgment (l. 535) are unchanged.
+- **`code/`.** It still has the same ten files, and only two of them changed:
+  - `beltrami_fft_grid.py`: one docstring sentence, and the last printed column now rounds to three decimals for
+    N ≤ 16 and to two for N = 32. The computation is unchanged.
+  - `beltrami_fft_grid_output.txt`: the rounding column of the four N = 32 lines and the two runtime lines.
+- **Other files.** The remaining files changed by the commit are `REVISIONS.md`, `STATUS.md`, the second audit's files and
+  this report. None of them is part of the paper.
+
+### (3) Build, metadata, code
+
+- **Build.** Fresh build in a new uniquely named /tmp directory: four LaTeX passes (nonstopmode, halt-on-error, nice 10,
+  timeout 600), all exiting with 0. `main.log` has no errors, warnings, undefined references or citations, overfull or
+  underfull boxes, or rerun requests; the only pattern match is the `rerunfilecheck` banner. It reports "Output written
+  on main.pdf (14 pages, 447900 bytes)".
+- **Comparison with the committed PDF.** After neutralizing the two date strings and the /ID array, the fresh PDF is
+  byte-identical to the committed `main.pdf`, and the extracted texts are identical. The text shows the new clause and
+  the row "32 −0.88 −0.917 0.96 0.917 −1.69 −1.834 2.00 1.834".
+- **Metadata.** For both the fresh and the committed PDF: Title "The quasiconformal factorization of
+  Nazarov-Polterovich-Sodin is not uniformly bi-Lipschitz", Author "Curated by Paata Ivanisvili", Creator and Producer
+  empty, 14 pages.
+- **Writing rule.** `main.tex` has no at-sign, and the acknowledgment is still the only mention of software tools.
+- **Code reruns** (2 threads, nice 10, timeout 600, from a copy of `code/` in /tmp):
+  - `residue_formula.py` (6 s) and `exact_models.py` (2 s) are byte-identical to the committed outputs.
+    `pv_quadrature.py` (41 s) and `beltrami_fft.py` (79 s) are identical except for the runtime lines. All exit with 0.
+  - `beltrami_fft_grid.py 4 8` (184 s) and `beltrami_fft_grid.py 16 32` (200 s) exit with 0. Their combined output is
+    identical to the committed `code/beltrami_fft_grid_output.txt` except for the runtime lines, including the new
+    two-decimal column for N = 32.
+- This section names no company or product and contains no e-mail address.
