@@ -758,7 +758,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   also prove a.e. p.v. divergence under a stronger separation condition; F5 credit both in Theorem A's novelty clause.
   Revision 1 done (23:19 PT; 18 pp.; md5 c105cadb… / 686572e4…; all required fixes of both audits, merged where they overlap; deviations in
   REVISIONS.md: Ψ^K_j instead of F^K_j in §11 item 3 (F undefined for reflection letters); verification paragraph made more precise);
-  confirmations by both paper auditors launched.
+  confirmations: paper auditor 2 PASS (23:24 PT), paper auditor 1 running.
 - rademacher-exponent (N080) third pass launched (18:30 PT; constructor C = resumed constructor B, bc-51bfe3e7…): Problem DL (remove the
   log log ⇒ (DI₃)), multi-scale spreading steps to go below 3, or a rigorous lower bound κ* > 2; else the precise missing lemma.
   Done (18:59 PT; unaudited): DL NOT solved; κ* ∈ [2,3] unchanged. **Theorem C**: product sets Ω₁ × G (any event, any measurable G, random
