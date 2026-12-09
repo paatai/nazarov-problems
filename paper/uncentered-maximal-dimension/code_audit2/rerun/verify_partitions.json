@@ -1,0 +1,120 @@
+{
+ "enum_compare": {
+  "sets": 60,
+  "mismatches": 0
+ },
+ "partitions": [
+  {
+   "status": 0,
+   "pieces": 101,
+   "largest": [
+    24,
+    16,
+    11,
+    11,
+    10,
+    9
+   ],
+   "verified_exact": true,
+   "name": "disc_R23.4_N48",
+   "vol": 1708,
+   "sec": 15.26
+  },
+  {
+   "status": 0,
+   "pieces": 42,
+   "largest": [
+    9,
+    9,
+    9,
+    8,
+    2,
+    2
+   ],
+   "verified_exact": true,
+   "name": "sq20_hole_9_9",
+   "vol": 399,
+   "sec": 0.46
+  },
+  {
+   "status": 0,
+   "pieces": 34,
+   "largest": [
+    12,
+    6,
+    6,
+    6,
+    5,
+    3
+   ],
+   "verified_exact": true,
+   "name": "sq20_hole_5_9",
+   "vol": 399,
+   "sec": 0.32
+  },
+  {
+   "status": 0,
+   "pieces": 16,
+   "largest": [
+    8,
+    5,
+    5,
+    5,
+    4,
+    4
+   ],
+   "verified_exact": true,
+   "name": "sq16_two_holes",
+   "vol": 254,
+   "sec": 0.09
+  },
+  {
+   "status": 0,
+   "pieces": 205,
+   "largest": [
+    4,
+    3,
+    3,
+    2,
+    2,
+    2
+   ],
+   "verified_exact": true,
+   "name": "3d_ball_R4.6",
+   "vol": 432,
+   "sec": 0.12
+  },
+  {
+   "status": 0,
+   "pieces": 170,
+   "largest": [
+    4,
+    4,
+    4,
+    3,
+    2,
+    2
+   ],
+   "verified_exact": true,
+   "name": "3d_cube8_hole",
+   "vol": 511,
+   "sec": 0.12
+  },
+  {
+   "status": 0,
+   "pieces": 620,
+   "largest": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "verified_exact": true,
+   "name": "4d_cube6_hole",
+   "vol": 1295,
+   "sec": 0.49
+  }
+ ]
+}

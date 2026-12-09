@@ -1,0 +1,6 @@
+original: sets=453 groups={'2d_large': 10, '3d': 10, '2d_random_small': 300, '3d_random_small': 100, '2d24': 33} MILP runs=93 partitions=93 max|tau-1|=8.88e-15
+hostile fpl_adversarial.txt: records=115 partitions=115 no-partition=[] max|tau-1|=2.80e-14
+hostile fpl_deep.txt: records=13 partitions=12 no-partition=['3d_cube13_hole_center'] max|tau-1|=7.66e-12
+hostile trotter_test.txt: records=6 partitions=6 no-partition=[] max|tau-1|=9.98e-12
+hostile total (finished runs): 134 sets, 133 integer partitions
+verify_partitions (stored): disc_R23.4_N48:True, sq20_hole_9_9:True, sq20_hole_5_9:True, sq16_two_holes:True, 3d_ball_R4.6:True, 3d_cube8_hole:True, 4d_cube6_hole:True

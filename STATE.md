@@ -1383,6 +1383,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper v1 drafted (14:19 PT; 12 pp.; md5 e0cb2ad0… / 48462aef…; clean build; flagged: Trotter/Bennett–Sharpley content from the hostile's reading only;
   Bergh–Burenkov–Persson title unverified; Table 2 R_t at t = 1/2, 1/10 new (‡); MILP partitions floating-point (7 exact); copied hostile scripts edited only
   in import paths/docstrings). Source, STATUS, code committed (PDF held back; 5ee93ba5); paper audits launched.
+  Paper audit 2 (15:10 PT, bc-5f3c5850…): PASS WITH FIXES (R1–R14, wording); no mathematical error; constants, 7/7 exact partitions and LP spot checks
+  agree. Fixes: quote Trotter §4 verbatim; drop 'it is the motivation of' (Trotter states no inequality); qualify 'no quantitative bound as λ → 0'; credit
+  Ivanisvili–Zbarsky for the centred inequality near p = 1; safe wording for Füredi–Loeb and Lerner 2010 '§4'; FPL needed only for the voxel sets V_j; soften
+  four overstatements; hostile runs reused the original LP code; the 7 exact partitions were recomputed, not the stored ones. Awaiting audit 1.
 - cantor-sums-measure (N190 = P058-Q3, Leb(C_a + C_b) > 0 in the mysterious region; Pisot λ): note-writer + constructor A (bc-5528a556…): exact
   literature map of interval results beyond thickness, computer-assisted interval certification (recurrent-compact-set criterion) for explicit
   pairs/boxes such as (1/4, 1/3), numerics for (b).

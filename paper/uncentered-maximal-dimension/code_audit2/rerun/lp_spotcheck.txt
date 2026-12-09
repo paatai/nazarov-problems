@@ -1,0 +1,10 @@
+{"vol": 1022, "n_cubes": 1975, "excess": -1.6653345369377348e-15, "partition": true, "name": "sq32_two_holes_gap6", "sec": 3.6}
+{"vol": 1022, "n_cubes": 1975, "excess": -2.220446049250313e-16, "partition": true, "name": "sq32_two_holes_gap12", "sec": 4.6}
+{"vol": 2302, "n_cubes": 4503, "excess": 5.395683899678261e-14, "partition": true, "name": "sq48_two_holes_gap16", "sec": 27.1}
+{"area": 332, "n_squares": 625, "tau_lp": 331.99999999999704, "exact_partition_found": true, "name": "2d24:disc_R10.5", "rel_excess": -8.881784197001252e-15}
+{"vol": 376, "n_cubes": 516, "excess": 0.0, "partition": true, "name": "3d10:shell_4.6_2.2", "sec": 0.02}
+
+real	0m36.029s
+user	0m49.103s
+sys	0m0.260s
+DONE

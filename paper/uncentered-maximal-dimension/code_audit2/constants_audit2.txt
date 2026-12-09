@@ -1,0 +1,88 @@
+A. indicator bound
+  p=1.2 C=1.0: integral=6.000000000000  1+C^-p/(p-1)=6.000000000000
+  p=1.2 C=1.3: integral=4.649538769441  1+C^-p/(p-1)=4.649538769441
+  p=1.2 C=2.0: integral=3.176376408243  1+C^-p/(p-1)=3.176376408240
+  p=1.2 C=10.0: integral=1.315478672240  1+C^-p/(p-1)=1.315478672240
+  p=1.5 C=1.0: integral=3.000000000000  1+C^-p/(p-1)=3.000000000000
+  p=1.5 C=1.3: integral=2.349320029703  1+C^-p/(p-1)=2.349320029703
+  p=1.5 C=2.0: integral=1.707106781187  1+C^-p/(p-1)=1.707106781187
+  p=1.5 C=10.0: integral=1.063245553203  1+C^-p/(p-1)=1.063245553203
+  p=2 C=1.0: integral=2.000000000000  1+C^-p/(p-1)=2.000000000000
+  p=2 C=1.3: integral=1.591715976331  1+C^-p/(p-1)=1.591715976331
+  p=2 C=2.0: integral=1.250000000000  1+C^-p/(p-1)=1.250000000000
+  p=2 C=10.0: integral=1.010000000000  1+C^-p/(p-1)=1.010000000000
+  p=4 C=1.0: integral=1.333333333333  1+C^-p/(p-1)=1.333333333333
+  p=4 C=1.3: integral=1.116709265549  1+C^-p/(p-1)=1.116709265549
+  p=4 C=2.0: integral=1.020833333333  1+C^-p/(p-1)=1.020833333333
+  p=4 C=10.0: integral=1.000033333333  1+C^-p/(p-1)=1.000033333333
+B. rho(g) = sup_s ||m_s g||_p^p / ||g||_p^p
+  p=1.5: max_s formula=1.80000000 at s=1.000000; (p+3)/(p+1)=1.80000000; brute force (s in .5,.9,1,1.1,2)=1.79933
+  p=2.0: max_s formula=1.66666666 at s=1.000000; (p+3)/(p+1)=1.66666667; brute force (s in .5,.9,1,1.1,2)=1.66600
+  p=4.0: max_s formula=1.39999999 at s=1.000000; (p+3)/(p+1)=1.40000000; brute force (s in .5,.9,1,1.1,2)=1.39933
+  rho(Gaussian), p=2: 1.6938
+  rho(exp(-|y|)), p=2: 1.6427
+C. kappa_n(lambda) = max_{lambda<=v<=1+lambda} v^{n-2}(n-(n-2)(v-lambda)^2)/2
+  n=3: kappa(0.01,0.1,0.3) = 1.0100, 1.1016, 1.3140;  (1.1)^n=1.331
+  n=5: kappa(0.01,0.1,0.3) = 1.0303, 1.3345, 2.2396;  (1.1)^n=1.611
+  n=10: kappa(0.01,0.1,0.3) = 1.0829, 2.1512, 8.3674;  (1.1)^n=2.594
+  n=3..200, lambda in [0,1/6]: max(1+(n-2)lam - kappa) = 0.000e+00 (<=0 ok); max(kappa - e^((n-2)(lam+lam^2))) = 0.000e+00 (<=0 ok)
+  n=3..200, lambda in [0,1/(2n)]: max violation of 0 <= kappa-1-(n-2)lam <= 2n^2lam^2 : 0.000e+00 (<=0 ok)
+  n=3: (kappa-1-(n-2)lam)/lam^2 at lam=1e-3: 0.1666; predicted (n-2)(n^2-3n+1)/(2n) = 0.1667; maximizer (v-1)/lam = 0.6667 vs (n-1)/n = 0.6667
+  n=5: (kappa-1-(n-2)lam)/lam^2 at lam=1e-3: 3.3015; predicted (n-2)(n^2-3n+1)/(2n) = 3.3000; maximizer (v-1)/lam = 0.8000 vs (n-1)/n = 0.8000
+  n=10: (kappa-1-(n-2)lam)/lam^2 at lam=1e-3: 28.4588; predicted (n-2)(n^2-3n+1)/(2n) = 28.4000; maximizer (v-1)/lam = 0.9000 vs (n-1)/n = 0.9000
+  n=30: (kappa-1-(n-2)lam)/lam^2 at lam=1e-3: 381.7759; predicted (n-2)(n^2-3n+1)/(2n) = 378.4667; maximizer (v-1)/lam = 0.9667 vs (n-1)/n = 0.9667
+  n/2 (2/3)^(n-2) for n=3..8: 1.000, 0.889, 0.741, 0.593, 0.461, 0.351
+D. thresholds: 2(1-1/p)^(1/(np)) - 1 vs 1 - (2/(np)) log(p/(p-1))
+  p=1.5 n=10: exact=0.85875398 first-order=0.85351836 diff*n^2=0.5236
+  p=1.5 n=100: exact=0.98540535 first-order=0.98535184 diff*n^2=0.5351
+  p=1.5 n=1000: exact=0.99853572 first-order=0.99853518 diff*n^2=0.5363
+  p=2 n=10: exact=0.93187266 first-order=0.93068528 diff*n^2=0.1187
+  p=2 n=100: exact=0.99308053 first-order=0.99306853 diff*n^2=0.1200
+  p=2 n=1000: exact=0.99930697 first-order=0.99930685 diff*n^2=0.1201
+  p=4 n=10: exact=0.98566750 first-order=0.98561590 diff*n^2=0.0052
+  p=4 n=100: exact=0.99856211 first-order=0.99856159 diff*n^2=0.0052
+  p=4 n=1000: exact=0.99985616 first-order=0.99985616 diff*n^2=0.0052
+  IJN threshold, p=1.5 n=2 B=5^n: lambda*=0.9493451588; 1 - 2/(np(p-1)B) = 0.9466666667
+  IJN threshold, p=1.5 n=10 B=5^n: lambda*=0.9999999727; 1 - 2/(np(p-1)B) = 0.9999999727
+  IJN threshold, p=2 n=2 B=5^n: lambda*=0.9804854715; 1 - 2/(np(p-1)B) = 0.9800000000
+  IJN threshold, p=2 n=10 B=5^n: lambda*=0.9999999898; 1 - 2/(np(p-1)B) = 0.9999999898
+  IJN threshold, p=4 n=2 B=5^n: lambda*=0.9966914330; 1 - 2/(np(p-1)B) = 0.9966666667
+  IJN threshold, p=4 n=10 B=5^n: lambda*=0.9999999983; 1 - 2/(np(p-1)B) = 0.9999999983
+E. slab fraction P(|Z| < sqrt(2/(n+2))), Z = first coordinate of a uniform point of the unit n-ball
+  min over n<=200: 0.816497 at n=1; n=1: 0.816497; n=200: 0.842186; limit 2Phi(sqrt2)-1=0.842701
+  E Z^2 * (n+2) check n=7: 1.000000000000
+F. ball indicator: R_t = sup{a+r : |B(a e1, r) cap B| > t |B(a e1, r)|}
+  n=1: R_1/2=3.0000 (paper 3.0), R_1/10=19.0000 (paper 19.0)
+  n=5: R_1/2=1.5724 (paper 1.5724), R_1/10=2.4954 (paper 2.4954)
+  n=20: R_1/2=1.4504 (paper 1.4504), R_1/10=1.7274 (paper 1.7274)
+  n=80: R_1/2=1.4231 (paper 1.4231), R_1/10=1.5387 (paper 1.5387)
+  n=320: R_1/2=1.4164 (paper 1.4164), R_1/10=1.4702 (paper 1.4702)
+  n=1: R_p(1_B) at p=1.5,2,4 = 5.01, 3, 1.668  (paper (5.001, 3.0, 1.671))
+  n=5: R_p(1_B) at p=1.5,2,4 = 24.64, 10.99, 4.291  (paper (24.5, 10.95, 4.23))
+  n=20: R_p(1_B) at p=1.5,2,4 = 2.295e+04, 4484, 556.5  (paper (22900.0, 4470.0, 554))
+  n=80: R_p(1_B) at p=1.5,2,4 = 4.495e+16, 4.378e+14, 1.346e+12  (paper (4.5e+16, 440000000000000.0, 1300000000000.0))
+G. slab: R_t = sup{c+r : P(|c + r V| <= 1/2) > t}, lim R_p = 2 int_0^1 p t^(p-1) R_t dt
+  sanity n=1 (intervals), p=2: 3.0000 (exact 3)
+  n=10: R_p/sqrt(n+2) at p=1.5,2,4 = 2.2135, 1.4064, 0.8353  (paper (2.2115, 1.4063, 0.8377))
+  n=100: R_p/sqrt(n+2) at p=1.5,2,4 = 2.2264, 1.4056, 0.8204  (paper (2.2242, 1.4054, 0.8226))
+  n=800: R_p/sqrt(n+2) at p=1.5,2,4 = 2.2290, 1.4061, 0.8190  (paper (2.2264, 1.4059, 0.8211))
+  n=2: R_2(slab, discs) = 2.9832 (paper 2.98 < 3)
+  C(1.5) = 2.2278 (paper 2.2278)
+  C(2.0) = 1.4065 (paper 1.4065)
+  C(4.0) = 0.8186 (paper 0.8186)
+H. cross-polytope: rho* = 1 / min_g E|X - g U|, X ~ Exp(1), U ~ U[0,1]
+  min at gamma=1.091579, value=0.76295101, threshold rho*=1.310700 (paper 1.3107)
+I. companion near-extremizers E_{m,K} on the line: exact |{M 1_E > t}| via one-sided rising sun
+  sanity: single interval, p=2: ratio=3.00000 (exact (p+1)/(p-1)=3)
+  m=2 K=10 p=1.5: ratio=4.00741; companion bounds [3.57301, 5.10364]; p/(p-1)=3.0000, (p+1)/(p-1)=5.0000
+  m=2 K=10 p=2.0: ratio=2.40491; companion bounds [2.08208, 2.93734]; p/(p-1)=2.0000, (p+1)/(p-1)=3.0000
+  m=2 K=10 p=4.0: ratio=1.51956; companion bounds [1.33352, 1.78108]; p/(p-1)=1.3333, (p+1)/(p-1)=1.6667
+  m=3 K=14 p=1.5: ratio=3.93583; companion bounds [3.62281, 4.85364]; p/(p-1)=3.0000, (p+1)/(p-1)=5.0000
+  m=3 K=14 p=2.0: ratio=2.33665; companion bounds [2.09697, 2.77067]; p/(p-1)=2.0000, (p+1)/(p-1)=3.0000
+  m=3 K=14 p=4.0: ratio=1.47987; companion bounds [1.33364, 1.66997]; p/(p-1)=1.3333, (p+1)/(p-1)=1.6667
+  m=4 K=16 p=1.5: ratio=3.96747; companion bounds [3.73576, 4.83334]; p/(p-1)=3.0000, (p+1)/(p-1)=5.0000
+  m=4 K=16 p=2.0: ratio=2.32151; companion bounds [2.13534, 2.73803]; p/(p-1)=2.0000, (p+1)/(p-1)=3.0000
+  m=4 K=16 p=4.0: ratio=1.45432; companion bounds [1.33416, 1.60644]; p/(p-1)=1.3333, (p+1)/(p-1)=1.6667
+  m=6 K=18 p=1.5: ratio=4.08521; companion bounds [3.94473, 4.92983]; p/(p-1)=3.0000, (p+1)/(p-1)=5.0000
+  m=6 K=18 p=2.0: ratio=2.34578; companion bounds [2.22313, 2.78655]; p/(p-1)=2.0000, (p+1)/(p-1)=3.0000
+  m=6 K=18 p=4.0: ratio=1.42515; companion bounds [1.33704, 1.54475]; p/(p-1)=1.3333, (p+1)/(p-1)=1.6667

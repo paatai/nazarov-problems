@@ -1,0 +1,20 @@
+R1: old occurs 1x, new occurs 0x in main.tex
+R2a: old occurs 1x, new occurs 0x in main.tex
+R2b: old occurs 1x, new occurs 0x in main.tex
+R3: old occurs 1x, new occurs 0x in main.tex
+R4: old occurs 1x, new occurs 0x in main.tex
+R5: old occurs 1x, new occurs 0x in main.tex
+R6: old occurs 1x, new occurs 0x in main.tex
+R7a: old occurs 1x, new occurs 0x in main.tex
+R7b: old occurs 1x, new occurs 0x in main.tex
+R7c: old occurs 1x, new occurs 0x in main.tex
+R7d: old occurs 1x, new occurs 0x in main.tex
+R8: old occurs 1x, new occurs 0x in main.tex
+R9: old occurs 1x, new occurs 0x in main.tex
+R10: old occurs 1x, new occurs 0x in main.tex
+R11: old occurs 1x, new occurs 0x in main.tex
+R12: old occurs 1x, new occurs 0x in main.tex
+R13: old occurs 1x, new occurs 0x in main.tex
+R14: old occurs 1x, new occurs 0x in main.tex
+all old strings unique and new strings absent: True
+scratch build with all fixes: exit 0; Output written on main.pdf (12 pages, 473800 bytes).; warnings: none
