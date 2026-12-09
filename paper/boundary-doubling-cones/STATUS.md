@@ -1,5 +1,173 @@
 # Status — paper/boundary-doubling-cones
 
+# Version 3 (written 2026-12-09 from 21:01 UTC; awaiting paper audits)
+
+- Paper: `main.tex` / `main.pdf`, **version 3, 35 pp.** (version 2: 22 pp.), same title "The boundary doubling index at
+  conical points of Lipschitz domains".
+  - `main.tex` md5 **fe31f3e69612028c5349f563ff288290**, `main.pdf` md5 **14866729d981a63339559e433531c35d**.
+  - Author line unchanged, `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`; pdfinfo: Author "Curated by Paata
+    Ivanisvili", Title the paper title, Creator and Producer empty. Acknowledgment unchanged ("This work was done with
+    Grok Bot and Cursor agents."). No company names, e-mails or affiliations.
+  - Build: scratch directory `/tmp/bdc_v3_build`, four passes of `timeout 600 nice -n 10 pdflatex -interaction=nonstopmode
+    main.tex`, each with exit status 0. Final log: no undefined references or citations, no errors, no LaTeX warnings, one
+    overfull hbox of 2.48pt (proof of Proposition P, `main.tex` l. 1291–1292), none over 5pt, and one underfull vbox
+    while the output routine builds p. 6 (page-break glue before §1.5; the page looks normal). Only `main.pdf` was copied
+    back.
+  - No git writes were made (instruction of the task).
+- Answer to N099: unchanged in scope (PARTIAL), with a new partial answer to Problem 3 (`prob:ML2`): S(h) < ∞ for the
+  log-spiral cones of Proposition D when |β| < (1 + ((min ψ)₊)²)^{1/2}, for every ψ ∈ C² and every Lipschitz constant
+  (Corollary U.1), and beyond this in the cases of Corollaries 10.22 and 10.23. Large twist reduces to Lemma M (§11);
+  log-periodic vertices (invariance under one similarity) are open.
+
+## V3 sources (all in `targets/boundary-doubling-lipschitz/`)
+
+| File | md5 | Use |
+|---|---|---|
+| `AUDIT.md` | 41a8470c56a74efdeff01ec9a301f1cf | "Third pass" and "Coordinator's verdict, third pass (2026-12-09 13:01 PT)": VERIFIED (hostile + blind) for Theorems S, X, D, U, Cor. U.1, Theorem U′ with Props. 4.6–4.7 and Cor. 4.8, Cor. 4.9 (computer-assisted), Prop. P; first- and second-pass verdicts (l. 38–48, 82–90) for §1.6 |
+| `constructor_C.md` | f0b7f92601ec40f70af9422ca5b3f128 | statements and proofs of §10 |
+| `code_C/certify_gauge.py` | 2ccd5fc3959c17cabc6b5cf900c42e19 | base of `code/certify_gauge.py` |
+| `code_C/output_certify.txt` | c7dc9abc6942cf1a53c050ecb9919ea1 | compared with the rerun |
+| `code_C/gauge_sector.py` | f28459fcf90a54e49e4f19936d3c3880 | copied unchanged |
+| `code_C/spiral_pencil_fem.py` | 2129c149961d042442c4a5c6e42e2861 | copied unchanged |
+| `code_C/output_pencil.txt` | b77745f803b62edfdf32ca49a9f2f9b3 | compared with the rerun |
+| `code_C/output_gauge.txt` | 8e51b4245e49267df4a7b65f86ebe3af | compared with the rerun (see below) |
+| `audit_hostile_C.md` | ac24db3b7e68c3b2509775f30d01816e | fixes m1–m9 (table below) |
+| `code_hostile_C/independent_certificate_check.py` | 136b61f1c6d6b610f4ba223e7c63a9ea | base of `code/independent_certificate_check.py` |
+| `code_hostile_C/independent_certificate_check.out` | 1a40088f94499fd3514ebd5705c86670 | compared with the rerun |
+| `code_hostile_C/rerun_certify.out` | 646b7fd96996d15b583d24b7fcee32d1 | the auditor's rerun of the constructor's script |
+| `blind_reconstruction_C.md` | f2d7c6baf671b1a9a2738677afd6dac7 | adoptions below |
+| `blind_statements_C.md` | 6ef7afaa559de8b6b977cea8bcbccc48 | items R1–R6 given to the blind reconstruction |
+| `NOTE.md` | 3073d98b8d5d3cfa7cc48e959f5707c6 | context |
+
+## V3 changes
+
+- New **§10 "Logarithmic-spiral vertices"** (pp. 22–33): §10.1 spiral coordinates and the cylinder equation; §10.2 the
+  quadratic pencil and Theorem S; §10.3 Theorem X, Lemma 10.11, Theorem Y; §10.4 unique continuation (Lemmas 10.13–10.17,
+  Theorem U, proof of Corollary U.1, Remark 10.18); §10.5 the gauge form (Lemma 10.19, Theorem U′, Propositions 10.20–10.21,
+  Corollaries 10.22–10.23 with the certificate, Remarks 10.25–10.26); §10.6 exact modes (Lemma 10.27, Proposition P,
+  Remark 10.28).
+- Abstract: one sentence on the log-spiral result added; the sentence "The key estimate is a bound, uniform up to the
+  vertex, for the one-sided Euler defect …" removed (the next sentence still names the criterion).
+- §1.1: one sentence on Section 10. §1.3: the sentence after Proposition D now points forward; new paragraph "Log-spiral
+  vertices" (Theorems S, X, Y, U), **Corollary U.1** (stated on p. 5, proved in §10.4), and a paragraph on Theorem U′,
+  Corollaries 10.22–10.23, Proposition 10.20, Proposition P and Remark 10.28.
+- §1.4: new method paragraph (Agmon–Nirenberg [AN], Kondrat'ev [Ko], [KMR], Lax [La], Keldysh [Ke] via [Ma]; spiral-specific
+  inputs: Lemma 10.1, Theorem S, the angle condition entering only through Lemma 10.17); credit paragraph extended:
+  statements of Theorems S, Y, U, U′, Corollaries U.1, 10.22, 10.23, Propositions 10.20, 10.21, P new as far as we can
+  tell, methods known in substance, Theorem X known in substance [AN, Ko]. No "Mellin–Floquet reduction" novelty claim.
+- §1.5 Scope: large twist (Lemma M) and log-periodic vertices stated as open. **New §1.6 "Verification"** (three passes;
+  see flagged item 5); Organization is now §1.7.
+- §11 (was §10): Remark 11.1 on C¹ boundaries (new; flagged item 3); Problem 3 retitled "self-similar vertices; answered
+  for moderate twist by Corollary U.1", the formal-computation paragraph replaced by the reduction to **Lemma M** and the
+  statement that log-periodic vertices are open; Remark 11.2 (was 10.1) ends with the comparison with Corollary U.1; the
+  constraints paragraph adds the log-spiral constraints (infinite-order vanishing, no gauge with θ_g < π/4).
+- Bibliography: added [AN], [GGK], [Ke], [KMR], [Ko], [La], [Ma], [RS], [Si], [Ti]. DOIs of [AN], [La], [KMR], [Ma], [Si],
+  [GGK] checked on Crossref (2026-12-09); [Ko], [Ke], [RS], [Ti] have no DOI.
+- §§1–9 keep their v2 numbering; the open problems moved from §10 to §11 (Remark 10.1 → 11.2; Problems 1–4 unchanged).
+
+## V3 numbering map (`constructor_C.md` → paper)
+
+| Constructor | Paper |
+|---|---|
+| Lemma 1.1 (spiral coordinates) | Lemma 10.1 (`lem:spiralcoord`) |
+| — (spiral invariance, m_X, ∂Σ ∈ C²) | Lemma 10.2 (`lem:spiralcone`), new packaging of constructor §1 facts |
+| Lemma 1.2 (weak formulation, bounds) | Lemma 10.3 (`lem:weak`), (10.4)–(10.5) |
+| Lemma 2.1 (Fredholm) | Lemma 10.8 (`lem:fredholm`) |
+| Theorem S | Theorem S (`thm:S`); Remark 10.9 |
+| Lemma 3.1 (Laplace transform) | Lemma 10.10 (`lem:laplace`) |
+| Theorem X | Theorem X (`thm:X`) |
+| Lemma 3.2 (trigonometric polynomials) | Lemma 10.11 (`lem:trig`), **new proof** (flagged item 1) |
+| **Theorem D** (dichotomy) | **Theorem Y** (`thm:Y`), renamed because Proposition D exists; limit (10.12) |
+| Lemmas 4.1–4.4 | Lemmas 10.13–10.16 (`lem:schatten`, `lem:linearize`, `lem:order`, `lem:quotient`) |
+| — (Phragmén–Lindelöf step inside the proof of Theorem U) | Lemma 10.17 (`lem:PL`), after the blind reconstruction |
+| Theorem U | Theorem U (`thm:U`); Remark 10.18 |
+| Corollary U.1 | Corollary U.1 (`cor:U1`), stated in §1.3 |
+| Lemma 4.5 (gauge) | Lemma 10.19 (`lem:gauge`) |
+| Theorem U′ | Theorem U′ (`thm:Uprime`) |
+| Proposition 4.6 | Proposition 10.20 (`prop:orbits`) |
+| Proposition 4.7 | Proposition 10.21 (`prop:strict`) |
+| Corollary 4.8 | Corollary 10.22 (`cor:beyond`) |
+| Corollary 4.9 | Corollary 10.23 (`cor:explicit`), chart formula (10.24); Remark 10.25 (certificate runs) |
+| §4 numerics (gauge thresholds) | Remark 10.26 (`rem:gaugenum`) |
+| Lemma 5.1 | Lemma 10.27 (`lem:regular`) |
+| Proposition P | Proposition P (`prop:P`) |
+| §6 numerics | Remark 10.28 (`rem:modesnum`) |
+| §8(a) (C¹ models) | Remark 11.1 (`rem:C1`), proved part only |
+| §8(b) (rotating C¹ spirals) | last sentences of Remark 11.1, labelled heuristic |
+| §9 (credit) | §1.4 |
+
+## V3 hostile fixes (`audit_hostile_C.md`)
+
+| Fix | Where | Status |
+|---|---|---|
+| m1: restatement of Theorem X omits σ > 0 | Theorem X and §1.3 | applied: σ > 0 with σ ∉ Re 𝔖 |
+| m2: Π is not a finite trigonometric sum | Theorem Y(i), (10.12), §1.3 | applied: Π = (2+2a)log 2 + log(G(s+log 2)/G(s)), the logarithm of a ratio of two positive trigonometric polynomials (also the blind's formulation) |
+| m3: tiling argument incomplete | Corollary 10.23, step (a); `code/certify_gauge.py` | applied: oriented-boundary (edge) check and degree argument in the text; exact edge check added to the script (`tiling_check`, 144/144 edges) |
+| m4(i): ±10⁻¹⁰ gradient padding not compared with the float error | step (c); script | applied: exact rational recomputation of the gradients in the script (`exact_gradient_error`, max 1.12·10⁻¹⁵) |
+| m4(ii): library log and cos not correctly rounded | step (b) | applied: errors below 10⁻¹⁵, far below the margin 1.3·10⁻² |
+| m4(iii): right endpoint 1.15 rounds down | step (d); script | applied: `np.nextafter(1.15, 2.0)` in the script, and the text notes the relative outward rounding |
+| m5: regularity citation skips H² | Lemma 10.27 | applied: [GT, Thm 8.12] for H², then [GT, Thm 9.15] with uniqueness by [GT, Lemma 9.17] at p = 2 |
+| m6: P3 angle 50.8° vs 52.2° | Remarks 10.26, 10.28 | applied: the paper quotes only the n = 64 pencil value |arg μ| ≈ 52° and attributes gauge thresholds to `gauge_sector.py` |
+| m7: Γ = 9 valid but loose | Lemma 10.15 | not adopted (optional; 9 is valid) |
+| m8: Agmon–Nirenberg precedent | §1.4, bibliography | applied: [AN], [La], [Ko], [KMR], [Ke] via [Ma]; Mellin–Floquet novelty claim not made; Theorem X "known in substance" |
+| m9: §8(a) rests on the hostile-only Cor. F.2 | Remark 11.1 | applied: Corollary 9.5 (`cor:iterE`) with η̄ = 4e(4t), and Theorem E(b),(c) at each scale |
+
+## V3 adoptions from `blind_reconstruction_C.md`
+
+- Phragmén–Lindelöf applied to a matrix element of the resolvent, isolated as Lemma 10.17; the angle condition enters only
+  there (blind R3: "angle condition = order 2 < π/(2θ₀)").
+- The dichotomy limit as the logarithm of a ratio of positive trigonometric polynomials (blind R2; hostile m2).
+- Proposition P at ν = 0: the hypothesis Re φ ≢ 0 (blind R6, "ν = 0 caveat"); the proof uses A + Re C = ‖Re φ‖²/(1+a).
+- Remark 10.25 quotes the blind's double-precision value tan θ_g ≈ 0.968 on [1, 1.15] as evidence only (blind R5).
+
+## V3 code (`code/`)
+
+| File | md5 | Notes |
+|---|---|---|
+| `certify_gauge.py` | 7d7180cf5e72cea9c463f61ef7b748e8 | constructor's script (md5 2ccd5fc3…) plus the m3/m4 checks; single-thread defaults |
+| `certify_gauge_output.txt` | f9911a89c9fdab449ff392503407e0e3 | rerun 2026-12-09, 1 core, nice 10, 157 s: τ ≤ 0.9035, 0.9377, 0.9717, 0.9972 on [0.99,1.04], [1.04,1.08], [1.08,1.12], [1.12,1.15] (OK); [1.15,1.17] FAIL (1.0141); tiling True (144/144); gradient error ≤ 1.12·10⁻¹⁵; same bounds as `code_C/output_certify.txt` |
+| `independent_certificate_check.py` | e2f2cbbe8e0960c5e736269cdf99990c | hostile script (md5 136b61f1…); only change: modules imported from the script's own directory; docstring gives the run line |
+| `independent_certificate_check_output.txt` | d21705017a44b9cd501ec5a7bc9bb1bd | rerun, 1 core, 139 s: 0.8903, 0.9235, 0.9565, 0.9811; identical to the hostile `.out` except one blank line |
+| `spiral_pencil_fem.py` | 2129c149961d042442c4a5c6e42e2861 | unchanged |
+| `spiral_pencil_fem_output.txt` | af79d696972ae09f7ec707c20b4bc3eb | rerun, 1 core, 10 s; equal to `code_C/output_pencil.txt` except entries at rounding level (all differing entries of columns 6, 7, 10 are below 2.8·10⁻¹¹ in absolute value), signs of zero, and three last-digit differences in column 8; all eigenvalues agree to the printed digits |
+| `gauge_sector.py` | f28459fcf90a54e49e4f19936d3c3880 | unchanged |
+| `gauge_sector_output.txt` | d746b91ca1d81233ad8f87f06e2e91ca | rerun, 1 core, nice 10, 690 s; identical to `code_C/output_gauge.txt` except the order of one conjugate pair in line 24; thresholds β ∈ [1.1804, 1.1848] (ψ = 0.3 + 0.5 cos 2x) and [1.4900, 1.4966] (ψ = 1 + 0.3 cos 2x), quoted as ≈ 1.18 and ≈ 1.49 in Remark 10.26 (numerical only) |
+| `constants_check*.py`, `*_output.txt` | unchanged from v1/v2 | see below |
+
+## V3 flagged items
+
+1. **Lemma 10.11 has a new proof.** The constructor's Lemma 3.2 argument ("a positive almost periodic function has a
+   positive infimum") is false as stated (2 − cos s − cos(√2 s + 1) is positive with infimum 0). The paper proves
+   c_Q ≥ g₀ Σ‖q_k‖² from the Gram matrix of e^{iν_k u} on (0,1). Written for this paper; not covered by the three passes.
+2. Lemma 10.17 (Phragmén–Lindelöf for the resolvent) is a repackaging, after the blind reconstruction, of a step that both
+   checks contain; its formulation was written for this paper.
+3. Remark 11.1 (C¹ boundaries): the proved part is the pointwise bound at 0 via Corollary 9.5 / Theorem E (hostile m9).
+   S(h) < ∞ in that setting (via Theorem G) is stated as expected, not proved; rotating C¹ tilts and the limit 5 log 2
+   are labelled heuristic.
+4. Constructor's Theorem D is the paper's **Theorem Y** (name clash with Proposition D).
+5. §1.6 Verification is new. Its account of passes 1–2 follows `AUDIT.md` and the v2 records: Proposition D and
+   Lemma 4.6 are hostile-only plus the paper audits of v1; in pass 2 the blind reconstruction covered Theorem F only, so
+   Corollary F.1 and Theorem G with G.2–G.4 are described as checked by the adversarial audit. Paper audits should
+   confirm this wording.
+6. Book citations by theorem number were taken from the constructor, hostile and blind write-ups and not checked against
+   the books: [RS, Thm VI.14], [Ti, §§5.61, 8.22–8.24], [GT, Thm 8.12, Thm 9.15, Lemma 9.17], [Si, Chs. 1 and 9],
+   [GGK, Ch. IX]. [Ke] page range 11–14 and [Ko] pages from the sources, not checked against the journals.
+7. Proposition P: the existence of an eigenvalue with ν ≠ 0, c ≠ 0, ν log 2 ∉ πZ (non-monotone doubling index) is
+   numerical only (Remark 10.28); the paper says so.
+8. Corollary 10.23 is computer-assisted (interval arithmetic in double precision with outward rounding, exact rational
+   tiling and gradient checks); `certify_gauge.py` differs from the constructor's script (md5s above).
+9. Proposition D itself remains hostile-only plus the two v1 paper audits (unchanged from v1).
+10. The abstract is longer (one sentence added, one removed).
+
+## V3 md5s
+
+- `main.tex` fe31f3e69612028c5349f563ff288290; `main.pdf` 14866729d981a63339559e433531c35d (35 pp.).
+- `code/`: as in the table above; `constants_check.py` 35e6280ae780de647a356df71af5eafc, `constants_check_output.txt`
+  7f9aff7989f2554a7d965c3684b2569b, `constants_check_v2.py` 35b529fd5a655fafd859c8babcaa4f50,
+  `constants_check_v2_output.txt` 6ecc950a8234b7c62d496f73fbb2f0b4.
+
+# Earlier records (versions 1 and 2; version 2 FINAL, 22 pp.)
+
 - Target: boundary-doubling-lipschitz (P132-Q1; problem N099).
   - The source is A. Logunov, E. Malinnikova, N. Nadirashvili and F. Nazarov, *The sharp upper bound for the area of the
     nodal sets of Dirichlet Laplace eigenfunctions*, Geom. Funct. Anal. 31 (2021), no. 5, 1219–1244

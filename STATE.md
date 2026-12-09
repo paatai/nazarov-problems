@@ -1316,6 +1316,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   on the order-≤ 2 resolvent); minor: R2(i) limit is a log-ratio of trigonometric polynomials; R6 at ν = 0 needs Re φ ≢ 0. **VERIFIED → N099 third pass**
   (13:01 PT; AUDIT.md verdict; Problem 3 positive for moderately twisted log-spiral cones); N099 stays PARTIAL (stronger); YAML, sheet item (6), NOTE,
   README updated; paper v3 writer launched.
+  Paper v3 drafted (13:45 PT; 35 pp.; md5 fe31f3e6… / 14866729…; clean build; flagged: Lemma 10.11 (trigonometric windows) has a NEW proof — the
+  constructor's 'positive almost periodic ⟹ positive infimum' is false (2 − cos s − cos(√2 s + 1)); the paper uses the Gram matrix of e^(iν_k u) on (0,1);
+  not covered by the three passes; Lemma 10.17 repackaged; Theorem D renamed Theorem Y; book theorem numbers unchecked; Prop. D hostile-only + v1 paper
+  audits; Prop. P non-monotone example numerical). Source, STATUS, code committed (PDF held back); paper audits v3 launched.
 - heat-smoothing-real (N213, Mendel–Naor heat smoothing, real case): note-writer + constructor A (bc-54243146…): large-time regime via
   hypercontractivity, special classes (symmetric, few coordinates, d ≥ n − O(1)), numerics.
   Constructor A done (11:20 PT; unaudited): constant-one form NOT proved. [proved] Thm 0.3: (W) ⟹ (C2) via sectoriality (Cauchy contour; C_p, κ_p

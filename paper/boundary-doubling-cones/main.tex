@@ -40,6 +40,10 @@
 \newcommand{\Hp}{\mathbb{H}}
 \newcommand{\esssup}{\operatorname*{ess\,sup}}
 \newcommand{\cF}{\mathcal{F}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\fS}{\mathfrak{S}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
 
 \begin{document}
 
@@ -49,7 +53,7 @@
 \keywords{Doubling index, frequency function, harmonic functions, Lipschitz domains, conical points, boundary unique continuation}
 
 \begin{abstract}
-Logunov, Malinnikova, Nadirashvili and Nazarov proved that the doubling index of a harmonic function vanishing on a Lipschitz portion of the boundary with small Lipschitz constant grows at most like a negative power of the radius, and remarked that they did not know whether it stays bounded for Lipschitz domains, as it does for $C^{1,\mathrm{Dini}}$ domains. We do not answer this question; for general Lipschitz domains in dimension $d\ge3$ it remains open, even for $C^1$ domains. We prove that the boundary doubling index is bounded when the domain coincides, near the boundary portion, with a Lipschitz graph cone whose lateral boundary is Dini-flat at scales comparable to the distance to the spine of the cone; this holds in every dimension and for every Lipschitz constant. Examples are the circular cones of every aperture, their complements, and their products with Euclidean spaces. We then prove a conical almost monotonicity inequality: if, near a boundary point, the domain is the image of a Lipschitz graph cone with Lipschitz constant $L$ under a map $\Theta$ with $\Lip(\Theta-\mathrm{id})\le\beta\le1/(68(1+L^2))$, then the doubling indices at that point at the radii $\rho$ and $2\rho$ satisfy $N(\rho)\le(1+34(1+L^2)\beta)N(2\rho)$, with constants independent of the dimension. The key estimate is a bound, uniform up to the vertex, for the one-sided Euler defect $F-y'\cdot\nabla F$ of the perturbed cone. Iterating the one-sided Euler defect criterion behind this inequality, we show that the doubling index is bounded for stratified domains that are Dini-close in this sense, at every point of every stratum, to domains that are star-shaped with respect to nearby interior points; examples are twisting cones, $C^{1,\mathrm{Dini}}$ perturbations of polyhedral cones in every dimension, and cones in $\R^3$ over curvilinear polygons. We also record that the answer is positive in the plane for every Lipschitz constant, by the standard conformal method; give an alternative proof of the polyhedral case, which is known in substance from work of Cai and Zhuge; give explicit growth bounds in terms of the flatness of the boundary; and show that for logarithmic-spiral cones in $\R^3$ the question reduces to the vertex.
+Logunov, Malinnikova, Nadirashvili and Nazarov proved that the doubling index of a harmonic function vanishing on a Lipschitz portion of the boundary with small Lipschitz constant grows at most like a negative power of the radius, and remarked that they did not know whether it stays bounded for Lipschitz domains, as it does for $C^{1,\mathrm{Dini}}$ domains. We do not answer this question; for general Lipschitz domains in dimension $d\ge3$ it remains open, even for $C^1$ domains. We prove that the boundary doubling index is bounded when the domain coincides, near the boundary portion, with a Lipschitz graph cone whose lateral boundary is Dini-flat at scales comparable to the distance to the spine of the cone; this holds in every dimension and for every Lipschitz constant. Examples are the circular cones of every aperture, their complements, and their products with Euclidean spaces. We then prove a conical almost monotonicity inequality: if, near a boundary point, the domain is the image of a Lipschitz graph cone with Lipschitz constant $L$ under a map $\Theta$ with $\Lip(\Theta-\mathrm{id})\le\beta\le1/(68(1+L^2))$, then the doubling indices at that point at the radii $\rho$ and $2\rho$ satisfy $N(\rho)\le(1+34(1+L^2)\beta)N(2\rho)$, with constants independent of the dimension. Iterating the one-sided Euler defect criterion behind this inequality, we show that the doubling index is bounded for stratified domains that are Dini-close in this sense, at every point of every stratum, to domains that are star-shaped with respect to nearby interior points; examples are twisting cones, $C^{1,\mathrm{Dini}}$ perturbations of polyhedral cones in every dimension, and cones in $\R^3$ over curvilinear polygons. We also record that the answer is positive in the plane for every Lipschitz constant, by the standard conformal method; give an alternative proof of the polyhedral case, which is known in substance from work of Cai and Zhuge; and give explicit growth bounds in terms of the flatness of the boundary. Finally, for the logarithmic-spiral cones $\{y_3>|y'|\,\psi(\theta-\beta\log|y'|)\}$ in $\R^3$, which are invariant under spiral similarities but not under dilations, the question reduces to the vertex. There, in coordinates in which the cone becomes a half-cylinder, the doubling index is bounded unless the function vanishes to infinite order, and infinite-order vanishing is impossible when $|\beta|<(1+((\min\psi)_+)^2)^{1/2}$, by an argument of Agmon--Nirenberg type. This answers the question for these cones, for every Lipschitz constant, under this condition, and somewhat beyond it; for instance, for $\psi=0.3+0.5\cos2x$ it holds for $|\beta|\le1.15$ (computer-assisted).
 \end{abstract}
 
 \maketitle
@@ -71,7 +75,7 @@ We remark that a stronger result holds when the boundary of the domain is smooth
 \end{quote}
 Here \cite{KN} is the paper of Kukavica and Nystr\"om, and a footnote after ``see \cite{KN}'' refers to the earlier works \cite{AEK} and \cite{AE}.
 
-This paper is about the question in the fourth sentence of the quotation. We do not answer it: for general Lipschitz domains in dimension $d\ge3$ it remains open, even for $C^1$ domains (\S\ref{subsec:scope}). We prove that the answer is positive for a class of Lipschitz domains with arbitrary Lipschitz constant that contains domains which are neither $C^1$, nor convex, nor polyhedral: domains that coincide near the boundary portion with a cone whose lateral boundary is Dini-flat (Theorem~\ref{thm:A}). We then prove a conical almost monotonicity inequality for bi-Lipschitz perturbations of cones (Theorem~\ref{thm:F}), and, by iterating the one-sided Euler defect criterion on which it rests (Theorem~\ref{thm:E}), we treat stratified domains that are Dini-close, at every point of every stratum, to domains that are star-shaped with respect to nearby interior points (Theorem~\ref{thm:G}). We also record several related results, most of which are known.
+This paper is about the question in the fourth sentence of the quotation. We do not answer it: for general Lipschitz domains in dimension $d\ge3$ it remains open, even for $C^1$ domains (\S\ref{subsec:scope}). We prove that the answer is positive for a class of Lipschitz domains with arbitrary Lipschitz constant that contains domains which are neither $C^1$, nor convex, nor polyhedral: domains that coincide near the boundary portion with a cone whose lateral boundary is Dini-flat (Theorem~\ref{thm:A}). We then prove a conical almost monotonicity inequality for bi-Lipschitz perturbations of cones (Theorem~\ref{thm:F}), and, by iterating the one-sided Euler defect criterion on which it rests (Theorem~\ref{thm:E}), we treat stratified domains that are Dini-close, at every point of every stratum, to domains that are star-shaped with respect to nearby interior points (Theorem~\ref{thm:G}). For logarithmic-spiral cones in $\R^3$, which are invariant under spiral similarities but not under dilations, we analyse the vertex and answer the question when the twist is moderate (Section~\ref{sec:spiralvertex}, Corollary~\ref{cor:U1}). We also record several related results, most of which are known.
 
 \subsection{Setting and notation}\label{subsec:setting}
 Throughout, $d\ge2$; $B(y,r)$ is the open ball in $\R^d$ and $B^{d-1}(0,r)$ the open ball in $\R^{d-1}$; points of $\R^d$ are written $y=(y',y_d)$, $e_d=(0,\dots,0,1)$, and $\log$ is the natural logarithm. Following \cite[Definition~1]{LMNN}, for a domain $\Omega$, a ball $B=B(x,r)$ with $x\in\partial\Omega$ and $L>0$, we write $\partial\Omega\cap B\in Lip(L)$ if there are an isometry $\Theta$ of $\R^d$ with $\Theta(0)=x$ and an $L$-Lipschitz function $f\colon B^{d-1}(0,r)\to\R$ with $f(0)=0$ such that
@@ -160,7 +164,7 @@ Let $d=2$ and let (H) hold, with any $L\in(0,\infty)$. Then $S(h)<\infty$.
 Let $d=3$, $\beta\in\R$, $\psi\in C^2(\R/2\pi\Z)$, and $T=\{y_3>g(y')\}$, where $g(0)=0$ and $g(y')=|y'|\,\psi(\theta-\beta\log|y'|)$ for $y'=|y'|(\cos\theta,\sin\theta)\ne0$. Let $\Omega\subset\R^3$ be a domain with $\Omega\cap B=T\cap B$, $B=B(0,R)$, and let $h\in C(\overline\Omega)$ be harmonic in $\Omega$, with $h\not\equiv0$ and $h=0$ on $\partial\Omega\cap B$. Then $S(h)<\infty$ if and only if $\limsup_{r\to0}N_h(0,r)<\infty$.
 \end{propL}
 
-The set $T$ is invariant under the spiral similarities $\Lambda_s(y)=s\,R_{\beta\log s}\,y$, $s>0$, where $R_\alpha$ is the rotation by the angle $\alpha$ about the $y_3$-axis. For $\beta\ne0$ and nonconstant $\psi$ it is not invariant under all dilations $y\mapsto sy$ (only under those for which $\beta\log s$ is a period of $\psi$), and Proposition~\ref{prop:vertex} is not available at its vertex. Proposition~\ref{prop:D} reduces (Q) for these domains to the behaviour of $N_h(0,\cdot)$ at the vertex, which we cannot control (Problem~\ref{prob:ML2}).
+The set $T$ is invariant under the spiral similarities $\Lambda_s(y)=s\,R_{\beta\log s}\,y$, $s>0$, where $R_\alpha$ is the rotation by the angle $\alpha$ about the $y_3$-axis. For $\beta\ne0$ and nonconstant $\psi$ it is not invariant under all dilations $y\mapsto sy$ (only under those for which $\beta\log s$ is a period of $\psi$), and Proposition~\ref{prop:vertex} is not available at its vertex. Proposition~\ref{prop:D} reduces (Q) for these domains to the behaviour of $N_h(0,\cdot)$ at the vertex, which we study at the end of this subsection.
 
 \emph{Perturbed cones.} The proof of Theorem~\ref{thm:A} uses the exact conical structure of $T$ at its spine. The following results replace it by an approximate one, measured by the one-sided Euler defect. Recall the function $\kappa(a)=\log\frac{2+a}{1-a}\big/\log\frac{4-a}{2+a}$ of Proposition~\ref{prop:onescale}; it is continuous and increasing on $[0,1)$, $\kappa(0)=1$, and $\kappa(a)\le1+3.99a$ for $0\le a\le4/33$.
 
@@ -205,6 +209,14 @@ The cones $T_j$ and the maps $\Theta_j$ may vary with $j$. The last theorem give
 
 Theorem~\ref{thm:G} contains Theorem~\ref{thm:A} (Remark~\ref{rem:GA}). In Section~\ref{subsec:examples} we verify its hypothesis for three further classes, in each case with $\Omega\cap B=T\cap B$ and $B=B(0,R)$: twisting cones $T=\{y_3>|y'|\,\psi(\theta-\vartheta(|y'|))\}$ in $\R^3$ whose twist $\vartheta$ satisfies a Dini condition at $0$ (Corollary~\ref{cor:twist}); $C^{1,\mathrm{Dini}}$ perturbations $T=\{y_d>g(y')+\phi(y')\}$ of polyhedral cones $\{y_d>g(y')\}$, in every dimension and for every Lipschitz constant (Corollary~\ref{cor:polypert}); and cones in $\R^3$ over curvilinear polygons with $C^{1,\mathrm{Dini}}$ sides (Corollary~\ref{cor:curvi}). Under the qualifications stated in Remark~\ref{rem:scopeG}, these domains are covered neither by Theorem~\ref{thm:A} nor by Theorem~\ref{thm:poly}, and for nonconvex profiles not by the results for convex or quasiconvex domains.
 
+\emph{Log-spiral vertices.} A domain $T\subset\R^3\setminus\{0\}$ is \emph{spiral-invariant} if $\Lambda_s(T)=T$ for all $s>0$. Let $\Sigma=T\cap S^2$, $\gamma_1=(\lambda_1(\Sigma)+\frac14)^{1/2}$, where $\lambda_1(\Sigma)$ is the first Dirichlet eigenvalue of the spherical Laplacian, and $m_X=\sup_{\omega\in\Sigma}|\omega'|$, the largest distance of a point of $\Sigma$ from the $y_3$-axis. In the coordinates $y=e^tR_{\beta t}\omega$, $T$ becomes the cylinder $\R\times\Sigma$, and $w(t,\omega)=e^{t/2}h(e^tR_{\beta t}\omega)$ solves $(\partial_t-\beta J)^2w=(-\Delta_{S^2}+\frac14)w$, where $J$ is the derivative along the rotations about the $y_3$-axis (Lemma~\ref{lem:spiralcoord}). Exponential solutions $e^{\mu t}\varphi(\omega)$ correspond to the quadratic pencil $L(\mu)=(\mu-\beta J)^2+\Delta_{S^2}-\frac14$ on $H^1_0(\Sigma)$. Its spectrum lies in the double sector $\{|\Rea\mu|\ge\gamma_1,\ |\Ima\mu|\le|\beta|m_X|\Rea\mu|\}$, with resolvent bounds outside it (Theorem~\ref{thm:S}), and $w$ has an expansion in exponential solutions as $t\to-\infty$ (Theorem~\ref{thm:X}). Consequently $N_h(0,r)$ is bounded as $r\to0$, and asymptotic to the logarithm of a ratio of two positive trigonometric polynomials in $\log r$, unless $h$ vanishes to infinite order at $0$, in which case $N_h(0,r)$ is unbounded (Theorem~\ref{thm:Y}). Infinite-order vanishing is impossible if $|\beta|m_X<1$, that is, if the spectral sector has half-angle less than $\pi/4$ (Theorem~\ref{thm:U}). For the cones of Proposition~\ref{prop:D}, $m_X=(1+((\min\psi)_+)^2)^{-1/2}$ (Lemma~\ref{lem:spiralcone}), and we obtain the following.
+
+\begin{corL}{U.1}\label{cor:U1}
+In the setting of Proposition~\ref{prop:D}, if $|\beta|<(1+((\min\psi)_+)^2)^{1/2}$, then $\limsup_{r\to0}N_h(0,r)<\infty$ and $S(h)<\infty$.
+\end{corL}
+
+This answers Problem~\ref{prob:ML2} for log-spiral cones with moderate twist, for every $\psi\in C^2$ and every Lipschitz constant; the condition holds whenever $|\beta|<1$, and it reads $|\beta|<1$ if $\min\psi\le0$. A gauge form of Theorem~\ref{thm:U} (Theorem~\ref{thm:Uprime}), in which the spheres $|y|=r$ are replaced by other spiral-invariant surfaces, gives more. It extends Corollary~\ref{cor:U1} to $|\beta|<(1+((\min\psi)_+)^2)^{1/2}+\eta(\psi)$ with some $\eta(\psi)>0$ whenever $(\min\psi)_+<(\max\psi)_+$ (Corollary~\ref{cor:beyond}), and, for $\psi=0.3+0.5\cos2x$, to all $|\beta|\le1.15$ (Corollary~\ref{cor:explicit}, computer-assisted, by interval arithmetic); it cannot reach $|\beta|\ge(1+((\max\psi)_+)^2)^{1/2}$ (Proposition~\ref{prop:orbits}). Finally, every eigenvalue $\mu$ of the pencil with $\Rea\mu>0$ yields an exact solution whose doubling index at the vertex is an explicit periodic function of $\log r$; when this function is not constant, the doubling index is bounded but not eventually monotone, in contrast with Proposition~\ref{prop:vertex} (Proposition~\ref{prop:P}). Numerically, such eigenvalues exist (Remark~\ref{rem:modesnum}).
+
 \emph{Known ingredients.} Along the way we use, and prove with explicit constants or for completeness, the following known results: the monotonicity of $N_h(0,\cdot)$ at the vertex of an exact cone (Proposition~\ref{prop:vertex}; classical, see \cite[Lemma~2.2 and Appendix~B]{KL}); \cite[Lemma~4]{LMNN} at a single scale with the explicit constant $32$, namely $N_u(p,\rho)\le(1+32\tau_D(p,\rho))N_u(p,2\rho)$ whenever $\tau_D(p,\rho)<1/64$ (Proposition~\ref{prop:onescale}); its iteration (Corollary~\ref{cor:iter}); boundedness when the flatness of the boundary is uniformly Dini, which is equivalent to the $C^{1,\mathrm{Dini}}$ case of \cite{AE,KN} (Corollary~\ref{cor:dini} and Remark~\ref{rem:equiv}); explicit growth bounds for other rates of flatness (Corollary~\ref{cor:growth}), for instance $N_h(x_0,r)\le A(\rho_0/r)^{47\tau_0}$ when all flatness constants are at most $\tau_0<1/64$, which makes the exponent $a$ in the quotation explicit; boundedness for polyhedral boundary portions (Theorem~\ref{thm:poly}), known in substance from \cite[Lemma~4.1]{CZ}; and the almost monotonicity criterion in terms of the one-sided Euler defect (Theorem~\ref{thm:E}) and its iteration (Corollary~\ref{cor:iterE}), known in substance from \cite{LMNN,ZZ}.
 
 \subsection{Method and relation to earlier work}\label{subsec:method}
@@ -212,17 +224,22 @@ Theorem~\ref{thm:A} combines three ingredients. At points of the spine the doubl
 
 Theorem~\ref{thm:E} is proved like Proposition~\ref{prop:onescale}, with Lemma~\ref{lem:star} replaced by the observation that the epigraph of $F$ is star-shaped with respect to $a\rho e_d$ in a ball around this point as soon as $E_F<a\rho$ there (Remark~\ref{rem:eulergeom} and Lemma~\ref{lem:starE}); the gain $a\rho$ and the loss $E_F$ carry the same factor $(1+|\nabla F|^2)^{-1/2}$, so no bound on $\Lip F$ is needed. For Theorem~\ref{thm:F}, $E_g=0$ for the cone, and a computation (Lemma~\ref{lem:defect}) shows that $\Theta(T)$ is the epigraph of a function $F$ with $|E_F(Y')|\le2.1(1+L^2)\beta|Y'|$ almost everywhere, uniformly up to the vertex; Theorem~\ref{thm:E}(b) then applies. Theorem~\ref{thm:G} follows the scheme of Theorem~\ref{thm:A}, by downward induction over the strata: the iteration of Theorem~\ref{thm:E} at scales small compared with the distance to the next stratum, a compactness lemma that is uniform over all epigraphs of $L$-Lipschitz functions (Lemma~\ref{lem:compactLip}) at comparable scales, and the change of centre (Lemma~\ref{lem:shift}) at larger scales.
 
+The analysis of the vertex of a log-spiral cone in Section~\ref{sec:spiralvertex} is, in substance, the classical one for elliptic equations with coefficients independent of $t$ in a cylinder. Expansions in exponential solutions, obtained by a Laplace transform in $t$ and a shift of the contour of integration, go back to Agmon and Nirenberg \cite{AN} and Kondrat'ev \cite{Ko} (see also \cite{KMR}). The proof of Theorem~\ref{thm:U} is Agmon and Nirenberg's unique continuation at infinity \cite{AN}, a Phragm\'en--Lindel\"of argument (see also Lax \cite{La}), with the order of the resolvent bounded through Carleman's regularized determinant, as in Keldysh's completeness theorem (see \cite{Ma}). The inputs specific to spirals are the coordinates of Lemma~\ref{lem:spiralcoord}, in which a spiral-invariant domain becomes a half-cylinder with coefficients independent of $t$ and with the gyroscopic term $-2\beta\partial_tJ$; the localization of the spectrum (Theorem~\ref{thm:S}), whose proof is standard for quadratic pencils \cite{Ma}, \cite[Ch.~1]{KMR}; and the angle condition $\arctan(|\beta|m_X)<\pi/4$, which enters only through Phragm\'en--Lindel\"of (Lemma~\ref{lem:PL}).
+
 \emph{Earlier work.} Proposition~\ref{prop:onescale} is \cite[Lemma~4]{LMNN} at one scale; its proof, which we follow while tracking the constant, applies an inequality of Kukavica and Nystr\"om \cite{KN} for star-shaped smooth domains \cite[Lemma~3]{LMNN} after smoothing the boundary. For $C^{1,\alpha}$ and $C^{1,\mathrm{Dini}}$ domains the boundedness is due to Adolfsson and Escauriaza \cite{AE} and Kukavica and Nystr\"om \cite{KN} (see the quotation); for convex domains the Almgren frequency is monotone at boundary points \cite{AEK} (see also \cite[\S1]{KL}). Zhu and Zhuge \cite{ZZ} extended the nodal set bound of \cite{LMNN} to quasiconvex Lipschitz domains, a class containing $C^1$ and convex domains. Cai and Zhuge \cite{CZ} proved the sharp nodal set bound for Lipschitz polytopes with any Lipschitz constant; a key step is a uniform bound for the doubling index \cite[Lemma~4.1]{CZ}, based on the monotonicity of the doubling index in star-shaped domains \cite[Lemma~2.3]{CZ}, and they remark \cite[\S1]{CZ} that their approach may also apply to piecewise smooth/convex domains, without pursuing this. The monotonicity at the vertex of an exact cone is classical (separation of variables); Kriventsov and Li \cite[Lemma~2.2]{KL} state it for Lipschitz graph cones, with a standard proof in \cite[Appendix~B]{KL}, and prove that at a boundary point whose tangent cone is a Lipschitz graph cone a doubling index defined with spherical averages has a limit, possibly infinite \cite[Theorem~1.3]{KL}. Felli and Ferrero \cite{FF} use an Almgren-type monotonicity approach for the asymptotics of solutions near a conical boundary point. These results concern a single point, while Theorem~\ref{thm:A} requires bounds that are uniform over the points off the spine approaching it; these come from the compactness step. For a recent survey of interior and boundary unique continuation see \cite{KZ2}.
 
 Theorem~\ref{thm:E} is known in substance. The case of small slope is \cite[Lemma~4]{LMNN}. Zhu and Zhuge prove the monotonicity of the frequency, a three-ball inequality and the almost monotonicity of the doubling index \cite[Proposition~3.1, (3.6), Lemmas~3.3 and~3.4]{ZZ}, and their proofs use the quasiconvexity of the domain, centred at the boundary points near the base point, only through the inequality \cite[(3.16)]{ZZ}, which in our notation is an upper bound for the one-sided Euler defect (Remark~\ref{rem:eulergeom}); the two-sided bound $|F-x'\cdot\nabla F|\le C_0|x'|^{1+\delta}$ appears in \cite[(7)]{FF}. The iteration of Theorem~\ref{thm:E} (Corollary~\ref{cor:iterE}) is likewise known in substance \cite[Remark~3.6]{ZZ}. Theorem~\ref{thm:G} with a single stratum ($m=0$) is known in substance from \cite[Remark~3.6]{ZZ}, which treats Dini-quasiconvex domains; for $m\ge1$ it is new as far as we can tell, but modest, since Cai and Zhuge anticipated extensions of this kind \cite[\S1]{CZ}.
 
-As far as we can tell, Theorem~\ref{thm:A}, Corollary~\ref{cor:B} for nonconvex non-polyhedral cones, Proposition~\ref{prop:D}, Theorem~\ref{thm:F} with Corollary~\ref{cor:F1}, and Theorem~\ref{thm:G} for $m\ge1$ with Corollaries~\ref{cor:twist}--\ref{cor:curvi} are new; all of them are elementary combinations of known tools. Corollary~\ref{cor:dini} adds only the explicit factor $e^{47I}$ to the known $C^{1,\mathrm{Dini}}$ case, and in Corollary~\ref{cor:growth} only the explicit constants are new. Theorem~\ref{thm:C} is a folklore-level consequence of the conformal invariance of the Laplacian; we have not found it stated in this form, and its method is standard: Kenig and Zhao \cite[\S3]{KZ} map planar domains with $C^{1,\mathrm{Dini}}$ boundary conformally onto the half-plane and reflect (see \cite[Theorem~1.6]{KZ}), and Vita \cite{Vi} develops the conformal method for boundary unique continuation in planar domains.
+As far as we can tell, Theorem~\ref{thm:A}, Corollary~\ref{cor:B} for nonconvex non-polyhedral cones, Proposition~\ref{prop:D}, Theorem~\ref{thm:F} with Corollary~\ref{cor:F1}, and Theorem~\ref{thm:G} for $m\ge1$ with Corollaries~\ref{cor:twist}--\ref{cor:curvi} are new; all of them are elementary combinations of known tools. As far as we can tell, the statements of Theorems~\ref{thm:S}, \ref{thm:Y}, \ref{thm:U} and~\ref{thm:Uprime}, Corollaries~\ref{cor:U1}, \ref{cor:beyond} and~\ref{cor:explicit}, and Propositions~\ref{prop:orbits}, \ref{prop:strict} and~\ref{prop:P} are also new, while their methods are known in substance, as described above; Theorem~\ref{thm:X} is known in substance \cite{AN,Ko}. Corollary~\ref{cor:dini} adds only the explicit factor $e^{47I}$ to the known $C^{1,\mathrm{Dini}}$ case, and in Corollary~\ref{cor:growth} only the explicit constants are new. Theorem~\ref{thm:C} is a folklore-level consequence of the conformal invariance of the Laplacian; we have not found it stated in this form, and its method is standard: Kenig and Zhao \cite[\S3]{KZ} map planar domains with $C^{1,\mathrm{Dini}}$ boundary conformally onto the half-plane and reflect (see \cite[Theorem~1.6]{KZ}), and Vita \cite{Vi} develops the conformal method for boundary unique continuation in planar domains.
 
 \subsection{Scope}\label{subsec:scope}
-We do not answer (Q) for general Lipschitz domains in dimension $d\ge3$, nor for $C^1$ domains, nor for Lipschitz domains with small constant; we have no counterexample. All bounds for $S(h)$ obtained here are qualitative: they depend on $h$ through doubling indices at scales comparable to $R$ and through compactness constants that are not explicit. We do not address the existence of a bound $S(h)\le\Phi_{d,L}(\sup\{N_h(x_0,r):x_0\in\partial\Omega\cap\frac14B,\ R/64\le r<R/16\})$ with $\Phi_{d,L}$ independent of $\Omega$ and $h$, not even for $d=2$ (Problem~\ref{prob:quant}). Theorem~\ref{thm:G} needs the one-sided Euler defect to be Dini small at every boundary point, at all scales small compared with the distance to the next stratum. Theorem~\ref{thm:E} loses a factor $1+O(\eta)$ at each scale, so for $C^1$ boundaries, whose Euler defect is small but in general not Dini small, it gives only growth bounds, as Corollary~\ref{cor:growth} does. Section~\ref{sec:open} states open problems and the constraints that our results impose on a counterexample.
+We do not answer (Q) for general Lipschitz domains in dimension $d\ge3$, nor for $C^1$ domains, nor for Lipschitz domains with small constant; we have no counterexample. All bounds for $S(h)$ obtained here are qualitative: they depend on $h$ through doubling indices at scales comparable to $R$ and through compactness constants that are not explicit. We do not address the existence of a bound $S(h)\le\Phi_{d,L}(\sup\{N_h(x_0,r):x_0\in\partial\Omega\cap\frac14B,\ R/64\le r<R/16\})$ with $\Phi_{d,L}$ independent of $\Omega$ and $h$, not even for $d=2$ (Problem~\ref{prob:quant}). Theorem~\ref{thm:G} needs the one-sided Euler defect to be Dini small at every boundary point, at all scales small compared with the distance to the next stratum. Theorem~\ref{thm:E} loses a factor $1+O(\eta)$ at each scale, so for $C^1$ boundaries, whose Euler defect is small but in general not Dini small, it gives only growth bounds, as Corollary~\ref{cor:growth} does. For log-spiral cones with $|\beta|\ge(1+((\min\psi)_+)^2)^{1/2}$ the question at the vertex is answered only in the cases covered by Corollaries~\ref{cor:beyond} and~\ref{cor:explicit}; in general it reduces to a unique continuation statement on a half-cylinder (Lemma~M in Section~\ref{sec:open}). For domains invariant under a single similarity, such as log-periodic vertices, we have no result. Section~\ref{sec:open} states open problems and the constraints that our results impose on a counterexample.
+
+\subsection{Verification}\label{subsec:verify}
+The results were checked in three verification passes before they were written up, each consisting of an adversarial audit, which tried to break the statements and their proofs, and a blind reconstruction, which reproved statements from their formulations alone. The first pass confirmed Theorems~\ref{thm:A} and~\ref{thm:C}, Proposition~\ref{prop:vertex}, the results of Section~\ref{sec:onescale} other than Lemma~\ref{lem:flat}, Proposition~\ref{prop:unit} and Theorem~\ref{thm:poly} by both checks; Lemma~\ref{lem:flat}, whose proof was supplied by the adversarial audit, and Proposition~\ref{prop:D} were checked by the adversarial audit, and then by the two audits of the first version of this paper. The second pass confirmed Theorem~\ref{thm:F} by both checks, and Corollary~\ref{cor:F1} and Theorem~\ref{thm:G} with Corollaries~\ref{cor:twist}--\ref{cor:curvi} by the adversarial audit. The third pass concerned Section~\ref{sec:spiralvertex}: the adversarial audit confirmed all its results, and the blind reconstruction proved Theorems~\ref{thm:S}, \ref{thm:X}, \ref{thm:Y}, \ref{thm:U} and~\ref{thm:Uprime}, Corollary~\ref{cor:U1}, Propositions~\ref{prop:orbits}, \ref{prop:strict} and~\ref{prop:P} and Corollary~\ref{cor:beyond}, and checked Corollary~\ref{cor:explicit} in double precision; the adversarial audit re-certified Corollary~\ref{cor:explicit} with separately written interval code (Remark~\ref{rem:certificate}). Each of the first two versions of this paper was checked by two further audits. The corrections of all these checks are incorporated. Some details were written for this paper and are not covered by these checks: the proof of Lemma~\ref{lem:trig}, which replaces an incomplete argument of the original write-up, the formulation of Lemma~\ref{lem:PL}, and Remark~\ref{rem:C1}. The numerical values in Remarks~\ref{rem:gaugenum} and~\ref{rem:modesnum} are evidence only; no proof depends on them.
 
 \subsection{Organization}\label{subsec:org}
-Section~\ref{sec:prelim} collects preliminaries, including the compactness lemma. Section~\ref{sec:vertex} proves the monotonicity at the vertex of an exact cone, and Section~\ref{sec:onescale} the one-scale lemma and its consequences. Theorem~\ref{thm:A} and Corollary~\ref{cor:B} are proved in Section~\ref{sec:cones}, the polyhedral case in Section~\ref{sec:poly}, Theorem~\ref{thm:C} in Section~\ref{sec:plane}, and Proposition~\ref{prop:D} in Section~\ref{sec:spiral}. Section~\ref{sec:perturbed} proves Theorems~\ref{thm:E}, \ref{thm:F} and~\ref{thm:G} and Corollary~\ref{cor:F1}, and gives the examples for Theorem~\ref{thm:G}. Section~\ref{sec:open} discusses the open problems.
+Section~\ref{sec:prelim} collects preliminaries, including the compactness lemma. Section~\ref{sec:vertex} proves the monotonicity at the vertex of an exact cone, and Section~\ref{sec:onescale} the one-scale lemma and its consequences. Theorem~\ref{thm:A} and Corollary~\ref{cor:B} are proved in Section~\ref{sec:cones}, the polyhedral case in Section~\ref{sec:poly}, Theorem~\ref{thm:C} in Section~\ref{sec:plane}, and Proposition~\ref{prop:D} in Section~\ref{sec:spiral}. Section~\ref{sec:perturbed} proves Theorems~\ref{thm:E}, \ref{thm:F} and~\ref{thm:G} and Corollary~\ref{cor:F1}, and gives the examples for Theorem~\ref{thm:G}. Section~\ref{sec:spiralvertex} treats the vertex of spiral-invariant domains: the spiral coordinates, Theorems~\ref{thm:S}, \ref{thm:X}, \ref{thm:Y}, \ref{thm:U} and~\ref{thm:Uprime}, Corollary~\ref{cor:U1}, the gauge results with the computer-assisted Corollary~\ref{cor:explicit}, and Proposition~\ref{prop:P}. Section~\ref{sec:open} discusses the open problems.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -822,11 +839,475 @@ For $d=2$ all these domains are covered by Theorem~\ref{thm:C}, so let $d\ge3$. 
 We expect, but have not proved, that the conclusion of Corollaries~\ref{cor:polypert} and~\ref{cor:curvi} persists for images $\Phi(T)$ under $C^{1,\mathrm{Dini}}$ diffeomorphisms $\Phi$ with $\Phi(0)=0$. At $q=\Phi(\tilde q)$ one would write $\Omega$ near $q$ as $\Theta(AW)$, where $W$ is the tangent cone of $T$ at $\tilde q$, $A=D\Phi(\tilde q)$ and $\Theta(w)=\Phi(\tilde q+A^{-1}w)$ (extended to $\R^d$), and use Lemmas~\ref{lem:graphrep} and~\ref{lem:defect} with $\beta$ of the order of the modulus of $D\Phi$ at the relevant scale. We have not checked that the cones $AW$ are Lipschitz graph cones with uniform constants in a common frame, nor the correspondence of the strata.
 \end{remL}
 
+\section{Logarithmic-spiral vertices}\label{sec:spiralvertex}
+
+In this section $d=3$. We study harmonic functions at the vertex of a domain that is invariant under a one-parameter group of spiral similarities, and prove Theorems~\ref{thm:S}, \ref{thm:X}, \ref{thm:Y}, \ref{thm:U} and~\ref{thm:Uprime}, Corollary~\ref{cor:U1} and Proposition~\ref{prop:P}. The method is the classical one for elliptic equations with coefficients independent of $t$ in a half-cylinder (\S\ref{subsec:method}).
+
+\subsection{Spiral coordinates}\label{subsec:spiralcoord}
+Let $\beta\in\R$ and let $R_\alpha$ be the rotation by the angle $\alpha$ about the $y_3$-axis. On $S^2$ let $X(\omega)=e_3\times\omega$; this vector field is tangent to $S^2$ and divergence free, $|X(\omega)|=|\omega'|$, and $R_\alpha X(\omega)=X(R_\alpha\omega)$. Here and below $\nabla$ and $\Delta$ acting on functions of $\omega$ are the gradient and the Laplacian of $S^2$, and $J\varphi=X\cdot\nabla\varphi=\frac{d}{d\alpha}\varphi(R_\alpha\omega)|_{\alpha=0}$. Let $\Lambda_s(y)=s\,R_{\beta\log s}\,y$ for $s>0$, so that $\Lambda_s\Lambda_{s'}=\Lambda_{ss'}$. A domain $T\subset\R^3\setminus\{0\}$ is \emph{spiral-invariant} if $\Lambda_s(T)=T$ for all $s>0$. For such $T$ let $\Sigma=T\cap S^2$, let $\lambda_1(\Sigma)$ be the infimum of $\|\nabla\varphi\|^2/\|\varphi\|^2$ over $0\ne\varphi\in H^1_0(\Sigma)$, and put
+\[
+\gamma_1=\bigl(\lambda_1(\Sigma)+\tfrac14\bigr)^{1/2},\qquad m_X=\sup_{\omega\in\Sigma}|X(\omega)|\in(0,1],\qquad\theta_*=\arctan(|\beta|m_X)\in[0,\pi/2).
+\]
+Thus $m_X$ is the largest distance from the $y_3$-axis of a point of $\Sigma$.
+
+\begin{lemma}\label{lem:spiralcoord}
+Let $T$ be spiral-invariant and $\Phi(t,\omega)=e^tR_{\beta t}\,\omega$ for $(t,\omega)\in\R\times S^2$.
+\begin{enumerate}
+\item[(a)] $\Phi$ is a diffeomorphism of $\R\times S^2$ onto $\R^3\setminus\{0\}$, $\Phi(t+\tau,\omega)=\Lambda_{e^\tau}\Phi(t,\omega)$, and $\Phi((-\infty,t_0)\times\Sigma)=T\cap B(0,e^{t_0})$ for $t_0\le\infty$. The set $\Sigma$ is open and connected.
+\item[(b)] $dy=e^{3t}\,dt\,d\sigma(\omega)$.
+\item[(c)] Let $D=\partial_t-\beta J$. For $v\in C^2(T)$ and $u=v\circ\Phi$, $(y\cdot\nabla v)\circ\Phi=Du$, $|\nabla v|^2\circ\Phi=e^{-2t}\bigl((Du)^2+|\nabla u|^2\bigr)$ and $(|y|^2\Delta v)\circ\Phi=D^2u+Du+\Delta u$. In particular, $v$ is harmonic if and only if $w=e^{t/2}u$ satisfies $D^2w=\mathsf Bw$, where $\mathsf B=-\Delta+\frac14$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The inverse of $\Phi$ is $y\mapsto(\log|y|,R_{-\beta\log|y|}(y/|y|))$, and $\Lambda_{e^\tau}\Phi(t,\omega)=e^{t+\tau}R_{\beta(t+\tau)}\omega$. Since $\Phi(t,\omega)=\Lambda_{e^t}\omega$ and $\Lambda_{e^t}T=T$, $\Phi(t,\omega)\in T$ if and only if $\omega\in\Sigma$. The map $y\mapsto\Lambda_{1/|y|}y$ sends $T$ onto $\Sigma$, so $\Sigma$ is connected.
+
+(b) $d\Phi(\partial_t)=e^tR_{\beta t}(\omega+\beta X(\omega))$ and $d\Phi(\xi)=e^tR_{\beta t}\xi$ for $\xi\in T_\omega S^2$; since $X(\omega)\in T_\omega S^2$ and $\omega\perp T_\omega S^2$, the Jacobian is $e^{3t}$.
+
+(c) Let $\hat v(t,\omega)=v(e^t\omega)$, so $u(t,\omega)=\hat v(t,R_{\beta t}\omega)$. Then $\partial_tu=(\partial_t\hat v+\beta J\hat v)(t,R_{\beta t}\omega)$ and $Ju=(J\hat v)(t,R_{\beta t}\omega)$, so $Du=(\partial_t\hat v)(t,R_{\beta t}\omega)=(y\cdot\nabla v)\circ\Phi$. Thus $D$ corresponds to the Euler operator $y\cdot\nabla$, and, since rotations are isometries of $S^2$, $\nabla u$ and $\Delta u$ correspond to $\nabla_\omega\hat v$ and $\Delta_\omega\hat v$. The formulas follow from $|\nabla v|^2=|y|^{-2}((y\cdot\nabla v)^2+|\nabla_\omega\hat v|^2)$ and $|y|^2\Delta v=(y\cdot\nabla)^2v+(y\cdot\nabla)v+\Delta_\omega\hat v$ in $\R^3$, and the last statement from $(D^2+D+\Delta)(e^{-t/2}w)=e^{-t/2}(D^2w-\mathsf Bw)$.
+\end{proof}
+
+\begin{lemma}\label{lem:spiralcone}
+Let $T$, $\psi$ and $\beta$ be as in Proposition~\ref{prop:D}. Then $T$ is spiral-invariant, $\lambda_1(\Sigma)>0$,
+\[
+m_X=\bigl(1+((\min\psi)_+)^2\bigr)^{-1/2},
+\]
+$\overline\Sigma$ does not contain the south pole $-e_3$, and the relative boundary $\partial\Sigma$ of $\Sigma$ in $S^2$ equals $\partial T\cap S^2$ and is a compact $C^2$ curve.
+\end{lemma}
+
+\begin{proof}
+$T$ is a domain not containing $0$, and $\Lambda_s(T)=T$ by Lemma~\ref{lem:spiral}(a). If $L$ is the Lipschitz constant of $g$, the open set $C=\{\omega\in S^2:\omega_3<-L|\omega'|\}$ contains $-e_3$ and does not meet $\overline\Sigma$. If $\lambda_1(\Sigma)=0$, then by the Rellich theorem a sequence $\varphi_n\in H^1_0(\Sigma)$, extended by zero, with $\|\varphi_n\|=1$ and $\|\nabla\varphi_n\|\to0$ has a subsequence converging in $L^2(S^2)$ to a constant of norm one that vanishes on $C$, which is impossible.
+
+Let $\vartheta\in[0,\pi]$ be the polar angle and $\phi$ the azimuth, so $|X(\omega)|=\sin\vartheta$, and $\omega\ne e_3$ lies in $\Sigma$ if and only if $\cot\vartheta>\psi(\phi-\beta\log\sin\vartheta)$. For $\vartheta\in(0,\pi)$ choose $\phi$ with $\psi(\phi-\beta\log\sin\vartheta)=\min\psi$; this point lies in $\Sigma$ if $\cot\vartheta>\min\psi$. If $\min\psi>0$, then $\cot\vartheta>\min\psi$ on $\Sigma\setminus\{e_3\}$, so $\sin\vartheta<(1+(\min\psi)^2)^{-1/2}$ there, with points of $\Sigma$ arbitrarily close to equality. If $\min\psi\le0$, the points with $\vartheta<\pi/2$ close to $\pi/2$ show $m_X=1$.
+
+Let $G(y)=y_3-g(y')$. The surface $\partial T\setminus\{0\}=\{G=0\}$ is $C^2$ and invariant under $\Lambda_s$, so $Y(y)=\frac{d}{ds}\Lambda_sy|_{s=1}=y+\beta X(y)$ is tangent to it. At $\omega\in\partial T\cap S^2$, $Y(\omega)\cdot\omega=1$, so the tangent plane of $\partial T$ at $\omega$ is not $T_\omega S^2$; hence $\nabla G(\omega)$ is not parallel to $\omega$, and the restriction of $G$ to $S^2$ has nonzero differential at the points where it vanishes. These points avoid $\pm e_3$, where $G=\pm1$. Thus $\partial T\cap S^2$ is a compact $C^2$ curve and $\Sigma=\{G|_{S^2}>0\}$ lies on one side of it; it is the relative boundary of $\Sigma$.
+\end{proof}
+
+\emph{Standing hypotheses} (SH): $T$ is spiral-invariant with $\lambda_1(\Sigma)>0$, $R>e^2$, and $h\in C(\overline T\cap B(0,R))$ is harmonic in $T\cap B(0,R)$, $h\not\equiv0$, with $h=0$ on $\partial T\cap B(0,R)$. We put $u=h\circ\Phi$ and $w=e^{t/2}u$ on $(-\infty,\log R)\times\Sigma$, and $M_0=\max\{|h(y)|:y\in\overline T,\ |y|\le e^{3/2}\}$.
+
+The condition $R>e^2$ is harmless: if $h$ satisfies the other conditions for some $R>0$, then $h\circ\Lambda_s$ satisfies them with $R/s$ in place of $R$, and $N_{h\circ\Lambda_s}(0,r)=N_h(0,sr)$. By Lemma~\ref{lem:spiralcoord}(a), $T\cap B(0,\rho)$ is connected for every $\rho$.
+
+We use complex function spaces: $L^2=L^2(\Sigma;\C)$ with $\langle f,g\rangle=\int_\Sigma f\bar g\,d\sigma$ and norm $\|\cdot\|$, $\cV=H^1_0(\Sigma;\C)$ with $\|\varphi\|_{H^1}^2=\|\varphi\|^2+\|\nabla\varphi\|^2$, and $\cV^*$ the space of bounded antilinear functionals on $\cV$. The operator $J\colon\cV\to L^2$ is bounded, $\|J\varphi\|\le m_X\|\nabla\varphi\|$, and $\langle J\varphi,\chi\rangle=-\langle\varphi,J\chi\rangle$, since $X$ is divergence free. For an open interval $I$, a \emph{solution on $I$} is a function $V\in L^2_{\mathrm{loc}}(I;\cV)$ with $\partial_tV\in L^2_{\mathrm{loc}}(I;L^2)$ such that $\mathfrak b(V,\vartheta)=0$ for all $\vartheta\in C_c^\infty(I\times\Sigma;\C)$, where
+\[
+\mathfrak b(V,\vartheta)=\iint\bigl(DV\,\overline{D\vartheta}+\nabla V\cdot\overline{\nabla\vartheta}+\tfrac14V\bar\vartheta\bigr)\,dt\,d\sigma .
+\]
+
+\begin{lemma}\label{lem:weak}
+Assume (SH).
+\begin{enumerate}
+\item[(a)] $w\in L^2((a,b);\cV)$ and $\partial_tw\in L^2((a,b);L^2)$ for $-\infty<a<b<\log R$.
+\item[(b)] $w$ is a solution on $(-\infty,\log R)$.
+\item[(c)] $\|w(t)\|^2\le4\pi M_0^2e^t$ for $t\le3/2$, and $\int_{s-1}^s(\|Dw\|^2+\|\nabla w\|^2)\,dt\le C_0e^s$ for $s\le1/2$, where $C_0=174\pi M_0^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Step~1 of the proof of Proposition~\ref{prop:vertex} uses only that $h$ is continuous on $\overline T\cap B(0,R)$, harmonic in $T\cap B(0,R)$ and zero on $\partial T\cap B(0,R)$, and that $T\cap B(0,R)$ is connected. It gives $\nabla h\in L^2(T\cap B(0,r))$ for $r<R$ and $\chi h\in H^1_0(T\cap B(0,R))$ for $\chi\in C_c^\infty(B(0,R))$; if $\chi$ is supported in an annulus $\{e^a<|y|<e^b\}$, the approximants $\chi v_\eps$ used there have compact support in $T\cap\{e^a<|y|<e^b\}$.
+
+(a) On $(a,b)\times\Sigma$ the weights in Lemma~\ref{lem:spiralcoord}(b),(c) are bounded above and below, so $u\in H^1((a,b)\times\Sigma)$ with $\|u(t)\|_{H^1}\in L^2(a,b)$. Taking $\chi=1$ on $B(0,e^b)$, approximants of $\chi h$ in $C_c^\infty(T\cap B(0,R))$ composed with $\Phi$ converge to $u$ in $H^1((a,b)\times\Sigma)$; by Fubini, for a subsequence and almost every $t$ they converge in $H^1(\Sigma)$, and they lie in $C_c^\infty(\Sigma)$ for each $t$, so $u(t)\in\cV$. The same holds for $w=e^{t/2}u$, and $\partial_tw=Dw+\beta Jw\in L^2((a,b);L^2)$.
+
+(b) Since $w$ is real it suffices to take $\vartheta$ real. Then $\tilde\vartheta=(e^{-t/2}\vartheta)\circ\Phi^{-1}\in C_c^\infty(T\cap B(0,R))$ and $\int\nabla h\cdot\nabla\tilde\vartheta\,dy=0$. By Lemma~\ref{lem:spiralcoord}(b),(c) and polarization, this integral equals $\iint e^t\bigl(Du\,D(e^{-t/2}\vartheta)+\nabla u\cdot\nabla(e^{-t/2}\vartheta)\bigr)dt\,d\sigma$. With $u=e^{-t/2}w$ the integrand is $(Dw-\frac w2)(D\vartheta-\frac\vartheta2)+\nabla w\cdot\nabla\vartheta=Dw\,D\vartheta+\nabla w\cdot\nabla\vartheta+\frac14w\vartheta-\frac12D(w\vartheta)$, and $\iint D(w\vartheta)=0$ because $\vartheta$ has compact support and $\int_\Sigma J(w\vartheta)\,d\sigma=0$.
+
+(c) $|u|\le M_0$ for $t\le3/2$ and $|\Sigma|\le4\pi$ give the first bound. Let $s\le1/2$ and $\eta\in C_c^\infty((s-2,s+1))$ with $0\le\eta\le1$, $\eta=1$ on $[s-1,s]$ and $|\eta'|\le2$. By Step~1 with $\chi(y)=\eta(\log|y|)^2$, the function $\eta^2w$ lies in $H^1_0((s-2,s+1)\times\Sigma)$, so (b) extends to $\vartheta=\eta^2w$ by density. This gives $\iint\eta^2(|Dw|^2+|\nabla w|^2+\frac14w^2)=-2\iint\eta\eta'w\,Dw\le\frac12\iint\eta^2|Dw|^2+2\iint\eta'^2w^2$, hence
+\[
+\int_{s-1}^s(\|Dw\|^2+\|\nabla w\|^2)\,dt\le4\iint\eta'^2w^2\le16\int_{s-2}^{s+1}\|w(t)\|^2dt\le64\pi M_0^2e^{s+1}\le C_0e^s,
+\]
+since $64e<174$.
+\end{proof}
+
+Fix $\zeta\in C^\infty(\R)$ with $0\le\zeta\le1$, $\zeta=1$ on $(-\infty,-1]$ and $\zeta=0$ on $[0,\infty)$, and let $W=\zeta w$, extended by $0$ to $t\ge0$, and $F=\zeta''w+2\zeta'Dw$. Then $F\in L^2(\R;L^2)$ vanishes outside $[-1,0]$, and for every $\vartheta\in C_c^\infty(\R\times\Sigma;\C)$
+\begin{equation}\label{eq:cutoff}
+\mathfrak b(W,\vartheta)=-\iint F\bar\vartheta\,dt\,d\sigma .
+\end{equation}
+Indeed, $DW=\zeta Dw+\zeta'w$ and $D(\zeta\vartheta)=\zeta D\vartheta+\zeta'\vartheta$, so $\mathfrak b(W,\vartheta)=\mathfrak b(w,\zeta\vartheta)+\iint\zeta'(w\,\overline{D\vartheta}-\bar\vartheta\,Dw)$; the first term vanishes by Lemma~\ref{lem:weak}(b), and $\iint\zeta'w\,\overline{D\vartheta}=-\iint D(\zeta'w)\bar\vartheta=-\iint(\zeta''w+\zeta'Dw)\bar\vartheta$. By Lemma~\ref{lem:weak}(c), summed over unit intervals,
+\begin{equation}\label{eq:Wdecay}
+\int_{-\infty}^0e^{-2\sigma t}\bigl(\|W(t)\|_{H^1}^2+\|DW(t)\|^2\bigr)\,dt<\infty\qquad\text{for every }\sigma<\tfrac12 .
+\end{equation}
+
+\subsection{The quadratic pencil}\label{subsec:pencil}
+For $\mu\in\C$ and $\varphi,\chi\in\cV$ let
+\begin{equation}\label{eq:ellmu}
+\begin{split}
+\ell_\mu(\varphi,\chi)&=\langle(\mu-\beta J)\varphi,(\bar\mu+\beta J)\chi\rangle-\langle\nabla\varphi,\nabla\chi\rangle-\tfrac14\langle\varphi,\chi\rangle\\
+&=\mu^2\langle\varphi,\chi\rangle-2\beta\mu\langle J\varphi,\chi\rangle-\beta^2\langle J\varphi,J\chi\rangle-\langle\nabla\varphi,\nabla\chi\rangle-\tfrac14\langle\varphi,\chi\rangle,
+\end{split}
+\end{equation}
+and let $L(\mu)\colon\cV\to\cV^*$ be the operator with $\langle L(\mu)\varphi,\chi\rangle=\ell_\mu(\varphi,\chi)$; formally $L(\mu)=(\mu-\beta J)^2-\mathsf B$. For $\chi_0\in C_c^\infty(\R)$ real, $\psi\in\cV$ and $\check\chi_0(\mu)=\int e^{\mu t}\chi_0(t)\,dt$, a direct computation gives
+\begin{equation}\label{eq:bexp}
+\mathfrak b\bigl(e^{\mu t}\varphi,\chi_0\otimes\psi\bigr)=-\check\chi_0(\mu)\,\ell_\mu(\varphi,\psi),
+\end{equation}
+so $e^{\mu t}\varphi$ is a solution on $\R$ if and only if $L(\mu)\varphi=0$. Let $\fS=\{\mu\in\C:L(\mu)\text{ is not invertible}\}$.
+
+Let $a(\varphi,\chi)=\langle\nabla\varphi,\nabla\chi\rangle+\frac14\langle\varphi,\chi\rangle+\beta^2\langle J\varphi,J\chi\rangle$; this is an inner product on $\cV$ equivalent to the $H^1$ inner product, and we let $\mathsf A\colon\cV\to\cV^*$ be its Riesz isomorphism, $\langle\mathsf A\varphi,\chi\rangle=a(\varphi,\chi)$. Let $\iota,\tilde J\colon\cV\to\cV^*$ be given by $\langle\iota\varphi,\chi\rangle=\langle\varphi,\chi\rangle$ and $\langle\tilde J\varphi,\chi\rangle=\langle J\varphi,\chi\rangle$. They are compact, since $\cV\hookrightarrow L^2$ is compact (Rellich, after extension by zero to $S^2$) and so is its adjoint $L^2\hookrightarrow\cV^*$. Then $L(\mu)=-\mathsf A+\mu^2\iota-2\beta\mu\tilde J$.
+
+\begin{lemma}\label{lem:fredholm}
+$L(\mu)=-\mathsf A(I-K(\mu))$ with $K(\mu)=\mu^2K_2+\mu K_1$, where $K_2=\mathsf A^{-1}\iota$ and $K_1=-2\beta\mathsf A^{-1}\tilde J$ are compact operators on $\cV$. Hence $L(\mu)$ is Fredholm of index $0$ for every $\mu$, $\fS$ is a discrete subset of $\C$, $\mu\mapsto L(\mu)^{-1}\in\mathcal L(\cV^*,\cV)$ is meromorphic on $\C$ and holomorphic off $\fS$, and $\mu\in\fS$ if and only if $L(\mu)\varphi=0$ for some $\varphi\ne0$. Moreover $\fS$ is invariant under $\mu\mapsto\bar\mu$ and $\mu\mapsto-\bar\mu$.
+\end{lemma}
+
+\begin{proof}
+The factorization is immediate, and $I-K(\mu)$ is Fredholm of index $0$. Since $L(0)=-\mathsf A$ is invertible, the analytic Fredholm theorem \cite[Theorem~VI.14]{RS} applied to $K(\mu)$ gives the statements on $\fS$ and $L(\mu)^{-1}$, and for $\mu\in\fS$ a nonzero solution of $K(\mu)\varphi=\varphi$. The coefficients of $\ell_\mu$ are real, so $L(\bar\mu)\bar\varphi=\overline{L(\mu)\varphi}$; and $\ell_\mu(\varphi,\chi)=\overline{\ell_{-\bar\mu}(\chi,\varphi)}$ by the skew-symmetry of $J$, so $L(-\bar\mu)$ is the adjoint of $L(\mu)$.
+\end{proof}
+
+\begin{thmL}{S}\label{thm:S}
+Let $T$ be spiral-invariant with $\lambda_1(\Sigma)>0$.
+\begin{enumerate}
+\item[(a)] Let $\varphi\in\cV$, $\|\varphi\|=1$, and put $b=\|\nabla\varphi\|^2+\frac14$, $\kappa=-i\langle J\varphi,\varphi\rangle\in\R$, $j=\|J\varphi\|$ and $\rho=(b+\beta^2(j^2-\kappa^2))^{1/2}$. Then $\ell_\mu(\varphi,\varphi)=(\mu-z_+)(\mu-z_-)$ with $z_\pm=i\beta\kappa\pm\rho$, and $\rho\ge\sqrt b\ge\gamma_1$, $|\beta\kappa|\le|\beta|m_X\rho$.
+\item[(b)] Every $\mu\in\fS$ equals $z_+$ or $z_-$ for some $\varphi$ as in (a). Hence
+\[
+\fS\subset\mathcal S_*=\bigl\{\mu:|\Rea\mu|\ge\gamma_1,\ |\Ima\mu|\le\tan\theta_*\,|\Rea\mu|\bigr\}.
+\]
+\item[(c)] Let $\theta_*<\theta_0\le\pi/2$, $s_0=\sin(\theta_0-\theta_*)$ and $\Gamma_{\theta_0}=\{0\}\cup\{\mu\ne0:\theta_0\le|\arg\mu|\le\pi-\theta_0\}$. For $\mu\in\Gamma_{\theta_0}$ and $\varphi\in\cV$, $|\ell_\mu(\varphi,\varphi)|\ge s_0^2\max(|\mu|,\gamma_1)^2\|\varphi\|^2$ and $|\ell_\mu(\varphi,\varphi)|\ge\frac{s_0^2}2\|\nabla\varphi\|^2$; $L(\mu)$ is invertible, and for $f\in L^2$
+\[
+\|L(\mu)^{-1}f\|\le\frac{\|f\|}{s_0^2\max(|\mu|,\gamma_1)^2},\qquad\|\nabla L(\mu)^{-1}f\|\le\frac{\sqrt2\,\|f\|}{s_0^2\max(|\mu|,\gamma_1)} .
+\]
+\item[(d)] If $0\le\gamma<\gamma_1$ and $|\Rea\mu|\le\gamma$, then $|\ell_\mu(\varphi,\varphi)|\ge(1-\gamma/\gamma_1)^2(\|\nabla\varphi\|^2+\frac14\|\varphi\|^2)$, and $L(\mu)$ is invertible.
+\end{enumerate}
+\end{thmL}
+
+\begin{proof}
+(a) $\langle\varphi,J\varphi\rangle=-\langle J\varphi,\varphi\rangle$, so $\langle J\varphi,\varphi\rangle=i\kappa$ is imaginary, and $\ell_\mu(\varphi,\varphi)=\mu^2-2i\beta\kappa\mu-\beta^2j^2-b=(\mu-i\beta\kappa)^2-\rho^2$. By the Cauchy--Schwarz inequality $|\kappa|\le j$, so $\rho^2\ge b\ge\lambda_1(\Sigma)+\frac14=\gamma_1^2$, and $|\kappa|\le j\le m_X\|\nabla\varphi\|\le m_X\rho$.
+
+(b) If $L(\mu)\varphi=0$ with $\|\varphi\|=1$, then $\ell_\mu(\varphi,\varphi)=0$, so $\mu=z_\pm$, and $|\Rea z_\pm|=\rho\ge\gamma_1$, $|\Ima z_\pm|=|\beta\kappa|\le\tan\theta_*\,\rho$.
+
+(c) Let $\|\varphi\|=1$. By (a), $|\arg z_+|\le\theta_*$ and $|\arg z_--\pi|\le\theta_*$, so for $\mu\in\Gamma_{\theta_0}\setminus\{0\}$ the angle $\vartheta$ between $\mu$ and $z_\pm$ lies in $[\theta_0-\theta_*,\pi]$. If $\vartheta\ge\pi/2$, then $|\mu-z_\pm|^2\ge|\mu|^2+|z_\pm|^2$; if $\vartheta<\pi/2$, then $|\mu-z_\pm|\ge\max(|\mu|,|z_\pm|)\sin\vartheta$. In both cases $|\mu-z_\pm|\ge s_0\max(|\mu|,|z_\pm|)\ge s_0\max(|\mu|,\rho)$, and this holds trivially for $\mu=0$. Hence $|\ell_\mu(\varphi,\varphi)|\ge s_0^2\max(|\mu|,\rho)^2$, which is at least $s_0^2\max(|\mu|,\gamma_1)^2$ and at least $\frac{s_0^2}2(|\mu|^2+b)$. By homogeneity this gives both lower bounds. They show that $L(\mu)$ is injective, hence invertible by Lemma~\ref{lem:fredholm}. If $\varphi=L(\mu)^{-1}f$, then $\ell_\mu(\varphi,\varphi)=\langle f,\varphi\rangle$, so $s_0^2\max(|\mu|,\gamma_1)^2\|\varphi\|^2\le\|f\|\|\varphi\|$ and $\frac{s_0^2}2\|\nabla\varphi\|^2\le\|f\|\|\varphi\|\le\|f\|^2/(s_0^2\max(|\mu|,\gamma_1)^2)$.
+
+(d) For $\|\varphi\|=1$, $|\mu-z_\pm|\ge|\Rea\mu\mp\rho|\ge\rho-\gamma\ge(1-\gamma/\gamma_1)\rho$, so $|\ell_\mu(\varphi,\varphi)|\ge(1-\gamma/\gamma_1)^2b$; conclude as in (c).
+\end{proof}
+
+\begin{remark}\label{rem:circular}
+If $\Sigma$ is invariant under the rotations $R_\alpha$, for instance for the circular cones, then $J$ commutes with $\Delta$, and the eigenfunctions of $L$ are $e^{im\phi}P(\vartheta)$ with $\mu=i\beta m\pm(\lambda+\frac14)^{1/2}$, where $\lambda$ runs over the Dirichlet eigenvalues of $\Sigma$ in the sector of azimuthal frequency $m$. For such $\Sigma$ the solutions $e^{(\mu-1/2)t}e^{im\phi}P(\vartheta)$ in the coordinates of Lemma~\ref{lem:spiralcoord} are the separated solutions of the cone in the ordinary polar coordinates, and the spiral frame only adds the phase $e^{i\beta mt}$; Proposition~\ref{prop:vertex} applies.
+\end{remark}
+
+\subsection{Expansion at the vertex and the dichotomy}\label{subsec:expansion}
+Assume (SH). The Laplace transform $\hat W(\mu)=\int_\R e^{-\mu t}W(t)\,dt\in\cV$ converges absolutely for $\Rea\mu<\frac12$ by \eqref{eq:Wdecay}. For all $\mu\in\C$ let $\hat F(\mu)=\int_{-1}^0e^{-\mu t}F(t)\,dt\in L^2$. Then $\hat F$ is entire and $\|\hat F(\mu)\|\le e^{\max(\Rea\mu,0)}\|F\|_{L^1(\R;L^2)}$.
+
+\begin{lemma}\label{lem:laplace}
+$L(\mu)\hat W(\mu)=\hat F(\mu)$ for $\Rea\mu<\frac12$. Consequently $L(\mu)^{-1}\hat F(\mu)$, which is meromorphic on $\C$ by Lemma~\ref{lem:fredholm}, extends $\hat W$; we denote the extension again by $\hat W$. It is holomorphic on $\{\Rea\mu<\gamma_1\}$, and its poles lie in $\fS_+=\fS\cap\{\Rea\mu\ge\gamma_1\}$.
+\end{lemma}
+
+\begin{proof}
+Let $\Rea\mu<\frac12$, $\psi\in C_c^\infty(\Sigma)$ and $\chi_0\in C_c^\infty(\R)$ with $\chi_0=1$ near $0$, and apply \eqref{eq:cutoff} to $\vartheta_n(t,\omega)=\chi_0(t/n)e^{-\bar\mu t}\psi(\omega)$. Since $\overline{D\vartheta_n}=-\chi_0(t/n)e^{-\mu t}\overline{(\bar\mu+\beta J)\psi}+n^{-1}\chi_0'(t/n)e^{-\mu t}\bar\psi$, letting $n\to\infty$ by dominated convergence, which applies by \eqref{eq:Wdecay}, gives
+\[
+-\Bigl\langle\int e^{-\mu t}DW\,dt,(\bar\mu+\beta J)\psi\Bigr\rangle+\langle\nabla\hat W(\mu),\nabla\psi\rangle+\tfrac14\langle\hat W(\mu),\psi\rangle=-\langle\hat F(\mu),\psi\rangle .
+\]
+An integration by parts in $t$, with the same cut-off, gives $\int e^{-\mu t}DW\,dt=(\mu-\beta J)\hat W(\mu)$. Hence $\ell_\mu(\hat W(\mu),\psi)=\langle\hat F(\mu),\psi\rangle$, and by density this holds for $\psi\in\cV$. Off $\fS$, $\hat W=L^{-1}\hat F$ on $\{\Rea\mu<\frac12\}$. By Theorem~\ref{thm:S}(d), $L^{-1}\hat F$ is holomorphic on $\{|\Rea\mu|<\gamma_1\}$, and $\gamma_1>\frac12$; so the extension is holomorphic on $\{\Rea\mu<\gamma_1\}$, and its poles lie in $\fS\cap\{\Rea\mu\ge\gamma_1\}$.
+\end{proof}
+
+By Theorem~\ref{thm:S}(b), $\fS\cap\{|\Rea\mu|\le M\}$ is bounded, hence finite, for every $M$; so $\Rea\fS$ is a discrete closed subset of $\R$.
+
+\begin{thmL}{X}\label{thm:X}
+Assume (SH), and let $\sigma>0$ with $\sigma\notin\Rea\fS$. Let $\mu_1,\dots,\mu_N$ be the poles of $\hat W$ with $\Rea\mu_j<\sigma$, and define $\cV$-valued polynomials $P_j$ by $e^{\mu_jt}P_j(t)=-\operatorname{Res}_{\mu=\mu_j}\bigl(e^{\mu t}\hat W(\mu)\bigr)$. Let $\mathcal R_\sigma(t)=\frac1{2\pi}\int_\R e^{(\sigma+i\tau)t}\hat W(\sigma+i\tau)\,d\tau$, defined as an inverse Fourier transform in $L^2$. Then, for almost every $t\in\R$,
+\[
+W(t)=\sum_{j=1}^Ne^{\mu_jt}P_j(t)+\mathcal R_\sigma(t),\qquad\int_\R e^{-2\sigma t}\|\mathcal R_\sigma(t)\|_{H^1}^2\,dt=\frac1{2\pi}\int_\R\|\hat W(\sigma+i\tau)\|_{H^1}^2\,d\tau<\infty,
+\]
+and each $e^{\mu_jt}P_j(t)$ is a solution on $\R$. If $\hat W$ has a pole of order $m$ at $\mu_j$, then $P_j$ has degree $m-1$; in particular $P_j\ne0$.
+\end{thmL}
+
+\begin{proof}
+Let $\theta_0=\frac12(\theta_*+\frac\pi2)$ and $\tau_0=\sigma\tan\theta_0$. If $0\le\Rea\mu\le\sigma$ and $|\Ima\mu|\ge\tau_0$, then $\mu\in\Gamma_{\theta_0}$, and Theorem~\ref{thm:S}(c) with the bound for $\hat F$ gives $\|\hat W(\mu)\|_{H^1}\le C_1(1+|\mu|)^{-1}$. On the line $\Rea\mu=\sigma$ there are no poles, so $\tau\mapsto\hat W(\sigma+i\tau)$ is continuous and lies in $L^2(\R;\cV)$, and the formula for $\mathcal R_\sigma$ is Plancherel's theorem for $\cV$-valued functions. The finitely many poles in $\{0\le\Rea\mu\le\sigma\}$ have $|\Ima\mu|<\tau_0$, since $\tan\theta_*<\tan\theta_0$.
+
+Let $\chi_0\in C_c^\infty(\R)$ be real, $\psi\in L^2$, and $g(\mu)=\check\chi_0(\mu)\langle\hat W(\mu),\psi\rangle$, where $\check\chi_0(\mu)=\int\chi_0(t)e^{\mu t}dt$ satisfies $|\check\chi_0(\mu)|\le C_k(1+|\Ima\mu|)^{-k}$ for $0\le\Rea\mu\le\sigma$. Integrate $g$ over the boundary of $[0,\sigma]\times[-M,M]$, $M>\tau_0$. The horizontal sides contribute $O(M^{-k})$. By Parseval's identity, $\frac1{2\pi i}\int_{\Rea\mu=0}g\,d\mu=\int\chi_0\langle W(t),\psi\rangle dt$ and $\frac1{2\pi i}\int_{\Rea\mu=\sigma}g\,d\mu=\int\chi_0\langle\mathcal R_\sigma(t),\psi\rangle dt$. By the residue theorem,
+\[
+\int\chi_0(t)\langle\mathcal R_\sigma(t)-W(t),\psi\rangle\,dt=\sum_j\operatorname{Res}_{\mu_j}g=\sum_j\int\chi_0(t)\bigl\langle\operatorname{Res}_{\mu_j}\bigl(e^{\mu t}\hat W(\mu)\bigr),\psi\bigr\rangle\,dt .
+\]
+Since $\chi_0$ and $\psi$ are arbitrary, the expansion holds almost everywhere. If $\hat W(\mu)=\sum_{k=1}^mc_{-k}(\mu-\mu_j)^{-k}+O(1)$ with $c_{-m}\ne0$, then $P_j(t)=-\sum_{k=1}^mc_{-k}t^{k-1}/(k-1)!$ has degree $m-1$.
+
+For the last claim let $\vartheta=\chi_0\otimes\psi$ with $\psi\in\cV$, and let $C$ be a small circle around $\mu_j$. By \eqref{eq:bexp} and Lemma~\ref{lem:laplace},
+\[
+\mathfrak b\bigl(e^{\mu_jt}P_j,\vartheta\bigr)=-\frac1{2\pi i}\oint_C\mathfrak b\bigl(e^{\mu t}\hat W(\mu),\vartheta\bigr)d\mu=\frac1{2\pi i}\oint_C\check\chi_0(\mu)\langle\hat F(\mu),\psi\rangle\,d\mu=0,
+\]
+since the last integrand is entire. Finite sums of such $\vartheta$ are dense in $C_c^\infty(\R\times\Sigma;\C)$ in the topology of $C^1$ convergence with supports in a fixed compact set, so $e^{\mu_jt}P_j$ is a solution on $\R$.
+\end{proof}
+
+\begin{lemma}\label{lem:trig}
+Let $Q(t)=\sum_{k=1}^Ke^{i\nu_kt}q_k$ with distinct $\nu_k\in\R$ and $q_k\in L^2$, not all zero. Then $\|Q(t)\|\le C_Q:=\sum_k\|q_k\|$ and $c_Q:=\inf_{s\in\R}\int_{s-1}^s\|Q(t)\|^2dt\ge g_0\sum_k\|q_k\|^2>0$, where $g_0>0$ is the smallest eigenvalue of the Gram matrix $G_{kl}=\int_0^1e^{i(\nu_k-\nu_l)u}du$.
+\end{lemma}
+
+\begin{proof}
+The first bound is clear. The functions $e^{i\nu_ku}$ are linearly independent on $(0,1)$, so their Gram matrix $(G_{kl})$ is positive definite, and $\sum_{k,l}G_{kl}a_k\bar a_l\ge g_0\sum_k|a_k|^2$ for $a\in\C^K$. For $s\in\R$ let $c_k=e^{i\nu_k(s-1)}q_k$. Then $\int_{s-1}^s\|Q(t)\|^2dt=\int_0^1\|\sum_ke^{i\nu_ku}c_k\|^2du=\sum_{k,l}G_{kl}\langle c_k,c_l\rangle$, and expanding the $c_k$ in an orthonormal basis of $L^2$ shows that this is at least $g_0\sum_k\|c_k\|^2=g_0\sum_k\|q_k\|^2$.
+\end{proof}
+
+\begin{thmL}{Y}\label{thm:Y}
+Assume (SH), and let $\mathcal P$ be the set of poles of $\hat W$. Exactly one of the following holds.
+\begin{enumerate}
+\item[(i)] $\mathcal P\ne\varnothing$. Let $a=\min\Rea\mathcal P\ (\ge\gamma_1)$, let $n$ be the largest degree of the polynomials $P_j$ with $\Rea\mu_j=a$, and write $\sum_{\Rea\mu_j=a}e^{\mu_jt}P_j(t)=e^{at}\sum_{k=0}^nt^kQ_k(t)$, where the $Q_k$ are trigonometric polynomials as in Lemma~\ref{lem:trig} and $Q=Q_n\not\equiv0$. Then there are $s_*\le-1$ and $0<c\le C$ such that $c|s|^{2n}e^{(2+2a)s}\le H_h(0,e^s)\le C|s|^{2n}e^{(2+2a)s}$ for $s\le s_*$, and $N_h(0,\cdot)$ is bounded on $(0,r_1]$ for every $r_1<R/2$. Moreover, $N_h(0,e^s)-\Pi(s)\to0$ as $s\to-\infty$, where
+\begin{equation}\label{eq:Pi}
+\Pi(s)=(2+2a)\log2+\log\frac{G(s+\log2)}{G(s)},\qquad G(s)=\int_0^\infty e^{-(2+2a)\tau}\|Q(s-\tau)\|^2d\tau=\sum_{k,l}\frac{\langle q_k,q_l\rangle\,e^{i(\nu_k-\nu_l)s}}{2+2a+i(\nu_k-\nu_l)}
+\end{equation}
+for $Q=\sum_ke^{i\nu_kt}q_k$. Thus $G$ is a trigonometric polynomial with $G\ge e^{-(2+2a)}c_Q>0$, and $\Pi$ is the logarithm of a ratio of two positive trigonometric polynomials. The error $N_h(0,e^s)-\Pi(s)$ is $O(1/|s|)$, and $O(e^{-\delta|s|})$ for some $\delta>0$ if $n=0$.
+\item[(ii)] $\mathcal P=\varnothing$. Then $\int_{-\infty}^{-1}e^{-2\sigma t}\|w(t)\|_{H^1}^2\,dt<\infty$ for every $\sigma\in\R$, $H_h(0,r)=O(r^K)$ as $r\to0$ for every $K$, and $\limsup_{r\to0}N_h(0,r)=\infty$.
+\end{enumerate}
+\end{thmL}
+
+\begin{proof}
+For $t\le-1$, $W=w$, and by Lemma~\ref{lem:spiralcoord}(b), $H_h(0,e^s)=\int_{-\infty}^se^{2t}\|w(t)\|^2dt$ for $s<\log R$. Let $\|\cdot\|_s$ be the norm of $L^2((-\infty,s),e^{2t}dt;L^2)$.
+
+(i) Choose $\sigma\notin\Rea\fS$ with $a<\sigma<\min(\Rea\mathcal P\cap(a,\infty))$ (the minimum of the empty set being $\infty$). By Theorem~\ref{thm:X}, $w=M+\mathcal R_\sigma$ on $(-\infty,-1]$ with $M(t)=e^{at}\sum_{k\le n}t^kQ_k(t)$. Let $C_2=\sum_kC_{Q_k}$; for $t\le-1$, $\|M(t)\|\le C_2e^{at}(1+|t|)^n$ and $\|\sum_{k<n}t^kQ_k(t)\|\le C_2|t|^{n-1}$. For $t\le s\le-1$, $1+|t|\le(1+|s|)(1+s-t)$, so $\|M\|_s^2\le C_2^2c_{n,a}(1+|s|)^{2n}e^{(2+2a)s}$ with $c_{n,a}=\int_0^\infty e^{-(2+2a)\tau}(1+\tau)^{2n}d\tau$. Further $\|\mathcal R_\sigma\|_s\le C_Re^{(1+\sigma)s}$, where $C_R^2=\int e^{-2\sigma t}\|\mathcal R_\sigma\|^2dt$. On $[s-1,s]$ we have $|s|\le|t|\le|s|+1\le2|s|$, so by Minkowski's inequality
+\[
+\|M\|_s\ge e^{(1+a)(s-1)}\Bigl(\int_{s-1}^s\Bigl\|\sum_kt^kQ_k\Bigr\|^2\Bigr)^{1/2}\ge e^{(1+a)(s-1)}|s|^n\bigl(c_Q^{1/2}-2^{n-1}C_2/|s|\bigr),
+\]
+where for $n=0$ the bracket is $c_Q^{1/2}$. Choose $s_*\le-1$ with $2^{n-1}C_2/|s_*|\le\frac12c_Q^{1/2}$ and $C_Re^{(\sigma-a)s_*}\le\frac14c_Q^{1/2}e^{-(1+a)}$. For $s\le s_*$,
+\[
+\tfrac14c_Q^{1/2}e^{-(1+a)}|s|^ne^{(1+a)s}\le\|w\|_s=H_h(0,e^s)^{1/2}\le(C_2c_{n,a}^{1/2}+C_R)(1+|s|)^ne^{(1+a)s},
+\]
+which is the two-sided bound. Taking the ratio at $s+\log2$ and $s$, and using $(1+|s+\log2|)/|s|\le2$,
+\[
+N_h(0,e^s)\le(2+2a)\log2+2n\log2+2(1+a)+2\log\frac{4(C_2c_{n,a}^{1/2}+C_R)}{c_Q^{1/2}}\qquad(s\le s_*-\log2).
+\]
+For $e^{s_*}/2\le r\le r_1$ the doubling index is finite and continuous in $r$ by Lemma~\ref{lem:cont}, applied in $T\cap B(0,R')$ with $2r_1<R'<R$; so $N_h(0,\cdot)$ is bounded on $(0,r_1]$.
+
+For the asymptotics, substitute $t=s-\tau$:
+\begin{align*}
+\int_{-\infty}^se^{(2+2a)t}t^{2n}\|Q(t)\|^2dt&=s^{2n}e^{(2+2a)s}\int_0^\infty e^{-(2+2a)\tau}\Bigl(1+\frac\tau{|s|}\Bigr)^{2n}\|Q(s-\tau)\|^2d\tau\\
+&=s^{2n}e^{(2+2a)s}\bigl(G(s)+O(1/|s|)\bigr).
+\end{align*}
+The terms of $\|M\|_s^2$ that involve some $Q_k$ with $k<n$ are $O(|s|^{2n-1}e^{(2+2a)s})$. Moreover, $|\langle M,\mathcal R_\sigma\rangle_s|+\|\mathcal R_\sigma\|_s^2=O(|s|^ne^{(2+a+\sigma)s})$. Hence $H_h(0,e^s)=s^{2n}e^{(2+2a)s}(G(s)+O(1/|s|))$, and if $n=0$ the error is $O(e^{(\sigma-a)s})$. Since $e^{-(2+2a)}c_Q\le G\le C_Q^2/(2+2a)$ (the lower bound from $\tau\in[0,1]$), taking logarithms gives $N_h(0,e^s)=\Pi(s)+O(1/|s|)$, the term $2n\log(|s+\log2|/|s|)$ being $O(1/|s|)$; for $n=0$ the error is $O(e^{(\sigma-a)s})$. The formula for $G$ follows from $\|Q(t)\|^2=\sum_{k,l}\langle q_k,q_l\rangle e^{i(\nu_k-\nu_l)t}$.
+
+(ii) By Theorem~\ref{thm:X}, $W=\mathcal R_\sigma$ for every $\sigma>0$ with $\sigma\notin\Rea\fS$, so $\int e^{-2\sigma t}\|W\|_{H^1}^2<\infty$ for these $\sigma$, hence for all $\sigma$, since $e^{-2\sigma t}$ increases with $\sigma$ for $t<0$. For $s\le-1$, $H_h(0,e^s)\le e^{(2+2\sigma)s}\int e^{-2\sigma t}\|\mathcal R_\sigma\|^2$, so $H_h(0,r)=O(r^{2+2\sigma})$ for every $\sigma$. If $N_h(0,t)\le S$ for $t\le r_0$, then $H_h(0,2^{-k}r_0)\ge e^{-kS}H_h(0,r_0)$, so $H_h(0,r)\ge c\,r^{S/\log2}$ for $r\le r_0$, a contradiction.
+
+The two cases are exclusive, and in case (i) $H_h(0,r)$ is not $O(r^{3+2a})$.
+\end{proof}
+
+\subsection{Strong unique continuation for moderate twist}\label{subsec:SUC}
+We use the following classical facts. (1) For a Hilbert space $\mathcal H$ and $B$ in the Schatten class $S_3(\mathcal H)$, the regularized determinant $\det_3(I+B)=\det\bigl((I+B)e^{-B+B^2/2}\bigr)$ is defined and continuous on $S_3$; $z\mapsto\det_3(I+B_0+zB_1)$ is entire for $B_0,B_1\in S_3$; $\det_3(I+B)\ne0$ if and only if $I+B$ is invertible; $\det_3(I+B)=\det(I+B)\exp(-\operatorname{tr}B+\frac12\operatorname{tr}B^2)$ for trace class $B$; and $\det_3(I+B)=\prod_k(1+\lambda_k)e^{-\lambda_k+\lambda_k^2/2}$ over the eigenvalues of $B$, with multiplicity \cite[Ch.~9]{Si}, \cite[Ch.~IX]{GGK}. (2) Weyl's inequality $\sum_k|\lambda_k(B)|^q\le\sum_ks_k(B)^q=\|B\|_q^q$ for $q>0$ \cite[Ch.~1]{Si}. (3) The zeros $(a_n)$ of an entire function of order at most $\rho$ have convergence exponent at most $\rho$, and Hadamard's factorization theorem holds \cite[\S\S8.22--8.24]{Ti}. (4) Phragm\'en--Lindel\"of: if $f$ is holomorphic in an open sector of opening $\pi/\alpha$, continuous on its closure, $|f|\le M$ on the two bounding rays, and $|f(\mu)|=O(\exp(|\mu|^{\beta'}))$ with $\beta'<\alpha$, then $|f|\le M$ in the sector \cite[\S5.61]{Ti}.
+
+\begin{lemma}\label{lem:schatten}
+Let $\nu_1\le\nu_2\le\cdots$ be the eigenvalues of the self-adjoint operator on $L^2$ associated with the form $a$. Then $\nu_k\ge k/4$. Equip $\cV$ with the inner product $a$, and let $E=\mathsf A^{-1}|_{L^2}\colon L^2\to\cV$. Then $s_k(E)=\nu_k^{-1/2}\le2k^{-1/2}$, $K_2=EE^*$ is nonnegative with $s_k(K_2^{1/2})=\nu_k^{-1/2}$, and $K_1=-2\beta EJ$ with $\|J\|_{\cV\to L^2}\le m_X$. Hence, for $q>2$, $\|K_2^{1/2}\|_q^q\le2^q\zeta(q/2)$, $\|K_1\|_q\le2|\beta|m_X\|E\|_q$, and the operator
+\[
+\mathbb K=\begin{pmatrix}K_1&K_2^{1/2}\\ K_2^{1/2}&0\end{pmatrix}\quad\text{on }\cV\oplus\cV
+\]
+lies in $S_q$.
+\end{lemma}
+
+\begin{proof}
+$a(\varphi,\varphi)\ge\|\nabla\varphi\|^2+\frac14\|\varphi\|^2$, and $\cV$ embeds in $H^1(S^2)$ by extension by zero, so by the min-max principle $\nu_k\ge l(l+1)+\frac14$, where $l^2<k\le(l+1)^2$; since $l\ge\sqrt k-1$, $\nu_k\ge(\sqrt k-\frac12)^2\ge k/4$. The adjoint of $E$ is the embedding $\cV\hookrightarrow L^2$, because $a(\varphi,Ef)=\langle\varphi,f\rangle$; so $E^*E$ is the inverse of the operator associated with $a$, which gives $s_k(E)$, and $K_2=\mathsf A^{-1}\iota=EE^*$ has the same nonzero eigenvalues $\nu_k^{-1}$. $K_1=-2\beta\mathsf A^{-1}\tilde J=-2\beta EJ$ and $\|J\varphi\|\le m_X\|\nabla\varphi\|\le m_Xa(\varphi,\varphi)^{1/2}$. Finally $\|\mathbb K\|_q\le\|K_1\|_q+2\|K_2^{1/2}\|_q$.
+\end{proof}
+
+\begin{lemma}\label{lem:linearize}
+$\mu\notin\fS$ if and only if $I-\mu\mathbb K$ is invertible on $\cV\oplus\cV$, and then $(I-K(\mu))^{-1}g=\pi_1(I-\mu\mathbb K)^{-1}(g,0)$ and $L(\mu)^{-1}=-(I-K(\mu))^{-1}\mathsf A^{-1}$, where $\pi_1$ is the first projection.
+\end{lemma}
+
+\begin{proof}
+$(I-\mu\mathbb K)(x,y)=(g_1,g_2)$ if and only if $y=g_2+\mu K_2^{1/2}x$ and $(I-\mu K_1-\mu^2K_2)x=g_1+\mu K_2^{1/2}g_2$. So $I-\mu\mathbb K$ is invertible if $I-K(\mu)$ is; and if $(I-K(\mu))x=0$ with $x\ne0$, then $(x,\mu K_2^{1/2}x)\in\ker(I-\mu\mathbb K)$. The formulas follow, with Lemma~\ref{lem:fredholm}.
+\end{proof}
+
+\begin{lemma}\label{lem:order}
+Let $2<q\le3$ and $\delta(\mu)=\det_3(I-\mu\mathbb K)$. Then $\delta$ is entire, $\delta(0)=1$, its zero set is $\fS$, and $|\delta(\mu)|\le\exp(9|\mu|^q\|\mathbb K\|_q^q)$. For $x,y\in\cV\oplus\cV$ the function $\mu\mapsto\delta(\mu)\langle(I-\mu\mathbb K)^{-1}x,y\rangle$ extends to an entire function $\mathcal D_{x,y}$ with
+\[
+|\mathcal D_{x,y}(\mu)|\le\|x\|\|y\|\Bigl(\exp\bigl(9(|\mu|\|\mathbb K\|_q+1)^q+|\mu|\|\mathbb K\|+\tfrac32\bigr)+\exp\bigl(9|\mu|^q\|\mathbb K\|_q^q\bigr)\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+First, $\log|(1+z)e^{-z+z^2/2}|\le9|z|^q$ for $z\in\C$ and $2\le q\le3$. For $|z|\le\frac12$ the left side is the real part of $\sum_{k\ge3}(-1)^{k+1}z^k/k$, hence at most $\frac{|z|^3}{3(1-|z|)}\le|z|^q$. For $|z|\ge\frac12$ it is at most $\log(1+|z|)+|z|+\frac12|z|^2\le2|z|+\frac12|z|^2\le(2^q+2^{q-3})|z|^q\le9|z|^q$. With fact (1) and Weyl's inequality this gives $|\det_3(I+B)|\le\exp(9\|B\|_q^q)$ for $B\in S_q$. The statements on $\delta$ follow from fact (1) and Lemma~\ref{lem:linearize}. For $\|x\|=\|y\|=1$ and the rank-one operator $x\otimes y^*\colon z\mapsto\langle z,y\rangle x$, computing first for trace class $B$ and then by continuity, $\det_3(I+B+x\otimes y^*)=\det_3(I+B)(1+\langle(I+B)^{-1}x,y\rangle)\exp(-\langle x,y\rangle+\langle Bx,y\rangle+\frac12\langle x,y\rangle^2)$ when $I+B$ is invertible. With $B=-\mu\mathbb K$,
+\[
+\mathcal D_{x,y}(\mu)=\det\nolimits_3(I-\mu\mathbb K+x\otimes y^*)\exp\bigl(\langle x,y\rangle+\mu\langle\mathbb Kx,y\rangle-\tfrac12\langle x,y\rangle^2\bigr)-\delta(\mu)
+\]
+is entire and equals $\delta(\mu)\langle(I-\mu\mathbb K)^{-1}x,y\rangle$ off $\fS$; since $\|x\otimes y^*\|_q=1$, the bound follows. For general $x,y$ use sesquilinearity.
+\end{proof}
+
+\begin{lemma}\label{lem:quotient}
+Let $f$ and $g\not\equiv0$ be entire of order at most $\rho$, with $f/g$ entire. Then $f/g$ has order at most $\rho$.
+\end{lemma}
+
+\begin{proof}
+Dividing by a power of $z$, we may assume $g(0)\ne0$. Let $p_0=\lfloor\rho\rfloor$ and $E(u,p)=(1-u)\exp(\sum_{j\le p}u^j/j)$. Let $(a_n)$ and $(b_n)$ be the nonzero zeros of $g$ and of $f$, repeated according to multiplicity. By fact (3), $\sum_n|a_n|^{-p_0-1}<\infty$ and $\sum_n|b_n|^{-p_0-1}<\infty$, and by Hadamard's theorem $g=e^P\prod E(z/a_n,p_0)$ and $f=z^ke^Q\prod E(z/b_n,p_0)$ with polynomials of degree at most $\rho$ (raising the genus to $p_0$ changes the exponential factor by a polynomial of degree at most $p_0$). Since $f/g$ is entire, $(a_n)$ is contained in $(b_n)$ as a multiset, and $f/g=z^ke^{Q-P}\Pi_c$, where $\Pi_c=\prod E(z/c_n,p_0)$ over the remaining zeros $(c_n)$, whose convergence exponent $\rho_c$ is at most $\rho$. For $\lambda\in[p_0,p_0+1]$, $\lambda>0$, $\log|E(u,p_0)|\le C_\lambda|u|^\lambda$: for $|u|\le\frac12$ because $|\log E(u,p_0)|\le\sum_{j>p_0}|u|^j\le2|u|^{p_0+1}$, and for $|u|\ge\frac12$ because $\log|E(u,p_0)|\le\log(1+|u|)+\sum_{j\le p_0}|u|^j$. Taking $\lambda=\max(p_0,\rho_c+\eps)\le p_0+1$ gives $\log|\Pi_c(z)|\le C_\lambda|z|^\lambda\sum|c_n|^{-\lambda}$, so $\Pi_c$ has order at most $\max(p_0,\rho_c)\le\rho$, and so does $f/g$.
+\end{proof}
+
+The angle condition enters only through the following lemma, Phragm\'en--Lindel\"of applied to (a matrix element of) the resolvent.
+
+\begin{lemma}\label{lem:PL}
+Let $0<\theta_0<\pi/4$, $c\in\R$, $M\ge0$, and let $G$ be an entire function of order at most $2$ with $|G(\mu)|\le Me^{c\Rea\mu}(1+|\mu|)^{-2}$ for $\Rea\mu\ge0$, $\theta_0\le|\arg\mu|\le\pi/2$. Then $|G(\mu)|\le Me^{c\Rea\mu}|1+\mu|^{-2}$ for $\Rea\mu\ge0$. If moreover $G(\mu)=\int_\R e^{-\mu t}g(t)\,dt$ for $\Rea\mu>0$, where $g$ vanishes on $(0,\infty)$ and $e^{-\sigma t}g\in L^1\cap L^2(\R)$ for every $\sigma>0$, then $g=0$ almost everywhere on $(-\infty,-c)$.
+\end{lemma}
+
+\begin{proof}
+$f(\mu)=(1+\mu)^2e^{-c\mu}G(\mu)$ is entire of order at most $2$ and satisfies $|f|\le M$ on $\{\Rea\mu\ge0,\ \theta_0\le|\arg\mu|\le\pi/2\}$. The sector $\{|\arg\mu|<\theta_0\}$ has opening $\pi/\alpha$ with $\alpha=\pi/(2\theta_0)>2$, and $f=O(\exp(|\mu|^{\beta'}))$ for every $\beta'>2$; fact (4) with $\beta'\in(2,\alpha)$ gives $|f|\le M$ in the sector. For the second statement let $\sigma>0$. Then $\tau\mapsto G(\sigma+i\tau)$ is the Fourier transform of $e^{-\sigma t}g$, and by Plancherel's theorem
+\[
+\int|g(t)|^2e^{-2\sigma t}dt=\frac1{2\pi}\int|G(\sigma+i\tau)|^2d\tau\le\frac{M^2e^{2c\sigma}}{2\pi}\int\frac{d\tau}{((1+\sigma)^2+\tau^2)^2}\le M^2e^{2c\sigma}.
+\]
+For $\eps>0$ it follows that $\int_{-\infty}^{-c-\eps}|g|^2\le e^{-2\sigma(c+\eps)}M^2e^{2c\sigma}=M^2e^{-2\sigma\eps}\to0$ as $\sigma\to\infty$.
+\end{proof}
+
+\begin{thmL}{U}\label{thm:U}
+Assume (SH) and $|\beta|m_X<1$, that is, $\theta_*<\pi/4$. Then case~(ii) of Theorem~\ref{thm:Y} does not occur; hence $N_h(0,\cdot)$ is bounded on $(0,r_1]$ for every $r_1<R/2$, and $H_h(0,r)\ge cr^K$ for some $c,K>0$.
+\end{thmL}
+
+\begin{proof}
+Suppose that case~(ii) holds. By Theorem~\ref{thm:Y}(ii) and Lemma~\ref{lem:weak}, $e^{-\sigma t}W\in L^1\cap L^2(\R;\cV)$ for every $\sigma\in\R$, so $\hat W(\mu)=\int e^{-\mu t}W\,dt$ converges for every $\mu$ and is entire, and by uniqueness of meromorphic continuation it coincides with the extension of Lemma~\ref{lem:laplace}; hence $L(\mu)\hat W(\mu)=\hat F(\mu)$ for all $\mu$. Fix $\varphi\in L^2$ and let $G_\varphi(\mu)=\langle\hat W(\mu),\varphi\rangle$, an entire function.
+
+\emph{Step 1: bounds off the sector.} Fix $\theta_0\in(\theta_*,\pi/4)$ and $s_0=\sin(\theta_0-\theta_*)$. For $\mu\in\Gamma_{\theta_0}$ with $\Rea\mu\ge0$, Theorem~\ref{thm:S}(c) gives $|G_\varphi(\mu)|\le e^{\Rea\mu}\|F\|_{L^1(\R;L^2)}\|\varphi\|/(s_0^2\max(|\mu|,\gamma_1)^2)\le Me^{\Rea\mu}(1+|\mu|)^{-2}$ with $M=s_0^{-2}(1+\gamma_1^{-1})^2\|F\|_{L^1(\R;L^2)}\|\varphi\|$.
+
+\emph{Step 2: order.} Off $\fS$, by Lemma~\ref{lem:linearize}, $\hat W(\mu)=-\pi_1(I-\mu\mathbb K)^{-1}(\mathsf A^{-1}\hat F(\mu),0)$, and $\langle\phi,\varphi\rangle=a(\phi,\mathsf A^{-1}\varphi)$ for $\phi\in\cV$. Hence $G_\varphi(\mu)=-\langle(I-\mu\mathbb K)^{-1}x(\mu),y\rangle$ with $x(\mu)=(\mathsf A^{-1}\hat F(\mu),0)$ and $y=(\mathsf A^{-1}\varphi,0)$, and
+\[
+\delta(\mu)G_\varphi(\mu)=-\int_{-1}^0e^{-\mu t}\mathcal D_{x_t,y}(\mu)\,dt,\qquad x_t=(\mathsf A^{-1}F(t),0).
+\]
+By Lemma~\ref{lem:order} the right side is entire and bounded by $\exp(C(1+|\mu|)^q)$, for each $q\in(2,3]$; so $\delta G_\varphi$ and $\delta$ are entire of order at most $q$, and by Lemma~\ref{lem:quotient} so is $G_\varphi$. Hence $G_\varphi$ has order at most $2$.
+
+\emph{Step 3.} Lemma~\ref{lem:PL} with $c=1$ applies to $G_\varphi$ and $g(t)=\langle W(t),\varphi\rangle$, and gives $\langle W(t),\varphi\rangle=0$ for almost every $t<-1$. Letting $\varphi$ run through a countable dense set, $w=W=0$ on $(-\infty,-1)\times\Sigma$, so $h=0$ on $T\cap B(0,e^{-1})$, and $h\equiv0$ on the connected set $T\cap B(0,R)$ by real analyticity. This contradicts (SH). The remaining statements are Theorem~\ref{thm:Y}(i).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:U1}]
+Let $T$, $\Omega$, $B=B(0,R)$ and $h$ be as in Proposition~\ref{prop:D}. Since $\Omega\cap B=T\cap B$, also $\partial\Omega\cap B=\partial T\cap B$ and $\overline\Omega\cap B=\overline T\cap B$, and $h\not\equiv0$ on $T\cap B$ by real analyticity. By Lemma~\ref{lem:spiralcone}, $T$ is spiral-invariant with $\lambda_1(\Sigma)>0$ and $|\beta|m_X<1$. After replacing $h$ by $h\circ\Lambda_s$ as after (SH), Theorem~\ref{thm:U} applies, and $\limsup_{r\to0}N_h(0,r)<\infty$. Proposition~\ref{prop:D} gives $S(h)<\infty$.
+\end{proof}
+
+\begin{remark}\label{rem:angle}
+The bound $\theta_0<\pi/4$ is where the hypothesis $|\beta|m_X<1$ is used, and it is sharp for Lemma~\ref{lem:PL}: $e^{\mu^2}$ has order $2$ and is bounded on $\{\pi/4\le|\arg\mu|\le3\pi/4\}$. By Theorem~\ref{thm:S}(c), for every $\theta_0>\theta_*$ the resolvent is bounded on the rays $\arg\mu=\pm\theta_0$, but the order bound $2$ does not allow Phragm\'en--Lindel\"of in sectors of opening $\pi/2$ or more.
+\end{remark}
+
+\subsection{Gauges}\label{subsec:gauge}
+The spheres $|y|=e^t$ in Lemma~\ref{lem:spiralcoord} can be replaced by other spiral-invariant surfaces. For a real function $g\in W^{1,\infty}(\Sigma)$ let $\rho_g(\Phi(t,\omega))=e^{t+g(\omega)}$, let $Y(y)=y+\beta X(y)=\frac{d}{ds}\Lambda_sy|_{s=1}$, let $\tau_g(\omega)\in[0,\infty)$ be the tangent of the angle between $\nabla\rho_g$ and $Y$ at $\Phi(t,\omega)$, which does not depend on $t$, and let $\theta_g=\arctan\esssup_\Sigma\tau_g$. For $g=0$ we have $\tau_g=|\beta||X|$, so the gauge angle is $\theta_*$. For $\mu\in\C$ and $\varphi,\chi\in\cV$ let $\ell^g_\mu(\varphi,\chi)=\ell_\mu(e^{\mu g}\varphi,e^{-\bar\mu g}\chi)$, and let $L^g(\mu)$ be the associated operator.
+
+\begin{lemma}\label{lem:gauge}
+Let $g\in W^{1,\infty}(\Sigma)$ be real, $\mathfrak a_1=1-\beta X\cdot\nabla g$, $\mathfrak a=\mathfrak a_1^2+|\nabla g|^2$ and $V=\mathfrak a_1\beta X-\nabla g$.
+\begin{enumerate}
+\item[(a)] $\ell^g_\mu(\varphi,\chi)=\mu^2\langle\mathfrak a\varphi,\chi\rangle-\mu\int_\Sigma\bigl((V\cdot\nabla\varphi)\bar\chi-\varphi\,V\cdot\nabla\bar\chi\bigr)d\sigma-\bigl(\langle\nabla\varphi,\nabla\chi\rangle+\beta^2\langle J\varphi,J\chi\rangle+\frac14\langle\varphi,\chi\rangle\bigr)$.
+\item[(b)] $L^g(\mu)$ is invertible if and only if $L(\mu)$ is.
+\item[(c)] $1+\tau_g^2=(1+\beta^2|X|^2)\,\mathfrak a$, so $\mathfrak a\ge(1+\beta^2)^{-1}$; equivalently, $\tau_g^2=(1+\beta^2|X|^2)(|q|^2+\beta^2q(X)^2)$ for the $1$-form $q=dg-\beta X^\flat/(1+\beta^2|X|^2)$. Moreover $|V\cdot\xi|^2\le\frac{\tau_g^2}{1+\tau_g^2}\,\mathfrak a\,(|\xi|^2+\beta^2|X\cdot\xi|^2)$ for $\xi\in\C^2\cong T_\omega S^2\otimes\C$, almost everywhere.
+\item[(d)] For $\varphi\ne0$ let $\mathcal A=\int\mathfrak a|\varphi|^2$, $\mathcal C=\|\nabla\varphi\|^2+\beta^2\|J\varphi\|^2+\frac14\|\varphi\|^2$ and $\mathcal K=\Ima\int\bar\varphi\,V\cdot\nabla\varphi$. Then $\ell^g_\mu(\varphi,\varphi)=\mathcal A(\mu-z_+)(\mu-z_-)$ with $z_\pm=(i\mathcal K\pm(\mathcal A\mathcal C-\mathcal K^2)^{1/2})/\mathcal A$, $|z_\pm|^2=\mathcal C/\mathcal A$, and $|\Ima z_\pm|\le\tan\theta_g\,|\Rea z_\pm|$.
+\item[(e)] If $\theta_g<\theta_0\le\pi/2$, $s_0=\sin(\theta_0-\theta_g)$ and $\mu\in\Gamma_{\theta_0}$, then $L^g(\mu)$ is invertible and $\|L^g(\mu)^{-1}f\|\le2(1+\beta^2)\|f\|/(s_0^2(|\mu|^2+\frac14))$ for $f\in L^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) With $Jg=X\cdot\nabla g$, $(\mu-\beta J)(e^{\mu g}\varphi)=e^{\mu g}(\mu\mathfrak a_1\varphi-\beta J\varphi)$, $(\bar\mu+\beta J)(e^{-\bar\mu g}\chi)=e^{-\bar\mu g}(\bar\mu\mathfrak a_1\chi+\beta J\chi)$, $\nabla(e^{\mu g}\varphi)=e^{\mu g}(\nabla\varphi+\mu\varphi\nabla g)$ and $\nabla(e^{-\bar\mu g}\chi)=e^{-\bar\mu g}(\nabla\chi-\bar\mu\chi\nabla g)$, and the factors $e^{\mu g}$ and $\overline{e^{-\bar\mu g}}=e^{-\mu g}$ cancel. Expanding, the coefficient of $\mu^2$ is $\langle(\mathfrak a_1^2+|\nabla g|^2)\varphi,\chi\rangle$, and the coefficient of $\mu$ is $\int(\beta\mathfrak a_1\varphi\,\overline{J\chi}-\beta\mathfrak a_1J\varphi\,\bar\chi+(\nabla g\cdot\nabla\varphi)\bar\chi-\varphi\,\nabla g\cdot\nabla\bar\chi)$, which is the stated one.
+
+(b) Multiplication by $e^{\pm\mu g}$ is an isomorphism of $\cV$, and $\langle L^g(\mu)\varphi,\chi\rangle=\langle L(\mu)(e^{\mu g}\varphi),e^{-\bar\mu g}\chi\rangle$.
+
+(c) By Lemma~\ref{lem:spiralcoord}, $|dy|^2=e^{2t}(dt^2+|d\omega+\beta X\,dt|^2)$, an orthonormal coframe up to the conformal factor being $dt$ and $d\omega+\beta X\,dt$. In it, $Y$ corresponds to $\partial_t=(\partial_t-\beta X)+\beta X$, of squared length $1+\beta^2|X|^2$, and $d(t+g)=\mathfrak a_1\,dt+\nabla g\cdot(d\omega+\beta X\,dt)$, of squared length $\mathfrak a$; and $d(t+g)(\partial_t)=1$. Angles are conformally invariant, so $\cos^2\angle(\nabla\rho_g,Y)=1/(\mathfrak a(1+\beta^2|X|^2))$. At a point with $X\ne0$ take an orthonormal frame with $X=|X|e_1$, and let $u=\beta|X|$ and $p=\nabla g=(p_1,p_2)$. Then $\mathfrak a_1=1-up_1$, $V=(u-(1+u^2)p_1,-p_2)$, and the identity $(1+u^2)(\mathfrak a_1^2+p_1^2)=1+(u-(1+u^2)p_1)^2$ gives
+\[
+\tau_g^2=(1+u^2)\mathfrak a-1=(u-(1+u^2)p_1)^2+(1+u^2)p_2^2=(1+u^2)\Bigl((1+u^2)\Bigl(p_1-\frac u{1+u^2}\Bigr)^2+p_2^2\Bigr),
+\]
+which is the $q$-form, since $q=(p_1-u/(1+u^2),p_2)$ and $q(X)=|X|q_1$. Further, $\sup_\xi|V\cdot\xi|^2/((1+u^2)\xi_1^2+\xi_2^2)=V_1^2/(1+u^2)+V_2^2=\mathfrak a-1/(1+u^2)=\mathfrak a\,\tau_g^2/(1+\tau_g^2)$ for real $\xi$, and complex $\xi$ follow by splitting into real and imaginary parts. Where $X=0$ the same formulas hold with $u=0$.
+
+(d) By (a), $\ell^g_\mu(\varphi,\varphi)=\mathcal A\mu^2-2i\mathcal K\mu-\mathcal C$. By (c) and the Cauchy--Schwarz inequality, $|\mathcal K|\le\mathcal A^{1/2}(\int|V\cdot\nabla\varphi|^2/\mathfrak a)^{1/2}\le\sin\theta_g\,(\mathcal A\mathcal C)^{1/2}$, so $\mathcal A\mathcal C-\mathcal K^2\ge\cos^2\theta_g\,\mathcal A\mathcal C>0$ and $|\Ima z_\pm|/|\Rea z_\pm|=|\mathcal K|/(\mathcal A\mathcal C-\mathcal K^2)^{1/2}\le\tan\theta_g$.
+
+(e) As in the proof of Theorem~\ref{thm:S}(c), $|\ell^g_\mu(\varphi,\varphi)|\ge s_0^2\mathcal A\max(|\mu|,|z_\pm|)^2\ge\frac{s_0^2}2(\mathcal A|\mu|^2+\mathcal C)\ge\frac{s_0^2}{2(1+\beta^2)}(|\mu|^2+\frac14)\|\varphi\|^2$, using $\mathfrak a\ge(1+\beta^2)^{-1}$. So $L^g(\mu)$ is injective, hence so is $L(\mu)$; by Lemma~\ref{lem:fredholm} and (b) both are invertible, and the bound follows as in Theorem~\ref{thm:S}(c).
+\end{proof}
+
+\begin{thmL}{U$'$}\label{thm:Uprime}
+Let $T$ be spiral-invariant with $\lambda_1(\Sigma)>0$, and let $g\in W^{1,\infty}(\Sigma)$ be real. Then
+\[
+\tan^2\theta_g=\esssup_{\Sigma}\Bigl[(1+\beta^2|X|^2)\bigl((1-\beta X\cdot\nabla g)^2+|\nabla g|^2\bigr)-1\Bigr],
+\]
+$\fS\subset\{\mu:|\Ima\mu|\le\tan\theta_g\,|\Rea\mu|\}$, and if $\theta_g<\pi/4$, then the conclusions of Theorem~\ref{thm:U} hold under (SH). For $g=0$ this is Theorem~\ref{thm:U}.
+\end{thmL}
+
+\begin{proof}
+The formula is Lemma~\ref{lem:gauge}(c). If $L(\mu)\varphi=0$ with $\varphi\ne0$, then $L^g(\mu)(e^{-\mu g}\varphi)=0$, so $\ell^g_\mu(\psi,\psi)=0$ for $\psi=e^{-\mu g}\varphi$, and Lemma~\ref{lem:gauge}(d) gives the inclusion. Let $\theta_g<\pi/4$ and suppose that case~(ii) of Theorem~\ref{thm:Y} holds. Adding a constant to $g$ changes neither $\tau_g$ nor $\theta_g$, so we may assume $\|g\|_\infty=\frac12\operatorname{osc}g$. We repeat the proof of Theorem~\ref{thm:U} with $\theta_0\in(\theta_g,\pi/4)$ and $s_0=\sin(\theta_0-\theta_g)$. Only Step~1 changes: since $\hat W(\mu)=e^{\mu g}L^g(\mu)^{-1}(e^{-\mu g}\hat F(\mu))$, Lemma~\ref{lem:gauge}(e) gives, for $\mu\in\Gamma_{\theta_0}$ with $\Rea\mu\ge0$,
+\[
+|G_\varphi(\mu)|\le e^{(1+2\|g\|_\infty)\Rea\mu}\,\frac{2(1+\beta^2)\|F\|_{L^1(\R;L^2)}\|\varphi\|}{s_0^2(|\mu|^2+\frac14)},
+\]
+and $(1+|\mu|)^2\le8(|\mu|^2+\frac14)$. Lemma~\ref{lem:PL} with $c=1+2\|g\|_\infty$ gives $w=0$ on $(-\infty,-1-2\|g\|_\infty)\times\Sigma$, and we conclude as before.
+\end{proof}
+
+\begin{proposition}\label{prop:orbits}
+If $\Sigma$ contains the orbit $\{R_\alpha\omega_0:\alpha\in\R\}$ of a point with $|X(\omega_0)|=x>0$, then $\tan\theta_g\ge|\beta|x$ for every real $g\in W^{1,\infty}(\Sigma)$. For $T$ as in Proposition~\ref{prop:D}, $\inf_g\tan\theta_g\ge|\beta|\,(1+((\max\psi)_+)^2)^{-1/2}$.
+\end{proposition}
+
+\begin{proof}
+By the proof of Lemma~\ref{lem:gauge}(c), $\tau_g\ge(1+u^2)|u/(1+u^2)-p_1|$, where $u=\beta|X|$ and $p_1=\nabla g\cdot X/|X|$. Let $(\vartheta,\phi)$ be polar coordinates, so that the orbit is $\{\vartheta=\vartheta_0\}$ with $\sin\vartheta_0=x$. Since $\Sigma$ is open, it contains the circles $\{\vartheta=\vartheta_1\}$ for $\vartheta_1$ near $\vartheta_0$, and for almost every such $\vartheta_1$ the restriction of $g$ to the circle is Lipschitz with derivative $\partial_\phi g=\sin\vartheta_1\,p_1$ almost everywhere. Then $p_1$ has mean zero on the circle, while $u/(1+u^2)$ is constant there; so $|u/(1+u^2)-p_1|\ge|u|/(1+u^2)$, that is, $\tau_g\ge|\beta|\sin\vartheta_1$, on a subset of positive length. By Fubini's theorem this holds on a set of positive area, so $\tan\theta_g\ge|\beta|\sin\vartheta_1$; let $\vartheta_1\to\vartheta_0$. For the cones, the circle $\{\vartheta=\vartheta_1\}$ lies in $\Sigma$ if and only if $\cot\vartheta_1>\max\psi$, and the supremum of $\sin\vartheta_1$ over these circles is $(1+((\max\psi)_+)^2)^{-1/2}$.
+\end{proof}
+
+\begin{proposition}\label{prop:strict}
+Let $\beta\ne0$, let $K\supset\Sigma$ be compact with $\max_K|X|=m_X$, and suppose that $Z=\{\omega\in K:|X(\omega)|=m_X\}$ contains no full orbit $\{R_\alpha\omega\}$. Then there is $g\in C^\infty(S^2)$ with $\max_K\tau_g<|\beta|m_X$; in particular $\theta_g<\theta_*$. For $T$ as in Proposition~\ref{prop:D} and $K=K_\beta=\{\omega\ne\pm e_3:\cot\vartheta\ge\psi(\phi-\beta\log\sin\vartheta)\}\cup\{e_3\}$, the hypothesis holds if and only if $(\min\psi)_+<(\max\psi)_+$; if $(\min\psi)_+=(\max\psi)_+$, then $\inf_g\tan\theta_g=|\beta|m_X$ by Proposition~\ref{prop:orbits}.
+\end{proposition}
+
+\begin{proof}
+The set $\{|X|=m_X\}$ consists of one or two circles $\{\vartheta=\vartheta_i\}$. Each $Z\cap\{\vartheta=\vartheta_i\}$ is a compact proper subset of its circle, so it lies in an open arc $I_i$ different from the circle. For small $r>0$ the sets $U_i=\{|\vartheta-\vartheta_i|<r,\ \phi\in I_i\}$ are disjoint and avoid the poles; on $U=\bigcup U_i$ fix a smooth branch $\phi_U$ of the azimuth, so $\nabla\phi_U=X/|X|^2$. Let $\chi\in C_c^\infty(U)$ with $\chi=1$ on a neighbourhood $U'$ of $Z$, and $g=\eps\chi\phi_U$, $\sgn\eps=\sgn\beta$. Let $x_0=\min_{\overline U}|X|>0$, choose $\delta>0$ with $|X|\le m_X-\delta$ on $K\setminus U'$, and let $C_1=\max|\nabla(\chi\phi_U)|$. On $U'\cap K$, $\nabla g=\eps X/|X|^2$, so $p_1=\eps/|X|$, $p_2=0$, and by the proof of Lemma~\ref{lem:gauge}(c)
+\[
+\tau_g^2=u^2-2(1+u^2)\beta\eps+(1+u^2)^2\eps^2/|X|^2\le\beta^2m_X^2-2|\beta\eps|+(1+\beta^2)^2\eps^2/x_0^2,
+\]
+which is less than $\beta^2m_X^2$ if $|\eps|<2|\beta|x_0^2/(1+\beta^2)^2$. On $K\setminus U'$, $|p|\le C_1|\eps|$ and $\tau_g^2=(1+u^2)(1-2up_1+u^2p_1^2+|p|^2)-1\le\beta^2(m_X-\delta)^2+(1+\beta^2)(2|\beta|C_1|\eps|+(1+\beta^2)C_1^2\eps^2)$, which is less than $\beta^2m_X^2$ for small $|\eps|$.
+
+For the cones, $K_\beta$ is compact and contains $\overline\Sigma$, and $\max_{K_\beta}|X|=m_X$ by the proof of Lemma~\ref{lem:spiralcone}. If $\min\psi>0$, then $Z=\{\vartheta=\vartheta_1,\ \psi(\phi-\beta\log\sin\vartheta_1)=\min\psi\}$ with $\cot\vartheta_1=\min\psi$, a proper subset of the circle if and only if $\psi$ is not constant. If $\min\psi\le0$, then $m_X=1$ and $Z=\{\vartheta=\pi/2,\ \psi(\phi)\le0\}$, a proper subset of the equator if and only if $\max\psi>0$. In both cases this is the condition $(\min\psi)_+<(\max\psi)_+$.
+\end{proof}
+
+\begin{corollary}\label{cor:beyond}
+Let $T$, $\Omega$, $h$ be as in Proposition~\ref{prop:D}, with $(\min\psi)_+<(\max\psi)_+$, and let $\beta_0=(1+((\min\psi)_+)^2)^{1/2}$. There is $\eta=\eta(\psi)>0$ such that $S(h)<\infty$ whenever $|\beta|<\beta_0+\eta$.
+\end{corollary}
+
+\begin{proof}
+For $|\beta|<\beta_0$ this is Corollary~\ref{cor:U1}; note that $m_X=1/\beta_0$ does not depend on $\beta$. Fix a sign and apply Proposition~\ref{prop:strict} with $\pm\beta_0$ and $K=K_{\pm\beta_0}$; it gives $g_\pm\in C^\infty(S^2)$ with $\max_{K_{\pm\beta_0}}\tau_{g_\pm}<1$. The set $\mathcal K=\{(\omega,\beta):\omega\in K_\beta\}$ is closed in $S^2\times\R$ and $(\omega,\beta)\mapsto\tau_{g_\pm}(\omega)^2$, given by Lemma~\ref{lem:gauge}(c), is continuous. By compactness there is $\eta>0$ with $\max_{K_\beta}\tau_{g_\pm}<1$ for $|\beta\mp\beta_0|\le\eta$; then $\theta_{g_\pm}<\pi/4$ on $\Sigma_\beta\subset K_\beta$, and Theorem~\ref{thm:Uprime} and Proposition~\ref{prop:D} conclude, after rescaling as in the proof of Corollary~\ref{cor:U1}.
+\end{proof}
+
+For the explicit profile $\psi(x)=0.3+0.5\cos2x$ we have $\min\psi=-0.2$, so $m_X=1$ and Corollary~\ref{cor:U1} requires $|\beta|<1$, while Proposition~\ref{prop:orbits} shows that no gauge works for $|\beta|\ge(1+0.8^2)^{1/2}=1.2806\ldots$. The following computer-assisted result lies in between.
+
+\begin{corollary}\label{cor:explicit}
+Let $\psi(x)=0.3+0.5\cos2x$, and let $T$, $\Omega$, $h$ be as in Proposition~\ref{prop:D}. If $|\beta|\le1.15$, then $S(h)<\infty$.
+\end{corollary}
+
+\begin{proof}
+For $|\beta|<1$ this is Corollary~\ref{cor:U1}. Since $\psi$ is even, the reflection $(y_1,y_2,y_3)\mapsto(y_1,-y_2,y_3)$ maps the cone with parameter $\beta$ onto the one with $-\beta$ and preserves doubling indices, so we may assume $0.99\le\beta\le1.15$. We show that for each such $\beta$ there is a gauge with $\theta_g<\pi/4$; Theorem~\ref{thm:Uprime} and Proposition~\ref{prop:D} then conclude as in Corollary~\ref{cor:U1}.
+
+In the stereographic chart $z=\omega'/(1+\omega_3)$, with $r=|z|$ and $z=r(\cos\theta,\sin\theta)$, we have $\omega_3=(1-r^2)/(1+r^2)$, $|\omega'|=2r/(1+r^2)$, and the azimuth of $\omega$ is $\theta$; so $\Sigma_\beta=T_\beta\cap S^2$ corresponds to $\{F_\beta>0\}$ with $F_\beta(z)=1-r^2-2r\,\psi\bigl(\theta-\beta\log\frac{2r}{1+r^2}\bigr)$, and $\overline\Sigma_\beta$ avoids $-e_3$ (Lemma~\ref{lem:spiralcone}). In the chart the round metric is $\lambda^2|dz|^2$ with $\lambda=2/(1+r^2)$, $X$ has components $X_e=(-z_2,z_1)$, $|X|^2=4r^2/(1+r^2)^2$, and for a function $g$ the $1$-form $q$ of Lemma~\ref{lem:gauge}(c) has components $\nabla_zg-\beta fX_e$ with $f=\lambda^2/(1+\beta^2|X|^2)=4/((1+r^2)^2+4\beta^2r^2)$. Hence
+\begin{equation}\label{eq:chart}
+\tau_g^2=\Bigl(1+\frac{4\beta^2r^2}{(1+r^2)^2}\Bigr)\Bigl(\frac{(1+r^2)^2}4\,|Q|^2+\beta^2(Q\cdot X_e)^2\Bigr),\qquad Q=\nabla_zg-\beta fX_e .
+\end{equation}
+
+The script \texttt{code/\allowbreak certify\_\allowbreak gauge.py} performs the following checks for each of the four intervals $I=[0.99,1.04]$, $[1.04,1.08]$, $[1.08,1.12]$ and $[1.12,\beta_+]$, where $\beta_+$ is the smallest double-precision number above $1.15$, and terminates with a failure if one of them fails.
+
+(a) \emph{Polygon.} Let $\beta_I$ be the midpoint of $I$. A triangulation with $1801$ nodes and $3456$ triangles of the chart image of $\Sigma_{\beta_I}$ is computed (concentric rings of nodes, $24$ rings, with the outer ring on $\partial\Sigma_{\beta_I}$), and all nodes are multiplied by $1.02$. Let $P_I$ be the closed polygon bounded by the $144$ outer nodes. In exact rational arithmetic on the floating-point coordinates, the script checks that every triangle is positively oriented, that the outer nodes sorted by angle have positive consecutive cross products, so that $P_I$ is star-shaped with respect to $0$, and that the oriented edges of the triangles, after cancelling each edge against an oppositely oriented copy, are exactly the $144$ edges of $\partial P_I$. Hence every interior edge occurs in exactly two triangles, with opposite orientations, and for a point $z\in P_I$ on no edge the winding number $1$ of $\partial P_I$ about $z$ is the sum of the winding numbers of the triangle boundaries, each $0$ or $1$; so the closed triangles cover $P_I$.
+
+(b) \emph{Containment.} Since $\beta\max|\psi'|<2$, the function $\vartheta\mapsto\cot\vartheta-\psi(\phi-\beta\log\sin\vartheta)$ is strictly decreasing on $(0,\pi)$ (with $c=\cot\vartheta$, its derivative $-(1+c^2)+\beta c\,\psi'$ is less than $-(1-|c|)^2$ if $c\ne0$ and equals $-1$ if $c=0$), and $F_\beta=(1+r^2)|\omega'|(\cot\vartheta-\psi(\cdot))$ has the same sign; so each ray from $0$ meets $\{F_\beta>0\}$ in a segment starting at $0$. As $P_I$ is star-shaped, $\Sigma_\beta\subset P_I$ if $F_\beta<0$ on $\partial P_I$. The script evaluates $F_\beta$ on $\partial P_I$ at points of spacing at most $2\cdot10^{-5}$ and at $41$ equally spaced $\beta\in I$, and covers the gaps with the bounds $|\nabla_zF_\beta|\le2r+2\max|\psi|+2|\beta|\max|\psi'|+2\max|\psi'|$ and $|\partial_\beta F_\beta|\le2r\max|\psi'|\,|\log\frac{2r}{1+r^2}|$. It finds $F_\beta\le-1.3\cdot10^{-2}$ on $\partial P_I$ for all $\beta\in I$; the errors of the library evaluations of $\log$ and $\cos$, below $10^{-15}$, are far below this margin.
+
+(c) \emph{Gauge.} A continuous function $g$ on $P_I$, affine on each triangle, is computed by numerical optimization at the right end of $I$. Its restriction to $\Sigma_\beta$ lies in $W^{1,\infty}(\Sigma_\beta)$, and $\nabla_zg$ is constant on each triangle.
+
+(d) \emph{Bound.} The gradients are recomputed in exact rational arithmetic from the floating-point nodes and nodal values; the floating-point gradients differ from them by at most $1.2\cdot10^{-15}$, and the bound below uses them enlarged by $\pm10^{-10}$. Each triangle is divided into $256$ congruent subtriangles, and $I$ into $5$, $4$, $4$ and $3$ subintervals respectively. On the bounding box of each subtriangle, enlarged by $10^{-12}(1+|z|)$, and for $\beta$ in each subinterval, the right side of \eqref{eq:chart} is bounded above by interval arithmetic in which every operation is rounded outward by the relative amount $10^{-12}$, which exceeds the rounding error of double precision. A randomized test compares the bound with point values. The certified bounds for $\sup\tau_g$ over $P_I$ and $\beta\in I$ are
+\[
+0.9035,\qquad0.9377,\qquad0.9717,\qquad0.9972 .
+\]
+By (a) and (b), $\Sigma_\beta$ is covered by the triangles, so $\tan\theta_g\le0.9972<1$ for every $\beta\in[0.99,1.15]$.
+\end{proof}
+
+\begin{remark}[reproduction and independent checks]\label{rem:certificate}
+The certificate was rerun for this paper; the output of that run is the file \texttt{code/\allowbreak certify\_\allowbreak gauge\_\allowbreak output.txt}. The run used one processor core and took $157$ seconds (Python~3.12.3, NumPy~2.5.5, SciPy~1.18.1). It reproduces the four bounds above, and the same program applied to $[1.15,1.17]$ fails ($\sup\tau_g\le1.0141$). An independent re-certification (\texttt{code/\allowbreak independent\_\allowbreak certificate\_\allowbreak check.py}; $139$ seconds on one core) evaluates $\tau_g^2$ by the frame formula $(1+\beta^2|X|^2)\mathfrak a-1$ of Lemma~\ref{lem:gauge}(c) instead of \eqref{eq:chart}, rounds every operation outward by one unit in the last place, uses $256$ subtriangles per triangle ($576$ on the last interval) and $4$ to $6$ subintervals, and repeats the exact checks of the tiling and the gradients. For gauges optimized in the same way it gives the bounds $0.8903$, $0.9235$, $0.9565$ and $0.9811$, and a sampled radial cross-check of the containment gives margins between $8.6\cdot10^{-3}$ and $9.3\cdot10^{-3}$; its output is \texttt{code/\allowbreak independent\_\allowbreak certificate\_\allowbreak check\_\allowbreak output.txt}. A separate double-precision computation with one global gauge in different coordinates gave $\tan\theta_g\approx0.968$ for all $\beta\in[1,1.15]$; this is evidence only.
+\end{remark}
+
+\begin{remark}[numerical evidence]\label{rem:gaugenum}
+Numerically optimized gauges (\texttt{code/\allowbreak gauge\_\allowbreak sector.py}, output \texttt{code/\allowbreak gauge\_\allowbreak sector\_\allowbreak output.txt}) suggest that the threshold of Theorem~\ref{thm:Uprime} is about $1.18$ for $\psi=0.3+0.5\cos2x$, against $1$ for Theorem~\ref{thm:U} and $1.2806$ for Proposition~\ref{prop:orbits}, and about $1.49$ for $\psi=1+0.3\cos2x$, against $1.2207$ and $1.6401$. These values are numerical and are not used.
+\end{remark}
+
+\subsection{Exact modes}\label{subsec:modes}
+
+\begin{lemma}\label{lem:regular}
+Let $T$ be as in Proposition~\ref{prop:D}, $\mu\in\C$, and $\varphi\in\cV$ with $L(\mu)\varphi=0$. Then $\varphi\in W^{2,p}(\Sigma)$ for every $p<\infty$; in particular $\varphi\in C^1(\overline\Sigma)$ and $\varphi=0$ on $\partial\Sigma$.
+\end{lemma}
+
+\begin{proof}
+Since $X$ is divergence free, $J^2\varphi=\operatorname{div}(X\,J\varphi)$, so $L(\mu)\varphi=0$ is the weak form of $\operatorname{div}((I+\beta^2X\otimes X)\nabla\varphi)=2\beta\mu J\varphi-(\mu^2-\frac14)\varphi$, an equation with smooth real uniformly elliptic principal part, which acts on $\Rea\varphi$ and $\Ima\varphi$ separately. By Lemma~\ref{lem:spiralcone}, $\overline\Sigma$ avoids $-e_3$ and $\partial\Sigma$ is $C^2$, so in the stereographic chart the equation becomes $\operatorname{div}_z(\tilde A\nabla_z\varphi)=f$ on a bounded $C^2$ domain, with $\tilde A=I+\beta^2\lambda^2X_e\otimes X_e$ smooth and uniformly elliptic and $f=\lambda^2(2\beta\mu J\varphi-(\mu^2-\frac14)\varphi)\in L^2$. Global $H^2$ regularity \cite[Theorem~8.12]{GT}, applied to each component with the lower-order terms on the right side, gives $\varphi\in H^2$. Then $f\in H^1\subset L^p$ for every $p<\infty$, and \cite[Theorem~9.15]{GT} gives a solution in $W^{2,p}\cap W^{1,p}_0$, which equals $\varphi$ by the uniqueness in $W^{2,2}\cap W^{1,2}_0$ (\cite[Lemma~9.17]{GT} with $p=2$). Hence $\varphi\in W^{2,p}$ for all $p<\infty$, so $\varphi\in C^1(\overline\Sigma)$, and $\varphi=0$ on $\partial\Sigma$.
+\end{proof}
+
+\begin{propL}{P}\label{prop:P}
+Let $T$ be as in Proposition~\ref{prop:D}, let $\mu=a+i\nu\in\fS$ with $a>0$, and let $\varphi\in\cV$, $\varphi\ne0$, with $L(\mu)\varphi=0$; if $\nu=0$, assume that $\Rea\varphi\not\equiv0$ (for real $\mu$ the kernel is invariant under conjugation, so $\varphi$ may be taken real). Let $c=\int_\Sigma\varphi^2d\sigma$ (without conjugation), $A=\|\varphi\|^2/(2+2a)$ and $C=c/(2+2\mu)$. Define $h_\mu$ by $h_\mu(\Phi(t,\omega))=e^{-t/2}\Rea(e^{\mu t}\varphi(\omega))$ and $h_\mu(0)=0$. Then $h_\mu\in C(\overline T)$ is harmonic in $T$, $h_\mu\not\equiv0$, $h_\mu=0$ on $\partial T$, and for all $s\in\R$, computed in $T$,
+\[
+N_{h_\mu}(0,e^s)=(2+2a)\log2+\log\frac{A+\Rea(Ce^{2i\nu(s+\log2)})}{A+\Rea(Ce^{2i\nu s})} .
+\]
+This function of $s$ is periodic with period $\pi/|\nu|$ if $\nu\ne0$, and it is constant if and only if $\nu=0$, $c=0$ or $\nu\log2\in\pi\Z$. If it is not constant, then $N_{h_\mu}(0,\cdot)$ is not monotone on any interval $(0,r_0)$, and $\limsup_{r\to0}N_{h_\mu}(0,r)>\liminf_{r\to0}N_{h_\mu}(0,r)>0$.
+\end{propL}
+
+\begin{proof}
+By Theorem~\ref{thm:S}(b), $a\ge\gamma_1>\frac12$. By \eqref{eq:bexp}, $e^{\mu t}\varphi$ is a solution on $\R$, and so is its real part, since $\mathfrak b$ has real coefficients. Since the map $\vartheta\mapsto\tilde\vartheta$ in the proof of Lemma~\ref{lem:weak}(b) is a bijection of the test functions, $h_\mu\in H^1_{\mathrm{loc}}(T)$ is weakly harmonic in $T$, hence harmonic. By Lemma~\ref{lem:regular}, $h_\mu$ is continuous on $\overline T\setminus\{0\}$ and vanishes on $\partial T\setminus\{0\}=\Phi(\R\times\partial\Sigma)$, and $|h_\mu(y)|\le|y|^{a-1/2}\max|\varphi|\to0$ as $y\to0$. If $\nu\ne0$ and $h_\mu\equiv0$, then $\cos(\nu t)\Rea\varphi-\sin(\nu t)\Ima\varphi=0$ for all $t$, so $\varphi=0$; if $\nu=0$, $h_\mu\not\equiv0$ since $\Rea\varphi\not\equiv0$.
+
+By Lemma~\ref{lem:spiralcoord}(b), $H_{h_\mu}(0,e^s)=\int_{-\infty}^se^{2t}\|\Rea(e^{\mu t}\varphi)\|^2dt$, and $(\Rea z)^2=\frac12|z|^2+\frac12\Rea z^2$ gives $\|\Rea(e^{\mu t}\varphi)\|^2=\frac12e^{2at}\|\varphi\|^2+\frac12\Rea(e^{2\mu t}c)$. Integrating,
+\[
+H_{h_\mu}(0,e^s)=\tfrac12e^{(2+2a)s}\bigl(A+\Rea(Ce^{2i\nu s})\bigr).
+\]
+If $\nu\ne0$, then $|C|\le\|\varphi\|^2/|2+2\mu|<A$; if $\nu=0$, then $A+\Rea C=(\|\varphi\|^2+\Rea\int\varphi^2)/(2+2a)=\|\Rea\varphi\|^2/(1+a)>0$. This gives the formula. Write $Ce^{2i\nu s}=|C|e^{i\vartheta}$ with $\vartheta=2\nu s+\arg C$. If $\nu\ne0$ and $|C|>0$, the quotient $(A+|C|\cos(\vartheta+2\nu\log2))/(A+|C|\cos\vartheta)$ is constant in $\vartheta$ if and only if the constant is $1$ (compare the mean values) and $2\nu\log2\in2\pi\Z$. A nonconstant continuous periodic function is not monotone on any half-line and has maximum larger than its minimum, and $N_{h_\mu}(0,\cdot)>0$ because $h_\mu\not\equiv0$ on every annulus.
+\end{proof}
+
+\begin{remark}[numerical evidence]\label{rem:modesnum}
+For $\psi=0.3+0.5\cos2x$ and $\beta=0.8$ (so $|\beta|m_X=0.8$), a finite element computation of the pencil (\texttt{code/\allowbreak spiral\_pencil\_fem.py}, rerun for this paper in $10$ seconds on one core, output \texttt{code/\allowbreak spiral\_pencil\_fem\_output.txt}) gives $\gamma_1\approx2.020$, a real lowest eigenvalue $\mu_1\approx2.108$, and next a pair $\mu\approx3.405\pm0.641i$ with $|\int\varphi^2|/\|\varphi\|^2\approx0.615$, for which the doubling index of Proposition~\ref{prop:P} oscillates between about $5.46$ and $6.75$. If these values are accurate, $h_\mu$ is an example, on a log-spiral cone with Lipschitz boundary, of a harmonic function vanishing on the boundary whose doubling index at the vertex is bounded but not eventually monotone, in contrast with Proposition~\ref{prop:vertex}. For $\beta=2$ the computed eigenvalues reach $|\arg\mu|\approx52^\circ$, so by Theorem~\ref{thm:Uprime} no gauge would then have $\theta_g<\pi/4$. These values are numerical, are not used in any proof, and the existence of an eigenvalue with $\nu\ne0$, $c\ne0$ and $\nu\log2\notin\pi\Z$ has not been proved for any explicit $\psi$.
+\end{remark}
+
 \section{Open problems}\label{sec:open}
 
 \begin{problem}\label{prob:Q}
 Let $d\ge3$. Is $S(h)<\infty$ under (H)? In particular, is this so when $\partial\Omega\cap B$ is the graph of a $C^1$ function, or when $L$ is small?
 \end{problem}
+
+\begin{remark}[$C^1$ boundaries whose normal is not Dini continuous]\label{rem:C1}
+Let $d=3$, let (H) hold with $x=0$, and suppose that $f(y')=\mathbf a(|y'|)\cdot y'$ for $0<|y'|<r_0$, where $\mathbf a\in C^1((0,r_0);\R^2)$, $\mathbf a(r)\to0$ as $r\to0$, and $e(r)=\sup_{0<s\le r}s|\mathbf a'(s)|$ satisfies $\int_0^{r_0}e(r)\,dr/r<\infty$. This holds, for instance, if $r|\mathbf a'(r)|$ is nondecreasing and the curve $\mathbf a$ has finite length. Then $f$ is $C^1$ near $0$ with $\nabla f(0)=0$, since $|\nabla f(y')|\le|\mathbf a(|y'|)|+e(|y'|)$ and $e(0+)=0$, and $N_h(0,\cdot)$ is bounded near $0$. Indeed, $E_f(w')=-|w'|\,\mathbf a'(|w'|)\cdot w'\le e(|w'|)|w'|$, so $\eta_\Omega(0,t)\le4e(4t)$ for $17t<R$, and Corollary~\ref{cor:iterE} with $\bar\eta(t)=4e(4t)$, on $(0,\rho_0]$ with $4e(4\rho_0)\le4/33$ and $17\rho_0<R$, gives the factor $\exp\bigl(23.04\int_0^{4\rho_0}e(s)\,ds/s\bigr)$; equivalently, Theorem~\ref{thm:E}(b),(c) applies at each scale $t$ with $\theta=e(4t)$. For $\mathbf a(r)=\mathbf u/\log\log(1/r)$ with a unit vector $\mathbf u$ and $r<e^{-e}$, $r|\mathbf a'(r)|=(\log(1/r)\,(\log\log(1/r))^2)^{-1}$ is increasing with $\int_0^{e^{-e}}r|\mathbf a'(r)|\,dr/r=1$, while $|\nabla f(y')|=1/\log\log(1/|y'|)$ for $y'\perp\mathbf u$; so the normal is not Dini continuous at $0$ and Corollary~\ref{cor:dini} does not apply. This bound is pointwise at $0$. We expect that Theorem~\ref{thm:G} gives $S(h)<\infty$ in this setting, but we have not checked its hypotheses. For tilts that rotate, such as $f(y')=\phi(|y'|)\,|y'|\,\psi(\theta-\beta\log|y'|)$ with $\phi(r)\to0$ slowly, the Euler defect $\beta\phi(|y'|)|y'|\psi'(\cdot)$ is small but not Dini small, and neither Corollary~\ref{cor:iterE} nor Section~\ref{sec:spiralvertex} applies. A heuristic adiabatic picture, in which the log-spiral cone with profile $\phi(r)\psi$ is frozen at each scale, suggests that $N_h(0,r)$ tends to $5\log2$, the value for a half-space; we have no proof.
+\end{remark}
 
 The following problem is answered by Theorem~\ref{thm:F} for families whose Lipschitz constants are bounded by a common $L$, as in its example; we state it in its original form.
 
@@ -836,18 +1317,22 @@ Let $\mathcal T$ be a compact family of Lipschitz graph cones, for instance $\{y
 
 For $\mathcal T$ consisting of a half-space this follows from Proposition~\ref{prop:onescale}, up to the value of $C$; for $\beta=0$ it is Proposition~\ref{prop:vertex}. Theorem~\ref{thm:F} gives a positive answer with $C=34(1+L^2)$ and $\beta_0=1/(68(1+L^2))$, where $L$ bounds the Lipschitz constants of the cones in $\mathcal T$; compactness of $\mathcal T$ is not needed, and the constants do not depend on $d$. Its iteration, Corollary~\ref{cor:F1}, bounds $N_h(p,\cdot)$ at every boundary point $p$ at which $\Omega$ coincides, at the scales $2^{-j}$, with images of such cones under maps $\Theta_j$ with $\sum_j\Lip(\Theta_j-\mathrm{id})<\infty$, and Theorem~\ref{thm:G} supplies uniformity in $p$ for stratified domains.
 
-\begin{problem}[self-similar vertices]\label{prob:ML2}
+\begin{problem}[self-similar vertices; answered for moderate twist by Corollary~\ref{cor:U1}]\label{prob:ML2}
 In the setting of Proposition~\ref{prop:D} with $\beta\ne0$, or more generally for a Lipschitz graph domain $T$ with $\Lambda(T)=T$ for one similarity $\Lambda$ of ratio less than one fixing $0$, is $N_h(0,r)$ bounded for $0<r<R/16$?
 \end{problem}
 
-Formally, in the variables $t=\log|y|$, the polar angle, and the rotated azimuth $\theta-\beta t$, the log-spiral cone of Proposition~\ref{prop:D} becomes a half-cylinder with a fixed cross-section, and $|y|^2\Delta$ becomes $(\partial_t-\beta\partial_\theta)^2+(\partial_t-\beta\partial_\theta)+\Delta_{S^2}$, an operator with coefficients independent of $t$ and with the mixed (gyroscopic) term $-2\beta\partial_t\partial_\theta$. Separation of variables then leads to a quadratic eigenvalue problem on the cross-section instead of the Dirichlet spectrum used in Proposition~\ref{prop:vertex}. We have not turned this formal computation into a proof.
+For the log-spiral cones of Proposition~\ref{prop:D}, Problem~\ref{prob:ML2} has a positive answer if $|\beta|<(1+((\min\psi)_+)^2)^{1/2}$ (Corollary~\ref{cor:U1}), and in the further cases of Corollaries~\ref{cor:beyond} and~\ref{cor:explicit}. In the coordinates of Lemma~\ref{lem:spiralcoord} the cone becomes a half-cylinder and $|y|^2\Delta$ becomes $D^2+D+\Delta_{S^2}$ with $D=\partial_t-\beta J$, an operator with coefficients independent of $t$ and with the gyroscopic term $-2\beta\partial_tJ$; Section~\ref{sec:spiralvertex} analyses it through the quadratic pencil $L(\mu)$. By Theorem~\ref{thm:Y}, for every $\beta$ the answer is positive for a given cone if the following statement holds for it.
+
+\emph{Lemma~M} (missing). Let $T$ be spiral-invariant with $\lambda_1(\Sigma)>0$. If $V$ is a solution on $(-\infty,0)$, in the sense of Section~\ref{subsec:spiralcoord}, with $\int_{-\infty}^0e^{-2\sigma t}\|V(t)\|^2dt<\infty$ for every $\sigma>0$, then $V=0$.
+
+Indeed, in case~(ii) of Theorem~\ref{thm:Y}, $w$ is such a solution by Lemma~\ref{lem:weak}, and $w\ne0$. Theorems~\ref{thm:U} and~\ref{thm:Uprime} exclude case~(ii) when some gauge has $\theta_g<\pi/4$, and by Proposition~\ref{prop:orbits} this method cannot reach $|\beta|\ge(1+((\max\psi)_+)^2)^{1/2}$. Numerically, for $\psi=0.3+0.5\cos2x$ and $\beta=2$ the pencil has eigenvalues with $|\arg\mu|\approx52^\circ$ (Remark~\ref{rem:modesnum}), so that no gauge works there. We do not know whether Lemma~M holds for all log-spiral cones. The second part of Problem~\ref{prob:ML2}, for domains invariant under a single similarity, for instance log-periodic vertices, remains open: in the coordinates of Lemma~\ref{lem:spiralcoord} the cross-section and the coefficients are then periodic in $t$ instead of constant, and a Floquet--Bloch analysis would have to replace the pencil; we have not carried it out.
 
 \begin{remark}[polynomial growth at log-spiral vertices]\label{rem:spiralgrowth}
 In the setting of Proposition~\ref{prop:D}, $E_g(y')=\beta|y'|\,\psi'(\theta-\beta\log|y'|)$, so $E_g(y')\le b_\beta|y'|$ with $b_\beta=\max(\beta\psi')_+$. If $b_\beta\le1/32$, then Theorem~\ref{thm:E}(c) with $\theta=b_\beta$, applied in the coordinates of Proposition~\ref{prop:D} at every $\rho\le R/32$, gives $N_h(0,\rho)\le(1+15.96b_\beta)N_h(0,2\rho)$, and iterating from the scales in $(R/32,R/16]$,
 \[
 N_h(0,r)\le A\Bigl(\frac R{16r}\Bigr)^{\log_2(1+15.96b_\beta)}\quad(0<r\le R/16),\qquad A=\max_{R/32\le t\le R/16}N_h(0,t).
 \]
-This holds for every Lipschitz constant of $g$. Since $\psi'$ has mean zero, $b_\beta>0$ unless $\beta=0$ or $\psi$ is constant, so this does not answer Problem~\ref{prob:ML2}.
+This holds for every Lipschitz constant of $g$. Since $\psi'$ has mean zero, $b_\beta>0$ unless $\beta=0$ or $\psi$ is constant, so this bound gives only polynomial growth. It applies also for large twist, $|\beta|\ge(1+((\min\psi)_+)^2)^{1/2}$, if $\psi'$ is small, where Corollary~\ref{cor:U1} does not.
 \end{remark}
 
 \begin{problem}[quantitative version]\label{prob:quant}
@@ -858,7 +1343,7 @@ S(h)\le\Phi_{d,L}\Bigl(\sup\bigl\{N_h(x_0,r):x_0\in\partial\Omega\cap\tfrac14B,\
 We do not know the answer even for $d=2$.
 \end{problem}
 
-\emph{Constraints on a counterexample.} If $S(h)<\infty$, then $H_h(x_0,2^{-k}r_0)\ge e^{-kS(h)}H_h(x_0,r_0)$ for $x_0\in\partial\Omega\cap\frac14B$ and $r_0<R/16$; so a harmonic function vanishing on $\partial\Omega\cap B$ and to infinite order at a point $x_0\in\partial\Omega\cap\frac14B$, in the sense that $H_h(x_0,r)=O(r^m)$ as $r\to0$ for every $m$, would give a negative answer to (Q) (cf.\ the discussion of boundary uniqueness in \cite[\S2.1]{LMNN}). Conversely, if $S(h)=\infty$, then by Lemma~\ref{lem:local} there is a point $p\in\partial\Omega\cap\overline{B(x,R/4)}$ at which no local bound holds. By Theorem~\ref{thm:C}, $d\ge3$. The point $p$ has no neighbourhood in which $\partial\Omega$ is a $C^{1,\mathrm{Dini}}$ graph (Corollary~\ref{cor:dini}), is contained in finitely many hyperplanes (Theorem~\ref{thm:poly}), or coincides with $p+T_p$ for a Lipschitz graph cone $T_p$ that is Dini-flat off its spine (Theorem~\ref{thm:A}); nor a ball $B(p,R_p)$, $R_p\le3R/4$, in which $\Omega$ is stratified uniformly Dini-conical (Theorem~\ref{thm:G}; this includes the configurations of Corollaries~\ref{cor:twist}--\ref{cor:curvi}); nor a neighbourhood $B(p,\rho)$, $\rho\le R/2$, with $\Omega\cap B(p,\rho)$ convex, since then $\Omega\cap B(x_0,3\rho/4)$ is star-shaped with respect to each $x_0\in\partial\Omega\cap B(p,\rho/4)$ and $N_h(x_0,\cdot)$ is nondecreasing on $(0,3\rho/8)$ by \cite[Lemma~2.3]{CZ}, applied to the convex, hence Lipschitz, domain $\Omega\cap B(p,\rho)$. If $\Omega\cap B$ is a log-spiral cone as in Proposition~\ref{prop:D}, then $p$ is its vertex.
+\emph{Constraints on a counterexample.} If $S(h)<\infty$, then $H_h(x_0,2^{-k}r_0)\ge e^{-kS(h)}H_h(x_0,r_0)$ for $x_0\in\partial\Omega\cap\frac14B$ and $r_0<R/16$; so a harmonic function vanishing on $\partial\Omega\cap B$ and to infinite order at a point $x_0\in\partial\Omega\cap\frac14B$, in the sense that $H_h(x_0,r)=O(r^m)$ as $r\to0$ for every $m$, would give a negative answer to (Q) (cf.\ the discussion of boundary uniqueness in \cite[\S2.1]{LMNN}). Conversely, if $S(h)=\infty$, then by Lemma~\ref{lem:local} there is a point $p\in\partial\Omega\cap\overline{B(x,R/4)}$ at which no local bound holds. By Theorem~\ref{thm:C}, $d\ge3$. The point $p$ has no neighbourhood in which $\partial\Omega$ is a $C^{1,\mathrm{Dini}}$ graph (Corollary~\ref{cor:dini}), is contained in finitely many hyperplanes (Theorem~\ref{thm:poly}), or coincides with $p+T_p$ for a Lipschitz graph cone $T_p$ that is Dini-flat off its spine (Theorem~\ref{thm:A}); nor a ball $B(p,R_p)$, $R_p\le3R/4$, in which $\Omega$ is stratified uniformly Dini-conical (Theorem~\ref{thm:G}; this includes the configurations of Corollaries~\ref{cor:twist}--\ref{cor:curvi}); nor a neighbourhood $B(p,\rho)$, $\rho\le R/2$, with $\Omega\cap B(p,\rho)$ convex, since then $\Omega\cap B(x_0,3\rho/4)$ is star-shaped with respect to each $x_0\in\partial\Omega\cap B(p,\rho/4)$ and $N_h(x_0,\cdot)$ is nondecreasing on $(0,3\rho/8)$ by \cite[Lemma~2.3]{CZ}, applied to the convex, hence Lipschitz, domain $\Omega\cap B(p,\rho)$. If $\Omega\cap B$ is a log-spiral cone as in Proposition~\ref{prop:D}, then $p$ is its vertex, $h$ vanishes to infinite order at $p$ (Theorem~\ref{thm:Y}), and no gauge has $\theta_g<\pi/4$ (Theorem~\ref{thm:Uprime}); in particular $|\beta|\ge(1+((\min\psi)_+)^2)^{1/2}$, and $|\beta|>1.15$ if $\psi=0.3+0.5\cos2x$.
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.
@@ -874,11 +1359,17 @@ V.~Adolfsson, L.~Escauriaza and C.~Kenig, \emph{Convex domains and unique contin
 \bibitem[AIM]{AIM}
 K.~Astala, T.~Iwaniec and G.~Martin, \emph{Elliptic Partial Differential Equations and Quasiconformal Mappings in the Plane}, Princeton Math. Ser. \textbf{48}, Princeton Univ. Press, Princeton, NJ, 2009, \href{https://doi.org/10.1515/9781400830114}{doi:10.1515/9781400830114}.
 
+\bibitem[AN]{AN}
+S.~Agmon and L.~Nirenberg, \emph{Properties of solutions of ordinary differential equations in Banach space}, Comm. Pure Appl. Math. \textbf{16} (1963), 121--239, \href{https://doi.org/10.1002/cpa.3160160204}{doi:10.1002/cpa.3160160204}.
+
 \bibitem[CZ]{CZ}
 Y.~Cai and J.~Zhuge, \emph{The sharp estimate of nodal sets for Dirichlet Laplace eigenfunctions in polytopes}, arXiv:2403.00279v1 (2024); numbers cited refer to this version.
 
 \bibitem[FF]{FF}
 V.~Felli and A.~Ferrero, \emph{Almgren-type monotonicity methods for the classification of behaviour at corners of solutions to semilinear elliptic equations}, Proc. Roy. Soc. Edinburgh Sect. A \textbf{143} (2013), no.~5, 957--1019, \href{https://doi.org/10.1017/S0308210511001314}{doi:10.1017/S0308210511001314}; arXiv:1107.4518v1; numbers cited refer to this version.
+
+\bibitem[GGK]{GGK}
+I.~Gohberg, S.~Goldberg and N.~Krupnik, \emph{Traces and Determinants of Linear Operators}, Oper. Theory Adv. Appl. \textbf{116}, Birkh\"auser, Basel, 2000, \href{https://doi.org/10.1007/978-3-0348-8401-3}{doi:10.1007/978-3-0348-8401-3}.
 
 \bibitem[GT]{GT}
 D.~Gilbarg and N.~S.~Trudinger, \emph{Elliptic Partial Differential Equations of Second Order}, Classics in Mathematics, Springer, Berlin, 2001, \href{https://doi.org/10.1007/978-3-642-61798-0}{doi:10.1007/978-3-642-61798-0}.
@@ -886,11 +1377,20 @@ D.~Gilbarg and N.~S.~Trudinger, \emph{Elliptic Partial Differential Equations of
 \bibitem[Ho]{Ho}
 A.~J.~Hoffman, \emph{On approximate solutions of systems of linear inequalities}, J. Research Nat. Bur. Standards \textbf{49} (1952), no.~4, 263--265, \href{https://doi.org/10.6028/jres.049.027}{doi:10.6028/jres.049.027}.
 
+\bibitem[Ke]{Ke}
+M.~V.~Keldysh, \emph{On the characteristic values and characteristic functions of certain classes of non-self-adjoint equations}, Dokl. Akad. Nauk SSSR \textbf{77} (1951), 11--14 (Russian).
+
 \bibitem[KL]{KL}
 D.~Kriventsov and Z.~Li, \emph{Asymptotic expansions for harmonic functions at conical boundary points}, Rev. Mat. Iberoam. \textbf{41} (2025), no.~3, 837--866, \href{https://doi.org/10.4171/RMI/1513}{doi:10.4171/RMI/1513}; arXiv:2307.10517v1; numbers cited refer to this version.
 
+\bibitem[KMR]{KMR}
+V.~A.~Kozlov, V.~G.~Maz'ya and J.~Rossmann, \emph{Spectral Problems Associated with Corner Singularities of Solutions to Elliptic Equations}, Math. Surveys Monogr. \textbf{85}, Amer. Math. Soc., Providence, RI, 2001, \href{https://doi.org/10.1090/surv/085}{doi:10.1090/surv/085}.
+
 \bibitem[KN]{KN}
 I.~Kukavica and K.~Nystr\"om, \emph{Unique continuation on the boundary for Dini domains}, Proc. Amer. Math. Soc. \textbf{126} (1998), no.~2, 441--446, \href{https://doi.org/10.1090/S0002-9939-98-04065-9}{doi:10.1090/S0002-9939-98-04065-9}.
+
+\bibitem[Ko]{Ko}
+V.~A.~Kondrat'ev, \emph{Boundary value problems for elliptic equations in domains with conical or angular points}, Trudy Moskov. Mat. Ob\v{s}\v{c}. \textbf{16} (1967), 209--292 (Russian); English transl.: Trans. Moscow Math. Soc. \textbf{16} (1967), 227--313.
 
 \bibitem[KZ1]{KZ}
 C.~Kenig and Z.~Zhao, \emph{A note on the critical set of harmonic functions near the boundary}, Trans. Amer. Math. Soc. \textbf{378} (2025), no.~5, 3721--3754, \href{https://doi.org/10.1090/tran/9418}{doi:10.1090/tran/9418}; arXiv:2402.08881v1; numbers cited refer to this version.
@@ -898,11 +1398,26 @@ C.~Kenig and Z.~Zhao, \emph{A note on the critical set of harmonic functions nea
 \bibitem[KZ2]{KZ2}
 C.~Kenig and Z.~Zhao, \emph{Interior and boundary unique continuation}, La Matematica \textbf{5} (2026), no.~2, Paper No.~34, \href{https://doi.org/10.1007/s44007-026-00218-9}{doi:10.1007/s44007-026-00218-9}.
 
+\bibitem[La]{La}
+P.~D.~Lax, \emph{A Phragm\'en--Lindel\"of theorem in harmonic analysis and its application to some questions in the theory of elliptic equations}, Comm. Pure Appl. Math. \textbf{10} (1957), 361--389, \href{https://doi.org/10.1002/cpa.3160100305}{doi:10.1002/cpa.3160100305}.
+
 \bibitem[LMNN]{LMNN}
 A.~Logunov, E.~Malinnikova, N.~Nadirashvili and F.~Nazarov, \emph{The sharp upper bound for the area of the nodal sets of Dirichlet Laplace eigenfunctions}, Geom. Funct. Anal. \textbf{31} (2021), no.~5, 1219--1244, \href{https://doi.org/10.1007/s00039-021-00581-5}{doi:10.1007/s00039-021-00581-5}; arXiv:2104.09012v1; numbers cited refer to this version.
 
+\bibitem[Ma]{Ma}
+A.~S.~Markus, \emph{Introduction to the Spectral Theory of Polynomial Operator Pencils}, Transl. Math. Monogr. \textbf{71}, Amer. Math. Soc., Providence, RI, 1988, \href{https://doi.org/10.1090/mmono/071}{doi:10.1090/mmono/071}.
+
 \bibitem[Po]{Po}
 Ch.~Pommerenke, \emph{Boundary Behaviour of Conformal Maps}, Grundlehren der mathematischen Wissenschaften \textbf{299}, Springer, Berlin, 1992, \href{https://doi.org/10.1007/978-3-662-02770-7}{doi:10.1007/978-3-662-02770-7}.
+
+\bibitem[RS]{RS}
+M.~Reed and B.~Simon, \emph{Methods of Modern Mathematical Physics. I. Functional Analysis}, revised and enlarged ed., Academic Press, New York, 1980.
+
+\bibitem[Si]{Si}
+B.~Simon, \emph{Trace Ideals and Their Applications}, 2nd ed., Math. Surveys Monogr. \textbf{120}, Amer. Math. Soc., Providence, RI, 2005, \href{https://doi.org/10.1090/surv/120}{doi:10.1090/surv/120}.
+
+\bibitem[Ti]{Ti}
+E.~C.~Titchmarsh, \emph{The Theory of Functions}, 2nd ed., Oxford Univ. Press, Oxford, 1939.
 
 \bibitem[Vi]{Vi}
 S.~Vita, \emph{Boundary unique continuation in planar domains by conformal mapping}, Bull. Lond. Math. Soc. \textbf{58} (2026), no.~5, Paper No. e70356, \href{https://doi.org/10.1112/blms.70356}{doi:10.1112/blms.70356}; arXiv:2405.04388v4.

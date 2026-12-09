@@ -1,0 +1,48 @@
+Gauge-optimized sectors for log-spiral pencils (constructor_C.md, Theorem U')
+
+=== circular psi=0.4 (sanity check: T_opt = |beta| m_X): beta=1.0, mesh n=24, nodes=1801, triangles=3456
+  |beta| m_X = 0.9285 (g = 0, Theorem S)   full-circle lower bound |beta| x_full = 0.9285   (x_full = 0.9285, m_X = 0.9285)
+  continuation (k: max tau, L-BFGS iterations): 0: 0.9285 (0)  2: 0.9285 (1)  8: 0.9285 (1)  32: 0.9285 (1)  128: 0.9285 (39)
+  T_opt (numerical) = 0.9285, sector half-angle 42.88 deg;  T_opt < 1 (Theorem U' applies): True
+  optimal gauge: max |g| = 0.0000
+
+=== P1: psi=0.3+0.5cos(2x): beta=0.8, mesh n=32, nodes=3169, triangles=6144
+  |beta| m_X = 0.8000 (g = 0, Theorem S)   full-circle lower bound |beta| x_full = 0.6247   (x_full = 0.7809, m_X = 1.0000)
+  continuation (k: max tau, L-BFGS iterations): 0: 0.8000 (0)  2: 1.0558 (1942)  8: 0.7773 (2500)  32: 0.7002 (2500)  128: 0.6811 (2500)
+  T_opt (numerical) = 0.6811, sector half-angle 34.26 deg;  T_opt < 1 (Theorem U' applies): True
+  optimal gauge: max |g| = 0.1113
+  s-pencil check: t-pencil eigenvalues near 3 and distance to the nearest s-pencil eigenvalue:
+    3.4081-0.6413i:3.7e-04  3.4081+0.6413i:3.7e-04  2.1091+0.0000i:5.9e-05  4.7074+0.0000i:1.6e-04  4.7161+1.2622i:1.2e-03  4.7161-1.2622i:1.2e-03  6.0212-0.5783i:2.2e-04  6.0212+0.5783i:2.2e-04  6.0272-1.8929i:2.9e-03  6.0272+1.8929i:2.9e-03  7.3422+0.0000i:7.8e-04  7.3402+1.1573i:1.2e-03
+
+=== P1: psi=0.3+0.5cos(2x): beta=1.1, mesh n=32, nodes=3169, triangles=6144
+  |beta| m_X = 1.1000 (g = 0, Theorem S)   full-circle lower bound |beta| x_full = 0.8590   (x_full = 0.7809, m_X = 1.0000)
+  continuation (k: max tau, L-BFGS iterations): 0: 1.1000 (0)  2: 1.4840 (2442)  8: 1.0664 (2500)  32: 0.9547 (2500)  128: 0.9283 (2500)
+  T_opt (numerical) = 0.9283, sector half-angle 42.87 deg;  T_opt < 1 (Theorem U' applies): True
+  optimal gauge: max |g| = 0.1472
+  eigenvalues computed: 54; max |Im mu|/Re mu = 0.6342 at mu = 14.1096+8.9488j (32.38 deg); <= T_opt: True
+  s-pencil check: t-pencil eigenvalues near 3 and distance to the nearest s-pencil eigenvalue:
+    2.1579+0.0000i:9.5e-05  3.4946+1.0043i:5.9e-04  3.4946-1.0043i:5.9e-04  4.8711+0.0000i:1.7e-04  4.8208+1.9857i:1.9e-03  4.8208-1.9857i:1.9e-03  6.2281-0.9398i:1.6e-04  6.2281+0.9398i:1.6e-04  6.1478-2.9741i:4.1e-03  6.1478+2.9741i:4.1e-03  7.5760+0.0000i:2.0e-03  7.5997+1.8758i:2.7e-03
+
+=== P1: psi=0.3+0.5cos(2x): beta=1.1, mesh n=48, nodes=7057, triangles=13824
+  |beta| m_X = 1.1000 (g = 0, Theorem S)   full-circle lower bound |beta| x_full = 0.8590   (x_full = 0.7809, m_X = 1.0000)
+  continuation (k: max tau, L-BFGS iterations): 0: 1.1000 (0)  2: 1.4844 (2500)  8: 1.0676 (2500)  32: 0.9556 (2500)  128: 0.9260 (2500)
+  T_opt (numerical) = 0.9260, sector half-angle 42.80 deg;  T_opt < 1 (Theorem U' applies): True
+  optimal gauge: max |g| = 0.1505
+
+=== P3: psi=0.3+0.5cos(2x): beta=2.0, mesh n=32, nodes=3169, triangles=6144
+  |beta| m_X = 2.0000 (g = 0, Theorem S)   full-circle lower bound |beta| x_full = 1.5617   (x_full = 0.7809, m_X = 1.0000)
+  continuation (k: max tau, L-BFGS iterations): 0: 2.0000 (0)  2: 2.8527 (2500)  8: 1.9246 (2500)  32: 1.6983 (2500)  128: 1.6532 (2500)
+  T_opt (numerical) = 1.6532, sector half-angle 58.83 deg;  T_opt < 1 (Theorem U' applies): False
+  optimal gauge: max |g| = 0.2043
+  eigenvalues computed: 62; max |Im mu|/Re mu = 1.2255 at mu = 20.7162+25.3882j (50.79 deg); <= T_opt: True
+
+=== P5: psi=1+0.3cos(2x): beta=1.15, mesh n=32, nodes=3169, triangles=6144
+  |beta| m_X = 0.9421 (g = 0, Theorem S)   full-circle lower bound |beta| x_full = 0.7012   (x_full = 0.6097, m_X = 0.8192)
+  continuation (k: max tau, L-BFGS iterations): 0: 0.9421 (0)  2: 0.9881 (1309)  8: 0.8385 (2500)  32: 0.7891 (2500)  128: 0.7762 (2500)
+  T_opt (numerical) = 0.7762, sector half-angle 37.82 deg;  T_opt < 1 (Theorem U' applies): True
+  optimal gauge: max |g| = 0.0410
+
+=== P1: psi=0.3+0.5cos(2x): T_opt(beta) crosses 1 for beta in [1.1804, 1.1848] (mesh n=24); Theorem U needs |beta| < 1/m_X, the full-circle bound allows at most |beta| < 1/x_full
+
+=== P5: psi=1+0.3cos(2x): T_opt(beta) crosses 1 for beta in [1.4900, 1.4966] (mesh n=24); Theorem U needs |beta| < 1/m_X, the full-circle bound allows at most |beta| < 1/x_full
+
