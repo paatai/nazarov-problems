@@ -1,0 +1,5 @@
+(1) det(x,x')=r h and det(x',x'')=r^2 : True
+(2) det(y,y')=g^2 : True ; det(y',y'')=g^2+2g'^2-gg'' : True
+(3) g^2+2g'^2-gg'' = F^2 r (1+e1)/h^3 : True
+(4) kappa[X o psi] = kappa[X] o psi : True
+(5) q * (1/kappa[y]) = F^4/(1+e1) : True

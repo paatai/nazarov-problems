@@ -1,0 +1,40 @@
+====================================================================================================
+lam0 = 0.4; Lemma X inputs (rounded up) c9=3.3954 c10=5.5007 c11=100.87
+S- in [0.9102769,0.9102769], kS <= 0.454807, C_* <= 0.606893 (claimed 0.6069/0.607)
+Xi0 <= 1.339196  C2 <= 1.266104  C3 <= 2.393476 (direct recount of (E3) gives 1.675782: md value is conservative)
+M4B <= 18.50298  C_(E4) <= 2.569184
+Lemma S: sigma0^2=0.0168709 sigma1^2=0.4424835 s_tot<=5.314634 c_nl*s_tot<=32.10092 C_S<=7.827255 (claimed 7.83)
+Prop A: A1<=15.4735 E1<=2.6258 kap3<=4.02281 A2<=11.2637 A3<=15.0492 A4<=24.1737  C_A' <= 189.2138  (quoted 189.3): True
+Prop A variant (d4 + d3^2 form): C_A <= 188.9057 (quoted 188.9)
+Prop C' at c0' = 0.026: br<=1.02879 C_l<=3.26291 C_al<=1.53799 C_w<=5.77954 C_aw<=9.03444 n12<=2.67964 K_low<=17.2206 hi<=1.9597
+         sigma_a^2 = 0.00226459 sigma_b^2 = 0.1340584 ; contraction c0'(K_low+hi) <= 0.49869  (<1: True)
+         (informative) Prop C' closes for every c0' <= 0.05141 (contraction < 0.999)
+Thm C4(a) with the md's rounded numbers: C_A'(quoted 189.3)*Gamma4 = 0.025934 <= c0' = 0.026 : True
+Thm C4(a) with the computed enclosure:  C_A'(<= 189.2138)*Gamma4 = 0.0259223 <= c0' = 0.02604 (contraction 0.4995) : True
+Thm C4(b): C_4*gamma4 = 1.358880e-04 <= Gamma4 = 0.000137 : True ;  lambda <= pi((1+G)/(1-G))^2 eps = 0.34926 <= 0.4
+           -> C4(b) arithmetic: True
+Prop C at c0 = 0.2424: contraction <= 0.49543 (<1: True); note c0*lam0^2 = 0.0388 > eta0 = 0.01, so the md's statement of Prop C must add d2 <= eta0
+Thm C5 route 2: Gamma5 = c0 (9.25 C_A)^(-3/2) >= 3.31858e-06 (quoted 3.31e-06 : True)
+    gamma5' from the md's rounded Gamma5 and C_5 <= 1394: 2.3745e-09 (quoted 2.38e-09 : False)
+    gamma5' from the enclosure Gamma5 >= 3.318582e-06 and C_5 <= 1394.0085: 2.38060e-09 (quoted 2.38e-09 : True)
+    gamma5' from the enclosure Gamma5 >= 3.318582e-06 and C_5 <= 1393.8879: 2.38081e-09 (quoted 2.38e-09 : True)
+====================================================================================================
+lam0 = 0.5; Lemma X inputs (rounded up) c9=5.0453 c10=8.3880 c11=214.65
+S- in [0.8571902,0.8571902], kS <= 0.600800, C_* <= 0.606893 (claimed 0.6069/0.607)
+Xi0 <= 1.603737  C2 <= 1.684349  C3 <= 3.195465 (direct recount of (E3) gives 2.326012: md value is conservative)
+M4B <= 33.96473  C_(E4) <= 5.232648
+Lemma S: sigma0^2=0.0168709 sigma1^2=0.4424835 s_tot<=5.314634 c_nl*s_tot<=32.10092 C_S<=7.827255 (claimed 7.83)
+Prop A: A1<=31.4992 E1<=3.5133 kap3<=4.04761 A2<=15.1275 A3<=26.4962 A4<=39.6081  C_A' <= 310.0226  (quoted 310.0): False
+Prop A variant (d4 + d3^2 form): C_A <= 309.4772 (not quoted in the md)
+Prop C' at c0' = 0.0217: br<=1.04720 C_l<=3.78782 C_al<=1.74990 C_w<=6.77848 C_aw<=10.58196 n12<=2.96524 K_low<=19.8093 hi<=3.0341
+         sigma_a^2 = 0.00226459 sigma_b^2 = 0.1340584 ; contraction c0'(K_low+hi) <= 0.49570  (<1: True)
+         (informative) Prop C' closes for every c0' <= 0.04291 (contraction < 0.999)
+Thm C4(a) with the md's rounded numbers: C_A'(quoted 310.0)*Gamma4 = 0.021700 <= c0' = 0.0217 : False
+Thm C4(a) with the computed enclosure:  C_A'(<= 310.0226)*Gamma4 = 0.0217016 <= c0' = 0.02173 (contraction 0.4964) : True
+Thm C4(b): C_4*gamma4 = 6.973200e-05 <= Gamma4 = 7e-05 : True ;  lambda <= pi((1+G)/(1-G))^2 eps = 0.47766 <= 0.5
+           -> C4(b) arithmetic: True
+Prop C at c0 = 0.2064: contraction <= 0.49527 (<1: True); note c0*lam0^2 = 0.0516 > eta0 = 0.01, so the md's statement of Prop C must add d2 <= eta0
+Thm C5 route 2: Gamma5 = c0 (9.25 C_A)^(-3/2) >= 1.34758e-06 (quoted 1.34e-06 : True)
+    gamma5' from the md's rounded Gamma5 and C_5 <= 1394: 9.6126e-10 (quoted 9.6e-10 : True)
+    gamma5' from the enclosure Gamma5 >= 1.347579e-06 and C_5 <= 1394.0085: 9.66693e-10 (quoted 9.6e-10 : True)
+    gamma5' from the enclosure Gamma5 >= 1.347579e-06 and C_5 <= 1393.8879: 9.66777e-10 (quoted 9.6e-10 : True)

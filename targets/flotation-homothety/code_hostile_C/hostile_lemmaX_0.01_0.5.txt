@@ -1,0 +1,10 @@
+symbolic agreement Xi_t   (jet calculus vs constructor's P,P1,P2,B,E calculus): True
+symbolic agreement Xi_tt  (jet calculus vs constructor's P,P1,P2,B,E calculus): True
+symbolic agreement Xi_uu  (jet calculus vs constructor's P,P1,P2,B,E calculus): True
+denominator of Xi_tt (must be a monomial in P,S): P**5*S**7
+domain: C+ = 0.515 (enclosed with +1e-15), S- = 0.8571901773, alpha in [1.029788678, 2.111803976]
+whole-expression enclosure (cruder: dependency effect): Xi0 = 1.6037374   c9 <= 5.14894   c10 <= 8.9048051   (code_C: 1.6037, 5.0452, 8.3879)
+independent rigorous MVT: |G_P|<=59.78155 |G_P1|<=13.92404 |G_P2|<=2.249434 |G_al|<=116.3234  ->  c11 <= 211.6582   (code_C 214.6487)
+corner-sampled lower bounds (d = eta0): |Xi_t|/d3 >= 5.0452417, |Xi_tt|/d4 >= 8.3800326, |Xi_uu-Xi_uu^B|/d4 >= 191.7501
+per-monomial (own evaluator, outward domain, 400 cells): c9 <= 5.045241697, c10 <= 8.387905836
+per-monomial (own evaluator, outward domain, 2000 cells): c9 <= 5.045241697, c10 <= 8.387725338

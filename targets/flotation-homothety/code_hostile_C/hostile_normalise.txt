@@ -1,0 +1,11 @@
+(1) own interval re-implementation: C_4 <= 357.5727 at s=2.65  (finer s-grid: 357.5665 at s=2.645)
+(1) own interval re-implementation: C_5 <= 1394.0085 at s=2.75  (finer s-grid: 1393.8879 at s=2.742)
+(1) own interval re-implementation: C_9 <= 173895926.7817 at s=2.80  (finer s-grid: 173564833.6159 at s=2.777)
+    monotonicity spot-check: the bound at eta = 1e-3, 1e-5, 1e-7 (same s) is below the value at eta = 0.01
+(2) nu = 0.03, s = 2.65:
+    j=1 |(a-1)^(j)| true 6.001e-02 bound 1.843e-01 ; |(theta'-1)^(j)| true 1.205e-01 bound 5.666e-01
+    j=2 |(a-1)^(j)| true 1.237e-01 bound 2.782e-01 ; |(theta'-1)^(j)| true 2.708e-01 bound 8.552e-01
+    j=3 |(a-1)^(j)| true 2.410e-01 bound 6.299e-01 ; |(theta'-1)^(j)| true 5.195e-01 bound 1.936e+00
+    j=4 |(a-1)^(j)| true 5.422e-01 bound 1.902e+00 ; |(theta'-1)^(j)| true 1.497e+00 bound 5.845e+00
+    j=5 |(a-1)^(j)| true 1.038e+00 bound 7.176e+00 ; |(theta'-1)^(j)| true 3.495e+00 bound 2.206e+01
+(3) end-to-end true ratios ||f||_{C^M}/eta over 30 random smooth bodies (eta = 0.01): M=4: 1.02, M=5: 1.00, M=9: 1.36  (all far below the bounds)

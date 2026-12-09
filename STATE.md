@@ -744,6 +744,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (d₂ ≤ 189.3λ²d₄, interval arithmetic); variant λ ≤ ½: ε = 0.152; Theorem C5; explicit normalisation constants (C₄ ≤ 357.6); m = 3 fails by a
   factor 1/λ near frequency 1/λ (two-scale estimate missing); m = 2 no foothold. Still open (re-checked). Hostile audit C (bc-418b0997…) and
   blind reconstruction C (bc-d73f5ffa…; statements in blind_statements_C.md) launched 18:32 PT.
+  Hostile audit C (19:06 PT; audit_hostile_C.md): VALID WITH FIXES, no fatal/serious — C4(a) VALID; C4(b) VALID (λ < 0.3493); Prop C′ VALID and new
+  (Lemma L needs a one-line C² justification); variant ε = 0.152 VALID WITH FIXES (C_A′ = 310.02, so use c₀′ = 0.02173, not 0.0217); C5 VALID
+  (second proof: add d₂ ≤ η₀ to Prop C; γ₅′ from unrounded Γ₅); C₄, C₅ (holds at s = 2.742), C₉ VALID WITH FIXES; paper's m = 9 γ ≥ 1.15·10⁻¹⁴
+  VALID; code_C reruns byte-identically; all constants reproduced in independent interval arithmetic. Blind C still running.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
