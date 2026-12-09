@@ -1,0 +1,31 @@
+e=2: log ratio 3.69 (code_D value for comparison), winning start prod s=2, Kth=3, Kom=2
+   e=2: 512 patterns with xi_1 = +1 xi_0: 128 cells, runs [(np.int64(52), 128)], max distance from 256 = 204 cells
+   e=2: 512 patterns with xi_1 = -1 xi_0: 128 cells, runs [(np.int64(308), 128)], max distance from 0 = 204 cells
+e=3: log ratio 7.21 (code_D value for comparison), winning start prod s=3, Kth=3, Kom=3
+   e=3: 256 patterns with xi_1 = +1 xi_0: 128 cells, runs [(np.int64(64), 128)], max distance from 256 = 192 cells
+   e=3: 256 patterns with xi_1 = -1 xi_0: 128 cells, runs [(np.int64(320), 128)], max distance from 0 = 192 cells
+e=4: log ratio 11.10 (code_D value for comparison), winning start basin hop, Kth=5, Kom=5
+   e=4: 128 patterns with xi_1 = +1 xi_0: 123 cells, runs [(np.int64(194), 123)], max distance from 256 = 62 cells
+   e=4: 128 patterns with xi_1 = -1 xi_0: 123 cells, runs [(np.int64(450), 123)], max distance from 0 = 62 cells
+   e=4: 128 patterns with xi_1 = +1 xi_0: 5 cells, runs [(np.int64(509), 5)], max distance from 256 = 256 cells
+   e=4: 128 patterns with xi_1 = -1 xi_0: 5 cells, runs [(np.int64(253), 5)], max distance from 0 = 256 cells
+e=5: log ratio 15.85 (code_D value for comparison), winning start basin hop, Kth=5, Kom=5
+   e=5: 128 patterns with xi_1 = +1 xi_0: 63 cells, runs [(np.int64(225), 63)], max distance from 256 = 31 cells
+   e=5: 128 patterns with xi_1 = -1 xi_0: 63 cells, runs [(np.int64(481), 63)], max distance from 0 = 31 cells
+   e=5: 128 patterns with xi_1 = +1 xi_0: 1 cells, runs [(np.int64(0), 1)], max distance from 256 = 256 cells
+   e=5: 128 patterns with xi_1 = -1 xi_0: 1 cells, runs [(np.int64(256), 1)], max distance from 0 = 256 cells
+e=6: log ratio 21.01 (code_D value for comparison), winning start basin hop, Kth=3, Kom=3
+   e=6: 64 patterns with xi_1 = +1 xi_0: 64 cells, runs [(np.int64(220), 64)], max distance from 256 = 36 cells
+   e=6: 64 patterns with xi_1 = -1 xi_0: 64 cells, runs [(np.int64(476), 64)], max distance from 0 = 36 cells
+e=7: log ratio 27.27 (code_D value for comparison), winning start 4-fold zero, Kth=3, Kom=3
+   e=7: 64 patterns with xi_1 = +1 xi_0: 32 cells, runs [(np.int64(240), 32)], max distance from 256 = 16 cells
+   e=7: 64 patterns with xi_1 = -1 xi_0: 32 cells, runs [(np.int64(496), 32)], max distance from 0 = 16 cells
+e=8: log ratio 33.87 (code_D value for comparison), winning start basin hop, Kth=3, Kom=3
+   e=8: 32 patterns with xi_1 = +1 xi_0: 32 cells, runs [(np.int64(244), 32)], max distance from 256 = 19 cells
+   e=8: 32 patterns with xi_1 = -1 xi_0: 32 cells, runs [(np.int64(500), 32)], max distance from 0 = 19 cells
+e=9: log ratio 40.89 (code_D value for comparison), winning start 5-fold zero, Kth=3, Kom=3
+   e=9: 32 patterns with xi_1 = +1 xi_0: 17 cells, runs [(np.int64(247), 17)], max distance from 256 = 9 cells
+   e=9: 32 patterns with xi_1 = -1 xi_0: 15 cells, runs [(np.int64(503), 1), (np.int64(505), 1), (np.int64(507), 13)], max distance from 0 = 9 cells
+e=10: log ratio 44.67 (code_D value for comparison), winning start 6-fold zero, Kth=3, Kom=3
+   e=10: 16 patterns with xi_1 = +1 xi_0: 17 cells, runs [(np.int64(246), 1), (np.int64(248), 5), (np.int64(254), 4), (np.int64(259), 5), (np.int64(265), 2)], max distance from 256 = 10 cells
+   e=10: 16 patterns with xi_1 = -1 xi_0: 15 cells, runs [(np.int64(1), 6), (np.int64(9), 1), (np.int64(11), 1), (np.int64(500), 2), (np.int64(503), 1), (np.int64(505), 1), (np.int64(507), 1), (np.int64(509), 1), (np.int64(511), 1)], max distance from 0 = 12 cells

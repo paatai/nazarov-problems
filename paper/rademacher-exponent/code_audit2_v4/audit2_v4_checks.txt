@@ -1,0 +1,43 @@
+Part A. Constants (exact arithmetic in nu, A, N, K, s, q, h)
+ok    Thm 1.7: 6/(3nu/4) = 8/nu
+ok    Thm 1.7: 2A/(nu/(4D)) = 8AD/nu <= 8AN/nu (D = max(N-1,1) <= N)
+ok    Rem 11.12(i): spectrum in [-N,N]: 2N+1 consecutive, D = 2N, 2A/(nu/(8N)) = 16AN/nu
+ok    Thm 11.5(a): sides nu/2, nu/(2K): 12/nu and 4AK/nu
+ok    Thm 11.5(b): sides nu/(2K), nu/2: 12K/nu and 4A/nu
+ok    Thm 11.5(d): sides nu/4, nu/(4K): 24/nu and 8AK/nu
+ok    Prop 11.8(a): sides qh/3, h/3: 18/(qh) and 6A/h
+ok    Prop 11.8(b): sides 3nu/4, nu/(4s): 8/nu and 8As/nu
+ok    Prop 11.8(a), Rem 11.17: K = ceil(2/h) <= 3/h and 1/K >= h/3 on (0,1]
+ok    Rem 11.9(ii): log(8/nu) log(8As/nu) <= 3 log2(8A) log(2/nu) log(2/(nu l)), s = floor(1/l): max excess -8.32e-03
+ok    Cor 11.22: C'' in {3.6log2(4A), 4.6log2(8A), 4log2(16A), 3log2(8A)} <= 5log2(16A); 2c log2(2A) <= 1/2
+Part B. Lemma 11.7 (rotation averaging)
+ok    Lemma 11.7 sharp: uniformly rotated arc of length L: max_t P(X_t) = 3L/4 = 3nu/4: max 0.22510, min 0.22485, 3nu/4 = 0.22500
+ok    Lemma 11.7 on 200 random sets (<= s disjoint arcs per section, lengths at three scales): min of max_t P(X_t)/(3nu/4) = 1.746
+Part C. Proof of Theorem 1.7(b) in a finite model: sublevel set E*, arcs, product subset
+ok    Thm 1.7(b) pipeline: arcs of {|f - b|^2 < tau} per section <= max(N-1,1) (random f, random b, 0 in window): max excess 0 over 315 (set, nu) tests
+ok    Thm 1.7(b) pipeline: rotation gives X x I in E*, P(X) >= 3 mu(E*)/4 with m(I) = nu/(4D): min ratio 1.250 (grid resolution 2^-13)
+Part D. Section 12 numbers
+ok    one free zero, g = 0.0625: log ratio 7.822, log(6/(pi^2 g^3)) = 7.820, paper 7.82
+ok    one free zero, g = 0.015625: log ratio 11.979, log(6/(pi^2 g^3)) = 11.979, paper 11.98
+ok    untwisted atom s=2, g=0.0625: log(2^s/lambda_min) = 9.208 (paper/code_D 9.21)
+ok    untwisted atom s=4, g=0.0625: log(2^s/lambda_min) = 22.081 (paper/code_D 22.08)
+ok    untwisted atom s=2, g=0.25: log(2^s/lambda_min) = 5.078 (paper/code_D 5.08)
+ok    untwisted atom s=4, g=0.25: log(2^s/lambda_min) = 12.303 (paper/code_D 12.30)
+ok    untwisted atom s=3, g=0.25: log(2^s/lambda_min) = 8.601 (paper/code_D 8.60)
+ok    untwisted atom s=3, g=0.0625: log(2^s/lambda_min) = 15.573 (paper/code_D 15.57)
+ok    largest atom x arc ratio, mu = 2^-2 and 2^-10 (512-cell model): 1.39 and 35.26 (paper 1.39 and 35.26)
+      largest atom x arc log ratios, mu = 2^-2..2^-10: 1.39 3.09 5.08 8.60 12.30 17.21 22.39 28.65 35.26
+ok    arbitrary sets: quotients by log^2(2/mu): 0.85 0.94 0.92 0.92 0.89 0.89 0.87 0.85 0.77
+ok    digit alignment: exactly d-1 eigenvalues < 1/2 for M in {4,8,16,32}, d in {2,...,10} (exact enumeration)
+ok    digit alignment d=10: lambda_max 8.823 (M=4), 9.981 (M=32); paper 8.82, 9.98
+ok    atoms: rows in code_D outputs with s in {2,3,4}: 44 (twisted = untwisted in all: True); distinct (s,N,g): 32
+      distinct (s, N, g): [(2, 3, 4), (2, 3, 16), (2, 4, 4), (2, 4, 16), (2, 6, 4), (2, 6, 16), (2, 8, 4), (2, 8, 16), (2, 10, 4), (2, 10, 16), (2, 12, 4), (2, 12, 16), (3, 4, 4), (3, 4, 16), (3, 5, 4), (3, 5, 16), (3, 7, 4), (3, 7, 16), (3, 10, 4), (3, 10, 16), (4, 4, 4), (4, 4, 16), (4, 5, 4), (4, 5, 16), (4, 6, 4), (4, 6, 16), (4, 8, 4), (4, 8, 16), (4, 10, 4), (4, 10, 16), (4, 12, 4), (4, 12, 16)]
+Part E. Proposition 11.21 for q = 2, 3, 4
+ok    q=2: n=7, NN^T=N^TN=qI+J, VC(theta)=2, VC(omega nonempty)=2, VC(omega with empty)=3
+ok    q=2: max |X||Y| incidence-free = 4 <= Haemers 5.029 <= paper 10.889
+ok    q=3: n=13, NN^T=N^TN=qI+J, VC(theta)=2, VC(omega nonempty)=2, VC(omega with empty)=3
+ok    q=3: max |X||Y| incidence-free = 12 <= Haemers 15.431 <= paper 31.688
+ok    q=4: n=21, NN^T=N^TN=qI+J, VC(theta)=2, VC(omega nonempty)=2, VC(omega with empty)=3
+ok    q=4: max |X||Y| incidence-free = 36 <= Haemers 36.000 <= paper 70.560 (attained: q = 4 is an even power of 2)
+
+FAILURES: 0 []

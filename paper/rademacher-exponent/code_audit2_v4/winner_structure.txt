@@ -1,0 +1,97 @@
+e=2: log ratio 3.69 (code_D value for comparison), winning start prod s=2, Kth=3, Kom=2
+   omega-section classes (number of patterns, number of cells, cell range):
+        512 patterns:  128 cells, first 52, last 179
+        512 patterns:  128 cells, first 308, last 435
+   theta-section classes (number of cells, number of patterns):
+       256 cells,     0 patterns
+       128 cells,   512 patterns
+       128 cells,   512 patterns
+   |a_j| = 0.707 0.707; binom(1, j) normalised = 0.707 0.707; max |ratio - 1| = 0.000
+e=3: log ratio 7.21 (code_D value for comparison), winning start prod s=3, Kth=3, Kom=3
+   omega-section classes (number of patterns, number of cells, cell range):
+        256 patterns:  128 cells, first 64, last 191
+        256 patterns:  128 cells, first 320, last 447
+        512 patterns: empty section
+   theta-section classes (number of cells, number of patterns):
+       256 cells,     0 patterns
+       128 cells,   256 patterns
+       128 cells,   256 patterns
+   |a_j| = 0.435 0.788 0.435; binom(2, j) normalised = 0.408 0.816 0.408; max |ratio - 1| = 0.066
+e=4: log ratio 11.10 (code_D value for comparison), winning start basin hop, Kth=5, Kom=5
+   omega-section classes (number of patterns, number of cells, cell range):
+        128 patterns:  123 cells, first 194, last 316
+        128 patterns:  123 cells, first 0, last 511
+        128 patterns:    5 cells, first 0, last 511
+        128 patterns:    5 cells, first 253, last 257
+        512 patterns: empty section
+   theta-section classes (number of cells, number of patterns):
+       266 cells,     0 patterns
+       118 cells,   128 patterns
+       118 cells,   128 patterns
+         5 cells,   256 patterns
+         5 cells,   256 patterns
+   |a_j| = 0.247 0.662 0.662 0.247; binom(3, j) normalised = 0.224 0.671 0.671 0.224; max |ratio - 1| = 0.106
+e=5: log ratio 15.85 (code_D value for comparison), winning start basin hop, Kth=5, Kom=5
+   omega-section classes (number of patterns, number of cells, cell range):
+        128 patterns:   63 cells, first 225, last 287
+        128 patterns:   63 cells, first 0, last 511
+        128 patterns:    1 cells, first 0, last 0
+        128 patterns:    1 cells, first 256, last 256
+        512 patterns: empty section
+   theta-section classes (number of cells, number of patterns):
+       386 cells,     0 patterns
+        62 cells,   128 patterns
+        62 cells,   128 patterns
+         1 cells,   256 patterns
+         1 cells,   256 patterns
+   |a_j| = 0.230 0.669 0.669 0.230; binom(3, j) normalised = 0.224 0.671 0.671 0.224; max |ratio - 1| = 0.027
+e=6: log ratio 21.01 (code_D value for comparison), winning start basin hop, Kth=3, Kom=3
+   omega-section classes (number of patterns, number of cells, cell range):
+         64 patterns:   64 cells, first 220, last 283
+         64 patterns:   64 cells, first 0, last 511
+        896 patterns: empty section
+   theta-section classes (number of cells, number of patterns):
+       384 cells,     0 patterns
+        64 cells,    64 patterns
+        64 cells,    64 patterns
+   |a_j| = 0.124 0.480 0.713 0.480 0.124; binom(4, j) normalised = 0.120 0.478 0.717 0.478 0.120; max |ratio - 1| = 0.038
+e=7: log ratio 27.27 (code_D value for comparison), winning start 4-fold zero, Kth=3, Kom=3
+   omega-section classes (number of patterns, number of cells, cell range):
+         64 patterns:   32 cells, first 240, last 271
+         64 patterns:   32 cells, first 0, last 511
+        896 patterns: empty section
+   theta-section classes (number of cells, number of patterns):
+       448 cells,     0 patterns
+        32 cells,    64 patterns
+        32 cells,    64 patterns
+   |a_j| = 0.121 0.479 0.716 0.479 0.121; binom(4, j) normalised = 0.120 0.478 0.717 0.478 0.120; max |ratio - 1| = 0.009
+e=8: log ratio 33.87 (code_D value for comparison), winning start basin hop, Kth=3, Kom=3
+   omega-section classes (number of patterns, number of cells, cell range):
+         32 patterns:   32 cells, first 244, last 275
+         32 patterns:   32 cells, first 0, last 511
+        960 patterns: empty section
+   theta-section classes (number of cells, number of patterns):
+       448 cells,     0 patterns
+        32 cells,    32 patterns
+        32 cells,    32 patterns
+   |a_j| = 0.064 0.316 0.629 0.629 0.316 0.064; binom(5, j) normalised = 0.063 0.315 0.630 0.630 0.315 0.063; max |ratio - 1| = 0.012
+e=9: log ratio 40.89 (code_D value for comparison), winning start 5-fold zero, Kth=3, Kom=3
+   omega-section classes (number of patterns, number of cells, cell range):
+         32 patterns:   17 cells, first 247, last 263
+         32 patterns:   15 cells, first 0, last 511
+        960 patterns: empty section
+   theta-section classes (number of cells, number of patterns):
+       480 cells,     0 patterns
+        17 cells,    32 patterns
+        15 cells,    32 patterns
+   |a_j| = 0.063 0.315 0.630 0.630 0.315 0.063; binom(5, j) normalised = 0.063 0.315 0.630 0.630 0.315 0.063; max |ratio - 1| = 0.003
+e=10: log ratio 44.67 (code_D value for comparison), winning start 6-fold zero, Kth=3, Kom=3
+   omega-section classes (number of patterns, number of cells, cell range):
+         16 patterns:   17 cells, first 246, last 266
+         16 patterns:   15 cells, first 1, last 511
+        992 patterns: empty section
+   theta-section classes (number of cells, number of patterns):
+       480 cells,     0 patterns
+        17 cells,    16 patterns
+        15 cells,    16 patterns
+   |a_j| = 0.033 0.198 0.494 0.657 0.493 0.198 0.033; binom(6, j) normalised = 0.033 0.197 0.493 0.658 0.493 0.197 0.033; max |ratio - 1| = 0.009

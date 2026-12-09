@@ -1282,6 +1282,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper audit 1 v4 (13:06 PT, bc-09eebe40…): PASS WITH FIXES (R1–R11): Prop. 11.20 restatements omit the absolutely-continuous-twist hypothesis (R3 also
   b = 0); spectrum claims need 'together with 0'; π²g³/6 is the smallest value found; §12 numerics are the constructor's (50-digit), 44 runs = 32 distinct
   cases, 14–26 starts per measure, winning-set description corrected; [FPS] mis-cited for projective planes. check_v4.py byte-identical. Awaiting audit 2.
+  Paper audit 2 v4 (13:11 PT, bc-0e5f0cfc…): PASS WITH FIXES (three wording fixes: [FPS] cited for its random construction, not projective planes;
+  §12 arbitrary-set description (coefficients near-binomial up to 11%; extra pieces also at μ = 2⁻⁵; sections not arcs at 2⁻⁹, 2⁻¹⁰); 44 runs = 32 distinct
+  (s, N, g)). Revision 1 sent to the v4 writer (bc-5835cc59…), merging both audits.
 - boundary-doubling-lipschitz (N099, third pass): constructor C (bc-f0d0d06e…): log-spiral vertices (Mellin–Floquet spectral gap), then C¹ in ℝ³.
   Constructor C done (12:01 PT; unaudited; 661 lines): Thm S (pencil spectrum in a double sector of half-angle θ_* = arctan(|β|m_X), |Re μ| ≥ γ₁,
   resolvent bounds), Thm X (Mellin–Floquet expansion), Thm D (dichotomy: bounded doubling index unless infinite-order vanishing), Thm U + Cor. U.1

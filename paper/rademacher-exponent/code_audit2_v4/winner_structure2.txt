@@ -1,0 +1,57 @@
+e=2: log ratio 3.69 (code_D value for comparison), winning start prod s=2, Kth=3, Kom=2
+   omega-section classes:
+        512 patterns, 128 cells in 1 run(s) [(np.int64(52), 128)]; xi_j/xi_0 fixed for (j, value) = [(1, 1)]
+        512 patterns, 128 cells in 1 run(s) [(np.int64(308), 128)]; xi_j/xi_0 fixed for (j, value) = [(1, -1)]
+   k = 1; max_j | |a_j| / (normalised binom(k, j)) - 1 | = 0.000; |a_j| for j > k: max 0.0e+00
+e=3: log ratio 7.21 (code_D value for comparison), winning start prod s=3, Kth=3, Kom=3
+   omega-section classes:
+        256 patterns, 128 cells in 1 run(s) [(np.int64(64), 128)]; xi_j/xi_0 fixed for (j, value) = [(1, 1), (2, 1)]
+        256 patterns, 128 cells in 1 run(s) [(np.int64(320), 128)]; xi_j/xi_0 fixed for (j, value) = [(1, -1), (2, 1)]
+        512 patterns: empty section
+   k = 2; max_j | |a_j| / (normalised binom(k, j)) - 1 | = 0.066; |a_j| for j > k: max 0.0e+00
+e=4: log ratio 11.10 (code_D value for comparison), winning start basin hop, Kth=5, Kom=5
+   omega-section classes:
+        128 patterns, 123 cells in 1 run(s) [(np.int64(194), 123)]; xi_j/xi_0 fixed for (j, value) = [(1, 1), (2, 1), (3, 1)]
+        128 patterns, 123 cells in 1 run(s) [(np.int64(450), 123)]; xi_j/xi_0 fixed for (j, value) = [(1, -1), (2, 1), (3, -1)]
+        128 patterns,   5 cells in 1 run(s) [(np.int64(509), 5)]; xi_j/xi_0 fixed for (j, value) = [(1, 1), (2, -1), (3, -1)]
+        128 patterns,   5 cells in 1 run(s) [(np.int64(253), 5)]; xi_j/xi_0 fixed for (j, value) = [(1, -1), (2, -1), (3, 1)]
+        512 patterns: empty section
+   k = 3; max_j | |a_j| / (normalised binom(k, j)) - 1 | = 0.106; |a_j| for j > k: max 0.0e+00
+e=5: log ratio 15.85 (code_D value for comparison), winning start basin hop, Kth=5, Kom=5
+   omega-section classes:
+        128 patterns,  63 cells in 1 run(s) [(np.int64(225), 63)]; xi_j/xi_0 fixed for (j, value) = [(1, 1), (2, 1), (3, 1)]
+        128 patterns,  63 cells in 1 run(s) [(np.int64(481), 63)]; xi_j/xi_0 fixed for (j, value) = [(1, -1), (2, 1), (3, -1)]
+        128 patterns,   1 cells in 1 run(s) [(np.int64(0), 1)]; xi_j/xi_0 fixed for (j, value) = [(1, 1), (2, -1), (3, -1)]
+        128 patterns,   1 cells in 1 run(s) [(np.int64(256), 1)]; xi_j/xi_0 fixed for (j, value) = [(1, -1), (2, -1), (3, 1)]
+        512 patterns: empty section
+   k = 3; max_j | |a_j| / (normalised binom(k, j)) - 1 | = 0.027; |a_j| for j > k: max 0.0e+00
+e=6: log ratio 21.01 (code_D value for comparison), winning start basin hop, Kth=3, Kom=3
+   omega-section classes:
+         64 patterns,  64 cells in 1 run(s) [(np.int64(220), 64)]; xi_j/xi_0 fixed for (j, value) = [(1, 1), (2, 1), (3, 1), (4, 1)]
+         64 patterns,  64 cells in 1 run(s) [(np.int64(476), 64)]; xi_j/xi_0 fixed for (j, value) = [(1, -1), (2, 1), (3, -1), (4, 1)]
+        896 patterns: empty section
+   k = 4; max_j | |a_j| / (normalised binom(k, j)) - 1 | = 0.038; |a_j| for j > k: max 0.0e+00
+e=7: log ratio 27.27 (code_D value for comparison), winning start 4-fold zero, Kth=3, Kom=3
+   omega-section classes:
+         64 patterns,  32 cells in 1 run(s) [(np.int64(240), 32)]; xi_j/xi_0 fixed for (j, value) = [(1, 1), (2, 1), (3, 1), (4, 1)]
+         64 patterns,  32 cells in 1 run(s) [(np.int64(496), 32)]; xi_j/xi_0 fixed for (j, value) = [(1, -1), (2, 1), (3, -1), (4, 1)]
+        896 patterns: empty section
+   k = 4; max_j | |a_j| / (normalised binom(k, j)) - 1 | = 0.009; |a_j| for j > k: max 0.0e+00
+e=8: log ratio 33.87 (code_D value for comparison), winning start basin hop, Kth=3, Kom=3
+   omega-section classes:
+         32 patterns,  32 cells in 1 run(s) [(np.int64(244), 32)]; xi_j/xi_0 fixed for (j, value) = [(1, 1), (2, 1), (3, 1), (4, 1), (5, 1)]
+         32 patterns,  32 cells in 1 run(s) [(np.int64(500), 32)]; xi_j/xi_0 fixed for (j, value) = [(1, -1), (2, 1), (3, -1), (4, 1), (5, -1)]
+        960 patterns: empty section
+   k = 5; max_j | |a_j| / (normalised binom(k, j)) - 1 | = 0.012; |a_j| for j > k: max 0.0e+00
+e=9: log ratio 40.89 (code_D value for comparison), winning start 5-fold zero, Kth=3, Kom=3
+   omega-section classes:
+         32 patterns,  17 cells in 1 run(s) [(np.int64(247), 17)]; xi_j/xi_0 fixed for (j, value) = [(1, 1), (2, 1), (3, 1), (4, 1), (5, 1)]
+         32 patterns,  15 cells in 3 run(s) [(np.int64(503), 1), (np.int64(505), 1), (np.int64(507), 13)]; xi_j/xi_0 fixed for (j, value) = [(1, -1), (2, 1), (3, -1), (4, 1), (5, -1)]
+        960 patterns: empty section
+   k = 5; max_j | |a_j| / (normalised binom(k, j)) - 1 | = 0.003; |a_j| for j > k: max 0.0e+00
+e=10: log ratio 44.67 (code_D value for comparison), winning start 6-fold zero, Kth=3, Kom=3
+   omega-section classes:
+         16 patterns,  17 cells in 5 run(s) [(np.int64(246), 1), (np.int64(248), 5), (np.int64(254), 4), (np.int64(259), 5)] ...; xi_j/xi_0 fixed for (j, value) = [(1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (6, 1)]
+         16 patterns,  15 cells in 9 run(s) [(np.int64(1), 6), (np.int64(9), 1), (np.int64(11), 1), (np.int64(500), 2)] ...; xi_j/xi_0 fixed for (j, value) = [(1, -1), (2, 1), (3, -1), (4, 1), (5, -1), (6, 1)]
+        992 patterns: empty section
+   k = 6; max_j | |a_j| / (normalised binom(k, j)) - 1 | = 0.009; |a_j| for j > k: max 0.0e+00
