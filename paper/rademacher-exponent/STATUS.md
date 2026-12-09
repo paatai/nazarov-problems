@@ -334,3 +334,179 @@ the new example in Remark 8.2(a). It is single-threaded, uses the standard libra
 md5 (revision 1): `code/check_v2.py` 63e4a77d5fe4141b8e1cff67e19a8ef9; `code/check_v2.txt` edb75a4f0b490d3ab1cf643141b21028. In
 version 2 they were b873a946… and 7f961327…. `code/check_constants.py` is unchanged, and its rerun reproduces `code/check_constants.txt`
 byte for byte.
+
+# Version 3
+
+- **Status: Version 3: draft (awaiting two paper audits).** Written 2026-12-09 (UTC) in place of version 2. Version 2 (FINAL, 25 pp.;
+  `main.tex` md5 c2fb6b8d…, `main.pdf` md5 a88c8d66…, commit dfc458fd) and its record above are unchanged. `REVISIONS.md` is unchanged.
+- Answer, with the scope of `targets/rademacher-exponent/AUDIT.md` ("Coordinator's verdict, third pass", 19:28 PT): **N080 stays
+  PARTIAL (stronger), 2 ≤ κ* ≤ 3.**
+  - New: Theorem 1.6 (= Theorem C). Let E = Ω₁ × G with any event Ω₁ (p = P(Ω₁) > 0), any measurable G ⊂ 𝕋 (g = m(G) > 0), and any
+    random constant b with ‖b‖_∞ ≤ ‖f‖/20. Then ∫_E|f − b|² ≥ (p²/10)(g/A)^{2d+3}‖f‖² with an integer 0 ≤ d < c₀⁻¹ log(6/p) that depends
+    only on Ω₁. Hence ‖f‖² ≤ exp(C₁₁ log(6/p) log(2A/g)) ∫_E|f − b|² ≤ exp(C₁₂ log²(2/μ(E))) ∫_E|f − b|². The power 2 is sharp within
+    product sets.
+  - Consequence: the Cantor-type sets of Heuristics 7.7 and 8.8, and the candidates proposed in Problem 10.2 of version 2 (now Problem
+    11.2), are product sets and satisfy the inequality with the power 2. They are obstructions to the method, not to the inequality.
+  - **Open:**
+    - the sharp value of κ* ∈ [2, 3], and (DI₃) exactly;
+    - Problem 7.4 (DL) without the factor max{1, log log};
+    - the missing step DL′ (Problem 11.7), for case-(C) sets without product subsets of polynomial measure;
+    - twisted product sets (Problem 11.4).
+
+    The abstract, §1.2, §1.4, §1.6, §10 and §11 all say this.
+- Paper: `main.tex` / `main.pdf`, **33 pp.**, title unchanged.
+  - Version 3 (current): `main.tex` md5 53fa36d780e87262eaf966dde60a8e6c; `main.pdf` md5 0f67ab9a47aa10008ec36f00aa40da0c; 33 pp.
+  - Structure:
+    - §1:
+      - the abstract and the keywords are extended;
+      - §1.2 gains the paragraph "Product sets" and Theorem 1.6;
+      - §1.4 says that the Cantor-type sets are product sets and previews Propositions 11.3 and 11.6;
+      - §1.5 gains the credit sentences for Theorem 1.6 and Lemma 10.1, and the sentence that product sets have not been treated
+        separately;
+      - §1.6 Verification is new, and §1.7 Organization was §1.6.
+    - §§2–9 as in version 2, except:
+      - daggers (†) on Example 7.2, Remark 8.9 and Remark 9.3(c);
+      - one sentence pointing to Proposition 11.6 in the paragraph after Problem 7.4 that quotes Corollary 8.6;
+      - the last sentence of the paragraph after Heuristic 7.7, which now cites Theorem 1.6 instead of Remark 8.9;
+      - "by spreading alone" in the last sentence of Heuristic 8.8;
+      - a last sentence in Remark 8.9: Theorem 1.6 removes both of its restrictions (b = 0, atoms).
+    - §10 Product sets (new): Lemma 10.1 with (10.1), Lemmas 10.2 and 10.3, the proof of Theorem 1.6 with (10.2) and (10.3), Corollaries
+      10.4–10.6, Remarks 10.7 and 10.8.
+    - §11 Open problems (was §10): Problems 11.1 and 11.2, Proposition 11.3, Problem 11.4, Lemma 11.5 with (11.1), Proposition 11.6 with
+      (11.2), Problems 11.7 and 11.8.
+    - The acknowledgments and the 12 references are unchanged.
+  - New macros: `\dist` and `\auditonly`. The latter prints "(†)", which marks items checked by one verification pass only.
+  - The author line "Curated by Paata Ivanisvili" and the PDF metadata are as in version 2: Author "Curated by Paata Ivanisvili",
+    Creator and Producer empty, `\pdfsuppressptexinfo=-1`. The only mention of companies or software agents is the required last line
+    before the bibliography, unchanged. A grep of `main.tex` finds no e-mail addresses, affiliations or other company names. The PDF
+    output was not text-processed.
+  - Built in a scratch directory with three pdflatex passes: no warnings, no undefined references, no overfull or underfull boxes, so
+    none above 5pt. Only `main.pdf` was copied back, so the paper directory has no auxiliary files.
+- Written from `targets/rademacher-exponent/`:
+  - `AUDIT.md` (md5 1b5f820dc75a7f3b0ee8100279811676), sections "Third pass" and "Coordinator's verdict, third pass";
+  - `constructor_C.md` (md5 b0c49ac4…);
+  - `audit_hostile_C.md` (md5 4d0fd9aa…): no fatal or serious error; minor findings M1–M8;
+  - `blind_reconstruction_C.md` (md5 292200b4…): R1–R5 proved, from `blind_statements_C.md` only;
+  - `code_C/` (`check_curve_turan.py` and `check_scale_growth.py`, with their outputs).
+
+  The paper cites no numerics from these scripts, so none were copied to `code/`.
+
+## Version 3: contents and verification sources
+Numbering is as in the compiled paper. The sources are defined as follows:
+- "Both" means VERIFIED by the hostile audit C and the blind reconstruction C, as recorded in the coordinator's verdict.
+- "Hostile only" means `audit_hostile_C.md` only (VALID WITH FIXES; the fixes are applied).
+- "Blind only" means `blind_reconstruction_C.md` only.
+- "New in the paper" means worked out for the paper and covered by neither pass. I checked these items, and `code/check_v3.py` checks
+  the numerical ones.
+
+The paper marks the one-pass items with † and lists them in §1.6.
+
+| Item | Statement | Source |
+|---|---|---|
+| Thm 1.6 | E = Ω₁ × G, any event, any measurable G, ‖b‖_∞ ≤ ‖f‖/20: ∫_E\|f − b\|² ≥ (p²/10)(g/A)^{2d+3}‖f‖² with 0 ≤ d < c₀⁻¹ log(6/p); C₁₁ = 2c₀⁻¹ + 4, C₁₂ = C₁₁ log₂6 log₂(2A) | Theorem C; **both** (blind R3, with exactly these constants and the extra coordinate for b; hostile re-derived every step, and its finite model with random constants found no violation in 25 235 cases); NEW as far as we can tell |
+| §1.2, §1.5 | the power 2 cannot be lowered within product sets: the sets E_N of NNS §4 are product sets | **both** (blind R5; hostile §2.7) |
+| Lemma 10.1 | ∫_G dist(x, V)² ≥ (m(G)/A)^{2d+1} ∫_0^1 dist(x, V)² for any countable I, real frequencies and dim V = d; (10.1) via the Schur complement, Cauchy–Binet and truncation | Lemma C1; **both** (blind R1; hostile VALID). Credit "may well be known" is my hedge; the §1.5 sentence on Banach-valued Turán lemmas is **new in the paper** |
+| Lemma 10.1, sharpness | 2d + 1 cannot be lowered; example F = \|e(θ) − 1\|^{2d} | **both** (the example is blind R1, Remark 1(b); hostile M4 proves sharpness by Taylor's formula) |
+| Lemma 10.2 | (a) fixed-θ lower tail P{K_u < ¾d} ≤ 2e^{−c₀d}; (b) d_{Ω₁} < c₀⁻¹ log(6/p) | Lemma C2; **both** (blind R2; hostile VALID); the written truncation argument in (a) is mine |
+| Lemma 10.3 | atoms: S_X = 2^{−s}(εε^T ⊕ I), d_X = s − 1, d_Ω = 0 | **both** (blind Lemma 4.1; hostile §2.3) |
+| proof of Thm 1.6 | H = ℓ²(ℤ) ⊕ ℂ, dim Ṽ ≤ d + 1, (10.2), (10.3), ∫F ≥ p/5 | the route of blind R3 (Steps 1–3), re-derived by the hostile audit; the write-up is mine |
+| Cor 10.4 | unions of K product sets: exp(C₁₂ log²(2K/μ(E))) | Corollary C′; **both** (blind R4(a); hostile §2.4) |
+| Cor 10.5(a) | sections depending on s signs: (4^{−s}/10)(μ/A)^{2s+3}; exp(C₁₃(s + 1) log(2/μ)), C₁₃ = log₂10 + 3 log₂A | Corollary C3; **both** (blind R4(b), with this C₁₃; hostile §2.4) |
+| Cor 10.5(b) † | twisted products whose twist depends on s signs | twisted remark of Corollary C3; **hostile only** (§2.4) |
+| Cor 10.6 | stability: (a) an explicit condition on δ; (b) δ ≤ exp(−(2C₁₂A′² + 20)Λ²) and μ(R) ≥ μ(E)^{A′} give ‖f‖² ≤ 2exp(C₁₂A′²Λ²) ∫_E\|f − b\|² | Corollary C4; **both** (blind R4(c), with these constants; hostile §2.4, via Lemma 2.8(b)); the monotonicity argument written for (b) is mine |
+| Remark 10.7 | (a) comparison with Remark 8.9 (2d + 3 = 2s + 1); (b) the Cantor-type sets, their unions and perturbations are not obstructions to the inequality; the same holds for few-sign twists | (a) blind (§4, after R4(b)); (b) **both** (verdict; hostile §2.8); the twists part is hostile only (Corollary 10.5(b)) |
+| Remark 10.8 † | (a) the bilinear form is sharp up to C₁₁; (b) b = 0: (p²/4)(g/A)^{2d+1}, attained as g → 0; (c) Lemma 10.2(b) sharp (A_d); (d) the extra coordinate is needed | **blind only** (§5 (i) and (ii); R3 for b = 0; §2(b); Remark 3.3). The hostile audit (§2.7) agrees with (a) in one sentence; the remark is marked † as a whole |
+| Problems 11.1, 11.2 | κ* ∈ [2, 3]; (DI₃)?; κ* = 2? The discussion now uses Theorem 1.6 and Proposition 11.6 | open problems; the discussion after 11.1 is heuristic |
+| Prop 11.3 † | shape of a counterexample. (a) No product subset of measure ≥ exp(−L^{κ/2}), and not a union of ≤ exp(L^{κ/2}) product sets. (b) Sections not determined by ≤ L^{κ−1} signs. (c) For every A and j ≥ j₀(A): (C_E) holds, s₀ < μ^A, and the sections are not unions of arcs of length ≥ μ^A. (d) At least L^{κ−1} coefficients; closeness to W_E only if b = 0 | Corollary C5; **hostile only**, fixes M1 and M2 |
+| Problem 11.4 | twisted products with an arbitrary φ; why the proof does not extend | constructor §6.3 (a question; the two obstacles are as stated there) |
+| Lemma 11.5 † | scale growth: N = 1 iff τ > 1/(16n⁵); (11.1); τ′ ≥ 3n³τ in case (C) and τ′ ≥ 2n³τ in case (S) | Lemma C6; **hostile only**, fix M3; the accounting after the lemma is labelled heuristic (M7) |
+| Prop 11.6 † | reduction of DL. Suppose every case-(C) set without product subsets of measure ≥ x^{A′} has a step with gain (c log n/n)x at cost e^{Cn log n}, or with gain (c/n)x at cost e^{Cn}. Then (DI₃) holds, and so does D(ν) ≤ exp(A₀ log²(2/ν)) D(2ν) | Proposition C7; **hostile only**, fixes M5 and M6. The constants C″, C₆′ and K_ν = (4BC″/c)L_ν² are **new in the paper** |
+| Problem 11.7 | the missing step DL′ | constructor §5.5; the discussion after it is heuristic |
+| Problem 11.8 | discarding an event | unchanged (was Problem 10.3) |
+| §1.6 | the verification paragraph | compiled from `AUDIT.md` (all three passes) |
+
+## Version 3: fixes from `audit_hostile_C.md`, and where they are
+- M1: Proposition 11.3(c) reads "for every A ≥ 1 there is j₀(A)" and includes (C_{E_j}). The sentence after the proof says that a single
+  j₀ is not claimed.
+- M2: Proposition 11.3(d) claims closeness to W_{E_j} only for b_j = 0 (the audit's option 1). The coefficient count holds for every b_j.
+- M3: Lemma 11.5 says N = 1 iff τ > 1/(16n⁵), and 8n⁵ ≤ M < 16n⁵ when N ≥ 2. The paragraph after the lemma uses 16n⁵.
+- M4: the sharpness of 2d + 1 is proved in Lemma 10.1, with the blind reconstruction's example; M4 gives another proof.
+- M5: in the proof of Proposition 11.6, the term K_C(x)D(ψ(x)) "is replaced by the three terms …; it does not remain".
+- M6: Proposition 11.6 says that the alternative may depend on the triple. Its doubling inequality is proved with the potential
+  Φ(x) = T + a′ + a_max + log D(2ν) + K_ν log⁺(2ν/x), whose K_ν is twice the audit's K. A paragraph after the proof explains why the
+  potential is needed.
+- M7: the paragraph after Lemma 11.5 says that the scale growth guarantees a saving of only about exp(6n log n), and labels this
+  accounting heuristic.
+- M8: not applicable. The paper cites no numerics, in particular not the Cantor-set rows of `code_C/`.
+
+## Version 3: numbering map
+| Version 2 | Version 3 |
+|---|---|
+| §§1.1–1.5; §1.6 Organization | §§1.1–1.5 (same numbers); new §1.6 Verification; §1.7 Organization |
+| Theorems 1.1, 1.3, 1.4, Corollaries 1.2, 1.5 | unchanged; new Theorem 1.6 (§1.2) |
+| §§2–9, all numbered items and equations | unchanged |
+| — | new §10 "Product sets": Lemmas 10.1–10.3, (10.1)–(10.3), Corollaries 10.4–10.6, Remarks 10.7 and 10.8 |
+| §10 Open problems: Problems 10.1, 10.2, 10.3 | §11: Problems 11.1, 11.2, 11.8; new Proposition 11.3, Problem 11.4, Lemma 11.5, (11.1), Proposition 11.6, (11.2), Problem 11.7 |
+
+Constructor C to paper:
+- Lemma C1 → Lemma 10.1; Lemma C2 → Lemma 10.2(b), with (a) the fixed-θ lower tail;
+- Theorem C → Theorem 1.6, proved in §10;
+- Corollary C′ → Corollary 10.4; Corollary C3 → Corollary 10.5, whose (b) is the twisted remark; Corollary C4 → Corollary 10.6;
+- Corollary C5 → Proposition 11.3; Lemma C6 → Lemma 11.5; Proposition C7 → Proposition 11.6;
+- §5.5 (the missing lemma) → Problem 11.7; §6.3 → Problem 11.4.
+
+Blind C to paper:
+- R1 → Lemma 10.1; R2 → Lemma 10.2; Lemma 4.1 → Lemma 10.3;
+- R3 → Theorem 1.6 and Remark 10.8(b); R4(a)–(c) → Corollaries 10.4, 10.5(a) and 10.6;
+- R5 → §1.2 and Remark 10.8(a), (b); §2(b) → Remark 10.8(c); Remark 3.3 → Remark 10.8(d).
+
+## Version 3: flagged for the paper audits (what I was unsure about)
+1. One-pass items. All are marked † and none is used by the main results:
+   - hostile only: Corollary 10.5(b), Proposition 11.3, Lemma 11.5 and Proposition 11.6;
+   - blind only: Remark 10.8. The hostile audit agrees with part (a) in one sentence, but the remark is marked † as a whole;
+   - from earlier versions: Example 7.2 and Remark 8.9 (hostile only) and Remark 9.3(c) (blind only).
+
+   The introduction cites Remark 10.8 for the sharpness of the bilinear form (§1.2) and previews Propositions 11.3 and 11.6 (§1.4),
+   saying there that they were checked by one pass.
+2. The write-ups are mine, though the statements are verified:
+   - the proofs in §10, including the truncation in Lemma 10.2(a), which reruns the proof of Lemma 3.1 at θ = 0 with the same c₀, and
+     the continuity of F in Lemma 10.1;
+   - the constants in the proofs of Corollary 10.6(b) (2.39, 9.6, 19.2), Proposition 11.3 (4C₁₂, 2C₁₃, 0.11), Lemma 11.5, case (S), and
+     Proposition 11.6 (C″, C₆′, K_ν, 0.016L, 2.9, 0.87, 1.3).
+
+   `code/check_v3.py` checks all of these constants.
+3. Credit (§1.5):
+   - "Theorem 1.6 is new as far as we can tell" follows the verdict and the hostile audit's literature search;
+   - "Lemma 10.1 … may well be known" is my hedge;
+   - the sentence that Banach-valued Turán lemmas follow from the scalar case, with an exponent growing with the number of terms, is
+     my own remark;
+   - "product sets have not been treated separately" follows the hostile audit's search.
+4. Theorem 1.6 and §10 allow ‖b‖_∞ ≤ ‖f‖/20, as verified, while the paper's admissible triples use the strict inequality. Propositions
+   11.3 and 11.6 use admissible triples, so the two conventions do not clash.
+5. Problem 11.4 and the paragraph after it come from the constructor's §6.3 and were not checked by either pass. The sentence there
+   that μ(E), Δ_s(E) and μ(⋂_k(E − kt)) are invariant under rotations of the sections is elementary. The constructor's stronger claim,
+   that the method "cannot tell twisted Cantor sets from product ones", was labelled heuristic by the hostile audit and is not made.
+6. The paper grew from 25 to 33 pages.
+
+## Version 3: reproducibility
+`code/check_v3.py` (output `code/check_v3.txt`, 2.4 kB) contains 20 checks and reports ALL PASS. It uses the standard library and
+numpy (seed 20261209) and takes about 7 s. Run it with
+`OMP_NUM_THREADS=1 nice -n 10 timeout 600 python3 check_v3.py > check_v3.txt` (from `code/`); a rerun reproduces the output byte for
+byte. It checks:
+- Theorem 1.6: 0.40125 exactly, log 10 < 2 log 6, 3 < 1.68 log 6, and the chain behind C₁₁ and C₁₂ on 200 000 random (p, g, c₀, A, d);
+- Lemma 10.1: identity (10.1) on 400 random complex cases (|I| ≤ 8, d ≤ 4), and the sharpness example for d ≤ 8;
+- Lemma 10.3 and Remark 10.8(c), by exact enumeration of the signs (n ≤ 7, d ≤ 3);
+- the proof of Theorem 1.6 in a finite model: n ≤ 6 signs; 3000 cases of random events, functions and random constants, a third of
+  them with b close to a sign that f contains. It checks dim Ṽ ≤ d + 1, (10.2), (10.3), ∫⟨S̃x, x⟩ ≥ p(1 − κ)² and ∫F ≥ p/5, using
+  exact grid means;
+- Corollary 10.5(a) (C₁₃) and Corollary 10.6 (9.6, 2.39, 19.2, and the chain of (b) on 200 000 samples);
+- Remark 10.8(a), (b): the elementary inequalities for N ≤ 400, the chain on 100 000 random (A, ε, N), and the integral bound for N ≤ 6;
+- Proposition 11.3(d): 2 log(20/19) ≤ 0.11;
+- Lemma 11.5:
+  - the threshold for N = 1 and 8n⁵ ≤ M < 16n⁵, in exact rationals;
+  - inequality (11.1) section by section, exactly on ℤ/480: no violation in 240 150 (configuration, shift) pairs;
+  - the identities of the case analysis;
+- Proposition 11.6: the elementary inequalities of the proof and the choice of C″.
+
+md5: `code/check_v3.py` 743df9d632e056e2ff8562e846ec227a; `code/check_v3.txt` 856fd32f821012f7fc40452394151eeb. `code/check_v2.py`,
+`code/check_constants.py` and their outputs are unchanged.
