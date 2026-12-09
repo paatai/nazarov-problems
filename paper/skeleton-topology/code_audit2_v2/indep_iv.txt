@@ -1,0 +1,34 @@
+r0 = [0.00000000009999999999999999999999999999999999999993619, 0.00000000009999999999999999999999999999999999999993619]  (<= 10^-10)
+
+(1) Krawczyk tests for the critical points, X = square of half-side r0 around the binary64 centre
+  m   K(X) inside int X: True  (|K - c|_inf <= 5.11e-16)  |w| in [0.079160, 0.079160] -> max
+  s2  K(X) inside int X: True  (|K - c|_inf <= 8.55e-16)  |w| in [2.050690, 2.050690] -> saddle  Re w >= 2.050690
+  v   K(X) inside int X: True  (|K - c|_inf <= 1.15e-15)  |w| in [0.097413, 0.097414] -> max
+  t2  K(X) inside int X: True  (|K - c|_inf <= 1.96e-16)  |w| in [4.317651, 4.317652] -> saddle  Re w <= -4.317651
+  s1  K(X) inside int X: True  (|K - c|_inf <= 8.26e-16)  |w| in [1.286678, 1.286678] -> saddle
+  t1  K(X) inside int X: True  (|K - c|_inf <= 1.04e-15)  |w| in [3.464855, 3.464857] -> saddle
+  u   K(X) inside int X: True  (|K - c|_inf <= 2.73e-15)  |w| in [0.386809, 0.386812] -> max
+
+(2) Krawczyk tests for the zeros (complex form), X = square of half-side r0
+  a: K(X) inside int X: True (|K - c|_inf <= 1.04e-16), 0 not in g'(X): True
+  b: K(X) inside int X: True (|K - c|_inf <= 2.38e-16), 0 not in g'(X): True
+  real order of the centres m < s2 < v < b < t2 and m < Re a < v (gaps >> 1e-9): True True
+
+(3) tube sides: float margins Re(G n)/|n| at midpoints (selection only), then interval re-certification
+  5558 sides; smallest float margin 3.297e-04; smallest margin / half-length 0.134
+  s1->v right wall  at 5.2918+0.6386i, length 1.15e-04: float margin 3.297e-04; interval check True (1 evaluations, depth 0)
+  s1->v right wall  at 5.2918+0.6383i, length 1.13e-04: float margin 3.298e-04; interval check True (1 evaluations, depth 0)
+  s1->v right wall  at 5.2919+0.6381i, length 1.11e-04: float margin 3.301e-04; interval check True (1 evaluations, depth 0)
+  s1->v right wall  at 5.2918+0.6385i, length 1.14e-04: float margin 3.305e-04; interval check True (1 evaluations, depth 0)
+  s1->v right wall  at 5.2917+0.6387i, length 1.17e-04: float margin 3.305e-04; interval check True (1 evaluations, depth 0)
+  s1->v right wall  at 5.2918+0.6382i, length 1.12e-04: float margin 3.306e-04; interval check True (1 evaluations, depth 0)
+  s1->v right wall  at 5.2917+0.6388i, length 5.07e-05: float margin 3.310e-04; interval check True (1 evaluations, depth 0)
+  s1->v right wall  at 5.2917+0.6388i, length 1.19e-04: float margin 3.311e-04; interval check True (1 evaluations, depth 0)
+  s1->m right wall  at 5.2948+0.6924i, length 7.69e-03: float margin 5.164e-04; interval check True (63 evaluations, depth 5)
+  s1->v left wall   at 5.2922+0.6275i, length 7.50e-03: float margin 5.091e-04; interval check True (63 evaluations, depth 5)
+  s1->v right wall  at 5.2918+0.6276i, length 7.50e-03: float margin 5.494e-04; interval check True (63 evaluations, depth 5)
+  s1->m left wall   at 5.2943+0.6924i, length 7.69e-03: float margin 5.633e-04; interval check True (63 evaluations, depth 5)
+  s1->v left wall   at 5.2915+0.6201i, length 2.50e-03: float margin 5.881e-04; interval check True (15 evaluations, depth 3)
+  s1->v left wall   at 5.2924+0.6295i, length 1.92e-03: float margin 4.521e-04; interval check True (15 evaluations, depth 3)
+  all selected sides re-certified: True  (3 s)
+EXIT=0

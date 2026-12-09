@@ -1,0 +1,29 @@
+code FAIL list: []  KR = 1e-10  Fraction(KR) - 10^-10 = 3.643219731549774e-27
+
+[C4] exact distance from the centres to P1 and the tube pieces (upper tubes; the point set is symmetric)
+  ten points: ['m', 's1', 's1_bar', 's2', 't1', 't1_bar', 't2', 'u', 'u_bar', 'v']
+  s1->v: 152 quads; min exact dist to the ten points 0.012750 (s1); to the zeros 0.830580 (a); centres inside a closed quad: []
+  s1->m: 530 quads; min exact dist to the ten points 0.012750 (s1); to the zeros 0.808136 (a); centres inside a closed quad: []
+  t1->u: 255 quads; min exact dist to the ten points 0.042500 (t1); to the zeros 0.785855 (b); centres inside a closed quad: []
+  t1->m: 657 quads; min exact dist to the ten points 0.042500 (t1); to the zeros 0.784741 (b); centres inside a closed quad: []
+  t2->u: 257 quads; min exact dist to the ten points 0.042500 (t2); to the zeros 0.689727 (b); centres inside a closed quad: []
+
+[C5] exact marking (squares meeting the bounding boxes enlarged by exactly 10^-9), 2348 boxes incl. mirror images
+  enlargement 10^-9 exact    : marked 4168, identical to the code's marking: True; all boxes inside the non-frame squares: True
+  enlargement binary64 1e-9  : marked 4168, identical to the code's marking: True; all boxes inside the non-frame squares: True
+  enlargement no enlargement : marked 4168, identical to the code's marking: True; all boxes inside the non-frame squares: True
+  own flood fill: |W| = 41024, identical to the code's W: True, symmetric: True, marked squares 4168
+  W+ \ W (exact): 4 squares, identical to the code's: True; E_s1 boxes inside the non-frame squares: True
+    square [5.218750, 5.234375] x [-1.062500, -1.046875]
+    square [5.218750, 5.234375] x [1.046875, 1.062500]
+    square [5.250000, 5.265625] x [-0.968750, -0.953125]
+    square [5.250000, 5.265625] x [0.953125, 0.968750]
+
+[geometry] the s1->m enclosure near the 4 extra squares
+  closest centres of s1->m and t1->m pieces: distance 0.00006 at 5.2706+0.8720i / 5.2706+0.8719i
+  extra square at (5.2266, 1.0547): meets the enlarged boxes of s1->m pieces [134] (0 = P1)
+  extra square at (5.2578, 0.9609): meets the enlarged boxes of s1->m pieces [123] (0 = P1)
+  distance from m to these squares: 2.651
+
+[C6] exact strip test: every piece of E_{s1,v}, E_{s1,m} whose x-range meets [Re a~ - 1e-9, Re a~ + 1e-9]
+  pieces meeting the strip: 1 (s1->m piece 286 ... ); all have y-range disjoint from [-1e-9, Im a~ + 2 rho0 + 1e-9]: True; smallest vertical gap of their bounding boxes 0.9541
