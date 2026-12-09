@@ -1,0 +1,16 @@
+n =   32  D/n = 3.00:  max = 1.2465001  (function   55, x = 0.01167)  largest ball radius 0.0e+00     12.6 s
+n =   32  D/n = 4.00:  max = 1.1966153  (function   50, x = 0.02000)  largest ball radius 0.0e+00     12.4 s
+n =   32  D/n = 6.00:  max = 1.1564197  (function   62, x = 0.05729)  largest ball radius 0.0e+00     12.4 s
+n =   64  D/n = 3.00:  max = 1.3071035  (function  117, x = 0.04063)  largest ball radius 0.0e+00     30.1 s
+n =   64  D/n = 4.00:  max = 1.2289729  (function  127, x = 0.03375)  largest ball radius 0.0e+00     30.3 s
+n =   64  D/n = 6.00:  max = 1.1541381  (function  112, x = 0.02958)  largest ball radius 0.0e+00     30.6 s
+n =  128  D/n = 3.00:  max = 1.3211801  (function  249, x = 0.00187)  largest ball radius 0.0e+00     81.1 s
+n =  128  D/n = 4.00:  max = 1.2395032  (function  251, x = 0.00542)  largest ball radius 0.0e+00     80.5 s
+n =  128  D/n = 6.00:  max = 1.1663419  (function  237, x = 0.01750)  largest ball radius 0.0e+00     76.0 s
+[jobs ['32:3', '32:4', '32:6', '64:3', '64:4', '64:6', '128:3', '128:4', '128:6']: wall 366.1 s, 1 worker(s)]
+n =  256  D/n = 3.00:  max = 1.3543498  (function  510, x = 0.00708)  largest ball radius 3.2e-168    274.0 s
+[jobs ['256:3']: wall 274.1 s, 1 worker(s)]
+n =  256  D/n = 4.00:  max = 1.2483391  (function  510, x = 0.01750)  largest ball radius 1.9e-261    272.9 s
+[jobs ['256:4']: wall 273.0 s, 1 worker(s)]
+n =  256  D/n = 6.00:  max = 1.1709138  (function  498, x = 0.02667)  largest ball radius 0.0e+00    253.0 s
+[jobs ['256:6']: wall 253.2 s, 1 worker(s)]
