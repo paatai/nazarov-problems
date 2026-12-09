@@ -725,6 +725,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
   lemmas: ML− (AD-regular K-reflectionless ⇒ line or 60° three-line star), ML+ (non-collinear SSC IFS with J₀ = 0). No claim answers Q1 or a
   sub-case → not audited. Constructor B launched (18:29 PT; bc-943a8eab…): no-go theorem for self-similar candidates (rotation-free first;
   sector sign of K on openings ≤ π/3 at hull vertices + refined argument for fatter hulls) and a numerical search of π/3-twisted IFS.
+  Constructor B done (19:43 PT; unaudited; constructor_B.md v3): **Theorem B / B∞** — T_K unbounded on every AD-regular measure on a non-collinear
+  SSC self-similar 1-set (Σ r_j = 1), for any similarities (homotheties, finite or irrational rotations, reflections); finite groups via a CM word
+  with L_w ∈ (2π/3)ℤ and Φ(w) ≠ 0 (cone measures, bianalytic continuation, ∂²_z̄K = −π∂_zδ₀); infinite groups via a twisted Livšic step;
+  Corollary 6.4: every non-zero kernel in span{K, K̄, 1/z, 1/z̄} (all k_t, incl. Huovinen's t = −1 ⇒ his set is not SSC self-similar; it uses
+  super-fast varying subdivisions) unbounded on the class; twisted numerics min J_K/J_C = 0.0147. Gap: OSC with touching cells; non-self-similar
+  sets (the question). Hostile audit B (bc-4c6e33d4…) and blind reconstruction B (bc-236a4bbf…; blind_statements_B.md) launched 19:45 PT.
 - rademacher-exponent (N080) third pass launched (18:30 PT; constructor C = resumed constructor B, bc-51bfe3e7…): Problem DL (remove the
   log log ⇒ (DI₃)), multi-scale spreading steps to go below 3, or a rigorous lower bound κ* > 2; else the precise missing lemma.
   Done (18:59 PT; unaudited): DL NOT solved; κ* ∈ [2,3] unchanged. **Theorem C**: product sets Ω₁ × G (any event, any measurable G, random

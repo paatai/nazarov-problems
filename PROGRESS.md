@@ -761,3 +761,4 @@
 - 2026-12-08 19:02 PT — checkpoint; bounded-onb-exponentials (N187): second pass launched on the two-cluster problem.
 - 2026-12-08 19:19 PT — flotation-homothety (N123): third pass VERIFIED (hostile VALID WITH FIXES + blind level 2) — uniform local rigidity near ellipses in C⁴ for D ∈ (7/18, ½) with explicit γ; N123 stays partial (stronger).
 - 2026-12-08 19:27 PT — rademacher-exponent (N080): third pass VERIFIED (hostile + blind) — exponent 2, sharp, for product sets via a new Turán lemma for distances to a subspace; N080 stays partial (stronger).
+- 2026-12-08 19:45 PT — ad-regular-zbar-kernel (N053): constructor B claims no SSC self-similar counterexample exists (any similarities; all kernels in the span, incl. all k_t); hostile audit and blind reconstruction launched.

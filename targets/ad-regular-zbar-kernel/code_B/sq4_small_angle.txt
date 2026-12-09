@@ -1,0 +1,4 @@
+Sq4, ratio 1/4, common rotation alpha (irrational multiples of pi); Richardson factor 1/4
+alpha=0.014142 rad: J_K(L=7)=0.001270 J_C(L=7)=0.378108 ratio(L=7)=0.00336 extrapolated=0.00353
+alpha=0.070711 rad: J_K(L=7)=0.004519 J_C(L=7)=0.377219 ratio(L=7)=0.01198 extrapolated=0.01214
+alpha=0.173205 rad: J_K(L=7)=0.018096 J_C(L=7)=0.372673 ratio(L=7)=0.04856 extrapolated=0.04865

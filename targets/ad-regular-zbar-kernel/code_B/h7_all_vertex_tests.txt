@@ -1,0 +1,77 @@
+H7(r0), base point 0, level 6; Phi_K(vertex 0) and Phi_K(centre) along r0
+r0=0.020  Phi(vertex)=-0.162641-2.8e-17i (err 9.5e-06)   Phi(centre)=-2.8e-17+1.7e-16i
+r0=0.040  Phi(vertex)=-0.141605-2.8e-17i (err 7.5e-06)   Phi(centre)=+0.0e+00+1.2e-16i
+r0=0.060  Phi(vertex)=-0.120527-4.1e-17i (err 6.2e-06)   Phi(centre)=+0.0e+00+1.2e-16i
+r0=0.080  Phi(vertex)=-0.099470-2.7e-17i (err 5.4e-06)   Phi(centre)=+0.0e+00+2.0e-16i
+r0=0.100  Phi(vertex)=-0.078492-2.8e-17i (err 4.8e-06)   Phi(centre)=-2.8e-17+1.6e-16i
+r0=0.120  Phi(vertex)=-0.057648-3.8e-17i (err 4.6e-06)   Phi(centre)=+0.0e+00+1.2e-16i
+r0=0.140  Phi(vertex)=-0.036990-4.7e-17i (err 4.6e-06)   Phi(centre)=-2.8e-17+1.1e-16i
+r0=0.160  Phi(vertex)=-0.016563-2.4e-17i (err 4.8e-06)   Phi(centre)=+2.8e-17+1.4e-16i
+r0=0.180  Phi(vertex)=+0.003589-3.8e-17i (err 5.2e-06)   Phi(centre)=+2.8e-17+1.7e-16i
+r0=0.200  Phi(vertex)=+0.023428-4.9e-17i (err 6.0e-06)   Phi(centre)=+0.0e+00+1.4e-16i
+r0=0.220  Phi(vertex)=+0.042921-6.6e-17i (err 7.2e-06)   Phi(centre)=-2.8e-17+1.1e-16i
+r0=0.240  Phi(vertex)=+0.062039-2.8e-17i (err 9.0e-06)   Phi(centre)=-2.8e-17+1.3e-16i
+r0=0.260  Phi(vertex)=+0.080761-4.9e-17i (err 1.2e-05)   Phi(centre)=-2.8e-17+1.5e-16i
+r0=0.280  Phi(vertex)=+0.099069-5.6e-17i (err 1.5e-05)   Phi(centre)=+0.0e+00+1.2e-16i
+r0=0.300  Phi(vertex)=+0.116952-6.2e-17i (err 2.1e-05)   Phi(centre)=+0.0e+00+8.9e-17i
+r0=0.320  Phi(vertex)=+0.134407-2.8e-17i (err 3.0e-05)   Phi(centre)=+0.0e+00+1.1e-16i
+r0=0.340  Phi(vertex)=+0.151438-5.6e-17i (err 4.3e-05)   Phi(centre)=-1.4e-17+1.3e-16i
+r0=0.360  Phi(vertex)=+0.168054-6.2e-17i (err 6.2e-05)   Phi(centre)=-4.2e-17+1.1e-16i
+r0=0.380  Phi(vertex)=+0.184274-2.8e-17i (err 9.2e-05)   Phi(centre)=+1.4e-17+7.8e-17i
+r0=0.400  Phi(vertex)=+0.200123-1.4e-17i (err 1.4e-04)   Phi(centre)=-2.8e-17+9.3e-17i
+r0=0.420  Phi(vertex)=+0.215633-6.9e-18i (err 2.1e-04)   Phi(centre)=-6.9e-17+9.3e-17i
+r0=0.440  Phi(vertex)=+0.230844-2.1e-17i (err 3.1e-04)   Phi(centre)=+1.4e-17+9.2e-17i
+r0=0.460  Phi(vertex)=+0.245802-4.2e-17i (err 4.7e-04)   Phi(centre)=+1.4e-17+6.8e-17i
+r0=0.480  Phi(vertex)=+0.260556-1.4e-17i (err 7.2e-04)   Phi(centre)=-5.6e-17+8.2e-17i
+r0=0.500  Phi(vertex)=+0.275162+0.0e+00i (err 1.1e-03)   Phi(centre)=+0.0e+00+7.8e-17i
+r0=0.520  Phi(vertex)=+0.289680+1.4e-17i (err 1.7e-03)   Phi(centre)=+2.8e-17+9.0e-17i
+r0=0.540  Phi(vertex)=+0.304171-6.9e-18i (err 2.6e-03)   Phi(centre)=+1.4e-17+5.6e-17i
+r0=0.560  Phi(vertex)=+0.318700-6.9e-18i (err 4.0e-03)   Phi(centre)=+0.0e+00+6.5e-17i
+r0=0.580  Phi(vertex)=+0.333333+3.5e-18i (err 6.1e-03)   Phi(centre)=-1.4e-17+6.4e-17i
+r0=0.600  Phi(vertex)=+0.348140+4.2e-17i (err 9.4e-03)   Phi(centre)=-1.4e-17+6.3e-17i
+vertex integral changes sign: r0* = 0.17641670 (level-6 root)
+  r0*: w=01  Phi_K=+0.0000e+00-1.1688e-02i  bound 1.1e-05
+  r0*: w=02  Phi_K=-1.0223e-01-2.7756e-16i  bound 1.4e-05
+  r0*: w=03  Phi_K=+8.3267e-17-4.1633e-16i  bound 1.5e-05
+  r0*: w=04  Phi_K=-1.0223e-01-2.7756e-16i  bound 1.4e-05
+  r0*: w=05  Phi_K=+2.7756e-17+1.1688e-02i  bound 1.1e-05
+  r0*: w=06  Phi_K=-5.2399e-02+2.9143e-16i  bound 1.5e-05
+  r0*: w=10  Phi_K=+8.3267e-17-1.1688e-02i  bound 1.1e-05
+  r0*: w=12  Phi_K=-1.9429e-16+1.1688e-02i  bound 1.1e-05
+  r0*: w=13  Phi_K=+1.0223e-01+3.6082e-16i  bound 1.4e-05
+  r0*: w=14  Phi_K=+2.7756e-17-3.1745e-16i  bound 1.5e-05
+  r0*: w=15  Phi_K=+1.0223e-01-3.3307e-16i  bound 1.4e-05
+  r0*: w=16  Phi_K=+5.2399e-02+4.5103e-16i  bound 1.5e-05
+  r0*: w=20  Phi_K=-1.0223e-01-4.1633e-17i  bound 1.4e-05
+  r0*: w=21  Phi_K=-2.7756e-16+1.1688e-02i  bound 1.1e-05
+  r0*: w=23  Phi_K=+5.5511e-17-1.1688e-02i  bound 1.1e-05
+  r0*: w=24  Phi_K=-1.0223e-01-4.1633e-17i  bound 1.4e-05
+  r0*: w=25  Phi_K=-2.4980e-16-3.4694e-18i  bound 1.5e-05
+  r0*: w=26  Phi_K=-5.2399e-02+3.1052e-16i  bound 1.5e-05
+  r0*: w=30  Phi_K=+3.3307e-16-1.7347e-16i  bound 1.5e-05
+  r0*: w=31  Phi_K=+1.0223e-01+0.0000e+00i  bound 1.4e-05
+  r0*: w=32  Phi_K=+2.2204e-16-1.1688e-02i  bound 1.1e-05
+  r0*: w=34  Phi_K=+1.1102e-16+1.1688e-02i  bound 1.1e-05
+  r0*: w=35  Phi_K=+1.0223e-01+3.0531e-16i  bound 1.4e-05
+  r0*: w=36  Phi_K=+5.2399e-02+5.3429e-16i  bound 1.5e-05
+  r0*: w=40  Phi_K=-1.0223e-01-3.0531e-16i  bound 1.4e-05
+  r0*: w=41  Phi_K=-1.3878e-16-3.7123e-16i  bound 1.5e-05
+  r0*: w=42  Phi_K=-1.0223e-01+1.6653e-16i  bound 1.4e-05
+  r0*: w=43  Phi_K=+2.2204e-16+1.1688e-02i  bound 1.1e-05
+  r0*: w=45  Phi_K=-2.2204e-16-1.1688e-02i  bound 1.1e-05
+  r0*: w=46  Phi_K=-5.2399e-02+5.1348e-16i  bound 1.5e-05
+  r0*: w=50  Phi_K=+8.3267e-17+1.1688e-02i  bound 1.1e-05
+  r0*: w=51  Phi_K=+1.0223e-01-1.9429e-16i  bound 1.4e-05
+  r0*: w=52  Phi_K=+0.0000e+00-2.1597e-16i  bound 1.5e-05
+  r0*: w=53  Phi_K=+1.0223e-01-5.5511e-17i  bound 1.4e-05
+  r0*: w=54  Phi_K=-2.7756e-17-1.1688e-02i  bound 1.1e-05
+  r0*: w=56  Phi_K=+5.2399e-02+1.2837e-16i  bound 1.5e-05
+  r0*: w=60  Phi_K=-5.2399e-02+4.1633e-17i  bound 1.5e-05
+  r0*: w=61  Phi_K=+5.2399e-02-2.6021e-17i  bound 1.5e-05
+  r0*: w=62  Phi_K=-5.2399e-02+6.0282e-17i  bound 1.5e-05
+  r0*: w=63  Phi_K=+5.2399e-02+1.5959e-16i  bound 1.5e-05
+  r0*: w=64  Phi_K=-5.2399e-02-3.9899e-17i  bound 1.5e-05
+  r0*: w=65  Phi_K=+5.2399e-02+2.3939e-16i  bound 1.5e-05
+best length-2 word (3, 5): |Phi_K| = 1.022e-01, |Phi_K| - bound = 1.022e-01 (>0: certified non-zero)
+at r0*: |Phi(vertex)| = 7.7e-15 <= bound 5.1e-06; d Phi(vertex)/d r0 = 1.003 (root located to ~bound/derivative = 5.1e-06)
+energy at r0*: J_K(L=5)=0.005242, J_C(L=5)=0.896602, ratio 0.00585 (L=4: 0.00477)
