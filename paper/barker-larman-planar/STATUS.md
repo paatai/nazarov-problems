@@ -1,6 +1,6 @@
 # Status — paper/barker-larman-planar
 
-**Status: revision 1 — awaiting confirmation by both paper auditors.**
+**Status: FINAL** (2026-12-08 18:00 PT). Passed two independent paper audits (both PASS WITH FIXES on revision 0); both auditors confirmed revision 1 with PASS (`AUDIT_paper_1.md` and `AUDIT_paper_2.md`, sections "Confirmation round (revision 1)"): `main.tex` md5 cdf6d9ce3069251b363ef6e4fdf99d07, `main.pdf` md5 805227a83ba791cc14f51b66c2f0260e, 14 pp., commit de9887a4. (History: revision 1 was awaiting confirmation by both paper auditors.)
 
 - Paper audits of revision 0: `AUDIT_paper_1.md` (md5 55e5b90d0737c389a370dbeed9cf5777) and `AUDIT_paper_2.md`
   (md5 50cd69a84c3721c98454598911d3e5ab), both PASS WITH FIXES. Revision 1 applies all six required fixes (audit 1:

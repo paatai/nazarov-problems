@@ -280,3 +280,112 @@ log has no warnings, undefined references or citations, multiply defined labels,
 requests; the only match for "warning" is a package name. The rebuilt PDF is 480234 bytes, the same as the committed
 PDF. After masking /CreationDate, /ModDate and /ID the two files are byte-identical (masked md5
 d6cf37f30c861bd7f4d81f9b7d94f79d for both). It has 14 pages, letter size, PDF 1.5.
+
+## Confirmation round (revision 1)
+
+**Verdict: PASS.** Both required fixes are applied correctly, the two declared deviations are acceptable, and the
+other changes introduce no new error. No required fix remains.
+
+**What was checked.** Commit de9887a4: `main.tex` md5 cdf6d9ce3069251b363ef6e4fdf99d07 and `main.pdf` md5
+805227a83ba791cc14f51b66c2f0260e, as stated; the working-tree `main.tex` is the committed one. The text diff of
+`main.tex` between 85bca35a and de9887a4 changes exactly 20 lines (55, 75, 76, 77, 80, 159, 167, 170, 172, 391, 393,
+397, 446, 458, 470, 498, 501, 505, 522, 528). Every change is listed in `REVISIONS.md`, and nothing unlisted changed.
+The author line and the acknowledgment section are unchanged. The changed lines add no software or company names and
+no e-mail addresses.
+
+**Fix 1 (R1, line 501).** Applied verbatim. The last sentence of the Newton–Kantorovich remark now says that schemes
+bounding sup‖I − A DF‖ directly, with A injective, are excluded by the paragraph after Proposition 7.1. It also says
+that other formulations (the desingularized remark, label `rem:desing`) and a posteriori Nash–Moser arguments are
+excluded by neither argument. This is correct, and both references resolve.
+
+**Fix 2, first part (R2, line 76).** The unsourced Rogers sentence is deleted, as required.
+
+**Fix 2, second part (R3, line 170, merged with H1).** The reviser took the acceptable alternative of Fix 2: they read
+[BL01], kept the Rogers credit and the Lemma 2 citation, and replaced the "could not consult" sentence with "The
+statements we attribute to [BL01] were checked against its full text."
+
+- *Deviation 1* (theorem and lemma numbers instead of page numbers) is acceptable. The numbers locate each statement
+  at least as precisely as page numbers, and the sourcing sentence is now true (see below).
+- *Deviation 2* (H2's last clause in my wording) is fine.
+
+**[BL01] attributions, checked against the full text.** The publisher's page and the open repository copy of [BL01]
+were still blocked from this machine (HTTP 400/403, and no archived snapshot). I therefore read the reviser's
+full-text extraction, which is kept outside the repository (35 kB, 407 lines). It is the whole article: title, DOI
+and PII, abstract, every section heading, every numbered statement and proof, and the 14-item reference list. Its
+content agrees with the review Zbl 0999.52002, which is the number cited. So the check is against the full text, but
+through a copy I did not download myself. Every attribution is correct:
+
+- **Theorem 1** (section "Determination of the circle"): if the chords of K on the tangent lines of B have constant
+  length, then "K is a unique multiple of B", that is, a disc concentric with B. This matches line 75.
+- **Theorem 3** (section "A ball on the boundary"): if ∂K₁ ∩ B and ∂K₂ ∩ B are single points and the chords on the
+  lines supporting B agree, then K₁ = K₂. This matches the first sentence of line 76. In the extraction the statement
+  is displaced and its label is lost, but the number is forced: it is the only result between Theorems 2 and 4, and
+  the next lemma is Lemma 3.
+- **Lemma 1**: all polygons inscribed in K with edges supporting B have the same number of vertices. N(K) is defined
+  as that number, and N(K) = −1 if no such polygon exists. This matches line 76.
+- **Lemma 2**: "Suppose that K ≠ M … |K ∩ l| = |M ∩ l| whenever l is a line supporting B. Then N(K) and N(M) are equal
+  and even."
+  - Line 170 ("Their Lemma 2 states that in a counterexample N(K₁) = N(K₂) and that this number is even") is exact,
+    and so is line 76.
+  - Because N = −1 encodes "no polygon", evenness forces a closed polygon. Hence the rotation number is rational, and
+    its denominator is N: BL note that for ρ = p/q every periodic point has least period q, and that "N(K)
+    non-negative corresponds to a rational rotation number".
+  - This supports line 170's reading ("the rationality of the rotation numbers, the equality of their denominators
+    and the parity of N") and the abstract's credit ("rational with a common even denominator is due to Barker and
+    Larman").
+- **Rogers credit**: the proof of Lemma 2 contains "The method used was proposed by C.A. Rogers." This sentence comes
+  immediately before the proof that T preserves a measure on ℝ² \ B, which supports "who credit the area argument to
+  C. A. Rogers".
+- **Chord map**: BL's formula (2), T(θ, r) = (θ + 2 tan⁻¹(l(θ) − r), l(θ) − r), and its invariant measure dθ dr (their
+  (3)) are exactly the map and the measure of Lemma 2.2(e).
+- **Proof of Lemma 2**: BL show that the region D between the two boundaries, from one common point to the next, is
+  invariant under an iterate Tᵏ. They also show that a point x in the interior of D lies in M \ K, T(x) lies in K \ M,
+  and so on. This supports the sentence in line 170 about the lens returning to itself and its points alternating.
+  "Implicit in their proof" is a fair description of the equality of the rotation numbers and of the count of
+  components.
+- **Theorems 2, 4 and 5** (line 77):
+  - Theorem 2: if the chords agree on the lines supporting (1 − η)B for 0 ≤ η ≤ ε, then K₁ = K₂.
+  - Theorem 4: if the j-volumes agree on the j-planes supporting B, with 1 ≤ j ≤ d − 2, then K = M. This is
+    "codimension larger than 1".
+  - Theorem 5: for odd d, if the sections agree at the distances in a countably infinite set A ⊂ (0, 1], then K = M.
+    The authors call it "the following analogue of Theorem 2", which justifies "a similar result".
+
+**Other changes.**
+
+- *H2* (R4, line 172; R5, line 498): the † convention now explains the status of the paragraph after Proposition 7.1,
+  and that paragraph is marked †. Its new sentence is correct: the hyperplane is the kernel of the bounded functional
+  f ↦ ∫ s f dθ, and this functional is not zero, because mollification preserves f(θ + π/2) = −f(θ) and gives
+  ∫ s f dθ → ∫ s² dθ > 0. It is still true that none of Theorems A–D or Corollary E uses a † item.
+- *H3* (R6, abstract): the alternation along every orbit of either Poncelet map and the bound of at least N components
+  are both parts of Theorem A. The credit clause matches BL's Lemmas 1–2, as shown above.
+- *H4* (R7, line 470): consistent with the text after Problems L*₁ and L*₂. A solution of L*₂ gives a counterexample,
+  while L*₁ also needs an a posteriori Nash–Moser theorem with explicit constants and a certified Sobolev bound for the
+  defect.
+- *Optional edits O1–O16* (lines 55, 80, 159, 167, 391, 393, 397, 446, 458, 505, 522, 528): these are wording and
+  precision changes. I checked each against the surrounding text, and against the code as audited in the first round,
+  and found no new error. For example:
+  - Line 393: the interval-Newton centre is a P-bit Newton approximation started from a floating-point value.
+  - Line 397: the identity theorem plus continuity covers the closed strip.
+  - Line 446: α = arccos(1/ρ), Φ = (id + α)⁻¹ and |α′| < 1.
+  - Line 505: formal solvability does not imply convergence, and [Had26] leaves the convergence open.
+
+**Optional wording suggestions (not required).**
+
+1. Line 170, "its area preservation": the invariant measure is dθ dr in the tangent chart (Lemma 2.2(e)), not the
+   Euclidean area. "Its preservation of dθ dr" would be exact.
+2. Line 170, "returns to itself under the chord map": BL prove invariance under an iterate Tᵏ, so "under an iterate of
+   the chord map" would be exact.
+3. BL say that their chord map was inspired by Falconer's work on point X-ray problems. Half a sentence could record
+   this.
+
+**Build.** I built a fresh copy of the committed `main.tex` in `/tmp/conf1/build` with four passes of
+`timeout 900 nice -n 10 pdflatex -interaction=nonstopmode -halt-on-error`. All four passes exited with code 0. The
+final log is clean:
+
+- no undefined references or citations, and no "Label(s) may have changed";
+- no LaTeX warnings (the only match for "warning" is a package name);
+- no overfull or underfull boxes;
+- the only matches for "rerun" are information lines from the `rerunfilecheck` package (`main.out` unchanged).
+
+The output is 14 pages and 481903 bytes, the same size as the committed PDF; `pdfinfo` also reports 14 pages. The PDF
+was not diffed or text-processed.
