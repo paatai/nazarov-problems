@@ -207,7 +207,7 @@ Eleven items.
     O1–O5.
   - Revision 1 applies all required fixes and adopts all optional suggestions; the two fixes to the same sentence are merged into one.
     No theorem statement changes, and the page count stays 25. Details are in `REVISIONS.md`, "Version 2, revision 1".
-- **Status: **Version 2: FINAL** (2026-12-08 17:33 PT; both version-2 paper audits passed with fixes and both confirmed version 2, revision 1 with PASS: `AUDIT_paper_1_v2.md` and `AUDIT_paper_2_v2.md`, sections "Confirmation round (version 2, revision 1)"; `main.tex` md5 c2fb6b8d4793636ee68cb312408c185e, `main.pdf` md5 a88c8d663f00a04fd5f0dcfdc85d7c0d, 25 pp., commit dfc458fd). (History:) Version 2, revision 1 was awaiting confirmation by both paper auditors.**
+- **Status: Version 2: FINAL** (2026-12-08 17:33 PT; both version-2 paper audits passed with fixes and both confirmed version 2, revision 1 with PASS: `AUDIT_paper_1_v2.md` and `AUDIT_paper_2_v2.md`, sections "Confirmation round (version 2, revision 1)"; `main.tex` md5 c2fb6b8d4793636ee68cb312408c185e, `main.pdf` md5 a88c8d663f00a04fd5f0dcfdc85d7c0d, 25 pp., commit dfc458fd). (History:) Version 2, revision 1 was awaiting confirmation by both paper auditors.
 
 ## Version 2: contents and status of the new results
 Numbering is as in the compiled paper; constructor numbering is from `constructor_B.md`. In this table, "hostile" means
