@@ -403,3 +403,80 @@ Every number the paper quotes matches the outputs:
   (1 + b_3·2.86)/0.82427^{1/2} × 0.641949 ≈ 2.852.
 - **O6.** For the coordinator, outside the paper: `STATUS.md` says the largest ball radius in `two_cluster_semicircle.py`
   is ≤ 1.9e−261. The committed output and my rerun give 3.2e−168 (n = 256, D = 3n). The paper makes no claim about it.
+
+## Confirmation round (version 2, revision 1)
+
+- Checked: source commit `6489b1d1`. `main.tex` md5 `0ac9d8b1cddce863d3d1eb849e22dcd2` (the committed file is
+  identical). The working-tree `main.pdf` md5 is `4d49af7d1448479df3af4734e648260a`; it was checked at the start and
+  end and was not diffed or processed. I also read the record "Version 2, revision 1" in `REVISIONS.md`.
+- Only the text diff `git diff 38c63e0f 6489b1d1 -- paper/bounded-onb-exponentials/main.tex` was used: 7 insertions
+  and 7 deletions, 774 lines before and after.
+- Changed lines: l. 46, 122, 627, 633, 662, 664 and 728. Every other line is byte-identical.
+- For each changed line, I applied exactly the substitutions listed below to the old line and obtained the new line.
+  So nothing else changed. In particular the author line, the metadata and the acknowledgment line are untouched.
+
+### Verdict: **PASS**
+
+**R1** (l. 664, Remark 6.10(b)): resolved. My new text is present verbatim:
+
+> With one fixed semicircle weight $W_L$ the last Gram--Schmidt function $g$ is, numerically, not uniformly bounded (we do not prove this): in part~(6), the maximum of
+
+The old sentence is gone, and the remark reads correctly in context.
+
+**R2** (l. 46 abstract and l. 122 §1.3): resolved. Both new texts are present verbatim:
+
+- (a) "we construct a basis, bounded on the interval, of the orthogonal complement of the first cluster in the span of
+  both clusters, but …"
+- (b) "the same estimate gives a basis, bounded by $4.6$ on $I$, of the orthogonal complement of the first cluster in the
+  span of both clusters, for the semicircle weight on $3I$ (Proposition~\ref{prop:remainders})"
+
+The phrase "basis of the second cluster that is orthogonal to the first" no longer occurs anywhere. Both statements now
+agree with l. 685 and with Proposition 7.2.
+
+**R3** (l. 662, Remark 6.10(a)): resolved. The new text "for $n\in\{2,3,4,8,16,64,256,1024\}$ and grids of $D$" is
+present verbatim. With this scope, every figure in the sentence matches part (5) of `check_one_point.py`: 1.6912 ≤ 1.70,
+1.5028 ≤ 1.503, 1.2072 ≤ 1.21 and 0.9118 ≥ 0.911.
+
+**R4** (l. 728, last sentence of Section 7): resolved by the other auditor's wording, which is accurate. Taking its
+three clauses in turn:
+
+1. "for $D<1.56n$ we have no bound for the remainders that is uniform in $D/n$". This is true. As D/n decreases to √2,
+   the admissible δ tends to 0 and a(δ) tends to ∞, and below √2·n the case l = n − 1 is not covered (clause 3).
+2. "for $\sqrt2\,n<D<1.56n$ the first assertion of Proposition~\ref{prop:remainders}, with a smaller $\delta$, gives a
+   bound that depends on $D/n$". This is true. Every δ with 0 < δ ≤ φ_0 − arcsin(4n/(3D)) satisfies
+   Λ sin(φ_0 − δ) ≥ 2n ≥ n + l + 1 for all l < n, and such δ exist exactly when 4n/(3D) < sin φ_0 = 2√2/3, that is,
+   when D > √2·n. The bound b_3(1 + a(δ)) is 4.79 at D = 1.5n and 5.25 at D = 1.45n, uniformly in n.
+   - Remark, not an error: for 1.5544n ≤ D < 1.56n even δ = 0.2 still works, since sin(φ_0 − 0.2) = 0.857793 ≥ 4n/(3D).
+     A smaller δ works too, because the hypothesis only gets weaker as δ decreases, so "with a smaller δ" is not false there.
+3. "for $D\le\sqrt2\,n$ it gives none for $l=n-1$". This is true. Since 0 < φ_0 − δ < φ_0 < π/2, we have
+   sin(φ_0 − δ) < sin φ_0 = 2√2/3 for every admissible δ ∈ (0, φ_0). So
+   Λ sin(φ_0 − δ) < (3D/2)(2√2/3) = √2·D ≤ 2n = n + l + 1 at l = n − 1, and the hypothesis fails for every δ. The same
+   holds at D = √2·n, by the strict inequality.
+   - The clause correctly restricts itself to l = n − 1. For smaller l the hypothesis can still hold below √2·n: it
+     holds when √2·D > n + l + 1.
+
+The inconsistency with Proposition 7.2 is removed.
+
+**Other changes:**
+
+- l. 122: "The switch appears to be needed:" replaces "The switch is needed:". It introduces no error, and it agrees
+  with my optional suggestion O3.
+- l. 627: "$r:=r_\theta=0.4296559\ldots$" replaces "$r:=r_\theta<0.42966$". The value is right: r_θ = 0.42965595896…
+  (certified with `mpmath.iv`, 50 digits), so "0.4296559…" is a correct truncation. Lemma 6.9(b) gives the ratio bound
+  ≤ r_θ exactly as now stated.
+- l. 633: "$\Bigr)=3.709798\ldots<3.7098$". With r = r_θ exactly, b_{1.24}(1/(1−r) + r/(3(1−r)²)) = 3.70979895751…
+  (certified). So "3.709798…" is a correct truncation and < 3.7098 holds.
+  - No stale decimal remains: 0.42966 no longer occurs, and the later uses of 3.7098 (l. 635 and l. 637) are
+    unchanged and correct.
+
+**Build:**
+
+- A fresh copy of `main.tex` alone (md5 checked) was built in `/tmp/a2v2c_build/` with four
+  `pdflatex -interaction=nonstopmode` passes, all with exit code 0.
+- The log has "Output written on main.pdf (18 pages)". There are no warnings, undefined references or citations, no
+  overfull or underfull boxes, and no "Label(s) may have changed".
+- The label numbers are unchanged: Theorem D, Lemma 6.6, Lemma 6.9, Remark 6.10, Problem 2, Proposition 7.2, (7.3) and
+  Table 1 are on pp. 3, 13, 14, 15, 15, 16, 16 and 17.
+- `pdfinfo`: Author "Curated by Paata Ivanisvili", Creator and Producer empty, 18 pages.
+
+No required fixes remain.

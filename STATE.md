@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 22:00 PT (= 06:00 UTC; hour ~75 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 23:07 PT (= 07:07 UTC; hour ~76 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -29,21 +29,21 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
 
 ## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 85
 abn-constant (7), almost-periodic-centre (16), backward-uniqueness (21, version 2), barker-larman-planar (14), basin-tails (13), beckner-cube (13),
-bellman-bump (13), bernoulli-factory (14), bilipschitz-factorization (14), boundary-doubling-cones (22, version 2), bounded-onb-exponentials (13),
-burgers-continuity (14), centers-mean-width (18), chemotaxis-bound (13), continuous-factorization (12), convex-body-domination (17), cww-constant (17),
-density-zero-spectrum (15), dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), disc-capacity (11), energy-chain (23),
-exp-sum-zeros (15), factory-moments (18), five-conditions (15), flotation-continuum (12), flotation-homothety (27, version 3), gef-basins (23),
-gef-deviations (25, version 2), gef-normality (18), gradient-curve-tail (23, version 2), green-potential (27, version 2), haar-lp-two-weight (16),
-hinf-large (22, version 2), intersection-twisted (17), jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), leja-complex (15),
-lp-boundary (21), lp-consensus (14), lpp-weights (29, version 2), maximal-lower-bound (12), mini-observations (9, version 2), mps-inequality (10),
-nazarov-q11 (14), nazarov-q9 (19), nodal-concentration (19), nodal-concentration-bf (15), nodal-variance (12), nonsmooth-decay (19), nry-constant (14),
-packing-cantor-sums (15), phi-symmetric-measures (19), polygon-lebesgue (20), polymer-tails (16), quasisymmetry-scale (28, version 2),
-rademacher-exponent (33, version 3), random-sparse-zygmund (18), reflectionless-growth (25, version 2), reflectionless-products (20),
-respectable-interior (16), riesz-max-principle (16), rough-burgers (18), sat-composition (13), saw-maximal-paths (19), schwartz-interpolation (20),
-semi-one-sided (21, version 2), skeleton-topology (33, version 2), small-order-argument (13), smooth-backward-uniqueness (26, version 2),
-sparse-matrix-weights (23), sphere-skeletons (34, version 2), spherical-harmonic-components (22), sqg-gradient-growth (15),
-sublevel-logarithmic-potentials (12), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), wat-conjecture (12),
-weak-boundedness (21), zygmund-exponent (18), zygmund-union (16).
+bellman-bump (13), bernoulli-factory (14), bilipschitz-factorization (14), boundary-doubling-cones (22, version 2),
+bounded-onb-exponentials (18, version 2), burgers-continuity (14), centers-mean-width (18), chemotaxis-bound (13), continuous-factorization (12),
+convex-body-domination (17), cww-constant (17), density-zero-spectrum (15), dilation-lifting (21), dilation-transport (15), dirichlet-convex (19),
+disc-capacity (11), energy-chain (23), exp-sum-zeros (15), factory-moments (18), five-conditions (15), flotation-continuum (12),
+flotation-homothety (27, version 3), gef-basins (23), gef-deviations (25, version 2), gef-normality (18), gradient-curve-tail (23, version 2),
+green-potential (27, version 2), haar-lp-two-weight (16), hinf-large (22, version 2), intersection-twisted (17), jlm-constants (16), large-spaces (13),
+lattice-lebesgue (29, version 2), leja-complex (15), lp-boundary (21), lp-consensus (14), lpp-weights (29, version 2), maximal-lower-bound (12),
+mini-observations (9, version 2), mps-inequality (10), nazarov-q11 (14), nazarov-q9 (19), nodal-concentration (19), nodal-concentration-bf (15),
+nodal-variance (12), nonsmooth-decay (19), nry-constant (14), packing-cantor-sums (15), phi-symmetric-measures (19), polygon-lebesgue (20),
+polymer-tails (16), quasisymmetry-scale (28, version 2), rademacher-exponent (33, version 3), random-sparse-zygmund (18),
+reflectionless-growth (25, version 2), reflectionless-products (20), respectable-interior (16), riesz-max-principle (16), rough-burgers (18),
+sat-composition (13), saw-maximal-paths (19), schwartz-interpolation (20), semi-one-sided (21, version 2), skeleton-topology (33, version 2),
+small-order-argument (13), smooth-backward-uniqueness (26, version 2), sparse-matrix-weights (23), sphere-skeletons (34, version 2),
+spherical-harmonic-components (22), sqg-gradient-growth (15), sublevel-logarithmic-potentials (12), tsirelson-moderate (15), turan-constant (16),
+turan-small-sets (22), two-point-bellman (12), wat-conjecture (12), weak-boundedness (21), zygmund-exponent (18), zygmund-union (16).
 (page counts of the final main.pdf; "version k": the final version is a later version)
 
 ## Papers in progress
@@ -803,7 +803,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   0.4296559… and 3.709798… in the proof of Theorem D; the basis spans the complement of the FIRST cluster; §7's 'no bound for D < 1.56n'
   contradicts Prop 7.2 (bounded for D > √2·n); list the eight n values in Remark 6.10(a)); math correct, reruns match, clean 18-page build.
   Paper v2 audit 2: PASS WITH FIXES (the same four wording fixes; 39 decimals re-certified). Revision 1 by the coordinator (23:04 PT; md5
-  0ac9d8b1… / 4d49af7d…; 18 pp.); confirmations: v2 auditor 1 PASS (23:06 PT), v2 auditor 2 running.
+  0ac9d8b1… / 4d49af7d…; 18 pp.); confirmations: v2 auditor 1 PASS, v2 auditor 2 PASS (23:07 PT) → **paper v2 FINAL** (18 pp.; PDF committed;
+  sheet synced).
 - Checkpoint 19:02 PT: no external commits; README intro and 20 px disks already generated by build_index.py; running agents = N123 hostile C
   and blind C, N080 hostile C and blind C, N053 constructor B, N187 constructor B (all tracked; nothing stalled).
 - flotation-homothety (N123) third pass: constructor C done (18:31 PT; unaudited; bc-f891caa3…): **Theorem C4 (m = 4)** — normalised: (N),

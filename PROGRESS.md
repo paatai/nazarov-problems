@@ -771,3 +771,4 @@
 - 2026-12-08 21:47 PT — ad-regular-zbar-kernel (N053): VERIFIED (hostile + level-2 blind) → N053 PARTIAL (modest): no self-similar SSC set supports a bounded z̄/z² operator (any similarities), nor any non-zero kernel of the span (all k_t).
 - 2026-12-08 21:52 PT — second passes launched on N060 (reflectionless measures on a half-line) and N234 (progressions of clusters).
 - 2026-12-08 22:35 PT — reflectionless-products (N060): constructor B answers the paper's half-line problem negatively (power density and atomic examples) and the mixed problem positively (unaudited); hostile audit and blind reconstruction launched.
+- 2026-12-08 23:07 PT — bounded-onb-exponentials (N187): both confirmations of version 2, revision 1 PASS → paper version 2 FINAL (18 pp.; one point plus a cluster).
