@@ -1,0 +1,138 @@
+eps=0.0076: S(eps)=63.2835;  large-y limit of first part = 45.4414 (+ pi^2/6 third + 2 second <= 49.0863)
+   y=    1: parts   0.0000 0.0000 1.2577  Psi=  1.2577  ratio to S = 0.020
+   y=    2: parts   1.3855 0.0000 1.4252  Psi=  2.8107  ratio to S = 0.044
+   y=    3: parts   1.6463 0.7500 1.4920  Psi=  3.8882  ratio to S = 0.061
+   y=    4: parts   2.5385 0.4444 1.5277  Psi=  4.5106  ratio to S = 0.071
+   y=    5: parts   2.7711 0.8681 1.5499  Psi=  5.1891  ratio to S = 0.082
+   y=    7: parts   3.6341 0.9119 1.5761  Psi=  6.1221  ratio to S = 0.097
+   y=   10: parts   4.7844 0.7616 1.5962  Psi=  7.1422  ratio to S = 0.113
+   y=   16: parts   6.2547 0.8483 1.6142  Psi=  8.7172  ratio to S = 0.138
+   y=   31: parts   8.6366 0.9830 1.6289  Psi= 11.2485  ratio to S = 0.178
+   y=   64: parts  11.8002 0.9612 1.6372  Psi= 14.3985  ratio to S = 0.228
+   y=  100: parts  13.9474 0.9751 1.6399  Psi= 16.5625  ratio to S = 0.262
+   y=  128: parts  15.2041 0.9805 1.6410  Psi= 17.8256  ratio to S = 0.282
+   y=  257: parts  18.9821 0.9980 1.6430  Psi= 21.6231  ratio to S = 0.342
+   y=  512: parts  22.9950 0.9951 1.6440  Psi= 25.6341  ratio to S = 0.405
+   y= 1000: parts  27.0121 0.9975 1.6444  Psi= 29.6541  ratio to S = 0.469
+   y= 1024: parts  27.1547 0.9976 1.6444  Psi= 29.7967  ratio to S = 0.471
+   y= 2048: parts  31.2508 0.9988 1.6447  Psi= 33.8943  ratio to S = 0.536
+   y= 4096: parts  35.0477 0.9994 1.6448  Psi= 37.6919  ratio to S = 0.596
+   y= 8192: parts  38.3099 0.9997 1.6449  Psi= 40.9545  ratio to S = 0.647
+   max Psi over tested y = 40.9545 < S(eps) = 63.2835: True
+eps=0.0285: S(eps)=38.3474;  large-y limit of first part = 24.6412 (+ pi^2/6 third + 2 second <= 28.2861)
+   y=    1: parts   0.0000 0.0000 1.2577  Psi=  1.2577  ratio to S = 0.033
+   y=    2: parts   1.3783 0.0000 1.4252  Psi=  2.8035  ratio to S = 0.073
+   y=    3: parts   1.6315 0.7500 1.4920  Psi=  3.8735  ratio to S = 0.101
+   y=    4: parts   2.5124 0.4444 1.5277  Psi=  4.4845  ratio to S = 0.117
+   y=    5: parts   2.7349 0.8681 1.5499  Psi=  5.1528  ratio to S = 0.134
+   y=    7: parts   3.5740 0.9119 1.5761  Psi=  6.0620  ratio to S = 0.158
+   y=   10: parts   4.6860 0.7616 1.5962  Psi=  7.0437  ratio to S = 0.184
+   y=   16: parts   6.0784 0.8483 1.6142  Psi=  8.5408  ratio to S = 0.223
+   y=   31: parts   8.2654 0.9830 1.6289  Psi= 10.8773  ratio to S = 0.284
+   y=   64: parts  11.0266 0.9612 1.6372  Psi= 13.6250  ratio to S = 0.355
+   y=  100: parts  12.7778 0.9751 1.6399  Psi= 15.3928  ratio to S = 0.401
+   y=  128: parts  13.7514 0.9805 1.6410  Psi= 16.3730  ratio to S = 0.427
+   y=  257: parts  16.4251 0.9980 1.6430  Psi= 19.0661  ratio to S = 0.497
+   y=  512: parts  18.8211 0.9951 1.6440  Psi= 21.4602  ratio to S = 0.560
+   y= 1000: parts  20.7397 0.9975 1.6444  Psi= 23.3816  ratio to S = 0.610
+   y= 1024: parts  20.7991 0.9976 1.6444  Psi= 23.4411  ratio to S = 0.611
+   y= 2048: parts  22.2687 0.9988 1.6447  Psi= 24.9122  ratio to S = 0.650
+   y= 4096: parts  23.2566 0.9994 1.6448  Psi= 25.9008  ratio to S = 0.675
+   y= 8192: parts  23.8657 0.9997 1.6449  Psi= 26.5103  ratio to S = 0.691
+   max Psi over tested y = 26.5103 < S(eps) = 38.3474: True
+eps=0.1166: S(eps)=19.5802;  large-y limit of first part = 10.0221 (+ pi^2/6 third + 2 second <= 13.6671)
+   y=    1: parts   0.0000 0.0000 1.2577  Psi=  1.2577  ratio to S = 0.064
+   y=    2: parts   1.3050 0.0000 1.4252  Psi=  2.7303  ratio to S = 0.139
+   y=    3: parts   1.4969 0.7500 1.4920  Psi=  3.7389  ratio to S = 0.191
+   y=    4: parts   2.2837 0.4444 1.5277  Psi=  4.2558  ratio to S = 0.217
+   y=    5: parts   2.4331 0.8681 1.5499  Psi=  4.8510  ratio to S = 0.248
+   y=    7: parts   3.1039 0.9119 1.5761  Psi=  5.5919  ratio to S = 0.286
+   y=   10: parts   3.9663 0.7616 1.5962  Psi=  6.3241  ratio to S = 0.323
+   y=   16: parts   4.9124 0.8483 1.6142  Psi=  7.3749  ratio to S = 0.377
+   y=   31: parts   6.1749 0.9830 1.6289  Psi=  8.7869  ratio to S = 0.449
+   y=   64: parts   7.4713 0.9612 1.6372  Psi= 10.0696  ratio to S = 0.514
+   y=  100: parts   8.1041 0.9751 1.6399  Psi= 10.7192  ratio to S = 0.547
+   y=  128: parts   8.4030 0.9805 1.6410  Psi= 11.0246  ratio to S = 0.563
+   y=  257: parts   9.0515 0.9980 1.6430  Psi= 11.6926  ratio to S = 0.597
+   y=  512: parts   9.4678 0.9951 1.6440  Psi= 12.1068  ratio to S = 0.618
+   y= 1000: parts   9.7075 0.9975 1.6444  Psi= 12.3494  ratio to S = 0.631
+   y= 1024: parts   9.7138 0.9976 1.6444  Psi= 12.3559  ratio to S = 0.631
+   y= 2048: parts   9.8538 0.9988 1.6447  Psi= 12.4972  ratio to S = 0.638
+   y= 4096: parts   9.9312 0.9994 1.6448  Psi= 12.5754  ratio to S = 0.642
+   y= 8192: parts   9.9734 0.9997 1.6449  Psi= 12.6180  ratio to S = 0.644
+   max Psi over tested y = 12.6180 < S(eps) = 19.5802: True
+eps=0.1194: S(eps)=19.3355;  large-y limit of first part = 9.8404 (+ pi^2/6 third + 2 second <= 13.4854)
+   y=    1: parts   0.0000 0.0000 1.2577  Psi=  1.2577  ratio to S = 0.065
+   y=    2: parts   1.3020 0.0000 1.4252  Psi=  2.7272  ratio to S = 0.141
+   y=    3: parts   1.4917 0.7500 1.4920  Psi=  3.7336  ratio to S = 0.193
+   y=    4: parts   2.2750 0.4444 1.5277  Psi=  4.2472  ratio to S = 0.220
+   y=    5: parts   2.4219 0.8681 1.5499  Psi=  4.8399  ratio to S = 0.250
+   y=    7: parts   3.0872 0.9119 1.5761  Psi=  5.5752  ratio to S = 0.288
+   y=   10: parts   3.9418 0.7616 1.5962  Psi=  6.2996  ratio to S = 0.326
+   y=   16: parts   4.8753 0.8483 1.6142  Psi=  7.3377  ratio to S = 0.379
+   y=   31: parts   6.1148 0.9830 1.6289  Psi=  8.7268  ratio to S = 0.451
+   y=   64: parts   7.3816 0.9612 1.6372  Psi=  9.9800  ratio to S = 0.516
+   y=  100: parts   7.9962 0.9751 1.6399  Psi= 10.6112  ratio to S = 0.549
+   y=  128: parts   8.2855 0.9805 1.6410  Psi= 10.9071  ratio to S = 0.564
+   y=  257: parts   8.9108 0.9980 1.6430  Psi= 11.5518  ratio to S = 0.597
+   y=  512: parts   9.3105 0.9951 1.6440  Psi= 11.9496  ratio to S = 0.618
+   y= 1000: parts   9.5400 0.9975 1.6444  Psi= 12.1819  ratio to S = 0.630
+   y= 1024: parts   9.5461 0.9976 1.6444  Psi= 12.1881  ratio to S = 0.630
+   y= 2048: parts   9.6798 0.9988 1.6447  Psi= 12.3232  ratio to S = 0.637
+   y= 4096: parts   9.7537 0.9994 1.6448  Psi= 12.3979  ratio to S = 0.641
+   y= 8192: parts   9.7940 0.9997 1.6449  Psi= 12.4386  ratio to S = 0.643
+   max Psi over tested y = 12.4386 < S(eps) = 19.3355: True
+eps=0.25: S(eps)=12.9882;  large-y limit of first part = 5.1840 (+ pi^2/6 third + 2 second <= 8.8290)
+   y=    1: parts   0.0000 0.0000 1.2577  Psi=  1.2577  ratio to S = 0.097
+   y=    2: parts   1.1408 0.0000 1.4252  Psi=  2.5660  ratio to S = 0.198
+   y=    3: parts   1.2338 0.7500 1.4920  Psi=  3.4758  ratio to S = 0.268
+   y=    4: parts   1.8617 0.4444 1.5277  Psi=  3.8338  ratio to S = 0.295
+   y=    5: parts   1.9122 0.8681 1.5499  Psi=  4.3302  ratio to S = 0.333
+   y=    7: parts   2.3574 0.9119 1.5761  Psi=  4.8454  ratio to S = 0.373
+   y=   10: parts   2.9201 0.7616 1.5962  Psi=  5.2778  ratio to S = 0.406
+   y=   16: parts   3.4242 0.8483 1.6142  Psi=  5.8867  ratio to S = 0.453
+   y=   31: parts   3.9820 0.9830 1.6289  Psi=  6.5940  ratio to S = 0.508
+   y=   64: parts   4.4900 0.9612 1.6372  Psi=  7.0884  ratio to S = 0.546
+   y=  100: parts   4.6924 0.9751 1.6399  Psi=  7.3075  ratio to S = 0.563
+   y=  128: parts   4.7805 0.9805 1.6410  Psi=  7.4020  ratio to S = 0.570
+   y=  257: parts   4.9526 0.9980 1.6430  Psi=  7.5937  ratio to S = 0.585
+   y=  512: parts   5.0582 0.9951 1.6440  Psi=  7.6973  ratio to S = 0.593
+   y= 1000: parts   5.1139 0.9975 1.6444  Psi=  7.7559  ratio to S = 0.597
+   y= 1024: parts   5.1154 0.9976 1.6444  Psi=  7.7574  ratio to S = 0.597
+   y= 2048: parts   5.1469 0.9988 1.6447  Psi=  7.7904  ratio to S = 0.600
+   y= 4096: parts   5.1641 0.9994 1.6448  Psi=  7.8083  ratio to S = 0.601
+   y= 8192: parts   5.1734 0.9997 1.6449  Psi=  7.8179  ratio to S = 0.602
+   max Psi over tested y = 7.8179 < S(eps) = 12.9882: True
+eps=0.5: S(eps)=9.4589;  large-y limit of first part = 2.4343 (+ pi^2/6 third + 2 second <= 6.0792)
+   y=    1: parts   0.0000 0.0000 1.2577  Psi=  1.2577  ratio to S = 0.133
+   y=    2: parts   0.8285 0.0000 1.4252  Psi=  2.2537  ratio to S = 0.238
+   y=    3: parts   0.8142 0.7500 1.4920  Psi=  3.0562  ratio to S = 0.323
+   y=    4: parts   1.2263 0.4444 1.5277  Psi=  3.1984  ratio to S = 0.338
+   y=    5: parts   1.1919 0.8681 1.5499  Psi=  3.6098  ratio to S = 0.382
+   y=    7: parts   1.4149 0.9119 1.5761  Psi=  3.9029  ratio to S = 0.413
+   y=   10: parts   1.7087 0.7616 1.5962  Psi=  4.0665  ratio to S = 0.430
+   y=   16: parts   1.9028 0.8483 1.6142  Psi=  4.3653  ratio to S = 0.462
+   y=   31: parts   2.0767 0.9830 1.6289  Psi=  4.6886  ratio to S = 0.496
+   y=   64: parts   2.2483 0.9612 1.6372  Psi=  4.8467  ratio to S = 0.512
+   y=  100: parts   2.3053 0.9751 1.6399  Psi=  4.9203  ratio to S = 0.520
+   y=  128: parts   2.3293 0.9805 1.6410  Psi=  4.9508  ratio to S = 0.523
+   y=  257: parts   2.3726 0.9980 1.6430  Psi=  5.0137  ratio to S = 0.530
+   y=  512: parts   2.4023 0.9951 1.6440  Psi=  5.0414  ratio to S = 0.533
+   y= 1000: parts   2.4166 0.9975 1.6444  Psi=  5.0585  ratio to S = 0.535
+   y= 1024: parts   2.4169 0.9976 1.6444  Psi=  5.0589  ratio to S = 0.535
+   y= 2048: parts   2.4249 0.9988 1.6447  Psi=  5.0684  ratio to S = 0.536
+   y= 4096: parts   2.4293 0.9994 1.6448  Psi=  5.0735  ratio to S = 0.536
+   y= 8192: parts   2.4316 0.9997 1.6449  Psi=  5.0762  ratio to S = 0.537
+   max Psi over tested y = 5.0762 < S(eps) = 9.4589: True
+
+Uncut first part y*sum_{x<=y/2} log(y/x)/(x(y-x)) vs (1/2)log^2 y:
+   y=2^ 4:    6.2777   (1/2)log^2 y =    3.8436   diff =   2.4341
+   y=2^ 6:   11.9185   (1/2)log^2 y =    8.6482   diff =   3.2704
+   y=2^ 8:   19.4615   (1/2)log^2 y =   15.3745   diff =   4.0870
+   y=2^10:   28.9160   (1/2)log^2 y =   24.0227   diff =   4.8933
+   y=2^12:   40.2881   (1/2)log^2 y =   34.5926   diff =   5.6955
+   y=2^14:   53.5807   (1/2)log^2 y =   47.0844   diff =   6.4964
+   y=2^16:   68.7947   (1/2)log^2 y =   61.4980   diff =   7.2967
+   y=2^18:   85.9304   (1/2)log^2 y =   77.8334   diff =   8.0970
+   y=2^20:  104.9878   (1/2)log^2 y =   96.0906   diff =   8.8972
+   y=2^22:  125.9670   (1/2)log^2 y =  116.2696   diff =   9.6974

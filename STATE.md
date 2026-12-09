@@ -1149,6 +1149,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   §7 follows the blind proof (unaudited in this form); constructor's recorded 1/166.8, 583.65 corrected to 1/166.82, 583.66 (AUDIT.md note); a
   constructor numerics claim contradicted by its logs, not used; Remark 7.11: 0.25 vs ρ₀; dense_C.py, free_check.py need JSON inputs not shipped);
   source, STATUS, code committed, main.pdf held back; paper audits v3 launched.
+  Paper v3 audits: 1 PASS WITH FIXES (6 + code: '≤' at κ = 0, κ range, 'may be unbounded', credits, §8.6 log_mellin 0.607, gap range;
+  ship JSON inputs); 2 PASS WITH FIXES (5: κ < 0.010598, Remark 7.8 C(1+δ_N) → C(1), Remark 7.9 growth, gap range, ship JSON + paths).
+  Revision 1 merged (09:05 PT; md5 660a188a… / 90f3fd73…; 25 pp.; three JSON inputs shipped); confirmations launched.
 
 ## Twenty-fifth wave (launched 2026-12-09 07:01 PT; ~3 h time box, ≤ 2 cores at nice 10; all STILL OPEN)
 - bounded-onb-exponentials (N187, fourth pass): constructor D (bc-d03ae134…): the open two-cluster test case {0..n−1} ∪ {D..D+m−1}, D ≍ n

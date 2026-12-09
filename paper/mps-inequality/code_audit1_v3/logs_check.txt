@@ -1,0 +1,18 @@
+(1) logged ratios below 0.70
+  log_bgap1.50.txt   ratio_int 0.6960 | G=1.50 N=128 int=0.46242  dil(G)=0.32211  best=0.32185 ratio_int=0.696
+  log_bgap1.50.txt   ratio_int 0.6914 | G=1.50 N=256 int=0.44291  dil(G)=0.30635  best=0.30622 ratio_int=0.691
+  log_mellin.txt     ratio_int 0.2304  minGap=0.913 (1-separated: False) | N=  64 s=1 kappa=-1.00 minGap=0.913  rho_opt=0.11229 ratio_int=0.2304 
+  log_mellin.txt     ratio_int 0.4326  minGap=0.923 (1-separated: False) | N=  64 s=1 kappa=-0.50 minGap=0.923  rho_opt=0.21087 ratio_int=0.4326 
+  log_mellin.txt     ratio_int 0.0684  minGap=0.913 (1-separated: False) | N= 256 s=1 kappa=-1.00 minGap=0.913  rho_opt=0.03031 ratio_int=0.0684 
+  log_mellin.txt     ratio_int 0.2624  minGap=0.923 (1-separated: False) | N= 256 s=1 kappa=-0.50 minGap=0.923  rho_opt=0.11623 ratio_int=0.2624 
+  log_mellin.txt     ratio_int 0.6597  minGap=1.913 (1-separated: True) | N=  64 s=2 kappa=-1.00 minGap=1.913  rho_opt=0.32153 ratio_int=0.6597 
+  log_mellin.txt     ratio_int 0.6072  minGap=1.913 (1-separated: True) | N= 256 s=2 kappa=-1.00 minGap=1.913  rho_opt=0.26892 ratio_int=0.6072 
+  log_mellin.txt     ratio_int 0.1656  minGap=0.923 (1-separated: False) | N=1024 s=1 kappa=-0.50 minGap=0.923  rho_opt=0.06867 ratio_int=0.1656 
+  log_sturm.txt      dil       0.6827 | N=64 eps=0.90 int=0.48738 ratios: sturm=0.9312 (dil 0.6827)  period2=0
+  log_sturm.txt      dil       0.6700 | N=256 eps=0.90 int=0.44291 ratios: sturm=0.9572 (dil 0.6700)  period2=
+
+(2) dense optima, V = 8: gaps > 1.01 as logged
+  N=64: #gaps>1.01 = 9, logged large gaps [1.619, 1.638, 1.682, 1.693, 1.712, 1.73, 1.76, 1.776], below 1.5: []
+  N=128: #gaps>1.01 = 8, logged large gaps [1.548, 1.619, 1.626, 1.653, 1.659, 1.716, 1.726, 1.764], below 1.5: []
+  N=256: #gaps>1.01 = 6, logged large gaps [1.472, 1.613, 1.644, 1.716, 1.751, 1.755], below 1.5: [1.472]
+  (the log lists at most 8 gaps; for N=64 the ninth gap is 1.530 in the unshipped out_dense.json)

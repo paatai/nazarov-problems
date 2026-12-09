@@ -149,3 +149,13 @@ Applied with auditor 1's exact texts (`AUDIT_paper_1_v2.md`, F1–F5); auditor 2
 - F5: survey [JS] in its published numbering (§3.2; Lemmas 3.9, 3.10–3.15, 3.13), arXiv v1 numbers in parentheses.
 No other change. Clean build, 17 pp.
 
+## Version 3, revision 1 (2026-12-09 09:05 PT, coordinator)
+Merged `AUDIT_paper_1_v3.md` (F1–F6, C1–C2) and `AUDIT_paper_2_v3.md` (R1–R5), with their exact texts:
+- Lemma 7.1 proof and after Lemma 7.3: '≤' / 'at most' κ log 2 (F1, valid at κ = 0).
+- Remark 7.7: 'κ < 0.010598' (R1; covers F2).
+- Abstract: 'the drift may be unbounded' (F3). Credits §1.6: the easy cases of Remark 1.3 (F4).
+- Remark 7.8: Nazarov's theorem gives ρ ≥ C(1+δ_N) → C(1), not known to be positive (R2). Remark 7.9: uncut leakage grows by 0.13–0.17 per doubling of m (R3).
+- §8.6: the sets {2j − log(j+10)} with ratios 0.660 (N = 64) and 0.607 (N = 256), script mellin_C.py (F5); gaps between 1.47 and 1.78 (F6 ⊃ R4).
+- Code (R5; covers C1, C2): shipped `code/large_search/cont_N128.json`, `out_free.json`, `fft_int.json` (from the target folders, md5 283f2822…, 0ba10c36…, 3a4f699b…); path edits in dense_C.py (line 63) and free_check.py (line 32); docstrings of free_check.py and export_free.py.
+No other change. Clean build, 25 pp.
+

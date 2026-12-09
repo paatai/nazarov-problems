@@ -1,0 +1,26 @@
+Paper audit 1 (version 3): reruns of the shipped scripts in a scratch copy of code/ (OMP_NUM_THREADS=2,
+python 3.12, numpy 2.5.5, scipy 1.18.1, mpmath 1.3.0), compared with the stored outputs.
+
+identical to the stored file:
+  twisted_sets/constants_check.py        -> constants_check.txt
+  twisted_sets/constants_blind_C.py      -> constants_blind_C.txt
+  twisted_sets/dual_indep_ratios.py      -> dual_indep_ratios.txt
+  twisted_sets/twist_sums_check.py       -> twist_sums_check.txt
+  twisted_sets/growth_alt.py (2^20)      -> growth_alt.txt
+  twisted_sets_indep/constants_iv.py     -> constants_iv.txt
+  twisted_sets_indep/kappa_max.py        -> kappa_max.txt
+  twisted_sets_indep/lemmaM_small_facts.py -> lemmaM_small_facts.txt
+  large_search/gram_junction.py          -> gram_junction.txt
+  large_search/fit_free.py               -> fit_free.txt
+  large_search/verify_free.py            -> verify_free.txt
+  large_search/int_refs.py               -> int_refs.txt, and configs/int_N{192,256,384,512}.txt regenerated identically
+identical up to the timing fields:
+  large_search/fft_opt.py int            -> fft_opt_int.txt (also writes fft_int.json, identical to the unshipped original)
+  large_search/fft_opt.py dyad           -> fft_opt_dyad.txt
+reproduced after the input fix C1/C2 of AUDIT_paper_1_v3.md:
+  large_search/free_check.py (free_check_patched.py) -> free_check.txt, byte for byte
+  large_search/dense_C.py free, first step N=192, with cont_N128.json -> first line of log_free.txt (dense_free_N192_test.txt)
+reduced resolution:
+  twisted_sets/dual_twisted_check.py 16 (grid 2^16 instead of 2^20) -> dual_twisted_check_M16.txt;
+      every number within 0.005 of the stored 2^20 values (largest: up leak 0.8043 vs 0.8091)
+not rerun (long): twisted_sets_indep/dual_indep.py (fixed grid 2^19), large_search/dense_C.py (full), fam_C.py, mellin_C.py

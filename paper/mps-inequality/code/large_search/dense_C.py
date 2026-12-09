@@ -60,7 +60,7 @@ def exp_dense(Ns, Vs, rng, nst=3):
 
 
 def exp_free(Ns, rng):
-    d = json.load(open('../code_A/cont_N128.json'))
+    d = json.load(open('cont_N128.json'))
     lam = np.array(d['lam'])
     a = np.array(d['a_re']) + 1j * np.array(d['a_im'])
     out = {}

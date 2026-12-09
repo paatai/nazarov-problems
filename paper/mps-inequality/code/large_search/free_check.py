@@ -1,4 +1,4 @@
-"""Hostile audit C: independent re-evaluation of the stored free optima (code_C/out_free.json, sec. 2.4(i)) by composite
+"""Hostile audit C: independent re-evaluation of the stored free optima (out_free.json, written by dense_C.py in mode "free") by composite
 Gauss-Legendre at two resolutions, separation check, ratio to the independent integer references (fft_int.json);
 and the bounded-gap claim of sec. 2.2(a) at G = 1.5, N = 64: optimum over a for the pure dilation 1.5*{0..N-1} (FFT, q = 2)."""
 import numpy as np, json, sys
@@ -29,7 +29,7 @@ def W(a):
 
 if __name__ == "__main__":
     out = open("free_check.txt", "w")
-    d = json.load(open("../code_C/out_free.json"))
+    d = json.load(open("out_free.json"))
     ints = {int(k): v for k, v in json.load(open("fft_int.json")).items()}
     claimed = {192: 0.25280, 256: 0.24666, 384: 0.23928, 512: 0.23480}
     for N in [192, 256, 384, 512]:

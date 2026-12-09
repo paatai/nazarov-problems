@@ -1,6 +1,6 @@
 """Write the free optima of the continuation to N = 512 as plain text (configs/free_N*.txt).
 
-The input is the JSON output out_free.json of dense_C.py (mode "free"), which is not stored with the paper.
+The input is the JSON output out_free.json of dense_C.py (mode "free"), stored in this directory.
 Each output line is lambda_j, Re a_j, Im a_j, with lambda_1 = 0 and lambda_{j+1} - lambda_j the optimized gaps.
 
 usage: python3 export_free.py path/to/out_free.json

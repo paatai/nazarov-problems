@@ -1,6 +1,6 @@
 # Status — paper/mps-inequality
 
-**Version 3: draft (awaiting two paper audits)** (2026-12-09). `main.tex` md5 `bd1c0749388303e61019a762d4ab8ed1` (1004 lines);
+**Version 3, revision 1 — awaiting confirmation by both paper auditors (2026-12-09 09:05 PT, coordinator: merged both audits' required fixes and the code patch; `main.tex` md5 660a188a35c4644ea7ba749ef1f70f49, `main.pdf` md5 90f3fd73ded31c02b77b1a2d9be3afbd, 25 pp.; see REVISIONS.md). History: Version 3: draft (awaiting two paper audits)** (2026-12-09). `main.tex` md5 `bd1c0749388303e61019a762d4ab8ed1` (1004 lines);
 `main.pdf` md5 `899a7bed5df4c89738b546a7c994ba01`, **25 pp.** (version 2: 17 pp.).
 
 Version 2 (17 pp.) is FINAL; its record is kept below under "Version 2 (FINAL) — history". Version 1 (10 pp.) is FINAL; its record
