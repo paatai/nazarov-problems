@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-09 04:04 PT (= 12:04 UTC; hour ~81 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-09 05:33 PT (= 13:33 UTC; hour ~82 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -1060,6 +1060,16 @@ any statement a writer adds beyond the verified list gets its own blind check be
   G(·,y)); nothing substantive new (Prop. 4.3, Example 6.2 new but elementary). No status change; N174 stays 'no progress' unless B proves ML1.
 - dilation-transport (N105, second pass, ranked item 27): constructor B (bc-453b3e61…): one global transference plan for the sharp
   Bobkov–Nazarov dilation inequality in n = 1 (then Knothe for n ≥ 2), or an obstruction theorem for a precise class of plans.
+
+## Twenty-fourth wave (launched 2026-12-09 05:33 PT; ~3 h time box, ≤ 2 cores at nice 10; all STILL OPEN)
+- bonnesen-klee-uniqueness (N109, do M_K and P_K determine K up to congruence, d odd): note-writer + constructor A (bc-09594bdf…). Mechanism:
+  N110's verified second-order machinery; top harmonic of V_φ ↔ square of a binary form (spin-L model), unique factorization ⟹ φ_L up to
+  sign, descending induction ⟹ second-order uniqueness; finite-dimensional local uniqueness; symmetric classes.
+- central-section-perimeters (N114, Gardner Problem 7.6 existence: constant perimeters of central sections): note-writer + constructor A
+  (bc-c126bb3c…). Mechanism: linearization = Funk transform (injective on even functions) ⟹ formal families trivial, finite-dimensional
+  local theorem; attack the derivative loss for genuine local rigidity; bodies of revolution.
+- mps-inequality (N138, third pass): constructor C (bc-3be42929…): numerical/rigorous search for a counterexample at the critical length
+  among sets with many non-integer gaps (a negative answer needs unboundedly many); otherwise extend Corollary E (k-independent constants).
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
