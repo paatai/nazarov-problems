@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-09 03:47 PT (= 11:47 UTC; hour ~81 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-09 04:04 PT (= 12:04 UTC; hour ~81 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -996,6 +996,19 @@ any statement a writer adds beyond the verified list gets its own blind check be
   family settled)** (AUDIT.md; problems.yaml, sheet items (vii), (viii), NOTE updated; README rebuilt; a YAML quoting slip during the edit was
   caught by the validator and fixed before commit; the N233 sheet build then failed on an undefined \T and b15e93f0 dropped problem.pdf — fixed and
   restored in 629b6596, no dead links remain). Paper v2 writer launched (03:48 PT; bc-fed275c6…).
+
+## Twenty-third wave (launched 2026-12-09 04:04 PT; ~3 h time box, ≤ 2 cores at nice 10; all STILL OPEN)
+- poincare-cube-lp (N205, sharp L^p Poincaré constant κ_p on the cube, 1 < p < 2): note-writer + constructor A (bc-3a2aa2a8…). Mechanisms:
+  asymptotics near p = 2 (is 1 − κ_p of order 2 − p like 1 − s_{p'}, or smaller, which would show s_{p'} is not sharp), rigorous test-function
+  upper bounds U(p) < 1, numerics. Note: f = x_1 gives κ_p ≤ 1, so the sheet's 'κ_p/s_{p'} → 1' form is automatic (sheet to be corrected once
+  the verbatim sentence is recovered).
+- bonnesen-constant-sections (N110, constant maximal sections + constant projections in ℝ³): note-writer + constructor A (bc-4d15d9bf…).
+  Mechanisms: bodies of revolution; exact second-order perturbation near the ball (the odd part is invisible to first order).
+- conditional-gauge-proof (N174, probabilistic proof of the FNV reverse Jensen bound for the conditional gauge): note-writer + constructor A
+  (bc-adc73e34…). Mechanisms: model case ℝ^n / ball under Kato-type smallness via path decomposition + 3G + Khasminskii; then towards
+  ‖T‖_{L²(ω)} < 1; careful novelty check against conditional gauge theory.
+- dilation-transport (N105, second pass, ranked item 27): constructor B (bc-453b3e61…): one global transference plan for the sharp
+  Bobkov–Nazarov dilation inequality in n = 1 (then Knothe for n ≥ 2), or an obstruction theorem for a precise class of plans.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

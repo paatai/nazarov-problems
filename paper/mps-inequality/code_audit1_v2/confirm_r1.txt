@@ -1,0 +1,12 @@
+F1: old text occurs 1 time(s) in 1a961cfd; new text occurs 1 time(s) in 5662bfaa
+F2: old text occurs 1 time(s) in 1a961cfd; new text occurs 1 time(s) in 5662bfaa
+F3: old text occurs 1 time(s) in 1a961cfd; new text occurs 1 time(s) in 5662bfaa
+F4: old text occurs 1 time(s) in 1a961cfd; new text occurs 1 time(s) in 5662bfaa
+F5a: old text occurs 1 time(s) in 1a961cfd; new text occurs 1 time(s) in 5662bfaa
+F5b: old text occurs 1 time(s) in 1a961cfd; new text occurs 1 time(s) in 5662bfaa
+F5c: old text occurs 1 time(s) in 1a961cfd; new text occurs 1 time(s) in 5662bfaa
+F5d: old text occurs 1 time(s) in 1a961cfd; new text occurs 1 time(s) in 5662bfaa
+1a961cfd + F1-F5 == 5662bfaa (byte for byte): True
+md5(1a961cfd + F1-F5) = 736429ecf718872713c5643731b850d6
+md5(5662bfaa)         = 736429ecf718872713c5643731b850d6
+stale texts left in 5662bfaa: []
