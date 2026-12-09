@@ -1320,6 +1320,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   constructor's 'positive almost periodic ⟹ positive infimum' is false (2 − cos s − cos(√2 s + 1)); the paper uses the Gram matrix of e^(iν_k u) on (0,1);
   not covered by the three passes; Lemma 10.17 repackaged; Theorem D renamed Theorem Y; book theorem numbers unchecked; Prop. D hostile-only + v1 paper
   audits; Prop. P non-monotone example numerical). Source, STATUS, code committed (PDF held back); paper audits v3 launched.
+  Paper audit 2 v3 (14:11 PT, bc-6fbcdbbb…): PASS WITH FIXES; §10 proofs hold; certificates byte-identical. CORRECTION to the writer's flag (and to the
+  note above): the constructor's Lemma 3.2 proof was a complete torus-compactness argument (phases converge on a subsequence; the limit trigonometric
+  polynomial vanishes on an interval, so all q_k = 0), accepted by both checks — the writer misread it as the false almost-periodic claim; the paper's
+  Gram-matrix proof only adds the explicit constant g₀. Fixes: §1.6 reword ('replaces an incomplete argument' is false); §1.4 cite [Ke] for Keldysh's
+  completeness theorem (see also [Ma]). Awaiting audit 1.
 - heat-smoothing-real (N213, Mendel–Naor heat smoothing, real case): note-writer + constructor A (bc-54243146…): large-time regime via
   hypercontractivity, special classes (symmetric, few coordinates, d ≥ n − O(1)), numerics.
   Constructor A done (11:20 PT; unaudited): constant-one form NOT proved. [proved] Thm 0.3: (W) ⟹ (C2) via sectoriality (Cauchy contour; C_p, κ_p
