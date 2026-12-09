@@ -314,3 +314,160 @@ against the arXiv API, which lists the cited version as the latest one in every 
 
 ## Status
 **FINAL** (2026-12-08 14:49 PT; passed two independent paper audits: both PASS WITH FIXES on revision 0, and both confirmed revision 1 with PASS — `AUDIT_paper_1.md` and `AUDIT_paper_2.md`, sections "Confirmation round (revision 1)"; revision 1: `main.tex` md5 9800061bec7e0d5c7fbe40650ff6d6fa, `main.pdf` md5 c0be8608f4726804882aa667bca79605, 13 pp., commit 0982f6da). Problem 2 (conical almost monotonicity) is under attack separately (`targets/boundary-doubling-lipschitz/constructor_B.md`); a verified answer would go into a version 2. (History) Status: revision 1 — awaiting confirmation by both paper auditors.
+
+---
+
+# Version 2
+
+The version-1 record above is unchanged. Version 2 adds the answer to Problem 2 and its consequences.
+
+## Version 2: files
+- Title (unchanged): *The boundary doubling index at conical points of Lipschitz domains*. Author line "Curated by Paata Ivanisvili"
+  (in `\author{\NoCaseChange{...}}` and in `pdfauthor`). The acknowledgment line before the bibliography is unchanged.
+- **22 pp.** (version 1: 13 pp.). `main.tex` md5 44561ad7b87ee5e028187219172e07c3, `main.pdf` md5 566d5337b04a5246301d9a16e2586f61.
+- Built from a copy in `/tmp` with four pdflatex passes. The log is clean: no undefined references or citations, no overfull or
+  underfull boxes, no LaTeX warnings. pdfinfo shows the title and the author line.
+- New script `code/constants_check_v2.py` (standard library; md5 35b529fd5a655fafd859c8babcaa4f50), with output
+  `code/constants_check_v2_output.txt` (md5 6ecc950a8234b7c62d496f73fbb2f0b4). It checks the numerical constants of §9:
+  - κ(a) ≤ 1 + 3.99a on [0, 4/33] (grid maximum of (κ(a) − 1)/a: 3.7955);
+  - 8320/3969 < 2.1, the discriminant of 129L² − 128L + 255, and a random test of C ≤ (8320/3969)(1 + L²) in Lemma 9.7;
+  - c_F < 33.46, 8320/(3969·68) < 1/32, β(1 + Λ) < 0.02, c_F/log 2 < 48.3 and 3.99/log 2 < 5.76;
+  - the geometry of Lemma 9.9 and the scale bookkeeping of Theorem G.
+
+  Remark 9.8(ii) refers to the script, as Remark 4.4 refers to `code/constants_check.py`; no proof depends on it. The version-1
+  files in `code/` are unchanged.
+
+## Version 2: status
+**Version 2: awaiting two independent paper audits.**
+
+## Version 2: new results and their verification sources
+Sources, all in `targets/boundary-doubling-lipschitz/`:
+- `constructor_B.md`, the constructor's second pass (md5 b036598258fc2d1542795346d85337d3);
+- `audit_hostile_B.md`, the hostile audit (md5 2815dd4a3589514da9aee5ef6b336527);
+- `blind_reconstruction_B.md`, a blind reconstruction of Theorem F (md5 76b9cb3df37497832133008af509a921);
+- `AUDIT.md`, "Coordinator's verdict, second pass (15:48 PT)". Its verdict is VERIFIED for Theorem F, Corollary F.1 and
+  Theorem G with G.2–G.4; N099 stays PARTIAL (stronger).
+
+The new material is §9 "Perturbed cones and stratified domains" (pp. 14–20), Definitions 1.3 and 1.4 in §1.2, and the statements
+in §1.3.
+- **Theorem F** (stated in §1.3, proved in §9.3). Let L ≥ 0 and β₀(L) = 1/(68(1 + L²)). Let T be a Lipschitz graph cone with
+  Lip g ≤ L, and let Θ(0) = 0 and Lip(Θ − id) ≤ β ≤ β₀(L). Suppose D ∩ B(0,17ρ) = Θ(T) ∩ B(0,17ρ) and u = 0 on ∂D ∩ B(0,17ρ). Then
+  N_u(0,ρ) ≤ (1 + c_F(1 + L²)β) N_u(0,2ρ), with c_F = 15.96·8320/3969 < 33.46.
+  - **Problem 2 is answered positively**, with C = 34(1 + L²). The constants depend only on L, not on d.
+  - Verification: constructor §4; the hostile audit finds it VALID and confirms the constants 2.1(1 + L²), 34 and 68; the blind
+    reconstruction obtained it independently, with β₀ = 1/(100√(1 + L²)) and C = 41√(1 + L²) (these constants are not used in the
+    paper); coordinator VERIFIED.
+  - Credit: new as far as we can tell, elementary.
+- **Corollary F.1** (stated in §1.3, proved in §9.4). If β(t) := β^L_Ω(p,t) < β₀(L) for 0 < t ≤ ρ₀, then
+  N_h(p,r) ≤ exp(49(1 + L²)∫_r^{ρ₀} β(t) dt/t) N_h(p,2^k r). So N_h(p,·) is bounded when the integral is finite, in particular for
+  dyadic representations Θ_j(T_j) with Σ_j Lip(Θ_j − id) < ∞.
+  - Verification: constructor §5; hostile audit VALID; coordinator VERIFIED.
+  - Credit: new as far as we can tell, elementary.
+- **Theorem G** (Definition 1.4 with (1.5); stated in §1.3; Lemma 9.9 in §9.5; proof in §9.6).
+  - (a) If Ω is stratified uniformly Dini-conical in B, then sup{N_h(q,r) : q ∈ Σ₀, 0 < r < R/16} < ∞.
+  - (b) Under (H), S(h) < ∞ if every p ∈ ∂Ω ∩ closure(B(x,R/4)) has some R_p ∈ (0,3R/4] such that Ω is stratified uniformly
+    Dini-conical in B(p,R_p).
+  - Examples (§9.7): Remark G.1 (Theorem G contains Theorem A); Corollary G.2 (twisting cones in ℝ³ with a Dini twist);
+    Corollary G.3 (C^{1,Dini} perturbations of polyhedral cones, any d and L); Corollary G.4 (cones in ℝ³ over curvilinear polygons
+    with C^{1,Dini} sides).
+  - Verification: constructor §6 (Lemma K, Theorem G and the examples); hostile audit VALID, with G.4 VALID WITH FIXES;
+    coordinator VERIFIED.
+  - Credit: for m = 0, known in substance ([ZZ, Remark 3.6]); for m ≥ 1, new as far as we can tell but modest, since Cai and Zhuge
+    anticipated extensions of this kind ([CZ, §1]). §1.4 says so.
+- **Known in substance, stated with credit** (§1.3, §1.4, §9.2):
+  - Theorem E is the constructor's Theorem F′ ([LMNN, Lemma 4]; [ZZ, Proposition 3.1, (3.6), (3.16)]; [FF, (7)]).
+  - Corollary 9.5 is the constructor's Corollary F.2. It is presented as known in substance, as the pointwise form of
+    [ZZ, Lemmas 3.3 and 3.4, Remark 3.6] with multiplicative constants (coordinator's credit; hostile fix 7).
+- **Sketch:** Remark G.5 (images under C^{1,Dini} diffeomorphisms) is labelled [sketch]; nothing uses it. The constructor's Remark F.4
+  is omitted.
+- **Still open:** Problems 1, 3 and 4 (§10). New Remark 10.1 gives a polynomial bound at the vertex of a log-spiral cone when
+  b_β = max(βψ′)₊ ≤ 1/32 (hostile audit, observation O2), and says that this does not answer Problem 3.
+- **Updated text:**
+  - abstract; §1.1 (last paragraph); §1.3; §1.4 (method, earlier work, credit); §1.5 (scope); §1.6 (organization);
+  - §10: Problem 2 is stated in its original form, marked "answered by Theorem F", and the version-1 sentence that the proof of
+    Proposition 4.3 "may extend" is replaced.
+
+## Version 2: fixes applied
+The hostile audit's consolidated list (`audit_hostile_B.md`, end of §9):
+1. **(F.2-i)** Not applicable as worded: the sentence "In particular this holds if, in one fixed frame …" is not in the paper.
+   Theorem E is stated in one fixed frame. Corollary 9.5 uses η_Ω(p,t), which allows a different admissible frame at each scale, and
+   Remark 9.4 connects the two.
+2. **(F.2-ii)** Not applicable: the claim "Corollary F.2 implies Corollary F.1 with a worse constant" is omitted. Corollary F.1 is
+   proved directly from Theorem F.
+3. **(F.2-iii)** Not applicable: the "strictly weaker / strictly more general" claims and Remark F.4 are omitted.
+4. **(G.4-i)** Applied in the proof of Corollary G.4: c₂ ≤ min{1/34, c_Δ/(4√(1 + L²)), 1/(8√(1 + L²))}, shrunk so that η̄ ≤ 4/33 on
+   (0, c₂].
+5. **(S-i)** Applied in Remark 9.13 and in the sentence after Theorem G:
+   - d ≥ 3 (Theorem C covers d = 2);
+   - "φ not linear" in Corollary G.3;
+   - quasiconvexity is excluded only for nonconvex profiles.
+6. **(cosmetic)** "L ≥ 0" in Theorem F, Corollary F.1 and Lemma 9.9.
+7. **(novelty)** Corollary 9.5 (constructor's F.2) is presented as known in substance.
+
+Writer's deviations from the constructor:
+- Notation: the constructor's ε_Ω(p,t), ε̄, c₁ and I_ε are η_D(p,t), η̄, c₂ and I_η̄, because c₁ is the constant of Definition 1.1.
+  The constructor's Λ_ε = e^{3.99 I_ε/log 2} is written Λ_η = e^{5.76 I_η̄}.
+- Stratifications are nested, Σ₀ ⊃ Σ₁ ⊃ … ⊃ Σ_m. The constructor allowed any finite list; its proof does not use nesting, and all
+  examples are nested.
+- Corollary F.1 is stated for 0 < r ≤ ρ₀/2 and k ≥ 1, as in Corollary 4.5.
+
+## Version 2: numbering map
+- Version-1 numbers in §§1–8 are unchanged, and Problems 1–4 keep their numbers. Version-1 §9 (Open problems) is now §10. This
+  covers Definition 1.1, (1.2), Theorems A and C, Corollary B, Proposition D, Lemmas 2.1–2.6, Proposition 3.1, Corollary 3.2,
+  4.1–4.9, 5.1–5.3, 6.1–6.3, (7.1), 8.1 and 8.2.
+- New in §1: Definition 1.3 (η_D); Definition 1.4 (stratified uniformly Dini-conical) with (1.5); Theorems E, F and G and Corollary F.1.
+- New in §9: Lemma 9.1, Remark 9.2, Lemma 9.3, Remark 9.4, Corollary 9.5, Lemmas 9.6 and 9.7, Remark 9.8, Lemma 9.9, (9.10),
+  Lemma 9.11, Remark G.1, Corollary G.2, Lemma 9.12, Corollaries G.3 and G.4, Remark 9.13, Remark G.5.
+- New in §10: Remark 10.1.
+
+| Source | Version 2 |
+|---|---|
+| constructor Theorem F′ | Theorem E (§1.3; proof §9.2) |
+| constructor Theorem F | Theorem F (§1.3; proof §9.3) |
+| constructor Corollary F.1 | Corollary F.1 (§1.3; proof §9.4) |
+| constructor Corollary F.2 | Corollary 9.5 (with Remark 9.4) |
+| constructor Remark F.4 [sketch] | omitted |
+| constructor Lemma B.1 | Lemma 9.6 |
+| constructor Lemma B.2 | Lemma 9.7 |
+| constructor Lemma B.3; (E1), (E2) of §6.3 | Lemma 9.1(a)–(c) |
+| constructor Lemma B.4 (star-shapedness) | Lemma 9.3 |
+| constructor §1 normal identity; [ZZ, (3.16)] | Remark 9.2 |
+| constructor (DC) and stratification | Definition 1.4, (1.5) |
+| constructor Lemma K | Lemma 9.9 |
+| constructor Theorem G | Theorem G (proof §9.6, with (9.10)) |
+| constructor G.1 (Theorem G contains Theorem A) | Remark G.1 |
+| constructor G.2, G.3, G.4 | Corollaries G.2, G.3, G.4 |
+| constructor G.5 [sketch] | Remark G.5 [sketch] |
+| constructor nearest-point fact (6) in §6.3 | Lemma 9.11 |
+| constructor scope claims (§0, §6.3, §8) | Remark 9.13 and the sentence after Theorem G |
+| hostile audit observation O2 | Remark 10.1 |
+| (new) | Remark 9.8 (linear Θ; the script); Lemma 9.12 (fan lemma, via Hoffman's error bound [Ho]) |
+
+Note on names: the paper's Theorem E is the constructor's Theorem F′. It is not the "Theorem E" of the first-pass `NOTE.md`, which is
+the paper's Theorem A.
+
+## Version 2: items flagged for the auditors
+1. **Remark 10.1** rests only on the hostile audit's observation O2, which is not in the coordinator's verified list. The writer
+   re-derived it: the formula E_g = β|y′|ψ′(θ − β log|y′|), then Theorem E(c) at every ρ ≤ R/32, then iteration. Please check it,
+   or drop it.
+2. **Arguments written by the writer**, not taken verbatim from the constructor or the hostile audit:
+   - the proof of Lemma 9.9, simplified so that a connected set W = {|y′| < 5, f < y_d < 5L + 6} ⊂ B(0, 5L + 11) suffices;
+   - Theorem G(b), and the localization of Remark G.1 and Corollaries G.2–G.4 at every base point p with radius R_p, where the
+     constructor works in the vertex frame;
+   - in Corollary G.3, the local fan structure at p (faces not containing p′), Lemma 9.12, and the inequality
+     dist(q′ − p′, P^p_{j+1}) ≤ dist(q′, P_{j+1});
+   - in Corollary G.4, the constants C_ψ = π(‖ψ‖ + 2‖ψ′‖), ω_ϱ(δ) = C_ψδ/ϱ + ω₀(πδ/ϱ), η̄ and c₂;
+   - Lemma 9.11;
+   - the claims of Remark 9.13, including the reading of quasiconvexity via [ZZ, Definition 1.1];
+   - Remark 9.4 and Corollary 9.5, stated with a nondecreasing majorant η̄;
+   - the dyadic derivation in Corollary F.1.
+3. **Citations:**
+   - The new numbers cited from [ZZ] (arXiv:2303.02046v1) and [FF] (arXiv:1107.4518v1) were checked against the arXiv TeX sources,
+     kept in `/tmp`. Their files carry the dates of the version-1 submissions, 3 March 2023 and 22 July 2011. The numbers are
+     [ZZ, Definition 1.1, Proposition 3.1, (3.6), (3.16), Lemmas 3.3 and 3.4, Remark 3.6] and [FF, (7)].
+   - [Ho] (Hoffman 1952) was checked only against its DOI record. Lemma 9.12 uses only the classical statement of Hoffman's bound.
+4. **Blind reconstruction:** its constants have the better dependence √(1 + L²). They are recorded above for information only; the
+   paper uses the constructor's constants.
+5. **Length:** the abstract is now long (one paragraph of about 380 words), and the paper has grown from 13 to 22 pp. Shortening is
+   at the auditors' discretion.
+6. Remark 9.8(ii) mentions the checking script, as Remark 4.4 of version 1 does.

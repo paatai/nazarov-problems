@@ -1,0 +1,49 @@
+
+== Theorem E: the function kappa and the thresholds
+4*theta/(1+theta) at theta = 1/32: 4/33 (exact; expected 4/33)
+4*theta/(1+theta) < 1 iff theta < 1/3: 1 at theta = 1/3
+3.99 * 4 = 399/25 (expected 15.96)
+max (kappa(a)-1)/a on (0, 4/33]: 3.795523 (claimed < 3.99)
+kappa increasing on [0, 4/33] (grid): True
+kappa(0) = 1.0
+max (kappa(4t/(1+t))-1)/t on (0, 1/32]: 14.722030 (claimed <= 15.96)
+
+== Corollary 9.5: iteration constant
+3.99/log 2 = 5.756353 (claimed < 5.76)
+
+== Lemma 9.7: C <= (8320/3969)(1+L^2) when beta_1 <= 1/64
+2 * 65/63 * 64/63 = 8320/3969 = 2.096246 (claimed < 2.1)
+63^2 = 3969 ; (64L+1)^2 + 63^2 = 4096 L^2 + 128 L + 3970
+65^2 (1+L^2) - (4096 L^2 + 128 L + 3970) = 129 L^2 - 128 L + 255; discriminant = -115196 (negative)
+max C/(1+L^2) over 2e5 samples with beta_1 <= 1/64: 2.070681 (claimed <= 2.096246)
+
+== Theorem F: constants
+c_F = 15.96 * 8320/3969 = 33.456085 (claimed < 33.46)
+theta_max = 8320/(3969*68) = 0.030827 (claimed < 1/32 = 0.031250)
+beta_1 <= sqrt(1+L^2)/(68(1+L^2)) <= 1/68 = 0.014706 < 1/64 = 0.015625
+max_L (1+L)/(1+L^2) = 1.207107 (exact (1+sqrt 2)/2 = 1.207107)
+beta(1+Lambda) <= 64 (1+L)/(63*68*(1+L^2)) <= 0.018033 (claimed < 0.02)
+34(1+L^2) >= c_F (1+L^2): 34 >= 33.4561
+
+== Corollary F.1: iteration constant
+c_F/log 2 = 48.266927 (claimed < 48.3 < 49)
+
+== Lemma 9.9: geometry
+L =      0: I =  6, 2^I =     64 >= 10L+46 =    46.0, rho_1 =     30 >= 5L+21 =    21.0 >= 21; sqrt(25+(5L+6)^2) = 7.810 <= 5L+11 = 11.0
+L =    0.5: I =  6, 2^I =     64 >= 10L+46 =    51.0, rho_1 =     30 >= 5L+21 =    23.5 >= 21; sqrt(25+(5L+6)^2) = 9.862 <= 5L+11 = 13.5
+L =      1: I =  6, 2^I =     64 >= 10L+46 =    56.0, rho_1 =     30 >= 5L+21 =    26.0 >= 21; sqrt(25+(5L+6)^2) = 12.083 <= 5L+11 = 16.0
+L =      3: I =  7, 2^I =    128 >= 10L+46 =    76.0, rho_1 =     62 >= 5L+21 =    36.0 >= 21; sqrt(25+(5L+6)^2) = 21.587 <= 5L+11 = 26.0
+L =     10: I =  8, 2^I =    256 >= 10L+46 =   146.0, rho_1 =    126 >= 5L+21 =    71.0 >= 21; sqrt(25+(5L+6)^2) = 56.223 <= 5L+11 = 61.0
+L =    100: I = 11, 2^I =   2048 >= 10L+46 =  1046.0, rho_1 =   1022 >= 5L+21 =   521.0 >= 21; sqrt(25+(5L+6)^2) = 506.025 <= 5L+11 = 511.0
+(5L+11)^2 - 25 - (5L+6)^2 = 50L + 60 >= 0
+
+== Theorem G: scale bookkeeping
+sigma_j / r_j = 32/2^I <= 32/46 = 0.6957 < 1
+2^I lambda < 2^I sigma_j / 4 = 4 r_{j+1} <= R/4 (r_{j+1} <= R/16)
+2^(I-2) lambda < 2^(I-2) sigma_j / 4 = r_{j+1}
+Lambda_eta = exp(5.76 I_eta), 5.76 >= 3.99/log 2
+
+== Remark G.1 and examples
+8 * (1/66) = 4/33 (= 4/33)
+G.4: sin(alpha) >= 2 alpha/pi on [0, pi/2]: min over grid of sin(a) - 2a/pi = 0.000e+00
+G.4: for 4t <= rho/2, angles to q' are <= arcsin(1/2) = 0.5236; pair angles <= 1.0472 <= pi/2 = 1.5708

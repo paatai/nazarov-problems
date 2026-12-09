@@ -22,6 +22,10 @@
 \newenvironment{corL}[1]{\renewcommand\theinnercor{#1}\innercor}{\endinnercor}
 \newtheorem{innerprop}{Proposition}
 \newenvironment{propL}[1]{\renewcommand\theinnerprop{#1}\innerprop}{\endinnerprop}
+\theoremstyle{remark}
+\newtheorem{innerrem}{Remark}
+\newenvironment{remL}[1]{\renewcommand\theinnerrem{#1}\innerrem}{\endinnerrem}
+\theoremstyle{plain}
 
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
@@ -34,6 +38,8 @@
 \newcommand{\cK}{\mathcal{K}}
 \newcommand{\cA}{\mathcal{A}}
 \newcommand{\Hp}{\mathbb{H}}
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\cF}{\mathcal{F}}
 
 \begin{document}
 
@@ -43,7 +49,7 @@
 \keywords{Doubling index, frequency function, harmonic functions, Lipschitz domains, conical points, boundary unique continuation}
 
 \begin{abstract}
-Logunov, Malinnikova, Nadirashvili and Nazarov proved that the doubling index of a harmonic function vanishing on a Lipschitz portion of the boundary with small Lipschitz constant grows at most like a negative power of the radius, and remarked that they did not know whether it stays bounded for Lipschitz domains, as it does for $C^{1,\mathrm{Dini}}$ domains. We do not answer this question; for general Lipschitz domains in dimension $d\ge3$ it remains open, even for $C^1$ domains. We prove that the boundary doubling index is bounded when the domain coincides, near the boundary portion, with a Lipschitz graph cone whose lateral boundary is Dini-flat at scales comparable to the distance to the spine of the cone; this holds in every dimension and for every Lipschitz constant. Examples are the circular cones of every aperture, their complements, and their products with Euclidean spaces. The proof combines the monotonicity of the doubling index at the vertex of an exact cone, the almost monotonicity lemma of Logunov, Malinnikova, Nadirashvili and Nazarov at a single scale with an explicit constant, and a compactness argument at the intermediate scales. We also record that the answer is positive in the plane for every Lipschitz constant, by the standard conformal method; give an alternative proof of the polyhedral case, which is known in substance from work of Cai and Zhuge; give explicit growth bounds in terms of the flatness of the boundary; and show that for logarithmic-spiral cones in $\R^3$ the question reduces to the vertex. We state a conical almost monotonicity problem that would extend these results.
+Logunov, Malinnikova, Nadirashvili and Nazarov proved that the doubling index of a harmonic function vanishing on a Lipschitz portion of the boundary with small Lipschitz constant grows at most like a negative power of the radius, and remarked that they did not know whether it stays bounded for Lipschitz domains, as it does for $C^{1,\mathrm{Dini}}$ domains. We do not answer this question; for general Lipschitz domains in dimension $d\ge3$ it remains open, even for $C^1$ domains. We prove that the boundary doubling index is bounded when the domain coincides, near the boundary portion, with a Lipschitz graph cone whose lateral boundary is Dini-flat at scales comparable to the distance to the spine of the cone; this holds in every dimension and for every Lipschitz constant. Examples are the circular cones of every aperture, their complements, and their products with Euclidean spaces. The proof combines the monotonicity of the doubling index at the vertex of an exact cone, the almost monotonicity lemma of Logunov, Malinnikova, Nadirashvili and Nazarov at a single scale with an explicit constant, and a compactness argument at the intermediate scales. We then prove a conical almost monotonicity inequality: if, near a boundary point, the domain is the image of a Lipschitz graph cone with Lipschitz constant $L$ under a map $\Theta$ with $\Lip(\Theta-\mathrm{id})\le\beta\le1/(68(1+L^2))$, then the doubling indices at that point at the radii $\rho$ and $2\rho$ satisfy $N(\rho)\le(1+34(1+L^2)\beta)N(2\rho)$, with constants independent of the dimension. The key estimate is a bound, uniform up to the vertex, for the one-sided Euler defect $F-y'\cdot\nabla F$ of the perturbed cone. As a consequence, the doubling index is bounded for stratified domains that are Dini-close in this sense, at every point of every stratum, to domains that are star-shaped with respect to nearby interior points; examples are twisting cones, $C^{1,\mathrm{Dini}}$ perturbations of polyhedral cones in every dimension, and cones in $\R^3$ over curvilinear polygons. We also record that the answer is positive in the plane for every Lipschitz constant, by the standard conformal method; give an alternative proof of the polyhedral case, which is known in substance from work of Cai and Zhuge; give explicit growth bounds in terms of the flatness of the boundary; and show that for logarithmic-spiral cones in $\R^3$ the question reduces to the vertex.
 \end{abstract}
 
 \maketitle
@@ -65,7 +71,7 @@ We remark that a stronger result holds when the boundary of the domain is smooth
 \end{quote}
 Here \cite{KN} is the paper of Kukavica and Nystr\"om, and a footnote after ``see \cite{KN}'' refers to the earlier works \cite{AEK} and \cite{AE}.
 
-This paper is about the question in the fourth sentence of the quotation. We do not answer it: for general Lipschitz domains in dimension $d\ge3$ it remains open, even for $C^1$ domains (\S\ref{subsec:scope}). We prove that the answer is positive for a class of Lipschitz domains with arbitrary Lipschitz constant that contains domains which are neither $C^1$, nor convex, nor polyhedral: domains that coincide near the boundary portion with a cone whose lateral boundary is Dini-flat (Theorem~\ref{thm:A}). We also record several related results, most of which are known.
+This paper is about the question in the fourth sentence of the quotation. We do not answer it: for general Lipschitz domains in dimension $d\ge3$ it remains open, even for $C^1$ domains (\S\ref{subsec:scope}). We prove that the answer is positive for a class of Lipschitz domains with arbitrary Lipschitz constant that contains domains which are neither $C^1$, nor convex, nor polyhedral: domains that coincide near the boundary portion with a cone whose lateral boundary is Dini-flat (Theorem~\ref{thm:A}). We then prove a conical almost monotonicity inequality for bi-Lipschitz perturbations of cones (Theorem~\ref{thm:F}) and use it to treat stratified domains that are Dini-close, at every point of every stratum, to domains that are star-shaped with respect to nearby interior points (Theorem~\ref{thm:G}). We also record several related results, most of which are known.
 
 \subsection{Setting and notation}\label{subsec:setting}
 Throughout, $d\ge2$; $B(y,r)$ is the open ball in $\R^d$ and $B^{d-1}(0,r)$ the open ball in $\R^{d-1}$; points of $\R^d$ are written $y=(y',y_d)$, $e_d=(0,\dots,0,1)$, and $\log$ is the natural logarithm. Following \cite[Definition~1]{LMNN}, for a domain $\Omega$, a ball $B=B(x,r)$ with $x\in\partial\Omega$ and $L>0$, we write $\partial\Omega\cap B\in Lip(L)$ if there are an isometry $\Theta$ of $\R^d$ with $\Theta(0)=x$ and an $L$-Lipschitz function $f\colon B^{d-1}(0,r)\to\R$ with $f(0)=0$ such that
@@ -103,6 +109,31 @@ A Lipschitz graph cone $T$ is \emph{Dini-flat off its spine} if there are $c_1\i
 
 Thus at a point $p$ off the spine, $\partial T$ is almost flat at scales small compared with $\dist(p,V_T)$, with a Dini rate. Since $T$ is invariant under dilations and under translations by $V_T$, \eqref{eq:DF} holds as soon as $\tau_T(p,\rho)\le\bar\omega(\rho)$ for all $p\in Z_T:=\partial T\cap V_T^\perp\cap S^{d-1}$ and $0<\rho\le c_1$.
 
+\emph{One-sided Euler defect.} For a Lipschitz function $F$ on an open subset of $\R^{d-1}$ let
+\[
+E_F(w')=F(w')-w'\cdot\nabla F(w')
+\]
+at the points of differentiability of $F$, hence almost everywhere. If $F$ is positively homogeneous of degree one, then $E_F=0$ almost everywhere, by Euler's identity.
+
+\begin{definition}\label{def:eta}
+For a domain $D$, $p\in\partial D$ and $t>0$ let
+\[
+\eta_D(p,t)=\inf\,t^{-1}\esssup_{|w'|<4t}E_F(w')\in[0,\infty],
+\]
+where the infimum is taken over all orthonormal coordinates with $p=0$ in which $D\cap B(0,17t)=\{y\in B(0,17t):y_d>F(y')\}$ for a Lipschitz function $F\colon B^{d-1}(0,17t)\to\R$ with $F(0)=0$, and $\inf\varnothing=\infty$. Such coordinates are called \emph{admissible} for $\eta_D(p,t)$.
+\end{definition}
+
+By Lemma~\ref{lem:euler}(b), $\esssup_{|w'|<\delta}E_F(w')\ge-2\delta\Lip F$ for every $\delta>0$, so $\eta_D(p,t)\ge0$. By Remark~\ref{rem:eulergeom}, in admissible coordinates the bound $E_F<at$ almost everywhere on $B^{d-1}(0,4t)$ says that near $p=0$ the boundary of $D$ is star-shaped with respect to the interior point $ate_d$, in the sense of almost every outer normal.
+
+\begin{definition}\label{def:DC}
+Assume (H) with $x=0$, in coordinates in which $\Omega\cap B=\{y\in B:y_d>f(y')\}$, and let $\Sigma_0=\{(y',f(y')):|y'|\le R/(2\sqrt{1+L^2})\}$. A \emph{stratification} is a list of compact sets $\Sigma_0\supset\Sigma_1\supset\dots\supset\Sigma_m$, $m\ge0$; we put $\Sigma_{m+1}=\varnothing$ and, for $0\le j\le m$ and $q\in\Sigma_j\setminus\Sigma_{j+1}$, $s_j(q)=\min\{\dist(q,\Sigma_{j+1}),R\}$. We say that $\Omega$ is \emph{stratified uniformly Dini-conical in $B$} if there are a stratification, $c_2\in(0,1/34]$ and a nondecreasing function $\bar\eta\colon(0,c_2]\to[0,4/33]$ with $I_{\bar\eta}:=\int_0^{c_2}\bar\eta(u)\,du/u<\infty$ such that
+\begin{equation}\label{eq:DC}
+\eta_\Omega(q,t)\le\bar\eta\bigl(t/s_j(q)\bigr)\quad\text{for }0\le j\le m,\ q\in\Sigma_j\setminus\Sigma_{j+1}\text{ and }0<t\le c_2\,s_j(q).
+\end{equation}
+\end{definition}
+
+Note that $\Sigma_0\subset\partial\Omega\cap\overline{B(0,R/2)}$. For $m=0$, \eqref{eq:DC} is a uniform one-sided Dini condition, $\eta_\Omega(q,t)\le\bar\eta(t/R)$ for $q\in\Sigma_0$; for $m\ge1$, the points of $\Sigma_j\setminus\Sigma_{j+1}$ need the Dini condition only at scales below a fixed fraction of their distance to the next stratum $\Sigma_{j+1}$, as in \eqref{eq:DF}.
+
 \subsection{Results}\label{subsec:results}
 
 \begin{thmL}{A}\label{thm:A}
@@ -131,20 +162,67 @@ Let $d=3$, $\beta\in\R$, $\psi\in C^2(\R/2\pi\Z)$, and $T=\{y_3>g(y')\}$, where 
 
 The set $T$ is invariant under the spiral similarities $\Lambda_s(y)=s\,R_{\beta\log s}\,y$, $s>0$, where $R_\alpha$ is the rotation by the angle $\alpha$ about the $y_3$-axis. For $\beta\ne0$ and nonconstant $\psi$ it is not invariant under all dilations $y\mapsto sy$ (only under those for which $\beta\log s$ is a period of $\psi$), and Proposition~\ref{prop:vertex} is not available at its vertex. Proposition~\ref{prop:D} reduces (Q) for these domains to the behaviour of $N_h(0,\cdot)$ at the vertex, which we cannot control (Problem~\ref{prob:ML2}).
 
-\emph{Known ingredients.} Along the way we use, and prove with explicit constants or for completeness, the following known results: the monotonicity of $N_h(0,\cdot)$ at the vertex of an exact cone (Proposition~\ref{prop:vertex}; classical, see \cite[Lemma~2.2 and Appendix~B]{KL}); \cite[Lemma~4]{LMNN} at a single scale with the explicit constant $32$, namely $N_u(p,\rho)\le(1+32\tau_D(p,\rho))N_u(p,2\rho)$ whenever $\tau_D(p,\rho)<1/64$ (Proposition~\ref{prop:onescale}); its iteration (Corollary~\ref{cor:iter}); boundedness when the flatness of the boundary is uniformly Dini, which is equivalent to the $C^{1,\mathrm{Dini}}$ case of \cite{AE,KN} (Corollary~\ref{cor:dini} and Remark~\ref{rem:equiv}); explicit growth bounds for other rates of flatness (Corollary~\ref{cor:growth}), for instance $N_h(x_0,r)\le A(\rho_0/r)^{47\tau_0}$ when all flatness constants are at most $\tau_0<1/64$, which makes the exponent $a$ in the quotation explicit; and boundedness for polyhedral boundary portions (Theorem~\ref{thm:poly}), known in substance from \cite[Lemma~4.1]{CZ}.
+\emph{Perturbed cones.} The proof of Theorem~\ref{thm:A} uses the exact conical structure of $T$ at its spine. The following results replace it by an approximate one, measured by the one-sided Euler defect. Recall the function $\kappa(a)=\log\frac{2+a}{1-a}\big/\log\frac{4-a}{2+a}$ of Proposition~\ref{prop:onescale}; it is continuous and increasing on $[0,1)$, $\kappa(0)=1$, and $\kappa(a)\le1+3.99a$ for $0\le a\le4/33$.
+
+\begin{thmL}{E}\label{thm:E}
+Let $D\subset\R^d$ be a domain, $p\in\partial D$, $\rho>0$, and $u\in C(\overline D)$ harmonic in $D$, $u\not\equiv0$, with $u=0$ on $\partial D\cap B(p,17\rho)$. Suppose that in orthonormal coordinates with $p=0$, $D\cap B(0,17\rho)=\{y\in B(0,17\rho):y_d>F(y')\}$ for a Lipschitz function $F\colon B^{d-1}(0,17\rho)\to\R$ with $F(0)=0$; no bound on $\Lip F$ is assumed.
+\begin{enumerate}
+\item[(a)] If $\eta:=\rho^{-1}\esssup_{|w'|<4\rho}E_F(w')<1$, then $N_u(p,\rho)\le\kappa(\eta)N_u(p,2\rho)$.
+\item[(b)] Let $0\le\theta<1/3$ and $a_\theta=4\theta/(1+\theta)$. If $E_F(w')\le\theta|w'|$ for almost every $w'\in B^{d-1}(0,4\rho)$, then $N_u(p,\rho)\le\kappa(a_\theta)N_u(p,2\rho)$.
+\item[(c)] In particular, $N_u(p,\rho)\le(1+3.99\eta)N_u(p,2\rho)$ if $\eta\le4/33$, and $N_u(p,\rho)\le(1+15.96\theta)N_u(p,2\rho)$ if $\theta\le1/32$.
+\end{enumerate}
+\end{thmL}
+
+Theorem~\ref{thm:E} is known in substance (\S\ref{subsec:method}); we state it because its constants do not depend on $\Lip F$, which is what the next two theorems need.
+
+\begin{thmL}{F}\label{thm:F}
+Let $L\ge0$ and $\beta_0(L)=1/(68(1+L^2))$. Let $T=\{y_d>g(y')\}$, in some orthonormal coordinates, be a Lipschitz graph cone with $\Lip g\le L$, and let $\Theta\colon\R^d\to\R^d$ satisfy $\Theta(0)=0$ and $\Lip(\Theta-\mathrm{id})\le\beta\le\beta_0(L)$. Let $\rho>0$, let $D$ be a domain with $D\cap B(0,17\rho)=\Theta(T)\cap B(0,17\rho)$, and let $u\in C(\overline D)$ be harmonic in $D$, $u\not\equiv0$, with $u=0$ on $\partial D\cap B(0,17\rho)$. Then
+\[
+N_u(0,\rho)\le\bigl(1+c_F(1+L^2)\beta\bigr)N_u(0,2\rho),\qquad c_F=15.96\cdot\tfrac{8320}{3969}<33.46.
+\]
+\end{thmL}
+
+Such a map $\Theta$ is a bi-Lipschitz homeomorphism of $\R^d$ (Lemma~\ref{lem:graphrep}). Theorem~\ref{thm:F} answers Problem~\ref{prob:ML1} positively, with $C=34(1+L^2)$ and $\beta_0=\beta_0(L)$, for every family of Lipschitz graph cones whose Lipschitz constants are at most $L$: the constants depend only on $L$, not on the dimension, and no compactness of the family is needed. For $\beta=0$ it reduces to Proposition~\ref{prop:vertex} at the scales $\rho,2\rho$.
+
+For a domain $\Omega$, $p\in\partial\Omega$, $t>0$ and $L\ge0$, let $\beta^L_\Omega(p,t)\in[0,\infty]$ be the infimum of the numbers $\beta\ge0$ for which there are $T$ as in Theorem~\ref{thm:F} and a map $\Theta$ with $\Theta(0)=p$, $\Lip(\Theta-\mathrm{id})\le\beta$ and $\Omega\cap B(p,17t)=\Theta(T)\cap B(p,17t)$. A representation at the scale $t$ is one at every smaller scale, so $\beta^L_\Omega(p,\cdot)$ is nondecreasing.
+
+\begin{corL}{F.1}\label{cor:F1}
+Let $\Omega$ be a domain, $h\in C(\overline\Omega)$ harmonic in $\Omega$, $h\not\equiv0$, $p\in\partial\Omega$, $L\ge0$ and $\rho_0>0$, with $h=0$ on $\partial\Omega\cap B(p,17\rho_0)$ and $\beta(t):=\beta^L_\Omega(p,t)<\beta_0(L)$ for $0<t\le\rho_0$. If $0<r\le\rho_0/2$ and $k\ge1$ is the integer with $2^kr\in(\rho_0/2,\rho_0]$, then
+\[
+N_h(p,r)\le\exp\Bigl(49(1+L^2)\int_r^{\rho_0}\beta(t)\,\frac{dt}t\Bigr)N_h(p,2^kr).
+\]
+In particular $N_h(p,\cdot)$ is bounded on $(0,\rho_0]$ if $\int_0^{\rho_0}\beta(t)\,dt/t<\infty$. This holds if $h=0$ on $\partial\Omega\cap B(p,17\cdot2^{-j_*})$ and, for every integer $j\ge j_*$, $\Omega\cap B(p,17\cdot2^{-j})=\Theta_j(T_j)\cap B(p,17\cdot2^{-j})$ with $T_j$ as in Theorem~\ref{thm:F} and $\Theta_j(0)=p$, where $\sum_j\Lip(\Theta_j-\mathrm{id})<\infty$; then $N_h(p,\cdot)$ is bounded on $(0,2^{-j_*}]$.
+\end{corL}
+
+The cones $T_j$ may vary with $j$, and the maps $\Theta_j$ need not converge to a linear map, so $\Omega$ need not have a tangent cone at $p$. The last theorem gives uniformity over $p$ for stratified domains (Definition~\ref{def:DC}).
+
+\begin{thmL}{G}\label{thm:G}
+\begin{enumerate}
+\item[(a)] Assume (H) with $x=0$, and suppose that $\Omega$ is stratified uniformly Dini-conical in $B$. Then $\sup\{N_h(q,r):q\in\Sigma_0,\ 0<r<R/16\}<\infty$.
+\item[(b)] Assume (H). If every $p\in\partial\Omega\cap\overline{B(x,R/4)}$ has a radius $R_p\in(0,3R/4]$ such that $\Omega$ is stratified uniformly Dini-conical in $B(p,R_p)$, in the coordinates of (H) translated to $p$, then $S(h)<\infty$.
+\end{enumerate}
+\end{thmL}
+
+Theorem~\ref{thm:G} contains Theorem~\ref{thm:A} (Remark~\ref{rem:GA}). In Section~\ref{subsec:examples} we verify its hypothesis for three further classes, in each case with $\Omega\cap B=T\cap B$ and $B=B(0,R)$: twisting cones $T=\{y_3>|y'|\,\psi(\theta-\vartheta(|y'|))\}$ in $\R^3$ whose twist $\vartheta$ satisfies a Dini condition at $0$ (Corollary~\ref{cor:twist}); $C^{1,\mathrm{Dini}}$ perturbations $T=\{y_d>g(y')+\phi(y')\}$ of polyhedral cones $\{y_d>g(y')\}$, in every dimension and for every Lipschitz constant (Corollary~\ref{cor:polypert}); and cones in $\R^3$ over curvilinear polygons with $C^{1,\mathrm{Dini}}$ sides (Corollary~\ref{cor:curvi}). Under the qualifications stated in Remark~\ref{rem:scopeG}, these domains are covered neither by Theorem~\ref{thm:A} nor by Theorem~\ref{thm:poly}, and for nonconvex profiles not by the results for convex or quasiconvex domains.
+
+\emph{Known ingredients.} Along the way we use, and prove with explicit constants or for completeness, the following known results: the monotonicity of $N_h(0,\cdot)$ at the vertex of an exact cone (Proposition~\ref{prop:vertex}; classical, see \cite[Lemma~2.2 and Appendix~B]{KL}); \cite[Lemma~4]{LMNN} at a single scale with the explicit constant $32$, namely $N_u(p,\rho)\le(1+32\tau_D(p,\rho))N_u(p,2\rho)$ whenever $\tau_D(p,\rho)<1/64$ (Proposition~\ref{prop:onescale}); its iteration (Corollary~\ref{cor:iter}); boundedness when the flatness of the boundary is uniformly Dini, which is equivalent to the $C^{1,\mathrm{Dini}}$ case of \cite{AE,KN} (Corollary~\ref{cor:dini} and Remark~\ref{rem:equiv}); explicit growth bounds for other rates of flatness (Corollary~\ref{cor:growth}), for instance $N_h(x_0,r)\le A(\rho_0/r)^{47\tau_0}$ when all flatness constants are at most $\tau_0<1/64$, which makes the exponent $a$ in the quotation explicit; boundedness for polyhedral boundary portions (Theorem~\ref{thm:poly}), known in substance from \cite[Lemma~4.1]{CZ}; and the almost monotonicity criterion in terms of the one-sided Euler defect (Theorem~\ref{thm:E}) and its iteration (Corollary~\ref{cor:iterE}), known in substance from \cite{LMNN,ZZ}.
 
 \subsection{Method and relation to earlier work}\label{subsec:method}
 Theorem~\ref{thm:A} combines three ingredients. At points of the spine the doubling index is monotone (Proposition~\ref{prop:vertex}), because $T$ is an exact cone with respect to each of them. At a point $p$ off the spine and at scales $\rho\le c_1\dist(p,V_T)$ the boundary is almost flat, and Proposition~\ref{prop:onescale} gives $N_h(p,\rho)\le(1+32\tau)N_h(p,2\rho)$ with errors that are summable by \eqref{eq:DF}. Between these regimes there is a range of scales of bounded logarithmic length, which after rescaling by the distance to the spine becomes a fixed compact family of balls; there a soft compactness argument (Lemma~\ref{lem:compact}) bounds the doubling index in terms of the doubling index at the spine. The polyhedral case uses the same scheme, with an induction on the number of hyperplanes in place of Proposition~\ref{prop:onescale}. Theorem~\ref{thm:C} uses the standard conformal method: a Riemann map onto the epigraph of $f$, extended to the plane by reflection across the graph, is quasiconformal, hence quasisymmetric, and the odd reflection of $h$ composed with the Riemann map is harmonic across the real line.
 
+Theorem~\ref{thm:E} is proved like Proposition~\ref{prop:onescale}, with Lemma~\ref{lem:star} replaced by the observation that the epigraph of $F$ is star-shaped with respect to $a\rho e_d$ in a ball around this point as soon as $E_F<a\rho$ there (Remark~\ref{rem:eulergeom} and Lemma~\ref{lem:starE}); the gain $a\rho$ and the loss $E_F$ carry the same factor $(1+|\nabla F|^2)^{-1/2}$, so no bound on $\Lip F$ is needed. For Theorem~\ref{thm:F}, $E_g=0$ for the cone, and a computation (Lemma~\ref{lem:defect}) shows that $\Theta(T)$ is the epigraph of a function $F$ with $|E_F(Y')|\le2.1(1+L^2)\beta|Y'|$ almost everywhere, uniformly up to the vertex; Theorem~\ref{thm:E}(b) then applies. Theorem~\ref{thm:G} follows the scheme of Theorem~\ref{thm:A}, by downward induction over the strata: the iteration of Theorem~\ref{thm:E} at scales small compared with the distance to the next stratum, a compactness lemma that is uniform over all epigraphs of $L$-Lipschitz functions (Lemma~\ref{lem:compactLip}) at comparable scales, and the change of centre (Lemma~\ref{lem:shift}) at larger scales.
+
 \emph{Earlier work.} Proposition~\ref{prop:onescale} is \cite[Lemma~4]{LMNN} at one scale; its proof, which we follow while tracking the constant, applies an inequality of Kukavica and Nystr\"om \cite{KN} for star-shaped smooth domains \cite[Lemma~3]{LMNN} after smoothing the boundary. For $C^{1,\alpha}$ and $C^{1,\mathrm{Dini}}$ domains the boundedness is due to Adolfsson and Escauriaza \cite{AE} and Kukavica and Nystr\"om \cite{KN} (see the quotation); for convex domains the Almgren frequency is monotone at boundary points \cite{AEK} (see also \cite[\S1]{KL}). Zhu and Zhuge \cite{ZZ} extended the nodal set bound of \cite{LMNN} to quasiconvex Lipschitz domains, a class containing $C^1$ and convex domains. Cai and Zhuge \cite{CZ} proved the sharp nodal set bound for Lipschitz polytopes with any Lipschitz constant; a key step is a uniform bound for the doubling index \cite[Lemma~4.1]{CZ}, based on the monotonicity of the doubling index in star-shaped domains \cite[Lemma~2.3]{CZ}, and they remark \cite[\S1]{CZ} that their approach may also apply to piecewise smooth/convex domains, without pursuing this. The monotonicity at the vertex of an exact cone is classical (separation of variables); Kriventsov and Li \cite[Lemma~2.2]{KL} state it for Lipschitz graph cones, with a standard proof in \cite[Appendix~B]{KL}, and prove that at a boundary point whose tangent cone is a Lipschitz graph cone a doubling index defined with spherical averages has a limit, possibly infinite \cite[Theorem~1.3]{KL}. Felli and Ferrero \cite{FF} use an Almgren-type monotonicity approach for the asymptotics of solutions near a conical boundary point. These results concern a single point, while Theorem~\ref{thm:A} requires bounds that are uniform over the points off the spine approaching it; these come from the compactness step. For a recent survey of interior and boundary unique continuation see \cite{KZ2}.
 
-As far as we can tell, Theorem~\ref{thm:A}, Corollary~\ref{cor:B} for nonconvex non-polyhedral cones, and Proposition~\ref{prop:D} are new; all three are elementary combinations of known tools. Corollary~\ref{cor:dini} adds only the explicit factor $e^{47I}$ to the known $C^{1,\mathrm{Dini}}$ case, and in Corollary~\ref{cor:growth} only the explicit constants are new. Theorem~\ref{thm:C} is a folklore-level consequence of the conformal invariance of the Laplacian; we have not found it stated in this form, and its method is standard: Kenig and Zhao \cite[\S3]{KZ} map planar domains with $C^{1,\mathrm{Dini}}$ boundary conformally onto the half-plane and reflect (see \cite[Theorem~1.6]{KZ}), and Vita \cite{Vi} develops the conformal method for boundary unique continuation in planar domains.
+Theorem~\ref{thm:E} is known in substance. The case of small slope is \cite[Lemma~4]{LMNN}. Zhu and Zhuge prove the monotonicity of the frequency, a three-ball inequality and the almost monotonicity of the doubling index \cite[Proposition~3.1, (3.6), Lemmas~3.3 and~3.4]{ZZ}, and their proofs use the quasiconvexity of the domain at the base point only through the inequality \cite[(3.16)]{ZZ}, which in our notation is an upper bound for the one-sided Euler defect (Remark~\ref{rem:eulergeom}); the two-sided bound $|F-x'\cdot\nabla F|\le C_0|x'|^{1+\delta}$ appears in \cite[(7)]{FF}. The iteration of Theorem~\ref{thm:E} (Corollary~\ref{cor:iterE}) is likewise known in substance \cite[Remark~3.6]{ZZ}. Theorem~\ref{thm:G} with a single stratum ($m=0$) is known in substance from \cite[Remark~3.6]{ZZ}, which treats Dini-quasiconvex domains; for $m\ge1$ it is new as far as we can tell, but modest, since Cai and Zhuge anticipated extensions of this kind \cite[\S1]{CZ}.
+
+As far as we can tell, Theorem~\ref{thm:A}, Corollary~\ref{cor:B} for nonconvex non-polyhedral cones, Proposition~\ref{prop:D}, Theorem~\ref{thm:F} with Corollary~\ref{cor:F1}, and Theorem~\ref{thm:G} for $m\ge1$ with Corollaries~\ref{cor:twist}--\ref{cor:curvi} are new; all of them are elementary combinations of known tools. Corollary~\ref{cor:dini} adds only the explicit factor $e^{47I}$ to the known $C^{1,\mathrm{Dini}}$ case, and in Corollary~\ref{cor:growth} only the explicit constants are new. Theorem~\ref{thm:C} is a folklore-level consequence of the conformal invariance of the Laplacian; we have not found it stated in this form, and its method is standard: Kenig and Zhao \cite[\S3]{KZ} map planar domains with $C^{1,\mathrm{Dini}}$ boundary conformally onto the half-plane and reflect (see \cite[Theorem~1.6]{KZ}), and Vita \cite{Vi} develops the conformal method for boundary unique continuation in planar domains.
 
 \subsection{Scope}\label{subsec:scope}
-We do not answer (Q) for general Lipschitz domains in dimension $d\ge3$, nor for $C^1$ domains, nor for Lipschitz domains with small constant; we have no counterexample. All bounds for $S(h)$ obtained here are qualitative: they depend on $h$ through doubling indices at scales comparable to $R$ and through compactness constants that are not explicit. We do not address the existence of a bound $S(h)\le\Phi_{d,L}(\sup\{N_h(x_0,r):x_0\in\partial\Omega\cap\frac14B,\ R/64\le r<R/16\})$ with $\Phi_{d,L}$ independent of $\Omega$ and $h$, not even for $d=2$ (Problem~\ref{prob:quant}). Section~\ref{sec:open} states open problems and the constraints that our results impose on a counterexample.
+We do not answer (Q) for general Lipschitz domains in dimension $d\ge3$, nor for $C^1$ domains, nor for Lipschitz domains with small constant; we have no counterexample. All bounds for $S(h)$ obtained here are qualitative: they depend on $h$ through doubling indices at scales comparable to $R$ and through compactness constants that are not explicit. We do not address the existence of a bound $S(h)\le\Phi_{d,L}(\sup\{N_h(x_0,r):x_0\in\partial\Omega\cap\frac14B,\ R/64\le r<R/16\})$ with $\Phi_{d,L}$ independent of $\Omega$ and $h$, not even for $d=2$ (Problem~\ref{prob:quant}). Theorem~\ref{thm:G} needs the one-sided Euler defect to be Dini small at every boundary point, at all scales small compared with the distance to the next stratum. Theorem~\ref{thm:E} loses a factor $1+O(\eta)$ at each scale, so for $C^1$ boundaries, whose Euler defect is small but in general not Dini small, it gives only growth bounds, as Corollary~\ref{cor:growth} does. Section~\ref{sec:open} states open problems and the constraints that our results impose on a counterexample.
 
 \subsection{Organization}\label{subsec:org}
-Section~\ref{sec:prelim} collects preliminaries, including the compactness lemma. Section~\ref{sec:vertex} proves the monotonicity at the vertex of an exact cone, and Section~\ref{sec:onescale} the one-scale lemma and its consequences. Theorem~\ref{thm:A} and Corollary~\ref{cor:B} are proved in Section~\ref{sec:cones}, the polyhedral case in Section~\ref{sec:poly}, Theorem~\ref{thm:C} in Section~\ref{sec:plane}, and Proposition~\ref{prop:D} in Section~\ref{sec:spiral}. Section~\ref{sec:open} discusses the open problem.
+Section~\ref{sec:prelim} collects preliminaries, including the compactness lemma. Section~\ref{sec:vertex} proves the monotonicity at the vertex of an exact cone, and Section~\ref{sec:onescale} the one-scale lemma and its consequences. Theorem~\ref{thm:A} and Corollary~\ref{cor:B} are proved in Section~\ref{sec:cones}, the polyhedral case in Section~\ref{sec:poly}, Theorem~\ref{thm:C} in Section~\ref{sec:plane}, and Proposition~\ref{prop:D} in Section~\ref{sec:spiral}. Section~\ref{sec:perturbed} proves Theorems~\ref{thm:E}, \ref{thm:F} and~\ref{thm:G} and Corollary~\ref{cor:F1}, and gives the examples for Theorem~\ref{thm:G}. Section~\ref{sec:open} discusses the open problems.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -505,25 +583,272 @@ For $q=0$ this is the hypothesis. Let $q\ne0$, $s=|q|\le1$. If $2s\le r$, Lemma~
 If $S(h)<\infty$, then $N_h(0,r)\le S(h)$ for $r<R/16$. Conversely, if the upper limit of $N_h(0,r)$ as $r\to0$ is finite, then $M_0:=\sup_{0<t\le R/8}N_h(0,t)<\infty$ by Lemma~\ref{lem:cont}. We verify the hypothesis of Lemma~\ref{lem:local}. For $p=0$, let $\lambda=R/64$ and $G=h\circ\Lambda_\lambda$ on $\overline T\cap B(0,32)$, which is mapped by $\Lambda_\lambda$ onto $\overline\Omega\cap B(0,R/2)$. Then $N_G(0,t)=N_h(0,\lambda t)\le M_0$ for $t\le8$, and Proposition~\ref{prop:spiralunit} gives $N_h(x_0,r)\le\Phi(M_0)$ for $x_0\in\partial\Omega\cap\overline{B(0,\lambda)}$ and $r\le\lambda/4$. For $p\in K\setminus\{0\}$, let $s_p=|p|$ and $\rho_0=c_1s_p/4$; for $x_0\in\partial\Omega\cap B(p,s_p/2)$ and $t\le\rho_0$, Lemma~\ref{lem:spiral}(c) gives $\tau_\Omega(x_0,t)\le2Ct/s_p$, and, exactly as in part (ii) of the proof of Theorem~\ref{thm:A}, $N_h(x_0,r)\le e^{47I}A_p$ for $r\le\rho_0/2$. Lemma~\ref{lem:local} completes the proof.
 \end{proof}
 
-\section{The remaining problem}\label{sec:open}
+\section{Perturbed cones and stratified domains}\label{sec:perturbed}
+
+In this section we prove Theorems~\ref{thm:E}, \ref{thm:F}, \ref{thm:G} and Corollary~\ref{cor:F1}, and give examples for Theorem~\ref{thm:G}. We use $E_F$ and $\eta_D(p,t)$ from Definition~\ref{def:eta}, and $\kappa$ from Proposition~\ref{prop:onescale}.
+
+\subsection{The one-sided Euler defect}
+
+\begin{lemma}\label{lem:euler}
+Let $s>0$.
+\begin{enumerate}
+\item[(a)] If $F_1,F_2$ are Lipschitz on $B^{d-1}(0,s)$, then $E_{F_1+F_2}=E_{F_1}+E_{F_2}$ almost everywhere. If $\ell$ is Lipschitz on $B^{d-1}(0,s)$ and $\ell(\lambda w')=\lambda\ell(w')$ for $|w'|<s$ and $0<\lambda\le1$, then $E_\ell=0$ almost everywhere.
+\item[(b)] If $r$ is $\lambda$-Lipschitz on $B^{d-1}(0,s)$ and $r(0)=0$, then $|E_r(w')|\le2\lambda|w'|$ for almost every $w'\in B^{d-1}(0,s)$.
+\item[(c)] If $F\in C^1(B^{d-1}(0,s))$, $F(0)=0$, and $|\nabla F(y')-\nabla F(z')|\le\omega(|y'-z'|)$ for $y',z'\in B^{d-1}(0,s)$, where $\omega$ is nondecreasing, then $|E_F(w')|\le|w'|\,\omega(|w'|)$ for $w'\in B^{d-1}(0,s)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The first claim holds at the common points of differentiability. If $\ell$ is differentiable at $w'$, the derivative of $\lambda\mapsto\ell(\lambda w')$ at $\lambda=1$ is $w'\cdot\nabla\ell(w')$; computed from the left, where $\ell(\lambda w')=\lambda\ell(w')$, it is $\ell(w')$. (b) At points of differentiability, $|r(w')|\le\lambda|w'|$ and $|w'\cdot\nabla r(w')|\le\lambda|w'|$. (c) Since $F(w')=\int_0^1w'\cdot\nabla F(\tau w')\,d\tau$, we have $E_F(w')=\int_0^1w'\cdot(\nabla F(\tau w')-\nabla F(w'))\,d\tau$, and the integrand is at most $|w'|\,\omega((1-\tau)|w'|)\le|w'|\,\omega(|w'|)$ in absolute value.
+\end{proof}
+
+\begin{remark}\label{rem:eulergeom}
+Let $F$ be differentiable at $Y'$, $Y=(Y',F(Y'))$, and let $\nu=(\nabla F(Y'),-1)/\sqrt{1+|\nabla F(Y')|^2}$ be the outer unit normal of $\{y_d>F(y')\}$ at $Y$. Then, for $c\in\R$,
+\[
+(Y-ce_d)\cdot\nu=\frac{c-E_F(Y')}{\sqrt{1+|\nabla F(Y')|^2}}.
+\]
+Thus $E_F<c$ almost everywhere if and only if $(Y-ce_d)\cdot\nu>0$ at almost every boundary point, which is the star-shapedness with respect to $ce_d$ used in Rellich-type identities. In this notation, the inequality $(x_0-0)\cdot n\ge-t\,\omega(t)$ of \cite[(3.16)]{ZZ}, where $0$ is the base point, $x_0=Y$ is a boundary point, $n=\nu$ and $t\le|Y|$, reads $E_F(Y')\le\sqrt{1+|\nabla F(Y')|^2}\,t\,\omega(t)$.
+\end{remark}
+
+\begin{lemma}\label{lem:starE}
+Let $\sigma,c>0$ and $G\in C^1(B^{d-1}(0,\sigma))$ with $E_G(w')<c$ for all $w'\in B^{d-1}(0,\sigma)$. Then $U=\{y\in B(ce_d,\sigma):y_d>G(y')\}$ contains $ce_d$ and is star-shaped with respect to $ce_d$.
+\end{lemma}
+
+\begin{proof}
+$G(0)=E_G(0)<c$, so $ce_d\in U$. Let $y\in U$; then $|y'|\le|y-ce_d|<\sigma$. The function $\chi(t)=(G(ty')-c)/t$ is $C^1$ on $(0,1]$, with $\chi'(t)=t^{-2}(c-E_G(ty'))>0$, so $\chi(t)\le\chi(1)<y_d-c$, that is, $G(ty')<c+t(y_d-c)$ for $0<t\le1$. Hence the points $ce_d+t(y-ce_d)$, $0<t\le1$, lie above the graph of $G$, and they lie in $B(ce_d,\sigma)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:E}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}]
+Use the coordinates of the statement, so $p=0$, and write $\Lambda=\Lip F$ and $\mathcal E(s)=\esssup_{|w'|<s}E_F(w')$ for $0<s\le17\rho$. We first prove:
+
+\emph{Claim.} If $a\in(0,1)$, $s\in((4-a)\rho,17\rho]$ and $\mathcal E(s)<a\rho$, then $N_u(0,\rho)\le\kappa(a)N_u(0,2\rho)$.
+
+Let $x_1=a\rho e_d$, which lies in $D$, and fix $\sigma$ with $(4-a)\rho<\sigma<\min\{s,4\rho\}$; then $B(x_1,\sigma)\subset B(0,5\rho)$.
+
+\emph{Smoothing.} Let $\phi_\eps$ be a standard mollifier on $\R^{d-1}$ supported in $B^{d-1}(0,\eps)$, and let $\eps_n\downarrow0$ with $\eps_n<\min\{\rho,s-\sigma\}$ and $2\Lambda\eps_n<a\rho-\mathcal E(s)$. Put $F_n=F*\phi_{\eps_n}+\Lambda\eps_n$ on $B^{d-1}(0,16\rho)$. Then $F_n$ is smooth and $\Lambda$-Lipschitz, $F\le F_n\le F+2\Lambda\eps_n$, and $\nabla F_n=(\nabla F)*\phi_{\eps_n}$. Writing $w'=(w'-z')+z'$ under the integral,
+\[
+E_{F_n}(w')=\int\phi_{\eps_n}(z')\bigl(E_F(w'-z')-z'\cdot\nabla F(w'-z')\bigr)\,dz'+\Lambda\eps_n\le\esssup_{B^{d-1}(w',\eps_n)}E_F+2\Lambda\eps_n,
+\]
+so $E_{F_n}(w')<a\rho$ for $|w'|<\sigma$, because $\sigma+\eps_n<s$. Let $U_n=\{y\in B(0,16\rho):y_d>F_n(y')\}$ and $\Gamma_n=\{y\in B(0,16\rho):y_d=F_n(y')\}$. Then $\partial U_n\cap B(0,16\rho)=\Gamma_n$ and, since $F_n\ge F$, $U_n\subset D$ and $\Gamma_n\subset\overline D$.
+
+\emph{Star-shapedness and the component.} By Lemma~\ref{lem:starE} with $G=F_n$ and $c=a\rho$, the set $U_n\cap B(x_1,\sigma)$ contains $x_1$ and is star-shaped with respect to $x_1$. Let $U_n^*$ be the component of $U_n$ containing $x_1$. Then $U_n^*\cap B(x_1,r)=U_n\cap B(x_1,r)$ for $0<r\le\sigma$, and $\partial U_n^*\subset\partial U_n$. Let $z\in\partial U_n^*$ with $|z|<16\rho$, so that $z\in\Gamma_n$, and let $\delta>0$ be so small that the cylinder $V=\{y:|y'-z'|<\delta,\ |y_d-z_d|<2(\Lambda+1)\delta\}$ lies in $B(0,16\rho)$. For $|w'-z'|<\delta$ we have $|F_n(w')-z_d|<\Lambda\delta$, so $V\cap U_n=\{y\in V:y_d>F_n(y')\}$ is connected; it meets $U_n^*$, hence is contained in it. Thus near each point of $\partial U_n^*\cap B(0,16\rho)$ the set $U_n^*$ coincides with the epigraph of the smooth function $F_n$.
+
+\emph{Approximation.} For $y\in\Gamma_n$ the point $\hat y=(y',F(y'))$ satisfies $|y-\hat y|\le2\Lambda\eps_n$, so for large $n$ it lies in $\partial D\cap B(0,33\rho/2)$, where $u=0$. By uniform continuity of $u$ on $\overline D\cap\overline{B(0,33\rho/2)}$, $\delta_n:=\sup_{\Gamma_n}|u|\to0$. The bounded domain $U_n^*$ satisfies an exterior sphere condition at every boundary point: at the points of $\partial B(0,16\rho)$, and at the other boundary points, which lie on $\Gamma_n$, because $U_n^*$ lies above the smooth graph of $F_n$. By \cite[Theorem~2.14 and (2.34)]{GT} there is $u_n\in C(\overline{U_n^*})$, harmonic in $U_n^*$, with $u_n=\sgn(u)(|u|-\delta_n)_+$ on $\partial U_n^*\subset\overline D$; these boundary values vanish on $\partial U_n^*\cap B(0,16\rho)\subset\Gamma_n$. By the maximum principle $|u-u_n|\le\delta_n$ and $|u_n|\le M_0:=\max_{\overline D\cap\overline{B(0,17\rho)}}|u|$ on $\overline{U_n^*}$. Let $\tilde H_n(r)=\int_{B(x_1,r)\cap U_n^*}u_n^2$. For $0<r\le\sigma$, since $U_n^*\cap B(x_1,r)=U_n\cap B(x_1,r)$ and $(D\setminus U_n)\cap B(x_1,r)\subset\{y:F(y')<y_d\le F_n(y')\}$,
+\[
+|\tilde H_n(r)-H_u(x_1,r)|\le2M_0\delta_n|B(0,r)|+2\Lambda\eps_nM_0^2|B^{d-1}(0,16\rho)|\to0.
+\]
+
+\emph{Application of Lemma~\ref{lem:KN}.} Let $z_n=(0,F_n(0))\in\Gamma_n$. Since $0\le F_n(0)=E_{F_n}(0)<a\rho$, the segment from $z_n$ to $x_1$ lies in $U_n\cap B(x_1,\sigma)$ except for $z_n$, so $z_n\in\partial U_n^*$. The ball $B_1=B(z_n,8\rho)$ satisfies $B(x_1,\sigma)\subset B_1\subset B(0,16\rho)$, because $|x_1-z_n|<a\rho$ and $|z_n|<\rho$; hence $\partial U_n^*\cap B_1$ is smooth. The set $U_n^*\cap B(x_1,\sigma)=U_n\cap B(x_1,\sigma)$ is star-shaped with respect to $x_1$, and $u_n$ vanishes on $\partial U_n^*\cap B_1$. For large $n$, $u_n\not\equiv0$, because $\tilde H_n(r_1)\to H_u(x_1,r_1)>0$ (Lemma~\ref{lem:cont}). Lemma~\ref{lem:KN} in $U_n^*$ with $r_1=(1-a)\rho<r_2=(2+a)\rho<r_3=(4-a)\rho<\sigma$ gives $\log(\tilde H_n(r_2)/\tilde H_n(r_1))\le\kappa(a)\log(\tilde H_n(r_3)/\tilde H_n(r_2))$; letting $n\to\infty$,
+\[
+\log\frac{H_u(x_1,r_2)}{H_u(x_1,r_1)}\le\kappa(a)\log\frac{H_u(x_1,r_3)}{H_u(x_1,r_2)}.
+\]
+Since $B(x_1,r_1)\subset B(0,\rho)$, $B(0,2\rho)\subset B(x_1,r_2)$ and $B(x_1,r_3)\subset B(0,4\rho)$, this gives $N_u(0,\rho)\le\kappa(a)N_u(0,2\rho)$, which proves the claim.
+
+\emph{Conclusion.} (a) For $a\in(\eta,1)$ the claim applies with $s=4\rho$; let $a\downarrow\eta$ and use the continuity of $\kappa$. (b) Let $a\in(a_\theta,1)$; this interval is nonempty since $\theta<1/3$. Then $(4-a)\theta<a$, so we can choose $s$ with $(4-a)\rho<s<4\rho$ and $\theta s<a\rho$. Then $\mathcal E(s)\le\theta s<a\rho$, and the claim gives $N_u(0,\rho)\le\kappa(a)N_u(0,2\rho)$; let $a\downarrow a_\theta$. (c) $\kappa(a)\le1+3.99a$ for $0\le a\le4/33$, by the last step of the proof of Proposition~\ref{prop:onescale}. If $\theta\le1/32$, then $a_\theta\le4/33$ and $3.99a_\theta\le15.96\theta$.
+\end{proof}
+
+\begin{remark}\label{rem:etaframe}
+Let $D,u,p,\rho$ be as in Theorem~\ref{thm:E}, but without fixing coordinates. If $\eta_D(p,\rho)<1$, then $N_u(p,\rho)\le\kappa(\eta_D(p,\rho))N_u(p,2\rho)$. Indeed, for $\eta'\in(\eta_D(p,\rho),1)$ there are admissible coordinates in which $\eta<\eta'$, Theorem~\ref{thm:E}(a) gives $N_u(p,\rho)\le\kappa(\eta)N_u(p,2\rho)\le\kappa(\eta')N_u(p,2\rho)$ since $\kappa$ is increasing, and we let $\eta'\downarrow\eta_D(p,\rho)$.
+\end{remark}
+
+\begin{corollary}[iteration]\label{cor:iterE}
+Let $D$ be a domain, $u\in C(\overline D)$ harmonic in $D$, $u\not\equiv0$, $p\in\partial D$ and $\rho_0>0$, with $u=0$ on $\partial D\cap B(p,17\rho_0)$. Let $\bar\eta\colon(0,\rho_0]\to[0,4/33]$ be nondecreasing with $\eta_D(p,t)\le\bar\eta(t)$ for $0<t\le\rho_0$. If $0<r\le\rho_0/2$ and $k\ge1$ is the integer with $2^kr\in(\rho_0/2,\rho_0]$, then
+\[
+N_u(p,r)\le\exp\Bigl(5.76\int_r^{\rho_0}\bar\eta(t)\,\frac{dt}t\Bigr)N_u(p,2^kr).
+\]
+\end{corollary}
+
+\begin{proof}
+For $0\le j<k$, Remark~\ref{rem:etaframe} at $\rho=2^jr$, the monotonicity of $\kappa$ and Theorem~\ref{thm:E}(c) give $N_u(p,2^jr)\le(1+3.99\bar\eta(2^jr))N_u(p,2^{j+1}r)$. Hence $N_u(p,r)\le\exp(3.99\sum_{j<k}\bar\eta(2^jr))N_u(p,2^kr)$. Since $\bar\eta$ is nondecreasing, $\bar\eta(2^jr)\log2\le\int_{2^jr}^{2^{j+1}r}\bar\eta(t)\,dt/t$; moreover $2^kr\le\rho_0$ and $3.99/\log2<5.76$.
+\end{proof}
+
+Corollary~\ref{cor:iterE} is known in substance: it is the pointwise form of \cite[Lemmas~3.3 and~3.4]{ZZ} and \cite[Remark~3.6]{ZZ}, with multiplicative constants. We use it in the proof of Theorem~\ref{thm:G}.
+
+\subsection{Perturbed cones: proof of Theorem~\ref{thm:F}}
+
+\begin{lemma}[graph representation]\label{lem:graphrep}
+Let $g\colon\R^{d-1}\to\R$ be $L$-Lipschitz and positively homogeneous of degree one, $T=\{y_d>g(y')\}$, $G(y')=(y',g(y'))$, and $\Theta=\mathrm{id}+\phi$ with $\phi(0)=0$ and $\Lip\phi\le\beta$. Put $\beta_1=\beta\sqrt{1+L^2}$ and $\Lambda=(L+\beta_1)/(1-\beta_1)$, and assume $\beta_1<1$ and $\beta(1+\Lambda)<1$. Write $\phi\circ G=(a,b)$ with $a\colon\R^{d-1}\to\R^{d-1}$ and $b\colon\R^{d-1}\to\R$, and let $A(y')=y'+a(y')$ and $B(y')=g(y')+b(y')$. Then $\Theta$ is a bi-Lipschitz homeomorphism of $\R^d$; $A$ is a homeomorphism of $\R^{d-1}$ with $A(0)=0$ and $|A(y')-A(z')|\ge(1-\beta_1)|y'-z'|$; and $\Theta(T)=\{Y_d>F(Y')\}$, where $F=B\circ A^{-1}$ satisfies $F(0)=0$ and $\Lip F\le\Lambda$.
+\end{lemma}
+
+\begin{proof}
+Since $|\Theta(Y)-\Theta(Z)|\ge(1-\beta)|Y-Z|$, $\Theta$ is injective and proper; by invariance of domain its image is open and closed, so $\Theta$ is a homeomorphism of $\R^d$ with Lipschitz inverse. Since $\Lip G\le\sqrt{1+L^2}$, the maps $a$ and $b$ are $\beta_1$-Lipschitz and vanish at $0$. Hence $|A(y')-A(z')|\ge(1-\beta_1)|y'-z'|$, and as before $A$ is a homeomorphism of $\R^{d-1}$ with $\Lip A^{-1}\le1/(1-\beta_1)$. Since $B$ is $(L+\beta_1)$-Lipschitz, $F=B\circ A^{-1}$ is $\Lambda$-Lipschitz, and $F(0)=0$. As $\Theta(G(y'))=(A(y'),B(y'))=(A(y'),F(A(y')))$, $\Theta$ maps $\partial T$, the graph of $g$, onto the graph of $F$. Hence $\Theta(T)$ is a connected component of the complement of the graph of $F$, that is, one of the sets $\{\pm(Y_d-F(Y'))>0\}$. For $t>0$ we have $te_d\in T$ and $|\phi(te_d)|\le\beta t$, so $\Theta(te_d)_d\ge(1-\beta)t$ and $F(\Theta(te_d)')\le\Lambda\beta t$; thus $\Theta(te_d)_d-F(\Theta(te_d)')\ge(1-\beta(1+\Lambda))t>0$, and $\Theta(T)=\{Y_d>F(Y')\}$.
+\end{proof}
+
+\begin{lemma}[Euler defect of a perturbed cone]\label{lem:defect}
+In the setting of Lemma~\ref{lem:graphrep}, $|E_F(Y')|\le C\beta|Y'|$ for almost every $Y'\in\R^{d-1}$, where $C=2\sqrt{1+L^2}\sqrt{1+\Lambda^2}/(1-\beta_1)$. If $\beta_1\le1/64$, then $C\le\frac{8320}{3969}(1+L^2)<2.1(1+L^2)$.
+\end{lemma}
+
+\begin{proof}
+By Rademacher's theorem $g$ and $\phi\circ G$ are differentiable outside a null set $\mathcal N$, and $A(\mathcal N)$ is null since $A$ is Lipschitz. Let $Y'\notin A(\mathcal N)$ be a point of differentiability of $F$, and $y'=A^{-1}(Y')$. Differentiating $F\circ A=B$ at $y'$ gives $\nabla F(Y')^{\mathsf T}DA(y')=\nabla B(y')^{\mathsf T}$, and Euler's identity gives $g(y')=\nabla g(y')\cdot y'$. Let $w(y')=\phi(G(y'))-D(\phi\circ G)(y')\,y'=(a(y')-Da(y')y',\ b(y')-\nabla b(y')\cdot y')$. Since $A(y')=DA(y')y'+(a(y')-Da(y')y')$,
+\begin{align*}
+E_F(Y')&=B(y')-A(y')\cdot\nabla F(Y')=g(y')+b(y')-\nabla B(y')\cdot y'-\nabla F(Y')\cdot(a(y')-Da(y')y')\\
+&=(-\nabla F(Y'),1)\cdot w(y').
+\end{align*}
+Now $|w(y')|\le\beta|G(y')|+\beta_1|y'|\le2\beta_1|y'|$, $|(-\nabla F(Y'),1)|\le\sqrt{1+\Lambda^2}$ and $|y'|\le|Y'|/(1-\beta_1)$, which gives the first claim. If $\beta_1\le1/64$, then $\Lambda\le(64L+1)/63$ and
+\[
+63^2(1+\Lambda^2)\le3970+128L+4096L^2\le65^2(1+L^2),
+\]
+because $129L^2-128L+255>0$; hence $C\le2\cdot\frac{65}{63}(1+L^2)\cdot\frac{64}{63}=\frac{8320}{3969}(1+L^2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:F}]
+Replacing $\Theta$, $D$, $u$ by $Q^{-1}\Theta Q$, $Q^{-1}D$, $u\circ Q$ for an orthogonal map $Q$, we may assume that $T=\{y_d>g(y')\}$ in the standard coordinates. Let $\beta_1$ and $\Lambda$ be as in Lemma~\ref{lem:graphrep}. Then $\beta_1\le\beta\sqrt{1+L^2}\le1/68<1/64$, and $\beta(1+\Lambda)\le\beta\cdot\frac{64(1+L)}{63}\le\frac{64(1+L)}{63\cdot68(1+L^2)}<0.02$. By Lemma~\ref{lem:graphrep}, $D\cap B(0,17\rho)=\{y\in B(0,17\rho):y_d>F(y')\}$ with $F$ Lipschitz and $F(0)=0$, and by Lemma~\ref{lem:defect}, $E_F(Y')\le\theta|Y'|$ almost everywhere, where $\theta=\frac{8320}{3969}(1+L^2)\beta\le\frac{8320}{3969\cdot68}<\frac1{32}$. Theorem~\ref{thm:E}(c) gives $N_u(0,\rho)\le(1+15.96\theta)N_u(0,2\rho)$, which is the claim.
+\end{proof}
+
+\begin{remark}\label{rem:Fremarks}
+(i) If $\Theta$ is linear, then $\phi\circ G$ is positively homogeneous, $w=0$ and $E_F=0$ almost everywhere: $\Theta(T)$ is again a Lipschitz graph cone, and Theorem~\ref{thm:E}(b) with $\theta=0$ gives $N_u(0,\rho)\le N_u(0,2\rho)$, in accordance with Proposition~\ref{prop:vertex}. (ii) The numerical constants of this section are checked by the script \texttt{code/constants\_check\_v2.py}; no proof depends on it.
+\end{remark}
+
+\subsection{Proof of Corollary~\ref{cor:F1}}
+
+\begin{proof}[Proof of Corollary~\ref{cor:F1}]
+Let $0\le j<k$ and $t=2^jr\le\rho_0/2$. For $\beta'\in(\beta(t),\beta_0(L))$ there are $T$ and $\Theta$ with $\Theta(0)=p$, $\Lip(\Theta-\mathrm{id})\le\beta'$ and $\Omega\cap B(p,17t)=\Theta(T)\cap B(p,17t)$. Theorem~\ref{thm:F}, applied to $\Theta-p$, $\Omega-p$ and $h(p+\cdot)$, gives $N_h(p,t)\le(1+c_F(1+L^2)\beta')N_h(p,2t)$; letting $\beta'\downarrow\beta(t)$, the same holds with $\beta(t)$. Multiplying over $j$,
+\[
+N_h(p,r)\le\exp\Bigl(c_F(1+L^2)\sum_{j<k}\beta(2^jr)\Bigr)N_h(p,2^kr),
+\]
+and since $\beta$ is nondecreasing, $\beta(2^jr)\log2\le\int_{2^jr}^{2^{j+1}r}\beta(t)\,dt/t$. As $2^kr\le\rho_0$ and $c_F/\log2<48.3<49$, the main inequality follows. If $\int_0^{\rho_0}\beta\,dt/t<\infty$, it bounds $N_h(p,r)$ for $r\le\rho_0/2$ in terms of $\max_{[\rho_0/2,\rho_0]}N_h(p,\cdot)$, which is finite by Lemma~\ref{lem:cont}.
+
+For the last statement let $\beta_j=\Lip(\Theta_j-\mathrm{id})$. Since $\sum_j\beta_j<\infty$, there is $j_0\ge j_*$ with $\beta_j<\beta_0(L)$ for $j\ge j_0$. For $j\ge j_0$ and $2^{-j-1}<t\le2^{-j}$, restricting the representation in $B(p,17\cdot2^{-j})$ to $B(p,17t)$ gives $\beta(t)\le\beta_j$. Hence, with $\rho_0=2^{-j_0}$, $\beta<\beta_0(L)$ on $(0,\rho_0]$ and $\int_0^{\rho_0}\beta(t)\,dt/t\le\log2\sum_{j\ge j_0}\beta_j<\infty$. So $N_h(p,\cdot)$ is bounded on $(0,2^{-j_0}]$, and on $[2^{-j_0},2^{-j_*}]$ by Lemma~\ref{lem:cont}.
+\end{proof}
+
+\subsection{Compactness over Lipschitz epigraphs}
+
+\begin{lemma}\label{lem:compactLip}
+Let $L\ge0$, $I=\lceil\log_2(10L+46)\rceil$, $A\ge0$ and $c\in(0,8]$. There is $\Psi=\Psi_{d,L}(A,c)<\infty$ with the following property. Let $D\subset\R^d$ be open, $\lambda>0$ and $z\in\partial D$, and suppose that in orthonormal coordinates with $z=0$, $D\cap B(0,2^I\lambda)=\{y\in B(0,2^I\lambda):y_d>f(y')\}$ for an $L$-Lipschitz function $f$ with $f(0)=0$. Let $v$ be continuous on $\overline D\cap B(0,2^I\lambda)$, harmonic in $D\cap B(0,2^I\lambda)$, with $v=0$ on $\partial D\cap B(0,2^I\lambda)$, $H_v(0,\lambda)>0$ and $N_v(0,2^i\lambda)\le A$ for $0\le i\le I-2$, all computed in $D\cap B(0,2^I\lambda)$. Then $H_v(q,r)>0$ and $N_v(q,r)\le\Psi$ for all $q\in\overline D\cap\overline{B(0,4\lambda)}$ and $r\in[c\lambda,8\lambda]$.
+\end{lemma}
+
+\begin{proof}
+By scaling we may assume $\lambda=1$. Note that $2^I\ge10L+46$, and let $\rho_1=2^{I-1}-2\ge5L+21$; then $B(q,2r)\subset B(0,20)\subset B(0,\rho_1)$ for $q,r$ as in the statement. Normalize $H_v(0,1)=1$; then $H_v(0,2^{I-1})\le e^{(I-1)A}$, and Lemma~\ref{lem:subh} with $U=B(0,2^I)$, applied on the balls $B(y,2)\subset B(0,2^{I-1})$, $|y|<\rho_1$, gives $|v|\le c_A:=(e^{(I-1)A}/|B(0,1)|)^{1/2}$ on $D\cap B(0,\rho_1)$. Let $W=\{y:|y'|<5,\ f(y')<y_d<5L+6\}$. It is connected, contains $D\cap B(0,1)$, and lies in $D\cap B(0,5L+11)$, since $f\le5L$ on $B^{d-1}(0,5)$ and $25+(5L+6)^2\le(5L+11)^2$. If $q\in\overline D\cap\overline{B(0,4)}$ and $r>0$, then $B(q,r)\cap W\ne\varnothing$, since it contains the points $q+\eps e_d$ for small $\eps>0$. As $v$ is real analytic in $W$ and $H_v(0,1)>0$, $v$ vanishes identically on no nonempty open subset of $W$, so $H_v(q,r)>0$.
+
+Suppose that $(D_n,f_n,v_n,q_n,r_n)$ satisfy the hypotheses, normalized as above, with $N_{v_n}(q_n,r_n)\to\infty$. Passing to a subsequence, $f_n\to f_\infty$ locally uniformly on $B^{d-1}(0,2^I)$ (Arzel\`a--Ascoli), where $f_\infty$ is $L$-Lipschitz with $f_\infty(0)=0$, and $(q_n,r_n)\to(q,r)$ with $r\in[c,8]$ and $q\in\overline{B(0,4)}$, $q_d\ge f_\infty(q')$. Let $D_\infty=\{y\in B(0,\rho_1):y_d>f_\infty(y')\}$. Each compact subset of $D_\infty$ lies in $D_n$ for large $n$; by interior estimates, the bound $|v_n|\le c_A$ and a diagonal argument, a further subsequence converges locally uniformly in $D_\infty$ to a harmonic function $v_\infty$ with $|v_\infty|\le c_A$. Almost every point of $B(0,20)$ lies either in $D_\infty$, where $\mathbf 1_{D_n}v_n^2\to v_\infty^2$, or below the graph of $f_\infty$, where $\mathbf 1_{D_n}=0$ for large $n$. By dominated convergence, $H_{v_\infty}(0,1)=1$ and $H_{v_n}(q_n,\sigma r_n)\to H_{v_\infty}(q,\sigma r)$ for $\sigma\in\{1,2\}$, computed in $D_\infty$. The argument of the first paragraph, with $W_\infty=\{y:|y'|<5,\ f_\infty(y')<y_d<5L+6\}\subset D_\infty$, gives $H_{v_\infty}(q,r)>0$. Hence $N_{v_n}(q_n,r_n)\to N_{v_\infty}(q,r)<\infty$, a contradiction.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:G}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:G}]
+(a) Use the notation of Definition~\ref{def:DC}. Let $I=\lceil\log_2(10L+46)\rceil$ and $\Lambda_\eta=\exp(5.76I_{\bar\eta})$. Put $r_{m+1}=R/16$, and for $0\le j\le m$ let $r_j=r_{j+1}/2$, $\sigma_j=16r_{j+1}/2^I$ and $\tau_j=c_2\sigma_j/2$; since $2^I\ge46$, $\tau_j<\sigma_j<r_j$. We prove by downward induction on $j=m+1,m,\dots,0$ that
+\[
+M_j:=\sup\{N_h(q,r):q\in\Sigma_j,\ 0<r\le r_j\}<\infty.
+\]
+For $j=m+1$ this is trivial ($\Sigma_{m+1}=\varnothing$, $M_{m+1}:=0$). Let $0\le j\le m$ and assume $M_{j+1}<\infty$. Points of $\Sigma_{j+1}$ are covered by the induction hypothesis, since $r_j<r_{j+1}$. Let $q\in\Sigma_j\setminus\Sigma_{j+1}$ and $s=s_j(q)$.
+
+\emph{Small scales.} We have $|q|\le R/2$ and $17c_2s\le R/2$, so $h=0$ on $\partial\Omega\cap B(q,17c_2s)$. By \eqref{eq:DC}, Corollary~\ref{cor:iterE} applies at $q$ with $\rho_0=c_2s$ and the nondecreasing function $t\mapsto\bar\eta(t/s)$, and $\int_r^{c_2s}\bar\eta(t/s)\,dt/t\le I_{\bar\eta}$. Hence
+\begin{equation}\label{eq:smallscales}
+N_h(q,r)\le\Lambda_\eta\sup\{N_h(q,t):c_2s/2\le t\le c_2s\}\qquad(0<r\le c_2s).
+\end{equation}
+
+\emph{Case 1: $s\ge\sigma_j$.} Let $A_j=\max\{N_h(q',t):q'\in\Sigma_j,\ \tau_j\le t\le R/16\}$, which is finite by Lemma~\ref{lem:cont}, since $\Sigma_j$ is compact. As $c_2s/2\ge\tau_j$ and $c_2s\le R/34$, \eqref{eq:smallscales} gives $N_h(q,r)\le\Lambda_\eta A_j$ for $r\le c_2s$, and $N_h(q,r)\le A_j$ for $c_2s<r\le r_j$.
+
+\emph{Case 2: $s<\sigma_j$.} Then $\Sigma_{j+1}\ne\varnothing$, $s=\dist(q,\Sigma_{j+1})$, and there is $q_1\in\Sigma_{j+1}$ with $|q-q_1|=s$. Let $\lambda=s/4$. Since $2^I\lambda<4r_{j+1}\le R/4$ and $|q_1|\le R/2$, we have $B(q_1,2^I\lambda)\subset B$, and in the coordinates of (H) translated to $q_1$, $\Omega\cap B(q_1,2^I\lambda)$ is the epigraph of the $L$-Lipschitz function $f(q_1'+\cdot)-f(q_1')$. Moreover $2^i\lambda\le2^{I-2}\lambda<r_{j+1}$ for $i\le I-2$, so $N_h(q_1,2^i\lambda)\le M_{j+1}$. Lemma~\ref{lem:compactLip} with $c=2c_2$ gives $N_h(q,t)\le\Psi_j:=\Psi_{d,L}(M_{j+1},2c_2)$ for $c_2s/2\le t\le2s$, because $|q-q_1|=4\lambda$. By \eqref{eq:smallscales}, $N_h(q,r)\le\Lambda_\eta\Psi_j$ for $r\le c_2s$. For $2s<r\le r_j$, Lemma~\ref{lem:shift} with $y_1=q$, $y_2=q_1$ gives $N_h(q,r)\le N_h(q_1,r/2)+N_h(q_1,r)+N_h(q_1,2r)\le3M_{j+1}$, since $2r\le r_{j+1}$.
+
+Hence $M_j\le\max\{M_{j+1},\Lambda_\eta A_j,\Lambda_\eta\Psi_j,3M_{j+1}\}<\infty$. For $j=0$ we get $M_0<\infty$, and the bound for $r_0<r<R/16$ follows from Lemma~\ref{lem:cont} on the compact set $\Sigma_0\times[r_0,R/16]$.
+
+(b) Let $p\in\partial\Omega\cap\overline{B(x,R/4)}$. Since $B(p,R_p)\subset B$, (H) holds with $B(p,R_p)$ in place of $B$, and (a) bounds $N_h(q,r)$ for $q$ in the set $\Sigma_0$ belonging to $B(p,R_p)$ and $0<r<R_p/16$. This set contains $\partial\Omega\cap B(p,\delta_p)$, $\delta_p=R_p/(2\sqrt{1+L^2})$. Lemma~\ref{lem:local} with $\delta_p$ and $r_p=R_p/16$ gives $S(h)<\infty$.
+\end{proof}
+
+\subsection{Examples}\label{subsec:examples}
+
+In the proofs of Remark~\ref{rem:GA} and Corollaries~\ref{cor:twist}--\ref{cor:curvi}, (H) holds with $x=0$ in the standard coordinates, $\Omega\cap B=\{y\in B:y_d>f(y')\}$, and we verify the hypothesis of Theorem~\ref{thm:G}(b). For $p=(p',f(p'))\in\partial\Omega\cap\overline{B(0,R/4)}$ and $R_p\in(0,3R/4]$ we write $f_p(w')=f(p'+w')-f(p')$ and $\rho_p=R_p/(2\sqrt{1+L^2})$, so that $\Sigma_0=\{p+(w',f_p(w')):|w'|\le\rho_p\}$ in Definition~\ref{def:DC} for $B(p,R_p)$; all strata are subsets of $\Sigma_0$ of the form $\{p+(w',f_p(w')):w'\in P,\ |w'|\le\rho_p\}$. Every $q\in\Sigma_0$ satisfies $|q-p|\le R_p/2$, so for $0<t\le R_p/34$ we have $B(q,17t)\subset B(p,R_p)\subset B$, and the coordinates of (H) translated to $q$ are admissible for $\eta_\Omega(q,t)$, with $F=f_q$. We use the following elementary fact.
+
+\begin{lemma}\label{lem:nearest}
+Let $f_p$ be $L$-Lipschitz on $\overline{B^{d-1}(0,\rho)}$, let $P\subset\R^{d-1}$ be a nonempty finite union of closed convex cones with vertex $0$, and $\Sigma=\{(w',f_p(w')):w'\in P,\ |w'|\le\rho\}$. If $|w'|\le\rho$, then $\dist((w',f_p(w')),\Sigma)\le\sqrt{1+L^2}\,\dist(w',P)$.
+\end{lemma}
+
+\begin{proof}
+A nearest point of $P$ to $w'$ is the nearest point $z'$ of one of the cones $C$; then $(w'-z')\cdot z'=0$, so $|z'|\le|w'|\le\rho$ and $(z',f_p(z'))\in\Sigma$, at distance at most $\sqrt{1+L^2}|w'-z'|$ from $(w',f_p(w'))$.
+\end{proof}
+
+\begin{remL}{G.1}\label{rem:GA}
+Theorem~\ref{thm:G} contains Theorem~\ref{thm:A}. Let $T=\{y_d>g(y')\}$, $c_1$ and $\bar\omega$ be as in Definition~\ref{def:DF}, $\Omega\cap B=T\cap B$, and $f=g$. If $q\in\partial T$, $0<t\le c_1\dist(q,V_T)$ and $B(q,17t)\subset B$, then $\eta_\Omega(q,t)\le8\tau_T(q,t)\le8\bar\omega(t/\dist(q,V_T))$: for $\tau\in(\tau_T(q,t),1)$ there are coordinates with $q=0$ in which $T\cap B(0,17t)$ is the epigraph of a $\tau$-Lipschitz $F$ with $F(0)=0$, and $E_F(w')\le2\tau|w'|\le8\tau t$ on $B^{d-1}(0,4t)$ by Lemma~\ref{lem:euler}(b). Let $\bar\eta(u)=8\bar\omega(\sqrt{1+L^2}u)$ and choose $c_2\le\min\{1/34,c_1/\sqrt{1+L^2}\}$ so small that $\bar\eta\le4/33$ on $(0,c_2]$. If $p\notin V_T$, let $R_p=\min\{\dist(p,V_T)/2,3R/4\}$ and $m=0$; for $q\in\Sigma_0$ we have $\dist(q,V_T)\ge\frac34\dist(p,V_T)\ge R_p=s_0(q)$, so $\eta_\Omega(q,t)\le\bar\eta(t/s_0(q))$ for $t\le c_2s_0(q)$. If $p\in V_T$, let $R_p=3R/4$ and $\Sigma_1=\Sigma_0\cap V_T$, which is of the above form with $P=\{v':v\in V_T\}$, a linear subspace, because $f_p=g$. For $q\in\Sigma_1$, $f_q=g$, so $\eta_\Omega(q,t)=0$. For $q\in\Sigma_0\setminus\Sigma_1$, Lemma~\ref{lem:nearest} gives $s_0(q)\le\sqrt{1+L^2}\dist(q',P)\le\sqrt{1+L^2}\dist(q,V_T)$, so for $t\le c_2s_0(q)$ we have $t\le c_1\dist(q,V_T)$ and $\eta_\Omega(q,t)\le8\bar\omega(t/\dist(q,V_T))\le\bar\eta(t/s_0(q))$.
+\end{remL}
+
+\begin{corL}{G.2}[twisting cones]\label{cor:twist}
+Let $d=3$ and $\psi\in C^2(\R/2\pi\Z)$. Let $\vartheta\in C^2((0,R))$ satisfy $r|\vartheta'(r)|\le K_1$ and $r^2|\vartheta''(r)|\le K_2$ for $0<r<R$, and $\int_0^R\mu(s)\,ds/s<\infty$, where $\mu(s)=\sup_{0<r<s}r|\vartheta'(r)|$. Let $f(0)=0$ and $f(y')=|y'|\,\psi(\theta-\vartheta(|y'|))$ for $y'=|y'|(\cos\theta,\sin\theta)$, $0<|y'|<R$. If $\Omega\subset\R^3$ is a domain with $\Omega\cap B=\{y\in B:y_3>f(y')\}$, $B=B(0,R)$, and $h\in C(\overline\Omega)$ is harmonic in $\Omega$, $h\not\equiv0$, with $h=0$ on $\partial\Omega\cap B$, then $S(h)<\infty$.
+\end{corL}
+
+\begin{proof}
+In polar coordinates, with $\psi$ and its derivatives evaluated at $\theta-\vartheta(r)$, $f_r=\psi-r\vartheta'\psi'$, $f_\theta=r\psi'$, $f_{rr}=-2\vartheta'\psi'-r\vartheta''\psi'+r\vartheta'^2\psi''$, $f_{r\theta}=\psi'-r\vartheta'\psi''$ and $f_{\theta\theta}=r\psi''$. Hence $f$ is Lipschitz, so (H) holds, and $|\nabla^2f(y')|\le C_2/|y'|$ for $0<|y'|<R$, with $C_2$ depending on $\|\psi\|_{C^2}$, $K_1$, $K_2$. At the vertex, $E_f(y')=f-rf_r=r^2\vartheta'(r)\psi'(\theta-\vartheta(r))$, so $|E_f(w')|\le\|\psi'\|_\infty|w'|\mu(4t)$ for $|w'|<4t$, and $\eta_\Omega(0,t)\le4\|\psi'\|_\infty\mu(4t)$ when $17t\le R$. If $q\in\partial\Omega$, $0<|q'|<R/2$, $t\le|q'|/8$ and $B(q,17t)\subset B$, then $\nabla f$ has modulus of continuity $\delta\mapsto2C_2\delta/|q'|$ on $B^2(q',4t)\subset\{|y'|\ge|q'|/2\}$, and Lemma~\ref{lem:euler}(c) gives $\eta_\Omega(q,t)\le32C_2t/|q'|\le32C_2\sqrt{1+L^2}\,t/|q|$. Let $\bar\eta(u)=\max\{4\|\psi'\|_\infty\mu(4Ru),32C_2\sqrt{1+L^2}u\}$, which is nondecreasing and Dini, and choose $c_2\le\min\{1/34,1/(8\sqrt{1+L^2})\}$ with $\bar\eta\le4/33$ on $(0,c_2]$. For $p=0$ let $R_p=3R/4$ and $\Sigma_1=\{0\}$: then $\eta_\Omega(0,t)\le\bar\eta(t/R_p)$, and for $q\in\Sigma_0\setminus\{0\}$, $s_0(q)=|q|$ and $t\le c_2|q|$ implies $t\le|q'|/8$, so $\eta_\Omega(q,t)\le\bar\eta(t/s_0(q))$. For $p\ne0$ let $R_p=|p|/2$ and $m=0$: for $q\in\Sigma_0$ we have $|q|\ge\frac34|p|\ge R_p=s_0(q)$, and $t\le c_2R_p$ implies $t\le|q'|/8$, so $\eta_\Omega(q,t)\le32C_2\sqrt{1+L^2}\,t/R_p\le\bar\eta(t/s_0(q))$.
+\end{proof}
+
+A \emph{complete polyhedral fan} in $\R^{d-1}$ is a finite set $\cF$ of polyhedral convex cones $\{x:Mx\le0\}$ ($M$ a real matrix) such that every face of a cone of $\cF$ is in $\cF$, the intersection of two cones of $\cF$ is a face of each, and $\bigcup\cF=\R^{d-1}$. Each $x$ lies in the relative interior of exactly one cone $\sigma_x\in\cF$. For $\sigma\in\cF$ let $L_\sigma=\bigcup\{\tau\in\cF:\dim\tau<\dim\sigma\}$, and for $0\le j\le d$ let $P_j=\bigcup\{\tau\in\cF:\dim\tau\le d-1-j\}$.
+
+\begin{lemma}\label{lem:fan}
+There is $c_\cF\in(0,1]$ such that $\dist(x,\tau)\ge c_\cF\dist(x,L_{\sigma_x})$ for all $x\in\R^{d-1}$ and $\tau\in\cF$ with $x\notin\tau$.
+\end{lemma}
+
+\begin{proof}
+Let $\sigma=\sigma_x$. Then $\tau\cap\sigma$ is a face of $\sigma$; it is proper since $x\notin\tau$, so $\tau\cap\sigma\subset L_\sigma$. Write $\tau=\{M_1y\le0\}$ and $\sigma=\{M_2y\le0\}$. By Hoffman's bound \cite{Ho} for the system $M_1y\le0$, $M_2y\le0$, there is $C$ with $\dist(y,\tau\cap\sigma)\le C(|(M_1y)_+|+|(M_2y)_+|)$ for all $y$; and $|(M_iy)_+|\le\|M_i\|\dist(y,\{M_iz\le0\})$. With $y=x\in\sigma$ this gives $\dist(x,L_\sigma)\le\dist(x,\tau\cap\sigma)\le C\|M_1\|\dist(x,\tau)$. Take $c_\cF$ to be the minimum of $1$ and of the numbers $1/(C\|M_1\|)$ over the finitely many pairs $(\tau,\sigma)$.
+\end{proof}
+
+\begin{corL}{G.3}[$C^{1,\mathrm{Dini}}$ perturbations of polyhedral cones]\label{cor:polypert}
+Let $d\ge2$, let $g\colon\R^{d-1}\to\R$ be continuous and linear on each cone of a complete polyhedral fan $\cF$, and let $\phi\in C^1(B^{d-1}(0,R))$ with $\phi(0)=0$ and $|\nabla\phi(y')-\nabla\phi(z')|\le\omega(|y'-z'|)$, where $\omega$ is nondecreasing and $\int_0^{2R}\omega(u)\,du/u<\infty$. If $\Omega\subset\R^d$ is a domain with $\Omega\cap B=\{y\in B:y_d>g(y')+\phi(y')\}$, $B=B(0,R)$, and $h\in C(\overline\Omega)$ is harmonic in $\Omega$, $h\not\equiv0$, with $h=0$ on $\partial\Omega\cap B$, then $S(h)<\infty$.
+\end{corL}
+
+\begin{proof}
+Here $f=g+\phi$ is Lipschitz. Let $\bar\eta(u)=4\omega(4Ru)$ and choose $c_2\le\min\{1/34,c_\cF/(8\sqrt{1+L^2})\}$ with $\bar\eta\le4/33$ on $(0,c_2]$.
+
+\emph{Local structure.} Fix $p=(p',f(p'))\in\partial\Omega\cap\overline{B(0,R/4)}$ and let $r_p=c_\cF\dist(p',L_{\sigma_{p'}})\in(0,\infty]$. By Lemma~\ref{lem:fan}, every cone of $\cF$ that meets $B^{d-1}(p',r_p)$ contains $p'$. For $\tau=\{My\le0\}\in\cF$ with $p'\in\tau$ let $T_\tau=\{w':(Mw')_i\le0\text{ for all $i$ with }(Mp')_i=0\}$, a closed convex cone with vertex $0$. Then $(\tau-p')\cap B^{d-1}(0,r_p)=T_\tau\cap B^{d-1}(0,r_p)$: if $w'\in T_\tau$, $|w'|<r_p$ and $p'+w'\notin\tau$, then the segment from $p'$ to $p'+w'$ leaves $\tau$ through a face $\tau\cap\{(My)_i=0\}$ with $(Mp')_i<0$, a cone of $\cF$ that meets $B^{d-1}(p',r_p)$ but does not contain $p'$. Consequently $(P_j-p')\cap B^{d-1}(0,r_p)=P_j^p\cap B^{d-1}(0,r_p)$, where $P_j^p=\bigcup\{T_\tau:p'\in\tau\in\cF,\ \dim\tau\le d-1-j\}$, and $P_0^p=\R^{d-1}$.
+
+\emph{Stratification.} Let $R_p=\min\{3R/4,r_p\}$, $m=d-1$ and $\Sigma_j=\{p+(w',f_p(w')):w'\in P_j^p,\ |w'|\le\rho_p\}$. Let $q\in\Sigma_j\setminus\Sigma_{j+1}$ and $s=s_j(q)$. Then $q'\in P_j\setminus P_{j+1}$, so $\sigma:=\sigma_{q'}$ has dimension $d-1-j$ and $L_\sigma=P_{j+1}$. We claim that $4t\le c_\cF\dist(q',P_{j+1})$ for $t\le c_2s$. If $P_{j+1}^p=\varnothing$, then $s=R_p$ and $P_{j+1}\cap B^{d-1}(p',r_p)=\varnothing$, so $\dist(q',P_{j+1})\ge r_p-\rho_p\ge R_p/2$. Otherwise Lemma~\ref{lem:nearest} gives $s\le\sqrt{1+L^2}\dist(q'-p',P_{j+1}^p)$, and $\dist(q'-p',P_{j+1}^p)\le\dist(q',P_{j+1})$: a nearest point $y'$ of $P_{j+1}$ to $q'$ either satisfies $|y'-p'|<r_p$, so that $y'-p'\in P_{j+1}^p$, or $|q'-y'|\ge r_p-\rho_p\ge|q'-p'|$, and $0\in P_{j+1}^p$. In both cases the claim follows from the choice of $c_2$.
+
+\emph{Euler defect.} Let $t\le c_2s$. By Lemma~\ref{lem:fan} and the claim, every cone of $\cF$ meeting $B^{d-1}(q',4t)$ contains $q'$. Hence $g_q(w')=g(q'+w')-g(q')$ satisfies $g_q(\lambda w')=\lambda g_q(w')$ for $|w'|<4t$ and $0<\lambda\le1$, since $q'+w'$ and $q'$ lie in a common cone of $\cF$, on which $g$ is linear. By Lemma~\ref{lem:euler}(a) and~(c), $|E_{f_q}(w')|=|E_{\phi_q}(w')|\le|w'|\,\omega(|w'|)$ almost everywhere on $B^{d-1}(0,4t)$, where $\phi_q=\phi(q'+\cdot)-\phi(q')$. Thus $\eta_\Omega(q,t)\le4\omega(4t)\le\bar\eta(t/s)$, since $s\le R$.
+\end{proof}
+
+\begin{corL}{G.4}[cones over curvilinear polygons]\label{cor:curvi}
+Let $d=3$, $k\ge1$, $\theta_1<\dots<\theta_k<\theta_{k+1}=\theta_1+2\pi$, and let $\psi\colon\R\to\R$ be continuous and $2\pi$-periodic, such that on each interval $[\theta_i,\theta_{i+1}]$ it is $C^1$ (with one-sided derivatives at the endpoints) and $|\psi'(\alpha)-\psi'(\alpha')|\le\omega_0(|\alpha-\alpha'|)$, where $\omega_0$ is nondecreasing and $\int_0^{2\pi}\omega_0(u)\,du/u<\infty$. Let $g(y')=|y'|\,\psi(\theta)$ for $y'=|y'|(\cos\theta,\sin\theta)$, and $T=\{y_3>g(y')\}$. If $\Omega\subset\R^3$ is a domain with $\Omega\cap B=T\cap B$, $B=B(0,R)$, and $h\in C(\overline\Omega)$ is harmonic in $\Omega$, $h\not\equiv0$, with $h=0$ on $\partial\Omega\cap B$, then $S(h)<\infty$.
+\end{corL}
+
+\begin{proof}
+Let $P$ be the union of the rays $\{r(\cos\theta_i,\sin\theta_i):r\ge0\}$, the open sectors be the components of $\R^2\setminus P$, $\alpha_*=\min_i(\theta_{i+1}-\theta_i)$, $c_\Delta=\frac12\sin\min\{\pi/2,\alpha_*\}$ and $C_\psi=\pi(\|\psi\|_\infty+2\|\psi'\|_\infty)$. On each closed sector $\nabla g(y')=\psi(\theta)e_r(\theta)+\psi'(\theta)e_\theta(\theta)$ depends only on $\theta$, and two points with $|y'|,|z'|\ge\varrho/2$ and angular distance $\alpha\le\pi/2$ satisfy $|y'-z'|\ge\varrho\alpha/\pi$. Hence, on a closed sector and for such points, $|\nabla g(y')-\nabla g(z')|\le\omega_\varrho(|y'-z'|)$, where $\omega_\varrho(\delta)=C_\psi\delta/\varrho+\omega_0(\pi\delta/\varrho)$. Let $q=(q',g(q'))$ with $\varrho=|q'|\in(0,R)$ and $B(q,17t)\subset B$.
+
+\emph{Face estimate.} If $q'\notin P$ and $4t\le\dist(q',P)/2$, then $B^2(q',4t)$ lies in one open sector and in $\{|y'|\ge\varrho/2\}$, and Lemma~\ref{lem:euler}(c) gives $\eta_\Omega(q,t)\le4\omega_\varrho(4t)$.
+
+\emph{Edge estimate.} If $q'\in P$ and $4t\le c_\Delta\varrho$, then $B^2(q',4t)$ meets no other ray of $P$, and the line $\R q'$ divides it into two half-discs contained in the two closed sectors adjacent to $q'$. Let $\ell(w')=\nabla g_\pm(q')\cdot w'$ on the corresponding closed half-planes, where $\nabla g_\pm(q')$ are the one-sided gradients; $\ell$ is continuous, since both one-sided gradients have the component $\psi(\theta_i)$ along $q'/|q'|$, and positively homogeneous. The function $r=g_q-\ell$ vanishes at $0$, is continuous, and is $C^1$ on each closed half-disc with $|\nabla r|\le\omega_\varrho(4t)$; so it is $\omega_\varrho(4t)$-Lipschitz on $B^2(0,4t)$. Lemma~\ref{lem:euler}(a),(b) gives $|E_{g_q}|=|E_r|\le2\omega_\varrho(4t)|w'|$, so $\eta_\Omega(q,t)\le8\omega_\varrho(4t)$.
+
+\emph{Stratification.} Let
+\[
+\bar\eta(u)=8\bigl[4C_\psi\sqrt{1+L^2}\,u+\omega_0\bigl(4\pi\sqrt{1+L^2}\,u\bigr)\bigr],
+\]
+and choose $c_2\in(0,1/34]$ with $c_2\le c_\Delta/(4\sqrt{1+L^2})$, $c_2\le1/(8\sqrt{1+L^2})$ and $\bar\eta\le4/33$ on $(0,c_2]$. Note that $\omega_\varrho(4t)\le\bar\eta(t/s)/8$ whenever $\varrho\ge s/\sqrt{1+L^2}$. Let $p\in\partial\Omega\cap\overline{B(0,R/4)}$. (i) If $p=0$, let $R_p=3R/4$, $\Sigma_1=\{(w',g(w')):w'\in P,\ |w'|\le\rho_p\}$ and $\Sigma_2=\{0\}$. (ii) If $p'\in P\setminus\{0\}$, let $R_p=c_\Delta|p'|/2$ and $\Sigma_1=\{p+(w',g_p(w')):w'\in\R p',\ |w'|\le\rho_p\}$; then $\rho_p\le|p'|/4$, $B^2(p',\rho_p)$ meets only the ray through $p'$, and $p'+\R p'$ coincides with that ray in $B^2(p',\rho_p)$. (iii) If $p'\notin P$, let $R_p=\min\{3R/4,\dist(p',P)/2\}$ and $m=0$. In each case let $q\in\Sigma_j\setminus\Sigma_{j+1}$, $s=s_j(q)$ and $t\le c_2s$. The vertex $q=0$ in case (i) has $\eta_\Omega(0,t)=0$. If $q\ne0$ and $q'\in P$, then $s=|q|\le\sqrt{1+L^2}\varrho$ in case (i), and $s=R_p\le\frac34|p'|\le\varrho$ in case (ii); in both cases $4t\le c_\Delta\varrho$ and the edge estimate gives $\eta_\Omega(q,t)\le\bar\eta(t/s)$. If $q'\notin P$, then $s\le\sqrt{1+L^2}\dist(q',P)$, by Lemma~\ref{lem:nearest} in cases (i) and (ii), using in case (ii) that $\dist(q',P)=\dist(q',\R p')$ since the other rays are farther than $2c_\Delta|p'|-\rho_p$ from $q'$, and since $\dist(q',P)\ge\frac32R_p$ in case (iii). Hence $4t\le\dist(q',P)/2$, $\varrho\ge\dist(q',P)\ge s/\sqrt{1+L^2}$, and the face estimate gives $\eta_\Omega(q,t)\le\bar\eta(t/s)$.
+\end{proof}
+
+\begin{remark}[scope of the examples]\label{rem:scopeG}
+For $d=2$ all these domains are covered by Theorem~\ref{thm:C}, so let $d\ge3$. In Corollary~\ref{cor:polypert}, if $\phi$ is not linear on any ball centred at $0$, then $\Omega$ coincides near $0$ with no cone, since a $C^1$ function that is positively homogeneous of degree one near $0$ is linear there; and if $\phi$ is not affine on any nonempty open set, then $\partial\Omega\cap B$ is not contained in finitely many hyperplanes. In Corollary~\ref{cor:curvi}, if $\psi'$ jumps at some $\theta_i$ and $g$ is not linear on some sector, then $T$ is not a polyhedral cone, its spine is $\{0\}$, and $\tau_T(q,\rho)\not\to0$ as $\rho\to0$ for $q\ne0$ on the corresponding ray, so $T$ is not Dini-flat off its spine. In Corollary~\ref{cor:twist}, if $\psi$ is nonconstant and $\vartheta$ is not constant near $0$, then $\Omega$ coincides near $0$ with no cone. The results for convex domains \cite{AEK} and quasiconvex domains \cite{ZZ} apply only if, at each boundary point, the boundary lies above a hyperplane through that point up to $o(|y'|)$ \cite[Definition~1.1]{ZZ}; this fails at points of a reentrant edge, for instance for $g(y')=-|y_1|$ in Corollary~\ref{cor:polypert}, or at a reentrant corner in Corollary~\ref{cor:curvi}. For convex profiles these results may apply.
+\end{remark}
+
+\begin{remL}{G.5}[sketch]\label{rem:diffeo}
+We expect, but have not proved, that the conclusion of Corollaries~\ref{cor:polypert} and~\ref{cor:curvi} persists for images $\Phi(T)$ under $C^{1,\mathrm{Dini}}$ diffeomorphisms $\Phi$ with $\Phi(0)=0$. At $q=\Phi(\tilde q)$ one would write $\Omega$ near $q$ as $\Theta(AW)$, where $W$ is the tangent cone of $T$ at $\tilde q$, $A=D\Phi(\tilde q)$ and $\Theta(w)=\Phi(\tilde q+A^{-1}w)$ (extended to $\R^d$), and use Lemmas~\ref{lem:graphrep} and~\ref{lem:defect} with $\beta$ of the order of the modulus of $D\Phi$ at the relevant scale. We have not checked that the cones $AW$ are Lipschitz graph cones with uniform constants in a common frame, nor the correspondence of the strata.
+\end{remL}
+
+\section{Open problems}\label{sec:open}
 
 \begin{problem}\label{prob:Q}
 Let $d\ge3$. Is $S(h)<\infty$ under (H)? In particular, is this so when $\partial\Omega\cap B$ is the graph of a $C^1$ function, or when $L$ is small?
 \end{problem}
 
-The following statement has two special cases treated above.
+The following problem is answered by Theorem~\ref{thm:F}; we state it in its original form.
 
-\begin{problem}[conical almost monotonicity]\label{prob:ML1}
+\begin{problem}[conical almost monotonicity; answered by Theorem~\ref{thm:F}]\label{prob:ML1}
 Let $\mathcal T$ be a compact family of Lipschitz graph cones, for instance $\{y_d>g(y')\}$ with $g$ ranging over a compact set of positively homogeneous $L$-Lipschitz functions. Are there $C,\beta_0>0$ such that the following holds? If $T\in\mathcal T$, $\Theta$ is a homeomorphism of $\R^d$ with $\Theta(0)=0$ and $\Lip(\Theta-\mathrm{id})\le\beta\le\beta_0$, $D$ is a domain with $D\cap B(0,17\rho)=\Theta(T)\cap B(0,17\rho)$, and $u\in C(\overline D)$ is harmonic in $D$, $u\not\equiv0$, $u=0$ on $\partial D\cap B(0,17\rho)$, then $N_u(0,\rho)\le(1+C\beta)N_u(0,2\rho)$.
 \end{problem}
 
-For $\mathcal T$ consisting of a half-space this follows from Proposition~\ref{prop:onescale}, up to the value of $C$; for $\beta=0$ it is Proposition~\ref{prop:vertex}. A positive answer, iterated as in Corollary~\ref{cor:iter}, would bound $N_h(p,\cdot)$ at every boundary point $p$ at which $\Omega$ coincides, at the scales $2^{-k}$, with images of cones of $\mathcal T$ under maps $\Theta_k$ with $\sum_k\Lip(\Theta_k-\mathrm{id})<\infty$; turning such bounds into a bound for $S(h)$ would still require uniformity in $p$, as in Section~\ref{sec:cones}. The proof of Proposition~\ref{prop:onescale} may extend. If $\Theta(T)=\{y_d>F(y')\}$, then $\{y\in B(a\rho e_d,\sigma):y_d>F(y')\}$ is star-shaped with respect to $a\rho e_d$ as soon as $F(y')-y'\cdot\nabla F(y')<a\rho$ for almost every $y'$ with $|y'|<\sigma$; and since $y'\cdot\nabla g(y')=g(y')$ almost everywhere, $|F(y')-y'\cdot\nabla F(y')|\le C_L\beta|y'|$ almost everywhere when $\beta\sqrt{1+L^2}\le1/2$, where $L$ bounds the Lipschitz constants of the cones in $\mathcal T$ and $C_L$ depends only on $L$. We have not written out the details.
+For $\mathcal T$ consisting of a half-space this follows from Proposition~\ref{prop:onescale}, up to the value of $C$; for $\beta=0$ it is Proposition~\ref{prop:vertex}. Theorem~\ref{thm:F} gives a positive answer with $C=34(1+L^2)$ and $\beta_0=1/(68(1+L^2))$, where $L$ bounds the Lipschitz constants of the cones in $\mathcal T$; compactness of $\mathcal T$ is not needed, and the constants do not depend on $d$. Its iteration, Corollary~\ref{cor:F1}, bounds $N_h(p,\cdot)$ at every boundary point $p$ at which $\Omega$ coincides, at the scales $2^{-j}$, with images of such cones under maps $\Theta_j$ with $\sum_j\Lip(\Theta_j-\mathrm{id})<\infty$, and Theorem~\ref{thm:G} supplies uniformity in $p$ for stratified domains.
 
 \begin{problem}[self-similar vertices]\label{prob:ML2}
 In the setting of Proposition~\ref{prop:D} with $\beta\ne0$, or more generally for a Lipschitz graph domain $T$ with $\Lambda(T)=T$ for one similarity $\Lambda$ of ratio less than one fixing $0$, is $N_h(0,r)$ bounded for $0<r<R/16$?
 \end{problem}
 
 Formally, in the variables $t=\log|y|$, the polar angle, and the rotated azimuth $\theta-\beta t$, the log-spiral cone of Proposition~\ref{prop:D} becomes a half-cylinder with a fixed cross-section, and $|y|^2\Delta$ becomes $(\partial_t-\beta\partial_\theta)^2+(\partial_t-\beta\partial_\theta)+\Delta_{S^2}$, an operator with coefficients independent of $t$ and with the mixed (gyroscopic) term $-2\beta\partial_t\partial_\theta$. Separation of variables then leads to a quadratic eigenvalue problem on the cross-section instead of the Dirichlet spectrum used in Proposition~\ref{prop:vertex}. We have not turned this formal computation into a proof.
+
+\begin{remark}[polynomial growth at log-spiral vertices]\label{rem:spiralgrowth}
+In the setting of Proposition~\ref{prop:D}, $E_g(y')=\beta|y'|\,\psi'(\theta-\beta\log|y'|)$, so $E_g(y')\le b_\beta|y'|$ with $b_\beta=\max(\beta\psi')_+$. If $b_\beta\le1/32$, then Theorem~\ref{thm:E}(c) with $\theta=b_\beta$, applied in the coordinates of Proposition~\ref{prop:D} at every $\rho\le R/32$, gives $N_h(0,\rho)\le(1+15.96b_\beta)N_h(0,2\rho)$, and iterating from the scales in $(R/32,R/16]$,
+\[
+N_h(0,r)\le A\Bigl(\frac R{16r}\Bigr)^{\log_2(1+15.96b_\beta)}\quad(0<r\le R/16),\qquad A=\max_{R/32\le t\le R/16}N_h(0,t).
+\]
+This holds for every Lipschitz constant of $g$. Since $\psi'$ has mean zero, $b_\beta>0$ unless $\beta=0$ or $\psi$ is constant, so this does not answer Problem~\ref{prob:ML2}.
+\end{remark}
 
 \begin{problem}[quantitative version]\label{prob:quant}
 Is there a function $\Phi_{d,L}$ such that, under (H),
@@ -533,7 +858,7 @@ S(h)\le\Phi_{d,L}\Bigl(\sup\bigl\{N_h(x_0,r):x_0\in\partial\Omega\cap\tfrac14B,\
 We do not know the answer even for $d=2$.
 \end{problem}
 
-\emph{Constraints on a counterexample.} If $S(h)<\infty$, then $H_h(x_0,2^{-k}r_0)\ge e^{-kS(h)}H_h(x_0,r_0)$ for $x_0\in\partial\Omega\cap\frac14B$ and $r_0<R/16$; so a harmonic function vanishing on $\partial\Omega\cap B$ and to infinite order at a point $x_0\in\partial\Omega\cap\frac14B$, in the sense that $H_h(x_0,r)=O(r^m)$ as $r\to0$ for every $m$, would give a negative answer to (Q) (cf.\ the discussion of boundary uniqueness in \cite[\S2.1]{LMNN}). Conversely, if $S(h)=\infty$, then by Lemma~\ref{lem:local} there is a point $p\in\partial\Omega\cap\overline{B(x,R/4)}$ at which no local bound holds. By Theorem~\ref{thm:C}, $d\ge3$. The point $p$ has no neighbourhood in which $\partial\Omega$ is a $C^{1,\mathrm{Dini}}$ graph (Corollary~\ref{cor:dini}), is contained in finitely many hyperplanes (Theorem~\ref{thm:poly}), or coincides with $p+T_p$ for a Lipschitz graph cone $T_p$ that is Dini-flat off its spine (Theorem~\ref{thm:A}); nor a neighbourhood $B(p,\rho)$, $\rho\le R/2$, with $\Omega\cap B(p,\rho)$ convex, since then $\Omega\cap B(x_0,3\rho/4)$ is star-shaped with respect to each $x_0\in\partial\Omega\cap B(p,\rho/4)$ and $N_h(x_0,\cdot)$ is nondecreasing on $(0,3\rho/8)$ by \cite[Lemma~2.3]{CZ}, applied to the convex, hence Lipschitz, domain $\Omega\cap B(p,\rho)$. If $\Omega\cap B$ is a log-spiral cone as in Proposition~\ref{prop:D}, then $p$ is its vertex.
+\emph{Constraints on a counterexample.} If $S(h)<\infty$, then $H_h(x_0,2^{-k}r_0)\ge e^{-kS(h)}H_h(x_0,r_0)$ for $x_0\in\partial\Omega\cap\frac14B$ and $r_0<R/16$; so a harmonic function vanishing on $\partial\Omega\cap B$ and to infinite order at a point $x_0\in\partial\Omega\cap\frac14B$, in the sense that $H_h(x_0,r)=O(r^m)$ as $r\to0$ for every $m$, would give a negative answer to (Q) (cf.\ the discussion of boundary uniqueness in \cite[\S2.1]{LMNN}). Conversely, if $S(h)=\infty$, then by Lemma~\ref{lem:local} there is a point $p\in\partial\Omega\cap\overline{B(x,R/4)}$ at which no local bound holds. By Theorem~\ref{thm:C}, $d\ge3$. The point $p$ has no neighbourhood in which $\partial\Omega$ is a $C^{1,\mathrm{Dini}}$ graph (Corollary~\ref{cor:dini}), is contained in finitely many hyperplanes (Theorem~\ref{thm:poly}), or coincides with $p+T_p$ for a Lipschitz graph cone $T_p$ that is Dini-flat off its spine (Theorem~\ref{thm:A}); nor a ball $B(p,R_p)$, $R_p\le3R/4$, in which $\Omega$ is stratified uniformly Dini-conical (Theorem~\ref{thm:G}; this includes the configurations of Corollaries~\ref{cor:twist}--\ref{cor:curvi}); nor a neighbourhood $B(p,\rho)$, $\rho\le R/2$, with $\Omega\cap B(p,\rho)$ convex, since then $\Omega\cap B(x_0,3\rho/4)$ is star-shaped with respect to each $x_0\in\partial\Omega\cap B(p,\rho/4)$ and $N_h(x_0,\cdot)$ is nondecreasing on $(0,3\rho/8)$ by \cite[Lemma~2.3]{CZ}, applied to the convex, hence Lipschitz, domain $\Omega\cap B(p,\rho)$. If $\Omega\cap B$ is a log-spiral cone as in Proposition~\ref{prop:D}, then $p$ is its vertex.
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.
@@ -553,10 +878,13 @@ K.~Astala, T.~Iwaniec and G.~Martin, \emph{Elliptic Partial Differential Equatio
 Y.~Cai and J.~Zhuge, \emph{The sharp estimate of nodal sets for Dirichlet Laplace eigenfunctions in polytopes}, arXiv:2403.00279v1 (2024); numbers cited refer to this version.
 
 \bibitem[FF]{FF}
-V.~Felli and A.~Ferrero, \emph{Almgren-type monotonicity methods for the classification of behaviour at corners of solutions to semilinear elliptic equations}, Proc. Roy. Soc. Edinburgh Sect. A \textbf{143} (2013), no.~5, 957--1019, \href{https://doi.org/10.1017/S0308210511001314}{doi:10.1017/S0308210511001314}; arXiv:1107.4518v1.
+V.~Felli and A.~Ferrero, \emph{Almgren-type monotonicity methods for the classification of behaviour at corners of solutions to semilinear elliptic equations}, Proc. Roy. Soc. Edinburgh Sect. A \textbf{143} (2013), no.~5, 957--1019, \href{https://doi.org/10.1017/S0308210511001314}{doi:10.1017/S0308210511001314}; arXiv:1107.4518v1; numbers cited refer to this version.
 
 \bibitem[GT]{GT}
 D.~Gilbarg and N.~S.~Trudinger, \emph{Elliptic Partial Differential Equations of Second Order}, Classics in Mathematics, Springer, Berlin, 2001, \href{https://doi.org/10.1007/978-3-642-61798-0}{doi:10.1007/978-3-642-61798-0}.
+
+\bibitem[Ho]{Ho}
+A.~J.~Hoffman, \emph{On approximate solutions of systems of linear inequalities}, J. Research Nat. Bur. Standards \textbf{49} (1952), no.~4, 263--265, \href{https://doi.org/10.6028/jres.049.027}{doi:10.6028/jres.049.027}.
 
 \bibitem[KL]{KL}
 D.~Kriventsov and Z.~Li, \emph{Asymptotic expansions for harmonic functions at conical boundary points}, Rev. Mat. Iberoam. \textbf{41} (2025), no.~3, 837--866, \href{https://doi.org/10.4171/RMI/1513}{doi:10.4171/RMI/1513}; arXiv:2307.10517v1; numbers cited refer to this version.
@@ -580,7 +908,7 @@ Ch.~Pommerenke, \emph{Boundary Behaviour of Conformal Maps}, Grundlehren der mat
 S.~Vita, \emph{Boundary unique continuation in planar domains by conformal mapping}, Bull. Lond. Math. Soc. \textbf{58} (2026), no.~5, Paper No. e70356, \href{https://doi.org/10.1112/blms.70356}{doi:10.1112/blms.70356}; arXiv:2405.04388v4.
 
 \bibitem[ZZ]{ZZ}
-J.~Zhu and J.~Zhuge, \emph{Nodal sets of Dirichlet eigenfunctions in quasiconvex Lipschitz domains}, Adv. Math. \textbf{502} (2026), Paper No. 111150, \href{https://doi.org/10.1016/j.aim.2026.111150}{doi:10.1016/j.aim.2026.111150}; arXiv:2303.02046v1.
+J.~Zhu and J.~Zhuge, \emph{Nodal sets of Dirichlet eigenfunctions in quasiconvex Lipschitz domains}, Adv. Math. \textbf{502} (2026), Paper No. 111150, \href{https://doi.org/10.1016/j.aim.2026.111150}{doi:10.1016/j.aim.2026.111150}; arXiv:2303.02046v1; numbers cited refer to this version.
 
 \end{thebibliography}
 
