@@ -1152,6 +1152,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper v3 audits: 1 PASS WITH FIXES (6 + code: '≤' at κ = 0, κ range, 'may be unbounded', credits, §8.6 log_mellin 0.607, gap range;
   ship JSON inputs); 2 PASS WITH FIXES (5: κ < 0.010598, Remark 7.8 C(1+δ_N) → C(1), Remark 7.9 growth, gap range, ship JSON + paths).
   Revision 1 merged (09:05 PT; md5 660a188a… / 90f3fd73…; 25 pp.; three JSON inputs shipped); confirmations launched.
+  Confirmations: audit 1 PASS; audit 2 FAIL (one point: §1.6 credits must name the sets {j + κ log j}). Revision 2 (09:12 PT; md5 2295cd4f… /
+  ffcef49c…); confirmations of revision 2 launched.
 
 ## Twenty-fifth wave (launched 2026-12-09 07:01 PT; ~3 h time box, ≤ 2 cores at nice 10; all STILL OPEN)
 - bounded-onb-exponentials (N187, fourth pass): constructor D (bc-d03ae134…): the open two-cluster test case {0..n−1} ∪ {D..D+m−1}, D ≍ n

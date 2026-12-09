@@ -203,7 +203,64 @@ heuristics are labelled, and "We have not carried this out" is said. The only sc
 data are plausible.
 
 **Formalities.** The author line is exactly "Curated by Paata Ivanisvili" (`\NoCaseChange`), as are `pdfauthor` and the
-running heads. Creator and Producer are empty. The acknowledgment is exactly "This work was done with an AI assistant Bot and
-an AI assistant agents.", and it is the only place company names occur, in `main.tex` and in the new code directories. Build:
+running heads. Creator and Producer are empty. The acknowledgment is exactly "This work was done with Grok Bot and Cursor agents.", and it is the only place company names occur, in `main.tex` and in the new code directories. Build:
 three `pdflatex` passes in `/tmp/a2v3_build` with no warnings, no undefined references and no over- or underfull boxes.
 The result has 25 pages, and its text is identical (`pdftotext` diff) to the shipped `main.pdf`.
+
+## Confirmation round (version 3, revision 1)
+
+**Verdict: FAIL.** There is one required fix, C1 below: one phrase in the credits of §1.6. All other changes are
+correct. With C1 applied and nothing else changed, the paper passes.
+
+**Inputs.** Source commit feb9f588. `main.tex` has md5 660a188a35c4644ea7ba749ef1f70f49 and `main.pdf` (working tree) has
+md5 90f3fd73ded31c02b77b1a2d9be3afbd, as stated.
+
+**Nothing else changed.** `git diff 203415e0 feb9f588 -- paper/mps-inequality/main.tex` changes eight source lines, all
+of them text. They are the abstract (line 45), the credits in §1.6 (207), the proof of Lemma 7.1 (648), the text after
+Lemma 7.3 (674), Remarks 7.7, 7.8 and 7.9 (787, 791, 795) and §8.6 (921). No macro, label, equation or theorem statement
+changed.
+
+**My fixes are resolved.**
+- R1, R2 and R3: each new string occurs exactly once in `main.tex`, and each old string does not occur.
+- R4: §8.6 now reads "gaps of size between $1.47$ and $1.78$", inside the other auditor's longer sentence. This agrees
+  with `a2_dense_gaps.txt`.
+- R5: `cont_N128.json`, `out_free.json` and `fft_int.json` are in `code/large_search/` (md5 283f2822…, 0ba10c36…,
+  3a4f699b…). The edits in `dense_C.py` (line 63), `free_check.py` (line 32 and the docstring) and `export_free.py` (the
+  docstring) are exactly as specified. I made a `git archive` copy of feb9f588 under `/tmp/a2v3r1`, which contains only
+  committed files. There, `python3 free_check.py`, run in `code/large_search/`, rewrote `free_check.txt` byte-identical
+  to the committed file (empty `diff`, 15 s).
+
+**The other changes introduce no error, except the credits clause.**
+- Lemma 7.1 and the text after Lemma 7.3: "$\le\kappa\log2$" and "at most $\kappa\log2$" are correct. We have
+  $|\sigma_{q'}-\sigma_q|\le\kappa\log(x_{q'}/x_q)\le\kappa\log2$ because $x_{q'}<2^{j+1}\le2x_q$. The midpoint then
+  gives $|\tau_\gamma|\le\frac12\kappa\log2$, as the lemma states. All bounds are non-strict, so $\kappa=0$ is covered.
+- Abstract: "the drift may be unbounded" is accurate, since the hypothesis allows both bounded and unbounded drift.
+- §8.6 matches `log_mellin.txt`. The rows `N=  64 s=2 kappa=-1.00 minGap=1.913 rho_opt=0.32153 ratio_int=0.6597` and
+  `N= 256 s=2 kappa=-1.00 minGap=1.913 rho_opt=0.26892 ratio_int=0.6072` give 0.660 and 0.607. In `mellin_C.py` these
+  are the sets $\lambda_j=2j-\log(j+10)$, since $j_0=\max(1,10|\kappa|)=10$. Their gaps
+  $2-\log\frac{j+11}{j+10}$ lie in $[1.913,2)$, inside the stated $[1.91,2)$.
+- All other $1$-separated sets in `log_mellin.txt` have ratio at least $0.9452$. The smallest ratio in the other family
+  logs is $0.6700$, for a dilation in the Sturmian experiment of `fam_C.py`. So "no ratio below $0.67$ … except" and
+  "came from dilations and tapered dilations" both hold. `mellin_C.py` is shipped.
+- Credits in §1.6: see C1.
+
+**Rebuild.** I ran three `pdflatex` passes of the committed `main.tex` in `/tmp/a2v3r1_build`. There are no warnings, no
+undefined references and no over- or underfull boxes. The PDF has 25 pages, its Author is "Curated by Paata Ivanisvili",
+and Creator and Producer are empty. Its `pdftotext` output is identical to that of the shipped `main.pdf`. The author line
+and the acknowledgment are unchanged from 203415e0. The quotation of the acknowledgment in the Formalities paragraph of the first
+round had been garbled in transcription; it now reproduces `main.tex` exactly.
+
+**Required fix C1 (§1.6, Credits; line 207).** The new clause says that the easy cases of Remark 1.3 "do not apply to the
+sets of Remark~\ref{rem:class}".
+- The sets of Remark 7.8 are $\{n_j+\kappa\log j\}$ for arbitrary integers $n_1<n_2<\cdots$.
+- For $n_j=2j$ the set is $2$-separated, so the second easy case (Nazarov's theorem) applies to it with the
+  $N$-independent constant $C(2)>0$.
+- Remark 7.8 itself shows that Nazarov's theorem fails to give such a constant only when $n_{j+1}-n_j=1$ for large $j$.
+  It shows that the other easy cases fail for $n_j=j$.
+
+Restrict the clause to those sets:
+- Old (occurs once): `which do not apply to the sets of Remark~\ref{rem:class}.`
+- New: `which do not apply to the sets $\{j+\kappa\log j:1\le j\le N\}$ of Remark~\ref{rem:class}.`
+
+With this change, three passes in `/tmp/a2v3r1_fix` are clean (no warnings, no bad boxes), and the PDF still has 25
+pages.

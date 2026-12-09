@@ -159,3 +159,8 @@ Merged `AUDIT_paper_1_v3.md` (F1–F6, C1–C2) and `AUDIT_paper_2_v3.md` (R1–
 - Code (R5; covers C1, C2): shipped `code/large_search/cont_N128.json`, `out_free.json`, `fft_int.json` (from the target folders, md5 283f2822…, 0ba10c36…, 3a4f699b…); path edits in dense_C.py (line 63) and free_check.py (line 32); docstrings of free_check.py and export_free.py.
 No other change. Clean build, 25 pp.
 
+## Version 3, revision 2 (2026-12-09 09:12 PT, coordinator)
+Audit 2's confirmation of revision 1 FAILED on one point (the new credits phrase also covered {2j + κ log j}, which is 2-separated). Applied its exact fix in §1.6:
+'which do not apply to the sets of Remark~\ref{rem:class}' → 'which do not apply to the sets $\{j+\kappa\log j:1\le j\le N\}$ of Remark~\ref{rem:class}'.
+No other change. Clean build, 25 pp.
+

@@ -200,3 +200,28 @@ Run this way, the script reproduces `free_check.txt` byte for byte. It would als
    - `fft_opt.py` opens its outputs in append mode, so a rerun duplicates lines in the shipped `fft_opt_*.txt`.
    - Its dyad mode needs `python3 fft_opt.py int` first; state this in a usage line.
 9. **Remark 7.11.** Values stated with "at most" (5.86, 0.28) are rounded up, not to nearest; the closing sentence "Values are rounded to the digits shown" could say so.
+
+## Confirmation round (version 3, revision 1)
+
+**Verdict: PASS.**
+
+Revision checked: commit feb9f588. The committed and working-tree `main.tex` both have md5 660a188a35c4644ea7ba749ef1f70f49. The working-tree `main.pdf` (25 pp.) has md5 90f3fd73ded31c02b77b1a2d9be3afbd. Commands and outputs are in `code_audit1_v3/confirm_r1.txt`.
+
+1. **My required fixes are resolved.**
+   - F1 (lines 648, 674), F3 (abstract), F4 (line 207), F5 and F6 (line 921) use my texts verbatim.
+   - F2 (line 787) reads "κ < 0.010598" instead of my 0.0105. This is true: the cruder bounds of Remark 7.7 close if and only if κ < 0.0105985139…, and at κ = 0.010598 the infimum is 0.99997 < 1.
+   - C1. `dense_C.py` line 63 reads `cont_N128.json`. That file is shipped in `code/large_search/` and is identical to the original (md5 283f2822…). Run there, `exp_free([192])` reproduces the first line of `log_free.txt` exactly.
+   - C2. `free_check.py` line 32 reads `out_free.json`. Both `out_free.json` and `fft_int.json` are shipped and identical to the originals (md5 0ba10c36…, 3a4f699b…). In a clean export of feb9f588, `python3 free_check.py` regenerates `free_check.txt` byte for byte, and `python3 export_free.py out_free.json` regenerates the four `configs/free_N*.txt` byte for byte. The three files are text and total 93 kB. The new docstrings of `free_check.py` and `export_free.py` describe the shipped files correctly.
+2. **The other changes are correct.**
+   - Remark 7.8. Nazarov's theorem gives ρ ≥ C(1+δ_N), where δ_N = O(κ/N) > 0. Proposition 1.1(c) (line 173) gives the right-continuity C(1) = lim_{Δ↓1} C(Δ), so this bound tends to C(1), whose positivity is Nazarov's question, and the [JS] bound cδ_N^{15/2} tends to 0. The new sentence is correct. It also fixes the v3 wording, which wrongly said that Nazarov's theorem gives constants tending to 0.
+   - Remark 7.9. In `growth_alt.txt`, the uncut leakage grows by 0.1277, 0.1396, 0.1496, 0.1577, 0.1637 and 0.1675 per doubling of m from 32 to 2048, which is "0.13 to 0.17" after rounding. Over the same doublings, (κ/2)log²m grows by 0.1321 to 0.2523, more than the leakage each time, so "more slowly than" holds over the tested range. This also settles my optional suggestion 5.
+3. **Nothing else changed.**
+   - `git diff 203415e0 feb9f588 -- paper/mps-inequality/main.tex` changes only lines 45, 207, 648, 674, 787, 791, 795 and 921. The word diff consists exactly of F1–F6 and the other auditor's fixes to Remarks 7.7–7.9, as listed in `REVISIONS.md`.
+   - In `code/`, the only changes are the three added JSON files and one or two lines each in `dense_C.py`, `free_check.py` and `export_free.py`.
+4. **Build.** I rebuilt in `/tmp/a1v3r1/build/` with three pdflatex passes.
+   - There are no warnings, no overfull or underfull boxes and no undefined references.
+   - The PDF has 25 pages, Author "Curated by Paata Ivanisvili", and empty Creator and Producer.
+   - The acknowledgment is exact and no company names appear.
+   - The pdftotext output is identical to that of the working-tree `main.pdf`.
+
+My other optional suggestions were not adopted; none of them affects correctness.

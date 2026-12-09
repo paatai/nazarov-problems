@@ -1,0 +1,29 @@
+Confirmation round, version 3 revision 1 (commit feb9f588), auditor 1. Scratch copy: git archive feb9f588 -> /tmp/a1v3r1.
+
+main.tex md5 660a188a35c4644ea7ba749ef1f70f49 (committed = working tree); main.pdf (working tree) md5 90f3fd73ded31c02b77b1a2d9be3afbd.
+git diff 203415e0 feb9f588 -- main.tex: 8 lines changed (45, 207, 648, 674, 787, 791, 795, 921) = F1-F6, R1-R3; nothing else.
+git diff 203415e0 feb9f588 -- code/: +cont_N128.json, +out_free.json, +fft_int.json (92795 B total); dense_C.py l.63, free_check.py l.1 and l.32, export_free.py l.3.
+
+JSON md5 (shipped = original):
+283f28226740fa8b667b64a81d35f3b6  cont_N128.json   (targets/.../code_A)
+0ba10c36ee3ccd9c642f9a810cf95884  out_free.json    (targets/.../code_C)
+3a4f699b1651364e70bc101524957914  fft_int.json     (targets/.../code_hostile_C)
+
+code/large_search, clean copy:
+python3 free_check.py (14 s)            -> free_check.txt IDENTICAL to shipped
+python3 export_free.py out_free.json    -> configs/free_N{192,256,384,512}.txt IDENTICAL to shipped
+dense_C.exp_free([192]) with cont_N128.json:
+  free N=192 rho=0.25280 int=0.45046 ratio=0.5612  gaps min/med/max = 1.5636 1.9750 1.9834  #gaps<1.05: 0  t=23s
+  = log_free.txt line 1 exactly
+
+Remark 7.9 vs twisted_sets/growth_alt.txt (eps = 0, m = 32..2048):
+uncut leakage            0.44017 0.56791 0.70750 0.85713 1.01482 1.17848 1.34599
+increments per doubling  0.1277 0.1396 0.1496 0.1577 0.1637 0.1675   ("0.13 to 0.17")
+(kappa/2)log^2 m incr.   0.1321 0.1562 0.1801 0.2042 0.2282 0.2523   (all larger: "more slowly")
+
+Remark 7.7: closes iff kappa < 0.0105985139...; inf at kappa = 0.010598 is 0.99997 < 1 ("kappa < 0.010598" true).
+Remark 7.8: Proposition 1.1(c) (line 173) is the right-continuity C(1) = lim_{Delta->1+} C(Delta); citation correct.
+
+Build (/tmp/a1v3r1/build, pdflatex x3): 0 warnings / overfull / underfull / undefined; 25 pages;
+Author "Curated by Paata Ivanisvili"; Creator, Producer empty; acknowledgment exact; no company names;
+pdftotext identical to working-tree main.pdf.
