@@ -753,6 +753,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   constant 2c₀/δ₁, also Lemma 3.1, Remark 6.4); numerical labels (§1.3, remark after Prop C); credit: Huovinen's thesis + Mattila + a zero–one
   law already give a.e. failure of principal values for every G, so Theorem A's p.v. clause is not new and §11 item 3 is not open; CU15 and
   JM21 descriptions wrong; verification paragraph overstates the first blind stage. Theorems A, B, Props C, D correct.
+  Paper audit 1 (23:08 PT; AUDIT_paper_1.md): PASS WITH FIXES, no mathematical error; F1 Lemma 4.1(d) 'finitely many Y_m' only for m < 0;
+  F2 numerical labels; F3 Jaye–Merchán's principal-value theorem applies to these sets (cite Adv. Math. 400 (2022)); F4 Chousionis–Urbański
+  also prove a.e. p.v. divergence under a stronger separation condition; F5 credit both in Theorem A's novelty clause. Revision 1 by the
+  paper writer (resumed) launched.
 - rademacher-exponent (N080) third pass launched (18:30 PT; constructor C = resumed constructor B, bc-51bfe3e7…): Problem DL (remove the
   log log ⇒ (DI₃)), multi-scale spreading steps to go below 3, or a rigorous lower bound κ* > 2; else the precise missing lemma.
   Done (18:59 PT; unaudited): DL NOT solved; κ* ∈ [2,3] unchanged. **Theorem C**: product sets Ω₁ × G (any event, any measurable G, random
