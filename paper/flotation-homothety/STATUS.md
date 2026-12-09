@@ -1019,7 +1019,7 @@ Notation changed from constructor C:
     caption says so.
 
 ## Version 3: status
-**Version 3: draft (awaiting two paper audits).** N123 stays **PARTIAL (stronger)**, as in the coordinator's third-pass
+**Version 3, revision 1 — awaiting confirmation by both paper auditors (see the status line above).** N123 stays **PARTIAL (stronger)**, as in the coordinator's third-pass
 verdict.
 - New and verified: Theorem 1.5 in C⁴ (both), with explicit constants.
 - Open:
