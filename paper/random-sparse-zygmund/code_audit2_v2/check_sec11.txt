@@ -1,0 +1,32 @@
+[b1] runs = 72
+[b1] smallest=arc: 63 runs; arc/smallest in [1.000,1.000]; n-values [500, 1000, 2000, 4000, 8000]
+[b1] smallest=karcs: 2 runs; arc/smallest in [1.013,1.048]; n-values [500]
+[b1] smallest=per: 7 runs; arc/smallest in [1.087,8.613]; n-values [1000, 2000, 4000, 8000]
+[b1] cells p=0.6 n=500 m=0.25: lambda in [0.1352,0.1569]
+[b1] cells p=0.6 n=500 m=0.5: lambda in [0.3550,0.3859]
+[b1] cells p=0.6 n=8000 m=0.25: lambda in [0.1817,0.1869]
+[b1] cells p=0.6 n=8000 m=0.5: lambda in [0.4198,0.4258]
+[b1] cells p=0.75 n=500 m=0.25: lambda in [0.0782,0.0978]
+[b1] cells p=0.75 n=500 m=0.5: lambda in [0.2727,0.2979]
+[b1] cells p=0.75 n=4000 m=0.25: lambda in [0.1126,0.1217]
+[b1] cells p=0.75 n=4000 m=0.5: lambda in [0.3204,0.3305]
+[b1] measures of the non-arc sets: [0.212,0.513]
+[b1] (p,n,N): [(0.6, 500, 41), (0.6, 1000, 63), (0.6, 2000, 95), (0.6, 4000, 144), (0.6, 8000, 219), (0.75, 500, 105), (0.75, 1000, 177), (0.75, 2000, 299), (0.75, 4000, 502)]
+[bohr2] runs = 11
+[bohr2] non-degenerate runs 10: ratio in [1.805,2.640]
+[bohr2] ratio 1: n=4000 seed=0 m=0.25 D=(121,242) h=(0.25,0.25) mu=0.25
+[bohr2] clusters L=1 in [4,8], L=2 in [5,9]
+[bohr2] n=1000 seed=0 m=0.5: D*=34 pair=(1,34) contains D*=True ratio=2.511 mu=0.5
+[bohr2] n=1000 seed=1 m=0.5: D*=126 pair=(18,126) contains D*=True ratio=1.828 mu=0.5
+[bohr2] n=1000 seed=0 m=0.25: D*=34 pair=(34,93) contains D*=True ratio=2.502 mu=0.25
+[bohr2] n=2000 seed=0 m=0.5: D*=348 pair=(348,1186) contains D*=True ratio=2.023 mu=0.5
+[bohr2] n=2000 seed=1 m=0.5: D*=58 pair=(53,58) contains D*=True ratio=2.01 mu=0.5
+[bohr2] n=2000 seed=0 m=0.25: D*=348 pair=(290,348) contains D*=True ratio=1.805 mu=0.25
+[bohr2] n=4000 seed=0 m=0.5: D*=121 pair=(121,203) contains D*=True ratio=2.609 mu=0.5
+[bohr2] n=4000 seed=1 m=0.5: D*=136 pair=(139,220) contains D*=False ratio=2.016 mu=0.5
+[bohr2] n=4000 seed=0 m=0.25: D*=121 pair=(121,242) contains D*=True ratio=1.0 mu=0.25
+[bohr2] n=8000 seed=0 m=0.5: D*=802 pair=(82,802) contains D*=True ratio=2.64 mu=0.5
+[bohr2] n=8000 seed=0 m=0.25: D*=802 pair=(802,1464) contains D*=True ratio=2.545 mu=0.25
+[pseudo] rows = 24; sqrt(n) max|chi^| <= 1.853
+[pseudo] m=0.25: max|R-phi| = 0.0029; lambda in [0.0296,0.0347]; phi=0.0342
+[pseudo] m=0.5: max|R-phi| = 0.0064; lambda in [0.1444,0.1530]; phi=0.1534

@@ -1,0 +1,15 @@
+F1a: occurrences of old text = 1
+F1b: occurrences of old text = 1
+F1c: occurrences of old text = 1
+F1d: occurrences of old text = 1
+F1e: occurrences of old text = 1
+F1f: occurrences of old text = 1
+F1g: occurrences of old text = 1
+F1h: occurrences of old text = 1
+F1i: occurrences of old text = 1
+F2a: occurrences of old text = 1
+F2b: occurrences of old text = 1
+F3: occurrences of old text = 1
+all old texts unique: True
+leftover '\cS_K' : 0 ; leftover '\cS_1(2k)': 0 ; leftover 'many more than $n^{2(1-p)}$ arcs, and are far': 0 ; leftover 'D_1,D_2\le n$': 0
+wrote /workspace/paper/random-sparse-zygmund/code_audit2_v2/build_fixed/main.tex

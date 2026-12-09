@@ -175,3 +175,13 @@ lower-bound paragraph uses.
 - Build: three pdflatex passes, no warnings, no over/underfull boxes, no undefined references; 18 pp.; metadata unchanged.
 - md5: `main.tex` ca123d00ec9eb39bd03f6211a66780c8, `main.pdf` 4865efed26176f843a915de9e04f1bc7.
 
+## Version 2, revision 1 (2026-12-09 04:54 PT, coordinator)
+Merged the required fixes of `AUDIT_paper_1_v2.md` (F1–F4) and `AUDIT_paper_2_v2.md` (Fixes 1–3), with their exact texts:
+- Line 270: audit 2 Fix 2a (= audit 1 F1): |D_1|, |D_2| ≤ n; k_0 = 2 for the boxes and k_0 = 2k for the unions of cells. Line 1002: audit 2 Fix 2b: |D_1|, |D_2| ≤ n.
+- Abstract: audit 1 F2: Boolean combinations are reached through an approximation by polynomial-size families.
+- §12: audit 1 F3: sets of measure at least n^{-θ}; by Remark rem:range the restriction cannot be dropped.
+- Notation: audit 1 F4a–F4i (= audit 2 Fix 1): 𝒮_K(k) renamed 𝒢_K(k) (nine places; no \cS_K( remains).
+- Line 273: audit 2 Fix 3: 'more than a_η(m) n^{2(1−p)−ε} arcs' (was 'many more than n^{2(1−p)}').
+- §1.6 verification paragraph: 'Section sec:fixed has not yet been audited in its written form' → 'Section sec:fixed then passed two independent audits of the written text' (to be confirmed in the confirmation round).
+No other change. Clean build, 26 pp.
+

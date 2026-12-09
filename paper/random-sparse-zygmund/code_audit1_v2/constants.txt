@@ -1,0 +1,48 @@
+== Section 11.3: p=0.6, m=1/4, s=2, b=1
+c_2(1/4) = 9.964923e-06 = 1/100352.0
+s(1-p) > p: 0.80 > 0.6
+conditions on n hold iff log10 n >= 94.486  (paper: n > 10^94)
+first term <= 1/2 iff log10 n >= 223.549  (paper: n > 10^223)
+
+== Theorem 1.11 constants
+#S <= 1/(4 tau^2) = 64^2/4 = 1024 (times L^3/c^2)
+1/(4 tau) = 64/4 = 16 (times L^(3/2)/c)
+136*sqrt(2) = 192.3330 <= 193
+(16e/3)(1/2)sqrt(2) = 10.2513 <= 10.3
+10.3 L nu <= 6 L^2 nu / c needs 6L/c >= 10.3: min 6L/c = 33.27
+(16/3) L tau sqrt(L) = c * 16/(3*64) = c/12
+68+193+6 = 267;  267/4100 = 0.06512 < 1/12 = 0.08333
+8 n e^(-L_n) = n^(-b): check n=10, b=1: 0.100000
+
+== Lemma 9.1(b)
+lambda/2 + e^-lambda - 1 at log 2 = -0.15343 = -(1-log2)/2 = -0.15343 <= -1/8
+
+== Remark 9.6: log(4*28^(2s-2)) <= 7s and 2/c_s(m) formula
+log(4*28^(2s-2)) <= 7s for s=1..199: True; max ratio 6.6379
+2/c_J(m) = 4*28^(2J-2) m^-(2J-1) and 3/(2c_J) = 3*28^(2J-2) m^-(2J-1): ok
+2 log(2 e pi) = 5.6758
+
+== Remark 10.8: phi(m) = m + (1-m) log(1-m)
+phi(0.25) = 0.0342
+phi(0.5) = 0.1534
+
+== Index claims on a grid of p in (1/2,1)
+s_2(1-p)-p>1, l_2>s_1+1, s_1 least admissible, s_1=l_1: failures []
+
+== Corollary 1.12(c) arithmetic
+x=1/(4(2s-1)): (1-x)^(2s-1) >= 3/4 and 3/(2*(3/4)c) = 2/c: ok
+
+== Lemma 8.1 (Fejer tail, k=1), exact via Parseval
+max over L, arc length of ||chi_I - sigma_L chi_I||^2 / (3/(pi(L+1))) = 0.2338 (<= 1)
+
+== Lemma 9.2 decoupling identity Y = 2 E_eta[M + M^*], ||M+M^*|| = ||M||
+max |Y - 2E[M+M*]| = 4.93e-15; max | ||M+M*|| - ||M|| | = 1.33e-15
+
+== Lemma 9.3 coupling identity C(n-N,k-N)/(C(n,k)C(k,N)) = 1/C(n,N)
+identity holds for n<30: True
+
+== Lemma 9.4 count of S-connected (s+1)-sets <= n s! (#S)^s (brute force)
+max count / (n s! (#S)^s) = 0.4583 (<= 1)
+
+== Lemma 9.7 lattice count <= (2n+1)^rank M (D in a box, brute force)
+max #points / (2n+1)^rank = 1.0000 (<= 1)

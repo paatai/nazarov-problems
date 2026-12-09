@@ -1,0 +1,31 @@
+O1, Lemma 9.2 statement: old occurs 1 time(s)
+O2, proof of Lemma 9.2: old occurs 1 time(s)
+O3, remark after Lemma 9.2: old occurs 1 time(s)
+O5, Remark 9.6: old occurs 1 time(s)
+O6, proof of Theorem 1.13(b): old occurs 1 time(s)
+F1, Sec. 1.3, paragraph after Corollary 1.14: old occurs 1 time(s); new occurs 0 time(s) before
+F2, abstract: old occurs 1 time(s); new occurs 0 time(s) before
+F3, Sec. 12: old occurs 1 time(s); new occurs 0 time(s) before
+F4a, l. 250: old occurs 1 time(s); new occurs 0 time(s) before
+F4b, l. 250: old occurs 1 time(s); new occurs 0 time(s) before
+F4c, l. 259: old occurs 1 time(s); new occurs 0 time(s) before
+F4d, l. 260: old occurs 1 time(s); new occurs 0 time(s) before
+F4e, l. 267: old occurs 1 time(s); new occurs 0 time(s) before
+F4f, l. 267: old occurs 1 time(s); new occurs 0 time(s) before
+F4g, l. 838: old occurs 1 time(s); new occurs 0 time(s) before
+F4h, l. 914: old occurs 1 time(s); new occurs 0 time(s) before
+F4i, l. 1002: old occurs 1 time(s); new occurs 0 time(s) before
+F1, Sec. 1.3, paragraph after Corollary 1.14: after applying, old 0, new 1
+F2, abstract: after applying, old 0, new 1
+F3, Sec. 12: after applying, old 0, new 1
+F4a, l. 250: after applying, old 0, new 1
+F4b, l. 250: after applying, old 0, new 1
+F4c, l. 259: after applying, old 0, new 1
+F4d, l. 260: after applying, old 0, new 1
+F4e, l. 267: after applying, old 0, new 1
+F4f, l. 267: after applying, old 0, new 1
+F4g, l. 838: after applying, old 0, new 1
+F4h, l. 914: after applying, old 0, new 1
+F4i, l. 1002: after applying, old 0, new 1
+after applying: occurrences of \cS_K( : 0, of \cS_1(2k): 0, of \mathcal G: 9
+wrote /tmp/audit1v2/build_fixed/main.tex

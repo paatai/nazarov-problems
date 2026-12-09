@@ -1,0 +1,25 @@
+stored outputs: /workspace/paper/random-sparse-zygmund/code_audit1_v2/../code
+rerun outputs:  /tmp/audit1v2/rerun/out
+
+IDENTICAL            arcs_n1e5.txt
+IDENTICAL            arcs_n1e4.txt
+IDENTICAL            b1_nonadaptive.txt
+IDENTICAL            checks.txt
+IDENTICAL            progressions.txt
+IDENTICAL            pseudorandom_sublevel.txt
+IDENTICAL            small_m.txt
+IDENTICAL            random_min.txt
+IDENTICAL up to timing fields ('time Ns')  bohr2_adaptive.txt (8 timing lines differ)
+IDENTICAL            summary_v2.txt (summary_v2.py on the rerun outputs)
+IDENTICAL            summary.txt (summarize.py on the rerun random_min.txt)
+
+run times (from the *.time files):
+  arcs_n1e4.txt.time: real	0m35.152s 
+  arcs_n1e5.txt.time: real	0m9.281s 
+  b1_nonadaptive.txt.time: # total time 74.5s real	1m14.798s 
+  bohr2_adaptive.txt.time: # total time 369.2s real	6m9.487s 
+  checks.txt.time: real	0m11.975s 
+  progressions.txt.time: real	0m0.613s 
+  pseudorandom_sublevel.txt.time: real	0m0.465s 
+  random_min.time: real	12m23.164s 
+  small_m.txt.time: real	0m0.403s 

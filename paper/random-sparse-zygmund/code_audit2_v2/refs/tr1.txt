@@ -1,0 +1,260 @@
+                                        C. R. Acad. Sci. Paris, Ser. I 346 (2008) 1271–1274
+                                                                                                  http://france.elsevier.com/direct/CRASS1/
+
+                                                       Functional Analysis
+
+            Norms of random submatrices and sparse approximation
+                                                         Joel A. Tropp 1
+                  Applied & Computational Mathematics, California Institute of Technology, Pasadena, CA 91125-5000, USA
+                                           Received 12 February 2008; accepted 13 October 2008
+                                                     Available online 8 November 2008
+                                                         Presented by Yves Meyer
+
+
+
+
+Abstract
+   Many problems in the theory of sparse approximation require bounds on operator norms of a random submatrix drawn from a
+fixed matrix. The purpose of this Note is to collect estimates for several different norms that are most important in the analysis of
+1 minimization algorithms. Several of these bounds have not appeared in detail. To cite this article: J.A. Tropp, C. R. Acad. Sci.
+Paris, Ser. I 346 (2008).
+© 2008 Académie des sciences. Published by Elsevier Masson SAS. All rights reserved.
+Résumé
+   Normes de sous-matrices aléatoires et approximation creuse. De nombreux problèmes en théorie de l’approximation non
+linéaire exigent des majorations la norme d’une matrice aléatoirement extraite d’une matrice donnée de plus grande dimension.
+L’objectif de cette Note est de présenter des estimations de ces normes qui se révèlent être importantes pour l’étude des algorithmes
+de minimisation de type 1 . La plupart de ces bornes n’ont pas encore été publiées explicitement. Pour citer cet article : J.A. Tropp,
+C. R. Acad. Sci. Paris, Ser. I 346 (2008).
+© 2008 Académie des sciences. Published by Elsevier Masson SAS. All rights reserved.
+
+
+
+1. Introduction
+
+    We consider matrices written with respect to the standard basis, and we focus on three specific norms. The norm
+ ·  is the usual Hilbert space operator norm; the 1 to 2 operator norm  · 1→2 computes the maximum 2 norm of
+a column; and  · max returns the maximum absolute entry of a matrix. Throughout, {δj } is a sequence of independent
+0–1 random variables with common mean δ. We write R for the square diagonal matrix whose j th diagonal entry
+is δj ; the dimensions of R are determined by context. The symbol Ep indicates the Lp norm of a random variable,
+i.e., Ep X = (E|X|p )1/p .
+    The main theorem is a bound on the spectral norm of a random principal submatrix.
+
+Theorem 1.1 (Random principal submatrices). Let A be an n × n Hermitian matrix, decomposed into diagonal and
+off-diagonal parts: A = D + H . Fix p in [2, ∞), and set q = max{p, 2 log n}. Then
+
+   E-mail address: jtropp@acm.caltech.edu.
+   URL: http://www.acm.caltech.edu/~jtropp.
+ 1 This work was supported in part by DARPA/ONR N66001-06-1-2011.
+
+
+1631-073X/$ – see front matter © 2008 Académie des sciences. Published by Elsevier Masson SAS. All rights reserved.
+doi:10.1016/j.crma.2008.10.008
+1272                                  J.A. Tropp / C. R. Acad. Sci. Paris, Ser. I 346 (2008) 1271–1274
+
+                                                       
+       Ep RAR ⩽ C qEp RH Rmax + δqEp H R1,2 + δH  + Ep RDR.
+
+   From this moment bound, tail probabilities can be estimated by applying Markov’s inequality in the usual fashion.
+A partial case of this theorem appears in [5]. The argument is based on [4] and classical ideas from [3]. We apply the
+result to sparse approximation in Section 5.
+
+2. Preliminaries
+
+   Let us begin with some background. First, we present a decoupling result for the spectral norm that refines a
+classical proposition from harmonic analysis [1, Prop. 1.9]:
+
+Proposition 2.1 (Decoupling). Let H be an Hermitian matrix with a zero diagonal. Then
+       Ep RH R ⩽ 2Ep RH R  ,
+
+where the two random restrictions on the right-hand side are independent and identically distributed.
+
+Proof. We establish the result for p = 1. Let H j k be the matrix with entry hj k in position (j, k) and zero elsewhere.
+Let ηj be iid 0–1 random variables with mean 1/2. By Jensen’s inequality,
+                                                                                                             
+                                                                                                         
+      ERH R = E                                      
+                          δj δk (H j k + H kj ) ⩽ 2Eη Eδ     ηj (1 − ηk ) + ηk (1 − ηj ) δj δk (H j k + H kj )
+                                                                                                                .
+                         j <k                                           j <k
+
+There is a 0–1 vector η for which the expression exceeds its expectation over η. Let T = {j : ηj = 1}.
+                                                                                                          
+                                                                                                       
+     ERH R ⩽ 2E                                        
+                                 δj δk (H j k + H kj ) = 2E                          
+                                                                      δj δk H j k  = 2E          δj δk H j k 
+                                                                                                       
+                                                                                                               ,
+                           j ∈T , k∈T c                                    j ∈T , k∈T c                  j ∈T , k∈T c
+
+where {δk } is an independent copy of the sequence {δj }. The first equality follows from a standard identity for block
+counter-diagonal Hermitian matrices. Now, the norm of a submatrix does not exceed the norm of the matrix, so we
+re-introduce the missing entries to complete the argument,
+                                        
+                                      
+       ERH R ⩽ 2E        δj δk H j k           
+                                          = 2ERH R .      2
+                           j =k
+
+   We also need a novel re-coupling result. It is based on the same ideas, so we omit the proof.
+
+Proposition 2.2 (Re-coupling). Let H be an Hermitian matrix with a zero diagonal. Then
+       Ep RH R  max ⩽ 4Ep RH Rmax .
+
+   Third, we bound the expected maximum of a random subset of nonnegative scalars. See [4, Lemma 5.1] for related
+ideas.
+
+Proposition 2.3 (Max of a random subset). Let a1 , a2 , . . . , an be nonnegative and K = δ −1 . Then
+                            1          2δ             
+     E max δj aj ⩽ 2 max         aj ⩽         max              aj .
+                    |T |⩽K K          1 − δ |T |⩽δ −1
+                                    j ∈T                         j ∈T
+
+
+Proof. We may take {aj } nonincreasing. The bound follows from a calculation and the fact K ⩾ δ −1 − 1,
+                         
+                         K                         
+                                                   K
+                                                                 1 
+                                                                    K
+                                                                          2 
+                                                                                      K
+       E max δj aj ⩽ E          δj aj + aK+1 ⩽ δ          aj +       aj ⩽     aj .               2
+                                                                 K        K
+                         j =1                      j =1            j =1              j =1
+                                       J.A. Tropp / C. R. Acad. Sci. Paris, Ser. I 346 (2008) 1271–1274                    1273
+
+
+3. Maximum column norm of a random submatrix
+
+   This section contains bounds on the maximum column norm of a matrix restricted to a random set of columns or a
+random set of rows. The first result is an easy application of Proposition 2.3.
+Theorem 3.1. Let B be an m × n matrix with columns b1 , . . . , bn . When p ⩾ 1,
+                                            1/p
+                      2δ                    p
+     Ep BR1→2 ⩽           max        bj 2      .
+                    1 − δ |T |⩽δ −1
+                                               j ∈T
+
+   The second result is for random row restrictions. A partial case appears in [5, Prop. 13].
+
+Theorem 3.2. Let B be an m × n matrix. For p in [2, ∞), set q = max{p, 2 log n}. Then
+                         √                 √
+     Ep RB1→2 ⩽ 21.25 qEp RBmax + δB1→2 .
+
+   The proof relies on a lemma that is established with Khintchine’s inequality:
+
+Lemma 3.3. Let X be an m × n matrix. For r in [1, ∞), choose q ⩾ max{r, 2 log n}. Then
+                 m
+                                       √
+    Er max          εj |xj k |2 ⩽ 20.25 qXmax X1→2 ,
+         k=1,2,...,n
+                       j =1
+
+where {εj } is a sequence of independent Rademacher variables.
+
+Proof. First, we replace the maximum with the q norm. Apply the inequalities of Jensen and Khintchine. Bound the
+sum over k by a maximum. Finally, apply Hölder’s inequality:
+                                                  q r/q 1/r                     q 1/q
+     Er max        εj |xj k |2 ⩽ E        εj |xj k |2            ⩽   E      εj |xj k |2
+           k
+                 j                         k          j                                            k   j
+                                                                         2 q/2 1/q                            1/2
+                                  ⩽ Cq            E           εj |xj k |2                  ⩽ Cq n1/q max   |xj k |4
+                                                                                                           k
+                                           k              j                                                    j
+                                                                                      1/2
+                                  ⩽ Cq e0.5 max |xj k | max                  |xj k |2          .
+                                               j,k              k
+                                                                        j
+                                                                                           √
+Finally, recall that the constant Cq from Khintchine’s inequality is bounded by 20.25 e−0.5 q.                        2
+
+Proof. (Theorem 3.2) Define E = Ep RB1→2 . Writing r = p/2, we elaborate the quantity E. Then we center the
+random variables and apply the usual symmetrization [3, Lem. 6.3]:
+                                  r 1/r                              r 1/r
+     E = E max
+       2
+                        δj |bj k |2
+                                           ⩽ 2 Eδ Eε max   εj δj |bj k |2
+                                                                                 + δB21→2 .
+                       k                                               k
+                              j                                               j
+
+Invoke Lemma 3.3 with X = RB. Afterward, Cauchy–Schwarz results in
+                √                    1/r                   √
+     E 2 ⩽ 21.25 q ERBrmax RBr1→2      + δB21→2 ⩽ 21.25 qEp RBmax E + δB21→2 .
+Theorem 3.2 can be sharpened slightly using Rosenthal’s inequality. We prefer the preceding argument
+                                                                                                √ because it
+anticipates the proof of the next theorem. Solutions to the relation E 2 ⩽ αE + β obey E ⩽ α + β. This point
+completes the proof. 2
+
+4. Spectral norms of random submatrices
+
+   The proof of Theorem 1.1 uses a result of Rudelson–Vershynin [4] to bound the spectral norm of a random col-
+umn submatrix. Its proof is analogous with that of Theorem 3.2 but relies on a sharp noncommutative Khintchine
+inequality [2]. The explicit constant was obtained in [5, Prop. 12].
+1274                                     J.A. Tropp / C. R. Acad. Sci. Paris, Ser. I 346 (2008) 1271–1274
+
+
+Theorem 4.1 (Rudelson–Vershynin). Let B be an m × n matrix with rank r. For p in [2, ∞), set q = max{p, 2 log r}.
+Then
+                 √                  √
+     Ep BR ⩽ 3 q Ep BR1→2 + δB.
+
+Proof of Theorem 1.1. Remove the diagonal of the matrix A, then decouple the projectors with Proposition 2.1:
+     Ep RAR ⩽ 2Ep RH R   + Ep RDR.
+To estimate the first term, we apply the Rudelson–Vershynin theorem twice, once for each projector:
+                         √                     √
+      Ep RH R   ⩽ 3 q Ep RH R  1→2 + δ Ep RH 
+                         √                      
+                    ⩽ 3 q Ep RH R  1→2 + 3 δq Ep H R1→2 + δEp H .
+The maximum column norm bound, Theorem 3.2, yields
+                                                 √                   
+                     √      √                                   
+     Ep RH R   ⩽ 3 q 21.25 q Ep RH R  max + δEp H R  1→2 + 3 δq Ep H R1→2 + δEp H .
+Since R  and R are identically distributed, wecombine the second and third terms to reach
+      Ep RAR ⩽ 15qEp RH R  max + 12 δq Ep H R1→2 + 2δEp H  + Ep RDR.                                                                (1)
+Finally, apply the re-coupling result, Proposition 2.2, to the first term.                2
+
+5. Random subdictionaries
+
+   A dictionary is an m × n matrix  whose columns ϕ 1 , ϕ 2 , . . . , ϕ n have unit 2 norm. Define the hollow Gram
+matrix H = ∗  − I, and note that H 1→2 < ∗ 1→2 = maxk ∗ ϕ k 2 ⩽ . A random subdictionary with
+expected cardinality δn is a column submatrix T where T = {j : δj = 1}.
+   The most important statistic associated with a dictionary is the coherence μ = maxj =k | ϕ j , ϕ k |. For a set T of
+columns, the local 2-cumulative coherence is the quantity:
+                                         1/2
+                                         2
+      μ2 (T ) = maxk ∈T
+                     /         ϕ j , ϕ k        .
+                               j ∈T
+
+  Theorem 3.2 allows us to estimate the local 2-cumulative coherence of a random subdictionary.
+                                                                              √       √
+Corollary 5.1. Let T = {j : δj = 1}. When p = 2 log n, we have Ep μ2 (T ) ⩽ 4μ log n + δ.
+
+Proof. Observe that the local coherence μ2 (T ) = RH (I − R)1→2 ⩽ RH 1→2 . Invoke Theorem 3.2 along with
+the facts RH max ⩽ μ and H 1→2 < . 2
+
+   We can use Theorem 1.1 to study the conditioning of a random subdictionary via the quantity RH R.
+
+Corollary 5.2. For p = 2 log n, we have the bound
+                                             
+     Ep RH R ⩽ C μ log n + δ2 log n .                                                                                                     (2)
+
+Proof. Apply Theorem 1.1 with A = H , then introduce RH 1→2 <  and RH Rmax ⩽ μ.                                       2
+
+  A subject for further investigation is to use Proposition 2.3 to sharpen the first term of the bracket in (2) when p is
+small. An elegant answer has remained elusive.
+
+References
+
+[1] J. Bourgain, L. Tzafriri, Invertibility of “large” submatrices with applications to the geometry of Banach spaces and harmonic analysis, Israel
+    J. Math. 57 (2) (1987) 137–224.
+[2] A. Buchholz, Operator Khintchine inequality in non-commutative probability, Math. Ann. 319 (2001) 1–16.
+[3] M. Ledoux, M. Talagrand, Probability in Banach Spaces: Isoperimetry and Processes, Springer, 1991.
+[4] M. Rudelson, R. Vershynin, Sampling from large matrices: An approach through geometric functional analysis, J. Assoc. Comput. Mach. 54 (4)
+    (2007) 1–19.
+[5] J.A. Tropp, The random paving property for uniformly bounded matrices, Studia Math. 185 (1) (2008) 67–82.
+

@@ -1,0 +1,7 @@
+N=144; min_D lambda = 1.133583e-02; attained (rel. tol 1e-12) at D = [136, 139, 220, 791]
+lambda_min of the 4-term progression for m=1/2: 1.133583e-02
+D=136: lambda=1.1335832564e-02
+D=139: lambda=1.1335832564e-02
+D=220: lambda=1.1335832564e-02
+D=791: lambda=1.1335832564e-02
+pair (139,220) contains a minimizer: True

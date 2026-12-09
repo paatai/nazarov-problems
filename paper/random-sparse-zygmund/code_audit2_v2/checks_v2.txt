@@ -1,0 +1,36 @@
+PASS  Lemma 9.1(b): (1-log2)/2 >= 1/8  0.1534
+PASS  #S <= 1/(4 tau^2) = 1024 L^3/c^2 for tau = c/(64 L^1.5)  
+PASS  1/(4 tau) = 16 L^1.5/c  
+PASS  1 + 16L^1.5/c <= 17 L^1.5/c (L>1, c<=1/2)  since L^1.5/c >= 2
+PASS  L_n >= log 16 for n >= 2, b > 0  
+PASS  4*17 = 68  
+PASS  8*17*sqrt2 = 136 sqrt2 <= 193  192.333
+PASS  (16e/3)(1/2)sqrt2 <= 10.3  10.2513
+PASS  10.3 <= 6 L/c for L >= log16, c <= 1/2  6L/c >= 33.27
+PASS  (16/3) * (1/64) = 1/12  
+PASS  68+193+6 = 267 and 267/4100 < 1/12  0.0651
+PASS  c - 2c/6 = 2c/3  
+PASS  3/(2c_s(m)) = 3*28^(2s-2) m^-(2s-1) and 2/c_s = 4*28^(2s-2) m^-(2s-1)  
+PASS  least s with s(1-p)>p is s_1; l_2 > s_1+1; s_2(1-p)-p > 1; s_1 = l_1, l_1(1-p) < 1 off Z  0 bad p
+PASS  Sec 11.3: conditions on n need n > 10^94 (threshold log10 n)  94.486017
+PASS  Sec 11.3: first term < 1/2 only for n > 10^223 (threshold log10 n)  223.54864
+PASS  Rem 9.6: log(4*28^(2s-2)) <= 7s, s=1..200  
+PASS  Rem 9.6: 7s + 2s*l <= 3s*l for l >= 7  
+PASS  Rem 9.6: a = 1-p+eps' < 2 for p>1/2, eps'<=1  
+PASS  Cor 1.12(c): Bernoulli 3/4, 3/(2*(3/4)) = 2, 4k0/M <= n^-theta/(4(2s-1))  
+PASS  Cor 1.12(b): c_s(gamma n^-theta) formula  
+PASS  Thm 1.13(a): kappa >= x/(4 Gamma) when x >= 4Gamma+4  
+PASS  Thm 1.13(a): 3K^2/(pi Gamma) = min{(c/4s)^2,(c/4C^2)^r}  
+PASS  Lemma 9.8: 1+K+s(1-p-eps)-(s+1)(1-p) = K+p-s eps  (algebra)
+PASS  Remark after 9.8: (n^2+1) - n^2 = 1  
+PASS  Rem 10.8: phi(1/4)=0.034, phi(1/2)=0.153  0.03424 0.15343
+PASS  Lemma 9.1(a): P[X >= max(e^2 mu, b l)] <= e^-l (200 random cases)  
+PASS  Lemma 9.1(b): binomial P[X <= mu/2] <= e^-mu/8 (exact, n'<60)  
+PASS  (9.1) decoupling: P[||Y||>t] <= 4 max_I P[||1_I Y 1_J|| > t/4] (exact, n=8, 12 matrices x 4 t)  max lhs/rhs = 0.248
+PASS  Lemma 9.2: empirical P[||H_U|| > t*] <= 8n e^-L (sanity; bound is loose)  
+PASS  Lemma 9.3: C(n-N,k-N)/(C(n,k)C(k,N)) = 1/C(n,N)  
+PASS  Lemma 9.4: #S-connected (s+1)-sets <= n s! (#S)^s (30 random cases)  
+PASS  Lemma 9.5: grid arcs F- c F c F+, defects <= 2/M (20000 random arcs)  
+PASS  Lemma 9.9: ||psi||^2 <= 3kK^2/(pi(L+1)), 0<=Psi<=1 (12 random 2-grid configurations)  max ratio = 0.032
+PASS  Lemma 9.7: #({MD} cap [-n,n]^s) <= (2n+1)^rank M (300 random M, D in a box)  
+ALL PASS
