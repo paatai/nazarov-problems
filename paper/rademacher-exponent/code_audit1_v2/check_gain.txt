@@ -1,0 +1,7 @@
+[1] Lemma 8.1, first inequality, 12000 random fibres, N | 720: max(LHS - RHS) = 0  -> PASS
+[2] Lemma 8.1, N = 1 inequality (all 0 <= s <= 1): max(LHS - RHS) = 0  -> PASS
+[3] Remark 8.2(a), N = 1 example: both sides 1/2 -> PASS
+[4] Remark 8.2(a), even N example: equality with only the last term nonzero -> PASS
+[5] every N >= 2 (odd too), E = Omega x J_0, gamma = beta = 1: Delta_s = s = last term, other terms 0 -> PASS
+[6] fibres where the last term was needed, by N (N >= 2 only): {2: 17, 3: 44, 4: 28, 5: 42, 6: 39, 8: 48, 9: 60, 10: 48, 12: 54, 15: 43, 16: 47, 18: 43, 20: 54, 24: 58, 30: 62, 36: 41, 40: 69, 45: 52, 48: 50, 60: 15, 72: 19, 80: 11, 90: 11, 120: 18, 144: 16, 180: 15, 240: 30, 360: 36, 720: 52}
+    N = 1 never needs it: True

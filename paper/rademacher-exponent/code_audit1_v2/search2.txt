@@ -1,0 +1,39 @@
+== Crossref: the book containing [Na00]
+  title: ['Complex Analysis, Operators, and Related Topics'] 
+  series/container: [] 
+  editors: Victor P. Havin; Nikolai K. Nikolski 
+  volume: None  publisher: Birkhäuser Basel  ISBN: ['9783034895415', '9783034883788']
+
+== arXiv: targeted queries (newest first)
+-- abs:Rademacher AND abs:Remez
+-- abs:Rademacher AND abs:Turan
+-- abs:"random Fourier series" AND abs:Remez
+-- abs:"log-integrability"
+   2026-12-01  2612.02128v1  Coherent Amortized Evidence Synthesis for Hierarchical Bayesian Models
+   2026-07-09  2607.08666v1  TRM-Raft: A Byzantine-Resistant Raft Consensus via Integrated Trust and Reputation Model
+   2026-02-25  2602.21524v2  Quantum Attacks Targeting Nuclear Power Plants: Threat Analysis, Defense and Mitigation Strategies
+   2025-10-07  2510.06161v3  Distribution of mixed character sums and extremal problems for Littlewood polynomials
+   2025-04-02  2504.02021v1  Odomutants and flexibility results for quantitative orbit equivalence
+   2025-03-29  2503.23244v1  CAWAL: A novel unified analytics framework for enterprise web applications and multi-server environm
+   2025-03-06  2503.04612v2  On the distribution of the angle between Oseledets spaces
+   2025-02-24  2502.17018v3  Notes on a special order on $\mathbb{Z}^\infty$
+-- abs:"logarithmic integrability" AND abs:random
+   2026-11-25  2611.34001v1  Fixed-level profiles and fluctuations in age-dependent recursive trees
+   2026-11-03  2611.05644v1  On the Theory of Multidimensional Stationary Random Processes (1941): Translation and Commentary
+   2026-10-06  2610.10584v1  Finite-radius Jensen and relative-entropy formulations of the Balazard--Saias--Yor criterion
+   2026-06-08  2606.09031v2  The measure of maximal entropy for random skew products on compact complex surfaces
+   2026-05-29  2605.30964v1  Quenched limit theorems via mixing of all orders for random dynamical systems
+   2025-08-25  2508.18143v3  The circular law for non-Hermitian random band matrices up to bandwidth $N^{2/3+c}$
+   2025-05-12  2505.07907v4  A Boolean analogue of Shannon's entropy and monotonicity problem
+   2024-02-21  2402.13705v4  Hyperuniformity and optimal transport of point processes
+-- abs:Rademacher AND abs:"uncertainty principle"
+-- abs:Nazarov AND abs:Nishry AND abs:Sodin
+-- abs:"Rademacher" AND abs:"small ball" AND abs:"trigonometric"
+
+== arXiv abstracts of the 2026 works citing [NNS]
+-- 2025-10-09 2510.08717v2 A probabilistic approach to strong natural boundaries
+   We study the local non-extendability of random power series beyond their disk of convergence. We show that random power series formed by independent coefficients which are asymptotically anti-concentrated admit the circle of radius of convergence as strong natural boundary, even in a Nevanlinna sense. Our results extend previous work of Breuer and Simon (2011) for the case of independent coefficients. Our motivation stems from the study of Padé approximants of random power series as a denoising tool.
+-- 2025-11-26 2511.21455v2 A simple proof of local universality for roots of Kac polynomials
+   Let $f_n$ be a random polynomial of degree $n$ with i.i.d. mean-zero and finite variance random coefficients. It is well known that the roots of $f_n$ cluster uniformly around the unit circle as $n$ grows large. We give a simple and self-contained proof of local universality for the correlation functions of the roots at the microscopic scale $1/n$ around a fixed point on the circle. While previous proofs of local universality were focused on studying the logarithmic potential of $f_n$, we instead directly compare the scaled random polynomial to a limiting Gaussian analytic function, and establ
+-- 2026-10-08 2610.11324v1 Universal Radial Laws for Random Polynomials: Erdős Problem #522 and Non-Universal Fluctua
+   We resolve Erdős Problem #522, posed in 1961, by proving that for random Littlewood polynomials the proportion of zeros in the closed unit disk converges almost surely to $1/2$. More generally, for partial sums of random power series with i.i.d. coefficients that are bounded, nondegenerate, and centrally symmetric, real Gaussian, or circular complex Gaussian, we prove that the proportion of zeros in the disk of radius $1+x/n$ converges almost surely to $\frac12(1+\coth x-1/x)$, uniformly in $x\in\mathbb{R}$. Thus almost all zeros lie at distance $O(1/n)$ from the unit circle. For random Little

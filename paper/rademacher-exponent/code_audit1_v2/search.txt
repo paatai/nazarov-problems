@@ -1,0 +1,58 @@
+== Crossref: the new reference [Na00] and the [NNS] DOI
+DOI 10.1007/978-3-0348-8378-8_20
+  title: ['Complete Version of Turan’s Lemma for Trigonometric Polynomials on the Unit Circumference']
+  container: ['Complex Analysis, Operators, and Related Topics']
+  authors: Fedor L. Nazarov
+  editors: 
+  pages: 239-246  year: 2000  publisher: Birkhäuser Basel
+  volume: None  issue: None
+DOI 10.1090/S1061-0022-2014-01300-3
+  title: ['Log-integrability of Rademacher Fourier series, with applications to random analytic functions']
+  container: ['St. Petersburg Mathematical Journal']
+  authors: F. Nazarov; A. Nishry; M. Sodin
+  editors: 
+  pages: 467-494  year: 2014  publisher: American Mathematical Society (AMS)
+  volume: 25  issue: 3
+
+== OpenAlex: works citing [NNS] (both records, journal and arXiv)
+  record W1975783709 2014 Log-integrability of Rademacher Fourier series, with applications to random analytic funct cited_by 19
+  distinct citing works: 20
+   2026  A probabilistic approach to strong natural boundaries
+   2026  A simple proof of local universality for roots of Kac polynomials
+   2026  Universal Radial Laws for Random Polynomials: Erdős Problem #522 and Non-Universal Fluctuations
+   2024  A characterization of random analytic functions satisfying Blaschke-type conditions
+   2024  Random analytic functions with a prescribed growth rate in the unit disk
+   2024  Diophantine approximation and coboundary equations
+   2024  The image of random analytic functions: coverage of the complex plane via branching processes
+   2024  The value distribution of random analytic functions on the unit disk
+   2023  $L_q$ norms and Mahler measure of Fekete polynomials
+   2023  Inequalities concerning maximum modulus and zeros of random entire functions
+   2022  Roots of random functions: A framework for local universality
+   2021  Variations on Salem–Zygmund results for random trigonometric polynomials: application to almost sure nodal asy
+   2021  Real roots of random polynomials with coefficients of polynomial growth: a comparison principle and applicatio
+   2019  Research Problems in Function Theory: Fiftieth Anniversary Edition
+   2018  Roots of random polynomials with coefficients of polynomial growth
+   2017  Remez-Type and Nikol’skii-Type Inequalities: General Relations and the Hyperbolic Cross Polynomials
+   2016  Distribution of zeroes of Rademacher Taylor series
+   2015  NORMING SETS AND RELATED REMEZ-TYPE INEQUALITIES
+   2013  Topics in the Value Distribution of Random Analytic Functions
+   None  Norming Sets and Related Remez-type Inequalities
+
+== arXiv API (newest first)
+-- all:"Rademacher Fourier series"
+   2015-07-09  1507.02340v1  Distribution of zeroes of Rademacher Taylor series
+   2013-01-03  1301.0529v1  Log-integrability of Rademacher Fourier series, with applications to random analytic functions
+-- all:"log-integrability" AND all:Rademacher
+   2013-01-03  1301.0529v1  Log-integrability of Rademacher Fourier series, with applications to random analytic functions
+-- all:"distributional inequality" AND all:Rademacher
+-- all:"spreading lemma"
+   2025-11-26  2511.21659v1  Nearly Tight Lower Bounds for Relaxed Locally Decodable Codes via Robust Daisies
+   2022-10-18  2210.09793v1  High-velocity tails of the inelastic and the multi-species mixture Boltzmann equations
+   2022-09-22  2209.11347v2  A second moment proof of the spread lemma
+   2020-10-06  2010.02541v2  On the size of maximal intersecting families
+   2003-01-20  math/0301217v2  Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions
+-- all:"Turan lemma" AND all:Rademacher
+-- all:"random signs" AND all:"small ball" AND all:Fourier
+-- all:"Nazarov" AND all:"small shifts"
+-- all:"Rademacher Taylor series"
+   2015-07-09  1507.02340v1  Distribution of zeroes of Rademacher Taylor series

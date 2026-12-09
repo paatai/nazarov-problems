@@ -1,0 +1,20 @@
+Auditor 1 (v2): build and rerun summary (2026-12-09, /tmp copies, nice 10, timeout 600).
+
+main.tex md5 2fa9321438611ef2c8d406a0de8077cb, main.pdf md5 8262ebf09d4d20726eaa3783f892bed7 (at start and at end).
+
+Build: four pdflatex passes on a fresh copy, each exit 0.
+  LaTeX warnings per pass: 422 / 0 / 0 / 0 (pass 1: undefined references only, as expected).
+  Final log: no warnings, no overfull or underfull boxes, no undefined references or citations.
+  pdftotext: 0 occurrences of "??".
+  pdfinfo: 25 pages, letter; Title as in \hypersetup; Author "Curated by Paata Ivanisvili"; Creator and Producer empty; no metadata stream.
+  Rebuilt PDF: 611783 bytes (same as committed); 64 differing bytes; identical after blanking CreationDate, ModDate and /ID.
+
+Labels (aux files of v1 = commit ac22af1f and v2): 58 v1 labels, all present in v2; only sec:open 8 -> 10 and
+  prob:three/two/discard 8.1/8.2/8.3 -> 10.1/10.2/10.3 change; 20 new labels (1.4, 1.5, 4.6, section 8, 8.1-8.9, eq. 8.1-8.2, section 9, 9.1-9.4).
+
+Bibliography: v1 -> v2 adds only [Na00]; all 12 entries cited.
+
+Code reruns (copies of code/ in /tmp):
+  check_v2.py:        24 PASS, ALL PASS; output md5 7f96132789b9ecf445e34486536c1870 = committed check_v2.txt.
+  check_constants.py: 30 PASS; output md5 3e21a3b8957dede7b715c1e1c844772f = committed check_constants.txt.
+  check_gain.py (this directory): see check_gain.txt, all PASS.
