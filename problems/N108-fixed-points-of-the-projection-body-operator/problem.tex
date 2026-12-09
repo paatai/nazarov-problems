@@ -35,7 +35,7 @@ operator in a small neighborhood of the unit ball}, arXiv:1003.4056 (2010), \S1,
 \emph{The unit ball is an attractor of the intersection body operator}, Adv. Math. \textbf{226} (2011), no.~3, 2629--2642,
 DOI 10.1016/j.aim.2010.07.018, \S1, p.~2631 \cite{FNRZ11}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (modest) --- structure of non-strictly-convex fixed points in $\R^3$, exclusion of several mixed types, and bodies of revolution (cylinders or strictly convex).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -105,7 +105,18 @@ above.
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+Notation: (FP) means $\Pi K=TK$ for some $T\in GL(d)$, and (P2) means $\Pi^2K=cK$. Every solution is an origin-symmetric zonoid $Z(\mu)$ with even generating measure $\mu$ on $S^{d-1}$.
+\begin{itemize}
+\item[(i)] \emph{(FP) implies (P2).} If $\Pi K=TK$, then $\Pi^2K=\frac{|\Pi K|}{|K|}K$ (equality case of the class reduction of Petty and Schneider, since $|\Pi K|/|K|^{d-1}$ is invariant under $GL(d)$).
+\item[(ii)] \emph{Products and polytopes.} $\Pi(K_1\times K_2)=|K_2|\,\Pi K_1\times|K_1|\,\Pi K_2$; hence linear images of products of segments, planar centrally symmetric convex bodies and Euclidean balls are fixed points, e.g.\ $\Pi(C\times[-h,h])=(4hR_{90}C)\times[-|C|,|C|]$. For zonotopes, and hence for polytopes, in every dimension: (FP) $\Leftrightarrow$ (P2) $\Leftrightarrow$ linear image of a product of segments and planar symmetric polygons (Weil's theorem; a proof by counting the hyperplanes of the associated matroid).
+\item[(iii)] \emph{Fixed points in $\R^3$ with finitely many segment summands.} If $K=Z(\mu)\subset\R^3$ satisfies (FP) and $\mu$ has finitely many atoms, then $K$ is strictly convex, or a linear image of a prism $C\times I$, or $\mu$ has a nonzero diffuse part together with $n\ge2$ atoms and exactly $n$ great circles carrying continuous mass, in one of two explicit incidence configurations. In particular no body of the form $Z+C$, $Z+I$ or $Z+C+I$ (with $Z\ne\{0\}$ a strictly convex zonoid, $C$ a strictly convex planar symmetric body and $I$ a segment, in any position) satisfies (P2), hence none satisfies (FP).
+\item[(iv)] \emph{Bodies of revolution in $\R^3$.} Every body of revolution satisfying (P2), in particular every fixed point, is a linear image of the cylinder $B^2\times[-1,1]$ or is strictly convex; for a non-ellipsoidal fixed point one may take $T=\mathrm{diag}(aU,b)$. The cylinder repels small strictly convex summands: the linearized normalized map at the cylinder has spectral radius between $\sqrt2$ and $\pi/2$ (numerically $\sqrt2$). Numerically, the only strictly convex bodies of revolution found to be fixed points are ellipsoids.
+\end{itemize}
+\noindent\emph{Still open:} whether a strictly convex zonoid of revolution with $\Pi Z=\mathrm{diag}(a,a,b)Z$ must be an ellipsoid (this would complete the classification of bodies of revolution: ellipsoids and cylinders); the mixed configurations in (iii) with $n\ge2$ atoms; fixed points with infinitely many segment summands; and the full classification.
+
+\noindent\emph{Credits.} (i) and the product formula in (ii) are known in substance (Weil bodies; Saroglou); Weil's theorem is due to Weil (1971), and the matroid proof is known in substance (Weil also counts facets). (iii), (iv) are new as far as we can tell.
+
+Audit record: \texttt{targets/projection-body-fixed-points/AUDIT.md}. Paper: in preparation.
 
 \begin{thebibliography}{FNRZ10}
 \bibitem[FNRZ10]{FNRZ10} A.~Fish, F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{The behavior of iterations of the

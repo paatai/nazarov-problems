@@ -1,3 +1,5 @@
+STATUS (2026-12-09 14:40 PT): VERIFIED (hostile + blind) → N108 PARTIAL (modest): ℝ³ structure of non-strictly-convex fixed points (prisms, restricted mixed types; Z+C, Z+I, Z+C+I excluded); bodies of revolution are cylinders or strictly convex; the cylinder repels strictly convex summands; Weil via matroids (known in substance). See AUDIT.md.
+
 STATUS (2026-12-09, note-writer + constructor A, first pass complete; nothing audited). Main new items: (FP) ⇒ (P2); a matroid
 proof of Weil's theorem; $\mathbb R^3$ trichotomy for non-strictly-convex fixed points; bodies of revolution solving (P2) are
 cylinders or strictly convex. Smallest missing lemma: Lemma S (`constructor_A.md` §8).

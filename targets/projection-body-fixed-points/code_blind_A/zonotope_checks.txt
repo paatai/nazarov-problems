@@ -1,0 +1,5 @@
+hexagon x segment: Pi^2K = cK ? True, c=105.9183709845, |PiK|/|K|=105.9183709845, 16 h |C| = 105.9183709845
+  Pi(CxI) == (4h R90 C) x [-|C|,|C|] ? True (scale 1.0)
+linear image of square x seg x hexagon in R^5: (P2)? True, c=9870934.682116555, |PiK|/|K|=9870934.68211653
+R3 exhaustive R^3 (13 directions, subsets 3..7, random lengths): {'total': 5671, 'P2': 691, 'eq': 691, 'ds': 691, 'mismatch': 0}
+R3 random R^4 (+30 forced direct sums): {'total': 571, 'P2': 230, 'eq': 230, 'ds': 230, 'mismatch': 0}

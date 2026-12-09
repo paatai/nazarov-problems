@@ -1,0 +1,21 @@
+t = 0.3
+  h_Pi2K(n) numeric 59.2172206690  predicted pi(pi+4t)^2 = 59.2172206641
+  theta=0.01: face-radius estimate 5.671528  predicted 4 pi t^2 (pi+4t) = 4.910226
+  theta=0.003: face-radius estimate 5.168174  predicted 4 pi t^2 (pi+4t) = 4.910226
+  theta=0.001: face-radius estimate 5.005199  predicted 4 pi t^2 (pi+4t) = 4.910226
+  h_Pi2K/h_K at theta=0..pi/2: 59.2172 59.2558 64.4334 75.1265 94.7837 134.7912 248.7146
+  (P2) would need face radius/t = h_Pi2K(n): 16.3674 vs 59.2172
+t = 1.0
+  h_Pi2K(n) numeric 160.2285943596  predicted pi(pi+4t)^2 = 160.2285943465
+  theta=0.01: face-radius estimate 93.095839  predicted 4 pi t^2 (pi+4t) = 89.743900
+  theta=0.003: face-radius estimate 90.911556  predicted 4 pi t^2 (pi+4t) = 89.743900
+  theta=0.001: face-radius estimate 90.182416  predicted 4 pi t^2 (pi+4t) = 89.743900
+  h_Pi2K/h_K at theta=0..pi/2: 160.2286 155.8239 165.3174 182.7380 208.2786 245.9887 307.0448
+  (P2) would need face radius/t = h_Pi2K(n): 89.7439 vs 160.2286
+t = 2.5
+  h_Pi2K(n) numeric 542.5576301057  predicted pi(pi+4t)^2 = 542.5576300611
+  theta=0.01: face-radius estimate 1046.585706  predicted 4 pi t^2 (pi+4t) = 1032.138273
+  theta=0.003: face-radius estimate 1037.218124  predicted 4 pi t^2 (pi+4t) = 1032.138273
+  theta=0.001: face-radius estimate 1034.058342  predicted 4 pi t^2 (pi+4t) = 1032.138273
+  h_Pi2K/h_K at theta=0..pi/2: 542.5576 523.0411 545.2448 578.4740 619.0017 668.8867 734.3613
+  (P2) would need face radius/t = h_Pi2K(n): 412.8553 vs 542.5576

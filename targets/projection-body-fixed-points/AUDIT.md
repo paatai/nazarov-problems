@@ -1,0 +1,45 @@
+# AUDIT — projection-body-fixed-points (P068-Q2 / P076-Q2 / N108, fixed points of the projection body operator)
+
+Curated by Paata Ivanisvili.
+
+## Claims under audit (constructor A, finished 2026-12-09 14:06 PT; `constructor_A.md`, 483 lines)
+[proved]: Prop. 1.5 ((FP) ΠK = TK ⟹ (P2) Π²K = (|ΠK|/|K|)K, by Schneider's class reduction); Props 1.1–1.4 (product formula Π(K₁×K₂) = |K₂|ΠK₁ × |K₁|ΠK₂; linear
+images of products of segments, planar symmetric bodies and balls solve (FP); prism constant 4); Lemma 2.1, Thm 2.2 (Weil's theorem for zonotopes and polytopes in
+every dimension via matroid hyperplane counting — Greene's theorem and Sylvester–Gallai); Lemmas 3.1–3.2, Thm 3.3 (ℝ³ trichotomy for fixed points whose generating
+measure has finitely many atoms: strictly convex / linear image of a prism / mixed types); Thm 3.5, Cor. 3.6 (no solution of the form Z+C, Z+I, Z+C+I with Z a
+strictly convex zonoid, C a strictly convex planar body, I a segment); Thm 4.1 (bodies of revolution solving (P2) or (FP) are cylinders or strictly convex; normal
+form of T); Prop. 4.2 (linearization at the cylinder: √2 ≤ r(L) ≤ π/2, so the cylinder repels small strictly convex summands); §5 cube first variation.
+[numerical]: strictly convex bodies of revolution — only ellipsoids found. Missing: Lemma S (a strictly convex zonoid of revolution with ΠZ = diag(a,a,b)Z is an
+ellipsoid) and Lemma M (mixed configurations with n ≥ 2 atoms).
+
+## Launched (2026-12-09 14:08 PT)
+- Hostile audit A: bc-a9955fa6… → `audit_hostile_A.md`.
+- Blind reconstruction A, level 1 (R1 = Prop. 1.5, R2 = products, R3 = Weil for zonotopes, R4 = Thm 3.5, R5 = Thm 4.1, R6 = Thm 3.3, R7 = Prop. 4.2):
+  bc-7c7c913a… → `blind_reconstruction_A.md`.
+
+## Hostile audit A (bc-a9955fa6…), finished 2026-12-09 14:38 PT — recorded by the coordinator
+Every [proved] claim VALID or VALID WITH FIXES; no fatal or serious mathematical error. Serious (novelty only): the proof of Thm 2.2 is not new — Weil 1971
+already counts zonotope facets and settles the equality case with real projective incidence theorems, so the matroid version is KNOWN IN SUBSTANCE. Moderate:
+the §5 tag "[proved, formal]" must read [formal]; one first-variation sub-claim fails for a general perturbation. Minor: degenerate cases in Lemma 3.1 and Cor. 1.4,
+citations, two misreported numbers. Numerics reproduce; an independent computation supports r(L) ≈ √2. Novelty: Thms 3.3, 3.5, 4.1, Cor. 3.6 and Prop. 4.2 NEW AS FAR
+AS WE CAN TELL; Prop. 1.5 KNOWN IN SUBSTANCE (equality case of the class reduction); products KNOWN IN SUBSTANCE (Weil bodies; Saroglou 2015).
+
+## Blind reconstruction A (bc-7c7c913a…), finished 2026-12-09 14:40 PT — recorded by the coordinator
+R1–R7 reconstructed independently; no counterexample or fatal gap. R1, R2 proved, constants confirmed; R3 proved by counting matroid hyperplanes (Greene's theorem,
+Sylvester–Gallai); R4, R5 proved by comparing Π²K's face and support value at the normal of the planar face; in R5 every valid T is diag(aU, b); R6 proved and
+sharpened (R4 rules out the one-atom/one-circle case); R7 proved for the explicit operator L; numerically r(L) = √2, so π/2 is not sharp.
+
+## Coordinator's verdict (2026-12-09 14:40 PT)
+**VERIFIED (hostile audit + blind reconstruction, level 1):**
+- every solution of ΠK = TK satisfies Π²K = (|ΠK|/|K|)K (known in substance);
+- linear images of products of segments, planar centrally symmetric convex bodies and Euclidean balls are fixed points, e.g. Π(C×[−h,h]) = (4hR₉₀C)×[−|C|,|C|]
+  (known in substance); Weil's polytope theorem holds in every dimension (known; the matroid proof is known in substance);
+- in ℝ³, a fixed point whose generating measure has finitely many atoms is strictly convex, a linear image of a prism C×I, or of an explicit mixed type with n atoms
+  and n great circles carrying continuous mass, n ≥ 2 after the exclusions; no fixed point has the form Z+C, Z+I or Z+C+I (Z strictly convex zonoid, C strictly convex
+  planar body, I a segment) — NEW AS FAR AS WE CAN TELL;
+- every body of revolution in ℝ³ solving Π²K = cK (in particular every fixed point) is a linear image of the cylinder B²×[−1,1] or strictly convex, and then
+  T = diag(aU, b) — NEW AS FAR AS WE CAN TELL;
+- the cylinder repels small strictly convex summands: the linearized normalized map has spectral radius in [√2, π/2] (numerically √2) — NEW AS FAR AS WE CAN TELL.
+Apply the hostile's fixes (§5 tag; first-variation sub-claim; degenerate cases; citations; numbers). **N108 → PARTIAL (modest).** Open: Lemma S (strictly convex
+zonoids of revolution), Lemma M (mixed configurations), fixed points with infinitely many atoms, and the full classification. Paper:
+`paper/projection-body-fixed-points/` (version 1).
