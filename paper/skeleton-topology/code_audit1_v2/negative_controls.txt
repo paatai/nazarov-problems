@@ -1,0 +1,5 @@
+N1 s2 guess moved to v (type check of s2, K1): exit 0, 71 s; ALL FAILURES: ['s2 is saddle', 'types of s2 (w>1) and t2 (w<-1), from the Arb enclosure of w', 'order m<s2<v<b<t2', 'uniqueness disk s2', 'exclusion on W and on the e1 enclosure'] | RESULT: NOT CERTIFIED
+N2 saddle uniqueness disks shrunk to radius 1e-6 (exact box_in_disk, K3): exit 0, 70 s; ALL FAILURES: ['exclusion on W and on the e1 enclosure'] | RESULT: NOT CERTIFIED
+N3 P1 extended back over the saddle (distance check over P1, K2): exit 0, 71 s; ALL FAILURES: ['initial box s1->v', 'tube s1->v', 'initial box s1->m', 'tube s1->m', 'initial box t1->u', 'tube t1->u', 'initial box t1->m', 'tube t1->m', 'initial box t2->u', 'tube t2->u'] | RESULT: NOT CERTIFIED; K2 lines with False: 5
+N4 centre of the zero a shifted by 3e-10 (Krawczyk test for zeros): exit 0, 68 s; ALL FAILURES: ['Krawczyk zero a'] | RESULT: NOT CERTIFIED
+N5 (C6) tested on the vertical line through s1 instead of Re a: exit 0, 71 s; ALL FAILURES: ['segment from Re a to a avoids e1'] | RESULT: NOT CERTIFIED

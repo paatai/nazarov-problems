@@ -1,0 +1,21 @@
+certificate rerun inside this check: CERTIFIED []
+
+(C4) exact disjointness of P1 and the tube pieces from the Krawczyk squares of the ten critical points
+  18510 (piece, point) pairs, all disjoint: True  (ten points: ['m', 's1', 's1*', 's2', 't1', 't1*', 't2', 'u', 'u*', 'v'])
+(C4)+ the zeros a, conj(a), b (closed disks of radius rho_0) versus P1 and the tube pieces
+  all separated: True; float distances to the nearest piece: {'a': np.float64(0.8081), 'a*': np.float64(1.0103), 'b': np.float64(0.6897)}
+
+(C6) exact: pieces of E_{s1,v}, E_{s1,m} versus [Re a~ -+ rho_0] x [0, Im a~ + rho_0]
+  686 pieces, all disjoint: True; pieces whose x-range ends within 1e-6 of Re a~: 0
+
+(C5) marking as defined in the paper (exact), flood fill, W and W+
+  marked squares: paper definition 4168, without enlargement 4168, program 4168; paper == program: True; unenlarged <= program: True
+  marked squares meeting the frame of R (paper definition): 0
+  W: own BFS on the paper marking 41024 squares, program 41024, equal: True
+  W+ (paper definition) 41028 squares, program W u EXTRA 41028, equal: True; E_{s1} squares meeting the frame: 0
+    square of W+ not in W: centre 5.2266-1.0547i, distance to m~ 2.658, to s1~ 1.716, to conj(s1~) 0.401
+    square of W+ not in W: centre 5.2266+1.0547i, distance to m~ 2.658, to s1~ 0.401, to conj(s1~) 1.716
+    square of W+ not in W: centre 5.2578-0.9609i, distance to m~ 2.651, to s1~ 1.621, to conj(s1~) 0.303
+    square of W+ not in W: centre 5.2578+0.9609i, distance to m~ 2.651, to s1~ 0.303, to conj(s1~) 1.621
+
+SUMMARY (C4) True, (C4) zeros True, (C6) True, (C5) marking equal True, W equal True, W+ equal True
