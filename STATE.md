@@ -1018,6 +1018,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
   the verbatim sentence is recovered).
 - bonnesen-constant-sections (N110, constant maximal sections + constant projections in ℝ³): note-writer + constructor A (bc-4d15d9bf…).
   Mechanisms: bodies of revolution; exact second-order perturbation near the ball (the odd part is invisible to first order).
+  Constructor A done (04:45 PT; unaudited): open; Theorem 1 (M_K ≡ P_K pointwise ⟹ ball, d ≥ 3, no regularity); Theorem 2 (a mirror
+  hyperplane ⟹ c_1 = c_2 ⟹ ball; bodies of revolution excluded globally; a counterexample is chiral or S_{4m}); second order: P_K − M_K =
+  ½V_f + O(ε³), so the problem at second order is V_φ ≡ const for odd φ; polynomial rigidity (top harmonic β_L proj_{2L}(φ_L²), β_L > 0);
+  finite-dimensional local theorem (h_K − 1 ∈ ⊕_{k≤L}H_k near the ball ⟹ ball); analytic families with polynomial leading term are balls;
+  missing Lemma V (smooth odd φ with V_φ const ⟹ φ ∈ H_1); numerics to degree 19. Hostile audit A (bc-2dcbfe9f…) and blind A (level 1,
+  bc-8b98f1f6…; blind_statements_A.md R1–R6) launched.
 - conditional-gauge-proof (N174, probabilistic proof of the FNV reverse Jensen bound for the conditional gauge): note-writer + constructor A
   (bc-adc73e34…). Mechanisms: model case ℝ^n / ball under Kato-type smallness via path decomposition + 3G + Khasminskii; then towards
   ‖T‖_{L²(ω)} < 1; careful novelty check against conditional gauge theory.

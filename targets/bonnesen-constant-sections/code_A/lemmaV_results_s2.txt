@@ -1,0 +1,16 @@
+built L=3: D=7, Nu(half)=64, Nth=8, 0.1s
+RESULT L=3 s=2.0: min J = 5.224760e+01; relative oscillation of V at minimizer = 1.4643e+00; degree profile = 3:1.000
+built L=5: D=18, Nu(half)=144, Nth=12, 0.3s
+RESULT L=5 s=2.0: min J = 4.506297e+01; relative oscillation of V at minimizer = 1.4632e+00; degree profile = 3:0.990, 5:0.010
+built L=7: D=33, Nu(half)=256, Nth=16, 1.4s
+RESULT L=7 s=2.0: min J = 4.380754e+01; relative oscillation of V at minimizer = 1.5670e+00; degree profile = 3:0.988, 5:0.011, 7:0.001
+built L=9: D=52, Nu(half)=400, Nth=20, 3.3s
+RESULT L=9 s=2.0: min J = 4.052491e+01; relative oscillation of V at minimizer = 1.5235e+00; degree profile = 3:0.989, 5:0.008, 7:0.001, 9:0.002
+built L=11: D=75, Nu(half)=576, Nth=24, 7.9s
+RESULT L=11 s=2.0: min J = 3.983742e+01; relative oscillation of V at minimizer = 1.5245e+00; degree profile = 3:0.989, 5:0.009, 7:0.000, 9:0.002, 11:0.000
+built L=13: D=102, Nu(half)=784, Nth=28, 17.4s
+RESULT L=13 s=2.0: min J = 3.951129e+01; relative oscillation of V at minimizer = 1.5295e+00; degree profile = 3:0.988, 5:0.009, 7:0.000, 9:0.002, 11:0.000, 13:0.000
+built L=15: D=133, Nu(half)=1024, Nth=32, 36.5s
+RESULT L=15 s=2.0: min J = 3.868335e+01; relative oscillation of V at minimizer = 1.5272e+00; degree profile = 3:0.983, 5:0.011, 7:0.002, 9:0.003, 11:0.001, 13:0.000, 15:0.000
+built L=17: D=168, Nu(half)=1296, Nth=36, 64.6s
+RESULT L=17 s=2.0: min J = 3.831141e+01; relative oscillation of V at minimizer = 1.5253e+00; degree profile = 3:0.978, 5:0.014, 7:0.003, 9:0.004, 11:0.001, 13:0.000, 15:0.000, 17:0.000
