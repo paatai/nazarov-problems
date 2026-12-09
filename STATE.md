@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-09 07:01 PT (= 15:01 UTC; hour ~83 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-09 08:30 PT (= 16:30 UTC; hour ~85 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -1156,6 +1156,13 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Theorem C4? Proposition C′ already needs only C²).
 - bergman-angular-mass (N062, Marshall–Smith angular mass without univalence): note-writer + constructor A (bc-86f8abba…): explicit range of
   openings via Huang's Ortel–Smith theorem and an explicit bound on C₀; counterexample search; special classes (real coefficients, k-valent).
+
+## Queue (checkpoint 08:30 PT)
+- Load average 22 on 8 cores at this checkpoint (paper audits re-running scripts at nice 0, plus niced constructor searches); new waves deferred
+  until the load drops. Next in line: barker-larman-planar (N116) constructor E — turn the verified ε-counterexample (defect ≤ 2.7·10⁻⁹¹, M256
+  body) into an exact counterexample by a Newton–Kantorovich argument with explicit constants in an analytic (Gevrey/analytic-strip) class
+  (Nash–Moser-lite; the tiny residual may close the scheme), computer-assisted; and a third pass on reflectionless-products (N060, half-line
+  measures with growth between R^β and R^(1+β/2)).
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
