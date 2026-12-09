@@ -1,0 +1,23 @@
+Paper audit 1 -- almost-periodic-centre -- build and numerical checks (summary)
+
+Inputs (md5 checked):
+  main.tex           a2ca6507eda1851670be5a33d8423638
+  main.pdf           27c3f094345ad5ffbb91c2a98c5102f4
+  code/checks.py     c6c035e67d8198446db3f4aae59130fa
+  code/checks_out.txt 36d2ec40500d8e462f95bd37d8dceafb
+
+Build: fresh copy of main.tex in /tmp/audit1_build, pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023),
+  4 passes of: timeout 600 nice -n 10 pdflatex -interaction=nonstopmode -halt-on-error main.tex
+  each pass exit 0; final pass: "Output written on main.pdf (15 pages, 510194 bytes)."
+  main.log: 0 Overfull/Underfull boxes, 0 undefined or multiply defined references/citations,
+            no "Rerun" request after pass 4 ("File `main.out' has not changed").
+  PDF metadata: Title "Almost periodicity at the centre from almost periodicity on the circle",
+                Author "Curated by Paata Ivanisvili", Creator and Producer empty, Pages 15.
+  cmp -l rebuilt.pdf committed main.pdf: 68 differing bytes, all inside /CreationDate, /ModDate
+  and the trailer /ID; pdftotext -layout of both PDFs: byte-identical (82549 bytes each).
+
+Numerical checks: OMP_NUM_THREADS=1 nice -n 10 timeout 600 python3 checks.py (fresh copy in /tmp/audit1_code, 3.2 s)
+  output md5 36d2ec40500d8e462f95bd37d8dceafb = committed code/checks_out.txt (cmp: identical).
+
+DOI check: doi_check_out.txt (12 DOIs of the bibliography resolved to registered metadata;
+  title, venue, volume, pages, year, authors agree with the bibliography entries).

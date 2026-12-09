@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 16:03 PT (= 00:03 UTC; hour ~69 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 16:05 PT (= 00:05 UTC; hour ~69 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -603,8 +603,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   and blind level 1 (blind_reconstruction_N231.md; bc-2e8d7228…; 14:51 PT: H1–H3 VALID); hostile 14:20 PT: VALID WITH FIXES. **VERIFIED (14:52 PT):
   Theorems A, A′, B, C, Cor C → N231 SOLVED** (standalone paper drafted 15:39 PT: paper/almost-periodic-centre, 15 pp., md5 a2ca6507… / 27c3f094…;
   Theorem A stated for H^∞ and a.e. ζ (more general than the constructor's — auditors to check coverage); flagged: second proof of R, the A′ proof,
-  the Nevanlinna example blind-only; commit 62ed83a7; paper audits 1 (bc-23164350…) and 2 (bc-af3370c0…) running; mini-observations paper needs a
-  correction after it));
+  the Nevanlinna example blind-only; commit 62ed83a7; paper audit 2 (bc-af3370c0…) running; paper audit 1 (16:04 PT): PASS WITH FIXES, 1 required
+  (one sentence after Question 3 uses Theorem A(b), which gives only Bochner almost periodicity — replacement from the proof of A(a)); Theorem A proved in
+  its full stated scope (H^∞, a.e. ζ, every z); mini-observations paper needs a correction after the paper is final));
   N123 Problem local
   (flotation-homothety constructor_B.md; bc-69661e7b…; done 13:50 PT: Theorem B — Problem local answered POSITIVELY with m = 9, ε = 1/25, absolute γ
   (normalised threshold 2·10⁻⁶); corollaries C1 (C^{9,α} classes) and C2 (uniform neighbourhood on [D_0, ½)); m = 2 open; commit 9e47c29f; hostile B
