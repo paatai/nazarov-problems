@@ -1,0 +1,22 @@
+(1) GL-invariance of P:
+   P(Z) = 8.000000000000   P(TZ) = 8.000000000000
+   P(Z) = 8.000000000000   P(TZ) = 8.000000000000
+   P(Z) = 8.000000000000   P(TZ) = 8.000000000000
+(2) class reduction P(Pi Z) <= P(Z):
+   random5      P(Z) = 8.0000000000  P(Pi Z) = 7.9539748089  diff = 4.603e-02
+   random4      P(Z) = 8.0000000000  P(Pi Z) = 7.9858749056  diff = 1.413e-02
+   hex prism    P(Z) = 8.0000000000  P(Pi Z) = 8.0000000000  diff = -6.217e-15
+   cube         P(Z) = 8.0000000000  P(Pi Z) = 8.0000000000  diff = 7.994e-15
+   prism+extra  P(Z) = 8.0000000000  P(Pi Z) = 7.9653699744  diff = 3.463e-02
+(3) prisms: Pi^2 Z = c Z with c = |Pi Z|/|Z|
+   hex prism  c = 232.7876285373  max rel |h_Pi2Z - c h_Z| = 4.21e-16
+   cube       c = 64.0000000000  max rel |h_Pi2Z - c h_Z| = 4.17e-16
+(4) Greene/Motzkin counts (points vs spanned planes = generator directions of Pi Z):
+   random5                                       points =   5  planes =  10
+   random4                                       points =   4  planes =   6
+   hex prism                                     points =   4  planes =   4
+   cube                                          points =   3  planes =   3
+   prism+extra                                   points =   5  planes =   6
+   random7                                       points =   7  planes =  21
+   near-pencil 6                                 points =   6  planes =   6
+   two lines in RP^2 (3+3, not a near-pencil)    points =   6  planes =  11

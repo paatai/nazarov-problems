@@ -1,0 +1,32 @@
+(1) projection lemma on zonotopes
+   5 random pairs (K1: 6 generators, C: 4 generators in e3^perp), 250 directions: max rel. error 5.22e-16
+(2) adjoint of the cylinder operator L
+   L*1(0) = 1.5707963268 (pi/2 = 1.5707963268);  L*1(pi/2) = 1.2732395447 (4/pi = 1.2732395447)
+   min L*1 = 1.2732395447, max L*1 = 1.5707963268, monotone decreasing: True
+   d/dt L*1 at t = sin^2 theta = 0: exact 2(1/pi - pi/8) = -0.148778
+   k = 10: max (L*)^k 1 = 3.894105e+01, divided by 2^(k/2): 1.2169, two-step ratio sqrt(v_k/v_(k-2)) = 1.430889, values at the ends: 32.0000, 32.0000 (2^(k/2) = 32)
+   k = 20: max (L*)^k 1 = 1.339257e+03, divided by 2^(k/2): 1.3079, two-step ratio sqrt(v_k/v_(k-2)) = 1.421519, values at the ends: 1024.0000, 1024.0000 (2^(k/2) = 1024)
+   k = 30: max (L*)^k 1 = 4.437225e+04, divided by 2^(k/2): 1.3541, two-step ratio sqrt(v_k/v_(k-2)) = 1.417937, values at the ends: 32768.0001, 32768.0001 (2^(k/2) = 32768)
+   k = 40: max (L*)^k 1 = 1.446406e+06, divided by 2^(k/2): 1.3794, two-step ratio sqrt(v_k/v_(k-2)) = 1.416246, values at the ends: 1048576.0076, 1048576.0061 (2^(k/2) = 1048576)
+   sqrt 2 = 1.414214
+(3) rev_iterate.json: max|h-1| at step 40
+   mix_t0.02      dev(1) = 4.041e-01   dev(40) = 3.850e-04   singular fraction(40) = 0.0e+00
+   mix_t0.1       dev(1) = 3.648e-01   dev(40) = 1.650e-04   singular fraction(40) = 0.0e+00
+   mix_t0.3       dev(1) = 2.737e-01   dev(40) = 1.318e-04   singular fraction(40) = 0.0e+00
+   mix_t0.6       dev(1) = 1.510e-01   dev(40) = 1.244e-04   singular fraction(40) = 0.0e+00
+   mix_t0.9       dev(1) = 3.736e-02   dev(40) = 1.223e-04   singular fraction(40) = 0.0e+00
+   ball+0.3disc   dev(1) = 2.905e-02   dev(40) = 1.224e-04   singular fraction(40) = 0.0e+00
+   ball+0.3seg    dev(1) = 7.721e-02   dev(40) = 1.227e-04   singular fraction(40) = 0.0e+00
+   cyl+1e-3ball   dev(1) = 4.137e-01   dev(40) = 5.487e-03   singular fraction(40) = 0.0e+00
+   random0        dev(1) = 1.511e-02   dev(40) = 1.221e-04   singular fraction(40) = 0.0e+00
+   random1        dev(1) = 7.033e-02   dev(40) = 1.231e-04   singular fraction(40) = 0.0e+00
+   random2        dev(1) = 3.606e-02   dev(40) = 1.225e-04   singular fraction(40) = 0.0e+00
+   spindle        dev(1) = 1.226e-02   dev(40) = 1.219e-04   singular fraction(40) = 0.0e+00
+   lens           dev(1) = 3.108e-02   dev(40) = 1.217e-04   singular fraction(40) = 0.0e+00
+   10 of 13 starts are below 1.4e-4 at step 40
+   cyl+1e-3ball, singular fraction at steps 10, 16, 20, 22, 25, 28: 9.72e-01, 7.91e-01, 3.88e-01, 1.50e-01, 1.55e-02, 2.82e-07
+(4) discretised Pi of the unit ball
+   h(e1) = 3.1412676, h(e3) = 3.1422498, errors 3.25e-04, 6.57e-04
+(5) Richardson extrapolation in 1/N of the Perron eigenvalues in cyl_linear.json
+   N = 60, 120: 1.414421
+   N = 120, 200: 1.414244

@@ -1,0 +1,7 @@
+residual at discrete ball: 9.237055564881302e-14
+0 amp 0.5  residual 2.1e-14  dist to ball (log) 3.65e-13  nfev 16  3s
+1 amp 1.0  residual 2.4e-14  dist to ball (log) 3.63e-13  nfev 33  6s
+2 amp 2.0  residual 2.1e-14  dist to ball (log) 3.35e-13  nfev 31  6s
+3 amp 3.0  residual 2.3e-14  dist to ball (log) 3.78e-13  nfev 11  2s
+4 amp 1.5  residual 2.1e-14  dist to ball (log) 3.55e-13  nfev 9  1s
+5 amp 2.5  residual 1.8e-14  dist to ball (log) 3.59e-13  nfev 11  2s

@@ -1425,6 +1425,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   independently. Novelty: Thms 3.3, 3.5, 4.1, Cor. 3.6, Prop. 4.2 NEW AFAWCT; Prop. 1.5 KNOWN IN SUBSTANCE. Awaiting blind A.
   Blind A done (14:40 PT, bc-7c7c913a…): R1–R7 reconstructed, no counterexample (R6 sharpened; T = diag(aU, b); r(L) = √2 numerically). **VERIFIED → N108
   PARTIAL (modest)** (14:40 PT; AUDIT.md created; problems.yaml, sheet, NOTE, README updated). Paper v1 writer launched.
+  Paper v1 drafted (15:27 PT; 15 pp.; md5 66084da6… / f38137b7…; clean build; flagged: Weil 1971 and Chen–Feng–Li–Xi–Xu not seen; Gardner/Schneider locators
+  unchecked; dBE48, Pet71, Kol05 data from memory; two new arguments (face lemma, Case B bookkeeping, ‡) checked by neither pass; r(L) = √2 numerical; cube
+  remark formal). Source, STATUS, code committed (PDF held back); paper audits launched.
 
 ## Twenty-ninth wave (launched 2026-12-09 14:32 PT; ~3 h, ≤ 2 cores at nice 10; STILL OPEN)
 - busemann-petty-5-8 (N112, N113 = fifth and eighth Busemann–Petty problems): note-writer + constructor A (bc-0ecae38c…): bodies of revolution (1D

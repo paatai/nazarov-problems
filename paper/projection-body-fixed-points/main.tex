@@ -1,0 +1,631 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Fixed points of the projection body operator in R3: prisms, mixed configurations and bodies of revolution},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\newtheorem{conjecture}[equation]{Conjecture}
+\newtheorem*{lemmaS}{Lemma S}
+\newtheorem*{lemmaM}{Lemma M}
+\theoremstyle{definition}
+\newtheorem{definition}[equation]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+\theoremstyle{plain}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{thmL}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+\newtheorem{innerprop}{Proposition}
+\newenvironment{propL}[1]{\renewcommand\theinnerprop{#1}\innerprop}{\endinnerprop}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Sp}{S^2}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\pr}{\mathrm{pr}}
+\newcommand{\lamb}{\bar\lambda_E}
+\newcommand{\sym}{\mathrm{Sym}}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\wg}{\wedge}
+\newcommand{\dpm}[1]{\delta_{\pm #1}}
+\newcommand{\newinpaper}{\textup{(\textdaggerdbl)}}
+\newcommand{\formal}{\textup{[formal]}}
+\newcommand{\numerical}{\textup{[numerical]}}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\spn}{span}
+
+\begin{document}
+
+\title[Fixed points of the projection body operator]{Fixed points of the projection body operator in $\R^3$:\\ prisms, mixed configurations and bodies of revolution}
+
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52A20; Secondary 52A40, 52A39, 05B35, 52C35}
+\keywords{Projection body, zonoid, generating measure, fixed point, Petty's conjecture, Weil's theorem, matroid, Sylvester--Gallai theorem, body of revolution}
+
+\begin{abstract}
+For a convex body $K\subset\R^d$ let $\Pi K$ be its projection body. The bodies with $\Pi K=TK$ for some $T\in GL(d)$, and those with $\Pi^2K=cK$, include the ellipsoids and all linear images of products of segments, centrally symmetric planar convex bodies and balls. Weil classified the polytopes among them, and near the ball only ellipsoids occur, but a description of all of them is open. We study the problem in $\R^3$ through the generating measures of zonoids. If $\Pi K=TK$ and the generating measure of $K$ has finitely many atoms, then $K$ is strictly convex, or a linear image of a prism $C\times[-1,1]$, or its generating measure has a nonzero part charging no great circle together with $n\ge2$ atoms and exactly $n$ great circles carrying non-atomic mass, arranged in one of two explicit incidence configurations. No body $Z+C$, $Z+I$ or $Z+C+I$, where $Z$ is a zonoid whose generating measure charges no great circle, $C$ a strictly convex planar body and $I$ a segment, satisfies $\Pi^2K=cK$. Consequently a body of revolution with $\Pi^2K=cK$ is a linear image of the cylinder $B^2\times[-1,1]$ or strictly convex, and if a body of revolution which is not an ellipsoid satisfies $\Pi K=TK$, then $T=\diag(aU,b)$ in adapted coordinates. The linearization at the cylinder in the direction of strictly convex summands is an explicit positive operator with spectral radius between $\sqrt2$ and $\pi/2$, numerically equal to $\sqrt2$. In numerical experiments among strictly convex bodies of revolution only ellipsoids were found. We also record three facts that are known in substance: every solution of $\Pi K=TK$ satisfies $\Pi^2K=\frac{|\Pi K|}{|K|}K$; the product formula behind the known solutions; and a matroid form of Weil's proof of his theorem.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}
+A \emph{convex body} is a compact convex set with nonempty interior. For a convex body $K\subset\R^d$, $d\ge2$, the \emph{projection body} $\Pi K$ is the convex body with support function
+\begin{equation}\label{eq:defPi}
+h_{\Pi K}(u)=\vol_{d-1}(K|u^\perp),\qquad u\in S^{d-1},
+\end{equation}
+where $K|u^\perp$ is the orthogonal projection of $K$ onto $u^\perp$. The operator $\Pi$ commutes with orthogonal maps, $\Pi(K+x)=\Pi K$, $\Pi B^d=\kappa_{d-1}B^d$ with $\kappa_{d-1}$ the volume of the unit ball of $\R^{d-1}$, $\Pi[-1,1]^d=2^{d-1}[-1,1]^d$, and
+\begin{equation}\label{eq:affine}
+\Pi(TK)=|\det T|\,T^{-t}\,\Pi K,\qquad T\in GL(d)
+\end{equation}
+(see \cite[Chapter~4]{Gar06}). In the introduction of their paper on the intersection body operator, Fish, Nazarov, Ryabogin and Zvavitch write \cite[\S1]{FNRZ11} (references renamed; the same paragraph is in \cite[\S1]{FNRZ10}):
+\begin{quote}
+We also note that a similar question for projection bodies (see \cite{Gar95,Kol05}) is much better understood. It is quite easy to observe that the projection body of a cube is again (a dilation of) a cube. W.~Weil (see \cite{Wei71}) described the polytopes that are stable under the projection body operation. Still the general question of the description of all fixed points remains open.
+\end{quote}
+The ``similar question'' is that of the fixed points of the intersection body operator, which has since been settled by Milman, Shabelman and Yehudayoff \cite{MSY25}. By \eqref{eq:affine} the natural readings of ``fixed point'' for $\Pi$ are
+\begin{align*}
+&\textup{(FP)}\qquad \Pi K=TK\quad\text{for some }T\in GL(d),\\
+&\textup{(P2)}\qquad \Pi^2K=cK\quad\text{for some }c>0 .
+\end{align*}
+Both classes are invariant under $GL(d)$, since $\Pi(SK)=|\det S|S^{-t}T S^{-1}\cdot SK$ when $\Pi K=TK$, and $\Pi^2(SK)=|\det S|^{d-2}S\,\Pi^2K$. Solutions of either equation are origin-symmetric zonoids, being linear images or dilates of projection bodies.
+
+Equation (P2) is the equality case of an inequality of Schneider. Petty's functional $P(K)=|\Pi K|\,|K|^{1-d}$ is $GL(d)$-invariant, and Petty conjectured \cite{Pet71} that for $d\ge3$ it is minimized exactly by the ellipsoids. Schneider observed \cite{Sch87}, \cite[p.~570]{Sch14} that $P(\Pi K)\le P(K)$, with equality if and only if $\Pi^2K$ is homothetic to $K$, so that every minimizer satisfies $\Pi^2K=\frac{|\Pi K|}{|K|}K$; this is recalled by Saroglou and Zvavitch \cite[\S1]{SZ17} and by Milman, Shabelman and Yehudayoff \cite[\S9.2]{MSY25}, who call the classification of the solutions of (P2) in $\R^n$, $n\ge3$, ``very interesting'' and note that the polytopes among them were classified by Weil. Gardner's 2026 update \cite{Gar26} of his book reports on this question under Problem~4.4 of \cite{Gar06} and lists only the local results described below.
+
+\subsection{Known results}\label{sec:known}
+\emph{Polytopes.} Weil \cite{Wei71} proved that a polytope $P\subset\R^d$ has $\Pi^2P$ homothetic to $P$ if and only if $P$ is a linear image of a cartesian product of centrally symmetric planar polygons and segments (as stated in \cite[\S1]{SZ17} and \cite[\S9.2]{MSY25}). We have not seen Weil's paper; according to Bourgain and Lindenstrauss \cite[\S1]{BL88} his proof counts the facets of zonotopes and analyses the case of equality with incidence theorems for points and hyperplanes in real projective space \cite{Mot51,KM58}.
+
+\emph{Near the ball.} Saroglou and Zvavitch \cite{SZ17} proved that if a linear image of $K$ has curvature function close to $1$, then the iterates $\Pi^mK$ converge to the ball in the Banach--Mazur distance; in particular solutions of (P2) in this class are ellipsoids. Ivaki \cite{Iva18} proved that the solutions of (P2) in a $C^2$-neighbourhood of the ball are origin-centred ellipsoids, and Ortega-Moreno and Schuster \cite{OMS21} proved the analogous statement for regular even Minkowski valuations.
+
+\emph{Zonoids in $\R^3$.} Saroglou \cite{Sar15} proved that $\Pi^2K\subseteq 8K$ for every zonoid $K\subset\R^3$ of volume $1$ and that $\Pi^2K\supseteq 6K$ for every origin-symmetric convex body $K\subset\R^3$ of volume $1$, both inclusions being sharp; in \cite[\S1]{Sar15} the products of symmetric bodies of dimensions $1$ and $2$ are called \emph{Weil bodies}.
+
+\emph{Petty's conjecture.} Mielke-Sulz \cite{MS26} proved Petty's conjecture, with its equality cases, for bodies of revolution, and according to \cite{Gar26} it has been proved for $d=3$ by Chen, Feng, Li, Xi and Xu (we have not seen this paper). Neither result classifies the solutions of (FP) or (P2): such a solution is an equality case of Schneider's inequality, that is, a $2$-periodic point of $\Pi$ modulo homotheties, and not necessarily a minimizer of $P$. For instance the cube and the cylinder solve both equations and have $P=8$, while $P(B^3)=3\pi^2/4<8$.
+
+\subsection{The conjectured classification}
+All linear images of products of segments, centrally symmetric planar convex bodies and Euclidean balls solve (FP) and (P2) (Corollary~\ref{cor:family}). In $\R^3$ these are the ellipsoids and the linear images of prisms $C\times[-1,1]$, with $C$ a centrally symmetric planar convex body; the cube and the cylinder $B^2\times[-1,1]$ are prisms. We formulate the natural conjecture.
+
+\begin{conjecture}\label{conj}
+\textup{(C3)} The solutions of \textup{(FP)} in $\R^3$ are exactly the ellipsoids and the linear images of prisms $C\times[-1,1]$, $C$ a centrally symmetric planar convex body. \textup{(C$d$)} In $\R^d$ they are exactly the linear images of products $K_1\times\dots\times K_m$ in which every factor is a segment, a centrally symmetric planar convex body or a Euclidean ball $B^k$, $k\ge3$. The same is expected for \textup{(P2)}.
+\end{conjecture}
+
+\subsection{Results}
+Every zonoid $K\subset\R^3$ is $K=Z(\mu)$ for a unique even finite Borel measure $\mu$ on $\Sp$, its \emph{generating measure} (\S\ref{sec:prelim}). We write $\mu=\mu_a+\mu_\ell+\mu_d$, where $\mu_a$ is the atomic part, $\mu_\ell$ the non-atomic mass carried by great circles, and $\mu_d$ the part charging no great circle (Definition~\ref{def:decomp}); $K$ is strictly convex if and only if $\mu=\mu_d$. An atom is a pair $\pm p$ with $\mu(\{\pm p\})>0$, and we regard atoms as points and great circles as lines of the real projective plane.
+
+\begin{thmL}{A}\label{thmA}
+Let $K=Z(\mu)\subset\R^3$ satisfy $\Pi K=TK$ for some $T\in GL(3)$, and suppose that $\mu$ has finitely many atoms. Then exactly one of the following holds.
+\begin{enumerate}
+\item[(i)] $K$ is strictly convex.
+\item[(ii)] $K$ is a linear image of a prism $C\times[-1,1]$, with $C$ a centrally symmetric planar convex body.
+\item[(iii)] $\mu_d\ne0$, $\mu$ has $n\ge2$ atoms, and $\mu_\ell$ charges exactly $n$ great circles. These are the great circles $\ell$ for which $\mu|_\ell$ is not carried by one antipodal pair, and every great circle through two atoms is among them. Moreover, either
+\begin{itemize}
+\item[$(\cC_n)$] the atoms lie on one of the $n$ circles, $L$, and the other $n-1$ circles pass through one point of $L$; or
+\item[$(\cP_n)$] $n\ge3$, $n-1$ of the atoms lie on one of the circles, $L_0$, the remaining atom $p$ lies off $L_0$, and the other $n-1$ circles are those through $p$ and another atom.
+\end{itemize}
+\end{enumerate}
+\end{thmL}
+
+Case (iii) is the part of the problem that we cannot settle (Lemma~M in \S\ref{sec:open}). The one-atom configurations, which a counting argument does not exclude, are ruled out by the following theorem.
+
+\begin{thmL}{B}\label{thmB}
+Let $Z=Z(\mu)\subset\R^3$ be a zonoid whose generating measure $\mu\ne0$ charges no great circle, let $C$ be a strictly convex, origin-symmetric planar convex body in a plane through the origin, and let $I=[-aw,aw]$ with $a\ge0$ and $w\in\Sp$. Then no body of the form $K=Z+C+I$, or $K=Z+I$ with $a>0$, satisfies $\Pi^2K=cK$ for any $c>0$. In particular no such body satisfies $\Pi K=TK$.
+\end{thmL}
+
+\begin{thmL}{C}\label{thmC}
+Let $K\subset\R^3$ be a convex body of revolution with $\Pi^2K=cK$ for some $c>0$. Then $K$ is origin-symmetric, its axis passes through the origin, and in coordinates in which the axis is $\R e_3$, either $K$ is strictly convex or $K=\diag(\alpha,\alpha,\beta)(B^2\times[-1,1])$ for some $\alpha,\beta>0$. If moreover $\Pi K=TK$ and $K$ is not an ellipsoid, then $T=\diag(aU,b)$ with $a>0$, $b\ne0$ and $U\in O(2)$, and $\Pi K=\diag(a,a,|b|)K$.
+\end{thmL}
+
+For strictly convex bodies of revolution, (FP) therefore reduces to an equation for one measure on $[0,\pi/2]$ (\S\ref{sec:reduced}), which we could not solve; numerically only ellipsoids occur (\S\ref{sec:numrev}). The cylinder is unstable under small strictly convex perturbations in the following first-order sense.
+
+\begin{propL}{D}\label{propD}
+Let $K_0=B^2\times[-1,1]$, so that $\Pi K_0=T_0K_0$ with $T_0=\diag(4,4,\pi)$. The first-order effect of the normalized map $K\mapsto T^{-1}\Pi K$ on a small strictly convex summand of $K_0$ is an explicit positive operator $L$, given in \eqref{eq:Ldef}, on rotation-invariant measures charging no great circle. Its norms satisfy $(4/\pi)^k\le\|L^k\|\le(\pi/2)^k$ and $\|L^{2k}\|\ge2^k$, so its spectral radius satisfies $\sqrt2\le r(L)\le\pi/2$. Numerically $r(L)=\sqrt2$.
+\end{propL}
+
+\subsection{Credits, novelty and verification}\label{sec:credits}
+Three results of \S\ref{sec:known-subst} are known in substance, and we include them with proofs because the rest of the paper uses them. The implication (FP)$\Rightarrow$(P2) with $c=|\Pi K|/|K|$ (Proposition~\ref{prop:FPP2}) is immediate from the equality case of Schneider's inequality; we did not find it stated explicitly. The product formula (Proposition~\ref{prop:product}) and the resulting family of solutions (Corollary~\ref{cor:family}) are elementary; the products are Saroglou's Weil bodies \cite{Sar15}. Theorem~\ref{thm:weil} is Weil's theorem \cite{Wei71}, extended in the usual way from (P2) to (FP); its proof by counting the generator directions of $Z$, $\Pi Z$ and $\Pi^2Z$ is the facet count of Weil's proof as described in \cite[\S1]{BL88}, and we only quote the case of equality from matroid theory \cite{Gre70,Her73} instead of the incidence theorems of \cite{Mot51,KM58}.
+
+Theorems~\ref{thmA}, \ref{thmB} and~\ref{thmC} and Proposition~\ref{propD} are new as far as we can tell: we did not find them in \cite{Gar06,Gar26,MSY25,MS26,OMS21,Sar15,SZ17}. The numerical results of \S\ref{sec:numerics} are evidence only and are labelled \numerical; the computation at the cube in Remark~\ref{rem:cube} is formal and is labelled \formal.
+
+The results were checked in two independent ways before this paper was written. A \emph{hostile audit} re-derived every proof of the original write-up and reran its numerical checks. It found no fatal or serious mathematical error and required the following changes, all incorporated here: Weil's theorem and its proof are credited as above; the computation at the cube is labelled formal, and its first-variation statement is corrected (Remark~\ref{rem:cube}); the degenerate cases in Lemma~\ref{lem:nu}(2), including a Fubini argument for non-rich circles, and in Corollary~\ref{cor:family} are treated; several citations are added or corrected; and two misreported numbers of the original numerics are corrected (\S\ref{sec:numrev}). A \emph{blind reconstruction}, working from the statements only, reproved (FP)$\Rightarrow$(P2), the product formula, Weil's theorem for zonotopes by counting hyperplanes of a matroid, Theorem~\ref{thmB}, Theorem~\ref{thmC} with the normal form $T=\diag(aU,b)$, Theorem~\ref{thmA} and Proposition~\ref{propD}. We adopt several of its arguments: the comparison at the normal of the planar face, which gives the proof of Theorem~\ref{thmB} in \S\ref{sec:thmB} and hence of Theorem~\ref{thmC}; the normal form of $T$; the observation that Theorem~\ref{thmB} excludes the configurations with one atom, which sharpens the structure theorem to Theorem~\ref{thmA}; and the explicit operator $L$ with its numerically computed spectral radius $\sqrt2$. Arguments that were written for this paper and not checked by either pass are marked \newinpaper.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects facts on zonoids and computes the generating measure of $\Pi Z(\mu)$ in $\R^3$. Section~\ref{sec:known-subst} contains the results known in substance. Section~\ref{sec:R3} proves Theorems~\ref{thmA} and~\ref{thmB}, and \S\ref{sec:revolution} proves Theorem~\ref{thmC} and Proposition~\ref{propD}. Section~\ref{sec:numerics} reports the numerical experiments, \S\ref{sec:open} lists open problems, and \S\ref{sec:code} lists the computations.
+
+\section{Zonoids and generating measures}\label{sec:prelim}
+
+\subsection{Notation}
+We write $|A|$ for the volume of $A$ in its affine hull when the dimension is clear, $h_K$ for the support function, $F(K,u)=\{x\in K:\langle x,u\rangle=h_K(u)\}$ for the face of $K$ with outer normal $u$, and $S_K$ for the surface area measure. Cauchy's formula reads
+\begin{equation}\label{eq:cauchy}
+h_{\Pi K}(u)=\tfrac12\int_{S^{d-1}}|\langle u,v\rangle|\dd S_K(v)
+\end{equation}
+\cite[Chapter~4]{Gar06}. For $p\in S^{d-1}$ and $t\ge0$ we write $t\dpm p=\frac t2(\delta_p+\delta_{-p})$. In $\R^3$, $E=e_3^\perp\cap\Sp$ is the equator, $\lambda_E$ the arc-length measure on $E$ and $\lamb=\lambda_E/2\pi$. A \emph{great circle} is $\ell=P\cap\Sp$ for a $2$-dimensional subspace $P$; its \emph{pole} is the pair $\pm n$ of unit normals of $P$, and we write $\ell=n^\perp$. For $p\in\Sp$, $\pi_p(w)=(p\times w)/|p\times w|$ for $w\ne\pm p$, and $R_p$ denotes the rotation by $\pi/2$ in the plane $p^\perp$.
+
+\subsection{Zonoids}
+For an even finite Borel measure $\mu$ on $S^{d-1}$ let $Z(\mu)$ be the origin-symmetric compact convex set with
+\[
+h_{Z(\mu)}(u)=\int_{S^{d-1}}|\langle u,v\rangle|\dd\mu(v).
+\]
+The sets $Z(\mu)$ are the \emph{zonoids} (centred at the origin), and $\mu$ is uniquely determined by $Z(\mu)$ \cite[\S3.5]{Sch14}. Clearly $Z(\mu+\mu')=Z(\mu)+Z(\mu')$, $Z(t\dpm p)=[-tp,tp]$, and in $\R^3$ the disc of radius $r$ in $e_3^\perp$ is $Z(\frac r4\lambda_E)$. The zonoid $Z(\mu)$ has interior points if and only if $\mu$ is not carried by a great subsphere. By \eqref{eq:cauchy}, $\Pi K=Z(\mu)$ with $\mu$ the even part of $\frac12S_K$; in particular every solution of (FP) or (P2) is a zonoid.
+
+For $T\in GL(d)$ let $T\star\mu$ be the even measure defined by $\int f\dd(T\star\mu)=\int f(Tv/|Tv|)\,|Tv|\dd\mu(v)$. Since $h_{TZ(\mu)}(u)=h_{Z(\mu)}(T^tu)=\int|\langle u,Tv\rangle|\dd\mu(v)$,
+\begin{equation}\label{eq:linear}
+T\,Z(\mu)=Z(T\star\mu).
+\end{equation}
+The same computation for the orthogonal projection $\pr$ onto a subspace $V$ shows that $Z(\mu)|V$ is the zonoid in $V$ generated by the push-forward of $|\pr v|\,\mu(\mathrm dv)$ under $v\mapsto\pr v/|\pr v|$ (the points $v\perp V$ do not contribute).
+
+\begin{lemma}[faces]\label{lem:faces}
+For $u\in S^{d-1}$, $F(Z(\mu),u)=x_u+Z(\mu|_{u^\perp})$ for some $x_u$. In particular $Z(\mu)$ is strictly convex if and only if $\mu$ charges no great subsphere, and in $\R^3$ the face $F(Z(\mu),n)$ is $2$-dimensional if and only if $\mu|_{n^\perp}$ is not carried by one antipodal pair.
+\end{lemma}
+
+\begin{proof}
+For zonotopes this is the formula for faces of Minkowski sums of segments \cite[\S1.7]{Sch14}, and the general case follows from it by approximation; see \cite[\S3.5]{Sch14}. The second statement follows since a face is a point if and only if $Z(\mu|_{u^\perp})=\{0\}$. In $\R^3$, $Z(\mu|_{n^\perp})$ is a planar zonoid, which is a segment or a point exactly when $\mu|_{n^\perp}$ is carried by one antipodal pair.
+\end{proof}
+
+A planar zonoid $Z(\rho)$, $\rho$ carried by a great circle, is strictly convex if and only if $\rho$ has no atoms, by Lemma~\ref{lem:faces} in the plane.
+
+\subsection{The generating measure of \texorpdfstring{$\Pi Z(\mu)$}{Pi Z(mu)} in \texorpdfstring{$\R^3$}{R3}}
+Let $\Phi(v,w)=(v\times w)/|v\times w|$ for linearly independent $v,w\in\Sp$. For even finite measures $\mu,\mu'$ on $\Sp$ put
+\begin{equation}\label{eq:wedge}
+\mu\wg\mu'=\Phi_\#\big(|v\times w|\,(\mu\otimes\mu'+\mu'\otimes\mu)\big),
+\end{equation}
+an even measure on $\Sp$ which is bilinear and symmetric in $(\mu,\mu')$ and positive for positive $\mu,\mu'$ (pairs with $v=\pm w$ have weight $0$ and are ignored). Its total mass is $2\iint|v\times w|\dd\mu\dd\mu'$.
+
+\begin{proposition}\label{prop:wedge}
+For every even finite measure $\mu$ on $\Sp$, $\Pi Z(\mu)=Z(\mu\wg\mu)$, where for lower-dimensional $Z(\mu)$ the left-hand side is defined by \eqref{eq:defPi}. Equivalently $h_{\Pi Z(\mu)}(u)=2\iint|\langle u,v\times w\rangle|\dd\mu(v)\dd\mu(w)$.
+\end{proposition}
+
+\begin{proof}
+The area of a planar zonogon $\sum_{i=1}^N[-b_i,b_i]$ is $4\sum_{i<j}|\det(b_i,b_j)|$, by induction on $N$, since adding $[-b,b]$ to a centrally symmetric planar convex body $Q$ adds $2|b|$ times the width of $Q$ in the direction orthogonal to $b$. For a zonotope $Z=\sum_i[-a_i,a_i]$ in $\R^3$ the projection $Z|u^\perp$ is the zonogon generated by the projections of the $a_i$, and $\det(a_i|u^\perp,a_j|u^\perp)=\pm\langle a_i\times a_j,u\rangle$, so $h_{\Pi Z}(u)=4\sum_{i<j}|\langle a_i\times a_j,u\rangle|$. With $\mu=\sum_i|a_i|\,\delta_{\pm a_i/|a_i|}$ this is the stated formula, and $h_{Z(\mu\wg\mu)}(u)=2\iint|\langle u,\Phi(v,w)\rangle|\,|v\times w|\dd\mu\dd\mu$ is the same integral. Every even finite measure is a weak limit of even discrete measures; both sides are continuous under weak convergence, the left one because $Z(\mu_k)\to Z(\mu)$ in the Hausdorff metric and $K\mapsto\vol_2(K|u^\perp)$ is continuous.
+\end{proof}
+
+The following rules are used throughout. They are the generating-measure form of the computations in the original write-up and in the blind reconstruction.
+
+\begin{lemma}\label{lem:rules}
+Let $\mu,\mu'$ be even finite measures on $\Sp$.
+\begin{enumerate}
+\item[(a)] If $\mu$ is carried by the great circle $n^\perp$, then $\mu\wg\mu=|Z(\mu)|\,\dpm n$. In particular $|Z(\mu)|=2\iint|v\times w|\dd\mu\dd\mu$.
+\item[(b)] For $p\in\Sp$ and $a>0$, $(a\dpm p)\wg\mu'=2a\,(\pi_p)_\#\big(|p\times w|\,\mu'(\mathrm dw)\big)$. This measure is carried by $p^\perp$, it generates the planar zonoid $Z\big((a\dpm p)\wg\mu'\big)=2aR_p\big(Z(\mu')|p^\perp\big)$, and it has no atoms if $\mu'$ charges no great circle through $p$.
+\item[(c)] Suppose that $\mu$ has no atoms and that for $\mu$-almost every $v$ the measure $\mu'$ charges no great circle through $v$. Then $\Phi_\#(|v\times w|\,\mu\otimes\mu')$ charges no great circle. In particular $\mu\wg\mu'$ charges no great circle if $\mu$ charges no great circle and $\mu'$ has no atoms, or if $\mu,\mu'$ have no atoms and are carried by two distinct great circles.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $u\in\Sp$ the projection of the planar set $Z(\mu)\subset n^\perp$ onto $u^\perp$ has area $|Z(\mu)|\,|\langle u,n\rangle|$, so $\Pi Z(\mu)=|Z(\mu)|[-n,n]=Z(|Z(\mu)|\dpm n)$, and the claim follows from Proposition~\ref{prop:wedge} and uniqueness. Comparing total masses gives the area formula.
+
+(b) Since $\Phi(\pm p,w)=\pm\pi_p(w)$ and $\mu'$ is even, each of the two terms in \eqref{eq:wedge} equals $a(\pi_p)_\#(|p\times w|\mu')$. The image of $\pi_p$ lies in $p^\perp$. For $x\in\R^3$, $\langle x,p\times w\rangle=\langle x\times p,w\rangle$, so the support function of the zonoid generated by $(a\dpm p)\wg\mu'$ is $x\mapsto 2a\,h_{Z(\mu')}(x\times p)$. For $x\in p^\perp$, $x\times p=R_p^{-1}x$ up to the orientation of $R_p$, which is irrelevant for symmetric sets, so this is the support function of $2aR_p(Z(\mu')|p^\perp)$ on $p^\perp$; both sets lie in $p^\perp$. Finally $\pi_p^{-1}(\{\pm y\})$ is the great circle $y^\perp$, which passes through $p$, minus $\{\pm p\}$.
+
+(c) Let $m=z^\perp$ be a great circle. If $v\ne\pm z$, then $\Phi(v,w)\in m$ if and only if $w$ lies on the great circle $\spn(v,z)\cap\Sp$, which passes through $v$. Since $\mu(\{\pm z\})=0$, Fubini's theorem gives $\Phi_\#(|v\times w|\mu\otimes\mu')(m)\le\int\mu'(\spn(v,z)\cap\Sp)\dd\mu(v)=0$. For the first special case, a great circle through $v$ is charged by $\mu'$ only if it is one of the countably many great circles charged by the non-atomic measure $\mu'$ (Lemma~\ref{lem:nu}(1) below), and $\mu$ gives measure zero to their union; the second case is similar, because for $v\in\ell_1\setminus\ell_2$ every great circle through $v$ meets $\ell_2$ in one antipodal pair. The measure $\mu\wg\mu'$ is the sum of two measures of this form.
+\end{proof}
+
+The countability used in (c) is proved in Lemma~\ref{lem:nu}(1) without using (c).
+
+\section{Results known in substance}\label{sec:known-subst}
+
+\subsection{(FP) implies (P2)}
+
+\begin{proposition}\label{prop:FPP2}
+If $\Pi K=TK$ for some $T\in GL(d)$, then $\Pi^2K=\frac{|\Pi K|}{|K|}K$. If $\Pi^2K=cK$, then $c=|\Pi K|/|K|$.
+\end{proposition}
+
+\begin{proof}
+By $GL(d)$-invariance, $P(\Pi K)=P(TK)=P(K)$. By the equality case of Schneider's inequality \cite{Sch87}, \cite[p.~570]{Sch14}, $\Pi^2K$ is homothetic to $K$, and since both $\Pi^2K$ and $K=T^{-1}\Pi K$ are origin-symmetric, $\Pi^2K=cK$ for some $c>0$. For the value of $c$ we use the mixed-volume identity $V(K[d-1],\Pi L)=V(L[d-1],\Pi K)$ for convex bodies $K,L$, which follows from \eqref{eq:cauchy} and $V(K[d-1],M)=\frac1d\int h_M\dd S_K$ by Fubini. With $L=\Pi K$ it gives $c|K|=V(K[d-1],\Pi^2K)=V(\Pi K[d-1],\Pi K)=|\Pi K|$.
+\end{proof}
+
+\subsection{Products}
+For a convex body $K_i\subset\R^{d_i}$ with $d_i=1$ we put $\Pi K_i=[-1,1]$, the value given by \eqref{eq:cauchy}.
+
+\begin{proposition}[product formula]\label{prop:product}
+For convex bodies $K_1\subset\R^{d_1}$ and $K_2\subset\R^{d_2}$,
+\[
+\Pi(K_1\times K_2)=\big(|K_2|\,\Pi K_1\big)\times\big(|K_1|\,\Pi K_2\big).
+\]
+\end{proposition}
+
+\begin{proof}
+Up to a set of zero $(d_1+d_2-1)$-dimensional measure, $\partial(K_1\times K_2)$ is the union of $\partial K_1\times\operatorname{int}K_2$, where the outer normals are $(v_1,0)$ with $v_1$ normal to $K_1$, and $\operatorname{int}K_1\times\partial K_2$. Hence $S_{K_1\times K_2}=|K_2|\,(\iota_1)_\#S_{K_1}+|K_1|\,(\iota_2)_\#S_{K_2}$, where $\iota_i$ are the inclusions of the unit spheres and $S_{[\alpha,\beta]}=\delta_1+\delta_{-1}$. By \eqref{eq:cauchy},
+\[
+h_{\Pi(K_1\times K_2)}(u_1,u_2)=|K_2|\,h_{\Pi K_1}(u_1)+|K_1|\,h_{\Pi K_2}(u_2),
+\]
+which is the support function of the product on the right.
+\end{proof}
+
+For a centrally symmetric planar convex body $C$, $\Pi C=2R C$ with $R$ the rotation by $\pi/2$, since $C|u^\perp$ is a segment of length $2h_C(Ru)$. Proposition~\ref{prop:product} gives the following.
+
+\begin{corollary}[prisms]\label{cor:prism}
+For a centrally symmetric planar convex body $C\subset\R^2$ and $h>0$,
+\begin{gather*}
+\Pi(C\times[-h,h])=(4hRC)\times[-|C|,|C|]=\diag\big(4hR,\,|C|/h\big)\,(C\times[-h,h]),\\
+\Pi^2(C\times[-h,h])=16h|C|\,(C\times[-h,h]).
+\end{gather*}
+\end{corollary}
+
+\begin{proposition}\label{prop:products-sol}
+Let $K_1\subset\R^{d_1}$, $K_2\subset\R^{d_2}$ be convex bodies centred at the origin.
+\begin{enumerate}
+\item If $\Pi K_i=T_iK_i$, $i=1,2$, then $\Pi(K_1\times K_2)=\diag(|K_2|T_1,|K_1|T_2)(K_1\times K_2)$.
+\item If $\Pi^2K_i=c_iK_i$, $i=1,2$, then $\Pi^2(K_1\times K_2)=c\,(K_1\times K_2)$ with $c=|\Pi(K_1\times K_2)|/|K_1\times K_2|$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) is Proposition~\ref{prop:product}. For (2) let $A=|K_2|\Pi K_1$ and $B=|K_1|\Pi K_2$. Applying Proposition~\ref{prop:product} twice and \eqref{eq:affine} for dilations,
+\[
+\Pi^2(K_1\times K_2)=\big(|B|\,|K_2|^{d_1-1}c_1K_1\big)\times\big(|A|\,|K_1|^{d_2-1}c_2K_2\big).
+\]
+With $|A|=|K_2|^{d_1}|\Pi K_1|$, $|B|=|K_1|^{d_2}|\Pi K_2|$ and $c_i=|\Pi K_i|/|K_i|$ (by Proposition~\ref{prop:FPP2}, and directly for $d_i=1$, where $\Pi^2[-t,t]=t^{-1}[-t,t]$), both coefficients equal $|K_1|^{d_2-1}|K_2|^{d_1-1}|\Pi K_1|\,|\Pi K_2|$. The value of $c$ follows from Proposition~\ref{prop:FPP2}.
+\end{proof}
+
+Segments, centred centrally symmetric planar convex bodies ($\Pi C=2RC$, $\Pi^2C=4C$) and centred Euclidean balls solve (FP) and (P2). By induction we obtain the following.
+
+\begin{corollary}[the known solutions]\label{cor:family}
+Let $K=K_1\times\dots\times K_m$ with each factor centred at the origin. If every factor solves \textup{(FP)} (respectively \textup{(P2)}) in its own dimension, for instance if every factor is a segment, a centrally symmetric planar convex body or a Euclidean ball, then every linear image of $K$ solves \textup{(FP)} (respectively \textup{(P2)}). A translate $K+x$ of a solution with $x\ne0$ is not a solution, since solutions are origin-symmetric.
+\end{corollary}
+
+\subsection{Zonotopes and Weil's theorem}
+Let $Z=\sum_{i=1}^N[-a_i,a_i]\subset\R^d$ be a full-dimensional zonotope with pairwise non-parallel generators $a_i\ne0$ (parallel generators are merged). Let $\cH(Z)$ be the set of hyperplanes spanned by generators; for $H\in\cH(Z)$ let $n_H$ be a unit normal and $Z_H=\sum_{a_i\in H}[-a_i,a_i]$.
+
+\begin{lemma}\label{lem:zonotope}
+$\Pi Z=\sum_{H\in\cH(Z)}|Z_H|\,[-n_H,n_H]$. In particular the number of generator directions of $\Pi Z$ is $|\cH(Z)|$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:faces}, $F(Z,u)$ is a translate of $\sum_{a_i\perp u}[-a_i,a_i]$, which is $(d-1)$-dimensional if and only if the generators orthogonal to $u$ span $u^\perp$, that is, $u=\pm n_H$ with $H\in\cH(Z)$; then it is a translate of $Z_H$. Hence $S_Z=\sum_{H}|Z_H|(\delta_{n_H}+\delta_{-n_H})$, and \eqref{eq:cauchy} gives $h_{\Pi Z}(u)=\sum_H|Z_H|\,|\langle u,n_H\rangle|$. Distinct hyperplanes have non-parallel normals.
+\end{proof}
+
+The directions of the generators of $Z$ form a simple vector matroid $M(Z)$ of rank $d$, whose points are the $N$ generator directions and whose hyperplanes are the elements of $\cH(Z)$. We use two facts. (i) A simple matroid of rank at least $2$ has at least as many hyperplanes as points: for points of real projective space this is due to Motzkin \cite[Theorem~$T_d$]{Mot51} and Basterfield and Kelly \cite{BK68}, and for finite geometric lattices to Greene \cite{Gre70}, who showed that equality holds if and only if the lattice of flats is modular. (ii) Heron \cite{Her73}: equality holds if and only if the matroid is a direct sum of connected matroids each of which is a projective geometry or has rank at most $2$.
+
+\begin{theorem}[Weil]\label{thm:weil}
+For a polytope $P\subset\R^d$, $d\ge2$, the following are equivalent:
+\textup{(a)} $\Pi P=TP$ for some $T\in GL(d)$;
+\textup{(b)} $\Pi^2P=cP$ for some $c>0$;
+\textup{(c)} $P$ is a linear image of a product of segments and centrally symmetric planar polygons, centred at the origin.
+\end{theorem}
+
+\begin{proof}
+(c)$\Rightarrow$(a) is Corollary~\ref{cor:family}, and (a)$\Rightarrow$(b) is Proposition~\ref{prop:FPP2}. Assume (b). Since $S_P$ is finitely supported, $\Pi P$ is a zonotope by \eqref{eq:cauchy}, and so is $\Pi^2P$; hence $P=c^{-1}\Pi^2P$ is a zonotope $Z$. Let $N(Z)$ be its number of generator directions and $h(Z)=|\cH(Z)|$. By Lemma~\ref{lem:zonotope}, $N(\Pi Z)=h(Z)$ and $N(\Pi^2Z)=h(\Pi Z)$, while $N(\Pi^2Z)=N(Z)$ by (b). Applying fact (i) to $M(\Pi Z)$ and $M(Z)$, which have rank $d$,
+\[
+N(Z)=h(\Pi Z)\ge N(\Pi Z)=h(Z)\ge N(Z),
+\]
+so $M(Z)$ has as many hyperplanes as points. By fact (ii) it is a direct sum of connected pieces, each a projective geometry or of rank at most $2$. A projective geometry of rank at least $3$ contains a projective plane, whose points form a finite set of points of the real projective plane, not all on a line, such that every line through two of them contains a third; this contradicts the Sylvester--Gallai theorem \cite{BM90}. So every piece has rank at most $2$. A direct sum decomposition of $M(Z)$ gives $\R^d=V_1\oplus\dots\oplus V_k$ with every generator in one $V_j$ and $\dim V_j\le2$, so $Z=\sum_jZ_j$ with $Z_j\subset V_j$ a segment or a centrally symmetric polygon, and a linear map taking the $V_j$ to coordinate subspaces maps $Z$ to a product.
+\end{proof}
+
+\begin{remark}\label{rem:weilR3}
+In $\R^3$ the case of equality is the theorem of de Bruijn and Erd\H{o}s \cite{dBE48}: $N$ points of the real projective plane, not all on a line, span at least $N$ lines, with equality if and only if $N-1$ of them are collinear (a near-pencil); the other case of equality, a finite projective plane, does not occur over $\R$ by the Sylvester--Gallai theorem. The generator directions of a prism $C\times[-1,1]$ form a near-pencil. Greene's characterization of equality by modularity also gives a direct proof of the structure, using Sylvester--Gallai in each rank-$3$ flat; this is how the blind reconstruction proceeds. The equivalence (b)$\Leftrightarrow$(c) and the equality case were confirmed numerically on all $5671$ spanning subsets of size $3$ to $7$ of the $13$ directions of $\{-1,0,1\}^3$, with random generator lengths, and on $571$ random configurations in $\R^4$ (\S\ref{sec:numzono}).
+\end{remark}
+
+\section{Atoms, rich circles and the diffuse part in \texorpdfstring{$\R^3$}{R3}}\label{sec:R3}
+
+\subsection{Decomposition of generating measures}
+
+\begin{definition}\label{def:decomp}
+Let $\mu$ be an even finite measure on $\Sp$. Its \emph{atoms} are the pairs $\pm p$ with $m_p:=\mu(\{\pm p\})>0$; their set is $\cA(\mu)$, and $\mu_a=\sum_{p\in\cA(\mu)}m_p\dpm p$, $\mu_c=\mu-\mu_a$. A great circle $\ell$ is \emph{rich} if $\mu|_\ell$ is not carried by one antipodal pair; equivalently (Lemma~\ref{lem:faces}) the face of $Z(\mu)$ with normal the pole of $\ell$ is $2$-dimensional. Let $\cR(\mu)$ be the set of rich great circles and $\cL_c(\mu)=\{\ell:\mu_c(\ell)>0\}\subseteq\cR(\mu)$. Put $\mu_\ell=\sum_{\ell\in\cL_c(\mu)}\mu_c|_\ell$ and $\mu_d=\mu_c-\mu_\ell$. For $z\in\Sp$ let $U_z$ be the union of the rich great circles through $z$.
+\end{definition}
+
+Two distinct great circles meet in one antipodal pair, which is $\mu_c$-null, so $\mu_\ell$ is well defined once $\cL_c(\mu)$ is known to be countable (Lemma~\ref{lem:nu}(1)), and then $\mu_d$ charges no great circle. By Lemma~\ref{lem:faces}, $Z(\mu)$ is strictly convex if and only if $\mu=\mu_d$.
+
+\begin{lemma}\label{lem:nu}
+Let $\nu=\mu\wg\mu$ be the generating measure of $\Pi Z(\mu)$.
+\begin{enumerate}
+\item For $n\in\Sp$, $\nu(\{\pm n\})=|Z(\mu|_{n^\perp})|$. Hence the atoms of $\nu$ are exactly the poles of the rich circles of $\mu$, and $\cA(\mu)$, $\cR(\mu)$ and $\cL_c(\mu)$ are countable.
+\item Let $m=z^\perp$. If $z\notin\cA(\mu)$, then $\nu|_m$ is purely atomic. If $z\in\cA(\mu)$, the non-atomic part of $\nu|_m$ is
+\[
+4m_z\,(\pi_z)_\#\big(|z\times w|\;\mu|_{\Sp\setminus(U_z\cup\{\pm z\})}(\mathrm dw)\big).
+\]
+Consequently $\cL_c(\nu)=\{z^\perp:\ z\in\cA(\mu),\ \mu(\Sp\setminus(U_z\cup\{\pm z\}))>0\}$.
+\item If $\cL_c(\mu)$ contains two distinct circles, then $\nu_d\ne0$.
+\item If $\mu_d\ne0$, then $\nu_d\ne0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $\Phi(v,w)=\pm n$ if and only if $v,w\in n^\perp$ are independent, so $\nu(\{\pm n\})=2\iint_{(n^\perp)^2}|v\times w|\dd\mu\dd\mu=|Z(\mu|_{n^\perp})|$ by Lemma~\ref{lem:rules}(a). This is positive if and only if $n^\perp$ is rich. A finite measure has countably many atoms, which gives the countability of $\cA(\mu)$ and, through the atoms of $\nu$, of $\cR(\mu)\supseteq\cL_c(\mu)$.
+
+(2) $\Phi(v,w)\in m$ if and only if $z\in\spn(v,w)$. The pairs with $v=\pm z$ or $w=\pm z$ contribute $2(m_z\dpm z)\wg\mu=4m_z(\pi_z)_\#(|z\times w|\mu(\mathrm dw))$ by Lemma~\ref{lem:rules}(b), and nothing if $z\notin\cA(\mu)$. For the remaining pairs, $v,w\ne\pm z$ lie on a common great circle $\ell$ through $z$, and $\Phi(v,w)$ is the pole of $\ell$. If $\ell$ is rich this gives an atom, and there are countably many rich circles. If $\ell$ is not rich, $\mu|_{\ell\setminus\{\pm z\}}$ is zero or carried by one pair $\pm q$, which is then an atom; for $v=\pm q$ the only charged $w$ are $\pm q$, where the weight $|v\times w|$ vanishes, and $\ell\setminus\{\pm q,\pm z\}$ is $\mu$-null. Since $\ell=\spn(z,q)\cap\Sp$ for one of the countably many atoms $q$, Fubini's theorem shows that pairs on non-rich circles carry no $|v\times w|\,\mu\otimes\mu$-mass. So only the first contribution can have a non-atomic part. In it, the part of $\mu$ on $U_z$ is mapped by $\pi_z$ to the poles of the rich circles through $z$, a countable set. The rest, $4m_z(\pi_z)_\#(|z\times w|\mu|_{\Sp\setminus(U_z\cup\{\pm z\})})$, has no atoms: an atom at $\pm y$ would require $\mu(\ell\setminus(U_z\cup\{\pm z\}))>0$ for the circle $\ell=y^\perp$ through $z$, so $\ell$ would not be rich and would carry an atom $q\ne\pm z$ of $\mu$; but $\ell$ contains the two atoms $z$ and $q$ and is rich. The description of $\cL_c(\nu)$ follows because $|z\times w|>0$ for $w\ne\pm z$.
+
+(3) If $\ell_1\ne\ell_2$ lie in $\cL_c(\mu)$, then $\nu\ge 2(\mu_c|_{\ell_1})\wg(\mu_c|_{\ell_2})$, which charges no great circle by Lemma~\ref{lem:rules}(c) and has positive mass, since $v\times w\ne0$ for $\mu_c|_{\ell_1}\otimes\mu_c|_{\ell_2}$-almost all $(v,w)$. A measure below $\nu$ that charges no great circle is below $\nu_d$.
+
+(4) Similarly $\nu\ge\mu_d\wg\mu_d$, which charges no great circle by Lemma~\ref{lem:rules}(c) and is nonzero.
+\end{proof}
+
+\begin{lemma}\label{lem:linear}
+For $T\in GL(3)$, $T\star$ maps $\mu_a$, $\mu_\ell$, $\mu_d$ to $(T\star\mu)_a$, $(T\star\mu)_\ell$, $(T\star\mu)_d$, and $\cA(T\star\mu)=T\cA(\mu)$, $\cR(T\star\mu)=T\cR(\mu)$, $\cL_c(T\star\mu)=T\cL_c(\mu)$, where $T$ acts on directions by $v\mapsto Tv/|Tv|$ and on great circles through the linear map. If $\Pi Z(\mu)=TZ(\mu)$ and $\cA(\mu)$ is finite, then $|\cR(\mu)|=|\cA(\mu)|$ and $|\cL_c(\mu\wg\mu)|=|\cL_c(\mu)|$.
+\end{lemma}
+
+\begin{proof}
+The map $v\mapsto Tv/|Tv|$ is a homeomorphism of $\Sp$ commuting with $v\mapsto-v$ that maps great circles onto great circles, and $T\star$ multiplies densities by the positive continuous function $|Tv|$; this gives the first part. If $\Pi Z(\mu)=TZ(\mu)$, then $\mu\wg\mu=T\star\mu$ by \eqref{eq:linear} and uniqueness, so $|\cA(\mu\wg\mu)|=|\cA(\mu)|$, and $|\cA(\mu\wg\mu)|=|\cR(\mu)|$ by Lemma~\ref{lem:nu}(1). The last equality is the same argument for $\cL_c$.
+\end{proof}
+
+\subsection{The structure theorem}
+
+\begin{theorem}\label{thm:structure}
+Let $K=Z(\mu)\subset\R^3$ satisfy $\Pi K=TK$, and suppose that $\cA(\mu)$ is finite, $n:=|\cA(\mu)|$. Then one of the following holds.
+\begin{enumerate}
+\item[(i)] $\mu=\mu_d$, and $K$ is strictly convex.
+\item[(ii)] $\mu_d=0$, and $K$ is a linear image of a prism $C\times[-1,1]$.
+\item[(iii)] $\mu_d\ne0$, $n\ge1$, $\cL_c(\mu)=\cR(\mu)$ has exactly $n$ elements, and every great circle through two atoms belongs to it. If $n\ge2$, the configuration is of type $(\cC_n)$ or $(\cP_n)$ of Theorem~\textup{\ref{thmA}}. If $n=1$, $\mu=\mu_d+\mu_c|_\ell+m_p\dpm p$ for one great circle $\ell$ and one atom $p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $\nu=\mu\wg\mu=T\star\mu$.
+
+\emph{Case $\mu_d=0$.} Then $\nu_d=T\star\mu_d=0$ by Lemma~\ref{lem:linear}, so $|\cL_c(\mu)|\le1$ by Lemma~\ref{lem:nu}(3). If $\cL_c(\mu)=\emptyset$, then $\mu$ is a finite atomic measure, $K$ is a zonotope, and by Theorem~\ref{thm:weil} it is a linear image of a product of segments and planar polygons, that is, of a prism. Let $\cL_c(\mu)=\{\ell_0\}$, so $\mu=\mu_a+\mu_c|_{\ell_0}$. If $z\in\cA(\mu)\cap\ell_0$, then $\ell_0\subseteq U_z$, and every other atom $q$ lies on the rich circle $\spn(z,q)\cap\Sp\subseteq U_z$; so $\mu(\Sp\setminus(U_z\cup\{\pm z\}))=0$. If $z\in\cA(\mu)\setminus\ell_0$, then $U_z\cap\ell_0$ is countable, so $\mu(\Sp\setminus(U_z\cup\{\pm z\}))\ge\mu_c(\ell_0)>0$. By Lemma~\ref{lem:nu}(2), $\cL_c(\nu)=\{z^\perp:z\in\cA(\mu)\setminus\ell_0\}$, and by Lemma~\ref{lem:linear} this set has one element. So $\mu=\mu|_{\ell_0}+m_p\dpm p$ with one atom $p\notin\ell_0$, and $K=Z(\mu|_{\ell_0})+[-m_pp,m_pp]$, where $Z(\mu|_{\ell_0})$ is $2$-dimensional because $\mu_c|_{\ell_0}\ne0$. This is a linear image of a prism.
+
+\emph{Case $\mu_d\ne0$.} If $n=0$, then $\cR(\mu)=\emptyset$ by Lemma~\ref{lem:linear}, so $\mu=\mu_d$, which is (i). Let $n\ge1$. For $z\in\cA(\mu)$, $U_z\cup\{\pm z\}$ is a countable union of great circles, hence $\mu_d$-null, so $\mu(\Sp\setminus(U_z\cup\{\pm z\}))>0$. By Lemma~\ref{lem:nu}(2), $\cL_c(\nu)=\{z^\perp:z\in\cA(\mu)\}$ has $n$ elements, and so has $\cL_c(\mu)$ by Lemma~\ref{lem:linear}. Since $\cL_c(\mu)\subseteq\cR(\mu)$ and $|\cR(\mu)|=n$, $\cL_c(\mu)=\cR(\mu)$. A great circle through two atoms is rich, so it belongs to $\cR(\mu)$. For $n=1$ this is the last statement of (iii). Let $n\ge2$.
+
+If the atoms are collinear, on the circle $L$, then $L\in\cR(\mu)$, and the other $n-1$ circles of $\cR(\mu)$ contain at most one atom each. By Lemma~\ref{lem:nu}(1) the atoms of $\nu=T\star\mu$ are the poles of the $n$ circles of $\cR(\mu)$; they are the images under $T$ of the atoms of $\mu$, so they are collinear, on a circle $z_*^\perp$. Hence all circles of $\cR(\mu)$ pass through $z_*$, and $z_*\in L$. This is type $(\cC_n)$.
+
+If the atoms are not collinear, then $n\ge3$ and they span at least $n$ lines of the projective plane, with equality only for a near-pencil, by the theorem of de Bruijn and Erd\H{o}s (Remark~\ref{rem:weilR3}). All these lines belong to $\cR(\mu)$, which has $n$ elements. So the atoms form a near-pencil and $\cR(\mu)$ consists of the lines it spans. This is type $(\cP_n)$.
+\end{proof}
+
+\begin{remark}\label{rem:selfdual}
+The configurations of types $(\cC_n)$ and $(\cP_n)$ are mapped by $\mu\mapsto\mu\wg\mu$ to configurations of the same type: the atoms of $\nu$ are the poles of the circles of $\cR(\mu)$, and the circles of $\cL_c(\nu)$ are the polar circles of the atoms of $\mu$. So counting atoms and circles cannot exclude them. Theorem~\ref{thmB} uses instead the exact shape of a $2$-dimensional face of $\Pi^2K$.
+\end{remark}
+
+\subsection{Two lemmas on faces and projections}
+In this subsection $n\in\Sp$ is fixed and $G=n^\perp\cap\Sp$.
+
+\begin{lemma}[projection lemma]\label{lem:projection}
+Let $K_1\subset\R^3$ be an origin-symmetric convex body and $C'\subset n^\perp$ an origin-symmetric planar convex body. Then
+\[
+\Pi(K_1+C')\,|\,n^\perp=\Pi K_1|n^\perp+4h_{K_1}(n)\,R_nC'.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $x\in n^\perp$ be a unit vector and $e=x\times n$. Then $(K_1+C')|x^\perp=K_1|x^\perp+C'|x^\perp$, and since $C'\subset n^\perp$ and $n^\perp\cap x^\perp=\R e$, $C'|x^\perp$ is the segment $[-h_{C'}(e)e,h_{C'}(e)e]$. Adding a segment of length $2s$ in the direction $e$ to a centrally symmetric planar body $Q\subset x^\perp$ adds $2s$ times the width of $Q$ in the direction orthogonal to $e$ in $x^\perp$, which is $n$. The width of $K_1|x^\perp$ in the direction $n$ is $2h_{K_1}(n)$. Hence $h_{\Pi(K_1+C')}(x)=h_{\Pi K_1}(x)+4h_{K_1}(n)h_{C'}(e)$, and $h_{C'}(e)=h_{R_nC'}(x)$ for symmetric $C'$. Since the support function of the projection to $n^\perp$ is the restriction of the support function to $n^\perp$, the claim follows.
+\end{proof}
+
+\begin{lemma}[face lemma]\label{lem:face}
+Let $L=Z(\nu)$ with $\nu=s_0\dpm n+\nu_1+\nu_2$, where $s_0>0$; $\nu_1$ is a non-atomic even measure carried by a great circle $\ell_1$ through $\pm n$, or $\nu_1=0$; and $\nu_2$ charges no great circle through $n$. Let $\tilde\nu$ be the generating measure of $\Pi L$. Then $\tilde\nu|_G=s\,\dpm{p_1}+\rho$, where $\pm p_1$ is the pole of $\ell_1$, $s\ge0$ with $s=0$ if $\nu_1=0$, and $\rho=2(s_0\dpm n)\wg\nu_2$ is a non-atomic measure on $G$ with
+\[
+Z(\rho)=4s_0\,R_n\big(Z(\nu_2)|n^\perp\big).
+\]
+\end{lemma}
+
+\begin{proof}
+Expand $\tilde\nu=\nu\wg\nu$ by bilinearity; $(s_0\dpm n)\wg(s_0\dpm n)=0$. The terms $2(s_0\dpm n)\wg\nu_1$ and $\nu_1\wg\nu_1$ are atoms at $\pm p_1$, by Lemma~\ref{lem:rules}(b) (since $\pi_n$ maps $\ell_1\setminus\{\pm n\}$ to $\pm p_1$) and Lemma~\ref{lem:rules}(a). The term $\rho=2(s_0\dpm n)\wg\nu_2$ is carried by $G$, has no atoms and generates $4s_0R_n(Z(\nu_2)|n^\perp)$, by Lemma~\ref{lem:rules}(b). It remains to show that $\nu_1\wg\nu_2$ and $\nu_2\wg\nu_2$ give no mass to $G$. Now $\Phi(v,w)\in G$ if and only if $n\in\spn(v,w)$, that is, for $v\ne\pm n$, if and only if $w$ lies on the great circle through $n$ and $v$. Since $\nu_1$ and $\nu_2$ have no atoms at $\pm n$, Fubini's theorem reduces the claim to: $\nu_2$ gives no mass to great circles through $n$ (true by assumption), and $\nu_1$ gives no mass to a great circle through $n$ and a point $v\notin\ell_1$ (true, since such a circle meets $\ell_1$ only in $\pm n$ and $\nu_1$ has no atoms). Points $v\in\ell_1$ are $\nu_2$-null.
+\end{proof}
+
+The face lemma is the generating-measure form of the comparison at the face normal used by the blind reconstruction. \newinpaper
+
+\subsection{Proof of Theorem~\ref{thmB}}\label{sec:thmB}
+Write $\mu_C$ for the generating measure of $C$; it is non-atomic and carried by $G=n^\perp\cap\Sp$, where $n$ is a unit normal of the plane of $C$, because $C$ is strictly convex. The measure $\mu$ is nonzero and charges no great circle, so $Z$ is a strictly convex body. Let $\mu_K=\mu+\mu_C+a\dpm w$ be the generating measure of $K=Z+C+I$, and suppose that $\Pi^2K=cK$. Put $L=\Pi K=Z(\nu)$, $\nu=\mu_K\wg\mu_K$, and let $\tilde\nu$ be the generating measure of $\Pi L=\Pi^2K$, so that $\tilde\nu=c\mu_K$.
+
+\emph{Case A: $\langle w,n\rangle\ne0$ or $a=0$.} By bilinearity and Lemma~\ref{lem:rules},
+\[
+\nu=|C|\dpm n+\nu_2,\qquad \nu_2=\mu\wg\mu+2\mu\wg\mu_C+2(a\dpm w)\wg(\mu+\mu_C),
+\]
+since $\mu_C\wg\mu_C=|C|\dpm n$ and $(a\dpm w)\wg(a\dpm w)=0$. The first two terms of $\nu_2$ charge no great circle (Lemma~\ref{lem:rules}(c)). The last term, present if $a>0$, is a non-atomic measure on $w^\perp$ by Lemma~\ref{lem:rules}(b), because $\mu+\mu_C$ charges no great circle through $w$ ($w\notin G$); since $n\notin w^\perp$, a great circle through $n$ meets $w^\perp$ in one antipodal pair, which it does not charge. So $\nu_2$ charges no great circle through $n$, and $L|n^\perp=Z(\nu_2)|n^\perp$. By Lemma~\ref{lem:face} with $\nu_1=0$, $\tilde\nu|_G$ is non-atomic and generates $4|C|R_n(L|n^\perp)$. On the other hand $c\mu_K|_G=c\mu_C$, which generates $cC$. Hence
+\begin{equation}\label{eq:caseA}
+L|n^\perp=\kappa R_nC,\qquad \kappa=\frac{c}{4|C|}.
+\end{equation}
+Next, $h_{\Pi L}(n)=|L|n^\perp|=\kappa^2|C|$, while $h_{\Pi L}(n)=ch_K(n)=4\kappa|C|h_K(n)$, so $\kappa=4h_K(n)$. Finally, Lemma~\ref{lem:projection} with $K_1=Z+I$ and $C'=C$ gives $L|n^\perp=\Pi(Z+I)|n^\perp+4h_{Z+I}(n)R_nC$, and $h_{Z+I}(n)=h_K(n)$ because $h_C(n)=0$. With \eqref{eq:caseA} and the cancellation law for Minkowski addition, $\Pi(Z+I)|n^\perp=\{0\}$, which is impossible because $Z+I$ is a convex body.
+
+\emph{Case B: $a>0$ and $w\in G$.} Let $e\in G$ be orthogonal to $w$, and $C'=C+I\subset n^\perp$. Now
+\[
+\nu=|C'|\dpm n+\nu_1+\nu_2,\qquad \nu_1=2(a\dpm w)\wg\mu,\qquad \nu_2=\mu\wg\mu+2\mu\wg\mu_C.
+\]
+Indeed $2(a\dpm w)\wg\mu_C=4a(\pi_w)_\#(|w\times v|\mu_C)$ is an atom at $\pm n$ of mass $4a\int|\langle e,v\rangle|\dd\mu_C=4ah_C(e)$, and $|C|+4ah_C(e)=|C+I|$. The measure $\nu_1$ is non-atomic and carried by $w^\perp$, which contains $n$, and $C'':=Z(\nu_1)=4aR_w(Z|w^\perp)$ is a planar convex body in $w^\perp=\spn(n,e)$ (Lemma~\ref{lem:rules}(b)); $\nu_2$ charges no great circle (Lemma~\ref{lem:rules}(c)). Put $L_2=Z(\nu_2)$. By Lemma~\ref{lem:face}, the non-atomic part of $\tilde\nu|_G$ generates $4|C'|R_n(L_2|n^\perp)$, and the non-atomic part of $c\mu_K|_G=c(\mu_C+a\dpm w)$ is $c\mu_C$. Hence
+\[
+L_2|n^\perp=\sigma R_nC,\qquad \sigma=\frac{c}{4|C'|}.
+\]
+Since $C''|n^\perp$ is the segment $[-h_{C''}(e)e,h_{C''}(e)e]$, we get $L|n^\perp=\sigma R_nC+[-h_{C''}(e)e,h_{C''}(e)e]$. Lemma~\ref{lem:projection} with $K_1=Z$, $C'=C+I$ and $t=4h_Z(n)=4h_K(n)$ gives
+\[
+\sigma R_nC+[-h_{C''}(e)e,h_{C''}(e)e]=\Pi Z|n^\perp+tR_nC+[-tae,tae],
+\]
+using $R_nI=[-ae,ae]$ up to sign. All terms are planar zonoids in $n^\perp$, and we compare their generating measures, which are unique. The generating measures of $R_nC$ and of $\Pi Z|n^\perp$ are non-atomic: the first because $C$ is strictly convex, the second because $\Pi Z=Z(\mu\wg\mu)$ is strictly convex by Lemma~\ref{lem:rules}(c), and so is its projection. Comparing non-atomic parts gives $\Pi Z|n^\perp=(\sigma-t)R_nC$, so $\sigma>t$ because $\Pi Z|n^\perp$ is $2$-dimensional; comparing atoms gives $h_{C''}(e)=ta$. Now evaluate $h_{\Pi L}(n)=|L|n^\perp|$ in two ways. Since $L|n^\perp=\sigma R_nC+[-tae,tae]$ and the width of $\sigma R_nC$ in the direction $w$ is $2\sigma h_C(e)$,
+\[
+|L|n^\perp|=\sigma^2|C|+4ta\sigma h_C(e),
+\]
+while (P2) gives $h_{\Pi L}(n)=ch_K(n)=4\sigma|C'|\cdot\frac t4=\sigma t\big(|C|+4ah_C(e)\big)$. Hence $\sigma(\sigma-t)|C|=0$, so $\sigma=t$, a contradiction. (This is the blind reconstruction's argument, with the bookkeeping done in generating measures. \newinpaper)
+
+\emph{The body $Z+I$, $a>0$.} Its generating measure is $\mu+a\dpm w$, so by Lemma~\ref{lem:rules}, $\Pi(Z+I)=\Pi Z+C_1$ with $C_1=4aR_w(Z|w^\perp)$, a strictly convex planar body in $w^\perp$ (its generating measure $2(a\dpm w)\wg\mu$ has no atoms), and $\Pi Z=Z(\mu\wg\mu)$ with $\mu\wg\mu\ne0$ charging no great circle. If $\Pi^2(Z+I)=c(Z+I)$, then $\Pi^2(\Pi(Z+I))=\Pi(c(Z+I))=c^2\Pi(Z+I)$, so $\Pi Z+C_1$ solves (P2), which contradicts Case A with $a=0$.
+
+The last statement of Theorem~\ref{thmB} follows from Proposition~\ref{prop:FPP2}. \qed
+
+\begin{remark}\label{rem:R4}
+For $K=B^3+tD$, with $D$ the unit disc in $e_3^\perp$, the proof of Case A predicts $h_{\Pi^2K}(e_3)=\pi(\pi+4t)^2$ and $F(\Pi^2K,e_3)=4\pi t^2(\pi+4t)D$, while (P2) would require the radius of this face divided by $t$ to equal $h_{\Pi^2K}(e_3)$, that is, $4t=\pi+4t$. A direct numerical computation of $\Pi^2K$ for $t=0.3,1,2.5$ reproduces $h_{\Pi^2K}(e_3)$ to a relative error of $10^{-10}$, and finite-difference estimates of the face radius approach the predicted value as the step decreases (for $t=0.3$: $5.67$, $5.17$, $5.01$ against $4.91$) \numerical.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thmA}}
+By Theorem~\ref{thm:structure} it suffices to exclude case (iii) with $n=1$. Then $\mu=\mu_d+\mu_c|_\ell+m_p\dpm p$, so $K=Z+C+I$ with $Z=Z(\mu_d)$, $C=Z(\mu_c|_\ell)$, which is a strictly convex planar body because $\mu_c|_\ell\ne0$ has no atoms, and $I=[-m_pp,m_pp]$. Theorem~\ref{thmB} excludes this for every position of $p$ relative to $\ell$: Case A if $p\notin\ell$ and Case B if $p\in\ell$. The three alternatives are mutually exclusive since prisms are not strictly convex and have $\mu_d=0$. \qed
+
+\section{Bodies of revolution}\label{sec:revolution}
+
+\subsection{Proof of Theorem~\ref{thmC}}
+Let $K$ be a convex body of revolution with $\Pi^2K=cK$. Then $K$ is an origin-symmetric zonoid; its centre of symmetry is fixed by the rotations about the axis, so the axis passes through the origin, and we take it to be $\R e_3$. Let $SO(2)$ denote the rotations about $\R e_3$.
+
+\begin{lemma}\label{lem:revmeasure}
+If $Z(\mu)$ is $SO(2)$-invariant, then $\mu=A\dpm{e_3}+\beta\lambda_E+\mu_d$ with $A,\beta\ge0$ and $\mu_d$ an $SO(2)$-invariant measure charging no great circle.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:linear} and uniqueness, $\mu$ is $SO(2)$-invariant. An atom $\pm p\ne\pm e_3$ would have uncountably many images, all atoms of the same mass, which is impossible for a finite measure. The countable set $\cL_c(\mu)$ (Lemma~\ref{lem:nu}(1)) is $SO(2)$-invariant, and the only great circle with a countable orbit is $E$; the non-atomic invariant measure $\mu_c|_E$ is a multiple of $\lambda_E$.
+\end{proof}
+
+By Lemma~\ref{lem:revmeasure}, $K=Z+C+I$ with $Z=Z(\mu_d)$, $C=Z(\beta\lambda_E)=4\beta B^2$ and $I=[-Ae_3,Ae_3]$. If $\mu_d\ne0$ and $(A,\beta)\ne(0,0)$, this is excluded by Theorem~\ref{thmB}. If $\mu_d=0$, then $A>0$ and $\beta>0$ because $K$ is a convex body, and $K=4\beta B^2\times[-A,A]$ is a linear image of the cylinder. If $\mu_d\ne0$ and $A=\beta=0$, then $K$ is strictly convex. This proves the first part of Theorem~\ref{thmC}. The second part is the following proposition.
+
+\begin{proposition}[normal form]\label{prop:normal}
+Let $K$ be an origin-symmetric convex body of revolution about $\R e_3$ which is not an ellipsoid, and suppose $\Pi K=TK$. Then $T=\diag(aU,b)$ with $a>0$, $b\ne0$, $U\in O(2)$, and $\Pi K=\diag(a,a,|b|)K$.
+\end{proposition}
+
+\begin{proof}
+Let $\sym(K)=\{S\in GL(3):SK=K\}$, a compact group containing $SO(2)$ and $-I$. Averaging an inner product over $\sym(K)$ gives a $\sym(K)$-invariant inner product; it is in particular $SO(2)$-invariant, so it is $\langle Dx,Dy\rangle$ with $D=\diag(\sqrt q,\sqrt q,\sqrt{q'})$, $q,q'>0$, and $D\sym(K)D^{-1}=\sym(DK)\subseteq O(3)$. The identity component of $\sym(DK)$ is a connected closed subgroup of $SO(3)$ containing $SO(2)$, hence $SO(2)$ or $SO(3)$. In the second case $DK$ is a ball and $K$ an ellipsoid. So the identity component of $\sym(K)$ is $D^{-1}SO(2)D=SO(2)$.
+
+Since $\Pi$ commutes with rotations, $\Pi K$ is $SO(2)$-invariant, and $TK=\Pi K=g\Pi K=gTK$ for $g\in SO(2)$, so $T^{-1}SO(2)T$ is a connected subgroup of $\sym(K)$, hence equal to $SO(2)$. Thus $T$ normalizes $SO(2)$. It therefore preserves the fixed line $\R e_3$ of $SO(2)$ and its invariant complement $e_3^\perp$, so $T=\diag(M,b)$, and $MR_\varphi M^{-1}=R_{\pm\varphi}$ for all rotations $R_\varphi$ of the plane, with a fixed sign. Then $M=aU$ with $a>0$ and $U\in SO(2)$ for the sign $+$, $U$ a reflection for the sign $-$. Finally every $\diag(U,\pm1)$ with $U\in O(2)$ maps $K$ to itself, since $K$ is $SO(2)$-invariant, hence invariant under reflections in planes containing the axis, and origin-symmetric. So $\Pi K=\diag(a,a,|b|)\diag(U,\operatorname{sgn}b)K=\diag(a,a,|b|)K$.
+\end{proof}
+
+\subsection{The reduced equation}\label{sec:reduced}
+Let $K=Z(m)$ be strictly convex and of revolution, so $m=m_d$ is $SO(2)$-invariant. It is determined by its polar distribution $\bar m$, the image of $m$ under $v\mapsto\theta(v)=\arccos|\langle v,e_3\rangle|\in[0,\pi/2]$, and $\bar m$ has no atoms at $0$ and $\pi/2$. Averaging $|\langle u,v\rangle|$ over the azimuth of $v$ gives
+\[
+h_{Z(m)}(u)=\int_{[0,\pi/2]}k(\psi,\theta)\dd\bar m(\theta),\qquad k(\psi,\theta)=\begin{cases}\frac2\pi\Big(\sqrt{\beta^2-\alpha^2}+\alpha\arcsin\frac\alpha\beta\Big),&|\alpha|<\beta,\\ |\alpha|,&|\alpha|\ge\beta,\end{cases}
+\]
+where $\psi$ is the polar angle of $u$, $\alpha=\cos\psi\cos\theta$ and $\beta=\sin\psi\sin\theta$. By Proposition~\ref{prop:normal}, (FP) for $K$ is equivalent to
+\begin{equation}\label{eq:reduced}
+m\wg m=\diag(a,a,b)\star m\qquad\text{for some }a,b>0,
+\end{equation}
+an equation for the single measure $\bar m$ on $(0,\pi/2)$, since both sides are $SO(2)$-invariant. Ellipsoids of revolution solve \eqref{eq:reduced}. Lemma~S in \S\ref{sec:open} asks that they be the only solutions.
+
+\subsection{Linearization at the cylinder}\label{sec:cyl}
+The cylinder $K_0=B^2\times[-1,1]$ has generating measure $m_0=\dpm{e_3}+\frac14\lambda_E$, and by Corollary~\ref{cor:prism} (or Lemma~\ref{lem:rules}) $\Pi K_0=T_0K_0$ with $T_0=\diag(4,4,\pi)$; indeed $m_0\wg m_0=\pi\dpm{e_3}+\lambda_E=T_0\star m_0$. Let $\cM$ be the real Banach space of finite signed $SO(2)$-invariant even measures on $\Sp$ charging no great circle, with the total variation norm. For $m\in\cM$ put
+\begin{equation}\label{eq:Ldef}
+Lm=T_0^{-1}\star\Big[2\pi\,\Phi_\#\big(|v\times w|\,\lamb\otimes m\big)\Big].
+\end{equation}
+By Lemma~\ref{lem:rules}(c) and the $SO(2)$-equivariance of all operations, $L$ maps $\cM$ into itself, and $L$ is positive.
+
+\begin{proposition}\label{prop:cyl}
+\textup{(1)} Let $0\le m\in\cM$, $K_\eps=Z(m_0+\eps m)$, and let $T_\eps\in GL(3)$ with $T_\eps\to T_0$. The part charging no great circle of the generating measure of $T_\eps^{-1}\Pi K_\eps$ is $\eps\,T_\eps^{-1}\star\big[2\pi\Phi_\#(|v\times w|\lamb\otimes m)\big]+\eps^2\,T_\eps^{-1}\star(m\wg m)$; divided by $\eps$, it converges weakly to $Lm$ as $\eps\to0$.
+
+\textup{(2)} For $0<\theta<\pi/2$ let $\lambda_\theta$ be the invariant even probability measure on the circles of polar angle $\theta$ and $\pi-\theta$. Then $\|L\lambda_\theta\|=L^*1(\theta)$, where for $\theta\in[0,\pi/2]$
+\begin{equation}\label{eq:Lstar}
+L^*1(\theta):=\int_0^{2\pi}\sqrt{\frac{\cos^2\theta}{16}+\frac{\sin^2\theta\sin^2\varphi}{\pi^2}}\dd\varphi .
+\end{equation}
+The function $L^*1$ decreases from $L^*1(0)=\pi/2$ to $L^*1(\pi/2)=4/\pi$. Hence $(4/\pi)^k\le\|L^k\|\le(\pi/2)^k$, and $\|L^km\|\ge(4/\pi)^k\|m\|$ for $0\le m\in\cM$.
+
+\textup{(3)} $\|L^{2k}\|\ge2^k$ for $k\ge1$. Consequently $\sqrt2\le r(L)\le\pi/2$.
+\end{proposition}
+
+\begin{proof}
+(1) By bilinearity, $(m_0+\eps m)\wg(m_0+\eps m)=m_0\wg m_0+2\eps\, m_0\wg m+\eps^2m\wg m$, and $2m_0\wg m=2\dpm{e_3}\wg m+\frac12\lambda_E\wg m$. The first term is a non-atomic measure on $E$ (Lemma~\ref{lem:rules}(b)); the second is $\Phi_\#(|v\times w|\lambda_E\otimes m)=2\pi\Phi_\#(|v\times w|\lamb\otimes m)$ by symmetry of \eqref{eq:wedge}, and it charges no great circle by Lemma~\ref{lem:rules}(c), as does $m\wg m$. Since $m_0\wg m_0=\pi\dpm{e_3}+\lambda_E$, the part charging no great circle is as stated, and $T_\eps^{-1}\star$ preserves the decomposition (Lemma~\ref{lem:linear}). Weak convergence follows from $T_\eps\to T_0$.
+
+(2) The total mass of $L\lambda_\theta$ is $2\pi\iint|T_0^{-1}(v\times w)|\dd\lamb(v)\dd\lambda_\theta(w)$. By invariance we may fix the point of the circle of polar angle $\theta$ to be $w_\theta=(\sin\theta,0,\cos\theta)$ and take the equator point $v_\varphi=(\cos\varphi,\sin\varphi,0)$ with $\varphi$ uniform. Then $w_\theta\times v_\varphi=(-\cos\theta\sin\varphi,\cos\theta\cos\varphi,\sin\theta\sin\varphi)=-v_\varphi\times w_\theta$, and $|T_0^{-1}(w_\theta\times v_\varphi)|$ is the integrand of \eqref{eq:Lstar}. The integrand is the square root of a function affine in $t=\sin^2\theta$, so $L^*1$ is a concave function of $t\in[0,1]$, with derivative $2\int_0^{2\pi}\big(\frac{\sin^2\varphi}{\pi^2}-\frac1{16}\big)\dd\varphi=2\big(\frac1\pi-\frac\pi8\big)<0$ at $t=0$; so it decreases. The endpoint values are $2\pi/4$ and $\int_0^{2\pi}|\sin\varphi|\dd\varphi/\pi$. Every $0\le m\in\cM$ is a mixture $\int\lambda_\theta\dd\bar m(\theta)$, and $\|Lm\|=\int L^*1\dd\bar m$; this gives the bounds, using $\|Lm\|\le\|L|m|\|$ for signed $m$.
+
+(3) The vector $T_0^{-1}(w_\theta\times v_\varphi)$ has polar angle $\Theta(\theta,\varphi)$, folded to $[0,\pi/2]$, with $\cos\Theta=|\sin\theta\sin\varphi|/(\pi g)$, where $g$ is the integrand of \eqref{eq:Lstar}. Thus $L^*f(\theta)=\int_0^{2\pi}f(\Theta(\theta,\varphi))g(\theta,\varphi)\dd\varphi$ defines the adjoint action on functions of the polar angle, and $\|L^k\lambda_\theta\|=(L^*)^k1(\theta)$ for $0<\theta<\pi/2$, since $L\lambda_\theta$ gives no mass to the polar angles $0$ and $\pi/2$. The formula for $L^*f$ makes sense for $\theta\in[0,\pi/2]$: at $\theta=0$, $g=\frac14$ and $\Theta=\frac\pi2$; at $\theta=\frac\pi2$, $g=|\sin\varphi|/\pi$ and $\Theta=0$ where $g\ne0$. Since $fg$ is continuous on $[0,\pi/2]\times[0,2\pi]$ (with value $0$ where $g=0$) for $f\in C[0,\pi/2]$, $L^*$ maps $C[0,\pi/2]$ to itself, with
+\[
+L^*f(0)=\frac\pi2f\Big(\frac\pi2\Big),\qquad L^*f\Big(\frac\pi2\Big)=\frac4\pi f(0).
+\]
+Hence $(L^*)^{2k}1(0)=2^k$, and by continuity $\sup_{0<\theta<\pi/2}\|L^{2k}\lambda_\theta\|\ge2^k$. The bounds on $r(L)=\lim\|L^k\|^{1/k}$ follow.
+\end{proof}
+
+Proposition~\ref{prop:cyl}(2) says that under the normalized map a small strictly convex summand of the cylinder grows, at first order, by a factor at least $4/\pi$ per step, relative to the cylinder; the cylinder repels strictly convex perturbations in this first-order sense. This does not by itself exclude fixed points near the cylinder; Theorem~\ref{thmC} excludes those of the form cylinder plus strictly convex summand. The pole--equator two-cycle in the proof of (3) is the mechanism behind $r(L)\ge\sqrt2$; numerically $r(L)=\sqrt2$ (\S\ref{sec:numL}), but we cannot prove the upper bound $\sqrt2$, and the nature of the top of the spectrum is not settled. Note that $\max L^{*2}1=2.128>2$, so a two-step bound does not give $r(L)\le\sqrt2$.
+
+\section{Numerical experiments}\label{sec:numerics}
+All results of this section are numerical evidence \numerical. The scripts and their outputs are listed in \S\ref{sec:code}.
+
+\subsection{Zonotopes}\label{sec:numzono}
+The formula of Corollary~\ref{cor:prism} and $\Pi^2Z=cZ$ for prisms hold to relative errors $4.5\times10^{-16}$ and $4.2\times10^{-16}$. The numbers of generator directions of $Z,\Pi Z,\Pi^2Z$ are $3,3,3$ for the cube, $4,4,4$ for the hexagonal prism, $4,6,7$ for the rhombic dodecahedron, $5,10,20$ for five random generators and $5,6,7$ for a prism with one extra generator. For non-prisms $P(\Pi Z)<P(Z)$ strictly, in accordance with Schneider's inequality, and $P=8$ for prisms. The blind reconstruction checked the equivalence of (P2), of equality in fact (i) of \S\ref{sec:known-subst}, and of the direct-sum structure on all $5671$ spanning subsets of size $3$ to $7$ of the $13$ directions of $\{-1,0,1\}^3$ with random lengths ($691$ solutions, no mismatch), and on $571$ random configurations in $\R^4$ ($230$ solutions, no mismatch), and confirmed Corollary~\ref{cor:prism} for a hexagonal prism and Proposition~\ref{prop:products-sol} for a linear image of a product in $\R^5$.
+
+\subsection{Strictly convex bodies of revolution}\label{sec:numrev}
+An $SO(2)$-invariant generating measure is stored as a pole mass $A$, an equator mass $B$ and the masses of $N$ cells in the polar angle; the atom and the equator part of $\mu\wg\mu$ are computed exactly, and its diffuse part is binned, with $N_\varphi$ azimuthal nodes. The normalized map divides $\Pi K$ by $T=\diag(a,a,b)$, $a=h_{\Pi K}(e_1)$, $b=h_{\Pi K}(e_3)$, so ellipsoids of revolution correspond to the ball. With $N=120$ the discretized $\Pi B^3$ has $h(e_1)=3.1412676$ and $h(e_3)=3.1422498$, so the error is at most $7\times10^{-4}$. The first polar cell is the least accurate (its density is $7.60$ instead of $2\pi$), which matters for the cylinder, whose Perron vector in \S\ref{sec:numL}(a) concentrates there.
+
+\emph{Iteration.} Forty steps of the normalized map from $13$ starting bodies (mixtures of ball and cylinder, ball plus disc, ball plus segment, three random smooth zonoids, a spindle, a lens, and the cylinder plus $10^{-3}$ times a ball) all approach the ball; the singular part $A+B$ dies out in all runs. Ten of the thirteen runs end at the discretization floor $\max|h-1|\approx1.2$--$1.3\times10^{-4}$; the other three are still decreasing at step $40$, with $\max|h-1|=3.9\times10^{-4}$, $1.7\times10^{-4}$ and $5.5\times10^{-3}$. (These two numbers, the error for the ball and the number of runs at the floor, were misreported in the original write-up, as $3\times10^{-4}$ and all thirteen.) The run starting at the cylinder plus $10^{-3}$ ball keeps a singular fraction $0.97$ at step $10$ and leaves the cylinder between steps $20$ and $28$ (singular fraction $0.39$, $0.15$, $2.8\times10^{-7}$ at steps $20$, $22$, $28$), as Proposition~\ref{prop:cyl} suggests.
+
+\emph{Fixed-point search.} A damped least-squares solver for fixed points of the normalized map among strictly convex bodies ($A=B=0$, $N=60$), started from six random perturbations of the ball, of amplitude $0.5$ to $3$ in the logarithms of the cell masses, converged in all six cases to the discrete ball, with residual about $2\times10^{-14}$ and logarithmic distance about $4\times10^{-13}$. Only ellipsoids were found. This is evidence for Lemma~S, confined to bodies of revolution and to the resolutions $N=60$ and $N=120$.
+
+\subsection{The spectral radius of \texorpdfstring{$L$}{L}}\label{sec:numL}
+Three discretizations give values consistent with $r(L)=\sqrt2=1.414214$.
+(a) The binned matrix of $L$ in the polar angle has Perron eigenvalues $1.41731$, $1.41587$, $1.41522$ for $N=60,120,200$ cells, insensitive to the azimuthal resolution ($1.417313$, $1.417340$, $1.417355$ for $N=60$ and $N_\varphi=256,1024,4096$); Richardson extrapolation in $1/N$ from the pairs $(60,120)$ and $(120,200)$ gives $1.41442$ and $1.41424$. The column sums at the first and last cells reproduce $\pi/2$ and $4/\pi$.
+(b) The adjoint iteration on a grid of $2001$ polar angles gives two-step ratios $\sqrt{\max L^{*n}1/\max L^{*(n-2)}1}=1.42152$, $1.41794$, $1.41625$ at $n=20,30,40$, decreasing towards $\sqrt2$, with the endpoint values $(L^*)^{2k}1(0)=(L^*)^{2k}1(\pi/2)=2^k$ reproduced. An independent implementation with Gauss--Legendre quadrature in the azimuth gives the same ratios to six digits and $\max(L^*)^{2k}1/2^k=1.217$, $1.308$, $1.354$, $1.379$ for $2k=10,20,30,40$, with increments roughly halving, consistent with $\|L^{2k}\|\asymp2^k$.
+(c) In the variable $x=\tan\theta$ the blind reconstruction obtained $\sup(L^*)^{40}1/\sup(L^*)^{38}1=2.0058$. Its Perron roots of $L$ truncated to windows $|\log x|\le Y$ ($1.339$ to $1.351$ for $Y=6$ to $24$) are lower approximations, as truncation removes the two-cycle.
+
+\begin{remark}[the cube]\label{rem:cube}
+\formal\ The cube $Q=[-1,1]^3$ has $\mu_Q=\sum_i\dpm{e_i}$ and lies on three families of prisms. For a signed perturbation $\mu_Q+\eps\mu_1$, the first variation of the generating measure of $\Pi Z$ is exactly $2\mu_Q\wg\mu_1=4\sum_i(\pi_{e_i})_\#(|e_i\times w|\mu_1(\mathrm dw))$, a measure carried by the three coordinate circles $E_i=e_i^\perp$. Matching the non-atomic parts with those of $T_\eps\star(\mu_Q+\eps\mu_1)$, $T_\eps=4(g+\eps T_1)$ with $g$ a symmetry of $Q$, suggests that the non-atomic part of $\mu_1$ lives on $E_1\cup E_2\cup E_3$ and satisfies $\big[(\pi_{e_j})_\#(|e_j\times w|\mu_1)\big]^c=g_\#(\mu_1^c|_{E_{g^{-1}j}})$ on $E_j$, where ${}^c$ denotes the non-atomic part. If $\mu_1^c$ is carried by $E_1\cup E_2\cup E_3$, the left-hand side equals $R_{e_j}(\mu_1^c|_{E_j})$, since the parts on $E_i$, $i\ne j$, are mapped to atoms. (For general perturbations it also contains the non-atomic image of the part of $\mu_1$ off $E_1\cup E_2\cup E_3$; the statement of the original write-up, without this hypothesis, is not correct.) The solutions contain the tangent directions of the three prism families through $Q$ and, for $g=\mathrm{id}$, the measures on the three circles invariant under rotation by $\pi/2$. The matching is formal because $T_1$ moves the atoms of $\mu_Q$, which produces derivatives of Dirac measures; whether non-prism solutions branch off the cube is decided at higher order, and we do not claim anything about it.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{lemmaS}
+If $Z\subset\R^3$ is a strictly convex zonoid of revolution and $\Pi Z=\diag(a,a,b)Z$, then $Z$ is an ellipsoid. Equivalently, the only positive solutions of \eqref{eq:reduced} charging no great circle are the generating measures of ellipsoids.
+\end{lemmaS}
+
+With Theorem~\ref{thmC}, Lemma~S would show that the bodies of revolution in $\R^3$ solving (FP) are exactly the ellipsoids of revolution and the linear images $\diag(\alpha,\alpha,\beta)(B^2\times[-1,1])$ of the cylinder, the case of bodies of revolution of Conjecture~\ref{conj}; the same holds for (P2) if Lemma~S is proved for $\Pi^2Z=cZ$. The numerics of \S\ref{sec:numrev} support it. Two routes suggest themselves: a maximum principle for \eqref{eq:reduced} at the extreme polar angles, where the pole--equator two-cycle of Proposition~\ref{prop:cyl} controls the singular directions; or a quantity monotone along $K\mapsto T^{-1}\Pi K$ within the class, finer than Petty's functional. The result of Mielke-Sulz \cite{MS26} identifies the minimizers of $P$ among bodies of revolution but does not settle Lemma~S, for the reason given in \S\ref{sec:known}.
+
+\begin{lemmaM}
+No convex body $K\subset\R^3$ whose generating measure is of type $(\cC_n)$, $n\ge2$, or $(\cP_n)$, $n\ge3$, satisfies \textup{(P2)}.
+\end{lemmaM}
+
+With Theorem~\ref{thmA}, Lemma~M would show that every solution of (FP) in $\R^3$ whose generating measure has finitely many atoms is strictly convex or a linear image of a prism. Remark~\ref{rem:selfdual} shows that counting cannot prove it. The comparison at a face normal used for Theorem~\ref{thmB} is the natural tool, but each configuration requires tracking the $2$-dimensional faces of $\Pi K$ and $\Pi^2K$ through several faces at once.
+
+\emph{Infinitely many atoms.} The proof of Theorem~\ref{thm:structure} uses the finiteness of $\cA(\mu)$ to compare cardinalities. With infinitely many atoms one would have to use the bijection $p\mapsto Tp$ from $\cA(\mu)$ to the poles of $\cR(\mu)$ instead; we have not carried this out.
+
+\emph{The converse.} Whether (P2) implies (FP) is open; it holds for polytopes (Theorem~\ref{thm:weil}) and, given Lemma~S in the form $\Pi^2Z=cZ$, for bodies of revolution.
+
+\emph{The classification.} Conjecture~\ref{conj} remains open in every dimension $d\ge3$. Its core is the strictly convex case without symmetry: whether every strictly convex $K$ with $\Pi^2K=cK$ is an ellipsoid. Only local results are known \cite{SZ17,Iva18,OMS21}.
+
+\section{Computations}\label{sec:code}
+The directory \texttt{code/} contains the scripts and their outputs (files \texttt{*.txt}, and \texttt{*.json} where a script writes one). No computation enters a proof. All scripts together run in about five minutes. When this paper was prepared, every script was rerun and its stored output reproduced exactly; the module \texttt{rev\_zonoid.py} produces no output.
+\begin{sloppypar}
+\begin{itemize}
+\item \texttt{writer\_checks.py} (this paper). Lemma~\ref{lem:projection} on random zonotopes (relative error $5\times10^{-16}$); an independent adjoint iteration for $L$ with Gauss--Legendre quadrature (\S\ref{sec:numL}(b)), the endpoint values and the derivative of $L^*1$; the summary of \texttt{rev\_iterate.json} quoted in \S\ref{sec:numrev}; the discretized $\Pi B^3$; the Richardson extrapolation of \S\ref{sec:numL}(a) from \texttt{cyl\_linear.json}.
+\item \texttt{rev\_zonoid.py}, \texttt{test\_rev.py} (original write-up). The discretized model of \S\ref{sec:numrev} and its tests.
+\item \texttt{rev\_iterate.py}, output \texttt{rev\_iterate.json} (original write-up). The iteration of \S\ref{sec:numrev}.
+\item \texttt{rev\_newton.py}, output \texttt{rev\_newton.json} (original write-up). The fixed-point search of \S\ref{sec:numrev}.
+\item \texttt{cyl\_linear.py}, output \texttt{cyl\_linear.json} (original write-up); \texttt{cyl\_linear\_rerun.py} (hostile audit). The Perron eigenvalues of \S\ref{sec:numL}(a); the hostile script imports the original one from its own directory.
+\item \texttt{adjoint\_L.py} (hostile audit). The adjoint iteration of \S\ref{sec:numL}(b).
+\item \texttt{R7\_operator.py}, \texttt{R7\_two\_step.py}, \texttt{R7\_two\_step\_long.py} (blind reconstruction). The computations of \S\ref{sec:numL}(c), including a cross-check of the push-forward against a curvature formula.
+\item \texttt{zonotope\_checks.py}, output \texttt{zonotope\_checks.json} (original write-up); \texttt{zonotope\_audit.py} (hostile audit). The zonotope numbers of \S\ref{sec:numzono}, the invariance of $P$ and Schneider's inequality, and point and plane counts.
+\item \texttt{blind\_zonotope\_checks.py} (blind reconstruction; stored there as \texttt{zonotope\_checks.py}). The exhaustive and random matroid checks of \S\ref{sec:numzono}.
+\item \texttt{revolution\_R4\_check.py} (blind reconstruction). Remark~\ref{rem:R4}.
+\end{itemize}
+\end{sloppypar}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{FNRZ11}
+
+\bibitem[BK68]{BK68} J.~G.~Basterfield and L.~M.~Kelly, \emph{A characterization of sets of $n$ points which determine $n$ hyperplanes}, Proc. Cambridge Philos. Soc. \textbf{64} (1968), 585--588.
+
+\bibitem[BL88]{BL88} J.~Bourgain and J.~Lindenstrauss, \emph{Projection bodies}, in: Geometric Aspects of Functional Analysis (1986/87), Lecture Notes in Math. \textbf{1317}, Springer, Berlin, 1988, 250--270.
+
+\bibitem[BM90]{BM90} P.~Borwein and W.~O.~J.~Moser, \emph{A survey of Sylvester's problem and its generalizations}, Aequationes Math. \textbf{40} (1990), 111--135.
+
+\bibitem[dBE48]{dBE48} N.~G.~de Bruijn and P.~Erd\H{o}s, \emph{On a combinatorial problem}, Indag. Math. \textbf{10} (1948), 421--423.
+
+\bibitem[FNRZ10]{FNRZ10} A.~Fish, F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{The behavior of iterations of the intersection body operator in a small neighborhood of the unit ball}, preprint, arXiv:1003.4056, 2010.
+
+\bibitem[FNRZ11]{FNRZ11} A.~Fish, F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{The unit ball is an attractor of the intersection body operator}, Adv. Math. \textbf{226} (2011), 2629--2642.
+
+\bibitem[Gar95]{Gar95} R.~J.~Gardner, \emph{Geometric Tomography}, Encyclopedia Math. Appl. \textbf{58}, Cambridge Univ. Press, New York, 1995.
+
+\bibitem[Gar06]{Gar06} R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58}, Cambridge Univ. Press, Cambridge, 2006.
+
+\bibitem[Gar26]{Gar26} R.~J.~Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version 3.0, September 14, 2026.
+
+\bibitem[Gre70]{Gre70} C.~Greene, \emph{A rank inequality for finite geometric lattices}, J. Combin. Theory \textbf{9} (1970), 357--364.
+
+\bibitem[Her73]{Her73} A.~P.~Heron, \emph{A property of the hyperplanes of a matroid and an extension of Dilworth's theorem}, J. Math. Anal. Appl. \textbf{42} (1973), 119--131.
+
+\bibitem[Iva18]{Iva18} M.~N.~Ivaki, \emph{A local uniqueness theorem for minimizers of Petty's conjectured projection inequality}, Mathematika \textbf{64} (2018), 1--19.
+
+\bibitem[KM58]{KM58} L.~M.~Kelly and W.~O.~J.~Moser, \emph{On the number of ordinary lines determined by $n$ points}, Canad. J. Math. \textbf{10} (1958), 210--219.
+
+\bibitem[Kol05]{Kol05} A.~Koldobsky, \emph{Fourier Analysis in Convex Geometry}, Math. Surveys Monogr. \textbf{116}, Amer. Math. Soc., Providence, RI, 2005.
+
+\bibitem[Mot51]{Mot51} T.~Motzkin, \emph{The lines and planes connecting the points of a finite set}, Trans. Amer. Math. Soc. \textbf{70} (1951), 451--464.
+
+\bibitem[MS26]{MS26} F.~Mielke-Sulz, \emph{The Petty conjecture for convex bodies of revolution}, preprint, arXiv:2609.13517, 2026.
+
+\bibitem[MSY25]{MSY25} E.~Milman, S.~Shabelman and A.~Yehudayoff, \emph{Fixed and periodic points of the intersection body operator}, Invent. Math. \textbf{241} (2025), 509--558.
+
+\bibitem[OMS21]{OMS21} O.~Ortega-Moreno and F.~E.~Schuster, \emph{Fixed points of Minkowski valuations}, Adv. Math. \textbf{392} (2021), Paper No.~108017; arXiv:2104.11552.
+
+\bibitem[Pet71]{Pet71} C.~M.~Petty, \emph{Isoperimetric problems}, in: Proceedings of the Conference on Convexity and Combinatorial Geometry (Univ. Oklahoma, Norman, 1971), Univ. Oklahoma, Norman, 1971, 26--41.
+
+\bibitem[Sar15]{Sar15} C.~Saroglou, \emph{On the shape of a convex body with respect to its second projection body}, Adv. in Appl. Math. \textbf{67} (2015), 55--74; arXiv:1409.4347.
+
+\bibitem[Sch87]{Sch87} R.~Schneider, \emph{Geometric inequalities for Poisson processes of convex bodies and cylinders}, Results Math. \textbf{11} (1987), 165--185.
+
+\bibitem[Sch14]{Sch14} R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd expanded ed., Encyclopedia Math. Appl. \textbf{151}, Cambridge Univ. Press, Cambridge, 2014.
+
+\bibitem[SZ17]{SZ17} C.~Saroglou and A.~Zvavitch, \emph{Iterations of the projection body operator and a remark on Petty's conjectured projection inequality}, J. Funct. Anal. \textbf{272} (2017), 613--630.
+
+\bibitem[Wei71]{Wei71} W.~Weil, \emph{\"Uber die Projektionenk\"orper konvexer Polytope}, Arch. Math. (Basel) \textbf{22} (1971), 664--672.
+
+\end{thebibliography}
+
+\end{document}

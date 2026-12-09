@@ -1,0 +1,6 @@
+prism formula max rel err: 4.463521134232047e-16
+cube                           #directions under Pi: [3, 3, 3]
+hex_prism                      #directions under Pi: [4, 4, 4]
+rhombic_dodecahedron(4 gen)    #directions under Pi: [4, 6, 7]
+random5                        #directions under Pi: [5, 10, 20]
+prism+1 extra                  #directions under Pi: [5, 6, 7]

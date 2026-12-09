@@ -1,0 +1,8 @@
+curvature cross-check alpha=0.4: max rel. deviation 8.39e-04 (push [10.3736663   9.6350125   9.03366208], curv [10.3649745   9.62940225  9.03014243])
+curvature cross-check alpha=0.8: max rel. deviation 6.41e-04 (push [7.44294196 6.88527311 6.41716759], curv [7.43817312 6.88148503 6.41421147])
+curvature cross-check alpha=1.2: max rel. deviation 8.47e-04 (push [7.53378095 6.80213108 6.191086  ], curv [7.52740608 6.79698958 6.18731896])
+L^*1 at x=tan(alpha) in 1e-4..1e4: 1.57072 1.57072 1.57070 1.56924 1.47481 1.28422 1.27344 1.27324 1.27324  (4/pi=1.27324, pi/2=1.57080)
+Y=6, M=240: Perron root of truncated L = 1.338883; TV growth rate (start mid) = 1.338900; sqrt2=1.414214
+Y=10, M=400: Perron root of truncated L = 1.346901; TV growth rate (start mid) = 1.348278; sqrt2=1.414214
+Y=16, M=640: Perron root of truncated L = 1.349915; TV growth rate (start mid) = 1.359945; sqrt2=1.414214
+Y=24, M=960: Perron root of truncated L = 1.351045; TV growth rate (start mid) = 1.378092; sqrt2=1.414214

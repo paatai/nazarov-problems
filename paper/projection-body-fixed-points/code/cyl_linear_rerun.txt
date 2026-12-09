@@ -1,0 +1,5 @@
+N=  60 Nphi=  256  Perron = 1.417313   column sums: first cell 1.570813 (pi/2=1.570796), last cell 1.273580 (4/pi=1.273240)
+N=  60 Nphi= 1024  Perron = 1.417340   column sums: first cell 1.570813 (pi/2=1.570796), last cell 1.273577 (4/pi=1.273240)
+N=  60 Nphi= 4096  Perron = 1.417355   column sums: first cell 1.570813 (pi/2=1.570796), last cell 1.273574 (4/pi=1.273240)
+N= 120 Nphi=  512  Perron = 1.415867   column sums: first cell 1.570800 (pi/2=1.570796), last cell 1.273335 (4/pi=1.273240)
+N= 120 Nphi= 2048  Perron = 1.415847   column sums: first cell 1.570800 (pi/2=1.570796), last cell 1.273335 (4/pi=1.273240)
