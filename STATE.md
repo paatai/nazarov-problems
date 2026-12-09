@@ -946,7 +946,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   inadvertently saw NOTE.md §§4–7 (first-pass summary, no second-pass proofs) and states it did not use it.
   Hostile B (02:56 PT): no fatal/serious; Lemma D VALID (Q9.1 is the whole (1,2) case — not 'the simplest'); Prop F VALID (elementary); Prop C
   VALID (rigorous, re-certified exactly; arc set, bounds the constant only); numerics VALID WITH FIXES. **VERIFIED → N132 PARTIAL (slightly
-  stronger): Lemma D, Prop F, Prop C** (AUDIT.md; problems.yaml, sheet items (vii)–(ix), NOTE updated; README rebuilt). Paper v2 writer launched.
+  stronger): Lemma D, Prop F, Prop C** (AUDIT.md; problems.yaml, sheet items (vii)–(ix), NOTE updated; README rebuilt). Paper v2 writer launched
+  (02:57 PT; bc-84ad512f…).
   N138 constructor B done (01:44 PT; unaudited): **Theorem A — two-block sets Λ₁ < Λ₂ in cosets α+ℤ, β+ℤ satisfy ∫_I|f| ≥ W(a)/313.5 uniformly**
   (answers the paper's Question 7.1); Theorem D: any lattice run carries weighted mass ≤ 260·∫_I|f|; Corollary E: k runs ⇒ ρ ≥ 1/(260k), near-
   extremals need ≥ 1/(260ρ) − 1 non-integer gaps; method: Ingham absorption, contour identity, MPS duals cut off at z = −1; open: uniformity in k
