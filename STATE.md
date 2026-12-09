@@ -1006,6 +1006,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   family settled)** (AUDIT.md; problems.yaml, sheet items (vii), (viii), NOTE updated; README rebuilt; a YAML quoting slip during the edit was
   caught by the validator and fixed before commit; the N233 sheet build then failed on an undefined \T and b15e93f0 dropped problem.pdf — fixed and
   restored in 629b6596, no dead links remain). Paper v2 writer launched (03:48 PT; bc-fed275c6…).
+  Paper v2 drafted (04:25 PT; 26 pp.; md5 cfb301f8… / bb475f70…; clean build; flagged: Γ(m) via the paper's Fejér bound; NEW in the paper:
+  Theorem 1.9(b)'s fixed-set, all-D statement recovered without Bourgain (unverified — audits must check or it is removed); Theorem 1.13(b),
+  Corollary 9.10 audit-only, Remark 9.6 blind-only; §1.6 'not yet audited' sentence to update at FINAL; [BT, Prop. 1.9] locator via Tropp);
+  source, STATUS and code committed, main.pdf held back until FINAL; paper audits v2 launched.
 
 ## Twenty-third wave (launched 2026-12-09 04:04 PT; ~3 h time box, ≤ 2 cores at nice 10; all STILL OPEN)
 - poincare-cube-lp (N205, sharp L^p Poincaré constant κ_p on the cube, 1 < p < 2): note-writer + constructor A (bc-3a2aa2a8…). Mechanisms:

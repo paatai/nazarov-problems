@@ -1,0 +1,33 @@
+(1) rows: 72
+    smallest = arc: 63 rows
+    smallest = karcs: 2 rows, arc/smallest in [1.01, 1.05]: p=0.6 n=500 seed=0 m=0.5 (1.05); p=0.75 n=500 seed=2 m=0.5 (1.01)
+    smallest = per: 7 rows, arc/smallest in [1.09, 8.61]: p=0.6 n=1000 seed=0 m=0.5 (2.27); p=0.6 n=1000 seed=2 m=0.25 (3.39); p=0.6 n=1000 seed=3 m=0.5 (1.09); p=0.6 n=2000 seed=3 m=0.25 (8.61); p=0.6 n=8000 seed=1 m=0.5 (3.24); p=0.75 n=4000 seed=0 m=0.5 (4.07); p=0.75 n=4000 seed=3 m=0.5 (1.42)
+    cells p=0.6 m=0.25 n=500: lambda in [0.135, 0.157]
+    cells p=0.6 m=0.25 n=8000: lambda in [0.182, 0.187]
+    cells p=0.6 m=0.5 n=500: lambda in [0.355, 0.386]
+    cells p=0.6 m=0.5 n=8000: lambda in [0.420, 0.426]
+    cells p=0.75 m=0.25 n=500: lambda in [0.078, 0.098]
+    cells p=0.75 m=0.25 n=4000: lambda in [0.113, 0.122]
+    cells p=0.75 m=0.5 n=500: lambda in [0.273, 0.298]
+    cells p=0.75 m=0.5 n=4000: lambda in [0.320, 0.331]
+(2) runs: 11
+    ratio bohr_min/per_min over the 10 other runs: [1.805, 2.640]
+    ratio 1 in run n=4000 seed=0 m=0.25: box (D1,D2,h1,h2) = (121,242,0.250,0.250)
+    largest components, L=1: [4, 8], L=2: [5, 9]
+    n=1000 seed=0 m=0.5: D* = 34, minimizing pair (1,34), contains D*: True
+    n=1000 seed=1 m=0.5: D* = 126, minimizing pair (18,126), contains D*: True
+    n=1000 seed=0 m=0.25: D* = 34, minimizing pair (34,93), contains D*: True
+    n=2000 seed=0 m=0.5: D* = 348, minimizing pair (348,1186), contains D*: True
+    n=2000 seed=1 m=0.5: D* = 58, minimizing pair (53,58), contains D*: True
+    n=2000 seed=0 m=0.25: D* = 348, minimizing pair (290,348), contains D*: True
+    n=4000 seed=0 m=0.5: D* = 121, minimizing pair (121,203), contains D*: True
+    n=4000 seed=1 m=0.5: D* = 136, minimizing pair (139,220), contains D*: False
+    n=4000 seed=0 m=0.25: D* = 121, minimizing pair (121,242), contains D*: True
+    n=8000 seed=0 m=0.5: D* = 802, minimizing pair (82,802), contains D*: True
+    n=8000 seed=0 m=0.25: D* = 802, minimizing pair (802,1464), contains D*: True
+    run n=4000 seed=1 m=0.5: min_D lambda = 1.1336e-02, attained at D = [136, 139, 220, 791]
+(3) rows: 24
+    sqrt(n) max|chi^| in [0.762, 1.853]
+    m=0.25: phi = 0.0342, max |R - phi| = 0.0029, lambda(E) in [0.0296, 0.0347]
+    m=0.5: phi = 0.1534, max |R - phi| = 0.0064, lambda(E) in [0.1444, 0.1530]
+(4) c_2(1/4) = 9.96492e-6; the conditions on n hold for log10 n >= 94.486; the first term is <= 1/2 for log10 n >= 223.549

@@ -1,5 +1,95 @@
 # Status — paper/random-sparse-zygmund
 
+## Version 2: draft (awaiting two paper audits)
+
+- Paper: `main.tex` / `main.pdf`, written in place, **26 pp.** md5: `main.tex` cfb301f8ad002a2bb7e4505cfdfcda54,
+  `main.pdf` bb475f7087871e300a33a94660cdbe5e. Three pdflatex passes in a scratch directory under `/tmp` (no auxiliary files in
+  the repository): no warnings, no undefined references, no over- or underfull boxes (the first build had overfull boxes of
+  6.1 pt, 28.5 pt and 3.7 pt, removed by rewording and one display). PDF Title unchanged, Author "Curated by Paata Ivanisvili",
+  Creator and Producer empty. Author line, `pdfauthor` and the acknowledgment line are unchanged; a case-insensitive search of
+  `main.tex` and `code/` finds no company or product names except in the required acknowledgment, and no e-mail addresses or
+  affiliations.
+- Version 1 (FINAL, `main.tex` ca123d00…, `main.pdf` 4865efed…, 18 pp.): record below, unchanged, as history.
+- Written from `targets/random-sparse-zygmund/` (md5): `AUDIT.md` 9d89689a… (coordinator's verdict, second pass),
+  `constructor_B.md` 9d645f43…, `audit_hostile_B.md` 7dcc3539…, `blind_reconstruction_B.md` f6f8f4ec…, `blind_statements_B.md`
+  84e4319c…, `code_B/`, `code_hostile_B/`.
+
+### Changes
+- §1.3: Theorem 1.11 (fixed sets), Corollary 1.12 (families of polynomial size; (c) Boolean combinations of ≤ k₀ periodized arcs
+  with moduli ≤ n^{C₀} and fixed sets, for μ(E) ≥ n^{−θ} only), Theorem 1.13 (Bohr-type sets E_{D,B}, k-grid sets 𝒮_K(k), all
+  D ∈ (ℤ∖{0})^K), Corollary 1.14 (Q(α) on 𝒮_K(k) for every α < 1), with paragraphs on what is new, the range of m, K = 1, and the
+  test family of version 1's §11 (now settled). Sentence added after Theorem 1.9.
+- New §9 with full proofs: Lemma 9.1 (scalar tails), Lemma 9.2 (random principal submatrices: tail decoupling (9.1) and the
+  rectangular matrix Bernstein inequality [Tr2, Theorem 1.6]), Lemma 9.3 (coupling with Bernoulli(2N/n) selectors), Lemma 9.4
+  (count of S-components), proof of Theorem 1.11, Lemma 9.5 (grid arcs), proof of Corollary 1.12, Remark 9.6 (the range of m),
+  Lemma 9.7 (lattice points), Lemma 9.8 (components for S_L(D), uniformly in D), Lemma 9.9 (product Fejér mean), proofs of
+  Theorem 1.13 and Corollary 1.14, Corollary 9.10 (shape of a counterexample).
+- Abstract; §1.4 (what remains open: sets depending on A_n, with ≫ n^{2(1−p)} arcs, far from bounded-rank Bohr structure);
+  §1.5 (credit and novelty); new §1.6 (Verification; version 1 had no such paragraph); §1.7 (Organization); §10.2 (paragraph
+  after Corollary 10.5); §10.3 item (5); new Remark 10.8 (pseudorandom sublevel sets, labelled heuristic; only the expectation
+  identity is stated as proved); new §11.3 (numerics); §12 (summary and remaining sets); bibliography [BT], [Tr1], [Tr2].
+
+### Numbering
+- Constructor B → paper: Lemma 2.1 → Lemma 9.2 (with Lemmas 9.1, 9.3); Lemma 2.2 → Lemma 9.4; B1 → Theorem 1.11; B2 →
+  Corollary 1.12(a),(b); B2′ → Corollary 1.12(c); B3 → Lemma 9.8 (with Lemma 9.7); B4.0 → Lemma 9.9; B4 → Theorem 1.13; B4′ →
+  Corollary 1.14; B5 → Corollary 9.10; P6.1 → Remark 10.8. Blind Prop. 4.5 → Remark 9.6.
+- Version 1 → version 2: results 1.1–1.10 and Sections 2–8 keep their numbers; §1.6 → §1.7; Sections 9, 10, 11 → 10, 11, 12
+  (Definition 9.1 → 10.1, Proposition 9.2 → 10.2, Remark 9.3 → 10.3, Proposition 9.4 → 10.4, Corollary 9.5 → 10.5, Remark 9.6 →
+  10.6, Remark 9.7 → 10.7, §9.3 → §10.3, §10.1–10.2 → §11.1–11.2).
+- The copied scripts keep their docstrings, which use the constructor's numbering (B1, B4, Lemma B3, [P, …] = version 1).
+
+### Items and checks
+"Both" = confirmed by the hostile audit and the blind reconstruction (`AUDIT.md`, second pass, VERIFIED list).
+
+| Paper item | Status | Form used in the paper |
+|---|---|---|
+| Lemma 9.2 (with 9.1, 9.3) | both | blind's proof: tail decoupling (9.1), P[X ≥ max{e²μ̄, bℓ}] ≤ e^{−ℓ}, Bernoulli(2N/n) coupling with e^{−N/4}; references [Tr2, Thm 1.6] (arXiv v7; complex entries, §2.1), [Tr1, Thm 1.1, Prop. 2.1], [BT, Prop. 1.9] |
+| Lemma 9.4 | both | count n·s!·(#S)^s of S-connected (s+1)-sets |
+| Theorem 1.11 | both | blind's constants (τ = c/(64L^{3/2}), #S ≤ 1024L³/c², L_n = log(8n^{b+1}), n^{(1−p)/2} ≥ 4100L_n²/c², bound 3/(2c_s(m))); fixes S1 (what is new vs Theorem 1.9(b)), M10 (one threshold n₀(p,s,m,b)); M1 moot |
+| Corollary 1.12(a),(b) | both | union bound; (b) uniformly for μ(E) ≥ n^{−θ} (proved with γn^{−θ}) |
+| Corollary 1.12(c) | both | correct m-range μ(E) ≥ n^{−θ}; inner grid approximation (Lemma 9.5, blind); fix S2 (only moduli ≤ n^{C₀}; all moduli via Corollary 1.14); M3 (count written out) |
+| Remark 9.6 | blind-only | blind Prop. 4.5 from Proposition 1.5: for large n every N-set A has C(E,A) > 2/c_s(m) for arcs with m ≤ n^{−(1−p)−ε′} |
+| Lemmas 9.7, 9.8 | both | blind's lattice-point count, uniform over D ∈ ℤ^K, W_n = ⌊n^{(1−p−ε)/K}⌋, no log loss; M4 moot (κ = 0 allowed) |
+| Lemma 9.9 | both | ‖ψ‖² ≤ 3kK²/(π(L+1)) via Lemma 8.1 (see flag 1) |
+| Theorem 1.13(a) | both (modulo Bourgain/Talagrand) | κ_{K,η}(m,n) ≥ n^{(1−p−ε)/K}/(4Γ(m)); M2 moot; M6 (K = 1 recovers Theorem 1.8(b); new content from K = 2) |
+| Theorem 1.13(b) | hostile-only | exponent s_{K+1}, fixed k and m, w.h.p. (M5) |
+| Corollary 1.14 | both (modulo Bourgain/Talagrand) | settles version 1's §11 family for all D₁, D₂; with Corollary 1.12(c) (k₀ = 2, C₀ = 1) w.p. → 1 without Bourgain for D₁, D₂ ≤ n (hostile's note) |
+| Corollary 9.10 | hostile-only | contrapositive of the proof of Theorem 1.13(a) |
+| Remark 10.8 | hostile-only (P6.1(a),(b) VALID; (c) numerical) | labelled heuristic; M7 wording; P6.1(a) (Hille–Hardy bound) omitted, only E∫_E\|f\|² = Nφ(m) stated |
+| §11.3 numerics | hostile-checked numbers | M8 and M9 wording; numbers from `code/summary_v2.txt` |
+| Paragraph after Cor. 1.12: fixed E, all D ∈ ℕ, constant 3/(2c_{s₂}(μ(E))), no Bourgain | new in the paper | Lemma 3.1 for D ≥ n plus Corollary 1.12(a) with A₀ = 1, s = s₂ |
+| Paragraph after Thm 1.11: the event cannot be chosen independently of E (small m) | new in the paper | Theorem 1.8(a) and ℓ₂ > s₁ + 1 |
+| Effectiveness numbers in §11.3 | new in the paper | paper's constants (p = 0.6, m = ¼, s = 2, b = 1): conditions need n ≥ 10^{94.49}, first term ≤ ½ only for n ≥ 10^{223.55} (the audit's 10^{227}, 10^{56} refer to the constructor's constants) |
+| §1.4, §1.5, §1.6, §10.2, §10.3(5), §12, abstract | new in the paper (text) | — |
+
+### Flagged items (for the paper audits)
+1. Γ(m) = (3K²/π)max{16s²/c_s(m)², (4C²/c_s(m))^r} uses the paper's Lemma 8.1 (3/(π(L+1)) per arc) instead of the blind's
+   Fejér bound; Lemma 9.9 and the choice L = ⌈kΓ(m)⌉ should be re-checked.
+2. New derivation (after Corollary 1.12) that recovers the last statement of Theorem 1.9(b) with constant 3/(2c_{s₂}(μ(E)))
+   and without Bourgain's theorem.
+3. Theorem 1.13(b) and Corollary 9.10 are audit-only; Remark 9.6 is blind-only.
+4. §1.6: the first-pass list is taken from the version 1 record below (VERIFIED items (1)–(5)); the sentence "Section 9 has not
+   yet been audited in its written form" must be updated after the paper audits.
+5. References: [Tr2, Theorem 1.6] and its §2.1 (complex entries) read in the arXiv v7 text; [Tr1, Theorem 1.1, Proposition 2.1]
+   read in the published note; the locator [BT, Proposition 1.9] is taken from [Tr1] (Bourgain–Tzafriri not opened);
+   bibliographic data of [BT] (DOI 10.1007/bf02772174), [Tr1] and [Tr2] (DOI 10.1007/s10208-011-9099-z) checked on Crossref.
+   Third-party PDFs kept in `/tmp` only.
+6. Remark 10.8 and the last sentences of §1.4 and §12 are heuristic or descriptive and say so; "≫ n^{2(1−p)} arcs" refers to
+   Theorem 1.10 at the confidence level 1 − η.
+
+### Code (`code/`, evidence only; all files < 50 KB)
+- Copied byte-identical (`cmp`) from `targets/random-sparse-zygmund/code_B/`: `common.py`, `b1_nonadaptive.py` →
+  `b1_nonadaptive.txt`, `bohr2_adaptive.py` → `bohr2_adaptive.txt`, `pseudorandom_sublevel.py` → `pseudorandom_sublevel.txt`.
+  Rerun in `/tmp` (2 threads, `nice -n 10`, about 5 min in all): outputs byte-identical, `bohr2_adaptive.txt` up to its timing
+  fields.
+- New `summary_v2.py` → `summary_v2.txt` (about 1 s): the counts and ranges quoted in §11.3 and Remark 10.8, the tie
+  D ∈ {136, 139, 220, 791} in the run (n, seed, m) = (4000, 1, ½), and the effectiveness thresholds of Theorem 1.11.
+
+### Log
+- 2026-12-09 12:23 UTC: version 2 written (main.tex cfb301f8…, main.pdf bb475f70…, 26 pp.); awaiting two paper audits.
+
+# Version 1 record (FINAL; kept as history)
+
 - Target: random-sparse-zygmund (W001-Q5; problem N233). F. Nazarov, *Unsolved problems* web page (University of
   Wisconsin–Madison), Problem 5 "Polynomials with random sparce spectrum" (anchor `pr5` of `unsolvedbody.html`), quoted
   verbatim in §1.1 (Question 1.1 is our reading) from the Internet Archive capture of 28 August 2008; the raw captures of
