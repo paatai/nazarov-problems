@@ -610,9 +610,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (14:23 PT): VALID WITH FIXES (F1: range of B(b) should read D ∈ (23/50, ½), matching ε = 1/25; F2–F4 minor), all new AFAWCT; blind B level 1
   (14:51 PT): H1, H2 VALID (different route; m = 5). **VERIFIED (14:52 PT): Theorem B, (C1), (C2) → N123 PARTIAL (stronger)**; paper v2 drafted
   (15:28 PT; 22 pp.; md5 75b71810… / 2fee416f…; commit c2d59a59; Thm 1.5, Cor 1.6, 1.7; flagged: §§5.2–5.9 rewrite, 1.5(a) constants and Cor 1.6
-  hostile-only, Remark 6.5 (m = 5) single-source, unread 2026 survey); v2 paper audit 2 (bc-af57a631…) running; v2 paper audit 1 (15:49 PT): PASS WITH
+  hostile-only, Remark 6.5 (m = 5) single-source, unread 2026 survey); v2 paper audit 1 (15:49 PT): PASS WITH
   FIXES, 1 required (§6.5: the proof also closes at M = 8, so "m < 9" → "m < 8" at l. 914, 920, 930); the survey is not yet released (due April 2027);
-  sheets synced);
+  v2 paper audit 2 (15:56 PT): PASS WITH FIXES, the same single fix (exact texts); v2 revision 1 (bc-6c8f7722…) running; sheets synced);
   N068 configuration Θ (skeleton-topology constructor_B.md; bc-c7aee015…; done 14:20 PT: Θ certified to occur with positive probability, computer-assisted
   (Arb, degree-199 real polynomial; answers [Iva1, Q12.4] negatively; NSV Q12.5 open); hostile B (15:06 PT): VALID WITH FIXES, certification
   trustworthy (code fixes: w(s₂) from Arb, P₁ in the distance check, exact box_in_disk); independent re-certification (15:16 PT): VALID (own disk
@@ -625,7 +625,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (sphere-skeletons constructor_C.md; bc-6e5ace54…); N080 Problem DL (rademacher-exponent constructor_B.md; bc-51bfe3e7…; done 15:26 PT: Theorem B
   κ* ≤ 3 (DL up to a log log factor; Lemma B1: losses ∝ μ(E)); exponent 2 for coarse sets and for (sign event) × G; blind B (15:49 PT): H1, H2 VALID
   (b a small random constant; max{1, log log}); hostile B (15:56 PT): VALID WITH FIXES, new AFAWCT, answers paper Problem 8.1. **VERIFIED (15:58 PT):
-  Theorem B (κ* ≤ 3), Lemma B1, Theorem B4 → N080 PARTIAL (stronger): 2 ≤ κ* ≤ 3**; paper v2 and sheet sync launched).
+  Theorem B (κ* ≤ 3), Lemma B1, Theorem B4 → N080 PARTIAL (stronger): 2 ≤ κ* ≤ 3**; paper v2 writer (bc-54183693…) and sheet sync (bc-11e2a1c5…) running).
 - Problem-sheet sync for N078 (second pass), N082, N089, N099, N146 (solved), N187: bc-f3de021a… done (15ba3de0); N089 re-synced for Theorem 4 by the coordinator (13:58 PT).
 
 - Checkpoint 14:32 PT: no external commits; README intro and disks already ours; a runaway sed (13 GB, a paper auditor's word-diff of a PDF) killed
