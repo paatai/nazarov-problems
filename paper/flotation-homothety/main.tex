@@ -31,8 +31,9 @@
 \newcommand{\GL}{\mathrm{GL}}
 \newcommand{\cK}{\mathcal{K}}
 \newcommand{\cE}{\mathcal{E}}
-\newcommand{\cG}{\mathcal{G}}
 \newcommand{\cL}{\mathcal{L}}
+\newcommand{\Slow}{\mathcal{S}_{\mathrm{low}}}
+\newcommand{\Shigh}{\mathcal{S}_{\mathrm{high}}}
 \newcommand{\rc}{\mathsf{r}}
 \newcommand{\nrm}[1]{\lVert #1\rVert}
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
@@ -47,7 +48,7 @@
 \keywords{Convex body of flotation, floating body, homothety conjecture, Radon curve, centro-affine curvature}
 
 \begin{abstract}
-The planar homothety conjecture for convex bodies of flotation asks whether every convex body $K$ with $K^D=\lambda K$ for some density $D$ and some $\lambda>0$ is an ellipse. Alfonseca, Nazarov, Ryabogin, Stancu and Yaskin proved this for origin-symmetric bodies close to the disc, with $D$ in a fixed compact subinterval of $(0,\frac12)$, and found asymmetric counterexamples with $D$ accumulating at $\frac12$. We study origin-symmetric solutions as $D\to\frac12$. After linear normalisation their limits are Radon bodies, i.e.\ $h_K(\theta)\rho_K(\theta+\frac\pi2)$ is constant, and some non-elliptic Radon bodies have $C^\infty$ support functions. We prove that if origin-symmetric solutions with $D_n\to\frac12$ converge, after linear maps, to a convex body $K_0$ in the $C^2$ topology of support functions, then $K_0$ is an ellipse. Consequently, an origin-symmetric body with a $C^2$ support function that satisfies $K^{D_n}=\lambda_nK$ along a sequence $D_n\to\frac12$ is an ellipse, and no non-elliptic body with a $C^2$ support function is such a limit: continuing a smooth non-elliptic Radon body to symmetric counterexamples fails in the $C^2$ topology. We also prove local rigidity near ellipses with a neighbourhood that does not shrink as $D\to\frac12$: there is an absolute $\gamma>0$ such that every origin-symmetric solution with $D\in(\frac{23}{50},\frac12)$ whose support function, after a linear map, is $\gamma$-close to $1$ in $C^9$ is an ellipse. Together with the theorem of Alfonseca et al.\ this gives, for every $D_0\in(0,\frac12)$, one $C^9$-neighbourhood of the ellipses that works for all $D\in[D_0,\frac12)$; together with the first result it gives rigidity for $D$ near $\frac12$ in every $C^{9,\alpha}$-bounded class. The first proof combines a second-order expansion in $\lambda$ with an elementary inequality and the conjugacy involution of Radon curves; the obstruction is the difference $k(x)-k(x^*)$ of the centro-affine curvatures at conjugate points. The second proof divides by $\lambda^2$ before linearising at the disc: the cap-area functional differs from its limit by exactly $\lambda^2$ times a functional with bounds uniform in $\lambda$, the same inequality becomes an exact sign condition, and the relevant Fourier multipliers are bounded below uniformly in $\lambda$. The symmetric case for a single density without closeness to an ellipse, local rigidity in $C^2$ instead of $C^9$, and solutions with non-smooth Radon limits such as the affine-regular hexagon remain open.
+The planar homothety conjecture for convex bodies of flotation asks whether every convex body $K$ with $K^D=\lambda K$ for some density $D$ and some $\lambda>0$ is an ellipse. Alfonseca, Nazarov, Ryabogin, Stancu and Yaskin proved this for origin-symmetric bodies close to the disc, with $D$ in a fixed compact subinterval of $(0,\frac12)$, and found asymmetric counterexamples with $D$ accumulating at $\frac12$. We study origin-symmetric solutions as $D\to\frac12$. After linear normalisation their limits are Radon bodies, i.e.\ $h_K(\theta)\rho_K(\theta+\frac\pi2)$ is constant, and some non-elliptic Radon bodies have $C^\infty$ support functions. We prove that if origin-symmetric solutions with $D_n\to\frac12$ converge, after linear maps, to a convex body $K_0$ in the $C^2$ topology of support functions, then $K_0$ is an ellipse. Consequently, an origin-symmetric body with a $C^2$ support function that satisfies $K^{D_n}=\lambda_nK$ along a sequence $D_n\to\frac12$ is an ellipse, and no non-elliptic body with a $C^2$ support function is such a limit: continuing a smooth non-elliptic Radon body to symmetric counterexamples fails in the $C^2$ topology. We also prove local rigidity near ellipses in $C^4$, with an explicit neighbourhood that does not shrink as $D\to\frac12$: every origin-symmetric solution with $D\in(\frac7{18},\frac12)$ whose support function, after a linear map, is within $3.8\cdot10^{-7}$ of $1$ in $C^4$ is an ellipse. Together with the theorem of Alfonseca et al.\ this gives, for every $D_0\in(0,\frac12)$, one $C^4$-neighbourhood of the ellipses that works for all $D\in[D_0,\frac12)$; together with the first result it gives rigidity for $D$ near $\frac12$ in every $C^{4,\alpha}$-bounded class. The first proof combines a second-order expansion in $\lambda$ with an elementary inequality and the conjugacy involution of Radon curves; the obstruction is the difference $k(x)-k(x^*)$ of the centro-affine curvatures at conjugate points. The second proof uses the same inequality in a quantitative form, together with an exact identity, valid for every body with a $C^3$ support function, for the product of the centro-affine curvatures at associated boundary points. For a normalised solution $K$ these give $\nrm{h_K-1}_{C^2}\le C\lambda^2\nrm{h_K-1}_{C^4}$ with $C$ independent of $\lambda$, and a duality argument on the Fourier modes on which the linearisation at the disc degenerates then shows that $K$ is the disc. Two families of constants are certified by interval arithmetic. The symmetric case for a single density without closeness to an ellipse, local rigidity in $C^m$ with $m<4$, and solutions with non-smooth Radon limits such as the affine-regular hexagon remain open.
 \end{abstract}
 
 \maketitle
@@ -121,26 +122,27 @@ Let $m\ge2$, $\alpha\in(0,1]$, $0<r\le R$ and $M>0$, and let $\mathcal C$ be the
 
 Here $\nrm f_{C^{m,\alpha}}=\nrm f_{C^m}+\sup_{\theta\ne\theta'}|f^{(m)}(\theta)-f^{(m)}(\theta')|/|\theta-\theta'|^\alpha$, the supremum being over $\theta,\theta'\in\R$ with $0<|\theta-\theta'|\le\pi$. By John's theorem, Corollary~\ref{cor:compact} with $r=1$ and $R=\sqrt2$ applies to every body whose image in John position (which is unique up to orthogonal transformations) satisfies the $C^{m,\alpha}$ bound.
 
-The second main result is local rigidity near ellipses with a neighbourhood that does not shrink as $D\to\frac12$. For $f\in C(\T)$ let $\hat f_k=\frac1{2\pi}\int_0^{2\pi}f(\theta)e^{-ik\theta}\,d\theta$.
+The second main result is local rigidity near ellipses, in $C^4$, with an explicit neighbourhood that does not shrink as $D\to\frac12$. For $f\in C(\T)$ let $\hat f_k=\frac1{2\pi}\int_0^{2\pi}f(\theta)e^{-ik\theta}\,d\theta$.
 
 \begin{theorem}\label{thm:local}
 \begin{itemize}
-\item[(a)] Let $K\subset\R^2$ be an origin-symmetric convex body with $h_K=1+f$, where $f\in C^9(\T)$, $\hat f_0=\hat f_2=\hat f_{-2}=0$ and $\nrm f_{C^9}\le2\cdot10^{-6}$. If $K^D=\lambda K$ for some $D\in(0,\frac12)$ and $\lambda\in(0,\frac15]$, then $K=B$.
-\item[(b)] There is an absolute constant $\gamma>0$ such that every origin-symmetric convex body $K\subset\R^2$ with $K^D=\lambda K$ for some $D\in(\frac{23}{50},\frac12)$ and $\lambda>0$, and with $\nrm{h_{AK}-1}_{C^9}<\gamma$ for some $A\in\GL(2)$, is an ellipse centred at the origin.
+\item[(a)] Let $K\subset\R^2$ be an origin-symmetric convex body with $h_K=1+f$, where $f\in C^4(\T)$, $\hat f_0=\hat f_2=\hat f_{-2}=0$ and $\nrm f_{C^4}\le1.37\cdot10^{-4}$. If $K^D=\lambda K$ for some $D\in(0,\frac12)$ and $\lambda\in(0,\frac25]$, then $K=B$.
+\item[(b)] Every origin-symmetric convex body $K\subset\R^2$ with $K^D=\lambda K$ for some $D\in(\frac7{18},\frac12)$ and $\lambda>0$, and with $\nrm{h_{AK}-1}_{C^4}<3.8\cdot10^{-7}$ for some $A\in\GL(2)$, is an ellipse centred at the origin.
+\item[(c)] Part (a) holds with $\lambda\in(0,\frac12]$ and $7.0\cdot10^{-5}$ in place of $\lambda\in(0,\frac25]$ and $1.37\cdot10^{-4}$, and part (b) holds with $D\in(0.348,\frac12)$ and $1.95\cdot10^{-7}$ in place of $D\in(\frac7{18},\frac12)$ and $3.8\cdot10^{-7}$.
 \end{itemize}
 \end{theorem}
 
-All constants in the proof of (a) are explicit and independent of $\lambda$. Part (b) follows from (a), from a linear normalisation that removes the Fourier modes $0$ and $\pm2$ of $h_K-1$ (Lemma~\ref{lem:normalise}), and from Proposition~\ref{prop:limit}(b), which gives $\lambda<0.19$ when $D>\frac{23}{50}$ and the normalised body is close to $B$. One can take $\gamma=\min\{0.06,\,2\cdot10^{-6}/C_9\}$, where $C_9$ is the constant of Lemma~\ref{lem:normalise} with $M=9$; we do not compute $C_9$, so this $\gamma$ is not explicit. The proof of Theorem~\ref{thm:local} does not use Theorem~\ref{thm:main}. An earlier version of this paper asked whether such a $\gamma$ exists for some $C^m$ norm and some range $D\in(\frac12-\varepsilon,\frac12)$ (Problem~\ref{prob:local}); Theorem~\ref{thm:local}(b) answers this with $m=9$ and $\varepsilon=\frac1{25}$. Combined with Corollary~\ref{cor:compact} and with \cite[Theorem~1.1]{ANRSY}, it gives the following two corollaries.
+Here $\frac7{18}=\frac12-\frac19$. Since $\nrm\cdot_{C^4}\le\nrm\cdot_{C^m}$ for $m\ge4$, the theorem holds verbatim with the $C^m$ norm for every $m\ge4$. All constants are explicit and independent of $\lambda$; two families of them are certified by interval arithmetic (Section~\ref{ss:code}). The proof of (a) has two steps. For a solution normalised as in (a), an expansion step (Proposition~\ref{prop:A}) gives $\nrm f_{C^2}\le C_A\lambda^2\nrm f_{C^4}$ with $C_A\le189.3$, and a linear step (Proposition~\ref{prop:Cprime}) shows that $\nrm f_{C^2}\le0.026\,\lambda^2$ forces $f=0$. Part (b) follows from (a), from a linear normalisation that removes the Fourier modes $0$ and $\pm2$ of $h_K-1$ at the cost of a factor $357.6$ in the $C^4$ norm (Lemma~\ref{lem:normalise}), and from Proposition~\ref{prop:limit}(b), which gives $\lambda<0.35$ when $D>\frac7{18}$ and the normalised body is close to $B$. The proof of Theorem~\ref{thm:local} does not use Theorem~\ref{thm:main}. An earlier version of this paper asked whether such a neighbourhood exists for some $C^m$ norm and some range $D\in(\frac12-\varepsilon,\frac12)$ (Problem~\ref{prob:local}). The second version answered this with $m=9$, $\varepsilon=\frac1{25}$ and a non-explicit $\gamma$ (Remark~\ref{rem:routes}); Theorem~\ref{thm:local}(b) answers it with $m=4$, $\varepsilon=\frac19$ and $\gamma=3.8\cdot10^{-7}$. Combined with Corollary~\ref{cor:compact} and with \cite[Theorem~1.1]{ANRSY}, it gives the following two corollaries.
 
 \begin{corollary}\label{cor:rigid}
-Let $\alpha\in(0,1]$, $0<r\le R$ and $M>0$, and let $\mathcal C$ be the class of Corollary~\ref{cor:compact} with $m=9$. There is $\varepsilon>0$ such that every $K\in\mathcal C$ with $K^D=\lambda K$ for some $D\in(\frac12-\varepsilon,\frac12)$ and $\lambda>0$ is an ellipse.
+Let $\alpha\in(0,1]$, $0<r\le R$ and $M>0$, and let $\mathcal C$ be the class of Corollary~\ref{cor:compact} with $m=4$. There is $\varepsilon>0$ such that every $K\in\mathcal C$ with $K^D=\lambda K$ for some $D\in(\frac12-\varepsilon,\frac12)$ and $\lambda>0$ is an ellipse.
 \end{corollary}
 
 \begin{corollary}\label{cor:uniform}
-For every $D_0\in(0,\frac12)$ there is $\gamma(D_0)>0$ such that every origin-symmetric convex body $K\subset\R^2$ with $K^D=\lambda K$ for some $D\in[D_0,\frac12)$ and $\lambda>0$, and with $\nrm{h_{AK}-1}_{C^9}<\gamma(D_0)$ for some $A\in\GL(2)$, is an ellipse.
+For every $D_0\in(0,\frac12)$ there is $\gamma(D_0)>0$ such that every origin-symmetric convex body $K\subset\R^2$ with $K^D=\lambda K$ for some $D\in[D_0,\frac12)$ and $\lambda>0$, and with $\nrm{h_{AK}-1}_{C^4}<\gamma(D_0)$ for some $A\in\GL(2)$, is an ellipse.
 \end{corollary}
 
-Corollary~\ref{cor:rigid} upgrades the conclusion of Corollary~\ref{cor:compact} for $m=9$ from closeness to an ellipse to being an ellipse; its proof uses Corollary~\ref{cor:compact}, and hence Theorem~\ref{thm:main}. In Corollary~\ref{cor:uniform} the densities $D\le\frac{23}{50}$ are covered by \cite[Theorem~1.1]{ANRSY}, which needs only $(1-\gamma)B\subset AK\subset(1+\gamma)B$ but gives a $\gamma$ that depends on a compact subinterval of $(0,\frac12)$. The new point is that the neighbourhood does not shrink as $D\to\frac12$, which the method of \cite{ANRSY} does not give (Remark~\ref{rem:multipliers}).
+Corollary~\ref{cor:rigid} upgrades the conclusion of Corollary~\ref{cor:compact} for $m=4$ from closeness to an ellipse to being an ellipse; its proof uses Corollary~\ref{cor:compact}, and hence Theorem~\ref{thm:main}. In Corollary~\ref{cor:uniform} the densities $D\le\frac7{18}$ are covered by \cite[Theorem~1.1]{ANRSY}, which needs only $(1-\gamma)B\subset AK\subset(1+\gamma)B$ but gives a $\gamma$ that depends on a compact subinterval of $(0,\frac12)$. The new point is that the neighbourhood does not shrink as $D\to\frac12$, which the method of \cite{ANRSY} does not give (Remark~\ref{rem:multipliers}).
 
 \subsection{Idea of the proof}\label{ss:idea}
 For a body $K$ with $h_K\in C^2$ and positive radius of curvature, the functional of Section~\ref{ss:regime} has the expansion $\Phi_\lambda=\Phi_0+\lambda^2\Psi_2+o(\lambda^2)$, with an explicit $\Psi_2$ that involves the radius of curvature at the endpoint of the chord through the origin (Lemmas~\ref{lem:chord}--\ref{lem:sequences}). Let $\psi$ map $\theta$ to the normal angle of $\partial K$ at the point $\rho_K(\theta+\frac\pi2)e(\theta+\frac\pi2)$. Two exact facts drive the proof:
@@ -150,16 +152,19 @@ For a body $K$ with $h_K\in C^2$ and positive radius of curvature, the functiona
 \end{itemize}
 For solutions, $\Phi_0(K_n)=c_n-\lambda_n^2\Psi_2(K_n)+o(\lambda_n^2)$, so (a) gives $\Psi_2(K_n)\circ\psi_n\ge\Psi_2(K_n)-o(1)$. In the limit, $\Psi_2(K_0)\circ\psi_0\ge\Psi_2(K_0)$, and since $\psi_0$ is an involution modulo $\pi$, equality holds. By (b), $\Psi_2(K_0)=-q_0/(6c_0)$ and $\Psi_2(K_0)\circ\psi_0=-c_0^3/(6q_0)$, so $q_0\equiv c_0^2$, and this forces an ellipse (Lemma~\ref{lem:ellipse}). In centro-affine terms, $1/q$ is the centro-affine curvature $k$ and $\psi$ encodes the conjugate point $x^*$ of $x\in\partial K$. The order-$\lambda^2$ obstruction is $k(x)-k(x^*)$, while $c^4k(x)k(x^*)=1$ on every Radon body with $C^2$ support function. Section~\ref{ss:linearization} explains why this is the expected solvability condition.
 
-The proof of Theorem~\ref{thm:local} uses fact (a) quantitatively, at the disc and at positive $\lambda$. Linearising $\Phi_\lambda(K)\equiv\mathrm{const}$ at the disc gives, up to a factor, the Fourier multipliers of \cite{ANRSY} (Lemma~\ref{lem:multipliers}). On the modes $k\equiv2\pmod4$ they are of order $\lambda^2$, so inverting them against a quadratic remainder without a factor $\lambda^2$ loses $\lambda^{-2}$ (Remark~\ref{rem:multipliers}). We never divide by these multipliers. Instead we use the exact identity $\Phi_\lambda-\Phi_0=\lambda^2\cE_\lambda$, in which the derivatives of $\cE_\lambda$ along segments are bounded uniformly in $\lambda$ (Lemma~\ref{lem:functionals}). For a solution, $\Phi_0(K)=c-\lambda^2\cE_\lambda(K)$, so Lemma~\ref{lem:FFpsi} gives the sign condition $\cG=\cE_\lambda(K)\circ\psi-\cE_\lambda(K)\ge0$. The substitution $t=\psi(\theta)$ gives $\int_0^\pi\cG\psi'=\int_0^\pi\cE_\lambda(K)(1-\psi')$, which is quadratic in $f=h_K-1$ (Lemma~\ref{lem:sign}); since $\cG\ge0$, the Fourier coefficients of $\cG$ are quadratic in $f$ as well. On the modes $k\equiv2\pmod4$ the linear part of $\cG$ is $-2\lambda^{-2}m_k\hat f_k$ with $\lambda^{-2}m_k\ge16/\pi^2$ for $|k|\ge6$, and on the modes $k\equiv0\pmod4$ the equation itself has the multiplier $m_k\ge\frac{\sqrt3}2-\frac13$. After the normalisation $\hat f_0=\hat f_{\pm2}=0$ this gives $|\hat f_k|\le1416\nrm f_{C^3}^2$ for every $k$, uniformly in $\lambda\le\frac15$, and an interpolation between this bound and the $C^9$ norm forces $f=0$.
+The proof of Theorem~\ref{thm:local} uses fact (a) quantitatively, at the disc and at positive $\lambda$. Linearising $\Phi_\lambda(K)\equiv\mathrm{const}$ at the disc gives, up to a factor, the Fourier multipliers $m_k$ of \cite{ANRSY} (Lemma~\ref{lem:multipliers}). On the modes $k\equiv2\pmod4$ with $6\le|k|\lesssim1/\lambda$ they are of order $k^2\lambda^2$, so inverting them against a quadratic remainder without a factor $\lambda^2$ loses $\lambda^{-2}$ (Remark~\ref{rem:multipliers}). The proof therefore has two steps. The expansion step uses the exact identity $\Phi_\lambda-\Phi_0=\lambda^2\cE_\lambda$, with bounds for $\cE_\lambda'$, $\cE_\lambda''$ and for the oscillation of $\cE_\lambda-\Psi_2$ that are uniform in $\lambda$ and use the $C^4$ norm (Lemma~\ref{lem:E}). For a solution, $F=\Phi_0(K)=c-\lambda^2\cE_\lambda(K)$, so $F'$ and $F''$ are of order $\lambda^2$. A reverse, quadratic form of fact (a), $0\le F-F\circ\psi\le C_*F'^2$ (Lemma~\ref{lem:defect}), shows that $\Psi_2(K)$ is nearly $\psi$-invariant, and an exact identity that generalises (b), $q\cdot(q\circ\psi)=F^4/(1+e_1)$ with $e_1$ of order $F'^2+|F''|$ (Lemma~\ref{lem:identity}), then shows, as in the proof of Theorem~\ref{thm:main}, that $q$ is constant up to $O(\lambda^2\nrm f_{C^4})$. The stability of $\rc h^3=\mathrm{const}$ off the modes $0,\pm2$ gives $\nrm f_{C^2}\le C_A\lambda^2\nrm f_{C^4}$ (Proposition~\ref{prop:A}). The linear step (Proposition~\ref{prop:Cprime}) writes the equation as $m_k\hat f_k=-\hat N_k$ with an explicit remainder $N$. On the modes where $m_k$ is bounded below, $N$ is bounded in $L^2$ by $\nrm f_{L^2}$ times $\nrm f_{C^2}$ and a factor $\lambda^{-1}$, which comes from moving the endpoints of the chords. On the degenerate modes we test $f$ against $w=\sum_k\hat\varphi_km_k^{-1}e^{ik\theta}$ and move the endpoint term onto $w$ by duality; since $w$ varies on the scale $1$, this costs $\lambda^{-2}\nrm f_{C^2}$ and no further factor $\lambda^{-1}$. If $\nrm f_{C^2}\le0.026\,\lambda^2$, the two bounds give $\nrm f_{L^2}\le\frac12\nrm f_{L^2}$, so $f=0$.
 
 \subsection{Relation to earlier work}\label{ss:earlier}
-Proposition~\ref{prop:MR}, the fact that for origin-symmetric $K$ every support line of $K_\delta$ cuts off area exactly $\delta$, is the planar case of a theorem of Meyer and Reisner \cite{MR91}. Proposition~\ref{prop:limit} is known in substance: Zawalski \cite[\S3.3]{Za} showed that, for origin-symmetric $K\subset\R^n$, the floating bodies with cut-off volume $\frac12\vol_n(K)-\varepsilon$, rescaled by $\varepsilon^{-1}$, converge to the polar intersection body as $\varepsilon\to0$, and \cite[Remark after Theorem~4.19]{Za} relates the planar limit problem to \cite[Problem~5]{BP56} and to Radon curves \cite{Ra16}. Only the explicit bounds in Proposition~\ref{prop:limit} are added here. Lemma~\ref{lem:radon}(i)--(ii) are classical (conjugate diameters and the symmetry of Birkhoff orthogonality on Radon curves, \cite{Ra16,Day47,MS06}). The identity of Lemma~\ref{lem:radon}(iv), $c^4k(x)k(x^*)=1$, follows in one line from Theorems~5.4 and~5.5 of Balestro, Martini and Teixeira \cite{BMT} (Remark~\ref{rem:BMT}); we did not find it stated explicitly. Lemma~\ref{lem:ellipse} is classical. Theorem~\ref{thm:main} and Corollaries~\ref{cor:single}--\ref{cor:compact} are new as far as we can tell. Corollary~\ref{cor:single} and \cite[Theorem~5.2]{FRSY} are not comparable: Corollary~\ref{cor:single} needs only a sequence of densities accumulating at $\frac12$ instead of an open interval of cut-off areas, but it assumes origin-symmetry and $h_K\in C^2$, which \cite[Theorem~5.2]{FRSY} does not. In higher dimensions, \cite[Theorem~5.1]{FRSY} treats origin-symmetric infinitely smooth bodies $K\subset\R^n$, $n\ge3$, with $K_\delta$ homothetic to $K$ for every $\delta$ in an interval $(\delta_0,\frac12\vol_n(K))$. For the body of buoyancy, the analogue of the limiting problem has only ellipses as solutions: Zawalski \cite[Theorem~4.17]{Za} proved that a symmetric convex body $K\subset\R^2$ with boundary of class $C^2$ whose curve of buoyancy for $\delta=\frac12\vol_2(K)$ is homothetic to its polar intersection body is an ellipse. In a related direction, Rodriguez Marcondes and Stancu \cite{RMS} ``prove new results in which the homothety between a smooth convex body with positive Gauss curvature and certain small parameter deformation of it implies that the convex body is an ellipsoid'' (from their abstract). An earlier version of this paper contained Theorem~\ref{thm:main} and Corollaries~\ref{cor:single}--\ref{cor:compact} and posed Problem~\ref{prob:local}, which Theorem~\ref{thm:local} answers. The multipliers $m_k$ of Lemma~\ref{lem:multipliers} are those computed by Alfonseca, Nazarov, Ryabogin, Stancu and Yaskin \cite[p.~103]{ANRSY}, multiplied by $\cot\beta$ (Lemma~\ref{lem:multipliers}(a) and Remark~\ref{rem:multipliers}); the lower bounds of Lemma~\ref{lem:multipliers}(b) are elementary. Corollary~\ref{cor:uniform} uses the local rigidity theorem \cite[Theorem~1.1]{ANRSY} for compact subintervals of $(0,\frac12)$, exactly as stated. The normalisation and interpolation Lemmas~\ref{lem:normalise} and~\ref{lem:interp} are standard. Theorem~\ref{thm:local} and Corollaries~\ref{cor:rigid}--\ref{cor:uniform} are new as far as we can tell.
+Proposition~\ref{prop:MR}, the fact that for origin-symmetric $K$ every support line of $K_\delta$ cuts off area exactly $\delta$, is the planar case of a theorem of Meyer and Reisner \cite{MR91}. Proposition~\ref{prop:limit} is known in substance: Zawalski \cite[\S3.3]{Za} showed that, for origin-symmetric $K\subset\R^n$, the floating bodies with cut-off volume $\frac12\vol_n(K)-\varepsilon$, rescaled by $\varepsilon^{-1}$, converge to the polar intersection body as $\varepsilon\to0$, and \cite[Remark after Theorem~4.19]{Za} relates the planar limit problem to \cite[Problem~5]{BP56} and to Radon curves \cite{Ra16}. Only the explicit bounds in Proposition~\ref{prop:limit} are added here. Lemma~\ref{lem:radon}(i)--(ii) are classical (conjugate diameters and the symmetry of Birkhoff orthogonality on Radon curves, \cite{Ra16,Day47,MS06}). The identity of Lemma~\ref{lem:radon}(iv), $c^4k(x)k(x^*)=1$, follows in one line from Theorems~5.4 and~5.5 of Balestro, Martini and Teixeira \cite{BMT} (Remark~\ref{rem:BMT}); we did not find it stated explicitly. Lemma~\ref{lem:ellipse} is classical. Theorem~\ref{thm:main} and Corollaries~\ref{cor:single}--\ref{cor:compact} are new as far as we can tell. Corollary~\ref{cor:single} and \cite[Theorem~5.2]{FRSY} are not comparable: Corollary~\ref{cor:single} needs only a sequence of densities accumulating at $\frac12$ instead of an open interval of cut-off areas, but it assumes origin-symmetry and $h_K\in C^2$, which \cite[Theorem~5.2]{FRSY} does not. In higher dimensions, \cite[Theorem~5.1]{FRSY} treats origin-symmetric infinitely smooth bodies $K\subset\R^n$, $n\ge3$, with $K_\delta$ homothetic to $K$ for every $\delta$ in an interval $(\delta_0,\frac12\vol_n(K))$. For the body of buoyancy, the analogue of the limiting problem has only ellipses as solutions: Zawalski \cite[Theorem~4.17]{Za} proved that a symmetric convex body $K\subset\R^2$ with boundary of class $C^2$ whose curve of buoyancy for $\delta=\frac12\vol_2(K)$ is homothetic to its polar intersection body is an ellipse. In a related direction, Rodriguez Marcondes and Stancu \cite{RMS} ``prove new results in which the homothety between a smooth convex body with positive Gauss curvature and certain small parameter deformation of it implies that the convex body is an ellipsoid'' (from their abstract). An earlier version of this paper contained Theorem~\ref{thm:main} and Corollaries~\ref{cor:single}--\ref{cor:compact} and posed Problem~\ref{prob:local}; the second version answered it in $C^9$, with a non-explicit neighbourhood (Remark~\ref{rem:routes}). The multipliers $m_k$ of Lemma~\ref{lem:multipliers} are those computed by Alfonseca, Nazarov, Ryabogin, Stancu and Yaskin \cite[p.~103]{ANRSY}, multiplied by $\cot\beta_0$ (Lemma~\ref{lem:multipliers}(a) and Remark~\ref{rem:multipliers}); the lower bounds of Lemma~\ref{lem:multipliers}(b) are elementary. Corollary~\ref{cor:uniform} uses the local rigidity theorem \cite[Theorem~1.1]{ANRSY} for compact subintervals of $(0,\frac12)$, exactly as stated. The identity of Lemma~\ref{lem:identity} combines the classical formula for the centro-affine curvature of a curve in polar form with $\Phi_0(K)=h_K\rho_K(\cdot+\frac\pi2)$; the second version outlined it in a remark, and the complete proof is given here. Lemma~\ref{lem:defect} appeared as a remark in the earlier versions. The normalisation Lemma~\ref{lem:normalise} is standard; its explicit constant is computed here. Propositions~\ref{prop:A} and~\ref{prop:Cprime}, Theorem~\ref{thm:local} and Corollaries~\ref{cor:rigid}--\ref{cor:uniform} are new as far as we can tell.
 
 \subsection{Scope}\label{ss:scope}
-This paper does not answer Question~(Q). The symmetric case for a single density $D\in(0,\frac12)$, without closeness to an ellipse, remains open. Theorem~\ref{thm:local} gives local rigidity near ellipses with a neighbourhood that is uniform as $D\to\frac12$, but in the $C^9$ topology; whether $C^2$ closeness suffices is open (Problem~\ref{prob:m2}). Our results say nothing about symmetric solutions whose normalised support functions are not precompact in $C^2$; their limits are Radon bodies that may be non-smooth, such as the affine-regular hexagon. Nor do they exclude non-elliptic solutions with $D\to\frac12$ that converge to an ellipse in $C^2$ but not in $C^9$ (modulo $\GL(2)$). Section~\ref{sec:remarks} discusses these points. The numerical computations in Section~\ref{ss:numerics} are evidence only and are not used in any proof.
+This paper does not answer Question~(Q). The symmetric case for a single density $D\in(0,\frac12)$, without closeness to an ellipse, remains open. Theorem~\ref{thm:local} gives local rigidity near ellipses with a neighbourhood that is uniform as $D\to\frac12$, but in the $C^4$ topology; whether $C^2$ or $C^3$ closeness suffices is open (Problem~\ref{prob:m2} and Remark~\ref{rem:m3}). Our results say nothing about symmetric solutions whose normalised support functions are not precompact in $C^2$; their limits are Radon bodies that may be non-smooth, such as the affine-regular hexagon. Nor do they exclude non-elliptic solutions with $D\to\frac12$ that converge to an ellipse in $C^2$ but not in $C^4$ (modulo $\GL(2)$). Section~\ref{sec:remarks} discusses these points. The numerical computations in Section~\ref{ss:numerics} and Remark~\ref{rem:m3} are evidence only and are not used in any proof; the interval computations of Section~\ref{ss:code} are part of the proof of Theorem~\ref{thm:local}.
+
+\subsection{Verification}\label{ss:verification}
+The results of this paper were obtained in three passes. In each pass a hostile audit re-derived every step, searched for counterexamples and recomputed every constant with its own code, and a blind reconstruction proved the claimed statements without access to their proofs. Theorem~\ref{thm:main}, Corollaries~\ref{cor:single}--\ref{cor:compact} and Sections~\ref{sec:reform}--\ref{sec:radon} come from the first pass, and the $C^9$ form of Theorem~\ref{thm:local}(b) from the second. The present form of Theorem~\ref{thm:local} and its proof in Sections~\ref{ss:setup}--\ref{ss:code} come from the third pass. Its hostile audit re-derived every proof and re-enclosed the computer-assisted constants with its own interval arithmetic; it found no serious issue, and its thirteen minor corrections are applied here, insofar as they concern statements that this paper includes. Its blind reconstruction proved Theorem~\ref{thm:local}(a)--(c) and Propositions~\ref{prop:A} and~\ref{prop:Cprime} independently, partly by different arguments and with better constants (Remark~\ref{rem:routes}(iii)). Three items were checked by the hostile audit only: the constants $C_4=357.6$ and $C_9$ of Lemma~\ref{lem:normalise}, obtained by the argument given here (the blind reconstruction proved a smaller constant than $C_4$ for $\eta\le10^{-2}$, by a different argument); the explicit constant of Remark~\ref{rem:routes}(i); and the $C^4$ form of Corollary~\ref{cor:uniform}, which follows from Theorem~\ref{thm:local}(b) and \cite[Theorem~1.1]{ANRSY} exactly as its $C^9$ form, which both checks of the second pass confirmed. The $C^4$ form of Corollary~\ref{cor:rigid} has the same proof as its $C^9$ form, which the hostile audit of the second pass checked; the $C^4$ form itself has not been checked by a separate pass. The first two versions of this paper were also read by two independent auditors each.
 
 \subsection{Organisation and conventions}
-Section~\ref{sec:reform} recalls the convex floating body of a symmetric body, reformulates $K^D=\lambda K$ and treats the limit $\lambda\to0$. Section~\ref{sec:smooth} contains the second-order expansion for bodies with $C^2$ support functions, Section~\ref{sec:radon} the facts about Radon bodies, Section~\ref{sec:proofs} the proofs of the main results (Theorem~\ref{thm:main} and Corollaries~\ref{cor:single}--\ref{cor:compact} in Section~\ref{ss:proofsA}, Theorem~\ref{thm:local} and Corollaries~\ref{cor:rigid}--\ref{cor:uniform} in Sections~\ref{ss:setup}--\ref{ss:proofsC}), and Section~\ref{sec:remarks} remarks, numerical evidence and open problems. Page and statement numbers of \cite{ANRSY} refer to the journal version; those of \cite{BMT}, \cite{FRSY} and \cite{Za} refer to the arXiv versions listed in the bibliography.
+Section~\ref{sec:reform} recalls the convex floating body of a symmetric body, reformulates $K^D=\lambda K$ and treats the limit $\lambda\to0$. Section~\ref{sec:smooth} contains the second-order expansion for bodies with $C^2$ support functions, Section~\ref{sec:radon} the facts about Radon bodies, Section~\ref{sec:proofs} the proofs of the main results (Theorem~\ref{thm:main} and Corollaries~\ref{cor:single}--\ref{cor:compact} in Section~\ref{ss:proofsA}, Theorem~\ref{thm:local} and Corollaries~\ref{cor:rigid}--\ref{cor:uniform} in Sections~\ref{ss:setup}--\ref{ss:proofsC}, with the computer-assisted steps listed in Section~\ref{ss:code}), and Section~\ref{sec:remarks} remarks, numerical evidence and open problems. Page and statement numbers of \cite{ANRSY} refer to the journal version; those of \cite{BMT}, \cite{FRSY} and \cite{Za} refer to the arXiv versions listed in the bibliography.
 
 Throughout, $|\cdot|=\vol_2$, $e'(\theta)=e(\theta+\frac\pi2)$, $J$ is the rotation by $\frac\pi2$, so that $Je(\theta)=e'(\theta)$ and $Je'(\theta)=-e(\theta)$, and $\det(v,w)=\ip{Jv}{w}$. For a convex body $K$ with $0\in\operatorname{int}K$, $K^\circ=\{y:\ \ip xy\le1\text{ for all }x\in K\}$ is its polar body, so that $\rho_{K^\circ}=1/h_K$.
 
@@ -506,7 +511,7 @@ so $f\circ\psi_0=f$.
 \emph{Step 6: conclusion.} By Lemma~\ref{lem:radon}(v), $\rc_0h_0^3\equiv c_0^2$, and by Lemma~\ref{lem:ellipse}, $K_0$ is an ellipse centred at the origin.
 \end{proof}
 
-Only the inequality $F\ge F\circ\psi$ of Lemma~\ref{lem:FFpsi} is used for the bodies $K_n$; its reverse, quantitative form (Remark~\ref{rem:defect}) is not needed.
+Only the inequality $F\ge F\circ\psi$ of Lemma~\ref{lem:FFpsi} is used for the bodies $K_n$; its reverse, quantitative form (Lemma~\ref{lem:defect}) is not needed.
 
 \begin{proof}[Proof of Corollary~\ref{cor:single}]
 Apply Theorem~\ref{thm:main} with $K_n=K$, $A_n=\mathrm{id}$ and $K_0=K$.
@@ -521,114 +526,96 @@ If the statement fails for some $\eta>0$, there are $K_j\in\mathcal C$ with $K_j
 \end{proof}
 
 \subsection{Set-up for Theorem~\ref{thm:local}}\label{ss:setup}
-The proof of Theorem~\ref{thm:local} occupies Sections~\ref{ss:setup}--\ref{ss:proofB}; it does not use Theorem~\ref{thm:main}. We use the sum norm $\nrm f_{C^m}=\sum_{j\le m}\nrm{f^{(j)}}$ of Section~\ref{ss:main}; several bounds below, such as $|f(\beta)|+|f'(\beta)|\le\nrm f_{C^1}$, depend on this convention. If $g\in C(\T)$ is $\pi$-periodic, then $\hat g_k=0$ for odd $k$ and $\hat g_k=\frac1\pi\int_0^\pi g(\theta)e^{-ik\theta}\,d\theta$ for even $k$, so that
+The proof of Theorem~\ref{thm:local} occupies Sections~\ref{ss:setup}--\ref{ss:proofB}; it does not use Theorem~\ref{thm:main}. We use the sum norm $\nrm f_{C^m}=\sum_{j\le m}\nrm{f^{(j)}}$ of Section~\ref{ss:main}; several bounds below, such as $|f(\beta)|+|f'(\beta)|\le\nrm f_{C^1}$, depend on this convention. If $g\in C(\T)$ is $\pi$-periodic, then $\hat g_k=0$ for odd $k$, and
 \begin{equation}\label{eq:fourier}
-|\hat g_k|\le\tfrac1\pi\nrm g_{L^1(0,\pi)}\le\nrm g\qquad(k\in\Z).
+|\hat g_k|\le\nrm g\qquad(k\in\Z).
 \end{equation}
-The function $g(\cdot+\frac\pi2)$ has the Fourier coefficients $i^k\hat g_k$; for even $k$, $i^k=1$ if $k\equiv0\pmod4$ and $i^k=-1$ if $k\equiv2\pmod4$. For the unit disc, $\ell(\theta,u)=2\sqrt{1-u^2}$, $\beta_+(\theta,u)=\theta+\arccos u$, $\psi_B(\theta)=\theta+\frac\pi2$ and $\Phi_0(B)\equiv1$.
+The function $g(\cdot+\frac\pi2)$ has the Fourier coefficients $i^k\hat g_k$; for even $k$, $i^k=1$ if $k\equiv0\pmod4$ and $i^k=-1$ if $k\equiv2\pmod4$. We write $\nrm g_{L^2}^2=\frac1{2\pi}\int_0^{2\pi}|g|^2=\sum_k|\hat g_k|^2$, $\ip gw_{L^2}=\frac1{2\pi}\int_0^{2\pi}g\bar w$, and $\operatorname{osc}g=\sup g-\inf g$ for real $g$. For the unit disc, $\ell(\theta,u)=2\sqrt{1-u^2}$, $\beta_+(\theta,u)=\theta+\arccos u$, $\psi_B(\theta)=\theta+\frac\pi2$ and $\Phi_0(B)\equiv1$.
 
-\smallskip\noindent\textbf{Standing assumptions.} Until the end of Section~\ref{ss:sign}, $f\in C^4(\T)$ is real and $\pi$-periodic with $\nrm f_{C^4}\le\frac1{10}$, and $a_j=\nrm f_{C^j}$, so that $a_0\le a_1\le\dots\le a_4\le\frac1{10}$. For $s\in I=(-\frac14,\frac54)$ let $h_s=1+sf$ and $\rc_s=h_s+h_s''=1+s\rc_f$, where $\rc_f=f+f''$; note that $|\rc_f^{(j)}|\le a_{j+2}$ for $j=0,1,2$. Finally, $\lambda\in(0,\frac15]$ and $u_0=\frac15\cdot\frac{11}{10}=\frac{11}{50}$.
+\smallskip\noindent\textbf{Standing assumptions.} In Sections~\ref{ss:setup}--\ref{ss:linear}, $K$ is an origin-symmetric convex body with $h=h_K=1+f$, where $f\in C^2(\T)$ is real, and hence $\pi$-periodic, and $d_j=\nrm f_{C^j}$, so that $d_0\le d_1\le d_2\le\cdots$. We fix $\eta_0=\frac1{100}$ and $\lambda_0\in\{\frac25,\frac12\}$, and assume
+\begin{equation}\label{eq:SA}\tag{SA}
+d_2\le\eta_0\qquad\text{and}\qquad0<\lambda\le\lambda_0 .
+\end{equation}
+Statements that need $f\in C^3$ or $f\in C^4$ say so. Let $h_\pm=\rc_\pm=1\pm\eta_0$, $R_x=(h_+^2+\eta_0^2)^{1/2}$, $u_0=\lambda_0h_+$, $C_+=u_0+\eta_0$, $S_-=(1-C_+^2)^{1/2}$, $\kappa_S=C_+/S_-$, $F_-=h_-^2$, $F_+=h_+R_x$, $Q_-=F_-^3/(\rc_+h_+^3)$ and $Q_+=F_+^3/(\rc_-h_-^3)$. These numbers and the other constants of Sections~\ref{ss:setup}--\ref{ss:proofB} are listed in Table~\ref{tab:constants}; the constants that do not depend on $\lambda_0$ are $R_x\le1.01005$, $F_-=0.9801$, $F_+\le1.02015$, $Q_-\ge0.90474$ and $Q_+\le1.10523$.
 
-\begin{lemma}[the segment]\label{lem:segment}
-\begin{itemize}
-\item[(i)] For $s\in I$, $\nrm{h_s-1}_{C^4}\le\frac18$ and $h_s,\rc_s\in[\frac78,\frac98]$, and $h_s$ is the support function of an origin-symmetric convex body $K_s\in\cK(\frac78,\frac98,\frac78,\frac98)$.
-\item[(ii)] For $s\in[0,1]$, $h_s,\rc_s\in[\frac9{10},\frac{11}{10}]$, so that $K_s\in\cK(\frac9{10},\frac{11}{10},\frac9{10},\frac{11}{10})$, and $|h_s'|,|s\rc_f'|,|s\rc_f''|\le\frac1{10}$.
-\end{itemize}
-\end{lemma}
+For $t\in[0,1]$ let $h_t=1+tf$ and $\rc_t=h_t+h_t''=1+t(f+f'')$. By \eqref{eq:SA}, $h_t,\rc_t\in[1-\eta_0,1+\eta_0]$ and $|h_t'|\le\eta_0$; so, by (S3), $h_t$ is the support function of an origin-symmetric convex body $K_t$, and $K_t\in\cK(h_-,R_x,\rc_-,\rc_+)$, because $|x_t(\beta)|=(h_t^2+h_t'^2)^{1/2}\le R_x$. Here $K_0=B$, $K_1=K$ and $\nrm{tf}_{C^j}\le d_j$. Let $\beta_+^t$, $b_t$, $\ell_t$ and $\psi_t$ be the functions of Lemma~\ref{lem:chord} and (K3) for $K_t$; for $t=1$ we drop the index $t$.
 
-\begin{proof}
-For $s\in I$ we have $|s|\nrm f_{C^4}\le\frac54\cdot\frac1{10}=\frac18$. Moreover $|h_s-1|\le|s|a_0$, $|\rc_s-1|\le|s|(\nrm f+\nrm{f''})\le|s|a_2$, $|h_s'|\le|s|a_1$ and $|s\rc_f^{(j)}|\le|s|a_{j+2}$. This gives the bounds in (i) and, since $|s|\le1$ in (ii), those in (ii). By (S3), $h_s$ is the support function of a convex body $K_s$, and $K_s=-K_s$ because $h_s$ is $\pi$-periodic.
-\end{proof}
-
-\subsection{Chord endpoints along the segment}\label{ss:chordseg}
-Let $U=\{(\theta,u,s):\ \theta\in\R,\ |u|<\frac78,\ s\in I\}$. For $(\theta,u,s)\in U$ let $\beta_+(\theta,u;s)$ and $b(\theta,u;s)$ be the functions of Lemma~\ref{lem:chord} for $K_s$, and let $\ell(\theta,u;s)=b(\theta,u;s)+b(\theta,-u;s)$ be the chord length of $K_s$; they are defined because $|u|<\frac78\le h_s(\theta)$. We write
+\smallskip\noindent\textbf{Chord quantities.} For $t\in[0,1]$, $\theta\in\R$ and $|u|<h_t(\theta)$ let $\beta=\beta_+^t(\theta,u)$ and
 \[
-\beta=\beta_+(\theta,u;s),\quad S=\sin(\beta-\theta),\quad C=\cos(\beta-\theta),\quad P=\rc_s(\beta),\quad \zeta=f(\beta)C-f'(\beta)S,\quad Q=PS^3,
-\]
-and $\Xi=\partial_u^2b$; thus $\Xi=-1/Q$ by Lemma~\ref{lem:chord}.
-
-\begin{lemma}\label{lem:chordseg}
-\begin{itemize}
-\item[(a)] $\beta_+\in C^3(U)$, $b\in C^3(U)$ with $b=h_s(\beta)S+h_s'(\beta)C$, and $\Xi\in C^2(U)$.
-\item[(b)] For $s\in[0,1]$, $S\ge\sigma_0=\frac35$ if $|u|\le u_0$, and $S\ge\sigma_*=\frac9{11}$ if $u=0$.
-\item[(c)] On $U$, with $G_{\beta\beta}=-\rc_s'(\beta)S-PC$ and $G_{\beta s}=-\rc_f(\beta)S$,
-\[
-\partial_s\beta=\frac{\zeta}{PS},\qquad \partial_\theta\beta=\frac{b}{PS},\qquad \partial_s^2\beta=\frac{G_{\beta\beta}(\partial_s\beta)^2+2G_{\beta s}\partial_s\beta}{PS},\qquad \partial_sb=\frac{f(\beta)}{S},\qquad \partial_s^2b=-\frac{\zeta^2}{PS^3}.
-\]
-\item[(d)] For $s\in[0,1]$ and $|u|\le u_0$, with the constants of Table~\ref{tab:constants},
-\[
-|\partial_s\beta|\le c_1a_1,\quad |\partial_s^2\beta|\le c_2a_1a_2,\quad |\partial_ub|\le\tfrac43,\quad |\partial_sb|\le\frac{a_0}{\sigma_0},\quad |\partial_s^2b|\le\frac{10\,a_1^2}{9\,\sigma_0^3},
+S=\sin(\beta-\theta),\quad C=\cos(\beta-\theta),\quad P=\rc_t(\beta),\quad P_1=\rc_t'(\beta),\quad P_2=\rc_t''(\beta),
 \]
 \[
-|\Xi|\le\Xi_0,\qquad |\partial_s\Xi|\le\Xi_1a_2,\qquad |\partial_s^2\Xi|\le\Xi_2a_3^2 .
+U=b_t(\theta,u)-PS=h_t'(\beta)C-h_t''(\beta)S,\qquad V=PC-u=h_t''(\beta)C+h_t'(\beta)S ,
 \]
-For $s=1$ and $|u|\le u_0$, moreover, $|\partial_\theta\beta-1|\le c_8a_2$ and $|\partial_\theta\Xi|\le c_9a_3$.
-\end{itemize}
-\end{lemma}
+where $P_1$ and $P_2$ are used only if $f\in C^3$, respectively $f\in C^4$. The two expressions for $U$ and for $V$ agree because $x_t(\beta)=ue(\theta)+b_t(\theta,u)e'(\theta)$, that is, $u=h_t(\beta)C-h_t'(\beta)S$ and $b_t(\theta,u)=h_t(\beta)S+h_t'(\beta)C$. By Lemma~\ref{lem:chord}, $\Xi:=\partial_u^2b_t=-1/(PS^3)$, and $\Lambda(\theta,u):=\Xi(\theta,u)+\Xi(\theta,-u)=\partial_u^2\ell_t(\theta,u)$. For the disc, $S^B(u)=(1-u^2)^{1/2}$ and $\Xi^B(u)=-(1-u^2)^{-3/2}$.
 
-\begin{table}[ht]
-\caption{The constants of Lemmas~\ref{lem:chordseg}--\ref{lem:sign} and of Section~\ref{ss:proofB}. Here $\sigma_0=\frac35$ and $\sigma_*=\frac9{11}$. Decimals are rounded; the values are computed in exact rational arithmetic (and with $\pi$, $\sqrt3$ in double precision) by \texttt{code/constants\_local.py}.}\label{tab:constants}
+\begin{table}[t]
+\caption{The constants of Sections~\ref{ss:setup}--\ref{ss:proofB}, with $\eta_0=\frac1{100}$. Upper bounds are rounded up and lower bounds down. The values of $\xi_1$, $\xi_2$ and $\xi_3$ are certified by interval arithmetic (\texttt{code/constants\_c4.py}; $\xi_1$ also has the closed form of Lemma~\ref{lem:xi}); every entry is re-evaluated in interval arithmetic by \texttt{code/chain\_interval.py}, starting from the values of $\xi_1,\xi_2,\xi_3$ in the table. For $C_A$ the values $189.3$ and $310.1$ are used; the computed enclosures are $189.22$ and $310.03$.}\label{tab:constants}
 \centering
 \small
-\begin{tabular}{lll}
+\begin{tabular}{llll}
 \hline
-constant & definition & value\\
+constant & defined in & $\lambda_0=\frac25$ & $\lambda_0=\frac12$\\
 \hline
-$Q_-$ & $\frac9{10}\sigma_0^3$ & $\frac{243}{1250}=0.1944$\\
-$c_1$ & $(\frac9{10}\sigma_0)^{-1}$ & $\frac{50}{27}\approx1.852$\\
-$c_2$ & $c_1^2(\frac65c_1+2)$ & $\frac{95000}{6561}\approx14.48$\\
-$c_3$ & $1+\frac1{10}c_1$ & $\frac{32}{27}\approx1.185$\\
-$c_4$ & $2c_1+\frac1{10}(c_1^2+c_2)$ & $\frac{36050}{6561}\approx5.495$\\
-$c_5$ & $c_1^2+c_2$ & $\frac{117500}{6561}\approx17.91$\\
-$c_6$ & $c_3+\frac{33}{10}c_1$ & $\frac{197}{27}\approx7.296$\\
-$c_7$ & $c_4+6c_1c_3+\frac{33}5c_1^2+\frac{33}{10}c_5$ & $\frac{658700}{6561}\approx100.4$\\
-$c_8$ & $2c_1$ & $\frac{100}{27}\approx3.704$\\
-$c_9$ & $Q_-^{-2}\bigl(1+\frac1{10}c_8+\frac{33}{10}c_8\bigr)$ & $\approx359.7$\\
-$\Xi_0$ & $Q_-^{-1}$ & $\frac{1250}{243}\approx5.144$\\
-$\Xi_1$ & $c_6Q_-^{-2}$ & $\approx193.1$\\
-$\Xi_2$ & $c_7Q_-^{-2}+2c_6^2Q_-^{-3}$ & $\approx17149.2$\\
-$c_\Phi$ & $\frac4{15}+\frac2{\sigma_0}+\frac{11}{10}Q_-^{-1}$ & $\frac{11249}{1215}\approx9.258$\\
-$c_\cE$ & $\frac{11}{10}\Xi_0+\frac{121}{100}\Xi_1+\frac{1331}{6000}\Xi_2$ & $\approx4043.53$\\
-$c_\cE'$ & $\frac{121}{200}\Xi_0+\frac{1331}{6000}c_9$ & $\approx82.90$\\
-$c_{\psi0}$ & $(\frac9{10}\sigma_*)^{-1}$ & $\frac{110}{81}\approx1.358$\\
-$c_{\psi1}$ & $2c_{\psi0}$ & $\frac{220}{81}\approx2.716$\\
-$C_\cG$ & $\frac{11\pi^2}{18}c_\cE'c_{\psi1}$ & $\approx1358.04$\\
-$C_A$ & $c_\Phi/(\sqrt3-\frac23)$ & $\approx8.690$\\
-$C_B$ & $C_\cG/\pi+c_\cE'c_{\psi0}+c_\cE$ & $\approx4588.39$\\
-$C_F$ & $\max\{C_A,\frac{\pi^2}{32}C_B\}$ & $\approx1415.17$\\
+$u_0$, $C_+$ & Section~\ref{ss:setup} & $0.404$, $0.414$ & $0.505$, $0.515$\\
+$S_-$, $\kappa_S$ & Section~\ref{ss:setup} & $\ge0.91027$, $0.45481$ & $\ge0.85719$, $0.60081$\\
+$\xi_0$, $\xi_1$ & Lemma~\ref{lem:xi} & $1.3392$, $3.3954$ & $1.6038$, $5.0453$\\
+$\xi_2$, $\xi_3$ & Lemma~\ref{lem:xi} & $5.5007$, $100.87$ & $8.3880$, $214.65$\\
+$M_4^B$, $C_{E2}$ & Lemma~\ref{lem:E} & $18.503$, $1.2662$ & $33.965$, $1.6844$\\
+$C_{E3}$, $C_{E4}$ & Lemma~\ref{lem:E} & $2.3935$, $2.5692$ & $3.1955$, $5.2327$\\
+$A_1$, $E_1$ & proof of Proposition~\ref{prop:A} & $15.474$, $2.6259$ & $31.500$, $3.5134$\\
+$\delta_{\max}$, $\kappa_3$ & proof of Proposition~\ref{prop:A} & $0.0033$, $4.0229$ & $0.0068$, $4.0477$\\
+$A_2$, $A_3$, $A_4$ & proof of Proposition~\ref{prop:A} & $11.264$, $15.050$, $24.174$ & $15.128$, $26.497$, $39.609$\\
+$C_A$ & Proposition~\ref{prop:A} & $189.3$ & $310.1$\\
+\hline
+$c_0'$ & Proposition~\ref{prop:Cprime} & $0.026$ & $0.02173$\\
+$\beta_0/\lambda$ & $\le\arcsin(\lambda_0)/\lambda_0$ & $1.0288$ & $1.0472$\\
+$C_\ell$, $C_\alpha$ & Lemma~\ref{lem:Rprime} & $3.2630$, $1.5380$ & $3.7879$, $1.7500$\\
+$C_w$, $\bar\delta_b$ & Lemma~\ref{lem:Rprime}, Proposition~\ref{prop:Cprime} & $5.7796$, $0.0065$ & $6.7785$, $0.0097$\\
+$C_{\alpha\omega}$, $n_{12}$ & proof of Proposition~\ref{prop:Cprime} & $9.0345$, $2.6797$ & $10.583$, $2.9653$\\
+$\Theta_{\rm low}$, $\Theta_{\rm high}$ & proof of Proposition~\ref{prop:Cprime} & $17.221$, $1.9598$ & $19.810$, $3.0342$\\
+$c_0'(\Theta_{\rm low}+\Theta_{\rm high})$ & proof of Proposition~\ref{prop:Cprime} & $0.4987$ & $0.4965$\\
+\hline
+$\Gamma$, $\gamma$ & proof of Theorem~\ref{thm:local} & $1.37\cdot10^{-4}$, $3.8\cdot10^{-7}$ & $7.0\cdot10^{-5}$, $1.95\cdot10^{-7}$\\
+$\varepsilon$ & proof of Theorem~\ref{thm:local} & $\frac19$ & $0.152$\\
 \hline
 \end{tabular}
 \end{table}
 
+\begin{lemma}[elementary chord bounds]\label{lem:B1}
+Assume \eqref{eq:SA}, and let $t\in[0,1]$, $\theta\in\R$ and $|u|\le u_0$.
+\begin{itemize}
+\item[(i)] $|C-u|\le d_1$; hence $|C|\le C_+$ and $S\ge S_-$.
+\item[(ii)] $|\beta_+^t(\theta,u)-\theta-\arccos u|\le d_1/S_-$.
+\item[(iii)] $|S-S^B(u)|\le\kappa_Sd_1$.
+\item[(iv)] $|U|\le d_2$, $|V|\le d_2$ and $|P-1|\le d_2$; moreover $|P_1|\le d_3$ if $f\in C^3$, and $|P_2|\le d_4$ if $f\in C^4$.
+\end{itemize}
+\end{lemma}
+
 \begin{proof}
-(a) Let $x_s(\beta)=h_s(\beta)e(\beta)+h_s'(\beta)e'(\beta)$ and
-\[
-G(\beta,\theta,u,s)=\ip{x_s(\beta)}{e(\theta)}-u=h_s(\beta)\cos(\beta-\theta)-h_s'(\beta)\sin(\beta-\theta)-u .
-\]
-Since $f\in C^4$, $G\in C^3(\R^3\times I)$, and $\partial_\beta G=-\rc_s(\beta)\sin(\beta-\theta)$. By Lemma~\ref{lem:segment}(i) and Lemma~\ref{lem:chord} and its proof, for $(\theta,u,s)\in U$ the number $\beta_+(\theta,u;s)$ is the unique zero of $G(\cdot,\theta,u,s)$ in $(\theta,\theta+\pi)$, and $\partial_\beta G<0$ there. Near each point of $U$ the implicit function theorem gives a $C^3$ function $\tilde\beta$ with $G(\tilde\beta,\theta,u,s)=0$ that agrees with $\beta_+$ at that point; by continuity $\tilde\beta-\theta\in(0,\pi)$ nearby, so $\tilde\beta=\beta_+$ by uniqueness. The formula for $b=\ip{x_s(\beta_+)}{e'(\theta)}$ follows from $\ip{e(\beta)}{e'(\theta)}=S$ and $\ip{e'(\beta)}{e'(\theta)}=C$; hence $b\in C^3(U)$. Finally $P=1+s\rc_f(\beta_+)\in C^2(U)$ and $S>0$, so $\Xi=-1/(PS^3)\in C^2(U)$.
+(i) Since $u=h_t(\beta)C-h_t'(\beta)S$, we have $C-u=-tf(\beta)C+tf'(\beta)S$, so $|C-u|\le\nrm f+\nrm{f'}\le d_1$. Hence $|C|\le u_0+\eta_0=C_+<1$, and $S=(1-C^2)^{1/2}\ge S_-$ because $\beta-\theta\in(0,\pi)$.
 
-(b) By Lemma~\ref{lem:chord} for $K_s\in\cK(\frac9{10},\frac{11}{10},\frac9{10},\frac{11}{10})$, $S\ge(\frac9{10}-|u|)/\frac{11}{10}$; this is at least $\frac{34}{55}>\frac35$ for $|u|\le u_0$ and equals $\frac9{11}$ for $u=0$.
+(ii) We have $\beta-\theta=\arccos C$, and $\arccos$ is $S_-^{-1}$-Lipschitz on $[-C_+,C_+]$, which contains $C$ and $u$.
 
-(c) At $(\beta_+,\theta,u,s)$ the partial derivatives of $G$ are $G_s=\zeta$, $G_\theta=h_s(\beta)S+h_s'(\beta)C=b$, $G_\beta=-PS$, $G_{ss}=0$ (as $G$ is affine in $s$), $G_{\beta s}=-\rc_f(\beta)S$ and $G_{\beta\beta}=-\rc_s'(\beta)S-PC$. Differentiating $G(\beta_+,\theta,u,s)=0$ once with respect to $s$ and once with respect to $\theta$ gives the formulas for $\partial_s\beta$ and $\partial_\theta\beta$; differentiating twice with respect to $s$ gives $G_{\beta\beta}(\partial_s\beta)^2+2G_{\beta s}\partial_s\beta+G_{ss}+G_\beta\partial_s^2\beta=0$. Next, $\partial_s[x_s(\beta_+)]=f(\beta)e(\beta)+f'(\beta)e'(\beta)+P\,\partial_s\beta\,e'(\beta)$, because $\partial_\beta x_s=\rc_se'$. Pairing with $e'(\theta)$ gives
-\[
-\partial_sb=f(\beta)S+f'(\beta)C+\frac{\zeta C}{S}=\frac{f(\beta)(S^2+C^2)}{S}=\frac{f(\beta)}S .
-\]
-Since $\partial_sS=C\partial_s\beta$, we get $\partial_s^2b=(f'(\beta)S-f(\beta)C)\,\partial_s\beta/S^2=-\zeta\,\partial_s\beta/S^2=-\zeta^2/(PS^3)$.
+(iii) $|S-S^B(u)|=|C^2-u^2|/(S+S^B(u))\le d_1\cdot2C_+/(2S_-)$, because $S^B(u)\ge S_-$ as well.
 
-(d) We use Lemma~\ref{lem:segment}(ii), part (b), $a_0\le a_1\le a_2\le a_3\le\frac1{10}$, $|S|,|C|\le1$ and $P\in[\frac9{10},\frac{11}{10}]$; thus $1/(PS)\le c_1$ and $Q\ge Q_-$.
-\begin{enumerate}
-\item $|\zeta|\le|f(\beta)|+|f'(\beta)|\le a_1$, which gives the bounds for $\partial_s\beta$, $\partial_sb$ and $\partial_s^2b$. Also $|\partial_ub|=|\cot(\beta-\theta)|\le\sqrt{1-\sigma_0^2}/\sigma_0=\frac43$ by Lemma~\ref{lem:chord}.
-\item $|G_{\beta\beta}|\le\frac1{10}+\frac{11}{10}=\frac65$ and $|G_{\beta s}|\le a_2$, so $|\partial_s^2\beta|\le c_1(\frac65c_1^2a_1^2+2c_1a_1a_2)\le c_2a_1a_2$.
-\item $P_s=\rc_f(\beta)+s\rc_f'(\beta)\partial_s\beta$, so $|P_s|\le a_2+\frac1{10}c_1a_1\le c_3a_2$.
-\item $P_{ss}=2\rc_f'(\beta)\partial_s\beta+s\rc_f''(\beta)(\partial_s\beta)^2+s\rc_f'(\beta)\partial_s^2\beta$, so $|P_{ss}|\le2c_1a_1a_3+\frac1{10}(c_1^2a_1^2+c_2a_1a_2)\le c_4a_3^2$.
-\item $S_s=C\partial_s\beta$ and $S_{ss}=-S(\partial_s\beta)^2+C\partial_s^2\beta$, so $|S_s|\le c_1a_1$ and $|S_{ss}|\le c_5a_2^2$.
-\item $Q_s=P_sS^3+3PS^2S_s$ and $Q_{ss}=P_{ss}S^3+6P_sS^2S_s+6PSS_s^2+3PS^2S_{ss}$, so $|Q_s|\le c_6a_2$ and $|Q_{ss}|\le c_7a_3^2$.
-\item $\partial_s\Xi=Q_s/Q^2$ and $\partial_s^2\Xi=Q_{ss}/Q^2-2Q_s^2/Q^3$, which gives the bounds for $\Xi$.
-\item Let $s=1$. Then $b-PS=f(\beta)S+f'(\beta)C-\rc_f(\beta)S$, so $|b-PS|\le a_1+a_2\le2a_2$ and $|\partial_\theta\beta-1|=|b-PS|/(PS)\le c_8a_2$. Moreover $\partial_\theta\Xi=Q_\theta/Q^2$, where $Q_\theta=P_\theta S^3+3PS^2S_\theta$, $P_\theta=\rc_f'(\beta)\partial_\theta\beta$ and $S_\theta=C(\partial_\theta\beta-1)$. Hence $|Q_\theta|\le a_3(1+c_8a_2)+\frac{33}{10}c_8a_2\le Q_-^2c_9a_3$.\qedhere
-\end{enumerate}
+(iv) $U=t(f'(\beta)C-f''(\beta)S)$, $V=t(f''(\beta)C+f'(\beta)S)$, $P-1=t(f+f'')(\beta)$, $P_1=t(f'+f''')(\beta)$ and $P_2=t(f''+f'''')(\beta)$. Use $|S|,|C|\le1$ and the sum norm.
 \end{proof}
 
-\subsection{The functionals along the segment}\label{ss:functionals}
+\smallskip\noindent\textbf{Derivative rules.} Fix $t$, and let $f\in C^m(\T)$ with $m\ge2$. The function $G(\beta,\theta,u)=h_t(\beta)\cos(\beta-\theta)-h_t'(\beta)\sin(\beta-\theta)-u$ is of class $C^{m-1}$, vanishes at $\beta=\beta_+^t(\theta,u)$, and has $\partial_\beta G=-PS<0$, $\partial_\theta G=b_t$ and $\partial_uG=-1$ there. As in the proof of Lemma~\ref{lem:chord}, the implicit function theorem shows that $\beta_+^t$ is of class $C^{m-1}$ on $\{(\theta,u):\ |u|<h_t(\theta)\}$; hence $\Xi=-1/(\rc_t(\beta_+^t)S^3)$ is of class $C^{m-2}$ there. With subscripts for the partial derivatives of $\beta=\beta_+^t(\theta,u)$,
+\begin{equation}\label{eq:rules}
+\beta_\theta=\frac{b_t}{PS}=1+\frac U{PS},\qquad \beta_u=-\frac1{PS}.
+\end{equation}
+Let $D_\theta$ and $D_u$ denote derivatives along $(\theta,u)\mapsto\beta_+^t(\theta,u)$. Then
+\[
+D_\theta P=P_1\beta_\theta,\quad D_\theta P_1=P_2\beta_\theta,\quad D_\theta S=C(\beta_\theta-1),\quad D_\theta C=-S(\beta_\theta-1),\quad D_\theta U=V-P_1\beta_\theta S,
+\]
+\[
+D_uP=P_1\beta_u,\qquad D_uP_1=P_2\beta_u,\qquad D_uS=C\beta_u,\qquad D_uC=-S\beta_u .
+\]
+Only the rule for $U$ needs a computation: with $h_t^{(j)}$ evaluated at $\beta$, $D_\theta U=h_t''\beta_\theta C-h_t'S(\beta_\theta-1)-h_t'''\beta_\theta S-h_t''C(\beta_\theta-1)=V-P_1\beta_\theta S$.
+
+\subsection{The functional \texorpdfstring{$\cE_\lambda$}{E}, the first variation and the multipliers}\label{ss:functionals}
 For $K\in\cK(r,R,\rc_-,\rc_+)$ with $h=h_K$ and for $\lambda\in(0,1)$ let
 \begin{equation}\label{eq:Elambda}
 \cE_\lambda(K)(\theta)=\frac14\int_0^{h(\theta)}\bigl(h(\theta)-v\bigr)^2\,\partial_u^2\ell(\theta,\lambda v)\,dv .
@@ -636,120 +623,343 @@ For $K\in\cK(r,R,\rc_-,\rc_+)$ with $h=h_K$ and for $\lambda\in(0,1)$ let
 The integrand is defined and continuous, because $|\lambda v|<h(\theta)$ and $\ell(\theta,\cdot)$ is $C^2$ on $(-h(\theta),h(\theta))$ by Lemma~\ref{lem:chord}.
 
 \begin{lemma}\label{lem:functionals}
-\begin{itemize}
-\item[(a)] For $K\in\cK(r,R,\rc_-,\rc_+)$ and $\lambda\in(0,1)$, the function $\cE_\lambda(K)$ is $\pi$-periodic and
+For $K\in\cK(r,R,\rc_-,\rc_+)$ and $\lambda\in(0,1)$, the function $\cE_\lambda(K)$ is $\pi$-periodic and
 \[
 \Phi_\lambda(K)-\Phi_0(K)=\lambda^2\,\cE_\lambda(K).
 \]
 Moreover $\cE_\lambda(K)\to\Psi_2(K)$ pointwise as $\lambda\to0$.
-\end{itemize}
-Under the standing assumptions of Section~\ref{ss:setup}:
-\begin{itemize}
-\item[(b)] for every $\theta$, $s\mapsto\cE_\lambda(K_s)(\theta)$ is $C^2$ on $[0,1]$, and $|\partial_s^2\cE_\lambda(K_s)(\theta)|\le c_\cE a_3^2$;
-\item[(c)] $\cE_\lambda(K_1)\in C^1(\T)$ and $\nrm{\cE_\lambda(K_1)'}\le c_\cE'a_3$;
-\item[(d)] for every $\theta$, $s\mapsto\Phi_\lambda(K_s)(\theta)$ is $C^2$ on $[0,1]$,
-\[
-\partial_s\Phi_\lambda(K_s)(\theta)=\tfrac12\ell\bigl(\theta,\lambda h_s(\theta);s\bigr)f(\theta)+\tfrac12\int_0^{h_s(\theta)}\partial_s\ell(\theta,\lambda v;s)\,dv,
-\]
-and $|\partial_s^2\Phi_\lambda(K_s)(\theta)|\le c_\Phi a_1^2$;
-\item[(e)] $\psi_{K_s}(\theta)=\beta_+(\theta,0;s)$, and $\psi=\psi_{K_1}$ satisfies $\nrm{\psi-\mathrm{id}-\frac\pi2}\le c_{\psi0}a_1$, $\nrm{1-\psi'}\le c_{\psi1}a_2$ and $\psi'\ge\frac9{11}$.
-\end{itemize}
-The constants are those of Table~\ref{tab:constants}; they do not depend on $\lambda\in(0,\frac15]$.
 \end{lemma}
 
 \begin{proof}
-(a) Fix $\theta$ and write $h=h(\theta)$. By Lemma~\ref{lem:chord}, $\ell(\theta,\cdot)$ is even and $C^2$ on $(-h,h)$, so $\partial_u\ell(\theta,0)=0$ and $\ell(\theta,u)=\ell(\theta,0)+\int_0^u(u-w)\,\partial_u^2\ell(\theta,w)\,dw$ for $|u|<h$. By \eqref{eq:Phi}, the substitution $w=\lambda v$ and Fubini's theorem,
+Fix $\theta$ and write $h=h(\theta)$. By Lemma~\ref{lem:chord}, $\ell(\theta,\cdot)$ is even and $C^2$ on $(-h,h)$, so $\partial_u\ell(\theta,0)=0$ and $\ell(\theta,u)=\ell(\theta,0)+\int_0^u(u-w)\,\partial_u^2\ell(\theta,w)\,dw$ for $|u|<h$. By \eqref{eq:Phi}, the substitution $w=\lambda v$ and Fubini's theorem,
 \[
 \Phi_\lambda-\Phi_0=\frac12\int_0^h\!\!\int_0^{\lambda t}(\lambda t-w)\,\partial_u^2\ell(\theta,w)\,dw\,dt=\frac{\lambda^2}2\int_0^h\partial_u^2\ell(\theta,\lambda v)\int_v^h(t-v)\,dt\,dv=\lambda^2\cE_\lambda(K)(\theta).
 \]
 Since $h(\theta+\pi)=h(\theta)$ and $\ell(\theta+\pi,u)=\ell(\theta,-u)=\ell(\theta,u)$, the function $\cE_\lambda(K)$ is $\pi$-periodic. As $\lambda\to0$, $\cE_\lambda(K)(\theta)\to\frac1{12}h^3\partial_u^2\ell(\theta,0)=\Psi_2(K)(\theta)$ by Lemma~\ref{lem:psi2}; this is not used.
-
-(b) Fix $\theta$, let $H(s)=h_s(\theta)=1+sf(\theta)$ and $g(v,s)=(H(s)-v)^2\,\partial_u^2\ell(\theta,\lambda v;s)$. Since $\partial_u^2\ell(\theta,u;s)=\Xi(\theta,u;s)+\Xi(\theta,-u;s)$, the function $g$ is $C^2$ on the open set $\{(v,s):\ |\lambda v|<\frac78,\ s\in I\}$ by Lemma~\ref{lem:chordseg}(a), and this set contains $[0,H(s)]\times\{s\}$ for $s\in I$, because $\lambda H(s)\le\frac15\cdot\frac98<\frac78$. As $g(H(s),s)=\partial_sg(H(s),s)=0$, Leibniz's rule gives, with $H'=f(\theta)$ and $H''=0$,
-\[
-\partial_s^2\cE_\lambda(K_s)(\theta)=\frac14\int_0^{H}\Bigl[2f(\theta)^2\,\partial_u^2\ell+4(H-v)f(\theta)\,\partial_s\partial_u^2\ell+(H-v)^2\,\partial_s^2\partial_u^2\ell\Bigr]\,dv,
-\]
-where $\partial_u^2\ell$ and its derivatives are evaluated at $(\theta,\lambda v;s)$. For $s\in[0,1]$ and $0\le v\le H\le\frac{11}{10}$ we have $|\lambda v|\le u_0$, so Lemma~\ref{lem:chordseg}(d) gives $|\partial_u^2\ell|\le2\Xi_0$, $|\partial_s\partial_u^2\ell|\le2\Xi_1a_2$ and $|\partial_s^2\partial_u^2\ell|\le2\Xi_2a_3^2$. With $\int_0^H(H-v)^j\,dv=H^{j+1}/(j+1)$, $H\le\frac{11}{10}$ and $a_0^2\le a_0a_2\le a_3^2$ this gives the bound.
-
-(c) As in (b) the boundary term vanishes, and, with $H=1+f(\theta)$,
-\[
-\cE_\lambda(K_1)'(\theta)=\frac14\int_0^{H}\Bigl[2(H-v)f'(\theta)\,\partial_u^2\ell+(H-v)^2\,\partial_\theta\partial_u^2\ell\Bigr]\,dv ,
-\]
-where $|\partial_\theta\partial_u^2\ell|\le2c_9a_3$ by Lemma~\ref{lem:chordseg}(d). Hence $\nrm{\cE_\lambda(K_1)'}\le\frac14\bigl[2(\frac{11}{10})^2\Xi_0a_1+\frac23(\frac{11}{10})^3c_9a_3\bigr]\le c_\cE'a_3$.
-
-(d) By Lemma~\ref{lem:chordseg}(a), $\ell$ is $C^3$ on $U$, and $\Phi_\lambda(K_s)(\theta)=\frac12\int_0^{H(s)}\ell(\theta,\lambda v;s)\,dv$. Leibniz's rule gives the formula for $\partial_s\Phi_\lambda$ and
-\[
-\partial_s^2\Phi_\lambda(K_s)(\theta)=\tfrac\lambda2f(\theta)^2\,\partial_u\ell(\theta,\lambda H;s)+f(\theta)\,\partial_s\ell(\theta,\lambda H;s)+\tfrac12\int_0^H\partial_s^2\ell(\theta,\lambda v;s)\,dv .
-\]
-For $|u|\le u_0$, Lemma~\ref{lem:chordseg}(d) gives $|\partial_u\ell|\le\frac83$, $|\partial_s\ell|\le2a_0/\sigma_0$ and $|\partial_s^2\ell|\le\frac{20}9a_1^2/\sigma_0^3$; also $\lambda H\le u_0$ and $\lambda\le\frac15$. Hence $|\partial_s^2\Phi_\lambda(K_s)(\theta)|\le(\frac4{15}+\frac2{\sigma_0}+\frac{11}{10}Q_-^{-1})a_1^2=c_\Phi a_1^2$.
-
-(e) The first claim is Lemma~\ref{lem:chord}. By the mean value theorem in $s$, part (c) of Lemma~\ref{lem:chordseg}, $|\zeta|\le a_1$ and part (b) at $u=0$, $|\psi(\theta)-\theta-\frac\pi2|=|\beta_+(\theta,0;1)-\beta_+(\theta,0;0)|\le a_1/(\frac9{10}\sigma_*)=c_{\psi0}a_1$. Next, $\psi'(\theta)=\partial_\theta\beta_+(\theta,0;1)=b/(PS)$ and $|b-PS|\le2a_2$ (step~8 of the proof of Lemma~\ref{lem:chordseg}(d)), so $|1-\psi'|\le2a_2/(\frac9{10}\sigma_*)=c_{\psi1}a_2$. Finally $b(\theta,0;1)=\rho_{K_1}(\theta+\frac\pi2)\ge\min h_1\ge\frac9{10}$ and $PS\le\frac{11}{10}$, so $\psi'\ge\frac9{11}$.
 \end{proof}
 
-\subsection{The multipliers at the disc}\label{ss:multipliers}
-For $\lambda\in(0,1)$ and even $k\ne0$ let $\beta=\arcsin\lambda\in(0,\frac\pi2)$ and
+\begin{lemma}[first variation]\label{lem:firstvar}
+Assume \eqref{eq:SA}. For $t\in[0,1]$ and $\theta\in\R$ let $u_1=\lambda h_t(\theta)$, $\tau_t^-(\theta)=\beta_+^t(\theta,u_1)$ and $\tau_t^+(\theta)=\beta_+^t(\theta,-u_1)$. Then $(\theta,u,t)\mapsto\beta_+^t(\theta,u)$ and $(\theta,u,t)\mapsto b_t(\theta,u)$ are $C^1$ on $\{|u|<h_t(\theta)\}$, with
+\[
+\partial_tb_t(\theta,u)=\frac{f(\beta)}{\sin(\beta-\theta)},\qquad\beta=\beta_+^t(\theta,u),
+\]
+and $t\mapsto\Phi_\lambda(K_t)(\theta)$ and $t\mapsto\Phi_0(K_t)(\theta)$ are $C^1$ on $[0,1]$, with
+\begin{equation}\label{eq:firstvar}
+\frac{d}{dt}\Phi_\lambda(K_t)(\theta)=\frac12\,\ell_t\bigl(\theta,\lambda h_t(\theta)\bigr)f(\theta)+\frac1{2\lambda}\int_{\tau_t^-(\theta)}^{\tau_t^+(\theta)}f(\beta)\,\rc_t(\beta)\,d\beta
+\end{equation}
+and $\frac{d}{dt}\Phi_0(K_t)(\theta)=f(\theta)\,b_t(\theta,0)+h_t(\theta)\,f(\psi_t(\theta))/\sin(\psi_t(\theta)-\theta)$.
+\end{lemma}
+
+\begin{proof}
+The function $G(\beta,\theta,u,t)=h_t(\beta)\cos(\beta-\theta)-h_t'(\beta)\sin(\beta-\theta)-u$ is $C^1$ in all four variables, because $h_t'=tf'\in C^1$ and $G$ is affine in $t$, with the continuous coefficient $f(\beta)\cos(\beta-\theta)-f'(\beta)\sin(\beta-\theta)$. By Lemma~\ref{lem:chord} and its proof, for $|u|<h_t(\theta)$ the number $\beta_+^t(\theta,u)$ is the unique zero of $G(\cdot,\theta,u,t)$ in $(\theta,\theta+\pi)$, and $\partial_\beta G=-\rc_t(\beta)\sin(\beta-\theta)<0$ there. Near each such point the implicit function theorem gives a $C^1$ function $\tilde\beta$ with $G(\tilde\beta,\theta,u,t)=0$ that agrees with $\beta_+^t$ at that point; by continuity $\tilde\beta-\theta\in(0,\pi)$ nearby, so $\tilde\beta=\beta_+^t$ by uniqueness. Hence $\beta_+^t(\theta,u)$ is $C^1$ in $(\theta,u,t)$, and $\partial_t\beta=\zeta/(\rc_t(\beta)S)$ with $\zeta=f(\beta)C-f'(\beta)S$, in the notation of Section~\ref{ss:setup}. So $b_t(\theta,u)=h_t(\beta)S+h_t'(\beta)C$ is $C^1$, and, since the derivative of $h_t(\beta)\sin(\beta-\theta)+h_t'(\beta)\cos(\beta-\theta)$ with respect to $\beta$ is $\rc_t(\beta)C$,
+\[
+\partial_tb_t=f(\beta)S+f'(\beta)C+\frac{C\zeta}{S}=\frac{f(\beta)(S^2+C^2)}{S}=\frac{f(\beta)}{S}.
+\]
+By \eqref{eq:Phi}, $\Phi_\lambda(K_t)(\theta)=\frac12\int_0^{h_t(\theta)}\ell_t(\theta,\lambda v)\,dv$ with $\ell_t(\theta,u)=b_t(\theta,u)+b_t(\theta,-u)$, and the integrand is $C^1$ in $(v,t)$ near the domain of integration, because $\lambda h_t(\theta)\le u_0<h_-$. Leibniz's rule gives
+\[
+\frac{d}{dt}\Phi_\lambda(K_t)(\theta)=\frac12\ell_t\bigl(\theta,\lambda h_t(\theta)\bigr)f(\theta)+\frac12\int_0^{h_t(\theta)}\Bigl(\frac{f(\beta_+^t(\theta,\lambda v))}{\sin(\beta_+^t(\theta,\lambda v)-\theta)}+\frac{f(\beta_+^t(\theta,-\lambda v))}{\sin(\beta_+^t(\theta,-\lambda v)-\theta)}\Bigr)dv .
+\]
+In the first part of the integral substitute $u=\lambda v$ and then $\beta=\beta_+^t(\theta,u)$, for which $du=-\rc_t(\beta)\sin(\beta-\theta)\,d\beta$ by Lemma~\ref{lem:chord}; as $u$ runs from $0$ to $u_1$, $\beta$ decreases from $\psi_t(\theta)$ to $\tau_t^-(\theta)$, so this part equals $\frac1{2\lambda}\int_{\tau_t^-(\theta)}^{\psi_t(\theta)}f\rc_t\,d\beta$. In the same way the second part equals $\frac1{2\lambda}\int_{\psi_t(\theta)}^{\tau_t^+(\theta)}f\rc_t\,d\beta$. Finally, $\Phi_0(K_t)(\theta)=h_t(\theta)\rho_{K_t}(\theta+\frac\pi2)=h_t(\theta)b_t(\theta,0)$ and $\beta_+^t(\theta,0)=\psi_t(\theta)$.
+\end{proof}
+
+For $\lambda\in(0,1)$ and even $k\ne0$ let $\beta_0=\arcsin\lambda\in(0,\frac\pi2)$ and
 \[
 m_k(\lambda)=\sqrt{1-\lambda^2}-\frac{\sin(k\arccos\lambda)}{k\lambda}.
 \]
 
 \begin{lemma}\label{lem:multipliers}
 \begin{itemize}
-\item[(a)] $m_k=\cos\beta+(-1)^{k/2}\frac{\sin k\beta}{k\sin\beta}$. In particular $m_{-k}=m_k$, $m_{\pm2}=0$, and $m_k=\cot\beta\cdot\mu_k(\frac\pi2-\beta)$, where $\mu_k(\alpha)=\cos\alpha-\frac{\sin k\alpha}{k\sin\alpha}$ is the multiplier of \cite[p.~103]{ANRSY} recalled in Remark~\ref{rem:multipliers}.
-\item[(b)] Let $0<\lambda\le\frac12$. Then $m_k\ge\frac{\sqrt3}2-\frac13>0.53$ if $k\equiv0\pmod4$, and $m_k\ge\frac{16}{\pi^2}\lambda^2$ if $k\equiv2\pmod4$ and $|k|\ge6$.
-\item[(c)] Under the standing assumptions of Section~\ref{ss:setup}, $\partial_s\Phi_\lambda(K_s)|_{s=0}=\cL_\lambda f$ and $\partial_s\Phi_0(K_s)|_{s=0}=f+f(\cdot+\frac\pi2)$, where
+\item[(a)] $m_k=\cos\beta_0+(-1)^{k/2}\frac{\sin k\beta_0}{k\sin\beta_0}$. In particular $m_{-k}=m_k$, $m_{\pm2}=0$, and $m_k=\cot\beta_0\cdot\mu_k(\frac\pi2-\beta_0)$, where $\mu_k(\alpha)=\cos\alpha-\frac{\sin k\alpha}{k\sin\alpha}$ is the multiplier of \cite[p.~103]{ANRSY} recalled in Remark~\ref{rem:multipliers}.
+\item[(b)] Let $0<\lambda\le\frac12$ and $\mu_*=\frac{\sqrt3}2-\frac13$, so that $\mu_*>0.53$. If $k\equiv0\pmod4$, or if $k\equiv2\pmod4$ and $|k|\beta_0>\pi$, then $m_k\ge\mu_*$. If $k\equiv2\pmod4$ and $6\le|k|\le\pi/\beta_0$, then
 \[
-(\cL_\lambda f)(\theta)=\sqrt{1-\lambda^2}\,f(\theta)+\frac12\int_0^1\frac{f(\theta+\arccos\lambda v)+f(\theta-\arccos\lambda v)}{\sqrt{1-\lambda^2v^2}}\,dv .
+m_k\ge\frac{(k^2-4)\beta_0^2}{2\pi^2}\ge\frac{16\beta_0^2}{\pi^2}\ge\frac{16\lambda^2}{\pi^2}.
 \]
-For even $k\ne0$, $\widehat{(\cL_\lambda f)}_k=m_k\hat f_k$ and the Fourier coefficient of $f+f(\cdot+\frac\pi2)$ of index $k$ is $(1+i^k)\hat f_k$.
+\item[(c)] Under \eqref{eq:SA}, $\frac{d}{dt}\Phi_\lambda(K_t)|_{t=0}=\cL_\lambda f$ and $\frac{d}{dt}\Phi_0(K_t)|_{t=0}=f+f(\cdot+\frac\pi2)$, where
+\[
+(\cL_\lambda f)(\theta)=\cos\beta_0\,f(\theta)+\frac1{2\lambda}\int_{\theta+\frac\pi2-\beta_0}^{\theta+\frac\pi2+\beta_0}f(\beta)\,d\beta .
+\]
+For even $k\ne0$, $\widehat{(\cL_\lambda f)}_k=m_k\hat f_k$, and the Fourier coefficient of $f+f(\cdot+\frac\pi2)$ of index $k$ is $(1+i^k)\hat f_k$.
 \end{itemize}
 \end{lemma}
 
 \begin{proof}
-(a) We have $\arccos\lambda=\frac\pi2-\beta$, $\sqrt{1-\lambda^2}=\cos\beta$, $\lambda=\sin\beta$, and $\sin(k(\frac\pi2-\beta))=-(-1)^{k/2}\sin k\beta$ for even $k$. This gives the formula, and $m_{\pm2}=\cos\beta-\frac{2\sin\beta\cos\beta}{2\sin\beta}=0$. With $\alpha=\frac\pi2-\beta$ we get $\mu_k(\alpha)=\sin\beta+(-1)^{k/2}\frac{\sin k\beta}{k\cos\beta}=\tan\beta\cdot m_k$.
+(a) We have $\arccos\lambda=\frac\pi2-\beta_0$, $\sqrt{1-\lambda^2}=\cos\beta_0$, $\lambda=\sin\beta_0$, and $\sin(k(\frac\pi2-\beta_0))=-(-1)^{k/2}\sin k\beta_0$ for even $k$. This gives the formula, and $m_{\pm2}=\cos\beta_0-\frac{2\sin\beta_0\cos\beta_0}{2\sin\beta_0}=0$. With $\alpha=\frac\pi2-\beta_0$ we get $\mu_k(\alpha)=\sin\beta_0+(-1)^{k/2}\frac{\sin k\beta_0}{k\cos\beta_0}=\tan\beta_0\cdot m_k$.
 
-(b) By (a) we may take $k>0$. Since $0<\beta\le\frac\pi6$, we have $\cos\beta\ge\frac{\sqrt3}2$, and $\sin\beta\ge\frac3\pi\beta$ by the concavity of $\sin$ on $[0,\frac\pi6]$; so $k\beta>\pi$ implies $k\sin\beta>3$. Let $k\equiv0\pmod4$. If $k\beta\le\pi$, then $\sin k\beta\ge0$ and $m_k\ge\cos\beta\ge\frac{\sqrt3}2$; if $k\beta>\pi$, then $m_k\ge\cos\beta-\frac1{k\sin\beta}>\frac{\sqrt3}2-\frac13$. Let $k\equiv2\pmod4$, $k\ge6$, and write $\operatorname{sinc}x=\frac{\sin x}x$. Since $k\sin\beta\cos\beta=k\beta\operatorname{sinc}(2\beta)$,
+(b) By (a) we may take $k>0$. Since $0<\beta_0\le\frac\pi6$, we have $\cos\beta_0\ge\frac{\sqrt3}2$, and $\sin\beta_0\ge\frac3\pi\beta_0$ by the concavity of $\sin$ on $[0,\frac\pi6]$; so $k\beta_0>\pi$ implies $k\sin\beta_0>3$ and $m_k\ge\cos\beta_0-\frac1{k\sin\beta_0}>\mu_*$. If $k\equiv0\pmod4$ and $k\beta_0\le\pi$, then $\sin k\beta_0\ge0$ and $m_k\ge\cos\beta_0>\mu_*$. Let $k\equiv2\pmod4$ with $6\le k\le\pi/\beta_0$, and write $\operatorname{sinc}x=\frac{\sin x}x$. Since $k\sin\beta_0\cos\beta_0=k\beta_0\operatorname{sinc}(2\beta_0)$,
 \[
-m_k=\frac{\beta}{\sin\beta}\bigl[\operatorname{sinc}(2\beta)-\operatorname{sinc}(k\beta)\bigr].
+m_k=\frac{\beta_0}{\sin\beta_0}\bigl[\operatorname{sinc}(2\beta_0)-\operatorname{sinc}(k\beta_0)\bigr].
 \]
-If $k\beta\le\pi$, we use $-\operatorname{sinc}'(x)=x^{-2}(\sin x-x\cos x)=x^{-2}\int_0^xt\sin t\,dt=x\int_0^1\sigma^2\operatorname{sinc}(x\sigma)\,d\sigma$. The last integral is non-increasing in $x\in(0,\pi]$, because $\operatorname{sinc}$ is decreasing on $[0,\pi]$, and it equals $\pi^{-3}\int_0^\pi t\sin t\,dt=\pi^{-2}$ at $x=\pi$. Hence $-\operatorname{sinc}'(x)\ge x/\pi^2$ on $(0,\pi]$, and integration over $[2\beta,k\beta]$ gives $\operatorname{sinc}(2\beta)-\operatorname{sinc}(k\beta)\ge\frac{(k^2-4)\beta^2}{2\pi^2}$. As $\beta\ge\sin\beta=\lambda$ and $k^2-4\ge32$, $m_k\ge\frac{16}{\pi^2}\lambda^2$. If $k\beta>\pi$, then $m_k\ge\cos\beta-\frac1{k\sin\beta}>\frac{\sqrt3}2-\frac13>0.53\ge2.12\lambda^2>\frac{16}{\pi^2}\lambda^2$.
+We use $-\operatorname{sinc}'(x)=x^{-2}(\sin x-x\cos x)=x^{-2}\int_0^xt\sin t\,dt=x\int_0^1\sigma^2\operatorname{sinc}(x\sigma)\,d\sigma$. The last integral is non-increasing in $x\in(0,\pi]$, because $\operatorname{sinc}$ is decreasing on $[0,\pi]$, and it equals $\pi^{-3}\int_0^\pi t\sin t\,dt=\pi^{-2}$ at $x=\pi$. Hence $-\operatorname{sinc}'(x)\ge x/\pi^2$ on $(0,\pi]$, and integration over $[2\beta_0,k\beta_0]$ gives $\operatorname{sinc}(2\beta_0)-\operatorname{sinc}(k\beta_0)\ge\frac{(k^2-4)\beta_0^2}{2\pi^2}$. As $\beta_0\ge\sin\beta_0=\lambda$ and $k^2-4\ge32$, the claim follows.
 
-(c) By Lemma~\ref{lem:functionals}(d) at $s=0$, where $h_0=1$ and $\ell(\theta,\lambda;0)=2\sqrt{1-\lambda^2}$, it suffices to compute $\partial_s\ell(\theta,u;0)$. By Lemma~\ref{lem:chordseg}(c), $\partial_s\ell(\theta,u;0)=f(\beta_+(\theta,u;0))/S+f(\beta_+(\theta,-u;0))/S$, with $\beta_+(\theta,\pm u;0)=\theta+\arccos(\pm u)$, $\arccos(-u)=\pi-\arccos u$ and $S=\sqrt{1-u^2}$; by the $\pi$-periodicity of $f$ this gives the formula for $\cL_\lambda f$. For $f=e^{ik\theta}$ the substitution $a=\arccos(\lambda v)$ gives
+(c) At $t=0$ we have $h_0=1$, $\rc_0=1$ and $\beta_+^0(\theta,u)=\theta+\arccos u$, so $\tau_0^\mp(\theta)=\theta+\frac\pi2\mp\beta_0$ and $\ell_0(\theta,\lambda)=2\cos\beta_0$; also $b_0(\theta,0)=1$ and $\psi_0(\theta)=\theta+\frac\pi2$. Lemma~\ref{lem:firstvar} gives both formulas. For $f=e^{ik\theta}$,
 \[
-\frac12\int_0^1\frac{2\cos(k\arccos\lambda v)}{\sqrt{1-\lambda^2v^2}}\,dv=\frac1\lambda\int_{\arccos\lambda}^{\pi/2}\cos ka\,da=\frac{\sin\frac{k\pi}2-\sin(k\arccos\lambda)}{k\lambda}=-\frac{\sin(k\arccos\lambda)}{k\lambda},
+\frac1{2\lambda}\int_{\theta+\frac\pi2-\beta_0}^{\theta+\frac\pi2+\beta_0}e^{ik\beta}\,d\beta=\frac{i^k\sin k\beta_0}{k\lambda}\,e^{ik\theta},
 \]
-so $\cL_\lambda e^{ik\theta}=m_ke^{ik\theta}$. Since $\cL_\lambda$ is a bounded operator on $C(\T)$ that commutes with translations, Fubini's theorem gives $\widehat{(\cL_\lambda f)}_k=m_k\hat f_k$. Finally $\Phi_0(K_s)(\theta)=h_s(\theta)b(\theta,0;s)$, and Lemma~\ref{lem:chordseg}(c) with $b(\theta,0;0)=1$, $\beta_+(\theta,0;0)=\theta+\frac\pi2$ and $S=1$ gives $\partial_s\Phi_0(K_s)|_{s=0}=f+f(\cdot+\frac\pi2)$.
+so $\cL_\lambda e^{ik\theta}=m_ke^{ik\theta}$ by (a), since $i^k=(-1)^{k/2}$ and $\lambda=\sin\beta_0$. Since $\cL_\lambda$ is a bounded operator on $C(\T)$ that commutes with translations, Fubini's theorem gives $\widehat{(\cL_\lambda f)}_k=m_k\hat f_k$. The coefficient of $f(\cdot+\frac\pi2)$ of index $k$ is $i^k\hat f_k$.
 \end{proof}
 
-\subsection{The sign condition}\label{ss:sign}
-Under the standing assumptions let $K=K_1$, so that $h_K=1+f$, and let
+\subsection{Three exact facts}\label{ss:exact}
+The first is an identity for arbitrary bodies that reduces to Lemma~\ref{lem:radon}(iv) on Radon bodies.
+
+\begin{lemma}[curvature identity]\label{lem:identity}
+Let $K\in\cK(r,R,\rc_-,\rc_+)$ with $h=h_K\in C^3(\T)$, and let $F=\Phi_0(K)$, $\psi=\psi_K$, $\rc=h+h''$ and $q=\rc h^3$. Then $F\in C^2(\T)$, and
+\begin{equation}\label{eq:identity}
+q\cdot(q\circ\psi)=\frac{F^4}{1+e_1},\qquad e_1=\frac{2hF'^2-hFF''-2h'FF'}{F^2\,\rc},\qquad 1+e_1>0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $h\in C^3$, the curve $x=he+h'e'$ is $C^2$, and the function $\phi(\beta)=\beta+\arctan(h'(\beta)/h(\beta))$ of (K2) is $C^2$ with $\phi'>0$. So $\psi=\phi^{-1}(\cdot+\frac\pi2)$ is $C^2$, $y=x\circ\psi$ is $C^2$, and $\rho_K(\cdot+\frac\pi2)=|y|$ and $F=h\rho_K(\cdot+\frac\pi2)$ are $C^2$. For a $C^2$ curve $z$ with $\det(z,z')>0$ put $\varkappa[z]=\det(z',z'')/\det(z,z')^3$. If $\chi$ is an increasing $C^2$ function, then $(z\circ\chi)'=\chi'\,z'\circ\chi$ and $(z\circ\chi)''=\chi'^2\,z''\circ\chi+\chi''\,z'\circ\chi$, so $\det(z\circ\chi,(z\circ\chi)')=\chi'\det(z,z')\circ\chi$, $\det((z\circ\chi)',(z\circ\chi)'')=\chi'^3\det(z',z'')\circ\chi$, and $\varkappa[z\circ\chi]=\varkappa[z]\circ\chi$. By (S2), $x'=\rc e'$ and $x''=\rc'e'-\rc e$, so $\det(x,x')=\rc h$, $\det(x',x'')=\rc^2$ and $\varkappa[x]=1/q$. Next, $y=ge'$ with $g=\rho_K(\cdot+\frac\pi2)=F/h$, by (K3) and \eqref{eq:Fdet}. Then $y'=g'e'-ge$ and $y''=(g''-g)e'-2g'e$, so $\det(y,y')=g^2$ and $\det(y',y'')=g^2+2g'^2-gg''$. Hence
 \[
-\cE=\cE_\lambda(K),\qquad \psi=\psi_K,\qquad \cG=\cE\circ\psi-\cE .
+\frac1{q\circ\psi}=\varkappa[x]\circ\psi=\varkappa[y]=\frac{g^2+2g'^2-gg''}{g^6}.
+\]
+Substituting $g=F/h$, $g'=(hF'-h'F)/h^2$ and $g''=(hF''-h''F)/h^2-2h'(hF'-h'F)/h^3$, a direct computation gives
+\[
+h^4\bigl(g^2+2g'^2-gg''\bigr)=F^2h\rc+h\bigl(2hF'^2-hFF''-2h'FF'\bigr)=F^2h\rc\,(1+e_1).
+\]
+Thus $q\circ\psi=g^6h^3/(F^2\rc(1+e_1))=F^4/(h^3\rc(1+e_1))=F^4/(q(1+e_1))$, and $1+e_1>0$ because $g^2+2g'^2-gg''=g^6/(q\circ\psi)>0$.
+\end{proof}
+
+For a Radon body $F$ is constant, $e_1=0$, and \eqref{eq:identity} is Lemma~\ref{lem:radon}(iv). In the terms of Remark~\ref{rem:BMT}, $1/q(\theta)$ is the centro-affine curvature at $x(\theta)$ and $1/q(\psi(\theta))$ the one at $y(\theta)$, the boundary point in the direction of the tangent at $x(\theta)$; so \eqref{eq:identity} says $F^4k(x)k(y)=1+e_1$. The formula $\varkappa[y]=(g^2+2g'^2-gg'')/g^6$ is the classical expression of the centro-affine curvature of a curve in polar form. The script \texttt{code/identity\_symbolic.py} checks the steps of the proof symbolically.
+
+The second fact is the reverse, quadratic form of Lemma~\ref{lem:FFpsi}.
+
+\begin{lemma}[quadratic defect]\label{lem:defect}
+For $K\in\cK(r,R,\rc_-,\rc_+)$, $F=\Phi_0(K)$ and $\psi=\psi_K$, the function $F$ is $C^1$ and
+\[
+0\le F-F\circ\psi\le C_*\,(F')^2,\qquad C_*=\frac{R\,\rc_+L_\phi^2}{2c_1^2r^4},\quad L_\phi=\frac{R^2}{\rc_-r},\quad c_1=\frac{\sin2\gamma_0}{2\gamma_0}
+\]
+($c_1=1$ if $\gamma_0=0$). For $K\in\cK(h_-,R_x,\rc_-,\rc_+)$ this gives $C_*\le0.6069$.
+\end{lemma}
+
+\begin{proof}
+By (K1)--(K3), $F=\det(x,y)$ with $y=x\circ\psi$ is $C^1$. Fix $\theta$, and let $\gamma=\theta+\pi$, $\beta=\psi(\psi(\theta))$ and $\Delta=\psi(\theta)-\phi(\theta)-\frac\pi2$, where $\phi$ is the function of (K2). By Lemma~\ref{lem:FFpsi} and its proof, $F(\theta)=\det(y(\theta),x(\gamma))$ and $F(\psi(\theta))=\det(y(\theta),x(\beta))$, and $F\ge F\circ\psi$. Since $Jy(\theta)=\rho(\theta+\frac\pi2)e(\gamma)$,
+\[
+F(\theta)-F(\psi(\theta))=\rho\bigl(\theta+\tfrac\pi2\bigr)\bigl(h(\gamma)-\ip{x(\beta)}{e(\gamma)}\bigr)\le R\,\frac{\rc_+}2(\gamma-\beta)^2
+\]
+by \eqref{eq:sinrep}, as $|\gamma-\beta|\le2\gamma_0<\pi$ by (K3). Next, $\phi(\gamma)=\phi(\theta)+\pi$ and $\phi(\beta)=\psi(\theta)+\frac\pi2$, so $\phi(\gamma)-\phi(\beta)=-\Delta$ and $|\gamma-\beta|\le L_\phi|\Delta|$ by (K2). Finally, $\det(x',y)=0$, so $F'=\det(x,y')=\rc(\psi)\psi'\ip{x}{e(\psi)}=-|x|\,|y'|\sin\Delta$. Here $|y'|=\rc(\psi)\psi'=|y|^2/h(\psi)\ge|y|\ge r$ by (K2), and $|\Delta|\le2\gamma_0$, so $|F'|\ge r^2|\sin\Delta|\ge c_1r^2|\Delta|$. Combining the three estimates gives the claim. For the last statement, $r=h_-$, $R=R_x$ and $\rc_\pm=1\pm\eta_0$ give $\gamma_0=\arccos(h_-/R_x)$ and the value of $C_*$.
+\end{proof}
+
+The third fact is the stability of the equation $\rc h^3=\mathrm{const}$ at $h=1$, off the Fourier modes $0$ and $\pm2$.
+
+\begin{lemma}[stability]\label{lem:stability}
+Let $f\in C^2(\T)$ be real and $\pi$-periodic with $\hat f_0=\hat f_2=\hat f_{-2}=0$ and $d_0=\nrm f\le\eta_0$, and let $h=1+f$, $\rc=h+h''$ and $q=\rc h^3$. Then, for every constant $\kappa$,
+\[
+d_2\le C_S\nrm{q-\kappa},\qquad C_S=\frac{s_{\rm tot}}{1-s_{\rm tot}\,c_{\rm nl}\,\eta_0}\le7.8273,
+\]
+where $s_{\rm tot}=4+5\sigma_0+\sigma_1$, $c_{\rm nl}=6+4\eta_0+\eta_0^2$, $\sigma_0^2=\frac18(\frac{\pi^2}{12}-\frac{11}{16})\le0.016871$ and $\sigma_1^2=\frac38+4\sigma_0^2\le0.442484$.
+\end{lemma}
+
+\begin{proof}
+Expanding $q=(1+f+f'')(1+f)^3$ gives $q=1+4f+f''+Q_{\rm nl}$ with $Q_{\rm nl}=6f^2+4f^3+f^4+f''(3f+3f^2+f^3)$, so $|Q_{\rm nl}|\le c_{\rm nl}\,d_0\,(|f|+|f''|)\le c_{\rm nl}\eta_0d_2$. Let $\Pi$ be the operator that deletes the Fourier modes $0$ and $\pm2$, and let $g=q-\kappa-Q_{\rm nl}=1-\kappa+4f+f''$. Since $\hat f_0=\hat f_{\pm2}=0$, $\Pi g=4f+f''$. By \eqref{eq:fourier}, $\nrm{\Pi g}\le\nrm g+|\hat g_0|+|\hat g_2|+|\hat g_{-2}|\le4\nrm g$, and $\nrm{\Pi g}_{L^2}\le\nrm g_{L^2}\le\nrm g$. For even $k$ with $|k|\ge4$ we have $\hat f_k=\widehat{(\Pi g)}_k/(4-k^2)$, and $\hat f_k=0$ for the other $k$. By the Cauchy--Schwarz inequality, $\nrm f\le\sum_k|\hat f_k|\le\sigma_0\nrm g$ and $\nrm{f'}\le\sum_k|k||\hat f_k|\le\sigma_1\nrm g$, where, by partial fractions and $\sum_{n\ge1}n^{-2}=\frac{\pi^2}6$,
+\[
+\sigma_0^2=\sum_{\substack{k\text{ even}\\|k|\ge4}}\frac1{(k^2-4)^2}=\frac18\Bigl(\frac{\pi^2}{12}-\frac{11}{16}\Bigr),\qquad \sigma_1^2=\sum_{\substack{k\text{ even}\\|k|\ge4}}\frac{k^2}{(k^2-4)^2}=\sum_{\substack{k\text{ even}\\|k|\ge4}}\Bigl(\frac1{k^2-4}+\frac4{(k^2-4)^2}\Bigr)=\frac38+4\sigma_0^2 .
+\]
+Then $\nrm{f''}=\nrm{\Pi g-4f}\le(4+4\sigma_0)\nrm g$, so $d_2\le s_{\rm tot}\nrm g\le s_{\rm tot}\bigl(\nrm{q-\kappa}+c_{\rm nl}\eta_0d_2\bigr)$, which gives the claim because $s_{\rm tot}c_{\rm nl}\eta_0<0.33$.
+\end{proof}
+
+\subsection{The expansion step}\label{ss:expansion}
+In this subsection $f\in C^4(\T)$, $d_4\le\eta_0$, $t=1$ and $\cE=\cE_\lambda(K)$. The levels that occur satisfy $|u|\le u_0$, because $\lambda v\le\lambda_0h_+=u_0$ for $0\le v\le h(\theta)$; note that $u_0<h_-$. We use the expressions
+\[
+\partial_\theta\Xi=\frac{P_1}{P^2S^3}+\frac{P_1U}{P^3S^4}+\frac{3CU}{P^2S^5},\qquad \partial_u^2\Xi=\frac{PS^2P_2-3S^2P_1^2-10PCSP_1-3P^2(S^2+5C^2)}{P^5S^7},
+\]
+\[
+\partial_\theta^2\Xi=\frac1{P^5S^7}\Bigl[-3S^2P_1^2U^2-6PS^3P_1^2U-3P^2S^4P_1^2-10PCSP_1U^2-12P^2CS^2P_1U+P^2S^3P_1V-3P^3CS^3P_1
+\]
+\[
+\qquad\qquad+PS^2P_2U^2+2P^2S^3P_2U+P^3S^4P_2-3P^2(5C^2+S^2)U^2+3P^3CS^2V\Bigr],
+\]
+which follow from $\Xi=-1/(PS^3)$, \eqref{eq:rules} and the derivative rules of Section~\ref{ss:setup}: $\partial_\theta\Xi=D_\theta\Xi$, $\partial_\theta^2\Xi=D_\theta(D_\theta\Xi)$ and $\partial_u^2\Xi=D_u(D_u\Xi)$. At the disc ($P=1$, $P_1=P_2=U=V=0$) the first two vanish, and $\partial_u^2\Xi$ becomes $-3(1+4u^2)(1-u^2)^{-7/2}=(\Xi^B)''(u)$.
+
+\begin{lemma}[bounds for $\Xi$; computer-assisted]\label{lem:xi}
+For every $\theta$ and $|u|\le u_0$,
+\[
+|\Xi|\le\xi_0,\qquad|\partial_\theta\Xi|\le\xi_1d_3,\qquad|\partial_\theta^2\Xi|\le\xi_2d_4,\qquad\bigl|\partial_u^2\Xi(\theta,u)-(\Xi^B)''(u)\bigr|\le\xi_3d_4,
+\]
+where $\xi_0=1/(\rc_-S_-^3)$, $\xi_1=\rc_-^{-2}S_-^{-3}+\eta_0\rc_-^{-3}S_-^{-4}+3C_+\rc_-^{-2}S_-^{-5}$, and $\xi_2$ and $\xi_3$ are defined in the proof. The values in Table~\ref{tab:constants} are upper bounds.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:B1}, $P\in[\rc_-,\rc_+]$, $\beta-\theta$ lies in the interval $I_\alpha=[\arccos C_+,\pi-\arccos C_+]$, and the quantities $P_1$, $P_2$, $U$, $V$ are bounded in absolute value by $d_3$, $d_4$, $d_2$, $d_2$, all at most $\min\{\eta_0,d_4\}$.
+
+The bound for $\Xi$ is immediate. The expressions for $\partial_\theta\Xi$ and $\partial_\theta^2\Xi$ are sums of monomials of degree $j\ge1$ in $(P_1,P_2,U,V)$ with coefficients $c(P,S,C)$, and each monomial of degree $j$ is at most $\eta_0^{j-1}d_4$ in absolute value (at most $\eta_0^{j-1}d_3$ for the monomials of $\partial_\theta\Xi$, which contain only $P_1$ and $U$). Hence $|\partial_\theta\Xi|\le\xi_1d_3$ and $|\partial_\theta^2\Xi|\le\xi_2d_4$, where $\xi_1$ and $\xi_2$ are the sums over the monomials of $\eta_0^{j-1}\sup|c(P,\sin\alpha,\cos\alpha)|$, the suprema being over $P\in[\rc_-,\rc_+]$ and $\alpha\in I_\alpha$. For $\partial_\theta\Xi$ the three coefficients $P^{-2}S^{-3}$, $P^{-3}S^{-4}$ and $3CP^{-2}S^{-5}$ are largest at $P=\rc_-$ and $|C|=C_+$, which gives the formula for $\xi_1$.
+
+Let $G(P,P_1,P_2,\alpha)$ be the expression for $\partial_u^2\Xi$ with $S=\sin\alpha$ and $C=\cos\alpha$. Then $(\Xi^B)''(u)=G(1,0,0,\arccos u)$, and $\partial_u^2\Xi(\theta,u)=G(P,P_1,P_2,\beta-\theta)$ with $|P-1|\le d_2$, $|P_1|\le d_3$, $|P_2|\le d_4$ and $|\beta-\theta-\arccos u|\le d_1/S_-$ by Lemma~\ref{lem:B1}. Both points lie in the convex box $\mathfrak B=[\rc_-,\rc_+]\times[-\eta_0,\eta_0]^2\times I_\alpha$, so the mean value theorem gives $|\partial_u^2\Xi-(\Xi^B)''|\le\xi_3d_4$ with
+\[
+\xi_3=\sup_{\mathfrak B}|\partial_PG|+\sup_{\mathfrak B}|\partial_{P_1}G|+\sup_{\mathfrak B}|\partial_{P_2}G|+S_-^{-1}\sup_{\mathfrak B}|\partial_\alpha G| .
 \]
 
-\begin{lemma}\label{lem:sign}
+\emph{Computer-assisted part.} The suprema defining $\xi_2$ and $\xi_3$ are bounded in interval arithmetic with outward rounding: $I_\alpha$, widened outward by $10^{-12}$ at both ends, is covered by $400$ intervals of equal length; on each of them the coefficient, respectively the partial derivative of $G$, is evaluated with $P$, $P_1$ and $P_2$ ranging over their whole intervals, and the largest absolute value of the endpoints of the resulting enclosures is taken. For $\lambda_0=\frac25$ the four suprema in $\xi_3$ are at most $33.29$, $7.83$, $1.67$ and $52.87$. This is done by \texttt{code/constants\_c4.py}, which also computes $\xi_1$ in the same way; the values, rounded up, are those of Table~\ref{tab:constants}.
+\end{proof}
+
+The script also checks the three expressions above against finite differences of $\Xi$ on a test body, and the error decreases by a factor of about $4$ when the step is halved (\texttt{code/xi\_fd\_check.py}). A random sampling of $2\cdot10^5$ points of the box gives the maxima $3.13$, $4.51$ and $80.5$, below $\xi_1$, $\xi_2$ and $\xi_3$ for $\lambda_0=\frac25$ (\texttt{code/xi\_sampling\_check.py}). These checks are not used.
+
+\begin{lemma}[expansion estimates]\label{lem:E}
+The function $\cE$ is $C^2$ on $\T$, and
 \begin{itemize}
-\item[(a)] $\int_0^\pi\cG(\theta)\psi'(\theta)\,d\theta=\int_0^\pi\bigl(\cE(\theta)-\cE(\theta_0)\bigr)\bigl(1-\psi'(\theta)\bigr)\,d\theta$ for every $\theta_0\in\R$.
-\item[(b)] If $K^D=\lambda K$ for some $D\in(0,\frac12)$, then $\cG\ge0$ on $\R$.
-\item[(c)] In the situation of (b), $\nrm\cG_{L^1(0,\pi)}\le C_\cG\,a_2a_3$, where $C_\cG=\frac{11\pi^2}{18}c_\cE'c_{\psi1}<1359$.
+\item[(E2)] $\nrm{\cE'}\le C_{E2}\,d_3$, with $C_{E2}=\frac12h_+^2\xi_0+\frac16h_+^3\xi_1$;
+\item[(E3)] $\nrm{\cE''}\le C_{E3}\,d_4$, with $C_{E3}=\xi_0h_+\eta_0+\xi_0h_+^2+2\xi_1h_+^2\eta_0+\frac16\xi_2h_+^3$;
+\item[(E4)] $\operatorname{osc}(\cE-\Psi_2(K))\le C_{E4}\,\lambda^2d_4$, with $C_{E4}=2\bigl(\frac1{120}\xi_3h_+^5+\frac1{48}M_4^Bh_+^4\bigr)$ and $M_4^B=6(1+4u_0^2)(1-u_0^2)^{-7/2}$.
 \end{itemize}
 \end{lemma}
 
 \begin{proof}
-(a) By Lemma~\ref{lem:segment}(ii), $K\in\cK(\frac9{10},\frac{11}{10},\frac9{10},\frac{11}{10})$, so by (K2)--(K3) $\psi$ is an increasing $C^1$ bijection of $\R$ with $\psi(\theta+\pi)=\psi(\theta)+\pi$. Since $\cE$ is continuous and $\pi$-periodic (Lemma~\ref{lem:functionals}), $\int_0^\pi\cE(\psi(\theta))\psi'(\theta)\,d\theta=\int_{\psi(0)}^{\psi(0)+\pi}\cE=\int_0^\pi\cE$, hence $\int_0^\pi\cG\psi'=\int_0^\pi\cE(1-\psi')$. Moreover $\int_0^\pi(1-\psi')=\pi-(\psi(\pi)-\psi(0))=0$.
-
-(b) By Proposition~\ref{prop:reform}, $\Phi_\lambda(K)\equiv c$ for a constant $c$, so $F=\Phi_0(K)=c-\lambda^2\cE$ by Lemma~\ref{lem:functionals}(a). By Lemma~\ref{lem:FFpsi}, $F\circ\psi\le F$, that is, $c-\lambda^2\cE\circ\psi\le c-\lambda^2\cE$; divide by $\lambda^2$.
-
-(c) By (b) and Lemma~\ref{lem:functionals}(e), $\frac9{11}\nrm\cG_{L^1(0,\pi)}\le\int_0^\pi\cG\psi'$. For every $\theta_0$ we have $|\cE(\theta)-\cE(\theta_0)|\le\operatorname{osc}\cE$, and $\operatorname{osc}\cE\le\frac\pi2\nrm{\cE'}$, because the $\pi$-periodic $C^1$ function $\cE$ attains its maximum and its minimum at points whose distance is at most $\frac\pi2$ modulo $\pi$. By (a) and Lemma~\ref{lem:functionals}(c), (e),
+By the derivative rules with $m=4$, $\Xi$ and $\Lambda$ are $C^2$ on $\{(\theta,u):\ |u|<h(\theta)\}$, and the levels $\lambda v$, $0\le v\le h(\theta)$, stay in $[0,u_0]$. So we may differentiate \eqref{eq:Elambda} under the integral sign; the boundary terms vanish because $(h-v)^2$ and its derivative in $\theta$ vanish at $v=h$. With $\Lambda=\Lambda(\theta,\lambda v)$ and $h=h(\theta)$,
 \[
-\nrm\cG_{L^1(0,\pi)}\le\frac{11}9\cdot\pi\cdot\frac\pi2\nrm{\cE'}\cdot\nrm{1-\psi'}\le\frac{11\pi^2}{18}c_\cE'c_{\psi1}\,a_2a_3 .\qedhere
+\cE'=\frac14\int_0^h\bigl[2(h-v)h'\Lambda+(h-v)^2\partial_\theta\Lambda\bigr]dv,\qquad
+\cE''=\frac14\int_0^h\bigl[2h'^2\Lambda+2(h-v)h''\Lambda+4(h-v)h'\partial_\theta\Lambda+(h-v)^2\partial_\theta^2\Lambda\bigr]dv .
 \]
+By Lemma~\ref{lem:xi}, $|\Lambda|\le2\xi_0$, $|\partial_\theta\Lambda|\le2\xi_1d_3$ and $|\partial_\theta^2\Lambda|\le2\xi_2d_4$; moreover $|h'|\le d_1$, $|h''|\le d_2$ and $h\le h_+$.
+
+(E2) With $\int_0^h(h-v)\,dv=\frac{h^2}2$ and $\int_0^h(h-v)^2\,dv=\frac{h^3}3$ we get $\nrm{\cE'}\le\frac12\xi_0h_+^2d_1+\frac16\xi_1h_+^3d_3\le C_{E2}d_3$.
+
+(E3) In the same way $\nrm{\cE''}\le\xi_0h_+d_1^2+\frac12\xi_0h_+^2d_2+\xi_1h_+^2d_1d_3+\frac16\xi_2h_+^3d_4$. As $d_1^2\le\eta_0d_4$, $d_2\le d_4$ and $d_1d_3\le\eta_0d_4$, this is at most $(\xi_0h_+\eta_0+\frac12\xi_0h_+^2+\xi_1h_+^2\eta_0+\frac16\xi_2h_+^3)d_4\le C_{E3}d_4$. (The bracket is below $1.676$ for $\lambda_0=\frac25$; we keep the larger constant $C_{E3}$, with which the chain of constants was checked.)
+
+(E4) By Lemma~\ref{lem:psi2}, $\Psi_2(K)(\theta)=\frac1{12}h^3\Lambda(\theta,0)=\frac14\int_0^h(h-v)^2\Lambda(\theta,0)\,dv$, so
+\[
+(\cE-\Psi_2(K))(\theta)=\frac14\int_0^h(h-v)^2\,\mathcal D(\theta,\lambda v)\,dv,\qquad \mathcal D(\theta,w)=\Lambda(\theta,w)-\Lambda(\theta,0).
+\]
+Since $\Lambda(\theta,\cdot)$ is even and $C^2$, $\mathcal D(\theta,w)=\int_0^w(w-s)\,\partial_u^2\Lambda(\theta,s)\,ds$; likewise $\mathcal D^B(w)=\int_0^w(w-s)(\Lambda^B)''(s)\,ds$ for $\Lambda^B=2\Xi^B=(\ell^B)''$, where $\ell^B(u)=2(1-u^2)^{1/2}$. As $\partial_u^2\Lambda(\theta,s)=\partial_u^2\Xi(\theta,s)+\partial_u^2\Xi(\theta,-s)$, Lemma~\ref{lem:xi} gives $|\partial_u^2\Lambda(\theta,s)-(\Lambda^B)''(s)|\le2\xi_3d_4$ for $|s|\le u_0$, hence $|\mathcal D(\theta,w)-\mathcal D^B(w)|\le\xi_3d_4w^2$. With $G_B(H)=\frac14\int_0^H(H-v)^2\mathcal D^B(\lambda v)\,dv$ for $H\in[h_-,h_+]$,
+\[
+\bigl|(\cE-\Psi_2(K))(\theta)-G_B(h(\theta))\bigr|\le\frac14\,\xi_3\lambda^2d_4\int_0^h(h-v)^2v^2\,dv=\frac{\xi_3}{120}\,\lambda^2h^5d_4 .
+\]
+Moreover $|(\Lambda^B)''(w)|=6(1+4w^2)(1-w^2)^{-7/2}\le M_4^B$ for $|w|\le u_0$, so $|\mathcal D^B(w)|\le\frac12M_4^Bw^2$, and $G_B'(H)=\frac12\int_0^H(H-v)\mathcal D^B(\lambda v)\,dv$ satisfies $|G_B'(H)|\le\frac1{48}M_4^B\lambda^2H^4$. Hence $|G_B(h(\theta))-G_B(1)|\le\frac1{48}M_4^B\lambda^2h_+^4d_0$. So $(\cE-\Psi_2(K))(\theta)$ differs from the constant $G_B(1)$ by at most $(\frac1{120}\xi_3h_+^5+\frac1{48}M_4^Bh_+^4)\lambda^2d_4$, and its oscillation is at most twice this.
 \end{proof}
 
-Being a solution enters Lemma~\ref{lem:sign} only through part (b), and part (b) is used only in the proof of part (c). By (a), $\int_0^\pi\cG\psi'$ is quadratic in $f$ for every body, but without (b) this does not bound $\nrm\cG_{L^1(0,\pi)}$: by Step~B of Section~\ref{ss:proofB}, the linear part of $\cG$ at the disc has the Fourier coefficients $-2\lambda^{-2}m_k\hat f_k$ for $k\equiv2\pmod4$.
+\begin{proposition}[expansion step]\label{prop:A}
+Assume \eqref{eq:SA}, $f\in C^4(\T)$, $d_4\le\eta_0$ and $\hat f_0=\hat f_2=\hat f_{-2}=0$. If $\Phi_\lambda(K)$ is constant, then
+\[
+d_2\le C_A\,\lambda^2d_4,\qquad C_A=C_SA_4,
+\]
+where $A_4$ is defined in the proof; $C_A\le189.3$ for $\lambda_0=\frac25$ and $C_A\le310.1$ for $\lambda_0=\frac12$.
+\end{proposition}
 
-\subsection{Normalisation and interpolation}\label{ss:normalise}
+\begin{proof}
+Let $c$ be the constant value of $\Phi_\lambda(K)$ and $F=\Phi_0(K)$. By Lemma~\ref{lem:functionals}, $F=c-\lambda^2\cE$, so $F'=-\lambda^2\cE'$ and $F''=-\lambda^2\cE''$. By Lemma~\ref{lem:psi2}, $Q:=-6\Psi_2(K)=F^3/(q\circ\psi)$, where $q=\rc h^3$ and $\psi=\psi_K$. Since $h_-B\subset K$ and $|x|\le R_x$, we have $F=h\rho(\cdot+\frac\pi2)\in[F_-,F_+]$, and hence $Q\in[Q_-,Q_+]$. Fix $\theta_0$ and put $c'=F(\theta_0)\in[F_-,F_+]$. We use $d_1\le d_3\le d_4\le\eta_0$ throughout, so that, for instance, $d_3^2\le\eta_0d_4$.
+
+\emph{Step 1: $Q$ is nearly $\psi$-invariant.} By Lemma~\ref{lem:defect}, $0\le\cE\circ\psi-\cE=\lambda^{-2}(F-F\circ\psi)\le C_*\lambda^{-2}F'^2=C_*\lambda^2\cE'^2\le C_*C_{E2}^2\eta_0\,\lambda^2d_4$ by (E2). Since
+\[
+\Psi_2(K)\circ\psi-\Psi_2(K)=(\cE\circ\psi-\cE)-\bigl[(\cE-\Psi_2(K))\circ\psi-(\cE-\Psi_2(K))\bigr],
+\]
+(E4) gives $\nrm{Q-Q\circ\psi}\le6(C_*C_{E2}^2\eta_0+C_{E4})\lambda^2d_4=A_1\lambda^2d_4$.
+
+\emph{Step 2: the identity.} Lemma~\ref{lem:identity} at the point $\psi(\theta)$ gives $q(\psi(\theta))\,q(\psi(\psi(\theta)))=F(\psi(\theta))^4/(1+e_1(\psi(\theta)))$, hence
+\[
+Q\cdot(Q\circ\psi)=\frac{F^3(F\circ\psi)^3}{(q\circ\psi)(q\circ\psi\circ\psi)}=\frac{F^3\,(1+e_1\circ\psi)}{F\circ\psi}.
+\]
+By (E2) and (E3), $|F'|\le\lambda^2C_{E2}d_3$ and $|F''|\le\lambda^2C_{E3}d_4$; so, with $|h'|\le d_1$, $F\ge F_-$ and $\rc\ge\rc_-$,
+\[
+\nrm{e_1}\le\frac{2h_+\lambda^4C_{E2}^2d_3^2+h_+F_+\lambda^2C_{E3}d_4+2d_1F_+\lambda^2C_{E2}d_3}{F_-^2\rc_-}\le E_1\lambda^2d_4,
+\]
+where $E_1=(2h_+\lambda_0^2C_{E2}^2\eta_0+h_+F_+C_{E3}+2F_+C_{E2}\eta_0)/(F_-^2\rc_-)$.
+Since $\cE$ is $\pi$-periodic and $C^1$, it attains its maximum and its minimum at points whose distance is at most $\frac\pi2$ modulo $\pi$; so $\operatorname{osc}F=\lambda^2\operatorname{osc}\cE\le\frac\pi2\lambda^2\nrm{\cE'}\le\frac\pi2C_{E2}\lambda^2d_3$. Hence $F/c'$ and $(F\circ\psi)/c'$ lie in $[1-\delta_F,1+\delta_F]$ with $\delta_F=\frac\pi2C_{E2}\lambda^2d_3/F_-\le\delta_{\max}=\frac\pi2C_{E2}\lambda_0^2\eta_0/F_-$. For $x,y\in[1-\delta_F,1+\delta_F]$ we have $|x^3/y-1|\le\kappa_3\delta_F$ with $\kappa_3=((1+\delta_{\max})^3/(1-\delta_{\max})-1)/\delta_{\max}$: the function $\delta\mapsto(1+\delta)^3/(1-\delta)-1$ is convex and vanishes at $0$, and $1-(1-\delta)^3/(1+\delta)\le(1+\delta)^3/(1-\delta)-1$ because $(1+\delta)^4+(1-\delta)^4\ge2(1-\delta^2)$. Therefore
+\[
+\nrm{Q\cdot(Q\circ\psi)-c'^2}\le c'^2\bigl[\kappa_3\delta_F+(1+\kappa_3\delta_F)E_1\lambda^2d_4\bigr]\le A_2\lambda^2d_4,\qquad A_2=F_+^2\Bigl(\kappa_3\frac{\pi C_{E2}}{2F_-}+(1+\kappa_3\delta_{\max})E_1\Bigr).
+\]
+
+\emph{Step 3: $Q$ is nearly constant, and so is $q$.} From $Q(Q\circ\psi)-c'^2=Q(Q\circ\psi-Q)+(Q-c')(Q+c')$ and $Q+c'\ge Q_-+F_-$ we get
+\[
+\nrm{Q-c'}\le\frac{A_2+Q_+A_1}{Q_-+F_-}\,\lambda^2d_4=A_3\lambda^2d_4 .
+\]
+Next, $q\circ\psi-c'^2=[(F^3-c'^3)+c'^2(c'-Q)]/Q$ and $|F^3-c'^3|\le3F_+^2\operatorname{osc}F$. Since $\psi$ is a bijection of $\R$,
+\[
+\nrm{q-c'^2}=\nrm{q\circ\psi-c'^2}\le\frac{3F_+^2\frac\pi2C_{E2}+F_+^2A_3}{Q_-}\,\lambda^2d_4=A_4\lambda^2d_4 .
+\]
+
+\emph{Step 4.} Lemma~\ref{lem:stability} with $\kappa=c'^2$ (note $d_0\le\eta_0$) gives $d_2\le C_S\nrm{q-c'^2}\le C_SA_4\lambda^2d_4$. The values of $A_1,\dots,A_4$ and $C_A$ are in Table~\ref{tab:constants}.
+\end{proof}
+
+The $C^4$ norm enters only through (E3) and (E4), that is, through $\partial_\theta^2\Xi$ and $\partial_u^2\Xi$, which contain $P_2=\rc''=f''+f''''$.
+
+\subsection{The linear step}\label{ss:linear}
+In this subsection only \eqref{eq:SA} is assumed; in particular $f\in C^2(\T)$. Let $\tau_t^\mp$ be as in Lemma~\ref{lem:firstvar}, so that $\tau_0^\mp(\theta)=\theta+\frac\pi2\mp\beta_0$.
+
+\begin{lemma}[endpoint geometry]\label{lem:Rprime}
+Let $t\in[0,1]$ and $\theta\in\R$, and let $C_\ell=2(1+\kappa_S)+\lambda_0^2(2+\eta_0)/S_-$, $C_\alpha=(1+\lambda_0)/S_-$ and $C_w=2h_+(1+\kappa_S)/(\rc_-S_-^2)+2/S_-$.
+\begin{itemize}
+\item[(a)] $|\ell_t(\theta,\lambda h_t(\theta))-2\cos\beta_0|\le C_\ell\,d_1$.
+\item[(b)] $|\tau_t^\mp(\theta)-\tau_0^\mp(\theta)|\le C_\alpha\,d_1$.
+\item[(c)] $\tau_t^\mp$ is $C^1$, and $|(\tau_t^\mp)'-1|\le\delta_b:=(1+\lambda_0)d_2/(\rc_-S_-)$.
+\item[(d)] $|\tau_t^+(\theta)-\tau_t^-(\theta)-2\beta_0|\le C_w\,\lambda d_2$.
+\item[(e)] If $\delta_b<1$, then $\tau_t^\mp$ are increasing bijections of $\R$, and $\delta^\mp(\beta)=(\tau_t^\mp)^{-1}(\beta)-(\tau_0^\mp)^{-1}(\beta)$ satisfy $|\delta^\mp|\le C_\alpha d_1$ and
+\[
+|\delta^--\delta^+|\le\frac{C_w+2(\beta_0/\lambda)(1+\lambda_0)/(\rc_-S_-)}{1-\delta_b}\,\lambda d_2 .
+\]
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Let $u_1=\lambda h_t(\theta)\le u_0$.
+
+(a) By Lemma~\ref{lem:B1}(iii), $b_t(\theta,u)=S+tf(\beta)S+tf'(\beta)C$ satisfies $|b_t(\theta,u)-S^B(u)|\le(1+\kappa_S)d_1$ for $|u|\le u_0$, so $|\ell_t(\theta,u_1)-2S^B(u_1)|\le2(1+\kappa_S)d_1$. Moreover $S^B(\lambda)=\cos\beta_0$, and $2|S^B(u_1)-S^B(\lambda)|=2|u_1^2-\lambda^2|/(S^B(u_1)+S^B(\lambda))\le\lambda^2|h_t^2-1|/S_-\le\lambda_0^2(2+\eta_0)d_0/S_-$.
+
+(b) By Lemma~\ref{lem:B1}(ii), $|\tau_t^-(\theta)-\theta-\arccos u_1|\le d_1/S_-$, and $|\arccos u_1-\arccos\lambda|\le|u_1-\lambda|/S_-\le\lambda_0d_0/S_-$, while $\tau_0^-(\theta)=\theta+\arccos\lambda$. The same holds for $\tau_t^+$ with $-u_1$.
+
+(c) By \eqref{eq:rules} and $\frac{d}{d\theta}u_1=\lambda tf'(\theta)$, $(\tau_t^\mp)'=\beta_\theta\pm\beta_u\lambda tf'(\theta)=(b_t\mp\lambda tf'(\theta))/(PS)$, so $(\tau_t^\mp)'-1=(U\mp\lambda tf'(\theta))/(PS)$, where $|U|\le d_2$ and $PS\ge\rc_-S_-$.
+
+(d) By \eqref{eq:rules}, $\tau_t^+(\theta)-\tau_t^-(\theta)=\int_{-u_1}^{u_1}\frac{du}{PS}$, while $2\beta_0=\int_{-\lambda}^\lambda\frac{du}{S^B(u)}$. For $|u|\le u_0$, $|1/(PS)-1/S^B(u)|\le(|S^B(u)-S|+|1-P|S)/(PS\,S^B(u))\le(\kappa_Sd_1+d_2)/(\rc_-S_-^2)$, and $|u_1-\lambda|\le\lambda d_0$. Hence the difference is at most $2u_1(1+\kappa_S)d_2/(\rc_-S_-^2)+2\lambda d_0/S_-\le C_w\lambda d_2$, as $u_1\le\lambda h_+$.
+
+(e) Since $K_t=-K_t$, we have $\beta_+^t(\theta+\pi,u)=\beta_+^t(\theta,u)+\pi$, and $h_t$ is $\pi$-periodic; so $\tau_t^\mp(\theta+\pi)=\tau_t^\mp(\theta)+\pi$, and with (c) this shows that $\tau_t^\mp$ are increasing bijections. If $\theta=(\tau_t^-)^{-1}(\beta)$, then $\delta^-(\beta)=\theta-(\beta-\frac\pi2+\beta_0)=\tau_0^-(\theta)-\tau_t^-(\theta)$, so $|\delta^-|\le C_\alpha d_1$ by (b); likewise for $\delta^+$. Let $\theta_2=(\tau_t^-)^{-1}(\beta)$ and $\theta_1=(\tau_t^+)^{-1}(\beta)$. Then $\delta^--\delta^+=\theta_2-\theta_1-2\beta_0$, and $\tau_t^+(\theta_2)-\tau_t^+(\theta_1)=\tau_t^+(\theta_2)-\tau_t^-(\theta_2)$, so $\theta_2-\theta_1=(\tau_t^+-\tau_t^-)(\theta_2)/\bar\tau'$ for some $\bar\tau'\in[1-\delta_b,1+\delta_b]$ by the mean value theorem. By (d), $|\theta_2-\theta_1-2\beta_0|\le(C_w\lambda d_2+2\beta_0\delta_b)/(1-\delta_b)$, which is the claim.
+\end{proof}
+
+\begin{proposition}[linear step]\label{prop:Cprime}
+Assume \eqref{eq:SA} and $\hat f_0=\hat f_2=\hat f_{-2}=0$, and let $c_0'=0.026$ if $\lambda_0=\frac25$ and $c_0'=0.02173$ if $\lambda_0=\frac12$. If $d_2\le c_0'\lambda^2$ and $\Phi_\lambda(K)$ is constant, then $f=0$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:firstvar},
+\[
+N:=\Phi_\lambda(K)-\Phi_\lambda(B)-\cL_\lambda f=\int_0^1\Bigl(\frac{d}{dt}\Phi_\lambda(K_t)-\cL_\lambda f\Bigr)dt .
+\]
+Since $\Phi_\lambda(K)$ and $\Phi_\lambda(B)$ are constant, Lemma~\ref{lem:multipliers}(c) gives $m_k\hat f_k+\hat N_k=0$ for every $k\ne0$. By \eqref{eq:firstvar} and the formula for $\cL_\lambda$, $N=N_1+N_2+N_3$ with
+\[
+N_1=\frac12\int_0^1\bigl(\ell_t(\cdot,\lambda h_t)-2\cos\beta_0\bigr)dt\cdot f,\qquad N_2=\frac1{2\lambda}\int_0^1\!\!\int_{\tau_t^-}^{\tau_t^+}f\,(\rc_t-1)\,d\beta\,dt,\qquad N_3=\int_0^1(A_t-A_0)f\,dt,
+\]
+where $(A_tg)(\theta)=\frac1{2\lambda}\int_{\tau_t^-(\theta)}^{\tau_t^+(\theta)}g(\beta)\,d\beta$. Norms without index are $L^2$ norms, except $\nrm\cdot_\infty$. We use $d_1\le d_2\le c_0'\lambda^2$, $\lambda\le\beta_0$, $\beta_0/\lambda\le\arcsin(\lambda_0)/\lambda_0$, and $\delta_b\le\bar\delta_b=(1+\lambda_0)c_0'\lambda_0^2/(\rc_-S_-)<1$. Let $C_{\alpha\omega}=(C_w+2(\beta_0/\lambda)(1+\lambda_0)/(\rc_-S_-))/(1-\bar\delta_b)$, with $\beta_0/\lambda$ replaced by its upper bound, so that $|\delta^--\delta^+|\le C_{\alpha\omega}\lambda d_2$ by Lemma~\ref{lem:Rprime}(e).
+
+\emph{(i) Bounds for $N_1,N_2,N_3$.} By Lemma~\ref{lem:Rprime}(a), $\nrm{N_1}\le\frac12C_\ell d_1\nrm f$. The operator $g\mapsto\int_{\tau_t^-(\theta)}^{\tau_t^+(\theta)}g$ has a kernel with values in $\{0,1\}$; since all functions are $2\pi$-periodic and the lengths below are less than $\pi$, we may regard it as an integral operator on $\T$. By Lemma~\ref{lem:Rprime}(b), its rows have length $\tau_t^+(\theta)-\tau_t^-(\theta)\le2(\beta_0+C_\alpha d_1)$. Its column at $\beta$ is the interval $[(\tau_t^+)^{-1}(\beta),(\tau_t^-)^{-1}(\beta)]$, whose length is at most $2(\beta_0+C_\alpha d_1)/(1-\delta_b)$ by the argument in the proof of Lemma~\ref{lem:Rprime}(e). By Schur's test, its norm on $L^2$ is at most $2(\beta_0+C_\alpha d_1)(1-\delta_b)^{-1/2}$. As $|\rc_t-1|\le d_2$, $\nrm{N_2}\le\lambda^{-1}(\beta_0+C_\alpha d_1)(1-\bar\delta_b)^{-1/2}d_2\nrm f$. Finally, $2\lambda(A_t-A_0)g(\theta)=\int_{\tau_0^+(\theta)}^{\tau_t^+(\theta)}g-\int_{\tau_0^-(\theta)}^{\tau_t^-(\theta)}g$; each of the two operators has a kernel with values in $\{0,\pm1\}$, rows of length at most $C_\alpha d_1$ (Lemma~\ref{lem:Rprime}(b)) and columns of length $|\delta^\pm|\le C_\alpha d_1$ (Lemma~\ref{lem:Rprime}(e)). Hence $\nrm{N_3}\le\lambda^{-1}C_\alpha d_1\nrm f$.
+
+\emph{(ii) The modes on which $m_k$ is bounded below.} Let $\Slow=\{k\equiv2\pmod4:\ 6\le|k|\le\pi/\beta_0\}$ and $\Shigh=\{k\text{ even}:\ |k|\ge4\}\setminus\Slow$, and let $\Pi_{\rm low}$ and $\Pi_{\rm high}$ be the orthogonal projections onto the Fourier modes in these sets. By Lemma~\ref{lem:multipliers}(b), $m_k\ge\mu_*$ on $\Shigh$, so $\nrm{\Pi_{\rm high}f}\le\mu_*^{-1}\nrm N$. By (i),
+\[
+\nrm N\le c_0'\bigl(n_{12}\lambda^2+C_\alpha\lambda\bigr)\nrm f,\qquad n_{12}=\tfrac12C_\ell+\bigl(\beta_0/\lambda+C_\alpha c_0'\lambda_0\bigr)(1-\bar\delta_b)^{-1/2},
+\]
+with $\beta_0/\lambda$ replaced by its upper bound; hence $\nrm{\Pi_{\rm high}f}\le c_0'\Theta_{\rm high}\nrm f$ with $\Theta_{\rm high}=\mu_*^{-1}(n_{12}\lambda_0^2+C_\alpha\lambda_0)$.
+
+\emph{(iii) The degenerate modes, by duality.} The set $\Slow$ is finite. Let $\varphi$ be a trigonometric polynomial with frequencies in $\Slow$ and $\nrm\varphi=1$, and let $w=\sum_{k\in\Slow}(\hat\varphi_k/m_k)e^{ik\theta}$. Since $m_k$ is real and $m_k\hat f_k=-\hat N_k$,
+\[
+\ip f\varphi_{L^2}=\sum_km_k\hat f_k\,\overline{\hat w_k}=-\ip Nw_{L^2}.
+\]
+By Lemma~\ref{lem:multipliers}(b), $m_k\ge(k^2-4)\beta_0^2/(2\pi^2)\ge16\beta_0^2/\pi^2$ on $\Slow$, so, by the Cauchy--Schwarz inequality,
+\[
+\nrm w\le\frac{\pi^2}{16\beta_0^2},\qquad\nrm w_\infty\le\frac{2\pi^2}{\beta_0^2}\,\sigma_a,\qquad\nrm{w'}_\infty\le\frac{2\pi^2}{\beta_0^2}\,\sigma_b,
+\]
+where $\sigma_a^2=\sum(k^2-4)^{-2}=\frac1{128}(\frac{\pi^2}3-3)\le0.0022646$ and $\sigma_b^2=\sum k^2(k^2-4)^{-2}=\frac18+4\sigma_a^2\le0.134059$, both sums being over $k\equiv2\pmod4$ with $|k|\ge6$. By (i), $|\ip{N_1+N_2}w_{L^2}|\le\nrm{N_1+N_2}\nrm w\le\frac{\pi^2}{16}n_{12}\frac{d_2}{\lambda^2}\nrm f$. For $N_3$ we use the adjoint: $\ip{(A_t-A_0)f}{w}_{L^2}=\ip f{(A_t^*-A_0^*)w}_{L^2}$, where $(A_t^*w)(\beta)=\frac1{2\lambda}\int_{(\tau_t^+)^{-1}(\beta)}^{(\tau_t^-)^{-1}(\beta)}w$. Let $p=(\tau_0^-)^{-1}(\beta)=\beta-\frac\pi2+\beta_0$ and $s=(\tau_0^+)^{-1}(\beta)=\beta-\frac\pi2-\beta_0$, so that $(\tau_t^-)^{-1}(\beta)=p+\delta^-$ and $(\tau_t^+)^{-1}(\beta)=s+\delta^+$, and let $W$ be a primitive of $w$. Then
+\begin{align*}
+2\lambda(A_t^*-A_0^*)w(\beta)&=\bigl[W(p+\delta^-)-W(p)\bigr]-\bigl[W(s+\delta^+)-W(s)\bigr]\\
+&=\int_0^1\bigl\{\delta^-\bigl[w(p+\tau\delta^-)-w(s+\tau\delta^+)\bigr]+(\delta^--\delta^+)\,w(s+\tau\delta^+)\bigr\}\,d\tau .
+\end{align*}
+As $|p-s+\tau(\delta^--\delta^+)|\le2\beta_0+C_{\alpha\omega}\lambda d_2$,
+\[
+\nrm{(A_t^*-A_0^*)w}_\infty\le\frac1{2\lambda}\Bigl[C_\alpha d_1\bigl(2\beta_0+C_{\alpha\omega}\lambda d_2\bigr)\nrm{w'}_\infty+C_{\alpha\omega}\lambda d_2\nrm w_\infty\Bigr].
+\]
+With the bounds for $w$, $\lambda\le\beta_0$, $d_1\le d_2$ and $d_1\le c_0'\lambda_0^2$, this gives
+\[
+|\ip{N_3}w_{L^2}|\le\frac{d_2}{\lambda^2}\bigl(2\pi^2\sigma_bC_\alpha+\pi^2\sigma_bC_\alpha C_{\alpha\omega}c_0'\lambda_0^2+\pi^2\sigma_aC_{\alpha\omega}\bigr)\nrm f .
+\]
+Taking the supremum over $\varphi$,
+\[
+\nrm{\Pi_{\rm low}f}\le\frac{d_2}{\lambda^2}\,\Theta_{\rm low}\nrm f\le c_0'\Theta_{\rm low}\nrm f,\qquad \Theta_{\rm low}=\frac{\pi^2}{16}n_{12}+2\pi^2\sigma_bC_\alpha+\pi^2\sigma_bC_\alpha C_{\alpha\omega}c_0'\lambda_0^2+\pi^2\sigma_aC_{\alpha\omega} .
+\]
+
+\emph{(iv) Conclusion.} Since $f$ is $\pi$-periodic and $\hat f_0=\hat f_{\pm2}=0$, $f=\Pi_{\rm low}f+\Pi_{\rm high}f$. So $\nrm f\le c_0'(\Theta_{\rm low}+\Theta_{\rm high})\nrm f$, and $c_0'(\Theta_{\rm low}+\Theta_{\rm high})\le0.4987$ for $\lambda_0=\frac25$ and $\le0.4965$ for $\lambda_0=\frac12$ (Table~\ref{tab:constants}). Hence $f=0$.
+\end{proof}
+
+Without the duality in (iii), that is, bounding $N$ on all modes by (i) and dividing by $\min_km_k\ge16\lambda^2/\pi^2$, one would need $d_1\lesssim\lambda^3$ in addition to $d_2\lesssim\lambda^2$, because of the term $\lambda^{-1}C_\alpha d_1$ in the bound for $N_3$. Against the degenerate modes the test function $w$ varies on the scale $1$, so moving the endpoints of the chords by $O(d_1)$ costs $O(d_1\nrm{w'}_\infty)$ instead of $O(d_1\nrm w_\infty/\lambda)$.
+
+\subsection{Normalisation}\label{ss:normalise}
 
 \begin{lemma}[normalisation]\label{lem:normalise}
-Let $M\ge4$ be an integer. There is a constant $C_M$, depending only on $M$, with the following property. Let $L$ be an origin-symmetric convex body with $h_L=1+f_1$, where $f_1\in C^M(\T)$ and $\eta=\nrm{f_1}_{C^M}\le0.06$. Then there are a symmetric traceless $2\times2$ matrix $Y$ with operator norm $\nrm Y\le3\eta$ and a number $t>0$ such that $L'=t\,e^YL$ satisfies $h_{L'}=1+f$ with $f\in C^M(\T)$, $\hat f_0=\hat f_2=\hat f_{-2}=0$ and $\nrm f_{C^M}\le C_M\eta$.
+Let $M\ge1$ be an integer, and let $L$ be an origin-symmetric convex body with $h_L=1+f_1$, where $f_1\in C^M(\T)$ and $\eta=\nrm{f_1}_{C^M}\le0.01$. Then there are a symmetric traceless $2\times2$ matrix $Y$ with operator norm $\nrm Y\le3\eta$ and a number $t>0$ such that $L'=t\,e^YL$ satisfies $h_{L'}=1+f$ with $f\in C^M(\T)$, $\hat f_0=\hat f_2=\hat f_{-2}=0$ and $\nrm f_{C^M}\le C_M\eta$, where $C_M$ is the explicit constant of Step~4 of the proof. In particular one can take $C_4=357.6$ and $C_9=1.739\cdot10^8$.
 \end{lemma}
 
 \begin{proof}
@@ -762,100 +972,68 @@ h_{TL}=|Te|+|Te|\cdot f_1\circ\vartheta_T .
 \[
 \bigl(g_\nu-\sqrt{\cosh2\nu}\bigr)\cos x=\frac{\sinh2\nu\,\cos^2x}{g_\nu+\sqrt{\cosh2\nu}}\ge\frac{\sinh2\nu\,\cos^2x}{2e^\nu}
 \]
-and $\int_0^{2\pi}\cos x\,dx=0$, we get $g_2(\nu)\ge\sinh2\nu/(4e^\nu)\ge\nu/(2e^\nu)$. If $f_1=0$ we take $Y=0$. Otherwise let $\varrho=3\nrm{f_1}\le0.18$. On the circle $|z|=\varrho$ we have $|\Upsilon-\Upsilon_0|\le\varrho e^\varrho/3<\varrho/(2e^\varrho)\le|\Upsilon_0|$, because $e^{2\varrho}\le e^{0.36}<1.5$. Hence $\Upsilon_0+\tau(\Upsilon-\Upsilon_0)$ has no zero on this circle for $\tau\in[0,1]$, and $\Upsilon$ restricted to the circle has the winding number about $0$ of $\Upsilon_0(z)=g_2(\varrho)\bar z/\varrho$, namely $-1$. If $\Upsilon$ had no zero in the disc $|z|\le\varrho$, the loops $\vartheta\mapsto\Upsilon(\tau\varrho e^{i\vartheta})$, $\tau\in[0,1]$, would contract this loop in $\mathbb C\setminus\{0\}$, which is impossible. So $\Upsilon(z)=0$ for some $|z|<\varrho$, and we put $Y=Y_z$; then $\nrm Y=|z|<3\nrm{f_1}\le3\eta$. Since $h_{e^YL}$ is real, its Fourier coefficient of index $-2$ is $\overline{\Upsilon(z)}=0$.
+and $\int_0^{2\pi}\cos x\,dx=0$, we get $g_2(\nu)\ge\sinh2\nu/(4e^\nu)\ge\nu/(2e^\nu)$. If $f_1=0$ we take $Y=0$. Otherwise let $\varrho=3\nrm{f_1}\le0.03$. On the circle $|z|=\varrho$ we have $|\Upsilon-\Upsilon_0|\le\varrho e^\varrho/3<\varrho/(2e^\varrho)\le|\Upsilon_0|$, because $e^{2\varrho}\le e^{0.06}<1.5$. Hence $\Upsilon_0+\tau(\Upsilon-\Upsilon_0)$ has no zero on this circle for $\tau\in[0,1]$, and $\Upsilon$ restricted to the circle has the winding number about $0$ of $\Upsilon_0(z)=g_2(\varrho)\bar z/\varrho$, namely $-1$. If $\Upsilon$ had no zero in the disc $|z|\le\varrho$, the loops $\vartheta\mapsto\Upsilon(\tau\varrho e^{i\vartheta})$, $\tau\in[0,1]$, would contract this loop in $\mathbb C\setminus\{0\}$, which is impossible. So $\Upsilon(z)=0$ for some $|z|<\varrho$, and we put $Y=Y_z$; then $\nrm Y=|z|<3\nrm{f_1}\le3\eta$. Since $h_{e^YL}$ is real, its Fourier coefficient of index $-2$ is $\overline{\Upsilon(z)}=0$.
 
 \emph{Step 3.} Let $t=\pi/\int_0^\pi h_{e^YL}$. Then $h_{L'}=t\,h_{e^YL}$ has mean $1$, so $\hat f_0=0$, and $\hat f_{\pm2}=0$ by Step~2.
 
-\emph{Step 4.} The maps $(Y,\theta)\mapsto|e^Ye(\theta)|$ and $(Y,\theta)\mapsto\vartheta_{e^Y}(\theta)-\theta$ are real-analytic on a neighbourhood of the compact set of pairs with $Y$ symmetric traceless, $\nrm Y\le0.18$ and $\theta\in\T$ (note that $\ip{e^Ye(\theta)}{e(\theta)}\ge e^{-0.18}>0$), and they equal $1$ and $0$ at $Y=0$. Hence there is $C_M'$, depending only on $M$, such that for $\nrm Y\le0.18$
+\emph{Step 4: the constant.} Let $\nu=\nrm Y\le3\eta$, $T=e^Y$, $a=|Te|$ and $\vartheta=\vartheta_T$. By Step~2, $a^2=1+w_Y$ with $w_Y(\theta)=(\cosh2\nu-1)+\sinh2\nu\cos(2\theta-2\chi)$, and $\vartheta'=\det(Te,Te')/|Te|^2=1/a^2$, since $\det T=1$. Let $W_0=(\cosh2\nu-1)+\sinh2\nu$, and let $s>0$ be such that $W_s=(\cosh2\nu-1)+\sinh2\nu\cosh s<1$. Since $|\cos(2\theta-2\chi)|\le\cosh(2\operatorname{Im}\theta)$, the function $w_Y$ extends holomorphically to the strip $|\operatorname{Im}\theta|\le\frac s2$, with $|w_Y|\le W_s$ there. For $|w|\le W<1$ we have $\operatorname{Re}(1+w)^{1/2}\ge(1-W)^{1/2}$ and $|1+w|\ge1-W$. Hence $a=(1+w_Y)^{1/2}$ and $\vartheta'=(1+w_Y)^{-1}$ extend holomorphically to the strip, with
 \[
-\nrm{|e^Ye|-1}_{C^M}\le C_M'\nrm Y,\qquad \nrm{|e^Ye|}_{C^M}\le C_M',\qquad \nrm{\vartheta_{e^Y}'}_{C^{M-1}}\le C_M'.
+|a-1|=\frac{|w_Y|}{|1+(1+w_Y)^{1/2}|}\le M_a=\frac{W_s}{1+(1-W_s)^{1/2}},\qquad|\vartheta'-1|=\frac{|w_Y|}{|1+w_Y|}\le M_\vartheta=\frac{W_s}{1-W_s};
 \]
-By Fa\`a di Bruno's formula, $\nrm{f_1\circ\vartheta_{e^Y}}_{C^M}\le C_M''\nrm{f_1}_{C^M}$ with $C_M''$ depending only on $M$, and by Leibniz's rule $\nrm{uw}_{C^M}\le2^M\nrm u_{C^M}\nrm w_{C^M}$. With Step~1 and $\nrm Y\le3\eta$, $\nrm{h_{e^YL}-1}_{C^M}\le(3C_M'+2^MC_M'C_M'')\eta=:C_M'''\eta$. Next, $t^{-1}=\frac1\pi\int_0^\pi h_{e^YL}\ge e^{-0.18}(1-\eta)>0.78$, so $t<1.29$, and $|t-1|=t\,|t^{-1}-1|\le1.29\,C_M'''\eta$, since $t^{-1}-1$ is the mean of $h_{e^YL}-1$. As $f=t(h_{e^YL}-1)+(t-1)$, we get $\nrm f_{C^M}\le2.6\,C_M'''\eta$, and $C_M=2.6\,C_M'''$ has the required property.
-\end{proof}
-
-We do not compute $C_M$; it depends only on the two analytic maps of Step~4 on the set $\nrm Y\le0.18$ and on combinatorial coefficients.
-
-\begin{lemma}[interpolation]\label{lem:interp}
-Let $M\ge5$, and let $f\in C^M(\T)$ be real and $\pi$-periodic with $\hat f_k=0$ for $|k|<4$. Let $a=\sup_k|\hat f_k|$ and $\Gamma=\nrm f_{C^M}$. Then
+on the real line the same bounds hold with $W_0$ in place of $W_s$, and we call them $M_a^0$ and $M_\vartheta^0$. By Cauchy's estimates on discs of radius $\frac s2$, for $j\ge1$,
 \[
-\nrm f_{C^3}\le8\Bigl(2+\frac1{M-4}\Bigr)a^{1-4/M}\,\Gamma^{4/M};\qquad\text{in particular}\quad \nrm f_{C^3}\le17.6\,a^{5/9}\Gamma^{4/9}\ \text{ if }M=9.
+\nrm{a^{(j)}}\le\alpha_j:=\frac{j!\,M_a}{(s/2)^j},\qquad\nrm{\vartheta^{(j+1)}}\le x_{j+1}:=\frac{j!\,M_\vartheta}{(s/2)^j};
 \]
-\end{lemma}
-
-\begin{proof}
-Since $\hat f_k=(ik)^{-M}\widehat{(f^{(M)})}_k$ for $k\ne0$, we have $|\hat f_k|\le\min\{a,\Gamma|k|^{-M}\}$; also $a\le\nrm f\le\Gamma$. As $M\ge5$, the Fourier series of $f^{(j)}$, $j\le3$, converge absolutely. Since $|k|^j\le|k|^3$ for $|k|\ge4$ and $|\hat f_{-n}|=|\hat f_n|$,
-\[
-\nrm f_{C^3}\le\sum_{j=0}^3\sum_k|k|^j|\hat f_k|\le4\sum_k|k|^3|\hat f_k|=8\sum_{n\ge1}n^3|\hat f_n| .
-\]
-If $a=0$ there is nothing to prove. Otherwise let $N=(\Gamma/a)^{1/M}\ge1$ and $n_0=\lfloor N\rfloor$. Then $\sum_{n\le n_0}n^3a=a\bigl(\frac{n_0(n_0+1)}2\bigr)^2\le aN^4$, and
-\[
-\sum_{n\ge n_0+1}\Gamma n^{3-M}\le\Gamma\Bigl[(n_0+1)^{3-M}+\frac{(n_0+1)^{4-M}}{M-4}\Bigr]\le aN^M\Bigl[N^{3-M}+\frac{N^{4-M}}{M-4}\Bigr]\le\Bigl(1+\frac1{M-4}\Bigr)aN^4 .
-\]
-So $\sum_{n\ge1}n^3|\hat f_n|\le(2+\frac1{M-4})aN^4$, and $aN^4=a^{1-4/M}\Gamma^{4/M}$.
+we put $\alpha_0=1+M_a^0$ and $x_1=1+M_\vartheta^0$, so that $\nrm a\le\alpha_0$ and $\nrm{\vartheta'}\le x_1$. By Fa\`a di Bruno's formula, $(f_1\circ\vartheta)^{(n)}=\sum_{k=1}^n(f_1^{(k)}\circ\vartheta)\,B_{n,k}(\vartheta',\dots,\vartheta^{(n-k+1)})$ for $n\ge1$, where the incomplete Bell polynomials $B_{n,k}$ have nonnegative coefficients. Hence $\nrm{f_1\circ\vartheta}_{C^M}\le\beta_M\nrm{f_1}_{C^M}$ with $\beta_M=\max_{0\le k\le M}\sum_{n=k}^MB_{n,k}(x_1,\dots,x_{n-k+1})$, where $B_{0,0}=1$. By Leibniz's rule, $\nrm{ag}_{C^M}\le L_M\nrm g_{C^M}$ with $L_M=\max_{0\le k\le M}\sum_{n=k}^M\binom nk\alpha_{n-k}$, and $\nrm{a-1}_{C^M}\le A_M:=M_a^0+\sum_{j=1}^M\alpha_j$. By Step~1, $h_{TL}-1=(a-1)+a\cdot(f_1\circ\vartheta)$, so $\nrm{h_{TL}-1}_{C^M}\le A_M+L_M\beta_M\eta$. Since $t^{-1}-1$ is the mean of $h_{TL}-1$, $|t^{-1}-1|\le\nrm{a-1}+\nrm a\nrm{f_1}\le m_0:=M_a^0+(1+M_a^0)\eta$; so $t\le(1-m_0)^{-1}$ and $|t-1|=t|t^{-1}-1|\le m_0/(1-m_0)$. As $f=t(h_{TL}-1)+(t-1)$,
+\begin{equation}\label{eq:normconst}
+\nrm f_{C^M}\le\frac{A_M+L_M\beta_M\eta+m_0}{1-m_0}.
+\end{equation}
+The right-hand side increases with $\nu$, so we may take $\nu=3\eta$. Then it is $\eta$ times a non-decreasing function of $\eta$: the quotients $W_0/\eta$ and $W_s/\eta$ are non-decreasing, because $\cosh6\eta-1$ and $\sinh6\eta$ are convex and vanish at $\eta=0$, and all other ingredients are non-decreasing functions of $W_0$ and $W_s$. So we may take for $C_M$ the value of this function at $\eta=0.01$, for any $s$ with $W_s<1$. An evaluation in interval arithmetic, with the recurrence $B_{n,k}=\sum_{i=1}^{n-k+1}\binom{n-1}{i-1}x_iB_{n-i,k-1}$, gives $C_4\le357.5727$ for $s=2.65$ (where $W_s\le0.4288$) and $C_9\le1.739\cdot10^8$ for $s=2.80$ (\texttt{code/chain\_interval.py}).
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{thm:local}}\label{ss:proofB}
-Let
-\[
-C_A=\frac{c_\Phi}{2(\frac{\sqrt3}2-\frac13)},\qquad C_B=\frac{C_\cG}\pi+c_\cE'c_{\psi0}+c_\cE,\qquad C_F=\max\Bigl\{C_A,\frac{\pi^2}{32}C_B\Bigr\}<1416
-\]
-(Table~\ref{tab:constants}).
 
 \begin{proof}[Proof of Theorem~\ref{thm:local}(a)]
-Let $\Gamma=\nrm f_{C^9}\le2\cdot10^{-6}$. Since $K=-K$, $f$ is $\pi$-periodic, and $\nrm f_{C^4}\le\Gamma\le\frac1{10}$. So the standing assumptions of Section~\ref{ss:setup} hold, $K=K_1$, and $a_3\le\Gamma$. By Proposition~\ref{prop:reform}, $\lambda<1$ and $\Phi_\lambda(K)\equiv c$ for a constant $c$.
-
-\emph{Step A: the modes $k\equiv0\pmod4$, $k\ne0$.} By Lemma~\ref{lem:functionals}(d), Taylor's formula and Lemma~\ref{lem:multipliers}(c),
+Let $\lambda_0=\frac25$ and $\Gamma=1.37\cdot10^{-4}$. Since $K=-K$, $f$ is $\pi$-periodic, and $d_2\le d_4\le\Gamma\le\eta_0$, so \eqref{eq:SA} holds and $K=K_1$. By Proposition~\ref{prop:reform}, $\lambda<1$ and $\Phi_\lambda(K)$ is constant. By Proposition~\ref{prop:A},
 \[
-c=\Phi_\lambda(K_1)=\Phi_\lambda(B)+\cL_\lambda f+N_\Phi,\qquad N_\Phi=\int_0^1(1-s)\,\partial_s^2\Phi_\lambda(K_s)\,ds,\qquad \nrm{N_\Phi}\le\tfrac12c_\Phi a_1^2 ,
+d_2\le C_A\lambda^2d_4\le189.3\cdot1.37\cdot10^{-4}\,\lambda^2<0.026\,\lambda^2=c_0'\lambda^2 .
 \]
-and $\Phi_\lambda(B)=\int_0^1\sqrt{1-\lambda^2v^2}\,dv$ is constant. Taking Fourier coefficients of index $k$ gives $0=m_k\hat f_k+\widehat{(N_\Phi)}_k$, so by Lemma~\ref{lem:multipliers}(b) and \eqref{eq:fourier}, $|\hat f_k|\le C_Aa_1^2\le C_Aa_3^2$.
-
-\emph{Step B: the modes $k\equiv2\pmod4$, $|k|\ge6$.} Let $\cE$, $\psi$ and $\cG$ be as in Lemma~\ref{lem:sign}. Then
-\[
-\cG=\bigl(\cE(\cdot+\tfrac\pi2)-\cE\bigr)+\bigl(\cE\circ\psi-\cE(\cdot+\tfrac\pi2)\bigr).
-\]
-By Lemma~\ref{lem:functionals}(b) and Taylor's formula, $\cE=\cE_\lambda(B)+\partial_s\cE_\lambda(K_s)|_{s=0}+N_\cE$ with $\nrm{N_\cE}\le\frac12c_\cE a_3^2$, and $\cE_\lambda(B)$ is constant. By Lemma~\ref{lem:functionals}(a) for every $K_s$, and by Lemma~\ref{lem:multipliers}(c),
-\[
-\partial_s\cE_\lambda(K_s)|_{s=0}=\lambda^{-2}\,\partial_s\bigl(\Phi_\lambda(K_s)-\Phi_0(K_s)\bigr)\big|_{s=0}=\lambda^{-2}\bigl(\cL_\lambda f-f-f(\cdot+\tfrac\pi2)\bigr),
-\]
-whose Fourier coefficient of index $k$ is $\lambda^{-2}(m_k-1-i^k)\hat f_k$. For $k\equiv2\pmod4$ we have $i^k=-1$, so the Fourier coefficient of $\cE(\cdot+\frac\pi2)-\cE$ of index $k$ is
-\[
-(i^k-1)\hat\cE_k=-\frac{2m_k}{\lambda^2}\hat f_k-2\widehat{(N_\cE)}_k .
-\]
-All functions involved are $\pi$-periodic. By \eqref{eq:fourier} and the mean value theorem,
-\[
-\frac{2m_k}{\lambda^2}|\hat f_k|\le\frac1\pi\nrm\cG_{L^1(0,\pi)}+\nrm{\cE'}\,\nrm{\psi-\mathrm{id}-\tfrac\pi2}+2\nrm{N_\cE}\le C_Ba_3^2 ,
-\]
-where the last inequality follows from Lemmas~\ref{lem:sign}(c) and~\ref{lem:functionals}(c), (e); this is the only place where the sign condition is used. By Lemma~\ref{lem:multipliers}(b), $2m_k/\lambda^2\ge32/\pi^2$, so $|\hat f_k|\le\frac{\pi^2}{32}C_Ba_3^2$.
-
-\emph{Step C: conclusion.} We have $\hat f_k=0$ for odd $k$, since $f$ is $\pi$-periodic, and for $k\in\{0,\pm2\}$ by hypothesis. By Steps~A and~B, $a=\sup_k|\hat f_k|\le C_Fa_3^2$. By Lemma~\ref{lem:interp} with $M=9$, $a_3\le17.6\,a^{5/9}\Gamma^{4/9}$. If $a>0$, then $a\le17.6^2C_F\,a^{10/9}\Gamma^{8/9}$, and since $a\le\nrm f\le\Gamma$,
-\[
-1\le309.76\,C_F\,a^{1/9}\Gamma^{8/9}\le309.76\cdot1416\cdot2\cdot10^{-6}<0.88,
-\]
-a contradiction. Hence $a=0$, so $f\equiv0$ and $K=B$.
+By Proposition~\ref{prop:Cprime}, $f=0$, that is, $K=B$.
 \end{proof}
 
-The proof gives the conclusion of (a) whenever $\nrm f_{C^9}<1/(17.6^2C_F)\approx2.28\cdot10^{-6}$; we have not tried to optimise the constants.
-
 \begin{proof}[Proof of Theorem~\ref{thm:local}(b)]
-Let $C_9$ be the constant of Lemma~\ref{lem:normalise} with $M=9$, and let $\gamma=\min\{0.06,\,2\cdot10^{-6}/C_9\}$. Let $K$, $D\in(\frac{23}{50},\frac12)$, $\lambda>0$ and $A\in\GL(2)$ be as in (b). Then $L=AK$ is origin-symmetric and $L^D=A(K^D)=\lambda L$. Lemma~\ref{lem:normalise} applies to $L$ with $\eta=\nrm{h_L-1}_{C^9}<\gamma\le0.06$ and gives $A'=te^YA\in\GL(2)$ such that $K'=A'K$ has $h_{K'}=1+f$ with $\hat f_0=\hat f_{\pm2}=0$ and $\nrm f_{C^9}\le C_9\eta\le2\cdot10^{-6}$; again $K'^D=\lambda K'$. Since $\nrm f\le\frac1{10}$, we have $\frac9{10}B\subset K'\subset\frac{11}{10}B$, and Proposition~\ref{prop:limit}(b) gives
+Let $\Gamma=1.37\cdot10^{-4}$ and $\gamma=3.8\cdot10^{-7}$, and let $K$, $D\in(\frac7{18},\frac12)$, $\lambda>0$ and $A\in\GL(2)$ be as in (b). Then $L=AK$ is origin-symmetric and $L^D=A(K^D)=\lambda L$. Lemma~\ref{lem:normalise} applies to $L$ with $M=4$ and $\eta=\nrm{h_L-1}_{C^4}<\gamma<0.01$, and gives $A'=te^YA\in\GL(2)$ such that $K'=A'K$ has $h_{K'}=1+f$ with $\hat f_0=\hat f_{\pm2}=0$ and $\nrm f_{C^4}\le C_4\eta<357.6\cdot3.8\cdot10^{-7}<\Gamma$; again $K'^D=\lambda K'$. Since $\nrm f\le\Gamma$, we have $(1-\Gamma)B\subset K'\subset(1+\Gamma)B$, and Proposition~\ref{prop:limit}(b) gives
 \[
-\lambda\le\pi\Bigl(\frac{11}9\Bigr)^2\Bigl(\frac12-D\Bigr)<\frac{121\pi}{81\cdot25}<0.188<\frac15 .
+\lambda\le\pi\Bigl(\frac{1+\Gamma}{1-\Gamma}\Bigr)^2\Bigl(\frac12-D\Bigr)<\frac\pi9\Bigl(\frac{1+\Gamma}{1-\Gamma}\Bigr)^2<0.3493<\frac25 .
 \]
 By part (a), $K'=B$, so $K=A'^{-1}B$ is an ellipse centred at the origin.
 \end{proof}
 
+\begin{proof}[Proof of Theorem~\ref{thm:local}(c)]
+The same two proofs with $\lambda_0=\frac12$, $\Gamma=7.0\cdot10^{-5}$ and $\gamma=1.95\cdot10^{-7}$: now $C_A\Gamma\le310.1\cdot7.0\cdot10^{-5}<0.02173=c_0'$, $C_4\gamma<357.6\cdot1.95\cdot10^{-7}<\Gamma$, and for $D>0.348$ we get $\lambda\le\pi(\frac{1+\Gamma}{1-\Gamma})^2\cdot0.152<0.4777<\frac12$.
+\end{proof}
+
+The script \texttt{code/chain\_interval.py} checks all numerical inequalities in these proofs and in Table~\ref{tab:constants} in interval arithmetic.
+
 \subsection{Proofs of Corollaries~\ref{cor:rigid} and~\ref{cor:uniform}}\label{ss:proofsC}
 
 \begin{proof}[Proof of Corollary~\ref{cor:rigid}]
-Let $\gamma$ be as in Theorem~\ref{thm:local}(b). We first show the following. \emph{Let $K$ be an origin-symmetric convex body with $r\le h_K\le R$, and let $E=TB$ with $T$ symmetric positive definite and $\nrm{h_K-h_E}_{C^9}<\eta\le\frac r2$. Then $\nrm{h_{T^{-1}K}-1}_{C^9}\le C\nrm{h_K-h_E}_{C^9}$, with $C$ depending only on $r$ and $R$.} Since $h_E(\theta)=|Te(\theta)|$ and $r\le h_K\le R$, the eigenvalues of $T$ lie in $[\frac r2,2R]$. Moreover $h_{T^{-1}K}(\theta)-1=|T^{-1}e(\theta)|\,(h_K-h_E)(\theta_T)$, where $\theta_T$ is the polar angle of $T^{-1}e(\theta)$, because $h_{T^{-1}L}(\theta)=|T^{-1}e(\theta)|\,h_L(\theta_T)$ for every convex body $L$, and $h_{T^{-1}E}=h_B=1$. The functions $\theta\mapsto|T^{-1}e(\theta)|$ and $\theta\mapsto\theta_T$ depend smoothly on $T$ in this compact set of matrices, so the claim follows from the Leibniz and Fa\`a di Bruno formulas.
+Let $\gamma=3.8\cdot10^{-7}$ be as in Theorem~\ref{thm:local}(b). We first show the following. \emph{Let $K$ be an origin-symmetric convex body with $r\le h_K\le R$, and let $E=TB$ with $T$ symmetric positive definite and $\nrm{h_K-h_E}_{C^4}<\eta\le\frac r2$. Then $\nrm{h_{T^{-1}K}-1}_{C^4}\le C\nrm{h_K-h_E}_{C^4}$, with $C$ depending only on $r$ and $R$.} Since $h_E(\theta)=|Te(\theta)|$ and $r\le h_K\le R$, the eigenvalues of $T$ lie in $[\frac r2,2R]$. Moreover $h_{T^{-1}K}(\theta)-1=|T^{-1}e(\theta)|\,(h_K-h_E)(\theta_T)$, where $\theta_T$ is the polar angle of $T^{-1}e(\theta)$, because $h_{T^{-1}L}(\theta)=|T^{-1}e(\theta)|\,h_L(\theta_T)$ for every convex body $L$, and $h_{T^{-1}E}=h_B=1$. The functions $\theta\mapsto|T^{-1}e(\theta)|$ and $\theta\mapsto\theta_T$ depend smoothly on $T$ in this compact set of matrices, so the claim follows from the Leibniz and Fa\`a di Bruno formulas.
 
-Now fix $\eta$ with $0<\eta<\min\{\frac r2,\gamma/C\}$, let $\varepsilon_1$ be given by Corollary~\ref{cor:compact} with $m=9$ for this $\eta$, and let $\varepsilon=\min\{\varepsilon_1,\frac1{25}\}$. Let $K\in\mathcal C$ with $K^D=\lambda K$ for some $D\in(\frac12-\varepsilon,\frac12)$ and $\lambda>0$. By Corollary~\ref{cor:compact}, $\nrm{h_K-h_E}_{C^9}<\eta$ for an ellipse $E$ centred at the origin, which we write as $E=TB$ with $T$ symmetric positive definite (polar decomposition). Then $\nrm{h_{T^{-1}K}-1}_{C^9}<C\eta<\gamma$, and $D>\frac12-\frac1{25}=\frac{23}{50}$. By Theorem~\ref{thm:local}(b) with $A=T^{-1}$, $K$ is an ellipse.
+Now fix $\eta$ with $0<\eta<\min\{\frac r2,\gamma/C\}$, let $\varepsilon_1$ be given by Corollary~\ref{cor:compact} with $m=4$ for this $\eta$, and let $\varepsilon=\min\{\varepsilon_1,\frac19\}$. Let $K\in\mathcal C$ with $K^D=\lambda K$ for some $D\in(\frac12-\varepsilon,\frac12)$ and $\lambda>0$. By Corollary~\ref{cor:compact}, $\nrm{h_K-h_E}_{C^4}<\eta$ for an ellipse $E$ centred at the origin, which we write as $E=TB$ with $T$ symmetric positive definite (polar decomposition). Then $\nrm{h_{T^{-1}K}-1}_{C^4}<C\eta<\gamma$, and $D>\frac12-\frac19=\frac7{18}$. By Theorem~\ref{thm:local}(b) with $A=T^{-1}$, $K$ is an ellipse.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:uniform}]
-Let $\gamma$ be as in Theorem~\ref{thm:local}(b). If $D_0>\frac{23}{50}$, put $\gamma(D_0)=\gamma$; then Theorem~\ref{thm:local}(b) applies. Otherwise let $I=[\min\{D_0,\frac25\},\frac{23}{50}]$, let $\gamma_I$ be given by \cite[Theorem~1.1]{ANRSY} for this compact interval $I\subset(0,\frac12)$, and put $\gamma(D_0)=\min\{\gamma,\gamma_I\}$. Let $K$, $D$, $\lambda$ and $A$ be as in the corollary. If $D>\frac{23}{50}$, Theorem~\ref{thm:local}(b) applies. If $D\le\frac{23}{50}$, then $D\in I$, and $K'=AK$ is origin-symmetric with $K'^D=\lambda K'$ and $\nrm{h_{K'}-1}\le\nrm{h_{K'}-1}_{C^9}<\gamma_I$. Hence $K'\subset(1+\gamma_I)B$, and $(1-\gamma_I)B\subset K'$: if $y\notin K'$, there is $\theta$ with $\ip y{e(\theta)}>h_{K'}(\theta)>1-\gamma_I$. By \cite[Theorem~1.1]{ANRSY}, $K'$ is an ellipse, and so is $K=A^{-1}K'$.
+Let $\gamma=3.8\cdot10^{-7}$ be as in Theorem~\ref{thm:local}(b). If $D_0>\frac7{18}$, put $\gamma(D_0)=\gamma$; then Theorem~\ref{thm:local}(b) applies. Otherwise let $I=[\min\{D_0,\frac13\},\frac7{18}]$, let $\gamma_I$ be given by \cite[Theorem~1.1]{ANRSY} for this compact interval $I\subset(0,\frac12)$, and put $\gamma(D_0)=\min\{\gamma,\gamma_I\}$. Let $K$, $D$, $\lambda$ and $A$ be as in the corollary. If $D>\frac7{18}$, Theorem~\ref{thm:local}(b) applies. If $D\le\frac7{18}$, then $D\in I$, and $K'=AK$ is origin-symmetric with $K'^D=\lambda K'$ and $\nrm{h_{K'}-1}\le\nrm{h_{K'}-1}_{C^4}<\gamma_I$. Hence $K'\subset(1+\gamma_I)B$, and $(1-\gamma_I)B\subset K'$: if $y\notin K'$, there is $\theta$ with $\ip y{e(\theta)}>h_{K'}(\theta)>1-\gamma_I$. By \cite[Theorem~1.1]{ANRSY}, $K'$ is an ellipse, and so is $K=A^{-1}K'$.
 \end{proof}
+
+\subsection{The computer-assisted steps}\label{ss:code}
+Two groups of constants are certified by computer, both with the interval arithmetic of the Python library mpmath (outward rounding): the suprema in $\xi_1$, $\xi_2$, $\xi_3$ (Lemma~\ref{lem:xi}) and the normalisation constants $C_4$ and $C_9$ (Lemma~\ref{lem:normalise}). Every other entry of Table~\ref{tab:constants} is an explicit expression in these numbers and in $\eta_0$ and $\lambda_0$. The scripts and their recorded outputs are in the folder \texttt{code/} of the source files of this paper, with a \texttt{README.md}; each runs in a few seconds.
+\begin{itemize}
+\item \texttt{constants\_c4.py} derives the expressions for $\partial_\theta\Xi$, $\partial_\theta^2\Xi$ and $\partial_u^2\Xi$ from the derivative rules with the computer algebra system sympy, checks their values at the disc, bounds the suprema of Lemma~\ref{lem:xi} as described there, evaluates the remaining constants in floating point, and checks the derivative formulas against finite differences on a test body. Its outputs for $\lambda_0=\frac25$ and $\lambda_0=\frac12$ are \texttt{constants\_c4\_output.txt} and \texttt{constants\_c4\_lam05\_output.txt}.
+\item \texttt{chain\_interval.py} re-evaluates every entry of Table~\ref{tab:constants} in interval arithmetic with $40$ decimal digits, starting from the rounded-up values of $\xi_1,\xi_2,\xi_3$, computes $C_4$ and $C_9$ by \eqref{eq:normconst} in interval arithmetic, and checks every numerical inequality used in Sections~\ref{ss:expansion}--\ref{ss:proofB}; it prints the entries of Table~\ref{tab:constants}.
+\item \texttt{identity\_symbolic.py} checks the steps of the proof of Lemma~\ref{lem:identity} symbolically, and \texttt{xi\_fd\_check.py} and \texttt{xi\_sampling\_check.py} are the checks mentioned after Lemma~\ref{lem:xi}; these three scripts are not part of the proofs.
+\end{itemize}
 
 \section{Remarks, numerical evidence and open problems}\label{sec:remarks}
 
@@ -864,7 +1042,7 @@ The following heuristic explains why $\Psi_2-\Psi_2\circ\psi$ is the natural obs
 \[
 \frac{d}{ds}\Big|_{s=0}\Phi_0(K_s)=c\,(g+g\circ\psi).
 \]
-Since $\psi\circ\psi=\mathrm{id}+\pi$, the operator $g\mapsto g+g\circ\psi$ on $\pi$-periodic functions vanishes on the $\psi$-odd functions ($g\circ\psi=-g$), and its range consists of $\psi$-even functions ($f\circ\psi=f$). Suppose that solutions $K_\lambda$ had $h_{K_\lambda}=h_0+\lambda^2v+o(\lambda^2)$ in $C^2$. Then $\Phi_\lambda(K_\lambda)=c+\lambda^2\bigl(c(g+g\circ\psi)+\Psi_2(K_0)\bigr)+o(\lambda^2)$ would be constant, so $\Psi_2(K_0)$ would be $\psi$-even; by Lemmas~\ref{lem:radon}(v) and~\ref{lem:ellipse} this happens only for ellipses. Theorem~\ref{thm:main} makes this rigorous without any ansatz for $K_\lambda$ and without a Lyapunov--Schmidt reduction; Lemma~\ref{lem:FFpsi} takes the place of the projection onto $\psi$-odd functions. The proof of Theorem~\ref{thm:local} does the same near the disc at positive $\lambda$: there Lemma~\ref{lem:FFpsi} is applied to the solution itself and gives the exact sign condition of Lemma~\ref{lem:sign}(b).
+Since $\psi\circ\psi=\mathrm{id}+\pi$, the operator $g\mapsto g+g\circ\psi$ on $\pi$-periodic functions vanishes on the $\psi$-odd functions ($g\circ\psi=-g$), and its range consists of $\psi$-even functions ($f\circ\psi=f$). Suppose that solutions $K_\lambda$ had $h_{K_\lambda}=h_0+\lambda^2v+o(\lambda^2)$ in $C^2$. Then $\Phi_\lambda(K_\lambda)=c+\lambda^2\bigl(c(g+g\circ\psi)+\Psi_2(K_0)\bigr)+o(\lambda^2)$ would be constant, so $\Psi_2(K_0)$ would be $\psi$-even; by Lemmas~\ref{lem:radon}(v) and~\ref{lem:ellipse} this happens only for ellipses. Theorem~\ref{thm:main} makes this rigorous without any ansatz for $K_\lambda$ and without a Lyapunov--Schmidt reduction; Lemma~\ref{lem:FFpsi} takes the place of the projection onto $\psi$-odd functions. The proof of Theorem~\ref{thm:local} uses the same two ingredients near the disc at positive $\lambda$, in exact form: the reverse inequality of Lemma~\ref{lem:defect} for the solution itself, and the identity of Lemma~\ref{lem:identity}, which replaces Lemma~\ref{lem:radon}(iv) for bodies that are not Radon bodies.
 
 \subsection{The multipliers of \texorpdfstring{\cite{ANRSY}}{[ANRSY]} as \texorpdfstring{$D\to\frac12$}{D -> 1/2}}
 
@@ -873,34 +1051,32 @@ For the disc, $K^D=\lambda K$ holds with $\lambda=\cos\alpha$ and $D=\delta(\alp
 \[
 c(\alpha)=\min_{k\ge4,\ k\text{ even}}\Bigl(\cos\alpha-\frac{\sin(k\alpha)}{k\sin\alpha}\Bigr)^2>0 .
 \]
-Write $\alpha=\frac\pi2-\beta$. Then $\lambda=\sin\beta$ and $\frac12-D=(\beta+\sin\beta\cos\beta)/\pi$, so $D\to\frac12$ if and only if $\beta\to0$. For $k\beta\le1$, a Taylor expansion gives, with absolute implied constants,
+Write $\alpha=\frac\pi2-\beta_0$. Then $\lambda=\sin\beta_0$ and $\frac12-D=(\beta_0+\sin\beta_0\cos\beta_0)/\pi$, so $D\to\frac12$ if and only if $\beta_0\to0$. For $k\beta_0\le1$, a Taylor expansion gives, with absolute implied constants,
 \[
 \begin{aligned}
-\mu_k(\alpha)&=\sin\beta-\frac{\sin k\beta}{k\cos\beta}=\frac{(k^2-4)\beta^3}{6}+O(k^4\beta^5)&&(k\equiv2\bmod4),\\
-\mu_k(\alpha)&=\sin\beta+\frac{\sin k\beta}{k\cos\beta}=2\beta+O(k^2\beta^3)&&(k\equiv0\bmod4).
+\mu_k(\alpha)&=\sin\beta_0-\frac{\sin k\beta_0}{k\cos\beta_0}=\frac{(k^2-4)\beta_0^3}{6}+O(k^4\beta_0^5)&&(k\equiv2\bmod4),\\
+\mu_k(\alpha)&=\sin\beta_0+\frac{\sin k\beta_0}{k\cos\beta_0}=2\beta_0+O(k^2\beta_0^3)&&(k\equiv0\bmod4).
 \end{aligned}
 \]
-In particular $c(\alpha)\le\mu_6(\alpha)^2=\frac{256}{9}\beta^6(1+O(\beta^2))\to0$ as $D\to\frac12$. So the argument of \cite{ANRSY} does not give a neighbourhood of the disc that is uniform as $D\to\frac12$. For fixed $k\ge6$ with $k\equiv2\pmod4$ the multiplier $\mu_k(\alpha)$ is of order $\lambda^3$, while $\mu_2\equiv0$.
+In particular $c(\alpha)\le\mu_6(\alpha)^2=\frac{256}{9}\beta_0^6(1+O(\beta_0^2))\to0$ as $D\to\frac12$. So the argument of \cite{ANRSY} does not give a neighbourhood of the disc that is uniform as $D\to\frac12$. For fixed $k\ge6$ with $k\equiv2\pmod4$ the multiplier $\mu_k(\alpha)$ is of order $\lambda^3$, while $\mu_2\equiv0$.
 
-The multipliers $m_k(\lambda)$ of Lemma~\ref{lem:multipliers}, which describe the linearisation of $\Phi_\lambda$ at the disc, are $m_k=\cot\beta\cdot\mu_k(\alpha)$. So $m_k$ is of order $\lambda^2$ for fixed $k\ge6$ with $k\equiv2\pmod4$, and $m_k\ge\frac{\sqrt3}2-\frac13$ for $k\equiv0\pmod4$ and $\lambda\le\frac12$ (Lemma~\ref{lem:multipliers}(b)). A direct inversion of the linearisation of $\Phi_\lambda\equiv c$ at the disc therefore loses a factor $\lambda^{-2}$ on the modes $k\equiv2\pmod4$, unless the quadratic remainder carries a factor $\lambda^2$. The proof of Theorem~\ref{thm:local} avoids this inversion. On these modes it uses the linearisation of the functional $\cE_\lambda$ of Lemma~\ref{lem:functionals}(a), whose multiplier is $m_k/\lambda^2\ge16/\pi^2$, and it controls the remainder by the sign condition of Lemma~\ref{lem:sign}.
+The multipliers $m_k(\lambda)$ of Lemma~\ref{lem:multipliers}, which describe the linearisation of $\Phi_\lambda$ at the disc, are $m_k=\cot\beta_0\cdot\mu_k(\alpha)$. So $m_k$ is of order $\lambda^2$ for fixed $k\ge6$ with $k\equiv2\pmod4$, and $m_k\ge\frac{\sqrt3}2-\frac13$ for $k\equiv0\pmod4$ and $\lambda\le\frac12$ (Lemma~\ref{lem:multipliers}(b)). A direct inversion of the linearisation of $\Phi_\lambda\equiv c$ at the disc therefore loses a factor $\lambda^{-2}$ on the modes $k\equiv2\pmod4$, unless the quadratic remainder carries a factor $\lambda^2$. The proof of Theorem~\ref{thm:local} inverts the linearisation only after Proposition~\ref{prop:A} has shown that $\nrm f_{C^2}\le C_A\lambda^2\nrm f_{C^4}$, so that the remainder does carry this factor, and on the degenerate modes it inverts the multipliers only against smooth test functions (Proposition~\ref{prop:Cprime}).
 \end{remark}
 
-\subsection{A quantitative form of Lemma~\ref{lem:FFpsi}}
+\subsection{Earlier proofs and constants}\label{ss:routes}
 
-\begin{remark}\label{rem:defect}
-For $K\in\cK(r,R,\rc_-,\rc_+)$ and $F=\Phi_0(K)$, the function $F$ is $C^1$ and
-\[
-0\le F-F\circ\psi\le C_*\,(F')^2,\qquad C_*=\frac{R\,\rc_+L^2}{2c_1^2r^4},\quad L=\frac{R^2}{\rc_-r},\quad c_1=\frac{\sin2\gamma_0}{2\gamma_0}
-\]
-($c_1=1$ if $\gamma_0=0$). This is not used in the proof of Theorem~\ref{thm:main}. To prove it, fix $\theta$, and let $\gamma=\theta+\pi$, $\beta=\psi(\psi(\theta))$ and $\Delta=\psi(\theta)-\phi(\theta)-\frac\pi2$. Since $F(\theta)=\det(y(\theta),x(\gamma))$ and $F(\psi(\theta))=\det(y(\theta),x(\beta))$, and $Jy(\theta)=\rho(\theta+\frac\pi2)e(\gamma)$,
-\[
-F(\theta)-F(\psi(\theta))=\rho\bigl(\theta+\tfrac\pi2\bigr)\bigl(h(\gamma)-\ip{x(\beta)}{e(\gamma)}\bigr)\le R\,\frac{\rc_+}2(\gamma-\beta)^2
-\]
-by \eqref{eq:sinrep}, as $|\gamma-\beta|\le2\gamma_0<\pi$ by (K3). Next, $\phi(\gamma)=\phi(\theta)+\pi$ and $\phi(\beta)=\psi(\theta)+\frac\pi2$, so $\phi(\gamma)-\phi(\beta)=-\Delta$ and $|\gamma-\beta|\le L|\Delta|$ by (K2). Finally, $F=\det(x,y)$ with $y=x\circ\psi$ and $\det(x',y)=0$, so $F'=\det(x,y')=\rc(\psi)\psi'\ip{x}{e(\psi)}=-|x|\,|y'|\sin\Delta$. Here $|y'|=\rc(\psi)\psi'=|y|^2/h(\psi)\ge|y|\ge r$ by (K2), and $|\Delta|\le2\gamma_0$, so $|F'|\ge r^2|\sin\Delta|\ge c_1r^2|\Delta|$. Combining the three estimates gives the claim.
+\begin{remark}\label{rem:routes}
+(i) The second version of this paper proved Theorem~\ref{thm:local}(b) with the $C^9$ norm, for $D\in(\frac{23}{50},\frac12)$ and with a non-explicit $\gamma$. That proof used Lemma~\ref{lem:FFpsi} for the solution itself as a sign condition, bounds for the Fourier coefficients of $h_K-1$ that are quadratic in $\nrm{h_K-1}_{C^3}$, and an interpolation with the $C^9$ norm, which closes only for $C^M$ with $M\ge8$. Theorem~\ref{thm:local} supersedes it. With the constant $C_9=1.739\cdot10^8$ of Lemma~\ref{lem:normalise}, which holds for $\eta\le0.01$, its constant becomes explicit: $\gamma=2\cdot10^{-6}/C_9\ge1.15\cdot10^{-14}$. The minimum with $0.06$ in that version is then inactive, because its proof applies Lemma~\ref{lem:normalise} only with $\eta<\gamma$.
+
+(ii) The second version also outlined, without claiming it, a route to $C^5$ through the identity of Lemma~\ref{lem:identity}. That route bounds the remainder $N$ of the proof of Proposition~\ref{prop:Cprime} on all modes and divides by $\min_km_k$, which needs $d_1\lesssim\lambda^3$ besides $d_2\lesssim\lambda^2$ (see the remark after that proof), and then gains the extra power of $\lambda$ by an interpolation with the $C^5$ norm. Proposition~\ref{prop:Cprime} removes the condition on $d_1$, and Proposition~\ref{prop:A} gives $d_2\lesssim\lambda^2d_4$ directly, so no interpolation is needed.
+
+(iii) An independent reconstruction of the proof of Theorem~\ref{thm:local} obtained better constants, for instance $\Gamma=10^{-2}$ in (a) and $\gamma=10^{-4}$ in (b) and (c); these have not been checked by a second pass, and we do not use them.
 \end{remark}
 
 \subsection{Numerical evidence}\label{ss:numerics}
 The computations in this subsection are evidence only; no proof uses them. The script \texttt{code/test\_radon.py} (with \texttt{code/geom.py}; output in \texttt{code/test\_radon\_output.txt}) builds, by the construction of Example~\ref{ex:radon}, a Radon body $K$ with constant $1$ from the quarter arc with support function $h_1(s)=1+0.05\sin^4(2s)(1+0.7\cos2s)$, $s\in[0,\frac\pi2]$. Here $h_1-1$ vanishes to fourth order at $0$ and $\frac\pi2$ instead of near them, and $\min\rc_1\approx0.0817$. The proof in Example~\ref{ex:radon} applies except at the junctions $0$ and $\frac\pi2$ (mod~$\pi$). There the two expressions for $h_K$ are $1+1.36t^4+O(t^6)$ and $1-0.24t^4+O(t^6)$ near $0$, and $1+0.24t^4+O(t^6)$ and $1-1.36t^4+O(t^6)$ near $\frac\pi2$, with $t$ the distance to the junction; the two expressions for $1/\rho$ are the same functions shifted by $\frac\pi2$. So $h_K$ is of class $C^3$ but not $C^4$, which suffices for Lemmas~\ref{lem:expansion} and~\ref{lem:radon}. That $K$ is not an ellipse is seen from the values of $k$ below. The computation is in double precision: chord endpoints are found by Brent's method, $\Phi_\lambda$ is computed by $48$-point Gauss--Legendre quadrature, and curvatures by central differences. On a grid of $23$ angles, $\max|\Phi_0-1|=2.2\cdot10^{-16}$, $\max|\psi\circ\psi-\mathrm{id}-\pi|=2.2\cdot10^{-15}$ and $\max|c^4k(x)k(x^*)-1|=1.0\cdot10^{-10}$, in agreement with Lemma~\ref{lem:radon}. At $200$ sample points, $k$ ranges over $[0.157,10.49]$, and on the grid $\max|\Psi_2-\Psi_2\circ\psi|=1.11$, so the obstruction is far from zero. At each of five test angles the ratio $(\Phi_\lambda-\Phi_0)/\lambda^2$ approaches $\Psi_2$ as $\lambda\to0$, in agreement with Lemma~\ref{lem:expansion}. For example, at $\theta=0.3$ it equals $-0.26989$, $-0.27185$, $-0.27235$, $-0.27247$ for $\lambda=0.1,0.05,0.025,0.0125$, while $\Psi_2(0.3)=-0.27251$.
+
+The script \texttt{code/numerics\_c4.py} (with \texttt{code/nb.py}; output in \texttt{code/numerics\_c4\_output.txt}) checks the identity of Lemma~\ref{lem:identity} on the body with $h=1+0.012\cos4\theta+0.004\sin4\theta-0.006\cos6\theta+0.004\sin6\theta+0.003\cos8\theta$, which is far from a Radon body ($\operatorname{osc}\Phi_0=0.053$, $\max|e_1|=1.9$): on $2048$ points with spectral derivatives, $\max|q\,(q\circ\psi)(1+e_1)-F^4|=3.4\cdot10^{-10}$. Its other two computations are quoted in Remark~\ref{rem:m3}.
 
 \subsection{Open problems}
 Question~(Q) remains open: we do not know whether an origin-symmetric convex body $K$ with $K^D=\lambda K$ for a single $D\in(0,\frac12)$ must be an ellipse, without closeness to an ellipse. Near $D=\frac12$, Corollary~\ref{cor:compact} reduces rigidity in $C^{m,\alpha}$-bounded classes to a local statement near ellipses with a neighbourhood that is uniform in $D$. An earlier version of this paper therefore asked the following question.
@@ -909,25 +1085,25 @@ Question~(Q) remains open: we do not know whether an origin-symmetric convex bod
 Are there $m\ge2$, $\gamma>0$ and $\varepsilon>0$ such that every origin-symmetric convex body $K$ with $K^D=\lambda K$ for some $D\in(\frac12-\varepsilon,\frac12)$ and $\lambda>0$, and with $\nrm{h_{AK}-1}_{C^m}<\gamma$ for some $A\in\GL(2)$, is an ellipse?
 \end{problem}
 
-Theorem~\ref{thm:local}(b) answers Problem~\ref{prob:local} positively, with $m=9$ and $\varepsilon=\frac1{25}$; by Corollary~\ref{cor:uniform}, every $\varepsilon\in(0,\frac12)$ is admissible for $m=9$, with $\gamma$ depending on $\varepsilon$. The reduction to $C^{m,\alpha}$-bounded classes mentioned above is Corollary~\ref{cor:rigid}, and its proof contains the argument. By Remark~\ref{rem:multipliers}, the linearisation at the disc degenerates as $D\to\frac12$, so Problem~\ref{prob:local} does not follow from the method of \cite{ANRSY}; the proof of Theorem~\ref{thm:local} never inverts the degenerate multipliers.
-
-The value $m=9$ comes from the proof. The second derivative $\partial_s^2\cE_\lambda$ involves $\rc_f'=f'+f'''$ (Lemma~\ref{lem:chordseg}(d)), so Steps~A and~B of Section~\ref{ss:proofB} bound the Fourier coefficients by $\nrm f_{C^3}^2$, and the interpolation of Lemma~\ref{lem:interp} closes exactly when $2(1-\frac4M)\ge1$, that is, $M\ge8$. For $M=8$, Lemma~\ref{lem:interp} gives $\nrm f_{C^3}\le18\,a^{1/2}\Gamma^{1/2}$, so Step~C gives $a\le324\,C_F\,\Gamma\,a$, which forces $a=0$ because $324\cdot1416\cdot2\cdot10^{-6}<0.92$. Hence Theorem~\ref{thm:local} and Corollaries~\ref{cor:rigid} and~\ref{cor:uniform} remain true with $C^8$ in place of $C^9$ (with $C_8$ in place of $C_9$, and with $m=8$ in Corollary~\ref{cor:rigid}).
+Theorem~\ref{thm:local}(b) answers Problem~\ref{prob:local} positively, with $m=4$, $\gamma=3.8\cdot10^{-7}$ and $\varepsilon=\frac19$, and Theorem~\ref{thm:local}(c) with $\varepsilon=0.152$; by Corollary~\ref{cor:uniform}, every $\varepsilon\in(0,\frac12)$ is admissible for $m=4$, with $\gamma$ depending on $\varepsilon$. The reduction to $C^{m,\alpha}$-bounded classes mentioned above is Corollary~\ref{cor:rigid}, and its proof contains the argument. By Remark~\ref{rem:multipliers}, the linearisation at the disc degenerates as $D\to\frac12$, so Problem~\ref{prob:local} does not follow from the method of \cite{ANRSY}.
 
 \begin{problem}\label{prob:m2}
-Does Theorem~\ref{thm:local}(b) hold with the $C^2$ norm in place of the $C^9$ norm?
+Does Theorem~\ref{thm:local}(b), with some $\gamma>0$ and some range $D\in(\frac12-\varepsilon,\frac12)$, hold with the $C^2$ norm in place of the $C^4$ norm?
 \end{problem}
 
-Any $m<8$ would be of interest. A positive answer to Problem~\ref{prob:m2} would exclude non-elliptic solutions with $D\to\frac12$ that converge in $C^2$ modulo $\GL(2)$. Indeed, let $K_n$, $D_n\to\frac12$, $A_n$ and $K_0$ be as in Theorem~\ref{thm:main}. Then $K_0=TB$ with $T$ symmetric positive definite, and the first paragraph of the proof of Corollary~\ref{cor:rigid}, applied to $A_nK_n$ with $C^2$ in place of $C^9$, gives $\nrm{h_{T^{-1}A_nK_n}-1}_{C^2}\to0$. If the convergence in Theorem~\ref{thm:main} holds in $C^9$, the same argument and Theorem~\ref{thm:local}(b) show that $K_n$ is an ellipse for all large $n$.
+The same question for the $C^3$ norm is also open. A positive answer to Problem~\ref{prob:m2} would exclude non-elliptic solutions with $D\to\frac12$ that converge in $C^2$ modulo $\GL(2)$. Indeed, let $K_n$, $D_n\to\frac12$, $A_n$ and $K_0$ be as in Theorem~\ref{thm:main}. Then $K_0=TB$ with $T$ symmetric positive definite, and the first paragraph of the proof of Corollary~\ref{cor:rigid}, applied to $A_nK_n$ with $C^2$ in place of $C^4$, gives $\nrm{h_{T^{-1}A_nK_n}-1}_{C^2}\to0$. If the convergence in Theorem~\ref{thm:main} holds in $C^4$, the same argument and Theorem~\ref{thm:local}(b) show that $K_n$ is an ellipse for all large $n$.
 
-\begin{remark}[a possible route to $m=5$]\label{rem:m5}
-A different argument, which we only outline and do not claim, would give Theorem~\ref{thm:local}(b) with $C^5$ in place of $C^9$. It rests on an exact identity: if $K\in\cK(r,R,\rc_-,\rc_+)$ and $h=h_K\in C^3(\T)$, then $F=\Phi_0(K)$ is $C^2$, and $q=\rc h^3$ satisfies
+\begin{remark}[why the proof stops at $m=4$]\label{rem:m3}
+The $C^4$ norm enters the proof of Theorem~\ref{thm:local} only through (E3) and (E4) of Lemma~\ref{lem:E}. Already for the linearisation at the disc, neither estimate holds with $d_3$ in place of $d_4$ and a constant independent of $\lambda$. Indeed, let $h_{K_s}=1+s\cos k\theta$ with $k$ even. By Lemmas~\ref{lem:functionals} and~\ref{lem:multipliers}(c), $\frac{d}{ds}|_{s=0}\lambda^2\cE_\lambda(K_s)=\frac{d}{ds}|_{s=0}(\Phi_\lambda-\Phi_0)(K_s)=(m_k-1-i^k)\cos k\theta$. The second derivative of this function has sup norm $k^2|m_k-1-i^k|$, while $\nrm{\cos k\theta}_{C^3}=1+k+k^2+k^3$. If $k\beta_0\in[\pi-2\beta_0,\pi]$, then $m_k=1+O(\beta_0)$, so $|m_k-1-i^k|=1+O(\beta_0)$, and the ratio
 \[
-q\cdot(q\circ\psi)=\frac{F^4}{1+e_1},\qquad e_1=\frac{2hF'^2-hFF''-2h'FF'}{F^2\rc}.
+\frac{k^2|m_k-1-i^k|}{\lambda^2(1+k+k^2+k^3)}=\frac{1+O(\lambda)}{\pi\lambda}
 \]
-For a constant $F$ this is Lemma~\ref{lem:radon}(iv). To prove it, recall that $\varkappa[z]=\det(z',z'')/\det(z,z')^3$ is invariant under increasing reparametrisations of a $C^2$ curve $z$ with $\det(z,z')>0$. For $z=x$, (S2) gives $\det(x,x')=\rc h$ and $\det(x',x'')=\rc^2$, so $\varkappa[x]=1/q$. The curve $y=x\circ\psi$ parametrises the same boundary, and $y=(F/h)e'$ by (K3) and \eqref{eq:Fdet}; a direct computation gives $\det(y,y')=F^2/h^2$ and $\det(y',y'')=F^2\rc(1+e_1)/h^3$, hence $1/(q\circ\psi)=\varkappa[y]=q(1+e_1)/F^4$. For a solution close to the disc, $F=c-\lambda^2\cE_\lambda(K)$, so $F'$ and $F''$ carry a factor $\lambda^2$. With the identity, Lemma~\ref{lem:psi2}, Remark~\ref{rem:defect} and the stability of the equation $\rc h^3=\mathrm{const}$ off the Fourier modes $0,\pm2$, one obtains a bound $\nrm f_{C^2}\le C\lambda^2(\nrm f_{C^4}+\nrm f_{C^3}^2)$ without inverting any multiplier, for a normalisation slightly different from that of Lemma~\ref{lem:normalise}. Interpolation with the $C^5$ norm then gives $\nrm f_{C^2}\le C\gamma\lambda^3$, and at that scale the linearisation at the disc can be inverted, using $m_k\ge c\lambda^2$ for $|k|\ge4$ (Lemma~\ref{lem:multipliers}(b)). We have not checked all details of this route, and nothing in this paper depends on it.
+is unbounded as $\lambda\to0$. So the linearised form of (E3) with $d_3$ in place of $d_4$ needs a constant of order $1/\lambda$. For (E4), Lemma~\ref{lem:psi2} and Lemma~\ref{lem:multipliers}(c) give $\frac{d}{ds}|_{s=0}\Psi_2(K_s)=-\frac16\bigl(3+i^k(k^2-1)\bigr)\cos k\theta$, because $\Psi_2(B)=-\frac16$ and $(rh^3)(K_s)=1+s(4-k^2)\cos k\theta+O(s^2)$. So the oscillation of $\frac{d}{ds}|_{s=0}\lambda^2(\cE_\lambda-\Psi_2)(K_s)$ is $2|m_k-1-i^k+\frac{\lambda^2}6(3+i^k(k^2-1))|$, which equals $2(\frac{\pi^2}6-1)+O(\lambda)$ for the same $k$, as $\lambda k=\pi+O(\lambda)$; divided by $\lambda^4\nrm{\cos k\theta}_{C^3}$ it gives $(2(\frac{\pi^2}6-1)+O(\lambda))/(\pi^3\lambda)$, so the linearised form of (E4) with $d_3$ in place of $d_4$ needs a constant of order $1/\lambda$ as well. Numerically, the supremum over $k$ of the ratio for (E3) is $1.53$, $3.10$, $6.28$, $12.6$ and $25.4$ for $\lambda=0.2$, $0.1$, $0.05$, $0.025$ and $0.0125$, close to $0.317/\lambda$ and attained near $k\approx\pi/\lambda$, and for (E4) it is $0.228$, $0.466$, $0.943$, $1.90$ and $3.80$, close to $0.047/\lambda$, while the same ratios with $\nrm{\cos k\theta}_{C^4}$ in the denominator stay between $0.13$ and $0.17$, respectively $0.013$ and $0.016$; a nonlinear evaluation at $\lambda=0.05$, $k=18$, $s=10^{-6}$ agrees with the linear prediction for (E3) up to a relative error of about $10^{-3}$ (\texttt{code/numerics\_c4.py}, part N3).
+
+The rest of this remark is heuristic and not proved. Integrating by parts along the chords should give the $C^3$ forms of (E3) and (E4) with an extra factor $\lambda^{-1}$, which by the computation above cannot be avoided. The argument of Proposition~\ref{prop:A} would then give $d_2\lesssim\lambda d_3$, so that a bound $d_3\le\gamma$ would give only $d_2\lesssim\gamma\lambda$. Proposition~\ref{prop:Cprime} needs $d_2\lesssim\lambda^2$, and this power of $\lambda$ cannot be lowered in the scheme: for a fixed $f$, the low-mode part of the remainder, divided by the multipliers, grows like $\lambda^{-2}$ (\texttt{code/numerics\_c4.py}, part N2; its test function has $d_2=0.15$, outside \eqref{eq:SA}, so this tests only the scaling in $\lambda$). So for $m=3$ the scheme fails by exactly one factor $1/\lambda$, carried by the frequencies $|k|\approx1/\lambda$. A two-scale form of Propositions~\ref{prop:A} and~\ref{prop:Cprime}, in which the loss $\lambda^{-1}$ occurs only at frequencies $|k|\gtrsim1/\lambda$, might close this gap; we could not prove it. For $m=2$ no derivative of $\Phi_0(K)=c-\lambda^2\cE_\lambda(K)$ is controlled, so Lemma~\ref{lem:identity} cannot be used, and a perturbation at frequencies $|k|\approx1/\lambda$ with amplitude of order $\gamma\lambda^2$ has $d_2$ of order $\gamma$ and forces, through the quadratic remainder, a response at low frequencies of order $\gamma^2$ instead of $\lambda^2$. So a perturbative argument around the disc that is uniform in $\lambda$ seems to need a new idea for $m=2$.
 \end{remark}
 
-By Proposition~\ref{prop:limit} and Blaschke's selection theorem, normalised origin-symmetric solutions with $D\to\frac12$ always have Radon bodies as Hausdorff limit points, but our arguments do not show that these limits have $C^2$ support functions, and many Radon bodies do not have them. Examples of the latter are the affine images of the regular $(4n+2)$-gons, such as the affine-regular hexagon, and the unit circles of the mixed $\ell_p$-$\ell_q$ norms, which consist of $\ell_p$-arcs in the quadrants $\{\xi_1\xi_2\ge0\}$ and $\ell_q$-arcs in the quadrants $\{\xi_1\xi_2\le0\}$, with $1<p<\infty$, $p\ne2$ and $\frac1p+\frac1q=1$ \cite{MS06}. The latter curves are $C^1$ and strictly convex, but at the points where the arcs meet the curvature tends to $0$ on one side and to $\infty$ on the other, so their support functions are not of class $C^2$. Our results say nothing about solutions that converge to such bodies, about solutions whose normalised support functions are not precompact in $C^2$, or about non-elliptic solutions that converge to an ellipse in $C^2$ but not in $C^9$; the last possibility would be excluded by a positive answer to Problem~\ref{prob:m2}. In summary, the symmetric case of the homothety conjecture for a single density, local rigidity near ellipses in $C^m$ with $m<8$ (in particular $m=2$), and solutions with non-smooth Radon limits, such as the affine-regular hexagon, remain open.
+By Proposition~\ref{prop:limit} and Blaschke's selection theorem, normalised origin-symmetric solutions with $D\to\frac12$ always have Radon bodies as Hausdorff limit points, but our arguments do not show that these limits have $C^2$ support functions, and many Radon bodies do not have them. Examples of the latter are the affine images of the regular $(4n+2)$-gons, such as the affine-regular hexagon, and the unit circles of the mixed $\ell_p$-$\ell_q$ norms, which consist of $\ell_p$-arcs in the quadrants $\{\xi_1\xi_2\ge0\}$ and $\ell_q$-arcs in the quadrants $\{\xi_1\xi_2\le0\}$, with $1<p<\infty$, $p\ne2$ and $\frac1p+\frac1q=1$ \cite{MS06}. The latter curves are $C^1$ and strictly convex, but at the points where the arcs meet the curvature tends to $0$ on one side and to $\infty$ on the other, so their support functions are not of class $C^2$. Our results say nothing about solutions that converge to such bodies, about solutions whose normalised support functions are not precompact in $C^2$, or about non-elliptic solutions that converge to an ellipse in $C^2$ but not in $C^4$; the last possibility would be excluded by a positive answer to Problem~\ref{prob:m2}. In summary, the symmetric case of the homothety conjecture for a single density, local rigidity near ellipses in $C^m$ with $m<4$ (in particular $m=2$ and $m=3$), and solutions with non-smooth Radon limits, such as the affine-regular hexagon, remain open.
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.

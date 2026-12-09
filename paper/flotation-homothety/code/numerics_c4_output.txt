@@ -1,0 +1,17 @@
+N1 Lemma I on h = 1 + .012cos4t+.004sin4t-.006cos6t+.004sin6t+.003cos8t (min r = 0.413; not Radon: osc F = 5.288e-02):
+   max|q q(psi)(1+e1) - F^4| = 3.38e-10 ;  max|q(psi)(g^2+2g'^2-gg'') - g^6| = 2.69e-10 ;  max|e1| = 1.899e+00
+N2 Prop C' scaling, v = A(cos6t + .2cos8t + .5cos10t + .3sin14t), A=1e-3: d1=1.742e-02 d2=1.526e-01 ||v||_L2=8.307e-04
+   lam     |S_low|   R(lam)=||M^-1 P_low N||/||v||   R*lam^2    R*lam^3   bound K_l d2/lam^2   old (d2+d1/lam)/lam^2
+   0.300      4      3.5713e-03                    3.2141e-04  9.6424e-05   2.919e+01            2.340e+00
+   0.200      6      1.1086e-02                    4.4345e-04  8.8689e-05   6.568e+01            5.991e+00
+   0.100     14      5.2304e-02                    5.2304e-04  5.2304e-05   2.627e+02            3.267e+01
+   0.050     30      2.1808e-01                    5.4521e-04  2.7260e-05   1.051e+03            2.004e+02
+   0.025     60      8.8147e-01                    5.5092e-04  1.3773e-05   4.204e+03            1.359e+03
+N3 C^3 failure of the expansion estimates (exact linear multipliers at the disc, v = A cos kt):
+   lam     sup_k ||R''||/(lam^2 d3)  [argmax k]   sup_k ||R''||/(lam^2 d4)   sup_k oscE/(lam^4 d3) [argmax k]   sup_k oscE/(lam^4 d4)
+   0.2000       1.531  [k=  16]               0.139                     0.228  [k=  26]               0.013
+   0.1000       3.103  [k=  32]               0.147                     0.466  [k=  50]               0.014
+   0.0500       6.275  [k=  64]               0.153                     0.943  [k=  98]               0.015
+   0.0250      12.634  [k= 128]               0.157                     1.895  [k= 196]               0.016
+   0.0125      25.366  [k= 252]               0.161                     3.800  [k= 392]               0.016
+   nonlinear check lam=0.05 k=18 A=1e-06: ||R''|| = 4.156079e-05 vs linear prediction 4.151307e-05

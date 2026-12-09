@@ -736,3 +736,293 @@ correct as stated.
 
 (History) Version 2: awaiting two independent paper audits (finished 23:28 UTC). Both audits returned PASS WITH FIXES, with
 one required fix, the same in both.
+
+# Version 3
+
+**Version 3: draft (awaiting two paper audits)**
+
+Written on 2026-12-09, finished 04:20 UTC by the system clock. The writer performed no git write operations. Only the
+read-only `status`, `log` and `show` were used; `git show` extracted the version-2 `main.tex` into /tmp to read its label
+numbers. Everything above this heading is unchanged: the version-1 and version-2 record, 738 lines, md5
+e9171417fc19849b9cfb20e34f1e1152 before this part was appended.
+
+## Version 3: files and build
+- **`main.tex` md5 460cec3527d33559dbd5f120512d4703 (1166 lines); `main.pdf` md5 066a07cd064b806c1e226700d8c02c0e;
+  27 pp.**
+- Version 2 (FINAL, revision 1), which this draft replaces in place: `main.tex` 1b12e5b8b302a2c87c28ec92af044cb5,
+  `main.pdf` b735ff4080ed49bac4fbb146d51a9540, 22 pp., commit 914bc551.
+- Unchanged from version 2:
+  - the title and the running head;
+  - the author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor={Curated by Paata Ivanisvili}`;
+  - the mandated acknowledgment line (l. 1109);
+  - the bibliography: sixteen inline items, none new, so no bibtex run.
+- Build (pdfTeX 1.40.25, TeX Live 2023):
+  - four passes of `timeout 600 nice -n 10 pdflatex -interaction=nonstopmode main.tex` in a fresh /tmp directory, with
+    `SOURCE_DATE_EPOCH=1796789400` (2026-12-09 04:10:00 UTC, the PDF's CreationDate) and `FORCE_SOURCE_DATE=1`;
+  - only `main.pdf` was copied back.
+  - All four passes exit 0. The log has no errors or warnings, no undefined references or citations, no over- or
+    underfull boxes (so none above 5pt) and no rerun request.
+  - A second build in another fresh directory with the same epoch gives the same md5.
+  - `pdfinfo`: Title as in version 2, Author "Curated by Paata Ivanisvili"; Subject, Keywords, Creator and Producer are
+    empty.
+  - Intermediate builds had five overfull boxes (9–54pt): three in displays of §§5.5–5.6 and two in sentences that end
+    with a script name. Splitting the displays and rephrasing the sentences removed them.
+- Name search: a case-insensitive search of `main.tex`, the text of `main.pdf` (extracted with pdftotext), every file in
+  `code/` and this part, for names of companies, labs, products or software agents and for e-mail addresses.
+  - In the paper it finds only the mandated acknowledgment line; the other hits are "llm" inside `\smallmatrix`
+    (l. 467, 971).
+  - Nothing is found in `code/`. In this part the only hits are the words "software agents" and "llm" in this
+    description. This part does not quote the acknowledgment line.
+- `code/`: see "Version 3: code" below.
+
+## Version 3: sources
+All in `targets/flotation-homothety/`, except `targets/ROLES.md` (md5 29591905c29f7e8ce274ec770f358e29):
+- `AUDIT.md` (md5 00344c11573822f04452c3ecbbac37eb): the parts "Third pass" and "Coordinator's verdict, third pass"
+  (19:17 PT). They were followed for what is verified, hostile-only and blind-only, and for the scope.
+- `constructor_C.md` (md5 c3362979bd3b9b75232202b28a1bbf2f): the statements, the proofs of §§2–8, the constants and the
+  m = 3, m = 2 analysis of §9. The paper uses its constants.
+- `audit_hostile_C.md` (md5 db8343e491428dab03ae8b9dcbdd2934): VALID WITH FIXES, with thirteen minor fixes. All are
+  applied; see "Version 3: hostile-audit fixes" below.
+- `blind_reconstruction_C.md` (md5 20108239c8af29feef8e3914ccd2f7cc): proves all the statements, with better constants.
+  It is used only in Remark 6.2(iii) and in the wording of §1.7. None of its constants is used.
+- `code_C/` (`constants_C.py` md5 8546af508b1a0a957b1fbe1f6fb9bab9) and, from the hostile audit,
+  `code_hostile_C/hostile_chain.py` (8bb71f629569a31379acb3314dc2ceeb) and `hostile_normalise.py`
+  (82f7a20f3eaa79c2e23cdd4837b32807).
+
+## Version 3: statements and their verification
+Legend:
+- **both**: in the coordinator's third-pass VERIFIED list (hostile audit C and blind reconstruction C);
+- **hostile-only** / **blind-only**: checked by that verifier alone;
+- **new in the paper**: not checked in this form by any pass.
+
+For lemmas, the column lists what each third-pass verifier did with that step. P1 and P2 are the first and second passes.
+
+| Paper item | Statement | Source | Verification |
+|---|---|---|---|
+| Theorem 1.1, Corollaries 1.2–1.4, §§2–4, §5.1 | unchanged from version 1 | constructor A | P1 (both), version-1 paper audits |
+| Theorem 1.5(a) | (N), f ∈ C⁴, ‖f‖_{C⁴} ≤ 1.37·10⁻⁴, D ∈ (0, ½), λ ∈ (0, 2/5] ⟹ K = B | constructor C Theorem C4(a) | **both** |
+| Theorem 1.5(b) | D ∈ (7/18, ½), ‖h_{AK} − 1‖_{C⁴} < 3.8·10⁻⁷ ⟹ ellipse centred at 0 | Theorem C4(b) | **both**; the paper's proof uses C₄ = 357.6, which is hostile-only (Lemma 5.13 below) |
+| Theorem 1.5(c) | λ ≤ ½: 7.0·10⁻⁵ in (a); D ∈ (0.348, ½) and 1.95·10⁻⁷ in (b) | the variant λ ≤ ½, with fix m1 (C_A ≤ 310.1, c₀′ = 0.02173) | **both** |
+| sentence after Theorem 1.5 | the theorem holds verbatim with C^m, m ≥ 4 | Theorem C5, first closing (monotonicity of the norms) | **both** (Theorem C5 is VERIFIED); the second closing of C5 is not in the paper |
+| Corollary 1.6 | C⁴ form: rigidity in the C^{4,α}-bounded classes for D ∈ (½ − ε, ½) | (C1) of P2 with Theorem 1.5(b) | **new in the paper**; the C⁹ form was checked by hostile B only (P2) |
+| Corollary 1.7 | C⁴ form: γ(D₀) for all D ∈ [D₀, ½) | "the C⁴ statement on (D₁, ½)" | **hostile-only**; the C⁹ form was checked by both in P2 |
+| Lemma 5.1, rules (5.2) | elementary chord bounds; derivative rules | constructor C §3 | hostile C; blind C uses equivalent bounds (§§3.1, 4.1, 4.4) |
+| Lemma 5.2 | Φ_λ − Φ₀ = λ²𝓔_λ, 𝓔_λ π-periodic | version-2 Lemma 5.3(a) | hostile B (P2), hostile C; cited, not reproved, by blind C |
+| Lemma 5.3 | first variation under (SA), with the C² argument | constructor C Lemma L, fix m6 | hostile C; blind C Lemma L [proved] |
+| Lemma 5.4 | m_k = cot β₀·μ_k, lower bounds, linearisation 𝓛_λ | version-2 Lemma 5.4; constructor C §7 | hostile B (P2), hostile C; blind C Lemma M [proved] |
+| Lemma 5.5 | q·(q∘ψ) = F⁴/(1 + e₁) for h ∈ C³ | constructor C Lemma I | hostile C; blind C Lemma I [proved]; `code/identity_symbolic.py` |
+| Lemma 5.6 | 0 ≤ F − F∘ψ ≤ C_*F′², C_* ≤ 0.6069 | constructor C Lemma D (version-2 Remark 6.2) | hostile C; blind C Lemma D [proved] (C_* ≤ 0.6067) |
+| Lemma 5.7 | stability, C_S ≤ 7.8273, hypothesis d₀ ≤ η₀ | constructor C Lemma S, fix m5 | hostile C; blind C Lemma S [proved] |
+| Lemma 5.8 | bounds for Ξ, computer-assisted | constructor C Lemma X, fix m7 | hostile C (own interval code); blind C has its own analytic bounds (§4.4) |
+| Lemma 5.9 | (E2)–(E4) | constructor C Lemma E, fixes m9, m10 | hostile C; blind C has its own bounds (§§4.4–4.5) |
+| Proposition 5.10 | d₂ ≤ C_Aλ²d₄, C_A ≤ 189.3 (λ₀ = 2/5), ≤ 310.1 (λ₀ = ½) | constructor C Proposition A, fix m1 | **both** (blind: C_A = 15.36, 22.21) |
+| Lemma 5.11 | endpoint geometry | constructor C Lemma R′ | hostile C; blind C has its own (§3.5) |
+| Proposition 5.12 | d₂ ≤ c₀′λ² ⟹ f = 0, c₀′ = 0.026 or 0.02173 | constructor C Proposition C′ | **both**, new (blind: c₀′ = 0.63, 0.42) |
+| Lemma 5.13 | normalisation for η ≤ 0.01; C₄ = 357.6, C₉ = 1.739·10⁸ | constructor C §8.3, fix m12 | **hostile-only** (blind: C₄ ≤ 117.2 for η ≤ 10⁻², by a different argument; 357.6 on η ≤ 0.06 not reached) |
+| Table 1 | all constants of §§5.2–5.8 | constructor C ledger; `code/chain_interval.py` | hostile C (independent chain); the rounding is the writer's, checked by the script |
+| §5.10 | description of the interval computations | constructor C §10, hostile C §3 | writer's text |
+| Remark 6.1 | multipliers as D → ½ | versions 1–2 | P1/P2; one paragraph adapted to version 3 |
+| Remark 6.2(i) | explicit γ = 2·10⁻⁶/C₉ ≥ 1.15·10⁻¹⁴ for the version-2 C⁹ theorem | constructor C §8.3, fix m12 | **hostile-only** |
+| Remark 6.2(ii) | the version-2 outline of a route to C⁵ | version-2 Remark 6.5 | outline, not claimed |
+| Remark 6.2(iii) | the blind's better constants (Γ = 10⁻², γ = 10⁻⁴) | blind C §0 | **blind-only**; the text says "not checked by a second pass, and we do not use them" |
+| Problem 6.3 | as in version 1; now answered with m = 4, ε = 1/9 (ε = 0.152 by (c), every ε by Corollary 1.7) | — | follows from the rows above |
+| Problem 6.4 | C² in place of C⁴ (C³ also open) | verdict | open |
+| Remark 6.5, first paragraph | linearised at the disc, (E3) and (E4) with d₃ need a constant ≍ 1/λ | constructor C §9.2; `code/numerics_c4.py` N3 | **new in the paper**: the writer's derivation, with explicit asymptotics; N3 agrees numerically |
+| Remark 6.5, rest | why m = 3 fails by 1/λ; m = 2 | constructor C §§9.2–9.3 | heuristic, labelled "heuristic and not proved" |
+| §1.7 | verification paragraph | the three verdicts | **new in the paper** (writer's text) |
+
+## Version 3: what changed and where
+- Preamble: the macro `\cG` was removed, and `\Slow`, `\Shigh` were added.
+- Abstract:
+  - local rigidity in C⁴ with D ∈ (7/18, ½) and 3.8·10⁻⁷;
+  - rigidity in every C^{4,α}-bounded class;
+  - the mechanism of the second proof;
+  - "Two families of constants are certified by interval arithmetic";
+  - the open problems: "local rigidity in C^m with m < 4".
+- §1.3:
+  - Theorem 1.5 is replaced by (a)–(c), and the paragraph after it is new.
+  - Corollaries 1.6 and 1.7 now use C⁴. The paragraph after them uses m = 4 and D ≤ 7/18.
+- §1.4: the paragraph on the proof of Theorem 1.5 is rewritten (the expansion step and the linear step).
+- §1.5: the credit sentences after "An earlier version …" are rewritten.
+  - Lemma 5.5: the classical polar formula and the version-2 remark (fix m8).
+  - Lemma 5.6: from the earlier remarks.
+  - Lemma 5.13: standard, with the explicit constant computed here.
+  - The multipliers times cot β₀.
+  - "Propositions 5.10 and 5.12, Theorem 1.5 and Corollaries 1.6–1.7 are new as far as we can tell."
+- §1.6 (Scope):
+  - local rigidity is proved in C⁴, and C² or C³ is open (Problem 6.4, Remark 6.5);
+  - "in C² but not in C⁴";
+  - the interval computations of §5.10 are part of the proof, while the numerics are evidence only.
+- §1.7 (Verification) is new. The former §1.7 (Organisation) is now §1.8 and mentions §5.10.
+- §5.1: one reference changed, to Lemma 5.6 in place of the version-2 Remark 6.2. The text is otherwise unchanged.
+- §§5.2–5.10 are new and replace the version-2 §§5.2–5.9:
+  - §5.2: the set-up with (SA) (η₀ = 0.01, λ₀ ∈ {2/5, ½}), Lemma 5.1, the derivative rules (5.2) and Table 1;
+  - §5.3: Lemmas 5.2–5.4;
+  - §5.4: Lemmas 5.5–5.7;
+  - §5.5: Lemmas 5.8–5.9 and Proposition 5.10;
+  - §5.6: Lemma 5.11 and Proposition 5.12;
+  - §5.7: Lemma 5.13;
+  - §5.8: the proofs of Theorem 1.5(a)–(c);
+  - §5.9: the proofs of Corollaries 1.6–1.7;
+  - §5.10: the computer-assisted steps.
+- §6:
+  - The last sentence of §6.1 now refers to Lemmas 5.5 and 5.6.
+  - The last paragraph of Remark 6.1 is adapted.
+  - §6.3 is new and holds Remark 6.2 on earlier proofs and constants. The version-2 Remark 6.2 (the quadratic defect) is now
+    Lemma 5.6.
+  - §6.4 gains one paragraph (`code/numerics_c4.py`, N1).
+  - §6.5:
+    - the paragraph after Problem 6.3 now uses m = 4 and ε = 1/9 (and 0.152);
+    - Problem 6.4 uses C⁴, with a sentence on C³;
+    - Remark 6.5 is new; the version-2 Remark 6.5 is now Remark 6.2(ii);
+    - the last paragraph says "C² but not in C⁴" and "m < 4 (in particular m = 2 and m = 3)".
+- Not kept, because version 3 supersedes them:
+  - the version-2 Lemmas 5.1, 5.2, 5.5 and 5.7 and the version-2 Table 1;
+  - the version-2 statement in C⁹, which is recorded in Remark 6.2(i);
+  - the revision-1 sentence on C⁸, whose content ("closes only for C^M with M ≥ 8") is in Remark 6.2(i).
+
+## Version 3: numbering map
+| Version 2 | Version 3 |
+|---|---|
+| Theorem 1.1, Corollaries 1.2–1.4; §§2–4; §5.1; Remark 6.1; Problems 6.3, 6.4 | same numbers |
+| Theorem 1.5, Corollaries 1.6, 1.7 (C⁹) | Theorem 1.5, Corollaries 1.6, 1.7 (C⁴); the C⁹ statement is in Remark 6.2(i) |
+| Lemma 5.1 (segment), Lemma 5.2 (chord endpoints), Table 1 | Lemma 5.1, (5.2), Lemma 5.8, a new Table 1 |
+| Lemma 5.3 (functionals) | Lemma 5.2 (its part (a)); the rest is superseded by Lemma 5.9 |
+| Lemma 5.4 (multipliers) | Lemma 5.4, with the linearisation as part (c) |
+| Lemma 5.5 (sign condition), Lemma 5.7 (interpolation) | removed (Remark 6.2(i)) |
+| Lemma 5.6 (normalisation, η ≤ 0.06, C_M not computed) | Lemma 5.13 (η ≤ 0.01, C₄ and C₉ computed) |
+| Remark 6.2 (quadratic defect) | Lemma 5.6 |
+| Remark 6.5 (route to C⁵) | Remark 6.2(ii); its identity is Lemma 5.5 |
+| — | Lemmas 5.3, 5.5–5.11, Propositions 5.10, 5.12, Remark 6.2 (new), Remark 6.5 (new), §1.7, §5.10 |
+
+| constructor_C.md | paper |
+|---|---|
+| §3 (setting, elementary bounds) | §5.2: (SA), Lemma 5.1, (5.2) |
+| Lemma I | Lemma 5.5 |
+| Lemma D, Lemma S | Lemmas 5.6, 5.7 |
+| Lemma X, Lemma E | Lemmas 5.8, 5.9 |
+| Proposition A | Proposition 5.10 |
+| Lemma L, the multipliers (§7), Lemma R′ | Lemmas 5.3, 5.4, 5.11 |
+| Proposition C′ | Proposition 5.12 |
+| Proposition C (blind route) | not stated; mentioned in Remark 6.2(ii) and after Proposition 5.12 |
+| Theorem C4, the variant λ ≤ ½ | Theorem 1.5(a)–(c) |
+| Theorem C5 | the sentence after Theorem 1.5 (first closing only) |
+| §8.3 (C₄, C₅, C₉; γ for m = 9) | Lemma 5.13 (C₄, C₉), Remark 6.2(i); C₅ only in `code/` |
+| the C⁴ statement on (D₁, ½) | Corollary 1.7 |
+| §9.2, §9.3 | Remark 6.5 |
+
+Notation changed from constructor C:
+- v → f;
+- c₉, c₁₀, c₁₁ → ξ₁, ξ₂, ξ₃, and Ξ₀ → ξ₀;
+- the expansion constants C₂, C₃, C₄ → C_E2, C_E3, C_E4 (fix m9), so that C₄ is only the normalisation constant;
+- C_A′ → C_A;
+- K_low, K_high → Θ_low, Θ_high;
+- C_a, C_aw → C_α, C_αω.
+
+## Version 3: hostile-audit fixes (`audit_hostile_C.md` §2), all applied
+- **m1** (variant constants): C_A ≤ 310.1 and c₀′ = 0.02173 in Proposition 5.10, Proposition 5.12, Table 1 and the proof
+  of Theorem 1.5(c). The script checks 310.1·7.0·10⁻⁵ < 0.02173.
+- **m2** (C₅ at s = 2.742): C₅ is not quoted in the paper. Both scripts print C₅ ≤ 1393.89 at s = 2.742.
+- **m3** (γ₅′ from rounded numbers): γ₅′ is not in the paper; Theorem C5 is stated only through monotonicity. The γ₅ line of
+  `code/constants_c4.py` is relabelled ("γ₅ = γ₄ by monotonicity; weaker routes: …").
+- **m4** (Proposition C needs d₂ ≤ η₀): Proposition C is not stated. Every statement of §5.6 assumes (SA), which contains
+  d₂ ≤ η₀.
+- **m5** (Lemma S hypothesis): Lemma 5.7 assumes d₀ ≤ η₀, and Step 4 of Proposition 5.10 says "note d₀ ≤ η₀".
+- **m6** (Lemma L at C²): the proof of Lemma 5.3 shows, by the implicit function theorem under (SA) alone, that β₊ᵗ and b_t
+  are C¹ in (θ, u, t) and that ∂_t b_t = f(β)/sin(β − θ).
+- **m7** (interval gaps):
+  - the α-range is widened outward by 10⁻¹² (proof of Lemma 5.8 and `code/constants_c4.py`);
+  - the whole chain is evaluated in intervals by `code/chain_interval.py`, which is adapted from `hostile_chain.py`.
+- **m8** (credit for Lemma I): §1.5 credits the classical polar formula and the version-2 remark, and calls the complete
+  proof new.
+- **m9** (notation): C_E2, C_E3, C_E4 for the expansion constants; C₄ is the normalisation constant only; ξ₁, ξ₂, ξ₃ for
+  c₉, c₁₀, c₁₁. The version-2 Table, whose c₉ and C_A clashed, is gone.
+- **m10** ((E3) is conservative): the proof of Lemma 5.9 integrates exactly, notes that the bracket is below 1.676 for
+  λ₀ = 2/5, and keeps the larger C_E3 with which the chain was checked.
+- **m11** (N2 outside (SA)): Remark 6.5 says that the N2 test function has d₂ = 0.15, outside (SA), so it tests only the
+  scaling in λ.
+- **m12** (C₉ for η ≤ 0.01): Lemma 5.13 is stated for η ≤ 0.01. Remark 6.2(i) says the minimum with 0.06 is inactive.
+- **m13** (λ-bound line): `code/constants_c4.py` also prints the bound with (1 + Γ)/(1 − Γ) (0.3493, 0.4777), as in the
+  proof of Theorem 1.5(b). `chain_interval.py` checks the same values.
+- Out of scope in the audit: the acknowledgment line names products. It is kept exactly as the task and `targets/ROLES.md`
+  require.
+
+## Version 3: code (`code/`)
+- New files: `README.md` (md5 7637550fb8a043c27f8fbcd56116bf1a; commands, the file → output → statement map, provenance,
+  notation).
+
+  | File | md5 | Output | md5 |
+  |---|---|---|---|
+  | `constants_c4.py` | c12a305079b26958e8d572c14d336cf9 | `constants_c4_output.txt` | ee3235e7ec8025ddddfba7574d7b8c23 |
+  | | | `constants_c4_lam05_output.txt` | 29668bf94817a768870d439609310dc3 |
+  | `chain_interval.py` | 8220895b2648478d67b2e5d087c542ab | `chain_interval_output.txt` | b55057a220fc6f6fdcedc79201a8113b |
+  | `identity_symbolic.py` | a9f386b2a72de378bbf012578dbee070 | `identity_symbolic_output.txt` | 67c7914b63d3bfe6536d703b278601f3 |
+  | `xi_fd_check.py` | dd5b79124010c6b8cba04d371618960f | `xi_fd_check_output.txt` | eb65f78f05f92815324e9b88dccf0312 |
+  | `xi_sampling_check.py` | 59d6edaaff82afe6fd4553aa6ef6d482 | `xi_sampling_check_output.txt` | d1f91d51c00390fb3c90e95b3050ef86 |
+  | `numerics_c4.py` | 5ddbab9bc8f93e76dbdbfa0812aeca2a | `numerics_c4_output.txt` | c94e927841406ab43d1ee513a335a81a |
+  | `nb.py` | e43b6584b6c5cb3645de441522a7b8aa | (imported) | |
+
+- Unchanged: `constants_local.py`, `constants_local_output.txt` (version 2, not used by version 3), `geom.py`,
+  `test_radon.py`, `test_radon_output.txt` (§6.4).
+- Rerun on 2026-12-09 from a copy in /tmp: every script reproduces its recorded output byte for byte, including the three
+  unchanged ones. Each takes at most about 3 s. `chain_interval.py` ends with "all checks passed".
+- Library versions: Python 3.12.3, mpmath 1.3.0, sympy 1.14.0, numpy 2.5.5, scipy 1.18.1.
+- Key computed values:
+  - C₄ ≤ 357.5727 (s = 2.65), C₉ ≤ 1.738959·10⁸ (s = 2.80), γ ≥ 1.150086·10⁻¹⁴, C₅ ≤ 1393.8879 (s = 2.742);
+  - C_A ≤ 189.2138 and 310.0226;
+  - contraction factors 0.49869 and 0.49640;
+  - the λ-bounds 0.34926 and 0.47766.
+- The new files are not git-ignored; `git status` lists them as untracked.
+
+## Version 3: items flagged for the paper audits
+1. **Hostile-only labels.**
+   - C₄ = 357.6 and C₉ (Lemma 5.13) are labelled hostile-only in §1.7, as in the verdict. On the paper's range η ≤ 0.01,
+     the blind's bound C₄ ≤ 117.2 implies 357.6, but by a different argument. §1.7 says exactly this; an auditor may
+     prefer "both" for C₄.
+   - Corollary 1.7 in C⁴ is hostile-only.
+   - Corollary 1.6 in C⁴ is not in the verdict at all. Its proof is the C⁹ proof with m = 4, ε = min{ε₁, 1/9} and
+     Theorem 1.5(b). §1.7 says it was not checked by a separate pass.
+2. **Range of Lemma 5.13.** Version 2 stated the normalisation for η ≤ 0.06, with C_M not computed. Version 3 states it for
+   η ≤ 0.01, the range on which C₄ and C₉ are certified (fix m12). Step 2 now uses e^{0.06} < 1.5. Nothing in the paper
+   needs η > 0.01.
+3. **C₉ is quoted as 1.739·10⁸, not 1.74·10⁸.** 2·10⁻⁶/1.74·10⁸ = 1.1494·10⁻¹⁴ falls below the audit's
+   1.15·10⁻¹⁴. The enclosure 1.738959·10⁸ supports both 1.739·10⁸ and γ ≥ 1.150086·10⁻¹⁴.
+4. **Remark 6.5.**
+   - The linearised statements for (E3) and (E4) are the writer's derivation from Lemmas 3.2, 5.2 and 5.4(c), with the
+     asymptotics (1 + O(λ))/(πλ) and (2(π²/6 − 1) + O(λ))/(π³λ) at the even k with kβ₀ ∈ [π − 2β₀, π].
+   - The Ψ₂ linearisation −(3 + i^k(k² − 1))/6 agrees with the formula in N3 and with the cases k = 0 and k = 2.
+   - Everything after "The rest of this remark is heuristic and not proved" is heuristic, from constructor C §§9.2–9.3.
+5. **Theorem C5** is included only as the sentence "holds verbatim with the C^m norm for every m ≥ 4" (γ₅ = γ₄). The
+   constructor's second closing is not included, and neither are Proposition C, Γ₅, γ₅′ and C₅ (fixes m2–m4 are
+   therefore applied only in `code/`).
+6. **Scripts as certificates.**
+   - `chain_interval.py` is adapted from the hostile audit's own code (`hostile_chain.py`, `hostile_normalise.py`), so the
+     certificate for Table 1 and for C₄, C₉ is now the hostile's implementation, with the paper's quoted values. A paper
+     auditor should check it independently.
+   - The ξ-suprema come from the constructor's script, with the m7 widening.
+7. **The verification paragraph (§1.7)** describes the process inside the paper: three passes, hostile and blind, the
+   hostile-only items, and the auditors of versions 1–2. The wording is the writer's. It names no product or company, but
+   it may be more detail than the paper needs.
+8. **Novelty.** "New as far as we can tell" (§1.5) follows the verdict, which re-checked openness on 2026-12-09. The 2026
+   survey of Alfonseca, Ryabogin, Stancu and Yaskin is still unread (see version-2 item 9).
+9. **Software names.** §5.10 and the remark after Lemma 5.5 name the open-source Python libraries mpmath and sympy, as
+   needed for reproducibility. They are not companies; this is flagged in case the naming rule is read more broadly.
+10. **Removed material.** The version-2 C⁹ proof (Lemmas 5.1, 5.2, 5.5, 5.7, Table 1) is removed. It survives as Remark
+    6.2(i), with the explicit γ (hostile-only) and the statement that its interpolation closes only for M ≥ 8. The
+    version-2 revision-1 sentence on C⁸ is subsumed there.
+11. **Writer's choices in the proofs.** Points worth rechecking:
+    - the Schur-test column bound in Proposition 5.12(i), "by the argument in the proof of Lemma 5.11(e)";
+    - the adjoint computation in Proposition 5.12(iii);
+    - the use of the sum norm in Lemma 5.1(i) and in Lemma 5.13 (β_M, L_M);
+    - the convexity argument for κ₃ in Proposition 5.10, Step 2.
+12. **Table 1** quotes C_A as 189.3 and 310.1, the values used in the proofs, not the enclosures 189.22 and 310.03. The
+    caption says so.
+
+## Version 3: status
+**Version 3: draft (awaiting two paper audits).** N123 stays **PARTIAL (stronger)**, as in the coordinator's third-pass
+verdict.
+- New and verified: Theorem 1.5 in C⁴ (both), with explicit constants.
+- Open:
+  - the symmetric case for a single D (Question (Q));
+  - local rigidity in C^m with m < 4 (m = 2, 3: Problem 6.4, Remark 6.5);
+  - non-smooth Radon limits such as the affine-regular hexagon.

@@ -772,7 +772,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Blind C (19:19 PT; level 2): C4(a),(b), Prop C′, Prop A all proved with better certified constants (C_A = 15.36, c₀′ = 0.63, Γ₄ = 0.01,
   γ₄ = 10⁻⁴, any ε ≤ 0.1223); C₄ ≤ 357.6 on the full range η ≤ 0.06 not reached (483.4; unused). **VERIFIED → N123 PARTIAL (stronger): uniform
   local rigidity in C⁴, D ∈ (7/18, ½), explicit γ₄ = 3.8·10⁻⁷** (AUDIT.md third-pass verdict; problems.yaml item (2), short_title, sheet item (9),
-  NOTE status updated; README rebuilt). Paper version 3 writer launched (19:20 PT; bc-93eb1b2a…).
+  NOTE status updated; README rebuilt). Paper version 3 writer launched (19:20 PT; bc-93eb1b2a…). Version 3 drafted (20:17 PT; 27 pp.; md5 460cec35… / 066a07cd…;
+  clean reproducible build; 9 scripts rerun byte-identically; flagged: C₄ = 357.6 hostile-only, Corollary 1.6 in C⁴ checked by no pass, Remark
+  6.5 derivation new, normalisation lemma range now η ≤ 0.01, C₉ quoted 1.739·10⁸); main.tex/STATUS/code committed, main.pdf held back until
+  FINAL; paper audits v3 launched.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
