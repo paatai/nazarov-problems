@@ -1,0 +1,2 @@
+counterexample: n=2, c_d*m*s=2 <= n: True, m-1=3, (n-1)/c_d=2, violated: True
+brute force over admissible (c_d, m, s, n): violations of kappa'=1/c_d: 143, of kappa'=2/c_d: 0

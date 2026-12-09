@@ -853,6 +853,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   gaps γ ≥ C(s+w+1) (Theorem G); key: Theorem VW (vector Lemma W: irregular periods ≤ C(s+Λ+1), independent of m, via Lemma G Gaussian
   comparison, Jensen, Harnack) + one good period (Lemma PP, Theorem A), cost e^{O(s)} = e^{o(n)}; eq:missing bypassed. Remaining: frequency sets
   without scale separation, sparse clusters with Λ < D < CΛ. Hostile audit B (bc-7dc03254…) and blind B (bc-14bda657…) launched 23:17 PT.
+  Hostile B (23:43 PT; audit_hostile_B.md): no fatal/serious, 12 minor; Lemma G (worst case 0.0099), Theorem VW (a),(b) (no growth in m
+  under adversarial search), Theorem P, Theorem G VALID; Corollary Q-prog incl. s ≍ m ≍ √n VALID WITH FIXES (κ′ = 2/c_d); Corollary G VALID WITH
+  FIXES (coverage under ω_k − ω_1 ≤ κ′(k−1)γ, not P10's (n−1)γ form for large clusters); numerics valid as evidence; new AFAWCT. Blind B running.
   N060 constructor B done (22:34 PT; unaudited): prob:halfline answered NEGATIVELY — t_+^(β/2)dt is k-reflectionless (so (x_d)_+^((s−d+1)/2)dm_d is
   reflectionless for R^s; the paper's Prop G had excluded t_+^(β/2−1)); atomic self-similar half-line examples ν_{λ,κ} for every λ > 1 (hyperplanes
   accumulating at a hyperplane); prob:mixed YES (δ_{−1} + c_β t_+^(β/2)(1/(1+t) + (2−β)/(2β))dt); half-line + ∫^∞τ^(−β)dν < ∞ ⇒ single atom;

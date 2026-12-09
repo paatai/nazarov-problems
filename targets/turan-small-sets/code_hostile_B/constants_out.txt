@@ -1,0 +1,34 @@
+Lemma G exact worst failure probability on grid: 0.009901 at (B, rho) = (1.0, np.float64(0.0)); closed form at rho=0,B=1: 0.009901
+PASS  Lemma G failure prob (exact, grid max): computed 0.00990099 <= claimed 0.02
+PASS  Lemma G case 2 bound c^2/(e(1-2c)^2): computed 0.0143056 <= claimed 0.0144
+PASS  N coefficient of b (3.8197): computed 3.81972 <= claimed 3.8198
+PASS  Sigma_12 coeff a (0.006945): computed 0.00694444 <= claimed 0.006945
+PASS  Sigma_12 coeff b (0.05306): computed 0.0530516 <= claimed 0.05306
+PASS  |Re beta| <= 0.798 (a+b) (exact Sigma used): computed 0.797885 <= claimed 0.798
+PASS  |Im beta| coeff a (4.717): computed 4.71618 <= claimed 4.717
+PASS  |Im beta| coeff b (7.029): computed 7.02894 <= claimed 7.029
+PASS  Bernstein-Walsh base 12+sqrt(145) <= 25: computed 24.0416 <= claimed 25
+PASS  gamma_1 coeff of (s-1) (39.7): computed 39.608 <= claimed 39.7
+PASS  gamma_1 coeff of Lambda (73.4): computed 73.3087 <= claimed 73.4
+PASS  Gamma coeff of (s-1) (46.2): computed 46.1489 <= claimed 46.2
+PASS  Gamma constant 0.5 log 2 (0.35): computed 0.346574 <= claimed 0.35
+PASS  E N_u constant (4.89): computed 4.88598 <= claimed 4.89
+PASS  E N_u Gamma coefficient (1.443): computed 1.4427 <= claimed 1.443
+PASS  rearrangement average (1+log 8) <= 3.08: computed 3.07944 <= claimed 3.08
+PASS  Harnack 2R/(R-1)^2 on [7/4,2] (6.23): computed 6.22222 <= claimed 6.23
+PASS  3.1 + log 2 <= 3.8: computed 3.79315 <= claimed 3.8
+PASS  E K0 Gamma coefficient (41): computed 40.3844 <= claimed 41
+PASS  E K0 constant (132): computed 130.405 <= claimed 132
+Davis constant C_H = 1.34689, C_W = 2 pi (1 + C_H) = 14.7459
+PASS  count Gamma coefficient (5.1e3): computed 5086.52 <= claimed 5100
+PASS  count constant (1.7e4): computed 16671.8 <= claimed 17000
+implied C_V (theta=1/4, count <= C_V (s+Lam+1)/theta) ~ 9.334e+04; D_1 = 128 pi C_V (s+Lam+1) ~ 3.753e+07 (s+Lam+1)
+PASS  Theorem G: e^{1/16}/16 <= 0.0666: computed 0.0665309 <= claimed 0.0666
+PASS  Theorem G: sqrt(0.8) - sqrt(8/15)*0.0666 >= 0.845: computed 0.845789 >= claimed 0.845
+PASS  Theorem G: 0.845^2 e^{-1/8} >= 0.63: computed 0.630125 >= claimed 0.63
+PASS  Theorem G: sqrt(0.63/4) >= 0.39: computed 0.396863 >= claimed 0.39
+PASS  Theorem G: 1/0.39 <= 2.6: computed 2.5641 <= claimed 2.6
+PASS  Theorem G: irregular measure 16*15pi/3840pi <= 1/16: computed 0.0625 <= claimed 0.0625
+PASS  Theorem G: MV boundary+integral (1/3 + 1/5) = 8/15: computed 0.533333 <= claimed 0.533333
+PASS  Theorem P: irregular measure 4*2pi/(128 pi) <= 1/16: computed 0.0625 <= claimed 0.0625
+ALL PASS
