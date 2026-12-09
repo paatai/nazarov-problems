@@ -1080,6 +1080,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Blind B (06:07 PT; level 1): R1–R5 proved (equality sharp with two components; K2's Jacobian bound det DT_t ≥ ((1−t)+t√det DT)²; K′ with Klartag's
   hypotheses). **VERIFIED → N105 PARTIAL (stronger): one global plan suffices in n = 1 (answers the source's 'even in dimension one')** (06:09 PT;
   AUDIT.md second pass; problems.yaml, sheet item (iv) + corrected 'Open', NOTE updated; README rebuilt). Paper v2 writer launched.
+  Paper v2 drafted (06:44 PT; 24 pp.; md5 2afd78f1… / 09753a61…; clean build; flagged: K2 Jacobian bound already correct (restated),
+  title unchanged, Klartag p. 65 via Tsuji's citation, K′ approximation steps listed not written, V certified for its exact data and
+  bounded-variation times, a few elementary details new in the paper); source, STATUS, code committed, main.pdf held back; paper audits v2 launched.
 
 ## Twenty-fourth wave (launched 2026-12-09 05:33 PT; ~3 h time box, ≤ 2 cores at nice 10; all STILL OPEN)
 - bonnesen-klee-uniqueness (N109, do M_K and P_K determine K up to congruence, d odd): note-writer + constructor A (bc-09594bdf…). Mechanism:

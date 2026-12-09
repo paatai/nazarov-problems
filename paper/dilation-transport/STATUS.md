@@ -1,5 +1,97 @@
 # Status — paper/dilation-transport
 
+## Version 2: draft (awaiting two paper audits)
+
+- Files: `main.tex` md5 2afd78f156a6338c4bcdf017c850c1ee, `main.pdf` md5 09753a612bef7b34b4221a966e6ba77f, **24 pp.**
+  (version 1: 15 pp., FINAL; it is commit 703053c9, `main.tex` md5 1cb4b446291fb7ff155a27298c0f71fb, `main.pdf` md5
+  2fae769811e112e16974f1b6c09cbb2c; its record is kept unchanged below).
+- Title unchanged: "A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans".
+  Author line and pdfauthor "Curated by Paata Ivanisvili"; PDF Creator and Producer empty. The acknowledgment is the required
+  sentence, unchanged from version 1; it is the only mention of companies or software agents. No e-mail addresses or affiliations.
+- Build: three pdflatex passes in /tmp (`/tmp/dt_v2/build`); only `main.pdf` copied into the repository. Third pass and final
+  log: no warnings, no undefined references, no duplicate destinations, no overfull or underfull boxes (none > 5pt, none at
+  all). Pass 1 has the usual undefined-reference warnings; pass 2 has none.
+- Written from: version 1; `targets/dilation-transport/AUDIT.md` (coordinator's verdict, second pass); `constructor_B.md`;
+  `audit_hostile_B.md` (all fixes S1, S2, M1–M10 applied); `blind_reconstruction_B.md` (equality with two components, the
+  ω = ψ per-piece form, the explicit Jacobian form, the false linear form, the approximation steps of K′).
+- Answer now: **in dimension one, yes — by a single plan.** Theorem 1.4 (= Theorem R): for the monotone plan T from μ_C to μ
+  (C relatively closed, 0 < μ(C) < 1), the δ-property of the points of C on the initial pieces of their own transport segments,
+  condition (I_T) (= (I2) of the target files), implies μ(A) ≥ φ(μ(C)) for every κ ≤ 1. Corollary 1.5 (= R′): with C = Ã this
+  is the sharp inequality. n ≥ 2 by transference plans remains open (Problem 10.1).
+- Structure of version 2: new §1.6 (statement of Theorem 1.4 and Corollary 1.5, summary of §8), new §1.7 (credits, novelty,
+  verification), new §8 (one transference plan in dimension one). Old §8 → §9, old §9 → §10: Propositions 9.1, 9.2,
+  Corollary 9.3, Remark 9.4 (rewritten as a pointer to Remark 8.12); old Problem 9.1 (single plan) removed as answered; old
+  Problem 9.2 rewritten as Problem 10.1; new Problem 10.2 (K2 without (b), two-dimensional transfer lemma); old 9.3 → 10.3.
+- Reconciled version-1 passages: abstract (rewritten); §1.3 last paragraph (adds Theorem 1.4); §1.4 ("whether one global plan
+  can be used is open" replaced); §1.5 after Theorem 1.3 ("whole segments" vs "initial pieces"); Remark 6.3 (pointer to
+  Remark 8.5); §7.1 (adds the positive implication with (I_T)); §7.3(a) ("whole segments [T(x),x]"); §7.3(b) rewritten (the
+  lost information is exactly the initial-piece information; version 1's "is not a transport segment" was superseded); §7.4
+  (product case: (I_T) suffices); Remark 9.4; §10.
+
+### Items of version 2 and how they were checked
+"Both" = confirmed by the second-pass hostile audit and the blind reconstruction; "hostile only"; "blind only" = taken from
+the blind reconstruction (hostile audit not shown this form); "new in the paper" = written here, in neither check.
+
+| Item | Statement | Checked |
+|---|---|---|
+| (1.6), (I_T) | Monotone plan T = F⁻¹∘F_C; condition (I_T) on initial pieces of the transport segments | both (definitions) |
+| Lemma 8.1 | T nondecreasing, pushes μ_C to μ; gaps, centres z_J = F⁻¹(F_C(a)) = T(a) = T(b) | both (facts); written proof new in the paper (elementary) |
+| Lemma 8.2 | (I_T) ⟺ one-sided conditions (S_J), (P_J) at gap endpoints up to the centres | hostile only |
+| Lemma 8.3 | ω(w) = χ(w)/w nondecreasing; increasing for κ < 1 | both (star-shapedness); strictness: blind only |
+| Lemma 8.4 | Half-line form of Proposition 4.4 | both |
+| Thm 1.4 | Theorem R: three cases (z ≤ a, z ≥ b, a < z < b), per-piece bound (8.2), share identities (8.3)–(8.5) | both; identities also symbolic (`code/h1_identities.py`, hostile) |
+| Cor. 1.5 | R′: sharp inequality from the plan μ_Ã → μ | both |
+| Remark 8.5 | Relation to the proof of Theorem 1.2 (same per-piece step and same star-shapedness; differences: decomposition at the plan's centres and hypothesis (I_T); "the share mechanism needs the plan's centres"); half-line maps Θ(η_y + (1−κη_y)ξ) | wording required by the hostile audit (S2, M8); identity hostile only (h1) |
+| Prop. 8.6 | Equality, κ < 1: at most two components | both |
+| Prop. 8.6 | Two components force C = (α,a₁] ∪ {c} ∪ [b₂,β), T(a₁) = T(c) = T(b₂) = c; examples with one and two components on the two-sided model | blind only (constructor B had only "at most two gaps") |
+| Prop. 8.7 | Hierarchy: C ⊂ Ã ⟹ (I_T) ⟹ (H_T); (H_T) insufficient (Theorem 1.3, recast); (I_T) sufficient; (I_T) ⊋ (C ⊂ Ã) (one-gap example, uniform instance) | hostile only; in (b) "on a set of positive μ_C-measure" new in the paper (immediate from §7.3(a)) |
+| Remark 8.8 | Closed-form suprema 0.978134… (C ⊂ Ã) and 0.979322… ((I_T)) relative to χ(1−s) | hostile only (`code/h6_hierarchy_example.py`; M10: closed forms) |
+| §8.5, (8.6) | Bobkov's Jacobian–Hölder estimate in 1D; equality ⟺ p(T(x)) = s^{κ−1}p(x), equivalently T′ = s^{−κ} (T affine) | estimate KNOWN [Bob07]; equality (H) hostile only, wording fix M2 |
+| §8.5 | Class VT (V1)–(V3); vacuity without (V2)–(V3) (V0); one interval of B: VT reaches φ(s) | hostile only |
+| Prop. 8.9 | V: interval-certified failure of every admissible VT time (κ = 0, one boundary gap, four intervals of B): bound ≤ 0.6525379 < φ(s) = 0.7202334… | hostile only (enclosure computed by the audit, `code/h2_vt_recheck.py`); M4 wording; the written induction proof (τ nonincreasing, existence of the crossing points, forced lower bounds) new in the paper |
+| §8.6 | Product configurations: (I_T) suffices line by line; Jensen loss of fibrewise bounds | hostile only; "(I_T) fails in Corollary 7.2" new in the paper (immediate) |
+| Prop. 8.10 | K2: planar Knothe plan, supergraph cores, (H_T) at boundary points, hypotheses (a) (Φ locally Lipschitz, injective, full image, λ decreasing in x₂) and (b) (ρ nondecreasing) ⟹ sharp | both; regularity wording hostile (M5) |
+| (8.8) | det DT^⟨θ⟩ ≥ ((1−θ) + θ√det DT)² = M_{1/2}(1, det DT; 1−θ); the linear form is false (difference −θ(1−θ)(1−T₁′)(1−∂₂T₂)) | blind only (explicit form and false linear form); same bound as constructor B's (δ + (1−δ)√D)² at θ = 1−δ |
+| Remark 8.11 | (a) orientation; (b) R_δ extremal, T_δ(C) = K∖R_δ, 1 − μ(R_δ) = s^δ∫a^δ(δ+(1−δ)a) ≥ s^δ; (c) criteria Dh′ ≥ 0, T₁′h(1+h) ≥ h + Dh′ and numbers | hostile only (`code/h3_k2_criteria.py`; M6, M7 values) |
+| Remark 8.12 | K′: Klartag's needles with guiding function [Kla, Thms 1.2, 1.5, arXiv numbering] + Theorem 1.4 per needle; hypotheses explicit; approximation steps listed, not written | statement both; credits and "not a transference-plan proof" required by the hostile audit (S1, M1) |
+| §1.6, §1.7, §10 | Introduction, credits and novelty, verification paragraph, open problems | new in the paper (text) |
+
+### Flagged items
+1. K2 Jacobian bound. The task asked to "correct" it to det DT_t ≥ ((1−t)+t√det DT)². Constructor B's (δ + (1−δ)√D)² =
+   M_{1/2}(1,D;δ) was already correct. The paper writes it as (8.8) with T^⟨θ⟩ = (1−θ)id + θT, because §1.3 uses the opposite
+   convention T_t = t·id + (1−t)T, so that T^⟨1−δ⟩ = T_δ. This is an explicit restatement, not the correction of an error.
+2. Title unchanged. It is still accurate, but it does not mention the main new result (one plan suffices in dimension one).
+3. [Kla, p. 65] is known only through Tsuji's citation ([Tsu, §1]); the dilation statement is not in the arXiv version, and the
+   published memoir was not inspected. The paper says this in Remark 8.12. Theorem numbers 1.2 and 1.5 are arXiv numbering
+   (bibliography note added).
+4. Remark 8.12: the approximation steps (truncation, smoothing of p^{κ/(1−nκ)} or log p, inner approximation by compact sets)
+   are listed but not written out; the paper says both second-pass checks did them.
+5. Proposition 8.9: the data are 16–17-digit decimals, read exactly; the certificate is for those decimals. The class VT needs
+   locally BV times; measurable times are not covered (said in the paper).
+6. New in the paper, not in either check (all elementary): the written proof of Lemma 8.1; the induction in the proof of
+   Proposition 8.9 (monotonicity of τ from (V2)–(V3), existence of the crossing points); "positive μ_C-measure" in
+   Proposition 8.7(b); "(I_T) fails in the setting of Corollary 7.2"; the remark that the middle core point carries no
+   information.
+7. Novelty claims (Theorem 1.4, Lemma 8.2, share identities, Propositions 8.6, 8.7, 8.9, Step 2 of Proposition 8.10) rest on
+   the second-pass OpenAlex and arXiv searches; MathSciNet and zbMATH were not available.
+8. The paper's verification paragraph (§1.7) describes the checks generically (adversarial audit, blind reconstruction); the
+   paper audits of version 2 should check it against `AUDIT.md`.
+
+### Code (`code/`), version 2
+Copied from `targets/dilation-transport/code_hostile_B/` and rerun in /tmp; all four outputs byte-identical to the stored ones.
+- `h1_identities.py` (sympy, < 1 s) → `h1_identities_output.txt`: share identities (8.3)–(8.5), Γ⁻ + m + Γ⁺ = 1 − s, the
+  self-similarity identity of Remark 8.5. Cited in the proof of Theorem 1.4.
+- `h2_vt_recheck.py` (fractions + mpmath, < 1 s) → `h2_vt_recheck_output.txt`: exact core x₀ = 0.06538495149025435, forced
+  times at 40 and 80 digits, interval enclosure of the bound [0.65253780800024796874…] and of φ(s) [0.72023345457303164962…],
+  "certified bound < phi(s): True". Cited in Proposition 8.9.
+- `h3_k2_criteria.py` (mpmath + numpy, about 15 s) → `h3_k2_criteria_output.txt`: margins of (b) and μ(R_δ)/χ(1−s). Cited in
+  Remark 8.11(c).
+- `h6_hierarchy_example.py` (mpmath, < 1 s) → `h6_hierarchy_example_output.txt`: the closed forms of Remark 8.8.
+- `p7_check.py` and its output: unchanged from version 1.
+
+## Version 1 (FINAL, 15 pp.): record, unchanged
+Everything below describes version 1 (numbering of version 1: its §8 is now §9 and its §9 is now §10).
+
 - Target: dilation-transport (P051-Q2; problem N105). The question is whether the sharp dilation inequality
   μ(A) ≥ (δμ(A_δ)^κ + 1 − δ)^{1/κ} for κ-concave probability measures can be reached "by virtue of suitable transference
   plans, even in dimension one". The question is in Bobkov and Nazarov, *Sharp dilation-type inequalities with fixed parameter of

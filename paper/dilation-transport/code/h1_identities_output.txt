@@ -1,0 +1,14 @@
+Gamma^- + m + Gamma^+ - (1-s)                           -> 0
+L: (1-s)(m+v)-m - ((1-s)v - s m)                        -> 0
+L: (1-s)v - s m - (-s(1-s)t + s G- + G+)                -> 0
+L: (1-s)v - s m - (s(u-t) + G+)                         -> 0
+R: (1-s)(u+m)-m - ((1-s)u - s m)                        -> 0
+R: (1-s)u - s m - (s(t-(1-v)) + G-)                     -> 0
+I-: (1-s)t - (t-u) - G-                                 -> 0
+I+: (1-s)(1-t) - (1-t-v) - G+                           -> 0
+I: w- + w+ - m                                          -> 0
+all share identities hold: True
+self-similarity base identity: True
+(M2) on k-th powers: True
+3.4 global-coordinate identity (k-th powers): True
+R is an involution (numerical spot checks): True
