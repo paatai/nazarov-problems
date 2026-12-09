@@ -745,6 +745,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   all kernels of the span) all proved; nothing false. **VERIFIED → N053 PARTIAL (modest): no SSC self-similar example, for z̄/z² and every
   non-zero kernel in span{K, K̄, 1/z, 1/z̄} (all k_t)** (AUDIT.md created; problems.yaml, sheet, NOTE updated; README rebuilt; recorded
   21:47 PT, f4a0da0; 54 repo partials). Paper writer launched (21:48 PT; paper/ad-regular-zbar-kernel; bc-b44434b0…).
+  Paper drafted (22:32 PT; "Singular integrals with kernel z̄/z² on self-similar sets", 17 pp.; md5 b8aa2ceb… / 4447563b…; clean build;
+  flagged: Huovinen 2001, David 2001, Jaye–Merchán described from the hostile audit only; book theorem numbers (Hurewicz–Wallman, Mattila)
+  unchecked; Remark 2.6, the remark after Prop C and the separation details in Prop D unaudited additions; numerics exclude rounding);
+  committed (new paper, draft PDF included); paper audits launched.
 - rademacher-exponent (N080) third pass launched (18:30 PT; constructor C = resumed constructor B, bc-51bfe3e7…): Problem DL (remove the
   log log ⇒ (DI₃)), multi-scale spreading steps to go below 3, or a rigorous lower bound κ* > 2; else the precise missing lemma.
   Done (18:59 PT; unaudited): DL NOT solved; κ* ∈ [2,3] unchanged. **Theorem C**: product sets Ω₁ × G (any event, any measurable G, random

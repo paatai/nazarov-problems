@@ -1,0 +1,758 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Singular integrals with kernel conj(z)/z\textasciicircum 2 on self-similar sets},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\newtheorem{problem}{Problem}
+\theoremstyle{definition}
+\newtheorem{definition}[equation]{Definition}
+\newtheorem{example}[equation]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+\theoremstyle{plain}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{thmL}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+\newtheorem{innerprop}{Proposition}
+\newenvironment{propL}[1]{\renewcommand\theinnerprop{#1}\innerprop}{\endinnerprop}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cH}{\mathcal{H}^1}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\Wid}{W_{\mathrm{id}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ext}{\mathrm{ext}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\auditonly}{\textup{(\textdagger)}}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Imag}{Im}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\spn}{span}
+
+\begin{document}
+
+\title{Singular integrals with kernel $\bar z/z^2$ on self-similar sets}
+
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20; Secondary 28A75, 28A80, 30E20}
+\keywords{Singular integrals, rectifiability, AD-regular measures, self-similar sets, Chousionis--Mattila criterion, Livšic theorem}
+
+\begin{abstract}
+Jaye and Nazarov asked whether there is an AD-regular measure in the plane, supported on a purely unrectifiable set, for which the singular integral operator with kernel $K(z)=\bar z/z^{2}$ is bounded on $L^2$. We show that self-similar sets give no such example. Let $E$ be the attractor of finitely many similarities of the plane, with arbitrary rotations and reflections in their linear parts, satisfying the strong separation condition and of similarity dimension one, and assume that $E$ is not contained in a line. Then the operator with kernel $K$ is unbounded on $L^2(\mu)$ for every AD-regular measure $\mu$ with support $E$. The same holds for every non-zero kernel in the complex span of $\bar z/z^2$, $z/\bar z^2$, $1/z$ and $1/\bar z$, in particular for all kernels $k_t(z)=(\Real z)^3/|z|^4+t\Real z/|z|^2$ studied by Chunaev, Mateu and Tolsa, including the window of parameters $t$ for which rectifiability is open for general measures. The proof combines an extension of the fixed-point criterion of Chousionis and Mattila (or, when some rotation angle is an irrational multiple of $\pi$, a twisted Livšic argument) with a rigidity argument: boundedness forces two infinite cones built from $E$ to carry the same measure, through the identity $\partial_{\bar z}^2(\bar z/z^2)=-\pi\,\partial_z\delta_0$, and a commutator of two homotheties shows that they do not. We also give an explicit sector criterion, and we check that Huovinen's AD-regular example for the kernel $k_{-1}$ is not self-similar. The question of Jaye and Nazarov is not answered: it remains open for AD-regular sets that are not self-similar, and for self-similar sets whose pieces touch.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+For a finite Borel measure $\mu$ on $\C$, Jaye and Nazarov \cite{JN18} consider the singular integral operator
+\[
+T_\mu f(z)=\int K(z-\xi)f(\xi)\dd\mu(\xi),\qquad z\in\C\setminus\supp\mu,\qquad K(z)=\frac{\bar z}{z^2}=\frac{e^{-3i\theta}}{r}\quad(z=re^{i\theta}).
+\]
+A finite measure $\mu$ is \emph{$1$-dimensional} if $\cH(\supp\mu)<\infty$ and $\mu(B(z,r))\le Cr$ for all $z\in\C$, $r>0$; a kernel has \emph{property $(*)$} if every $1$-dimensional $\mu$ with $\|T_\mu(1)\|_{L^\infty(\C\setminus\supp\mu)}<\infty$ is rectifiable, and, as recalled in \cite[\S1]{JN18}, the condition $\|T_\mu(1)\|_{L^\infty(\C\setminus\supp\mu)}<\infty$ is equivalent to the boundedness of $T_\mu$ on $L^2(\mu)$. The main theorem of \cite{JN18} and the paragraph that follows it read as follows (\cite[\S1]{JN18}, p.~2 of the arXiv version; references renumbered, one sentence omitted):
+\begin{quote}
+\textbf{Theorem 1.1.} \emph{There exists a $1$-dimensional purely unrectifiable probability measure $\mu$ with the property that $\|T_{\mu}(1)\|_{L^{\infty}(\C\setminus\supp(\mu))}<\infty$.}
+
+In other words, the kernel $K$ in (1.1) fails to satisfy property ($*$). At this point, we would also like to mention Huovinen's thesis work \cite{Huo97}, regarding the kernel function $K(z)$ from (1.1). It is proved that if $\liminf_{r\to0}\frac{\mu(B(z,r))}{r}\in (0,\infty)$ $\mu$-a.e.\ (essentially the AD-regularity of $\mu$), then the $\mu$-almost everywhere existence of $T_{\mu}(1)$ in the sense of principal value implies that $\mu$ is rectifiable. [\dots] Unfortunately the measure in Theorem 1.1 does not satisfy the AD-regularity condition. In view of Huovinen's work it would be of interest to construct an AD-regular measure supported on an unrectifiable set for which the conclusion of Theorem 1.1 holds. We have not been able to construct such a measure (yet).
+\end{quote}
+Here (1.1) is the definition of $K$, and the omitted sentence concerns the theory of symmetric measures on which \cite{Huo97} builds.
+
+A Borel measure $\mu$ on $\C$ is \emph{AD-regular} if there is $A\ge1$ with $\mu(B(x,r))\le Ar$ for all $x\in\C$, $r>0$, and $\mu(B(x,r))\ge r/A$ for $x\in\supp\mu$, $0<r\le\diam\supp\mu$. A set $F$ is \emph{purely unrectifiable} if $\cH(F\cap\Gamma)=0$ for every rectifiable curve $\Gamma$. For a kernel $k$, a measure $\nu$ and $\eps>0$ let
+\[
+T^{\nu}_{k,\eps}f(x)=\int_{|x-y|>\eps}k(x-y)f(y)\dd\nu(y);
+\]
+we say that \emph{$T_k$ is bounded on $L^2(\nu)$} if $\sup_{\eps>0}\|T^\nu_{k,\eps}\|_{L^2(\nu)\to L^2(\nu)}<\infty$, the usual meaning for measures of linear growth (cf.\ \cite[Ch.~2]{Tol14}).
+
+\begin{problem}[Jaye--Nazarov]\label{prob:JN}
+Is there an AD-regular measure $\mu$ on $\C$ with purely unrectifiable support such that $T_K$ is bounded on $L^2(\mu)$?
+\end{problem}
+
+We do not answer Problem~\ref{prob:JN}. We show that no self-similar set with separated pieces gives a positive answer, for $K$ and for every non-zero kernel in $\spn_\C\{K,\bar K,C,\bar C\}$, where $C(z)=1/z$ is the Cauchy kernel.
+
+\subsection{Previous results}\label{subsec:previous}
+For the Cauchy kernel, boundedness of $T_C$ on $L^2(\mu)$ implies uniform rectifiability for AD-regular $\mu$ (Mattila, Melnikov and Verdera \cite{MMV96}) and rectifiability for measures of linear growth (David and L\'eger, see \cite{Leg99}). Chousionis, Mateu, Prat and Tolsa \cite{CMPT12} proved that $L^2$-boundedness implies rectifiability for the kernels $(\Real z)^{2n-1}/|z|^{2n}$. Consider the one-parameter family
+\[
+k_t(z)=\frac{(\Real z)^3}{|z|^4}+t\,\frac{\Real z}{|z|^2}=\tfrac14\Real K(z)+\bigl(t+\tfrac34\bigr)\Real C(z),\qquad t\in\R .
+\]
+For measures of linear growth, $L^2$-boundedness of $T_{k_t}$ implies rectifiability for $t=0$ \cite{CMPT12}, for $t\in(-\infty,-2]\cup(0,\infty)$ (Chunaev \cite{Chu17}), for $t\in(-2,-\sqrt2)$ (Chunaev, Mateu and Tolsa \cite{CMT19}) and for $t\in(-t_0,0)$ with some $t_0>0$ \cite{CMT20}; for AD-regular measures, \cite{CMT19,CMT20} also give uniform rectifiability. Since $\Real K=4k_{-3/4}$, the measure of \cite{JN18} shows that $-3/4\notin(-t_0,0)$, as noted in \cite{CMT20}. The remaining window $t\in[-\sqrt2,-t_0]$ contains $t=-3/4$ and $t=-1$.
+
+Huovinen \cite{Huo01} constructed a compact AD-regular purely unrectifiable set $E_H$ for which the principal values of the operator with kernel $xy^2/|z|^4=-k_{-1}(z)$ (and of other kernels satisfying his symmetry conditions) exist $\cH$-almost everywhere on $E_H$ \cite[Theorem~3.1]{Huo01}; through a theorem of Tolsa \cite{Tol00}, the operator is then bounded on $L^2(\cH|_F)$ for some $F\subset E_H$ with $\cH(F)>0$ \cite[Corollary~3.8]{Huo01}. (In \cite[\S1]{JN18} this example is described as bounded on $L^2(\cH|_{E_H})$.) Thus $k_{-1}$ fails property $(*)$, and Problem~\ref{prob:JN} asks for an analogue of Huovinen's example for $K$. By Huovinen's thesis \cite{Huo97} quoted above, in such an example the principal values of $T_K1$ must fail to exist on a set of positive measure.
+
+For self-similar sets, Chousionis and Mattila \cite[Theorem~2.3]{CM14} proved a criterion for unboundedness: for an iterated function system without rotations satisfying the strong separation condition and a real homogeneous kernel, a single non-vanishing integral over the complement of a cylinder, evaluated at the fixed point of the cylinder map, forces the maximal operator to be unbounded; they verify it for $\bar K(z)=z^3/|z|^4$ on many Sierpi\'nski-type gaskets \cite[Remark~2.5]{CM14}. Chousionis and Urba\'nski \cite{CU15} showed that for a fixed rotation-free separated set, the kernels for which the criterion applies are open and dense, and that symbolic principal values diverge almost everywhere. Neither result decides a given kernel on a class of sets. Some structure of the kernel is necessary: David \cite{Dav01} constructed a Calder\'on--Zygmund kernel whose operator is bounded on $L^2$ of a one-dimensional self-similar Cantor set, and Chousionis \cite{Cho09} gave related examples on gaskets. Jaye and Merch\'an \cite{JM21} studied the kernels $z^n/|z|^{n+1}$ ($n=3$ gives $\bar K$) and proved rectifiability under hypotheses that self-similar sets do not satisfy. See Mattila's survey \cite{Mat23} for the wider context.
+
+\subsection{Results}\label{subsec:results}
+Let $m\ge2$ and let $S_j(z)=r_jL_jz+b_j$, $1\le j\le m$, be similarities of $\C$ with $0<r_j<1$, $b_j\in\C$ and $L_j\in O(2)$, i.e.\ $L_jz=\omega_jz$ or $L_jz=\omega_j\bar z$ with $|\omega_j|=1$. Let $E$ be the compact set with $E=\bigcup_jS_j(E)$. We assume the \emph{strong separation condition} (SSC) $S_i(E)\cap S_j(E)=\emptyset$ for $i\ne j$, and $\sum_jr_j=1$. Then $0<\cH(E)<\infty$, $\cH|_E$ is AD-regular, and if $E$ is not contained in a line it is purely unrectifiable (Lemmas~\ref{lem:basic} and \ref{lem:pu}). We call $E$ an \emph{SSC self-similar $1$-set}, and we write $G$ for the group generated by $L_1,\dots,L_m$. For a word $w=w_1\cdots w_n$ let $S_w=S_{w_1}\circ\dots\circ S_{w_n}$ and let $x_w$ be its fixed point.
+
+\begin{thmL}{A}\label{thm:A}
+Let $E$ be an SSC self-similar $1$-set not contained in a line. Then $T_K$ is unbounded on $L^2(\mu')$ for every AD-regular measure $\mu'$ with $\supp\mu'=E$. If moreover $G$ is finite, there is a word $w$ such that $S_w$ is a homothety $z\mapsto r_wz+b_w$ and
+\[
+\Phi(w):=\int_{E\setminus S_w(E)}K(x_w-y)\dd\cH(y)\ne0;
+\]
+consequently $\sup_{\eps>0}|T^{\cH|_E}_{K,\eps}1|=\infty$ $\cH$-almost everywhere on $E$, and the principal values of $T_K1$ with respect to $\cH|_E$ fail to exist $\cH$-almost everywhere on $E$.
+\end{thmL}
+
+\begin{thmL}{B}\label{thm:B}
+Let $E$ be as in Theorem~\ref{thm:A} and let $k\in\spn_\C\{K,\bar K,C,\bar C\}$, $k\ne0$. Then $T_k$ is unbounded on $L^2(\mu')$ for every AD-regular measure $\mu'$ with $\supp\mu'=E$. In particular this holds for every real kernel $\Real(aK+bC)$ with $(a,b)\ne(0,0)$, and for every $k_t$, $t\in\R$.
+\end{thmL}
+
+The witness of Theorem~\ref{thm:A} need not be a single letter: in the example of Section~\ref{sec:numerics} all first-level integrals vanish. For specific sets there is an explicit criterion.
+
+\begin{propL}{C}\label{prop:C}
+Let $E$ be as in Theorem~\ref{thm:A} and let $J$ be a word such that $S_J(z)=v+r_J(z-v)$ is a homothety with centre $v$. If $E$ is contained in a closed sector with apex $v$ and opening angle at most $\pi/3$, then $\Phi(J)\ne0$. In particular, if all $L_j=\mathrm{id}$ and the convex hull of $E$ is a polygon with an angle at most $\pi/3$ (for instance a triangle), then $\Phi(j)\ne0$ for the letter $j$ whose fixed point is that vertex, and the conclusions of Theorem~\ref{thm:A} for finite $G$ hold with $w=j$.
+\end{propL}
+
+Huovinen's set is not covered by these results.
+
+\begin{propL}{D}\label{prop:D}
+No subset of Huovinen's set $E_H$ that is the attractor of a finite family of contracting similarities has positive length; in particular $E_H$ is not self-similar. For each integer $m\ge2$, the set obtained by freezing all subdivision numbers in Huovinen's construction at $m$ is an SSC self-similar $1$-set not contained in a line, and $T_{k_{-1}}$ is unbounded on its length measure.
+\end{propL}
+
+\subsection{The proofs in brief}\label{subsec:outline}
+Let $\mu=\cH|_E/\cH(E)$, let $E_w=S_w(E)$ and $\Phi(w)=\int_{E\setminus E_w}K(x_w-y)\dd\mu(y)$. Since $K(L\zeta)$ is $K(\zeta)$ rotated or conjugated, the substitution $y=S_w(y')$ transports integrals of $K$ over cylinders up to an isometry $\eps_w$ of $\C$. The argument of Chousionis and Mattila uses only moduli in this step, so it applies to words with $\eps_w=\mathrm{id}$ (Lemma~\ref{lem:CM}): if $T_K$ is bounded, then $\Phi(w)=0$ for all such $w$. For a homothety word $J$ with centre $v_J$, the \emph{cone measure} $\nu_J=\sum_{n\in\Z}r_J^n(S_J^n)_*(\mu|_{E\setminus E_J})$ is a measure on the infinite cone $\bigcup_nS_J^{-n}(E)$ that restricts to $\mu$ on $E$, and its renormalised field $\widetilde G_J(z)=\int[K(z-y)-K(v_J-y)]\dd\nu_J(y)$ is bianalytic off the cone (Section~\ref{sec:cones}). The vanishing of fixed-point integrals implies that $\widetilde G_J-\widetilde G_{J'}$ is constant on $E$ for two homothety words $J,J'$ (Section~\ref{sec:finite}). A real-analytic function that is constant on a self-similar set not contained in a line is constant near it; the complement of the two cones is connected, so $\widetilde G_J-\widetilde G_{J'}$ is constant almost everywhere, and the identity $\partial_{\bar z}^2K=-\pi\partial_z\delta_0$ gives $\nu_J=\nu_{J'}$. This is impossible: the commutator $S_JS_{J'}S_J^{-1}S_{J'}^{-1}$ is a translation that would preserve the common support, and $E$ contains no segment (Section~\ref{sec:rigidity}).
+
+When the group $G$ is infinite, words with $\eps_w=\mathrm{id}$ may not exist beyond trivial ones. Instead, boundedness makes the twisted cylinder sums $T^{(n)}1$ uniformly bounded; their Ces\`aro means give a bounded solution of a twisted cohomological equation over the shift, and a Livšic-type argument along backward orbits makes the solution Lipschitz. This replaces the fixed-point criterion, and cones built from two words whose linear parts are rotations (spiral cones) carry the rest of the argument (Section~\ref{sec:general}). For the other kernels of the span, a vector-valued kernel over the group (finite $G$) or averaging over rotations (infinite $G$) reduces matters to the same rigidity statement and to the Cauchy kernel, which is excluded by \cite{MMV96}.
+
+\subsection{Credit, novelty and verification}\label{subsec:credit}
+The fixed-point criterion is due to Chousionis and Mattila \cite[Theorem~2.3]{CM14}; Lemma~\ref{lem:CM} is their argument for similarities with rotations and reflections and for vector-valued kernels (Remark~\ref{rem:CMchanges} lists the changes). Pure unrectifiability of the sets considered is due to Mattila \cite{Mat82}; the exclusion of the Cauchy kernel is \cite{MMV96}; the cohomological step in Section~\ref{sec:general} follows the classical argument of Livšic \cite{Liv72}. As far as we can tell, the following are new: Theorem~\ref{thm:A} in this generality (for particular rotation-free gaskets it follows from \cite[Remark~2.5]{CM14}, since $T_K$ and $T_{\bar K}$ are bounded together); Theorem~\ref{thm:B} for $K$ and $\bar K$, for the rotated kernels $k_t(e^{i\varphi}\cdot)$ with $t\in[-\sqrt2,-t_0]$, and for the real kernels $\Real(aK+bC)$ with $a\bar b^3\notin\R$ (these are exactly the kernels $\Real(aK+bC)$ that are neither real multiples of a rotated $k_t$ nor of the form $\Real(bC)$); Proposition~\ref{prop:C}; and the argument of Sections~\ref{sec:cones}--\ref{sec:general}. For rotated $k_t$ with $t\notin[-\sqrt2,-t_0]$, and for non-zero kernels in $\spn_\C\{C,\bar C\}$, the conclusion of Theorem~\ref{thm:B} on the sets considered here follows from \cite{CMPT12,Chu17,CMT19,CMT20,MMV96,Leg99} together with pure unrectifiability. Proposition~\ref{prop:D} is what one expects from Huovinen's construction, whose subdivision numbers grow super-exponentially; we did not find it stated.
+
+The results were checked in one verification pass, consisting of an adversarial audit, which tried to break the statements and their written proofs, and an independent blind reconstruction, which proved the statements from their formulations and, at a second stage, from the statements of the key lemmas, without access to the proofs. Both checks confirmed Theorems~\ref{thm:A} and \ref{thm:B}, Lemma~\ref{lem:CM}, the results of Sections~\ref{sec:cones}--\ref{sec:general} and Proposition~\ref{prop:C}; their minor corrections are incorporated. For two steps of the proof of Theorem~\ref{thm:B} for finite groups, the indications given to the blind reconstruction were insufficient, and it supplied its own arguments; we use these, namely the vector-valued kernel over the group in the proof in Section~\ref{sec:finite} and the support-rigidity Lemma~\ref{lem:R}. The audit checked a different argument for each of these two steps; they are recorded in Remarks~\ref{rem:capture} and \ref{rem:elliptic}. Proposition~\ref{prop:D} was proved in both checks by different arguments; we give the audit's. Statements marked~\auditonly{} were checked by the adversarial audit only. The computations of Section~\ref{sec:numerics} were reproduced by the audit with independently written code; no proof depends on them. Some details of the written proofs (constants, Remark~\ref{rem:noline}, and the choice of the witness of Theorem~\ref{thm:A} among homothety words) were worked out for this paper and are not covered by these checks.
+
+\subsection{Organisation}
+Section~\ref{sec:prelim} collects facts about self-similar sets and cylinder integrals. Section~\ref{sec:CM} extends the Chousionis--Mattila criterion. Section~\ref{sec:cones} introduces cone measures and cone fields, and Section~\ref{sec:rigidity} proves the rigidity statement (Proposition~\ref{prop:key}) on which everything rests. Sections~\ref{sec:finite} and \ref{sec:general} prove Theorems~\ref{thm:A} and \ref{thm:B} for finite and for arbitrary groups. Sections~\ref{sec:sector} and \ref{sec:huovinen} prove Propositions~\ref{prop:C} and \ref{prop:D}. Section~\ref{sec:numerics} records computations, and Section~\ref{sec:open} lists what remains open.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation}\label{subsec:notation}
+Throughout, $E$ is an SSC self-similar $1$-set generated by $S_j(z)=r_jL_jz+b_j$, $1\le j\le m$, as in Section~\ref{subsec:results}, and $r_{\max}=\max_jr_j$, $r_{\min}=\min_jr_j$. A \emph{word} is a finite sequence $u=u_1\cdots u_n$ over $\{1,\dots,m\}$, of length $|u|=n\ge0$; $\emptyset$ is the empty word. We write $S_u=S_{u_1}\circ\dots\circ S_{u_n}$, $r_u=r_{u_1}\cdots r_{u_n}$, $L_u=L_{u_1}\cdots L_{u_n}$, so that $S_u(z)=r_uL_uz+S_u(0)$, and $E_u=S_u(E)$ (with $S_\emptyset=\mathrm{id}$, $E_\emptyset=E$). Juxtaposition denotes concatenation, $u^N=u\cdots u$, and for a word or a sequence $x$ we write $x|n=x_1\cdots x_n$. For $|w|\ge1$, $x_w$ is the fixed point of $S_w$. A word $u$ is a \emph{homothety word} if $L_u=\mathrm{id}$ and a \emph{rotation word} if $L_u\in SO(2)$; let $\Wid$ be the set of non-empty homothety words. Let $\Sigma=\{1,\dots,m\}^{\N}$ with the product topology, the shift $\sigma$ and the Bernoulli measure $\PP$ with weights $r_1,\dots,r_m$, and let $\pi(\xi)$ be the unique point of $\bigcap_nE_{\xi|n}$. For $x\in E$ we identify $x$ with its coding $\pi^{-1}(x)$ (Lemma~\ref{lem:basic}) and write $x|n$ and $\sigma x=S_{x_1}^{-1}x$. Let
+\[
+\mu=\cH|_E/\cH(E),\qquad D=\diam E,\qquad \delta_1=\min_{i\ne j}\dist(E_i,E_j)>0 .
+\]
+
+\subsection{Twists}\label{subsec:twists}
+For $L\in O(2)$ define an $\R$-linear isometry $\eps_L$ of $\C$ by $\eps_L(c)=\omega^{-3}c$ if $L\zeta=\omega\zeta$ and $\eps_L(c)=\omega^{-3}\bar c$ if $L\zeta=\omega\bar\zeta$. Then
+\begin{equation}\label{eq:twist}
+K(L\zeta)=\eps_L\bigl(K(\zeta)\bigr),\qquad K(t\zeta)=t^{-1}K(\zeta)\qquad(\zeta\ne0,\ t>0);
+\end{equation}
+for instance $K(\omega\bar\zeta)=\bar\omega\zeta/(\omega^2\bar\zeta^2)=\omega^{-3}\,\overline{K(\zeta)}$. Since $K$ maps $\C\setminus\{0\}$ onto $\C\setminus\{0\}$, \eqref{eq:twist} shows that $L\mapsto\eps_L$ is a homomorphism into the group of $\R$-linear isometries of $\C$. If $L_u$ is the rotation $\zeta\mapsto\omega_u\zeta$, then $\eps_{L_u}$ is multiplication by $\omega_u^{-3}$.
+
+\begin{definition}\label{def:admissible}
+Let $V$ be a finite-dimensional real inner product space. A \emph{twisted kernel} is a $C^1$ map $k:\C\setminus\{0\}\to V$ such that $k(t\zeta)=t^{-1}k(\zeta)$ for $t>0$, $|k(\zeta)|\le c_0/|\zeta|$ and $\|Dk(\zeta)\|\le c_0/|\zeta|^2$ for some $c_0$, together with $\R$-linear isometries $\eps_1,\dots,\eps_m$ of $V$ such that $k(L_j\zeta)=\eps_jk(\zeta)$. We put $\eps_u=\eps_{u_1}\cdots\eps_{u_n}$ ($\eps_\emptyset=\mathrm{id}$) and $W_k=\{w\ne\emptyset:\eps_w=\mathrm{id}\}$.
+\end{definition}
+
+By \eqref{eq:twist}, $K$ with $V=\C\cong\R^2$, $c_0=3$ and $\eps_j=\eps_{L_j}$ is a twisted kernel; then $\eps_u=\eps_{L_u}$ and $W_K=\{w:L_w$ is a rotation by a cube root of unity$\}\supset\Wid$. The bound $\|DK(\zeta)\|\le(|\partial_zK|+|\partial_{\bar z}K|)(\zeta)=3/|\zeta|^2$ gives the value of $c_0$. Every scalar kernel $k$ that is homogeneous of degree $-1$, $C^1$ off $0$ and satisfies the two bounds, for instance every $k\in\spn_\C\{K,\bar K,C,\bar C\}$, is a twisted kernel when all $L_j=\mathrm{id}$ (with $\eps_j=\mathrm{id}$); for general $L_j$ we use such $k$ only along homothety words. By induction on $|u|$,
+\begin{equation}\label{eq:twistu}
+k(S_ua-S_ub)=r_u^{-1}\eps_u\,k(a-b)\qquad(a\ne b)
+\end{equation}
+for a twisted kernel, and for a scalar kernel homogeneous of degree $-1$ when $u$ is a homothety word (with $\eps_u=\mathrm{id}$).
+
+\subsection{The self-similar measure}
+
+\begin{lemma}\label{lem:basic}
+\begin{enumerate}
+\item[(a)] $0<\cH(E)<\infty$, and $\mu(S_uA)=r_u\mu(A)$ for Borel $A\subset E$; hence
+\begin{equation}\label{eq:CV}
+\int_{S_u(A)}g\dd\mu=r_u\int_Ag\circ S_u\dd\mu .
+\end{equation}
+For each $n$ the cylinders $E_u$, $|u|=n$, partition $E$; $\pi:\Sigma\to E$ is a homeomorphism with $\pi_*\PP=\mu$; $\supp\mu=E$ and $\mu$ has no atoms.
+\item[(b)] $\dist(E_u,E\setminus E_u)\ge r_u\delta_1$ for every word $u$; in particular every $E_u$ is relatively open and closed in $E$.
+\item[(c)] There is $A\ge1$ such that $\mu(B(z,s))\le As$ for $z\in\C$, $s>0$, and $\mu(B(x,s))\ge s/A$ for $x\in E$, $0<s\le D$. Consequently $\int_{|y-z|\ge s}|y-z|^{-2}\dd\mu(y)\le 4A/s$ for $z\in\C$ and $s>0$.
+\item[(d)] If $\mu'$ is AD-regular with $\supp\mu'=E$, then $\mu'=g\mu$ with $c^{-1}\le g\le c$ for some $c\ge1$. Hence, for every kernel $k$, $T_k$ is bounded on $L^2(\mu')$ if and only if it is bounded on $L^2(\mu)$.
+\item[(e)] If $E$ is not contained in a line, then it is not contained in a finite union of lines. In any case $E$ is totally disconnected, every subset of $E$ (with the induced topology) has a base of relatively open and closed sets, $E$ contains no segment, and $m_2(E)=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $0<\rho<\delta_1/2$ the open $\rho$-neighbourhood $O$ of $E$ satisfies $S_j(O)\subset O$, and the sets $S_j(O)$ are pairwise disjoint; so the open set condition holds and $0<\cH(E)<\infty$ by \cite[\S5.3]{Hut81}, since $\sum_jr_j=1$. Similarities of ratio $r$ multiply $\cH$ by $r$, whatever their linear part; this gives $\mu(S_uA)=r_u\mu(A)$ and \eqref{eq:CV}. By SSC the cylinders of generation $n$ are disjoint, and their union is $E$. So $\pi$ is a continuous bijection from the compact space $\Sigma$ onto $E$, hence a homeomorphism, and $\pi_*\PP=\mu$ because both measures give mass $r_u$ to $E_u$. Every relatively open subset of $E$ contains a cylinder, which has positive measure, so $\supp\mu=E$; and $\mu(\{x\})\le\mu(E_{x|n})=r_{x|n}\to0$.
+
+(b) Let $|u|=n$ and $y\in E\setminus E_u$, and let $k<n$ be the largest index with $y\in E_{u|k}$. Then $y\in E_{(u|k)j}$ for some $j\ne u_{k+1}$, so $\dist(y,E_u)\ge\dist(S_{u|k}E_j,S_{u|k}E_{u_{k+1}})\ge r_{u|k}\delta_1\ge r_u\delta_1$.
+
+(c) Fix $0<s\le D$. The \emph{stopping words} $u$ with $r_uD<s\le r_{u'}D$, where $u'$ is $u$ without its last letter, form an antichain whose cylinders partition $E$; each has $r_u\ge r_{\min}s/D$, $\mu(E_u)=r_u<s/D$ and $\diam E_u<s$. If $E_u,E_v$ are distinct stopping cylinders and $c$ is the longest common prefix of $u$ and $v$, then $c$ is a proper prefix of both, hence a prefix of $u'$, and $E_u\subset S_c(E_i)$, $E_v\subset S_c(E_j)$ for distinct letters $i,j$; so $\dist(E_u,E_v)\ge r_c\delta_1\ge s\delta_1/D$. Choosing one point in each stopping cylinder that meets $B(z,s)$ gives an $(s\delta_1/D)$-separated subset of $B(z,2s)$, which has at most $(1+4D/\delta_1)^2$ points; so $\mu(B(z,s))\le(1+4D/\delta_1)^2s/D$. For $s>D$, $\mu(B(z,s))\le1<s/D$. If $x\in E$, the stopping cylinder containing $x$ lies in $B(x,s)$, so $\mu(B(x,s))\ge r_{\min}s/D$. Finally $\int_{|y-z|\ge s}|y-z|^{-2}\dd\mu\le\sum_{i\ge0}(2^is)^{-2}A2^{i+1}s=4A/s$.
+
+(d) Both $\mu$ and $\mu'$ are comparable to $s$ on balls $B(x,s)$ with $x\in E$ and $0<s\le D$. By the differentiation theory of Radon measures on $\R^2$ \cite[Ch.~2]{Mat95}, $\mu'$ is absolutely continuous with respect to $\mu$ with density $g$ bounded above and below. Since $T^{\mu'}_{k,\eps}f=T^\mu_{k,\eps}(gf)$ and the norms of $L^2(\mu)$ and $L^2(\mu')$ are comparable, uniform bounds transfer.
+
+(e) Suppose $E\subset\ell_1\cup\dots\cup\ell_N$ with $N$ minimal and $N\ge2$. Since $E$ is uncountable, there is $x\in E$ on exactly one of the lines, say $\ell_1$, and a ball $B(x,\rho)$ disjoint from $\ell_2\cup\dots\cup\ell_N$. A cylinder $E_u\ni x$ of diameter less than $\rho$ lies in $\ell_1$, so $E=S_u^{-1}(E_u)$ lies in the line $S_u^{-1}(\ell_1)$, a contradiction. The cylinders containing a point $x\in E$ are relatively open and closed neighbourhoods of $x$ with diameters $r_{x|n}D\to0$; so they form a base of the topology of $E$, and their traces form such a base on every subset. In particular $E$ is totally disconnected and contains no segment. Finally $m_2(E)=0$ because $\cH(E)<\infty$.
+\end{proof}
+
+\begin{remark}\label{rem:noline}
+The hypothesis that $E$ is not contained in a line is automatic. Indeed, suppose $E$ lies in a line, which we identify with $\R$; then $\cH|_E$ is Lebesgue measure on $E$, and $E$ has a Lebesgue density point $x$. For every $n$, with $u=x|n$, the interval $(\max E_u,\max E_u+r_u\delta_1)$ does not meet $E$ by Lemma~\ref{lem:basic}(b), and it lies in the interval of radius $\rho_n=r_u(D+\delta_1)$ about $x$. So the complement of $E$ occupies at least the proportion $\delta_1/(2(D+\delta_1))$ of these intervals, and $\rho_n\to0$; this contradicts the choice of $x$. We keep the hypothesis in the statements, since the verification passes checked them in that form.
+\end{remark}
+
+\begin{lemma}\label{lem:blocks}
+For every non-empty word $u$, the set $\bigcup_vE_{vu}$, the union over all words $v$, has full $\mu$-measure.
+\end{lemma}
+
+\begin{proof}
+Under $\PP$, the consecutive blocks $\xi_{k|u|+1}\cdots\xi_{(k+1)|u|}$, $k\ge0$, of a sequence $\xi$ are independent, and each equals $u$ with probability $r_u>0$. So almost every $\xi$ contains the block $u$, and then $\pi(\xi)\in E_{vu}$ for some $v$. Now use $\pi_*\PP=\mu$.
+\end{proof}
+
+\subsection{Cylinder integrals}
+For a twisted kernel $k$ (or a scalar kernel homogeneous of degree $-1$) and a word $u$, put
+\[
+\Psi^k_u(p)=\int_{E\setminus E_u}k(p-y)\dd\mu(y)\quad(p\notin E\setminus E_u),\qquad \Phi_k(w)=\Psi^k_w(x_w)\quad(w\ne\emptyset),
+\]
+with $\Psi^k_\emptyset=0$. For $k=K$ we drop the superscript: $\Phi(w)=\Psi_w(x_w)$ is the integral of Theorem~\ref{thm:A}, up to the factor $\cH(E)$.
+
+\begin{lemma}\label{lem:cyl}
+Let $k$ be a twisted kernel with constant $c_0$.
+\begin{enumerate}
+\item[(a)] For all words $u,v$ and $p\notin E\setminus E_{uv}$,
+\begin{equation}\label{eq:KF}
+\Psi^k_{uv}(p)=\Psi^k_u(p)+\eps_u\Psi^k_v(S_u^{-1}p).
+\end{equation}
+In particular, if $J$ is a rotation word and $\eps_J$ is multiplication by $\chi_J$, then for $p\in E_{J^n}$
+\begin{equation}\label{eq:KFp}
+\Psi^k_{J^n}(p)=\sum_{l=0}^{n-1}\chi_J^{\,l}\,\Psi^k_J(S_J^{-l}p).
+\end{equation}
+\item[(b)] $\Psi^k_u$ is $C^1$ on $N_u=\{p:\dist(p,E_u)<r_u\delta_1/2\}$, with $|\Psi^k_u|\le 2c_0/(r_u\delta_1)$ and $\|D\Psi^k_u\|\le 8Ac_0/(r_u\delta_1)$ there.
+\item[(c)] $|\Psi^k_u(p)-\Psi^k_u(p')|\le C_{\rm osc}:=20Ac_0D/\delta_1$ for all $p,p'\in E_u$.
+\end{enumerate}
+Parts (b) and (c) hold for every $C^1$ kernel with the two bounds, and (a) holds for a scalar kernel homogeneous of degree $-1$ when $u$, respectively $J$, is a homothety word, with $\eps_u=\chi_J=1$.
+\end{lemma}
+
+\begin{proof}
+(a) $E\setminus E_{uv}$ is the disjoint union of $E\setminus E_u$ and $S_u(E\setminus E_v)$, and by \eqref{eq:CV} and \eqref{eq:twistu}
+\[
+\int_{S_u(E\setminus E_v)}k(p-y)\dd\mu(y)=r_u\int_{E\setminus E_v}k\bigl(S_u(S_u^{-1}p)-S_uy'\bigr)\dd\mu(y')=\eps_u\Psi^k_v(S_u^{-1}p).
+\]
+Iterating with $u=J$ gives \eqref{eq:KFp}, since $\eps_{J^l}=\chi_J^l$.
+
+(b) For $p\in N_u$ and $y\in E\setminus E_u$ we have $|p-y|\ge r_u\delta_1/2$ by Lemma~\ref{lem:basic}(b). Differentiate under the integral sign and use Lemma~\ref{lem:basic}(c).
+
+(c) Let $\rho=|p-p'|\le r_uD$. Points $y\in E\setminus E_u$ satisfy $|y-p|,|y-p'|\ge r_u\delta_1$. Those with $|y-p|<2\rho$ have mass at most $2A\rho$ and contribute at most $2A\rho\cdot2c_0/(r_u\delta_1)\le4Ac_0D/\delta_1$. For the others, every point $\zeta$ of the segment from $p-y$ to $p'-y$ has $|\zeta|\ge|y-p|/2$, so $|k(p-y)-k(p'-y)|\le4c_0\rho|y-p|^{-2}$, and by Lemma~\ref{lem:basic}(c) their contribution is at most $4c_0\rho\cdot4A/\max(2\rho,r_u\delta_1)\le16Ac_0D/\delta_1$.
+\end{proof}
+
+\subsection{Truncations}
+For a kernel $k$ we write $T_{k,\eps}=T^\mu_{k,\eps}$ and $T^*_kf=\sup_{\eps>0}|T_{k,\eps}f|$.
+
+\begin{lemma}[Cotlar's inequality \cite{NTV98}, {\cite[Ch.~2]{Tol14}}]\label{lem:cotlar}
+Let $\nu$ be a finite measure on $\C$ with $\nu(B(z,s))\le As$, and let $k$ be a $V$-valued kernel with $|k(\zeta)|\le c_0/|\zeta|$ and $\|Dk(\zeta)\|\le c_0/|\zeta|^2$. If $\sup_\eps\|T^\nu_{k,\eps}\|_{L^2(\nu)\to L^2(\nu)}<\infty$, then $\sup_\eps|T^\nu_{k,\eps}f|$ is bounded on $L^2(\nu)$. In particular $T^*_k1\in L^2(\mu)$ if $T_k$ is bounded on $L^2(\mu)$.
+\end{lemma}
+
+For vector-valued kernels apply the scalar statement to each coordinate.
+
+\begin{lemma}\label{lem:ball}
+Let $k$ be a kernel with $|k(\zeta)|\le c_0/|\zeta|$, let $v$ be a prefix of the word $v'$ ($v=\emptyset$ allowed) and let $p\in E_{v'}$. Then
+\[
+\Bigl|\int_{E_v\setminus E_{v'}}k(p-y)\dd\mu(y)\Bigr|\le 2T^*_k1(p)+c_0/\delta_1 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $a=r_{v'}\delta_1$ and $b=r_v\delta_1$. By Lemma~\ref{lem:basic}(b), points $y\in E$ with $|p-y|<a$ lie in $E_{v'}$ and points with $|p-y|<b$ lie in $E_v$. So $\mathcal A=\{y\in E:a\le|p-y|<b\}$ is contained in $E_v\setminus E_{v'}$, and $(E_v\setminus E_{v'})\setminus\mathcal A\subset E_v\cap\{|p-y|\ge b\}$, where $|k(p-y)|\le c_0/b$ and the mass is at most $r_v$. Finally $\int_{\mathcal A}k(p-y)\dd\mu(y)=\lim_{\eps\uparrow a}T_{k,\eps}1(p)-\lim_{\eps\uparrow b}T_{k,\eps}1(p)$.
+\end{proof}
+
+\subsection{Pure unrectifiability}
+
+\begin{lemma}[{\cite{Mat82}}]\label{lem:pu}
+If $E$ is not contained in a line, then $E$ is purely unrectifiable.
+\end{lemma}
+
+\begin{proof}
+Let $F\subset E$ be rectifiable with $\mu(F)>0$. For $\mu$-almost every $x\in F$: by the martingale convergence theorem for the filtration of cylinders, $\mu(F\cap E_{x|n})/\mu(E_{x|n})\to1$; and $F$ has an approximate tangent line $\ell$ at $x$ \cite[Theorem~15.19]{Mat95}, that is, for every $\eta>0$, $s^{-1}\mu(F\cap B(x,s)\setminus X(x,\ell,\eta))\to0$ as $s\to0$, where $X(x,\ell,\eta)=\{y:\dist(y-x,\ell)<\eta|y-x|\}$. Fix such an $x$. Since $E_{x|n}\subset B(x,r_{x|n}D)$, the two facts give $\mu(E_{x|n}\setminus X(x,\ell,\eta))=o(r_{x|n})$. The map $S_{x|n}$ sends $\sigma^nx$ to $x$, $E$ onto $E_{x|n}$ and cones to cones, so $\mu(E\setminus X(\sigma^nx,L_{x|n}^{-1}\ell,\eta))\to0$ for every $\eta$. Pass to a subsequence with $\sigma^nx\to x_*$ and $L_{x|n}^{-1}\ell\to\ell_*$. For $s>0$, $0<\eta\le1$ and $n$ large, $X(\sigma^nx,L_{x|n}^{-1}\ell,\eta)\setminus B(x_*,s)\subset X(x_*,\ell_*,2\eta)$. Hence $\mu(E\setminus(X(x_*,\ell_*,2\eta)\cup B(x_*,s)))=0$ for all $s$ and $\eta$; since $\mu$ has no atoms and $\supp\mu=E$, this gives $E\subset x_*+\ell_*$, a contradiction.
+\end{proof}
+
+\section{The fixed-point criterion with rotations and reflections}\label{sec:CM}
+
+\begin{lemma}\label{lem:CM}
+Let $k$ be a twisted kernel and let $w\in W_k$ with $\Phi_k(w)\ne0$. Then $T^*_k1=\infty$ $\mu$-almost everywhere. Consequently the principal values of $T_k1$ fail to exist $\mu$-almost everywhere, and $T_k$ is unbounded on $L^2(\mu')$ for every AD-regular measure $\mu'$ with $\supp\mu'=E$.
+\end{lemma}
+
+\begin{proof}
+\emph{Annuli.} Since $\eps_w=\mathrm{id}$ and $S_w^{-1}x_w=x_w$, \eqref{eq:KF} gives $\Psi^k_{w^{n}}(x_w)=n\Phi_k(w)$ for all $n$.
+
+\emph{Choice of scales.} Fix $M>0$ and choose $n$ with $n|\Phi_k(w)|>M+1$. The function $\Psi^k_{w^n}$ is continuous on $N_{w^n}\ni x_w$, and $\diam E_{w^{n'}}\to0$; so there is $n'\ge n$ with $|\Psi^k_{w^n}|>M$ on $E_{w^{n'}}$.
+
+\emph{Transport.} Let $v$ be any word and $p\in E_{vw^{n'}}$. By \eqref{eq:KF} for the pair $(v,w^n)$,
+\[
+\int_{E_v\setminus E_{vw^n}}k(p-y)\dd\mu(y)=\Psi^k_{vw^n}(p)-\Psi^k_v(p)=\eps_v\Psi^k_{w^n}(S_v^{-1}p).
+\]
+Since $\eps_v$ is an isometry and $S_v^{-1}p\in E_{w^{n'}}$, the norm of the left-hand side exceeds $M$.
+
+\emph{Conclusion.} By Lemma~\ref{lem:ball}, $T^*_k1>(M-c_0/\delta_1)/2$ on $\bigcup_vE_{vw^{n'}}$, which has full measure by Lemma~\ref{lem:blocks}. As $M$ is arbitrary, $T^*_k1=\infty$ almost everywhere. Where $\lim_{\eps\to0}T_{k,\eps}1(p)$ exists, $T^*_k1(p)<\infty$, because $|T_{k,\eps}1|\le c_0/\eps_0$ for $\eps\ge\eps_0$. If $T_k$ were bounded on $L^2(\mu)$, Lemma~\ref{lem:cotlar} would give $T^*_k1\in L^2(\mu)$. Lemma~\ref{lem:basic}(d) passes to $\mu'$.
+\end{proof}
+
+\begin{remark}\label{rem:CMchanges}
+This is the proof of \cite[Theorem~2.3]{CM14}, written for $\C$, with three changes. First, \cite{CM14} use the invariance $\Omega(S_v(x)^{-1}S_v(y))=\Omega(x^{-1}y)$ of the kernel under all cylinder maps, which fails for similarities with rotations; it is replaced by \eqref{eq:twistu}, and in the transport step the value of the cylinder integral is rotated or conjugated by $\eps_v$, so only its modulus is preserved. The argument of \cite{CM14} only uses moduli at this point, through a cylindrical maximal operator, so nothing is lost. Second, the identity $\Psi^k_{w^n}(x_w)=n\Phi_k(w)$ needs $\eps_w=\mathrm{id}$, which is where $W_k$ enters. Third, instead of assuming that the integral is a positive real number, one works with its modulus; this is also why the criterion cannot be applied to the real and imaginary parts of $K$ separately when rotations are present, since $\eps_v$ mixes them. Lemma~\ref{lem:ball} is a simpler variant of the comparison between cylindrical and ball truncations in \cite{CM14}.
+\end{remark}
+
+\section{Cone measures and cone fields}\label{sec:cones}
+
+Let $J$ be a rotation word, so that $S_J(z)=v_J+a_J(z-v_J)$ with $a_J=r_J\omega_J$, $|\omega_J|=1$ and $v_J=x_J\in E$, and put $\chi_J=\omega_J^{-3}$. Homothety words are the case $\omega_J=1$. Let $\mu_J=\mu|_{E\setminus E_J}$, $d_J=\dist(v_J,E\setminus E_J)\ge r_J\delta_1$, and
+\[
+Y_m=S_J^m(E\setminus E_J)\ (m\in\Z),\qquad \nu_J=\sum_{m\in\Z}r_J^m\,(S_J^m)_*\mu_J,\qquad \cC_J=\bigcup_{n\ge0}S_J^{-n}(E),\qquad \cC_J^\ext=\cC_J\setminus E .
+\]
+We call $\nu_J$ the \emph{cone measure} of $J$; for a spiral word ($\omega_J\ne1$) the cone $\cC_J$ is a union of spiralling copies of $E$.
+
+\begin{lemma}\label{lem:cone}
+\begin{enumerate}
+\item[(a)] The sets $Y_m$ are compact and pairwise disjoint, $r_J^md_J\le|y-v_J|\le r_J^mD$ on $Y_m$, and $\nu_J|_{Y_m}=r_J^m(S_J^m)_*\mu_J$ has mass $r_J^m\mu(E\setminus E_J)$.
+\item[(b)] $E=\{v_J\}\sqcup\bigsqcup_{m\ge0}Y_m$ and $\nu_J|_E=\mu$; $\cC_J^\ext=\bigsqcup_{m<0}Y_m$; $\nu_J$ is carried by $E\cup\cC_J^\ext$, $\supp\nu_J=\cC_J$, and $S_J(\cC_J)=\cC_J$.
+\item[(c)] $\nu_J(B(v_J,R))\le R/(d_J(1-r_J))$ and $\int_{|y-v_J|\ge R}|y-v_J|^{-2}\dd\nu_J(y)\le c_J/R$ for $R>0$, where $c_J=D/(d_J^2(1-r_J))$.
+\item[(d)] Only finitely many $Y_m$ meet a bounded set; $\cC_J$ and $\cC_J^\ext$ are closed, and $\eta_J:=\dist(E,\cC_J^\ext)>0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $E\setminus E_J$ is compact, and $d_J\le|y-v_J|\le D$ on it; $S_J^m$ is a similarity of ratio $r_J^m$ fixing $v_J$. If $m<m'$ and $z\in Y_m\cap Y_{m'}$, then $S_J^{-m}z\in(E\setminus E_J)\cap S_J^{m'-m}(E)\subset(E\setminus E_J)\cap E_J=\emptyset$. The last claim follows from disjointness.
+
+(b) Since $E\setminus E_{J^n}=(E\setminus E_J)\sqcup S_J(E\setminus E_{J^{n-1}})$, we get $E\setminus E_{J^n}=\bigsqcup_{0\le m<n}Y_m$, and $\bigcap_nE_{J^n}=\{v_J\}$. For $m\ge0$ and Borel $A\subset Y_m$, \eqref{eq:CV} gives $\mu(A)=r_J^m\mu(S_J^{-m}A)=r_J^m\mu_J(S_J^{-m}A)$; so $\nu_J|_{Y_m}=\mu|_{Y_m}$, and $\nu_J|_E=\mu$ because $\mu$ has no atoms. If $k\ge1$ and $z\in E\cap Y_{-k}$, then $S_J^kz\in E_{J^k}\cap(E\setminus E_J)=\emptyset$. Hence $\cC_J=\{v_J\}\cup\bigcup_{m\in\Z}Y_m$ and $\cC_J^\ext=\bigsqcup_{m<0}Y_m$. Each $Y_m$ lies in $\supp\nu_J$, because $E\setminus E_J$ is relatively open in $E=\supp\mu$, and $v_J$ is a limit of points of $Y_m$ as $m\to\infty$; with (d) this gives $\supp\nu_J=\cC_J$. Finally $S_J(S_J^{-n}E)=S_J^{-n+1}E$ and $S_J(E)\subset E$.
+
+(c) The pieces $Y_m$ meeting $B(v_J,R)$ have $r_J^md_J\le R$, and $\sum_{m\ge m_0}r_J^m=r_J^{m_0}/(1-r_J)$. The pieces meeting $\{|y-v_J|\ge R\}$ have $r_J^{-m}\le D/R$, and each contributes at most $r_J^m(r_J^md_J)^{-2}=r_J^{-m}d_J^{-2}$; sum the geometric series.
+
+(d) On $Y_m$, $|y-v_J|\ge r_J^md_J\to\infty$ as $m\to-\infty$. A locally finite union of compact sets is closed. $E$ is compact and disjoint from the closed set $\cC_J^\ext$.
+\end{proof}
+
+For a kernel $k$ put $F^k_J=\Psi^k_J$, so that $F^k_J(v_J)=\Phi_k(J)$, and define the \emph{cone field}
+\[
+\widetilde G^k_J(z)=\int_{\cC_J^\ext}\bigl[k(z-y)-k(v_J-y)\bigr]\dd\nu_J(y)\qquad(z\notin\cC_J^\ext).
+\]
+We consider two cases: \emph{either} $k=K$ and $J$ is a rotation word, \emph{or} $k\in\spn_\C\{K,\bar K,C,\bar C\}$ and $J$ is a homothety word, in which case we set $\chi_J=1$. We write $\widetilde G_J=\widetilde G^K_J$ and $F_J=F^K_J$.
+
+\begin{lemma}\label{lem:field}
+In both cases:
+\begin{enumerate}
+\item[(a)] the integral defining $\widetilde G^k_J$ converges absolutely, locally uniformly on $\C\setminus\cC_J^\ext$;
+\item[(b)] for $q\in E$,
+\begin{equation}\label{eq:fieldE}
+\widetilde G^k_J(q)=\sum_{l\ge1}\chi_J^{-l}\bigl[F^k_J(S_J^lq)-\Phi_k(J)\bigr],
+\end{equation}
+where the series converges absolutely and uniformly on $E$; in particular $\widetilde G^k_J$ is continuous on $E$;
+\item[(c)] $\widetilde G_J=\mathcal A+\bar z\mathcal B$ on $\C\setminus\cC_J^\ext$ with $\mathcal A,\mathcal B$ holomorphic, and $\widetilde G^k_J$ is real-analytic on $\C\setminus\cC_J^\ext$;
+\item[(d)] $\int_{B}\int_{\cC_J^\ext}|k(z-y)-k(v_J-y)|\dd\nu_J(y)\dd m_2(z)<\infty$ for every ball $B$; in particular $\widetilde G^k_J\in L^1_{\rm loc}(\C)$, where we use that $m_2(\cC_J^\ext)=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $c_0$ be the constant of $k$, so $|k(\zeta)|\le c_0/|\zeta|$ and $\|Dk(\zeta)\|\le c_0/|\zeta|^2$.
+
+(a) Let $Q\subset\C\setminus\cC_J^\ext$ be compact, $\rho_Q=\sup_{z\in Q}|z-v_J|$ and $d_Q=\dist(Q,\cC_J^\ext)>0$. For $z\in Q$ and $|y-v_J|\ge2\rho_Q$, every point $\zeta$ of the segment from $z-y$ to $v_J-y$ has $|\zeta|\ge|y-v_J|/2$, so $|k(z-y)-k(v_J-y)|\le4c_0\rho_Q|y-v_J|^{-2}$, which is integrable by Lemma~\ref{lem:cone}(c). The remaining $y\in\cC_J^\ext$ lie in a ball of finite $\nu_J$-mass, where $|k(z-y)|\le c_0/d_Q$ and $|k(v_J-y)|\le c_0/\eta_J$.
+
+(b) By (a) we may integrate piece by piece over $Y_{-l}$, $l\ge1$. Since $q-S_J^{-l}y'=a_J^{-l}(S_J^lq-y')$, $v_J-S_J^{-l}y'=a_J^{-l}(v_J-y')$ and $k(a_J^{-l}\zeta)=r_J^l\chi_J^{-l}k(\zeta)$ (by \eqref{eq:twist} for $k=K$, and by homogeneity when $a_J=r_J$),
+\[
+\int_{Y_{-l}}\bigl[k(q-y)-k(v_J-y)\bigr]\dd\nu_J(y)=r_J^{-l}\int_{E\setminus E_J}\bigl[k(q-S_J^{-l}y')-k(v_J-S_J^{-l}y')\bigr]\dd\mu(y')=\chi_J^{-l}\bigl[F^k_J(S_J^lq)-\Phi_k(J)\bigr].
+\]
+The points $S_J^lq$ and $v_J$ lie in $E_{J^l}\subset B(v_J,r_J^lD)$. When $r_J^lD<r_J\delta_1/2$ the segment between them lies in $N_J$, and Lemma~\ref{lem:cyl}(b) gives $|F^k_J(S_J^lq)-\Phi_k(J)|\le 8Ac_0Dr_J^{l-1}/\delta_1$; for the finitely many other $l$ the term is at most $4c_0/(r_J\delta_1)$. Each term is continuous on $E$, since $S_J^l$ maps $E$ into $E_J\subset N_J$.
+
+(c) For $k=K$,
+\[
+K(z-y)-K(v_J-y)=\bar z\,(z-y)^{-2}+\Bigl[\bar y\bigl((v_J-y)^{-2}-(z-y)^{-2}\bigr)-\bar v_J(v_J-y)^{-2}\Bigr].
+\]
+Let $\mathcal B(z)=\int_{\cC_J^\ext}(z-y)^{-2}\dd\nu_J(y)$ and let $\mathcal A(z)$ be the integral of the bracket. Both integrands are holomorphic in $z\notin\cC_J^\ext$. For $z$ in a compact $Q$ as in (a) and $|y-v_J|\ge2\rho_Q+2|v_J|+1$ we have $|z-y|\ge|y-v_J|/2$, $|(v_J-y)^{-2}-(z-y)^{-2}|\le16\rho_Q|y-v_J|^{-3}$ and $|\bar y|\le2|y-v_J|$, so both integrands are bounded by $C_Q|y-v_J|^{-2}$, which is integrable by Lemma~\ref{lem:cone}(c); on the remaining bounded part they are bounded and the mass is finite. Hence $\mathcal A$ and $\mathcal B$ are holomorphic, and $\widetilde G_J=\mathcal A+\bar z\mathcal B$. The same domination shows that $\widetilde G^C_J$ is holomorphic, and $\widetilde G^{\bar k}_J=\overline{\widetilde G^k_J}$ since $\nu_J\ge0$. As $k\mapsto\widetilde G^k_J$ is linear, $\widetilde G^k_J$ is real-analytic for every $k$ in the span.
+
+(d) Let $B=B(v_J,R)$. For $|y-v_J|\ge2R$ and $z\in B$ the integrand is at most $4c_0R|y-v_J|^{-2}$, which is $\nu_J$-integrable. For $|y-v_J|<2R$, a set of finite $\nu_J$-mass, we have $\int_B|k(z-y)|\dd m_2(z)\le c_0\int_{|\zeta|<3R}|\zeta|^{-1}\dd m_2(\zeta)=6\pi c_0R$ and $|k(v_J-y)|\le c_0/\eta_J$. Tonelli's theorem gives the claim. Each $Y_m$ is similar to a subset of $E$, so $m_2(\cC_J^\ext)=0$ by Lemma~\ref{lem:basic}(e).
+\end{proof}
+
+\section{Rigidity}\label{sec:rigidity}
+
+\begin{lemma}\label{lem:taylor}
+Suppose $E$ is not contained in a line. Let $f$ be a complex-valued real-analytic function on an open set $U\supset E$ with $f=0$ on $E$. Then $f\equiv0$ on every connected component of $U$ that meets $E$.
+\end{lemma}
+
+\begin{proof}
+Fix $x\in E$ and write $f(x+h)=\sum_kP_k(h)$ for $|h|<\rho$, where $P_k$ is a homogeneous polynomial of degree $k$ in $(\Real h,\Imag h)$ and $|P_k(h)|\le M(|h|/\rho)^k$. Suppose some $P_k\ne0$, and let $k_0$ be the least such $k$; then $k_0\ge1$ since $P_0=f(x)=0$. Put $u_n=x|n$ and $x_n=\sigma^nx$, so that $S_{u_n}y-x=r_{u_n}L_{u_n}(y-x_n)$ for $y\in E$. For $n$ with $r_{u_n}D<\rho/2$, the identity $f(S_{u_n}y)=0$ gives
+\[
+\bigl|P_{k_0}\bigl(L_{u_n}(y-x_n)\bigr)\bigr|\le\sum_{k>k_0}r_{u_n}^{k-k_0}M(D/\rho)^k=O(r_{u_n})\qquad\text{uniformly in }y\in E .
+\]
+Along a subsequence, $L_{u_n}\to L\in O(2)$ and $x_n\to x_*\in E$, so $P_{k_0}(L(y-x_*))=0$ for all $y\in E$. On the unit circle, $h\mapsto P_{k_0}(Lh)$ is a non-zero trigonometric polynomial, so its zero set is $\{0\}$ or a finite union of lines through $0$. Then $E$ lies in finitely many lines, contrary to Lemma~\ref{lem:basic}(e). Hence $f$ vanishes near every point of $E$. The set of points of $U$ near which $f$ vanishes is open, and it is closed in $U$ because $f$ is real-analytic; so it contains every component of $U$ that meets $E$.
+\end{proof}
+
+\begin{lemma}\label{lem:connected}
+Let $J,J'$ be rotation words and $X=\cC_J^\ext\cup\cC_{J'}^\ext$. Then $X$ is closed, $m_2(X)=0$, $X$ contains no segment, and $U=\C\setminus X$ is a connected open set containing $E$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:cone}, $X$ is closed, disjoint from $E$, and a countable union of compact sets $Y_m,Y'_m$ ($m<0$), each similar to a compact subset of $E$; so $m_2(X)=0$. Each of these sets has a base of relatively open and closed sets (Lemma~\ref{lem:basic}(e)), that is, it is $0$-dimensional. By the sum theorem \cite[Theorem~II~2]{HW41}, the separable metric space $X$, a countable union of closed $0$-dimensional subsets, is $0$-dimensional, and by \cite[Ch.~IV]{HW41} the plane cannot be disconnected by a subset of dimension $0$; hence $U$ is connected. If a segment $I$ were contained in $X$, then by Baire's theorem one of the closed sets $I\cap Y_m$, $I\cap Y'_m$ would contain a subsegment, and a similar copy of a subset of $E$ would contain a segment, contrary to Lemma~\ref{lem:basic}(e).
+\end{proof}
+
+\begin{lemma}\label{lem:distr}
+In $\cD'(\C)$ we have $\partial_{\bar z}^2K=-\pi\,\partial_z\delta_0$. With $\cP=\partial_z^2\partial_{\bar z}^2$ and $k=aK+bC+c\bar K+d\bar C$,
+\[
+\cP k=Q_k(\partial)\delta_0,\qquad Q_k(\partial)=\pi\bigl(-a\,\partial_z^3+b\,\partial_z^2\partial_{\bar z}-c\,\partial_{\bar z}^3+d\,\partial_z\partial_{\bar z}^2\bigr),
+\]
+and $Q_k\ne0$ if $k\ne0$.
+\end{lemma}
+
+\begin{proof}
+The function $g(z)=\bar z/z$ is bounded and smooth off $0$, with classical derivatives $\partial_zg=-K$ and $\partial_{\bar z}g=1/z$, both locally integrable. Removing a disc of radius $\eps$ around $0$ and integrating by parts produces boundary terms of size $O(\eps)$, so these identities hold in $\cD'$. Since $\partial_{\bar z}(1/z)=\pi\delta_0$, we get $\partial_{\bar z}^2K=-\partial_z\partial_{\bar z}^2g=-\partial_z\partial_{\bar z}(1/z)=-\pi\partial_z\delta_0$. Hence $\cP K=-\pi\partial_z^3\delta_0$ and $\cP C=\pi\partial_z^2\partial_{\bar z}\delta_0$; conjugation, which interchanges $\partial_z$ and $\partial_{\bar z}$, gives $\cP\bar K=-\pi\partial_{\bar z}^3\delta_0$ and $\cP\bar C=\pi\partial_z\partial_{\bar z}^2\delta_0$. The four monomials in $Q_k$ are distinct, and $K,C,\bar K,\bar C$ are linearly independent (they have the angular frequencies $-3,-1,3,1$).
+\end{proof}
+
+\begin{lemma}\label{lem:Pfield}
+In both cases of Lemma~\ref{lem:field}, with $\nu_J^\ext=\nu_J|_{\cC_J^\ext}$,
+\[
+\cP\,\widetilde G^k_J=Q_k(\partial)\,\nu_J^\ext\quad\text{in }\cD'(\C);\qquad\text{for }k=K\text{ also }\ \partial_{\bar z}^2\widetilde G_J=-\pi\,\partial_z\nu_J^\ext .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\varphi\in C_c^\infty(\C)$. By Lemma~\ref{lem:field}(d) Fubini's theorem applies:
+\[
+\langle\widetilde G^k_J,\cP\varphi\rangle=\int_{\cC_J^\ext}\Bigl(\int_\C\bigl[k(z-y)-k(v_J-y)\bigr]\cP\varphi(z)\dd m_2(z)\Bigr)\dd\nu_J(y).
+\]
+For fixed $y$ both terms of the inner integral are absolutely integrable. The second vanishes, since $\int\cP\varphi\dd m_2=0$. The first equals $\langle\cP k,\varphi(\cdot+y)\rangle=\langle Q_k(\partial)\delta_0,\varphi(\cdot+y)\rangle=-(Q_k(\partial)\varphi)(y)$, as $Q_k$ is homogeneous of degree $3$. Hence $\langle\widetilde G^k_J,\cP\varphi\rangle=-\int Q_k(\partial)\varphi\dd\nu_J^\ext=\langle Q_k(\partial)\nu_J^\ext,\varphi\rangle$. The second identity is proved in the same way with $\partial_{\bar z}^2$ in place of $\cP$.
+\end{proof}
+
+The renormalisation by $k(v_J-y)$ is needed: $\nu_J$ has infinite mass, and the integrals $\int k(z-y)\dd\nu_J(y)$ diverge. It costs nothing, because constants are annihilated by $\cP$.
+
+\begin{lemma}[support rigidity]\label{lem:R}
+Let $X\subset\R^2$ be a closed set with empty interior that contains no line. Let $Q\ne0$ be a homogeneous polynomial in two variables with complex coefficients, and let $u\in\cD'(\R^2)$ satisfy $\supp u\subset X$ and $Q(\partial)u=0$. Then $u=0$.
+\end{lemma}
+
+\begin{proof}
+Induction on $\deg Q$; degree $0$ is trivial. Over $\C$ the binary form $Q$ splits as $Q=\ell Q'$ with $\ell(\xi)=\alpha\xi_1+\beta\xi_2$. Put $u'=Q'(\partial)u$; then $\ell(\partial)u'=0$ and $\supp u'\subset X$. If $(\alpha,\beta)$ is a complex multiple of a real vector $\theta$, then $\partial_\theta u'=0$, so $t\mapsto\langle u',\varphi(\cdot+t\theta)\rangle$ is constant for every test function $\varphi$, and $u'$ is invariant under translations by $\R\theta$; if $u'\ne0$, its support would contain a line, so $u'=0$. Otherwise $\ell(\xi)\ne0$ for real $\xi\ne0$, so $\ell(\partial)$ is elliptic and $u'$ is smooth; it vanishes on the dense open set $\R^2\setminus X$, hence $u'=0$. In both cases $Q'(\partial)u=0$, and the induction hypothesis gives $u=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:commutator}
+Let $J,J'$ be rotation words with $v_J\ne v_{J'}$, and suppose that $E$ contains no segment. Then $\nu_J\ne\nu_{J'}$.
+\end{lemma}
+
+\begin{proof}
+Suppose $\nu_J=\nu_{J'}$. Then $\cC:=\cC_J=\supp\nu_J=\cC_{J'}$ by Lemma~\ref{lem:cone}(b), and $\cC$ is invariant under $S_J^{\pm1}$ and $S_{J'}^{\pm1}$, hence under $T=S_JS_{J'}S_J^{-1}S_{J'}^{-1}$. The linear part of $T$ is $1$, and evaluating at $v_{J'}$ shows that $T$ is the translation by
+\[
+\tau=(1-a_J)(1-a_{J'})(v_J-v_{J'})\ne0 .
+\]
+For $n\in\Z$, $S_J^nTS_J^{-n}$ is the translation by $a_J^n\tau$. So $\cC+\Gamma=\cC$, where $\Gamma$ is the closed subgroup of $\C$ generated by $\{a_J^n\tau\}$; here we use that $\cC$ is closed. Choose $n_i\to\infty$ with $a_J^{n_i}\tau/|a_J^{n_i}\tau|\to e$. For $t\in\R$, $\lfloor t/|a_J^{n_i}\tau|\rfloor\,a_J^{n_i}\tau\to te$, so $\R e\subset\Gamma$ and $v_J+\R e\subset\cC$. But $\cC\cap B(v_J,\eta_J)=E\cap B(v_J,\eta_J)$ by Lemma~\ref{lem:cone}(d), so $E$ would contain a segment.
+\end{proof}
+
+\begin{proposition}\label{prop:key}
+Suppose $E$ is not contained in a line. Let either $k=K$ and $J,J'$ be rotation words, or $k\in\spn_\C\{K,\bar K,C,\bar C\}\setminus\{0\}$ and $J,J'$ be homothety words; assume $v_J\ne v_{J'}$. Then $\widetilde G^k_J-\widetilde G^k_{J'}$ is not constant on $E$.
+\end{proposition}
+
+\begin{proof}
+Suppose $\widetilde G^k_J-\widetilde G^k_{J'}=c$ on $E$. Let $X$ and $U$ be as in Lemma~\ref{lem:connected}. By Lemma~\ref{lem:field}(c), $\widetilde G^k_J-\widetilde G^k_{J'}-c$ is real-analytic on $U$, and it vanishes on $E$; by Lemmas~\ref{lem:taylor} and \ref{lem:connected} it vanishes on $U$, hence almost everywhere. By Lemma~\ref{lem:Pfield}, $0=\cP c=Q_k(\partial)\lambda$, where $\lambda=\nu_J^\ext-\nu_{J'}^\ext$ is a locally finite signed measure supported in $X$. Since $X$ is closed, has empty interior and contains no line (Lemma~\ref{lem:connected}), Lemma~\ref{lem:R} gives $\lambda=0$. By Lemma~\ref{lem:cone}(b), $\nu_J=\mu+\nu_J^\ext$ and $\nu_{J'}=\mu+\nu_{J'}^\ext$, so $\nu_J=\nu_{J'}$, contradicting Lemma~\ref{lem:commutator}.
+\end{proof}
+
+\begin{remark}[an alternative for real kernels]\auditonly\label{rem:elliptic}
+For $k=K$, the proof of Proposition~\ref{prop:key} can use $\partial_{\bar z}^2$ instead of $\cP$: it gives $\partial_z\lambda=0$, and $\partial_z$ is elliptic. For a real kernel, $Q_k$ is never elliptic (its symbol is odd under $\xi\mapsto-\xi$ and real up to a constant factor, so it vanishes on some line), which is why Lemma~\ref{lem:R} is used. For $k=\Real(aK+bC)$, $(a,b)\ne(0,0)$, one can instead argue as follows. Let $H=\widetilde G^{aK+bC}_J-\widetilde G^{aK+bC}_{J'}$, so that $\widetilde G^k_J-\widetilde G^k_{J'}=\Real H$. If $\Real H=c$ on $E$, then $\Real H=c$ on $U$ by Lemma~\ref{lem:taylor}. The function $h=\Imag H$ is real and $H=c+ih$ is bianalytic, so $\partial_{\bar z}^2h=0$ and $\partial_z^2h=\overline{\partial_{\bar z}^2h}=0$; writing $h=\alpha+\bar z\beta$ locally with $\alpha,\beta$ holomorphic, this forces $\alpha''=\beta''=0$, so on the connected set $U$, $h$ is a polynomial of degree at most one in each of $z$ and $\bar z$. Then $\partial_{\bar z}^2H=0$ in $\cD'$, and the second identity of Lemma~\ref{lem:Pfield}, together with its analogue $\partial_{\bar z}^2\widetilde G^C_J=\pi\partial_{\bar z}\nu_J^\ext$ (proved in the same way from $\partial_{\bar z}^2C=\pi\partial_{\bar z}\delta_0$), gives $(a\partial_z-b\partial_{\bar z})\lambda=0$. This first-order operator is elliptic if $|a|\ne|b|$ and is a complex multiple of a real directional derivative if $|a|=|b|$; in both cases $\lambda=0$ as in the proof of Lemma~\ref{lem:R}.
+\end{remark}
+
+\section{Finite groups}\label{sec:finite}
+
+In this section $G$ is finite. Then every element of $G$ is $L_u$ for some word $u$, because $L_j^{-1}$ is a positive power of $L_j$.
+
+\begin{lemma}\label{lem:density}
+For every $p\in E$, the set $\{S_ap:a\in\Wid\}$ is dense in $E$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in E$ and $n\ge1$, and put $b=x|n$. The element $L_b$ has some finite order $N$, so $a=b^N\in\Wid$, and $S_ap\in E_b\ni x$ with $\diam E_b\le r_{\max}^nD$.
+\end{proof}
+
+For a scalar kernel $k$, homogeneous of degree $-1$ with the bounds of Definition~\ref{def:admissible}, and $J\in\Wid$, let
+\[
+G^k_J(q)=\sum_{l\ge1}\bigl[F^k_J(S_J^lq)-\Phi_k(J)\bigr]\qquad(q\in E).
+\]
+As in the proof of Lemma~\ref{lem:field}(b), the series converges uniformly on $E$ and $G^k_J$ is continuous on $E$; for $k$ in the span, $G^k_J=\widetilde G^k_J$ on $E$ by \eqref{eq:fieldE}.
+
+\begin{lemma}\label{lem:conefields}
+Let $k$ be as above and suppose that $\Phi_k(w)=0$ for every $w\in\Wid$. Let $J,J'\in\Wid$.
+\begin{enumerate}
+\item[(a)] For every $u\in\Wid$, $G^k_J(S_uv_J)=-\Psi^k_u(S_uv_J)$.
+\item[(b)] $G^k_J-G^k_{J'}\equiv-G^k_{J'}(v_J)$ on $E$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+All words below are homothety words, so \eqref{eq:twistu}, \eqref{eq:KF} and \eqref{eq:KFp} hold for $k$ with all twists equal to the identity. We write $\Psi_u,F_J,\Phi$ for $\Psi^k_u,F^k_J,\Phi_k$.
+
+(a) Let $w_n=uJ^n$ and $q_n=x_{w_n}$, so that $S_u^{-1}q_n=S_J^nq_n\in E_{J^n}$. By \eqref{eq:KF} and \eqref{eq:KFp},
+\[
+0=\Phi(w_n)=\Psi_u(q_n)+\Psi_{J^n}(S_J^nq_n)=\Psi_u(q_n)+\sum_{i=1}^nF_J(S_J^iq_n),
+\]
+and $\Phi(J)=0$, so $0=\Psi_u(q_n)+\sum_{i=1}^n[F_J(S_J^iq_n)-\Phi(J)]$. Let $q=S_uv_J$. Then $|q_n-q|=r_u|S_J^nq_n-v_J|\le r_ur_J^nD\to0$, and $\Psi_u$ is continuous at $q\in E_u$. For $n$ large, $S_J^iq_n$ and $S_J^iq$ are points of $E_J$ at distance $r_J^i|q_n-q|<r_J\delta_1/2$, so by Lemma~\ref{lem:cyl}(b) $\sum_{i\le n}|F_J(S_J^iq_n)-F_J(S_J^iq)|\le C|q_n-q|\to0$; and the tail $\sum_{i>n}$ of the series for $G^k_J(q)$ tends to $0$. Hence $G^k_J(q)=-\Psi_u(q)$.
+
+(b) Let $a\in\Wid$ and apply (a) to $u=aJ'^n$. With $s_n=S_{J'}^nv_J\in E_{J'^n}$ we have $S_uv_J=S_as_n$, and by \eqref{eq:KF}, \eqref{eq:KFp} and $\Phi(J')=0$,
+\[
+\Psi_{aJ'^n}(S_as_n)=\Psi_a(S_as_n)+\sum_{i=1}^n\bigl[F_{J'}(S_{J'}^iv_J)-\Phi(J')\bigr].
+\]
+So $G^k_J(S_as_n)=-\Psi_a(S_as_n)-\sum_{i=1}^n[F_{J'}(S_{J'}^iv_J)-\Phi(J')]$. As $n\to\infty$, $S_as_n\to S_av_{J'}$; by continuity of $G^k_J$ on $E$ and of $\Psi_a$ on $E_a$, $G^k_J(S_av_{J'})=-\Psi_a(S_av_{J'})-G^k_{J'}(v_J)$. By (a) for $J'$ and $u=a$, $G^k_{J'}(S_av_{J'})=-\Psi_a(S_av_{J'})$. Hence $(G^k_J-G^k_{J'})(S_av_{J'})=-G^k_{J'}(v_J)$ for all $a\in\Wid$, and Lemma~\ref{lem:density} and continuity give (b).
+\end{proof}
+
+\begin{corollary}\label{cor:witness}
+Let $E$ be an SSC self-similar $1$-set not contained in a line, with $G$ finite, and let $k\in\spn_\C\{K,\bar K,C,\bar C\}\setminus\{0\}$. Then $\Phi_k(w)\ne0$ for some $w\in\Wid$.
+\end{corollary}
+
+\begin{proof}
+Otherwise, let $N=|G|$, $J=1^N$ and $J'=2^N$. These are homothety words with $v_J=x_1\in E_1$ and $v_{J'}=x_2\in E_2$, so $v_J\ne v_{J'}$. By Lemma~\ref{lem:conefields}(b) and \eqref{eq:fieldE}, $\widetilde G^k_J-\widetilde G^k_{J'}$ is constant on $E$, contradicting Proposition~\ref{prop:key}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A} for finite $G$]
+By Corollary~\ref{cor:witness} with $k=K$ there is $w\in\Wid$ with $\Phi(w)\ne0$; $S_w$ is a homothety and $w\in W_K$. Lemma~\ref{lem:CM} gives $T^*_K1=\infty$ almost everywhere, the failure of principal values almost everywhere, and the unboundedness of $T_K$ on $L^2(\mu')$. Since $\cH|_E=\cH(E)\mu$, the statements for $\cH|_E$ follow.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B} for finite $G$]
+By Lemma~\ref{lem:basic}(d) it suffices to treat $\mu$. Suppose that $\|T_{k,\eps}\|\le\Theta$ for all $\eps>0$.
+
+\emph{Step 1: all transformed kernels are bounded.} Let $u$ be a word. For $f$ supported on $E_u$ and $x=S_ux'\in E_u$, \eqref{eq:CV} gives
+\[
+T_{k,\eps}f(x)=r_u\int_{|x'-y'|>\eps/r_u}k\bigl(r_uL_u(x'-y')\bigr)f(S_uy')\dd\mu(y')=T_{k\circ L_u,\eps/r_u}(f\circ S_u)(x').
+\]
+Since $\|f\circ S_u\|_{L^2(\mu)}^2=r_u^{-1}\|f\|_{L^2(\mu)}^2$, and similarly for the output restricted to $E_u$, this gives $\|T_{k\circ L_u,\eps'}\|\le\Theta$ for all $\eps'>0$. Every $g\in G$ is some $L_u$, so all $T_{k\circ g}$ are bounded on $L^2(\mu)$.
+
+\emph{Step 2: a vector-valued kernel over the group.} Let $V=\C^G$ and $\mathbf k(\zeta)=(k(g\zeta))_{g\in G}$. Then $\mathbf k(L_j\zeta)_g=\mathbf k(\zeta)_{gL_j}$, so $\mathbf k$ is a twisted kernel whose twists $\eps_j$ are permutations of coordinates, and $\mathbf k(L_u\zeta)_g=\mathbf k(\zeta)_{gL_u}$ shows that $\eps_u=\mathrm{id}$ if and only if $L_u=\mathrm{id}$; thus $W_{\mathbf k}=\Wid$. By Step 1 and Lemma~\ref{lem:cotlar}, $T^*_{\mathbf k}1\le\sum_{g}T^*_{k\circ g}1\in L^2(\mu)$ is finite almost everywhere. By Lemma~\ref{lem:CM}, $\Phi_{\mathbf k}(w)=0$ for every $w\in\Wid$; the coordinate $g=\mathrm{id}$ of $\Phi_{\mathbf k}(w)$ is $\Phi_k(w)$. This contradicts Corollary~\ref{cor:witness}.
+\end{proof}
+
+\begin{remark}[divergence almost everywhere]\auditonly\label{rem:capture}
+For finite $G$ and every $k\in\spn_\C\{K,\bar K,C,\bar C\}\setminus\{0\}$ one also has $T^*_k1=\infty$ $\mu$-almost everywhere, so the principal values of $T_k1$ fail almost everywhere; this gives a second proof of Theorem~\ref{thm:B} for finite $G$. Take $w\in\Wid$ with $\Phi_k(w)\ne0$ (Corollary~\ref{cor:witness}), and $M,n,n'$ as in the proof of Lemma~\ref{lem:CM}; for each $g\in G$ fix a word $t_g$ with $L_{t_g}=g^{-1}$. For any word $v$, the word $vt_{L_v}$ is a homothety word, so the transport step of Lemma~\ref{lem:CM} applies to it without any twist, and $T^*_k1>(M-c_0/\delta_1)/2$ on $\bigcup_vE_{vt_{L_v}w^{n'}}$. This set has full measure: cut a $\PP$-random sequence into consecutive blocks of length $\ell=\max_g|t_g|+n'|w|$; given the first $k$ blocks, with prefix $v$, the next block begins with $t_{L_v}w^{n'}$ with probability at least $\min_gr_{t_g}r_w^{n'}>0$.
+\end{remark}
+
+\section{Arbitrary linear parts}\label{sec:general}
+
+Now $G$ is arbitrary, and we work with $K$ and its twists $\eps_u=\eps_{L_u}$. For $x\in E$ let
+\[
+F(x)=\Psi_{x_1}(x),\qquad T^{(n)}1(x)=\Psi_{x|n}(x)=\int_{E\setminus E_{x|n}}K(x-y)\dd\mu(y),\qquad (Ug)(x)=\eps_{x_1}\,g(\sigma x).
+\]
+By \eqref{eq:KF} with $u=x_1$ and $v=(\sigma x)|(n-1)$,
+\begin{equation}\label{eq:recursion}
+T^{(n)}1=F+U\,T^{(n-1)}1,\qquad T^{(0)}1=0 .
+\end{equation}
+
+\begin{lemma}\label{lem:M1}
+If $T_K$ is bounded on $L^2(\mu)$, then $B:=\sup_{n\ge0}\sup_{x\in E}|T^{(n)}1(x)|<\infty$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:cotlar}, $\Theta:=\|T^*_K1\|_{L^2(\mu)}<\infty$. Fix $x\in E$ and $n$, let $u=x|n$ and $A_0=|T^{(n)}1(x)|=|\Psi_u(x)|$. By Lemma~\ref{lem:cyl}(c), $|\Psi_u(x')|\ge A_0-C_{\rm osc}$ for all $x'\in E_u$. For any word $v$ and $p\in E_{vu}$, \eqref{eq:KF} gives $\int_{E_v\setminus E_{vu}}K(p-y)\dd\mu(y)=\eps_v\Psi_u(S_v^{-1}p)$, of modulus at least $A_0-C_{\rm osc}$. By Lemma~\ref{lem:ball}, $T^*_K1\ge(A_0-C_{\rm osc}-3/\delta_1)/2$ on $\bigcup_vE_{vu}$, a set of full measure by Lemma~\ref{lem:blocks}. Since $\mu(E)=1$, this gives $A_0\le2\Theta+C_{\rm osc}+3/\delta_1$.
+\end{proof}
+
+\begin{lemma}\label{lem:livsic}
+If $B<\infty$, there is a Lipschitz function $\tilde h:E\to\C$ with $\tilde h=F+U\tilde h$ everywhere on $E$. Consequently
+\begin{equation}\label{eq:coboundary}
+T^{(n)}1(x)=\tilde h(x)-\eps_{x|n}\,\tilde h(\sigma^nx)\qquad(x\in E,\ n\ge0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{$F$ is Lipschitz on each $E_j$.} For $y,y'\in E_j$, $F(y)-F(y')=\int_{E\setminus E_j}[K(y-z)-K(y'-z)]\dd\mu(z)$. If $|y-y'|\le\delta_1/2$, the segment $[y,y']$ stays at distance at least $\delta_1/2$ from $E\setminus E_j$, so $|F(y)-F(y')|\le12|y-y'|/\delta_1^2$; otherwise $|F(y)-F(y')|\le2/\delta_1\le4|y-y'|/\delta_1^2$. Let $L_F=12/\delta_1^2$.
+
+\emph{A bounded measurable solution.} Let $h_N=N^{-1}\sum_{n=1}^NT^{(n)}1$; these are Borel functions with $|h_N|\le B$, and by \eqref{eq:recursion}
+\[
+h_N-F-Uh_N=N^{-1}\sum_{n=1}^N\bigl(UT^{(n-1)}1-UT^{(n)}1\bigr)=-N^{-1}\,UT^{(N)}1,
+\]
+whose sup-norm is at most $B/N$. With the real pairing $\langle g,f\rangle=\int\Real(g\bar f)\dd\mu$, which identifies $L^\infty(\mu;\C)$ with the dual of $L^1(\mu;\C)$, \eqref{eq:CV} shows that $U$ is the adjoint of $U^*f=\sum_jr_j\eps_j^{T}(f\circ S_j)$, where $\eps_j^T$ is the transpose of $\eps_{L_j}$ as a map of $\R^2$; and $\|U^*f\|_{L^1}\le\|f\|_{L^1}$. So $U$ is weak-$*$ continuous. Since $L^1(\mu)$ is separable, a subsequence of $(h_N)$ converges weak-$*$ to some $h$ with $|h|\le B$ and $h=F+Uh$ almost everywhere.
+
+\emph{The backward-orbit formula.} Fix a Borel representative $h$ and let $N_0$ be the null set where $h(y)\ne F(y)+\eps_{y_1}h(\sigma y)$. Since $\mu(S_v^{-1}(N_0\cap E_v))=r_v^{-1}\mu(N_0\cap E_v)=0$ for every word $v$, the set $E_2=\{x:S_vx\notin N_0\text{ for all words }v\}$ has full measure. For $x\in E_2$ and $v=v_1\cdots v_n$, the point $S_vx$ has first letter $v_1$ and $\sigma(S_vx)=S_{v_2\cdots v_n}x$; iterating the equation,
+\[
+h(S_vx)=\sum_{k=0}^{n-1}\eps_{v|k}\,F(S_{v_{k+1}\cdots v_n}x)+\eps_v\,h(x).
+\]
+For $x,x'\in E_2$ the points $S_{v_{k+1}\cdots v_n}x$ and $S_{v_{k+1}\cdots v_n}x'$ lie in $E_{v_{k+1}}$ at distance at most $r_{\max}^{n-k}|x-x'|$. As the twists are isometries,
+\begin{equation}\label{eq:lip}
+|h(x)-h(x')|\le|h(S_vx)-h(S_vx')|+\frac{L_Fr_{\max}}{1-r_{\max}}|x-x'| .
+\end{equation}
+
+\emph{Recurrence.} By Lusin's theorem there is a compact $\Lambda\subset E$ with $\mu(\Lambda)>1/2$ such that $h|_\Lambda$ is uniformly continuous. On $\Omega=\Sigma\times E$ with $\PP\times\mu$ let $\tau(j,x)=(\sigma j,S_{j_1}x)$, so that $\tau^n(j,x)=(\sigma^nj,S_{v_n}x)$ with $v_n=j_n\cdots j_1$. Since $\mu=\sum_ir_i(S_i)_*\mu$ and $j_1$ is independent of $\sigma j$, $\tau$ preserves $\PP\times\mu$. Writing $x=\pi(\xi)$, the map $(j,x)\mapsto(\dots,j_2,j_1\,|\,\xi_1,\xi_2,\dots)$ conjugates $\tau$ to the inverse of the two-sided Bernoulli shift on $\{1,\dots,m\}^{\Z}$ with weights $(r_j)$, which is ergodic. By Birkhoff's theorem and Fubini's theorem there is a full-measure set $E_1$ such that for $x\in E_1$ and $\PP$-almost every $j$ the frequency of $n$ with $S_{v_n}x\in\Lambda$ equals $\mu(\Lambda)>1/2$. For $x,x'\in E_3=E_1\cap E_2$ choose $j$ good for both; then $S_{v_n}x,S_{v_n}x'\in\Lambda$ for infinitely many $n$, and $|S_{v_n}x-S_{v_n}x'|\le r_{\max}^nD\to0$ along them. Applying \eqref{eq:lip} with $v=v_n$ gives $|h(x)-h(x')|\le L_Fr_{\max}(1-r_{\max})^{-1}|x-x'|$ for $x,x'\in E_3$.
+
+\emph{Extension.} $E_3$ has full measure, hence is dense in $E$, and $h|_{E_3}$ extends to a Lipschitz function $\tilde h$ on $E$ with $\tilde h=h$ almost everywhere. Both $\tilde h$ and $F+U\tilde h$ are continuous on $E$ ($F$ is Lipschitz on each relatively open set $E_j$, and $\sigma=S_j^{-1}$ there), and they agree almost everywhere because $\mu(\sigma^{-1}N)=\sum_j\mu(S_jN)=\mu(N)$ for $N\subset E$. Since $\supp\mu=E$, they agree everywhere. Finally \eqref{eq:coboundary} follows from \eqref{eq:recursion} by induction, using $\eps_{x_1}\eps_{(\sigma x)|(n-1)}=\eps_{x|n}$.
+\end{proof}
+
+\begin{lemma}\label{lem:spiral}
+Under the conclusion of Lemma~\ref{lem:livsic}, $\widetilde G_J=\tilde h(v_J)-\tilde h$ on $E$ for every rotation word $J$.
+\end{lemma}
+
+\begin{proof}
+Let $z\in E$ and $l\ge1$. Apply \eqref{eq:coboundary} with $x=S_J^lz$ and $n=l|J|$, so that $x|n=J^l$, $\sigma^nx=z$ and $\eps_{J^l}=\chi_J^l$, and use \eqref{eq:KFp}:
+\[
+\sum_{i=0}^{l-1}\chi_J^{\,i}F_J(S_J^{l-i}z)=\Psi_{J^l}(S_J^lz)=\tilde h(S_J^lz)-\chi_J^l\tilde h(z).
+\]
+Multiply by $\chi_J^{-l}$ and subtract the same identity at $z=v_J$:
+\[
+\sum_{s=1}^l\chi_J^{-s}\bigl[F_J(S_J^sz)-\Phi(J)\bigr]=\chi_J^{-l}\bigl[\tilde h(S_J^lz)-\tilde h(v_J)\bigr]+\tilde h(v_J)-\tilde h(z).
+\]
+As $l\to\infty$, the first term on the right is at most $\mathrm{Lip}(\tilde h)\,r_J^lD$ in modulus, and the left side tends to $\widetilde G_J(z)$ by \eqref{eq:fieldE}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+The second part was proved in Section~\ref{sec:finite}. For the first, by Lemma~\ref{lem:basic}(d) it suffices to treat $\mu$. Suppose $T_K$ is bounded on $L^2(\mu)$, and let $\tilde h$ be given by Lemmas~\ref{lem:M1} and \ref{lem:livsic}. Let $J=11$ and $J'=22$. Their linear parts $L_1^2$ and $L_2^2$ are rotations (the identity if $L_j$ is a reflection), and $v_J=x_1\ne x_2=v_{J'}$. By Lemma~\ref{lem:spiral}, $\widetilde G_J-\widetilde G_{J'}=\tilde h(v_J)-\tilde h(v_{J'})$ on $E$, a constant. This contradicts Proposition~\ref{prop:key}.
+\end{proof}
+
+This argument does not use Lemma~\ref{lem:CM}, so it gives a second proof of the first part of Theorem~\ref{thm:A} for finite $G$; it does not give divergence almost everywhere.
+
+\begin{lemma}\label{lem:average}
+Suppose $G$ is infinite and $T_k$ is bounded on $L^2(\mu)$, where $k=aK+bC+c\bar K+d\bar C$. Then $T_{aK}$, $T_{bC}$, $T_{c\bar K}$ and $T_{d\bar C}$ are bounded on $L^2(\mu)$.
+\end{lemma}
+
+\begin{proof}
+\emph{An irrational rotation is realised by a word.} If some $L_j$ is a rotation of infinite order, take $v=j$. Otherwise every $L_j$ has finite order, so the semigroup generated by the $L_j$ is $G$. The subgroup $G\cap SO(2)$ has index at most $2$ in the finitely generated group $G$, so it is finitely generated, abelian and infinite; a finitely generated abelian torsion group is finite, so $G\cap SO(2)$ contains a rotation $R$ of infinite order, and $R=L_v$ for some word $v$.
+
+\emph{All rotations of the kernel are bounded.} By Step~1 of the proof of Theorem~\ref{thm:B} for finite groups (which does not use finiteness), $\|T_{k\circ L_u,\eps}\|\le\Theta:=\sup_{\eps'}\|T_{k,\eps'}\|$ for every word $u$ and every $\eps>0$. The rotations $L_{v^n}=R^n$ are dense in $SO(2)$. For fixed $\eps$, $\theta\mapsto T_{k\circ R_\theta,\eps}$ is continuous in the Hilbert--Schmidt norm, since $|k(R_\theta\zeta)-k(R_{\theta'}\zeta)|\le c_0|\theta-\theta'|/\eps$ for $|\zeta|>\eps$ and $\mu\times\mu$ is finite. Hence $\|T_{k\circ R_\theta,\eps}\|\le\Theta$ for all $\theta$ and $\eps$, where $R_\theta\zeta=e^{i\theta}\zeta$.
+
+\emph{Separation of frequencies.} Since $k(R_\theta\zeta)=ae^{-3i\theta}K(\zeta)+be^{-i\theta}C(\zeta)+ce^{3i\theta}\bar K(\zeta)+de^{i\theta}\bar C(\zeta)$, we have $T_{aK,\eps}=(2\pi)^{-1}\int_0^{2\pi}e^{3i\theta}T_{k\circ R_\theta,\eps}\dd\theta$, so $\|T_{aK,\eps}\|\le\Theta$; the other three terms are treated in the same way.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+For finite $G$ see Section~\ref{sec:finite}. Let $G$ be infinite, and suppose $T_k$ is bounded on $L^2(\mu')$, hence on $L^2(\mu)$ (Lemma~\ref{lem:basic}(d)), where $k=aK+bC+c\bar K+d\bar C$. By Lemma~\ref{lem:average}, if $b\ne0$ or $d\ne0$ then $T_C$ is bounded on $L^2(\mu)$ (note $T_{\bar C,\eps}f=\overline{T_{C,\eps}\bar f}$), so by \cite{MMV96} $E$ is uniformly rectifiable, in particular rectifiable, contradicting Lemma~\ref{lem:pu}. If $a\ne0$ or $c\ne0$ then $T_K$ is bounded (as $T_{\bar K,\eps}f=\overline{T_{K,\eps}\bar f}$), contradicting Theorem~\ref{thm:A}. So $k=0$.
+\end{proof}
+
+\begin{remark}[the kernels $\bar z^n/z^{n+1}$]\auditonly\label{rem:Kn}
+The proof of Theorem~\ref{thm:A} applies to $K_n(z)=\bar z^n/z^{n+1}$, $n\ge1$. The twists are $\eps_L(c)=\omega^{-(2n+1)}c$ or $\omega^{-(2n+1)}\bar c$; the cone fields are polyanalytic of order $n+1$ (that is, annihilated by $\partial_{\bar z}^{n+1}$) off the cones; and $\partial_{\bar z}^{n+1}K_n=(-1)^n\pi\,\partial_z^n\delta_0$, from $K_n=\frac{(-1)^n}{n!}\partial_z^n(\bar z^n/z)$, so the analogue of Lemma~\ref{lem:Pfield} gives $\partial_z^n\lambda=0$, and $\partial_z^n$ is elliptic. Hence $T_{K_n}$ is unbounded on $L^2(\mu')$ for all $E$ and $\mu'$ as in Theorem~\ref{thm:A}.
+\end{remark}
+
+\section{The sector criterion}\label{sec:sector}
+
+\begin{proof}[Proof of Proposition~\ref{prop:C}]
+Write $y-v=\rho(y)e^{i\theta(y)}$ for $y\in E\setminus\{v\}$, with $\theta(y)\in[\theta_0,\theta_0+\beta]$ and $\beta\le\pi/3$. Then $K(v-y)=-e^{-3i\theta(y)}/\rho(y)$, and with $\theta_c=\theta_0+\beta/2$,
+\[
+-\Real\Bigl(e^{3i\theta_c}\int_{E\setminus E_J}K(v-y)\dd\mu(y)\Bigr)=\int_{E\setminus E_J}\frac{\cos\bigl(3(\theta(y)-\theta_c)\bigr)}{\rho(y)}\dd\mu(y).
+\]
+Since $3|\theta(y)-\theta_c|\le\pi/2$, the integrand is non-negative, and it vanishes only if $\beta=\pi/3$ and $y$ lies on one of the two boundary rays $R$ of the sector. If the integral vanished, $\mu$-almost every point of the non-empty relatively open set $E\setminus E_J$ would lie on the closed set $R$; as $\supp\mu=E$, this gives $E\setminus E_J\subset R$. Since $S_J$ is a positive homothety centred at $v$, it maps $R$ into itself, so $E=\{v\}\cup\bigcup_{n\ge0}S_J^n(E\setminus E_J)\subset R$ would lie in two lines, contrary to Lemma~\ref{lem:basic}(e). Hence $\Phi(J)\ne0$.
+
+For the second statement, let $p$ be a vertex of the polygon $\conv E$ with angle at most $\pi/3$, and let $\ell$ be a linear functional attaining its maximum over $\conv E$ only at $p$. Since $p$ is an extreme point, $p\in E$, so $p\in S_j(E)$ for some $j$. The set $S_j(\conv E)$ is a positive homothetic copy of $\conv E$ contained in $\conv E$, on which $\ell$ is maximal only at $S_j(p)$; since $p\in S_j(\conv E)$ and $\ell(p)=\max_{\conv E}\ell$, we get $S_j(p)=p$. So $S_j$ is a homothety centred at $p$, $E$ lies in the sector at $p$ spanned by $\conv E$, and the first part applies to $J=j$. The remaining conclusions follow from Lemma~\ref{lem:CM}, as in the proof of Theorem~\ref{thm:A} for finite $G$. A triangle has an angle at most $\pi/3$.
+\end{proof}
+
+The opening $\pi/3$ cannot be replaced by $2\pi/3$: the convex hull of the set $H_7(r_0^*)$ of Section~\ref{sec:numerics} is a regular hexagon, whose vertices are fixed points of homotheties of the system, and all first-level integrals of $K$ vanish there (within the error bounds of Table~\ref{tab:cm}). The condition is not necessary either: on the four-corner set of the same section (angles $\pi/2$) the first-level integrals of $K$ do not vanish.
+
+\section{Huovinen's example}\label{sec:huovinen}
+
+\begin{lemma}\label{lem:notflat}
+Let $A\subset\C$ be the attractor of contracting similarities $\phi_1,\dots,\phi_N$ with ratios $s_i$ (no separation condition), not contained in a line. Let $w(A)>0$ be its minimal width and $c_A=s_{\min}w(A)/\diam A$. Then for every $x\in A$ and $0<r\le\diam A$, the set $A\cap B(x,r)$ is not contained in any strip of width less than $c_Ar$.
+\end{lemma}
+
+\begin{proof}
+Write $x=\lim_n\phi_{\xi|n}(a_0)$ for a coding $\xi$, so that $x\in\phi_{\xi|n}(A)$ for all $n$, and let $n$ be minimal with $s_{\xi|n}\diam A<r$; then $n\ge1$. The set $\phi_{\xi|n}(A)$ lies in $A\cap B(x,r)$ and is similar to $A$ with ratio $s_{\xi|n}\ge s_{\min}s_{\xi|(n-1)}\ge s_{\min}r/\diam A$, so its minimal width is at least $c_Ar$.
+\end{proof}
+
+\subsection{The construction}
+We recall Huovinen's set $E_H$ \cite[\S3]{Huo01} in the form in which we use it. Fix integers $1=m_0<m_1<m_2<\cdots$ growing very fast (Huovinen requires $m_{k+1}>(16^{k+4}m_0\cdots m_k)^2$). Let $\mathcal I_0=\{[0,1]\}$. For odd $n$, $\mathcal I_n=\mathcal I_{n-1}\cup\{I+i|I|/m_n:I\in\mathcal I_{n-1}\}$. For even $n\ge2$, each segment $[x,y]\in\mathcal I_{n-1}$ (horizontal, possibly translated vertically) is replaced by the $m_n$ segments $[x+(2l-1)(y-x)/(2m_n),\,x+2l(y-x)/(2m_n)]$, $1\le l\le m_n$. Let $E_n=\bigcup\mathcal I_n$; then $E_H$ is the Hausdorff limit of $E_n$. Huovinen proves that $E_H$ is compact, AD-regular and purely unrectifiable, and the results recalled in Section~\ref{subsec:previous}. We use only the following elementary facts. All segments of $\mathcal I_n$ are horizontal, of a common length $\lambda_n$, with $\lambda_n=\lambda_{n-1}/(2m_n)$ for even $n$ and $\lambda_n=\lambda_{n-1}$ for odd $n$. Let $g_n=\lambda_n$ for even $n$ and $g_n=\lambda_n/m_n$ for odd $n$. Then:
+\begin{enumerate}
+\item[(H1)] distinct segments of $\mathcal I_n$ are at distance at least $g_n$;
+\item[(H2)] $g_{n+1}\le g_n/2$, and $g_{n+1}=g_n/m_{n+1}$ for even $n$;
+\item[(H3)] the Hausdorff distance between $E_n$ and $E_H$ is at most $2g_{n+1}$.
+\end{enumerate}
+Indeed, for odd $n$ the segments $I$ and $I+i\lambda_n/m_n$ are at distance $g_n$, and all other pairs are at distance at least $g_{n-1}-g_n\ge g_n$; for even $n$, the subsegments of one parent are separated by gaps of length $\lambda_n$, and subsegments of different parents are at distance at least $g_{n-1}=\lambda_{n-1}/m_{n-1}\ge\lambda_n$. This gives (H1), and (H2) follows from the definitions since $m_n$ is increasing. The Hausdorff distance between $E_n$ and $E_{n+1}$ is at most $g_{n+1}$ in both cases, so (H3) follows from (H2) by summing a geometric series.
+
+\begin{proof}[Proof of Proposition~\ref{prop:D}]
+Let $A\subset E_H$ be the attractor of finitely many contracting similarities, and suppose $A$ is not contained in a line. Let $x\in A$, let $n$ be even and $r=g_n/2$. If $y\in E_H\cap B(x,r)$, then by (H3) $x$ and $y$ are within $2g_{n+1}$ of segments $I,I'\in\mathcal I_n$, and $\dist(I,I')<r+4g_{n+1}=g_n(1/2+4/m_{n+1})<g_n$ once $m_{n+1}>8$; so $I=I'$ by (H1). Hence $E_H\cap B(x,r)$ lies in a horizontal strip of width $4g_{n+1}=(8/m_{n+1})\,r$. Since $m_{n+1}\to\infty$, for large even $n$ this contradicts Lemma~\ref{lem:notflat}. So $A$ is contained in a line, and $\cH(A)=0$ because $E_H$ is purely unrectifiable \cite{Huo01}. In particular $E_H$ itself, which has positive length, is not self-similar.
+
+For the second statement, fix $m\ge2$ and let
+\[
+S_{l,e}(z)=\frac{z}{2m}+\frac{2l-1}{2m}+\frac{ie}{m},\qquad 1\le l\le m,\ e\in\{0,1\}.
+\]
+One odd step followed by one even step of the construction, with $m_n=m$, replaces a segment $S_u([0,1])$ by the segments $S_uS_{l,e}([0,1])$; so the construction with all $m_n=m$ produces the attractor $H_m$ of these $2m$ maps of ratio $1/(2m)$, and $\sum r_j=1$. The rectangle $Q=[\frac1{2m-1},1]\times[0,\frac2{2m-1}]$ satisfies $S_{l,e}(Q)\subset Q$, so $H_m\subset Q$. The pieces $S_{l,e}(Q)$ are separated horizontally by gaps of length greater than $1/(2m)$ and vertically by gaps of length $(2m-2)/(m(2m-1))>0$, so SSC holds. $H_m$ contains the fixed points $\frac1{2m-1}$, $1$ and $\frac{1+2i}{2m-1}$, so it is not contained in a line. The map $S_{m,0}$ is a positive homothety with fixed point $1$. For $y\in Q$, the kernel $k_H(z)=xy^2/|z|^4=-k_{-1}(z)$ (with $z=x+iy$) satisfies $k_H(1-y)=(1-\Real y)(\Imag y)^2/|1-y|^4\ge0$, with equality only if $\Real y=1$ or $\Imag y=0$. The points of $H_m$ with $\Imag y=0$ lie in the $m^n$ cylinders of generation $n$ all of whose letters have $e=0$, of total measure $2^{-n}$; the points with $\Real y=1$ lie in the $2^n$ cylinders all of whose letters have $l=m$, of total measure $m^{-n}$. So both sets are $\mu$-null, and $\Phi_{k_H}((m,0))>0$. Since the system is rotation-free and $k_H$ is real, \cite[Theorem~2.3]{CM14} (or Lemma~\ref{lem:CM}) shows that $T_{k_H}$ is unbounded on $L^2(\cH|_{H_m})$; Theorem~\ref{thm:B} gives the same conclusion.
+\end{proof}
+
+Computed values of $\Phi_{k_H}((m,0))$ are $0.1754557$, $0.2177227$, $0.2333044$, $0.2446827$, $0.2488321$ for $m=2,3,4,6,8$ (Section~\ref{sec:numerics}). The point of Proposition~\ref{prop:D} is that Huovinen's construction avoids self-similarity by letting $m_n\to\infty$; each frozen version is excluded by Theorem~\ref{thm:B}, consistently with his result.
+
+\section{Computations}\label{sec:numerics}
+
+The following values were computed with the scripts in the directory \texttt{code/} accompanying this paper; they are illustrations, and no proof depends on them. The fixed-point integrals $\Phi_k(w)$ for $k=K,C$ are computed by splitting $E\setminus E_w$ into the pieces $E_{(w|i)j}$, $j\ne w_{i+1}$, refining them adaptively into cylinders, and replacing each cylinder $E_u$ by the mass $r_u$ at its barycentre $S_u(c)$, where $c=\int y\dd\mu(y)$ is the fixed point of $c\mapsto\sum_jr_jS_j(c)$. The first-order Taylor term then integrates to zero, and the remainder is bounded by $5|h|^2/\rho^3$ for $K$ and $|h|^2/\rho^3$ for $C$, where $\rho$ is a lower bound for the distance from $x_w$ to the cylinder, together with the exact second moment $\int_{E_u}|y-S_u(c)|^2\dd\mu=r_u^3V$, $V=\sum_jr_j|S_j(c)-c|^2/(1-\sum_jr_j^3)$, and a certified upper bound for $\diam E$. The bounds do not include floating-point rounding. Table~\ref{tab:cm} lists the output of \texttt{code/indep\_cm.py}, which was written for the audit independently of the original computations.
+
+\emph{The four-corner set} has the four maps $z\mapsto v+(z-v)/4$, $v\in\{1+i,-1+i,-1-i,1-i\}$ (letters $1,\dots,4$ in this order). It is rotation-free; by symmetry the four first-level integrals of $K$ have equal modulus.
+
+\emph{The family $H_7(r_0)$} has the six maps $z\mapsto r_1z+(1-r_1)\zeta^k$, $\zeta=e^{i\pi/3}$, $k=0,\dots,5$ (letters $0,\dots,5$), and the centre map $z\mapsto r_0z$ (letter $6$), with $6r_1+r_0=1$; SSC holds for $0<r_1<1/6$, since $E\subset\overline{B(0,1)}$. The centre integral of $K$ vanishes by sixfold symmetry, and the vertex integrals are $\Phi(k)=(-1)^k\Phi(0)$ with $\Phi(0)$ real. At $r_0=r_0^*$ all seven first-level integrals of $K$ vanish, while some second-level integrals do not: the witness of Theorem~\ref{thm:A} need not be a letter.
+
+\emph{The frozen Huovinen sets} $H_m$ are those of Proposition~\ref{prop:D}, with the letter $(m,0)$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lllll}
+\toprule
+set & word & kernel & value & bound\\
+\midrule
+four-corner & $1$ & $K$ & $-0.002604204(1+i)$ & $2.4\cdot10^{-11}$\\
+four-corner & $1$ & $C$ & $0.231336726(1-i)$ & $4.8\cdot10^{-12}$\\
+four-corner & $14$ & $K$ & $0.003197078$ & $2.9\cdot10^{-11}$\\
+four-corner & $14$ & $k_{t_*}$ & $0.002286831$ & $2.2\cdot10^{-11}$\\
+$H_7(r_0^*)$ & $0,\dots,6$ & $K$ & $0$ & $3.0\cdot10^{-10}$\\
+$H_7(r_0^*)$ & $02$ & $K$ & $-0.102228378$ & $2.4\cdot10^{-10}$\\
+$H_7(r_0^*)$ & $06$ & $K$ & $-0.052399490$ & $2.2\cdot10^{-10}$\\
+$H_2$ & $(2,0)$ & $k_H$ & $0.1754557$ & $9.2\cdot10^{-11}$\\
+$H_3$ & $(3,0)$ & $k_H$ & $0.2177227$ & $6.7\cdot10^{-11}$\\
+$H_4$ & $(4,0)$ & $k_H$ & $0.2333044$ & $8.2\cdot10^{-11}$\\
+$H_6$ & $(6,0)$ & $k_H$ & $0.2446827$ & $3.3\cdot10^{-11}$\\
+$H_8$ & $(8,0)$ & $k_H$ & $0.2488321$ & $8.0\cdot10^{-9}$\\
+\bottomrule
+\end{tabular}
+\caption{Fixed-point integrals, normalised by $\mu(E)=1$; $k_H(z)=xy^2/|z|^4$. On the four-corner set the four first-level integrals of $k_t$ vanish at $t=t_*=-0.747185700$ (known to $\pm2.6\cdot10^{-11}$), but the second-level integral does not. The parameter $r_0^*=0.1764167006$ is located to $\pm1.7\cdot10^{-10}$ by bisection; the stated vanishing at $r_0^*$ holds within the error bounds.}
+\label{tab:cm}
+\end{table}
+
+\emph{Energy ratios (numerical, heuristic).} Let $\mu_L=\sum_{|w|=L}r_w\delta_{S_w(x_1)}$, let
+\[
+Q_L(k)=\sum_{a,b,c\text{ distinct}}\mu_L(\{a\})\,\mu_L(\{b\})\,\mu_L(\{c\})\,k(a-b)\,\overline{k(a-c)},
+\]
+the sum over atoms of $\mu_L$ (that is, $\|T_k1\|^2_{L^2(\mu_L)}$ without its diagonal terms), and let $J_L(k)=3(Q_L(k)-Q_{L-1}(k))$ be its increment per level. Heuristically, $\|T_{k,\eps}1\|_{L^2(\mu)}^2$ grows like a multiple of $J_L(k)$ times the number of levels above $\eps$, so $J_L(K)/J_L(C)$ measures how close $K$ comes to being bounded on the set, in units of the Cauchy kernel; we do not prove or use this. For the rotated families $z\mapsto v+e^{i\alpha}(z-v)/m$, with $v$ running over the hexagon vertices and $0$ ($m=7$), the vertices $e^{i\pi/2+2\pi ik/3}$ of a triangle ($m=3$), or the four corners above ($m=4$), the ratios computed by \texttt{code/twisted\_scan.py} and extrapolated from levels $L\le5$, $8$ and $7$ respectively are as follows. For the hexagon with centre, on the scanned angles (multiples of $\pi/12$) the ratio is $\pi/3$-periodic in $\alpha$ and lies between $0.0147$ (at $\alpha\equiv\pi/6$) and $0.0194$ (at $\alpha\equiv0$), and equals $0.0193$, $0.0156$, $0.0164$ at the irrational angles $\alpha=1$, $\sqrt2$, $(3-\sqrt5)\pi$, where $G$ is infinite. For the triangle the values on the scanned angles lie between $0.0518$ and $0.0795$, and they are $0.0792$, $0.0640$, $0.0509$ at the three irrational angles. For the four-corner set the ratio is $0.0032$ at $\alpha=0$, but this value changed by about $6\%$ in the extrapolation and is uncertain at that level. In all cases computed, $K$ is small compared with the Cauchy kernel but not balanced.
+
+\section{What remains open}\label{sec:open}
+
+We do not answer Problem~\ref{prob:JN}. The following cases are not covered by our results.
+
+\begin{enumerate}
+\item \emph{AD-regular sets that are not self-similar.} This is the question itself. Our argument uses exact repetition at all scales: the rigidity step compares two infinite cones, each an exact blow-up of $E$, and the Livšic step needs a single cocycle over a shift. Natural next cases are sets built from finitely many patterns (graph-directed or Moran-type constructions); Huovinen's example for $k_{-1}$ shows that letting the pattern change from scale to scale can produce bounded operators for some kernel in the span, at least on a subset of positive length.
+\item \emph{Self-similar sets whose pieces touch.} If $\sum r_j=1$ and $0<\cH(E)<\infty$, the open set condition holds \cite{Sch94}, but the pieces may touch. The separation constant $\delta_1$ enters Lemmas~\ref{lem:cyl}, \ref{lem:ball}, \ref{lem:M1} and \ref{lem:livsic}, and the relative openness of cylinders is used throughout.
+\item \emph{Principal values for infinite groups.} For infinite $G$, Theorem~\ref{thm:A} gives unboundedness but not the failure of principal values almost everywhere.
+\item \emph{Other kernels.} Kernels $\Omega(\theta)/r$ for which the odd trigonometric polynomial $\Omega$ involves frequencies other than $\pm1$ and $\pm3$ are not treated, except for the single kernels $K_n$ of Remark~\ref{rem:Kn}.
+\end{enumerate}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{99}
+
+\bibitem{Cho09} V. Chousionis, \emph{Singular integrals on Sierpinski gaskets}, Publ. Mat. \textbf{53} (2009), no.~1, 245--256.
+
+\bibitem{CM14} V. Chousionis and P. Mattila, \emph{Singular integrals on self-similar sets and removability for Lipschitz harmonic functions in Heisenberg groups}, J. Reine Angew. Math. \textbf{691} (2014), 29--60; arXiv:1012.2281.
+
+\bibitem{CMPT12} V. Chousionis, J. Mateu, L. Prat and X. Tolsa, \emph{Calder\'on--Zygmund kernels and rectifiability in the plane}, Adv. Math. \textbf{231} (2012), no.~1, 535--568.
+
+\bibitem{CU15} V. Chousionis and M. Urba\'nski, \emph{Homogeneous kernels and self similar sets}, Indiana Univ. Math. J. \textbf{64} (2015), no.~2, 411--431; arXiv:1309.6242.
+
+\bibitem{Chu17} P. Chunaev, \emph{A new family of singular integral operators whose $L^2$-boundedness implies rectifiability}, J. Geom. Anal. \textbf{27} (2017), no.~4, 2725--2757.
+
+\bibitem{CMT19} P. Chunaev, J. Mateu and X. Tolsa, \emph{Singular integrals unsuitable for the curvature method whose $L^2$-boundedness still implies rectifiability}, J. Anal. Math. \textbf{138} (2019), no.~2, 741--764; arXiv:1607.07663.
+
+\bibitem{CMT20} P. Chunaev, J. Mateu and X. Tolsa, \emph{A family of singular integral operators which control the Cauchy transform}, Math. Z. \textbf{294} (2020), no.~3--4, 1283--1340; arXiv:1803.02854.
+
+\bibitem{Dav01} G. David, \emph{Des int\'egrales singuli\`eres born\'ees sur un ensemble de Cantor}, C. R. Acad. Sci. Paris S\'er. I Math. \textbf{332} (2001), no.~5, 391--396.
+
+\bibitem{Huo97} P. Huovinen, \emph{Singular integrals and rectifiability of measures in the plane}, Ann. Acad. Sci. Fenn. Math. Diss. \textbf{109} (1997).
+
+\bibitem{Huo01} P. Huovinen, \emph{A nicely behaved singular integral on a purely unrectifiable set}, Proc. Amer. Math. Soc. \textbf{129} (2001), no.~11, 3345--3351.
+
+\bibitem{HW41} W. Hurewicz and H. Wallman, \emph{Dimension Theory}, Princeton Mathematical Series~4, Princeton University Press, Princeton, 1941.
+
+\bibitem{Hut81} J. E. Hutchinson, \emph{Fractals and self-similarity}, Indiana Univ. Math. J. \textbf{30} (1981), no.~5, 713--747.
+
+\bibitem{JM21} B. Jaye and T. Merch\'an, \emph{The Huovinen transform and rectifiability of measures}, preprint (2021), arXiv:2103.01155.
+
+\bibitem{JN18} B. Jaye and F. Nazarov, \emph{Three revolutions in the kernel are worse than one}, Int. Math. Res. Not. IMRN \textbf{2018}, no.~23, 7305--7317; arXiv:1307.3678.
+
+\bibitem{Leg99} J.-C. L\'eger, \emph{Menger curvature and rectifiability}, Ann. of Math. (2) \textbf{149} (1999), no.~3, 831--869.
+
+\bibitem{Liv72} A. N. Liv\v{s}ic, \emph{Cohomology of dynamical systems}, Math. USSR Izv. \textbf{6} (1972), 1278--1301.
+
+\bibitem{Mat82} P. Mattila, \emph{On the structure of self-similar fractals}, Ann. Acad. Sci. Fenn. Ser. A I Math. \textbf{7} (1982), 189--195.
+
+\bibitem{Mat95} P. Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces}, Cambridge Studies in Advanced Mathematics~44, Cambridge University Press, Cambridge, 1995.
+
+\bibitem{Mat23} P. Mattila, \emph{Rectifiability: a survey}, London Math. Soc. Lecture Note Ser.~483, Cambridge University Press, Cambridge, 2023; arXiv:2112.00540.
+
+\bibitem{MMV96} P. Mattila, M. S. Melnikov and J. Verdera, \emph{The Cauchy integral, analytic capacity, and uniform rectifiability}, Ann. of Math. (2) \textbf{144} (1996), no.~1, 127--136.
+
+\bibitem{NTV98} F. Nazarov, S. Treil and A. Volberg, \emph{Weak type estimates and Cotlar inequalities for Calder\'on--Zygmund operators on nonhomogeneous spaces}, Int. Math. Res. Not. \textbf{1998}, no.~9, 463--487.
+
+\bibitem{Sch94} A. Schief, \emph{Separation properties for self-similar sets}, Proc. Amer. Math. Soc. \textbf{122} (1994), no.~1, 111--115.
+
+\bibitem{Tol00} X. Tolsa, \emph{Principal values for the Cauchy integral and rectifiability}, Proc. Amer. Math. Soc. \textbf{128} (2000), no.~7, 2111--2119.
+
+\bibitem{Tol14} X. Tolsa, \emph{Analytic Capacity, the Cauchy Transform, and Non-homogeneous Calder\'on--Zygmund Theory}, Progress in Mathematics~307, Birkh\"auser/Springer, Cham, 2014.
+
+\end{thebibliography}
+
+\end{document}
