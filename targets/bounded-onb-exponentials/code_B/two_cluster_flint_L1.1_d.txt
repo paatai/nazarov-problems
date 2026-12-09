@@ -1,0 +1,4 @@
+# L = 1.1, prec = 8000 bits; n, D/n, sup GS (all), sup GS (block 2), worst l, lambda, ball radius, time
+n= 128 D/n= 1.00  GS= 2.4036  block2= 2.4036  worst l= 111  lam=1.6976  rad=0.0e+00    33.9s
+n= 128 D/n= 2.00  GS= 2.4097  block2= 2.4097  worst l=  75  lam=1.6803  rad=0.0e+00    37.6s
+n= 128 D/n= 3.00  GS= 2.4490  block2= 2.4490  worst l= 108  lam=1.6493  rad=0.0e+00    41.4s

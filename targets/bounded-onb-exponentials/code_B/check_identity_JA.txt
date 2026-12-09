@@ -1,0 +1,11 @@
+(a) identity: max |S_n - (A_(n-1) - boundary)| = 1.98e-50
+(b) Lemma JA: worst |A_m(phi)|/bound over admissible (m, Lam, phi), for several delta
+  delta = 0.1: bound = 3.6854, worst ratio = 0.1932 at (Lam, phi, m, |A|) = (3, '1.571', 2, '0.7121')
+  delta = 0.3: bound = 3.1144, worst ratio = 0.2287 at (Lam, phi, m, |A|) = (3, '1.571', 2, '0.7121')
+  delta = 0.6: bound = 2.8678, worst ratio = 0.2483 at (Lam, phi, m, |A|) = (3, '1.571', 2, '0.7121')
+  delta = 1.0: bound = 2.806, worst ratio = 0.1054 at (Lam, phi, m, |A|) = (3, '1.361', 1, '0.2958')
+(c) |A_m(phi)| at the turning point m = floor(Lam sin phi), phi = pi/2 (no margin): 
+  Lam = 10: |A_m(pi/2)| = 0.84588
+  Lam = 100: |A_m(pi/2)| = 0.75723
+  Lam = 1000: |A_m(pi/2)| = 0.71016
+  Lam = 3000: |A_m(pi/2)| = 0.69709

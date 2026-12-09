@@ -1,0 +1,4 @@
+best split: D = sigma (n+1) with sigma = 1.17; below regime support length Lb = 1.24
+  above (L = 3): sup_I|S_n| <= 3.6725, kappa >= 0.8243, sup_I|g| <= 5.1465, C = 3.3038
+  below (L = 1.24): sup_I|g| <= 3.7098, C = 3.2965
+  => Theorem B1 constant C = 3.3038 (n >= 2; n = 1 is Theorem A)

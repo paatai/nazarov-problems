@@ -1,0 +1,10 @@
+# L = 3.0, prec = 3000; n, D/n, central sup (all, block 2), pointwise sup/barrier rho, radius, time
+n=  16 D/n= 1.00  centre= 1.4769  centre2= 1.4769  rho=2.0192  rad=0.0e+00     0.3s
+n=  16 D/n= 1.50  centre= 1.5961  centre2= 1.5961  rho=2.0690  rad=0.0e+00     0.3s
+n=  16 D/n= 3.00  centre= 1.1906  centre2= 1.1906  rho=1.6578  rad=0.0e+00     0.3s
+n=  32 D/n= 1.00  centre= 1.7346  centre2= 1.7346  rho=2.3643  rad=0.0e+00     2.1s
+n=  32 D/n= 1.50  centre= 1.9799  centre2= 1.9799  rho=2.6117  rad=0.0e+00     2.1s
+n=  32 D/n= 3.00  centre= 1.2221  centre2= 1.2221  rho=1.7048  rad=0.0e+00     2.1s
+n=  64 D/n= 1.00  centre= 1.9740  centre2= 1.9740  rho=2.6885  rad=0.0e+00     4.8s
+n=  64 D/n= 1.50  centre= 2.1421  centre2= 2.1421  rho=2.8191  rad=0.0e+00     4.9s
+n=  64 D/n= 3.00  centre= 1.2379  centre2= 1.2379  rho=1.7291  rad=0.0e+00     4.9s

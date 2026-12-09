@@ -1,0 +1,17 @@
+# L = 1.1, prec = 3000 bits; n, D/n, sup GS (all), sup GS (block 2), worst l, lambda, ball radius, time
+n=  16 D/n= 1.75  GS= 2.4002  block2= 2.3672  worst l=  10  lam=1.6670  rad=0.0e+00     0.4s
+n=  16 D/n= 2.00  GS= 2.4108  block2= 2.4108  worst l=  10  lam=1.6593  rad=0.0e+00     0.3s
+n=  32 D/n= 1.75  GS= 2.4112  block2= 2.4112  worst l=  31  lam=1.6970  rad=0.0e+00     2.0s
+n=  32 D/n= 2.00  GS= 2.4067  block2= 2.4067  worst l=  24  lam=1.6857  rad=0.0e+00     2.1s
+n=  64 D/n= 1.75  GS= 2.4185  block2= 2.4185  worst l=  59  lam=1.6790  rad=0.0e+00     4.4s
+n=  64 D/n= 2.00  GS= 2.4234  block2= 2.4234  worst l=  60  lam=1.6805  rad=0.0e+00     4.9s
+# L = 1.1, prec = 3000 bits; n, D/n, sup GS (all), sup GS (block 2), worst l, lambda, ball radius, time
+n=  16 D/n= 2.50  GS= 2.4002  block2= 2.3845  worst l=  11  lam=1.6472  rad=0.0e+00     0.3s
+n=  16 D/n= 3.00  GS= 2.4006  block2= 2.4006  worst l=  11  lam=1.6442  rad=0.0e+00     0.3s
+n=  16 D/n= 3.50  GS= 2.4217  block2= 2.4217  worst l=  12  lam=1.6510  rad=0.0e+00     0.3s
+n=  32 D/n= 2.50  GS= 2.4002  block2= 2.3885  worst l=  26  lam=1.6589  rad=0.0e+00     2.3s
+n=  32 D/n= 3.00  GS= 2.4448  block2= 2.4448  worst l=  27  lam=1.6445  rad=0.0e+00     2.2s
+n=  32 D/n= 3.50  GS= 2.4642  block2= 2.4642  worst l=  29  lam=1.6500  rad=0.0e+00     2.2s
+n=  64 D/n= 2.50  GS= 2.4031  block2= 2.4031  worst l=  42  lam=1.6742  rad=0.0e+00     5.0s
+n=  64 D/n= 3.00  GS= 2.4435  block2= 2.4435  worst l=  52  lam=1.6459  rad=0.0e+00     4.9s
+n=  64 D/n= 3.50  GS= 2.4648  block2= 2.4648  worst l=  62  lam=1.6445  rad=0.0e+00     4.9s

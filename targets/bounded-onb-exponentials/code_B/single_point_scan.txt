@@ -1,0 +1,29 @@
+sup_I |g| for GS (P_{n-1} first, e_D last), semicircle weight on an interval of length L centred at 1/2
+
+L = 3.0:  critical ratio D/n = 2/L = 0.6667;  crossing-inside-I window D/n in [2/L, 2/sqrt(L^2-1)] = [0.6667, 0.7071]
+  n=   16: max over D/n in [0.3,3] of sup_I|g| =  1.3943 at D/n = 0.88;  at D = 2n/L:  1.1673;  crit/n^(1/6) = 0.7353
+  n=   64: max over D/n in [0.3,3] of sup_I|g| =  1.6745 at D/n = 0.75;  at D = 2n/L:  1.3415;  crit/n^(1/6) = 0.6707
+  n=  256: max over D/n in [0.3,3] of sup_I|g| =  2.0696 at D/n = 0.70;  at D = 2n/L:  1.5934;  crit/n^(1/6) = 0.6323
+  n= 1024: max over D/n in [0.3,3] of sup_I|g| =     inf at D/n = 0.30;  at D = 2n/L:  1.9351;  crit/n^(1/6) = 0.6095
+  profile n=256: 0.400:1.095, 0.500:1.124, 0.600:1.252, 0.650:1.450, 0.633:1.360, 0.667:1.593, 0.687:1.905, 0.707:1.895, 0.742:1.626, 1.200:1.075, 1.500:1.040, 2.000:1.020, 3.000:1.008
+
+L = 2.5:  critical ratio D/n = 2/L = 0.8000;  crossing-inside-I window D/n in [2/L, 2/sqrt(L^2-1)] = [0.8000, 0.8729]
+  n=   16: max over D/n in [0.3,3] of sup_I|g| =  1.3941 at D/n = 1.05;  at D = 2n/L:  1.1673;  crit/n^(1/6) = 0.7353
+  n=   64: max over D/n in [0.3,3] of sup_I|g| =  1.6767 at D/n = 0.91;  at D = 2n/L:  1.3415;  crit/n^(1/6) = 0.6707
+  n=  256: max over D/n in [0.3,3] of sup_I|g| =  2.0696 at D/n = 0.84;  at D = 2n/L:  1.5934;  crit/n^(1/6) = 0.6323
+  n= 1024: max over D/n in [0.3,3] of sup_I|g| =     nan at D/n = 0.30;  at D = 2n/L:  1.9351;  crit/n^(1/6) = 0.6095
+  profile n=256: 0.400:1.105, 0.500:1.115, 0.600:1.131, 0.650:1.155, 0.760:1.360, 0.800:1.593, 0.824:1.905, 0.873:1.722, 0.917:1.544, 1.200:1.134, 1.500:1.070, 2.000:1.031, 3.000:1.011
+
+L = 2.0:  critical ratio D/n = 2/L = 1.0000;  crossing-inside-I window D/n in [2/L, 2/sqrt(L^2-1)] = [1.0000, 1.1547]
+  n=   16: max over D/n in [0.3,3] of sup_I|g| =  1.3943 at D/n = 1.32;  at D = 2n/L:  1.1673;  crit/n^(1/6) = 0.7353
+  n=   64: max over D/n in [0.3,3] of sup_I|g| =  1.6775 at D/n = 1.12;  at D = 2n/L:  1.3415;  crit/n^(1/6) = 0.6707
+  n=  256: max over D/n in [0.3,3] of sup_I|g| =  2.0697 at D/n = 1.05;  at D = 2n/L:  1.5934;  crit/n^(1/6) = 0.6323
+  n= 1024: max over D/n in [0.3,3] of sup_I|g| =     nan at D/n = 0.30;  at D = 2n/L:  1.9351;  crit/n^(1/6) = 0.6095
+  profile n=256: 0.400:1.150, 0.500:1.154, 0.600:1.158, 0.650:1.159, 0.950:1.360, 1.000:1.593, 1.030:1.905, 1.155:1.465, 1.212:1.432, 1.200:1.408, 1.500:1.152, 2.000:1.060, 3.000:1.022
+
+L = 1.5:  critical ratio D/n = 2/L = 1.3333;  crossing-inside-I window D/n in [2/L, 2/sqrt(L^2-1)] = [1.3333, 1.7889]
+  n=   16: max over D/n in [0.3,3] of sup_I|g| =  1.3943 at D/n = 1.76;  at D = 2n/L:  1.1921;  crit/n^(1/6) = 0.7510
+  n=   64: max over D/n in [0.3,3] of sup_I|g| =  1.6768 at D/n = 1.49;  at D = 2n/L:  1.3415;  crit/n^(1/6) = 0.6707
+  n=  256: max over D/n in [0.3,3] of sup_I|g| =  2.0696 at D/n = 1.40;  at D = 2n/L:  1.5934;  crit/n^(1/6) = 0.6323
+  n= 1024: max over D/n in [0.3,3] of sup_I|g| =     nan at D/n = 0.30;  at D = 2n/L:  1.9351;  crit/n^(1/6) = 0.6095
+  profile n=256: 0.400:1.320, 0.500:1.318, 0.600:1.313, 0.650:1.310, 1.267:1.360, 1.333:1.593, 1.373:1.905, 1.789:1.306, 1.878:1.289, 1.200:1.252, 1.500:1.539, 2.000:1.257, 3.000:1.057

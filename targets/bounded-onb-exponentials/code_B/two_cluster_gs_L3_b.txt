@@ -1,0 +1,6 @@
+# L = 3.0, dps = 300;  columns: n, D/n, GS, LR, lambda, smin(I - X*X), ||X*X||_1->1, time
+n= 64 D/n= 0.50  GS=  1.1123  LR=  1.4549  lam=0.7555  smin=  1.5e-150  eta=   2.486    16.8s
+n= 64 D/n= 1.00  GS=  1.9737  LR=  1.5685  lam=0.7715  smin=  3.49e-76  eta=   2.816    16.4s
+n= 64 D/n= 1.50  GS=  2.1421  LR=  1.7265  lam=0.7949  smin=  2.72e-36  eta=   2.473    16.0s
+n= 64 D/n= 2.00  GS=  1.6113  LR=  1.7258  lam=0.7994  smin=  9.53e-18  eta=    2.25    15.7s
+n= 64 D/n= 3.00  GS=  1.2811  LR=  1.4234  lam=0.7647  smin=  2.24e-10  eta=   2.071    16.9s
