@@ -739,6 +739,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   C′, C3, C4, sharpness and Cantor/Problem 10.2 coverage VALID; C5, C6 (N = 1 iff τ > 1/(16n⁵)), C7 VALID WITH FIXES; novelty: not found.
   **VERIFIED → N080 PARTIAL (stronger): exponent 2, sharp, for product sets (Theorem C), new Turán lemma for distances to a subspace (Lemma C1),
   unions / few-sign sections / perturbations** (AUDIT.md third-pass verdict; problems.yaml, sheet item (4), NOTE updated; README rebuilt).
+  Paper version 3 writer launched (19:28 PT; bc-e5d33cd4…).
 - bounded-onb-exponentials (N187) second pass launched (19:02 PT; constructor B, bc-e7b79ecf…): the paper's Problem prob:two (two clusters
   P_{n−1} ⊕ e_D P_{n−1}; first the point 0 of multiplicity n plus one point D ≍ n; weights suppressing endpoint layers, two-scale
   orthogonalisation, matrix orthogonal polynomials, MSS-type arguments).
