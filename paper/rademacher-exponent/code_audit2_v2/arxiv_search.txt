@@ -1,0 +1,41 @@
+== all:Rademacher AND all:Fourier AND all:series: 24 entries
+  2026-08-27 2608.26617v1 The k-Rank Taylor Family: Canonical Harmonic Lifts, Principal Parts, and Rademacher Series
+  2026-08-26 2608.25765v1 Frequency Domain Bootstrap for Functional Time Series
+  2025-04-02 2504.01384v3 On the efficient computation of Fourier coefficients of eta-quotients
+  2024-09-26 2409.17818v2 Precision Asymptotics for Partitions Featuring False-Indefinite Theta Functions
+  2023-12-04 2312.02129v2 Meromorphic CFTs have central charges c = 8$\mathbb{N}$: a proof based on the MLDE approach and Rademacher series
+  2023-04-25 2304.13025v2 The limiting distribution of Legendre paths
+  2022-02-03 2202.01561v1 Some problems of convergence of general Fourier series
+  2021-03-17 2103.09594v1 Some applications of the Menshov-Rademacher theorem
+  2020-06-23 2006.13323v1 Reciprocity formulas for Hall-Wilson-Zagier type Hardy-Berndt sums
+  2018-06-04 1806.01187v2 Maass forms and the mock theta function $f(q)$
+  2018-03-28 1803.10775v2 Exact Half-BPS Black Hole Entropies in CHL Models from Rademacher Series
+  2017-10-10 1710.03415v3 Rademacher Series for $η$-Quotients
+  2017-01-03 1701.00789v1 Algebraic structures spanned by differential-like operators on toy Fock spaces
+  2016-12-30 1612.09492v1 Algorithmically random Fourier series and Brownian motion
+  2015-07-09 1507.02340v1 Distribution of zeroes of Rademacher Taylor series
+  2013-12-03 1312.0696v1 A Rademacher Type Formula For Partitions and Overpartitions
+  2013-01-03 1301.0529v1 Log-integrability of Rademacher Fourier series, with applications to random analytic functions
+  2011-09-06 1109.1072v2 The partial sum process of orthogonal expansion as geometric rough process with Fourier series as an example---an improv
+  2011-06-05 1106.0871v2 Estimates for the Square Variation of Partial Sums of Fourier Series and their Rearrangements
+  2009-02-16 0902.2625v1 Thin sets of integers in Harmonic analysis and p-stable random Fourier series
+  2003-12-11 math/0312245v1 Quantized orthonormal systems: A non-commutative Kwapień theorem
+  2003-07-16 math-ph/0307033v1 Quantum $1/f$ Noise in Equilibrium: from Planck to Ramanujan
+  2001-12-07 math/0112076v2 Dedekind sums: a combinatorial-geometric viewpoint
+  2001-11-30 math/0111329v2 Explicit and efficient formulas for the lattice point count in rational polygons using Dedekind-Rademacher sums
+== abs:"log-integrability" AND abs:random: 4 entries
+  2025-10-07 2510.06161v3 Distribution of mixed character sums and extremal problems for Littlewood polynomials
+  2025-03-06 2503.04612v2 On the distribution of the angle between Oseledets spaces
+  2021-02-18 2102.09653v1 Real zeros of random trigonometric polynomials with dependent coefficients
+  2006-01-26 math/0601648v1 The maximum entropy ansatz in the absence of a time arrow: fractional pole models
+== abs:"Rademacher" AND abs:"distributional inequality": 0 entries
+== abs:"Turan" AND abs:"Rademacher": 0 entries
+== abs:"spreading lemma": 5 entries
+  2025-11-26 2511.21659v1 Nearly Tight Lower Bounds for Relaxed Locally Decodable Codes via Robust Daisies
+  2022-10-18 2210.09793v1 High-velocity tails of the inelastic and the multi-species mixture Boltzmann equations
+  2022-09-22 2209.11347v2 A second moment proof of the spread lemma
+  2020-10-06 2010.02541v2 On the size of maximal intersecting families
+  2003-01-20 math/0301217v2 Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions
+== abs:"random signs" AND abs:"logarithmic integrability": 0 entries
+== abs:"Nazarov" AND abs:"Nishry" AND abs:"Sodin": 0 entries
+== abs:"small shifts" AND abs:"exponential sums": 0 entries

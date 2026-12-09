@@ -1,0 +1,15 @@
+PASS Lemma 8.1, exhaustive: all subsets of Z/K (K = 4,6,8,9,10,12), all N | K, all shifts s <= 1/N on the grid, all threshold classes: 176032 (set, N, s) cases, 0 violations, 7034 cases with equality for some beta
+PASS Lemma 8.1, exact rational arithmetic, non-aligned arcs, 1-3 atoms, N in [1,24], s in [0,1/N]: 3000 configurations, 0 violations, max LHS/RHS = 0.8600, equalities = 0
+PASS Lemma 8.1, N = 1 form (no beta and leak terms), same sections, arbitrary s in [0,1]: 3000 configurations (+ the N = 1 cases above), 0 violations
+PASS Remark 8.2(a): both equality cases as stated (exact)
+PASS Remark 8.2(a), auditor's extra example: E = Omega x J_0, gamma = beta = 1, equality for N = 2, 3, 5, 7, 9, 15 (exact)
+PASS Lemma 8.3 dichotomy, end to end with toy n = 6 on Z/2^16 (cases (C) and (S), exact): case (C): 35 sets, case (S): 205 sets, 0 failures
+PASS Lemma 8.3 constants (B in {2000,3000,1e4}, several C_W, C_2, L up to 1e7); x_* = 4.5e-7; 94, 26, 39, 3.6; J <= 4n - 1: max log K_C/(C_5 L log L) = 0.165, max log K_S/(C_5 L^2) = 0.027
+PASS Proposition 8.5 vs the maximal solution of the recursion of Prop. 8.4 (grid DP, B = 2000, C_W = C_2 = 1, Lambda_* = 0, L in [L(x_*), L(x_*)+3]): 722989 grid points; max DP/F = 0.0376
+PASS Corollary 1.5(b): 2 lam <= C Lam^3 max{1,log Lam} implies Lam >= c (lam/log(e+lam))^(1/3), C in {1,50,1e6,1e15}
+PASS Corollary 1.5(c): int h^p <= 3 (A_2 p)^{3p} log^p(e+p) with the tail bound of (b) (numerical quadrature): C=1,p=1: 7.77e-04; C=1,p=2: 3.59e-07; C=1,p=5: 1.47e-17; C=1,p=20: 3.71e-71
+PASS Corollary 9.2: m(cap_{k<=n}(G - kt)) >= m(G)/2 for unions of arcs of length >= ell, 0 < t <= ell/(2n) (exact, non-aligned): 800 tests, 0 failures
+PASS Theorem 9.1 (C_7) and Corollary 9.2 (C_8): explicit constants bound the exact logarithms: max ratios 0.178 (C_7), 0.805 (C_8)
+PASS Remark 8.9: on span{phi_k}, T_E = 2^{-s}(Gram of p on G) (+) 2^{-s} m(G) I (exact sign enumeration, b = 0): min eigenvalue / mu(E) = 0.8441
+
+ALL PASS
