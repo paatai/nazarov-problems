@@ -859,7 +859,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Blind B (23:57 PT; level 2): R1 (sharp 100/101), R2 for arbitrary frequency sets (polynomial-approximation route), R3, R4 (open configuration,
   every D) proved; R5: Theorem G proved, Corollary G in the restricted form. **VERIFIED → N234 PARTIAL (stronger): Problem Q for progressions of
   clusters with s = o(n), every D (incl. s ≍ m ≍ √n), Theorem VW, Theorem G** (AUDIT.md; problems.yaml, sheet item (v), NOTE updated; README
-  rebuilt). Paper v2 writer launched.
+  rebuilt). Paper v2 writer launched (23:57 PT; bc-96537e29…).
   N060 constructor B done (22:34 PT; unaudited): prob:halfline answered NEGATIVELY — t_+^(β/2)dt is k-reflectionless (so (x_d)_+^((s−d+1)/2)dm_d is
   reflectionless for R^s; the paper's Prop G had excluded t_+^(β/2−1)); atomic self-similar half-line examples ν_{λ,κ} for every λ > 1 (hyperplanes
   accumulating at a hyperplane); prob:mixed YES (δ_{−1} + c_β t_+^(β/2)(1/(1+t) + (2−β)/(2β))dt); half-line + ∫^∞τ^(−β)dν < ∞ ⇒ single atom;
