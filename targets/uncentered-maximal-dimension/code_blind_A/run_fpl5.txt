@@ -1,0 +1,10 @@
+== triangle 16 (|V| = 136), k=1: tau_k = 1.000000 converged=True verified cost/|V| = 1.000000 min coverage = 1.000000 cols used=28 time=0.1s
+== triangle 16 (|V| = 136), k=2: tau_k = 1.000000 converged=True verified cost/|V| = 1.000000 min coverage = 1.000000 cols used=74 time=2.4s
+== diamond 16 (|V| = 144), k=1: tau_k = 1.000000 converged=True verified cost/|V| = 1.000000 min coverage = 1.000000 cols used=44 time=0.1s
+== diamond 16 (|V| = 144), k=2: tau_k = 1.000000 converged=True verified cost/|V| = 1.000000 min coverage = 1.000000 cols used=44 time=3.7s
+== star 20 (|V| = 126), k=1: tau_k = 1.000000 converged=True verified cost/|V| = 1.000000 min coverage = 1.000000 cols used=65 time=0.1s
+== star 20 (|V| = 126), k=2: tau_k = 1.000000 converged=True verified cost/|V| = 1.000000 min coverage = 1.000000 cols used=68 time=1.2s
+== diamond 17 minus centre (|V| = 144), k=1: tau_k = 1.000000 converged=True verified cost/|V| = 1.000000 min coverage = 1.000000 cols used=63 time=0.2s
+== diamond 17 minus centre (|V| = 144), k=2: tau_k = 1.000000 converged=True verified cost/|V| = 1.000000 min coverage = 1.000000 cols used=109 time=3.0s
+== triangle 24 (|V| = 300), k=1: tau_k = 1.000000 converged=True verified cost/|V| = 1.000000 min coverage = 1.000000 cols used=51 time=0.5s
+== triangle 24 (|V| = 300), k=2: tau_k = 1.000000 converged=True verified cost/|V| = 1.000000 min coverage = 1.000000 cols used=95 time=18.3s

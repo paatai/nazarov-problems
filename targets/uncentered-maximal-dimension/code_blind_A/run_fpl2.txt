@@ -1,0 +1,164 @@
+== square 9 minus centre voxel  (|V| = 80 voxels)
+#########
+#########
+#########
+#########
+####.####
+#########
+#########
+#########
+#########
+  k=1: tau_k = 1.000000  converged=True  iters=5  cols used=21  verified cost/|V| = 1.000000  min coverage = 1.000000  time=0.0s
+  k=2: tau_k = 1.000000  converged=True  iters=8  cols used=21  verified cost/|V| = 1.000000  min coverage = 1.000000  time=0.5s
+== square 11 minus centre voxel  (|V| = 120 voxels)
+###########
+###########
+###########
+###########
+###########
+#####.#####
+###########
+###########
+###########
+###########
+###########
+  k=1: tau_k = 1.000000  converged=True  iters=6  cols used=17  verified cost/|V| = 1.000000  min coverage = 1.000000  time=0.0s
+  k=2: tau_k = 1.000000  converged=True  iters=10  cols used=79  verified cost/|V| = 1.000000  min coverage = 1.000000  time=1.4s
+== square 10 minus off-centre voxel  (|V| = 99 voxels)
+##########
+##########
+##########
+###.######
+##########
+##########
+##########
+##########
+##########
+##########
+  k=1: tau_k = 1.000000  converged=True  iters=6  cols used=18  verified cost/|V| = 1.000000  min coverage = 1.000000  time=0.0s
+  k=2: tau_k = 1.000000  converged=True  iters=10  cols used=54  verified cost/|V| = 1.000000  min coverage = 1.000000  time=1.1s
+== square 11 minus 3 voxels  (|V| = 118 voxels)
+###########
+###########
+####.######
+###########
+###########
+#######.###
+###########
+###.#######
+###########
+###########
+###########
+  k=1: tau_k = 1.000000  converged=True  iters=7  cols used=25  verified cost/|V| = 1.000000  min coverage = 1.000000  time=0.0s
+  k=2: tau_k = 1.000000  converged=True  iters=11  cols used=58  verified cost/|V| = 1.000000  min coverage = 1.000000  time=1.5s
+== disk R=6 minus centre 2x2  (|V| = 108 voxels)
+....####....
+..########..
+.##########.
+.##########.
+############
+#####..#####
+#####..#####
+############
+.##########.
+.##########.
+..########..
+....####....
+  k=1: tau_k = 1.000000  converged=True  iters=6  cols used=29  verified cost/|V| = 1.000000  min coverage = 1.000000  time=0.0s
+  k=2: tau_k = 1.000000  converged=True  iters=10  cols used=47  verified cost/|V| = 1.000000  min coverage = 1.000000  time=1.1s
+== disk R=6 minus off-centre voxel  (|V| = 111 voxels)
+....####....
+..########..
+.##########.
+.##########.
+####.#######
+############
+############
+############
+.##########.
+.##########.
+..########..
+....####....
+  k=1: tau_k = 1.000000  converged=True  iters=7  cols used=33  verified cost/|V| = 1.000000  min coverage = 1.000000  time=0.1s
+  k=2: tau_k = 1.000000  converged=True  iters=12  cols used=43  verified cost/|V| = 1.000000  min coverage = 1.000000  time=1.8s
+== random 10x10 dens 0.92 #0  (|V| = 94 voxels)
+#.########
+#####..###
+##########
+#.#####.##
+##########
+##########
+##########
+##########
+########.#
+##########
+  k=1: tau_k = 1.000000  converged=True  iters=5  cols used=29  verified cost/|V| = 1.000000  min coverage = 1.000000  time=0.0s
+  k=2: tau_k = 1.000000  converged=True  iters=9  cols used=52  verified cost/|V| = 1.000000  min coverage = 1.000000  time=0.7s
+== random 10x10 dens 0.92 #1  (|V| = 90 voxels)
+####.#.###
+#########.
+##########
+###.######
+####..####
+###.######
+#.########
+##########
+##########
+.##.######
+  k=1: tau_k = 1.000000  converged=True  iters=7  cols used=33  verified cost/|V| = 1.000000  min coverage = 1.000000  time=0.0s
+  k=2: tau_k = 1.000000  converged=True  iters=11  cols used=38  verified cost/|V| = 1.000000  min coverage = 1.000000  time=1.0s
+== random 10x10 dens 0.92 #2  (|V| = 96 voxels)
+###.######
+##########
+.#########
+#########.
+#########.
+##########
+##########
+##########
+##########
+##########
+  k=1: tau_k = 1.000000  converged=True  iters=6  cols used=19  verified cost/|V| = 1.000000  min coverage = 1.000000  time=0.0s
+  k=2: tau_k = 1.000000  converged=True  iters=9  cols used=26  verified cost/|V| = 1.000000  min coverage = 1.000000  time=0.8s
+== random 12x12 dens 0.75 #0  (|V| = 104 voxels)
+#.#.####.##.
+##..########
+.##.####.###
+#..#..###.##
+#.###...####
+############
+#######..#.#
+#.#####.#.##
+...###..####
+.######..##.
+######.##..#
+##..##.#.###
+  k=1: tau_k = 1.000000  converged=True  iters=3  cols used=80  verified cost/|V| = 1.000000  min coverage = 1.000000  time=0.0s
+  k=2: tau_k = 1.000000  converged=True  iters=12  cols used=148  verified cost/|V| = 1.000000  min coverage = 1.000000  time=0.8s
+== random 12x12 dens 0.75 #1  (|V| = 109 voxels)
+#.####.####.
+#.##..#.###.
+###..#####..
+..#.######.#
+#####.######
+##########.#
+..#####.###.
+##.#.###..#.
+###.####.###
+.##########.
+##########.#
+####..##.###
+  k=1: tau_k = 1.000000  converged=True  iters=5  cols used=69  verified cost/|V| = 1.000000  min coverage = 1.000000  time=0.0s
+  k=2: tau_k = 1.000000  converged=True  iters=9  cols used=160  verified cost/|V| = 1.000000  min coverage = 1.000000  time=0.7s
+== cheese 2 levels m=3, inner 1  (|V| = 36 voxels)
+#.#...#.#
+##....##.
+.##....##
+#.##.#...
+##.##....
+.##.##...
+...#.##.#
+...##.##.
+....##.##
+  k=1: tau_k = 1.000000  converged=True  iters=1  cols used=36  verified cost/|V| = 1.000000  min coverage = 1.000000  time=0.0s
+  k=2: tau_k = 1.000000  converged=True  iters=1  cols used=144  verified cost/|V| = 1.000000  min coverage = 1.000000  time=0.0s

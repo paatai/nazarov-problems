@@ -1348,6 +1348,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   non-increasing f: ratio ≥ p/(p−1); Prop. 4.3 — products grow exponentially (cubes); balls: radial ≥ 2^(n/2−p), slabs ≥ 2^(−p)√((n+2)/2) — conjecture
   c_ball → ∞; Lemma 7.2 M_λ ≥ ((1+λ)/2)^n M_1; Prop. 7.3 balls n ≥ 3, p > n/(n−2): ε* ≤ (n−2)λ + O(n²λ²). [numerical] FPL on 453 voxel sets (exact
   partitions for 93). Missing: FPL_n. Blind statements A (R1–R7); hostile A and blind A launched.
+  Blind A done (13:21 PT, bc-7d4e0c52…; level 1): R1–R7 reconstructed, none false, no extra hypothesis (R2 needs |∂{Mf>t}| = 0, true for all but
+  countably many t; limit argument for the rest; FPL_{1,1} holds). FPL_{2,1} plausible: 846 voxel sets in ℝ² (and 8 in ℝ³) split exactly into boundary-
+  touching squares/cubes (evidence). Minor: in R7 the term (n/2)λ^(n−2) is redundant; R5(b)'s constant weak but correct. Awaiting hostile A.
 - cantor-sums-measure (N190 = P058-Q3, Leb(C_a + C_b) > 0 in the mysterious region; Pisot λ): note-writer + constructor A (bc-5528a556…): exact
   literature map of interval results beyond thickness, computer-assisted interval certification (recurrent-compact-set criterion) for explicit
   pairs/boxes such as (1/4, 1/3), numerics for (b).

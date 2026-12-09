@@ -1,0 +1,7 @@
+== cheese 2 levels m=3 inner 3 (27x27) (|V| = 324): tau_1 = 1.000000 converged=True iters=1 cols used=324 verified cost/|V| = 1.000000 min coverage = 1.000000 integral=True max side used=1 time=0.0s
+== carpet level 3 (27x27) (|V| = 512): tau_1 = 1.000000 converged=True iters=1 cols used=512 verified cost/|V| = 1.000000 min coverage = 1.000000 integral=True max side used=1 time=0.0s
+== sparse multiscale unit holes 27x27 (|V| = 720): tau_1 = 1.000000 converged=True iters=15 cols used=103 verified cost/|V| = 1.000000 min coverage = 1.000000 integral=False max side used=8 time=6.1s
+== two-scale lattice N=24 (2x2 holes period 8, unit holes period 5) (|V| = 516): tau_1 = 1.000000 converged=True iters=11 cols used=187 verified cost/|V| = 1.000000 min coverage = 1.000000 integral=True max side used=4 time=1.1s
+== hole lattice N=25 D=6 (|V| = 609): tau_1 = 1.000000 converged=True iters=15 cols used=274 verified cost/|V| = 1.000000 min coverage = 1.000000 integral=False max side used=5 time=3.6s
+== random 12 unit holes N=24 (|V| = 564): tau_1 = 1.000000 converged=True iters=11 cols used=63 verified cost/|V| = 1.000000 min coverage = 1.000000 integral=True max side used=8 time=1.9s
+== random voxels N=20 dens 0.85 (|V| = 339): tau_1 = 1.000000 converged=True iters=9 cols used=176 verified cost/|V| = 1.000000 min coverage = 1.000000 integral=True max side used=4 time=0.4s
