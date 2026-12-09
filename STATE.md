@@ -743,7 +743,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Blind B level 2 (21:47 PT; blind_reconstruction_B2.md): LEVEL 3 — L1–L6, Theorem B, Corollary B′ (two hints repaired: vector-valued kernel
   over the group for non-isometric transport; support-rigidity Lemma R instead of Weyl for real kernels), M1–M4 (Theorem B∞, rotation averaging,
   all kernels of the span) all proved; nothing false. **VERIFIED → N053 PARTIAL (modest): no SSC self-similar example, for z̄/z² and every
-  non-zero kernel in span{K, K̄, 1/z, 1/z̄} (all k_t)** (AUDIT.md created; problems.yaml, sheet, NOTE updated; README rebuilt). Next: paper.
+  non-zero kernel in span{K, K̄, 1/z, 1/z̄} (all k_t)** (AUDIT.md created; problems.yaml, sheet, NOTE updated; README rebuilt; recorded
+  21:47 PT, f4a0da0; 54 repo partials). Paper writer launched (21:48 PT; paper/ad-regular-zbar-kernel; bc-b44434b0…).
 - rademacher-exponent (N080) third pass launched (18:30 PT; constructor C = resumed constructor B, bc-51bfe3e7…): Problem DL (remove the
   log log ⇒ (DI₃)), multi-scale spreading steps to go below 3, or a rigorous lower bound κ* > 2; else the precise missing lemma.
   Done (18:59 PT; unaudited): DL NOT solved; κ* ∈ [2,3] unchanged. **Theorem C**: product sets Ω₁ × G (any event, any measurable G, random
