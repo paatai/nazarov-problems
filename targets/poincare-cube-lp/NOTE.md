@@ -1,4 +1,4 @@
-STATUS (2026-12-09 05:10 PT): constructor A done (unaudited); hostile audit A and blind reconstruction A (R1–R6) running.
+STATUS (2026-12-09 06:14 PT): VERIFIED (hostile A + blind A): A2 (x_1 strict local minimizer uniformly in n; radius 1/3), A7 (κ_{p,n} = 1 near p = 2 in each fixed n), A5 (κ_p < 1 on [1, 1.1122], certified twice), A1; ceiling implicit in INV18 §3.2; Boolean case a corollary. N205 PARTIAL (modest); open: sup_n p_n < 2.
 # Target poincare-cube-lp — sharp constant in the L^p Poincaré inequality on the cube, 1 < p < 2 (problem N205)
 
 Status: STILL OPEN (literature check December 2026, `problems/N205-.../problem.tex`). Attack launched 2026-12-09.

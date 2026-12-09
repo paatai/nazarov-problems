@@ -1035,6 +1035,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   for p ≥ 1.12 (conjecture κ_p = 1 on [p_*, 2), p_* ≈ 1.1156, so s_{p'} is not sharp near 2); missing lemma: sup_n p_n < 2. Sheet question
   corrected (the ratio form was automatic; now first-order sharpness). Hostile audit A (bc-d4811829…) and blind A (level 1, bc-8c9fc13f…;
   blind_statements_A.md R1–R6) launched.
+  Hostile A (05:40 PT): no fatal; A1, A7, ceiling, Boolean VALID; A2, A5 VALID WITH FIXES (radius certified on all of (1,2) by the auditor);
+  serious S1: the ceiling is implicit in INV18 §3.2. Blind A (06:13 PT; level 1): R1–R6 proved (η₀ = 1/3 for all p; own certified function on
+  {−1,1}^20001). **VERIFIED → N205 PARTIAL (modest)** (06:14 PT; AUDIT.md; problems.yaml, sheet, NOTE updated; README rebuilt). Paper writer launched.
 - bonnesen-constant-sections (N110, constant maximal sections + constant projections in ℝ³): note-writer + constructor A (bc-4d15d9bf…).
   Mechanisms: bodies of revolution; exact second-order perturbation near the ball (the odd part is invisible to first order).
   Constructor A done (04:45 PT; unaudited): open; Theorem 1 (M_K ≡ P_K pointwise ⟹ ball, d ≥ 3, no regularity); Theorem 2 (a mirror

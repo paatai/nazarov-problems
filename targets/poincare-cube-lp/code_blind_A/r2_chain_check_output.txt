@@ -1,0 +1,1 @@
+15000 random admissible g (n=2..6, p in [1,2], eta up to 0.6): min of F - LB = 1.017e-10  (should be >= 0)

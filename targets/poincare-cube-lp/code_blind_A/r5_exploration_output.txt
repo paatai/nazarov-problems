@@ -1,0 +1,24 @@
+R5 exploration (floating point; evidence only).  Odd functions of the Hamming weight, f(x)=F(#{i:x_i=+1}).
+
+r5_search.py (all levels free, L-BFGS):            min R_p found
+  n=101 : p=1.00 0.963257 | 1.05 0.999766 | 1.10 1.032233 | 1.1122 1.039359
+  n=401 : p=1.00 0.911095 | 1.05 0.961263 | 1.10 1.005695 | 1.1122 1.015347
+  n=1001: p=1.00 0.884415 | 1.05 0.946366 | 1.10 0.995454 | 1.1122 1.006339
+
+r5_gauss.py (Gaussian/CLT limit, odd piecewise-linear phi on geometric grid, M=150, first cell 0.003):
+  lambda_p = inf E|phi'(g)|^p / E|phi(g)|^p :
+  p=1.1000 0.983735 | 1.1122 0.996631 | 1.1150 0.999439 | 1.1200 1.004321 | 1.1250 1.009039
+  => numerical crossing lambda_p = 1 at p ~ 1.1156 for this family (grid-limited, not a proof).
+
+r5_cube.py (saturated profile F=1 beyond t=(2k-n)/sqrt(n)=1.6, K=ceil(0.8 sqrt n) free levels):
+  n=1001 K=26  : R_1.1122 ~ 1.0063145
+  n=4001 K=51  : R_1.1122 ~ 0.9997456
+  n=20001 K=114: R_1.1122 ~ 0.9973501   <- certified in r5_certify_output.txt (data r5_F_n20001.txt)
+  n=40001 K=161: R_1.1122 ~ 0.9970003
+
+r5_verify_full.py (all 20002 levels, mpmath 60 digits, same rational F; independent of the symmetry/tail reduction):
+  p=1      : E|grad f|^p=0.77616572148735129196  E|f|^p=0.86677391429467103196  E f=0  R_p=0.895465021139854
+  p=1.05   : E|grad f|^p=0.80943766541812518134  E|f|^p=0.8625746001314505771   E f=0  R_p=0.938397287950251
+  p=1.11   : E|grad f|^p=0.85354929901127967554  E|f|^p=0.85770402247754101739  E f=0  R_p=0.995155993959012
+  p=1.112  : E|grad f|^p=0.85510095003722276633  E|f|^p=0.85754469738063788679  E f=0  R_p=0.997150297412042
+  p=1.1122 : E|grad f|^p=0.85525640914964967606  E|f|^p=0.85752877535089940266  E f=0  R_p=0.997350099184345

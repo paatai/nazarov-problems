@@ -1,0 +1,28 @@
+# AUDIT — poincare-cube-lp (N205)
+
+## First pass (constructor A; `constructor_A.md`, md5 b5b9cb2a5a34e0bd1a0116a0e99ed30e, commit af02d501)
+Claims: A1 (1 − s_{p'} = σδ + O(δ²), σ = (e^{1/2}∫_0^1 e^{−t²/2}dt − 1)/2 = 0.20534…, δ = 2 − p); **A2** (Theorem A2: the dictator x_1 is a strict local
+minimizer of R_p, uniformly in the dimension, with an explicit radius); **A7** (Proposition A7: for every n there is p_n < 2 with κ_{p,n} = 1 on
+[p_n, 2)); A4/A3 (ceiling: any function M satisfying the two-point inequality of INV proves at most κ ≤ 1/s_p, Davis' constant, and
+1/s_p = 1 − σδ + O(δ²)); A4′ (Boolean functions: R_p ≥ 1 for p ≥ 2 log₂(3/2), via Kahn–Park); **A5** (κ_p < 1 for every p ∈ [1, 1.1122], certified
+interval arithmetic with explicit symmetric functions); A6 numerics (min R_p = 1 for p ≥ 1.12; conjecture κ_p = 1 on [p_*, 2), p_* ≈ 1.1156).
+- Hostile audit A (bc-d4811829…, `audit_hostile_A.md`, md5 425f97df56e9fa9f5eda83e3c317f228), finished 05:40 PT: **no fatal error.** A1, A7, the
+  ceiling and the Boolean result VALID; A2 and A5 VALID WITH FIXES (A2's radius had been certified only at sample p — the auditor certified
+  η = 0.43 on all of (1, 2); the limit radius is 0.43128, not 0.4315; U(1.109) rounded below its proof; label and reference slips); numerics
+  correctly labelled. **Serious S1 (novelty):** the ceiling κ ≤ 1/s_p is implicit in INV18 §3.2 together with INV18 §1 (any two-point M gives a
+  non-sharp square-function bound), so it is not new. Novelty otherwise: A2, A7 and A5's explicit range NEW AS FAR AS WE CAN TELL; the Boolean
+  result is a corollary of Kahn–Park.
+- Blind reconstruction A, level 1 (bc-8c9fc13f…, `blind_reconstruction_A.md`, md5 f1ecde026d37fde2817b592a932b9234), finished 06:13 PT, from
+  `blind_statements_A.md`: R1 (A1), R2 (A2, stronger: η₀ = 1/3 works for every p ∈ (1, 2) and every n; η₀ = 1/2 for p ≤ 1.5), R3 (A7, via R2;
+  p_n from compactness, not explicit), R4 (the ceiling, proved without citation; Davis 1976 used only to identify s_p), R5 (A5, its own explicit
+  function on {−1,1}^20001, rigorously certified on p-intervals covering [1, 1.1122], margin ≥ 0.00225), R6 (Boolean, citing Kahn–Park Thm 1.1) —
+  all **proved** independently, no other extra hypotheses.
+
+## Coordinator's verdict (06:14 PT)
+**VERIFIED (hostile audit + blind reconstruction), with the fixes of `audit_hostile_A.md`:** A2 — the dictator is a strict local minimizer of the
+Poincaré ratio uniformly in the dimension (radius 1/3 for every p ∈ (1, 2)); **A7 — in every fixed dimension the sharp constant equals 1 near
+p = 2, so it is not s_{p'} there**; A5 — **κ_p < 1 for every p ∈ [1, 1.1122]** (the first explicit range with an upper bound below 1, certified
+by two independent computations); A1 — the first-order expansion of s_{p'} at p = 2. New as far as we can tell (A2, A7, A5). The ceiling of the
+two-point method is correct but implicit in INV18 §3.2 (credited, not claimed); the Boolean case is a corollary of Kahn–Park. Open: whether
+κ_p = 1 near p = 2 uniformly in the dimension (the missing lemma sup_n p_n < 2), which would show that s_{p'} is not sharp near p = 2, not even
+to first order; numerics support κ_p = 1 on [1.1156, 2). **N205: PARTIAL (modest).** Paper: `paper/poincare-cube-lp/`.
