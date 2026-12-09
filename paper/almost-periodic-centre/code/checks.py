@@ -6,11 +6,11 @@ Run:  OMP_NUM_THREADS=1 nice -n 10 timeout 600 python3 checks.py > checks_out.tx
 Sections (paper references in brackets):
   1. Convolution identity, squares versus moduli          [Cor. 2.2, Sec. 1.4]
   2. The squares identity for a limit-periodic sequence    [Cor. 2.2]
-  3. Harmonic family: diagonal versus two-point limits     [Remark 4.1]
-  4. Theorem B: the choice (6.1) of mu_l for Phi(t)=t/log(e+t), and the
+  3. Harmonic family: diagonal versus two-point limits     [Remark 4.3]
+  4. Theorem B: the choice (6.2) of mu_l for Phi(t)=t/log(e+t), and the
      construction for Phi(t)=sqrt(t) on a grid             [proof of Thm. B]
   5. Exact integer check of the counting bound             [proof of Thm. B]
-  6. The Nevanlinna example phi_l = exp(2lz/(1-z))         [Prop. 6.2]
+  6. The Nevanlinna example phi_l = exp(2lz/(1-z))         [Prop. 6.1]
   7. The functions psi_l of Remark 5.1                     [Remark 5.1]
 All checks are illustrations; the paper's proofs do not depend on them.
 """
@@ -78,7 +78,7 @@ print(f"  sum c^2 e^(i l)            = {np.sum(ca ** 2 * np.exp(1j * lam)):.6f}"
 
 # ---------------------------------------------------------------------------
 header("2. Squares identity for a limit-periodic sequence a_k = e^{ik t0} u_k")
-# u_k = sum_l q^l 1[k = 2^{l-1} mod 2^l] for k != 0, u_0 = 0 (cf. Prop. 6.2).
+# u_k = sum_l q^l 1[k = 2^{l-1} mod 2^l] for k != 0, u_0 = 0 (cf. Prop. 6.1).
 # Truncating at l <= Lmax gives a 2^Lmax-periodic sequence U with sup|u - U| <= q^(Lmax+1)/(1-q).
 q, Lmax, t0 = 0.3, 14, 0.7317
 period = 2 ** Lmax
@@ -114,7 +114,7 @@ for h in [0, 1, 2, 7]:
     print(f"h = {h}:  M_K(a_k a_(h-k)) = {lhs:.8f}   sum c^2 e^(ihl) = {rhs:.8f}   diff = {abs(lhs - rhs):.2e}")
 
 # ---------------------------------------------------------------------------
-header("3. Harmonic family g_k = z^k (k >= 0), conj(z)^|k| (k < 0)  [Remark 4.1]")
+header("3. Harmonic family g_k = z^k (k >= 0), conj(z)^|k| (k < 0)  [Remark 4.3]")
 # Boundary sequences (zeta^k)_k; c_h(zeta) = zeta^h; diagonal Poisson integral of c_h at z
 # is z^h for h >= 0, while the actual limit of G_{K,h}(z) is 0.
 N = 4096
@@ -139,7 +139,7 @@ for Kz in [10, 100, 1000]:
         print(f"K = {Kz:5d}, h = {h}:  G_(K,h)(z) = {G:.6f}   diagonal value z^h = {z ** h:.6f}")
 
 # ---------------------------------------------------------------------------
-header("4a. Theorem B: mu_l for Phi(t) = t/log(e+t)  (inequality (6.1))")
+header("4a. Theorem B: mu_l for Phi(t) = t/log(e+t)  (inequality (6.2))")
 mpmath.mp.dps = 50
 for s_label, beta in [("s = 0", mpmath.mpf(1)), ("s = log 2", 1 + mpmath.log(2))]:
     total = mpmath.mpf(0)
@@ -178,10 +178,10 @@ for s, s_label in [(0.0, "s = 0"), (math.log(2.0), "s = log 2")]:
         a0, a1 = 2 * np.pi * 2.0 ** (-l), 2 * np.pi * (2.0 ** (-l) + mu)
         L = a1 - a0
         x = (th - a0) / L
-        psi = np.where((x >= 0) & (x <= 1),
+        chi = np.where((x >= 0) & (x <= 1),
                        smooth_step(4 * x) * smooth_step(4 * (1 - x)), 0.0)
-        cl = beta * l / psi.mean()
-        hl = -l + cl * psi
+        cl = beta * l / chi.mean()
+        hl = -l + cl * chi
         hh = np.fft.fft(hl) / Ngrid
         hh_an = hh.copy()
         hh_an[Ngrid // 2:] = 0.0
@@ -192,7 +192,7 @@ for s, s_label in [(0.0, "s = 0"), (math.log(2.0), "s = log 2")]:
         centre.append(np.exp(hh[0].real))
         logsup = np.maximum(logsup, F.real)
         bound += mu * math.sqrt(2 * beta * l / mu)
-        print(f"  l = {l}: mu_l = {mu:.6f}, int psi_l dm / mu_l = {psi.mean() / mu:.4f},"
+        print(f"  l = {l}: mu_l = {mu:.6f}, int chi_l dm / mu_l = {chi.mean() / mu:.4f},"
               f" phi_l(0) = {centre[-1]:.6f} (expected e^(ls) = {math.exp(l * s):.6f}),"
               f" max h_l = {hl.max():.1f} <= 2 beta l/mu_l = {2 * beta * l / mu:.1f}")
     integral = np.mean(np.sqrt(np.maximum(logsup, 0.0)))
@@ -221,7 +221,7 @@ for KK in [16, 1024, 2 ** 18]:
     print(f"  K = {KK:6d}: sum = {csum[KK - 1]},  (log2 K - 3) K = {(math.log2(KK) - 3) * KK:.0f}")
 
 # ---------------------------------------------------------------------------
-header("6. Nevanlinna example phi_l(z) = exp(2 l z/(1-z))  [Prop. 6.2]")
+header("6. Nevanlinna example phi_l(z) = exp(2 l z/(1-z))  [Prop. 6.1]")
 Nn = 200000
 tt = 2 * np.pi * (np.arange(Nn) + 0.5) / Nn
 zz = np.exp(1j * tt)

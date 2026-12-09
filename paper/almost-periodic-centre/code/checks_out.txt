@@ -25,7 +25,7 @@ h = 2:  M_K(a_k a_(h-k)) = 0.00490016+0.04545130j   sum c^2 e^(ihl) = 0.00490016
 h = 7:  M_K(a_k a_(h-k)) = 0.00632373-0.01456912j   sum c^2 e^(ihl) = 0.00632373-0.01456913j   diff = 7.57e-09
 
 ==============================================================================
-3. Harmonic family g_k = z^k (k >= 0), conj(z)^|k| (k < 0)  [Remark 4.1]
+3. Harmonic family g_k = z^k (k >= 0), conj(z)^|k| (k < 0)  [Remark 4.3]
 ==============================================================================
 c_(-1)(zeta) = M_k(zeta^k zeta^(-1-k)): Fourier coefficient at -1 = 1.000000+0.000000j (should be 1)
 K =    10, h = 1:  G_(K,h)(z) = 0.067069+0.026828j   diagonal value z^h = 0.500000+0.200000j
@@ -36,7 +36,7 @@ K =  1000, h = 1:  G_(K,h)(z) = 0.000704+0.000282j   diagonal value z^h = 0.5000
 K =  1000, h = 2:  G_(K,h)(z) = 0.000401+0.000381j   diagonal value z^h = 0.210000+0.200000j
 
 ==============================================================================
-4a. Theorem B: mu_l for Phi(t) = t/log(e+t)  (inequality (6.1))
+4a. Theorem B: mu_l for Phi(t) = t/log(e+t)  (inequality (6.2))
 ==============================================================================
 s = 0
   l =  1: mu_l = 0.0385506,  mu_l*Phi(2 beta l/mu_l) = 0.5,  2^-l = 0.5
@@ -57,15 +57,15 @@ s = log 2
 4b. Theorem B construction for Phi(t) = sqrt(t), l <= 3, grid 2^20
 ==============================================================================
 s = 0
-  l = 1: mu_l = 0.125000, int psi_l dm / mu_l = 0.7500, phi_l(0) = 1.000000 (expected e^(ls) = 1.000000), max h_l = 9.7 <= 2 beta l/mu_l = 16.0
-  l = 2: mu_l = 0.015625, int psi_l dm / mu_l = 0.7500, phi_l(0) = 1.000000 (expected e^(ls) = 1.000000), max h_l = 168.7 <= 2 beta l/mu_l = 256.0
-  l = 3: mu_l = 0.002604, int psi_l dm / mu_l = 0.7500, phi_l(0) = 1.000000 (expected e^(ls) = 1.000000), max h_l = 1533.0 <= 2 beta l/mu_l = 2304.0
+  l = 1: mu_l = 0.125000, int chi_l dm / mu_l = 0.7500, phi_l(0) = 1.000000 (expected e^(ls) = 1.000000), max h_l = 9.7 <= 2 beta l/mu_l = 16.0
+  l = 2: mu_l = 0.015625, int chi_l dm / mu_l = 0.7500, phi_l(0) = 1.000000 (expected e^(ls) = 1.000000), max h_l = 168.7 <= 2 beta l/mu_l = 256.0
+  l = 3: mu_l = 0.002604, int chi_l dm / mu_l = 0.7500, phi_l(0) = 1.000000 (expected e^(ls) = 1.000000), max h_l = 1533.0 <= 2 beta l/mu_l = 2304.0
   max over l and off J_l of ||phi_l| - e^-l| = 1.70e-14
   int Phi(log+ max_(l<=3) |phi_l|) dm = 0.545362 <= Phi(0) + sum mu_l Phi(2 beta l/mu_l) = 0.875000
 s = log 2
-  l = 1: mu_l = 0.073827, int psi_l dm / mu_l = 0.7500, phi_l(0) = 2.000000 (expected e^(ls) = 2.000000), max h_l = 29.6 <= 2 beta l/mu_l = 45.9
-  l = 2: mu_l = 0.009228, int psi_l dm / mu_l = 0.7500, phi_l(0) = 4.000000 (expected e^(ls) = 4.000000), max h_l = 487.3 <= 2 beta l/mu_l = 733.9
-  l = 3: mu_l = 0.001538, int psi_l dm / mu_l = 0.7500, phi_l(0) = 8.000000 (expected e^(ls) = 8.000000), max h_l = 4400.3 <= 2 beta l/mu_l = 6605.0
+  l = 1: mu_l = 0.073827, int chi_l dm / mu_l = 0.7500, phi_l(0) = 2.000000 (expected e^(ls) = 2.000000), max h_l = 29.6 <= 2 beta l/mu_l = 45.9
+  l = 2: mu_l = 0.009228, int chi_l dm / mu_l = 0.7500, phi_l(0) = 4.000000 (expected e^(ls) = 4.000000), max h_l = 487.3 <= 2 beta l/mu_l = 733.9
+  l = 3: mu_l = 0.001538, int chi_l dm / mu_l = 0.7500, phi_l(0) = 8.000000 (expected e^(ls) = 8.000000), max h_l = 4400.3 <= 2 beta l/mu_l = 6605.0
   max over l and off J_l of ||phi_l| - e^-l| = 4.53e-14
   int Phi(log+ max_(l<=3) |phi_l|) dm = 0.562162 <= Phi(0) + sum mu_l Phi(2 beta l/mu_l) = 0.875000
 
@@ -78,7 +78,7 @@ K = 2..262144: violations = 0; min over K >= 16 of sum/((log2 K - 3)K) = 1.2000
   K = 262144: sum = 5242880,  (log2 K - 3) K = 3932160
 
 ==============================================================================
-6. Nevanlinna example phi_l(z) = exp(2 l z/(1-z))  [Prop. 6.2]
+6. Nevanlinna example phi_l(z) = exp(2 l z/(1-z))  [Prop. 6.1]
 ==============================================================================
 l = 1: phi_l(0) = 1.0, max over zeta != 1 of ||phi_l(zeta)| - e^-l| = 1.10e-07
       r = 0.9: int log+|phi_l(r zeta)| dm = 0.712867 (<= l), int log|phi_l(r zeta)| dm = -0.000000 (= log|phi_l(0)| = 0)

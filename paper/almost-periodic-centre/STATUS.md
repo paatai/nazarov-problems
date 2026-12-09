@@ -5,29 +5,61 @@
 **Problem.** N231 = catalogue W001-Q3: F. Nazarov, "Unsolved problems", problem 3 ("Almost periodic sequence of
 analytic functions": almost periodicity of (f_k(0)) from almost periodicity of (f_k(z)) at every z on the circle).
 
-**Status.** **Awaiting two independent paper audits.** Written from the VERIFIED second pass on N231
-(`targets/mini-observations/AUDIT.md`, "Second pass on N231 = W001-Q3" and "Coordinator's verdict on N231, second pass
-(14:52 PT)") and the first pass (O5). The writer did no git operations.
+**Status.** **Revision 1 — awaiting confirmation by both paper auditors.**
+- Both independent paper audits passed revision 0 with fixes: `AUDIT_paper_1.md` (PASS WITH FIXES, required fix R1)
+  and `AUDIT_paper_2.md` (PASS WITH FIXES, required fix F1).
+- Revision 1 applies both required fixes with the auditors' exact texts, together with the cheap optional corrections
+  and clarifications. Every change, with old and new text, and the suggestions not adopted are listed in
+  `REVISIONS.md`.
+- The paper was written from the VERIFIED second pass on N231 (`targets/mini-observations/AUDIT.md`, "Second pass
+  on N231 = W001-Q3" and "Coordinator's verdict on N231, second pass (14:52 PT)") and the first pass (O5).
+- The writer and the reviser did no git operations.
 
-**Pages.** 15 (amsart). Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, no affiliation. PDF metadata:
-Title = paper title, Author = "Curated by Paata Ivanisvili", Creator and Producer empty, pdfTeX banner suppressed.
-The only mention of software tools is the prescribed one-line acknowledgment just before the bibliography.
+**Pages.** 16 (amsart); revision 0 had 15. Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, no
+affiliation. PDF metadata: Title = paper title, Author = "Curated by Paata Ivanisvili", Creator and Producer empty,
+pdfTeX banner suppressed. The only mention of software tools is the prescribed one-line acknowledgment just before
+the bibliography.
 
 ## Files and md5 sums
 
-| File | md5 |
-|---|---|
-| `main.tex` | a2ca6507eda1851670be5a33d8423638 |
-| `main.pdf` | 27c3f094345ad5ffbb91c2a98c5102f4 |
-| `code/checks.py` | c6c035e67d8198446db3f4aae59130fa |
-| `code/checks_out.txt` | 36d2ec40500d8e462f95bd37d8dceafb |
+| File | md5 (revision 1) | md5 (revision 0, commit 62ed83a7) |
+|---|---|---|
+| `main.tex` | 12a446493582d2457513a7a0253985e3 | a2ca6507eda1851670be5a33d8423638 |
+| `main.pdf` | 7a1818b8d10be502af444d99ed64ae73 | 27c3f094345ad5ffbb91c2a98c5102f4 |
+| `code/checks.py` | 95031fb3903df9d9b9a7c96789b0f49b | c6c035e67d8198446db3f4aae59130fa |
+| `code/checks_out.txt` | c478c279d1d00b5604668179c4ee9c00 | 36d2ec40500d8e462f95bd37d8dceafb |
 
 The `main.pdf` md5 is that of the shipped file; any rebuild changes it (embedded dates and ID).
 
 **Build.** Copy `main.tex` to a scratch directory (auxiliary files stay out of the repository) and run
 `timeout 600 nice -n 10 pdflatex -interaction=nonstopmode -halt-on-error main.tex` four times. Final log: no warnings,
-no errors, no overfull or underfull boxes, no undefined or multiply defined labels or citations (checked by grep;
-the only matches are package-info lines of `infwarerr` and `rerunfilecheck`). The bibliography is inline (no .bib).
+no errors, no overfull or underfull boxes, no undefined or multiply defined labels or citations. This was checked by
+grep; the only matches are package-info lines of `infwarerr`, `rerunfilecheck` and `uniquecounter`. The bibliography
+is inline (no .bib).
+
+## Revision 1 (details in `REVISIONS.md`)
+
+No line of `main.tex` was inserted or deleted (old line n = new line n). No statement of a theorem, proposition, lemma,
+corollary, definition or question changed. All label numbers are as in revision 0.
+- Audit 1 R1 (required), l. 572: the positive answer for μ ≪ m after Question 3 is now argued from the proof of
+  Theorem A(a) (G_z with P_z dm replaced by μ, then Lemma 2.5(ii)). Before, it was argued from Theorem A(b), which
+  gives only Bochner almost periodicity.
+- Audit 2 F1 (required, = audit 1 O6): `code/checks.py` now cites Remark 4.3, (6.2) and Proposition 6.1. The script
+  was rerun, and only labels in the output changed.
+- Optional suggestions adopted:
+  - audit 1 O1, the first sentence of §8 (l. 550);
+  - audit 1 O2 and audit 2 S1, radial limits and f* for N stated before the definition of N⁺ (l. 410);
+  - audit 1 O3, precise citations [Dur, Section 2.5 and Theorem 2.11] (l. 410), [Rud62, Theorems 1.7.2 and 2.1.2]
+    (l. 227) and [Kat, Section I.7] (l. 276), each checked against the books (`REVISIONS.md` §C);
+  - audit 2 S2, "nondecreasing" in the Theorem B row of the table (l. 128), with the cell set on two lines to fit the
+    text width;
+  - audit 2 S3, bump functions χ_l instead of ψ_l in the proof of Theorem B (l. 438, and in the script's section 4b);
+  - audit 2 S4, Proposition 3.3 credited as a short consequence of Lemma 3.2, i.e. of [dLG, Theorem 3.1] (l. 148);
+  - audit 2 S6, almost periodic functions on LCA groups in [Kat, Section VII.5] and [Rud62, Section 1.8] (l. 148);
+  - audit 2 S8, Clark measures named in Remark 3.5 (l. 318).
+- Not adopted: audit 1 O4 (no stable identifier for [Pre] yet), O5 (no location given), audit 2 S5 (same sentence as
+  O1), S7 (outside this folder; see "Consequences elsewhere"), and the φ_l half of S3 (no change proposed).
+- The added text moves the last four bibliography entries to page 16.
 
 ## Sources (md5)
 
@@ -119,7 +151,8 @@ H2 sharpness (Theorem 3) → Theorem B and Remark 6.3; H3 (Theorem 4, Lemma X) �
 
 `code/checks.py` (numpy and mpmath), run as
 `OMP_NUM_THREADS=1 nice -n 10 timeout 600 python3 checks.py > checks_out.txt` (about 3 s, one core). Evidence
-only; no proof uses it. Sections:
+only; no proof uses it. Since revision 1 the script's references follow the paper's numbering (Remark 4.3, (6.2),
+Proposition 6.1), and its section 4b calls the bump functions χ_l, as the paper does. Sections:
 1. Corollary 2.2 for six-frequency trigonometric polynomials (K = 2·10^5): differences 2.5e-5 to 8.8e-5; squares versus moduli.
 2. Corollary 2.2 for the limit-periodic sequence a_k = e^{ikt₀}q^{ν(k)+1} (q = 0.3, K = 2^20): differences 7.6e-9 to 2.3e-8.
 3. Harmonic family of Remark 4.3: c_{−1}(ζ) = ζ̄ has Fourier coefficient 1 at −1; G_{K,h}(z) → 0 (7.0e-4 at K = 1000) while the diagonal value is z^h.
@@ -139,9 +172,10 @@ only; no proof uses it. Sections:
    (§2.1 remark); it had no hostile audit.
 4. **Remark 8.1** (Jensen reduction under a uniform bound on ∫log⁺|f_k*|) generalizes the constructor's Steps 2–3
    (hostile §6 VALID with N5); it was not blind-reconstructed.
-5. **Citations at chapter level or by "compare":** Bohr's convolution theorem [Boh1, Bes] (compare); Pontryagin duality
-   [Rud62, Chapters 1 and 2]; Smirnov's theorem and N⁺ facts [Dur, Chapter 2], [Gar, Chapters I–II]; Fejér on 𝕋^J
-   [Kat, Chapter I]; Borel disintegration [Bog, Chapter 10]. Theorem numbers to confirm against the books: AFP Thm. 2.28
+5. **Citations at chapter level or by "compare"** (revision 0; revision 1 made Rudin, Katznelson and the N⁺/Smirnov
+   citations precise, see `REVISIONS.md` B2–B4): Bohr's convolution theorem [Boh1, Bes] (compare); Pontryagin duality
+   [Rud62, Chapters 1 and 2]; Smirnov's theorem and N⁺ facts [Dur, Chapter 2], [Gar, Chapters I–II]; uniqueness of
+   Fourier–Stieltjes coefficients [Kat, Chapter I]; Borel disintegration [Bog, Chapter 10]. Theorem numbers to confirm against the books: AFP Thm. 2.28
    (disintegration) and dLG Thm. 3.1 (as given by the hostile auditor, N2 and N3); Rudin, Real and Complex Analysis,
    Thm. 17.13 (F. and M. Riesz). All twelve DOIs were re-resolved on Crossref (titles, volumes, pages and years match).
 6. **Open questions** (§8): Question 1 (Bohr version under sup_k ∫log⁺|f_k*| < ∞, constructor R1), Question 2 (one-sided
@@ -165,10 +199,16 @@ only; no proof uses it. Sections:
 - `problems.yaml` / openness records for N231: coordinator's decision (AUDIT.md: N231 SOLVED in the repository,
   literature status STILL OPEN). Hostile §11 item 3 also asks for a note in `catalog/openness/W001_unsolved_page.md`
   (W001-Q3) that the "key difficulty" recorded there (boundary spectra varying with ζ) is resolved by Theorem R.
+- Paper audit 2, suggestion S7. The coordinator's N231 verdict in `targets/mini-observations/AUDIT.md` states
+  Theorem A in the A(𝔻) / every-ζ / centre form. The paper proves the H^∞ / almost-every-ζ / every-z form, and both
+  paper audits confirm it. The record could say so. This was not done here, because it is outside this folder.
 
 ## Compliance
 
 Only `paper/almost-periodic-centre/` was created: `main.tex`, `main.pdf`, `STATUS.md`, `code/checks.py` and
-`code/checks_out.txt` (all well under 1 MB). No third-party source is stored in the repository. No company names other
-than the prescribed acknowledgment line in `main.tex`, publisher names in bibliography entries (as in the project's
-other papers), and no e-mail addresses. Computations ran with at most 2 cores at `nice -n 10` under `timeout 600`.
+`code/checks_out.txt` (all well under 1 MB). Revision 1 edited only these five files and created `REVISIONS.md`.
+The auditors' files (`AUDIT_paper_*.md`, `code_audit1/`, `code_audit2/`) are untouched. No third-party source is
+stored in the repository; the book pages consulted for the revision 1 citations were read online only. There are no
+company names other than the prescribed acknowledgment line in `main.tex` and publisher names in bibliography entries
+(as in the project's other papers), and no e-mail addresses. Computations ran with at most 2 cores at `nice -n 10`
+under `timeout 600`.
