@@ -1,0 +1,4 @@
+L=13: ||a||=0.1997 ||b||=0.2714; max over 300 random u (seed 5): 7.423e-04; max over 24000 grid points: 9.115e-04; after local maximization: 9.115e-04 (ratio sup/sampled = 1.23); L2 norm of B(a,b) over S^2 from the grid: 3.827e-05 [55s]
+L=15: ||a||=0.1815 ||b||=0.1878; max over 300 random u (seed 5): 2.726e-04; max over 24000 grid points: 5.509e-04; after local maximization: 5.535e-04 (ratio sup/sampled = 2.03); L2 norm of B(a,b) over S^2 from the grid: 9.422e-06 [75s]
+L=17: ||a||=0.1549 ||b||=0.1697; max over 300 random u (seed 5): 1.075e-04; max over 24000 grid points: 1.252e-04; after local maximization: 1.256e-04 (ratio sup/sampled = 1.17); L2 norm of B(a,b) over S^2 from the grid: 2.889e-06 [108s]
+nu_3 (L2-normalized), 200 random starts: min 1.28318, 5th smallest 1.28318, median 1.28318; nu_3/sqrt(4 pi) = 0.3620

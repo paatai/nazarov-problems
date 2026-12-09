@@ -1,0 +1,9 @@
+(1) Prop 3.4(e) normalization, m = 0..6: OK
+(2) Prop 3.4(d) reality condition for random real harmonic Phi, m = 1..5: OK
+   a degrees (3,), b degrees (3,): beta_(3,3) = +7.068583; fit residual 1.6e-15; max|iota(p) - beta iota(Phi_ak) iota(Phi_bl)| / max|rhs| = 1.1e-15; rhs non-zero: True
+   a degrees (3, 5), b degrees (3,): beta_(5,3) = -11.780972; fit residual 7.5e-15; max|iota(p) - beta iota(Phi_ak) iota(Phi_bl)| / max|rhs| = 9.6e-15; rhs non-zero: True
+   a degrees (1, 3, 5), b degrees (3, 5, 7): beta_(5,7) = -28.347965; fit residual 4.6e-14; max|iota(p) - beta iota(Phi_ak) iota(Phi_bl)| / max|rhs| = 5.1e-14; rhs non-zero: True
+   a degrees (5, 7), b degrees (1, 5): beta_(7,5) = -28.347965; fit residual 3.4e-14; max|iota(p) - beta iota(Phi_ak) iota(Phi_bl)| / max|rhs| = 6.9e-15; rhs non-zero: True
+   a degrees (3, 7), b degrees (3, 5, 9): beta_(7,9) = -49.093521; fit residual 1.0e-13; max|iota(p) - beta iota(Phi_ak) iota(Phi_bl)| / max|rhs| = 7.5e-14; rhs non-zero: True
+(3) Theorem A, binary-form identity: worst relative error 7.5e-14
+(4) Remark 3.2: E X^(2n) = C(2n,n)/4^n (n <= 12, exact integration) and Cov = bracket/4^(a+b) > 0 (a,b <= 6): OK; bracket > 0 for 1 <= a,b <= 80: True

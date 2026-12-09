@@ -1,0 +1,17 @@
+rerun of code/ in /tmp/audit2_rerun, total wall time 601 s
+== ./code_A/beta_majorana.txt: differing lines after masking timing tokens = 0
+== ./code_A/bilinear_fixed.txt: differing lines after masking timing tokens = 0
+== ./code_A/bilinear_kappa.txt: differing lines after masking timing tokens = 0
+== ./code_A/bilinear_pair.txt: differing lines after masking timing tokens = 0
+== ./code_A/bilinear_top.txt: differing lines after masking timing tokens = 0
+== ./code_blind_A/check_B_bilinear.txt: differing lines after masking timing tokens = 0
+== ./code_blind_A/check_R1_beta.txt: differing lines after masking timing tokens = 0
+== ./code_blind_A/check_R3_remainder.txt: differing lines after masking timing tokens = 0
+== ./code_hostile_A/beta_exact.txt: differing lines after masking timing tokens = 0
+== ./code_hostile_A/indep_B_checks.txt: differing lines after masking timing tokens = 0
+== ./code_hostile_A/zonal_ratio_scan.txt: differing lines after masking timing tokens = 0
+== ./code_hostile_A/zonal_zero_divisor2.txt: differing lines after masking timing tokens = 0
+== ./code_hostile_A/zonal_zero_divisor.txt: differing lines after masking timing tokens = 0
+code_A/pair_L13.txt: byte-identical
+code_A/pair_L15.txt: byte-identical
+code_A/pair_L17.txt: byte-identical

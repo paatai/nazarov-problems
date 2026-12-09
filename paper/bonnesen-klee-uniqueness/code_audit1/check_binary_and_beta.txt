@@ -1,0 +1,10 @@
+(a) q(n(s,t)) = 0
+(e) iota(w^m), iota(w*^m), iota(x3^m), iota(Z_m) = binom(2m,m)(st)^m, Z_m harmonic, m<=10: True
+(d) F(-conj t, conj s) = (-1)^m conj F(s,t), 15 random real Phi, m<=5: True
+Lemma 3.1 listed values: True
+Lemma 3.1(c) closed form and bracket sign, 0<=a,b<=12: True
+Remark 3.2: moments E X^{2n} (n<=12): True ; Cov(X^{2a},X^{2b}) = bracket/4^{a+b} (a,b<=6): True
+
+real	0m3.400s
+user	0m1.646s
+sys	0m0.032s
