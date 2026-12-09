@@ -275,3 +275,47 @@ Every "old" string here is also unique in `main.tex`.
 - `pdfauthor={Curated by Paata Ivanisvili}`; pdfcreator and pdfproducer are empty (pdfinfo confirms).
 - The acknowledgment reads exactly "This work was done with Grok Bot and Cursor agents." It is the only place a company or product name occurs.
 - Clean rebuild of a copy in `/tmp/a1v2/build`: 3 × pdflatex with exit code 0; no warnings, undefined references, duplicate destinations, or over/underfull boxes; 24 pages. Its text (pdftotext) is identical to the working-tree `main.pdf`.
+
+---
+
+## Confirmation round (version 2, revision 1)
+
+Audited: source commit 076dd193, with `main.tex` md5 `001e140df6081f847c3ef6f132bc2916` and `main.pdf` md5 `34cd005d3e5fe014ce645e6f548d1a47`, both verified. I made no git writes.
+
+### Verdict: PASS
+
+**1. My required fixes are resolved.**
+- R1, R2(a), R3(a)–(c), R4(a)–(c), R5 and R6 are applied verbatim. For each one, the new string occurs exactly once in `main.tex` and the old string no longer occurs (checked by substring count against the code blocks above).
+- R2(b) (§1.6) and R2(c) (proof of Corollary 1.5) use the other auditor's wording, which names Lemma 3.1 (`lem:core`). This resolves the point. The wording matches the proof of Lemma 3.1:
+  - closedness of Ã follows from its definition, item (b);
+  - |Ã∖A| = 0, and hence μ(A′) = μ(A) and μ(Ã) = μ(A_δ), come from the δ-property of points of Ã on short centred intervals [x−r, x+r] together with Lebesgue's density theorem, item (c).
+  
+  It is also consistent with the accounting in Remark 6.1.
+
+**2. The other changes introduce no error.**
+- Remark 8.12: the new sentence "Let $A\supset C$ be a Borel subset of $K$." defines A, which the remark previously used without a definition. It is consistent with the later "C a compact subset of A_δ" and with "K∖A in our notation" in R1.
+- Problem 10.1 (`prob:highdim`): both positive results are stated correctly.
+  - Product configurations under (I_T) at every point of C: §8.6, Theorem 1.4 on every section, then Fubini. With (I_T) only at μ_C-almost every point, Theorem 1.4 would not apply directly, so "at every point" is the right hypothesis.
+  - The planar class of Proposition 8.10, with the whole-segment condition (H_T) at the boundary points of the core in place of (I_T). This is exactly the hypothesis of Proposition 8.10, together with its (a) and (b).
+
+**3. Nothing else changed.** `git diff 923f1780 076dd193 -- paper/dilation-transport/main.tex` changes exactly 10 lines: 35, 154, 156, 161, 640, 648, 691, 797, 799 and 880. A sentence-level comparison of these lines shows only the edits above:
+- line 35: R2(a), R5, R3(a);
+- line 154: R2(b);
+- line 156: R4(a), R4(b), R3(b);
+- line 161: R6;
+- line 640: R2(c);
+- line 648: R3(c);
+- line 691: R4(c);
+- line 797: the definition of A in Remark 8.12;
+- line 799: R1;
+- line 880: Problem 10.1.
+
+The line count is unchanged. The other files in the commit are audit reports, notes (`REVISIONS.md`, `STATUS.md`) and scratch code.
+
+**4. Rebuild.** I copied the source to `/tmp/a1v2/build_r1` and ran pdflatex three times; every pass exited with 0.
+- There are no warnings, undefined references, or over/underfull boxes, and the PDF has 24 pages.
+- Its text (pdftotext) is identical to the working-tree `main.pdf`.
+- pdfauthor is "Curated by Paata Ivanisvili"; creator and producer are empty.
+- The author line and the acknowledgment "This work was done with Grok Bot and Cursor agents." are unchanged. That acknowledgment is the only place a company name occurs.
+
+The optional suggestions O1–O8 were not applied; none of them is needed for PASS.

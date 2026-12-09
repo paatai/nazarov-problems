@@ -260,3 +260,50 @@ Once the paper audits of version 2 are complete, the coordinator may want to add
 | `sources_check.txt` | Tsuji, Klartag and Crossref checks |
 | `build_check.txt` | Clean build |
 | `apply_fixes_scratch.py` / `.txt` | Uniqueness of every old text and compilation of the patched scratch copies |
+
+## Confirmation round (version 2, revision 1)
+
+Object: source commit 076dd193. I checked both hashes: `main.tex` md5 `001e140df6081f847c3ef6f132bc2916` (the working tree equals the commit), and `main.pdf` (working tree, 24 pp.) md5 `34cd005d3e5fe014ce645e6f548d1a47`.
+
+### Verdict: PASS
+
+### 1. My required fixes
+
+- **R1a** (proof of Corollary R′), **R1b** (§1.6), **R2** (Problem 10.1) and **R3** (Remark 8.12): applied verbatim.
+- **R4** (abstract): resolved with the other auditor's wording: "Nor can the estimate be carried by Bobkov's Jacobian estimate along the interpolations of the plan, even with times of locally bounded variation that depend on the point and are chosen with knowledge of $A$: for $\kappa=0$ an interval-certified example with one gap shows this."
+  - It names Bobkov's estimate and restricts the claim to κ = 0, which is what Proposition VT proves.
+  - "Locally bounded variation" matches (V3). The other admissibility conditions, (V1) and (V2), are what make Bobkov's estimate a valid lower bound in the first place, so the wording claims nothing beyond the proposition.
+
+### 2. The other changes
+
+I found no errors in them.
+
+- **Abstract.**
+  - "Apart from the core itself and the fact that it lies in $A$ up to a null set" is consistent with R1: Lemma core gives closedness and |Ã∖A| = 0.
+  - "the normalized restriction of $\mu$ to a half-line or to the reflection of this restriction" is correct. Pieces on right half-lines use the increasing map from ν_κ to μ_H; pieces with prefix constraints on left half-lines use the mirror form, i.e. the reflected restriction.
+- **κ = 0 qualifications.** These are correct, since Theorem P7 and Proposition VT are proved for κ = 0 only, while Theorem R holds for every κ.
+  - §1.6: "(H_T) does not suffice for κ = 0", "(I_T) does for every κ", "for κ = 0 the reading on whole segments does not", and "For κ = 0, the Jacobian estimate ... (among the admissible times of §8.5, which have locally bounded variation)".
+  - Remark 8.5(c): "for κ = 0 ... admissible variable times".
+  - The sentence after Proposition 8.7: "for κ = 0, not when it is read on whole segments only".
+- **Remark 8.12, second paragraph.** I checked the new description against the source of arXiv:2104.04705v1:
+  - In Tsuji §3.2 (Proof of Theorem MT0), the guiding function is f := 1_A − θ₀ with θ₀ = m(A), where A is the set Tsuji dilates.
+  - Tsuji's ε-dilation of E is E ∪ {x : some geodesic from x meets E in measure > 1 − ε}. With E = K∖A and ε = 1 − δ, this is K∖A_δ in the paper's notation, because a segment through x with |B∩Δ| > δ|Δ| contains a sub-segment starting at x with the same property. So "the set E that is dilated, which is K∖A in our notation, and not the core" is correct.
+  - Tsuji §4 proceeds "similarly to the proof of Theorem MT0 via Theorem localization", so the citation "§3.2 and §4" is right.
+  - Tsuji's Remark 4.2 says that, for K = 0, Klartag's theorem is recovered "by combining the subsequent arguments in this paper with Remark rem1(4) and the decreasing rearrangement used in [NSV] and [BN]". This matches "By [Tsu, Remark 4.2], this route, with the decreasing rearrangement of [NSV, BN] in the one-dimensional step, recovers ...". The attribution of the p. 65 statement to Klartag via Tsuji §1 is unchanged.
+  - "Here the guiding function fixes the proportion of the core instead" is accurate. "The only new ingredient is the one-dimensional step" claims no novelty for this change of guiding function; that is a conservative credit statement, not an error.
+- **§1.7.** Remark 8.8 (rem:hierarchy-values) is now listed with Remarks 7.1 and 8.11 among the illustrations. That is correct: its two suprema are closed forms evaluated numerically, and they are used in no proof.
+
+### 3. Nothing else changed
+
+`git diff 923f1780 076dd193 -- paper/dilation-transport/main.tex` changes 10 lines, i.e. 10 paragraphs: the abstract, §1.6 (two paragraphs), §1.7, the proof of Corollary R′, Remark 8.5(c), the sentence after Proposition 8.7, Remark 8.12 (two paragraphs) and Problem 10.1. Every change is one of the fixes or qualifications listed above. The preamble, title, author line, bibliography and acknowledgment are unchanged.
+
+### 4. Rebuild
+
+Record in `code_audit2_v2/build_check_v2r1.txt`. The scratch copy `/tmp/audit2v2r1_build` builds in three pdflatex passes:
+
+- 0 warnings, no undefined references, no over- or underfull boxes;
+- 24 pages; Author "Curated by Paata Ivanisvili"; Creator and Producer empty; all fonts embedded;
+- text (pdftotext) identical to the working-tree `main.pdf`;
+- the acknowledgment is exactly "This work was done with Grok Bot and Cursor agents.", and there are no company names.
+
+Of my optional suggestions, O1 was in effect adopted through the other auditor's wording of the abstract. O2–O9 were not adopted; for example, the abstract still says "closed core of $A_\delta$". They remain optional, and none of them affects the verdict.

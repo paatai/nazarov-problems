@@ -32,7 +32,7 @@ abn-constant (7), ad-regular-zbar-kernel (18), almost-periodic-centre (16), back
 basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), bilipschitz-factorization (14), bonnesen-sections (16),
 boundary-doubling-cones (22, version 2), bounded-onb-exponentials (18, version 2), burgers-continuity (14), centers-mean-width (18),
 chemotaxis-bound (13), continuous-factorization (12), convex-body-domination (17), cww-constant (17), density-zero-spectrum (22, version 2),
-dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), factory-moments (18),
+dilation-lifting (21), dilation-transport (24, version 2), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), factory-moments (18),
 five-conditions (15), flotation-continuum (12), flotation-homothety (27, version 3), gef-basins (23), gef-deviations (25, version 2),
 gef-normality (18), gradient-curve-tail (23, version 2), green-potential (27, version 2), haar-lp-two-weight (16), hinf-large (22, version 2),
 intersection-twisted (17), jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), leja-complex (15), lp-boundary (21),
@@ -1089,7 +1089,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper v2 audits: 1 PASS WITH FIXES (6: Tsuji guiding function; 'only information' + Lemma core; κ = 0 and admissible times for the
   obstruction; κ = 0 for whole-segment insufficiency; reflected half-lines; Remark 8.8); 2 PASS WITH FIXES (4: 'only information'; Problem
   highdim known cases; introduce A in needlesK; abstract obstruction). Revision 1 merged (07:19 PT; md5 001e140d… / 34cd005d…; 24 pp.);
-  confirmations launched.
+  both confirmations PASS → **PAPER v2 FINAL** (07:24 PT; 24 pp.).
 
 ## Twenty-fourth wave (launched 2026-12-09 05:33 PT; ~3 h time box, ≤ 2 cores at nice 10; all STILL OPEN)
 - bonnesen-klee-uniqueness (N109, do M_K and P_K determine K up to congruence, d odd): note-writer + constructor A (bc-09594bdf…). Mechanism:

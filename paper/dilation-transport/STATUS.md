@@ -1,6 +1,6 @@
 # Status — paper/dilation-transport
 
-## Version 2, revision 1 — awaiting confirmation by both paper auditors (2026-12-09 07:19 PT, coordinator: merged both audits' required fixes; `main.tex` md5 001e140df6081f847c3ef6f132bc2916, `main.pdf` md5 34cd005d3e5fe014ce645e6f548d1a47, 24 pp.; see REVISIONS.md). History: Version 2: draft (awaiting two paper audits)
+## FINAL (version 2; 2026-12-09 07:24 PT). Version 2, revision 1 passed both paper audits: audit 1 (`AUDIT_paper_1_v2.md`) PASS WITH FIXES → confirmation PASS; audit 2 (`AUDIT_paper_2_v2.md`) PASS WITH FIXES → confirmation PASS. `main.tex` md5 001e140df6081f847c3ef6f132bc2916, `main.pdf` md5 34cd005d3e5fe014ce645e6f548d1a47, 24 pp. History: Version 2: draft (awaiting two paper audits)
 
 - Files: `main.tex` md5 2afd78f156a6338c4bcdf017c850c1ee, `main.pdf` md5 09753a612bef7b34b4221a966e6ba77f, **24 pp.**
   (version 1: 15 pp., FINAL; it is commit 703053c9, `main.tex` md5 1cb4b446291fb7ff155a27298c0f71fb, `main.pdf` md5
