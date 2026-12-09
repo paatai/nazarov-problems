@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 16:19 PT (= 00:19 UTC; hour ~69 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 16:20 PT (= 00:20 UTC; hour ~69 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -498,8 +498,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   output md5 90b7adff…; tightest ratio 0.99736 at (6188, 0.001), audit 2's (2268, 0.002) claim corrected; 17.7039… → 17.7038…); confirmation by auditor 1:
   FAIL (15:56 PT; the paper states c_N ≤ 0.69 / 0.691 − δ, but the known bound is 4/j₀,₁² − δ = 0.6916… − δ (Pleijel/Bérard–Meyer; tiny δ) — exact fixes
   at l. 46, 73, 897, 899; the catalog block and the N089 sheet corrected the same way); auditor 2: PASS (16:03 PT); revision 2 done (16:14 PT; md5
-  e76c8c30… / a956cf46…; 22 pp.; the exact bound fix, Bérard–Meyer Thm II.7 cited, sign-preserving frac — certify output unchanged); confirmation by
-  auditor 1: PASS (16:19 PT); by auditor 2 running.
+  e76c8c30… / a956cf46…; 22 pp.; the exact bound fix, Bérard–Meyer Thm II.7 cited, sign-preserving frac — certify output unchanged); confirmations:
+  auditor 1 PASS (16:19 PT), auditor 2 PASS (16:20 PT) → **paper FINAL** (22 pp.; 82 final papers).
 - barker-larman-planar (P137-Q5 / N116): the planar Barker–Larman problem. Constructor A done (12:54 PT; unaudited; commit f8c0757, md5 36d60ad3…):
   Thm A (first-variation kernel trivial for irrational / odd-denominator rotation numbers), Prop 2 (reproof of Barker–Larman Lemma 2: equal rotation
   numbers p/N, N even ≥ 4), Thm C (uniqueness near discs with q odd in finite-dimensional classes; ≤ 3 intersection components ⇒ K₁ = K₂), Prop 4

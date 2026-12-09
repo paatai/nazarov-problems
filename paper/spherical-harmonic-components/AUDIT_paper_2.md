@@ -473,3 +473,110 @@ With this change the output is byte-identical (md5 `90b7adffb4881244a660bd1c2713
 
 CR-O1 is recommended but does not block acceptance.
 
+---
+
+## Confirmation round (revision 2)
+
+**Verdict: PASS.**
+- Revision 2 corrects the stated upper bound for c_N, and the corrected statements are right and consistent throughout the paper.
+- The new Bérard–Meyer citation is correct.
+- The `frac` fix is correct, and the script still certifies every numerical inequality used in the proofs.
+- The fresh build is clean, and all six scripts reproduce the committed files.
+
+**Files checked.**
+
+| file | md5 | result |
+|---|---|---|
+| `main.tex` | `e76c8c302e3a933465bfd4e5ceb220d0` | as stated |
+| `main.pdf` | `a956cf46d2c8026b444b5809291cd1f8` | as stated; 22 pages |
+| `code/certify_intervals.py` | `6b260839c81315de5331b7ef0ab2ae89` | as in `REVISIONS.md` |
+| `code/certify_intervals.txt` | `90b7adffb4881244a660bd1c2713d50a` | unchanged; identical to my rerun |
+| `AUDIT_paper_2.md`, before this section | `82f0b71d8e6200ce5e31e5d3cc566947` | the version `REVISIONS.md` quotes |
+
+I read the following:
+- the "Revision 2" section of `REVISIONS.md`;
+- the word diff of `main.tex` between 836347e1 and 05a62445;
+- the diff of `code/`.
+
+The diffs contain exactly the changes that section lists: the five bound statements, the citation and its bibliography entry, and in the code only the helper `frac`. I did not read the other auditor's report beyond what `REVISIONS.md` quotes. All scratch work is in `/tmp`, and the only change to the repository is this appended section.
+
+### CR2-1. The upper bound for c_N
+
+**My miss.** In round 1 (§B4) I called the paper's summary of the upper bounds fair, and I passed revision 1 without flagging it. That was wrong. Three statements claimed more than is known, because each rounds an upper bound down:
+- "Pleijel's method gives c_N ≤ 0.69", in the abstract;
+- "N(g) ≤ (0.69 + o(1))n²", in §1.2;
+- "c_N ≤ 0.691 − δ for some tiny δ > 0", in §1.2 and in items 1 and 3 of §10.
+
+The other auditor's finding is correct.
+
+**What is known.** This combines my round-1 source checks (§B4) with the article read this round (CR2-2):
+- Pleijel (1956) proves the bound for planar domains, with the constant 4/j₀,₁².
+- Bérard and Meyer (1982, Theorem II.7) extend it to compact Riemannian manifolds with or without boundary. In dimension 2 their constant is γ(2) = 4/j₀,₁².
+- Bourgain and Steinerberger lower the constant for planar domains, by a slight and an unspecified amount respectively.
+- Donnelly improves the manifold constant γ(n) to γ(n) − ε(n), with ε(n) > 0 unspecified, for relatively compact domains in complete manifolds; these include closed surfaces.
+- In 40-digit arithmetic, j₀,₁ = 2.40482555769577276862… (J₀ changes sign across it) and 4/j₀,₁² = 0.69166027612257970767….
+
+So the best known bound is c_N ≤ 4/j₀,₁² − δ = 0.69166… − δ for some unspecified tiny δ > 0. No known result gives a bound below 0.6916.
+
+**The corrected statements are right.**
+- The abstract (l. 46) now says "Pleijel's method gives c_N ≤ 0.6917". This is valid, since 0.69166… < 0.6917.
+- In §1.2 (l. 73):
+  - "N(g) ≤ (0.6917 + o(1))n²" is valid;
+  - the unchanged clause "the constant is 4/j₀,₁² = 0.6916…" is a correct truncation;
+  - "c_N ≤ 4/j₀,₁² − δ = 0.6916… − δ for some tiny δ > 0" is exactly the known bound.
+- Items 1 and 3 of §10 (l. 897, 899) now use "0.6916… − δ". This agrees with §1.2, where "…" marks truncated digits of 4/j₀,₁².
+- The passage from the manifold theorem to N(g) is the reduction the paragraph already uses for Courant's bound:
+  - on S², the eigenvalue n(n+1) first appears at position n² + 1, so D(g) ≤ ν(n² + 1) ≤ (4/j₀,₁² + o(1))(n² + 1) for every g ∈ Hₙ;
+  - Proposition 1.5 gives a nonsingular g′ with N(g) ≤ N(g′) = D(g′) − 1;
+  - hence N(g) ≤ (4/j₀,₁² + o(1))n².
+
+**Consistency.** I searched the revised `main.tex` for every Pleijel-type constant and every upper bound for c_N or N(g). The only remaining "0.69" is inside the verbatim Nazarov–Sodin quotation on l. 63. That is their wording, and the next paragraph gives the precise constant. Every other statement agrees with the bound above. The text extracted from my fresh PDF shows the same statements, and no citation is unresolved.
+
+### CR2-2. The Bérard–Meyer citation
+
+- **DOI metadata.** The DOI-registry record for 10.24033/asens.1435 gives:
+  - authors Pierre Bérard and Daniel Meyer;
+  - the title "Inégalités isopérimétriques et applications";
+  - Ann. Sci. École Norm. Sup., vol. 15, no. 3, pp. 513–541, 1982.
+
+  This matches the new entry, including the series "(4)".
+- **The article.** I read the scan from the journal archive that the DOI resolves to, in `/tmp`; it is not saved in the repository.
+  - The introduction (p. 514) announces "théorème II.7": a numerical constant γ(n) < 1, depending only on the dimension, with lim sup ν(k)/k ≤ γ(n).
+  - Part II is titled "Généralisation du théorème de Pleijel-Courant". Its §1 covers a compact manifold whose boundary may be empty, with either the Dirichlet problem or the problem without boundary.
+  - Its Théorème 7 (p. 524) reads "Soit N une variété riemannienne compacte à bord (éventuellement vide)" and states lim sup ν(k)/k ≤ γ(n) < 1.
+  - §II.8 (p. 525) gives γ(2) = 4/j₀² ≈ 0.692.
+- **Conclusion.** `\cite[Theorem~II.7]{BM82}` supports "which extends to closed surfaces". The entry follows the format of the other entries. The list stays ordered by first author ([BH16], [BM82], [Bou15]), and the citation resolves in the PDF.
+
+### CR2-3. The `frac` fix and the certification
+
+- **The change.** Only `frac` changed, and the new helper is my CR-O1 text verbatim.
+- **Unit tests** (run in `/tmp`):
+  - `frac(−0.75)` is −3/4, `frac(0)` is 0, and `LO`, `HI` of [−2, 3] are −2 and 3;
+  - +∞, −∞ and NaN raise `ValueError`;
+  - a denominator enclosure [−1, 1] now fails the guard `LO(b) > 0`;
+  - the ratio 1/[−1, 1] = [−∞, +∞] now raises an error instead of passing.
+
+  So the guards in `band()`, `cap()`, `iv_asin` and `iv_atan` now take effect.
+- **Rerun.** I ran the script from a `/tmp` copy at nice 10. It exits 0 with empty stderr, in 0.6 s. All 61 proof checks and all 54 supplementary checks PASS. The output is byte-identical to the committed file (md5 `90b7adff…`), which is the output I compared in detail with my own interval computation in the revision-1 round. An instrumented copy saw no negative endpoint, and the run raised no error, so there was no non-finite endpoint either.
+
+So the script still certifies every numerical inequality used in the proofs, and it now guards itself.
+
+### CR2-4. Build, metadata, scripts
+
+- **Build.** I ran four passes in a fresh `/tmp` directory, and all four exit 0. The log is clean: the only lines that match a warning pattern are package-loading and information lines.
+- **PDF.** The result has 22 pages, letter size, and the same size as the committed file (488,755 bytes). It is byte-identical to the committed `main.pdf` except for /CreationDate, /ModDate and /ID. The md5 of my build is `77597d74565f43ff56187ada54e269a1`.
+- **Metadata.** Title is the paper's title and Author is "Curated by Paata Ivanisvili". Creator, Producer, Subject and Keywords are empty.
+- **Author line and acknowledgment.** Both are unchanged. The acknowledgment is still the last text before the bibliography.
+- **Name and e-mail scan.** The revised `main.tex` has the same hits as revision 1, shifted by the three inserted lines, and the new entry has none. There are no company names outside the acknowledgment sentence and no e-mail addresses.
+- **Scripts.** I reran all six scripts one at a time at nice 10, in about 13 s in total. Each exits 0 with empty stderr and reproduces its committed `.txt` file byte for byte.
+
+### Verdict (confirmation round 2)
+
+**PASS.**
+- The upper bound for c_N is now stated correctly and consistently: 0.6917, and 4/j₀,₁² − δ = 0.6916… − δ. My round 1 missed this overstatement.
+- The Bérard–Meyer citation, Theorem II.7, is correct.
+- The `frac` fix is correct, and the certification is unchanged and complete.
+- The build is clean, with 22 pages and correct metadata.
+
+No problem remains.
+

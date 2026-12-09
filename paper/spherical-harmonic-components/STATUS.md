@@ -7,7 +7,7 @@
 - **md5(main.tex):** `e76c8c302e3a933465bfd4e5ceb220d0`
 - **md5(main.pdf):** `a956cf46d2c8026b444b5809291cd1f8`
 - **Build:** `pdflatex`, four passes. The log is clean: no undefined references or citations, no warnings, no overfull or underfull boxes. Theorem, lemma, remark, table and equation numbers are the same as in revisions 0 and 1.
-- **Status:** **revision 2 — awaiting confirmation by both paper auditors**
+- **Status:** **FINAL** (2026-12-08 16:20 PT; passed two independent paper audits: both PASS WITH FIXES on revision 0; on revision 1 auditor 2 PASS and auditor 1 FAIL on the stated Pleijel-type bound; both confirmed revision 2 with PASS — `AUDIT_paper_1.md` and `AUDIT_paper_2.md`, sections "Confirmation round (revision 2)"; revision 2: `main.tex` md5 e76c8c302e3a933465bfd4e5ceb220d0, `main.pdf` md5 a956cf46d2c8026b444b5809291cd1f8, 22 pp., commit 05a62445; every numerical inequality used in proofs certified in interval arithmetic by `code/certify_intervals.py`). (History) revision 2 was awaiting confirmation by both paper auditors
 
 **Paper audits of revision 0.** Both returned PASS WITH FIXES:
 - `AUDIT_paper_1.md` (md5 `2010af6c7723d1465210853a3b5d32f9`): required fixes 1–4.
