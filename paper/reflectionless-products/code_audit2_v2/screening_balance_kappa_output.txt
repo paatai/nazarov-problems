@@ -1,0 +1,17 @@
+=== (1) Lemma 8.5 screening identity: c_b int k(t-tau) tau^{b/2}/(1+tau) + (1+t)^{-b} ===
+max deviation over beta in {0.25,0.6,0.9}, t in {0.003,0.3,2.5,17}: 2.96e-31
+=== (2) Theorem J: fields from the definition ===
+beta=0.25 C=0.5*C*: W(-1)-W(0.5)=-0.476752764687  predicted=-0.476752764687  |diff|=1.48e-31  |W(0.5)-W(3)|=9.86e-32
+beta=0.25 C=1*C*: W(-1)-W(0.5)=-2.95822839458e-31  predicted=0.0  |diff|=2.96e-31  |W(0.5)-W(3)|=0.0
+beta=0.25 C=1.5*C*: W(-1)-W(0.5)=0.476752764687  predicted=0.476752764687  |diff|=6.9e-31  |W(0.5)-W(3)|=4.93e-31
+beta=0.6 C=0.5*C*: W(-1)-W(0.5)=-0.386896729306  predicted=-0.386896729306  |diff|=4.93e-32  |W(0.5)-W(3)|=5.92e-31
+beta=0.6 C=1*C*: W(-1)-W(0.5)=9.86076131526e-32  predicted=0.0  |diff|=9.86e-32  |W(0.5)-W(3)|=6.41e-31
+beta=0.6 C=1.5*C*: W(-1)-W(0.5)=0.386896729306  predicted=0.386896729306  |diff|=6.9e-31  |W(0.5)-W(3)|=7.89e-31
+beta=0.9 C=0.5*C*: W(-1)-W(0.5)=-0.28490076524  predicted=-0.28490076524  |diff|=1.48e-31  |W(0.5)-W(3)|=4.93e-32
+beta=0.9 C=1*C*: W(-1)-W(0.5)=-4.93038065763e-32  predicted=0.0  |diff|=4.93e-32  |W(0.5)-W(3)|=2.96e-31
+beta=0.9 C=1.5*C*: W(-1)-W(0.5)=0.28490076524  predicted=0.28490076524  |diff|=4.93e-31  |W(0.5)-W(3)|=1.38e-30
+=== (3) Theorem L(ii): kappa* by geometric summation ===
+beta=0.5 lambda=2.0: D(beta)=1.0  kappa*=1.27094647737428118  in (1+b/2,1+b): True
+   field at atoms lam^-i, |i|<=3, direct sums (|j|<=4000): spread 2.37e-30; value -2.41565080464732; predicted r/(1-r) with r=lam^(kappa*-b): -2.41565080464732
+beta=0.3 lambda=30.0: D(beta)=1.0  kappa*=1.22643381551995099  in (1+b/2,1+b): True
+beta=0.8 lambda=1.25: D(beta)=1.0  kappa*=1.41243788264731878  in (1+b/2,1+b): True

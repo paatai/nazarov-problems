@@ -1,0 +1,2 @@
+(a) script quadrature: |A_Beta - (W(1)+1/p)| = 2.04e-9   mpmath error estimate of the left far piece: 1.0e-9
+(b) singular term subtracted: |A_Beta - (W(1)+1/p)| = 6.31e-30
