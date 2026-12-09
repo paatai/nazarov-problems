@@ -1,0 +1,4 @@
+theta = 5.19258240356725  mu = 1/theta = 0.192582403567252
+s + mu = mu(2-mu)/(1-mu) = 0.431098884280702  < 1/2: True
+theta > 5: True
+uncovered fraction of each period c = W theta is at least 1 - 2(s+mu) = 0.1378022314

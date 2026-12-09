@@ -1,0 +1,5 @@
+j0 = 4  tail = 0.018518518518518517  k_j0 = 510.3  16(r+W) = 363.2
+P ~ 0.0019596315892612096  P <= 2/k_j0: True
+||P k_j|| <= k_j/k_{j+1} verified for j0 <= j <= 8
+max ||P lambda|| over Lambda_{<=8} = 0.042676491064960825   + P W = 0.04463612265422204  (claim: <= 1/4)
+so Lambda_{<=8} + [-W,W] + (1/P)Z misses {xi : ||P xi|| > 1/4}, half of every period 1/P ~ 510.30000000000246

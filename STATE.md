@@ -887,6 +887,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   a.s.; sharpness: Pisot (5+√29)/2 and integer θ fail, Σ A_j k_j/k_{j+1} < ∞ always fails; the class of Problem 1 is non-empty (Theorem thm:B has
   content); Zak fibres grow like N^0.644; product-type limits nonzero a.e. Main question open (Problem 1′). Hostile B (bc-fe086a53…) and blind B
   (bc-36753f00…; blind_statements_B.md) launched 00:06 PT.
+  Blind B (00:23 PT; level 2): R1–R5 proved, none false; precisions: R1 needs every A_j ≥ 1; R2 elementary (answers prob:dioph); R3(a) the cover
+  misses 13.78% of every period; R4 non-Pisot part by Pisot 1938 (all real θ > 1); the random part needs a non-concentration condition (bounded
+  density suffices; atoms at integers give a counterexample); R5 convergence even in L². Hostile B running.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
