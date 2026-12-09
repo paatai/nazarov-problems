@@ -1,0 +1,10 @@
+integer N=  31  C_ZN <= 0.52189 (start hardy)  t=0s
+integer N=  63  C_ZN <= 0.48803 (start hardy-rand)  t=0s
+integer N=  64  C_ZN <= 0.48738 (start hardy)  t=0s
+integer N= 127  C_ZN <= 0.46267 (start ones)  t=0s
+integer N= 128  C_ZN <= 0.46242 (start ones)  t=0s
+integer N= 255  C_ZN <= 0.44301 (start hardy-rand)  t=0s
+integer N= 256  C_ZN <= 0.44291 (start hardy)  t=0s
+integer N= 511  C_ZN <= 0.42738 (start hardy)  t=0s
+integer N= 512  C_ZN <= 0.42734 (start ones)  t=0s
+integer N=1023  C_ZN <= 0.41469 (start ones)  t=1s

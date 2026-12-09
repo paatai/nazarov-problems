@@ -1,0 +1,36 @@
+Lemma M (ii) max err 2.0e-31 ; (iii) max err 1.3e-29 (200 random x in [-6,6])
+(i) F increasing on grid [-8,8]: True (min increment 1.338e-12)
+    F'' changes sign at x ~ [0.215] (F is NOT convex on R)
+(iv)/(v) min_gamma [F(gamma)+F(tau-gamma)]:
+   tau=-6.2830  min=0.000460 at gamma= -3.140   value at gamma=tau/2: 0.000460   2F(tau/2)=0.000460
+   tau=-3.1416  min=0.045189 at gamma= -1.570   value at gamma=tau/2: 0.045189   2F(tau/2)=0.045189
+   tau=-1.0000  min=0.753372 at gamma= -0.500   value at gamma=tau/2: 0.753372   2F(tau/2)=0.753372
+   tau=-0.2000  min=1.695317 at gamma= -0.100   value at gamma=tau/2: 1.695317   2F(tau/2)=1.695317
+   tau= 0.0000  min=2.000000 at gamma=  0.000   value at gamma=tau/2: 2.000000   2F(tau/2)=2.000000
+   tau= 0.2000  min=2.321072 at gamma=  0.100   value at gamma=tau/2: 2.321072   2F(tau/2)=2.321072
+   tau= 0.5000  min=2.811584 at gamma= -0.055   value at gamma=tau/2: 2.816400   2F(tau/2)=2.816400
+   tau= 1.0000  min=3.436222 at gamma= -0.370   value at gamma=tau/2: 3.624078   2F(tau/2)=3.624078
+   tau= 3.1416  min=5.145391 at gamma=  3.790   value at gamma=tau/2: 6.283355   2F(tau/2)=6.283355
+   tau= 6.2830  min=6.853287 at gamma=  7.075   value at gamma=tau/2: 8.885635   2F(tau/2)=8.885635
+model |A(w)| = F(+-gamma)/(2 pi |w|): max rel err 3.0e-23
+   discrete germ gamma=-1.0 w= 0.020: |sum|=   0.8927  |model|=   0.8637  F(+-g)/(2 pi|w|)=   0.8628  |diff|=0.420
+   discrete germ gamma=-1.0 w=-0.020: |sum|=  20.0507  |model|=  19.9458  F(+-g)/(2 pi|w|)=  19.9658  |diff|=0.416
+   discrete germ gamma=-1.0 w= 0.005: |sum|=   3.0464  |model|=   3.4650  F(+-g)/(2 pi|w|)=   3.4512  |diff|=0.419
+   discrete germ gamma=-1.0 w=-0.005: |sum|=  79.9610  |model|=  79.5436  F(+-g)/(2 pi|w|)=  79.8631  |diff|=0.418
+   discrete germ gamma= 0.0 w= 0.020: |sum|=   7.9625  |model|=   7.9577  F(+-g)/(2 pi|w|)=   7.9577  |diff|=0.500
+   discrete germ gamma= 0.0 w=-0.020: |sum|=   7.9625  |model|=   7.9577  F(+-g)/(2 pi|w|)=   7.9577  |diff|=0.500
+   discrete germ gamma= 0.0 w= 0.005: |sum|=  31.8300  |model|=  31.8307  F(+-g)/(2 pi|w|)=  31.8310  |diff|=0.500
+   discrete germ gamma= 0.0 w=-0.005: |sum|=  31.8300  |model|=  31.8307  F(+-g)/(2 pi|w|)=  31.8310  |diff|=0.500
+   discrete germ gamma= 1.3 w= 0.020: |sum|=  23.0959  |model|=  22.7169  F(+-g)/(2 pi|w|)=  22.7464  |diff|=0.397
+   discrete germ gamma= 1.3 w=-0.020: |sum|=   0.1515  |model|=   0.3835  F(+-g)/(2 pi|w|)=   0.3830  |diff|=0.402
+   discrete germ gamma= 1.3 w= 0.005: |sum|=  90.5524  |model|=  90.5131  F(+-g)/(2 pi|w|)=  90.9857  |diff|=0.399
+   discrete germ gamma= 1.3 w=-0.005: |sum|=   1.5420  |model|=   1.5401  F(+-g)/(2 pi|w|)=   1.5321  |diff|=0.400
+model constants: F(pi*kappa)/pi at kappa=-1/2: 0.00719 ; kappa=-1: 7.315e-05
+Prop 5.1: min over tests of int|f| - (||D_N||_1 - pi V) = 0.7339 (>= 0 required)
+Prop 5.2 (q=2): rho(a)+rho(a') = 3.45619 ;  2*int_T|f(2 lam)|/W = 3.45619 (must be equal)
+Prop 5.3: alternating runs of length L in Z and Z+1/2 (g = 2L+1), Moore-Penrose V+:
+   L= 1  g||V+||_{1->1} = 3.00   test: sum||P_i||_1 = 6.632 <= 14.198
+   L= 2  g||V+||_{1->1} = 5.26   test: sum||P_i||_1 = 14.313 <= 36.784
+   L= 4  g||V+||_{1->1} = 9.63   test: sum||P_i||_1 = 26.348 <= 90.713
+   L= 8  g||V+||_{1->1} = 18.30   test: sum||P_i||_1 = 49.523 <= 231.641
+   L=16  g||V+||_{1->1} = 35.58   test: sum||P_i||_1 = 94.432 <= 597.976

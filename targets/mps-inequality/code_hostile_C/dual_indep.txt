@@ -1,0 +1,128 @@
+== Theorem G: component bounds (any eta, eps; the inequalities must hold even when rho0 > 1) ==
+j-1+k log j / random               kap=0.001  eta=0.03   eps=0.1    | sup|T|= 2.192 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.328 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.408
+                                     max|A|=0.0546 (bd 1.2194)  max(|B|+|C|)=0.0022 (bd kappa*S=0.0572, ratio 0.039)  max total=0.0551 (bd rho0=1.2766)  [decomposition residual 4.1e-12]
+j-1+k log j / random               kap=0.001  eta=0.0148 eps=0.0119 | sup|T|= 2.240 (E=  68.07) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.332 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.316
+                                     max|A|=0.0244 (bd 0.4518)  max(|B|+|C|)=0.0026 (bd kappa*S=0.1401, ratio 0.019)  max total=0.0250 (bd rho0=0.5919)  [decomposition residual 4.1e-12]
+j-1+k log j / alternating          kap=0.001  eta=0.03   eps=0.1    | sup|T|= 4.773 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.356 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.436
+                                     max|A|=0.0773 (bd 1.2194)  max(|B|+|C|)=0.0095 (bd kappa*S=0.0572, ratio 0.167)  max total=0.0761 (bd rho0=1.2766)  [decomposition residual 4.6e-11]
+j-1+k log j / alternating          kap=0.001  eta=0.0148 eps=0.0119 | sup|T|= 5.870 (E=  68.07) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.363 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.343
+                                     max|A|=0.0304 (bd 0.4518)  max(|B|+|C|)=0.0186 (bd kappa*S=0.1401, ratio 0.133)  max total=0.0292 (bd rho0=0.5919)  [decomposition residual 4.6e-11]
+j-1+k log j / ones                 kap=0.001  eta=0.03   eps=0.1    | sup|T|= 5.652 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.356 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.407
+                                     max|A|=0.0688 (bd 1.2194)  max(|B|+|C|)=0.0022 (bd kappa*S=0.0572, ratio 0.039)  max total=0.0691 (bd rho0=1.2766)  [decomposition residual 5.3e-13]
+j-1+k log j / ones                 kap=0.001  eta=0.0148 eps=0.0119 | sup|T|= 5.889 (E=  68.07) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.363 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.341
+                                     max|A|=0.0303 (bd 0.4518)  max(|B|+|C|)=0.0035 (bd kappa*S=0.1401, ratio 0.025)  max total=0.0305 (bd rho0=0.5919)  [decomposition residual 5.3e-13]
+sparse n_j + k log j / random      kap=0.001  eta=0.03   eps=0.1    | sup|T|= 2.261 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.330 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.408
+                                     max|A|=0.0518 (bd 1.2194)  max(|B|+|C|)=0.0014 (bd kappa*S=0.0572, ratio 0.025)  max total=0.0520 (bd rho0=1.2766)  [decomposition residual 9.6e-12]
+sparse n_j + k log j / random      kap=0.001  eta=0.0148 eps=0.0119 | sup|T|= 2.319 (E=  68.07) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.334 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.318
+                                     max|A|=0.0229 (bd 0.4518)  max(|B|+|C|)=0.0015 (bd kappa*S=0.1401, ratio 0.011)  max total=0.0230 (bd rho0=0.5919)  [decomposition residual 9.6e-12]
+sparse n_j + k log j / alternating kap=0.001  eta=0.03   eps=0.1    | sup|T|= 2.310 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.347 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.415
+                                     max|A|=0.0623 (bd 1.2194)  max(|B|+|C|)=0.0020 (bd kappa*S=0.0572, ratio 0.036)  max total=0.0620 (bd rho0=1.2766)  [decomposition residual 6.2e-12]
+sparse n_j + k log j / alternating kap=0.001  eta=0.0148 eps=0.0119 | sup|T|= 2.363 (E=  68.07) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.352 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.333
+                                     max|A|=0.0244 (bd 0.4518)  max(|B|+|C|)=0.0039 (bd kappa*S=0.1401, ratio 0.028)  max total=0.0242 (bd rho0=0.5919)  [decomposition residual 6.2e-12]
+sparse n_j + k log j / ones        kap=0.001  eta=0.03   eps=0.1    | sup|T|= 5.652 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.328 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.406
+                                     max|A|=0.0587 (bd 1.2194)  max(|B|+|C|)=0.0016 (bd kappa*S=0.0572, ratio 0.028)  max total=0.0589 (bd rho0=1.2766)  [decomposition residual 1.1e-11]
+sparse n_j + k log j / ones        kap=0.001  eta=0.0148 eps=0.0119 | sup|T|= 5.889 (E=  68.07) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.333 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.316
+                                     max|A|=0.0258 (bd 0.4518)  max(|B|+|C|)=0.0017 (bd kappa*S=0.1401, ratio 0.012)  max total=0.0259 (bd rho0=0.5919)  [decomposition residual 1.1e-11]
+2(j-1) - k log j (decreasing) / random kap=0.001  eta=0.03   eps=0.1    | sup|T|= 2.194 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.328 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.405
+                                     max|A|=0.0586 (bd 1.2194)  max(|B|+|C|)=0.0015 (bd kappa*S=0.0572, ratio 0.025)  max total=0.0587 (bd rho0=1.2766)  [decomposition residual 6.7e-12]
+2(j-1) - k log j (decreasing) / random kap=0.001  eta=0.0148 eps=0.0119 | sup|T|= 2.240 (E=  68.07) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.332 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.316
+                                     max|A|=0.0245 (bd 0.4518)  max(|B|+|C|)=0.0029 (bd kappa*S=0.1401, ratio 0.021)  max total=0.0246 (bd rho0=0.5919)  [decomposition residual 6.7e-12]
+2(j-1) - k log j (decreasing) / alternating kap=0.001  eta=0.03   eps=0.1    | sup|T|= 5.652 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.356 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.407
+                                     max|A|=0.0688 (bd 1.2194)  max(|B|+|C|)=0.0011 (bd kappa*S=0.0572, ratio 0.019)  max total=0.0687 (bd rho0=1.2766)  [decomposition residual 1.1e-12]
+2(j-1) - k log j (decreasing) / alternating kap=0.001  eta=0.0148 eps=0.0119 | sup|T|= 5.889 (E=  68.07) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.363 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.341
+                                     max|A|=0.0303 (bd 0.4518)  max(|B|+|C|)=0.0016 (bd kappa*S=0.1401, ratio 0.012)  max total=0.0302 (bd rho0=0.5919)  [decomposition residual 1.1e-12]
+2(j-1) - k log j (decreasing) / ones kap=0.001  eta=0.03   eps=0.1    | sup|T|= 5.652 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.356 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.435
+                                     max|A|=0.0772 (bd 1.2194)  max(|B|+|C|)=0.0039 (bd kappa*S=0.0572, ratio 0.069)  max total=0.0778 (bd rho0=1.2766)  [decomposition residual 9.3e-11]
+2(j-1) - k log j (decreasing) / ones kap=0.001  eta=0.0148 eps=0.0119 | sup|T|= 5.889 (E=  68.07) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.363 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.343
+                                     max|A|=0.0304 (bd 0.4518)  max(|B|+|C|)=0.0087 (bd kappa*S=0.1401, ratio 0.062)  max total=0.0310 (bd rho0=0.5919)  [decomposition residual 9.3e-11]
+j-1+k log j / adversarial(rank 181) kap=0.001  eta=0.03   eps=0.1    | sup|T|= 4.773 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.356 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.436
+                                     max|A|=0.0773 (bd 1.2194)  max(|B|+|C|)=0.0095 (bd kappa*S=0.0572, ratio 0.167)  max total=0.0761 (bd rho0=1.2766)  [decomposition residual 4.6e-11]
+j-1+k log j / random               kap=0.01   eta=0.03   eps=0.1    | sup|T|= 2.191 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.328 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.408
+                                     max|A|=0.0546 (bd 1.2194)  max(|B|+|C|)=0.0222 (bd kappa*S=0.5722, ratio 0.039)  max total=0.0597 (bd rho0=1.7917)  [decomposition residual 4.1e-11]
+j-1+k log j / random               kap=0.01   eta=0.03   eps=0.3    | sup|T|= 2.141 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.328 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.621
+                                     max|A|=0.0987 (bd 2.0194)  max(|B|+|C|)=0.0185 (bd kappa*S=0.2863, ratio 0.065)  max total=0.1034 (bd rho0=2.3057)  [decomposition residual 4.1e-11]
+j-1+k log j / alternating          kap=0.01   eta=0.03   eps=0.1    | sup|T|= 4.791 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.357 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.436
+                                     max|A|=0.0773 (bd 1.2194)  max(|B|+|C|)=0.0952 (bd kappa*S=0.5722, ratio 0.166)  max total=0.0949 (bd rho0=1.7917)  [decomposition residual 4.6e-10]
+j-1+k log j / alternating          kap=0.01   eta=0.03   eps=0.3    | sup|T|= 3.233 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.357 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.651
+                                     max|A|=0.1986 (bd 2.0194)  max(|B|+|C|)=0.0501 (bd kappa*S=0.2863, ratio 0.175)  max total=0.1863 (bd rho0=2.3057)  [decomposition residual 4.6e-10]
+j-1+k log j / ones                 kap=0.01   eta=0.03   eps=0.1    | sup|T|= 5.652 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.356 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.407
+                                     max|A|=0.0687 (bd 1.2194)  max(|B|+|C|)=0.0222 (bd kappa*S=0.5722, ratio 0.039)  max total=0.0710 (bd rho0=1.7917)  [decomposition residual 5.3e-12]
+j-1+k log j / ones                 kap=0.01   eta=0.03   eps=0.3    | sup|T|= 5.592 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.356 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.609
+                                     max|A|=0.1300 (bd 2.0194)  max(|B|+|C|)=0.0184 (bd kappa*S=0.2863, ratio 0.064)  max total=0.1323 (bd rho0=2.3057)  [decomposition residual 5.3e-12]
+sparse n_j + k log j / random      kap=0.01   eta=0.03   eps=0.1    | sup|T|= 2.253 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.330 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.408
+                                     max|A|=0.0518 (bd 1.2194)  max(|B|+|C|)=0.0140 (bd kappa*S=0.5722, ratio 0.025)  max total=0.0534 (bd rho0=1.7917)  [decomposition residual 9.6e-11]
+sparse n_j + k log j / random      kap=0.01   eta=0.03   eps=0.3    | sup|T|= 2.165 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.330 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.622
+                                     max|A|=0.1007 (bd 2.0194)  max(|B|+|C|)=0.0117 (bd kappa*S=0.2863, ratio 0.041)  max total=0.1022 (bd rho0=2.3057)  [decomposition residual 9.6e-11]
+sparse n_j + k log j / alternating kap=0.01   eta=0.03   eps=0.1    | sup|T|= 2.311 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.347 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.415
+                                     max|A|=0.0622 (bd 1.2194)  max(|B|+|C|)=0.0205 (bd kappa*S=0.5722, ratio 0.036)  max total=0.0599 (bd rho0=1.7917)  [decomposition residual 6.2e-11]
+sparse n_j + k log j / alternating kap=0.01   eta=0.03   eps=0.3    | sup|T|= 2.159 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.347 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.623
+                                     max|A|=0.1596 (bd 2.0194)  max(|B|+|C|)=0.0151 (bd kappa*S=0.2863, ratio 0.053)  max total=0.1572 (bd rho0=2.3057)  [decomposition residual 6.2e-11]
+sparse n_j + k log j / ones        kap=0.01   eta=0.03   eps=0.1    | sup|T|= 5.652 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.328 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.406
+                                     max|A|=0.0587 (bd 1.2194)  max(|B|+|C|)=0.0160 (bd kappa*S=0.5722, ratio 0.028)  max total=0.0600 (bd rho0=1.7917)  [decomposition residual 1.1e-10]
+sparse n_j + k log j / ones        kap=0.01   eta=0.03   eps=0.3    | sup|T|= 5.592 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.328 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.624
+                                     max|A|=0.1139 (bd 2.0194)  max(|B|+|C|)=0.0136 (bd kappa*S=0.2863, ratio 0.048)  max total=0.1153 (bd rho0=2.3057)  [decomposition residual 1.1e-10]
+2(j-1) - k log j (decreasing) / random kap=0.01   eta=0.03   eps=0.1    | sup|T|= 2.193 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.328 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.405
+                                     max|A|=0.0586 (bd 1.2194)  max(|B|+|C|)=0.0145 (bd kappa*S=0.5722, ratio 0.025)  max total=0.0593 (bd rho0=1.7917)  [decomposition residual 6.7e-11]
+2(j-1) - k log j (decreasing) / random kap=0.01   eta=0.03   eps=0.3    | sup|T|= 2.143 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.328 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.619
+                                     max|A|=0.1328 (bd 2.0194)  max(|B|+|C|)=0.0089 (bd kappa*S=0.2863, ratio 0.031)  max total=0.1336 (bd rho0=2.3057)  [decomposition residual 6.7e-11]
+2(j-1) - k log j (decreasing) / alternating kap=0.01   eta=0.03   eps=0.1    | sup|T|= 5.651 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.356 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.408
+                                     max|A|=0.0689 (bd 1.2194)  max(|B|+|C|)=0.0108 (bd kappa*S=0.5722, ratio 0.019)  max total=0.0677 (bd rho0=1.7917)  [decomposition residual 1.1e-11]
+2(j-1) - k log j (decreasing) / alternating kap=0.01   eta=0.03   eps=0.3    | sup|T|= 5.591 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.356 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.609
+                                     max|A|=0.1297 (bd 2.0194)  max(|B|+|C|)=0.0084 (bd kappa*S=0.2863, ratio 0.029)  max total=0.1285 (bd rho0=2.3057)  [decomposition residual 1.1e-11]
+2(j-1) - k log j (decreasing) / ones kap=0.01   eta=0.03   eps=0.1    | sup|T|= 5.652 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.356 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.434
+                                     max|A|=0.0773 (bd 1.2194)  max(|B|+|C|)=0.0392 (bd kappa*S=0.5722, ratio 0.069)  max total=0.0873 (bd rho0=1.7917)  [decomposition residual 9.3e-10]
+2(j-1) - k log j (decreasing) / ones kap=0.01   eta=0.03   eps=0.3    | sup|T|= 5.592 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.356 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.645
+                                     max|A|=0.1951 (bd 2.0194)  max(|B|+|C|)=0.0208 (bd kappa*S=0.2863, ratio 0.073)  max total=0.2012 (bd rho0=2.3057)  [decomposition residual 9.3e-10]
+j-1+k log j / adversarial(rank 181) kap=0.01   eta=0.03   eps=0.1    | sup|T|= 4.791 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.357 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.436
+                                     max|A|=0.0773 (bd 1.2194)  max(|B|+|C|)=0.0952 (bd kappa*S=0.5722, ratio 0.166)  max total=0.0949 (bd rho0=1.7917)  [decomposition residual 4.6e-10]
+j-1+k log j / random               kap=0.05   eta=0.03   eps=0.1    | sup|T|= 2.185 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.329 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.408
+                                     max|A|=0.0549 (bd 1.2194)  max(|B|+|C|)=0.1085 (bd kappa*S=2.8612, ratio 0.038)  max total=0.0804 (bd rho0=4.0807)  [decomposition residual 2.0e-10]
+j-1+k log j / random               kap=0.05   eta=0.03   eps=0.3    | sup|T|= 2.134 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.329 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.621
+                                     max|A|=0.1006 (bd 2.0194)  max(|B|+|C|)=0.0905 (bd kappa*S=1.4316, ratio 0.063)  max total=0.1241 (bd rho0=3.4510)  [decomposition residual 2.0e-10]
+j-1+k log j / alternating          kap=0.05   eta=0.03   eps=0.1    | sup|T|= 4.812 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.360 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.438
+                                     max|A|=0.0770 (bd 1.2194)  max(|B|+|C|)=0.4555 (bd kappa*S=2.8612, ratio 0.159)  max total=0.4527 (bd rho0=4.0807)  [decomposition residual 2.3e-09]
+j-1+k log j / alternating          kap=0.05   eta=0.03   eps=0.3    | sup|T|= 3.274 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.360 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.651
+                                     max|A|=0.1928 (bd 2.0194)  max(|B|+|C|)=0.2460 (bd kappa*S=1.4316, ratio 0.172)  max total=0.2008 (bd rho0=3.4510)  [decomposition residual 2.3e-09]
+j-1+k log j / ones                 kap=0.05   eta=0.03   eps=0.1    | sup|T|= 5.652 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.356 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.407
+                                     max|A|=0.0682 (bd 1.2194)  max(|B|+|C|)=0.1084 (bd kappa*S=2.8612, ratio 0.038)  max total=0.1256 (bd rho0=4.0807)  [decomposition residual 2.6e-11]
+j-1+k log j / ones                 kap=0.05   eta=0.03   eps=0.3    | sup|T|= 5.592 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.356 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.609
+                                     max|A|=0.1300 (bd 2.0194)  max(|B|+|C|)=0.0897 (bd kappa*S=1.4316, ratio 0.063)  max total=0.1412 (bd rho0=3.4510)  [decomposition residual 2.6e-11]
+sparse n_j + k log j / random      kap=0.05   eta=0.03   eps=0.1    | sup|T|= 2.219 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.331 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.409
+                                     max|A|=0.0519 (bd 1.2194)  max(|B|+|C|)=0.0690 (bd kappa*S=2.8612, ratio 0.024)  max total=0.0601 (bd rho0=4.0807)  [decomposition residual 4.8e-10]
+sparse n_j + k log j / random      kap=0.05   eta=0.03   eps=0.3    | sup|T|= 2.147 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.331 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.622
+                                     max|A|=0.1013 (bd 2.0194)  max(|B|+|C|)=0.0573 (bd kappa*S=1.4316, ratio 0.040)  max total=0.1087 (bd rho0=3.4510)  [decomposition residual 4.8e-10]
+sparse n_j + k log j / alternating kap=0.05   eta=0.03   eps=0.1    | sup|T|= 2.343 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.348 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.415
+                                     max|A|=0.0618 (bd 1.2194)  max(|B|+|C|)=0.0996 (bd kappa*S=2.8612, ratio 0.035)  max total=0.1191 (bd rho0=4.0807)  [decomposition residual 3.1e-10]
+sparse n_j + k log j / alternating kap=0.05   eta=0.03   eps=0.3    | sup|T|= 2.139 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.348 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.623
+                                     max|A|=0.1583 (bd 2.0194)  max(|B|+|C|)=0.0744 (bd kappa*S=1.4316, ratio 0.052)  max total=0.1468 (bd rho0=3.4510)  [decomposition residual 3.1e-10]
+sparse n_j + k log j / ones        kap=0.05   eta=0.03   eps=0.1    | sup|T|= 5.652 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.329 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.406
+                                     max|A|=0.0586 (bd 1.2194)  max(|B|+|C|)=0.0789 (bd kappa*S=2.8612, ratio 0.028)  max total=0.0680 (bd rho0=4.0807)  [decomposition residual 5.4e-10]
+sparse n_j + k log j / ones        kap=0.05   eta=0.03   eps=0.3    | sup|T|= 5.592 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.329 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.624
+                                     max|A|=0.1144 (bd 2.0194)  max(|B|+|C|)=0.0672 (bd kappa*S=1.4316, ratio 0.047)  max total=0.1210 (bd rho0=3.4510)  [decomposition residual 5.4e-10]
+2(j-1) - k log j (decreasing) / random kap=0.05   eta=0.03   eps=0.1    | sup|T|= 2.196 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.329 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.406
+                                     max|A|=0.0586 (bd 1.2194)  max(|B|+|C|)=0.0709 (bd kappa*S=2.8612, ratio 0.025)  max total=0.0650 (bd rho0=4.0807)  [decomposition residual 3.3e-10]
+2(j-1) - k log j (decreasing) / random kap=0.05   eta=0.03   eps=0.3    | sup|T|= 2.146 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.329 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.619
+                                     max|A|=0.1332 (bd 2.0194)  max(|B|+|C|)=0.0450 (bd kappa*S=1.4316, ratio 0.031)  max total=0.1377 (bd rho0=3.4510)  [decomposition residual 3.3e-10]
+2(j-1) - k log j (decreasing) / alternating kap=0.05   eta=0.03   eps=0.1    | sup|T|= 5.636 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.357 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.408
+                                     max|A|=0.0690 (bd 1.2194)  max(|B|+|C|)=0.0546 (bd kappa*S=2.8612, ratio 0.019)  max total=0.0766 (bd rho0=4.0807)  [decomposition residual 5.3e-11]
+2(j-1) - k log j (decreasing) / alternating kap=0.05   eta=0.03   eps=0.3    | sup|T|= 5.579 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.357 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.609
+                                     max|A|=0.1291 (bd 2.0194)  max(|B|+|C|)=0.0423 (bd kappa*S=1.4316, ratio 0.030)  max total=0.1232 (bd rho0=3.4510)  [decomposition residual 5.3e-11]
+2(j-1) - k log j (decreasing) / ones kap=0.05   eta=0.03   eps=0.1    | sup|T|= 5.652 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.354 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.434
+                                     max|A|=0.0772 (bd 1.2194)  max(|B|+|C|)=0.1901 (bd kappa*S=2.8612, ratio 0.066)  max total=0.2190 (bd rho0=4.0807)  [decomposition residual 4.6e-09]
+2(j-1) - k log j (decreasing) / ones kap=0.05   eta=0.03   eps=0.3    | sup|T|= 5.592 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.354 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.644
+                                     max|A|=0.1945 (bd 2.0194)  max(|B|+|C|)=0.1029 (bd kappa*S=1.4316, ratio 0.072)  max total=0.2524 (bd rho0=3.4510)  [decomposition residual 4.6e-09]
+j-1+k log j / adversarial(rank 181) kap=0.05   eta=0.03   eps=0.1    | sup|T|= 4.812 (E=  33.84) | ||f_j||/bd<=0.707 ||g_j-1||/bd<=0.360 ||phi_j-1||/bd<=1.000 ||g phi-1||/bd<=0.438
+                                     max|A|=0.0770 (bd 1.2194)  max(|B|+|C|)=0.4555 (bd kappa*S=2.8612, ratio 0.159)  max total=0.4527 (bd rho0=4.0807)  [decomposition residual 2.3e-09]
+time 688s
+contour identity check (piece j=2, s=251.039357): quadrature -6.989973e-05-3.177704e-19j, contour -6.990128e-05-9.978283e-21j
+== Theorem H: segment dual, leakages ==
+seg / alternating              ell=64 m=192 kap=0.001 eta=0.03 eps=0.25 | sup|T|=1.323 (E=33.8) | max rel err=0.0753 (rho0=1.8521) | up-leak(theta=0.500, 4096 pts)=0.9286 [partial at 2^8,2^11: 0.4616 0.8483] + random-above 0.2044 (Lup=6.762) | down-leak=0.4607 (T0 part 0.4233) (Ldown'=3.0382)
+seg / alternating              ell=64 m=192 kap=0.001 eta=0.0079 eps=0.0845 | sup|T|=1.372 (E=127.1) | max rel err=0.0101 (rho0=0.6162) | up-leak(theta=0.500, 4096 pts)=1.3993 [partial at 2^8,2^11: 0.5606 1.2036] + random-above 0.2849 (Lup=46.939) | down-leak=0.4323 (T0 part 0.4233) (Ldown'=1.5105)
+seg / random                   ell=64 m=192 kap=0.001 eta=0.03 eps=0.25 | sup|T|=0.250 (E=33.8) | max rel err=0.0086 (rho0=1.8521) | up-leak(theta=0.500, 4096 pts)=0.0406 [partial at 2^8,2^11: 0.0235 0.0377] + random-above 0.0102 (Lup=6.762) | down-leak=0.0398 (T0 part 0.0376) (Ldown'=3.0382)
+seg / random                   ell=64 m=192 kap=0.001 eta=0.0079 eps=0.0845 | sup|T|=0.251 (E=127.1) | max rel err=0.0012 (rho0=0.6162) | up-leak(theta=0.500, 4096 pts)=0.0590 [partial at 2^8,2^11: 0.0271 0.0516] + random-above 0.0128 (Lup=46.939) | down-leak=0.0381 (T0 part 0.0376) (Ldown'=1.5105)
+seg / alternating              ell=64 m=192 kap=0.01 eta=0.03 eps=0.25 | sup|T|=1.325 (E=33.8) | max rel err=0.0659 (rho0=2.1465) | up-leak(theta=0.500, 4096 pts)=0.9175 [partial at 2^8,2^11: 0.4561 0.8382] + random-above 0.2020 (Lup=6.762) | down-leak=0.4639 (T0 part 0.4182) (Ldown'=3.0382)
+seg / alternating              ell=64 m=192 kap=0.01 eta=0.0079 eps=0.0845 | sup|T|=1.372 (E=127.1) | max rel err=0.0183 (rho0=1.1784) | up-leak(theta=0.500, 4096 pts)=1.3829 [partial at 2^8,2^11: 0.5540 1.1895] + random-above 0.2595 (Lup=46.939) | down-leak=0.4283 (T0 part 0.4182) (Ldown'=1.5105)
+seg / random                   ell=64 m=192 kap=0.01 eta=0.03 eps=0.25 | sup|T|=0.268 (E=33.8) | max rel err=0.0087 (rho0=2.1465) | up-leak(theta=0.500, 4096 pts)=0.0825 [partial at 2^8,2^11: 0.0443 0.0759] + random-above 0.0204 (Lup=6.762) | down-leak=0.0644 (T0 part 0.0601) (Ldown'=3.0382)
+seg / random                   ell=64 m=192 kap=0.01 eta=0.0079 eps=0.0845 | sup|T|=0.268 (E=127.1) | max rel err=0.0019 (rho0=1.1784) | up-leak(theta=0.500, 4096 pts)=0.1210 [partial at 2^8,2^11: 0.0517 0.1047] + random-above 0.0261 (Lup=46.939) | down-leak=0.0609 (T0 part 0.0601) (Ldown'=1.5105)
+bottom seg / alternating       ell=0 m=192 kap=0.001 eta=0.03 eps=0.25 | sup|T|=2.199 (E=33.8) | max rel err=0.1279 (rho0=1.8521) | up-leak(theta=0.500, 4096 pts)=0.1546 [partial at 2^8,2^11: 0.0746 0.1403] (Lup=6.762) | down-leak=0.0000 (T0 part 0.0000) (Ldown'=3.0382)
+total time 768s

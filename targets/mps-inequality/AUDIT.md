@@ -61,3 +61,28 @@ c = 1/313.5 (independently c = 1/1008), uniformly in the shifts, block sizes and
 every lattice run is protected: Σ_{λ∈Γ}|a_λ|/R(λ) ≤ C ∫_I|f| (C = 260.1; independently 958); **Corollary E** — a union of k lattice runs has
 ρ ≥ 1/(Ck), so any family with ρ → 0 (a negative answer to Nazarov's question) needs unboundedly many non-integer gaps. Apply the hostile's
 fixes. NEW AS FAR AS WE CAN TELL. **N138 stays PARTIAL (stronger):** whether C(1) > 0 remains open. Paper: version 2 of `paper/mps-inequality/`.
+
+## Third round (constructor C; `constructor_C.md`, md5 e94c4c275486b1eb0349747654a0128d, commit fb655284)
+Claims: [numerical] large search, no counterexample (free optimum a tapered dilation; ratio to the integer case 0.568 → 0.549 for N = 128 → 512,
+extrapolated 0.4–0.5); **Theorem G** (slowly twisted sets: ‖λ_k − λ_i‖ ≤ κ log(k/i) for all i < k ⟹ ∫_I|f| ≥ c_G(κ)W(a), c_G(10⁻³) ≥ 1/166.9,
+c_G(5·10⁻³) ≥ 1/687; every gap may be non-integer); **Theorem H** (slowly twisted segments are protected, C_H(10⁻³) ≤ 583.7) and **Corollary I**
+(W(a) ≤ (b+1)C_H(κ)∫|f| with b the number of κ-fast gaps; a small constant needs ≥ 1/(C_Hρ) − 1 fast twist changes); Lemma M (endpoint model;
+interpretation heuristic); §5 small facts.
+- Hostile audit C (bc-73f67fb4…, `audit_hostile_C.md`, md5 07723a5bf1390b3efedd00468eaad172), finished 07:30 PT: **no fatal or serious error.**
+  Theorem G VALID WITH FIXES (proof and constants check: 1/166.81, 1/686.36); Theorem H and Corollary I VALID WITH FIXES (C_H = 583.65); Lemma M
+  VALID (one heuristic §6.3 sentence false for τ > 0.43); §5 VALID; numerics VALID WITH FIXES (dyadic twist ½ reaches 0.964, not 0.969). Fixes:
+  every lemma number cited from the paper is off (2.x should be 6.x); under the hypothesis the twists cannot "equidistribute mod 1". Novelty:
+  Theorems G, H and Corollary I NEW AS FAR AS WE CAN TELL.
+- Blind reconstruction C, level 1 (bc-2d58df07…, `blind_reconstruction_C.md`, md5 4ce149e0a9f6cc60501cd151a2b7f015), finished 07:32 PT, from
+  `blind_statements_C.md`: R1 (Theorem G; c_G(10⁻³) ≥ 1/66.46, c_G(5·10⁻³) ≥ 1/105.81), R2 (Theorem H; C_H(10⁻³) ≤ 272.68, C_H(5·10⁻³) ≤ 335.09),
+  R3 (Corollary I, from R2; extra hypothesis a ≠ 0 in the "consequently" part) — all **proved**, with better constants, valid for κ < 0.0336;
+  the paper's endpoint cutoffs keep the leakage from lower dyadic blocks at κS(ε)/R(γ), uniformly in N.
+
+## Coordinator's verdict, third round (07:33 PT)
+**VERIFIED (hostile audit + blind reconstruction), with the fixes of `audit_hostile_C.md`:** **Theorem G — Nazarov's inequality at the critical
+length holds with an absolute constant for every 1-separated set whose fractional parts vary at most logarithmically in the rank**
+(‖λ_k − λ_i‖ ≤ κ log(k/i), κ small; constant ≥ 1/166.8 at κ = 10⁻³, blind: 1/66.46; every gap may be non-integer, the twist may be unbounded);
+**Theorem H — slowly twisted segments are protected** (C_H(10⁻³) ≤ 583.65, blind: 272.68), extending the second pass's protected lattice runs;
+**Corollary I — a negative answer needs unboundedly many fast twist changes** (a ≠ 0). NEW AS FAR AS WE CAN TELL. Numerics (no counterexample;
+a tapered-dilation optimum suggesting C(1) ≈ C_Z/2) are evidence only. **N138 stays PARTIAL (stronger)**; the missing step is an L¹ junction
+estimate at twist jump ½. Paper: version 3 of `paper/mps-inequality/`.

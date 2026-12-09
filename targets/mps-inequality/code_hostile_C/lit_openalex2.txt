@@ -1,0 +1,249 @@
+## works citing JS survey 2024 (W4399577380): 12
+   2026 | Model agnostic signal encoding by leaky integrate-and-fire, performance and uncertainty | Applied and Computational Harmonic Analysis | W7127060708
+   2026 | Curved Ingham Inequalities for Dispersive Trigonometric Sums | arXiv | W7137927626
+   2026 | Extremizers of a Fourier uncertainty principle related to averaging | International Mathematics Research Notices | W7162437735
+   2026 | Exactness of weighted exponential systems with a defect | Journal of Mathematical Analysis and Applications | W7220668251
+   2026 | Weighted inequalities and uncertainty principles for the Fourier operator | Tesis Doctorals en Xarxa (Consorci de Serveis Universitaris de Catalunya) | W7240729563
+   2025 | On $$L^1$$-Norms for Non-harmonic Trigonometric Polynomials with Sparse Frequencies | Journal of Fourier Analysis and Applications | W4409415142
+   2025 | A Collection of Trigonometric Inequalities via Functional Estimates | Earthline Journal of Mathematical Sciences | W4415128925
+   2025 | Quadratic spectral concentration of characteristic functions | Analysis Mathematica | W4416204139
+   2025 | Quelques applications de l’analyse harmonique à la théorie du contrôle | theses.fr (ABES) | W7152669977
+   2024 | Discrete Hankel Prolate Spheroidal Wave Functions: Spectral Analysis and Application | arXiv | W4398809899
+   2024 | The Littlewood problem and non-harmonic Fourier series | theses.fr (ABES) | W7151855660
+   2023 | The Littlewood problem and non-harmonic Fourier series | arXiv | W4353007195
+## works citing JKS Math Ann (W4385636233): 9
+   2026 | A proof of Kahane's conjecture in the Wiener algebra | arXiv | W7221761851
+   2026 | Espaces de fonctions inhomogènes ou anisotropes : modélisation et estimation de spectres multifractals | theses.fr (ABES) | W7223188755
+   2025 | On $$L^1$$-Norms for Non-harmonic Trigonometric Polynomials with Sparse Frequencies | Journal of Fourier Analysis and Applications | W4409415142
+   2025 | The Fundamental Functions of the Canonical Basis of Hardy Spaces of Dirichlet Series | Journal of Fourier Analysis and Applications | W4413188004
+   2025 | Quelques applications de l’analyse harmonique à la théorie du contrôle | theses.fr (ABES) | W7152669977
+   2024 | From Ingham to Nazarov’s inequality: a survey on some trigonometric inequalities | Advances in Pure and Applied Mathematics | W4399577380
+   2024 | The Littlewood problem and non-harmonic Fourier series | theses.fr (ABES) | W7151855660
+   2023 | The Littlewood problem and non-harmonic Fourier series | arXiv | W4353007195
+   2023 | The Littlewood problem and non-harmonic Fourier series | International Conference on Sampling Theory and Applications | W4388235606
+## works citing JKS arXiv (W4353007195): 0
+## works citing JKSW JFAA 2025 (W4409415142): 3
+   2026 | Special Issue in Honor of Karlheinz Gröchenig: Advances in Time–Frequency Analysis and Beyond | Journal of Fourier Analysis and Applications | W7163159859
+   2026 | Espaces de fonctions inhomogènes ou anisotropes : modélisation et estimation de spectres multifractals | theses.fr (ABES) | W7223188755
+   2025 | Quelques applications de l’analyse harmonique à la théorie du contrôle | theses.fr (ABES) | W7152669977
+## works citing Hudson-Leckband 1992 (W2019617219): 12
+   2025 | The Fundamental Functions of the Canonical Basis of Hardy Spaces of Dirichlet Series | Journal of Fourier Analysis and Applications | W4413188004
+   2024 | From Ingham to Nazarov’s inequality: a survey on some trigonometric inequalities | Advances in Pure and Applied Mathematics | W4399577380
+   2024 | The Littlewood problem and non-harmonic Fourier series | theses.fr (ABES) | W7151855660
+   2023 | The Littlewood problem and non-harmonic Fourier series | Mathematische Annalen | W4385636233
+   2023 | The Littlewood problem and non-harmonic Fourier series | arXiv | W4353007195
+   2023 | The Littlewood problem and non-harmonic Fourier series | International Conference on Sampling Theory and Applications | W4388235606
+   2017 | $$L^p$$ L p -Fourier asymptotics, Hardy-type inequality and fractal measures | Monatshefte für Mathematik | W2963747513
+   2015 | $L^p$-Asymptotics of Fourier transform of fractal measures | arXiv | W4394660729
+   1996 | Measure filters: An extension of Weiner's Theorem | Indiana University Mathematics Journal | W2057330635
+   1994 | Self-Similarity in Harmonic Analysis | Journal of Fourier Analysis and Applications | W2061127707
+   1993 | Self-Similar Measures and Their Fourier Transforms. II | Transactions of the American Mathematical Society | W2038982823
+   1991 | Wavelet expansions of fractal measures | Journal of Geometric Analysis | W1971143772
+## works citing Remarks on the Inverse Littlewood Conjecture (2026) (W7163079811): 5
+   2026 | Remarks on the Geometry of Sets in $\mathbb{Z}^d$ with Small Fourier $L^1$ Norm | arXiv | W7214107533
+   2026 | Edge complexity of complete bipartite and complete multipartite graphs | arXiv | W7224127392
+   2026 | The inverse Littlewood problem for multiplicative functions | arXiv | W7236781399
+   2026 | A Proof of the Inverse and Strong Littlewood Conjectures | arXiv | W7242444073
+   2026 | A weighted $L^1$ lower bound for polynomials | arXiv | W7248755873
+## works citing Curved Ingham (2026) (W7137927626): 2
+   2026 | Controllable subspaces and real-part observability for Schrödinger equations on $\mathbb T^d$ | arXiv | W7196968961
+   2026 | Sharp observation time for wave equations with an inverse-square boundary potential | arXiv | W7224812403
+## works citing Collection of trig inequalities (2025) (W4415128925): 2
+   2026 | A Collection of Inequalities Involving Power Exponential and Logarithmic Functions | Earthline Journal of Mathematical Sciences | W7127371417
+   2026 | Interpolation Inequalities for Hyperbolic Functions via Functional Analysis Methods | Advances in Analysis and Applied Mathematics | W7167823152
+## works citing MPS 1981 (W2326363311): 195
+   2026 | L 1 mean of exponential sums with multiplicative coefficients. I. | Compositio Mathematica | W7202158859
+   2026 | Remarks on the Inverse Littlewood Conjecture | The Quarterly Journal of Mathematics | W7163079811
+   2026 | A Log-Free $n^{1/5}$ Bound for Chowla's Cosine Problem | arXiv | W7211916610
+   2026 | Analytic Number Theory | Oberwolfach Reports | W7133522675
+   2026 | Lower bounds for the magnitude of the minimum eigenvalue of graphs with applications to MaxCut and Chowla's cosine problem | arXiv | W7216353187
+   2026 | Wiener-Pitt sets for compact Abelian groups | Journal of Fourier Analysis and Applications | W7133540598
+   2026 | SUBCONVEX L p $L^p$ upper L Superscript p-SETS, WEYL’S INEQUALITY AND EQUIDISTRIBUTION | Journal of the Institute of Mathematics of Jussieu | W7168412632
+   2026 | Estimates for $L^p$ variants of Gowers norms | arXiv | W7212010008
+   2026 | On the lower bound for the $L^1$ norm of Liouville exponential sums. I | arXiv | W7225176944
+   2026 | Combinatorics | Oberwolfach Reports | W7169827347
+   2026 | A Half-Constant Upper Bound for Chowla's Cosine Problem | arXiv | W7221786781
+   2026 | On Trigonometric Fourier Series and Wiener Algebras | Journal of Mathematical Sciences | W7139089691
+   2026 | Bourgain-Ruzsa Type Estimates for the Maximum and Minimum of Littlewood Cosine polynomials on the Real Line | arXiv | W7171451281
+   2026 | Exact Minima of Finite Absolute Cosine Sums | arXiv | W7212055836
+   2026 | Remarks on the Geometry of Sets in $\mathbb{Z}^d$ with Small Fourier $L^1$ Norm | arXiv | W7214107533
+   2026 | The Wiener norm of lifts of dense Sidon sets | arXiv | W7214579504
+   2026 | A proof of Kahane's conjecture in the Wiener algebra | arXiv | W7221761851
+   2026 | Edge complexity of complete bipartite and complete multipartite graphs | arXiv | W7224127392
+   2026 | Euclidean View-Obstruction in Dimensions Eight to Ten and the Asymptotic Deficit | arXiv | W7225452974
+   2026 | Fourier--Stieltjes palettes on compact abelian groups | arXiv | W7235094559
+   2026 | The inverse Littlewood problem for multiplicative functions | arXiv | W7236781399
+   2026 | From correlations to spectral measures: sharp Wasserstein bounds on the circle | arXiv | W7242345917
+   2026 | A Proof of the Inverse and Strong Littlewood Conjectures | arXiv | W7242444073
+   2026 | Wiener-Pitt sets for compact Boolean groups | arXiv | W7242469683
+   2026 | A weighted $L^1$ lower bound for polynomials | arXiv | W7248755873
+   2025 | From small eigenvalues to large cuts, and Chowla's cosine problem | arXiv | W4416719946
+   2025 | Large sum-free subsets of sets of integers via $L^1$-estimates for trigonometric series | arXiv | W4407570801
+   2025 | On $$L^1$$-Norms for Non-harmonic Trigonometric Polynomials with Sparse Frequencies | Journal of Fourier Analysis and Applications | W4409415142
+   2025 | $L^1$ means of exponential sums with multiplicative coefficients. II | arXiv | W4416618387
+   2025 | An improved lower bound for a problem of Littlewood on the zeros of cosine polynomials | Israel Journal of Mathematics | W4416971323
+   2025 | The Fundamental Functions of the Canonical Basis of Hardy Spaces of Dirichlet Series | Journal of Fourier Analysis and Applications | W4413188004
+   2025 | On Trigonometric Fourier Series and Wiener Algebras | Ukrainian Mathematical Bulletin | W7149444652
+   2025 | Quelques applications de l’analyse harmonique à la théorie du contrôle | theses.fr (ABES) | W7152669977
+   2024 | From Ingham to Nazarov’s inequality: a survey on some trigonometric inequalities | Advances in Pure and Applied Mathematics | W4399577380
+   2024 | Theta blocks | Journal of the European Mathematical Society | W4399683784
+   2024 | Maximal Polarization for Periodic Configurations on the Real Line | International Mathematics Research Notices | W4391592329
+   2024 | On the growth of Fourier multipliers | Journal of Noncommutative Geometry | W3096095104
+   2024 | On universal sets and sumsets | arXiv | W4393928002
+   2024 | The Littlewood problem and non-harmonic Fourier series | theses.fr (ABES) | W7151855660
+   2023 | The Littlewood problem and non-harmonic Fourier series | Mathematische Annalen | W4385636233
+   2023 | A note on the largest sum‐free sets of integers | Journal of the London Mathematical Society | W4387500425
+   2023 | Homeomorphisms and Fourier Expansion | Real Analysis Exchange | W4387419955
+   2023 | The Littlewood problem and non-harmonic Fourier series | arXiv | W4353007195
+   2023 | The Littlewood problem and non-harmonic Fourier series | International Conference on Sampling Theory and Applications | W4388235606
+   2022 | New parameters and Lebesgue-type estimates in greedy approximation | Forum of Mathematics Sigma | W3156821860
+   2022 | Linnik's large sieve and the L1$L^{1}$ norm of exponential sums | Bulletin of the London Mathematical Society | W4311109798
+   2022 | Projection constants for spaces of multivariate polynomials | arXiv | W4292108258
+   2022 | Multiplier norm of finite subsets of discrete groups | Proceedings of the American Mathematical Society | W4200454440
+   2021 | Wasserstein distance, Fourier series and applications | Monatshefte für Mathematik | W2791798730
+   2021 | Lacunary polynomials in L1: Geometry of the unit sphere | Advances in Mathematics | W3024176461
+   2021 | The largest (𝑘,ℓ)-sum-free subsets | Transactions of the American Mathematical Society | W3134390824
+   2021 | Groups with tame cuts | theses.fr (ABES) | W7150742386
+   2020 | Flat Littlewood polynomials exist | Annals of Mathematics | W2963262900
+   2020 | Bounds in Cohen’s Idempotent Theorem | Journal of Fourier Analysis and Applications | W2542144210
+   2020 | The coset and stability rings | Online Journal of Analytic Combinatorics | W2897995172
+   2020 | Littlewood’s Problem for Sets with Multidimensional Structure | International Mathematics Research Notices | W3009505803
+   2020 | A Remark on Sets with Small Wiener Norm | Springer eBooks | W3011464874
+   2020 | Recent Progress in the Study of Polynomials with Constrained Coefficients | Springer eBooks | W3012098145
+   2020 | Errata and Addenda to Mathematical Constants | arXiv | W120381218
+   2020 | Нижние оценки винеровской нормы в $\mathbb Z_p^d$ | Математические заметки | W3013624587
+   2020 | Lower Bounds for the Wiener Norm in ℤpd | Mathematical Notes | W3017708602
+   2019 | Research Problems in Function Theory: Fiftieth Anniversary Edition | Problem books in mathematics | W1544790203
+   2019 | Hardy Spaces | Cambridge University Press eBooks | W4211092083
+   2019 | Theta Blocks | arXiv | W2954209937
+   2019 | Improved lower bound for the number of unimodular zeros of self-reciprocal polynomials with coefficients in a finite set | Acta Arithmetica | W2595071485
+   2019 | Thresholding Greedy Algorithms in Banach Spaces | LA Referencia (Red Federada de Repositorios Institucionales de Publicaciones Científicas) | W2986765733
+   2019 | The space H 2 (T): An Archetypal Invariant Subspace | Cambridge University Press eBooks | W4211075601
+   2019 | The H p (D) Classes: Canonical Factorization and First Applications | Cambridge University Press eBooks | W3174085147
+   2019 | An Introduction to Weighted Fourier Analysis | Cambridge University Press eBooks | W3201643133
+   2019 | Key Notions of Linear Operators | Cambridge University Press eBooks | W4210995454
+   2019 | Key Notions of Banach spaces | Cambridge University Press eBooks | W4211004894
+   2019 | Key Notions of Hilbert Spaces | Cambridge University Press eBooks | W4211040270
+   2019 | The Smirnov Class D and the Maximum Principle | Cambridge University Press eBooks | W4211047407
+   2019 | The Riemann Hypothesis, Dilations, and H 2 in the Hilbert Multi-disk | Cambridge University Press eBooks | W4211055764
+   2019 | The Origins of the Subject | Cambridge University Press eBooks | W4211187095
+   2019 | Key Notions of Complex Analysis | Cambridge University Press eBooks | W4211219791
+   2019 | Key Notions of Integration | Cambridge University Press eBooks | W4211238516
+   2019 | Harmonic Analysis and Stationary Filtering | Cambridge University Press eBooks | W4211240324
+   2018 | Convergence to Zero of Exponential Sums with Positive Integer Coefficients and Approximation by Sums of Shifts of a Single Function on the Line | Analysis Mathematica | W2808214409
+   2018 | Counting zeros of cosine polynomials: On a problem of Littlewood | Advances in Mathematics | W2542474931
+   2018 | PAPR Problem for Walsh Systems and Related Problems | IEEE Transactions on Information Theory | W2807794876
+   2018 | The finite Littlewood problem in $${{\mathbb {F}}}_p$$ F p | The Ramanujan Journal | W2888800932
+   2018 | Order Estimates of the L q -Norms of Generalized Derivatives of the Dirichlet-Type Kernels with an Arbitrary Choice of Harmonics | Ukrainian Mathematical Journal | W2801086524
+   2018 | Klaus Friedrich Roth, 1925-2015 | Bulletin of the London Mathematical Society | W2807425671
+   2018 | Sergei Vladimirovich Konyagin Turns 60 | Proceedings of the Steklov Institute of Mathematics | W4251543376
+   2017 | Lebesgue inequalities for the greedy algorithm in general bases | Revista Matemática Complutense | W2467437792
+   2017 | Порядкові оцінки $L_q$ -норм узагальнених похідних ядер типу Діріхле з довільним вибором гармонік | Ukrains’kyi Matematychnyi Zhurnal | W7220632017
+   2017 | Klaus Friedrich Roth. 29 October 1925 — 10 November 2015 | Biographical Memoirs of Fellows of the Royal Society | W2625171294
+   2016 | The number of unimodular zeros of self-reciprocal polynomials with coefficients in a finite set | Acta Arithmetica | W2272181448
+   2016 | On the Wiener Norm of Subsets of ℤ p of Medium Size | Journal of Mathematical Sciences | W2522371008
+   2016 | Оценка остаточного члена в асимптотическом решении одной экстремальной задачи, связанной с неотрицательными тpигонометpическими полиномами | Математические заметки | W2504712977
+   2016 | On the Erdös flat polynomials problem, Chowla conjecture and Riemann Hypothesis | arXiv | W2575396919
+   2016 | Estimate of the remainder in the asymptotic solution of an extremal problem involving nonnegative trigonometric polynomials | Mathematical Notes | W2516954510
+   2015 | A quantitative version of the Beurling-Helson theorem | Functional Analysis and Its Applications | W303759457
+   2015 | Irregular dynamic systems according to R.J. DiPerna and P.L. Lions | arXiv | W1637264979
+   2015 | Количественный вариант теоремы Берлинга-Хелсона | Функциональный анализ и его приложения | W2699938569
+   2015 | On the Asymptotic Solution of One Extremal Problem Related to Nonnegative Trigonometric Polynomials | Journal of Mathematical Sciences | W1142527924
+   2015 | Hardy-type inequalities for functions whose Fourier transforms have gaps | Journal of Contemporary Mathematical Analysis (Armenian Academy of Sciences) | W2265465104
+   2014 | Approximate algebraic structure | Oxford University Research Archive (ORA) (University of Oxford) | W2117015708
+   2014 | On the relationships between Fourier–Stieltjes coefficients and spectra of measures | Studia Mathematica | W2084001918
+   2014 | de la Vallée-Poussin means of Fourier series for the quadratic spectrum and for spectra with power-like density | Russian Mathematical Surveys | W1977936510
+   2014 | Средние Валле Пуссена рядов Фурье для квадратичного спектра и спектров степенной плотности | Успехи математических наук | W2313157265
+   2013 | On a problem of Bourgain concerning the $$L^1$$ -norm of exponential sums | Mathematische Zeitschrift | W2053588246
+   2013 | Estimates for the norms of products of sines and cosines | Journal of Mathematical Analysis and Applications | W2074389991
+   2013 | The L1-norm of exponential sums in d | Mathematical Proceedings of the Cambridge Philosophical Society | W2963033460
+   2013 | On small deviations of stationary Gaussian processes and related analytic inequalities | Sankhya A | W2113765161
+   2013 | On the distribution of sparse sequences in prime fields and applications | Journal de Théorie des Nombres de Bordeaux | W2058237625
+   2012 | One-sided power sum and cosine inequalities | Indagationes Mathematicae | W2120682861
+   2012 | A Mathematical Proof of a Probabilistic Model of Hardy's Inequality | Analysis in Theory and Applications | W3140571435
+   2011 | Diversity Analysis of Symbol-by-Symbol Linear Equalizers | IEEE Transactions on Communications | W2158451995
+   2011 | Three-term idempotent counterexamples in the Hardy–Littlewood majorant problem | Journal of Mathematical Analysis and Applications | W1997553035
+   2011 | The non-equivalence between the trigonometric system and the system of functions with pointwise restrictions on values in the uniform and L1 norms | Mathematical Proceedings of the Cambridge Philosophical Society | W2145856760
+   2011 | Orthogonality and the maximum of Littlewood cosine polynomials | Acta Arithmetica | W1988055912
+   2011 | De la Vallée-Poussin means of Fourier series for quadratic spectrum and power density spectra | Doklady Mathematics | W2161908733
+   2011 | Hardy Inequalities on the Real Line | Canadian Mathematical Bulletin | W2087518443
+   2011 | A one-sided power sum inequality | arXiv | W4294387698
+   2011 | Polarization of an inequality | Mathematical Inequalities & Applications | W1972193003
+   2011 | The Size of Exponential Sums on Intervals of the Real Line | Constructive Approximation | W1997174812
+   2011 | The Forties and Fifties | Springer monographs in mathematics | W204468088
+   2011 | On small deviations of stationary Gaussian processes and related analytic inequalities | arXiv | W2949161853
+   2010 | George Lorentz and inequalities in approximation | St Petersburg Mathematical Journal | W2068113401
+   2010 | Chowla’s cosine problem | Israel Journal of Mathematics | W2075198264
+   2009 | On the Littlewood Problem Modulo a Prime | Canadian Journal of Mathematics | W2962979461
+   2009 | Character sums in complex half-planes | Journal de Théorie des Nombres de Bordeaux | W2151133759
+   2009 | On the convergence of greedy approximants of trigonometric Fourier series | Proceedings of the Steklov Institute of Mathematics | W2065906894
+   2009 | A study of the real Hardy inequality. | Journal of Inequalities in Pure & Applied Mathematics | W2407212503
+   2009 | An inequality for bi-orthogonal pairs | Macquarie University | W2562412000
+   2008 | A quantitative version of the idempotent theorem in harmonic analysis | Annals of Mathematics | W2116136991
+   2008 | On the zeros of cosine polynomials: solution to a problem of Littlewood | Annals of Mathematics | W2130848673
+   2008 | On an argument of Körner and Hardy’s inequality | Analysis Mathematica | W141038807
+   2008 | On conditions of the average convergence (upper boundedness) of trigonometric series | Journal of Mathematical Sciences | W2077471975
+   2008 | HARDY-TYPE INEQUALITIES ON THE REAL LINE | None | W87799363
+   2008 | A characterization of upper triangular trace class matrices | Comptes Rendus Mathématique | W2081560209
+   2008 | Symmetric polynomials, p-norm inequalities, and certain functionals related to majorization | arXiv | W1645241192
+   2008 | Multiplicative bounds for L 1-norms of exponential sums | Journal of Mathematical Sciences | W2082313308
+   2007 | Lower bounds for the number of zeros of cosine polynomials in the period: a problem of Littlewood | Acta Arithmetica | W2030840037
+   2007 | Remarks on the Rademacher-Menshov theorem | Project Euclid (Cornell University) | W2256124477
+   2007 | On an Additive Representation Associated with the $L_1$-Norm of an Exponential Sum | Rocky Mountain Journal of Mathematics | W2013805017
+   2007 | Two-Sided Probabilistic Versions of Hardy’s Inequality | Journal of Fourier Analysis and Applications | W2030685295
+   2007 | Topics in arithmetic combinatorics | Apollo (University of Cambridge) | W639806331
+   2006 | Multiplicative inequalities for the L 1 norm: Applications in analysis and number theory | Proceedings of the Steklov Institute of Mathematics | W2335205603
+   2006 | Alexandrov’s inequality and conjectures on some Toeplitz matrices | Linear Algebra and its Applications | W1976871642
+   2006 | On the structure of spaces of uniformly convergent Fourier series | Mathematische Annalen | W2020413423
+   2005 | On the energy of some circulant graphs | Linear Algebra and its Applications | W2142534064
+   2004 | Introduction to function spaces on the disk | None | W174936756
+   2004 | Spectral Structure of Sets of Integers | Applied and numerical harmonic analysis | W2144037778
+   2004 | Lebesgue Constants for Hadamard Matrices | Journal of Fourier Analysis and Applications | W2060295739
+   2003 | Оценка снизу $L_1$-нормы ряда Фурье степенного типа | Математические заметки | W2333614633
+   2003 | A Lower Bound for the L 1-norm of Fourier Series of Polynomial Type | Mathematical Notes | W32520955
+   2003 | Generalized Hardy inequalities | Journal of Mathematical Analysis and Applications | W2033313351
+   2001 | Special Bases in Function Spaces | Handbook of the geometry of Banach spaces | W1566047773
+   2001 | $L_1$-Norms of Exponential Sums and the Corresponding Additive Problem | Zeitschrift für Analysis und ihre Anwendungen | W2087828416
+   2001 | Comparison of the >L 1-Norms of Total and Truncated Exponential Sums | Mathematical Notes | W47739452
+   2001 | О сравнении $L^1$-норм полной и усеченной экспоненциальных сумм | Математические заметки | W2329520560
+   2001 | Интегральные нормы тригонометрических полиномов | Математические заметки | W2332977564
+   2001 | Integral Norms of Trigonometric Polynomials | Mathematical Notes | W169309267
+   1998 | Об оценке $L_1$-нормы одной экспоненциальной суммы | Математические заметки | W2324241678
+   1998 | Bounds for Relative Projection Constants in L 1 (-1,1) | Constructive Approximation | W2078181975
+   1997 | Littlewood-type problems on subarcs of the unit circle | Indiana University Mathematics Journal | W2095554889
+   1997 | Estimates related to sumfree subsets of sets of integers | Israel Journal of Mathematics | W1995106671
+   1997 | An integrability theorem for unbounded Vilenkin systems | Analysis Mathematica | W1517732830
+   1997 | Hardy and Paley Inequalities for Fully-Odd Vilenkin Systems | Acta Mathematica Academiae Scientiarum Hungaricae | W1730499902
+   1996 | An estimate of theL 1-norm of an exponential sum | Mathematical Notes | W2087227997
+   1996 | Generalized Hardy inequalities and pseudocontinuable functions | Arkiv för matematik | W1984027714
+   1996 | Coefficient inequalities for analytic functions in H1 | Mathematical Proceedings of the Cambridge Philosophical Society | W2158647151
+   1995 | L | Springer eBooks | W4251949617
+   1994 | Quantitative Estimates for Polynomials in One or Several Variables | Mathematics Magazine | W4253627707
+   1994 | ON AN EXTREMAL PROBLEM ON THE MINIMUM OF A TRIGONOMETRIC POLYNOMIAL | Izvestiya Mathematics | W2085620528
+   1993 | On the spectral type of Ornstein's class one transformations | Israel Journal of Mathematics | W2082170961
+   1993 | A Note on Hardy's Inequality | Canadian Mathematical Bulletin | W2332598328
+   1992 | A Class of I.M. Vinogradov’s Series and Its Applications in Harmonic Analysis | Springer series in computational mathematics | W2203279698
+   1992 | Hardy's inequality and fractal measures | Journal of Functional Analysis | W2019617219
+   1991 | Classical Themes of Fourier Analysis | Encyclopaedia of mathematical sciences | W1501981628
+   1991 | Two extremal problems for trigonometric polynomials with a prescribed number of harmonics | Mathematical Notes | W2119076019
+   1991 | A problem of Littlewood | Mathematical Notes | W2047484097
+   1991 | Translation invariant projections in Sobolev spaces on tori in the L¹ and uniform norms | Studia Mathematica | W961029294
+   1991 | Approximation by multivariate polynomials of fixed length | OhioLink ETD Center (Ohio Library and Information Network) | W2600986090
+   1990 | Approximation Theory | Encyclopaedia of mathematical sciences | W4211184441
+   1990 | Rearrangements of Fourier series | Journal of Approximation Theory | W2085563354
+   1990 | Bernshtein-Nikol'skii inequalities and estimates of the norms of Dirichlet kernels for trigonometric polynomials over arbitrary harmonics | Mathematical Notes | W2030530893
+   1990 | On a Problem of G. G. Lorentz Regarding the Norms of Fourier Projections | Proceedings of the American Mathematical Society | W2074667859
+   1990 | L | Springer eBooks | W4250377258
+   1988 | Complemented translation-invariant subspaces | Lecture notes in mathematics | W2125157781
+   1985 | A Characterization of the Complemented Translation Invariant Subspaces of L 1 (R2) | Journal of the London Mathematical Society | W2067108571
+   1985 | On the norms of some projections | Lecture notes in mathematics | W2283434605
+   1985 | I. Idempotent Multipliers of H¹ on the Circle. II. A Mean Oscillation Inequality for Rearrangements | CaltechTHESIS (California Institute of Technology) | W2941832459
+   1985 | Harmonic Synthesis — Theoretical Bounds | Springer eBooks | W164219406
+   1983 | Two Trigonometric Designs: One-Sided Riesz Products and Littlewood Products | International series of numerical mathematics | W44809730
+   1982 | On the constant in the littlewood problem | Mathematische Annalen | W2073128749
+   1982 | A Remark on the Littlewood Conjecture | Bulletin of the Faculty of Science Ibaraki University Series A Mathematics | W2163877736
+   1982 | Quantitative Behaviour of the Norms of an Analytic Measure | Proceedings of the American Mathematical Society | W1998769680
+   1982 | Book Review: Essays in commutative harmonic analysis | Bulletin of the American Mathematical Society | W1517041430
+   1982 | A conjecture of Littlewood, a question of Lusin, and a principle of Fourier transform behavior | Lecture notes in mathematics | W2128048528
+   1982 | Algebras containing a divisible unimodular sequence with dense self adjoint span | Journal of Functional Analysis | W1984738334
+   1981 | Hardy’s inequality and the Littlewood conjecture | Bulletin of the American Mathematical Society | W2063827317

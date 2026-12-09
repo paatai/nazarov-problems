@@ -1,0 +1,2 @@
+sup kappa with inf rho0 < 1: 0.010599 (eps* = 0.08424, rho0 = 1.000000)
+rho0 at (1e-3, 0.0148, 0.0119) rounds to 4 decimals as 0.5919

@@ -1,0 +1,6 @@
+M=  256 beta=0.50  ||B|| = 0.6821 = 0.6821 |sin pi beta|
+M=  256 beta=0.25  ||B|| = 0.4972 = 0.7031 |sin pi beta|
+M= 1024 beta=0.50  ||B|| = 0.7384 = 0.7384 |sin pi beta|
+M= 1024 beta=0.25  ||B|| = 0.5336 = 0.7547 |sin pi beta|
+M= 2048 beta=0.50  ||B|| = 0.7614 = 0.7614 |sin pi beta|
+M= 2048 beta=0.25  ||B|| = 0.5485 = 0.7757 |sin pi beta|

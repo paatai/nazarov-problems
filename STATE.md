@@ -1127,6 +1127,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   κ = 10⁻³; every gap may be non-integer); Theorem H + Corollary I (slowly twisted segments protected, C_H ≤ 583.7; a small constant needs
   ≥ 1/(583.7ρ) − 1 fast twist changes); Lemma M (endpoint model, interpretation heuristic); missing: an L¹ junction estimate at jump ½.
   Hostile C (bc-73f67fb4…) and blind C (level 1, bc-2d58df07…; R1–R3) launched.
+  Hostile C (07:30 PT): no fatal or serious; G, H, I VALID WITH FIXES (constants check: 1/166.81, 583.65; lemma numbers 2.x → 6.x; no
+  'equidistribution'); Lemma M VALID (one heuristic sentence false); numerics VALID WITH FIXES (0.964). Blind C (07:32 PT; level 1): R1–R3 proved
+  with better constants (1/66.46; 272.68; κ < 0.0336). **VERIFIED → N138 PARTIAL (stronger), third round** (07:32 PT; AUDIT.md; problems.yaml,
+  sheet item (vi), NOTE updated; README rebuilt). Paper v3 writer launched.
 
 ## Twenty-fifth wave (launched 2026-12-09 07:01 PT; ~3 h time box, ≤ 2 cores at nice 10; all STILL OPEN)
 - bounded-onb-exponentials (N187, fourth pass): constructor D (bc-d03ae134…): the open two-cluster test case {0..n−1} ∪ {D..D+m−1}, D ≍ n

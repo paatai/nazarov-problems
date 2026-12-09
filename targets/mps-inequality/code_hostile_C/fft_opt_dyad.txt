@@ -1,0 +1,6 @@
+dyadic beta=1/2 m= 5 N=  31 rho=0.46465  C_ZN=0.52189 ratio=0.8903 (best start alt) | hardy=1.0329 alt=0.8903 endp=0.8903 endpblk=0.8903 ones=1.0329 rand=0.8903 shiftq=0.8903 shift3q=0.8903  t=0s
+dyadic beta=1/2 m= 6 N=  63 rho=0.44440  C_ZN=0.48803 ratio=0.9106 (best start shift3q) | hardy=1.0533 alt=1.0235 endp=0.9127 endpblk=0.9127 ones=1.0533 rand=0.9377 shiftq=0.9106 shift3q=0.9106 cont=0.9127  t=1s
+dyadic beta=1/2 m= 7 N= 127 rho=0.42724  C_ZN=0.46267 ratio=0.9234 (best start cont) | hardy=1.0712 alt=1.1730 endp=0.9297 endpblk=0.9297 ones=1.0712 rand=0.9297 shiftq=1.0108 shift3q=0.9506 cont=0.9234  t=1s
+dyadic beta=1/2 m= 8 N= 255 rho=0.41721  C_ZN=0.44301 ratio=0.9418 (best start cont) | hardy=1.0835 alt=1.0464 endp=0.9537 endpblk=0.9537 ones=1.0835 rand=0.9765 shiftq=1.0709 shift3q=0.9598 cont=0.9418  t=1s
+dyadic beta=1/2 m= 9 N= 511 rho=0.40802  C_ZN=0.42738 ratio=0.9547 (best start cont) | hardy=1.0919 alt=1.0390 endp=0.9633 endpblk=0.9633 ones=1.0919 rand=0.9791 shiftq=1.0458 shift3q=0.9694 cont=0.9547  t=15s
+dyadic beta=1/2 m=10 N=1023 rho=0.39983  C_ZN=0.41469 ratio=0.9642 (best start cont) | hardy=1.0983 alt=0.9700 endp=0.9725 endpblk=0.9726 ones=1.0983 rand=0.9797 shiftq=1.0725 shift3q=0.9842 cont=0.9642  t=30s

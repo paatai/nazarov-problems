@@ -1,0 +1,48 @@
+## search Nazarov95: On a proof of the Littlewood conjecture by McGehee, Pigno and Smith
+   1995 | Some remarks on the Smith-Pigno-McGehee proof of Littlewood's conjecture | zbMATH Open | W7248742594 | cited_by=0
+   2024 | From Ingham to Nazarov’s inequality: a survey on some trigonometric inequalities | Advances in Pure and Applied Mathematics | W4399577380 | cited_by=12
+   1982 | A Remark on the Littlewood Conjecture | Bulletin of the Faculty of Science Ibaraki University Series A Mathematics | W2163877736 | cited_by=8
+   2026 | A Proof of the Inverse and Strong Littlewood Conjectures | arXiv | W7242444073 | cited_by=0
+   2026 | Remarks on the Inverse Littlewood Conjecture | The Quarterly Journal of Mathematics | W7163079811 | cited_by=5
+## search MPS81: Hardy's inequality and the L1 norm of exponential sums
+   1981 | Hardy's Inequality and the L 1 norm of Exponential Sums | Annals of Mathematics | W2326363311 | cited_by=209
+   2013 | The L1-norm of exponential sums in d | Mathematical Proceedings of the Cambridge Philosophical Society | W2963033460 | cited_by=8
+   2022 | Linnik's large sieve and the L1$L^{1}$ norm of exponential sums | Bulletin of the London Mathematical Society | W4311109798 | cited_by=3
+   2026 | The L1‐mean of the exponential sum of d(n) | Mathematika | W7147606461 | cited_by=0
+   2019 | On extension problem, trace Hardy and Hardy's inequalities for some fractional Laplacians | Communications on Pure &amp Applied Analysis | W2925756898 | cited_by=6
+## search Konyagin81: On the Littlewood problem Konyagin
+   2007 | The Littlewood-Gowers problem | Journal d Analyse Mathématique | W2060297081 | cited_by=22
+   2009 | On the Littlewood Problem Modulo a Prime | Canadian Journal of Mathematics | W2962979461 | cited_by=45
+   2020 | Littlewood’s Problem for Sets with Multidimensional Structure | International Mathematics Research Notices | W3009505803 | cited_by=6
+   2008 | On the zeros of cosine polynomials: solution to a problem of Littlewood | Annals of Mathematics | W2130848673 | cited_by=40
+   2023 | The Littlewood problem and non-harmonic Fourier series | arXiv | W4353007195 | cited_by=0
+## search JKS: The Littlewood problem and non-harmonic Fourier series
+   2023 | The Littlewood problem and non-harmonic Fourier series | Mathematische Annalen | W4385636233 | cited_by=9
+   2024 | The Littlewood problem and non-harmonic Fourier series | theses.fr (ABES) | W7151855660 | cited_by=0
+   2023 | The Littlewood problem and non-harmonic Fourier series | International Conference on Sampling Theory and Applications | W4388235606 | cited_by=0
+   2023 | The Littlewood problem and non-harmonic Fourier series | arXiv | W4353007195 | cited_by=0
+   2013 | FOURIER SERIES ACCELERATION AND HARDY-LITTLEWOOD SERIES | Journal of applied mathematics & informatics | W2013239553 | cited_by=0
+## search JKSW: On L1-norms for non-harmonic trigonometric polynomials with sparse frequencies
+   2009 | Sparsity in Time-Frequency Representations | Journal of Fourier Analysis and Applications | W2136152309 | cited_by=82
+   2024 | The Littlewood problem and non-harmonic Fourier series | theses.fr (ABES) | W7151855660 | cited_by=0
+   2015 | Sparse time–frequency representation for signals with fast varying instantaneous frequency | IET Radar Sonar & Navigation | W1567314394 | cited_by=28
+   2014 | Exact recovery of non-uniform splines from the projection onto spaces of algebraic polynomials | Journal of Approximation Theory | W1987109186 | cited_by=18
+   2008 | Identification of Matrices Having a Sparse Representation | IEEE Transactions on Signal Processing | W2135269774 | cited_by=84
+## search JS: From Ingham to Nazarov's inequality: a survey on some trigonometric inequalities
+   2024 | From Ingham to Nazarov’s inequality: a survey on some trigonometric inequalities | Advances in Pure and Applied Mathematics | W4399577380 | cited_by=12
+   2026 | Curved Ingham Inequalities for Dispersive Trigonometric Sums | arXiv | W7137927626 | cited_by=2
+   2025 | A Collection of Trigonometric Inequalities via Functional Estimates | Earthline Journal of Mathematical Sciences | W4415128925 | cited_by=2
+   2026 | Weighted inequalities and uncertainty principles for the Fourier operator | Tesis Doctorals en Xarxa (Consorci de Serveis Universitaris de Catalunya) | W7240729563 | cited_by=0
+   2025 | On $$L^1$$-Norms for Non-harmonic Trigonometric Polynomials with Sparse Frequencies | Journal of Fourier Analysis and Applications | W4409415142 | cited_by=3
+## search HL92: Hardy's inequality and fractal measures
+   1992 | Hardy's inequality and fractal measures | Journal of Functional Analysis | W2019617219 | cited_by=12
+   2017 | $$L^p$$ L p -Fourier asymptotics, Hardy-type inequality and fractal measures | Monatshefte für Mathematik | W2963747513 | cited_by=1
+   1999 | A review of Hardy inequalities | Birkhäuser Basel eBooks | W1568641229 | cited_by=253
+   2026 | Orthonormal Sobolev estimates with fractal measures | arXiv | W7169768035 | cited_by=1
+   2025 | Quantitative Hardy--Littlewood maximal inequalities and Wiener--Stein theorem on p.c.f. fractals | arXiv | W4417129399 | cited_by=1
+## search Nazarov93: Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type
+   1993 | Local estimates of exponential polynomials and their applications to inequalities of the type of the uncertainty principle | zbMATH Open | W7248007481 | cited_by=0
+   2007 | Nazarov's uncertainty principles in higher dimension | Journal of Approximation Theory | W2021639831 | cited_by=119
+   2012 | On a Remez-type inequality for trigonometric polynomials | Journal of Approximation Theory | W2094856695 | cited_by=26
+   2017 | Hermite polynomials, linear flows on the torus, and an uncertainty principle for roots | Journal of Mathematical Analysis and Applications | W2267457140 | cited_by=41
+   2026 | Fractional fourier transform: A variant of Heisenberg uncertainty principle, weighted uncertainty inequality and application | An International Journal of Optimization and Control Theories & Applications (IJOCTA) | W7167711080 | cited_by=1

@@ -1,0 +1,51 @@
+## all:Littlewood AND all:frequencies AND all:L1 AND cat:math.CA : 0 results
+## all:Nazarov AND all:Ingham AND cat:math.CA : 2 results
+   2024-09-11 | 2409.07093v1 | On L1-norms for non-harmonic trigonometric polynomials with sparse frequencies | Philippe Jaming, Karim Kellay, Chadi Saba, Yunlei Wang
+   2023-11-29 | 2311.17714v1 | From Ingham to Nazarov's inequality: a survey on some trigonometric inequalities | Philippe Jaming, Chadi Saba
+## all:"McGehee" AND all:"Smith" AND cat:math.CA : 4 results
+   2026-02-18 | 2602.16482v2 | Remarks on the inverse Littlewood conjecture | Thomas F. Bloom, Ben Green
+   2024-09-11 | 2409.07093v1 | On L1-norms for non-harmonic trigonometric polynomials with sparse frequencies | Philippe Jaming, Karim Kellay, Chadi Saba, Yunlei Wang
+   2020-03-03 | 2003.01561v2 | Littlewood's problem for sets with multidimensional structure | Brandon Hanson
+   2011-10-10 | 1110.2014v3 | The L^1-norm of exponential sums in Z^d | Giorgis Petridis
+## all:Konyagin AND all:Littlewood : 7 results
+   2026-02-18 | 2602.16482v2 | Remarks on the inverse Littlewood conjecture | Thomas F. Bloom, Ben Green
+   2023-03-20 | 2303.10919v2 | The Littlewood problem and non-harmonic Fourier series | Philippe Jaming, Karim Kellay, Chadi Saba
+   2020-03-03 | 2003.01561v2 | Littlewood's problem for sets with multidimensional structure | Brandon Hanson
+   2011-10-10 | 1110.2014v3 | The L^1-norm of exponential sums in Z^d | Giorgis Petridis
+   2008-11-27 | 0811.4576v1 | Concentration of the integral norm of idempotents | Aline Bonami, Szilárd Gy. Révész
+   2006-05-18 | math/0605522v2 | The Littlewood-Gowers problem | Tom Sanders
+   2006-01-23 | math/0601565v2 | On the Littlewood problem modulo a prime | Ben Green, Sergei Konyagin
+## all:"inverse Littlewood" : 19 results
+   2026-12-02 | 2612.03970v1 | A Proof of the Inverse and Strong Littlewood Conjectures | Abdulaziz E. Alsalem
+   2026-11-30 | 2611.41067v3 | Approximately Counting Knapsack Solutions in Almost Linear Time | Lin Chen, Biyou Ma, Yuchen Mao, Guochuan Zhang
+   2026-11-18 | 2611.24117v1 | The inverse Littlewood problem for multiplicative functions | Péa Bazin, Oleksiy Klurman
+   2026-10-08 | 2610.11047v2 | Almost all graphs are determined by their generalized spectrum | Ziqing Xiang
+   2026-03-11 | 2603.11043v1 | An asymptotically optimal bound for the concentration function of a sum of independent integer random variables | Valentas Kurauskas
+   2026-02-18 | 2602.16482v2 | Remarks on the inverse Littlewood conjecture | Thomas F. Bloom, Ben Green
+   2022-12-30 | 2212.14544v1 | Real roots of random orthogonal polynomials with exponential weights | Yen Do, Doron Lubinsky, Hoi H. Nguyen, Oanh Nguyen
+   2021-06-08 | 2106.04049v1 | Random symmetric matrices: rank distribution and irreducibility of the characteristic polynomial | Asaf Ferber, Vishesh Jain, Ashwin Sah, Mehtaab Sawhney
+   2019-08-29 | 1908.11255v3 | Quantitative invertibility of random matrices: a combinatorial perspective | Vishesh Jain
+   2019-04-25 | 1904.11478v2 | On the singularity of random symmetric matrices | Marcelo Campos, Letícia Mattos, Robert Morris, Natasha Morrison
+   2019-04-25 | 1904.11108v3 | The strong circular law: a combinatorial view | Vishesh Jain
+   2019-04-23 | 1904.10425v1 | On the counting problem in inverse Littlewood--Offord theory | Asaf Ferber, Vishesh Jain, Kyle Luh, Wojciech Samotij
+   2015-10-14 | 1510.03937v1 | Inverse Littlewood-Offord problems for Quasi-Norms | Omer Friedland, Ohad Giladi, Olivier Guédon
+   2015-07-05 | 1507.01276v3 | Inverse theorems for sets and measures of polynomial growth | Terence Tao
+   2011-05-28 | 1105.5733v1 | A continuous variant of the inverse Littlewood-Offord problem for quadratic forms | Hoi H. Nguyen
+   2011-01-16 | 1101.3074v4 | Inverse Littlewood-Offord problems and The Singularity of Random Symmetric Matrices | Hoi H. Nguyen
+   2010-04-22 | 1004.3967v2 | Optimal Inverse Littlewood-Offord theorems | Hoi Nguyen, Van Vu
+   2009-02-13 | 0902.2357v2 | A sharp inverse Littlewood-Offord theorem | Terence Tao, Van Vu
+   2005-11-08 | math/0511215v2 | Inverse Littlewood-Offord theorems and the condition number of random discrete matrices | Terence Tao, Van Vu
+## all:"Littlewood" AND all:"L^1 norm" AND all:"exponential" : 4 results
+   2023-08-28 | 2308.14888v1 | The error term in counting prime pairs | Leon Chou, Summer Haag, Jake Huryn, Andrew Ledoan
+   2020-03-03 | 2003.01561v2 | Littlewood's problem for sets with multidimensional structure | Brandon Hanson
+   2014-07-06 | 1407.1458v2 | The missing proof of Paley's theorem about lacunary coefficients | John J. F. Fournier
+   2011-10-10 | 1110.2014v3 | The L^1-norm of exponential sums in Z^d | Giorgis Petridis
+## all:"Hardy" AND all:"inequality" AND all:"exponential sums" AND all:"real" : 1 results
+   2021-07-30 | 2107.14543v1 | Simultaneous equations and inequalities | Constantinos Poulias
+## all:"uncertainty" AND all:"L1" AND all:"trigonometric" AND all:"separated" : 0 results
+
+## abstract 2610.14981
+We prove Kahane's conjecture: if a continuous unimodular function $F$ on the circle satisfies $\|F^n\|_{A(\mathbb{T})}=o(\log|n|)$ as $|n|\to\infty$, $n\in\mathbb{Z}$, then $F(x)=e^{i(mx+b)}$ for some $m\in\mathbb{Z}$ and $b\in\mathbb{R}$. The main step is a logarithmic lower bound for averages: for every nonconstant real-valued $\varphi\in A(\mathbb{T})$, $\frac{1}{T}\int_a^{a+T}\|e^{it\varphi}\|_{A(\mathbb{T})}dt \ge c_\varphi\log T \quad(a\in\mathbb{R},\ T\ge T_\varphi)$, where $c_\varphi&gt;0$ and $T_\varphi&gt;1$ are independent of $a$. The proof uses exact sampling on finite subgroups of the circle, uniformly bounded localized modulations, and the weighted non-harmonic Littlewood inequality of Jaming--Kellay--Saba. A suitable cutoff and a small linear perturbation of the phase ensure that a fixed positive proportion of the coefficients at the beginning of the frequency ordering have modulus one. Passing to integer powers and removing the degree of the circle map yield Kahane's conjecture without any additional smoothness assumptions. We also give equivalent phase, convolution, and operator formulations, and derive consequences for homomorphisms of weighted Wiener algebras and for higher-dimensional tori.
+
+## abstract 2406.14921
+It is known that the inequality \begin{align*}\int_{-W/2}^{W/2}|\widehat{f}(ξ)|^2dξ\leq \int_{-W/2}^{W/2}|\widehat{|f|^*}(ξ)|^2dξ\end{align*} between the quadratic spectral concentration of a function and that of its decreasing rearrangement holds for any function $f\in L^2,\;|\text{supp} f|=T,$ if and only if the product $WT$ does not exceed the critical value $\approx 0.884$. We show that by restricting ourselves to characteristic functions we can enlarge this range up to $WT\leq 4/3$. Besides, we establish various properties of minimizers of the difference $\int_{-W/2}^{W/2}|\widehat{χ_A^*}(ξ)|^2dξ-\int_{-W/2}^{W/2}|\widehat{χ_A}(ξ)|^2dξ$ over sets $A$ of finite measure and prove that this difference is non-negative for all $W,T&gt;0$ if $A$ is the union of two intervals. As a corollary, we obtain a sharp (up to a constant) estimate for the $L_2$-norms of non-harmonic trigonometric polynomials with alternating coefficients $\pm 1$.

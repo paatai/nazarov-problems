@@ -1,0 +1,22 @@
+## abs:"McGehee" AND abs:"Pigno" : 4 results
+   2026-02-18 | 2602.16482v2 | Remarks on the inverse Littlewood conjecture | Thomas F. Bloom, Ben Green
+   2024-09-11 | 2409.07093v1 | On L1-norms for non-harmonic trigonometric polynomials with sparse frequencies | Philippe Jaming, Karim Kellay, Chadi Saba, Yunlei Wang
+   2020-03-03 | 2003.01561v2 | Littlewood's problem for sets with multidimensional structure | Brandon Hanson
+   2011-10-10 | 1110.2014v3 | The L^1-norm of exponential sums in Z^d | Giorgis Petridis
+## abs:"Littlewood" AND abs:"non-harmonic" : 2 results
+   2026-10-10 | 2610.14981v1 | A proof of Kahane's conjecture in the Wiener algebra | Przemysław Ohrysko
+   2023-11-29 | 2311.17714v1 | From Ingham to Nazarov's inequality: a survey on some trigonometric inequalities | Philippe Jaming, Chadi Saba
+## abs:"Littlewood conjecture" AND abs:"real frequencies" : 0 results
+## abs:"Nazarov" AND abs:"exponential sums" : 0 results
+## abs:"Ingham" AND abs:"L^1" : 1 results
+   2017-10-13 | 1710.04915v2 | Rates of convergence to equilibrium for collisionless kinetic equations in slab geometry | Mustapha Mokhtar-Kharroubi, David Seifert
+## abs:"Ingham" AND abs:"critical" AND abs:"trigonometric" : 0 results
+## abs:"non-harmonic trigonometric polynomials" : 3 results
+   2024-06-21 | 2406.14921v1 | Quadratic spectral concentration of characteristic functions | Kristina Oganesyan
+   2023-11-29 | 2311.17714v1 | From Ingham to Nazarov's inequality: a survey on some trigonometric inequalities | Philippe Jaming, Chadi Saba (dup)
+   2023-03-20 | 2303.10919v2 | The Littlewood problem and non-harmonic Fourier series | Philippe Jaming, Karim Kellay, Chadi Saba
+## abs:"Hardy inequality" AND abs:"non-integer" : 0 results
+## abs:"exponential polynomials" AND abs:"L1 norm" AND abs:"lower bound" : 0 results
+## abs:"Littlewood problem" AND abs:"Besicovitch" : 0 results
+## ti:"Littlewood" AND ti:"exponential sums" : 0 results
+## abs:"separated frequencies" AND abs:"L^1" : 0 results

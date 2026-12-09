@@ -1,0 +1,2 @@
+integer N= 192  C_ZN <= 0.45046 (start ones)  t=0s
+integer N= 384  C_ZN <= 0.43340 (start hardy)  t=0s

@@ -1,0 +1,6 @@
+free N=192: min gap 1.5636 (>= 1: True), median 1.9750, max 1.9834 | rho = 0.252800 (8/unit) 0.252800 (16/unit) claimed 0.25280 | ratio to independent C_ZN nan = nan | max |phase dev| 3.525e-04
+free N=256: min gap 1.2479 (>= 1: True), median 1.9810, max 1.9873 | rho = 0.246664 (8/unit) 0.246664 (16/unit) claimed 0.24666 | ratio to independent C_ZN 0.44291 = 0.5569 | max |phase dev| 9.317e-04
+free N=384: min gap 1.2131 (>= 1: True), median 1.9843, max 1.9908 | rho = 0.239276 (8/unit) 0.239276 (16/unit) claimed 0.23928 | ratio to independent C_ZN nan = nan | max |phase dev| 5.077e-03
+free N=512: min gap 1.2133 (>= 1: True), median 1.9855, max 1.9924 | rho = 0.234798 (8/unit) 0.234798 (16/unit) claimed 0.23480 | ratio to independent C_ZN 0.42734 = 0.5494 | max |phase dev| 1.147e-04
+dilation by 1.5, N=64: best rho = 0.34255, ratio to C_ZN = 0.7028  (constructor's joint optimum over gaps in [1,1.5]: ratio 0.7022)
+dilation by 1.5, N=128: best rho = 0.32206, ratio to C_ZN = 0.6965  (constructor's joint optimum over gaps in [1,1.5]: ratio 0.6960)

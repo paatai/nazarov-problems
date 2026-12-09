@@ -1,3 +1,4 @@
+STATUS (2026-12-09 07:32 PT): third round VERIFIED (hostile C + blind C): Theorem G (slowly twisted sets, absolute constant), Theorem H (slowly twisted segments protected), Corollary I (a negative answer needs unboundedly many fast twist changes). N138 PARTIAL (stronger); missing: an L¹ junction estimate at jump ½.
 STATUS (2026-12-09 02:36 PT): VERIFIED (hostile + blind), second pass: Nazarov's L¹ inequality at Δ = 1 holds with absolute constants for two-block sets (Theorem A, answers Question 7.1) and for unions of k lattice runs (ρ ≥ 1/(260k); every run protected, Theorem D) (AUDIT.md). N138 PARTIAL; C(1) > 0 open.
 # mps-inequality — McGehee–Pigno–Smith inequality for 1-separated real frequencies on an interval of length exactly 1 (P007-Q1)
 
