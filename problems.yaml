@@ -4750,8 +4750,21 @@ problems:
   year: 2019
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): the weak form ||Δf||_p ≥ c′d||f||_p and the semigroup form of the conjecture are equivalent (analytic semigroups; known in substance); for tail functions of level d ≥ θn the weak form, the constant-one form ||e^(−tΔ)f||_p ≤ e^(−cdt)||f||_p, the semigroup form and the dimension-dependent Bernstein inequality ||Δg||_p ≤ (1−c)n||g||_p on polynomials of degree at most (1−θ)n are equivalent (a Clarkson splitting inequality ||Δg||_p^r + ||(n−Δ)g||_p^r ≤ n^r||g||_p^r plus the reflection by the full parity character); near the top level the conjecture holds with the sharp rate (constant K_p^(n−d)) and with constant one for n − d ≤ (n/20)^(1/α_p), in every Banach space for n − d ≤ √(n/2); functions with narrow spectrum satisfy it in every Banach space with constant T_m(3); and for p = 6 exact rational arithmetic shows that the best constant in the weak form is at most 0.3673 (new as far as we can tell, elementary)'
   openness_file: catalog/openness/G_prob_comb.md
+  target: heat-smoothing-real
+  progress: partial
+  result: partial
+  short_title: Heat smoothing on the Hamming cube - weak form, proportional levels, top tails
+  keywords:
+  - heat smoothing
+  - Hamming cube
+  - tail spaces
+  - Bernstein inequality
+  - analytic semigroups
+  - Clarkson inequalities
+  recorded: 2026-12-09 11:51 PT
+  recorded_commit: 732a99b
 - id: N214
   slug: uniqueness-of-global-solutions-one-force-one-sol
   title: Uniqueness of global solutions (one force, one solution) in weak disorder

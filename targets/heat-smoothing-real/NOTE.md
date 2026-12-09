@@ -1,3 +1,5 @@
+STATUS (2026-12-09 11:51 PT): VERIFIED (hostile + blind) → N213 PARTIAL (modest): weak form ⟺ semigroup form (known in substance); for d ≥ θn the weak, constant-one and semigroup forms and a dimension-dependent Bernstein inequality are equivalent (Clarkson splitting + reflection); top tails; narrow spectrum in any Banach space; certified p = 6 bounds (c′ ≤ 0.3673; HMO rate fails). See AUDIT.md.
+
 # Target heat-smoothing-real — heat smoothing conjecture (Mendel–Naor), real-valued case (N213 = P125-Q2)
 
 Status (catalogue): STILL OPEN (`catalog/openness/G_prob_comb.md`, block P125-Q2; re-checked December 2026, see

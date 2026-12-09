@@ -1,0 +1,96 @@
+== 1 Clarkson inequalities (random weighted vectors, 20000 trials per p)
+  p= 1.05: max LHS/RHS = 0.999580
+  p= 1.25: max LHS/RHS = 0.999992
+  p=  1.5: max LHS/RHS = 0.999999
+  p=  1.9: max LHS/RHS = 1.000000
+  p=  2.0: max LHS/RHS = 1.000000
+  p=  2.5: max LHS/RHS = 0.999704
+  p=    3: max LHS/RHS = 0.998925
+  p=    4: max LHS/RHS = 0.999631
+  p=    6: max LHS/RHS = 0.999934
+  p=   10: max LHS/RHS = 0.999978
+== 2 Lemma 3.8: ||Dg||^r + ||(n-D)g||^r <= n^r ||g||^r
+  n= 3 p=1.1: max ratio over random g = 0.917354
+  n= 3 p=1.5: max ratio over random g = 0.871572
+  n= 3 p=3: max ratio over random g = 0.716853
+  n= 3 p=6: max ratio over random g = 0.349393
+  n= 5 p=1.1: max ratio over random g = 0.248629
+  n= 5 p=1.5: max ratio over random g = 0.596236
+  n= 5 p=3: max ratio over random g = 0.486103
+  n= 5 p=6: max ratio over random g = 0.135351
+  n= 8 p=1.1: max ratio over random g = 0.006698
+  n= 8 p=1.5: max ratio over random g = 0.330513
+  n= 8 p=3: max ratio over random g = 0.330911
+  n= 8 p=6: max ratio over random g = 0.080625
+  n=10 p=1.1: max ratio over random g = 0.002321
+  n=10 p=1.5: max ratio over random g = 0.298958
+  n=10 p=3: max ratio over random g = 0.300570
+  n=10 p=6: max ratio over random g = 0.048735
+  n=3 p=1.25: local max of ratio = 1.00000000 (expect sup 1: g=1 or g=w_[n])
+  n=3 p=4: local max of ratio = 1.00000000 (expect sup 1: g=1 or g=w_[n])
+  n=4 p=1.25: local max of ratio = 1.00000000 (expect sup 1: g=1 or g=w_[n])
+  n=4 p=4: local max of ratio = 1.00000000 (expect sup 1: g=1 or g=w_[n])
+  n=5 p=1.25: local max of ratio = 0.99982703 (expect sup 1: g=1 or g=w_[n])
+  n=5 p=4: local max of ratio = 0.99879513 (expect sup 1: g=1 or g=w_[n])
+== 3 Lemma 3.1 identities (n=7, k=3)
+  max |coef of g| above degree k: 5.412337245047638e-16
+  ||w e^{-tD} f - e^{-nt} e^{tD} g||_inf = 6.217248937900877e-15
+  ||w D f - (n-D) g||_inf = 1.5276668818842154e-13
+== 4 Stein sector: max ||e^{-z D} f||_p/||f||_p for z = t e^{i theta_p}, theta_p = pi min(1/p,1/p')
+  n=1 p=1.25: angle theta_p: max ratio 1.00000000;  angle 1.15 theta_p: 1.00000000
+  n=1 p=1.5: angle theta_p: max ratio 1.00000000;  angle 1.15 theta_p: 1.00000000
+  n=1 p=3: angle theta_p: max ratio 1.00000000;  angle 1.15 theta_p: 1.00000000
+  n=1 p=6: angle theta_p: max ratio 1.00000000;  angle 1.15 theta_p: 1.00000000
+  n=2 p=1.25: angle theta_p: max ratio 1.00000000;  angle 1.15 theta_p: 1.00000000
+  n=2 p=1.5: angle theta_p: max ratio 1.00000000;  angle 1.15 theta_p: 1.00000000
+  n=2 p=3: angle theta_p: max ratio 1.00000000;  angle 1.15 theta_p: 1.00000000
+  n=2 p=6: angle theta_p: max ratio 1.00000000;  angle 1.15 theta_p: 1.00000000
+  n=3 p=1.25: angle theta_p: max ratio 1.00000000;  angle 1.15 theta_p: 1.00000000
+  n=3 p=1.5: angle theta_p: max ratio 1.00000000;  angle 1.15 theta_p: 1.00000000
+  n=3 p=3: angle theta_p: max ratio 1.00000000;  angle 1.15 theta_p: 1.00000000
+  n=3 p=6: angle theta_p: max ratio 1.00000000;  angle 1.15 theta_p: 1.00000000
+== 5 resolvent on rays z = r e^{i(pi/2 - theta/2)} and ||t D e^{-tD}||, n=3
+  p=1.5 r=0.2: max ||(z-D)^-1 f||/||f|| = 5.00000  bound 1/(r sin(theta/2)) = 10.00000
+  p=1.5 r=1.0: max ||(z-D)^-1 f||/||f|| = 1.11197  bound 1/(r sin(theta/2)) = 2.00000
+  p=1.5 r=3.0: max ||(z-D)^-1 f||/||f|| = 0.41392  bound 1/(r sin(theta/2)) = 0.66667
+  p=1.5 t=0.1: max ||t D e^(-tD) f||/||f|| (real f) = 0.22225  bound 1/sin(theta_p) = 1.15470
+  p=1.5 t=0.5: max ||t D e^(-tD) f||/||f|| (real f) = 0.38723  bound 1/sin(theta_p) = 1.15470
+  p=1.5 t=2.0: max ||t D e^(-tD) f||/||f|| (real f) = 0.28352  bound 1/sin(theta_p) = 1.15470
+  p=4 r=0.2: max ||(z-D)^-1 f||/||f|| = 5.00000  bound 1/(r sin(theta/2)) = 13.06563
+  p=4 r=1.0: max ||(z-D)^-1 f||/||f|| = 1.12767  bound 1/(r sin(theta/2)) = 2.61313
+  p=4 r=3.0: max ||(z-D)^-1 f||/||f|| = 0.41489  bound 1/(r sin(theta/2)) = 0.87104
+  p=4 t=0.1: max ||t D e^(-tD) f||/||f|| (real f) = 0.22225  bound 1/sin(theta_p) = 1.41421
+  p=4 t=0.5: max ||t D e^(-tD) f||/||f|| (real f) = 0.41331  bound 1/sin(theta_p) = 1.41421
+  p=4 t=2.0: max ||t D e^(-tD) f||/||f|| (real f) = 0.30113  bound 1/sin(theta_p) = 1.41421
+== 6 Thm 3.5: band functional norm (LP on grid of [-1,1]) and exact symmetric L^inf norm vs T_m(3) e^{-dt/2}
+  d= 1 m=0: (LP norm)/(bound) t=0.05: 0.9512/0.9753; t=0.3: 0.7408/0.8607; t=1.0: 0.3679/0.6065; t=3.0: 0.04979/0.2231
+  d= 1 m=1: (LP norm)/(bound) t=0.05: 0.9512/2.926; t=0.3: 0.7408/2.582; t=1.0: 0.3679/1.82; t=3.0: 0.04979/0.6694
+  d= 1 m=2: (LP norm)/(bound) t=0.05: 1/16.58; t=0.3: 1/14.63; t=1.0: 0.9045/10.31; t=3.0: 0.1489/3.793
+  d= 1 m=3: (LP norm)/(bound) t=0.05: 1/96.56; t=0.3: 1/85.21; t=1.0: 0.9045/60.05; t=3.0: 0.1489/22.09
+  d= 3 m=0: (LP norm)/(bound) t=0.05: 0.8607/0.9277; t=0.3: 0.4066/0.6376; t=1.0: 0.04979/0.2231; t=3.0: 0.0001234/0.01111
+  d= 3 m=1: (LP norm)/(bound) t=0.05: 0.8607/2.783; t=0.3: 0.4066/1.913; t=1.0: 0.04979/0.6694; t=3.0: 0.0001234/0.03333
+  d= 3 m=2: (LP norm)/(bound) t=0.05: 1/15.77; t=0.3: 1/10.84; t=1.0: 0.2791/3.793; t=3.0: 0.000817/0.1889
+  d= 3 m=3: (LP norm)/(bound) t=0.05: 1/91.85; t=0.3: 1/63.13; t=1.0: 0.2791/22.09; t=3.0: 0.000817/1.1
+  d= 8 m=0: (LP norm)/(bound) t=0.05: 0.6703/0.8187; t=0.3: 0.09072/0.3012; t=1.0: 0.0003355/0.01832; t=3.0: -3.775e-11/6.144e-06
+  d= 8 m=1: (LP norm)/(bound) t=0.05: 0.6703/2.456; t=0.3: 0.09072/0.9036; t=1.0: 0.0003355/0.05495; t=3.0: 0/1.843e-05
+  d= 8 m=2: (LP norm)/(bound) t=0.05: 1/13.92; t=0.3: 0.5904/5.12; t=1.0: 0.004492/0.3114; t=3.0: 0/0.0001045
+  d= 8 m=3: (LP norm)/(bound) t=0.05: 1/81.05; t=0.3: 0.5904/29.82; t=1.0: 0.004492/1.813; t=3.0: 0/0.0006083
+  d=20 m=0: (LP norm)/(bound) t=0.05: 0.3679/0.6065; t=0.3: 0.002479/0.04979; t=1.0: 2.061e-09/4.54e-05; t=3.0: 0/9.358e-14
+  d=20 m=1: (LP norm)/(bound) t=0.05: 0.3679/1.82; t=0.3: 0.002479/0.1494; t=1.0: 2.061e-09/0.0001362; t=3.0: 0/2.807e-13
+  d=20 m=2: (LP norm)/(bound) t=0.05: 1/10.31; t=0.3: 0.04024/0.8464; t=1.0: 6.602e-08/0.0007718; t=3.0: 0/1.591e-12
+  d=20 m=3: (LP norm)/(bound) t=0.05: 1/60.05; t=0.3: 0.04024/4.929; t=1.0: 6.602e-08/0.004495; t=3.0: 0/9.264e-12
+  L^inf, n=12 band [3,4]: (exact norm)/(bound) t=0.05: 0.8607/2.783; t=0.3: 0.4066/1.913; t=1.0: 0.04979/0.6694
+  L^inf, n=12 band [3,5]: (exact norm)/(bound) t=0.05: 0.9836/15.77; t=0.3: 0.6817/10.84; t=1.0: 0.1439/3.793
+  L^inf, n=30 band [8,10]: (exact norm)/(bound) t=0.05: 0.9255/13.92; t=0.3: 0.3533/5.12; t=1.0: 0.002795/0.3114
+Traceback (most recent call last):
+  File "/workspace/targets/heat-smoothing-real/code_hostile_A/checks_A.py", line 271, in <module>
+    s()
+  File "/workspace/targets/heat-smoothing-real/code_hostile_A/checks_A.py", line 192, in section6
+    row.append(f"t={t}: {-res.fun:.4g}/{cheb(m, 3.0) * np.exp(-d * t / 2):.4g}")
+                         ^^^^^^^^
+TypeError: bad operand type for unary -: 'NoneType'
+
+real	2m6.644s
+user	2m6.590s
+sys	0m0.060s
+DONE

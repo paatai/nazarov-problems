@@ -1,0 +1,58 @@
+# AUDIT — heat-smoothing-real (P125-Q2 / N213, Mendel–Naor heat smoothing, real case)
+
+Curated by Paata Ivanisvili.
+
+## Claims under audit (constructor A, finished 2026-12-09 11:18 PT; `constructor_A.md`, 505 lines)
+Constant-one form NOT proved. [proved]: Theorem 0.3 ((W) ⟹ (C2) via sectoriality: ‖Δf‖_p ≥ a‖f‖_p on a Δ-invariant V gives ‖e^(−tΔ)f‖_p ≤ C_p e^(−κ_p a t)‖f‖_p);
+Lemma 3.1 (reflection f = w_[n] g: tails of level n−k ↔ degree ≤ k, Δ ↔ n − Δ); Lemma 3.8 (Clarkson splitting ‖Δg‖_p^r + ‖(n−Δ)g‖_p^r ≤ n^r‖g‖_p^r,
+r = max(p, p′)); Theorem 3.9 ((W) ⟹ constant-one form with λ = n − (n^r − a^r)^(1/r)); Corollary 3.10 (for d ≥ θn: (W) ⟺ (C1) ⟺ (C2) ⟺ ‖Δg‖_p ≤ (1−c)n‖g‖_p
+on degree ≤ (1−θ)n); Theorems 3.2–3.4 (top tails: K_p^(n−d) e^(−dt); (C1) with c = 1/2 for n − d ≤ (n/20)^(1/α_p); any Banach space 2^(n−d) e^(−dt) and
+n − d ≤ √(n/2)); Remark 3.4′ (L^∞ Bernstein constant ≥ n − 1/4 − o(1) for k ≈ (π/2)√n); Theorem 3.5 (narrow spectrum, any Banach space, T_m(3) e^(−dt/2));
+Prop. 2.1 / Cor. 2.2 / Prop. 2.3 (large time; β_p ≤ K_p; the L^p → L² barrier); Corollaries 3.6 (juntas), 3.7 (conditional on linear Bernstein–Markov).
+[numerical]: no counterexample for n ≤ 12; symmetric worst case d ≍ n, W_6/d ≈ 0.367 at n = 1600. Missing lemma (L1): ‖Δg‖_p ≤ (1−c)n‖g‖_p for deg g ≤ εn.
+
+## Launched (2026-12-09 11:20 PT)
+- Hostile audit A: bc-25f27528… → `audit_hostile_A.md`.
+- Blind reconstruction A, level 1 (R1 = Thm 0.3, R2 = Lemma 3.8, R3 = Thm 3.9 / Cor. 3.10, R4 = Thm 3.2, R5 = Thm 3.3, R6 = Thm 3.4, R7 = Thm 3.5,
+  R8 = Remark 3.4′, R9 = the L^p → L² barrier): bc-3f3261ea… → `blind_reconstruction_A.md`.
+
+## Blind reconstruction A (bc-3f3261ea…), finished 2026-12-09 11:44 PT — recorded by the coordinator
+R1–R9 reconstructed, none false; R1–R7 and R9 proved as stated. R1: the claimed κ_p and C_p come out exactly with Stein's sector angle
+π·min(1/p, 1/p′) (Stein 1970, Ch. III, Thm 1); the sharper Liskevich–Perelmuter angle gives better constants; a real V needs a complexification step.
+R3: (W) with c′ gives (C1) with c = θ^(−1)[1 − (1 − (c′θ)^r)^(1/r)] ≥ c′^r θ^(r−1)/r; all four statements equivalent. R8: true in a stronger form — the
+L^∞ Bernstein supremum on degree ≤ k equals n once k ≥ π/(2 arcsin n^(−1/2)) (< (π/2)√n); the literal "(1+o(1))" reading with a negative o(1) is supported
+only numerically (exact LP: the supremum equals n already for k ≥ ≈1.31√n at n = 8100). R9 holds for every ρ > √(p−1).
+
+## Hostile audit A (bc-25f27528…), finished 2026-12-09 11:49 PT — recorded by the coordinator
+No fatal, no serious finding. VALID: Lemmas 3.1, 3.8; Theorems 3.2–3.5, 3.9; Remark 3.10(5); §2; Corollaries 3.6–3.7. VALID WITH FIXES (minor):
+- M1 (Thm 0.3): (W) is assumed for real f but the resolvent argument needs complex u ∈ V_ℂ — transfer by averaging |Re(e^(−iφ)w)|^p (exact fix given);
+  simpler alternative proof: Stein's sector + Cauchy's formula on the disc of radius t·sin ω_p give ‖tΔe^(−tΔ)‖ ≤ 1/sin ω_p, so (W) on real functions gives
+  ‖e^(−tΔ)|_V‖ ≤ 1/2 at t = 2/(a sin ω_p), hence (C2) with C = 2, c = (ln 2/2)(sin ω_p) c′ (p = 6: 0.173c′, better than 0.129c′).
+- M2: rename the Stein angle ω_p (notation clash with EI's θ_p and with θ in Cor. 3.10).
+- M3 (Cor. 3.10): the intermediate inequality λ ≥ (c′θn)^r/(rn^(r−1)) ≥ c′^r θ^(r−1) d/r is false when d > θn; the stated constant holds via
+  λ ≥ (c′d)^r/(rn^(r−1)) = (c′^r/r)(d/n)^(r−1) d ≥ (c′^r θ^(r−1)/r) d.
+- M4 (Cor. 3.10): "inside juntas" — apply with n replaced by m and w_[n] by w_J (w_[n] does not preserve juntas); symmetric functions are fine.
+- M5 (Remark 3.4′): add the small-k half of "≍ min(k², n)" (Δg(1) ≥ (2/3)k² for k ≤ √n); tag the L^p sentence as numerical and the strategy sentence as heuristic.
+- M6 (§5, §7): wording of "certified" and of an unjustified error bound; row (400, 128) prints 0.39774 (rounded up).
+Upgrade (rigorous, exact rational arithmetic, `code_hostile_A/exact_p6_check.py`, `exact_p6_poincare.py`): for p = 6, symmetric tail functions give
+W_6(n,d)/d ≤ 0.367219 at (1600, 512), so **no c′ > 0.3673 works in (W) at p = 6**; and E[(ΔF)F⁵]/(d E F⁶) = 0.361404 < 10/26 at (800, 128), so **(C1) with the
+Heilman–Mossel–Oleszkiewicz degree-one rate 10/26 fails at p = 6**. The p = 1.25 bounds stay numerical.
+Novelty: Thm 0.3 KNOWN IN SUBSTANCE (sectorial operators with bounded inverse: Pazy Thms 2.5.2, 2.6.13); Lemma 3.1 KNOWN; Lemma 3.8, Thm 3.9, Cor. 3.10,
+Remark 3.10(5), Remark 3.4′ NEW AS FAR AS WE CAN TELL (elementary); Thms 3.2–3.4 new as statements (immediate from IN Cor. 1.3 / EI + Lemma 3.1); Thm 3.5
+statement new, technique EI's; §2 KNOWN / KNOWN IN SUBSTANCE; p = 6 certificates new.
+
+## Coordinator's verdict (2026-12-09 11:51 PT)
+**VERIFIED (hostile audit + blind reconstruction, level 1):**
+- the weak form and the semigroup form of the conjecture are equivalent (Thm 0.3; KNOWN IN SUBSTANCE — analytic semigroup theory; state it with the
+  hostile's real-function proof (C = 2) or with the complexification fix M1);
+- the splitting inequality (Lemma 3.8) and, through the reflection f = w_[n] g, Theorem 3.9 and Corollary 3.10: for tails of level d ≥ θn, the weak form, the
+  constant-one form, the semigroup form and the dimension-dependent Bernstein inequality ‖Δg‖_p ≤ (1−c)n‖g‖_p on degree ≤ (1−θ)n are equivalent, with
+  c ≥ c′^r θ^(r−1)/r (fix M3; juntas per M4; symmetric functions included) — NEW AS FAR AS WE CAN TELL, elementary;
+- top tails (Thms 3.2–3.4): sharp rate e^(−dt) with C = K_p^(n−d); constant one for n − d ≤ (n/20)^(1/α_p); any Banach space with 2^(n−d), and constant one for
+  n − d ≤ √(n/2); in L^∞ the Bernstein constant on degree ≤ k equals n for k ≥ π/(2 arcsin n^(−1/2)) (blind's form of Remark 3.4′), so this route stops at
+  n − d ≍ √n;
+- narrow spectrum in any Banach space, T_m(3) e^(−dt/2) (Thm 3.5; statement new, technique EI's);
+- certified (exact rational arithmetic, hostile audit; a finite computation, not blind-reconstructed): at p = 6 the best constant in the weak form is ≤ 0.3673,
+  and the constant-one form fails with the degree-one rate 10/26.
+Apply M1–M6. **N213 → PARTIAL (modest).** The conjecture, its weak form and the constant-one form remain open for every p ≠ 2; the smallest missing lemma is
+‖Δg‖_p ≤ (1−c)n‖g‖_p for deg g ≤ εn (equivalent to the conjecture for d ≥ (1−ε)n). Paper: `paper/heat-smoothing-real/` (version 1).

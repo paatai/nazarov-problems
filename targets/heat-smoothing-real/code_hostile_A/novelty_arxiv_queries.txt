@@ -1,0 +1,30 @@
+=== abs:%22reverse%20Bernstein%22%20AND%20abs:%22Hamming%20cube%22
+hits: 1
+  1902.02406v2 | Polynomial inequalities on the Hamming cube
+=== abs:%22narrow%20spectrum%22%20AND%20abs:%22heat%20semigroup%22
+hits: 0
+=== abs:%22tail%20space%22%20AND%20abs:%22Bernstein%22
+hits: 4
+  2208.00472v4 | Tail spaces estimates on Hamming cube and Bernstein--Markov inequality
+  1902.02406v2 | Polynomial inequalities on the Hamming cube
+  2410.19949v1 | Jackson's inequality on the hypercube
+  2401.07699v2 | Dimension-free estimates for low degree functions on the Hamming cube
+=== abs:%22heat%20smoothing%22
+hits: 11
+  2205.12833v2 | Heat-smoothing for holomorphic subalgebras of free group von Neumann algebras
+  2609.33629v2 | Wasserstein Bounds for Ambient and Latent Smoothing on Data Manifolds
+  2607.24089v1 | Time-refined Triebel--Lizorkin Estimates and Applications to Keller--Segel Type Equations
+  2610.16563v1 | Ricci pinching on complete Kahler manifolds
+  1902.02406v2 | Polynomial inequalities on the Hamming cube
+  2605.04255v1 | Entropic Riemannian Neural Optimal Transport
+  2510.03272v3 | Where to Add PDE Diffusion in Transformers
+  2610.40509v1 | Random Matching Between Distinct Distributions in Two Dimensions
+  1710.01109v1 | Boiling regimes of impacting drops on a heated substrate under reduced pressure
+  1501.04632v2 | Galaxies that Shine: radiation-hydrodynamical simulations of disk galaxies
+  2610.37520v1 | Statistical Uniformization of Surfaces by Heat-Kernel Fisher Information
+=== abs:%22Clarkson%22%20AND%20abs:%22Boolean%20cube%22
+hits: 0
+=== abs:%22Mendel%22%20AND%20abs:%22Naor%22%20AND%20abs:%22heat%22
+hits: 2
+  1902.02406v2 | Polynomial inequalities on the Hamming cube
+  2205.12833v2 | Heat-smoothing for holomorphic subalgebras of free group von Neumann algebras

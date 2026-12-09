@@ -1,0 +1,5 @@
+# v1 (40-digit rounding relative to max|F0|): n=400 failure is an artefact of the rounding; superseded by exact_p6_check.out
+{"n": 100, "d": 32, "p": 6, "float_W_over_d": 0.4689752248254044, "exact_W_over_d": "0.468975224825404", "claimed_bound": 0.46898, "rigorous_R_less_than_bound": true, "rel_moment_of_rounded_F0": 1.9350903904534913e-36, "sign_changes": 32, "secs": 0.4}
+{"n": 200, "d": 64, "p": 6, "float_W_over_d": 0.4259385379162808, "exact_W_over_d": "0.42593853791628", "claimed_bound": 0.42594, "rigorous_R_less_than_bound": true, "rel_moment_of_rounded_F0": 1.5952013755293073e-32, "sign_changes": 64, "secs": 1.2}
+{"n": 400, "d": 128, "p": 6, "float_W_over_d": 0.3977319522294982, "exact_W_over_d": "0.994234017551869", "claimed_bound": 0.39774, "rigorous_R_less_than_bound": false, "rel_moment_of_rounded_F0": 7.445516613401178e-23, "sign_changes": 135, "secs": 5.1}
+{"n": 800, "d": 256, "p": 6, "float_W_over_d": 0.37913793660136247, "exact_W_over_d": "0.996450209286374", "claimed_bound": 0.37914, "rigorous_R_less_than_bound": false, "rel_moment_of_rounded_F0": 2.768311436918303e-13, "sign_changes": 288, "secs": 21.3}

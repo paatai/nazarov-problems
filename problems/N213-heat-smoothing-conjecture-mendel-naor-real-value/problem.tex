@@ -25,7 +25,7 @@
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: heat semigroup on tail spaces; Bernstein--Markov inequalities).\\
 \textbf{Source:} P.~Ivanisvili, F.~Nazarov, \emph{On Weissler's conjecture on the Hamming cube I}, Int.\ Math.\ Res.\ Not.\ IMRN 2022, no.~9, 6991--7020; arXiv:1907.11359, DOI 10.1093/imrn/rnaa363 \cite{IN}. Section~1.3 ``Applications'', after Corollary~1.1, p.~3 of arXiv v3. The question goes back to Mendel--Naor \cite{MN}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (modest) --- the weak form is equivalent to the conjecture; for levels $d\ge\theta n$ the weak form, the constant-one form and a dimension-dependent Bernstein inequality are equivalent; top tails, narrow spectra, and a certified bound on the weak-form constant for $p=6$.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -67,7 +67,19 @@ For each $p\in(1,\infty)$ there are $c,C>0$, depending only on $p$, such that fo
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+Notation: for real tail functions $f$ of level $d$ on $\{-1,1\}^n$ and constants depending only on $p$, (W) is the weak form $\|\Delta f\|_p\ge c'd\|f\|_p$, (C1) the constant-one form $\|e^{-t\Delta}f\|_p\le e^{-cdt}\|f\|_p$, and (C2) the conjecture as stated above. $\mathcal P^n_k$ is the space of polynomials of degree at most $k$, $r=\max\{p,p'\}$, $K_p=\max\{\sqrt{p-1},1/\sqrt{p-1}\}$, and $\omega_p=\pi\min\{\frac1p,\frac1{p'}\}$.
+\begin{itemize}
+\item[(i)] \emph{The weak form implies the conjecture.} If $V\subset L^p(\{-1,1\}^n)$ is a $\Delta$-invariant subspace spanned by real functions with $\|\Delta f\|_p\ge a\|f\|_p$ for real $f\in V$, then $\|e^{-t\Delta}f\|_p\le2e^{-\kappa_pat}\|f\|_p$ with $\kappa_p=\frac{\ln2}2\sin\omega_p$: by Stein's analyticity sector and Cauchy's formula, $\|t\Delta e^{-t\Delta}\|\le1/\sin\omega_p$, so $\|e^{-t\Delta}|_V\|\le\frac12$ at $t=2/(a\sin\omega_p)$. Hence (W) and (C2) are equivalent; only (C1) is a priori stronger.
+\item[(ii)] \emph{Proportional levels are one problem.} For every $g$, $\|\Delta g\|_p^r+\|(n-\Delta)g\|_p^r\le n^r\|g\|_p^r$ (Clarkson's inequalities applied to $g$ and the flip average $\frac1n\sum_i g(\sigma_i\cdot)$). Multiplication by $w_{[n]}$ maps tail functions of level $n-k$ onto $\mathcal P^n_k$ and conjugates $\Delta$ to $n-\Delta$. Consequently, if $\|\Delta f\|_p\ge a\|f\|_p$ for all real tail functions of level $d$, then $\|e^{-t\Delta}f\|_p\le e^{-\lambda t}\|f\|_p$ with $\lambda=n-(n^r-a^r)^{1/r}\ge a^r/(rn^{r-1})$. For $d\ge\theta n$ the statements (W), (C1), (C2) and the dimension-dependent Bernstein inequality $\|\Delta g\|_p\le(1-c)n\|g\|_p$ on $\mathcal P^n_k$, $k\le(1-\theta)n$, are equivalent; (W) with constant $c'$ gives (C1) with $c\ge c'^r\theta^{r-1}/r$. The same holds within symmetric functions.
+\item[(iii)] \emph{Top tails.} $\|e^{-t\Delta}f\|_p\le K_p^{\,n-d}e^{-dt}\|f\|_p$, the sharp rate; (C1) holds with $c=\frac12$ when $n-d\le(n/20)^{1/\alpha_p}$, by the Bernstein--Markov inequality of \cite{IN}. For functions with values in any Banach space and $p\in[1,\infty]$: $\|e^{-t\Delta}f\|\le2^{\,n-d}e^{-dt}\|f\|$, and (C1) with $c=\frac12$ when $n-d\le\sqrt{n/2}$. In $L^\infty$ the Bernstein constant on $\mathcal P^n_k$ equals $n$ once $k\ge\pi/(2\arcsin n^{-1/2})$, so this route stops at $n-d\asymp\sqrt n$.
+\item[(iv)] \emph{Narrow spectrum, any Banach space.} If the spectrum of $f$ lies in $\{d\le|S|\le d+m\}$, then $\|e^{-t\Delta}f\|\le T_m(3)\,e^{-dt/2}\|f\|$ in $L^p(X)$ for every Banach space $X$ and $p\in[1,\infty]$ ($T_m$ the Chebyshev polynomial), hence $\|\Delta f\|\ge\frac d{2T_m(3)}\|f\|$.
+\item[(v)] \emph{Certified bounds at $p=6$} (exact rational arithmetic). There are symmetric tail functions of level $512$ on $\{-1,1\}^{1600}$ with $\|\Delta f\|_6\le0.3673\,d\,\|f\|_6$, so no $c'>0.3673$ works in (W) for $p=6$; and (C1) fails for $p=6$ with the degree-one rate $\frac{10}{26}$ of Heilman--Mossel--Oleszkiewicz. Numerically, no counterexample to (W) was found for $n\le12$, and among symmetric functions the worst levels are $d\asymp n$.
+\end{itemize}
+\noindent\emph{Still open:} the conjecture, (W) and (C1) for every $p\ne2$. By (ii), the case $d\ge(1-\varepsilon)n$ is equivalent to the dimension-dependent Bernstein inequality $\|\Delta g\|_p\le(1-c)n\|g\|_p$ for $\deg g\le\varepsilon n$.
+
+\noindent\emph{Credits.} (i) is known in substance (sectorial operators with bounded inverse generate exponentially stable analytic semigroups). Multiplication by $w_{[n]}$ is a standard duality. The splitting inequality and the equivalences in (ii), the statements in (iii) (immediate from \cite{IN} and \cite{EI}), the statement in (iv) (with the Chebyshev--Hahn--Banach technique of \cite{EI}) and the certificates in (v) are new as far as we can tell; all are elementary.
+
+Audit record: \texttt{targets/heat-smoothing-real/AUDIT.md}. Paper: in preparation.
 
 \begin{thebibliography}{99}
 \bibitem{IN} P.~Ivanisvili, F.~Nazarov, \emph{On Weissler's conjecture on the Hamming cube I}, Int.\ Math.\ Res.\ Not.\ IMRN 2022, no.~9, 6991--7020; arXiv:1907.11359.

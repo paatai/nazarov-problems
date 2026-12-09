@@ -1267,6 +1267,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (Stein 1970, Ch. III, Thm 1; Liskevich–Perelmuter gives better constants; real V needs complexification); R3: (C1) constant
   θ^(−1)[1 − (1 − (c′θ)^r)^(1/r)] ≥ c′^r θ^(r−1)/r, all four statements equivalent; R8 stronger: the L^∞ Bernstein sup equals n once
   k ≥ π/(2 arcsin n^(−1/2)) (the literal (1+o(1)) reading only numerical). Awaiting hostile A.
+  Hostile A done (11:49 PT, bc-25f27528…): no fatal/serious; M1 real→complex transfer in Thm 0.3 (or the simpler disc/Cauchy proof, C = 2, c = (ln2/2) sin ω_p c′),
+  M2 rename ω_p, M3 false intermediate inequality in Cor. 3.10 (constant holds), M4 juntas with n → m, M5 small-k half of Remark 3.4′, M6 numerics wording;
+  exact rational arithmetic upgrades p = 6: c′ ≤ 0.3673 in (W), (C1) with HMO rate 10/26 fails. Novelty: Thm 0.3 known in substance; Lemma 3.8 / Thm 3.9 /
+  Cor. 3.10 / Thm 3.5 statement new AFAWCT (elementary). **VERIFIED → N213 PARTIAL (modest)** (11:52 PT; AUDIT.md created; problems.yaml, sheet, NOTE,
+  README updated). Paper v1 writer launched.
 
 ## Twenty-seventh wave (launched 2026-12-09 11:35 PT; ~3 h time box, ≤ 2 cores at nice 10, save within 20 min; both STILL OPEN, never attempted)
 - uncentered-maximal-dimension (N029 = P107-Q1, dimension dependence of A(n,p,λ) − 1): note-writer + constructor A (bc-d423204c…): numerics for
