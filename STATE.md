@@ -1085,6 +1085,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - bonnesen-klee-uniqueness (N109, do M_K and P_K determine K up to congruence, d odd): note-writer + constructor A (bc-09594bdf…). Mechanism:
   N110's verified second-order machinery; top harmonic of V_φ ↔ square of a binary form (spin-L model), unique factorization ⟹ φ_L up to
   sign, descending induction ⟹ second-order uniqueness; finite-dimensional local uniqueness; symmetric classes.
+  Constructor A done (06:39 PT; unaudited): β_{k,l} ≠ 0 for odd k,l ≥ 3 (sign (−1)^{(k+l−2)/2}); Theorem A: V_φ ≡ V_ψ for odd spherical
+  polynomials ⟹ ψ = ±φ mod H_1; Theorem B: bounded-degree bodies near the ball with equal M, P are congruent (K_2 = ±K_1 + x); analytic
+  families keep one sign; Theorem 6.2: partner of a body of revolution is one in d ≥ 4, in d = 3 up to an odd horizontal decoration
+  (constant-width top/bottom faces); Theorem D (formal uniqueness) conditional on Lemmas R, U; missing Lemma U (no zero divisors of B on
+  smooth odd functions mod H_1); near zero divisors numerically. Hostile A (bc-c27d94f3…) and blind A (level 1, bc-ca354736…; R1–R6) launched.
 - central-section-perimeters (N114, Gardner Problem 7.6 existence: constant perimeters of central sections): note-writer + constructor A
   (bc-c126bb3c…). Mechanism: linearization = Funk transform (injective on even functions) ⟹ formal families trivial, finite-dimensional
   local theorem; attack the derivative loss for genuine local rigidity; bodies of revolution.

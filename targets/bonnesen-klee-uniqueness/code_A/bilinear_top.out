@@ -1,0 +1,11 @@
+sanity: orthonormality of real_sh, degrees <= 25: 6.3e-15; derivative formula vs finite differences (rel.): 9.7e-09
+top: a in (3, 5, 7), b in (3, 5): |proj_n B| for n>k+l: 5.3e-13; |proj_(k+l) B| = 53.5873; beta_(7,5) = -28.34796; rel. err. vs beta proj(a_k b_l): 1.6e-14
+top: a in (5, 9), b in (3, 7): |proj_n B| for n>k+l: 5.0e-13; |proj_(k+l) B| = 119.6929; beta_(9,7) = -49.09352; rel. err. vs beta proj(a_k b_l): 1.3e-14
+top: a in (3,), b in (3, 5, 7, 9): |proj_n B| for n>k+l: 5.6e-13; |proj_(k+l) B| = 38.4956; beta_(3,9) = -18.55503; rel. err. vs beta proj(a_k b_l): 2.5e-14
+top: a in (3, 5, 7), b in (3, 5, 7): |proj_n B| for n>k+l: 5.6e-13; |proj_(k+l) B| = 86.7933; beta_(7,7) = +39.38649; rel. err. vs beta proj(a_k b_l): 6.7e-15
+polarization: max |V_p - V_q - B(p-q,p+q)| = 6.4e-14 (scale 216.57)
+integrated identity: int V_p = 4693.7700265986, sum_k lambda_k |p_k|^2 = 4693.7700265986; lambda_k = 1: 0.0000 pi, 2: 6.0000 pi, 3: 7.5000 pi, 4: 20.0000 pi, 5: 22.9688 pi, 7: 46.4297 pi
+
+real	0m0.697s
+user	0m0.641s
+sys	0m0.056s

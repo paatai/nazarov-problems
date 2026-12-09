@@ -1,0 +1,26 @@
+sanity: orthonormality of real_sh, degrees <= 25: 6.3e-15; derivative formula vs finite differences (rel.): 9.7e-09
+kappa L=3 (L2-normalized): min ||B(a,b)||_L2 = 1.28318; degree shares a: {3: 1.0}, b: {3: 1.0}
+kappa L=3 (grad-normalized): min ||B(a,b)||_L2 = 0.10693; degree shares a: {3: 1.0}, b: {3: 1.0}
+   [L=3: D=7, Nu=60, n_th=8, 0s]
+kappa L=5 (L2-normalized): min ||B(a,b)||_L2 = 0.25314; degree shares a: {3: 0.918, 5: 0.082}, b: {3: 0.953, 5: 0.047}
+kappa L=5 (grad-normalized): min ||B(a,b)||_L2 = 0.01922; degree shares a: {3: 0.812, 5: 0.188}, b: {3: 0.89, 5: 0.11}
+   [L=5: D=18, Nu=138, n_th=12, 0s]
+kappa L=7 (L2-normalized): min ||B(a,b)||_L2 = 0.05001; degree shares a: {3: 0.948, 5: 0.05, 7: 0.002}, b: {3: 0.823, 5: 0.172, 7: 0.005}
+kappa L=7 (grad-normalized): min ||B(a,b)||_L2 = 0.00373; degree shares a: {3: 0.597, 5: 0.377, 7: 0.026}, b: {3: 0.895, 5: 0.1, 7: 0.005}
+   [L=7: D=33, Nu=248, n_th=16, 2s]
+kappa L=9 (L2-normalized): min ||B(a,b)||_L2 = 0.01333; degree shares a: {3: 0.915, 5: 0.08, 7: 0.005, 9: 0.0}, b: {3: 0.867, 5: 0.125, 7: 0.007, 9: 0.0}
+kappa L=9 (grad-normalized): min ||B(a,b)||_L2 = 0.00201; degree shares a: {3: 0.227, 5: 0.598, 7: 0.164, 9: 0.011}, b: {3: 0.887, 5: 0.06, 7: 0.047, 9: 0.006}
+   [L=9: D=52, Nu=390, n_th=20, 4s]
+kappa L=11 (L2-normalized): min ||B(a,b)||_L2 = 0.01597; degree shares a: {3: 0.806, 5: 0.184, 7: 0.008, 9: 0.001, 11: 0.0}, b: {3: 0.963, 5: 0.032, 7: 0.004, 9: 0.001, 11: 0.0}
+kappa L=11 (grad-normalized): min ||B(a,b)||_L2 = 0.00138; degree shares a: {3: 0.094, 5: 0.378, 7: 0.403, 9: 0.119, 11: 0.007}, b: {3: 0.117, 5: 0.389, 7: 0.376, 9: 0.111, 11: 0.007}
+   [L=11: D=75, Nu=564, n_th=24, 11s]
+kappa L=13 (L2-normalized): min ||B(a,b)||_L2 = 0.01145; degree shares a: {3: 0.731, 5: 0.242, 7: 0.025, 9: 0.001, 11: 0.001, 13: 0.0}, b: {3: 0.971, 5: 0.022, 7: 0.005, 9: 0.002, 11: 0.001, 13: 0.0}
+kappa L=13 (grad-normalized): min ||B(a,b)||_L2 = 0.00025; degree shares a: {3: 0.016, 5: 0.16, 7: 0.407, 9: 0.329, 11: 0.083, 13: 0.004}, b: {3: 0.343, 5: 0.382, 7: 0.209, 9: 0.058, 11: 0.008, 13: 0.0}
+   [L=13: D=102, Nu=770, n_th=28, 23s]
+kappa L=15 (L2-normalized): min ||B(a,b)||_L2 = 0.01170; degree shares a: {3: 0.864, 5: 0.121, 7: 0.009, 9: 0.005, 11: 0.0, 13: 0.0, 15: 0.0}, b: {3: 0.935, 5: 0.057, 7: 0.006, 9: 0.002, 11: 0.0, 13: 0.0, 15: 0.0}
+kappa L=15 (grad-normalized): min ||B(a,b)||_L2 = 0.00001; degree shares a: {3: 0.157, 5: 0.35, 7: 0.319, 9: 0.141, 11: 0.03, 13: 0.003, 15: 0.0}, b: {3: 0.181, 5: 0.349, 7: 0.301, 9: 0.135, 11: 0.031, 13: 0.003, 15: 0.0}
+   [L=15: D=133, Nu=1008, n_th=32, 43s]
+
+real	1m23.746s
+user	1m23.613s
+sys	0m0.124s
