@@ -119,6 +119,14 @@ whose field is constant Lebesgue-almost everywhere is a multiple of $m_1$.
 \item[(8)] \emph{Half-spaces with a power density} (second pass). $\nu=t_+^{\beta/2}\,dt$ is $k$-reflectionless: its field is constant ($-2/(2-\beta)$) on $(0,\infty)$, and $\beta/2$ is the only exponent $\gamma\in(-1,\beta)$ for which $t_+^\gamma\,dt$ is reflectionless. Hence $(x_d)_+^{(s-d+1)/2}\,dm_d$ is reflectionless for $R^s$, and a reflectionless product measure supported in a half-space need not be a single hyperplane.
 \item[(9)] \emph{Atomic half-line examples and mixtures} (second pass). For every $\lambda>1$ there is $\kappa\in(\beta,1+\beta)$ such that $\sum_{j\in\Z}\lambda^{-j\kappa}\delta_{\lambda^{-j}}$ is $k$-reflectionless (in $\R^d$: parallel hyperplanes with geometric weights accumulating at a hyperplane); and $\delta_{-1}+c_\beta t_+^{\beta/2}\bigl(\frac1{1+t}+\frac{2-\beta}{2\beta}\bigr)dt$, $c_\beta=\sin(\pi\beta/2)/\pi$, is $k$-reflectionless, so absolutely continuous and atomic parts can coexist.
 \item[(10)] \emph{Rigidity} (second pass). A $k$-reflectionless $\nu\ne0$ with $\operatorname{supp}\nu\subset[0,\infty)$ and $\int^\infty\tau^{-\beta}\,d\nu(\tau)<\infty$ is a single atom; and a locally finite $\nu$ of restricted growth whose field is constant Lebesgue-almost everywhere is a multiple of $m_1$ (by Fall's Liouville theorem for the fractional Laplacian, and independently by a Fourier argument).
+\item[(11)] \emph{A reflectionless measure that is not a product measure} (third pass). Let $\sigma_r=\mathcal H^{d-1}|_{\{|x|=r\}}$ and $\kappa_H=\frac{s+2-2d}2$. For every $\lambda>1$ there is exactly one $\kappa=\kappa^*(\lambda)\in(\kappa_H,1+\beta)$ for which
+\[
+\mu_{\lambda,\kappa}=\sum_{j\in\Z}\lambda^{j\kappa}\,\sigma_{\lambda^j}
+\]
+is reflectionless for $R^s$; for the other $\kappa$ in this interval it is not. This measure is diffuse with restricted growth, invariant under all rotations about the origin and under no non-zero translation, so it is not the image of a product measure $m_{d-1}\otimes\nu$ under a rigid motion.
+\item[(12)] \emph{All growth exponents in $(d,d+\beta)$} (third pass). The map $\lambda\mapsto\kappa^*(\lambda)$ is continuous, $\kappa^*(\lambda)>1$, $\kappa^*(\lambda)\to1$ as $\lambda\downarrow1$ and $\kappa^*(\lambda)\to1+\beta$ as $\lambda\to\infty$. Since $\mu_{\lambda,\kappa^*}(B(0,R))\asymp R^{\kappa^*+d-1}$, every exponent $a\in(d,d+\beta)$ is the growth exponent of a rotation-invariant reflectionless measure.
+\item[(13)] \emph{Atomic self-similar half-line measures} (third pass). For every $\lambda>1$ and $\kappa\in(\beta,1+\frac\beta2]$ the measure $\sum_{j\in\Z}\lambda^{-j\kappa}\delta_{\lambda^{-j}}$ is not $k$-reflectionless; so the exponents in (9) lie in $(1+\frac\beta2,1+\beta)$.
+\item[(14)] \emph{Self-similar half-line measures} (third pass). Let $\lambda>1$, $0<\kappa<1+\beta$, and let $\nu\ne0$ be a locally finite measure on $[0,\infty)$ with $\nu(\lambda E)=\lambda^\kappa\nu(E)$ for all Borel $E$; when $\kappa\ge\beta$ assume that the off-diagonal $\beta$-energy of $\nu$ on bounded sets is finite. If $\nu$ is $k$-reflectionless, then $\kappa\ge1+\frac\beta2$, with equality only for $\nu=c\,t_+^{\beta/2}\,dt$. So, in this class, a reflectionless half-line measure other than a single atom grows at least like $R^{1+\beta/2}$.
 \end{itemize}
 
 \emph{Proof in brief.} (1): integrating $K$ over a hyperplane at height $u\ne0$ gives $c_{d,s}k(u)e_d$, and the pairing is computed through
@@ -132,19 +140,19 @@ and $\Theta$ is computed with Beta integrals. (7) is a Fourier-series argument.
 \emph{Credit.} (1) is new as far as we can tell, but routine (including the constant $c_{d,s}$ and the treatment of atoms of $\nu$). (2) is folklore:
 two-weight lattices are symmetric measures in the sense of Mattila \cite[p.~283]{Mat95}. (3) and (4) are new as far as we can tell, but elementary;
 after (1) they are statements about equilibria of a weighted periodic Riesz gas. The mechanism of (5) is that of \cite[Proposition~10.2]{JN19}, and
-(6) is a variant of \cite[Remark~10.3]{JN19}, where the arcsine measure plays this role. (7) is new but routine. In (8), the identity behind the example is the classical fact that $x_+^\sigma$ is $\sigma$-harmonic on the half-line (Bucur--Valdinoci; Abatangelo--Valdinoci); its reading as a reflectionless measure, and (9), (10), are new as far as we can tell. Numerical evidence only: periodic
+(6) is a variant of \cite[Remark~10.3]{JN19}, where the arcsine measure plays this role. (7) is new but routine. In (8), the identity behind the example is the classical fact that $x_+^\sigma$ is $\sigma$-harmonic on the half-line (Bucur--Valdinoci; Abatangelo--Valdinoci); its reading as a reflectionless measure, and (9), (10), are new as far as we can tell. (11)--(14) are new as far as we can tell: by rotation invariance and exact self-similarity, (11) reduces to one equation in $\kappa$, whose solution is unique because the scaled sphere fields are strictly decreasing in $\kappa$; the sign at $\kappa_H$ comes from Kelvin inversion, and $\kappa^*>1$ from a Poisson summation formula with the Mellin transform of the sphere field. (13) and (14) follow from a Parseval identity on $\R/(\log\lambda)\Z$ and the positivity of the real part of the Mellin symbol of $k$ in a strip. Numerical evidence only: periodic
 configurations of slabs alternating with hyperplanes whose field vanishes on the support to within $10^{-6}$; if exact, they would be reflectionless.
 
 \noindent\emph{Still open:} the full description, even for product measures; whether every reflectionless measure with full support is a multiple
 of $m_d$ (known when the field is constant almost everywhere, (10)); which half-line measures are reflectionless when their growth lies between $R^\beta$ and $R^{1+\beta/2}$; whether every bounded gap of $\operatorname{supp}\nu$
 has an atom of $\nu$ at an endpoint; whether mixed configurations of slabs and hyperplanes, or other mixtures of absolutely continuous and singular
-parts, are reflectionless; and measures that are not product measures, which we have not studied.
+parts, are reflectionless; whether every reflectionless half-line measure of growth $o(R^{1+\beta/2})$ is a single atom beyond the self-similar class of (14); and the structure of non-product reflectionless measures beyond the concentric spheres of (11).
 \end{quote}
 
 {\raggedright
-Audit record: \texttt{targets/reflectionless-products/AUDIT.md} (first and second pass).\\
+Audit record: \texttt{targets/reflectionless-products/AUDIT.md} (first, second and third pass).\\
 Paper: Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of codimension smaller than one: product measures}
-(\texttt{paper/reflectionless-products/main.pdf}, version~2, 30~pp.; paper final, passed two independent paper audits, both for version~1 and for version~2; version~2 contains the second pass, items (8)--(10)).\par}
+(\texttt{paper/reflectionless-products/main.pdf}, version~2, 30~pp.; paper final, passed two independent paper audits, both for version~1 and for version~2; version~2 contains the second pass, items (8)--(10); version~3 with the third pass, items (11)--(14), is in preparation).\par}
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{JNRT20} B.~Jaye, F.~Nazarov, M.~C.~Reguera, X.~Tolsa, \emph{The Riesz transform of codimension smaller than one and the Wolff energy}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{266} (2020), no.~1293; arXiv:1602.02821.

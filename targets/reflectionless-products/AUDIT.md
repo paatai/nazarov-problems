@@ -69,3 +69,34 @@ tell); **B2** — an atom plus an explicit density is reflectionless (mixed meas
 **B7** — a field that is constant Lebesgue-a.e. forces ν = c·m_1. Apply the hostile's fixes (B3 summary; minor items). NEW AS FAR AS WE CAN TELL
 apart from the credited identity. **N060 stays PARTIAL (stronger):** the full description (e.g. growth between R^β and R^{1+β/2} on a half-line;
 non-product measures) remains open. Paper: version 2 of `paper/reflectionless-products/`.
+
+## Third pass (constructor C, finished 2026-12-09 10:21 PT; `constructor_C.md` version 2)
+Target: Problem `prob:nonproduct` and Conjecture `conj:growth` of the final paper (version 2). Claims: **C1** — for every λ > 1 there is exactly one
+κ* = κ*(λ) ∈ (κ_H, 1+β), κ_H = (s+2−2d)/2, such that μ_{λ,κ} = Σ_{j∈ℤ} λ^{jκ} σ_{λ^j} (surface measures of concentric spheres) is reflectionless for the
+s-Riesz transform; it is rotation invariant, invariant under no non-zero translation, hence not a rigid image of a product measure (Corollary C2);
+**C3** — λ ↦ κ*(λ) is continuous, κ* > 1, κ* → 1 (λ ↓ 1), κ* → 1+β (λ → ∞), so every growth exponent in (d, d+β) occurs; **C5** — the atomic
+self-similar half-line measures ν_{λ,κ} of Theorem L are never k-reflectionless for κ ∈ (β, 1+β/2]; **C6** — a self-similar half-line measure
+(ν(λE) = λ^κ ν(E), 0 < κ < 1+β, (H1) when κ ≥ β) that is k-reflectionless has κ ≥ 1+β/2, with equality only for c t_+^{β/2}dt.
+- Hostile audit C (bc-e596f815…, `audit_hostile_C.md`), finished 2026-12-09 10:53 PT: no fatal, no serious issue. Items 1 (sphere field, D(ρ) > 0),
+  2 (pointwise criterion ⟺ JNRT definition), 3 (C1, C2), 5 (C5) and 7 (conditional/numerical labels) VALID; 4 (C3) VALID WITH FIXES (m1: Lemma 4.1(b)
+  must state |φ^{(m)}(u)| ≤ Cu^{−s−m}, m = 0, 1, 2 — the proof gives it); 6 (C6) VALID WITH FIXES (m3: the summary must carry the (H1) qualifier:
+  cells with finitely many atoms, bounded density, or finite β-energy). m2: rename c_β (clash with the paper); m5: annotate the Mellin-quadrature offset
+  and the truncated Poisson sums in `code_C/`; m6: credit Kelvin inversion (Lemma 1.3) and the paper's Beta difference / σ-harmonicity of x_+^σ.
+  m4 (optional, proof sketch): for κ_D < κ ≤ κ_H the measure is not reflectionless (one-sphere test function and Lemma `lem:local`(a)), so for
+  κ_D < κ < 1+β, μ_{λ,κ} is reflectionless iff κ = κ*(λ). Independent numerics reproduce κ*, (4.1), strip positivity and C6. Novelty: provisionally new.
+- Blind reconstruction C, level 1 (bc-78cfaa5d…, `blind_reconstruction_C.md`), finished 2026-12-09 11:39 PT, from `blind_statements_C.md`: R1–R4 all
+  **proved**, no extra hypothesis. R1: for κ ∈ (κ_H, 1+β), reflectionless ⟺ Σ_λ(κ) = 0 (sum of scaled sphere fields at radius 1), Σ_λ strictly
+  decreasing, so the root is unique; Poisson summation gives Σ_λ(1) > 0, so κ* ∈ (1, 1+β); not a rigid image of a product. R2: both limits and every
+  exponent a ∈ (d, d+β). R4: an energy identity on Fourier modes and Re M > 0 on (β, 1+β/2] give κ ≥ 1+β/2; at equality all non-zero modes vanish,
+  forcing c t_+^{β/2}dt. R3: a corollary of R4. Numerics agree (identities to 10⁻¹⁴ or better); no proof step depends on them.
+
+## Coordinator's verdict, third pass (2026-12-09 11:40 PT)
+**VERIFIED (hostile audit + blind reconstruction, level 1):** **C1/C2** — for every λ > 1 there is exactly one κ*(λ) ∈ (κ_H, 1+β) for which the
+concentric-sphere measure Σ_j λ^{jκ*} σ_{λ^j} is reflectionless; it is rotation invariant and not a rigid image of a product measure, so
+**Problem `prob:nonproduct` has a negative answer: non-product reflectionless measures exist**; **C3** — κ* is continuous with range (1, 1+β), so
+every growth exponent in (d, d+β) is that of a rotation-invariant reflectionless measure; **C5** — the exponents of Theorem L lie in (1+β/2, 1+β)
+(this makes Remark `rem:L`(b) rigorous); **C6** — Conjecture `conj:growth` holds for self-similar half-line measures with (H1): κ ≥ 1+β/2, with
+equality only for c t_+^{β/2}dt. Apply the hostile's fixes m1, m3 (statement), m2, m5 (presentation), m6 (credit). The hostile's m4 (non-reflectionless
+for κ_D < κ ≤ κ_H) may be included as a remark with its proof written out (hostile sketch, not blind-checked). NEW AS FAR AS WE CAN TELL (the sphere
+identity rests on Kelvin inversion; credited). **N060 stays PARTIAL (stronger):** the full description, Conjecture `conj:growth` beyond self-similar
+measures and the full-support question remain open. Paper: version 3 of `paper/reflectionless-products/`.

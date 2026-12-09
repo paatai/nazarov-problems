@@ -1,0 +1,42 @@
+beta=0.2
+  (1) z=(0.0666667 + 0.7j): |M - integral| = 0.00705
+  (1) z=(0.2 + 2.3j): |M - integral| = 5.66e-8
+  (1) z=(0.4 + 1.1j): |M - integral| = 1.26e-14
+  (1) z=(1.1 + 0.5j): |M - integral| = 0.000136
+  (1) z=(1.15 + 3.0j): |M - integral| = 0.00142
+  (2) w=0.01: |Re M(1+b/2+iw) - closed form| = 2.86e-30,  Re M = 0.019597267
+  (2) w=0.3: |Re M(1+b/2+iw) - closed form| = 0.0,  Re M = 1.632227
+  (2) w=1.0: |Re M(1+b/2+iw) - closed form| = 2.96e-31,  Re M = 0.99230487
+  (2) w=4.0: |Re M(1+b/2+iw) - closed form| = 1.73e-31,  Re M = 0.13916745
+  (2) w=15.0: |Re M(1+b/2+iw) - closed form| = 5.24e-32,  Re M = 0.013485382
+  (4) |M - series(20000 terms)| = 2.48e-9 (tail ~ N^(b-1))
+  (3) min Re M(kappa+iw) over grid kappa in (b,1+b/2], w in [0,400] (excl. kappa=1+b/2,w=0): 4.22041e-6 at kappa=0.215, w=400.0
+      M(1+b/2+0.05) = -2.1086404 (negative expected)
+beta=0.5
+  (1) z=(0.166667 + 0.7j): |M - integral| = 2.4e-6
+  (1) z=(0.35 + 2.3j): |M - integral| = 3.38e-6
+  (1) z=(0.7 + 1.1j): |M - integral| = 4.38e-25
+  (1) z=(1.25 + 0.5j): |M - integral| = 2.01e-9
+  (1) z=(1.45 + 3.0j): |M - integral| = 0.00361
+  (2) w=0.01: |Re M(1+b/2+iw) - closed form| = 5.35e-32,  Re M = 0.0029237988
+  (2) w=0.3: |Re M(1+b/2+iw) - closed form| = 0.0,  Re M = 0.96733011
+  (2) w=1.0: |Re M(1+b/2+iw) - closed form| = 1.97e-31,  Re M = 0.81596652
+  (2) w=4.0: |Re M(1+b/2+iw) - closed form| = 9.86e-32,  Re M = 0.15149296
+  (2) w=15.0: |Re M(1+b/2+iw) - closed form| = 7.4e-32,  Re M = 0.021521317
+  (4) |M - series(20000 terms)| = 1.81e-7 (tail ~ N^(b-1))
+  (3) min Re M(kappa+iw) over grid kappa in (b,1+b/2], w in [0,400] (excl. kappa=1+b/2,w=0): 1.14408e-5 at kappa=1.25, w=0.000625
+      M(1+b/2+0.05) = -0.64282876 (negative expected)
+beta=0.8
+  (1) z=(0.266667 + 0.7j): |M - integral| = 8.86e-8
+  (1) z=(0.5 + 2.3j): |M - integral| = 8.93e-8
+  (1) z=(1.0 + 1.1j): |M - integral| = 1.08e-28
+  (1) z=(1.4 + 0.5j): |M - integral| = 1.81e-14
+  (1) z=(1.75 + 3.0j): |M - integral| = 0.00574
+  (2) w=0.01: |Re M(1+b/2+iw) - closed form| = 9.41e-31,  Re M = 0.00077491284
+  (2) w=0.3: |Re M(1+b/2+iw) - closed form| = 8.87e-31,  Re M = 0.37675926
+  (2) w=1.0: |Re M(1+b/2+iw) - closed form| = 1.48e-31,  Re M = 0.41998058
+  (2) w=4.0: |Re M(1+b/2+iw) - closed form| = 2.47e-31,  Re M = 0.10520082
+  (2) w=15.0: |Re M(1+b/2+iw) - closed form| = 3.82e-31,  Re M = 0.021975891
+  (4) |M - series(20000 terms)| = 7.96e-6 (tail ~ N^(b-1))
+  (3) min Re M(kappa+iw) over grid kappa in (b,1+b/2], w in [0,400] (excl. kappa=1+b/2,w=0): 3.02954e-6 at kappa=1.4, w=0.000625
+      M(1+b/2+0.05) = -0.49014577 (negative expected)

@@ -1229,6 +1229,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   m = 0, 1, 2 — the proof gives it); 6 VALID WITH FIXES (m3: the C6 summary must carry the (H1) qualifier); m2 rename c_β; m5 annotate two code outputs
   (Mellin offset; truncated Poisson sums); m4 closes Remark 7.4 — for κ_D < κ < 1+β, μ_{λ,κ} is reflectionless iff κ = κ*(λ) (one-sphere test function);
   novelty provisional (no prior concentric-sphere / non-product example found). Awaiting blind C before the verdict.
+  Blind C done (11:43 PT): R1–R4 all proved at level 1, no extra hypotheses (R1 via strict monotonicity of Σ_λ and Poisson summation Σ_λ(1) > 0;
+  R4 energy identity on Fourier modes + Re M > 0 on (β, 1+β/2]; R3 corollary). **VERIFIED → N060 third pass** (AUDIT.md verdict; non-product
+  reflectionless measures exist; growth exponents (d, d+β); Theorem L exponents in (1+β/2, 1+β); conj:growth for self-similar half-line measures);
+  N060 stays PARTIAL (stronger); problems.yaml, sheet items (11)–(14), NOTE, README updated; paper v3 writer launched.
   N116 constructor E done (10:45 PT): exact counterexample NOT proved; reductions (fold constraint = hyperplane; one drift equation), conditional route
   via Ekeland–Séré + uniform tame right inverse, high-band non-invariance at a fixed body (modulo an uncertified monotonicity); recorded unaudited in
   AUDIT.md; no audit commissioned; N116 status unchanged.
