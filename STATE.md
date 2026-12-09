@@ -1086,6 +1086,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper v2 drafted (06:44 PT; 24 pp.; md5 2afd78f1… / 09753a61…; clean build; flagged: K2 Jacobian bound already correct (restated),
   title unchanged, Klartag p. 65 via Tsuji's citation, K′ approximation steps listed not written, V certified for its exact data and
   bounded-variation times, a few elementary details new in the paper); source, STATUS, code committed, main.pdf held back; paper audits v2 launched.
+  Paper v2 audits: 1 PASS WITH FIXES (6: Tsuji guiding function; 'only information' + Lemma core; κ = 0 and admissible times for the
+  obstruction; κ = 0 for whole-segment insufficiency; reflected half-lines; Remark 8.8); 2 PASS WITH FIXES (4: 'only information'; Problem
+  highdim known cases; introduce A in needlesK; abstract obstruction). Revision 1 merged (07:19 PT; md5 001e140d… / 34cd005d…; 24 pp.);
+  confirmations launched.
 
 ## Twenty-fourth wave (launched 2026-12-09 05:33 PT; ~3 h time box, ≤ 2 cores at nice 10; all STILL OPEN)
 - bonnesen-klee-uniqueness (N109, do M_K and P_K determine K up to congruence, d odd): note-writer + constructor A (bc-09594bdf…). Mechanism:

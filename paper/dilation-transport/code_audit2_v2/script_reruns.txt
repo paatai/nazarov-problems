@@ -1,0 +1,7 @@
+Reruns of the paper's scripts (python3 code/<name>.py > /tmp/audit2v2_<name>.out), compared with code/<name>_output.txt
+python 3.12.3 sympy 1.14.0 mpmath 1.3.0 numpy 2.5.5 scipy 1.18.1
+h1_identities: identical
+h2_vt_recheck: identical
+h3_k2_criteria: identical
+h6_hierarchy_example: identical
+p7_check: identical

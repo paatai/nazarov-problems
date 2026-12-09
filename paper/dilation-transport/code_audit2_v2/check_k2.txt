@@ -1,0 +1,33 @@
+linear 0.3+1.2x: s=0.431407, min D h' = +0.00e+00, min criterion (lam=1) = +0.3697, min rho'(0) factor = +0.3052
+    (A) max increment of the height along lam on 99 vertical lines: -3.070e-03 (must be < 0)
+    (B) vertical fibres where rho fails to be nondecreasing (direct numerical Jacobian): 0 of 199
+    (C) delta=0.25: mu(R_delta) area formula = 0.180792, 1-mu(T_delta C) = 0.180792, ratio mu(R_delta)/chi(1-s) = 0.9538
+    (C) delta=0.5: mu(R_delta) area formula = 0.333686, 1-mu(T_delta C) = 0.333686, ratio mu(R_delta)/chi(1-s) = 0.9723
+    (C) delta=0.8: mu(R_delta) area formula = 0.484821, 1-mu(T_delta C) = 0.484821, ratio mu(R_delta)/chi(1-s) = 0.9902
+    (D) samples of T_delta(C) below Gamma: 0/20000; samples of R_delta on/above Gamma: 0/20000
+V 0.3+2|x-1/2|: s=0.468286, min D h' = -0.00e+00, min criterion (lam=1) = +0.3170, min rho'(0) factor = +0.2646
+    (A) max increment of the height along lam on 99 vertical lines: -3.000e-03 (must be < 0)
+    (B) vertical fibres where rho fails to be nondecreasing (direct numerical Jacobian): 0 of 199
+    (C) delta=0.25: mu(R_delta) area formula = 0.166479, 1-mu(T_delta C) = 0.166479, ratio mu(R_delta)/chi(1-s) = 0.9636
+    (C) delta=0.5: mu(R_delta) area formula = 0.308737, 1-mu(T_delta C) = 0.308737, ratio mu(R_delta)/chi(1-s) = 0.9780
+    (C) delta=0.8: mu(R_delta) area formula = 0.451413, 1-mu(T_delta C) = 0.451413, ratio mu(R_delta)/chi(1-s) = 0.9922
+    (D) samples of T_delta(C) below Gamma: 0/20000; samples of R_delta on/above Gamma: 0/20000
+cap 1.4-4(x-1/2)^2: s=0.360685, min D h' = +0.00e+00, min criterion (lam=1) = +0.6407, min rho'(0) factor = +0.5034
+    (A) max increment of the height along lam on 99 vertical lines: -4.217e-03 (must be < 0)
+    (B) vertical fibres where rho fails to be nondecreasing (direct numerical Jacobian): 0 of 199
+    (C) delta=0.25: mu(R_delta) area formula = 0.217721, 1-mu(T_delta C) = 0.217721, ratio mu(R_delta)/chi(1-s) = 0.9675
+    (C) delta=0.5: mu(R_delta) area formula = 0.391625, 1-mu(T_delta C) = 0.391625, ratio mu(R_delta)/chi(1-s) = 0.9805
+    (C) delta=0.8: mu(R_delta) area formula = 0.553866, 1-mu(T_delta C) = 0.553866, ratio mu(R_delta)/chi(1-s) = 0.9931
+    (D) samples of T_delta(C) below Gamma: 0/20000; samples of R_delta on/above Gamma: 0/20000
+steep 0.1+2.5x: s=0.332226, min D h' = +0.00e+00, min criterion (lam=1) = -0.5074, min rho'(0) factor = +0.1824
+    (A) max increment of the height along lam on 99 vertical lines: -1.093e-03 (must be < 0)
+    (B) vertical fibres where rho fails to be nondecreasing (direct numerical Jacobian): 41 of 199
+    (C) delta=0.25: mu(R_delta) area formula = 0.209188, 1-mu(T_delta C) = 0.209188, ratio mu(R_delta)/chi(1-s) = 0.8687
+    (C) delta=0.5: mu(R_delta) area formula = 0.391214, 1-mu(T_delta C) = 0.391214, ratio mu(R_delta)/chi(1-s) = 0.9235
+    (C) delta=0.8: mu(R_delta) area formula = 0.570226, 1-mu(T_delta C) = 0.570226, ratio mu(R_delta)/chi(1-s) = 0.9733
+    (D) samples of T_delta(C) below Gamma: 0/20000; samples of R_delta on/above Gamma: 0/20000
+(E) max[CS lower bound - det] = -4.61e-13 (<=0); identity residual = 5.97e-13; Hoelder (gamma,1/2)->kappa max rel. defect = -2.15e-12 (<=0); (gamma,1)->kappa = -7.40e-12 (<=0)
+
+real	0m2.986s
+user	0m4.339s
+sys	0m0.020s

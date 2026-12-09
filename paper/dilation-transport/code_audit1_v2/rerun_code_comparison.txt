@@ -1,0 +1,6 @@
+Rerun of paper/dilation-transport/code/*.py (copies in /tmp/a1v2/code, run with python3 3.12.3; numpy/scipy/sympy/mpmath as installed) vs stored outputs
+h1_identities: IDENTICAL to stored output (md5 52f78c1398d6ab406f0e7a799ad50702)
+h2_vt_recheck: IDENTICAL to stored output (md5 db3bd18f5919b61bcfc30f4ab74b09e5)
+h3_k2_criteria: IDENTICAL to stored output (md5 25873cfe074dfa56bfa348a6769a8f72)
+h6_hierarchy_example: IDENTICAL to stored output (md5 1cfd7a22630734acbef21a4a9bd6d4f9)
+p7_check: IDENTICAL to stored output (md5 d2e4dc7728a5e6b1c1455cfdaaf879b1)

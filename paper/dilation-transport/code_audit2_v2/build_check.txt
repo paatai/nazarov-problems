@@ -1,0 +1,32 @@
+Clean build of paper/dilation-transport/main.tex (version 2) in /tmp/audit2v2_build
+main.tex md5: 2afd78f156a6338c4bcdf017c850c1ee
+committed main.pdf md5: 09753a612bef7b34b4221a966e6ba77f
+pdflatex pass 1: hare/texmf/fonts/type1/public/cm-super/sfti1000.pfb> Output written on main.pdf (24 pages, 498483 bytes). Transcript written on main.log. 
+pdflatex pass 2: .pfb> Output written on main.pdf (24 pages, 517842 bytes). Transcript written on main.log. 
+pdflatex pass 3: .pfb> Output written on main.pdf (24 pages, 517842 bytes). Transcript written on main.log. 
+log grep (Warning|undefined|Overfull|Underfull|multiply|duplicate|Error): 0 matches
+pdfinfo:
+Title:           A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans
+Author:          Curated by Paata Ivanisvili
+Creator:         
+Producer:        
+Pages:           24
+pdftotext -layout of built PDF vs committed main.pdf: identical
+fonts not embedded: 0
+rendered author/acknowledgment lines:
+Curated by Paata Ivanisvili
+2                                          Curated by Paata Ivanisvili
+4                                           Curated by Paata Ivanisvili
+6                                            Curated by Paata Ivanisvili
+8                                            Curated by Paata Ivanisvili
+10                                                Curated by Paata Ivanisvili
+12                                           Curated by Paata Ivanisvili
+14                                             Curated by Paata Ivanisvili
+16                                           Curated by Paata Ivanisvili
+18                                           Curated by Paata Ivanisvili
+20                                             Curated by Paata Ivanisvili
+22                                            Curated by Paata Ivanisvili
+24                                                Curated by Paata Ivanisvili
+Acknowledgments. This work was done with Grok Bot and Cursor agents.
+company-name grep in main.tex (an AI lab|an unrefereed 2026 preprint|an AI lab|a web search engine|an industrial research lab|an AI tool|GPT|an AI tool|Copilot|Mathematica|Wolfram|Maple|Matlab): 0 matches
+Grok/Cursor occurrences in main.tex: 892:This work was done with Grok Bot and Cursor agents.

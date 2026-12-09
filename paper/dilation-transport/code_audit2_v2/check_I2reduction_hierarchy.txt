@@ -1,0 +1,9 @@
+(1) Lemma I2reduction: 2877 agreements, 0 counterexamples to 'endpoint => (I_T)', 0 cases where the finite grid of x missed a violation (endpoints are in the grid, so 0 expected)
+(2) exponential on (0,10), C=(0,2]u[3,10): s=0.914447901072, centre z=2.91064323, chi(1-s)=0.043732306793
+    N=400: LP sup under (i) / chi = 0.978134   LP sup under (ii) / chi = 0.979322
+    N=1600: LP sup under (i) / chi = 0.978134   LP sup under (ii) / chi = 0.979322
+    closed forms: delta mu((2,3))/chi = 0.978133847;  [delta mu((2,z)) + mu((z, z+delta(3-z)))]/chi = 0.979322279
+(3) a=0.01, b=0.5, delta=0.5: z=0.019608 (formula a/(1-b+a)=0.019608), a<z<b: True; |B cap (a,y')|=0.240196 > delta(y'-a)=0.124902: True  => a not in the closed core
+(3) a=0.001, b=0.3, delta=0.2: z=0.001427 (formula a/(1-b+a)=0.001427), a<z<b: True; |B cap (a,y')|=0.059715 > delta(y'-a)=0.012028: True  => a not in the closed core
+(3) a=0.05, b=0.9, delta=0.7: z=0.333333 (formula a/(1-b+a)=0.333333), a<z<b: True; |B cap (a,y')|=0.396667 > delta(y'-a)=0.476000: False  (condition (1-delta)(b-z)>z-a fails here; (ii) still holds)
+(4) Lemma psi: omega strictly increasing on a grid for kappa<1: True; kappa=1 values [0.30000000000000027, 0.30000000000000027, 0.3] (constant = delta)

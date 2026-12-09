@@ -1,0 +1,29 @@
+== random stress test (in-gap relaxation of (I_T)), cells per piece M = 300
+kappa= 1.00: max LP/(1-phi(s)) = 1.000000; max (LP_P - piece bound) = 1.19e-15; max (piece bound - share bound) = 1.11e-16; cases seen = [1, 2, 3]
+kappa= 0.75: max LP/(1-phi(s)) = 0.997546; max (LP_P - piece bound) = -7.37e-18; max (piece bound - share bound) = 4.86e-17; cases seen = [1, 2, 3]
+kappa= 0.50: max LP/(1-phi(s)) = 0.995165; max (LP_P - piece bound) = -1.33e-10; max (piece bound - share bound) = 2.78e-17; cases seen = [1, 2, 3]
+kappa= 0.20: max LP/(1-phi(s)) = 0.999997; max (LP_P - piece bound) = -1.78e-16; max (piece bound - share bound) = 8.81e-17; cases seen = [1, 2, 3]
+kappa= 0.00: max LP/(1-phi(s)) = 0.994252; max (LP_P - piece bound) = -8.33e-08; max (piece bound - share bound) = 1.39e-17; cases seen = [1, 2, 3]
+kappa=-0.30: max LP/(1-phi(s)) = 0.997369; max (LP_P - piece bound) = -1.27e-09; max (piece bound - share bound) = 5.55e-17; cases seen = [1, 2, 3]
+kappa=-1.00: max LP/(1-phi(s)) = 0.996481; max (LP_P - piece bound) = -2.36e-07; max (piece bound - share bound) = 3.82e-17; cases seen = [1, 2, 3]
+kappa=-4.00: max LP/(1-phi(s)) = 0.980121; max (LP_P - piece bound) = -4.02e-06; max (piece bound - share bound) = 5.55e-17; cases seen = [1, 2, 3]
+trials: 217; max over all trials of LP - (1-phi(s)) = 1.110e-15
+
+== equality examples of Prop. 8.6 (two-sided model), B = (-dL,0) u (0,dL)
+kappa=0.5, delta=0.3, L=0.6, one gap: s=0.490000, 1-phi(s)=0.17190000, mu(B)=0.17190000, LP=0.17190000, LP/(1-phi)=1.000000, cases=[3]
+kappa=0.5, delta=0.3, L=0.6, two gaps: s=0.490000, 1-phi(s)=0.17190000, mu(B)=0.17190000, LP=0.17190000, LP/(1-phi)=1.000000, cases=[2, 3]
+kappa=0.5, delta=0.7, L=1.2, one gap: s=0.160000, 1-phi(s)=0.66360000, mu(B)=0.66360000, LP=0.66360000, LP/(1-phi)=1.000000, cases=[3]
+kappa=0.5, delta=0.7, L=1.2, two gaps: s=0.160000, 1-phi(s)=0.66360000, mu(B)=0.66360000, LP=0.66360000, LP/(1-phi)=1.000000, cases=[2, 3]
+kappa=0.0, delta=0.3, L=0.6, one gap: s=0.548812, 1-phi(s)=0.16472979, mu(B)=0.16472979, LP=0.16472979, LP/(1-phi)=1.000000, cases=[3]
+kappa=0.0, delta=0.3, L=0.6, two gaps: s=0.548812, 1-phi(s)=0.16472979, mu(B)=0.16472979, LP=0.16472979, LP/(1-phi)=1.000000, cases=[2, 3]
+kappa=0.0, delta=0.7, L=1.2, one gap: s=0.301194, 1-phi(s)=0.56828948, mu(B)=0.56828948, LP=0.56828948, LP/(1-phi)=1.000000, cases=[3]
+kappa=0.0, delta=0.7, L=1.2, two gaps: s=0.301194, 1-phi(s)=0.56828948, mu(B)=0.56828948, LP=0.56828948, LP/(1-phi)=1.000000, cases=[2, 3]
+kappa=0.25, delta=0.3, L=0.6, one gap: s=0.522006, 1-phi(s)=0.16821040, mu(B)=0.16821040, LP=0.16821040, LP/(1-phi)=1.000000, cases=[3]
+kappa=0.25, delta=0.3, L=0.6, two gaps: s=0.522006, 1-phi(s)=0.16821040, mu(B)=0.16821040, LP=0.16821040, LP/(1-phi)=1.000000, cases=[3, 1]
+kappa=0.25, delta=0.7, L=1.2, one gap: s=0.240100, 1-phi(s)=0.61049919, mu(B)=0.61049919, LP=0.61049919, LP/(1-phi)=1.000000, cases=[3]
+kappa=0.25, delta=0.7, L=1.2, two gaps: s=0.240100, 1-phi(s)=0.61049919, mu(B)=0.61049919, LP=0.61049919, LP/(1-phi)=1.000000, cases=[3, 1]
+
+== Remark 8.8: exponential on (0,10), delta = 1/2, C = (0,2] u [3,10)
+z = 2.9106432338 (paper: 2.91064...)
+(ii): closed form / chi(1-s) = 0.979322279; LP / chi(1-s) = 0.979322279 (paper 0.979322...)
+(i):  closed form / chi(1-s) = 0.978133847; LP / chi(1-s) = 0.978133847 (paper 0.978134...)

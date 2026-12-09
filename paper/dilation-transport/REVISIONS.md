@@ -190,3 +190,14 @@ No other change adds a claim; A1 R5's prefix, A1 O4 and A2 O4 make statements we
 | `code/p7_check_output.txt` | d2e4dc7728a5e6b1c1455cfdaaf879b1 | d2e4dc7728a5e6b1c1455cfdaaf879b1 (unchanged; rerun byte-identical) |
 
 Pages: 15 → 15.
+
+## Version 2, revision 1 (2026-12-09 07:19 PT, coordinator)
+Merged the required fixes of `AUDIT_paper_1_v2.md` (R1–R6) and `AUDIT_paper_2_v2.md` (R1–R4), with their exact texts:
+- Remark 8.12 (needlesK): audit 1 R1 (Tsuji's guiding function fixes the dilated set K∖A, not the core; Klartag via Tsuji's Remark 4.2); audit 2 R3 (introduce A ⊃ C Borel).
+- 'Only information about A': abstract — audit 1 R2(a); §1.6 and the proof of Corollary R′ — audit 2 R1b, R1a (= audit 1 R2(b), (c), in audit 2's wording, naming Lemma core).
+- Variable-time obstruction: abstract — audit 1 R3(a) (= audit 2 R4, with κ = 0 and locally bounded variation); §1.6 — audit 1 R3(b); Remark 8.5(c) — audit 1 R3(c).
+- Whole-segment insufficiency only for κ = 0: audit 1 R4(a)–(c).
+- Abstract: audit 1 R5 (half-line restriction or its reflection). §1.7: audit 1 R6 (Remark 8.8 among the illustrations).
+- Problem highdim: audit 2 R2 (positive results under (I2) at every point for products, and under (H_T) at boundary points for K2's class).
+No other change. Clean build, 24 pp.
+

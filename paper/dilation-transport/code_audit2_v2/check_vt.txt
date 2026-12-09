@@ -1,0 +1,21 @@
+(1) closed core on the components of K minus closure(B):
+    (0.000000,0.171021): feasible from 0.000086 up to 0.065384951490
+    (0.205397,0.532160): empty on a grid of 1999 exact points
+    (0.593639,0.711487): empty on a grid of 1999 exact points
+    (0.749429,0.825957): empty on a grid of 1999 exact points
+    (0.875086,1.000000): empty on a grid of 1999 exact points
+    claimed x0 = r1 - (r1-l1)/delta = 0.065384951490; exact checks: x0 in core: True, x0+1e-15 not in core: True
+    threshold from r_1: x <= 0.065384951
+    threshold from r_2: x <= 0.203223751
+    threshold from r_3: x <= 0.204474800
+    threshold from r_4: x <= 0.130030781
+    float brute force: violations of the delta-property at 200 points of (0,x0) against 3009 other endpoints: 0
+(2) lambda=4.60706698503560477  s=0.2627167240394754  s^delta=0.7202334545730316  mu(A)=0.9005913218578341
+    x^(j): ['0.064787305', '0.064167323', '0.06250713', '0.04298723']
+    tau^(j): ['0.0', '0.0606301', '0.112642', '0.215354', '0.381432']
+    masses: ['0.0078435', '0.0081595', '0.021965', '0.27126', '0.69078']
+    bound = 0.652537808000247968743685   phi(s) - bound = 0.06769564657
+(3) greedy time function admissible (images of the pieces lie in A, Z nondecreasing): True
+(4) certified: bound in [0.65253780800024796874, 0.65253780800024796874], width 9.35e-42
+               phi(s) in [0.72023345457303164962, 0.72023345457303164962]
+               bound.b <= 0.6525379: True;  bound < phi(s): True

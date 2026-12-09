@@ -1,0 +1,40 @@
+Theorem R: random configurations (sup of mu(B) under (I_T), by exact greedy LP per piece)
+  uniform    (kappa=+1.000): max sup mu(B)/chi(1-s) = 1.000000
+  beta(2,3)  (kappa=+0.167): max sup mu(B)/chi(1-s) = 0.979659
+  beta(.5,2) (kappa=+0.286): max sup mu(B)/chi(1-s) = 0.996093
+  parab      (kappa=+0.500): max sup mu(B)/chi(1-s) = 0.989622
+  gauss      (kappa=+0.000): max sup mu(B)/chi(1-s) = 0.998407
+  exp        (kappa=+0.000): max sup mu(B)/chi(1-s) = 0.999601
+  cauchyish  (kappa=-1.000): max sup mu(B)/chi(1-s) = 0.995608
+  heavy      (kappa=-0.500): max sup mu(B)/chi(1-s) = 0.999470
+  configurations: 498; max ratio = 1.000000 (must be <= 1 up to O(1/N)); max [LP(P) - mu(H)chi(mu(P)/mu(H))] = 4.05e-14 (<= 0); max [mu(P)-(1-s)mu(H)] = 1.67e-16 (<= 0)
+
+Proposition equality: one and two gaps, sup mu(B) under (I_T) vs chi(1-s)
+  kappa=-1.0 L=0.3 delta=0.25 one gap : s=0.769231  sup mu(B)=0.069767  mu(B_example)=0.069767  chi(1-s)=0.069767  pieces=2
+  kappa=-1.0 L=0.3 delta=0.25 two gaps: s=0.769231  sup mu(B)=0.069767  mu(B_example)=0.069767  chi(1-s)=0.069767  pieces=3
+  kappa=-1.0 L=0.3 delta=0.6 one gap : s=0.769231  sup mu(B)=0.152542  mu(B_example)=0.152542  chi(1-s)=0.152542  pieces=2
+  kappa=-1.0 L=0.3 delta=0.6 two gaps: s=0.769231  sup mu(B)=0.152542  mu(B_example)=0.152542  chi(1-s)=0.152542  pieces=3
+  kappa=-1.0 L=1.0 delta=0.25 one gap : s=0.500000  sup mu(B)=0.200000  mu(B_example)=0.200000  chi(1-s)=0.200000  pieces=2
+  kappa=-1.0 L=1.0 delta=0.25 two gaps: s=0.500000  sup mu(B)=0.200000  mu(B_example)=0.200000  chi(1-s)=0.200000  pieces=3
+  kappa=-1.0 L=1.0 delta=0.6 one gap : s=0.500000  sup mu(B)=0.375000  mu(B_example)=0.375000  chi(1-s)=0.375000  pieces=2
+  kappa=-1.0 L=1.0 delta=0.6 two gaps: s=0.500000  sup mu(B)=0.375000  mu(B_example)=0.375000  chi(1-s)=0.375000  pieces=3
+  kappa=+0.0 L=0.3 delta=0.25 one gap : s=0.740818  sup mu(B)=0.072257  mu(B_example)=0.072257  chi(1-s)=0.072257  pieces=2
+  kappa=+0.0 L=0.3 delta=0.25 two gaps: s=0.740818  sup mu(B)=0.072257  mu(B_example)=0.072257  chi(1-s)=0.072257  pieces=3
+  kappa=+0.0 L=0.3 delta=0.6 one gap : s=0.740818  sup mu(B)=0.164730  mu(B_example)=0.164730  chi(1-s)=0.164730  pieces=2
+  kappa=+0.0 L=0.3 delta=0.6 two gaps: s=0.740818  sup mu(B)=0.164730  mu(B_example)=0.164730  chi(1-s)=0.164730  pieces=3
+  kappa=+0.0 L=1.0 delta=0.25 one gap : s=0.367879  sup mu(B)=0.221199  mu(B_example)=0.221199  chi(1-s)=0.221199  pieces=2
+  kappa=+0.0 L=1.0 delta=0.25 two gaps: s=0.367879  sup mu(B)=0.221199  mu(B_example)=0.221199  chi(1-s)=0.221199  pieces=2
+  kappa=+0.0 L=1.0 delta=0.6 one gap : s=0.367879  sup mu(B)=0.451188  mu(B_example)=0.451188  chi(1-s)=0.451188  pieces=2
+  kappa=+0.0 L=1.0 delta=0.6 two gaps: s=0.367879  sup mu(B)=0.451188  mu(B_example)=0.451188  chi(1-s)=0.451188  pieces=2
+  kappa=+0.5 L=0.3 delta=0.25 one gap : s=0.722500  sup mu(B)=0.073594  mu(B_example)=0.073594  chi(1-s)=0.073594  pieces=2
+  kappa=+0.5 L=0.3 delta=0.25 two gaps: s=0.722500  sup mu(B)=0.073594  mu(B_example)=0.073594  chi(1-s)=0.073594  pieces=2
+  kappa=+0.5 L=0.3 delta=0.6 one gap : s=0.722500  sup mu(B)=0.171900  mu(B_example)=0.171900  chi(1-s)=0.171900  pieces=2
+  kappa=+0.5 L=0.3 delta=0.6 two gaps: s=0.722500  sup mu(B)=0.171900  mu(B_example)=0.171900  chi(1-s)=0.171900  pieces=2
+  kappa=+0.5 L=1.0 delta=0.25 one gap : s=0.250000  sup mu(B)=0.234375  mu(B_example)=0.234375  chi(1-s)=0.234375  pieces=2
+  kappa=+0.5 L=1.0 delta=0.25 two gaps: s=0.250000  sup mu(B)=0.234375  mu(B_example)=0.234375  chi(1-s)=0.234375  pieces=2
+  kappa=+0.5 L=1.0 delta=0.6 one gap : s=0.250000  sup mu(B)=0.510000  mu(B_example)=0.510000  chi(1-s)=0.510000  pieces=2
+  kappa=+0.5 L=1.0 delta=0.6 two gaps: s=0.250000  sup mu(B)=0.510000  mu(B_example)=0.510000  chi(1-s)=0.510000  pieces=2
+
+real	0m9.405s
+user	0m10.475s
+sys	0m0.024s

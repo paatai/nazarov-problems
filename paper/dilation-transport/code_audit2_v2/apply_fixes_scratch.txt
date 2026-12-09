@@ -1,0 +1,16 @@
+main.tex md5: 2afd78f156a6338c4bcdf017c850c1ee
+R1a: occurrences of old text = 1
+R1b: occurrences of old text = 1
+R2: occurrences of old text = 1
+R3: occurrences of old text = 1
+R4: occurrences of old text = 1
+O1: occurrences of old text = 1
+O2: occurrences of old text = 1
+O3: occurrences of old text = 1
+O4: occurrences of old text = 1
+O5: occurrences of old text = 1
+wrote /tmp/audit2v2_fixed/main.tex
+wrote /tmp/audit2v2_fixed_all/main.tex
+main.tex md5 after (unchanged): 2afd78f156a6338c4bcdf017c850c1ee
+/tmp/audit2v2_fixed: pages=24 warnings=0
+/tmp/audit2v2_fixed_all: pages=24 warnings=0

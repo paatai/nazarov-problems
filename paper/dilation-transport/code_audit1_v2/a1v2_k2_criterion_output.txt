@@ -1,0 +1,17 @@
+|det DPhi| = -D*hp*lam + D*hp + Dp*h*lam + h
+rho'(lam) e^{(1-lam)h} = -D*h*hp*lam + D*h*hp - D*hp + Dp*h**2*lam + Dp*h + h**2
+V1 = -D*hp + Dp*h**2 + Dp*h + h**2   [paper: T1' h(1+h) - h - D h' with T1' = 1 + D']
+V0 = D*h*hp - D*hp + Dp*h + h**2
+V0 - V1 = -h*(-D*hp + Dp*h)
+identity V0 = T1' h^3 + (1-h) V1 (T1' = 1 + D'): OK
+hence, with D h' >= 0: h <= 1 gives V0 >= T1' h^3 > 0 if V1 >= 0, and h >= 1 gives
+V0 = h(h-1+T1') + D h'(h-1) > 0; so (b) <=> V1 >= 0, as stated in Remark 8.11(c).
+
+shape            s          min V1     min V0     min D h'   argmin V0
+0.3+1.2x        0.431407   0.369714   0.305165   0.00e+00  0.0000
+0.3+2|x-1/2|    0.468286   0.316971   0.264593  -0.00e+00  0.5000
+1.4-4(x-1/2)^2  0.360685   0.640738   0.503385   0.00e+00  0.0000
+0.1+2.5x        0.332226  -0.507444   0.182356   0.00e+00  0.0000
+
+search: h = c + a x (a>0, so D>=0, D h' >= 0), and h = c + a x^p
+configurations with D h' >= 0, min V1 >= 0 and min V0 < 0: 0
