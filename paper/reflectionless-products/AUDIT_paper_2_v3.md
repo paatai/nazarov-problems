@@ -284,3 +284,56 @@ These were read only after my own pass.
 - `rerun/`: copies of the seven new scripts in `code/`, with their outputs (`*_output.txt`, `stdout_*.txt`, `stderr_*.txt`), timings (`time_*.txt`) and `rerun_log.txt`.
 
 Both independent scripts are evidence only; no claim in this report rests on numerics alone.
+
+## Confirmation round (version 3, revision 1)
+
+- **Object.** Commit `2cfab2e8`. `main.tex` md5 `38e02480a8f836736aee69e4205e9193` and `main.pdf` md5 `ef982c08fb0c937740525d6f2c2234aa` (working tree), 42 pp.; both hashes verified.
+- **What changed.** `git diff b1c0ab58 2cfab2e8 -- main.tex` changes six lines: 53, 317, 320, 1112, 1628 and 1629. I checked each change word by word.
+
+### Verdict: **PASS**
+
+### 1. My required fixes R1–R4
+
+All four are applied verbatim: each new text occurs exactly once in `main.tex`, and each old text no longer occurs.
+
+- **R1** (line 1112): $\omega_{n-1}$ is defined for $n\ge1$, "so that $\omega_0=2$".
+- **R2** (abstract, line 53): "supported in a half-space, and whether".
+- **R3** (Scope, line 320): "that are not single atoms (Theorem~\ref{thm:K} … Theorem~\ref{thm:S} gives the lower bound $cR^{1+\beta/2}$ for self-similar measures, under \eqref{eq:H1} if the exponent of self-similarity is at least $\beta$, and". The spacing before "(Theorem" is correct.
+- **R4** (§11.3(m), line 1628): "grid of the closed strip $\beta\le\Re z\le1+\frac\beta2$".
+
+### 2. Audit 1's merged changes: no new error
+
+- **Abstract: "local integrability condition".** It replaces "mild energy condition". This is the paper's own name for (H1) (line 107: "We shall often use the local integrability condition (H1)"). It also resolves my optional S2.
+- **Abstract: the growth conjecture.** "as conjectured in" is replaced by "which settles, for these measures, the growth conjecture of the second version of this paper and the stronger bound asked there". I checked this against the final version 2 source (`cbdcf906`, the last version 2 commit that touches `main.tex`):
+  - it contains Conjecture `conj:growth`: if $\nu([0,R])=o(R^{1+\beta/2})$, then $\nu$ is a single atom;
+  - it contains "A stronger question is whether every such $\nu$ that is not a single atom satisfies $\nu([0,R])\ge cR^{1+\beta/2}$".
+
+  Theorem S proves both for the class stated in the abstract.
+- **$\omega_0$.** Audit 1's fix has the same text as R1.
+- **§1.6 (line 317).** The text now reads "the Poisson summation argument for $\Sigma_\lambda(1)>0$ (which we justify by Fejér's theorem)", credited to the blind reconstruction. This agrees with §1.8 and with `blind_reconstruction_C.md`. The earlier sentence of the same paragraph, which describes the paper's own proof by Fejér's theorem, is unchanged and consistent with it.
+- **§11.3(m), the range of $\Im z$.** The text now reads "$\Im z\in[-10^5,-10^{-6}]$, which also covers $\Im z\in[10^{-6},10^5]$ since $\mathcal B(\bar z)=\overline{\mathcal B(z)}$". This is correct:
+  - `code/check_halfline_symbol.py` evaluates `H_closed(b, mpc(k, -xi))` with $\xi\in[10^{-6},10^5]$ (lines 72 and 77);
+  - `H_closed` equals $\mathcal B$ by the reflection formula;
+  - $\mathcal B$ is real on the real axis, so the symmetry holds.
+- **§11.3(n).** The text now says the quantity is "computed from the same two Fourier modes rather than by quadrature". This is correct. `code/check_selfsimilar_energy.py` (lines 78–82) computes $Q=(\lambda^{\kappa-\beta}-1)\bigl(\varepsilon\mathcal B(\kappa)+\frac{a^2\varepsilon}2\Re\mathcal B(\kappa+2\pi\mathrm i/\varepsilon)\bigr)$ in closed form. For the two-mode density this equals $(\lambda^\alpha-1)\sum_na_n|\hat\varrho_0(n)|^2$.
+
+### 3. Scope statements
+
+The abstract, §1.5, §1.7 and the paragraph after Conjecture `conj:growth` (line 1562) now agree with Theorems N, P, Q and S:
+
+- "mild" no longer occurs;
+- "not self-similar" occurs only in the accurate list of open cases at line 1562;
+- the Scope paragraph claims only the lower bound $cR^{1+\beta/2}$, under (H1) if $\kappa\ge\beta$.
+
+Line 306 ("mentioned after Problem `prob:growth` in the second version") is accurate: in version 2 that remark follows Problem `prob:growth` and Conjecture `conj:growth`.
+
+### 4. Build and formalities
+
+- **Build.** I rebuilt in `/tmp/a2v3r1_build` from `git show 2cfab2e8:…/main.tex`, which has the same md5, with three `pdflatex` runs. The result is 42 pp., with no errors, no warnings, no overfull or underfull boxes, and no undefined or multiply-defined references. The text extracted with `pdftotext` is identical to that of the working-tree `main.pdf`.
+- **Author line.** "Curated by Paata Ivanisvili" appears in `\author` (line 46) and in `pdfauthor` (line 5). It renders on the title page and in the running heads, and `pdfinfo` reports the same Author.
+- **Acknowledgment.** "This work was done with Grok Bot and Cursor agents." appears exactly once (line 1633).
+- **Company names.** There are no others.
+
+### Remaining fixes
+
+None. The optional suggestions S1, S3 and S4 of the first round remain optional.

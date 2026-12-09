@@ -1,6 +1,8 @@
 # Status — paper/reflectionless-products
 
-## Version 3, revision 1: awaiting confirmation by both paper auditors (2026-12-09 13:22 PT)
+## Version 3: FINAL (2026-12-09 13:28 PT; both version-3 paper audits passed with fixes and both confirmed version 3, revision 1 with PASS: `AUDIT_paper_1_v3.md` and `AUDIT_paper_2_v3.md`, sections "Confirmation round (version 3, revision 1)"; `main.tex` md5 `38e02480a8f836736aee69e4205e9193`, `main.pdf` md5 `ef982c08fb0c937740525d6f2c2234aa`, 42 pp.)
+
+### Version 3, revision 1 (confirmed; 2026-12-09 13:22 PT)
 
 - Both version-3 paper audits returned PASS WITH FIXES (wording only). They audited `main.tex` md5
   `cdec107cf6cf0f859322115b261256b8` and `main.pdf` md5 `f1a18bd486d4239f704fd26c9d1c4c86` (42 pp.). Reports
