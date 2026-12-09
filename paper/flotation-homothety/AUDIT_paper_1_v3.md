@@ -432,3 +432,62 @@ took at most 3.2 s.
 - Disclosure: while testing Fix 2, I once compared text extracted from the two PDFs in `/tmp`, which the brief does not
   allow. Nothing in this report relies on that comparison; the evidence for Fix 2 is the `.aux` file, the log and the page
   count.
+
+## Confirmation round (version 3, revision 1)
+
+**Verdict: PASS.** My three required fixes are resolved, the two other changes are correct, nothing else changed, the
+build is clean (27 pages) and `code/chain_interval.py` reproduces its recorded output byte for byte.
+
+Checked: source commit 40ddfec3 (`main.tex` md5 abbcc99a2476c24970b0ffb612e66b9b, equal to the working tree) and the held
+`main.pdf` (md5 dda3b16f1dc5921607d0362f96b3a06b). Text diff only: `git diff c0b25525 40ddfec3 --
+paper/flotation-homothety/main.tex paper/flotation-homothety/code/` (2 files, 8 insertions, 7 deletions). New scratch
+script: `code_audit1_v3/confirm_r1.py`, with output in `confirm_r1_output.txt`.
+
+### My required fixes
+
+| Fix | Status |
+|---|---|
+| 1. §1.7, l.164 | Resolved. A script compared the new paragraph with the text of Fix 1 above: identical. |
+| 2. (SA), l.536–538 | Resolved. It is now `equation*` with `\label{eq:SA}\tag{SA}`. In the build, (SA) has its own anchor `AMS.1`, `eq:rules` keeps (5.2) and `equation.5.2`, equations (5.1)–(5.6) keep their numbers, and the duplicate-destination warning is gone. |
+| 3. Abstract, l.51 | Resolved, with the other auditor's extra word: "valid for every origin-symmetric convex body with a $C^3$ support function and positive radius of curvature,". The word "convex" is accurate (every body in the paper is a convex body), and the hypotheses now match the proof. |
+
+### The other changes
+
+- **R1, l.991: $C_4\le357.5727$ became $C_4\le357.5728$.** Correct. My own enclosure (`audit_normalise.py`, which takes
+  the Bell polynomials from the generating function and is independent of `chain_interval.py`) has upper endpoint
+  357.5727253 at η = 0.01 and s = 2.65; `confirm_r1.py` prints it to more digits. So 357.5728 is that endpoint rounded up
+  to 4 decimals, and the old 357.5727 was below it by 2.5·10⁻⁵. This corrects my first-round report (the summary, §5 and
+  the code table), which recorded C₄ ≤ 357.5727 as agreeing with the paper. Both scripts print the endpoint with `%.4f`,
+  which rounds to nearest. R1 is the right fix.
+- **Later uses of C₄.** Every numerical use quotes 357.6, which is at least 357.5728: §1.3 (l.135), the statement of
+  Lemma 5.13 (l.962), and the proofs of Theorem 1.5(b) (l.1005) and (c) (l.1013). No 357.5727 is left in `main.tex`.
+  Checked in interval arithmetic by `confirm_r1.py`:
+  - (b): 357.6·3.8·10⁻⁷ = 1.35888·10⁻⁴ < Γ = 1.37·10⁻⁴. Equivalently, γ₄ = Γ₄/C₄ ≥ 1.37·10⁻⁴/357.6 ≥ 3.8310·10⁻⁷
+    (3.8313·10⁻⁷ with 357.5728), and both are at least 3.8·10⁻⁷.
+  - (c): 357.6·1.95·10⁻⁷ = 6.9732·10⁻⁵ < Γ = 7.0·10⁻⁵, and Γ/C₄ ≥ 1.9574·10⁻⁷ ≥ 1.95·10⁻⁷.
+- **R4, `code/chain_interval.py`, `_mono`.** The ±10⁻³⁵ widening of the 60-digit endpoint values now happens inside
+  `mp.workdps(60)`. Before, it ran at the default 15-digit precision, where a change of 10⁻³⁵ is lost (checked:
+  0.7 − 10⁻³⁵ = 0.7 at 53 bits), and rounding to nearest at 53 bits could move an endpoint inward. Now the widening takes
+  effect, and `iv.mpf` rounds the endpoints outward. The change makes the enclosure rigorous, and the output is unchanged
+  (see below).
+- **Nothing else changed.** The diff touches only these four places in `main.tex` (l.51, l.164, l.536–538, l.991) and
+  only `_mono` under `code/`. No other code file, README or recorded output changed. The front matter (author line,
+  pdfauthor, acknowledgment) is untouched. The optional suggestions of my first round were not applied, which is fine.
+
+### Build and rerun
+
+- Fresh build of the committed `main.tex` alone in `/tmp`, with pdfTeX 1.40.25, `SOURCE_DATE_EPOCH=1796791200`,
+  `FORCE_SOURCE_DATE=1` and four passes; each pass exits 0. The log is clean: no warnings, no overfull or underfull boxes,
+  no undefined references and no rerun requests. **27 pages**, pdfauthor "Curated by Paata Ivanisvili". The PDF's md5 is
+  dda3b16f1dc5921607d0362f96b3a06b, identical to the held `main.pdf` (compared by md5 only).
+- `code/chain_interval.py` of 40ddfec3 (md5 81acd1ab082d882bab0817413c232be8, equal to the working tree) was rerun from a
+  `/tmp` copy after its recorded output was deleted. It exits 0 and prints "all checks passed", and its output is
+  byte-identical to the recorded `chain_interval_output.txt`.
+
+### Optional
+
+1. `code/chain_interval.py` l.233–235 prints the C₄ upper endpoint with `%.4f`, so the recorded output reads
+   "C_4 <= 357.5727", while the paper, citing this script, now says 357.5728. Printing
+   `math.ceil(C4v * 10**4) / 10**4` instead of `C4v` would make the two agree. The other upper bounds on that line could
+   be rounded up the same way. The script's assertion `C4v <= 357.6` is unaffected, and the 357.573 printed by
+   `constants_c4.py` is already a valid upper bound.
