@@ -757,3 +757,4 @@
 - 2026-12-08 18:29 PT — ad-regular-zbar-kernel (N053): first pass done (unaudited; not solved; reflectionless 60° line arrangements, self-similar criterion, four-corner set unbounded); constructor B launched (no-go for self-similar candidates).
 - 2026-12-08 18:30 PT — rademacher-exponent (N080): third pass launched (Problem DL: exponent exactly 3; attempts below 3).
 - 2026-12-08 18:32 PT — flotation-homothety (N123): constructor C proves local rigidity at C⁴ for D ∈ (7/18, ½) with explicit γ (unaudited); hostile audit and blind reconstruction launched.
+- 2026-12-08 19:00 PT — rademacher-exponent (N080): constructor C proves power 2 for product sets (new Turán lemma for distances to subspaces; unaudited); DL still open; hostile audit and blind reconstruction launched.

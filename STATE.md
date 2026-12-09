@@ -727,6 +727,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
   sector sign of K on openings ≤ π/3 at hull vertices + refined argument for fatter hulls) and a numerical search of π/3-twisted IFS.
 - rademacher-exponent (N080) third pass launched (18:30 PT; constructor C = resumed constructor B, bc-51bfe3e7…): Problem DL (remove the
   log log ⇒ (DI₃)), multi-scale spreading steps to go below 3, or a rigorous lower bound κ* > 2; else the precise missing lemma.
+  Done (18:59 PT; unaudited): DL NOT solved; κ* ∈ [2,3] unchanged. **Theorem C**: product sets Ω₁ × G (any event, any measurable G, random
+  constants) satisfy the inequality with power 2: ‖f‖² ≤ exp(C log(6/p) log(2A/g)) ∫_E|f−b|² (sharp within product sets: NNS's extremal family is
+  of product type); new Lemma C1 (Turán lemma for dist(x(θ),V)², exponent 2d+1, via Cauchy–Binet); unions of K product sets, sections depending
+  on s signs (exp(C(s+1) log(2/μ))), stability; so the paper's Cantor-type heuristic sets are not obstructions to the inequality; Lemma C6
+  (scale growth), Prop C7 (DL reduces to sets without product subsets of polynomial measure); amortization fails structurally. Hostile audit C
+  (bc-45c0c500…) and blind reconstruction C (bc-512e504b…; blind_statements_C.md) launched 19:00 PT.
 - flotation-homothety (N123) third pass: constructor C done (18:31 PT; unaudited; bc-f891caa3…): **Theorem C4 (m = 4)** — normalised: (N),
   ‖v‖_{C⁴} ≤ 1.37·10⁻⁴, K^D = λK, λ ≤ 0.4 ⇒ K = B; GL(2) form: D ∈ (½ − 1/9, ½), explicit γ₄ = 3.8·10⁻⁷ (paper v2: C⁹, D ∈ (23/50, ½), γ not
   explicit). New step: Proposition C′ (duality on the degenerate Fourier modes; d₂ ≤ 0.026λ² ⇒ v = 0, no d₁/λ³ condition) + Proposition A

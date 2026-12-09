@@ -1,0 +1,3 @@
+instances (set, partition, gamma, s): 17605
+max of Delta_s(E~) - RHS: 0.000e+00  (Lemma C6: <= 0)
+instances with Delta >= 0.9 RHS (near-equality): 14
