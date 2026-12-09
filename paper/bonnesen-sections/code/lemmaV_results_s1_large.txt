@@ -1,0 +1,4 @@
+built L=17: D=168, Nu(half)=1296, Nth=36, 71.1s
+RESULT L=17 s=1.0: min J = 8.913983e-01; relative oscillation of V at minimizer = 1.4349e+00; degree profile = 3:0.829, 5:0.088, 7:0.025, 9:0.037, 11:0.010, 13:0.004, 15:0.006, 17:0.001
+built L=19: D=207, Nu(half)=1600, Nth=40, 117.8s
+RESULT L=19 s=1.0: min J = 8.665685e-01; relative oscillation of V at minimizer = 1.4327e+00; degree profile = 3:0.824, 5:0.086, 7:0.026, 9:0.040, 11:0.011, 13:0.005, 15:0.006, 17:0.002, 19:0.001

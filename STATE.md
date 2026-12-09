@@ -1047,6 +1047,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   serious S1: Theorem 1 KNOWN in substance (Petty–Martini CK ⊆ ΠK reduces it to Nazarov's equal-constant case). Blind A (05:12 PT; level 1): R1–R6 all
   proved, no extra hypothesis. **VERIFIED → N110 PARTIAL (modest)** (05:14 PT; AUDIT.md; problems.yaml, sheet, NOTE updated; README rebuilt).
   Paper writer launched (paper/bonnesen-sections/).
+  Paper v1 drafted (06:01 PT; 15 pp.; md5 99a7062e… / 7f370bce…; clean build; flagged: new unaudited items not used in A–E (Cor. 5.4,
+  Lemma 5.8 radial C² bounds, Cor. 5.9, Remark 6.6(2), the writer's proofs of Props 9.1, 9.4); book theorem numbers unchecked; Petty's thesis,
+  Martini 1989, Blaschke 1916 not seen); source, STATUS, code committed, main.pdf held back; paper audits launched.
 - conditional-gauge-proof (N174, probabilistic proof of the FNV reverse Jensen bound for the conditional gauge): note-writer + constructor A
   (bc-adc73e34…). Mechanisms: model case ℝ^n / ball under Kato-type smallness via path decomposition + 3G + Khasminskii; then towards
   ‖T‖_{L²(ω)} < 1; careful novelty check against conditional gauge theory.
