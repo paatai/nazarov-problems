@@ -1,3 +1,4 @@
+STATUS (2026-12-09 04:17 PT): third round VERIFIED (hostile B2 + blind B2): ML-B (the paper's missing lemma) has a negative answer (Theorems 1, 2); (Q*₂) holds uniformly for unions of boundedly many convex sets (Theorem 3) and for rectilinear sets with an absolute constant (Theorem 4); novelty of Theorems 3, 4 = uniformity; §6.2/§0.1 corrected per S1 (ML-B for small-norm sets in R-dependent frames remains open and would suffice). N223 PARTIAL.
 # N223 / ATT-nazarov-lebesgue-constants-ball-lower-bound — Lebesgue constants of dilates of a set containing a ball
 
 Author: Curated by Paata Ivanisvili. Locked note (note-writer, first version 2026-12-07). Catalogue:

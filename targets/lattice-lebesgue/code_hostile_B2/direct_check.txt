@@ -1,0 +1,15 @@
+octagon N=64 (a,b)=(5,5) v=(28, 32): exact window GL16=0.1215 GL32=0.1215; periodized window (P=8N) GL32=0.1266
+octagon N=64 (a,b)=(5,5) v=(29, 31): exact window GL16=0.1215 GL32=0.1215; periodized window (P=8N) GL32=0.1266
+diamond N=64 (a,b)=(5,5) v=(31, 31): exact window GL16=0.3958 GL32=0.3953; periodized window (P=8N) GL32=0.4081
+diamond N=64 (a,b)=(5,5) v=(32, 32): exact window GL16=0.3958 GL32=0.3953; periodized window (P=8N) GL32=0.4081
+diamond N=64 (a,b)=(4,5) v=(61, 31): exact window GL16=0.1110 GL32=0.1111; periodized window (P=8N) GL32=0.1141
+diamond N=64 (a,b)=(4,5) v=(32, 55): exact window GL16=0.1082 GL32=0.1082; periodized window (P=8N) GL32=0.1115
+square N=64 (a,b)=(5,5) v=(27, 27): exact window GL16=0.0682 GL32=0.0682; periodized window (P=8N) GL32=0.0701
+diamond N=64 (a,b)=(3,4) v=(-28, 31): exact window GL16=0.1008 GL32=0.1008; periodized window (P=8N) GL32=0.1008
+diamond N=64 (a,b)=(3,5) v=(32, -7): exact window GL16=0.0297 GL32=0.0297; periodized window (P=8N) GL32=0.0306
+L=32, P=512, |k-v|=0: betahat=1.0000, aliasing term=0.0000
+L=32, P=512, |k-v|=16: betahat=0.9872, aliasing term=0.0032
+L=32, P=512, |k-v|=32: betahat=0.9496, aliasing term=0.0123
+L=32, P=512, |k-v|=64: betahat=0.8106, aliasing term=0.0429
+L=32, P=512, |k-v|=96: betahat=0.6150, aliasing term=0.0762
+L=32, P=512, |k-v|=128: betahat=0.4053, aliasing term=0.0946

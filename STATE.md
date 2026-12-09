@@ -987,6 +987,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
   halos too) — not a route to (Q*₂), which it does not refute; positive: (Q*₂) for unions of m convex sets (‖R‖ ≥ C_0² ln²N/(1728·9^m)), for
   rectilinear sets with ≤ m cuts per axis (absolute constant 0.00218), thin frames on one side. Remaining: fuzzy protrusions (prob:density).
   Hostile B2 (bc-308a4178…) and blind B2 (bc-baa0d94a…; blind_statements_B2.md) launched 03:24 PT.
+  Hostile B2 (04:10 PT): no fatal; Lemmas 1.1–1.3, B2-9 VALID; Theorems 1–4, B2-8 VALID WITH FIXES (10 minor); serious S1: §6.2/§0.1
+  conclusion ('no one-matched-witness statement can prove (Q*₂)') does not follow — ML-B for ‖R‖ ≲ ln²N in R-dependent frames remains open and
+  would suffice (replacement text); 5 §7 numerics inaccurate (unused); novelty of Thms 3, 4 = uniformity (fixed configurations: Travaglini/Podkorytov).
+  Blind B2 (04:16 PT; level 2): R1–R4 proved (better constants: c = 0.00243 in Thm 4; N₀ = (500m√C)^{4·3^{m+1}} in Thm 3); no claim false.
+  **VERIFIED → N223 PARTIAL (slightly stronger): ML-B negative (Thms 1, 2); (Q*₂) for unions of convex sets (Thm 3) and rectilinear sets
+  (Thm 4)** (AUDIT.md third round; problems.yaml, sheet item (v), NOTE updated; README rebuilt). Paper v3 writer launched (04:17 PT).
   N233 constructor B done (03:10 PT; unaudited): q:main open; proved for two new classes — B1/B2: every fixed E independent of A_n (w.h.p.,
   uniformly, polynomial rate; arc extremal when 1/(1−p) ∉ ℤ) and deterministic families of n^O(1) sets; B4/B4′: rank-K Bohr-type sets with
   k ≲ n^((1−p−ε)/K)/log n arcs (via Bourgain/Talagrand as in the paper), incl. the paper's open test family (rank-2 boxes). Gap: adaptive sets.

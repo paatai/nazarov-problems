@@ -1,0 +1,11 @@
+N=256 M=4096 c=127.5 |R|=130560 centres={'centre': (128, 128), 'edge(0,0)': (0, 0), 'edge_mid_UL': (0, 255), 'left_vertex': (-128, 128), 'bottom_vertex': (128, -128), 'near_edge_in': (3, 3), 'outside': (-134, 128)}
+a=3 b=3  P0=0.3363  Pmax=1.1864 at ('near_edge_in', np.float64(0.093017578125), np.float64(0.093017578125))  Pout(0.02)=0.0000  Pout(0.05)=0.0000  viol=-inf  min_v delta=inf (bound 28L1/L2=28.000)   [4s]
+a=3 b=4  P0=0.0998  Pmax=1.0817 at ('bottom_vertex', np.float64(0.093505859375), np.float64(0.953369140625))  Pout(0.02)=0.2202  Pout(0.05)=0.2202  viol=-4.58e-02  min_v delta=2.601e-03 (bound 28L1/L2=14.000)   [9s]
+a=3 b=5  P0=0.0292  Pmax=1.0655 at ('bottom_vertex', np.float64(0.907470703125), np.float64(0.97705078125))  Pout(0.02)=0.1500  Pout(0.05)=0.1500  viol=-6.37e-02  min_v delta=4.882e-03 (bound 28L1/L2=7.000)   [13s]
+a=3 b=6  P0=0.0136  Pmax=1.2353 at ('centre', np.float64(0.093505859375), np.float64(0.988525390625))  Pout(0.02)=0.0740  Pout(0.05)=0.0740  viol=-5.69e-01  min_v delta=4.307e-01 (bound 28L1/L2=3.500)   [18s]
+a=3 b=7  P0=0.0067  Pmax=1.2464 at ('centre', np.float64(0.093505859375), np.float64(0.005615234375))  Pout(0.02)=0.0429  Pout(0.05)=0.0429  viol=-4.22e-01  min_v delta=3.454e-01 (bound 28L1/L2=1.750)   [23s]
+a=3 b=8  P0=0.0038  Pmax=0.9375 at ('centre', np.float64(0.093505859375), np.float64(0.002685546875))  Pout(0.02)=0.0234  Pout(0.05)=0.0234  viol=-3.25e-01  min_v delta=1.729e-01 (bound 28L1/L2=0.875)   [27s]
+a=4 b=8  P0=0.0078  Pmax=0.9455 at ('centre', np.float64(0.953369140625), np.float64(0.997314453125))  Pout(0.02)=0.0459  Pout(0.05)=0.0459  viol=-4.75e-01  min_v delta=4.427e-01 (bound 28L1/L2=1.750)   [32s]
+a=5 b=8  P0=0.0159  Pmax=0.9315 at ('centre', np.float64(0.023193359375), np.float64(0.997314453125))  Pout(0.02)=0.0866  Pout(0.05)=0.0866  viol=-6.76e-01  min_v delta=9.805e-01 (bound 28L1/L2=3.500)   [37s]
+a=8 b=3  P0=0.0038  Pmax=0.9375 at ('centre', np.float64(0.002685546875), np.float64(0.093505859375))  Pout(0.02)=0.0234  Pout(0.05)=0.0234  viol=-4.11e-01  min_v delta=2.804e-01 (bound 28L1/L2=0.875)   [42s]
+DONE

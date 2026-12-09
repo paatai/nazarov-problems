@@ -1,0 +1,44 @@
+R4: Q_N plus a random frame (density 1/2) in [-w,-1] x [-N/2, 3N/2)
+    ratio = ||R|| / (ln(N+1) ln((N+w+1)/(w+1)))
+  N=  32 w=   0  ||R||=   5.642  ratio=  0.461
+  N=  32 w=   2  ||R||=   9.531  ratio=  1.110
+  N=  32 w=   4  ||R||=  11.316  ratio=  1.617
+  N=  32 w=  16  ||R||=  17.990  ratio=  4.860
+  N=  32 w=  32  ||R||=  23.487  ratio=  9.909
+  N=  64 w=   0  ||R||=   7.036  ratio=  0.404
+  N=  64 w=   2  ||R||=  12.743  ratio=  0.983
+  N=  64 w=   8  ||R||=  19.285  ratio=  2.207
+  N=  64 w=  32  ||R||=  32.678  ratio=  7.260
+  N=  64 w=  64  ||R||=  44.370  ratio= 15.507
+  N= 128 w=   0  ||R||=   8.584  ratio=  0.363
+  N= 128 w=   2  ||R||=  17.073  ratio=  0.930
+  N= 128 w=  16  ||R||=  34.644  ratio=  3.326
+  N= 128 w=  64  ||R||=  62.200  ratio= 11.760
+  N= 128 w= 128  ||R||=  85.496  ratio= 25.523
+  N= 256 w=   0  ||R||=  10.286  ratio=  0.334
+  N= 256 w=   2  ||R||=  22.536  ratio=  0.911
+  N= 256 w=  32  ||R||=  64.082  ratio=  5.322
+  N= 256 w= 128  ||R||= 119.942  ratio= 19.768
+  N= 256 w= 256  ||R||= 166.510  ratio= 43.413
+R3: rectilinear sets (union of grid cells containing Q_N), ||R||/ln^2 N
+  N=  32 cuts X=[np.float64(-11.5), np.float64(-4.5), -0.5, 31.5, np.float64(33.5), np.float64(35.5)] Y=[np.float64(-13.5), np.float64(-11.5), -0.5, 31.5, np.float64(36.5), np.float64(42.5)]  ||R||=  11.287  ||R||/ln^2N=0.940
+  N=  32 cuts X=[np.float64(-7.5), np.float64(-2.5), -0.5, 31.5, np.float64(38.5), np.float64(44.5)] Y=[np.float64(-6.5), np.float64(-3.5), -0.5, 31.5, np.float64(42.5), np.float64(45.5)]  ||R||=   9.976  ||R||/ln^2N=0.831
+  N=  32 cuts X=[np.float64(-11.5), np.float64(-2.5), -0.5, 31.5, np.float64(35.5), np.float64(45.5)] Y=[np.float64(-12.5), np.float64(-4.5), -0.5, 31.5, np.float64(40.5), np.float64(42.5)]  ||R||=  11.657  ||R||/ln^2N=0.971
+  N=  64 cuts X=[np.float64(-25.5), np.float64(-24.5), -0.5, 63.5, np.float64(69.5), np.float64(70.5)] Y=[np.float64(-21.5), np.float64(-1.5), -0.5, 63.5, np.float64(75.5), np.float64(83.5)]  ||R||=  11.160  ||R||/ln^2N=0.645
+  N=  64 cuts X=[np.float64(-22.5), np.float64(-7.5), -0.5, 63.5, np.float64(64.5), np.float64(80.5)] Y=[np.float64(-29.5), np.float64(-19.5), -0.5, 63.5, np.float64(66.5), np.float64(82.5)]  ||R||=  13.206  ||R||/ln^2N=0.764
+  N=  64 cuts X=[np.float64(-6.5), np.float64(-3.5), -0.5, 63.5, np.float64(68.5), np.float64(89.5)] Y=[np.float64(-12.5), np.float64(-8.5), -0.5, 63.5, np.float64(75.5), np.float64(90.5)]  ||R||=  12.566  ||R||/ln^2N=0.727
+  N= 128 cuts X=[np.float64(-22.5), np.float64(-14.5), -0.5, 127.5, np.float64(158.5), np.float64(170.5)] Y=[np.float64(-30.5), np.float64(-19.5), -0.5, 127.5, np.float64(163.5), np.float64(179.5)]  ||R||=  16.114  ||R||/ln^2N=0.684
+  N= 128 cuts X=[np.float64(-16.5), np.float64(-13.5), -0.5, 127.5, np.float64(131.5), np.float64(186.5)] Y=[np.float64(-27.5), np.float64(-10.5), -0.5, 127.5, np.float64(169.5), np.float64(184.5)]  ||R||=  16.775  ||R||/ln^2N=0.713
+  N= 128 cuts X=[np.float64(-62.5), np.float64(-50.5), -0.5, 127.5, np.float64(131.5), np.float64(174.5)] Y=[np.float64(-63.5), np.float64(-21.5), -0.5, 127.5, np.float64(128.5), np.float64(176.5)]  ||R||=  18.906  ||R||/ln^2N=0.803
+  N= 256 cuts X=[np.float64(-72.5), np.float64(-13.5), -0.5, 255.5, np.float64(354.5), np.float64(378.5)] Y=[np.float64(-125.5), np.float64(-81.5), -0.5, 255.5, np.float64(269.5), np.float64(361.5)]  ||R||=  22.498  ||R||/ln^2N=0.732
+  N= 256 cuts X=[np.float64(-56.5), np.float64(-35.5), -0.5, 255.5, np.float64(266.5), np.float64(287.5)] Y=[np.float64(-91.5), np.float64(-53.5), -0.5, 255.5, np.float64(269.5), np.float64(362.5)]  ||R||=  21.958  ||R||/ln^2N=0.714
+  N= 256 cuts X=[np.float64(-84.5), np.float64(-33.5), -0.5, 255.5, np.float64(297.5), np.float64(345.5)] Y=[np.float64(-38.5), np.float64(-11.5), -0.5, 255.5, np.float64(261.5), np.float64(287.5)]  ||R||=  19.285  ||R||/ln^2N=0.627
+R2: Q_N united with m-1 thin random needles (convex), ||R||/ln^2 N
+  N=  32 m=2  |R|=  1056  ||R||=   7.890  ||R||/ln^2N=0.657
+  N=  32 m=4  |R|=  1074  ||R||=   8.640  ||R||/ln^2N=0.719
+  N=  64 m=2  |R|=  4162  ||R||=   9.513  ||R||/ln^2N=0.550
+  N=  64 m=4  |R|=  4210  ||R||=  11.936  ||R||/ln^2N=0.690
+  N= 128 m=2  |R|= 16417  ||R||=  10.864  ||R||/ln^2N=0.461
+  N= 128 m=4  |R|= 16552  ||R||=  13.766  ||R||/ln^2N=0.585
+  N= 256 m=2  |R|= 65774  ||R||=  14.508  ||R||/ln^2N=0.472
+  N= 256 m=4  |R|= 65868  ||R||=  17.491  ||R||/ln^2N=0.569

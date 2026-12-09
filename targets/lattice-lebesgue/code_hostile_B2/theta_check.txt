@@ -1,0 +1,6 @@
+square N=64 (a,b)=(3,5) P=1024, centres near (64, 32): U=1.0160  A=0.1506 (at v=(64, 32))  Z(theta=0, these centres)=0.0592
+diamond N=64 (a,b)=(3,5) P=1024, centres near (-10, 32): U=0.9251  A=0.1836 (at v=(-10, 32))  Z(theta=0, these centres)=0.0227
+octagon N=64 (a,b)=(3,5) P=1024, centres near (76, 32): U=1.2288  A=0.2008 (at v=(76, 32))  Z(theta=0, these centres)=0.0704
+square N=64 (a,b)=(3,6) P=1024, centres near (64, 32): U=0.6324  A=0.1458 (at v=(64, 32))  Z(theta=0, these centres)=0.0785
+diamond N=64 (a,b)=(3,6) P=1024, centres near (46, 0): U=0.8978  A=0.0883 (at v=(46, 0))  Z(theta=0, these centres)=0.0144
+octagon N=64 (a,b)=(3,6) P=1024, centres near (-14, 32): U=0.7828  A=0.1677 (at v=(-14, 32))  Z(theta=0, these centres)=0.0812

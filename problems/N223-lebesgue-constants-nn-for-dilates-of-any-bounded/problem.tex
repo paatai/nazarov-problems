@@ -35,8 +35,9 @@
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- an exact lattice reformulation of the
 conjecture, descent in the dimension, the planar case for every set with a fat extreme point or with one clean corner or convex cap anywhere
-(including the four-cusp square), a multiscale perturbation theorem and stability under protrusions on few hyperplanes; the conjecture itself
-remains open; paper version~2 final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+(including the four-cusp square), a multiscale perturbation theorem and stability under protrusions on few hyperplanes; a third round answers the paper's missing
+lemma ML-B negatively and proves the lattice statement uniformly for unions of boundedly many convex sets and for rectilinear sets; the
+conjecture itself remains open; paper version~2 final (passed two independent paper audits), version~3 with the third round in preparation --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -92,6 +93,7 @@ dyadic scales (with constants not involving $C_0$), protrusions on few lines, we
 that are quasi-periodic with a concave profile ($\{k\cdot\alpha\}<\vartheta(k)$, $\alpha=(\theta,\theta^2)$ with $\theta$ a cubic irrational) are
 harmless; and any counterexample to the planar lattice statement must have protrusions of positive weighted density near every corner of $Q_N$
 at almost all pairs of scales.
+\item[(v)] \emph{Third round.} (a) The missing lemma ML-B of the paper (one matched witness per pair of scales, in the standard frame, with bounded overlap) has a negative answer: for the diamond, and more generally for every set whose rows and columns are intervals with Lipschitz endpoints (e.g.\ dilates of convex polygons without horizontal or vertical edges), only $O(\log N)$ pairs of scales carry a witness; random halos with a smooth profile have norm $\asymp N$ but no witness away from the origin. ML-B restricted to sets of norm $\lesssim\ln^2N$ with frames depending on the set is not refuted and would still suffice. (b) The planar lattice statement holds, uniformly in the pieces, for $R=\Z^2\cap(K_1\cup\dots\cup K_m)\supset Q_N$ with convex $K_i\subset[-CN,CN]^2$: $\|R\|\ge C_0^2\ln^2N/(1728\cdot9^m)$ for $N\ge(1344\,m\sqrt C)^{4\cdot3^{m+1}}$. (c) For rectilinear $R\supset Q_N$ with at most $m$ cuts per axis, $\|R\|\ge0.00218\,(\log_2N-3-(m-1)(2\log_2m+35.3))_+^2$, with no upper containment. For fixed configurations (b) and (c) are classical (Travaglini, Podkorytov); the novelty is the uniformity.
 \end{itemize}
 
 \noindent\emph{Still open:} the planar lattice statement in (i), for protrusions of positive density near every corner at almost all scales that
@@ -102,9 +104,9 @@ decomposition \cite{Yud79}; the polygon case is known (Nazarov--Podkorytov \cite
 Yudin's theorem as stated in \cite{DEKL17}. The other statements are new as far as we can tell.
 \end{quote}
 
-Audit record: \texttt{targets/lattice-lebesgue/AUDIT.md}.\\
+Audit record: \texttt{targets/lattice-lebesgue/AUDIT.md} (all rounds).\\
 Paper: Curated by Paata Ivanisvili, \emph{Lower bounds for Lebesgue constants of dilates of non-convex sets: a lattice reformulation,
-fat extremes, and localization in the plane} (\texttt{paper/lattice-lebesgue/main.pdf}, version~2, 29~pp.; paper final, passed two independent paper audits).
+fat extremes, and localization in the plane} (\texttt{paper/lattice-lebesgue/main.pdf}, version~2, 29~pp.; paper final, passed two independent paper audits); version~3, with item (v): in preparation.
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{Lif06} E.~R.~Liflyand, \emph{Lebesgue constants of multiple Fourier series}, Online J.\ Anal.\ Comb.\ \textbf{1} (2006), \#5. DOI~10.61091/ojac-105.

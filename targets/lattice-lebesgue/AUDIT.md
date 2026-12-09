@@ -122,3 +122,32 @@ Proposition E. (Ash–De Carli 2009 assert the p = 1 lower bound for every bound
   are not quasi-periodic (missing lemma ML-B).
 - Paper: version 2 required (R5 of paper audit 1; constructor B's verified results).
 
+## Third round (constructor B2, second pass; `constructor_B2.md`, md5 8b905ae21708aeee43ff1fb610d44f9f, commit 175383f4)
+Target: the missing lemma ML-B (the paper's Problem prob:MLB) and (Q*₂) for a class of sets R. Claims: Lemmas 1.1–1.3; **Theorem 1** (every
+Λ-doubly Lipschitz set, e.g. the diamond and Z² ∩ (NP + b) for convex polygons P without horizontal or vertical edges, has O_{c,K,Λ}(log N) good
+pairs, so ML-B fails, with C = 2); **Theorem 2** (random halos with a smooth profile: with probability ≥ 0.4, ‖R‖ ≥ c_φN and at most K + O(log N)
+good pairs); **Theorem 3** ((Q*₂) for unions of m convex sets K_i ⊂ [−CN, CN]² with Q_N ⊂ R = Z² ∩ ∪K_i: ‖R‖ ≥ C_0² ln²N/(1728·9^m) for
+N ≥ (1344m√C)^{4·3^{m+1}}); **Theorem 4** (rectilinear sets, at most m cuts per axis: ‖R‖ ≥ 0.00218(log₂N − 3 − (m−1)(2log₂m + 35.3))₊², absolute
+constant, no upper containment); B2-8 (thin frames, by Hanson); B2-9; §6 consequences for the route; §7 numerics.
+- Hostile audit B2 (bc-308a4178…, `audit_hostile_B2.md`, md5 ef1b26c01f759a05c1746f61dee2c1c2), finished 04:10 PT: **no fatal error.** Lemmas 1.1–1.3
+  and B2-9 VALID; Theorems 1–4 and B2-8 VALID WITH FIXES (ten minor fixes: wording, citations). **Serious S1:** the conclusion of §6.2 and §0.1
+  that no "one matched witness per scale" statement can prove (Q*₂) does not follow — the halo has norm ≍ N and the diamond satisfies ML-B in a
+  suitable frame; ML-B restricted to ‖R‖ ≤ A ln²N with R-dependent frames is not refuted and would still suffice (replacement text given).
+  Five numerical claims of §7 are inaccurate (no proof uses them). Novelty: fixed configurations are known (Travaglini 1993, Theorem 1,
+  attributed to Podkorytov; Nazarov–Podkorytov 1995; they also follow from the paper's thm:fat with cor:protrusions(ii)); Theorems 3 and 4 are
+  new only in their uniformity (pieces and cuts may depend on N; an absolute constant and no upper containment in Theorem 4); the negative
+  answer to ML-B is new (ML-B is the paper's own problem); Ash–De Carli's assertion for all bounded sets is unsupported.
+- Blind reconstruction B2, level 2 (bc-baa0d94a…, `blind_reconstruction_B2.md`, md5 8d819bbb7efacfd81d13d7f24a8a509a), finished 04:16 PT, from
+  `blind_statements_B2.md`: R1 (ML-B fails for the diamond and all doubly Lipschitz sets), R2 (Theorem 3, with N₀ = (500m√C)^{4·3^{m+1}}), R3
+  (Theorem 4, with c = 0.00243 and C(m) = 3 + (m−1)(27 + log₂(m−1))), R4 (thin frames, without R ⊂ [−CN, CN]²) — all proved independently; no claim
+  false. Blind-only remarks (not audited, not claimed): octagons refute ML-B for 1 < C < 3/2; read literally ML-B fails for N ≤ 7; for C = 1 its
+  large-N form holds.
+
+## Coordinator's verdict, third round (04:18 PT)
+**VERIFIED (hostile audit + blind reconstruction), with the fixes of `audit_hostile_B2.md`:** Theorem 1 and Theorem 2 — **the missing lemma ML-B
+of the paper has a negative answer** (diamond; all doubly Lipschitz sets; random halos), so the route "ML-B ⇒ (Q*₂)" is closed as stated;
+Theorem 3 — (Q*₂) for unions of boundedly many convex sets, uniformly in N-dependent pieces; Theorem 4 — (Q*₂) for rectilinear sets with an
+absolute constant and no upper containment; B2-8 (thin frames). New as far as we can tell, with the novelty of Theorems 3 and 4 restricted to
+uniformity (fixed configurations are classical). **§6.2 and §0.1 are corrected per S1:** ML-B restricted to sets of small norm, with R-dependent
+frames, remains open and would suffice. §7 numerics are evidence only (five values inaccurate). **N223 stays PARTIAL (slightly stronger)**;
+Conjecture C and (Q*₂) remain open. Paper: version 3 of `paper/lattice-lebesgue/`.
