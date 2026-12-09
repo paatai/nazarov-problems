@@ -1,0 +1,52 @@
+(1) constants
+  kappa = 3.41421356237  2+sqrt2 = 3.41421356237
+  Thm B: E=58.980957 rho0=0.57860032 Lup=23.511549 C_B=251.5522883
+  Thm C: E=30.353538 rho0=0.45750462 L=1.6230092 C_C=61.93519323
+         with (1+pi^2/6)/pi in place of 0.8420: 61.9348565
+  Thm D: E=60.381631 rho0=0.56776356 Lup=24.203555 Ldown=1.811233 L=26.014788 C_D=260.0687887
+  Thm A: C_B + C_C = 313.4874816  (<= 251.553 + 61.936 = 313.489 <= 313.5)
+  C_B <= 251.553: True;  C_C <= 61.936: True;  C_D <= 260.1: True
+  rounding: C_C rounds to 61.94 (61.9 would be below the proved constant: True)
+  grid min of C_B ~ 251.5516236 at eta=0.01705, eps=0.122
+  grid min of C_C ~ 61.93515539 at eta=0.03347
+  grid min of C_D ~ 260.0686875 at eta=0.01665, eps=0.1202
+
+(2) elementary constants
+  E_1(1/2) = 0.559773594776 (Lemma 6.6 uses <= 0.56)
+  int_0^{1/2} log(1+1/y) dy = log(3/2) + log(3)/2 = 0.954771252442  quad: 0.954771252442 (< 0.955)
+  0.56 + 2*0.955 = 2.47 (= 2.47)
+  (1 + pi^2/6)/pi = 0.841908661782 (< 0.8420)
+  int_0^1 -log(1-v)/v dv = 1.64493406685  pi^2/6 = 1.64493406685
+  int_0^inf log(1+1/u)/(1+u) du = 1.64493406685
+
+(3) the double sum of Proposition 6.7(d), exactly
+  l=     1: S(l) = 0.3183098862   bound (H_l/l + pi^2/6)/pi = 0.8419086618   ratio = 0.378081
+  l=     2: S(l) = 0.3978873577   bound (H_l/l + pi^2/6)/pi = 0.7623311902   ratio = 0.521935
+  l=    10: S(l) = 0.4933063901   bound (H_l/l + pi^2/6)/pi = 0.6168307308   ratio = 0.799744
+  l=   100: S(l) = 0.5204315392   bound (H_l/l + pi^2/6)/pi = 0.5401107111   ratio = 0.963565
+  l=  1000: S(l) = 0.5232806248   bound (H_l/l + pi^2/6)/pi = 0.525981475   ratio = 0.994865
+  l= 10000: S(l) = 0.5235669462   bound (H_l/l + pi^2/6)/pi = 0.5239103248   ratio = 0.999345
+  brute force l=1: 0.318309886184 vs closed form 0.318309886184
+  brute force l=3: 0.433255122861 vs closed form 0.433255122861
+  brute force l=7: 0.481219947604 vs closed form 0.481219947604
+  pi/6 (limit) = 0.5235987756
+
+(4) J-sum of Proposition 6.7(c), eps = 0.12, l = 0
+  J(0,0.5) closed form 1.09861228867 quad 1.09861228867
+  J(3,0.01) closed form 2.89652995029 quad 2.89652995029
+  J(50,0.001) closed form 2.58490031633 quad 2.58490031633
+  bound eps^-2 + 2 log(1/eps) + 2.47 at eps = 0.12: 76.15497152 (paper: 76.16)
+  m=    1: sum_i J(m-i, delta_j(i))/i = 4.25482
+  m=    2: sum_i J(m-i, delta_j(i))/i = 5.78652
+  m=    5: sum_i J(m-i, delta_j(i))/i = 7.41437
+  m=   10: sum_i J(m-i, delta_j(i))/i = 8.29553
+  m=  100: sum_i J(m-i, delta_j(i))/i = 9.40251
+  m= 1000: sum_i J(m-i, delta_j(i))/i = 9.36762
+
+(5) other quoted numbers
+  E_0.03 = 33.8358  4kappa*0.03+2sqrt2*0.25 = 1.11681  Lup(0.25) = 6.76173
+  E_0.0171 = 58.981  Lup(0.122) = 23.5115  Ldown(0.0335,0) = 1.62301
+  (H_500/500 + pi^2/6)/pi = 0.527923 ; 0.5115/that = 0.968891
+  (1/pi)*1.1569*log 8 = 0.76576 ; (1/pi)*1.1569*log 4 = 0.510507
+  130.05 = 260.1/2: 130.05
+  blind: 916.8006 + 90.4606 = 1007.2612 ; 2*958 = 1916
