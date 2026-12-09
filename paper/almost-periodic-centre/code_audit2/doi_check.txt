@@ -1,0 +1,60 @@
+AFP    10.1093/oso/9780198502456.001.0001
+   title: Functions of Bounded Variation and Free Discontinuity Problems
+   container:  vol None issue None pages None issued [2000, 3, 23]
+   authors: Ambrosio, Luigi; Fusco, Nicola; Pallara, Diego
+   type: book
+AMS    10.1016/S0007-4497(98)80076-6
+   title: Analytic measures and bochner measurability
+   container: Bulletin des Sciences Mathématiques vol 122 issue 1 pages 39-66 issued [1998, 1]
+   authors: Asmar, NakhléH.; Montgomery-Smith, Stephen J.
+   type: journal-article
+Boc27  10.1007/BF01209156
+   title: Beitr�ge zur Theorie der fastperiodischen Funktionen
+   container: Mathematische Annalen vol 96 issue 1 pages 119-147 issued [1927, 12]
+   authors: Bochner, S.
+   type: journal-article
+Boc33  10.1007/BF02547790
+   title: Abstrakte Fastperiodische Funktionen
+   container: Acta Mathematica vol 61 issue 0 pages 149-184 issued [1933]
+   authors: Bochner, S.
+   type: journal-article
+Boh1   10.1007/BF02395468
+   title: Zur theorie der fast periodischen funktionen: I. Eine verallgemeinerung der theorie der fourierreihen
+   container: Acta Mathematica vol 45 issue 0 pages 29-127 issued [1925]
+   authors: Bohr, Harald
+   type: journal-article
+Boh3   10.1007/BF02543846
+   title: Zur Theorie der fastperiodischen Funktionen: III. Dirichletentwicklung analytischer Funktionen
+   container: Acta Mathematica vol 47 issue 3 pages 237-281 issued [1926]
+   authors: Bohr, Harald
+   type: journal-article
+Bog    10.1007/978-3-540-34514-5
+   title: Measure Theory
+   container:  vol None issue None pages None issued [2007]
+   authors: Bogachev, Vladimir I.
+   type: book
+dLG    10.1007/BF02391812
+   title: Quasi-invariance and analyticity of measures on compact groups
+   container: Acta Mathematica vol 109 issue 0 pages 179-205 issued [1963]
+   authors: Leeuw, K.; Glicksberg, I.
+   type: journal-article
+For    10.1007/BF02392475
+   title: Analytic and quasi-invariant measures
+   container: Acta Mathematica vol 118 issue 0 pages 33-59 issued [1967]
+   authors: Forelli, Frank
+   type: journal-article
+Gar    10.1007/0-387-49763-3
+   title: Bounded Analytic Functions
+   container: Graduate Texts in Mathematics vol None issue None pages None issued [2007]
+   authors: 
+   type: book
+Kat    10.1017/CBO9781139165372
+   title: An Introduction to Harmonic Analysis
+   container:  vol None issue None pages None issued [2004, 1, 5]
+   authors: Katznelson, Yitzhak
+   type: monograph
+Rud62  10.1002/9781118165621
+   title: Fourier Analysis on Groups
+   container:  vol None issue None pages None issued [1990, 1, 11]
+   authors: Rudin, Walter
+   type: monograph
