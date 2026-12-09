@@ -354,3 +354,71 @@ Nothing is claimed for smaller γT at γ = 10⁴; correct as written.
 - `rerun/`: copies of `code/` subdirectories, `run_v2.sh`, and `*.rerun` outputs.
 - `novelty/`: OpenAlex records.
 - `sources/`: an unusable publisher stub; the sources were read online.
+
+## Confirmation round (version 2, revision 1)
+
+Object: source commit ca574f5f. `main.tex` has md5 2b14d8f966ed2d885bb6d92e447ba8b8, and the working tree is identical to the
+commit. `main.pdf` (working tree, not committed) has md5 0d3546f92c4082dc09624b781b27787c and 24 pp.
+
+**Verdict: PASS.** Every required fix is resolved. The other auditor's texts are correct, nothing else in `main.tex` changed, and
+the build is clean.
+
+### My required fixes
+- **R1** (abstract, γ ≥ 100): resolved. The abstract now uses the other auditor's longer text, which contains my R1 text verbatim.
+- **R2** (Remark 7.4(b)): resolved by the other auditor's replacement, which proves both claims (see below).
+- **R3a, R3b, R4, R5, R6**: applied verbatim. Each new text occurs exactly once in `main.tex`; this was checked with the fix list
+  in `apply_fixes_test.py`. The optional sentence after R3b was not added, which is acceptable.
+- **`code/README.txt`**: the Section 10.2 line now reads 0.19014, 0.19799, 0.19846, 0.19946, matching R5.
+
+### The other auditor's texts
+- **Abstract.**
+  - "Bounded uniformly in γ > 0 and t ≥ 1" follows from Theorem F, which gives e^{H(0)}q_u(r_1,r_1) ≤ 16 + 4√2 for u ≥ 1.
+    Since H(r_1) = H(0), this quantity times r_1 is the Lebesgue density of R_u at r_1.
+  - "For large γ this order γ^{1/4} is attained inside the flat top" is Corollary H (γ ≥ 4·10^{20}).
+- **Remark 7.4(b), large u: correct.**
+  - Chapman–Kolmogorov and symmetry give q_u(r_1,r_1) = ‖P^R_{u/2−1}f‖² for f = q_1(r_1,·), with f ∈ L²(m) and ∫f dm = 1.
+  - By the spectral theorem, P^R_v converges strongly to the projection onto ker L as v → ∞.
+  - By (D2), ker L = {E(f,f) = 0}, which is the constants in L²(m). These are nonzero iff m((0,∞)) < ∞, i.e. iff γ > 8, because
+    m(r) = r^{1−γ/4} for r ≥ 1.
+  - The projection of f onto the constants has squared norm (∫f dm)²/m((0,∞)) = 1/m((0,∞)). This gives the stated limit, and 0
+    for γ ≤ 8.
+  - The limit lies in (0,4) because H ≡ H(0) on [0,r_1] (equation (5.2)), so m((0,∞)) > m((0,r_1)) = e^{H(0)}/4.
+- **Remark 7.4(b), small u: correct.**
+  - Cauchy–Schwarz gives q_u(r_1,r_1) = ∫q_{u/2}(r_1,y)² m(dy) ≥ P_{r_1}(R_{u/2} ∈ J)²/m(J).
+  - The bound m(J) ≤ 2r_1√u e^{H(0)} holds because H ≤ H(0).
+  - R_{u/2} − r_1 = √2 W_{u/2} + O(u) until R leaves [r_1/2,∞), and that exit has probability o(1). Hence
+    P_{r_1}(R_{u/2} ∈ J) → P(|N| < 1) = 0.6827.
+  - Therefore e^{H(0)}q_u ≥ (P(|N|<1)²/2 + o(1))(r_1√u)^{-1} = (0.2330 + o(1))(r_1√u)^{-1}. The stated 0.23 ≥ 0.68²/2 = 0.2312 is
+    valid.
+  - The labelled asymptotic constant 1/√(4π) = 0.2821 is consistent with this bound.
+- **The citation of (D2) to [Fu, Theorem 2.4]: correct.** I read the article (J-STAGE PDF).
+  - A "minimal diffusion" there means (d.1)–(d.3): a Hunt process, continuous up to its lifetime, and irreducible. R is one,
+    conservative and with lifetime ∞.
+  - Its attached triplet is (s, m, 0). The generator is dD_s u/dm by (2.14), the paper's L = m^{-1}(mf')'.
+  - Theorem 2.4(i) states that X⁰ is m-symmetric with Dirichlet form (E⁰, F⁰) of (2.7).
+  - With k = 0 and no approachable end (|s(r_i)| = ∞, as defined above (2.4)), F⁰ = F^{(s)} ∩ L²(m). Since ds = dr/m, this is
+    exactly the paper's E(f,f) = ∫f'²m dr with the maximal domain in (D2).
+- **[Fu] entry.** The title, author, J. Math. Soc. Japan 66 (2014), no. 1, 289–316 all match the article's header (doi
+  10.2969/jmsj/06610289).
+  - The entry is cited, and it sits in label order after [FOT].
+  - There are now 13 entries. [FOT] and [IM, §4.11] are still cited for (D1) and the general theory.
+
+### Nothing else changed
+`git diff e49f59f6 ca574f5f -- paper/chemotaxis-bound/main.tex` has 7 hunks:
+- the abstract;
+- §1.8 (R3a, R3b);
+- the §7.1 sentence citing (D1) and (D2);
+- Remark 7.4(b);
+- the proof of Lemma 7.8 (R4);
+- §10.2 (R5, R6);
+- the new entry [Fu].
+
+These are exactly the changes announced in `REVISIONS.md`. The title, the author line "Curated by Paata Ivanisvili" and the
+acknowledgment "This work was done with Grok Bot and Cursor agents." are unchanged. No company name appears elsewhere.
+
+### Build
+- A clean copy was built in `/tmp/a1conf/build`, outside the repository, with three pdflatex passes. All passes exited 0, with
+  no warnings, undefined references, or overfull or underfull boxes.
+- The PDF has 24 pp. and PDF Author "Curated by Paata Ivanisvili". Its text (pdftotext) is identical to that of the working-tree
+  `main.pdf`.
+- The scratch folders `build/`, `build_fixed/` and `sources/` listed in §9 were removed from the tree in 07a83187.

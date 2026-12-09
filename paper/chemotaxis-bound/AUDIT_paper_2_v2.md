@@ -338,3 +338,60 @@ All scripts added in version 2 were rerun in a scratch copy (`/tmp/a2v2code`) wi
   - the text of the stored `main.pdf` is identical to the scratch build;
   - the copy with R1–R4 applied also builds cleanly at 24 pp.
 - `main.tex` was not edited, and no git writes were made.
+
+---
+
+## Confirmation round (version 2, revision 1)
+
+- **Date:** 2026-12-09.
+- **Checked:**
+  - source commit ca574f5f, `main.tex` md5 `2b14d8f966ed2d885bb6d92e447ba8b8`, identical to `git show ca574f5f:…`;
+  - `main.pdf` md5 `0d3546f92c4082dc09624b781b27787c`, 24 pp.
+- I read `REVISIONS.md` but not the other auditor's report.
+
+### Verdict: **PASS**
+
+### My required fixes
+
+- I applied `code_audit2_v2/apply_fixes.py` to the version 2 source (e49f59f6) and diffed the result against revision 1.
+- **R1** (abstract), **R2** (Remark 7.4(b)), **R3a** ((D2) cited to [Fu, Theorem 2.4]) and **R3b** (the [Fu] entry) are byte-identical to the texts in my report.
+- **R4** is superseded by the five-digit version: $0.19014$, $0.19799$, $0.19846$ and $0.19946$, below $(2\sqrt{2\pi})^{-1}=0.199471$.
+  - The four values match `code/radial_kernel/besq_density_sup_out.txt`, which I reran earlier with byte-identical output.
+  - $(2\sqrt{2\pi})^{-1}=0.1994711$.
+  - The comparison is now true as printed.
+- All four are resolved.
+
+### The other changes
+
+`git diff e49f59f6 ca574f5f -- paper/chemotaxis-bound/main.tex` changes exactly seven places: the abstract, §1.8, the (D2) sentence, Remark 7.4(b), Lemma 7.8, the Section 10.2 paragraph, and the new [Fu] entry. Nothing else in the text changed. The fixes not mine:
+
+- **§1.8.**
+  - "every step and constant *of the proofs it was given*" is a correct narrowing.
+  - The new sentence lists details "neither check saw … in this form":
+    - the measure form of Lemma 7.6(b);
+    - the a.e. form of (18) and its use in Theorems G and 7.13;
+    - the constant $10.3$ in Corollary 7.15;
+    - the formula for $C_F$ in Proposition 10.3;
+    - the scaling for $a>1$ in Remark 10.6.
+  - This agrees with `constructor_B.md`, which has "$+C$" for the delay and only "$C_F\le0.43$".
+  - All labels resolve.
+  - Each of the first four details was re-derived in §1 of this report.
+  - The scaling in the conditional sketch is also sound: $\tilde Y_t=Y_{a^2t}/a^2$ maps hitting $a^2/2$ to hitting $\frac12$, and $f\le C_F\gamma^{1/2}/s$ is invariant under $s\mapsto a^2s$.
+- **Lemma 7.8.** $\delta_0\gamma^{3/2}$ at $\gamma=100$ is $18.975469$, so "$18.975$" is the correct rounding. The proofs use only $\delta_0\le19\gamma^{-3/2}$, which is unaffected.
+- **After Proposition 10.3, the factor-2 correction.**
+  - Verified. The proof's case $s\ge2/\mu$ with $h=1/\mu$ uses $s-h\ge s/2$ and gives $sf(s)\le2C_2(2\sqrt\mu+\pi^{-1/2})$.
+  - Since $2\sqrt\mu=\gamma^{1/2}/\sqrt2$, its leading term is $\sqrt2\,C_2\gamma^{1/2}=2\cdot(C_2/\sqrt2)\gamma^{1/2}$. Numerically, the ratio to $(C_2/\sqrt2)\gamma^{1/2}$ is $2.160$, $2.016$ and $2.0002$ at $\gamma=10^2$, $10^4$ and $10^8$. So the old sentence was off by a factor 2.
+  - For general $0<h<s$ the same steps give $sf(s)\le\frac s{s-h}C_2\mu^{-1/2}(2\mu+(\pi h)^{-1/2})$.
+  - With $h=o(s)$ and $\mu h\to\infty$ (for example $h=\sqrt{s/\mu}$, possible as $\mu s\to\infty$), this is $(1+o(1))\,2C_2\sqrt\mu+o(1)=(C_2/\sqrt2+o(1))\gamma^{1/2}$, using $\gamma^{1/2}\ge10$.
+  - Numerically, at $\mu s=10^{12}$ it is $0.14106$, $0.141049$ and $0.141048$ times $\gamma^{1/2}$, against $C_2/\sqrt2=0.1410474$.
+  - The new sentence is correct.
+
+### Build
+
+- The scratch build (`/tmp/a2v2r1/build`, three pdflatex passes) has:
+  - no errors or warnings, and no undefined references or over/underfull boxes;
+  - 24 pp.;
+  - text identical (`pdftotext -layout`) to the stored `main.pdf`.
+- `pdfauthor` and `\author` are "Curated by Paata Ivanisvili", and pdfcreator and pdfproducer are empty.
+- The acknowledgment is exactly "This work was done with Grok Bot and Cursor agents.", and no company names appear.
+- No git writes were made.

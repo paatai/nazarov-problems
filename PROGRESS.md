@@ -796,3 +796,4 @@
 - 2026-12-09 03:52 PT — mps-inequality (N138): paper version 2 FINAL (17 pp.; two-block sets, protected lattice runs) after two independent paper audits and one revision round.
 - 2026-12-09 03:58 PT — zygmund-union (N132): paper version 2 FINAL (22 pp.; Lemma D, Proposition F, Proposition C) after two independent paper audits and one revision round.
 - 2026-12-09 04:17 PT — lattice-lebesgue (N223): third round VERIFIED (hostile + blind) — the paper's missing lemma ML-B answered negatively; the lattice statement uniformly for unions of convex sets and rectilinear sets; N223 stays partial.
+- 2026-12-09 04:56 PT — chemotaxis-bound (N178): paper version 2 FINAL (24 pp.; γ-uniform rim kernel bound, plateau supremum of exact order γ^(1/4)) after two independent paper audits and one revision round.
