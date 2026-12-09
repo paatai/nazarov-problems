@@ -786,3 +786,4 @@
 - 2026-12-09 01:45 PT — mps-inequality (N138): constructor B proves Nazarov's L¹ inequality at the critical length for two-block sets and k lattice runs (constant 1/(260k); unaudited); hostile audit and blind reconstruction launched.
 - 2026-12-09 01:49 PT — density-zero-spectrum (N161): both confirmations of version 2, revision 2 PASS → paper version 2 FINAL (22 pp.; Problem dioph answered).
 - 2026-12-09 02:25 PT — zygmund-union (N132): constructor B (reduction lemma, a new class of sets E, computer-assisted bounds; Question 9.1 open; unaudited); hostile audit and blind reconstruction launched.
+- 2026-12-09 02:31 PT — checkpoint; second passes launched on N223 (lattice Lebesgue constants, ML-B) and N233 (random sparse Zygmund).

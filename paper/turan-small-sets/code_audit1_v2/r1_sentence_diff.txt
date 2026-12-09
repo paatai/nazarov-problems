@@ -1,0 +1,75 @@
+=== line 167
+  OLD: The following theorem, proved in Section~\ref{sec:prog}, allows clusters of any size $o(n)$.
+  NEW: The following theorem, proved in Section~\ref{sec:prog}, allows dense progressions of clusters of any size $s=o(n)$ whose frequencies lie in intervals of length $O(s)$.
+
+=== line 177
+  OLD: For every fixed $a\ge1$, sums of $m\le a\sqrt n$ clusters of size $s\le a\sqrt n$ are allowed, with $\eps_n=O(\sqrt n)$; this includes the range $s/|E|\ll D\ll e^{Cs}$ with $s\gg\log(1/|E|)$, which Theorems~A, C and~D do not cover. For bounded $s$ the class of Theorem~F contains that of Theorem~D, with $B(x)=O(x^{1/3})$ instead of $O(x^{1/6})$.
+  NEW: For every fixed $a\ge1$, sums of $m\le a\sqrt n$ clusters of size $s\le a\sqrt n$ with frequencies in $[0,\kappa s]$ are allowed, with $\eps_n=O(\sqrt n)$; this includes the range $s/|E|\ll D\ll e^{Cs}$ with $s\gg\log(1/|E|)$, which Theorems~A, C and~D do not cover. For bounded $s$ the class of Theorem~F contains that of Theorem~D: take $s=s_0$, $\kappa=\max\{\Lambda_0/s_0,1\}$, $c=1/((\kappa_D+1)s_0)$, where $\kappa_D$ is the parameter $\kappa$ of Theorem~D, and $\varphi\equiv s_0$. This gives $B(x)=O(x^{1/3})$ instead of $O(x^{1/6})$, with a different $x_0$ and with $\eps_n=\log n+O(1)$ instead of $\frac12\log n+O(1)$.
+
+  OLD: The same method gives Problem~Q for groups of at most $s=o(n)$ frequencies, each in an interval of length $w$, at arbitrary positions separated by gaps $\gamma\ge C(s+w+1)$ with $\Lambda(P)\le\kappa''(n-1)\gamma$, and for clusters at arbitrary positions whose gaps are comparable (Theorem~\ref{thm:G} and Corollary~\ref{cor:G}).
+  NEW: The same method gives Problem~Q for groups of at most $s=o(n)$ frequencies, each in an interval of length $w$, at arbitrary positions separated by gaps $\gamma\ge C(s+w+1)$ with $\Lambda(P)\le\kappa''(n-1)\gamma$, and for $k$ clusters of at most $s=o(n)$ frequencies in intervals of length $O(s)$ at arbitrary positions whose gaps are comparable (for instance, the largest gap at most a constant times the smallest one), provided that $n\ge c\,ks$ (Theorem~\ref{thm:G} and Corollary~\ref{cor:G}).
+
+=== line 197
+  OLD: By the results above, a family of counterexamples must have $\Lambda(P)|E|\gtrsim n$; its frequencies cannot be covered by a bounded number of polynomial-like clusters; they cannot form a progression, with any step, of $m$ clusters of at most $s=o(n)$ frequencies in intervals of length $O(s)$ with $n\ge c\,ms$ (Theorem~F); and they cannot be split, by gaps $\gamma\ge\gamma_1(s,w)$ with $\Lambda(P)\le\kappa''(n-1)\gamma$ for a fixed $\kappa''$, into groups of at most $s=o(n)$ frequencies in intervals of length $w$ (Corollary~\ref{cor:G}). In particular, sums of $m\asymp\sqrt n$ clusters of size $s\asymp\sqrt n$ along a progression with step $D$, where $s\gg\log(1/|E|)$ and $s/|E|\ll D\ll e^{Cs}$, which Theorems~A, C and~D do not cover, satisfy Problem~Q. Neither the $L^2$ concentration inequality~\eqref{eq:missing} for the slow parts nor a complete Tur\'an lemma with loss $e^{o(k)}$ is needed when the clusters have size $o(n)$.
+  NEW: By the results above, a family of counterexamples must have $\Lambda(P)|E|\gtrsim n$; its frequencies cannot be covered by a bounded number of polynomial-like clusters; they cannot form a progression, with any step, of $m$ clusters of at most $s=o(n)$ frequencies in intervals of length $O(s)$ with $n\ge c\,ms$ (Theorem~F); and they cannot be split, by gaps $\gamma\ge\gamma_1(s,w)$, where $\gamma_1(s,w)$ is a constant multiple of $s+w+1$ (Theorem~\ref{thm:G}), with $\Lambda(P)\le\kappa''(n-1)\gamma$ for a fixed $\kappa''$, into groups of at most $s=o(n)$ frequencies in intervals of length $w$ (Corollary~\ref{cor:G}). In particular, sums of $m\asymp\sqrt n$ clusters of size $s\asymp\sqrt n$ in intervals of length $O(s)$ along a progression with step $D$, where $s\gg\log(1/|E|)$ and $s/|E|\ll D\ll e^{Cs}$, which Theorems~A, C and~D do not cover, satisfy Problem~Q. Neither the $L^2$ concentration inequality~\eqref{eq:missing} for the slow parts nor a complete Tur\'an lemma with loss $e^{o(k)}$ is needed for the classes of Theorem~F and Corollary~\ref{cor:G}.
+
+=== line 205
+  OLD: The reconstruction found the wider class discussed in Remark~\ref{rem:G}(a), which our methods do not cover.
+  NEW: Both checks identified the wider class discussed in Remark~\ref{rem:G}(a), which our methods do not cover.
+
+=== line 690
+  OLD: For groups of size $o(n)$ separated by gaps that are large compared with their sizes and widths, Section~\ref{sec:prog} avoids this lemma (Theorem~\ref{thm:G}).
+  NEW: For groups of size $o(n)$ separated by gaps $\gamma\ge\gamma_1(s,w)$, which are large compared with their sizes and widths, and with $\Lambda(P)\le\kappa''(n-1)\gamma$, Section~\ref{sec:prog} avoids this lemma (Theorem~\ref{thm:G}).
+
+=== line 796
+  OLD: Theorem~\ref{thm:P} avoids $C_2$ and $M_0$ and gives Problem~Q for clusters of size $o(n)$ (Corollary~\ref{cor:Qprog}).
+  NEW: Theorem~\ref{thm:P} keeps $C_2$ and $M_0$ out of the threshold and the condition on $x$, at the price of the factor $(2A_N)^{s-1}=\sqrt{C_2/2}$ (with $s=s_0$) in the constant, and gives Problem~Q for dense progressions of clusters of size $o(n)$ in intervals of length $O(s)$ (Corollary~\ref{cor:Qprog}).
+
+=== line 828
+  OLD: Section~\ref{sec:prog} removes the bound on the cluster size.
+  NEW: Section~\ref{sec:prog} does not remove the bound on the cluster size in general. It allows clusters of at most $s=o(n)$ frequencies in intervals of length $O(s)$ along progressions (Corollary~\ref{cor:Qprog}) and at arbitrary positions with $\omega_k-\omega_1\le\kappa'(k-1)\gamma$, for instance when the largest gap is at most a constant times the smallest one (Corollary~\ref{cor:G}(b)), in both cases under a density condition ($n\ge c\,ms$ and $n\ge c\,ks$, respectively). Under the normalization $\omega_k-\omega_1\le\kappa'(n-1)\gamma$ used here, it allows groups of $s=o(n)$ frequencies in intervals of length $w$ only for $\gamma\ge\gamma_1(s,w)$ (Corollary~\ref{cor:G}(a)); for $\gamma<\gamma_1(s,w)$ it does not cover this normalization when the cluster size is unbounded (Remark~\ref{rem:G}(a)).
+
+=== line 852
+  OLD: If $a\perp b$ and $\|b\|=K\|a\|$, the probability is exactly $\frac{100}{101}$.
+  NEW: If $a\ne0$, $a\perp b$ and $\|b\|=K\|a\|$, the probability is exactly $\frac{100}{101}$.
+
+=== line 960
+  OLD: No Nikolskii or Markov constant of a single cluster enters (compare Lemma~\ref{lem:onecluster} and the proof of Theorem~D), and the threshold $D_1$ is linear in $s+\Lambda$.
+  NEW: No Markov constant enters, and the Nikolskii-type bound of Lemma~\ref{lem:NT} enters only through the factor $(2A_N)^{s-1}$, not through the conditions on $x$ and $D$ (compare Lemma~\ref{lem:onecluster} and the proof of Theorem~D); the threshold $D_1$ is linear in $s+\Lambda$.
+
+=== line 978
+  OLD: Thus Problem~Q holds for $m\lesssim\sqrt n$ clusters of size $s\lesssim\sqrt n$ along a progression, for every step $D>0$, with $B(x)=O(x^{1/3})$ and $\eps_n=O(\sqrt n)$.
+  NEW: Thus Problem~Q holds for $m\lesssim\sqrt n$ clusters of size $s\lesssim\sqrt n$ with frequencies in $[0,\kappa s]$ along a progression, for every step $D>0$, with $B(x)=O(x^{1/3})$ and $\eps_n=O(\sqrt n)$.
+
+=== line 1031
+  OLD: (a) Part~(b) contains $k\asymp\sqrt n$ clusters of size $s\asymp\sqrt n$ at arbitrary positions with comparable gaps, in the sense that the largest gap is at most a constant times the smallest one. It does not extend to the normalization $\omega_k-\omega_1\le\kappa'(n-1)\gamma$ of Proposition~\ref{prop:P10} when $s$ is unbounded: for $\gamma<\gamma_1$ the spread may then be of order $\kappa'(n-1)\gamma_1$, which is much larger than $n$, and neither Theorem~\ref{thm:G} nor Theorem~A applies.
+  NEW: (a) Part~(b) contains $k\asymp\sqrt n$ clusters of size $s\asymp\sqrt n$ in intervals of length $O(s)$ at arbitrary positions with comparable gaps, in the sense that the largest gap is at most a constant times the smallest one. Our argument does not extend to the normalization $\omega_k-\omega_1\le\kappa'(n-1)\gamma$ of Proposition~\ref{prop:P10} when $s$ is unbounded: for $\gamma<\gamma_1$ the spread may then be of order $\kappa'(n-1)\gamma_1$, which is much larger than $n$, and neither Theorem~\ref{thm:G} nor Theorem~A applies; we do not know whether Problem~Q holds on that class.
+
+=== line 1148
+  OLD: Except for the trivial case $m=s=1$, in which $f_u$ has no zeros, $\mathbb EN_u$ lies between $0.125(s+\Lambda)$ and $0.61(s+\Lambda)$, and it does not grow with $m$; for instance, for $s=1$, $\Lambda=40$ and $m=4,16,64,256$ it is $9.1$, $22.6$, $24.7$ and $25.0$.
+  NEW: Except for the trivial case $m=s=1$, in which $f_u$ has no zeros, $\mathbb EN_u$ lies between $0.125(s+\Lambda)$ and $0.61(s+\Lambda)$, and it levels off as $m$ grows; for instance, for $s=1$, $\Lambda=40$ and $m=4,16,64,256$ it is $9.1$, $22.6$, $24.7$ and $25.0$.
+
+=== line 1162
+  OLD: \item[(5)] for fixed $\kappa$, $c$, $\kappa'$, $\kappa''$ and $\varphi(n)=o(n)$, $P_\nu$ is not of the form considered in Theorem~F or in Corollary~\ref{cor:G}(b); in particular, there is no $\gamma$ with $\Lambda(P_\nu)\le\kappa''(n_\nu-1)\gamma$ for which the frequencies of $P_\nu$ split into groups of at most $s\le\varphi(n_\nu)$ frequencies, each contained in an interval $[\omega_g,\omega_g+w]$ with $w\le\gamma/C-s-1$, $C=3840\pi C_V$, and with $\omega_{g+1}-\omega_g\ge\gamma$ (Corollary~\ref{cor:G}(a)).
+  NEW: \item[(5)] for fixed $\kappa$, $c$, $\kappa'$, $\kappa''$ and $\varphi(n)=o(n)$, $P_\nu$ is not of the form considered in Theorem~F or in Corollary~\ref{cor:G}(b); moreover, there is no $\gamma$ with $\Lambda(P_\nu)\le\kappa''(n_\nu-1)\gamma$ for which the frequencies of $P_\nu$ split into groups of at most $s\le\varphi(n_\nu)$ frequencies, each contained in an interval $[\omega_g,\omega_g+w]$ with $w\le\gamma/C-s-1$, $C=3840\pi C_V$, and with $\omega_{g+1}-\omega_g\ge\gamma$ (Corollary~\ref{cor:G}(a)).
+
+=== line 1164
+  OLD: Thus the open part of Problem~Q concerns, roughly, frequency sets without separation of scales: their spread is large compared with $n_\nu/|E_\nu|$, and they cannot be split at a single scale $\gamma\gtrsim\Lambda(P_\nu)/n_\nu$ into groups of size $o(n_\nu)$ whose widths are small compared with $\gamma$.
+  NEW: Thus the open part of Problem~Q concerns, roughly, frequency sets without separation of scales: their spread is large compared with $n_\nu/|E_\nu|$, and they cannot be split at a single scale $\gamma\gtrsim\Lambda(P_\nu)/n_\nu$ into groups of $s=o(n_\nu)$ frequencies and width $w$ with $s+w$ small compared with $\gamma$.
+
+=== line 1171
+  OLD: Clusters of size $s\asymp\sqrt n$ at arbitrary positions with comparable gaps, in the sense that the largest gap is at most a constant times the smallest one, are covered by Corollary~\ref{cor:G}(b), and hierarchical configurations, in which groups of size $o(n)$, each made of arbitrarily many small clusters, are separated by gaps much larger than their widths, by Corollary~\ref{cor:G}(a).
+  NEW: Clusters of size $s\asymp\sqrt n$ in intervals of length $O(s)$ at arbitrary positions with comparable gaps, in the sense that the largest gap is at most a constant times the smallest one, are covered by Corollary~\ref{cor:G}(b), and hierarchical configurations, in which groups of size $o(n)$ and width $w$, each made of arbitrarily many small clusters, are separated by gaps $\gamma\ge\gamma_1(s,w)$ with $\Lambda(P)\le\kappa''(n-1)\gamma$, by Corollary~\ref{cor:G}(a) (Remark~\ref{rem:G}(b)).
+
+=== line 1175
+  OLD: Here $\Lambda(P)\asymp m\Lambda$ is much larger than $n$, and $D<D_1$, so neither part of Theorem~\ref{thm:P} applies. The obstruction is real: if every $h_j$ is a multiple of $e^{i\Lambda t}-1$, then $\|h'\|\ge\frac\Lambda2\|h\|$ on $I$, so for $D<4\pi\Lambda$ every period of length $2\pi/D$ is irregular with $K=D/(8\pi)$.
+  NEW: Here $\Lambda(P)\asymp m\Lambda$ is much larger than $n$, and $D<D_1$, so Theorem~\ref{thm:P}(a) does not apply and the bound for the spread in Theorem~\ref{thm:P}(b) is much larger than $n$. The obstruction to the argument of Theorem~\ref{thm:P} is real: if every $h_j$ is a constant multiple of $e^{i\Lambda t}-1$, then $\|h'\|\ge\frac\Lambda2\|h\|$ on $I$, so for $D<4\pi\Lambda$ every period of length $2\pi/D$ is irregular with $K=D/(8\pi)$. This example itself, with all multiples nonzero, is covered by other results: by Proposition~\ref{prop:P10} with $s_0=1$ if $D-\Lambda\ge c\Lambda$ for a suitable absolute constant $c>0$; otherwise by Corollary~\ref{cor:G}(a), with the pairs $\{jD+\Lambda,(j+1)D\}$ and the two end frequencies as groups, if $\Lambda$ is large, and by Theorem~A if $\Lambda$ is bounded. Sparse clusters in general are not covered.
+
+=== line 1183
+  OLD: It is not needed when $s=o(n)$: Theorem~\ref{thm:P} uses a single regular period that carries a fixed proportion of the mass of the largest cluster, Lemma~\ref{lem:NT} provides it at the cost $(2A_N)^{s-1}=e^{o(n)}$, and Theorem~\ref{thm:VW} shows that the irregular periods are few, uniformly in $m$. So the behaviour of the slow vector is not the obstruction for progressions of clusters of size $o(n)$.
+  NEW: It is not needed for the progressions of Theorem~F, that is, for dense progressions ($n\ge c\,ms$) of clusters of $s=o(n)$ frequencies in intervals of length $O(s)$: Theorem~\ref{thm:P} uses a single regular period on which the mean of $\|h\|^2$ is at least $\frac14(2A_N)^{-2(s-1)}M_*^2$, where $M_*=\max_j\sup_I|h_j|$; Lemma~\ref{lem:NT} provides this bound at the cost $(2A_N)^{s-1}=e^{o(n)}$, and Theorem~\ref{thm:VW} shows that the irregular periods are few, uniformly in $m$. So the behaviour of the slow vector is not the obstruction for dense progressions of clusters of size $o(n)$ in intervals of length $O(s)$; for the sparse clusters above it is an obstruction to this argument.
+
+=== line 1185
+  OLD: Such a lemma is not needed for groups of size $o(n)$ separated by gaps $\gamma\ge\gamma_1(s,w)$ (Theorem~\ref{thm:G}).
+  NEW: Such a lemma is not needed for groups of size $o(n)$ separated by gaps $\gamma\ge\gamma_1(s,w)$ with $\Lambda(P)\le\kappa''(n-1)\gamma$ (Theorem~\ref{thm:G}).
+
