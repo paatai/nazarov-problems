@@ -1,0 +1,46 @@
+general scan n values: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+general p=6.0: min W/d = 0.714217 at n=11, d=4
+   d=n-1: min 1.000000000 max 1.000000000 (count 14)
+general p=1.25: min W/d = 0.838586 at n=11, d=3
+   d=n-1: min 1.000000000 max 1.000000000 (count 14)
+general scan: min W/d over all p: 0.7142169359384171
+symmetric p=6, d=16: [0.5028, 0.4933, 0.4892, 0.4873]
+symmetric p=6, d=1 P/d: [0.5985, 0.5835]
+symmetric max H_at_1_over_d: 0.69557638553039
+verify_cells n=100 d=24 p=1.25 W: mp ratio/d=0.653342 quantiles(5,25,50,75,95%)=[26, 41, 50, 59, 74] sign_changes=24
+verify_cells n=200 d=32 p=1.25 W: mp ratio/d=0.590604 quantiles(5,25,50,75,95%)=[63, 86, 100, 115, 137] sign_changes=32
+verify_cells n=400 d=64 p=1.25 W: mp ratio/d=0.544216 quantiles(5,25,50,75,95%)=[142, 178, 200, 222, 258] sign_changes=64
+verify_cells n=100 d=32 p=6.0 W: mp ratio/d=0.468975 quantiles(5,25,50,75,95%)=[5, 7, 11, 93, 95] sign_changes=32
+verify_cells n=200 d=64 p=6.0 W: mp ratio/d=0.425939 quantiles(5,25,50,75,95%)=[14, 17, 173, 183, 186] sign_changes=64
+verify_cells n=400 d=128 p=6.0 W: mp ratio/d=0.397732 quantiles(5,25,50,75,95%)=[33, 37, 357, 363, 367] sign_changes=132
+verify_cells n=400 d=96 p=6.0 W: mp ratio/d=0.400028 quantiles(5,25,50,75,95%)=[49, 53, 60, 346, 351] sign_changes=104
+verify_cells n=200 d=48 p=6.0 W: mp ratio/d=0.431555 quantiles(5,25,50,75,95%)=[21, 25, 169, 175, 179] sign_changes=48
+verify_cells n=800 d=256 p=6.0 W: mp ratio/d=0.379138 quantiles(5,25,50,75,95%)=[73, 78, 93, 722, 727] sign_changes=260
+verify_cells n=800 d=128 p=1.25 W: mp ratio/d=0.509335 quantiles(5,25,50,75,95%)=[308, 365, 400, 435, 492] sign_changes=129
+verify_cells n=400 d=96 p=6.0 P: mp ratio/d=0.373105 quantiles(5,25,50,75,95%)=[53, 58, 69, 342, 347] sign_changes=100
+verify_cells n=800 d=128 p=6.0 P: mp ratio/d=0.361404 quantiles(5,25,50,75,95%)=[156, 162, 621, 638, 644] sign_changes=156
+verify_cells n=1600 d=512 p=6.0 W: mp ratio/d=0.367219 quantiles(5,25,50,75,95%)=[154, 162, 1429, 1438, 1446] sign_changes=516
+verify_cells n=1600 d=256 p=1.25 W: mp ratio/d=0.484623 quantiles(5,25,50,75,95%)=[663, 746, 800, 854, 937] sign_changes=262
+Bernstein p=6 n=50 k=16: B/k=2.081 B/n=0.666
+Bernstein p=6 n=100 k=32: B/k=2.086 B/n=0.667
+Bernstein p=6 n=200 k=64: B/k=2.176 B/n=0.696
+Bernstein p=6 n=400 k=128: B/k=2.228 B/n=0.713
+Bernstein p=6, |k-0.16n|<=1, max (B/k, n, k): (1.898, 400, 64)
+SV n=200 p=6.0 d=2: min_gamma=0.703 P/d=0.542
+SV n=200 p=3.0 d=2: min_gamma=0.925 P/d=0.882
+SV n=200 p=1.5 d=2: min_gamma=0.905 P/d=0.885
+SV n=200 p=6.0 d=4: min_gamma=0.482 P/d=0.486
+SV n=200 p=3.0 d=4: min_gamma=0.831 P/d=0.860
+SV n=200 p=1.5 d=4: min_gamma=0.788 P/d=0.864
+SV n=200 p=6.0 d=8: min_gamma=0.132 P/d=0.445
+SV n=200 p=3.0 d=8: min_gamma=0.578 P/d=0.824
+SV n=200 p=1.5 d=8: min_gamma=0.499 P/d=0.834
+SV n=200 p=6.0 d=16: min_gamma=0.00293 P/d=0.414
+SV n=200 p=3.0 d=16: min_gamma=0.175 P/d=0.787
+SV n=200 p=1.5 d=16: min_gamma=0.109 P/d=0.801
+SV n=200 p=6.0 d=32: min_gamma=1.02e-06 P/d=0.396
+SV n=200 p=3.0 d=32: min_gamma=0.0042 P/d=0.758
+SV n=200 p=1.5 d=32: min_gamma=0.00194 P/d=0.783
+SV n=200 p=6.0 d=64: min_gamma=5.61e-07 P/d=0.392
+SV n=200 p=3.0 d=64: min_gamma=1.61e-06 P/d=0.744
+SV n=200 p=1.5 d=64: min_gamma=2.14e-06 P/d=0.796

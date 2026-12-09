@@ -1,0 +1,6 @@
+{"n": 1600, "d": 512, "p": 6, "mode": "W", "float_ratio_over_d": 0.36721920825522036, "exact_ratio_over_d": "0.367219208255225", "claimed_bound": "18361/50000", "rigorous_less_than_bound": true, "rel_moment_of_rounded_F0": 0.0, "sign_changes": 516, "secs": 88.6}
+{"n": 800, "d": 128, "p": 6, "mode": "P", "float_ratio_over_d": 0.3614036616787277, "exact_ratio_over_d": "0.361403661678727", "claimed_bound": "90351/250000", "rigorous_less_than_bound": true, "rel_moment_of_rounded_F0": 1.1114687224257466e-288, "sign_changes": 156, "secs": 23.4}
+
+real	1m52.554s
+user	1m52.151s
+sys	0m0.396s

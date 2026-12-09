@@ -1,0 +1,25 @@
+n=1: symmetric Delta formula OK, Krawtchouk=sum_|S|=m w_S OK
+n=2: symmetric Delta formula OK, Krawtchouk=sum_|S|=m w_S OK
+n=3: symmetric Delta formula OK, Krawtchouk=sum_|S|=m w_S OK
+n=4: symmetric Delta formula OK, Krawtchouk=sum_|S|=m w_S OK
+n=5: symmetric Delta formula OK, Krawtchouk=sum_|S|=m w_S OK
+n=6: symmetric Delta formula OK, Krawtchouk=sum_|S|=m w_S OK
+n=7: symmetric Delta formula OK, Krawtchouk=sum_|S|=m w_S OK
+n=8: symmetric Delta formula OK, Krawtchouk=sum_|S|=m w_S OK
+n=9: symmetric Delta formula OK, Krawtchouk=sum_|S|=m w_S OK
+n=10: symmetric Delta formula OK, Krawtchouk=sum_|S|=m w_S OK
+pipeline n=8, d=3: Walsh coefficients with |S|<d that are nonzero = 0
+pipeline n=10, d=4: Walsh coefficients with |S|<d that are nonzero = 0
+pipeline n=9, d=5: Walsh coefficients with |S|<d that are nonzero = 0
+{'n': 100, 'd': 32, 'mode': 'W', 'tail_moment_failures': 0, 'level_d_moment_nonzero': True, 'bits_G': 470, 'ratio_over_d_in': ('0.468975224825404', '0.468975224825404'), '< 0.468976': True, '< 0.46898': True, 'sign_changes': 32, 'float_ratio_over_d': 0.4689752248254044, 'secs': 0.4}
+{'n': 200, 'd': 64, 'mode': 'W', 'tail_moment_failures': 0, 'level_d_moment_nonzero': True, 'bits_G': 804, 'ratio_over_d_in': ('0.425938537916280', '0.425938537916280'), '< 0.425939': True, '< 0.42594': True, 'sign_changes': 64, 'float_ratio_over_d': 0.4259385379162808, 'secs': 1.2}
+{'n': 400, 'd': 128, 'mode': 'W', 'tail_moment_failures': 0, 'level_d_moment_nonzero': True, 'bits_G': 1490, 'ratio_over_d_in': ('0.397731952229498', '0.397731952229498'), '< 0.397732': True, '< 0.39774': True, 'sign_changes': 132, 'float_ratio_over_d': 0.3977319522294982, 'secs': 4.9}
+{'n': 800, 'd': 256, 'mode': 'W', 'tail_moment_failures': 0, 'level_d_moment_nonzero': True, 'bits_G': 2778, 'ratio_over_d_in': ('0.379137936601362', '0.379137936601362'), '< 0.379138': True, '< 0.37914': True, 'sign_changes': 260, 'float_ratio_over_d': 0.37913793660136247, 'secs': 20.8}
+{'n': 1600, 'd': 512, 'mode': 'W', 'tail_moment_failures': 0, 'level_d_moment_nonzero': True, 'bits_G': 5486, 'ratio_over_d_in': ('0.367219208255225', '0.367219208255225'), '< 0.36722': True, '< 0.3673': True, '< 0.367220': True, 'sign_changes': 516, 'float_ratio_over_d': 0.36721920825522036, 'secs': 80.6}
+{'n': 400, 'd': 96, 'mode': 'P', 'tail_moment_failures': 0, 'level_d_moment_nonzero': True, 'bits_G': 2627, 'ratio_over_d_in': ('0.373104888658680', '0.373104888658681'), 'numerator_positive': True, '< 0.373105': True, '< 10/26': True, 'sign_changes': 100, 'float_ratio_over_d': 0.37310488865868213, 'secs': 5.3}
+{'n': 800, 'd': 128, 'mode': 'P', 'tail_moment_failures': 0, 'level_d_moment_nonzero': True, 'bits_G': 3300, 'ratio_over_d_in': ('0.361403661678726', '0.361403661678727'), 'numerator_positive': True, '< 0.361404': True, '< 10/26': True, 'sign_changes': 156, 'float_ratio_over_d': 0.3614036616787277, 'secs': 26.8}
+
+real	2m24.129s
+user	2m23.716s
+sys	0m0.392s
+DONE

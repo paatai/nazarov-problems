@@ -1,0 +1,28 @@
+kappa_6 = ln2/2 sin(pi/6) = 0.1732867951399863  ln2/4 = 0.17328679513998632
+Stein angle formula pi/2(1-|2/p-1|) == omega_p on grid: True
+Remark 3.1: kappa'_6 = 0.12940952255126037  C'_6 = max(e, 1/2+1/(pi sin(omega/2))) = 2.718281828459045 (e = 2.718281828459045 )
+Remark 3.2: (ln2/2) sin phi_6 = 0.2583207023573931  ln2 sqrt(5)/6 = 0.2583207023573931
+phi_p = (pi/2)(2-alpha_p) on grid: True
+sin phi_p = 2 sqrt(p-1)/p on grid: True
+phi_p > omega_p for p != 2 (grid 1.001..1000): True
+EI theta_p = 2 arcsin(2sqrt(p-1)/p) == pi(2-alpha_p): True
+gamma_p vs quadrature (p=1.25,3,6): [(1.25, 0.5926128302540666, 0.5926128302540666), (3, 0.4244131815783875, 0.42441318157838753), (6, 0.31249999999999994, 0.3125)]
+Theorem C: max(a^r/(r n^{r-1}) - lambda) over 2e5 samples = 1.5804140988179452e-12 (<= ~0 expected)
+Corollary D chain lambda/d >= Phi(c'theta)/theta >= c'^r theta^(r-1)/r: failures in 2e5 samples = 574
+E(b) threshold: 10k^alpha <= n/2  <=>  k <= (n/20)^(1/alpha): mismatches = 0
+E(c) T_k(x) <= 2^{k-1} x^k for x>=1, 1<=k<=60: True
+E(c) sqrt(n/2): k <= sqrt(n/2) => n - k^2 >= n/2 >= d/2 (trivial)
+Prop 5.1(ii) n/2(1-T_k(1-2/n)) >= 2k^2/3 for k <= sqrt n, n <= 3000: True
+Prop 5.1(iii) at k = ceil(k_*): lambda >= n and T_k(1-2/lambda) = -1: True ; k_* < (pi/2) sqrt n: True
+k_*(n)/sqrt(n) at n=100,1600,8100,1e6: [1.56817, 1.57063, 1.57076, 1.5708]
+F: s=sigma -> -1, s=1 -> 1, s=sigma^2 -> -(1+2 sigma): True
+F: T_m(3) = cosh(m arccosh 3) <= (3+2sqrt2)^m, m<=30: True
+beta_p <= K_p on grid: True
+pi(2-alpha_p) = 4 arctan(1/sqrt(p-1)) for p>=2: True
+tau_6(30) - (30 - log beta_6) = -0.00022779670164396748
+HMO rate 2(p-1)/(p^2-2p+2) at p=6: 0.38461538461538464 = 10/26 = 0.38461538461538464
+Lemma B: max (||Dg||^r+||(n-D)g||^r)/(n^r||g||^r) over random real/complex g, n=6: 0.42054979124409164
+
+real	0m4.693s
+user	0m4.681s
+sys	0m0.012s

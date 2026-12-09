@@ -1,0 +1,6 @@
+(n,d)=(100,32) W: quantiles 5/25/50/75/95% = [5, 7, 12, 93, 95], mass fraction at j<=n/2 = 0.5005
+(n,d)=(200,64) W: quantiles 5/25/50/75/95% = [14, 17, 173, 183, 186], mass fraction at j<=n/2 = 0.4998
+(n,d)=(400,128) W: quantiles 5/25/50/75/95% = [33, 37, 357, 363, 367], mass fraction at j<=n/2 = 0.4952
+(n,d)=(400,96) P: quantiles 5/25/50/75/95% = [53, 58, 69, 342, 347], mass fraction at j<=n/2 = 0.5014
+(n,d)=(800,256) W: quantiles 5/25/50/75/95% = [73, 78, 93, 722, 727], mass fraction at j<=n/2 = 0.5003
+(n,d)=(800,128) P: quantiles 5/25/50/75/95% = [156, 162, 621, 638, 644], mass fraction at j<=n/2 = 0.4973

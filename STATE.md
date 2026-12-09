@@ -1310,6 +1310,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper v1 drafted (12:16 PT; 12 pp.; md5 bda048eb… / bdb9bd7a…; clean build; certificates rerun identically; flagged: exact_p6_poincare.py is the
   ':P' mode of exact_p6_check.py; certified vectors regenerated per run; six-digit bounds (0.36722, 0.361404), sector closed form and Krawtchouk check new and
   unaudited; some bibliography titles from memory). Source, STATUS, code committed (PDF held back); paper audits launched.
+  Paper audit 2 (12:44 PT, bc-91c0cbc8…): PASS WITH FIXES; mathematics and constants check out; p = 6 certificates exact, rerun and independently
+  confirmed. Fixes: HMO17 Theorem 1.2 (not 1.1); the constant-one bound (eq:EI) for all p > 1 is [EI20, Thm 11] ([IN22, Cor. 1.1] is the weaker form); add ‡
+  to the min-comparison and B_p(1) = 1 remarks after Theorem E; add † to Prop. 7.1. Awaiting audit 1.
 
 ## Twenty-seventh wave (launched 2026-12-09 11:35 PT; ~3 h time box, ≤ 2 cores at nice 10, save within 20 min; both STILL OPEN, never attempted)
 - uncentered-maximal-dimension (N029 = P107-Q1, dimension dependence of A(n,p,λ) − 1): note-writer + constructor A (bc-d423204c…): numerics for

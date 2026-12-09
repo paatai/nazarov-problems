@@ -1,0 +1,33 @@
+Bec75: lookup failed (HTTP Error 429: Too Many Requests)
+Bon70: lookup failed (HTTP Error 429: Too Many Requests)
+Cl36: Uniformly convex spaces | Transactions of the American Mathematical Society | vol 40 | no. 3 | pp. 396-414 | 1936 | doi 10.1090/s0002-9947-1936-1501880-4
+Day41: lookup failed (HTTP Error 429: Too Many Requests)
+DDF25: Dimension-free estimates for low degree functions on the Hamming cube | Studia Mathematica | vol 280 | no. 2 | pp. 161-173 | 2025 | doi 10.4064/sm240417-27-11
+EI20: Polynomial inequalities on the Hamming cube | Probability Theory and Related Fields | vol 178 | no. 1-2 | pp. 235-287 | 2020 | doi 10.1007/s00440-020-00973-y
+EI23: Sharp growth of the Ornstein—Uhlenbeck operator on Gaussian tail spaces | Israel Journal of Mathematics | vol 253 | no. 1 | pp. 469-485 | 2023 | doi 10.1007/s11856-022-2373-8
+HMO17: Strong contraction and influences in tail spaces | Transactions of the American Mathematical Society | vol 369 | no. 7 | pp. 4843-4863 | 2017 | doi 10.1090/tran/6916
+IN22: On Weissler’s Conjecture on the Hamming Cube I | International Mathematics Research Notices | vol 2022 | no. 9 | pp. 6991-7020 | 2022 | doi 10.1093/imrn/rnaa363
+LP95: Analyticity of sub-Markovian semigroups | Proceedings of the American Mathematical Society | vol 123 | no. 4 | pp. 1097-1097 | 1995 | doi 10.1090/s0002-9939-1995-1224619-1
+MN14: Nonlinear spectral calculus and super-expanders | Publications Mathématiques de l'IHÉS | vol 119 | no. None | pp. 1-95 | 2014 | doi 10.1007/s10240-013-0053-2
+Pis82: lookup failed (HTTP Error 429: Too Many Requests)
+St56: Interpolation of linear operators | Transactions of the American Mathematical Society | vol 83 | no. 2 | pp. 482-492 | 1956 | doi 10.1090/s0002-9947-1956-0082586-0
+Vol24: Tail spaces estimates on Hamming cube and Bernstein–Markov inequality | Journal of Mathematical Analysis and Applications | vol 529 | no. 2 | pp. 127597 | 2024 | doi 10.1016/j.jmaa.2023.127597
+Zh23: Heat-smoothing for holomorphic subalgebras of free group von Neumann algebras | Proceedings of the American Mathematical Society | vol None | no. None | pp. None | 2023 | doi 10.1090/proc/16367
+# retry of the rate-limited lookups (sleep 4 s between requests)
+Bec75: lookup failed (HTTP Error 429: Too Many Requests)
+Bon70: Étude des coefficients de Fourier des fonctions de
+                    <mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML">
+                      <mml:mrow>
+                        <mml:msup>
+                          <mml:mi>L</mml:mi>
+                          <mml:mi>p</mml:mi>
+                        </mml:msup>
+                        <mml:mrow>
+                          <mml:mo>(</mml:mo>
+                          <mml:mi>G</mml:mi>
+                          <mml:mo>)</mml:mo>
+                        </mml:mrow>
+                      </mml:mrow>
+                    </mml:math> | Annales de l'Institut Fourier | vol 20 | no. 2 | pp. 335-402 | 1970 | doi 10.5802/aif.357
+Day41: Some more uniformly convex spaces | Bulletin of the American Mathematical Society | vol 47 | no. 6 | pp. 504-507 | 1941 | doi 10.1090/s0002-9904-1941-07499-9
+Pis82: Holomorphic Semi-Groups and the Geometry of Banach Spaces | The Annals of Mathematics | vol 115 | no. 2 | pp. 375 | 1982 | doi 10.2307/1971396

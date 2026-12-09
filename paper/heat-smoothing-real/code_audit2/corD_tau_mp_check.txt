@@ -1,0 +1,13 @@
+float64 failure sample: {'p': 1.25, 'theta': 0.04280504747224988, 'cprime': 0.39307414953795605, 'n': 3057, 'd': 406, 'Phi_float': 2.6969770861029474e-10, 'Phi_mp': '2.6969775e-10', 'lower': '2.6969775e-10'}
+float64 failure sample: {'p': 4, 'theta': 0.014019317472409483, 'cprime': 0.7393217704163797, 'n': 612, 'd': 502, 'Phi_float': 2.885236827232518e-09, 'Phi_mp': '2.8852369e-9', 'lower': '2.8852369e-9'}
+float64 failure sample: {'p': 1.25, 'theta': 0.02083504341117966, 'cprime': 0.8454134136471397, 'n': 3256, 'd': 1561, 'Phi_float': 3.391155134480073e-10, 'Phi_mp': '3.3911556e-10', 'lower': '3.3911556e-10'}
+Corollary D: float64 failures = 574 ; failures in 60-digit arithmetic = 0 
+p=1.25, t=10: tau - (t - log beta) = 1.2844e-9
+p=1.25, t=30: tau - (t - log beta) = 5.4567e-27
+p=1.25, t=60: tau - (t - log beta) = -3.3467e-37
+p=3, t=10: tau - (t - log beta) = 4.3172e-10
+p=3, t=30: tau - (t - log beta) = 1.8341e-27
+p=3, t=60: tau - (t - log beta) = 1.677e-36
+p=6, t=10: tau - (t - log beta) = 1.7094e-9
+p=6, t=30: tau - (t - log beta) = 7.2621e-27
+p=6, t=60: tau - (t - log beta) = 1.6674e-36
