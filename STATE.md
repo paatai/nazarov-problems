@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 16:05 PT (= 00:05 UTC; hour ~69 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 16:07 PT (= 00:07 UTC; hour ~69 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -619,8 +619,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N068 configuration Θ (skeleton-topology constructor_B.md; bc-c7aee015…; done 14:20 PT: Θ certified to occur with positive probability, computer-assisted
   (Arb, degree-199 real polynomial; answers [Iva1, Q12.4] negatively; NSV Q12.5 open); hostile B (15:06 PT): VALID WITH FIXES, certification
   trustworthy (code fixes: w(s₂) from Arb, P₁ in the distance check, exact box_in_disk); independent re-certification (15:16 PT): VALID (own disk
-  arithmetic + mpmath.iv, flow-box chains, winding numbers). **VERIFIED (15:17 PT): Theorem B, Corollary B → N068 PARTIAL (stronger)**; paper v2 writer
-  of skeleton-topology (bc-9626c23c…; applies the three code fixes) and sheet sync (bc-4c6f4d6d…) running); N210 (NM)
+  arithmetic + mpmath.iv, flow-box chains, winding numbers). **VERIFIED (15:17 PT): Theorem B, Corollary B → N068 PARTIAL (stronger)**; paper v2 drafted
+  (16:06 PT; 33 pp.; md5 322fe5a9… / f34ca6d6…; commit 9ef40f45; Thm 1.11, Cor 1.12; certification rerun CERTIFIED ~67 s; flagged: Step 4 by monotonicity,
+  three float checks with margins, new 2- and 5-edge faces claim, Neumaier year); v2 paper audits 1 (bc-c6f0256b…) and 2 (bc-d3b82c06…) running;
+  sheet synced); N210 (NM)
   (saw-maximal-paths constructor_C.md; bc-3bc2e83c…; done 15:18 PT: (NM) open; proved counting reductions, Theorem 5.3 (staircase obstruction),
   (NM) for tight regions conditional on AvgFlex; hostile C (15:51 PT): VALID WITH FIXES — 2.1–2.2 and 5.3 known in substance, 3.2/3.4–3.5 new
   (elementary); the staircase region has a unique Hamiltonian path, so δ ≤ ln(1/q) is forced in (Fat), (NM), AvgFlex; blind C (15:56 PT): Lemma 2.1
