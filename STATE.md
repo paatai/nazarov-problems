@@ -749,6 +749,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   flagged: Huovinen 2001, David 2001, Jaye–Merchán described from the hostile audit only; book theorem numbers (Hurewicz–Wallman, Mattila)
   unchecked; Remark 2.6, the remark after Prop C and the separation details in Prop D unaudited additions; numerics exclude rounding);
   committed (new paper, draft PDF included); paper audits launched (auditor 1 bc-898131c1…, auditor 2 bc-b46518ec…).
+  Paper audit 2 (23:01 PT; AUDIT_paper_2.md): PASS WITH FIXES, 4 required — Lemma 2.12's inclusion false (four-corner counterexample;
+  constant 2c₀/δ₁, also Lemma 3.1, Remark 6.4); numerical labels (§1.3, remark after Prop C); credit: Huovinen's thesis + Mattila + a zero–one
+  law already give a.e. failure of principal values for every G, so Theorem A's p.v. clause is not new and §11 item 3 is not open; CU15 and
+  JM21 descriptions wrong; verification paragraph overstates the first blind stage. Theorems A, B, Props C, D correct.
 - rademacher-exponent (N080) third pass launched (18:30 PT; constructor C = resumed constructor B, bc-51bfe3e7…): Problem DL (remove the
   log log ⇒ (DI₃)), multi-scale spreading steps to go below 3, or a rigorous lower bound κ* > 2; else the precise missing lemma.
   Done (18:59 PT; unaudited): DL NOT solved; κ* ∈ [2,3] unchanged. **Theorem C**: product sets Ω₁ × G (any event, any measurable G, random

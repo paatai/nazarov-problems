@@ -1,0 +1,5 @@
+delta_1 (corner-to-corner distance of first-level squares) = 1.000000
+E_12 enclosed in [0.5,0.625]x[0.875,1.0]; distance to p in [0.3750, 0.5154]
+a = 0.25, b = 1.0: E_12 contained in the annulus a <= |p-y| < b: True
+sampled 4096 points of E_12: min |p-y| = 0.3750, max = 0.5154
+mass of E_12 = 1/16 = 0.0625 lies in A but not in E minus E_1, so the inclusion in the proof fails.
