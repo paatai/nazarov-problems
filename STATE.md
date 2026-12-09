@@ -725,6 +725,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   lemmas: ML− (AD-regular K-reflectionless ⇒ line or 60° three-line star), ML+ (non-collinear SSC IFS with J₀ = 0). No claim answers Q1 or a
   sub-case → not audited. Constructor B launched (18:29 PT; bc-943a8eab…): no-go theorem for self-similar candidates (rotation-free first;
   sector sign of K on openings ≤ π/3 at hull vertices + refined argument for fatter hulls) and a numerical search of π/3-twisted IFS.
+- rademacher-exponent (N080) third pass launched (18:30 PT; constructor C = resumed constructor B, bc-51bfe3e7…): Problem DL (remove the
+  log log ⇒ (DI₃)), multi-scale spreading steps to go below 3, or a rigorous lower bound κ* > 2; else the precise missing lemma.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
