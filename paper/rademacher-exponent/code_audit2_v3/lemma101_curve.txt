@@ -1,0 +1,4 @@
+PASS (10.1) Gram determinant = dist^2 = Cauchy-Binet sum: 300 cases, |I|<=10, d<=4, max rel err 5.1e-15
+PASS Lemma 10.1, real/repeated frequencies: F = sum_S |p_S|^2 pointwise and int_G F >= min_S rho_S int F (60 curves, |I|<=8, d<=3): min (int_G F)/(min_S rho_S int F) = 1.000 (equality when one S carries F); p_S != sum_(i in S) alpha_i e(lambda_i theta) C_i (so order <= d+1): 0
+PASS Lemma 10.1 sharpness: log-log slopes of int_G F / int F for d = 1..6: 2.9999, 4.9998, 6.9997, 8.9995, 10.9994, 12.9993
+ALL PASS

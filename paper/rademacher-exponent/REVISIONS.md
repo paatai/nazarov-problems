@@ -134,3 +134,11 @@ None. Audit 1 (c) and (d) are not applied in their own wording, because audit 2'
   - `main.pdf` a88c8d663f00a04fd5f0dcfdc85d7c0d
   - `code/check_v2.py` 63e4a77d5fe4141b8e1cff67e19a8ef9
   - `code/check_v2.txt` edb75a4f0b490d3ab1cf643141b21028
+
+## Version 3, revision 1 (2026-12-08 20:40 PT, coordinator)
+Applied with the auditors' exact texts (old → new in `AUDIT_paper_1_v3.md` / `AUDIT_paper_2_v3.md`):
+- R1 (both audits; §11, paragraph after Problem 11.7): auditor 2's replacement text — a single-scale step fills the holes of at most one level and gains about ηx; for η of order 1/n, below the range of Heuristic heur:cantor, a gain (c log n/n)x would need about log n levels.
+- R2 (both audits; abstract): "on which, heuristically, the spreading scheme is slow".
+- Optional (auditor 1): d = d_{Ω₁} pointer in the statement of the product-set theorem; "heuristically" in the matching sentence of the introduction; "reduces to Remark rem:atom up to the constant factor"; "where A ≥ 2 is the constant of Theorem thm:turanL2"; the roadmap sentence for Section sec:open.
+No other change. Clean build, 33 pp.
+

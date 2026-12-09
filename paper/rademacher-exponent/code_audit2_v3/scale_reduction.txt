@@ -1,0 +1,7 @@
+PASS (11.1) per section, exhaustive on Z/12: 974848 (G, N, threshold, s) cases, 0 violations, max LHS/RHS = 1.0000
+PASS (11.1) per section, exhaustive on Z/16: 24379392 (G, N, threshold, s) cases, 0 violations, max LHS/RHS = 1.0000
+PASS Prop 11.6 worst-case recursion {'B': 20, 'c': 1.0, 'Cpp': 3.0, 'C5': 4.0, 'CA': 2.0, 'Lam': 1.0, 'Lmax': 30.0}: max lam/(Lam*+C6'L^3) = 0.2455 (C6' = 82.8); max [lam(L)-lam(L-log2)]/(T+a'+a_max+K_nu log2) = 0.2444
+PASS Prop 11.6 worst-case recursion {'B': 20, 'c': 0.25, 'Cpp': 1.0, 'C5': 40.0, 'CA': 60.0, 'Lam': 5.0, 'Lmax': 20.0}: max lam/(Lam*+C6'L^3) = 0.2439 (C6' = 110.3); max [lam(L)-lam(L-log2)]/(T+a'+a_max+K_nu log2) = 0.3013
+PASS Prop 11.6 worst-case recursion {'B': 40, 'c': 0.5, 'Cpp': 10.0, 'C5': 1.0, 'CA': 1.0, 'Lam': 0.0, 'Lmax': 20.0}: max lam/(Lam*+C6'L^3) = 0.2416 (C6' = 1103.4); max [lam(L)-lam(L-log2)]/(T+a'+a_max+K_nu log2) = 0.2489
+PASS control: with the unfixed case-(C) term (log K_C = C5 L log L, gain 1/(4n)) the bound fails: max lam/(Lam*+C6'L^3) = 4.026 at L = 30.0
+ALL PASS

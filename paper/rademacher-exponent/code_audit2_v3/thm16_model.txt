@@ -1,0 +1,12 @@
+instances: 400
+objective negative or closed form != midpoint quadrature (tolerance 1e-6 max(value, 1e-4)): 0
+min over instances of  min_(f,b) int_E|f-b|^2/||f||^2  /  (p^2/10) tau_{d+2}(G)  = 18.5840
+violations of the A-free end-to-end bound: 0
+dim V~ > d+1: 0;  (10.2) failures: 0;  (10.3) failures: 0;  int F < p/5: 0
+five tightest instances (n, p, d, g, tau_{d+2}, min ratio, min ratio / bound):
+   n=2 p=0.5000 d=1 g=0.0941 tau=1.743e-02 min=8.098e-03 ratio=18.584
+   n=2 p=0.5000 d=0 g=0.4172 tau=3.557e-01 min=1.882e-01 ratio=21.167
+   n=2 p=0.5000 d=0 g=0.5844 tau=4.886e-01 min=2.637e-01 ratio=21.587
+   n=3 p=0.5000 d=1 g=0.6087 tau=4.287e-01 min=2.502e-01 ratio=23.342
+   n=3 p=0.6250 d=1 g=0.2770 tau=9.323e-02 min=9.954e-02 ratio=27.332
+PASS
