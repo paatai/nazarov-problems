@@ -1,0 +1,5 @@
+Dense check of tau_g for optimized gauges (constructor_C.md, section 6)
+
+=== P1: psi=0.3+0.5cos(2x): beta=1.1, mesh n=32: max tau at 10 sample points/triangle = 0.9283; on 153 points/triangle = 0.9283 (at |z| = 0.491, boundary triangle: True)
+=== P1: psi=0.3+0.5cos(2x): beta=1.2, mesh n=32: max tau at 10 sample points/triangle = 1.0098; on 153 points/triangle = 1.0098 (at |z| = 0.488, boundary triangle: True)
+=== P5: psi=1+0.3cos(2x): beta=1.4, mesh n=32: max tau at 10 sample points/triangle = 0.9380; on 153 points/triangle = 0.9380 (at |z| = 0.358, boundary triangle: True)

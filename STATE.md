@@ -1261,6 +1261,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
   product subsets; D8 VC-dim-2 example without large products; D9 conditional on (†). [numerical] best sets log ratio ≈ log²(1/μ). Missing: worst-rotation
   Turán lemma. Blind statements D (R1–R8); hostile D and blind D launched.
 - boundary-doubling-lipschitz (N099, third pass): constructor C (bc-f0d0d06e…): log-spiral vertices (Mellin–Floquet spectral gap), then C¹ in ℝ³.
+  Constructor C done (12:01 PT; unaudited; 661 lines): Thm S (pencil spectrum in a double sector of half-angle θ_* = arctan(|β|m_X), |Re μ| ≥ γ₁,
+  resolvent bounds), Thm X (Mellin–Floquet expansion), Thm D (dichotomy: bounded doubling index unless infinite-order vanishing), Thm U + Cor. U.1
+  (|β|m_X < 1 ⟹ S(h) < ∞ at log-spiral vertices, any Lipschitz constant), Thm U′ gauge form + Props 4.6–4.7 + Cor. 4.8 (beyond U when
+  (min ψ)₊ < (max ψ)₊; method limit |β| < (1+(max ψ)₊²)^(1/2)), Cor. 4.9 computer-assisted (ψ = 0.3+0.5cos2x, |β| ≤ 1.15), Prop. P (exact modes with
+  periodic non-monotone doubling index); C¹ (ω = 1/log log): non-rotating models only. Missing Lemma M (Paley–Wiener / completeness for the pencil at
+  large twist). Blind statements C (R1–R6); hostile C and blind C launched.
 - heat-smoothing-real (N213, Mendel–Naor heat smoothing, real case): note-writer + constructor A (bc-54243146…): large-time regime via
   hypercontractivity, special classes (symmetric, few coordinates, d ≥ n − O(1)), numerics.
   Constructor A done (11:20 PT; unaudited): constant-one form NOT proved. [proved] Thm 0.3: (W) ⟹ (C2) via sectoriality (Cauchy contour; C_p, κ_p
