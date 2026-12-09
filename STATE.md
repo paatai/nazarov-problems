@@ -661,7 +661,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   the first-pass result had never reached it; now 6 pp.).
   Paper drafted (16:52 PT; paper/barker-larman-planar; 14 pp.; md5 223c8504… / f9ac0ddb…; Theorems A–D, Corollary E (weak stability; new); all 12
   certificates rerun in 3 min, identical; flagged: hostile-only (†) items, a remark after Prop 7.1, Lemma 6.2 write-up, independent check only δ = 0.08,
-  Barker–Larman 2001 not read in full); paper audits 1 and 2 launched.
+  Barker–Larman 2001 not read in full); commit 85bca35a; paper audits 1 (bc-58e7986b…) and 2 (bc-e2f8b438…) running.
 
 - Sheet consistency (15:50 PT): N064's sheet still showed only the first pass and had no Paper line; sync of N064, N181, N211 sheets against problems.yaml
   and the second-pass verdicts launched (bc-2c9744b2…); done 16:11 PT — all three were behind and are updated (N064 lower bound and window; N181 A_M,
