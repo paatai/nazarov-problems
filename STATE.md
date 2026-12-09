@@ -863,7 +863,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper v2 drafted (00:28 PT; 30 pp.; md5 e1e799cd… / 4008968a…; clean build; flagged: Lemmas 9.3–9.4 and the proof of Theorem 9.2 through them
   (blind route only); Lemma 9.8 stand-alone; explicit constants in Cor 9.7, 9.10(b); Remark 9.5(b),(c); new claim 'Theorem F contains Theorem D
   for bounded s'; §1.5/§12 open configurations; §1.7 verification account; [NSV] page numbers); source/STATUS/code committed, main.pdf held back
-  until FINAL; paper audits v2 launched.
+  until FINAL; paper audits v2 launched (auditor 1 bc-063ab268…, auditor 2 bc-3323ddaf…).
   N060 constructor B done (22:34 PT; unaudited): prob:halfline answered NEGATIVELY — t_+^(β/2)dt is k-reflectionless (so (x_d)_+^((s−d+1)/2)dm_d is
   reflectionless for R^s; the paper's Prop G had excluded t_+^(β/2−1)); atomic self-similar half-line examples ν_{λ,κ} for every λ > 1 (hyperplanes
   accumulating at a hyperplane); prob:mixed YES (δ_{−1} + c_β t_+^(β/2)(1/(1+t) + (2−β)/(2β))dt); half-line + ∫^∞τ^(−β)dν < ∞ ⇒ single atom;
