@@ -1260,6 +1260,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   ⟹ a counterexample needs spectral spread ≥ exp(cL^(κ−1)); D3/D4 twisted products on windows; D5 log N necessary; D6 twisted fat Cantor sets have no
   product subsets; D8 VC-dim-2 example without large products; D9 conditional on (†). [numerical] best sets log ratio ≈ log²(1/μ). Missing: worst-rotation
   Turán lemma. Blind statements D (R1–R8); hostile D and blind D launched.
+  Blind D done (12:02 PT, bc-a85e5236…; level 1): R1–R7 proved with every stated constant, none false; better constants R1(c) 4A, R1(d) 8AK, R3
+  m(I) ≥ ν/(4s) and 8As, R4 8AN (sections rearranged into sublevel sets with ≤ N−1 arcs; rotation averaging; Theorem 1.6 with b = 0), R5(a) 3.21; R1(d)
+  needed a definition of 'piecewise threshold set'. R8 only partly: for μ₀ < 1 the natural construction has an empty section (one family has VC dim 3);
+  holds for μ₀ = 1, for μ₀ ≤ (q+1)/q² (incidence construction), or with empty sections excluded. Awaiting hostile D.
 - boundary-doubling-lipschitz (N099, third pass): constructor C (bc-f0d0d06e…): log-spiral vertices (Mellin–Floquet spectral gap), then C¹ in ℝ³.
   Constructor C done (12:01 PT; unaudited; 661 lines): Thm S (pencil spectrum in a double sector of half-angle θ_* = arctan(|β|m_X), |Re μ| ≥ γ₁,
   resolvent bounds), Thm X (Mellin–Floquet expansion), Thm D (dichotomy: bounded doubling index unless infinite-order vanishing), Thm U + Cor. U.1

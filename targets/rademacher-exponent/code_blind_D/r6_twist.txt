@@ -1,0 +1,8 @@
+{'M': 8, 'd': 2, 'N': 57, 'cond': True, 'rmax': 0.0625, 'bound_r': 0.07142857142857142, 'eig_min': 0.019214719596769347, 'n_eig_below_half': 1, 'd_minus_1': 1, 'logN_over_loglogN': 2.894096076847197}
+{'M': 10, 'd': 3, 'N': 991, 'cond': True, 'rmax': 0.055, 'bound_r': 0.05555555555555555, 'eig_min': 0.009100807983593556, 'n_eig_below_half': 2, 'd_minus_1': 2, 'logN_over_loglogN': 3.571992531299687}
+{'M': 10, 'd': 4, 'N': 9991, 'cond': True, 'rmax': 0.0555, 'bound_r': 0.05555555555555555, 'eig_min': 0.007084676766571322, 'n_eig_below_half': 3, 'd_minus_1': 3, 'logN_over_loglogN': 4.147968428162044}
+{'M': 12, 'd': 5, 'N': 248821, 'cond': True, 'rmax': 0.04545235339506173, 'bound_r': 0.045454545454545456, 'eig_min': 0.003907783085734948, 'n_eig_below_half': 4, 'd_minus_1': 4, 'logN_over_loglogN': 4.930999601045803}
+{'M': 12, 'd': 6, 'N': 2985973, 'cond': True, 'rmax': 0.04545436278292181, 'bound_r': 0.045454545454545456, 'eig_min': 0.003289728053421529, 'n_eig_below_half': 5, 'd_minus_1': 5, 'logN_over_loglogN': 5.517937668952159}
+{'M': 14, 'd': 7, 'N': 105413491, 'cond': True, 'rmax': 0.03846153335344967, 'bound_r': 0.038461538461538464, 'eig_min': 0.0020401166902513056, 'n_eig_below_half': 6, 'd_minus_1': 6, 'logN_over_loglogN': 6.3344645491581355}
+{'M': 14, 'd': 8, 'N': 1475789043, 'cond': True, 'rmax': 0.03846153809667498, 'bound_r': 0.038461538461538464, 'eig_min': 0.0017925331639344693, 'n_eig_below_half': 7, 'd_minus_1': 7, 'logN_over_loglogN': 6.922427792774165}
+{'M': 4, 'd': 6, 'N': 4093, 'cond': False, 'rmax': 0.16650390625, 'bound_r': 0.16666666666666666, 'eig_min': 0.04048040375526109, 'n_eig_below_half': 5, 'd_minus_1': 5, 'logN_over_loglogN': 3.926266978430137}

@@ -1,0 +1,6 @@
+M=400 s=1 L=40 nu=0.1000 {'blind nu/(4s)': (10, np.float64(0.775)), 'stated nu/(5s)': (8, np.float64(0.825))}
+M=400 s=2 L=20 nu=0.1000 {'blind nu/(4s)': (5, np.float64(0.8)), 'stated nu/(5s)': (4, np.float64(0.85))}
+M=600 s=3 L=10 nu=0.0500 {'blind nu/(4s)': (3, np.float64(0.8)), 'stated nu/(5s)': (2, np.float64(0.9))}
+M=1000 s=4 L=5 nu=0.0200 {'blind nu/(4s)': (2, np.float64(0.8)), 'stated nu/(5s)': (1, np.float64(1.0))}
+M=1000 s=1 L=2 nu=0.0020 {'blind nu/(4s)': (1, np.float64(1.0)), 'stated nu/(5s)': (1, np.float64(1.0))}
+M=1200 s=5 L=60 nu=0.2500 {'blind nu/(4s)': (15, np.float64(0.7667)), 'stated nu/(5s)': (12, np.float64(0.8167))}

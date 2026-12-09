@@ -1,0 +1,2 @@
+q=2: uniform rho=1.0000, R=0.3673; smallest rho found with R<=rho: 0.0000; incidence construction covers mu0 <= 0.7500; gap closed for this q (heuristic search)
+q=3: uniform rho=1.0000, R=0.3787; smallest rho found with R<=rho: 0.0015; incidence construction covers mu0 <= 0.4444; gap closed for this q (heuristic search)

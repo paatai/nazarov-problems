@@ -1,0 +1,5 @@
+C1 threshold: trials 36625 violations 0 min(P/nu, m/nu) = 0.500008 (claim >= 0.5)
+C3 few arcs: trials 2836 violations 0 min best P(X)/nu = 1.05 (claim > 0.5, |I| >= nu/(4s))
+C4 sublevel sets: cases 1199 arc-count violations 0 max arcs/(N-1) = 1.0 bathtub violations 0
+C5 Lipschitz: max |dK/dt| / L_N = 0.4929 (claim <= 1)
+C2 R2: trials 400 Bound-1 violations 0 ; full claim with A=2: violations 0 min lambda_min / ((1/10)(nu/2)^{2s+2}) = 593.962
