@@ -1,0 +1,25 @@
+(1) splittings of {0..l-1} as Sidon u (R<=2), brute force over 2^l labelings
+  l =  1:     2 valid labelings  e.g. ([], [0])
+  l =  2:     4 valid labelings  e.g. ([], [0, 1])
+  l =  3:     7 valid labelings  e.g. ([], [0, 1, 2])
+  l =  4:    12 valid labelings  e.g. ([0], [1, 2, 3])
+  l =  5:    19 valid labelings  e.g. ([1], [0, 2, 3, 4])
+  l =  6:    26 valid labelings  e.g. ([0, 2], [1, 3, 4, 5])
+  l =  7:    27 valid labelings  e.g. ([0, 1, 3], [2, 4, 5, 6])
+  l =  8:    22 valid labelings  e.g. ([1, 2, 4], [0, 3, 5, 6, 7])
+  l =  9:    14 valid labelings  e.g. ([0, 1, 4, 6], [2, 3, 5, 7, 8])
+  l = 10:     0 valid labelings
+  l = 11:     0 valid labelings
+  l = 12:     0 valid labelings
+  stated splitting of [0,9): R(J_A) = 1, R(J_B) = 2, disjoint = True, union = [0,9): True
+(2) witness: R(J_A) = 1, R(J_B) = 2, disjoint = True, #S = 20, R(S) = 13, diam = 60
+(3) padding with L = 1211: #A' = 20, #B' = 20, R(A') = 1, R(B') = 2, disjoint = True, min i = 9747, B' = {a + i(a)}: True, J_A in A': True, J_B in B': True
+(4) 60-digit lambda_min on L^2_S (#S = 20): 2.1211083565432522108e-15
+    exact-rational v (30 digits), interval Rayleigh quotient: [2.121108356543252210787306e-15, 2.121108356543252210787306e-15]
+    upper end < 2.1212e-15: True ; 1/upper end = 4.7145163e+14
+(5) lambda_min of T_J on the padded test-case union (#=40, max |freq| = 1.968e+14), 90 digits: 2.1211077740582388875e-15
+(6) 26-element witness: R(J_A) = 1, R(J_B) = 2, disjoint = True, #S = 26, R(S) = 11, diam = 129
+    padding with L = 2271: #A' = 26, #B' = 26, R(A') = 1, R(B') = 2, disjoint = True, min i = 18287, B' = {a + i(a)}: True, J_A in A': True, J_B in B': True
+    60-digit lambda_min on L^2_S (#S = 26): 1.3888146263431505521e-16
+    exact-rational v (30 digits), interval Rayleigh quotient: [1.388814626343150552074938e-16, 1.388814626343150552074938e-16]
+    upper end < 1.3889e-16: True ; 1/upper end = 7.200385e+15

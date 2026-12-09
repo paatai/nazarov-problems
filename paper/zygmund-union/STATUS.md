@@ -1,5 +1,108 @@
 # Status — paper/zygmund-union
 
+**Version 2: draft (awaiting two paper audits).** Version 1 (16 pp.; `main.tex` md5 5e65a451…, `main.pdf` md5 db063645…) is FINAL;
+its record is kept unchanged in the section "Version 1 (FINAL)" below. Version 2 is written in place (`main.tex`, `main.pdf`). No git
+writes were made.
+
+## Version 2 (2026-12-09)
+- Paper: `main.tex` 786 lines (md5 fc11856b72f9a4a69df19e1f4bfd5206), `main.pdf` **22 pp.** (md5 79f8f3a8f8037c743fdacc7d525100d9).
+  Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor={Curated by Paata Ivanisvili}` unchanged; PDF Author
+  "Curated by Paata Ivanisvili", Creator and Producer empty. The required acknowledgment, the last line before the bibliography, is
+  unchanged; it is the only mention of companies or software agents in `main.tex` and `code/`. Three pdflatex passes: no warnings,
+  no undefined references or citations, no overfull or underfull boxes (so none > 5pt); auxiliary files removed with `latexmk -c`.
+  Bibliography unchanged (nine items). All version 1 items keep their numbers; the concluding section is now §11. The version 1
+  source and PDF were kept in `/tmp` and compared with version 2 as text only.
+- Written from `targets/zygmund-union/`: `AUDIT.md` ("Coordinator's verdict, second pass", 02:57 PT), `constructor_B.md` (v3, md5
+  5d695f78…), `audit_hostile_B.md` (md5 afff67d1…) and `blind_reconstruction_B.md` (md5 855c1ad3…), under the rules of
+  `targets/ROLES.md`. **The question remains open**; the paper says so in the abstract, §1.1, §1.5, §9 and §11.
+
+### Changes relative to version 1
+- New §10 "Further results on the test case and on two-scale sets", all with full proofs. §10.1: test-case pairs, c_test(m) and
+  Φ_{R1,R2}; Lemma 10.1 (Lemma D) and Remark 10.2. §10.2: Proposition 10.3 (Proposition C), "The computations" and Remark 10.4.
+  §10.3: Proposition 10.5 (Proposition F), Remark 10.6, Lemma 10.7 (Lemma B), Corollary 10.8 (Corollary B) and Remark 10.9.
+  §10.4: Remark 10.10 (block structure; Missing Lemma A ⇔ Question 9.1). Not included from `constructor_B.md`: Lemma T, the two
+  models, Conjecture S⁺, B5 and the B7 numerics.
+- Abstract: "We describe the simplest case that we cannot decide" is replaced by Proposition 10.5 and the test-case results. The
+  test case is equivalent to the whole case of one spectrum with R ≤ 1 and one with R ≤ 2; its unions contain progressions of at
+  most 9 terms; and C(E, Λ) can exceed 4.7·10¹⁴ when E is an arc of length 1/4 (computer-assisted).
+- §1.3: a paragraph on §10. §1.4: a credit paragraph for §10 ("also new as far as we can tell, but of a simpler kind"). Lemma 10.1
+  is a short padding argument. Proposition 10.5 is elementary: Fejér's lemma made quantitative on L²_Λ, with Theorem 1.5 and
+  Lemma 2.4. Lemma 10.7 and Corollary 10.8 are routine extensions of Lemma 6.1, and Proposition 10.3(b) is computer-assisted.
+- §1.5 rewritten: no "simplest"; Question 9.1 is the whole (1, 2) case, not a simplification; two Sidon sets are the smallest open
+  case; the constants in the test case are tiny. New §1.6 "Verification" covers both passes and the version 1 paper audits.
+  "Organization" is updated.
+- §9: "as far as we can see, the simplest one" is removed. Added after Question 9.1:
+  - Lemma 10.1 makes it equivalent to (S) on 𝒵₁ × 𝒵₂, and a negative answer gives one pair in 𝒵₁ × 𝒵₂ failing (W) (Remark 10.2(1));
+  - "Sidon" means R ≤ 1 (B₂-sets), not the harmonic-analysis notion;
+  - the first two partial answers refer to an arbitrary bijection (Remark 10.2(2));
+  - Lemma 10.1 says nothing about the restricted family A_p, i(A_p) ⊂ [1, 2p];
+  - Proposition 10.5 is added to the conditions on the worst sets, and the last paragraph compares Table 1 with Proposition 10.3(b).
+  Table 1 and the numerics are unchanged.
+- §11 (was §10): "simplest instance" removed; Corollary 10.8, Proposition 10.5, Lemma 10.1 and Proposition 10.3 added.
+- Preamble: `\diam` and `\cq` (= c_test) added.
+
+### Fixes from `audit_hostile_B.md`
+- "Simplest" (its §5; hostile summary in `AUDIT.md`): removed from the abstract, §1.5, §9 and §11. The only remaining
+  "simplest" is in the title of [Na2]. Lemma 10.1 is cited right after Question 9.1. Two sets with R ≤ 1 are named as the smallest
+  open case (§1.5, Remark 10.2(3)), with "Sidon" meaning R ≤ 1 (its §6).
+- "Missing Lemma A ⇔ Question 9.1" (m5): Remark 10.10 cites the pair-by-pair proofs of Theorem 1.7 ((a) ⇒ (c) by Lemma 2.5;
+  (c) ⇒ (a) by Lemma 2.5 and Proposition 3.4). Lemma 10.1 is not used.
+- "Within 1%" (m7), m8, m9 and m6: these concern B5 and the B7 numerics, which are not in the paper, so the claims are not made. m2
+  concerns Lemma T, which is not in the paper.
+- m1: the paper's padding uses M ∈ ℕ, and `certificate_exact.py` uses an integer L. m3: β is defined on ℝ in Lemma 10.7(b).
+  m4: Corollary 10.8 states N = 2R(4L+1)^ρ; no "necessary condition" or "equivalently" claim is made about 𝔅_{ρ,k}. m10: the paper
+  quotes the printed 20-digit ball (radius < 10⁻³⁴). That ball includes the rounding of its midpoint, so the statement is rigorous;
+  the computed ball is smaller. m11: D₁, D₂ ∈ ℕ in Proposition 10.5.
+  m12: the Fejér credit is given in §1.4 and Remark 10.6, with the fat-Cantor example.
+
+### Code (new files in `code/`; outputs regenerated on 2026-12-09 and identical byte for byte; the four scripts take about 1.3 s in total)
+| File | md5 (script / output) | Provenance |
+|---|---|---|
+| `splittings.py` → `splittings.txt` | 72cf7076… / 8345749b… | blind `code_blind_B/split_check.py`, docstring renumbered; output identical to `split_check.out` |
+| `splittings_hand.py` → `splittings_hand.txt` | ab973580… / 3d5dad35… | blind `check_hand_proof.py`, imports `splittings`; output identical to `check_hand_proof.out` |
+| `certificate_arb.py` → `certificate_arb.txt` | 46b7a06c… / ca9de454… | blind `certify_witness.py`: labels renumbered, plus an Arb enclosure of λ_min(M_{[0,12)}) at the end; all numbers identical to `certify_witness.out` |
+| `certificate_exact.py` → `certificate_exact.txt` | 118a628a… / f84849ed… | hostile `code_hostile_B/check_propC.py`: steps (3)–(4) factored into functions, plus step (6), the exact certificate of the 26-element witness; numbers of (1)–(5) identical to `check_propC_out.txt` |
+
+`checks.py`, `checks.txt`, `smallest_case.py` and `smallest_case.txt` are unchanged. The data files total about 40 KB.
+
+### Items of version 2 and who checked them (second pass)
+| Item | Statement | Checked by |
+|---|---|---|
+| Lemma 10.1 | padding; c_test = 1/Φ_{1,2}, c′_test = 1/Φ₁ (Lemma D / R1) | **both**; the proof follows the blind (points ∓M4^j); the hostile's padding (−L8^j, L²8^j) is built in `certificate_exact.py` |
+| Proposition 10.3(a) | progressions in test-case unions have at most 9 terms, sharp (Proposition C(a) / R3(a)) | **both** (exhaustive checks: blind and hostile); hand proof **blind only** |
+| Proposition 10.3(b) | c_test(1/4) < 2.1212·10⁻¹⁵, C(J, A ∪ B) > 4.714·10¹⁴ (Proposition C(b) / R3(b)) | **both** (Arb certificate by the blind, exact certificate by the hostile) |
+| Proposition 10.5 | two-scale sets, C(E, Λ) ≤ Φ_F(k₁, R, μ(E)) (Proposition F / R2) | **both**; the proof and the constants follow the blind |
+| Remark 10.2(1) | Theorem 1.1 for 𝒵_{R1} × 𝒵_{R2} | **hostile only** |
+| Remark 10.2(2), (3) | the bijection is no restriction; (1, 2) and (1, 1) cases, (1, 1) the smallest open case | **hostile only** (its §5); the sentence on R(Λ₁) = 0 **new in the paper** |
+| Remark 10.4(1) | J is an arc: the certificate bounds c_test(1/4) but does not bear on the answer | **hostile only** |
+| Remark 10.4(2) | 9-term progression 1.177·10⁻¹¹; R(J_A ∪ J_B) = 13; [0, 12) gives 8.59·10⁻¹⁶ | values: **both** (9 terms, R = 13), hostile and constructor ([0, 12)); the Arb enclosure for [0, 12) and the comparison sentence **new in the paper** |
+| Remark 10.4(3) | 26-element configuration, c_test(1/4) < 1.3889·10⁻¹⁶; 20-element 1.6939·10⁻¹⁵ | **blind only**; our exact re-certification **new in the paper**; stated as not verified |
+| Remark 10.6 | outside Theorem 1.5 (fat Cantor set; E_D); a quantitative Fejér lemma | **hostile only** (E_D with k ≥ D/4); the exact count ⌈D/2⌉, the rotation argument and "up to null sets" **new in the paper** |
+| Lemma 10.7, Corollary 10.8 | Lemma B, Corollary B | **hostile only** |
+| Remark 10.9 | E_D ∈ 𝔅_{2,1}; (N2) on 𝔅_{ρ,k} with K(m′) = 2/β(m′); why no bound for C(E, Λ) follows | **hostile only** (Corollary B; obstruction "plausible", from the constructor's Missing Lemma E); wording **new in the paper** |
+| Remark 10.10 | \|X_E\|² = Σ_d \|X^{(d)}\|²; Missing Lemma A ⇔ Question 9.1 | **hostile only**; the count 48m(1−m)F_{1,2}(m)² above m − 1/(4F_{1,2}(m)) and the rank-one example **new in the paper** |
+| §1.6 | Verification paragraph | **new in the paper** (version 1 had none) |
+
+### Flagged items (for the paper audits)
+1. New in the paper and not checked by any audit:
+   - Remark 10.4(3): exact re-certification of the blind's 26-element witness. The paper says "re-certified … not among the
+     statements verified".
+   - Remark 10.4(2): Arb enclosure of λ_min(M_{[0,12)}) = 8.5854·10⁻¹⁶.
+   - Remark 10.6: the count ⌈D/2⌉ and the rotation argument; §1.6 says that the audit checked only k ≥ D/4.
+   - Remark 10.10: the explicit count and the rank-one example.
+   - Remark 10.2(3): the case R(Λ₁) = 0.
+   - Remark 10.9: the wording.
+   - §1.6 as a whole.
+2. Proofs that follow the blind reconstruction rather than `constructor_B.md` (which the hostile audited): Lemma 10.1,
+   Proposition 10.5 and the hand proof of Proposition 10.3(a); §1.6 says so. Remark 10.4(3) and the 20-element configuration are
+   blind-only.
+3. Omitted: Lemma T (not needed for any statement of the paper), the models, Conjecture S⁺, B5 and the B7 numerics. As a result,
+   the hostile's "within 1%" fix (m7) has nothing to apply to.
+4. Protocol note from `AUDIT.md`: the second-pass blind reconstruction inadvertently saw `NOTE.md` §§4–7 (nothing from the second
+   pass). §1.6 says that the reconstruction worked "without access to our proofs"; this holds for the second-pass statements.
+5. No overfull boxes. The page count rose from 16 to 22.
+
+## Version 1 (FINAL)
 - Target: zygmund-union (P005-Q3; problem N132). Nazarov's question whether the constant in Zygmund's theorem can depend only on
   μ(E) when Λ is a union of two spectra each satisfying (3.1), from *Local estimates for exponential polynomials and their
   applications to inequalities of the uncertainty principle type*, Algebra i Analiz 5 (1993), no. 4, 3–66 (N93); quoted verbatim
@@ -22,7 +125,7 @@
   in the sharper form [μ − s, μ + s] of `blind_reconstruction.md` (B5), and Theorem 1.5 follows the blind mechanism (inner sets
   with at most k arcs; W itself, with P ≤ k partition arcs).
 
-## Contents and status of the results
+### Contents and status of the results
 Numbering as in the compiled paper. "NEW AFAWCT" = new as far as we can tell.
 
 | Item | Statement | Status |
@@ -43,7 +146,7 @@ Numbering as in the compiled paper. "NEW AFAWCT" = new as far as we can tell.
 | §9, Question 9.1, Table 1 | test case Λ1 = A Sidon, Λ2 = {a + i(a)}: open; numerics for Erdős–Turán sets A_p (p ≤ 31, m = 1/4 and 1/2), consistent with the progression bounds (B1), (B2) | Question 9.1 OPEN; numerics are evidence only (`code/smallest_case.py`, `code/smallest_case.txt`); at m = 1/4, 38 of the 40 values are attained by preimages {dx ∈ F} of at most three arcs, covered uniformly by Thm. 1.5 |
 | §10 | question open in both forms; what a counterexample must look like | — |
 
-## Numerics and checks (evidence only)
+### Numerics and checks (evidence only)
 - `code/smallest_case.py` → `code/smallest_case.txt` (about 2 min, one thread, fixed seeds 1 and 2026; reproduced byte for byte):
   exact Gram matrices for sets E = {x : dx mod 1 ∈ F}, F a union of 2^15 cells, with χ̂_E(r) = χ̂_F(r/d)·[d | r].
   - Alternating minimization starts from an arc, a random set and four sublevel sets, and from the periodized arcs
@@ -60,7 +163,7 @@ Numbering as in the compiled paper. "NEW AFAWCT" = new as far as we can tell.
   unions of arcs; Lemma 4.1; Example 5.4; cluster counts of Theorems 1.2 and 1.3; Corollary 5.3; Corollary 1.4 and Remark 5.5 for
   q0 ∈ {1.05, 1.3, 2, 3}; Lemma 6.1(a),(b); Steps 2–3 of Theorem 1.5; the component count of extremal sets in Theorem 1.7.
 
-## References
+### References
 Nine items, bibliographic data checked (sources in `/tmp`, not in the repository): [BD] Collect. Math. 2006, Vol. Extra, 1–36
 (zbMATH 1107.30021); [ET] J. London Math. Soc. 16 (1941), no. 4, 212–215 (zbMATH; issue from Crossref); [HJ] Ergebnisse (3) 28,
 Berlin, 1994 (zbMATH 0827.42001; publisher omitted); [Ko] O. E. Kovrijkine, Ph.D. thesis, California Institute of Technology,
@@ -74,10 +177,10 @@ bibliography), locations by line number of the archived `paper.tex` (archive tim
 Comm. Math. Phys. 402 (2023), no. 2, 1513–1549 (zbMATH 1528.42012; Theorem 4.3 and Appendix A read); [Zy] Ann. Soc. Polon. Math.
 21 (1948), 52–69 (zbMATH 0032.06301). The printed translation of N93 was not compared with the draft (no page numbers are used).
 
-## Status
+### Status
 **FINAL** (passed two independent paper audits; both re-reviews PASS on main.tex md5 5e65a451…, main.pdf md5 db063645…; `REVISIONS.md`).
 
-## Audits
+### Audits
 - 2026-12-06 18:52 PT: paper audit 1 (bc-75a25a7a…) and paper audit 2 (bc-451ea748…) launched. Statements beyond the verified list get blind checks:
   audit 1 re-derives the sharpness claims of Remarks 6.2–6.3 (and checks the explicit constants of Remark 5.2); audit 2 re-derives the direct proof
   of Corollary 1.4 and the anchoring bound of Remark 5.5 (and checks Example 5.4, Corollary 5.3) before reading the paper's arguments.
