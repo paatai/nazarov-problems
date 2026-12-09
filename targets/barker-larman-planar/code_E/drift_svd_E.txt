@@ -1,0 +1,49 @@
+# ../code_A/hp_gn_coeffs_d0.2_M256.txt: delta=0.2, a_max=0.18019, window a>0.1a_max: [-5.258,4.699] L=9.958
+  K=4003 sine modes, Mt=656; j_* = 0.18/delta^2 = 4.5
+  band 1..  40: sigma_min = 1.95616   (LO min_j sigma_j = 1.95297;  sigma_min/sqrt(delta) = 4.3741)
+  band 1..  80: sigma_min = 1.95616   (LO min_j sigma_j = 1.95297;  sigma_min/sqrt(delta) = 4.3741)
+  band 1.. 160: sigma_min = 1.95616   (LO min_j sigma_j = 1.95297;  sigma_min/sqrt(delta) = 4.3741)
+  high band 40..160 (8.9..35.6 j_*): sigma_min = 3.26624   (LO min = 4.19057;  sqrt(2L) = 4.4626)
+# ../code_A/hp_gn_coeffs_d0.2_M256.txt: delta=0.2, a_max=0.18019, window a>0.3a_max: [-3.358,2.762] L=6.121
+  K=1244 sine modes, Mt=336; j_* = 0.18/delta^2 = 4.5
+  band 1..  20: sigma_min = 1.90569   (LO min_j sigma_j = 1.90649;  sigma_min/sqrt(delta) = 4.2613)
+  band 1..  80: sigma_min = 1.90568   (LO min_j sigma_j = 1.90649;  sigma_min/sqrt(delta) = 4.2612)
+  high band 20..80 (4.4..17.8 j_*): sigma_min = 2.37505   (LO min = 3.23326;  sqrt(2L) = 3.4987)
+# ../code_A/hp_gn_coeffs_d0.12_M256.txt: delta=0.12, a_max=0.10875, window a>0.1a_max: [-8.842,8.330] L=17.171
+  K=4312 sine modes, Mt=416; j_* = 0.18/delta^2 = 12.5
+  band 1..  12: sigma_min = 1.60053   (LO min_j sigma_j = 1.59988;  sigma_min/sqrt(delta) = 4.6203)
+  band 1..  50: sigma_min = 1.60053   (LO min_j sigma_j = 1.59988;  sigma_min/sqrt(delta) = 4.6203)
+  band 1.. 100: sigma_min = 1.60053   (LO min_j sigma_j = 1.59988;  sigma_min/sqrt(delta) = 4.6203)
+  high band 25..100 (2.0..8.0 j_*): sigma_min = 4.52068   (LO min = 5.48480;  sqrt(2L) = 5.8603)
+# ../code_A/hp_gn_coeffs_d0.08_M256.txt: delta=0.08, a_max=0.07318, window a>0.1a_max: [-13.288,12.776] L=26.064
+  K=9142 sine modes, Mt=576; j_* = 0.18/delta^2 = 28.1
+  band 1..  28: sigma_min = 1.34064   (LO min_j sigma_j = 1.34038;  sigma_min/sqrt(delta) = 4.7399)
+  band 1..  84: sigma_min = 1.34064   (LO min_j sigma_j = 1.34038;  sigma_min/sqrt(delta) = 4.7399)
+  band 1.. 140: sigma_min = 1.34064   (LO min_j sigma_j = 1.34038;  sigma_min/sqrt(delta) = 4.7399)
+  high band 56..140 (2.0..5.0 j_*): sigma_min = 5.96507   (LO min = 6.74997;  sqrt(2L) = 7.2200)
+# ../code_A/hp_gn_coeffs_d0.2_M256.txt: delta=0.2, a_max=0.18019, window a>0.1a_max: [-5.258,4.699] L=9.958
+  K=1015 sine modes, Mt=176; j_* = 0.18/delta^2 = 4.5
+  band 1..   2: sigma_min = 1.95615   (LO min_j sigma_j = 1.95297;  sigma_min/sqrt(delta) = 4.3741)
+  band 1..  10: sigma_min = 1.95615   (LO min_j sigma_j = 1.95297;  sigma_min/sqrt(delta) = 4.3741)
+  band 1..  40: sigma_min = 1.95614   (LO min_j sigma_j = 1.95297;  sigma_min/sqrt(delta) = 4.3741)
+  high band 10..40 (2.2..8.9 j_*): sigma_min = 3.32714   (LO min = 4.19057;  sqrt(2L) = 4.4626)
+# ../code_A/hp_gn_coeffs_d0.08_M256.txt: delta=0.08, a_max=0.07318, window a>0.1a_max: [-13.288,12.776] L=26.064
+  K=26084 sine modes, Mt=1616; j_* = 0.18/delta^2 = 28.1
+  band 1..  28: sigma_min = 1.34063   (LO min_j sigma_j = 1.34038;  sigma_min/sqrt(delta) = 4.7398)
+  high band 140..400 (5.0..14.2 j_*): sigma_min = 5.90289   (LO min = 6.96456;  sqrt(2L) = 7.2200)
+# ../code_A/hp_gn_coeffs_d0.12_M256.txt: delta=0.12, a_max=0.10875, window a>0.1a_max: [-8.842,8.330] L=17.171
+  K=12898 sine modes, Mt=1216; j_* = 0.18/delta^2 = 12.5
+  band 1..  12: sigma_min = 1.60052   (LO min_j sigma_j = 1.59988;  sigma_min/sqrt(delta) = 4.6203)
+  high band 100..300 (8.0..24.0 j_*): sigma_min = 4.44928   (LO min = 5.66089;  sqrt(2L) = 5.8603)
+# ../code_A/hp_gn_coeffs_d0.08_M256.txt: delta=0.08, a_max=0.07318, window a>0.1a_max: [-13.288,12.776] L=26.064
+  K=65180 sine modes, Mt=4016; j_* = 0.18/delta^2 = 28.1
+  band 1..  28: sigma_min = 1.34063   (LO min_j sigma_j = 1.34038;  sigma_min/sqrt(delta) = 4.7398)
+  high band 400..1000 (14.2..35.6 j_*): sigma_min = 5.33699   (LO min = 7.07099;  sqrt(2L) = 7.2200)
+# ../code_A/hp_gn_coeffs_d0.2_M256.txt: delta=0.2, a_max=0.18019, window a>0.1a_max: [-5.258,4.699] L=9.958
+  K=15952 sine modes, Mt=2576; j_* = 0.18/delta^2 = 4.5
+  band 1..   2: sigma_min = 1.95618   (LO min_j sigma_j = 1.95297;  sigma_min/sqrt(delta) = 4.3741)
+  high band 160..640 (35.6..142.2 j_*): sigma_min = 3.33779   (LO min = 4.37306;  sqrt(2L) = 4.4626)
+# ../code_A/hp_gn_coeffs_d0.2_M256.txt: delta=0.2, a_max=0.18019, window a>0.1a_max: [-5.258,4.699] L=9.958
+  K=39850 sine modes, Mt=6416; j_* = 0.18/delta^2 = 4.5
+  band 1..   2: sigma_min = 1.95618   (LO min_j sigma_j = 1.95297;  sigma_min/sqrt(delta) = 4.3742)
+  high band 640..1600 (142.2..355.6 j_*): sigma_min = 3.21057   (LO min = 4.42015;  sqrt(2L) = 4.4626)

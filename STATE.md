@@ -1203,6 +1203,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   rotation-invariant, not a rigid image of a product ⟹ Problem prob:nonproduct answered negatively; C3 — κ* continuous with range (1, 1+β): every growth
   exponent in (d, d+β) occurs; C5 — Theorem L's exponents lie in (1+β/2, 1+β); C6 — self-similar half-line measures with (H1) need κ ≥ 1+β/2, equality
   only for c t₊^{β/2} dt (Conjecture conj:growth in this class). Hostile C (bc-e596f815…) and blind C (bc-78cfaa5d…; R1–R4) launched.
+  N116 constructor E done (10:45 PT): exact counterexample NOT proved; reductions (fold constraint = hyperplane; one drift equation), conditional route
+  via Ekeland–Séré + uniform tame right inverse, high-band non-invariance at a fixed body (modulo an uncertified monotonicity); recorded unaudited in
+  AUDIT.md; no audit commissioned; N116 status unchanged.
 
 ## Twenty-sixth wave (launched 2026-12-09 10:04 PT; ~3 h time box, ≤ 2 cores at nice 10, save within 20 min; all STILL OPEN)
 - ad-regular-zbar-kernel (N053, third pass): constructor C (bc-fe8d1b19…): self-similar sets with touching cells (OSC), else a non-self-similar class.

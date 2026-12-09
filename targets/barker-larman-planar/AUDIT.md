@@ -80,3 +80,16 @@ body; independently ≤ 3.763·10⁻⁵⁸); the other five δ values were repro
 compactness reduction, for pairs (K, R_{π/2}K) in the stated class), §2 (Props 7–10, with fixes), §3 (rules out only the fixed-space scheme with a
 Lipschitz Z₂ bound for the ℓ-form, with fixes). Lemma L* (an exact counterexample) remains unproved; the remaining step L*₁ needs a tame right inverse
 and a Nash–Moser argument. **N116 stays PARTIAL (modest)**, with the numerical near-counterexamples upgraded to rigorous ones.
+
+## Constructor E (exact counterexample attempt; `constructor_E.md`, 10:45 PT)
+An exact counterexample is NOT proved. Recorded unaudited: in the doubly symmetric class the phase-2 fold constraint is the hyperplane ρ(π/4) = √2,
+and the linearization reduces to one drift equation on the orbit circle with end jets matched at all orders [proved, unaudited]; with the
+Ekeland–Séré theorem a uniform tame right inverse L*₁(δ) would give exact counterexamples for all small δ [conditional]; Route 2 with explicit
+constants and closing L*₂ by finite computation [failed]; by duality, L² drift inversion is a non-invariance inequality for the twist t ↦ t + a(t),
+proved on each high dyadic band at a fixed body with a non-explicit constant, assuming a monotonicity of a(t) observed numerically [proved modulo
+an uncertified numerical hypothesis]; high-band constant in [1.01, 1.17] up to orbit frequency 1600 [numerical].
+
+## Coordinator's decision (10:45 PT)
+No audit commissioned (reductions and conditional statements only). **N116 stays PARTIAL (modest)** with the verified rigorous ε-counterexamples.
+Smallest missing estimate: a quantitative non-invariance (drift-inversion) bound across all frequency scales, uniform in δ.
+

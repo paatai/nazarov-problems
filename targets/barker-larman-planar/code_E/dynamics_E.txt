@@ -1,0 +1,100 @@
+# ../code_A/hp_gn_coeffs_d0.08_M256.txt
+delta = c2 = 0.08,  rho(pi/4) - sqrt2 = 2.220e-16
+sigma(0) - pi/2 = 4.441e-16,  sigma(pi/2) - pi = 0.000e+00
+chi'(0), chi'(pi/2)   = 0.7966904130  1.2551927124   (product 1.0000000004)
+psi'(0), psi'(pi/2)   = 1.2551927121  0.7966904130
+tau'(0)-1, tau'(pi/2)-1 = -3.043e-10  2.876e-11   (area identity: exact solutions give 0)
+chi(pi/4)-pi/4 = -0.116644,  psi(pi/4)-pi/4 = 0.108300,  tau(pi/4)-pi/4 = -8.550e-03
+attractor of chi: 0.0000 (multiplier 0.796690); repeller 1.5708; tau moves toward 0
+check t(chi x) - t(x) - 1: max 1.42e-14
+Fatou-time span of I0 at 1e-3 from the ends: t in [-27.91, 28.41]
+drift a(t): min 2.1106e-04, max 0.073180 at x = 0.8482;  a_max/delta = 0.9147
+  ratio (tau-id)/(chi-id) max = 0.073303;  (2/3) max|w| = 0.074984;  max|w|/delta = 1.40596
+  one-signed drift: True
+  sup|da/dt| = 0.00847 = 1.3237 delta^2;  Fatou width of {a > a_max/2} = 11.367 = 0.9094/delta
+  j=1: 1/(2 sin(pi j a_max)) = 2.1941 = 0.1755/delta
+  j=2: 1/(2 sin(pi j a_max)) = 1.1267 = 0.0901/delta
+   x=0.050  t=  13.170  a=0.006717  (tau-id)/(chi-id)=0.007506  (2/3)|w|=0.007668
+   x=0.200  t=   7.081  a=0.025988  (tau-id)/(chi-id)=0.028833  (2/3)|w|=0.029709
+   x=0.400  t=   3.919  a=0.048386  (tau-id)/(chi-id)=0.052526  (2/3)|w|=0.054254
+   x=0.785  t=   0.247  a=0.072611  (tau-id)/(chi-id)=0.073298  (2/3)|w|=0.074984
+   x=1.000  t=  -1.634  a=0.069717  (tau-id)/(chi-id)=0.067052  (2/3)|w|=0.068411
+   x=1.200  t=  -3.782  a=0.054219  (tau-id)/(chi-id)=0.050058  (2/3)|w|=0.051155
+   x=1.400  t=  -7.303  a=0.027756  (tau-id)/(chi-id)=0.024922  (2/3)|w|=0.025491
+   x=1.500  t= -11.178  a=0.011824  (tau-id)/(chi-id)=0.010546  (2/3)|w|=0.010763
+
+# ../code_A/hp_gn_coeffs_d0.12_M256.txt
+delta = c2 = 0.12,  rho(pi/4) - sqrt2 = -2.220e-16
+sigma(0) - pi/2 = -2.220e-16,  sigma(pi/2) - pi = 0.000e+00
+chi'(0), chi'(pi/2)   = 0.7098065740  1.4088345153   (product 1.0000000006)
+psi'(0), psi'(pi/2)   = 1.4088345153  0.7098065740
+tau'(0)-1, tau'(pi/2)-1 = 2.876e-11  -8.227e-11   (area identity: exact solutions give 0)
+chi(pi/4)-pi/4 = -0.176632,  psi(pi/4)-pi/4 = 0.158371,  tau(pi/4)-pi/4 = -1.926e-02
+attractor of chi: 0.0000 (multiplier 0.709807); repeller 1.5708; tau moves toward 0
+check t(chi x) - t(x) - 1: max 8.88e-15
+Fatou-time span of I0 at 1e-3 from the ends: t in [-18.35, 18.84]
+drift a(t): min 2.9802e-04, max 0.108746 at x = 0.8851;  a_max/delta = 0.9062
+  ratio (tau-id)/(chi-id) max = 0.109071;  (2/3) max|w| = 0.111690;  max|w|/delta = 1.39612
+  one-signed drift: True
+  sup|da/dt| = 0.01928 = 1.3390 delta^2;  Fatou width of {a > a_max/2} = 7.434 = 0.8921/delta
+  j=1: 1/(2 sin(pi j a_max)) = 1.4924 = 0.1791/delta
+  j=2: 1/(2 sin(pi j a_max)) = 0.7920 = 0.0950/delta
+   x=0.050  t=   8.738  a=0.009463  (tau-id)/(chi-id)=0.011169  (2/3)|w|=0.011687
+   x=0.200  t=   4.716  a=0.036491  (tau-id)/(chi-id)=0.042645  (2/3)|w|=0.045116
+   x=0.400  t=   2.639  a=0.068303  (tau-id)/(chi-id)=0.077439  (2/3)|w|=0.081673
+   x=0.785  t=   0.241  a=0.106639  (tau-id)/(chi-id)=0.109020  (2/3)|w|=0.111690
+   x=1.000  t=  -0.986  a=0.105642  (tau-id)/(chi-id)=0.100404  (2/3)|w|=0.102272
+   x=1.200  t=  -2.392  a=0.084249  (tau-id)/(chi-id)=0.075029  (2/3)|w|=0.077112
+   x=1.400  t=  -4.707  a=0.043786  (tau-id)/(chi-id)=0.037221  (2/3)|w|=0.038750
+   x=1.500  t=  -7.266  a=0.018719  (tau-id)/(chi-id)=0.015731  (2/3)|w|=0.016401
+
+# ../code_A/hp_gn_coeffs_d0.2_M256.txt
+delta = c2 = 0.2,  rho(pi/4) - sqrt2 = 0.000e+00
+sigma(0) - pi/2 = 2.220e-16,  sigma(pi/2) - pi = 8.882e-16
+chi'(0), chi'(pi/2)   = 0.5595076980  1.7872855067   (product 0.9999999994)
+psi'(0), psi'(pi/2)   = 1.7872855069  0.5595076982
+tau'(0)-1, tau'(pi/2)-1 = -8.227e-11  -3.043e-10   (area identity: exact solutions give 0)
+chi(pi/4)-pi/4 = -0.296230,  psi(pi/4)-pi/4 = 0.249798,  tau(pi/4)-pi/4 = -5.323e-02
+attractor of chi: 0.0000 (multiplier 0.559508); repeller 1.5708; tau moves toward 0
+check t(chi x) - t(x) - 1: max 6.22e-15
+Fatou-time span of I0 at 1e-3 from the ends: t in [-10.66, 11.12]
+drift a(t): min 4.3694e-04, max 0.180193 at x = 0.9676;  a_max/delta = 0.9010
+  ratio (tau-id)/(chi-id) max = 0.180617;  (2/3) max|w| = 0.182276;  max|w|/delta = 1.36707
+  one-signed drift: True
+  sup|da/dt| = 0.05660 = 1.4149 delta^2;  Fatou width of {a > a_max/2} = 4.229 = 0.8458/delta
+  j=1: 1/(2 sin(pi j a_max)) = 0.9322 = 0.1864/delta
+  j=2: 1/(2 sin(pi j a_max)) = 0.5523 = 0.1105/delta
+   x=0.050  t=   5.164  a=0.013802  (tau-id)/(chi-id)=0.018176  (2/3)|w|=0.020506
+   x=0.200  t=   2.807  a=0.052785  (tau-id)/(chi-id)=0.068496  (2/3)|w|=0.078102
+   x=0.400  t=   1.602  a=0.099493  (tau-id)/(chi-id)=0.123655  (2/3)|w|=0.137432
+   x=0.785  t=   0.229  a=0.168122  (tau-id)/(chi-id)=0.179675  (2/3)|w|=0.182276
+   x=1.000  t=  -0.471  a=0.179735  (tau-id)/(chi-id)=0.170252  (2/3)|w|=0.168610
+   x=1.200  t=  -1.279  a=0.152315  (tau-id)/(chi-id)=0.127827  (2/3)|w|=0.130295
+   x=1.400  t=  -2.624  a=0.081384  (tau-id)/(chi-id)=0.061955  (2/3)|w|=0.067326
+   x=1.500  t=  -4.123  a=0.034866  (tau-id)/(chi-id)=0.025862  (2/3)|w|=0.028748
+
+# ../code_A/hp_gn_coeffs_d0.25_M256.txt
+delta = c2 = 0.25,  rho(pi/4) - sqrt2 = 0.000e+00
+sigma(0) - pi/2 = 2.220e-16,  sigma(pi/2) - pi = 0.000e+00
+chi'(0), chi'(pi/2)   = 0.4740736759  2.1093767701   (product 0.9999999992)
+psi'(0), psi'(pi/2)   = 2.1093767701  0.4740736760
+tau'(0)-1, tau'(pi/2)-1 = -6.374e-10  -1.933e-10   (area identity: exact solutions give 0)
+chi(pi/4)-pi/4 = -0.367742,  psi(pi/4)-pi/4 = 0.300822,  tau(pi/4)-pi/4 = -8.166e-02
+attractor of chi: 0.0000 (multiplier 0.474074); repeller 1.5708; tau moves toward 0
+check t(chi x) - t(x) - 1: max 2.66e-15
+Fatou-time span of I0 at 1e-3 from the ends: t in [-8.26, 8.65]
+drift a(t): min 5.0482e-04, max 0.226261 at x = 1.0265;  a_max/delta = 0.9050
+  ratio (tau-id)/(chi-id) max = 0.225326;  (2/3) max|w| = 0.223624;  max|w|/delta = 1.34175
+  one-signed drift: True
+  sup|da/dt| = 0.09205 = 1.4728 delta^2;  Fatou width of {a > a_max/2} = 3.251 = 0.8128/delta
+  j=1: 1/(2 sin(pi j a_max)) = 0.7663 = 0.1916/delta
+  j=2: 1/(2 sin(pi j a_max)) = 0.5056 = 0.1264/delta
+   x=0.050  t=   4.020  a=0.015889  (tau-id)/(chi-id)=0.022515  (2/3)|w|=0.027256
+   x=0.200  t=   2.191  a=0.060398  (tau-id)/(chi-id)=0.083878  (2/3)|w|=0.101508
+   x=0.400  t=   1.255  a=0.113832  (tau-id)/(chi-id)=0.149993  (2/3)|w|=0.173075
+   x=0.785  t=   0.193  a=0.199231  (tau-id)/(chi-id)=0.222046  (2/3)|w|=0.223624
+   x=1.000  t=  -0.347  a=0.225789  (tau-id)/(chi-id)=0.217197  (2/3)|w|=0.208527
+   x=1.200  t=  -0.974  a=0.201794  (tau-id)/(chi-id)=0.165637  (2/3)|w|=0.164740
+   x=1.400  t=  -2.018  a=0.111049  (tau-id)/(chi-id)=0.079092  (2/3)|w|=0.087969
+   x=1.500  t=  -3.182  a=0.047709  (tau-id)/(chi-id)=0.032451  (2/3)|w|=0.038137
+

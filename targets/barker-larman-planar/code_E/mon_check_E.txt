@@ -1,0 +1,16 @@
+# ../code_A/hp_gn_coeffs_d0.08_M256.txt: delta=0.08, W=[-13.288,12.776], a_max=0.07318, 2+3a_max=2.220
+  sign changes of a' on W: 1 at t = [-0.289]
+  longest stretch with +a' > 0.02 max|a'|: [-13.288,-0.332]  length 12.956;  min |a'| there = 1.699e-04
+  longest stretch with -a' > 0.02 max|a'|: [-0.247,12.776]  length 13.023;  min |a'| there = 1.695e-04
+# ../code_A/hp_gn_coeffs_d0.12_M256.txt: delta=0.12, W=[-8.842,8.330], a_max=0.10875, 2+3a_max=2.326
+  sign changes of a' on W: 1 at t = [-0.314]
+  longest stretch with +a' > 0.02 max|a'|: [-8.842,-0.341]  length 8.501;  min |a'| there = 3.863e-04
+  longest stretch with -a' > 0.02 max|a'|: [-0.286,8.330]  length 8.616;  min |a'| there = 3.859e-04
+# ../code_A/hp_gn_coeffs_d0.2_M256.txt: delta=0.2, W=[-5.258,4.699], a_max=0.18019, 2+3a_max=2.541
+  sign changes of a' on W: 1 at t = [-0.361]
+  longest stretch with +a' > 0.02 max|a'|: [-5.258,-0.376]  length 4.882;  min |a'| there = 1.135e-03
+  longest stretch with -a' > 0.02 max|a'|: [-0.346,4.699]  length 5.045;  min |a'| there = 1.133e-03
+# ../code_A/hp_gn_coeffs_d0.25_M256.txt: delta=0.25, W=[-4.173,3.539], a_max=0.22626, 2+3a_max=2.679
+  sign changes of a' on W: 1 at t = [-0.421]
+  longest stretch with +a' > 0.02 max|a'|: [-4.173,-0.431]  length 3.742;  min |a'| there = 1.845e-03
+  longest stretch with -a' > 0.02 max|a'|: [-0.410,3.539]  length 3.949;  min |a'| there = 1.848e-03
