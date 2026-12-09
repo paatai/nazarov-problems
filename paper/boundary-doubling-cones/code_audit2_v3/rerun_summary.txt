@@ -1,0 +1,20 @@
+Audit 2 (v3): reruns of the scripts in code/ (one thread: OMP/OPENBLAS/MKL_NUM_THREADS=1; nice -n 10; three jobs in parallel on separate cores)
+command per script: { time nice -n 10 python3 -u -B code/<script>.py > rerun_<name>.txt ; } 2> rerun_<name>.time
+
+certify_gauge: exit 'DONE 0'; real 2m46.737s
+independent_check: exit 'DONE 0'; real 2m20.069s
+spiral_pencil_fem: exit 'DONE 0'; real 0m10.637s
+
+certify_gauge.py vs code/certify_gauge_output.txt: byte-identical
+independent_certificate_check.py vs code/independent_certificate_check_output.txt: byte-identical
+spiral_pencil_fem.py vs code/spiral_pencil_fem_output.txt: all summary lines identical; eigenvalue tables identical to 6 decimals, differences only in round-off columns (residuals ~1e-15..1e-13, 4th decimal of two quadratic-form columns, sign of zero imaginary parts)
+
+certified bounds (certify_gauge): Summary: [0.99,1.04]: tau<=0.9035 OK; [1.04,1.08]: tau<=0.9377 OK; [1.08,1.12]: tau<=0.9717 OK; [1.12,1.15]: tau<=0.9972 OK; [1.15,1.17]: tau<=1.0141 FAIL
+containment margins: certified max F <= -1.325e-02;certified max F <= -1.362e-02;certified max F <= -1.319e-02;certified max F <= -1.357e-02;certified max F <= -1.406e-02;
+gradient errors: 8.67e-16 9.09e-16 1.17e-15 9.82e-16 1.12e-15 
+tiling: 5/5 intervals with 144/144 edges and all triangles positively oriented
+independent check: sup tau <= 0.8903 sup tau <= 0.9235 sup tau <= 0.9565 sup tau <= 0.9811   OVERALL: Cor. 4.9 independently confirmed
+FEM headline (P1, n=64): lambda1(Sigma)=3.831348  gamma1=2.020235  m_X(mesh)=1.000000
+FEM beta=2 (P3 high): max |arg mu| among these = 52.15 deg at mu = 19.7767+25.4517j; theta* = 63.43 deg; pi/4 = 45 deg
+
+Paper (Remark 10.25, 10.28): 157 s / 139 s / 10 s on one core; this rerun: 167 s / 140 s / 11 s (consistent; nice 10 with parallel load).

@@ -1,0 +1,57 @@
+Audit 2 (v3): clean build of main.tex in a scratch copy (/tmp/bdc_v3_audit2), 3 x 'nice -n 10 pdflatex -interaction=nonstopmode -halt-on-error'
+main.tex md5 (workspace and scratch):
+fe31f3e69612028c5349f563ff288290  /workspace/paper/boundary-doubling-cones/main.tex
+fe31f3e69612028c5349f563ff288290  main.tex
+
+pass exit codes:
+Output written on main.pdf (35 pages, 669922 bytes).
+Output written on main.pdf (35 pages, 693002 bytes).
+Output written on main.pdf (35 pages, 693005 bytes).
+
+warnings in final main.log (undefined/multiply defined references, citations, rerun requests, over/underfull boxes):
+370:Underfull \vbox (badness 10000) has occurred while \output is active []
+381:Overfull \hbox (2.47836pt too wide) in paragraph at lines 1291--1292
+
+pdfinfo:
+Title:           The boundary doubling index at conical points of Lipschitz domains
+Subject:         
+Keywords:        
+Author:          Curated by Paata Ivanisvili
+Creator:         
+Producer:        
+Pages:           35
+
+text of the scratch build vs committed main.pdf (pdftotext -layout):
+  identical
+committed main.pdf md5: 14866729d981a63339559e433531c35d (scratch build differs only in CreationDate/ModDate)
+
+numbering from main.aux (label -> number, page):
+  lem:trig -> 10.11 (p. 26)
+  thm:Y -> Y (p. 26)
+  lem:order -> 10.15 (p. 28)
+  lem:quotient -> 10.16 (p. 28)
+  lem:PL -> 10.17 (p. 28)
+  thm:U -> U (p. 28)
+  lem:gauge -> 10.19 (p. 29)
+  thm:Uprime -> U$'$ (p. 30)
+  prop:orbits -> 10.20 (p. 30)
+  prop:strict -> 10.21 (p. 30)
+  cor:beyond -> 10.22 (p. 31)
+  cor:explicit -> 10.23 (p. 31)
+  eq:chart -> 10.24 (p. 31)
+  rem:certificate -> 10.25 (p. 32)
+  rem:gaugenum -> 10.26 (p. 32)
+  lem:regular -> 10.27 (p. 32)
+  prop:P -> P (p. 32)
+  rem:modesnum -> 10.28 (p. 33)
+  rem:C1 -> 11.1 (p. 33)
+
+company names in PDF text (case-insensitive scan for an unrefereed 2026 preprint, an AI lab, a web search engine, an industrial research lab, an AI lab, an AI assistant, an AI assistant, an industrial research lab, NVIDIA, Amazon, an AI tool, an AI tool, an AI tool, Copilot):
+2193:Acknowledgments. This work was done with Grok Bot and Cursor agents.
+
+author line / acknowledgment in PDF text:
+5:                                                    Curated by Paata Ivanisvili
+2193:Acknowledgments. This work was done with Grok Bot and Cursor agents.
+
+citation counts in main.tex (\cite occurrences per bibitem key):
+  AE: 4, AEK: 3, AIM: 1, AN: 3, CZ: 8, FF: 2, GGK: 1, GT: 5, Ho: 1, Ke: 0, KL: 7, KMR: 2, KN: 8, Ko: 2, KZ: 2, KZ2: 1, La: 1, LMNN: 23, Ma: 2, Po: 1, RS: 1, Si: 2, Ti: 2, Vi: 1, ZZ: 11

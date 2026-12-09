@@ -1,0 +1,36 @@
+(1) Lemma 10.11: window lower bound g0 * sum ||q_k||^2
+   266 random cases with g0 >= 1e-6 (134 near-singular cases skipped; smallest g0 used = 1.03e-06);
+   K <= 6 frequencies, coefficients in C^n, n <= 5, windows s in [-200,200] (step 0.2) and 500 random |s| <= 1e4:
+   min over cases and windows of (window integral) / (g0 * sum||q_k||^2) = 1.000000  (>= 1 required)
+   Gram identity vs Gauss-Legendre quadrature: max relative discrepancy = 6.53e-12
+   near-singular case in 60-digit arithmetic (nu = 0, 0.01, 0.025, 0.04): g0 = 1.0546e-16; min ratio over 40 coefficient draws x 25 windows = 1.1800152e+13  (>= 1 required)
+   sharpness (nu = 0, 0.3, 1.1): g0 = 5.017048e-05; window s=1 with q = eigenvector (x) e: integral / (g0 sum||q||^2) = 0.999999999996
+
+(2) Lemma 10.15: sup_z log|(1+z) exp(-z+z^2/2)| / |z|^q
+   q = 2.00: sup ratio = 1.0000  (paper: <= 9)
+   q = 2.25: sup ratio = 0.8520  (paper: <= 9)
+   q = 2.50: sup ratio = 0.7400  (paper: <= 9)
+   q = 2.75: sup ratio = 0.6513  (paper: <= 9)
+   q = 3.00: sup ratio = 0.5789  (paper: <= 9)
+
+(3) Lemma 10.13: l(l+1) + 1/4 >= (sqrt k - 1/2)^2 >= k/4 for l^2 < k <= (l+1)^2
+   holds for k = 1..200000: True
+
+(4) small constants
+   64 e = 173.9700 < 174: True
+   (1+|mu|) <= (1+1/g1) max(|mu|, g1) on a grid: True
+   (1+|mu|)^2 <= 8(|mu|^2+1/4) on a grid: True
+   (1/2pi) int dtau/((1+sigma)^2+tau^2)^2 at sigma=0.0: 0.2500 <= 1
+   (1/2pi) int dtau/((1+sigma)^2+tau^2)^2 at sigma=1.0: 0.0312 <= 1
+   (1/2pi) int dtau/((1+sigma)^2+tau^2)^2 at sigma=10.0: 0.0002 <= 1
+
+(5) thresholds
+   (1 + 0.8^2)^(1/2) = 1.2806
+   (1 + 0.7^2)^(1/2) = 1.2207
+   (1 + 1.3^2)^(1/2) = 1.6401
+
+(6) Remark 10.28: range of N for a = 3.405, nu = 0.641, |c|/||phi||^2 = 0.615
+   N ranges over [5.459, 6.755] (paper: about 5.46 and 6.75); mean level (2+2a)log2 = 6.107
+
+(7) Theorem Y: G(s) closed form vs quadrature
+   max relative difference over three s: 4.12e-11
