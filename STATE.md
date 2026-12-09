@@ -464,7 +464,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   44f71c04…; 14 pp.; six required fixes + optional; a new grid check shows the N = 32 table entries vary by up to 3·10⁻³, table unchanged);
   confirmation by auditor 1: PASS (16:03 PT; the grid-dependence sentence fixes the table's precision; 8192² runs confirm); auditor 2: FAIL (16:08 PT;
   the §9(d) table prints the N = 32 D(b) entries to three decimals but the third decimal is off by up to 3 units → round to −0.88, 0.96, −1.69, 2.00);
-  revision 2 launched.
+  revision 2 (bc-f56df657…) running, then confirmations by both auditors.
 - spherical-harmonic-components (P067-Q14 / N089): limsup n^{-2} max N(g) for nodal components of spherical harmonics (known [1/4, 0.691−δ]).
   Constructor A done (11:50 PT; unaudited; commit 7d33e95, constructor_A.md md5 58db3c21…): Prop 1 (N lower semicontinuous; max N = max over
   nonsingular g of D − 1), Prop 2 (resolution formula), Thm 3 (g near Y_{n,m} has N ≤ m(n−m+1): the EJN count is exactly optimal near separable
