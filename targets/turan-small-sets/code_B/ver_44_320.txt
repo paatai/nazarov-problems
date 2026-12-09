@@ -1,0 +1,1 @@
+m=4 s=4 x=0.05 D=320.0: R (optimizer grid, double) = 2.424726e+00; R (4x finer grid, 40 digits, E = top-x set) = 2.412628e+00; max|c| = 6.439e-01
