@@ -1001,7 +1001,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   corollary (proof by the writer), restricted ML-B; Remark 11.8 blind-only (labelled); unaudited: Lemma 11.4(b), Cor. 11.7 for C ≥ 3/2, the
   verification subsection; Ledoux/Steinhagen/Ash–De Carli not re-read); source, STATUS, code committed, main.pdf held back; paper audits v3 launched.
   Paper v3 audits: 1 PASS WITH FIXES (6: 'classical' only for polygons ×3; 'heuristically' for general random protrusions ×2; C ≥ 2 after Problem
-  13.2); 2 PASS WITH FIXES (C ≥ 2 in three places). Revision 1 merged (05:23 PT; md5 26ea66f4… / f68877e5…; 39 pp.); confirmations launched.
+  13.2); 2 PASS WITH FIXES (C ≥ 2 in three places). Revision 1 merged (05:23 PT; md5 26ea66f4… / f68877e5…; 39 pp.); both confirmations PASS → **PAPER v3 FINAL** (05:26 PT; 39 pp.).
   N233 constructor B done (03:10 PT; unaudited): q:main open; proved for two new classes — B1/B2: every fixed E independent of A_n (w.h.p.,
   uniformly, polynomial rate; arc extremal when 1/(1−p) ∉ ℤ) and deterministic families of n^O(1) sets; B4/B4′: rank-K Bohr-type sets with
   k ≲ n^((1−p−ε)/K)/log n arcs (via Bourgain/Talagrand as in the paper), incl. the paper's open test family (rank-2 boxes). Gap: adaptive sets.

@@ -1,6 +1,6 @@
 # Status — paper/lattice-lebesgue
 
-## Version 3, revision 1 — awaiting confirmation by both paper auditors (2026-12-09 05:23 PT, coordinator: merged both audits' required fixes; `main.tex` md5 26ea66f456d9e83f76e481d5bd8f2d88, `main.pdf` md5 f68877e5445a36eb2890a18cfa0c299e, 39 pp.; see REVISIONS.md). History: Version 3: draft (awaiting two paper audits)
+## FINAL (version 3; 2026-12-09 05:26 PT). Version 3, revision 1 passed both paper audits: audit 1 (`AUDIT_paper_1_v3.md`) PASS WITH FIXES → confirmation PASS; audit 2 (`AUDIT_paper_2_v3.md`) PASS WITH FIXES → confirmation PASS. `main.tex` md5 26ea66f456d9e83f76e481d5bd8f2d88, `main.pdf` md5 f68877e5445a36eb2890a18cfa0c299e, 39 pp. History: Version 3: draft (awaiting two paper audits)
 - Written 2026-12-09, 12:18–13:00 UTC, in place (`main.tex`, `main.pdf`), from the third-round record in
   `targets/lattice-lebesgue/AUDIT.md` ("Coordinator's verdict, third round", 04:18 PT): `constructor_B2.md` (md5 8b905ae2…),
   `audit_hostile_B2.md` (md5 ef1b26c0…; every fix applied, see the table), `blind_reconstruction_B2.md` (md5 8d819bbb…).

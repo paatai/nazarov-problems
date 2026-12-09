@@ -799,3 +799,4 @@
 - 2026-12-09 04:56 PT — chemotaxis-bound (N178): paper version 2 FINAL (24 pp.; γ-uniform rim kernel bound, plateau supremum of exact order γ^(1/4)) after two independent paper audits and one revision round.
 - 2026-12-09 04:58 PT — random-sparse-zygmund (N233): paper version 2 FINAL (26 pp.; fixed sets uniformly without Bourgain, polynomial families, bounded-rank Bohr-type sets) after two independent paper audits and one revision round.
 - 2026-12-09 05:14 PT — bonnesen-constant-sections (N110): VERIFIED partial (hostile + blind) — no body with a mirror hyperplane (no body of revolution) answers Bonnesen's question; second-order reduction near the ball and rigidity for support functions of bounded degree.
+- 2026-12-09 05:26 PT — lattice-lebesgue (N223): paper version 3 FINAL (39 pp.; ML-B answered negatively, uniform bounds for unions of convex sets and rectilinear sets) after two independent paper audits and one revision round.

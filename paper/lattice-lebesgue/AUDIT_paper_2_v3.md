@@ -270,3 +270,76 @@ All four reruns are identical to the stored outputs (`cmp`):
 - `numeric_sanity.py` and `.txt`: Lemma 11.2(a) on the diamond, and the inclusion of Step (2e) of Theorem 11.17.
 
 The build, its log and the source pages are kept in `/tmp` only. I made no git writes and did not edit `main.tex`.
+
+## Confirmation round (version 3, revision 1)
+
+- Checked: source commit 373be32b. `main.tex` md5 26ea66f456d9e83f76e481d5bd8f2d88 (the committed file equals the working
+  tree); `main.pdf` md5 f68877e5445a36eb2890a18cfa0c299e (39 pp., working tree, not committed). Both match the stated
+  checksums.
+- Date: 2026-12-09.
+
+### Verdict: **PASS**
+
+My required fix is resolved. The other changes introduce no error. Nothing else in `main.tex` changed. The scratch build is
+clean.
+
+### 1. My fix R1
+
+- R1(a), §10.4: "for example an irrationally rotated square when $C\ge2$ (Corollary~\ref{cor:frames})." Applied verbatim.
+- R1(b), §11.4: "refutes this version for $C\ge2$ when the frames are taken from a fixed finite set, already for sets with
+  $\|R\|\le A\ln^2N$ (Corollary~\ref{cor:frames})." Applied verbatim.
+- R1(c), after Problem 13.2: "for $C\ge2$ and large $A$ the frames cannot be taken from a fixed finite subset of
+  $\GL_2(\Z)$." This is the minimal text I proposed; the optional parenthetical on C = 1 was not added, which is fine.
+
+All three fixed-frame claims now carry the range covered by Corollary 11.12. **Resolved.**
+
+### 2. The other auditor's changes: no error
+
+- **Abstract.** The text now reads "for a fixed set of either kind the order $\ln^2N$ is not new: it follows from the
+  results above, and for polygons it is classical." This is correct. A fixed rectilinear set is a polygon. For a fixed union
+  of convex sets the bound follows from the planar (H) result and the hyperplane result stated earlier in the abstract
+  (Theorem 1.5 with Corollary 1.9(ii), as in Remark 11.20). The phrase "the results above" also fits the uniform theorems
+  just stated, and the sentence is true under either reading. It is more accurate than the old "classical", which
+  overclaimed for non-polygonal fixed unions.
+- **§1.5.** The sentence now says "not new", with classical status for polygons (Travaglini's Theorem 1, attributed to
+  Podkorytov, with its hypothesis stated; Nazarov–Podkorytov) and Theorem 1.5 with Corollary 1.9(ii) in general. This is
+  consistent with §1.2 (lines 86 and 144) and with Remark 11.20.
+- **§10.4.** The text now reads "not plausible candidates, since heuristically their norm is of order $N$; for the random
+  halos of Theorem 11.9, which have a smooth profile, this holds with probability at least $0.4$". This is correct: Theorem
+  11.9 asserts (a) and (b) together with probability at least 0.4 for smooth φ and N ≥ N₀(φ), so (b) alone holds with at
+  least that probability. The upper bound ‖R‖ ≤ |R|^{1/2} ≤ 3N is trivial. Restoring "heuristically" for general random
+  protrusions is right, because the theorem covers only smooth-profile halos.
+- **Remark 11.11(a).** The text now reads "with probability at least $0.4$ such a halo is not a counterexample to
+  $(\mathrm Q^*_2)$, but it is a counterexample to Problem 10.6". This is correct. On the event of Theorem 11.9, part (b)
+  gives ‖R‖ ≥ σ_φN/4, and part (a) with Corollary 11.10 excludes any family as in Problem 10.6 (C = 2, large N), as in the
+  last sentence of Corollary 11.10.
+- **Remark 11.20.** It now says "not new", "For polygons it is classical: …", "In general it follows from Theorem 1.5 with
+  Corollary 1.9(ii): …". This is correct, and it is the derivation I checked in item 1 of the main report.
+
+### 3. Nothing else changed
+
+`git diff f48b21e6 373be32b -- paper/lattice-lebesgue/main.tex` changes 8 lines (8 insertions, 8 deletions):
+
+- line 51: abstract;
+- line 205: §1.5;
+- line 1065: §10.4, random protrusions;
+- line 1076: §10.4, R1(a);
+- line 1240: Remark 11.11(a);
+- line 1248: §11.4, R1(b);
+- line 1383: Remark 11.20;
+- line 1460: after Problem 13.2, R1(c).
+
+A word-level diff shows no other edits. Statement numbers are unchanged. This matches `REVISIONS.md` ("Version 3, revision
+1": "No other change").
+
+### 4. Rebuild
+
+- I rebuilt the committed `main.tex` in `/tmp/audit2v3r1_build` with three pdflatex passes: exit 0 each time, no LaTeX or
+  package warnings, no undefined references or citations, no overfull or underfull boxes, 39 pages.
+- pdfinfo shows Author "Curated by Paata Ivanisvili", with empty Creator and Producer.
+- The acknowledgment line is unchanged: "This work was done with Grok Bot and Cursor agents."
+- The text of my build (pdftotext) is identical to that of the working-tree `main.pdf`. The two files have the same size
+  (706,371 bytes) and differ in 76 bytes, all in the CreationDate and ModDate fields and the trailer /ID.
+- All eight changed passages render as intended.
+
+No git writes; `main.tex` not edited.

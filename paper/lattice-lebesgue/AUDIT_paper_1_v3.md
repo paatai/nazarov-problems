@@ -242,3 +242,34 @@ The run times are consistent with §12.
   - the constant 0.0097 of Corollary 11.18.
 
   All three are verified here.
+
+## Confirmation round (version 3, revision 1)
+
+Target: commit 373be32b; `main.tex` md5 26ea66f456d9e83f76e481d5bd8f2d88 (the committed blob has the same md5); working-tree
+`main.pdf` md5 f68877e5445a36eb2890a18cfa0c299e, 39 pp.
+
+### Verdict: PASS
+
+1. **My fixes are resolved.**
+   - R1–R6 are applied verbatim: each new text occurs exactly once in the revised source, and each old text is gone.
+   - The other auditor's fix (c) is the same sentence as R6.
+2. **The two other changes introduce no error.**
+   - §10.4 now reads "for example an irrationally rotated square when $C\ge2$ (Corollary 11.12)".
+   - §11.4 ("Other frames") now reads "refutes this version for $C\ge2$ when the frames are taken from a fixed finite set, already for
+     sets with $\|R\|\le A\ln^2N$ (Corollary 11.12)".
+   - Both match the scope of Corollary 11.12, whose sets satisfy $R_N\subset[-N,2N]^2\subset[-CN,CN]^2$ for $C\ge2$. Theorem 11.6
+     needs no containment, so the frame-by-frame argument holds for every such $C$.
+   - These two insertions also cover my optional suggestion O4 (the subsection O4 calls §11.3 is §11.4).
+3. **Nothing else changed.**
+   - Starting from the f48b21e6 source, applying my six old→new replacements and the other auditor's two insertions reproduces the
+     373be32b `main.tex` byte for byte.
+   - The word-level diff (`git diff --word-diff f48b21e6 373be32b -- paper/lattice-lebesgue/main.tex`) shows no other change.
+   - The author line, pdfauthor, acknowledgment and bibliography are untouched.
+4. **The rebuild is clean.**
+   - Three pdflatex passes of the committed source in `/tmp/audit1v3/build_r1`.
+   - No warnings, no undefined references, no overfull or underfull boxes.
+   - 39 pages. pdfinfo reports Author "Curated by Paata Ivanisvili", with empty Creator and Producer.
+   - The pdftotext output is identical to that of the working-tree `main.pdf`.
+   - The acknowledgment is exact, and no company names appear elsewhere.
+
+The optional suggestions O1–O3, O5 and O6 remain optional. None is needed for PASS.
