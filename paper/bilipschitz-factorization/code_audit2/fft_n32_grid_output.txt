@@ -1,0 +1,24 @@
+N=32 cutoff A n=4096: setup 4.6 s
+  D(+0.3) = -0.87661  (25 iterations, 14.5 s)
+  D(-0.3) = +0.96048  (25 iterations, 13.1 s)
+  D(+0.6) = -1.68809  (58 iterations, 30.7 s)
+  D(-0.6) = +2.00043  (58 iterations, 30.8 s)
+n4096 exit 0
+N=32 cutoff A n=8192: setup 19.0 s
+  D(+0.3) = -0.87694  (25 iterations, 61.0 s)
+  D(-0.3) = +0.96073  (25 iterations, 62.0 s)
+n8192a exit 0
+N=32 cutoff A n=8192: setup 18.4 s
+  D(+0.6) = -1.68769  (60 iterations, 139.7 s)
+n8192b exit 0
+N=32 cutoff A n=8192: setup 18.4 s
+  D(-0.6) = +2.00006  (60 iterations, 141.9 s)
+n8192c exit 0
+ALLDONE
+N=4 cutoff A n=8192: setup 8.6 s
+  D(-0.6) = +0.61099  (53 iterations, 129.0 s)
+N4 n8192 exit 0
+N=8 cutoff A n=8192: setup 9.4 s
+  D(-0.6) = +1.13496  (55 iterations, 135.3 s)
+N8 n8192 exit 0
+ALLDONE2

@@ -1,4 +1,10 @@
 % Nazarov problem collection -- N151
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -25,7 +31,7 @@
 \noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
 \textbf{Source:} J.~Mashreghi, F.~L.~Nazarov, V.~P.~Havin, \emph{Beurling--Malliavin multiplier theorem: the seventh proof}, Algebra i Analiz \textbf{17} (2005), no.~5, 3--68; English transl.\ St.\ Petersburg Math.\ J.\ \textbf{17} (2006), no.~5, 699--744; DOI 10.1090/S1061-0022-06-00926-5 (no arXiv version) \cite{MNH}. Location: \S3.4 ``Comments on the proofs of Theorem BM1'', pp.~729--730 of the English translation (foreshadowed in \S0.7, p.~701).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial (modest, negative): the two-step real-variable method of Mashreghi--Nazarov--Havin and Vasilyev (find a majorant whose Hilbert transform has derivative bounded above, then apply the real-variable admissibility theorem) cannot prove the Beurling--Malliavin energy theorem: there are weights of finite energy and finite logarithmic integral with no such majorant (new as far as we can tell); a one-sided extension of Vasilyev's class of admissible weights (known in substance). Open: a real-variable proof of the energy theorem; a quantized replacement for the majorant step is identified as the missing lemma; no paper yet --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -64,7 +70,35 @@ Prove the Beurling--Malliavin ``energy'' theorem above (finite logarithmic integ
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial (modest, negative).
+
+\begin{quote}
+\textbf{Answer (partial, negative): the question remains open.} The results are an obstruction to the known real-variable method, (1), and a one-sided class of admissible weights, known in substance, (2).
+
+Write $dP=dx/(\pi(1+x^2))$, so that $L(\Omega)=\int_\R\Omega\,dP$; $P_y(s)=y/(\pi(s^2+y^2))$, so that $\omega_\varepsilon=e^{-P_\varepsilon*\Omega}$; and let $hF(x)=\frac1\pi\,\mathrm{p.v.}\int_\R F(t)\bigl(\frac1{x-t}+\frac t{1+t^2}\bigr)dt$, $F\in L^1(P)$, be the Hilbert transform of \cite{MNH} ($h$ annihilates constants). The \emph{two-step method} of \cite{MNH} and \cite{Va24} is: (i) find a majorant $\Omega_1\ge\Omega-C$ in $L^1(P)$ with $h\Omega_1$ Lipschitz with small constant (Nazarov's majorant theorem \cite[Theorem~2]{MNH} for Lipschitz $\Omega$, \cite[Lemma~1]{Va24} for $\Omega\in V_\beta$); (ii) apply the admissibility theorem \cite[Theorem~1]{MNH}: if $\Omega_1\ge0$, $\Omega_1\in L^1(P)$ and $h\Omega_1$ is Lipschitz with $\|(h\Omega_1)'\|_\infty<\pi\sigma$, then $e^{-\Omega_1}$ dominates a nonzero $L^2$ function with spectrum in $[0,\sigma]$.
+\begin{itemize}
+\item[(1)] \emph{Proposition B} --- verified (passed hostile audit and blind reconstruction); new as far as we can tell. There are weights $\omega=e^{-\Omega}$, with $\Omega\ge0$ continuous, $L(\Omega)<\infty$ and $E(\Omega/x)<\infty$, that admit no majorant $\Omega_1\ge\Omega-C$ in $L^1(P)$, for any constant $C$, with $(h\Omega_1)'$ bounded above, that is, with $h\Omega_1-C_1x$ a.e.\ equal to a nonincreasing function for some $C_1<\infty$; in particular none with $h\Omega_1$ Lipschitz. An example is the train of logarithmic spikes
+\[
+\Omega(x)=\sum_{j\ge3}2^j\min\Bigl(1,\ j^{-2}\log_+\frac1{|x-2^j|}\Bigr).
+\]
+So step~(i) fails for this finite-energy weight, even in the refined form of \cite[\S1.11]{MNH}, in which only the lower bound for $(h\Omega_1)'$ depends on $\sigma$; hence the two-step method cannot prove the energy theorem. Spikes with wider flat tops and slightly lower heights give weights whose regularizations $P_\varepsilon*\Omega$ admit no such majorant either, so the obstruction also applies to the weights $\omega_\varepsilon$ of the case $p=\infty$. (The classical energy theorem does apply to these weights.)
+\item[(2)] \emph{One-sided Vasilyev class} --- verified (passed hostile audit and blind reconstruction); known in substance. Let $J_0=[-2,2)$, $J_j=[2^j,2^{j+1})$ and $J_{-j}=[-2^{j+1},-2^j)$ for $j\ge1$ (the blocks of \cite{Va24}), and for $j\ne0$ let $J_j^+$ be the block immediately to the right of $J_j$. For $\beta\in(0,1]$ write $\Omega\in V_\beta^{\to}$ if there are $\kappa_j\ge0$, $j\ne0$, with
+\[
+\Omega(y)\ge\Omega(x)-\kappa_j(y-x)^\beta\qquad\text{for a.e.\ }(x,y)\text{ with }x<y,\ x\in J_j,\ y\in J_j\cup J_j^+,
+\]
+and $\sum_{j\ne0}2^{-|j|}\kappa_j^{1/(1-\beta)}<\infty$ ($\sup_j\kappa_j<\infty$ if $\beta=1$). Thus $\Omega$ may jump up, but it decreases to the right at most at a H\"older rate, also across the block endpoints. If $\Omega\ge0$ is locally bounded and $\Omega\in L^1(P)\cap V_\beta^{\to}$, then $\omega=e^{-\Omega}$ is fully admissible; the same holds for the mirror class (reflect $x\mapsto-x$). The class $V_\beta^{\to}$ strictly contains $V_\beta$, but a one-sided envelope reduces the theorem to BM1 ($\beta=1$) or to Vasilyev's theorem ($\beta<1$), so up to this envelope it certifies no new admissible weights.
+\end{itemize}
+
+\emph{Proofs in brief.} (1) The key is a Poisson upper bound (Lemma~N): if $\Omega_1\in L^1(P)$ and $h\Omega_1-C_1x$ is nonincreasing, then $\Omega_1\le P_y*\Omega_1+C_1y$ for every $y>0$ at every Lebesgue point of $\Omega_1$. Indeed, let $u=P_y*\Omega_1$ and let $v$ be the conjugate Poisson integral, so that $u+iv$ is analytic in the upper half-plane. By the theorem of M.~Riesz and Smirnov, the increment $v(x+c,y)-v(x,y)$ is the Poisson integral of $h\Omega_1(\cdot+c)-h\Omega_1\le C_1c$, so $\partial_xv\le C_1$; by the Cauchy--Riemann equations $\partial_yu=-\partial_xv\ge-C_1$, and one integrates in $y$. Now let $x_j$ be a Lebesgue point near $2^j$ with $\Omega_1(x_j)+C\ge H$, take $C_1$ large compared with $\|\Omega_1+C\|_{L^1(P)}$ and $y=H/(2C_1)$ (if $H\le C_12^{j-1}$). Then $P_y*(\Omega_1+C)(x_j)\ge H/2$, the part coming from $|t-x_j|>2^{j-2}$ is at most $H/8$, and so $\int_{|t-x_j|\le2^{j-2}}(\Omega_1+C)\,dP\ge H^2/(20C_14^j)$: a spike of height $H$ at $2^j$ costs the majorant $\gtrsim H^2/4^j$. In the example the spike at $2^j$ has height $2^j$, so these costs sum to infinity. On the other hand $E\bigl(\min(1,L^{-1}\log_+(1/|s|))\bigr)\le C_0/L$, so the $j$-th spike divided by $x$ has energy $O(j^{-2})$; the spikes are nonnegative with disjoint supports, so the cross terms are nonpositive and $E(\Omega/x)<\infty$; and $\int\Omega\,dP\lesssim\sum_j2^{-j}j^{-2}<\infty$. (2) One proof runs the Nazarov--Vasilyev cap construction of \cite{MNH,Va24}; there the regularity of $\Omega$ enters only through sublinear growth and a Hadamard--Landau estimate (height$^2\lesssim$ area on maximal essential cells), and one-sided versions of both hold in $V_\beta^{\to}$. An independent proof runs the same construction on a one-sided envelope of $\Omega$, which is $\beta$-H\"older on each block and, by the Vitali covering lemma, has $L^1(P)$ norm at most a constant multiple of that of $\Omega$. Either way \cite[Theorem~1]{MNH} concludes.
+
+\emph{Credit.} The two-step method, the admissibility theorem and Nazarov's majorant theorem are from Mashreghi, Nazarov and Havin \cite{MNH}; the class $V_\beta$, its majorant lemma and the Hadamard--Landau estimate on essential cells are due to Vasilyev \cite{Va24}. Lemma~N shows that the inequality ``height$^2\lesssim$ area'' that drives the cap construction (cf.\ \cite[(2.14)]{MNH}) is forced on every majorant with $(h\Omega_1)'$ bounded above, not only on caps. Result~(1) is new as far as we can tell; the closest known obstruction, in \cite[\S1.18]{MNH}, is of a different kind (a Lipschitz $\Omega\in L^1(P)$ such that $h\Omega_1$ is not uniformly continuous for any $\Omega_1$ with $\Omega_1-\Omega$ bounded). Result~(2) is known in substance. The quantized admissibility test behind the missing lemma below is a corollary of Theorems~1.2 and~1.4 of Baranov and Havin \cite{BaH}, and the missing lemma is, in substance, their criterion written for the weights $\omega_\varepsilon$.
+
+\noindent\emph{Still open:} a real-variable proof of the energy theorem, both for $1\le p<\infty$ and for the weights $\omega_\varepsilon$. The missing lemma is a quantized replacement for the majorant step: for $\Omega$ as in the theorem and all $\varepsilon,\eta>0$, construct by real-variable means $\Omega_1\in L^1(P)$ with $\Omega_1\ge P_\varepsilon*\Omega-C$ and a Lipschitz $g$ with $\|g'\|_\infty\le\eta$ such that $h\Omega_1-g\in\pi\Z$ a.e.\ (a real zero of order $N$, i.e.\ a singularity $N\log(1/|x-x_0|)$ of $\Omega_1$, makes $h\Omega_1$ jump by $N\pi$). By \cite[Theorems~1.2 and~1.4]{BaH} this lemma would give the case $p=\infty$, and by~(1) the integer part cannot be dropped.
+\end{quote}
+
+{\raggedright
+Audit record: \texttt{targets/bm-energy-real-variable/AUDIT.md}.\\
+Paper: none yet.\par}
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
@@ -75,5 +109,6 @@ No progress yet.
 \bibitem{Va24} I.~Vasilyev, \emph{A generalization of the Beurling--Malliavin majorant theorem}, Anal.\ PDE \textbf{17} (2024), no.~9, 3355--3369; arXiv:2203.16674.
 \bibitem{BH} Yu.~Belov, V.~Havin, \emph{The Beurling--Malliavin multiplier theorem and its analogs for the de Branges spaces}, arXiv:1309.7130 (2013).
 \bibitem{Li26} A.~Limani, \emph{The uncertainty principle in harmonic analysis -- lecture notes on selected topics}, arXiv:2604.24900 (2026).
+\bibitem{BaH} A.~D.~Baranov, V.~P.~Havin, \emph{Admissible majorants for model subspaces, and arguments of inner functions}, Funct.\ Anal.\ Appl.\ \textbf{40} (2006), no.~4, 249--263; DOI 10.1007/s10688-006-0042-z.
 \end{thebibliography}
 \end{document}

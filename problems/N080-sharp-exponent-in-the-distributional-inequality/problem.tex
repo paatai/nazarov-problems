@@ -36,8 +36,15 @@ random analytic functions}, Algebra i Analiz \textbf{25} (2013), no.~3, 147--184
 \textbf{25} (2014), no.~3, 467--494; arXiv:1301.0529; DOI 10.1090/S1061-0022-2014-01300-3~\cite{NNS14}, Section~1.2, Theorem~1.1
 and the remark after it (p.~3 of the arXiv v1 PDF); the example is in Section~4 ``An example'' (p.~18).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: $\kappa^*\le4$ (improving $6$) --- see the section
-\emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: the exponent improves from $6$ to $4$
+(first pass) and now to $3$, so $2\le\kappa^*\le3$: for random constants $b$ with $\|b\|_\infty<\frac1{20}\|f\|_2$,
+$\int_Q|f|^2\,d\mu\le\exp(C\log^3\frac2{\mu(E)}\max\{1,\log\log\frac2{\mu(E)}\})\int_E|f-b|^2\,d\mu$, hence the inequality of the
+Problem for every $\kappa>3$, answering the question ``Is $\kappa^*\le3$?'' of our paper; first pass: the Rademacher Fourier
+series that are small on $E$ form a space of dimension
+$O(\log\frac2{\mu(E)})$ (sharp), which gives the exponent $4$; second pass: in the spreading step the measure lost on black
+intervals is proportional to $\mu(E)$, so every step is either cheap or doubles the measure; also exponent $2$ for sets made of
+long arcs; all new as far as we can tell; open: the sharp value of $\kappa^*$ and the inequality with exponent exactly $3$; paper:
+version~1 final, version~2 in preparation --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -102,25 +109,76 @@ small probability in $\Omega$. The source does not conjecture a value of $\kappa
 verified (passed hostile audit and blind reconstruction) --- partial
 
 \begin{quote}
-\textbf{The exponent $4$.} There is an absolute $C$ such that for every $f\in L^2_{\tt RF}$, every random constant $b$ with $\|b\|_\infty<\frac1{20}\|f\|_2$ and every
-measurable $E\subset Q$ with $\mu(E)>0$,
-\[
-\int_Q|f|^2\,d\mu\le\exp\Bigl(C\log^4\frac2{\mu(E)}\Bigr)\int_E|f-b|^2\,d\mu .
-\]
-Hence $2\le\kappa^*\le4$, and the log-integrability statements of \cite{NNS14} hold with exponent $4$ in place of $6$; as far as we can tell this
-is the first improvement of $6$.
+\textbf{Answer (partial): $2\le\kappa^*\le3$, with random constants; this answers the question ``Is $\kappa^*\le3$?'' (Problem~8.1
+of version~1 of our paper). Open: the sharp value of $\kappa^*$, and the inequality with exponent exactly $3$.}
 
-\emph{The new step.} Let $T_E$ be the compression of multiplication by $\mathbf 1_E$ to $L^2_{\tt RF}$. Its spectral subspace for $[0,\frac12\mu(E))$ ---
-the Rademacher Fourier series that are small on $E$ --- has dimension $O(\log\frac2{\mu(E)})$ (instead of $O(\log^2\frac2{\mu(E)})$ in \cite{NNS14});
-the proof is a trace argument combined with the lower tail of Rademacher quadratic forms (Hanson--Wright inequality), and the bound is sharp up to the
-constant. Feeding this dimension into the scheme of \cite{NNS14}, every step costs $\exp(O(\log^2\frac1\mu))$, and the iteration over doublings of $\mu(E)$
+\emph{Results} --- verified (passed hostile audit and blind reconstruction):
+\begin{itemize}
+\item[(1)] \emph{The exponent $4$ and the dimension lemma (first pass).} There is an absolute $C$ such that for every
+$f\in L^2_{\tt RF}$, every random constant $b$ with $\|b\|_\infty<\frac1{20}\|f\|_2$ and every measurable $E\subset Q$ with
+$\mu(E)>0$,
+\[
+\int_Q|f|^2\,d\mu\le\exp\Bigl(C\log^4\frac2{\mu(E)}\Bigr)\int_E|f-b|^2\,d\mu ;
+\]
+so $\kappa^*\le4$, and the log-integrability statements of \cite{NNS14} hold with exponent $4$ in place of $6$. The ingredient: let
+$T_E$ be the compression of multiplication by $\mathbf 1_E$ to $L^2_{\tt RF}$; its spectral subspace for $[0,\frac12\mu(E))$ --- the
+Rademacher Fourier series that are small on $E$ --- has dimension $O(\log\frac2{\mu(E)})$ (instead of $O(\log^2\frac2{\mu(E)})$ in
+\cite{NNS14}), and this bound is sharp up to the constant.
+\item[(2)] \emph{The exponent $3$ (second pass).} There is an absolute $C$ such that, for $f$, $b$ and $E$ as in (1),
+\[
+\int_Q|f|^2\,d\mu\le\exp\Bigl(C\log^3\frac2{\mu(E)}\,\max\Bigl\{1,\log\log\frac2{\mu(E)}\Bigr\}\Bigr)\int_E|f-b|^2\,d\mu .
+\]
+Taking $b=0$, the inequality of the Problem holds for every $\kappa>3$; since $\kappa^*$ is an infimum, $\kappa^*\le3$.
+\item[(3)] \emph{Exponent $2$ for sets made of long arcs (second pass).} Let $0<\ell\le1$, and let $E\subset Q$ be measurable,
+$\mu(E)>0$, such that for almost every $\omega$ the section $E_\omega=\{\theta:(\omega,\theta)\in E\}$ is a union of arcs of length
+at least $\ell$. Then, for $f$ and $b$ as in (1),
+\[
+\int_Q|f|^2\,d\mu\le\exp\Bigl(C\log\frac2{\mu(E)}\Bigl(\log\frac2{\mu(E)}+\log\frac1\ell\Bigr)\Bigr)\int_E|f-b|^2\,d\mu .
+\]
+For $\ell\ge\mu(E)^{C_0}$ this is the exponent $2$, with $C(1+C_0)$ in place of $C$. The sets $E_N$ of the example in
+Section~\ref{sec:prev} are of this form, with $\ell\ge\mu(E_N)$, so $2$ is the sharp exponent for this class of sets.
+\end{itemize}
+
+\emph{Proofs in brief.} (1) The dimension bound is a trace argument combined with the lower tail of Rademacher quadratic forms
+(Hanson--Wright inequality). In the scheme of \cite{NNS14} (small shifts, local approximation by exponential polynomials of order
+$n$, and a spreading step based on the Tur\'an-type lemma, iterated over doublings of $\mu(E)$) it allows $n\asymp\log\frac2{\mu(E)}$;
+then every spreading step costs $\exp(O(\log^2\frac2{\mu(E)}))$ and gains the factor $1+\frac1{4n}$ in measure, and the iteration
 gives $\log^4$.
 
-\noindent\emph{Still open:} the sharp value of $\kappa^*$; a doubling lemma (proved here for single-scale sets) would give $\kappa^*\le3$.
+(2) In the spreading step the circle is cut into grid intervals. For each $\omega$, an interval is \emph{white} if $E_\omega$ has
+density at least $\gamma$ in it and \emph{black} otherwise; the white intervals are added to $E$ by the Tur\'an-type lemma, and the
+ratio $M$ of the grid length to the scale of the local approximation enters the cost as $M^{2n+1}$. In \cite{NNS14} the measure
+lost on black intervals is bounded by $\gamma+\frac nM$, which forces $\gamma$ and $\frac1M$ to be polynomially small in $\mu(E)$
+and makes each step cost $\exp(O(n\log\frac n{\mu(E)}))$. The new count bounds this loss by $2\mu(E\cap B)+\frac n{\gamma M}\mu(E)$, where $B$ is the black
+part: it is proportional to $\mu(E)$. Hence every step is either \emph{cheap} or \emph{doubles the measure}. If at most a fraction
+$\frac1{16n}$ of $E$ lies in intervals where its density is below $n^{-3}$, then $\gamma=n^{-3}$ and $M$ polynomial in $n$ give the gain
+$\frac{\mu(E)}{4n}$ at cost $\exp(O(n\log n))$. Otherwise $\gamma=\mu(E)^2$: filling these sparse intervals at least doubles
+$\mu(E)$, at cost $\exp(O(n\log\frac2{\mu(E)}))$. With $n\asymp\log\frac2{\mu(E)}$, each doubling of the measure takes at most $O(n)$
+cheap steps and one step of the second kind, i.e.\ it costs $\exp(O(\log^2\frac2{\mu(E)}\log\log\frac2{\mu(E)}))$, and the
+$O(\log\frac2{\mu(E)})$ doublings give (2).
+
+(3) If the arcs have length at least $\ell$, then for every $t\le\frac\ell{2n}$ at least half of each section $E_\omega$ consists
+of points $\theta$ with $\theta,\theta+t,\dots,\theta+nt\in E_\omega$, which is what the technique of small shifts needs. Then one
+application of the local Tur\'an-type estimate of \cite{NNS14} on the whole circle, over the $\omega$ with
+$m(E_\omega)\ge\frac12\mu(E)$ (a set of probability at least $\frac12\mu(E)$), gives the bound, with no iteration.
+
+\emph{Credit.} The exponents $4$ and $3$ and the exponent $2$ for long arcs are new as far as we can tell: searches of the works
+citing \cite{NNS14}, arXiv and the web (2026-12-07 and 2026-12-08) found no improvement of $6$, and every quantitative user quotes
+$6$. The lower-tail estimate behind the dimension lemma is known in substance (Tao--Vu projection lemma,
+Hanson--Wright inequality, Talagrand). The count of the loss on black intervals is elementary, the dual of
+\cite[Chapter~III, Lemma~3.4]{Na93}, where the losses are proportional to the measure of the uncontrolled set; what is new is its
+use, which lets $\gamma$ and $M$ depend on $n$ only. The blind reconstruction of (2) found the same key idea independently.
+
+\noindent\emph{Still open:} the sharp value of $\kappa^*\in[2,3]$, and the inequality with exponent exactly $3$, i.e.\ without the
+factor $\max\{1,\log\log\frac2{\mu(E)}\}$. A doubling lemma --- doubling the measure of $E$ at cost $\exp(O(\log^2\frac2{\mu(E)}))$
+--- would give it; the argument of (2) doubles the measure only at cost $\exp(O(\log^2\frac2{\mu(E)}\log\log\frac2{\mu(E)}))$.
 \end{quote}
 
-Audit record: \texttt{targets/rademacher-exponent/AUDIT.md}.\\
-Paper: in preparation (\texttt{paper/rademacher-exponent/}).
+{\raggedright
+Audit record: \texttt{targets/rademacher-exponent/AUDIT.md} (first pass, and ``Second pass'').\\
+Paper: Curated by Paata Ivanisvili, \emph{An improved exponent in the distributional inequality for Rademacher Fourier series}
+(\texttt{paper/rademacher-exponent/main.pdf}, 16~pp.; version~1 final, passed two independent paper audits); version~2, with the
+second pass: in preparation.\par}
 
 \begin{thebibliography}{99}
 \bibitem{Ka26} S.~Kawada, \emph{Universal radial laws for random polynomials: Erd\H{o}s Problem \#522 and non-universal

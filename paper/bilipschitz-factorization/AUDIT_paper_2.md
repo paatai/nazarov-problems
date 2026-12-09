@@ -629,3 +629,159 @@ Propositions E and F) and Proposition 8.1 are correct; I re-derived them indepen
 The bibliography, quotations, build, metadata, author line and acknowledgment are in order. The paper accurately states
 that the question of [NPS, §7.1] as posed, the variants (BL) and (C¹), and the one-sided bound (Lip) for the NPS map
 remain open.
+
+## Confirmation round (revision 1)
+
+**Checked.** Revision 1, commit `cf5e1ae3`:
+- `main.tex` md5 `bb57264343313c659bc6147d7f6b4f2d` and `main.pdf` md5 `44f71c04b8b846f7b684dd492b1e0486`; both match the
+  stated values.
+- This report, before this section, has md5 `338403bb949b1858f88b794bb35af506`, as recorded in `REVISIONS.md`.
+
+I read `REVISIONS.md` and the full `main.tex` diff `c57f9973..cf5e1ae3` (108 lines). I did not diff the PDF, and I did
+not read the other audit beyond what `REVISIONS.md` quotes.
+
+### 1. My required fixes
+
+- **R1** is applied verbatim in (S6) (l. 199). Only Mori's upper bound is cited, from [Ah, Ch. III], cf. [NPS, (3.7)];
+  the lower bound $16^{-K}|z_1-z_2|^K$ is derived from it via $h^{-1}$. Proposition 8.1 uses only the upper bound, for
+  $h$ and $h^{-1}$, so no proof is affected.
+- **R2** is applied verbatim at the start of §1.2 (l. 76). All labels resolve; the PDF reads "… Proposition 8.1 and
+  Problems 1 and 2; in Definitions 1.2 and 1.3 and in §§3–7 it is dropped …".
+
+### 2. The other changes
+
+- **Abstract** (other audit's R1). The new parenthesis, "they are parametrized by a complex amplitude subject to a
+  pointwise bound and a linear condition", is correct.
+  - By the proof of Theorem D, $\mu_h=\kappa\,\overline{u_z}/u_z$ with $\kappa=(1-c)/(1+\bar c)$.
+  - (a) is the pointwise bound $|\kappa|\le k$, and (b) is linear in $c$.
+  - $c$, and with it $\kappa$, is complex in general. Calling $c$ the amplitude matches §1.4.
+- **Paragraph after Theorem D** (other audit's R2). Correct; I re-derived it.
+  - Take $q\equiv0$, $\varphi\equiv1$, $F=\operatorname{Re}z$. Then $\overline{u_z}/u_z\equiv1$.
+  - Every complex constant $\kappa$ with $|\kappa|<1$ still gives an admissible map $h(z)=z+\kappa\bar z$, with
+    $U(w)=\operatorname{Re}(aw)$ and $a=(1-\bar\kappa)/(1-|\kappa|^2)$, since $a+\bar a\bar\kappa=1$.
+  - So the phase of $\mu_h$ is not forced.
+  - My O1 and O2 kept the words "the phase of the Beltrami coefficient is forced", which is wrong when $\kappa$ is not
+    real. The reviser was right not to adopt them, and the new wording supersedes them.
+- **§1.5, credit for the Beltrami reduction** (other audit's R3 and O2). Correct.
+  - [BN] matches zbMATH: Convegno internaz. equazioni lineari alle derivate parziali, Trieste 1954, 111–140 (1955).
+  - [Bo] matches Mat. Sb. (N.S.) 43(85):4 (1957), 451–503 (MR0106324); the English translation is Report 118, University
+    of Jyväskylä, 2009 (zbMATH).
+  - [Na] matches Crossref for doi:10.5802/aif.1256: Ann. Inst. Fourier 41 (1991), no. 1, 259–265.
+  - The attribution is verbatim in NPS (arXiv v2, p. 4, TeX l. 249–259): "This idea is borrowed from Nadirashvili's
+    paper [N]". There [N] is the same paper.
+  - In [AM], the proof of Theorem 2.1 introduces the stream function and says that the resulting system "is just a
+    special case of the elliptic systems studied by Bers and Nirenberg". It then factors $f=u+iv=F\circ\chi$, and
+    Definition 2.3 defines geometric critical points through this factorization.
+  - Bojarski's system $v_y=\alpha u_x+\beta u_y$, $-v_x=\gamma u_x+\delta u_y$, with measurable coefficients, is the
+    stream-function system of a divergence-form equation. So "classical" is fair, and NPS are now credited only with
+    using the reduction.
+  - The LMNN subsection "Quasiconformal change of variables" exists (l. 571 of its source).
+- **Remark 8.2** (other audit's R4 and my O3). Correct.
+  - $c_0$ independent of $N$ and $\gamma$ is exactly what makes $M_1$ independent of $N$.
+  - $\tilde H$ is $K$-quasiconformal on $\mathbb C$ with $K=(1+\beta)/(1-\beta)$, independent of $N$.
+  - Quasisymmetry, $\tilde H(0)=0$ and $\max_{|\zeta|=1}|\tilde H|=1$ give $\min_{|\zeta|=4}|\tilde H|\ge1/\eta_K(1/4)=c(K)$.
+  - Koebe's $\frac14$ theorem for $g^{-1}$ on $D(0,c(K))$, together with $|\Phi_b-z|\le C$ from (S3), gives
+    $|g'(\Phi_b(0))|\ge c(K)/(4(4+2C))$.
+- **Lemma 2.2(a)** (my O4 merged with the other audit's O4). Correct.
+  - The $L^2$ series converges for $|b|<1$ by the isometry.
+  - For each $b$ there is $p>2$ with $|b|\|B\|_p<1$, because $\|B\|_p\to1$.
+  - The $L^2$ and $L^p$ sums agree because all terms vanish off $D(0,R_0)$.
+- **Remark 3.3(b)** (my O3) is applied verbatim. It is correct: $(k_\varphi+\varepsilon)/(1-\varepsilon)<1$ if and only
+  if $\varepsilon<(1-k_\varphi)/2$.
+- **"The first of our two proofs"** (other audit's O1) is accurate. The second proof (l. 447–465) "does not use Theorems
+  B and C" and never uses the residue formula.
+- **§9(d), new sentence** (my O5, in the reviser's wording). The figures match `code/beltrami_fft_grid_output.txt` and
+  my rerun, rounded to one significant figure:
+  - largest change from $2048^2$ to $4096^2$: $5.1\cdot10^{-4}$ for $N\le16$ and $3.0\cdot10^{-3}$ for $N=32$;
+  - largest change on $1024^2$: $6.1\cdot10^{-2}$, at $N=32$, $b=0.6$.
+- **STATUS.md** (my O6) is applied (ll. 22–25).
+
+I found no new error or overclaim in the changed text.
+
+### 3. Precision of the table in §9(d)
+
+The table is not presented as more than evidence. §9 says the scripts "are evidence only, and no proof uses them", and
+the conclusion drawn from it ($D(b)$ grows roughly like $|b|\log N$) is qualitative and holds on every grid.
+
+The $N=32$ entries of $D(b)$, however, are printed with a third decimal that is not reliable. The $1024^2$ and $4096^2$
+values below are from `code/beltrami_fft_grid_output.txt`. My independent solver (`code_audit2/fft_check.py`, run
+through `code_audit2/fft_n32_grid.py`, output in `code_audit2/fft_n32_grid_output.txt`) reproduces all four $4096^2$
+values to five decimals, and the last column comes from it.
+
+| $b$ | printed ($2048^2$) | $1024^2$ | $4096^2$ | $8192^2$ (own solver) |
+|---|---|---|---|---|
+| $0.3$ | $-0.880$ | $-0.87434$ | $-0.87661$ | $-0.87694$ |
+| $-0.3$ | $0.959$ | $0.95050$ | $0.96048$ | $0.96073$ |
+| $0.6$ | $-1.688$ | $-1.74920$ | $-1.68809$ | $-1.68769$ |
+| $-0.6$ | $1.998$ | $1.99738$ | $2.00043$ | $2.00006$ |
+
+- The grid sequences are not monotone. For $b=0.3$ the values are $-0.87434$, $-0.87961$, $-0.87661$, $-0.87694$. For
+  $b=-0.6$ the change from $1024^2$ to $2048^2$ is $6.3\cdot10^{-4}$, and from $2048^2$ to $4096^2$ it is
+  $2.4\cdot10^{-3}$. So the change from $2048^2$ to $4096^2$ is not an error bound.
+- On the finest grids, three of the four printed entries are off by 2 or 3 units in the third decimal: about $-0.877$,
+  $0.961$ and $2.000$, against the printed $-0.880$, $0.959$ and $1.998$.
+- Rounded to two decimals ($-0.88$, $0.96$, $-1.69$, $2.00$), the values agree on the $2048^2$, $4096^2$ and $8192^2$
+  grids.
+- For $N\le16$ no change is needed. The changes are below $6\cdot10^{-4}$, as stated, and convergence is regular
+  (first order). On $8192^2$ the two entries with the largest drift, $N=4$ and $N=8$ at $b=-0.6$, give $0.61099$ and
+  $1.13496$, against the printed $0.610$ and $1.134$. That is within one unit in the third decimal, the usual tolerance
+  for a rounded entry next to a stated grid change.
+
+**R3 (required). $N=32$ row of the table in §9(d).** Location: `main.tex` l. 530, and the sentence added in l. 522.
+
+Old (l. 530):
+```latex
+32 & -0.880 & -0.917 & 0.959 & 0.917 & -1.688 & -1.834 & 1.998 & 1.834
+```
+New:
+```latex
+32 & -0.88 & -0.917 & 0.96 & 0.917 & -1.69 & -1.834 & 2.00 & 1.834
+```
+Old (l. 522):
+```latex
+and by up to $3\cdot10^{-3}$ for $N=32$;
+```
+New:
+```latex
+and by up to $3\cdot10^{-3}$ for $N=32$, so for $N=32$ the table gives $D(b)$ to two decimals;
+```
+The first-order columns are exact values and keep three decimals. Nothing else in the paper uses these digits.
+
+### 4. Build, metadata, author line, acknowledgment, code
+
+- **Build.** A fresh build of `main.tex` in `/tmp`, with four pdflatex passes, exits 0 on every pass.
+  - The log has no warnings, no undefined references and no over- or underfull boxes; `main.out` is unchanged on the
+    last pass.
+  - The output has 14 pages and 447820 bytes.
+  - After normalizing the dates and /ID, it is byte-identical to the committed `main.pdf`.
+- **Metadata.** The Author field is "Curated by Paata Ivanisvili", Creator and Producer are empty, and the title is
+  unchanged.
+- **Author line.** l. 44 reads "Curated by Paata Ivanisvili".
+- **Acknowledgment.** The acknowledgment line (l. 535) is unchanged and is the only mention of software agents. The name
+  and e-mail scan of `main.tex`, the PDF text and `code/` (including the new bibliography entries and
+  `beltrami_fft_grid.py`) finds nothing else.
+- **Code.** I reran `code/` from a copy in `/tmp`, at nice 10 with two threads, each command under `timeout 600`. Every
+  script exits 0, and every output is identical to the stored one apart from runtime lines. The runtimes were longer
+  than the reviser's because the machine was shared:
+  - `residue_formula.py`: 5.5 s
+  - `pv_quadrature.py`: 40.9 s
+  - `exact_models.py`: 1.5 s
+  - `beltrami_fft.py`: 69.5 s
+  - `beltrami_fft_grid.py 4 8`: 288.8 s
+  - `beltrami_fft_grid.py 16 32`: 260.2 s
+
+### Verdict (revision 1)
+
+**FAIL**, for one remaining problem with a minimal fix.
+
+- **Problem.** The $N=32$ entries of $D(b)$ in the §9(d) table are printed to three decimals, but grid refinement
+  (up to $8192^2$) shows that the third decimal is off by up to 3 units, and convergence is not monotone.
+- **Fix.** R3 above: print these four entries to two decimals ($-0.88$, $0.96$, $-1.69$, $2.00$) and add the clause "so
+  for $N=32$ the table gives $D(b)$ to two decimals".
+
+Everything else in revision 1 is correct:
+- my R1 and R2 are applied verbatim;
+- the reworded "forced phase" passages and the new credit for the Beltrami reduction are right;
+- the build, metadata, author line, acknowledgment and code reruns are clean.
+
+With R3 applied, the paper passes.

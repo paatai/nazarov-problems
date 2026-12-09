@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 16:07 PT (= 00:07 UTC; hour ~69 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 16:08 PT (= 00:08 UTC; hour ~69 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -462,7 +462,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper audit 1 (relaunch; 14:58 PT; AUDIT_paper_1.md): PASS WITH FIXES, 4 required ("forced phase" wording in the abstract and after Theorem D;
   the stream-function/Beltrami reduction is classical, not NPS's; a uniformity-in-N quantifier in Remark 8.2). Revision 1 done (15:31 PT; md5 bb572643… /
   44f71c04…; 14 pp.; six required fixes + optional; a new grid check shows the N = 32 table entries vary by up to 3·10⁻³, table unchanged);
-  confirmation by auditor 1: PASS (16:03 PT; the grid-dependence sentence fixes the table's precision; 8192² runs confirm); auditor 2 running.
+  confirmation by auditor 1: PASS (16:03 PT; the grid-dependence sentence fixes the table's precision; 8192² runs confirm); auditor 2: FAIL (16:08 PT;
+  the §9(d) table prints the N = 32 D(b) entries to three decimals but the third decimal is off by up to 3 units → round to −0.88, 0.96, −1.69, 2.00);
+  revision 2 launched.
 - spherical-harmonic-components (P067-Q14 / N089): limsup n^{-2} max N(g) for nodal components of spherical harmonics (known [1/4, 0.691−δ]).
   Constructor A done (11:50 PT; unaudited; commit 7d33e95, constructor_A.md md5 58db3c21…): Prop 1 (N lower semicontinuous; max N = max over
   nonsingular g of D − 1), Prop 2 (resolution formula), Thm 3 (g near Y_{n,m} has N ≤ m(n−m+1): the EJN count is exactly optimal near separable
@@ -516,7 +518,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   hostile (15:52 PT): nothing invalid; Theorem A known in substance, Prop B NEW AFAWCT, Theorem 1′ known (Baranov–Havin 2006), Theorem D new (modest),
   §8 example wrong (fixed); blind level 1 (15:53 PT): H1 as posed INVALID (block-endpoint spikes), VALID with the endpoint condition = constructor's (A1);
   H2 VALID. **VERIFIED (15:55 PT): Proposition B (new), Theorem A (known in substance) → N151 PARTIAL (modest, negative)** (996efcd9; README 53
-  repo partials); sheet sync (bc-6cbb371e…) running.
+  repo partials); sheet synced (16:08 PT).
 - Remaining never-attempted STILL OPEN problems (37, all rated low or unassessed): N010 N027 N029 N038 N041 N045 N050 N051 N053 N054 N062 N073
   N081 N086 N088 N091 N108 N109 N110 N112 N113 N114 N115 N118 N122 N155 N156 N160 N164 N169 N174 N183 N189 N190 N205 N213 N219. Candidates for
   later waves (precise, plausible partial results): N205, N139 (attempted? check), N189, N190, N109, N110, N174; plus constructor B passes on
@@ -630,7 +632,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (sphere-skeletons constructor_C.md; bc-6e5ace54…); N080 Problem DL (rademacher-exponent constructor_B.md; bc-51bfe3e7…; done 15:26 PT: Theorem B
   κ* ≤ 3 (DL up to a log log factor; Lemma B1: losses ∝ μ(E)); exponent 2 for coarse sets and for (sign event) × G; blind B (15:49 PT): H1, H2 VALID
   (b a small random constant; max{1, log log}); hostile B (15:56 PT): VALID WITH FIXES, new AFAWCT, answers paper Problem 8.1. **VERIFIED (15:58 PT):
-  Theorem B (κ* ≤ 3), Lemma B1, Theorem B4 → N080 PARTIAL (stronger): 2 ≤ κ* ≤ 3**; paper v2 writer (bc-54183693…) and sheet sync (bc-11e2a1c5…) running).
+  Theorem B (κ* ≤ 3), Lemma B1, Theorem B4 → N080 PARTIAL (stronger): 2 ≤ κ* ≤ 3**; paper v2 writer (bc-54183693…) running; sheet synced (16:08 PT)).
 - Problem-sheet sync for N078 (second pass), N082, N089, N099, N146 (solved), N187: bc-f3de021a… done (15ba3de0); N089 re-synced for Theorem 4 by the coordinator (13:58 PT).
 
 - Checkpoint 14:32 PT: no external commits; README intro and disks already ours; a runaway sed (13 GB, a paper auditor's word-diff of a PDF) killed
