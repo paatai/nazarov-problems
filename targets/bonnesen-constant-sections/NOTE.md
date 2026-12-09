@@ -1,4 +1,4 @@
-STATUS (2026-12-09 04:45 PT): constructor A done (unaudited); hostile audit A and blind reconstruction A (R1–R6) running.
+STATUS (2026-12-09 05:14 PT): VERIFIED (hostile A + blind A): Theorem 2 / Cor. 2.1–2.2 (mirror hyperplane ⟹ ball; bodies of revolution excluded; symmetry of a counterexample), defect formula and second-order system, Theorem 5.1 (polynomial rigidity), Theorem 6.1 (finite-dimensional local theorem), §8.1 families. Theorem 1 known in substance (Petty–Martini CK ⊆ ΠK + Nazarov). N110 PARTIAL (modest); Lemma V open.
 STATUS (2026-12-09, first pass): constructor A first pass complete (`constructor_A.md`); no claim audited yet. Literature status of
 N110: STILL OPEN (checked December 2026). Best partial results: no counterexample with a mirror hyperplane (all bodies of revolution
 excluded, globally); near the ball, second order reduces to $V_\varphi\equiv$ const, rigid for finitely many harmonics. Missing: Lemma V.

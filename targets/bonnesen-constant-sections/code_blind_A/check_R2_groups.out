@@ -1,0 +1,17 @@
+orders: {'T': 12, 'O': 24, 'I': 60}
+mixed groups with no reflection and no -I  (H, |G+|, |G|):
+    ('C4', 2, 4)
+    ('C8', 4, 8)
+    ('C12', 6, 12)
+    ('C16', 8, 16)
+    ('C20', 10, 20)
+    ('C24', 12, 24)
+all of the form (C_{2n}, C_n) with n even (G = S_{4m}): True
+S_2: order 2, reflection/minus-I = (False, True)
+S_4: order 4, reflection/minus-I = (False, False)
+S_6: order 6, reflection/minus-I = (False, True)
+S_8: order 8, reflection/minus-I = (False, False)
+S_10: order 10, reflection/minus-I = (False, True)
+S_12: order 12, reflection/minus-I = (False, False)
+S_14: order 14, reflection/minus-I = (False, True)
+S_16: order 16, reflection/minus-I = (False, False)

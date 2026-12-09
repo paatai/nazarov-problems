@@ -1,0 +1,10 @@
+L=3 seed=0: max |lhs-rhs|/|lhs| = 2.67e-13; max |Im rhs| = 7.1e-15
+L=3 seed=1: max |lhs-rhs|/|lhs| = 1.38e-14; max |Im rhs| = 2.6e-14
+L=5 seed=0: max |lhs-rhs|/|lhs| = 2.81e-14; max |Im rhs| = 2.3e-10
+L=5 seed=1: max |lhs-rhs|/|lhs| = 5.62e-13; max |Im rhs| = 2.9e-11
+L=7 seed=0: max |lhs-rhs|/|lhs| = 1.12e-13; max |Im rhs| = 1.1e-06
+L=7 seed=1: max |lhs-rhs|/|lhs| = 1.70e-13; max |Im rhs| = 3.1e-05
+
+real	0m2.483s
+user	0m2.431s
+sys	0m0.052s

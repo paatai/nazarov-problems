@@ -1,0 +1,18 @@
+(a) top-degree constant of B on H_k x H_l, and vanishing above k+l
+  (k,l)=(3,3): proj ratio at 6 points = 7.0685834706..7.0685834706; beta_kl = 7.0685834706; max|proj_n B|, n>k+l: 4.8e-15 (rel)
+  (k,l)=(3,5): proj ratio at 6 points = -11.7809724510..-11.7809724510; beta_kl = -11.7809724510; max|proj_n B|, n>k+l: 1.1e-15 (rel)
+  (k,l)=(5,5): proj ratio at 6 points = 20.8621387152..20.8621387152; beta_kl = 20.8621387152; max|proj_n B|, n>k+l: 1.3e-15 (rel)
+  (k,l)=(5,7): proj ratio at 6 points = -28.3479649601..-28.3479649601; beta_kl = -28.3479649601; max|proj_n B|, n>k+l: 4.2e-15 (rel)
+  (k,l)=(2,4): proj ratio at 6 points = 18.8495559215..18.8495559215; beta_kl = 18.8495559215; max|proj_n B|, n>k+l: 2.6e-15 (rel)
+  (k,l)=(2,3): B vanishes identically: max|B| = 1.1e-14 vs |phi||chi|kl = 5.5e+01 (even x odd pairs and H_1 pairs give B = 0); beta_kl = 0.0e+00
+  (k,l)=(1,5): B vanishes identically: max|B| = 1.1e-14 vs |phi||chi|kl = 5.1e+01 (even x odd pairs and H_1 pairs give B = 0); beta_kl = 0.0e+00
+
+(b) Theorem 5.1 for phi = phi_1+phi_3+phi_5+phi_7
+  max|proj_14 V - beta_7 proj_14(phi_7^2)| / max|proj_14 V| = 2.80e-14
+  rel. size of components above 14: 2.8e-15; odd components: 5.8e-16
+  osc V / mean V = 2.7190
+
+(c) int V = 2947.0350045881; predicted 2947.0350045881; rel. err 1.4e-15
+
+(d) kappa_3 = min osc V_g over unit sphere of H_3
+  min osc V_g (grid of 561 directions, 40 starts) ~ 2.8329  (> 0, consistent with Thm 5.1; mean of V_g for ||g||=1 is 1.8750)

@@ -38,7 +38,9 @@ arXiv:1112.3976; \S1, p.~2 of the arXiv version \cite{NRZ13}. (2) M.~A.~Alfonsec
 Convexity (A.~Koldobsky, A.~Volberg, eds.), Adv. Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI
 10.1515/9783110775389-011; \S7, Problem~1, p.~22 (page numbers of the authors' preprint) \cite{ANRY23}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (modest) --- no body with a mirror
+hyperplane (in particular no body of revolution) is a counterexample, and near the ball the problem reduces at second order to one quadratic
+equation, with rigidity for support functions of bounded degree; the question itself remains open --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -96,7 +98,32 @@ $c_1<c_2$.''
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+Notation: $A_K(u,t)$ is the area of $K\cap(u^\perp+tu)$, $M_K(u)=\max_tA_K(u,t)$, $P_K(u)$ the area of $K|u^\perp$; on $S^2$, $C_u=S^2\cap u^\perp$
+and $H_k$ denotes the spherical harmonics of degree $k$.
+\begin{itemize}
+\item[(i)] \emph{Mirror symmetry.} If $K\subset\R^d$, $d\ge3$, is symmetric with respect to a hyperplane $\Pi$ orthogonal to $u_0$, then midpoints of
+mirror pairs lie in $K\cap\Pi$, so $K|u_0^\perp\subseteq K\cap\Pi$ and $M_K(u_0)=P_K(u_0)$. Hence $M_K\equiv c_1$, $P_K\equiv c_2$ force $c_1=c_2$,
+and then $K$ is a ball. In particular \emph{no body of revolution answers the question, in any dimension $d\ge3$}, and in $\R^3$ the symmetry group of a
+counterexample is finite and either chiral or a rotoreflection group $S_{4m}$ (no mirror planes, no point reflection). Non-ball bodies of
+revolution with constant brightness do exist, so constant brightness alone does not suffice.
+\item[(ii)] \emph{Second order at the ball} ($d=3$). If $h_K=1+f$ with $\|f\|_{C^3}=\varepsilon$ small, then
+$P_K(u)-M_K(u)=\frac12V_f(u)+O(\varepsilon^3)$ with $V_f(u)=\int_{C_u}(\partial_uf-m_u)^2$, $m_u$ the mean of $\partial_uf$ over $C_u$. So, to second order,
+constant $M_K$ and $P_K$ mean: the even part of the first-order term is constant and $V_\varphi$ is constant for its odd part $\varphi$; and
+$V_\varphi\equiv0$ only for $\varphi\in H_0\oplus H_1$.
+\item[(iii)] \emph{Polynomial rigidity.} If $\varphi$ is an odd spherical polynomial whose top-degree part lies in $H_L$, $L\ge3$, then the degree-$2L$
+component of $V_\varphi$ is $\beta_L$ times that of $\varphi_L^2$, with $\beta_L=2\pi L^2[P_{2L-2}(0)-P_{L-1}(0)^2]>0$, and it is nonzero; so $V_\varphi$ is
+constant only for $\varphi\in H_1$. Consequences: for every $L$ there is $\varepsilon_L>0$ such that a convex body in $\R^3$ whose support function lies
+in $\bigoplus_{k\le L}H_k$, within $\varepsilon_L$ of $1$, with $M_K$ and $P_K$ constant, is a ball; and smooth families of solutions through the ball whose
+leading term is a spherical polynomial are flat, real-analytic ones consisting of balls.
+\end{itemize}
+\noindent\emph{Still open:} the question itself, also near the ball for general smooth bodies. The smallest missing step is
+\emph{Lemma V}: if $\varphi\in C^\infty(S^2)$ is odd and $V_\varphi$ is constant, then $\varphi\in H_1$ (no solution up to degree 19 was found numerically).
+
+\noindent\emph{Credits.} That $M_K\equiv P_K$ pointwise forces a ball is known in substance (the inclusion of the cross-section body in the
+projection body, due to Petty and Martini, reduces it to the case of equal constants). The mirror-symmetry argument is elementary and may be
+folklore; it is not stated in the sources. The other statements are new as far as we can tell.
+
+Audit record: \texttt{targets/bonnesen-constant-sections/AUDIT.md}. Paper: in preparation.
 
 \begin{thebibliography}{ANRY23}
 \bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit

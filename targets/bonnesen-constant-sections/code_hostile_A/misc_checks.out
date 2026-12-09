@@ -1,0 +1,16 @@
+(1) Lemma 7.1, phi with components in H_1..H_5 (mixed parity):
+    lhs = [293.5182078012 372.5429164006 787.3864903689 724.861499904
+ 708.4109562607]
+    rhs = [293.5182078012 372.5429164006 787.3864903689 724.8614999039
+ 708.4109562607]
+    max rel. error = 2.35e-14
+
+(2) rotoreflection groups S_2n = <rot(pi/n) sigma_h>:
+    S_2 : order 2, contains -I: True, contains a mirror: False
+    S_4 : order 4, contains -I: False, contains a mirror: False
+    S_6 : order 6, contains -I: True, contains a mirror: False
+    S_8 : order 8, contains -I: False, contains a mirror: False
+    S_10: order 10, contains -I: True, contains a mirror: False
+    S_12: order 12, contains -I: False, contains a mirror: False
+    S_14: order 14, contains -I: True, contains a mirror: False
+    S_16: order 16, contains -I: False, contains a mirror: False

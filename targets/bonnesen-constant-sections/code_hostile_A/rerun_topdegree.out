@@ -1,0 +1,10 @@
+L=3 seed=0: |proj_n V| max over n>2L: 3.96e-12; odd n: 1.04e-12; |proj_2L V| = 2197.9405; rel. error vs beta_L proj_2L(phi_L^2): 4.54e-15
+L=3 seed=1: |proj_n V| max over n>2L: 2.03e-11; odd n: 6.82e-13; |proj_2L V| = 1043.3639; rel. error vs beta_L proj_2L(phi_L^2): 2.29e-14
+L=5 seed=0: |proj_n V| max over n>2L: 2.62e-07; odd n: 7.50e-09; |proj_2L V| = 7652879.7470; rel. error vs beta_L proj_2L(phi_L^2): 3.18e-14
+L=5 seed=1: |proj_n V| max over n>2L: 7.07e-08; odd n: 1.69e-09; |proj_2L V| = 1680384.3993; rel. error vs beta_L proj_2L(phi_L^2): 3.97e-14
+L=7 seed=0: |proj_n V| max over n>2L: 3.65e-03; odd n: 5.94e-05; |proj_2L V| = 57659632126.2577; rel. error vs beta_L proj_2L(phi_L^2): 6.79e-14
+L=7 seed=1: |proj_n V| max over n>2L: 1.60e-02; odd n: 6.45e-04; |proj_2L V| = 729364446789.5446; rel. error vs beta_L proj_2L(phi_L^2): 2.58e-14
+
+real	0m3.408s
+user	0m3.344s
+sys	0m0.064s

@@ -1041,6 +1041,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   finite-dimensional local theorem (h_K − 1 ∈ ⊕_{k≤L}H_k near the ball ⟹ ball); analytic families with polynomial leading term are balls;
   missing Lemma V (smooth odd φ with V_φ const ⟹ φ ∈ H_1); numerics to degree 19. Hostile audit A (bc-2dcbfe9f…) and blind A (level 1,
   bc-8b98f1f6…; blind_statements_A.md R1–R6) launched.
+  Hostile A (05:12 PT): no fatal; T1, T2 + Cor. 2.1–2.2, Prop. 2.3, Thm 5.1, Thm 6.1, Lemma 7.1 VALID; §4 (C² bounds on ρ) and §8.1 VALID WITH FIXES;
+  serious S1: Theorem 1 KNOWN in substance (Petty–Martini CK ⊆ ΠK reduces it to Nazarov's equal-constant case). Blind A (05:12 PT; level 1): R1–R6 all
+  proved, no extra hypothesis. **VERIFIED → N110 PARTIAL (modest)** (05:14 PT; AUDIT.md; problems.yaml, sheet, NOTE updated; README rebuilt).
+  Paper writer launched (paper/bonnesen-sections/).
 - conditional-gauge-proof (N174, probabilistic proof of the FNV reverse Jensen bound for the conditional gauge): note-writer + constructor A
   (bc-adc73e34…). Mechanisms: model case ℝ^n / ball under Kato-type smallness via path decomposition + 3G + Khasminskii; then towards
   ‖T‖_{L²(ω)} < 1; careful novelty check against conditional gauge theory.
