@@ -1329,6 +1329,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   complete; R2 Cor. 10.23(a) cross-product check is double precision, not exact; R3 Remark 11.1 rotating-tilt Euler defect omits −|y′|²φ′ψ and 'Cor. 9.5 does
   not apply' shown only in those coordinates; R4 [GGK] Chs. IX and XI; R5 overfull 2.48pt box (Prop. P); R6 cite [Ke]. Revision 1 sent to the v3 writer
   (bc-d682f29c…), merging both audits.
+  Revision 1 done (14:21 PT; 36 pp.; md5 71dd587d… / 332149ad…): every required fix as written; audit 1's optional pass-2 sentence adapted (blind B's
+  Cor. F.1 constant explicit); v3 audits noted in §1.6. Source committed (PDF held back); confirmation requests sent to both v3 auditors.
 - heat-smoothing-real (N213, Mendel–Naor heat smoothing, real case): note-writer + constructor A (bc-54243146…): large-time regime via
   hypercontractivity, special classes (symmetric, few coordinates, d ≥ n − O(1)), numerics.
   Constructor A done (11:20 PT; unaudited): constant-one form NOT proved. [proved] Thm 0.3: (W) ⟹ (C2) via sectoriality (Cauchy contour; C_p, κ_p

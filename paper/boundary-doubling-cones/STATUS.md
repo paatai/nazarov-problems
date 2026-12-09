@@ -1,6 +1,60 @@
 # Status — paper/boundary-doubling-cones
 
-# Version 3 (written 2026-12-09 from 21:01 UTC; awaiting paper audits)
+# Version 3, revision 1 (2026-12-09, after the two v3 paper audits)
+
+- Paper: `main.tex` / `main.pdf`, **version 3 revision 1, 36 pp.** (revision 0: 35 pp.; five bibliography entries now
+  fall on p. 36).
+  - `main.tex` md5 **71dd587d97faa833618625687d5992a8**, `main.pdf` md5 **332149adbfa11a0df22000cf8d10813e**.
+  - Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, pdfauthor "Curated by Paata Ivanisvili" and the
+    acknowledgment "This work was done with Grok Bot and Cursor agents." are unchanged. pdfinfo: Author "Curated by
+    Paata Ivanisvili", Title the paper title, Creator and Producer empty.
+  - Build: scratch directory `/tmp/bdc_v3r1_build`, four passes of `timeout 600 nice -n 10 pdflatex
+    -interaction=nonstopmode main.tex`, each with exit status 0. Final log: no undefined references or citations, no
+    errors, no LaTeX warnings, **no overfull boxes**; the only message is the underfull vbox on p. 6 that was already in
+    revision 0 (page-break glue before §1.5; cosmetic, audit 1 optional item 12). Every bibliography key is cited
+    ([Ke] once). Only `main.pdf` was copied back.
+  - `code/` is unchanged (md5s in the version 3 tables below); no script was rerun for this revision. The double-precision
+    cross products of Corollary 10.23(a) were rechecked in /tmp against exact arithmetic: minimum 1.049·10⁻² on all four
+    meshes, double minus exact at most 5.2·10⁻¹⁷ (agrees with `code_audit1_v3/check_polygon_exact.txt`).
+  - No git writes; the audit files and `code_audit*_v3/` were not modified.
+- Audits (committed in b1ed983d), both **PASS WITH FIXES**:
+  - `AUDIT_paper_1_v3.md` (md5 11244a13aae23ffaef90ffeecd317ee7): required R1–R6, optional items 1–13;
+  - `AUDIT_paper_2_v3.md` (md5 befce7861ad6a17b332df645102080fa): required F1–F2, optional O1–O7.
+
+## V3 revision 1: fix table
+
+| Audit | Item | Location | Done |
+|---|---|---|---|
+| 1 R1 + 2 F1 (merged) | history of Lemma 10.11 | §1.6 | yes, audit 2's wording: "the proof of Lemma 10.11 through the Gram matrix, with the explicit constant g₀ (the positivity of c_Q, which is all that Theorem Y uses, was proved in the original write-up by a compactness argument on a torus and confirmed by both checks)" |
+| 1 R1 / 1 opt. 13 / 2 F1 | STATUS flagged item 1 | `STATUS.md`, V3 flagged items | yes, rewritten |
+| 1 R2 | cross-product check is double precision | proof of Cor. 10.23(a) | yes, audit 1's wording (exact: orientations and edge chain; double precision: cross products, which exceed 10⁻²) |
+| 1 R2 (task item 2) | what is exact and what is outward-rounded | proof of Cor. 10.23, first paragraph | yes, new sentence: exact rational arithmetic for the orientation and edge checks in (a) and the gradients in (d); outward-rounded double-precision interval arithmetic for the bound in (d); ordinary double precision with large margins for the cross products in (a) and the values of F_β in (b) |
+| 2 O4 | "every interior edge occurs in exactly two triangles" does not follow | proof of Cor. 10.23(a) | yes, "Hence, for a point z ∈ P_I on no edge, …" |
+| 1 opt. 5 + 2 O5 | "every operation" rounded outward | proof of Cor. 10.23(d) | yes, "every operation, or short chain of operations on nonnegative quantities" |
+| 1 R3 | Euler defect of a rotating tilt; non-applicability only in these coordinates | Remark 11.1 | yes, audit 1's wording, with the term −\|y′\|²φ′ψ |
+| 1 opt. 7 | e(r) is defined only for r < r₀ | Remark 11.1 | yes, "for 17t < R and 4t < r₀" and "17ρ₀ < R and 4ρ₀ < r₀" |
+| 1 R4 + 2 O1 | GGK chapter for det₃ | §10.4, fact (1) | yes, [GGK, Chs. IX and XI] |
+| 1 R5 + 2 O7 | overfull hbox 2.48pt | proof of Prop. P | yes, the identity is displayed; no overfull box remains |
+| 1 R6 + 2 F2 | [Ke] not cited | §1.4, method paragraph | yes, "Keldysh's completeness theorem [Ke] (see also [Ma])" |
+| 1 opt. 1 | "not under dilations" | abstract, §1.1 | yes, "in general not under dilations"; the abstract also says ψ ∈ C² |
+| 1 opt. 2 | pass 2 of the blind reconstruction | §1.6 | yes, adapted: "the blind reconstruction also obtained a version of Corollary F.1 and qualitative versions of Corollaries G.3 and G.4" (checked against the verdict table of `blind_reconstruction_B.md`: H2 VALID, H3 VALID for the classes of its §4; its H2 constant is explicit, so "without explicit constants" was not used) |
+| 1 opt. 3 | Remark 4.9 was hostile-only | §1.6 | yes, Remark 4.9 joins Lemma 4.6 |
+| 1 opt. 4 | independent check samples the containment | §1.6 | yes, "re-certified the bounds of Corollary 10.23 … with a sampled check of the containment" |
+| 1 opt. 6 + 2 O3 | blind range [0.99, 1.15] | Remark 10.25 | yes |
+| 1 opt. 8 | χ₀ real | Lemma 10.10 | yes |
+| 1 opt. 9 | Fubini step | proof of Prop. 10.20 | yes, band of circles with τ_g ≥ \|β\| sin ϑ₁ − ε on a set of positive area |
+| 1 opt. 10 | f ≡ 0 | proof of Lemma 10.16 | yes |
+| 1 opt. 11 | real frequencies | §1.3, log-spiral paragraph | yes, "with real, possibly incommensurable, frequencies" |
+| 2 O2 | β = 2 statements are proved by Prop. 10.20 | Remark 10.28; §11 after Lemma M | yes, audit 2's wording |
+| 2 O6 | resolvent bounds outside every larger double sector | §1.3, log-spiral paragraph | yes |
+| 1 opt. 12 | underfull vbox on p. 6 | — | not done (cosmetic; removing it would need \raggedbottom or rewording elsewhere) |
+| 1 R2 (alternative) | make the cross-product check exact in the script | `code/certify_gauge.py` | not done; the text fix was chosen, so the code md5 and the certified output are unchanged |
+| — (not from the audits) | the present version was also audited | §1.6 | "Each version of this paper was checked by two further audits"; the details written for this paper "are covered only by the two audits of its present version" (both v3 audits checked Lemma 10.11, Lemma 10.17 and Remark 11.1) |
+
+No certified content changed: the statements, constants, intervals and bounds of Corollary 10.23 and the scripts in
+`code/` are as in revision 0.
+
+# Version 3, revision 0 (written 2026-12-09 from 21:01 UTC; audited by `AUDIT_paper_1_v3.md` and `AUDIT_paper_2_v3.md`)
 
 - Paper: `main.tex` / `main.pdf`, **version 3, 35 pp.** (version 2: 22 pp.), same title "The boundary doubling index at
   conical points of Lipschitz domains".
@@ -136,9 +190,14 @@
 
 ## V3 flagged items
 
-1. **Lemma 10.11 has a new proof.** The constructor's Lemma 3.2 argument ("a positive almost periodic function has a
-   positive infimum") is false as stated (2 − cos s − cos(√2 s + 1) is positive with infimum 0). The paper proves
-   c_Q ≥ g₀ Σ‖q_k‖² from the Gram matrix of e^{iν_k u} on (0,1). Written for this paper; not covered by the three passes.
+1. **Lemma 10.11 has a different proof** (corrected in revision 1, after both v3 paper audits). The constructor's
+   Lemma 3.2 (`constructor_C.md`, l. 212–216) proves c_Q > 0 by a complete compactness argument on a torus: along a
+   sequence s_n with window integrals tending to 0, pass to a subsequence with e^{iν_k s_n} → e^{iθ_k}; the limit
+   exponential sum vanishes on an interval, so all q_k = 0. The hostile audit rated it VALID and the blind reconstruction
+   (R2) used the same argument. Revision 0 of this file wrongly described it as the false claim "a positive almost
+   periodic function has a positive infimum"; that phrase does not occur in `constructor_C.md`. The paper instead proves
+   c_Q ≥ g₀ Σ‖q_k‖² from the Gram matrix of e^{iν_k u} on (0,1), a valid alternative that adds the explicit constant g₀.
+   Theorem Y uses only c_Q > 0. The Gram-matrix proof was written for this paper and was checked by both v3 paper audits.
 2. Lemma 10.17 (Phragmén–Lindelöf for the resolvent) is a repackaging, after the blind reconstruction, of a step that both
    checks contain; its formulation was written for this paper.
 3. Remark 11.1 (C¹ boundaries): the proved part is the pointwise bound at 0 via Corollary 9.5 / Theorem E (hostile m9).
@@ -148,10 +207,14 @@
 5. §1.6 Verification is new. Its account of passes 1–2 follows `AUDIT.md` and the v2 records: Proposition D and
    Lemma 4.6 are hostile-only plus the paper audits of v1; in pass 2 the blind reconstruction covered Theorem F only, so
    Corollary F.1 and Theorem G with G.2–G.4 are described as checked by the adversarial audit. Paper audits should
-   confirm this wording.
+   confirm this wording. (Revision 1: both v3 paper audits confirmed it; their optional additions on Remark 4.9 and on
+   blind reconstruction B were applied.)
 6. Book citations by theorem number were taken from the constructor, hostile and blind write-ups and not checked against
    the books: [RS, Thm VI.14], [Ti, §§5.61, 8.22–8.24], [GT, Thm 8.12, Thm 9.15, Lemma 9.17], [Si, Chs. 1 and 9],
    [GGK, Ch. IX]. [Ke] page range 11–14 and [Ko] pages from the sources, not checked against the journals.
+   (Revision 1: v3 paper audit 2 checked these numbers against scans, tables of contents or secondary sources and found
+   them correct except [GGK, Ch. IX], now [GGK, Chs. IX and XI]; it also found the data of [AN], [Ko], [Ke], [La], [Ma]
+   and [KMR] correct.)
 7. Proposition P: the existence of an eigenvalue with ν ≠ 0, c ≠ 0, ν log 2 ∉ πZ (non-monotone doubling index) is
    numerical only (Remark 10.28); the paper says so.
 8. Corollary 10.23 is computer-assisted (interval arithmetic in double precision with outward rounding, exact rational
@@ -159,7 +222,7 @@
 9. Proposition D itself remains hostile-only plus the two v1 paper audits (unchanged from v1).
 10. The abstract is longer (one sentence added, one removed).
 
-## V3 md5s
+## V3 md5s (revision 0; for revision 1 see the top of this file)
 
 - `main.tex` fe31f3e69612028c5349f563ff288290; `main.pdf` 14866729d981a63339559e433531c35d (35 pp.).
 - `code/`: as in the table above; `constants_check.py` 35e6280ae780de647a356df71af5eafc, `constants_check_output.txt`
