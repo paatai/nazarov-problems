@@ -1,0 +1,12 @@
+(1) beta_(k,l): closed form verified, beta = 0 iff min(k,l) = 1, sign (-1)^((k+l-2)/2) otherwise; odd k,l <= 41 (400 non-zero pairs)
+    beta_(3,3)=9*pi/4  beta_(3,5)=-15*pi/4  beta_(3,7)=315*pi/64
+    beta_(5,3)=-15*pi/4  beta_(5,5)=425*pi/64  beta_(5,7)=-1155*pi/128
+    beta_(7,3)=315*pi/64  beta_(7,5)=-1155*pi/128  beta_(7,7)=6419*pi/512
+(2b) iota: H_L -> Bin_(2L) has rank 2L+1 (bijective) for L = 0..6
+(2c) iota(harm_(k+l)(Phi Psi)) = iota(Phi) iota(Psi): 63 random complex pairs, k + l <= 7
+(2d) reality condition F(-conj t, conj s) = (-1)^L conj F(s,t) verified for random real Phi, L = 1..5
+(3) c_(i+j) > c_i c_j for 1 <= i, j <= 60, equality if i or j = 0
+
+real	0m56.643s
+user	0m56.538s
+sys	0m0.104s

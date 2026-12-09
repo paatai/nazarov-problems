@@ -1,0 +1,611 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={On Bonnesen's uniqueness question for maximal sections and projections},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\newtheorem{question}[equation]{Question}
+\newtheorem*{lemmaU}{Lemma U}
+\newtheorem*{lemmaUm}{Lemma U$_m$}
+\newtheorem*{lemmaR}{Lemma R}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+\theoremstyle{plain}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{thmL}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+\newtheorem{innercor}{Corollary}
+\newenvironment{corL}[1]{\renewcommand\theinnercor{#1}\innercor}{\endinnercor}
+\newtheorem{innerprop}{Proposition}
+\newenvironment{propL}[1]{\renewcommand\theinnerprop{#1}\innerprop}{\endinnerprop}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\Sp}{S^2}
+\newcommand{\pa}{\partial}
+\newcommand{\Bin}{\mathrm{Bin}}
+\newcommand{\auditonly}{\textup{(\textdagger)}}
+\newcommand{\newinpaper}{\textup{(\textdaggerdbl)}}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Cov}{Cov}
+
+\begin{document}
+
+\title[Bonnesen's uniqueness question]{On Bonnesen's uniqueness question\\ for maximal sections and projections}
+
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52A20; Secondary 44A12, 33C55}
+\keywords{Convex bodies, maximal sections, projection function, Bonnesen's problem, uniqueness, Funk transform, spherical harmonics, binary forms, bodies of revolution}
+
+\begin{abstract}
+Bonnesen asked whether a convex body in $\R^3$ is determined, up to congruence, by its maximal section function $M_K$ and its projection function $P_K$. Nazarov, Ryabogin and Zvavitch answered the analogous question negatively in every even dimension $d\ge4$; in odd dimensions it is open, even near the ball. Since $M_{-K}=M_K$ and $P_{-K}=P_K$, a uniqueness theorem can at best give $K_2=\pm K_1+x$. For a body in $\R^3$ with support function $1+f$ close to $1$, the function $P_K$ determines the even part of $f$ to first order, and at second order $M_K$ and $P_K$ then determine $V_\varphi$ for the odd part $\varphi$ of $f$, where $V_\varphi(u)$ is $2\pi$ times the variance, along the great circle orthogonal to $u$, of the derivative of $\varphi$ normal to that circle. We show that $V_\varphi$ determines an odd spherical polynomial $\varphi$ up to sign and modulo linear functions; equivalently, the symmetric bilinear form $B$ with $B(\varphi,\varphi)=V_\varphi$ has no zero divisors on odd spherical polynomials modulo linear functions. The proof identifies the top-degree part of $B$ with a non-zero multiple of the product of the associated binary forms. Consequently, for every $L$, two convex bodies close enough to the ball whose support functions are spherical polynomials of degree at most $L$ and which have the same $M$ and $P$ satisfy $K_2=\pm K_1+x$, and real-analytic families of such pairs keep one sign. Independently of the ball, if a convex body $K_2\subset\R^d$ has the same $M$ and $P$ as a body of revolution, then the projection of $K_2$ orthogonal to the axis has constant width. For $d\ge4$, $K_2$ is a translate of a body of revolution about the same axis. For $d=3$, the support function of $K_2$ is that of a body of revolution plus an odd function of the horizontal variable, and $K_2$ is a body of revolution if it is strictly convex. The missing step for smooth bodies near the ball is the absence of zero divisors of $B$ on smooth odd functions; numerically there are near zero divisors, so the polynomial result is quantitatively weak.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+For a convex body $K\subset\R^d$ (a compact convex set with non-empty interior), $u\in S^{d-1}$ and $t\in\R$ let
+\[
+A_K(u,t)=\vol_{d-1}\big(K\cap(u^\perp+tu)\big),\qquad M_K(u)=\max_{t\in\R}A_K(u,t),\qquad P_K(u)=\vol_{d-1}(K|u^\perp),
+\]
+where $K|u^\perp$ is the orthogonal projection of $K$ onto $u^\perp$; the maximum exists \cite[\S2.1]{CS}. We call $M_K$ the \emph{maximal section function} and $P_K$ the \emph{projection function}. For $\vartheta\in O(d)$ and $x\in\R^d$, $M_{\vartheta K+x}=M_K\circ\vartheta^{-1}$ and $P_{\vartheta K+x}=P_K\circ\vartheta^{-1}$; in particular $M_{-K}=M_K$ and $P_{-K}=P_K$.
+
+Nazarov, Ryabogin and Zvavitch write \cite[\S1, p.~2 of the arXiv version]{NRZ13}:
+\begin{quote}
+In 1929 T.~Bonnesen asked whether \emph{every} convex body $K\subset\R^3$ is uniquely defined by $P_K$ and $M_K$, (see [BF], page 51).
+\end{quote}
+Here [BF] is \cite{BF87}. Alfonseca, Nazarov, Ryabogin and Yaskin state it as follows \cite[\S7, p.~22 of the authors' preprint]{ANRY23}:
+\begin{quote}
+Problem 2. (Bonnesen [BF, page 51]). Do there exist two convex bodies $K_1,K_2\subset\R^3$ such that $M_{K_1}\equiv M_{K_2}$ and $P_{K_1}\equiv P_{K_2}$ but $K_1$ cannot be obtained from $K_2$ by a rigid motion?
+\end{quote}
+After the last problem of their list they add: ``We do not know the answer to any of these questions even in a small neighborhood of the unit ball.'' Because $M_{-K}=M_K$ and $P_{-K}=P_K$, rigid motions must include reflections here: otherwise a body $K\subset\R^3$ that is not the image of $-K$ under any orientation-preserving rigid motion would form, together with $-K$, a trivial example.
+
+\begin{question}\label{q:main}
+Let $d\ge3$. If convex bodies $K_1,K_2\subset\R^d$ satisfy $M_{K_1}\equiv M_{K_2}$ and $P_{K_1}\equiv P_{K_2}$, is $K_2=\vartheta K_1+x$ for some $\vartheta\in O(d)$ and $x\in\R^d$?
+\end{question}
+
+\subsection{What is known}\label{sec:known}
+\emph{The plane.} A planar convex body of constant width $w$ has $M_K\equiv P_K\equiv w$, because it contains a chord of length $w$ in every direction (a double normal). So a disc and a Reuleaux triangle of the same width have the same $M$ and $P$ \cite{BF87}; this is why $d\ge3$ in Question~\ref{q:main}.
+
+\emph{Even dimensions.} Nazarov, Ryabogin and Zvavitch proved \cite[Thm.~2]{NRZ13}: ``If $d\ge4$ is even, there exist two essentially different convex bodies of revolution $K_1$, $K_2\subset\R^d$ such that $A_{K_1}\equiv A_{K_2}$, $M_{K_1}\equiv M_{K_2}$, and $P_{K_1}\equiv P_{K_2}$,'' where $A_K(u)=A_K(u,0)$ is the central section function, and they note that ``Theorem 2 answers the analogue of the question of Bonnesen in even dimensions.'' The survey \cite[\S6, p.~19]{ANRY23} presents the construction and says: ``This answers negatively an old question of Bonnesen and Klee in even dimensions. The case of odd dimensions still remains open as far as we know.'' Gardner's update \cite[p.~37]{Gar26} reports on Problem~8.9 of \cite{Gar06}: ``Nazarov, Ryabogin, and Zvavitch provide a strong negative answer to part (i) of this problem when $n\ge4$ is even, by constructing non-congruent coaxial bodies of revolution $K$ and $L$ with $\Pi K=\Pi L$, $CK=CL$, and $IK=IL$.'' Here $\Pi K$ is the projection body, with support function $P_K$, and $CK$ is the cross-section body, with radial function $M_K$. In \cite[\S4]{NRZ13} the two bodies are bodies of revolution about the same axis, close to the ball, whose profiles agree except on two small intervals placed symmetrically about the centre, where one profile is the mirror image of the other; the general idea is taken from \cite{RY13}, which attributes it to \cite{GV94,GSW97}. The unordered pairs $\{h_K(u),h_K(-u)\}$ and $\{\rho_K(u),\rho_K(-u)\}$ of values of the support and radial functions are then the same for both bodies, which gives equal $P$ by \cite{GSW97} and equal $A$, in every dimension; compare \cite[Cor.~2.3]{RY13}. For bodies of revolution the volume of a section is an integral of the power $(d-2)/2$ of a quadratic expression in the profile \cite[\S2]{NRZ13}. For even $d\ge6$ this power is an integer, the equality of $M$ reduces to finitely many moment identities, and these are satisfied by a Borsuk--Ulam argument \cite[\S4]{NRZ13}; for $d=4$ an equimeasurability argument suffices. For odd $d$ the power is a half-integer.
+
+\emph{Symmetric bodies.} If $K_1$ and $K_2$ are centrally symmetric, $P_{K_1}\equiv P_{K_2}$ alone gives $K_2=K_1+x$ by Aleksandrov's projection theorem \cite[Thm.~3.3.6]{Gar06}; also, after centring, $M_K$ is then the central section function by Brunn's theorem, and it determines $K$ by Funk's section theorem \cite[Cor.~7.2.7]{Gar06}. So Question~\ref{q:main} concerns asymmetric bodies. Near the ball, a partner of a centrally symmetric body is centrally symmetric to first order (Remark~\ref{rem:symmetric}).
+
+\emph{Each function alone.} Klee asked \cite{Kle69} whether $M_{K_1}\equiv M_{K_2}$ implies $K_1=K_2$, or at least whether $M_K\equiv c$ implies that $K$ is a ball (as reported in \cite[\S1]{NRZ13}). Gardner, Ryabogin, Yaskin and Zvavitch \cite{GRYZ12} answered the first question negatively with two bodies of revolution with the same $M$, one origin-symmetric and one not; the second was answered negatively for $d=4$ in \cite[Thm.~1]{NRZ13} and for all $d\ge3$ in \cite{NRZ14}. The projection function alone determines only the even part of the surface area measure (Cauchy's projection formula; see \cite[Ch.~3]{Gar06}), and non-congruent bodies with the same $P$ and the same central section function exist in every dimension \cite[Cor.~2.3]{RY13}. So Question~\ref{q:main} is about the combination of $M$ and $P$.
+
+\emph{Constant functions.} Whether $M_K$ and $P_K$ can both be constant for a body that is not a ball is a separate question of Bonnesen \cite[Problem~1]{ANRY23}, also open. The companion paper \cite{CS} shows that such a body has no mirror hyperplane and develops the second-order analysis near the ball on which the present paper builds.
+
+\subsection{Results}\label{sec:results}
+Except in Theorem~\ref{thmD} and Proposition~\ref{propE}, $d=3$. We use the notation of \cite{CS}, recalled in \S\ref{sec:prelim}. For $u\in\Sp$ let $C_u=\Sp\cap u^\perp$; for $f\in C^1(\Sp)$ and $\theta\in C_u$ let $\pa_uf(\theta)=\langle\nabla f(\theta),u\rangle$ be the derivative of $f$ normal to $C_u$; and for $f,g\in C^1(\Sp)$ put
+\[
+m_f(u)=\frac1{2\pi}\int_{C_u}\pa_uf\dd s,\qquad B(f,g)(u)=\int_{C_u}\big(\pa_uf-m_f(u)\big)\big(\pa_ug-m_g(u)\big)\dd s,\qquad V_f=B(f,f).
+\]
+So $V_f(u)$ is $2\pi$ times the variance of $\pa_uf$ on $C_u$. Let $H_k$ be the space of spherical harmonics of degree $k$; a \emph{spherical polynomial} is a finite sum of spherical harmonics. We write $f_{\rm e}$ and $f_{\rm o}$ for the even and odd parts of $f$.
+
+\emph{The second-order reduction.} Let $K_i\subset\R^3$ have support functions $1+f_i$ with $f_i$ small in $C^2$. By the exact projection formula and the defect formula of \cite{CS} (recalled in \S\ref{sec:facts}),
+\[
+P_{K_i}=\pi+Rf_i+O(\|f_i\|_{C^2}^2),\qquad P_{K_i}-M_{K_i}=\tfrac12V_{f_i}+O(\|f_i\|_{C^2}^3),
+\]
+where $R$ is the Funk transform. $R$ annihilates odd functions and is injective on even ones, and $V_{f}=V_{f_{\rm e}}+V_{f_{\rm o}}$. So the first-order parts of $M_{K_i}$ and $P_{K_i}$ determine the even part of $f_i$, and the odd part is seen first through $V_{(f_i)_{\rm o}}$, at second order. Proposition~\ref{prop:system} makes this precise for families $h_{K_i(\eps)}=1+\eps\varphi_i+O(\eps^2)$: their $M$ and $P$ agree up to $O(\eps^3)$ if and only if $(\varphi_1)_{\rm e}=(\varphi_2)_{\rm e}$, $V_{(\varphi_1)_{\rm o}}\equiv V_{(\varphi_2)_{\rm o}}$, and a linear equation for the even second-order terms holds, which always has a solution. Since $B$ is symmetric,
+\begin{equation}\label{eq:polar}
+V_\varphi-V_\psi=B(\varphi-\psi,\varphi+\psi),
+\end{equation}
+and $B(\ell,\cdot)\equiv0$ for $\ell\in H_0\oplus H_1$ \cite[Lemma~2.4]{CS}. Replacing $K$ by $-K$ replaces $f$ by $f(-\,\cdot)$, which changes the sign of $f_{\rm o}$, and a translation adds an element of $H_1$ to $f$. So at second order near the ball, Question~\ref{q:main} asks whether $V_\varphi$ determines an odd function $\varphi$ up to sign and modulo $H_1$, and by \eqref{eq:polar} this is the question whether $B$ has zero divisors on odd functions modulo $H_1$.
+
+\begin{thmL}{A}\label{thmA}
+Let $\varphi,\psi$ be odd spherical polynomials on $\Sp$ with $V_\varphi\equiv V_\psi$. Then $\psi-\varphi\in H_1$ or $\psi+\varphi\in H_1$. Equivalently, if $a,b$ are odd spherical polynomials with $B(a,b)\equiv0$, then $a\in H_1$ or $b\in H_1$. More precisely, if $a,b\notin H_1$ and $a_k\in H_k$, $b_l\in H_l$ are their non-zero components of highest degree, then $k,l\ge3$ and
+\begin{equation}\label{eq:top}
+\pi_{k+l}B(a,b)=\beta_{k,l}\,\pi_{k+l}(a_kb_l)\neq0,\qquad \beta_{k,l}=2\pi kl\big(P_{k+l-2}(0)-P_{k-1}(0)P_{l-1}(0)\big),
+\end{equation}
+where $\pi_n$ is the orthogonal projection onto $H_n$ and $P_n$ is the Legendre polynomial.
+\end{thmL}
+
+The identity in \eqref{eq:top} follows from \cite[Lemmas~6.1 and~6.3]{CS}. The new points are that $\beta_{k,l}\neq0$ for all odd $k,l\ge3$ (Lemma~\ref{lem:beta}) and that $\pi_{k+l}(a_kb_l)\neq0$ for all non-zero $a_k\in H_k$, $b_l\in H_l$. For the latter we use the classical identification of $H_k$ with binary forms of degree $2k$ (Proposition~\ref{prop:binary}): under it, $(Y,Z)\mapsto\pi_{k+l}(YZ)$ becomes the product of binary forms, and $\C[s,t]$ has no zero divisors. Theorem~\ref{thmA} yields a local theorem in finite dimension.
+
+\begin{thmL}{B}\label{thmB}
+For every $L\ge1$ there is $\eps_L>0$ with the following property. Let $K_1,K_2\subset\R^3$ be convex bodies whose support functions, for some choice of origins, are $1+f_1$ and $1+f_2$ with $f_i\in E_L:=\bigoplus_{k\le L}H_k$ and $\|f_i\|_{L^2(\Sp)}<\eps_L$. If $M_{K_1}\equiv M_{K_2}$ and $P_{K_1}\equiv P_{K_2}$, then $K_2=K_1+x$ or $K_2=-K_1+x$ for some $x\in\R^3$.
+\end{thmL}
+
+The constant $\eps_L$ is not explicit. The proof handles both signs at once: its estimates control the product $\|\varphi_1+\varphi_2\|\,\|\varphi_1-\varphi_2\|$ of the odd parts (\S\ref{sec:local}). Applied separately at each parameter of a family, Theorem~\ref{thmB} allows the sign to change; for analytic families it cannot.
+
+\begin{corL}{C}\label{corC}
+Let $I\ni0$ be an open interval, $L\ge1$, and $f_1,f_2:I\to E_L$ real-analytic maps with $f_1(0)=f_2(0)=0$ such that, for every $s\in I$, $1+f_i(s)$ is the support function of a convex body $K_i(s)$ $(i=1,2)$ and $M_{K_1(s)}\equiv M_{K_2(s)}$, $P_{K_1(s)}\equiv P_{K_2(s)}$. Then there is a real-analytic map $x:I\to\R^3$ such that either $K_2(s)=K_1(s)+x(s)$ for all $s\in I$, or $K_2(s)=-K_1(s)+x(s)$ for all $s\in I$.
+\end{corL}
+
+\emph{Bodies of revolution.} The next results hold in every dimension and do not assume closeness to the ball. Let $e\in S^{d-1}$, $\ell=\R e$ and $E=e^\perp$, and write $x=x_ee+x_h$ with $x_h\in E$. A convex body $K$ is a \emph{body of revolution about} $\ell$ if $\vartheta K=K$ for every $\vartheta\in SO(d)$ with $\vartheta e=e$, and a body of revolution about a line $y+\ell$ if $K-y$ is one about $\ell$.
+
+\begin{thmL}{D}\label{thmD}
+Let $d\ge3$, let $K_1\subset\R^d$ be a body of revolution about $\ell$, and let $K_2\subset\R^d$ be a convex body with $M_{K_2}=M_{K_1}$ and $P_{K_2}=P_{K_1}$ on $S^{d-1}\cap E$. Then $K_2|E$ has constant width, and the following hold.
+\begin{enumerate}
+\item[(a)] If $d\ge4$, then $K_2-z_0$ is a body of revolution about $\ell$ for some $z_0\in E$; in particular $K_2|E$ is a ball.
+\item[(b)] If $d=3$, then $h_{K_2}(x)=z(x)+\omega(x_h)$ for all $x\in\R^3$, where $z$ is the support function of a body of revolution about $\ell$ and $\omega:E\to\R$ is odd, positively $1$-homogeneous and Lipschitz. There are constants $c>0$ and $r_\pm\in[0,c]$ such that the support functions on $E$ of $K_2|E$ and of the projections $F(K_2,\pm e)|E$ of the faces $F(K_2,\pm e)$ are $c|y|+\omega(y)$ and $r_\pm|y|+\omega(y)$. So these three planar sets have constant width, and $K_2|E=F(K_2,\pm e)|E+(c-r_\pm)(B^3\cap E)$. Moreover, $K_2$ is a body of revolution about some line if and only if $\omega$ is linear, if and only if $F(K_2,e)$ is a point or a disc; this is the case if $K_2$ is strictly convex.
+\end{enumerate}
+\end{thmL}
+
+So for $d\ge4$, and for strictly convex partners in $\R^3$, Question~\ref{q:main} for partners of bodies of revolution reduces to pairs of bodies of revolution about the same axis. In even dimensions non-congruent such pairs exist \cite[Thm.~2]{NRZ13}; in odd dimensions the question for such pairs is open. In $\R^3$ the partner can carry an odd ``horizontal decoration'' $\omega$, and the data on $S^2\cap E$ alone do not exclude it (Remark~\ref{rem:horizontal}). Theorem~\ref{thmD} rests on the following consequence of a mirror hyperplane.
+
+\begin{propL}{E}\label{propE}
+Let $d\ge2$ and let $K_1\subset\R^d$ be a convex body that is symmetric with respect to a hyperplane with normal $u_0$. If $K_2\subset\R^d$ is a convex body with $M_{K_2}(u_0)=M_{K_1}(u_0)$ and $P_{K_2}(u_0)=P_{K_1}(u_0)$, then $M_{K_2}(u_0)=P_{K_2}(u_0)$. Consequently, for every $t$ with $A_{K_2}(u_0,t)=M_{K_2}(u_0)$ we have $K_2|u_0^\perp+tu_0\subset K_2$, and every face $F(K_2,v)$ with $v\in S^{d-1}\cap u_0^\perp$ meets the hyperplane $u_0^\perp+tu_0$; if $K_2$ is strictly convex, its shadow boundary in direction $u_0$ lies in that hyperplane.
+\end{propL}
+
+\subsection{What is missing}
+Theorems~\ref{thmA} and~\ref{thmB} are restricted to spherical polynomials. The missing step for smooth bodies near the ball is the following statement.
+
+\begin{lemmaU}[open]
+If $a,b\in C^\infty(\Sp)$ are odd and $B(a,b)\equiv0$, then $a\in H_1$ or $b\in H_1$.
+\end{lemmaU}
+
+By \eqref{eq:polar} and Proposition~\ref{prop:system}, Lemma~U is exactly second-order uniqueness near the ball for smooth bodies. In \S\ref{sec:missing} we show that a smoothness property of $f\mapsto M_{K_f}$ that we expect to be routine but have not proved (Lemma~R) would give uniqueness to infinite order for smooth families through the ball whose Taylor coefficients are spherical polynomials, and, together with Lemma~U, for all smooth families (Proposition~\ref{prop:formal}). We also prove the equivalent form of Lemma~U, that $V_\varphi\equiv V_\psi$ implies $\psi\equiv\pm\varphi$ modulo $H_1$, when $\varphi$ is zonal and $\varphi$ and $\psi$ are real-analytic away from the axis (Remark~\ref{rem:zonal}). Theorem~\ref{thmA} does not seem to extend to smooth functions by compactness: numerically, there are $a,b\in\bigoplus_{3\le k\le17,\ k\text{ odd}}H_k$ with $\sup|B(a,b)|/(\|a\|_{L^2}\|b\|_{L^2})\approx10^{-4}$, while this ratio is at least about $0.36$ in degree $3$ (\S\ref{sec:numerics}). This is evidence only.
+
+\subsection{Credits, novelty and verification}\label{sec:credits}
+The binary-form model of spherical harmonics (Proposition~\ref{prop:binary}) is classical; its roots are Majorana's stellar representation \cite{Maj32}. The coefficients $\beta_{k,l}$, the identity in \eqref{eq:top}, the defect formula and the mirror lemma are from the companion paper \cite{CS}, and Theorem~\ref{thmA} is the uniqueness counterpart of \cite[Theorem~C]{CS}, which concerns constant $V_\varphi$. Theorems~\ref{thmA}, \ref{thmB} and~\ref{thmD} are new as far as we can tell: we did not find them in \cite{NRZ13,NRZ14,ANRY23,GRYZ12,RY13} or in Gardner's update \cite{Gar26}. Corollary~\ref{corC} is a direct consequence of Theorem~\ref{thmB}, and Proposition~\ref{propE} is an elementary consequence of the mirror lemma. Theorems~\ref{thmA} and~\ref{thmB} appear to be the first uniqueness results for Question~\ref{q:main} near the ball; they are limited to spherical polynomials of bounded degree, $\eps_L$ is not explicit, and the sign in the conclusion $K_2=\pm K_1+x$ cannot be avoided, since $M_{-K}=M_K$ and $P_{-K}=P_K$. Theorem~\ref{thmD} reduces Question~\ref{q:main} for partners of bodies of revolution to coaxial pairs in all dimensions $d\ge4$ and, for strictly convex partners, in $\R^3$; in even dimensions this is consistent with \cite[Thm.~2]{NRZ13}, whose bodies are coaxial.
+
+The results were checked in two independent ways before this paper was written. A \emph{hostile audit} re-derived every proof of the original write-up, reran its scripts and wrote independent code for the identities of \S\ref{sec:poly} and for the near zero divisors of \S\ref{sec:numerics}. It found one serious gap, in a statement on zonal data whose hypothesis was too weak (analyticity near the equator instead of on $\Sp\setminus\{\pm e\}$); the corrected statement is Remark~\ref{rem:zonal}(b), and it is not used elsewhere. Its other required changes are incorporated: the smoothness class in the conditional Proposition~\ref{prop:formal}, where only the injectivity of $R$ on even continuous functions is used; the cautious wording of the numerical evidence, with distinct symbols for the different numerical minima (\S\ref{sec:numerics}); the formulation of Remark~\ref{rem:horizontal}(2); the qualifiers in Remark~\ref{rem:symmetries}; and the provenance of the defect formula. Its remaining point, slips in the constants of the original proof of Theorem~\ref{thmB}, does not concern the proof given here. A \emph{blind reconstruction}, given only the statements, reproved Lemma~\ref{lem:beta}, Theorem~\ref{thmA} (by the equivalent null-cone argument), Theorem~\ref{thmB} with a different proof, Corollary~\ref{corC}, Proposition~\ref{propE} and Theorem~\ref{thmD}, and added that $K_2|E$ has constant width, that Proposition~\ref{propE} holds for all $d\ge2$, and that Theorem~\ref{thmD} needs only the data on $S^{d-1}\cap E$. We follow the blind reconstruction's proofs of Theorems~\ref{thmA}, \ref{thmB} and~\ref{thmD}, Corollary~\ref{corC} and Proposition~\ref{propE}, using the binary-form model of the original write-up in the proof of Theorem~\ref{thmA}. Statements marked \auditonly{} were checked by the hostile audit but are not covered by the blind reconstruction. Statements marked \newinpaper{} are new in this write-up and await audit; none of them is used in the proofs of Theorems~\ref{thmA}, \ref{thmB}, \ref{thmD}, Corollary~\ref{corC} or Proposition~\ref{propE}. The scripts are in the directory \texttt{code/} (\S\ref{sec:code}); they are evidence and are not used in any proof.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects notation, facts from \cite{CS} and the second-order system for pairs. Section~\ref{sec:poly} proves Lemma~\ref{lem:beta} and Theorem~\ref{thmA}, Section~\ref{sec:local} Theorem~\ref{thmB} and Corollary~\ref{corC}, and Section~\ref{sec:revolution} Proposition~\ref{propE} and Theorem~\ref{thmD}. Section~\ref{sec:missing} discusses Lemma~U, and Section~\ref{sec:code} lists the computations.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation and facts from \texorpdfstring{\cite{CS}}{the companion paper}}\label{sec:facts}
+For a convex body $K\subset\R^d$, $h_K(x)=\max_{y\in K}\langle x,y\rangle$ is its support function and $F(K,v)=\{y\in K:\langle y,v\rangle=h_K(v)\}$ its face with outer normal $v$. We use the following standard facts \cite[\S1.7]{Sch14}: a positively $1$-homogeneous convex function is the support function of a unique convex body \cite[Thm.~1.7.1]{Sch14}; $h_{K+x}=h_K+\langle x,\cdot\rangle$ and $h_{-K}=h_K(-\,\cdot)$; the support function of $K|u^\perp$ is $h_K\circ\pi_u$, where $\pi_u$ is the orthogonal projection onto $u^\perp$; $h_{F(K,v)}(y)=h_K'(v;y)$, the one-sided directional derivative \cite[Thm.~1.7.2]{Sch14}; and $F(K,v)$ is a point if and only if $h_K$ is differentiable at $v$, and then $F(K,v)=\{\nabla h_K(v)\}$ \cite[Cor.~1.7.3]{Sch14}. A convex function that is differentiable on an open set is $C^1$ there \cite[Thm.~25.5]{Roc70}. Finally, $h_K$ is Lipschitz with constant $\max_{y\in K}|y|$.
+
+In the rest of this section $d=3$. For a function $f$ on $\Sp$ let $\bar f(x)=f(x/|x|)$ be its $0$-homogeneous extension, and let $\|f\|_{C^k}$ be the maximum over $j\le k$ of $\sup_{v\in\Sp}|D^j\bar f(v)|$ \cite[\S2.2]{CS}. Without subscript, $\|\cdot\|$ is the norm of $L^2(\Sp)$, and $\|\cdot\|_\infty$ is the sup norm. For $\theta\in C_u$ let $\tau$ be a unit tangent vector of $C_u$ at $\theta$ and $\pa_\tau f=\langle\nabla f,\tau\rangle$. Put
+\[
+Rf(u)=\int_{C_u}f\dd s,\qquad T(f,g)(u)=\int_{C_u}\pa_\tau f\,\pa_\tau g\dd s,\qquad \cS(f,g)=R(fg)-T(f,g),\qquad \cS(f)=\cS(f,f);
+\]
+$T(f,f)$ is the operator $T(f)$ of \cite{CS}. The forms $B$ and $\cS$ are symmetric and bilinear, and
+\begin{equation}\label{eq:bilbound}
+\|B(f,g)\|_\infty\le2\pi\|f\|_{C^1}\|g\|_{C^1},\qquad\|\cS(f,g)\|_\infty\le4\pi\|f\|_{C^1}\|g\|_{C^1};
+\end{equation}
+the first bound is \cite[Lemma~2.4(d)]{CS}, and the second holds because $|f|\le\|f\|_{C^0}$ and $|\pa_\tau f|\le\|f\|_{C^1}$ on $C_u$ \cite[(2.2)]{CS}. For $Y\in H_k$, $RY=\lambda_kY$ with $\lambda_k=2\pi P_k(0)$, where
+\begin{equation}\label{eq:FH}
+P_{2j+1}(0)=0,\qquad P_{2j}(0)=(-1)^j\tbinom{2j}{j}4^{-j}
+\end{equation}
+(Funk--Hecke, \cite[(2.3)]{CS}). So $R$ kills odd functions, is injective on even continuous functions, and maps $C^\infty_{\rm even}(\Sp)$ bijectively onto itself \cite[\S2.2]{CS}. Let $\pi_k$ be the orthogonal projection onto $H_k$, $E_L=\bigoplus_{k\le L}H_k$, and $\cO_L=\bigoplus_{3\le k\le L,\ k\ \rm odd}H_k$, the space of odd elements of $E_L$ orthogonal to $H_1$. For a function $g$ on $\Sp$ let $\sigma g=g(-\,\cdot)$, so that $g_{\rm e}=\frac12(g+\sigma g)$ and $g_{\rm o}=\frac12(g-\sigma g)$. We use the following results of \cite{CS}.
+\begin{enumerate}
+\item[(F1)] \cite[Lemma~2.4]{CS} For $f,g\in C^1(\Sp)$: $V_f\ge0$, $V_f(-u)=V_f(u)$ and $V_{f\circ\vartheta}=V_f\circ\vartheta$ for $\vartheta\in O(3)$; $B(\ell,g)\equiv0$ for $\ell\in H_0\oplus H_1$; and $B(f,g)\equiv0$ if $f$ is odd and $g$ is even, so $V_f=V_{f_{\rm e}}+V_{f_{\rm o}}$.
+\item[(F2)] \cite[Lemma~5.1]{CS} If $\|f\|_{C^2}\le\eps\le\frac14$, then $H(x)=|x|(1+\bar f(x))$ is the support function of a convex body $K_f$ with $(1-\eps)B^3\subset K_f\subset(1+\eps)B^3$. Moreover $H\in C^2(\R^3\setminus\{0\})$; for $v\in\Sp$ the Hessian $\nabla^2H(v)$ annihilates $v$ and satisfies $\langle\nabla^2H(v)\xi,\xi\rangle\ge(1-2\eps)|\xi|^2$ for $\xi\perp v$; and $\nabla H(v)$ is the unique point of $F(K_f,v)$.
+\item[(F3)] \cite[Lemma~5.2]{CS} In the setting of (F2), $P_{K_f}=\pi+Rf+\frac12\cS(f)$.
+\item[(F4)] \cite[Theorem~B]{CS} There are absolute constants $\eps_0>0$ and $C_0$ such that, if $f\in C^2(\Sp)$ and $\|f\|_{C^2}\le\eps\le\eps_0$, then $1+f$ is the support function of a convex body $K_f$ and $\|P_{K_f}-M_{K_f}-\frac12V_f\|_\infty\le C_0\eps^3$. Only the $C^2$ norm of $f$ enters.
+\item[(F5)] \cite[Lemmas~6.1 and~6.3]{CS} Let $\cP_n$ be the space of homogeneous polynomials of degree $n$ on $\C^3$, $\cH_n\subset\cP_n$ the harmonic ones, $q(x)=x_1^2+x_2^2+x_3^2$ and $\cN=\{q=0\}\subset\C^3$ the null cone. Every $Y\in H_k$ (complex coefficients allowed) is the restriction of a unique $\Phi_Y\in\cH_k$, and $\cP_n=\cH_n\oplus q\cP_{n-2}$ (the Fischer decomposition \cite[Ch.~5]{ABR01}). For $p\in\cP_n$, $p|_{\Sp}\in\bigoplus_{j\ge0}H_{n-2j}$, and $\pi_n(p|_{\Sp})$ is the restriction of the $\cH_n$-component of $p$; moreover $\pi_n(p|_{\Sp})=0$ if and only if $p$ vanishes on $\cN$, if and only if $q$ divides $p$. If $k,l\ge1$, $Y\in H_k$ and $Z\in H_l$, then $B(Y,Z)$, extended complex-bilinearly, is the restriction to $\Sp$ of some $p\in\cP_{k+l}$ with $p|_\cN=\beta_{k,l}\Phi_Y\Phi_Z|_\cN$. In particular $B(Y,Z)\in\bigoplus_{j\le k+l}H_j$ and $\pi_{k+l}B(Y,Z)=\beta_{k,l}\pi_{k+l}(YZ)$.
+\item[(F6)] \cite[Lemma~4.1]{CS} Let $d\ge2$. If $K\subset\R^d$ is symmetric with respect to the hyperplane $u_0^\perp+t_0u_0$, then $A_K(u_0,t_0)=M_K(u_0)=P_K(u_0)$.
+\end{enumerate}
+
+\subsection{Parity}
+\begin{lemma}\label{lem:parity}
+Let $f\in C^1(\Sp)$ be even and $g\in C^1(\Sp)$ odd. Then $Rg\equiv0$, $\cS(f,g)\equiv0$ and $B(f,g)\equiv0$. Hence $\cS(h)=\cS(h_{\rm e})+\cS(h_{\rm o})$ and $V_h=V_{h_{\rm e}}+V_{h_{\rm o}}$ for $h\in C^1(\Sp)$, and $V_{\sigma h}=V_h$.
+\end{lemma}
+
+\begin{proof}
+Parametrize $C_u$ by $w(\theta)=\cos\theta\,e_1+\sin\theta\,e_2$, with $\tau=w'$; then $w(\theta+\pi)=-w(\theta)$ and $\tau(\theta+\pi)=-\tau(\theta)$. Differentiating $\bar f(-x)=\bar f(x)$ and $\bar g(-x)=-\bar g(x)$ gives $\nabla f(-v)=-\nabla f(v)$ and $\nabla g(-v)=\nabla g(v)$. Hence $f\circ w$ and $(\pa_\tau f)\circ w$ are $\pi$-periodic, while $g\circ w$ and $(\pa_\tau g)\circ w$ are $\pi$-antiperiodic. So $g$, $fg$ and $\pa_\tau f\,\pa_\tau g$ have integral $0$ over $C_u$. The statement on $B$ is in (F1). Finally $V_{\sigma h}=V_{h_{\rm e}}+V_{-h_{\rm o}}=V_h$.
+\end{proof}
+
+\subsection{The second-order system for pairs}
+
+\begin{proposition}\auditonly\label{prop:system}
+Let $\varphi_i,\psi_i\in C^\infty(\Sp)$ and, for small $\eps>0$, let $K_i(\eps)\subset\R^3$ be convex bodies with $h_{K_i(\eps)}=1+\eps\varphi_i+\eps^2\psi_i+r_i(\eps)$ and $\|r_i(\eps)\|_{C^2}\le A\eps^3$, $i=1,2$. Then $\|M_{K_1(\eps)}-M_{K_2(\eps)}\|_\infty$ and $\|P_{K_1(\eps)}-P_{K_2(\eps)}\|_\infty$ are $O(\eps^3)$ if and only if
+\begin{enumerate}
+\item[(i)] $(\varphi_1)_{\rm e}=(\varphi_2)_{\rm e}$;
+\item[(ii)] $V_{(\varphi_1)_{\rm o}}\equiv V_{(\varphi_2)_{\rm o}}$;
+\item[(iii)] $R\big((\psi_1)_{\rm e}-(\psi_2)_{\rm e}\big)=\frac12\cS\big((\varphi_2)_{\rm o}\big)-\frac12\cS\big((\varphi_1)_{\rm o}\big)$.
+\end{enumerate}
+Given $\varphi_1,\varphi_2$ with (i) and (ii) and given $\psi_1$, equation (iii) has exactly one solution $(\psi_2)_{\rm e}\in C^\infty_{\rm even}(\Sp)$, and $(\psi_2)_{\rm o}$ is unconstrained.
+\end{proposition}
+
+\begin{proof}
+Let $f_i=h_{K_i(\eps)}-1$, so $\|f_i\|_{C^2}\le C\eps$. By (F3) and \eqref{eq:bilbound}, $P_{K_i(\eps)}=\pi+\eps R\varphi_i+\eps^2\big(R\psi_i+\frac12\cS(\varphi_i)\big)+O(\eps^3)$, and by (F4), \eqref{eq:bilbound} and $V_f-V_g=B(f-g,f+g)$, $M_{K_i(\eps)}=P_{K_i(\eps)}-\frac{\eps^2}2V_{\varphi_i}+O(\eps^3)$, uniformly on $\Sp$. Hence both differences are $O(\eps^3)$ if and only if $R(\varphi_1-\varphi_2)=0$, $R(\psi_1-\psi_2)+\frac12(\cS(\varphi_1)-\cS(\varphi_2))=0$ and $V_{\varphi_1}=V_{\varphi_2}$. The first condition is (i), because $R$ kills odd functions and is injective on even continuous ones. Given (i), Lemma~\ref{lem:parity} turns the third condition into (ii), and, since $R\psi_i=R(\psi_i)_{\rm e}$, the second into (iii). The right side of (iii) is a smooth even function of $u$, since $C_{-u}=C_u$, and $R$ is a bijection of $C^\infty_{\rm even}(\Sp)$.
+\end{proof}
+
+\begin{remark}\auditonly\label{rem:symmetric}
+If $(\varphi_1)_{\rm o}\in H_1$, i.e.\ $K_1(\eps)$ is centrally symmetric up to $O(\eps^2)$, then (ii) gives $V_{(\varphi_2)_{\rm o}}\equiv0$, so $(\varphi_2)_{\rm o}\in H_1$ by \cite[Lemma~5.6]{CS}. For general $\varphi_1$, condition (ii) is the question addressed by Theorem~\ref{thmA}.
+\end{remark}
+
+\section{Second-order uniqueness for spherical polynomials}\label{sec:poly}
+
+\begin{lemma}\label{lem:beta}
+Let $k,l\ge1$ and $\beta_{k,l}=2\pi kl\big(P_{k+l-2}(0)-P_{k-1}(0)P_{l-1}(0)\big)$.
+\begin{enumerate}
+\item[(a)] $\beta_{1,l}=\beta_{k,1}=0$.
+\item[(b)] If $k+l$ is odd, then $\beta_{k,l}=0$. If $k$ and $l$ are even, then $\beta_{k,l}=2\pi klP_{k+l-2}(0)\neq0$.
+\item[(c)] If $k=2a+1$ and $l=2b+1$, then
+\[
+\beta_{k,l}=2\pi kl\,\frac{(-1)^{a+b}}{4^{a+b}}\Big[\binom{2a+2b}{a+b}-\binom{2a}{a}\binom{2b}{b}\Big],
+\]
+and the bracket is positive if $a,b\ge1$. So $\beta_{k,l}\neq0$ for all odd $k,l\ge3$, with sign $(-1)^{(k+l-2)/2}$.
+\end{enumerate}
+For example, $\beta_{3,3}=\frac{9\pi}4$, $\beta_{3,5}=-\frac{15\pi}4$, $\beta_{3,7}=\frac{315\pi}{64}$, $\beta_{5,5}=\frac{425\pi}{64}$, $\beta_{5,7}=-\frac{1155\pi}{128}$ and $\beta_{7,7}=\frac{6419\pi}{512}$.
+\end{lemma}
+
+\begin{proof}
+(a) $P_0(0)=1$. (b) If $k+l$ is odd, then $k+l-2$ is odd and so is one of $k-1$, $l-1$; if $k,l$ are even, then $k-1$, $l-1$ are odd and $k+l-2$ is even. Now use \eqref{eq:FH}. (c) The closed form follows from \eqref{eq:FH}, as $k+l-2=2(a+b)$. By Vandermonde's identity, $\binom{2a+2b}{a+b}=\sum_i\binom{2a}{i}\binom{2b}{a+b-i}$ is a sum of non-negative terms. The term $i=a$ is $\binom{2a}a\binom{2b}b$, and for $a,b\ge1$ the term $i=a-1$ is $\binom{2a}{a-1}\binom{2b}{b+1}>0$. The values follow from the closed form.
+\end{proof}
+
+\begin{remark}\newinpaper\label{rem:chebyshev}
+If $X=\cos\alpha$ with $\alpha$ uniformly distributed on $[0,2\pi]$, then $\mathbb E X^{2n}=\binom{2n}n4^{-n}$, so the bracket in (c), divided by $4^{a+b}$, is $\Cov(X^{2a},X^{2b})$. For $a,b\ge1$ this is positive by Chebyshev's covariance inequality for the two increasing functions $y\mapsto y^a$ and $y\mapsto y^b$ of the non-constant random variable $X^2$. The same covariances appear in Remark~\ref{rem:zonal}.
+\end{remark}
+
+\subsection{Binary forms}
+Let $\Bin_m\subset\C[s,t]$ be the space of binary forms (homogeneous polynomials) of degree $m$. Define $n:\C^2\to\C^3$ and $\iota:\C[x_1,x_2,x_3]\to\C[s,t]$ by
+\begin{equation}\label{eq:iota}
+n(s,t)=\big(s^2-t^2,\ i(s^2+t^2),\ 2st\big),\qquad \iota(\Phi)=\Phi\circ n .
+\end{equation}
+
+\begin{proposition}[the binary-form model; classical]\auditonly\label{prop:binary}
+\begin{enumerate}
+\item[(a)] $n(\C^2)=\cN$.
+\item[(b)] $\iota$ is a ring homomorphism with kernel $q\,\C[x_1,x_2,x_3]$. It maps $\cP_m$ into $\Bin_{2m}$, and $\cH_m$ isomorphically onto $\Bin_{2m}$.
+\item[(c)] For $Y\in H_k$ and $Z\in H_l$, $\iota\big(\Phi_{\pi_{k+l}(YZ)}\big)=\iota(\Phi_Y)\,\iota(\Phi_Z)$. Thus $\bigoplus_m\cH_m$ with the product $(\Phi_Y,\Phi_Z)\mapsto\Phi_{\pi_{k+l}(YZ)}$ is isomorphic to $\C[x_1,x_2,x_3]/(q)$ and to the ring $\bigoplus_m\Bin_{2m}$ of binary forms of even degree.
+\item[(d)] If $\Phi\in\cP_m$ has real coefficients and $F=\iota(\Phi)$, then $F(-\bar t,\bar s)=(-1)^m\overline{F(s,t)}$. So the zeros of $F$ in $\C P^1$, written $z=s/t$, are invariant under the antipodal map $z\mapsto-1/\bar z$.
+\item[(e)] Normalization: with $w=x_1+ix_2$ and $w^*=x_1-ix_2$, $\iota(w^m)=(-2)^mt^{2m}$, $\iota((w^*)^m)=2^ms^{2m}$, $\iota(x_3^m)=2^m(st)^m$, and for the zonal harmonic $Z_m=\Phi_{P_m(\langle\cdot,e_3\rangle)}$, $\iota(Z_m)=\binom{2m}{m}(st)^m$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $q(n(s,t))=(s^2-t^2)^2-(s^2+t^2)^2+4s^2t^2=0$. Conversely, let $\zeta\in\cN$ and choose $s,t$ with $2s^2=\zeta_1-i\zeta_2$ and $-2t^2=\zeta_1+i\zeta_2$. Then $n_1=\zeta_1$, $n_2=\zeta_2$ and $(2st)^2=-(\zeta_1^2+\zeta_2^2)=\zeta_3^2$, so after replacing $t$ by $-t$ if necessary, $n(s,t)=\zeta$.
+(b) $\iota$ is a ring homomorphism, and since $n$ is homogeneous quadratic, $\iota(\cP_m)\subset\Bin_{2m}$. So $\iota(\Phi)=0$ if and only if $\iota$ kills every homogeneous component of $\Phi$, i.e.\ every component vanishes on $n(\C^2)=\cN$; by (F5) this holds if and only if $q$ divides every component, i.e.\ $q$ divides $\Phi$. On $\cH_m$ the kernel is $\cH_m\cap q\cP_{m-2}=\{0\}$, and $\dim\cH_m=2m+1=\dim\Bin_{2m}$.
+(c) By (F5), $\Phi_Y\Phi_Z=\Phi_{\pi_{k+l}(YZ)}+qG$ with $G\in\cP_{k+l-2}$, and $\iota(q)=0$. The last statement follows from (b) and the Fischer decomposition.
+(d) $n(-\bar t,\bar s)=-\overline{n(s,t)}$, so $F(-\bar t,\bar s)=\Phi(-\overline{n(s,t)})=(-1)^m\overline{\Phi(n(s,t))}$.
+(e) $n_1+in_2=-2t^2$, $n_1-in_2=2s^2$ and $n_3=2st$. Since $P_m$ has the parity of $m$, $Z_m(x)=|x|^mP_m(x_3/|x|)$ is a polynomial in $x_3$ and $q$, equal to $c_mx_3^m$ on $\cN$, where $c_m=\binom{2m}m2^{-m}$ is the leading coefficient of $P_m$.
+\end{proof}
+
+Under stereographic projection, the $2m$ zeros of $\iota(\Phi_Y)$ for real $Y\in H_m$ form a configuration of points on $\Sp$ that is symmetric under $v\mapsto-v$; up to the choice of conventions these are the Majorana stars of $Y$ \cite{Maj32}.
+
+\begin{proof}[Proof of Theorem~\ref{thmA}]
+Let $a,b$ be odd spherical polynomials. If $a\in H_1$ or $b\in H_1$, then $B(a,b)\equiv0$ by (F1). Otherwise their components of highest degree, $a_k$ and $b_l$, have odd degrees $k,l\ge3$. Write $a=\sum_{i\le k}a_i$ and $b=\sum_{j\le l}b_j$ with $a_i\in H_i$, $b_j\in H_j$, and $i,j\ge1$ odd. By (F5), $B(a_i,b_j)\in\bigoplus_{m\le i+j}H_m$, and $i+j<k+l$ unless $(i,j)=(k,l)$. Hence, by (F5) again,
+\[
+\pi_{k+l}B(a,b)=\pi_{k+l}B(a_k,b_l)=\beta_{k,l}\,\pi_{k+l}(a_kb_l),
+\]
+and by Proposition~\ref{prop:binary}(c),
+\[
+\iota\big(\Phi_{\pi_{k+l}B(a,b)}\big)=\beta_{k,l}\,\iota(\Phi_{a_k})\,\iota(\Phi_{b_l}).
+\]
+Here $\beta_{k,l}\neq0$ by Lemma~\ref{lem:beta}(c), and $\iota(\Phi_{a_k})$, $\iota(\Phi_{b_l})$ are non-zero by Proposition~\ref{prop:binary}(b). Since $\C[s,t]$ is a unique factorization domain, in particular an integral domain, the right side is non-zero, and so is $\pi_{k+l}B(a,b)$. This proves the last two statements. For the first, \eqref{eq:polar} gives $B(\varphi-\psi,\varphi+\psi)=V_\varphi-V_\psi\equiv0$, where $\varphi\mp\psi$ are odd spherical polynomials; so one of them lies in $H_1$.
+\end{proof}
+
+Since the unit sphere of the finite-dimensional space $\cO_L$ is compact and $B$ is continuous, Theorem~\ref{thmA} has the quantitative form
+\begin{equation}\label{eq:cL}
+\|B(a,b)\|_\infty\ge c_L\|a\|\,\|b\|\quad(a,b\in\cO_L),\qquad c_L:=\min\big\{\|B(a,b)\|_\infty:\ a,b\in\cO_L,\ \|a\|=\|b\|=1\big\}>0
+\end{equation}
+for $L\ge3$. The constant $c_L$ is not explicit; see \S\ref{sec:numerics} for its size.
+
+\begin{remark}[sign and unique factorization]\auditonly\label{rem:ufd}
+The proof chooses the sign once: one whole factor $\varphi\mp\psi$ vanishes modulo $H_1$. The same conclusion can be reached by descending induction, which shows how $V_\varphi$ encodes $\varphi$. If $\varphi\notin H_1$ has top degree $L$, the top-degree component of $V_\varphi$ has degree $2L$ and corresponds to the binary form $\beta_{L,L}F_L^2$, where $F_L=\iota(\Phi_{\varphi_L})$. So $V_\varphi$ determines $L$ and $F_L^2$, hence $F_L$ up to sign; by unique factorization, $F_L$ is determined up to a scalar by its $2L$ zeros in $\C P^1$, counted with multiplicity, which come in antipodal pairs by Proposition~\ref{prop:binary}(d). After replacing $\psi$ by $-\psi$ we may assume $\psi_L=\varphi_L$. If $\psi_j=\varphi_j$ for all $j>m$, where $m<L$, then the component of degree $L+m$ of $B(\varphi-\psi,\varphi+\psi)$ is $2\beta_{m,L}\pi_{L+m}\big((\varphi_m-\psi_m)\varphi_L\big)$, which forces $\psi_m=\varphi_m$ if $m\ge3$; for $m=1$, $\beta_{1,L}=0$ leaves the component in $H_1$ free.
+\end{remark}
+
+\begin{remark}[symmetries]\auditonly\label{rem:symmetries}
+For an odd spherical polynomial $\varphi$ and $\vartheta\in O(3)$, (F1) and Theorem~\ref{thmA} give: $V_\varphi\circ\vartheta=V_\varphi$ if and only if $\varphi\circ\vartheta\equiv\pm\varphi$ modulo $H_1$. Since $\varphi\circ(-I)=-\varphi$, the group of such $\vartheta$ is $\{\pm I\}\cdot G_\varphi$ with $G_\varphi=\{\vartheta:\varphi\circ\vartheta\equiv\varphi\bmod H_1\}$, the symmetry group of $\varphi$ up to translations of the body. This concerns only the second-order data of Proposition~\ref{prop:system}, and it is proved only for spherical polynomials.
+\end{remark}
+
+\section{Local uniqueness in finite dimension}\label{sec:local}
+
+Fix $L\ge1$. On the finite-dimensional space $E_L$ all norms are equivalent: $\|g\|_{C^j}\le C_{L,j}\|g\|$ for $g\in E_L$ and $j\le3$. Put $\Gamma=4\pi C_{L,1}^2$; by \eqref{eq:bilbound},
+\begin{equation}\label{eq:Gamma}
+\|B(g_1,g_2)\|_\infty\le\Gamma\|g_1\|\,\|g_2\|,\qquad\|\cS(g_1,g_2)\|_\infty\le\Gamma\|g_1\|\,\|g_2\|\qquad(g_1,g_2\in E_L).
+\end{equation}
+Let $\underline\lambda_L=\min\{|\lambda_k|:k\le L,\ k\text{ even}\}>0$, so that $\|Rg\|\ge\underline\lambda_L\|g\|$ for even $g\in E_L$. Fix $r_0>0$ with $C_{L,2}r_0\le\min(\eps_0,\frac18)$. For $f\in E_L$ with $\|f\|<r_0$ the body $K_f$ of (F2) is defined, and (F3), (F4) apply.
+
+\begin{lemma}\label{lem:smooth}
+There are $r_1\in(0,r_0)$ and $C_3<\infty$, depending on $L$, such that for every $u\in\Sp$ the function $f\mapsto M_{K_f}(u)$ is $C^3$ on $\cU=\{f\in E_L:\|f\|<r_1\}$ and $|D^3_fM_{K_f}(u)[g_1,g_2,g_3]|\le C_3\|g_1\|\,\|g_2\|\,\|g_3\|$ for all $f\in\cU$, $u\in\Sp$ and $g_1,g_2,g_3\in E_L$.
+\end{lemma}
+
+\begin{proof}
+(a) \emph{Set-up.} In a basis of $E_L$, the function $H(f,x)=|x|(1+\bar f(x))$ is $C^\infty$ on $E_L\times(\R^3\setminus\{0\})$. For $\vartheta\in SO(3)$ put $u=\vartheta e_3$, $w(\theta)=\vartheta(\cos\theta,\sin\theta,0)$ and
+\[
+g(f,\vartheta,t,\theta,s)=H(f,w(\theta)+su)-st .
+\]
+(b) \emph{The minimizer.} Let $\|f\|<r_0$, so that $\|f\|_{C^2}\le\frac18$, and $|t|<\frac12$. The component of $u$ orthogonal to $v=(w+su)/|w+su|$ has length $(1+s^2)^{-1/2}$, so by (F2) and the $(-1)$-homogeneity of $\nabla^2H$,
+\[
+\pa_s^2g=\langle\nabla^2H(w+su)u,u\rangle\ge\tfrac34(1+s^2)^{-3/2}>0 .
+\]
+Also $g/|s|\to H(f,\pm u)\mp t\ge\frac78-\frac12$ as $s\to\pm\infty$. So $s\mapsto g$ has a unique minimizer $s^*$, which is the unique and non-degenerate zero of $\pa_sg$; by the implicit function theorem $s^*$ is a $C^\infty$ function of $(f,\vartheta,t,\theta)$.
+
+(c) \emph{Duality.} Let $L_t=K_f\cap(u^\perp+tu)$. For $x\in L_t$ and all $s$, $\langle x,w\rangle=\langle x,w+su\rangle-st\le g(s)$. The point $x^*=\nabla_xH(f,w+s^*u)$ lies in $F(K_f,w+s^*u)\subset K_f$ by (F2) and homogeneity; $\pa_sg(s^*)=0$ gives $\langle x^*,u\rangle=t$, and Euler's identity gives $\langle x^*,w\rangle=g(s^*)$. So $p(\theta)=g(f,\vartheta,t,\theta,s^*)$ is the support function of $L_t-tu\subset u^\perp$ in the direction $w(\theta)$. It is $C^\infty$ in $\theta$, and $L_t$ has relative interior points because $K_f\supset\frac78B^3$. By the planar area formula \cite[Lemma~2.1]{CS},
+\[
+A(f,\vartheta,t):=A_{K_f}(u,t)=\frac12\int_0^{2\pi}\big(p^2-(\pa_\theta p)^2\big)\dd\theta,
+\]
+which is $C^\infty$ in $(f,\vartheta,t)$.
+
+(d) \emph{Concavity.} $A(0,\vartheta,t)=\pi(1-t^2)$, so $\pa_t^2A(0,\cdot,\cdot)=-2\pi$. By continuity and compactness of $SO(3)\times[-\frac14,\frac14]$, there is $r_2\in(0,r_0)$ with $\pa_t^2A\le-\pi$ for $\|f\|\le r_2$, $\vartheta\in SO(3)$ and $|t|\le\frac14$.
+
+(e) \emph{The maximizer.} Let $r_1\le r_2$ with $C_{L,0}r_1<\frac1{64}$, so that $\eta=\|f\|_\infty<\frac1{64}$ for $f\in\cU$; then $(1-\eta)B^3\subset K_f\subset(1+\eta)B^3$, since $1-\eta\le h_{K_f}\le1+\eta$ on $\Sp$. If $|t|\ge\frac14$, then $A_{K_f}(u,t)\le\pi\big((1+\eta)^2-\frac1{16}\big)<\pi(1-\eta)^2\le A(f,\vartheta,0)$. Hence $M_{K_f}(u)=\max_{|t|\le1/4}A(f,\vartheta,t)$, and by (d) the maximum is attained at a unique point $t^*\in(-\frac14,\frac14)$, the non-degenerate zero of $\pa_tA$. By the implicit function theorem $t^*$ is $C^\infty$ in $(f,\vartheta)$, and so is $M_{K_f}(\vartheta e_3)=A(f,\vartheta,t^*(f,\vartheta))$.
+
+(f) \emph{Uniform bound.} $D^3_f$ of this function is continuous in $(f,\vartheta)$. Let $C_3$ be the maximum of its norm over the compact set $\{\|f\|\le r_1/2\}\times SO(3)$, and replace $r_1$ by $r_1/2$. Every $u\in\Sp$ is $\vartheta e_3$ for some $\vartheta$.
+\end{proof}
+
+\begin{lemma}\label{lem:remainder}
+For $f\in\cU$ let $\cE(f)=M_{K_f}-P_{K_f}+\frac12V_f$. Then, at every $u\in\Sp$ and with operator norms taken with respect to $\|\cdot\|$ on $E_L$:
+(i) $\cE(\sigma f)=\cE(f)$; (ii) $\|D^2\cE(f)\|\le C_3\|f\|$; (iii) $\|D\cE(f)\|\le\frac12C_3\|f\|^2$.
+\end{lemma}
+
+\begin{proof}
+(i) $h_{-K}=\sigma h_K$, so $K_{\sigma f}=-K_f$; $M$ and $P$ are invariant under $K\mapsto-K$, and $V_{\sigma f}=V_f$ by Lemma~\ref{lem:parity}. (ii), (iii) For fixed $u$, $P_{K_f}(u)$ and $V_f(u)$ are quadratic polynomials in $f$ by (F3), so $D^3\cE=D^3_fM_{K_f}(u)$, which is bounded by $C_3$. By (F4), $|\cE(f)(u)|\le C_0C_{L,2}^3\|f\|^3$. Hence for each $g$ the $C^3$ function $s\mapsto\cE(sg)(u)$ vanishes to third order at $s=0$, and by polarization $\cE(0)=0$, $D\cE(0)=0$ and $D^2\cE(0)=0$. Now $D^2\cE(f)=\int_0^1D^3\cE(sf)[f,\cdot,\cdot]\dd s$ and $D\cE(f)=\int_0^1D^2\cE(sf)[f,\cdot]\dd s$.
+\end{proof}
+
+\begin{lemma}\label{lem:evendiff}
+Let $X,Y$ be normed spaces, $U\subset X$ open, convex and symmetric ($U=-U$), and $g\in C^2(U,Y)$ even. Then for $x,y\in U$,
+\[
+\|g(x)-g(y)\|\le\tfrac12\sup\Big\{\|D^2g(z)\|:\ z=\tfrac12\big(s(x+y)\pm t(x-y)\big),\ s,t\in[0,1]\Big\}\,\|x+y\|\,\|x-y\| .
+\]
+\end{lemma}
+
+\begin{proof}
+The points $z$ lie in the convex hull of $\pm x,\pm y$, hence in $U$. Put $\alpha=x+y$, $\beta=x-y$ and $G(a,b)=g(\frac{a+b}2)-g(\frac{a-b}2)$. Then $G(\alpha,0)=0$, and $G(0,\beta)=g(\frac\beta2)-g(-\frac\beta2)=0$ because $g$ is even. Hence $G(\alpha,\beta)=\int_0^1\!\int_0^1\pa_s\pa_t\big[G(s\alpha,t\beta)\big]\dd s\dd t$, and $\pa_s\pa_t[G(s\alpha,t\beta)]=\frac14\big(D^2g(\frac{s\alpha+t\beta}2)+D^2g(\frac{s\alpha-t\beta}2)\big)[\alpha,\beta]$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thmB}]
+\emph{Normalization.} If $h_{K_i-o_i}=1+f_i$, we replace $K_i$ by $K_i-o_i$. Translating further by the $H_1$-component of $f_i$ replaces $f_i$ by $f_i-\pi_1f_i$, which does not increase $\|f_i\|$. Neither step changes $M$, $P$ or the conclusion. So we may assume $f_i\perp H_1$, and we put $\eps=\max_i\|f_i\|<\eps_L$. Write $f_i=e_i+\varphi_i$ with $e_i=(f_i)_{\rm e}$ and $\varphi_i=(f_i)_{\rm o}\in\cO_L$, and
+\[
+d=e_1-e_2,\qquad a=\varphi_1+\varphi_2,\qquad b=\varphi_1-\varphi_2 .
+\]
+Since $h_{-K_1}=1+e_1-\varphi_1$, it suffices to show that $d=0$ and that $a=0$ or $b=0$: then $f_2=f_1$ or $f_2=\sigma f_1$, i.e.\ $K_2=K_1$ or $K_2=-K_1$ in the normalized position. We assume that $3\eps<r_1$, so that all points used below lie in $\cU$, and that $\sqrt{4\pi}\,\Gamma\eps\le\underline\lambda_L/2$.
+
+\emph{The projection equation.} By (F3), Lemma~\ref{lem:parity} and $P_{K_1}=P_{K_2}$,
+\[
+Rd=\tfrac12\big(\cS(e_2)-\cS(e_1)\big)+\tfrac12\big(\cS(\varphi_2)-\cS(\varphi_1)\big)=-\tfrac12\cS(d,e_1+e_2)-\tfrac12\cS(b,a).
+\]
+By \eqref{eq:Gamma}, $\underline\lambda_L\|d\|\le\|Rd\|\le\sqrt{4\pi}\,\|Rd\|_\infty\le\sqrt{4\pi}\,\Gamma\big(\eps\|d\|+\frac12\|a\|\,\|b\|\big)$, and therefore
+\begin{equation}\label{eq:d}
+\|d\|\le C_4\|a\|\,\|b\|,\qquad C_4=\sqrt{4\pi}\,\Gamma/\underline\lambda_L .
+\end{equation}
+
+\emph{The defect equation.} By the definition of $\cE$, $P_{K_i}-M_{K_i}=\frac12V_{f_i}-\cE(f_i)$, and the left sides agree for $i=1,2$. By (F1), $V_{f_1}-V_{f_2}=B(f_1-f_2,f_1+f_2)=B(d,e_1+e_2)+B(b,a)$. Hence
+\begin{equation}\label{eq:Bba}
+\|B(b,a)\|_\infty\le2\Gamma\eps\|d\|+2\|\cE(f_1)-\cE(f_2)\|_\infty .
+\end{equation}
+
+\emph{The remainder.} Split
+\[
+\cE(f_1)-\cE(f_2)=\big[\cE(e_1+\varphi_1)-\cE(e_2+\varphi_1)\big]+\big[\cE(e_2+\varphi_1)-\cE(e_2+\varphi_2)\big].
+\]
+The segment joining the two arguments in the first bracket consists of points of norm at most $2\eps$, so by Lemma~\ref{lem:remainder}(iii) the first bracket is at most $2C_3\eps^2\|d\|$ in absolute value. In the second bracket, $\varphi\mapsto\cE(e_2+\varphi)$ is even on the ball $\{\varphi\in\cO_L:e_2+\varphi\in\cU\}$ by Lemma~\ref{lem:remainder}(i), because $\sigma(e_2+\varphi)=e_2-\varphi$. The points $z$ of Lemma~\ref{lem:evendiff} for $x=\varphi_1$, $y=\varphi_2$ satisfy $\|e_2+z\|\le\eps+\frac12(\|a\|+\|b\|)\le3\eps$, so by Lemma~\ref{lem:remainder}(ii) the second bracket is at most $\frac32C_3\eps\|a\|\,\|b\|$.
+
+\emph{Conclusion.} By \eqref{eq:cL}, \eqref{eq:Bba}, the bounds on the remainder and \eqref{eq:d}, for $L\ge3$,
+\[
+c_L\|a\|\,\|b\|\le\|B(b,a)\|_\infty\le\big(2\Gamma\eps C_4+4C_3\eps^2C_4+3C_3\eps\big)\|a\|\,\|b\| .
+\]
+Choose $\eps_L$ so small that the bracket is less than $c_L$ and the two assumptions above hold. Then $\|a\|\,\|b\|=0$, so $a=0$ or $b=0$, and \eqref{eq:d} gives $d=0$. For $L\le2$ we have $\cO_L=\{0\}$, so $a=b=0$, and \eqref{eq:d} gives $d=0$.
+\end{proof}
+
+\begin{remark}\label{rem:sign}
+(1) No sign is chosen in advance: the estimates control $\|\varphi_1+\varphi_2\|\,\|\varphi_1-\varphi_2\|$, which vanishes on both branches, and they remain meaningful when the odd parts are much smaller than the even parts. (2) The cubic bound (F4) alone does not suffice. The first-derivative bound $\|D\cE\|=O(\eps^2)$ gives only $\|\cE(f_1)-\cE(f_2)\|_\infty=O\big(\eps^2(\|d\|+\min(\|a\|,\|b\|))\big)$, even after using the evenness of $\cE$ to choose the better pairing of $\pm\varphi_2$ with $\varphi_1$, and this cannot be absorbed by $c_L\|a\|\,\|b\|$ when $\max(\|a\|,\|b\|)$ is small compared with $\eps^2$. Lemmas~\ref{lem:remainder} and~\ref{lem:evendiff} give $O(\eps\|a\|\,\|b\|)$, and the script \texttt{check\_R3\_remainder.py} (\S\ref{sec:code}) shows that this order is attained. (3) Compactness enters only through the constants $c_L$, $C_{L,j}$ and $C_3$. So $\eps_L$ may tend to $0$ as $L\to\infty$, and the numerics of \S\ref{sec:numerics} suggest that $c_L$ decays fast.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{corC}]
+Choose $s_0>0$ with $\|f_i(s)\|<\eps_L$ for $|s|<s_0$. Put $g_i(s)=f_i(s)-\pi_1f_i(s)$, again real-analytic with values in $E_L$, and
+\[
+\phi_+(s)=\|g_2(s)-g_1(s)\|^2,\qquad\phi_-(s)=\|g_2(s)-\sigma g_1(s)\|^2,
+\]
+real-analytic functions on $I$. By Theorem~\ref{thmB}, in the normalized form of its proof, $\phi_+(s)\phi_-(s)=0$ for $|s|<s_0$. Real-analytic functions on an interval form an integral domain, so $\phi_+\equiv0$ or $\phi_-\equiv0$ on $(-s_0,s_0)$, hence on $I$. If $\phi_+\equiv0$, then $K_2(s)=K_1(s)+x(s)$ with $\langle x(s),\cdot\rangle=\pi_1f_2(s)-\pi_1f_1(s)$. If $\phi_-\equiv0$, then, since $h_{-K_1(s)}=1+\sigma g_1(s)-\pi_1f_1(s)$, we get $K_2(s)=-K_1(s)+x(s)$ with $\langle x(s),\cdot\rangle=\pi_1f_2(s)+\pi_1f_1(s)$. In both cases $x$ is real-analytic.
+\end{proof}
+
+\begin{remark}\label{rem:families}
+(1) Applied at each $s$ separately, Theorem~\ref{thmB} would allow the sign to switch, for instance at parameters where the odd parts vanish; analyticity rules this out. (2)~\newinpaper{} If $f_1,f_2$ are only $C^\infty$ maps into $E_L$, the same argument gives one sign to infinite order at $s=0$: the Taylor series of $\phi_+$ and $\phi_-$ at $0$ have product $0$ in the integral domain $\R[[s]]$, so one of them vanishes, and then $g_2-g_1$ or $g_2-\sigma g_1$ vanishes to infinite order at $0$.
+\end{remark}
+
+\section{Mirror hyperplanes and bodies of revolution}\label{sec:revolution}
+
+\begin{lemma}\label{lem:equality}
+Let $d\ge2$, $K\subset\R^d$ a convex body, $u\in S^{d-1}$ and $t\in\R$. The following are equivalent:
+(a) $A_K(u,t)=P_K(u)$; (b) $K|u^\perp+tu\subset K$; (c) $h_K(y+\lambda u)\ge h_K(y)+\lambda t$ for all $y\in u^\perp$ and $\lambda\in\R$.
+If they hold, then $M_K(u)=P_K(u)$, $t$ maximizes $A_K(u,\cdot)$, and $F(K,v)\cap(u^\perp+tu)\neq\emptyset$ for every $v\in S^{d-1}\cap u^\perp$. Conversely, if $M_K(u)=P_K(u)$, then (a)--(c) hold for every maximizer $t$ of $A_K(u,\cdot)$.
+\end{lemma}
+
+\begin{proof}
+Let $S=K\cap(u^\perp+tu)$. (a)$\Rightarrow$(b): $S|u^\perp\subset K|u^\perp$ are compact, $K|u^\perp$ is a convex body in $u^\perp$, and both have the same $(d-1)$-volume; so they are equal, as in \cite[Theorem~3.1, Step~1]{CS}, and $K|u^\perp+tu=S\subset K$. (b)$\Rightarrow$(a): then $S\supset K|u^\perp+tu$, so $A_K(u,t)\ge P_K(u)\ge A_K(u,t)$. (b)$\Leftrightarrow$(c): the support function of $K|u^\perp+tu$ at $y+\lambda u$, $y\perp u$, is $h_K(y)+\lambda t$, and inclusion of convex bodies is equivalent to the inequality of their support functions. If (a) holds, then $P_K(u)=A_K(u,t)\le M_K(u)\le P_K(u)$; and for $v\in S^{d-1}\cap u^\perp$, $h_S(v)=h_{K|u^\perp}(v)=h_K(v)$, so a point of the compact set $S$ lies in $F(K,v)$, as in \cite[Theorem~3.1, Step~2]{CS}. The converse is clear, since a maximizer exists.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{propE}]
+By (F6), $M_{K_1}(u_0)=P_{K_1}(u_0)$. Hence $M_{K_2}(u_0)=M_{K_1}(u_0)=P_{K_1}(u_0)=P_{K_2}(u_0)$, and Lemma~\ref{lem:equality} gives the rest. If $K_2$ is strictly convex, every face is a point, and the shadow boundary $\bigcup_{v\in S^{d-1}\cap u_0^\perp}F(K_2,v)$ lies in $u_0^\perp+tu_0$.
+\end{proof}
+
+For Theorem~\ref{thmD} let $K_1$ be a body of revolution about $\ell=\R e$. For a unit vector $u\in E$, the reflection $\rho_u$ in $u^\perp$ fixes $e$. The rotations fixing $e$ act transitively on the spheres of $E$, since $\dim E\ge2$, so for every $x\in K_1$ there is such a rotation $\vartheta$ with $\rho_ux=\vartheta x\in K_1$; hence $\rho_uK_1=K_1$. By Proposition~\ref{propE} and Lemma~\ref{lem:equality}, $h=h_{K_2}$ satisfies:
+\begin{equation}\tag{$*$}
+\text{for every unit }u\in E\text{ there is }t(u)\in\R\text{ with }h(y+\lambda u)\ge h(y)+\lambda t(u)\ \text{ for all }y\perp u,\ \lambda\in\R .
+\end{equation}
+
+\begin{lemma}\label{lem:linear}
+Let $n\ge3$, $G:S^{n-1}\to\R^n$ and $m:S^{n-1}\to\R$ with $\langle G(w),u\rangle=m(u)$ for all orthonormal pairs $(w,u)$. Then there is $z\in\R^n$ with $m=\langle z,\cdot\rangle$ and $G(w)-z\in\R w$ for all $w\in S^{n-1}$.
+\end{lemma}
+
+\begin{proof}
+Let $\tilde m(x)=|x|m(x/|x|)$ and $\tilde m(0)=0$. For fixed $w$, $\tilde m=\langle G(w),\cdot\rangle$ on $w^\perp$. Given $x,y\in\R^n$, choose a unit vector $w\perp x,y$, which is possible as $n\ge3$; then $\tilde m$ is linear on $\spn\{x,y\}\subset w^\perp$. So $\tilde m$ is additive and homogeneous, i.e.\ $\tilde m=\langle z,\cdot\rangle$ for some $z$, and $\langle G(w)-z,u\rangle=0$ for all unit vectors $u\perp w$.
+\end{proof}
+
+\begin{lemma}[latitude lemma]\label{lem:latitude}
+Let $d\ge3$ and let $h=h_K$ satisfy $(*)$. Then:
+\begin{enumerate}
+\item[(i)] there is $c>0$ with $h(w)+h(-w)=2c$ for all unit $w\in E$, i.e.\ $K|E$ has constant width $2c$;
+\item[(ii)] $h(x)-h(x_h)$ depends only on $x_e$ and $|x_h|$;
+\item[(iii)] if $d\ge4$, then $h(y)=c|y|+\langle z_0,y\rangle$ for $y\in E$, for some $z_0\in E$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\Lambda=\max_{y\in K}|y|$. Fix orthonormal $w,u\in E$, let $\gamma(\alpha)=\cos\alpha\,w+\sin\alpha\,u$, and for $|\beta|<\frac\pi2$ let $v_\beta(\alpha)=\cos\beta\,\gamma(\alpha)+\sin\beta\,e$ and $g_\beta=h\circ v_\beta$, a Lipschitz function of $\alpha$. The unit vector $\gamma'(\alpha)\in E$ is orthogonal to $v_\beta(\alpha)$ and to $v_\beta(\alpha+\pi)$, and
+\[
+v_\beta(\alpha+\delta)=v_\beta(\alpha)+\delta\cos\beta\,\gamma'(\alpha)+\rho_1,\qquad v_\beta(\alpha+\pi+\delta)=v_\beta(\alpha+\pi)-\delta\cos\beta\,\gamma'(\alpha)+\rho_2,
+\]
+with $|\rho_1|,|\rho_2|\le\delta^2$. So $(*)$ with the unit vector $\gamma'(\alpha)$ gives, for all real $\delta$,
+\[
+g_\beta(\alpha+\delta)-g_\beta(\alpha)\ge\delta\cos\beta\,t(\gamma'(\alpha))-\Lambda\delta^2,\qquad g_\beta(\alpha+\pi+\delta)-g_\beta(\alpha+\pi)\ge-\delta\cos\beta\,t(\gamma'(\alpha))-\Lambda\delta^2 .
+\]
+Letting $\delta\to0^\pm$, we get $g_\beta'(\alpha)=\cos\beta\,t(\gamma'(\alpha))$ and $g_\beta'(\alpha+\pi)=-\cos\beta\,t(\gamma'(\alpha))$ for almost every $\alpha$. Lipschitz functions are integrals of their derivatives, so $g_0(\alpha)+g_0(\alpha+\pi)$ is constant, and $g_\beta-\cos\beta\,g_0$ is constant in $\alpha$, say equal to $\kappa(\beta)$. Any two unit vectors of $E$ lie on a common great circle of the form $\gamma$, so both constants are the same for all such circles. This gives (i); $c>0$ because $K$ has interior points. For (ii), let $x_h\ne0$ and write $x=|x|(\cos\beta\,w+\sin\beta\,e)$ with $w=x_h/|x_h|$. Then $h(x)=|x|(\cos\beta\,h(w)+\kappa(\beta))=h(x_h)+|x|\kappa(\beta)$, and on the axis $h(x)-h(0)=h(x_ee)$.
+
+(iii) The body $K'=K|E$ has support function $h|_E$ and constant width $2c$, so $K'+(-K')=2c(B^d\cap E)$. Every face $F(K',y)$ is a point, because $F(K',y)+F(-K',y)$ is a face of a ball. Hence $h|_E$ is differentiable on $E\setminus\{0\}$, and therefore $C^1$ there. For orthonormal $w,u\in E$, $(*)$ with $y=w$ says that $\lambda\mapsto h(w+\lambda u)-\lambda t(u)$ is minimal at $\lambda=0$, so $\langle\nabla(h|_E)(w),u\rangle=t(u)$. Lemma~\ref{lem:linear} in $E$, where $\dim E\ge3$, gives $z_0\in E$ with $\nabla(h|_E)(w)-z_0\in\R w$. So $h|_E-\langle z_0,\cdot\rangle$ has zero tangential gradient on the connected sphere of $E$, hence is constant there, and the constant is $c$ by (i).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thmD}]
+By the discussion before Lemma~\ref{lem:linear}, $h=h_{K_2}$ satisfies $(*)$, and Lemma~\ref{lem:latitude}(i) shows that $K_2|E$ has constant width.
+
+(a) By Lemma~\ref{lem:latitude}(ii)--(iii), $h(x)-\langle z_0,x\rangle=c|x_h|+k(x)$ with $k(x)=h(x)-h(x_h)$ a function of $(x_e,|x_h|)$. This is invariant under all orthogonal maps fixing $e$, so $K_2-z_0$ is a body of revolution about $\ell$, and $K_2|E=z_0+c(B^d\cap E)$.
+
+(b) By Lemma~\ref{lem:latitude}(i), the even part of $h|_E$ is $c|y|$; let $\omega(y)=\frac12(h(y)-h(-y))$ be its odd part, so $h|_E=c|\cdot|+\omega$, and $\omega$ is odd, positively $1$-homogeneous and Lipschitz. Put $z(x)=c|x_h|+k(x)$ with $k$ as in (a); then $z$ is invariant under the rotations $R_\theta$ about $\ell$, and $h(x)=h(x_h)+k(x)=z(x)+\omega(x_h)$. Since $\omega$ is odd and $R_{\theta+\pi}y=-R_\theta y$ for $y\in E$, $\int_0^{2\pi}\omega(R_\theta y)\dd\theta=0$, so $z=\frac1{2\pi}\int_0^{2\pi}h\circ R_\theta\dd\theta$. Thus $z$ is convex and positively $1$-homogeneous, i.e.\ the support function of a convex body $Z$, which is a body of revolution about $\ell$.
+
+\emph{Faces.} $h_{F(K_2,e)}(y)=h'(e;y)=z'(e;y)+\omega(y_h)$, because $\omega((e+\lambda y)_h)=\lambda \omega(y_h)$ for $\lambda>0$. Here $z'(e;\cdot)=h_{F(Z,e)}$, and $F(Z,e)$ is a compact convex subset of the plane $\{x_e=z(e)\}$ invariant under the rotations about $\ell$, hence a disc of some radius $r_+\ge0$ centred on $\ell$. So $h_{F(K_2,e)}(y)=h(e)y_e+r_+|y_h|+\omega(y_h)$, and the support function of $F(K_2,e)|E$ on $E$ is $r_+|y|+\omega(y)$; similarly for $F(K_2,-e)$, with a radius $r_-$ and the same $\omega$. Since $F(K_2,\pm e)|E\subset K_2|E$, we have $r_\pm\le c$, and the remaining statements about the three planar sets follow by adding support functions.
+
+\emph{Revolution.} If $\omega=\langle y_0,\cdot\rangle$ with $y_0\in E$, then $h=z+\langle y_0,\cdot\rangle$ and $K_2=Z+y_0$. Conversely, suppose $K_2-x_0$ is a body of revolution about a line $\R e'$. If $e'=\pm e$, then $\omega(y)-\langle x_0,y\rangle=h(y)-\langle x_0,y\rangle-c|y|$, $y\in E$, depends only on $|y|$ and is odd, hence vanishes. If $e'\neq\pm e$, the even part $\frac12(h+\sigma h)=\frac12(z+\sigma z)$ of $h$, which does not change under translations of $K_2$, is invariant under the rotations about $\R e$ and about $\R e'$. These generate a dense subgroup of $SO(3)$, because $e$, $e'$ and $e\times e'$ span the Lie algebra $\mathfrak{so}(3)\cong(\R^3,\times)$, so $h(v)+h(-v)$ is constant on $\Sp$ and $K_2$ has constant width. A body of constant width $w$ is strictly convex: if a support plane contained a segment $[y_1,y_2]$ and $p$ were a point of $K_2$ in the parallel support plane, then $\max_i|p-y_i|>w$, whereas the diameter of $K_2$ is $w$. So it remains to show that strict convexity implies linearity of $\omega$. Then $F(K_2,e)$ is a point, so $r_+|y|+\omega(y)$ is linear on $E$; its even part $r_+|y|$ vanishes, and $\omega$ is linear. Finally, $F(K_2,e)$ is a point or a disc if and only if $\omega$ is linear: a disc of radius $r$ centred at $y_0$ has support function $r|y|+\langle y_0,y\rangle$, and comparing even and odd parts with $r_+|y|+\omega(y)$ gives $r=r_+$ and $\omega=\langle y_0,\cdot\rangle$.
+\end{proof}
+
+\begin{remark}[horizontal data]\label{rem:horizontal}
+(1) The conclusion of Theorem~\ref{thmD}(b) is sharp for condition $(*)$. If $T\subset E$ is a Reuleaux triangle, the prism $K=T+[-e,e]$ satisfies $(*)$ for every unit $u\in E$, because $T$ has a double normal of full length in every direction, and $h_K(x)=h_T(x_h)+|x_e|$ has the form $z+\omega$ with a non-linear $\omega$. This says nothing about whether some body of revolution has the same $M$ and $P$ as $K$.
+(2)~\auditonly{} Let $K_Z$ be a body of revolution about $\ell$, $D_0\subset E$ a disc and $D\subset E$ a non-circular planar body of the same constant width $w$. Then $K_Z+D_0$ and $K_Z+D$ have the same $M$ and $P$ at every $u\in S^2\cap E$. Indeed, both projections are $K_Z|u^\perp$ plus a segment of length $w$ in the direction $e\times u$; and the plane $u^\perp+tu$ through a double normal of $D$ in that direction meets $K_Z+D$ in a set containing $(K_Z\cap u^\perp)$ plus this double normal, whose projection is all of $(K_Z+D)|u^\perp$, since $K_Z\cap u^\perp=K_Z|u^\perp$. For non-horizontal $u$ the projection functions differ when $K_Z$ is centrally symmetric: the mixed areas of $K_Z|u^\perp$ with $D|u^\perp$ and with $D_0|u^\perp$ coincide, because the surface area measure of $K_Z|u^\perp$ is even and $h_D$, $h_{D_0}$ have the same even part $\frac w2|y_h|$, so $P_{K_Z+D}(u)-P_{K_Z+D_0}(u)=|\langle u,e\rangle|\big(\vol_2(D)-\vol_2(D_0)\big)<0$ by Barbier's theorem and the isoperimetric inequality \cite{BF87}. Whether some other body of revolution $K_Z'$ makes $M$ and $P$ of $K_Z'+D$ equal to those of a body of revolution is open. The unknown profile of $K_Z'$ is a function of one variable, but $K_Z'+D$ is not rotation invariant, so $M$ and $P$ of $K_Z'+D$ are functions on $S^2$, and the equations form an overdetermined system.
+\end{remark}
+
+\section{What is missing}\label{sec:missing}
+
+\subsection{Lemma U and a conditional result}
+By (F1) and \eqref{eq:polar}, Lemma~U is equivalent to the statement that $V_\varphi\equiv V_\psi$ for odd $\varphi,\psi\in C^\infty(\Sp)$ implies $\psi\mp\varphi\in H_1$ for one choice of sign. It holds for spherical polynomials (Theorem~\ref{thmA}), and for $\psi\in H_1$ by \cite[Lemma~5.6]{CS}. A smooth zero divisor, i.e.\ odd $a,b\in C^\infty(\Sp)\setminus H_1$ with $B(a,b)\equiv0$, would give $\varphi=\frac12(a+b)$ and $\psi=\frac12(b-a)$ with $V_\varphi\equiv V_\psi$ and $\psi\not\equiv\pm\varphi\bmod H_1$, and by Proposition~\ref{prop:system} two families $K_1(\eps)$, $K_2(\eps)$ whose $M$ and $P$ agree up to $O(\eps^3)$ although $K_2(\eps)$ is not of the form $\pm K_1(\eps)+x$ to first order. Continuing such a pair to higher orders would require solving linear equations for the odd corrections that involve the operator $\chi\mapsto B(a,\chi)$, which is not elliptic (\S\ref{sec:numerics}); we do not know whether this is possible. For families that are smooth only into $C^m(\Sp)$, the relevant regularity class is the following.
+
+\begin{lemmaUm}[open]
+Lemma~U for odd $a,b\in C^m(\Sp)$.
+\end{lemmaUm}
+
+We also need the infinite-dimensional analogue of Lemma~\ref{lem:smooth}. We expect it to follow from the proof of Lemma~\ref{lem:smooth} by the implicit function theorem in Banach spaces, with a loss of derivatives, but we have not written this out.
+
+\begin{lemmaR}[not proved]
+There are $m\ge2$ and $r\in(0,\min(\eps_0,\frac14)]$ such that $f\mapsto M_{K_f}$ is three times continuously Fr\'echet differentiable from $\{f\in C^m(\Sp):\|f\|_{C^m}<r\}$ to $C(\Sp)$ with the sup norm.
+\end{lemmaR}
+
+\begin{proposition}[formal uniqueness; conditional]\auditonly\label{prop:formal}
+Assume Lemma~R, with exponent $m$. Let $I\ni0$ be an open interval and $f_1,f_2:I\to C^m(\Sp)$ be $C^\infty$ maps with $f_1(0)=f_2(0)=0$, such that for every $s\in I$, $1+f_i(s)$ is the support function of a convex body $K_i(s)$ and $M_{K_1(s)}\equiv M_{K_2(s)}$, $P_{K_1(s)}\equiv P_{K_2(s)}$. Assume moreover that either
+\begin{enumerate}
+\item[(a)] all Taylor coefficients of $f_1$ and $f_2$ at $s=0$ are spherical polynomials, or
+\item[(b)] Lemma~U$_m$ holds.
+\end{enumerate}
+Then one of the $C^m$-valued maps $s\mapsto(1-\pi_1)\big(h_{K_2(s)}-h_{K_1(s)}\big)$ and $s\mapsto(1-\pi_1)\big(h_{K_2(s)}-h_{-K_1(s)}\big)$ vanishes to infinite order at $s=0$. If $f_1,f_2$ are real-analytic as maps into $C^m(\Sp)$, then $K_2(s)=K_1(s)+x(s)$ for all $s\in I$ or $K_2(s)=-K_1(s)+x(s)$ for all $s\in I$, with $x$ real-analytic.
+\end{proposition}
+
+So the statement is conditional on Lemma~R in case (a), and on Lemmas~R and U$_m$ in case (b). For families that are smooth into $C^k(\Sp)$ for every $k$, Lemma~U for $C^\infty$ functions suffices in (b), since all Taylor coefficients are then smooth. If $f_i(s)\in E_L$ for all $s$, Lemma~\ref{lem:smooth} replaces Lemma~R, and Remark~\ref{rem:families}(2) gives the conclusion directly.
+
+\begin{proof}
+We adapt the proof of Theorem~\ref{thmB}; this adaptation is new in this write-up \newinpaper. Replacing $f_i$ by $f_i-\pi_1f_i$, which amounts to translations of $K_i(s)$ depending smoothly on $s$, we may assume $f_i(s)\perp H_1$. Define $e_i,\varphi_i,d,a,b$ as in the proof of Theorem~\ref{thmB}; then $f_2-f_1=-d-b$ and $f_2-\sigma f_1=-d+a$. For a $C^\infty$ map $\phi:I\to C^m(\Sp)$ let $\ord\phi\in\{0,1,\dots,\infty\}$ be the order of its first non-zero Taylor coefficient at $0$. By Taylor's theorem, $\|\phi(s)\|_{C^m}=O(|s|^n)$ for every finite $n\le\ord\phi$, and if $n=\ord\phi<\infty$, then $\phi(s)=s^n\phi_n+O(|s|^{n+1})$ with $\phi_n\neq0$. Let $\alpha=\ord a$, $\beta=\ord b$ and $\gamma=\ord d$; all are at least $1$. It suffices to show that $\gamma=\infty$ and that $\alpha=\infty$ or $\beta=\infty$.
+
+\emph{The projection equation.} As in the proof of Theorem~\ref{thmB}, $Rd=-\frac12\cS(d,e_1+e_2)-\frac12\cS(b,a)$, and by \eqref{eq:bilbound} the right side is $O(|s|^{\gamma+1})+O(|s|^{\alpha+\beta})$ in the sup norm. If $\gamma<\alpha+\beta$, the coefficient $R(d_\gamma)$ of $s^\gamma$ on the left must vanish; since $d_\gamma$ is even and continuous, injectivity of $R$ on even continuous functions gives $d_\gamma=0$, a contradiction. So $\gamma\ge\alpha+\beta$. Only this injectivity is used, not the invertibility of $R$ on smooth functions.
+
+\emph{The defect equation.} Let $\cE(f)=M_{K_f}-P_{K_f}+\frac12V_f$ for $\|f\|_{C^m}<r$. By Lemma~R, (F3) and \eqref{eq:bilbound}, $\cE$ is $C^3$ into $C(\Sp)$, and as in Lemma~\ref{lem:remainder}, $\cE\circ\sigma=\cE$, (F4) and polarization give $\cE(0)=0$, $D\cE(0)=0$ and $D^2\cE(0)=0$; hence $\|D^2\cE(f)\|=O(\|f\|_{C^m})$ and $\|D\cE(f)\|=O(\|f\|_{C^m}^2)$ near $0$. As in \eqref{eq:Bba},
+\[
+B(b,a)=-B(d,e_1+e_2)+2\big(\cE(f_1)-\cE(f_2)\big).
+\]
+The first term is $O(|s|^{\gamma+1})=O(|s|^{\alpha+\beta+1})$. Split $\cE(f_1)-\cE(f_2)$ as in the proof of Theorem~\ref{thmB}. The first bracket is $O(|s|^2)\cdot O(|s|^\gamma)$ by the mean value theorem. For the second, $\sigma$ is an isometry of $C^m(\Sp)$, so $\{\varphi\text{ odd}:\|e_2+\varphi\|_{C^m}<r'\}$ is convex and symmetric, and Lemma~\ref{lem:evendiff} bounds the bracket by $O(|s|)\cdot O(|s|^\alpha)\cdot O(|s|^\beta)$. So $\|B(b(s),a(s))\|_\infty=O(|s|^{\alpha+\beta+1})$. If $\alpha,\beta<\infty$, then by \eqref{eq:bilbound}, $B(b(s),a(s))=s^{\alpha+\beta}B(b_\beta,a_\alpha)+O(|s|^{\alpha+\beta+1})$, so $B(b_\beta,a_\alpha)\equiv0$, where $a_\alpha,b_\beta\neq0$ are odd, of class $C^m$ and orthogonal to $H_1$. In case (a) they are spherical polynomials, which contradicts Theorem~\ref{thmA}; in case (b) this contradicts Lemma~U$_m$. Hence $\alpha=\infty$ or $\beta=\infty$, and then $\gamma=\infty$. If $\beta=\infty$, then $f_2-f_1=-d-b$ vanishes to infinite order, and if $\alpha=\infty$, so does $f_2-\sigma f_1=-d+a$. In the real-analytic case the identity theorem turns vanishing to infinite order into vanishing on $I$.
+\end{proof}
+
+\begin{remark}\newinpaper\label{rem:onepoly}
+Case (a) needs polynomial Taylor coefficients for both families. If only $f_1$ has them, the argument needs Lemma~U only for pairs in which one factor is a spherical polynomial when $\alpha\ne\beta$: the leading coefficient of lower order among $a$ and $b$ is then twice the corresponding coefficient of $(f_1)_{\rm o}$. When $\alpha=\beta$, neither $a_\alpha=(\varphi_1)_\alpha+(\varphi_2)_\alpha$ nor $b_\alpha=(\varphi_1)_\alpha-(\varphi_2)_\alpha$ need be a polynomial. Even Lemma~U with one polynomial factor is open. Numerically, for fixed $a\in H_3$ the map $b\mapsto B(a,b)$, which is injective on $\cO_L$ by Theorem~\ref{thmA}, has smallest singular value decreasing in $L$ (\S\ref{sec:numerics}).
+\end{remark}
+
+\subsection{Zonal first-order data}
+
+\begin{remark}[zonal data; (b) with the hypothesis corrected by the hostile audit]\auditonly\label{rem:zonal}
+Let $e\in\Sp$, let $\varphi=g(\langle\cdot,e\rangle)$ be odd and of class $C^1$, and let $\psi\in C^1(\Sp)$ be odd with $V_\psi\equiv V_\varphi$.
+(a) Then $\psi=\tilde g(\langle\cdot,e\rangle)+\ell$ with $\ell\in H_1$.
+(b) If moreover $g$ and $\tilde g$ are real-analytic on $(-1,1)$, i.e.\ $\varphi$ and $\psi-\ell$ are real-analytic on $\Sp\setminus\{\pm e\}$, then $\psi\equiv\pm\varphi$ modulo $H_1$.
+
+\emph{Proof.} (a) Put $E=e^\perp$. For a unit vector $u\in E$, $\varphi$ is invariant under the reflection in $u^\perp$, so $\pa_u\varphi=0$ on $C_u$ and $V_\psi(u)=V_\varphi(u)=0$; hence $\pa_u\psi\equiv m_\psi(u)$ on $C_u$. For $\tilde\psi(x)=|x|\psi(x/|x|)$ this says $\langle\nabla\tilde\psi(y),u\rangle=m_\psi(u)$ for $y\in u^\perp\setminus\{0\}$. The proof of Lemma~\ref{lem:latitude}(ii), with $\tilde\psi$ in place of $h$ and with equalities for the derivatives, shows that $\tilde\psi(x)-\tilde\psi(x_h)$ depends only on $(x_e,|x_h|)$. So $\tilde\psi(x)=Z(x)+Q(x_h)$ with $Q=\tilde\psi|_E$ odd and $1$-homogeneous and $Z$ the average of $\tilde\psi$ over the rotations about $\R e$, which is $C^1$ on $\R^3\setminus\{0\}$. Then $x\mapsto Q(x_h)=\tilde\psi(x)-Z(x)$ is $C^1$ near $e$, so $Q$ is differentiable at $0$, and a positively $1$-homogeneous function differentiable at $0$ is linear.
+(b) Let $G=g'$ and $\tilde G=\tilde g'$, even functions. For $u$ with $\langle u,e\rangle=s\ne0$ and $\rho=\sqrt{1-s^2}$, parametrize $C_u$ by $\theta_\alpha$ with $\langle\theta_\alpha,e\rangle=\rho\cos\alpha$; then $\pa_u\varphi(\theta_\alpha)=sG(\rho\cos\alpha)$, so $V_\varphi(u)=2\pi s^2\operatorname{Var}G(\rho X)$, where $X=\cos\alpha$ with $\alpha$ uniformly distributed on $[0,2\pi]$, and similarly for $\psi$. Hence $\Cov\big(G_-(\rho X),G_+(\rho X)\big)=0$ for $0<\rho<1$, where $G_\mp=G\mp\tilde G$. If neither $G_-$ nor $G_+$ is constant, let $c_px^{2p}$ and $c'_qx^{2q}$, $p,q\ge1$, be the first non-constant terms of their Taylor series at $0$. Then $\Cov(G_-(\rho X),G_+(\rho X))=c_pc'_q\Cov(X^{2p},X^{2q})\rho^{2p+2q}+O(\rho^{2p+2q+2})$. Since $\mathbb EX^{2n}=\binom{2n}n4^{-n}$, the covariance $\Cov(X^{2p},X^{2q})$ is $4^{-p-q}$ times the bracket in Lemma~\ref{lem:beta}(c) with $(a,b)=(p,q)$, hence positive; this is a contradiction for small $\rho$. So $G_-$ or $G_+$ has no non-constant Taylor terms at $0$; being real-analytic on $(-1,1)$, it is constant there, hence on $[-1,1]$. If $G_-\equiv\kappa$, then $\tilde g=g-\kappa x$ and $\psi\equiv\varphi$ modulo $H_1$; if $G_+\equiv\kappa$, then $\psi\equiv-\varphi$ modulo $H_1$.
+
+The original write-up stated (b) under analyticity near the equator $C_e$ only, i.e.\ near $0$ for $g,\tilde g$; then the argument shows only that $G_-$ or $G_+$ is constant near $0$. Exploratory numerics of the hostile audit tested a natural mechanism for counterexamples to that version, in which $G_-$ is constant near $0$ but not globally, and found none (\S\ref{sec:code}). The case of smooth but non-analytic zonal data, in which $G_-$ or $G_+$ may have no non-constant Taylor terms at $0$ without being constant, is open.
+\end{remark}
+
+\subsection{Near zero divisors: numerical evidence}\label{sec:numerics}
+The constant $c_L$ of \eqref{eq:cL} controls $\eps_L$ in Theorem~\ref{thmB}. We report numerical upper bounds for related minima. They are evidence only, and nothing in this paper depends on them. Let
+\[
+\nu_L=\min\big\{\|B(a,b)\|:\ a,b\in\cO_L,\ \|a\|=\|b\|=1\big\},\qquad \nu_L'=\min\big\{\|B(a,b)\|:\ a,b\in\cO_L,\ \|\nabla a\|=\|\nabla b\|=1\big\},
+\]
+with the norm of $L^2(\Sp)$ for $B(a,b)$ and for $\nabla a$, $\nabla b$. Since $\|F\|\le\sqrt{4\pi}\|F\|_\infty$, we have $c_L\ge\nu_L/\sqrt{4\pi}$. The script \texttt{bilinear\_checks.py} computes local minima by alternating minimization from six random starts (for fixed $a$, the minimum over $b$ is the smallest singular value of the linear map $b\mapsto B(a,b)$), with quadrature that is exact for the degrees involved. So the values in Table~\ref{tab:nu} are upper bounds for $\nu_L$ and $\nu'_L$. For $L=3$ and $L=5$, twelve random restarts of an independent implementation (\texttt{check\_B\_bilinear.py}) give the same local minima, $1.2832$ and $0.2531$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lcccccccc}
+\toprule
+$L$ & 3 & 5 & 7 & 9 & 11 & 13 & 15 & 17\\
+\midrule
+search for $\nu_L$ & 1.283 & 0.253 & 5.00e-2 & 1.33e-2 & (1.60e-2) & 1.15e-2 & (1.17e-2) & --\\
+search for $\nu_L'$ & 1.07e-1 & 1.92e-2 & 3.73e-3 & 2.01e-3 & 1.38e-3 & 3.83e-5 & 9.42e-6 & 2.89e-6\\
+$\nu'_L$-pair, $L^2$-normalized & & & & & & 7.1e-4 & 2.8e-4 & 1.1e-4\\
+\bottomrule
+\end{tabular}
+\caption{Upper bounds from local searches. The values of $\nu'_L$ for $L\ge13$ come from a longer search with twelve starts. The last row gives $\|B(a,b)\|/(\|a\|\,\|b\|)$ for the corresponding pairs, an upper bound for $\nu_L$. The bracketed values exceed earlier ones although the true minima are non-increasing in $L$: the search for $\nu_L$ stalls for $L\ge11$.}\label{tab:nu}
+\end{table}
+
+\emph{Reading.} For the pair found at $L=17$, $\|a\|=0.155$, $\|b\|=0.170$, $\|V_a\|=1.33$, $\|V_b\|=1.10$ and $\|B(a,b)\|=2.9\times10^{-6}$. The two terms $\int_{C_u}\pa_ua\,\pa_ub\dd s$ and $\frac1{2\pi}Qa(u)\,Qb(u)$ of $B(a,b)$, where $Qa(u)=\int_{C_u}\pa_ua\dd s$, have $L^2$ norms $5.0\times10^{-2}$ each, so $B(a,b)$ is small by cancellation. The pair is not localized: the gradient energy of $a$ and of $b$ is spread over the degrees $3$ to $13$, with at most a third in any single degree, and $a$ and $b$ are far from parallel. The maximum of $|B(a,b)(u)|/(\|a\|\,\|b\|)$ over $300$ random directions $u$ is $1.1\times10^{-4}$. The supremum over all $u$ is an upper bound for $c_{17}$, and the sampled value estimates it from below; for comparison, $c_3\ge\nu_3/\sqrt{4\pi}\approx0.36$ if the computed $\nu_3$ is the true minimum. An independent evaluation of the three saved pairs by the hostile audit (\texttt{indep\_B\_checks.py}) gives $7.0\times10^{-4}$, $2.9\times10^{-4}$ and $9.1\times10^{-5}$ for $L=13$, $15$ and $17$ at $200$ random directions. So, numerically, no estimate $\|B(a,b)\|_\infty\ge c\|a\|\,\|b\|$ appears to hold uniformly in $L$; if this is so, Lemma~U cannot be obtained from Theorem~\ref{thmA} by compactness and polynomial approximation. For the gradient normalization, smallness is elementary: odd bumps $a,b$ of radius $r$ centred at $\pm p$ and $\pm p'$ with $p'\ne\pm p$, normalized by $\|\nabla a\|=\|\nabla b\|=1$, have disjoint supports, so $B(a,b)=-\frac1{2\pi}Qa\,Qb$, and $Qa$, $Qb$ are $O(1)$ and supported in bands of width $O(r)$ around $p^\perp$ and $p'^\perp$, which meet in a set of area $O(r^2)$; hence $\|B(a,b)\|=O(r)$. For the sup norm with $L^2$-normalized factors, which is what enters Theorem~\ref{thmB}, localization gives nothing, and the content of the table is the observed rate of decay.
+
+\emph{A fixed factor.} For fixed $a\in H_3$ with $\|a\|=1$, the map $b\mapsto B(a,b)$ is injective on $\cO_L$ by Theorem~\ref{thmA}. Over $21$ choices of $a$, including the zonal one, the smallest singular value of this map, with the norm $\|b\|_{H^{1/2}}^2=\sum_l(l(l+1))^{1/2}\|\pi_lb\|^2$ on $\cO_L$ and the $L^2$ norm on the target, is $0.389$, $0.190$, $0.138$, $0.084$, $0.059$ and $0.035$ for $L=5$, $9$, $13$, $17$, $21$ and $25$, decreasing steadily in $L$. Heuristically, $b\mapsto B(a,b)(u)=\int_{C_u}(\pa_ua-m_a(u))\,\pa_ub\dd s$ behaves like a Fourier integral operator of order $\frac12$ whose symbol contains the factor $\pa_ua-m_a(u)$. This factor has mean zero on $C_u$, so it vanishes somewhere on every circle, and the operator is not elliptic. This heuristic is consistent with the slow decay, and it is not used.
+
+\section{Computations}\label{sec:code}
+\begin{sloppypar}
+The directory \texttt{code/} contains the scripts and their outputs (as \texttt{.txt} files) in three subdirectories: \texttt{code\_A} for the original write-up, \texttt{code\_hostile\_A} for the hostile audit and \texttt{code\_blind\_A} for the blind reconstruction. None of them is used in a proof. All scripts run in about ten minutes in total on one core, and their stored outputs were reproduced exactly, apart from timing lines and an end-of-run marker, when this paper was prepared.
+
+\begin{itemize}
+\item \texttt{code\_A/beta\_majorana.py}. Exact check of the closed form, the zero set and the sign of $\beta_{k,l}$ for odd $k,l\le41$ (Lemma~\ref{lem:beta}); the binary-form model: $\iota:\cH_L\to\Bin_{2L}$ is bijective for $L\le6$, the product rule of Proposition~\ref{prop:binary}(c) for $63$ random complex pairs with $k+l\le7$, and the reality condition (d) for $L\le5$; and $\Cov(X^{2i},X^{2j})>0$ for $1\le i,j\le60$.
+\item \texttt{code\_A/bilinear\_checks.py}, modes \texttt{top}, \texttt{kappa}, \texttt{fixed} and \texttt{pair}, with outputs \texttt{bilinear\_*.txt} and the saved pairs \texttt{pair\_L13.txt}, \texttt{pair\_L15.txt}, \texttt{pair\_L17.txt}. Mode \texttt{top} checks \eqref{eq:top} for top degrees $(7,5)$, $(9,7)$, $(3,9)$ and $(7,7)$ with relative errors at most $2.5\times10^{-14}$, the absence of components above degree $k+l$, the polarization identity \eqref{eq:polar}, and the integrated identity of \cite[Prop.~9.4]{CS}. The other modes give Table~\ref{tab:nu}, the pair data in \S\ref{sec:numerics} and the fixed-factor singular values.
+\item \texttt{code\_hostile\_A/beta\_exact.py}. Exact rational check of Lemma~\ref{lem:beta} (closed form, zero set, sign, parity cases and the listed values) for all $1\le k,l\le121$, and of the coefficients of the mean formula \cite[Prop.~9.4]{CS} for $k\le401$.
+\item \texttt{code\_hostile\_A/indep\_B\_checks.py}. Independent implementation: \eqref{eq:top} for six pairs of degree sets, including mixed and even degrees, and the re-evaluation of the three saved pairs at $200$ random directions, with normal derivatives computed by fast Fourier transform along great circles. In its output the values for $L=13$ and $L=15$ are labelled as bounds for ``kappa\_17''; they concern $L=13$ and $L=15$.
+\item \texttt{code\_hostile\_A/zonal\_ratio\_scan.py}, \texttt{zonal\_zero\_divisor.py}, \texttt{zonal\_zero\_divisor2.py}. Exploratory tests of the flat zonal case left open after Remark~\ref{rem:zonal}: zonal $a,b$ with $(g_a)'$ constant near $0$ and $(g_b)'$ a polynomial. A continuous solution would have to start at a zero of an auxiliary function at which a certain ratio of derivatives lies in $(\frac23,1)$. In a random scan of $20000$ even polynomials in each of the degrees $6$, $8$, $10$, $12$ and $16$, the proportion of such zeros is $0$ to four decimal places in each degree, and a targeted search in degree at most $10$ found none.
+\item \texttt{code\_blind\_A/check\_R1\_beta.py}. Exact check that $\beta_{1,l}=\beta_{k,1}=0$ for $k,l\le61$ and of the closed form, sign and positivity of the bracket for the $900$ odd pairs $3\le k,l\le61$.
+\item \texttt{code\_blind\_A/check\_B\_bilinear.py}. Independent quadrature: (F5) and \eqref{eq:top} for eleven pairs $(k,l)$ with $k,l\le9$, including even and mixed degrees, with relative errors below $3\times10^{-14}$; $B(\text{even},\text{odd})=0$ and $B(H_1,\cdot)=0$ to relative accuracy $5\times10^{-16}$; and the local minima for $L=3,5$.
+\item \texttt{code\_blind\_A/check\_R3\_remainder.py}. For $L=5$, $M_{K_f}$ computed from sections by the duality of Lemma~\ref{lem:smooth}: evenness of $\cE$ to $4\times10^{-16}$; $\max_u|\cE(sg)|/s^3$ between $2.59$ and $2.61$ for $s=0.04,\dots,0.005$; and $\|\cE(f_1)-\cE(f_2)\|_\infty/(\eps\|a\|\|b\|)$ between $7.6$ and $13.4$ on both branches, independently of the size of the odd parts.
+\end{itemize}
+\end{sloppypar}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{ANRY23}
+
+\bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin and V.~Yaskin, \emph{Analysis and geometry near the unit ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity (A.~Koldobsky and A.~Volberg, eds.), Adv. Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468.
+
+\bibitem[ABR01]{ABR01} S.~Axler, P.~Bourdon and W.~Ramey, \emph{Harmonic Function Theory}, 2nd ed., Grad. Texts in Math. \textbf{137}, Springer, New York, 2001.
+
+\bibitem[BF87]{BF87} T.~Bonnesen and W.~Fenchel, \emph{Theory of Convex Bodies}, BCS Associates, Moscow, Idaho, 1987 (translation of \emph{Theorie der konvexen K\"orper}, Springer, Berlin, 1934).
+
+\bibitem[CS]{CS} Curated by Paata Ivanisvili, \emph{Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball}, companion paper, 2026.
+
+\bibitem[Gar06]{Gar06} R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58}, Cambridge Univ. Press, Cambridge, 2006.
+
+\bibitem[Gar26]{Gar26} R.~J.~Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version 3.0, September 14, 2026.
+
+\bibitem[GRYZ12]{GRYZ12} R.~J.~Gardner, D.~Ryabogin, V.~Yaskin and A.~Zvavitch, \emph{A problem of Klee on inner section functions of convex bodies}, J. Differential Geom. \textbf{91} (2012), 261--279.
+
+\bibitem[GV94]{GV94} R.~J.~Gardner and A.~Vol\v{c}i\v{c}, \emph{Tomography of convex and star bodies}, Adv. Math. \textbf{108} (1994), 367--399.
+
+\bibitem[GSW97]{GSW97} P.~Goodey, R.~Schneider and W.~Weil, \emph{On the determination of convex bodies by projection functions}, Bull. London Math. Soc. \textbf{29} (1997), 82--88.
+
+\bibitem[Kle69]{Kle69} V.~Klee, \emph{Is a body spherical if its HA-measurements are constant?}, Amer. Math. Monthly \textbf{76} (1969), 539--542.
+
+\bibitem[Maj32]{Maj32} E.~Majorana, \emph{Atomi orientati in campo magnetico variabile}, Nuovo Cimento \textbf{9} (1932), 43--50.
+
+\bibitem[NRZ13]{NRZ13} F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{Non-uniqueness of convex bodies with prescribed volumes of sections and projections}, Mathematika \textbf{59} (2013), 213--221; arXiv:1112.3976.
+
+\bibitem[NRZ14]{NRZ14} F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{An asymmetric convex body with maximal sections of constant volume}, J. Amer. Math. Soc. \textbf{27} (2014), 43--68; arXiv:1201.0393.
+
+\bibitem[Roc70]{Roc70} R.~T.~Rockafellar, \emph{Convex Analysis}, Princeton Univ. Press, Princeton, 1970.
+
+\bibitem[RY13]{RY13} D.~Ryabogin and V.~Yaskin, \emph{On counterexamples in questions of unique determination of convex bodies}, Proc. Amer. Math. Soc. \textbf{141} (2013), 2869--2874; arXiv:1201.0544.
+
+\bibitem[Sch14]{Sch14} R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd expanded ed., Encyclopedia Math. Appl. \textbf{151}, Cambridge Univ. Press, Cambridge, 2014.
+
+\end{thebibliography}
+
+\end{document}

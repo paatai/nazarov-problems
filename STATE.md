@@ -1108,6 +1108,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   conditional; serious: Prop 6.4(b) unproved as stated. Blind A (07:06 PT; level 1): R1–R6 proved (R2 via V_φ − V_ψ = B(φ−ψ, φ+ψ), no zero divisors
   on odd polynomials mod H_1). **VERIFIED → N109 PARTIAL (modest)** (07:08 PT; AUDIT.md; problems.yaml, sheet, NOTE updated; README rebuilt).
   Paper writer launched (paper/bonnesen-klee-uniqueness/).
+  Paper v1 drafted (08:12 PT; 15 pp.; md5 17adf893… / 82ab12f1…; clean build; flagged unaudited new items: Remark 3.2, Remark 4.8(2), proof of
+  Prop. 6.1 (formal uniqueness, conditional on Lemma R and Lemma U_m), Remark 6.2 (replaces a constructor claim failing for equal orders); Prop. 6.4(b)
+  only as Remark 6.3(b) with the hostile fix; book locators unchecked); source, STATUS, code committed, main.pdf held back; paper audits launched.
 - central-section-perimeters (N114, Gardner Problem 7.6 existence: constant perimeters of central sections): note-writer + constructor A
   (bc-c126bb3c…). Mechanism: linearization = Funk transform (injective on even functions) ⟹ formal families trivial, finite-dimensional
   local theorem; attack the derivative loss for genuine local rigidity; bodies of revolution.

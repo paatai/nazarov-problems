@@ -1,0 +1,15 @@
+sanity: orthonormality of real_sh, degrees <= 25: 6.3e-15; derivative formula vs finite differences (rel.): 9.7e-09
+fixed a_3, b in O_5: min sigma_min over 21 a_3's -- L2: 0.74011; H1/2: 0.38851; H1: 0.20133; worst b (H1/2) degree shares {3: 0.874, 5: 0.126}
+fixed a_3, b in O_7: min sigma_min over 21 a_3's -- L2: 0.48935; H1/2: 0.25449; H1: 0.12980; worst b (H1/2) degree shares {3: 0.835, 5: 0.146, 7: 0.019}
+fixed a_3, b in O_9: min sigma_min over 21 a_3's -- L2: 0.36957; H1/2: 0.18979; H1: 0.09454; worst b (H1/2) degree shares {3: 0.784, 5: 0.169, 7: 0.037, 9: 0.01}
+fixed a_3, b in O_11: min sigma_min over 21 a_3's -- L2: 0.34578; H1/2: 0.17707; H1: 0.08205; worst b (H1/2) degree shares {3: 0.778, 5: 0.162, 7: 0.043, 9: 0.015, 11: 0.003}
+fixed a_3, b in O_13: min sigma_min over 21 a_3's -- L2: 0.28471; H1/2: 0.13806; H1: 0.06094; worst b (H1/2) degree shares {3: 0.611, 5: 0.177, 7: 0.088, 9: 0.086, 11: 0.031, 13: 0.007}
+fixed a_3, b in O_15: min sigma_min over 21 a_3's -- L2: 0.23996; H1/2: 0.11427; H1: 0.04597; worst b (H1/2) degree shares {3: 0.568, 5: 0.184, 7: 0.089, 9: 0.09, 11: 0.045, 13: 0.021, 15: 0.003}
+fixed a_3, b in O_17: min sigma_min over 21 a_3's -- L2: 0.18048; H1/2: 0.08393; H1: 0.03175; worst b (H1/2) degree shares {3: 0.522, 5: 0.182, 7: 0.09, 9: 0.084, 11: 0.06, 13: 0.045, 15: 0.013, 17: 0.003}
+fixed a_3, b in O_19: min sigma_min over 21 a_3's -- L2: 0.15638; H1/2: 0.07163; H1: 0.02576; worst b (H1/2) degree shares {3: 0.489, 5: 0.184, 7: 0.102, 9: 0.08, 11: 0.064, 13: 0.055, 15: 0.019, 17: 0.006, 19: 0.001}
+fixed a_3, b in O_21: min sigma_min over 21 a_3's -- L2: 0.13024; H1/2: 0.05854; H1: 0.02271; worst b (H1/2) degree shares {3: 0.446, 5: 0.189, 7: 0.122, 9: 0.074, 11: 0.066, 13: 0.057, 15: 0.027, 17: 0.015, 19: 0.003, 21: 0.001}
+fixed a_3, b in O_25: min sigma_min over 21 a_3's -- L2: 0.09635; H1/2: 0.03483; H1: 0.01093; worst b (H1/2) degree shares {3: 0.078, 5: 0.233, 7: 0.153, 9: 0.104, 11: 0.134, 13: 0.109, 15: 0.081, 17: 0.056, 19: 0.032, 21: 0.015, 23: 0.004, 25: 0.001}
+
+real	0m22.749s
+user	0m21.875s
+sys	0m0.868s
