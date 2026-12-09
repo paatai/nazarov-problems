@@ -1,0 +1,12 @@
+(1) (1.1) with constant 1, i.e. K_{1_3I}(x,x) <= N on I (grid of 401 points):
+   point 0, multiplicity 6: N=6, max_I K/N = 0.240301  (<= 1: True)
+   two clusters of 4 at distance 5: N=8, max_I K/N = 0.249048  (<= 1: True)
+   clusters 5 and 2 at distance 1.5: N=7, max_I K/N = 0.229846  (<= 1: True)
+   7 random frequencies in [-20,20]: N=7, max_I K/N = 0.360278  (<= 1: True)
+   8 random frequencies, gaps in [0.01,0.2]: N=8, max_I K/N = 0.231013  (<= 1: True)
+(2) Landau [La2, Thm 2]: d/dnu [x J_nu(x)/J_{nu+1}(x)] >= 2 (mpmath.diff, 60 digits):
+   minimum over 48 sample points (nu in [-0.7,40], x in [0.1,30]) = 2.000247
+(3) Polynomial block, L = 1.24: sup_{|t|<=1/L} |U_k(t)| <= 1/sin(arccos(1/L)) = b_L:
+   n=32: max_(k<n) sup = 1.680194 (b_L = 1.691189); times (m_L M_L)^(1/4) = 0.8885793: 1.49299
+   n=128: max_(k<n) sup = 1.691188 (b_L = 1.691189); times (m_L M_L)^(1/4) = 0.8885793: 1.50275
+   n=2048: max_(k<n) sup = 1.691188 (b_L = 1.691189); times (m_L M_L)^(1/4) = 0.8885793: 1.50276

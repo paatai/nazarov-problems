@@ -1173,6 +1173,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper v3 drafted (10:49 PT; 28 pp.; md5 2da3a2b8… / 56d449f6…; clean build; flagged: Landau (not Muldoon) for fixed-argument monotonicity;
   Borwein–Erdélyi now in proofs (not read); blind's constants quoted without proofs; C(m) non-explicit for m ≥ 4; √n ℓ¹ growth from n = 32, 64 only;
   paper calls the fourth pass 'third'); source, STATUS, code committed, main.pdf held back; paper audits v3 launched.
+  Paper audit 1 v3 (11:22 PT, bc-7a2d8e6b…): PASS WITH FIXES (17 replacements, compile-checked); no mathematical error in §7, all constants
+  reproduce in ball arithmetic, reruns match. Key: [BE]'s theorem carries an extra 2^(1/2) at p = 2 (would give ≈ 7447, not 5266) — the constant-1
+  form is BE's first step; prove it in Lemma 7.1(b) (five-line averaging argument supplied); 'only place' sentence corrected (BE also in §8 kernel bound,
+  Remarks 2.6, 8.1); Landau not Muldoon; label the blind's constants unproved; explain pass numbering; §8 / Rem. 7.20(c) inferences numerical;
+  roundings (649.49 → 649.50, 1.50 → 1.503; 0.560/2.054/1.168 down). Awaiting audit 2.
 - flotation-homothety (N123, fourth pass): constructor D (bc-c4360804…): local rigidity near ellipses in C³ then C² (where does C⁴ enter
   Theorem C4? Proposition C′ already needs only C²).
   Constructor D done (09:53 PT; unaudited): C⁴ enters only via (E3), (E4); exact chord transport identities give C³ forms (‖λ²𝓔″‖ ≤ 1.635λd₃,

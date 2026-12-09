@@ -1,0 +1,21 @@
+R1: occurrences of old text in main.tex = 1
+R2: occurrences of old text in main.tex = 1
+R3: occurrences of old text in main.tex = 1
+R4a: occurrences of old text in main.tex = 1
+R4b: occurrences of old text in main.tex = 1
+R5: occurrences of old text in main.tex = 1
+R6a: occurrences of old text in main.tex = 1
+R6b: occurrences of old text in main.tex = 1
+R6c: occurrences of old text in main.tex = 1
+R6d: occurrences of old text in main.tex = 1
+R6e: occurrences of old text in main.tex = 1
+R6f: occurrences of old text in main.tex = 1
+R7a: occurrences of old text in main.tex = 1
+R7b: occurrences of old text in main.tex = 1
+R7c: occurrences of old text in main.tex = 1
+R7d: occurrences of old text in main.tex = 1
+R7e: occurrences of old text in main.tex = 1
+all old strings unique: True
+patched copy: pdflatex exit 0; ['Pages:           28']; warnings/overfull lines: 2
+   Overfull \hbox (2.04967pt too wide) in paragraph at lines 904--906
+   Overfull \hbox (2.10432pt too wide) in paragraph at lines 1015--1016
