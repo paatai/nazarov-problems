@@ -1320,6 +1320,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper audit 1 (12:48 PT, bc-e8e87c7f…): PASS WITH FIXES; proofs check out; p = 6 certificate reruns identically, independent exact check confirms.
   Fixes: HMO17 Thm 1.2 (+ arXiv-numbering note, pages); (1.1) for all p > 1 is [EI20, Thm 11] (proof uses IN22), not [IN22, Cor. 1.1]; Remark 3.1
   'better constants' false for 1.9495 < p < 2.0532; Table 1 caption wrong for four rows (values given). Revision 1 sent to the writer (bc-cd9b9762…).
+  Revision 1 done (13:04 PT; 12 pp.; md5 4309da22… / 23337c18…): all required fixes; R3 with the exact crossover (p < 1.94949… or p > 2.05319…); R2
+  merges both wordings; skipped optional S8 (would alter the certified script) and a DOI. Source committed (PDF held back); confirmations requested.
 
 ## Twenty-seventh wave (launched 2026-12-09 11:35 PT; ~3 h time box, ≤ 2 cores at nice 10, save within 20 min; both STILL OPEN, never attempted)
 - uncentered-maximal-dimension (N029 = P107-Q1, dimension dependence of A(n,p,λ) − 1): note-writer + constructor A (bc-d423204c…): numerics for
