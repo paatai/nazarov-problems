@@ -1,8 +1,14 @@
 # STATUS — paper/bergman-angular-mass
 
-Status: **Version 1: draft (awaiting two paper audits)** (2026-12-09, written 18:02–18:57 UTC). `main.tex` md5
-`02c691f885a5d55a5686025119477126`, `main.pdf` md5 `38d55cea17ec615648d58c1496de1b90`, **11 pp.** Not committed: the writer ran
-no git commands that write.
+Status: **Version 1, revision 1: the fixes of both paper audits applied (awaiting confirmation)** (2026-12-09, 19:39–19:50 UTC).
+`main.tex` md5 `d374b9de67ecdb06faa28a6a0439b1d4`, `main.pdf` md5 `c2e3342360a4ca893b180534670ad5cb`, **11 pp.** Both paper
+audits returned PASS WITH FIXES: `AUDIT_paper_1.md` (R1–R4) and `AUDIT_paper_2.md` (R1–R4), committed in d534f196. Every required
+fix is applied; see "Revision 1" below. Not committed: the writer ran no git commands that write and did not touch the audit
+files or `code_audit1/`, `code_audit2/`.
+
+History: **Version 1: draft (awaiting two paper audits)** (2026-12-09, 18:02–18:57 UTC, source commit b5344ff4). `main.tex` md5
+`02c691f885a5d55a5686025119477126`, `main.pdf` md5 `38d55cea17ec615648d58c1496de1b90`, 11 pp. The sections below describe version 1
+unless they say otherwise.
 
 - Title: *The angular distribution of mass by Bergman functions without univalence: explicit bounds for wide sectors*
 - Problem: N062. Nazarov–Sodin (Mat. Fiz. Anal. Geom. 11 (2004), §1) and Marshall–Smith (Rev. Mat. Iberoam. 15 (1999), p. 94) ask
@@ -21,18 +27,97 @@ no git commands that write.
 
 | file | md5 | notes |
 |---|---|---|
-| `main.tex` | `02c691f885a5d55a5686025119477126` | amsart, 441 lines |
-| `main.pdf` | `38d55cea17ec615648d58c1496de1b90` | **11 pages** |
+| `main.tex` | `d374b9de67ecdb06faa28a6a0439b1d4` | amsart, 441 lines (revision 1; version 1: `02c691f885a5d55a5686025119477126`) |
+| `main.pdf` | `c2e3342360a4ca893b180534670ad5cb` | **11 pages** (revision 1; version 1: `38d55cea17ec615648d58c1496de1b90`) |
 | `STATUS.md` | | this file |
-| `code/` | full list at the end | 75 text files (28 `.py`, 36 `.txt`, 11 `.json`), 176 KB in total, largest 14 KB |
+| `code/` | full list at the end | 75 text files (28 `.py`, 36 `.txt`, 11 `.json`), 176 KB in total, largest 14 KB; revision 1 changed only `table_thm2.py` and `table_thm2.txt` |
+| `AUDIT_paper_1.md`, `AUDIT_paper_2.md`, `code_audit1/`, `code_audit2/` | | the two paper audits (not modified by the writer) |
 
-- Build: pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian), three passes in `/tmp/bam-build`. No LaTeX or hyperref warnings,
+- Build (revision 1): pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian), three passes in `/tmp/bam-build-r1`, all exit 0.
+  No LaTeX or hyperref warnings, no undefined references or citations, **no overfull box**. The same two underfull `\hbox`es
+  (badness 1082, 1264) in the file list of §9, cosmetic. Author line, `pdfauthor` and acknowledgment unchanged; the grep for
+  company and product names and e-mail patterns in `main.tex` and `code/` again finds only the acknowledgment.
+- Build (version 1): pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian), three passes in `/tmp/bam-build`. No LaTeX or hyperref warnings,
   no undefined references or citations. **No overfull box** (an earlier draft had two, 9.9pt and 23.8pt; both fixed). Two
   underfull `\hbox`es (badness 1082, 1264) in the `sloppypar` file list of §9, cosmetic.
 - PDF metadata: Title as above (ASCII), Author "Curated by Paata Ivanisvili"; Creator and Producer empty.
 - No PDF, download, image or build product is in `code/` (the constructor's `sector_min_eps45.png` and `plot_opt.py`, and the
   hostile audit's `lit_search.py`, were not copied). Build files stayed in `/tmp/bam-build`, reruns in `/tmp/bam-work` and `/tmp/bam-stage`. `main.pdf` was copied into the
   paper folder, as for the other papers.
+
+## Revision 1 (fixes from the two paper audits)
+
+Line numbers refer to `main.tex` of revision 1 (each changed line is one paragraph, so they are also the version 1 lines).
+
+### Required fixes
+
+| audit | item | location | done |
+|---|---|---|---|
+| 1 | R1: abstract, open range | abstract, l. 48 | yes, as written: "the question remains open for every ε ≤ 83.69°" |
+| 2 | R2: abstract, "show no sign that δ(ε) vanishes" | abstract, l. 48 | yes, as written: "do not decide whether δ(ε) vanishes" (supersedes audit 1 S2) |
+| 1, 2 | R2 (audit 1) = R3 (audit 2): §7 contradicts Theorem 2 on (83.6969°, 83.70°] | §7, first sentence, l. 340 | yes, merged, **in a slightly different form**: "open for ε ≤ ε_C = 83.6968975…°, the threshold of Theorem 2 with C = inf_α g(α), the best constant that Theorem 1(a) allows; it agrees with the threshold for C = g(α_*) in all digits shown (‡) (`table_thm2.py`)". Reason: Theorem 1(a) gives C₀₀ ≤ inf g < g(α_*), so the audits' wording with C = g(α_*) still overstates the open range, by less than 10⁻¹⁸ degrees (audit 2: g(α_*) − inf g < 5.1·10⁻¹⁹). The threshold for C = inf g is certified in `table_thm2.py` to lie in [83.6968975650665°, 83.6968975650668°] |
+| — | consistency of the open range (task item 2) | §8, l. 363 | yes: "nothing below 83.7°" became "none for ε ≤ 83.6968975…°". The other range statements ("δ(ε) > 0 for every ε > 83.70°" in the abstract, Theorem 2 and §1.4; "every ε > 83.697°" in Remark 6.1) are correct statements of the proved range, as both audits say, and stay |
+| 1, 2 | R3 (audit 1) = R4 (audit 2): Table 1 caption, 96.30° | Table 1 caption, l. 125 | yes, as written: 96.31°. Recomputed in `table_thm2.py`: the crossover 180° − ε_C is 96.3030000656° (C = 5.0543) and 96.3031024349° (C = g(α_*)). At 96.30°, \|c\|/(1+\|c\|) = 0.0988834 < 1/(2C); at 96.31° it is 0.0990243 > 1/(2C), for both C |
+| 1 | R4: "(1.1)" in the MS99 quotation | §1.1, l. 62 | yes, as written: "and wrote [MS99, p. 94], where their (1.1) is this inequality:" |
+| 2 | R1: novelty relative to Huang | §1.4, l. 159 | yes, as written: "whose threshold is Huang's (his proof [Hu93], which we have not seen, may contain the same argument)" |
+
+### Optional suggestions
+
+| audit | item | location | done |
+|---|---|---|---|
+| 1 | S1: δ(ε) notation in the abstract | abstract, l. 48 | applied as written (δ_u for the univalent constant; δ(ε) defined as the best constant over all f) |
+| 1 | S4: g(α) is the exact norm only for part (a) | §1.3, l. 100 | applied as written |
+| 1, 2 | S3 (audit 1) = S1 (audit 2): "that is" → "and indeed" | Theorem 2, l. 109 | applied |
+| 2 | S7: the sign identity holds for 0 < ε < π/2 | after Theorem 2, l. 112 | applied ("for 0 < ε < π/2 and t = tan(ε/2)") |
+| 1 | S5: the symmetry claim holds within the linear program | §3, l. 284 | applied as written |
+| 2 | S5: upgrade the LP statements to proofs | §4, l. 294 | only the phrase "exact rational atoms would make them rigorous" corrected to "exact balance (restored by a small correcting atom) and ball arithmetic at the breakpoints would make them rigorous", which is what audit 2's `a2_lp.py` does. The statements stay labelled numerical; no new certificate added |
+| 1 | S7: n₀ undefined | Remark 6.1 proof, l. 331 | applied ("Put s₀ = 1/2 and n₀ = 0") |
+| 2 | S4: "optimizer noise" undefined | §8, l. 363 | applied: "rms residuals 4 and 8 times those of the best fit with a positive limit" (`extrap.txt`: 1.57e-3 / 3.88e-4 = 4.05 at 30°, 2.74e-3 / 3.50e-4 = 7.83 at 45°) |
+| 2 | S9: the unstored run 0.0958 | §8, l. 383 | applied: sentence dropped; "degree about 25" became "about 20–25" (0.1018 at 45° lies between the n = 16 and n = 24 entries of Table 3, 0.0452 at 30° between n = 24 and n = 32) |
+| 1, 2 | S6 (audit 1) = S2 first part (audit 2): 2.1354 superseded | §8, l. 389 | applied as written ("gave, before the rerun described below, best-found values") |
+| 2 | S3: name the scripts not rerun | §9, l. 393 | applied ("The optimization scripts of §8 and locuni_check.py, extrap.py and analyse_opt.py were not rerun for this paper") |
+| — | §9 entry for `table_thm2.py` | §9, l. 404 | updated for the two new checks |
+| 1 | S8: DLMF access date | bibliography | not applied: cosmetic, and the writer did not access the page in this revision |
+| 1 | S9: certify the C₀₀ witness | §8 | not applied: new work. The witness stays numerical; both audits reproduce 2.1457727–2.1457728 |
+| 1 | S10, and audit 2 "Marked statements": update the markers | throughout | not applied: the marks record which pre-paper pass checked each statement. The paper audits' confirmations are recorded below |
+| 2 | S2 second part: one value of the C₀₀ lower bound; `c00_lower_deg16.py` docstring | §4, Table 2, code | not applied: the LP of §4 was computed with C = 2.135, which remains a valid weaker bound. The docstring's "C00 >= 2.135" is true, and the script stays byte-identical to the version both audits reran |
+| 2 | S6: "(as cited in [OS88])" for Ax88 | §1.2 | not applied: §1.2 already says that Ortel and Smith quote C₀ < 7 from [Ax88, Theorem 1.21], and §1.4 says that Ax88 was not accessed |
+| 2 | S8: thin margins in Table 3 | Table 3 | not applied: every entry is correctly rounded up from the converged values (both audits), and the table is evidence only |
+| 2 | S10: mention 85.59° in the abstract | abstract | not applied: length; the introduction gives it |
+| 2 | S11: two underfull boxes | §9 | not applied: cosmetic (badness 1082, 1264) |
+
+### Code changed in revision 1
+
+- `code/table_thm2.py` (md5 `fb7ad43e596a852b0d77453ca524bd02`) and its rerun output `code/table_thm2.txt` (md5
+  `0aaa764e45bf4f23c0c72983debe0019`). The first 35 output lines are identical to version 1. Two sections were added:
+  - The crossover of Theorem 2(ii), for both C.
+  - The threshold for C = inf g. The sign of (log g)′ is certified by bisection on [0.45, 1.1407800605907] (1445 pieces,
+    negative) and on [1.1407800605908, 2.45] (1495 pieces, positive). This gives inf g ≥ 5.0542263317320342792, which is
+    within 2.5·10⁻¹³ of g(1.140780061). The reductions from (0, ∞) to [0.45, 2.45] are the ones certified in
+    `r2_c00_kernel.py`.
+- The run takes 0.2 s. No other file in `code/` changed.
+
+### Confirmations by the paper audits (for the record)
+
+- Theorem 1(b) (∗) was checked independently by both paper audits, each with its own Arb certificate:
+  - audit 1: monotone split, 4000 pieces, 200 bits;
+  - audit 2: an adaptive cover of 133 balls, 128 bits, plus robustness in β and x₂.
+- The ‡ items of version 1 were all checked by audit 2: the sign identity, Table 1, 83.697°, the cross-check quadrature and
+  the degree-16 witness. Audit 1 checked Table 1, the cross-check values and the witness.
+- All short scripts in `code/` reproduce their stored outputs byte for byte (audit 1: 18 scripts; audit 2: 19).
+
+### Flagged items (revision 1)
+
+1. **The §7 fix is applied in a slightly different form** from the audits' text: C = inf_α g(α) instead of C = g(α_*), with a new
+   certificate in `table_thm2.py`, marked ‡. The value 83.6968975…° is the same; the reason is in the fix table above.
+2. **Changes beyond the required fixes:** the optional suggestions applied above, all short. The change to `table_thm2.py`
+   appends output only (13 lines; version 1 output unchanged).
+3. **Unchanged caveats:**
+   - Hu93 was not seen; §1.4 now also says that its proof may contain the same argument.
+   - Ax88 was not accessed.
+   - The LP thresholds of §4 are numerical.
+4. In this file, the code md5 list at the end is current. The item table and the version 1 flagged list below describe
+   version 1.
 
 ## Contents (paper numbering)
 
@@ -263,6 +348,6 @@ c0c279ae3ed336d1725bfbbb0e7e6f55  sector_min_hi.py
 9e6fa23da1176a2cc72964fc21742e87  sector_min.py
 876db0a25c869037965516866e524110  spot_numerics.py
 2da085039ff02d59f083209fdee21725  spot_numerics.txt
-005861ecd78d4dcae5b30a87ac82da8d  table_thm2.py
-836e94380c4d486a2aa6bbeb5471f3b6  table_thm2.txt
+fb7ad43e596a852b0d77453ca524bd02  table_thm2.py
+0aaa764e45bf4f23c0c72983debe0019  table_thm2.txt
 ```
