@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 17:16 PT (= 01:16 UTC; hour ~70 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 17:18 PT (= 01:18 UTC; hour ~70 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -442,7 +442,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   hostile B (15:47 PT): VALID WITH FIXES (7 fixes; Cor F.2 known in substance). **VERIFIED (15:49 PT): Theorem F, Cor F.1, Theorem G → N099 PARTIAL
   (stronger)**; paper v2 drafted (16:30 PT; 22 pp.; md5 44561ad7… / 566d5337…; commit b7df0563; Thm F (c_F < 33.46), Cor F.1, Thm G; flagged: Lemma 9.9
   proof, localization in G.1–G.4, G.3 fan lemma, G.4 constants, Remark 9.13 by the writer; Remark 10.1 hostile-only; [Ho] via DOI only); v2 paper
-  audit 2 (bc-4b90c5f3…) running; v2 paper audit 1 (17:02 PT): PASS WITH FIXES, 1 required (l. 197: "Ω need not have a tangent cone" is false under
+  audit 2 (17:18 PT): PASS WITH FIXES, 2 required (Theorem G presented as a consequence of F in the abstract/§1.1, though its proof does not use F;
+  Remark 9.13 must say the Zhu–Zhuge modulus is uniform); v2 revision 1 launched; v2 paper audit 1 (17:02 PT): PASS WITH FIXES, 1 required (l. 197:
+  "Ω need not have a tangent cone" is false under
   Cor F.1's hypothesis); §9, Remark 10.1, constants, citations, build OK; sheet synced).
 - The remaining untargeted open problems are rated low tractability or are verification tasks of claimed 2026 preprints (UNCLEAR: N084,
   N097, N098, N143, N145, N153), which are not targets. (Written before the deadline extension; the 12:45 PT time box stands, and promising

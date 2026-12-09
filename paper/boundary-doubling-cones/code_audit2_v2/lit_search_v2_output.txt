@@ -1,0 +1,60 @@
+== arXiv API searches (newest first, up to 25 each)
+-- abs:"doubling index" AND abs:cone: 3 hits
+   2026-09-15 2609.17224v1 Geometric sets of elliptic equations with Dini coefficients
+   2025-03-09 2503.06417v2 A conjecture on monomial realizations and polyhedral realizations for crystal bases
+   2023-07-20 2307.10517v1 Asymptotic expansions for harmonic functions at conical boundary points
+-- abs:"doubling index" AND abs:conical: 0 hits
+-- abs:"doubling index" AND abs:"Lipschitz domains" AND abs:boundary: 0 hits
+-- abs:"almost monotonicity" AND abs:"doubling index": 2 hits
+   2026-09-15 2609.17224v1 Geometric sets of elliptic equations with Dini coefficients
+   2023-09-15 2309.08089v1 Volume Estimates for Singular sets and Critical Sets of Elliptic Equations with Hölder Coefficients
+-- abs:"frequency function" AND abs:"Lipschitz" AND abs:cone AND abs:boundary: 0 hits
+-- abs:"boundary unique continuation" AND abs:cone: 0 hits
+-- abs:"nodal sets" AND abs:"Dirichlet" AND abs:"Lipschitz" AND abs:"piecewise": 0 hits
+-- abs:"doubling index" AND abs:"star-shaped": 0 hits
+-- abs:"quasiconvex" AND abs:"doubling": 23 hits
+   2026-09-07 2609.07016v1 Formation of grain boundaries in ductile single crystals under plane-strain simple shear: a block-coordinate finite element method
+   2026-08-27 2608.26878v1 Liouville theorems and removable sets for bounded $p$-harmonic and quasiharmonic functions on metric spaces under local assumptions
+   2026-07-07 2607.05812v1 Equivalent characterizations of John and uniform domains in doubling metric spaces
+   2026-05-20 2605.21734v1 Virtual specialness of the double
+   2026-04-06 2604.04776v4 Optimal $C^{1,α}$ regularity up to the boundary for fully nonlinear elliptic equations with double phase degeneracy
+   2026-03-20 2603.19696v1 Double phase quasiconvex functionals and their partial regularity theory
+   2025-09-01 2509.01194v2 On infinity thick quasiconvexity and applications
+   2025-04-30 2504.21802v1 Anosov representations of amalgams
+   2025-04-22 2504.15762v2 Product separability in central extensions
+   2025-03-19 2503.15716v1 Closed BV-extension and $W^{1,1}$-extension sets
+   2024-01-16 2401.08538v3 A Hidden Convexity of Nonlinear Elasticity
+   2023-03-01 2303.00649v3 Density of continuous functions in Sobolev spaces with applications to capacity
+   2022-07-07 2207.03362v3 Quasiconvexity of virtual joins and separability of products in relatively hyperbolic groups
+   2022-03-23 2203.12530v2 Poincaré inequalities on graphs
+   2022-02-15 2202.07491v1 Poincaré inequalities and $A_p$ weights on bow-ties
+   2021-09-14 2109.06753v4 Identifying 1-rectifiable measures in Carnot groups
+   2020-01-06 2001.01514v2 Approximation by uniform domains in doubling quasiconvex metric spaces
+   2019-07-16 1907.06903v1 Quantitative Alberti representations in spaces of bounded geometry
+   2018-09-19 1809.07155v1 The Liouville theorem for $p$-harmonic functions and quasiminimizers with finite energy
+   2018-08-02 1808.00802v2 On Growth of Double Cosets in Hyperbolic Groups
+   2017-03-02 1703.00752v2 Local and semilocal Poincaré inequalities on metric spaces
+   2012-05-14 1205.2994v3 Combination of fully quasiconvex subgroups and its applications
+   1997-09-17 9709220v2 Doubles of groups and hyperbolic LERF 3-manifolds
+-- abs:"bi-Lipschitz" AND abs:"doubling index": 1 hits
+   2025-01-05 2501.02426v1 Point-wise doubling indices of measures and its application to bi-Lipschitz classification of Bedford-McMullen carpets
+
+== OpenAlex: works citing Zhu-Zhuge (arXiv 2303.02046 / Adv. Math.) and Cai-Zhuge (arXiv 2403.00279)
+-- ZZ: OpenAlex ids ['W4323323536']
+   2026 Quantitative unique continuation for elliptic equations with Hölder continuous potentials
+   2026 Stability of $L^p$ Dirichlet problem under small bi-Lipschitz transformations of domains
+   2026 Nodal set for the Schrödinger equation under a local growth condition
+   2026 Quantitative unique continuation for Neumann problem in planar C1,α domains
+   2026 Sharp Bounds for the Nodal Measure of Clamped Plate Eigenfunctions in Smooth Domains
+   2025 Unique continuation at the boundary for divergence form elliptic equations on quasiconvex domains
+   2024 Asymptotic expansions for harmonic functions at conical boundary points
+   2024 The sharp estimate of nodal sets for Dirichlet Laplace eigenfunctions in polytopes
+   2023 Hausdorff measure bound for the nodal sets of Neumann Laplace eigenfunctions
+   2024 Unique continuation at the boundary for divergence form elliptic equations on quasiconvex domains
+   2024 Unique continuation at the boundary for divergence form elliptic equations on quasiconvex domains
+   2026 Boundary Vanishing Orders and Asymptotic Expansions for Planar Harmonic Functions with a Sublinear Robin Condition
+   2026 Upper bounds for nodal sets of Laplace eigenfunctions on Denjoy--Carleman manifolds
+-- CZ: OpenAlex ids ['W4392426193']
+   2026 Quantitative unique continuation for Neumann problem in planar C1,α domains
+   2026 Sharp Bounds for the Nodal Measure of Clamped Plate Eigenfunctions in Smooth Domains
+   2026 Upper bounds for nodal sets of Laplace eigenfunctions on Denjoy--Carleman manifolds

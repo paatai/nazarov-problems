@@ -1,0 +1,121 @@
+insert v1 l.25-24 -> v2 l.25-28
+   + \theoremstyle{remark}
+   + \newtheorem{innerrem}{Remark}
+   + \newenvironment{remL}[1]{\renewcommand\theinnerrem{#1}\innerrem}{\endinnerrem}
+   + \theoremstyle{plain}
+insert v1 l.37-36 -> v2 l.41-42
+   + \newcommand{\esssup}{\operatorname*{ess\,sup}}
+   + \newcommand{\cF}{\mathcal{F}}
+replace v1 l.46-46 -> v2 l.52-52
+   [insert] -
+   [insert] +then prove a conical almost monotonicity inequality: if, near a boundary point, the domain is the image of a Lipschitz graph cone with Lipschitz constant $L$ under a map $\Theta$ with $\Lip(\Theta-\mathrm{id})\le\beta\le1/(68(1+L^2))$, then the doubling indices at that point at the radii $\rho$ and $2\rho$ satisfy $N(\rho)\le(1+34(1+L^2)\beta)N(2\rho)$, with constants independent of the dimension. ...(895 chars)
+   [delete] -We state a conical almost monotonicity problem that would extend these results.
+   [delete] +
+replace v1 l.68-68 -> v2 l.74-74
+   [insert] -
+   [insert] +then prove a conical almost monotonicity inequality for bi-Lipschitz perturbations of cones (Theorem~\ref{thm:F}) and use it to treat stratified domains that are Dini-close, at every point of every stratum, to domains that are star-shaped with respect to nearby interior points (Theorem~\ref{thm:G}). We
+insert v1 l.106-105 -> v2 l.112-136
+   + \emph{One-sided Euler defect.} For a Lipschitz function $F$ on an open subset of $\R^{d-1}$ let
+   + \[
+   + E_F(w')=F(w')-w'\cdot\nabla F(w')
+   + \]
+   + at the points of differentiability of $F$, hence almost everywhere. If $F$ is positively homogeneous of degree
+   + 
+   + \begin{definition}\label{def:eta}
+   + For a domain $D$, $p\in\partial D$ and $t>0$ let
+   + \[
+   + \eta_D(p,t)=\inf\,t^{-1}\esssup_{|w'|<4t}E_F(w')\in[0,\infty],
+   + \]
+   + where the infimum is taken over all orthonormal coordinates with $p=0$ in which $D\cap B(0,17t)=\{y\in B(0,17t
+   + \end{definition}
+   + 
+   + By Lemma~\ref{lem:euler}(b), $\esssup_{|w'|<\delta}E_F(w')\ge-2\delta\Lip F$ for every $\delta>0$, so $\eta_D(
+   + 
+   + \begin{definition}\label{def:DC}
+   + Assume (H) with $x=0$, in coordinates in which $\Omega\cap B=\{y\in B:y_d>f(y')\}$, and let $\Sigma_0=\{(y',f(
+   + \begin{equation}\label{eq:DC}
+   + \eta_\Omega(q,t)\le\bar\eta\bigl(t/s_j(q)\bigr)\quad\text{for }0\le j\le m,\ q\in\Sigma_j\setminus\Sigma_{j+1}
+   + \end{equation}
+   + \end{definition}
+   + 
+   + Note that $\Sigma_0\subset\partial\Omega\cap\overline{B(0,R/2)}$. For $m=0$, \eqref{eq:DC} is a uniform one-si
+   + 
+replace v1 l.134-134 -> v2 l.165-208
+   [insert] -
+   [insert] +\emph{Perturbed cones.} The proof of Theorem~\ref{thm:A} uses the exact conical structure of $T$ at its spine. The following results replace it by an approximate one, measured by the one-sided Euler defect. Recall the function $\kappa(a)=\log\frac{2+a}{1-a}\big/\log\frac{4-a}{2+a}$ of Proposition~\ref{prop:onescale}; it is continuous and increasing on $[0,1)$, $\kappa(0)=1$, and $\kappa(a)\le1+3.9 ...(5506 chars)
+   [delete] -and
+   [delete] +
+   [replace] -\cite[Lemma~4.1]{CZ}.
+   [replace] +\cite[Lemma~4.1]{CZ}; and the almost monotonicity criterion in terms of the one-sided Euler defect (Theorem~\ref{thm:E}) and its iteration (Corollary~\ref{cor:iterE}), known in substance from \cite{LMNN,ZZ}.
+insert v1 l.139-138 -> v2 l.213-214
+   + Theorem~\ref{thm:E} is proved like Proposition~\ref{prop:onescale}, with Lemma~\ref{lem:star} replaced by the 
+   + 
+replace v1 l.141-141 -> v2 l.217-219
+   [insert] -
+   [insert] +Theorem~\ref{thm:E} is known in substance. The case of small slope is \cite[Lemma~4]{LMNN}. Zhu and Zhuge prove the monotonicity of the frequency, a three-ball inequality and the almost monotonicity of the doubling index \cite[Proposition~3.1, (3.6), Lemmas~3.3 and~3.4]{ZZ}, and their proofs use the quasiconvexity of the domain at the base point only through the inequality \cite[(3.16)]{ZZ}, which ...(974 chars)
+   [insert] -
+   [insert] +Proposition~\ref{prop:D}, Theorem~\ref{thm:F} with Corollary~\ref{cor:F1},
+   [replace] -Proposition~\ref{prop:D}
+   [replace] +Theorem~\ref{thm:G} for $m\ge1$ with Corollaries~\ref{cor:twist}--\ref{cor:curvi}
+   [replace] -three
+   [replace] +of them
+replace v1 l.144-144 -> v2 l.222-222
+   [insert] -
+   [insert] +Theorem~\ref{thm:G} needs the one-sided Euler defect to be Dini small at every boundary point, at all scales small compared with the distance to the next stratum. Theorem~\ref{thm:E} loses a factor $1+O(\eta)$ at each scale, so for $C^1$ boundaries, whose Euler defect is small but in general not Dini small, it gives only growth bounds, as Corollary~\ref{cor:growth} does.
+replace v1 l.147-147 -> v2 l.225-225
+   [insert] -
+   [insert] +Section~\ref{sec:perturbed} proves Theorems~\ref{thm:E}, \ref{thm:F} and~\ref{thm:G} and Corollary~\ref{cor:F1}, and gives the examples for Theorem~\ref{thm:G}.
+   [replace] -problem.
+   [replace] +problems.
+replace v1 l.508-508 -> v2 l.586-825
+   [replace] -\section{The remaining problem}\label{sec:open}
+   [replace] +\section{Perturbed cones and stratified domains}\label{sec:perturbed}  In this section we prove Theorems~\ref{thm:E}, \ref{thm:F}, \ref{thm:G} and Corollary~\ref{cor:F1}, and give examples for Theorem~\ref{thm:G}. We use $E_F$ and $\eta_D(p,t)$ from Definition~\ref{def:eta}, and $\kappa$ from Proposition~\ref{prop:onescale}.  \subsection{The one-sided Euler defect}  \begin{lemma}\label{lem:euler}  ...(37585 chars)
+replace v1 l.514-514 -> v2 l.831-831
+   [replace] -statement has two special cases treated above.
+   [replace] +problem is answered by Theorem~\ref{thm:F}; we state it in its original form.
+replace v1 l.516-516 -> v2 l.833-833
+   [replace] -monotonicity]\label{prob:ML1}
+   [replace] +monotonicity; answered by Theorem~\ref{thm:F}]\label{prob:ML1}
+replace v1 l.520-520 -> v2 l.837-837
+   [replace] -A
+   [replace] +Theorem~\ref{thm:F} gives a
+   [replace] -answer, iterated as
+   [replace] +answer with $C=34(1+L^2)$ and $\beta_0=1/(68(1+L^2))$, where $L$ bounds the Lipschitz constants of the cones
+   [replace] -Corollary~\ref{cor:iter}, would bound
+   [replace] +$\mathcal T$; compactness of $\mathcal T$ is not needed, and the constants do not depend on $d$. Its iteration, Corollary~\ref{cor:F1}, bounds
+   [replace] -$2^{-k}$,
+   [replace] +$2^{-j}$,
+   [insert] -
+   [insert] +such
+   [delete] -of $\mathcal T$
+   [delete] +
+   [replace] -$\Theta_k$
+   [replace] +$\Theta_j$
+   [replace] -$\sum_k\Lip(\Theta_k-\mathrm{id})<\infty$; turning such bounds into a bound for $S(h)$ would still require
+   [replace] +$\sum_j\Lip(\Theta_j-\mathrm{id})<\infty$, and Theorem~\ref{thm:G} supplies
+   [replace] -$p$, as in Section~\ref{sec:cones}. The proof of Proposition~\ref{prop:onescale} may extend. If $\Theta(T)=\{y_d>F(y')\}$, then $\{y\in B(a\rho e_d,\sigma):y_d>F(y')\}$ is star-shaped with respect to $a\rho e_d$ as soon as $F(y')-y'\cdot\nabla F(y')<a\rho$
+   [replace] +$p$
+   [replace] -almost every $y'$ with $|y'|<\sigma$; and since $y'\cdot\nabla g(y')=g(y')$ almost everywhere, $|F(y')-y'\cdot\nabla F(y')|\le C_L\beta|y'|$ almost everywhere when $\beta\sqrt{1+L^2}\le1/2$, where $L$ bounds the Lipschitz constants of the cones in $\mathcal T$ and $C_L$ depends only on $L$. We have not written out the details.
+   [replace] +stratified domains.
+insert v1 l.527-526 -> v2 l.844-851
+   + 
+   + \begin{remark}[polynomial growth at log-spiral vertices]\label{rem:spiralgrowth}
+   + In the setting of Proposition~\ref{prop:D}, $E_g(y')=\beta|y'|\,\psi'(\theta-\beta\log|y'|)$, so $E_g(y')\le b
+   + \[
+   + N_h(0,r)\le A\Bigl(\frac R{16r}\Bigr)^{\log_2(1+15.96b_\beta)}\quad(0<r\le R/16),\qquad A=\max_{R/32\le t\le R
+   + \]
+   + This holds for every Lipschitz constant of $g$. Since $\psi'$ has mean zero, $b_\beta>0$ unless $\beta=0$ or $
+   + \end{remark}
+replace v1 l.536-536 -> v2 l.861-861
+   [insert] -
+   [insert] +ball $B(p,R_p)$, $R_p\le3R/4$, in which $\Omega$ is stratified uniformly Dini-conical (Theorem~\ref{thm:G}; this includes the configurations of Corollaries~\ref{cor:twist}--\ref{cor:curvi}); nor a
+replace v1 l.556-556 -> v2 l.881-881
+   [replace] -arXiv:1107.4518v1.
+   [replace] +arXiv:1107.4518v1; numbers cited refer to this version.
+insert v1 l.560-559 -> v2 l.885-887
+   + 
+   + \bibitem[Ho]{Ho}
+   + A.~J.~Hoffman, \emph{On approximate solutions of systems of linear inequalities}, J. Research Nat. Bur. Standa
+replace v1 l.583-583 -> v2 l.911-911
+   [replace] -arXiv:2303.02046v1.
+   [replace] +arXiv:2303.02046v1; numbers cited refer to this version.
