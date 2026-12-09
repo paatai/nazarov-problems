@@ -1,0 +1,4 @@
+/workspace/paper/reflectionless-products/code_audit2_v3/rerun/check_halfline_symbol.py:39: RuntimeWarning: divide by zero encountered in log
+  tot += np.sum(np.sign(br) * np.exp(m * L * kap + np.log(np.abs(br))))
+/workspace/paper/reflectionless-products/code_audit2_v3/rerun/check_halfline_symbol.py:35: RuntimeWarning: overflow encountered in exp
+  q = np.exp(m * L)

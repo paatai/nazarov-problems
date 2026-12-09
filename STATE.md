@@ -1249,6 +1249,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper audit 1 v3 (13:15 PT, bc-e9732500…): PASS WITH FIXES (wording only): F1 abstract ('conjectured' → asked in v2; drop 'mild' for (H1)); F2 define ω₀
   for d = 2 (n ≥ 1, ω₀ = 2); F3 §11.3(n) quantity from the two Fourier modes; F4 §1.6 credit Poisson summation (not Fejér) to the blind. Remark 9.6, citations,
   reruns, build all fine. Awaiting audit 2.
+  Paper audit 2 v3 (13:20 PT, bc-0fffd476…): PASS WITH FIXES; Theorems N, P, Q, S correct; Remark 9.6 confirmed; seven new scripts reproduce. Fixes:
+  R1 define ω_(n−1) for n ≥ 1 (ω₀ = 2); R2 abstract — delete 'that are not self-similar' (Theorem S needs (H1) for κ ≥ β); R3 §1.7 — delete 'and not
+  self-similar', replace 'settles the self-similar case' by the lower bound cR^(1+β/2) (under (H1) if κ ≥ β); R4 §11.3(m) grid on the closed strip.
+  Revision 1 sent to the v3 writer (bc-d1802589…), merging both audits.
   N116 constructor E done (10:45 PT): exact counterexample NOT proved; reductions (fold constraint = hyperplane; one drift equation), conditional route
   via Ekeland–Séré + uniform tame right inverse, high-band non-invariance at a fixed body (modulo an uncertified monotonicity); recorded unaudited in
   AUDIT.md; no audit commissioned; N116 status unchanged.

@@ -1,0 +1,78 @@
+beta=0.3
+  (a) lam=1.25 kappa=0.35: D_direct=1.143189453938  D_poisson=1.1431892991393  diff=1.55e-7
+  (a) lam=1.25 kappa=0.66: D_direct=1.4743413507632  D_poisson=1.4743384004264  diff=2.95e-6
+  (a) lam=1.25 kappa=1.15: D_direct=0.021366288320444  D_poisson=0.02135191787637  diff=1.44e-5
+  (a) lam=1.25 kappa=1.225: D_direct=-2.2076553278467  D_poisson=-2.207673219175  diff=1.79e-5
+  (b) lam=1.25: min D on 40-pt grid of (b,1+b/2] = 0.021366288 (>0);  kappa* = 1.1514360036
+  (a) lam=2.0 kappa=0.35: D_direct=1.1581170533359  D_poisson=1.1581159758005  diff=1.08e-6
+  (a) lam=2.0 kappa=0.66: D_direct=1.6361501971068  D_poisson=1.6361281914342  diff=2.2e-5
+  (a) lam=2.0 kappa=1.15: D_direct=0.18076267229699  D_poisson=0.18064068233525  diff=0.000122
+  (a) lam=2.0 kappa=1.225: D_direct=-2.600362756276  D_poisson=-2.6005103656118  diff=0.000148
+  (b) lam=2.0: min D on 40-pt grid of (b,1+b/2] = 0.18076267 (>0);  kappa* = 1.15945329369
+  (a) lam=5.0 kappa=0.35: D_direct=1.1904254525577  D_poisson=1.1904208753735  diff=4.58e-6
+  (a) lam=5.0 kappa=0.66: D_direct=2.0751510125406  D_poisson=2.0750407410815  diff=0.00011
+  (a) lam=5.0 kappa=1.15: D_direct=1.1661075939934  D_poisson=1.1653673099402  diff=0.00074
+  (a) lam=5.0 kappa=1.225: D_direct=-3.1701866241669  D_poisson=-3.1712014681195  diff=0.00101
+  (b) lam=5.0: min D on 40-pt grid of (b,1+b/2] = 1.0847206 (>0);  kappa* = 1.18376013298
+  (a) lam=30.0 kappa=0.35: D_direct=1.2646257697133  D_poisson=1.2646082705463  diff=1.75e-5
+  (a) lam=30.0 kappa=0.66: D_direct=3.5955100000925  D_poisson=3.5949415283519  diff=0.000568
+  (a) lam=30.0 kappa=1.15: D_direct=10.625415967704  D_poisson=10.617511257834  diff=0.0079
+  (a) lam=30.0 kappa=1.225: D_direct=0.51461734613576  D_poisson=0.50367821194355  diff=0.0109
+  (b) lam=30.0: min D on 40-pt grid of (b,1+b/2] = 1.1121713 (>0);  kappa* = 1.22643381552
+  (c) w=0.01: arg M(b+iw) + pi/2 = 0.032318124185358, S0 = 0.032318124185358, Re M = 3.236732
+  (c) w=0.5: arg M(b+iw) + pi/2 = 0.21611444073353, S0 = 0.21611444073353, Re M = 0.82209282
+  (c) w=2.0: arg M(b+iw) + pi/2 = 0.053000677602955, S0 = 0.053000677602955, Re M = 0.075571425
+  (c) w=10.0: arg M(b+iw) + pi/2 = 0.010503685516151, S0 = 0.010503685516151, Re M = 0.0048480631
+  (c) w=100.0: arg M(b+iw) + pi/2 = 0.0010500036751044, S0 = 0.0010499420031175, Re M = 9.6693021e-5
+beta=0.5
+  (a) lam=1.25 kappa=0.55: D_direct=1.0827103530397  D_poisson=1.0827069514864  diff=3.4e-6
+  (a) lam=1.25 kappa=0.76: D_direct=1.2392664160967  D_poisson=1.2392358068346  diff=3.06e-5
+  (a) lam=1.25 kappa=1.25: D_direct=0.035769454353231  D_poisson=0.035586162737205  diff=0.000183
+  (a) lam=1.25 kappa=1.375: D_direct=-2.2105092258968  D_poisson=-2.2107529806369  diff=0.000244
+  (b) lam=1.25: min D on 40-pt grid of (b,1+b/2] = 0.035769454 (>0);  kappa* = 1.25396224746
+  (a) lam=2.0 kappa=0.55: D_direct=1.0985500989505  D_poisson=1.0985312881423  diff=1.88e-5
+  (a) lam=2.0 kappa=0.76: D_direct=1.3474252071016  D_poisson=1.3472473303518  diff=0.000178
+  (a) lam=2.0 kappa=1.25: D_direct=0.23533158128685  D_poisson=0.23412282228728  diff=0.00121
+  (a) lam=2.0 kappa=1.375: D_direct=-2.4883130704277  D_poisson=-2.4899848003877  diff=0.00167
+  (b) lam=2.0: min D on 40-pt grid of (b,1+b/2] = 0.23533158 (>0);  kappa* = 1.27094647737
+  (a) lam=5.0 kappa=0.55: D_direct=1.1337727301687  D_poisson=1.1337027953012  diff=6.99e-5
+  (a) lam=5.0 kappa=0.76: D_direct=1.6268658950815  D_poisson=1.6261534818556  diff=0.000712
+  (a) lam=5.0 kappa=1.25: D_direct=1.2177116794251  D_poisson=1.2115431351105  diff=0.00617
+  (a) lam=5.0 kappa=1.375: D_direct=-2.6875544275248  D_poisson=-2.6968635389369  diff=0.00931
+  (b) lam=5.0: min D on 40-pt grid of (b,1+b/2] = 1.0512523 (>0);  kappa* = 1.31514935611
+  (a) lam=30.0 kappa=0.55: D_direct=1.2157093673479  D_poisson=1.2154914088236  diff=0.000218
+  (a) lam=30.0 kappa=0.76: D_direct=2.4751920461544  D_poisson=2.4723244653387  diff=0.00287
+  (a) lam=30.0 kappa=1.25: D_direct=8.5176228929626  D_poisson=8.4712062509741  diff=0.0464
+  (a) lam=30.0 kappa=1.375: D_direct=2.065472097195  D_poisson=1.9838635154393  diff=0.0816
+  (b) lam=30.0: min D on 40-pt grid of (b,1+b/2] = 1.078412 (>0);  kappa* = 1.38567410668
+  (c) w=0.01: arg M(b+iw) + pi/2 = 0.017534735943356, S0 = 0.017534735943356, Re M = 1.7545367
+  (c) w=0.5: arg M(b+iw) + pi/2 = 0.23554021165604, S0 = 0.23554021165604, Re M = 0.82881546
+  (c) w=2.0: arg M(b+iw) + pi/2 = 0.063211377768269, S0 = 0.063211377768269, Re M = 0.11196465
+  (c) w=10.0: arg M(b+iw) + pi/2 = 0.012505224078637, S0 = 0.012505224078637, Re M = 0.0099122008
+  (c) w=100.0: arg M(b+iw) + pi/2 = 0.0012500052084896, S0 = 0.0012499317896459, Re M = 0.00031332976
+beta=0.8
+  (a) lam=1.25 kappa=0.85: D_direct=1.0319185711057  D_poisson=1.0316131604497  diff=0.000305
+  (a) lam=1.25 kappa=0.91: D_direct=1.0503693104478  D_poisson=1.0496040617727  diff=0.000765
+  (a) lam=1.25 kappa=1.4: D_direct=0.074215277863145  D_poisson=0.065564665079655  diff=0.00865
+  (a) lam=1.25 kappa=1.6: D_direct=-2.2625252765565  D_poisson=-2.276681524335  diff=0.0142
+  (b) lam=1.25: min D on 40-pt grid of (b,1+b/2] = 0.074215278 (>0);  kappa* = 1.41243788265
+  (a) lam=2.0 kappa=0.85: D_direct=1.051828731545  D_poisson=1.0506290549725  diff=0.0012
+  (a) lam=2.0 kappa=0.91: D_direct=1.0976289229231  D_poisson=1.0945681807508  diff=0.00306
+  (a) lam=2.0 kappa=1.4: D_direct=0.33486754136787  D_poisson=0.29586910958085  diff=0.039
+  (a) lam=2.0 kappa=1.6: D_direct=-2.3330717171136  D_poisson=-2.4003475886519  diff=0.0673
+  (b) lam=2.0: min D on 40-pt grid of (b,1+b/2] = 0.33486754 (>0);  kappa* = 1.44822820489
+  (a) lam=5.0 kappa=0.85: D_direct=1.0948873474661  D_poisson=1.0915201326163  diff=0.00337
+  (a) lam=5.0 kappa=0.91: D_direct=1.2038922262452  D_poisson=1.195031843537  diff=0.00886
+  (a) lam=5.0 kappa=1.4: D_direct=1.2451608648991  D_poisson=1.099406719781  diff=0.146
+  (a) lam=5.0 kappa=1.6: D_direct=-2.0332084833691  D_poisson=-2.3148860179399  diff=0.282
+  (b) lam=5.0: min D on 40-pt grid of (b,1+b/2] = 1.028836 (>0);  kappa* = 1.52478295925
+  (a) lam=30.0 kappa=0.85: D_direct=1.1902738178333  D_poisson=1.1816123736163  diff=0.00866
+  (a) lam=30.0 kappa=0.91: D_direct=1.4567783583926  D_poisson=1.4326916118226  diff=0.0241
+  (a) lam=30.0 kappa=1.4: D_direct=5.8641105702795  D_poisson=5.167501275339  diff=0.697
+  (a) lam=30.0 kappa=1.6: D_direct=3.4224100882499  D_poisson=1.6518741749326  diff=1.77
+  (b) lam=30.0: min D on 40-pt grid of (b,1+b/2] = 1.0543559 (>0);  kappa* = 1.63371227223
+  (c) w=0.01: arg M(b+iw) + pi/2 = 0.0063263508951823, S0 = 0.0063263508951823, Re M = 0.63285122
+  (c) w=0.5: arg M(b+iw) + pi/2 = 0.12812906842658, S0 = 0.12812906842658, Re M = 0.42829054
+  (c) w=2.0: arg M(b+iw) + pi/2 = 0.040285776329142, S0 = 0.040285776329142, Re M = 0.099272451
+  (c) w=10.0: arg M(b+iw) + pi/2 = 0.0080021390073285, S0 = 0.0080021390073285, Re M = 0.014324238
+  (c) w=100.0: arg M(b+iw) + pi/2 = 0.00080000213338966, S0 = 0.00079995534641831, Re M = 0.00090364036

@@ -1,0 +1,56 @@
+## (1) d=3 closed form of phi vs quadrature; bounds of Lemma 9.1
+s=2.3: max rel err closed vs quad = 1.23e-31; phi(1)=7.29076046072416 = g(1)/2 = 7.29076046072416; phi(u)<=-c0 u on (0,1): True; phi>0 on (1,41): True; bound s*om*u(1-u)^(-s-1): True; bound om|u-1|^-s: True; phi'(0)=-1.25663706144 vs -beta*om/d=-1.25663706144
+s=2.5: max rel err closed vs quad = 1.78e-31; phi(1)=8.88576587631673 = g(1)/2 = 8.88576587631673; phi(u)<=-c0 u on (0,1): True; phi>0 on (1,41): True; bound s*om*u(1-u)^(-s-1): True; bound om|u-1|^-s: True; phi'(0)=-2.09439510239 vs -beta*om/d=-2.09439510239
+s=2.9: max rel err closed vs quad = 1.87e-31; phi(1)=33.6707563621651 = g(1)/2 = 33.6707563621651; phi(u)<=-c0 u on (0,1): True; phi>0 on (1,41): True; bound s*om*u(1-u)^(-s-1): True; bound om|u-1|^-s: True; phi'(0)=-3.76991118431 vs -beta*om/d=-3.76991118431
+## (2) Lemma 9.2: rho^s phi(rho) + phi(1/rho) = (1+1/rho) int (1-y1)|e1/rho - y|^{-s-1} > 0
+d=3 s=2.5: max rel err identity = 3.85e-27; min of lhs on sample = 12.2830666 (>0: True)
+d=3 s=2.9: max rel err identity = 9.36e-26; min of lhs on sample = 12.0813114 (>0: True)
+d=2 s=1.5: max rel err identity = 6.33e-18; min of lhs on sample = 5.902386457 (>0: True)
+d=4 s=3.5: max rel err identity = 3.18e-27; min of lhs on sample = 19.45479946 (>0: True)
+## (3) Lemma 9.7: Mellin closed form vs quadrature (d=3, phi closed form)
+s=2.3: max (rel) deviation quad vs closed form over 8 points: 6.91e-18; M(1) = 0.0; sign M on (1-d,1+beta): +3.6469 at 0.5, -4.4512 at 1+beta/2
+s=2.5: max (rel) deviation quad vs closed form over 8 points: 6.74e-18; M(1) = 0.0; sign M on (1-d,1+beta): +3.2899 at 0.5, -4.7069 at 1+beta/2
+s=2.9: max (rel) deviation quad vs closed form over 8 points: 6.19e-18; M(1) = 0.0; sign M on (1-d,1+beta): +3.1999 at 0.5, -5.5768 at 1+beta/2
+## (4) Lemma 9.8 (phase): arg M(1+i xi) in (-pi/2, 0) on xi in 10^[-3,4] (141 pts)
+d=2 beta=0.01: all in (-pi/2,0): True; arg range [-1.5706, -0.141535]
+d=2 beta=0.3: all in (-pi/2,0): True; arg range [-1.57065, -0.779552]
+d=2 beta=0.7: all in (-pi/2,0): True; arg range [-1.57071, -1.16022]
+d=2 beta=0.99: all in (-pi/2,0): True; arg range [-1.57075, -1.33488]
+d=3 beta=0.01: all in (-pi/2,0): True; arg range [-1.5705, -0.115888]
+d=3 beta=0.3: all in (-pi/2,0): True; arg range [-1.57057, -0.669789]
+d=3 beta=0.7: all in (-pi/2,0): True; arg range [-1.57065, -1.03939]
+d=3 beta=0.99: all in (-pi/2,0): True; arg range [-1.57069, -1.22541]
+d=4 beta=0.01: all in (-pi/2,0): True; arg range [-1.5704, -0.100532]
+d=4 beta=0.3: all in (-pi/2,0): True; arg range [-1.57048, -0.604763]
+d=4 beta=0.7: all in (-pi/2,0): True; arg range [-1.57058, -0.967469]
+d=4 beta=0.99: all in (-pi/2,0): True; arg range [-1.57064, -1.16022]
+d=5 beta=0.01: all in (-pi/2,0): True; arg range [-1.5703, -0.0901081]
+d=5 beta=0.3: all in (-pi/2,0): True; arg range [-1.5704, -0.561281]
+d=5 beta=0.7: all in (-pi/2,0): True; arg range [-1.57052, -0.919155]
+d=5 beta=0.99: all in (-pi/2,0): True; arg range [-1.57059, -1.11618]
+d=10 beta=0.01: all in (-pi/2,0): True; arg range [-1.5698, -0.0643561]
+d=10 beta=0.3: all in (-pi/2,0): True; arg range [-1.56997, -0.456203]
+d=10 beta=0.7: all in (-pi/2,0): True; arg range [-1.57019, -0.802661]
+d=10 beta=0.99: all in (-pi/2,0): True; arg range [-1.57034, -1.0106]
+## (5) kappa*(lambda), d=3, s=2.5, direct summation with the elementary closed form (item (l))
+lambda=1.1: kappa*=1.01781661062974 (paper 1.01781661062974); Sigma(kappa_H)=109.72166 >0; Sigma(1)=2.015062709 >0; |Sigma(kappa*)|=4.81e-24
+lambda=1.5: kappa*=1.12876074709903 (paper 1.12876074709903); Sigma(kappa_H)=27.754607 >0; Sigma(1)=4.115150893 >0; |Sigma(kappa*)|=7.11e-30
+lambda=2: kappa*=1.22376347013058 (paper 1.22376347013058); Sigma(kappa_H)=17.830915 >0; Sigma(1)=5.278166383 >0; |Sigma(kappa*)|=1.13e-30
+lambda=4: kappa*=1.34766861477333 (paper 1.34766861477333); Sigma(kappa_H)=11.524802 >0; Sigma(1)=6.932106307 >0; |Sigma(kappa*)|=2.35e-24
+lambda=10: kappa*=1.40799141297081 (paper 1.40799141297081); Sigma(kappa_H)=9.6246593 >0; Sigma(1)=7.923910484 >0; |Sigma(kappa*)|=2.28e-29
+lambda=100: kappa*=1.4540423952676 (paper 1.4540423952676); Sigma(kappa_H)=8.9255652 >0; Sigma(1)=8.653049548 >0; |Sigma(kappa*)|=1.79e-25
+## (6) Lemma 9.9 at kappa=1: Sigma_lambda(1) vs (2/Lambda) sum_{n>=1} Re M(1+i xi_n), Euler-Maclaurin tail
+lambda=1.5: direct=4.11515089302833; Fourier=4.11515089302833; diff=4.14e-17; first 200 terms positive: True
+lambda=2: direct=5.27816638341163; Fourier=5.27816638341163; diff=5.41e-17; first 200 terms positive: True
+lambda=10: direct=7.92391048400204; Fourier=7.92391048400204; diff=9.86e-17; first 200 terms positive: True
+## (7) Theorem P: limits of kappa*, Riemann sums
+lambda=1.02: kappa*=1.00172484852; kappa*-1=0.001725; 1+beta-kappa*=0.4983
+lambda=1.005: kappa*=1.00021845085; kappa*-1=0.0002185; 1+beta-kappa*=0.4998
+lambda=1000: kappa*=1.46936204836; kappa*-1=0.4694; 1+beta-kappa*=0.03064
+lambda=1000000: kappa*=1.48468102648; kappa*-1=0.4847; 1+beta-kappa*=0.01532
+Riemann: lambda=2: Lambda*Sigma(1.1)=2.48941683 vs M(1.1)=-1.258781331
+Riemann: lambda=1.1: Lambda*Sigma(1.1)=-1.061612616 vs M(1.1)=-1.258781331
+Riemann: lambda=1.01: Lambda*Sigma(1.1)=-1.252126174 vs M(1.1)=-1.258781331
+Riemann: lambda=1.001: Lambda*Sigma(1.1)=-1.258569456 vs M(1.1)=-1.258781331
+## (8) d=2, s=1.5, lambda=2: kappa* by direct quadrature of phi
+d=2 s=1.5 lambda=2: kappa*=1.1288323985177 (constructor 1.12883239851778, item (l) scripts)

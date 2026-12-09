@@ -1,0 +1,14 @@
+START check_spheres_exponents 20:45:00
+END check_spheres_exponents rc=0 20:45:24
+START check_spheres_direct 20:45:24
+END check_spheres_direct rc=0 20:45:29
+START check_halfline_symbol 20:45:29
+END check_halfline_symbol rc=0 20:45:49
+START check_halfline_poisson 20:45:49
+END check_halfline_poisson rc=0 20:45:57
+START halfline_poisson_tools 20:45:57
+END halfline_poisson_tools rc=0 20:46:24
+START check_selfsimilar_energy 20:46:24
+END check_selfsimilar_energy rc=0 20:46:40
+START check_spheres_poisson 20:46:40
+END check_spheres_poisson rc=0 20:49:20
