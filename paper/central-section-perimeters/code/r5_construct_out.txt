@@ -1,0 +1,11 @@
+Convergence study, z0=0.5, eta=0.01:
+z0=0.500 eta=0.01 n1=25 n2=500: min g=0.960421 max g=1.000000000000 | X(z0+)=-4.00000 X(y1-)=-3.91398 X(y1+)=0.147627 (jump +4.0616) | max_s|per-2pi| (1D, 302 s)=1.260e-06 | max|per-2pi| (3D, 40 random planes)=1.259e-06
+z0=0.500 eta=0.01 n1=50 n2=1000: min g=0.960421 max g=1.000000000000 | X(z0+)=-4.00000 X(y1-)=-3.91398 X(y1+)=0.147625 (jump +4.0616) | max_s|per-2pi| (1D, 302 s)=3.148e-07 | max|per-2pi| (3D, 40 random planes)=3.148e-07
+z0=0.500 eta=0.01 n1=100 n2=2000: min g=0.960421 max g=1.000000000000 | X(z0+)=-4.00000 X(y1-)=-3.91398 X(y1+)=0.147625 (jump +4.0616) | max_s|per-2pi| (1D, 302 s)=7.867e-08 | max|per-2pi| (3D, 40 random planes)=7.865e-08
+Other parameters:
+z0=0.500 eta=0.001 n1=50 n2=2000: min g=0.996004 max g=1.000000000000 | X(z0+)=-4.00000 X(y1-)=-3.99193 X(y1+)=0.015865 (jump +4.0078) | max_s|per-2pi| (1D, 302 s)=6.871e-09 | max|per-2pi| (3D, 40 random planes)=6.869e-09
+z0=0.500 eta=0.0004 n1=40 n2=2000: min g=0.998401 max g=1.000000000000 | X(z0+)=-4.00000 X(y1-)=-3.99679 X(y1+)=0.006378 (jump +4.0032) | max_s|per-2pi| (1D, 302 s)=2.755e-09 | max|per-2pi| (3D, 40 random planes)=2.754e-09
+z0=0.300 eta=0.02 n1=100 n2=2000: min g=0.871699 max g=1.000000000000 | X(z0+)=-6.66667 X(y1-)=-6.14478 X(y1+)=0.696658 (jump +6.8414) | max_s|per-2pi| (1D, 302 s)=2.141e-06 | max|per-2pi| (3D, 40 random planes)=2.131e-06
+z0=0.500 eta=0.01 n1=100 n2=2000: min g=0.960421 max g=1.000000000000 | X(z0+)=-4.00000 X(y1-)=-3.91398 X(y1+)=0.147625 (jump +4.0616) | max_s|per-2pi| (1D, 302 s)=7.867e-08 | max|per-2pi| (3D, 40 random planes)=7.865e-08
+control (phase-2 slope x1.5): max_s|per-2pi| = 2.375e-02
+meridian gauge u=1/m at latitude asin(y1): u'(-)=3.64991 > u'(+)=-0.13766  => downward jump => NOT convex

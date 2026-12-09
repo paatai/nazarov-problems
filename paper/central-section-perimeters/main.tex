@@ -1,0 +1,731 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\newtheorem{question}[equation]{Question}
+\newtheorem*{lemmaX}{Lemma X}
+\newtheorem*{ML}{Missing lemma (ML)}
+\theoremstyle{definition}
+\newtheorem{definition}[equation]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+\theoremstyle{plain}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{thmL}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+\newtheorem{innercor}{Corollary}
+\newenvironment{corL}[1]{\renewcommand\theinnercor{#1}\innercor}{\endinnercor}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\Sp}{S^2}
+\newcommand{\SSp}{SS^2}
+\newcommand{\sigb}{\bar\sigma}
+\newcommand{\mub}{\bar\mu}
+\newcommand{\pa}{\partial}
+\newcommand{\per}{\mathrm{per}}
+\newcommand{\auditonly}{\textup{(\textdagger)}}
+\newcommand{\newinpaper}{\textup{(\textdaggerdbl)}}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+
+\begin{document}
+
+\title[Perimeters of central sections near the ball]{Perimeters of central sections near the ball:\\ local uniqueness, bodies of revolution, and non-convex examples}
+
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52A20; Secondary 44A12, 52A38, 22E30}
+\keywords{Geometric tomography, central sections, perimeter, Gardner's problem, Funk transform, X-ray transform, unit tangent bundle, Peter--Weyl theorem, bodies of revolution, Abel equation}
+
+\begin{abstract}
+Gardner asked whether an origin-symmetric convex body in $\R^3$ is determined by the perimeters of its central sections, and in particular whether a body all of whose central sections have the same perimeter must be a ball. Both questions are open, even near the ball. We prove three results. (A) Local uniqueness with stability: if $\rho_1,\rho_2$ are even positive $C^2$ functions on $S^2$ whose gradients and Hessians are bounded by $0.1\min_i\min\rho_i$, then $\|\rho_1-\rho_2\|_{L^2}\le0.2772\,\|\per_{\rho_1}-\per_{\rho_2}\|_{H^{1/2}}$, where $\per_\rho$ is the perimeter function of the star body with radial function $\rho$. Consequently a body whose radial function is within $0.09$ of a constant in $C^2$ and whose central sections have equal perimeters $c$ is the ball of radius $c/2\pi$, and $C^2$-continuous families of such bodies through a ball consist of balls. The proof writes $\per_{\rho_1}-\per_{\rho_2}$ as a weighted X-ray transform of $\rho_1-\rho_2$ on the unit tangent bundle of $S^2$, with no derivatives of $\rho_1-\rho_2$, and uses an explicit Peter--Weyl computation on $SO(3)$, with sharp constant, showing that this transform gains half a derivative at the cost of one derivative of the weight along the fibres. (B) An origin-symmetric convex body of revolution, without smoothness assumptions, all of whose central sections have the same perimeter is a ball; the same holds for star bodies of revolution with $C^1$ radial functions, a case due to Howard, Nazarov, Ryabogin and Zvavitch, and both statements hold zone by zone. (C) Convexity cannot be dropped: there are non-convex origin-symmetric star bodies of revolution with Lipschitz radial functions, arbitrarily close to the ball in the Hausdorff metric, all of whose central sections have perimeter $2\pi$. We isolate the a priori curvature estimate that would settle the Hausdorff-local question for convex bodies.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The questions}
+For a star body $K\subset\R^3$ (\S\ref{sec:star}) and $u\in\Sp$ let $\per_K(u)$ be the perimeter of the central section $K\cap u^\perp$, that is, the length of its boundary curve in the plane $u^\perp$. Gardner's book asks whether origin-symmetric convex bodies are determined by these perimeters \cite[Problem~7.6, p.~289]{Gar06} (Problem~7.5, p.~258 of the first edition, according to \cite[\S1]{Yas10}). Ryabogin and Yaskin state it as follows \cite[Question~1.1]{RY13}:
+\begin{quote}
+Let $K$ and $L$ be origin-symmetric convex bodies in $\R^3$ such that the sections $K\cap H$ and $L\cap H$ have equal perimeters for every $2$-dimensional subspace $H$ of $\R^3$. Is it true that $K=L$?
+\end{quote}
+and they add that ``the problem has attracted a lot of attention, but at the moment it is still open'' \cite[\S1]{RY13}. Ryabogin, Yaskin and Zvavitch pose the general version for the intrinsic volumes $V_i$ of $k$-dimensional central sections of origin-symmetric convex bodies in $\R^n$, $1\le i\le k\le n-1$ \cite[Question~1]{RYZ12}; Gardner's problem is the case $n=3$, $k=2$, $i=1$. The survey of Alfonseca, Nazarov, Ryabogin and Yaskin lists two forms \cite[\S7, Problems~3 and~4, p.~22 of the authors' preprint]{ANRY23}:
+\begin{quote}
+Problem 3. (Gardner [Ga, Problem 7.6]). Does there exist an origin-symmetric convex body $K\subset\R^3$ such that all perimeters of central sections of $K$ have the same length but $K$ is not a ball?
+
+Problem 4. (Gardner [Ga, Problem 7.6]). Let $K_1$ and $K_2$ be two origin-symmetric convex bodies in $\R^3$ whose central sections have equal perimeters. Does it follow that $K_1 = K_2$?
+\end{quote}
+After their Problem~5 they write: ``We do not know the answer to any of these questions even in a small neighborhood of the unit ball.'' Closeness to the ball is measured in the Hausdorff metric there \cite[\S2]{ANRY23}. We call Problem~3 the \emph{existence question} (E) and Problem~4 the \emph{uniqueness question} (U). A body with constant perimeters $c$ has the same perimeters as the ball $\frac c{2\pi}B$, where $B$ is the closed unit ball, so (E) is the case of (U) in which one body is a ball.
+
+\subsection{What is known}\label{sec:known}
+\begin{itemize}
+\item \emph{Areas.} Origin-symmetric star bodies are determined by the areas of their central sections (Funk's section theorem, \cite[Corollary~7.2.7]{Gar06}); this is the case $i=k=n-1$ of \cite[Question~1]{RYZ12}. The area of $K\cap u^\perp$ is $\frac12\int_{\Sp\cap u^\perp}\rho_K^2$, a linear function of $\rho_K^2$, while $\per_K$ involves the derivative of $\rho_K$ along great circles.
+\item \emph{Bodies of revolution.} Howard, Nazarov, Ryabogin and Zvavitch \cite{HNRZ} solved (U) in the class of star bodies of revolution with $C^1$ radial functions, as reported in \cite[\S3]{RYZ12} and in Gardner's update \cite{Gar26}; Yaskin \cite[\S1]{Yas10} describes the special case in which one body is a ball. Comparing with a ball, a $C^1$ star body of revolution with constant section perimeters is a ball. The preprint \cite{HNRZ} is unpublished and we have not seen it.
+\item \emph{Analytic families.} Rusu \cite[Theorem~7]{Rus08}: if $\rho_t=1+\sum_{m\ge1}\rho_mt^m$ converges absolutely in $C^1(S^{n-1})$, the bodies $K_t$ are origin-symmetric and $V_{k-1}(\pa K_t\cap P)=V_{k-1}(\pa B\cap P)$ for all $k$-dimensional subspaces $P$, then $\rho_t\equiv1$.
+\item \emph{Polytopes.} Yaskin \cite{Yas10}: two origin-symmetric convex polytopes in $\R^n$ whose $k$-dimensional central sections have equal boundary areas ($2\le k\le n-1$) coincide. He notes \cite[\S1]{Yas10} that ``it is not known whether the uniqueness holds if one of the bodies is the Euclidean ball.''
+\item \emph{Without symmetry.} Ryabogin and Yaskin \cite[Theorem~2.4]{RY13} constructed non-congruent convex bodies $K,L\subset\R^n$ containing the origin in their interiors ($C^\infty_+$ bodies of revolution, or polytopes) with $V_i(K\cap H)=V_i(L\cap H)$ for all $k$-dimensional subspaces $H$, $1\le i\le k\le n-1$. So origin symmetry cannot be dropped from (U).
+\item \emph{Status.} Gardner's update \cite{Gar26}, report on Problem~7.6: ``The problem as stated, in all its versions, is still open.''
+\end{itemize}
+The linearization at the ball is the Funk transform, which is injective on even functions; but the perimeter contains the derivative of $\rho_K$ along great circles, and convex bodies close to the ball in the Hausdorff metric may have section curvatures far from $1$. So the local question is not a small perturbation of a linear one.
+
+\subsection{Results}\label{sec:results}
+We use the notation of \S\ref{sec:prelim}: $\sigb$ is the normalized surface measure on $\Sp$, $\nabla$ and $\nabla^2$ are the gradient and the covariant Hessian on $\Sp$, $\|\nabla^2h\|_\infty=\sup_\theta\|\nabla^2h(\theta)\|_{\rm op}$, and $\per_\rho$ is the perimeter function of the star body with radial function $\rho$. The Sobolev norm $\|\cdot\|_{H^{1/2}}$ is defined in \eqref{eq:Hs}.
+
+\begin{thmL}{A}[local uniqueness with stability]\label{thmA}
+Let $\rho_1$ and $\rho_2$ be even positive functions in $C^2(\Sp)$, let $m$ be the smaller of $\min\rho_1$ and $\min\rho_2$, and assume
+\[
+\|\nabla\rho_i\|_\infty\le0.1\,m,\qquad\|\nabla^2\rho_i\|_\infty\le0.1\,m\qquad(i=1,2).
+\]
+Then
+\[
+\|\rho_1-\rho_2\|_{L^2(\sigb)}\le0.2772\,\|\per_{\rho_1}-\per_{\rho_2}\|_{H^{1/2}(\Sp)} .
+\]
+In particular, if the central sections of the two star bodies have equal perimeters, then the bodies coincide.
+\end{thmL}
+
+A norm on $C^2(\Sp)$ is \emph{admissible} if $\|h\|_{C^2}\ge\max(\|h\|_\infty,\|\nabla h\|_\infty,\|\nabla^2h\|_\infty)$ for all $h$.
+
+\begin{corL}{A.1}[existence question in a $C^2$ neighbourhood]\label{corA1}
+Let $K$ be an origin-symmetric star body with $\rho=\rho_K\in C^2(\Sp)$, $\|\nabla\rho\|_\infty\le0.1\min\rho$ and $\|\nabla^2\rho\|_\infty\le0.1\min\rho$. If $\per_K\equiv c$ is constant, then $K$ is the ball $\frac{c}{2\pi}B$. The hypotheses hold whenever $\|\rho/r-1\|_{C^2}\le0.09$ for some $r>0$ and some admissible norm; then moreover $|c/(2\pi r)-1|\le0.09$.
+\end{corL}
+
+\begin{corL}{A.2}[families]\label{corA2}
+Let $I$ be an interval and $t\mapsto\rho_t$ a continuous map from $I$ to $C^2(\Sp)$, with an admissible norm, such that every $\rho_t$ is even and positive, $\per_{\rho_t}$ is constant on $\Sp$ for every $t$, and $\rho_{t_0}$ is constant for some $t_0\in I$. Then every $\rho_t$ is constant, i.e. every body of the family is a ball.
+\end{corL}
+
+Corollary~\ref{corA2} complements Rusu's theorem on analytic families \cite[Theorem~7]{Rus08}: it needs $C^2$ regularity but no analyticity. For bodies of revolution about the $x_3$-axis we write $\rho_K(\theta)=R(\theta_3)$, with $R$ an even positive continuous function on $[-1,1]$. The plane $u^\perp$ makes the angle $\arcsin s(u)$ with the plane $x_3=0$, where $s(u)=\sqrt{1-u_3^2}$.
+
+\begin{thmL}{B}[bodies of revolution, zone by zone]\label{thmB}
+Let $K\subset\R^3$ be an origin-symmetric star body of revolution about the $x_3$-axis with $\rho_K(\theta)=R(\theta_3)$. Let $0<s_1\le1$, assume that $R$ is locally Lipschitz on $(-s_1,s_1)$, and that
+\begin{enumerate}
+\item[(i)] $R\in C^1(-s_1,s_1)$, or
+\item[(ii)] $zR'(z)\ge-(2-c_0)R(z)$ for almost every $z\in(0,s_1)$, for some $c_0>0$.
+\end{enumerate}
+If all central sections of $K$ by planes making an angle less than $\arcsin s_1$ with the plane $x_3=0$ have the same perimeter, then $R\equiv R(0)$ on $(-s_1,s_1)$. In particular, if $s_1=1$ then $K=R(0)B$.
+\end{thmL}
+
+\begin{corL}{B.1}\label{corB1}
+\begin{enumerate}
+\item[(a)] Every origin-symmetric convex body of revolution all of whose central sections have the same perimeter is a ball. More generally, if $K$ is such a body and all central sections by planes making an angle less than $\arcsin s_1$ with the plane orthogonal to the axis have the same perimeter, then $K$ coincides with a ball inside the double cone $\{x:|\langle x,e\rangle|<s_1|x|\}$, $e$ a unit vector on the axis.
+\item[(b)] A star body of revolution whose radial function is $C^1$ on $\Sp$ minus the two poles, and all of whose central sections have the same perimeter, is a ball.
+\end{enumerate}
+\end{corL}
+
+Part (b) with $\rho_K\in C^1(\Sp)$ is the existence form of the theorem of Howard, Nazarov, Ryabogin and Zvavitch (\S\ref{sec:known}). Part (a) needs no smoothness. For uniqueness we prove a zone-local form of the $C^1$ case.
+
+\begin{thmL}{B$'$}\label{thmBp}
+\auditonly\ Let $K_1,K_2$ be origin-symmetric star bodies of revolution about the $x_3$-axis, $\rho_{K_i}(\theta)=R_i(\theta_3)$, let $0<s_1\le1$, and assume $R_1,R_2\in C^1(-s_1,s_1)$ and $(zR_1(z))'\ne0$ for $0\le z<s_1$. If $\per_{K_1}(u)=\per_{K_2}(u)$ whenever $s(u)<s_1$, then $R_1=R_2$ on $(-s_1,s_1)$.
+\end{thmL}
+
+The condition $(zR_1)'\ne0$ says that the boundary of $K_1$ has no horizontal tangent plane over the zone; it holds with $s_1=1$ when $K_1$ is strictly convex and $\rho_{K_1}$ is $C^1$ away from the poles. Case (i) of Theorem~\ref{thmB} is the case $R_1\equiv R(0)$, $R_2=R$ of Theorem~\ref{thmBp}, but case (ii) needs a separate argument. The next theorem shows that the hypotheses (i) and (ii) of Theorem~\ref{thmB} cannot simply be dropped.
+
+\begin{thmL}{C}[non-convex examples]\label{thmC}
+Let $0<a<1$, $P=1+2/a$ and $D_a=8P^2(1+3P^2)$. There is $\eta_0=\eta_0(a)>0$ such that for every $\eta\in(0,\eta_0)$ there is an even Lipschitz function $R\colon[-1,1]\to(0,1]$ with the following properties.
+\begin{enumerate}
+\item[(i)] $R\equiv1$ on $[-a,a]$, and $R$ is $C^1$ on $[0,1]\setminus\{a,a+\eta\}$.
+\item[(ii)] $|R'(z)+2/a|\le1$ for $a<z<a+\eta$, and $|R'(z)|\le D_a\eta$ for $a+\eta<z\le1$.
+\item[(iii)] The origin-symmetric star body $K=\{r\theta:\theta\in\Sp,\ 0\le r\le R(\theta_3)\}$ satisfies $\per_K(u)=2\pi$ for every $u\in\Sp$.
+\item[(iv)] $(1-(P+D_a)\eta)B\subset K\subset B$, and $K$ is neither convex nor a ball.
+\end{enumerate}
+\end{thmL}
+
+So the existence question has a negative answer for star bodies with Lipschitz radial functions, even arbitrarily close to the ball in the Hausdorff metric, and any proof of (E) or (U) near the ball must use convexity. The bodies of Theorem~\ref{thmC} have $\|\nabla\rho\|_\infty/\min\rho\approx2\sqrt{1-a^2}/a$, which is not small, so there is no conflict with Theorem~\ref{thmA}. The Hausdorff-local questions for convex bodies remain open; in \S\ref{sec:open} we isolate the missing estimate, an a priori curvature bound for convex near-solutions (Missing lemma (ML)), which together with Theorem~\ref{thmA} would settle the existence question in a Hausdorff neighbourhood of the ball.
+
+\subsection{Method}
+Write $\rho=1+f$. The perimeter is $2\pi+Rf+N(f)$, where $R$ is the Funk transform and $N(f)\ge0$ is quadratic in $f$ and contains $f_t$, the derivative along the great circle (Lemma~\ref{lem:exact}). An integration by parts along each great circle, which is a closed curve, moves all derivatives onto a weight: $\per_{\rho_1}-\per_{\rho_2}=I[W(\rho_1-\rho_2)]$, where $I$ is the X-ray transform on the unit tangent bundle $\SSp$ and $W$ is an average of normalized curvatures of central sections (Lemma~\ref{lem:diff}). No derivative of $\rho_1-\rho_2$ appears, and $W\equiv1$ when both bodies are balls. The Funk transform gains half a derivative on even functions (Lemma~\ref{lem:funk}), and so does the weighted transform $h\mapsto I[(W-1)h]$, provided the weight has one bounded derivative along the fibres of $\SSp$ (Lemma~X). The fibre derivative of $W$ involves only second derivatives of $\rho_1,\rho_2$, so under the hypotheses of Theorem~\ref{thmA} the weight $W-1$ is small in this sense, and inverting $R$ absorbs the error.
+
+For bodies of revolution the perimeter depends only on $s(u)$ and the equation $\per\equiv\mathrm{const}$ becomes a nonlinear Volterra equation of Abel type for the profile $R$. Inverting the Abel transform gives the exact identity $R(y)=R(0)-\frac y\pi\int_0^yR'(z)^2\Theta(y,z)\dd z$ with $\Theta>0$ (Proposition~\ref{prop:key}). Differentiating it gives, at almost every $y$, a quadratic equation for $R'(y)$ with a small root and a steep root of size about $-2R/y$. Either $C^1$ regularity or convexity selects the small root everywhere, and then $R$ is constant; the bodies of Theorem~\ref{thmC} use the steep root on a short interval.
+
+\subsection{Credits, novelty and verification}\label{sec:credits}
+Theorem~\ref{thmA}, Corollaries~\ref{corA1} and~\ref{corA2}, Theorem~\ref{thmC}, and the non-smooth case (ii) and the zone-local form of Theorem~\ref{thmB} are new as far as we can tell: we did not find them in \cite{ANRY23,Gar26,RY13,RYZ12,Rus08,Yas10} or in the works citing \cite{RY13,Yas10}. Case (i) of Theorem~\ref{thmB} with $s_1=1$, for $\rho_K\in C^1(\Sp)$, and Theorem~\ref{thmBp} with $s_1=1$ for strictly convex $C^1$ bodies, are contained in the theorem of Howard, Nazarov, Ryabogin and Zvavitch \cite{HNRZ}, as reported in \cite[\S3]{RYZ12} and \cite{Gar26}, which settles (U) for all $C^1$ star bodies of revolution. Since we have not seen \cite{HNRZ}, we cannot compare the proofs; our proof through the exact Abel identity of Proposition~\ref{prop:key} is independent. If \cite{HNRZ} treats only the case of a ball, as the description in \cite[\S1]{Yas10} suggests, then Theorem~\ref{thmBp} is more novel than claimed here. Lemma~X uses standard tools, the Peter--Weyl theorem on $SO(3)$ and the half-derivative gain of the Funk transform on even functions \cite{Str81}; what we claim is the explicit estimate with one fibre derivative and its sharp constant; experts may regard it as routine, an analogue of the averaging lemmas on $SO(3)$. We could not access the abstracts of two talks at a 2008 meeting, by Ryabogin on bodies of revolution with constant section perimeters and by Fu and Howard on centrally symmetric polyhedra, nor that of a 2023 colloquium talk by Alfonseca on bodies of revolution. The convex case of Theorem~\ref{thmB} may have been announced there, and \cite{HNRZ} may discuss the necessity of the $C^1$ hypothesis.
+
+The results were checked in two independent ways before this paper was written. A \emph{hostile audit} re-derived every proof of the original write-up and reran or re-implemented its numerical checks. It confirmed the exact formulas of \S\ref{sec:exact}, Lemma~X with the cruder constant $14.57$ of Remark~\ref{rem:constants} (the multipliers were checked against exact Wigner $d$-functions), the weight bounds, Theorem~\ref{thmA} with the closing value $0.984740$, Corollaries~\ref{corA1}--\ref{corA2} and~\ref{cor:holder}, Theorem~\ref{thmB}, Theorem~\ref{thmBp} and Theorem~\ref{thmC} (the latter also by an independent implementation of the construction), and the conditional status of Remark~\ref{rem:polytopes}. Its required changes are incorporated: the notation of Corollary~\ref{corA1} (the radius $r_c$ and the convention on $C^2$ norms); the names of constants ($C_F$, $A_1$, the fold height $a$ and the deviation point $y_0$, which clashed in the original); ``locally Lipschitz'' in \S\ref{sec:revolution} and Theorems~\ref{thmB}, \ref{thmBp} (for the double cone $\{|x_3|\le h(1-|x'|)\}$ the profile satisfies $R(z)\approx h-h^2\sqrt{2(1-z)}$ near the pole, so $R'$ is unbounded); the a priori bound and the existence step in the proof of Theorem~\ref{thmC}, where we replace local existence and continuation by a global contraction on an explicit invariant set; the tolerance of the convexity constraint in the numerical search (Remark~\ref{rem:numerics}); and the heuristic status of the remark on the $C^2$ threshold (Remark~\ref{rem:regularity}). A \emph{blind reconstruction}, working from the statements only, reproved Lemma~X with the sharp constant and the bounds for it in Lemma~\ref{lem:K}, the sharp constant in the inversion of the Funk transform (Lemma~\ref{lem:funk}), Theorem~\ref{thmA} with the stability constant $0.2772$, Corollary~\ref{corA2}, case (i) of Theorem~\ref{thmB} and Corollary~\ref{corB1} for $s_1=1$ (observing that $C^1$ away from the poles suffices, Corollary~\ref{corB1}(b), and giving the second proof for convex bodies in Remark~\ref{rem:secondproof}), and Theorem~\ref{thmC} (by a fixed point construction for $a=\frac12$ with explicit constants). So case (ii) of Theorem~\ref{thmB}, the zone-local forms of Theorem~\ref{thmB} and Corollary~\ref{corB1}(a), and Theorem~\ref{thmBp} were checked by the hostile audit only. It also corrected the statement of Corollary~\ref{corA1}: the body is the ball $\frac c{2\pi}B$, not the ball $rB$. We use its constants. In rechecking them we found that its tail estimate gives $\cK\le1.1029674$ rather than the stated $1.102967$, which is immaterial (we use $\cK\le1.103$), and a slightly better pointwise bound for the weight (Lemma~\ref{lem:weight}), which gives the constant $0.2743$ in Theorem~\ref{thmA}. Statements checked by the hostile audit only are marked \auditonly; arguments that are new in this paper and were checked by neither are marked \newinpaper. These are the zone-local part of Remark~\ref{rem:secondproof}, the existence step for general $a$ in the proof of Theorem~\ref{thmC}, the bound $\delta^2\le0.0429$ in Lemma~\ref{lem:weight}, and the proof of Corollary~\ref{cor:holder}, whose statement differs slightly from the audited one. The remarks on polytopes and the numerical experiments are evidence, not proofs, and are labelled as such.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} fixes notation and proves the exact formulas. Section~\ref{sec:X} proves Lemma~X and the inversion of the Funk transform. Section~\ref{sec:thmA} proves Theorem~\ref{thmA} and its corollaries. Section~\ref{sec:revolution} treats bodies of revolution (Theorems~\ref{thmB} and~\ref{thmBp}) and Section~\ref{sec:thmC} proves Theorem~\ref{thmC}. Section~\ref{sec:remarks} contains remarks on polytopes and on numerical experiments, Section~\ref{sec:open} discusses the open questions, and Section~\ref{sec:code} lists the computations.
+
+\section{Preliminaries and exact formulas}\label{sec:prelim}
+
+\subsection{The sphere and its unit tangent bundle}
+Let $\sigb$ be the rotation-invariant probability measure on $\Sp$ and, for $u\in\Sp$, let $C_u=\Sp\cap u^\perp$. The unit tangent bundle is
+\[
+\SSp=\{(\theta,\tau)\in\Sp\times\Sp:\langle\theta,\tau\rangle=0\},
+\]
+with its rotation-invariant probability measure $\mub$; the projection $\pi(\theta,\tau)=\theta$ maps $\mub$ to $\sigb$. For $(\theta,\tau)\in\SSp$ put $\tau^\perp=\theta\times\tau$, so that $(\theta,\tau,\tau^\perp)$ is a positive orthonormal frame, and let
+\[
+\gamma_{\theta,\tau}(t)=\cos t\,\theta+\sin t\,\tau\qquad(t\in\R),
+\]
+the unit-speed great circle through $\theta$ with velocity $\tau$. It parametrizes $C_u$, $u=\tau^\perp$, and $(\gamma_{\theta,\tau}(t),\dot\gamma_{\theta,\tau}(t))\in\SSp$ has the same $\tau^\perp$ for all $t$. The \emph{X-ray transform} of a function $F$ on $\SSp$ is
+\[
+IF(u)=\int_0^{2\pi}F\big(\gamma_{\theta,\tau}(t),\dot\gamma_{\theta,\tau}(t)\big)\dd t\qquad(\theta\times\tau=u);
+\]
+it does not depend on the choice of $(\theta,\tau)$ with $\theta\times\tau=u$. The \emph{Funk transform} is $Rh=I(h\circ\pi)$, i.e. $Rh(u)=\int_{C_u}h$ with respect to arc length. The \emph{fibre rotation} is $(\theta,\tau)\mapsto(\theta,\cos\psi\,\tau+\sin\psi\,\tau^\perp)$, and $\pa_\psi$ denotes the derivative along it at $\psi=0$. Thus $\pa_\psi\tau=\tau^\perp$, $\pa_\psi\tau^\perp=-\tau$ and $\pa_\psi(h\circ\pi)=0$.
+
+For a function $h$ on $\Sp$, $\nabla h$ and $\nabla^2h$ are the Riemannian gradient and the covariant Hessian. Great circles are geodesics, so along every unit-speed great circle $\gamma$
+\begin{equation}\label{eq:geod}
+\tfrac{\dd}{\dd t}h(\gamma(t))=\langle\nabla h(\gamma(t)),\dot\gamma(t)\rangle,\qquad\tfrac{\dd^2}{\dd t^2}h(\gamma(t))=\nabla^2h(\gamma(t))(\dot\gamma(t),\dot\gamma(t)).
+\end{equation}
+We write $h_t$ and $h_{tt}$ for these derivatives, and
+\[
+\|\nabla h\|_\infty=\sup|\nabla h|,\qquad\|\nabla^2h\|_\infty=\sup_\theta\|\nabla^2h(\theta)\|_{\rm op}=\sup_{(\theta,\tau)\in\SSp}|\nabla^2h(\theta)(\tau,\tau)| .
+\]
+
+Let $H_l$ be the space of spherical harmonics of degree $l$ and $h_l$ the orthogonal projection of $h\in L^2(\sigb)$ onto $H_l$. For $s\ge0$ let
+\begin{equation}\label{eq:Hs}
+\|h\|_{H^s}^2=\sum_{l\ge0}(1+l(l+1))^s\,\|h_l\|_{L^2(\sigb)}^2 .
+\end{equation}
+By the Funk--Hecke formula \cite[\S3.4]{Gro96}, $RY=2\pi P_l(0)Y$ for $Y\in H_l$, where $P_l$ is the Legendre polynomial. Here $P_l(0)=0$ for odd $l$ and $P_{2a}(0)=(-1)^aw_a$, where
+\[
+w_a=\binom{2a}{a}4^{-a}=\frac{(2a-1)!!}{(2a)!!}\qquad(a\ge0).
+\]
+We use the Wallis-type bounds
+\begin{equation}\label{eq:wallis}
+\frac1{\pi(a+\frac12)}\le w_a^2\le\frac1{\pi(a+\frac14)}\qquad(a\ge0).
+\end{equation}
+They hold because both sequences $\pi w_a^2(a+\frac14)$ and $\pi w_a^2(a+\frac12)$ tend to $1$ by Wallis' formula, the first increases and the second decreases: the ratios of consecutive terms are $\frac{16a^3+36a^2+24a+5}{16a^3+36a^2+24a+4}>1$ and $\frac{(2a+1)(2a+3)}{(2a+2)^2}<1$.
+
+\subsection{Star bodies and perimeters}\label{sec:star}
+A \emph{star body} is a compact set $K\subset\R^3$, star-shaped with respect to the origin, whose radial function $\rho_K(\theta)=\max\{r\ge0:r\theta\in K\}$ is positive and continuous on $\Sp$; $K$ is origin-symmetric if and only if $\rho_K$ is even. A convex body containing the origin in its interior is a star body with Lipschitz radial function. If $\rho=\rho_K$ is Lipschitz, the boundary of $K\cap u^\perp$ is the Lipschitz curve $t\mapsto\rho(\gamma(t))\gamma(t)$, $\gamma=\gamma_{\theta,\tau}$ with $\theta\times\tau=u$, and since $\gamma\perp\dot\gamma$ its length is
+\begin{equation}\label{eq:per}
+\per_\rho(u)=\int_0^{2\pi}\sqrt{\rho(\gamma(t))^2+\rho_t(t)^2}\dd t,\qquad\rho_t(t)=\tfrac{\dd}{\dd t}\rho(\gamma(t)).
+\end{equation}
+We also write $\per_K=\per_{\rho_K}$. Clearly $\per_{\lambda\rho}=\lambda\per_\rho$ and $\per_r\equiv2\pi r$ for constant $r>0$.
+
+\subsection{Exact formulas}\label{sec:exact}
+\begin{lemma}[decomposition]\label{lem:exact}
+\auditonly\ Let $\rho=1+f$ be positive and Lipschitz on $\Sp$, and let $f$, $f_t$, $f_{tt}$ be evaluated along $\gamma=\gamma_{\theta,\tau}$, $\theta\times\tau=u$. Then
+\[
+\per_\rho(u)=2\pi+Rf(u)+N(f)(u),\qquad N(f)(u)=\int_0^{2\pi}\frac{f_t^2}{S+1+f}\dd t\ \ge0,\qquad S=\sqrt{(1+f)^2+f_t^2}.
+\]
+If moreover $f\in C^2(\Sp)$, then
+\[
+N(f)(u)=\int_0^{2\pi}m(f,f_t,f_{tt})\,f\dd t,\qquad m(a,b,c)=\frac{b^2-(1+a)c}{S(S+1+a)},\quad S=\sqrt{(1+a)^2+b^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+The first formula follows from $\sqrt{(1+a)^2+b^2}=(1+a)+b^2/(S+1+a)$ for $1+a>0$. For the second write $b^2/(S+1+a)=b\,A(a,b)$ with $A=b/(S+1+a)$. Since $\pa_aS=(1+a)/S$ and $\pa_bS=b/S$, one finds $A_a=-b/(S(S+1+a))$ and, using $(S+1+a)-b^2/S=(1+a)(S+1+a)/S$, $A_b=(1+a)/(S(S+1+a))$. Hence $\frac{\dd}{\dd t}A(f,f_t)=(-f_t^2+(1+f)f_{tt})/(S(S+1+f))$, and integrating $N(f)=\int f_t\,A(f,f_t)\dd t$ by parts over the closed curve gives the claim.
+\end{proof}
+
+Thus the apparent loss of a derivative in $N(f)$ disappears: $N(f)$ is a weighted X-ray transform of $f$ itself, with a weight $m$ bounded by a multiple of $|f_{tt}|+f_t^2$, which depends on the direction of the great circle only through $\nabla f(\dot\gamma)$ and $\nabla^2f(\dot\gamma,\dot\gamma)$. For two arbitrary bodies the same mechanism gives the following identity.
+
+\begin{lemma}[difference identity]\label{lem:diff}
+Let $\rho_1,\rho_2\in C^2(\Sp)$ be positive, $g=\rho_1-\rho_2$ and $\rho_s=\rho_2+sg$ for $0\le s\le1$. Then
+\[
+\per_{\rho_1}-\per_{\rho_2}=I[W\,(g\circ\pi)],\qquad W(\theta,\tau)=\int_0^1\Phi\big(\rho_s(\theta),\nabla\rho_s(\theta)(\tau),\nabla^2\rho_s(\theta)(\tau,\tau)\big)\dd s,
+\]
+where
+\[
+\Phi(a,b,c)=\frac{a\,(a^2+2b^2-ac)}{(a^2+b^2)^{3/2}}\qquad(a>0).
+\]
+\end{lemma}
+
+\begin{proof}
+Each $\rho_s$ is positive. Fix $u$ and a great circle $\gamma$ parametrizing $C_u$, and let $L_s=(\rho_s^2+\rho_{s,t}^2)^{1/2}$ along $\gamma$. Differentiating \eqref{eq:per} under the integral sign,
+\[
+\frac{\dd}{\dd s}\per_{\rho_s}(u)=\int_0^{2\pi}\frac{\rho_sg+\rho_{s,t}g_t}{L_s}\dd t=\int_0^{2\pi}\Big(\frac{\rho_s}{L_s}-\Big(\frac{\rho_{s,t}}{L_s}\Big)_t\Big)g\dd t ,
+\]
+and $(\rho_t/L)_t=\rho(\rho\rho_{tt}-\rho_t^2)/L^3$. Hence $\frac{\dd}{\dd s}\per_{\rho_s}(u)=\int_0^{2\pi}\Phi(\rho_s,\rho_{s,t},\rho_{s,tt})\,g\dd t$. Integrate over $s\in[0,1]$ and use \eqref{eq:geod} and Fubini.
+\end{proof}
+
+The function $\Phi(\rho,\rho_t,\rho_{tt})=\rho\kappa$ is the radial function times the curvature $\kappa$ of the boundary curve of $K\cap u^\perp$, so $\frac{\dd}{\dd s}\per_{\rho+sh}|_{s=0}=\int_{C_u}\rho\kappa\,h$ is the classical first variation of length. Note that $\Phi$ is homogeneous of degree $0$ and $\Phi(a,0,0)=1$, so $W-1$ is controlled by the scale-free first and second derivatives of $\rho_1,\rho_2$.
+
+\begin{remark}[convexity]\label{rem:convexity}
+\auditonly\ Since $(1/\rho)_{tt}+1/\rho=(\rho^2+2\rho_t^2-\rho\rho_{tt})/\rho^3$, we have $\rho\kappa=\rho^4\big((1/\rho)_{tt}+1/\rho\big)/(\rho^2+\rho_t^2)^{3/2}$. A star body $K$ is convex if and only if all its central sections are convex, and the central sections through a point realize all tangent directions there. Hence a star body with $C^2$ radial function is convex if and only if $\rho\kappa\ge0$ on $\SSp$, if and only if $\nabla^2(1/\rho)+(1/\rho)\,\mathrm{id}\ge0$ on $\Sp$. So convexity is exactly the nonnegativity of the first-variation weight. Along the path $\rho_s$ of Lemma~\ref{lem:diff} the weight $W$ need not be nonnegative even if both bodies are convex; along the \emph{gauge path} $1/\rho_s=(1-s)/\rho_2+s/\rho_1$, which preserves convexity, the same computation gives $\per_{\rho_1}-\per_{\rho_2}=I[\widetilde W(g\circ\pi)]$ with $\widetilde W=\int_0^1\rho_s^3\kappa_s\dd s/(\rho_1\rho_2)$, which is nonnegative for convex bodies (\S\ref{sec:open}).
+\end{remark}
+
+\section{The X-ray transform on the unit tangent bundle}\label{sec:X}
+
+\subsection{\texorpdfstring{The unit tangent bundle as $SO(3)$}{The unit tangent bundle as SO(3)}}
+For $g\in SO(3)$ put $\theta=ge_1$ and $\tau=ge_2$; then $\tau^\perp=ge_3$, and $g\mapsto(ge_1,ge_2)$ identifies $SO(3)$ with $\SSp$. Left multiplication corresponds to the diagonal action of $SO(3)$ on $\SSp$, so $\mub$ corresponds to the normalized Haar measure, which we also denote by $\mub$; and $g\mapsto ge_3$ maps $\mub$ to $\sigb$. Let $R_1(\psi)$ and $R_3(t)$ be the rotations by the angles $\psi$ and $t$ about $e_1$ and $e_3$, so that $R_3(t)e_1=\cos t\,e_1+\sin t\,e_2$ and $R_1(\psi)e_2=\cos\psi\,e_2+\sin\psi\,e_3$. Then $gR_3(t)$ corresponds to $(\gamma_{\theta,\tau}(t),\dot\gamma_{\theta,\tau}(t))$ and $gR_1(\psi)$ corresponds to $(\theta,\cos\psi\,\tau+\sin\psi\,\tau^\perp)$. Hence
+\begin{equation}\label{eq:IonSO3}
+IF(ge_3)=\int_0^{2\pi}F(gR_3(t))\dd t,\qquad\pa_\psi F(g)=\frac{\dd}{\dd\psi}F(gR_1(\psi))\Big|_{\psi=0}.
+\end{equation}
+By the Cauchy--Schwarz inequality in $t$ and invariance of $\mub$, $\|IF\|_{L^2(\sigb)}\le2\pi\|F\|_{L^2(\mub)}$, so $I$ extends to a bounded operator $L^2(\mub)\to L^2(\sigb)$.
+
+\subsection{Peter--Weyl and the multipliers}
+Let $SO(3)$ act on $H_l$ by $\pi_l(g)Y=Y\circ g^{-1}$. This is an irreducible unitary representation on $(H_l,L^2(\sigb))$ of dimension $2l+1$, and every irreducible unitary representation of $SO(3)$ is equivalent to exactly one $\pi_l$. By the Peter--Weyl theorem and the Schur orthogonality relations $\int\langle\pi_l(g)x,v\rangle\overline{\langle\pi_l(g)x',v'\rangle}\dd\mub(g)=\frac{1}{2l+1}\langle x,x'\rangle\overline{\langle v,v'\rangle}$ \cite[Chapters~II and~III]{BtD85}, the following holds. If for each $l$ an orthonormal basis $(x^l_k)_k$ of $H_l$ is chosen, then the spaces
+\[
+\cM_l(x^l_k)=\big\{g\mapsto\sqrt{2l+1}\,\langle\pi_l(g)x^l_k,v\rangle:\ v\in H_l\big\}
+\]
+are mutually orthogonal, $v\mapsto\sqrt{2l+1}\langle\pi_l(\cdot)x^l_k,v\rangle$ is an isometry of $H_l$ onto $\cM_l(x^l_k)$, and $L^2(SO(3),\mub)=\bigoplus_{l\ge0}\bigoplus_k\cM_l(x^l_k)$.
+
+We use two bases of $H_l$. First, $e_0=\sqrt{2l+1}\,P_l(\langle\cdot,e_3\rangle)$ is a unit vector of $H_l$ fixed by all $\pi_l(R_3(t))$, and it is the only one up to a phase, since the eigenvalue $1$ of the rotations about $e_3$ is simple on $H_l$. More precisely, $\pi_l(R_3(t))$ has the simple eigenvalues $e^{int}$, $|n|\le l$, so
+\begin{equation}\label{eq:average}
+\int_0^{2\pi}\pi_l(R_3(t))\dd t=2\pi\,\langle\,\cdot\,,e_0\rangle\,e_0 .
+\end{equation}
+Second, $(f_k)_{|k|\le l}$ is an orthonormal basis with $\pi_l(R_1(\psi))f_k=e^{ik\psi}f_k$; for instance the spherical harmonics with polar axis $e_1$. Each $f_k$ is determined up to a phase.
+
+\begin{lemma}\label{lem:Y}
+For $v\in H_l$ the function $g\mapsto\sqrt{2l+1}\langle\pi_l(g)e_0,v\rangle$ equals $\overline{v}(ge_3)$. In particular $\cM_l(e_0)=\{\overline v(ge_3):v\in H_l\}$, and $\|\overline v(\cdot\,e_3)\|_{L^2(\mub)}=\|v\|_{L^2(\sigb)}$.
+\end{lemma}
+
+\begin{proof}
+The kernel $(2l+1)P_l(\langle x,y\rangle)$ reproduces $H_l$ in $L^2(\sigb)$ \cite[\S3.4]{Gro96}, and $\overline v\in H_l$. Hence $\sqrt{2l+1}\langle e_0\circ g^{-1},v\rangle=(2l+1)\int P_l(\langle x,ge_3\rangle)\overline{v(x)}\dd\sigb(x)=\overline{v}(ge_3)$.
+\end{proof}
+
+\begin{lemma}[multipliers]\label{lem:mult}
+For $|k|\le l$, $|\langle f_k,e_0\rangle|^2=w_{(l+k)/2}\,w_{(l-k)/2}$ if $l-k$ is even, and $\langle f_k,e_0\rangle=0$ if $l-k$ is odd. In particular $\sum_k|\langle f_k,e_0\rangle|^2=\sum_{a+b=l}w_aw_b=1$.
+\end{lemma}
+
+\begin{proof}
+By the reproducing property, $\langle e_0,f_k\rangle=\sqrt{2l+1}\int P_l(\langle x,e_3\rangle)\overline{f_k(x)}\dd\sigb(x)=\overline{f_k(e_3)}/\sqrt{2l+1}$. Take $f_k=\sqrt{4\pi}\,Y_l^{-k}$, where $Y_l^m(\vartheta,\varphi)=\big(\frac{2l+1}{4\pi}\frac{(l-|m|)!}{(l+|m|)!}\big)^{1/2}P_l^{|m|}(\cos\vartheta)e^{im\varphi}$ are the standard spherical harmonics in spherical coordinates with polar axis $e_1$; they are orthonormal in $L^2(\dd\sigma)=L^2(4\pi\dd\sigb)$, and $\pi_l(R_1(\psi))$ acts by $\varphi\mapsto\varphi-\psi$. The point $e_3$ has polar angle $\vartheta=\pi/2$, so
+\[
+|\langle f_k,e_0\rangle|^2=\frac{|f_k(e_3)|^2}{2l+1}=\frac{(l-|k|)!}{(l+|k|)!}\,P_l^{|k|}(0)^2 .
+\]
+By \cite[14.5.1]{DLMF}, $P_l^{k}(0)=0$ if $l-k$ is odd, and $|P_l^k(0)|=(l+k-1)!!/(l-k)!!$ if $0\le k\le l$ and $l-k$ is even. Using $(2j)!=(2j)!!\,(2j-1)!!$ we get $\frac{(l-k)!}{(l+k)!}\big(\frac{(l+k-1)!!}{(l-k)!!}\big)^2=\frac{(l-k-1)!!}{(l-k)!!}\cdot\frac{(l+k-1)!!}{(l+k)!!}=w_{(l-k)/2}\,w_{(l+k)/2}$. Finally $\sum_{a+b=l}w_aw_b$ is the coefficient of $x^l$ in $(1-x)^{-1/2}(1-x)^{-1/2}=(1-x)^{-1}$.
+\end{proof}
+
+The identity $|\langle f_k,e_0\rangle|^2=|d^l_{k0}(\pi/2)|^2$ for the Wigner $d$-function is the same computation. The scripts listed in \S\ref{sec:code} check Lemma~\ref{lem:mult} against Wigner's explicit formula in exact rational arithmetic for $l\le60$ and against numerically computed eigenvectors.
+
+\subsection{Lemma X}
+For $l\ge0$ let
+\[
+T_l=\sqrt{1+l(l+1)}\,\sum_{a+b=l}\frac{w_aw_b}{1+(a-b)^2},\qquad\cK=\sup_{l\ge0}T_l .
+\]
+
+\begin{lemmaX}
+For every $F\in L^2(\SSp,\mub)$ with $\pa_\psi F\in L^2(\SSp,\mub)$ (in the sense of distributions),
+\[
+\|IF\|_{H^{1/2}(\Sp)}^2\le4\pi^2\cK\,\big(\|F\|_{L^2(\mub)}^2+\|\pa_\psi F\|_{L^2(\mub)}^2\big),
+\]
+and the constant $4\pi^2\cK$ is sharp. Hence $\|IF\|_{H^{1/2}}\le C_X(\|F\|_{L^2(\mub)}+\|\pa_\psi F\|_{L^2(\mub)})$ with $C_X=2\pi\sqrt\cK\le6.60$ (Lemma~\ref{lem:K}).
+\end{lemmaX}
+
+\begin{proof}
+Expand $F=\sum_{l,k}F_{l,k}$ with $F_{l,k}(g)=\sqrt{2l+1}\langle\pi_l(g)f_k,v_{l,k}\rangle$, so that $\|F\|^2=\sum_{l,k}|v_{l,k}|^2$. Since $F_{l,k}(gR_1(\psi))=e^{ik\psi}F_{l,k}(g)$ and right translations are unitary, the component of $\pa_\psi F$ in $\cM_l(f_k)$ is $ikF_{l,k}$ (test the distributional derivative against the smooth functions in $\cM_l(f_k)$). Hence $\|\pa_\psi F\|^2=\sum_{l,k}k^2|v_{l,k}|^2$. By \eqref{eq:IonSO3}, \eqref{eq:average} and Lemma~\ref{lem:Y},
+\[
+IF_{l,k}(ge_3)=\sqrt{2l+1}\,\Big\langle\pi_l(g)\int_0^{2\pi}\pi_l(R_3(t))f_k\dd t,\,v_{l,k}\Big\rangle=2\pi\,\langle f_k,e_0\rangle\,\overline{v_{l,k}}(ge_3).
+\]
+Since $I$ is bounded on $L^2$, the component of $IF$ in $H_l$ is $(IF)_l=2\pi\sum_k\langle f_k,e_0\rangle\,\overline{v_{l,k}}$. By the Cauchy--Schwarz inequality with the weights $(1+k^2)^{\mp1/2}$,
+\[
+\|(IF)_l\|^2\le4\pi^2\Big(\sum_k|\langle f_k,e_0\rangle|\,|v_{l,k}|\Big)^2\le4\pi^2\sum_k\frac{|\langle f_k,e_0\rangle|^2}{1+k^2}\ \sum_k(1+k^2)|v_{l,k}|^2 .
+\]
+By Lemma~\ref{lem:mult}, with $a=(l+k)/2$ and $b=(l-k)/2$, so that $k=a-b$, we have $\sqrt{1+l(l+1)}\sum_k|\langle f_k,e_0\rangle|^2/(1+k^2)=T_l$. Hence $(1+l(l+1))^{1/2}\|(IF)_l\|^2\le4\pi^2T_l\sum_k(1+k^2)|v_{l,k}|^2$, and summing over $l$ gives the inequality. For sharpness fix $l$, a unit vector $Y\in H_l$, and put $v_{l,k}=(1+k^2)^{-1}\langle f_k,e_0\rangle\,\overline Y$ and $v_{l',k}=0$ for $l'\ne l$. Then $\langle f_k,e_0\rangle\overline{v_{l,k}}=(1+k^2)^{-1}|\langle f_k,e_0\rangle|^2\,Y$, so both inequalities above are equalities, and the ratio of the two sides is $T_l$. The last statement follows from $\sqrt{x^2+y^2}\le x+y$.
+\end{proof}
+
+\begin{lemma}\label{lem:K}
+$\coth\frac\pi2=1.090331\ldots\le\cK\le1.103$. Consequently $C_X=2\pi\sqrt\cK\le6.5989$.
+\end{lemma}
+
+\begin{proof}
+\emph{Lower bound.} By \eqref{eq:wallis} and the inequality between the arithmetic and geometric means, $w_aw_b\ge\big(\pi^2(a+\frac12)(b+\frac12)\big)^{-1/2}\ge\frac{2}{\pi(l+1)}$ for $a+b=l$. For even $l$ the differences $k=a-b$ run over the even integers in $[-l,l]$, so
+\[
+T_l\ge\frac{2\sqrt{1+l(l+1)}}{\pi(l+1)}\sum_{|k|\le l,\ k\text{ even}}\frac1{1+k^2}\ \longrightarrow\ \frac2\pi\sum_{j\in\Z}\frac{1}{1+4j^2}=\coth\frac\pi2\qquad(l\to\infty),
+\]
+by $\sum_{j\in\Z}(j^2+c^2)^{-1}=\frac\pi c\coth(\pi c)$ with $c=\frac12$.
+
+\emph{Upper bound for $l\ge201$.} Put $L=l+\frac12$ and $k=a-b$. Then $(a+\frac14)(b+\frac14)=\frac14(L^2-k^2)$, so \eqref{eq:wallis} gives $w_aw_b\le\frac{2}{\pi\sqrt{L^2-k^2}}$. Since $1+l(l+1)=L^2+\frac34$, we have $\sqrt{1+l(l+1)}/\sqrt{L^2-k^2}=\sqrt{1+x}\le1+\frac x2$ with $x=(k^2+\frac34)/(L^2-k^2)$; together with $k^2+\frac34\le1+k^2$ this gives
+\[
+T_l\le\frac2\pi\sum_{|k|\le l,\ k\equiv l\ (2)}\frac{1}{1+k^2}+\frac1\pi\sum_{|k|\le l}\frac1{L^2-k^2}.
+\]
+The first sum is at most $\sum_{j\in\Z}(1+4j^2)^{-1}=\frac\pi2\coth\frac\pi2$ (the sum over odd $k$ is $\frac\pi2\tanh\frac\pi2$, which is smaller). For the second, $\sum_{|k|\le l}(L^2-k^2)^{-1}=\frac1L\sum_{|k|\le l}\frac1{L-k}=\frac1L\sum_{j=0}^{2l}\frac1{j+\frac12}\le\frac{2+\ln(2l+1)}{L}$, by convexity of $1/x$ ($\frac1{j+1/2}\le\int_j^{j+1}\frac{\dd x}x$ for $j\ge1$). Hence
+\[
+T_l\le B(l):=\coth\frac\pi2+\frac{2+\ln(2l+1)}{\pi(l+\frac12)} .
+\]
+The function $x\mapsto(2+\ln x)/x$ decreases for $x\ge1$, so $B(l)\le B(201)=1.1029674\ldots<1.103$ for $l\ge201$.
+
+\emph{Small $l$.} The numbers $T_l^2=(1+l(l+1))\big(\sum_{a+b=l}w_aw_b/(1+(a-b)^2)\big)^2$ are rational. Exact rational arithmetic gives $T_l^2<1.103^2$ for all $l\le200$ (two independent scripts, one of which goes up to $l=400$; see \S\ref{sec:code}); the maximum over $l\le200$ is $T_{200}=1.0903246\ldots$. Finally $2\pi\sqrt{1.103}=6.59884\ldots$.
+\end{proof}
+
+\begin{remark}[on the constant]\label{rem:constants}
+Numerically $T_l$ increases along even $l$ to $\coth\frac\pi2$ and along odd $l$ to $\tanh\frac\pi2=0.917\ldots$ (for instance $T_0=1$, $T_1=0.866$, $T_2=1.058$, $T_4=1.078$, $T_8=1.087$, $T_{400}=1.0903297$), so presumably $\cK=\coth\frac\pi2$, not attained, and the sharp constant in Lemma~X is $2\pi(\coth\frac\pi2)^{1/2}=6.5608\ldots$. The original write-up used the weights $(1+|k|)^{\mp1}$ instead of $(1+k^2)^{\mp1/2}$. From \eqref{eq:wallis} one gets $(l+1)w_aw_b\le\frac4\pi\sqrt{1+|k|}$, and then $\|IF\|_{H^{1/2}}\le C_X'\|(1+|\pa_\psi|)F\|\le C_X'(\|F\|+\|\pa_\psi F\|)$ with $C_X'=4\sqrt{\pi(2\zeta(3/2)-1)}=14.572547\ldots$, with no computer-assisted step; this is enough for Theorem~\ref{thmA} as well (Remark~\ref{rem:closing}). Some regularity in the fibre direction is necessary: for $F\in\cM_l(f_l)$ the ratio $\|IF\|_{H^{1/2}}/\|F\|$ equals $2\pi\big(\sqrt{1+l(l+1)}\,w_l\big)^{1/2}$, which grows like $l^{1/4}$, so $I$ is not bounded from $L^2(\mub)$ to $H^{1/2}$.
+\end{remark}
+
+\subsection{Inversion of the Funk transform}
+\begin{lemma}\label{lem:funk}
+For every even $h\in L^2(\Sp)$, $\|Rh\|_{H^{1/2}}\ge2\sqrt{2\pi}\,\|h\|_{L^2(\sigb)}$. That is, $\|h\|_{L^2(\sigb)}\le C_F\|Rh\|_{H^{1/2}}$ with $C_F=1/(2\sqrt{2\pi})=0.19947\ldots$, and this constant is sharp.
+\end{lemma}
+
+\begin{proof}
+Only even degrees occur, and $\|Rh\|_{H^{1/2}}^2=4\pi^2\sum_{a\ge0}s_a\|h_{2a}\|^2$ with $s_a=\sqrt{4a^2+2a+1}\,w_a^2$. We show $s_a\ge2/\pi$; since $s_a\to2/\pi$ by \eqref{eq:wallis}, this is sharp. The identity
+\[
+4a^2+2a+1-\Big(2a+\frac12+\frac{3}{8(2a+1)}\Big)^2=\frac{3(16a+5)}{64(2a+1)^2}
+\]
+gives $s_a\ge\frac2\pi f(a)$ with $f(a)=\pi w_a^2\,g(a)$, $g(a)=a+\frac14+\frac{3}{16(2a+1)}=\frac{32a^2+24a+7}{16(2a+1)}$. Using $w_{a+1}^2=w_a^2\big(\frac{2a+1}{2a+2}\big)^2$ one computes
+\[
+\frac{f(a+1)}{f(a)}-1=-\frac{32a^2+46a+21}{4(a+1)^2(2a+3)(32a^2+24a+7)}<0,
+\]
+so $f$ decreases, and $f(a)\to1$ by Wallis' formula. Hence $f\ge1$ and $s_a\ge2/\pi$, i.e. $\|Rh\|_{H^{1/2}}^2\ge8\pi\|h\|^2$.
+\end{proof}
+
+The original write-up proved the cruder bound $C_F\le0.2125$. That $R$ is an isomorphism from even $L^2$ functions onto even $H^{1/2}$ functions is classical \cite{Str81}.
+
+\section{Proof of Theorem~\ref{thmA} and its corollaries}\label{sec:thmA}
+
+\subsection{The weight}
+\begin{lemma}[weight bounds]\label{lem:weight}
+Let $\rho_1,\rho_2$ satisfy the hypotheses of Theorem~\ref{thmA}, and let $W$ be the weight of Lemma~\ref{lem:diff}. Then at every point of $\SSp$
+\[
+(W-1)^2+(\pa_\psi W)^2\le\delta^2:=0.0429,\qquad |W-1|\le0.1049,\qquad|\pa_\psi W|\le0.2066 .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $(\theta,\tau)\in\SSp$ and $s\in[0,1]$, and put $\alpha=\rho_s(\theta)\ge m$,
+\[
+p=\frac{\nabla\rho_s(\theta)(\tau)}{\alpha},\quad p'=\frac{\nabla\rho_s(\theta)(\tau^\perp)}{\alpha},\quad q=\frac{\nabla^2\rho_s(\theta)(\tau,\tau)}{\alpha},\quad r=\frac{\nabla^2\rho_s(\theta)(\tau,\tau^\perp)}{\alpha}.
+\]
+Since $\rho_s$ is a convex combination of $\rho_1$ and $\rho_2$, $|\nabla\rho_s|\le0.1m$ and $\|\nabla^2\rho_s\|_{\rm op}\le0.1m$. The pairs $(p,p')$ and $(q,r)$ are the coordinates of $\nabla\rho_s(\theta)/\alpha$ and of $\nabla^2\rho_s(\theta)\tau/\alpha$ in the orthonormal basis $(\tau,\tau^\perp)$ of $T_\theta\Sp$, so $p^2+p'^2\le0.01$ and $q^2+r^2\le0.01$. By homogeneity the integrand of $W$ is
+\[
+k_s=\frac{1+2p^2-q}{(1+p^2)^{3/2}} .
+\]
+Under the fibre rotation $\theta$ and $\alpha$ are fixed, and $\pa_\psi p=p'$, $\pa_\psi q=2r$; no derivative of $\rho_s$ of order higher than two occurs. Hence
+\[
+\pa_\psi k_s=\frac{p\,p'(1-2p^2+3q)-2r(1+p^2)}{(1+p^2)^{5/2}} .
+\]
+The function $x\mapsto(1+2x)(1+x)^{-3/2}-1$ vanishes at $0$ and increases on $[0,\frac12]$; its value at $x=0.01$ is $0.004889\ldots$. So $|k_s-1|\le0.0049+|q|$. Further $|pp'|\le\frac12(p^2+p'^2)\le0.005$ and $|1-2p^2+3q|\le1.3$, so $|\pa_\psi k_s|\le0.0065+2|r|$. Therefore $|k_s-1|\le0.1049$, $|\pa_\psi k_s|\le0.2066$, and by the Cauchy--Schwarz inequality \newinpaper
+\begin{align*}
+(k_s-1)^2+(\pa_\psi k_s)^2&\le(0.0049+|q|)^2+(0.0066+2|r|)^2\\
+&\le4(q^2+r^2)+2\sqrt{0.0049^2+0.0132^2}\,\sqrt{q^2+r^2}+0.0049^2+0.0066^2\le0.04289 .
+\end{align*}
+Finally $(W-1,\pa_\psi W)=\int_0^1(k_s-1,\pa_\psi k_s)\dd s$ (differentiation under the integral sign is legitimate since the integrand is continuous), and the Euclidean norm of an average is at most the average of the norms.
+\end{proof}
+
+A numerical maximization of $(k_s-1)^2+(\pa_\psi k_s)^2$ over the region $p^2+p'^2\le0.01$, $q^2+r^2\le0.01$ gives $0.041477$, so Lemma~\ref{lem:weight} is close to optimal. The blind reconstruction obtained the bound $0.045356$ by a slightly cruder estimate.
+
+\subsection{Proof of Theorem~\ref{thmA}}
+Let $g=\rho_1-\rho_2$, an even continuous function. By Lemma~\ref{lem:diff} and $I(h\circ\pi)=Rh$,
+\[
+\per_{\rho_1}-\per_{\rho_2}=Rg+IF,\qquad F=(W-1)(g\circ\pi).
+\]
+The function $F$ is continuous on $\SSp$, and $\pa_\psi F=(\pa_\psi W)(g\circ\pi)$ is continuous because $g\circ\pi$ does not depend on the fibre variable. By Lemma~\ref{lem:weight} and $\pi_*\mub=\sigb$,
+\[
+\|F\|_{L^2(\mub)}^2+\|\pa_\psi F\|_{L^2(\mub)}^2=\int_{\SSp}\big((W-1)^2+(\pa_\psi W)^2\big)\,|g\circ\pi|^2\dd\mub\le\delta^2\|g\|_{L^2(\sigb)}^2 .
+\]
+Lemma~X gives $\|IF\|_{H^{1/2}}\le2\pi\sqrt\cK\,\delta\,\|g\|$, and Lemma~\ref{lem:funk} gives
+\[
+2\sqrt{2\pi}\,\|g\|\le\|Rg\|_{H^{1/2}}\le\|\per_{\rho_1}-\per_{\rho_2}\|_{H^{1/2}}+2\pi\sqrt\cK\,\delta\,\|g\| .
+\]
+Since $2\sqrt{2\pi}=2\pi\sqrt{2/\pi}$, $\sqrt{2/\pi}=0.797884\ldots$ and $\sqrt\cK\,\delta\le\sqrt{1.103}\sqrt{0.0429}=0.217529\ldots$, we obtain
+\[
+\|g\|_{L^2(\sigb)}\le\frac{\|\per_{\rho_1}-\per_{\rho_2}\|_{H^{1/2}}}{2\pi\big(\sqrt{2/\pi}-\sqrt\cK\,\delta\big)}\le0.2743\,\|\per_{\rho_1}-\per_{\rho_2}\|_{H^{1/2}} .
+\]
+With the blind reconstruction's bound $\delta^2\le0.045356$ the same computation gives $0.27717\ldots\le0.2772$. \qed
+
+\begin{remark}[margins and the original constants]\label{rem:closing}
+The argument closes with a wide margin: $\sqrt\cK\,\delta\approx0.27\sqrt{2/\pi}$. Numerically, with the exact maximum of the weight, it closes for bounds up to about $0.37$ in place of $0.1$ in the hypotheses (\S\ref{sec:code}). It does not need the computer-assisted part of Lemma~\ref{lem:K}. With the constant $C_X'=14.572547$ of Remark~\ref{rem:constants} and the pointwise bounds $|W-1|\le0.1049$, $|\pa_\psi W|\le0.2066$ one gets $C_X'(0.1049+0.2066)=4.5393<2\sqrt{2\pi}=5.0133$. The original write-up bounded $\|W-1\|_\infty+\|\pa_\psi W\|_\infty$ by $\eta=\frac32\lambda_1^2+3\lambda_2+3\lambda_1^2\lambda_2=0.318$, where $\lambda_1=\lambda_2=0.1$ are the constants in the hypotheses of Theorem~\ref{thmA}, and used $C_F\le0.2125$; its closing value is $C_FC_X'\eta=0.984740<1$, which is rigorous but thin, and gives the stability constant $0.2125/(1-0.98474)\approx13.9$. For random pairs at the edge of the hypotheses the observed ratio $\|\rho_1-\rho_2\|_{L^2}/\|\per_{\rho_1}-\per_{\rho_2}\|_{H^{1/2}}$ lies between $0.159$ and $0.197$ (\S\ref{sec:code}); the value $1/2\pi=0.159$ is attained by constants.
+\end{remark}
+
+\subsection{Proof of the corollaries}
+\begin{proof}[Proof of Corollary~\ref{corA1}]
+Let $r_c=c/2\pi$. Since $\sqrt{\rho^2+\rho_t^2}\ge\rho$, $c=\per_K(u)\ge\int_{C_u}\rho\ge2\pi\min\rho$, so $r_c\ge\min\rho$. Apply Theorem~\ref{thmA} to $\rho_1=\rho$ and $\rho_2\equiv r_c$: then $m=\min\rho$, the hypotheses hold, and $\per_{\rho_1}=\per_{\rho_2}\equiv c$, so $\rho\equiv r_c$. If $\|\rho/r-1\|_{C^2}\le0.09$ for an admissible norm, then $\min\rho\ge0.91r$, while $\|\nabla\rho\|_\infty$ and $\|\nabla^2\rho\|_\infty$ are at most $0.09r\le0.1\cdot0.91r\le0.1\min\rho$; and $|r_c/r-1|=|\rho/r-1|\le0.09$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{corA2}]
+Let $J=\{t\in I:\rho_t\text{ is constant}\}$, which contains $t_0$. It is closed, since uniform limits of constants are constant. It is open: if $\rho_{t_1}\equiv r$, then $\|\rho_t/r-1\|_{C^2}=\|\rho_t-\rho_{t_1}\|_{C^2}/r\le0.09$ for $t$ near $t_1$, and $\rho_t$ is constant by Corollary~\ref{corA1}. Since $I$ is connected, $J=I$.
+\end{proof}
+
+All bodies in Theorem~\ref{thmA} are convex, since $\rho^2+2\rho_t^2-\rho\rho_{tt}\ge\rho(\rho-|\rho_{tt}|)>0$ (Remark~\ref{rem:convexity}); convexity is not assumed but plays no role. The ball is also isolated, in the Hausdorff metric, among constant-perimeter bodies with a uniform bound on a Hölder norm of the second derivatives.
+
+\begin{corollary}\label{cor:holder}
+\auditonly\ For $\alpha\in(0,1]$ and $M<\infty$ there is $\eps_2=\eps_2(\alpha,M)>0$ with the following property. Let $K$ be an origin-symmetric star body with $\rho=\rho_K\in C^2(\Sp)$ and $\|\rho-1\|_\infty\le\eps_2$, i.e. $(1-\eps_2)B\subset K\subset(1+\eps_2)B$, and assume that along every unit-speed great circle $\gamma$ the function $t\mapsto(\rho\circ\gamma)''(t)$ is $\alpha$-Hölder with constant $M$. If $\per_K$ is constant, then $K$ is a ball.
+\end{corollary}
+
+\begin{proof}
+\newinpaper\ Let $v=\rho\circ\gamma-1$ for a unit-speed great circle $\gamma$, and $0<h\le1$. By Taylor's formula with integral remainder,
+\[
+v(h)+v(-h)-2v(0)-h^2v''(0)=\int_0^h(h-\sigma)\big(v''(\sigma)+v''(-\sigma)-2v''(0)\big)\dd\sigma,
+\]
+whose modulus is at most $2M\int_0^h(h-\sigma)\sigma^\alpha\dd\sigma\le Mh^{2+\alpha}$; similarly $|v(h)-v(-h)-2hv'(0)|\le Mh^{2+\alpha}$. Hence $|v''(0)|\le4\eps_2h^{-2}+Mh^\alpha$ and $|v'(0)|\le\eps_2h^{-1}+Mh^{1+\alpha}$. With $h=(\eps_2/M)^{1/(2+\alpha)}$ (assume $\eps_2\le M$) and \eqref{eq:geod}, $\|\nabla^2\rho\|_\infty\le5M^{2/(2+\alpha)}\eps_2^{\alpha/(2+\alpha)}$ and $\|\nabla\rho\|_\infty\le2M^{1/(2+\alpha)}\eps_2^{(1+\alpha)/(2+\alpha)}$. For $\eps_2$ small enough both are at most $0.09$, and Corollary~\ref{corA1} applies with $r=1$ and the admissible norm $\max(\|h\|_\infty,\|\nabla h\|_\infty,\|\nabla^2h\|_\infty)$.
+\end{proof}
+
+\begin{remark}[regularity]\label{rem:regularity}
+(a) The proof of Theorem~\ref{thmA} uses only $L^\infty$ bounds for $\nabla\rho_i$ and $\nabla^2\rho_i$. For $\rho_i\in C^{1,1}$, Lemma~\ref{lem:diff} holds on almost every great circle and the argument should go through; we have not written out the measure-theoretic details and do not use this extension.
+(b) The $C^2$ hypothesis is natural for this method, but we have no proof that it is necessary. For random single-degree $f\in H_k$, $k=2,\dots,20$, the quantity $\|N(f)-\int N(f)\dd\sigb\|_{H^{1/2}}/(\|f\|_{C^2}\|f\|_{L^2})$, with $\|f\|_{C^2}=\|\nabla f\|_\infty+\|\nabla^2f\|_\infty$, stays between $0.78$ and $1.0$, whereas with $\|f\|_{C^1}$ in place of $\|f\|_{C^2}$ it grows roughly linearly in $k$ (from $1.76$ at $k=2$ to $16.4$ at $k=20$). This suggests, heuristically and numerically only, that no $C^{1,\alpha}$ version with $\alpha<1$ follows from this perturbation argument.
+\end{remark}
+
+\section{Bodies of revolution}\label{sec:revolution}
+
+\subsection{Reduction to one variable}
+A body of revolution is invariant under all rotations about a line $\ell$. If it is origin-symmetric, $\ell$ passes through the origin: otherwise the body is also invariant under the rotations about the parallel line $-\ell$, and the composition of the half-turns about two distinct parallel lines is a non-trivial translation, which leaves no non-empty compact set invariant. So we may take $\ell=\R e_3$ and write $\rho_K(\theta)=R(\theta_3)$ with $R\colon[-1,1]\to(0,\infty)$ even and continuous. For $u\in\Sp$ let $s(u)=\sqrt{1-u_3^2}$.
+
+\begin{lemma}\label{lem:Pformula}
+Let $0<s_1\le1$ and let $R$ be locally Lipschitz on $(-s_1,s_1)$. For $u\in\Sp$ with $s=s(u)<s_1$,
+\[
+\per_K(u)=P(s):=\int_0^{2\pi}\sqrt{R(s\sin t)^2+s^2\cos^2t\,R'(s\sin t)^2}\dd t=4\int_0^s\sqrt{\frac{R(z)^2}{s^2-z^2}+R'(z)^2}\dd z .
+\]
+The function $P$ is continuous on $[0,s_1)$, and $P(0)=2\pi R(0)$. If $R$ is Lipschitz on $[-1,1]$, the same holds for $s\in[0,1]$.
+\end{lemma}
+
+\begin{proof}
+If $s>0$ let $\theta=e_3\times u/|e_3\times u|$ (any unit vector in $u^\perp\cap e_3^\perp$ if $s=0$), and let $\tau\in u^\perp$ be the unit vector orthogonal to $\theta$ with $\langle\tau,e_3\rangle\ge0$. Then $e_3=u_3u+\langle e_3,\tau\rangle\tau$, so $\langle\tau,e_3\rangle=s$ and $\langle\gamma_{\theta,\tau}(t),e_3\rangle=s\sin t$. Thus $\rho(\gamma(t))=R(s\sin t)$ and $\rho_t=s\cos t\,R'(s\sin t)$ for almost every $t$, because $R$ is Lipschitz on $[-s,s]$. This is the first formula. The integrand is invariant under $t\mapsto\pi-t$ and $t\mapsto-t$, and the substitution $z=s\sin t$ on $[0,\pi/2]$ gives the second. For continuity write, with $\xi=s^2-z^2$,
+\begin{equation}\label{eq:AB}
+\frac{P(s)}4=\int_0^s\frac{R(z)\dd z}{\sqrt{s^2-z^2}}+B(s),\qquad B(s)=\int_0^s\frac{R'(z)^2\sqrt{\xi}}{\sqrt{R(z)^2+\xi R'(z)^2}+R(z)}\dd z ,
+\end{equation}
+which follows from $\sqrt{R^2+\xi R'^2}=R+\xi R'^2/(\sqrt{R^2+\xi R'^2}+R)$. The first term equals $\int_0^1R(sw)(1-w^2)^{-1/2}\dd w$, and both terms are continuous in $s$ by dominated convergence.
+\end{proof}
+
+\subsection{The Abel identity}
+For $0\le z\le y$ put
+\[
+\Theta(y,z)=\int_0^1\sqrt{\frac{v}{1-v}}\,\frac{\dd v}{\sqrt{R(z)^2+(y^2-z^2)\,v\,R'(z)^2}} .
+\]
+Since $\int_0^1\sqrt{v/(1-v)}\dd v=\frac\pi2$ and $\int_0^1\sqrt{v/(1-v)}\,v\dd v=\frac{3\pi}8$,
+\begin{equation}\label{eq:Theta}
+0<\Theta(y,z)\le\frac{\pi}{2R(z)},\qquad\Theta(y,y)=\frac{\pi}{2R(y)},\qquad|\pa_y\Theta(y,z)|\le\frac{3\pi}8\,\frac{y\,R'(z)^2}{R(z)^3}.
+\end{equation}
+
+\begin{lemma}[Abel identity]\label{lem:abel}
+Let $R$ be locally Lipschitz on $(-s_1,s_1)$ and $c\in\R$. For $0\le y<s_1$ let $\Lambda_c(y)=\int_0^y\frac{s\,(P(s)/4-\pi c/2)}{\sqrt{y^2-s^2}}\dd s$. Then $\Lambda_c$ is $C^1$ on $[0,s_1)$, $\Lambda_c(0)=0$ and
+\[
+\Lambda_c'(y)=\frac\pi2\big(R(y)-c\big)+\frac y2\int_0^yR'(z)^2\,\Theta(y,z)\dd z .
+\]
+\end{lemma}
+
+\begin{proof}
+For continuous $\varphi$, Fubini and $\int_z^y\frac{s\dd s}{\sqrt{(s^2-z^2)(y^2-s^2)}}=\frac\pi2$ give
+\begin{equation}\label{eq:abel}
+\int_0^y\frac{s}{\sqrt{y^2-s^2}}\int_0^s\frac{\varphi(z)\dd z}{\sqrt{s^2-z^2}}\dd s=\frac\pi2\int_0^y\varphi(z)\dd z .
+\end{equation}
+Apply this to $\varphi=R$ and $\varphi\equiv c$ in \eqref{eq:AB}. In the term with $B$ substitute $s^2=z^2+(y^2-z^2)v$:
+\[
+\Lambda_c(y)=\frac\pi2\int_0^y(R-c)\dd z+\int_0^yR'(z)^2Q(y,z)\dd z,\quad Q(y,z)=\frac{y^2-z^2}{2}\int_0^1\sqrt{\frac v{1-v}}\,\frac{\dd v}{S+R(z)},
+\]
+where $S=\sqrt{R(z)^2+\xi vR'(z)^2}$ and $\xi=y^2-z^2$. Since $\xi vR'^2=(S-R)(S+R)$, we have $\pa_\xi\big(\xi/(S+R)\big)=\frac1{S+R}-\frac{S-R}{2S(S+R)}=\frac1{2S}$, hence $\pa_yQ(y,z)=\frac y2\Theta(y,z)$. Moreover $Q(y,y)=0$ and $\pa_yQ$ is bounded on compact subsets of $\{0\le z\le y<s_1\}$, so differentiation under the integral sign gives the formula, and $\Lambda_c'$ is continuous by dominated convergence.
+\end{proof}
+
+\begin{proposition}[key formula]\label{prop:key}
+Let $R$ be locally Lipschitz on $(-s_1,s_1)$ and $c>0$. Then $P(s)=2\pi c$ for all $s\in[0,s_1)$ if and only if
+\begin{equation}\label{eq:key}
+R(y)=c-\frac y\pi\int_0^yR'(z)^2\,\Theta(y,z)\dd z\qquad\text{for all }y\in[0,s_1).
+\end{equation}
+In this case $c=R(0)$ and $R\le R(0)$ on $(-s_1,s_1)$.
+\end{proposition}
+
+\begin{proof}
+If $P\equiv2\pi c$ on $[0,s_1)$, then $\Lambda_c\equiv0$, and Lemma~\ref{lem:abel} gives \eqref{eq:key}. Conversely, \eqref{eq:key} gives $\Lambda_c'\equiv0$, hence $\Lambda_c\equiv0$ on $[0,s_1)$. Let $\varphi(s)=s(P(s)/4-\pi c/2)$, continuous by Lemma~\ref{lem:Pformula}. Multiplying $\Lambda_c(y)=0$ by $y/\sqrt{x^2-y^2}$ and integrating over $y\in[0,x]$, Fubini and the integral used in \eqref{eq:abel} give $\frac\pi2\int_0^x\varphi=0$ for all $x<s_1$. Hence $\varphi\equiv0$, i.e. $P(s)=2\pi c$ for $0<s<s_1$, and also at $s=0$ by continuity. Finally \eqref{eq:key} at $y=0$ gives $c=R(0)$, and $\Theta>0$ gives $R\le c$.
+\end{proof}
+
+So $K\cap\{|x_3|<s_1|x|\}\subset R(0)B$ whenever the perimeters are constant over the zone. To differentiate \eqref{eq:key} we use the following elementary fact. Let $R$ be locally Lipschitz on $(-s_1,s_1)$, $0\le y_0<y_1<s_1$, and $J(y)=\int_{y_0}^yR'(z)^2\Theta(y,z)\dd z$ for $y\in[y_0,y_1]$. Then $J$ is Lipschitz and, for almost every $y$,
+\begin{equation}\label{eq:Jprime}
+J'(y)=\frac{\pi R'(y)^2}{2R(y)}+\int_{y_0}^yR'(z)^2\,\pa_y\Theta(y,z)\dd z .
+\end{equation}
+Indeed, for $y<y'$, $J(y')-J(y)=\int_y^{y'}R'^2\Theta(y',z)\dd z+\int_{y_0}^yR'^2(\Theta(y',z)-\Theta(y,z))\dd z$; by \eqref{eq:Theta}, $\Theta(y',z)=\pi/(2R(z))+O(y'-z)$ uniformly, so the first term divided by $y'-y$ tends to $\pi R'(y)^2/(2R(y))$ at every Lebesgue point of $R'^2/R$, and the second, divided by $y'-y$, tends to the integral in \eqref{eq:Jprime} by dominated convergence.
+
+\subsection{Proof of Theorem~\ref{thmB}}
+By Lemma~\ref{lem:Pformula} the hypothesis says that $P$ is constant on $[0,s_1)$, and $P(0)=2\pi R(0)$. By Proposition~\ref{prop:key}, $R(y)=R(0)-\frac y\pi J_0(y)$ with $J_0(y)=\int_0^yR'^2\Theta(y,\cdot)$. Suppose that $R$ is not constant on $[0,s_1)$ and let $y_0=\sup\{y<s_1:R\equiv R(0)\text{ on }[0,y]\}<s_1$. Fix $y_1\in(y_0,s_1)$, let $R_{\min}=\min_{[0,y_1]}R>0$, and let $\Lambda$ be the Lipschitz constant of $R$ on $[0,y_1]$. Since $R'=0$ almost everywhere on $[0,y_0]$, for $y\in[y_0,y_1]$ we have $R(y)=R(0)-\frac y\pi J(y)$ with $J$ as in \eqref{eq:Jprime}. Differentiating with \eqref{eq:Jprime}, for almost every $y\in[y_0,y_1]$,
+\begin{equation}\label{eq:quadratic}
+R'(y)\Big(1+\frac{yR'(y)}{2R(y)}\Big)=-\frac1\pi\int_{y_0}^yR'(z)^2\,\Theta(y,z)\dd z-\frac y\pi\int_{y_0}^yR'(z)^2\,\pa_y\Theta(y,z)\dd z .
+\end{equation}
+For $0<h\le y_1-y_0$ let $\mu(h)=\esssup_{[y_0,y_0+h]}|R'|\le\Lambda$. By \eqref{eq:Theta}, for almost every $y\in[y_0,y_0+h]$ the right side of \eqref{eq:quadratic} is at most $A_1h\mu(h)^2$ in absolute value, with $A_1=\frac1{2R_{\min}}+\frac{3y_1^2\Lambda^2}{8R_{\min}^3}$.
+
+\emph{Case (ii).} The bracket in \eqref{eq:quadratic} is at least $1-\frac{2-c_0}2=\frac{c_0}2$, so $\frac{c_0}2\mu(h)\le A_1h\mu(h)^2\le A_1\Lambda h\,\mu(h)$, and $\mu(h)=0$ for $h<c_0/(2A_1\Lambda)$.
+
+\emph{Case (i).} $R'(y_0)=0$: by evenness if $y_0=0$, and because $R$ is constant on $[0,y_0]$ and $C^1$ if $y_0>0$. Hence $\mu(h)\to0$ as $h\to0$, the bracket is at least $\frac12$ for small $h$, and $\frac12\mu(h)\le A_1\Lambda h\,\mu(h)$ forces $\mu(h)=0$ for small $h$.
+
+In both cases $R$ is constant on $[0,y_0+h]$ for some $h>0$, contradicting the definition of $y_0$. So $R\equiv R(0)$ on $[0,s_1)$, and on $(-s_1,s_1)$ by evenness. If $s_1=1$, then $R\equiv R(0)$ on $[-1,1]$ by continuity, so $K=R(0)B$. \qed
+
+\begin{proof}[Proof of Corollary~\ref{corB1}]
+(a) Let the axis be $\R e_3$. The radial function of a convex body containing the origin in its interior is Lipschitz on $\Sp$, and $z\mapsto(\sqrt{1-z^2},0,z)$ is locally Lipschitz on $(-1,1)$, so $R$ is locally Lipschitz on $(-1,1)$. (It need not be Lipschitz up to $\pm1$, as the double cone shows.) The meridian section $D=K\cap\{x_2=0\}$ is a planar convex body symmetric in both coordinate axes, so its upper boundary is the graph of a concave even function, which is nonincreasing on the positive half-axis. As the direction angle $\varphi\in[0,\frac\pi2)$ increases, the boundary point of $D$ in direction $(\cos\varphi,\sin\varphi)$ moves along this graph, or up a vertical boundary segment, towards the $x_3$-axis; so its height $zR(z)$, $z=\sin\varphi$, is nondecreasing in $z\in[0,1)$. Hence $R+zR'\ge0$ almost everywhere, which is (ii) with $c_0=1$. Apply Theorem~\ref{thmB}.
+(b) If $\rho_K$ is $C^1$ on $\Sp\setminus\{\pm e_3\}$, then $R\in C^1(-1,1)$; apply Theorem~\ref{thmB}(i) with $s_1=1$.
+\end{proof}
+
+\begin{remark}[a second proof for convex bodies]\label{rem:secondproof}
+The blind reconstruction gave a shorter argument for convex bodies, which avoids \eqref{eq:quadratic}. If $K$ is convex and $\per_K\equiv2\pi R(0)$, Proposition~\ref{prop:key} gives $K\subset R(0)B$. Every section $K\cap u^\perp$ is then a planar convex body contained in the disc $R(0)B\cap u^\perp$ and has the same perimeter. By Cauchy's formula $\per(C)=\int_0^{2\pi}h_C(\varphi)\dd\varphi$ for planar convex bodies $C$, perimeter is strictly monotone under strict inclusion, so $K\cap u^\perp=R(0)B\cap u^\perp$ for every $u$, and $K=R(0)B$. \newinpaper\ The argument is also zone-local: if $\per_K(u)=2\pi R(0)$ whenever $s(u)<s_1$, then for such $u$ the section $K\cap u^\perp$ only contains points in directions $\theta$ with $|\theta_3|\le s(u)$, where $\rho_K\le R(0)$ by Proposition~\ref{prop:key}; so it equals the disc, and $\rho_K=R(0)$ on $C_u$. Every $\theta$ with $|\theta_3|<s_1$ lies on such a circle, namely on the circle through $\theta$ and the horizontal unit vector orthogonal to $\theta$.
+\end{remark}
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{thmBp}}{Proof of Theorem B'}}
+By Lemma~\ref{lem:Pformula}, $P_1=P_2$ on $[0,s_1)$ for the functions $P_i$ of $R_i$; in particular $R_1(0)=R_2(0)=:c$. Applying Lemma~\ref{lem:abel} to both profiles and subtracting, $g=R_1-R_2$ satisfies
+\[
+g(y)=\frac y\pi\int_0^y\big(\Psi_2(y,z)-\Psi_1(y,z)\big)\dd z,\qquad\Psi_i(y,z)=R_i'(z)^2\,\Theta_i(y,z),
+\]
+where $\Theta_i$ is built from $R_i$. Suppose $g\not\equiv0$ on $[0,s_1)$ and let $y_0=\sup\{y:g\equiv0\text{ on }[0,y]\}$. Then $g'(y_0)=0$ (by evenness if $y_0=0$), and $\Psi_1=\Psi_2$ for $z\le y_0$. Fix $y_1\in(y_0,s_1)$. On $\{0\le z\le y\le y_1\}$ the functions $\Psi_i$ and $\pa_y\Psi_i$ are smooth functions of $(y,z,R_i(z),R_i'(z))$, and $R_i\ge R_{\min}>0$; so $|\Psi_2-\Psi_1|+|\pa_y\Psi_2-\pa_y\Psi_1|\le A_2(|g(z)|+|g'(z)|)$. All functions involved are continuous, so we may differentiate. Using $\Theta_i(y,y)=\pi/(2R_i(y))$, $R_2'=R_1'-g'$ and $R_2=R_1-g$,
+\[
+g'(y)\Big(1+\frac{yR_1'(y)}{R_2(y)}\Big)=\frac1\pi\int_{y_0}^y(\Psi_2-\Psi_1)\dd z+\frac y\pi\int_{y_0}^y(\pa_y\Psi_2-\pa_y\Psi_1)\dd z+\frac y2\Big(\frac{R_1'(y)^2g(y)}{R_1(y)R_2(y)}+\frac{g'(y)^2}{R_2(y)}\Big).
+\]
+On $[y_0,y_0+h]$ let $\mu(h)=\max|g'|$; then $|g|\le h\mu(h)$, and the right side is at most $A_3(h+\mu(h))\mu(h)$. As $h\to0$ the bracket on the left tends to $(zR_1)'(y_0)/R_1(y_0)\ne0$, uniformly on $[y_0,y_0+h]$, so for small $h$ its modulus is at least some $c_1>0$ there, and $c_1\mu(h)\le A_3(h+\mu(h))\mu(h)$. Since $h+\mu(h)\to0$, we get $\mu(h)=0$ for small $h$, contradicting the choice of $y_0$. Hence $R_1=R_2$ on $[0,s_1)$, and on $(-s_1,s_1)$ by evenness. \qed
+
+\section{Proof of Theorem~\ref{thmC}}\label{sec:thmC}
+\subsection{The equation}
+By Lemma~\ref{lem:Pformula} and Proposition~\ref{prop:key} with $s_1=1$ and $c=1$, an even function $R$, Lipschitz on $[-1,1]$, with $R(0)=1$ gives $\per_K\equiv2\pi$ if and only if
+\[
+G(y):=R(y)-1+\frac y\pi\int_0^yR'(z)^2\Theta(y,z)\dd z=0\qquad(0\le y<1);
+\]
+the planes containing the axis ($s=1$) are covered by the continuity of $P$ on $[0,1]$. If $R\equiv1$ on $[0,a]$, then $G=0$ on $[0,a]$, $G$ is Lipschitz, and by \eqref{eq:Jprime}, for almost every $y\in(a,1)$,
+\begin{equation}\label{eq:Gprime}
+G'(y)=\frac{y}{2R(y)}R'(y)^2+R'(y)+E(y),\qquad E(y)=\frac1\pi\int_a^yR'(z)^2\Theta(y,z)\dd z+\frac y\pi\int_a^yR'(z)^2\pa_y\Theta(y,z)\dd z .
+\end{equation}
+So $G\equiv0$ if and only if $\frac{y}{2R}X^2+X+E=0$ with $X=R'(y)$ for almost every $y\in(a,1)$. When $2yE/R\le1$ this quadratic has the roots
+\[
+\Phi_\pm(y,R,E)=\frac Ry\Big(-1\pm\sqrt{1-2yE/R}\Big),\qquad\Phi_+=\frac{-2E}{1+\sqrt{1-2yE/R}} .
+\]
+The \emph{small root} $\Phi_+\approx-E$ is the one selected in the proof of Theorem~\ref{thmB}; the \emph{steep root} $\Phi_-\approx-2R/y$ produces a fold.
+
+\subsection{Construction}
+Let $P=1+2/a$, $c_a=P^2(1+3P^2)$ and $D_a=8c_a$, and let $\eta_0>0$ be so small that for $0<\eta<\eta_0$
+\begin{equation}\label{eq:etaconds}
+(P+D_a)\eta\le\tfrac12,\qquad D_a\eta\le1,\qquad 256\,c_a\eta\le1,\qquad\frac{(8c_a+2P)\eta}{a}+\frac{2\eta}{a^2}\le1 .
+\end{equation}
+Fix such $\eta$. For $X\in L^\infty(0,1)$ let $R_X(y)=1+\int_0^yX$, let $\Theta_X$ and $E_X$ be defined by \eqref{eq:Gprime} with $R=R_X$ and $R'=X$, and let
+\[
+(TX)(y)=\begin{cases}0,&0\le y\le a,\\ \Phi_-\big(y,R_X(y),E_X(y)\big),&a<y\le a+\eta,\\ \Phi_+\big(y,R_X(y),E_X(y)\big),&a+\eta<y\le1.\end{cases}
+\]
+Let $\cS$ be the set of $X\in L^\infty(0,1)$ with $X=0$ on $[0,a]$, $|X+2/a|\le1$ on $(a,a+\eta]$ and $|X|\le D_a\eta$ on $(a+\eta,1]$. A fixed point $X\in\cS$ of $T$ gives a function $R=R_X$ with $G'=0$ almost everywhere on $(a,1)$, hence $G\equiv0$.
+
+\emph{Step 1: a priori bounds (invariance of $\cS$).} Let $X\in\cS$. On the fold $(a,a+\eta]$ we have $-P\le X\le-2/a+1<0$, so $1-P\eta\le R_X\le1$ there. On $(a+\eta,1]$, $|R_X-R_X(a+\eta)|\le D_a\eta$. By \eqref{eq:etaconds}, $\frac12\le R_X\le\frac32$ on $[0,1]$. By \eqref{eq:Theta}, $|\Theta_X|\le\pi/(2R_X)\le\pi$ and $|\pa_y\Theta_X(y,z)|\le\frac{3\pi}8\cdot8X(z)^2=3\pi X(z)^2$, hence
+\[
+|E_X(y)|\le\int_a^yX^2(1+3X^2)\dd z\le\eta P^2(1+3P^2)+D_a^2\eta^2(1+3D_a^2\eta^2)\le c_a\eta+4D_a^2\eta^2\le2c_a\eta,
+\]
+using $D_a\eta\le1$ and $4D_a^2\eta=256c_a^2\eta\le c_a$. Consequently $x:=2yE_X/R_X$ satisfies $|x|\le8c_a\eta\le\frac12$, both roots are real, and $|1-\sqrt{1-x}|\le|x|$. On the fold, $\Phi_-+2R_X/y=(R_X/y)(1-\sqrt{1-x})$, so
+\[
+\Big|\Phi_-+\frac2a\Big|\le\frac{8c_a\eta}{a}+\frac{2|R_X-1|}{y}+2\Big|\frac1y-\frac1a\Big|\le\frac{(8c_a+2P)\eta}{a}+\frac{2\eta}{a^2}\le1 .
+\]
+On $(a+\eta,1]$, $|\Phi_+|\le2|E_X|\le4c_a\eta=\frac12D_a\eta$. So $T\cS\subset\cS$; the bound on the smooth part is improved by the factor $\frac12$, which is the a priori bound.
+
+\emph{Step 2: contraction.} On the compact set $\{a\le z\le y\le1,\ \frac12\le\varrho\le\frac32,\ |\chi|\le P\}$ the integrands $\chi^2\Theta$ and $\chi^2\pa_y\Theta$ of $E$, regarded as functions of $(y,z,\varrho,\chi)$ with $\varrho=R(z)$ and $\chi=R'(z)$, are $C^1$ in $(\varrho,\chi)$ with bounded derivatives (differentiate under the integral in $v$). And $\Phi_\pm$ are $C^1$ in $(R,E)$ on $\{a\le y\le1,\ \frac12\le R\le\frac32,\ |2yE/R|\le\frac12\}$. Hence there is $L<\infty$ such that for $X,Y\in\cS$ and almost every $y$
+\[
+|TX(y)-TY(y)|\le L\int_0^y|X(z)-Y(z)|\dd z .
+\]
+In the norm $\|X\|_*=\esssup_ye^{-2Ly}|X(y)|$, which is equivalent to the $L^\infty$ norm, $\int_0^y|X-Y|\le\|X-Y\|_*e^{2Ly}/(2L)$, so $\|TX-TY\|_*\le\frac12\|X-Y\|_*$. The set $\cS$ is closed, so $T$ has a unique fixed point $X\in\cS$ by the contraction principle. \newinpaper\ This global contraction replaces the local existence and continuation argument of the original write-up; the blind reconstruction used the same device for $a=\frac12$.
+
+\emph{Step 3: properties.} Let $R=R_X$, extended evenly. Since $R_X$ and $E_X$ are continuous in $y$, $X$ is continuous on $[0,a]$, $(a,a+\eta]$ and $(a+\eta,1]$; this gives (i) and (ii), and $R$ is Lipschitz with constant $P$. By Step~1 and Proposition~\ref{prop:key}, $1-(P+D_a)\eta\le R\le R(0)=1$, which gives the inclusions in (iv), and (iii) holds by the first paragraph of this section. $R$ is not constant, since $R'\le-2/a+1<0$ on the fold. On the fold,
+\[
+(zR)'=R+zR'=R+z\Phi_-=-R\sqrt{1-2zE/R}<0,
+\]
+so the height of the meridian curve decreases there; by the proof of Corollary~\ref{corB1}(a), $K$ is not convex. Alternatively, a convex $K$ would be a ball by Corollary~\ref{corB1}(a). \qed
+
+\begin{remark}[structure of the solutions]\label{rem:structure}
+The same computation shows that every Lipschitz profile with constant perimeters satisfies $R'(z)\in\{\Phi_+,\Phi_-\}$ for almost every $z$. The ball corresponds to $R'=\Phi_+$ almost everywhere, by the uniqueness argument of Theorem~\ref{thmB}. The branch may switch at any point where both roots are real, so non-convex Lipschitz solutions are plentiful (numerically, profiles with two folds also work). Convexity, i.e. $zR'\ge-R$, excludes $\Phi_-$, since $z\Phi_-\le-R$ with equality only when the two roots coincide. At the upper corner circle $|z|=a+\eta$ the meridian curve turns the wrong way, so every central section crossing this circle has a curvature measure with a negative atom there.
+\end{remark}
+
+\begin{remark}[numerical confirmation]\label{rem:foldnum}
+The construction was carried out numerically by three independent programs (\S\ref{sec:code}), each recomputing $\per_K$ directly from the profile. For instance, for $a=0.5$ and fold lengths $\eta=0.05$, $0.01$, $0.002$ the deviations $\max_s|P(s)-2\pi|$ are $1.7\times10^{-7}$, $5.7\times10^{-8}$, $1.4\times10^{-8}$ (with $\sup|R-1|=0.19$, $0.040$, $0.0075$ and $\min(zR)'=-1.12$, $-1.04$, $-1.01$), decreasing like the square of the mesh size. The profiles exist up to the pole even for $\eta=0.1$ ($\sup|R-1|=0.35$), beyond the range of the proof. For $a=0.5$, $\eta=0.05$ the perimeters of $20$ central sections were also measured as lengths of inscribed polygons in $\R^3$, without the one-variable reduction: the worst deviation is $5.4\times10^{-5}$ with $4\cdot10^5$ vertices and $1.1\times10^{-5}$ with $1.6\cdot10^6$ vertices, the decrease of order $1/M$ expected from chords cutting the corner circles. The blind reconstruction's implementation reproduces $\per\equiv2\pi$ to $7.9\times10^{-8}$ for $a=0.5$, $\eta=0.01$, also by direct integration over $40$ random planes, and scaling the steep slope by $1.5$ produces deviations of order $10^{-2}$.
+\end{remark}
+
+\begin{remark}[consequences]
+(a) The $C^1$ hypothesis in the theorem of Howard, Nazarov, Ryabogin and Zvavitch and in Theorem~\ref{thmB}(i), and the hypothesis (ii) of Theorem~\ref{thmB}, cannot be replaced by ``Lipschitz''.
+(b) Among star bodies with Lipschitz radial functions, constant section perimeters do not force a ball, even arbitrarily close to $B$ in the Hausdorff metric. So any proof of (E) or (U), local or global, must use convexity, and so must the missing lemma of \S\ref{sec:open}. Formulations of Gardner's question for star bodies without regularity assumptions are answered negatively by Theorem~\ref{thmC}; Gardner's convex formulation and the formulation for $C^1$ star bodies are not affected.
+\end{remark}
+
+\section{Remarks: polytopes and numerical evidence}\label{sec:remarks}
+
+\begin{remark}[polytopes; conditional]\label{rem:polytopes}
+Yaskin's proof of uniqueness among polytopes \cite[\S2, Case~1]{Yas10} takes a vertex $u$ of $P$ such that the line $\R u$ contains no vertex of $Q$, and works in a small cap $\Lambda$ of directions around some $\xi_0\perp u$, chosen so that for $\xi\in\Lambda$ the plane $\xi^\perp$ contains no vertex of $P$ or $Q$ other than possibly $\pm u$. On $\Lambda$ the perimeter of $Q\cap\xi^\perp$ is given by one analytic formula, while that of $P\cap\xi^\perp$ switches between two analytic formulas across the great circle $\{\xi\perp u\}$; the resulting contradiction (Lemmas~2.1 and~2.2 there) concerns $P$ only. If $Q$ is replaced by a ball, the perimeter of $Q\cap\xi^\perp$ is constant and Case~1 applies to every vertex of $P$. This indicates that \emph{no origin-symmetric convex polytope has constant section perimeters}. We checked this against the structure of Yaskin's proof, not line by line, so the statement is conditional on Case~1 using $Q$ only through the analyticity of $\xi\mapsto\per_Q(\xi)$ on $\Lambda$. The hostile audit reached the same reading of \cite{Yas10}.
+\end{remark}
+
+\begin{remark}[numerical evidence]\label{rem:numerics}
+The following experiments are evidence only. (a) \emph{Search among convex bodies.} For $L=6,12,16$ we minimized the scale-free defect $\|\per-\overline{\per}\|_{L^2}/\overline{\per}$ over $\rho=1+f$, $f$ an even spherical polynomial of degree at most $L$ without constant term and with $\|f\|_{L^2(\sigb)}=\delta$ fixed, $\delta\in[0.001,0.05]$, with a penalty for non-convexity (a sampled convexity margin $\ge-10^{-2}$ was accepted as feasible). The defect divided by its value $|P_L(0)|\delta$ in the linear regime never dropped below $0.79$; the dip occurs where the convexity constraint becomes active and the minimizers have $\|\nabla^2f\|_\infty\approx1$, far outside the hypotheses of Theorem~\ref{thmA}. A non-ball solution would drive this ratio to $0$. The runs are local (one to three starts for each $\delta$). (b) \emph{Weighted injectivity at corrugated convex bodies}: see \S\ref{sec:open}. (c) The stability ratios of Remark~\ref{rem:closing} and the bilinear quantity of Remark~\ref{rem:regularity}(b).
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\subsection{The Hausdorff-local question for convex bodies}
+Let $K$ be an origin-symmetric convex body with $(1-\eps)B\subset K\subset(1+\eps)B$. The slopes are small: at a boundary point $x$ with outer normal $\nu$, $\langle x,\nu\rangle\ge1-\eps$ and $|x|\le1+\eps$, so the angle between $x$ and $\nu$ is at most $\arccos\frac{1-\eps}{1+\eps}$, and since $|\nabla\rho_K|/\rho_K$ is the tangent of this angle,
+\begin{equation}\label{eq:slope}
+|\nabla\rho_K|/\rho_K\le2\sqrt\eps/(1-\eps).
+\end{equation}
+The curvatures are not controlled: for $\rho=1+bZ$ with $Z\in H_k$, $\|Z\|_\infty=1$ and $b=c/k^2$, the body is convex for small $c$, within Hausdorff distance $c/k^2$ of $B$, and its section curvatures deviate from $1$ by an amount of order $c$. For such bodies $W-1$ is not small and the linear and nonlinear parts of the perimeter are of the same size.
+
+\begin{ML}
+There are $\eps_1>0$ and a function $\omega$ with $\omega(\eps)\to0$ as $\eps\to0$ such that every origin-symmetric convex body $K$ with $(1-\eps)B\subset K\subset(1+\eps)B$, $\eps\le\eps_1$, and $\per_K$ constant has $\rho_K\in C^2(\Sp)$ and $\|\nabla^2\rho_K\|_\infty\le\omega(\eps)$.
+\end{ML}
+
+(ML) and Corollary~\ref{corA1} settle the existence question in a Hausdorff neighbourhood of the ball: by \eqref{eq:slope}, $\|\nabla\rho_K\|_\infty\le2\sqrt\eps(1+\eps)/(1-\eps)\le0.1(1-\eps)\le0.1\min\rho_K$ and $\|\nabla^2\rho_K\|_\infty\le\omega(\eps)\le0.1\min\rho_K$ for small $\eps$. By Corollary~\ref{cor:holder}, (ML) would follow from a non-quantitative regularity statement: \emph{constant-perimeter origin-symmetric convex bodies close enough to $B$ in the Hausdorff metric have a uniform bound on a Hölder norm of $\nabla^2\rho_K$}. This is an a priori estimate for the nonlinear integral-geometric equation $\per_K\equiv c$, for which we know no regularity theory: $R$ gains half a derivative, but the nonlinear part gains nothing once the weight is not small. Theorem~\ref{thmC} shows that (ML) fails for star bodies, so a proof must use convexity.
+
+A weaker sufficient condition is a weighted X-ray inequality. Along the gauge path of Remark~\ref{rem:convexity}, $\per_{\rho_1}-\per_{\rho_2}=I[\widetilde W(g\circ\pi)]$, $g=\rho_1-\rho_2$, and the Hausdorff-local uniqueness question would follow from
+\[
+\text{(ML-X)}\qquad\|g\|_{L^2(\sigb)}\le C\,\big\|I[\widetilde W(g\circ\pi)]\big\|_{H^{1/2}}
+\]
+uniformly over pairs of origin-symmetric convex bodies $\eps$-close to $B$. Our proof gives this when $\widetilde W-1$ is small together with one fibre derivative. Convexity gives the following.
+
+\begin{lemma}\label{lem:gauge}
+\auditonly\ Let $K$ be an origin-symmetric convex body with $(1-\eps)B\subset K\subset(1+\eps)B$, $\eps\le\frac1{10}$, $\rho_1=\rho_K\in C^2(\Sp)$, $\rho_2\equiv1$ and $1/\rho_s=(1-s)+s/\rho_1$. Put $q_s=(1/\rho_s)_{tt}+1/\rho_s$ along great circles. Then, with an absolute constant $A_4$,
+\begin{enumerate}
+\item[(a)] $q_s=(1-s)+s\,q_1$ and $q_1\ge0$;
+\item[(b)] $\widetilde W=\rho_1^{-1}\int_0^1\rho_s^3\kappa_s\dd s\ge\frac12(1-A_4\eps)$ on $\SSp$;
+\item[(c)] $\int_{C_u}\widetilde W\dd t\le2\pi(1+A_4\eps)$ for every $u\in\Sp$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $1/\rho_s$ is affine in $s$ and $q$ is linear in $1/\rho$; $q_1\ge0$ is convexity (Remark~\ref{rem:convexity}). By Remark~\ref{rem:convexity}, $\rho_s^3\kappa_s/\rho_1=q_s\,a_s$ with $a_s=\rho_s^6/\big((\rho_s^2+\rho_{s,t}^2)^{3/2}\rho_1\big)$. Here $\rho_s\in[1-\eps,1+\eps]$ and $|\rho_{s,t}|/\rho_s=s\rho_s|\rho_{1,t}|/\rho_1^2\le A\sqrt\eps$ by \eqref{eq:slope}, so $a_s=1+O(\eps)$. (b) follows from $q_s\ge1-s$. (c) $\int_{C_u}q_s\dd t=\int_{C_u}\rho_s^{-1}\dd t\le2\pi/(1-\eps)$ because $(1/\rho_s)_{tt}$ integrates to zero over a closed curve, and $q_s\ge0$.
+\end{proof}
+
+So convexity gives a uniform lower bound $\widetilde W\ge\frac12$ and upper bounds for circle averages; only pointwise upper bounds are missing, since curvatures can be large. For general positive weights the inequality (ML-X) is false: Boman \cite{Bom93} constructed smooth positive weights for which the weighted Radon transform in the plane is not injective, and Goncharov and Novikov \cite{GN17} gave an example in $\R^3$ with continuous positive rotation-invariant weights. So (ML-X) must use the geometric origin of $\widetilde W$. Numerically, for convex bodies $\rho=1+bZ_k$ at the edge of convexity ($k\le12$, $\min\widetilde W\approx0.51$), the smallest singular value of $h\mapsto I[\widetilde W(h\circ\pi)]$ from even $L^2$ to $H^{1/2}$ functions of degree at most $16$ stays above $0.61$ times that of $R$, while the linearization $h\mapsto\int_{C_u}\rho\kappa\,h$ degrades as $\min\rho\kappa\to0$. This supports (ML-X), but only for single-harmonic corrugations and finite degrees.
+
+Local arguments near the ball also apply near other bodies, which shows their limitation.
+
+\begin{proposition}\label{prop:infinitesimal}
+\auditonly\ Let $\rho_0\in C^2(\Sp)$ be even and positive, $w_0=\Phi(\rho_0,\nabla\rho_0(\tau),\nabla^2\rho_0(\tau,\tau))$ on $\SSp$, and assume $\|h\|_{L^2}\le C_0\|I[w_0(h\circ\pi)]\|_{H^{1/2}}$ for all even $h\in L^2(\Sp)$. Then there is $\eta_1=\eta_1(C_0,\|\rho_0\|_{C^2},\min\rho_0)>0$ such that even $\rho_1,\rho_2$ with $\|\rho_i-\rho_0\|_{C^2}\le\eta_1$ and $\per_{\rho_1}=\per_{\rho_2}$ coincide.
+\end{proposition}
+
+\begin{proof}
+As in Theorem~\ref{thmA}, $\per_{\rho_1}-\per_{\rho_2}=I[W(g\circ\pi)]$. Since $\Phi$ is smooth for $a>0$ and $\pa_\psi$ acts on its arguments without further derivatives in $\theta$ (proof of Lemma~\ref{lem:weight}), $\|W-w_0\|_\infty+\|\pa_\psi(W-w_0)\|_\infty\le A(\rho_0)\eta_1$. By Lemma~X, $\|g\|\le C_0\|I[(w_0-W)(g\circ\pi)]\|_{H^{1/2}}\le C_0C_XA(\rho_0)\eta_1\|g\|$, so $g=0$ if $\eta_1$ is small.
+\end{proof}
+
+Theorem~\ref{thmA} is the case $\rho_0\equiv1$, $w_0\equiv1$. For smooth strictly convex $\rho_0$ the hypothesis is expected to be equivalent to injectivity of the linearization at $\rho_0$ (by elliptic Fourier integral operator theory, a step we have not checked), so a non-ball solution with injective linearization would be isolated up to dilation, and local arguments near the ball cannot exclude distant solutions.
+
+\subsection{Global questions}
+Both (E) and (U) remain open for convex bodies, and (E) remains open for star bodies with $C^1$ radial functions outside the class of bodies of revolution. Bodies with a finite symmetry group (prism, cube or icosahedral symmetry) do not inherit the Volterra structure of \S\ref{sec:revolution}, and we have no results for them. Finally the higher-dimensional questions of \cite[Question~1]{RYZ12} for $i<k$ are open near the ball as well; Lemma~\ref{lem:diff} and Lemma~X have analogues for the X-ray transform on Grassmannians, which we have not pursued.
+
+\section{Computations}\label{sec:code}
+The directory \texttt{code/} contains the scripts and their outputs (files \texttt{*.txt}). Only one finite computation enters a proof, the bound $T_l^2<1.103^2$ for $l\le200$ in Lemma~\ref{lem:K}, which was done in exact rational arithmetic by two independent scripts; Theorem~\ref{thmA} as a uniqueness statement does not depend on it (Remark~\ref{rem:closing}). All other computations are evidence only. All scripts except \texttt{harmonic\_search.py} and \texttt{weighted\_injectivity.py} run in a few minutes in total. When this paper was prepared, the stored outputs of all other scripts below were reproduced exactly, up to file paths printed in warning messages; the outputs of \texttt{revolution\_branches.py} and \texttt{fold\_3d\_check.py} collect the summary lines of several runs, under headers giving the arguments.
+\begin{sloppypar}
+\begin{itemize}
+\item \texttt{writer\_constants\_check.py} (this paper). Lemma~\ref{lem:mult} against Wigner's explicit sum for $d^l_{k0}(\pi/2)$ in exact arithmetic ($l\le60$); $T_l$ exactly for $l\le400$ (maximum $1.0903297$ at $l=400$), $B(201)=1.1029673$, $B(401)=1.0972196$, and a floating-point comparison $T_l\le B(l)$ up to $l=3000$ (sampled above $l=400$); the identities in the proof of Lemma~\ref{lem:funk} (symbolically), and $s_a$ decreasing towards $2/\pi$ for $a\le5000$; the maximum $0.041477$ of $(k_s-1)^2+(\pa_\psi k_s)^2$ (Lemma~\ref{lem:weight}); the constants $0.27424$, $0.27717$ and $0.984740$ of \S\ref{sec:thmA}.
+\item \texttt{r1\_multipliers.py}, \texttt{r1\_quadrature\_check.py} (blind reconstruction). Eigenvector overlaps against $w_aw_b$ (error $10^{-15}$, $l\le30$), $T_l$ exactly for $l\le200$, and quadrature on $SO(3)$ for the extremizers of Lemma~X ($T_1=0.866025$, $T_2=1.058301$ reproduced).
+\item \texttt{lemmaX\_check.py} (original), \texttt{h1\_multipliers\_constants.py} (hostile audit). Multipliers against spherical harmonics and exact Wigner $d$-functions; the constants $14.572547$ and $0.984740$ of Remarks~\ref{rem:constants} and~\ref{rem:closing}.
+\item \texttt{estimate\_check.py} (original). Lemma~\ref{lem:exact} (error $1.5\times10^{-16}$), Lemma~\ref{lem:diff} against a finite difference ($1.2\times10^{-9}$), and the bilinear quantity of Remark~\ref{rem:regularity}(b).
+\item \texttt{stability\_check.py} (original), \texttt{h2\_theoremA\_check.py} (hostile audit). Random pairs at the edge of the hypotheses of Theorem~\ref{thmA}: weight bounds, Lemma~X with the constant $14.57$, observed stability ratios $0.159$--$0.197$; an adversarial family with high fibre frequencies.
+\item \texttt{r2\_check.py} (blind reconstruction). The curvature identities of Lemma~\ref{lem:weight} symbolically, the numerical maximum $0.041476$, the closing threshold $0.367$ of Remark~\ref{rem:closing}, and stability ratios up to $0.195$.
+\item \texttt{revolution\_check.py} (original), \texttt{r4\_check.py} (blind reconstruction). Lemma~\ref{lem:Pformula} against direct integration in $\R^3$ (errors $10^{-12}$ and $1.8\times10^{-15}$) and Lemma~\ref{lem:abel} ($10^{-9}$ and $3.5\times10^{-17}$).
+\item \texttt{revolution\_branches.py} and \texttt{fold\_3d\_check.py} (original), \texttt{h3\_fold\_independent.py} and \texttt{h3b\_fold\_near\_equator.py} (hostile audit), \texttt{r5\_constants.py}, \texttt{r5\_construct.py} and the profile \texttt{r5\_profile\_z0\_0.5\_eta\_0.01.txt} (blind reconstruction). Remark~\ref{rem:foldnum}. \texttt{revolution\_branches.py} takes the arguments \texttt{a eta N [file.npz]} and can save a profile, which \texttt{fold\_3d\_check.py} reads; the saved profiles are not stored.
+\item \texttt{harmonic\_search.py} with outputs \texttt{search\_L6.txt}, \texttt{search\_L12a.txt}, \texttt{search\_L12b.txt}, \texttt{search\_L16.txt} (original). Remark~\ref{rem:numerics}(a).
+\item \texttt{weighted\_injectivity.py} (original). The singular values quoted in \S\ref{sec:open}.
+\item \texttt{sphere\_tools.py} (original). Quadrature on $\Sp$, real spherical harmonics and great circles, used by several scripts.
+\end{itemize}
+\end{sloppypar}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{ANRY23}
+
+\bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin and V.~Yaskin, \emph{Analysis and geometry near the unit ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity (A.~Koldobsky and A.~Volberg, eds.), Adv. Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468.
+
+\bibitem[Bom93]{Bom93} J.~Boman, \emph{An example of non-uniqueness for a generalized Radon transform}, J. Anal. Math. \textbf{61} (1993), 395--401.
+
+\bibitem[BtD85]{BtD85} T.~Br\"ocker and T.~tom Dieck, \emph{Representations of Compact Lie Groups}, Grad. Texts in Math. \textbf{98}, Springer, New York, 1985.
+
+\bibitem[DLMF]{DLMF} \emph{NIST Digital Library of Mathematical Functions}, F.~W.~J.~Olver et al., eds., \S14.5(i).
+
+\bibitem[Gar06]{Gar06} R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58}, Cambridge Univ. Press, Cambridge, 2006.
+
+\bibitem[Gar26]{Gar26} R.~J.~Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version 3.0, September 14, 2026.
+
+\bibitem[GN17]{GN17} F.~Goncharov and R.~Novikov, \emph{An example of non-uniqueness for Radon transforms with continuous positive rotation invariant weights}, preprint, arXiv:1709.09954.
+
+\bibitem[Gro96]{Gro96} H.~Groemer, \emph{Geometric Applications of Fourier Series and Spherical Harmonics}, Encyclopedia Math. Appl. \textbf{61}, Cambridge Univ. Press, Cambridge, 1996.
+
+\bibitem[HNRZ]{HNRZ} R.~Howard, F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{Determining starlike bodies by the perimeters of their central sections}, preprint (unpublished).
+
+\bibitem[Rus08]{Rus08} A.~Rusu, \emph{Determining starlike bodies by their curvature integrals}, Ph.D. thesis, University of South Carolina, 2008.
+
+\bibitem[RY13]{RY13} D.~Ryabogin and V.~Yaskin, \emph{On counterexamples in questions of unique determination of convex bodies}, Proc. Amer. Math. Soc. \textbf{141} (2013), 2869--2874; arXiv:1201.0544.
+
+\bibitem[RYZ13]{RYZ12} D.~Ryabogin, V.~Yaskin and A.~Zvavitch, \emph{Harmonic analysis and uniqueness questions in convex geometry}, in: Recent Advances in Harmonic Analysis and Applications (D.~Bilyk, L.~De Carli, A.~Petukhov, A.~M.~Stokolos and B.~D.~Wick, eds.), Springer Proc. Math. Stat. \textbf{25}, Springer, New York, 2013, 327--337.
+
+\bibitem[Str81]{Str81} R.~S.~Strichartz, \emph{$L^p$ estimates for Radon transforms in Euclidean and non-Euclidean spaces}, Duke Math. J. \textbf{48} (1981), 699--727.
+
+\bibitem[Yas10]{Yas10} V.~Yaskin, \emph{On perimeters of sections of convex polytopes}, J. Math. Anal. Appl. \textbf{371} (2010), 447--453.
+
+\end{thebibliography}
+
+\end{document}

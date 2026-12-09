@@ -1125,6 +1125,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (sharp constant 2π); Thm B C¹ case known (HNRZ). Blind A (07:27 PT; level 1): R1–R5 proved (C_X ≤ 6.60; stability ≤ 0.2772; my paraphrase
   'is rB' corrected to (c/2π)B). **VERIFIED → N114 PARTIAL, N115 PARTIAL (modest)** (07:28 PT; AUDIT.md; problems.yaml, both sheets, NOTE
   updated; README rebuilt). Paper writer launched (paper/central-section-perimeters/).
+  Paper v1 drafted (08:14 PT; 18 pp.; md5 99972c41… / e4a21aaf…; clean build; flagged new items: zone-local Remark 5.10, Theorem C existence for
+  general fold height, δ² ≤ 0.0429 (stability 0.2743 vs stated 0.2772), proof of Corollary 4.3; blind's K bound off in the 7th digit (paper uses
+  K ≤ 1.103); Lemma 3.5 exact computation l ≤ 200 (not needed for uniqueness); HNRZ unseen; some bibliography from memory); source, STATUS, code
+  committed, main.pdf held back; paper audits launched.
 - mps-inequality (N138, third pass): constructor C (bc-3be42929…): numerical/rigorous search for a counterexample at the critical length
   among sets with many non-integer gaps (a negative answer needs unboundedly many); otherwise extend Corollary E (k-independent constants).
   Constructor C done (06:57 PT; unaudited): no counterexample (large search; free optimum = tapered dilation, ratio to the integer case

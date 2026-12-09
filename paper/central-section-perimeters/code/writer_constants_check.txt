@@ -1,0 +1,31 @@
+(a) multipliers vs Wigner's explicit sum for d^l_{k0}(pi/2), exact rational arithmetic
+   d^l_{k0}(pi/2)^2 == w_a w_b (0 if l+k odd) exactly for all l <= 60, |k| <= l: True
+   max_{l<200} |sum_k w_a w_b - 1| = 0.00e+00
+(b) T_l exactly for l <= 400
+   exact: T_l^2 <= 1.103^2 for all l <= 400: True
+   max_{l<=400} T_l = 1.0903297114 at l = 400
+   T_l, l = 0..8: ['1.000000', '0.866025', '1.058301', '0.901388', '1.078253', '0.910115', '1.084219', '0.913240', '1.086678']
+   T_l increasing along even l <= 400: True
+   coth(pi/2) = 1.0903314107, tanh(pi/2) = 0.9171523357, T_400 = 1.0903297114
+   tail bound B(201) = 1.102967344 (<= 1.103: True; note B(201) > 1.102967)
+   tail bound B(401) = 1.097219553; so also K <= max(max_{l<=400} T_l, B(401)) = 1.0972196
+   d/dx[(2+ln x)/x] = (-log(x) - 1)/x**2
+   min_{1<=l<=3000 (sampled above 400)} (B(l) - T_l) = 1.135e-03 (>0 means the tail bound holds)
+   Wallis-type bounds hold for a <= 5000: True
+   => K <= 1.103, sqrt(K) = 1.0502381, C_X = 2 pi sqrt(K) = 6.59884; numerically K = coth(pi/2), 2 pi sqrt(coth(pi/2)) = 6.56084
+(c) Lemma F
+   f(a+1)/f(a) - 1 has the sign of -32*a**2 - 46*a - 21 over 64*(a + 1)**2*(2*a + 1)*(2*a + 3)
+   4a^2+2a+1 - (2a+1/2+3/(8(2a+1)))^2 = 3*(16*a + 5)/(64*(2*a + 1)**2)
+   min_{a<=5000} s_a = 0.63661977, 2/pi = 0.63661977, s_a decreasing: True
+   C_F = 1/(2 sqrt(2 pi)) = 0.199471
+(d) pointwise bound for (W-1, d_psi W), eps = 0.1
+   sampled sup (k-1)^2 + (d_psi k)^2 = 0.041466; refined = 0.041477
+   sampled sup |k-1| = 0.10336, sup |d_psi k| = 0.20361
+   analytic bounds: 0.0429 (paper), 0.045356 (blind reconstruction); |k-1| <= 0.1049, |d_psi k| <= 0.2066
+   paper's chain: 0.04 + 2*0.1*sqrt(0.0049^2+0.0132^2) + 0.0049^2 + 0.0066^2 = 0.0428836
+(e) closing constants
+   paper, delta^2 = 0.0429: sqrt(K) delta = 0.217529 < sqrt(2/pi) = 0.797885; stability constant = 0.27424
+   blind, delta^2 = 0.045356: sqrt(K) delta = 0.223669 < sqrt(2/pi) = 0.797885; stability constant = 0.27717
+   original write-up: C_X = 14.572547, C_1 C_X = 3.0966663, C_1 C_X eta = 0.984740 (C_1 = 0.2125, eta = 0.318)
+   with the sharp C_F = 0.199471: C_F C_X eta = 0.924363
+   sum form with the paper's sup bounds: 14.5725*(0.1049+0.2066) = 4.5393 < sqrt(8 pi) = 5.0133

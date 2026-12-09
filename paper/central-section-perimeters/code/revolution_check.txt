@@ -1,0 +1,11 @@
+== (R1) one-variable formula vs direct great-circle computation
+  alpha=0.00: direct=6.283185307180  formula=6.283185307180
+  alpha=0.30: direct=6.362053982949  formula=6.362053982949
+  alpha=0.90: direct=6.704967521028  formula=6.704967521028
+  alpha=1.40: direct=6.856099713742  formula=6.856099713742
+== (R2) exact identity R(z) - 1 = Term1 + Term2
+  z=0.1: R(z)-1=+0.0029751000  Term1+Term2=+0.0029751010  (Term1=+0.002981, Term2=-0.000006)
+  z=0.3: R(z)-1=+0.0250479000  Term1+Term2=+0.0250479007  (Term1=+0.025448, Term2=-0.000400)
+  z=0.5: R(z)-1=+0.0609375000  Term1+Term2=+0.0609375001  (Term1=+0.063152, Term2=-0.002214)
+  z=0.7: R(z)-1=+0.0987399000  Term1+Term2=+0.0987398998  (Term1=+0.104148, Term2=-0.005408)
+  z=0.9: R(z)-1=+0.1321191000  Term1+Term2=+0.1321191003  (Term1=+0.141296, Term2=-0.009177)

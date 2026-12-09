@@ -1,0 +1,22 @@
+(a) eigenvector overlaps vs w_a w_b
+   max |overlap - w_a w_b| and |kappa(matrix) - kappa(formula)| over l<=30: 1.0547118733938987e-15
+(b) T_l = sqrt(1+l(l+1)) kappa_l, exact for l <= 200
+   max_{l<=200} T_l = 1.0903246305 at l=200
+   T_l for l=0..10: ['1.000000', '0.866025', '1.058301', '0.901388', '1.078253', '0.910115', '1.084219', '0.913240', '1.086678', '0.914676', '1.087911']
+   T_l even l=50,100,150,200: ['1.090225', '1.090304', '1.090319', '1.090325']
+   T_l odd  l=51,101,151,199: ['0.917066', '0.917130', '0.917142', '0.917147']
+   coth(pi/2) = 1.0903314107, tanh(pi/2) = 0.9171523357
+   exact check T_l <= 1.1030 for all l<=200: True
+   T_l increasing along even l (l<=200): True
+   tail bound for l>200: coth(pi/2) + (2+ln(2l+1))/(pi(l+1/2)) <= 1.102967
+   l=300: T_l=1.09032839  tail-bound=1.09922777  ok=True
+   l=1000: T_l=1.09033114  tail-bound=1.09338610  ok=True
+   l=3000: T_l=1.09033138  tail-bound=1.09146649  ok=True
+   => K := sup_l T_l <= 1.102967 ; sharp R1 constant 2*pi*sqrt(K) <= 6.598743 ; claimed C_X = 14.572547
+(c) Funk constant
+   s_a = sqrt(1+l(l+1)) P_l(0)^2, l=2a: first values ['1.000000', '0.661438', '0.644425', '0.640375', '0.638819', '0.638062']
+   min over a<400: 0.63662002 ; 2/pi = 0.63661977 ; decreasing: True
+   f(a+1)/f(a) < 1  <=>  numerator < 0 (den>0). numerator = -32*a**2 - 46*a - 21 ; den = 16*(2*a + 1)*(2*a + 3)
+   -numerator coefficients (all >= 0 => numerator<0 for a>=0): [32, 46, 21]
+   4a^2+2a+1 - (2a+1/2+3/(8(2a+1)))^2 = 3*(16*a + 5) / 64*(2*a + 1)**2
+   f(0) = 7*pi/16 ; lim f = 1 (Wallis) => f(a) >= 1 => s_a >= 2/pi
