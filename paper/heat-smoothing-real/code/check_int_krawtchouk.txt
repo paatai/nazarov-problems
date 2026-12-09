@@ -1,0 +1,7 @@
+recurrence vs explicit sum, n = 1..60, all m, j: mismatches = 0
+orthogonality, n = 50, m, l < 40: failures = 0
+orthogonality, n = 200, m, l < 40: failures = 0
+
+real	0m0.764s
+user	0m0.712s
+sys	0m0.052s

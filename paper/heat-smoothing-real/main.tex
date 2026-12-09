@@ -1,0 +1,529 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={The heat smoothing conjecture on the Hamming cube: equivalent forms, top tails and narrow spectra},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\newtheorem{problem}[equation]{Problem}
+\theoremstyle{definition}
+\newtheorem{definition}[equation]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+\theoremstyle{plain}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{thmL}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+\newtheorem{innerlem}{Lemma}
+\newenvironment{lemL}[1]{\renewcommand\theinnerlem{#1}\innerlem}{\endinnerlem}
+\newtheorem{innerprop}{Proposition}
+\newenvironment{propL}[1]{\renewcommand\theinnerprop{#1}\innerprop}{\endinnerprop}
+\newtheorem{innercor}{Corollary}
+\newenvironment{corL}[1]{\renewcommand\theinnercor{#1}\innercor}{\endinnercor}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Om}{\Omega}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\auditonly}{\textup{(\textdagger)}}
+\newcommand{\blindonly}{\textup{($\ast$)}}
+\newcommand{\newinpaper}{\textup{(\textdaggerdbl)}}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\arccosh}{arccosh}
+
+\begin{document}
+
+\title[Heat smoothing on the Hamming cube]{The heat smoothing conjecture on the Hamming cube:\\ equivalent forms, top tails and narrow spectra}
+
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42C10; Secondary 47D06, 41A17, 46B20, 65G30}
+\keywords{Hamming cube, heat semigroup, tail spaces, heat smoothing conjecture, Bernstein--Markov inequality, Clarkson's inequalities, analytic semigroups, computer-assisted proof}
+
+\begin{abstract}
+For $1<p<\infty$ the heat smoothing conjecture of Mendel and Naor asserts that every real function $f$ on $\{-1,1\}^n$ whose Walsh spectrum lies in $\{|S|\ge d\}$ satisfies $\|e^{-t\Delta}f\|_p\le Ce^{-cdt}\|f\|_p$, with $c,C>0$ depending only on $p$. It is open for every $p\ne2$. We collect reductions and special cases. The weak form $\|\Delta f\|_p\ge c'd\|f\|_p$ implies the conjecture with $C=2$, by Stein's analyticity sector and Cauchy's formula; this is known in substance. A splitting inequality obtained from Clarkson's inequalities, $\|\Delta g\|_p^r+\|(n-\Delta)g\|_p^r\le n^r\|g\|_p^r$ with $r=\max\{p,p'\}$, shows that for levels $d\ge\theta n$ the weak form, the conjecture, its version with $C=1$, and the dimension-dependent Bernstein inequality $\|\Delta g\|_p\le(1-c)n\|g\|_p$ for polynomials of degree at most $(1-\theta)n$ are equivalent. Through the reflection $f\mapsto f\prod_ix_i$ we obtain, for levels close to $n$, the sharp rate $e^{-dt}$ with $C=K_p^{\,n-d}$, the version with $C=1$ when $n-d\le(n/20)^{1/\alpha_p}$, and, in every Banach space, the version with $C=1$ when $n-d\le\sqrt{n/2}$. In $L^\infty$ the Bernstein constant on polynomials of degree $k$ equals $n$ once $k\ge\pi/(2\arcsin n^{-1/2})$, so this last range is the limit of the method. For spectra in $\{d\le|S|\le d+m\}$ we prove $\|e^{-t\Delta}f\|\le T_m(3)e^{-dt/2}\|f\|$ in every Banach space. Exact rational arithmetic gives explicit symmetric tail functions at $p=6$ showing that the best constant in the weak form is less than $0.36722$, and that the version with $C=1$ fails at $p=6$ with the rate $10/26$ known for $d=1$. The smallest open case is the inequality $\|\Delta g\|_p\le(1-c)n\|g\|_p$ for $\deg g\le\eps n$, which is equivalent to the conjecture on levels $d\ge(1-\eps)n$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The conjecture}
+For $n\ge1$ let $\Om_n=\{-1,1\}^n$ carry the uniform probability measure, let $\E$ be the expectation and $\|f\|_p=(\E|f|^p)^{1/p}$. Every $f:\Om_n\to\R$ has a Walsh expansion $f=\sum_{S\subseteq[n]}\hat f(S)w_S$, where $[n]=\{1,\dots,n\}$ and $w_S(x)=\prod_{j\in S}x_j$. Let $\sigma_jx$ be $x$ with its $j$-th coordinate flipped, $D_jf(x)=\frac12(f(x)-f(\sigma_jx))$ and $\Delta=\sum_{j=1}^nD_j$, so that $\Delta w_S=|S|w_S$ and $e^{-t\Delta}f=\sum_Se^{-t|S|}\hat f(S)w_S$. The \emph{tail space of level $d$} and the space of polynomials of degree at most $k$ are
+\[
+\cT^n_d=\{f:\ \hat f(S)=0\text{ for }|S|<d\},\qquad \cP^n_k=\{g:\ \hat g(S)=0\text{ for }|S|>k\}.
+\]
+Let $\alpha_p=1+\frac2\pi\arctan\frac{|p-2|}{2\sqrt{p-1}}\in[1,2)$. Ivanisvili and Nazarov \cite[Corollary~1.1]{IN22} proved that for each $p>1$ there are $c_1,c_2,c_3>0$ with $\|e^{-t\Delta}f\|_p\le c_1e^{-c_2d\min\{t,t^{1/(2-\alpha_p)}\}}\|f\|_p$ for all $t\ge0$ (their (1.4)), and hence $\|\Delta f\|_p\ge c_3d^{2-\alpha_p}\|f\|_p$ (their (1.5)), for all $f\in\cT^n_d$, and wrote \cite[\S1.3]{IN22}:
+\begin{quote}
+In [13] Mendel and Naor showed that if $f$ takes values in a K-convex Banach space $X$, i.e., $a_{S} \in X$ for all $S \in \{1, \ldots, n\}$, then inequality (1.4) holds with some $\alpha_{p}(X) \in (0,1)$. They asked if $\alpha_{p}(X)$ in the inequalities (1.4) and (1.5) can be replaced by $1$. The question is open even for $X=\mathbb{R}$ and is known as the ``heat smoothing conjecture'' (see [8], where the case $d=1$ has been resolved, and [4], where the conjecture has been resolved for functions with ``narrow'' spectrum).
+\end{quote}
+Here [13], [8] and [4] are \cite{MN14}, \cite{HMO17} and \cite{EI20}. The question goes back to \cite[Remark~5.5]{MN14}. Fix $1<p<\infty$. Each of the following statements is about all $n\ge d\ge1$, all real $f\in\cT^n_d$ and all $t\ge0$, with constants depending only on $p$:
+\begin{align*}
+&\text{(C2)}\qquad \|e^{-t\Delta}f\|_p\le C\,e^{-cdt}\|f\|_p,\\
+&\text{(C1)}\qquad \|e^{-t\Delta}f\|_p\le e^{-cdt}\|f\|_p,\\
+&\text{(W)}\qquad\ \|\Delta f\|_p\ge c'd\,\|f\|_p .
+\end{align*}
+The heat smoothing conjecture (real case) is (C2), which is (1.4) with $\alpha_p$ replaced by $1$. The form (C1) with constant one is question~(3) of \cite[Remark~5.5]{MN14}, and is the form stated in \cite{Zh23}. The \emph{weak form} (W) is (1.5) with $\alpha_p$ replaced by $1$. Clearly (C1) implies (C2), and (C2) implies (W) with $c'=c/C$ (Lemma~\ref{lem:duhamel}). For $p=2$ all three hold with constant $1$, by orthogonality. We use the same names for the statements restricted to a subclass of tail functions (symmetric functions, levels $d\ge\theta n$, and so on).
+
+\subsection{What is known}\label{sec:known}
+Hypercontractivity gives the sharp rate for large times: $\|e^{-t\Delta}f\|_p\le e^{-d(t-t_p)}\|f\|_p$ for $t\ge t_p=\frac12|\log(p-1)|$ (Proposition~\ref{prop:large}; folklore, and the mechanism of Meyer's lemma in \cite{MN14}). For $p\ge2$, Meyer's estimate as presented in \cite{MN14} gives $\|e^{-t\Delta}f\|_p\le e^{-c_pd\min\{t,t^2\}}\|f\|_p$ and $\|\Delta f\|_p\ge c_p\sqrt d\|f\|_p$. Eskenazis and Ivanisvili \cite{EI20} proved, for $p\notin(\frac32,2)\cup(2,3)$ and complex $f\in\cT^n_d$, the bound with constant one
+\begin{equation}\label{eq:EI}
+\|e^{-t\Delta}f\|_p\le e^{-d\tau_p(t)}\|f\|_p,\qquad \tanh\frac{\tau_p(t)}2=\Big(\tanh\frac t2\Big)^{\beta_p},\quad \beta_p=\frac1{2-\alpha_p},
+\end{equation}
+and Ivanisvili and Nazarov extended it to all $p>1$ \cite[Corollary~1.1]{IN22}. Since $\tau_p(t)\asymp t^{\beta_p}$ as $t\to0$, this gives $\|\Delta f\|_p\ge c_pd^{2-\alpha_p}\|f\|_p$. Heilman, Mossel and Oleszkiewicz \cite[Theorem~1.1]{HMO17} settled $d=1$: $\|e^{-t\Delta}f\|_p\le\exp\big(-\frac{2(p-1)}{p^2-2p+2}t\big)\|f\|_p$ for real $f$ with $\E f=0$. For functions with values in a $K$-convex Banach space $X$ and spectrum in $\{d\le|S|\le d+m\}$, Eskenazis and Ivanisvili \cite[Theorem~10]{EI20} proved $\|\Delta f\|_{L^p(X)}\ge c(p,X)\frac dm\|f\|_{L^p(X)}$; this is the ``narrow spectrum'' case, in the weak form. On the side of low degrees, \cite[Corollary~1.3]{IN22} gives the Bernstein--Markov inequality
+\begin{equation}\label{eq:INbern}
+\|\Delta g\|_p\le10\,k^{\alpha_p}\|g\|_p\qquad(g\in\cP^n_k,\ p>1),
+\end{equation}
+and for every Banach space $X$ and $p\in[1,\infty]$, \cite[Theorems~1 and~4]{EI20} give $\|e^{t\Delta}g\|_{L^p(X)}\le T_k(e^t)\|g\|_{L^p(X)}$ and $\|\Delta g\|_{L^p(X)}\le k^2\|g\|_{L^p(X)}$ for $g$ of degree at most $k$, where $T_k$ is the Chebyshev polynomial. The linear Bernstein--Markov inequality $\|\Delta g\|_p\le C_pk\|g\|_p$ is open \cite{DDF25}. Domelevo, Durcik, Fragkiadaki, Klein, Oliveira e Silva, Slav\'ikov\'a and Wr\'obel \cite[Proposition~1.8]{DDF25} proved a version of (C2) with mixed norms, $\|e^{-t\Delta}f\|_p\le e^{-c(p,\eps)td}\|f\|_2^{1-\theta}\|f\|_{p_\eps}^\theta$. Mendel and Naor \cite{MN14} and Volberg \cite{Vol24} treat $K$-convex targets, and Zhang \cite{Zh23} proves sharp noncommutative analogues and writes that ``the scalar case still remains open''. In Gauss space of dimension one, the analogue of (W) holds for all $1<p<\infty$ \cite{EI23}. At the endpoint $p=1$ the weak form fails: Ivanisvili, Vershynin and Xie \cite{IVX24} constructed, for every $c_1<\frac12$, functions $f\in\cT^n_{c_1n}$ with $\|\Delta f\|_1\le C(c_1)\|f\|_1$, and they call the case $1<p<\infty$ ``a major open problem''.
+
+\subsection{Results}\label{sec:results}
+Throughout, $1<p<\infty$, $p'=p/(p-1)$, $r=\max\{p,p'\}$, $K_p=\max\{\sqrt{p-1},1/\sqrt{p-1}\}$, and
+\[
+\omega_p=\pi\min\Big\{\frac1p,\frac1{p'}\Big\},
+\]
+the angle of Stein's analyticity sector. The first result says that the time variable can be dropped from the conjecture.
+
+\begin{thmL}{A}\label{thmA}
+Let $V$ be a linear space of real functions on $\Om_n$ with $\Delta V\subseteq V$, and let $a>0$ be such that $\|\Delta f\|_p\ge a\|f\|_p$ for all $f\in V$. Then
+\[
+\|e^{-t\Delta}f\|_p\le2\,e^{-\kappa_pat}\|f\|_p\qquad(f\in V,\ t\ge0),\qquad \kappa_p=\frac{\ln2}2\sin\omega_p .
+\]
+In particular \textup{(W)} with constant $c'$ implies \textup{(C2)} with $C=2$ and $c=\kappa_pc'$, so the weak form is equivalent to the conjecture. The same holds within every $\Delta$-invariant class, for instance symmetric tail functions.
+\end{thmL}
+
+For $p=6$, $\kappa_6=\frac{\ln2}4=0.1733$. Only (C1) is a priori stronger than (W). The next results show that it is not stronger on levels proportional to $n$.
+
+\begin{lemL}{B}[splitting inequality]\label{lemB}
+For every $g:\Om_n\to\C$,
+\[
+\|\Delta g\|_p^{\,r}+\|(n-\Delta)g\|_p^{\,r}\le n^r\|g\|_p^{\,r},
+\]
+with equality for $g\equiv1$ and for $g=w_{[n]}$.
+\end{lemL}
+
+\begin{thmL}{C}\label{thmC}
+Let $1\le d\le n$ and $a>0$, and suppose that $\|\Delta f\|_p\ge a\|f\|_p$ for all real $f\in\cT^n_d$. Then for all real $f\in\cT^n_d$ and $t\ge0$,
+\[
+\|e^{-t\Delta}f\|_p\le e^{-\lambda t}\|f\|_p,\qquad \lambda=n-(n^r-a^r)^{1/r}\ge\frac{a^r}{r\,n^{r-1}} .
+\]
+\end{thmL}
+
+\begin{corL}{D}\label{corD}
+Fix $\theta\in(0,1]$ and consider the class of real $f\in\cT^n_d$ with $n\ge1$ and $\theta n\le d\le n$. On this class \textup{(W)}, \textup{(C1)} and \textup{(C2)} are equivalent to each other and to the dimension-dependent Bernstein inequality
+\[
+\text{\textup{(B)}}\qquad \|\Delta g\|_p\le(1-c_B)\,n\,\|g\|_p\qquad\text{for all }n\ge1,\ k\le(1-\theta)n\text{ and real }g\in\cP^n_k ,
+\]
+with constants depending only on each other, $p$ and $\theta$. Quantitatively, \textup{(W)} with constant $c'$ gives \textup{(C1)} with
+\[
+c=\frac{1-\big(1-(c'\theta)^r\big)^{1/r}}{\theta}\ \ge\ \frac{c'^{\,r}\theta^{r-1}}r
+\]
+and \textup{(B)} with $c_B=1-(1-(c'\theta)^r)^{1/r}$, and \textup{(B)} gives \textup{(W)} and \textup{(C1)} with $c'=c=c_B$. The same holds within symmetric functions, and within juntas after $n$ is replaced by the number of relevant coordinates \textup{(\S\ref{sec:classes})}.
+\end{corL}
+
+So the regime $d\asymp n$, which the numerics single out as the worst one (\S\ref{sec:numerics}) and where the $p=1$ counterexamples of \cite{IVX24} live, is a single problem: no polynomial of degree at most $(1-\theta)n$ is an approximate eigenfunction of the flip average $\frac1n\sum_jf(\sigma_j\cdot)$ with eigenvalue $-1$ in $L^p$. The proofs use the uniform convexity of $L^p$, which fails at $p=1$, as it must. Next, levels close to $n$.
+
+\begin{thmL}{E}[top tails]\label{thmE}
+Let $1\le d\le n$ and $k=n-d$.
+\begin{itemize}
+\item[(a)] For every $f\in\cT^n_d$ and $t\ge0$, $\|e^{-t\Delta}f\|_p\le K_p^{\,n-d}e^{-dt}\|f\|_p$. The rate is attained by $f=w_S$, $|S|=d$.
+\item[(b)] For every real $f\in\cT^n_d$ and $t\ge0$, $\|e^{-t\Delta}f\|_p\le e^{-(n-10k^{\alpha_p})t}\|f\|_p$ and $\|\Delta f\|_p\ge(n-10k^{\alpha_p})\|f\|_p$. In particular \textup{(C1)} holds with $c=\frac12$ on the class $n-d\le(n/20)^{1/\alpha_p}$.
+\item[(c)] For every Banach space $X$, $q\in[1,\infty]$ and $f:\Om_n\to X$ with $\hat f(S)=0$ for $|S|<d$,
+\[
+\|e^{-t\Delta}f\|_{L^q(X)}\le e^{-nt}T_k(e^t)\|f\|_{L^q(X)}\le2^{\,n-d}e^{-dt}\|f\|_{L^q(X)},\qquad \|e^{-t\Delta}f\|_{L^q(X)}\le e^{-(n-k^2)t}\|f\|_{L^q(X)},
+\]
+and $\|\Delta f\|_{L^q(X)}\ge(n-k^2)\|f\|_{L^q(X)}$. In particular \textup{(C1)} with $c=\frac12$ holds for such $f$ when $n-d\le\sqrt{n/2}$.
+\end{itemize}
+\end{thmL}
+
+Part~(c) cannot be pushed beyond $n-d\asymp\sqrt n$ by its method: in $L^\infty$ the Bernstein constant of $\cP^n_k$ equals $n$ as soon as $k\ge\pi/(2\arcsin n^{-1/2})$, which is less than $\frac\pi2\sqrt n$ (Proposition~\ref{prop:linf}). For $1<p<\infty$ no such obstruction is visible numerically.
+
+\begin{thmL}{F}[narrow spectrum]\label{thmF}
+Let $X$ be a Banach space, $q\in[1,\infty]$, $d\ge1$, $m\ge0$, and let $f:\Om_n\to X$ satisfy $\hat f(S)=0$ unless $d\le|S|\le d+m$. Then
+\[
+\|e^{-t\Delta}f\|_{L^q(X)}\le T_m(3)\,e^{-dt/2}\|f\|_{L^q(X)}\quad(t\ge0),\qquad\text{hence}\qquad\|\Delta f\|_{L^q(X)}\ge\frac d{2T_m(3)}\|f\|_{L^q(X)},
+\]
+where $T_m(3)=\cosh(m\arccosh3)\le(3+2\sqrt2)^m$.
+\end{thmL}
+
+For bounded $m$ this gives the semigroup form, in every Banach space and for $q=1$ and $q=\infty$ as well, at the price of a constant exponential in $m$; \cite[Theorem~10]{EI20} has the better dependence $d/m$ but needs $K$-convexity and gives the weak form. Finally, at $p=6$ the constants must decrease with the level: the rate known for $d=1$ fails at higher levels.
+
+\begin{propL}{G}[certified bounds at $p=6$]\auditonly\label{propG}
+\textup{(a)} There is a real symmetric $f\in\cT^{1600}_{512}$ with $\|\Delta f\|_6<0.36722\cdot512\,\|f\|_6$. Hence the best constant in \textup{(W)} for $p=6$, already among symmetric functions, is less than $0.36722$.
+
+\textup{(b)} There is a real symmetric $f\in\cT^{800}_{128}$ with $\E[(\Delta f)f^5]<0.361404\cdot128\,\E[f^6]$. Hence $\|e^{-t\Delta}f\|_6>e^{-0.361404\cdot128\,t}\|f\|_6$ for all small $t>0$. In particular \textup{(C1)} fails for $p=6$ with the constant $c=\frac{2(p-1)}{p^2-2p+2}=\frac{10}{26}$ of the case $d=1$, and the best constant in \textup{(C1)} for $p=6$ is less than $0.361404$.
+\end{propL}
+
+The proof is a finite computation in exact rational arithmetic (\S\ref{sec:propG}). The hostile audit certified the bounds $0.3673$ in (a) and $\frac{10}{26}$ in (b) with these functions; the six-digit bounds come from our rerun of the same certificate \newinpaper. At $p=1.25$ the analogous bound $0.4847$ is numerical only.
+
+\subsection{The open problem}\label{sec:open-intro}
+The conjecture, its weak form and (C1) remain open for every $p\ne2$. By Corollary~\ref{corD} with $\theta=1-\eps$, the levels $d\ge(1-\eps)n$ form a single problem, and its smallest form is the following.
+
+\begin{problem}\label{prob:L1}
+Are there $\eps,c>0$ depending only on $p$ such that $\|\Delta g\|_p\le(1-c)\,n\,\|g\|_p$ for all $n$ and all real $g\in\cP^n_k$ with $k\le\eps n$?
+\end{problem}
+
+A positive answer is equivalent to (W), and to (C1), on the class $d\ge(1-\eps)n$. It would follow from the linear Bernstein--Markov inequality $\|\Delta g\|_p\le C_pk\|g\|_p$ (with $\eps=1/(2C_p)$), but it needs a linear bound only at the single scale $k\asymp n$; \eqref{eq:INbern} reaches only $k\le(n/20)^{1/\alpha_p}$, and every bound $Ck^\gamma$ with $\gamma>1$ reaches only $k=o(n)$. By Proposition~\ref{prop:linf} it fails in $L^\infty$, and by \cite{IVX24} its analogue for the weak form fails at $p=1$ on levels $c_1n$, $c_1<\frac12$. Any proof must therefore use $1<p<\infty$.
+
+\subsection{Credits, novelty and verification}\label{sec:credits}
+Theorem~\ref{thmA} is known in substance: a sectorial operator with a bounded inverse generates an exponentially stable analytic semigroup, with constants depending only on the sector, the resolvent bound and the norm of the inverse \cite[Theorems~2.5.2 and~2.6.13]{Pazy}. Cauchy's formula on discs in the sector is the device of \cite{EI20}. The sources on the conjecture record only the implication (C2)$\Rightarrow$(W) for tail spaces; the low-degree analogue (a reverse heat bound gives a Bernstein inequality) is a remark in \cite{DDF25}, attributed there to a discussion with Eskenazis. Multiplication by $w_{[n]}$ (Lemma~\ref{lem:refl}) is a standard duality. Lemma~\ref{lemB}, Theorem~\ref{thmC}, Corollary~\ref{corD}, Remark~\ref{rem:uc} and Proposition~\ref{prop:linf} are new as far as we can tell; they are elementary. The statements of Theorem~\ref{thmE} are new as far as we can tell, but they are immediate consequences of \eqref{eq:INbern}, of \cite[Theorems~1 and~4]{EI20} and of Lemma~\ref{lem:refl}. The statement of Theorem~\ref{thmF} is new as far as we can tell; its technique (Chebyshev's extremal property, and the representation of the semigroup by the contractions $T_s$) is that of \cite{EI20}. The large-time facts of \S\ref{sec:large} are known or known in substance. Proposition~\ref{propG} is new as far as we can tell. Our searches covered the works citing \cite{MN14,EI20,IN22,HMO17,EI23,Vol24,DDF25}, arXiv searches for ``heat smoothing'', tail spaces, reverse Bernstein inequalities and Clarkson's inequalities on the cube, and full-text searches of the sources for the reflection $f\mapsto w_{[n]}f$, through December 2026.
+
+The results were checked in two independent ways before this paper was written. A \emph{hostile audit} re-derived every proof of the original write-up and reran its computations. It found no fatal and no serious error; its minor fixes are incorporated here:
+\begin{itemize}
+\item the weak form is assumed for real functions only; Theorem~\ref{thmA} is proved by the audit's argument (Stein's sector and Cauchy's formula), which needs nothing else, and the original contour argument, with the complexification step it needs, is Remark~\ref{rem:contour};
+\item Stein's angle is called $\omega_p$, to avoid a clash with the angle of \cite{EI20} and with $\theta$;
+\item an intermediate inequality in the proof of Corollary~\ref{corD} was false for $d>\theta n$ and is replaced; the statement for juntas needs $w_J$ in place of $w_{[n]}$ (\S\ref{sec:classes});
+\item the lower bound $B_\infty(n,k)\ge\frac23k^2$ for $k\le\sqrt n$ is added to Proposition~\ref{prop:linf}, and the statements about $L^p$ Bernstein constants and about proof strategies are labelled as numerical and heuristic;
+\item the word ``certified'' is reserved for the exact computations of Proposition~\ref{propG}, and an unjustified error estimate is removed.
+\end{itemize}
+The audit also turned the $p=6$ upper bounds of the original write-up, which were high-precision floating-point computations, into proofs by exact rational arithmetic (Proposition~\ref{propG}). A \emph{blind reconstruction}, given only the statements, reproved Theorem~\ref{thmA} (by the contour argument), Lemma~\ref{lemB}, Theorem~\ref{thmC} and Corollary~\ref{corD}, Theorem~\ref{thmE}, Theorem~\ref{thmF}, the lower bound of Proposition~\ref{prop:linf} for $k$ near $\frac\pi2\sqrt n$, and Proposition~\ref{prop:barrier}, and found none of them false. We follow its arguments where they are shorter: the exact constant in Corollary~\ref{corD}, the field-free Chebyshev inequality (Lemma~\ref{lem:cheb}), the exact threshold in Proposition~\ref{prop:linf}, and the barrier example of Proposition~\ref{prop:barrier}. Statements marked \auditonly{} were checked by the hostile audit only, and statements marked \blindonly{} by the blind reconstruction only; statements marked \newinpaper{} are new in this write-up and await audit. Unmarked statements were established by both. The certificate of Proposition~\ref{propG} was rerun for this paper, with identical results.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects standard facts. Sections~\ref{sec:thmA}--\ref{sec:thmF} prove Theorem~\ref{thmA}, Lemma~\ref{lemB} with Theorem~\ref{thmC} and Corollary~\ref{corD}, Theorem~\ref{thmE} with Proposition~\ref{prop:linf}, and Theorem~\ref{thmF}. Section~\ref{sec:large} records the large-time facts, Section~\ref{sec:propG} the certificate, Section~\ref{sec:numerics} the numerical evidence and open problems, and Section~\ref{sec:code} the computations.
+
+\section{Preliminaries}\label{sec:prelim}
+
+For a Banach space $X$ (real or complex) and $q\in[1,\infty]$ we write $L^q(X)=L^q(\Om_n;X)$; $X$-valued functions have Walsh expansions with coefficients in $X$, and $\cT^n_d(X)$, $\cP^n_k(X)$ are defined as above. For $s\in\R$ let $T_sf=\sum_Ss^{|S|}\hat f(S)w_S$, so that $e^{-t\Delta}=T_{e^{-t}}$ and $e^{t\Delta}=T_{e^t}$. A function is \emph{symmetric} if it is invariant under permutations of the coordinates, that is, $f(x)=F(|x|)$ with $|x|=\#\{j:x_j=-1\}$. We use the following standard facts.
+\begin{itemize}
+\item[(F1)] For $s\in[-1,1]$, $T_s$ is a contraction of $L^q(X)$ for every $X$ and $q\in[1,\infty]$. Indeed, for $s\in[0,1]$, $T_sf(x)=\E f(x\eta)$ with independent $\eta_j\in\{-1,1\}$, $\E\eta_j=s$, because $\E w_S(x\eta)=s^{|S|}w_S(x)$; and $T_{-s}f(x)=T_sf(-x)$.
+\item[(F2)] (Bonami \cite{Bon70}, Beckner \cite{Bec75}) For $1<p\le q<\infty$ and $0\le s\le\sqrt{(p-1)/(q-1)}$, $\|T_sh\|_q\le\|h\|_p$ for real or complex $h$.
+\item[(F3)] For $g\in\cP^n_k$: $\|g\|_q\le(q-1)^{k/2}\|g\|_2$ if $q\ge2$, and $\|g\|_2\le(p-1)^{-k/2}\|g\|_p$ if $1<p\le2$. For the first, write $g=T_sT_{1/s}g$ with $s=(q-1)^{-1/2}$ and use (F2) and orthogonality: $\|g\|_q\le\|T_{1/s}g\|_2\le s^{-k}\|g\|_2$. For the second, $(p-1)^{k/2}\|g\|_2\le\|T_{\sqrt{p-1}}g\|_2\le\|g\|_p$.
+\item[(F4)] $\cT^n_d$ and $\cP^n_k$ are finite-dimensional and invariant under $\Delta$, $e^{\pm t\Delta}$ and $T_s$, and so are their symmetric parts.
+\item[(F5)] If $W$ is a Banach space (for instance, finite-dimensional), $B:W\to W$ linear and $\|Bh\|\le b\|h\|$ on $W$, then $\|e^{tB}h\|\le\sum_jt^jb^j\|h\|/j!=e^{bt}\|h\|$ for $t\ge0$.
+\end{itemize}
+
+\begin{lemma}[reflection]\label{lem:refl}
+Let $Mg=w_{[n]}g$. Then $M$ is an isometry of $L^q(X)$, $M^2=I$, $M$ maps $\cP^n_k(X)$ onto $\cT^n_{n-k}(X)$, and
+\[
+\Delta M=M(n-\Delta),\qquad e^{-t\Delta}M=e^{-nt}Me^{t\Delta}.
+\]
+In particular, for $f=Mg$: $\|\Delta f\|=\|(n-\Delta)g\|$ and $\|e^{-t\Delta}f\|=e^{-nt}\|e^{t\Delta}g\|$ in every $L^q(X)$.
+\end{lemma}
+
+\begin{proof}
+$|w_{[n]}|=1$, $w_{[n]}^2=1$ and $w_{[n]}w_S=w_{[n]\setminus S}$, and $|[n]\setminus S|=n-|S|$.
+\end{proof}
+
+\begin{lemma}[derivative test]\label{lem:deriv}
+Let $1<p<\infty$ and let $f$ be real. Then $\phi(t)=\|e^{-t\Delta}f\|_p^p$ is $C^1$ with $\phi'(t)=-p\,\E[(\Delta f_t)|f_t|^{p-2}f_t]$, $f_t=e^{-t\Delta}f$. Consequently, if $\E[(\Delta f)|f|^{p-2}f]<\lambda\|f\|_p^p$, then $\|e^{-t\Delta}f\|_p>e^{-\lambda t}\|f\|_p$ for all small $t>0$; and \textup{(C1)} with constant $c$ holds on a $\Delta$-invariant class if and only if $\E[(\Delta f)|f|^{p-2}f]\ge c\,d\,\|f\|_p^p$ on it.
+\end{lemma}
+
+\begin{proof}
+The space is finite-dimensional and $u\mapsto|u|^p$ is $C^1$ with derivative $p|u|^{p-2}u$, which gives the formula. If $\|e^{-t_j\Delta}f\|_p\le e^{-\lambda t_j}\|f\|_p$ along $t_j\downarrow0$, then $\phi'(0)\le-p\lambda\phi(0)$, i.e.\ $\E[(\Delta f)|f|^{p-2}f]\ge\lambda\|f\|_p^p$. Conversely, the inequality on a $\Delta$-invariant class gives $\phi'\le-pcd\phi$ along the orbit, and Gronwall's lemma gives (C1).
+\end{proof}
+
+\begin{lemma}[Duhamel]\label{lem:duhamel}
+If $\hat f(\emptyset)=0$, then $f=\int_0^\infty e^{-s\Delta}\Delta f\dd s$. Consequently \textup{(C2)} with constants $(C,c)$ on a $\Delta$-invariant class implies \textup{(W)} with $c'=c/C$ on it.
+\end{lemma}
+
+\begin{proof}
+$\int_0^\infty|S|e^{-s|S|}\dd s=1$ for $|S|\ge1$. Then $\|f\|\le\int_0^\infty Ce^{-cds}\|\Delta f\|\dd s=\frac C{cd}\|\Delta f\|$.
+\end{proof}
+
+\begin{lemma}[Chebyshev's inequality, vector-valued]\label{lem:cheb}
+Let $X$ be a real or complex Banach space, $m\ge1$, and $Q$ a polynomial of degree at most $m$ with coefficients in $X$. If $\|Q(s)\|\le M$ for $s\in[-1,1]$, then $\|Q(u)\|\le|T_m(u)|M$ for $|u|\ge1$, and $\|Q'(1)\|\le m^2M$.
+\end{lemma}
+
+\begin{proof}
+Let $s_j=\cos(j\pi/m)$, $0\le j\le m$, and let $\ell_j$ be the Lagrange basis for these nodes, so $Q=\sum_j\ell_jQ(s_j)$. For $u>1$ the numerator $\prod_{i\ne j}(u-s_i)$ of $\ell_j(u)$ is positive and its denominator $\prod_{i\ne j}(s_j-s_i)$ has exactly $j$ negative factors, so $\operatorname{sgn}\ell_j(u)=(-1)^j=T_m(s_j)$ and $\sum_j|\ell_j(u)|=\sum_j\ell_j(u)T_m(s_j)=T_m(u)$. The case $u<-1$ follows from $s_{m-j}=-s_j$. At $u=1=s_0$ the same sign pattern holds for $\ell_j'(1)$, so $\sum_j|\ell_j'(1)|=T_m'(1)=m^2$.
+\end{proof}
+
+This is the classical Chebyshev inequality; \cite{EI20} obtain the same bounds by Hahn--Banach and the Riesz representation theorem.
+
+\section{The weak form implies the conjecture: proof of \texorpdfstring{Theorem~\ref{thmA}}{Theorem A}}\label{sec:thmA}
+
+\emph{Step 1: Stein's sector.} For $|\arg z|\le\omega_p$ the operator $e^{-z\Delta}$ is a contraction of complex $L^p$. This is Stein's theorem for symmetric diffusion semigroups \cite[Chapter~III, \S2, Theorem~1]{St70}, whose sector $|\arg z|<\frac\pi2(1-|\frac2p-1|)$ is $|\arg z|<\omega_p$; the closed sector follows by continuity. On the cube it is Stein's interpolation theorem for analytic families \cite{St56} applied to $\zeta\mapsto e^{-te^{i\gamma\zeta}\Delta}$, $0\le\Rea\zeta\le1$, between $L^1$, where real times give contractions by (F1), and $L^2$, where $e^{-z\Delta}$ is a normal contraction for $\Rea z\ge0$; the case $p>2$ follows by duality.
+
+\emph{Step 2: Cauchy's formula.} Let $t>0$ and $\rho=t\sin\omega_p$. The closed disc $|z-t|\le\rho$ lies in the sector $|\arg z|\le\omega_p$, and $z\mapsto e^{-z\Delta}$ is entire with derivative $-\Delta e^{-z\Delta}$. Hence
+\[
+\Delta e^{-t\Delta}=-\frac1{2\pi i}\oint_{|z-t|=\rho}\frac{e^{-z\Delta}}{(z-t)^2}\dd z,\qquad \|t\Delta e^{-t\Delta}\|_{p\to p}\le\frac t\rho=\frac1{\sin\omega_p}.
+\]
+This bound holds on complex $L^p$, hence on real functions.
+
+\emph{Step 3.} Let $f\in V$ and $t>0$. Then $e^{-t\Delta}f$ is real and lies in $V$, since $V$ is finite-dimensional and $\Delta$-invariant. By the hypothesis and Step~2,
+\[
+\|e^{-t\Delta}f\|_p\le\frac1a\|\Delta e^{-t\Delta}f\|_p\le\frac{1}{at\sin\omega_p}\|f\|_p .
+\]
+At $t_0=2/(a\sin\omega_p)$ this gives $\|e^{-t_0\Delta}|_V\|\le\frac12$.
+
+\emph{Step 4.} For $t\ge0$ write $t=jt_0+s$ with $j\in\N\cup\{0\}$ and $0\le s<t_0$. By (F1), $\|e^{-t\Delta}|_V\|\le\|e^{-t_0\Delta}|_V\|^j\le2^{-j}\le2\cdot2^{-t/t_0}=2e^{-\kappa_pat}$. For the last assertion, apply this to $V=\cT^n_d$, or to its symmetric part, with $a=c'd$. \qed
+
+\begin{remark}[the contour argument]\label{rem:contour}
+The original write-up proves Theorem~\ref{thmA} with the factor $C_p'e^{-\kappa_p'at}$ in place of $2e^{-\kappa_pat}$, where $\kappa_p'=\frac12\sin\frac{\omega_p}2$ and $C_p'=\max\{e,\frac12+\frac1{\pi\sin(\omega_p/2)}\}$ (for $p=6$: $\kappa_6'=0.129$, $C_6'=e$). Let $\phi=\frac\pi2-\frac{\omega_p}2$. Rotating the Laplace integral of the resolvent into the sector of Step~1 gives $\|(z-\Delta)^{-1}\|\le(|z|\sin\frac{\omega_p}2)^{-1}$ on the rays $\arg z=\pm\phi$, and a Neumann series gives $\|(z-\Delta|_{V_\C})^{-1}\|\le\frac2a$ for $|z|\le\frac a2$. Then $e^{-t\Delta}|_{V_\C}$ is written as the integral of $\frac1{2\pi i}e^{-tz}(z-\Delta|_{V_\C})^{-1}$ over the boundary of the region $|\arg z|<\phi$, $|z|>\frac a2$. The Neumann series needs the lower bound on the complexification $V_\C=V+iV$. It follows from the real one: for $w\in\C$, $\int_0^{2\pi}|\Rea(e^{-i\varphi}w)|^p\frac{\dd\varphi}{2\pi}=\gamma_p|w|^p$ with $\gamma_p=\frac{\Gamma((p+1)/2)}{\sqrt\pi\,\Gamma(p/2+1)}$, and $\Delta$ is real, so for $u\in V_\C$
+\[
+\|\Delta u\|_p^p=\gamma_p^{-1}\int_0^{2\pi}\|\Delta\Rea(e^{-i\varphi}u)\|_p^p\frac{\dd\varphi}{2\pi}\ge\gamma_p^{-1}a^p\int_0^{2\pi}\|\Rea(e^{-i\varphi}u)\|_p^p\frac{\dd\varphi}{2\pi}=a^p\|u\|_p^p .
+\]
+The blind reconstruction proved the theorem in this way, with a Gaussian average in place of the circular one and with general contour parameters. The proof above avoids complex functions in $V$ and gives better constants.
+\end{remark}
+
+\begin{remark}[a larger sector]\label{rem:LP}
+By Liskevich and Perelmuter \cite{LP95}, $e^{-z\Delta}$ is a contraction of $L^p$ already for $|\arg z|\le\varphi_p=\frac\pi2-\arctan\frac{|p-2|}{2\sqrt{p-1}}=\frac\pi2(2-\alpha_p)$, and $\varphi_p>\omega_p$ for $p\ne2$. The proof above then gives $\kappa_p=\frac{\ln2}2\sin\varphi_p=\frac{\ln2\,\sqrt{p-1}}p$ \newinpaper; for $p=6$ this is $0.258$.
+\end{remark}
+
+\begin{remark}[$K$-convex targets]\auditonly\label{rem:Kconvex}
+The proof uses only a bounded analytic extension of the semigroup to a sector. For a complex Banach space $X$ and $1<p<\infty$, Pisier's theorem \cite{Pis82} says that $X$ is $K$-convex if and only if there are $\omega>0$ and $M<\infty$ with $\|e^{-z\Delta}\|_{L^p(X)\to L^p(X)}\le M$ for $|\arg z|\le\omega$ and all $n$. With $M$ in Step~2 and $t_0=2M/(a\sin\omega)$, the same argument shows that (W) and (C2) are equivalent for $L^p(X)$-valued tail functions, with constants depending on $p$ and $X$.
+\end{remark}
+
+\section{Proportional levels: Lemma B, Theorem C and Corollary D}\label{sec:propor}
+
+\subsection{The splitting inequality}
+\begin{proof}[Proof of Lemma~\ref{lemB}]
+Let $A=\frac1n\sum_{j=1}^n\sigma_j$, where $\sigma_jg(x)=g(\sigma_jx)$. It is an average of isometries, so $\|A\|_{p\to p}\le1$. Since $D_j=\frac12(I-\sigma_j)$,
+\[
+\Delta=\tfrac n2(I-A),\qquad n-\Delta=\tfrac n2(I+A).
+\]
+Put $u=g$ and $v=Ag$; then $\frac{u-v}2=\frac1n\Delta g$, $\frac{u+v}2=\frac1n(n-\Delta)g$ and $\|v\|_p\le\|u\|_p=\|g\|_p$. Clarkson's inequalities \cite[Theorem~2]{Cl36}, valid in $L^p$ of any measure space with real or complex scalars, state that
+\begin{gather*}
+\Big\|\frac{u+v}2\Big\|_p^p+\Big\|\frac{u-v}2\Big\|_p^p\le\frac12\big(\|u\|_p^p+\|v\|_p^p\big)\qquad(p\ge2),\\
+\Big\|\frac{u+v}2\Big\|_p^{p'}+\Big\|\frac{u-v}2\Big\|_p^{p'}\le\Big(\frac12\|u\|_p^p+\frac12\|v\|_p^p\Big)^{p'-1}\qquad(1<p\le2).
+\end{gather*}
+In both cases the right side is at most $\|g\|_p^r$, because $p(p'-1)=p'$. Multiplying by $n^r$ gives the lemma. For $g\equiv1$, $\Delta g=0$ and $(n-\Delta)g=n$; for $g=w_{[n]}$, $\Delta g=ng$ and $(n-\Delta)g=0$.
+\end{proof}
+
+At $p=2$ the lemma is $|S|^2+(n-|S|)^2\le n^2$. Note also that $\|\Delta\|_{p\to p}\le n$, so the hypothesis of Theorem~\ref{thmC} forces $a\le n$.
+
+\subsection{Proofs of Theorem C and Corollary D}
+\begin{proof}[Proof of Theorem~\ref{thmC}]
+By Lemma~\ref{lemB} and the hypothesis, $\|(n-\Delta)f\|_p^r\le n^r\|f\|_p^r-\|\Delta f\|_p^r\le(n^r-a^r)\|f\|_p^r$ for real $f\in\cT^n_d$. The real space $\cT^n_d$ is invariant under $n-\Delta$, so (F5) gives $\|e^{t(n-\Delta)}f\|_p\le e^{(n^r-a^r)^{1/r}t}\|f\|_p$, that is, $\|e^{-t\Delta}f\|_p=e^{-nt}\|e^{t(n-\Delta)}f\|_p\le e^{-\lambda t}\|f\|_p$. Finally $\lambda=n\big(1-(1-(a/n)^r)^{1/r}\big)$, and $(1-y)^{1/r}\le1-\frac yr$ for $y\in[0,1]$, $r\ge1$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{corD}]
+Write $\Phi(y)=1-(1-y^r)^{1/r}$ for $y\in[0,1]$. The function $y\mapsto(1-y^r)^{1/r}$ describes the unit sphere of $\ell^r_2$ in the first quadrant, so it is concave; hence $\Phi$ is convex with $\Phi(0)=0$, $\Phi(y)/y$ is non-decreasing, and $\Phi(y)\ge y^r/r$.
+
+(W)$\Rightarrow$(C1). Let $f$ be in the class, with level $d\ge\theta n$, and apply Theorem~\ref{thmC} with $a=c'd$; note $c'd\le n$. Then $\lambda=n\Phi(c'd/n)$, so with $x=d/n\in[\theta,1]$,
+\[
+\frac\lambda d=\frac{\Phi(c'x)}x=c'\,\frac{\Phi(c'x)}{c'x}\ge c'\,\frac{\Phi(c'\theta)}{c'\theta}=\frac{\Phi(c'\theta)}\theta\ge\frac{(c'\theta)^r}{r\theta}=\frac{c'^{\,r}\theta^{r-1}}r .
+\]
+(The weaker bound also follows directly: $\lambda\ge\frac{a^r}{rn^{r-1}}=\frac{c'^r}r\big(\frac dn\big)^{r-1}d\ge\frac{c'^r\theta^{r-1}}rd$.)
+
+(C1)$\Rightarrow$(C2) is trivial, (C2)$\Rightarrow$(W) is Lemma~\ref{lem:duhamel}, and (W)$\Rightarrow$(C2) also follows from Theorem~\ref{thmA}.
+
+(W)$\Rightarrow$(B). Let $k\le(1-\theta)n$ and $g\in\cP^n_k$ be real, and put $f=w_{[n]}g\in\cT^n_{n-k}$; its level $n-k\ge\theta n$, so $\|(n-\Delta)g\|_p=\|\Delta f\|_p\ge c'(n-k)\|g\|_p\ge c'\theta n\|g\|_p$ by Lemma~\ref{lem:refl}. Lemma~\ref{lemB} gives $\|\Delta g\|_p\le n(1-(c'\theta)^r)^{1/r}\|g\|_p=(1-\Phi(c'\theta))n\|g\|_p$.
+
+(B)$\Rightarrow$(W), (C1). Let $f\in\cT^n_d$ be real with $d\ge\theta n$, and $g=w_{[n]}f\in\cP^n_{n-d}$, $n-d\le(1-\theta)n$. Then $\|\Delta f\|_p=\|(n-\Delta)g\|_p\ge n\|g\|_p-\|\Delta g\|_p\ge c_Bn\|f\|_p\ge c_Bd\|f\|_p$. By (F5) on $\cP^n_{n-d}$, $\|e^{t\Delta}g\|_p\le e^{(1-c_B)nt}\|g\|_p$, so $\|e^{-t\Delta}f\|_p=e^{-nt}\|e^{t\Delta}g\|_p\le e^{-c_Bnt}\|f\|_p\le e^{-c_Bdt}\|f\|_p$.
+\end{proof}
+
+\subsection{Symmetric functions, juntas, and vector values}\label{sec:classes}
+All operators in these proofs ($w_{[n]}$, $\Delta$, $A$, $e^{\pm t\Delta}$) commute with permutations of the coordinates, so Lemma~\ref{lemB} applied to symmetric functions gives Theorem~\ref{thmC} and Corollary~\ref{corD} within symmetric functions, with (B) for symmetric $g$. Multiplication by $w_{[n]}$ does not preserve juntas. But if $f$ depends only on the coordinates in $J$, $|J|=m$, then $f$ is a function on $\{-1,1\}^J$, and $\Delta$, $e^{-t\Delta}$ and the $L^p$ norms are those of $\{-1,1\}^J$. So every statement above holds for $J$-juntas with $n$ replaced by $m$ and $w_{[n]}$ by $w_J$. In particular, on juntas of level $d\ge\theta m$ (which holds if $d\ge\theta n$), the forms (W), (C1), (C2) are equivalent to $\|\Delta g\|_p\le(1-c_B)m\|g\|_p$ on $\cP^m_k$, $k\le(1-\theta)m$. The same reduction applies to Theorems~\ref{thmE} and~\ref{thmF}.
+
+\begin{remark}[uniformly convex $L^p(X)$]\auditonly\label{rem:uc}
+Let $X$ be a Banach space such that $L^p(X)$ is uniformly convex with modulus $\delta$ (for instance, $X$ uniformly convex and $1<p<\infty$ \cite{Day41}). If $\|\Delta f\|\ge a\|f\|$ on $\cT^n_d(X)$, then $\|e^{-t\Delta}f\|\le e^{-n\delta(2a/n)t}\|f\|$ on $\cT^n_d(X)$. Indeed, for $\|f\|=1$ the vectors $u=f$ and $v=Af$ have norm at most $1$ and $\|u-v\|=\frac2n\|\Delta f\|\ge\frac{2a}n$, so $\frac1n\|(n-\Delta)f\|=\|\frac{u+v}2\|\le1-\delta(\frac{2a}n)$, and (F5) applies to $n-\Delta$ on $\cT^n_d(X)$. On levels $d\ge\theta n$ this is (C1) with constant $\delta(2c'\theta)$.
+\end{remark}
+
+\begin{remark}
+For $d=o(n)$ the factor $(d/n)^{r-1}$ makes Theorem~\ref{thmC} useless, and whether (W) implies (C1) there is open.
+\end{remark}
+
+\section{Top tails: proof of \texorpdfstring{Theorem~\ref{thmE}}{Theorem E}}\label{sec:thmE}
+
+Let $g=w_{[n]}f\in\cP^n_k$, $k=n-d$, so $\|e^{-t\Delta}f\|=e^{-nt}\|e^{t\Delta}g\|$ and $\|\Delta f\|=\|(n-\Delta)g\|$ by Lemma~\ref{lem:refl}.
+
+(a) If $p\ge2$, by (F3) and orthogonality, $\|e^{t\Delta}g\|_p\le(p-1)^{k/2}\|e^{t\Delta}g\|_2\le(p-1)^{k/2}e^{kt}\|g\|_2\le(p-1)^{k/2}e^{kt}\|g\|_p$. If $p\le2$, $\|e^{t\Delta}g\|_p\le\|e^{t\Delta}g\|_2\le e^{kt}\|g\|_2\le(p-1)^{-k/2}e^{kt}\|g\|_p$. In both cases $\|e^{-t\Delta}f\|_p\le K_p^ke^{-(n-k)t}\|f\|_p$. For $f=w_S$, $\|e^{-t\Delta}f\|_p=e^{-dt}$.
+
+(b) Let $B_p(k)=\sup\{\|\Delta h\|_p/\|h\|_p:\ N\ge1,\ 0\ne h\in\cP^N_k\text{ real}\}$; by \eqref{eq:INbern} (stated for complex functions, and for $N<k$ applied with degree $N$), $B_p(k)\le10k^{\alpha_p}$. By (F5) on $\cP^n_k$, $\|e^{t\Delta}g\|_p\le e^{B_p(k)t}\|g\|_p$, so $\|e^{-t\Delta}f\|_p\le e^{-(n-B_p(k))t}\|f\|_p$; and $\|\Delta f\|_p\ge n\|g\|_p-\|\Delta g\|_p\ge(n-B_p(k))\|f\|_p$. If $k\le(n/20)^{1/\alpha_p}$, then $10k^{\alpha_p}\le\frac n2\le n-\frac d2$, so the rate is at least $\frac d2$.
+
+(c) Lemma~\ref{lem:refl} holds in $L^q(X)$. The function $Q(s)=T_sg$ is an $L^q(X)$-valued polynomial of degree at most $k$ in $s$, with $\|Q(s)\|\le\|g\|$ on $[-1,1]$ by (F1), $Q(e^t)=e^{t\Delta}g$ and $Q'(1)=\Delta g$. By Lemma~\ref{lem:cheb}, $\|e^{t\Delta}g\|\le T_k(e^t)\|g\|$ and $\|\Delta g\|\le k^2\|g\|$ (for $k=0$ both are trivial); these are \cite[Theorems~1 and~4]{EI20}. For $x\ge1$ and $k\ge1$, with $b=x+\sqrt{x^2-1}$, $T_k(x)=\frac12(b^k+b^{-k})\le\frac12(b+b^{-1})^k=2^{k-1}x^k$. Hence $\|e^{-t\Delta}f\|\le e^{-nt}T_k(e^t)\|f\|\le2^ke^{-(n-k)t}\|f\|$. Next, (F5) on $\cP^n_k(X)$ gives $\|e^{t\Delta}g\|\le e^{k^2t}\|g\|$, hence the second bound, and $\|\Delta f\|\ge n\|g\|-\|\Delta g\|\ge(n-k^2)\|f\|$. If $k\le\sqrt{n/2}$ then $n-k^2\ge\frac n2\ge\frac d2$. \qed
+
+\smallskip
+Combining (a) with Proposition~\ref{prop:large} and (F1), $\|e^{-t\Delta}f\|_p\le\min\{1,K_p^{\min(d,n-d)}e^{-dt}\}\|f\|_p$ for all $f\in\cT^n_d$. The proof of (b) is sharp at $d=n-1$: $B_p(1)=1$, because $\|L\|_p\le\frac12(\|a+L\|_p+\|a-L\|_p)=\|a+L\|_p$ for linear $L$ and constant $a$, so $\|\Delta f\|_p\ge(n-1)\|f\|_p=d\|f\|_p$ on $\cT^n_{n-1}$, with equality for $w_S$.
+
+\subsection{The Bernstein constant in \texorpdfstring{$L^\infty$}{L-infinity}}
+Let $B_\infty(n,k)=\sup\{\|\Delta g\|_\infty/\|g\|_\infty:\ 0\ne g\in\cP^n_k\text{ real}\}$.
+
+\begin{proposition}\label{prop:linf}
+\textup{(i)} $B_\infty(n,k)\le\min\{k^2,n\}$.
+\textup{(ii)} $B_\infty(n,k)\ge\frac23k^2$ for $1\le k\le\sqrt n$ \auditonly.
+\textup{(iii)} $B_\infty(n,k)=n$ for $k\ge k_*(n):=\dfrac{\pi}{2\arcsin(n^{-1/2})}$, and $k_*(n)<\frac\pi2\sqrt n$ \blindonly.
+Hence $B_\infty(n,k)\asymp\min\{k^2,n\}$.
+\end{proposition}
+
+\begin{proof}
+(i) The bound $k^2$ is \cite[Theorem~4]{EI20}, proved above with Theorem~\ref{thmE}(c), and $\Delta=\frac n2(I-A)$ with $\|A\|_{\infty\to\infty}\le1$ gives $n$.
+
+For $\lambda>0$ let $G_\lambda(x)=T_k(1-2x/\lambda)$ and $g_\lambda(y)=G_\lambda(|y|)$. Since $|y|=\sum_j\frac{1-y_j}2$ and $y_j^2=1$, $g_\lambda\in\cP^n_k$. If $\lambda\ge n$, then $1-2j/\lambda\in[-1,1]$ for $0\le j\le n$, so $\|g_\lambda\|_\infty=G_\lambda(0)=1$. At $\one=(1,\dots,1)$, all $n$ neighbours have $|y|=1$, so $\Delta g_\lambda(\one)=\frac n2(1-G_\lambda(1))$.
+
+(iii) Let $\lambda=2/(1-\cos\frac\pi k)$. Then $1-\frac2\lambda=\cos\frac\pi k$ and $G_\lambda(1)=\cos\pi=-1$, so $\Delta g_\lambda(\one)=n$. And $\lambda\ge n$ if and only if $\sin\frac\pi{2k}\le n^{-1/2}$, that is, $k\ge k_*(n)$. Finally $\arcsin x>x$ for $0<x\le1$ gives $k_*(n)<\frac\pi2\sqrt n$.
+
+(ii) Let $\lambda=n$ and $h=\frac2n$. By Taylor's formula $T_k(1-h)\le1-k^2h+\frac{h^2}2\max_{[1-h,1]}T_k''$, since $T_k'(1)=k^2$. The zeros of $T_k'$ are $\cos\frac{j\pi}k$, $1\le j\le k-1$; by Rolle's theorem the zeros of $T_k''$ and $T_k'''$ lie below $\cos\frac\pi k$, so $T_k''$ is non-decreasing on $[\cos\frac\pi k,1]$. For $k\le\sqrt n$, $\sin\frac\pi{2k}\ge\frac2\pi\cdot\frac\pi{2k}\ge n^{-1/2}$, that is, $\cos\frac\pi k\le1-h$. So $\max_{[1-h,1]}T_k''=T_k''(1)=\frac{k^2(k^2-1)}3$ and
+\[
+\Delta g_n(\one)=\frac n2\big(1-T_k(1-h)\big)\ge\frac n2\Big(\frac{2k^2}n-\frac{2k^4}{3n^2}\Big)=k^2-\frac{k^4}{3n}\ge\frac23k^2 .\qedhere
+\]
+\end{proof}
+
+So the arguments of Theorem~\ref{thmE}(b),(c), which use $\|\Delta f\|\ge n\|g\|-\|\Delta g\|$ or $\|e^{t\Delta}g\|\le e^{B t}\|g\|$, give nothing in $L^\infty$ once $n-d\ge k_*(n)$. That every argument valid in all Banach spaces that passes through a Bernstein bound stops at $n-d\asymp\sqrt n$ is a heuristic consequence. With $\lambda=n$ the same function gives $B_\infty(n,k)\ge n-\frac14-O(\frac1n)$ for $k\ge k_*(n)-\frac12$, which is the form stated in the original write-up. Numerically (a linear program over symmetric polynomials, solved in floating point, \S\ref{sec:code}), $B_\infty(n,k)=n$ already for $k\ge k_{\min}(n)$ with $k_{\min}/\sqrt n=1.40$, $1.35$, $1.333$, $1.325$, $1.32$, $1.314$, $1.311$ at $n=100$, $400$, $900$, $1600$, $2500$, $4900$, $8100$. For $p=6$ the computed symmetric Bernstein constants at $k=0.32n$ are at most $0.72n$ for $n\le400$ (\S\ref{sec:numerics}), so no such obstruction is visible there.
+
+\section{Narrow spectrum: proof of \texorpdfstring{Theorem~\ref{thmF}}{Theorem F}}\label{sec:thmF}
+
+The case $t=0$ is trivial. Fix $t>0$, $\rho=e^{-t}$ and $\sigma=\sqrt\rho$. For $s\in\R$, $T_sf=s^dQ(s)$ with $Q(s)=\sum_{j=0}^ms^jf_{d+j}$, $f_l=\sum_{|S|=l}\hat f(S)w_S$, a polynomial of degree at most $m$ with values in $L^q(X)$. For $s\in[\sigma,1]$, (F1) gives $\|Q(s)\|=s^{-d}\|T_sf\|\le\rho^{-d/2}\|f\|$. The affine map $s\mapsto(2s-1-\sigma)/(1-\sigma)$ sends $[\sigma,1]$ onto $[-1,1]$ and $\rho=\sigma^2$ to $-(1+2\sigma)$. So, by Lemma~\ref{lem:cheb} applied to $Q$ composed with the inverse map (for $m=0$, $Q$ is constant), and since $T_m$ is increasing on $[1,\infty)$,
+\[
+\|e^{-t\Delta}f\|=\rho^d\|Q(\rho)\|\le\rho^dT_m(1+2\sigma)\rho^{-d/2}\|f\|\le T_m(3)e^{-dt/2}\|f\| .
+\]
+The function $\Delta f$ has the same spectral band, so Lemma~\ref{lem:duhamel} gives $\|f\|\le\int_0^\infty T_m(3)e^{-ds/2}\dd s\,\|\Delta f\|=\frac{2T_m(3)}d\|\Delta f\|$. \qed
+
+\section{Large times and the \texorpdfstring{$L^p\to L^2$}{Lp to L2} barrier}\label{sec:large}
+
+These facts are known or known in substance; we include them to delimit the problem.
+
+\begin{proposition}\label{prop:large}
+For $f\in\cT^n_d$ and $t\ge t_p=\frac12|\log(p-1)|=\log K_p$, $\|e^{-t\Delta}f\|_p\le e^{-d(t-t_p)}\|f\|_p$. Consequently, for $\delta>0$ and $t\ge(1+\delta)t_p$, $\|e^{-t\Delta}f\|_p\le e^{-\frac\delta{1+\delta}dt}\|f\|_p$.
+\end{proposition}
+
+\begin{proof}
+For $p\ge2$, (F2) with $(p,q)\to(2,p)$ and $s=e^{-t_p}=(p-1)^{-1/2}$ gives $\|e^{-t\Delta}f\|_p\le\|e^{-(t-t_p)\Delta}f\|_2\le e^{-d(t-t_p)}\|f\|_2\le e^{-d(t-t_p)}\|f\|_p$. For $p<2$, $T_{e^{-t_p}}f\in\cT^n_d$ and (F2) with $(p,q)\to(p,2)$ give $\|e^{-t\Delta}f\|_p\le\|e^{-(t-t_p)\Delta}T_{e^{-t_p}}f\|_2\le e^{-d(t-t_p)}\|T_{e^{-t_p}}f\|_2\le e^{-d(t-t_p)}\|f\|_p$.
+\end{proof}
+
+The bound \eqref{eq:EI} also gives a linear rate on every half-line: $\|e^{-t\Delta}f\|_p\le e^{-c(\tau_0)dt}\|f\|_p$ for $t\ge\tau_0$, with $c(\tau_0)=\inf_{t\ge\tau_0}\tau_p(t)/t\asymp\tau_0^{\beta_p-1}$, and its large-time loss is smaller than the hypercontractive one: $\tau_p(t)=t-\log\beta_p+o(1)$ as $t\to\infty$, and $\beta_p\le K_p$ for all $p$ \auditonly. (Both sides are invariant under $p\mapsto p'$; for $p\ge2$ and $u=\sqrt{p-1}$ one has $\pi(2-\alpha_p)=4\arctan(1/u)$, and $\beta_p\le u$ is $\arctan v\ge\frac\pi4v$ for $v=1/u\in(0,1]$, true by concavity.) Nothing in the window $\frac1d\ll t\ll1$ follows, and the hypercontractive route cannot enter it.
+
+\begin{proposition}\label{prop:barrier}
+Let $d\ge1$ be fixed and $f_{n,a}=w_{[d]}\prod_{i=d+1}^n(1+ax_i)\in\cT^n_d$, $0<a<1$. If $1<p<2$ and $s>\sqrt{p-1}$, then $\sup_{n,a}\|T_sf_{n,a}\|_2/\|f_{n,a}\|_p=\infty$; if $p>2$ and $s>1/\sqrt{p-1}$, then $\sup_{n,a}\|T_sf_{n,a}\|_p/\|f_{n,a}\|_2=\infty$. For $s$ at most these thresholds the ratios are at most $1$ by \textup{(F2)}.
+\end{proposition}
+
+\begin{proof}
+$T_sf_{n,a}=s^dw_{[d]}\prod_{i>d}(1+sax_i)$ and $|w_{[d]}|=1$, so by independence $\|T_sf_{n,a}\|_2/\|f_{n,a}\|_p=s^d\phi(a)^{n-d}$ with
+\[
+\phi(a)=\frac{(1+s^2a^2)^{1/2}}{\big(\frac12(1+a)^p+\frac12(1-a)^p\big)^{1/p}}=1+\frac{s^2-(p-1)}2a^2+O(a^4).
+\]
+If $s^2>p-1$, then $\phi(a)>1$ for small $a$, and the ratio tends to infinity as $n\to\infty$. For $p>2$ the ratio $\|T_sf\|_p/\|f\|_2$ has the factor $1+\frac{(p-1)s^2-1}2a^2+O(a^4)$ in place of $\phi(a)$.
+\end{proof}
+
+With $s=e^{-t}$: no smoothing from $L^p$ to $L^2$ (or from $L^2$ to $L^p$) on tail spaces beyond hypercontractivity is possible for $t<t_p$, uniformly in $n$. So this route covers exactly $t\ge t_p$, while by Theorem~\ref{thmA} the whole difficulty is the window $\frac1d\ll t\ll1$.
+
+\section{The certificate: proof of \texorpdfstring{Proposition~\ref{propG}}{Proposition G}}\label{sec:propG}
+
+\subsection{Symmetric tail functions in exact arithmetic}
+A symmetric function is $f(x)=F(|x|)$, $|x|=\#\{j:x_j=-1\}$. A point with $|x|=j$ has $j$ neighbours with $|x|=j-1$ and $n-j$ with $|x|=j+1$, so
+\[
+2(\Delta F)(j)=nF(j)-jF(j-1)-(n-j)F(j+1),\qquad \E\,\Psi(f)=2^{-n}\sum_{j=0}^n\binom nj\Psi(F(j)).
+\]
+Let $K_m(j)$ be the value of $\sum_{|S|=m}w_S(x)$ at $|x|=j$, the coefficient of $z^m$ in $(1-z)^j(1+z)^{n-j}$. These are integers, with $K_0=1$, $K_1(j)=n-2j$ and $(m+1)K_{m+1}=(n-2j)K_m-(n-m+1)K_{m-1}$, and $\sum_j\binom njK_m(j)K_l(j)=2^n\binom nm\mathbf 1_{m=l}$. A symmetric $f$ lies in $\cT^n_d$ if and only if $\sum_j\binom njF(j)K_m(j)=0$ for $m<d$.
+
+\subsection{The certificate}
+For each cell $(n,d)$ the script \texttt{exact\_p6\_check.py} does the following.
+\begin{enumerate}
+\item A floating-point minimization (L-BFGS-B from fixed starts, random seed $11$) of $\|\Delta f\|_6/\|f\|_6$, or of $\E[(\Delta f)f^5]/\E[f^6]$, over symmetric tail functions produces a candidate. It is projected onto the tail space in \texttt{mpmath} at $0.31n+40$ digits, using an orthonormal basis of the constraint space computed by the Lanczos process; this gives values $F_0(j)$.
+\item Each $F_0(j)$ is an exact binary rational. After multiplication by a common power of $2$ they become integers $A_j$; no rounding takes place.
+\item With $L=\operatorname{lcm}_{m<d}2^n\binom nm$ and $\nu_m=\sum_j\binom njA_jK_m(j)$, the integers
+\[
+G_j=LA_j-\sum_{m<d}\nu_m\frac L{2^n\binom nm}K_m(j)
+\]
+satisfy $\sum_j\binom njG_jK_m(j)=0$ exactly for every $m<d$ (asserted in the script). So $G$ is, exactly, a symmetric tail function of level $d$.
+\item With $H_j=nG_j-jG_{j-1}-(n-j)G_{j+1}=2(\Delta G)(j)$, the identities
+\[
+\Big(\frac{\|\Delta G\|_6}{\|G\|_6}\Big)^6=\frac{\sum_j\binom njH_j^6}{64\sum_j\binom njG_j^6},\qquad \frac{\E[(\Delta G)G^5]}{\E[G^6]}=\frac{\sum_j\binom njH_jG_j^5}{2\sum_j\binom njG_j^6}
+\]
+involve only integers, because $6$ is even. The script compares them with $(cd)^6$, respectively $cd$, for a given rational $c$, in exact integer arithmetic.
+\end{enumerate}
+Steps~1 and~2 only produce the candidate; the proof is Steps~3 and~4. The integer Krawtchouk recurrence of the script agrees with the explicit sum $\sum_i(-1)^i\binom ji\binom{n-j}{m-i}$ for all $n\le60$, and the orthogonality relations hold exactly for $n\in\{50,200\}$ and $m,l<40$ \newinpaper{} (\texttt{check\_int\_krawtchouk.py}).
+
+\subsection{Results}
+Table~\ref{tab:cert} lists the certified cells. Proposition~\ref{propG}(a) is the cell $(1600,512)$; part~(b) is the cell $(800,128)$ together with Lemma~\ref{lem:deriv}. The Krawtchouk moments of $F_0$, relative to $\sum_j\binom nj|F_0(j)K_m(j)|$, are below $10^{-71}$, $10^{-102}$, $10^{-163}$, $10^{-287}$ and $10^{-300}$ for $n=100$, $200$, $400$, $800$, $1600$, so the exact projection in Step~3 is a negligible correction: the exact ratios agree with the floating-point ones to $13$ or more digits. This precision is needed. When the audit first rounded $F_0$ to $40$ significant digits, the exact projection produced, at $n=400$, an edge-dominated function with ratio $0.994\,d$; the $L^2$ projection onto the tail space is unbounded on $L^6$ by a factor exponential in $n$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{cccccc}
+\toprule
+$(n,d)$ & quantity & exact value & certified bound & sign changes & mass at $|x|\approx$\\
+\midrule
+$(100,32)$ & $\|\Delta f\|_6/(d\|f\|_6)$ & $0.46897522\ldots$ & $0.468976$ & $32$ & $5$--$12$\\
+$(200,64)$ & $\|\Delta f\|_6/(d\|f\|_6)$ & $0.42593853\ldots$ & $0.425939$ & $64$ & $14$--$17$\\
+$(400,128)$ & $\|\Delta f\|_6/(d\|f\|_6)$ & $0.39773195\ldots$ & $0.397732$ & $132$ & $33$--$37$\\
+$(800,256)$ & $\|\Delta f\|_6/(d\|f\|_6)$ & $0.37913793\ldots$ & $0.379138$ & $260$ & $73$--$93$\\
+$(1600,512)$ & $\|\Delta f\|_6/(d\|f\|_6)$ & $0.36721920\ldots$ & $0.36722$ & $516$ & $154$--$162$\\
+$(400,96)$ & $\E[(\Delta f)f^5]/(d\E f^6)$ & $0.37310488\ldots$ & $0.373105$ & $100$ & $53$--$69$\\
+$(800,128)$ & $\E[(\Delta f)f^5]/(d\E f^6)$ & $0.36140366\ldots$ & $0.361404$ & $156$ & $156$--$162$\\
+\bottomrule
+\end{tabular}
+\caption{Certified cells at $p=6$ (exact rational arithmetic). The ``exact value'' is computed from the exact integer sums in $60$-digit arithmetic (with a sixth root in the first five rows) and truncated; the ``certified bound'' was checked by integer comparison \newinpaper{}; the hostile audit certified $0.46898$, $0.42594$, $0.39774$, $0.37914$, $0.3673$ and $\frac{10}{26}$ for the last two rows. The last two columns describe the function: the number of sign changes of $G$, and the Hamming weights between the $5\%$ and $50\%$ quantiles of the $L^6$ mass of $F_0$ (the other half of the mass sits near the mirror images $n-|x|$).}\label{tab:cert}
+\end{table}
+
+For $p=1.25$ the same procedure gives $\|\Delta f\|_{1.25}/(d\|f\|_{1.25})=0.484623$ at $(n,d)=(1600,256)$ in $536$-digit floating point, but the fractional power prevents an exact evaluation, and we regard this value as numerical; interval arithmetic would make it a proof.
+
+\section{Numerical evidence and open problems}\label{sec:numerics}
+
+The computations of this section are evidence only. They are local optimizations (L-BFGS-B from several starts), so the minima reported are upper bounds for the true infima within each class; the values for symmetric functions use the accurate tail-space basis of \S\ref{sec:propG}.
+\begin{itemize}
+\item \emph{All real functions, $3\le n\le12$} ($2^n$ unknowns, $p\in\{1.25,1.5,3,4,6\}$). No counterexample to (W) was found. The smallest values of $\|\Delta f\|_p/(d\|f\|_p)$ are $0.714$ at $p=6$ (attained at $d=4$) and $0.839$ at $p=1.25$ ($d=3$); $d=n-1$ gives exactly $1$, as Theorem~\ref{thmE}(b) predicts. At $n=12$ the symmetric optimum is within $6\%$ of the general one.
+\item \emph{Symmetric functions, $n\le1600$.} For fixed $d$ the ratios hardly depend on $n$ (for $p=6$, $d=16$: $0.503$, $0.493$, $0.489$, $0.487$ at $n=100$, $200$, $400$, $800$), consistent with the Gaussian result \cite{EI23}. The worst levels are proportional to $n$, $d/n\approx0.15$--$0.35$. At fixed $d/n$ the ratio still decreases in $n$: for $p=6$, $d=0.32n$, it is $0.469$, $0.426$, $0.398$, $0.379$, $0.367$ at $n=100$, $200$, $400$, $800$, $1600$ (Table~\ref{tab:cert}); for $p=1.25$, $d=0.16n$, it is $0.653$, $0.591$, $0.544$, $0.509$, $0.485$. The decrements shrink roughly geometrically, and extrapolation suggests positive limits near $0.345$ and $0.42$, but slow decay to $0$ cannot be excluded. For $p>2$ the extremal mass sits near Hamming weight $0.1n$ (and its mirror image), for $p<2$ it spreads over the bulk; in both cases the extremizers have about $d$ sign changes. The analogous minima of the Poincar\'e quotient $\E[(\Delta f)|f|^{p-2}f]/(d\|f\|_p^p)$ fall from about $0.58$ at $d=1$ to $0.361$ at $(800,128)$ for $p=6$ (Proposition~\ref{propG}(b)): the constant in (C1) must decrease with the level.
+\item \emph{Symmetric Bernstein constants.} For symmetric $g$ of degree $k=0.32n$ and $p=6$ the largest computed ratios $\|\Delta g\|_6/\|g\|_6$ are $2.09k$, $2.18k$, $2.23k$ at $n=100$, $200$, $400$, that is, at most $0.72n$; at $k=0.16n$ they are at most $1.90k$. So Problem~\ref{prob:L1} for symmetric functions (a discrete Freud-type inequality for the binomial weight) looks true numerically, with $\eps\approx0.3$ and $c\approx0.28$.
+\item \emph{The Stroock--Varopoulos route.} For real $f$, $\E[(\Delta f)|f|^{p-2}f]\ge\frac{4(p-1)}{p^2}\E[h\Delta h]$ with $h=|f|^{p/2}\operatorname{sgn}f$, so (C1) would follow if $h$ kept a fixed fraction of its $L^2$ mass at levels at least $d$; for $d=1$ this is the method of \cite{HMO17}. Over symmetric tail functions with $p=6$ and $n=200$, the smallest fraction found is $0.70$, $0.48$, $0.13$, $2.9\cdot10^{-3}$, $1.0\cdot10^{-6}$ for $d=2$, $4$, $8$, $16$, $32$ (similar for $p=1.5$ and $3$), while the Poincar\'e quotient stays near $0.4d$. This method does not reach large levels.
+\end{itemize}
+
+Besides Problem~\ref{prob:L1}, we record two problems.
+
+\begin{problem}\label{prob:sym}
+Prove Problem~\ref{prob:L1} for symmetric $g$: $\|\Delta g\|_p\le(1-c)n\|g\|_p$ for symmetric $g\in\cP^n_k$, $k\le\eps n$. By Corollary~\ref{corD} within symmetric functions, this is equivalent to (W), and to (C1), for symmetric tail functions of level $d\ge(1-\eps)n$.
+\end{problem}
+
+\begin{problem}\label{prob:window}
+Show that $\|e^{-t\Delta}f\|_p\le\frac12\|f\|_p$ for $t=\kappa/d$, all $n\ge d$ and all real $f\in\cT^n_d$, with $\kappa$ depending only on $p$. By Theorem~\ref{thmA} and the semigroup property this is equivalent to the conjecture. Numerically the largest ratios found at $t=1/d$ are at most $0.70$.
+\end{problem}
+
+\section{Computations}\label{sec:code}
+The directory \texttt{code/} contains the scripts and their outputs as text files. The certificate of Proposition~\ref{propG} and the checks of the verification passes were rerun for this paper, single-threaded at low priority, and reproduced the stored outputs, apart from timing lines, the names of the output fields of \texttt{exact\_p6\_check.py} (they changed when the second mode was added), and two values of a randomized local maximization in \texttt{checks\_A.py} (the stored output was produced in two runs, so the random stream differs; all values stay below the bound tested). The optimizations of \S\ref{sec:numerics} were not rerun; their stored outputs are included. The origin of each file is given in parentheses.
+\begin{sloppypar}
+\begin{itemize}
+\item \texttt{exact\_p6\_check.py} (hostile audit; data path set to the script's directory), outputs \texttt{exact\_p6\_check.txt}, \texttt{exact\_p6\_poincare.txt}, \texttt{exact\_p6\_check\_v1\_40digits.txt} (the first attempt with $40$-digit rounding, superseded), and the reruns \texttt{rerun\_exact\_p6\_check.txt}, \texttt{rerun\_exact\_p6\_poincare.txt}, \texttt{rerun\_exact\_p6\_sixdigit.txt} (for this paper). Proposition~\ref{propG} and Table~\ref{tab:cert}. Usage: \texttt{python3 exact\_p6\_check.py 1600:512:0.36722 800:128:0.361404:P}. It imports \texttt{sym\_u.py} and \texttt{hs\_common.py}.
+\item \texttt{check\_int\_krawtchouk.py}, output \texttt{check\_int\_krawtchouk.txt} (new for this paper \newinpaper). The integer Krawtchouk recurrence of the certificate.
+\item \texttt{checks\_A.py}, outputs \texttt{checks\_A\_part1.txt}, \texttt{checks\_A\_part2.txt} and the rerun \texttt{rerun\_checks\_A.txt} (hostile audit). Numerical checks of Clarkson's inequalities and Lemma~\ref{lemB}, Lemma~\ref{lem:refl}, Stein's sector, the resolvent and Cauchy bounds of \S\ref{sec:thmA}, Theorem~\ref{thmF} against a linear program, the $L^\infty$ example, $\beta_p\le K_p$, Theorem~\ref{thmE}, and the inequality chain of Corollary~\ref{corD}.
+\item \texttt{r1\_sector\_constants.py}, \texttt{r2\_r4\_cube\_checks.py}, \texttt{r6\_r7\_chebyshev\_checks.py}, \texttt{r8\_linf\_bernstein\_lp.py}, \texttt{r8\_threshold.py}, with outputs (blind reconstruction). The angles $\omega_p$, $\varphi_p$ and the contour constants; Lemma~\ref{lemB} by adversarial maximization, the constant of Corollary~\ref{corD}, Theorem~\ref{thmE}(a) and Proposition~\ref{prop:barrier} by brute force; Lemma~\ref{lem:cheb} and vector-valued checks of Theorems~\ref{thmE}(c) and~\ref{thmF}; the linear program for $B_\infty(n,k)$ and the threshold $k_{\min}(n)$ of \S\ref{sec:thmE}.
+\item \texttt{hs\_common.py}, \texttt{sym\_u.py}, \texttt{verify\_sym.py}, \texttt{test\_basis.py}, \texttt{scan\_general.py}, \texttt{sym\_bernstein.py}, \texttt{nl\_test.py}, with outputs \texttt{verify\_cells.jsonl}, \texttt{gen\_scan\_n10.json}, \texttt{gen\_scan\_n11\_12.json}, \texttt{symu\_n*.json}, \texttt{sym\_bernstein.jsonl}, \texttt{nl\_test\_n200.jsonl}, and \texttt{README\_code\_A.md} (original write-up); the hostile audit's reruns \texttt{rerun\_test\_basis.txt}, \texttt{rerun\_verify\_sym.txt}, \texttt{rerun\_scan\_general\_n3\_6.*}. The numerics of \S\ref{sec:numerics}.
+\item \texttt{novelty\_arxiv\_queries.txt} (hostile audit): the arXiv queries of the novelty search.
+\end{itemize}
+\end{sloppypar}
+The scripts need Python~3 with \texttt{numpy}, \texttt{scipy} and \texttt{mpmath}.
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{DDF25}
+
+\bibitem[Bec75]{Bec75} W.~Beckner, \emph{Inequalities in Fourier analysis}, Ann. of Math. (2) \textbf{102} (1975), no.~1, 159--182.
+
+\bibitem[Bon70]{Bon70} A.~Bonami, \emph{\'Etude des coefficients de Fourier des fonctions de $L^p(G)$}, Ann. Inst. Fourier (Grenoble) \textbf{20} (1970), no.~2, 335--402.
+
+\bibitem[Cl36]{Cl36} J.~A.~Clarkson, \emph{Uniformly convex spaces}, Trans. Amer. Math. Soc. \textbf{40} (1936), no.~3, 396--414.
+
+\bibitem[Day41]{Day41} M.~M.~Day, \emph{Some more uniformly convex spaces}, Bull. Amer. Math. Soc. \textbf{47} (1941), 504--507.
+
+\bibitem[DDF25]{DDF25} K.~Domelevo, P.~Durcik, V.~Fragkiadaki, O.~Klein, D.~Oliveira e Silva, L.~Slav\'ikov\'a and B.~Wr\'obel, \emph{Dimension-free estimates for low degree functions on the Hamming cube}, Studia Math. \textbf{280} (2025); arXiv:2401.07699.
+
+\bibitem[EI20]{EI20} A.~Eskenazis and P.~Ivanisvili, \emph{Polynomial inequalities on the Hamming cube}, Probab. Theory Related Fields \textbf{178} (2020), 235--287; arXiv:1902.02406. (Theorem numbers refer to the arXiv version.)
+
+\bibitem[EI23]{EI23} A.~Eskenazis and P.~Ivanisvili, \emph{Sharp growth of the Ornstein--Uhlenbeck operator on Gaussian tail spaces}, Israel J. Math. \textbf{253} (2023); arXiv:2011.01359.
+
+\bibitem[HMO17]{HMO17} S.~Heilman, E.~Mossel and K.~Oleszkiewicz, \emph{Strong contraction and influences in tail spaces}, Trans. Amer. Math. Soc. \textbf{369} (2017); arXiv:1406.7855.
+
+\bibitem[IN22]{IN22} P.~Ivanisvili and F.~Nazarov, \emph{On Weissler's conjecture on the Hamming cube I}, Int. Math. Res. Not. IMRN \textbf{2022}, no.~9, 6991--7020; arXiv:1907.11359. (Numbering of the arXiv version.)
+
+\bibitem[IVX24]{IVX24} P.~Ivanisvili, R.~Vershynin and X.~Xie, \emph{Jackson's inequality on the hypercube}, preprint, 2024, arXiv:2410.19949.
+
+\bibitem[LP95]{LP95} V.~A.~Liskevich and M.~A.~Perelmuter, \emph{Analyticity of sub-Markovian semigroups}, Proc. Amer. Math. Soc. \textbf{123} (1995), no.~4, 1097--1104.
+
+\bibitem[MN14]{MN14} M.~Mendel and A.~Naor, \emph{Nonlinear spectral calculus and super-expanders}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{119} (2014); arXiv:1207.4705.
+
+\bibitem[Pazy]{Pazy} A.~Pazy, \emph{Semigroups of Linear Operators and Applications to Partial Differential Equations}, Applied Mathematical Sciences \textbf{44}, Springer, New York, 1983.
+
+\bibitem[Pis82]{Pis82} G.~Pisier, \emph{Holomorphic semigroups and the geometry of Banach spaces}, Ann. of Math. (2) \textbf{115} (1982), no.~2, 375--392.
+
+\bibitem[St56]{St56} E.~M.~Stein, \emph{Interpolation of linear operators}, Trans. Amer. Math. Soc. \textbf{83} (1956), 482--492.
+
+\bibitem[St70]{St70} E.~M.~Stein, \emph{Topics in Harmonic Analysis Related to the Littlewood--Paley Theory}, Annals of Mathematics Studies \textbf{63}, Princeton University Press, Princeton, 1970.
+
+\bibitem[Vol24]{Vol24} A.~Volberg, \emph{Tail spaces estimates on Hamming cube and Bernstein--Markov inequality}, J. Math. Anal. Appl. (2024); arXiv:2208.00472.
+
+\bibitem[Zh23]{Zh23} H.~Zhang, \emph{Heat-smoothing for holomorphic subalgebras of free group von Neumann algebras}, Proc. Amer. Math. Soc. \textbf{151} (2023); arXiv:2205.12833.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,8 @@
+{"n": 100, "d": 32, "p": 6.0, "mode": "W", "float_over_d": 0.4689752248254044, "mp_over_d": 0.4689752248254037, "leak": 3.301778042948923e-17, "moment_check": 7.813010372641941e-72, "mass_quantiles_j": [5, 7, 12, 93, 95], "sign_changes": 32}
+{"n": 100, "d": 24, "p": 1.25, "mode": "W", "float_over_d": 0.653341725819987, "mp_over_d": 0.6533417258199833, "leak": 5.727520593853042e-17, "moment_check": 6.474032954471737e-72, "mass_quantiles_j": [26, 41, 50, 59, 74], "sign_changes": 24}
+{"n": 200, "d": 64, "p": 6.0, "mode": "W", "float_over_d": 0.4259385379162808, "mp_over_d": 0.4259385379162798, "leak": 2.9285731407311624e-17, "moment_check": 7.19351616316777e-103, "mass_quantiles_j": [14, 17, 173, 183, 186], "sign_changes": 64}
+
+real	0m2.691s
+user	0m2.599s
+sys	0m0.092s
+ALLDONE

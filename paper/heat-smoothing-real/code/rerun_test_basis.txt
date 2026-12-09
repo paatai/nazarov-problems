@@ -1,0 +1,13 @@
+n=100: max |error|/rowscale over sample = 4.34e-15
+n=300: max |error|/rowscale over sample = 1.74e-15
+n=300 orthogonality err: 2.824407374646398e-13
+n=60: eigen relation err (row-scaled) 4.02e-16
+n=300: eigen relation err (row-scaled) 7.44e-16
+brute force Krawtchouk err n=6: 8.881784197001252e-16
+norm sym vs general: 0.9864781797881417 0.9864781797881416
+f in general tail space: 1.3877787807814457e-15
+Delta agrees: 4.884981308350689e-15
+
+real	0m0.368s
+user	0m0.304s
+sys	0m0.064s

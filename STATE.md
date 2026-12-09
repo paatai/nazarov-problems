@@ -1293,6 +1293,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   exact rational arithmetic upgrades p = 6: c′ ≤ 0.3673 in (W), (C1) with HMO rate 10/26 fails. Novelty: Thm 0.3 known in substance; Lemma 3.8 / Thm 3.9 /
   Cor. 3.10 / Thm 3.5 statement new AFAWCT (elementary). **VERIFIED → N213 PARTIAL (modest)** (11:52 PT; AUDIT.md created; problems.yaml, sheet, NOTE,
   README updated). Paper v1 writer launched.
+  Paper v1 drafted (12:16 PT; 12 pp.; md5 bda048eb… / bdb9bd7a…; clean build; certificates rerun identically; flagged: exact_p6_poincare.py is the
+  ':P' mode of exact_p6_check.py; certified vectors regenerated per run; six-digit bounds (0.36722, 0.361404), sector closed form and Krawtchouk check new and
+  unaudited; some bibliography titles from memory). Source, STATUS, code committed (PDF held back); paper audits launched.
 
 ## Twenty-seventh wave (launched 2026-12-09 11:35 PT; ~3 h time box, ≤ 2 cores at nice 10, save within 20 min; both STILL OPEN, never attempted)
 - uncentered-maximal-dimension (N029 = P107-Q1, dimension dependence of A(n,p,λ) − 1): note-writer + constructor A (bc-d423204c…): numerics for

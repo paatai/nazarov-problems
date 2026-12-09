@@ -1,0 +1,8 @@
+# exact_p6_check.py (exact binary rationals of code_A's mpf optimisers, exact integer Krawtchouk projection, exact
+# integer 6th-power sums).  All five p = 6 symmetric (W) upper bounds of constructor_A §5 confirmed rigorously.
+{"n": 100, "d": 32, "p": 6, "float_W_over_d": 0.4689752248254044, "exact_W_over_d": "0.468975224825404", "claimed_bound": 0.46898, "rigorous_R_less_than_bound": true, "rel_moment_of_rounded_F0": 7.618039695210164e-72, "sign_changes": 32, "secs": 0.4}
+{"n": 200, "d": 64, "p": 6, "float_W_over_d": 0.4259385379162808, "exact_W_over_d": "0.42593853791628", "claimed_bound": 0.42594, "rigorous_R_less_than_bound": true, "rel_moment_of_rounded_F0": 6.978992914990796e-103, "sign_changes": 64, "secs": 1.3}
+{"n": 400, "d": 128, "p": 6, "float_W_over_d": 0.3977319522294982, "exact_W_over_d": "0.397731952229498", "claimed_bound": 0.39774, "rigorous_R_less_than_bound": true, "rel_moment_of_rounded_F0": 1.014328591460716e-164, "sign_changes": 132, "secs": 5.0}
+{"n": 800, "d": 256, "p": 6, "float_W_over_d": 0.37913793660136247, "exact_W_over_d": "0.379137936601362", "claimed_bound": 0.37914, "rigorous_R_less_than_bound": true, "rel_moment_of_rounded_F0": 1.3278055557390615e-288, "sign_changes": 260, "secs": 23.0}
+{"n": 1600, "d": 512, "p": 6, "float_W_over_d": 0.36721920825522036, "exact_W_over_d": "0.367219208255225", "claimed_bound": 0.3673, "rigorous_R_less_than_bound": true, "rel_moment_of_rounded_F0": 0.0, "sign_changes": 516, "secs": 86.6}
+# (n=800 and n=1600 run: real 1m50s single-threaded, nice 10)

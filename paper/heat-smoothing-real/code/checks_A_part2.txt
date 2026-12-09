@@ -1,0 +1,49 @@
+== 6 Thm 3.5: band functional norm (LP on grid of [-1,1]) and exact symmetric L^inf norm vs T_m(3) e^{-dt/2}
+  d= 1 m=0: (LP norm)/(bound) t=0.05: 0.9512/0.9753; t=0.3: 0.7408/0.8607; t=1.0: 0.3679/0.6065; t=3.0: 0.04979/0.2231
+  d= 1 m=1: (LP norm)/(bound) t=0.05: 0.9512/2.926; t=0.3: 0.7408/2.582; t=1.0: 0.3679/1.82; t=3.0: 0.04979/0.6694
+  d= 1 m=2: (LP norm)/(bound) t=0.05: 1/16.58; t=0.3: 1/14.63; t=1.0: 0.9045/10.31; t=3.0: 0.1489/3.793
+  d= 1 m=3: (LP norm)/(bound) t=0.05: 1/96.56; t=0.3: 1/85.21; t=1.0: 0.9045/60.05; t=3.0: 0.1489/22.09
+  d= 3 m=0: (LP norm)/(bound) t=0.05: 0.8607/0.9277; t=0.3: 0.4066/0.6376; t=1.0: 0.04979/0.2231; t=3.0: 0.0001234/0.01111
+  d= 3 m=1: (LP norm)/(bound) t=0.05: 0.8607/2.783; t=0.3: 0.4066/1.913; t=1.0: 0.04979/0.6694; t=3.0: 0.0001234/0.03333
+  d= 3 m=2: (LP norm)/(bound) t=0.05: 1/15.77; t=0.3: 1/10.84; t=1.0: 0.2791/3.793; t=3.0: 0.000817/0.1889
+  d= 3 m=3: (LP norm)/(bound) t=0.05: 1/91.85; t=0.3: 1/63.13; t=1.0: 0.2791/22.09; t=3.0: 0.000817/1.1
+  d= 8 m=0: (LP norm)/(bound) t=0.05: 0.6703/0.8187; t=0.3: 0.09072/0.3012; t=1.0: 0.0003355/0.01832; t=3.0: -3.775e-11/6.144e-06
+  d= 8 m=1: (LP norm)/(bound) t=0.05: 0.6703/2.456; t=0.3: 0.09072/0.9036; t=1.0: 0.0003355/0.05495; t=3.0: 0/1.843e-05
+  d= 8 m=2: (LP norm)/(bound) t=0.05: 1/13.92; t=0.3: 0.5904/5.12; t=1.0: 0.004492/0.3114; t=3.0: 0/0.0001045
+  d= 8 m=3: (LP norm)/(bound) t=0.05: 1/81.05; t=0.3: 0.5904/29.82; t=1.0: 0.004492/1.813; t=3.0: 0/0.0006083
+  d=20 m=0: (LP norm)/(bound) t=0.05: 0.3679/0.6065; t=0.3: 0.002479/0.04979; t=1.0: 2.061e-09/4.54e-05; t=3.0: 0/9.358e-14
+  d=20 m=1: (LP norm)/(bound) t=0.05: 0.3679/1.82; t=0.3: 0.002479/0.1494; t=1.0: 2.061e-09/0.0001362; t=3.0: 0/2.807e-13
+  d=20 m=2: (LP norm)/(bound) t=0.05: 1/10.31; t=0.3: 0.04024/0.8464; t=1.0: 6.602e-08/0.0007718; t=3.0: 0/1.591e-12
+  d=20 m=3: (LP norm)/(bound) t=0.05: 1/60.05; t=0.3: 0.04024/4.929; t=1.0: 6.602e-08/0.004495; t=3.0: 0/9.264e-12
+  L^inf, n=12 band [3,4]: (exact norm)/(bound) t=0.05: 0.8607/2.783; t=0.3: 0.4066/1.913; t=1.0: 0.04979/0.6694
+  L^inf, n=12 band [3,5]: (exact norm)/(bound) t=0.05: 0.9836/15.77; t=0.3: 0.6817/10.84; t=1.0: 0.1439/3.793
+  L^inf, n=30 band [8,10]: (exact norm)/(bound) t=0.05: 0.9255/13.92; t=0.3: 0.3533/5.12; t=1.0: 0.002795/0.3114
+  L^inf, n=60 band [20,23]: (exact norm)/(bound) t=0.05: 0.7252/60.05; t=0.3: 0.01989/4.929; t=1.0: 3.358e-08/0.004495
+== 7 Remark 3.4': g = T_k(mean y), k = round(pi/arccos(1-2/n))
+  n=10: k=5 (pi/2 sqrt n = 4.97), Delta g(1) = 9.985600, n - 1/4 = 9.75
+  n=30: k=9 (pi/2 sqrt n = 8.60), Delta g(1) = 29.800492, n - 1/4 = 29.75
+  n=100: k=16 (pi/2 sqrt n = 15.71), Delta g(1) = 99.898386, n - 1/4 = 99.75
+  n=1000: k=50 (pi/2 sqrt n = 49.67), Delta g(1) = 999.887514, n - 1/4 = 999.75
+  n=10000: k=157 (pi/2 sqrt n = 157.08), Delta g(1) = 9999.994069, n - 1/4 = 9999.75
+  n=1000000: k=1571 (pi/2 sqrt n = 1570.80), Delta g(1) = 999999.958411, n - 1/4 = 999999.75
+  n=10 cube: k=5, max|coef| above degree k = 2.85e-16, ||g||_inf = 1.000000, ||Dg||_inf = 9.985600, n-1/4 = 9.75
+  n=400, small k: n sin^2(k beta/2) vs 4k^2/pi^2: [(1, np.float64(1.0), 0.405), (3, np.float64(8.94), 3.648), (10, np.float64(92.01), 40.528), (20, np.float64(283.381), 162.114), (31, np.float64(399.838), 389.479)]
+== 8 Prop 2.3: beta_p <= K_p and theta_p^EI = pi(2-alpha_p)
+  max(beta_p - K_p) over grid = 0.000e+00 (should be <= 0); identity theta = pi(2-alpha) holds on grid
+== 9 Thm 3.2/3.3: local max of e^{dt} ||e^{-tD} f||_p/||f||_p over f in T_d^n vs K_p^{n-d}; Thm 3.3 at d=n-1
+  n=8 d=6 p=1.5: max e^(dt)||e^(-tD)f||/||f|| = 1.03235, K_p^(n-d) = 2.00000
+  n=8 d=6 p=4: max e^(dt)||e^(-tD)f||/||f|| = 1.09186, K_p^(n-d) = 3.00000
+  n=8 d=7 p=1.5: max e^(dt)||e^(-tD)f||/||f|| = 1.00000, K_p^(n-d) = 1.41421; min ||Df||/||f|| = 7.000000 (Thm 3.3: >= n - B_p(1) = 7)
+  n=8 d=7 p=4: max e^(dt)||e^(-tD)f||/||f|| = 1.00000, K_p^(n-d) = 1.73205; min ||Df||/||f|| = 7.000000 (Thm 3.3: >= n - B_p(1) = 7)
+== 10 Cor 3.10 chain: is (c' theta n)^r/(r n^(r-1)) >= c'^r theta^(r-1) d / r ?  (n=100, c'=0.4)
+  p=1.5 theta=0.25 d=25: middle=3.3333e-02 claimed=3.3333e-02 -> chain holds: False; direct (c'd)^r/(r n^(r-1))=3.3333e-02 >= claimed: True; lambda=3.3344e-02
+  p=1.5 theta=0.25 d=50: middle=3.3333e-02 claimed=6.6667e-02 -> chain holds: False; direct (c'd)^r/(r n^(r-1))=2.6667e-01 >= claimed: True; lambda=2.6738e-01
+  p=1.5 theta=0.25 d=90: middle=3.3333e-02 claimed=1.2000e-01 -> chain holds: False; direct (c'd)^r/(r n^(r-1))=1.5552e+00 >= claimed: True; lambda=1.5800e+00
+  p=6 theta=0.25 d=25: middle=1.6667e-05 claimed=1.6667e-05 -> chain holds: False; direct (c'd)^r/(r n^(r-1))=1.6667e-05 >= claimed: True; lambda=1.6667e-05
+  p=6 theta=0.25 d=50: middle=1.6667e-05 claimed=3.3333e-05 -> chain holds: False; direct (c'd)^r/(r n^(r-1))=1.0667e-03 >= claimed: True; lambda=1.0667e-03
+  p=6 theta=0.25 d=90: middle=1.6667e-05 claimed=6.0000e-05 -> chain holds: False; direct (c'd)^r/(r n^(r-1))=3.6280e-02 >= claimed: True; lambda=3.6313e-02
+
+real	0m12.954s
+user	0m12.924s
+sys	0m0.056s
+DONE
