@@ -319,14 +319,27 @@ against the arXiv API, which lists the cited version as the latest one in every 
 
 # Version 2
 
-The version-1 record above is unchanged. Version 2 adds the answer to Problem 2 and its consequences.
+The version-1 record above is unchanged. Version 2 adds the answer to Problem 2 (Theorem F, with Corollary F.1) and, by iterating the
+one-sided Euler defect criterion (Theorem E), the bound for stratified domains (Theorem G).
 
 ## Version 2: files
 - Title (unchanged): *The boundary doubling index at conical points of Lipschitz domains*. Author line "Curated by Paata Ivanisvili"
   (in `\author{\NoCaseChange{...}}` and in `pdfauthor`). The acknowledgment line before the bibliography is unchanged.
-- **22 pp.** (version 1: 13 pp.). `main.tex` md5 44561ad7b87ee5e028187219172e07c3, `main.pdf` md5 566d5337b04a5246301d9a16e2586f61.
-- Built from a copy in `/tmp` with four pdflatex passes. The log is clean: no undefined references or citations, no overfull or
-  underfull boxes, no LaTeX warnings. pdfinfo shows the title and the author line.
+- **Revision 1, 22 pp.** (version 1: 13 pp.). `main.tex` md5 **e1ffcea020c515360c462c42a796fa00**, `main.pdf` md5
+  **c3157a38172092712c46212567e50904** (545820 bytes).
+  - Version 2 as audited (revision 0, commit b7df0563, 22 pp.): `main.tex` md5 44561ad7b87ee5e028187219172e07c3, `main.pdf` md5
+    566d5337b04a5246301d9a16e2586f61.
+  - Revision 1 applies the fixes of the two version-2 paper audits. Every change, with its old and new text, is listed in
+    `REVISIONS.md`, section "Version 2, revision 1" (summary below, under "Version 2: paper audits and revision 1").
+- Revision 0 was built from a copy in `/tmp` with four pdflatex passes. Its log is clean: no undefined references or citations, no
+  overfull or underfull boxes, no LaTeX warnings.
+- Revision 1 was built the same way (`timeout 600 nice -n 10`, each pass exit 0).
+  - The log has no undefined references or citations, no LaTeX warnings and no underfull boxes.
+  - It has one overfull box, below the 10pt threshold: `Overfull \vbox (3.21811pt too high) has occurred while \output is active`,
+    on p. 1. The shortened abstract lets the quotation in §1.1 end exactly at the foot of p. 1, and amsart places the first-page
+    footnotes below the depth of the last text line, so the footnotes sit 3.2pt lower than usual.
+  - A second four-pass build gives a PDF identical to `main.pdf` after masking /CreationDate, /ModDate and /ID.
+  - pdfinfo shows the title and the author line; Creator and Producer are empty. 22 pages.
 - New script `code/constants_check_v2.py` (standard library; md5 35b529fd5a655fafd859c8babcaa4f50), with output
   `code/constants_check_v2_output.txt` (md5 6ecc950a8234b7c62d496f73fbb2f0b4). It checks the numerical constants of §9:
   - κ(a) ≤ 1 + 3.99a on [0, 4/33] (grid maximum of (κ(a) − 1)/a: 3.7955);
@@ -335,25 +348,32 @@ The version-1 record above is unchanged. Version 2 adds the answer to Problem 2 
   - the geometry of Lemma 9.9 and the scale bookkeeping of Theorem G.
 
   Remark 9.8(ii) refers to the script, as Remark 4.4 refers to `code/constants_check.py`; no proof depends on it. The version-1
-  files in `code/` are unchanged.
+  files in `code/` are unchanged. For revision 1 both scripts were rerun on copies in `/tmp` (Python 3.12.3, `nice -n 10`): both
+  outputs are byte-identical to the stored ones, and `code/` is unchanged.
 
 ## Version 2: status
-**Version 2: awaiting two independent paper audits.**
+**Version 2, revision 1 — awaiting confirmation by both paper auditors.**
+(History: version 2, revision 0 — awaiting two independent paper audits; both returned PASS WITH FIXES, see "Version 2: paper
+audits and revision 1".)
 
 ## Version 2: new results and their verification sources
 Sources, all in `targets/boundary-doubling-lipschitz/`:
 - `constructor_B.md`, the constructor's second pass (md5 b036598258fc2d1542795346d85337d3);
 - `audit_hostile_B.md`, the hostile audit (md5 2815dd4a3589514da9aee5ef6b336527);
 - `blind_reconstruction_B.md`, a blind reconstruction of Theorem F (md5 76b9cb3df37497832133008af509a921);
-- `AUDIT.md`, "Coordinator's verdict, second pass (15:48 PT)". Its verdict is VERIFIED for Theorem F, Corollary F.1 and
+- `AUDIT.md` (md5 28fbfe078bdaf442100427a8885ee531, checked 2026-12-09), "Coordinator's verdict, second pass (15:48 PT)". Its
+  verdict is VERIFIED for Theorem F, Corollary F.1 and
   Theorem G with G.2–G.4; N099 stays PARTIAL (stronger).
 
-The new material is §9 "Perturbed cones and stratified domains" (pp. 14–20), Definitions 1.3 and 1.4 in §1.2, and the statements
+The new material is §9 "Perturbed cones and stratified domains" (pp. 14–21; "pp. 14–20" before revision 1, but Remark G.5 is on
+p. 21 in both revisions), Definitions 1.3 and 1.4 in §1.2, and the statements
 in §1.3.
 - **Theorem F** (stated in §1.3, proved in §9.3). Let L ≥ 0 and β₀(L) = 1/(68(1 + L²)). Let T be a Lipschitz graph cone with
   Lip g ≤ L, and let Θ(0) = 0 and Lip(Θ − id) ≤ β ≤ β₀(L). Suppose D ∩ B(0,17ρ) = Θ(T) ∩ B(0,17ρ) and u = 0 on ∂D ∩ B(0,17ρ). Then
   N_u(0,ρ) ≤ (1 + c_F(1 + L²)β) N_u(0,2ρ), with c_F = 15.96·8320/3969 < 33.46.
-  - **Problem 2 is answered positively**, with C = 34(1 + L²). The constants depend only on L, not on d.
+  - **Problem 2 is answered positively** for families of cones whose Lipschitz constants have a common bound L, as in its example,
+    with C = 34(1 + L²); since revision 1, §10 says so before Problem 2 (paper audit 2 v2, O4). The constants depend only on L,
+    not on d.
   - Verification: constructor §4; the hostile audit finds it VALID and confirms the constants 2.1(1 + L²), 34 and 68; the blind
     reconstruction obtained it independently, with β₀ = 1/(100√(1 + L²)) and C = 41√(1 + L²) (these constants are not used in the
     paper); coordinator VERIFIED.
@@ -372,6 +392,9 @@ in §1.3.
     with C^{1,Dini} sides).
   - Verification: constructor §6 (Lemma K, Theorem G and the examples); hostile audit VALID, with G.4 VALID WITH FIXES;
     coordinator VERIFIED.
+  - Dependence: the proofs of Theorem G and of its examples use Theorem E (through Corollary 9.5), Lemmas 9.1, 9.9, 9.11 and 9.12,
+    and Lemmas 2.1–2.3, but neither Theorem F nor Lemmas 9.6–9.7. Since revision 1 the abstract and §1.1 say that Theorem G comes
+    from iterating the one-sided Euler defect criterion (paper audit 2 v2, R1).
   - Credit: for m = 0, known in substance ([ZZ, Remark 3.6]); for m ≥ 1, new as far as we can tell but modest, since Cai and Zhuge
     anticipated extensions of this kind ([CZ, §1]). §1.4 says so.
 - **Known in substance, stated with credit** (§1.3, §1.4, §9.2):
@@ -380,8 +403,9 @@ in §1.3.
     [ZZ, Lemmas 3.3 and 3.4, Remark 3.6] with multiplicative constants (coordinator's credit; hostile fix 7).
 - **Sketch:** Remark G.5 (images under C^{1,Dini} diffeomorphisms) is labelled [sketch]; nothing uses it. The constructor's Remark F.4
   is omitted.
-- **Still open:** Problems 1, 3 and 4 (§10). New Remark 10.1 gives a polynomial bound at the vertex of a log-spiral cone when
-  b_β = max(βψ′)₊ ≤ 1/32 (hostile audit, observation O2), and says that this does not answer Problem 3.
+- **Still open:** Problems 1, 3 and 4 (§10). New Remark 10.1 (**hostile only**: it rests on the hostile audit's observation O2,
+  which is not in the coordinator's verified list; both version-2 paper audits checked it) gives a polynomial bound at the vertex
+  of a log-spiral cone when b_β = max(βψ′)₊ ≤ 1/32, and says that this does not answer Problem 3.
 - **Updated text:**
   - abstract; §1.1 (last paragraph); §1.3; §1.4 (method, earlier work, credit); §1.5 (scope); §1.6 (organization);
   - §10: Problem 2 is stated in its original form, marked "answered by Theorem F", and the version-1 sentence that the proof of
@@ -400,7 +424,9 @@ The hostile audit's consolidated list (`audit_hostile_B.md`, end of §9):
 5. **(S-i)** Applied in Remark 9.13 and in the sentence after Theorem G:
    - d ≥ 3 (Theorem C covers d = 2);
    - "φ not linear" in Corollary G.3;
-   - quasiconvexity is excluded only for nonconvex profiles.
+   - quasiconvexity is excluded only for nonconvex profiles;
+   - since revision 1 (paper audit 2 v2, R2), Remark 9.13 says that the modulus in [ZZ, Definition 1.1] does not depend on the
+     point, and deduces the exclusion of nonconvex profiles from the convexity of the blow-up limits at 0.
 6. **(cosmetic)** "L ≥ 0" in Theorem F, Corollary F.1 and Lemma 9.9.
 7. **(novelty)** Corollary 9.5 (constructor's F.2) is presented as known in substance.
 
@@ -419,6 +445,7 @@ Writer's deviations from the constructor:
 - New in §9: Lemma 9.1, Remark 9.2, Lemma 9.3, Remark 9.4, Corollary 9.5, Lemmas 9.6 and 9.7, Remark 9.8, Lemma 9.9, (9.10),
   Lemma 9.11, Remark G.1, Corollary G.2, Lemma 9.12, Corollaries G.3 and G.4, Remark 9.13, Remark G.5.
 - New in §10: Remark 10.1.
+- Revision 1 changes no number: the 79 `\newlabel` numbers in `main.aux` are those of revision 0.
 
 | Source | Version 2 |
 |---|---|
@@ -450,6 +477,8 @@ the paper's Theorem A.
 1. **Remark 10.1** rests only on the hostile audit's observation O2, which is not in the coordinator's verified list. The writer
    re-derived it: the formula E_g = β|y′|ψ′(θ − β log|y′|), then Theorem E(c) at every ρ ≤ R/32, then iteration. Please check it,
    or drop it.
+   *Paper audits (version 2):* both checked it and found it correct (audit 1 §1.7, audit 2 §C.8). Since revision 1 it is labelled
+   "hostile only" in the list of new results (audit 2, O8).
 2. **Arguments written by the writer**, not taken verbatim from the constructor or the hostile audit:
    - the proof of Lemma 9.9, simplified so that a connected set W = {|y′| < 5, f < y_d < 5L + 6} ⊂ B(0, 5L + 11) suffices;
    - Theorem G(b), and the localization of Remark G.1 and Corollaries G.2–G.4 at every base point p with radius R_p, where the
@@ -461,13 +490,48 @@ the paper's Theorem A.
    - the claims of Remark 9.13, including the reading of quasiconvexity via [ZZ, Definition 1.1];
    - Remark 9.4 and Corollary 9.5, stated with a nondecreasing majorant η̄;
    - the dyadic derivation in Corollary F.1.
+
+   *Paper audits (version 2):* both checked these arguments and found them correct, except two sentences. The reading of
+   [ZZ, Definition 1.1] in Remark 9.13 omitted that the modulus does not depend on the point (audit 2, R2). The sentence after
+   Corollary F.1 said that Ω need not have a tangent cone at p, which is false under the hypothesis of the corollary (audit 1, R1).
+   Both are corrected in revision 1.
 3. **Citations:**
    - The new numbers cited from [ZZ] (arXiv:2303.02046v1) and [FF] (arXiv:1107.4518v1) were checked against the arXiv TeX sources,
      kept in `/tmp`. Their files carry the dates of the version-1 submissions, 3 March 2023 and 22 July 2011. The numbers are
      [ZZ, Definition 1.1, Proposition 3.1, (3.6), (3.16), Lemmas 3.3 and 3.4, Remark 3.6] and [FF, (7)].
    - [Ho] (Hoffman 1952) was checked only against its DOI record. Lemma 9.12 uses only the classical statement of Hoffman's bound.
+   - *Paper audits (version 2):* both confirmed the [ZZ] and [FF] numbers in the arXiv sources and checked [Ho] against a scan of
+     the article (pp. 263–265).
 4. **Blind reconstruction:** its constants have the better dependence √(1 + L²). They are recorded above for information only; the
    paper uses the constructor's constants.
 5. **Length:** the abstract is now long (one paragraph of about 380 words), and the paper has grown from 13 to 22 pp. Shortening is
    at the auditors' discretion.
+   *Revision 1:* the sentence on the proof of Theorem A is removed from the abstract (audit 1, O3; audit 2, O5). The abstract now
+   has 344 words (377 in revision 0, counted as whitespace-separated tokens of the source); the paper still has 22 pp.
 6. Remark 9.8(ii) mentions the checking script, as Remark 4.4 of version 1 does.
+
+## Version 2: paper audits and revision 1
+- `AUDIT_paper_1_v2.md` (md5 58d4f13cc2314db4f06b1be1f671581a): **PASS WITH FIXES**, with required fix R1 and optional suggestions
+  O1–O5.
+- `AUDIT_paper_2_v2.md` (md5 7dc63568c0a2014c85d5dac1d28acb67): **PASS WITH FIXES**, with required fixes R1, R2 and optional
+  suggestions O1–O9.
+- Revision 1 applies all three required fixes with the auditors' exact texts. The full list, with old and new texts, line numbers,
+  deviations and the suggestions not adopted, is in `REVISIONS.md`, section "Version 2, revision 1".
+  - **After Corollary F.1** (audit 1, R1): the false clause "… so Ω need not have a tangent cone at p" is removed; the sentence now
+    reads "The cones T_j and the maps Θ_j may vary with j."
+  - **Abstract and §1.1** (audit 2, R1): Theorem G is no longer presented as a consequence of Theorem F. Both places now say that it
+    comes from iterating the one-sided Euler defect criterion behind Theorem F, namely Theorem E.
+  - **Remark 9.13** (audit 2, R2): it now says that the modulus in [ZZ, Definition 1.1] does not depend on the point. Hence the
+    condition passes, with ω ≡ 0, to the blow-up limits of Ω at 0, which must then be convex; so the condition fails for every
+    nonconvex profile, for instance if ψ + ψ″ < 0 somewhere in Corollary G.2. This supports the scope sentence after Theorem G.
+- **Optional suggestions adopted:**
+  - the credit to [ZZ] in §1.4: quasiconvexity "centred at the boundary points near the base point" (audit 1 O1 = audit 2 O3);
+  - "≤ Λδ" in place of "< Λδ" in the proof of Theorem E (audit 1 O2);
+  - the abstract without the sentence on the proof of Theorem A (audit 1 O3 and audit 2 O5, in part);
+  - the qualification "for families whose Lipschitz constants are bounded by a common L" before Problem 2 (audit 2 O4);
+  - the range c₂s < r ≤ 2s made explicit in Case 2 of the proof of Theorem G (audit 2 O6);
+  - "letting δ → 0" in the proof that η_D ≥ 0 (audit 2 O7);
+  - the `STATUS.md` items of audit 2 O8;
+  - a sentence on the lettered numbering G.1–G.5 at the start of §9.7 (audit 2 O9).
+- **Not adopted:** the rest of audit 1 O3 and of audit 2 O5; audit 1 O4 and O5; audit 2 O1 and O2. The reasons are in `REVISIONS.md`.
+- No statement of a theorem, proposition, lemma, corollary or problem changed, and no number changed. Still 22 pp.

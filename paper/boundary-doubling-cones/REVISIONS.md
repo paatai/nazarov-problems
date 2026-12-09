@@ -322,3 +322,333 @@ re-derived from the new PDF and are otherwise unchanged.
   (md5 7f9aff7989f2554a7d965c3684b2569b).
 - **Sources.** All third-party sources consulted for this revision were kept in /tmp only: the [CZ] source, the
   [GT] scan, the arXiv source of Li's extended abstract, and the Crossref, arXiv and zbMATH records.
+
+---
+
+## Version 2, revision 1
+
+- **Date:** 2026-12-09.
+- **Base:** version 2 (commit b7df0563), 22 pp.
+  - `main.tex` md5 44561ad7b87ee5e028187219172e07c3.
+  - `main.pdf` md5 566d5337b04a5246301d9a16e2586f61.
+- **Audits addressed:**
+  - `AUDIT_paper_1_v2.md` (md5 58d4f13cc2314db4f06b1be1f671581a): PASS WITH FIXES, with required fix R1 and optional
+    suggestions O1–O5.
+  - `AUDIT_paper_2_v2.md` (md5 7dc63568c0a2014c85d5dac1d28acb67): PASS WITH FIXES, with required fixes R1, R2 and
+    optional suggestions O1–O9.
+  - In this section, "A1-R1" means required fix R1 of `AUDIT_paper_1_v2.md`, "A2-O4" means optional suggestion O4 of
+    `AUDIT_paper_2_v2.md`, and so on. (In the section "Revision 1" above, the same labels refer to the version-1 audits.)
+- **Result:** version 2, revision 1, still 22 pp.
+  - `main.tex` md5 e1ffcea020c515360c462c42a796fa00.
+  - `main.pdf` md5 c3157a38172092712c46212567e50904.
+- **Scope of the changes.**
+  - No statement of a theorem, proposition, lemma, corollary or problem was changed. The heading of Problem 2 is
+    unchanged.
+  - No number changed: the 79 `\newlabel` numbers in `main.aux` are those of version 2. The only page change is the
+    label of Remark G.5 (p. 20 → p. 21).
+  - `code/` is unchanged; both scripts were rerun.
+  - The author line (l. 47), `pdfauthor` (l. 5) and the acknowledgment line (l. 864) are unchanged.
+- **Line numbers.** Every edit stays within one source line, and no line was added or removed, so old line n is new
+  line n for every n. A2-O7 cites l. 125; the sentence is on l. 126. A2-O6 and A2-O9 cite no line; their paragraphs
+  are on l. 744 and l. 753.
+- **Required fixes, all applied with the auditors' exact texts:** A1-R1 (l. 197), A2-R1 (l. 52 and l. 74), A2-R2
+  (l. 818).
+- **Optional suggestions adopted:** A1-O1 = A2-O3 (l. 217), A1-O2 (l. 636), A1-O3 in part = A2-O5 in part (l. 52),
+  A2-O4 (l. 831), A2-O6 (l. 744), A2-O7 (l. 126), A2-O8 (`STATUS.md`) and A2-O9 (l. 753).
+- **Not adopted:** the rest of A1-O3 and of A2-O5; A1-O4, A1-O5, A2-O1 and A2-O2. See "Suggestions not adopted" at
+  the end of this section.
+
+### Deviations from the auditors' exact texts
+1. **Required fixes: none.** A1-R1, A2-R1 and A2-R2 use the auditors' new texts verbatim; the line breaks of the
+   audit files became single spaces.
+2. **A1-O1 = A2-O3.** I used A1-O1's wording. A2-O3's wording ends with "… only through the inequality
+   [ZZ, (3.16)] at nearby boundary points", which would separate the inequality from the relative clause that follows
+   it ("which in our notation is an upper bound for the one-sided Euler defect").
+3. **A1-O3 = A2-O5** are adopted only in part: the sentence on the proof of Theorem A is deleted (A1-O3's first
+   deletion, A2-O5's first example). For the rest, see "Suggestions not adopted".
+4. **A2-O4** is applied at l. 831 only, with the auditor's wording. The audit also names the heading of Problem 2 but
+   gives no text for it. The heading ("answered by Theorem F") is unchanged: it belongs to the problem environment,
+   and it now directly follows the qualifying sentence.
+5. **A2-O6 and A2-O9** give no exact text; the wording is mine.
+
+All other adopted texts are verbatim: A1-O2 and A2-O7.
+
+### 1. A1-R1: the paragraph after Corollary F.1 — l. 197 → l. 197
+
+Old:
+```latex
+The cones $T_j$ may vary with $j$, and the maps $\Theta_j$ need not converge to a linear map, so $\Omega$ need not have a tangent cone at $p$.
+```
+New:
+```latex
+The cones $T_j$ and the maps $\Theta_j$ may vary with $j$.
+```
+The second sentence of l. 197, "The last theorem gives uniformity over $p$ for stratified domains
+(Definition~\ref{def:DC}).", is unchanged.
+
+**Check.** The new sentence makes no claim about tangent cones, and no proof refers to the removed clause. The
+auditor's reason also shows that the clause about linear maps was false: each representation holds on the whole ball
+B(p, 17·2^{−j}), so, with p = 0, |Θ_j(y) − y| ≤ β_j|y| and Θ_j → id locally uniformly when β_j → 0.
+
+### 2. A2-R1: the abstract and §1.1 present Theorem G as a consequence of Theorem F
+
+**(a) Abstract, l. 52 → l. 52.** Old:
+```latex
+As a consequence, the doubling index is bounded for stratified domains that are Dini-close in this sense, at every point of every stratum, to domains that are star-shaped with respect to nearby interior points;
+```
+New:
+```latex
+Iterating the one-sided Euler defect criterion behind this inequality, we show that the doubling index is bounded for stratified domains that are Dini-close in this sense, at every point of every stratum, to domains that are star-shaped with respect to nearby interior points;
+```
+
+**(b) §1.1, last paragraph, l. 74 → l. 74.** Old:
+```latex
+We then prove a conical almost monotonicity inequality for bi-Lipschitz perturbations of cones (Theorem~\ref{thm:F}) and use it to treat stratified domains that are Dini-close, at every point of every stratum, to domains that are star-shaped with respect to nearby interior points (Theorem~\ref{thm:G}).
+```
+New:
+```latex
+We then prove a conical almost monotonicity inequality for bi-Lipschitz perturbations of cones (Theorem~\ref{thm:F}), and, by iterating the one-sided Euler defect criterion on which it rests (Theorem~\ref{thm:E}), we treat stratified domains that are Dini-close, at every point of every stratum, to domains that are star-shaped with respect to nearby interior points (Theorem~\ref{thm:G}).
+```
+
+**Check.**
+- The proof of Theorem G (§9.6) uses Corollary 9.5, which iterates Theorem E, together with Lemma 9.9 and Lemmas
+  2.1–2.3. Remark G.1 and Corollaries G.2–G.4 use Lemmas 9.1, 9.11 and 9.12. None of them uses Theorem F or Lemmas
+  9.6–9.7; only Remark G.5 [sketch] mentions those lemmas.
+- In the abstract the new sentence follows "The key estimate is a bound, uniform up to the vertex, for the one-sided
+  Euler defect $F-y'\cdot\nabla F$ of the perturbed cone.". That sentence introduces the defect to which "the
+  one-sided Euler defect criterion" and "in this sense" refer.
+- Other places checked and left unchanged:
+  - l. 176: "… which is what the next two theorems need";
+  - l. 213 in §1.4: "Theorem G follows the scheme of Theorem A, … the iteration of Theorem E …";
+  - l. 197 and l. 837: "uniformity over/in p for stratified domains", which refer to Definition 1.4.
+
+### 3. A1-O3 (in part) = A2-O5 (in part): shorter abstract — l. 52 → l. 52
+
+The sentence on the proof of Theorem A is deleted (A1-O3's first deletion; A2-O5's "condensing the sentence on the
+proof of Theorem A"). Old:
+```latex
+Examples are the circular cones of every aperture, their complements, and their products with Euclidean spaces. The proof combines the monotonicity of the doubling index at the vertex of an exact cone, the almost monotonicity lemma of Logunov, Malinnikova, Nadirashvili and Nazarov at a single scale with an explicit constant, and a compactness argument at the intermediate scales. We then prove
+```
+New:
+```latex
+Examples are the circular cones of every aperture, their complements, and their products with Euclidean spaces. We then prove
+```
+
+**Result.**
+- With items 2(a) and 3, the abstract has 344 words, against 377 in version 2 and about 260 in version 1. Words are
+  counted as whitespace-separated tokens of the source between `\begin{abstract}` and `\end{abstract}`.
+- All main results are still named:
+  - Theorem A with Corollary B: cones Dini-flat off the spine; circular cones, their complements and their products;
+  - Theorem F;
+  - Theorem G with Corollaries G.2–G.4;
+  - in the last sentence, Theorem C, Theorem 6.3, Corollary 4.8 and Proposition D.
+- The method of Theorem A is still described in §1.4.
+
+### 4. A1-O1 = A2-O3: credit to [ZZ] in §1.4 — l. 217 → l. 217
+
+Old:
+```latex
+their proofs use the quasiconvexity of the domain at the base point only through the inequality \cite[(3.16)]{ZZ}
+```
+New:
+```latex
+their proofs use the quasiconvexity of the domain, centred at the boundary points near the base point, only through the inequality \cite[(3.16)]{ZZ}
+```
+**Check.** Both audits read [ZZ, proof of Lemma 3.3] the same way: (3.16), (x₀ − 0)·n ≥ −tω(t), comes from the
+quasiconvexity centred at boundary points x₀ near the base point 0. Remark 9.2 describes (3.16) in the same terms. The
+credit itself is unchanged.
+
+### 5. A1-O2: proof of Theorem E, smoothing step — l. 636 → l. 636
+
+Old:
+```latex
+For $|w'-z'|<\delta$ we have $|F_n(w')-z_d|<\Lambda\delta$,
+```
+New:
+```latex
+For $|w'-z'|<\delta$ we have $|F_n(w')-z_d|\le\Lambda\delta$,
+```
+**Check.** z ∈ Γ_n, so z_d = F_n(z′) and |F_n(w′) − z_d| ≤ Λ|w′ − z′|. The strict inequality fails for
+Λ = Lip F = 0. The argument needs only a bound below the half-height 2(Λ+1)δ of the cylinder V.
+
+### 6. A2-O4: §10, the sentence before Problem 2 — l. 831 → l. 831
+
+Old:
+```latex
+The following problem is answered by Theorem~\ref{thm:F}; we state it in its original form.
+```
+New:
+```latex
+The following problem is answered by Theorem~\ref{thm:F} for families whose Lipschitz constants are bounded by a common $L$, as in its example; we state it in its original form.
+```
+**Check.**
+- The auditor's family {g_n} ∪ {0}, with g_n(y′) = n⁻¹|y′| sin(n²θ) in d = 3, is compact for locally uniform
+  convergence. But Lip g_n = n, since |∇g_n|² = n⁻² sin²(n²θ) + n² cos²(n²θ).
+- §1.3 (l. 183) and the paragraph after Problem 2 (l. 837) already carry this qualification.
+
+### 7. A2-O6: proof of Theorem G, Case 2 — l. 744 → l. 744
+
+Old:
+```latex
+for $c_2s/2\le t\le2s$, because $|q-q_1|=4\lambda$. By \eqref{eq:smallscales},
+```
+New:
+```latex
+for $c_2s/2\le t\le2s$, because $|q-q_1|=4\lambda$; in particular $N_h(q,r)\le\Psi_j$ for $c_2s<r\le2s$. By \eqref{eq:smallscales},
+```
+**Check.**
+- (c₂s, 2s] ⊂ [c₂s/2, 2s], the range of Lemma 9.9 with c = 2c₂ and λ = s/4.
+- Together with (9.10) for r ≤ c₂s and Lemma 2.3 for 2s < r ≤ r_j, this covers every r ≤ r_j.
+- The final bound M_j ≤ max{M_{j+1}, Λ_ηA_j, Λ_ηΨ_j, 3M_{j+1}} contains Ψ_j, because Λ_η ≥ 1.
+
+### 8. A2-O7: η_D ≥ 0 — l. 126 → l. 126
+
+Old:
+```latex
+for every $\delta>0$, so $\eta_D(p,t)\ge0$.
+```
+New:
+```latex
+for every $\delta>0$, and letting $\delta\to0$ gives $\eta_D(p,t)\ge0$.
+```
+**Check.** Take admissible coordinates and δ ≤ 4t. Then ess sup_{|w′|<4t} E_F ≥ ess sup_{|w′|<δ} E_F ≥ −2δ Lip F.
+Letting δ → 0 gives ess sup_{|w′|<4t} E_F ≥ 0, so the infimum η_D(p,t) is ≥ 0.
+
+### 9. A2-O9: numbering in §9.7 — l. 753 → l. 753
+
+Old (beginning of the line):
+```latex
+In the proofs of Remark~\ref{rem:GA} and Corollaries~\ref{cor:twist}--\ref{cor:curvi}, (H) holds with $x=0$
+```
+New:
+```latex
+The items numbered G.1--G.5 below continue the numbering of Theorem~\ref{thm:G}; Lemmas~\ref{lem:nearest} and~\ref{lem:fan} and Remark~\ref{rem:scopeG} are numbered within the section. In the proofs of Remark~\ref{rem:GA} and Corollaries~\ref{cor:twist}--\ref{cor:curvi}, (H) holds with $x=0$
+```
+The references print "Lemmas 9.11 and 9.12 and Remark 9.13".
+
+### 10. A2-R2: Remark 9.13, the reading of [ZZ, Definition 1.1] — l. 818 → l. 818
+
+Old:
+```latex
+The results for convex domains \cite{AEK} and quasiconvex domains \cite{ZZ} apply only if, at each boundary point, the boundary lies above a hyperplane through that point up to $o(|y'|)$ \cite[Definition~1.1]{ZZ}; this fails at points of a reentrant edge, for instance for $g(y')=-|y_1|$ in Corollary~\ref{cor:polypert}, or at a reentrant corner in Corollary~\ref{cor:curvi}. For convex profiles these results may apply.
+```
+New:
+```latex
+The results for convex domains \cite{AEK} and quasiconvex domains \cite{ZZ} apply only if, at each boundary point, the boundary lies above a hyperplane through that point up to $|y'|\,\omega(|y'|)$, where $\omega(0+)=0$ and $\omega$ does not depend on the point \cite[Definition~1.1]{ZZ}. This fails at points of a reentrant edge, for instance for $g(y')=-|y_1|$ in Corollary~\ref{cor:polypert}, and at a reentrant corner in Corollary~\ref{cor:curvi}. Since $\omega$ does not depend on the point, the condition passes, with $\omega\equiv0$, to the blow-up limits of $\Omega$ at $0$. Every boundary point of these limits other than the vertex then has a local supporting hyperplane, so the limits are convex. Hence the condition fails whenever the profile is not convex, for instance if $\psi+\psi''<0$ somewhere in Corollary~\ref{cor:twist}. For convex profiles these results may apply.
+```
+The first part of l. 818, up to "… then $\Omega$ coincides near $0$ with no cone.", is unchanged.
+
+**Check.** [ZZ, Definition 1.1], which audit 2 checked in the arXiv source, requires φ(x′) ≥ −|x′|ω(|x′|) for
+|x′| < r₀, with ω and r₀ the same at all boundary points. I re-derived the three steps of the new text.
+- **Blow-up.** Rescaling Ω about 0 by λ → 0 turns ω(|x′|) into ω(λ|x′|) → 0 locally uniformly, and r₀ into
+  r₀/λ → ∞. The frames converge along subsequences.
+- **Convexity.** A hyperplane that supports {y_d > g₀(y′)} locally at a boundary point cannot be vertical, so g₀ has
+  an affine minorant touching it there. A continuous function on a segment with such a minorant at every interior
+  point is convex: at an interior maximum of g₀ minus a chord, the minorant has slope 0, so the set of maximum points
+  is open and closed. Hence g₀ is convex on every line that avoids 0 and, by continuity, convex.
+- **The profiles.**
+  - The blow-up limit at 0 is {y_d > g(y′) + ∇φ(0)·y′} in Corollary G.3 and T itself in Corollary G.4.
+  - In Corollary G.2 it is {y₃ > |y′|ψ(θ − ϑ₀)}, where ϑ₀ = lim_{r→0} ϑ(r) exists because ∫₀ μ(s) ds/s < ∞.
+  - The function |y′|ψ(θ) is convex if and only if ψ + ψ″ ≥ 0, since its Hessian at y′ ≠ 0 is
+    ((ψ + ψ″)(θ)/|y′|) e_θ ⊗ e_θ.
+
+The scope sentence after Theorem G is unchanged (l. 206: "Under the qualifications stated in Remark 9.13, … and for
+nonconvex profiles not by the results for convex or quasiconvex domains."). The remark now supports it.
+
+### 11. A2-O8: `STATUS.md` (part "Version 2")
+
+**(a) Remark 10.1 labelled "hostile only"** ("Version 2: new results and their verification sources", last bullets).
+Old:
+```
+- **Still open:** Problems 1, 3 and 4 (§10). New Remark 10.1 gives a polynomial bound at the vertex of a log-spiral cone when
+  b_β = max(βψ′)₊ ≤ 1/32 (hostile audit, observation O2), and says that this does not answer Problem 3.
+```
+New:
+```
+- **Still open:** Problems 1, 3 and 4 (§10). New Remark 10.1 (**hostile only**: it rests on the hostile audit's observation O2,
+  which is not in the coordinator's verified list; both version-2 paper audits checked it) gives a polynomial bound at the vertex
+  of a log-spiral cone when b_β = max(βψ′)₊ ≤ 1/32, and says that this does not answer Problem 3.
+```
+
+**(b) md5 of `targets/boundary-doubling-lipschitz/AUDIT.md`.** The value 28fbfe078bdaf442100427a8885ee531 given by
+audit 2 was rechecked. Old:
+```
+- `AUDIT.md`, "Coordinator's verdict, second pass (15:48 PT)". Its verdict is VERIFIED for Theorem F, Corollary F.1 and
+```
+New:
+```
+- `AUDIT.md` (md5 28fbfe078bdaf442100427a8885ee531, checked 2026-12-09), "Coordinator's verdict, second pass (15:48 PT)". Its
+  verdict is VERIFIED for Theorem F, Corollary F.1 and
+```
+
+**(c) The verdicts of both version-2 audits** are in the new part "Version 2: paper audits and revision 1" at the end
+of `STATUS.md` (no old text). It begins:
+```
+- `AUDIT_paper_1_v2.md` (md5 58d4f13cc2314db4f06b1be1f671581a): **PASS WITH FIXES**, with required fix R1 and optional suggestions
+  O1–O5.
+- `AUDIT_paper_2_v2.md` (md5 7dc63568c0a2014c85d5dac1d28acb67): **PASS WITH FIXES**, with required fixes R1, R2 and optional
+  suggestions O1–O9.
+```
+
+**Other `STATUS.md` updates** (part "Version 2"; the version-1 part is unchanged):
+- "Version 2: files": revision 1 with the new md5s and 22 pp., including the build note on the overfull box.
+- "Version 2: status": the status line "Version 2, revision 1 — awaiting confirmation by both paper auditors".
+- The §9 page range is now "pp. 14–21". It was "pp. 14–20", but Remark G.5 is on p. 21 in both revisions.
+- The qualification of "Problem 2 is answered positively", as in item 6.
+- A "Dependence" bullet for Theorem G and a revised first sentence of "Version 2", as in item 2.
+- A sentence under fix 5 (S-i), as in item 10.
+- A note in the numbering map, and short notes on flagged items 1, 2, 3 and 5.
+
+### Suggestions not adopted
+- **A1-O3, second and third items.**
+  - The third item (replace "As a consequence, …" by "We also prove that …") is superseded by A2-R1, whose required
+    text was used.
+  - The second item (delete "The key estimate is a bound, uniform up to the vertex, for the one-sided Euler defect
+    $F-y'\cdot\nabla F$ of the perturbed cone.") is not adopted. This sentence is the only place where the abstract
+    introduces the one-sided Euler defect, and A2-R1's text refers to it ("the one-sided Euler defect criterion",
+    "Dini-close in this sense").
+- **A2-O5, second example** (condense the final "We also record …" sentence): each of its four clauses names a result
+  (Theorem C, Theorem 6.3, Corollary 4.8, Proposition D), so condensing it would hide results.
+- **A1-O4** (in Remark 9.13, "φ not linear" instead of "φ not affine on any nonempty open set"): it strengthens a
+  correct claim rather than correcting it. As worded, it fails when {y′ : (y′, f(y′)) ∈ B} is disconnected: φ can be
+  linear on the component containing 0 and affine, but not linear, on another, so that ∂Ω ∩ B lies in two hyperplanes.
+- **A1-O5** (add "the cones $T_j$ converge, and $\Omega$ has a tangent cone at $p$" after Corollary F.1): a new claim
+  whose proof is not in the paper; A1-R1 alone removes the false statement.
+- **A2-O1** (state η_Ω(q,t) ≤ 8.39(1+L²)β^L_Ω(q,t) after Corollary F.1): a new quantitative statement. The sentences
+  at l. 197 and l. 837 that it targets speak of stratified domains in the sense of Definition 1.4 and are correct as
+  they stand.
+- **A2-O2** (Corollary G.4(ii): ρ_p ≤ |p′|/8 instead of ≤ |p′|/4): the stated bound is true and is the one used
+  afterwards (it gives ϱ ≥ (3/4)|p′|); the sharper bound adds nothing.
+
+### Build and checks (version 2, revision 1)
+- **Build.** I built `main.tex` in a fresh directory under /tmp with four passes of
+  `timeout 600 nice -n 10 pdflatex -interaction=nonstopmode -halt-on-error main.tex`. Each pass had exit status 0.
+  - The final log has no undefined references or citations, no multiply defined labels, no LaTeX warnings and no
+    underfull boxes, and `rerunfilecheck` requests no rerun.
+  - It has one overfull box, below the 10pt threshold:
+    `Overfull \vbox (3.21811pt too high) has occurred while \output is active`, on p. 1. Version 2 had none.
+  - Cause, from `\tracingpages`: after the shorter abstract, the quotation in §1.1 ends exactly at the foot of p. 1
+    (natural height 613.704pt against the goal 613.740pt). amsart places the first-page footnotes (subject
+    classification, keywords) after the depth of the last text line, about 3.25pt.
+  - The only effect is that these footnotes sit 3.2pt lower. Avoiding it would need padding the abstract again or a
+    manual page adjustment, so I left it.
+  - Only `main.pdf` was copied back.
+- **Reproducibility.** A second four-pass build in another /tmp directory gives a PDF of the same size (545820 bytes).
+  It is identical after masking /CreationDate, /ModDate and /ID (masked md5 5de7cf73bd7bea7c4910cb5db572c9bd).
+- **PDF.** 22 pages, letter size.
+  - `pdfinfo`: Title is the paper title, Author is "Curated by Paata Ivanisvili", and Subject, Keywords, Creator and
+    Producer are empty.
+  - The PDF text has no "??".
+  - The section-to-page map is that of version 2: §9 on pp. 14–21, §10 on pp. 21–22.
+- **Numbering.** A build of version 2 in /tmp has the same 79 labels with the same numbers; only the page of Remark G.5
+  changes (20 → 21). That build has no overfull boxes.
+- **`code/`.** Both scripts were rerun on copies in /tmp (Python 3.12.3, standard library, one core, `nice -n 10`):
+  - `constants_check.py` (md5 35e6280ae780de647a356df71af5eafc): output byte-identical to
+    `code/constants_check_output.txt` (md5 7f9aff7989f2554a7d965c3684b2569b);
+  - `constants_check_v2.py` (md5 35b529fd5a655fafd859c8babcaa4f50): output byte-identical to
+    `code/constants_check_v2_output.txt` (md5 6ecc950a8234b7c62d496f73fbb2f0b4).
+  - No change touches a constant.
+- **Names.** I searched `main.tex`, the PDF text, `code/`, `STATUS.md` and this section for company, lab and product
+  names and for e-mail addresses. The only hit is the acknowledgment line (l. 864, unchanged), as in version 2.
+- **Sources.** No third-party source was downloaded for this revision. For the reading of [ZZ, Definition 1.1] I relied
+  on audit 2's check of the arXiv source.
