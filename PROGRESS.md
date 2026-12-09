@@ -736,3 +736,4 @@
 - 2026-12-08 15:55 PT — **N151 VERIFIED, partial (modest, negative)**: the two-step real-variable method cannot prove the Beurling–Malliavin energy theorem (finite-energy weights without the required majorants; new as far as we can tell); a one-sided extension of Vasilyev's class (known in substance).
 - 2026-12-08 15:56 PT — sublevel-logarithmic-potentials (N146): both confirmations of revision 1 PASS → paper FINAL (12 pp.). 81 final papers.
 - 2026-12-08 15:58 PT — **N080 second pass VERIFIED** (hostile B + blind B): κ* ≤ 3 for the distributional inequality for Rademacher Fourier series (previously ≤ 4; answers the paper's Problem 8.1); 2 ≤ κ* ≤ 3 now. Paper v2 and sheet sync launched.
+- 2026-12-08 16:02 PT — checkpoint: N116 paper writer and N089 constructor B (better constant) launched.

@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 15:59 PT (= 23:59 UTC; hour ~68 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 16:02 PT (= 00:02 UTC; hour ~69 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -640,6 +640,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
 
 - Sheet consistency (15:50 PT): N064's sheet still showed only the first pass and had no Paper line; sync of N064, N181, N211 sheets against problems.yaml
   and the second-pass verdicts launched (bc-2c9744b2…).
+
+- Checkpoint 16:02 PT: no external commits; uncommitted files all belong to running agents. N191 constructor B intentionally unaudited (no status
+  change). New launches: N116 paper writer (paper/barker-larman-planar; bc-ae248ec0…) and N089 constructor B (better constant via other order ratios /
+  three scales; bc-cc8c2def…). Never-attempted STILL OPEN problems remain rated low (N053 medium per the catalog; N056 had an unaudited first pass).
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
