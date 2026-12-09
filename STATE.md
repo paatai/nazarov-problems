@@ -1254,6 +1254,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (Moran sets with a periodic point in the orbit closure; a.e. random Moran set); Thm E — T_K unbounded on every finitely-patterned uniformly SSC
   Moran set (any pattern sequence; non-stationary Livšic + cone separation); Thm F — touching Moran sets (uniform OSC + SOSC + non-collinear limits);
   T4/T4R integrals certified. Missing (L4): twist averaging for non-stationary sets. Blind statements C (R1–R6); hostile C and blind C launched.
+  Hostile C done (12:17 PT, bc-be4f58ef…): no fatal/serious. VALID: Thms C, D (+ D′–D‴), E; VALID WITH FIXES: C-GD, F, Lemmas F.0, F.2–F.4, 11.5′
+  (key: Lemma F.3 proved only for backward paths with infinitely many special letters — restrict F.3, 11.5′ and the proof of F to those paths); nine
+  further minor (constants, notation, citations, wording); §10 numerics confirmed at 40 digits. Novelty: E, F, C-GD, C under OSC, 'bounded iff collinear'
+  new AFAWCT; D and the Livšic steps known in substance. Awaiting blind C.
 - rademacher-exponent (N080, fourth pass): constructor D (bc-9f1d01a7…): the distributional inequality with exponent 3 for all subsets, or a
   larger class / an obstruction / a lower-bound search.
   Constructor D done (11:38 PT; unaudited): (DI₃) for all sets NOT proved. [proved] D2 — one-polynomial-side products: sections taking ≤ K values
