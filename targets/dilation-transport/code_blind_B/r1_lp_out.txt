@@ -1,0 +1,10 @@
+N=300 cells, 80 random trials per kappa (modes alternate full/endpoints)
+worst case fields: delta, density kind, #interior gaps requested, mode, s, LP, 1-phi(s), LP/(1-phi), proofbound/(1-phi)
+kappa= -1.0: max LP/(1-phi(s)) = 0.9907   worst case (0.458, 'refl', 1, 'endpoints', 0.9828, 0.00789, 0.00797, 0.9907, 1.0)
+kappa= -0.4: max LP/(1-phi(s)) = 0.9959   worst case (0.878, 'refl', 2, 'full', 0.9507, 0.04331, 0.04348, 0.9959, 0.9982)
+kappa=  0.0: max LP/(1-phi(s)) = 0.9983   worst case (0.807, 'model', 2, 'endpoints', 0.983, 0.01373, 0.01376, 0.9983, 0.9994)
+kappa= 0.25: max LP/(1-phi(s)) = 0.9984   worst case (0.422, 'refl', 1, 'full', 0.9716, 0.01202, 0.01204, 0.9984, 0.9992)
+kappa=  0.5: max LP/(1-phi(s)) = 1.0000   worst case (0.321, 'model', 1, 'endpoints', 0.2147, 0.31442, 0.31442, 1.0, 1.0)
+kappa=  0.8: max LP/(1-phi(s)) = 1.0000   worst case (0.134, 'refl', 1, 'full', 0.1946, 0.12056, 0.12056, 1.0, 1.0)
+kappa=  1.0: max LP/(1-phi(s)) = 1.0000   worst case (0.148, 'random', 2, 'full', 0.8567, 0.02125, 0.02125, 1.0, 1.0)
+violations (LP > 1-phi(s) + 2e-3 relative, or LP > proof bound + 2e-3): 0

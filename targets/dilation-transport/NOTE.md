@@ -1,4 +1,4 @@
-STATUS (2026-12-09 05:35 PT): constructor B (second pass) done, unaudited: Theorem R (single global plan, sharp in n = 1), K2, K′ (conditional); hostile audit B and blind B running.
+STATUS (2026-12-09 06:09 PT): second pass VERIFIED (hostile B + blind B): Theorem R / Corollary R′ (sharp inequality in n = 1 from one global transference plan; answers the source's 'even in dimension one'), K2 (planar Knothe class), V (interval-certified); K′ valid but known route (Klartag; Tsuji 2021) and localization. N105 PARTIAL (stronger); n ≥ 2 by plans open.
 # N105 / P051-Q2 — A transport proof of the sharp dilation inequalities
 
 Author: Curated by Paata Ivanisvili. Locked note (note-writer, first version 2026-12-07). Catalogue: `problems/N105-*/problem.tex`,

@@ -1,0 +1,20 @@
+linear 0.3+1.2x         : min D h' = 0.0  (a) OK;  min margin (b) = 0.369714 at x1 = 0.0
+                          brute force min d log rho on grid = +2.844e-03
+                          delta=0.25: mu(R_delta)/chi(1-s) = 0.953754   identity residual -9.86e-32
+                          delta=0.5: mu(R_delta)/chi(1-s) = 0.972323   identity residual 9.86e-32
+                          delta=0.8: mu(R_delta)/chi(1-s) = 0.990237   identity residual 9.86e-32
+V-shape 0.3+2|x-1/2|    : min D h' = 0.0  (a) OK;  min margin (b) = 0.316971 at x1 = 0.5
+                          brute force min d log rho on grid = +2.915e-03
+                          delta=0.25: mu(R_delta)/chi(1-s) = 0.963606   identity residual 9.86e-32
+                          delta=0.5: mu(R_delta)/chi(1-s) = 0.97799   identity residual 9.86e-32
+                          delta=0.8: mu(R_delta)/chi(1-s) = 0.992151   identity residual -9.86e-32
+cap 1.4-4(x-1/2)^2      : min D h' = 0.0  (a) OK;  min margin (b) = 0.640738 at x1 = 0.0
+                          brute force min d log rho on grid = +4.006e-03
+                          delta=0.25: mu(R_delta)/chi(1-s) = 0.967499   identity residual 0.0
+                          delta=0.5: mu(R_delta)/chi(1-s) = 0.980461   identity residual 0.0
+                          delta=0.8: mu(R_delta)/chi(1-s) = 0.993101   identity residual 4.93e-32
+steep 0.1+2.5x          : min D h' = 0.0  (a) OK;  min margin (b) = -0.507444 at x1 = 1.0
+                          brute force min d log rho on grid = -4.216e-03
+                          delta=0.25: mu(R_delta)/chi(1-s) = 0.868735   identity residual 9.86e-32
+                          delta=0.5: mu(R_delta)/chi(1-s) = 0.923523   identity residual 9.86e-32
+                          delta=0.8: mu(R_delta)/chi(1-s) = 0.973313   identity residual 0.0

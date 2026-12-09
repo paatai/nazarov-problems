@@ -1,0 +1,40 @@
+== abs:"dilation inequality": 4 hits
+   2026-09-06 2609.06767v1       Frobenius dilation of Hilbert function, Demailly's conjecture, and varieties of powers
+   2023-05-12 2305.07268v1       Analytic aspects of the dilation inequality for symmetric convex sets in Euclidean spaces
+   2020-04-24 2004.12005v4       Geometric and Functional Inequalities for Log-concave Probability Sequences
+   2015-10-27 1510.08130v1       Dirichlet spaces with superharmonic weights and de Branges-Rovnyak spaces
+== abs:"dilation inequalities": 4 hits
+   2026-09-06 2609.06767v1       Frobenius dilation of Hilbert function, Demailly's conjecture, and varieties of powers
+   2023-05-12 2305.07268v1       Analytic aspects of the dilation inequality for symmetric convex sets in Euclidean spaces
+   2020-04-24 2004.12005v4       Geometric and Functional Inequalities for Log-concave Probability Sequences
+   2015-10-27 1510.08130v1       Dirichlet spaces with superharmonic weights and de Branges-Rovnyak spaces
+== abs:dilation AND abs:needle: 4 hits
+   2026-05-27 2605.28640v1       Augmenting Attention with Exponentially Decaying Memory Improves Query-Aware KV Sparsity
+   2026-02-26 2602.22952v1       Automated Robotic Needle Puncture for Percutaneous Dilatational Tracheostomy
+   2016-04-13 1604.03972v1       A Force-Level Theory of the Rheology of Entangled Rod and Chain Polymer Liquids. II. Perturbed Reptation, Stress Oversho
+   2016-04-13 1604.03971v1       A Force-Level Theory of the Rheology of Entangled Rod and Chain Polymer Liquids. I. Tube Deformation, Microscopic Yieldi
+== abs:dilation AND abs:"optimal transport": 8 hits
+   2026-07-20 2607.18184v2       anyakrakusuma: A Python Library for Entropic Schrödinger Bridges on Idealized Geometries
+   2025-08-14 2508.10888v2       Conic Formulations of Transport Metrics for Unbalanced Measure Networks and Hypernetworks
+   2025-02-14 2502.10382v3       On creating convexity in high dimensions
+   2023-04-01 2304.00199v4       Applications of No-Collision Transportation Maps in Manifold Learning
+   2023-02-06 2302.03003v4       OTRE: Where Optimal Transport Guided Unpaired Image-to-Image Translation Meets Regularization by Enhancing
+   2022-12-20 2301.07179v1       Modeling Vascular Branching Alterations in Polycystic Kidney Disease
+   2022-04-18 2204.08514v1       A review of the use of optimal transport distances for high resolution seismic imaging based on the full waveform
+   2020-04-10 2004.05237v2       Application of an unbalanced optimal transport distance and a mixed L1/Wasserstein distance to full waveform inversion
+== abs:dilation AND abs:Knothe: 0 hits
+== abs:dilation AND abs:"concave measure": 4 hits
+   2026-10-15 2610.21669v1       A logarithmic Brascamp--Lieb variance inequality
+   2024-03-23 2403.15682v2       Measure comparison problems for dilations of convex bodies
+   2020-03-11 2003.05282v2       On the $L_p$-Brunn-Minkowski and dimensional Brunn-Minkowski conjectures for log-concave measures
+   2014-05-12 1405.2961v1        Hyperbolic Measures on Infinite Dimensional Spaces
+== abs:dilation AND abs:"log-concave" AND abs:sharp: 1 hits
+   2026-10-15 2610.21669v1       A logarithmic Brascamp--Lieb variance inequality
+== abs:Remez AND abs:"log-concave" AND abs:transport: 0 hits
+== abs:"Nazarov" AND abs:"Sodin" AND abs:"Volberg": 1 hits
+   2008-07-01 0807.0080v1        Concentration inequalities for $s$-concave measures of dilations of Borel sets and applications
+== abs:"transference plan" AND abs:concave: 0 hits
+== abs:"needle decomposition" AND abs:"one-dimensional": 1 hits
+   2026-09-11 2609.17592v2       Monge's transport problem in synthetic Lorentzian spacetimes
+== abs:"Bourgain" AND abs:"polynomials" AND abs:"convex" AND abs:"transport": 0 hits
+== abs:"large deviations" AND abs:"polynomials" AND abs:"Knothe": 0 hits

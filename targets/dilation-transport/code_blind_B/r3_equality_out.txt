@@ -1,0 +1,21 @@
+(1) exact examples: kappa, delta, L, s, mu(A), phi(s), max violation of (I2) over sampled (x,y)
+   kappa=-0.5 delta=0.3 L=1.5: s=0.326531 mu(A)=0.666389 phi(s)=0.666389  max(I2 excess)=3.11e-16
+   kappa=-0.5 delta=0.7 L=1.5: s=0.326531 mu(A)=0.429992 phi(s)=0.429992  max(I2 excess)=1.33e-16
+   kappa= 0.0 delta=0.3 L=1.5: s=0.223130 mu(A)=0.637628 phi(s)=0.637628  max(I2 excess)=2.33e-16
+   kappa= 0.0 delta=0.7 L=1.5: s=0.223130 mu(A)=0.349938 phi(s)=0.349938  max(I2 excess)=9.99e-17
+   kappa= 0.5 delta=0.3 L=0.8: s=0.360000 mu(A)=0.774400 phi(s)=0.774400  max(I2 excess)=1.55e-16
+   kappa= 0.5 delta=0.7 L=0.8: s=0.360000 mu(A)=0.518400 phi(s)=0.518400  max(I2 excess)=6.66e-17
+(2) extra isolated core point -c in (-L,0): (I2) excess at x=-c for the same B
+   kappa=0.0 delta=0.5 c=0.300: max(I2 excess) = 0.1500  (> 0: B no longer admissible)
+   kappa=0.0 delta=0.5 c=0.900: max(I2 excess) = 0.3000  (> 0: B no longer admissible)
+   kappa=0.0 delta=0.5 c=1.425: max(I2 excess) = 0.0375  (> 0: B no longer admissible)
+   kappa=0.5 delta=0.5 c=0.160: max(I2 excess) = 0.0800  (> 0: B no longer admissible)
+   kappa=0.5 delta=0.5 c=0.480: max(I2 excess) = 0.1600  (> 0: B no longer admissible)
+   kappa=0.5 delta=0.5 c=0.760: max(I2 excess) = 0.0200  (> 0: B no longer admissible)
+(3) LP optimum / (1-phi(s)) on grids (tent density); columns: N, one gap, two gaps (+point 0), three gaps (+points 0,-c)
+   kappa=0.0 N=200: one gap 0.99790   two gaps 0.97210   three gaps 0.91162
+   kappa=0.0 N=400: one gap 0.99959   two gaps 0.99959   three gaps 0.93511
+   kappa=0.0 N=800: one gap 1.00000   two gaps 1.00000   three gaps 0.93620
+   kappa=0.5 N=200: one gap 1.00000   two gaps 1.00000   three gaps 0.97222
+   kappa=0.5 N=400: one gap 1.00000   two gaps 1.00000   three gaps 0.97222
+   kappa=0.5 N=800: one gap 1.00000   two gaps 1.00000   three gaps 0.97222

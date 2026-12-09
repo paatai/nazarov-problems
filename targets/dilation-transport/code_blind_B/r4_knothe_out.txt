@@ -1,0 +1,64 @@
+(A) integrated fixed-time estimate and (B) pointwise Jacobian estimate
+    kappa domain  s  min_t [mu(T_t C) / M_k(s,1;1-t,t)]  min pointwise ratio (B)
+      0.5 disk   s=0.402  A: 1.00842   B: 1.00001
+      0.5 disk   s=0.611  A: 1.00294   B: 1.00000
+      0.5 disk   s=0.545  A: 1.00413   B: 1.00000
+      0.5 square s=0.711  A: 1.00210   B: 1.00000
+      0.5 square s=0.697  A: 1.00149   B: 1.00093
+      0.5 square s=0.211  A: 1.01564   B: 1.01949
+      0.5 roof   s=0.499  A: 1.00422   B: 1.01545
+      0.5 roof   s=0.616  A: 1.00228   B: 1.00526
+      0.5 roof   s=0.223  A: 1.01439   B: 1.01844
+      0.3 disk   s=0.557  A: 1.00737   B: 1.00442
+      0.3 disk   s=0.422  A: 1.01911   B: 1.00592
+      0.3 disk   s=0.412  A: 1.01061   B: 1.00490
+      0.3 square s=0.434  A: 1.01002   B: 1.01879
+      0.3 square s=0.261  A: 1.01315   B: 1.03112
+      0.3 square s=0.668  A: 1.00332   B: 1.00174
+      0.3 roof   s=0.273  A: 1.01919   B: 1.06465
+      0.3 roof   s=0.493  A: 1.00787   B: 1.01200
+      0.3 roof   s=0.490  A: 1.00585   B: 1.00935
+      0.1 disk   s=0.749  A: 1.01419   B: 1.00255
+      0.1 disk   s=0.379  A: 1.04098   B: 1.02595
+      0.1 disk   s=0.124  A: 1.04354   B: 1.04300
+      0.1 square s=0.179  A: 1.04023   B: 1.06986
+      0.1 square s=0.025  A: 1.05086   B: 1.10596
+      0.1 square s=0.014  A: 1.04154   B: 1.07203
+      0.1 roof   s=0.151  A: 1.02607   B: 1.08148
+      0.1 roof   s=0.055  A: 1.04626   B: 1.11508
+      0.1 roof   s=0.280  A: 1.02411   B: 1.06296
+      0.0 disk   s=0.451  A: 1.02614   B: 1.02401
+      0.0 disk   s=0.324  A: 1.01527   B: 1.02884
+      0.0 disk   s=0.417  A: 1.02197   B: 1.01619
+      0.0 square s=0.154  A: 1.03954   B: 1.08749
+      0.0 square s=0.645  A: 1.00983   B: 1.00975
+      0.0 square s=0.713  A: 1.00230   B: 1.00359
+      0.0 roof   s=0.826  A: 1.00113   B: 1.00185
+      0.0 roof   s=0.142  A: 1.02495   B: 1.06210
+      0.0 roof   s=0.365  A: 1.00821   B: 1.01927
+     -0.3 disk   s=0.035  A: 1.31063   B: 1.18649
+     -0.3 disk   s=0.327  A: 1.06675   B: 1.04537
+     -0.3 disk   s=0.313  A: 1.05654   B: 1.04212
+     -0.3 square s=0.096  A: 1.04642   B: 1.12627
+     -0.3 square s=0.013  A: 1.13047   B: 1.41762
+     -0.3 square s=0.370  A: 1.00900   B: 1.02062
+     -0.3 roof   s=0.173  A: 1.08997   B: 1.17056
+     -0.3 roof   s=0.366  A: 1.03080   B: 1.05137
+     -0.3 roof   s=0.119  A: 1.03628   B: 1.08770
+     -1.0 disk   s=0.448  A: 1.05604   B: 1.05381
+     -1.0 disk   s=0.715  A: 1.00927   B: 1.01398
+     -1.0 disk   s=0.336  A: 1.09047   B: 1.11022
+     -1.0 square s=0.108  A: 1.09553   B: 1.30321
+     -1.0 square s=0.270  A: 1.03918   B: 1.09714
+     -1.0 square s=0.153  A: 1.06799   B: 1.21434
+     -1.0 roof   s=0.081  A: 1.20206   B: 1.52540
+     -1.0 roof   s=0.806  A: 1.00292   B: 1.00548
+     -1.0 roof   s=0.265  A: 1.05416   B: 1.15938
+worst (A) ratio = 1.00113 (must be >= 1 up to quadrature error); worst (B) ratio = 1.00000
+(C) example for R4: square, p = exp(-k x2) (kappa = 0), h(x1) = 0.5 + 0.15 (x1 - 0.5)
+    det DPhi sign: min -5.750e-01, max -4.250e-01 (constant sign => local diffeomorphism)
+    (b): min over x1 of increments of rho in lambda = 4.075e-04 (>= 0 => nondecreasing)
+    (a): x2 strictly decreasing in lambda along sampled verticals: True
+    delta=0.2: s=0.2245  mu(lambda > 1-delta) = 0.23725  <=  1-phi(s) = 0.25825 : True
+    delta=0.5: s=0.2245  mu(lambda > 1-delta) = 0.50215  <=  1-phi(s) = 0.52615 : True
+    delta=0.8: s=0.2245  mu(lambda > 1-delta) = 0.68672  <=  1-phi(s) = 0.69729 : True

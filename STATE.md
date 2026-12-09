@@ -1069,6 +1069,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   for one boundary gap, 0.6525 < 0.7202 numerically); K2 (n = 2 Knothe, supergraph cores, monotone ray density) sharp; K′ (ℝ^n via the
   L¹-optimal plan = Klartag's needles) conditional on Klartag's hypotheses; missing: K2 without monotonicity (a 2D L2). Hostile audit B
   (bc-405e5963…) and blind B (level 1, bc-7fc6ec2b…; blind_statements_B.md R1–R5) launched.
+  Hostile B (06:06 PT): no fatal; §1–2, Thm R, equality, R′, hierarchy, V0, products VALID; H, K2, K′, global-structure wording VALID WITH FIXES;
+  V interval-certified; serious: K′ known route (Klartag memoir p. 65; Tsuji 2021) and localization, 'one map / no superadditivity' wording.
+  Blind B (06:07 PT; level 1): R1–R5 proved (equality sharp with two components; K2's Jacobian bound det DT_t ≥ ((1−t)+t√det DT)²; K′ with Klartag's
+  hypotheses). **VERIFIED → N105 PARTIAL (stronger): one global plan suffices in n = 1 (answers the source's 'even in dimension one')** (06:09 PT;
+  AUDIT.md second pass; problems.yaml, sheet item (iv) + corrected 'Open', NOTE updated; README rebuilt). Paper v2 writer launched.
 
 ## Twenty-fourth wave (launched 2026-12-09 05:33 PT; ~3 h time box, ≤ 2 cores at nice 10; all STILL OPEN)
 - bonnesen-klee-uniqueness (N109, do M_K and P_K determine K up to congruence, d odd): note-writer + constructor A (bc-09594bdf…). Mechanism:

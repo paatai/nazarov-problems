@@ -61,3 +61,34 @@ pending.
 - N105 status: **partial** (the question asks for a proof by a transference plan; answered for n = 1 in the model-transport sense, one map
   per side of each gap, not a single global plan; n ≥ 2 by transport open). Novelty: T1 and P7 new as far as we can tell.
 
+## Second pass (constructor B; `constructor_B.md`, md5 4c7e87f7721177cc9e5475e25a16d49c, commit 8229a72a)
+Target: ranked item 27, "Problem single": the sharp inequality from one global transference plan. Claims: §1 (closed core, P3 in half-line form,
+Lemma 1.1), §2 (the monotone plan T: μ_C → μ, gaps and centres, ray information (I2), Lemmas 2.1–2.2); **Theorem R** ((I2) for the single plan
+⟹ μ(A) ≥ φ(μ(C)), no loss; decomposition of the gaps by the plan's centres and a share identity); equality (≤ 2 gaps); **Corollary R′** (sharp
+Bobkov–Nazarov in n = 1 from the single plan μ_{Ã} → μ); hierarchy (H_T) ⊊ (I2) ⊊ core property; V0 (unrestricted plans vacuous); H (Hölder
+equality); V (variable-time Jacobian estimate fails for one boundary gap); §6 product cases, **Proposition K2** (n = 2, Knothe plan, supergraph
+cores, monotone ray density), K′ (ℝ^n via the L¹-optimal plan = Klartag's needles).
+- Hostile audit B (bc-405e5963…, `audit_hostile_B.md`, md5 251b7746e18bd58fbecacd46fa52a507), finished 06:06 PT: **no fatal error.** VALID: §1,
+  §2, Theorem R, equality, R′, hierarchy, V0, product cases; VALID WITH FIXES: H, K2, K′, the "global structure" claims; V confirmed by interval
+  arithmetic (0.65254 < 0.72023). **Serious:** (1) K′'s route (needles plus a sharp one-dimensional step) is already in Klartag's memoir (p. 65)
+  and in Tsuji 2021, so it is not new, and it is a localization proof, not a transference plan; (2) "no superadditivity" and "one canonical map"
+  do not distinguish R from the first pass's T1 and must be reworded. Novelty: Theorem R NEW AS FAR AS WE CAN TELL; K′ adds only its 1D step.
+  Status: the dimension-one case is answered (one global plan; each piece estimated through a model map); n ≥ 2 is not answered by
+  transference plans.
+- Blind reconstruction B, level 1 (bc-7fc6ec2b…, `blind_reconstruction_B.md`, md5 bc1397ef68b8330348eb076cbb537a1d), finished 06:07 PT, from
+  `blind_statements_B.md`: R1 (Theorem R; countably many gaps need only additivity), R2 (Corollary R′, with the closed core Ã applied to A ∪ Ã),
+  R3 (equality; sharp — equality also occurs with two components split by one core point at the transport centre), R4 (K2 under (a), (b); the
+  correct Jacobian bound is det DT_t ≥ ((1−t) + t√det DT)²), R5 (K′ via Klartag with n ≥ 2, N = 1/κ, smooth density, finite first moment, T
+  monotone at every core point on each needle; the approximation steps go through) — all **proved** independently; no claim false.
+
+## Coordinator's verdict, second pass (06:09 PT)
+**VERIFIED (hostile audit + blind reconstruction), with the fixes of `audit_hostile_B.md`:** **Theorem R and Corollary R′ — in dimension one the
+sharp Bobkov–Nazarov inequality follows from the ray information of one global transference plan** (the monotone plan from the normalized
+restriction of μ to the closed core Ã onto μ; information on initial pieces of its transport segments; each piece estimated through the
+canonical model map ν_κ → μ), which answers the case singled out in the source ("not known ... by virtue of suitable transference plans, even in
+dimension one"); the equality structure; the information hierarchy, with (H_T) insufficient (first pass, P7) and (I2) sufficient; the
+interval-certified obstruction V for variable-time Jacobian estimates; Proposition K2 (n = 2, Knothe plan, a class of supergraph cores). NEW AS
+FAR AS WE CAN TELL (Theorem R). K′ is valid (under Klartag's hypotheses) but its route is known (Klartag's memoir; Tsuji 2021) and it is a
+localization proof, so it does not count as a transference-plan proof in ℝ^n. **N105 stays PARTIAL (stronger):** a transference-plan proof for
+n ≥ 2 (beyond K2's class) remains open; the missing lemma is K2 without the monotonicity hypothesis (a two-dimensional L2). Paper: version 2 of
+`paper/dilation-transport/`.

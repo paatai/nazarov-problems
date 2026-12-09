@@ -37,8 +37,9 @@ Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. J. Math. Sci
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result: in dimension one the sharp
 inequality (1.5) has a model-transport proof (monotone maps from the extremal measure to $\mu$ on each side of each gap of the set),
-and the information used by the Bourgain--Bobkov transport scheme cannot give the sharp form; a single global plan and $n\ge2$ by
-transport remain open; paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+and the information used by the Bourgain--Bobkov transport scheme cannot give the sharp form; second pass: in dimension one the sharp form
+follows from one global transference plan, which answers the case singled out in the source; $n\ge2$ by transport remains open (except a class
+of planar sets); paper final (first pass), version~2 in preparation --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -128,13 +129,24 @@ excludes only arguments that use the $\delta$-property along the plan's segments
 obstruction (ii) for Knothe and Brenier plans of product measures; the failure of naive set transfer $T^{-1}(A_\delta)\subset(T^{-1}A)_\delta$
 for every increasing $C^2$ map $T$ with $T''\not\equiv0$. In higher dimension (1.5) follows from (i) and the localization lemma of \cite{BN07},
 but localization is not a transport step.
+\item[(iv)] \emph{One global plan in dimension one} (second pass). Let $C$ be the closed core of $A_\delta$, $s=\mu(C)$, and $T$ the increasing map
+pushing $\mu(\cdot\cap C)/s$ onto $\mu$ (the plan of the Bourgain--Bobkov scheme). If $A$ has density at least $1-\delta$ on every initial piece
+$[x,y]$ of every transport segment $[x,T(x)]$, $x\in C$, then $\mu(A)\ge\varphi(s)$, with no loss; this information holds for the core of $A_\delta$,
+so the sharp inequality in dimension one follows from the rays of this single plan. The gaps of $C$ are split at the points $T(a)=T(b)$ to which
+the plan sends both endpoints, each piece is estimated through the canonical monotone map from the extremal measure $\nu_\kappa$ to $\mu$, and a
+share identity makes the piece bounds add up linearly. In equality at most two gaps occur. A variable-time Jacobian estimate along $T$
+cannot give the sharp form (an interval-certified example with one boundary gap). In the plane, a Knothe plan gives the sharp form for cores
+$\{x_2\ge h(x_1)\}$ when the density increases along the boundary rays. (Combining Klartag's needle decomposition with the one-dimensional
+step gives $\R^n$, but that route is known and is a localization argument, not a transference plan.)
 \end{itemize}
 
-\noindent\emph{Open:} a proof by a single global transference plan (one map for all gaps in dimension one, or a Knothe or Brenier map in
-$\R^n$), and a transport proof for $n\ge2$; by (ii) such a plan must use the $\delta$-property off its own transport segments.
+\noindent\emph{Open:} a transference-plan proof for $n\ge2$ in general (for example, the Knothe plan without the monotonicity of the density
+along its rays). By (ii) and (iv), the information on whole transport segments does not suffice, while the information on initial pieces of
+the transport segments does, in dimension one. (An earlier version of this sheet said that a plan must use the $\delta$-property off its own
+segments; (iv) shows that initial pieces of the segments suffice.)
 \end{quote}
 
-Audit record: \texttt{targets/dilation-transport/AUDIT.md}.\\
+Audit record: \texttt{targets/dilation-transport/AUDIT.md} (first and second pass).\\
 Paper: Curated by Paata Ivanisvili, \emph{A transport proof of the one-dimensional sharp dilation inequality and an obstruction for
 transference plans} (\texttt{paper/dilation-transport/main.pdf}, 15~pp.; paper final, passed two independent paper audits).
 
