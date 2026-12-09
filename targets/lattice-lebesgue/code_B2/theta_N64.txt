@@ -1,0 +1,6 @@
+square N=64 (a,b)=(3,5) P=1024 steps=(2,8): max over all theta U=1.1262 at v=(18,32), theta=(0.0928,0.0225); axis-avoiding A=0.1506 at v=(64, 32); theta=0: Z=0.0592 at v=(64, 32)
+diamond N=64 (a,b)=(3,5) P=1024 steps=(2,8): max over all theta U=1.2490 at v=(32,32), theta=(0.0928,0.9775); axis-avoiding A=0.1836 at v=(-10, 32); theta=0: Z=0.0299 at v=(32, 72)
+octagon N=64 (a,b)=(3,5) P=1024 steps=(2,8): max over all theta U=1.3419 at v=(58,32), theta=(0.0928,0.0225); axis-avoiding A=0.2008 at v=(76, 32); theta=0: Z=0.0704 at v=(78, 32)
+square N=64 (a,b)=(3,6) P=1024 steps=(2,16): max over all theta U=0.7010 at v=(18,32), theta=(0.9072,0.0117); axis-avoiding A=0.1458 at v=(64, 32); theta=0: Z=0.0785 at v=(64, 32)
+diamond N=64 (a,b)=(3,6) P=1024 steps=(2,16): max over all theta U=0.9279 at v=(32,32), theta=(0.9072,0.0107); axis-avoiding A=0.0883 at v=(46, 0); theta=0: Z=0.0158 at v=(32, 32)
+octagon N=64 (a,b)=(3,6) P=1024 steps=(2,16): max over all theta U=0.8708 at v=(58,32), theta=(0.0928,0.9893); axis-avoiding A=0.1677 at v=(-14, 32); theta=0: Z=0.0812 at v=(-16, 32)

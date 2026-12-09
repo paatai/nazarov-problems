@@ -791,3 +791,4 @@
 - 2026-12-09 02:56 PT — zygmund-union (N132): second pass VERIFIED (hostile + blind) — reduction of the test case, a new class of sets E, computer-assisted bounds on the constants; N132 stays partial.
 - 2026-12-09 03:12 PT — random-sparse-zygmund (N233): constructor B proves the question for fixed sets and for bounded-rank Bohr-type sets, incl. the paper's open test family (unaudited); hostile audit and blind reconstruction launched.
 - 2026-12-09 03:22 PT — chemotaxis-bound (N178): second pass VERIFIED (hostile + blind) — the paper's Problem kernel answered; plateau rate exactly γ^(1/4) for radial data; N178 stays partial (stronger).
+- 2026-12-09 03:24 PT — lattice-lebesgue (N223): constructor B2 refutes the paper's missing lemma ML-B and proves the ln²N bound for unions of convex sets and rectilinear sets (unaudited); hostile audit and blind reconstruction launched.

@@ -1,0 +1,2 @@
+square N=128 (a,b)=(3,7) P=1024 steps=(2,32): max over all theta U=0.6981 at v=(110,64), theta=(0.0928,0.0059); axis-avoiding A=0.1435 at v=(128, 64); theta=0: Z=0.0875 at v=(128, 64)
+diamond N=128 (a,b)=(3,7) P=1024 steps=(2,32): max over all theta U=0.9364 at v=(64,64), theta=(0.0928,0.0049); axis-avoiding A=0.0481 at v=(82, -32); theta=0: Z=0.0075 at v=(64, 0)
