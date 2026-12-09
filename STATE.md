@@ -953,7 +953,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper v2 drafted (03:31 PT; 22 pp.; md5 fc11856b… / 79f8f3a8…; clean build; flagged: the writer's exact re-certification of the blind's bound
   c_test(1/4) < 1.3889·10⁻¹⁶ (stated as not verified), the [0,12) enclosure, the ⌈D/2⌉ arc count, Remark 10.10, the new §1.6; proofs of Lemma 10.1,
   Props 10.5, 10.3(a) follow the blind; Lemma T and the 'within 1%' numerics omitted); source/STATUS/code committed, main.pdf held back until FINAL;
-  paper audits v2 launched.
+  paper audits v2 launched (auditor 1 bc-c7cd1cce…, auditor 2 bc-8a5100ab…).
   N138 constructor B done (01:44 PT; unaudited): **Theorem A — two-block sets Λ₁ < Λ₂ in cosets α+ℤ, β+ℤ satisfy ∫_I|f| ≥ W(a)/313.5 uniformly**
   (answers the paper's Question 7.1); Theorem D: any lattice run carries weighted mass ≤ 260·∫_I|f|; Corollary E: k runs ⇒ ρ ≥ 1/(260k), near-
   extremals need ≥ 1/(260ρ) − 1 non-integer gaps; method: Ingham absorption, contour identity, MPS duals cut off at z = −1; open: uniformity in k
