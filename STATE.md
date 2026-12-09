@@ -1026,6 +1026,13 @@ any statement a writer adds beyond the verified list gets its own blind check be
   asymptotics near p = 2 (is 1 − κ_p of order 2 − p like 1 − s_{p'}, or smaller, which would show s_{p'} is not sharp), rigorous test-function
   upper bounds U(p) < 1, numerics. Note: f = x_1 gives κ_p ≤ 1, so the sheet's 'κ_p/s_{p'} → 1' form is automatic (sheet to be corrected once
   the verbatim sentence is recovered).
+  Constructor A done (05:10 PT; unaudited): verbatim 'But when p → 2 our constant seems to be pretty good.'; A1: 1 − s_{p'} = σδ + O(δ²), σ =
+  0.20534; A2: the dictator x_1 is a strict local minimizer uniformly in n (explicit radius ≈ 0.43 as p → 2); A7: for each fixed n, κ_{p,n} = 1 on
+  [p_n, 2) (compactness + first-order Jensen test on the p = 2 extremals); A4: the INV two-point method proves at most 1/s_p (Davis) =
+  1 − σδ + O(δ²), so it cannot beat s_{p'} at first order; A5: κ_p < 1 on [1, 1.1122] (certified interval arithmetic); numerics: min R_p = 1
+  for p ≥ 1.12 (conjecture κ_p = 1 on [p_*, 2), p_* ≈ 1.1156, so s_{p'} is not sharp near 2); missing lemma: sup_n p_n < 2. Sheet question
+  corrected (the ratio form was automatic; now first-order sharpness). Hostile audit A (bc-d4811829…) and blind A (level 1, bc-8c9fc13f…;
+  blind_statements_A.md R1–R6) launched.
 - bonnesen-constant-sections (N110, constant maximal sections + constant projections in ℝ³): note-writer + constructor A (bc-4d15d9bf…).
   Mechanisms: bodies of revolution; exact second-order perturbation near the ball (the odd part is invisible to first order).
   Constructor A done (04:45 PT; unaudited): open; Theorem 1 (M_K ≡ P_K pointwise ⟹ ball, d ≥ 3, no regularity); Theorem 2 (a mirror
