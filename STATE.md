@@ -869,7 +869,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   dense progressions only); proofs and constants correct; clean 30-page build.
   Paper v2 audit 1 (01:21 PT; AUDIT_paper_1_v2.md): PASS WITH FIXES, 7 wording fixes overlapping audit 2 (F1 l. 1162; F2 l. 1171 conditions for
   hierarchical groups; F3 l. 197 and F5 l. 1183 restrict to Theorem F / Cor 9.10; F4 l. 1175 'constant multiple'; F6 l. 828 Cor G restricted; F7 l. 177
-  state the size, interval, density conditions); no mathematical error. Revision 1 by the paper writer (resumed) launched.
+  state the size, interval, density conditions); no mathematical error.
+  Revision 1 done (01:33 PT; md5 5494e4f7… / b8f7bdd5…; 30 pp.; all F1–F7, R1–R6, most optional; deviations: l. 828 merged F6+R2, l. 177 F7 + O5,
+  'a constant multiple of s+w+1' (O4), and the same restriction applied to nine further sentences — auditors to check); confirmations launched.
   N060 constructor B done (22:34 PT; unaudited): prob:halfline answered NEGATIVELY — t_+^(β/2)dt is k-reflectionless (so (x_d)_+^((s−d+1)/2)dm_d is
   reflectionless for R^s; the paper's Prop G had excluded t_+^(β/2−1)); atomic self-similar half-line examples ν_{λ,κ} for every λ > 1 (hyperplanes
   accumulating at a hyperplane); prob:mixed YES (δ_{−1} + c_β t_+^(β/2)(1/(1+t) + (2−β)/(2β))dt); half-line + ∫^∞τ^(−β)dν < ∞ ⇒ single atom;

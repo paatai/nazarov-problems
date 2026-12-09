@@ -1,17 +1,29 @@
 # Status — paper/turan-small-sets
 
-## Version 2: draft (awaiting two paper audits)
+## Version 2, revision 1 — awaiting confirmation by both paper auditors
 
 - Target: turan-small-sets (W001-Q6; problem N234), as for version 1 below. **Q6 remains open**; version 2 says so in the abstract,
   in §1.5 and in §12.
+- Revision 1 (2026-12-09). Both paper audits of the draft returned PASS WITH FIXES with no mathematical error:
+  `AUDIT_paper_1_v2.md` (required F1–F7, optional S1–S8) and `AUDIT_paper_2_v2.md` (required R1–R6, optional O1–O10).
+  - All required fixes are applied. Six sentences are changed by both audits (ll. 177, 197, 828, 1162, 1171, 1183); each has
+    one merged text that satisfies both.
+  - The optional suggestions are applied except O9 and O10.
+  - Only wording changed: no theorem, lemma, proof, constant or cited number changed, and no script was rerun.
+  - Old → new texts, the merges and the deviations are in `REVISIONS.md`, section "Version 2, revision 1".
 - Paper: `main.tex` / `main.pdf`, **30 pp.** (version 1: 22 pp.), same title; author line "Curated by Paata Ivanisvili" (amsart,
   `\NoCaseChange`, no affiliation, address or e-mail; pdfauthor identical); PDF Author "Curated by Paata Ivanisvili", Creator and
-  Producer empty. `main.tex` 1284 lines, md5 e1e799cdcf317d4b2079708b686521e1; `main.pdf` md5 4008968a6e30b06b775f20b8798b9121.
-  Three pdflatex passes (TeX Live 2023) in a scratch directory: no warnings, no undefined references or citations, no over- or
-  underfull boxes. (The first build had two overfull boxes, 10.4pt and 38.5pt, in Corollary 9.10 and its proof; both removed by
-  displaying the formulas.) No auxiliary files in the paper directory. The closing line "This work was done with an AI assistant Bot and
-  an AI assistant agents." is unchanged and is still the last line before the bibliography; it is the only mention of companies or software
-  agents in `main.tex` and `code/`.
+  Producer empty.
+  - Revision 1: `main.tex` 1284 lines, md5 5494e4f70837d406d4e685deed562db7; `main.pdf` md5 b8f7bdd5304e0afbe248123f92ee0376;
+    30 pp.
+  - Audited draft: `main.tex` 1284 lines, md5 e1e799cdcf317d4b2079708b686521e1 (source committed in 54e61e30); `main.pdf`
+    md5 4008968a6e30b06b775f20b8798b9121; 30 pp.
+  - Both builds: three pdflatex passes (TeX Live 2023) in a scratch directory; no warnings, no undefined references or
+    citations, no over- or underfull boxes. (The first build of the draft had two overfull boxes, 10.4pt and 38.5pt, in
+    Corollary 9.10 and its proof; both were removed by displaying the formulas.) No auxiliary files in the paper directory.
+  - The closing line is unchanged and is still the last line before the bibliography. Verbatim:
+    `This work was done with Grok Bot and Cursor agents.`
+    It is the only mention of companies or software agents in `main.tex` and `code/`.
 - Written from `targets/ROLES.md`, `targets/turan-small-sets/AUDIT.md` ("Coordinator's verdict, second pass"), `constructor_B.md`,
   `audit_hostile_B.md` (md5 95c02a4a…; all twelve minor fixes applied, list below) and `blind_reconstruction_B.md` (level 2,
   md5 d6be51e2…; its proofs of Lemma G with the sharp 100/101 and of Theorem VW by polynomial approximation are used).
@@ -24,8 +36,10 @@
   list); §1.5 rewritten; §1.6 novelty list and search coverage; last paragraph of §8, Remark 7.3(b) and Remark 8.6 (one sentence
   each, pointing to §9); §12 item (5) and the summary sentence after the list; "Configurations covered and not covered" replaces
   "An open instance" (the version-1 sentence that the progression with D ≥ e^{Cs} is covered by Lemma 7.2 and Lemma 2.2 is
-  dropped, as Theorem F covers every D); "The missing ingredients" keeps (12.1) and the t^{s−1} example and now says that (12.1)
-  and a complete Turán lemma with loss e^{o(k)} are not needed for clusters, resp. groups, of size o(n); bibliography 21 → 25.
+  dropped, as Theorem F covers every D); "The missing ingredients" keeps (12.1) and the t^{s−1} example. It now says that (12.1) is
+  not needed for the dense progressions of Theorem F, and a complete Turán lemma with loss e^{o(k)} is not needed for the groups
+  of Theorem 9.9. (The draft said "for clusters, resp. groups, of size o(n)"; revision 1 narrowed this, see F5/R6.) Bibliography
+  21 → 25.
 
 ### Contents of version 2 and their status
 Numbering as in the compiled version 2. Category: **both** = confirmed by the second-pass hostile audit and the blind
@@ -44,15 +58,15 @@ neither. Items of §1–§8 and §10–§12 that are not listed are unchanged; t
 | Remark 9.5(c) | sharpness (e^{iΛt} − 1: about Λ/(πθ) irregular periods); Jensen–Harnack route; Edelman–Kostlan formula | sharpness: blind-only; route: hostile-only | the route is described, not proved; M6 |
 | Theorem 9.6 (P) | one good regular period; ratio ≤ √8·m·(2A_N)^{s−1}e^{7.2u₁(n−1)} for D ≥ D₁ = 128πC_V(s+Λ+1); spread bound for D < D₁ | both | blind's constant √2e^{1/4} ≈ 1.82 is smaller, √8 kept; remark after it: M4 |
 | Corollary 9.7 (Q-prog) and Theorem F | Problem Q for dense progressions (n ≥ c·ms) of clusters with s ≤ φ(n) = o(n), every D > 0; K₁ = 256πC_V(2+κ)/c | both | M1 (κ′ = 2/c); paragraph after it: s, m ≤ a√n with c = a^{−2}, φ = a√n (M1); overlap clause omitted (M7); Theorem C sentence (M11) |
-| §1.4, one sentence | for bounded s the class of Theorem F contains that of Theorem D, with B = O(x^{1/3}) | new in the paper | flagged |
+| §1.4, one sentence | for bounded s the class of Theorem F contains that of Theorem D, with B = O(x^{1/3}) | new in the paper | flagged; revision 1 gives the parameters (s = s₀, κ = max{Λ₀/s₀, 1}, c = 1/((κ_D+1)s₀), φ ≡ s₀) and ε_n = log n + O(1) (S5/O6) |
 | Lemma 9.8 (MV) | windows of length 15π/γ: ∫abs(P)² ≥ 0.63∫‖h‖² if ‖h′‖ ≤ K‖h‖ and KT ≤ 1/16 | both, in substance | a step of Theorem G in both checks (blind with slightly better constants); the stand-alone form and the constants 0.8458, 0.7153, 0.63 are written for the paper |
 | Theorem 9.9 (G) | gaps γ ≥ γ₁ = 3840πC_V(s+w+1), Λ(P) ≤ κ″(n−1)γ: ratio ≤ 2.6·n·(2A_N)^{s−1}e^{7.2u₃(n−1)} | both | blind's constant 1.50 in place of 2.6 |
 | Corollary 9.10(a) | Problem Q on classes with γ ≥ γ₁(s, w) and s ≤ φ(n) | both | restricted form (M2) |
 | Corollary 9.10(b) | comparable gaps ω_k − ω₁ ≤ κ′(k−1)γ, n ≥ c·ks, s ≤ φ(n), every γ > 0 | both | M2; explicit K_G = (2/c)(3840πC_Vκ′(2+κ) + κ), x₀ and B written for the paper (the audit's K₂ differs) |
-| Remark 9.11(a) | Proposition 8.7's normalization with large clusters and γ < γ₁ is not covered | both | audit M2; blind §5.3 (not established, not refuted) |
+| Remark 9.11(a) | Proposition 8.7's normalization with large clusters and γ < γ₁ is not covered | both | audit M2; blind §5.3 (not established, not refuted); revision 1: "Our argument does not extend …; we do not know whether Problem Q holds on that class" (S2/O8) |
 | Remark 9.11(b), (c) | hierarchical configurations under 9.10(a); comparison with Theorem D and Prop. 8.7 | (b) hostile-only (audit §5); (c) new in the paper | |
-| §1.5 and §12 | open configurations (quadratic and Cantor-type sets, sparse clusters with Λ < D < CΛ); item (5); "Configurations covered and not covered"; "The missing ingredients" | new in the paper | follows the coordinator's verdict and audit §5; the quadratic-set argument and the example h_j ∝ e^{iΛt} − 1 (all periods irregular for D < 4πΛ) are new; M11 (w ≤ γ/C − s − 1) |
-| §11.1 | N1–N6 | evidence only | the audit rated N1–N6 valid as evidence; N1's exact value from the blind's `r1_gauss.py` |
+| §1.5 and §12 | open configurations (quadratic and Cantor-type sets, sparse clusters with Λ < D < CΛ); item (5); "Configurations covered and not covered"; "The missing ingredients" | new in the paper | follows the coordinator's verdict and audit §5; the quadratic-set argument and the example h_j ∝ e^{iΛt} − 1 (all periods irregular for D < 4πΛ) are new; M11 (w ≤ γ/C − s − 1); revision 1: claims restricted to the classes of Theorem F and Corollary 9.10 (F1–F3, F5–F7, R1, R2, R4–R6); the example is an obstruction to the argument only, and with all multiples nonzero it is covered by Prop. 8.7, Cor. 9.10(a) or Theorem A (F4; case split re-derived by hand) |
+| §11.1 | N1–N6 | evidence only | the audit rated N1–N6 valid as evidence; N1's exact value from the blind's `r1_gauss.py`; revision 1: N6 "levels off as m grows" (R3) |
 | §1.6, §1.7 | novelty (new as far as we can tell: Theorems F, 9.2, 9.6, 9.9, Corollaries 9.7, 9.10, as in audit §4; Lemma 9.1 elementary); verification paragraph | new in the paper | M8 |
 
 ### Fixes of `audit_hostile_B.md` (all twelve applied)
@@ -96,16 +110,34 @@ All files below are evidence only. Each copied file is byte-identical to its sou
 |---|---|---|
 | `code/lemma_g_mc.py` → `code/lemma_g_mc.txt` | N1: Monte Carlo for Lemma 9.1 (2·10⁶ samples, seed 12345) | script from `code_B/`; output generated on 2026-12-09 for the paper (5.5 s) |
 | `code/r1_gauss.py` → `code/r1_gauss.txt` | N1: exact failure probability c²/(1+c²) = 1/101 | `code_blind_B/` |
-| `code/vw_count.py` → `code/vw_poly.txt`, `code/vw_exp.txt`, `code/vw_lat.txt` | N2 | `code_B/` |
-| `code/vw_adversarial.py` → `code/vw_adv.txt` | N3 | `code_B/` |
-| `code/theorem_p_check.py` (imports `code/search.py`) → `code/thp_44.txt`, `code/thp_66.txt`, `code/thp_88.txt` | N4 | `code_B/`; `search.py` from `code_A/` (the script's `sys.path` entry `../code_A` is not needed when run from `code/`) |
-| `code/verify_ratio.py` → `code/ver_44_320.txt`, `code/ver_66_30.txt`, `code/ver_66_480.txt` | N5 (40 digits) | `code_B/` |
+| `code/vw_count.py` → `code/vw_poly.txt`, `code/vw_exp.txt`, `code/vw_lat.txt` | N2; arguments `poly`, `exp`, `lat` | `code_B/` |
+| `code/vw_adversarial.py` → `code/vw_adv.txt` | N3; run `python3 vw_adversarial.py 3000` (three restarts of 3000 steps, as in §11.1); without the argument the script runs 2000 steps and some counts differ | `code_B/` |
+| `code/theorem_p_check.py` (imports `code/search.py`) → `code/thp_44.txt`, `code/thp_66.txt`, `code/thp_88.txt` | N4; arguments `4 4 0.05 20 80 320 1280`, `6 6 0.05 30 120 480 1920`, `8 8 0.05 40 160 640`; `thp_66.txt` and `thp_88.txt` begin with four solver-warning lines captured from standard error (harmless; the data lines are reproduced exactly) | `code_B/`; `search.py` from `code_A/` (the script's `sys.path` entry `../code_A` is not needed when run from `code/`) |
+| `code/verify_ratio.py` → `code/ver_44_320.txt`, `code/ver_66_30.txt`, `code/ver_66_480.txt` | N5 (40 digits); arguments `4 4 0.05 320`, `6 6 0.05 30`, `6 6 0.05 480` | `code_B/` |
 | `code/zeros_expect.py` → `code/zeros_expect.txt` | N6 (Edelman–Kostlan formula) | `code_B/` |
 | `code/constants.py`, `code/worst_case.py` and outputs | as in version 1 | unchanged |
+
+### Flagged for the confirmation (revision 1)
+1. Audit 1 F4 (l. 1175) adds a claim: the sparse-cluster example with all multiples nonzero is covered by Proposition 8.7,
+   Corollary 9.10(a) or Theorem A. The text is the audit's; the case split was re-derived by hand (`REVISIONS.md`).
+2. The parameters for the inclusion of the class of Theorem D in that of Theorem F (l. 177, S5/O6), with ε_n = log n + O(1).
+3. The merged text at l. 828 (F6 and R2), which is neither audit's exact text.
+4. Sentences restricted for the same reason as the required fixes, though not listed by the audits: ll. 167, 177, 197, 690, 978,
+   1031, 1164, 1171 and 1185.
+5. O4 in a different form (l. 197): "a constant multiple of s+w+1", because the paragraph already uses C for another constant.
+
+### Audits (version 2)
+- 2026-12-09: paper audit 1 (`AUDIT_paper_1_v2.md`): PASS WITH FIXES, no mathematical error; seven required wording fixes
+  (F1–F7) and optional suggestions S1–S8.
+- 2026-12-09: paper audit 2 (`AUDIT_paper_2_v2.md`): PASS WITH FIXES, no mathematical error; six required wording fixes (R1–R6)
+  and optional suggestions O1–O10.
 
 ### Log (version 2)
 - 2026-12-09: version 2 written in place by the paper writer from the second-pass record; build clean (30 pp.). Awaiting two paper
   audits.
+- 2026-12-09: revision 1 applied: all required fixes of both audits, with merged texts for the shared sentences, and the optional
+  suggestions except O9 and O10 (`REVISIONS.md`, "Version 2, revision 1"). Build clean (30 pp.); `main.tex` md5 5494e4f7…,
+  `main.pdf` md5 b8f7bdd5…. Awaiting confirmation by both paper auditors.
 
 ## Version 1 (FINAL, 22 pp.) — history
 The record below is the status of version 1, unchanged except for the heading levels; its numbering is that of version 1

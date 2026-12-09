@@ -1,5 +1,8 @@
 # Revisions — paper/turan-small-sets
 
+The response to the two audits of version 2 is the last section of this file, "Version 2, revision 1". The sections before it
+concern version 1.
+
 Response to `AUDIT_paper_1.md` (required R1–R2, optional O1–O6) and `AUDIT_paper_2.md` (required R1–R2, optional O1–O8).
 Both audits returned PASS WITH MINOR REVISIONS. Their required changes coincide: R1 corrects two sentences in the proof of
 Theorem C, and R2 corrects the product formula for C_m in Remark 7.3(a). "Old l." refers to the audited `main.tex`, "new l." to
@@ -230,3 +233,203 @@ Updated:
   clusters);
 - "## Status";
 - a new dated line in "## Audits".
+
+# Version 2, revision 1
+
+Response to `AUDIT_paper_1_v2.md` (required F1–F7, optional S1–S8) and `AUDIT_paper_2_v2.md` (required R1–R6, optional
+O1–O10). Both audits returned PASS WITH FIXES and found no mathematical error. Every required fix is applied. Six sentences are
+changed by both audits (ll. 177, 197, 828, 1162, 1171, 1183); for each of them there is one text that satisfies both. Every
+change stays within its source line, so old and new line numbers coincide, and "l." refers to both.
+
+| | `main.tex` (md5, lines) | `main.pdf` (md5, pages) |
+|---|---|---|
+| audited (draft; source in 54e61e30) | `e1e799cdcf317d4b2079708b686521e1`, 1284 | `4008968a6e30b06b775f20b8798b9121`, 30 pp. |
+| revised | `5494e4f70837d406d4e685deed562db7`, 1284 | `b8f7bdd5304e0afbe248123f92ee0376`, 30 pp. |
+
+## What changed in substance (both auditors: please re-check)
+No theorem, lemma, proof, constant or cited number changed. The changes narrow or correct descriptive text. Every mention of
+clusters of size o(n) now carries the conditions of the result it cites: intervals of length O(s) and the density condition, or
+γ ≥ γ₁(s,w) together with Λ(P) ≤ κ″(n−1)γ. The text no longer says that §9 removes the bound on the cluster size in general.
+Two changes add a claim; both were checked.
+1. **Audit 1 F4 (l. 1175).** The sparse-cluster example h_j = a_j(e^{iΛt} − 1), with all a_j ≠ 0 and Λ < D < CΛ, is now said to
+   be covered by Proposition 8.7, Corollary 9.10(a) or Theorem A. The text is audit 1's. I re-derived its case split, with
+   n = 2m and c = 1/(2·3840πC_V):
+   - D − Λ ≥ cΛ: Proposition 8.7 with s₀ = 1 and Λ₀ = 0. Here γ = min{Λ, D − Λ} ≥ cΛ, and the spread is
+     (m−1)D + Λ < mCΛ ≤ (C/c)(n−1)γ.
+   - D − Λ < cΛ and Λ ≥ 6·3840πC_V: Theorem 9.9 and Corollary 9.10(a), with the groups {0}, {jD+Λ, (j+1)D} (0 ≤ j ≤ m−2) and
+     {(m−1)D+Λ}. Here s = 2, w = D − Λ, the gaps are at least Λ = γ, and γ ≥ 3840πC_V(3 + w). The spread is
+     less than (2m−1)Λ = (n−1)γ. Every h_g ≢ 0 because all a_j ≠ 0. Take φ ≡ 2.
+   - D − Λ < cΛ and Λ < 6·3840πC_V: the spread is less than 2mΛ ≤ 12·3840πC_V(n−1), so Corollary A applies.
+2. **Audit 1 S5 / audit 2 O6 (l. 177).** The inclusion of the class of Theorem D in that of Theorem F now comes with
+   parameters: s = s₀, κ = max{Λ₀/s₀, 1}, c = 1/((κ_D+1)s₀) and φ ≡ s₀. The hypothesis m − 1 ≤ κ_D(n−1) gives
+   n ≥ m/(κ_D+1) = c·m·s₀. Then ε_n = log(√8n/c) + s₀log(2A_N) = log n + O(1), against ½log n + O(1) for Theorem D
+   (Remark 8.6).
+
+## Sentences changed by both audits (one merged text each)
+
+**l. 177, §1.4: audit 1 F7 (required) and audit 2 O5 (optional).**
+- Old: "…, and for clusters at arbitrary positions whose gaps are comparable (Theorem~\ref{thm:G} and Corollary~\ref{cor:G})."
+- New: "…, and for $k$ clusters of at most $s=o(n)$ frequencies in intervals of length $O(s)$ at arbitrary positions whose gaps
+  are comparable (for instance, the largest gap at most a constant times the smallest one), provided that $n\ge c\,ks$
+  (Theorem~\ref{thm:G} and Corollary~\ref{cor:G})."
+- This is F7's text with O5's parenthesis inserted. Deviation: the parenthesis begins with "for instance". Corollary 9.10(b)
+  assumes ω_k − ω₁ ≤ κ′(k−1)γ, which follows from "the largest gap is at most a constant times the smallest" but is weaker.
+  O5's word "dense" is expressed by F7's explicit condition n ≥ c·ks.
+
+**l. 197, §1.5: audit 1 F3 and audit 2 R1.**
+- Old: "Neither … is needed when the clusters have size $o(n)$."
+- New: "Neither … is needed for the classes of Theorem~F and Corollary~\ref{cor:G}."
+- F3 says "classes" and R1 says "configurations"; the meaning is the same. "Classes" matches §1.1 ("Problem Q holds on a
+  class").
+
+**l. 828, end of §8: audit 1 F6 and audit 2 R2.**
+- Old: "Section~\ref{sec:prog} removes the bound on the cluster size."
+- New: "Section~\ref{sec:prog} does not remove the bound on the cluster size in general. It allows clusters of at most
+  $s=o(n)$ frequencies in intervals of length $O(s)$ along progressions (Corollary~\ref{cor:Qprog}) and at arbitrary positions
+  with $\omega_k-\omega_1\le\kappa'(k-1)\gamma$, for instance when the largest gap is at most a constant times the smallest one
+  (Corollary~\ref{cor:G}(b)), in both cases under a density condition ($n\ge c\,ms$ and $n\ge c\,ks$, respectively). Under the
+  normalization $\omega_k-\omega_1\le\kappa'(n-1)\gamma$ used here, it allows groups of $s=o(n)$ frequencies in intervals of
+  length $w$ only for $\gamma\ge\gamma_1(s,w)$ (Corollary~\ref{cor:G}(a)); for $\gamma<\gamma_1(s,w)$ it does not cover this
+  normalization when the cluster size is unbounded (Remark~\ref{rem:G}(a))."
+- Deviation: this is neither audit's exact text, because both audits rewrite the same sentence. The merged text contains every
+  element of both.
+  - From F6: the size s = o(n); intervals of length O(s); ω_k − ω₁ ≤ κ′(k−1)γ and n ≥ c·ks for Corollary 9.10(b); "only for
+    γ ≥ γ₁(s,w)" under the (n−1)γ normalization, citing Corollary 9.10(a) and Remark 9.11(a).
+  - From R2: the progressions (Corollary 9.7); "the largest gap at most a constant times the smallest one"; "in both cases
+    under a density condition"; the normalization of Proposition 8.7 with unbounded cluster size is not covered.
+  - The first sentence says that §9 does not remove the bound on the cluster size in general.
+
+**l. 1162, §12 item (5): audit 1 F1 and audit 2 R4.**
+- Old: "…; in particular, there is no $\gamma$ with"
+- New: "…; moreover, there is no $\gamma$ with"
+- This is R4's wording. F1's ", and there is no" has the same content. Both remove "in particular", which asserted an
+  implication that does not hold: the class of Corollary 9.10(a) is not contained in those of Theorem F and Corollary 9.10(b).
+
+**l. 1171, §12 "Configurations covered and not covered": audit 1 F2 and audit 2 R5.**
+- Old: "…, and hierarchical configurations, in which groups of size $o(n)$, each made of arbitrarily many small clusters, are
+  separated by gaps much larger than their widths, by Corollary~\ref{cor:G}(a)."
+- New: "…, and hierarchical configurations, in which groups of size $o(n)$ and width $w$, each made of arbitrarily many small
+  clusters, are separated by gaps $\gamma\ge\gamma_1(s,w)$ with $\Lambda(P)\le\kappa''(n-1)\gamma$, by
+  Corollary~\ref{cor:G}(a) (Remark~\ref{rem:G}(b))."
+- This is F2's text, which is R5's text followed by "(Remark~\ref{rem:G}(b))".
+
+**l. 1183, §12 "The missing ingredients": audit 1 F5 and audit 2 R6 (two sentences), with audit 2 O3.**
+- Old (a): "It is not needed when $s=o(n)$: Theorem~\ref{thm:P} uses a single regular period that carries a fixed proportion
+  of the mass of the largest cluster, Lemma~\ref{lem:NT} provides it at the cost …"
+- New (a): "It is not needed for the progressions of Theorem~F, that is, for dense progressions ($n\ge c\,ms$) of clusters of
+  $s=o(n)$ frequencies in intervals of length $O(s)$: Theorem~\ref{thm:P} uses a single regular period on which the mean of
+  $\|h\|^2$ is at least $\frac14(2A_N)^{-2(s-1)}M_*^2$, where $M_*=\max_j\sup_I|h_j|$; Lemma~\ref{lem:NT} provides this bound
+  at the cost …"
+- Old (b): "So the behaviour of the slow vector is not the obstruction for progressions of clusters of size $o(n)$."
+- New (b): "So the behaviour of the slow vector is not the obstruction for dense progressions of clusters of size $o(n)$ in
+  intervals of length $O(s)$; for the sparse clusters above it is an obstruction to this argument."
+- How the texts were merged:
+  - (a) combines F5's "for the progressions of Theorem F" with R6's explanation of the density and interval conditions.
+  - (b) is R6's text with F5's "in intervals of length $O(s)$" added.
+  - O3 (optional) replaces "carries a fixed proportion of the mass of the largest cluster", which is not what the proof
+    gives. The proof of Theorem 9.6 gives ∫_W‖h‖² ≥ (T/4)λ²M_*² with λ = (2A_N)^{−(s−1)}.
+
+## Required fixes from one audit only
+
+**l. 1175, §12 bullet "Sparse clusters": audit 1 F4.** Applied verbatim; the old and new texts are as in the audit.
+- "neither part of Theorem~\ref{thm:P} applies" → "Theorem~\ref{thm:P}(a) does not apply and the bound for the spread in
+  Theorem~\ref{thm:P}(b) is much larger than $n$".
+- "The obstruction is real" → "The obstruction to the argument of Theorem~\ref{thm:P} is real".
+- "a multiple" → "a constant multiple".
+- Two sentences are added. The example itself, with all multiples nonzero, is covered by Proposition 8.7, Corollary 9.10(a)
+  or Theorem A (checked above), and sparse clusters in general are not covered.
+
+**l. 1148, §11.1 N6: audit 2 R3.** Applied verbatim. Old: "and it does not grow with $m$; for instance,". New: "and it levels
+off as $m$ grows; for instance,". The quoted numbers (9.1, 22.6, 24.7, 25.0) are unchanged.
+
+## Further changes for the same reason
+Both audits flagged claims about clusters of size o(n) that omit hypotheses of the result they cite. The same omission occurs in
+the following sentences, which the audits did not list. They now carry the hypotheses too.
+- **l. 167** (sentence before Theorem F). Old: "allows clusters of any size $o(n)$." New: "allows dense progressions of
+  clusters of any size $s=o(n)$ whose frequencies lie in intervals of length $O(s)$."
+- **l. 177.** After "sums of $m\le a\sqrt n$ clusters of size $s\le a\sqrt n$": added "with frequencies in $[0,\kappa s]$".
+- **l. 197.** After "sums of $m\asymp\sqrt n$ clusters of size $s\asymp\sqrt n$": added "in intervals of length $O(s)$".
+- **l. 690, Remark 7.3(b).** Old: "For groups of size $o(n)$ separated by gaps that are large compared with their sizes and
+  widths, …". New: "For groups of size $o(n)$ separated by gaps $\gamma\ge\gamma_1(s,w)$, which are large compared with their
+  sizes and widths, and with $\Lambda(P)\le\kappa''(n-1)\gamma$, …". These are the hypotheses of Theorem 9.9, as in F2/R5.
+- **l. 978** (paragraph after Corollary 9.7). After "Problem~Q holds for $m\lesssim\sqrt n$ clusters of size
+  $s\lesssim\sqrt n$": added "with frequencies in $[0,\kappa s]$".
+- **l. 1031, Remark 9.11(a).** After "Part~(b) contains $k\asymp\sqrt n$ clusters of size $s\asymp\sqrt n$": added "in
+  intervals of length $O(s)$".
+- **l. 1164** (summary after the list in §12). Old: "into groups of size $o(n_\nu)$ whose widths are small compared with
+  $\gamma$." New: "into groups of $s=o(n_\nu)$ frequencies and width $w$ with $s+w$ small compared with $\gamma$." Since
+  γ₁(s,w) = 3840πC_V(s+w+1), the gap must be large compared with the size as well as the width, as in F2/R5.
+- **l. 1171.** After "Clusters of size $s\asymp\sqrt n$": added "in intervals of length $O(s)$". Corollary 9.10(b) assumes
+  frequencies in [0, κs].
+- **l. 1185.** After "Such a lemma is not needed for groups of size $o(n)$ separated by gaps $\gamma\ge\gamma_1(s,w)$": added
+  "with $\Lambda(P)\le\kappa''(n-1)\gamma$".
+- The sentence at l. 796 is covered by S6 below.
+
+## Optional suggestions
+Applied (each is short and was checked):
+- **S2 / O8 (l. 1031, Remark 9.11(a)).** "It does not extend" → "Our argument does not extend". After "nor Theorem~A applies",
+  added "; we do not know whether Problem~Q holds on that class". This is S2's wording; O8's "Our proof of part (b)" means the
+  same.
+- **S4 / O7 (l. 205, §1.7).** "The reconstruction found the wider class …" → "Both checks identified the wider class discussed
+  in Remark~\ref{rem:G}(a), which our methods do not cover." This is S4's wording.
+- **S5 / O6 (l. 177).** Parameters for the inclusion of the class of Theorem D in that of Theorem F (checked above).
+  - Old: "For bounded $s$ the class of Theorem~F contains that of Theorem~D, with $B(x)=O(x^{1/3})$ instead of $O(x^{1/6})$."
+  - New: "For bounded $s$ the class of Theorem~F contains that of Theorem~D: take $s=s_0$, $\kappa=\max\{\Lambda_0/s_0,1\}$,
+    $c=1/((\kappa_D+1)s_0)$, where $\kappa_D$ is the parameter $\kappa$ of Theorem~D, and $\varphi\equiv s_0$. This gives
+    $B(x)=O(x^{1/3})$ instead of $O(x^{1/6})$, with a different $x_0$ and with $\eps_n=\log n+O(1)$ instead of
+    $\frac12\log n+O(1)$."
+  - This uses S5's value of c; O6's c = 1/(s₀max{κ,1}) also works. O6's remark that x₀ changes is included.
+- **S6 / O2 (l. 796, Remark 8.6).**
+  - Old: "Theorem~\ref{thm:P} avoids $C_2$ and $M_0$ and gives Problem~Q for clusters of size $o(n)$
+    (Corollary~\ref{cor:Qprog})."
+  - New: "Theorem~\ref{thm:P} keeps $C_2$ and $M_0$ out of the threshold and the condition on $x$, at the price of the factor
+    $(2A_N)^{s-1}=\sqrt{C_2/2}$ (with $s=s_0$) in the constant, and gives Problem~Q for dense progressions of clusters of size
+    $o(n)$ in intervals of length $O(s)$ (Corollary~\ref{cor:Qprog})."
+  - This is S6's text with "dense" and "(with $s=s_0$)" added; C₂ = 2(2A_N)^{2(s₀−1)} is defined with s₀.
+- **O2 (l. 960, remark after Theorem 9.6).**
+  - Old: "No Nikolskii or Markov constant of a single cluster enters (compare …), and the threshold $D_1$ is linear in
+    $s+\Lambda$."
+  - New: "No Markov constant enters, and the Nikolskii-type bound of Lemma~\ref{lem:NT} enters only through the factor
+    $(2A_N)^{s-1}$, not through the conditions on $x$ and $D$ (compare …); the threshold $D_1$ is linear in $s+\Lambda$."
+  - The audit's "Lemma 2.2" is Lemma~\ref{lem:NT}.
+- **O1 (l. 852).** "If $a\perp b$ and …" → "If $a\ne0$, $a\perp b$ and …". For a = 0 the event is certain.
+- **O3 (l. 1183).** Included in the merged text above.
+- **O4 (l. 197).** γ₁(s,w) is now introduced where it is first used: "where $\gamma_1(s,w)$ is a constant multiple of $s+w+1$
+  (Theorem~\ref{thm:G})". Deviation: O4 suggested "$=C(s+w+1)$", but the same paragraph already uses $C$ for another constant
+  ($D\ll e^{Cs}$).
+- **O5 (l. 177).** Merged with F7 (above).
+- **S7 (code).** Instead of changing the default of `vw_adversarial.py`, the commands are recorded in `STATUS.md`. This keeps the
+  copied script byte-identical to its source and needs no rerun. The commands:
+  - `vw_adversarial.py 3000`;
+  - `theorem_p_check.py 4 4 0.05 20 80 320 1280`, `6 6 0.05 30 120 480 1920` and `8 8 0.05 40 160 640`;
+  - `verify_ratio.py 4 4 0.05 320`, `6 6 0.05 30` and `6 6 0.05 480`;
+  - `vw_count.py poly`, `exp` and `lat`.
+
+  `STATUS.md` also notes the four solver-warning lines at the top of `thp_66.txt` and `thp_88.txt`.
+- **S8 (`STATUS.md`).** The closing line is now quoted verbatim, on one line.
+
+Not applied:
+- **O9 ([NSV] title).** The auditor says that either form of the title is acceptable, so it is unchanged.
+- **O10 (cleanup of `code/`: the warning lines that quote a path, and the unused `sys.path` entry).** Both audits call these
+  harmless. Editing the scripts would break their byte-identity with the sources and would require reruns, so this is left for a
+  later version.
+- Audit 1 itself moved S1 into F7 and S3 into F5.
+
+## Build and checks
+- Three pdflatex passes (TeX Live 2023) in a scratch directory give no warnings, no undefined references or citations, and no
+  overfull or underfull boxes; 30 pages. Only `main.pdf` was copied back, and no auxiliary file is in the paper directory.
+- PDF Author is "Curated by Paata Ivanisvili"; Creator and Producer are empty. The author line (l. 6 pdfauthor, l. 50
+  `\author`) and the acknowledgment (ll. 1202–1203, the last text before the bibliography) are unchanged. No company name,
+  e-mail address or affiliation was added.
+- No script was rerun, because no cited number changed. R3 changes the description of N6, not a number.
+
+## `STATUS.md` (revision 1)
+Updated:
+- the version-2 header ("Version 2, revision 1 — awaiting confirmation by both paper auditors"), with the new md5 values, line
+  count and page count;
+- the S8 quote;
+- the description of "The missing ingredients", and four rows of the item table (§1.4 sentence; Remark 9.11(a); §1.5 and §12;
+  §11.1);
+- the code table (S7);
+- a new list "Flagged for the confirmation (revision 1)", a new list "Audits (version 2)", and a dated line in "Log
+  (version 2)".
