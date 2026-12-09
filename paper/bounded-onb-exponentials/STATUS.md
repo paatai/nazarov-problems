@@ -1,6 +1,165 @@
 # Status — paper/bounded-onb-exponentials
 
-## Version 3: draft (awaiting two paper audits)
+## Version 3, revision 1: awaiting confirmation by both paper auditors
+
+- Revision (2026-12-09) of the version 3 draft after both version 3 paper audits returned PASS WITH FIXES:
+  `AUDIT_paper_1_v3.md` (R1–R7, seventeen replacements) and `AUDIT_paper_2_v3.md`, §2 (R1–R8); both committed in
+  479dfac4 and read in full. The audit files and `code_audit1_v3/`, `code_audit2_v3/` were not touched; `code/` was
+  not changed. No git writes.
+- `main.tex` md5 **65bc3400fdda55a6ec4150aed4f8e71e**, `main.pdf` md5 **ae906f60d5a5ea67629b70db9efb15ad**,
+  **29 pp.** (draft: `main.tex` 2da3a2b86b75ce79c15c2a53352962f5, `main.pdf` 56d449f62bb49385d4b1ca21a49d8d0b, 28 pp.).
+  The extra page comes from the proof of (1.1) in Lemma 7.1(b) and the longer evidence statements in Remark 7.20 and §8.
+- Build: /tmp/v3r1build, four pdflatex passes. No undefined references or citations, no multiply defined labels and no
+  LaTeX warnings. The same two overfull boxes as in the draft remain: 2.05 pt (proof of Proposition 7.14) and 2.10 pt
+  (Step 4 of the proof of Proposition 7.19), none > 5 pt. One underfull vbox (badness 10000) is on p. 27, the full
+  text page before Table 1; it leaves no visible gap. Only `main.pdf` was copied back.
+- Unchanged: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}` (pdfinfo:
+  Author "Curated by Paata Ivanisvili", Creator and Producer empty), the title and the acknowledgment line "This work
+  was done with Grok Bot and Cursor agents." No statement or constant of a theorem changed. A search of `main.tex` and
+  this file for company, product and lab names and for e-mail addresses finds only the acknowledgment line.
+- Answer unchanged: N187 stays PARTIAL (stronger).
+
+### Check of audit 1's R1 argument (done before inserting it)
+- Logic. For N distinct points, H(Ξ) is N-dimensional and translation invariant. Its nonzero elements are entire, so
+  they do not vanish on intervals, and ∫_{−1/2}^{1/2} u v̄ is an inner product on H(Ξ). For an orthonormal basis (v_k)
+  in this inner product, ∫Σ_k|v_k|² = N, so Σ_k|v_k(y₀)|² ≤ N at some y₀ ∈ [−1/2, 1/2]. Since
+  Σ_k|v_k(y₀)|² = max{|v(y₀)|² : ∫_{−1/2}^{1/2}|v|² = 1} (Cauchy–Schwarz), this gives the bound
+  |v(y₀)|² ≤ N∫_{−1/2}^{1/2}|v|².
+- Applying this to v(· + x − y₀) uses the window [x−y₀−1/2, x−y₀+1/2] ⊂ [x−1, x+1], which lies in 3I = [−1, 2] for
+  x ∈ I = [0, 1]. The scaling y ↦ a + |I′|y maps H(Ξ) onto H(|I′|Ξ), so the bound holds for every interval. Hence
+  K_{1_{3I}}(x, x) ≤ N on I, with constant 1. The argument is correct.
+- Numerically (/tmp/v3r1/be_check.py, mpmath at 60 digits, kernel e*G⁻¹e with exact Gram entries; not stored in the
+  repository): on four sample sets (N = 5 to 8, including two clusters of 4), max_I K_{[−1,2]}(x, x)/N is 0.24–0.36,
+  and every intermediate step of the argument holds.
+
+### Fixes: audit, item, location (compiled numbering), done
+
+| Audit | Item | Location | Done |
+|---|---|---|---|
+| 1 | R1: constant 1 in (1.1); the five-line averaging and translation proof | Lemma 7.1(b), proof | yes, verbatim |
+| 1 | R2: "only place" sentence | paragraph after Lemma 7.1 | yes, verbatim |
+| 1, 2 | R3 (both): Muldoon removed from the fixed-argument monotonicity | §1.4, third paragraph | yes, merged; see merge decision 1 |
+| 1, 2 | R4a (both): constants obtained only by a reconstruction labelled | §1.5, end | yes, merged (2.86, the bound after Lemma 6.6, 177, 10.72, T_i, 2190) |
+| 1, 2 | R4b (both): the same after the proof of Theorem G | §7.6, paragraph after the proof | yes, merged |
+| 1 | O5 = audit 2 O1: local labels for 2.86 and the bound after Lemma 6.6 | §1.3; after Lemma 6.6; Remark 6.10(a) | yes ("independent, unaudited … not given here") |
+| 1 (R5), 2 (R6) | pass numbering | §1.5, first sentence; "In the fourth pass" | yes, merged: four passes in the record, the third not audited and not used |
+| 1 (R6a), 2 (R7) | the essential open case is min(n, m) → ∞ | §8, "Two large clusters"; also §1.3 and the last paragraph of §8 | yes, merged |
+| 1 (R6b), 2 (R5e) | "degrades exponentially in m" | §8, "Two large clusters" | yes, audit 1's "numerically, degrades roughly geometrically" |
+| 1 (R6c), 2 (R5a–c) | "Cancellation is needed"; the n^{1/2} growth | §8, cancellation paragraph | yes, merged; factors 1.292–1.391 (merge decision 3) |
+| 1 | R6d: mean of the squared diagonal coefficients | §8, cancellation paragraph | yes, 0.0067–0.153 (merge decision 4) |
+| 1 (R6e), 2 (R5d) | "a proof … must use cancellation" | §8, cancellation paragraph | yes, merged |
+| 1 (R6f), 2 (R5f) | "cannot be uniform in m" | Remark 7.20(c) | yes, merged; "grows exponentially" also changed to "grows rapidly in m in the computed cases" |
+| 1 (R7a), 2 (R2) | C ≤ 649.49 | proof of Theorem G | yes, 649.50 |
+| 2 | R1: α and C of Theorem F | §7.5, paragraph after the proof of Theorem F | yes; K_m, δ, a(δ), n₀ and (n₀+m)^{1/2} re-rounded too |
+| 1 | R7b: 0.560, 2.054 | Remark 7.20(a) | yes, 0.561, 2.055 |
+| 1 | R7c: 1.168 | Remark 7.20(a) | yes, 1.169 |
+| 1 (R7d), 2 (R8a) | good-pair constants 1.50 → 1.503 | §1.3, last sentence of the paragraph after Theorem H | yes, merged (audit 2's two blocks; b_{1.24} < 1.6912) |
+| 1 (R7e), 2 (R8b) | the same | Remark 7.20(b) | yes, merged; see merge decision 5 |
+| 1 | O1: (1.1) with constant 1 versus the theorem of [BE] | §1.1, after (1.1) | yes |
+| 1 | O3: cite both scripts for a₁ and Q | Remark 7.20(a) | yes |
+| 1 | O4: parameter ranges; λ_min values | Remark 7.20(b) | yes (exact ranges; λ_min as ranges over n) |
+| 2 | O2: "c′, c″, c_Δ cannot be improved"; "attained asymptotically" | Remark 7.10; §1.4 | yes, softened to a numerical statement; the Debye-limit proof was not added |
+| 2 | O3: window values | §8, "Numerical evidence for m = n" | yes (1.70; grids described) |
+| 2 | O4: "must use the structure of V" | §8 | yes ("will presumably have to use") |
+| 2 | O5: "a variant of" Sonin's argument; energy probe | §1.4; proof of Lemma 7.11; after Theorem G | yes |
+| 2 | O7: "concerns in particular gaps of order n_*" | §1.4, Theorem C sentence | yes |
+| 2 | O8: 0.888579 → 0.888580 in the product | proof of Theorem E | yes |
+| — | safe-direction rounding of every other number touched (table below) | §7.3, §7.4, §7.6, Remarks 7.10, 7.20, §8 | yes |
+| 1 | O2: sharper kernel constants 6.33N, 34.5N | §8 | not applied (optional; 9.49N and 51.7N stay valid) |
+| 1 | O6: the two overfull boxes of 2 pt | — | not changed (< 5 pt) |
+| 2 | O6: docstrings in `code/` | `code/` | not applied (optional; outside `main.tex`; the outputs are unchanged) |
+
+### Roundings: recomputed value, displayed value, direction
+Upper bounds are rounded up, lower bounds down, attained values ("reaches", "exceeds") toward the bound they test, and
+ranges outward. Values from ball arithmetic (`consts.py`, rerun in /tmp) or from the stored outputs in `code/`;
+values stored with 3–4 digits are rounded outward at the next digit.
+
+| Quantity (location) | Recomputed | Displayed | Direction |
+|---|---|---|---|
+| α, m = 2, 3, 4 (§7.5) | 0.1195803102, 0.0141264483, 0.0011780708 | ≥ 0.11958, 0.014126, 0.001178 | down (draft: 0.1196, 0.01413 were above) |
+| K_m, m = 2, 3, 4 (§7.5) | 61.25162797, 66.63577851, 72.01992905 | < 61.252, 66.636, 72.020 | up (draft 61.25 was below) |
+| δ, a(δ) for ε = 1/2 (§7.5) | 0.5512855984, 2.889908851 | 0.55128…, < 2.890 | δ truncated (defined constant); a up |
+| n₀, m = 2, 3, 4 (§7.5) | 326941.879, 27727046.935, 4657117482.862 | 326942, 27727047, 4657117483 | exact ceilings (draft 2.77·10⁷ was below) |
+| C for n ≥ n₀ (§7.5, proof of Theorem G) | 62.64715751, 649.4918286, 8993.000855 (8993.0096 with the coarser α of `hd3_and_sep.py`) | ≤ 62.65, 649.50, 8993.01 | up (draft 649.49 was below) |
+| (n₀+m)^{1/2} (§7.5) | 571.79017, 5265.64811, 68243.07648 | < 571.8, 5265.7, 68243.1 | up (draft 6.82·10⁴ was below) |
+| T₀, T₁ (proof of Theorem E) | 1.78817183192, 4.20493704201 | < 1.788172, < 4.204938 | up (draft 4.204937 was below) |
+| B_V below the switch; (m_{1.24}M_{1.24})^{1/4} | 9.98593149916; 0.88857932268 | < 9.985932; 0.888580 in the product | up; 9.985932·0.888580 = 8.87329946 < 8.8733 and above C = 8.87329225 |
+| λ_max(A), ‖X‖², λ_min(G) (Theorem E, above) | 4.70177970722, 0.7383287407, 0.2616712593 | < 4.701780, ≤ 0.738329, ≥ 0.261671 | up, up, down |
+| 4/(3·1.755), sin(φ₀ − 0.36) | 0.7597340931, 0.7649472429 | < 0.759735, > 0.764947 | up, down |
+| b₃(1 + a(0.36)) | 4.281983162 | < 4.281984 | up (draft 4.281983 was below) |
+| B_V above the switch, from the displayed inputs | 2^{1/2}·4.281984·0.261671^{−1/2} = 11.8381065 (exact B_V 11.83809827) | < 11.83811; 11.83811·0.641949 = 7.5994629 < 7.5995 | up |
+| r, β, c′, c_Δ, c″, a₋ (§7.3) | 0.429655958962, 1.68832756737, 0.860494551744, 0.452796673279, 3.06629906159, 0.160705715034 | < 0.4296560, 1.6883275…, < 0.8604946, < 0.4527967, < 3.066300, < 0.1607058 | up; β truncated (defined constant); draft c″ and a₋ were below |
+| η̄ = (1 + a₋)/2 (Proposition 7.14) | 0.580352857517 | < 0.580353 | up |
+| HD₃: T_i; B_V; C (Proposition 7.14, Theorem G) | 21.97510, 91.91229, 96.47168; 231.0269952; 205.2858109 | ≤ 21.976, 91.913, 96.472; < 231.03; ≤ 205.29 | up (unchanged; "=" became "<") |
+| Remark 7.10: ratio for d_j, ratio for d_j^{(2)}, max ΛΔ_k; 1 + c_Δ | 0.999036, 0.997291, 1.4520292 (`bessel_checks.txt`); 1.452796673 | exceed 0.99903, 0.99729, 1.45202; < 1.4527967 | attained values down; bound up |
+| Remark 7.20(a): actual tails, m = 2; proved | 0.56045, 2.05449; 1.78817, 4.20494 | ≤ 0.561, 2.055; 1.789, 4.205 | up (draft 0.560, 2.054 and 1.788 were below) |
+| Remark 7.20(a): ‖X‖², sup of r_l; proved | 0.288903, 1.16815; 0.738329, 4.281983 | ≤ 0.289, ≤ 1.169; 0.739, 4.282 | up (draft 1.168 and 0.738 were below) |
+| Remark 7.20(a): min Λ²(ω_{k+1} − ω_k); bound −a₋ | −0.156753; −0.1607057 | reaches −0.15675; −0.160706 | attained value toward 0; bound down |
+| Remark 7.20(a): max τ′; bound 1 + c_Δ | 1.4470537; 1.4527967 | reaches 1.44705; 1.4528 | down; up |
+| Remark 7.20(a): max modulus of a₁; max ratio for Q (`bessel_checks.txt`) | 0.19666; 0.67892 | ≤ 0.197; ≤ 0.68 | up (`worpitzky_check.txt`, boundary only: 0.1957, 0.6779, as printed) |
+| Remark 7.20(b): largest second-block supremum | 1.6861 (m = 8, n = 512, D/n = 0.25) | ≤ 1.687 | up |
+| b_{1.24}; Chebyshev block supremum, n ≥ 128 | 1.69118864933; 1.691188 | > 1.6911 (and < 1.6912 in §1.3); exceeds 1.6911 | down / up as compared |
+| Good-pair constant b_{1.24}(m_{1.24}M_{1.24})^{1/4} | 1.502755 | < 1.503 | up |
+| λ_min(G), D/n = 1.17, m = 2, 3, 4, 8, n ∈ {32, 128, 512} | 0.7030–0.7175, 0.4566–0.4767, 0.2506–0.2650, 0.005957–0.006971 | [0.70, 0.72], [0.45, 0.48], [0.25, 0.27], [0.0059, 0.0070] | outward |
+| λ_min(G), D/n = 6, same m and n | 0.9976–0.9977, 0.9937–0.9943, 0.9885–0.9887, 0.9367–0.9373 | [0.997, 0.998], [0.993, 0.995], [0.988, 0.989], [0.936, 0.938] | outward |
+| Remark 7.20(c): head-domination ratio, m = 2, 4, 8 | 2.139, 11.62, 349.0 | 2.14, 11.6, 349 | reported values, nearest (unchanged) |
+| §1.3: second blocks; Chebyshev block; good-pair constants | 1.6861; ≤ b_{1.24} = 1.6911886; 1.502755 | ≤ 1.69; b_{1.24} < 1.6912; below 1.503 | up |
+| Energy probe, m = 3, at Λ = 2.2(n+1); at the switch (after Theorem G) | 0.4803–0.6600 (n ≤ 512, increasing in n); 1.0109–1.1548 | ≤ 0.661; between 1.01 and 1.155 | up; outward |
+| §8: λ_min(G), n = m = 64, L = 3, D/n = 1.5 | 2.72·10⁻³⁶ | about 2.7·10⁻³⁶ | reported, nearest (draft 3·10⁻³⁶) |
+| §8: b_{1.24}²/2 | 1.43005952 | 1.430… | truncated |
+| §8: kernel ranges, L = 3; L = 1.24 | 0.606–0.785; 1.326–1.505 | [0.60, 0.79]; [1.32, 1.51] | outward (unchanged) |
+| §8: kernel constants; w_a | 9.4835, 51.666; 0.316339, 0.358427 | ≤ 9.49, 51.7; > 0.3163, 0.3584 | up; down (unchanged) |
+| §8: ℓ¹ norms, n = 32 → 64 | 3.7533 → 4.85017 (L = 1.24, D/n = 0.6); 7.92063 → 10.94285 (L = 3, D/n = 1.5) | 3.75 → 4.85; 7.92 → 10.94 | reported, nearest |
+| §8: growth factors, five cases | 1.29224, 1.35877, 1.38343 (L = 1.24, D/n = 0.6, 1.17, 1.5); 1.38156, 1.39076 (L = 3, D/n = 1.5, 2) | between 1.292 and 1.391; 2^{1/2} > 1.414 | outward; down |
+| §8: mean of the squared coefficients Q_{n+j,j} | 0.006789–0.152932 | between 0.0067 and 0.153 | outward |
+| §8: Gram–Schmidt with W_{1.24}, D/n ≤ 1.65, n = m ∈ {32, 64} | 1.677–1.691 | between 1.67 and 1.70 | outward (draft "1.68–1.69": the top was below) |
+| §8: Gram–Schmidt, L = 3, D/n = 1.5, n = m = 16, 32, 48, 64; 192 | 1.596, 1.980, 2.076, 2.142; 2.742 | 1.60, 1.98, 2.08, 2.14; reaches 2.74 | reported, nearest; attained down |
+| §8: Löwdin, L = 3, D/n = 1.5, n = m ≤ 192 | 1.562–1.915 | between 1.56 and 1.92 | outward (unchanged) |
+| §8: window maxima of the smaller Gram–Schmidt supremum, n = m = 32, 64, 128 | 1.693 (L = 1.24, D/n = 1.8), 1.887 (D/n = 1.95), 2.186 (D/n = 1.9) | ≤ 1.70, 1.89, 2.19 | up (draft 1.69 was below) |
+
+### Merge decisions and deviations from the audit texts
+1. Muldoon (audit 1 R3, audit 2 R3). Audit 1's clause "which extends a result of Muldoon [Mu] for equal order and
+   argument" was not used. Landau's Theorem 2 (fixed x, monotone in ν) and Muldoon's theorem (J_ν(ν)/J_{ν+1}(ν),
+   argument equal to the order) are different statements, and an extension of one by the other could not be verified.
+   The text reads: "it follows from a theorem of Landau [La2, Theorem 2] (Remark 7.10); Muldoon [Mu] proved a related
+   monotonicity for equal order and argument." This removes the misattribution, as both audits require, and keeps [Mu]
+   cited.
+2. Pass numbering (audit 1 R5, audit 2 R6). The record's numbering is used: four passes, the third not audited and not
+   used, and the two-cluster round is the fourth. The explanation follows audit 1. Merged R4a says "(fourth pass)".
+3. Growth factors (audit 1 R6c). Audit 1's range "1.29–1.39" became "1.292–1.391", because the largest factor is
+   1.39076 > 1.39. Audit 2's "1.29 and 1.38" covers two of the five computed cases; all five are now covered.
+4. Mean of the squared coefficients (audit 1 R6d). The lower end "0.007" became "0.0067", because the smallest stored
+   value is 0.006789 (L = 3, n = 64, D/n = 2).
+5. Chebyshev block (audit 2 R8b). "Reaches 1.6912" was not used: the computed supremum 1.691188 is below
+   b_{1.24} = 1.6911886 < 1.6912. Audit 1's "comes close to b_{1.24}" is used, with "(its supremum on I exceeds 1.6911 for
+   n ≥ 128)".
+6. §1.3 (audit 1 R7d, audit 2 R8a). Audit 2's version, which treats the two blocks separately, is used, with
+   "b_{1.24} < 1.6912" instead of "= 1.6912" and "below 1.503".
+7. Theorem G. "649.50" (audit 1) rather than "649.5" (audit 2); it is the same bound.
+8. m = 4 in Theorem F. "8993.01" (audit 2) rather than "8993.00" (audit 1's table), because the coarser certified α of
+   `hd3_and_sep.py` gives 8993.0096.
+9. "Degrades". Audit 1's "numerically, degrades roughly geometrically in m" rather than audit 2's "numerically, degrades
+   exponentially in m".
+10. Remark 7.20(c). Audit 1's sentence is followed by the evidence: "m ≤ 8, at one value of D/n and of n for the
+    head-domination ratio".
+11. Essential case. Audit 2's "min(n, m) → ∞" is combined with audit 1's example m ≍ log n and its "we discuss m ≍ n,
+    which contains Problem 2". The same is stated in §1.3 and in the last paragraph of §8.
+12. Labels (R4). Audit 2's list (with 2.86 and the bound after Lemma 6.6, second pass) is combined with audit 1's
+    "reported as independent checks … we do not claim them". Local labels were added in §1.3, after Lemma 6.6 and in
+    Remark 6.10(a).
+
+### Flagged items of the draft: status
+1. Citations: as in the draft, except that both paper audits checked [La2, Theorem 2], and audit 1 checked [BE] in its
+   preprint.
+2. (1.1): resolved. The theorem of [BE] has the extra factor 2^{1/2} for p = 2. The constant-1 form is proved in
+   Lemma 7.1(b), and §1.1 says so after (1.1).
+3. The reconstruction's constants: now labelled independent, unaudited and not proved here (§1.5 and locally).
+4. n_1(m), T(m) and C(m) for m ≥ 4: not explicit, as stated.
+5. C(m, ε) of (7.12): checked by the hostile audit and by both paper audits in ball arithmetic.
+6. Numerics: now stated as evidence (§8, Remarks 7.10 and 7.20(c)), with the computed ranges and grids.
+7. Pass numbering: resolved (§1.5).
+
+## Version 3: draft (both paper audits: PASS WITH FIXES; superseded by revision 1 above)
 
 - Written 2026-12-09 in place of version 2 (`main.tex`, `main.pdf`). The records of version 2 (FINAL, 18 pp.) and of
   version 1 are kept below, unchanged; their numbering is that of their versions.
