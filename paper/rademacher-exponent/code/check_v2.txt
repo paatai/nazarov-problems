@@ -1,0 +1,26 @@
+PASS x_* for B=2000: x_* = 4.5733e-07, L(x_*) = 17.0828 (>= 2e = 5.4366), n(x_*) = 34166
+PASS x_* for B=5000: x_* = 1.7309e-07, L(x_*) = 18.0544 (>= 2e = 5.4366), n(x_*) = 90272
+PASS x_* for B=100000: x_* = 7.3664e-09, L(x_*) = 21.2112 (>= 2e = 5.4366), n(x_*) = 2121125
+PASS x_* = 4.5e-7 is admissible for B=2000
+PASS grid choice of Lemma 8.3 (N, M, leak coefficient), exact arithmetic: 3296 cases, 0 failures
+PASS n^3 - 1 >= 32 n for 6 <= n <= 10^5 (and hence for all n >= 6)
+PASS log K_C <= C_5 L log L and log K_S <= C_5 L^2, B=2000, C_W=1, C_2=1: C_5 = 9.2024e+05; max ratios 0.164, 0.027
+PASS log K_C <= C_5 L log L and log K_S <= C_5 L^2, B=2000, C_W=10, C_2=10: C_5 = 9.8011e+05; max ratios 0.164, 0.027
+PASS log K_C <= C_5 L log L and log K_S <= C_5 L^2, B=2000, C_W=1000, C_2=1000: C_5 = 1.0998e+06; max ratios 0.164, 0.027
+PASS log K_C <= C_5 L log L and log K_S <= C_5 L^2, B=2000, C_W=1, C_2=1e+06: C_5 = 1.1413e+06; max ratios 0.166, 0.027
+PASS F(x)-F(psi(x)) >= log K_C(x), F(x)-F(2x) >= log K_S(x) on L in [L_*, 1e6], C_W=C_2=1: C_6 = 6.3465e+09; min ratios 17.607, 1.623e+06
+PASS F(x)-F(psi(x)) >= log K_C(x), F(x)-F(2x) >= log K_S(x) on L in [L_*, 1e6], C_W=C_2=1000: C_6 = 7.5851e+09; min ratios 17.634, 1.62e+06
+PASS elementary constants of the induction (0.99, 2.9, 0.87, 0.86, 1.9, 1.3, log(1+1/(4n)) >= 1/(5n))
+PASS Corollary 8.6: ceil(log 2 / log(1 + 1/(4n))) <= 4n for n >= 5 (n <= 2e5 all, sampled to 1e12)
+PASS Theorem 1.4: L(nu) <= 3.6 log(2/nu); log L(nu) <= 2 max{1, log log(2/nu)} for nu <= x_*; 2*3.6^3 <= 94; max{1,log y} <= log(e+y)
+PASS Corollary 8.6 and 1.5(c): 2*3.6^2 <= 26; log(e+l)/sqrt(l) decreasing; log(e+lambda_p) bound; 6p Gamma(6p) <= (12p)^{6p}: min slack of the log(e+lambda_p) bound = 2.31
+PASS Lemma 8.1 (exact, Z/512, 1-4 atoms, random N | 512, s <= 512/N, gamma, beta): 4000 configurations, 0 violations, max LHS/RHS = 0.9688
+PASS Lemma 8.1 for N = 1 without the beta and leak terms (exact): 4000 configurations, 0 violations
+PASS case (S) count of Lemma 8.3 per section (exact): 0 violations
+PASS Remark 8.2: equality in Lemma 8.1 (half circle with N = 1; alternating intervals with gamma = beta = 1)
+PASS Remark 8.9: int_E|f|^2 = 2^{-s}(int_G|P|^2 + m(G)||r||^2) (exact enumeration of signs): lhs = 0.857575013216, rhs = 0.857575013216
+PASS Theorem 9.1: explicit C_7 bounds the log of the constant (B=2000; C_W=C_2 in {1,10,1000}): max ratio 0.174
+PASS Corollary 9.2: C_8 = 3.6 C_7 (8.2 + log2(4B)) bounds the exponent: max ratio 0.792
+PASS Corollary 9.2: m(cap_k (G - kt)) >= m(G)/2 for unions of arcs of length >= ell, t <= ell/(2n) (exact): 0 failures
+
+ALL PASS
