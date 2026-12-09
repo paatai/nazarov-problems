@@ -1,0 +1,47 @@
+Audit 2, confirmation round (version 3, revision 1): clean build in /tmp/bdc_v3r1_audit2, 4 x 'nice -n 10 pdflatex -interaction=nonstopmode -halt-on-error main.tex'
+main.tex md5 (workspace = scratch = commit 0536f9b0):
+71dd587d97faa833618625687d5992a8  /workspace/paper/boundary-doubling-cones/main.tex
+71dd587d97faa833618625687d5992a8  main.tex
+
+passes:
+Output written on main.pdf (36 pages, 673091 bytes)
+Output written on main.pdf (36 pages, 695590 bytes)
+Output written on main.pdf (36 pages, 695598 bytes)
+Output written on main.pdf (36 pages, 695598 bytes)
+
+messages in the final main.log (undefined/multiply defined, citations, rerun, over/underfull):
+370:Underfull \vbox (badness 10000) has occurred while \output is active []
+
+pdfinfo:
+Title:           The boundary doubling index at conical points of Lipschitz domains
+Subject:         
+Keywords:        
+Author:          Curated by Paata Ivanisvili
+Creator:         
+Producer:        
+Pages:           36
+
+text of scratch build vs working-tree main.pdf (md5 332149adbfa11a0df22000cf8d10813e): identical
+
+company-name scan of PDF text (an unrefereed 2026 preprint, an AI lab, a web search engine, an industrial research lab, an AI lab, an AI assistant, an AI assistant, an industrial research lab, NVIDIA, Amazon, an AI tool, an AI tool, an AI tool, Copilot):
+2202:Acknowledgments. This work was done with Grok Bot and Cursor agents.
+
+author line (PDF text, first page; running heads: 19 occurrences):
+Curated by Paata Ivanisvili
+source: pdfauthor={Curated by Paata Ivanisvili}; \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+numbering (main.aux):
+  cor:F1 -> F.1 (p. 4)
+  lem:flat -> 4.6 (p. 11)
+  rem:equiv -> 4.9 (p. 11)
+  cor:polypert -> G.3 (p. 20)
+  cor:curvi -> G.4 (p. 21)
+  lem:trig -> 10.11 (p. 26)
+  lem:PL -> 10.17 (p. 28)
+  prop:orbits -> 10.20 (p. 30)
+  cor:explicit -> 10.23 (p. 31)
+  rem:certificate -> 10.25 (p. 32)
+  rem:modesnum -> 10.28 (p. 33)
+  rem:C1 -> 11.1 (p. 33)
+
+citations: every one of the 25 bibliography keys is cited; [Ke] once, [GGK] once (Chs. IX and XI)

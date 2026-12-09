@@ -1,6 +1,8 @@
 # Status — paper/boundary-doubling-cones
 
-# Version 3, revision 1 (2026-12-09, after the two v3 paper audits)
+# Version 3: FINAL (2026-12-09 14:27 PT; both version-3 paper audits passed with fixes and both confirmed version 3, revision 1 with PASS: `AUDIT_paper_1_v3.md` and `AUDIT_paper_2_v3.md`, sections "Confirmation round (version 3, revision 1)"; `main.tex` md5 `71dd587d97faa833618625687d5992a8`, `main.pdf` md5 `332149adbfa11a0df22000cf8d10813e`, 36 pp.)
+
+# Version 3, revision 1 (2026-12-09, after the two v3 paper audits; confirmed)
 
 - Paper: `main.tex` / `main.pdf`, **version 3 revision 1, 36 pp.** (revision 0: 35 pp.; five bibliography entries now
   fall on p. 36).

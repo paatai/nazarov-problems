@@ -254,3 +254,65 @@ From the quoted values (\(a=3.405\), \(\nu=0.641\), ratio 0.615) I recomputed th
 - `rerun_certify_gauge.{txt,time,start,done}`, `rerun_independent_check.{…}` and `rerun_spiral_pencil_fem.{…}`: the reruns of the scripts in `code/`.
 - `rerun_summary.txt`: comparison with the committed outputs, and timings.
 - `build_check_v3.txt`: the clean build log check, `pdfinfo`, the text comparison with the committed PDF, numbering, the company-name scan, and citation counts.
+
+---
+
+## Confirmation round (version 3, revision 1)
+
+### Object audited
+
+- Commit 0536f9b0. `main.tex` md5 71dd587d97faa833618625687d5992a8 (the same at the commit and in the working tree). `main.pdf` md5 332149adbfa11a0df22000cf8d10813e (working tree, 36 pp.).
+- I diffed `main.tex` against revision 0 (eab4d9cc). There are 17 changed hunks, all listed in the fix table of `STATUS.md`. I checked every hunk.
+- I did not read `AUDIT_paper_1_v3.md`. I assessed audit 1's fixes from the diff, the fix table and the verification records.
+
+### Verdict: **PASS**
+
+No fix remains.
+
+### 1. My two required fixes are applied
+
+- **F1 (§1.6, line 239).** My replacement text is in verbatim: "the proof of Lemma~\ref{lem:trig} through the Gram matrix, with the explicit constant $g_0$ (the positivity of $c_Q$, which is all that Theorem~\ref{thm:Y} uses, was proved in the original write-up by a compactness argument on a torus and confirmed by both checks)". The sentence now begins "are covered only by the two audits of its present version", which is accurate: both v3 audits checked Lemma 10.11, Lemma 10.17 and Remark 11.1. `STATUS.md` flagged item 1 is also corrected.
+- **F2 (§1.4, line 227).** The text reads "as in Keldysh's completeness theorem \cite{Ke} (see also \cite{Ma})". All 25 bibliography keys are now cited, [Ke] once.
+
+### 2. Audit 1's fixes and the other changes introduce no new error
+
+- **Remark 11.1, Euler defect.** With the paper's convention \(E_F(w')=F(w')-w'\cdot\nabla F(w')\) (line 118), take \(f=\phi(r)\,r\,\psi(\theta-\beta\log r)\). Then \(r\partial_rf=r^2\phi'\psi+r\phi\psi-\beta r\phi\psi'\), so \(E_f=\beta\phi(|y'|)|y'|\psi'(\cdot)-|y'|^2\phi'(|y'|)\psi(\cdot)\), exactly as printed. `check_v3r1.py` confirms this symbolically, with difference 0, and by a numerical spot check.
+- **Remark 11.1, the qualifying claims.** They hold for \(\beta\ne0\), nonconstant \(\psi\) and \(\phi=1/\log\log(1/r)\).
+  - The first term divided by \(|y'|\) equals \(\beta\psi'\phi\to0\). It is positive at some angles and not Dini, since \(\int\phi\,dr/r=\infty\).
+  - The second term divided by \(|y'|\) is \(r\phi'\psi\), with \(r\phi'=(\log(1/r)(\log\log(1/r))^2)^{-1}\) Dini (\(\int=1\)), so it cannot cancel the first.
+  - So the defect is "small but not Dini small", and Corollary 9.5 (`cor:iterE`) indeed does not apply in these coordinates.
+  - Section 10 does not apply, since the domain is not spiral-invariant.
+  - The added conditions "\(4t<r_0\)" and "\(4\rho_0<r_0\)" are the right ones, since \(f\) is given by the formula only for \(|y'|<r_0\).
+- **Corollary 10.23, opening sentence and part (a).** The new account matches `certify_gauge.py`.
+  - Exact arithmetic: the orientations and the edge chain in (a), and the gradients in (d).
+  - Outward-rounded interval arithmetic: the bound in (d).
+  - Double precision: the cross products in (a) and the values of \(F_\beta\) in (b).
+  - Rebuilding the four meshes as the script does, the minimum consecutive cross products are \(1.0493, 1.0498, 1.0493, 1.0491\times10^{-2}\). Double precision differs from exact arithmetic by at most \(5.2\times10^{-17}\), and the angular gaps are uniform at 0.0436 rad, summing to \(2\pi\). So "these cross products exceed \(10^{-2}\)" is correct.
+  - The winding-number deduction now no longer contains the unjustified "exactly two triangles" step.
+- **Proof of Proposition 10.20.** The new ε-band argument is correct. Circles with \(|\vartheta_1'-\vartheta_1|<\delta\) lie in \(\Sigma\), and on almost every one \(\tau_g\ge|\beta|\sin\vartheta_1'\ge|\beta|\sin\vartheta_1-\varepsilon\) on a subset of positive length. Fubini then gives a set of positive area.
+- **§1.6, pass 1.** The new claim about Remark 4.9 matches `AUDIT.md`, l. 25–27: the equivalence of "uniformly Dini-flat" with \(C^{1,\mathrm{Dini}}\) was "proved in the audit", and the level-1 blind list (H1–H5) did not contain it. Remark 4.9 was already in the first version of the paper (commit 29dad358).
+- **§1.6, pass 2.** The new sentence on blind reconstruction B matches `AUDIT.md`, l. 64–71. Its H2 is a Dini-sequence pointwise bound, a version of Corollary F.1. Its H3 gives qualitative bounds for \(C^{1,\mathrm{Dini}}\) images of polyhedral cones (Corollary G.3) and for cones over curvilinear polygons (Corollary G.4).
+- **§1.6, the other new wording.** "re-certified the bounds … with a sampled check of the containment" is accurate. So is "Each version of this paper was checked by two further audits".
+- **Other changes.** All are correct:
+  - [GGK, Chs. IX and XI];
+  - the displayed identity in the proof of Proposition P (same formula; the overfull box is gone);
+  - "real" \(\chi_0\) in Lemma 10.10;
+  - "If \(f\equiv0\) there is nothing to prove" in Lemma 10.16;
+  - "\(\psi\in C^2\)" and "in general not under dilations" in the abstract and §1.1;
+  - "with real, possibly incommensurable, frequencies" and "outside every larger double sector" in the introduction;
+  - \([0.99,1.15]\) in Remark 10.25;
+  - the \(\beta=2\) sentences in Remark 10.28 and §11, now attributed to Proposition 10.20.
+- **Certified content.** Nothing certified changed. The statements, intervals and bounds of Corollary 10.23 are as in revision 0, and `code/` is unchanged.
+
+### 3. Build and formalities
+
+- **Build.** A clean build in `/tmp/bdc_v3r1_audit2` (four `pdflatex` passes at `nice -n 10`, each with exit 0) gives 36 pages. There are no undefined or multiply defined references or citations, no LaTeX warnings and no overfull boxes. The only message is the underfull vbox on p. 6 that was already in revision 0; it is cosmetic.
+- **Output matches the committed PDF.** The `pdftotext` output is identical to that of the working-tree `main.pdf`.
+- **Metadata.** `pdfinfo` shows Author "Curated by Paata Ivanisvili", with empty Creator, Producer, Subject and Keywords.
+- **Author and acknowledgment.** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor={Curated by Paata Ivanisvili}` are exact. The acknowledgment is exactly "This work was done with Grok Bot and Cursor agents." The only company names in the PDF text or in `main.tex` are those in the acknowledgment.
+- **Numbering.** Section 10 is unchanged: 10.11 `lem:trig`, 10.17 `lem:PL`, 10.20 `prop:orbits`, 10.23 `cor:explicit`, 10.25, 10.28, and 11.1 `rem:C1`. Also, Remark 4.9 is `rem:equiv`, and G.3/G.4 are `cor:polypert`/`cor:curvi`.
+
+### Scratch files added
+
+- `code_audit2_v3/check_v3r1.py` with output `.txt`: the Euler-defect identities of Remark 11.1 and the Dini claims, plus the cross products of Corollary 10.23(a) in double and exact arithmetic.
+- `code_audit2_v3/build_check_v3r1.txt`: the log check of the build, `pdfinfo`, the text comparison, the company-name scan, numbering and citations.

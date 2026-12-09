@@ -1,0 +1,12 @@
+(1) Remark 11.1, Euler defects with E_F = F - w'.grad F
+   (a) E_f - (-|y'| a'(|y'|).y') = 0
+   (b) E_f - (beta phi |y'| psi' - |y'|^2 phi' psi) = 0
+   (b) numerical spot check (phi = 1/loglog(1/r), psi = 0.3+0.5cos2x, 2000 random r < e^-e, theta, |beta|<3): max |E_num - E_formula| / (|y'|(1+|beta|)) = 1.3e-09
+   (c) r phi'(r) = -1/(log(s)*log(-log(s))**2)  (Dini integrable: substitute v = log log(1/r))
+       int_0^(e^-e) phi(r) dr/r = int_e^oo dv/log v = -li(E) + oo (diverges); int_0^(e^-e) r phi'(r) dr/r = int_1^oo dw/w^2 = 1
+
+(2) Corollary 10.23(a): consecutive cross products of the outer nodes of P_I
+   I = [0.99, 1.04]: 144 outer nodes; min cross (double) = 1.049270e-02, min cross (exact) = 1.049270e-02, max |double - exact| = 5.2e-17; angular gaps in [0.0436, 0.0436] rad (sum 2.000000000000 pi)
+   I = [1.04, 1.08]: 144 outer nodes; min cross (double) = 1.049835e-02, min cross (exact) = 1.049835e-02, max |double - exact| = 5.1e-17; angular gaps in [0.0436, 0.0436] rad (sum 2.000000000000 pi)
+   I = [1.08, 1.12]: 144 outer nodes; min cross (double) = 1.049347e-02, min cross (exact) = 1.049347e-02, max |double - exact| = 4.2e-17; angular gaps in [0.0436, 0.0436] rad (sum 2.000000000000 pi)
+   I = [1.12, np.float64(1.1500000000000001)]: 144 outer nodes; min cross (double) = 1.049117e-02, min cross (exact) = 1.049117e-02, max |double - exact| = 5.0e-17; angular gaps in [0.0436, 0.0436] rad (sum 2.000000000000 pi)
