@@ -1,0 +1,26 @@
+== elementary constants
+  Lemma 3.1(a),(b),(c): worst ratio (value/bound) = 0.959, 0.658, 0.914   (must be <= 1)
+  Lemma 2.3: eps_3 = 0.04493;  max over l in [3,12] of eps_l e^{l^2/2} = 4.0444  (<= 4.05)
+  Lemma 2.5: max phi(x)/(zeta(2) x^2) on |x|<=1/2 = 0.690  (<= 1)
+  Lemma 2.2: int k dm = 0.944093284041,  pi zeta(3)/4 = 0.944093284041
+  Lemma 3.5: 8 (4/e)^3 / 6 = 4.2485  (<= 4.3)
+== test function h=(1-|z|^2)_+^3/12: G=1 R0=1.01 ||Dh||^2=0.41888 s_h^2=0.39546 C1=18.463 c4=7.505 c5=146.8
+  ||Dh||^2 by quadrature = 0.41888
+  V_r/(s_h^2 r^2): r=1: 0.064  r=2: 0.351  r=2.5: 0.484  r=2.6: 0.507  r=2.7: 0.529  r=2.8: 0.549  r=3: 0.588  r=5: 0.807  r=8: 0.914  r=10: 0.942  r=30: 0.993
+  V_r/r^2:         r=1: 0.0253  r=2: 0.1388  r=2.5: 0.1914  r=2.6: 0.2005  r=2.7: 0.2091  r=2.8: 0.2173  r=3: 0.2324  r=5: 0.3190  r=8: 0.3613  r=10: 0.3726  r=30: 0.3926
+  conditions of Section 5.1 hold for all grid lambda <= lambda_0 = 5.62e-05
+  lambda=1e-5: eta_I=6.189e+05  (lambda^1/8=2.4e-01; 4/s_h^2*eta_1..6 = 3.8e+04 2.6e-02 1.1e-51 5.8e+05 2.5e-03 6.6e+01)  Regime II bound=1.1e+05
+  lambda=1e-10: eta_I=6.621e+03  (lambda^1/8=5.6e-02; 4/s_h^2*eta_1..6 = 1.4e+03 4.7e-07 2.5e-104 5.2e+03 2.1e-10 3.3e+00)  Regime II bound=1.0e+03
+  lambda=1e-15: eta_I=6.518e+01  (lambda^1/8=1.3e-02; 4/s_h^2*eta_1..6 = 3.5e+01 6.8e-12 6.4e-157 3.0e+01 1.2e-17 2.0e-01)  Regime II bound=5.9e+00
+  lambda=1e-20: eta_I=8.760e-01  (lambda^1/8=3.2e-03; 4/s_h^2*eta_1..6 = 7.1e-01 9.0e-17 1.8e-209 1.5e-01 5.8e-25 1.2e-02)  Regime II bound=2.9e-02
+  lambda=1e-25: eta_I=1.542e-02  (lambda^1/8=7.5e-04; 4/s_h^2*eta_1..6 = 1.3e-02 1.1e-21 5.0e-262 6.5e-04 2.6e-32 7.1e-04)  Regime II bound=1.3e-04
+  lambda=1e-30: eta_I=4.557e-04  (lambda^1/8=1.8e-04; 4/s_h^2*eta_1..6 = 2.3e-04 1.3e-26 1.4e-314 2.7e-06 1.1e-39 4.2e-05)  Regime II bound=5.3e-07
+  lambda=1e-40: eta_I=1.021e-05  (lambda^1/8=1.0e-05; 4/s_h^2*eta_1..6 = 6.4e-08 1.8e-36 0.0e+00 4.2e-11 1.6e-54 1.4e-07)  Regime II bound=8.2e-12
+  both bounds <= 0.03 for lambda <= 5.6e-25 (grid)
+  Regime II conditions hold for integer r in [38, 2037] (r_0' = 38 for this h)
+  r-form of the Regime II bound: r=1e4: 7.33e+03  r=1e6: 1.35e+02  r=1e8: 2.07e+00  r=1e10: 2.90e-02  r=1e12: 3.81e-04
+  C_h = sup_{lambda<=lambda_0} max(eta_I, Regime II bound)/lambda^{1/8} = 3.86e+06
+
+real	0m2.894s
+user	0m2.530s
+sys	0m0.364s

@@ -156,14 +156,14 @@ Nineteen items.
 ## Reproducibility (`code/`)
 All three scripts run single-threaded (thread counts of the linear-algebra backend set to 1); the directory is 14 kB. Lemma
 numbers in the scripts are the paper's.
-- `code/constants_budget.py`, about 3 s; output in `code/constants_budget.out`. It checks the numerical constants of Lemmas 2.2,
+- `code/constants_budget.py`, about 3 s; output in `code/constants_budget.txt`. It checks the numerical constants of Lemmas 2.2,
   2.3, 2.5, 3.1 and 3.5 (worst ratios 0.959, 0.658, 0.914 in Lemma 3.1(a)–(c); max ε_ℓe^{ℓ²/2} = 4.0444 on [3, 12]; ε₃ = 0.04493;
   max φ(x)/(ζ(2)x²) = 0.690; ∫k dm = πζ(3)/4 to 12 digits; 8(4/e)³/6 = 4.2485). It then evaluates the budget of Remark 8.1:
   V_r/r² by quadrature, λ₀, η_I and η_II on a grid, r₀′ and C.
-- `code/decoupling_two_point.py`, about 51 s; output in `code/decoupling_two_point.out`. Exact two-point test of the interpolation
+- `code/decoupling_two_point.py`, about 51 s; output in `code/decoupling_two_point.txt`. Exact two-point test of the interpolation
   step of Proposition 4.1 (Kibble bivariate exponential law): the largest ratio of the left to the right side is 0.476 over
   ρ ∈ {0.05, 0.3, 0.6, 0.9, 0.99}, ε ∈ {0.01, 0.1, 0.3, 0.5, 1, 2} and seven exponent pairs.
-- `code/gef_sim.py`, about 47 s, seed 20261208; output in `code/gef_sim.out`. Simulation of X_r for r = 2, 3, 5, 8, 10 (Table 1):
+- `code/gef_sim.py`, about 47 s, seed 20261208; output in `code/gef_sim.txt`. Simulation of X_r for r = 2, 3, 5, 8, 10 (Table 1):
   sample variance, third cumulant and the ratio at λ = 0.1, with batch standard errors.
 
 ## Status
@@ -174,3 +174,5 @@ numbers in the scripts are the paper's.
 - **FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS on main.tex md5 94f51e1b…, main.pdf md5 c94f4001…,
   15 pp.). Credit as recorded in `targets/tsirelson-moderate/AUDIT.md`: Theorems 1–2 and Corollary 3 new as far as we can tell; Gaussian
   interpolation classical; N077 SOLVED. Marked final 2026-12-07 18:41 PT.
+
+Repository note (2026-12-09): the three script outputs are stored as `code/*.txt` (identical copies of the `.out` files, which `.gitignore` excludes outside `targets/`). The paper text is unchanged.
