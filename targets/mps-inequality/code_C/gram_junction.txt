@@ -1,0 +1,4 @@
+M=   64  beta=0.10 ||B||=0.2027 (|sin pi beta|=0.3090)  beta=0.25 ||B||=0.4488 (|sin pi beta|=0.7071)  beta=0.40 ||B||=0.5870 (|sin pi beta|=0.9511)  beta=0.50 ||B||=0.6071 (|sin pi beta|=1.0000)
+M=  256  beta=0.10 ||B||=0.2224 (|sin pi beta|=0.3090)  beta=0.25 ||B||=0.4972 (|sin pi beta|=0.7071)  beta=0.40 ||B||=0.6560 (|sin pi beta|=0.9511)  beta=0.50 ||B||=0.6821 (|sin pi beta|=1.0000)
+M= 1024  beta=0.10 ||B||=0.2372 (|sin pi beta|=0.3090)  beta=0.25 ||B||=0.5336 (|sin pi beta|=0.7071)  beta=0.40 ||B||=0.7079 (|sin pi beta|=0.9511)  beta=0.50 ||B||=0.7384 (|sin pi beta|=1.0000)
+M= 2048  beta=0.10 ||B||=0.2433 (|sin pi beta|=0.3090)  beta=0.25 ||B||=0.5485 (|sin pi beta|=0.7071)  beta=0.40 ||B||=0.7291 (|sin pi beta|=0.9511)  beta=0.50 ||B||=0.7614 (|sin pi beta|=1.0000)

@@ -1,0 +1,22 @@
+# all gaps in [1, 1.500], joint optimisation over gaps and a
+  G=1.50 N=32 start=dil   fixed=0.37019 joint=0.36965  unit-gaps=0.00 top-gaps=0.61
+  G=1.50 N=32 start=int   fixed=0.51462 joint=0.36965  unit-gaps=0.00 top-gaps=0.61
+  G=1.50 N=32 start=mid   fixed=0.42850 joint=0.36965  unit-gaps=0.00 top-gaps=0.61
+  G=1.50 N=32 start=rand  fixed=0.51318 joint=0.36965  unit-gaps=0.00 top-gaps=0.61
+G=1.50 N=32 int=0.52015  dil(G)=0.37002  best=0.36965 ratio_int=0.7107 ratio_dil=0.9990  start=rand gaps[min,med,max]=1.477,1.500,1.500 t=1s
+  G=1.50 N=64 start=dil   fixed=0.34273 joint=0.34226  unit-gaps=0.00 top-gaps=0.59
+  G=1.50 N=64 start=int   fixed=0.48194 joint=0.34226  unit-gaps=0.00 top-gaps=0.59
+  G=1.50 N=64 start=mid   fixed=0.39939 joint=0.34226  unit-gaps=0.00 top-gaps=0.60
+  G=1.50 N=64 start=rand  fixed=0.43536 joint=0.34226  unit-gaps=0.00 top-gaps=0.60
+G=1.50 N=64 int=0.48738  dil(G)=0.34256  best=0.34226 ratio_int=0.7022 ratio_dil=0.9991  start=dil gaps[min,med,max]=1.473,1.500,1.500 t=4s
+  G=1.50 N=128 start=dil   fixed=0.32229 joint=0.32185  unit-gaps=0.00 top-gaps=0.64
+  G=1.50 N=128 start=int   fixed=0.45848 joint=0.32188  unit-gaps=0.00 top-gaps=0.75
+  G=1.50 N=128 start=mid   fixed=0.37743 joint=0.32189  unit-gaps=0.00 top-gaps=0.76
+  G=1.50 N=128 start=rand  fixed=0.43326 joint=0.32188  unit-gaps=0.00 top-gaps=0.75
+G=1.50 N=128 int=0.46242  dil(G)=0.32211  best=0.32185 ratio_int=0.6960 ratio_dil=0.9992  start=dil gaps[min,med,max]=1.462,1.500,1.500 t=25s
+  G=1.50 N=256 start=dil   fixed=0.30658 joint=0.30622  unit-gaps=0.00 top-gaps=0.82
+  G=1.50 N=256 start=int   fixed=0.43956 joint=0.30797  unit-gaps=0.00 top-gaps=0.47
+  G=1.50 N=256 start=mid   fixed=0.36045 joint=0.31166  unit-gaps=0.01 top-gaps=0.23
+  G=1.50 N=256 start=rand  fixed=0.42796 joint=0.30870  unit-gaps=0.00 top-gaps=0.35
+G=1.50 N=256 int=0.44291  dil(G)=0.30635  best=0.30622 ratio_int=0.6914 ratio_dil=0.9996  start=dil gaps[min,med,max]=1.474,1.500,1.500 t=110s
+total 139s

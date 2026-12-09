@@ -1,0 +1,22 @@
+eta=0.030 eps=0.10 E_eta=33.84; N=256, grid M=2^17
+integers                         u=random      sup|T|=2.626  max rel.err=0.0607 (at rank 1)  median=0.0010  [Thm G bound rho0=1.219]  1s
+integers                         u=alternating sup|T|=4.771  max rel.err=0.0773 (at rank 1)  median=0.0070  [Thm G bound rho0=1.219]  1s
+integers                         u=ones        sup|T|=5.652  max rel.err=0.0688 (at rank 1)  median=0.0002  [Thm G bound rho0=1.219]  1s
+j+0.01 log j                     u=random      sup|T|=2.794  max rel.err=0.0571 (at rank 1)  median=0.0056  [Thm G bound rho0=1.792]  1s
+j+0.01 log j                     u=alternating sup|T|=4.791  max rel.err=0.0949 (at rank 256)  median=0.0870  [Thm G bound rho0=1.792]  1s
+j+0.01 log j                     u=ones        sup|T|=5.652  max rel.err=0.0710 (at rank 1)  median=0.0084  [Thm G bound rho0=1.792]  1s
+j+0.05 log j                     u=random      sup|T|=2.461  max rel.err=0.1618 (at rank 23)  median=0.1145  [Thm G bound rho0=4.081]  1s
+j+0.05 log j                     u=alternating sup|T|=4.812  max rel.err=0.4527 (at rank 256)  median=0.4452  [Thm G bound rho0=4.081]  1s
+j+0.05 log j                     u=ones        sup|T|=5.652  max rel.err=0.1256 (at rank 2)  median=0.0381  [Thm G bound rho0=4.081]  1s
+j+0.2 log j                      u=random      sup|T|=2.288  max rel.err=0.3869 (at rank 8)  median=0.1576  [Thm G bound rho0=12.664]  1s
+j+0.2 log j                      u=alternating sup|T|=4.090  max rel.err=1.0801 (at rank 64)  median=1.0035  [Thm G bound rho0=12.664]  1s
+j+0.2 log j                      u=ones        sup|T|=5.652  max rel.err=0.3044 (at rank 2)  median=0.0285  [Thm G bound rho0=12.664]  1s
+j+1.0 log j                      u=random      sup|T|=2.416  max rel.err=0.7638 (at rank 14)  median=0.1252  [Thm G bound rho0=58.444]  1s
+j+1.0 log j                      u=alternating sup|T|=2.163  max rel.err=1.0639 (at rank 96)  median=0.8699  [Thm G bound rho0=58.444]  1s
+j+1.0 log j                      u=ones        sup|T|=5.652  max rel.err=0.5410 (at rank 3)  median=0.0936  [Thm G bound rho0=58.444]  1s
+Z/Z+1/2 runs of 4 (fast gaps)    u=random      sup|T|=2.406  max rel.err=0.6641 (at rank 104)  median=0.2576  [Thm G bound rho0=n/a]  1s
+Z/Z+1/2 runs of 4 (fast gaps)    u=alternating sup|T|=5.273  max rel.err=1.0186 (at rank 8)  median=0.5427  [Thm G bound rho0=n/a]  1s
+Z/Z+1/2 runs of 4 (fast gaps)    u=ones        sup|T|=5.652  max rel.err=0.2491 (at rank 8)  median=0.0583  [Thm G bound rho0=n/a]  1s
+dyadic twist 1/2 (fast gaps)     u=random      sup|T|=2.428  max rel.err=0.5828 (at rank 128)  median=0.1288  [Thm G bound rho0=n/a]  1s
+dyadic twist 1/2 (fast gaps)     u=alternating sup|T|=2.617  max rel.err=1.5839 (at rank 127)  median=0.5113  [Thm G bound rho0=n/a]  1s
+dyadic twist 1/2 (fast gaps)     u=ones        sup|T|=5.652  max rel.err=0.4091 (at rank 2)  median=0.0997  [Thm G bound rho0=n/a]  1s

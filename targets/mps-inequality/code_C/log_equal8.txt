@@ -1,0 +1,26 @@
+# k runs of length 8, junction jumps beta_i in [0,2] optimised jointly with a
+  equal      start=half     fixed=0.55864 best=0.55172 (joint)
+  equal      start=rand     fixed=0.55346 best=0.55172 (joint)
+  equal      start=small    fixed=0.55862 best=0.55172 (joint)
+L=8 k=2 N=16  int=0.56436  best=0.55172 (graded 0.55172) ratio=0.9776  mean jump=0.307  t=0s
+  equal      start=half     fixed=0.46975 best=0.46545 (joint)
+  equal      start=rand     fixed=0.50514 best=0.46545 (joint)
+  equal      start=small    fixed=0.51464 best=0.49952 (joint)
+L=8 k=4 N=32  int=0.52015  best=0.46545 (graded 0.46545) ratio=0.8948  mean jump=0.559  t=0s
+  equal      start=half     fixed=0.45998 best=0.44362 (joint)
+  equal      start=rand     fixed=0.48180 best=0.44362 (joint)
+  equal      start=small    fixed=0.48183 best=0.45656 (joint)
+L=8 k=8 N=64  int=0.48738  best=0.44362 (graded 0.44362) ratio=0.9102  mean jump=0.683  t=2s
+  equal      start=half     fixed=0.43404 best=0.40799 (joint)
+  equal      start=rand     fixed=0.47350 best=0.41410 (joint)
+  equal      start=small    fixed=0.45348 best=0.43052 (joint)
+L=8 k=16 N=128  int=0.46242  best=0.40799 (graded 0.40799) ratio=0.8823  mean jump=0.743  t=7s
+  equal      start=half     fixed=0.42502 best=0.39555 (joint)
+  equal      start=rand     fixed=0.46940 best=0.42427 (joint)
+  equal      start=small    fixed=0.43940 best=0.42707 (joint)
+L=8 k=32 N=256  int=0.44291  best=0.39555 (graded 0.39555) ratio=0.8931  mean jump=0.682  t=61s
+  equal      start=half     fixed=0.39154 best=0.36463 (joint)
+  equal      start=rand     fixed=0.43355 best=0.35894 (joint)
+  equal      start=small    fixed=0.42024 best=0.39760 (joint)
+L=8 k=64 N=512  int=0.42734  best=0.35894 (graded 0.35894) ratio=0.8399  mean jump=0.476  t=211s
+total 281s

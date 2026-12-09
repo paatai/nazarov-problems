@@ -1,0 +1,12 @@
+eps=0.0119  max_y S(y)/kappa = 51.984 (at y=100000)   proved bound = 140.104   ratio = 0.371
+eps=0.0500  max_y S(y)/kappa = 28.234 (at y=100000)   proved bound = 80.233   ratio = 0.352
+eps=0.0845  max_y S(y)/kappa = 21.462 (at y=100000)   proved bound = 62.462   ratio = 0.344
+eps=0.2000  max_y S(y)/kappa = 12.699 (at y=100000)   proved bound = 38.061   ratio = 0.334
+k= 8  S(2^k)=19.5075  S(1.5*2^k)=20.0977
+k=10  S(2^k)=20.9355  S(1.5*2^k)=21.1197
+k=12  S(2^k)=21.3639  S(1.5*2^k)=21.4167
+k=14  S(2^k)=21.4880  S(1.5*2^k)=21.5033
+k=16  S(2^k)=21.5235  S(1.5*2^k)=21.5279
+k=18  S(2^k)=21.5335  S(1.5*2^k)=21.5348
+k=20  S(2^k)=21.5363  S(1.5*2^k)=21.5367
+limit predictions: x>y part -> pi^2/6 = 1.6449; lower-block part <= 2L^2+2L+1 = 18.1537

@@ -1,0 +1,6 @@
+m= 5 N=  31 beta=1/2: rho=0.46465 ratio=0.8903 (start rand1)   first run: ratio=1.0329   t=0s
+m= 6 N=  63 beta=1/2: rho=0.44440 ratio=0.9106 (start alt)   first run: ratio=0.9106   t=2s
+m= 7 N= 127 beta=1/2: rho=0.42726 ratio=0.9235 (start cont)   first run: ratio=1.0712   t=7s
+m= 8 N= 255 beta=1/2: rho=0.41744 ratio=0.9423 (start cont)   first run: ratio=1.0838   t=25s
+m= 9 N= 511 beta=1/2: rho=0.40848 ratio=0.9558 (start cont)   first run: ratio=0.9905   t=141s
+m=10 N=1023 beta=1/2: rho=0.40167 ratio=0.9686 (start rand1)   first run: ratio=1.0988   t=721s

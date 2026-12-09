@@ -1,0 +1,10 @@
+pattern                                   g      g*||V^+||_{1->1}   (rho >= C_Z / this)
+Z/Z+1/2 alternating runs of 1              3.0         3.00
+Z/Z+1/2 alternating runs of 2              5.0         5.26
+Z/Z+1/2 alternating runs of 4              9.0         9.63
+Z/Z+1/2 alternating runs of 8             17.0        18.30
+Z/Z+1/2 alternating runs of 16            33.0        35.58
+runs of 4   with jump 0.5 (period L+th)     4.5         4.82
+runs of 4   with jump 0.1 (period L+th)     4.1         4.11
+runs of 16  with jump 0.5 (period L+th)    16.5        17.79
+runs of 16  with jump 0.1 (period L+th)    16.1        16.16

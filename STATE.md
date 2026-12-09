@@ -1107,6 +1107,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Hostile A (bc-a2fb6543…) and blind A (level 1, bc-4f7e10d9…; R1–R5) launched.
 - mps-inequality (N138, third pass): constructor C (bc-3be42929…): numerical/rigorous search for a counterexample at the critical length
   among sets with many non-integer gaps (a negative answer needs unboundedly many); otherwise extend Corollary E (k-independent constants).
+  Constructor C done (06:57 PT; unaudited): no counterexample (large search; free optimum = tapered dilation, ratio to the integer case
+  0.568 → 0.549 for N = 128 → 512, extrapolated 0.4–0.5, suggesting C(1) ≈ C_Z/2 > 0); Theorem G (‖λ_k − λ_i‖ ≤ κ log(k/i) ⟹ ∫|f| ≥ W/166.9 at
+  κ = 10⁻³; every gap may be non-integer); Theorem H + Corollary I (slowly twisted segments protected, C_H ≤ 583.7; a small constant needs
+  ≥ 1/(583.7ρ) − 1 fast twist changes); Lemma M (endpoint model, interpretation heuristic); missing: an L¹ junction estimate at jump ½.
+  Hostile C (bc-73f67fb4…) and blind C (level 1, bc-2d58df07…; R1–R3) launched.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

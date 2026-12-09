@@ -1,0 +1,4 @@
+#!/bin/bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+cd /workspace/targets/mps-inequality/code_C
+for ex in dyadic equal8 equal32; do nice -n 10 python3 fam_C.py $ex 1 > log_$ex.txt 2>&1; done

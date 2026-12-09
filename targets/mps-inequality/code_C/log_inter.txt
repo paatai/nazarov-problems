@@ -1,0 +1,23 @@
+# interleaved cosets Z and Z+0.500, runs of length 4
+theta=0.500 L=4 k=4 N=16 int=0.56436 rho=0.49438 ratio=0.8760
+theta=0.500 L=4 k=16 N=64 int=0.48738 rho=0.42028 ratio=0.8623
+theta=0.500 L=4 k=64 N=256 int=0.44291 rho=0.37762 ratio=0.8526
+theta=0.500 L=4 k=128 N=512 int=0.42734 rho=0.36274 ratio=0.8488
+# interleaved cosets Z and Z+0.500, runs of length 16
+theta=0.500 L=16 k=2 N=32 int=0.52015 rho=0.49855 ratio=0.9585
+theta=0.500 L=16 k=4 N=64 int=0.48738 rho=0.48125 ratio=0.9874
+theta=0.500 L=16 k=8 N=128 int=0.46242 rho=0.45300 ratio=0.9796
+theta=0.500 L=16 k=16 N=256 int=0.44291 rho=0.43264 ratio=0.9768
+theta=0.500 L=16 k=32 N=512 int=0.42734 rho=0.39091 ratio=0.9147
+# interleaved cosets Z and Z+0.100, runs of length 4
+theta=0.100 L=4 k=4 N=16 int=0.56436 rho=0.57015 ratio=1.0103
+theta=0.100 L=4 k=16 N=64 int=0.48738 rho=0.52266 ratio=1.0724
+theta=0.100 L=4 k=64 N=256 int=0.44291 rho=0.49574 ratio=1.1193
+theta=0.100 L=4 k=128 N=512 int=0.42734 rho=0.49615 ratio=1.1610
+# interleaved cosets Z and Z+0.100, runs of length 16
+theta=0.100 L=16 k=2 N=32 int=0.52015 rho=0.51860 ratio=0.9970
+theta=0.100 L=16 k=4 N=64 int=0.48738 rho=0.49253 ratio=1.0106
+theta=0.100 L=16 k=8 N=128 int=0.46242 rho=0.48911 ratio=1.0577
+theta=0.100 L=16 k=16 N=256 int=0.44291 rho=0.47106 ratio=1.0635
+theta=0.100 L=16 k=32 N=512 int=0.42734 rho=0.47331 ratio=1.1076
+total 398s

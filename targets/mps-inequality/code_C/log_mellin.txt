@@ -1,0 +1,29 @@
+/workspace/targets/mps-inequality/code_C/mellin_C.py:21: RuntimeWarning: invalid value encountered in log
+  ph = np.exp(1j * g * np.log(lam)) * np.exp(-1j * np.pi * lam)
+/workspace/targets/mps-inequality/code_C/ccore.py:135: RuntimeWarning: invalid value encountered in divide
+  a = a / W(a)
+/workspace/targets/mps-inequality/code_C/ccore.py:117: RuntimeWarning: invalid value encountered in divide
+  u = self.w * np.conj(p) / phi
+/workspace/targets/mps-inequality/code_C/ccore.py:146: RuntimeWarning: invalid value encountered in divide
+  a = a / W(a)
+/workspace/targets/mps-inequality/code_C/mellin_C.py:43: RuntimeWarning: invalid value encountered in log
+  aa = np.exp(1j * g * np.log(lam)) * np.exp(-1j * np.pi * lam)
+N=  64 s=1 kappa=-1.00 minGap=0.913  rho_opt=0.11229 ratio_int=0.2304 (start rand0)  endpoint-Mellin |a|=1: min_gamma rho=nan at gamma=-8.0 (gamma=0: nan)
+N=  64 s=1 kappa=-0.50 minGap=0.923  rho_opt=0.21087 ratio_int=0.4326 (start emel-3.0)  endpoint-Mellin |a|=1: min_gamma rho=0.4456 at gamma=-0.5 (gamma=0: 0.4564)
+N=  64 s=1 kappa=+0.00 minGap=1.000  rho_opt=0.48738 ratio_int=1.0000 (start emelflat+1.0)  endpoint-Mellin |a|=1: min_gamma rho=0.5639 at gamma=+0.0 (gamma=0: 0.5639)
+N=  64 s=1 kappa=+0.50 minGap=1.007  rho_opt=0.46569 ratio_int=0.9555 (start ones)  endpoint-Mellin |a|=1: min_gamma rho=0.7622 at gamma=-0.5 (gamma=0: 0.7629)
+N=  64 s=1 kappa=+1.00 minGap=1.014  rho_opt=0.46065 ratio_int=0.9452 (start ones)  endpoint-Mellin |a|=1: min_gamma rho=0.7955 at gamma=-1.0 (gamma=0: 0.8083)
+N= 256 s=1 kappa=-1.00 minGap=0.913  rho_opt=0.03031 ratio_int=0.0684 (start trans0)  endpoint-Mellin |a|=1: min_gamma rho=nan at gamma=-8.0 (gamma=0: nan)
+N= 256 s=1 kappa=-0.50 minGap=0.923  rho_opt=0.11623 ratio_int=0.2624 (start emel-1.0)  endpoint-Mellin |a|=1: min_gamma rho=0.4155 at gamma=-0.5 (gamma=0: 0.4316)
+N= 256 s=1 kappa=+0.00 minGap=1.000  rho_opt=0.44291 ratio_int=1.0000 (start emelflat+3.0)  endpoint-Mellin |a|=1: min_gamma rho=0.5285 at gamma=+0.0 (gamma=0: 0.5285)
+N= 256 s=1 kappa=+0.50 minGap=1.002  rho_opt=0.42634 ratio_int=0.9626 (start ones)  endpoint-Mellin |a|=1: min_gamma rho=0.7930 at gamma=-0.5 (gamma=0: 0.7931)
+N= 256 s=1 kappa=+1.00 minGap=1.004  rho_opt=0.42193 ratio_int=0.9526 (start ones)  endpoint-Mellin |a|=1: min_gamma rho=0.8697 at gamma=-0.5 (gamma=0: 0.8794)
+N=  64 s=2 kappa=-1.00 minGap=1.913  rho_opt=0.32153 ratio_int=0.6597 (start hardy)  endpoint-Mellin |a|=1: min_gamma rho=nan at gamma=-8.0 (gamma=0: nan)
+N=  64 s=2 kappa=+0.00 minGap=2.000  rho_opt=0.48738 ratio_int=1.0000 (start alt)  endpoint-Mellin |a|=1: min_gamma rho=0.5639 at gamma=+0.0 (gamma=0: 0.5639)
+N=  64 s=2 kappa=+1.00 minGap=2.014  rho_opt=0.47764 ratio_int=0.9800 (start alt)  endpoint-Mellin |a|=1: min_gamma rho=0.7134 at gamma=+0.5 (gamma=0: 0.7174)
+N= 256 s=2 kappa=-1.00 minGap=1.913  rho_opt=0.26892 ratio_int=0.6072 (start ones)  endpoint-Mellin |a|=1: min_gamma rho=nan at gamma=-8.0 (gamma=0: nan)
+N= 256 s=2 kappa=+0.00 minGap=2.000  rho_opt=0.44292 ratio_int=1.0000 (start alt)  endpoint-Mellin |a|=1: min_gamma rho=0.5285 at gamma=+0.0 (gamma=0: 0.5285)
+N= 256 s=2 kappa=+1.00 minGap=2.004  rho_opt=0.44643 ratio_int=1.0079 (start alt)  endpoint-Mellin |a|=1: min_gamma rho=0.7617 at gamma=+1.5 (gamma=0: 0.7731)
+N=1024 s=1 kappa=-0.50 minGap=0.923  rho_opt=0.06867 ratio_int=0.1656 (start emelflat+3.0)  endpoint-Mellin |a|=1: min_gamma rho=0.3975 at gamma=-0.5 (gamma=0: 0.4181)
+N=1024 s=1 kappa=+0.50 minGap=1.000  rho_opt=0.40175 ratio_int=0.9688 (start hardy)  endpoint-Mellin |a|=1: min_gamma rho=0.8147 at gamma=+0.0 (gamma=0: 0.8147)
+total 1369s

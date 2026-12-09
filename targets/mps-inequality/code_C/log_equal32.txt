@@ -1,0 +1,18 @@
+# k runs of length 32, junction jumps beta_i in [0,2] optimised jointly with a
+  equal      start=half     fixed=0.49136 best=0.48578 (joint)
+  equal      start=rand     fixed=0.48513 best=0.48506 (joint)
+  equal      start=small    fixed=0.48681 best=0.48648 (joint)
+L=32 k=2 N=64  int=0.48738  best=0.48506 (graded 0.48506) ratio=0.9952  mean jump=0.250  t=1s
+  equal      start=half     fixed=0.45621 best=0.45436 (joint)
+  equal      start=rand     fixed=0.43032 best=0.42654 (joint)
+  equal      start=small    fixed=0.46122 best=0.45605 (joint)
+L=32 k=4 N=128  int=0.46242  best=0.42654 (graded 0.42654) ratio=0.9224  mean jump=0.564  t=5s
+  equal      start=half     fixed=0.44303 best=0.43652 (joint)
+  equal      start=rand     fixed=0.47459 best=0.43480 (joint)
+  equal      start=small    fixed=0.44196 best=0.43531 (joint)
+L=32 k=8 N=256  int=0.44291  best=0.43480 (graded 0.43480) ratio=0.9817  mean jump=0.628  t=29s
+  equal      start=half     fixed=0.39410 best=0.37772 (joint)
+  equal      start=rand     fixed=0.41828 best=0.38339 (joint)
+  equal      start=small    fixed=0.42655 best=0.42447 (joint)
+L=32 k=16 N=512  int=0.42734  best=0.37772 (graded 0.37772) ratio=0.8839  mean jump=0.692  t=165s
+total 199s

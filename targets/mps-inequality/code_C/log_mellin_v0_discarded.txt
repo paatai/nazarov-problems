@@ -1,0 +1,8 @@
+N=  64 s=1 kappa=-2.00 minGap=-0.386  rho_opt=0.00010 ratio_int=0.0002 (start rand0)  Mellin-Littlewood min_gamma=0.9043 at gamma=-3.0 (gamma=0: 1.0200)
+N=  64 s=1 kappa=-1.00 minGap=0.307  rho_opt=0.00747 ratio_int=0.0153 (start hardy)  Mellin-Littlewood min_gamma=0.7424 at gamma=+0.0 (gamma=0: 0.7424)
+N=  64 s=1 kappa=-0.50 minGap=0.653  rho_opt=0.09077 ratio_int=0.1862 (start melflat+3.0)  Mellin-Littlewood min_gamma=0.6311 at gamma=+0.0 (gamma=0: 0.6311)
+N=  64 s=1 kappa=+0.00 minGap=1.000  rho_opt=0.48738 ratio_int=1.0000 (start alt)  Mellin-Littlewood min_gamma=0.5639 at gamma=+0.0 (gamma=0: 0.5639)
+N=  64 s=1 kappa=+0.50 minGap=1.008  rho_opt=0.43083 ratio_int=0.8840 (start hardy)  Mellin-Littlewood min_gamma=0.5388 at gamma=+0.0 (gamma=0: 0.5388)
+N=  64 s=1 kappa=+1.00 minGap=1.016  rho_opt=0.41589 ratio_int=0.8533 (start mel+1.0)  Mellin-Littlewood min_gamma=0.5406 at gamma=+0.0 (gamma=0: 0.5406)
+N=  64 s=1 kappa=+2.00 minGap=1.031  rho_opt=0.44920 ratio_int=0.9217 (start ones)  Mellin-Littlewood min_gamma=0.5941 at gamma=+0.0 (gamma=0: 0.5941)
+N= 256 s=1 kappa=-2.00 minGap=-0.386  rho_opt=0.00014 ratio_int=0.0003 (start rand0)  Mellin-Littlewood min_gamma=0.8802 at gamma=+0.0 (gamma=0: 0.8802)

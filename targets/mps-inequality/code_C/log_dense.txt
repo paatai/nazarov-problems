@@ -1,0 +1,55 @@
+  N=64 V=0.50 start=uniform  fixed=0.48397 joint=0.44238
+  N=64 V=0.50 start=slack    fixed=0.48635 joint=0.44239
+  N=64 V=0.50 start=random   fixed=0.48510 joint=0.45158
+  N=64 V=0.50 start=lowrank  fixed=0.47897 joint=0.44238
+  N=64 V=0.50 start=dyadic   fixed=0.47722 joint=0.44238
+N=64 V=0.50 int=0.48738 best=0.44238 ratio=0.9077 start=dyadic  total twist=0.500  #gaps>1.01=2  largest gaps at ranks [1, 2, 3, 4, 16, 56, 62, 63] (sizes [1.29, 1.21, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+  N=64 V=2.00 start=uniform  fixed=0.47403 joint=0.39415
+  N=64 V=2.00 start=slack    fixed=0.48326 joint=0.41833
+  N=64 V=2.00 start=random   fixed=0.48476 joint=0.43486
+  N=64 V=2.00 start=lowrank  fixed=0.45566 joint=0.39500
+  N=64 V=2.00 start=dyadic   fixed=0.45320 joint=0.42143
+N=64 V=2.00 int=0.48738 best=0.39415 ratio=0.8087 start=uniform  total twist=2.000  #gaps>1.01=4  largest gaps at ranks [1, 2, 3, 30, 38, 40, 42, 60] (sizes [1.549, 1.624, 1.532, 1.0, 1.0, 1.295, 1.0, 1.0])
+  N=64 V=8.00 start=uniform  fixed=0.43841 joint=0.37726
+  N=64 V=8.00 start=slack    fixed=0.47133 joint=0.37566
+  N=64 V=8.00 start=random   fixed=0.51317 joint=0.43475
+  N=64 V=8.00 start=lowrank  fixed=0.39986 joint=0.35983
+  N=64 V=8.00 start=dyadic   fixed=0.53472 joint=0.47093
+N=64 V=8.00 int=0.48738 best=0.35983 ratio=0.7383 start=lowrank  total twist=6.142  #gaps>1.01=9  largest gaps at ranks [1, 2, 3, 4, 7, 14, 23, 34] (sizes [1.619, 1.73, 1.776, 1.76, 1.712, 1.693, 1.682, 1.638])
+  N=128 V=0.50 start=uniform  fixed=0.46077 joint=0.42455
+  N=128 V=0.50 start=slack    fixed=0.46166 joint=0.42456
+  N=128 V=0.50 start=random   fixed=0.46141 joint=0.42798
+  N=128 V=0.50 start=lowrank  fixed=0.45731 joint=0.42455
+  N=128 V=0.50 start=dyadic   fixed=0.45545 joint=0.42455
+N=128 V=0.50 int=0.46242 best=0.42455 ratio=0.9181 start=dyadic  total twist=0.500  #gaps>1.01=2  largest gaps at ranks [1, 2, 3, 4, 8, 16, 120, 127] (sizes [1.289, 1.211, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+  N=128 V=2.00 start=uniform  fixed=0.45588 joint=0.38231
+  N=128 V=2.00 start=slack    fixed=0.45937 joint=0.40350
+  N=128 V=2.00 start=random   fixed=0.46375 joint=0.43562
+  N=128 V=2.00 start=lowrank  fixed=0.44242 joint=0.37828
+  N=128 V=2.00 start=dyadic   fixed=0.45039 joint=0.40348
+N=128 V=2.00 int=0.46242 best=0.37828 ratio=0.8180 start=lowrank  total twist=2.000  #gaps>1.01=4  largest gaps at ranks [1, 2, 3, 4, 29, 31, 33, 35] (sizes [1.472, 1.57, 1.56, 1.397, 1.0, 1.0, 1.0, 1.0])
+  N=128 V=8.00 start=uniform  fixed=0.43739 joint=0.37091
+  N=128 V=8.00 start=slack    fixed=0.45042 joint=0.37236
+  N=128 V=8.00 start=random   fixed=0.48424 joint=0.44281
+  N=128 V=8.00 start=lowrank  fixed=0.39864 joint=0.35491
+  N=128 V=8.00 start=dyadic   fixed=0.54545 joint=0.46271
+N=128 V=8.00 int=0.46242 best=0.35491 ratio=0.7675 start=lowrank  total twist=5.314  #gaps>1.01=8  largest gaps at ranks [1, 2, 3, 4, 11, 22, 41, 64] (sizes [1.619, 1.726, 1.764, 1.716, 1.659, 1.653, 1.626, 1.548])
+  N=256 V=0.50 start=uniform  fixed=0.44220 joint=0.41071
+  N=256 V=0.50 start=slack    fixed=0.44244 joint=0.41071
+  N=256 V=0.50 start=random   fixed=0.44234 joint=0.42715
+  N=256 V=0.50 start=lowrank  fixed=0.43986 joint=0.41071
+  N=256 V=0.50 start=dyadic   fixed=0.43799 joint=0.41068
+N=256 V=0.50 int=0.44291 best=0.41068 ratio=0.9272 start=dyadic  total twist=0.500  #gaps>1.01=2  largest gaps at ranks [1, 2, 4, 8, 16, 32, 64, 128] (sizes [1.288, 1.212, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+  N=256 V=2.00 start=uniform  fixed=0.43980 joint=0.37292
+  N=256 V=2.00 start=slack    fixed=0.44097 joint=0.37287
+  N=256 V=2.00 start=random   fixed=0.44317 joint=0.39088
+  N=256 V=2.00 start=lowrank  fixed=0.43046 joint=0.37280
+  N=256 V=2.00 start=dyadic   fixed=0.43465 joint=0.39219
+N=256 V=2.00 int=0.44291 best=0.37280 ratio=0.8417 start=lowrank  total twist=1.751  #gaps>1.01=3  largest gaps at ranks [1, 2, 3, 31, 33, 35, 37, 39] (sizes [1.569, 1.638, 1.544, 1.0, 1.0, 1.0, 1.0, 1.0])
+  N=256 V=8.00 start=uniform  fixed=0.43049 joint=0.36563
+  N=256 V=8.00 start=slack    fixed=0.43498 joint=0.34577
+  N=256 V=8.00 start=random   fixed=0.45513 joint=0.38122
+  N=256 V=8.00 start=lowrank  fixed=0.39905 joint=0.35069
+  N=256 V=8.00 start=dyadic   fixed=0.54920 joint=0.41982
+N=256 V=8.00 int=0.44291 best=0.34577 ratio=0.7807 start=slack  total twist=3.952  #gaps>1.01=6  largest gaps at ranks [1, 2, 3, 4, 5, 50, 52, 54] (sizes [1.613, 1.716, 1.755, 1.751, 1.644, 1.0, 1.001, 1.472])
+total 214s
