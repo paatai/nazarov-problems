@@ -1,0 +1,27 @@
+================================================================================================
+(0) derivative rules eq:rules:  beta_u + 1/(PS) -> 1.6e-61 ;  beta_theta - b/(PS) -> 7.8e-62
+(1) d_u b + C/S -> 7.8e-62
+    d_u^2 b + 1/(P S^3) -> 3.1e-61
+    Lemma D.3(b): d_u^3 b + (P1 S + 3 P C)/(P^3 S^5) -> 1.9e-60
+    Lemma D.3(a): Y + 1 + U/(P S^3) -> 2.4e-61
+    Lemma D.3(b): W - W_closed -> 6.4e-61   (numeric: 9.0e-61)
+    W at the disc (H0=1, H1=H2=H3=0): 0
+(2) Lemma D.2(i): d_theta b + b d_u b + u -> 0.0e+00
+    Lemma D.2(ii):  d_theta ell + d_u G          : max over random admissible points 4.7e-61
+    Lemma D.2(iii): d_theta G + d_u H + u ell    : 1.2e-60
+    Sec. 8.3(1):    d_theta H + d_u K + 2u G     : 3.5e-61
+    Sec. 8.3(1):    d_theta^2 G - (d_u^2 K + 2G + 3u d_u G): 8.2e-61
+    Lemma D.3(c): d_u^2 d_theta G + W(u) - W(-u) : 1.9e-60
+(4) Lemma D.6: d_P g - (3P1 S + 6PC)/(P^4 S^5) -> 0
+    d_P1 g + 1/(P^3 S^4) -> 0
+    d_alpha g - (4P1 S C + 3P S^2 + 15 P C^2)/(P^3 S^6) -> 0
+    g(1,0,arccos s) + 3s(1-s^2)^(-5/2) -> 0
+(5) Lemma D.10: b(2,2) - m_4 -> 0
+    lim_{lambda->0} b(4,6) = -24 ;  i^j + i^l + i^k jl = -24
+    lim_{lambda->0} b(2,10) = 18 ;  i^j + i^l + i^k jl = 18
+    lim_{lambda->0} b(6,-2) = -14 ;  i^j + i^l + i^k jl = -14
+    lim_{lambda->0} b(8,8) = 66 ;  i^j + i^l + i^k jl = 66
+    lim_{lambda->0} b(10,-10) = -102 ;  i^j + i^l + i^k jl = -102
+    Prop D.11(ii) formula for b(K,6-K), K = 10: max |lhs-rhs| at beta0 in {0.1,0.3} = 0.0e+00
+    Prop D.11(ii) formula for b(K,6-K), K = 12: max |lhs-rhs| at beta0 in {0.1,0.3} = 0.0e+00
+    Prop D.11(ii) formula for b(K,6-K), K = 34: max |lhs-rhs| at beta0 in {0.1,0.3} = 0.0e+00

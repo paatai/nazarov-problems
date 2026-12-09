@@ -97,3 +97,29 @@ statement on (D₁, ½), which follows from C4(b) and ANRSY Theorem 1.1 exactly 
 better constants (Γ₄ = 0.01, γ₄ = 10⁻⁴) are blind-only. All fixes of `audit_hostile_C.md` §2 are to be applied in the paper. NEW AS FAR AS WE CAN
 TELL (openness re-checked 2026-12-09). **N123 stays PARTIAL (stronger):** the symmetric global case for a single D, local rigidity in C^m for m < 4
 (m = 2, 3) and non-smooth Radon limits such as the affine-regular hexagon remain open. Paper: version 3 of `paper/flotation-homothety/`.
+
+## Fourth pass (constructor D; `constructor_D.md`, md5 2d8395a401d69e3d7c1f7eafe53a6ae1, commit 487c3a1f)
+Target: local rigidity near ellipses in C^m, m < 4. Claims: Lemma D.1 (C⁴ enters the proof of thm:local only through (E3), (E4)); Lemmas D.2, D.3
+(exact chord identities ∂_θb = −b∂_ub − u, ∂_θℓ = −∂_u𝒢, ∂_θ𝒢 = −∂_uℋ − uℓ; an exact formula for (Φ_λ − Φ₀)″ without fourth derivatives); Lemmas
+D.4–D.6 ((E3′) ‖λ²𝓔″‖ ≤ 1.6348λd₃, (E4′) osc(𝓔 − Ψ₂) ≤ 1.7023λd₃, computer-assisted); Proposition D.7 (d₂ ≤ 100.75λd₃); **Theorem D.8** (C³: if
+‖h_{AK} − 1‖_{C³} < 3.3·10⁻⁶(½ − D), D ∈ (7/18, ½), then K is an ellipse); **Theorem D.9** (C²: ‖h_{AK} − 1‖_{C²} < 1.37·10⁻³(½ − D)²); Lemma D.10,
+Proposition D.11 (an explicit second-variation symbol: the order λ in (E3′), (E4′) cannot be improved; a uniform result must use frequencies
+≳ 1/λ); Theorem D.12 (uniform C³ rigidity, conditional on (T1), (T2)).
+- Hostile audit D (bc-9320307b…, `audit_hostile_D.md`, md5 e24702d5a7ce61b63983f12a1427ebb7), finished 10:32 PT: **VALID WITH FIXES; no fatal or serious
+  issue.** Items 1, 3, 4 VALID; items 2, 5–8 VALID WITH FIXES; symbolic checks and interval re-certification confirm every identity and constant
+  (C″_A ≤ 100.05, Γ₃ ≥ 2.599·10⁻⁴). Minor fixes: Φ₀ is C³, not only C² (false claim in D.2's corollary); three Γ′ bounds printed rounded down; the
+  condition γ_u ≤ η₁ missing in D.12. **Novelty:** ANRSY (Rev. Un. Mat. Argentina 69 (2026)) already gives C⁰ local rigidity at every fixed D, hence
+  C² and C³ local rigidity at fixed D qualitatively; new are the explicit neighbourhoods ∝ (½ − D) and (½ − D)², the exact chord identities, the C³
+  forms of (E3), (E4) with the sharp order λ, and the obstruction (D.11); D.9's part (a) is the paper's prop:Cprime.
+- Blind reconstruction D, level 1 (bc-3cb65634…, `blind_reconstruction_D.md`, md5 bd7c0120e3c49a7be31d11310638d6c4), finished 10:24 PT, from
+  `blind_statements_D.md`: R1 (C⁴ only in (E3), (E4)), R2 (C³ forms with constants 0.6357 and 0.9770, better than claimed; order λ sharp: best
+  constants ≥ 0.1215λ and 0.0139λ), R3 (Theorem D.8 with Γ₃ = 3.5·10⁻⁴, γ₃ = 5.3·10⁻⁶), R4 (Theorem D.9 with γ₂ = 1.5·10⁻³) — all **proved**, constants
+  interval-certified, at least as good as claimed.
+
+## Coordinator's verdict, fourth pass (10:33 PT)
+**VERIFIED (hostile audit + blind reconstruction), with the fixes of `audit_hostile_D.md`, as an INCREMENTAL result:** explicit local rigidity near
+ellipses in C³ and C² with neighbourhoods ‖h_{AK} − 1‖_{C³} < 3.3·10⁻⁶(½ − D) and ‖h_{AK} − 1‖_{C²} < 1.37·10⁻³(½ − D)² for D ∈ (7/18, ½) (qualitatively
+known at each fixed D from ANRSY's C⁰ rigidity; new are the explicit sizes and their dependence on ½ − D); the exact chord identities; the C³ forms
+of (E3), (E4) with the sharp order λ; and the obstruction showing that a uniform C³ (or C²) result must use the equation at frequencies ≳ 1/λ.
+NEW AS FAR AS WE CAN TELL (incremental). Uniform C³ rigidity remains conditional on a tame cubic-remainder estimate. **N123 stays PARTIAL
+(stronger).** Not added to the paper in the time available (the final paper is version 3); recorded on the problem sheet.

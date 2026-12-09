@@ -1,0 +1,116 @@
+Interval certification for blind_reconstruction_D.md (mpmath.iv, 40 digits, outward rounding)
+====================================================================================================
+
+##### lambda_0 = 2/5 #####
+A. standing constants (recomputed; paper's Table values in brackets for lambda_0 = 2/5)
+  u0     in [0.404000, 0.404000]   [0.404]
+  Cp     in [0.414000, 0.414000]   [0.414]
+  Sm     in [0.910277, 0.910277]   [>=0.91027]
+  kS     in [0.454807, 0.454807]   [0.45481]
+  Rx     in [1.010050, 1.010050]   [<=1.01005]
+  Fm     in [0.980100, 0.980100]   [0.9801]
+  Fp     in [1.020150, 1.020150]   [<=1.02015]
+  Qm     in [0.904744, 0.904744]   [>=0.90474]
+  Qp     in [1.105227, 1.105227]   [<=1.10523]
+  xi0    in [1.339196, 1.339196]   [1.3392]
+  xi1    in [3.395341, 3.395341]   [3.3954]
+  CE2    in [1.266094, 1.266094]   [1.2662]
+  Cstar  in [0.606893, 0.606893]   [<=0.6069]
+  CS     in [7.827255, 7.827255]   [<=7.8273]
+  dmax   in [0.003247, 0.003247]   [0.0033]
+  kap3   in [4.022811, 4.022811]   [4.0229]
+B. new C^3 constants (R2)
+  |Z_thth| <= z3 a3 + z2 a2 + z1 a1 with z3 <= 1.246244, z2 <= 0.574703, z1 <= 0.047481
+  (E3'): ||lam^2 E''|| <= lam (c3 a3 + c2 a2 + c1 a1),  c3 <= 0.635647, c2 <= 0.566350, c1 <= 0.056680
+         C'_E3 = max c_j <= 0.635647
+  (E4'): osc(E - Psi2) <= lam (e3 a3 + e2 a2 + e1 a1 + e0 a0), e3 <= 0.130168, e2 <= 0.349898, e1 <= 0.976930, e0 <= 0.862919
+         p3 <= 1.501068, p2 <= 4.034937, p1 <= 9.764659, m_B <= 4.683687
+         C'_E4 = max e_j <= 0.976930
+  [OK]   C'_E3 < 1.635 (claimed constant of R2 for (E3))
+  [OK]   C'_E4 < 1.703 (claimed constant of R2 for (E4))
+C. expansion step at C^3 (Prop A'): d2 <= C'_A lam d3
+  A1  <= 5.88493
+  E1  <= 0.70174
+  A2  <= 4.13792
+  A3  <= 5.64614
+  A4  <= 9.23980
+  CA  <= 72.32226
+  Gamma_3 := c0'/C'_A >= 3.595020e-04  (c0' = 0.026)
+  [OK]   C'_A * 2.58e-4 < 0.026 (claimed normalised R3 constant)
+  [OK]   C'_A * 3.5e-4 < 0.026 (constant obtained here)
+  with the claimed C'_E3 = 1.635, C'_E4 = 1.703 instead: C'_A <= 100.7746; C'_A * 2.58e-4 <= 0.025999854
+  [OK]   claimed chain closes: C'_A(1.635, 1.703) * 2.58e-4 < 0.026
+
+##### lambda_0 = 1/2 #####
+A. standing constants (recomputed; paper's Table values in brackets for lambda_0 = 2/5)
+  u0     in [0.505000, 0.505000]   [0.404]
+  Cp     in [0.515000, 0.515000]   [0.414]
+  Sm     in [0.857190, 0.857190]   [>=0.91027]
+  kS     in [0.600800, 0.600800]   [0.45481]
+  Rx     in [1.010050, 1.010050]   [<=1.01005]
+  Fm     in [0.980100, 0.980100]   [0.9801]
+  Fp     in [1.020150, 1.020150]   [<=1.02015]
+  Qm     in [0.904744, 0.904744]   [>=0.90474]
+  Qp     in [1.105227, 1.105227]   [<=1.10523]
+  xi0    in [1.603737, 1.603737]   [1.3392]
+  xi1    in [5.045242, 5.045242]   [3.3954]
+  CE2    in [1.684339, 1.684339]   [1.2662]
+  Cstar  in [0.606893, 0.606893]   [<=0.6069]
+  CS     in [7.827255, 7.827255]   [<=7.8273]
+  dmax   in [0.006749, 0.006749]   [0.0033]
+  kap3   in [4.047608, 4.047608]   [4.0229]
+B. new C^3 constants (R2)
+  |Z_thth| <= z3 a3 + z2 a2 + z1 a1 with z3 <= 1.407298, z2 <= 0.859987, z1 <= 0.066652
+  (E3'): ||lam^2 E''|| <= lam (c3 a3 + c2 a2 + c1 a1),  c3 <= 0.717792, c2 <= 0.847629, c1 <= 0.074490
+         C'_E3 = max c_j <= 0.847629
+  (E4'): osc(E - Psi2) <= lam (e3 a3 + e2 a2 + e1 a1 + e0 a0), e3 <= 0.165535, e2 <= 0.587800, e1 <= 1.742210, e0 <= 1.671332
+         p3 <= 1.908911, p2 <= 6.778370, p1 <= 18.181842, m_B <= 6.262778
+         C'_E4 = max e_j <= 1.742210
+C. expansion step at C^3 (Prop A'): d2 <= C'_A lam d3
+  A1  <= 10.50491
+  E1  <= 0.94397
+  A2  <= 6.69482
+  A3  <= 9.71174
+  A4  <= 15.73622
+  CA  <= 123.17141
+  Gamma_3 := c0'/C'_A >= 1.764208e-04  (c0' = 0.02173)
+
+D. normalisation constants from (normconst) (eta * nondecreasing function of eta; nu = 3 eta)
+  M=2, eta<=1.7e-5 , best s on grid = 1.79: C_M <= 41.3826   (R4 claimed: eta < 1.37e-3/81)
+  M=2, eta<=1.9e-5 , best s on grid = 1.79: C_M <= 41.3835   (R4 here: eta < 1.5e-3/81)
+  M=3, eta<=4.0e-7 , best s on grid = 2.48: C_M <= 102.7716   (R3 claimed: eta < 3.3e-6/9)
+  M=3, eta<=6.0e-7 , best s on grid = 2.48: C_M <= 102.7719   (R3 here: eta < 5.3e-6/9)
+  M=2, eta<=0.01   , best s on grid = 1.73: C_M <= 46.4925   (eta = 0.01)
+  M=3, eta<=0.01   , best s on grid = 2.28: C_M <= 122.2377   (eta = 0.01)
+  M=4, eta<=0.01   , best s on grid = 2.64: C_M <= 357.5711   (eta = 0.01 (paper: C_4 <= 357.6))
+  check against the paper: M=4, eta=0.01, s=2.65: C_4 <= 357.5727 (paper: 357.5728)
+
+E. GL(2) forms (lambda_0 = 2/5; D in (7/18, 1/2) gives lam <= pi (R/r)^2 (1/2 - D) < 0.35)
+  [OK]   R4: eta < gamma_2/81 = 1.691e-05 <= 1.7e-5
+  R4 with gamma_2 = 1.37e-3: d2 <= C_2 eta < C_2 gamma_2 (1/2-D)^2 <= C_2 gamma_2 (4/pi^2)(R/r)^4 lam^2 = 0.023107 lam^2
+  [OK]   R4 with gamma_2 = 1.37e-3: C_2 gamma_2 (4/pi^2)(R/r)^4 < 0.026 = c0'
+  [OK]   R4: lam < pi (R/r)^2 / 9 = 0.35005 < 2/5
+  [OK]   R4: eta < gamma_2/81 = 1.852e-05 <= 1.9e-5
+  R4 with gamma_2 = 1.5e-3: d2 <= C_2 eta < C_2 gamma_2 (1/2-D)^2 <= C_2 gamma_2 (4/pi^2)(R/r)^4 lam^2 = 0.025317 lam^2
+  [OK]   R4 with gamma_2 = 1.5e-3: C_2 gamma_2 (4/pi^2)(R/r)^4 < 0.026 = c0'
+  [OK]   R4: lam < pi (R/r)^2 / 9 = 0.35017 < 2/5
+  [OK]   R3: eta < gamma_3/9 = 3.667e-07 <= 4.0e-7
+  R3 with gamma_3 = 3.3e-6: d3 <= C_3 eta < C_3 gamma_3 (1/2-D) <= C_3 gamma_3 (2/pi)(R/r)^2 lam = 2.159427e-04 lam
+  [OK]   R3 with gamma_3 = 3.3e-6: C_3 gamma_3 (2/pi)(R/r)^2 < Gamma_3 = 2.58e-4
+  [OK]   R3 normalised: Gamma_3 * C'_A = 0.018659 < 0.026
+  [OK]   R3: d3 <= Gamma_3 * 2/5 <= eta0 (so (SA) and d3 <= eta0 hold)
+  [OK]   R3: lam < pi (R/r)^2 / 9 = 0.34912 < 2/5
+  [OK]   R3: eta < gamma_3/9 = 5.889e-07 <= 6.0e-7
+  R3 with gamma_3 = 5.3e-6: d3 <= C_3 eta < C_3 gamma_3 (1/2-D) <= C_3 gamma_3 (2/pi)(R/r)^2 lam = 3.468466e-04 lam
+  [OK]   R3 with gamma_3 = 5.3e-6: C_3 gamma_3 (2/pi)(R/r)^2 < Gamma_3 = 3.5e-4
+  [OK]   R3 normalised: Gamma_3 * C'_A = 0.025313 < 0.026
+  [OK]   R3: d3 <= Gamma_3 * 2/5 <= eta0 (so (SA) and d3 <= eta0 hold)
+  [OK]   R3: lam < pi (R/r)^2 / 9 = 0.34915 < 2/5
+  how the claimed GL(2) constants arise: with C_2, C_3 evaluated at eta = 0.01 (valid, since C_M(eta) is nondecreasing)
+  [OK]   R4 claimed with C_2(0.01): C_2 gamma_2 (4/pi^2)(R/r)^4 = 0.025978 < 0.026
+  [OK]   R3 claimed with C_3(0.01): C_3 gamma_3 (2/pi)(R/r)^2 = 2.568527e-04 < 2.58e-4
+  largest admissible gamma_2 with C_2(0.01): 1.37115e-03; with C_2(1.9e-5): 1.54047e-03
+
+F. sharpness constants (R2), for every lam in (0, 2/5]
+  c_1 = 1/(2 * 3.6 * (1 + 1/8 + 1/64 + 1/512)) >= 0.12156
+  n_k >= 1.33318;  c_2 = 2 n_min / (5.6^3 (1 + 1/12 + 1/144 + 1/1728)) >= 0.01392

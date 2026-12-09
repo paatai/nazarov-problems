@@ -1176,6 +1176,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   osc(𝓔 − Ψ₂) ≤ 1.703λd₃; order λ sharp) ⟹ d₂ ≤ 100.75λd₃; C³ rigidity for ‖h_{AK} − 1‖_{C³} < 3.3·10⁻⁶(½ − D) and C² rigidity for
   ‖h_{AK} − 1‖_{C²} < 1.37·10⁻³(½ − D)², D ∈ (7/18, ½); obstruction symbol (uniform results need high frequencies); uniform C³ conditional on
   a tame cubic-remainder lemma (numerically ratio ≤ 0.213). Hostile D (bc-9320307b…) and blind D (bc-3cb65634…; R1–R4) launched.
+  Blind D (10:24 PT; level 1): R1–R4 proved with better constants (0.6357, 0.9770; γ₃ = 5.3·10⁻⁶; γ₂ = 1.5·10⁻³). Hostile D (10:32 PT): VALID WITH
+  FIXES, no fatal/serious; novelty: ANRSY gives C⁰ rigidity at fixed D, so new are the explicit (½−D)^k neighbourhoods, chord identities, sharp λ,
+  obstruction. **VERIFIED (incremental) → N123 PARTIAL (stronger)** (10:33 PT; AUDIT.md; problems.yaml, sheet item (10), NOTE). Paper v4 not
+  commissioned (incremental; time).
 - bergman-angular-mass (N062, Marshall–Smith angular mass without univalence): note-writer + constructor A (bc-86f8abba…): explicit range of
   openings via Huang's Ortel–Smith theorem and an explicit bound on C₀; counterexample search; special classes (real coefficients, k-valent).
   Constructor A done (09:15 PT; unaudited): direct linear-moment bound δ(ε) ≥ (1 − (2C₀₀−1)cos ε)/(2C₀₀(1−cos ε)) (no quasiconformal input);
