@@ -9,7 +9,7 @@
 
 ## Version 2 (correction)
 
-- **Version 2 (correction): awaiting confirmation by two paper auditors.**
+- **Version 2 (correction): FINAL** (2026-12-08 17:03 PT; both correction audits PASS with no fixes — `AUDIT_correction_1.md`, `AUDIT_correction_2.md`; `main.tex` md5 3adcb650ed788a190f6e259375d08c02, `main.pdf` md5 35860e046b54bec72d92c0c2ec8f5334, 9 pp., commit 2c47f48b; the statements that called the natural almost-periodicity question and the |E|^{c+ε} / sharp-order question open now cite the companion papers [AP] and [SLP]). (History: version 2 (correction) was awaiting confirmation by two paper auditors.)
 - The version-1 record above is unchanged. Version 1 (FINAL) is `main.tex` md5 9f389c49e9f1e7456866e81d88faeb97,
   `main.pdf` md5 e1d04a116ac4aa89b543f8a9be8e4362, 9 pp.
 - Reason, §4: version 1 called two versions of Nazarov's problem 3 open (abstract item (4), §4 "Scope and novelty"):

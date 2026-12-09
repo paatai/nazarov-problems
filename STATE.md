@@ -614,7 +614,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   and its output; main.tex unchanged), both proofs of R correct, 8 optional; revision 1 done (16:21 PT; md5 12a44649… / 7a1818b8…; 16 pp.); confirmation by
   auditor 1: PASS (16:27 PT), auditor 2: PASS (16:28 PT) → **paper FINAL** (16 pp.; 83 final papers); mini-observations version 2 (correction pointing to it;
   bc-6c763851…; done 16:47 PT, commit 2c47f48b, 9 pp., md5 3adcb650… / 35860e04…; §4 cites [AP], §2 cites [SLP]; one wording change in §2) — correction
-  audit 1: PASS (17:00 PT, no fixes); audit 2 (bc-b6d5bb25…) running; paper audit 1
+  audit 1: PASS (17:00 PT, no fixes); audit 2: PASS (17:03 PT, no fixes) → **mini-observations version 2 FINAL**; paper audit 1
   (16:04 PT): PASS WITH FIXES, 1 required
   (one sentence after Question 3 uses Theorem A(b), which gives only Bochner almost periodicity — replacement from the proof of A(a)); Theorem A proved in
   its full stated scope (H^∞, a.e. ζ, every z); mini-observations paper needs a correction after the paper is final));
