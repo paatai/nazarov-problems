@@ -1,6 +1,13 @@
 # Status — paper/barker-larman-planar
 
-**Status: awaiting two independent paper audits.**
+**Status: revision 1 — awaiting confirmation by both paper auditors.**
+
+- Paper audits of revision 0: `AUDIT_paper_1.md` (md5 55e5b90d0737c389a370dbeed9cf5777) and `AUDIT_paper_2.md`
+  (md5 50cd69a84c3721c98454598911d3e5ab), both PASS WITH FIXES. Revision 1 applies all six required fixes (audit 1:
+  Fix 1 and Fix 2; audit 2: H1–H4) and the cheap optional corrections and clarifications of both audits.
+  `REVISIONS.md` lists every change with its audit item, line and exact old and new text, the two deviations from the
+  auditors' texts and the suggestions not adopted, each with a reason. No theorem statement changed, and `code/` is
+  unchanged.
 
 - Target: barker-larman-planar (P137-Q5; problem N116).
   - Source: M. A. Alfonseca, F. Nazarov, D. Ryabogin and V. Yaskin, *Analysis and geometry near the unit ball: proofs,
@@ -16,25 +23,29 @@
     solution exists near them") and in §8, item 1. L*₁ and L*₂ are stated as open problems (§7).
 
 ## Paper
-- `main.tex` / `main.pdf`, **revision 0**, **14 pp.**, titled "The planar Barker–Larman problem: rigidity near odd discs
+- `main.tex` / `main.pdf`, **revision 1**, **14 pp.**, titled "The planar Barker–Larman problem: rigidity near odd discs
   and rigorous near-counterexamples" (short title "The planar Barker–Larman problem").
-  - `main.tex` md5 **223c85047ad12b5d3bc52fdf6c812cda**, `main.pdf` md5 **f9ac0ddbc2a026a9514dbe8662a3fda4** (480234 bytes).
+  - `main.tex` md5 **cdf6d9ce3069251b363ef6e4fdf99d07**, `main.pdf` md5 **805227a83ba791cc14f51b66c2f0260e** (481903 bytes).
+  - Revision 0 (commit 85bca35a): `main.tex` md5 223c85047ad12b5d3bc52fdf6c812cda, `main.pdf` md5
+    f9ac0ddbc2a026a9514dbe8662a3fda4 (480234 bytes, 14 pp.).
   - amsart; `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, with no affiliation, address or e-mail. Checked with
     pdfinfo: Author "Curated by Paata Ivanisvili", Title the paper title, Creator and Producer empty
     (`\hypersetup{…, pdfcreator={}, pdfproducer={}}` and `\pdfsuppressptexinfo=-1`). hyperref with `hidelinks` and
     `hypertexnames=false`.
-  - Built in /tmp with four pdflatex passes (`timeout 600 nice -n 10`, each exit status 0). The final log has no warnings,
-    no undefined references or citations and no over- or underfull boxes. Only `main.pdf` was copied back; no auxiliary
-    file is in the repository. A second four-pass build in another /tmp directory gives a PDF identical to `main.pdf`
-    after masking /CreationDate, /ModDate and /ID.
+  - Revision 1 was built in /tmp with four pdflatex passes (`timeout 900 nice -n 10`, each exit status 0; revision 0 was
+    built the same way under `timeout 600`). The final log has no warnings, no undefined references or citations and no
+    over- or underfull boxes. Only `main.pdf` was copied back; no auxiliary file is in the repository. A second four-pass
+    build in another /tmp directory gives a PDF identical to `main.pdf` after masking /CreationDate, /ModDate and /ID.
   - The only mention of software agents is the required acknowledgment line, in the required wording, as an unnumbered
     "Acknowledgment" just before the bibliography. The open-source numerical software named is Arb/FLINT
-    (python-flint), mpmath, NumPy and Python. A search of `main.tex`, the PDF text, `code/` and this file for company, lab
-    and product names and for e-mail addresses finds nothing else. The processor model is not recorded (it contains a
-    company name); `code/README.md` says "x86-64".
+    (python-flint), mpmath, NumPy and Python. A search of `main.tex`, the PDF text, `code/`, `REVISIONS.md` and this file
+    for company, lab and product names and for e-mail addresses finds nothing else. The processor model is not recorded
+    (it contains a company name); `code/README.md` says "x86-64".
   - Numbering: Theorems A–D and Corollary E are lettered (§1.4). Everything else is numbered by section with one shared
     counter; the two problems of §7 are labelled L*₁ and L*₂; the open problems of §8 are an enumerated list (1)–(6).
-    Statements and remarks checked by the adversarial audit only carry the mark (†) (macro `\auditonly`).
+    Statements and remarks checked by the adversarial audit only carry the mark (†) (macro `\auditonly`). Since revision 1
+    the paragraph after Proposition 7.1 carries it too; §1.5 says that this paragraph was checked only in the final
+    audits of the paper.
   - Structure:
     - §1 (pp. 1–4): §1.1 the question (verbatim quotation; openness quoted from [FRSY26, §1] and [HR26, §1]); §1.2 previous
       results; §1.3 notation (tangent lines, r_K, r̃_K, ℓ_K, Poncelet map σ_K, rotation number normalization); §1.4 main
@@ -45,21 +56,26 @@
     - §3 (pp. 5–6): Lemma 3.1 (sign lemma), Lemma 3.2 (Z ≅ ∂K₁ ∩ ∂K₂), proof of Theorem A in four steps (alternation,
       equal rotation numbers, return of the lenses by area preservation, parity and component count).
     - §4 (p. 6): proof of Theorem B; Remark 4.1 (discs with even denominators nearby).
-    - §5 (pp. 6–7): proofs of Theorem C(i)–(iii).
-    - §6 (pp. 7–11): §6.1 ansatz (Lemma 6.1; the numerical search is not part of the proof); §6.2 Lemmas 6.2 (convexity
+    - §5 (p. 7): proofs of Theorem C(i)–(iii).
+    - §6 (pp. 8–11): §6.1 ansatz (Lemma 6.1; the numerical search is not part of the proof); §6.2 Lemmas 6.2 (convexity
       from ρ² + 2ρ'² − ρρ'' > 0), 6.3 (chord endpoints in polar coordinates), 6.4 (interval Newton), 6.5 (holomorphic
       continuation of ℓ_K on a strip), 6.6 (trigonometric interpolation, factor 2 + H_N plus aliasing tail); §6.3 the
       certificate, Steps 1–7, Tables 2–3 (error budgets), Remark 6.7; §6.4 the independent certificate for δ = 0.08;
       §6.5 reproduction (command line, versions, run times); §6.6 proof of Corollary E; Remark 6.8 (†, compactness).
-    - §7 (pp. 11–13): F(K) = ℓ_K − ℓ_K(· + π/2); Proposition 7.1 (†) and the consequence for Newton–Kantorovich schemes;
-      Remark 7.2 (†, fixed-space schemes); Remark 7.3 (†, desingularized form, formal solutions, (H_lin)); Problems L*₁
-      and L*₂ (open) with the discussion after each; Remark 7.4 (numerical evidence, not used).
-    - §8 (pp. 13–14): open problems (1)–(6); acknowledgment; references (15 items).
+    - §7 (pp. 12–14): F(K) = ℓ_K − ℓ_K(· + π/2); Proposition 7.1 (†) and the consequence for Newton–Kantorovich schemes
+      (†); Remark 7.2 (†, fixed-space schemes); Remark 7.3 (†, desingularized form, formal solutions, (H_lin)); Problems
+      L*₁ and L*₂ (open) with the discussion after each; Remark 7.4 (numerical evidence, not used).
+    - §8 (p. 14): open problems (1)–(6); acknowledgment; references (15 items).
+    - Page ranges are those of revision 1 (revision 0: §5 pp. 6–7, §6 pp. 7–11, §7 pp. 11–13, §8 pp. 13–14).
   - Bibliography: every DOI (9) was resolved through the doi.org handle API on 2026-12-09 (all found; a made-up DOI returns
     404 as a control). The three arXiv entries (2610.10229, 2609.10257, 2605.00299) were checked against their abstract
     pages (titles and authors). [FRSY26, Theorem 6.2] (a = min of the two radial functions; accumulation point in
     (−a, a)) and the abstract of [Had26] were re-read for the §1.2 bullets. Software entries: [Joh17] (Arb), [FLINT]
     (version 3.6.0, python-flint 0.9.0), [mpm23] (mpmath 1.3.0).
+  - Revision 1: the statements attributed to [BL01] in §1.2 and §1.5 were checked against a full-text extraction of
+    [BL01] (no page breaks; kept outside the repository). §1.2 now cites its Theorem 1 (disc case), Theorem 3 and
+    Lemmas 1–2 (one touching point; N(K)) and Theorems 2, 4 and 5 (variants) by number, as audit 2 (S1) proposed; the
+    zbMATH review, [HR26] and [FRSY26] are kept as "see also".
 
 ## Results and their verification
 Constructor files: `constructor_A.md` (md5 36d60ad3911f1fd401ecaacb9572b392), `constructor_A_phase2.md` (md5
@@ -71,7 +87,7 @@ Constructor files: `constructor_A.md` (md5 36d60ad3911f1fd401ecaacb9572b392), `c
 | paper | content | constructor | adversarial audit | second pass | novelty (as recorded) |
 |---|---|---|---|---|---|
 | Lemma 2.2 | chart, Poncelet map, BL chord map | A §2 Prop 1 | hostile §2.1 VALID (F1) | used in blind §0 | known in substance; (e) is BL's |
-| Thm A(a)–(b) | equal rotation numbers p/N, N even ≥ 4, sign alternation | A §4 Prop 2 | hostile §2.3 VALID (F4) | blind §2 (H2), §3 (H3) VALID | parity = BL Lemma 2 (Rogers' area argument); reproves and slightly extends it |
+| Thm A(a)–(b) | equal rotation numbers p/N, N even ≥ 4, sign alternation | A §4 Prop 2 | hostile §2.3 VALID (F4) | blind §2 (H2), §3 (H3) VALID | rationality, equal denominators and parity = BL Lemma 2 (Rogers' area argument); reproves and slightly extends it |
 | Thm A(c), last sentence | ≥ N components; ≤ 3 components ⇒ K₁ = K₂ | A §4 Thm C(d) | hostile §2.4 VALID | blind §3 Thm 3.3 VALID | known in substance |
 | Thm B(a) | rot within η/π of β/π | A §4 Thm C(a) | hostile §2.4 VALID | blind §3 Thm 3.4 (in proof) | elementary |
 | Thm B(b) | ≥ π/(qη) components near odd discs | A §4 Thm C(b) | hostile §2.4 VALID | blind §3 Thm 3.4 VALID | new as far as we can tell |
@@ -91,9 +107,10 @@ Constructor files: `constructor_A.md` (md5 36d60ad3911f1fd401ecaacb9572b392), `c
 | §8 item (5) | (K, −K) near (2/√3)B, defects ≤ 7·10⁻¹⁵ | — | hostile §3.4 (own candidates, 40 digits) | — | numerical only |
 
 Not from the source files: the paragraph after Proposition 7.1 (no injective A with ‖I − A·DF(K)‖ < 1 at an exact
-solution; elementary), the least-squares coefficient slopes in Remark 7.4 (−0.48 at δ = 0.2, −0.35 at δ = 0.35, fitted
-over 128 ≤ k ≤ 256 from `code/data/`), and the written proofs of Lemmas 6.2–6.6 (new write-ups of the steps the phase-2
-audit checked in §2–§3 of `audit_hostile_phase2.md`).
+solution; elementary; found correct by both paper audits and marked (†) since revision 1), the least-squares
+coefficient slopes in Remark 7.4 (−0.48 at δ = 0.2, −0.35 at δ = 0.35, fitted over 128 ≤ k ≤ 256 from `code/data/`),
+and the written proofs of Lemmas 6.2–6.6 (new write-ups of the steps the phase-2 audit checked in §2–§3 of
+`audit_hostile_phase2.md`).
 
 ## Fixes applied
 - Phase 1 (`audit_hostile.md` §5.2): F1 "regular C^k curve" (Lemma 2.2(d)); F2 unique ergodicity and the structure of
@@ -112,8 +129,10 @@ audit checked in §2–§3 of `audit_hostile_phase2.md`).
   after Problem L*₁. (H_lin) is reported as "consistent with … up to 1280 target modes", with the decreasing minima at
   δ = 0.2 and δ = 0.02.
 - §3 (§6): Remark 7.2 is restricted to the fixed-space scheme with a Lipschitz bound on DF; it requires A injective with
-  ‖I − A·DF(K̄)‖ < 1; analytic spaces are treated separately; the heuristic tail claim is omitted; schemes that bound
-  sup‖I − A·DF‖ directly, the G-form and a posteriori Nash–Moser are said not to be excluded.
+  ‖I − A·DF(K̄)‖ < 1; analytic spaces are treated separately; the heuristic tail claim is omitted. Since revision 1
+  (paper audit 1, Fix 1) its last sentence says that schemes for F that bound sup‖I − A·DF‖ directly, with A
+  injective, on a ball containing the solution are excluded by the paragraph after Proposition 7.1, and that the G-form
+  and a posteriori Nash–Moser arguments are excluded by neither argument.
 - L-a "Alternatively" (after Problem L*₂); L-b Hamilton's theorem is qualitative and needs a smooth tame family of right
   inverses (after Problem L*₁); L-c the base point needs the O(ε) projection of v̄ and the passage to tangent-length
   coordinates (statement of L*₁); L-d the certified defects for M = 32, …, 256 at δ = 0.2 "fit Cq^M with q ≈ e^−0.6" and
@@ -122,8 +141,13 @@ audit checked in §2–§3 of `audit_hostile_phase2.md`).
 - Reporting: the evidence is called "substantial, but not conclusive"; the δ = 0.08 body is called the least informative
   (heuristic scale ≈ 10⁻¹⁶⁰); the abstract quotes the δ = 0.35 body (gap 0.688, ε ≤ 9.79·10⁻⁴⁸) and the stability
   consequence besides 2.44·10⁻⁹⁰.
-- Attribution: the chord map, its area preservation and the parity are credited to Barker and Larman, who credit the area
-  argument to C. A. Rogers (§1.5, Lemma 2.2(e)).
+- Attribution: the chord map and its area preservation are credited to Barker and Larman, who credit the area argument to
+  C. A. Rogers (§1.5, Lemma 2.2(e)). Since revision 1 (paper audit 2, H1; paper audit 1, Fix 2) §1.5 also says that
+  their Lemma 2 states N(K₁) = N(K₂) and that this number is even (rationality of the rotation numbers, equal
+  denominators, parity of N), and that the statements attributed to [BL01] were checked against its full text. The
+  Rogers credit appears only in §1.5, and the abstract credits Barker and Larman with "that the rotation numbers are
+  rational with a common even denominator".
+- Revision 1 (paper audits): see `REVISIONS.md`.
 
 ## Certification rerun (`code/`)
 - `code/` (576 KB in total, every file < 1 MB) contains the twelve coefficient files (byte-identical to
@@ -131,7 +155,8 @@ audit checked in §2–§3 of `audit_hostile_phase2.md`).
   md5 a5a705eb8827cdcd548ef5d7d066f0c6: same computations; `raise` instead of `assert`; exact Σ|c_k|; version line; log path
   as argument; comments refer to the paper's numbering), `run_certificates.sh`, the logs, `independent/` (five scripts
   byte-identical to `code_blind_phase2/`; `blcert.py` differs only in its loader, which also reads the plain data files),
-  `README.md` and `MD5SUMS` (49 entries; `md5sum -c MD5SUMS` passes).
+  `README.md` and `MD5SUMS` (49 entries; `md5sum -c MD5SUMS` passes, rechecked for revision 1, which did not touch
+  `code/`).
 - Versions: Python 3.12.3, python-flint 0.9.0 (FLINT 3.6.0), NumPy 2.5.5; mpmath 1.3.0 (gmpy backend) for the independent
   check. Linux, x86-64, two cores at `nice -n 10`, every run under `timeout 900`, single-threaded BLAS.
 - Final rerun of the twelve certificates with the final script: 2026-12-09 00:40:18–00:43:18 UTC (3 min; per run 6.6 s
@@ -156,7 +181,8 @@ audit checked in §2–§3 of `audit_hostile_phase2.md`).
 ## Items flagged for the paper auditors
 1. Everything marked (†) (Remark 6.8, Proposition 7.1, Remarks 7.2 and 7.3) was checked by the adversarial audit only.
    The paragraph after Proposition 7.1 (no injective A with ‖I − A·DF(K)‖ < 1 at an exact solution) is a new, elementary
-   deduction of this write-up and was not audited.
+   deduction of this write-up and was not audited upstream. Both paper audits found it correct; since revision 1 it is
+   marked (†), and §1.5 says that it was checked only in the final audits of the paper.
 2. Lemma 6.2: the proof by support half-planes (w = 1/ρ, w + w'' = κ̃/ρ³ > 0, variation of constants) is a new write-up;
    the phase-2 audit accepted the conclusion by a turning-number argument (`audit_hostile_phase2.md` §3.3, item 3).
    Lemmas 6.3–6.6 are written out here for the first time in this form.
@@ -167,17 +193,23 @@ audit checked in §2–§3 of `audit_hostile_phase2.md`).
    the adversarial audit (six M = 256 runs reproduced; six M = 128 logs read) plus the reruns for this paper.
 5. The phase-2 reconstruction report records that its brief named the M = 128 file by mistake; it certified both bodies. The
    paper attributes each bound to its body (§6.4), and the log comparison above confirms the labels.
-6. The full text of [BL01] was not consulted. The statements attributed to it in §1.2 and §1.5 follow the zbMATH review
-   Zbl 0999.52002 and the summaries in [YZ17, §1], [HR26, §1] and [FRSY26, §§1, 6]; the Santaló attribution follows [HR26].
-   The variant results of [BL01] are stated "as summarized" there.
+6. Revision 0 did not consult the full text of [BL01]; its statements followed the zbMATH review Zbl 0999.52002 and the
+   summaries in [YZ17, §1], [HR26, §1] and [FRSY26, §§1, 6]. For revision 1 a full-text extraction of [BL01] was read
+   (no page breaks; kept outside the repository). It confirms Lemma 2 ("N(K) and N(M) are equal and even"), the Rogers
+   credit in its proof ("The method used was proposed by C.A. Rogers") and the theorem numbers now cited in §1.2. No
+   page numbers are cited, which deviates from paper audit 1's alternative to Fix 2 (`REVISIONS.md`, deviation 1). The
+   Santaló attribution still follows [HR26].
 7. Remark 7.4 quotes a heuristic splitting scale e^{−3π/(4δ²)} and the 38–46 orders from `constructor_A_phase2.md` §4b
    (arithmetic checked in `audit_hostile_phase2.md` §3.4); the derivation itself is heuristic and is not reproduced.
+   Since revision 1 the remark says that the 38–46 orders refer to M = 256 (paper audit 1, suggestion 10).
 8. Remark 7.3 and Problem L*₂ quote results not in `code/`: the formal solution to all orders (`constructor_A.md` §6,
    Prop 5(c), with exact computer-algebra checks through δ¹¹ there), the singular values behind (H_lin), and the thirteen
    δ = 0.2 truncation levels. All are labelled as audit-only or numerical.
 
 ## Checksums
-- `main.tex` md5 223c85047ad12b5d3bc52fdf6c812cda; `main.pdf` md5 f9ac0ddbc2a026a9514dbe8662a3fda4 (14 pp.).
+- Revision 1: `main.tex` md5 cdf6d9ce3069251b363ef6e4fdf99d07; `main.pdf` md5 805227a83ba791cc14f51b66c2f0260e (14 pp.);
+  `REVISIONS.md` md5 ed29778819d720e5d1c264a19be5ceb0.
+- Revision 0: `main.tex` md5 223c85047ad12b5d3bc52fdf6c812cda; `main.pdf` md5 f9ac0ddbc2a026a9514dbe8662a3fda4 (14 pp.).
 - `code/`: see `code/MD5SUMS`. Data files: d0.08 M128 c8e21c6d802da23b07797189da19b3b9, d0.08 M256
   37924377e92cb668d7b0982f75c00ed5, d0.12 M128 169260587d18842ca857638fc195db81, d0.12 M256 54c579f93f86d78453cd28a47cead617,
   d0.2 M128 b18e7b079b6317375963feaeef9640cf, d0.2 M256 ae03be8320299a5bc59b401a41113d0c, d0.25 M128
@@ -187,4 +219,6 @@ audit checked in §2–§3 of `audit_hostile_phase2.md`).
   33658f933f7221b692d4cf61880abbe7, `README.md` 68daa58d421c50db392ec8e16f34972b.
 - Sources read: `AUDIT.md`, `NOTE.md` (4512649cd72614809276d7f79b95fb6e), the six reports above,
   `problems/N116-the-planar-barker-larman-problem/problem.tex` (96cc703204e490e726e65a52767034d1), `data/pdf/P137.txt`,
-  `targets/ROLES.md` (29591905c29f7e8ce274ec770f358e29).
+  `targets/ROLES.md` (29591905c29f7e8ce274ec770f358e29). For revision 1: `AUDIT_paper_1.md`
+  (55e5b90d0737c389a370dbeed9cf5777), `AUDIT_paper_2.md` (50cd69a84c3721c98454598911d3e5ab) and the full text of [BL01]
+  (outside the repository).

@@ -752,3 +752,4 @@
 - 2026-12-08 17:33 PT — rademacher-exponent (N080): both confirmations of version 2, revision 1 PASS → paper version 2 FINAL (25 pp.; κ* ≤ 3).
 - 2026-12-08 17:46 PT — boundary-doubling-cones (N099): both confirmations of version 2, revision 1 PASS → paper version 2 FINAL (22 pp.; conical almost monotonicity, stratified Dini-conical domains).
 - 2026-12-08 17:47 PT — new first pass launched on N053 (AD-regular purely unrectifiable measure with bounded z̄/z² singular integral; STILL OPEN).
+- 2026-12-08 17:50 PT — barker-larman-planar (N116): paper revision 1 done (14 pp.); confirmations by both paper auditors launched.
