@@ -256,3 +256,40 @@ One relevant reference is missing; it is optional (S1).
 - `indep_U.py` → `indep_U.txt`: independent recomputation of the U(p) column of Table 2.
 - `stopped_walk_ties.py` → `stopped_walk_ties.txt`: every stopping rule with R_p = 1.
 - `r5_cube_rerun.txt`: R values from rerunning `r5_cube.py`.
+
+## Confirmation round (revision 1)
+
+Audited: source commit e90500ca, `main.tex` md5 `9495575877e7d4d8e362222d6af3d6a2` (identical to the working tree),
+`main.pdf` md5 `6fc59e6db4461511a7554f354b3eb377` (working tree, 14 pp.). Reference: `REVISIONS.md`,
+"Version 1, revision 1".
+
+### Verdict: PASS
+
+**1. My fixes are resolved.** Both are applied verbatim.
+- R1: Table 2, row p = 1 now reads `-- & $0.31830$ & $0.63661$`.
+- R2: the §5.3 sentence on `r5_cube.py` now has exactly the text I proposed. It renders correctly on p. 9; the next
+  line is set slightly loose, but TeX gives no box warning.
+
+**2. The other auditor's changes introduce no error.**
+- **§1.2, ", for stopping times with ‖τ^{1/2}‖_q < ∞".** This is the hypothesis of INV18 (4) verbatim
+  ("s_q‖T^{1/2}‖_q ≤ ‖B_T‖_q, q ≥ 2, ‖T^{1/2}‖_q < ∞"). It is also necessary: for the hitting time of 1, B_τ = 1 but
+  Eτ^{q/2} = ∞.
+- **§7.1, "0.11877…".** I recomputed the limit at 120 digits (`code_audit1/confirm_r1.py`, output `confirm_r1.txt`).
+  From the expansion, 1/s_p − s_{p'} = (σ² + σ − 2s₂)δ² + O(δ³) with s₂ = s''(2)/2 = 0.0643649587…, so the limit is
+  **0.1187789252148…**. Richardson extrapolation from δ = 10⁻⁵ and 10⁻⁶ gives the same value to 12 digits, and the
+  stored `check_A1.txt` gives 0.11878836 at δ = 10⁻⁴. So "0.11877…" is correct. The old "0.1188…" overstated the limit,
+  and my original audit (§1, row s_p s_{p'}) was wrong to call it matching.
+- **After Theorem B, "so the infimum of the admissible p_n depends on n".** This is correct. For n = 1 every
+  p₁ ∈ (1,2) is admissible (Lemma 2.4), so the infimum is 1. For n ≥ 4000 every admissible p_n exceeds 1.1122. Unlike
+  the old wording, it does not prejudge Problem 1.9, and it is consistent with Remark 4.2.
+
+**3. Nothing else changed.**
+- `git diff e100fb9b e90500ca -- paper/poincare-cube-lp/main.tex` has 5 changed lines (numstat 5/5).
+- The word-level diff consists of exactly the five changes above.
+- `code/` is unchanged between the two commits.
+
+**4. Clean rebuild** from `git show e90500ca:…/main.tex` in `/tmp/audit1_build_r1`, 3× pdflatex:
+- exit 0 on every pass; 0 errors; no undefined or multiply defined references;
+- 14 pages; Author "Curated by Paata Ivanisvili", Creator and Producer empty; acknowledgment unchanged;
+- the only box warnings are the unchanged 3.27 pt overfull vbox on p. 1 and the underfull hboxes in the §9 file list;
+- the `pdftotext` text of the rebuild is identical to that of the working-tree `main.pdf`.

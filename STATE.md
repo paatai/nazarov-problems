@@ -27,7 +27,7 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces). Sheets of N055, N060, N123, N186, N210 synced at 10:22 PT (Dec 8); N060, N186, N210 marked paper final at 10:26 PT.
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 87
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 88
 abn-constant (7), ad-regular-zbar-kernel (18), almost-periodic-centre (16), backward-uniqueness (21, version 2), barker-larman-planar (14),
 basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), bilipschitz-factorization (14), bonnesen-sections (16),
 boundary-doubling-cones (22, version 2), bounded-onb-exponentials (18, version 2), burgers-continuity (14), centers-mean-width (18),
@@ -38,7 +38,7 @@ gef-normality (18), gradient-curve-tail (23, version 2), green-potential (27, ve
 intersection-twisted (17), jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), leja-complex (15), lp-boundary (21),
 lp-consensus (14), lpp-weights (29, version 2), maximal-lower-bound (12), mini-observations (9, version 2), mps-inequality (10), nazarov-q11 (14),
 nazarov-q9 (19), nodal-concentration (19), nodal-concentration-bf (15), nodal-variance (12), nonsmooth-decay (19), nry-constant (14),
-packing-cantor-sums (15), phi-symmetric-measures (19), polygon-lebesgue (20), polymer-tails (16), quasisymmetry-scale (28, version 2),
+packing-cantor-sums (15), phi-symmetric-measures (19), poincare-cube-lp (14), polygon-lebesgue (20), polymer-tails (16), quasisymmetry-scale (28, version 2),
 rademacher-exponent (33, version 3), random-sparse-zygmund (18), reflectionless-growth (25, version 2), reflectionless-products (30, version 2),
 respectable-interior (16), riesz-max-principle (16), rough-burgers (18), sat-composition (13), saw-maximal-paths (19), schwartz-interpolation (20),
 semi-one-sided (21, version 2), skeleton-topology (33, version 2), small-order-argument (13), smooth-backward-uniqueness (26, version 2),
@@ -1042,7 +1042,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Theorem A, s_p·s_{p'} ≤ 1, U(1.1122) = 0.99981, κ_p ≤ 0.99764 on [1.11, 1.112]; p = 1 bound 0.63661 (2/π rounded down); Theorem B Case 1b with
   radius 1/3; Appendix A step (c); two script paths changed); source, STATUS, code committed, main.pdf held back; paper audits launched.
   Paper audits: 1 PASS WITH FIXES (2: Table 2 p = 1 cell; §5.3 free levels); 2 PASS WITH FIXES (4: Table 2 cell; Davis hypothesis ‖τ^{1/2}‖_q < ∞;
-  0.11877…; 'infimum of admissible p_n'). Revision 1 merged (07:31 PT; md5 94955758… / 6fc59e6d…; 14 pp.); confirmations launched.
+  0.11877…; 'infimum of admissible p_n'). Revision 1 merged (07:31 PT; md5 94955758… / 6fc59e6d…; 14 pp.); both confirmations PASS → **PAPER FINAL** (Paper 88; 07:35 PT; 14 pp.).
 - bonnesen-constant-sections (N110, constant maximal sections + constant projections in ℝ³): note-writer + constructor A (bc-4d15d9bf…).
   Mechanisms: bodies of revolution; exact second-order perturbation near the ball (the odd part is invisible to first order).
   Constructor A done (04:45 PT; unaudited): open; Theorem 1 (M_K ≡ P_K pointwise ⟹ ball, d ≥ 3, no regularity); Theorem 2 (a mirror

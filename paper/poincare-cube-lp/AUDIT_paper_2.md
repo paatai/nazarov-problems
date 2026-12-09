@@ -295,3 +295,51 @@ All are scripts or text outputs, run with `python3 -B`:
 | `a2_propD_E.py` / `.txt` | $\sigma$, $M(1)$, $s'(2)$; $s_ps_{p'}\le1$ on a grid; first-order checks |
 | `a2_second_order.py` / `.txt` | the second-order limit $0.1187789252\ldots$ (R3) |
 | `a2_bib_crossref.py` / `.txt` | bibliographic metadata from Crossref and arXiv |
+
+## Confirmation round (revision 1)
+
+**What was audited:**
+- source commit `e90500ca`;
+- `main.tex`, md5 `9495575877e7d4d8e362222d6af3d6a2`, identical to the committed file;
+- `main.pdf`, md5 `6fc59e6db4461511a7554f354b3eb377`.
+
+Both checksums were confirmed.
+
+### Verdict: PASS
+
+**1. My required fixes are resolved.** R1–R4 are applied verbatim, with exactly the new texts above:
+- R1: Table 2, row $p=1$, now shows $0.31830$ in the $2^{-1/p}\frac2\pi$ column and $0.63661$ in the lower-bound column.
+- R2: §1.2 now reads "with $q=p'\ge2$, for stopping times with $\|\tau^{1/2}\|_q<\infty$ \cite[(4) and \S2]{INV18}".
+- R3: §7.1 now reads "$\to0.11877\ldots$".
+- R4: after Theorem B, the text now reads "so the infimum of the admissible $p_n$ depends on $n$."
+
+**2. The other change (§5.3, free levels of $f_*$) is correct.** In `code/r5_cube.py`:
+- $m=(n-1)/2$;
+- the free values $h_1,\dots,h_K$ sit on the levels $m+1,\dots,m+K$, with $F(k)=1$ for $k>m+K$;
+- $K=\lceil T\sqrt n/2\rceil$, and $T=1.6$ in the logged runs (`r5_exploration_output.txt`, line 13).
+
+So there are $K=\lceil0.8\sqrt n\rceil$ free levels, $\frac{n+1}2\le k\le\frac{n-1}2+\lceil0.8\sqrt n\rceil$, with $F=1$ above them, as
+the new text says. The logged values of $K$ are 26, 51, 114 and 161 for $n=1001$, 4001, 20001 and 40001; all equal
+$\lceil0.8\sqrt n\rceil$.
+
+For $n=20001$:
+- `r5_F_n20001.txt` has exactly $114$ entries; the last is $0.999986\ne1$, at level $10114$;
+- $F=1$ from level $10115$ on, matching my earlier finding (`a2_certC_a_iv.txt`) that $|F|\ne1$ exactly on levels 9887..10114.
+
+At the first saturated level, $(2k-n)/\sqrt n=(2K+1)/\sqrt n$, which equals $1.675$, $1.628$, $1.619$ and $1.615$ for the four $n$.
+So "saturates at $(2k-n)/\sqrt n\approx1.6$" is accurate. The old text was indeed false: at $n=20001$, level $10114$ has
+$(2k-n)/\sqrt n=1.6051\ge1.6$ but $F\ne1$.
+
+The sentence's other numbers match the log: $1.0063$, $0.99975$, $0.99735$, $0.99700$.
+
+**3. Nothing else changed.** `git diff e100fb9b e90500ca -- paper/poincare-cube-lp/main.tex` has exactly five hunks: R1–R4 and
+the §5.3 sentence. `code/` is unchanged, and `REVISIONS.md` lists exactly these five edits.
+
+**4. Clean rebuild** in `/tmp/audit2_build_r1/` (copy of `main.tex`, three passes of `pdflatex`):
+- exit code 0 on every pass;
+- no warnings, no undefined references or citations;
+- the same cosmetic overfull `\vbox` of 3.27pt and eight underfull hboxes as before;
+- 14 pages;
+- `pdfinfo` shows Author "Curated by Paata Ivanisvili" with empty Creator and Producer;
+- the acknowledgment is exact;
+- the text extracted with `pdftotext` is identical to that of the supplied `main.pdf`.

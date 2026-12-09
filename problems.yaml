@@ -4549,7 +4549,7 @@ problems:
   year: 2017
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): in every fixed dimension the sharp constant equals 1 for p near 2, so it is not the Ivanisvili–Nazarov–Volberg constant s_p'' there; the coordinate function x_1 is a strict local minimizer of the Poincaré ratio uniformly in the dimension; and the sharp constant is below 1 for every p in [1, 1.1122] (certified computation); the ceiling of the two-point method (implicit in the companion paper) is first-order equal to s_p'' (new as far as we can tell, except the ceiling); open: whether the constant is 1 near p = 2 uniformly in the dimension (numerics: on [1.116, 2)), which would show s_p'' is not sharp near 2'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): in every fixed dimension the sharp constant equals 1 for p near 2, so it is not the Ivanisvili–Nazarov–Volberg constant s_p'' there; the coordinate function x_1 is a strict local minimizer of the Poincaré ratio uniformly in the dimension; and the sharp constant is below 1 for every p in [1, 1.1122] (certified computation); the ceiling of the two-point method (implicit in the companion paper) is first-order equal to s_p'' (new as far as we can tell, except the ceiling); open: whether the constant is 1 near p = 2 uniformly in the dimension (numerics: on [1.116, 2)), which would show s_p'' is not sharp near 2; paper final'
   openness_file: catalog/openness/G_prob_comb.md
   target: poincare-cube-lp
   progress: partial
