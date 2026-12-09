@@ -46,3 +46,31 @@ compression; extremal sets for Λ ⊂ [a, a+N] are unions of ≤ N arcs, so (S) 
   (the blind reconstruction gives [μ − s, min(1, μ + s)]) (A5 / B5); (6) (S) ⇔ Lemma K ⇔ Lemma X ⇔ Lemma S (a uniform count of large singular
   values of the cross compression), and (S) ⇔ sup_k 𝒞_k(m) < ∞ for every m, since extremal sets for Λ ⊂ [a, a+N] are unions of ≤ N arcs
   (Corollary A2, A7.1 / B6). Fixes F1–F6 to be applied in the paper; attribution as in the novelty bullet.
+
+## Second pass (constructor B, finished 2026-12-09 02:24 PT; `constructor_B.md` v3, md5 5d695f783bac9dbbf7bd5c1b93813338, commit 351b2c48)
+Target: Question 9.1 of the final paper (the test case: A Sidon, B = {a + i(a)} with R(B) ≤ 2) and Lemma S; Question 9.1 NOT decided. Claims:
+**Lemma D** (Question 9.1 ⇔ the uniform inequality for one Sidon set plus one set with R ≤ 2, c_{9.1}(m) = 1/Φ_{1,2}(m); the R(B) ≤ 1 variant ⇔
+two Sidon sets); Lemma T (transference); Lemma B, Corollary B (uniform counts on bounded-rank Bohr sets); block structure; "Missing Lemma A ⇔
+Question 9.1"; **Proposition F** (uniform constants C(E, Λ) ≤ Φ_F(k₁, R, μ(E)) for E = {D₁x ∈ F₁} ∩ {D₂x ∈ H}, F₁ a union of k₁ arcs, H arbitrary
+measurable, D₁ | D₂ ≥ 2 diam Λ — outside Theorem 1.5); **Proposition C** (computer-assisted: test-case unions contain progressions of at most 9
+terms, sharp; c_{9.1}(1/4) ≤ 2.1212·10⁻¹⁵ by a ball-arithmetic certificate); numerics up to 302 frequencies (no growth of the bad subspace).
+- Blind reconstruction B, level 2 (bc-02dccbdd…, `blind_reconstruction_B.md`, md5 855c1ad30cc565261e9f7b8eadfe665a), finished 02:43 PT, from
+  `blind_statements_B.md`: R1 (Lemma D, by padding with far-away geometrically spaced points), R2 (Proposition F, using only Theorem 1.5 and
+  Lemmas 2.2(b), 2.4), R3 (a) (hand proof plus two exhaustive checks) and (b) (ball arithmetic 2.12111·10⁻¹⁵ ± 10⁻³⁵) all proved; its own
+  26-element witness gives c_{9.1}(1/4) ≤ 1.389·10⁻¹⁶ (blind-only). None false. Protocol note: it inadvertently saw `NOTE.md` §§4–7 (case split,
+  forbidden routes, first-pass ledger and verification; nothing from the second pass) and states it did not use them.
+- Hostile audit B (bc-595bb3cf…, `audit_hostile_B.md`, md5 afff67d1273ff497ade7761c6a9a143f), finished 02:55 PT: no fatal or serious issue. Lemma D
+  VALID (padding, R(A′) ≤ 1, R(B′) ≤ 2, disjointness, displacements, monotonicity) — so Question 9.1 is the whole (1, 2) case and should not be
+  called "the simplest" undecided case; Lemma T, Lemma B, Corollary B, block structure VALID; "Missing Lemma A ⇔ Question 9.1" VALID WITH FIXES
+  (cite Theorem 1.7's pair-by-pair proofs; Lemma D not needed); Proposition F VALID (outside Theorem 1.5, elementary); Proposition C VALID (the
+  certificate is rigorous, re-certified in exact arithmetic; the witness set is an arc, so it bounds the constant but does not bear on the
+  answer); numerics VALID WITH FIXES ("within 1%" fails for four rows).
+
+## Coordinator's verdict, second pass (02:57 PT)
+**VERIFIED (hostile audit + blind reconstruction):** **Lemma D** — Question 9.1 is equivalent to the uniform inequality for all unions of one Sidon
+set and one set with R ≤ 2 (and its R ≤ 1 variant to unions of two Sidon sets); **Proposition F** — uniform constants for sets
+E = {D₁x ∈ F₁} ∩ {D₂x ∈ H} with F₁ a union of k₁ arcs, H arbitrary measurable and D₁ | D₂ ≥ 2 diam Λ (a class outside Theorem 1.5; elementary);
+**Proposition C** — test-case unions contain arithmetic progressions of at most 9 terms (sharp), and the best constant of Question 9.1 at
+m = ¼ is at most 2.12·10⁻¹⁵ (rigorous certificate; the blind's sharper 1.389·10⁻¹⁶ is blind-only); with Lemma T, Lemma B, Corollary B and the
+block structure as tools. NEW AS FAR AS WE CAN TELL (Proposition F elementary). **N132 stays PARTIAL (slightly stronger):** Nazarov's question
+remains open. Paper: version 2 of `paper/zygmund-union/`.

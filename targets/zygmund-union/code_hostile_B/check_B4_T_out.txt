@@ -1,0 +1,15 @@
+B4 block structure checks
+  #A=14 #I=12 R(A)=1 R(B)=2 | ||X*X - sum|X^(d)|^2|| = 2.2e-19 | max_d ||Y_d||_HS^2 = 0.0021 <= m(1-m) = 0.1875 | ||J|| = 0.0087 <= s(E) = 0.0194 | #sigma > m - delta = 0 <= 14491.5
+  #A=14 #I=9 R(A)=1 R(B)=2 | ||X*X - sum|X^(d)|^2|| = 2.2e-19 | max_d ||Y_d||_HS^2 = 0.0014 <= m(1-m) = 0.1875 | ||J|| = 0.0127 <= s(E) = 0.0166 | #sigma > m - delta = 0 <= 10868.6
+  #A=14 #I=11 R(A)=1 R(B)=2 | ||X*X - sum|X^(d)|^2|| = 2.2e-19 | max_d ||Y_d||_HS^2 = 0.0021 <= m(1-m) = 0.1875 | ||J|| = 0.0103 <= s(E) = 0.0194 | #sigma > m - delta = 0 <= 13283.9
+  #A=14 #I=9 R(A)=1 R(B)=2 | ||X*X - sum|X^(d)|^2|| = 1.6e-19 | max_d ||Y_d||_HS^2 = 0.0019 <= m(1-m) = 0.1875 | ||J|| = 0.0116 <= s(E) = 0.0181 | #sigma > m - delta = 0 <= 10868.6
+  #A=14 #I=12 R(A)=1 R(B)=2 | ||X*X - sum|X^(d)|^2|| = 1.1e-19 | max_d ||Y_d||_HS^2 = 0.0015 <= m(1-m) = 0.1875 | ||J|| = 0.0146 <= s(E) = 0.0157 | #sigma > m - delta = 0 <= 14491.5
+Lemma T(b) two-scale checks (E random cells / arc / comb aligned with scale 1/M / comb in an arc)
+  #L~=5 N1=3 M=377: mu(E)=0.286804 mu(Etilde)=0.286804 | ||Gram_T - Gram_T2|| = 1.616e-04 <= eps = 0.50 (sharper 2 pi N1 #L/M = 0.250)
+  #L~=5 N1=3 M=377: mu(E)=0.299735 mu(Etilde)=0.299735 | ||Gram_T - Gram_T2|| = 3.946e-03 <= eps = 0.50 (sharper 2 pi N1 #L/M = 0.250)
+  #L~=5 N1=3 M=377: mu(E)=0.375000 mu(Etilde)=0.375000 | ||Gram_T - Gram_T2|| = 5.822e-14 <= eps = 0.50 (sharper 2 pi N1 #L/M = 0.250)
+  #L~=5 N1=3 M=377: mu(E)=0.300066 mu(Etilde)=0.300066 | ||Gram_T - Gram_T2|| = 1.302e-03 <= eps = 0.50 (sharper 2 pi N1 #L/M = 0.250)
+  #L~=5 N1=3 M=377: mu(E)=0.296088 mu(Etilde)=0.296088 | ||Gram_T - Gram_T2|| = 1.373e-04 <= eps = 0.50 (sharper 2 pi N1 #L/M = 0.250)
+  #L~=5 N1=3 M=377: mu(E)=0.299735 mu(Etilde)=0.299735 | ||Gram_T - Gram_T2|| = 2.145e-03 <= eps = 0.50 (sharper 2 pi N1 #L/M = 0.250)
+  #L~=5 N1=3 M=377: mu(E)=0.375000 mu(Etilde)=0.375000 | ||Gram_T - Gram_T2|| = 2.568e-14 <= eps = 0.50 (sharper 2 pi N1 #L/M = 0.250)
+  #L~=5 N1=3 M=377: mu(E)=0.300066 mu(Etilde)=0.300066 | ||Gram_T - Gram_T2|| = 1.769e-03 <= eps = 0.50 (sharper 2 pi N1 #L/M = 0.250)

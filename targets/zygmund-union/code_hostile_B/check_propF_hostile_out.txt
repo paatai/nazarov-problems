@@ -1,0 +1,133 @@
+random R<=1    #L=11 diam= 21 R=1 k1=1 D= 42 | random H: ratio 0.0063 | adversarial H: ratio 0.1167
+random R<=1    #L=11 diam= 21 R=1 k1=1 D= 43 | random H: ratio 0.0151 | adversarial H: ratio 0.1146
+random R<=1    #L=11 diam= 21 R=1 k1=1 D= 84 | random H: ratio 0.0020 | adversarial H: ratio 0.0000
+random R<=1    #L=11 diam= 21 R=1 k1=2 D= 42 | random H: ratio 0.0053 | adversarial H: ratio 0.0508
+random R<=1    #L=11 diam= 21 R=1 k1=2 D= 43 | random H: ratio 0.0072 | adversarial H: ratio 0.0516
+random R<=1    #L=11 diam= 21 R=1 k1=2 D= 84 | random H: ratio 0.0049 | adversarial H: ratio 0.0000
+random R<=2    #L=16 diam= 27 R=2 k1=1 D= 54 | random H: ratio 0.0098 | adversarial H: ratio 0.1092
+random R<=2    #L=16 diam= 27 R=2 k1=1 D= 55 | random H: ratio 0.0063 | adversarial H: ratio 0.1080
+random R<=2    #L=16 diam= 27 R=2 k1=1 D=108 | random H: ratio 0.0034 | adversarial H: ratio 0.0000
+random R<=2    #L=16 diam= 27 R=2 k1=2 D= 54 | random H: ratio 0.0082 | adversarial H: ratio 0.0571
+random R<=2    #L=16 diam= 27 R=2 k1=2 D= 55 | random H: ratio 0.0067 | adversarial H: ratio 0.0533
+random R<=2    #L=16 diam= 27 R=2 k1=2 D=108 | random H: ratio 0.0048 | adversarial H: ratio 0.0000
+random R<=3    #L=12 diam= 39 R=2 k1=1 D= 78 | random H: ratio 0.0098 | adversarial H: ratio 0.0678
+random R<=3    #L=12 diam= 39 R=2 k1=1 D= 79 | random H: ratio 0.0057 | adversarial H: ratio 0.0666
+random R<=3    #L=12 diam= 39 R=2 k1=1 D=156 | random H: ratio 0.0076 | adversarial H: ratio 0.0000
+random R<=3    #L=12 diam= 39 R=2 k1=2 D= 78 | random H: ratio 0.0050 | adversarial H: ratio 0.0411
+random R<=3    #L=12 diam= 39 R=2 k1=2 D= 79 | random H: ratio 0.0013 | adversarial H: ratio 0.0325
+random R<=3    #L=12 diam= 39 R=2 k1=2 D=156 | random H: ratio 0.0027 | adversarial H: ratio 0.0000
+random R<=1    #L=14 diam= 63 R=1 k1=1 D=126 | random H: ratio 0.0030 | adversarial H: ratio 0.0748
+random R<=1    #L=14 diam= 63 R=1 k1=1 D=127 | random H: ratio 0.0035 | adversarial H: ratio 0.0760
+random R<=1    #L=14 diam= 63 R=1 k1=1 D=252 | random H: ratio 0.0042 | adversarial H: ratio 0.0000
+random R<=1    #L=14 diam= 63 R=1 k1=2 D=126 | random H: ratio 0.0030 | adversarial H: ratio 0.0466
+random R<=1    #L=14 diam= 63 R=1 k1=2 D=127 | random H: ratio 0.0020 | adversarial H: ratio 0.0395
+random R<=1    #L=14 diam= 63 R=1 k1=2 D=252 | random H: ratio 0.0023 | adversarial H: ratio 0.0000
+random R<=2    #L=14 diam= 65 R=2 k1=1 D=130 | random H: ratio 0.0023 | adversarial H: ratio 0.0588
+random R<=2    #L=14 diam= 65 R=2 k1=1 D=131 | random H: ratio 0.0055 | adversarial H: ratio 0.0720
+random R<=2    #L=14 diam= 65 R=2 k1=1 D=260 | random H: ratio 0.0019 | adversarial H: ratio 0.0000
+random R<=2    #L=14 diam= 65 R=2 k1=2 D=130 | random H: ratio 0.0012 | adversarial H: ratio 0.0367
+random R<=2    #L=14 diam= 65 R=2 k1=2 D=131 | random H: ratio 0.0028 | adversarial H: ratio 0.0349
+random R<=2    #L=14 diam= 65 R=2 k1=2 D=260 | random H: ratio 0.0016 | adversarial H: ratio 0.0000
+random R<=3    #L=16 diam= 21 R=3 k1=1 D= 42 | random H: ratio 0.0110 | adversarial H: ratio 0.1116
+random R<=3    #L=16 diam= 21 R=3 k1=1 D= 43 | random H: ratio 0.0033 | adversarial H: ratio 0.1033
+random R<=3    #L=16 diam= 21 R=3 k1=1 D= 84 | random H: ratio 0.0108 | adversarial H: ratio 0.0000
+random R<=3    #L=16 diam= 21 R=3 k1=2 D= 42 | random H: ratio 0.0015 | adversarial H: ratio 0.0548
+random R<=3    #L=16 diam= 21 R=3 k1=2 D= 43 | random H: ratio 0.0082 | adversarial H: ratio 0.0573
+random R<=3    #L=16 diam= 21 R=3 k1=2 D= 84 | random H: ratio 0.0068 | adversarial H: ratio 0.0000
+random R<=1    #L= 8 diam= 26 R=1 k1=1 D= 52 | random H: ratio 0.0040 | adversarial H: ratio 0.0740
+random R<=1    #L= 8 diam= 26 R=1 k1=1 D= 53 | random H: ratio 0.0049 | adversarial H: ratio 0.0658
+random R<=1    #L= 8 diam= 26 R=1 k1=1 D=104 | random H: ratio 0.0124 | adversarial H: ratio 0.0000
+random R<=1    #L= 8 diam= 26 R=1 k1=2 D= 52 | random H: ratio 0.0022 | adversarial H: ratio 0.0551
+random R<=1    #L= 8 diam= 26 R=1 k1=2 D= 53 | random H: ratio 0.0044 | adversarial H: ratio 0.0636
+random R<=1    #L= 8 diam= 26 R=1 k1=2 D=104 | random H: ratio 0.0024 | adversarial H: ratio 0.0000
+random R<=2    #L=16 diam= 62 R=2 k1=1 D=124 | random H: ratio 0.0081 | adversarial H: ratio 0.1058
+random R<=2    #L=16 diam= 62 R=2 k1=1 D=125 | random H: ratio 0.0071 | adversarial H: ratio 0.1065
+random R<=2    #L=16 diam= 62 R=2 k1=1 D=248 | random H: ratio 0.0017 | adversarial H: ratio 0.0000
+random R<=2    #L=16 diam= 62 R=2 k1=2 D=124 | random H: ratio 0.0022 | adversarial H: ratio 0.0594
+random R<=2    #L=16 diam= 62 R=2 k1=2 D=125 | random H: ratio 0.0028 | adversarial H: ratio 0.0581
+random R<=2    #L=16 diam= 62 R=2 k1=2 D=248 | random H: ratio 0.0010 | adversarial H: ratio 0.0000
+random R<=3    #L=14 diam= 17 R=3 k1=1 D= 34 | random H: ratio 0.0035 | adversarial H: ratio 0.1044
+random R<=3    #L=14 diam= 17 R=3 k1=1 D= 35 | random H: ratio 0.0052 | adversarial H: ratio 0.1151
+random R<=3    #L=14 diam= 17 R=3 k1=1 D= 68 | random H: ratio 0.0048 | adversarial H: ratio 0.0000
+random R<=3    #L=14 diam= 17 R=3 k1=2 D= 34 | random H: ratio 0.0018 | adversarial H: ratio 0.0512
+random R<=3    #L=14 diam= 17 R=3 k1=2 D= 35 | random H: ratio 0.0083 | adversarial H: ratio 0.0537
+random R<=3    #L=14 diam= 17 R=3 k1=2 D= 68 | random H: ratio 0.0083 | adversarial H: ratio 0.0000
+random R<=1    #L=16 diam= 61 R=1 k1=1 D=122 | random H: ratio 0.0010 | adversarial H: ratio 0.1010
+random R<=1    #L=16 diam= 61 R=1 k1=1 D=123 | random H: ratio 0.0058 | adversarial H: ratio 0.0854
+random R<=1    #L=16 diam= 61 R=1 k1=1 D=244 | random H: ratio 0.0067 | adversarial H: ratio 0.0000
+random R<=1    #L=16 diam= 61 R=1 k1=2 D=122 | random H: ratio 0.0022 | adversarial H: ratio 0.0442
+random R<=1    #L=16 diam= 61 R=1 k1=2 D=123 | random H: ratio 0.0030 | adversarial H: ratio 0.0507
+random R<=1    #L=16 diam= 61 R=1 k1=2 D=244 | random H: ratio 0.0032 | adversarial H: ratio 0.0000
+random R<=2    #L=10 diam= 11 R=2 k1=1 D= 22 | random H: ratio 0.0019 | adversarial H: ratio 0.1016
+random R<=2    #L=10 diam= 11 R=2 k1=1 D= 23 | random H: ratio 0.0056 | adversarial H: ratio 0.1023
+random R<=2    #L=10 diam= 11 R=2 k1=1 D= 44 | random H: ratio 0.0055 | adversarial H: ratio 0.0000
+random R<=2    #L=10 diam= 11 R=2 k1=2 D= 22 | random H: ratio 0.0046 | adversarial H: ratio 0.0511
+random R<=2    #L=10 diam= 11 R=2 k1=2 D= 23 | random H: ratio 0.0044 | adversarial H: ratio 0.0507
+random R<=2    #L=10 diam= 11 R=2 k1=2 D= 44 | random H: ratio 0.0044 | adversarial H: ratio 0.0000
+random R<=3    #L=16 diam= 42 R=2 k1=1 D= 84 | random H: ratio 0.0048 | adversarial H: ratio 0.0841
+random R<=3    #L=16 diam= 42 R=2 k1=1 D= 85 | random H: ratio 0.0038 | adversarial H: ratio 0.0864
+random R<=3    #L=16 diam= 42 R=2 k1=1 D=168 | random H: ratio 0.0069 | adversarial H: ratio 0.0000
+random R<=3    #L=16 diam= 42 R=2 k1=2 D= 84 | random H: ratio 0.0077 | adversarial H: ratio 0.0415
+random R<=3    #L=16 diam= 42 R=2 k1=2 D= 85 | random H: ratio 0.0024 | adversarial H: ratio 0.0432
+random R<=3    #L=16 diam= 42 R=2 k1=2 D=168 | random H: ratio 0.0054 | adversarial H: ratio 0.0000
+random R<=1    #L=14 diam= 47 R=1 k1=1 D= 94 | random H: ratio 0.0023 | adversarial H: ratio 0.0858
+random R<=1    #L=14 diam= 47 R=1 k1=1 D= 95 | random H: ratio 0.0010 | adversarial H: ratio 0.0856
+random R<=1    #L=14 diam= 47 R=1 k1=1 D=188 | random H: ratio 0.0013 | adversarial H: ratio 0.0000
+random R<=1    #L=14 diam= 47 R=1 k1=2 D= 94 | random H: ratio 0.0054 | adversarial H: ratio 0.0492
+random R<=1    #L=14 diam= 47 R=1 k1=2 D= 95 | random H: ratio 0.0005 | adversarial H: ratio 0.0535
+random R<=1    #L=14 diam= 47 R=1 k1=2 D=188 | random H: ratio 0.0093 | adversarial H: ratio 0.0000
+random R<=2    #L= 8 diam= 32 R=1 k1=1 D= 64 | random H: ratio 0.0099 | adversarial H: ratio 0.0649
+random R<=2    #L= 8 diam= 32 R=1 k1=1 D= 65 | random H: ratio 0.0017 | adversarial H: ratio 0.0634
+random R<=2    #L= 8 diam= 32 R=1 k1=1 D=128 | random H: ratio 0.0026 | adversarial H: ratio 0.0000
+random R<=2    #L= 8 diam= 32 R=1 k1=2 D= 64 | random H: ratio 0.0048 | adversarial H: ratio 0.0441
+random R<=2    #L= 8 diam= 32 R=1 k1=2 D= 65 | random H: ratio 0.0035 | adversarial H: ratio 0.0447
+random R<=2    #L= 8 diam= 32 R=1 k1=2 D=128 | random H: ratio 0.0019 | adversarial H: ratio 0.0000
+random R<=3    #L=12 diam= 49 R=2 k1=1 D= 98 | random H: ratio 0.0021 | adversarial H: ratio 0.0226
+random R<=3    #L=12 diam= 49 R=2 k1=1 D= 99 | random H: ratio 0.0039 | adversarial H: ratio 0.0228
+random R<=3    #L=12 diam= 49 R=2 k1=1 D=196 | random H: ratio 0.0001 | adversarial H: ratio 0.0000
+random R<=3    #L=12 diam= 49 R=2 k1=2 D= 98 | random H: ratio 0.0024 | adversarial H: ratio 0.0332
+random R<=3    #L=12 diam= 49 R=2 k1=2 D= 99 | random H: ratio 0.0025 | adversarial H: ratio 0.0299
+random R<=3    #L=12 diam= 49 R=2 k1=2 D=196 | random H: ratio 0.0045 | adversarial H: ratio 0.0000
+random R<=1    #L=16 diam= 67 R=1 k1=1 D=134 | random H: ratio 0.0014 | adversarial H: ratio 0.1288
+random R<=1    #L=16 diam= 67 R=1 k1=1 D=135 | random H: ratio 0.0002 | adversarial H: ratio 0.1298
+random R<=1    #L=16 diam= 67 R=1 k1=1 D=268 | random H: ratio 0.0061 | adversarial H: ratio 0.0000
+random R<=1    #L=16 diam= 67 R=1 k1=2 D=134 | random H: ratio 0.0019 | adversarial H: ratio 0.0434
+random R<=1    #L=16 diam= 67 R=1 k1=2 D=135 | random H: ratio 0.0016 | adversarial H: ratio 0.0412
+random R<=1    #L=16 diam= 67 R=1 k1=2 D=268 | random H: ratio 0.0017 | adversarial H: ratio 0.0000
+random R<=2    #L=10 diam= 15 R=2 k1=1 D= 30 | random H: ratio 0.0054 | adversarial H: ratio 0.0857
+random R<=2    #L=10 diam= 15 R=2 k1=1 D= 31 | random H: ratio 0.0092 | adversarial H: ratio 0.1026
+random R<=2    #L=10 diam= 15 R=2 k1=1 D= 60 | random H: ratio 0.0063 | adversarial H: ratio 0.0000
+random R<=2    #L=10 diam= 15 R=2 k1=2 D= 30 | random H: ratio 0.0052 | adversarial H: ratio 0.0459
+random R<=2    #L=10 diam= 15 R=2 k1=2 D= 31 | random H: ratio 0.0077 | adversarial H: ratio 0.0496
+random R<=2    #L=10 diam= 15 R=2 k1=2 D= 60 | random H: ratio 0.0057 | adversarial H: ratio 0.0000
+random R<=3    #L=10 diam= 24 R=3 k1=1 D= 48 | random H: ratio 0.0020 | adversarial H: ratio 0.0618
+random R<=3    #L=10 diam= 24 R=3 k1=1 D= 49 | random H: ratio 0.0045 | adversarial H: ratio 0.0631
+random R<=3    #L=10 diam= 24 R=3 k1=1 D= 96 | random H: ratio 0.0013 | adversarial H: ratio 0.0000
+random R<=3    #L=10 diam= 24 R=3 k1=2 D= 48 | random H: ratio 0.0042 | adversarial H: ratio 0.0303
+random R<=3    #L=10 diam= 24 R=3 k1=2 D= 49 | random H: ratio 0.0024 | adversarial H: ratio 0.0316
+random R<=3    #L=10 diam= 24 R=3 k1=2 D= 96 | random H: ratio 0.0030 | adversarial H: ratio 0.0000
+[0,9) split    #L= 9 diam=  8 R=2 k1=1 D= 16 | random H: ratio 0.0061 | adversarial H: ratio 0.1064
+[0,9) split    #L= 9 diam=  8 R=2 k1=1 D= 17 | random H: ratio 0.0060 | adversarial H: ratio 0.1177
+[0,9) split    #L= 9 diam=  8 R=2 k1=1 D= 32 | random H: ratio 0.0111 | adversarial H: ratio 0.0000
+[0,9) split    #L= 9 diam=  8 R=2 k1=2 D= 16 | random H: ratio 0.0080 | adversarial H: ratio 0.0927
+[0,9) split    #L= 9 diam=  8 R=2 k1=2 D= 17 | random H: ratio 0.0027 | adversarial H: ratio 0.0909
+[0,9) split    #L= 9 diam=  8 R=2 k1=2 D= 32 | random H: ratio 0.0047 | adversarial H: ratio 0.0000
+sparse ends    #L= 4 diam=200 R=1 k1=1 D=400 | random H: ratio 0.0006 | adversarial H: ratio 0.0131
+sparse ends    #L= 4 diam=200 R=1 k1=1 D=401 | random H: ratio 0.0025 | adversarial H: ratio 0.0129
+sparse ends    #L= 4 diam=200 R=1 k1=1 D=800 | random H: ratio 0.0006 | adversarial H: ratio 0.0000
+sparse ends    #L= 4 diam=200 R=1 k1=2 D=400 | random H: ratio 0.0001 | adversarial H: ratio 0.0062
+sparse ends    #L= 4 diam=200 R=1 k1=2 D=401 | random H: ratio 0.0007 | adversarial H: ratio 0.0069
+sparse ends    #L= 4 diam=200 R=1 k1=2 D=800 | random H: ratio 0.0011 | adversarial H: ratio 0.0000
+max ratio (exact norm / proved bound) by case type: {'random': np.float64(0.1298), '[0,9)': np.float64(0.1177), 'sparse': np.float64(0.0131)}
+
+Step (ii) check: lambda_min(T_E) on L^2_Lambda vs min over residues of lambda_min(T_G) on L^2_Lambda'_rho
+  D1=3 D2=66 diam=29: lambda_min(T_E) = 3.027663964398e-02, min_rho = 3.027663964398e-02, |diff| = 1.4e-16, mu(E) = 0.213411, mu(G) = 0.213411
+  D1=4 D2=76 diam=38: lambda_min(T_E) = 3.158631610946e-04, min_rho = 3.158631610945e-04, |diff| = 8.5e-17, mu(E) = 0.119173, mu(G) = 0.119173
+  D1=2 D2=70 diam=35: lambda_min(T_E) = 1.818267559541e-02, min_rho = 1.818267559541e-02, |diff| = 5.5e-16, mu(E) = 0.210059, mu(G) = 0.210059
+  D1=4 D2=72 diam=31: lambda_min(T_E) = 1.941139950324e-01, min_rho = 1.941139950324e-01, |diff| = 1.5e-15, mu(E) = 0.311545, mu(G) = 0.311545
+  D1=3 D2=84 diam=38: lambda_min(T_E) = 1.738286669319e-04, min_rho = 1.738286669318e-04, |diff| = 8.1e-17, mu(E) = 0.037065, mu(G) = 0.037065
+  D1=3 D2=75 diam=37: lambda_min(T_E) = 1.397143005322e-02, min_rho = 1.397143005322e-02, |diff| = 1.4e-16, mu(E) = 0.168221, mu(G) = 0.168221
+
+real	2m10.592s
+user	4m19.641s
+sys	0m0.676s

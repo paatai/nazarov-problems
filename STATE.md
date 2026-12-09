@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-09 02:36 PT (= 10:36 UTC; hour ~80 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-09 02:56 PT (= 10:56 UTC; hour ~80 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -943,7 +943,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   lemma (⇔ Q9.1). Hostile B (bc-595bb3cf…) and blind B (bc-02dccbdd…; blind_statements_B.md) launched 02:25 PT.
   Blind B (02:44 PT; level 2): R1 (padding reduction), R2 (Prop F, from Theorem 1.5 and Lemmas 2.2(b), 2.4 only), R3 (a) hand proof + exhaustive
   checks, (b) ball arithmetic 2.12111·10⁻¹⁵ ± 10⁻³⁵; own 26-element witness gives c_{9.1}(1/4) ≤ 1.389·10⁻¹⁶; none false. Protocol note: the blind
-  inadvertently saw NOTE.md §§4–7 (first-pass summary, no second-pass proofs) and states it did not use it. Hostile B running.
+  inadvertently saw NOTE.md §§4–7 (first-pass summary, no second-pass proofs) and states it did not use it.
+  Hostile B (02:56 PT): no fatal/serious; Lemma D VALID (Q9.1 is the whole (1,2) case — not 'the simplest'); Prop F VALID (elementary); Prop C
+  VALID (rigorous, re-certified exactly; arc set, bounds the constant only); numerics VALID WITH FIXES. **VERIFIED → N132 PARTIAL (slightly
+  stronger): Lemma D, Prop F, Prop C** (AUDIT.md; problems.yaml, sheet items (vii)–(ix), NOTE updated; README rebuilt). Paper v2 writer launched.
   N138 constructor B done (01:44 PT; unaudited): **Theorem A — two-block sets Λ₁ < Λ₂ in cosets α+ℤ, β+ℤ satisfy ∫_I|f| ≥ W(a)/313.5 uniformly**
   (answers the paper's Question 7.1); Theorem D: any lattice run carries weighted mass ≤ 260·∫_I|f|; Corollary E: k runs ⇒ ρ ≥ 1/(260k), near-
   extremals need ≥ 1/(260ρ) − 1 non-integer gaps; method: Ingham absorption, contour identity, MPS duals cut off at z = −1; open: uniformity in k

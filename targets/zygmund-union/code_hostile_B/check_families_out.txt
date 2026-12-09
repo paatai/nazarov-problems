@@ -1,0 +1,57 @@
+p= 31 seed=0 shift    ok=True R(A)=1 R(B)=1 min i=1
+p= 31 seed=0 rand     ok=True R(A)=1 R(B)=2 min i=2
+p= 31 seed=0 distinct ok=True R(A)=1 R(B)=2 min i=9
+p= 31 seed=0 adv      ok=True R(A)=1 R(B)=2 min i=3
+p= 31 seed=1 shift    ok=True R(A)=1 R(B)=1 min i=1
+p= 31 seed=1 rand     ok=True R(A)=1 R(B)=2 min i=3
+p= 31 seed=1 distinct ok=True R(A)=1 R(B)=2 min i=4
+p= 31 seed=1 adv      ok=True R(A)=1 R(B)=2 min i=1
+p= 31 seed=2 shift    ok=True R(A)=1 R(B)=1 min i=1
+p= 31 seed=2 rand     ok=True R(A)=1 R(B)=2 min i=2
+p= 31 seed=2 distinct ok=True R(A)=1 R(B)=2 min i=1
+p= 31 seed=2 adv      ok=True R(A)=1 R(B)=2 min i=6
+p= 31 seed=3 shift    ok=True R(A)=1 R(B)=1 min i=1
+p= 31 seed=3 rand     ok=True R(A)=1 R(B)=2 min i=2
+p= 31 seed=3 distinct ok=True R(A)=1 R(B)=2 min i=18
+p= 31 seed=3 adv      ok=True R(A)=1 R(B)=2 min i=4
+p= 53 seed=0 shift    ok=True R(A)=1 R(B)=1 min i=1
+p= 53 seed=0 rand     ok=True R(A)=1 R(B)=2 min i=1
+p= 53 seed=0 distinct ok=True R(A)=1 R(B)=2 min i=4
+p= 53 seed=0 adv      ok=True R(A)=1 R(B)=2 min i=2
+p= 53 seed=1 shift    ok=True R(A)=1 R(B)=1 min i=1
+p= 53 seed=1 rand     ok=True R(A)=1 R(B)=2 min i=8
+p= 53 seed=1 distinct ok=True R(A)=1 R(B)=2 min i=3
+p= 53 seed=1 adv      ok=True R(A)=1 R(B)=2 min i=2
+p= 53 seed=2 shift    ok=True R(A)=1 R(B)=1 min i=1
+p= 53 seed=2 rand     ok=True R(A)=1 R(B)=2 min i=1
+p= 53 seed=2 distinct ok=True R(A)=1 R(B)=2 min i=3
+p= 53 seed=2 adv      ok=True R(A)=1 R(B)=2 min i=3
+p= 53 seed=3 shift    ok=True R(A)=1 R(B)=1 min i=1
+p= 53 seed=3 rand     ok=True R(A)=1 R(B)=2 min i=1
+p= 53 seed=3 distinct ok=True R(A)=1 R(B)=2 min i=1
+p= 53 seed=3 adv      ok=True R(A)=1 R(B)=2 min i=1
+p=101 seed=0 shift    ok=True R(A)=1 R(B)=1 min i=1
+p=101 seed=0 rand     ok=True R(A)=1 R(B)=2 min i=4
+p=101 seed=0 distinct ok=True R(A)=1 R(B)=2 min i=2
+p=101 seed=0 adv      ok=True R(A)=1 R(B)=2 min i=2
+p=101 seed=1 shift    ok=True R(A)=1 R(B)=1 min i=1
+p=101 seed=1 rand     ok=True R(A)=1 R(B)=2 min i=3
+p=101 seed=1 distinct ok=True R(A)=1 R(B)=2 min i=9
+p=101 seed=1 adv      ok=True R(A)=1 R(B)=2 min i=2
+p=101 seed=2 shift    ok=True R(A)=1 R(B)=1 min i=1
+p=101 seed=2 rand     ok=True R(A)=1 R(B)=2 min i=1
+p=101 seed=2 distinct ok=True R(A)=1 R(B)=2 min i=1
+p=101 seed=2 adv      ok=True R(A)=1 R(B)=2 min i=2
+p=101 seed=3 shift    ok=True R(A)=1 R(B)=1 min i=1
+p=101 seed=3 rand     ok=True R(A)=1 R(B)=2 min i=1
+p=101 seed=3 distinct ok=True R(A)=1 R(B)=2 min i=2
+p=101 seed=3 adv      ok=True R(A)=1 R(B)=2 min i=1
+p=151 seed=0 shift    ok=True R(A)=1 R(B)=1 min i=1
+p=151 seed=0 rand     ok=True R(A)=1 R(B)=2 min i=1
+p=151 seed=0 distinct ok=True R(A)=1 R(B)=2 min i=3
+p=151 seed=0 adv      ok=True R(A)=1 R(B)=2 min i=4
+p=151 seed=1 shift    ok=True R(A)=1 R(B)=1 min i=1
+p=151 seed=1 rand     ok=True R(A)=1 R(B)=2 min i=4
+p=151 seed=1 distinct ok=True R(A)=1 R(B)=2 min i=5
+p=151 seed=1 adv      ok=True R(A)=1 R(B)=2 min i=1
+failures: 0

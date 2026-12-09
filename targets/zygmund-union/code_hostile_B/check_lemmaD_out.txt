@@ -1,0 +1,4 @@
+Lemma D padding: 800 random pairs (R(B) <= 1 and <= 2, incl. empty pieces and negative elements), failures: 0
+mu_0(12, 1/4) = 8.58544e-16 (claimed 8.59e-16)
+fibre prediction |I2| mu_0(3,|I1|) = 0.0060688327271 (claimed 0.0060688327); |I2| beta(|I1|) = 0.0483249 (claimed 0.048325)
+beta(1/4) = 0.024920920960723483

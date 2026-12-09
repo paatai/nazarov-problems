@@ -1,3 +1,4 @@
+STATUS (2026-12-09 02:56 PT): VERIFIED (hostile + blind), second pass: Lemma D (Question 9.1 ⇔ one Sidon set + one set with R ≤ 2), Proposition F (uniform constants for {D₁x ∈ F₁} ∩ {D₂x ∈ H}), Proposition C (progressions ≤ 9; c_{9.1}(1/4) ≤ 2.12·10⁻¹⁵) (AUDIT.md). N132 PARTIAL; question open.
 # NOTE — zygmund-union (P005-Q3, problem N132)
 
 Locked note. Sources: `catalog/papers/P005.md` (block P005-Q3), `catalog/openness/E1_uncertainty.md` (block P005-Q3, also

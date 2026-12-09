@@ -1,0 +1,14 @@
+L =  2: splits = True
+L =  3: splits = True
+L =  4: splits = True
+L =  5: splits = True
+L =  6: splits = True
+L =  7: splits = True
+L =  8: splits = True
+L =  9: splits = True
+L = 10: splits = False
+L = 11: splits = False
+R(J_A) = 1, R(J_B) = 2, R(S) = 8, #S = 11, diam = 13, lambda_min (60 digits) = 1.39234135495749e-13
+R(J_A) = 1, R(J_B) = 2, R(S) = 11, #S = 14, diam = 25, lambda_min (60 digits) = 7.77311683917095e-15
+R(J_A) = 1, R(J_B) = 2, R(S) = 11, #S = 16, diam = 34, lambda_min (60 digits) = 2.74123594907771e-15
+R(J_A) = 1, R(J_B) = 2, R(S) = 13, #S = 20, diam = 60, lambda_min (60 digits) = 2.12110835654325e-15
