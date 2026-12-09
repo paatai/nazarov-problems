@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 17:32 PT (= 01:32 UTC; hour ~70 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 17:33 PT (= 01:33 UTC; hour ~70 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -653,8 +653,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Theorem B (κ* ≤ 3), Lemma B1, Theorem B4 → N080 PARTIAL (stronger): 2 ≤ κ* ≤ 3**; paper v2 drafted (16:39 PT; 25 pp.; md5 2fa93214… / 8262ebf0…;
   commit 6a96aff8; flagged: writer's write-ups of Lemma 4.6, Cor 8.6, Remark 8.2(a); Remarks 8.9, 9.3(c) single-verifier; constants); v2 paper audit 2
   (17:13 PT): PASS WITH FIXES, 2 required (Remark 8.2(a) needs an odd-N example; limit the "power below 3 requires…" sentence); v2 revision 1
-  done (17:25 PT; md5 c2fb6b8d… / a88c8d66…; 25 pp.; odd-N example checked for 2 ≤ N ≤ 200; §10 sentence merged); confirmation by v2 auditor 1: PASS
-  (17:29 PT); by v2 auditor 2 running;
+  done (17:25 PT; md5 c2fb6b8d… / a88c8d66…; 25 pp.; odd-N example checked for 2 ≤ N ≤ 200; §10 sentence merged); confirmations: v2 auditor 1 PASS
+  (17:29 PT), v2 auditor 2 PASS (17:33 PT) → **paper v2 FINAL** (25 pp.; the N080 sheet's Paper line is left to the running sheet QA);
   v2 paper audit 1 (17:02 PT): PASS WITH FIXES, 1 required (l. 1089: a heuristic after Problem 10.1 stated as fact → "within the
   spreading schemes of this paper"); κ* ≤ 3 and constants check; sheet synced (16:08 PT)).
 - Problem-sheet sync for N078 (second pass), N082, N089, N099, N146 (solved), N187: bc-f3de021a… done (15ba3de0); N089 re-synced for Theorem 4 by the coordinator (13:58 PT).

@@ -386,3 +386,87 @@ constants b is stated and necessary, and the factor max{1, log log} is needed an
 correctly stated as open. The two remarks with a single source (8.9, hostile; 9.3(c), blind) are correct and labelled, and the
 build reproduces the committed PDF. R1 supplies the missing odd-N case of Remark 8.2(a); R2 scopes an unlabelled general claim in
 §10.
+
+## Confirmation round (version 2, revision 1)
+
+**Verdict: PASS.** R1 and R2 are applied correctly, the odd-N example is correct, and the other changes are correct. Nothing
+remains to fix.
+
+**What was checked**
+- Revision 1, commit dfc458fd. md5s checked, all matching `REVISIONS.md` and `STATUS.md`:
+  - `main.tex` c2fb6b8d4793636ee68cb312408c185e;
+  - `main.pdf` a88c8d663f00a04fd5f0dcfdc85d7c0d;
+  - `code/check_v2.py` 63e4a77d5fe4141b8e1cff67e19a8ef9;
+  - `code/check_v2.txt` edb75a4f0b490d3ab1cf643141b21028.
+- `REVISIONS.md` cites this report at md5 089ee010…, which is the text above this section, unchanged until this section was
+  appended.
+- Read: the "Version 2, revision 1" section of `REVISIONS.md`, and the text diffs from 6a96aff8 to dfc458fd of `main.tex`
+  (including a word-level diff), `code/` and, for item 13, `STATUS.md`. I did not read the other audit beyond the passages quoted
+  in `REVISIONS.md`.
+
+**(1) R1 and R2**
+- **R1** (`main.tex` line 833, Remark 8.2(a)) is my text verbatim, inserted before "So the last term cannot be omitted when
+  N ≥ 2."
+  - Hand check, for E = Ω × J₀, γ = β = 1 and 0 ≤ s ≤ 1/N:
+    - J₀ is the only white interval, so W₁ = E, μ(W₁∖E) = 0 and E ∩ B₁ = E ∩ B_β = ∅;
+    - μ(E) = 1/N, so the last term is sN·(1/N) = s;
+    - (J₀ + s)∖J₀ = [1/N, 1/N + s), with no wrap-around since 1/N + s ≤ 2/N ≤ 1, so Δ_s(E) = s;
+    - the hypotheses γ, β ∈ (0,1] hold.
+  - My own exact check, script `/tmp/a2v2/conf/oddN.py` (kept in `/tmp` because this round allows no other file edits). It uses
+    my interval routines from this audit, not `check_v2.py`.
+    - It covers every 2 ≤ N ≤ 300 with 8 shifts per N: 0, 1/N, 1/(2N), and rationals k/(qN) with q up to 2³¹ − 1.
+    - Result: equality in all 2392 cases, and in all 2093 cases with s > 0 the inequality without the last term fails.
+  - The new check `check_remark82_single` in `code/check_v2.py` is sound:
+    - it uses exact arithmetic and computes the white and black intervals from the densities;
+    - it tests that the three density terms vanish and that Δ_s(E) = s = (sN/β)μ(E);
+    - it runs 199 × 13 = 2587 cases.
+- **R2** (`main.tex` line 1090) now reads: "Within spreading schemes of the kind used in this paper, a power below $3$ would require
+  steps with a larger relative gain."
+  - It contains my scoping and adds the conditional.
+  - It agrees with "the steps of the schemes above" and "In such a scheme" in the next sentences, and with §1.3.
+  - It is correct and makes no overclaim.
+
+**(2) The other changes**
+
+The word-level diff of `main.tex` contains exactly the twelve items of `REVISIONS.md` and nothing else. None of them changes a
+statement, proof, constant or number: the `.aux` files of version 2 and revision 1 have the same 78 labels with the same numbers.
+Only Corollary 8.6 and Problem 10.3 move one page later. Item by item:
+- **Item 3 (O1)**, line 1: `\pdfsuppressptexinfo=-1`. The rebuilt and committed PDFs have no PTEX entries, and the other metadata
+  are unchanged.
+- **Item 4 (O3)**, §1.4: "suggests that" fits a heuristic.
+- **Item 5**, §1.4: "but with $b=0$ they cannot give a power larger than $2$". This is correct by Remark 8.9: for E = X × G with X
+  an atom and b = 0, the bound exp(C log²(2/μ)) holds with C depending only on A. The claim is limited to b = 0.
+- **Item 6 (O4)**, §1.5: the dimension bound (Theorem 1.3) is called the first new ingredient, resting on Lemma 3.1. This now
+  agrees with the abstract, with §1.2, and with "known in substance".
+- **Item 7**, §4 after Lemma 4.6: "in the first of their two cases" is correct. In the NNS proof of the spreading lemma
+  (`appendices_inp_file_v1_3.tex`), Lemma C.2 is used in the first case (lines 743–752). In the second case (M = 1/τ, γ = Δ/2,
+  lines 772–801), μ(W ∩ Eᶜ) ≥ Δ/2 is proved directly.
+- **Item 8**, §7 after Heuristic 7.7: "for small μ(E) much shorter than nτ/Δ" corrects the version-2 text.
+  - 16n⁵τ ≪ 2n²τ/μ(E) means 8n³μ(E) ≪ 1, which holds only for small μ(E), since n ≍ log(2/μ(E)).
+  - For B = 2000 at x = x_* we have n ≥ BL ≈ 3.4·10⁴, so 8n³x > 10⁸.
+- **Item 9 (O2)**, Remark 8.2(b): my text verbatim. It is correct and consistent with item 7.
+- **Item 10**, the first sentence of Remark 8.9: "satisfy the inequality with the power $2$" is exactly what the remark proves
+  (b = 0, X an atom).
+- **Item 11**, Remark 9.3(c): the added clause is correct, because the section at ω is the union of the I_i with ω ∈ Ω_i. It states
+  the step that makes Corollary 9.2 apply to the approximants (see Section C).
+- **Item 12**, the last sentence of §10's discussion: "satisfy the inequality with the power $2$ (Remark 8.9)". It is limited to
+  b = 0 and events with finitely many fixed signs, and it is correct.
+- **Item 13 (O5)**, `STATUS.md`: applied as suggested.
+
+**(3) Build, metadata and code**
+- **Fresh build** in `/tmp/a2v2/build_r1`: four pdflatex passes (nice 10, timeout 600), all with exit code 0.
+  - The log is clean: no warnings, no undefined references or citations, no over- or underfull boxes, and "main.out has not
+    changed".
+  - The PDF has 25 pages, letter size.
+- **Metadata** (pdfinfo): the Title is unchanged, the Author is "Curated by Paata Ivanisvili", Creator and Producer are empty, and
+  there is no metadata stream or PTEX entry.
+- **Comparison with the committed PDF** (`code_audit2_v2/pdfcompare.py`): the rebuilt PDF has the committed size, 612522 bytes. It
+  is identical to `main.pdf` once /CreationDate, /ModDate and /ID are blanked; all 70 differing bytes are in those fields.
+- **PDF text**: no "??", and every new sentence is present. Inside the R2 sentence, pdftotext prints the numerator of 2/μ(E) on its
+  own line; that "2" is not in the source.
+- **Author line**: unchanged (`main.tex` line 45, the title page, the running heads, and the PDF Author).
+- **Name scan** (`code_audit2_v2/namescan.py`) of `main.tex` and of the PDF text: the only hit is the unchanged acknowledgment line,
+  now at `main.tex` line 1101 because of the new first line. No e-mail address occurs.
+- **Code**: `code/` was copied to `/tmp` and rerun single-threaded at nice 10.
+  - `check_v2.py` takes 4.3 s, and its output is byte-identical to `code/check_v2.txt` (25 checks, ALL PASS).
+  - The output of `check_constants.py` is byte-identical to `code/check_constants.txt` (ALL PASS).
