@@ -1,0 +1,11 @@
+delta=0.050  a(delta)=4.0948  a~(delta)=3.8057  N=1.0161  claimed near part=1.3051
+delta=0.100  a(delta)=3.6854  a~(delta)=3.3807  N=1.0325  claimed near part=1.3372
+delta=0.200  a(delta)=3.3082  a~(delta)=2.9728  N=1.0662  claimed near part=1.4016
+delta=0.400  a(delta)=2.9959  a~(delta)=2.6014  N=1.1376  claimed near part=1.5321
+delta=0.625  a(delta)=2.8581  a~(delta)=2.4010  N=1.2245  claimed near part=1.6816
+delta=0.800  a(delta)=2.8157  a~(delta)=2.3130  N=1.2970  claimed near part=1.7997
+delta=1.000  a(delta)=2.8060  a~(delta)=2.2544  N=1.3853  claimed near part=1.9369
+delta=1.200  a(delta)=2.8234  a~(delta)=2.2268  N=1.4798  claimed near part=2.0764
+delta=1.500  a(delta)=2.8840  a~(delta)=2.2271  N=1.6336  claimed near part=2.2905
+max |A|/a(delta) over random admissible instances: 0.38793664837939623
+worst instance (|A|, a(delta), delta, phi, Lam, a, b): (np.float64(1.1327182684897072), np.float64(2.9198537266887086), 0.4981523501822857, 1.3701150995404103, 1.312048462286993, -1, np.int64(0))

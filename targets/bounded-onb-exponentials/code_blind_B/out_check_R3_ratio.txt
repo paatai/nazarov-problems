@@ -1,0 +1,11 @@
+/workspace/targets/bounded-onb-exponentials/code_blind_B/check_R3_ratio.py:70: RuntimeWarning: invalid value encountered in scalar divide
+  rho = jv(nu + 1, x) / jv(nu, x)
+coef k=0 l=0 Lam=2.3: quad=0.469454376178+0.000000000000j formula=0.469454376178+0.000000000000j
+coef k=3 l=1 Lam=5.7: quad=0.384075893349+0.000000000000j formula=0.384075893349-0.000000000000j
+coef k=2 l=4 Lam=11.0: quad=-0.364019197568+0.000000000000j formula=-0.364019197568+0.000000000000j
+coef k=5 l=5 Lam=0.7: quad=0.881200888607+0.000000000000j formula=0.881200888607+0.000000000000j
+proj identity n=4 l=1: |lhs-rhs|=2.36e-16
+proj identity n=7 l=0: |lhs-rhs|=3.51e-16
+proj identity n=5 l=4: |lhs-rhs|=4.17e-17
+R3: max sup_I|Pi| / (b_3 a(delta)) = 0.16095016950867402
+ratio lemma: max rho/s = 0.9999999868746445 (must be < 1)
