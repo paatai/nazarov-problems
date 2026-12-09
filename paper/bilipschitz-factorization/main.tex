@@ -519,7 +519,7 @@ The scripts are in the directory \texttt{code/} that accompanies this paper; the
 
 (c) \emph{Exact models.} For the maps of Proposition~\ref{prop:E}(a) with $n\le50$ and of Proposition~\ref{prop:E}(b) with $|\Lambda|\le100$, $|b|\in\{0.3,0.6,0.9\}$, finite differences reproduce the Beltrami coefficients, and the ratios $|h(z_1)-h(z_2)|/|z_1-z_2|$ on $2\cdot10^5$ random pairs lie in $[L_b^{-1},L_b]$. The functions $\cE_j$ satisfy the Bessel identity of Lemma~\ref{lem:helmholtz} to within $2\cdot10^{-14}$ and $\Delta\cE_j+\lambda\cE_j=0$ to within $3\cdot10^{-9}$ (finite differences).
 
-(d) \emph{Constant-amplitude equation.} Principal solutions of $h_{\bar z}=b\nu_N\chi h_z$, $\chi$ a radial cutoff equal to $1$ on $D(0,3)$ and to $0$ off $D(0,4)$, were computed by a periodic spectral method (Beurling multiplier $\bar\xi/\xi$, Neumann iteration) on $[-8,8)^2$ with $2048^2$ points. The linear coefficients $B(\nu_N\chi)(1)$ and $B(\nu_N\chi)(0)$, which equal the values \eqref{eq:ring} because $\chi$ is radial and, by Theorem~\ref{thm:C}, $B_{D(0,r)}\nu_N(z_0)$ does not depend on $r>1$, are reproduced to within $1.3\cdot10^{-4}$ for $N\le16$ and $1.3\cdot10^{-3}$ for $N=32$. The table lists $D(b)=\log|\partial_zh(1)|-\log|\partial_zh(0)|$ and the first-order value $\operatorname{Re}(bf'(0))$ of \S\ref{sec:proofB}; $D(b)$ grows roughly like $|b|\log N$, as the first-order value does. On $4096^2$ points the values of $D(b)$ in the table change by less than $6\cdot10^{-4}$ for $N\le16$ and by up to $3\cdot10^{-3}$ for $N=32$; on $1024^2$ points they change by up to $6\cdot10^{-2}$ (for $N=32$, $b=0.6$).
+(d) \emph{Constant-amplitude equation.} Principal solutions of $h_{\bar z}=b\nu_N\chi h_z$, $\chi$ a radial cutoff equal to $1$ on $D(0,3)$ and to $0$ off $D(0,4)$, were computed by a periodic spectral method (Beurling multiplier $\bar\xi/\xi$, Neumann iteration) on $[-8,8)^2$ with $2048^2$ points. The linear coefficients $B(\nu_N\chi)(1)$ and $B(\nu_N\chi)(0)$, which equal the values \eqref{eq:ring} because $\chi$ is radial and, by Theorem~\ref{thm:C}, $B_{D(0,r)}\nu_N(z_0)$ does not depend on $r>1$, are reproduced to within $1.3\cdot10^{-4}$ for $N\le16$ and $1.3\cdot10^{-3}$ for $N=32$. The table lists $D(b)=\log|\partial_zh(1)|-\log|\partial_zh(0)|$ and the first-order value $\operatorname{Re}(bf'(0))$ of \S\ref{sec:proofB}; $D(b)$ grows roughly like $|b|\log N$, as the first-order value does. On $4096^2$ points the values of $D(b)$ in the table change by less than $6\cdot10^{-4}$ for $N\le16$ and by up to $3\cdot10^{-3}$ for $N=32$, so for $N=32$ the table gives $D(b)$ to two decimals; on $1024^2$ points they change by up to $6\cdot10^{-2}$ (for $N=32$, $b=0.6$).
 \[
 \begin{array}{c|cc|cc|cc|cc}
  & \multicolumn{2}{c|}{b=0.3} & \multicolumn{2}{c|}{b=-0.3} & \multicolumn{2}{c|}{b=0.6} & \multicolumn{2}{c}{b=-0.6}\\
@@ -527,7 +527,7 @@ N & D(b) & \text{first order} & D(b) & \text{first order} & D(b) & \text{first o
 4 & -0.272 & -0.300 & 0.313 & 0.300 & -0.433 & -0.600 & 0.610 & 0.600\\
 8 & -0.477 & -0.510 & 0.544 & 0.510 & -0.851 & -1.020 & 1.134 & 1.020\\
 16 & -0.675 & -0.713 & 0.753 & 0.713 & -1.286 & -1.426 & 1.579 & 1.426\\
-32 & -0.880 & -0.917 & 0.959 & 0.917 & -1.688 & -1.834 & 1.998 & 1.834
+32 & -0.88 & -0.917 & 0.96 & 0.917 & -1.69 & -1.834 & 2.00 & 1.834
 \end{array}
 \]
 

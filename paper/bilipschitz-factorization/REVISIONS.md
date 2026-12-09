@@ -285,3 +285,117 @@ All other optional suggestions (A1-O1 to A1-O5, A2-O3 to A2-O6) were adopted. No
   - Their outputs are identical to the committed `*_output.txt` except for the runtime lines, so the committed outputs
     were left unchanged.
   - The only change in `code/` is the new `beltrami_fft_grid.py` with its output (item 12).
+
+## Revision 2 (2026-12-09)
+
+- **From** revision 1 (commit cf5e1ae3, 14 pp.): `main.tex` md5 bb57264343313c659bc6147d7f6b4f2d, `main.pdf` md5
+  44f71c04b8b846f7b684dd492b1e0486.
+- **To** revision 2 (14 pp.): `main.tex` md5 836602fc78c3e1695147a091c2b596ce, `main.pdf` md5
+  1090230ae9642ebdea81ae84c86503bf.
+- **Confirmation round on revision 1** (section "Confirmation round (revision 1)" of each report):
+  - `AUDIT_paper_1.md` (md5 4057b8f98a25edcc9fe8c7f61c1a4533): PASS, no required fix.
+  - `AUDIT_paper_2.md` (md5 d5d5e2d89c722679b565aba2c9517e14): FAIL for one problem, with the required fix R3, called
+    "A2-R3" below. The $N=32$ entries of $D(b)$ in the §9(d) table were printed to three decimals, but on grids up to
+    $8192^2$ points their third decimal changes by up to 3 units, and the convergence is not monotone.
+- **Scope.** Revision 2 applies A2-R3 verbatim and changes nothing else in the paper. Two source lines change, l. 522
+  and l. 530. `main.tex` still has 604 lines, so the old and new line numbers agree. A mechanical check confirmed that
+  each "New" text of A2-R3 occurs exactly once in revision 2 (on l. 530 and l. 522) and that neither "Old" text remains.
+
+### 1. A2-R3: the $N=32$ row of the table in §9(d), l. 530 → l. 530
+
+Old:
+```latex
+32 & -0.880 & -0.917 & 0.959 & 0.917 & -1.688 & -1.834 & 1.998 & 1.834
+```
+New:
+```latex
+32 & -0.88 & -0.917 & 0.96 & 0.917 & -1.69 & -1.834 & 2.00 & 1.834
+```
+This is the A2 text, verbatim. Only the four $D(b)$ entries change. The first-order columns are exact values of
+$\operatorname{Re}(bf'(0))$ and keep three decimals, and so do the rows $N\le16$ (A2: "For $N\le16$ no change is
+needed").
+
+| $b$ | old entry | new entry | $2048^2$ | $4096^2$ | $6144^2$ (A1) | $8192^2$ (A2) |
+|---|---|---|---|---|---|---|
+| $0.3$ | $-0.880$ | $-0.88$ | $-0.87961$ | $-0.87661$ | $-0.87695$ | $-0.87694$ |
+| $-0.3$ | $0.959$ | $0.96$ | $0.95929$ | $0.96048$ | $0.96068$ | $0.96073$ |
+| $0.6$ | $-1.688$ | $-1.69$ | $-1.68793$ | $-1.68809$ | $-1.68887$ | $-1.68769$ |
+| $-0.6$ | $1.998$ | $2.00$ | $1.99801$ | $2.00043$ | $1.99989$ | $2.00006$ |
+
+The $2048^2$ and $4096^2$ values are from `code/beltrami_fft_grid_output.txt`. The $6144^2$ values are from
+`AUDIT_paper_1.md` (confirmation round, §(3)), and the $8192^2$ values from `AUDIT_paper_2.md` (confirmation round, §3;
+`code_audit2/fft_n32_grid_output.txt`). Rounded to two decimals, each row gives the new entry on all four grids.
+
+### 2. A2-R3: the grid-dependence sentence of §9(d), l. 522 → l. 522
+
+Old:
+```latex
+and by up to $3\cdot10^{-3}$ for $N=32$;
+```
+New:
+```latex
+and by up to $3\cdot10^{-3}$ for $N=32$, so for $N=32$ the table gives $D(b)$ to two decimals;
+```
+This is the A2 text, verbatim. The rest of the sentence added in revision 1 is kept; it does not mention a number of
+decimals. The sentence now reads: "On $4096^2$ points the values of $D(b)$ in the table change by less than
+$6\cdot10^{-4}$ for $N\le16$ and by up to $3\cdot10^{-3}$ for $N=32$, so for $N=32$ the table gives $D(b)$ to two
+decimals; on $1024^2$ points they change by up to $6\cdot10^{-2}$ (for $N=32$, $b=0.6$)."
+
+No other passage quotes these entries. In `main.tex` and in the text of the PDF, $D(b)$, the word "decimal" and the old
+and new values occur only in §9(d): l. 522, the table header (l. 526) and l. 530.
+
+### 3. `code/beltrami_fft_grid.py`: printed rounding
+
+Each output line ended with the $2048^2$ and $4096^2$ values rounded to three decimals, for every $N$ (for example
+"3 decimals -0.880 / -0.877" for $N=32$, $b=0.3$). The script now rounds them as the table does: to three decimals for
+$N\le16$ and to two for $N=32$. Its docstring says so. Nothing else in the script changed.
+
+Old:
+```python
+            print(f"N={N:2d} b={b:+.1f}: n=1024 {d1:+.5f}  n=2048 {d2:+.5f}  n=4096 {d4:+.5f}"
+                  f"   |D_1024-D_2048| = {abs(d1 - d2):.1e}   |D_4096-D_2048| = {abs(d4 - d2):.1e}"
+                  f"   3 decimals {d2:+.3f} / {d4:+.3f}   ({D[N, 4096, b][1]} iterations at n=4096)")
+```
+New:
+```python
+            dec = 3 if N <= 16 else 2
+            print(f"N={N:2d} b={b:+.1f}: n=1024 {d1:+.5f}  n=2048 {d2:+.5f}  n=4096 {d4:+.5f}"
+                  f"   |D_1024-D_2048| = {abs(d1 - d2):.1e}   |D_4096-D_2048| = {abs(d4 - d2):.1e}"
+                  f"   {dec} decimals {d2:+.{dec}f} / {d4:+.{dec}f}   ({D[N, 4096, b][1]} iterations at n=4096)")
+```
+The script was rerun with its two documented commands, and `code/beltrami_fft_grid_output.txt` was replaced. Compared
+with the revision 1 output, only the rounding column of the four $N=32$ lines and the two runtime lines differ:
+
+| $b$ ($N=32$) | revision 1 output | revision 2 output |
+|---|---|---|
+| $0.3$ | `3 decimals -0.880 / -0.877` | `2 decimals -0.88 / -0.88` |
+| $-0.3$ | `3 decimals +0.959 / +0.960` | `2 decimals +0.96 / +0.96` |
+| $0.6$ | `3 decimals -1.688 / -1.688` | `2 decimals -1.69 / -1.69` |
+| $-0.6$ | `3 decimals +1.998 / +2.000` | `2 decimals +2.00 / +2.00` |
+
+Every five-decimal value, iteration count and maximum is unchanged. `beltrami_fft.py`, the script that generates the
+table, prints the unrounded $2048^2$ values to four decimals and no rounded table, so it was not changed.
+
+### Build and code (revision 2)
+
+- **Build.** Four `pdflatex` passes in a fresh directory in /tmp, at `nice -n 10` with `timeout 600`, all exit with 0.
+  - The final log has no warnings. The only matches for "warning" or "rerun" are package names and the
+    `rerunfilecheck` message that `main.out` has not changed.
+  - There are no undefined references or citations, no overfull or underfull boxes and no rerun request.
+  - The log reports "Output written on main.pdf (14 pages, 447900 bytes)".
+  - A second build gives a PDF identical after normalizing /CreationDate, /ModDate and /ID.
+  - A rebuild of revision 1 in the same environment is identical to the committed revision 1 `main.pdf` after the same
+    normalization.
+- **Numbering and layout.** All 48 labels carry the same numbers and pages as in revision 1; the two `.aux` files differ
+  only in the position of the line `\bibcite{AIM}{AIM}`. Paragraph (d) grows from 8 to 9 lines, so the references
+  break one entry earlier: [AB] now begins p. 14. The paper still has 14 pages.
+- **PDF metadata.** Title "The quasiconformal factorization of Nazarov-Polterovich-Sodin is not uniformly
+  bi-Lipschitz"; Author "Curated by Paata Ivanisvili"; Creator and Producer empty; 14 pages. The author line (l. 44) and
+  the acknowledgment (l. 535) are unchanged.
+- **Code.** All five scripts were rerun from a copy of `code/` in /tmp, one at a time, at `nice -n 10`, restricted to two
+  CPU cores, each under `timeout 600`. All exit with 0.
+  - `residue_formula.py` 5.5 s, `pv_quadrature.py` 40.8 s, `exact_models.py` 1.5 s, `beltrami_fft.py` 69.9 s. Their
+    outputs are identical to the committed ones except for the runtime lines, so the committed outputs were left
+    unchanged.
+  - `beltrami_fft_grid.py 4 8` 174.7 s and `beltrami_fft_grid.py 16 32` 190.0 s. Their combined output replaced the
+    committed one (item 3).

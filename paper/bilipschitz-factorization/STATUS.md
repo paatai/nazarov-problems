@@ -45,26 +45,29 @@
     holds; it remains open, and so does (C¹). We also do not know whether the NPS map satisfies the one-sided bound (Lip)
     … Theorem A does not show that the double logarithm in [NPS, Theorems 1.4 and 3.2] is necessary.") and in §8 ("We
     stress that neither (BL) nor (Lip) is known."; Problems 1 and 2; Remark 8.2: "We have not proved this lower bound.").
-- Paper: `main.tex` / `main.pdf`, revision 1, **14 pp.**, titled "The quasiconformal factorization of
+- Paper: `main.tex` / `main.pdf`, revision 2, **14 pp.**, titled "The quasiconformal factorization of
   Nazarov–Polterovich–Sodin is not uniformly bi-Lipschitz" (short title "The NPS factorization is not uniformly
   bi-Lipschitz"). MSC 2020: Primary 30C62; Secondary 35J15, 58J50, 42B20.
-  - `main.tex` md5 **bb57264343313c659bc6147d7f6b4f2d**, `main.pdf` md5 **44f71c04b8b846f7b684dd492b1e0486**.
-  - Revision 0 (commit c57f9973) had `main.tex` md5 57bb93b9808f4afaab1162b701f81289 and `main.pdf` md5
-    74c974fa5ed82e2c4b7bc7e498464573, also 14 pp. `REVISIONS.md` lists every change from revision 0 to revision 1,
-    with the audit item, the line numbers and the exact old and new text.
+  - `main.tex` md5 **836602fc78c3e1695147a091c2b596ce**, `main.pdf` md5 **1090230ae9642ebdea81ae84c86503bf**.
+  - Revision 1 (commit cf5e1ae3) had `main.tex` md5 bb57264343313c659bc6147d7f6b4f2d and `main.pdf` md5
+    44f71c04b8b846f7b684dd492b1e0486. Revision 0 (commit c57f9973) had `main.tex` md5 57bb93b9808f4afaab1162b701f81289
+    and `main.pdf` md5 74c974fa5ed82e2c4b7bc7e498464573. Both also had 14 pp. `REVISIONS.md` lists every change from
+    revision 0 to revision 1 and from revision 1 to revision 2, with the audit item, the line numbers and the exact old
+    and new text.
   - The author line is `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (amsart), with no affiliation, address or
     email; `\NoCaseChange` is the LaTeX kernel command and is not defined in the file. The PDF Author is "Curated by Paata
     Ivanisvili"; Creator and Producer are empty; Title is the paper title (with hyphens: "Nazarov-Polterovich-Sodin").
     hyperref is loaded with `hidelinks` and `hypertexnames=false`. The preamble follows `paper/reflectionless-products/`
     (amsart, one shared counter, lettered environments `thmL` and `propL`), plus a separately numbered `problem`
     environment.
-  - Revision 1 was built in /tmp with four pdflatex passes (pdfTeX 1.40.25, TeX Live 2023), at `nice -n 10` with
+  - Revision 2 was built in /tmp with four pdflatex passes (pdfTeX 1.40.25, TeX Live 2023), at `nice -n 10` with
     `timeout 600`.
     - The log has no warnings, no undefined references or citations, no over- or underfull boxes and no rerun request.
-    - The log reports "Output written on main.pdf (14 pages, 447820 bytes)".
+    - The log reports "Output written on main.pdf (14 pages, 447900 bytes)".
     - Only `main.pdf` was copied back; there are no auxiliary files in the directory.
     - A second build from the same `main.tex` gives a PDF that differs only in /CreationDate, /ModDate and /ID.
-    - All 48 `\newlabel` numbers are the same as in revision 0; only page positions moved.
+    - All 48 `\newlabel` numbers are the same as in revisions 0 and 1, and their pages are the same as in revision 1.
+      The only layout change from revision 1 is that the references break one entry earlier ([AB] now begins p. 14).
   - The only mention of companies or software agents is the required last line before the bibliography (unnumbered
     Acknowledgments subsection), in the required wording. A search for company, product and lab names and for e-mail
     addresses finds nothing else in `main.tex`, the PDF text, `code/`, `REVISIONS.md` or this file.
@@ -87,7 +90,8 @@
     - §7: (7.1) Helmholtz polynomials, Lemma 7.2, Lemma 7.3 (blow-up); §7.2 first proof of Theorem A, Remark 7.4;
       §7.3 Lemma 7.5 (Runge), second proof of Theorem A, Remark 7.6;
     - §8: the doubling exponent, Proposition 8.1 ((Lip) suffices), Problems 1, 2, Remark 8.2 (missing lemma);
-    - §9: numerical checks (a)–(d) with a table (since revision 1, (d) also states the grid dependence of the table).
+    - §9: numerical checks (a)–(d) with a table (since revision 1, (d) also states the grid dependence of the table;
+      since revision 2, the table gives the N = 32 entries of D(b) to two decimals).
 - Written from `targets/bilipschitz-factorization/`: `NOTE.md`, `AUDIT.md`, `constructor_A.md` (md5
   8aac2c0ff06299c61d2ae9a23db10fd4), `audit_hostile.md` (md5 974f7deb43e296c96733826b5b7845ef), `blind_reconstruction.md`
   (md5 e8d83d6a8f60d7037a2af4e61c721f63); methods of the scripts in `code_A/`, `code_hostile/`, `code_blind/`. Numbering
@@ -180,6 +184,19 @@ lines and the exact old and new text.
 - **Not adopted:** the forced-phase clause of A2-O1, which contradicts A1-R1. A2-O1's other points and all of A2-O2
   are contained in the A1-R1 and A1-R2 texts.
 
+## Paper-audit fix (revision 2)
+In the confirmation round on revision 1, paper audit 1 passed the paper. Paper audit 2 failed it for one reason: the
+N = 32 entries of D(b) in the §9(d) table were printed to three decimals, but on grids up to 8192² their third decimal
+changes by up to 3 units. Revision 2 applies that audit's fix R3 verbatim and changes nothing else in the paper.
+`REVISIONS.md` (section "Revision 2") gives the exact old and new text.
+- l. 530, the N = 32 row of the table: the D(b) entries −0.880, 0.959, −1.688, 1.998 become −0.88, 0.96, −1.69, 2.00.
+  The first-order columns and the rows N ≤ 16 keep three decimals.
+- l. 522, the grid-dependence sentence of revision 1: "and by up to $3\cdot10^{-3}$ for $N=32$;" becomes "and by up to
+  $3\cdot10^{-3}$ for $N=32$, so for $N=32$ the table gives $D(b)$ to two decimals;". The rest of the sentence is kept.
+- No other passage of the paper quotes these entries.
+- `code/beltrami_fft_grid.py` now rounds the N = 32 values to two decimals in its printed summary, as the table does
+  (it printed three decimals for every N). It was rerun, and its stored output was replaced.
+
 ## Contents and status of the results
 Numbering is as in the compiled paper. "Verified" refers to `AUDIT.md` (hostile audit + blind reconstruction H1–H5 +
 coordinator's verdict). "Hostile only" means VALID in the hostile audit but not among H1–H5; "blind only" means proved in
@@ -215,15 +232,19 @@ the blind reconstruction and not audited by the hostile audit.
 | §9 | numerical checks (a)–(d); grid dependence of the table in (d) | `code/` | evidence only |
 
 ## Items flagged for the paper auditors
-For the confirmation of revision 1, `REVISIONS.md` lists every change.
-- Not verbatim from the audits:
+For the confirmation of revision 2, `REVISIONS.md` (section "Revision 2") lists the only change: paper audit 2's
+confirmation-round fix R3, applied verbatim, with the matching change of the printed rounding in
+`code/beltrami_fft_grid.py` (see "Paper-audit fix (revision 2)" above). The notes below were written for the
+confirmation of revision 1, for which `REVISIONS.md` (section "Revision 1") lists every change.
+- Revision 1, not verbatim from the audits:
   - A1-R3: the parenthesis after "classical" is expanded by A1-O2; all words of the R3 text are kept.
   - A1-O1: "The first of our two proofs rests on …".
   - Lemma 2.2(a): A1-O4 and A2-O4 are merged into one rewrite.
   - The A1-O3 sentence in Remark 8.2 and the A2-O5 sentence in §9(d) are in the writer's wording, since the audits give
     no text.
 - The new references [BN], [Bo] and [Na] were not accessed (item 5).
-- Items 1–8 below were written for the audits of revision 0. They are updated only where revision 1 changed them.
+- Items 1–8 below were written for the audits of revision 0. They are updated only where revisions 1 and 2 changed
+  them.
 
 1. **Not covered by both pre-paper audits.**
    - Hostile only: Theorem B (constructor Theorem 5), Proposition F (constructor Corollary 2.3, with the fix), Proposition
@@ -275,7 +296,8 @@ For the confirmation of revision 1, `REVISIONS.md` lists every change.
    maximizes |Bν(z₀)|), A12 (heuristic exponent, wrong per the hostile audit).
 8. **Numerical scripts:** the four revision-0 scripts in `code/` were written for the paper; their methods follow
    `code_hostile/fft_beltrami.py`, `code_hostile/check_residue.py`, `code_hostile/check_models.py` and `code_A/`. The table
-   in §9(d) reproduces the hostile audit's table (hostile §6) to three decimals. The docstring of `beltrami_fft.py` was
+   in §9(d) reproduces the hostile audit's table (hostile §6) to three decimals; since revision 2, its N = 32 entries of
+   D(b) are the hostile values rounded to two decimals. The docstring of `beltrami_fft.py` was
    corrected after its run (the annulus term vanishes by Theorem C; it is not O(3^{−2N})), which does not change its
    output. Cross-references in `residue_formula.py`, `pv_quadrature.py` and `exact_models.py` were corrected to the
    compiled numbering (Remark 5.2, Lemma 7.2, 𝓔_j), and these three scripts were rerun; their outputs changed only in
@@ -284,6 +306,10 @@ For the confirmation of revision 1, `REVISIONS.md` lists every change.
      2048² and 4096² points. Its result is the new last sentence of §9(d); the table itself is unchanged.
    - The four revision-0 scripts were rerun unchanged for revision 1. Their outputs agree with the stored ones except
      for the printed runtimes.
+   - Revision 2 rounds the N = 32 entries of D(b) in the table to two decimals (paper audit 2, confirmation round, R3).
+     `beltrami_fft_grid.py` now prints the same rounding (two decimals for N = 32, three for N ≤ 16); it was rerun and
+     its stored output replaced. `beltrami_fft.py`, which generates the table, prints the unrounded 2048² values to
+     four decimals and was not changed.
 
 ## Credits (as printed in §1.5)
 As in `audit_hostile.md` §§9–10 and `AUDIT.md`, with the changes of paper audit 1 (R3, O2) made in revision 1.
@@ -310,8 +336,14 @@ quoted; neither applies to μ_F.
 - Paper audits of revision 0, independent of each other:
   - `AUDIT_paper_1.md`: PASS WITH FIXES, required R1–R4, optional O1–O5.
   - `AUDIT_paper_2.md`: PASS WITH FIXES, required R1–R2, optional O1–O6.
-- Revision 1 (this version) applies all required fixes and the optional suggestions listed in `REVISIONS.md` (see
-  "Paper-audit fixes (revision 1)" above). It awaits confirmation by both paper auditors.
+- Revision 1 (commit cf5e1ae3) applies all required fixes and the optional suggestions listed in `REVISIONS.md` (see
+  "Paper-audit fixes (revision 1)" above).
+- Confirmation round on revision 1, sections "Confirmation round (revision 1)" of the two reports:
+  - `AUDIT_paper_1.md`: PASS, no required fix.
+  - `AUDIT_paper_2.md`: FAIL for one reason, the precision of the N = 32 entries of D(b) in the §9(d) table; required
+    fix R3.
+- Revision 2 (this version) applies R3 verbatim and changes nothing else in the paper (see "Paper-audit fix
+  (revision 2)" above). It awaits confirmation by both paper auditors.
 
 ## References
 Twenty-one items: the eighteen of revision 0, and [BN], [Bo], [Na], added in revision 1 (paper audit 1, O2). Each of the
@@ -349,9 +381,11 @@ year. Each of the six arXiv identifiers and versions was checked against the arX
 ## Reproducibility (`code/`)
 Python 3.12.3 with mpmath 1.3.0, numpy 2.5.5 and scipy 1.18.1; the output of each script `X.py` is `X_output.txt` next to
 it; the directory is 64 KB. Evidence only; no proof uses it. All runs at `nice -n 10` with at most two threads; runtimes
-are those printed at the end of each output (wall clock). For revision 1 the four revision-0 scripts below were rerun
-unchanged (copies in /tmp, under `timeout 600`). Their outputs agree with the stored ones line by line, except for the
-printed runtimes, so the stored outputs were kept.
+are those printed at the end of each output (wall clock). For revision 2 all five scripts were rerun from copies in /tmp,
+one at a time, under `timeout 600` and restricted to two CPU cores; all exit with 0. The outputs of the four revision-0
+scripts agree with the stored ones line by line, except for the printed runtimes (this time 5.5 s, 40.8 s, 1.5 s and
+69.9 s), so the stored outputs were kept, as in revision 1. The output of `beltrami_fft_grid.py`, whose printed rounding
+changed, was replaced (see below).
 - `residue_formula.py` (5.5 s; §9(a), Theorem C, Remark 5.2): the right-hand side of (1.5) at 50 digits, residues as
   Cauchy integrals (trapezoidal rule); ring values for N ∈ {2, …, 6, 8, 10, 16, 32, 64}, max deviation 1.6e−50 (N = 64);
   six two-level cases, max deviation 5.6e−50.
@@ -365,16 +399,23 @@ printed runtimes, so the stored outputs were kept.
 - `beltrami_fft.py` (70.4 s; §9(d), Theorem B): periodic spectral solver on [−8, 8)² (and [−12, 12)²), multiplier ξ̄/ξ,
   Neumann iteration; first-order coefficients reproduced to 1.3e−4 (N ≤ 16) and 1.3e−3 (N = 32) on the 2048² grid;
   annulus terms ≤ 4.3e−17; the table of D(b) for N ∈ {4, 8, 16, 32}, b ∈ {±0.3, ±0.6} (and b = 0.3i).
-- `beltrami_fft_grid.py` (revision 1, paper audit 2 O5; 193.4 s + 194.0 s; §9(d), last sentence): the table entries of
-  `beltrami_fft.py` on 1024², 2048² and 4096² points (same box [−8, 8)², same solver).
+- `beltrami_fft_grid.py` (revision 1, paper audit 2 O5; printed rounding changed in revision 2; 174.7 s + 190.0 s;
+  §9(d), last sentence): the table entries of `beltrami_fft.py` on 1024², 2048² and 4096² points (same box [−8, 8)²,
+  same solver).
   - The 2048² values are those of the table.
-  - Changes on 4096² points: at most 5.1e−4 for N ≤ 16 (N = 4, b = −0.6), and up to 3.0e−3 for N = 32 (b = 0.3). The
-    printed N = 32 entries −0.880, 0.959, 1.998 would read −0.877, 0.960, 2.000 on the finer grid; the table was not
-    changed.
+  - Changes on 4096² points: at most 5.1e−4 for N ≤ 16 (N = 4, b = −0.6), and up to 3.0e−3 for N = 32 (b = 0.3).
   - Changes on 1024² points: up to 6.1e−2 (N = 32, b = 0.6).
+  - Each line also prints the 2048² and 4096² values rounded as in the table: to three decimals for N ≤ 16 and, since
+    revision 2, to two decimals for N = 32 (revision 1 printed three decimals for every N). For N = 32 both grids give
+    −0.88, 0.96, −1.69, 2.00, the entries of the table. Paper audit 2 obtained the same roundings on 8192² points with
+    its own solver, and paper audit 1 on 6144² and 8192² points. At three decimals the N = 32 values differ by up to 3
+    units between grids (−0.880 on 2048² and −0.877 on 4096² points for b = 0.3).
+  - Compared with the revision 1 output, only this rounding column of the four N = 32 lines and the two runtime lines
+    changed; every five-decimal value, iteration count and maximum is the same.
   - The stored output comes from two runs (N ∈ {4, 8} and N ∈ {16, 32}), so that each stays below ten minutes. A
     4096² solve takes about 41 s and 1.8 GB.
 
 ## Status
-**Revision 1 — awaiting confirmation by both paper auditors.** N082 PARTIAL (modest): the NPS map is not uniformly bi-Lipschitz
-(Theorem A); the question as posed, (BL) and (C¹), and the one-sided bound (Lip) for the NPS map remain open.
+**Status: revision 2 — awaiting confirmation by both paper auditors.** N082 PARTIAL (modest): the NPS map is not
+uniformly bi-Lipschitz (Theorem A); the question as posed, (BL) and (C¹), and the one-sided bound (Lip) for the NPS map
+remain open.
