@@ -1,0 +1,8 @@
+a=1413/5000 b=751/2000  window W=(1.134940, 1.157923)  nonempty=True
+  number of (n,m) with n<=80: 0
+a=283/1000 b=3/8  window W=(1.132000, 1.157333)  nonempty=True
+  n=4 m=5 rho_n=1.156140  gap of S(1): (4.596146e-03, 4.599016e-03) width 2.869e-06  below 0.01: True
+  number of (n,m) with n<=80: 1
+main pair: n=97 m=125 rho_n=1.154897361 (exact check passed)  gap of S(1) at about 10^-53.4, width 10^-56.2
+main pair: n=128 m=165 rho_n=1.149751962 (exact check passed)  gap of S(1) at about 10^-70.4, width 10^-72.8
+main pair: n=159 m=205 rho_n=1.144629489 (exact check passed)  gap of S(1) at about 10^-87.4, width 10^-89.9

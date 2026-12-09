@@ -1,0 +1,4 @@
+M1_zero_move_full_hulls    verify_cert.py: cells_failing_V=0 nonempty=2000          indep_verify.py: REJECTED: AssertionError: (0, 0)
+M2_fake_component          verify_cert.py: cells_failing_V=1 nonempty=2000          indep_verify.py: cells_failing=1
+M3_a_quarter               verify_cert.py: cells_failing_V=960 nonempty=2000        indep_verify.py: cells_failing=960
+M4_drop_move_11            verify_cert.py: cells_failing_V=100 nonempty=2000        indep_verify.py: cells_failing=100

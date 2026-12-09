@@ -1,0 +1,19 @@
+# indep_verify.py runs Wed Dec  9 10:02:31 PM UTC 2026
+{"certificate": "../code_A/cert_02826_03755.json", "a": "1413/5000", "b": "751/2000", "box": null, "cells": 2000, "child_images": 1209834, "cells_failing": 0, "first_failures": [], "secs": 19.1, "min_robustness_radius": 9.997558336749535e-13, "cell_of_min_radius": 422}
+{"certificate": "../code_A/cert_0283_0375.json", "a": "283/1000", "b": "3/8", "box": null, "cells": 2000, "child_images": 1287696, "cells_failing": 0, "first_failures": [], "secs": 19.4, "min_robustness_radius": 9.997549663132155e-13, "cell_of_min_radius": 1197}
+{"certificate": "../code_A/cert_02826_03755_m6.json", "a": "1413/5000", "b": "751/2000", "box": null, "cells": 2000, "child_images": 1209722, "cells_failing": 0, "first_failures": [], "secs": 18.2, "min_robustness_radius": 9.99999999583799e-07, "cell_of_min_radius": 413}
+{"certificate": "../code_A/cert_02826_03755_m6.json", "a": "1413/5000", "b": "751/2000", "box": ["2825999/10000000", "2826001/10000000", "3754999/10000000", "3755001/10000000"], "cells": 2000, "child_images": 1208881, "cells_failing": 0, "first_failures": [], "secs": 16.5}
+# pointwise checks of the m6 family at the 4 box corners and 3 interior points
+{"certificate": "../code_A/cert_02826_03755_m6.json", "a": "2825999/10000000", "b": "3754999/10000000", "box": null, "cells": 2000, "child_images": 1209722, "cells_failing": 0, "first_failures": [], "secs": 15.8}
+{"certificate": "../code_A/cert_02826_03755_m6.json", "a": "2825999/10000000", "b": "3755001/10000000", "box": null, "cells": 2000, "child_images": 1209722, "cells_failing": 0, "first_failures": [], "secs": 15.9}
+{"certificate": "../code_A/cert_02826_03755_m6.json", "a": "2826001/10000000", "b": "3754999/10000000", "box": null, "cells": 2000, "child_images": 1209722, "cells_failing": 0, "first_failures": [], "secs": 16.0}
+{"certificate": "../code_A/cert_02826_03755_m6.json", "a": "2826001/10000000", "b": "3755001/10000000", "box": null, "cells": 2000, "child_images": 1209722, "cells_failing": 0, "first_failures": [], "secs": 16.1}
+{"certificate": "../code_A/cert_02826_03755_m6.json", "a": "28260007/100000000", "b": "37549993/100000000", "box": null, "cells": 2000, "child_images": 1209722, "cells_failing": 0, "first_failures": [], "secs": 17.4}
+{"certificate": "../code_A/cert_02826_03755_m6.json", "a": "7064999/25000000", "b": "4693751/12500000", "box": null, "cells": 2000, "child_images": 1209722, "cells_failing": 0, "first_failures": [], "secs": 17.0}
+{"certificate": "../code_A/cert_02826_03755_m6.json", "a": "282600031/1000000000", "b": "375499917/1000000000", "box": null, "cells": 2000, "child_images": 1209722, "cells_failing": 0, "first_failures": [], "secs": 16.6}
+# pointwise checks just outside the box (+-3e-7, where box bounds fail) and at +-1e-6 (float probe fails)
+{"certificate": "../code_A/cert_02826_03755_m6.json", "a": "2826003/10000000", "b": "3755003/10000000", "box": null, "cells": 2000, "child_images": 1209722, "cells_failing": 0, "first_failures": [], "secs": 16.2}
+{"certificate": "../code_A/cert_02826_03755_m6.json", "a": "2825997/10000000", "b": "3754997/10000000", "box": null, "cells": 2000, "child_images": 1209722, "cells_failing": 0, "first_failures": [], "secs": 16.4}
+{"certificate": "../code_A/cert_02826_03755_m6.json", "a": "282601/1000000", "b": "375501/1000000", "box": null, "cells": 2000, "child_images": 1209722, "cells_failing": 65, "first_failures": [371, 372, 373, 374, 375, 376, 377, 378, 379, 380], "secs": 15.9}
+{"certificate": "../code_A/cert_02826_03755_m6.json", "a": "282599/1000000", "b": "375501/1000000", "box": null, "cells": 2000, "child_images": 1209738, "cells_failing": 141, "first_failures": [371, 372, 373, 374, 375, 376, 377, 378, 379, 380], "secs": 15.4}
+DONE

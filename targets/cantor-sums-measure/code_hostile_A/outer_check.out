@@ -1,0 +1,6 @@
+{"certificate": "../code_A/cert_02826_03755.json", "test": "F_i inside X_{n,m}(rho), all cells, 3 rho per cell", "n": 10, "m": 13, "violations(>1e-12)": 0, "max_uncovered": 0.0, "where": null, "secs": 0.8}
+{"test": "deep check on selected cells", "cells_tested": 231, "n": 20, "m": 26, "violations(>1e-12)": 0, "max_uncovered": 0.0, "where": null, "max_components_of_X": 5, "secs": 0.1}
+{"rho": 1.0, "n": 20, "m": 26, "components_of_X": 1, "measure_of_X": 2.0, "gaps_in_[0,0.0101]": 0, "gaps_in_[0.0101,1.9899]": 0, "gaps_in_[1.9899,2]": 0, "largest_gap_near_0": null, "highest_gap_below_0.0101": null, "largest_gap_middle": null}
+{"certificate": "../code_A/cert_0283_0375.json", "test": "F_i inside X_{n,m}(rho), all cells, 3 rho per cell", "n": 10, "m": 13, "violations(>1e-12)": 0, "max_uncovered": 0.0, "where": null, "secs": 0.9}
+{"test": "deep check on selected cells", "cells_tested": 258, "n": 20, "m": 26, "violations(>1e-12)": 0, "max_uncovered": 0.0, "where": null, "max_components_of_X": 125, "secs": 0.2}
+{"rho": 1.0, "n": 20, "m": 26, "components_of_X": 5, "measure_of_X": 1.9999885228357064, "gaps_in_[0,0.0101]": 2, "gaps_in_[0.0101,1.9899]": 0, "gaps_in_[1.9899,2]": 2, "largest_gap_near_0": [0.004596146468283624, 0.004599015759356999], "highest_gap_below_0.0101": [0.009231003646018, 0.009233872937091374], "largest_gap_middle": null}
