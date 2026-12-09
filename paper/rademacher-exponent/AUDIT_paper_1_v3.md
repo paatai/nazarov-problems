@@ -264,3 +264,40 @@ My script adds three checks:
 - **[3]** An exhaustive computation of d_{Ω₁} for all 65,535 events of the model with 4 signs. Eigenvalues equal to p/2 are treated exactly. The atoms give d = s − 1, and d = log₂(1/p) is attained, as in Remark 10.8(c).
 
   This last check is informational only, because c₀ is not explicit. The largest excess of d over log₂(1/p) is 1, at p = 1/2, which is consistent with Lemma 10.2(b).
+
+## Confirmation round (version 3, revision 1)
+
+- Revision checked: commit e3d120b6. md5 checked at the start and again at the end: `main.tex` eb4fa1eba1f073af2aa15141cd09a808, `main.pdf` ac73095a4777d71090450d6a1f3481b6. As stated in the brief, the PDF is in the working tree and is not committed.
+- Read: `REVISIONS.md`, section "Version 3, revision 1", and the text diff `git diff 6e944e7e e3d120b6 -- paper/rademacher-exponent/main.tex`. The diff has 7 one-line hunks, with 7 insertions and 7 deletions. I read the other auditor's report only as far as `REVISIONS.md` and the brief describe it.
+
+### Verdict: PASS
+
+Both required fixes are resolved, and the five optional changes are applied with my texts and introduce no error. Nothing else in `main.tex` changed. The fresh build is clean, with 33 pages.
+
+**Required fix R1** (§11, the paragraph after Problem 11.7, l. 1400): resolved. Auditor 2's wording is acceptable. The new sentence reads: "Heuristically, as in Heuristic 8.8, a step at a single scale fills the holes of at most one level of a Cantor-type set with hole density η, or of a twisted version of it, and so gains about ηx; for η of order 1/n, below the range η ≥ K log n/n of Heuristic 7.7, a gain (c log n/n)x would therefore require filling holes at about log n levels at once."
+- It is labelled as a heuristic.
+- It states the mechanism of Heuristic 8.8 (one level per single-scale step, gain about ηx), and it draws the "about log n levels" conclusion only for η of order 1/n. It says explicitly that this is below the range η ≥ K log n/n of Heuristic 7.7, which removes the contradiction my fix targeted. For η in that range the sentence no longer claims anything, and indeed one level gives about ηx ≥ K(log n/n)x there.
+- "Or of a twisted version of it" agrees with the record (`constructor_C.md` §5.5(2) states the claim for twisted Cantor sets with η = C/n). It also agrees with the next sentence of the paragraph. The length-scale argument of Heuristic 8.8 is the same in rotated sections, and the quantities that fix the scale are invariant under rotating the sections (the paragraph after Proposition 11.3).
+- My text also named the lower limit η > 4/n of Example 7.2. Leaving it out is acceptable in a labelled heuristic stated up to orders of magnitude.
+
+**Required fix R2** (abstract, l. 57): resolved, with exactly my text ("on which, heuristically, the spreading scheme is slow").
+
+**Optional changes.** Each uses exactly my text, and none introduces an error.
+- **(a)** Theorem 1.6, l. 158: "(namely d = d_{Ω₁}, defined in Section 10)". d_{Ω₁} is defined in §10.2, Lemma 10.2(b) gives 0 ≤ d_{Ω₁} < c₀⁻¹ log(6/p), and §10.3 proves the theorem with this d. So the statement now supports its uses in Corollaries 10.5(a) and 10.6, Remarks 10.7(a) and 10.8(b), and Proposition 11.3.
+- **(b)** §1.2, l. 155: "on which, heuristically, the spreading scheme is slow (Heuristics 7.7 and 8.8)". Correct.
+- **(c)** §1.5, l. 187: "it reduces to Remark 8.9 up to the constant factor". Correct, since 10·4^s against 2^s gives the same exponent 2s + 1.
+- **(d)** Proposition 11.3, proof of (d), l. 1316: "where A ≥ 2 is the constant of Theorem 2.6". Correct: the A of Proposition 6.1 is the constant of Theorem 2.6.
+- **(e)** Organization, l. 195: "with the shape of a counterexample (Proposition 11.3) and a reduction of Problem 7.4 (Proposition 11.6)". Correct.
+- My suggestion (f) concerned `STATUS.md` only and was not applied to the paper, which is fine.
+
+**Nothing else changed.**
+- The 7 hunks are exactly R1, R2 and (a)–(e).
+- The author line (l. 47), `pdfauthor` (l. 7) and the acknowledgment line (l. 1407) are unchanged; the acknowledgment has the same md5 as before.
+- `code/` is unchanged (`check_v3.py` 743df9d6…, `check_v3.txt` 856fd32f…), so no rerun is needed.
+- In `STATUS.md`, only the status line changed.
+
+**Build** (fresh copy in /tmp/audit1_v3r1, nice 10, timeout 600).
+- Three pdflatex passes, each with exit code 0. LaTeX and package warnings per pass: 606, 2, 0. The first pass has only undefined references, and the second only the two standard rerun notices.
+- The final log has no warnings, no overfull or underfull boxes, and no undefined references or citations.
+- pdfinfo: 33 pages; the Author is "Curated by Paata Ivanisvili"; Creator and Producer are empty; there is no custom metadata and no metadata stream. The size is 703,722 bytes, the same as the working-tree `main.pdf`. I did not diff the PDFs.
+- All 99 label numbers are the same as in the draft build. The only page change is that Problem 11.4 moves from p. 30 to p. 31.
