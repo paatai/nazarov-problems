@@ -339,3 +339,71 @@ Theorem F. It uses C = 34(1+L²) after Theorem F, in the abstract and in §10, a
   - Both reruns are byte-identical to the committed outputs (`code_audit1_v2/code_rerun.txt`).
 - **Independent recheck.** `code_audit1_v2/constants_recheck.py` recomputes the constants of §9 and Remark 10.1 independently,
   in exact arithmetic where possible. All of them hold.
+
+## Confirmation round (version 2, revision 1)
+
+- **Revision checked.** Commit 768c7c96.
+  - `main.tex` md5 e1ffcea020c515360c462c42a796fa00 (matches) and `main.pdf` md5 c3157a38172092712c46212567e50904 (matches);
+    22 pp.
+  - This report as committed: md5 58d4f13cc2314db4f06b1be1f671581a, as cited in `REVISIONS.md`.
+- **Sources read.** `REVISIONS.md` ("Version 2, revision 1") and the text diff of `main.tex` between b7df0563 and 768c7c96. I did
+  not read the other audit beyond the quotations in `REVISIONS.md`.
+- **Lines changed.** Exactly ten: l. 52, 74, 126, 197, 217, 636, 744, 753, 818 and 831. No line was added or removed.
+
+### Verdict: PASS
+
+**1. R1 is applied verbatim.**
+- L. 197 now reads "The cones $T_j$ and the maps $\Theta_j$ may vary with $j$.", followed by the unchanged sentence on uniformity
+  over p.
+- "Tangent cone" now occurs only in the description of [KL] in §1.4 and in Remark G.5 [sketch]. No false claim remains.
+
+**2. The other changes are correct and add no error or overclaim.**
+- **Abstract (l. 52) and §1.1 (l. 74).** Theorem G is now attributed to iterating the one-sided Euler defect criterion
+  (Theorem E). That is what §9.6 does: Corollary 9.5, with Lemma 9.9 and Lemma 2.3.
+  - Neither §9.6 nor §9.7 uses Theorem F or Lemmas 9.6–9.7, except Remark G.5 [sketch].
+  - "As a consequence" is gone.
+  - "Dini-close in this sense" still refers to the kept sentence that introduces E_F.
+  - The deleted sentence on the method of Theorem A is not needed in the abstract, since §1.4 describes the method.
+- **L. 126.** Correct. In each admissible frame and for δ ≤ 4t, ess sup over B(0,4t) ≥ ess sup over B(0,δ) ≥ −2δ Lip F.
+  Letting δ → 0 gives ≥ 0, so the infimum is ≥ 0.
+- **L. 217.** This is my O1 wording, and it matches [ZZ, proof of Lemma 3.3].
+- **L. 636.** "≤Λδ" is correct, including for Λ = 0.
+- **L. 744.** Correct, since (c₂s, 2s] ⊂ [c₂s/2, 2s].
+- **L. 753.** The numbering note is accurate. G.1–G.5 are Remark G.1, Corollaries G.2–G.4 and Remark G.5, and Lemmas 9.11, 9.12
+  and Remark 9.13 are numbered within §9.
+- **L. 818 (Remark 9.13).** Checked against [ZZ, Definition 1.1] in the arXiv source: φ(x′) ≥ −|x′|ω(|x′|) for |x′| < r₀, with ω
+  and r₀ the same at every boundary point.
+  - Rescaling by λ → 0, the condition holds at the boundary points of λ⁻¹Ω, on balls of radius r₀/λ, with ω(λ·) → 0.
+  - So every boundary point of a blow-up limit has a supporting hyperplane. The hyperplane is not vertical, because the limit is a
+    Lipschitz epigraph.
+  - An open set with a supporting hyperplane at each boundary point is convex.
+  - The blow-up limits are:
+    - {y_d > g + ∇φ(0)·y′} in G.3;
+    - T itself in G.4;
+    - {y₃ > |y′|ψ(θ − ϑ₀)} in G.2, where ϑ₀ = lim_{r→0} ϑ(r) exists because ∫₀ μ(s)ds/s < ∞.
+  - |y′|ψ(θ) is convex if and only if ψ + ψ″ ≥ 0.
+  - The new text is correct.
+  - Optional precision: the passage to the limit also uses that r₀ does not depend on the point, which [ZZ, Definition 1.1]
+    provides. With radii that depend on the point, a nonconvex cone with ψ > 0 would satisfy the paraphrased condition with
+    ω(ρ) = √ρ. To say so, replace `where $\omega(0+)=0$ and $\omega$ does not depend on the point` by
+    `for $|y'|<r_0$, where $\omega(0+)=0$ and $\omega$ and $r_0$ do not depend on the point`, and replace
+    `Since $\omega$ does not depend on the point` by `Since $\omega$ and $r_0$ do not depend on the point`.
+    This is not required, because the cited definition contains it and the conclusion is right.
+- **L. 831.** The qualification is correct and consistent with l. 183 and l. 837. The family {g_n} ∪ {0} with
+  g_n = n⁻¹|y′| sin(n²θ) is compact, but Lip g_n ≥ n.
+- **Suggestions not adopted.** These choices are reasonable. The reviser's objection to my O4 is correct: if
+  {y′ : (y′, f(y′)) ∈ B} is disconnected, φ can be linear on the component containing 0 and affine on another.
+
+**3. Build and checks.**
+- **Build.** A fresh /tmp build with four passes; every pass exited with status 0.
+  - The log has no LaTeX warnings, no undefined references or citations, no underfull boxes and no rerun request.
+  - It has one `Overfull \vbox (3.21811pt too high) has occurred while \output is active`, on p. 1, under 10pt. On the rendered
+    p. 1 the first-page footnotes sit just below the quotation, with no overlap.
+- **Reproducibility.** The build is identical to the committed `main.pdf` after masking /CreationDate, /ModDate and /ID (masked md5
+  aa9edbfabce1c9c1d3b7b986e1e14fab).
+- **PDF.** 22 pp., letter size. Title as in the paper, Author "Curated by Paata Ivanisvili", and Subject, Keywords, Creator and
+  Producer empty. There are no "??".
+- **Labels.** All 79 labels have the same numbers as in version 2. Only the page of Remark G.5 changes, from 20 to 21.
+- **Author line and acknowledgment.** The author line (l. 47), `pdfauthor` (l. 5) and the acknowledgment (l. 863–864) are
+  unchanged. The name search finds only the acknowledgment line, and there are no e-mail addresses.
+- **`code/`.** It is unchanged (md5s as in §6), and both reruns are byte-identical to the committed outputs.
