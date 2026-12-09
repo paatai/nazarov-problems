@@ -1279,6 +1279,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper v4 drafted (12:41 PT; 47 pp.; md5 476d5ab6… / 207eeea8…; check_v4.py 48 checks pass; flagged: Lemma 11.7 gives 3ν/4 → log(8/ν); Thm 1.7(b)
   (8AN) and constants in Cor. 11.22, Rem. 11.9(ii) are the writer's derivations; D9 (Prop. 13.7) conditional; Haemers cited via DSV; §12 reports 44 atom
   cases (not 60); † items one audit pass only). Source, STATUS, code committed (PDF held back); paper audits v4 launched.
+  Paper audit 1 v4 (13:06 PT, bc-09eebe40…): PASS WITH FIXES (R1–R11): Prop. 11.20 restatements omit the absolutely-continuous-twist hypothesis (R3 also
+  b = 0); spectrum claims need 'together with 0'; π²g³/6 is the smallest value found; §12 numerics are the constructor's (50-digit), 44 runs = 32 distinct
+  cases, 14–26 starts per measure, winning-set description corrected; [FPS] mis-cited for projective planes. check_v4.py byte-identical. Awaiting audit 2.
 - boundary-doubling-lipschitz (N099, third pass): constructor C (bc-f0d0d06e…): log-spiral vertices (Mellin–Floquet spectral gap), then C¹ in ℝ³.
   Constructor C done (12:01 PT; unaudited; 661 lines): Thm S (pencil spectrum in a double sector of half-angle θ_* = arctan(|β|m_X), |Re μ| ≥ γ₁,
   resolvent bounds), Thm X (Mellin–Floquet expansion), Thm D (dichotomy: bounded doubling index unless infinite-order vanishing), Thm U + Cor. U.1

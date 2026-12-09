@@ -1,0 +1,108 @@
+N=10 R=512
+e (mu=2^-e) | best product log ratio (s) | best log ratio | /log^2(2/mu) | winning start | Kth Kom pihat
+ 2 |   1.39 (s=0) |   3.69 | 0.854 | prod s=2      |    3     2   6.89
+     |a_k| of best f: 0.707 0.707 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+   [audit] starts: 10 initial + 4 basin hops = 14 alternating minimisations
+   theta-section classes (nonempty): 2
+     cells=128 arcs=[(52, 128)] P=0.50000 dep=[0, 1] flip-sym=True rel(xi0*xi_j, j in dep\{0})=[+]
+     cells=128 arcs=[(308, 128)] P=0.50000 dep=[0, 1] flip-sym=True rel(xi0*xi_j, j in dep\{0})=[-]
+   omega-section classes (incl. empty): 2
+     patterns= 512 cells=128 arcs=[(52, 128)]
+     patterns= 512 cells=128 arcs=[(308, 128)]
+   a_k (phase-normalised): +0.707-0.000i -0.104+0.699i
+ 3 |   3.09 (s=2) |   7.21 | 0.939 | prod s=3      |    3     3   8.81
+     |a_k| of best f: 0.435 0.788 0.435 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+   [audit] starts: 13 initial + 4 basin hops = 17 alternating minimisations
+   theta-section classes (nonempty): 2
+     cells=128 arcs=[(64, 128)] P=0.25000 dep=[0, 1, 2] flip-sym=True rel(xi0*xi_j, j in dep\{0})=[++]
+     cells=128 arcs=[(320, 128)] P=0.25000 dep=[0, 1, 2] flip-sym=True rel(xi0*xi_j, j in dep\{0})=[-+]
+   omega-section classes (incl. empty): 3
+     patterns= 512 cells=  0 arcs=[]
+     patterns= 256 cells=128 arcs=[(64, 128)]
+     patterns= 256 cells=128 arcs=[(320, 128)]
+   a_k (phase-normalised): +0.000-0.435i +0.788+0.000i +0.000+0.435i
+ 4 |   5.08 (s=2) |  11.10 | 0.924 | basin hop     |    5     5  10.89
+     |a_k| of best f: 0.247 0.662 0.662 0.247 0.000 0.000 0.000 0.000 0.000 0.000
+   [audit] starts: 15 initial + 4 basin hops = 19 alternating minimisations
+   theta-section classes (nonempty): 4
+     cells=  5 arcs=[(509, 5)] P=0.25000 dep=[0, 1, 2, 3] flip-sym=True rel(xi0*xi_j, j in dep\{0})=[-+- +--]
+     cells=118 arcs=[(2, 59), (450, 59)] P=0.12500 dep=[0, 1, 2, 3] flip-sym=True rel(xi0*xi_j, j in dep\{0})=[-+-]
+     cells=118 arcs=[(194, 59), (258, 59)] P=0.12500 dep=[0, 1, 2, 3] flip-sym=True rel(xi0*xi_j, j in dep\{0})=[+++]
+     cells=  5 arcs=[(253, 5)] P=0.25000 dep=[0, 1, 2, 3] flip-sym=True rel(xi0*xi_j, j in dep\{0})=[--+ +++]
+   omega-section classes (incl. empty): 5
+     patterns= 512 cells=  0 arcs=[]
+     patterns= 128 cells=123 arcs=[(194, 123)]
+     patterns= 128 cells=  5 arcs=[(509, 5)]
+     patterns= 128 cells=123 arcs=[(450, 123)]
+     patterns= 128 cells=  5 arcs=[(253, 5)]
+   a_k (phase-normalised): +0.247-0.002i +0.662-0.000i +0.662+0.004i +0.247+0.003i
+ 5 |   8.60 (s=3) |  15.85 | 0.916 | basin hop     |    5     5  13.48
+     |a_k| of best f: 0.230 0.669 0.669 0.230 0.000 0.000 0.000 0.000 0.000 0.000
+   [audit] starts: 17 initial + 4 basin hops = 21 alternating minimisations
+   theta-section classes (nonempty): 4
+     cells=  1 arcs=[(0, 1)] P=0.25000 dep=[0, 1, 2, 3] flip-sym=True rel(xi0*xi_j, j in dep\{0})=[-+- +--]
+     cells= 62 arcs=[(1, 31), (481, 31)] P=0.12500 dep=[0, 1, 2, 3] flip-sym=True rel(xi0*xi_j, j in dep\{0})=[-+-]
+     cells= 62 arcs=[(225, 31), (257, 31)] P=0.12500 dep=[0, 1, 2, 3] flip-sym=True rel(xi0*xi_j, j in dep\{0})=[+++]
+     cells=  1 arcs=[(256, 1)] P=0.25000 dep=[0, 1, 2, 3] flip-sym=True rel(xi0*xi_j, j in dep\{0})=[--+ +++]
+   omega-section classes (incl. empty): 5
+     patterns= 512 cells=  0 arcs=[]
+     patterns= 128 cells= 63 arcs=[(225, 63)]
+     patterns= 128 cells=  1 arcs=[(0, 1)]
+     patterns= 128 cells= 63 arcs=[(481, 63)]
+     patterns= 128 cells=  1 arcs=[(256, 1)]
+   a_k (phase-normalised): +0.230+0.003i +0.669+0.004i +0.669-0.000i +0.230-0.001i
+ 6 |  12.30 (s=4) |  21.01 | 0.892 | basin hop     |    3     3  15.82
+     |a_k| of best f: 0.124 0.480 0.713 0.480 0.124 0.000 0.000 0.000 0.000 0.000
+   [audit] starts: 19 initial + 4 basin hops = 23 alternating minimisations
+   theta-section classes (nonempty): 2
+     cells= 64 arcs=[(476, 64)] P=0.06250 dep=[0, 1, 2, 3, 4] flip-sym=True rel(xi0*xi_j, j in dep\{0})=[-+-+]
+     cells= 64 arcs=[(220, 64)] P=0.06250 dep=[0, 1, 2, 3, 4] flip-sym=True rel(xi0*xi_j, j in dep\{0})=[++++]
+   omega-section classes (incl. empty): 3
+     patterns= 896 cells=  0 arcs=[]
+     patterns=  64 cells= 64 arcs=[(220, 64)]
+     patterns=  64 cells= 64 arcs=[(476, 64)]
+   a_k (phase-normalised): +0.124-0.012i +0.480-0.024i +0.713+0.000i +0.480+0.024i +0.124+0.012i
+ 7 |  17.21 (s=4) |  27.27 | 0.887 | 4-fold zero   |    3     3  18.98
+     |a_k| of best f: 0.121 0.479 0.716 0.479 0.121 0.000 0.000 0.000 0.000 0.000
+   [audit] starts: 20 initial + 4 basin hops = 24 alternating minimisations
+   theta-section classes (nonempty): 2
+     cells= 32 arcs=[(496, 32)] P=0.06250 dep=[0, 1, 2, 3, 4] flip-sym=True rel(xi0*xi_j, j in dep\{0})=[-+-+]
+     cells= 32 arcs=[(240, 32)] P=0.06250 dep=[0, 1, 2, 3, 4] flip-sym=True rel(xi0*xi_j, j in dep\{0})=[++++]
+   omega-section classes (incl. empty): 3
+     patterns= 896 cells=  0 arcs=[]
+     patterns=  64 cells= 32 arcs=[(240, 32)]
+     patterns=  64 cells= 32 arcs=[(496, 32)]
+   a_k (phase-normalised): +0.121-0.000i +0.479-0.000i +0.716-0.000i +0.479+0.000i +0.121+0.000i
+ 8 |  22.39 (s=5) |  33.87 | 0.870 | basin hop     |    3     3  21.87
+     |a_k| of best f: 0.064 0.316 0.629 0.629 0.316 0.064 0.000 0.000 0.000 0.000
+   [audit] starts: 21 initial + 4 basin hops = 25 alternating minimisations
+   theta-section classes (nonempty): 2
+     cells= 32 arcs=[(500, 32)] P=0.03125 dep=[0, 1, 2, 3, 4, 5] flip-sym=True rel(xi0*xi_j, j in dep\{0})=[-+-+-]
+     cells= 32 arcs=[(244, 32)] P=0.03125 dep=[0, 1, 2, 3, 4, 5] flip-sym=True rel(xi0*xi_j, j in dep\{0})=[+++++]
+   omega-section classes (incl. empty): 3
+     patterns= 960 cells=  0 arcs=[]
+     patterns=  32 cells= 32 arcs=[(244, 32)]
+     patterns=  32 cells= 32 arcs=[(500, 32)]
+   a_k (phase-normalised): +0.063+0.009i +0.314+0.031i +0.629+0.031i +0.629+0.000i +0.316-0.016i +0.063-0.006i
+ 9 |  28.65 (s=5) |  40.89 | 0.851 | 5-fold zero   |    3     3  25.19
+     |a_k| of best f: 0.063 0.315 0.630 0.630 0.315 0.063 0.000 0.000 0.000 0.000
+   [audit] starts: 22 initial + 4 basin hops = 26 alternating minimisations
+   theta-section classes (nonempty): 2
+     cells= 15 arcs=[(503, 1), (505, 1), (507, 13)] P=0.03125 dep=[0, 1, 2, 3, 4, 5] flip-sym=True rel(xi0*xi_j, j in dep\{0})=[-+-+-]
+     cells= 17 arcs=[(247, 17)] P=0.03125 dep=[0, 1, 2, 3, 4, 5] flip-sym=True rel(xi0*xi_j, j in dep\{0})=[+++++]
+   omega-section classes (incl. empty): 3
+     patterns= 960 cells=  0 arcs=[]
+     patterns=  32 cells= 17 arcs=[(247, 17)]
+     patterns=  32 cells= 15 arcs=[(503, 1), (505, 1), (507, 13)]
+   a_k (phase-normalised): +0.063-0.001i +0.315-0.004i +0.630-0.004i +0.630+0.000i +0.315+0.002i +0.063+0.001i
+10 |  35.26 (s=6) |  44.67 | 0.768 | 6-fold zero   |    3     3  28.51
+     |a_k| of best f: 0.033 0.198 0.494 0.657 0.493 0.198 0.033 0.000 0.000 0.000
+   [audit] starts: 21 initial + 4 basin hops = 25 alternating minimisations
+   theta-section classes (nonempty): 2
+     cells= 15 arcs=[(1, 6), (9, 1), (11, 1), (500, 2), (503, 1), (505, 1), (507, 1), (509, 1), (511, 1)] P=0.01562 dep=[0, 1, 2, 3, 4, 5, 6] flip-sym=True rel(xi0*xi_j, j in dep\{0})=[-+-+-+]
+     cells= 17 arcs=[(246, 1), (248, 5), (254, 4), (259, 5), (265, 2)] P=0.01562 dep=[0, 1, 2, 3, 4, 5, 6] flip-sym=True rel(xi0*xi_j, j in dep\{0})=[++++++]
+   omega-section classes (incl. empty): 3
+     patterns= 992 cells=  0 arcs=[]
+     patterns=  16 cells= 17 arcs=[(246, 1), (248, 5), (254, 4), (259, 5), (265, 2)]
+     patterns=  16 cells= 15 arcs=[(1, 6), (9, 1), (11, 1), (500, 2), (503, 1), (505, 1), (507, 1), (509, 1), (511, 1)]
+   a_k (phase-normalised): +0.033+0.000i +0.198+0.001i +0.494+0.002i +0.657+0.000i +0.493-0.002i +0.198-0.001i +0.033-0.000i

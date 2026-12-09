@@ -1,0 +1,50 @@
+A. One free zero (p = 1, arc G of length g, f = (phi_0 - phi_1)/sqrt 2)
+ok    g=1/16: log ratio 7.8220 (paper 7.82), log(6/(pi^2 g^3)) = 7.8201
+ok    g=1/64: log ratio 11.9791 (paper 11.98), log(6/(pi^2 g^3)) = 11.9789
+ok    g=0.3000: int 2 sin^2 = g - sin(pi g)/pi
+ok    g=0.0625: int 2 sin^2 = g - sin(pi g)/pi
+ok    untwisted log(1/g): 1/4 -> 1.39, 1/16 -> 2.77, 1/64 -> 4.16
+B. Atom rows of the twisted-product searches
+      rows: 20 in twist_search_out.txt, 24 in twist_search2_out.txt; s values [2, 3, 4]; g values 1/[4, 16]; N values [3, 4, 5, 6, 7, 8, 10, 12]
+ok    44 atom rows, all with best twisted = untwisted
+ok    distinct (s, g, N) among the 44 rows: 32
+      untwisted log ratios by (s, 1/g): {(2, 4): [5.08], (2, 16): [9.21], (3, 4): [8.6], (3, 16): [15.57], (4, 4): [12.3], (4, 16): [22.08]}
+C. Arbitrary sets: rerun of general_search2.py with structure dump
+ok    table rows and |a_k| rows identical to code_D/general_search2_out.txt (18 lines)
+      alternating minimisations per measure (mu = 2^-2..2^-10, incl. 4 basin hops): [14, 17, 19, 21, 23, 24, 25, 26, 25]
+ok    starts per measure range 14..26 (paper: 'about 25')
+      e | k | max_j | |a_j|/(c binom(k,j)) - 1 | | theta-section classes: (cells, #arcs, P, allowed xi0*xi_j)
+      2 | 1 | 0.000 | [(128, 1, 0.5, '+'), (128, 1, 0.5, '-')]
+      3 | 2 | 0.066 | [(128, 1, 0.25, '++'), (128, 1, 0.25, '-+')]
+      4 | 3 | 0.106 | [(5, 1, 0.25, '-+- +--'), (118, 2, 0.125, '-+-'), (118, 2, 0.125, '+++'), (5, 1, 0.25, '--+ +++')]
+      5 | 3 | 0.028 | [(1, 1, 0.25, '-+- +--'), (62, 2, 0.125, '-+-'), (62, 2, 0.125, '+++'), (1, 1, 0.25, '--+ +++')]
+      6 | 4 | 0.042 | [(64, 1, 0.0625, '-+-+'), (64, 1, 0.0625, '++++')]
+      7 | 4 | 0.012 | [(32, 1, 0.0625, '-+-+'), (32, 1, 0.0625, '++++')]
+      8 | 5 | 0.010 | [(32, 1, 0.03125, '-+-+-'), (32, 1, 0.03125, '+++++')]
+      9 | 5 | 0.000 | [(15, 3, 0.03125, '-+-+-'), (17, 1, 0.03125, '+++++')]
+     10 | 6 | 0.003 | [(15, 9, 0.01562, '-+-+-+'), (17, 5, 0.01562, '++++++')]
+ok    binomial shape: deviation 0.106 at mu=2^-4, max 0.042 for mu=2^-5..2^-10
+ok    mu=2^-6,2^-7,2^-8: two theta-classes, each one arc of equal length
+ok    mu=2^-4, 2^-5: two extra theta-classes (larger event, P = 1/4) on 5 and 1 cells
+ok    mu=2^-9, 2^-10: supports not single arcs (#arcs [3, 1], [9, 5])
+D. PG(2,q): incidence-free pairs (Proposition 11.21 and the Haemers bound)
+ok    q=2: n=7, NN^T=qI+J; max |X||Y| = 4 <= Haemers 5.029 <= q n^2/(q+1)^2 = 10.889
+ok    q=2: n = (q+1+sqrt q)(q+1-sqrt q) and q(q-sqrt q+1)^2 = q n^2/(q+1+sqrt q)^2
+ok    q=3: n=13, NN^T=qI+J; max |X||Y| = 12 <= Haemers 15.431 <= q n^2/(q+1)^2 = 31.688
+ok    q=3: n = (q+1+sqrt q)(q+1-sqrt q) and q(q-sqrt q+1)^2 = q n^2/(q+1+sqrt q)^2
+ok    q=4: n=21, NN^T=qI+J; max |X||Y| = 36 <= Haemers 36.000 <= q n^2/(q+1)^2 = 70.560
+ok    q=4 (even power of 2): Haemers bound attained (36)
+ok    q=4: n = (q+1+sqrt q)(q+1-sqrt q) and q(q-sqrt q+1)^2 = q n^2/(q+1+sqrt q)^2
+E. Constants of Section 11
+ok    Lemma 11.14: 147.7/6 = 24.617 < e^3.21 = 24.779
+ok    Lemma 11.14: 4 L_N + 1 <= (8 pi/sqrt3 + 1/4) N^2 and 10(8 pi/sqrt 3 + 1/4) = 147.604 < 147.7
+ok    Theorem 11.13: (sqrt(159/160) - sqrt(1/20))^2 = 0.59794 >= 0.597
+ok    Theorem 11.15: (19/20)^2 - (1 + 1/400)/2 = 0.40125
+ok    Theorem 11.15: 1/log 4 = 0.7213 <= 0.73; 3.21/log 12 = 1.2918 <= 1.292; 3/log 12 = 1.2073 <= 1.21; 2(2+1.292) = 6.584 <= 6.59
+ok    Cor 11.22: max C'' <= C', c = 1/(2C') = (10 C11 log2(16A))^-1, 2c log2(2A) <= 1/2
+ok    log(8/mu) <= 3L, log(12/mu) <= 3.6L, log(16/mu) <= 4L, log(24/mu) <= 4.6L (L = log(2/mu), mu <= 1)
+F. Lemma 11.7 by exact sweep
+ok    Lemma 11.7: max_t P(X_t) >= 3 nu/4 on 3000 random families (exact sweep): min ratio 1.2451
+      equal-arcs example: s=4, nu=0.2: max_t P(X_t) = 1.000 (= 1 >= 3nu/4)
+
+FAILURES: 0
