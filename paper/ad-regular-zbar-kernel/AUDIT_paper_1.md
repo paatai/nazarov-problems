@@ -306,3 +306,111 @@ These are in `/tmp/n053_paper_audit1/src/` and were not copied into the reposito
 - arXiv and Crossref metadata.
 
 Also read: JN, `data/src/P094/ThreerotationsJulyPV.tex` (compiled in `/tmp`); `targets/ROLES.md`; `STATUS.md`; `targets/ad-regular-zbar-kernel/AUDIT.md`, `constructor_B.md`, `audit_hostile_B.md`, `blind_reconstruction_B.md`, `blind_reconstruction_B2.md`; and `NOTE.md` §§1–3.
+
+## Confirmation round (revision 1)
+
+I checked commit 2a68b30f, `main.tex` md5 c105cadb1560e628f7ba9ce39844a158; HEAD 07e3e74f has the same file. I compared it as text with the audited version (36780a8d) and read `REVISIONS.md`. I checked the new citations against the arXiv sources of JM21 and CU15 and rebuilt a scratch copy.
+
+### Verdict: **FAIL** (one required fix, C1)
+
+- **Resolved.** F1–F5 are resolved. The corrected Lemma 2.12 and its uses are right. The new credit paragraph, the zero–one law and the verification paragraph are accurate. The build is clean at 18 pages.
+- **Remaining problem (§1.2).** Revision 1 adds a parenthetical, prompted by my round-1 suggestion S7, saying that a rectifiability result holds for every measure of linear growth. The adjacent David–Léger clause, unchanged since the first version, makes the same claim. Both are false as stated. C1 fixes them with two exact replacements.
+
+### Required fix
+
+#### C1. §1.2, scope of the rectifiability results (lines 93 and 95, p. 2)
+
+For general measures of linear growth, L²-boundedness does not imply rectifiability:
+- Area measure on a square has linear growth, since μ(B(z,r)) ≤ min(πr², 1) ≤ √π r.
+- By Schur's test, the Cauchy transform and every T_{k_t} are bounded on its L², because their kernels are O(1/|z|) and so locally integrable in the plane.
+- But area measure is not rectifiable.
+
+What CMT20 prove for every measure of linear growth is that L²-boundedness of T_{k_t} implies that of the Cauchy transform (their Theorem 1.2). Their rectifiability statement (Corollary 1.3) is for H¹|_E, and so is their statement (A) of the David–Léger theorem. My S7 was wrong on this point. The line-93 clause was missed by both audits in round 1.
+
+Old (line 93):
+```tex
+and rectifiability for measures of linear growth (David and L\'eger, see \cite{Leg99})
+```
+New:
+```tex
+and rectifiability for $\cH|_E$ with $0<\cH(E)<\infty$ (David and L\'eger, see \cite{Leg99})
+```
+Old (line 95):
+```tex
+For $\cH|_E$ with $0<\cH(E)<\infty$ (and, in \cite{CMT20}, for every measure of linear growth), $L^2$-boundedness
+```
+New:
+```tex
+For $\cH|_E$ with $0<\cH(E)<\infty$, $L^2$-boundedness
+```
+Each old text occurs exactly once. With both replacements applied, the scratch copy builds cleanly (3 passes, 18 pages).
+
+Optional: to keep CMT20's general result in a correct form, replace `with some $t_0>0$ \cite{CMT20};` (occurs once) with `with some $t_0>0$ \cite{CMT20}, via the $L^2$-boundedness of $T_C$, which they obtain for every measure of linear growth;`.
+
+### F1–F5, item by item
+- **F1 (Lemma 4.1(d)).** Applied verbatim, at line 309 (statement) and line 320 (proof). Resolved.
+- **F2 (numerical statements).** Parts (a), at line 116, and (c), at line 658, are verbatim.
+  - Part (b), at line 619, is merged with auditor 2's text. It now opens "The computations of Section 10, which are numerical (their error bounds do not include rounding), indicate that …". It continues "They also indicate that the condition is not necessary …" and ends "Nothing else in the paper uses these two statements."
+  - Both statements are therefore labelled numerical, and Table 1 now reads "≈ 0 (within the bound)".
+  - The merged wording is acceptable. Resolved.
+- **F3 (Jaye–Merchán).** Merged with auditor 2's text, with theorem numbers added. I checked it against the arXiv source.
+  - "[JM21, Theorem 1.1]" is their principal-value theorem.
+  - "[JM21, Theorem 1.5]" is their L² criterion: H¹(supp μ) < ∞, L²-boundedness and vanishing transportation coefficients imply rectifiability. Their §1 counter runs Theorem 1.1, Definitions 1.2–1.3, Corollary 1.4, Theorem 1.5; Theorems A–C are lettered separately.
+  - JM credit Huovinen with the positive-lower-density case for all odd k.
+  - The bibliography entry is verbatim. Resolved.
+- **F4 (Chousionis–Urbański).** Merged with auditor 2's text. I checked it against Sections 3–5 of arXiv:1309.6242.
+  - Theorem 4.1 is the OSC criterion for rotation-free systems, with a periodic point in an open set satisfying the strong OSC.
+  - Corollary 5.2 says that the kernels with T*1 = ∞ a.e. are open and dense. Strictly, the open-dense statement for the kernels to which the criterion applies is Proposition 5.1, and Corollary 5.2 is its consequence. Acceptable as written.
+  - Theorems 3.3, 3.5 and 3.6 have the stated hypotheses. Their class 𝒢_s is exactly the non-zero real kernels Ω(z/|z|)/|z| with Ω real-analytic. "Pieces at distance at least their diameters" is a fair paraphrase of strong separation.
+  - The closing sentence ("None of these results decides the L²-boundedness …") is correct. Resolved.
+- **F5 (novelty).** Merged into a fuller version: "except for its statement on principal values", plus a paragraph saying which parts are known and from where. It is accurate (see below). Resolved.
+
+### Lemma 2.12 and its uses
+- **The corrected lemma is right.** Put a = r_{v′}δ₁ ≤ b = r_vδ₁.
+  - (E_v∖E_{v′})∖𝒜 lies in E_v ∩ {|p−y| ≥ b}, and 𝒜∖(E_v∖E_{v′}) lies in E_{v′} ∩ {|p−y| ≥ a}. Each contributes at most c₀/δ₁.
+  - ∫_𝒜 is a difference of two one-sided limits of truncations, so it is at most 2T*_k1(p).
+- **My round-1 record was wrong on this lemma.** It accepted the old proof's false inclusion 𝒜 ⊂ E_v∖E_{v′} (item 5 of record (3): "Lemma 2.12 c₀/δ₁"). Auditor 2 caught it.
+- **Uses.**
+  - Lemma 3.1 (line 289) and Remark 6.4 (line 513) now read (M−2c₀/δ₁)/2. Their conclusions are unaffected.
+  - Lemma 7.2 (line 532) uses c₀ = 1. This is right, because Lemma 2.12 needs only |k(ζ)| ≤ c₀/|ζ| and |K(ζ)| = 1/|ζ|. It gives 2/δ₁ ≤ 3/δ₁, so the stated bound A₀ ≤ 2Θ + C_osc + 3/δ₁ stands. In record (2), my note "with c₀ = 3" should read c₀ = 1.
+  - The other references to Lemma 2.12 (§1.5, Remark 3.2, §11 item 2) do not depend on the constant.
+
+### The new credit paragraph and §11 item 3
+- **Zero–one law (§11 item 3).** It is correct.
+  - δ₁ is the minimum distance between distinct first-level pieces. So for x ∈ E_j and ε < δ₁, the truncation splits as Ψ^K_j(x) + ε_{L_j}(T_{K,ε/r_j}1(S_j⁻¹x)), by (eq:CV) and K(rLζ) = r⁻¹ε_L(K(ζ)).
+  - Hence principal values exist at x if and only if they exist at S_j⁻¹x, so the failure set is shift-invariant. It is measurable, because μ gives no mass to circles.
+  - Ergodicity of the Bernoulli shift gives measure 0 or 1.
+  - Positive measure comes from the Huovinen theorem quoted in §1: μ is AD-regular and, by Lemma 2.13, not rectifiable.
+- **Credit paragraph.**
+  - "For every G" claims more than Theorem A's finite-G clause, and §11 item 3 justifies it.
+  - "What is new … is the L²-unboundedness and, for finite G, the divergence of sup_ε|T_{K,ε}1| a.e." is consistent with CU15. Their Theorem 4.1 needs a witness, and their Theorem 3.5 is an L^∞ statement.
+- **Descriptions.**
+  - Huovinen: Huo01 is unchanged and was checked in round 1; Huo97 is the thesis quoted in §1.
+  - Jaye–Merchán and Chousionis–Urbański: as above.
+  - Chousionis–Mattila: the S1 wording matches their Remark 2.5.
+  - David: unchanged, and consistent with the secondary sources listed under S6.
+  - The only inaccurate description is the one fixed by C1.
+- **Verification paragraph (R9).** It matches the records.
+  - Blind B's status table records S1 (Proposition C) as proved, and S5 (Proposition D) as proved for SSC self-similar subsets.
+  - For Theorem A it records special cases: hull angle ≤ π/3, the four-corner and hexagonal sets (computer-assisted), and one irrational-rotation example. For Theorem B it records rotation-free k_t with t ∉ (−1, 0).
+  - B2 reached level 3. Its §8, steps 2–4, reruns the cone argument with homothety words only (W₀₀), which covers the homothety witness of Theorem A.
+
+### Other applied suggestions
+- The abstract wording (S5) is correct.
+- Remark 3.2's fourth change and the arXiv-numbering notes (S2) are correct.
+- In the proof of Proposition D, the renaming y → q is complete, and "together with Lemma 2.11 (or Lemma 3.1 alone)" is in place (S3, S4).
+- Table 1 (S8) is correct.
+- Lemma 4.2's 6ρ_Q (S9) holds: with ρ_Q = sup_{z∈Q}|z−v_J|, the bound is (2ρ_Q/R²)(3/R).
+- §1.4 now writes G̃_J as an integral over 𝒞_J^ext. This matches the definition in §4 (line 325).
+- §11 item 2's "for fixed points lying in the open set" matches CU's hypothesis.
+
+### Nothing else changed
+- `git diff 36780a8d 2a68b30f -- paper/ad-regular-zbar-kernel/main.tex` has 24 hunks. Every one is at a location listed in `REVISIONS.md` (R1–R9 and the applied suggestions).
+- No other line changed. The author line, the acknowledgment and the other bibliography entries are as audited.
+- All 24 bibliography entries are cited, and no citation is undefined.
+
+### Rebuild
+- `main.tex` was copied to `/tmp/n053_paper_audit1/build_rev1/` and built with 3 passes of pdfLaTeX under `nice -n 10 timeout 600`. All passes exited with 0.
+- The log is clean: no warnings, no overfull or underfull boxes, no undefined references.
+- pdfinfo reports 18 pages and Author "Curated by Paata Ivanisvili".
+- The shipped `main.pdf` was not compared with anything.

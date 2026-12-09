@@ -758,7 +758,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   also prove a.e. p.v. divergence under a stronger separation condition; F5 credit both in Theorem A's novelty clause.
   Revision 1 done (23:19 PT; 18 pp.; md5 c105cadb… / 686572e4…; all required fixes of both audits, merged where they overlap; deviations in
   REVISIONS.md: Ψ^K_j instead of F^K_j in §11 item 3 (F undefined for reflection letters); verification paragraph made more precise);
-  confirmations: paper auditor 2 PASS (23:24 PT), paper auditor 1 running.
+  confirmations of revision 1: paper auditor 2 PASS; paper auditor 1 FAIL (23:32 PT; C1: §1.2 l. 93, 95 claim rectifiability for every measure
+  of linear growth — false, area measure on a square). Revision 2 by the coordinator (C1 verbatim + optional CMT20 sentence; md5 7b87984e… /
+  748522c7…; 18 pp., clean); confirmations of revision 2 by both auditors launched.
 - rademacher-exponent (N080) third pass launched (18:30 PT; constructor C = resumed constructor B, bc-51bfe3e7…): Problem DL (remove the
   log log ⇒ (DI₃)), multi-scale spreading steps to go below 3, or a rigorous lower bound κ* > 2; else the precise missing lemma.
   Done (18:59 PT; unaudited): DL NOT solved; κ* ∈ [2,3] unchanged. **Theorem C**: product sets Ω₁ × G (any event, any measurable G, random

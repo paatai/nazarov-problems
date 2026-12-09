@@ -1,6 +1,6 @@
 # STATUS — paper/ad-regular-zbar-kernel
 
-Status: revision 1 — awaiting confirmation by both paper auditors
+Status: Revision 2 — awaiting confirmation by both paper auditors (2026-12-08 23:32 PT: auditor 2 PASSED revision 1; auditor 1 FAILED it on C1, the scope of the rectifiability results in §1.2, fixed verbatim with its optional sentence; `main.tex` md5 7b87984ead8abd55cd5768cb7e6e0ca5, `main.pdf` md5 748522c7683377ae4b4bc00d359040f7, 18 pp.). History: revision 1 — awaiting confirmation by both paper auditors
 
 - Title: *Singular integrals with kernel z̄/z² on self-similar sets*
 - Problem: N053 (P094-Q1; question of Jaye and Nazarov, IMRN 2018, §1). The question is **not** answered. The paper excludes

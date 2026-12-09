@@ -166,3 +166,11 @@ Applied (cheap, and checked where mathematical):
 Not applied:
 - A1-S6. David 2001: naming the four-corner set and the non-homogeneity. Neither auditor nor I could obtain the note, so the
   sentence is unchanged.
+
+## Revision 2 (2026-12-08 23:32 PT, coordinator)
+Auditor 1's confirmation of revision 1 failed on one item (C1, `AUDIT_paper_1.md`, "Confirmation round (revision 1)"); applied verbatim:
+- §1.2, l. 93: "rectifiability for measures of linear growth" → "rectifiability for $\cH|_E$ with $0<\cH(E)<\infty$" (David–Léger).
+- §1.2, l. 95: removed "(and, in \cite{CMT20}, for every measure of linear growth)".
+- Optional (auditor 1): "with some $t_0>0$ \cite{CMT20}, via the $L^2$-boundedness of $T_C$, which they obtain for every measure of linear growth;".
+Reason: area measure on a square has linear growth and bounded T_{k_t}, but is not rectifiable. No other change. Clean build, 18 pp.
+
