@@ -769,3 +769,4 @@
 - 2026-12-08 20:53 PT — flotation-homothety (N123): both confirmations of version 3, revision 1 PASS → paper version 3 FINAL (27 pp.; uniform local rigidity in C⁴ with explicit constants).
 - 2026-12-08 21:16 PT — ad-regular-zbar-kernel (N053): blind B proved the sector criterion and the Huovinen check but not Theorem B; level-2 blind reconstruction launched with the lemma chain.
 - 2026-12-08 21:47 PT — ad-regular-zbar-kernel (N053): VERIFIED (hostile + level-2 blind) → N053 PARTIAL (modest): no self-similar SSC set supports a bounded z̄/z² operator (any similarities), nor any non-zero kernel of the span (all k_t).
+- 2026-12-08 21:52 PT — second passes launched on N060 (reflectionless measures on a half-line) and N234 (progressions of clusters).
