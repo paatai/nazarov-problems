@@ -1,7 +1,9 @@
 # N053 (catalogue P094-Q1): AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral?
 
-Status: **STILL OPEN** (re-checked 2026-12-09, see §5). This note was written by constructor A (first pass) and is to be
-locked/edited by the coordinator.
+Status: **STILL OPEN** (re-checked 2026-12-09, see §5). STATUS (2026-12-08 21:47 PT): VERIFIED (hostile + blind level 3) — second pass: no
+self-similar SSC set (not in a line) supports a bounded z̄/z² operator, for any similarities; the same for every non-zero kernel in
+span{K, K̄, 1/z, 1/z̄}, hence every k_t (AUDIT.md). N053 PARTIAL (modest); open: non-self-similar AD-regular sets. This note was written by
+constructor A (first pass) and is to be locked/edited by the coordinator.
 
 ## 1. Statement and source
 
