@@ -775,7 +775,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   NOTE status updated; README rebuilt). Paper version 3 writer launched (19:20 PT; bc-93eb1b2a…). Version 3 drafted (20:17 PT; 27 pp.; md5 460cec35… / 066a07cd…;
   clean reproducible build; 9 scripts rerun byte-identically; flagged: C₄ = 357.6 hostile-only, Corollary 1.6 in C⁴ checked by no pass, Remark
   6.5 derivation new, normalisation lemma range now η ≤ 0.01, C₉ quoted 1.739·10⁸); main.tex/STATUS/code committed, main.pdf held back until
-  FINAL; paper audits v3 launched.
+  FINAL; paper audits v3 launched (auditor 1 bc-758657ad…, auditor 2 bc-90a09ef5…).
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
