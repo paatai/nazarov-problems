@@ -1,0 +1,4 @@
+integer N= 192  FFT value 0.450458 (start ones)
+integer N= 256  FFT value 0.442915 (start hardy)
+integer N= 384  FFT value 0.433403 (start hardy-rand)
+integer N= 512  FFT value 0.427342 (start ones)

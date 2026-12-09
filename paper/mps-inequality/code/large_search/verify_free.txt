@@ -1,0 +1,9 @@
+Table 4: free optima (all gaps in [1,4]) and integer references, recomputed from configs/
+N= 192  free: min gap 1.563558755962 (>= 1: True)  median gap 1.9750  max gap 1.9834  rho 0.252800394 (err 5e-14)  up 0.25281  max |phase - phase of largest a| 3.5e-04  argmax j|a_j| = 119 (0.62 N)
+        integers {0..N-1}: rho 0.450458008 (err 3e-13)  up 0.45046   ratio free/int 0.5612
+N= 256  free: min gap 1.247890927110 (>= 1: True)  median gap 1.9810  max gap 1.9873  rho 0.246664080 (err 7e-14)  up 0.24667  max |phase - phase of largest a| 9.3e-04  argmax j|a_j| = 159 (0.62 N)
+        integers {0..N-1}: rho 0.442914533 (err 3e-13)  up 0.44292   ratio free/int 0.5569
+N= 384  free: min gap 1.213070612050 (>= 1: True)  median gap 1.9843  max gap 1.9908  rho 0.239275581 (err 1e-13)  up 0.23928  max |phase - phase of largest a| 5.1e-03  argmax j|a_j| = 234 (0.61 N)
+        integers {0..N-1}: rho 0.433403036 (err 3e-13)  up 0.43341   ratio free/int 0.5521
+N= 512  free: min gap 1.213263806530 (>= 1: True)  median gap 1.9855  max gap 1.9924  rho 0.234798203 (err 1e-13)  up 0.23480  max |phase - phase of largest a| 1.1e-04  argmax j|a_j| = 313 (0.61 N)
+        integers {0..N-1}: rho 0.427342373 (err 3e-13)  up 0.42735   ratio free/int 0.5494

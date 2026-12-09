@@ -1,0 +1,37 @@
+Theorem G
+ kappa=1e-3 eta=0.0148 eps=0.0119  (side conditions: eps <= e^-1/2: True, eta <= 1: True)
+  rho0                               in [0.591946514803, 0.591946514803]
+  E_eta                              in [68.0688008964, 68.0688008964]
+  1/c_G                              in [166.813428547, 166.813428547]
+  claim 1/c_G <= 166.9 : True
+ kappa=5e-3 eta=0.0073 eps=0.0458  (side conditions: eps <= e^-1/2: True, eta <= 1: True)
+  rho0                               in [0.799685706447, 0.799685706447]
+  E_eta                              in [137.486909703, 137.486909703]
+  1/c_G                              in [686.355962245, 686.355962245]
+  claim 1/c_G <= 687 : True
+Theorem G, kappa = 0 (eps -> 0): maximize (1 - 8 kM eta)/E_eta
+  eta* = 0.018222307, 1/c = 110.25559
+  interval check at eta = 0.01822:  1/c                                in [110.255591549, 110.255591549]
+Theorem H
+ kappa=1e-3 eta=0.0079 eps=0.0845
+  rho0                               in [0.616240074462, 0.616240074462]
+  E_eta                              in [127.082936814, 127.082936814]
+  Lup                                in [46.9389709003, 46.9389709003]
+  Ldown'                             in [1.51046953775, 1.51046953775]
+  C_H                                in [583.650878543, 583.650878543]
+  claim C_H <= 583.7 : True
+ kappa=5e-3 eta=0.0051 eps=0.0782
+  rho0                               in [0.776836103308, 0.776836103308]
+  E_eta                              in [196.578856372, 196.578856372]
+  Lup                                in [54.4605458868, 54.4605458868]
+  Ldown'                             in [1.38773287117, 1.38773287117]
+  C_H                                in [1381.38569212, 1381.38569212]
+  claim C_H <= 1381.4 : True
+Inherited constants
+  (1/pi)(1 + pi^2/6) [< 0.8420?]     in [0.841908661782, 0.841908661782]
+  0.56 + 2(log 1.5 + 0.5 log 3) [<= 2.47?] in [2.46954250488, 2.46954250488]
+  E_1(1/2) = 0.559773594776  (<= 0.56?)
+Step 3 pieces (independent re-derivation):
+  2*int_2^inf log v / v^2 dv = 1.69314718055995 ; 1 + log 2 = 1.69314718055995
+  monotonicity threshold of log(u/y)/u^2: u = sqrt(e) y = 1.6487213 y < 2y
+  total: 2 + (1 + 2 log 2) + (4L + 4L^2) + (8L + 4) = 7 + 2 log 2 + 12 L + 4 L^2

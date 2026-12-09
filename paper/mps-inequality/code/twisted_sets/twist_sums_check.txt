@@ -1,0 +1,93 @@
+Check of the quadrature for Phi against mpmath.quad:
+  max relative deviation over 40 (s,d) pairs: 3.33e-16
+
+eps = 0.0076:  analytic S(eps) = 63.2835
+   y=     1  S_true=  1.2577  S_min=  1.2577
+   y=     2  S_true=  2.8107  S_min=  2.8115
+   y=     3  S_true=  3.7464  S_min=  3.8899
+   y=     4  S_true=  4.4497  S_min=  4.5137
+   y=     8  S_true=  6.3405  S_min=  6.4603
+   y=    16  S_true=  8.5746  S_min=  8.7402
+   y=    64  S_true= 14.2240  S_min= 14.5170
+   y=   256  S_true= 21.3925  S_min= 22.0948
+   y=  1024  S_true= 29.4997  S_min= 31.5580
+   y=  4096  S_true= 37.1380  S_min= 42.9324
+   y= 16384  S_true= 42.4153  S_min= 56.2256
+   y= 24576  S_true= 43.3529  S_min= 57.4888
+   y= 32767  S_true= 43.8612  S_min= 58.6883
+   y= 32768  S_true= 43.8610  S_min= 58.6885
+   max over 177 tested y (1..32768): S_true = 43.8612 (y=32767),  S_min = 58.6885 (y=32768)
+   ordering S_true <= S_min <= S(eps): True
+
+eps = 0.0285:  analytic S(eps) = 38.3474
+   y=     1  S_true=  1.2577  S_min=  1.2577
+   y=     2  S_true=  2.8035  S_min=  2.8115
+   y=     3  S_true=  3.7317  S_min=  3.8899
+   y=     4  S_true=  4.4224  S_min=  4.5137
+   y=     8  S_true=  6.2641  S_min=  6.4603
+   y=    16  S_true=  8.3898  S_min=  8.7402
+   y=    64  S_true= 13.4072  S_min= 14.5170
+   y=   256  S_true= 18.6834  S_min= 22.0948
+   y=  1024  S_true= 22.7297  S_min= 31.5580
+   y=  4096  S_true= 24.6426  S_min= 35.3570
+   y= 16384  S_true= 25.0704  S_min= 36.4643
+   y= 24576  S_true= 25.0786  S_min= 36.6008
+   y= 32767  S_true= 25.0738  S_min= 36.6689
+   y= 32768  S_true= 25.0710  S_min= 36.6689
+   max over 177 tested y (1..32768): S_true = 25.0788 (y=23170),  S_min = 36.6689 (y=32767)
+   ordering S_true <= S_min <= S(eps): True
+
+eps = 0.1166:  analytic S(eps) = 19.5802
+   y=     1  S_true=  1.2577  S_min=  1.2577
+   y=     2  S_true=  2.7303  S_min=  2.8115
+   y=     3  S_true=  3.5971  S_min=  3.8899
+   y=     4  S_true=  4.1819  S_min=  4.5137
+   y=     8  S_true=  5.6747  S_min=  6.4603
+   y=    16  S_true=  7.1619  S_min=  8.7402
+   y=    64  S_true=  9.6562  S_min= 14.5170
+   y=   256  S_true= 10.9489  S_min= 16.8960
+   y=  1024  S_true= 11.2799  S_min= 17.6733
+   y=  4096  S_true= 11.2773  S_min= 17.9024
+   y= 16384  S_true= 11.2366  S_min= 17.9688
+   y= 24576  S_true= 11.2362  S_min= 17.9770
+   y= 32767  S_true= 11.2499  S_min= 17.9812
+   y= 32768  S_true= 11.2227  S_min= 17.9812
+   max over 177 tested y (1..32768): S_true = 11.3203 (y=2047),  S_min = 17.9812 (y=32767)
+   ordering S_true <= S_min <= S(eps): True
+
+eps = 0.1194:  analytic S(eps) = 19.3355
+   y=     1  S_true=  1.2577  S_min=  1.2577
+   y=     2  S_true=  2.7272  S_min=  2.8115
+   y=     3  S_true=  3.5918  S_min=  3.8899
+   y=     4  S_true=  4.1728  S_min=  4.5137
+   y=     8  S_true=  5.6540  S_min=  6.4603
+   y=    16  S_true=  7.1226  S_min=  8.7402
+   y=    64  S_true=  9.5619  S_min= 14.5170
+   y=   256  S_true= 10.8038  S_min= 16.6961
+   y=  1024  S_true= 11.1132  S_min= 17.4368
+   y=  4096  S_true= 11.1072  S_min= 17.6558
+   y= 16384  S_true= 11.0673  S_min= 17.7194
+   y= 24576  S_true= 11.0675  S_min= 17.7272
+   y= 32767  S_true= 11.0820  S_min= 17.7312
+   y= 32768  S_true= 11.0538  S_min= 17.7312
+   max over 177 tested y (1..32768): S_true = 11.1518 (y=2047),  S_min = 17.7312 (y=32767)
+   ordering S_true <= S_min <= S(eps): True
+
+eps = 0.25:  analytic S(eps) = 12.9882
+   y=     1  S_true=  1.2577  S_min=  1.2577
+   y=     2  S_true=  2.5660  S_min=  2.8115
+   y=     3  S_true=  3.3340  S_min=  3.8899
+   y=     4  S_true=  3.7310  S_min=  4.5137
+   y=     8  S_true=  4.7527  S_min=  6.4603
+   y=    16  S_true=  5.5810  S_min=  8.7402
+   y=    64  S_true=  6.5387  S_min= 10.2264
+   y=   256  S_true=  6.7977  S_min= 10.8016
+   y=  1024  S_true=  6.8064  S_min= 10.9789
+   y=  4096  S_true=  6.7807  S_min= 11.0316
+   y= 16384  S_true=  6.7648  S_min= 11.0468
+   y= 24576  S_true=  6.7891  S_min= 11.0486
+   y= 32767  S_true=  6.8431  S_min= 11.0496
+   y= 32768  S_true=  6.7605  S_min= 11.0496
+   max over 177 tested y (1..32768): S_true = 6.8962 (y=511),  S_min = 11.0496 (y=32767)
+   ordering S_true <= S_min <= S(eps): True
+

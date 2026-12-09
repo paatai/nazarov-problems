@@ -1,0 +1,10 @@
+# Sturmian gaps 1 + eps*(floor((j+1)a)-floor(ja)), a = golden conjugate; and periodic (1,1+eps)
+N=64 eps=0.10 int=0.48738 ratios: sturm=0.9399 (dil 0.9473)  period2=0.9546 (dil 0.9577)
+N=64 eps=0.30 int=0.48738 ratios: sturm=0.8869 (dil 0.8584)  period2=0.8691 (dil 0.8837)
+N=64 eps=0.60 int=0.48738 ratios: sturm=0.9214 (dil 0.7565)  period2=0.7690 (dil 0.7946)
+N=64 eps=0.90 int=0.48738 ratios: sturm=0.9312 (dil 0.6827)  period2=0.7615 (dil 0.7253)
+N=256 eps=0.10 int=0.44291 ratios: sturm=0.9518 (dil 0.9458)  period2=0.9571 (dil 0.9559)
+N=256 eps=0.30 int=0.44291 ratios: sturm=0.9068 (dil 0.8539)  period2=0.8639 (dil 0.8788)
+N=256 eps=0.60 int=0.44291 ratios: sturm=0.9704 (dil 0.7481)  period2=0.7549 (dil 0.7858)
+N=256 eps=0.90 int=0.44291 ratios: sturm=0.9572 (dil 0.6700)  period2=0.7171 (dil 0.7130)
+total 168s

@@ -86,3 +86,8 @@ length holds with an absolute constant for every 1-separated set whose fractiona
 **Corollary I — a negative answer needs unboundedly many fast twist changes** (a ≠ 0). NEW AS FAR AS WE CAN TELL. Numerics (no counterexample;
 a tapered-dilation optimum suggesting C(1) ≈ C_Z/2) are evidence only. **N138 stays PARTIAL (stronger)**; the missing step is an L¹ junction
 estimate at twist jump ½. Paper: version 3 of `paper/mps-inequality/`.
+
+Coordinator's correction (08:18 PT): the constructor's constants as recorded in the third-round verdict (1/166.8 and 583.65) are rounded in the
+wrong direction; the bounds that hold are c_G(10⁻³) ≥ 1/166.82 and C_H(10⁻³) ≤ 583.66 (paper version 3 writer, interval arithmetic). The paper uses the
+blind reconstruction's better constants 1/66.46 and 272.68. No statement changes.
+

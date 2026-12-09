@@ -1,0 +1,37 @@
+# dyadic blocks {2^i..2^(i+1)-1}, i=0..m-1 (N=2^m-1), junction jumps beta_i in [0,2] optimised jointly with a
+  dyadic     start=half     fixed=0.54907 best=0.54856 (joint)
+  dyadic     start=quarter  fixed=0.57929 best=0.54856 (joint)
+  dyadic     start=rand     fixed=0.58556 best=0.57062 (joint)
+  dyadic     start=alt      fixed=0.59726 best=0.58475 (joint)
+m=3 N=7 runs<=3  int=0.63999  best=0.54856 (graded 0.54856) ratio=0.8571  jumps=[0.469, 0.489]  t=0s
+  dyadic     start=half     fixed=0.49226 best=0.48919 (joint)
+  dyadic     start=quarter  fixed=0.51633 best=0.49913 (joint)
+  dyadic     start=rand     fixed=0.53313 best=0.48919 (joint)
+  dyadic     start=alt      fixed=0.55606 best=0.53639 (joint)
+m=4 N=15 runs<=4  int=0.56923  best=0.48919 (graded 0.48919) ratio=0.8594  jumps=[0.526, 0.583, 0.515]  t=0s
+  dyadic     start=half     fixed=0.46465 best=0.45778 (joint)
+  dyadic     start=quarter  fixed=0.48821 best=0.46025 (joint)
+  dyadic     start=rand     fixed=0.49619 best=0.45674 (joint)
+  dyadic     start=alt      fixed=0.53224 best=0.51223 (joint)
+m=5 N=31 runs<=5  int=0.52189  best=0.45674 (graded 0.45674) ratio=0.8752  jumps=[0.459, 0.0, 0.53, 0.516]  t=1s
+  dyadic     start=half     fixed=0.44440 best=0.42940 (joint)
+  dyadic     start=quarter  fixed=0.44995 best=0.44125 (joint)
+  dyadic     start=rand     fixed=0.48005 best=0.43391 (joint)
+  dyadic     start=alt      fixed=0.50650 best=0.48563 (joint)
+m=6 N=63 runs<=6  int=0.48803  best=0.42940 (graded 0.42940) ratio=0.8799  jumps=[0.563, 0.618, 0.569, 0.0, 0.505]  t=3s
+  dyadic     start=half     fixed=0.43012 best=0.42289 (joint)
+  dyadic     start=quarter  fixed=0.43586 best=0.41512 (joint)
+  dyadic     start=rand     fixed=0.44698 best=0.42604 (joint)
+  dyadic     start=alt      fixed=0.49413 best=0.46859 (joint)
+m=7 N=127 runs<=7  int=0.46267  best=0.41512 (graded 0.41512) ratio=0.8972  jumps=[0.489, 0.0, 0.574, 0.57, 0.0, 0.514]  t=13s
+  dyadic     start=half     fixed=0.41744 best=0.39840 (joint)
+  dyadic     start=quarter  fixed=0.41771 best=0.40898 (joint)
+  dyadic     start=rand     fixed=0.49032 best=0.40404 (joint)
+  dyadic     start=alt      fixed=0.49811 best=0.44735 (joint)
+m=8 N=255 runs<=8  int=0.44301  best=0.39840 (graded 0.39840) ratio=0.8993  jumps=[0.585, 0.637, 0.604, 0.0, 0.59, 0.559, 0.0]  t=54s
+  dyadic     start=half     fixed=0.40972 best=0.40557 (joint)
+  dyadic     start=quarter  fixed=0.40546 best=0.39805 (joint)
+  dyadic     start=rand     fixed=0.47627 best=0.39865 (joint)
+  dyadic     start=alt      fixed=0.47909 best=0.45425 (joint)
+m=9 N=511 runs<=9  int=0.42738  best=0.39805 (graded 0.39805) ratio=0.9314  jumps=[0.422, 0.0, 0.361, 0.396, 0.464, 0.0, 0.414, 0.349]  t=228s
+total 299s

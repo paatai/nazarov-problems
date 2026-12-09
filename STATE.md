@@ -1140,6 +1140,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   'equidistribution'); Lemma M VALID (one heuristic sentence false); numerics VALID WITH FIXES (0.964). Blind C (07:32 PT; level 1): R1–R3 proved
   with better constants (1/66.46; 272.68; κ < 0.0336). **VERIFIED → N138 PARTIAL (stronger), third round** (07:32 PT; AUDIT.md; problems.yaml,
   sheet item (vi), NOTE updated; README rebuilt). Paper v3 writer launched.
+  Paper v3 drafted (08:18 PT; 25 pp.; md5 bd1c0749… / 899a7bed…; clean build; uses the blind's constants 1/66.46, 272.68 (verified by the writer);
+  §7 follows the blind proof (unaudited in this form); constructor's recorded 1/166.8, 583.65 corrected to 1/166.82, 583.66 (AUDIT.md note); a
+  constructor numerics claim contradicted by its logs, not used; Remark 7.11: 0.25 vs ρ₀; dense_C.py, free_check.py need JSON inputs not shipped);
+  source, STATUS, code committed, main.pdf held back; paper audits v3 launched.
 
 ## Twenty-fifth wave (launched 2026-12-09 07:01 PT; ~3 h time box, ≤ 2 cores at nice 10; all STILL OPEN)
 - bounded-onb-exponentials (N187, fourth pass): constructor D (bc-d03ae134…): the open two-cluster test case {0..n−1} ∪ {D..D+m−1}, D ≍ n

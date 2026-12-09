@@ -1,0 +1,61 @@
+57 test cases of Theorem G in dual_indep.txt
+ratio/rho0  ratio/audited   total    rho0  audited  case
+  0.2492      0.1109      0.4527  1.8166  4.0807   j-1+k log j / alternating, kappa=0.05 eta=0.03 eps=0.1
+  0.2492      0.1109      0.4527  1.8166  4.0807   j-1+k log j / adversarial(rank 181), kappa=0.05 eta=0.03 eps=0.1
+  0.1443      0.0873      0.2012  1.3948  2.3057   2(j-1) - k log j (decreasing) / ones, kappa=0.01 eta=0.03 eps=0.3
+  0.1336      0.0808      0.1863  1.3948  2.3057   j-1+k log j / alternating, kappa=0.01 eta=0.03 eps=0.3
+  0.1298      0.0731      0.2524  1.9439  3.4510   2(j-1) - k log j (decreasing) / ones, kappa=0.05 eta=0.03 eps=0.3
+  0.1206      0.0537      0.2190  1.8166  4.0807   2(j-1) - k log j (decreasing) / ones, kappa=0.05 eta=0.03 eps=0.1
+  0.1127      0.0682      0.1572  1.3948  2.3057   sparse n_j + k log j / alternating, kappa=0.01 eta=0.03 eps=0.3
+  0.1088      0.0609      0.0778  0.7150  1.2766   2(j-1) - k log j (decreasing) / ones, kappa=0.001 eta=0.03 eps=0.1
+  0.1068      0.0524      0.0310  0.2903  0.5919   2(j-1) - k log j (decreasing) / ones, kappa=0.001 eta=0.0148 eps=0.0119
+  0.1064      0.0596      0.0761  0.7150  1.2766   j-1+k log j / alternating, kappa=0.001 eta=0.03 eps=0.1
+  0.1064      0.0596      0.0761  0.7150  1.2766   j-1+k log j / adversarial(rank 181), kappa=0.001 eta=0.03 eps=0.1
+  0.1051      0.0515      0.0305  0.2903  0.5919   j-1+k log j / ones, kappa=0.001 eta=0.0148 eps=0.0119
+  0.1040      0.0510      0.0302  0.2903  0.5919   2(j-1) - k log j (decreasing) / alternating, kappa=0.001 eta=0.0148 eps=0.0119
+  0.1035      0.0530      0.0949  0.9169  1.7917   j-1+k log j / alternating, kappa=0.01 eta=0.03 eps=0.1
+  0.1035      0.0530      0.0949  0.9169  1.7917   j-1+k log j / adversarial(rank 181), kappa=0.01 eta=0.03 eps=0.1
+  0.1033      0.0582      0.2008  1.9439  3.4510   j-1+k log j / alternating, kappa=0.05 eta=0.03 eps=0.3
+  0.1006      0.0493      0.0292  0.2903  0.5919   j-1+k log j / alternating, kappa=0.001 eta=0.0148 eps=0.0119
+  0.0966      0.0541      0.0691  0.7150  1.2766   j-1+k log j / ones, kappa=0.001 eta=0.03 eps=0.1
+  0.0961      0.0538      0.0687  0.7150  1.2766   2(j-1) - k log j (decreasing) / alternating, kappa=0.001 eta=0.03 eps=0.1
+  0.0958      0.0579      0.1336  1.3948  2.3057   2(j-1) - k log j (decreasing) / random, kappa=0.01 eta=0.03 eps=0.3
+  0.0952      0.0487      0.0873  0.9169  1.7917   2(j-1) - k log j (decreasing) / ones, kappa=0.01 eta=0.03 eps=0.1
+  0.0949      0.0574      0.1323  1.3948  2.3057   j-1+k log j / ones, kappa=0.01 eta=0.03 eps=0.3
+  0.0921      0.0557      0.1285  1.3948  2.3057   2(j-1) - k log j (decreasing) / alternating, kappa=0.01 eta=0.03 eps=0.3
+  0.0892      0.0438      0.0259  0.2903  0.5919   sparse n_j + k log j / ones, kappa=0.001 eta=0.0148 eps=0.0119
+  0.0867      0.0486      0.0620  0.7150  1.2766   sparse n_j + k log j / alternating, kappa=0.001 eta=0.03 eps=0.1
+  0.0861      0.0422      0.0250  0.2903  0.5919   j-1+k log j / random, kappa=0.001 eta=0.0148 eps=0.0119
+  0.0847      0.0416      0.0246  0.2903  0.5919   2(j-1) - k log j (decreasing) / random, kappa=0.001 eta=0.0148 eps=0.0119
+  0.0834      0.0409      0.0242  0.2903  0.5919   sparse n_j + k log j / alternating, kappa=0.001 eta=0.0148 eps=0.0119
+  0.0827      0.0500      0.1153  1.3948  2.3057   sparse n_j + k log j / ones, kappa=0.01 eta=0.03 eps=0.3
+  0.0824      0.0461      0.0589  0.7150  1.2766   sparse n_j + k log j / ones, kappa=0.001 eta=0.03 eps=0.1
+  0.0821      0.0460      0.0587  0.7150  1.2766   2(j-1) - k log j (decreasing) / random, kappa=0.001 eta=0.03 eps=0.1
+  0.0792      0.0389      0.0230  0.2903  0.5919   sparse n_j + k log j / random, kappa=0.001 eta=0.0148 eps=0.0119
+  0.0774      0.0396      0.0710  0.9169  1.7917   j-1+k log j / ones, kappa=0.01 eta=0.03 eps=0.1
+  0.0771      0.0432      0.0551  0.7150  1.2766   j-1+k log j / random, kappa=0.001 eta=0.03 eps=0.1
+  0.0755      0.0425      0.1468  1.9439  3.4510   sparse n_j + k log j / alternating, kappa=0.05 eta=0.03 eps=0.3
+  0.0741      0.0448      0.1034  1.3948  2.3057   j-1+k log j / random, kappa=0.01 eta=0.03 eps=0.3
+  0.0738      0.0378      0.0677  0.9169  1.7917   2(j-1) - k log j (decreasing) / alternating, kappa=0.01 eta=0.03 eps=0.1
+  0.0733      0.0443      0.1022  1.3948  2.3057   sparse n_j + k log j / random, kappa=0.01 eta=0.03 eps=0.3
+  0.0727      0.0407      0.0520  0.7150  1.2766   sparse n_j + k log j / random, kappa=0.001 eta=0.03 eps=0.1
+  0.0726      0.0409      0.1412  1.9439  3.4510   j-1+k log j / ones, kappa=0.05 eta=0.03 eps=0.3
+  0.0708      0.0399      0.1377  1.9439  3.4510   2(j-1) - k log j (decreasing) / random, kappa=0.05 eta=0.03 eps=0.3
+  0.0691      0.0308      0.1256  1.8166  4.0807   j-1+k log j / ones, kappa=0.05 eta=0.03 eps=0.1
+  0.0656      0.0292      0.1191  1.8166  4.0807   sparse n_j + k log j / alternating, kappa=0.05 eta=0.03 eps=0.1
+  0.0654      0.0335      0.0600  0.9169  1.7917   sparse n_j + k log j / ones, kappa=0.01 eta=0.03 eps=0.1
+  0.0653      0.0334      0.0599  0.9169  1.7917   sparse n_j + k log j / alternating, kappa=0.01 eta=0.03 eps=0.1
+  0.0651      0.0333      0.0597  0.9169  1.7917   j-1+k log j / random, kappa=0.01 eta=0.03 eps=0.1
+  0.0647      0.0331      0.0593  0.9169  1.7917   2(j-1) - k log j (decreasing) / random, kappa=0.01 eta=0.03 eps=0.1
+  0.0638      0.0360      0.1241  1.9439  3.4510   j-1+k log j / random, kappa=0.05 eta=0.03 eps=0.3
+  0.0634      0.0357      0.1232  1.9439  3.4510   2(j-1) - k log j (decreasing) / alternating, kappa=0.05 eta=0.03 eps=0.3
+  0.0622      0.0351      0.1210  1.9439  3.4510   sparse n_j + k log j / ones, kappa=0.05 eta=0.03 eps=0.3
+  0.0582      0.0298      0.0534  0.9169  1.7917   sparse n_j + k log j / random, kappa=0.01 eta=0.03 eps=0.1
+  0.0559      0.0315      0.1087  1.9439  3.4510   sparse n_j + k log j / random, kappa=0.05 eta=0.03 eps=0.3
+  0.0443      0.0197      0.0804  1.8166  4.0807   j-1+k log j / random, kappa=0.05 eta=0.03 eps=0.1
+  0.0422      0.0188      0.0766  1.8166  4.0807   2(j-1) - k log j (decreasing) / alternating, kappa=0.05 eta=0.03 eps=0.1
+  0.0374      0.0167      0.0680  1.8166  4.0807   sparse n_j + k log j / ones, kappa=0.05 eta=0.03 eps=0.1
+  0.0358      0.0159      0.0650  1.8166  4.0807   2(j-1) - k log j (decreasing) / random, kappa=0.05 eta=0.03 eps=0.1
+  0.0331      0.0147      0.0601  1.8166  4.0807   sparse n_j + k log j / random, kappa=0.05 eta=0.03 eps=0.1
+max total/rho0 = 0.2492 ; max total/(audited bound) = 0.1109
+cases with rho0 < 1: 29, max total/rho0 = 0.1088

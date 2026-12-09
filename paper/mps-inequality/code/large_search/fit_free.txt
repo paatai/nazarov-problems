@@ -1,0 +1,4 @@
+1/logN r_inf=0.4859 slope=0.395 maxres=2.2e-04
+1/sqrt(logN) r_inf=0.4170 slope=0.330 maxres=2.7e-04
+loglogN/logN r_inf=0.3934 slope=0.531 maxres=3.7e-04
+with N=128 (ratio 0.5680): 1/logN r_inf=0.4836 maxres=3.5e-04

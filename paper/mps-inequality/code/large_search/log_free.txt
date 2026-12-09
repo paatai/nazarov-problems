@@ -1,0 +1,5 @@
+free N=192 rho=0.25280 int=0.45046 ratio=0.5612  gaps min/med/max = 1.5636 1.9750 1.9834  #gaps<1.05: 0  t=23s
+free N=256 rho=0.24666 int=0.44291 ratio=0.5569  gaps min/med/max = 1.2479 1.9810 1.9873  #gaps<1.05: 0  t=54s
+free N=384 rho=0.23928 int=0.43340 ratio=0.5521  gaps min/med/max = 1.2131 1.9843 1.9908  #gaps<1.05: 0  t=161s
+free N=512 rho=0.23480 int=0.42734 ratio=0.5494  gaps min/med/max = 1.2133 1.9855 1.9924  #gaps<1.05: 0  t=280s
+total 519s

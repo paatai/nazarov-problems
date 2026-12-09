@@ -1,0 +1,10 @@
+# bounded total twist: lam_j = j + delta_j, delta non-decreasing in [0,V]; fixed profiles, a optimised
+N=64 V=0.25 int=0.48738 ratios: log=0.9815 sqrt=0.9927 lin=0.9965 dyadstep=0.9781 cantor=0.9910 randstep=0.9973
+N=64 V=0.50 int=0.48738 ratios: log=0.9632 sqrt=0.9854 lin=0.9930 dyadstep=0.9644 cantor=0.9831 randstep=0.9931
+N=64 V=1.00 int=0.48738 ratios: log=0.9318 sqrt=0.9710 lin=0.9862 dyadstep=0.9600 cantor=0.9711 randstep=0.9818
+N=64 V=2.00 int=0.48738 ratios: log=0.8867 sqrt=0.9439 lin=0.9726 dyadstep=0.9299 cantor=0.9493 randstep=0.9833
+N=256 V=0.25 int=0.44291 ratios: log=0.9891 sqrt=0.9970 lin=0.9992 dyadstep=0.9866 cantor=0.9972 randstep=0.9989
+N=256 V=0.50 int=0.44291 ratios: log=0.9781 sqrt=0.9940 lin=0.9984 dyadstep=0.9774 cantor=0.9944 randstep=0.9970
+N=256 V=1.00 int=0.44291 ratios: log=0.9573 sqrt=0.9876 lin=0.9965 dyadstep=0.9640 cantor=0.9883 randstep=0.9977
+N=256 V=2.00 int=0.44291 ratios: log=0.9234 sqrt=0.9754 lin=0.9930 dyadstep=0.9429 cantor=0.9767 randstep=0.9924
+# (N=1024 part stopped by hand: too slow for the time box; N=64,256 complete)
