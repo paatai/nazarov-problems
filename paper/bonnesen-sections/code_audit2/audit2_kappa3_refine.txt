@@ -1,0 +1,16 @@
+kappa_3 refinement (40 starts)
+  min over starts of coarse-grid (300 dirs) osc  = 2.8156
+  min over starts of fine-grid (4000 dirs) osc    = 2.9093
+    candidate: fine-grid osc = 2.90934, true osc = 2.91765 (max V = 2.91765, min V = 2.33e-30)
+    candidate: fine-grid osc = 2.91001, true osc = 2.91709 (max V = 2.91709, min V = 9.49e-31)
+    candidate: fine-grid osc = 2.91056, true osc = 2.91763 (max V = 2.91763, min V = 6.35e-27)
+    candidate: fine-grid osc = 2.91057, true osc = 2.91772 (max V = 2.91772, min V = 1.50e-28)
+    candidate: fine-grid osc = 2.91060, true osc = 2.91783 (max V = 2.91783, min V = 4.89e-28)
+    candidate: fine-grid osc = 2.91068, true osc = 2.91748 (max V = 2.91748, min V = 2.58e-27)
+    candidate: fine-grid osc = 2.91139, true osc = 2.91767 (max V = 2.91767, min V = 5.96e-27)
+    candidate: fine-grid osc = 2.91139, true osc = 2.91734 (max V = 2.91734, min V = 5.30e-28)
+  smallest TRUE oscillation found (upper bound for kappa_3) = 2.9171
+
+real	0m32.981s
+user	0m33.785s
+sys	0m0.072s

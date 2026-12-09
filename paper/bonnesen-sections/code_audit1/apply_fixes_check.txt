@@ -1,0 +1,23 @@
+main.tex md5: 99a7062e2ac64be606a33fa93c197ea4
+R1a: old text occurs 1 time(s) in main.tex
+R1b: old text occurs 1 time(s) in main.tex
+R2: old text occurs 1 time(s) in main.tex
+R3: old text occurs 1 time(s) in main.tex
+R4: old text occurs 1 time(s) in main.tex
+R5: old text occurs 1 time(s) in main.tex
+R6: old text occurs 1 time(s) in main.tex
+R7: old text occurs 1 time(s) in main.tex
+R8: old text occurs 1 time(s) in main.tex
+R9: old text occurs 1 time(s) in main.tex
+O1: old text occurs 1 time(s) in main.tex
+O2: old text occurs 1 time(s) in main.tex
+O3: old text occurs 1 time(s) in main.tex
+O4: old text occurs 1 time(s) in main.tex
+O5: old text occurs 1 time(s) in main.tex
+O6: old text occurs 1 time(s) in main.tex
+O7: old text occurs 1 time(s) in main.tex
+O8: old text occurs 1 time(s) in main.tex
+O9: old text occurs 1 time(s) in main.tex
+O10: old text occurs 1 time(s) in main.tex
+[required] pdflatex exit 0; errors 0; warnings 0; pages 15
+[required+optional] pdflatex exit 0; errors 0; warnings 0; pages 16

@@ -1,0 +1,12 @@
+check_R2_groups.py: exit 0, 0 s, output vs stored check_R2_groups.txt: IDENTICAL (md5 7a0cfa9491dc64661c4e4c6270064231)
+check_R3_defect.py: exit 0, 79 s, output vs stored check_R3_defect.txt: IDENTICAL (md5 e34fa2ba61059a6e5e113ca701c2ef67)
+check_R4_topdegree.py: exit 0, 1 s, output vs stored check_R4_topdegree.txt: IDENTICAL (md5 b6cc0509b72f1de20d507fb35f0cba26)
+defect_check.py: exit 0, 2 s, output vs stored defect_check.txt: IDENTICAL (md5 6a568662c6ce16a16be8cf4bdc022e60)
+indep_defect.py: exit 0, 2 s, output vs stored indep_defect.txt: IDENTICAL (md5 19b7231661fae2ce973d9de439115671)
+indep_topdegree.py: exit 0, 58 s, output vs stored indep_topdegree.txt: IDENTICAL (md5 939af8fe49225e00817346b0fcab6b84)
+misc_checks.py: exit 0, 0 s, output vs stored misc_checks.txt: IDENTICAL (md5 5b24a5b7dba3477f35124e62b0b508c3)
+multipliers.py: exit 0, 9 s, output vs stored multipliers.txt: IDENTICAL (md5 7144c9a18368717a8c32e67356cba586)
+topdegree_check.py: exit 0, 7 s, output vs stored topdegree_check.txt: IDENTICAL (md5 89f3611624e77ba54b2e482dbe43e704)
+vformula_check.py: exit 0, 4 s, output vs stored vformula_check.txt: IDENTICAL (md5 dadcde355fe1ab6fc2ad808f1c1e057d)
+lemmaV_search.py L=3..13 s=2 (6 starts): RESULT lines vs stored lemmaV_results_s2.txt: IDENTICAL
+DONE

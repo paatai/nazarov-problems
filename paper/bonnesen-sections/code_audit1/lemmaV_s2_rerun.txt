@@ -1,0 +1,6 @@
+RESULT L=3 s=2.0: min J = 5.224760e+01; relative oscillation of V at minimizer = 1.4643e+00; degree profile = 3:1.000
+RESULT L=5 s=2.0: min J = 4.506297e+01; relative oscillation of V at minimizer = 1.4632e+00; degree profile = 3:0.990, 5:0.010
+RESULT L=7 s=2.0: min J = 4.380754e+01; relative oscillation of V at minimizer = 1.5670e+00; degree profile = 3:0.988, 5:0.011, 7:0.001
+RESULT L=9 s=2.0: min J = 4.052491e+01; relative oscillation of V at minimizer = 1.5235e+00; degree profile = 3:0.989, 5:0.008, 7:0.001, 9:0.002
+RESULT L=11 s=2.0: min J = 3.983742e+01; relative oscillation of V at minimizer = 1.5245e+00; degree profile = 3:0.989, 5:0.009, 7:0.000, 9:0.002, 11:0.000
+RESULT L=13 s=2.0: min J = 3.951129e+01; relative oscillation of V at minimizer = 1.5295e+00; degree profile = 3:0.988, 5:0.009, 7:0.000, 9:0.002, 11:0.000, 13:0.000

@@ -1,6 +1,6 @@
 # STATUS — paper/bonnesen-sections
 
-Status: **Version 1: draft (awaiting two paper audits)** (2026-12-09, 14:05 UTC; `main.tex` md5 99a7062e2ac64be606a33fa93c197ea4,
+Status: **Version 1, revision 1 — awaiting confirmation by both paper auditors (2026-12-09 06:37 PT, coordinator: merged both audits' required fixes; `main.tex` md5 bbd9a1f00c70bd89150ef835094033e5, `main.pdf` md5 dbae3d5f0596f95ae12370e8c10933c2, 16 pp.; see REVISIONS.md). History: Version 1: draft (awaiting two paper audits)** (2026-12-09, 14:05 UTC; `main.tex` md5 99a7062e2ac64be606a33fa93c197ea4,
 `main.pdf` md5 7f370bce848bf6063a9a025bd7f944b6, **15 pp.**). Not committed: the writer ran no git commands that write.
 
 - Title: *Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball*

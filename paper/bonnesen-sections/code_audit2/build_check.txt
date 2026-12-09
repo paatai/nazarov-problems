@@ -1,0 +1,34 @@
+Clean build in a scratch copy (/tmp/audit2/build), three pdflatex passes.
+md5 main.tex (scratch copy): 99a7062e2ac64be606a33fa93c197ea4
+md5 main.tex (repo):         99a7062e2ac64be606a33fa93c197ea4
+md5 main.pdf (repo working tree): 7f370bce848bf6063a9a025bd7f944b6
+
+pdfinfo of the scratch build:
+Title:           Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball
+Author:          Curated by Paata Ivanisvili
+Creator:         
+Producer:        
+Pages:           15
+
+pdfinfo of the repo main.pdf:
+Title:           Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball
+Author:          Curated by Paata Ivanisvili
+Pages:           15
+
+Warnings / errors in the final log (pass 3):
+189:Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+294:(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+295:Package: rerunfilecheck 2022-07-10 v1.10 Rerun checks for auxiliary files (HO)
+300:Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+387:Underfull \hbox (badness 1014) in paragraph at lines 684--685
+398:Package rerunfilecheck Info: File `main.out' has not changed.
+399:(rerunfilecheck)             Checksum: 5CA74F0D2C0459052507893D72BCC23D;4688.
+
+Author line and acknowledgment in main.tex:
+6:\hypersetup{pdftitle={Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball},pdfauthor={Curated by Paata Ivanisvil
+52:\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+692:This work was done with Grok Bot and Cursor agents.
+
+Company / product names in main.tex (case-insensitive grep):
+      1 692:an AI assistant
+      1 692:an AI assistant

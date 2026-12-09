@@ -1,0 +1,25 @@
+Theorem A(c): mixed groups G = G+ u -(H minus G+) without -I and without plane reflections
+   H=C4   |G+|=  2: survives; |G|=4, cyclic=True, |G| divisible by 4: True  => S_4
+   H=C8   |G+|=  4: survives; |G|=8, cyclic=True, |G| divisible by 4: True  => S_8
+   H=C12  |G+|=  6: survives; |G|=12, cyclic=True, |G| divisible by 4: True  => S_12
+   H=C16  |G+|=  8: survives; |G|=16, cyclic=True, |G| divisible by 4: True  => S_16
+   (all other pairs (H, G+) contain -I or a plane reflection)
+S_{2n} = <rot(pi/n) o refl>: contains -I / contains a plane reflection
+   n= 1 |S|= 2 -I in S: True  plane reflection in S: False
+   n= 2 |S|= 4 -I in S: False plane reflection in S: False
+   n= 3 |S|= 6 -I in S: True  plane reflection in S: False
+   n= 4 |S|= 8 -I in S: False plane reflection in S: False
+   n= 5 |S|=10 -I in S: True  plane reflection in S: False
+   n= 6 |S|=12 -I in S: False plane reflection in S: False
+   n= 7 |S|=14 -I in S: True  plane reflection in S: False
+   n= 8 |S|=16 -I in S: False plane reflection in S: False
+   n= 9 |S|=18 -I in S: True  plane reflection in S: False
+   n=10 |S|=20 -I in S: False plane reflection in S: False
+   n=11 |S|=22 -I in S: True  plane reflection in S: False
+   n=12 |S|=24 -I in S: False plane reflection in S: False
+kappa_3: grid osc = 2.90027; refined osc = 2.91816 (max V = 2.91816, min V = 0.00000); ||g||_L2 = 1.000000000000
+   mean of V_g over S^2 at the minimizer = 1.87524; Prop. 9.2 predicts pi*3*(4 - 6*P_2(0)^2)/(4 pi) = 1.87500
+
+real	0m7.550s
+user	0m8.493s
+sys	0m0.044s

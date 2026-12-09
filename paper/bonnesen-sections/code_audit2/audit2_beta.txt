@@ -1,0 +1,39 @@
+1. B(w^k,w^l)(u) / (beta_{k,l} w(u)^{k+l}) - 1, max over 5 random u, k,l = 1..9
+   max relative error = 6.78e-12
+   sample values beta_{k,l}/pi: {'(3,3)': '9/4', '(3,5)': '-15/4', '(5,5)': '425/64', '(5,7)': '-1155/128', '(2,4)': '6', '(1,3)': '0', '(2,2)': '-4'}
+2. beta_L/pi exactly; sign; asymptotics
+   L= 1 beta_L/pi =              0  sign=0  beta_L/(2 sqrt(pi) L^1.5) = 0.0000
+   L= 2 beta_L/pi =             -4  sign=-  beta_L/(2 sqrt(pi) L^1.5) = -1.2533
+   L= 3 beta_L/pi =            9/4  sign=+  beta_L/(2 sqrt(pi) L^1.5) = 0.3837
+   L= 4 beta_L/pi =            -10  sign=-  beta_L/(2 sqrt(pi) L^1.5) = -1.1078
+   L= 5 beta_L/pi =         425/64  sign=+  beta_L/(2 sqrt(pi) L^1.5) = 0.5264
+   L= 6 beta_L/pi =        -567/32  sign=-  beta_L/(2 sqrt(pi) L^1.5) = -1.0684
+   L= 7 beta_L/pi =       6419/512  sign=+  beta_L/(2 sqrt(pi) L^1.5) = 0.5999
+   L= 8 beta_L/pi =        -429/16  sign=-  beta_L/(2 sqrt(pi) L^1.5) = -1.0501
+   L= 9 beta_L/pi =   322785/16384  sign=+  beta_L/(2 sqrt(pi) L^1.5) = 0.6467
+   L=10 beta_L/pi =   -303875/8192  sign=-  beta_L/(2 sqrt(pi) L^1.5) = -1.0396
+   L=11 beta_L/pi = 3667873/131072  sign=+  beta_L/(2 sqrt(pi) L^1.5) = 0.6798
+   odd L in [3,401] with beta_L <= 0, or even L in [2,400] with beta_L = 0: []
+   L=401: beta_L/(2 sqrt(pi) L^1.5) = 0.9445
+   beta_3 = 9pi/4: True; beta_5 = 425pi/64: True; beta_7 = 6419pi/512: True
+3. pi_{2L}V_phi = beta_L pi_{2L}(phi_L^2), no components above 2L (relative L^2 errors)
+   odd  phi in H1+H3+H5     L=5: |lhs-rhs|/|rhs| = 1.26e-14; max_(2L<n<=2L+4) |pi_n V|/|V| = 3.13e-15; |pi_2L V|/|V| = 0.146
+   even phi in H0+H2+H4     L=4: |lhs-rhs|/|rhs| = 1.59e-14; max_(2L<n<=2L+4) |pi_n V|/|V| = 3.34e-15; |pi_2L V|/|V| = 0.165
+   mixed phi in H1+H2+H3    L=3: |lhs-rhs|/|rhs| = 5.10e-15; max_(2L<n<=2L+4) |pi_n V|/|V| = 1.55e-15; |pi_2L V|/|V| = 0.157
+   phi in H2                L=2: |lhs-rhs|/|rhs| = 5.98e-15; max_(2L<n<=2L+4) |pi_n V|/|V| = 1.44e-15; |pi_2L V|/|V| = 0.478
+   mixed phi in H2+H5+H6    L=6: |lhs-rhs|/|rhs| = 1.49e-14; max_(2L<n<=2L+4) |pi_n V|/|V| = 2.61e-15; |pi_2L V|/|V| = 0.163
+4. ||pi_{2L}(Y^2)|| / ||Y^2|| for random Y in H_L (Lemma 6.5), 5 samples each
+   L= 1: min ratio = 0.6667, max ratio = 0.6667
+   L= 2: min ratio = 0.5855, max ratio = 0.5855
+   L= 3: min ratio = 0.5214, max ratio = 0.5628
+   L= 4: min ratio = 0.4758, max ratio = 0.5265
+   L= 5: min ratio = 0.4414, max ratio = 0.5204
+   L= 6: min ratio = 0.4324, max ratio = 0.4915
+   L= 7: min ratio = 0.4366, max ratio = 0.4704
+   L= 8: min ratio = 0.4140, max ratio = 0.4701
+   L= 9: min ratio = 0.3746, max ratio = 0.4426
+   L=10: min ratio = 0.4017, max ratio = 0.4326
+
+real	0m1.586s
+user	0m8.146s
+sys	0m0.285s

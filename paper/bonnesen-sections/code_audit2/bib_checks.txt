@@ -1,0 +1,30 @@
+Paper audit 2 (N110): bibliography and locator checks (sources consulted; text notes only, no downloads kept)
+
+ANRY23  Adv. Anal. Geom. 9 (De Gruyter 2023), eds. Koldobsky, Volberg, pp. 445-468: OK. Quote and locator
+        "Sec. 7, pp. 21-22 of the authors' preprint" checked against data/pdf/P137.txt (Problem 1, p. 22).
+ABR01   Axler-Bourdon-Ramey, Harmonic Function Theory, 2nd ed., GTM 137, 2001; Ch. 5 = harmonic polynomials: OK.
+Bla16   Blaschke, Kreis und Kugel, Veit, Leipzig 1916: OK (standard).
+BF87    BCS Associates, Moscow, Idaho 1987 (transl. Boron, Christensen, Smith); Sec. 68 = Nakajima's theorem
+        (Howard 2006 cites "[1, Sec. 68]"; Springer: chapter "Koerper konstanter Breite", pp. 127-141): OK.
+Gar06   Thm 3.3.6 = Aleksandrov projection theorem; Cor 7.2.7 = Funk section theorem: OK.
+Gar26   "Geometric Tomography, Second Edition: Corrections and Update, Version 3.0, September 14, 2026"
+        (faculty.gardner.wwu.edu/Update Version 3_0.pdf); Problem 8.9: "Parts (ii) and (iii) appear to be open": OK.
+GG99    Indiana Univ. Math. J. 48 (1999) 593-614; Sec. 2 reports Martini (CK = Pi K iff ellipsoid, n >= 3) and that
+        the inclusion was noted earlier by Petty: OK.
+Gro96   EMA 61, CUP 1996; Sec. 3.4 (Funk-Hecke; RYZ12 cites the same section for the Funk transform): OK.
+GB85    Grove-Benson, Finite Reflection Groups, 2nd ed., GTM 99, Springer 1985: OK.
+How06   Adv. Math. 204 (2006) 241-261: OK.
+Kle69   Amer. Math. Monthly 76 (1969) 539-542: OK (also as [Kl1] in NRZ13).
+MM96    Canad. Math. Bull. 39 (1996) 448-459; dense open set with CK in int Pi K for d >= 3; Petty thesis p. 60: OK.
+Mar89   Arch. Math. (Basel) 52 (1989) 402-406: OK.
+NRZ13   Mathematika 59 (2013) 213-221; arXiv:1112.3976. Theorem 1: d = 4, non-ball body of revolution with
+        M_K constant: OK. Quote of Sec. 1 ("not even known whether ... incompatible for c1 < c2"): OK.
+NRZ14   J. Amer. Math. Soc. 27 (2014) 43-68; arXiv:1201.0393: OK.
+Pet52   C. M. Petty, On Minkowski geometries, Ph.D. thesis, USC 1952: OK (title and p. 60 via MM96).
+RYZ12   Chapter in "Recent Advances in Harmonic Analysis and Applications" (In Honor of K. Oskolkov),
+        eds. D. Bilyk, L. De Carli, A. Petukhov, A. M. Stokolos, B. D. Wick, Springer Proc. Math. Stat. 25,
+        Springer, New York; DOI 10.1007/978-1-4614-4565-4_26; pp. 327-337. Crossref: chapter 2012
+        (online 2012-09-12), book issued 2013. Entry lacks the editors and the volume number 25. Question 10 quote: OK.
+Sch14   Thm 1.7.1 (sublinear function = support function of a unique convex body) OK; Cor 1.7.3 (h_K differentiable
+        at u iff F(K,u) is a point, x = grad h_K(u)) OK; Thm 7.1.1 Brunn-Minkowski OK; Thm 8.2.2 Minkowski
+        existence, Thm 8.1.1 uniqueness OK. (Schneider's "convex body" = nonempty compact convex set; harmless here.)

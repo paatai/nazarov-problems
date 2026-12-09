@@ -1,0 +1,54 @@
+Rerun of the scripts in code/ (copy of code/ under /tmp/audit2/code; Python 3, numpy/scipy as installed).
+Exit codes and wall times:
+check_R2_groups exit=0 time=0s
+misc_checks exit=0 time=0s
+check_R4_topdegree exit=0 time=0s
+indep_defect exit=0 time=2s
+defect_check exit=0 time=2s
+vformula_check exit=0 time=3s
+topdegree_check exit=0 time=4s
+multipliers exit=0 time=6s
+indep_topdegree exit=0 time=38s
+check_R3_defect exit=0 time=50s
+ALLDONE
+
+Byte comparison of each rerun output with the stored output in code/:
+  check_R2_groups.py -> identical to code/check_R2_groups.txt
+  check_R3_defect.py -> identical to code/check_R3_defect.txt
+  check_R4_topdegree.py -> identical to code/check_R4_topdegree.txt
+  defect_check.py -> identical to code/defect_check.txt
+  indep_defect.py -> identical to code/indep_defect.txt
+  indep_topdegree.py -> identical to code/indep_topdegree.txt
+  misc_checks.py -> identical to code/misc_checks.txt
+  multipliers.py -> identical to code/multipliers.txt
+  topdegree_check.py -> identical to code/topdegree_check.txt
+  vformula_check.py -> identical to code/vformula_check.txt
+
+lemmaV_search.py (rerun with the stored start counts, L=3,5,7 for s=0,1 and L=3,5,7,9 for s=2):
+  s=0: RESULT lines identical to code/lemmaV_results_s0.txt
+  s=1: RESULT lines identical to code/lemmaV_results_s1.txt
+  s=2: RESULT lines identical to code/lemmaV_results_s2.txt
+
+--- rerun s=0
+built L=3: D=7, Nu(half)=64, Nth=8, 0.1s
+RESULT L=3 s=0.0: min J = 5.363569e-02; relative oscillation of V at minimizer = 1.5327e+00; degree profile = 3:1.000
+built L=5: D=18, Nu(half)=144, Nth=12, 0.3s
+RESULT L=5 s=0.0: min J = 5.232170e-02; relative oscillation of V at minimizer = 1.6366e+00; degree profile = 3:0.896, 5:0.104
+built L=7: D=33, Nu(half)=256, Nth=16, 1.0s
+RESULT L=7 s=0.0: min J = 3.086374e-02; relative oscillation of V at minimizer = 1.5302e+00; degree profile = 3:0.657, 5:0.006, 7:0.337
+--- rerun s=1
+built L=3: D=7, Nu(half)=64, Nth=8, 0.1s
+RESULT L=3 s=1.0: min J = 1.569380e+00; relative oscillation of V at minimizer = 1.4643e+00; degree profile = 3:1.000
+built L=5: D=18, Nu(half)=144, Nth=12, 0.3s
+RESULT L=5 s=1.0: min J = 1.473768e+00; relative oscillation of V at minimizer = 1.5336e+00; degree profile = 3:0.993, 5:0.007
+built L=7: D=33, Nu(half)=256, Nth=16, 1.0s
+RESULT L=7 s=1.0: min J = 1.421626e+00; relative oscillation of V at minimizer = 1.6078e+00; degree profile = 3:0.990, 5:0.008, 7:0.002
+--- rerun s=2
+built L=3: D=7, Nu(half)=64, Nth=8, 0.1s
+RESULT L=3 s=2.0: min J = 5.224760e+01; relative oscillation of V at minimizer = 1.4643e+00; degree profile = 3:1.000
+built L=5: D=18, Nu(half)=144, Nth=12, 0.3s
+RESULT L=5 s=2.0: min J = 4.506297e+01; relative oscillation of V at minimizer = 1.4632e+00; degree profile = 3:0.990, 5:0.010
+built L=7: D=33, Nu(half)=256, Nth=16, 1.0s
+RESULT L=7 s=2.0: min J = 4.380754e+01; relative oscillation of V at minimizer = 1.5670e+00; degree profile = 3:0.988, 5:0.011, 7:0.001
+built L=9: D=52, Nu(half)=400, Nth=20, 2.3s
+RESULT L=9 s=2.0: min J = 4.052491e+01; relative oscillation of V at minimizer = 1.5235e+00; degree profile = 3:0.989, 5:0.008, 7:0.001, 9:0.002
