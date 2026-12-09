@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 23:57 PT (= 07:57 UTC; hour ~77 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-09 00:36 PT (= 08:36 UTC; hour ~78 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -898,7 +898,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (bc-36753f00…; blind_statements_B.md) launched 00:06 PT.
   Blind B (00:23 PT; level 2): R1–R5 proved, none false; precisions: R1 needs every A_j ≥ 1; R2 elementary (answers prob:dioph); R3(a) the cover
   misses 13.78% of every period; R4 non-Pisot part by Pisot 1938 (all real θ > 1); the random part needs a non-concentration condition (bounded
-  density suffices; atoms at integers give a counterexample); R5 convergence even in L². Hostile B running.
+  density suffices; atoms at integers give a counterexample); R5 convergence even in L².
+  Hostile B (00:36 PT): no fatal; all claims VALID or VALID WITH FIXES; serious attribution: Berend 1990 ('IP-sets on the circle') has Theorem 2 with
+  the same proof and covers Theorem 1(3), Prop 5; with Bugeaud Cor 2.6, Theorem 1 is a short corollary. **VERIFIED → N161 PARTIAL (slightly
+  stronger): prob:dioph answered positively (credited to Berend + Bugeaud); class of Problem 1 non-empty; Props 6, 7 new AFAWCT** (AUDIT.md;
+  problems.yaml, sheet items (4), (5), NOTE updated; README rebuilt). Paper v2 writer launched.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

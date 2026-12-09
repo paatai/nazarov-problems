@@ -778,3 +778,4 @@
 - 2026-12-08 23:36 PT — ad-regular-zbar-kernel (N053): both confirmations of revision 2 PASS → paper FINAL (18 pp.; "Singular integrals with kernel z̄/z² on self-similar sets"). 86 final papers.
 - 2026-12-08 23:57 PT — turan-small-sets (N234): second pass VERIFIED (hostile + blind) — Problem Q for progressions of clusters of size o(n) at every spacing, including the paper's open configuration; N234 stays partial (stronger).
 - 2026-12-09 00:06 PT — density-zero-spectrum (N161): constructor B answers the paper's Problem dioph positively (non-Pisot geometric skeletons; unaudited); hostile audit and blind reconstruction launched.
+- 2026-12-09 00:36 PT — density-zero-spectrum (N161): second pass VERIFIED (hostile + blind) — Problem dioph answered positively via Berend's criterion (credited); class of Problem 1 non-empty; N161 stays partial.

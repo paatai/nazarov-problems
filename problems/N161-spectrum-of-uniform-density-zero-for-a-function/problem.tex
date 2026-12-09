@@ -25,7 +25,7 @@
 \noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
 \textbf{Source:} F.~Nazarov, A.~Olevskii, \emph{A function with support of finite measure and ``small'' spectrum}, in: \emph{50 Years with Hardy Spaces} (a tribute to V.~P.~Havin), Oper.\ Theory Adv.\ Appl.\ \textbf{261}, Birkh\"auser, 2018, 389--393; arXiv:1701.09114, DOI 10.1007/978-3-319-59078-3\_19 \cite{NO}. Location: Remark at the end of \S2 ``Proof'', p.~4 of the arXiv version.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- if $\Lambda\cup(\Lambda+\Lambda)$ is $4W$-separated, no indicator function of a set of finite positive measure has its spectrum in $\Lambda+[-W,W]$, and such sets $\Lambda+[-W,W]$ can have uniform density zero; for skeletons $\Lambda$ of Riesz type, a product of two functions with spectra in $\Lambda+[-W,W]$ vanishes only if one factor does, so the support of such a function is recurrent; the question itself remains open; paper final --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- if $\Lambda\cup(\Lambda+\Lambda)$ is $4W$-separated, no indicator function of a set of finite positive measure has its spectrum in $\Lambda+[-W,W]$, and such sets $\Lambda+[-W,W]$ can have uniform density zero; for skeletons $\Lambda$ of Riesz type, a product of two functions with spectra in $\Lambda+[-W,W]$ vanishes only if one factor does, so the support of such a function is recurrent; second pass: Riesz skeletons to which this applies and which escape all known exclusions exist (e.g.\ $k_j=W(11/2)^j$), by a density criterion of Berend; the question itself remains open; paper final (first pass), version~2 with the second pass in preparation --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -93,7 +93,11 @@ satisfying his partition condition, for instance $\{0,\pm k_1,\pm k_2,\dots\}+[-
 violate this condition.
 \end{itemize}
 Hence (1) gives information beyond these known exclusions only for skeletons such that $\Lambda+[-W,W]+c\Z$ has full measure for every $c>0$ and
-$\Lambda+[-W,W]$ violates Nazarov's condition; no such Riesz skeleton is known.
+$\Lambda+[-W,W]$ violates Nazarov's condition.
+\begin{itemize}
+\item[(4)] \emph{Such skeletons exist} (second pass). If no $\beta\ne0$ has $\sum_j\|\beta k_j\|<\infty$ (and all $A_j\ge1$), then every tail of $\Lambda$ is dense modulo every period, so $\Lambda+[-W,W]+c\Z=\R$ for every $c>0$ (a criterion of Berend). For $A_j=A$, $k_j=W\theta^j$ with $\theta>4A+1$ not a Pisot number (for instance $\theta=11/2$), $\Lambda$ satisfies (S1) and (S2) and the criterion holds (Pisot's theorem); so (1) has content beyond the known exclusions. The Pisot ratio $(5+\sqrt{29})/2$ and integer ratios fail, and so does every skeleton with $\sum_jA_jk_j/k_{j+1}<\infty$ (a periodization gap); random bounded ratios with a bounded density work almost surely.
+\item[(5)] \emph{On these skeletons} (second pass). The Zak fibres grow polynomially, like $N^{s}$ with $s=\log(2A+1)/\log\theta$, so single-fibre lacunary uniqueness theorems do not apply; and $L^2$-bounded products $f_0\prod_{j\le J}(1+a_j\cos(2\pi k_jt+\varphi_j))$ converge almost everywhere to a limit that is nonzero almost everywhere, so no such limit is an example.
+\end{itemize}
 
 \emph{Proof in brief.} A function with spectrum in $\Lambda+[-W,W]$ is a sum $\sum_\lambda e^{2\pi i\lambda x}f_\lambda(x)$ with amplitudes $f_\lambda$
 of spectrum in $[-W,W]$. When $\Lambda\cup(\Lambda+\Lambda)$ is $4W$-separated, the pieces of $\widehat{FG}$ near the points of $\Lambda+\Lambda$ are
@@ -109,14 +113,14 @@ the separation of $\Lambda\cup(\Lambda+\Lambda)$ it needs no growth or arithmeti
 Olevskii \cite{AmO}, use known methods.
 
 \noindent\emph{Still open:} the question itself; whether some Riesz skeleton satisfying (S1) and (S2), with $\Lambda+[-W,W]+c\Z$ of full measure for
-every $c>0$, carries the spectrum of a nonzero function vanishing off a set of finite measure (this would answer the question, and by (1) such a
-function is not an indicator function); whether such Riesz skeletons exist; and whether some set $S$ with $0<|S|<\infty$ has
+every $c>0$ (such skeletons exist by (4)), carries the spectrum of a nonzero function vanishing off a set of finite measure (this would answer the
+question, and by (1) such a function is not an indicator function); and whether some set $S$ with $0<|S|<\infty$ has
 $D^*(\operatorname{spec}1_S)<1$.
 \end{quote}
 
 {\raggedright
-Audit record: \texttt{targets/density-zero-spectrum/AUDIT.md}.\\
-Paper: Curated by Paata Ivanisvili, \emph{Spectra on separated skeletons and a question of Nazarov and Olevskii} (\texttt{paper/density-zero-spectrum/main.pdf}, 15~pp.; paper final, passed two independent paper audits).\par}
+Audit record: \texttt{targets/density-zero-spectrum/AUDIT.md} (first and second pass).\\
+Paper: Curated by Paata Ivanisvili, \emph{Spectra on separated skeletons and a question of Nazarov and Olevskii} (\texttt{paper/density-zero-spectrum/main.pdf}, 15~pp.; paper final, passed two independent paper audits); version~2, with the second pass (items (4), (5)): in preparation.\par}
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}

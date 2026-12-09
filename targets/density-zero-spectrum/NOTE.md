@@ -1,3 +1,4 @@
+STATUS (2026-12-09 00:36 PT): VERIFIED (hostile + blind), second pass: Problem prob:dioph answered positively (non-Pisot geometric skeletons, e.g. k_j = W(11/2)^j; criterion of Berend 1990, credited); class of Problem 1 non-empty; Zak fibres polynomial; product-type limits nonzero a.e. (AUDIT.md). N161 PARTIAL; main question open.
 STATUS (2026-12-08 05:59 UTC, note-writer / constructor A): §1–§5 locked; §6 ledger final for constructor A (L1–L17); main question [open]; audit pending.
 
 # density-zero-spectrum — Spectrum of uniform density zero for a function supported on a set of finite measure (N161 / P113-Q1)
