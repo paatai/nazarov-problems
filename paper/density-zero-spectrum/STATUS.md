@@ -1,6 +1,6 @@
 # Status — paper/density-zero-spectrum
 
-## Version 2, revision 1 — awaiting confirmation by both paper auditors (2026-12-09 01:41 PT, revision by the coordinator: audit 1 R1–R5 and audit 2 R1–R4 with their exact texts, overlapping items once (k₁ > 4W; the L² bound for a.e. limits, audit 1's wording); `main.tex` md5 a914b02886554f56c05322b42e1ea463, `main.pdf` md5 c2b268214be7f5774583962003be8d57, 22 pp.; see REVISIONS.md). History: Version 2: draft (awaiting two paper audits)
+## Version 2, revision 2 — awaiting confirmation by both paper auditors (2026-12-09 01:46 PT: auditor 2 PASSED revision 1; auditor 1 FAILED it on one phrase in §1.3 (F_0 band-limited), fixed verbatim; `main.tex` md5 f0247df9a185fdb32bfcf7a8914ef97f, `main.pdf` md5 3d983cee8acf618512a1d0a4e21d076e, 22 pp.). History: Version 2, revision 1 — awaiting confirmation by both paper auditors (2026-12-09 01:41 PT, revision by the coordinator: audit 1 R1–R5 and audit 2 R1–R4 with their exact texts, overlapping items once (k₁ > 4W; the L² bound for a.e. limits, audit 1's wording); `main.tex` md5 a914b02886554f56c05322b42e1ea463, `main.pdf` md5 c2b268214be7f5774583962003be8d57, 22 pp.; see REVISIONS.md). History: Version 2: draft (awaiting two paper audits)
 
 - Target: density-zero-spectrum (problem **N161** = P113-Q1), as for version 1 below. Written against
   `targets/density-zero-spectrum/AUDIT.md`, "Coordinator's verdict, second pass (00:37 PT)": the existence question of version 1

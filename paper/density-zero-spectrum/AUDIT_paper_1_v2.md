@@ -360,3 +360,94 @@ Every locator in the new text, checked in the source:
 - **B.** Proposition 8.12(ii), (iii) by brute force, as in §4, item 3.
 - **C.** Proposition 8.8, the non-concentration bound, computed exactly for uniform and two-step densities and $1\le m<400$. The
   largest value of $\mathbb P(\|\rho m\|<c_*)$ is 0.30, below $\frac12$.
+
+## Confirmation round (version 2, revision 1)
+
+**Verdict: FAIL, for one phrase only.** All five of my fixes are resolved verbatim, and nothing outside the fixes changed. Of the
+other auditor's fixes, one introduces an error. Its §1.3 wording "If $F_0\ne0$ and the real functions $a_j$ are band-limited"
+drops the hypothesis that $F_0$ is band-limited, and without that hypothesis the sentence is false. The required fix below is the
+only change needed; every other check in this round passes.
+
+**Inputs.**
+- Source commit 2cbf5f20.
+- `main.tex` md5 a914b02886554f56c05322b42e1ea463, the same as `git show 2cbf5f20:paper/density-zero-spectrum/main.tex`.
+- `main.pdf` md5 c2b268214be7f5774583962003be8d57 (working tree, not committed); `pdfinfo` gives 22 pages and Author "Curated
+  by Paata Ivanisvili".
+- Only the text diff was used: `git diff beb27351 2cbf5f20 -- paper/density-zero-spectrum/main.tex`. The PDF was not diffed.
+
+### Required fix (exact)
+
+**§1.3, paragraph after Corollary 1.3, l. 139 (p. 3), the sentence citing Proposition 8.13 (`prop:products`).**
+
+The problem:
+- "If $F_0\ne0$ and the real functions $a_j$ are band-limited" reads as two conditions: $F_0\ne0$, and the $a_j$ are
+  band-limited. The sentence no longer requires $F_0$ to be band-limited.
+- Read this way, the sentence is false. Take $F_0=\mathbf 1_{[0,1]}$ and $a_j=0$. The partial products equal $F_0$, so they are
+  bounded in $L^2(\R)$, and their limit vanishes outside $[0,1]$.
+- Proposition 8.13 assumes $F_0\in PW_{W_0}$ with $F_0\ne0$, and the revised abstract says "nonzero band-limited $F_0$".
+- In revision 0 the sentence required $F_0$ to be band-limited but not nonzero ("If $F_0$ and the real functions $a_j$ are
+  band-limited"). The other auditor's R3 added "nonzero" but lost "band-limited".
+
+Old text (it occurs once):
+
+```
+If $F_0\ne0$ and the real functions $a_j$ are band-limited and the partial products
+```
+
+New text:
+
+```
+If $F_0$ is nonzero and band-limited, the real functions $a_j$ are band-limited, and the partial products
+```
+
+A scratch copy with this replacement builds cleanly in three passes: 22 pp., no warnings, no overfull or underfull boxes.
+
+### The changed lines
+
+Diffed word by word, `main.tex` has 902 lines before and after, and exactly 7 lines changed.
+
+| Line | Change | Source | Check |
+|---|---|---|---|
+| 52, abstract | "the spectra of the fibres of the periodization lie in sets that" | audit 2 R4 | correct |
+| 52, abstract | "nonzero band-limited $F_0$" | audit 2 R3 | correct |
+| 139, §1.3 | ", when $k_1>4W$" | audit 1 R3 = audit 2 R2 | verbatim, applied once |
+| 139, §1.3 | "If $F_0\ne0$ and the real functions …" | audit 2 R3 | **error**, see the required fix |
+| 147, §1.5 | Bugeaud's Cor. 2.6, due to Pisot, Vijayaraghavan and Rédei for λ = 1 | audit 1 R5 | verbatim |
+| 677, Prop 8.8 | ρ_j taking values in [a, a+κ], with a density bounded by D | audit 1 R1 | verbatim |
+| 694, Rem 8.9 | "Besides … (H) in … the linear independence uses the densities." | audit 1 R2 | verbatim |
+| 789, after Prop 8.13 | the a.e. limit only when the partial products are bounded in L² | audit 1 R4 = audit 2 R1 | verbatim (my wording) |
+| 802, §9 fourth bullet | "the Fourier coefficients of … vanish outside sets $K(\alpha)$ that" | audit 2 R4 | correct |
+
+**My fixes R1–R5.** A script compared the old and new texts of §2 with revision 1. For each fix, the old text occurs once in
+revision 0 and not in revision 1, and the new text occurs exactly once in revision 1. All five are resolved.
+
+**The other auditor's fixes R1–R4.** I checked their texts in `AUDIT_paper_2_v2.md` the same way.
+- R1 overlaps my R4 and was applied in my wording, so its own new text correctly does not occur.
+- R2 is my R3.
+- R3, abstract: correct. With $F_0=0$ the conclusion fails, and Proposition 8.13 assumes $F_0\ne0$.
+- R3, §1.3: see the required fix.
+- R4, abstract and §9: correct.
+  - By Lemma 3.2(i) (`lem:zak`) with $p=1/c$, $\operatorname{spec}F\subset\Lambda+[-W,W]$ implies that the Fourier coefficients
+    of the fibres $g_\alpha$ vanish outside $K(\alpha)$.
+  - Proposition 8.12 proves that $K(\alpha)$ is unbounded in both directions and has of the order of $N^s$ elements in
+    $[-N,N]$.
+  - The new texts state no more than these two results give, and they no longer call the fibres themselves "unbounded".
+
+**Nothing else changed.**
+- No other word of `main.tex` changed.
+- The new build has the same 69 label numbers as the revision-0 build (compared from `main.aux`).
+- `code/` is unchanged (empty diff), so the script reruns of §8 still apply.
+- The new entry in `REVISIONS.md` describes exactly these changes.
+
+**Fresh build** (`/tmp/audit1v2_rev1/`, three `pdflatex` passes, `nice -n 10`, `timeout 600`):
+- the build is from the committed `main.tex` (md5 a914b028…);
+- no errors, no warnings, no undefined references, no overfull or underfull boxes; 22 pp.;
+- `pdfinfo`: Title is the paper title, Author "Curated by Paata Ivanisvili", Creator and Producer empty.
+
+**Hygiene.**
+- The diff touches neither `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (l. 46) nor `pdfauthor` (l. 5).
+- The acknowledgment is unchanged; it is not reproduced here.
+- The changed lines contain no company or product name, no e-mail and no affiliation.
+
+**Optional (pre-existing, not part of the verdict).** Proposition 8.12 assumes a period $c>2W$, as §1.3 says. The abstract and the
+§9 fourth bullet do not repeat this condition. For example, the bullet could say "for periods $c>2W$".

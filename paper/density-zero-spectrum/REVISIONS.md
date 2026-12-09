@@ -74,3 +74,8 @@ Applied with the auditors' exact texts (`AUDIT_paper_1_v2.md`, `AUDIT_paper_2_v2
 - Audit 2 R4: abstract and §9, the spectra of the fibres lie in the sets K(α) (Proposition 8.12 is about K(α)).
 No other change. Clean build, 22 pp.
 
+## Version 2, revision 2 (2026-12-09 01:46 PT, coordinator)
+Auditor 2 confirmed revision 1; auditor 1 failed it on one phrase (§1.3, l. 139: the merged wording dropped the band-limitation of F_0). Applied verbatim:
+- "If $F_0\ne0$ and the real functions" → "If $F_0$ is nonzero and band-limited, the real functions".
+No other change. Clean build, 22 pp.
+

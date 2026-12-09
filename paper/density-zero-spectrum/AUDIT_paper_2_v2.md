@@ -335,3 +335,72 @@ functions … the fibres", so both attribute the properties of K(α) to the fibr
 - H: the fibre counts of Proposition 8.12 against c_1, c_2;
 - I: the identity of Propositions 7.4/8.13 with phases, Pythagoras, and pointwise limits.
 All of it is evidence only.
+
+## Confirmation round (version 2, revision 1)
+
+Date: 2026-12-09. Checked: `main.tex` md5 a914b02886554f56c05322b42e1ea463, identical to the blob in commit 2cbf5f20, and the
+working-tree `main.pdf` md5 c2b268214be7f5774583962003be8d57 (22 pp.; pdfinfo only). I read the entry "Version 2, revision 1"
+of `REVISIONS.md` and the text diff `git diff beb27351 2cbf5f20 -- paper/density-zero-spectrum/main.tex`. I still have not read
+auditor 1's report; the texts taken from it are judged as they now stand in `main.tex`.
+
+### Verdict: **PASS**
+
+All four of my required fixes are resolved, the other changes are correct, and nothing else in `main.tex` changed.
+
+### My required fixes
+
+- **R1** (paragraph after Proposition 8.13, l. 789). Resolved with auditor 1's wording: "It shows that no example is the limit
+  in $L^2(\R)$ of the partial products of one product of this form, nor their limit almost everywhere when they are bounded in
+  $L^2(\R)$, …". "They" refers to the partial products, so the condition is sup_J‖F_J‖₂ < ∞. That is exactly the hypothesis
+  under which Proposition 8.13 proves almost-everywhere convergence to a limit that is nonzero almost everywhere. The L² case
+  needs no extra condition, because an L² limit is automatically bounded. The content is the same as my wording, and the
+  sentence reads correctly. Acceptable.
+- **R2** (§1.3, l. 139). Applied verbatim: ", when $k_1>4W$".
+- **R3** (abstract l. 52; §1.3 l. 139). Applied verbatim in both places ("nonzero band-limited $F_0$"; "If $F_0\ne0$").
+- **R4** (abstract l. 52; §9 fourth bullet l. 802). Applied verbatim in both places. Both passages now say that the spectra
+  of the fibres lie in sets (the sets K(α) of Proposition 8.12) that are unbounded in both directions and grow polynomially,
+  with of the order of N^s elements in [−N, N]. They no longer attribute these properties to the spectra themselves.
+
+### The other changes
+
+- **Proposition 8.8** (l. 677). The ρ_j now take values in [a, a+κ] and have a density bounded by D. Since the values lie in
+  [a, a+κ] for every outcome, "every realization of the Riesz skeleton Λ satisfies (S1) and (S2)" is now literally true; this
+  resolves my O7. The proof is unchanged and still valid:
+  - the non-concentration bound uses the density bound D on [a, a+κ];
+  - Dκ ≥ 1 still holds, because the density integrates to 1 over [a, a+κ];
+  - linear independence still uses the densities.
+- **Remark 8.9** (l. 694). Accurate. Besides ρ_j ∈ [a, a+κ], which gives ‖ρ_j n_j‖ ≤ (a+κ)|δ_j| + |δ_{j+1}| and k_j → ∞, the
+  proof of (H) uses only independence and the non-concentration bound. With 1 − p_* in place of 1/2, the probability of the
+  event in that proof is at most (1 − p_*)^{L+1}, which tends to 0. Linear independence uses the densities. This resolves my O6.
+- **§1.5** (l. 147). I checked the new attribution against the text of Bugeaud's book, read outside the repository and not
+  saved in it. Corollary 2.6 there states that ({ξ(p/q)^n}) has infinitely many limit points for every real ξ ≠ 0 and all
+  coprime p > q ≥ 2. The book adds that the case ξ = 1 was established independently by Pisot, Vijayaraghavan and Rédei.
+  - So "Lemma 8.4 is a special case of [Bu, Corollary 2.6], which is due to Pisot, Vijayaraghavan and Rédei for λ = 1" is
+    accurate.
+  - The general λ that Lemma 8.4 needs is covered by Corollary 2.6 itself, and so is the description of it in the proof of
+    Lemma 8.4 (l. 636).
+  - The same text confirms the other two locators. [Bu, Theorem 2.1] is Pisot's ℓ² theorem with the summation over n ≥ 0, as
+    in Theorem 8.5. [Bu, Theorem 2.5] is Hardy's theorem for algebraic θ (l. 643).
+
+### Nothing else changed
+
+- The diff consists of exactly seven one-line hunks, at lines 52, 139, 147, 677, 694, 789 and 802. Each hunk is one of the
+  items above, and `REVISIONS.md` lists the same items.
+- The author line (l. 46) and pdfauthor (l. 5) are unchanged.
+- The acknowledgment still matches the prescribed sentence (exact string comparison) and is still the only line naming
+  products.
+- There is no at-sign.
+
+### Rebuild
+
+- I built the committed `main.tex` (md5 a914b028…) in `/tmp/a2v2_conf_build` with three pdflatex passes.
+- The final log is clean: no warnings, no undefined or multiply defined references, and no overfull or underfull boxes.
+- The output has 22 pages. pdfinfo reports the paper title as Title, Author "Curated by Paata Ivanisvili", and empty Creator
+  and Producer.
+- pdfinfo of the working-tree PDF also reports 22 pages and the same author. The PDFs were not compared further.
+
+### Remaining notes (not required)
+
+- My other optional suggestions (O1–O5 and O8–O10) were not applied. None of them affects correctness.
+- Bookkeeping (O11): the 22-page `main.pdf` (md5 c2b26821…) is still only in the working tree. It should be committed with the
+  revision.
