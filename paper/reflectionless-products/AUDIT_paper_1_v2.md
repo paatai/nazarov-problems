@@ -234,3 +234,35 @@ with the verified record without strengthening; the classical σ-harmonicity of 
 Theorem K to Theorem F is described correctly; the four new references and all their locators are verified (including
 INdAM Ser. 33); the scripts reproduce byte for byte; the build is clean (30 pages); the author line and acknowledgment
 are exact. Required: F1 (§1.7, wording about the audit's finding) and F2 (§9.3(k), scope of two sampled claims).
+
+## Confirmation round (version 2, revision 1)
+
+Checked: source commit cbdcf906, `main.tex` md5 03e358babd4e8695467d7a9a9c014223 (equal to the committed source),
+`main.pdf` md5 ecd5df847dd55a6c4de08101ce49f852 (working tree), 30 pages; `REVISIONS.md`, "Version 2, revision 1".
+
+- **Text diff** (`git diff b6464f15 cbdcf906 -- paper/reflectionless-products/main.tex`): two lines changed, l. 282 and
+  l. 1190. A script confirms that the revised source equals the version-2 source with exactly three substitutions: F1 and
+  F2 of this audit (the "new" texts of §9, character for character; the old texts no longer occur) and the other
+  auditor's Fix 1 (the two qualifications, inserted after "Propositions B, G and H" in the first-pass sentence). Nothing
+  else changed.
+- **F1 resolved** (l. 282), verbatim.
+- **F2 resolved** (l. 1190), verbatim, in the restrict-the-sentence form. The restricted pairs are exactly those of
+  `low_scan` in `code/check_geometric_hyperplanes.py` (unchanged), so every claim of §9.3(k) is now backed by the cited
+  scripts.
+- **Other auditor's Fix 1** (l. 282): correct against the first-pass record. (a) For the equally spaced members the blind
+  reconstruction proved only "a linear piece of dimension 1 + dim ker J_y ≤ N−1" (`blind_reconstruction.md` l. 365–369),
+  an upper bound. The first-pass hostile audit confirmed the exact description (`audit_hostile.md` l. 158–163: equally
+  spaced support iff x is constant; w ∈ span(1, (−1)^j) by Lemma 3.5; this subspace lies in Z), which gives the dimensions
+  3 (N even) and 2 (N odd) of Theorem D(iii). (b) The hostile audit rated Corollary 3.6 (now Corollary E) VALID WITH FIXES
+  and asked for the precise "no finite list" wording (its F3; l. 181–187 and l. 343). The addition reads well next to F1:
+  the two qualifications belong to the first-pass sentence, the F1 sentence says explicitly "in the second pass", and
+  "The reconstruction proved …" still follows "In the second pass …".
+- **Build.** Fresh four-pass build of the revised `main.tex` in `/tmp/rp_v2r1_audit1_build_baJL`: clean log (no warning
+  apart from the package name `infwarerr`, no overfull or underfull box, no undefined reference, no error; `main.out`
+  unchanged), 30 pages, Author "Curated by Paata Ivanisvili", creator and producer empty. The PDF embeds its creation
+  date. Rebuilt with `SOURCE_DATE_EPOCH` set to 2026-12-09 04:40:00 UTC (the date stored in the working-tree PDF) in
+  `/tmp/rp_v2r1_audit1_epoch_UesX`, it reproduces the working-tree `main.pdf` byte for byte (md5
+  ecd5df847dd55a6c4de08101ce49f852).
+- The optional suggestions O1–O5 were not applied; none is required.
+
+**Verdict: PASS.**

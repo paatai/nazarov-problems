@@ -779,3 +779,4 @@
 - 2026-12-08 23:57 PT — turan-small-sets (N234): second pass VERIFIED (hostile + blind) — Problem Q for progressions of clusters of size o(n) at every spacing, including the paper's open configuration; N234 stays partial (stronger).
 - 2026-12-09 00:06 PT — density-zero-spectrum (N161): constructor B answers the paper's Problem dioph positively (non-Pisot geometric skeletons; unaudited); hostile audit and blind reconstruction launched.
 - 2026-12-09 00:36 PT — density-zero-spectrum (N161): second pass VERIFIED (hostile + blind) — Problem dioph answered positively via Berend's criterion (credited); class of Problem 1 non-empty; N161 stays partial.
+- 2026-12-09 00:38 PT — reflectionless-products (N060): both confirmations of version 2, revision 1 PASS → paper version 2 FINAL (30 pp.; half-line and mixed problems answered).

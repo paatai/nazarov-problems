@@ -293,3 +293,47 @@ Scratch scripts in `code_audit2_v2/`, each with its output file:
    constructor's virial lemma, which the paper handles ("Since H(S) > 0 for large S").
 4. `STATUS.md` (not the paper): flagged items 1 ([BV] section mapping) and 2 ([AV] series volume) can be closed (see §3).
    The docstrings in `code/` still use record names (B1, L2.1, …); this is harmless.
+
+## Confirmation round (version 2, revision 1)
+
+Checked 2026-12-09. Version checked:
+
+- source commit cbdcf906;
+- `main.tex` md5 03e358babd4e8695467d7a9a9c014223 (the working tree equals the commit);
+- `main.pdf` md5 ecd5df847dd55a6c4de08101ce49f852 (working tree, not committed; 30 pp.).
+
+**Verdict: PASS.**
+
+**What changed.** The text-only diff `git diff b6464f15 cbdcf906 -- paper/reflectionless-products/main.tex` changes
+exactly two lines: l. 282 (§1.7) and l. 1190 (§9.3(k)). Nothing else in `main.tex` changed, and the diff of `code/` is
+empty. `REVISIONS.md`, "Version 2, revision 1", describes exactly these changes.
+
+**Fix 1: resolved.** The first-pass sentence at l. 282 is now my replacement text, verbatim. It renders correctly on
+p. 7 of the rebuilt PDF, with the references to Theorem D(iii) and Corollary E resolved.
+
+**The other auditor's F1 (same paragraph): no error.**
+
+- The new sentence is "The audit found no fatal and no serious mathematical issue in the second pass; …".
+- `audit_hostile_B.md` §1 lists no fatal finding.
+- Its one finding labelled serious, S1, concerns attribution, not mathematics, and the same sentence names it as
+  required.
+- It lists nine minor findings, m1–m9, which matches "among nine minor fixes". The first of them, m1, is the relation
+  between Theorems K and F.
+
+**The other auditor's F2 (§9.3(k)): no error.**
+
+- `check_geometric_hyperplanes_output.txt` tabulates D(κ) at κ = fβ only for β ∈ {0.3, 0.8} and λ ∈ {1.25, 2, 30}.
+- For all six pairs, |D(β/2)| ≤ 9.0·10⁻²⁶, and D < 0 at f ∈ {0.02, 0.1, 0.25}.
+- The claims still stated for all twelve pairs are in the main lines of the same output: D(β) = 1, one sign change, the
+  location of κ\*, the field spread 2.02·10⁻²², and D > 0 on (β/2, β] (sampled).
+
+**Build.** A copy of the committed `main.tex` was built in `/tmp/audit2v2_r1_build/`:
+
+- four pdflatex passes, each exiting with status 0;
+- `main.log` contains no warning, overfull or underfull box, undefined reference or error;
+- 30 pages, with Author "Curated by Paata Ivanisvili";
+- the same page count and metadata as the working-tree `main.pdf` (the PDFs were not compared).
+
+The author line, `pdfauthor` and the acknowledgment are not in the diff and are unchanged.
+
+No further fixes.
