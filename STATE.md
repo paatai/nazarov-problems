@@ -1331,6 +1331,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (bc-d682f29c…), merging both audits.
   Revision 1 done (14:21 PT; 36 pp.; md5 71dd587d… / 332149ad…): every required fix as written; audit 1's optional pass-2 sentence adapted (blind B's
   Cor. F.1 constant explicit); v3 audits noted in §1.6. Source committed (PDF held back); confirmation requests sent to both v3 auditors.
+  Audit 1 confirmation (14:26 PT): PASS (R1–R6 correct; merged audit-2 changes and pass-2 sentence accurate). Awaiting audit 2.
 - heat-smoothing-real (N213, Mendel–Naor heat smoothing, real case): note-writer + constructor A (bc-54243146…): large-time regime via
   hypercontractivity, special classes (symmetric, few coordinates, d ≥ n − O(1)), numerics.
   Constructor A done (11:20 PT; unaudited): constant-one form NOT proved. [proved] Thm 0.3: (W) ⟹ (C2) via sectoriality (Cauchy contour; C_p, κ_p

@@ -256,3 +256,86 @@ Corollary 9.5; their statements match those uses.
   `code/independent_certificate_check.py`.
 - `check_polygon_exact.py` / `.txt`: the exact version of the star-shapedness test (R2).
 - `apply_fixes_check.py` / `.txt`: uniqueness of the old texts R1–R6 and a clean scratch build with all fixes applied.
+
+## Confirmation round (version 3, revision 1)
+
+**Inputs.**
+- Commit 0536f9b0, the working tree's `main.tex` (md5 71dd587d97faa833618625687d5992a8, identical to the commit) and
+  `main.pdf` (md5 332149adbfa11a0df22000cf8d10813e, working tree), 36 pp.
+- `git diff eab4d9cc 0536f9b0 -- main.tex`: 17 hunks, all listed in the fix table of `STATUS.md`. The commit changes only
+  `main.tex`, `STATUS.md` and `STATE.md`. The code md5s are those of revision 0, so the round-1 reruns of both
+  certificate scripts still apply.
+- I judged audit 2's merged changes from the diff and the fix table alone. I did not open `AUDIT_paper_2_v3.md` or
+  `code_audit2_v3/`.
+
+### Verdict: **PASS**
+
+No fix remains. Every required fix is applied, no change introduces an error, and the build and formalities are clean.
+
+**Required fixes.**
+- **R1 (§1.6).** It now reads "the proof of Lemma 10.11 through the Gram matrix, with the explicit constant g₀ (the
+  positivity of c_Q, which is all that Theorem Y uses, was proved in the original write-up by a compactness argument on a
+  torus and confirmed by both checks)". This is audit 2's merged wording. It credits the original proof as complete,
+  which matches `constructor_C.md` Lemma 3.2, the hostile verdict VALID and the blind reconstruction's R2. "All that
+  Theorem Y uses" is correct: its proof uses only c_Q > 0 and the upper bound C_Q.
+- **R2 (Corollary 10.23(a)).** My wording is adopted verbatim: exact checks of the orientations and the edge chain, and
+  the cross products in double precision, exceeding 10⁻². A new first sentence of the proof says what is exact (the
+  orientations, the edge chain and the gradients), what is outward-rounded interval arithmetic (the bound in (d)) and
+  what is plain double precision (the cross products and the values of F_β). This matches the code.
+- **R3 (Remark 11.1).** Verbatim. The Euler defect now includes the term −|y′|²φ′ψ, and the remark now says that
+  Corollary 9.5 fails only "in these coordinates" and that Section 10 does not apply because the domain is not
+  spiral-invariant.
+- **R4.** The citation is now [GGK, Chs. IX and XI].
+- **R5.** The identity in the proof of Proposition P is displayed, and the build has no overfull box.
+- **R6.** §1.4 now reads "Keldysh's completeness theorem [Ke] (see also [Ma])". [Ke] is cited once, and all 25
+  bibliography keys are cited, with none missing.
+- `code_audit1_v3/confirm_r1.txt` shows that each old text is gone and each new text occurs exactly once.
+
+**Merged audit 2 changes and other edits: no new error.**
+- **§1.3, "resolvent bounds outside every larger double sector".** Correct. Theorem S(c) gives bounds on Γ_{θ₀} for every
+  θ₀ > θ_*, and S(d) gives bounds in every strip |Re μ| ≤ γ < γ₁. The former "outside it" overstated, since these
+  constants degenerate at the sector itself.
+- **Corollary 10.23(a), the covering argument.** The dropped clause about interior edges was not needed. The
+  winding-number argument is complete as written: the triangle boundaries sum to ∂P_I as chains, and each positively
+  oriented triangle has winding number 0 or 1 about z.
+- **Corollary 10.23(d).** "Every operation, or short chain of operations on nonnegative quantities" matches the code.
+- **Remark 10.25.** The blind check's range is now [0.99, 1.15].
+- **Remark 10.28 and §11, the case β = 2.** "No gauge has θ_g < π/4" now rests on Proposition 10.20, which is correct:
+  2/√1.64 ≈ 1.56 > 1. The value 52° stays labelled as numerical.
+- **My optional items adopted:**
+  - 1: "in general not under dilations" in the abstract and §1.1. The abstract also adds ψ ∈ C², matching
+    Proposition D's ψ ∈ C²(ℝ/2πℤ).
+  - 3: Remark 4.9 is now listed with Lemma 4.6.
+  - 4: the re-certification is limited to the bounds, with a sampled containment check.
+  - 6, 7, 8 and 10.
+  - 9: the band argument in Proposition 10.20 is correct. The ϑ whose circles lie in Σ form an open set. For almost
+    every circle near ϑ₁, τ_g ≥ |β| sin ϑ₁ − ε on a set of positive length, so Tonelli's theorem gives positive area.
+  - 11: "real, possibly incommensurable, frequencies".
+  - 13: the STATUS flagged item.
+- **Not adopted:** optional item 12 (the underfull vbox on p. 6). This is acceptable.
+
+**The optional pass-2 adaptation and the account in §1.6.**
+- **Correction to my optional item 2.** Blind reconstruction B's H2 is proved "with the explicit bound"
+  (`blind_reconstruction_B.md`, l. 17 and l. 487). It reads sup N_h ≤ 2e^{C(L)Σβ_j}N_h with C(L) = 41√(1+L²) from H1.
+  So "without explicit constants" would have been wrong for Corollary F.1. The writer's sentence, "a version of
+  Corollary F.1 and qualitative versions of Corollaries G.3 and G.4", is accurate.
+- **The rest of §1.6** matches `AUDIT.md` and the pass records:
+  - pass 1 includes the hostile-only items Lemma 4.6, Remark 4.9 and Proposition D;
+  - pass 2: Theorem F was confirmed by both checks, and F.1 and G with G.2–G.4 by the hostile audit;
+  - pass 3: the blind list S, X, Y, U, U′, U.1, 10.20, 10.21, P and 10.22, and Corollary 10.23 in double precision;
+  - "each version … two further audits" holds for versions 1–3;
+  - the Gram-matrix proof, the formulation of Lemma 10.17 and Remark 11.1 are indeed "covered only by the two audits of
+    its present version"; this report checked all three.
+
+**Build and formalities.**
+- Builds: scratch builds in /tmp/audit1_v3r1_build and /tmp/audit1_v3r1_confirm, each with 4 passes of
+  `timeout 600 nice -n 10 pdflatex`.
+- Log: every pass exits 0. There are no errors, undefined references, LaTeX warnings, overfull boxes or rerun requests.
+  The only message is the earlier cosmetic underfull vbox on p. 6.
+- PDF: 36 pp. (five bibliography entries move to p. 36); Title the paper title; Author "Curated by Paata Ivanisvili";
+  Creator and Producer empty. The text of the working-tree PDF equals the fresh build's.
+- Source: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor` are exact. The acknowledgment
+  "This work was done with Grok Bot and Cursor agents." appears exactly once.
+- No company or product names appear in the PDF text or the source beyond that sentence.
+
+**Files.** `code_audit1_v3/confirm_r1.py` / `.txt` (exit 0, "ALL CHECKS PASS").

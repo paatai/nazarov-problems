@@ -1,0 +1,25 @@
+main.tex md5 71dd587d97faa833618625687d5992a8
+main.pdf md5 332149adbfa11a0df22000cf8d10813e
+R1: old text occurrences 0, new text occurrences 1
+R2: old text occurrences 0, new text occurrences 1
+R3: old text occurrences 0, new text occurrences 1
+R4: old text occurrences 0, new text occurrences 1
+R5: old text occurrences 0, new text occurrences 1
+R6: old text occurrences 0, new text occurrences 1
+pass 1 exit 0
+pass 2 exit 0
+pass 3 exit 0
+pass 4 exit 0
+log /^! /: 0
+log /undefined/: 0
+log /Overfull/: 0
+log /Underfull/: 1
+log /LaTeX Warning/: 0
+log /Rerun to get/: 0
+pages 36
+pdfinfo Author: Curated by Paata Ivanisvili
+bibitems 25; uncited []; missing []
+formalities {'author line': 1, 'pdfauthor': 1, 'acknowledgment': 1}
+working-tree main.pdf text equals fresh build: True
+company/product-name hits (PDF text and source): []
+ALL CHECKS PASS
