@@ -13,6 +13,7 @@
 \newtheorem*{theoremB}{Theorem B}
 \newtheorem*{theoremC}{Theorem C}
 \newtheorem*{theoremD}{Theorem D}
+\newtheorem*{theoremF}{Theorem F}
 \newtheorem*{propositionE}{Proposition E}
 \newtheorem*{problemQ}{Problem Q}
 \theoremstyle{definition}
@@ -52,7 +53,7 @@
 \keywords{Tur\'an's lemma, exponential sums, Remez inequality, Nazarov's inequality, exceptional sets of small measure}
 
 \begin{abstract}
-Let $E$ be a measurable subset of $I=[0,1]$. F.~Nazarov asked whether there is a function $B(x)\to0$ as $x\to0$ such that every exponential sum $P(t)=\sum_{k=1}^nc_ke^{i\rho_kt}$ with real frequencies satisfies $\max_{I\setminus E}|P|\ge e^{-B(|E|)n-o(n)}\max_I|P|$. Nazarov's form of Tur\'an's lemma gives such an inequality with a function $B$ that stays bounded but does not tend to $0$, and Chebyshev polynomials show that $B(x)\ge\log\frac{1+\sqrt x}{1-\sqrt x}$ is necessary. The question remains open. We prove the inequality for several classes of exponential sums. If the spread $\Lambda$ of the frequencies satisfies $\Lambda|E|=o(n)$, then $B(x)=7.2\sqrt x$ suffices; more precisely, the ratio of the two maxima is at most $\exp\{7.2\max\{\sqrt x,(\Lambda x/(n-1))^{1/3}\}(n-1)\}$ for $|E|\le x$ whenever this maximum is at most $\frac12$. If $\Lambda\le\kappa(n-1)$, the optimal exponential rate tends to $\log\frac{1+\sqrt x}{1-\sqrt x}$ as $\kappa\to0$, the rate of Chebyshev polynomials. We also prove the inequality for sums of any fixed number of such polynomial-like clusters of frequencies at arbitrary positions, and for arbitrarily many clusters of bounded size placed along an arithmetic progression with arbitrary step, provided that they occupy a positive proportion of its terms. The question is equivalent to an $L^2$ inequality. Two further cases are conditional on results from the literature whose proofs we did not check: frequencies in a lattice $\omega\Z$ with $\omega\ge2\pi$, assuming Nazarov's complete Tur\'an lemma on the circle, and sets $E$ with a bounded number of components, assuming an extrapolation inequality from a recent preprint. We describe what remains open: unboundedly many large clusters at comparable separations.
+Let $E$ be a measurable subset of $I=[0,1]$. F.~Nazarov asked whether there is a function $B(x)\to0$ as $x\to0$ such that every exponential sum $P(t)=\sum_{k=1}^nc_ke^{i\rho_kt}$ with real frequencies satisfies $\max_{I\setminus E}|P|\ge e^{-B(|E|)n-o(n)}\max_I|P|$. Nazarov's form of Tur\'an's lemma gives such an inequality with a function $B$ that stays bounded but does not tend to $0$, and Chebyshev polynomials show that $B(x)\ge\log\frac{1+\sqrt x}{1-\sqrt x}$ is necessary. The question remains open. We prove the inequality for several classes of exponential sums. If the spread $\Lambda$ of the frequencies satisfies $\Lambda|E|=o(n)$, then $B(x)=7.2\sqrt x$ suffices; more precisely, the ratio of the two maxima is at most $\exp\{7.2\max\{\sqrt x,(\Lambda x/(n-1))^{1/3}\}(n-1)\}$ for $|E|\le x$ whenever this maximum is at most $\frac12$. If $\Lambda\le\kappa(n-1)$, the optimal exponential rate tends to $\log\frac{1+\sqrt x}{1-\sqrt x}$ as $\kappa\to0$, the rate of Chebyshev polynomials. We also prove the inequality for sums of any fixed number of such polynomial-like clusters of frequencies at arbitrary positions, and for $m$ clusters placed along an arithmetic progression with arbitrary step, each consisting of at most $s=o(n)$ frequencies in an interval of length $O(s)$ with arbitrary internal structure, provided that $n\ge c\,ms$ for a fixed $c>0$; this includes $m\asymp\sqrt n$ clusters of size $\asymp\sqrt n$. The main new tool is a bound, independent of the number of clusters, for the number of periods on which the vector of slow parts varies fast. The question is equivalent to an $L^2$ inequality. Two further cases are conditional on results from the literature whose proofs we did not check: frequencies in a lattice $\omega\Z$ with $\omega\ge2\pi$, assuming Nazarov's complete Tur\'an lemma on the circle, and sets $E$ with a bounded number of components, assuming an extrapolation inequality from a recent preprint. What remains open includes frequency sets without separation of scales, such as quadratic or Cantor-type sets.
 \end{abstract}
 
 \maketitle
@@ -163,7 +164,19 @@ P(t)=\sum_{j=0}^{m-1}e^{ijDt}h_j(t).
 Suppose that $n=n(P)\ge2$ and $m-1\le\kappa(n-1)$. Then $\sup_I|P|\le\sqrt{2mC}\,e^{B_9(x)(n-1)}\sup_{I\setminus E}|P|$ for every measurable $E\subset I$ with $|E|\le x\le x_9$.
 \end{theoremD}
 
-The step $D$ is arbitrary, and $m$ may be as large as $\kappa(n-1)+1$; the constants are explicit (Section~\ref{sec:D}) and grow like $e^{O(s_0+\Lambda_0)}$. Finally, Problem~Q is equivalent to an $L^2$ inequality.
+The step $D$ is arbitrary, and $m$ may be as large as $\kappa(n-1)+1$; the constants are explicit (Section~\ref{sec:D}) and grow like $e^{O(s_0+\Lambda_0)}$, so Theorem~D does not apply to clusters whose size grows as $|E|\to0$. The following theorem, proved in Section~\ref{sec:prog}, allows clusters of any size $o(n)$.
+
+\begin{theoremF}
+Let $\kappa>0$ and $c\in(0,1]$, and let $\varphi\colon\N\to[0,\infty)$ be nondecreasing with $\varphi(n)=o(n)$. Then Problem~Q holds, with $B(x)=O(x^{1/3})$ and $\eps_n=\log\frac{\sqrt8\,n}c+\varphi(n)\log(2A_N)$, on the class of pairs $(P,E)$ such that $E\subset I$ is measurable and
+\[
+P(t)=\sum_{j=0}^{m-1}e^{ijDt}h_j(t),\qquad D>0,\quad m,s\ge1,
+\]
+where $h_0,\dots,h_{m-1}\in\cE_s$ have all frequencies in $[0,\kappa s]$, $n(P)\ge c\,ms$ and $s\le\varphi(n(P))$.
+\end{theoremF}
+
+The step $D$ and the internal structure of the clusters are arbitrary, and the constant in $B$ depends only on $\kappa$ and $c$ (Corollary~\ref{cor:Qprog}). For every fixed $a\ge1$, sums of $m\le a\sqrt n$ clusters of size $s\le a\sqrt n$ are allowed, with $\eps_n=O(\sqrt n)$; this includes the range $s/|E|\ll D\ll e^{Cs}$ with $s\gg\log(1/|E|)$, which Theorems~A, C and~D do not cover. For bounded $s$ the class of Theorem~F contains that of Theorem~D, with $B(x)=O(x^{1/3})$ instead of $O(x^{1/6})$. The proof uses a single period of length $2\pi/D$ on which $E$ has small relative measure and the vector $h=(h_j)_j$ of slow parts satisfies $\|h'\|\le\frac D{8\pi}\|h\|$, where $\|h\|^2=\sum_j|h_j|^2$. Such a period exists by the following vector form of Lemma~\ref{lem:W} (Theorem~\ref{thm:VW}): if $h_0,\dots,h_{m-1}\in\cE_s$ have all frequencies in $[0,\Lambda]$ and $K>0$, then the set $\{t\in I:\|h'(t)\|>K\|h(t)\|\}$ meets at most $C(s+\Lambda+1)$ of the intervals $[iT,(i+1)T]\subset I$, $T=1/(4K)$, where $C$ is an absolute constant; in particular, the bound does not depend on $m$. The same method gives Problem~Q for groups of at most $s=o(n)$ frequencies, each in an interval of length $w$, at arbitrary positions separated by gaps $\gamma\ge C(s+w+1)$ with $\Lambda(P)\le\kappa''(n-1)\gamma$, and for clusters at arbitrary positions whose gaps are comparable (Theorem~\ref{thm:G} and Corollary~\ref{cor:G}).
+
+Finally, Problem~Q is equivalent to an $L^2$ inequality.
 
 \begin{propositionE}
 \begin{enumerate}
@@ -172,7 +185,7 @@ The step $D$ is arbitrary, and $m$ may be as large as $\kappa(n-1)+1$; the const
 \end{enumerate}
 \end{propositionE}
 
-We also prove the following (Sections~\ref{sec:two}--\ref{sec:cond}).
+We also prove the following (Sections~\ref{sec:two}--\ref{sec:D} and~\ref{sec:cond}).
 \begin{itemize}
 \item Two clusters at arbitrary distance: Problem~Q holds on sums of two $\kappa$-clusters ($\kappa\le1$) with $B(x)=O(x^{1/6})$ (Proposition~\ref{prop:P7} and Remark~\ref{rem:P7}). A polynomial-like cluster with one far outlier costs only a bounded factor (Proposition~\ref{prop:P6}). Both rest on a bound for the variation of the argument of an exponential sum (Lemma~\ref{lem:PV}) and on a lemma on the cancellation of two separated clusters (Lemma~\ref{lem:CC}).
 \item Clusters along a progression whose slow parts vary smoothly (Proposition~\ref{prop:P8} and Corollary~\ref{cor:P8}), and clusters of bounded size at arbitrary positions with comparable gaps (Proposition~\ref{prop:P10}).
@@ -181,12 +194,15 @@ We also prove the following (Sections~\ref{sec:two}--\ref{sec:cond}).
 \end{itemize}
 
 \subsection{What remains open}\label{sec:open}
-Problem~Q remains open. By the results above, a family of counterexamples must have $\Lambda(P)|E|\gtrsim n$; its frequencies cannot be covered by a bounded number of polynomial-like clusters; and it cannot consist of clusters of bounded size occupying a positive proportion of the terms of an arithmetic progression, or at comparable separations. The simplest open case is a sum of $m\asymp\sqrt n$ clusters of size $s\asymp\sqrt n$ along a progression with step $D$, where $s\gg\log(1/|E|)$ and $s/|E|\ll D\ll e^{Cs}$. Section~\ref{sec:gap} describes the gap, an $L^2$ concentration inequality that would close it in the progression case, and approaches that fail. Numerical experiments with $n\le8$ (Section~\ref{sec:num}) found no ratio above $1.16$ times the polynomial value $T_{n-1}(\frac{1+x}{1-x})$, and the excess came only from isolated far frequencies; they are evidence only.
+Problem~Q remains open. By the results above, a family of counterexamples must have $\Lambda(P)|E|\gtrsim n$; its frequencies cannot be covered by a bounded number of polynomial-like clusters; they cannot form a progression, with any step, of $m$ clusters of at most $s=o(n)$ frequencies in intervals of length $O(s)$ with $n\ge c\,ms$ (Theorem~F); and they cannot be split, by gaps $\gamma\ge\gamma_1(s,w)$ with $\Lambda(P)\le\kappa''(n-1)\gamma$ for a fixed $\kappa''$, into groups of at most $s=o(n)$ frequencies in intervals of length $w$ (Corollary~\ref{cor:G}). In particular, sums of $m\asymp\sqrt n$ clusters of size $s\asymp\sqrt n$ along a progression with step $D$, where $s\gg\log(1/|E|)$ and $s/|E|\ll D\ll e^{Cs}$, which Theorems~A, C and~D do not cover, satisfy Problem~Q. Neither the $L^2$ concentration inequality~\eqref{eq:missing} for the slow parts nor a complete Tur\'an lemma with loss $e^{o(k)}$ is needed when the clusters have size $o(n)$. What remains open are frequency sets without separation of scales, such as the quadratic set $\{j(j+1)/2\}$ or Cantor-type sets $\{\sum_i\eps_i3^i:\eps_i\in\{0,1\}\}$; sparse clusters, with $s$ frequencies spread over an interval of length $\Lambda\gg s$, along a progression with step $\Lambda<D<C\Lambda$; and the general problem. Section~\ref{sec:gap} describes the gap and approaches that fail. Numerical experiments with $n\le8$ (Section~\ref{sec:num}) found no ratio above $1.16$ times the polynomial value $T_{n-1}(\frac{1+x}{1-x})$, and the excess came only from isolated far frequencies; Section~\ref{sec:numprog} reports experiments on the tools of Section~\ref{sec:prog}. They are evidence only.
 
 \subsection{Related work}\label{sec:related}
 Tur\'an's lemma goes back to \cite{Tu}. Nazarov \cite{Na93} proved it for measurable sets and arbitrary real frequencies (Lemma~\ref{lem:NT}), and \cite{Na00} proved the complete version~\eqref{eq:star} on the circle. Our proof of Theorem~A refines Case~1 of Nazarov's proof of \cite[Theorem~1.5]{Na93}, which combines Langer's lemma, the Hadamard factorization and a bound for the argument increment along vertical segments. We localize the factorization to a window around the maximum point and keep the Remez rate; the same mechanism gives the sharp constant for intervals in \cite{Iv}. Proposition~E uses Erd\'elyi's Nikolskii inequality on the whole interval \cite[Theorem~2.1.3]{Er}, whose constant comes from Denisov \cite{De}. Remez- and Nikolskii-type inequalities for sums of real exponentials, a different class, were obtained by Borwein and Erd\'elyi \cite{BE00}. A recent preprint of Friedland \cite{Fr} gives a modular proof of the measurable Tur\'an--Nazarov inequality with the exponent $n-1$; it states that no sharpness is claimed for the absolute constant in the base, and it does not give $B(0+)=0$. A recent preprint of Zhang \cite{Zh} proves an extrapolation bound with exponent $O(n\sqrt\delta)$ at distance $\delta$ from an interval; we use it only in Section~\ref{sec:cond}.
 
-As far as we can tell, Theorems~A--D, Theorem~\ref{thm:T1}, Lemmas~\ref{lem:PV}, \ref{lem:CC}, \ref{lem:S} and~\ref{lem:RF}, and Propositions~\ref{prop:594}, \ref{prop:P6}, \ref{prop:P7}, \ref{prop:P8} and~\ref{prop:P10}, and the conditional Proposition~\ref{prop:P5}, are new. The lower bound in Theorem~B is classical. Proposition~E combines known ingredients, but we did not find it stated. Lemma~\ref{lem:W} is standard, Remark~\ref{rem:L0} is elementary, Proposition~\ref{prop:P3} is a routine consequence of~\eqref{eq:star}, and Proposition~\ref{prop:P4} is a reformulation of \cite[Theorem~1.1]{Zh}. Our search covered the works citing \cite{Na00} and \cite{BE00} in a bibliographic index, works mentioning \cite{Na93} in their full text, and recent preprints on Remez-, Tur\'an- and Nikolskii-type inequalities for exponential sums.
+As far as we can tell, Theorems~A--D and~F, Theorems~\ref{thm:T1}, \ref{thm:VW}, \ref{thm:P} and~\ref{thm:G}, Corollaries~\ref{cor:Qprog} and~\ref{cor:G}, Lemmas~\ref{lem:PV}, \ref{lem:CC}, \ref{lem:S} and~\ref{lem:RF}, and Propositions~\ref{prop:594}, \ref{prop:P6}, \ref{prop:P7}, \ref{prop:P8} and~\ref{prop:P10}, and the conditional Proposition~\ref{prop:P5}, are new. The lower bound in Theorem~B is classical. Proposition~E combines known ingredients, but we did not find it stated. Lemma~\ref{lem:W} is standard, Remark~\ref{rem:L0} is elementary, Proposition~\ref{prop:P3} is a routine consequence of~\eqref{eq:star}, and Proposition~\ref{prop:P4} is a reformulation of \cite[Theorem~1.1]{Zh}. Lemma~\ref{lem:G} is an elementary computation with Gaussian variables, and random linear combinations are a classical device for bounds that do not depend on the dimension \cite{Of,NSV}; Lemma~\ref{lem:AP} is a routine consequence of Lemma~\ref{lem:F}, and Lemma~\ref{lem:MV} is a variant of the argument in the proof of Proposition~\ref{prop:P10}. Our search covered the works citing \cite{Na00} and \cite{BE00} in a bibliographic index, works mentioning \cite{Na93} in their full text, recent preprints on Remez-, Tur\'an- and Nikolskii-type inequalities for exponential sums, and, for Section~\ref{sec:prog}, Tur\'an lemmas for clustered spectra and progressions of clusters, Remez- and Tur\'an-type inequalities for vector-valued exponential sums that do not depend on the dimension, sublevel-set estimates for the logarithmic derivative of vectors, and zero counting for random linear combinations.
+
+\subsection{Verification}\label{sec:verification}
+The results were checked in two passes, each consisting of an adversarial audit, which tried to break the statements and their proofs, and an independent blind reconstruction, which proved the statements from their formulations alone, without access to the proofs. In the first pass both checks confirmed Theorems~A--D, Theorem~\ref{thm:T1}, Corollary~\ref{cor:A}, Proposition~E and Lemmas~\ref{lem:W}, \ref{lem:RF}, \ref{lem:onecluster} and~\ref{lem:PP}; for Sections~\ref{sec:C} and~\ref{sec:D} the reconstruction was given the statements of the key lemmas. Lemmas~\ref{lem:PV}, \ref{lem:CC} and~\ref{lem:S}, Propositions~\ref{prop:P6}, \ref{prop:P7}, \ref{prop:P8} and~\ref{prop:P10}, Corollary~\ref{cor:P8}, Example~\ref{ex:P8} and Remarks~\ref{rem:L0} and~\ref{rem:P7} were confirmed by the adversarial audit only, and Proposition~\ref{prop:594} comes from the reconstruction. These items, and Lemma~\ref{lem:beta} and Remark~\ref{rem:window}, which were written for the paper, were then checked, each by one of two independent audits of the first version of the paper. In the second pass both checks confirmed Lemma~\ref{lem:G}, Theorem~\ref{thm:VW}, Theorem~\ref{thm:P}, Corollary~\ref{cor:Qprog} (hence Theorem~F), Theorem~\ref{thm:G} and Corollary~\ref{cor:G} in the form stated here; the reconstruction was given the statements of Lemma~\ref{lem:G}, Theorem~\ref{thm:VW} and the main results, without proofs. The audit found no serious error, and its minor corrections are incorporated; among them, the density parameter $\kappa'=2/c$ in the proof of Corollary~\ref{cor:Qprog} and the classes in Corollary~\ref{cor:G}. The reconstruction found the wider class discussed in Remark~\ref{rem:G}(a), which our methods do not cover. The proofs of Lemma~\ref{lem:G} with the sharp constant $\frac{100}{101}$ and of Theorem~\ref{thm:VW} through Lemmas~\ref{lem:VP} and~\ref{lem:AP} follow the reconstruction; the audit checked a different proof of Theorem~\ref{thm:VW}, sketched in Remark~\ref{rem:VW}(c). Lemma~\ref{lem:MV} was proved in both checks, with slightly different constants, and both checks confirmed the case of a common frequency set, Remark~\ref{rem:VW}(a); the audit found the experiments of Section~\ref{sec:numprog} valid as evidence. The other remarks, the descriptions of open configurations and the conditional results of Section~\ref{sec:cond} are not covered by these checks, and all numerical experiments are evidence only.
 
 \section{Preliminaries}\label{sec:tools}
 
@@ -671,7 +687,7 @@ Both cases give $\sup_I|P|\le C_me^{B_m(x)n}\sup_{I\setminus E}|P|$, and $B_m(x)
 
 \begin{remark}\label{rem:C}
 (a) If $B_{m-1}(y)=O(y^{a_{m-1}})$, then $B_m(x)=O(x^{a_{m-1}/(2m)})$, since $u_a(x)=O(x^{1/6})$ and $\tilde x(x)=O(x^{1/(2m)})$; with $a_1=\frac13$ this gives $a_m=1/(3\cdot2^{m-1}m!)$. Also $C_m=\prod_{2\le j\le m}j\Gamma_j=e^{O(m^2)}$.
-(b) Single points are $0$-clusters, so Theorem~C with $m$ unrestricted would contain Problem~Q. The proof breaks down for unboundedly many groups because the constant $\Gamma_k\approx(2A_N)^k$ comes from Tur\'an's lemma for the frozen $k$-term sum $f_t$ on a window of Ingham length. What would be needed there is a complete Tur\'an lemma, with loss $e^{o(k)}$ when $E$ has small relative density in the window; for non-lattice $\omega_g$ this is a special case of Problem~Q itself.
+(b) Single points are $0$-clusters, so Theorem~C with $m$ unrestricted would contain Problem~Q. The proof breaks down for unboundedly many groups because the constant $\Gamma_k\approx(2A_N)^k$ comes from Tur\'an's lemma for the frozen $k$-term sum $f_t$ on a window of Ingham length. What would be needed there is a complete Tur\'an lemma, with loss $e^{o(k)}$ when $E$ has small relative density in the window; for non-lattice $\omega_g$ this is a special case of Problem~Q itself. For groups of size $o(n)$ separated by gaps that are large compared with their sizes and widths, Section~\ref{sec:prog} avoids this lemma (Theorem~\ref{thm:G}).
 \end{remark}
 
 \section{Clusters along a progression: proof of Theorem D}\label{sec:D}
@@ -777,7 +793,7 @@ and $7.2u\le b_9(x)$.
 \end{proof}
 
 \begin{remark}\label{rem:D}
-Since $m-1\le\kappa(n-1)$, the factor $\sqrt{2mC_2}$ is $O(\sqrt n)$, so Problem~Q holds on the class of Theorem~D with $\eps_n=\frac12\log n+O(1)$. The constants $C_2$, $M_0$, $D_*$ and $1/x_9$ are $e^{O(s_0+\Lambda_0)}$; Theorem~D is therefore informative only when $s_0+\Lambda_0\lesssim\log(1/x)$, and it does not give Problem~Q for classes in which $s_0$ grows as $x\to0$. Replacing the first part of Lemma~\ref{lem:onecluster} by Lemma~\ref{lem:nik} gives $C_2=(\pi s_0/2)^2$, but $M_0$, and hence $D_*$, are still exponential in $s_0$.
+Since $m-1\le\kappa(n-1)$, the factor $\sqrt{2mC_2}$ is $O(\sqrt n)$, so Problem~Q holds on the class of Theorem~D with $\eps_n=\frac12\log n+O(1)$. The constants $C_2$, $M_0$, $D_*$ and $1/x_9$ are $e^{O(s_0+\Lambda_0)}$; Theorem~D is therefore informative only when $s_0+\Lambda_0\lesssim\log(1/x)$, and it does not give Problem~Q for classes in which $s_0$ grows as $x\to0$. Replacing the first part of Lemma~\ref{lem:onecluster} by Lemma~\ref{lem:nik} gives $C_2=(\pi s_0/2)^2$, but $M_0$, and hence $D_*$, are still exponential in $s_0$. Theorem~\ref{thm:P} avoids $C_2$ and $M_0$ and gives Problem~Q for clusters of size $o(n)$ (Corollary~\ref{cor:Qprog}).
 \end{remark}
 
 \subsection{Clusters of bounded size at arbitrary positions}
@@ -809,7 +825,215 @@ Let $W_i=[iT,(i+1)T]$, $0\le i<\lfloor1/T\rfloor$, call $W_i$ good if $|E\cap W_
 On a good window the rescaled sum $v\mapsto P(iT+vT)$ has spread at most $(\kappa'(n-1)\gamma+\Lambda_0)T\le15\pi\kappa'(n-1)+\frac{15\pi}2\le15\pi(\kappa'+1)(n-1)$, and Theorem~A with $u=(15\pi(\kappa'+1)\sqrt x)^{1/3}\le\frac12$ gives $\sup_{W_i}|P|\le e^{7.2u(n-1)}m_S$. As in the proof of Theorem~D, $\sup_I|P|\le\sqrt{kC_2H}\le\sqrt{2.5kC_2}\,e^{7.2u(n-1)}m_S$, and $k\le n$.
 \end{proof}
 
-Theorem~D is essentially the case of Proposition~\ref{prop:P10} in which the $\omega_g$ lie on a progression; there the exact orthogonality over a period replaces the mean value theorem (Lemma~\ref{lem:hilbert}(c)), and the density hypothesis is $m-1\le\kappa(n-1)$ instead of a bound on $\omega_k-\omega_1$. Thus clusters of bounded size with comparable gaps satisfy Problem~Q, for every value of the minimal gap $\gamma$.
+Theorem~D is essentially the case of Proposition~\ref{prop:P10} in which the $\omega_g$ lie on a progression; there the exact orthogonality over a period replaces the mean value theorem (Lemma~\ref{lem:hilbert}(c)), and the density hypothesis is $m-1\le\kappa(n-1)$ instead of a bound on $\omega_k-\omega_1$. Thus clusters of bounded size with comparable gaps satisfy Problem~Q, for every value of the minimal gap $\gamma$. Section~\ref{sec:prog} removes the bound on the cluster size.
+
+\section{Progressions of clusters}\label{sec:prog}
+
+In this section the clusters may be large. For a vector $h=(h_0,\dots,h_{m-1})$ of functions we write $\|h(t)\|^2=\sum_j|h_j(t)|^2$ and $h'=(h_j')_j$. A \emph{standard complex Gaussian vector} in $\CC^m$ is a vector $u=(u_j)_j$ of independent random variables with density $\pi^{-1}e^{-|z|^2}$ on $\CC$. Its law is invariant under unitary maps and under $u\mapsto\bar u$, and for $a\in\CC^m\setminus\{0\}$ the variable $\sum_ja_j\bar u_j$ has the law of $\|a\|u_1$.
+
+\subsection{A Gaussian comparison}
+
+\begin{lemma}\label{lem:G}
+Let $u$ be a standard complex Gaussian vector in $\CC^m$, let $a,b\in\CC^m$ and $K>0$ with $\|b\|\ge K\|a\|$, and let $X=\sum_ja_j\bar u_j$ and $Y=\sum_jb_j\bar u_j$. Then $\mathbb P\bigl(|Y|\ge\frac K{10}|X|\bigr)\ge\frac{100}{101}$.
+\end{lemma}
+
+\begin{proof}
+If $a=0$, then $X=0$ and the event is certain. Let $a\ne0$, so that $b\ne0$, and let $c=\frac1{10}$. Since $K\|a\|\le\|b\|$, the event $|Y|<\frac K{10}|X|$ implies $|Y'|<c|X'|$, where $X'=X/\|a\|$ and $Y'=Y/\|b\|$. Choose orthonormal vectors $e_1=a/\|a\|$ and $e_2$ in $\CC^m$ such that $b/\|b\|=\alpha e_1+\beta e_2$ with $|\alpha|^2+|\beta|^2=1$, and let $G_i=\sum_je_{i,j}\bar u_j$. Then $G_1$ and $G_2$ are independent standard complex Gaussian variables, $X'=G_1$ and $Y'=\alpha G_1+\beta G_2$. If $\beta=0$, then $|Y'|=|X'|$, and $|Y'|<c|X'|$ has probability $0$. Otherwise, with $G=(G_1,G_2)^{\mathsf T}$,
+\[
+|Y'|^2-c^2|X'|^2=G^*MG,\qquad M=\begin{pmatrix}|\alpha|^2-c^2&\bar\alpha\beta\\ \alpha\bar\beta&|\beta|^2\end{pmatrix},
+\]
+where $M$ is Hermitian with trace $1-c^2$ and determinant $-c^2|\beta|^2<0$. So $M$ has eigenvalues $\lambda>0>-\mu$ with $\lambda-\mu=1-c^2$ and $\lambda\mu=c^2|\beta|^2$, and in an orthonormal basis of eigenvectors $G^*MG=\lambda|\tilde G_1|^2-\mu|\tilde G_2|^2$, where $\tilde G_1,\tilde G_2$ are again independent standard complex Gaussian variables. The variables $|\tilde G_1|^2$ and $|\tilde G_2|^2$ are independent and exponentially distributed with mean $1$, so
+\[
+\mathbb P\bigl(\lambda|\tilde G_1|^2<\mu|\tilde G_2|^2\bigr)=\int_0^\infty e^{-y}\bigl(1-e^{-\mu y/\lambda}\bigr)\dd y=\frac\mu{\lambda+\mu}=\frac\mu{2\mu+1-c^2}.
+\]
+This increases with $\mu$, and $\mu$, the positive root of $\mu(\mu+1-c^2)=c^2|\beta|^2$, increases with $|\beta|$ and equals $c^2$ for $|\beta|=1$. Hence $\mathbb P(|Y'|<c|X'|)\le\frac{c^2}{1+c^2}=\frac1{101}$.
+\end{proof}
+
+If $a\perp b$ and $\|b\|=K\|a\|$, the probability is exactly $\frac{100}{101}$.
+
+\subsection{A vector form of Lemma~\ref{lem:W}}
+For $K>0$ and $0<\theta\le\frac14$ let $T=\theta/K$, and call the intervals $W_i=[iT,(i+1)T]$, $0\le i<\lfloor1/T\rfloor$, \emph{periods}. A period $W_i$ is \emph{irregular} for a vector $h$ of continuously differentiable functions on $I$ if $\|h'(\tau)\|>K\|h(\tau)\|$ for some $\tau\in W_i$, and \emph{regular} otherwise. Since the intervals $[iT,(i+1)T]$, $i\in\Z$, are consecutive and have length $T$, a compact interval of length $\ell$ meets at most $\ell/T+2$ of them.
+
+\begin{theorem}\label{thm:VW}
+There is an absolute constant $C_V\ge1$ with the following property. Let $s,m\ge1$ and $\Lambda\ge0$, and let $h=(h_0,\dots,h_{m-1})\not\equiv0$, where each $h_j\in\cE_s$ has all its frequencies in $[0,\Lambda]$. Then for every $K>0$ and $0<\theta\le\frac14$, at most $C_V(s+\Lambda+1)/\theta$ periods are irregular for $h$.
+\end{theorem}
+
+No relation between the frequency sets of different $h_j$ is assumed, and $C_V$ does not depend on $m$, $K$ or $\theta$. For $m=1$ the theorem follows from Corollary~\ref{cor:K} and Lemma~\ref{lem:W}. For $m>1$ the components need not vanish simultaneously, but near-common zeros make $\|h\|$ small and $\|h'\|/\|h\|$ large. A random linear combination of the components turns such a point into a point where the logarithmic derivative of a scalar function is large, with probability at least $\frac{100}{101}$ (Lemma~\ref{lem:G}). Random linear combinations have long been used to obtain bounds that do not depend on the dimension; see \cite{Of} and \cite{NSV}. The proof has two steps: Lemma~\ref{lem:VP} treats vectors of polynomials, and Lemma~\ref{lem:AP} approximates each $h_j$ on $I$ by a polynomial, with a small relative error in the values and in the derivative.
+
+\begin{lemma}\label{lem:VP}
+Let $q=(q_j)_{j<m}\not\equiv0$ be a vector of polynomials of degree at most $d$, and let $L,T>0$. Let $\tau_1,\dots,\tau_r\in\R$ and distinct integers $i_1,\dots,i_r$ satisfy $\tau_k\in[i_kT,(i_k+1)T]$ and $\|q'(\tau_k)\|\ge L\|q(\tau_k)\|$ for $1\le k\le r$. Then
+\[
+r\le\frac{101}{100}\Bigl(\frac{10C_Wd}{LT}+2d\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $u$ be a standard complex Gaussian vector in $\CC^m$ and $f_u=\sum_j\bar u_jq_j$, a polynomial of degree at most $d$. If $q(t_0)\ne0$, then $f_u(t_0)$ is a nondegenerate complex Gaussian variable, so $f_u\not\equiv0$ almost surely. Let $Z_u=\{t\in\R:|f_u'(t)|\ge\frac L{10}|f_u(t)|\}$. By Lemma~\ref{lem:G} with $a=q(\tau_k)$, $b=q'(\tau_k)$ and $L$ in place of $K$, $\mathbb P(\tau_k\in Z_u)\ge\frac{100}{101}$ for each $k$. Each event $\{\tau_k\in Z_u\}$ is a closed set of $u$, so $\#\{k:\tau_k\in Z_u\}$ is a measurable function of $u$ with expectation at least $\frac{100}{101}r$. On the other hand, if $f_u\not\equiv0$, Lemma~\ref{lem:W} with $\frac L{10}$ in place of $K$ shows that $Z_u$ is a union of at most $d$ compact intervals of total length at most $10C_Wd/L$. These meet at most $10C_Wd/(LT)+2d$ of the intervals $[iT,(i+1)T]$, and $\tau_k\in Z_u$ implies that $[i_kT,(i_k+1)T]$ meets $Z_u$. Hence $\#\{k:\tau_k\in Z_u\}\le10C_Wd/(LT)+2d$ almost surely, and the lemma follows.
+\end{proof}
+
+For $s\ge1$ and $\Lambda\ge0$ let
+\[
+N_a=s-1+\frac{2\Lambda}\pi,\qquad \Sigma_a=\frac{s-1}4+\frac\Lambda\pi,\qquad K_a=6.72(s-1)+5.56\Lambda,\qquad \ell=\Bigl\lceil\frac{3K_a}{\log2}\Bigr\rceil+12,\qquad d=\ell+\lfloor N_a\rfloor.
+\]
+Since $3/\log2<4.33$, we have $d\le4.33K_a+13+N_a\le31(s+\Lambda+1)$.
+
+\begin{lemma}\label{lem:AP}
+Let $f\in\cE_s$ have all frequencies in $[0,\Lambda]$. There is a polynomial $\tilde f$ of degree at most $d$ such that for all $t\in I$
+\[
+|f(t)-\tilde f(t)|\le\tfrac1{10}|f(t)|\qquad\text{and}\qquad|f'(t)-\tilde f'(t)|\le\tfrac1{10}|f'(t)|+\tfrac1{10}(K_a+1)|f(t)|.
+\]
+\end{lemma}
+
+\begin{proof}
+If $f\equiv0$, take $\tilde f=0$. Otherwise let $\mu\in[0,\Lambda]$ be the smallest active frequency of $f$, and let $f_0=e^{-i\mu t}f$; it has smallest active frequency $0$, at most $s$ active frequencies and spread at most $\Lambda$. We first write $f(\frac12+z)=g(z)Q(z)$, where $Q$ is a polynomial of degree at most $N_a$, and $g$ is analytic and has no zeros in the disc $|z|<2$, with $|g'/g|\le K_a$ on $|z|\le1$. If $n(f)=1$, let $Q=1$ and $g(z)=f(\frac12+z)$; then $|g'/g|=\mu\le K_a$. If $n(f)\ge2$, then $s\ge2$. We apply Lemma~\ref{lem:F} to $f_0(\frac12+\cdot)$ with $m=s-1$ and $W=2$, which gives $f_0(\frac12+z)=Ce^{\beta z}Q(z)R(z)$, and we let $g(z)=e^{i\mu(1/2+z)}Ce^{\beta z}R(z)$, which has no zeros in the strip $|\re z|\le2$. By Lemma~\ref{lem:F}(i), $\deg Q\le s-1+2\Lambda/\pi=N_a$. By (ii), $\Sigma_2\le\Sigma_a$, and by (iii) with $W'=1$, $|R'/R(z)|\le2|z|\Sigma_2\le2\Sigma_a$ for complex $z$ with $|z|\le1$. By (iv), since $\pi(s-1+N_a)\Sigma_a=\frac\pi2(s-1+\frac\Lambda\pi)(s-1+\frac{4\Lambda}\pi)$,
+\[
+|\re\beta|\le\sqrt{\pi/2}\,\Bigl(s-1+\frac{4\Lambda}\pi\Bigr)\le1.2534(s-1)+1.5958\Lambda,
+\]
+and by (v) with $\eta=1$, $|\im\beta|\le\Lambda+\frac\pi2(2(s-1)+N_a)+\Sigma_a\le4.9625(s-1)+2.3184\Lambda$. Hence, for $|z|\le1$,
+\[
+\Bigl|\frac{g'(z)}{g(z)}\Bigr|=\Bigl|i\mu+\beta+\frac{R'(z)}{R(z)}\Bigr|\le\Lambda+|\re\beta|+|\im\beta|+2\Sigma_a\le6.716(s-1)+5.551\Lambda\le K_a.
+\]
+
+In both cases $g=g(0)e^\psi$ on the disc $|z|<2$, where $\psi$ is analytic, $\psi(0)=0$ and $\psi'=g'/g$; thus $|\psi(z)|\le K_a|z|$ for $|z|\le1$. Let $e^{\psi(z)}=\sum_{k\ge0}a_kz^k$. Cauchy's estimate on the circle $|z|=1$ gives $|a_k|\le e^{K_a}$. Let $S(z)=\sum_{k\le\ell}a_kz^k$. For real $z$ with $|z|\le\frac12$,
+\[
+|e^{\psi(z)}-S(z)|\le e^{K_a}2^{-\ell},\qquad|(e^\psi-S)'(z)|\le e^{K_a}\sum_{k>\ell}k2^{1-k}=2(\ell+2)e^{K_a}2^{-\ell},\qquad|e^{\psi(z)}|\ge e^{-K_a/2}.
+\]
+Since $\ell\ge3K_a/\log2+12$, we have $e^{3K_a/2}2^{-\ell}\le2^{-\ell/2-6}$, so $|e^\psi-S|\le2^{-6}|e^\psi|$ and $|(e^\psi-S)'|\le\frac1{32}(\ell+2)2^{-\ell/2}|e^\psi|$ there; both are at most $\frac1{10}|e^\psi|$, because $(y+2)2^{-y/2}<2.13$ for $y\ge0$. Let $\tilde f(\frac12+z)=g(0)S(z)Q(z)$, a polynomial of degree at most $\ell+\lfloor N_a\rfloor=d$. For $t=\frac12+z\in I$ we have $f-\tilde f=g(0)(e^\psi-S)Q$, so $|f-\tilde f|\le\frac1{10}|g(0)e^\psi Q|=\frac1{10}|f|$. Moreover $f'-\tilde f'=g(0)(e^\psi-S)'Q+g(0)(e^\psi-S)Q'$. The first term is at most $\frac1{10}|f|$, and the second is at most $\frac1{10}|gQ'|\le\frac1{10}(|f'|+K_a|f|)$, because $gQ'=f'-(g'/g)f$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:VW}]
+Let $\eps=\frac1{10}$ and $C_V=31\cdot\frac{101}{100}(20C_W+\frac12)$; then $C_V\ge7$, because $C_W\ge2\pi$. We may assume $T\le1$, since otherwise there are no periods. If $K<K_a+1$, there are at most $1/T=K/\theta<(K_a+1)/\theta\le7(s+\Lambda+1)/\theta$ periods. Let $K\ge K_a+1$, and let $\tilde h=(\tilde h_j)_j$, where $\tilde h_j$ is the polynomial of Lemma~\ref{lem:AP} for $h_j$. By Minkowski's inequality, on $I$
+\[
+\|h-\tilde h\|\le\eps\|h\|,\qquad\|h'-\tilde h'\|\le\eps\|h'\|+\eps(K_a+1)\|h\|;
+\]
+in particular $\tilde h\not\equiv0$. Let $\tau\in I$ with $\|h'(\tau)\|>K\|h(\tau)\|$. If $h(\tau)=0$, then $\tilde h(\tau)=0$. Otherwise, since $K_a+1\le K$ and $\|\tilde h\|\le(1+\eps)\|h\|$,
+\[
+\|\tilde h'(\tau)\|\ge(1-\eps)\|h'(\tau)\|-\eps K\|h(\tau)\|>(1-2\eps)K\|h(\tau)\|\ge\frac{1-2\eps}{1+\eps}K\|\tilde h(\tau)\|\ge\frac K2\|\tilde h(\tau)\|.
+\]
+So in both cases $\|\tilde h'(\tau)\|\ge\frac K2\|\tilde h(\tau)\|$. We choose one such point $\tau$ in each irregular period and apply Lemma~\ref{lem:VP} to $\tilde h$ with $L=K/2$. The number of irregular periods is at most
+\[
+\frac{101}{100}\Bigl(\frac{20C_W}\theta+2\Bigr)d\le\frac{101}{100}\Bigl(20C_W+\frac12\Bigr)\frac d\theta\le\frac{C_V(s+\Lambda+1)}\theta,
+\]
+because $2\le1/(2\theta)$ and $d\le31(s+\Lambda+1)$.
+\end{proof}
+
+\begin{remark}\label{rem:VW}
+(a) \emph{A common frequency set.} If the union of the frequency sets of the $h_j$ has at most $s$ elements, as for sums $\sum_je^{ijDt}h_j$ with frequencies $jD+\lambda_k$, $1\le k\le s$, Lemma~\ref{lem:AP} is not needed. For every $u$ with $f_u=\sum_j\bar u_jh_j\not\equiv0$, let $\lambda'$ be the smallest active frequency of $f_u$. Corollary~\ref{cor:K}, applied at the centre $\frac12$ with $m=s-1$ to $e^{-i\lambda't}f_u$, gives $f_u(\frac12+z)=G_u(z)Q_u(z)$ for real $|z|\le\frac12$, with $\deg Q_u\le s-1+\Lambda/\pi$ and $|G_u'/G_u|\le K_c:=13.6(s-1)+3.81\Lambda$ (note that $\lambda'+3.81\Lambda(f_u)\le3.81\Lambda$). If $K\ge20K_c$, every point of $I$ where $|f_u'|\ge\frac K{10}|f_u|$ is a point where $|Q_u'|\ge\frac K{20}|Q_u|$ (in the variable $z$), and the proof of Lemma~\ref{lem:VP}, with Lemma~\ref{lem:W} applied to $Q_u$, bounds the number of irregular periods by $\frac{101}{100}(\frac{20C_W}\theta+2)(s-1+\frac\Lambda\pi)$. If $K<20K_c$, there are fewer than $20K_c/\theta$ periods.
+
+(b) \emph{Polynomials.} If the $h_j$ are polynomials of degree at most $s-1$, which are limits of sums in $\cE_s$ with spread tending to $0$ (Lemma~\ref{lem:poly}), Lemma~\ref{lem:VP} with $L=K$ shows directly that at most $\frac{101}{100}(10C_W/\theta+2)(s-1)$ periods are irregular. This applies to the slow part $h_0(t)=t^{s-1}$ of Section~\ref{sec:gap}.
+
+(c) \emph{Sharpness and another proof.} The bound is sharp up to the constant. For $m=1$ and $h_0(t)=e^{i\Lambda t}-1$, which has about $\Lambda/(2\pi)$ zeros in $I$ and satisfies $|h_0'/h_0|\approx1/|t-t_k|$ near each zero $t_k$, about $\Lambda/(\pi\theta)$ periods are irregular when $K$ is large. Theorem~\ref{thm:VW} can also be proved by bounding the expected number of zeros of $f_u$ near $I$ with Jensen's formula and the growth of $\|h\|$ in a disc around $I$, which by Lemmas~\ref{lem:F} and~\ref{lem:onecluster}, summed over $j$, is $e^{O(s+\Lambda+1)}$ independently of $m$, and then the logarithmic derivative of the zero-free part of $f_u$ with Harnack's inequality; we do not give the details. By the formula of Edelman and Kostlan \cite{EK} (see also \cite{So}), the expected zero-counting measure of $f_u$ is $\frac1{2\pi}\Delta\log\|h\|$, which depends on $m$ only through $\|h\|$. Section~\ref{sec:numprog} reports numerical values.
+\end{remark}
+
+\subsection{Progressions of clusters}
+As in Section~\ref{sec:D} we write $P(t)=\sum_{j=0}^{m-1}e^{ijDt}h_j(t)$ and $h=(h_j)_j$, but the cluster size $s$ is no longer fixed.
+
+\begin{theorem}\label{thm:P}
+Let $s,m\ge1$, $\Lambda\ge0$, $\kappa'>0$ and $D>0$, let $h_0,\dots,h_{m-1}\in\cE_s$ have all frequencies in $[0,\Lambda]$, and let $P(t)=\sum_{j=0}^{m-1}e^{ijDt}h_j(t)$. Suppose that $n=n(P)\ge2$ and $m-1\le\kappa'(n-1)$, let $E\subset I$ be measurable with $|E|\le x$, and let $D_1=128\pi C_V(s+\Lambda+1)$, where $C_V$ is the constant of Theorem~\ref{thm:VW}.
+\begin{enumerate}
+\item[(a)] If $D\ge D_1$ and $u_1:=\max\{\sqrt{8x},((16\pi\kappa'+\frac18)x)^{1/3}\}\le\frac12$, then
+\[
+\sup_I|P|\le\sqrt8\,m\,(2A_N)^{s-1}e^{7.2u_1(n-1)}\sup_{I\setminus E}|P|.
+\]
+\item[(b)] If $D<D_1$, then $\Lambda(P)\le(m-1)D_1+\Lambda$, and Theorem~A applies with this bound for the spread.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(b) The active frequencies of $P$ are of the form $jD+\lambda$ with $0\le j\le m-1$ and $0\le\lambda\le\Lambda$.
+
+(a) We may assume $x>0$. Let $T=2\pi/D$, $K=1/(4T)$ and $\theta=KT=\frac14$, and consider the periods $W_i=[iT,(i+1)T]$, $0\le i<\lfloor1/T\rfloor$; note that $T\le2\pi/D_1\le\frac1{64}$, since $C_V\ge1$. Call $W_i$ \emph{bad} if $|E\cap W_i|>8xT$. There are fewer than $1/(8T)$ bad periods, of total measure less than $\frac18$. Since $P\not\equiv0$, also $h\not\equiv0$, and by Theorem~\ref{thm:VW} at most $4C_V(s+\Lambda+1)$ periods are irregular for $h$; their total measure is at most $8\pi C_V(s+\Lambda+1)/D\le\frac1{16}$. The end piece $[\lfloor1/T\rfloor T,1]$ has measure less than $T\le\frac1{16}$. Hence the union $G$ of the periods that are neither bad nor irregular satisfies $|I\setminus G|<\frac14$.
+
+Let $M_*=\max_j\sup_I|h_j|=\sup_I|h_{j_*}|>0$, $\lambda=(2A_N)^{-(s-1)}$ and $F=\{t\in I:|h_{j_*}(t)|<\lambda M_*\}$. Then $|F|\le\frac12$. Indeed, if $n(h_{j_*})=1$, then $F=\emptyset$; otherwise $s\ge2$, and if $|F|>\frac12$, Lemma~\ref{lem:NT} would give $M_*\le(A_N/|F|)^{s-1}\lambda M_*<M_*$. Hence $|G\setminus F|>\frac14$ and $\int_G\|h\|^2\ge\int_{G\setminus F}|h_{j_*}|^2\ge\frac14\lambda^2M_*^2$. Since $G$ is a union of at most $1/T$ periods, some period $W\subset G$ satisfies $\int_W\|h\|^2\ge\frac T4\lambda^2M_*^2$. As $W$ is regular, $\|h'\|\le K\|h\|$ on $W$, and Lemma~\ref{lem:PP} gives
+\[
+\int_W|P|^2\ge\int_W\|h\|^2-2TK\int_W\|h\|^2=\frac12\int_W\|h\|^2\ge\frac T8\lambda^2M_*^2,
+\]
+so that $\sup_W|P|\ge\lambda M_*/\sqrt8$.
+
+Let $W=[a,a+T]$ and $P_W(v)=P(a+vT)$ for $v\in I$. Then $n(P_W)=n$, the set $E_W=\{v\in I:a+vT\in E\}$ has measure $|E\cap W|/T\le8x$, and $\Lambda(P_W)=T\Lambda(P)\le T((m-1)D+\Lambda)\le2\pi\kappa'(n-1)+\frac1{64}$, because $T\Lambda\le\Lambda/(64C_V(s+\Lambda+1))\le\frac1{64}$. Since $\frac{8x}{64(n-1)}\le\frac x8$, the parameter $u$ of Theorem~A for $(P_W,E_W)$, with $8x$ in place of $x$, is at most $u_1\le\frac12$, and
+\[
+\sup_W|P|\le e^{7.2u_1(n-1)}\sup_{W\setminus E}|P|\le e^{7.2u_1(n-1)}\sup_{I\setminus E}|P|.
+\]
+Finally, $\sup_I|P|\le\sum_j\sup_I|h_j|\le mM_*\le\sqrt8\,m\lambda^{-1}\sup_W|P|$.
+\end{proof}
+
+Only one period is used, and the losses $m$ and $(2A_N)^{s-1}$ enter the constant, not the condition on $x$, which depends only on $\kappa'$. No Nikolskii or Markov constant of a single cluster enters (compare Lemma~\ref{lem:onecluster} and the proof of Theorem~D), and the threshold $D_1$ is linear in $s+\Lambda$. The price is the factor $(2A_N)^{s-1}$, which is $e^{o(n)}$ when $s=o(n)$.
+
+\begin{corollary}\label{cor:Qprog}
+Let $\kappa>0$ and $c\in(0,1]$, let $\varphi\colon\N\to[0,\infty)$ be nondecreasing with $\varphi(n)=o(n)$, and let $\mathcal K$ be the class of pairs $(P,E)$ such that $P=\sum_{j=0}^{m-1}e^{ijDt}h_j$ for some $m,s\ge1$ and $D>0$, where $h_0,\dots,h_{m-1}\in\cE_s$ have all frequencies in $[0,\kappa s]$, $n(P)\ge c\,ms$ and $s\le\varphi(n(P))$. Let $K_1=256\pi C_V(2+\kappa)/c$. Then Problem~Q holds on $\mathcal K$ with
+\[
+x_0=\min\Bigl\{\frac1{32},\frac1{8K_1}\Bigr\},\qquad B(x)=7.2\max\bigl\{\sqrt{8x},(K_1x)^{1/3}\bigr\},\qquad\eps_n=\log\frac{\sqrt8\,n}c+\varphi(n)\log(2A_N).
+\]
+In particular, Theorem~F holds.
+\end{corollary}
+
+\begin{proof}
+Let $(P,E)\in\mathcal K$ with $0<|E|=x<x_0$, and let $n=n(P)$. If $n=1$, then $|P|$ is constant. Let $n\ge2$. Since $ms\le n/c$ and $n\le2(n-1)$, we have $m-1<m\le n/(cs)\le\frac2c(n-1)$, so Theorem~\ref{thm:P} applies with $\kappa'=2/c$ and $\Lambda=\kappa s$, and then $D_1=128\pi C_V((1+\kappa)s+1)\le128\pi C_V(2+\kappa)s$. Note that $\sqrt{8x}<\frac12$ and $(K_1x)^{1/3}<\frac12$. If $D\ge D_1$, then $16\pi\kappa'+\frac18=\frac{32\pi}c+\frac18\le K_1$, because $C_V\ge1$, so $u_1\le B(x)/7.2<\frac12$, and Theorem~\ref{thm:P}(a) bounds the ratio by $\sqrt8\,m(2A_N)^{s-1}e^{B(x)(n-1)}\le e^{B(x)n+\eps_n}$, since $m\le n/c$ and $s\le\varphi(n)$. If $D<D_1$, then
+\[
+\Lambda(P)\le(m-1)D_1+\kappa s\le128\pi C_V(2+\kappa)ms\le K_1(n-1),
+\]
+and Theorem~A bounds the ratio by $e^{7.2u(n-1)}$ with $u\le\max\{\sqrt x,(K_1x)^{1/3}\}\le B(x)/7.2$. In both cases the ratio is at most $e^{B(x)n(P)+\eps_{n(P)}}$, hence at most $e^{B(x)n+\eps_n}$ for every $n\ge n(P)$, since $\eps_n$ is nondecreasing. Finally, $\eps_n\ge0$ and $\eps_n=O(\log n)+O(\varphi(n))=o(n)$.
+\end{proof}
+
+If $s,m\le a\sqrt{n(P)}$ for a constant $a\ge1$, then $ms\le a^2n(P)$, so the pair belongs to $\mathcal K$ with $c=a^{-2}$ and $\varphi(n)=a\sqrt n$; only these upper bounds are used. Thus Problem~Q holds for $m\lesssim\sqrt n$ clusters of size $s\lesssim\sqrt n$ along a progression, for every step $D>0$, with $B(x)=O(x^{1/3})$ and $\eps_n=O(\sqrt n)$. This includes the range $s/|E|\ll D\ll e^{Cs}$ with $s\gg\log(1/|E|)$, which is covered neither by Theorem~A (which needs $D\lesssim s/|E|$) nor by Theorem~C (a bounded number of clusters) nor by Theorem~D (which needs $s\lesssim\log(1/|E|)$). If $m$ is bounded, then $s\asymp n$ and Corollary~\ref{cor:Qprog} does not apply; for a bounded number of $\kappa$-clusters with $\kappa\le1$, Theorem~C applies.
+
+\subsection{Groups at arbitrary positions}
+On windows of length comparable with the inverse of the minimal gap, the mean value theorem replaces the orthogonality over a period, as in Proposition~\ref{prop:P10}.
+
+\begin{lemma}\label{lem:MV}
+Let $\omega_1<\dots<\omega_k$ be real with $\omega_{g+1}-\omega_g\ge\gamma>0$, let $T=15\pi/\gamma$ and $W=[a,a+T]$, let $h_1,\dots,h_k$ be continuously differentiable on $W$, $h=(h_g)_g$, and $P(t)=\sum_ge^{i\omega_gt}h_g(t)$. If $\|h'\|\le K\|h\|$ on $W$ and $KT\le\frac1{16}$, then $\int_W|P|^2\ge0.63\int_W\|h\|^2$.
+\end{lemma}
+
+\begin{proof}
+Let $\theta=KT$. The function $\phi=\|h\|^2$ satisfies $|\phi'|=2|\re\langle h',h\rangle|\le2K\phi$ on $W$, so $\phi(t)\le e^{2\theta}\phi(a)$ for $t\in W$. Hence $\int_W\|h\|^2\le e^{2\theta}T\|h(a)\|^2$ and $\sup_W\|h'\|\le\beta:=Ke^\theta\|h(a)\|$. Write $P=F+\Delta$ on $W$, with $F(t)=\sum_gh_g(a)e^{i\omega_gt}$ and $\Delta(t)=\sum_g\delta_g(t)e^{i\omega_gt}$, where $\delta=h-h(a)$; thus $\|\delta(t)\|\le(t-a)\beta$ and $\|\delta'(t)\|\le\beta$. By Lemma~\ref{lem:hilbert}(c) and $3\pi/\gamma=T/5$, $\int_W|F|^2\ge0.8\,T\|h(a)\|^2$. In $\int_W|\Delta|^2$ the diagonal terms contribute $\int_W\|\delta\|^2\le\frac{T^3}3\beta^2$. In each off-diagonal term we integrate by parts with the antiderivative $e^{i(\omega_g-\omega_l)t}/(i(\omega_g-\omega_l))$, as in the proof of Proposition~\ref{prop:P10}. The boundary term at $a$ vanishes because $\delta(a)=0$; the boundary term at $a+T$ is at most $\frac{3\pi}{2\gamma}\|\delta(a+T)\|^2\le\frac{3\pi}{2\gamma}T^2\beta^2$ by Lemma~\ref{lem:hilbert}(b); and the remaining integral, which consists of two bilinear forms in $\delta'$ and $\delta$, is at most $\int_0^T2\cdot\frac{3\pi}{2\gamma}v\beta^2\dd v=\frac{3\pi}{2\gamma}T^2\beta^2$. Hence $\int_W|\Delta|^2\le(\frac13+\frac15)T^3\beta^2=\frac8{15}T^3\beta^2$, and
+\[
+\|P\|_{L^2(W)}\ge\|F\|_{L^2(W)}-\|\Delta\|_{L^2(W)}\ge\Bigl(\sqrt{0.8}-\sqrt{8/15}\;\theta e^\theta\Bigr)\sqrt T\,\|h(a)\|\ge0.8458\sqrt T\,\|h(a)\|.
+\]
+Therefore $\int_W|P|^2\ge0.7153\,T\|h(a)\|^2\ge0.7153\,e^{-1/8}\int_W\|h\|^2\ge0.63\int_W\|h\|^2$.
+\end{proof}
+
+\begin{theorem}\label{thm:G}
+Let $s,k\ge1$, $w\ge0$, $\gamma>0$ and $\kappa''>0$, and let $P(t)=\sum_{g=1}^ke^{i\omega_gt}h_g(t)$, where each $h_g\not\equiv0$ belongs to $\cE_s$ and has all frequencies in $[0,w]$, and $\omega_{g+1}-\omega_g\ge\gamma$ for $1\le g<k$. Suppose that $n=n(P)\ge2$, $\Lambda(P)\le\kappa''(n-1)\gamma$ and $\gamma\ge\gamma_1:=3840\pi C_V(s+w+1)$, and let $E\subset I$ be measurable with $|E|\le x$. If $u_3:=\max\{\sqrt{8x},(120\pi\kappa''x)^{1/3}\}\le\frac12$, then
+\[
+\sup_I|P|\le2.6\,n\,(2A_N)^{s-1}e^{7.2u_3(n-1)}\sup_{I\setminus E}|P|.
+\]
+\end{theorem}
+
+\begin{proof}
+We may assume $x>0$. Since $\gamma\ge\gamma_1>w$, the bands $[\omega_g,\omega_g+w]$ are disjoint, so each $h_g$ contributes an active frequency of $P$, and $k\le n$. Let $T=15\pi/\gamma\le\frac1{256}$, $K=1/(16T)$ and $\theta=KT=\frac1{16}$, and consider the periods $W_i=[iT,(i+1)T]$, $0\le i<\lfloor1/T\rfloor$, and $h=(h_g)_g$. As in the proof of Theorem~\ref{thm:P}, the bad periods, with $|E\cap W_i|>8xT$, have total measure less than $\frac18$, and the end piece has measure less than $T$. By Theorem~\ref{thm:VW} with $\Lambda=w$, at most $16C_V(s+w+1)$ periods are irregular, of total measure at most $16C_V(s+w+1)\cdot15\pi/\gamma_1=\frac1{16}$. So the union $G$ of the periods that are neither bad nor irregular has $|I\setminus G|<\frac14$, and with $M_*=\max_g\sup_I|h_g|$ and $\lambda=(2A_N)^{-(s-1)}$ the argument in the proof of Theorem~\ref{thm:P} gives a period $W=[a,a+T]\subset G$ with $\int_W\|h\|^2\ge\frac T4\lambda^2M_*^2$. Since $W$ is regular, Lemma~\ref{lem:MV} gives $\int_W|P|^2\ge0.63\int_W\|h\|^2$, so $\sup_W|P|^2\ge0.1575\,\lambda^2M_*^2$ and $\sup_W|P|\ge0.39\,\lambda M_*$. The rescaled sum $v\mapsto P(a+vT)$ has spread $T\Lambda(P)\le15\pi\kappa''(n-1)$, and its exceptional set has measure at most $8x$, so Theorem~A gives $\sup_W|P|\le e^{7.2u_3(n-1)}\sup_{I\setminus E}|P|$. Finally, $\sup_I|P|\le kM_*\le nM_*$ and $1/0.39<2.6$.
+\end{proof}
+
+\begin{corollary}\label{cor:G}
+Let $\varphi\colon\N\to[0,\infty)$ be nondecreasing with $\varphi(n)=o(n)$, and let
+\[
+\eps_n=\log(2.6n)+\varphi(n)\log(2A_N).
+\]
+\begin{enumerate}
+\item[(a)] Let $\kappa''>0$. Problem~Q holds, with $x_0=\min\{\frac1{32},\frac1{960\pi\kappa''}\}$, $B(x)=7.2\max\{\sqrt{8x},(120\pi\kappa''x)^{1/3}\}$ and $\eps_n$, on the class of pairs $(P,E)$ such that $P$ satisfies the hypotheses of Theorem~\ref{thm:G} for some $s,k,w$ and $\gamma\ge\gamma_1(s,w)$, with this $\kappa''$, and $s\le\varphi(n(P))$.
+\item[(b)] Let $\kappa,\kappa'>0$ and $c\in(0,1]$. Problem~Q holds, with $B(x)=O(x^{1/3})$ and $\eps_n$, on the class of pairs $(P,E)$ such that $P=\sum_{g=1}^ke^{i\omega_gt}h_g$ for some $s,k\ge1$, where each $h_g\not\equiv0$ belongs to $\cE_s$ and has all frequencies in $[0,\kappa s]$, $\omega_{g+1}-\omega_g\ge\gamma$ for some $\gamma>0$ and $1\le g<k$, $\omega_k-\omega_1\le\kappa'(k-1)\gamma$, $n(P)\ge c\,ks$ and $s\le\varphi(n(P))$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) If $0<|E|=x<x_0$, then $u_3<\frac12$, and Theorem~\ref{thm:G} bounds the ratio by $e^{B(x)(n(P)-1)+\eps_{n(P)}}$; as in the proof of Corollary~\ref{cor:Qprog}, this gives~\eqref{eq:Q} for every $n\ge n(P)$.
+
+(b) If $n(P)=1$, then $|P|$ is constant. Let $n=n(P)\ge2$ and $\gamma_1=\gamma_1(s,\kappa s)=3840\pi C_V((1+\kappa)s+1)$. If $\gamma\ge\gamma_1$, then $\kappa s<\gamma$ and $k\le n$, as in the proof of Theorem~\ref{thm:G}, so $\Lambda(P)\le\kappa'(k-1)\gamma+\kappa s\le(\kappa'+1)(n-1)\gamma$, and~(a) applies with $\kappa''=\kappa'+1$. If $\gamma<\gamma_1$, then
+\[
+\Lambda(P)\le\kappa'(k-1)\gamma_1+\kappa s\le\bigl(3840\pi C_V\kappa'(2+\kappa)+\kappa\bigr)ks\le K_G(n-1),
+\]
+where $K_G=\frac2c(3840\pi C_V\kappa'(2+\kappa)+\kappa)$, and Theorem~A applies. So Problem~Q holds with
+\[
+x_0=\min\Bigl\{\frac1{32},\frac1{960\pi(\kappa'+1)},\frac1{8K_G}\Bigr\},\qquad B(x)=7.2\max\bigl\{\sqrt{8x},(120\pi(\kappa'+1)x)^{1/3},(K_Gx)^{1/3}\bigr\}.
+\]
+\end{proof}
+
+\begin{remark}\label{rem:G}
+(a) Part~(b) contains $k\asymp\sqrt n$ clusters of size $s\asymp\sqrt n$ at arbitrary positions with comparable gaps, in the sense that the largest gap is at most a constant times the smallest one. It does not extend to the normalization $\omega_k-\omega_1\le\kappa'(n-1)\gamma$ of Proposition~\ref{prop:P10} when $s$ is unbounded: for $\gamma<\gamma_1$ the spread may then be of order $\kappa'(n-1)\gamma_1$, which is much larger than $n$, and neither Theorem~\ref{thm:G} nor Theorem~A applies. For $s\le s_0$ that class is covered by Proposition~\ref{prop:P10}.
+
+(b) Part~(a) contains hierarchical configurations: groups of size $o(n)$ and width $w$, each made of arbitrarily many small clusters, separated by gaps $\gamma\ge\gamma_1(s,w)$, with $\Lambda(P)\le\kappa''(n-1)\gamma$.
+
+(c) Theorem~D and Proposition~\ref{prop:P10} concern clusters of bounded size. Their constants, among them the thresholds $D_*$ and $\gamma_0$ above which the argument over periods or windows is used, are $e^{O(s_0+\Lambda_0)}$, so they are informative only when $s_0+\Lambda_0\lesssim\log(1/x)$. In Theorems~\ref{thm:P} and~\ref{thm:G} the cluster size enters only through the factor $(2A_N)^{s-1}$ and through the thresholds $D_1$ and $\gamma_1$, which are linear in $s+\Lambda$ and $s+w$.
+\end{remark}
 
 \section{Conditional results}\label{sec:cond}
 
@@ -908,6 +1132,21 @@ family & $n=4$ & $n=6$ & $n=8$ & $n=4$ & $n=6$ & $n=8$\\
 
 \emph{Reading.} (1) In the five families the best set found has one component in every case, and it was reached from the interval at the end of $I$. (2) Ratios above $T$ occur only when one frequency is isolated far from the others. In family (i) the best positions are $w=101.4$, $171.8$, $185.9$ for $x=0.01$ and $n=4,6,8$, and $w=34$ for $x=0.04$ and $n=4$; thus $wx$ lies between $1$ and $2$, and the isolated frequency oscillates on the scale of $E$. The largest value in family (v) also comes from such a configuration (three frequencies in $[27.8,34.4]$ and one at $77.8$). The excess is at most $15.1\%$ and does not grow with $n$, in line with Proposition~\ref{prop:P6}: a far outlier changes the ratio by a bounded factor, not the rate. (3) For three clusters on a lattice the search uses the fast scale but stays below $T$. (4) Since $n\le8$, the experiments say nothing about the limit $n\to\infty$ in Problem~Q, and they do not reach the open regime of Section~\ref{sec:gap}; all tested configurations have $\Lambda(P)|E|\le18$. They only indicate that for small $n$ the polynomial value is close to the largest ratio, up to the bounded effect of outliers.
 
+\subsection{Experiments on the tools of Section~\ref{sec:prog}}\label{sec:numprog}
+These computations are evidence only. They use floating point, grids and random or local searches; they test the constants at moderate sizes and say nothing about the limits in Section~\ref{sec:prog}. The scripts and their outputs are in the directory \texttt{code/}, under the names given below.
+
+\emph{N1: Lemma~\ref{lem:G}} (\texttt{lemma\_g\_mc.py}, \texttt{r1\_gauss.py}). For $\|a\|=1$, $K=1$, $\|b\|=B$ and $\rho=|\langle b,a\rangle|^2/B^2$, the failure probability $\mathbb P(|Y|<\frac1{10}|X|)$ was estimated with $2\cdot10^6$ samples for $B\in\{1,1.05,1.2,1.5,2,3\}$ and nine values of $\rho\in[0,1]$. The largest value, $0.0099$, occurs at $B=1$ and $\rho=0$, that is, for $a\perp b$ and $\|b\|=K\|a\|$; the exact maximum $\frac1{101}=0.0099010$ is attained there.
+
+\emph{N2: Theorem~\ref{thm:VW}, random models} (\texttt{vw\_count.py}). We counted irregular periods with $\theta=\frac14$ on a grid of step $T/64$, for $m\in\{1,4,16,64,256\}$ and $K\in\{100,400\}$, taking the maximum over three random draws. For vectors of polynomials of degree $s-1$ with $s-1$ near-common zeros, the counts are $25$--$27$, $58$--$63$ and $125$--$135$ for $s=4,8,16$, that is, $5.0$ to $7.9$ times $s+\Lambda+1$, and do not grow with $m$. For polynomials with independent random zeros the count is largest for $m=1$ and decreases to $0$ as $m$ grows. For random sums with $(s,\Lambda)\in\{(4,4),(8,8),(8,40)\}$, with independent or common frequency sets, at most $5$ periods are irregular. For $s=2$ and $h_j(t)=e^{ib_jt}(e^{i\Lambda t}-1-\delta_j)$, with random $b_j\in[0,1]$ and $|\delta_j|\approx10^{-3}$, which have near-common zeros at the points of $2\pi\Z/\Lambda$, and for $\Lambda\in\{20,60,200\}$ and $K\in\{400,1600\}$, the counts are $1.35$ to $1.41$ times $s+\Lambda+1$, independently of $m$ and $K$; so the term $\Lambda$ in Theorem~\ref{thm:VW} cannot be dropped.
+
+\emph{N3: Theorem~\ref{thm:VW}, adversarial search} (\texttt{vw\_adversarial.py}). A hill-climbing search over vectors of polynomials of degree $s-1$ ($K=100$, $400$ periods, three restarts of $3000$ steps) found at most $9$, $19$ and $43$ irregular periods for $s=2,3,5$; for $m=1,3,10$ the best counts were $9,9,9$, $19,19,19$ and $43,41,34$. In every case the set where $\|h'\|>K\|h\|$ had at most $s$ components.
+
+\emph{N4: Theorem~\ref{thm:P}} (\texttt{theorem\_p\_check.py}, which uses \texttt{search.py}). For $x=0.05$ and $m=s\in\{4,6,8\}$, with polynomial-like clusters, we searched for the worst ratio by the alternation of Section~\ref{sec:num}. On regular periods the ratio $\int_W|P|^2/\int_W\|h\|^2$ lay in $[0.948,1.047]$, well inside the interval $[\frac12,\frac32]$ given by Lemma~\ref{lem:PP}, and each near-common zero of the slow vector produced about $8$ or $9$ irregular periods. The worst ratios found were $R=52.3$, $3.09$, $2.42$, $2.63$ for $m=s=4$ and $D=20,80,320,1280$; $R=1.77\cdot10^4$, $5.77$, $7.23$, $6.01$ for $m=s=6$ and $D=30,120,480,1920$; and $R=41.9$, $30.7$, $18.3$ for $m=s=8$ and $D=40,160,640$. For $D>s/x$, $\log R/(n-1)$ lies in $[0.046,0.065]$, compared with $L(0.05)=0.455$. These steps are far below the threshold $D_1>10^6(s+\Lambda+1)$ of Theorem~\ref{thm:P}, and $n\le64$.
+
+\emph{N5: precision} (\texttt{verify\_ratio.py}). Recomputing three of these ratios on a four times finer grid with 40-digit arithmetic, with $E$ the set where $|P|$ is largest, gives $2.4126$, $1.5342\cdot10^4$ and $7.0623$ in place of $2.4247$, $1.7719\cdot10^4$ and $7.2254$.
+
+\emph{N6: zeros of random combinations} (\texttt{zeros\_expect.py}). With the formula of Edelman and Kostlan \cite{EK}, we computed the expected number $\mathbb EN_u$ of zeros of $f_u=\sum_j\bar u_jh_j$ in the disc of radius $2$ about $\frac12$ (maximum over three draws, $8192$ nodes on the boundary). Except for the trivial case $m=s=1$, in which $f_u$ has no zeros, $\mathbb EN_u$ lies between $0.125(s+\Lambda)$ and $0.61(s+\Lambda)$, and it does not grow with $m$; for instance, for $s=1$, $\Lambda=40$ and $m=4,16,64,256$ it is $9.1$, $22.6$, $24.7$ and $25.0$.
+
 \section{The remaining gap}\label{sec:gap}
 
 Problem~Q remains open. If it has a negative answer, then by Lemma~\ref{lem:beta} the nondecreasing function $\beta$ satisfies $\beta(x)\ge b>0$ for all $x>0$, and there are pairs $(P_\nu,E_\nu)$ with $|E_\nu|\to0$, $n_\nu=n(P_\nu)\to\infty$ (by Lemma~\ref{lem:NT}) and
@@ -919,25 +1158,31 @@ We call such a sequence a \emph{family of counterexamples}. By the results above
 \item[(1)] with $c_1=\min\{\frac18,(c/7.2)^3\}$, we have $\Lambda(P_\nu)|E_\nu|\ge c_1(n_\nu-1)$ (Corollary~\ref{cor:A}), and $E_\nu$ has relative density at least $c_1$ in every window $K\subset I$ that contains a maximum point of $|P_\nu|$ and has $\Lambda(P_\nu)|K|\le n_\nu-1$ (Remark~\ref{rem:window});
 \item[(2)] for fixed $m$ and $\kappa\le1$, the active frequencies of $P_\nu$ are not a union of $m$ $\kappa$-clusters (Theorem~C); more generally, by Lemma~\ref{lem:RF}, they do not split into a bounded number of groups across gaps much larger than $n_\nu$ plus the spreads of the groups, with Problem~Q for each group;
 \item[(3)] for fixed $s_0$, $\Lambda_0$, $\kappa$ and $\kappa'$, $P_\nu$ is not of the form considered in Theorem~D or in Proposition~\ref{prop:P10}, and for fixed $L_0$ and $\kappa$ not of the form considered in Corollary~\ref{cor:P8};
-\item[(4)] conditionally on~\eqref{eq:Z}, the number of components of $E_\nu$ is unbounded (Propositions~\ref{prop:P4} and~\ref{prop:P5}); conditionally on~\eqref{eq:star}, $P_\nu$ is not periodic with period at most $1$ (Proposition~\ref{prop:P3}).
+\item[(4)] conditionally on~\eqref{eq:Z}, the number of components of $E_\nu$ is unbounded (Propositions~\ref{prop:P4} and~\ref{prop:P5}); conditionally on~\eqref{eq:star}, $P_\nu$ is not periodic with period at most $1$ (Proposition~\ref{prop:P3});
+\item[(5)] for fixed $\kappa$, $c$, $\kappa'$, $\kappa''$ and $\varphi(n)=o(n)$, $P_\nu$ is not of the form considered in Theorem~F or in Corollary~\ref{cor:G}(b); in particular, there is no $\gamma$ with $\Lambda(P_\nu)\le\kappa''(n_\nu-1)\gamma$ for which the frequencies of $P_\nu$ split into groups of at most $s\le\varphi(n_\nu)$ frequencies, each contained in an interval $[\omega_g,\omega_g+w]$ with $w\le\gamma/C-s-1$, $C=3840\pi C_V$, and with $\omega_{g+1}-\omega_g\ge\gamma$ (Corollary~\ref{cor:G}(a)).
 \end{enumerate}
-Thus the open part of Problem~Q concerns unboundedly many clusters at comparable separations, with no gap dominating the spreads of the groups it separates, and with cluster sizes that are unbounded along the family.
+Thus the open part of Problem~Q concerns, roughly, frequency sets without separation of scales: their spread is large compared with $n_\nu/|E_\nu|$, and they cannot be split at a single scale $\gamma\gtrsim\Lambda(P_\nu)/n_\nu$ into groups of size $o(n_\nu)$ whose widths are small compared with $\gamma$.
 
-\subsection*{An open instance}
-The simplest configuration not covered by our results is a progression of large clusters,
+\subsection*{Configurations covered and not covered}
+The progression of large clusters
 \[
 P(t)=\sum_{j=0}^{m-1}e^{ijDt}h_j(t),\qquad h_j\in\cE_s\ \text{with frequencies in }[0,\kappa s],\qquad s\asymp m\asymp\sqrt n,
 \]
-with $s\gg\log(1/x)$ and $s/x\ll D\ll e^{Cs}$, where $x=|E|$. Theorem~A needs $\Lambda(P)x\lesssim n$, i.e.\ $D\lesssim s/x$; Theorem~C needs a bounded number of clusters; and the proof of Theorem~D needs $s+\Lambda_0\lesssim\log(1/x)$ and $D\ge D_*=e^{O(s)}$. For $x\le\frac18$ and $D\ge e^{Cs}$ with a suitable constant $C$, the configuration is covered: Lemma~\ref{lem:RF}, with the nonzero terms $e^{ijDt}h_j$ as groups, gives a set $G$ with $|I\setminus G|\le\frac12$ on which $|h_j|\le\Gamma_m\sup_{I\setminus E}|P|$ for all $j$, and Lemma~\ref{lem:NT} on $G$ then bounds the ratio by $m\Gamma_m(2A_N)^{s-1}=e^{O(\sqrt n)}$. The same configuration with the cluster centres at arbitrary positions with comparable gaps is open when the clusters are large. Hierarchical configurations are also open: unboundedly many groups of clusters, separated by gaps much larger than their widths, each group made of unboundedly many small clusters. There Proposition~\ref{prop:P10} applies inside a group but not across groups, whose sizes are unbounded, and Theorem~C needs a bounded number of groups.
+with $s\gg\log(1/x)$ and $s/x\ll D\ll e^{Cs}$, where $x=|E|$, is not covered by Theorems~A, C and~D, but it is covered by Theorem~F, for every $D>0$. Clusters of size $s\asymp\sqrt n$ at arbitrary positions with comparable gaps, in the sense that the largest gap is at most a constant times the smallest one, are covered by Corollary~\ref{cor:G}(b), and hierarchical configurations, in which groups of size $o(n)$, each made of arbitrarily many small clusters, are separated by gaps much larger than their widths, by Corollary~\ref{cor:G}(a). The following configurations are not covered.
+\begin{itemize}
+\item \emph{Quadratic sets}, with frequencies $j(j+1)/2$, $0\le j<n$. The spread is about $n^2/2$, so a split as in~(5) needs $\gamma\gtrsim n/\kappa''$. Two frequencies in different groups are more than $\gamma/2$ apart, and the frequencies $j(j+1)/2$ with $j+1<\gamma/2$ have consecutive gaps less than $\gamma/2$; so they lie in one group, which then has about $\gamma/2\gtrsim n/\kappa''$ frequencies and width about $\gamma^2/8$, much larger than $\gamma$. The set is not a dense progression of clusters either, and its spread is much larger than $n$.
+\item \emph{Cantor-type sets}, with frequencies $\sum_{i<k}\eps_i3^i$, $\eps_i\in\{0,1\}$, so that $n=2^k$ and $\Lambda(P)=(3^k-1)/2$. At every scale the gaps are comparable with the widths of the blocks they separate: a gap of length about $3^i/2$ separates blocks of width about $3^i/2$. So no scale $\gamma$ allows a split as in~(5).
+\item \emph{Sparse clusters}: progressions of clusters with $s$ frequencies spread over an interval of length $\Lambda\gg s$, with step $\Lambda<D<C\Lambda$. Here $\Lambda(P)\asymp m\Lambda$ is much larger than $n$, and $D<D_1$, so neither part of Theorem~\ref{thm:P} applies. The obstruction is real: if every $h_j$ is a multiple of $e^{i\Lambda t}-1$, then $\|h'\|\ge\frac\Lambda2\|h\|$ on $I$, so for $D<4\pi\Lambda$ every period of length $2\pi/D$ is irregular with $K=D/(8\pi)$.
+\end{itemize}
 
 \subsection*{The missing ingredients}
 For a progression of clusters, the proof of Theorem~D reduces Problem~Q to the slow vector $h=(h_j)_j$: by Lemma~\ref{lem:PP} and Proposition~E, it would suffice to know that
 \begin{equation}\label{eq:missing}
 \int_{I\setminus G}\|h\|^2\le\frac12\int_I\|h\|^2
 \end{equation}
-for the union $G$ of the good periods, together with error terms in Lemma~\ref{lem:PP} that are small compared with $\int_I\|h\|^2$, with constants independent of the cluster size $s$. In our proof both come from the Nikolskii and Markov constants $C_2$ and $M_0$ of a single cluster, which are $e^{O(s)}$; even with the polynomial constant $C_2=(\pi s/2)^2$ of Lemma~\ref{lem:nik}, inequality~\eqref{eq:missing} would follow only if $C_2|I\setminus G|\le\frac12$. In this global form, \eqref{eq:missing} cannot hold uniformly in $s$ for all sets of small measure: for $h_0(t)\approx t^{s-1}$ (Lemma~\ref{lem:poly}) and $h_j=0$ for $j\ge1$, most of the mass lies in $[1-O(1/s),1]$. So the missing statement is an $L^2$ concentration inequality for the slow vector in which the errors are measured relative to the local mass of $h$ near a maximum point, uniformly in $s$.
+for the union $G$ of the good periods, together with error terms in Lemma~\ref{lem:PP} that are small compared with $\int_I\|h\|^2$, with constants independent of the cluster size $s$. In our proof both come from the Nikolskii and Markov constants $C_2$ and $M_0$ of a single cluster, which are $e^{O(s)}$; even with the polynomial constant $C_2=(\pi s/2)^2$ of Lemma~\ref{lem:nik}, inequality~\eqref{eq:missing} would follow only if $C_2|I\setminus G|\le\frac12$. In this global form, \eqref{eq:missing} cannot hold uniformly in $s$ for all sets of small measure: for $h_0(t)\approx t^{s-1}$ (Lemma~\ref{lem:poly}) and $h_j=0$ for $j\ge1$, most of the mass lies in $[1-O(1/s),1]$. An $L^2$ concentration inequality for the slow vector, with the errors measured relative to the local mass of $h$ near a maximum point, uniformly in $s$, would suffice. It is not needed when $s=o(n)$: Theorem~\ref{thm:P} uses a single regular period that carries a fixed proportion of the mass of the largest cluster, Lemma~\ref{lem:NT} provides it at the cost $(2A_N)^{s-1}=e^{o(n)}$, and Theorem~\ref{thm:VW} shows that the irregular periods are few, uniformly in $m$. So the behaviour of the slow vector is not the obstruction for progressions of clusters of size $o(n)$.
 
-For clusters at arbitrary positions, the proof of Theorem~C breaks down for unboundedly many groups because of the factor $\Gamma_k\approx(2A_N)^k$ (Remark~\ref{rem:C}). What would be needed is a complete Tur\'an lemma, with loss $e^{o(k)}$, for $k$-term sums with $\gamma$-separated frequencies on windows of length $\asymp1/\gamma$, combined with relative freezing at a cost polynomial, rather than exponential, in $1/\eps_0$. For frequencies on a lattice this is~\eqref{eq:star} on $\T$, but then Lemma~\ref{lem:RF} still needs $\gamma$ exponentially large in $k$.
+For clusters at arbitrary positions, the proof of Theorem~C breaks down for unboundedly many groups because of the factor $\Gamma_k\approx(2A_N)^k$ (Remark~\ref{rem:C}). A complete Tur\'an lemma, with loss $e^{o(k)}$, for $k$-term sums with $\gamma$-separated frequencies on windows of length $\asymp1/\gamma$, combined with relative freezing at a cost polynomial, rather than exponential, in $1/\eps_0$, would remove this factor; for frequencies on a lattice it is~\eqref{eq:star} on $\T$, but then Lemma~\ref{lem:RF} still needs $\gamma$ exponentially large in $k$. Such a lemma is not needed for groups of size $o(n)$ separated by gaps $\gamma\ge\gamma_1(s,w)$ (Theorem~\ref{thm:G}). What is missing for the configurations above is a Tur\'an-type lemma on windows of length $\asymp1/\gamma$ for sums whose slow parts are not slow on such windows, because the groups are wide compared with $\gamma$ or have size comparable with $n$.
 
 \subsection*{Approaches that fail}
 We record approaches that we checked and that do not give $B(0+)=0$.
@@ -970,6 +1215,9 @@ N.~G.~de Bruijn, \emph{On Tur\'an's first main theorem}, Acta Math. Acad. Sci. H
 
 \bibitem[De]{De}
 S.~Denisov, \emph{On the size of the polynomials orthonormal on the unit circle with respect to a measure which is a sum of the Lebesgue measure and $p$ point masses}, Proc. Amer. Math. Soc. \textbf{144} (2016), no.~3, 1029--1039.
+
+\bibitem[EK]{EK}
+A.~Edelman and E.~Kostlan, \emph{How many zeros of a random polynomial are real?}, Bull. Amer. Math. Soc. (N.S.) \textbf{32} (1995), no.~1, 1--37.
 
 \bibitem[Er]{Er}
 T.~Erd\'elyi, \emph{Inequalities for exponential sums}, Sb. Math. \textbf{208} (2017), no.~3, 433--464; preprint arXiv:1602.02315.
@@ -1013,8 +1261,17 @@ F.~L.~Nazarov, \emph{Complete version of Tur\'an's lemma for trigonometric polyn
 \bibitem[NP]{NP}
 F.~Nazarov, \emph{Unsolved problems}, web page \texttt{http://www.math.wisc.edu/\~{}nazarov/unsolvedbody.html}, problem~6; Internet Archive capture of 28 August 2008, \url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/\%7Enazarov/unsolvedbody.html}.
 
+\bibitem[NSV]{NSV}
+F.~Nazarov, M.~Sodin and A.~Volberg, \emph{The geometric Kannan--Lov\'asz--Simonovits lemma, dimension-free estimates for the distribution of the values of polynomials, and the distribution of the zeros of random analytic functions}, Algebra i Analiz \textbf{14} (2002), no.~2, 214--234 (Russian); English transl., St. Petersburg Math. J. \textbf{14} (2003), no.~2, 351--366; preprint arXiv:math/0108212.
+
+\bibitem[Of]{Of}
+A.~C.~Offord, \emph{The distribution of the values of an entire function whose coefficients are independent random variables~(I)}, Proc. London Math. Soc. (3) \textbf{14A} (1965), 199--238.
+
 \bibitem[Re]{Re}
 E.~J.~Remez, \emph{Sur une propri\'et\'e des polyn\^omes de Tchebyscheff}, Comm. Inst. Sci. Kharkow \textbf{13} (1936), 93--95.
+
+\bibitem[So]{So}
+M.~Sodin, \emph{Zeros of Gaussian analytic functions}, Math. Res. Lett. \textbf{7} (2000), no.~4, 371--381.
 
 \bibitem[Tu]{Tu}
 P.~Tur\'an, \emph{Eine neue Methode in der Analysis und deren Anwendungen}, Akad\'emiai Kiad\'o, Budapest, 1953.

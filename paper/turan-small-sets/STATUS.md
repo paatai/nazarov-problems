@@ -1,5 +1,116 @@
 # Status — paper/turan-small-sets
 
+## Version 2: draft (awaiting two paper audits)
+
+- Target: turan-small-sets (W001-Q6; problem N234), as for version 1 below. **Q6 remains open**; version 2 says so in the abstract,
+  in §1.5 and in §12.
+- Paper: `main.tex` / `main.pdf`, **30 pp.** (version 1: 22 pp.), same title; author line "Curated by Paata Ivanisvili" (amsart,
+  `\NoCaseChange`, no affiliation, address or e-mail; pdfauthor identical); PDF Author "Curated by Paata Ivanisvili", Creator and
+  Producer empty. `main.tex` 1284 lines, md5 e1e799cdcf317d4b2079708b686521e1; `main.pdf` md5 4008968a6e30b06b775f20b8798b9121.
+  Three pdflatex passes (TeX Live 2023) in a scratch directory: no warnings, no undefined references or citations, no over- or
+  underfull boxes. (The first build had two overfull boxes, 10.4pt and 38.5pt, in Corollary 9.10 and its proof; both removed by
+  displaying the formulas.) No auxiliary files in the paper directory. The closing line "This work was done with an AI assistant Bot and
+  an AI assistant agents." is unchanged and is still the last line before the bibliography; it is the only mention of companies or software
+  agents in `main.tex` and `code/`.
+- Written from `targets/ROLES.md`, `targets/turan-small-sets/AUDIT.md` ("Coordinator's verdict, second pass"), `constructor_B.md`,
+  `audit_hostile_B.md` (md5 95c02a4a…; all twelve minor fixes applied, list below) and `blind_reconstruction_B.md` (level 2,
+  md5 d6be51e2…; its proofs of Lemma G with the sharp 100/101 and of Theorem VW by polynomial approximation are used).
+- Renumbering: new §9 "Progressions of clusters" (Lemma 9.1 – Remark 9.11). Old §9 (conditional results) → §10 (Props. 9.1–9.3,
+  Remark 9.4 → 10.1–10.3, 10.4); old §10 (numerical experiments) → §11, with a new §11.1; old §11 (remaining gap) → §12
+  (eq. (11.1) → (12.1)). New §1.7 "Verification" (version 1 had no verification paragraph). Numbering in §1–§8 unchanged; the new
+  Theorem F (§1.4) is unnumbered, like Theorems A–D.
+- Other changes: abstract (progressions of clusters of size s = o(n), the main new tool, what remains open); §1.4 (one sentence
+  after Theorem D, Theorem F, a paragraph with the vector Lemma W in prose and the groups result; the section range of the bullet
+  list); §1.5 rewritten; §1.6 novelty list and search coverage; last paragraph of §8, Remark 7.3(b) and Remark 8.6 (one sentence
+  each, pointing to §9); §12 item (5) and the summary sentence after the list; "Configurations covered and not covered" replaces
+  "An open instance" (the version-1 sentence that the progression with D ≥ e^{Cs} is covered by Lemma 7.2 and Lemma 2.2 is
+  dropped, as Theorem F covers every D); "The missing ingredients" keeps (12.1) and the t^{s−1} example and now says that (12.1)
+  and a complete Turán lemma with loss e^{o(k)} are not needed for clusters, resp. groups, of size o(n); bibliography 21 → 25.
+
+### Contents of version 2 and their status
+Numbering as in the compiled version 2. Category: **both** = confirmed by the second-pass hostile audit and the blind
+reconstruction (VERIFIED in `AUDIT.md`); **hostile-only**; **blind-only**; **new in the paper** = written for the paper, checked by
+neither. Items of §1–§8 and §10–§12 that are not listed are unchanged; their status is in the version-1 table below.
+
+| Item | Content | Category | Notes |
+|---|---|---|---|
+| Lemma 9.1 (G) | P(abs Y ≥ (K/10) abs X) ≥ 100/101 when ‖b‖ ≥ K‖a‖; equality for a ⊥ b, ‖b‖ = K‖a‖ | both | proof of blind R1 (Hermitian form, failure ≤ c²/(1+c²) = 1/101); the audit checked the constructor's 0.98 and found the exact worst case 0.0099 |
+| Theorem 9.2 (VW) | at most C_V(s+Λ+1)/θ irregular periods; C_V ≥ 1 absolute, independent of m, K, θ; arbitrary frequency sets | both | M9; the audit checked the constructor's proof (Jensen–Harnack, sketched in Remark 9.5(c)), the blind proved it by polynomial approximation, which the paper uses |
+| Lemma 9.3 (VP) | vectors of polynomials of degree ≤ d: r ≤ (101/100)(10C_W d/(LT) + 2d) | blind-only | step of blind R2; the same witness argument (Lemma 9.1 + Lemma 7.1) was checked by the audit in the common-frequency case; M12 |
+| Lemma 9.4 (AP) | polynomial of degree d ≤ 31(s+Λ+1) with relative errors 1/10 in value and derivative | blind-only | approximation of blind R2; constants N_a, Σ_a, K_a, ℓ, d and the bounds 1.2534/1.5958, 4.9625/2.3184, 6.716/5.551 recomputed for the paper from Lemma 2.5 (W = 2, η = 1) |
+| Proof of Theorem 9.2 | C_V = 31·(101/100)(20C_W + ½); case K < K_a + 1; Minkowski; Lemma 9.3 with L = K/2 | blind-only | route of blind R2, constants written for the paper |
+| Remark 9.5(a) | common frequency set: K_c = 13.6(s−1) + 3.81Λ; count (101/100)(20C_W/θ + 2)(s−1+Λ/π), or fewer than 20K_c/θ periods | both | M3; Theorem VW (a) of the audit, blind §2.4 |
+| Remark 9.5(b) | polynomial slow vectors: (101/100)(10C_W/θ + 2)(s−1) | new in the paper | immediate from Lemma 9.3 |
+| Remark 9.5(c) | sharpness (e^{iΛt} − 1: about Λ/(πθ) irregular periods); Jensen–Harnack route; Edelman–Kostlan formula | sharpness: blind-only; route: hostile-only | the route is described, not proved; M6 |
+| Theorem 9.6 (P) | one good regular period; ratio ≤ √8·m·(2A_N)^{s−1}e^{7.2u₁(n−1)} for D ≥ D₁ = 128πC_V(s+Λ+1); spread bound for D < D₁ | both | blind's constant √2e^{1/4} ≈ 1.82 is smaller, √8 kept; remark after it: M4 |
+| Corollary 9.7 (Q-prog) and Theorem F | Problem Q for dense progressions (n ≥ c·ms) of clusters with s ≤ φ(n) = o(n), every D > 0; K₁ = 256πC_V(2+κ)/c | both | M1 (κ′ = 2/c); paragraph after it: s, m ≤ a√n with c = a^{−2}, φ = a√n (M1); overlap clause omitted (M7); Theorem C sentence (M11) |
+| §1.4, one sentence | for bounded s the class of Theorem F contains that of Theorem D, with B = O(x^{1/3}) | new in the paper | flagged |
+| Lemma 9.8 (MV) | windows of length 15π/γ: ∫abs(P)² ≥ 0.63∫‖h‖² if ‖h′‖ ≤ K‖h‖ and KT ≤ 1/16 | both, in substance | a step of Theorem G in both checks (blind with slightly better constants); the stand-alone form and the constants 0.8458, 0.7153, 0.63 are written for the paper |
+| Theorem 9.9 (G) | gaps γ ≥ γ₁ = 3840πC_V(s+w+1), Λ(P) ≤ κ″(n−1)γ: ratio ≤ 2.6·n·(2A_N)^{s−1}e^{7.2u₃(n−1)} | both | blind's constant 1.50 in place of 2.6 |
+| Corollary 9.10(a) | Problem Q on classes with γ ≥ γ₁(s, w) and s ≤ φ(n) | both | restricted form (M2) |
+| Corollary 9.10(b) | comparable gaps ω_k − ω₁ ≤ κ′(k−1)γ, n ≥ c·ks, s ≤ φ(n), every γ > 0 | both | M2; explicit K_G = (2/c)(3840πC_Vκ′(2+κ) + κ), x₀ and B written for the paper (the audit's K₂ differs) |
+| Remark 9.11(a) | Proposition 8.7's normalization with large clusters and γ < γ₁ is not covered | both | audit M2; blind §5.3 (not established, not refuted) |
+| Remark 9.11(b), (c) | hierarchical configurations under 9.10(a); comparison with Theorem D and Prop. 8.7 | (b) hostile-only (audit §5); (c) new in the paper | |
+| §1.5 and §12 | open configurations (quadratic and Cantor-type sets, sparse clusters with Λ < D < CΛ); item (5); "Configurations covered and not covered"; "The missing ingredients" | new in the paper | follows the coordinator's verdict and audit §5; the quadratic-set argument and the example h_j ∝ e^{iΛt} − 1 (all periods irregular for D < 4πΛ) are new; M11 (w ≤ γ/C − s − 1) |
+| §11.1 | N1–N6 | evidence only | the audit rated N1–N6 valid as evidence; N1's exact value from the blind's `r1_gauss.py` |
+| §1.6, §1.7 | novelty (new as far as we can tell: Theorems F, 9.2, 9.6, 9.9, Corollaries 9.7, 9.10, as in audit §4; Lemma 9.1 elementary); verification paragraph | new in the paper | M8 |
+
+### Fixes of `audit_hostile_B.md` (all twelve applied)
+- M1: κ′ = 2/c in the proof of Corollary 9.7; c = a^{−2} ∈ (0, 1] in the paragraph after it.
+- M2: Corollary 9.10 in the restricted form ((a) γ ≥ γ₁ in the class; (b) ω_k − ω₁ ≤ κ′(k−1)γ with density); Remark 9.11(a).
+- M3: Remark 9.5(a), smallest active frequency of f_u and λ′ + 3.81Λ(f_u) ≤ 3.81Λ.
+- M4: remark after Theorem 9.6. With the proof of Theorem 9.2 used here (Lemmas 9.3, 9.4) no Nikolskii constant enters, not even
+  through C_V; D₁ is linear in s + Λ + 1.
+- M5: §11.1 quotes the output files (N2 ratios 5.0–7.9 and 1.35–1.41; N6 between 0.125 and 0.61 times s + Λ).
+- M6: [EK], [So], [Of], [NSV] cited (text after Theorem 9.2, Remark 9.5(c), §1.6, N6).
+- M7: the "overlap" clause is not used.
+- M8: nothing is called proved or settled beyond what both checks confirmed; §1.7 says what each check covered; categories above.
+- M9: C_V ≥ 1 stated in Theorem 9.2.
+- M10: N4 caveat (D ≤ 1920, far below D₁ > 10⁶(s+Λ+1); n ≤ 64).
+- M11: w ≤ γ/C − s − 1 in §12 item (5); "For a bounded number of κ-clusters with κ ≤ 1, Theorem C applies" after Corollary 9.7.
+- M12: proof of Lemma 9.3 (closed events in u, measurable count) and the choice of one witness per irregular period in the proof
+  of Theorem 9.2.
+
+### Flagged for the two paper audits (version 2)
+1. Lemmas 9.3 and 9.4 with their explicit constants, and the proof of Theorem 9.2 through them (blind-only; the audit checked a
+   different proof).
+2. Lemma 9.8 as a stand-alone lemma (constants 0.8458, 0.7153, 0.63).
+3. The explicit constants of Corollaries 9.7 and 9.10 (K₁, x₀, B, ε_n; K_G, x₀, B in 9.10(b)).
+4. Remark 9.5(b), (c).
+5. §1.4: for bounded s, Theorem F contains Theorem D with B = O(x^{1/3}).
+6. The open-configuration descriptions in §1.5 and §12 (item (5), quadratic and Cantor-type sets, the sparse-cluster example).
+7. The account of both passes in §1.7, against `AUDIT.md`.
+8. [NSV]: volume, issue and pages from the audit and standard data, not found on Crossref; title as in the published translation
+   (the arXiv title, math/0108212, differs slightly).
+
+### References (version 2)
+Twenty-five items: the twenty-one of version 1, and [EK] Bull. Amer. Math. Soc. (N.S.) 32 (1995), no. 1, 1–37; [So] Math. Res.
+Lett. 7 (2000), no. 4, 371–381; [Of] Proc. London Math. Soc. (3) 14A (1965), 199–238 (part (I)), all three checked on Crossref;
+[NSV] Algebra i Analiz 14 (2002), no. 2, 214–234, English transl. St. Petersburg Math. J. 14 (2003), no. 2, 351–366,
+arXiv:math/0108212 (flagged above).
+
+### Code (version 2)
+All files below are evidence only. Each copied file is byte-identical to its source (checked with `cmp`).
+
+| File | Content | Source |
+|---|---|---|
+| `code/lemma_g_mc.py` → `code/lemma_g_mc.txt` | N1: Monte Carlo for Lemma 9.1 (2·10⁶ samples, seed 12345) | script from `code_B/`; output generated on 2026-12-09 for the paper (5.5 s) |
+| `code/r1_gauss.py` → `code/r1_gauss.txt` | N1: exact failure probability c²/(1+c²) = 1/101 | `code_blind_B/` |
+| `code/vw_count.py` → `code/vw_poly.txt`, `code/vw_exp.txt`, `code/vw_lat.txt` | N2 | `code_B/` |
+| `code/vw_adversarial.py` → `code/vw_adv.txt` | N3 | `code_B/` |
+| `code/theorem_p_check.py` (imports `code/search.py`) → `code/thp_44.txt`, `code/thp_66.txt`, `code/thp_88.txt` | N4 | `code_B/`; `search.py` from `code_A/` (the script's `sys.path` entry `../code_A` is not needed when run from `code/`) |
+| `code/verify_ratio.py` → `code/ver_44_320.txt`, `code/ver_66_30.txt`, `code/ver_66_480.txt` | N5 (40 digits) | `code_B/` |
+| `code/zeros_expect.py` → `code/zeros_expect.txt` | N6 (Edelman–Kostlan formula) | `code_B/` |
+| `code/constants.py`, `code/worst_case.py` and outputs | as in version 1 | unchanged |
+
+### Log (version 2)
+- 2026-12-09: version 2 written in place by the paper writer from the second-pass record; build clean (30 pp.). Awaiting two paper
+  audits.
+
+## Version 1 (FINAL, 22 pp.) — history
+The record below is the status of version 1, unchanged except for the heading levels; its numbering is that of version 1
+(§9–§11 there are §10–§12 in version 2).
+
 - Target: turan-small-sets (W001-Q6; problem N234). F. Nazarov, "Unsolved problems", web page, University of Wisconsin–Madison
   (undated), problem 6 "Variant of Turan's lemma", anchor `unsolvedbody.html#pr6`. Quoted verbatim in §1.1 from the Internet
   Archive capture of 28 August 2008 (the captures of 2 September 2006, 28 August 2008 and 16 June 2010 are byte-identical,
@@ -23,7 +134,7 @@
 - Constants: the verified ones are used throughout. Where a reconstruction gives better ones, the paper says so: 5.94 in place of
   7.2 (blind A; Prop. 3.4, proved in full) and c₄ = 2C₂M₀ (blind B2; Lemma 8.5).
 
-## Contents and status of the results
+### Contents and status of the results (version 1)
 Numbering as in the compiled paper. VERIFIED = verified for the target (hostile audit + blind reconstruction, `AUDIT.md`).
 Every item marked **beyond the verified list** is *beyond the verified list, needs a blind check by the paper audits*.
 
@@ -55,7 +166,7 @@ Every item marked **beyond the verified list** is *beyond the verified list, nee
 | §10 | numerical search, n ≤ 8, x ∈ {0.01, 0.04} | evidence only (`code/worst_case.py`, `code/worst_case.txt`) |
 | §11 | remaining gap; missing L² concentration lemma (11.1) for the slow vector, uniform in the cluster size; complete Turán lemma at the Ingham scale; approaches that fail | — ; in the revision, a sentence was added saying that the open instance with D ≥ e^{Cs} is covered by Lemma 7.2 and Lemma 2.2 (audit 2 O6), to be re-checked |
 
-## Statements beyond the verified list
+### Statements beyond the verified list (version 1)
 Each of the following is *beyond the verified list, needs a blind check by the paper audits*:
 Lemma 1.1 (β-form of Q), Remark 3.3 (local form), Prop. 3.4 (5.94), Remark 5.2 (L0), Lemma 6.1 (PV), Lemma 6.2 (CC),
 Prop. 6.3 (P6), Lemma 6.4 (S), Prop. 6.5 (P7) with Remark 6.6, Prop. 8.1 (P8), Cor. 8.2 (P8′), Example 8.3, Prop. 8.7 (P10).
@@ -64,11 +175,11 @@ Changes made for the paper inside verified results (also to be checked): the pro
 factor 4C_WΓ_k + 1); the cluster formulation and the new scales of Theorem C; Lemma 2.5(v) and Cor. 2.6 (from blind B1);
 c₄ = 2C₂M₀ in Lemma 8.5 (blind B2); M₀ with the term Λ₀ in Lemma 8.4.
 
-## Conditional results
+### Conditional results (version 1)
 Prop. 9.1 (on [Na00]); Props. 9.2, 9.3 and Remark 9.4 (on the unrefereed preprint arXiv:2607.10501v2, Thm. 1.1, constant
 C_Z = 2√2 from its §3.3). They are labelled as conditional in their statements, in the abstract and in §1.
 
-## References
+### References (version 1)
 Twenty-one items. Journal data checked on Crossref: [BE00] Math. Ann. 316 (2000) 39–60; [dB] Acta Math. Acad. Sci. Hungar. 11
 (1960) 213–216; [De] Proc. AMS 144 (2016) 1029–1039; [Er] Sb. Math. 208 (2017), no. 3, 433–464 (arXiv:1602.02315); [In] Math. Z.
 41 (1936) 367–379; [Ko] Fund. Math. 7 (1925) 24–29; [La] Bull. AMS 37 (1931), no. 4, 213–239; [Lo] Bull. AMS 52 (1946)
@@ -81,13 +192,13 @@ Proposition 6.1 checked against its compiled numbering).
 [Zh] arXiv:2607.10501v2 and [Fr] arXiv:2606.24823: unrefereed preprints, titles and authors as on arXiv, cited neutrally.
 Books [BE95], [Le], [Tu] and Remez's note [Re]: standard data, not re-checked.
 
-## Code
+### Code (version 1)
 | File | Content |
 |---|---|
 | `code/constants.py` → `code/constants.txt` | interval-arithmetic checks (mpmath, 120 bits) of the numerical constants: 33/33 PASS; plus the floating-point limit ≈ 5.35 of Prop. 3.4 |
 | `code/worst_case.py` → `code/worst_case.txt` | the search of §10 (second-order cone programs, at most two threads); evidence only |
 
-## Status
+### Status (version 1)
 **FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 da9fe8b1…, main.pdf md5 08100088…, including
 the four flagged strengthenings, each re-derived by both auditors). Both paper audits returned PASS WITH MINOR REVISIONS. The
 required changes R1 (proof of Theorem C, one merged text for both audits) and R2 (Remark 7.3(a)) are applied. Of the optional
@@ -98,7 +209,7 @@ statement and are flagged in `REVISIONS.md` for re-check:
 - audit 2 O6: §11, the progression of large clusters with D ≥ e^{Cs} is covered;
 - audit 1 O6: §11, strict inequality for a family of counterexamples.
 
-## Audits
+### Audits (version 1)
 - 2026-12-06 22:45 PT: paper audit 1 (bc-1120e03a…) and paper audit 2 (bc-d62651f3…) launched (time box ~3 h). Audit 1: hostile check of Prop. 3.4 (5.94); blind
   checks of Lemmas 6.1, 6.2, Prop. 6.3, Lemma 1.1, Remarks 3.3, 5.2; the rewritten Lemma 7.2 and Theorem C formulation. Audit 2: blind checks of Lemma 6.4,
   Prop. 6.5 / Remark 6.6, Prop. 8.1, Cor. 8.2, Example 8.3, Prop. 8.7; Lemma 2.5(v), Cor. 2.6, Lemmas 8.4, 8.5 and Theorem D.

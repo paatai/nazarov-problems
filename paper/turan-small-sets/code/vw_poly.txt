@@ -1,0 +1,60 @@
+poly_near   s= 4 Lam=   0.0 K=  100 m=   1  max#irregular=  27 of   400   ratio to (s+Lam+1):   5.40
+poly_near   s= 4 Lam=   0.0 K=  100 m=   4  max#irregular=  27 of   400   ratio to (s+Lam+1):   5.40
+poly_near   s= 4 Lam=   0.0 K=  100 m=  16  max#irregular=  27 of   400   ratio to (s+Lam+1):   5.40
+poly_near   s= 4 Lam=   0.0 K=  100 m=  64  max#irregular=  27 of   400   ratio to (s+Lam+1):   5.40
+poly_near   s= 4 Lam=   0.0 K=  100 m= 256  max#irregular=  27 of   400   ratio to (s+Lam+1):   5.40
+poly_near   s= 4 Lam=   0.0 K=  400 m=   1  max#irregular=  27 of  1600   ratio to (s+Lam+1):   5.40
+poly_near   s= 4 Lam=   0.0 K=  400 m=   4  max#irregular=  26 of  1600   ratio to (s+Lam+1):   5.20
+poly_near   s= 4 Lam=   0.0 K=  400 m=  16  max#irregular=  26 of  1600   ratio to (s+Lam+1):   5.20
+poly_near   s= 4 Lam=   0.0 K=  400 m=  64  max#irregular=  25 of  1600   ratio to (s+Lam+1):   5.00
+poly_near   s= 4 Lam=   0.0 K=  400 m= 256  max#irregular=  26 of  1600   ratio to (s+Lam+1):   5.20
+poly_indep  s= 4 Lam=   0.0 K=  100 m=   1  max#irregular=  27 of   400   ratio to (s+Lam+1):   5.40
+poly_indep  s= 4 Lam=   0.0 K=  100 m=   4  max#irregular=   0 of   400   ratio to (s+Lam+1):   0.00
+poly_indep  s= 4 Lam=   0.0 K=  100 m=  16  max#irregular=   0 of   400   ratio to (s+Lam+1):   0.00
+poly_indep  s= 4 Lam=   0.0 K=  100 m=  64  max#irregular=   0 of   400   ratio to (s+Lam+1):   0.00
+poly_indep  s= 4 Lam=   0.0 K=  100 m= 256  max#irregular=   0 of   400   ratio to (s+Lam+1):   0.00
+poly_indep  s= 4 Lam=   0.0 K=  400 m=   1  max#irregular=  27 of  1600   ratio to (s+Lam+1):   5.40
+poly_indep  s= 4 Lam=   0.0 K=  400 m=   4  max#irregular=   0 of  1600   ratio to (s+Lam+1):   0.00
+poly_indep  s= 4 Lam=   0.0 K=  400 m=  16  max#irregular=   0 of  1600   ratio to (s+Lam+1):   0.00
+poly_indep  s= 4 Lam=   0.0 K=  400 m=  64  max#irregular=   0 of  1600   ratio to (s+Lam+1):   0.00
+poly_indep  s= 4 Lam=   0.0 K=  400 m= 256  max#irregular=   0 of  1600   ratio to (s+Lam+1):   0.00
+poly_near   s= 8 Lam=   0.0 K=  100 m=   1  max#irregular=  63 of   400   ratio to (s+Lam+1):   7.00
+poly_near   s= 8 Lam=   0.0 K=  100 m=   4  max#irregular=  63 of   400   ratio to (s+Lam+1):   7.00
+poly_near   s= 8 Lam=   0.0 K=  100 m=  16  max#irregular=  62 of   400   ratio to (s+Lam+1):   6.89
+poly_near   s= 8 Lam=   0.0 K=  100 m=  64  max#irregular=  63 of   400   ratio to (s+Lam+1):   7.00
+poly_near   s= 8 Lam=   0.0 K=  100 m= 256  max#irregular=  62 of   400   ratio to (s+Lam+1):   6.89
+poly_near   s= 8 Lam=   0.0 K=  400 m=   1  max#irregular=  63 of  1600   ratio to (s+Lam+1):   7.00
+poly_near   s= 8 Lam=   0.0 K=  400 m=   4  max#irregular=  60 of  1600   ratio to (s+Lam+1):   6.67
+poly_near   s= 8 Lam=   0.0 K=  400 m=  16  max#irregular=  61 of  1600   ratio to (s+Lam+1):   6.78
+poly_near   s= 8 Lam=   0.0 K=  400 m=  64  max#irregular=  58 of  1600   ratio to (s+Lam+1):   6.44
+poly_near   s= 8 Lam=   0.0 K=  400 m= 256  max#irregular=  60 of  1600   ratio to (s+Lam+1):   6.67
+poly_indep  s= 8 Lam=   0.0 K=  100 m=   1  max#irregular=  63 of   400   ratio to (s+Lam+1):   7.00
+poly_indep  s= 8 Lam=   0.0 K=  100 m=   4  max#irregular=  10 of   400   ratio to (s+Lam+1):   1.11
+poly_indep  s= 8 Lam=   0.0 K=  100 m=  16  max#irregular=   0 of   400   ratio to (s+Lam+1):   0.00
+poly_indep  s= 8 Lam=   0.0 K=  100 m=  64  max#irregular=   0 of   400   ratio to (s+Lam+1):   0.00
+poly_indep  s= 8 Lam=   0.0 K=  100 m= 256  max#irregular=   0 of   400   ratio to (s+Lam+1):   0.00
+poly_indep  s= 8 Lam=   0.0 K=  400 m=   1  max#irregular=  63 of  1600   ratio to (s+Lam+1):   7.00
+poly_indep  s= 8 Lam=   0.0 K=  400 m=   4  max#irregular=   4 of  1600   ratio to (s+Lam+1):   0.44
+poly_indep  s= 8 Lam=   0.0 K=  400 m=  16  max#irregular=   0 of  1600   ratio to (s+Lam+1):   0.00
+poly_indep  s= 8 Lam=   0.0 K=  400 m=  64  max#irregular=   0 of  1600   ratio to (s+Lam+1):   0.00
+poly_indep  s= 8 Lam=   0.0 K=  400 m= 256  max#irregular=   0 of  1600   ratio to (s+Lam+1):   0.00
+poly_near   s=16 Lam=   0.0 K=  100 m=   1  max#irregular= 134 of   400   ratio to (s+Lam+1):   7.88
+poly_near   s=16 Lam=   0.0 K=  100 m=   4  max#irregular= 134 of   400   ratio to (s+Lam+1):   7.88
+poly_near   s=16 Lam=   0.0 K=  100 m=  16  max#irregular= 134 of   400   ratio to (s+Lam+1):   7.88
+poly_near   s=16 Lam=   0.0 K=  100 m=  64  max#irregular= 133 of   400   ratio to (s+Lam+1):   7.82
+poly_near   s=16 Lam=   0.0 K=  100 m= 256  max#irregular= 133 of   400   ratio to (s+Lam+1):   7.82
+poly_near   s=16 Lam=   0.0 K=  400 m=   1  max#irregular= 135 of  1600   ratio to (s+Lam+1):   7.94
+poly_near   s=16 Lam=   0.0 K=  400 m=   4  max#irregular= 131 of  1600   ratio to (s+Lam+1):   7.71
+poly_near   s=16 Lam=   0.0 K=  400 m=  16  max#irregular= 127 of  1600   ratio to (s+Lam+1):   7.47
+poly_near   s=16 Lam=   0.0 K=  400 m=  64  max#irregular= 125 of  1600   ratio to (s+Lam+1):   7.35
+poly_near   s=16 Lam=   0.0 K=  400 m= 256  max#irregular= 126 of  1600   ratio to (s+Lam+1):   7.41
+poly_indep  s=16 Lam=   0.0 K=  100 m=   1  max#irregular= 134 of   400   ratio to (s+Lam+1):   7.88
+poly_indep  s=16 Lam=   0.0 K=  100 m=   4  max#irregular=  47 of   400   ratio to (s+Lam+1):   2.76
+poly_indep  s=16 Lam=   0.0 K=  100 m=  16  max#irregular=  34 of   400   ratio to (s+Lam+1):   2.00
+poly_indep  s=16 Lam=   0.0 K=  100 m=  64  max#irregular=   5 of   400   ratio to (s+Lam+1):   0.29
+poly_indep  s=16 Lam=   0.0 K=  100 m= 256  max#irregular=   0 of   400   ratio to (s+Lam+1):   0.00
+poly_indep  s=16 Lam=   0.0 K=  400 m=   1  max#irregular= 136 of  1600   ratio to (s+Lam+1):   8.00
+poly_indep  s=16 Lam=   0.0 K=  400 m=   4  max#irregular=  10 of  1600   ratio to (s+Lam+1):   0.59
+poly_indep  s=16 Lam=   0.0 K=  400 m=  16  max#irregular=   9 of  1600   ratio to (s+Lam+1):   0.53
+poly_indep  s=16 Lam=   0.0 K=  400 m=  64  max#irregular=   0 of  1600   ratio to (s+Lam+1):   0.00
+poly_indep  s=16 Lam=   0.0 K=  400 m= 256  max#irregular=   0 of  1600   ratio to (s+Lam+1):   0.00
