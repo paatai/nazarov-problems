@@ -1,0 +1,16 @@
+symmetric pairs: closed form vs prolate quadrature
+  s=0.100  closed=0.361331  prolate=0.361331
+  s=0.250  closed=0.770580  prolate=0.770580
+  s=0.400  closed=1.042775  prolate=1.042775
+  s=0.500  closed=1.159119  prolate=1.159119
+  s=0.600  closed=1.229941  prolate=1.229941
+  s=0.700  closed=1.259963  prolate=1.259963
+  s=0.730  closed=1.261625  prolate=1.261625
+  s=0.800  closed=1.253150  prolate=1.253150
+  s=1.000  closed=1.141593  prolate=1.141593
+  s=1.500  closed=0.822017  prolate=0.822017
+  s=2.000  closed=0.636476  prolate=0.636476
+pi - 2 = 1.1415926535897931  2*5*atan(1/2)-4 = 0.6364760900080606
+symmetric max: s*=0.730360  R(s*)=1.261626  1/R=0.792628
+max over axis pairs: x1=-0.730360 y1=0.730360 R=1.261626 1/R=0.792628
+top random axis pairs: [(np.float64(1.25748), np.float64(-0.803), np.float64(0.746)), (np.float64(1.25577), np.float64(-0.657), np.float64(0.692)), (np.float64(1.25471), np.float64(-0.66), np.float64(0.678))]

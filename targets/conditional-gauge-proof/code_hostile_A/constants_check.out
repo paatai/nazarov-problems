@@ -1,0 +1,7 @@
+n=3: random max 0.999999, midpoint 1.000000, 2^(n-3) = 1.000000
+n=4: random max 1.997958, midpoint 2.000000, 2^(n-3) = 2.000000
+n=5: random max 3.936071, midpoint 4.000000, 2^(n-3) = 4.000000
+n=6: random max 7.808772, midpoint 8.000000, 2^(n-3) = 8.000000
+n=2: random max ratio 8.5491, at z=e,z'=-e,w=2e: 9.0000, 3^n = 9, (4/3)3^n = 12.0000
+n=3: random max ratio 24.5464, at z=e,z'=-e,w=2e: 27.0000, 3^n = 27, (4/3)3^n = 36.0000
+n=4: random max ratio 68.2239, at z=e,z'=-e,w=2e: 81.0000, 3^n = 81, (4/3)3^n = 108.0000

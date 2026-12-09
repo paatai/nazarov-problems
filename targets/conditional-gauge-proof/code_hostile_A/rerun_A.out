@@ -1,0 +1,16 @@
+symmetric pairs x=-s, y=+s:
+  s=0.10  M_ratio=0.36133
+  s=0.25  M_ratio=0.77058
+  s=0.40  M_ratio=1.04277
+  s=0.50  M_ratio=1.15912
+  s=0.60  M_ratio=1.22994
+  s=0.70  M_ratio=1.25996
+  s=0.80  M_ratio=1.25315
+  s=1.00  M_ratio=1.14159
+  s=1.50  M_ratio=0.82202
+  s=2.00  M_ratio=0.63648
+max over axis pairs: x1=-0.7304 y1=0.7304 ratio=1.26163
+
+real	0m0.556s
+user	0m0.616s
+sys	0m0.040s

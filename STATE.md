@@ -1043,6 +1043,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   on ℝ^n to ML1 (boundary conditional gauge of the unit ball from its centre, uniform under sup Gq ≤ θ < 1); half-space example: Kato-small
   q with M = ∞. Hostile audit A (bc-2a0a0b69…) and constructor B on ML1 (bc-b3b04055…; Kelvin/Bessel-3, scale decomposition, or
   probabilistic Harnack) launched; blind reconstruction after B, on the combined claims.
+  Hostile A (05:04 PT): no fatal; items VALID / VALID WITH FIXES (12 minor); serious novelty error: the Kelvin equivalence is in FNV §3 (modifier
+  G(·,y)); nothing substantive new (Prop. 4.3, Example 6.2 new but elementary). No status change; N174 stays 'no progress' unless B proves ML1.
 - dilation-transport (N105, second pass, ranked item 27): constructor B (bc-453b3e61…): one global transference plan for the sharp
   Bobkov–Nazarov dilation inequality in n = 1 (then Knothe for n ≥ 2), or an obstruction theorem for a precise class of plans.
 
