@@ -1041,6 +1041,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper v1 drafted (06:52 PT; 14 pp.; md5 8744af80… / ec8e0663…; clean build; flagged unaudited new claims: gain (2−p)/8·E g² in
   Theorem A, s_p·s_{p'} ≤ 1, U(1.1122) = 0.99981, κ_p ≤ 0.99764 on [1.11, 1.112]; p = 1 bound 0.63661 (2/π rounded down); Theorem B Case 1b with
   radius 1/3; Appendix A step (c); two script paths changed); source, STATUS, code committed, main.pdf held back; paper audits launched.
+  Paper audits: 1 PASS WITH FIXES (2: Table 2 p = 1 cell; §5.3 free levels); 2 PASS WITH FIXES (4: Table 2 cell; Davis hypothesis ‖τ^{1/2}‖_q < ∞;
+  0.11877…; 'infimum of admissible p_n'). Revision 1 merged (07:31 PT; md5 94955758… / 6fc59e6d…; 14 pp.); confirmations launched.
 - bonnesen-constant-sections (N110, constant maximal sections + constant projections in ℝ³): note-writer + constructor A (bc-4d15d9bf…).
   Mechanisms: bodies of revolution; exact second-order perturbation near the ball (the odd part is invisible to first order).
   Constructor A done (04:45 PT; unaudited): open; Theorem 1 (M_K ≡ P_K pointwise ⟹ ball, d ≥ 3, no regularity); Theorem 2 (a mirror

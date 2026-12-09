@@ -1,0 +1,2 @@
+certified [1.1115,1.1122] with 1 sub-intervals
+  p in [1.111500,1.112200]: R_p <= 0.999878 < 1 using n=4000,p=1.111

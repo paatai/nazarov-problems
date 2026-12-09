@@ -1,0 +1,28 @@
+(2) r5_F_n20001_values.txt: 114 lines, equal to N_j/10^6 exactly: True
+(3) Table 2 lower-bound columns (printed value vs 30-digit value; printed must equal round-down)
+    p=1.02: s_p'=0.2188884587 (printed 0.21888, ok True); 2^(-1/p)2/pi=0.3226656069 (printed 0.32266, ok True); max printed 0.32266 ok True
+    p=1.04: s_p'=0.3051559708 (printed 0.30515, ok True); 2^(-1/p)2/pi=0.3269099988 (printed 0.32690, ok True); max printed 0.32690 ok True
+    p=1.06: s_p'=0.3685830111 (printed 0.36858, ok True); 2^(-1/p)2/pi=0.3310469272 (printed 0.33104, ok True); max printed 0.36858 ok True
+    p=1.08: s_p'=0.4198993698 (printed 0.41989, ok True); 2^(-1/p)2/pi=0.335080107 (printed 0.33508, ok True); max printed 0.41989 ok True
+    p=1.1: s_p'=0.4633438815 (printed 0.46334, ok True); 2^(-1/p)2/pi=0.339013108 (printed 0.33901, ok True); max printed 0.46334 ok True
+    p=1.104: s_p'=0.4713021705 (printed 0.47130, ok True); 2^(-1/p)2/pi=0.3397879908 (printed 0.33978, ok True); max printed 0.47130 ok True
+    p=1.107: s_p'=0.477131564 (printed 0.47713, ok True); 2^(-1/p)2/pi=0.3403666296 (printed 0.34036, ok True); max printed 0.47713 ok True
+    p=1.109: s_p'=0.480954193 (printed 0.48095, ok True); 2^(-1/p)2/pi=0.3407511935 (printed 0.34075, ok True); max printed 0.48095 ok True
+    p=1.11: s_p'=0.4828469294 (printed 0.48284, ok True); 2^(-1/p)2/pi=0.3409431181 (printed 0.34094, ok True); max printed 0.48284 ok True
+    p=1.111: s_p'=0.4847274994 (printed 0.48472, ok True); 2^(-1/p)2/pi=0.341134805 (printed 0.34113, ok True); max printed 0.48472 ok True
+    p=1.1122: s_p'=0.486968348 (printed 0.48696, ok True); 2^(-1/p)2/pi=0.3413645161 (printed 0.34136, ok True); max printed 0.48696 ok True
+    mismatches: 0
+    p=1: 2/pi = 0.636619772368: rounded down 0.63661, to nearest 0.63662; 2^(-1/1)*2/pi = 1/pi = 0.318309886184 (rounded down 0.3183)
+    a lower bound must be rounded down: kappa_1 >= 2/pi implies kappa_1 >= 0.63661, not kappa_1 >= 0.63662 (0.63662 > 2/pi: True)
+(5) Theorem A constants
+    (1-log2)/2 - 1/48 = 0.132593076387 (> 0.1325 > 1/8)
+    min over p = 1.001..1.999 of (W1-W2)/delta at eta=1/3: 0.2862221402 at p=1.999 (>= 1/8)
+    q(1) = 0.074548554, q(3/2) = 0.030234924, p^2-coefficient = -0.18285795
+    condition (3.3) at eta=1/2 holds up to p = 1.6971303 (paper: ~1.70)
+    limit radius as p->2: eta = 0.4457153418 (paper: 0.4457...)
+(6) misc
+    sigma = 0.2053430673212239988454; e^(1/2) I_0 = 1.410686134642447997691
+    2 log2(3/2) = 1.169925001
+    Remark 7.1(b), p=1.5, mu=0.25: E|f-Ef|^p = 0.724444, E|f|^p-|Ef|^p = 0.646447
+    Remark 7.1(b), p=1.5, mu=0.0001: E|f-Ef|^p = 0.000285628, E|f|^p-|Ef|^p = 0.000299985
+    slope (2-gamma-log2)/2 = 0.3648185773

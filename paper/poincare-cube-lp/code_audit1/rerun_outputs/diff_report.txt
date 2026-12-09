@@ -1,0 +1,20 @@
+== r5_certify run 1 vs stored (first block)
+IDENTICAL
+== r5_certify run 2 vs stored (second block)
+IDENTICAL
+== cert_upper_1.0_1.1.txt
+IDENTICAL
+== cert_upper_1.1_1.1115.txt
+IDENTICAL
+== cert_upper_1.1115_1.1122.txt
+IDENTICAL
+== cert_upper_n2000_1.1_1.109.txt
+IDENTICAL
+== cert_table_output.txt
+IDENTICAL
+== cert_table_exact.txt
+IDENTICAL
+== r5_verify_full_output.txt
+IDENTICAL
+== check_A5.txt (stored copy has 'time' lines)
+IDENTICAL

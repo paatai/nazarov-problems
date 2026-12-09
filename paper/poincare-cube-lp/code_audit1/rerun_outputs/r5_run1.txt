@@ -1,0 +1,5 @@
+n=20001, K=114, denominator D=1000000, p-range [1,5561/5000], initial step 1/500
+certified 57 p-intervals covering [1, 5561/5000] (=1.0..1.1122)
+smallest certified gap inf(den)-sup(num) = [0.0022515930981733110714280747113356170628211385553 +/- 3.06e-50] on [1.11, 1.112]
+  there: sup E|grad f|^p <= [0.85529310428246457571539732656785735213421698512 +/- 2.68e-48],  inf E|f|^p >= [0.85754469738063788678682540127919296919703812368 +/- 2.00e-48]
+RESULT: ALL CERTIFIED

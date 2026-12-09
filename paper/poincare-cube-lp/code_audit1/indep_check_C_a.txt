@@ -1,0 +1,12 @@
+(1) f_* on Omega_20001: E f_* = 0 (exact), levels with G>0: 230, distinct |F| values: 115
+    57 intervals [1+(i-1)/500, 1+i/500], i<=56, and [1.112, 1.1122]: all certified = True
+    smallest gap (lower end) = 0.00225159309817331 on [1.11, 1.112]; >= 0.00225: True
+    there sup E|grad f|^p <= 0.855293104282465, inf E|f|^p >= 0.857544697380638
+    on [1.11,1.112]: R_p(f_*) <= 0.997374372315  (<= 0.997375: True)
+    0.997375^(1/p) at p=1.112: 0.997639076129, at p=1.11: 0.997634827247  -> kappa_p <= 0.99764 on [1.11,1.112]: True
+    direct enclosure of (N+/D-)^(1/p), p in [1.11,1.112]: <= 0.997638511515
+
+real	0m48.047s
+user	0m41.437s
+sys	0m0.020s
+DONE1

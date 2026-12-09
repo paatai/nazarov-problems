@@ -1,0 +1,6 @@
+n=14 p=1.2: 96 rules; rules with R_p <= 1+1e-9: 4, all of them tau==1: True; min over the others = 1.249097 at (2.0, 6, 1)
+n=14 p=1.5: 96 rules; rules with R_p <= 1+1e-9: 4, all of them tau==1: True; min over the others = 1.182013 at (2.0, 6, 1)
+n=14 p=1.8: 96 rules; rules with R_p <= 1+1e-9: 4, all of them tau==1: True; min over the others = 1.097694 at (2.0, 6, 1)
+n=18 p=1.2: 96 rules; rules with R_p <= 1+1e-9: 4, all of them tau==1: True; min over the others = 1.257837 at (2.0, 6, 1)
+n=18 p=1.5: 96 rules; rules with R_p <= 1+1e-9: 4, all of them tau==1: True; min over the others = 1.198811 at (2.0, 6, 1)
+n=18 p=1.8: 96 rules; rules with R_p <= 1+1e-9: 4, all of them tau==1: True; min over the others = 1.121849 at (2.0, 6, 1)

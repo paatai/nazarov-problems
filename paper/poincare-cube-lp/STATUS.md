@@ -1,6 +1,6 @@
 # STATUS — paper/poincare-cube-lp
 
-Status: **Version 1: draft (awaiting two paper audits)** (2026-12-09). `main.tex` md5 `8744af80e829ceb08eaff1d390039bec`,
+Status: **Version 1, revision 1 — awaiting confirmation by both paper auditors (2026-12-09 07:31 PT, coordinator: merged both audits' required fixes; `main.tex` md5 9495575877e7d4d8e362222d6af3d6a2, `main.pdf` md5 6fc59e6db4461511a7554f354b3eb377, 14 pp.; see REVISIONS.md). History: Version 1: draft (awaiting two paper audits)** (2026-12-09). `main.tex` md5 `8744af80e829ceb08eaff1d390039bec`,
 `main.pdf` md5 `ec8e0663480abf8276977b5604a3ba48`, **14 pp.** Not committed: the writer ran no git commands that write.
 
 - Title: *On the sharp constant in the L^p Poincaré inequality on the Hamming cube for 1 < p < 2*

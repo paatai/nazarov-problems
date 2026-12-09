@@ -1,0 +1,29 @@
+DIR26: 'Sharp isoperimetric inequalities on the Hamming cube near the critical exponent'
+   authors: Polona Durcik, Paata Ivanisvili, Joris Roos
+   in: Advances in Mathematics | vol 503 | issue None | pages 111264 | article-number 111264 | year 2026 | DOI 10.1016/j.aim.2026.111264
+INV17: 'Hamming cube and martingales'
+   authors: Paata Ivanisvili, Fedor Nazarov, Alexander Volberg
+   in: Comptes Rendus. Mathématique | vol 355 | issue 10 | pages 1072-1076 | article-number None | year 2017 | DOI 10.1016/j.crma.2017.09.013
+INV18: 'Square functions and the Hamming cube: duality'
+   authors: Paata Ivanisvili, F Nazarov, A Volberg
+   in: Discrete Analysis | vol None | issue None | pages None | article-number None | year 2018 | DOI 10.19086/da.3113
+BELP08 ERROR HTTP Error 429: Too Many Requests
+BG99: 'Discrete isoperimetric and Poincaré-type inequalities'
+   authors: S. G. Bobkov, F. Götze
+   in: Probability Theory and Related Fields | vol 114 | issue 2 | pages 245-277 | article-number None | year 1999 | DOI 10.1007/s004400050225
+Dav76: 'On the Lp norms of stochastic integrals and other martingales'
+   authors: Burgess Davis
+   in: Duke Mathematical Journal | vol 43 | issue 4 | pages 697-704 | article-number None | year 1976 | DOI 10.1215/s0012-7094-76-04354-4
+KP20: 'An isoperimetric inequality for the Hamming cube and some consequences'
+   authors: Jeff Kahn, Jinyoung Park
+   in: Proceedings of the American Mathematical Society | vol 148 | issue 10 | pages 4213-4224 | article-number None | year 2020 | DOI 10.1090/proc/15105
+Led96: 'Isoperimetry and Gaussian analysis'
+   authors: Michel Ledoux
+   in: Lecture Notes in Mathematics | vol None | issue None | pages 165-294 | article-number None | year 1996 | DOI 10.1007/bfb0095676
+Tal93: "Isoperimetry, logarithmic sobolev inequalities on the discrete cube, and margulis' graph connectivity theorem"
+   authors: M. Talagrand
+   in: Geometric and Functional Analysis | vol 3 | issue 3 | pages 295-314 | article-number None | year 1993 | DOI 10.1007/bf01895691
+arXiv:2407.12674: 'Sharp isoperimetric inequalities on the Hamming cube near the critical exponent' | journal_ref Adv. Math. 503, 111264 (2026) | doi 10.1016/j.aim.2026.111264
+arXiv:2602.20462: 'Sharp isoperimetric inequalities on the Hamming cube II: The critical exponent' | journal_ref None | doi None
+arXiv:1909.04274: 'An isoperimetric inequality for the Hamming cube and some consequences' | journal_ref None | doi None
+arXiv:1706.01930: 'Square functions and the Hamming cube: Duality' | journal_ref None | doi None

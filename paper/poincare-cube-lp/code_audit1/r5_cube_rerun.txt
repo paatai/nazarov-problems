@@ -1,0 +1,5 @@
+n=1001 K=26 p=1.11220 R_p ~ 1.0063145
+n=4001 K=51 p=1.11220 R_p ~ 0.9997456
+n=20001 K=114 p=1.11220 R_p ~ 0.9973501
+n=40001 K=161 p=1.11220 R_p ~ 0.9970005
+n=20001 rerun profile rounded to 1e-6 vs stored N_j: not identical, max |diff| = 133 (units of 1e-6); certificate = stored file

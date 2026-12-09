@@ -1,0 +1,17 @@
+p=1.0: rigorous U <= 0.883163888345 (n=1000,p=1.02); printed 0.88317; printed is its round-up: True
+p=1.02: rigorous U <= 0.909676848948 (n=1000,p=1.02); printed 0.90968; printed is its round-up: True
+p=1.04: rigorous U <= 0.934596246782 (n=1000,p=1.04); printed 0.93460; printed is its round-up: True
+p=1.06: rigorous U <= 0.957427194031 (n=1000,p=1.06); printed 0.95743; printed is its round-up: True
+p=1.08: rigorous U <= 0.97332096137 (n=2000,p=1.1); printed 0.97333; printed is its round-up: True
+p=1.1: rigorous U <= 0.988760738082 (n=4000,p=1.1); printed 0.98877; printed is its round-up: True
+p=1.104: rigorous U <= 0.992499097834 (n=4000,p=1.104); printed 0.99250; printed is its round-up: True
+p=1.107: rigorous U <= 0.995227539528 (n=4000,p=1.107); printed 0.99523; printed is its round-up: True
+p=1.109: rigorous U <= 0.997012043458 (n=4000,p=1.109); printed 0.99702; printed is its round-up: True
+p=1.11: rigorous U <= 0.997895617248 (n=4000,p=1.111); printed 0.99790; printed is its round-up: True
+p=1.111: rigorous U <= 0.998766395186 (n=4000,p=1.111); printed 0.99877; printed is its round-up: True
+p=1.1122: rigorous U <= 0.999808226895 (n=4000,p=1.113); printed 0.99981; printed is its round-up: True
+mismatches: 0
+
+real	0m5.350s
+user	0m5.305s
+sys	0m0.044s

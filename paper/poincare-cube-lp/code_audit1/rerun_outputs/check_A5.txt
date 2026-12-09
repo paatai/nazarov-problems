@@ -1,0 +1,20 @@
+(a) outward rounding of iv conversions (iv.dps = 25)
+   random huge ints/rationals: failures of containment = 0 / 300
+   interval powers g^e: failures of containment = 0 / 200
+   type of .a/.b: ivmpf (point intervals, comparisons exact)
+(b) level-k gradient formula vs brute force (exact rationals)
+   n=5: |grad f|^2 identical at all 2^n points: True; mean identical: True
+   n=8: |grad f|^2 identical at all 2^n points: True; mean identical: True
+   n=11: |grad f|^2 identical at all 2^n points: True; mean identical: True
+(d) command-line float endpoints
+   float(1.0) - 1.0 = 0.000e+00  (above or equal)
+   float(1.1) - 1.1 = 8.882e-17  (above or equal)
+   float(1.1115) - 1.1115 = -6.750e-17  (below)
+   float(1.1122) - 1.1122 = 7.745e-17  (above or equal)
+(c) independent re-certification (own code, iv.dps=40) of the six sub-intervals used by constructor A
+   n=1000, test fn p=1.02, p in [1.0,1.05]: certified=True, rigorous R_p <= 0.94956019, max of R_p on a 21-point scan = 0.9468106, R_p at ends = 0.88316389, 0.9468106
+   n=1000, test fn p=1.06, p in [1.05,1.075]: certified=True, rigorous R_p <= 0.9735492, max of R_p on a 21-point scan = 0.97177121, R_p at ends = 0.94393062, 0.97177121
+   n=1000, test fn p=1.08, p in [1.075,1.1]: certified=True, rigorous R_p <= 0.99902044, max of R_p on a 21-point scan = 0.99678624, R_p at ends = 0.97107267, 0.99678624
+   n=4000, test fn p=1.104, p in [1.1,1.10575]: certified=True, rigorous R_p <= 0.99417994, max of R_p on a 21-point scan = 0.99348871, R_p at ends = 0.98770378, 0.99348871
+   n=4000, test fn p=1.109, p in [1.10575,1.1115]: certified=True, rigorous R_p <= 0.99985612, max of R_p on a 21-point scan = 0.99913648, R_p at ends = 0.99351739, 0.99913648
+   n=4000, test fn p=1.111, p in [1.1115,1.1122]: certified=True, rigorous R_p <= 0.9998785, max of R_p on a 21-point scan = 0.99978982, R_p at ends = 0.99911273, 0.99978982
