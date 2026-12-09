@@ -1,0 +1,10 @@
+exact sup over r should be c^2/(1+c^2) = 0.0099009900990099009901
+max over grid |r| in [0,0.999] of exact failure prob: 0.0099009900990099009901
+r=0.0: exact=0.00990099009901  MC=0.009904
+r=0.5: exact=0.00748097237265  MC=0.007489
+r=0.9: exact=0.00192737580818  MC=0.001947
+r=0.99: exact=0.000202916913374  MC=0.000205
+m=5 K=1.0 ortho=True: P(|Y|>=(K/10)|X|) ~ 0.99021 (claim >= 0.98; exact lower bound 100/101=0.99010)
+m=50 K=3.0 ortho=True: P(|Y|>=(K/10)|X|) ~ 0.99009 (claim >= 0.98; exact lower bound 100/101=0.99010)
+m=50 K=3.0 ortho=False: P(|Y|>=(K/10)|X|) ~ 0.99034 (claim >= 0.98; exact lower bound 100/101=0.99010)
+m=200 K=0.2 ortho=True: P(|Y|>=(K/10)|X|) ~ 0.98999 (claim >= 0.98; exact lower bound 100/101=0.99010)

@@ -1,0 +1,38 @@
+PASS  L9.1  c^2/(1+c^2) = 1/101  
+PASS  L9.1  max_{|beta|<=1} mu/(2mu+1-c^2) = 1/101 (grid)  0.00990099009901
+PASS  3/log 2 < 4.33  4.3280851
+PASS  4.33*6.72 + 1 <= 31  30.0976
+PASS  4.33*5.56 + 2/pi <= 31  24.71142
+PASS  d <= 31(s+Lam+1) and K_a+1 <= 7(s+Lam+1) on grid s<=200, Lam<=200  max d/(s+Lam+1) = 29.8458
+PASS  sqrt(pi/2) <= 1.2534  1.2533141
+PASS  sqrt(pi/2)*4/pi <= 1.5958  1.5957691
+PASS  3pi/2 + 1/4 <= 4.9625  4.962389
+PASS  2 + 1/pi <= 2.3184  2.3183099
+PASS  (s-1): 1.2534+4.9625+1/2 <= 6.716 <= 6.72  6.7159
+PASS  Lam: 1+1.5958+2.3184+2/pi <= 5.551 <= 5.56  5.5508198
+PASS  (iv) identity and (v) bound on a grid  
+PASS  max_{y>=0} (y+2)2^{-y/2} < 2.13  max at y=0.88539: 2.1229514
+PASS  2.13/32 < 1/10 and 2^-6 < 1/10  
+PASS  sum_{k>l} k 2^{1-k} = 2(l+2)2^{-l}  
+PASS  e^{3K_a/2}2^{-l} <= 2^{-l/2-6} for l = ceil(3K_a/log2)+12  
+PASS  C_V = 31*1.01*(20C_W+1/2) >= 7 for C_W >= 2pi  C_V >= 3950.19
+PASS  (1-2eps)/(1+eps) >= 1/2  0.727273
+PASS  N4 caveat: D_1 = 128 pi C_V (s+Lam+1) > 10^6 (s+Lam+1)  1.58846e+6
+PASS  T <= 2pi/D_1 <= 1/64 (C_V >= 1)  
+PASS  irregular measure 4C_V(s+Lam+1)*2pi/D_1 = 1/16  
+PASS  8x/(64(n-1)) <= x/8 for n >= 2  
+PASS  32pi/c + 1/8 <= K_1 = 256 pi C_V (2+kappa)/c (C_V >= 1)  
+PASS  D_1 <= 128 pi C_V(2+kappa)s and (m-1)D_1 + kappa s <= 128 pi C_V (2+kappa) m s  
+PASS  x < 1/32 => sqrt(8x) < 1/2; K x < 1/8 => (Kx)^{1/3} < 1/2  
+PASS  sqrt(0.8) - sqrt(8/15)(1/16)e^{1/16} >= 0.8458  0.84583989
+PASS  0.8458^2 >= 0.7153  0.71537764
+PASS  0.7153 e^{-1/8} >= 0.63  0.63125003
+PASS  3pi/gamma = T/5 and 1/3+1/5 = 8/15 (T = 15pi/gamma)  
+PASS  T = 15pi/gamma <= 15pi/(3840 pi) = 1/256  
+PASS  16 C_V(s+w+1) * 15pi/gamma_1 = 1/16  
+PASS  sqrt(0.63/4) >= 0.39 and 1/0.39 < 2.6  0.396863, 2.5641
+PASS  15 pi kappa'' * 8 = 120 pi kappa''; x < 1/(960 pi kappa'') => 120 pi kappa'' x < 1/8  
+PASS  Cor 9.10(b): kappa'(k-1)gamma_1 + kappa s <= (3840 pi C_V kappa'(2+kappa)+kappa) k s (C_V >= 1)  
+PASS  sparse-cluster example regrouped: hypotheses of Prop 8.7 (s_0=1), Thm 9.9 (s=2, kappa''=2) or Thm A hold  {'P8.7': 13876, 'T9.9': 350, 'ThmA': 5774}
+
+36/36 PASS

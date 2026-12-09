@@ -1,0 +1,9 @@
+s=2 m=  1 K=100: best #irregular found =    9 (of 400); #intervals of {psi>K} = 1 (<= s = 2); ratio cnt/(s-1) = 9.00
+s=2 m=  3 K=100: best #irregular found =    9 (of 400); #intervals of {psi>K} = 1 (<= s = 2); ratio cnt/(s-1) = 9.00
+s=2 m= 10 K=100: best #irregular found =    9 (of 400); #intervals of {psi>K} = 1 (<= s = 2); ratio cnt/(s-1) = 9.00
+s=3 m=  1 K=100: best #irregular found =   19 (of 400); #intervals of {psi>K} = 2 (<= s = 3); ratio cnt/(s-1) = 9.50
+s=3 m=  3 K=100: best #irregular found =   19 (of 400); #intervals of {psi>K} = 1 (<= s = 3); ratio cnt/(s-1) = 9.50
+s=3 m= 10 K=100: best #irregular found =   18 (of 400); #intervals of {psi>K} = 2 (<= s = 3); ratio cnt/(s-1) = 9.00
+s=5 m=  1 K=100: best #irregular found =   42 (of 400); #intervals of {psi>K} = 2 (<= s = 5); ratio cnt/(s-1) = 10.50
+s=5 m=  3 K=100: best #irregular found =   37 (of 400); #intervals of {psi>K} = 4 (<= s = 5); ratio cnt/(s-1) = 9.25
+s=5 m= 10 K=100: best #irregular found =   36 (of 400); #intervals of {psi>K} = 4 (<= s = 5); ratio cnt/(s-1) = 9.00

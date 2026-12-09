@@ -1,0 +1,17 @@
+Sanity check: one polynomial cluster (all frequencies coalesced), x = 0.02; R/T should be 1
+polynomial    n=3 x=0.02  R=1.16666 T=1.16660 R/T=1.0000 comp=1 start=end centres=[0] mult=[3]
+polynomial    n=4 x=0.02  R=1.38775 T=1.38761 R/T=1.0001 comp=1 start=end centres=[0] mult=[4]
+polynomial    n=5 x=0.02  R=1.72217 T=1.72190 R/T=1.0002 comp=1 start=end centres=[0] mult=[5]
+polynomial    n=6 x=0.02  R=2.19722 T=2.19675 R/T=1.0002 comp=1 start=end centres=[0] mult=[6]
+
+Families (best over the scan of positions):
+clus+outlier  n=4 x=0.01  R=1.29914 T=1.18675 R/T=1.0947 comp=1 start=end centres=[0, 101.4] mult=[3, 1]
+two clusters  n=4 x=0.01  R=1.18358 T=1.18675 R/T=0.9973 comp=1 start=end centres=[0, 2] mult=[2, 2]
+clus+2 out    n=4 x=0.01  R=1.26786 T=1.18675 R/T=1.0683 comp=1 start=end centres=[0, 45, 103.5] mult=[2, 1, 1]
+AP spacing    n=4 x=0.01  R=1.18579 T=1.18675 R/T=0.9992 comp=1 start=end centres=[0, 0.5, 1, 1.5] mult=[1, 1, 1, 1]
+random        n=4 x=0.01  R=1.23558 T=1.18675 R/T=1.0411 comp=1 start=end centres=[27.84, 30.09, 34.36, 77.8] mult=[1, 1, 1, 1]
+clus+outlier  n=6 x=0.01  R=1.78062 T=1.54703 R/T=1.1510 comp=1 start=end centres=[0, 171.8] mult=[5, 1]
+two clusters  n=6 x=0.01  R=1.54293 T=1.54703 R/T=0.9973 comp=1 start=end centres=[0, 2] mult=[3, 3]
+clus+2 out    n=6 x=0.01  R=1.75205 T=1.54703 R/T=1.1325 comp=1 start=end centres=[0, 73.18, 168.3] mult=[4, 1, 1]
+AP spacing    n=6 x=0.01  R=1.54407 T=1.54703 R/T=0.9981 comp=1 start=end centres=[0, 0.5, 1, 1.5, 2, 2.5] mult=[1, 1, 1, 1, 1, 1]
+random        n=6 x=0.01  R=1.53733 T=1.54703 R/T=0.9937 comp=1 start=end centres=[0.2586, 0.6149, 1.65, 3.372, 3.4, 4.251] mult=[1, 1, 1, 1, 1, 1]
