@@ -1,0 +1,7 @@
+committed main.pdf md5 (raw): 566d5337b04a5246301d9a16e2586f61
+committed main.pdf md5 (dates and /ID masked): ('e9f4b02990b18ea6e04d4b4159287536', 544711)
+fresh build main.pdf md5 (dates and /ID masked): ('e9f4b02990b18ea6e04d4b4159287536', 544711)
+identical after masking: True
+boundary-doubling-cones/main.pdf | Title:           The boundary doubling index at conical points of Lipschitz domains | Author:          Curated by Paata Ivanisvili | Creator:          | Producer:         | Pages:           22
+build/main.pdf | Title:           The boundary doubling index at conical points of Lipschitz domains | Author:          Curated by Paata Ivanisvili | Creator:          | Producer:         | Pages:           22
+fresh log: LaTeX Warnings: 0 | Overfull: 0 | Underfull: 0 | undefined refs/cites: 0 | errors (! lines): 0

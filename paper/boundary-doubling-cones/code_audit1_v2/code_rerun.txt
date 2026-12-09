@@ -1,0 +1,12 @@
+code/ scripts and outputs (md5):
+7f9aff7989f2554a7d965c3684b2569b  code/constants_check_output.txt
+35e6280ae780de647a356df71af5eafc  code/constants_check.py
+6ecc950a8234b7c62d496f73fbb2f0b4  code/constants_check_v2_output.txt
+35b529fd5a655fafd859c8babcaa4f50  code/constants_check_v2.py
+
+fresh reruns in /tmp (md5):
+7f9aff7989f2554a7d965c3684b2569b  rerun_v1.txt
+6ecc950a8234b7c62d496f73fbb2f0b4  rerun_v2.txt
+
+constants_check: committed output vs rerun identical: yes
+constants_check_v2: committed output vs rerun identical: yes
