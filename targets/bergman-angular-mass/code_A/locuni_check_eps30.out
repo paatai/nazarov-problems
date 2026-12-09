@@ -1,0 +1,7 @@
+grid 192x1024: ratio 0.04511  tail 4.7e-51  mass fraction |z|>0.9: 0.40, |z|>0.99: 0.06
+grid 400x4096: ratio 0.04517  tail 4.7e-51  mass fraction |z|>0.9: 0.41, |z|>0.99: 0.05
+deg h = 6  sampled valence (2000 samples): 3
+  multiplicity 1: area fraction 0.274, mass fraction 0.477
+  multiplicity 2: area fraction 0.723, mass fraction 0.523
+  multiplicity 3: area fraction 0.004, mass fraction 0.001
+|b_k| = [2.284 2.598 1.063 2.112 0.718 0.866]  beta = -1.6627

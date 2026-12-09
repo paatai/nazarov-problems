@@ -1,0 +1,24 @@
+ eps(deg)   M(eps)    2c/(1+c)   1/M
+    5.0   0.63662   0.99809   1.5708
+   10.0   0.63662   0.99235   1.5708
+   20.0   0.63662   0.96891   1.5708
+   30.0   0.63662   0.92820   1.5708
+   40.0   0.63492   0.86753   1.5750
+   50.0   0.62037   0.78256   1.6119
+   60.0   0.57735   0.66667   1.7321
+   65.0   0.53847   0.59414   1.8571
+   70.0   0.47897   0.50971   2.0878
+   72.0   0.44903   0.47214   2.2270
+   75.0   0.39720   0.41121   2.5176
+   78.0   0.33673   0.34425   2.9698
+   80.0   0.29142   0.29591   3.4315
+   83.0   0.21564   0.21726   4.6373
+   84.0   0.18824   0.18927   5.3125
+   86.0   0.13010   0.13042   7.6865
+   88.0   0.06740   0.06745   14.8359
+C = 1.5708: linear method cannot go below eps_lin ~ 1.000 deg (beta=0 only: 62.164 deg)
+C = 1.7030: linear method cannot go below eps_lin ~ 58.239 deg (beta=0 only: 65.441 deg)
+C = 2.1350: linear method cannot go below eps_lin ~ 70.738 deg (beta=0 only: 72.193 deg)
+C = 2.5000: linear method cannot go below eps_lin ~ 74.863 deg (beta=0 only: 75.522 deg)
+C = 3.0000: linear method cannot go below eps_lin ~ 78.161 deg (beta=0 only: 78.463 deg)
+C = 5.0543: linear method cannot go below eps_lin ~ 83.655 deg (beta=0 only: 83.697 deg)

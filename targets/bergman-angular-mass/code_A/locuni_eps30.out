@@ -1,0 +1,6 @@
+eps=30.0 deg h =  1: ratio <= 0.12936  sampled valence 2  |b| = [3.79]
+eps=30.0 deg h =  2: ratio <= 0.08181  sampled valence 2  |b| = [1.41 2.88]
+eps=30.0 deg h =  3: ratio <= 0.06703  sampled valence 2  |b| = [2.77 2.1  2.07]
+eps=30.0 deg h =  4: ratio <= 0.04929  sampled valence 2  |b| = [2.12 2.83 1.36 1.89]
+eps=30.0 deg h =  5: ratio <= 0.04836  sampled valence 2  |b| = [2.39 2.52 1.74 1.65 1.01]
+eps=30.0 deg h =  6: ratio <= 0.04511  sampled valence 2  |b| = [2.28 2.6  1.06 2.11 0.72 0.87]

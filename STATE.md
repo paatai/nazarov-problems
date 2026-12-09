@@ -1166,6 +1166,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Theorem C4? Proposition C′ already needs only C²).
 - bergman-angular-mass (N062, Marshall–Smith angular mass without univalence): note-writer + constructor A (bc-86f8abba…): explicit range of
   openings via Huang's Ortel–Smith theorem and an explicit bound on C₀; counterexample search; special classes (real coefficients, k-valent).
+  Constructor A done (09:15 PT; unaudited): direct linear-moment bound δ(ε) ≥ (1 − (2C₀₀−1)cos ε)/(2C₀₀(1−cos ε)) (no quasiconformal input);
+  C₀₀ ≤ 5.0543 (Forelli–Rudin kernels), C₀ ≤ 5.6114 ⟹ δ(ε) > 0 explicitly for ε > 83.70° (previously derivable ~85.6°, no numbers in MS99);
+  linear-moment arguments cannot reach ε ≤ 30°; symmetric sectors (C2); bounded doubling (C3); polynomial infima positive; numerics: no
+  counterexample (δ_96(30°) ≤ 0.0343, still decreasing); missing: the half-plane lemma. Hostile A (bc-3bba6ed0…) and blind A (bc-137c2d94…) launched.
 
 ## Queue (checkpoint 08:30 PT)
 - Load average 22 on 8 cores at this checkpoint (paper audits re-running scripts at nice 0, plus niced constructor searches); new waves deferred

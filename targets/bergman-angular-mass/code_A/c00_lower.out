@@ -1,0 +1,23 @@
+explicit test functions (fine grid):
+  i z                          ratio = 1.570796
+  i(z - z^3/3)                 ratio = 1.703122
+  i log((1+z)/(1-z))           ratio = 1.449114
+  i z/(1-z^2)                  ratio = 1.281149
+  i(z - 0.05 z^3)               ratio = 1.587087
+  i(z - 0.1 z^3)               ratio = 1.604571
+  i(z - 0.2 z^3)               ratio = 1.643269
+  i(z - 0.3 z^3)               ratio = 1.687232
+polynomial search, f(0) = 0:
+  n =   1: ratio (coarse) 1.570805, (fine) 1.570796; |c| = [1.]
+  n =   2: ratio (coarse) 1.664112, (fine) 1.664113; |c| = [1.    0.771]
+  n =   3: ratio (coarse) 1.780730, (fine) 1.780730; |c| = [1.    0.05  0.765]
+  n =   4: ratio (coarse) 1.790152, (fine) 1.790154; |c| = [1.    0.004 0.657 0.003]
+  n =   6: ratio (coarse) 1.912114, (fine) 1.912113; |c| = [1.    0.001 0.934 0.003 0.468 0.001]
+  n =   8: ratio (coarse) 1.992057, (fine) 1.992060; |c| = [0.952 0.    1.    0.002 0.755 0.002]
+  n =  12: ratio (coarse) 2.089324, (fine) 2.089325; |c| = [0.882 0.    1.    0.001 0.941 0.002]
+  n =  16: ratio (coarse) 2.135357, (fine) 2.135359; |c| = [0.887 0.015 1.    0.048 1.    0.089]
+polynomial search, Im f(0) = 0 (C0):
+  n =   2: ratio (fine) 1.627502; c0/|c| = -0.187
+  n =   4: ratio (fine) 1.790193; c0/|c| = -0.001
+  n =   8: ratio (fine) 1.992061; c0/|c| = 0.001
+DONE

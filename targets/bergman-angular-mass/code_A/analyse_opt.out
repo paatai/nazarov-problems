@@ -1,0 +1,70 @@
+sector_min_eps45.json: n = 32
+  critical points in D: 16  min |crit| = 0.7611
+  zeros in D: 1
+  valence estimate (sampled): 3
+  sharp ratio (fine grid) = 0.09177
+  mass fraction in |z| > 0.5: 0.915
+  mass fraction in |z| > 0.8: 0.608
+  mass fraction in |z| > 0.9: 0.388
+  mass fraction in |z| > 0.95: 0.223
+  mass fraction in |z| > 0.99: 0.051
+  angular mass histogram (12 bins from -pi): [0.074 0.074 0.079 0.115 0.131 0.028 0.028 0.131 0.115 0.078 0.074 0.074]
+  |coeffs|: [0.497 0.413 0.755 0.558 0.919 0.634 0.997 0.679 1.    0.698 0.95  0.683
+ 0.873 0.627 0.788 0.533 0.702 0.416 0.615 0.295 0.52  0.191 0.413 0.117
+ 0.296 0.073 0.183 0.049 0.09  0.032 0.029 0.015]
+sector_min_eps30.json: n = 32
+  critical points in D: 18  min |crit| = 0.725
+  zeros in D: 1
+  valence estimate (sampled): 4
+  sharp ratio (fine grid) = 0.04234
+  mass fraction in |z| > 0.5: 0.926
+  mass fraction in |z| > 0.8: 0.641
+  mass fraction in |z| > 0.9: 0.420
+  mass fraction in |z| > 0.95: 0.247
+  mass fraction in |z| > 0.99: 0.057
+  angular mass histogram (12 bins from -pi): [0.08  0.079 0.078 0.09  0.151 0.021 0.021 0.152 0.089 0.078 0.079 0.082]
+  |coeffs|: [0.36  0.418 0.649 0.633 0.843 0.772 0.957 0.858 1.    0.896 0.984 0.888
+ 0.922 0.839 0.829 0.758 0.712 0.66  0.58  0.553 0.444 0.446 0.314 0.342
+ 0.202 0.243 0.114 0.154 0.053 0.08  0.017 0.028]
+univalent competitors f_g = 1 - ((1+z)/(1-z))^g, eps = 45.0 deg:
+  g = 0.2000: ratio = 0.21840
+  g = 0.2722: ratio = 0.21859
+  g = 0.3444: ratio = 0.21840
+  g = 0.4167: ratio = 0.21783
+  g = 0.4889: ratio = 0.21679
+  g = 0.5611: ratio = 0.21544
+  g = 0.6333: ratio = 0.21362
+  g = 0.7056: ratio = 0.21137
+  g = 0.7778: ratio = 0.20865
+  g = 0.8500: ratio = 0.20548
+  g = 0.9222: ratio = 0.20181
+  g = 0.9944: ratio = 0.19766
+  g = 1.0667: ratio = 0.19304
+  g = 1.1389: ratio = 0.18798
+  g = 1.2111: ratio = 0.18258
+  g = 1.2833: ratio = 0.17710
+  g = 1.3556: ratio = 0.17199
+  g = 1.4278: ratio = 0.16847
+  g = 1.5000: ratio = 0.17214
+  best: (np.float64(1.4277777777777778), np.float64(0.16846630411264518))
+univalent competitors f_g = 1 - ((1+z)/(1-z))^g, eps = 30.0 deg:
+  g = 0.2000: ratio = 0.13241
+  g = 0.2815: ratio = 0.13392
+  g = 0.3630: ratio = 0.13502
+  g = 0.4444: ratio = 0.13570
+  g = 0.5259: ratio = 0.13593
+  g = 0.6074: ratio = 0.13569
+  g = 0.6889: ratio = 0.13493
+  g = 0.7704: ratio = 0.13364
+  g = 0.8519: ratio = 0.13177
+  g = 0.9333: ratio = 0.12931
+  g = 1.0148: ratio = 0.12621
+  g = 1.0963: ratio = 0.12245
+  g = 1.1778: ratio = 0.11802
+  g = 1.2593: ratio = 0.11295
+  g = 1.3407: ratio = 0.10731
+  g = 1.4222: ratio = 0.10129
+  g = 1.5037: ratio = 0.09529
+  g = 1.5852: ratio = 0.09029
+  g = 1.6667: ratio = 0.09157
+  best: (np.float64(1.5851851851851853), np.float64(0.09029456834099935))

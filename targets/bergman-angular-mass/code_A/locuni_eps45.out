@@ -1,0 +1,8 @@
+eps=45.0 deg h =  1: ratio <= 0.20589  sampled valence 2  |b| = [3.72]
+eps=45.0 deg h =  2: ratio <= 0.14130  sampled valence 2  |b| = [1.01 2.99]
+eps=45.0 deg h =  3: ratio <= 0.12377  sampled valence 2  |b| = [2.4  2.37 1.97]
+eps=45.0 deg h =  4: ratio <= 0.10174  sampled valence 2  |b| = [1.6  3.01 1.39 1.69]
+eps=45.0 deg h =  5: ratio <= 0.10120  sampled valence 2  |b| = [1.7  2.97 1.46 1.37 0.7 ]
+eps=45.0 deg h =  6: ratio <= 0.09886  sampled valence 2  |b| = [1.59 3.05 1.15 1.55 0.13 0.6 ]
+eps=45.0 deg h =  7: ratio <= 0.09573  sampled valence 2  |b| = [1.76 3.01 1.44 1.49 0.78 0.63 0.97]
+# run stopped during deg h = 8 (time box; CPU contention); final JSON not written
