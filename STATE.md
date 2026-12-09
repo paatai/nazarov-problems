@@ -1072,6 +1072,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   probabilistic Harnack) launched; blind reconstruction after B, on the combined claims.
   Hostile A (05:04 PT): no fatal; items VALID / VALID WITH FIXES (12 minor); serious novelty error: the Kelvin equivalence is in FNV §3 (modifier
   G(·,y)); nothing substantive new (Prop. 4.3, Example 6.2 new but elementary). No status change; N174 stays 'no progress' unless B proves ML1.
+  Constructor B timed out (3 h, nothing saved); salvage write-up (07:53 PT): ML1 failed; auxiliary results and a reduction to a probabilistic
+  Harnack inequality for g^{−2}∇·(g²∇) (MLB), unaudited. Coordinator: target closed, N174 stays 'no progress' (AUDIT.md decision).
 - dilation-transport (N105, second pass, ranked item 27): constructor B (bc-453b3e61…): one global transference plan for the sharp
   Bobkov–Nazarov dilation inequality in n = 1 (then Knothe for n ≥ 2), or an obstruction theorem for a precise class of plans.
   Constructor B done (05:35 PT; unaudited): Theorem R — the ray information (I2) of the single monotone plan μ_C → μ gives the sharp

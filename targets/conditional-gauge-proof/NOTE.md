@@ -1,4 +1,4 @@
-STATUS (2026-12-09 05:04 PT): hostile audit A: VALID WITH FIXES, but nothing substantive new (Kelvin equivalence is in FNV §3); N174 'no progress' pending constructor B (ML1).
+STATUS (2026-12-09 07:53 PT): closed for now — constructor A (audited: valid, nothing substantive new) and constructor B (unaudited reformulations; ML1 failed). N174 'no progress'. Missing: MLB or ML1.
 # N174 / P096-Q1 — A probabilistic proof of the conditional-gauge upper bound (reverse Jensen)
 
 Author: Curated by Paata Ivanisvili. Status of this note: first pass by the note-writer (December 2026). Literature status of the

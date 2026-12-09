@@ -18,3 +18,16 @@ Khasminskii/3G range, and the Kelvin equivalence is FNV's. No status change: **N
 (which would give a probabilistic proof of (S) on ℝ^n for every θ < 1, via Proposition 4.3 with its continuity fix). The blind reconstruction is
 deferred until constructor B reports, and will cover the combined claims.
 
+## Constructor B (ML1; `constructor_B.md`, written at 07:53 PT after a timeout, by the same agent from its notes)
+ML1 not proved [failed]. Proved (unaudited): a Duhamel identity for the boundary conditional gauge; a bound for potentials vanishing near the
+exit point; summable scale masses at the exit point; a return bound P^w_z(T_r < τ) ≤ (|z−w|/r)^n; ML1 is equivalent to a density bound for the
+elliptic measure of ∇·(g²∇) (g the gauge); an admissible potential makes every scale-by-scale sphere bound infinite. Conditional: (S) on ℝ^n for
+all θ < 1 follows from MLB, a probabilistic proof of Harnack's inequality for the diffusion with generator g^{−2}∇·(g²∇) (only Moser's analytic
+proof is known).
+
+## Coordinator's decision (07:53 PT)
+Neither pass produced a substantive new result (constructor A: valid but not new in substance, per hostile audit A; constructor B: reformulations
+and an obstruction, unaudited). No further audit is commissioned for this target in the time remaining. **N174 stays 'no progress';** the target
+files are kept as a record of the attempt (all of constructor B is unaudited). Smallest missing lemma: MLB (a probabilistic Harnack inequality for
+g^{−2}∇·(g²∇)) or ML1.
+
