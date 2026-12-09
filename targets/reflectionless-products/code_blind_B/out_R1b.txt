@@ -1,0 +1,9 @@
+=== (b) direct pairing ell_nu(g), g(0)=1, int g dnu = 0 ===
+beta=0.5 gamma=beta/2     : ell = 6.35274710441e-22   (mean of g: 8.47e-22)
+beta=0.5 gamma=beta/2-1   : ell = 16.4748734997   Theta = 16.4748734997
+beta=0.5 gamma=beta/2+0.1 : ell = -0.181527136068   (should be nonzero)
+beta=0.8 gamma=beta/2     : ell = 5.08219768353e-21   (mean of g: 8.47e-22)
+beta=0.8 gamma=beta/2-1   : ell = 6.98008051784   Theta = 6.98008051784
+beta=0.8 gamma=beta/2+0.1 : ell = -0.0884467768316   (should be nonzero)
+0.5 predicted ell = -0.181527136068
+0.8 predicted ell = -0.0884467768316
