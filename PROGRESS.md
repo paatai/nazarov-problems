@@ -774,3 +774,4 @@
 - 2026-12-08 23:07 PT — bounded-onb-exponentials (N187): both confirmations of version 2, revision 1 PASS → paper version 2 FINAL (18 pp.; one point plus a cluster).
 - 2026-12-08 23:15 PT — reflectionless-products (N060): second pass VERIFIED (hostile + blind) — half-spaces with power density and atomic accumulating hyperplanes are reflectionless; rigidity results; N060 stays partial (stronger).
 - 2026-12-08 23:17 PT — turan-small-sets (N234): constructor B proves Problem Q for progressions of clusters with s = o(n), including the paper's open configuration (unaudited); hostile audit and blind reconstruction launched.
+- 2026-12-08 23:31 PT — checkpoint; second passes launched on N161 (density-zero spectrum, Problem dioph) and N178 (chemotaxis, γ-uniform kernel bound).
