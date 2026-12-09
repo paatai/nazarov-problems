@@ -1364,6 +1364,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Blind A done (13:21 PT, bc-7d4e0c52…; level 1): R1–R7 reconstructed, none false, no extra hypothesis (R2 needs |∂{Mf>t}| = 0, true for all but
   countably many t; limit argument for the rest; FPL_{1,1} holds). FPL_{2,1} plausible: 846 voxel sets in ℝ² (and 8 in ℝ³) split exactly into boundary-
   touching squares/cubes (evidence). Minor: in R7 the term (n/2)λ^(n−2) is redundant; R5(b)'s constant weak but correct. Awaiting hostile A.
+  Hostile A done (13:50 PT, bc-23652438…): no [proved] claim false; S1 (serious, novelty): the partition lemma is the Bennett–Sharpley tiling problem —
+  exact tilings fail (Trotter 1985: square with two tiny holes; polycube balls n ≥ 3), the fractional FPL survives 134 adversarial sets; m1–m10 minor.
+  **VERIFIED → N029 PARTIAL (modest)** (13:52 PT; AUDIT.md created; problems.yaml, sheet, NOTE, README updated). Paper v1 writer launched.
 - cantor-sums-measure (N190 = P058-Q3, Leb(C_a + C_b) > 0 in the mysterious region; Pisot λ): note-writer + constructor A (bc-5528a556…): exact
   literature map of interval results beyond thickness, computer-assisted interval certification (recurrent-compact-set criterion) for explicit
   pairs/boxes such as (1/4, 1/3), numerics for (b).

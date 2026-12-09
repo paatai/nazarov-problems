@@ -627,8 +627,21 @@ problems:
   year: 2016
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): for cubes the best constant cannot grow with the dimension: ε*(n,p,1) ≤ (p/(p−1))^(1/p) − 1 in every dimension and is non-increasing in n; if every union of lattice cubes admits a fractional cover by cubes that meet its complement with total volume at most its own (a fractional form of the Bennett–Sharpley tiling problem, whose exact form fails by Trotter 1985), then ε*(n,p,1) = (p/(p−1))^(1/p) − 1 exactly for cubes in every dimension; K-radial non-increasing functions satisfy the bound p/(p−1) for every body K; for balls every tested family grows with the dimension (radial functions at least 2^(n/2−p), slabs at least of order √n), suggesting that ε* tends to infinity for balls; and for balls with n ≥ 3, p > n/(n−2), ε*(n,p,λ) ≤ (n−2)λ + O(n²λ²) as λ → 0 (new as far as we can tell except where noted)'
   openness_file: catalog/openness/A2_weights.md
+  target: uncentered-maximal-dimension
+  progress: partial
+  result: partial
+  short_title: Lower bounds for uncentered maximal functions - no growth for cubes, a fractional tiling criterion, growth for balls
+  keywords:
+  - uncentered maximal function
+  - lower bounds
+  - dimension dependence
+  - rising sun lemma
+  - tilings by cubes
+  - Bennett-Sharpley problem
+  recorded: 2026-12-09 13:51 PT
+  recorded_commit: eab4d9c
 - id: N030
   slug: the-matrix-a-2-conjecture-linear-bound-for-czos
   title: the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\))

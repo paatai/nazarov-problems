@@ -1,3 +1,5 @@
+STATUS (2026-12-09 13:51 PT): VERIFIED (hostile + blind) → N029 PARTIAL (modest): cubes — ε* ≤ (p/(p−1))^(1/p) − 1 in every dimension and non-increasing in n; sharp value in every dimension conditional on the fractional partition lemma (exact tilings fail: Trotter 1985 / Bennett–Sharpley problem); K-radial classes; balls — radial and slab families grow with n; small-λ bound (n−2)λ + O(n²λ²). See AUDIT.md.
+
 # Target uncentered-maximal-dimension — dimension dependence of Lerner's lower bound for uncentered maximal operators over cubes and balls (N029 = P107-Q1)
 
 Status (catalogue): STILL OPEN (`catalog/openness/A2_weights.md`, block P107-Q1; openness check 2026-12-06). Attack launched

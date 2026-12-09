@@ -1,0 +1,14 @@
+{"vol": 1023, "n_cubes": 1980, "excess": -9.992007221626409e-16, "partition": true, "name": "2d_sq32_hole_(15, 15)", "sec": 3.8}
+{"vol": 1023, "n_cubes": 1980, "excess": 4.884981308350689e-15, "partition": true, "name": "2d_sq32_hole_(10, 17)", "sec": 5.2}
+{"vol": 1599, "n_cubes": 3116, "excess": -2.531308496145357e-14, "partition": true, "name": "2d_sq40_hole_(19, 19)", "sec": 11.8}
+{"vol": 1599, "n_cubes": 3116, "excess": 7.661205003728355e-12, "partition": true, "name": "2d_sq40_hole_(13, 22)", "sec": 29.6}
+{"vol": 1292, "n_cubes": 2501, "excess": 1.7763568394002505e-15, "partition": true, "name": "2d_sq36_4holes", "sec": 39.7}
+{"vol": 1330, "n_cubes": 2322, "excess": -9.992007221626409e-16, "partition": true, "name": "3d_cube11_hole_center", "sec": 14.2}
+{"vol": 1330, "n_cubes": 2322, "excess": -3.3306690738754696e-16, "partition": true, "name": "3d_cube11_hole_offcenter", "sec": 5.9}
+{"vol": 2196, "n_cubes": 3916, "excess": -6.661338147750939e-16, "partition": null, "name": "3d_cube13_hole_center", "sec": 126.8}
+{"vol": 2196, "n_cubes": 3916, "excess": -9.992007221626409e-16, "partition": true, "name": "3d_cube13_hole_offcenter", "sec": 108.7}
+{"vol": 1725, "n_cubes": 3032, "excess": 0.0, "partition": true, "name": "3d_cube12_3holes", "sec": 7.0}
+{"vol": 2400, "n_cubes": 3680, "excess": -5.551115123125783e-16, "partition": true, "name": "4d_cube7_hole_center", "sec": 5.1}
+{"vol": 4095, "n_cubes": 6480, "excess": 2.220446049250313e-15, "partition": true, "name": "4d_cube8_hole_center", "sec": 21.9}
+{"vol": 2399, "n_cubes": 3663, "excess": -9.992007221626409e-16, "partition": true, "name": "4d_cube7_2holes", "sec": 7.0}
+DONE

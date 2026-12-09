@@ -1,0 +1,14 @@
+{
+ "0.8": {
+  "local_ratio_lb": 1.014,
+  "global_ratio_lb": 1.4187
+ },
+ "0.875": {
+  "local_ratio_lb": 1.0259,
+  "global_ratio_lb": 1.2871
+ },
+ "0.95": {
+  "local_ratio_lb": 1.0222,
+  "global_ratio_lb": 1.1
+ }
+}

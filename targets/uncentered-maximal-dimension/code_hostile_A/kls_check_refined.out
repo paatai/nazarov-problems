@@ -1,0 +1,2 @@
+{'t': 0.8, 'h': 0.015625, 'n_sides': 60, 'n_pos': 21, 'local_ratio_lb': np.float64(1.0255)}
+{'t': 0.8, 'h': 0.0078125, 'n_sides': 100, 'n_pos': 33, 'local_ratio_lb': np.float64(1.027)}
