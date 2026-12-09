@@ -5,7 +5,7 @@
 **Problem.** N231 = catalogue W001-Q3: F. Nazarov, "Unsolved problems", problem 3 ("Almost periodic sequence of
 analytic functions": almost periodicity of (f_k(0)) from almost periodicity of (f_k(z)) at every z on the circle).
 
-**Status.** **Revision 1 — awaiting confirmation by both paper auditors.**
+**Status.** **FINAL** (2026-12-08 16:28 PT; passed two independent paper audits: both PASS WITH FIXES on revision 0, and both confirmed revision 1 with PASS — `AUDIT_paper_1.md` and `AUDIT_paper_2.md`, sections "Confirmation round (revision 1)"; revision 1: `main.tex` md5 12a446493582d2457513a7a0253985e3, `main.pdf` md5 7a1818b8d10be502af444d99ed64ae73, 16 pp., commit 374e65bd). (History) Revision 1 was awaiting confirmation by both paper auditors.
 - Both independent paper audits passed revision 0 with fixes: `AUDIT_paper_1.md` (PASS WITH FIXES, required fix R1)
   and `AUDIT_paper_2.md` (PASS WITH FIXES, required fix F1).
 - Revision 1 applies both required fixes with the auditors' exact texts, together with the cheap optional corrections

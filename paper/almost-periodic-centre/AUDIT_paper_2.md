@@ -328,3 +328,102 @@ and is escaped only because of the table syntax. Then rerun the script with the 
 **PASS WITH FIXES.** There is **1 required fix** (F1: stale theorem numbers in `code/checks.py` and its output; it does not change `main.tex`
 or `main.pdf`) and 8 optional suggestions. All main results are true as stated and completely proved; both proofs of Theorem R are valid.
 The quotation, credits, bibliography (all DOIs) and build are in order.
+
+## Confirmation round (revision 1)
+
+- **Revision checked:** commit 374e65bd, 16 pp.
+- **md5 checked:** all four match `REVISIONS.md` and the md5 table in `STATUS.md`.
+  - `main.tex` 12a446493582d2457513a7a0253985e3
+  - `main.pdf` 7a1818b8d10be502af444d99ed64ae73
+  - `code/checks.py` 95031fb3903df9d9b9a7c96789b0f49b
+  - `code/checks_out.txt` c478c279d1d00b5604668179c4ee9c00
+- **Read:** `REVISIONS.md`, and `git diff 62ed83a7 374e65bd` for `main.tex` and `code/` (text files only).
+  I did not read the other audit beyond what `REVISIONS.md` quotes.
+- **Scope of the diff:** exactly the lines listed in `REVISIONS.md` changed, and nothing else; the line counts are unchanged (632, 253, 112).
+  - `main.tex`: lines 128, 148, 227, 276, 318, 410, 438, 550, 572.
+  - `code/checks.py`: lines 9, 10, 13, 81, 117, 142, 181, 183, 184, 195, 224.
+  - `code/checks_out.txt`: lines 28, 39, 60–62, 66–68, 81.
+- **Verdict: PASS.** No problem remains.
+
+### 1. My required fix and the adopted suggestions
+
+- **F1 (required): applied exactly.**
+  - All seven lines of `code/checks.py` read as in my table; only the references changed.
+  - Output lines 28, 39 and 81 were updated accordingly.
+  - `STATUS.md` lists the new md5s (with the old ones beside them).
+  - My rerun is byte-identical to the shipped output (§3).
+- **S3, the rename of the bump functions: correct and complete.**
+  - In `main.tex`, χ now appears only on line 438, covering all seven former ψ_l of the bump function. ψ_l now denotes only the functions
+    of Remark 5.1. The symbol ψ in the remark after Lemma 3.2 (the homomorphism) and ψ_j in Remark 8.1 are different symbols, so no clash remains.
+  - In the script, `psi` became `chi` in section 4b (lines 181, 183, 184, 195), and the printed label became "int chi_l dm / mu_l" on six
+    output lines, with all numbers unchanged. The remaining `psi` in the script belong to section 7 (Remark 5.1), as they should.
+- **S1, merged with the other audit's O2: correct.** My clause is used verbatim. It now stands before the definition of N⁺, which uses
+  f*, with [Dur, Chapter 2] for the radial limits.
+  - The added citations are right: two independent papers cite [Dur, Section 2.5] for N⁺ and [Dur, Theorem 2.11] for Smirnov's theorem.
+  - The paper needs the case f* ∈ L^∞, which follows from the case p = 1, as `REVISIONS.md` notes.
+- **S2: correct.** The words are exactly mine, and the cell is split over two lines with a nested tabular. The log has no overfull box,
+  and page 3 of my build shows the table inside the margins.
+- **S4, in the reviser's wording: accurate.** "Proposition 3.3 is a short consequence of Lemma 3.2, that is, of [dLG, Theorem 3.1]" is
+  accurate, since Lemma 3.2 is a special case of that theorem. It is compatible with the hedged "new as far as we can tell".
+- **S6, in the reviser's wording: accurate.**
+  - [Kat, Section VII.5]: the publisher's table of contents for the third edition lists VII.5 "Almost-periodic functions and the Bohr
+    compactification" (p. 229). Its text defines AP(G) on locally compact abelian groups and identifies it with the restrictions of
+    continuous functions on the Bohr compactification.
+  - [Rud62, Section 1.8]: Rudin's contents list 1.8 "The Bohr Compactification".
+  - "Discussed" is an accurate verb for both.
+- **S8: applied exactly.** The identification is right: for θ = z^N the Clark measure at α is N^{−1}Σ_{ξ^N=α}δ_ξ, whose coefficients
+  \bar α^{n/N}·1[N | n] are the ones stated in the remark.
+- **Not adopted, and acceptable:**
+  - the second half of S3 (I proposed no change);
+  - S5 (the same sentence was rewritten with the other audit's text; checked below);
+  - S7 (outside the paper's files).
+
+### 2. Other changes
+
+- **New sentence after Question 3** (the other audit's required fix). **Correct, with no overclaim.** I checked it against the proof of
+  Theorem A(a) (line 388 onward) and my re-derivation (§C1, item 4).
+  - Setup: after normalisation, ã^ζ ∈ C(X_Γ) with |ã^ζ| ≤ 1 for ζ in the Borel set E′ of full measure, and ã^ζ = 0 off E′. For each x,
+    ζ ↦ ã^ζ(x) is Borel.
+  - Continuity: for any complex Borel measure μ, x ↦ ∫ã^ζ(x) dμ(ζ) is well defined and continuous on the metrizable group X_Γ, by
+    dominated convergence with respect to |μ|.
+  - Value at ι(k): ∫ã^ζ(ι(k)) dμ = ∫_{E′} f_k* dμ = ∫_𝕋 f_k dμ. This holds because μ ≪ m gives |μ|(𝕋∖E′) = 0, and f_k* = f_k|_𝕋 for
+    f_k ∈ A(𝔻). This is exactly where μ ≪ m is used.
+  - Lemma 2.5(ii) then gives Bohr almost periodicity.
+  - The old sentence went through Theorem A(b), which needs the scalar converse of Bochner's criterion; the new one does not.
+  - The unchanged next sentence ("If k ↦ f_k were almost periodic in the norm of A(𝔻), the answer would be positive for every μ") is still
+    true and also needs no converse. Suppose ι(n_j) → 0. The proof of Theorem A(b) gives translates converging to (f_k*) in ℓ^∞(ℤ; L¹).
+    Relative compactness in ℓ^∞(ℤ; A(𝔻)) then forces convergence to (f_k) in that space. So k ↦ f_k extends continuously to
+    X_Γ → A(𝔻), and Lemma 2.5(ii) applies to its composition with integration against μ. Hence the remark after Definition 2.6
+    ("we do not need the converse") is consistent with the revised paper.
+- **First sentence of §8** (the other audit's O1 text, in place of my S5): **correct.** The open case it describes is exactly Question 1,
+  because none of the three results covers it:
+  - Theorem A′ needs log⁺sup_k|f_k*| integrable.
+  - In the examples of Theorem B, ∫log⁺|f_k*| dm is unbounded: ∫_{J_l}h_l = ls + l(1 − μ_l) → ∞ (Remark 6.3).
+  - Proposition 6.1 lives in N∖N⁺.
+- **Line 227, [Rud62, Theorems 1.7.2 and 2.1.2]: confirmed.** Theorem 1.7.2 (p. 28) is the Pontryagin duality theorem. Theorem 2.1.2
+  (p. 35) says that the annihilator of H is the dual of G/H, which is what Lemma 2.5(i) uses for the nontrivial character of X_Γ/H.
+- **Line 276, [Kat, Section I.7]: confirmed.** In the third edition's table of contents, I.7 is "Fourier coefficients of linear
+  functionals" (p. 37), the section that contains the uniqueness theorem for measures.
+- **Statements and numbering:** no statement of a theorem, lemma, proposition, corollary, definition or question changed. All 46 label
+  numbers in my new `main.aux` equal those of my revision-0 build.
+
+### 3. Build, metadata and checks
+
+- **Build:** a fresh copy in `/tmp/apc_audit2_r1/`, four passes of `timeout 600 nice -n 10 pdflatex -interaction=nonstopmode
+  -halt-on-error main.tex`, all exiting 0. The final log matches only the same six package-information lines as before (`infwarerr`,
+  `rerunfilecheck`, `uniquecounter`, and "File `main.out' has not changed"). There are no warnings, no overfull or underfull boxes, and
+  no undefined or multiply defined references.
+- **PDF:** 16 pages, 512387 bytes, byte-identical to the shipped `main.pdf` after normalising `/CreationDate`, `/ModDate` and `/ID`.
+  The last four bibliography entries moved to page 16, as `REVISIONS.md` says.
+- **Metadata:** Title = paper title; Author = "Curated by Paata Ivanisvili"; Creator and Producer empty; no banner string in the file.
+- **Author line:** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` is unchanged.
+- **Acknowledgment:** the prescribed line is unchanged and is still the only mention of software tools in `main.tex` and the PDF text.
+- **E-mail addresses:** none. The only "@" in `main.tex` is the column specifier `@{}l@{}` of the new nested tabular.
+- **`code/checks.py` rerun** (`OMP_NUM_THREADS=1 nice -n 10 timeout 600`): exit 0, and the output is byte-identical to
+  `code/checks_out.txt` (md5 c478c279d1d00b5604668179c4ee9c00).
+- **Rendered pages:** page 3 (the table) and page 15 (Question 3 and the new sentence) are both fine.
+
+Non-blocking note for the coordinator: `REVISIONS.md` §C names a publisher when it describes the cited edition of [Rud62]. This is
+bibliographic context, like the bibliography itself, and it does not affect the paper.
+
+**Confirmation verdict: PASS.**

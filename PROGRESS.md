@@ -740,3 +740,4 @@
 - 2026-12-08 16:06 PT — skeleton-topology (N068): paper version 2 (33 pp.; configuration Θ certified); two independent paper audits launched.
 - 2026-12-08 16:17 PT — flotation-homothety (N123): both confirmations of version 2, revision 1 PASS → paper version 2 FINAL (22 pp.; local rigidity, C⁸).
 - 2026-12-08 16:20 PT — **spherical-harmonic-components (N089): paper FINAL** (22 pp., "Spherical harmonics with more than n²/4 nodal components, and a conjecture of Leydold"; both confirmations of revision 2 PASS; interval-certified constants). 82 final papers.
+- 2026-12-08 16:28 PT — almost-periodic-centre (N231): both confirmations of revision 1 PASS → paper FINAL (16 pp.). 83 final papers.
