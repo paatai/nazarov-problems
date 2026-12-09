@@ -371,3 +371,78 @@ while Trotter's planar counterexample has about $1.6\cdot10^9$ voxels
 - `recount_stored_audit2.py` and `.txt`: counts of the stored LP and integer-program outputs against Table 1.
 - `rerun/`: byte-identical copies of `verify_partitions.py`, `fpl_lp_nd.py` and `fpl_lp_2d.py`, the exact-verification rerun (`verify_partitions_rerun.txt`), and `lp_spotcheck.py` and `.txt`.
 - `check_fixes_audit2.py` and `.txt`, plus `fixes_audit2.txt`: uniqueness check of the 18 old strings, application to a scratch copy, a clean build, and the fix list in markdown.
+
+## Confirmation round (revision 1)
+
+Checked files: `main.tex` md5 `37e0613f4a3393bed4ad152c3c01a2e1` and `main.pdf` md5 `023a17b6922abe35f8f6ea74c6e34775` (commit 2e58be25; `main.tex` is identical to the working tree, `main.pdf` is the working-tree file), 12 pages. Both checksums were verified at the start and again at the end. `main.tex` was not edited, and nothing was written to git. New scratch work: `code_audit2/confirm_r1_audit2.py` and `.txt`, and `code_audit2/rerun_r1/` (byte-identical copies of the new scripts and their imports, the reruns with their logs, and the stored outputs as `stored_*.txt`).
+
+### Verdict: PASS
+
+Every required fix R1–R14 is applied. The two deviations (R13, R14) are accurate, and the R14 deviation corrects an error in my report. Audit 1's fixes introduce no error: every changed or added number, and every new statement about Trotter, agrees with the scanned article, the stored files, the reruns and my own code. The three new scripts reproduce their stored outputs byte for byte. The scratch build is clean, and the formalities hold. No fix remains.
+
+### My required fixes
+
+| Fix | Status in revision 1 |
+|---|---|
+| R1 (§5.1, Trotter quotation) | Applied, merged with audit 1's F2. The quotation now matches Trotter §4 (p. 321) word for word, and the one-dimensional result is tied to the rising sun proof and \((\FPL_{1,1})\), not to the level-set lemma. |
+| R2a (§1.3) | Applied, merged with F1. Trotter records that the problems were proposed by Bennett and Sharpley, who tried to extend the one-dimensional tiling result (p. 321). "He states no maximal inequality" holds for the whole article: pp. 304–322 are about tilings only. |
+| R2b, R3, R6, R8, R11, R12 | Applied verbatim. |
+| R4 (Remark 8.1) | Applied, with credit to [IZ, §1], see also [Zb]. I rederived both thresholds: \(\lambda>1-\frac{2+o(1)}{np(p-1)B(n)}\), and \(2(1-\frac1p)^{1/(np)}-1=1-\frac2{np}\log\frac p{p-1}+O(n^{-2})\). |
+| R5 (§8) | Applied, with O5. Since \(M_\lambda\ge M_0\) pointwise, the centered inequality does give a lower bound uniform in \(\lambda\). |
+| R7a–R7d | Applied; the locator "§4" of [Le10] is gone in all four places. |
+| R9 (§5.2) | Applied, merged with F5. The ratios \(0.01:1:200=1:100:20000\) (hole, gap, outer side) are right. |
+| R10 (§6) | Applied, together with audit 1's "a typical point". |
+| R13 (§5.3) | Applied with "recomputed \(7\) partitions with its own code, which it checked in exact arithmetic". This is accurate. `verify_partitions.py` has its own cube enumeration (`my_cubes`), its own integer program (`partition`) and an exact integer check (`verify`). It imports `fpl_lp_nd.py` only for `ball` (two of its sets) and for `blob` and `cubes` (its comparison of cube lists), as §10 now says. |
+| R14 (Table 1, hostile row) | Applied as "\(2\) original, \(4\) hostile, one further square with two holes". The writer is right, and my "5 hostile" was wrong. `disc_R23.4_N48` and `3d_ball_R4.6` are the original runs `2d_large:disc_R23` (\(\lvert V\rvert=1708\)) and `3d:ball_R4.6` of `fpl_lp_nd_stdout.txt`. `sq20_hole_9_9`, `sq20_hole_5_9`, `3d_cube8_hole` (hole at \((3,4,4)\)) and `4d_cube6_hole` (hole at \((2,2,2,2)\)) are the same sets as `2d_sq20_hole_9_9`, `2d_sq20_hole_5_9`, `3d_cube8_hole_(3, 4, 4)` and `4d_cube6_hole_center` of `fpl_adversarial` (the hole positions agree in both scripts). `sq16_two_holes` is in no LP run. |
+| O1–O8 | All applied. O1 uses the writer's Gauss–Legendre values, which agree with mine. |
+
+### Audit 1's fixes
+
+- **Trotter (F1–F6)**, checked page by page on the scanned article:
+  - the quotation from §4 (p. 321) is verbatim;
+  - the credit is right: "Bernhard Ganter and Bill Sands … produced an example with two holes; the proof given here for Theorem 3 is a simplification of their argument" (p. 321);
+  - Theorem 4 is the planar statement for rectangles, and Theorem 5 is the statement for \(n\)-boxes, \(n\ge2\) (p. 306). Trotter does "not include the details of the proof of Theorem 5 since it is a straightforward extension of the previous result" (p. 321);
+  - the Theorem 3 set is the set of the proof on p. 315 (\(M=100\), \(\eps=0.01\)). Its coordinates are multiples of \(0.005\), so the scaling by \(200\) is right: \(40000^2\) voxels, with \(2\times2\) holes \(200\) voxels apart;
+  - [BS79] now matches Trotter's reference 1 (p. 322).
+- **Growth of \(R_p(\one_B)\)** (§7.1):
+  - The Table 2 entries at \(n=320\) give \(R_p(\one_B)^{1/n}=1.6108\), \(1.5324\), \(1.4469\).
+  - I derived the heuristic independently. Under the largest-slice condition (\(\lvert s\rvert\le\sqrt{1-qr^2}\) and \(\lvert s-a\rvert\le r\sqrt{1-q}\)), the largest \(a+r\) is \(\max_r[\sqrt{1-qr^2}+r(1+\sqrt{1-q})]=\sqrt{1+(1+\sqrt{1-q})^2/q}\). A brute-force maximum over \(r\) agrees with this closed form to \(1.5\cdot10^{-7}\).
+  - \(\sup_\alpha e^{-p\alpha}R(\alpha)=1.61185\), \(1.53960\), \(1.46581\), attained at \(q^*=1-1/(2p-1)^2\), as the paper states.
+  - The exact radii (lens volumes) at \(t=e^{-\alpha^*n}\) approach \(R(\alpha^*)\) from below. For \(p=2\), where \(R(\alpha^*)=\sqrt3\), they are \(1.6581\), \(1.7063\), \(1.7173\) at \(n=80\), \(320\), \(640\); for \(p=1.5\), where \(R(\alpha^*)=2\), they are \(1.9292\), \(1.9759\), \(1.9864\).
+  - No statement left in the paper gives the rate as \(\sqrt2\) or \(2^{n/2}\). The abstract and §1.3 claim only exponential growth and the lower bound \(2^{n/2-p}\).
+- **Slab values** (§7.1, §10):
+  - The new values are the Gauss–Legendre values of `ball_slab_gl.txt`, correctly rounded. My own code (trapezoid rule on a finer grid) agrees with them to \(0.07\%\).
+  - At \(n=2\) my code gives \(4.6781\), \(2.9832\), \(1.7983\) (Gauss–Legendre: \(4.6747\), \(2.9835\), \(1.7977\)), so the ratio decreases from \(n=1\) only at \(p=1.5\) and \(p=2\).
+  - For \(n=2,\dots,6\) the ratios increase at all three \(p\). The sentence "Apart from this step … no tested ball family has ratio decreasing in \(n\)" is therefore right.
+  - The version 1 trapezoid values at \(p=4\) were \(0.32\%\), \(0.29\%\) and \(0.28\%\) high (\(n=10\), \(100\), \(800\)), which matches §10's "about \(0.3\%\)".
+- **Table 2 caption.**
+  - My refined values are \(24.577\), \(10.989\), \(4.2924\) at \(n=5\) and \(22867\), \(4472.7\), \(557.6\) at \(n=20\). They agree with the Gauss–Legendre values to \(0.12\%\).
+  - The largest error of an entry is \(1.46\%\) (\(4.23\) against \(4.293\)), so "about \(1.5\%\)" is right.
+  - At \(n=1\) the stored values are within \(0.23\%\) of \(\frac{p+1}{p-1}\), consistent with the caption's "to \(0.25\%\)".
+- **Remark after Theorem E(b).** My \(\kappa_3(\lambda)\) minus the stored grid suprema of `code/lambda_newton.json` is \(3.32\cdot10^{-6}\), \(3.80\cdot10^{-6}\) and \(5.47\cdot10^{-6}\) at \(\lambda=0.03\), \(0.1\), \(0.3\), so "to \(6\cdot10^{-6}\)" is right.
+- **Other changes:**
+  - The attribution of \((1+\lambda)^n-1\) to the openness check matches `problems/N029-…/problem.tex`, which has "Elementary observation recorded in the openness check (not from a paper)".
+  - Remark 4.1 is right: \(\frac p{(p-1)B}>1\) if and only if \(p<\frac B{B-1}\), and \(\frac p{(p-1)B}\le1+\frac1{(p-1)B}\) because \(B\ge1\).
+  - "Explicit positive lower bounds only for \(\lambda\) close to \(1\) when \(n\) is large" is right.
+  - The Theorem 6 bullet, the \(\sqrt{2/3}\approx0.8165\) remark, the octahedron in Problem 9.1, and the verification paragraph of §1.4 are correct.
+  - §10 correctly lists the four scripts run for this paper.
+
+### Reruns of the new scripts
+
+Copies of `ball_rates.py`, `ball_indicator_gl.py` and `ball_slab_gl.py`, with their imports (`ball_common.py`, `ball_indicator.py`, `ball_slab.py`) and the stored `ball_indicator_stdout.txt`, were run in `code_audit2/rerun_r1/`. Every run was single-threaded at `nice -n 10`.
+
+| Script | Time | Result |
+|---|---|---|
+| `ball_rates.py` | 0.3 s | identical to `code/ball_rates.txt` |
+| `ball_indicator_gl.py` | 3 min 23 s | identical to `code/ball_indicator_gl.txt` |
+| `ball_slab_gl.py` | 4 min 33 s | identical to `code/ball_slab_gl.txt` |
+
+### Build and formalities
+
+- **Build.** I copied `main.tex` alone into the fresh directory `/tmp/audit2_r1_build` and ran three `pdflatex` passes. All three exit with status 0. The log has no warnings, no undefined references and no overfull or underfull boxes. The PDF has 12 pages.
+- **Text.** The `pdftotext` output of the rebuilt PDF is identical to that of the stored `main.pdf`.
+- **Formalities.** The author line and the PDF author are "Curated by Paata Ivanisvili". The acknowledgment reads "This work was done with Grok Bot and Cursor agents." "Grok" and "Cursor" occur only in that sentence, and no other company name occurs.
+
+### Non-blocking remark
+
+"The openness check of this project" (§1.3) is the only occurrence of that term in the paper, so a reader cannot tell what it refers to. The wording was asked for in the revision request and is factual, so I do not require a change. A possible gloss is "the check of the literature made when the problem was posed".

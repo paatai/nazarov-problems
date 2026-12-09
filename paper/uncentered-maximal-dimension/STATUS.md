@@ -1,5 +1,7 @@
 # STATUS — paper/uncentered-maximal-dimension
 
+Status: **FINAL (version 1, revision 1; 2026-12-09 15:49 PT). Passed both paper audits: audit 1 (`AUDIT_paper_1.md`) PASS WITH FIXES → confirmation PASS; audit 2 (`AUDIT_paper_2.md`) PASS WITH FIXES → confirmation PASS (sections "Confirmation round (revision 1)"); `main.tex` md5 `37e0613f4a3393bed4ad152c3c01a2e1`, `main.pdf` md5 `023a17b6922abe35f8f6ea74c6e34775`, 12 pp.** Paper 93.
+
 **Version 2 (Revision 1), 2026-12-09.** All required fixes of the two paper audits (`AUDIT_paper_1.md` F1–F11,
 `AUDIT_paper_2.md` R1–R14, both PASS WITH FIXES, committed in 7eeef164) are applied; see "Revision 1" below. Version 1 was
 written earlier the same day. No git writes were made; the audit files were not touched.

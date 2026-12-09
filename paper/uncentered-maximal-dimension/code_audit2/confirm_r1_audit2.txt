@@ -1,0 +1,24 @@
+1. slab ratio R_p in the ball basis (trapezoid in t on tgrid(1e-8), as in constants_audit2.py)
+   n=1 exact: 5, 3, 1.6667
+   n=2: R_p at p=1.5,2,4 = 4.6781, 2.9832, 1.7983
+   n=3: R_p at p=1.5,2,4 = 5.0498, 3.2286, 1.9529
+   n=4: R_p at p=1.5,2,4 = 5.4674, 3.4928, 2.1064
+   n=5: R_p at p=1.5,2,4 = 5.8771, 3.7500, 2.2536
+   n=6: R_p at p=1.5,2,4 = 6.2694, 3.9958, 2.3937
+2. heuristic rate sup_alpha e^{-p alpha} R(alpha)
+   max |R_brute - R_closed| over alpha in [0.001, 3]: 1.5e-07
+   p=1.5: sup = 1.61185 at alpha = 0.14386 (brute force in r there: 1.61185); q* = 0.74997, 1 - 1/(2p-1)^2 = 0.75000
+   p=2.0: sup = 1.53960 at alpha = 0.05891 (brute force in r there: 1.53960); q* = 0.88886, 1 - 1/(2p-1)^2 = 0.88889
+   p=4.0: sup = 1.46581 at alpha = 0.01031 (brute force in r there: 1.46581); q* = 0.97959, 1 - 1/(2p-1)^2 = 0.97959
+   alpha=0.01031: heuristic R(alpha) = 1.5275; exact R_t at t=e^(-alpha n): n=80: 1.4358, n=320: 1.4931, n=640: 1.5073
+   alpha=0.05889: heuristic R(alpha) = 1.7320; exact R_t at t=e^(-alpha n): n=80: 1.6581, n=320: 1.7063, n=640: 1.7173
+   alpha=0.14384: heuristic R(alpha) = 2.0000; exact R_t at t=e^(-alpha n): n=80: 1.9292, n=320: 1.9759, n=640: 1.9864
+3. R_p(1_B)^(1/n) at n=320 from Table 2 (1.8e66, 2.1e59, 2.2e51)
+   1.6108, 1.5324, 1.4469
+4. kappa_3(lambda) vs stored grid suprema of M_lambda f / f (code/lambda_newton.json)
+   lambda=0.03: kappa_3 = 1.030149004, grid sup = 1.030145687, kappa_3 - grid = 3.32e-06
+   lambda=0.1: kappa_3 = 1.101630093, grid sup = 1.101626294, kappa_3 - grid = 3.80e-06
+   lambda=0.3: kappa_3 = 1.314037438, grid sup = 1.314031970, kappa_3 - grid = 5.47e-06
+5. R_p(1_B) at n=20 (trapezoid in t), coarse and fine grids; Gauss-Legendre values in the caption: 2.284e4, 4469, 557.9
+   grid(m1=150,m2=220,nr=200): 22953, 4483.7, 556.52
+   grid(m1=300,m2=600,nr=400): 22867, 4472.7, 557.6
