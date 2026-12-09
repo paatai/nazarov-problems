@@ -1,0 +1,11 @@
+e=2: log ratio 3.69 (code_D value for comparison), winning start prod s=2, Kth=3, Kom=2
+e=3: log ratio 7.21 (code_D value for comparison), winning start prod s=3, Kth=3, Kom=3
+e=4: log ratio 11.10 (code_D value for comparison), winning start basin hop, Kth=5, Kom=5
+e=5: log ratio 15.85 (code_D value for comparison), winning start basin hop, Kth=5, Kom=5
+e=6: log ratio 21.01 (code_D value for comparison), winning start basin hop, Kth=3, Kom=3
+e=7: log ratio 27.27 (code_D value for comparison), winning start 4-fold zero, Kth=3, Kom=3
+e=8: log ratio 33.87 (code_D value for comparison), winning start basin hop, Kth=3, Kom=3
+e=9: log ratio 40.89 (code_D value for comparison), winning start 5-fold zero, Kth=3, Kom=3
+e=9: selecting f: max |a_j| for j >= 7 = 0.0e+00, for j <= 6: 0.063 0.315 0.630 0.630 0.315 0.063 0.000; 32 patterns: 17 cells in 1 runs; 32 patterns: 15 cells in 3 runs
+e=10: log ratio 44.67 (code_D value for comparison), winning start 6-fold zero, Kth=3, Kom=3
+e=10: selecting f: max |a_j| for j >= 7 = 0.0e+00, for j <= 6: 0.033 0.198 0.494 0.658 0.493 0.197 0.033; 16 patterns: 17 cells in 5 runs; 16 patterns: 15 cells in 9 runs

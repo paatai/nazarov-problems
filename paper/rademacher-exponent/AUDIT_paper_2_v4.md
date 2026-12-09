@@ -257,3 +257,92 @@ All were run single-threaded under `nice -n 10`.
 - `winner_structure.py`, `winner_structure2.py`, `winner_extent.py` → the corresponding `.txt` files: replay
   of `code_D/general_search2.py` with the same seeds (about 39 s each), with section classes, events, runs,
   extents and the coefficient deviations used in F2.
+
+## Confirmation round (version 4, revision 1)
+
+Checked: commit 226c04ae; `main.tex` md5 232e604bf36fbb851bd2d00c960f456e; `main.pdf` md5
+9017d0848424b0975f32a36f3c125efb (working tree, 48 pp.). The diff against f5a82066 has 18 hunks, each a single
+source line, as `STATUS.md` says. I read every hunk.
+
+### Verdict: PASS
+
+No fixes remain.
+
+### 1. My required fixes
+
+- **F1 ([FPS]).** [FPS] is now cited only for the general fact that its probabilistic construction proves
+  (Theorem 1.6 of the arXiv version). That fact is that graphs of bounded VC dimension need not contain
+  complete or empty bipartite subgraphs with parts of linear size. This holds in both places, line 204 (§1.5)
+  and line 1671 (§11.7). The incidence-free bound is credited to [Hae, DSV]. The "standard example" sentence is
+  gone. Using audit 1's R11(b) instead of my F1 is fine. The writer's point is correct: in the incidence graph
+  the bicliques are trivially small, and the relevant pairs are the incidence-free ones.
+- **F2 (§12, "Arbitrary sets").** The merged text (line 1719) agrees with `winner_structure.txt`,
+  `winner_structure2.txt` and `winner_extent.txt` on every point:
+  - The values of k are 1,2,3,3,4,4,5,5,6 for μ(E) = 2⁻²,…,2⁻¹⁰, and a_j = 0 exactly for j > k.
+  - The relative errors are 0, 6.6, 10.6, 2.7, 3.8, 0.9, 1.2, 0.3 and 0.9%. So the bounds "11% at 2⁻⁴, 7% at
+    2⁻³, 4% otherwise" hold. The largest "otherwise" value is 3.8%, at 2⁻⁶, computed in full precision.
+  - Up to a rotation, the description (X₊ × (½+I)) ∪ (X₋ × I) holds for every μ ≥ 2⁻⁸, with equal arc
+    lengths on X₊ and X₋.
+    - At 2⁻⁴ and 2⁻⁵ there are extra centred pieces of 5 cells and 1 cell, over which the θ-section has 256
+      of 1024 patterns, i.e. probability ¼.
+    - At 2⁻⁹ the sections have 17 and 15 cells in 1 and 3 runs; at 2⁻¹⁰ they have 5 and 9 runs. All lie
+      within 9, 9, 10 and 12 cells of ½ and 0.
+  - "At most 3 values" is right, because at 2⁻² the ω-sections take 2 values.
+- **F3.** "44 runs, which cover 32 distinct triples (s,N,g) with g ∈ {¼, 1/16}" is in line 1707, exactly as
+  proposed.
+
+### 2. The writer's departures from my text
+
+- **Rotation.** The rotation is needed, and it is right to apply it to μ(E) ≥ 2⁻⁸ (audit 1's O4).
+  - At 2⁻² the arcs over X₊ and X₋ are centred at cells 116 and 372, and at 2⁻³ at cells 128 and 384. So a
+    rotation of 140 or 128 cells centres them at ½ and 0.
+  - At 2⁻⁶ and 2⁻⁸ the offsets are −4 and +4 cells; at 2⁻⁴ and 2⁻⁵ they are ±½ cell.
+- **X₊ at 2⁻⁹.** The section over X₊ is a single arc of 17 cells. My F2 wording ("the sections over X± are not
+  arcs") was wrong there, and the run counts in the revision are correct.
+- **The 4% bound.** It is correct (above).
+- **The 9-run argument (from my O8).** It holds.
+  - `alt()` returns the best iterate's bottom eigenvector together with the set selected from the previous
+    iterate's f.
+  - I recorded the selecting f directly (`code_audit2_v4/selecting_f.py` → `selecting_f.txt`, same seeds, same
+    log ratios). At 2⁻¹⁰ the f that selected the final set has a_j = 0 exactly for j ≥ 7.
+  - So its cell energy is a trigonometric polynomial of degree ≤ 6 in the cell position. By Lemma 11.10 an
+    exact threshold selection has at most 6 runs, but the X₋ section has 9.
+  - At 2⁻⁹ the selecting f has degree 5, and the sections have 1 and 3 runs.
+  - The ratio 44.67 is the 50-digit value: `general_search2.py` sets `mp.mp.dps = 50` and recomputes
+    eigenvalues below 10⁻¹¹.
+- **O5 and O6 skipped.** Both were optional, and the present Haemers attribution is accurate.
+
+### 3. Audit 1's fixes: no new error
+
+- **R1–R3 (lines 185, 1599, 1864).** They now state the hypotheses of Proposition 11.20: G closed with empty
+  interior, φ_*(P|_X) ≪ m, and product sets of positive measure. R3's "when b = 0" matches Proposition 11.19.
+- **R4, R5 and the definition of spectral spread (lines 183, 199, 1734).** All match Corollary 11.22(c): "0 and
+  the spectrum are not contained in K_j consecutive integers".
+- **R6 (line 1625).** "The smallest value … found" is accurate.
+- **R7 (lines 1703, 1723).**
+  - The provenance agrees with `code_D` and with the verification paragraph, which only says that the
+    numerical experiments are not proofs.
+  - The 50-digit recomputation is in the code.
+  - The hostile audit records byte-identical reruns of two `code_D` scripts.
+- **R9 (line 1715).** I recounted the starts from `general_search2.py`: 10, 13, 15, 17, 19, 20, 21, 22 and 21
+  per measure, plus 4 basin hops, which gives 14 to 26.
+- **Audit 1's O1 (proof of Lemma 11.7, line 1404).** "Some J_i has length 1" gives Y_ω = T. Y is defined by
+  m((I+t)∖F_ω) = 0, and an arc of length 1 fills T up to a null set.
+- **Audit 1's O5 (line 1858).** The constant C₆′ ≥ 3C₁₁(a + log₂(8A)/log 2) is sufficient.
+  - Take L = log(12/y) ≥ 2e and spec ∪ {0} inside e^{aL²} consecutive integers.
+  - Theorem 1.7(b) bounds the logarithm of the new term by C₁₁·L·(aL² + (1 + log₂(8A))·L), using
+    log(8/y) ≤ L, log(1/y) ≤ L and log(8A) ≤ log₂(8A)·L.
+  - That is at most C₁₁(a + (1 + log₂(8A))/(2e))·L³ ≤ C₆′L(x)³, since L(y) ≤ L(x).
+- **My optional O2 and O3 (lines 1709, 1466).** Both are applied as written.
+
+### 4. Build and formalities
+
+- **Build.** A fresh copy in `/tmp/audit2v4r1_build` ran four pdflatex passes to 48 pages, with no warnings,
+  no undefined references and no overfull boxes. The only notice is one underfull hbox in the [Hae] entry
+  (badness 5231), as before. There is no "??" in the text.
+- **Repository PDF.** Its text, extracted with `pdftotext -layout`, is identical to that of the scratch build.
+- **Author and metadata.** The author line is `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`;
+  pdfauthor and the PDF Author field are the same, and Creator and Producer are empty.
+- **Acknowledgment.** Exactly "This work was done with Grok Bot and Cursor agents." (line 1871).
+- **Company names.** None, apart from that acknowledgment.
+- No git writes; `main.tex` was not edited.
