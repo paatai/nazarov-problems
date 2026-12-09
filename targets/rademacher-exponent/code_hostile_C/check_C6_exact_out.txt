@@ -1,0 +1,6 @@
+Part 1: exhaustive, Z/16
+  all 65536 subsets of Z/16: 24379392 checks, violations 0, equality cases (rhs > 0) 23766, max(lhs - rhs) = 0
+Part 2: random sections
+  4000 random subsets of Z/64: 22352000 checks, violations 0, equality cases (rhs > 0) 40161, max(lhs - rhs) = 0
+  600 random subsets of Z/256: 52735200 checks, violations 0, equality cases (rhs > 0) 9749, max(lhs - rhs) = 0
+total checks 99466592, total violations 0

@@ -70,3 +70,35 @@ measurable E with μ(E) = μ, ∫_Q|f|² ≤ exp(C log³(2/μ) max{1, log log(2/
 length ≥ μ^C). Fixes: Corollary B4′ scope, Remark B6 (b = 0 only), two wording fixes; the statement needs b a small random constant and max{1, log log}
 (blind reconstruction). NEW AS FAR AS WE CAN TELL. **N080 PARTIAL (stronger): 2 ≤ κ* ≤ 3**; open: the sharp value, (DI₃) exactly, Problem DL without
 the log log factor. Paper: version 2 of `paper/rademacher-exponent/`.
+
+## Third pass (constructor C = resumed constructor B; finished 2026-12-08 18:59 PT; `constructor_C.md`, md5 b0c49ac452dc91739ac000e447c97773, commit b560823f)
+Problem DL (removing the log log) NOT solved; κ* ∈ [2, 3] unchanged. Claims: **Lemma C1** (Turán lemma for the distance from an exponential
+curve x(θ) = (α_i e(λ_iθ)) ∈ ℓ² to a d-dimensional subspace V: ∫_G dist(x, V)² ≥ (m(G)/A)^{2d+1} ∫_𝕋 dist(x, V)², via Cauchy–Binet; the exponent
+depends on d only); **Lemma C2** (dimension lemma for events: dim 1_{[0,p/2)}(S) < c₀⁻¹ log(6/p)); **Theorem C** (product sets E = Ω₁ × G, any event,
+any measurable G, random constants b: ∫_E|f − b|² ≥ (p²/10)(g/A)^{2d+3}‖f‖², hence ‖f‖² ≤ exp(C log(6/p) log(2A/g)) ∫_E|f − b|² ≤
+exp(C′ log²(2/μ(E))) ∫_E|f − b|²: exponent 2); Corollaries C′ (unions of K product sets), C3 (sections depending on s signs:
+exp(C(s + 1) log(2/μ))), C4 (stability under small perturbations), C5 (shape of a counterexample to (DI_κ), κ > 2); sharpness of the power 2 within
+product sets (the NNS extremal family consists of product sets); the Cantor-type sets of the paper's heuristics and the candidates of its Problem
+10.2 satisfy the power 2; Lemma C6 (scale growth ≥ 2n³ / 3n³ per step); Proposition C7 (DL reduces to a better cheap step on sets without product
+subsets of polynomial measure). Failed: amortisation of cheap steps (structural), adaptive n, other potentials; lower bounds κ* > 2.
+- Blind reconstruction C (bc-512e504b…, `blind_reconstruction_C.md`, md5 292200b4765769d8aad64dce49db775c), finished 19:20 PT, from
+  `blind_statements_C.md` only: R1 (Lemma C1), R2 (Lemma C2), R3 (Theorem C), R4(a)–(c) (Corollaries C′, C3, C4) and R5 (sharpness within
+  product sets) **all proved**, R1–R3 with exactly the stated constants (R3 needs the lift of b to an extra coordinate; the simpler route
+  without it fails); R5: the NNS extremal sets are product sets, NNS §4 misprints as corrected in the paper. No claim believed false.
+- Hostile audit C (bc-45c0c500…, `audit_hostile_C.md`, md5 4d0fd9aa41840a481762f3d8ebd4b2d0), finished 19:26 PT: no fatal or serious error.
+  Lemma C1 VALID (the exponent 2d + 1 is provably sharp); Lemma C2 VALID; Theorem C VALID (every step re-derived; a finite-model test with
+  random constants found no violation in 25,235 cases); Corollaries C′, C3, C4 VALID; C5 VALID WITH FIXES (quantifier order in (c); the
+  closeness claim in (d) only for b = 0); Lemma C6 VALID WITH FIXES (N = 1 exactly when τ > 1/(16n⁵), not 1/(8n⁵)); Proposition C7 VALID WITH
+  FIXES ("extra terms" → "replaced"; if sets can choose either alternative, the doubling induction needs a log-linear potential); sharpness
+  and the coverage of the Cantor-type sets and of the Problem 10.2 candidates VALID. Novelty: neither Lemma C1 nor Theorem C found in the
+  literature.
+
+## Coordinator's verdict, third pass (19:28 PT)
+**VERIFIED (hostile audit + blind reconstruction):** **Theorem C** — product sets Ω₁ × G (any event Ω₁, any measurable G, any random constant b
+with ‖b‖_∞ ≤ ‖f‖/20) satisfy the distributional inequality with exponent 2: ‖f‖² ≤ exp(C log(6/p) log(2A/g)) ∫_E|f − b|² dμ ≤
+exp(C′ log²(2/μ(E))) ∫_E|f − b|² dμ, and the exponent 2 is sharp within product sets; **Lemma C1** (Turán lemma for distances to a subspace,
+exponent 2d + 1, sharp); **Lemma C2**; **Corollaries C′, C3, C4** (unions of K product sets: exp(C log²(2K/μ)); sections depending on s signs:
+exp(C(s + 1) log(2/μ)); stability). Consequently the Cantor-type sets of the paper's heuristics and the candidates of its Problem 10.2 are not
+obstructions to the inequality. Hostile only (with fixes): Corollary C5 (shape of a counterexample: sections depending on ≳ log^{κ−1}(2/μ)
+signs, no large product subsets), Lemma C6, Proposition C7. NEW AS FAR AS WE CAN TELL. **N080 stays PARTIAL (stronger):** the sharp value of
+κ* ∈ [2, 3] and (DI₃) remain open. Paper: version 3 of `paper/rademacher-exponent/`.

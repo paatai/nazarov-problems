@@ -1,3 +1,4 @@
+STATUS (2026-12-08 19:27 PT): VERIFIED (hostile + blind), three passes: exponent 4 and the dimension lemma (first pass); exponent 3 with a log log factor, κ* ≤ 3 (second pass); exponent 2, sharp, for product sets Ω₁ × G with any event, any measurable G and random constants, via the new Turán lemma for distances to a subspace (third pass; AUDIT.md). N080 PARTIAL; open: the sharp value of κ* ∈ [2, 3] and (DI₃).
 STATUS (2026-12-07 23:55 UTC, note-writer): NOTE v1 complete (sections 1–6); ledger updated with the finished constructor_A.md
 (A1–A9). Headline: kappa* <= 4 claimed [proved, audit pending]; missing lemma DL (A4) for kappa* <= 3. Awaiting killer/auditor.
 

@@ -43,7 +43,10 @@ Problem for every $\kappa>3$, answering the question ``Is $\kappa^*\le3$?'' of o
 series that are small on $E$ form a space of dimension
 $O(\log\frac2{\mu(E)})$ (sharp), which gives the exponent $4$; second pass: in the spreading step the measure lost on black
 intervals is proportional to $\mu(E)$, so every step is either cheap or doubles the measure; also exponent $2$ for sets made of
-long arcs; all new as far as we can tell; open: the sharp value of $\kappa^*$ and the inequality with exponent exactly $3$; paper version~2 final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+long arcs; third pass: exponent $2$, sharp, for all product sets $\Omega_1\times G$ (any event, any measurable $G$, random constants), via a new
+Tur\'an lemma for the distance from an exponential curve to a subspace; all new as far as we can tell; open: the sharp value of $\kappa^*$ and the
+inequality with exponent exactly $3$; paper version~2 final (passed two independent paper audits), version~3 with the third pass in
+preparation --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -136,6 +139,15 @@ at least $\ell$. Then, for $f$ and $b$ as in (1),
 \]
 For $\ell\ge\mu(E)^{C_0}$ this is the exponent $2$, with $C(1+C_0)$ in place of $C$. The sets $E_N$ of the example in
 Section~\ref{sec:prev} are of this form, with $\ell\ge\mu(E_N)$, so $2$ is the sharp exponent for this class of sets.
+\item[(4)] \emph{Exponent $2$ for product sets (third pass).} Let $E=\Omega_1\times G$, where $\Omega_1\subset\Omega$ is any event with
+$p=\mathcal P(\Omega_1)>0$ and $G\subset\mathbb T$ is any measurable set with $g=m(G)>0$. Then, for $f$ and $b$ as in (1),
+\[
+\int_Q|f|^2\,d\mu\le\exp\Bigl(C\log\frac6p\,\log\frac2g\Bigr)\int_E|f-b|^2\,d\mu\le\exp\Bigl(C'\log^2\frac2{\mu(E)}\Bigr)\int_E|f-b|^2\,d\mu .
+\]
+The extremal sets of the example in Section~\ref{sec:prev} are product sets, so $2$ is the sharp exponent for this class. The same exponent holds
+for unions of $K$ product sets (with $\log\frac{2K}{\mu(E)}$), for sets whose sections $E_\omega$ depend on at most $s$ of the signs
+(bound $\exp(C(s+1)\log\frac2{\mu(E)})$), and for small perturbations of product sets. Hence a counterexample to the inequality with an
+exponent $\kappa>2$ must have sections depending on at least of order $\log^{\kappa-1}\frac2{\mu(E)}$ signs.
 \end{itemize}
 
 \emph{Proofs in brief.} (1) The dimension bound is a trace argument combined with the lower tail of Rademacher quadratic forms
@@ -161,7 +173,14 @@ of points $\theta$ with $\theta,\theta+t,\dots,\theta+nt\in E_\omega$, which is 
 application of the local Tur\'an-type estimate of \cite{NNS14} on the whole circle, over the $\omega$ with
 $m(E_\omega)\ge\frac12\mu(E)$ (a set of probability at least $\frac12\mu(E)$), gives the bound, with no iteration.
 
-\emph{Credit.} The exponents $4$ and $3$ and the exponent $2$ for long arcs are new as far as we can tell: searches of the works
+(4) A new Tur\'an-type lemma: if $x(\theta)=(\alpha_ie(\lambda_i\theta))_i\in\ell^2$ is an exponential curve and $V$ a subspace of dimension $d$,
+then $\int_G\operatorname{dist}(x,V)^2\ge(m(G)/A)^{2d+1}\int_{\mathbb T}\operatorname{dist}(x,V)^2$ for every measurable $G$, because by the
+Cauchy--Binet formula $\operatorname{dist}(x,V)^2$ is a sum of squared moduli of exponential sums with at most $d+1$ terms; the exponent depends
+on $d$ only, not on the number of frequencies. For a product set, the event $\Omega_1$ defines a quadratic form on the coefficients whose
+spectral subspace below $p/2$ has dimension $O(\log\frac6p)$ (the dimension lemma for events); adding the random constant as one more
+coordinate and applying the lemma on $G$ gives (4), with no spreading steps at all.
+
+\emph{Credit.} The exponents $4$ and $3$, the exponent $2$ for long arcs and the exponent $2$ for product sets are new as far as we can tell: searches of the works
 citing \cite{NNS14}, arXiv and the web (2026-12-07 and 2026-12-08) found no improvement of $6$, and every quantitative user quotes
 $6$. The lower-tail estimate behind the dimension lemma is known in substance (Tao--Vu projection lemma,
 Hanson--Wright inequality, Talagrand). The count of the loss on black intervals is elementary, the dual of
@@ -174,9 +193,9 @@ factor $\max\{1,\log\log\frac2{\mu(E)}\}$. A doubling lemma --- doubling the mea
 \end{quote}
 
 {\raggedright
-Audit record: \texttt{targets/rademacher-exponent/AUDIT.md} (first pass, and ``Second pass'').\\
+Audit record: \texttt{targets/rademacher-exponent/AUDIT.md} (first pass, ``Second pass'' and ``Third pass'').\\
 Paper: Curated by Paata Ivanisvili, \emph{An improved exponent in the distributional inequality for Rademacher Fourier series}
-(\texttt{paper/rademacher-exponent/main.pdf}, version~2, 25~pp.; paper final, passed two independent paper audits, both for version~1 and for version~2; version~2 contains the second pass).\par}
+(\texttt{paper/rademacher-exponent/main.pdf}, version~2, 25~pp.; paper final, passed two independent paper audits, both for version~1 and for version~2; version~2 contains the second pass); version~3, with the third pass (item (4)): in preparation.\par}
 
 \begin{thebibliography}{99}
 \bibitem{Ka26} S.~Kawada, \emph{Universal radial laws for random polynomials: Erd\H{o}s Problem \#522 and non-universal

@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 19:19 PT (= 03:19 UTC; hour ~72 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 19:27 PT (= 03:27 UTC; hour ~72 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -734,7 +734,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (scale growth), Prop C7 (DL reduces to sets without product subsets of polynomial measure); amortization fails structurally. Hostile audit C
   (bc-45c0c500…) and blind reconstruction C (bc-512e504b…; blind_statements_C.md) launched 19:00 PT.
   Blind C (19:20 PT; blind_reconstruction_C.md): R1–R5 all proved independently (R1–R3 with exactly the stated constants; R3 needs the lift of b
-  to an extra coordinate; R5: the NNS extremal sets are product sets, NNS §4 misprints as corrected in the paper). Hostile C still running.
+  to an extra coordinate; R5: the NNS extremal sets are product sets, NNS §4 misprints as corrected in the paper).
+  Hostile C (19:27 PT; audit_hostile_C.md): no fatal/serious; C1 (exponent 2d+1 provably sharp), C2, Theorem C (25,235-case finite-model test),
+  C′, C3, C4, sharpness and Cantor/Problem 10.2 coverage VALID; C5, C6 (N = 1 iff τ > 1/(16n⁵)), C7 VALID WITH FIXES; novelty: not found.
+  **VERIFIED → N080 PARTIAL (stronger): exponent 2, sharp, for product sets (Theorem C), new Turán lemma for distances to a subspace (Lemma C1),
+  unions / few-sign sections / perturbations** (AUDIT.md third-pass verdict; problems.yaml, sheet item (4), NOTE updated; README rebuilt).
 - bounded-onb-exponentials (N187) second pass launched (19:02 PT; constructor B, bc-e7b79ecf…): the paper's Problem prob:two (two clusters
   P_{n−1} ⊕ e_D P_{n−1}; first the point 0 of multiplicity n plus one point D ≍ n; weights suppressing endpoint layers, two-scale
   orthogonalisation, matrix orthogonal polynomials, MSS-type arguments).
