@@ -1253,6 +1253,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   R1 define ω_(n−1) for n ≥ 1 (ω₀ = 2); R2 abstract — delete 'that are not self-similar' (Theorem S needs (H1) for κ ≥ β); R3 §1.7 — delete 'and not
   self-similar', replace 'settles the self-similar case' by the lower bound cR^(1+β/2) (under (H1) if κ ≥ β); R4 §11.3(m) grid on the closed strip.
   Revision 1 sent to the v3 writer (bc-d1802589…), merging both audits.
+  Revision 1 done (13:24 PT; 42 pp.; md5 38e02480… / ef982c08…): all eight required fixes as written; plus audit 1's optional S2 (Im z range
+  [−10⁵, −10⁻⁶]). Source committed (PDF held back); confirmation requests sent to both v3 auditors.
   N116 constructor E done (10:45 PT): exact counterexample NOT proved; reductions (fold constraint = hyperplane; one drift equation), conditional route
   via Ekeland–Séré + uniform tame right inverse, high-band non-invariance at a fixed body (modulo an uncertified monotonicity); recorded unaudited in
   AUDIT.md; no audit commissioned; N116 status unchanged.

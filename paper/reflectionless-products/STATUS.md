@@ -1,5 +1,53 @@
 # Status — paper/reflectionless-products
 
+## Version 3, revision 1: awaiting confirmation by both paper auditors (2026-12-09 13:22 PT)
+
+- Both version-3 paper audits returned PASS WITH FIXES (wording only). They audited `main.tex` md5
+  `cdec107cf6cf0f859322115b261256b8` and `main.pdf` md5 `f1a18bd486d4239f704fd26c9d1c4c86` (42 pp.). Reports
+  (committed in 6ce75b94, not edited):
+  - `AUDIT_paper_1_v3.md` (F1–F4), md5 `0b04085b2ace810bd55977e2765907a5`;
+  - `AUDIT_paper_2_v3.md` (R1–R4), md5 `d2aa28dd26a8399ef2f13ce612c43d17`.
+- Files after revision 1:
+  - `main.tex`, md5 `38e02480a8f836736aee69e4205e9193`.
+  - `main.pdf`, md5 `ef982c08fb0c937740525d6f2c2234aa`.
+  - **42 pp.** according to pdfinfo (unchanged).
+- Build: four pdflatex passes in `/tmp/v3r1build`; only `main.pdf` was copied back. No errors, no LaTeX warnings, no
+  undefined references or citations, no overfull and no underfull boxes.
+- `git diff` against the audited `main.tex` changes exactly six lines, one for each fix location below, and nothing
+  else.
+- Unchanged: the author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, pdfauthor, and the
+  acknowledgment "This work was done with Grok Bot and Cursor agents."
+- No git writes.
+
+### Fix table
+
+| Audit | Item | Location | Done |
+|---|---|---|---|
+| 1 | F1 | Abstract, sentence on self-similar measures | Yes, F1's text. "Mild energy condition" becomes "local integrability condition", the body's name for (H1). "As conjectured in the second version" becomes "which settles, for these measures, the growth conjecture of the second version of this paper and the stronger bound asked there". The (H1) qualifier ("when the growth exponent is at least β") is kept. |
+| 2 | R2 | Abstract, last sentence | Yes: "that are not self-similar" deleted. |
+| 1, 2 | F2, R1 (merged) | §9, first paragraph | Yes, R1's text: "for $n\ge1$ (so that $\omega_0=2$)". F2's "(so $\omega_0=2$)" says the same. |
+| 2 | R3 | §1.7 Scope | Yes, R3's text: "and not self-similar" deleted; "settles the self-similar case under (H1)" replaced by the lower bound $cR^{1+\beta/2}$ for self-similar measures, under (H1) if the exponent of self-similarity is at least β. |
+| 1 | F4 | §1.6, last paragraph | Yes, F4's text: "the Poisson summation argument for $\Sigma_\lambda(1)>0$ (which we justify by Fejér's theorem)". |
+| 2 | R4 | §11.3(m) | Yes, R4's text: "grid of the closed strip $\beta\le\Re z\le1+\frac\beta2$". Also, following audit 1's S2 for the same sentence, the Im z range is now the computed one, $[-10^5,-10^{-6}]$ (the script evaluates at $\kappa-\mathrm i\xi$), "which also covers $\Im z\in[10^{-6},10^5]$ since $\cB(\bar z)=\overline{\cB(z)}$". |
+| 1 | F3 | §11.3(n) | Yes, F3's text: the quantity is "computed from the same two Fourier modes rather than by quadrature". |
+
+### Optional suggestions
+
+- Audit 1, S2: applied together with R4 (above).
+- Audit 1, S1, S3, S4, S5, S6: not applied. They are optional, and the revision is limited to the required fixes.
+- Audit 1, S7 (packaging, for the coordinator): the working-tree `main.pdf` is now the revision-1 PDF. `code/__pycache__/`
+  (git-ignored) is left in place.
+- Audit 2, S1: not adopted. It is a new result (the exponents of Theorem L(ii) fill $(1+\frac\beta2,1+\beta)$), it is
+  the auditor's own argument, and the three passes did not check it.
+- Audit 2, S2: superseded by F1's wording. S3 (the letter $h$) and S4 (an explanation of the λ = 1.01 exception from
+  the auditor's own computations) are not applied.
+
+### Draft flags
+
+The eight items flagged in the draft record below were checked by both audits and need no change. Audit 1 confirms the
+[La] location (Landkof (1.1.3), Chapter I, §1, p. 45) and DOI, and the reading of DLMF 5.11.9. Audit 2 says all
+eight are resolved.
+
 ## Version 3: draft (awaiting paper audits; 2026-12-09 12:29 PT)
 
 - Version 3 is written in place (`main.tex`, `main.pdf`). Version 2 was FINAL (30 pp.), and its record is kept
