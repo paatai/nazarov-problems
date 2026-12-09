@@ -236,3 +236,42 @@ The folder contains scripts and text outputs only.
 | `rerun_code_scripts.sh`, `rerun_lemmaV_small.sh`, `rerun_code_scripts.txt` | rerun of `code/` and the byte comparison |
 | `build_check.txt` | build and formalities |
 | `bib_checks.txt` | bibliography notes |
+
+## Confirmation round (revision 1)
+
+Audited revision: source commit a95f2afc; `main.tex` md5 `bbd9a1f00c70bd89150ef835094033e5`; `main.pdf` md5 `dbae3d5f0596f95ae12370e8c10933c2`, 16 pages, in the working tree. Both md5 values are confirmed, and the `main.tex` in the working tree equals the copy in a95f2afc.
+
+### Verdict: **PASS**
+
+**1. My required fixes are resolved.**
+
+| Fix | Status |
+|---|---|
+| R1 ("which implies") | applied, identical to my wording |
+| R2 (NRZ13 Theorem 2) | applied verbatim |
+| R3(a) (κ₃ ≈ 2.9), R3(b) (the coarse-grid caveat) | applied verbatim |
+| R4 ("six random starts (four for $s=1$, $L=17,19$) and a warm start from the best minimizer for $L-2$") | resolved, and more precise than my text: `lemmaV_search.py` loads `/tmp/lemmaV_best_L{L-2}_s{s}.npy` |
+| R5 (editors and vol. 25 added) | resolved; the year 2013 (the book's date) and the printed label [RYZ13] with key RYZ12 are correct and consistent with every citation |
+
+**2. The other changes introduce no error.**
+
+- **Abstract and §1.3: "at second order".** The second-order system (Theorem 5.5) reduces the second-order problem exactly to \(V_\varphi\equiv c\) for odd φ, so the new wording is accurate.
+- **§1.3: C³ qualification for families.** It agrees with Remark 8.1.
+- **§1.3: summary of the numerics.** Checked against the stored results:
+  - J₁ is computed up to L = 19 and J₂ up to L = 17. Their minimizers keep 82.4% and 97.8% of their energy in degree 3.
+  - J₀ is computed up to L = 15. Its minimizers keep 42–47% in degree 3 for L ≥ 9.
+  - `\ref{sec:numerics}` resolves.
+- **§1.4: Gardner's update.** The report on Problem 8.9 cites only [217], which is NRZ13 ("non-congruent coaxial bodies of revolution K and L with ΠK = ΠL, CK = CL, and IK = IL"), and adds "Parts (ii) and (iii) appear to be open". The new sentence is accurate.
+- **§1.4: Proposition 4.4 is "known in substance".** This weakens a novelty claim, so it is safe, and the grammar is correct.
+- **GG99: "A. A. Giannopoulos", pp. 593–613.** Gardner's CV lists 593–613. Giannopoulos's web page lists 593–614, probably counting a blank final page. Either range is defensible, so this is not an error.
+
+**3. Nothing else changed.** `git diff e7800f14 a95f2afc -- paper/bonnesen-sections/main.tex` changes exactly 11 lines: 58, 91, 93, 147, 153, 156, 545, 644, 684, 708 and 728. Each corresponds to an item in `REVISIONS.md`, "Version 1, revision 1", and there are no other text changes.
+
+**4. Rebuild.** The scratch copy in `/tmp/audit2r1` built with three pdflatex passes:
+
+- 16 pages, with no undefined references, no "??" and no warnings;
+- the same single underfull hbox as before (badness 1014, lines 684–685);
+- pdfauthor and the author line are `Curated by Paata Ivanisvili`;
+- the acknowledgment is unchanged.
+
+The `pdftotext` output of the repository's `main.pdf` is identical to that of the scratch build.

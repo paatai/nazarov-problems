@@ -329,3 +329,62 @@ All §10 descriptions match the stored outputs:
 - `code_audit1/rerun_all.sh`, `code_audit1/rerun_diff.txt`, `code_audit1/lemmaV_s2_rerun.txt`: script reruns.
 - `code_audit1/check_remark_parity.py`, `code_audit1/check_remark_parity.txt`: numerical check of Remark 6.6(2).
 - `code_audit1/apply_fixes_check.py`, `code_audit1/apply_fixes_check.txt`: uniqueness check and patched rebuild for every fix.
+
+## Confirmation round (revision 1)
+
+Audited object: source commit a95f2afc; `main.tex` md5 `bbd9a1f00c70bd89150ef835094033e5`; `main.pdf` md5 `dbae3d5f0596f95ae12370e8c10933c2` (16 pages, in the working tree). As before, I made no git writes, did not edit `main.tex`, and did not read the other auditor's report. I checked the other auditor's changes from the diff and against the sources.
+
+### Verdict: PASS
+
+### 1. My required fixes are resolved, verbatim
+
+I took the version-1 `main.tex` with R1–R9 applied by `code_audit1/apply_fixes_check.py`, and compared it with the a95f2afc `main.tex` (after squeezing repeated spaces). The only differences are the three changes from the other auditor discussed in item 2. So R1(a), R1(b) and R2–R9 are in place character for character, including the printed label [RYZ13] with the key `RYZ12` unchanged.
+
+### 2. The other auditor's changes introduce no error
+
+**(a) §1.2, the NRZ13 Theorem 2 sentence.** I checked it against NRZ13 (arXiv:1112.3976, which has a single version, linked to DOI 10.1112/S0025579312001027):
+
+- Theorem 2 reads: "If d ≥ 4 is even, there exist two essentially different convex bodies of revolution K₁, K₂ ⊂ ℝ^d such that A_{K₁} ≡ A_{K₂}, M_{K₁} ≡ M_{K₂}, and P_{K₁} ≡ P_{K₂}." Here A_K is the central section function, M_K the maximal section function and P_K the projection function.
+- The next sentence reads: "Theorem 2 answers the analogue of the question of Bonnesen in even dimensions."
+- The introduction reads: "In 1929 T. Bonnesen asked whether every convex body K ⊂ ℝ³ is uniquely defined by P_K and M_K", and "in any dimension d ≥ 3, it is not even known whether the conditions M_K ≡ c₁, P_K ≡ c₂ are incompatible for c₁ < c₂".
+- Theorem 1 is the non-ball body of revolution in ℝ⁴ with constant M_K, so both citations in the paragraph, [NRZ13, Thm. 1] and [NRZ13, Thm. 2], point to the right theorems.
+
+The new sentence states all of this accurately. It is also consistent with R7: Gardner's update describes the same examples as "non-congruent coaxial bodies of revolution K and L with ΠK = ΠL, CK = CL, and IK = IL".
+
+**(b) κ₃ in Remark 7.1 and §10.** `code/indep_topdegree.py` computes κ₃ by Nelder–Mead from 40 starts, with the oscillation sampled at the 561 nodes of `quad(30)`; its stored output is 2.8329. So "sampled at 561 directions" is accurate. Sampling can only lower an oscillation, so "biased low" is the right direction.
+
+My independent check (`code_audit1/check_kappa3.py`, output in `check_kappa3.txt`) uses its own basis of H₃. It passes two sanity checks: Qg = −3πg to 10⁻¹⁴, and the mean of V_g equals 1.875 for ‖g‖ = 1. It gives:
+
+| Computation | κ₃ |
+|---|---|
+| Minimum over a 2000-direction grid, 60 starts | 2.8966 |
+| Minimum over a 40,000-direction grid (local search, so a lower estimate) | 2.9159 |
+| Exact oscillation at that minimizer, extrema refined (a true upper bound) | 2.9167 |
+
+So κ₃ ≈ 2.916, and both "κ₃ ≈ 2.9" (Remark 7.1) and "a finer computation gives κ₃ ≈ 2.92" (§10) are correct.
+
+### 3. Nothing else changed
+
+`git diff e7800f14 a95f2afc -- paper/bonnesen-sections/main.tex` changes exactly 11 lines: 58, 91, 93, 147, 153, 156, 545, 644, 684, 708 and 728. Each change is one of R1–R9 or one of the three changes in item 2; the mechanical comparison in item 1 confirms this. Nothing else in the text changed.
+
+### 4. Build
+
+I rebuilt a scratch copy in `/tmp/bonnesen-audit1-r1-build` with three pdflatex passes:
+
+- exit 0, 0 errors, and no LaTeX or package warnings;
+- one underfull hbox (badness 1014, the §10 item at lines 684–685), as in version 1;
+- 16 pages, all fonts embedded;
+- pdfauthor "Curated by Paata Ivanisvili", with empty creator and producer;
+- `pdftotext` output identical to the working-tree `main.pdf`.
+
+The author line and the acknowledgment are unchanged, and a grep for company names, e-mails and URLs again finds only the acknowledgment.
+
+### Optional notes (no action required)
+
+- The version-1 optional suggestions O1–O12 still apply; none was required.
+- The abstract attributes the constant-function question to Bonnesen in ℝ^d, d ≥ 3, as RYZ12 does. §1.2 now also calls the uniqueness question "Bonnesen's", as NRZ13 does (1929, in ℝ³). Both attributions occur in the literature; O11 would align the abstract with NRZ13.
+- §10 cites "a finer computation" of κ₃ that is not in `code/`. Optionally add such a script to `code/` (for example `code_audit1/check_kappa3.py`), or say where it is.
+
+### Files written in this round
+
+- `code_audit1/check_kappa3.py`, `code_audit1/check_kappa3.txt`.

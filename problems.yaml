@@ -2427,9 +2427,10 @@ problems:
   year: 2011
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): no convex body with a mirror hyperplane, in particular no body of revolution, has constant maximal sections and constant projections unless it is a ball (every dimension d ≥ 3), so a counterexample in R^3 must have a chiral or S_4m symmetry group; near the ball the problem reduces at second order to one quadratic equation V_φ = const for the odd part of the support function, which has no non-linear polynomial solutions, giving local rigidity among bodies whose support function is a spherical polynomial of bounded degree and triviality of analytic families with polynomial leading term (new as far as we can tell); open: general bodies, and the missing Lemma V (smooth odd solutions of V_φ = const are linear)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): no convex body with a mirror hyperplane, in particular no body of revolution, has constant maximal sections and constant projections unless it is a ball (every dimension d ≥ 3), so a counterexample in R^3 must have a chiral or S_4m symmetry group; near the ball the problem reduces at second order to one quadratic equation V_φ = const for the odd part of the support function, which has no non-linear polynomial solutions, giving local rigidity among bodies whose support function is a spherical polynomial of bounded degree and triviality of analytic families with polynomial leading term (new as far as we can tell); open: general bodies, and the missing Lemma V (smooth odd solutions of V_φ = const are linear); paper final'
   openness_file: catalog/openness/D_convex.md
   target: bonnesen-constant-sections
+  paper: bonnesen-sections
   progress: partial
   result: partial
   short_title: Constant maximal sections and projections - mirror symmetry and second-order rigidity near the ball

@@ -27,9 +27,9 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces). Sheets of N055, N060, N123, N186, N210 synced at 10:22 PT (Dec 8); N060, N186, N210 marked paper final at 10:26 PT.
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 86
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 87
 abn-constant (7), ad-regular-zbar-kernel (18), almost-periodic-centre (16), backward-uniqueness (21, version 2), barker-larman-planar (14),
-basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), bilipschitz-factorization (14),
+basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), bilipschitz-factorization (14), bonnesen-sections (16),
 boundary-doubling-cones (22, version 2), bounded-onb-exponentials (18, version 2), burgers-continuity (14), centers-mean-width (18),
 chemotaxis-bound (13), continuous-factorization (12), convex-body-domination (17), cww-constant (17), density-zero-spectrum (22, version 2),
 dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), factory-moments (18),
@@ -1055,7 +1055,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Martini 1989, Blaschke 1916 not seen); source, STATUS, code committed, main.pdf held back; paper audits launched.
   Paper audits: 1 PASS WITH FIXES (9: Lemma V scope, C³ families, numerics summary, random starts, Prop. 4.4 credit, 'which implies', Gardner
   update, GG99, RYZ); 2 PASS WITH FIXES (5: 'which implies', NRZ13 Thm 2 even d ≥ 4, κ_3 ≈ 2.9, random starts, RYZ). Revision 1 merged
-  (06:37 PT; md5 bbd9a1f0… / dbae3d5f…; 16 pp.); confirmations launched.
+  (06:37 PT; md5 bbd9a1f0… / dbae3d5f…; 16 pp.); both confirmations PASS → **PAPER FINAL** (Paper 87; 06:43 PT; 16 pp.).
 - conditional-gauge-proof (N174, probabilistic proof of the FNV reverse Jensen bound for the conditional gauge): note-writer + constructor A
   (bc-adc73e34…). Mechanisms: model case ℝ^n / ball under Kato-type smallness via path decomposition + 3G + Khasminskii; then towards
   ‖T‖_{L²(ω)} < 1; careful novelty check against conditional gauge theory.
