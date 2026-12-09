@@ -1,0 +1,1 @@
+max |tan^2 formula - tan^2 direct| over 200 random samples: 1.0139658002117358e-08

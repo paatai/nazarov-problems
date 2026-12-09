@@ -1,0 +1,12 @@
+/workspace/targets/boundary-doubling-lipschitz/code_blind_C/design_gauge.py:117: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=cp.CLARABEL)
+ZT=0.8 LZ=8 K=5 betas=[0.99, 1.07, 1.15] npts=9170  minimax F on samples = 1.934088  (need < 2)
+  beta=0.9900: max F on fine grid = 1.789866 at z=-0.0206, x=1.1153
+  beta=1.0100: max F on fine grid = 1.806704 at z=-0.0705, x=1.5080
+  beta=1.0300: max F on fine grid = 1.824619 at z=-0.0705, x=1.5080
+  beta=1.0500: max F on fine grid = 1.842730 at z=-0.0705, x=1.5119
+  beta=1.0700: max F on fine grid = 1.860965 at z=-0.0705, x=1.5119
+  beta=1.0900: max F on fine grid = 1.879309 at z=-0.0705, x=1.5119
+  beta=1.1100: max F on fine grid = 1.897752 at z=-0.0705, x=1.5119
+  beta=1.1300: max F on fine grid = 1.916283 at z=-0.0705, x=1.5119
+  beta=1.1500: max F on fine grid = 1.936966 at z=-0.1403, x=1.3509

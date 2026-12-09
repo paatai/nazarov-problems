@@ -1290,6 +1290,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Lemma 5.1 regularity citation; §8(a) cite the paper's Theorem E and cor:iterE; Agmon–Nirenberg precedent). Cor. 4.9 certificate reruns identically and
   independently re-certified (sup τ_g ≤ 0.981 < 1). Novelty: proofs of X and U known in substance (Agmon–Nirenberg 1963, Kondrat'ev, Keldysh); statements
   S, D, U, U′, U.1, 4.6–4.9, P new AFAWCT. Awaiting blind C.
+  Blind C done (12:59 PT, bc-7632a64a…): R1–R6 proved (R5 by double-precision check with rounding allowances; the angle enters only via Phragmén–Lindelöf
+  on the order-≤ 2 resolvent); minor: R2(i) limit is a log-ratio of trigonometric polynomials; R6 at ν = 0 needs Re φ ≢ 0. **VERIFIED → N099 third pass**
+  (13:01 PT; AUDIT.md verdict; Problem 3 positive for moderately twisted log-spiral cones); N099 stays PARTIAL (stronger); YAML, sheet item (6), NOTE,
+  README updated; paper v3 writer launched.
 - heat-smoothing-real (N213, Mendel–Naor heat smoothing, real case): note-writer + constructor A (bc-54243146…): large-time regime via
   hypercontractivity, special classes (symmetric, few coordinates, d ≥ n − O(1)), numerics.
   Constructor A done (11:20 PT; unaudited): constant-one form NOT proved. [proved] Thm 0.3: (W) ⟹ (C2) via sectoriality (Cauchy contour; C_p, κ_p

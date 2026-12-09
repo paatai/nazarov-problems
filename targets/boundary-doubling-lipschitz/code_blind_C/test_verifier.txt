@@ -1,0 +1,3 @@
+(1) max |u_verifier - u_design| = 5.684341886080802e-14   max |v_verifier - v_design| = 3.410605131648481e-13
+(2) min over random boxes and points of (Fup - F) = 0.00023280430798644502  (must be >= 0)
+(3) points in closure(S): 1106514  max F over beta in {0.99,...,1.15} = 1.9371804360190195

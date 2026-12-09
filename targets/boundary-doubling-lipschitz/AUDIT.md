@@ -88,3 +88,37 @@ N_h(p,·)); **Theorem G** (S(h) < ∞ for stratified uniformly Dini-conical Lips
 Fixes: the seven of the hostile audit. Credit: Theorem F′ (the shifted-centre monotonicity) and Cor F.2 known in substance (LMNN Lemma 4; Zhu–Zhuge);
 F new (elementary); G with m ≥ 1 new but modest. Constructor A's star-shapedness heuristic was wrong. **N099 stays PARTIAL (stronger):** general
 Lipschitz and C¹ domains in d ≥ 3, ML2 (log-spiral cones) and the quantitative version remain open. Paper: version 2 of `paper/boundary-doubling-cones/`.
+
+## Third pass (constructor C, finished 2026-12-09 12:00 PT; `constructor_C.md`, 661 lines)
+Target: Problem 3 (`prob:ML2`, self-similar vertices) of the final paper, log-spiral case. Mechanism: exact Mellin–Floquet analysis along the spiral group;
+in spiral coordinates y = e^t R_(βt) ω a harmonic h vanishing on ∂T becomes w = e^(t/2) h, solving (∂_t − βJ)² w = Bw, B = −Δ_(S²) + 1/4, governed by the
+quadratic pencil L(μ) = (μ − βJ)² − B. Claims: Thm S (spectrum in the double sector |Im μ| ≤ |β| m_X |Re μ|, |Re μ| ≥ γ₁, resolvent bounds); Thm X
+(expansion at the vertex); Thm D (dichotomy: bounded doubling index, with explicit asymptotics, unless infinite-order vanishing); Thm U + Cor. U.1
+(|β| m_X < 1 excludes infinite-order vanishing; S(h) < ∞ at log-spiral vertices, any ψ ∈ C², any Lipschitz constant); Thm U′ + Props. 4.6–4.7 + Cor. 4.8
+(gauge form, its limit, strict improvement when (min ψ)₊ < (max ψ)₊); Cor. 4.9 (computer-assisted: ψ = 0.3 + 0.5 cos 2x, |β| ≤ 1.15); Prop. P (exact modes
+with periodic, non-monotone doubling index); §8 C¹ class (non-rotating models only; spirals heuristic).
+- Hostile audit C (bc-733be642…, `audit_hostile_C.md`), finished 2026-12-09 12:34 PT: **VALID WITH FIXES**, no fatal or serious finding; nine minor
+  (the §0 restatements of Theorems X and D; Cor. 4.9's covering argument and rounding notes; the Lemma 5.1 regularity citation; §8(a) must cite the
+  paper's Theorem E and `cor:iterE`; the Agmon–Nirenberg precedent uncited). Cor. 4.9's certificate reruns identically and was independently
+  re-certified (sup τ_g ≤ 0.981 < 1). Novelty: the proofs of Theorems X and U are KNOWN IN SUBSTANCE (Agmon–Nirenberg 1963, Kondrat'ev, Keldysh); as
+  statements, Theorems S, D, U, U′, Cors. U.1, 4.8, 4.9 and Props. 4.6, 4.7, P are NEW AS FAR AS WE CAN TELL.
+- Blind reconstruction C, level 1 (bc-7632a64a…, `blind_reconstruction_C.md`), finished 2026-12-09 12:59 PT, from `blind_statements_C.md`: R1, R2, R3,
+  R4(a)–(c), R6 **proved**; in R3 the angle condition enters only through Phragmén–Lindelöf applied to the resolvent (order ≤ 2) in a sector of half-angle
+  below π/4. R5 proved by an independent computer check (one gauge, tan θ ≈ 0.968 for all β ∈ [0.99, 1.15], 1.15M boxes, no failure) in double precision
+  with rounding allowances (not interval arithmetic). Minor discrepancies: the limit in R2(i) is a log-ratio of trigonometric polynomials, not a finite
+  trigonometric sum; R6 at ν = 0 needs Re φ ≢ 0.
+
+## Coordinator's verdict, third pass (2026-12-09 13:01 PT)
+**VERIFIED (hostile audit + blind reconstruction, level 1):** **Theorems S, X, D** — at a log-spiral (spiral-invariant) vertex the pencil spectrum lies in a
+double sector of half-angle θ_* = arctan(|β| m_X) with explicit resolvent bounds, solutions have a Mellin–Floquet expansion, and the doubling index is
+bounded unless h vanishes to infinite order (so Problem 3 for log-spiral cones is equivalent to strong unique continuation at the vertex; state the
+limit of N_h as a log-ratio of trigonometric polynomials); **Theorem U and Corollary U.1** — if |β| m_X < 1, i.e. |β| < (1 + ((min ψ)₊)²)^(1/2) for the cones
+of `prop:D`, then S(h) < ∞ (any ψ ∈ C², any Lipschitz constant): **Problem 3 is answered positively for moderately twisted log-spiral cones**;
+**Theorem U′, Props. 4.6–4.7, Cor. 4.8** — the gauge form, its limit |β| < (1 + ((max ψ)₊)²)^(1/2), and a strict improvement whenever (min ψ)₊ < (max ψ)₊;
+**Corollary 4.9** — for ψ = 0.3 + 0.5 cos 2x, every |β| ≤ 1.15 (interval-arithmetic certificate, independently re-certified by the hostile; the blind's
+double-precision check agrees); **Proposition P** — exact modes whose doubling index is periodic and not eventually monotone (add Re φ ≢ 0 at ν = 0).
+Credit: the methods (Agmon–Nirenberg, Kondrat'ev, Keldysh, Phragmén–Lindelöf with regularized determinants) are known in substance; the statements are new
+as far as we can tell. Apply the hostile's nine minor fixes. **N099 stays PARTIAL (stronger):** general Lipschitz and C¹ domains in d ≥ 3, log-spiral
+vertices with large twist (missing Lemma M: no super-exponentially decaying solutions on a half-cylinder when no gauge has θ_g < π/4), log-periodic vertices
+and the quantitative version remain open. Paper: version 3 of `paper/boundary-doubling-cones/`.
+

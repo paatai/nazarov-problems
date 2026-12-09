@@ -1,0 +1,58 @@
+{"depth": 0, "boxes": 147456, "excluded": 64432, "certified": 23031, "to_split": 59993} maxFmid so far 1.924060112784554
+{"depth": 1, "boxes": 239972, "excluded": 2880, "certified": 26463, "to_split": 210629} maxFmid so far 1.9242728942401146
+{"depth": 2, "boxes": 1685032, "excluded": 11266, "certified": 223737, "to_split": 1450029} maxFmid so far 1.9306396307682927
+{"depth": 3, "boxes": 5800116, "excluded": 20162, "certified": 1017484, "to_split": 4762470} maxFmid so far 1.9306396307682927
+too many boxes to split; abort
+{
+ "certified": 1290715,
+ "excluded": 98740,
+ "failed": 4762470,
+ "maxFup_certified": 1.9999998111292416,
+ "maxFmid": 1.9306396307682927,
+ "levels": [
+  {
+   "depth": 0,
+   "boxes": 147456,
+   "excluded": 64432,
+   "certified": 23031,
+   "to_split": 59993
+  },
+  {
+   "depth": 1,
+   "boxes": 239972,
+   "excluded": 2880,
+   "certified": 26463,
+   "to_split": 210629
+  },
+  {
+   "depth": 2,
+   "boxes": 1685032,
+   "excluded": 11266,
+   "certified": 223737,
+   "to_split": 1450029
+  },
+  {
+   "depth": 3,
+   "boxes": 5800116,
+   "excluded": 20162,
+   "certified": 1017484,
+   "to_split": 4762470
+  }
+ ],
+ "worst_failed": [
+  -0.024288183593751934,
+  1.205711718750003,
+  1.145000000000005,
+  1.9306190027723733,
+  7.268886613335641
+ ],
+ "coef": "gauge_coeffs_ZT0.8_L8_K5_d0.015.txt",
+ "ZT": 0.8,
+ "LZ": 8,
+ "K": 5,
+ "beta": [
+  0.99,
+  1.15
+ ],
+ "n_certified_boxes": 1290715
+}

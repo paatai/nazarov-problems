@@ -1,0 +1,122 @@
+{"depth": 0, "boxes": 36864, "excluded": 15744, "certified": 0, "to_split": 21120} maxFmid 2.275573
+{"depth": 1, "boxes": 42240, "excluded": 400, "certified": 0, "to_split": 41840} maxFmid 2.275686
+{"depth": 2, "boxes": 83680, "excluded": 664, "certified": 0, "to_split": 83016} maxFmid 2.275883
+{"depth": 3, "boxes": 166032, "excluded": 768, "certified": 0, "to_split": 165264} maxFmid 2.275937
+{"depth": 4, "boxes": 330528, "excluded": 1320, "certified": 12329, "to_split": 316879} maxFmid 2.276019
+{"depth": 5, "boxes": 633758, "excluded": 1512, "certified": 163123, "to_split": 469123} maxFmid 2.276019
+{"depth": 6, "boxes": 938246, "excluded": 1927, "certified": 71616, "to_split": 864703} maxFmid 2.276019
+{"depth": 7, "boxes": 1729406, "excluded": 2618, "certified": 74458, "to_split": 1652330} maxFmid 2.276028
+{"depth": 8, "boxes": 3304660, "excluded": 1870, "certified": 37243, "to_split": 3265547} maxFmid 2.281976
+{"depth": 9, "boxes": 6531094, "excluded": 3060, "certified": 73090, "to_split": 6454944} maxFmid 2.281976
+{
+ "certified": 431859,
+ "excluded": 29883,
+ "failed": 6454944,
+ "maxFup_certified": 1.9999999746497705,
+ "maxFmid": 2.28197629086003,
+ "min_hz": 0.00016213378906363508,
+ "min_hx": 0.0005113281250030685,
+ "min_hb": 0.003125000000006239,
+ "levels": [
+  {
+   "depth": 0,
+   "boxes": 36864,
+   "excluded": 15744,
+   "certified": 0,
+   "to_split": 21120
+  },
+  {
+   "depth": 1,
+   "boxes": 42240,
+   "excluded": 400,
+   "certified": 0,
+   "to_split": 41840
+  },
+  {
+   "depth": 2,
+   "boxes": 83680,
+   "excluded": 664,
+   "certified": 0,
+   "to_split": 83016
+  },
+  {
+   "depth": 3,
+   "boxes": 166032,
+   "excluded": 768,
+   "certified": 0,
+   "to_split": 165264
+  },
+  {
+   "depth": 4,
+   "boxes": 330528,
+   "excluded": 1320,
+   "certified": 12329,
+   "to_split": 316879
+  },
+  {
+   "depth": 5,
+   "boxes": 633758,
+   "excluded": 1512,
+   "certified": 163123,
+   "to_split": 469123
+  },
+  {
+   "depth": 6,
+   "boxes": 938246,
+   "excluded": 1927,
+   "certified": 71616,
+   "to_split": 864703
+  },
+  {
+   "depth": 7,
+   "boxes": 1729406,
+   "excluded": 2618,
+   "certified": 74458,
+   "to_split": 1652330
+  },
+  {
+   "depth": 8,
+   "boxes": 3304660,
+   "excluded": 1870,
+   "certified": 37243,
+   "to_split": 3265547
+  },
+  {
+   "depth": 9,
+   "boxes": 6531094,
+   "excluded": 3060,
+   "certified": 73090,
+   "to_split": 6454944
+  }
+ ],
+ "worst_failed": [
+  0.5655545410156299,
+  1.8960046875000225,
+  1.3468750000000032,
+  2.28197629086003,
+  2.294795614307508
+ ],
+ "coef": "gauge_coeffs_ZT0.8_L8_K5_d0.015.txt",
+ "ZT": 0.8,
+ "LZ": 8,
+ "K": 5,
+ "beta": [
+  1.25,
+  1.35
+ ],
+ "NB": 8,
+ "third_derivative_bounds_u": [
+  156375.46263063647,
+  499319.8406524997,
+  1551184.7441489391,
+  4727314.318792747
+ ],
+ "third_derivative_bounds_v": [
+  499319.8406524997,
+  1551184.7441489391,
+  4727314.318792747,
+  14770611.616762238
+ ],
+ "F_for_z_ge_ZT_max": 1.6561,
+ "CERTIFIED": false
+}

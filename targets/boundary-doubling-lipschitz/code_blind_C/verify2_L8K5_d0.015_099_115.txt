@@ -1,0 +1,101 @@
+{"depth": 0, "boxes": 73728, "excluded": 31488, "certified": 0, "to_split": 42240} maxFmid 1.934252
+{"depth": 1, "boxes": 84480, "excluded": 800, "certified": 0, "to_split": 83680} maxFmid 1.934252
+{"depth": 2, "boxes": 167360, "excluded": 1328, "certified": 0, "to_split": 166032} maxFmid 1.934252
+{"depth": 3, "boxes": 332064, "excluded": 1536, "certified": 0, "to_split": 330528} maxFmid 1.934252
+{"depth": 4, "boxes": 661056, "excluded": 2640, "certified": 233666, "to_split": 424750} maxFmid 1.934252
+{"depth": 5, "boxes": 849500, "excluded": 2728, "certified": 774566, "to_split": 72206} maxFmid 1.934252
+{"depth": 6, "boxes": 144412, "excluded": 665, "certified": 143483, "to_split": 264} maxFmid 1.934252
+{"depth": 7, "boxes": 528, "excluded": 18, "certified": 510, "to_split": 0} maxFmid 1.934252
+{
+ "certified": 1152225,
+ "excluded": 41203,
+ "failed": 0,
+ "maxFup_certified": 1.9999997178369713,
+ "maxFmid": 1.9342517496469573,
+ "min_hz": 0.0006485351562532432,
+ "min_hx": 0.0020453125000081825,
+ "min_hb": 0.005000000000005005,
+ "levels": [
+  {
+   "depth": 0,
+   "boxes": 73728,
+   "excluded": 31488,
+   "certified": 0,
+   "to_split": 42240
+  },
+  {
+   "depth": 1,
+   "boxes": 84480,
+   "excluded": 800,
+   "certified": 0,
+   "to_split": 83680
+  },
+  {
+   "depth": 2,
+   "boxes": 167360,
+   "excluded": 1328,
+   "certified": 0,
+   "to_split": 166032
+  },
+  {
+   "depth": 3,
+   "boxes": 332064,
+   "excluded": 1536,
+   "certified": 0,
+   "to_split": 330528
+  },
+  {
+   "depth": 4,
+   "boxes": 661056,
+   "excluded": 2640,
+   "certified": 233666,
+   "to_split": 424750
+  },
+  {
+   "depth": 5,
+   "boxes": 849500,
+   "excluded": 2728,
+   "certified": 774566,
+   "to_split": 72206
+  },
+  {
+   "depth": 6,
+   "boxes": 144412,
+   "excluded": 665,
+   "certified": 143483,
+   "to_split": 264
+  },
+  {
+   "depth": 7,
+   "boxes": 528,
+   "excluded": 18,
+   "certified": 510,
+   "to_split": 0
+  }
+ ],
+ "coef": "gauge_coeffs_ZT0.8_L8_K5_d0.015.txt",
+ "ZT": 0.8,
+ "LZ": 8,
+ "K": 5,
+ "beta": [
+  0.99,
+  1.15
+ ],
+ "NB": 16,
+ "EPSR": 1e-13,
+ "FINAL_ABS": 1e-09,
+ "third_derivative_bounds_u": [
+  156375.46263063647,
+  499319.8406524997,
+  1551184.7441489391,
+  4727314.318792747
+ ],
+ "third_derivative_bounds_v": [
+  499319.8406524997,
+  1551184.7441489391,
+  4727314.318792747,
+  14770611.616762238
+ ],
+ "F_for_z_ge_ZT_max": 1.4760999999999997,
+ "CERTIFIED": true
+}
