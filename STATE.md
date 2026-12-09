@@ -1164,6 +1164,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   space for m ≍ n. Hostile D (bc-d9027b48…) and blind D (level 1, bc-32463230…; R1–R4) launched.
 - flotation-homothety (N123, fourth pass): constructor D (bc-c4360804…): local rigidity near ellipses in C³ then C² (where does C⁴ enter
   Theorem C4? Proposition C′ already needs only C²).
+  Constructor D done (09:53 PT; unaudited): C⁴ enters only via (E3), (E4); exact chord transport identities give C³ forms (‖λ²𝓔″‖ ≤ 1.635λd₃,
+  osc(𝓔 − Ψ₂) ≤ 1.703λd₃; order λ sharp) ⟹ d₂ ≤ 100.75λd₃; C³ rigidity for ‖h_{AK} − 1‖_{C³} < 3.3·10⁻⁶(½ − D) and C² rigidity for
+  ‖h_{AK} − 1‖_{C²} < 1.37·10⁻³(½ − D)², D ∈ (7/18, ½); obstruction symbol (uniform results need high frequencies); uniform C³ conditional on
+  a tame cubic-remainder lemma (numerically ratio ≤ 0.213). Hostile D (bc-9320307b…) and blind D (bc-3cb65634…; R1–R4) launched.
 - bergman-angular-mass (N062, Marshall–Smith angular mass without univalence): note-writer + constructor A (bc-86f8abba…): explicit range of
   openings via Huang's Ortel–Smith theorem and an explicit bound on C₀; counterexample search; special classes (real coefficients, k-valent).
   Constructor A done (09:15 PT; unaudited): direct linear-moment bound δ(ε) ≥ (1 − (2C₀₀−1)cos ε)/(2C₀₀(1−cos ε)) (no quasiconformal input);

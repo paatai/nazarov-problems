@@ -1,0 +1,16 @@
+====================================================================================================
+test body: random modes 4..12, d_3 = 0.0100
+(a) max |d_theta b + b d_u b + u| (central differences, step 1e-5) = 9.50e-12
+(b) max |Y + 1 + U/(P S^3)| = 1.61e-11   (max |U/(PS^3)| = 8.71e-04)
+(c) max |V_def - V_closed| = 9.32e-08   (max |V| = 5.85e-03)
+(d) lambda = 0.40: max|M_fd - M_formula| = 6.58e-12 (max|M| = 1.42e-04);  max|M'_fd - M'_formula| = 1.57e-08 (max|M'| = 1.03e-03)
+(d) lambda = 0.10: max|M_fd - M_formula| = 1.52e-12 (max|M| = 1.01e-05);  max|M'_fd - M'_formula| = 1.56e-09 (max|M'| = 8.91e-05)
+====================================================================================================
+(e) ratios R3 = ||lambda^2 E''||/(lambda d_3) and R4 = osc(E - Psi_2)/(lambda d_3); certified bounds 1.6348, 1.7023
+    12 random bodies (modes 4..12, d_3 = 0.01), lambda in {0.4,0.2,0.1}: max R3 = 0.2795, max R4 = 0.03698
+    single modes h = 1 + a cos k theta, d_3 = 0.01, lambda = 0.40: sup_k R3 = 0.3095 (k = 8, pi/lambda = 7.9), sup_k R4 = 0.04351 (k = 14)
+    single modes h = 1 + a cos k theta, d_3 = 0.01, lambda = 0.20: sup_k R3 = 0.3064 (k = 16, pi/lambda = 15.7), sup_k R4 = 0.04559 (k = 26)
+    single modes h = 1 + a cos k theta, d_3 = 0.01, lambda = 0.10: sup_k R3 = 0.3104 (k = 32, pi/lambda = 31.4), sup_k R4 = 0.04663 (k = 50)
+    single modes h = 1 + a cos k theta, d_3 = 0.01, lambda = 0.05: sup_k R3 = 0.3138 (k = 64, pi/lambda = 62.8), sup_k R4 = 0.04713 (k = 98)
+(the paper's Remark rem:m3, linear level: sup_k R3 ~ 0.317 (leading term 1/pi at k ~ pi/lambda);
+ sup_k R4 ~ 0.047 (the value at k ~ pi/lambda has leading term 2(pi^2/6-1)/pi^3 = 0.0416; the sup is attained at larger k))
