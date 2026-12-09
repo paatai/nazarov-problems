@@ -1300,6 +1300,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   2⁻⁹; error bound 4%, not 5%); R11(b) used instead of F1 (avoids an uncited 'standard example'); optional O5, O6 skipped. Source committed (PDF held
   back); confirmation requests sent to both v4 auditors.
   Audit 2 confirmation (13:33 PT): PASS (deviations match code outputs; no new error). Awaiting audit 1.
+  Audit 1 confirmation (13:34 PT): PASS → **PAPER v4 FINAL** (48 pp.; md5 232e604b… / 9017d084…); main.pdf committed; sheet and README updated.
 - boundary-doubling-lipschitz (N099, third pass): constructor C (bc-f0d0d06e…): log-spiral vertices (Mellin–Floquet spectral gap), then C¹ in ℝ³.
   Constructor C done (12:01 PT; unaudited; 661 lines): Thm S (pencil spectrum in a double sector of half-angle θ_* = arctan(|β|m_X), |Re μ| ≥ γ₁,
   resolvent bounds), Thm X (Mellin–Floquet expansion), Thm D (dichotomy: bounded doubling index unless infinite-order vanishing), Thm U + Cor. U.1

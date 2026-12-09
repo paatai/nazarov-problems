@@ -1,0 +1,54 @@
+Part 1. Constants
+ok    Lemma 11.14: 10(4L_N+1) < 147.7 N^2 for 2 <= N <= 2e5: max ratio 145.1039
+ok    Lemma 11.14: 10*8*pi/sqrt3 + 10/4 < 147.7: 147.6039
+ok    Lemma 11.14: log(147.7/6) < 3.21: 3.20342
+ok    Lemma 11.14: 3/4 - 1/8 = 5/8 and p/2 > (5/8)(p - 2n e) <=> e^{c0 d} < 10n/p
+ok    Lemma 11.14: sum (k-kbar)^2 = N(N^2-1)/12
+ok    Theorem 11.15: (1-k)^2 - (1+k^2)/2 = 0.40125: 321/800
+ok    Theorem 11.15: 0.40125/2 >= 1/5
+ok    Theorem 11.15: 1/log 4 <= 0.73: 0.7213
+ok    Theorem 11.15: log(5/6) < 0
+ok    Theorem 11.15: 3.21 <= 1.292 log 12: 3.2105
+ok    Theorem 11.15: 3 <= 1.21 log 12: 3.0067
+ok    Theorem 11.15: 2(2+1.292) <= 6.59: 6.584
+ok    Theorem 11.15: 0.73+1.21 = 1.94, 6.59 <= 8, 1.94 <= 3
+ok    Theorem 11.15: log(5(N+1)/p) + (2d+3)log(A/g) <= C14 (l_p+l_N) l_g on a grid: max excess -31
+ok    Theorem 11.13: (sqrt(1-1/160)-sqrt(1/20))^2 >= 0.597: 0.59794
+ok    Theorem 11.13: 0.597 >= 1/20 >= nu/(10A)
+ok    Theorem 11.13: beta <= 1/8 and beta/20 <= 1/160
+ok    Prop 11.16(b): pi^2/49 < 3/8: 0.2014
+ok    Prop 11.16(b): 3d/8 <= 3(d-1)/4 for d >= 2
+ok    Prop 11.16(d): sum_{j>=1} M_{j+1}^{-2} = 1/3072 (to 1e-100)
+ok    Prop 11.16(d): 4 pi^2/3072 < 1/2: 0.01285
+ok    Prop 11.16(d): sum 2pi/M_{j+1} = 2pi/32 < 1: 0.1963
+ok    Prop 11.16(a): 2 sin(pi r) <= 2 pi r
+      Prop 11.16(a): (d-1)/(log N/loglog N): d=10 M=16 ratio=1.078; d=100 M=46 ratio=1.538; d=1000 M=142 ratio=1.715; d=10000 M=446 ratio=1.806; d=100000 M=1406 ratio=1.862; d=1000000 M=4444 ratio=1.898
+ok    Lemma 11.1(b): constant of the converse: max rel. excess 1.5e-16
+ok    Prop 11.8(a): ceil(2/h) <= 3/h for h in (0,1]
+ok    Cor 11.22: log(8/mu)<=3L, log(12/mu)<=3.6L, log(16/mu)<=4L, log(24/mu)<=4.6L: max excess 0
+ok    Remark 11.9(ii): log(8A/(l nu)) <= log2(8A) log(2/(l nu)): max excess -6.9e-09
+ok    Cor 11.22: all factors C'' <= C' = 5 C11 log2(16A), and 2c log2(2A) <= 1/2
+Part 2. Proposition 11.16: exact identity for r_j
+ok    Prop 11.16: k_j phi = integer + beta_j + r_j, 0 <= r_j <= 1/(2(M-1)): 2560 cases
+ok    Prop 11.16(d): k'_j phi' = integer + beta'_j + r'_j, 0 <= r'_j <= 1/M_{j+1} (truncated twist): 3586 cases
+ok    Prop 11.16(a),(c): M=8 d=2: 1 eigenvalues < 1/2, max 1.981 >= (d-1)^2/d
+ok    Prop 11.16(a),(c): M=16 d=4: 3 eigenvalues < 1/2, max 3.979 >= (d-1)^2/d
+ok    Prop 11.16(a),(c): M=32 d=6: 5 eigenvalues < 1/2, max 5.990 >= (d-1)^2/d
+Part 3. Proposition 11.21 for q = 2, 3
+ok    q=2: n = q^2+q+1
+ok    q=2: N N^T = N^T N = qI + J
+ok    q=2: VC dims: theta-sections 2, nonempty omega-sections 2, with empty section 3
+ok    q=2: max |X'||Y''| over incidence-free pairs = 4 <= qn^2/(q+1)^2 = 10.889
+ok    q=2: q/(q+1)^2 <= (q^2/n)/q
+ok    q=3: n = q^2+q+1
+ok    q=3: N N^T = N^T N = qI + J
+ok    q=3: VC dims: theta-sections 2, nonempty omega-sections 2, with empty section 3
+ok    q=3: max |X'||Y''| over incidence-free pairs = 12 <= qn^2/(q+1)^2 = 31.688
+ok    q=3: q/(q+1)^2 <= (q^2/n)/q
+Part 4. Random tests of Lemmas 11.2, 11.4, 11.7, 11.10
+ok    Lemma 11.2 on 20000 random instances
+ok    Lemma 11.4 on 3000 random discrete threshold sets
+ok    Lemma 11.7 on 150 random sets (max_t P(X_t) >= 3nu/4): min ratio to 3nu/4: 1.472
+ok    Lemma 11.10 on 400 random P, 5 thresholds each (#arcs <= max(N-1,1)): max of #arcs - max(N-1,1): 0
+
+FAILURES: 0

@@ -1,0 +1,55 @@
+ 2 |   1.39 (s=0) |   3.69 | 0.854 | prod s=2      |    3     2   6.89
+     |a_k| of best f: 0.707 0.707 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+     |a_k| (8 digits): 0.70710678 0.70710678 0.00000000 0.00000000 0.00000000 0.00000000 0.00000000 0.00000000 0.00000000 0.00000000
+  e= 2 k=1 max_{j>k}|a_j|=0.0e+00 rel.err=0.0000 0.0000 max=0.0000 | rotation (cells): set -140.00, phases -140.00
+        X+: support 128 cells, 1 run(s), extent 204 cells, product on the event: True
+        X-: support 128 cells, 1 run(s), extent 204 cells, product on the event: True
+ 3 |   3.09 (s=2) |   7.21 | 0.939 | prod s=3      |    3     3   8.81
+     |a_k| of best f: 0.435 0.788 0.435 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+     |a_k| (8 digits): 0.43516215 0.78820544 0.43516215 0.00000000 0.00000000 0.00000000 0.00000000 0.00000000 0.00000000 0.00000000
+  e= 3 k=2 max_{j>k}|a_j|=0.0e+00 rel.err=0.0659 0.0346 0.0659 max=0.0659 | rotation (cells): set -128.00, phases -128.00
+        X+: support 128 cells, 1 run(s), extent 192 cells, product on the event: True
+        X-: support 128 cells, 1 run(s), extent 192 cells, product on the event: True
+ 4 |   5.08 (s=2) |  11.10 | 0.924 | basin hop     |    5     5  10.89
+     |a_k| of best f: 0.247 0.662 0.662 0.247 0.000 0.000 0.000 0.000 0.000 0.000
+     |a_k| (8 digits): 0.24733013 0.66244080 0.66244080 0.24733013 0.00000000 0.00000000 0.00000000 0.00000000 0.00000000 0.00000000
+  e= 4 k=3 max_{j>k}|a_j|=0.0e+00 rel.err=0.1061 0.0125 0.0125 0.1061 max=0.1061 | rotation (cells): set -0.50, phases -0.50
+        X+: support 123 cells, 1 run(s), extent 62 cells, product on the event: True
+        X-: support 123 cells, 1 run(s), extent 62 cells, product on the event: True
+ 5 |   8.60 (s=3) |  15.85 | 0.916 | basin hop     |    5     5  13.48
+     |a_k| of best f: 0.230 0.669 0.669 0.230 0.000 0.000 0.000 0.000 0.000 0.000
+     |a_k| (8 digits): 0.22967909 0.66876566 0.66876566 0.22967909 0.00000000 0.00000000 0.00000000 0.00000000 0.00000000 0.00000000
+  e= 5 k=3 max_{j>k}|a_j|=0.0e+00 rel.err=0.0272 0.0031 0.0031 0.0272 max=0.0272 | rotation (cells): set 0.50, phases 0.50
+        X+: support  63 cells, 1 run(s), extent 32 cells, product on the event: True
+        X-: support  63 cells, 1 run(s), extent 32 cells, product on the event: True
+ 6 |  12.30 (s=4) |  21.01 | 0.892 | basin hop     |    3     3  15.82
+     |a_k| of best f: 0.124 0.480 0.713 0.480 0.124 0.000 0.000 0.000 0.000 0.000
+     |a_k| (8 digits): 0.12411621 0.48029946 0.71261153 0.48029946 0.12411621 0.00000000 0.00000000 0.00000000 0.00000000 0.00000000
+  e= 6 k=4 max_{j>k}|a_j|=0.0e+00 rel.err=0.0384 0.0046 0.0063 0.0046 0.0384 max=0.0384 | rotation (cells): set -4.00, phases -4.00
+        X+: support  64 cells, 1 run(s), extent 36 cells, product on the event: True
+        X-: support  64 cells, 1 run(s), extent 36 cells, product on the event: True
+ 7 |  17.21 (s=4) |  27.27 | 0.887 | 4-fold zero   |    3     3  18.98
+     |a_k| of best f: 0.121 0.479 0.716 0.479 0.121 0.000 0.000 0.000 0.000 0.000
+     |a_k| (8 digits): 0.12065628 0.47865264 0.71600797 0.47865264 0.12065628 0.00000000 0.00000000 0.00000000 0.00000000 0.00000000
+  e= 7 k=4 max_{j>k}|a_j|=0.0e+00 rel.err=0.0095 0.0012 0.0016 0.0012 0.0095 max=0.0095 | rotation (cells): set 0.00, phases -0.00
+        X+: support  32 cells, 1 run(s), extent 16 cells, product on the event: True
+        X-: support  32 cells, 1 run(s), extent 16 cells, product on the event: True
+ 8 |  22.39 (s=5) |  33.87 | 0.870 | basin hop     |    3     3  21.87
+     |a_k| of best f: 0.064 0.316 0.629 0.629 0.316 0.064 0.000 0.000 0.000 0.000
+     |a_k| (8 digits): 0.06374802 0.31601904 0.62933943 0.62933947 0.31601909 0.06374804 0.00000000 0.00000000 0.00000000 0.00000000
+  e= 8 k=5 max_{j>k}|a_j|=0.0e+00 rel.err=0.0120 0.0033 0.0010 0.0010 0.0033 0.0120 max=0.0120 | rotation (cells): set 4.00, phases 4.00
+        X+: support  32 cells, 1 run(s), extent 20 cells, product on the event: True
+        X-: support  32 cells, 1 run(s), extent 20 cells, product on the event: True
+ 9 |  28.65 (s=5) |  40.89 | 0.851 | 5-fold zero   |    3     3  25.19
+     |a_k| of best f: 0.063 0.315 0.630 0.630 0.315 0.063 0.000 0.000 0.000 0.000
+     |a_k| (8 digits): 0.06320521 0.31526427 0.62976995 0.62977290 0.31526871 0.06320670 0.00000000 0.00000000 0.00000000 0.00000000
+  e= 9 k=5 max_{j>k}|a_j|=0.0e+00 rel.err=0.0034 0.0009 0.0003 0.0003 0.0009 0.0034 max=0.0034 | rotation (cells): set 0.30, phases -0.46
+        X+: support  17 cells, 1 run(s), extent  9 cells, product on the event: True
+        X-: support  15 cells, 3 run(s), extent  9 cells, product on the event: True
+10 |  35.26 (s=6) |  44.67 | 0.768 | 6-fold zero   |    3     3  28.51
+     |a_k| of best f: 0.033 0.198 0.494 0.657 0.493 0.198 0.033 0.000 0.000 0.000
+     |a_k| (8 digits): 0.03320627 0.19818502 0.49379376 0.65743478 0.49330455 0.19779229 0.03310752 0.00000000 0.00000000 0.00000000
+  e=10 k=6 max_{j>k}|a_j|=0.0e+00 rel.err=0.0094 0.0041 0.0007 0.0008 0.0003 0.0021 0.0064 max=0.0094 | rotation (cells): set 0.03, phases 0.28
+        X+: support  17 cells, 5 run(s), extent 11 cells, product on the event: True
+        X-: support  15 cells, 9 run(s), extent 12 cells, product on the event: True
+max relative error: 2^-4: 0.1061, 2^-3: 0.0659, all others: 0.0384 (at e=6)

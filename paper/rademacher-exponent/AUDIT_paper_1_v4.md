@@ -391,7 +391,7 @@ All runs were single-threaded at `nice -n 10`.
 - **Metadata.** Author is "Curated by Paata Ivanisvili"; Creator and Producer are empty.
 - **Required strings.** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, the matching `pdfauthor`, and the
   acknowledgment "This work was done with Grok Bot and Cursor agents." are exact.
-- **No company names, e-mails or affiliations.** Only the acknowledgment mentions an AI assistant/an AI assistant, and only
+- **No company names, e-mails or affiliations.** Only the acknowledgment names the tools used, and only
   publishers and thesis institutions appear in the bibliography. The new bibliography entries (DSV, FPS, Hae, LL,
   St) are correct.
 
@@ -417,3 +417,96 @@ The `code_D` outputs compared against had these md5s:
 | `check_D12_out.txt` | 78d53b5b… |
 
 The `code_D` scripts match the md5s in STATUS. No git writes were made, and `main.tex` was not edited.
+
+## Confirmation round (version 4, revision 1)
+
+### Verdict: PASS
+
+Audited object: commit 226c04ae; `main.tex` md5 232e604bf36fbb851bd2d00c960f456e (1928 lines); `main.pdf` md5
+9017d0848424b0975f32a36f3c125efb (working tree), 48 pp. Compared with the version audited above (f5a82066), the
+source changes on 18 lines: 183, 185, 199, 204, 1404, 1466, 1599, 1625, 1671, 1703, 1707, 1709, 1715, 1719,
+1723, 1734, 1858 and 1864. All of them are listed in the fix table in STATUS.md, and nothing else changed. Every
+required fix of this report is applied, the reported deviations agree with the code outputs, the merged fixes of
+audit 2 introduce no error, `check_v4.py` reproduces byte for byte, and the build is clean. No fix remains.
+
+### 1. Required fixes of this report
+
+A script check confirms that each new text applied verbatim occurs exactly once in `main.tex`, and that none of the
+old texts of R1–R11 and O1–O3 remains.
+
+- **Verbatim, as proposed:**
+  - R1–R3: the hypothesis of Proposition 11.20, at lines 185, 1599 and 1864.
+  - R4 and R5: "together with 0", at lines 199 and 1734.
+  - R6: π²g³/6 as an observed value, at line 1625.
+  - R7(a)–(c) and R9: the §12 provenance and number of starts, at lines 1703, 1723 and 1715.
+  - R11(a) and R11(b): [FPS], at lines 204 and 1671.
+  - The optional O1–O3, at lines 1404, 183 and 1709.
+- **R8 (line 1707)** is applied in audit 2's F3 wording: "in all 44 runs, which cover 32 distinct triples (s,N,g)
+  with g ∈ {¼, 1/16}". The content is the same as R8 and agrees with `twist_search_out.txt` and
+  `twist_search2_out.txt`.
+- **R10 (line 1719)** is merged with audit 2's F2. It is checked in Section 2 below.
+
+### 2. The deviations, against the code outputs
+
+My R10 was based on coefficients printed to three decimals. To check the merged text, I wrote `gs2_coeffs_r1.py`.
+It reruns `general_search2.py` with the same seed, single-threaded at `nice -n 10` (39 s), and analyses each winner
+from its full-precision coefficients. Its table is identical to `general_search2_out.txt`.
+
+- **A rotation is needed.** For μ(E) = 2⁻², …, 2⁻⁸ the offsets are −140, −128, −½, +½, −4, 0 and +4 cells. The
+  circular centre of the X₋ support and the phases of the a_j give the same offsets. My R10 text, which had centred
+  arcs without a rotation, was wrong by 4 cells at 2⁻⁶ and 2⁻⁸ and by half a cell at 2⁻⁴ and 2⁻⁵. The writer's
+  text is right.
+- **At 2⁻⁹, X₊ is one arc.** At 2⁻⁹ the sections over X₊ and X₋ have 17 cells in 1 run and 15 cells in 3 runs. At
+  2⁻¹⁰ they have 17 cells in 5 runs and 15 cells in 9 runs. Their largest distances from ½ and from 0 are 9, 9, 11
+  and 12 cells, so "within 12 cells" holds.
+- **The error bound is 4%, not 5%.** With the binomials normalised in ℓ², the full-precision relative errors for
+  μ(E) = 2⁻², …, 2⁻¹⁰ are 0, 6.6, 10.6, 2.7, 3.8, 0.9, 1.2, 0.3 and 0.9%. The 4.2% in my R10 came from the rounded
+  printout, so the bounds "11% for 2⁻⁴, 7% for 2⁻³ and 4% otherwise" are correct, and my 5% is superseded.
+- **The rest of line 1719** also agrees with the outputs:
+  - The values k = 1, 2, 3, 3, 4, 4, 5, 5, 6 are correct.
+  - The coefficients with j > k are exactly 0 for all nine measures, as the block-diagonal form forces.
+  - At 2⁻⁴ and 2⁻⁵ there are extra centred arcs of 5 cells and of 1 cell, over which the section probability is ¼.
+  - "At most 3 values (5 for 2⁻⁴ and 2⁻⁵)" is correct; at 2⁻² the ω-sections take only 2 values.
+- **R11(b) replaces F1.** I agree with this choice: the inserted sentence is my R11(b) text, and it removes the
+  uncited "standard example" claim.
+- **Audit 2's O5 and O6 were skipped.** They are optional, and no required item depends on them.
+
+### 3. The merged audit-2 fixes introduce no new error
+
+- **The new sentence on runs (line 1719) is correct.** If f has frequencies 0, …, k, the energy of a cell is a real
+  trigonometric polynomial of degree at most k in its position. By Lemma 11.10, its strict sublevel set therefore
+  has at most k arcs per sign pattern. In the 2⁻¹⁰ run every set depends only on ξ₀, …, ξ₆, so every f has
+  frequencies 0, …, 6, and the 9 runs can only come from rounding. The ratio reported is the 50-digit value for the
+  set found.
+- **Line 1466 is correct.** For N ≥ 1 we have D = 2N, and log(16AN/ν) ≤ log(8A(2N+1)/ν).
+- **The constant at line 1858 is valid.** The condition C₆′ ≥ 3C₁₁(a + log₂(8A)/log 2) suffices with the paper's
+  L(x) = log(12/x), because log(8/x) ≤ L(x) and log(8A/x) ≤ log₂(8A)·L(x).
+- **F3 (line 1707)** is R8 (Section 1).
+
+### 4. `code/check_v4.py`
+
+I reran it single-threaded at `nice -n 10` (17.8 s). The output is byte-identical to `code/check_v4.txt` (md5
+bc62ef49c1e73f3f356df0197466ba3b): 47 checks report ok, and the last line is "FAILURES: 0".
+
+### 5. Build and formalities
+
+- **Build.** In the scratch copy `/tmp/a1v4r1build`, all four pdflatex passes exit with 0. The log has no
+  warnings, no undefined references and no overfull boxes. Its only box message is the underfull hbox in the [Hae]
+  entry (source lines 1882–1883). The PDF has 48 pp. and no "??".
+- **Comparison with the committed PDF.** After stripping /CreationDate, /ModDate and /ID, the committed `main.pdf`
+  equals my build byte for byte, and their pdftotext outputs are identical.
+- **Metadata.** Author is "Curated by Paata Ivanisvili"; Creator and Producer are empty.
+- **Required strings.** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata
+  Ivanisvili}` and "This work was done with Grok Bot and Cursor agents." each occur exactly once.
+- **No company names, e-mails or affiliations.** The tools are named only in the acknowledgment.
+
+### Files of this round (`code_audit1_v4/`, md5)
+
+| File | md5 |
+|---|---|
+| `gs2_coeffs_r1.py` | e471546e3c9db998252e71a8ecb2f54f |
+| `gs2_coeffs_r1.txt` | 6a123f91f62692cf8a326baaca634251 |
+| `check_v4_rerun_r1.txt` | bc62ef49c1e73f3f356df0197466ba3b |
+
+I removed the `__pycache__` directories that my imports created in `code_D/` and `code_audit1_v4/`. No git writes
+were made, and `main.tex` was not edited.

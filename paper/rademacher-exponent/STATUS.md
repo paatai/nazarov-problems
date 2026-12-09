@@ -1,6 +1,7 @@
 # Version 4
 
-- **Status: Version 4, revision 1, awaiting confirmation by both paper auditors.** (History: the version 4 draft was audited by
+- **Status: Version 4: FINAL (2026-12-09 13:34 PT). Both version-4 paper audits passed with fixes and both confirmed version 4, revision 1 with PASS (`AUDIT_paper_1_v4.md`, `AUDIT_paper_2_v4.md`, sections "Confirmation round (version 4, revision 1)"); `main.tex` md5 `232e604bf36fbb851bd2d00c960f456e`, `main.pdf` md5 `9017d0848424b0975f32a36f3c125efb`, 48 pp.**
+- Earlier status: Version 4, revision 1, awaiting confirmation by both paper auditors. (History: the version 4 draft was audited by
   `AUDIT_paper_1_v4.md` (md5 45f28c7d07a7daf30c3c9fa33e824c15) and `AUDIT_paper_2_v4.md` (md5 e476df56f79472dcea1c2d1655aca4f4),
   both PASS WITH FIXES, committed in 1ffaba61; revision 1, 2026-12-09, applies every required fix of both, merged where they
   overlap, and the optional suggestions listed below.) Version 4 replaces version 3, which is FINAL (33 pp., `main.tex` md5
