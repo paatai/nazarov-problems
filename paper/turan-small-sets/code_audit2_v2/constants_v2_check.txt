@@ -1,0 +1,48 @@
+[OK] Lemma G: failure prob mu/(lam+mu) is nondecreasing in |beta| on [0,1]
+[OK] Lemma G: mu = c^2 at |beta| = 1
+[OK] Lemma G: sup failure = c^2/(1+c^2) = 1/101   (0.0099009900990099)
+[OK] Lemma G: Hermitian form (trace, det, mu/(lam+mu)) for 200 random (alpha,beta)   (max err 8.9e-16)
+[OK] Lemma G: Monte Carlo (4e6) at a perp b agrees with 1/101 within 4 sigma   (MC 0.00999 vs 0.00990)
+[OK] 3/log 2 < 4.33   (4.328085)
+[OK] d <= 4.33 K_a + 13 + N_a  (grid s<=400, Lambda<=2000)
+[OK] d <= 31 (s+Lambda+1)  (grid; algebra: 30.10(s-1)+24.72 Lambda+13 <= 31(s+Lambda+1))   (max d/(s+Lambda+1) = 29.965)
+[OK] algebra: 4.33*6.72 + 1 <= 31 and 4.33*5.56 + 2/pi <= 31   (30.0976, 24.7114)
+[OK] sqrt(pi/2) <= 1.2534 and sqrt(pi/2)*4/pi <= 1.5958   (1.2533141, 1.5957691)
+[OK] identity pi(s-1+N_a)Sigma_a = (pi/2)(s-1+Lam/pi)(s-1+4Lam/pi)   (rel err 3.1e-16)
+[OK] |Im beta| coefficients: 3pi/2+1/4 <= 4.9625 and 2+1/pi <= 2.3184   (4.962389, 2.3183099)
+[OK] |g'/g| <= 6.716(s-1) + 5.551 Lambda <= K_a   (6.7159, 5.5508198)
+[OK] n(f)=1 case: mu <= Lambda <= K_a   (5.56 >= 1)
+[OK] max_{y>=0} (y+2) 2^{-y/2} < 2.13   (max 2.1229514 at y = 0.88539)
+[OK] (1/32)*2.13 <= 1/10 and 2^-6 <= 1/10
+[OK] sum_{k>l} k 2^{1-k} = 2(l+2) 2^{-l}
+[OK] l >= 3K_a/log2 + 12  =>  e^{3K_a/2} 2^{-l} <= 2^{-l/2-6}
+[OK] (1-2eps)/(1+eps) >= 1/2 for eps = 1/10   (8/11)
+[OK] C_V = 31*1.01*(20C_W+1/2) >= 7 for C_W >= 2pi   (C_V >= 3950.1856)
+[OK] K_a + 1 <= 7(s+Lambda+1)
+[OK] 2 <= 1/(2 theta) for theta <= 1/4
+[OK] Lemma VP with L = K/2: 10 C_W d/(L T) = 20 C_W d / theta   (KT = theta)
+[OK] N4: D_1 = 128 pi C_V (s+Lambda+1) > 10^6 (s+Lambda+1)   (128 pi C_V >= 1.58846e+6)
+[OK] Remark 9.5(a): K >= 20K_c  =>  K/10 - K_c >= K/20   (K/10 - K/20 = K/20 >= K_c)
+[OK] T = 2pi/D <= 2pi/D_1 = 1/(64 C_V (s+Lam+1)) <= 1/64
+[OK] irregular measure 4C_V(s+Lam+1) * 2pi/D <= 8pi/(128pi) = 1/16
+[OK] |I\G| < 1/8 + 1/16 + 1/16 = 1/4
+[OK] |G\F| > 1 - 1/4 - 1/2 = 1/4 and 1 - 2TK = 1 - 2 theta = 1/2
+[OK] rescaled spread: T((m-1)D + Lam) <= 2pi kappa'(n-1) + 1/64; u <= u_1 since 8x/(64(n-1)) <= x/8
+[OK] Cor 9.7: 16 pi kappa' + 1/8 <= K_1 (kappa' = 2/c) and (m-1)D_1 + kappa s <= 128 pi C_V (2+kappa) m s
+[OK] Cor 9.7: m s <= n/c and n <= 2(n-1)  =>  m - 1 < (2/c)(n-1)   (n >= 2)
+[OK] MV: sqrt(0.8) - sqrt(8/15) theta e^theta >= 0.8458 at theta = 1/16   (0.8458398887)
+[OK] MV: 0.8458^2 >= 0.7153   (0.71537764)
+[OK] MV: 0.7153 e^{-1/8} >= 0.63   (0.6312500344)
+[OK] MV: 3pi/gamma = T/5 for T = 15pi/gamma; 1/3 + 1/5 = 8/15
+[OK] MV sanity: min eigenvalue of Gram matrix >= 0.8 (Lemma 2.9(c)), random gamma-separated sets   (smallest found 0.9134)
+[OK] G: T = 15pi/gamma <= 15pi/(3840pi*2) = 1/512 <= 1/256
+[OK] G: 16 C_V(s+w+1) * 15 pi / gamma_1 = 240/3840 = 1/16
+[OK] G: 1/8 + 1/16 + 1/256 < 1/4
+[OK] G: 0.63/4 = 0.1575, sqrt(0.1575) >= 0.39, 1/0.39 < 2.6   (0.39686)
+[OK] G: 15 pi kappa'' * 8x = 120 pi kappa'' x
+[OK] Cor 9.10(a): (120 pi k'' x)^{1/3} < 1/2 iff x < 1/(960 pi k'')
+[OK] Cor 9.10(b): kappa'(k-1)gamma_1 + kappa s <= (3840 pi C_V kappa'(2+kappa) + kappa) k s
+[OK] Cor 9.10(b): gamma >= gamma_1 => kappa s < gamma <= (n-1) gamma, so Lambda(P) <= (kappa'+1)(n-1)gamma
+[OK] N4: L(0.05) = log((1+sqrt x)/(1-sqrt x)) = 0.455   (0.454899)
+
+ALL OK

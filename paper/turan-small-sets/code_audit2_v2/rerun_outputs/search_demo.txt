@@ -1,0 +1,4 @@
+n=3 x=0.02 polynomial cluster: R=1.166655  T_(n-1)=1.166597  R/T=1.00005
+n=4 x=0.02 polynomial cluster: R=1.387750  T_(n-1)=1.387611  R/T=1.00010
+n=5 x=0.02 polynomial cluster: R=1.722169  T_(n-1)=1.721898  R/T=1.00016
+n=6 x=0.02 polynomial cluster: R=2.197221  T_(n-1)=2.196749  R/T=1.00021

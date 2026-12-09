@@ -864,6 +864,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (blind route only); Lemma 9.8 stand-alone; explicit constants in Cor 9.7, 9.10(b); Remark 9.5(b),(c); new claim 'Theorem F contains Theorem D
   for bounded s'; §1.5/§12 open configurations; §1.7 verification account; [NSV] page numbers); source/STATUS/code committed, main.pdf held back
   until FINAL; paper audits v2 launched (auditor 1 bc-063ab268…, auditor 2 bc-3323ddaf…).
+  Paper v2 audit 2 (01:11 PT; AUDIT_paper_2_v2.md): PASS WITH FIXES, 6 wording fixes (R1 l. 197 restrict to Theorem F and Corollary G; R2 l. 828 §9 does
+  not remove the cluster-size bound; R3 l. 1148 'levels off'; R4 l. 1162 'moreover'; R5 l. 1171 add γ ≥ γ₁(s,w) and the spread condition; R6 l. 1183
+  dense progressions only); proofs and constants correct; clean 30-page build.
   N060 constructor B done (22:34 PT; unaudited): prob:halfline answered NEGATIVELY — t_+^(β/2)dt is k-reflectionless (so (x_d)_+^((s−d+1)/2)dm_d is
   reflectionless for R^s; the paper's Prop G had excluded t_+^(β/2−1)); atomic self-similar half-line examples ν_{λ,κ} for every λ > 1 (hyperplanes
   accumulating at a hyperplane); prob:mixed YES (δ_{−1} + c_β t_+^(β/2)(1/(1+t) + (2−β)/(2β))dt); half-line + ∫^∞τ^(−β)dν < ∞ ⇒ single atom;

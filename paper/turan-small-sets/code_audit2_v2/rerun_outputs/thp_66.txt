@@ -1,0 +1,16 @@
+/tmp/rerun_v2/code/search.py:33: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=cp.CLARABEL)
+/tmp/rerun_v2/code/search.py:35: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=cp.SCS, eps=1e-9, max_iters=20000)
+m=6 s=6 n=36 x=0.05 D=   30.0 (s/x=120) N=3000: worst R found=1.7719e+04, T_(n-1)=4.1075e+06, R/T=0.0043, log(R)/(n-1)=0.2795
+   extremal P: {'npar': 4, 'nirr': 4, 'reg_min': nan, 'reg_max': nan, 'irr_min': 1.3222562576260105e-09, 'irr_max': 3.934037064844159e-08, 'mass_irr': 1.0}
+   random  P: {'npar': 4, 'nirr': 4, 'reg_min': nan, 'reg_max': nan, 'irr_min': 0.7500406770352297, 'irr_max': 1.3126450255604658, 'mass_irr': 1.0}
+m=6 s=6 n=36 x=0.05 D=  120.0 (s/x=120) N=3000: worst R found=5.7717e+00, T_(n-1)=4.1075e+06, R/T=0.0000, log(R)/(n-1)=0.0501
+   extremal P: {'npar': 19, 'nirr': 19, 'reg_min': nan, 'reg_max': nan, 'irr_min': 0.5470105974910243, 'irr_max': 1.0677263936172294, 'mass_irr': 1.0}
+   random  P: {'npar': 19, 'nirr': 18, 'reg_min': 0.9677404200502484, 'reg_max': 0.9677404200502484, 'irr_min': 0.8720540190457716, 'irr_max': 1.1194815145345705, 'mass_irr': 0.905570044547398}
+m=6 s=6 n=36 x=0.05 D=  480.0 (s/x=120) N=4800: worst R found=7.2254e+00, T_(n-1)=4.1075e+06, R/T=0.0000, log(R)/(n-1)=0.0565
+   extremal P: {'npar': 76, 'nirr': 38, 'reg_min': 0.9864053141516959, 'reg_max': 1.0134447597570786, 'irr_min': 0.6884849066117185, 'irr_max': 1.2862743771632856, 'mass_irr': 0.6681492427813152}
+   random  P: {'npar': 76, 'nirr': 4, 'reg_min': 0.9486933490514489, 'reg_max': 1.046826903512294, 'irr_min': 1.0058019734422816, 'irr_max': 1.0586821676991942, 'mass_irr': 0.07528328139130883}
+m=6 s=6 n=36 x=0.05 D= 1920.0 (s/x=120) N=19200: worst R found=6.0139e+00, T_(n-1)=4.1075e+06, R/T=0.0000, log(R)/(n-1)=0.0513
+   extremal P: {'npar': 305, 'nirr': 25, 'reg_min': 0.9702444712434835, 'reg_max': 1.0192415359890423, 'irr_min': 0.8642207778500215, 'irr_max': 1.057319007485973, 'mass_irr': 0.007142519562651169}
+   random  P: {'npar': 305, 'nirr': 0, 'reg_min': 0.9730111346507088, 'reg_max': 1.022533249788553, 'irr_min': nan, 'irr_max': nan, 'mass_irr': 0.0}

@@ -1,0 +1,5 @@
+/tmp/rerun_v2/code/search.py:33: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=cp.CLARABEL)
+/tmp/rerun_v2/code/search.py:35: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=cp.SCS, eps=1e-9, max_iters=20000)
+m=6 s=6 x=0.05 D=30.0: R (optimizer grid, double) = 1.771879e+04; R (4x finer grid, 40 digits, E = top-x set) = 1.534171e+04; max|c| = 2.442e+04

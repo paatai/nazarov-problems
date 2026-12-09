@@ -1,0 +1,13 @@
+/tmp/rerun_v2/code/search.py:35: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=cp.SCS, eps=1e-9, max_iters=20000)
+/tmp/rerun_v2/code/search.py:33: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=cp.CLARABEL)
+m=8 s=8 n=64 x=0.05 D=   40.0 (s/x=160) N=3000: worst R found=4.1861e+01, T_(n-1)=1.3972e+12, R/T=0.0000, log(R)/(n-1)=0.0593
+   extremal P: {'npar': 6, 'nirr': 6, 'reg_min': nan, 'reg_max': nan, 'irr_min': 3.7943129783214215e-11, 'irr_max': 2.0154225496955397e-09, 'mass_irr': 1.0}
+   random  P: {'npar': 6, 'nirr': 6, 'reg_min': nan, 'reg_max': nan, 'irr_min': 0.7651763066020032, 'irr_max': 1.2307667635280284, 'mass_irr': 1.0}
+m=8 s=8 n=64 x=0.05 D=  160.0 (s/x=160) N=3000: worst R found=3.0725e+01, T_(n-1)=1.3972e+12, R/T=0.0000, log(R)/(n-1)=0.0544
+   extremal P: {'npar': 25, 'nirr': 25, 'reg_min': nan, 'reg_max': nan, 'irr_min': 0.25680416368502174, 'irr_max': 1.1480376033107793, 'mass_irr': 1.0}
+   random  P: {'npar': 25, 'nirr': 25, 'reg_min': nan, 'reg_max': nan, 'irr_min': 0.7568190991660977, 'irr_max': 1.1766591706498533, 'mass_irr': 1.0}
+m=8 s=8 n=64 x=0.05 D=  640.0 (s/x=160) N=8960: worst R found=1.8251e+01, T_(n-1)=1.3972e+12, R/T=0.0000, log(R)/(n-1)=0.0461
+   extremal P: {'npar': 101, 'nirr': 32, 'reg_min': 0.9782864986444411, 'reg_max': 1.0224339282290833, 'irr_min': 0.7952397356100591, 'irr_max': 1.1761467289235483, 'mass_irr': 0.7776580718922296}
+   random  P: {'npar': 101, 'nirr': 7, 'reg_min': 0.9674234724763027, 'reg_max': 1.030616907658318, 'irr_min': 0.916462884585781, 'irr_max': 1.027693399347404, 'mass_irr': 0.0780713785438248}

@@ -1,0 +1,12 @@
+m=4 s=4 n=16 x=0.05 D=   20.0 (s/x=80) N=3000: worst R found=5.2251e+01, T_(n-1)=4.5959e+02, R/T=0.1137, log(R)/(n-1)=0.2637
+   extremal P: {'npar': 3, 'nirr': 3, 'reg_min': nan, 'reg_max': nan, 'irr_min': 0.0008304829933984643, 'irr_max': 0.009573489017184768, 'mass_irr': 1.0}
+   random  P: {'npar': 3, 'nirr': 3, 'reg_min': nan, 'reg_max': nan, 'irr_min': 0.8265224105908205, 'irr_max': 0.9835671185004171, 'mass_irr': 1.0}
+m=4 s=4 n=16 x=0.05 D=   80.0 (s/x=80) N=3000: worst R found=3.0879e+00, T_(n-1)=4.5959e+02, R/T=0.0067, log(R)/(n-1)=0.0752
+   extremal P: {'npar': 12, 'nirr': 12, 'reg_min': nan, 'reg_max': nan, 'irr_min': 0.5148692829172444, 'irr_max': 1.0435704782007376, 'mass_irr': 1.0}
+   random  P: {'npar': 12, 'nirr': 11, 'reg_min': 1.0056183577545381, 'reg_max': 1.0056183577545381, 'irr_min': 0.9403174536842042, 'irr_max': 1.307482335755069, 'mass_irr': 0.8904297700969517}
+m=4 s=4 n=16 x=0.05 D=  320.0 (s/x=80) N=3000: worst R found=2.4247e+00, T_(n-1)=4.5959e+02, R/T=0.0053, log(R)/(n-1)=0.0590
+   extremal P: {'npar': 50, 'nirr': 24, 'reg_min': 0.9783057953470135, 'reg_max': 1.02303023445047, 'irr_min': 0.5049777460833577, 'irr_max': 1.1849639643813843, 'mass_irr': 0.3250213748936007}
+   random  P: {'npar': 50, 'nirr': 10, 'reg_min': 0.9849857367258906, 'reg_max': 1.038514677965061, 'irr_min': 1.0011176648651534, 'irr_max': 1.0804219775821675, 'mass_irr': 0.10540311858508071}
+m=4 s=4 n=16 x=0.05 D= 1280.0 (s/x=80) N=7680: worst R found=2.6316e+00, T_(n-1)=4.5959e+02, R/T=0.0057, log(R)/(n-1)=0.0645
+   extremal P: {'npar': 203, 'nirr': 23, 'reg_min': 0.9782315163975945, 'reg_max': 1.006326181034038, 'irr_min': 0.9431611083083793, 'irr_max': 1.0143014269668058, 'mass_irr': 0.005597120064695221}
+   random  P: {'npar': 203, 'nirr': 0, 'reg_min': 0.9807790764042983, 'reg_max': 1.0013120440902088, 'irr_min': nan, 'irr_max': nan, 'mass_irr': 0.0}
