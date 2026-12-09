@@ -1,0 +1,9 @@
+lambda_0 = 0.4:  xi_1 <= 3.395340649   xi_2 <= 5.498517263   xi_3 <= 99.63893372
+    four suprema in xi_3 (before dividing the last by S_-): 33.195749, 7.7561437, 1.6656803, 51.905226
+    paper (Table 1): xi_1 3.3954, xi_2 5.5007, xi_3 100.87
+    paper (proof of Lemma 5.8): suprema at most 33.29, 7.83, 1.67, 52.87; confirmed: True
+    all three Table 1 values confirmed (enclosure upper end <= paper value): True
+lambda_0 = 0.5:  xi_1 <= 5.045241697   xi_2 <= 8.383925832   xi_3 <= 211.7831494
+    four suprema in xi_3 (before dividing the last by S_-): 61.809928, 13.796488, 2.2494342, 114.80116
+    paper (Table 1): xi_1 5.0453, xi_2 8.3880, xi_3 214.65
+    all three Table 1 values confirmed (enclosure upper end <= paper value): True

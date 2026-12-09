@@ -1,0 +1,12 @@
+(1) d_theta Xi    printed formula minus D_theta Xi           : 0
+    d_u^2 Xi      printed formula minus D_u D_u Xi           : 0
+    d_theta^2 Xi  printed formula minus D_theta D_theta Xi   : 0
+(4) disc values: d_theta Xi = d_theta^2 Xi = 0, d_u^2 Xi = (Xi^B)'' = -3(1+4u^2)(1-u^2)^(-7/2): ok
+(2) derivative rules beta_theta = b/(PS) = 1 + U/(PS), beta_u = -1/(PS), D_theta U = V - P_1 beta_theta S, D_theta S, D_theta C, U and V expressions: ok
+(3) Lemma 5.5: h^4(g^2+2g'^2-gg'') = F^2 h r (1+e_1), g', g'' formulas, q o psi = F^4/(q(1+e_1)): ok
+    det(y,y') = g^2, det(y',y'') = g^2+2g'^2-gg'', det(x,x') = r h, det(x',x'') = r^2: ok
+(5) sigma_0^2 = -11/128 + pi**2/96 ; paper: -11/128 + pi**2/96 ; diff: 0
+    sigma_1^2 - (3/8 + 4 sigma_0^2) = 0
+    sigma_a^2 = -3/128 + pi**2/384 ; paper (pi^2/3-3)/128 diff: 0  numeric 0.00226459479450354
+    sigma_b^2 - (1/8 + 4 sigma_a^2) = 0  numeric 0.134058379178014
+    numeric: sigma_0^2 = 0.0168708791780142  sigma_1^2 = 0.442483516712057

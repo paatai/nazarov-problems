@@ -1,0 +1,2 @@
+lambda_0 = 0.4: P-box encloses [1-eta0, 1+eta0]: True; [-ETA0, ETA0] encloses [-eta0, eta0]: True; alpha range encloses I_alpha: True (margins 1.00e-12, 1.00e-12); grid covers it: True
+lambda_0 = 0.5: P-box encloses [1-eta0, 1+eta0]: True; [-ETA0, ETA0] encloses [-eta0, eta0]: True; alpha range encloses I_alpha: True (margins 1.00e-12, 1.00e-12); grid covers it: True

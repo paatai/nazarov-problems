@@ -1,0 +1,8 @@
+global mp.prec = 53
+g0 enclosure  [0.199579764922801744519986755222, 0.199579764922801744519986755222]
+true range    [0.199579764922801739453404792344, 0.199579764922801739453404792344]
+lower end ok: False  upper end ok: True
+width of returned interval: 0.0 (an outward 1e-35 widening would give >= 2e-35)
+asin(0.4): enclosure [0.4115168460674880623884064, 0.4115168460674880623884064], true 0.4115168460674880436117905, lower ok False, upper ok True
+asin(0.5): enclosure [0.5235987755982989266811956, 0.5235987755982989266811956], true 0.5235987755982988730771072, lower ok False, upper ok True
+random point arguments: 4000 of 4000 enclosures miss the true value

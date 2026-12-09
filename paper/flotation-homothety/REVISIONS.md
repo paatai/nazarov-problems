@@ -256,3 +256,13 @@ print(f"  324 * C_F * 2e-6    = {324 * CF * 2e-6:.10f}")
   changed and where", and a new section "Version 2: paper audits and revision 1". Line 538 (now 548) was changed as in 1(d).
 - The version-1 record above the heading "# Version 2" is unchanged (its 415 lines still have md5
   b2fec6052578df270d31a0a00737043b).
+
+## Version 3, revision 1 (2026-12-08 20:47 PT, coordinator)
+Applied with the auditors' exact texts (`AUDIT_paper_1_v3.md`, `AUDIT_paper_2_v3.md`):
+- Audit 1 Fix 1: §1.7 (l. 164) replaced by auditor 1's shorter paragraph.
+- Audit 1 Fix 2 = audit 2 R2: (SA) typeset with `equation*` (it reused the hyperlink anchor of (5.2); the log's only warning).
+- Audit 1 Fix 3 = audit 2 R3: abstract, "valid for every origin-symmetric convex body with a $C^3$ support function and positive radius of curvature" (auditor 2's wording).
+- Audit 2 R1: $C_4\le357.5728$ (the computed bound is 357.5727253).
+- Audit 2 R4: `code/chain_interval.py`, the 10⁻³⁵ widening now inside `mp.workdps(60)`; rerun output identical to `chain_interval_output.txt`.
+No other change. Clean build, 27 pp.
+

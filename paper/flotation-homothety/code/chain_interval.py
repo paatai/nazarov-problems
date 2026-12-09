@@ -36,8 +36,9 @@ def _mono(f, x, increasing):
     from mpmath import mp
     with mp.workdps(60):
         ya, yb = f(mpf(x.a)), f(mpf(x.b))
-    lo_, hi_ = (ya, yb) if increasing else (yb, ya)
-    return iv.mpf([lo_ - mpf('1e-35'), hi_ + mpf('1e-35')])
+        lo_, hi_ = (ya, yb) if increasing else (yb, ya)
+        lo_, hi_ = lo_ - mpf('1e-35'), hi_ + mpf('1e-35')
+    return iv.mpf([lo_, hi_])
 
 
 def iacos(x):

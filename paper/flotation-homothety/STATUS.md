@@ -739,7 +739,7 @@ one required fix, the same in both.
 
 # Version 3
 
-**Version 3: draft (awaiting two paper audits)**
+**Version 3, revision 1 — awaiting confirmation by both paper auditors (2026-12-08 20:47 PT, revision by the coordinator: audit 1 Fixes 1–3 (§1.7 replaced by auditor 1's paragraph; (SA) as equation*; abstract hypothesis) and audit 2 R1–R4 (C₄ ≤ 357.5728; the same equation* fix; the abstract with auditor 2's wording "every origin-symmetric convex body with a C³ support function and positive radius of curvature"; the 10⁻³⁵ widening inside mp.workdps(60) in code/chain_interval.py, output unchanged); `main.tex` md5 abbcc99a2476c24970b0ffb612e66b9b, `main.pdf` md5 dda3b16f1dc5921607d0362f96b3a06b (27 pp.; four pdflatex passes with SOURCE_DATE_EPOCH=1796791200 and FORCE_SOURCE_DATE=1; log clean); see REVISIONS.md, "Version 3, revision 1". History: Version 3: draft (awaiting two paper audits)**
 
 Written on 2026-12-09, finished 04:20 UTC by the system clock. The writer performed no git write operations. Only the
 read-only `status`, `log` and `show` were used; `git show` extracted the version-2 `main.tex` into /tmp to read its label
