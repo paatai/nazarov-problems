@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-09 08:30 PT (= 16:30 UTC; hour ~85 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-09 10:04 PT (= 18:04 UTC; hour ~87 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -1192,6 +1192,14 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - Launched 09:17 PT (load back to 0.1): barker-larman-planar (N116) constructor E (bc-28cb302a…; L*₂ uniform truncation lemma first, then an
   a-posteriori Nash–Moser with explicit constants; an exact counterexample would answer N116) and reflectionless-products (N060) third pass
   (bc-0fc87e20…; half-line classification for intermediate growth, or a non-product reflectionless measure).
+
+## Twenty-sixth wave (launched 2026-12-09 10:04 PT; ~3 h time box, ≤ 2 cores at nice 10, save within 20 min; all STILL OPEN)
+- ad-regular-zbar-kernel (N053, third pass): constructor C (bc-fe8d1b19…): self-similar sets with touching cells (OSC), else a non-self-similar class.
+- rademacher-exponent (N080, fourth pass): constructor D (bc-9f1d01a7…): the distributional inequality with exponent 3 for all subsets, or a
+  larger class / an obstruction / a lower-bound search.
+- boundary-doubling-lipschitz (N099, third pass): constructor C (bc-f0d0d06e…): log-spiral vertices (Mellin–Floquet spectral gap), then C¹ in ℝ³.
+- heat-smoothing-real (N213, Mendel–Naor heat smoothing, real case): note-writer + constructor A (bc-54243146…): large-time regime via
+  hypercontractivity, special classes (symmetric, few coordinates, d ≥ n − O(1)), numerics.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
