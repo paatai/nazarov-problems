@@ -1,0 +1,107 @@
+(1) Certified decimal inequalities (mpmath.iv, 50 digits)
+    b_1.24 in [1.691188649329, 1.691188649329]
+    (m M)^(1/4), L = 1.24 in [0.8885793226796, 0.8885793226796]
+    b_3 in [1.06066017178, 1.06066017178]
+    (m M)^(1/4), L = 3 in [0.6419487634702, 0.6419487634702]
+    printed b_1.24 = 1.69118...: True
+    b_1.24^(1/2) < 1.3005: True
+    printed (m_1.24 M_1.24)^(1/4) = 0.88857...: True
+    printed b_3 = 1.06066...: True
+    b_3 = (9/8)^(1/2): True
+    printed (m_3 M_3)^(1/4) = 0.64194...: True
+    (m_L M_L)^(1/4) = 2/(pi L)^(1/2) (1 - L^-2)^(1/8) equals ((4/(pi L))^2 (1 - L^-2)^(1/2))^(1/4), L = 1.24: True
+  case D <= 1.17(n+1), L = 1.24
+    0.62 * 1.17 = 0.7254 (exact rational arithmetic): True
+    r_theta in [0.4296559589621, 0.4296559589621]
+    (35/36)^(1/2) > 0.98: True
+    r_theta < 0.42966: True
+    r = theta/(2 - theta r): True
+    1/(1-r) + r/(3(1-r)^2) in [2.193604456243, 2.193604456243]
+    b_1.24 (1/(1-r) + r/(3(1-r)^2)) < 3.7098: True
+    b_1.24 < 3.7098: True
+    3.7098 (m_1.24 M_1.24)^(1/4) < 3.2965: True
+  case D > 1.17(n+1), L = 3
+    1.5 * 1.17 = 1.755 and 3 * 1.755 = 5.265 (exact rational arithmetic): True
+    0.62 < phi_0 (cos 0.62 > 1/3): True
+    sin(phi_0 - 0.62) in [0.5736535808445, 0.5736535808445]
+    1/1.755 in [0.5698005698006, 0.5698005698006]
+    phi_0 - 0.62 > 0 and pi - phi_0 + 0.62 < pi (cos(0.62) < 1): True
+    printed sin(phi_0 - 0.62) = 0.57365...: True
+    printed 1/1.755 = 0.56980...: True
+    sin(phi_0 - 0.62) > 1/1.755: True
+    a(0.62) in [2.859956801903, 2.859956801903]
+    printed a(0.62) = 2.85995...: True
+    a(0.62) < 2.86: True
+    (2/(5.265 pi))^(1/2) (1 - 1.755^-2)^(-1/4) in [0.383585600224, 0.383585600224]
+    Watson term < 0.3836: True
+    2.86 + 2*0.3836*b_3 < 3.6738: True
+    arcsin(1/1.755) < 0.606263154913 (sin(0.606263154913) > 1/1.755) and > 0.606263154912: True
+    (4/pi)(arcsin v - v(1-v^2)^(1/2)) at v = 1/1.755 in [0.1757207180786, 0.1757207180799]
+    printed value 0.175720...: True
+    (4/pi)(arcsin v - v(1-v^2)^(1/2)) < 0.17573: True
+    1 - 0.17573 = 0.82427 (exact rational arithmetic): True
+    (1 + 3.6738)/0.82427^(1/2) < 5.1480: True
+    b_3 < 5.1480: True
+    5.1480 (m_3 M_3)^(1/4) < 3.3048: True
+    (9/8)^(1/4) < 3.3048 < 3.31 and 3.2965 < 3.31: True
+  Proposition 7.2 (delta = 0.2)
+    sin(phi_0 - 0.2) in [0.8577925206761, 0.8577925206761]
+    0.2 < phi_0: True
+    printed sin(phi_0 - 0.2) = 0.85779...: True
+    sin(phi_0 - 0.2) > 4/(3*1.56): True
+    1.5*1.56 = 2.34 and 2.34 * 4/(3*1.56) = 2 (exact rational arithmetic): True
+    b_3 (1 + a(0.2)) in [4.569575290933, 4.569575290933]
+    printed b_3(1 + a(0.2)) = 4.5695...: True
+    b_3 (1 + a(0.2)) < 4.6: True
+    sin(phi_0) = (8/9)^(1/2) = 1/b_3: True
+  all 39 certified checks True: True
+
+(2) Lemma 6.6, brute force over all admissible (p, q): for fixed (Lambda, phi, delta) the admissible p are p >= -M,
+    M = floor(Lambda min_{|psi - phi| <= delta} sin psi); all q >= p; partial sums from scipy jv (checked against mpmath)
+    700 instances; Lambda in [0.3, 250], delta up to min(phi, pi - phi, 1.45), one third of them with delta near its maximum
+    |sum_k c_k e^(ik phi) - e^(i Lambda cos phi)| <= 8.8e-14;  max |scipy jv - mpmath| on spot values 3.1e-15
+    worst |A_pq| / a(delta) = 0.3806 at (Lambda, phi, delta, M) = (1.242, 1.6618, 0.3560, 1)
+    worst |A_pq| / ((2/pi)[log cot(delta/4) + 2 + delta]) = 0.3810
+
+(3) The bound mentioned after Lemma 6.6: N(delta) against (2/pi)(2 + delta), and the comparison with a(delta)
+    delta = 0.0010: N = 1.0003184, (2/pi)(2+delta) = 1.2738762; a(delta) = 6.554032, sharper = 6.554032
+    delta = 0.2000: N = 1.0661975, (2/pi)(2+delta) = 1.4005635; a(delta) = 3.308237, sharper = 3.307175
+    delta = 0.6200: N = 1.2224462, (2/pi)(2+delta) = 1.6679438; a(delta) = 2.859957, sharper = 2.849686
+    delta = 1.0000: N = 1.3853355, (2/pi)(2+delta) = 1.9098593; a(delta) = 2.805975, sharper = 2.778942
+    delta = 1.5708: N = 1.6720134, (2/pi)(2+delta) = 2.2732395; a(delta) = 2.902976, sharper = 2.834339
+    min over the grid of (2/pi)(2+delta) - N(delta) = 0.273558 (> 0); min of a(delta) - sharper = 2.653e-08 (>= 0)
+
+(4) Lemma 6.9(b): J_nu(Lambda) > 0 and J_{nu+1}/J_nu <= r_theta for n+1 <= nu <= n+60, 0 < Lambda <= theta(n+1)
+    theta = 0.7254: r_theta = 0.4296560; all J_nu > 0: True; max ratio = 0.4244976; ratio <= r_theta: True
+    theta = 0.9: r_theta = 0.6267890; all J_nu > 0: True; max ratio = 0.6118156; ratio <= r_theta: True
+    theta = 0.98: r_theta = 0.8173495; all J_nu > 0: True; max ratio = 0.7653636; ratio <= r_theta: True
+
+(5) Case D > 1.17(n+1), L = 3: Watson for nu in {n, n+1}, step (iii), and the true sizes against the proved bounds
+    16 values of n in [2, 1024], 12 values of Lambda/(1.755(n+1)) in [1, 30]
+    Watson J^2 + Y^2 <= 2/(pi (Lambda^2 - nu^2)^(1/2)): True (max ratio 1.0000000000); max |J_nu| = 0.3125 (bound 0.3836)
+    step (iii) sum_(k<n)|gamma_k|^2 <= (4/pi)(arcsin v - v(1-v^2)^(1/2)) < 0.17573: True; max sum = 0.0882
+    max sup_I |S_n| = 0.2055 (bound 3.6738); max sup_I |g| = 1.2222 (bound 5.1480); all within bounds: True
+
+(6) Lemma 6.5 at random parameters (mpmath, 40 digits)
+    max |S_n(cos phi) - (A_(n-1)(phi) - c_n U_(n-2) - c_(n+1) U_(n-1))| = 9.42e-40
+
+(7) Theorem D by quadrature: Gram-Schmidt of 1, x, ..., x^(n-1), e_D in L^2(W_L) from monomials (60 digits)
+    n in {2,3,5,8}, D/(n+1) in {0.02, 0.3, 0.8, 1.17, 1.170001, 1.4, 2.5, 6} (L = 1.24 up to 1.17, L = 3 above)
+    max |<u_i,u_j> - delta_ij| = 1.56e-61;  max |u_k - U_k o t_L| on 401 points of I = 2.02e-57
+    max |u_n - e^(iD/2) R(t_L)/||R||| (Lemma 6.3(c)) = 9.15e-33
+    max sup_I |g|: 1.60144 for L = 1.24 (bound 3.7098), 1.22221 for L = 3 (bound 5.1480); max C of (6.2) = 1.50276 (< 3.31)
+    rescaled weight lambda W_L, lambda = (m_L M_L)^(-1/2), on 30001 points of [-1.5, 2.5], against Definition 1.2 with C = 3.31:
+      L = 1.24: min_I = 0.768960 (b_L^(-1/2) = 0.768960, need >= 1/3.31 = 0.302115), max = 1.300457 (b_L^(1/2) = 1.300457, need <= 3.31), max outside 3I = 0.0
+      L = 3.0: min_I = 0.970984 (b_L^(-1/2) = 0.970984, need >= 1/3.31 = 0.302115), max = 1.029884 (b_L^(1/2) = 1.029884, need <= 3.31), max outside 3I = 0.0
+
+(8) Proposition 7.2: Pi(e^(i Lambda t) U_l) by quadrature against (7.3); sizes on [-1/3, 1/3] (30 digits)
+    n in {3, 6, 10}, D/n in {1.56, 2, 3}, l in {0, n/2, n-1}, 41 points of [-1/3, 1/3]
+    max |X_kl(quadrature) - (c_(k-l) - c_(k+l+2))| = 4.74e-31;  max |direct - (7.3)| = 1.12e-30
+    max |Pi(e U_l)| = 0.49333 (bound b_3 a(0.2) = 3.5089);  max |r_l| = 1.1467 (bound 4.5696)
+
+(9) Two clusters, W_0, n = 32: cross-Gram matrix by quadrature, Cholesky, values at the reported grid points
+    D = 3n: |u_55(x)| at x = 56/4800 = 1.24650009 (script: 1.2465); max over the 64 functions at this x: 1.24650009 (function 55); neighbours x = 55, 57/4800: 1.24645, 1.24647; |120 - 160 digits| <= 1.23e-117; min diag of Cholesky 0.466
+    D = 4n: |u_50(x)| at x = 96/4800 = 1.196615344 (script: 1.1966); max over the 64 functions at this x: 1.196615344 (function 50); neighbours x = 95, 97/4800: 1.19661, 1.19652; |120 - 160 digits| <= 4.16e-119; min diag of Cholesky 0.667
+    D = 6n: |u_62(x)| at x = 275/4800 = 1.156419683 (script: 1.1564); max over the 64 functions at this x: 1.156419683 (function 62); neighbours x = 274, 276/4800: 1.15636, 1.1563; |120 - 160 digits| <= 6.64e-120; min diag of Cholesky 0.852
+
+total time 13.4 s

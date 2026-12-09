@@ -1,0 +1,3 @@
+min ||R||^2 above the switch, n in [2, 64] and {96, 128, 192, 256, 512, 1024}, D/(1.17(n+1)) in (1, 8]: 0.9145 at n = 17, D/(n+1) = 1.1837
+max sup_I|g| above the switch, n in [2, 40], D/(1.17(n+1)) in (1, 1.6]: 1.2196 at n = 5, D/(n+1) = 1.1729
+(n, max, at D/(n+1)) with max > 1.21: [(5, np.float64(1.2196), np.float64(1.1729))]

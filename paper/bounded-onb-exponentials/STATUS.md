@@ -1,6 +1,6 @@
 # Status — paper/bounded-onb-exponentials
 
-## Version 2: draft (awaiting two paper audits)
+## Version 2, revision 1 — awaiting confirmation by both paper auditors (2026-12-08 23:04 PT, revision by the coordinator: both v2 audits PASS WITH FIXES; applied audit 2's R1 (Remark 6.10(b) numerical), R2 (abstract and §1.3: complement of the first cluster), R3 (the eight n values), audit 1's fix 1b ("appears to be needed"), fix 2 (r_θ = 0.4296559…, product 3.709798…) and fix 4 (§7, bound not uniform in D/n; none for l = n−1 when D ≤ √2 n); `main.tex` md5 0ac9d8b1cddce863d3d1eb849e22dcd2, `main.pdf` md5 4d49af7d1448479df3af4734e648260a, 18 pp., four pdflatex passes, no warnings; see REVISIONS.md "Version 2, revision 1"). History: Version 2: draft (awaiting two paper audits)
 
 - Written 2026-12-09 in place of version 1 (`main.tex`, `main.pdf`). The record of version 1 (FINAL, 13 pp.) is kept
   below, unchanged except that its section headings now say "Version 1"; its numbering is that of version 1.

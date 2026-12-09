@@ -178,3 +178,14 @@ The following entries were updated:
   and its runtime);
 - the audit record (both paper audits and revision 1);
 - the status, which is now "revision 1 — awaiting confirmation by both paper auditors".
+
+## Version 2, revision 1 (2026-12-08 23:04 PT, coordinator)
+Applied with the auditors' exact texts (`AUDIT_paper_1_v2.md`, `AUDIT_paper_2_v2.md`):
+- Remark 6.10(b): "is, numerically, not uniformly bounded (we do not prove this): in part~(6), the maximum of" (audit 2 R1; audit 1 fix 1a).
+- §1.3: "The switch appears to be needed" (audit 1 fix 1b).
+- Proof of Theorem D: r = r_θ = 0.4296559…; B_g ≤ … = 3.709798… < 3.7098 (audit 1 fix 2).
+- Abstract and §1.3: the bounded basis spans the orthogonal complement of the first cluster in the span of both clusters (audit 2 R2 a, b; audit 1 fix 3).
+- Remark 6.10(a): n ∈ {2, 3, 4, 8, 16, 64, 256, 1024} (audit 2 R3; audit 1 fix 5).
+- §7, last sentence: no bound uniform in D/n for D < 1.56n; for √2 n < D < 1.56n a bound depending on D/n; none for l = n − 1 when D ≤ √2 n (audit 1 fix 4 wording; audit 2 R4).
+No other change. Clean build, 18 pp.
+

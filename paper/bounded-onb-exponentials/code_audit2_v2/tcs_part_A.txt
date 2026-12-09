@@ -1,0 +1,12 @@
+part A: 1500 bits, 4801 grid points of I (worker gs_grid_max of two_cluster_semicircle.py)
+n =   32  D/n = 3.00:  max = 1.2465  (function   55, x = 0.01167)  largest ball radius 0.0e+00     12.5 s   [midpoint 1.2465000904259864]
+n =   32  D/n = 4.00:  max = 1.1966  (function   50, x = 0.02000)  largest ball radius 0.0e+00     12.4 s   [midpoint 1.1966153439678702]
+n =   32  D/n = 6.00:  max = 1.1564  (function   62, x = 0.05729)  largest ball radius 0.0e+00     12.4 s   [midpoint 1.1564196833915785]
+n =   64  D/n = 3.00:  max = 1.3071  (function  117, x = 0.04063)  largest ball radius 0.0e+00     30.1 s   [midpoint 1.3071035305190977]
+n =   64  D/n = 4.00:  max = 1.2290  (function  127, x = 0.03375)  largest ball radius 0.0e+00     30.5 s   [midpoint 1.228972923900382]
+n =   64  D/n = 6.00:  max = 1.1541  (function  112, x = 0.02958)  largest ball radius 0.0e+00     29.8 s   [midpoint 1.1541381046624695]
+n =  128  D/n = 3.00:  max = 1.3212  (function  249, x = 0.00187)  largest ball radius 0.0e+00     81.0 s   [midpoint 1.321180111631316]
+n =  128  D/n = 4.00:  max = 1.2395  (function  251, x = 0.00542)  largest ball radius 0.0e+00     80.2 s   [midpoint 1.239503177250379]
+n =  128  D/n = 6.00:  max = 1.1663  (function  237, x = 0.01750)  largest ball radius 0.0e+00     76.0 s   [midpoint 1.166341927247355]
+n =  256  D/n = 3.00:  max = 1.3543  (function  510, x = 0.00708)  largest ball radius 3.2e-168    274.0 s   [midpoint 1.3543498369400175]
+wall time 350.2 s with 2 worker processes
