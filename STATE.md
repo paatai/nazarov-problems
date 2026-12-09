@@ -1376,6 +1376,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Hostile A done (13:50 PT, bc-23652438…): no [proved] claim false; S1 (serious, novelty): the partition lemma is the Bennett–Sharpley tiling problem —
   exact tilings fail (Trotter 1985: square with two tiny holes; polycube balls n ≥ 3), the fractional FPL survives 134 adversarial sets; m1–m10 minor.
   **VERIFIED → N029 PARTIAL (modest)** (13:52 PT; AUDIT.md created; problems.yaml, sheet, NOTE, README updated). Paper v1 writer launched.
+  Paper v1 drafted (14:19 PT; 12 pp.; md5 e0cb2ad0… / 48462aef…; clean build; flagged: Trotter/Bennett–Sharpley content from the hostile's reading only;
+  Bergh–Burenkov–Persson title unverified; Table 2 R_t at t = 1/2, 1/10 new (‡); MILP partitions floating-point (7 exact); copied hostile scripts edited only
+  in import paths/docstrings). Source, STATUS, code committed (PDF held back; 5ee93ba5); paper audits launched.
 - cantor-sums-measure (N190 = P058-Q3, Leb(C_a + C_b) > 0 in the mysterious region; Pisot λ): note-writer + constructor A (bc-5528a556…): exact
   literature map of interval results beyond thickness, computer-assisted interval certification (recurrent-compact-set criterion) for explicit
   pairs/boxes such as (1/4, 1/3), numerics for (b).
