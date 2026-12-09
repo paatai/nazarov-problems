@@ -1,0 +1,58 @@
+(1) constants
+  kappa = 3.414213562, 4kappa = 13.656854, 2kappa^2 = 23.313708, sqrt2 kappa = 4.8284271, (1+pi^2/6)/pi = 0.8419086618
+  at stated parameters: C_B(0.0171, 0.122) = 251.55229, C_C(0.0335) = 61.935193, C_D(0.0167, 0.1201) = 260.06879
+  grid minimum C_B = 251.55162 at (eta, eps) = (0.01705, 0.12200)
+  grid minimum C_D = 260.06856 at (eta, eps) = (0.01665, 0.12010)
+  grid minimum C_C = 61.935155 at eta = 0.03347
+  Theorem A: C_B + C_C = 313.48678
+
+(2) Lemma 2.6 on a grid
+  min over grid of (bound - J) = 1.11107e-11 at (K, d, J, bound) = (100000, 3.0, 3.3332888896296133e-06, 3.33330000033333e-06)
+  E_1(1/2) = 0.5597735948
+
+(3) J-sums with delta = eps^2/(l+i) (the quantity bounded in Thm B(c), Thm D)
+  eps=0.05: bound=408.4615; max S/bound over a<=4000, l<=1e6: 0.0457; samples (a,l,S): [(200, 0, 17.9298), (200, 10000, 0.2045), (1000, 0, 18.5182), (1000, 10000, 0.8331), (4000, 0, 18.6571), (4000, 10000, 2.497)]
+  eps=0.12: bound=76.1550; max S/bound over a<=4000, l<=1e6: 0.1391; samples (a,l,S): [(200, 0, 10.4327), (200, 10000, 0.1699), (1000, 0, 10.5658), (1000, 10000, 0.6666), (4000, 0, 10.5922), (4000, 10000, 1.9122)]
+  eps=0.2: bound=30.6889; max S/bound over a<=4000, l<=1e6: 0.2333; samples (a,l,S): [(200, 0, 7.0963), (200, 10000, 0.1497), (1000, 0, 7.1488), (1000, 10000, 0.57), (4000, 0, 7.1589), (4000, 10000, 1.5759)]
+  eps=0.5: bound=7.8563; max S/bound over a<=4000, l<=1e6: 0.3930; samples (a,l,S): [(200, 0, 3.0737), (200, 10000, 0.1136), (1000, 0, 3.0856), (1000, 10000, 0.3996), (4000, 0, 3.0879), (4000, 10000, 1.0)]
+  eps=0.9: bound=3.9153; max S/bound over a<=4000, l<=1e6: 0.4142; samples (a,l,S): [(200, 0, 1.6139), (200, 10000, 0.0909), (1000, 0, 1.6204), (1000, 10000, 0.2956), (4000, 0, 1.6216), (4000, 10000, 0.6724)]
+
+(4) Hilbert sum of Theorem C(c)
+  a=     1: sum = 0.318310 (+ tail <= 1.6e-08); bound (H_a/a + pi^2/6)/pi = 0.841909
+  a=     2: sum = 0.397887 (+ tail <= 3.2e-08); bound (H_a/a + pi^2/6)/pi = 0.762331
+  a=     3: sum = 0.433255 (+ tail <= 4.8e-08); bound (H_a/a + pi^2/6)/pi = 0.718121
+  a=    10: sum = 0.493306 (+ tail <= 1.6e-07); bound (H_a/a + pi^2/6)/pi = 0.616831
+  a=   100: sum = 0.520430 (+ tail <= 1.6e-06); bound (H_a/a + pi^2/6)/pi = 0.540111
+  a=  1000: sum = 0.523265 (+ tail <= 1.6e-05); bound (H_a/a + pi^2/6)/pi = 0.525981
+  a= 10000: sum = 0.523408 (+ tail <= 1.6e-04); bound (H_a/a + pi^2/6)/pi = 0.523910
+  a=100000: sum = 0.522010 (+ tail <= 1.6e-03); bound (H_a/a + pi^2/6)/pi = 0.523637
+
+(5) misc
+  Li2(1) = 1.64493406685, pi^2/6 = 1.64493406685
+  max_(0,1/2] t log(1+1/t)+log(1+t) = 0.954771 at t=0.5000 (claimed <= 0.955)
+  ||v_d - 1||_2^2 numeric = 0.0049751244, d/(2+d) = 0.0049751244; max|v_d| on T = 0.995025
+  ||v_d - 1||_2^2 numeric = 0.0476190476, d/(2+d) = 0.0476190476; max|v_d| on T = 0.952381
+  ||v_d - 1||_2^2 numeric = 0.3333333333, d/(2+d) = 0.3333333333; max|v_d| on T = 0.666667
+
+(6) Bessel constant (Lemma 2.2): max eigenvalue of [sinc(mu_k - mu_l)]
+  max eigenvalue over 300 random 1-separated sets (m <= 400): 1.972623 (Selberg bound 2)
+  two blocks Z-run + (Z+1/2)-run, M=50: eigenvalues in [0.4087, 1.5913]
+  two blocks Z-run + (Z+1/2)-run, M=200: eigenvalues in [0.3297, 1.6703]
+  two blocks Z-run + (Z+1/2)-run, M=800: eigenvalues in [0.2705, 1.7295]
+
+(7) Lemma R for non-polynomial h in H^infty (mpmath)
+  exp(-0.3(1+z)/(1-z)) (singular inner)    s=0.37 : |lhs-rhs| = 9.21e-14, |lhs| = 0.653399
+  exp(-0.3(1+z)/(1-z)) (singular inner)    s=1.5  : |lhs-rhs| = 0.0, |lhs| = 0.195132
+  exp(-0.3(1+z)/(1-z)) (singular inner)    s=2.9  : |lhs-rhs| = 1.85e-32, |lhs| = 0.0323233
+  exp(-0.3(1+z)/(1-z)) (singular inner)    s=3.0  : |lhs-rhs| = 5.15e-32, |lhs| = 0.0
+  exp(-0.3(1+z)/(1-z)) (singular inner)    s=7.25 : |lhs-rhs| = 5.55e-32, |lhs| = 0.0304215
+  (1+z)/(1+z+0.01) * exp(-0.5 z)           s=0.37 : |lhs-rhs| = 1.23e-13, |lhs| = 0.886207
+  (1+z)/(1+z+0.01) * exp(-0.5 z)           s=1.5  : |lhs-rhs| = 4.93e-32, |lhs| = 0.269232
+  (1+z)/(1+z+0.01) * exp(-0.5 z)           s=2.9  : |lhs-rhs| = 2.47e-32, |lhs| = 0.0444175
+  (1+z)/(1+z+0.01) * exp(-0.5 z)           s=3.0  : |lhs-rhs| = 7.07e-32, |lhs| = 1.17902e-35
+  (1+z)/(1+z+0.01) * exp(-0.5 z)           s=7.25 : |lhs-rhs| = 4.31e-32, |lhs| = 0.0398061
+  1/(2-z) + log((3+z)/2)                   s=0.37 : |lhs-rhs| = 1.13e-13, |lhs| = 0.593812
+  1/(2-z) + log((3+z)/2)                   s=1.5  : |lhs-rhs| = 1.23e-32, |lhs| = 0.119937
+  1/(2-z) + log((3+z)/2)                   s=2.9  : |lhs-rhs| = 6.16e-33, |lhs| = 0.0163986
+  1/(2-z) + log((3+z)/2)                   s=3.0  : |lhs-rhs| = 2.59e-32, |lhs| = 3.47594e-35
+  1/(2-z) + log((3+z)/2)                   s=7.25 : |lhs-rhs| = 1.69e-32, |lhs| = 0.0125887

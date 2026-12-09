@@ -1,0 +1,47 @@
+NG = 524288; radial quadrature: 1464 nodes on [0, 1-1e-7]
+
+=== eta=0.0171, eps=0.122: E_eta=58.98, 4beta=0.579, L_up=23.512, down bound=1.830
+  Thm B a=  64 u=alt : sup=4.210 own=0.0570 (1/pi)int|h(-r)|/(1-r)=2.8667 Jsum=2.9213 |LemmaR-direct|<=4.3e-09 | leak(theta=0.5, 2^15 pts)=2.8182 | leak(theta=0.05, 2^15 pts)=0.4437 | leak(300 reals, gaps 1+Exp(.02))=1.0630
+  Thm B a=  64 u=one : sup=4.575 own=0.0445 (1/pi)int|h(-r)|/(1-r)=0.0794 Jsum=2.9213 |LemmaR-direct|<=4.4e-09 | leak(theta=0.5, 2^15 pts)=0.0594 | leak(theta=0.05, 2^15 pts)=0.0095 | leak(300 reals, gaps 1+Exp(.02))=0.0302
+  Thm B a=  64 u=rand: sup=2.243 own=0.0356 (1/pi)int|h(-r)|/(1-r)=0.2596 Jsum=2.9213 |LemmaR-direct|<=4.4e-09 | leak(theta=0.5, 2^15 pts)=0.2500 | leak(theta=0.05, 2^15 pts)=0.0396 | leak(300 reals, gaps 1+Exp(.02))=0.0838
+  Thm B a= 512 u=alt : sup=4.686 own=0.0610 (1/pi)int|h(-r)|/(1-r)=2.8869 Jsum=2.9482 |LemmaR-direct|<=5.0e-10 | leak(theta=0.5, 2^15 pts)=2.7031 | leak(theta=0.05, 2^15 pts)=0.4233 | leak(300 reals, gaps 1+Exp(.02))=0.4582
+  Thm B a= 512 u=one : sup=6.464 own=0.0483 (1/pi)int|h(-r)|/(1-r)=0.0131 Jsum=2.9482 |LemmaR-direct|<=5.4e-10 | leak(theta=0.5, 2^15 pts)=0.0077 | leak(theta=0.05, 2^15 pts)=0.0012 | leak(300 reals, gaps 1+Exp(.02))=0.0006
+  Thm B a= 512 u=rand: sup=2.428 own=0.0404 (1/pi)int|h(-r)|/(1-r)=0.3020 Jsum=2.9482 |LemmaR-direct|<=5.4e-10 | leak(theta=0.5, 2^15 pts)=0.2818 | leak(theta=0.05, 2^15 pts)=0.0441 | leak(300 reals, gaps 1+Exp(.02))=0.0478
+  Thm D a=  64 l=  100 u=alt : sup=0.490 own=0.0126 up(1000 reals)=0.2950 [Cor R' 0.7674, Jsum 0.7687] down(100 reals)=0.1609
+  Thm D a=  64 l=  100 u=rand: sup=0.138 own=0.0024 up(1000 reals)=0.0491 [Cor R' 0.1271, Jsum 0.7687] down(100 reals)=0.0167
+  Thm D a=  64 l= 3000 u=alt : sup=0.021 own=0.0005 up(1000 reals)=0.0147 [Cor R' 0.0542, Jsum 0.0543] down(3000 reals)=0.0198
+  Thm D a=  64 l= 3000 u=rand: sup=0.005 own=0.0001 up(1000 reals)=0.0023 [Cor R' 0.0084, Jsum 0.0543] down(3000 reals)=0.0033
+  Thm D a= 512 l= 1000 u=alt : sup=0.412 own=0.0075 up(1000 reals)=0.1377 [Cor R' 0.6844, Jsum 0.6854] down(1000 reals)=0.1666
+  Thm D a= 512 l= 1000 u=rand: sup=0.064 own=0.0005 up(1000 reals)=0.0055 [Cor R' 0.0211, Jsum 0.6854] down(1000 reals)=0.0027
+  Thm C a=    1 b= 512 u=alt : sup=5.573 own=0.0327 (bound 0.234) down=0.0139 (T0 part 0.0000; bound 1.241)
+  Thm C a=    1 b= 512 u=one : sup=5.573 own=0.0327 (bound 0.234) down=0.0139 (T0 part 0.0000; bound 1.241)
+  Thm C a=    1 b= 512 u=rand: sup=2.138 own=0.0205 (bound 0.234) down=0.0028 (T0 part 0.0000; bound 1.241)
+  Thm C a=   50 b= 512 u=alt : sup=2.374 own=0.0212 (bound 0.234) down=0.0111 (T0 part 0.0000; bound 1.241)
+  Thm C a=   50 b= 512 u=one : sup=2.374 own=0.0212 (bound 0.234) down=0.0111 (T0 part 0.0000; bound 1.241)
+  Thm C a=   50 b= 512 u=rand: sup=0.357 own=0.0041 (bound 0.234) down=0.0006 (T0 part 0.0000; bound 1.241)
+  Thm C a= 2000 b= 256 u=alt : sup=0.120 own=0.0009 (bound 0.234) down=0.0000 (T0 part 0.0000; bound 1.241)
+  Thm C a= 2000 b= 256 u=one : sup=0.120 own=0.0009 (bound 0.234) down=0.0000 (T0 part 0.0000; bound 1.241)
+  Thm C a= 2000 b= 256 u=rand: sup=0.021 own=0.0002 (bound 0.234) down=0.0000 (T0 part 0.0000; bound 1.241)
+
+=== eta=0.03, eps=0.25: E_eta=33.84, 4beta=1.117, L_up=6.762, down bound=2.749
+  Thm B a=  64 u=alt : sup=3.427 own=0.1542 (1/pi)int|h(-r)|/(1-r)=1.5953 Jsum=1.6361 |LemmaR-direct|<=4.3e-09 | leak(theta=0.5, 2^15 pts)=1.5714 | leak(theta=0.05, 2^15 pts)=0.2482 | leak(300 reals, gaps 1+Exp(.02))=0.7383
+  Thm B a=  64 u=one : sup=4.426 own=0.1050 (1/pi)int|h(-r)|/(1-r)=0.0255 Jsum=1.6361 |LemmaR-direct|<=4.4e-09 | leak(theta=0.5, 2^15 pts)=0.0152 | leak(theta=0.05, 2^15 pts)=0.0027 | leak(300 reals, gaps 1+Exp(.02))=0.0022
+  Thm B a=  64 u=rand: sup=2.216 own=0.1025 (1/pi)int|h(-r)|/(1-r)=0.2221 Jsum=1.6361 |LemmaR-direct|<=4.4e-09 | leak(theta=0.5, 2^15 pts)=0.2132 | leak(theta=0.05, 2^15 pts)=0.0340 | leak(300 reals, gaps 1+Exp(.02))=0.1022
+  Thm B a= 512 u=alt : sup=3.472 own=0.1612 (1/pi)int|h(-r)|/(1-r)=1.5809 Jsum=1.6233 |LemmaR-direct|<=5.4e-10 | leak(theta=0.5, 2^15 pts)=1.5281 | leak(theta=0.05, 2^15 pts)=0.2394 | leak(300 reals, gaps 1+Exp(.02))=0.3012
+  Thm B a= 512 u=one : sup=6.189 own=0.1114 (1/pi)int|h(-r)|/(1-r)=0.0084 Jsum=1.6233 |LemmaR-direct|<=5.4e-10 | leak(theta=0.5, 2^15 pts)=0.0079 | leak(theta=0.05, 2^15 pts)=0.0013 | leak(300 reals, gaps 1+Exp(.02))=0.0014
+  Thm B a= 512 u=rand: sup=1.946 own=0.1036 (1/pi)int|h(-r)|/(1-r)=0.0830 Jsum=1.6233 |LemmaR-direct|<=5.4e-10 | leak(theta=0.5, 2^15 pts)=0.0773 | leak(theta=0.05, 2^15 pts)=0.0122 | leak(300 reals, gaps 1+Exp(.02))=0.0167
+  Thm D a=  64 l=  100 u=alt : sup=0.485 own=0.0424 up(1000 reals)=0.2633 [Cor R' 0.5536, Jsum 0.5551] down(100 reals)=0.1551
+  Thm D a=  64 l=  100 u=rand: sup=0.144 own=0.0051 up(1000 reals)=0.0131 [Cor R' 0.0371, Jsum 0.5551] down(100 reals)=0.0062
+  Thm D a=  64 l= 3000 u=alt : sup=0.021 own=0.0019 up(1000 reals)=0.0144 [Cor R' 0.0447, Jsum 0.0447] down(3000 reals)=0.0206
+  Thm D a=  64 l= 3000 u=rand: sup=0.006 own=0.0005 up(1000 reals)=0.0036 [Cor R' 0.0112, Jsum 0.0447] down(3000 reals)=0.0053
+  Thm D a= 512 l= 1000 u=alt : sup=0.409 own=0.0283 up(1000 reals)=0.1378 [Cor R' 0.5033, Jsum 0.5037] down(1000 reals)=0.1755
+  Thm D a= 512 l= 1000 u=rand: sup=0.049 own=0.0026 up(1000 reals)=0.0096 [Cor R' 0.0380, Jsum 0.5037] down(1000 reals)=0.0138
+  Thm C a=    1 b= 512 u=alt : sup=5.397 own=0.0568 (bound 0.410) down=0.0240 (T0 part 0.0000; bound 1.541)
+  Thm C a=    1 b= 512 u=one : sup=5.397 own=0.0568 (bound 0.410) down=0.0240 (T0 part 0.0000; bound 1.541)
+  Thm C a=    1 b= 512 u=rand: sup=1.539 own=0.0320 (bound 0.410) down=0.0019 (T0 part 0.0000; bound 1.541)
+  Thm C a=   50 b= 512 u=alt : sup=2.347 own=0.0371 (bound 0.410) down=0.0192 (T0 part 0.0000; bound 1.541)
+  Thm C a=   50 b= 512 u=one : sup=2.347 own=0.0371 (bound 0.410) down=0.0192 (T0 part 0.0000; bound 1.541)
+  Thm C a=   50 b= 512 u=rand: sup=0.358 own=0.0069 (bound 0.410) down=0.0009 (T0 part 0.0000; bound 1.541)
+  Thm C a= 2000 b= 256 u=alt : sup=0.120 own=0.0016 (bound 0.410) down=0.0001 (T0 part 0.0000; bound 1.541)
+  Thm C a= 2000 b= 256 u=one : sup=0.120 own=0.0016 (bound 0.410) down=0.0001 (T0 part 0.0000; bound 1.541)
+  Thm C a= 2000 b= 256 u=rand: sup=0.023 own=0.0003 (bound 0.410) down=0.0000 (T0 part 0.0000; bound 1.541)

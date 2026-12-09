@@ -1,0 +1,6 @@
+kappa=3.41421 4kappa=13.6569 2sqrt2=2.8284 2kappa^2=23.3137 sqrt2 kappa=4.8284 L_T0=0.84191
+C_B (bottom lattice run): 251.55 at [0.0171 0.122 ]
+C_C (top lattice run): 61.93 at [0.0335]
+C_D (lattice run in the middle): 260.07 at [0.0167 0.1201]
+Theorem A: int_I|f| >= W/313.5  (c >= 0.00319)
+k runs (k>=2): int_I|f| >= W/(C_B + C_C + (k-2) C_D) >= W/(260.1 k)

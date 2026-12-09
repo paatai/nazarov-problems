@@ -8,6 +8,9 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{lthm}{Theorem}
+\renewcommand{\thelthm}{\Alph{lthm}}
+\newtheorem{lcor}[lthm]{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
@@ -19,11 +22,14 @@
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\T}{\mathbb{T}}
+\newcommand{\D}{\mathbb{D}}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\dd}{\,\mathrm{d}}
 \newcommand{\one}{\mathbf{1}}
 \newcommand{\CZ}{C_{\Z}}
 \newcommand{\DD}{\mathrm{DD}}
+\newcommand{\Lup}{L_{\mathrm{up}}}
+\newcommand{\Ldown}{L_{\mathrm{down}}}
 \DeclareMathOperator{\re}{Re}
 \raggedbottom
 
@@ -36,7 +42,7 @@
 \keywords{Littlewood problem, McGehee--Pigno--Smith inequality, non-harmonic trigonometric polynomials, Ingham's inequality, Hardy's inequality}
 
 \begin{abstract}
-Nazarov proved that if $\lambda_1<\dots<\lambda_N$ are real numbers with $\lambda_{j+1}-\lambda_j\ge1$ and $\Delta>1$, then the integral of $|\sum_ja_je^{2\pi i\lambda_jt}|$ over $[-\frac\Delta2,\frac\Delta2]$ is at least $c(\Delta)\sum_j|a_j|/j$, and he asked whether $\Delta=1$ is allowed. This question remains open. We record three observations about it. First, the optimal constant, suitably normalized, is non-decreasing and right-continuous in $\Delta$; hence the answer is positive if and only if the best constants $c(\Delta)$ in Nazarov's inequality stay bounded away from zero as $\Delta\downarrow1$. For each fixed $N$ the constant at $\Delta=1$ is positive by an inequality of Ingham. Second, arithmetic progressions with step $2-2/\log N$ show that the normalized constant is at most $2/\pi^2$ for every $\Delta\in[1,2)$. They also show that the $L^1$ norm over $[-\frac12,\frac12]$ of a sum of $N$ exponentials with $1$-separated real frequencies can be as small as $\frac2{\pi^2}\log N+O(\log\log N)$, about half the $L^1$ norm of the Dirichlet kernel. Near-extremal functions for Hardy's inequality improve the bound $2/\pi^2$ to $1/(2\pi)$. Third, the diagonal-dominance step of Nazarov's proof cannot be carried out at $\Delta=1$. On two long blocks of consecutive integers with a non-integer relative shift it fails for every window, and uniformly for all windows with bounded sup-norm. Numerical minimization for $N\le128$ gives ratios that decrease slowly, from about $0.43$ to about $0.26$; the best frequency sets found are tapered dilations of the integers with gaps between $1.58$ and $1.98$.
+Nazarov proved that if $\lambda_1<\dots<\lambda_N$ are real numbers with $\lambda_{j+1}-\lambda_j\ge1$ and $\Delta>1$, then the integral of $|\sum_ja_je^{2\pi i\lambda_jt}|$ over $[-\frac\Delta2,\frac\Delta2]$ is at least $c(\Delta)\sum_j|a_j|/j$, and he asked whether $\Delta=1$ is allowed. This question remains open. We prove that the answer is positive when the frequencies form two blocks, each contained in a coset of $\Z$: then the integral over $[-\frac12,\frac12]$ is at least $\frac1{313.5}\sum_j|a_j|/j$, uniformly in the shifts, the sizes and the sparsity of the blocks. This class contains the sets on which the diagonal-dominance step of Nazarov's proof fails, and finite sections of the sets on which Ingham's $L^2$ inequality fails at this length. More generally, every lattice run, that is, every set of consecutive frequencies contained in one coset of $\Z$, is protected: the sum of $|a_j|/j$ over the run is at most $260.1$ times the integral, whatever the other frequencies are. Hence the inequality holds with the constant $\frac1{260.1k}$ for sets made of $k$ lattice runs, and a negative answer would require frequency sets with unboundedly many non-integer gaps. The proofs pair the function with the dual function of the McGehee--Pigno--Smith proof built from one run, with cutoffs at the endpoints of the interval, and absorb the pairings with the other frequencies by Ingham's inequality, which bounds every coefficient by twice the integral. We also record three observations. The normalized optimal constant is non-decreasing and right-continuous in $\Delta$. It is at most $\frac1{2\pi}$ for $\Delta\in[1,2)$, and sums of $N$ exponentials with $1$-separated frequencies can have $L^1$ norm $\frac2{\pi^2}\log N+O(\log\log N)$ over $[-\frac12,\frac12]$, about half that of the Dirichlet kernel. The diagonal-dominance step of Nazarov's proof cannot be carried out at $\Delta=1$. Numerical minimization for $N\le128$ gives ratios that decrease slowly, from about $0.43$ to about $0.26$.
 \end{abstract}
 
 \maketitle
@@ -59,14 +65,14 @@ We are going to show that the same inequality is true for arbitrary exponential 
 
 \noindent We quote from the English \TeX{} file of \cite{Na} that the author posted on his web page, where the paper is titled ``Some remarks on the Smith-Pinio-McGehee proof of Littlewood's conjecture''; there [1] and [2] are \cite{Ko} and \cite{MPS}. We could not compare the file with the printed translation, so we give no page number. Below, $I$ denotes $[-\frac12,\frac12]$, not $[-\frac\Delta2,\frac\Delta2]$.
 
-The question in parentheses is open. It is stated as open in \cite{JKS} and \cite{JKSW}, and it is one of the open problems listed at the end of the survey \cite{JS}. We do not answer it. We record three observations and some numerical experiments.
+The question in parentheses is open. It is stated as open in \cite{JKS} and \cite{JKSW}, and it is one of the open problems listed at the end of the survey \cite{JS}. We do not answer it in general. We prove that the answer is positive for frequency sets made of two blocks, each contained in a coset of $\Z$, and more generally, for each fixed $k$, for sets made of at most $k$ runs of consecutive frequencies, each contained in a coset of $\Z$ (Section~\ref{sec:main}). We also record three further observations and some numerical experiments (Section~\ref{sec:further}).
 
 \subsection{Notation}\label{sec:notation}
 Write $e(x)=e^{2\pi ix}$ and $I=[-\frac12,\frac12]$, and identify the circle $\T=\R/\Z$ with $I$. For a finite set $\Lambda=\{\lambda_1<\dots<\lambda_N\}\subset\R$ and $a\in\C^N\setminus\{0\}$ put
 \[
 f_{\Lambda,a}(t)=\sum_{j=1}^Na_je(\lambda_jt),\qquad W(a)=\sum_{j=1}^N\frac{|a_j|}j,\qquad \rho(\Lambda,a)=\frac{1}{W(a)}\int_I|f_{\Lambda,a}|.
 \]
-Thus $j$ is the rank of $\lambda_j$ in $\Lambda$. The set $\Lambda$ is \emph{$\Delta$-separated} if $\lambda_{j+1}-\lambda_j\ge\Delta$ for all $j$. For $\Delta\ge1$ and $N\ge1$ let
+Thus $j$ is the rank of $\lambda_j$ in $\Lambda$. We also write $e_\lambda(t)=e(\lambda t)$, and $a_\lambda=a_j$ and $R(\lambda)=j$ for $\lambda=\lambda_j$, so that $f_{\Lambda,a}=\sum_{\lambda\in\Lambda}a_\lambda e_\lambda$ and $W(a)=\sum_{\lambda\in\Lambda}|a_\lambda|/R(\lambda)$. The set $\Lambda$ is \emph{$\Delta$-separated} if $\lambda_{j+1}-\lambda_j\ge\Delta$ for all $j$. For $\Delta\ge1$ and $N\ge1$ let
 \[
 C_N(\Delta)=\inf\{\rho(\Lambda,a):\ \#\Lambda=N,\ \Lambda\text{ is $\Delta$-separated},\ a\in\C^N\setminus\{0\}\},\qquad C(\Delta)=\inf_NC_N(\Delta),
 \]
@@ -85,11 +91,45 @@ and $\Lambda\mapsto\Delta\Lambda$ is a bijection from $1$-separated onto $\Delta
 \subsection{Known results}
 Jaming, Kellay and Saba made Nazarov's argument quantitative for large $\Delta$: for $\Delta\ge72$ the left side of~\eqref{eq:scaling} is at least $\frac1{122}\sum_j|a_j|/(j+1)$ \cite{JKS}, so $C(\Delta)\ge\frac1{244}$. Jaming and Saba \cite{JS} showed that $C(1+\delta)\ge c\,\delta^{15/2}$ for $0<\delta<\delta_*$, with absolute constants $c,\delta_*>0$. For arbitrary distinct real frequencies, Hudson and Leckband \cite{HL} proved the MPS inequality with the constant $\CZ$ for the mean $\lim_{T\to\infty}\frac1T\int_{-T/2}^{T/2}|f_{\Lambda,a}|$. Two results of Ingham concern $\Delta=1$ directly. Ingham \cite{In2} proved that
 \begin{equation}\label{eq:ingham}
-\int_I|f_{\Lambda,a}|\ \ge\ \tfrac12\max_j|a_j|\qquad\text{for every $1$-separated $\Lambda$}
+\int_I|f_{\Lambda,a}|\ \ge\ \tfrac12\max_j|a_j|\qquad\text{for every $1$-separated $\Lambda$.}
 \end{equation}
-(see \cite[\S1]{JKSW} for this formulation), and Ingham \cite{In1} showed that the $L^2$ inequality $\sum_j|a_j|^2\le C\int_I|f_{\Lambda,a}|^2$ fails at this length: there are $1$-separated $\Lambda$ and coefficients with $\sum_j|a_j|^2=1$ and $\int_I|f_{\Lambda,a}|^2$ arbitrarily small (see \cite[\S2.2]{JS}).
+This is the critical case $T=1/\gamma$, with the constant $A_1=\frac12$, of the inequality $\frac1T\int_{-T/2}^{T/2}|\sum_ka_ke(\lambda_kt)|\dd t\ge A_1\max_k|a_k|$ for real frequencies with gaps at least $\gamma$, which Ingham had proved for $T>1/\gamma$ in \cite{In1}. We use the formulation of \cite[\S1]{JKSW}, where these facts are Theorem~1.4 and the paragraph after it (in the numbering of arXiv:2409.07093v1). Ingham \cite{In1} also showed that the $L^2$ inequality $\sum_j|a_j|^2\le C\int_I|f_{\Lambda,a}|^2$ fails at this length: there are $1$-separated $\Lambda$ and coefficients with $\sum_j|a_j|^2=1$ and $\int_I|f_{\Lambda,a}|^2$ arbitrarily small (see \cite[\S2.2]{JS}).
 
-\subsection{Results}
+\subsection{Main results}\label{sec:main}
+A \emph{lattice run} of a finite $1$-separated set $\Lambda$ is a nonempty set $\Gamma\subset\Lambda$ of consecutive elements of $\Lambda$, that is, $\Lambda\cap[\min\Gamma,\max\Gamma]=\Gamma$, that is contained in one coset $\alpha+\Z$. The gaps inside a lattice run are integers, possibly larger than $1$. Every $\Lambda$ is the disjoint union of its maximal lattice runs, and two consecutive elements of $\Lambda$ lie in the same maximal run if and only if their gap is an integer. Hence the number of maximal runs is one more than the number of non-integer gaps $\lambda_{j+1}-\lambda_j\notin\Z$.
+
+\begin{lthm}[two blocks]\label{thm:A}
+Let $\Lambda=\Lambda_1\cup\Lambda_2$ be finite and $1$-separated, where every element of $\Lambda_1$ is smaller than every element of $\Lambda_2$, $\Lambda_1\subset\alpha+\Z$ and $\Lambda_2\subset\beta+\Z$ for some $\alpha,\beta\in\R$. Then for every $a$,
+\[
+\int_I|f_{\Lambda,a}|\ \ge\ \frac{W(a)}{313.5}.
+\]
+\end{lthm}
+
+The constant does not depend on $\alpha$, $\beta$, the sizes of the blocks or their sparsity in their cosets. The sets of Theorem~\ref{thm:A} are exactly the finite $1$-separated sets with at most one non-integer gap. They include the sets
+\[
+\Lambda_M^\theta=\{0,1,\dots,M-1\}\cup\{M+\theta,M+1+\theta,\dots,2M-1+\theta\},\qquad0<\theta<1,\ M\ge1,
+\]
+on which the diagonal-dominance step of Nazarov's proof fails (Theorem~\ref{thm:dd}), and the finite sections of the sets of Ingham's counterexample to the $L^2$ inequality at this length, which are translates of the sets $\Lambda_M^\theta$ (Remark~\ref{rem:ingham}). In the first version of this paper we asked whether $\inf_M\inf_a\rho(\Lambda_M^\theta,a)>0$ (Question~7.1 there). Theorem~\ref{thm:A} answers this question positively, uniformly in $\theta$: $\rho(\Lambda_M^\theta,a)\ge1/313.5$ for all $M$, $\theta$ and $a\ne0$.
+
+\setcounter{lthm}{3}
+\begin{lthm}[protected lattice runs]\label{thm:D}
+Let $\Lambda$ be finite and $1$-separated, and let $\Gamma\subset\Lambda$ be a lattice run. Then for every $a$,
+\[
+\sum_{\lambda\in\Gamma}\frac{|a_\lambda|}{R(\lambda)}\ \le\ 260.1\int_I|f_{\Lambda,a}|.
+\]
+\end{lthm}
+
+The other frequencies of $\Lambda$ are arbitrary, and the ranks $R(\lambda)$ are the ranks in $\Lambda$. Summing over runs gives the following.
+
+\begin{lcor}\label{cor:E}
+If a finite $1$-separated set $\Lambda$ is a union of $k$ lattice runs, then $\rho(\Lambda,a)\ge1/(260.1k)$ for every $a\ne0$. Consequently, if $\rho(\Lambda,a)\le\rho$ for some $a\ne0$, then $\Lambda$ has at least $1/(260.1\rho)-1$ non-integer gaps. In particular, a negative answer to Nazarov's question would require frequency sets with unboundedly many non-integer gaps.
+\end{lcor}
+
+Corollary~\ref{cor:E} improves the bound $\rho\ge1/(2H_N)$ of Proposition~\ref{prop:reduction}(a) below only when $H_N>130.05k$; its content is the uniformity in $N$. Since every finite $\Lambda$ is the union of its maximal lattice runs, what remains of Nazarov's question is the dependence on the number of runs (Question~\ref{q:runs}).
+
+The proofs are in Section~\ref{sec:runs}. By Theorem~\ref{thm:dd} no bounded window can work on two-block sets, and we use none. For a lattice run $\Gamma$ we take the dual function of the McGehee--Pigno--Smith proof, in the form of the survey \cite[\S3.3]{JS}, built from $\Gamma$ alone but with the ranks of $\Gamma$ in $\Lambda$, and we multiply its dyadic pieces by cutoffs that vanish at $z=-1$, the image of the endpoints $t=\pm\frac12$ of $I$ under $z=e(t)$. The pairings of this dual function with the other exponentials of $\Lambda$ need not be small compared with the weights $1/R(\lambda)$. It suffices that their sum is bounded, because Ingham's inequality~\eqref{eq:ingham} bounds every coefficient by $2\int_I|f_{\Lambda,a}|$. The pairings with the frequencies above the run are given exactly by an integral along the radius $[-1,0]$ of the unit disc (Lemma~\ref{lem:contour}), and the cutoffs make their sum bounded. The pairings with the frequencies below the run are a discrete Hilbert transform plus a term controlled by a Bessel inequality. Theorems~\ref{thm:B} and~\ref{thm:C} treat a run at the bottom and a run at the top of $\Lambda$ with better constants, and Theorem~\ref{thm:A} is their sum.
+
+\subsection{Further results}\label{sec:further}
 The first observation is elementary; part (a) is a direct consequence of~\eqref{eq:ingham}.
 
 \begin{proposition}\label{prop:reduction}
@@ -119,17 +159,21 @@ Since $\|D_N\|_1=\frac4{\pi^2}\log N+O(1)$, the sums in (b) have about half the 
 
 In Section~\ref{sec:hardy} we combine the construction behind Theorem~\ref{thm:upper} with explicit near-extremal polynomials for Hardy's inequality. This gives $\CZ\le\frac1\pi$, which also follows from the classical fact that the constant $\pi$ in Hardy's inequality is sharp, and $C(\Delta)\le\frac{2m-1}{2m\pi}$ for $1\le\Delta<2m$, in particular $C(\Delta)\le\frac1{2\pi}$ for $1\le\Delta<2$ (Proposition~\ref{prop:hardy}).
 
-The third observation concerns the proof. For $\Delta>1$ Nazarov uses a window $\varphi$ supported in $[-\frac\Delta2,\frac\Delta2]$ whose Fourier transform makes a weighted matrix diagonally dominant, with a margin $\eta>0$ (condition~\eqref{eq:DDnaz} in Section~\ref{sec:dd}). At $\Delta=1$ his window becomes $\frac\pi2\cos(\pi t)$ on $I$, and its margin is exactly $0$. Theorem~\ref{thm:dd} shows that no window works on the sets
-\[
-\Lambda_M^\theta=\{0,1,\dots,M-1\}\cup\{M+\theta,M+1+\theta,\dots,2M-1+\theta\},\qquad0<\theta<1.
-\]
-For every margin $\eta>0$ and every shift of the indices, the condition fails for all large $M$, for every fixed window and indeed for every finite measure on $I$. It fails uniformly for all windows with $\|\varphi\|_\infty\le B$. For each finite $\Lambda$ separately the condition can be met by a bounded window, so the bound on the norm cannot be dropped. Theorem~\ref{thm:dd} concerns one step of one proof. It does not show that $C(1)=0$, and numerically the sets $\Lambda_M^\theta$ are harmless for the inequality itself (Section~\ref{sec:families}).
+The third observation concerns the proof. For $\Delta>1$ Nazarov uses a window $\varphi$ supported in $[-\frac\Delta2,\frac\Delta2]$ whose Fourier transform makes a weighted matrix diagonally dominant, with a margin $\eta>0$ (condition~\eqref{eq:DDnaz} in Section~\ref{sec:dd}). At $\Delta=1$ his window becomes $\frac\pi2\cos(\pi t)$ on $I$, and its margin is exactly $0$. Theorem~\ref{thm:dd} shows that no window works on the sets $\Lambda_M^\theta$ of Section~\ref{sec:main}. For every margin $\eta>0$ and every shift of the indices, the condition fails for all large $M$, for every fixed window and indeed for every finite measure on $I$. It fails uniformly for all windows with $\|\varphi\|_\infty\le B$. For each finite $\Lambda$ separately the condition can be met by a bounded window, so the bound on the norm cannot be dropped. Theorem~\ref{thm:dd} concerns one step of one proof: by Theorem~\ref{thm:A} the inequality itself holds on the sets $\Lambda_M^\theta$.
 
 Section~\ref{sec:numerics} reports numerical minimization of $\rho$ for $N\le128$. Section~\ref{sec:questions} lists some questions.
 
 \begin{remark}[easy cases]\label{rem:folklore}
 Some special cases are easy and well known. If $\Lambda\subset g\Z+c$ with $g\ge1$, then $\rho(\Lambda,a)\ge\CZ/2$, because $\int_I|P(gt)|\dd t\ge\frac{\lfloor g\rfloor}{g}\int_\T|P|$ for every $1$-periodic $P$. If $\Lambda$ is $(1+\eta)$-separated with $\eta>0$, then $\rho(\Lambda,a)\ge C(1+\eta)>0$ by Nazarov's theorem. If $|\lambda_j-m_j|\le\eps/j$ for integers $m_1<\dots<m_N$, then $\rho(\Lambda,a)\ge\CZ-\pi\eps$, since $|e(\lambda t)-e(mt)|\le\pi|\lambda-m|$ for $|t|\le\frac12$.
 \end{remark}
+
+\subsection{Credits and novelty}
+Proposition~\ref{prop:reduction}(a) is a direct consequence of Ingham's inequality~\eqref{eq:ingham}, and Proposition~\ref{prop:hardy}(a) is a quantitative form of the sharpness of the constant in Hardy's inequality. In Section~\ref{sec:runs} the dyadic pieces of the dual functions are those of the proof of McGehee, Pigno and Smith \cite{MPS} in the form of the survey \cite[\S3.3]{JS}, with the ranks of a run in $\Lambda$ as weights (Lemma~\ref{lem:mps}). Lemma~\ref{lem:bessel} follows from the generalized Hilbert inequality of Montgomery and Vaughan \cite{MV}, and Lemma~\ref{lem:contour} is elementary. Besides Lemma~\ref{lem:bessel}, the only inequality for non-harmonic sums that we use is Ingham's inequality~\eqref{eq:ingham}. As far as we can tell, Theorems~\ref{thm:A}--\ref{thm:D} and Corollary~\ref{cor:E} are new, and so is the method behind them: a dual function built from one lattice run, cutoffs at the endpoint $z=-1$, the pairings with higher frequencies computed by Lemma~\ref{lem:contour}, and the pairings with the other frequencies absorbed by Ingham's inequality rather than made small. We did not find this method in \cite{Na}, \cite{JKS}, \cite{JKSW} or \cite{JS}, nor any earlier result on the weighted $L^1$ inequality at the critical length for sets contained in two cosets of $\Z$. These papers state the case $\Delta=1$ as open, and our searches of the literature up to December 2026 found no later work that settles it.
+
+\subsection{Verification}\label{sec:verification}
+Proposition~\ref{prop:reduction}, Theorem~\ref{thm:upper} and Theorem~\ref{thm:dd} were checked by an adversarial audit, which tried to break the statements and their written proofs, and by an independent blind reconstruction from the statements alone. Proposition~\ref{prop:hardy} was checked by two independent derivations and a line-by-line check. The first version of this paper, which did not contain the results of Section~\ref{sec:runs}, passed two independent paper audits.
+
+The results of Section~\ref{sec:runs} were checked in a second pass. A second adversarial audit re-derived every step, recomputed every constant, reran all computations, and tested the dual functions with independently written code and adversarial phases. It found no error beyond the rounding of the constant of Theorem~\ref{thm:C} (which is $61.94$, not $61.9$ as first stated) and some imprecise wording; the corrections are incorporated here. A second blind reconstruction was given only the statements of Theorems~\ref{thm:A} and~\ref{thm:D}, Corollary~\ref{cor:E} and the first version of this paper. It proved all three with its own arguments, with the constant $1/1008$ in Theorem~\ref{thm:A}, by a direct two-block argument, and the constant $958$ in Theorem~\ref{thm:D} (Remark~\ref{rem:blind}), using only Ingham's inequality~\eqref{eq:ingham} as a black box. Thus Lemma~\ref{lem:absorb}, Lemma~\ref{lem:contour}, Lemma~\ref{lem:mps} and the three main statements were obtained independently twice. The cutoffs of Lemma~\ref{lem:cutoff}, the constant $2$ of Lemma~\ref{lem:bessel}, Lemma~\ref{lem:J}, parts (c) and (d) of Proposition~\ref{prop:dual} and the constants $251.6$, $61.94$, $260.1$ and $313.5$ were checked by the audit only. The derivation of Lemma~\ref{lem:bessel} from \cite{MV} and the arrangement of the proofs around Proposition~\ref{prop:dual} were written for this paper. No proof depends on the numerical remarks.
 
 \section{\texorpdfstring{Proof of Proposition~\ref{prop:reduction}}{Proof of Proposition 1.1}}\label{sec:reduction}
 
@@ -274,7 +318,7 @@ The middle rows alone show that continuous windows vanishing at $\pm\frac12$ fai
 \end{remark}
 
 \begin{remark}[Ingham's sets]\label{rem:ingham}
-For the unweighted analogue of $\DD$, the failure at $\Delta=1$ follows from Ingham's $L^2$ counterexample. If $\varphi$ is real and even and $\sum_{k\ne i}|\hat\varphi(\lambda_k-\lambda_i)|\le1-\eta$ for every $i$, then the real symmetric matrix $G=(\hat\varphi(\lambda_k-\lambda_i))_{i,k}$ satisfies $\|G-\mathrm{Id}\|\le1-\eta$ by Schur's test. Since $\sum_{i,k}a_i\bar a_k\hat\varphi(\lambda_k-\lambda_i)=\int_I\varphi|f_{\Lambda,a}|^2$, this gives $\eta\sum_j|a_j|^2\le\|\varphi\|_\infty\int_I|f_{\Lambda,a}|^2$, which, by Ingham's example, cannot hold for all $1$-separated $\Lambda$ with a fixed $\eta>0$ and a fixed bound on $\|\varphi\|_\infty$. The sets of that example \cite[\S2.2]{JS} are $\{\pm(n+\frac{1+\alpha}2):n\ge0\}$ with $0<\alpha<\frac12$: two half-lines of consecutive integers with a non-integer relative shift, like $\Lambda_M^\theta$. Theorem~\ref{thm:dd} shows that the weights $\frac{J+i_0}{J+i}$ in $\DD$ do not help.
+For the unweighted analogue of $\DD$, the failure at $\Delta=1$ follows from Ingham's $L^2$ counterexample. If $\varphi$ is real and even and $\sum_{k\ne i}|\hat\varphi(\lambda_k-\lambda_i)|\le1-\eta$ for every $i$, then the real symmetric matrix $G=(\hat\varphi(\lambda_k-\lambda_i))_{i,k}$ satisfies $\|G-\mathrm{Id}\|\le1-\eta$ by Schur's test. Since $\sum_{i,k}a_i\bar a_k\hat\varphi(\lambda_k-\lambda_i)=\int_I\varphi|f_{\Lambda,a}|^2$, this gives $\eta\sum_j|a_j|^2\le\|\varphi\|_\infty\int_I|f_{\Lambda,a}|^2$, which, by Ingham's example, cannot hold for all $1$-separated $\Lambda$ with a fixed $\eta>0$ and a fixed bound on $\|\varphi\|_\infty$. The sets of that example \cite[\S2.2]{JS} are $\{\pm(n+\frac{1+\alpha}2):n\ge0\}$ with $0<\alpha<\frac12$: two half-lines of consecutive integers with a non-integer relative shift, like $\Lambda_M^\theta$. Theorem~\ref{thm:dd} shows that the weights $\frac{J+i_0}{J+i}$ in $\DD$ do not help. Their finite sections are translates of the sets $\Lambda_M^\alpha$, and Theorem~\ref{thm:A} shows that the weighted $L^1$ inequality nevertheless holds on them.
 \end{remark}
 
 \section{Hardy's extremal functions}\label{sec:hardy}
@@ -321,6 +365,223 @@ Letting $N\to\infty$ gives $C(\Delta)\le\frac{2m-1}{(2m-2\eps)\pi}$, and letting
 
 \begin{remark}\label{rem:slow}
 Since $\frac{2m-1}{2m\pi}=\frac\pi4\cdot\frac4{\pi^2}\bigl(1-\frac1{2m}\bigr)$, Proposition~\ref{prop:hardy}(b) improves Theorem~\ref{thm:upper}(a) by the factor $\frac\pi4$; Theorem~\ref{thm:upper}(b), which concerns $a=(1,\dots,1)$, is not affected. The gain in (b) comes from the concentration of $|P_N|$ near $s=0$, and the convergence in $N$ is slow. By the script \texttt{hardy\_family.py} (Section~\ref{sec:numerics}), for $N=10^6$, that is, about $2\cdot10^6$ frequencies, $\rho=0.3652$ in (a) and $\rho=0.2041$ in (b) with $g=1.9$, rounded up as explained in Section~\ref{sec:numerics}; the limits are $\frac1\pi=0.3183$ and $\frac1{1.9\pi}=0.1675$. For $N=64$, that is, $127$ frequencies, the values are $0.4849$ in (a) and $0.3013$ for $g=1.8$, above the values $0.46242$ and $0.26264$ found in Section~\ref{sec:search} for $128$ frequencies.
+\end{remark}
+
+\section{Two blocks and protected lattice runs}\label{sec:runs}
+
+Throughout this section $\Lambda$ is finite and $1$-separated, $f=f_{\Lambda,a}=\sum_{\lambda\in\Lambda}a_\lambda e_\lambda$, and $R(\lambda)$ is the rank of $\lambda$ in $\Lambda$. Multiplying $f$ by $e_{-\alpha}$ translates $\Lambda$ by $-\alpha$. This preserves $1$-separation, ranks, the moduli $|a_\lambda|$ and $\int_I|f|$, and it maps lattice runs in $\alpha+\Z$ to lattice runs in $\Z$. We use two inequalities for non-harmonic sums: Ingham's inequality~\eqref{eq:ingham} at the critical length, and the upper $L^2$ bound of Lemma~\ref{lem:bessel}; upper bounds of this kind hold on intervals of every length. The lower $L^2$ inequality, which fails at this length \cite{In1}, is not used.
+
+\subsection{Hardy space notation}
+We identify functions on $\T$ with $1$-periodic functions on $\R$, write $\|\cdot\|_p$ for norms on $\T$, which coincide with the norms on $I$, and put $\hat F(k)=\int_\T F(t)e(-kt)\dd t$; thus $\int_Ie_nF=\hat F(-n)$ for $n\in\Z$. Let $\D$ be the open unit disc and $H^\infty$ the space of bounded functions $V$ on $\T$ with $\hat V(k)=0$ for all $k<0$. Each $V\in H^\infty$ has the analytic extension $V(z)=\sum_{k\ge0}\hat V(k)z^k$ to $\D$, which we denote by the same letter. It is the Poisson integral of $V$, so $|V(z)|\le\|V\|_\infty$ in $\D$. If $V,V'\in H^\infty$, then $VV'\in H^\infty$ and the extension of $VV'$ is the product of the extensions, since the Fourier coefficients of $VV'$ are the Cauchy products of those of $V$ and $V'$. If $p$ is a trigonometric polynomial whose frequencies are all larger than $-n$ and $V\in H^\infty$, then $\widehat{pV}(-n)=\sum_k\hat p(k)\hat V(-n-k)=0$.
+
+For a real $\psi\in L^2(\T)$ put $\psi^\natural=\hat\psi(0)+2\sum_{k\ge1}\hat\psi(k)e_k$. Since $\hat\psi(-k)=\overline{\hat\psi(k)}$, we have $\re\psi^\natural=\psi$, and $\|\psi^\natural\|_2^2=\hat\psi(0)^2+4\sum_{k\ge1}|\hat\psi(k)|^2\le2\|\psi\|_2^2$. The real part of the extension $\psi^\natural(z)=\hat\psi(0)+2\sum_{k\ge1}\hat\psi(k)z^k$ is the Poisson integral of $\psi$. Hence, if $\psi\ge0$, then $G(z)=\exp(-\psi^\natural(z))$ is analytic in $\D$ with $|G|\le1$. By Fatou's theorem \cite[Chapter~1]{Du}, the radial limits of $\psi^\natural(z)$ and of $G$ exist almost everywhere and equal $\psi^\natural$ and a bounded function whose Poisson integral is $G$. So $\exp(-\psi^\natural)\in H^\infty$, its extension is $G$, and its modulus on $\T$ is $e^{-\psi}$.
+
+\subsection{Tools}
+
+\begin{lemma}[absorption by Ingham's inequality]\label{lem:absorb}
+Let $\Gamma\subset\Lambda$, $T\in L^\infty(I)$, $w_\lambda>0$ for $\lambda\in\Gamma$, $0\le\rho_0<1$ and $L\ge0$. Put $u_\lambda=\bar a_\lambda/|a_\lambda|$, or $u_\lambda=1$ if $a_\lambda=0$. If
+\[
+\Bigl|\int_Ie_\lambda T-u_\lambda w_\lambda\Bigr|\le\rho_0w_\lambda\quad(\lambda\in\Gamma)\qquad\text{and}\qquad\sum_{\lambda\in\Lambda\setminus\Gamma}\Bigl|\int_Ie_\lambda T\Bigr|\le L,
+\]
+then $(1-\rho_0)\sum_{\lambda\in\Gamma}|a_\lambda|w_\lambda\le(\|T\|_\infty+2L)\int_I|f|$.
+\end{lemma}
+
+\begin{proof}
+We have $\int_IfT=\sum_{\lambda\in\Lambda}a_\lambda\int_Ie_\lambda T$. Since $a_\lambda u_\lambda=|a_\lambda|$, the real part of the sum over $\Gamma$ is at least $(1-\rho_0)\sum_{\lambda\in\Gamma}|a_\lambda|w_\lambda$. By~\eqref{eq:ingham}, the sum over $\Lambda\setminus\Gamma$ has modulus at most $L\max_\lambda|a_\lambda|\le2L\int_I|f|$. Finally $|\int_IfT|\le\|T\|_\infty\int_I|f|$.
+\end{proof}
+
+\begin{lemma}[a Bessel bound]\label{lem:bessel}
+Let $\mu_1<\dots<\mu_m$ be real with $\mu_{k+1}-\mu_k\ge1$, and let $F\in L^2(I)$. Then $\sum_k|\int_IFe_{\mu_k}|^2\le2\|F\|_{L^2(I)}^2$, and hence $\sum_k|\int_IFe_{\mu_k}|\le(2m)^{1/2}\|F\|_{L^2(I)}$.
+\end{lemma}
+
+\begin{proof}
+By duality and the Cauchy--Schwarz inequality it suffices to show that $\int_I|\sum_kc_ke_{\mu_k}|^2\le2\sum_k|c_k|^2$ for $c\in\C^m$. Since $\int_Ie_x=\frac{\sin\pi x}{\pi x}$ for $x\ne0$ and $\sin\pi x=\frac1{2i}(e(\frac x2)-e(-\frac x2))$,
+\[
+\int_I\Bigl|\sum_kc_ke_{\mu_k}\Bigr|^2=\sum_k|c_k|^2+\frac1{2\pi i}\sum_{k\ne l}\frac{b_k\bar b_l-b'_k\bar b'_l}{\mu_k-\mu_l},\qquad b_k=c_ke\bigl(\tfrac{\mu_k}2\bigr),\ b'_k=c_ke\bigl(-\tfrac{\mu_k}2\bigr).
+\]
+By the generalized Hilbert inequality of Montgomery and Vaughan \cite{MV}, $|\sum_{k\ne l}b_k\bar b_l/(\mu_k-\mu_l)|\le\pi\sum_k|b_k|^2$ for real $\mu_k$ with gaps at least $1$, and the same holds for $b'$. Since $|b_k|=|b'_k|=|c_k|$, the second term is at most $\sum_k|c_k|^2$.
+\end{proof}
+
+\begin{lemma}[a contour identity]\label{lem:contour}
+Let $V\in H^\infty$ and $s>0$. Then
+\[
+\int_Ie_sV=\frac{\sin\pi s}\pi\int_0^1r^{s-1}V(-r)\dd r.
+\]
+Consequently, if $K\ge0$ is an integer and $\Sigma\subset[K+1,\infty)$ is finite and $1$-separated, then
+\[
+\sum_{s\in\Sigma}\Bigl|\int_Ie_sV\Bigr|\le\frac1\pi\int_0^1|V(-r)|\frac{r^K\dd r}{1-r},
+\]
+and if moreover $\Sigma\subset\theta+\Z$, the right side can be multiplied by $|\sin\pi\theta|$.
+\end{lemma}
+
+\begin{proof}
+Write $v_k=\hat V(k)$. Since $V=\sum_{k\ge0}v_ke_k$ in $L^2(I)$ and $\int_Ie_{s+k}=\frac{\sin\pi(s+k)}{\pi(s+k)}=(-1)^k\frac{\sin\pi s}{\pi(s+k)}$, we get $\int_Ie_sV=\frac{\sin\pi s}\pi\sum_{k\ge0}\frac{(-1)^kv_k}{s+k}$, and the series converges absolutely by the Cauchy--Schwarz inequality. Inserting $\frac1{s+k}=\int_0^1r^{s+k-1}\dd r$ and using Fubini's theorem, which applies because $\sum_k|v_k|/(s+k)<\infty$, we obtain $\sum_k\frac{(-1)^kv_k}{s+k}=\int_0^1r^{s-1}\sum_kv_k(-r)^k\dd r=\int_0^1r^{s-1}V(-r)\dd r$. For the second statement, list $\Sigma$ as $s_1<s_2<\cdots$; then $s_i\ge K+i$, so $\sum_ir^{s_i-1}\le\sum_{i\ge1}r^{K+i-1}=\frac{r^K}{1-r}$ for $0\le r<1$. If $\Sigma\subset\theta+\Z$, then $|\sin\pi s|=|\sin\pi\theta|$ for $s\in\Sigma$.
+\end{proof}
+
+Equivalently, Lemma~\ref{lem:contour} follows from Cauchy's theorem applied to $z^{s-1}V(z)$ on the disc slit along $(-1,0]$. The slit corresponds to the endpoints $t=\pm\frac12$ of $I$, which is why the point $z=-1$ governs the pairings of functions in $H^\infty$ with exponentials of positive non-integer frequency.
+
+\begin{lemma}[the McGehee--Pigno--Smith pieces]\label{lem:mps}
+Let $\Gamma\subset\Z$ be finite, let $R:\Gamma\to\{1,2,\dots\}$ be strictly increasing, let $|u_n|=1$ for $n\in\Gamma$, and let $0<\eta\le1$. For $j\ge0$ put $\Gamma_j=\{n\in\Gamma:2^j\le R(n)<2^{j+1}\}$ and
+\[
+f_j=\sum_{n\in\Gamma_j}\frac{u_n}{R(n)}e_{-n},\qquad h_j=|f_j|^\natural,\qquad g_j=\exp\Bigl(-\eta\sum_{r>j}h_r\Bigr),
+\]
+and let $\kappa=(1-2^{-1/2})^{-1}=2+\sqrt2$ and $E_\eta=(1-e^{-\eta})^{-1}$. Then:
+\begin{enumerate}
+\item[(i)] $\|f_j\|_\infty\le1$ and $\|f_j\|_2\le2^{-j/2}$; moreover $g_j\in H^\infty$, $|g_j|\le1$ in $\D$, and $|g_j|=\exp(-\eta\sum_{r>j}|f_r|)$ on $\T$;
+\item[(ii)] $\|g_j-1\|_2\le\kappa\eta\,2^{-j/2}$;
+\item[(iii)] if $\varphi_j\in H^\infty$ and $|\varphi_j|\le1$ for all $j$, then $|\sum_jf_jg_j\varphi_j|\le E_\eta$ almost everywhere on $\T$;
+\item[(iv)] if moreover $\|g_j\varphi_j-1\|_2\le\beta\,2^{-j/2}$ for all $j$, then $T=\sum_jf_jg_j\varphi_j$ satisfies $|\hat T(-n)-u_n/R(n)|\le4\beta/R(n)$ for every $n\in\Gamma$.
+\end{enumerate}
+\end{lemma}
+
+All sums over $j$ and $r$ are finite, because $\Gamma_j=\emptyset$ for large $j$. With $R(n_k)=k$ for $\Gamma=\{n_1<n_2<\cdots\}$ and $\varphi_j=1$, this is the construction in the proof of the McGehee--Pigno--Smith theorem in the survey \cite[\S3.3]{JS}: the dual function of Lemma~3.11 there, built in its proof through Lemmas~3.12--3.17 (in the numbering of arXiv:2311.17714v1), where the factors $g_j$ appear in Lemma~3.15. The only changes are the weights $1/R(n)$ for an arbitrary strictly increasing $R$ and the factors $\varphi_j$. We include the short proof because the constants matter here. In the proof of Lemma~3.11 in \cite{JS} the error $|\hat T(-n)-u_n/R(n)|$ is estimated with the factor $3$ in place of the factor $\kappa=3.414\ldots$ given by (ii); this affects only the numerical constant there.
+
+\begin{proof}
+(i) $\Gamma_j$ has at most $2^j$ elements, and each weight is at most $2^{-j}$. The statements about $g_j$ follow from the discussion of $\psi^\natural$ above, applied to $\psi=\eta\sum_{r>j}|f_r|\ge0$, since $\psi^\natural=\eta\sum_{r>j}h_r$.
+
+(ii) Write $w=\eta\sum_{r>j}h_r$, so that $\re w\ge0$ on $\T$. Since $|1-e^{-w}|=|w\int_0^1e^{-\tau w}\dd\tau|\le|w|$ for $\re w\ge0$, we get $\|g_j-1\|_2\le\|w\|_2\le\eta\sqrt2\sum_{r>j}\|f_r\|_2\le\eta\sqrt2\sum_{r>j}2^{-r/2}=\kappa\eta\,2^{-j/2}$.
+
+(iii) Put $s_j=\sum_{r\ge j}|f_r|$. Then $|g_j|=e^{-\eta s_{j+1}}$ on $\T$. Since $x\mapsto1-e^{-\eta x}$ is concave, $x\le E_\eta(1-e^{-\eta x})$ for $0\le x\le1$, and with $x=|f_j|$ we get
+\[
+\Bigl|\sum_jf_jg_j\varphi_j\Bigr|\le\sum_j|f_j|e^{-\eta s_{j+1}}\le E_\eta\sum_j\bigl(e^{-\eta s_{j+1}}-e^{-\eta s_j}\bigr)\le E_\eta.
+\]
+
+(iv) Let $n\in\Gamma_{j(n)}$. Since $\sum_j\hat f_j(-n)=u_n/R(n)$, we have $\hat T(-n)-u_n/R(n)=\sum_j(f_j(g_j\varphi_j-1))^\wedge(-n)$. If $j<j(n)$, then every $n'\in\Gamma_j$ has $R(n')<R(n)$, hence $n'<n$, so all frequencies $-n'$ of $f_j$ are larger than $-n$; since $g_j\varphi_j-1\in H^\infty$, the term vanishes. If $j\ge j(n)$, the term is at most $\|f_j\|_2\|g_j\varphi_j-1\|_2\le\beta2^{-j}$ by the Cauchy--Schwarz inequality. Summing over $j\ge j(n)$ gives at most $2\beta2^{-j(n)}<4\beta/R(n)$, since $R(n)<2^{j(n)+1}$.
+\end{proof}
+
+\begin{lemma}[cutoffs]\label{lem:cutoff}
+For $\delta>0$ let $v_\delta(z)=\frac{1+z}{1+z+\delta}$. Then $v_\delta$ is analytic in $|z|<1+\delta$, $|v_\delta|\le1$ on the closed unit disc, $\|v_\delta-1\|_2^2=\frac\delta{2+\delta}\le\frac\delta2$, and $v_\delta(-r)=\frac{1-r}{1-r+\delta}$ for $0\le r\le1$.
+\end{lemma}
+
+\begin{proof}
+For $|z|\le1$ we have $\re(1+z)\ge0$, so $|1+z+\delta|^2-|1+z|^2=2\delta\re(1+z)+\delta^2>0$. Next, $v_\delta(z)-1=-\frac\delta{1+\delta}\sum_{k\ge0}\bigl(\frac{-z}{1+\delta}\bigr)^k$, so $\|v_\delta-1\|_2^2=\frac{\delta^2}{(1+\delta)^2}\sum_{k\ge0}(1+\delta)^{-2k}=\frac{\delta^2}{(1+\delta)^2-1}=\frac\delta{2+\delta}$.
+\end{proof}
+
+\begin{lemma}\label{lem:J}
+For an integer $K\ge0$ and $\delta>0$ let $J(K,\delta)=\int_0^1\frac{r^K\dd r}{1-r+\delta}$. Then $J$ decreases in $K$ and in $\delta$, and
+\[
+J(K,\delta)\le\min\Bigl\{\frac1{(K+1)\delta},\ \log\Bigl(1+\frac1{(K+1)\delta}\Bigr)+0.56\Bigr\}.
+\]
+\end{lemma}
+
+\begin{proof}
+The monotonicity is clear, and the first bound follows from $1-r+\delta\ge\delta$ and $\int_0^1r^K\dd r=\frac1{K+1}$. For the second, substitute $x=1-r$ and split $[0,1]$ at $x_0=\frac1{K+1}$. Since $(1-x)^K\le1$, the part over $[0,x_0]$ is at most $\int_0^{x_0}\frac{\dd x}{x+\delta}=\log(1+\frac1{(K+1)\delta})$. If $K\ge1$, then $(1-x)^K\le e^{-Kx}$, and the part over $[x_0,1]$ is at most $\int_{x_0}^\infty e^{-Kx}\frac{\dd x}x=E_1(\frac K{K+1})\le E_1(\frac12)=0.5597\ldots$, where $E_1(y)=\int_y^\infty e^{-x}\frac{\dd x}x$. If $K=0$, then $x_0=1$ and there is no second part.
+\end{proof}
+
+\subsection{The dual function of a lattice run}
+
+\begin{proposition}\label{prop:dual}
+Let $\Gamma=\{n_1<\dots<n_m\}\subset\Z$, let $\ell\ge0$ be an integer, $R(n_i)=\ell+i$, and $|u_n|=1$ for $n\in\Gamma$. Let $0<\eta\le1$ and $0\le\eps\le1$. With the notation of Lemma~\ref{lem:mps}, let $\delta_j=\eps^22^{-j}$, let $\varphi_j=v_{\delta_j}$ if $\eps>0$ and $\varphi_j=1$ if $\eps=0$, and let $T=\sum_jf_jg_j\varphi_j$. Then:
+\begin{enumerate}
+\item[(a)] $|T|\le E_\eta$ almost everywhere;
+\item[(b)] $|\int_Ie_nT-u_n/R(n)|\le(4\kappa\eta+2\sqrt2\,\eps)/R(n)$ for every $n\in\Gamma$;
+\item[(c)] if $\eps>0$ and $\Sigma\subset[n_m+1,\infty)$ is finite and $1$-separated, then
+\[
+\sum_{\mu\in\Sigma}\Bigl|\int_Ie_\mu T\Bigr|\le\Lup(\eps):=\frac1\pi\Bigl(\frac1{\eps^2}+2\log\frac1\eps+2.47\Bigr),
+\]
+and if moreover $\Sigma\subset\theta+\Z$, the right side can be multiplied by $|\sin\pi\theta|$;
+\item[(d)] if $\Sigma\subset(-\infty,n_1-1]$ is $1$-separated and has at most $\ell$ elements, then
+\[
+\sum_{\sigma\in\Sigma}\Bigl|\int_Ie_\sigma T\Bigr|\le\Ldown(\eta,\eps):=0.8420+2\kappa\Bigl(\kappa\eta+\frac\eps{\sqrt2}\Bigr).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:cutoff}, $\varphi_j\in H^\infty$, $|\varphi_j|\le1$ in $\D$ and $\|\varphi_j-1\|_2\le(\delta_j/2)^{1/2}=\frac\eps{\sqrt2}2^{-j/2}$; this also holds for $\eps=0$. Hence (a) is Lemma~\ref{lem:mps}(iii), and by Lemma~\ref{lem:mps}(ii)
+\begin{equation}\label{eq:beta}
+\|g_j\varphi_j-1\|_2\le\|g_j(\varphi_j-1)\|_2+\|g_j-1\|_2\le\Bigl(\kappa\eta+\frac\eps{\sqrt2}\Bigr)2^{-j/2}.
+\end{equation}
+So (b) follows from Lemma~\ref{lem:mps}(iv) with $\beta=\kappa\eta+\eps/\sqrt2$, because $\int_Ie_nT=\hat T(-n)$.
+
+(c) For $\mu\in\Sigma$ we have $\int_Ie_\mu T=\sum_j\sum_{n\in\Gamma_j}\frac{u_n}{R(n)}\int_Ie_{\mu-n}g_j\varphi_j$. For $n=n_i\in\Gamma_j$, the numbers $\mu-n_i$, $\mu\in\Sigma$, are $1$-separated and at least $n_m-n_i+1\ge m-i+1$. The extension of $g_j\varphi_j$ satisfies $|g_j(-r)\varphi_j(-r)|\le\frac{1-r}{1-r+\delta_j}$ by Lemmas~\ref{lem:mps}(i) and~\ref{lem:cutoff}. So Lemma~\ref{lem:contour} with $K=m-i$ gives
+\[
+\sum_{\mu\in\Sigma}\Bigl|\int_Ie_{\mu-n_i}g_j\varphi_j\Bigr|\le\frac1\pi J(m-i,\delta_j),\qquad\text{hence}\qquad\sum_{\mu\in\Sigma}\Bigl|\int_Ie_\mu T\Bigr|\le\frac1\pi\sum_{i=1}^m\frac{J(m-i,\delta_{j(i)})}{\ell+i},
+\]
+where $j(i)$ is the index with $n_i\in\Gamma_{j(i)}$, and the factor $|\sin\pi\theta|$ can be inserted if $\Sigma\subset\theta+\Z$. Put $k=m-i+1$ and $x=\ell+i$. Since $2^{j(i)}\le x$, we have $\delta_{j(i)}\ge\eps^2/x$, so $J(m-i,\delta_{j(i)})\le J(k-1,\eps^2/x)$. If $i\le\frac{m+1}2$, then $k\ge\frac{m+1}2$, and the first bound of Lemma~\ref{lem:J} gives $\frac1xJ(k-1,\eps^2/x)\le\frac1{k\eps^2}\le\frac2{(m+1)\eps^2}$; there are at most $\frac{m+1}2$ such $i$, and they contribute at most $\eps^{-2}$. If $i>\frac{m+1}2$, then $k\le\frac m2$, and the second bound of Lemma~\ref{lem:J} gives $\frac1xJ(k-1,\eps^2/x)\le\frac1x\bigl(\log(1+\frac x{k\eps^2})+0.56\bigr)$. This decreases in $x$, because $\log(1+y)\ge\frac y{1+y}$ for $y\ge0$, so we may replace $x$ by $i$. Since $\eps\le1$ and $i\le m$, we have $\log(1+\frac i{k\eps^2})\le2\log\frac1\eps+\log(1+\frac mk)$, and $\frac1i<\frac2m$. Hence these $i$ contribute at most
+\[
+\frac2m\sum_{k=1}^{\lfloor m/2\rfloor}\Bigl(2\log\frac1\eps+0.56+\log\Bigl(1+\frac mk\Bigr)\Bigr)\le2\log\frac1\eps+0.56+2\int_0^{1/2}\log\Bigl(1+\frac1y\Bigr)\dd y\le2\log\frac1\eps+2.47,
+\]
+where we used that $\log(1+\frac mk)$ decreases in $k$ and $\int_0^{1/2}\log(1+\frac1y)\dd y=\log\frac32+\frac12\log3<0.955$. Adding the two contributions gives (c).
+
+(d) Write $T=T_0+D$ with $T_0=\sum_jf_j=\sum_{n\in\Gamma}\frac{u_n}{R(n)}e_{-n}$ and $D=\sum_jf_j(g_j\varphi_j-1)$. List $\Sigma$ as $\sigma_1>\sigma_2>\cdots>\sigma_p$, $p\le\ell$. Then $n_1-\sigma_k\ge k$ and $n_i-n_1\ge i-1$, so $n_i-\sigma_k\ge i+k-1$, and since $|\int_Ie_x|\le\frac1{\pi|x|}$,
+\[
+\sum_{k=1}^p\Bigl|\int_Ie_{\sigma_k}T_0\Bigr|\le\frac1\pi\sum_{k=1}^{\ell}\sum_{i\ge1}\frac1{(\ell+i)(i+k-1)}.
+\]
+The terms with $k=1$ add up to $\frac1\ell\sum_{i\ge1}(\frac1i-\frac1{\ell+i})=\frac{H_\ell}\ell\le1$. The terms with $k\ge2$ decrease in $i$ and in $k$, so they add up to at most
+\[
+\int_0^\infty\!\!\int_0^\ell\frac{\dd y\dd x}{(\ell+x)(x+y)}=\int_0^\infty\frac{\log(1+\ell/x)}{\ell+x}\dd x=\int_0^\infty\frac{\log(1+1/u)}{1+u}\dd u=\int_0^1\frac{-\log(1-v)}v\dd v=\frac{\pi^2}6,
+\]
+with the substitutions $x=\ell u$ and $v=\frac1{1+u}$. So the contribution of $T_0$ is at most $\frac1\pi(1+\frac{\pi^2}6)=0.84190\ldots<0.8420$. For $D$, the smallest rank in $\Gamma$ is $\ell+1$, so $\Gamma_j=\emptyset$ unless $j\ge j_0$, where $2^{j_0}\le\ell+1<2^{j_0+1}$. By~\eqref{eq:beta} and $\|f_j\|_\infty\le1$,
+\[
+\|D\|_2\le\sum_{j\ge j_0}\|g_j\varphi_j-1\|_2\le\Bigl(\kappa\eta+\frac\eps{\sqrt2}\Bigr)\sum_{j\ge j_0}2^{-j/2}=\kappa\Bigl(\kappa\eta+\frac\eps{\sqrt2}\Bigr)2^{-j_0/2},
+\]
+and Lemma~\ref{lem:bessel} gives $\sum_k|\int_Ie_{\sigma_k}D|\le(2\ell)^{1/2}\|D\|_2<2\kappa(\kappa\eta+\eps/\sqrt2)$, because $2\ell<2^{j_0+2}$.
+\end{proof}
+
+\subsection{Proofs of the main results}
+
+\setcounter{lthm}{1}
+\begin{lthm}[a lattice run at the bottom]\label{thm:B}
+Let $\Lambda=\{\lambda_1<\dots<\lambda_N\}$ be $1$-separated, let $1\le m\le N$, and suppose that $\Gamma=\{\lambda_1,\dots,\lambda_m\}$ is contained in one coset of $\Z$. Then for every $a$,
+\[
+\sum_{\lambda\in\Gamma}\frac{|a_\lambda|}{R(\lambda)}\ \le\ 251.6\int_I|f_{\Lambda,a}|.
+\]
+\end{lthm}
+
+\begin{lthm}[a lattice run at the top]\label{thm:C}
+Let $\Lambda=\{\lambda_1<\dots<\lambda_N\}$ be $1$-separated, let $1\le k\le N$, and suppose that $\Gamma=\{\lambda_k,\dots,\lambda_N\}$ is contained in one coset of $\Z$. Then for every $a$,
+\[
+\sum_{\lambda\in\Gamma}\frac{|a_\lambda|}{R(\lambda)}\ \le\ 61.94\int_I|f_{\Lambda,a}|.
+\]
+\end{lthm}
+
+In both theorems the frequencies of $\Lambda\setminus\Gamma$ are arbitrary. In the proofs below, $u_n=\bar a_n/|a_n|$, or $u_n=1$ if $a_n=0$, and $T$ is the function of Proposition~\ref{prop:dual}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+After a translation, $\Gamma=\{n_1<\dots<n_m\}\subset\Z$ with $R(n_i)=i$, and $\Lambda\setminus\Gamma\subset[n_m+1,\infty)$ by $1$-separation. Take $\ell=0$, $\eta=0.0171$ and $\eps=0.122$ in Proposition~\ref{prop:dual}. By (a), (b) and (c) there, Lemma~\ref{lem:absorb} applies with $w_n=1/R(n)$, $\|T\|_\infty\le E_\eta=58.98\ldots$, $\rho_0=4\kappa\eta+2\sqrt2\,\eps=0.5786\ldots$ and $L=\Lup(\eps)=23.51\ldots$. It gives the claim with the constant $(E_\eta+2\Lup(\eps))/(1-\rho_0)=251.552\ldots$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+After a translation, $\Gamma=\{n_1<\dots<n_m\}\subset\Z$ with $\ell=k-1$ and $R(n_i)=\ell+i$, and $\Lambda\setminus\Gamma$ is a $1$-separated subset of $(-\infty,n_1-1]$ with $\ell$ elements. Take $\eps=0$ and $\eta=0.0335$ in Proposition~\ref{prop:dual}. By (a), (b) and (d) there, Lemma~\ref{lem:absorb} applies with $\|T\|_\infty\le E_\eta=30.35\ldots$, $\rho_0=4\kappa\eta=0.4575\ldots$ and $L=\Ldown(\eta,0)=0.8420+2\kappa^2\eta=1.6230\ldots$. It gives the claim with the constant $(E_\eta+2L)/(1-\rho_0)=61.9352\ldots$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+If $\Lambda_2=\emptyset$, Theorem~\ref{thm:B} applies to $\Gamma=\Lambda$, and if $\Lambda_1=\emptyset$, Theorem~\ref{thm:C} does. Otherwise $\Lambda_1$ satisfies the hypotheses of Theorem~\ref{thm:B} and $\Lambda_2$ those of Theorem~\ref{thm:C}. Since $W(a)$ is the sum of $\sum_{\lambda\in\Lambda_1}|a_\lambda|/R(\lambda)$ and $\sum_{\lambda\in\Lambda_2}|a_\lambda|/R(\lambda)$, the constants obtained in the two proofs give $W(a)\le(251.553+61.936)\int_I|f|\le313.5\int_I|f|$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+After a translation, $\Gamma=\{n_1<\dots<n_m\}\subset\Z$. Let $\ell$ be the number of elements of $\Lambda$ smaller than $n_1$; then $R(n_i)=\ell+i$. Since $\Gamma$ consists of consecutive elements of $\Lambda$, $\Lambda\setminus\Gamma=\Lambda_-\cup\Lambda_+$, where $\Lambda_-\subset(-\infty,n_1-1]$ has $\ell$ elements and $\Lambda_+\subset[n_m+1,\infty)$. Take $\eta=0.0167$ and $\eps=0.1201$ in Proposition~\ref{prop:dual}. By (a)--(d) there, Lemma~\ref{lem:absorb} applies with $\|T\|_\infty\le E_\eta=60.38\ldots$, $\rho_0=4\kappa\eta+2\sqrt2\,\eps=0.5677\ldots$ and $L=\Lup(\eps)+\Ldown(\eta,\eps)=24.203\ldots+1.811\ldots=26.014\ldots$. It gives the claim with the constant $(E_\eta+2L)/(1-\rho_0)=260.068\ldots$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:E}]
+If $\Lambda=\Gamma_1\cup\dots\cup\Gamma_k$ with lattice runs $\Gamma_i$, then by Theorem~\ref{thm:D}
+\[
+W(a)\le\sum_{i=1}^k\sum_{\lambda\in\Gamma_i}\frac{|a_\lambda|}{R(\lambda)}\le260.1k\int_I|f|.
+\]
+If $\rho(\Lambda,a)\le\rho$, apply this to the maximal lattice runs of $\Lambda$: their number $k$ satisfies $k\ge1/(260.1\rho)$, and $\Lambda$ has $k-1$ non-integer gaps.
+\end{proof}
+
+\begin{remark}[refinements]\label{rem:refine}
+Let $\Gamma_1,\dots,\Gamma_k$ be the maximal lattice runs of $\Lambda$, in increasing order, with $m_i$ elements, and let $\ell_i=m_1+\dots+m_{i-1}$. Theorems~\ref{thm:B}, \ref{thm:C} and~\ref{thm:D} applied to $\Gamma_1$, $\Gamma_k$ and the other runs give $W(a)\le(251.6+61.94+260.1(k-2))\int_I|f|$ for $k\ge2$. Alternatively, for $i\ge2$ the ranks in $\Gamma_i$ are $\ell_i+1,\dots,\ell_i+m_i$, so~\eqref{eq:ingham} gives $\sum_{\lambda\in\Gamma_i}|a_\lambda|/R(\lambda)\le2\log(1+m_i/\ell_i)\int_I|f|$. Hence
+\[
+W(a)\le\Bigl(251.6+\sum_{i=2}^k\min\Bigl\{260.1,\,2\log\Bigl(1+\frac{m_i}{\ell_i}\Bigr)\Bigr\}\Bigr)\int_I|f|,
+\]
+and a family with $\rho\to0$ must have $\sum_{i\ge2}\min\{1,\log(1+m_i/\ell_i)\}\to\infty$. In the same way, Theorem~\ref{thm:B} and~\eqref{eq:ingham} show that if $\Gamma$ is a lattice run at the bottom of $\Lambda$ and $\Lambda\setminus\Gamma$ has $b$ elements, then $W(a)\le(251.6+2\log(1+b/\#\Gamma))\int_I|f|$, whatever the frequencies above $\Gamma$ are.
+\end{remark}
+
+\begin{remark}[the cutoffs]\label{rem:cutoffs}
+Without the cutoffs, that is, with $\eps=0$, the upward leakage in Proposition~\ref{prop:dual}(c) need not be bounded uniformly in the number of frequencies above the run. We have no proof of this, but numerically it grows like a logarithm. Heuristically, by Lemma~\ref{lem:contour} the pairings with $\theta+\{n_m+1,\dots,n_m+L\}$ add up to about $\frac{|\sin\pi\theta|}\pi|T_*(-1)|\log L$ for large $L$, where $T_*=e_{n_m}T$ is the function in $H^\infty$ obtained by shifting the spectrum of $T$. For the run $\{1,\dots,16\}$ with random phases, $\eta=0.03$ and $\theta=\frac12$, the script \texttt{protected\_runs/leak\_growth.py} gives the uncut leakages $0.534$, $1.473$, $2.233$, $2.998$ and $3.509$ for $L=2^6,2^{10},2^{13},2^{16},2^{18}$. Each factor $8$ in $L$ adds about $0.765$, while $\frac1\pi|T_*(-1)|\log8=0.766$ with $|T_*(-1)|=1.157$. With the cutoffs for $\eps=0.25$ the leakage is at most $0.143$ for the same values of $L$. The proofs treat the two sides of a run differently. The frequencies above the run are handled by Lemma~\ref{lem:contour}, which requires the cutoffs. The frequencies below the run are handled by Lemma~\ref{lem:bessel}, which works because there are only $\ell$ of them, where $\ell+1$ is the smallest rank in the run, while $\|D\|_2$ is at most of order $\ell^{-1/2}$. This asymmetry seems necessary for this method: the number of frequencies above the run is not controlled by the ranks, so an $L^2$ bound cannot handle them, while for frequencies below the run the exponent $s$ in Lemma~\ref{lem:contour} would be negative. The factor $|\sin\pi\theta|$ in Proposition~\ref{prop:dual}(c) shows that the upward leakage vanishes in the integer limit $\theta\to0$. The bound in (d) has no such factor: only the contribution of $T_0$ in its proof carries one, and the contribution of $D$ need not vanish as the frequencies below the run approach integers.
+\end{remark}
+
+\begin{remark}[an independent proof]\label{rem:blind}
+The blind reconstruction mentioned in Section~\ref{sec:verification} proved Theorems~\ref{thm:A} and~\ref{thm:D} and Corollary~\ref{cor:E} with the constants $1008$ and $958$ in place of $313.5$ and $260.1$. It uses the dual pieces of Lemma~\ref{lem:mps} and a one-sided form of Lemma~\ref{lem:contour}, but differs from the proofs above in three respects. It proves a Bessel bound with the constant $1+\pi$ in place of $2$ by an elementary argument. Instead of the cutoffs $\varphi_j$, it multiplies the whole dual function by one function in $H^\infty$ of modulus $\min\{1,(M|1+e(t)|)^{\alpha}\}$ on $\T$, where $M$ is a large multiple of the largest rank in the run and $\alpha>0$ is small; this factor vanishes at $z=-1$ only on the scale $1/M$. Accordingly, it splits the frequencies above the run into those at distance less than $M$, handled by the Bessel bound for the two top dyadic pieces and by Lemma~\ref{lem:contour} for the others, and the farther ones, handled by Lemma~\ref{lem:contour} and the vanishing at $z=-1$. For two blocks it applies this argument to each block, with the constants $916.80$ for the lower block and $90.46$ for the upper block, which gives $\int_I|f|\ge W(a)/1008$; its version of Theorem~\ref{thm:D} alone would give $1/1916$. These constants are recomputed by the script \texttt{two\_block\_direct/constants.py}.
+\end{remark}
+
+\begin{remark}[constants and numerical checks]\label{rem:numerics}
+The constants are not optimized beyond the choice of the parameters, which minimize $(E_\eta+2L)/(1-\rho_0)$ to the digits shown; the scripts \texttt{protected\_runs/constants.py} and \texttt{protected\_runs\_indep/checks\_elementary.py} recompute them. Some of the estimates are far from sharp. For $\eps=0.12$ and $\ell=0$ the sum $\sum_iJ(m-i,\delta_{j(i)})/i$ in the proof of Proposition~\ref{prop:dual}(c) is at most $9.41$ for all the values $m\le5000$ that we tested (script \texttt{protected\_runs/bounds\_check.py}), against the bound $\eps^{-2}+2\log\frac1\eps+2.47=76.16$. With $\delta_{j(i)}$ replaced by $\eps^2/(\ell+i)$, the sum stays below $0.14$ times this bound for all the values $m\le4000$ and $\ell\le10^6$ that we tested. The bound $(H_\ell/\ell+\pi^2/6)/\pi$ for the double sum in the proof of (d) is asymptotically attained: for $\ell=10^4$ the double sum is at least $0.5234$, and the bound is $0.5239$. The largest eigenvalue of the matrix $(\int_Ie_{\mu_k-\mu_l})_{k,l}$, which is the optimal constant in Lemma~\ref{lem:bessel}, is at most $1.973$ for $300$ random $1$-separated sets with at most $400$ points.
+
+We also computed the dual functions of Proposition~\ref{prop:dual} on grids of $2^{20}$ or $2^{19}$ points, with the script \texttt{dual\_check.py} in the directory \texttt{protected\_runs} and with the scripts \texttt{dual\_indep.py} and \texttt{dual\_indep\_C.py} in the directory \texttt{protected\_runs\_indep}. With random unimodular phases $u_n$, $\eta=0.03$ and $\eps=0.25$, the computed sup norms are at most $2.80$ (bound $E_\eta=33.84$), the relative errors $R(n)|\int_Ie_nT-u_n/R(n)|$ are at most $0.127$ (bound $1.117$), and the upward leakage is at most $0.117$ for runs of length at least $32$ and at most $0.559$ for the run $\{1,\dots,16\}$ with up to $8192$ frequencies above it (bound $\Lup(0.25)=6.762$). Random phases understate the worst case. The alternating phases $u_n=(-1)^n$, which are the phase pattern of the near-extremal two-block configurations of Section~\ref{sec:families}, leak much more. With these phases, $\eta=0.0171$, $\eps=0.122$, the run $\{1,\dots,64\}$ and $2^{15}$ frequencies in $\frac12+\Z$ above it, the upward leakage is $2.818$ (bound $23.51$). With these phases, $\eta=0.0335$, $\eps=0$ and $500$ frequencies in $\frac12+\Z$ below a run of $16384$ integers, as in Theorem~\ref{thm:C}, the downward leakage is $0.495$ (bound $1.623$), and the contribution $0.512$ of $T_0$ is within $4\%$ of its bound $(H_{500}/500+\pi^2/6)/\pi=0.528$. With $u_n=1$, $\eta=0.0171$, $\eps=0.122$ and a run of $512$ integers, the sup norm reaches $6.46$ (bound $58.98$). All computed values are within the proved bounds. Values are rounded to the digits shown.
 \end{remark}
 
 \section{Numerical experiments}\label{sec:numerics}
@@ -380,7 +641,7 @@ $N$ & best found & best dilation (step $g$) & $\|D_N\|_1$ & best $-\frac2{\pi^2}
 \end{table}
 
 \subsection{\texorpdfstring{Structured families and the margin in $\DD$}{Structured families and the margin in DD}}\label{sec:families}
-For several families we optimized only the coefficients, starting from $a=(1,\dots,1)$, from alternating signs and from one choice of random phases. Let $r_N$ be the ratio of the value found to the value for $\{0,\dots,N-1\}$ in Table~\ref{tab:mps}, for $N=16,32,64,128$. Ingham's sets $\{\pm(n+\frac{1+\alpha}2):0\le n<\frac N2\}$ are translates of the two-block sets $\Lambda_{N/2}^{\alpha}$, and translating $\Lambda$ does not change $\rho$. For the sets $\Lambda_{N/2}^{1/2}$ of Theorem~\ref{thm:dd}, which are translates of $\{\pm(n+\frac34)\}$, these starts gave $r_N=1.001,1.009,1.010,1.011$, and six further choices of random phases gave $r_{16}\le0.9506$, $r_{32}\le0.9585$, $r_{64}\le0.9634$ and $r_{128}\le0.9670$. In the latter configurations the phases of consecutive coefficients differ by nearly $\pi$ (the median difference is between $0.89\pi$ and $0.99\pi$ in absolute value); since $\Lambda_{N/2}^{1/2}\subset\frac12\Z$, the function $f_{\Lambda,a}$ is $2$-periodic, and multiplying $a_j$ by $e(\frac12\lambda_j)$ replaces $I$ by $I+\frac12$. For $\alpha=0.2$, in Ingham's range $0<\alpha<\frac12$, the three starts gave $r_N=0.989,0.995,0.998,1.001$. So the sets on which Nazarov's step fails are numerically harmless for the inequality: all values found for them have $r_N>0.95$, while the ratios in Table~\ref{tab:mps} are below $0.64$ for $N\ge16$. Unions of the dyadic blocks $\{2^k,\dots,2^{k+1}-1\}$, translated so that the junction gaps alternate between $1$ and $\frac32$, gave $r_N=0.993,1.019,0.924,0.923$, and the dilations $1.8\cdot\{0,\dots,N-1\}$ gave $0.674,0.645,0.627,0.614$.
+For several families we optimized only the coefficients, starting from $a=(1,\dots,1)$, from alternating signs and from one choice of random phases. Let $r_N$ be the ratio of the value found to the value for $\{0,\dots,N-1\}$ in Table~\ref{tab:mps}, for $N=16,32,64,128$. Ingham's sets $\{\pm(n+\frac{1+\alpha}2):0\le n<\frac N2\}$ are translates of the two-block sets $\Lambda_{N/2}^{\alpha}$, and translating $\Lambda$ does not change $\rho$. For the sets $\Lambda_{N/2}^{1/2}$ of Theorem~\ref{thm:dd}, which are translates of $\{\pm(n+\frac34)\}$, these starts gave $r_N=1.001,1.009,1.010,1.011$, and six further choices of random phases gave $r_{16}\le0.9506$, $r_{32}\le0.9585$, $r_{64}\le0.9634$ and $r_{128}\le0.9670$. In the latter configurations the phases of consecutive coefficients differ by nearly $\pi$ (the median difference is between $0.89\pi$ and $0.99\pi$ in absolute value); since $\Lambda_{N/2}^{1/2}\subset\frac12\Z$, the function $f_{\Lambda,a}$ is $2$-periodic, and multiplying $a_j$ by $e(\frac12\lambda_j)$ replaces $I$ by $I+\frac12$. For $\alpha=0.2$, in Ingham's range $0<\alpha<\frac12$, the three starts gave $r_N=0.989,0.995,0.998,1.001$. By Theorem~\ref{thm:A} the sets on which Nazarov's step fails satisfy the inequality with $\rho\ge1/313.5$, and numerically they are far from extremal: all values found for them have $r_N>0.95$, while the ratios in Table~\ref{tab:mps} are below $0.64$ for $N\ge16$. Unions of the dyadic blocks $\{2^k,\dots,2^{k+1}-1\}$, translated so that the junction gaps alternate between $1$ and $\frac32$, gave $r_N=0.993,1.019,0.924,0.923$, and the dilations $1.8\cdot\{0,\dots,N-1\}$ gave $0.674,0.645,0.627,0.614$.
 
 Table~\ref{tab:dd} lists the largest margin $\eta$ for which $\DD(\varphi;\Lambda_M^{1/2},0,\eta)$ holds, over step windows with $|\varphi|\le B$. For even real windows, constant on $\max\{128,8M\}$ cells of $[0,\frac12]$, this is a linear program; for complex windows, constant on $6M$ cells of $I$, a second-order cone program. Restricting to step windows only lowers the optimum; for $M=16$ and $B=2$, refining the even grid from $128$ to $512$ cells raises the margin from $0.3254$ to $0.3261$. For $B=1$ the only admissible window is $\one_I$, whose margin tends to $-\infty$ (Remark~\ref{rem:oneblock}). On the consecutive integers $\{0,\dots,2M-1\}$ the same window has margin $1$. For fixed $B>1$ the margin decreases roughly like $M^{-1/2}$, and by Theorem~\ref{thm:dd} it must eventually drop below every $\eta>0$.
 
@@ -404,11 +665,28 @@ $M$ & $B=1$ & $B=1.5$ & $B=2$ & $B=8$ & $B=2$, complex\\
 
 \section{Questions}\label{sec:questions}
 
-\begin{question}
-Is $\inf_{M}\inf_a\rho(\Lambda_M^\theta,a)>0$ for the two-block sets of Theorem~\ref{thm:dd}?
+Theorem~\ref{thm:A} answers Question~7.1 of the first version of this paper: $\rho(\Lambda_M^\theta,a)\ge1/313.5$ for all $M$, $\theta$ and $a\ne0$. For $k\ge1$ let $C^{(k)}$ be the infimum of $\rho(\Lambda,a)$ over all finite $1$-separated $\Lambda$ with at most $k$ maximal lattice runs and all $a\ne0$. Then $C^{(1)}=\CZ$, $C^{(k)}\ge1/(260.1k)$ by Corollary~\ref{cor:E}, and $C(1)=\inf_kC^{(k)}$.
+
+\begin{question}[uniformity in the number of runs]\label{q:runs}
+Is $\inf_kC^{(k)}>0$? Does $C^{(k)}$ decay more slowly than $1/k$?
 \end{question}
 
-A positive answer would show that these sets, on which Nazarov's step fails, satisfy the inequality at $\Delta=1$, as the computations of Section~\ref{sec:families} suggest.
+The first part is Nazarov's question. In our proofs each run costs a bounded amount, because the pairings of the dual function of one run with the exponentials of the other runs are not cancelled but absorbed by Ingham's inequality, which bounds each coefficient separately. We expect these pairings to be of order $1$ at every junction with a non-integer shift: in the proof of Proposition~\ref{prop:dual}(d) the contribution of $T_0$ is a discrete Hilbert transform of the weights $u_n/R(n)$, and with alternating phases it comes within $4\%$ of its bound (Remark~\ref{rem:numerics}). A proof of a positive answer along these lines would need a dual function adapted to all runs at once, rather than a sum of dual functions of single runs.
+
+\begin{question}[dyadic twists]\label{q:dyadic}
+For $m\ge1$ and $\theta_1,\dots,\theta_m\in[0,1)$ let $\Lambda=\bigcup_{i=1}^m\bigl(\theta_i+\{2^i,2^i+1,\dots,2^{i+1}-2\}\bigr)$. Is $\inf\rho(\Lambda,a)>0$, the infimum being over $m$, $\theta_1,\dots,\theta_m$ and $a\ne0$?
+\end{question}
+
+These sets are $1$-separated, because the gap between the $i$-th and the $(i+1)$-st block is $2+\theta_{i+1}-\theta_i>1$. They have up to $m\approx\log_2N$ maximal runs, and in the Littlewood case $a=(1,\dots,1)$ each block carries a share of about $\log2$ of the weight $W(a)=H_N$. Corollary~\ref{cor:E} gives only $\rho\ge1/(260.1m)$, which is weaker than Proposition~\ref{prop:reduction}(a), so this seems to be the first open case. The unions of dyadic blocks in Section~\ref{sec:families}, which have about $m/2$ maximal runs, gave $r_N\ge0.92$ for $N\le128$.
+
+\begin{question}[interleaved and bounded-gap classes]\label{q:interleaved}
+\begin{enumerate}
+\item[(a)] Fix $\theta\in(0,1)$. Is $\inf\rho(\Lambda,a)>0$ over all finite $1$-separated $\Lambda\subset\Z\cup(\Z+\theta)$ and $a\ne0$?
+\item[(b)] Fix $G>1$. Is $\inf\rho(\Lambda,a)>0$ over all finite $1$-separated $\Lambda$ with $\lambda_{j+1}-\lambda_j\le G$ for all $j$, and $a\ne0$?
+\end{enumerate}
+\end{question}
+
+In (a), a gap between elements of the two cosets is at least $1+\tau$, where $\tau=\min\{\theta,1-\theta\}$, so gaps smaller than $1+\tau$ occur only inside runs. Sets in which the two cosets alternate are $(1+\tau)$-separated, so $\rho\ge C(1+\tau)>0$ by Nazarov's theorem, and sets with few runs are covered by Corollary~\ref{cor:E}; sets with long runs and many junctions are covered by neither. In (b), sets with all gaps in $[1+c,G]$ for a fixed $c>0$ are covered by Nazarov's theorem, and sets with boundedly many non-integer gaps by Corollary~\ref{cor:E}; the open case has many non-integer gaps and gaps close to $1$. The configurations of Table~\ref{tab:mps} have all gaps in $[1.58,1.98]$.
 
 \begin{question}
 Is $C(1)=C(\Delta_0)$ for some $\Delta_0>1$?
@@ -420,7 +698,7 @@ By Nazarov's theorem a positive answer would answer his question positively. In 
 Does $L_N(1)\to\infty$? Is $L_N(1)\ge c\log N$?
 \end{question}
 
-Inequality~\eqref{eq:ingham} gives $L_N(1)\ge\frac12$, and Theorem~\ref{thm:upper}(b) gives $L_N(1)\le\frac2{\pi^2}\log N+O(\log\log N)$; for $\Delta>1$, Nazarov's theorem gives $L_N(\Delta)\ge C(\Delta)H_N$.
+Inequality~\eqref{eq:ingham} gives $L_N(1)\ge\frac12$, and Theorem~\ref{thm:upper}(b) gives $L_N(1)\le\frac2{\pi^2}\log N+O(\log\log N)$; for $\Delta>1$, Nazarov's theorem gives $L_N(\Delta)\ge C(\Delta)H_N$. If $\Lambda$ is a union of $k$ lattice runs, Corollary~\ref{cor:E} gives $\int_I|\sum_{\lambda\in\Lambda}e(\lambda t)|\dd t\ge H_N/(260.1k)$.
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.
@@ -444,6 +722,8 @@ This work was done with Grok Bot and Cursor agents.
 \bibitem[Ko]{Ko} S.~V.~Konyagin, \emph{On the Littlewood problem}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{45} (1981), no.~2, 243--265 (Russian); English transl., \emph{On a problem of Littlewood}, Math. USSR-Izv. \textbf{18} (1982), no.~2, 205--225.
 
 \bibitem[MPS]{MPS} O.~C.~McGehee, L.~Pigno and B.~Smith, \emph{Hardy's inequality and the $L^1$ norm of exponential sums}, Ann. of Math. (2) \textbf{113} (1981), no.~3, 613--618.
+
+\bibitem[MV]{MV} H.~L.~Montgomery and R.~C.~Vaughan, \emph{Hilbert's inequality}, J. London Math. Soc. (2) \textbf{8} (1974), 73--82.
 
 \bibitem[Na]{Na} F.~L.~Nazarov, \emph{On a proof of the Littlewood conjecture by McGehee, Pigno and Smith}, Algebra i Analiz \textbf{7} (1995), no.~2, 106--120 (Russian); English transl., St. Petersburg Math. J. \textbf{7} (1996), no.~2, 265--275.
 

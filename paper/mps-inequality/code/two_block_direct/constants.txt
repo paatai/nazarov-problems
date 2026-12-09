@@ -1,0 +1,12 @@
+B = 1+pi (Gallagher, used)
+  Theorem 2: eta=0.024835 kappa=0.018123 A=8.3966  C = 957.31
+    E=40.768 eps=0.5142 left=9.826 near_top=58.341 near_rest=64.312 far=79.680
+  Theorem 1: Cbot=916.41 (eta=0.025332 kappa=0.018538 A=8.2200), Ctop=90.45 (eta=0.028452),  c = 1/1006.86
+B = 2 (sharp large sieve)
+  Theorem 2: eta=0.025745 kappa=0.017267 A=9.8345  C = 865.58
+    E=39.344 eps=0.5183 left=6.828 near_top=47.485 near_rest=66.001 far=68.470
+  Theorem 1: Cbot=836.98 (eta=0.026140 kappa=0.017571 A=9.6742), Ctop=80.45 (eta=0.030167),  c = 1/917.43
+rounded parameters (0.025, 0.018, 8.4)
+  E=40.5021 eps=0.5152 left=9.8263 near_top=58.3652 near_rest=63.9025 far=79.6933
+  C2 = 957.3418   Cbot = 916.8006
+rounded eta_top 0.028: Ctop = 90.4606
