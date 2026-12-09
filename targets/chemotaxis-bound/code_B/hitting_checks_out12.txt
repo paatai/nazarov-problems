@@ -1,0 +1,37 @@
+/workspace/targets/chemotaxis-bound/code_B/hitting_checks.py:67: RuntimeWarning: overflow encountered in exp
+  bound = np.exp(0.5 * (logm(np.array([R1]))[0] - logm(xs)) + (g / 2 + 1) * t) * (xs - R1) / (
+/workspace/targets/chemotaxis-bound/code_B/hitting_checks.py:67: RuntimeWarning: overflow encountered in divide
+  bound = np.exp(0.5 * (logm(np.array([R1]))[0] - logm(xs)) + (g / 2 + 1) * t) * (xs - R1) / (
+/workspace/targets/chemotaxis-bound/code_B/hitting_checks.py:67: RuntimeWarning: invalid value encountered in multiply
+  bound = np.exp(0.5 * (logm(np.array([R1]))[0] - logm(xs)) + (g / 2 + 1) * t) * (xs - R1) / (
+/home/ubuntu/.local/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+/workspace/targets/chemotaxis-bound/code_B/hitting_checks.py:77: RuntimeWarning: overflow encountered in divide
+  Rs = np.array([seg_int(lambda x: 1 / mfun(x), r[i], r[i + 1]) for i in range(N - 1)])
+/workspace/targets/chemotaxis-bound/code_B/hitting_checks.py:120: RuntimeWarning: overflow encountered in exp
+  val += np.exp(-lz) * (1 / (g / 4 - 2)) * np.exp(Hrel(np.array([1.0]), g)[0])
+/workspace/targets/chemotaxis-bound/code_B/hitting_checks.py:120: RuntimeWarning: invalid value encountered in scalar multiply
+  val += np.exp(-lz) * (1 / (g / 4 - 2)) * np.exp(Hrel(np.array([1.0]), g)[0])
+(1) Lemma H
+  g=    100: min V on (r1,3) = -50.500  vs  -(g/2+1) = -51.000
+     sup_x bound(*) at t=1/(2g): 0.7882 g   (claim <= 0.9 g)
+     chain: N=180, max density of sigma from 1 = 0.4502 g at t=1.134/g; mass=1.0000, mean=0.4527 log(g)/g
+  g=    300: min V on (r1,3) = -150.500  vs  -(g/2+1) = -151.000
+     sup_x bound(*) at t=1/(2g): 0.8209 g   (claim <= 0.9 g)
+     chain: N=537, max density of sigma from 1 = 0.4431 g at t=1.772/g; mass=1.0000, mean=0.4439 log(g)/g
+  g=   1000: min V on (r1,3) = -500.500  vs  -(g/2+1) = -501.000
+     sup_x bound(*) at t=1/(2g): 0.8449 g   (claim <= 0.9 g)
+     chain: N=887, max density of sigma from 1 = 0.4522 g at t=2.400/g; mass=1.0000, mean=0.4475 log(g)/g
+  g=   3000: min V on (r1,3) = -1500.500  vs  -(g/2+1) = -1501.000
+     sup_x bound(*) at t=1/(2g): 0.8585 g   (claim <= 0.9 g)
+     chain: N=2658, max density of sigma from 1 = 1587894568.6479 g at t=0.030/g; mass=7656291.0308, mean=-28798.8634 log(g)/g
+  g=  10000: min V on (r1,3) = -5000.500  vs  -(g/2+1) = -5001.000
+     sup_x bound(*) at t=1/(2g): nan g   (claim <= 0.9 g)
+     chain: N=8859, max density of sigma from 1 = 212836067784786493475540759894671206157960230845715192383275008.0000 g at t=0.100/g; mass=2965813044599649110830505702308468777478958174429647609004032.0000, mean=34706422503878804026897637449980943491826505156922802438144.0000 log(g)/g
+(2) Lemma E: E_1 sigma = int_{r1}^1 M(z)/m(z) dz
+  g=     100: E_1 sigma = 0.020659 = 0.4486 log(g)/g   (claim <= 1.5 log(g)/g)
+  g=     300: E_1 sigma = 0.008424 = 0.4431 log(g)/g   (claim <= 1.5 log(g)/g)
+  g=    1000: E_1 sigma = 0.0030857 = 0.4467 log(g)/g   (claim <= 1.5 log(g)/g)
+  g=   10000: E_1 sigma = 0.00042124 = 0.4574 log(g)/g   (claim <= 1.5 log(g)/g)
+  g=  100000: E_1 sigma = nan = nan log(g)/g   (claim <= 1.5 log(g)/g)
+  g= 1000000: E_1 sigma = nan = nan log(g)/g   (claim <= 1.5 log(g)/g)

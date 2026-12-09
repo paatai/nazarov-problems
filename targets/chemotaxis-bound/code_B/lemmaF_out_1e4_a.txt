@@ -1,0 +1,3 @@
+# gamma=1e4, T=0.0001 and 0.0005 (gamma*T = 1 and 5), de Hoog, 40 digits, 9 points:
+# killed by 'timeout 900' before the first T value finished; no data. The DONE line is written by the launching shell.
+DONE
