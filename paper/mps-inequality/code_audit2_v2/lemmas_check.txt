@@ -1,0 +1,33 @@
+(1) Lemma 6.2
+  trial 0: identity |lhs-rhs|/lhs = 5.4e-16;  |H(b)|/(pi sum|b|^2) = 0.0096, |H(b')|/(pi sum|b'|^2) = 0.0027;  lhs/sum|c|^2 = 0.9966
+  trial 1: identity |lhs-rhs|/lhs = 1.5e-15;  |H(b)|/(pi sum|b|^2) = 0.0316, |H(b')|/(pi sum|b'|^2) = 0.0534;  lhs/sum|c|^2 = 1.0109
+  trial 2: identity |lhs-rhs|/lhs = 3.5e-16;  |H(b)|/(pi sum|b|^2) = 0.0183, |H(b')|/(pi sum|b'|^2) = 0.0191;  lhs/sum|c|^2 = 1.0004
+  trial 3: identity |lhs-rhs|/lhs = 0.0e+00;  |H(b)|/(pi sum|b|^2) = 0.0164, |H(b')|/(pi sum|b'|^2) = 0.0051;  lhs/sum|c|^2 = 1.0108
+  mu = 1.2*{0..199}: largest Gram eigenvalue = 1.66667  (limit 2/gamma = 1.66667)
+  mu = 1.2*{0..1499}: largest Gram eigenvalue = 1.66667  (limit 2/gamma = 1.66667)
+  mu = 1.05*{0..199}: largest Gram eigenvalue = 1.90476  (limit 2/gamma = 1.90476)
+  mu = 1.05*{0..1499}: largest Gram eigenvalue = 1.90476  (limit 2/gamma = 1.90476)
+  mu = 1.01*{0..199}: largest Gram eigenvalue = 1.96144  (limit 2/gamma = 1.98020)
+  mu = 1.01*{0..1499}: largest Gram eigenvalue = 1.98020  (limit 2/gamma = 1.98020)
+  mu = 1.002*{0..199}: largest Gram eigenvalue = 1.38038  (limit 2/gamma = 1.99601)
+  mu = 1.002*{0..1499}: largest Gram eigenvalue = 1.99490  (limit 2/gamma = 1.99601)
+
+(2) Lemma 6.3: int_I e_s V  vs  (sin(pi s)/pi) int_0^1 r^(s-1) V(-r) dr
+  d=0.05, a=0.7, q=0, s=0.37: |lhs-rhs| = 2.92e-10, |lhs| = 0.42947
+  d=0.05, a=0.7, q=0, s=1.5: |lhs-rhs| = 1.26e-29, |lhs| = 0.12821
+  d=0.05, a=0.7, q=0, s=3.81: |lhs-rhs| = 1.59e-22, |lhs| = 0.027582
+  d=0.05, a=0.7, q=0, s=10.5: |lhs-rhs| = 1.32e-23, |lhs| = 0.014568
+  d=0.2, a=0.0, q=3, s=0.37: |lhs-rhs| = 7.08e-10, |lhs| = 0.039159
+  d=0.2, a=0.0, q=3, s=1.5: |lhs-rhs| = 2.46e-12, |lhs| = 0.028369
+  d=0.2, a=0.0, q=3, s=3.81: |lhs-rhs| = 1.38e-17, |lhs| = 0.0086521
+  d=0.2, a=0.0, q=3, s=10.5: |lhs-rhs| = 5.85e-26, |lhs| = 0.0052268
+  d=0.01, a=2.0, q=1, s=0.37: |lhs-rhs| = 2.12e-22, |lhs| = 0.095598
+  d=0.01, a=2.0, q=1, s=1.5: |lhs-rhs| = 2.12e-22, |lhs| = 0.068953
+  d=0.01, a=2.0, q=1, s=3.81: |lhs-rhs| = 2.38e-22, |lhs| = 0.023062
+  d=0.01, a=2.0, q=1, s=10.5: |lhs-rhs| = 0.0, |lhs| = 0.018068
+
+(3) Lemma 6.5
+  d=1.0: ||v-1||_2^2 = 0.3333333333, d/(2+d) = 0.3333333333, max|v| = 0.666666666667
+  d=0.1: ||v-1||_2^2 = 0.0476190476, d/(2+d) = 0.0476190476, max|v| = 0.952380952381
+  d=0.01: ||v-1||_2^2 = 0.0049751244, d/(2+d) = 0.0049751244, max|v| = 0.995024875622
+  d=0.001: ||v-1||_2^2 = 0.0004997501, d/(2+d) = 0.0004997501, max|v| = 0.999500249875

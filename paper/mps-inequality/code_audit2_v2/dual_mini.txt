@@ -1,0 +1,20 @@
+Checks of Remark 6.11 with an independent implementation
+alt, eta=0.0171, eps=0.122, run {1..64}, l=0: sup=4.210 (E=58.98) own=0.0570 (bound 0.579) up(theta=0.5, 32768 pts)=2.8182 (bound 23.512)
+u=1, eta=0.0171, eps=0.122, run {1..512}, l=0: sup=6.464 (E=58.98) own=0.0483 (bound 0.579)
+alt, eta=0.0335, eps=0, run {0..16383}, l=500, 500 pts in 1/2+Z below: sup=3.357 (E=30.35) own=0.0501 (bound 0.458) down(500 pts)=0.4949 (bound 1.623); T0 part 0.5115, D part 0.0166
+
+Random unimodular phases, eta=0.03, eps=0.25, run {1..64}, l=0, frequencies 1/2+Z above (Remark 6.11 says 'upward leakage at most 0.117 for runs of length at least 32')
+  seed 100: sup=2.430 (E=33.84) own=0.0981 (bound 1.117) up(theta=0.5, 32768 pts)=0.2687 (bound 6.762)
+  seed 101: sup=2.205 (E=33.84) own=0.1180 (bound 1.117) up(theta=0.5, 32768 pts)=0.2399 (bound 6.762)
+  seed 102: sup=2.300 (E=33.84) own=0.1050 (bound 1.117) up(theta=0.5, 32768 pts)=0.4900 (bound 6.762)
+  seed 103: sup=2.553 (E=33.84) own=0.0982 (bound 1.117) up(theta=0.5, 32768 pts)=0.3069 (bound 6.762)
+  seed 104: sup=2.055 (E=33.84) own=0.0788 (bound 1.117) up(theta=0.5, 32768 pts)=0.1107 (bound 6.762)
+  seed 105: sup=2.257 (E=33.84) own=0.0948 (bound 1.117) up(theta=0.5, 32768 pts)=0.1150 (bound 6.762)
+
+Same, run {1..32} with 32 and with 2^15 frequencies above
+  seed 200, 32 above: sup=2.296 (E=33.84) own=0.0838 (bound 1.117) up(theta=0.5, 32 pts)=0.1148 (bound 6.762)
+  seed 200, 2^15 above: sup=2.296 (E=33.84) own=0.0838 (bound 1.117) up(theta=0.5, 32768 pts)=0.2598 (bound 6.762)
+  seed 201, 32 above: sup=1.999 (E=33.84) own=0.1054 (bound 1.117) up(theta=0.5, 32 pts)=0.0901 (bound 6.762)
+  seed 201, 2^15 above: sup=1.999 (E=33.84) own=0.1054 (bound 1.117) up(theta=0.5, 32768 pts)=0.2800 (bound 6.762)
+  seed 202, 32 above: sup=2.162 (E=33.84) own=0.0801 (bound 1.117) up(theta=0.5, 32 pts)=0.1857 (bound 6.762)
+  seed 202, 2^15 above: sup=2.162 (E=33.84) own=0.0801 (bound 1.117) up(theta=0.5, 32768 pts)=0.4687 (bound 6.762)

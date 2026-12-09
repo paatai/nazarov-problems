@@ -139,3 +139,13 @@ l. 50) and new l. 99 (Proposition 1.1(c), old l. 110).
 
 ## Author line (owner's instruction, 2026-12-06)
 - The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.
+
+## Version 2, revision 1 (2026-12-09 03:49 PT, coordinator)
+Applied with auditor 1's exact texts (`AUDIT_paper_1_v2.md`, F1–F5); auditor 2's two required fixes are F3 and F4:
+- F1: Lemma 6.2, \cite[Theorem~2, inequality~(1.6)]{MV}.
+- F2: Remark 6.11, 76.15… (was 76.16).
+- F3: Remark 6.11, upward leakage at most 0.214 for runs of length ≥ 32 (was 0.117; dual_indep.txt shows 0.2132).
+- F4: Remark 6.11, the contribution 0.511 of T_0 (was 0.512; exact 0.51149993).
+- F5: survey [JS] in its published numbering (§3.2; Lemmas 3.9, 3.10–3.15, 3.13), arXiv v1 numbers in parentheses.
+No other change. Clean build, 17 pp.
+

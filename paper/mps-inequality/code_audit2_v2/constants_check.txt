@@ -1,0 +1,59 @@
+kappa = 2+sqrt2 check: 9.1835e-41
+
+Theorem B (eta, eps) = (0.0171, 0.122)
+  E_eta                                                      = 58.9809571568   (paper: 58.98...)
+  rho_0 = 4 kappa eta + 2 sqrt2 eps                          = 0.578600316885   (paper: 0.5786...)
+  L_up(eps)                                                  = 23.5115487178   (paper: 23.51...)
+  C_B                                                        = 251.552288338   (paper: 251.552...; used as <= 251.553 and 251.6)
+
+Theorem C (eta, eps) = (0.0335, 0)
+  E_eta                                                      = 30.3535378831   (paper: 30.35...)
+  rho_0 = 4 kappa eta                                        = 0.457504617358   (paper: 0.4575...)
+  L_down(eta, 0) = 0.8420 + 2 kappa^2 eta                    = 1.62300923472   (paper: 1.6230...)
+  C_C                                                        = 61.9351932341   (paper: 61.9352...; used as <= 61.936 and 61.94)
+
+Theorem D (eta, eps) = (0.0167, 0.1201)
+  E_eta                                                      = 60.3816311812   (paper: 60.38...)
+  rho_0                                                      = 0.567763563649   (paper: 0.5677...)
+  L_up(eps)                                                  = 24.203554599   (paper: 24.203...)
+  L_down(eta, eps)                                           = 1.81123302962   (paper: 1.811...)
+  L = L_up + L_down                                          = 26.0147876286   (paper: 26.014...)
+  C_D                                                        = 260.06878871   (paper: 260.068...; stated 260.1)
+
+Theorem A
+  C_B + C_C (exact at the stated parameters)                 = 313.487481572   (paper: <= 251.553 + 61.936 = 313.489 <= 313.5)
+  251.553 + 61.936 = 313.489 ; checks: C_B<=251.553: True  C_C<=61.936: True  C_C<=61.94: True  C_B<=251.6: True  C_D<=260.1: True
+
+Unconstrained minima (scipy Nelder-Mead from the stated parameters, then evaluated in mpmath)
+  min C_B = 251.551564 at [0.017061 0.122007]
+  min C_C = 61.935155 at [0.033472]
+  min C_D = 260.068342 at [0.01667  0.120119]
+  so the parameters of the proofs are optimal to the digits shown (C_C cannot be rounded to 61.9)
+
+Elementary constants
+  E_1(1/2)                                                   = 0.559773594776   (paper: 0.5597... <= 0.56)
+  int_0^{1/2} log(1+1/y) dy                                  = 0.954771252442   (paper: log(3/2) + (1/2) log 3 < 0.955)
+  log(3/2) + (1/2) log 3                                     = 0.954771252442
+  0.56 + 2*0.955                                             = 2.47   (paper: 2.47)
+  (1 + pi^2/6)/pi                                            = 0.841908661782   (paper: 0.84190... < 0.8420)
+  Li_2(1) via int_0^1 -log(1-v)/v dv                         = 1.64493406685   (paper: pi^2/6)
+  int_0^inf log(1+1/u)/(1+u) du                              = 1.64493406685   (paper: pi^2/6)
+  2 kappa^2                                                  = 23.313708499   (paper: 23.31...)
+  sqrt2 kappa                                                = 4.82842712475   (paper: 4.83...)
+  H_N > 130.05 k  <=>  1/(260.1k) > 1/(2 H_N): 260.1/2       = 130.05   (paper: 130.05)
+
+Remark 6.11 and Remark 6.9 decimals
+  eps^-2 + 2 log(1/eps) + 2.47 at eps = 0.12                 = 76.1549715168   (paper: 76.16)
+  E_eta at eta = 0.03                                        = 33.8358332958   (paper: 33.84)
+  4 kappa eta + 2 sqrt2 eps at (0.03, 0.25)                  = 1.11681240867   (paper: 1.117)
+  L_up(0.25)                                                 = 6.76172599843   (paper: 6.762)
+  L_up(0.122)                                                = 23.5115487178   (paper: 23.51)
+  E_eta at eta = 0.0171                                      = 58.9809571568   (paper: 58.98)
+  L_down(0.0335, 0)                                          = 1.62300923472   (paper: 1.623)
+  (H_500/500 + pi^2/6)/pi                                    = 0.527923221304   (paper: 0.528)
+  (H_10^4/10^4 + pi^2/6)/pi                                  = 0.523910324775   (paper: 0.5239)
+  (1/pi) 1.157 log 8                                         = 0.76582616813   (paper: 0.766)
+  (1/pi) 1.1569 log 8                                        = 0.76575997745
+
+Remark 6.10 (blind reconstruction constants as quoted)
+  916.80 + 90.46 = 1007.26 -> 1/1008;  2*958 = 1916

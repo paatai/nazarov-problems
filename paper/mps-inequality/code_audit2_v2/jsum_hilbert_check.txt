@@ -1,0 +1,31 @@
+(1) Lemma 6.6: J(K,d) <= min{1/((K+1)d), log(1+1/((K+1)d)) + 0.56}; recurrence vs quadrature
+  min(bound - J) = 2.500e-11 at (K, d, J, bound) = (20000, np.float64(10.0), np.float64(4.999725016498859e-06), np.float64(4.999750012499375e-06))
+  max relative deviation recurrence/quadrature at spot checks = 1.0e-12
+
+(2) J-sum of Prop. 6.7(c): S = sum_i J(m-i, delta_{j(i)})/(l+i), delta_j = eps^2 2^-j, 2^{j(i)} <= l+i < 2^{j(i)+1}
+    first range i <= (m+1)/2 must be <= eps^-2; second range must be <= 2 log(1/eps) + 2.47
+  eps=0.0500: max first-range/eps^-2 = 0.0315;  max second-range/(2log(1/eps)+2.47) = 0.5130
+  eps=0.1201: max first-range/eps^-2 = 0.0903;  max second-range/(2log(1/eps)+2.47) = 0.4693
+  eps=0.1220: max first-range/eps^-2 = 0.0919;  max second-range/(2log(1/eps)+2.47) = 0.4683
+  eps=0.2500: max first-range/eps^-2 = 0.1917;  max second-range/(2log(1/eps)+2.47) = 0.4185
+  eps=0.5000: max first-range/eps^-2 = 0.4024;  max second-range/(2log(1/eps)+2.47) = 0.3614
+  eps=1.0000: max first-range/eps^-2 = 0.6931;  max second-range/(2log(1/eps)+2.47) = 0.3082
+  all ranges within their bounds: True
+
+(3) (2/m) sum_{k<=m/2} log(1+m/k) <= 2 int_0^{1/2} log(1+1/y) dy = 1.90954 (used with 0.955)
+  max over m <= 20000: 1.909010
+
+(4) (1/pi) sum_{k=1}^l sum_{i>=1} 1/((l+i)(i+k-1)) = (1/pi) sum_{j=1}^l (H_l - H_{l-j})/j  vs  (H_l/l + pi^2/6)/pi
+  l=       1: exact double sum/pi = 0.318310   bound = 0.841909
+  l=      10: exact double sum/pi = 0.493306   bound = 0.616831
+  l=     100: exact double sum/pi = 0.520432   bound = 0.540111
+  l=     500: exact double sum/pi = 0.522963   bound = 0.527923
+  l=    1000: exact double sum/pi = 0.523281   bound = 0.525981
+  l=   10000: exact double sum/pi = 0.523567   bound = 0.523910
+  l=  100000: exact double sum/pi = 0.523596   bound = 0.523637
+  l= 1000000: exact double sum/pi = 0.523598   bound = 0.523603
+  violations for l <= 3000 and l = 1e4, 1e5, 1e6: 0;  min(bound - value) = 4.90e-06
+  l=10^4 in mpmath: 0.5235669462  (paper: 'at least 0.5234', bound 0.5239)
+  closed form check l=1: literal 0.318309886184  closed 0.318309886184
+  closed form check l=3: literal 0.433255122861  closed 0.433255122861
+  closed form check l=8: literal 0.486193539576  closed 0.486193539576

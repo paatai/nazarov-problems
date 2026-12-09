@@ -1,6 +1,6 @@
 # Status — paper/mps-inequality
 
-**Version 2: draft (awaiting two paper audits)**
+**Version 2, revision 1 — awaiting confirmation by both paper auditors (2026-12-09 03:49 PT, revision by the coordinator: audit 1 F1–F5 with its exact texts (audit 2's two fixes coincide with F3, F4); `main.tex` md5 736429ecf718872713c5643731b850d6, `main.pdf` md5 aabd031aa76fe5f45c1aa4cced803544, 17 pp.; see REVISIONS.md). History: Version 2: draft (awaiting two paper audits)**
 
 Version 1 (10 pp.) is FINAL; its record is kept below under "Version 1 (FINAL) — history".
 
