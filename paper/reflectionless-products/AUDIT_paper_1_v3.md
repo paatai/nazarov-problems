@@ -285,3 +285,50 @@ None of these checks contradicts the paper. Every remaining difference is a quad
 - **Comparison with the working tree.** The build is byte-identical to the working-tree `main.pdf` after masking CreationDate, ModDate and /ID, and the extracted text is identical.
 - **Author line and acknowledgment.** The author line is `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, and pdfauthor matches. The acknowledgment is exactly "This work was done with Grok Bot and Cursor agents."
 - **No company names** in `main.tex`, the PDF text, or the new scripts and outputs, apart from the mandated acknowledgment. The companion references [RG] and [SM] use the curator line.
+
+## Confirmation round (version 3, revision 1)
+
+Checked: commit 2cfab2e8; `main.tex` md5 `38e02480a8f836736aee69e4205e9193` (the working tree equals the commit); working-tree `main.pdf` md5 `ef982c08fb0c937740525d6f2c2234aa`; 42 pp. I compared it with the audited `main.tex` (b1c0ab58) by `git diff`. I checked audit 2's fixes against the diff, the list in STATUS.md and the theorem statements, without reading `AUDIT_paper_2_v3.md`. I made no git writes and did not edit `main.tex`.
+
+### Verdict: PASS
+
+No fixes remain. The diff changes exactly six lines (l. 53, 317, 320, 1112, 1628, 1629), one for each fix location, and nothing else. The list in STATUS.md matches the diff.
+
+### 1. Required fixes of this report
+
+| Fix | Location | Status |
+|---|---|---|
+| F1 | Abstract (l. 53) | Applied verbatim: "under a local integrability condition when the growth exponent is at least $\beta$, …, which settles, for these measures, the growth conjecture of the second version of this paper and the stronger bound asked there;" |
+| F2 | §9, first paragraph (l. 1112) | Applied, merged with audit 2's wording: "for $n\ge1$ (so that $\omega_0=2$)". This says the same as my "(so $\omega_0=2$)". The convention now covers every use: ω_{d−1} and ω_{d−2} for d ≥ 2 in Lemma 9.1, and ω_{d−1} = σ(S^{d−1}) in §11.3(l). |
+| F3 | §11.3(n) (l. 1629) | Applied verbatim: "computed from the same two Fourier modes rather than by quadrature,". |
+| F4 | §1.6 (l. 317) | Applied verbatim: "the Poisson summation argument for $\Sigma_\lambda(1)>0$ (which we justify by Fej\'er's theorem)". It is now consistent with the same paragraph's sentence on Fejér's theorem and with the verification paragraph. |
+
+None of the four old texts remains in `main.tex`.
+
+### 2. Merged fixes of audit 2, and the optional S2
+
+None of them introduces an error, and the scope statements are now accurate.
+- **ω_{n−1} for n ≥ 1.** Correct; see F2 above.
+- **Abstract, last sentence.** "that are not self-similar" is deleted from the open question on growth rates. This makes the sentence accurate.
+  - The old wording suggested that the growth rates of self-similar half-space measures are settled. They are not.
+    - Theorem S excludes κ < 1+β/2 only under (H1) when κ ≥ β.
+    - Which exponents occur is not determined. For the examples ν_{λ,κ} of Theorem L(ii), the uniqueness of the exponent, its monotonicity in λ and its limit as λ→1 are known only numerically (§11, after Conjecture 1).
+  - The (H1) qualifier for κ ≥ β is in the abstract, as "when the growth exponent is at least $\beta$". For a λ-self-similar ν of exponent κ, ν([0,R]) is comparable to R^κ, so the growth exponent is κ.
+- **§1.7 Scope (l. 320).** The new sentence reads "Theorem S gives the lower bound $cR^{1+\beta/2}$ for self-similar measures, under (H1) if the exponent of self-similarity is at least $\beta$". It matches the statement of Theorem S (l. 302–304: κ ≥ 1+β/2, and ν([0,R]) ≥ cR^{1+β/2} for all R ≥ 1, with (H1) assumed only for κ ≥ β). It also matches l. 273 and §11, which says that Conjecture 1 and the stronger question remain open for measures that are not self-similar and for self-similar measures of exponent κ ≥ β that violate (H1). The deletion of "and not self-similar" from the open question is consistent with this.
+- **§11.3(m) (l. 1628), with S2.** The new text reads "a $61\times111$ grid of the closed strip $\beta\le\Re z\le1+\frac\beta2$ with $\Im z\in[-10^5,-10^{-6}]$, which also covers $\Im z\in[10^{-6},10^5]$ since $\cB(\bar z)=\overline{\cB(z)}$".
+  - This is what `check_halfline_symbol.py` computes. Its grid includes both edge lines and evaluates at κ − iξ.
+  - The symmetry holds because 𝓑 is real on the real axis, by its product form with real parameters.
+  - My rerun of that script found no nonpositive value on this grid.
+
+### 3. Build and formalities
+
+- **Clean build.** I copied `main.tex` alone to `/tmp/audit1_v3r1_build` and ran four `pdflatex` passes. Every pass returned rc = 0.
+  - The log has no warnings. Its only line containing "warning" is the banner of the `infwarerr` package.
+  - There are no undefined references or citations, and no overfull or underfull boxes.
+  - 42 pages.
+- **Comparison with the working tree.** After masking CreationDate, ModDate and /ID, the build is byte-identical to the working-tree `main.pdf` (695000 bytes each). The pdftotext output is identical.
+- **pdfinfo.** Title "Reflectionless measures for Riesz transforms of codimension smaller than one: product measures and concentric spheres"; Author "Curated by Paata Ivanisvili"; Creator and Producer empty.
+- **Author line and acknowledgment.** The author line is `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, and `pdfauthor={Curated by Paata Ivanisvili}`. The acknowledgment (l. 1633) is exactly "This work was done with Grok Bot and Cursor agents."
+- **No company names.** "an AI assistant" and "an AI assistant" occur once each in `main.tex` and in the PDF text, both in the acknowledgment. No other company or product names occur.
+
+My optional suggestions S1 and S3–S6 were not applied. They are optional and do not affect the verdict.

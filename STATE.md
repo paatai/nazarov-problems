@@ -1255,6 +1255,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Revision 1 sent to the v3 writer (bc-d1802589…), merging both audits.
   Revision 1 done (13:24 PT; 42 pp.; md5 38e02480… / ef982c08…): all eight required fixes as written; plus audit 1's optional S2 (Im z range
   [−10⁵, −10⁻⁶]). Source committed (PDF held back); confirmation requests sent to both v3 auditors.
+  Audit 1 confirmation (13:27 PT): PASS (rebuild identical to main.pdf; scope accurate). Awaiting audit 2.
   N116 constructor E done (10:45 PT): exact counterexample NOT proved; reductions (fold constraint = hyperplane; one drift equation), conditional route
   via Ekeland–Séré + uniform tame right inverse, high-band non-invariance at a fixed body (modulo an uncertified monotonicity); recorded unaudited in
   AUDIT.md; no audit commissioned; N116 status unchanged.
