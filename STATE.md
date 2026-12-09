@@ -980,6 +980,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   uniformly, polynomial rate; arc extremal when 1/(1−p) ∉ ℤ) and deterministic families of n^O(1) sets; B4/B4′: rank-K Bohr-type sets with
   k ≲ n^((1−p−ε)/K)/log n arcs (via Bourgain/Talagrand as in the paper), incl. the paper's open test family (rank-2 boxes). Gap: adaptive sets.
   Hostile B (bc-b401d7f4…) and blind B (bc-e3436861…; blind_statements_B.md) launched 03:12 PT.
+  Hostile B (03:44 PT): no fatal; Lemmas 2.1, 2.2, B1, B2, B3, B4.0, B5, Prop 6.1(a,b) VALID; B4 VALID WITH FIXES, B4′ VALID (mod Bourgain/Talagrand);
+  B2′ main VALID WITH FIXES; the §11 claim accurate (B2′ settles §11's literal family without Bourgain). Serious: (1) B1 novelty overstated — the
+  paper's Thm 1.9(b) has 'every fixed set' mod Bourgain; B1 adds uniformity in E, no Bourgain, explicit rate, exponent s₁; (2) B2′'s last sentence
+  (q:main on ∪_n B_n) INVALID as stated (moduli > n^C₀ not covered). Blind B running.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

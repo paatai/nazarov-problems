@@ -1,0 +1,13 @@
+(1) Hille-Hardy covariance check
+  m=0.25: b_0=0.250000 (=m); b_5 closed form 0.10863287 vs quadrature 0.10863287; sum_(1<=k<2e5) b_k^2 = 0.187214 vs m(1-m) = 0.187500
+    |rho|=0.3: Cov MC = 0.00469 (+-0.00013), series = 0.00449, bound m(1-m)|rho|^2 = 0.01688
+    |rho|=0.7: Cov MC = 0.03545 (+-0.00015), series = 0.03537, bound m(1-m)|rho|^2 = 0.09187
+    |rho|=0.95: Cov MC = 0.11667 (+-0.00019), series = 0.11666, bound m(1-m)|rho|^2 = 0.16922
+  m=0.5: b_0=0.500000 (=m); b_5 closed form 0.01406332 vs quadrature 0.01406332; sum_(1<=k<2e5) b_k^2 = 0.249704 vs m(1-m) = 0.250000
+    |rho|=0.3: Cov MC = 0.01101 (+-0.00022), series = 0.01124, bound m(1-m)|rho|^2 = 0.02250
+    |rho|=0.7: Cov MC = 0.07365 (+-0.00023), series = 0.07357, bound m(1-m)|rho|^2 = 0.12250
+    |rho|=0.95: Cov MC = 0.17590 (+-0.00025), series = 0.17592, bound m(1-m)|rho|^2 = 0.22562
+(2) Monte Carlo of E|hat chi_E(r)|^2 and E int_E |f|^2 / N
+  n=300, N=30, m=0.25: mean mu(E) = 0.2497; max_r E|hat chi_E(r)|^2 * N/(m(1-m)) = 0.082 (<= 1 claimed); E int_E|f|^2/N = 0.0342 vs phi(m) = 0.0342
+  n=300, N=30, m=0.5: mean mu(E) = 0.4999; max_r E|hat chi_E(r)|^2 * N/(m(1-m)) = 0.124 (<= 1 claimed); E int_E|f|^2/N = 0.1532 vs phi(m) = 0.1534
+PROP 6.1(a,b) CHECK: PASS
