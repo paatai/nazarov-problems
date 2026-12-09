@@ -344,3 +344,45 @@ The 18 hunks are exactly the items of `REVISIONS.md`; nothing else in `main.tex`
 ### Erratum to round 1
 
 In Focus 1 and Focus 2 I called Cotlar's inequality "Lemma 2.13". It is Lemma 2.11 (`lem:cotlar`); Lemma 2.13 is pure unrectifiability (`lem:pu`). No required fix depended on this.
+
+## Confirmation round 2 (revision 2)
+
+Audited: commit 151eb9fa; `main.tex` md5 7b87984ead8abd55cd5768cb7e6e0ca5 (the working tree equals `git show 151eb9fa:`);
+`main.pdf` md5 748522c7683377ae4b4bc00d359040f7 (18 pp.). Inputs: `REVISIONS.md` ("Revision 2") and the text diff
+`git diff 2a68b30f 151eb9fa -- main.tex`. The source checked was the LaTeX source of CMT20 (arXiv:1803.02854), read in `/tmp` only.
+
+### Verdict: **PASS**
+
+### What changed
+
+The diff is a single hunk that changes exactly two lines of §1.2, and nothing else in `main.tex` changed:
+- **Line 91, the David–Léger clause.** "rectifiability for measures of linear growth" now reads "rectifiability for $\cH|_E$ with $0<\cH(E)<\infty$". `REVISIONS.md` and the request give this as line 93. The clause is at line 91 in both revisions, which does not matter for the change.
+- **Line 95, the $k_t$ sentence.** The parenthetical "(and, in \cite{CMT20}, for every measure of linear growth)" is removed. The CMT20 item now ends "\cite{CMT20}, via the $L^2$-boundedness of $T_C$, which they obtain for every measure of linear growth;".
+
+### The new wording is correct
+
+- **The old wording was false (auditor 1's C1).** Take area measure on a square $Q$:
+  - It has linear growth.
+  - $|k_t(z)|\le(1+|t|)/|z|$ and $|C(z)|=1/|z|$ are integrable on $B(0,\operatorname{diam}Q)$ with respect to area. By Young's inequality, all truncations of $T_{k_t}$ and $T_C$ are therefore bounded on $L^2$, uniformly in $\eps$.
+  - The measure is not rectifiable, since rectifiable sets have $\sigma$-finite $\cH$ and hence zero area.
+- **Line 91.** CMT20 state the David–Léger theorem as their (A): for a 1-set $E$, boundedness on $L^2(\cH^1\lfloor E)$ implies that $E$ is rectifiable, "proved for the Cauchy kernel originally". This is exactly the new scope.
+- **Line 95.** The new clause matches CMT20:
+  - Their Theorem 1.2 says: "Let $\mu$ be a measure with linear growth and $t\in(-t_0,0)$. If the SIO $T_{k_t}$ is $L^2(\mu)$-bounded, then the Cauchy transform $C_\mu$ is also $L^2(\mu)$-bounded."
+  - Their Corollary 1.3 gives rectifiability only for $\cH^1\lfloor E$, through (A).
+  - The new sentence keeps the rectifiability claims at the $\cH|_E$ scope, and the clause about linear growth says correctly what CMT20 prove in general.
+- **The rest of §1.2 has no other scope problem.** The only other occurrence of "linear growth" (line 82, the meaning of boundedness) is unchanged and correct. The AD-regular clauses (MMV96; CMT19 and CMT20 for uniform rectifiability) are unchanged and correct.
+
+### Build
+
+- Scratch copy: `/tmp/n053_pa2_conf2_build/`.
+- Three `pdflatex` passes, all exiting with code 0.
+- The log reports "Output written on main.pdf (18 pages, 491988 bytes)"; the committed PDF has the same size according to `git diff --stat`.
+- The log is clean: no LaTeX or package warnings, no overfull or underfull boxes, nothing undefined, no rerun request.
+- `pdfinfo` gives Author "Curated by Paata Ivanisvili" and 18 pages.
+- All 62 `\newlabel` numbers are identical to my revision-1 build.
+
+### Erratum to the earlier rounds
+
+- In round 1 I missed that the David–Léger clause (line 91, present since the first version) claimed rectifiability for every measure of linear growth.
+- In the revision-1 confirmation I wrote that the new $k_t$ sentence "overclaims nothing". That was wrong: its CMT20 parenthetical made the same false claim.
+- Auditor 1's C1 is correct, and revision 2 fixes both places.

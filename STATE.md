@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 23:31 PT (= 07:31 UTC; hour ~77 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 23:36 PT (= 07:36 UTC; hour ~77 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -27,23 +27,24 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces). Sheets of N055, N060, N123, N186, N210 synced at 10:22 PT (Dec 8); N060, N186, N210 marked paper final at 10:26 PT.
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 85
-abn-constant (7), almost-periodic-centre (16), backward-uniqueness (21, version 2), barker-larman-planar (14), basin-tails (13), beckner-cube (13),
-bellman-bump (13), bernoulli-factory (14), bilipschitz-factorization (14), boundary-doubling-cones (22, version 2),
-bounded-onb-exponentials (18, version 2), burgers-continuity (14), centers-mean-width (18), chemotaxis-bound (13), continuous-factorization (12),
-convex-body-domination (17), cww-constant (17), density-zero-spectrum (15), dilation-lifting (21), dilation-transport (15), dirichlet-convex (19),
-disc-capacity (11), energy-chain (23), exp-sum-zeros (15), factory-moments (18), five-conditions (15), flotation-continuum (12),
-flotation-homothety (27, version 3), gef-basins (23), gef-deviations (25, version 2), gef-normality (18), gradient-curve-tail (23, version 2),
-green-potential (27, version 2), haar-lp-two-weight (16), hinf-large (22, version 2), intersection-twisted (17), jlm-constants (16), large-spaces (13),
-lattice-lebesgue (29, version 2), leja-complex (15), lp-boundary (21), lp-consensus (14), lpp-weights (29, version 2), maximal-lower-bound (12),
-mini-observations (9, version 2), mps-inequality (10), nazarov-q11 (14), nazarov-q9 (19), nodal-concentration (19), nodal-concentration-bf (15),
-nodal-variance (12), nonsmooth-decay (19), nry-constant (14), packing-cantor-sums (15), phi-symmetric-measures (19), polygon-lebesgue (20),
-polymer-tails (16), quasisymmetry-scale (28, version 2), rademacher-exponent (33, version 3), random-sparse-zygmund (18),
-reflectionless-growth (25, version 2), reflectionless-products (20), respectable-interior (16), riesz-max-principle (16), rough-burgers (18),
-sat-composition (13), saw-maximal-paths (19), schwartz-interpolation (20), semi-one-sided (21, version 2), skeleton-topology (33, version 2),
-small-order-argument (13), smooth-backward-uniqueness (26, version 2), sparse-matrix-weights (23), sphere-skeletons (34, version 2),
-spherical-harmonic-components (22), sqg-gradient-growth (15), sublevel-logarithmic-potentials (12), tsirelson-moderate (15), turan-constant (16),
-turan-small-sets (22), two-point-bellman (12), wat-conjecture (12), weak-boundedness (21), zygmund-exponent (18), zygmund-union (16).
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 86
+abn-constant (7), ad-regular-zbar-kernel (18), almost-periodic-centre (16), backward-uniqueness (21, version 2), barker-larman-planar (14),
+basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), bilipschitz-factorization (14),
+boundary-doubling-cones (22, version 2), bounded-onb-exponentials (18, version 2), burgers-continuity (14), centers-mean-width (18),
+chemotaxis-bound (13), continuous-factorization (12), convex-body-domination (17), cww-constant (17), density-zero-spectrum (15),
+dilation-lifting (21), dilation-transport (15), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), factory-moments (18),
+five-conditions (15), flotation-continuum (12), flotation-homothety (27, version 3), gef-basins (23), gef-deviations (25, version 2),
+gef-normality (18), gradient-curve-tail (23, version 2), green-potential (27, version 2), haar-lp-two-weight (16), hinf-large (22, version 2),
+intersection-twisted (17), jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), leja-complex (15), lp-boundary (21),
+lp-consensus (14), lpp-weights (29, version 2), maximal-lower-bound (12), mini-observations (9, version 2), mps-inequality (10), nazarov-q11 (14),
+nazarov-q9 (19), nodal-concentration (19), nodal-concentration-bf (15), nodal-variance (12), nonsmooth-decay (19), nry-constant (14),
+packing-cantor-sums (15), phi-symmetric-measures (19), polygon-lebesgue (20), polymer-tails (16), quasisymmetry-scale (28, version 2),
+rademacher-exponent (33, version 3), random-sparse-zygmund (18), reflectionless-growth (25, version 2), reflectionless-products (20),
+respectable-interior (16), riesz-max-principle (16), rough-burgers (18), sat-composition (13), saw-maximal-paths (19), schwartz-interpolation (20),
+semi-one-sided (21, version 2), skeleton-topology (33, version 2), small-order-argument (13), smooth-backward-uniqueness (26, version 2),
+sparse-matrix-weights (23), sphere-skeletons (34, version 2), spherical-harmonic-components (22), sqg-gradient-growth (15),
+sublevel-logarithmic-potentials (12), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), wat-conjecture (12),
+weak-boundedness (21), zygmund-exponent (18), zygmund-union (16).
 (page counts of the final main.pdf; "version k": the final version is a later version)
 
 ## Papers in progress
@@ -760,7 +761,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   REVISIONS.md: Ψ^K_j instead of F^K_j in §11 item 3 (F undefined for reflection letters); verification paragraph made more precise);
   confirmations of revision 1: paper auditor 2 PASS; paper auditor 1 FAIL (23:32 PT; C1: §1.2 l. 93, 95 claim rectifiability for every measure
   of linear growth — false, area measure on a square). Revision 2 by the coordinator (C1 verbatim + optional CMT20 sentence; md5 7b87984e… /
-  748522c7…; 18 pp., clean); confirmations of revision 2: paper auditor 1 PASS (23:33 PT), paper auditor 2 running.
+  748522c7…; 18 pp., clean); confirmations of revision 2: paper auditor 1 PASS, paper auditor 2 PASS (23:36 PT) → **paper FINAL** (18 pp.;
+  86 final papers; sheet synced).
 - rademacher-exponent (N080) third pass launched (18:30 PT; constructor C = resumed constructor B, bc-51bfe3e7…): Problem DL (remove the
   log log ⇒ (DI₃)), multi-scale spreading steps to go below 3, or a rigorous lower bound κ* > 2; else the precise missing lemma.
   Done (18:59 PT; unaudited): DL NOT solved; κ* ∈ [2,3] unchanged. **Theorem C**: product sets Ω₁ × G (any event, any measurable G, random
