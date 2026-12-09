@@ -93,3 +93,12 @@ Proposition 2; Theorem 3 wording for m = 1 and the unquantified neighbourhood; d
 **N089 PARTIAL (substantial)** in the repository: Theorem 4 (the conjectured value c_N = 1/4 is false) together with Theorem 3 (no small perturbation
 of a separable harmonic beats 1/4) and Proposition 1 (folklore). Open: the value of c_N; any upper bound for c_N below the Pleijel-type 0.691 − δ.
 Paper writer launched: `paper/spherical-harmonic-components/`.
+
+## Constructor B (better order ratio; finished 2026-12-08 16:52 PT; `constructor_B.md`) — recorded by the coordinator (not audited)
+Claims (unaudited): the best admissible ratio is m/m′ = 13 (m′ = n/26) with c₀(1/26) = 0.0010859512827… (interval-certified), 3.88·10⁻⁶ above the
+verified c₀(1/28) and within 3·10⁻⁸ of the best non-integer ratio; Theorem B c_N ≥ 1/4 + c₀(1/26) = 0.2510859512827… with explicit constants (odd
+ratios need a new cap step — grid crossings shifted along the meridians — since the paper's cap argument fails for them; N₀ = 1014, 2340, 6396 for
+η = 0.005, 0.002, 0.001; the count exceeds (n/2)(n/2+1) for every n ≥ 2158 in 26ℕ); a third scale would add ≈ 1.4·10⁻⁸ heuristically (at most 10⁻¹⁶ without
+an extra cap resolver). Decision: not audited — the gain is in the sixth decimal; the verified record (c_N ≥ 0.2510820723…, ratio 28) and the final
+paper stand. The useful conclusion for the record is that the two-scale method is essentially exhausted near 1/4 + 0.001086; a different mechanism
+is needed for a substantial improvement.

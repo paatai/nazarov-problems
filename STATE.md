@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 16:48 PT (= 00:48 UTC; hour ~69 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 16:52 PT (= 00:52 UTC; hour ~69 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -670,6 +670,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
 
 - N069 constructor C (16:03 PT): B on 2514 certified boxes (~78% of Ω) and near the ideal point; fold unreachable by finite barriers; B and Conjecture C open;
   not audited (attack record).
+
+- N089 constructor B (16:51 PT): best ratio 13, c₀(1/26) = 0.0010859513 (+3.9·10⁻⁶ over ratio 28; new odd-ratio cap step); three scales ≈ +10⁻⁸. Not audited
+  (gain too small); recorded as attack record — the two-scale method is essentially exhausted.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

@@ -1,0 +1,13 @@
+n = 1014, m = 507, m' = 39, eta = 0.005, theta_a = 0.04347102741; first zero of p_h above theta_a bracketed in [0.04492102741, 0.04497102741]
+(1) crossing c = (theta_i, phi'_0): theta_i = 0.0449569847199034, p_h'(theta_i) = -2762.049
+    p(theta_i) = 4.5658e-474, t = 4.9568e-336, p/t = 9.2112e-139, eps E(c) = eps sin^n = 5.6462e-1385
+    cos(m phi'_0) = 2.28e-1301, cos(m' phi'_0) = 4.48e-1302, cos(n phi'_0) = -1.0
+    g(c)/(eps E(c)) = 1.0   (should be 1: Y = h = 0 on the meridian)
+(2) shifted crossing theta~ = theta_i + delta, delta = 4.3353667e-141;  -13 p/(t p_h') = 4.3353667e-141
+    at c~: dG/dphi / (eps n sin^n) = 1.4916e-249 (only eps E contributes), d2G/dtheta dphi sign = 1
+(3) critical point: theta - theta~ = -1.1265e-1300, phi - phi' = -2.3834e-1050; g(crit)/(eps E(c~)) = 1.0; Hessian det < 0: True
+(4) r_c = 1.43753e-7
+    shifted diagonal: 56 samples (|xi| up to 5r/8, and at the scale of delta); min g/(eps E(c~)) = 2.8883532e+773; all > 0: True
+    unshifted diagonal (through c): samples at the scale of delta; negative values found: 3
+      most negative: xi/delta = 0.5, g = -6.5233e-611 = -1.1553e+774 * eps E(c)
+time 1 s

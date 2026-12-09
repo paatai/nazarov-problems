@@ -1,0 +1,101 @@
+Interval certification for Theorem B (L = 13, mu' = 1/26); 60-digit intervals, exact rational comparisons.
+
+[1] Constants
+  PASS  theta_1: S(lower) > log 2 > S(upper) (S decreasing)   theta_1 in [0.0970632485134102288184519244857, 0.0970632485134102288184519244857]
+        sigma_1 in [5.061539225100926943397281, 5.061539225100926943397281]
+  PASS  theta_1 < 0.1
+        arcsin(1/26) in [0.03847102740732832236292267, 0.03847102740732832236292267]
+  PASS  sin(arcsin(1/26)) formula: sin_amu(0) contains 1/26
+        G_{1/26}(theta_1) in [0.04435101543580203382688434, 0.04435101543580203382688434]
+        c_0(1/26) in [0.001085951282731206816640896, 0.001085951282731206816640896]
+        1/4 + c_0(1/26) in [0.2510859512827312068166409, 0.2510859512827312068166409]
+  PASS  1/4 + c_0(1/26) > 0.25108595128273120
+  PASS  c_0(1/26) - c_0(1/28) > 3.879e-6   difference in [3.87902103687e-6, 3.87902103687e-6]
+  PASS  c_0(1/(2L)) < c_0(1/26) for every integer 6 <= L <= 40, L != 13
+  PASS  L >= 41: c_0(1/(2L)) <= (2 mu/pi) theta_1 <= theta_1/(41 pi) < c_0(1/26)   bound [0.000753566, 0.000753566]
+  PASS  L <= 5: 1/(2L) >= 1/10 > sin theta_1 (empty cap)
+
+[2] Cap conditions (C0')-(C10) of section 3.3 (ratio = left side / right side, must be < 1)
+  PASS  eta = 0.005 < theta_1 - arcsin(1/26)
+    (n, eta) = (1014, 0.005): kappa_h in [0.31526209, 0.31526209], q in [0.21670189, 0.21670189], q_2 in [0.11825579, 0.11825579], Lambda_p <= 2.325e-38
+  PASS  (C0') at (1014, 0.005)   ratio <= 0.000115003
+  PASS  (C1) at (1014, 0.005)   ratio <= 0.630524
+  PASS  (C2) at (1014, 0.005)   ratio <= 0.662067
+  PASS  (C3) at (1014, 0.005)   ratio <= 0.000185778
+  PASS  (C5') at (1014, 0.005)   ratio <= 3.52518e-29
+  PASS  (C6') at (1014, 0.005)   ratio <= 1.08376e-28
+  PASS  (C7) at (1014, 0.005)   ratio <= 6.37254e-32
+  PASS  (C8) at (1014, 0.005)   ratio <= 6.69906e-35
+  PASS  (C9) at (1014, 0.005)   ratio <= 3.48352e-54
+  PASS  (C10) at (1014, 0.005)   ratio <= 9.15517e-6
+  PASS  s_low = sin(theta_a - 2 r_c) > 1/26 at (1014, 0.005)
+  PASS  theta_1 - n^{-1/2} + 2 r_c <= 0.1 at (1014, 0.005)
+  PASS  eta = 0.0025 < theta_1 - arcsin(1/26)
+    (n, eta) = (2158, 0.0025): kappa_h in [0.3909902, 0.3909902], q in [0.11825579, 0.11825579], q_2 in [0.061918063, 0.061918063], Lambda_p <= 4.907e-67
+  PASS  (C0') at (2158, 0.0025)   ratio <= 5.47336e-5
+  PASS  (C1) at (2158, 0.0025)   ratio <= 0.78198
+  PASS  (C2) at (2158, 0.0025)   ratio <= 0.542399
+  PASS  (C3) at (2158, 0.0025)   ratio <= 9.40365e-5
+  PASS  (C5') at (2158, 0.0025)   ratio <= 3.92704e-57
+  PASS  (C6') at (2158, 0.0025)   ratio <= 1.3858e-56
+  PASS  (C7) at (2158, 0.0025)   ratio <= 3.59523e-60
+  PASS  (C8) at (2158, 0.0025)   ratio <= 1.82381e-63
+  PASS  (C9) at (2158, 0.0025)   ratio <= 8.23599e-85
+  PASS  (C10) at (2158, 0.0025)   ratio <= 3.17826e-6
+  PASS  s_low = sin(theta_a - 2 r_c) > 1/26 at (2158, 0.0025)
+  PASS  theta_1 - n^{-1/2} + 2 r_c <= 0.1 at (2158, 0.0025)
+  PASS  eta = 0.002 < theta_1 - arcsin(1/26)
+    (n, eta) = (2340, 0.002): kappa_h in [0.49685139, 0.49685139], q in [0.09634643, 0.09634643], q_2 in [0.050003529, 0.050003529], Lambda_p <= 6.933e-71
+  PASS  (C0') at (2340, 0.002)   ratio <= 5.46925e-5
+  PASS  (C1) at (2340, 0.002)   ratio <= 0.993703
+  PASS  (C2) at (2340, 0.002)   ratio <= 0.529789
+  PASS  (C3) at (2340, 0.002)   ratio <= 8.15097e-5
+  PASS  (C5') at (2340, 0.002)   ratio <= 8.18114e-61
+  PASS  (C6') at (2340, 0.002)   ratio <= 3.50986e-60
+  PASS  (C7) at (2340, 0.002)   ratio <= 6.49238e-64
+  PASS  (C8) at (2340, 0.002)   ratio <= 2.84705e-67
+  PASS  (C9) at (2340, 0.002)   ratio <= 7.80017e-89
+  PASS  (C10) at (2340, 0.002)   ratio <= 2.64567e-6
+  PASS  s_low = sin(theta_a - 2 r_c) > 1/26 at (2340, 0.002)
+  PASS  theta_1 - n^{-1/2} + 2 r_c <= 0.1 at (2340, 0.002)
+  PASS  eta = 0.001 < theta_1 - arcsin(1/26)
+    (n, eta) = (6396, 0.001): kappa_h in [0.49964512, 0.49964512], q in [0.050003529, 0.050003529], q_2 in [0.025482899, 0.025482899], Lambda_p <= 9.088e-136
+  PASS  (C0') at (6396, 0.001)   ratio <= 1.74394e-5
+  PASS  (C1) at (6396, 0.001)   ratio <= 0.99929
+  PASS  (C2) at (6396, 0.001)   ratio <= 0.466785
+  PASS  (C3) at (6396, 0.001)   ratio <= 3.55105e-5
+  PASS  (C5') at (6396, 0.001)   ratio <= 7.83939e-125
+  PASS  (C6') at (6396, 0.001)   ratio <= 3.41299e-124
+  PASS  (C7) at (6396, 0.001)   ratio <= 2.71105e-128
+  PASS  (C8) at (6396, 0.001)   ratio <= 5.03679e-132
+  PASS  (C9) at (6396, 0.001)   ratio <= 2.16251e-156
+  PASS  (C10) at (6396, 0.001)   ratio <= 6.97357e-7
+  PASS  s_low = sin(theta_a - 2 r_c) > 1/26 at (6396, 0.001)
+  PASS  theta_1 - n^{-1/2} + 2 r_c <= 0.1 at (6396, 0.001)
+
+[3] Counting
+        I(0.005) in [0.042743299772499, 0.042743299772499]
+        I(0.0025) in [0.04376713451344, 0.04376713451344]
+        I(0.002) in [0.04393089884997, 0.04393089884997]
+        I(0.001) in [0.044200794866516, 0.044200794866516]
+  PASS  1/(4 I(0.0025)^2) < 1014, so rho^-_n(0.0025) increases in n >= 1014   value in [130.51, 130.51]
+  PASS  rho^-_2158 > 14 (eta = 0.0025)   rho^- in [14.10738182, 14.10738182]
+  PASS  28 m' = 2m + n/13 for every n in 26N below 10^5 (exact; in general 28n/26 = n + n/13)
+  PASS  n = 2158: m(m-1) + 2m'*14 = 1165486 = m(m+1) + n/13 = 1165486 > m(m+1) = 1165320; D >= 1165487 > k^2+k+1 = 1165321
+    (supplementary) rho^- at the other certified points:
+        rho^-_1014(0.005) in [2.53818573, 2.53818573]
+        rho^-_2340(0.002) in [16.13767439, 16.13767439]
+        rho^-_6396(0.001) in [63.29359772, 63.29359772]
+        (supplementary, not a proof that 2132 fails for all eta) rho^-_2132(0.0025) in [13.834509, 13.834509]
+
+[4] Scalar inequalities in sections 3.1-3.2
+  PASS  1 - 1/(80 sqrt 2) >= 0.991
+  PASS  diagonal lemma: 29/30 * ... : 1 - 15/(29*8) > 7/8
+  PASS  diagonal lemma: 1 - (sqrt2/3)(1/(10 sqrt2)) = 29/30
+  PASS  p'' bound: (n+4)/2 + n^2/4 <= n^2 for 2 <= n < 5000 (for all n >= 2: the difference 3n^2/4 - n/2 - 2 increases)
+  PASS  p''' bound: n^3/8 + 5n^2/4 + n + 4 <= n^3 for 3 <= n < 5000 (for all n >= 3: the difference increases)
+  PASS  26^3/2 = 8788 and 26^2 = 676
+  PASS  5r/8 * sqrt2 < r (diagonal edges inside the ball of radius r about the shifted crossing)
+  PASS  sin(x) >= 2x/pi for 0 <= x <= pi/2 is used with x = 3nr/8 <= pi/2 (from (C3): nr <= pi/4)
+
+ALL 72 CHECKS PASS

@@ -1,0 +1,59 @@
+theta_1 = 0.0970632485134, sin theta_1 = 0.09691091; check 0.1154 theta_1^2 = 0.001087215 vs c_0(mu*) = 0.0010859828
+
+L = 10, mu' = 1/20, theta_a -> arcsin mu' = 0.050020857; S(theta_a) = 1.0214201; c_0 = 0.001008327034
+  resolver Y (even L)                           required S_mu'(theta_2) = 0.328273   theta_2 = 5.183e-5     gain ~ 3.098e-10 (optimal mu''/theta_2 = 0.395)
+  dedicated resolver M = 2 m' (M/n = 0.1)       required S_mu'(theta_2) = 0.045202   theta_2 = 0.01526      gain ~ 2.685e-5 (optimal mu''/theta_2 = 0.395)
+  dedicated resolver M = 4 m' (M/n = 0.2)       required S_mu'(theta_2) = 0.220265   theta_2 = 0.0004495    gain ~ 2.33e-8 (optimal mu''/theta_2 = 0.395)
+  dedicated resolver M = 6 m' (M/n = 0.3)       required S_mu'(theta_2) = 0.452003   theta_2 = 4.364e-6     gain ~ 2.196e-12 (optimal mu''/theta_2 = 0.395)
+  dedicated resolver M = 8 m' (M/n = 0.4)       required S_mu'(theta_2) = 0.721574   theta_2 = 1.988e-8     gain ~ 4.557e-17 (optimal mu''/theta_2 = 0.395)
+
+L = 11, mu' = 1/22, theta_a -> arcsin mu' = 0.045470212; S(theta_a) = 1.0689118; c_0 = 0.001055796934
+  resolver eps E (odd L)                        required S_mu'(theta_2) = 1.06891    theta_2 = 2.049e-12    gain ~ 4.842e-25 (optimal mu''/theta_2 = 0.395)
+  reduced resolver M = 2 m' (M/n = 0.090909)    required S_mu'(theta_2) = 0.765759   theta_2 = 1.614e-9     gain ~ 3.006e-19 (optimal mu''/theta_2 = 0.395)
+  dedicated resolver M = 4 m' (M/n = 0.18182)   required S_mu'(theta_2) = 0.200045   theta_2 = 0.0004103    gain ~ 1.942e-8 (optimal mu''/theta_2 = 0.395)
+  dedicated resolver M = 6 m' (M/n = 0.27273)   required S_mu'(theta_2) = 0.410194   theta_2 = 4.03e-6      gain ~ 1.873e-12 (optimal mu''/theta_2 = 0.395)
+  dedicated resolver M = 8 m' (M/n = 0.36364)   required S_mu'(theta_2) = 0.654167   theta_2 = 1.88e-8      gain ~ 4.077e-17 (optimal mu''/theta_2 = 0.395)
+
+L = 12, mu' = 1/24, theta_a -> arcsin mu' = 0.041678732; S(theta_a) = 1.1122933; c_0 = 0.001078986368
+  resolver Y (even L)                           required S_mu'(theta_2) = 0.419146   theta_2 = 1.312e-6     gain ~ 1.984e-13 (optimal mu''/theta_2 = 0.395)
+  reduced resolver M = 2 m' (M/n = 0.083333)    required S_mu'(theta_2) = 0.112181   theta_2 = 0.002078     gain ~ 4.98e-7 (optimal mu''/theta_2 = 0.395)
+  dedicated resolver M = 4 m' (M/n = 0.16667)   required S_mu'(theta_2) = 0.183239   theta_2 = 0.0003774    gain ~ 1.642e-8 (optimal mu''/theta_2 = 0.395)
+  dedicated resolver M = 6 m' (M/n = 0.25)      required S_mu'(theta_2) = 0.375516   theta_2 = 3.738e-6     gain ~ 1.611e-12 (optimal mu''/theta_2 = 0.395)
+  dedicated resolver M = 8 m' (M/n = 0.33333)   required S_mu'(theta_2) = 0.598414   theta_2 = 1.776e-8     gain ~ 3.636e-17 (optimal mu''/theta_2 = 0.395)
+
+L = 13, mu' = 1/26, theta_a -> arcsin mu' = 0.038471027; S(theta_a) = 1.1522181; c_0 = 0.001085951283
+  resolver eps E (odd L)                        required S_mu'(theta_2) = 1.15222    theta_2 = 2.763e-15    gain ~ 8.806e-31 (optimal mu''/theta_2 = 0.395)
+  reduced resolver M = 2 m' (M/n = 0.076923)    required S_mu'(theta_2) = 0.842056   theta_2 = 8.783e-12    gain ~ 8.897e-24 (optimal mu''/theta_2 = 0.395)
+  dedicated resolver M = 4 m' (M/n = 0.15385)   required S_mu'(theta_2) = 0.169046   theta_2 = 0.0003492    gain ~ 1.406e-8 (optimal mu''/theta_2 = 0.395)
+  dedicated resolver M = 6 m' (M/n = 0.23077)   required S_mu'(theta_2) = 0.346276   theta_2 = 3.482e-6     gain ~ 1.398e-12 (optimal mu''/theta_2 = 0.395)
+  dedicated resolver M = 8 m' (M/n = 0.30769)   required S_mu'(theta_2) = 0.551502   theta_2 = 1.677e-8     gain ~ 3.243e-17 (optimal mu''/theta_2 = 0.395)
+
+L = 14, mu' = 1/28, theta_a -> arcsin mu' = 0.035721882; S(theta_a) = 1.1891955; c_0 = 0.001082072262
+  resolver Y (even L)                           required S_mu'(theta_2) = 0.496048   theta_2 = 2.441e-8     gain ~ 6.873e-17 (optimal mu''/theta_2 = 0.395)
+  reduced resolver M = 2 m' (M/n = 0.071429)    required S_mu'(theta_2) = 0.183167   theta_2 = 0.0001557    gain ~ 2.796e-9 (optimal mu''/theta_2 = 0.395)
+  dedicated resolver M = 4 m' (M/n = 0.14286)   required S_mu'(theta_2) = 0.1569     theta_2 = 0.0003249    gain ~ 1.217e-8 (optimal mu''/theta_2 = 0.395)
+  dedicated resolver M = 6 m' (M/n = 0.21429)   required S_mu'(theta_2) = 0.321283   theta_2 = 3.257e-6     gain ~ 1.223e-12 (optimal mu''/theta_2 = 0.395)
+  dedicated resolver M = 8 m' (M/n = 0.28571)   required S_mu'(theta_2) = 0.511468   theta_2 = 1.585e-8     gain ~ 2.898e-17 (optimal mu''/theta_2 = 0.395)
+
+L = 15, mu' = 1/30, theta_a -> arcsin mu' = 0.033339509; S(theta_a) = 1.2236301; c_0 = 0.001070974286
+  resolver eps E (odd L)                        required S_mu'(theta_2) = 1.22363    theta_2 = 2.8e-18      gain ~ 9.044e-37 (optimal mu''/theta_2 = 0.395)
+  reduced resolver M = 2 m' (M/n = 0.066667)    required S_mu'(theta_2) = 0.908407   theta_2 = 3.583e-14    gain ~ 1.48e-28 (optimal mu''/theta_2 = 0.395)
+  dedicated resolver M = 4 m' (M/n = 0.13333)   required S_mu'(theta_2) = 0.146386   theta_2 = 0.0003037    gain ~ 1.064e-8 (optimal mu''/theta_2 = 0.395)
+  dedicated resolver M = 6 m' (M/n = 0.2)       required S_mu'(theta_2) = 0.29967    theta_2 = 3.057e-6     gain ~ 1.078e-12 (optimal mu''/theta_2 = 0.395)
+  dedicated resolver M = 8 m' (M/n = 0.26667)   required S_mu'(theta_2) = 0.476891   theta_2 = 1.501e-8     gain ~ 2.598e-17 (optimal mu''/theta_2 = 0.395)
+
+L = 16, mu' = 1/32, theta_a -> arcsin mu' = 0.031255088; S(theta_a) = 1.2558488; c_0 = 0.001055123906
+  resolver Y (even L)                           required S_mu'(theta_2) = 0.562702   theta_2 = 3.48e-10     gain ~ 1.396e-20 (optimal mu''/theta_2 = 0.395)
+  reduced resolver M = 2 m' (M/n = 0.0625)      required S_mu'(theta_2) = 0.245441   theta_2 = 8.926e-6     gain ~ 9.188e-12 (optimal mu''/theta_2 = 0.395)
+  dedicated resolver M = 4 m' (M/n = 0.125)     required S_mu'(theta_2) = 0.137196   theta_2 = 0.0002851    gain ~ 9.374e-9 (optimal mu''/theta_2 = 0.395)
+  dedicated resolver M = 6 m' (M/n = 0.1875)    required S_mu'(theta_2) = 0.280792   theta_2 = 2.88e-6      gain ~ 9.565e-13 (optimal mu''/theta_2 = 0.395)
+  dedicated resolver M = 8 m' (M/n = 0.25)      required S_mu'(theta_2) = 0.446719   theta_2 = 1.424e-8     gain ~ 2.337e-17 (optimal mu''/theta_2 = 0.395)
+
+heuristic three-scale totals c_0 + best gain:
+  L = 10: c_0 = 0.001008327034, best gain = 2.685e-5, total = 0.001035174295
+  L = 11: c_0 = 0.001055796934, best gain = 1.942e-8, total = 0.001055816353
+  L = 12: c_0 = 0.001078986368, best gain = 4.98e-7, total = 0.001079484356
+  L = 13: c_0 = 0.001085951283, best gain = 1.406e-8, total = 0.001085965345
+  L = 14: c_0 = 0.001082072262, best gain = 1.217e-8, total = 0.001082084435
+  L = 15: c_0 = 0.001070974286, best gain = 1.064e-8, total = 0.001070984924
+  L = 16: c_0 = 0.001055123906, best gain = 9.374e-9, total = 0.001055133279
