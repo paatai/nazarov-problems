@@ -398,3 +398,105 @@ CERTIFIED" with unchanged numbers.
 
 My independent exact and interval checks confirm every certified outcome and number. Question 12.5 and Conjecture 1.10 are still
 stated as open. Build, metadata, credit, references, numbering and Figure 1(d) pass.
+
+---
+
+## Confirmation round (version 2, revision 1)
+
+**Verdict: PASS.** All four required fixes are correctly applied. Every decisive comparison of the certification is now rigorous:
+(C4), the (C5) marking and (C6) are decided in exact rational arithmetic, and the rest is in Arb or uses stated binary64 margins.
+The other changes are correct and introduce no error or overclaim. The certification reruns to "RESULT: CERTIFIED", and the build
+is clean.
+
+- **What was checked.** Commit 547201d3, with md5 sums checked at the start; all match `REVISIONS.md` and `STATUS.md`:
+  - `main.tex` dfc8bf41a9472a4df3626cd78c689622 (1193 lines);
+  - `main.pdf` 966be0d2b9fb36ac6de09de354789859 (33 pp.);
+  - `code/cert_theta.txt` a2d4c7905e9a4dc506a61ec79bd15d46;
+  - `cert_theta.py` a0978b2b…, `cert_theta_W.py` 742a10db…, `ballg.py` a3f381d6… and `g125_coeffs.txt` 0dda6dd7… (the last two
+    unchanged).
+- **Sources read.** `REVISIONS.md`, section "Version 2, revision 1", and the diffs of `main.tex` and `code/` against 9ef40f45, both
+  text only. Of the other audit I read only what `REVISIONS.md` quotes.
+- **Scratch files.** All new scratch files are in `/tmp/a2v2r1code`, so no file other than this one was edited.
+
+### 1. The required fixes R1–R4
+- **What changed in `main.tex`.** I compared the old and new files word by word: exactly the 11 lines listed in `REVISIONS.md`
+  changed (918, 921, 951, 955, 957, 959, 994, 998, 1014, 1026, 1042). The code diffs are exactly those quoted there.
+- **R1 (Lemma 8.7 and Step 1).** Lines 994, 998 and 1014 carry my text verbatim, and the proof is correct:
+  - U is continuous with values in [−∞, ∞), so P_i ∩ {U ≥ U(γ(0))} is compact and zero-free;
+  - the limit-set fact of §2.1 then applies.
+
+  No other step uses zero-free tubes. The remaining "no zero" claims of §8 concern certified disks and cones, Step 4 (via Step 3) and
+  the compact sets in Step 7.
+- **R2 ((C4), exact).** `seg_dist2` is the exact squared distance in `Fraction`, and a polygon fails if `inside_convex` holds or
+  d² ≤ `Fraction(1, 10**12)`. The test is sound because `inside_convex` is an exact strict-interior test, and `convex_ccw` certifies
+  P₁ (l. 347) and every piece (l. 402) exactly. The printed minima 0.012750 (s₁) and 0.042500 (t₁, t₂) equal my exact values. Line
+  955 is correct: p ∈ Q_p and |p − p̃| ≤ √2ρ₀ < 10⁻⁶.
+- **R3 ((C5) marking, exact).** The boxes are exact `Fraction`s, and δ = 10⁻⁹ is now added to every piece, including the disks.
+  The indices are i0 = ⌈(x_min − δ − X0)·64⌉ − 1 and i1 = ⌊(x_max + δ − X0)·64⌋, which is my rule for closed squares. The frame
+  condition is a `check`. Line 957 is correct.
+- **R4 ((C6), exact).** The other audit's rectangle test was used instead of my options (a) or (b). It is valid:
+  - the rectangle [Re ã ± ρ₀] × [0, Im ã + 2ρ₀] contains the segment, since |a − ã| ≤ ρ₀ with the same binary64 ρ₀ as the
+    certified zero disk;
+  - it tests every piece of E_{s₁,v} ∪ E_{s₁,m}: the cone disks with the binary64 centre and radius that define D_{s,p}, P₁, the
+    tube pieces, D_v and D_m;
+  - each test is a sound separation test in `Fraction`: the closed disk against the closed rectangle by exact distance; the convex
+    polygons by bounding box or by an edge line with all four corners strictly outside.
+
+  My strip test of version 2 still passes on the same objects (gap 0.9541). Line 959 is correct.
+- **Comparison with my own exact rechecks.**
+  - I reran `code/cert_theta.py` unchanged in-process with the harness of `code_audit2_v2/dump_objects.py`, which wrote to `/tmp`
+    (78 s, CERTIFIED).
+  - I then reran my `code_audit2_v2/exact_checks.py` on the revision-1 objects. Its output is **identical** to
+    `code_audit2_v2/exact_checks.txt`. That covers (C4) distances 0.012750 / 0.042500, ≥ 0.6897 to the zeros; marking 4168
+    "identical to the code's marking: True", now the exact marking; own flood fill |W| = 41,024 identical; W⁺ ∖ W the same 4
+    squares; (C6) strip test true.
+  - The centres, zeros, trap radii, cones, P₁, all tube pieces, and the `mark`, `W` and `EXTRA` arrays are identical to the
+    version-2 dump.
+- **Negative controls** (`/tmp/a2v2r1code/unit_r1.py`, run on the functions extracted verbatim from the revised code):
+  - `bbox_mark` agrees with a brute-force closed-square rule on 4000 boxes whose edges lie within 2⁻⁵⁸ of a grid line ± 10⁻⁹, and the
+    frame check fires when an enlarged box touches the first interior grid line;
+  - `seg_dist2` agrees with an exact minimisation on 3000 random segments;
+  - `disk_misses_rect` and `poly_misses_rect` give the right answer in tangent and touching cases, in both orientations, and in 4000
+    random convex quadrilaterals checked against an exact separating-axis test (no unsound and no incomplete answer).
+- **§8.3, l. 921.** It now lists every exact decision and the remaining binary64 steps with their margins: exit faces with margin
+  3ρ₀ − √2ρ₀, order relations, and covering radii. It also adds my sentence on decimal constants. I checked the exit-face check in
+  the code (l. 345–347): four binary64 corners at α = A ± 3ρ₀, β = ±(κA + 3ρ₀), tested exactly in the interior of P₁. "So every
+  check of the certification is rigorous" is justified.
+
+  One wording nit, not required: "Every quantity that depends on g is computed … in Arb" also covers the binary64 parameters μ, e, Y
+  and y. These are floating-point proposals that enter only as exact parameters of inequalities checked in Arb, and §8.3 says so for
+  Y and y. "Every bound on a quantity that depends on g" would be literal.
+
+### 2. Other changes
+- **l. 918.** "at distance about 0.3 to 0.4 from s₁ and s̄₁" is correct: the centres of the 4 squares lie 0.303 and 0.401 from the
+  nearer of s₁, s̄₁, and about 2.65 from m. Not using my O3 wording is right, since distinct gradient curves do not meet.
+- **l. 951.** "b is real" by the symmetry argument is correct.
+- **l. 1026.** Correct: by (C1), v < t₂, so the open edge (m, v) misses f̄₂ ∩ ℝ = {t₂} and the other closed edges of Step 1.
+- **l. 1042.** "(C1) and symmetry" is correct.
+- **Statements unchanged.** No theorem, proposition, corollary or number changed. Lemma 8.7 now has a weaker hypothesis.
+- **Not adopted.** O1 (wording of (C5)) and the R4 alternatives: the reasons given in `REVISIONS.md` are acceptable.
+- **`STATUS.md`, part "Version 2".** Its changes are accurate. One nit, not required: it says that every run reproduces "time 10s"
+  in l. 68, but my revision-1 rerun printed "time 11s". It is a wall-clock field.
+
+### 3. Certification rerun
+- **Run.** Copy of the four files in `/tmp/a2v2r1code`, run as `nice -n 10 timeout 900 python3 cert_theta.py`, single-threaded.
+  Exit 0 after 73 s, with empty stderr; the output ends with `ALL FAILURES: []` and **`RESULT: CERTIFIED`**.
+- **Comparison with `code/cert_theta.txt`.** Identical except the timing field in l. 68 ("time 11s" against "time 10s").
+- **Comparison with the version-2 output.** Exactly the six lines listed in `REVISIONS.md` differ: the five (C4) lines, now
+  "(exact)" with %.6f, and the (C6) line. Every certified bound and count is unchanged: 8480 segment checks, 4168 marked squares,
+  |W| = 41,024, 4 extra squares, 20,604 evaluations.
+
+### 4. Build, metadata, author line, acknowledgment
+- **Build.** `main.tex` alone in `/tmp/a2v2r1build`, four `pdflatex` passes at nice 10, all with exit 0; reruns were requested only
+  after passes 1–2.
+- **Final log.** No warnings (the only hit is a package name), no undefined references or citations, no over- or underfull boxes,
+  and no "??" in the text.
+- **PDF.** 33 pages, and byte-identical to the committed `main.pdf` (581,342 bytes) after normalising `/CreationDate`, `/ModDate`
+  and `/ID`.
+- **Metadata.** Title unchanged; Author "Curated by Paata Ivanisvili"; Creator, Producer, Subject and Keywords empty; no XMP stream.
+- **Author line and acknowledgment.** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (l. 49) and `pdfauthor` (l. 7) are
+  unchanged. The acknowledgment (l. 1085) is unchanged and is still the only mention of software tools; the certification names only
+  open-source numerical libraries.
+- **Name scan.** Of `main.tex` and `code/`: no other hits than the version-2 false positives, and no e-mail addresses.
+
+**Confirmation verdict: PASS.**
