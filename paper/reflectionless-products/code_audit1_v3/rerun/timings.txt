@@ -1,0 +1,7 @@
+check_halfline_symbol.py rc=0 seconds=20
+check_selfsimilar_energy.py rc=0 seconds=15
+check_halfline_poisson.py rc=0 seconds=7
+check_spheres_direct.py rc=0 seconds=6
+check_spheres_poisson.py rc=0 seconds=156
+check_spheres_exponents.py rc=0 seconds=24
+DONE

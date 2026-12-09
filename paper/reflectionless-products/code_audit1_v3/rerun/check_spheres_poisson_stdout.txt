@@ -1,0 +1,246 @@
+=== d=2 beta=0.3 s=1.3 kappa_H=-0.35
+ (1) f(1,1): hypergeometric=3.29500241019572  Beta-integral=3.29500241019572
+     rho=0.01: f hyp=0.0628329369883 quad=0.0628329369883 rel.diff=0.0
+     rho=0.3: f hyp=1.91596655755 quad=1.91596655755 rel.diff=2.7e-26
+     rho=0.9: f hyp=7.66352605573 quad=7.66352605573 rel.diff=0.0
+     rho=0.999: f hyp=24.1630454709 quad=24.1630454709 rel.diff=3.25e-25
+     rho=1.001: f hyp=-17.6237884235 quad=-17.6237884235 rel.diff=1.88e-25
+     rho=1.1: f hyp=-2.35529169752 quad=-2.35529169752 rel.diff=2.2e-26
+     rho=3.0: f hyp=-0.244117193661 quad=-0.244117193661 rel.diff=2.65e-26
+     rho=100.0: f hyp=-0.00236755374417 quad=-0.00236755374417 rel.diff=2.13e-26
+     even part g_e(u), kappa=1, u=0.01: 3.0792925230201   f(1,1)=3.2950024101957
+     even part g_e(u), kappa=1, u=0.0001: 3.2863958998935   f(1,1)=3.2950024101957
+     even part g_e(u), kappa=1, u=1.0e-6: 3.2946597769029   f(1,1)=3.2950024101957
+     even part g_e(u), kappa=1, u=1.0e-9: 3.2949996885627   f(1,1)=3.2950024101957
+ (2) z=0.25: Mellin quad=4.3256565057073  M_d=4.3256565057073  diff=4.13e-20
+ (2) z=0.5: Mellin quad=3.1429417397387  M_d=3.1429417397387  diff=4.92e-20
+ (2) z=1.0: Mellin quad=6.4905029288975e-20  M_d=0.0  diff=6.49e-20
+ (2) z=1.15: Mellin quad=-3.4033148744312  M_d=-3.4033148744312  diff=6.96e-20
+ (2) z=(0.4 + 0.8j): Mellin quad=(2.9545685346427 - 2.6499722977914j)  M_d=(2.9545685346427 - 2.6499722977914j)  diff=5.25e-20
+ (2) z=(1+3j): Mellin quad=(1.0293259308498 - 2.2466868919215j)  M_d=(1.0293259308498 - 2.2466868919215j)  diff=1.14e-19
+ (3) min_(w in [0.1,300]) Re M_d(1+iw)*(1+w^(4-beta))/w^2 = 4.45691;  M_d(1)=0.0;  M_d(1+b/2)=-3.4033149
+ (4) lam=1.5 kappa=-0.25: Sigma direct=20.3126550539805 Poisson=20.3126550539805 diff=6.17e-20
+ (4) lam=1.5 kappa=1.0: Sigma direct=0.838880359952441 Poisson=0.838880359952441 diff=1.56e-19
+ (4) lam=1.5 kappa=1.15: Sigma direct=-7.49473832757489 Poisson=-7.49473832757489 diff=1.68e-19
+ (4) lam=1.5 kappa=1.27: Sigma direct=-69.9009454460257 Poisson=-69.9009454460257 diff=1.77e-19
+ (4) lam=2.0 kappa=-0.25: Sigma direct=12.1715807049437 Poisson=12.1715807049437 diff=8.99e-20
+ (4) lam=2.0 kappa=1.0: Sigma direct=1.20635996647845 Poisson=1.20635996647845 diff=2.28e-19
+ (4) lam=2.0 kappa=1.15: Sigma direct=-3.61985250213059 Poisson=-3.61985250213059 diff=2.44e-19
+ (4) lam=2.0 kappa=1.27: Sigma direct=-40.0867021580196 Poisson=-40.0867021580196 diff=2.58e-19
+ (4) lam=5.0 kappa=-0.25: Sigma direct=5.90243119536174 Poisson=5.90243119536174 diff=1.62e-19
+ (4) lam=5.0 kappa=1.0: Sigma direct=2.02380390070177 Poisson=2.02380390070177 diff=4.11e-19
+ (4) lam=5.0 kappa=1.15: Sigma direct=0.0277190199803128 Poisson=0.0277190199803128 diff=4.41e-19
+ (4) lam=5.0 kappa=1.27: Sigma direct=-15.6145869965269 Poisson=-15.6145869965269 diff=4.65e-19
+ (5) lam=1.05: kappa*=1.0007580139181  kappa*-1=0.000758014  1+beta-kappa*=0.299242  Sigma(1)=0.19173852  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=1.2: kappa*=1.0070155972079  kappa*-1=0.0070156  1+beta-kappa*=0.292984  Sigma(1)=0.48187834  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=1.5: kappa*=1.0259084973749  kappa*-1=0.0259085  1+beta-kappa*=0.274092  Sigma(1)=0.83888036  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=2.0: kappa*=1.0580569354057  kappa*-1=0.0580569  1+beta-kappa*=0.241943  Sigma(1)=1.20636  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=5.0: kappa*=1.1510476336449  kappa*-1=0.151048  1+beta-kappa*=0.148952  Sigma(1)=2.0238039  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=30.0: kappa*=1.2260907697683  kappa*-1=0.226091  1+beta-kappa*=0.0739092  Sigma(1)=2.7705274  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=1000.0: kappa*=1.2635826898797  kappa*-1=0.263583  1+beta-kappa*=0.0364173  Sigma(1)=3.1592691  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=1.0e+6: kappa*=1.2817913423373  kappa*-1=0.281791  1+beta-kappa*=0.0182087  Sigma(1)=3.2798246  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+=== d=2 beta=0.7 s=1.7 kappa_H=-0.15
+ (1) f(1,1): hypergeometric=4.9009227554589  Beta-integral=4.9009227554589
+     rho=0.01: f hyp=0.0628348221123 quad=0.0628348221123 rel.diff=0.0
+     rho=0.3: f hyp=1.97132583766 quad=1.97132583766 rel.diff=3.93e-26
+     rho=0.9: f hyp=13.3955949742 quad=13.3955949742 rel.diff=1.54e-26
+     rho=0.999: f hyp=282.854217024 quad=282.854217024 rel.diff=8.66e-25
+     rho=1.001: f hyp=-274.259461885 quad=-274.259461885 rel.diff=3.62e-25
+     rho=1.1: f hyp=-8.41236313581 quad=-8.41236313581 rel.diff=2.46e-26
+     rho=3.0: f hyp=-0.378060850127 quad=-0.378060850127 rel.diff=1.71e-26
+     rho=100.0: f hyp=-0.000875563179414 quad=-0.000875563179414 rel.diff=1.44e-26
+     even part g_e(u), kappa=1, u=0.01: 3.3358099018743   f(1,1)=4.9009227554589
+     even part g_e(u), kappa=1, u=0.0001: 4.5076874555277   f(1,1)=4.9009227554589
+     even part g_e(u), kappa=1, u=1.0e-6: 4.8021465025194   f(1,1)=4.9009227554589
+     even part g_e(u), kappa=1, u=1.0e-9: 4.8884875619776   f(1,1)=4.9009227554589
+ (2) z=0.25: Mellin quad=4.1292750414535  M_d=4.1292750414534  diff=9.99e-15
+ (2) z=0.5: Mellin quad=2.7693930207278  M_d=2.7693930207278  diff=9.99e-15
+ (2) z=1.0: Mellin quad=9.9886823177406e-15  M_d=0.0  diff=9.99e-15
+ (2) z=1.35: Mellin quad=-3.9161736992921  M_d=-3.9161736992921  diff=9.99e-15
+ (2) z=(0.4 + 0.8j): Mellin quad=(2.6371417902449 - 3.3238414262753j)  M_d=(2.6371417902449 - 3.3238414262753j)  diff=9.99e-15
+ (2) z=(1+3j): Mellin quad=(1.002945924846 - 3.8603352453852j)  M_d=(1.002945924846 - 3.8603352453852j)  diff=9.99e-15
+ (3) min_(w in [0.1,300]) Re M_d(1+iw)*(1+w^(4-beta))/w^2 = 3.07043;  M_d(1)=0.0;  M_d(1+b/2)=-3.9161737
+ (4) lam=1.5 kappa=-0.05: Sigma direct=17.1216387604247 Poisson=17.1216387604247 diff=8.21e-19
+ (4) lam=1.5 kappa=1.0: Sigma direct=2.7871182316402 Poisson=2.7871182316402 diff=1.31e-18
+ (4) lam=1.5 kappa=1.35: Sigma direct=-6.52857500164622 Poisson=-6.52857500164622 diff=1.47e-18
+ (4) lam=1.5 kappa=1.63: Sigma direct=-69.6056250413914 Poisson=-69.6056250413914 diff=1.6e-18
+ (4) lam=2.0 kappa=-0.05: Sigma direct=11.0484469222322 Poisson=11.0484469222322 diff=9.64e-19
+ (4) lam=2.0 kappa=1.0: Sigma direct=3.25950334746211 Poisson=3.25950334746211 diff=1.54e-18
+ (4) lam=2.0 kappa=1.35: Sigma direct=-1.99707888012456 Poisson=-1.99707888012456 diff=1.73e-18
+ (4) lam=2.0 kappa=1.63: Sigma direct=-38.7430166046328 Poisson=-38.7430166046328 diff=1.88e-18
+ (4) lam=5.0 kappa=-0.05: Sigma direct=6.52169443786455 Poisson=6.52169443786455 diff=1.24e-18
+ (4) lam=5.0 kappa=1.0: Sigma direct=4.08567315713847 Poisson=4.08567315713847 diff=1.98e-18
+ (4) lam=5.0 kappa=1.35: Sigma direct=2.09459969351294 Poisson=2.09459969351294 diff=2.23e-18
+ (4) lam=5.0 kappa=1.63: Sigma direct=-13.5226875766613 Poisson=-13.5226875766613 diff=2.42e-18
+ (5) lam=1.05: kappa*=1.0104054117583  kappa*-1=0.0104054  1+beta-kappa*=0.689595  Sigma(1)=1.4799226  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=1.2: kappa*=1.0562873549293  kappa*-1=0.0562874  1+beta-kappa*=0.643713  Sigma(1)=2.1968745  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=1.5: kappa*=1.1483690665838  kappa*-1=0.148369  1+beta-kappa*=0.551631  Sigma(1)=2.7871182  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=2.0: kappa*=1.26148132963  kappa*-1=0.261481  1+beta-kappa*=0.438519  Sigma(1)=3.2595033  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=5.0: kappa*=1.4721265641352  kappa*-1=0.472127  1+beta-kappa*=0.227873  Sigma(1)=4.0856732  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=30.0: kappa*=1.5910046394912  kappa*-1=0.591005  1+beta-kappa*=0.108995  Sigma(1)=4.6836292  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=1000.0: kappa*=1.6463390573801  kappa*-1=0.646339  1+beta-kappa*=0.0536609  Sigma(1)=4.883321  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=1.0e+6: kappa*=1.673169534687  kappa*-1=0.67317  1+beta-kappa*=0.0268305  Sigma(1)=4.900784  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+=== d=3 beta=0.3 s=2.3 kappa_H=-0.85
+ (1) f(1,1): hypergeometric=7.29076046072416  Beta-integral=7.29076046072416
+     rho=0.01: f hyp=0.00125665779721 quad=0.00125665779721 rel.diff=2.01e-26
+     rho=0.3: f hyp=1.14875648329 quad=1.14875648329 rel.diff=2.25e-26
+     rho=0.9: f hyp=13.5901671746 quad=13.5901671746 rel.diff=1.52e-26
+     rho=0.999: f hyp=45.5774039764 quad=45.5774039764 rel.diff=3.09e-25
+     rho=1.001: f hyp=-31.1823486135 quad=-31.1823486135 rel.diff=1.86e-25
+     rho=1.1: f hyp=-3.61205706085 quad=-3.61205706085 rel.diff=1.43e-26
+     rho=3.0: f hyp=-0.329213032761 quad=-0.329213032761 rel.diff=0.0
+     rho=100.0: f hyp=-0.00315676918405 quad=-0.00315676918405 rel.diff=1.6e-26
+     even part g_e(u), kappa=1, u=0.01: 6.6623594616249   f(1,1)=7.2907604607242
+     even part g_e(u), kappa=1, u=0.0001: 7.265646409066   f(1,1)=7.2907604607242
+     even part g_e(u), kappa=1, u=1.0e-6: 7.2897606422553   f(1,1)=7.2907604607242
+     even part g_e(u), kappa=1, u=1.0e-9: 7.2907525188836   f(1,1)=7.2907604607242
+ (2) z=-0.25: Mellin quad=6.8292361556427  M_d=6.8292361556427  diff=1.17e-19
+ (2) z=0.5: Mellin quad=3.6468595189369  M_d=3.6468595189369  diff=1.61e-19
+ (2) z=1.0: Mellin quad=1.893956281741e-19  M_d=0.0  diff=1.89e-19
+ (2) z=1.15: Mellin quad=-4.4512468692148  M_d=-4.4512468692148  diff=1.98e-19
+ (2) z=(0.4 + 0.8j): Mellin quad=(4.1693342509807 - 2.5410697308344j)  M_d=(4.1693342509807 - 2.5410697308344j)  diff=1.61e-19
+ (2) z=(1+3j): Mellin quad=(2.2506116297874 - 3.2540413530558j)  M_d=(2.2506116297874 - 3.2540413530558j)  diff=2.57e-19
+ (3) min_(w in [0.1,300]) Re M_d(1+iw)*(1+w^(4-beta))/w^2 = 6.94749;  M_d(1)=0.0;  M_d(1+b/2)=-4.4512469
+ (4) lam=1.5 kappa=-0.75: Sigma direct=26.0269581695912 Poisson=26.0269581695912 diff=2.13e-19
+ (4) lam=1.5 kappa=1.0: Sigma direct=2.42587190941399 Poisson=2.42587190941399 diff=4.57e-19
+ (4) lam=1.5 kappa=1.15: Sigma direct=-8.44539330538849 Poisson=-8.44539330538849 diff=4.78e-19
+ (4) lam=1.5 kappa=1.27: Sigma direct=-91.4994130479256 Poisson=-91.4994130479256 diff=4.94e-19
+ (4) lam=2.0 kappa=-0.75: Sigma direct=16.2163523616266 Poisson=16.2163523616266 diff=3.1e-19
+ (4) lam=2.0 kappa=1.0: Sigma direct=3.4331047612701 Poisson=3.4331047612701 diff=6.65e-19
+ (4) lam=2.0 kappa=1.15: Sigma direct=-2.84736530398272 Poisson=-2.84736530398272 diff=6.95e-19
+ (4) lam=2.0 kappa=1.27: Sigma direct=-51.3689080399268 Poisson=-51.3689080399268 diff=7.19e-19
+ (4) lam=5.0 kappa=-0.75: Sigma direct=9.1928075187554 Poisson=9.1928075187554 diff=5.59e-19
+ (4) lam=5.0 kappa=1.0: Sigma direct=5.34316205575056 Poisson=5.34316205575056 diff=1.2e-18
+ (4) lam=5.0 kappa=1.15: Sigma direct=2.73658941698434 Poisson=2.73658941698434 diff=1.25e-18
+ (4) lam=5.0 kappa=1.27: Sigma direct=-18.085535629756 Poisson=-18.085535629756 diff=1.3e-18
+ (5) lam=1.05: kappa*=1.0017232434995  kappa*-1=0.00172324  1+beta-kappa*=0.298277  Sigma(1)=0.55942587  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=1.2: kappa*=1.0155580890367  kappa*-1=0.0155581  1+beta-kappa*=0.284442  Sigma(1)=1.4035168  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=1.5: kappa*=1.0532517655635  kappa*-1=0.0532518  1+beta-kappa*=0.246748  Sigma(1)=2.4258719  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=2.0: kappa*=1.1052192191356  kappa*-1=0.105219  1+beta-kappa*=0.194781  Sigma(1)=3.4331048  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=5.0: kappa*=1.2016792267181  kappa*-1=0.201679  1+beta-kappa*=0.0983208  Sigma(1)=5.3431621  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=30.0: kappa*=1.2532419687815  kappa*-1=0.253242  1+beta-kappa*=0.046758  Sigma(1)=6.5825562  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=1000.0: kappa*=1.2769796399833  kappa*-1=0.27698  1+beta-kappa*=0.0230204  Sigma(1)=7.1097743  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=1.0e+6: kappa*=1.2884898211764  kappa*-1=0.28849  1+beta-kappa*=0.0115102  Sigma(1)=7.2705234  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+=== d=3 beta=0.7 s=2.7 kappa_H=-0.65
+ (1) f(1,1): hypergeometric=12.8925141482417  Beta-integral=12.8925141482417
+     rho=0.01: f hyp=0.00125669131044 quad=0.00125669131044 rel.diff=2.01e-26
+     rho=0.3: f hyp=1.17821151345 quad=1.17821151345 rel.diff=4.39e-26
+     rho=0.9: f hyp=22.4342561456 quad=22.4342561456 rel.diff=3.69e-26
+     rho=0.999: f hyp=476.159557416 quad=476.159557416 rel.diff=8.62e-25
+     rho=1.001: f hyp=-454.407104899 quad=-454.407104899 rel.diff=3.64e-25
+     rho=1.1: f hyp=-12.6564909601 quad=-12.6564909601 rel.diff=0.0
+     rho=3.0: f hyp=-0.509242978123 quad=-0.509242978123 rel.diff=2.54e-26
+     rho=100.0: f hyp=-0.00116742781708 quad=-0.00116742781708 rel.diff=2.16e-26
+     even part g_e(u), kappa=1, u=0.01: 8.2685207283344   f(1,1)=12.892514148242
+     even part g_e(u), kappa=1, u=0.0001: 11.730394697999   f(1,1)=12.892514148242
+     even part g_e(u), kappa=1, u=1.0e-6: 12.600602863129   f(1,1)=12.892514148242
+     even part g_e(u), kappa=1, u=1.0e-9: 12.855764694773   f(1,1)=12.892514148242
+ (2) z=-0.25: Mellin quad=7.0860696930568  M_d=7.0860696930568  diff=1.67e-14
+ (2) z=0.5: Mellin quad=3.1565971704358  M_d=3.1565971704358  diff=1.67e-14
+ (2) z=1.0: Mellin quad=1.6684840329041e-14  M_d=0.0  diff=1.67e-14
+ (2) z=1.35: Mellin quad=-5.0634585977716  M_d=-5.0634585977716  diff=1.67e-14
+ (2) z=(0.4 + 0.8j): Mellin quad=(3.7735754968127 - 3.4411372735589j)  M_d=(3.7735754968127 - 3.4411372735589j)  diff=1.67e-14
+ (2) z=(1+3j): Mellin quad=(2.3206129534461 - 5.5381907403469j)  M_d=(2.3206129534461 - 5.5381907403469j)  diff=1.67e-14
+ (3) min_(w in [0.1,300]) Re M_d(1+iw)*(1+w^(4-beta))/w^2 = 4.96185;  M_d(1)=0.0;  M_d(1+b/2)=-5.0634586
+ (4) lam=1.5 kappa=-0.55: Sigma direct=28.1799598454266 Poisson=28.1799598454266 diff=2.67e-18
+ (4) lam=1.5 kappa=1.0: Sigma direct=8.20533830624248 Poisson=8.20533830624248 diff=3.87e-18
+ (4) lam=1.5 kappa=1.35: Sigma direct=-3.72192779053313 Poisson=-3.72192779053313 diff=4.14e-18
+ (4) lam=1.5 kappa=1.63: Sigma direct=-87.5942228533849 Poisson=-87.5942228533849 diff=4.36e-18
+ (4) lam=2.0 kappa=-0.55: Sigma direct=19.8265258205578 Poisson=19.8265258205578 diff=3.13e-18
+ (4) lam=2.0 kappa=1.0: Sigma direct=9.53042670435101 Poisson=9.53042670435101 diff=4.54e-18
+ (4) lam=2.0 kappa=1.35: Sigma direct=2.84583921658975 Poisson=2.84583921658975 diff=4.86e-18
+ (4) lam=2.0 kappa=1.63: Sigma direct=-45.9879040188958 Poisson=-45.9879040188958 diff=5.12e-18
+ (4) lam=5.0 kappa=-0.55: Sigma direct=14.1793667554543 Poisson=14.1793667554543 diff=4.03e-18
+ (4) lam=5.0 kappa=1.0: Sigma direct=11.5494643606261 Poisson=11.5494643606261 diff=5.85e-18
+ (4) lam=5.0 kappa=1.35: Sigma direct=9.00398701244343 Poisson=9.00398701244343 diff=6.26e-18
+ (4) lam=5.0 kappa=1.63: Sigma direct=-11.7708576481422 Poisson=-11.7708576481422 diff=6.59e-18
+ (5) lam=1.05: kappa*=1.0244147944424  kappa*-1=0.0244148  1+beta-kappa*=0.675585  Sigma(1)=4.3733356  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=1.2: kappa*=1.123447995932  kappa*-1=0.123448  1+beta-kappa*=0.576552  Sigma(1)=6.4872745  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=1.5: kappa*=1.280693890714  kappa*-1=0.280694  1+beta-kappa*=0.419306  Sigma(1)=8.2053383  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=2.0: kappa*=1.4145491607073  kappa*-1=0.414549  1+beta-kappa*=0.285451  Sigma(1)=9.5304267  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=5.0: kappa*=1.5721224546371  kappa*-1=0.572122  1+beta-kappa*=0.127878  Sigma(1)=11.549464  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=30.0: kappa*=1.6397387137269  kappa*-1=0.639739  1+beta-kappa*=0.0602613  Sigma(1)=12.593905  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=1000.0: kappa*=1.6703343379639  kappa*-1=0.670334  1+beta-kappa*=0.0296657  Sigma(1)=12.869037  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=1.0e+6: kappa*=1.6851671714644  kappa*-1=0.685167  1+beta-kappa*=0.0148328  Sigma(1)=12.892329  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+=== d=4 beta=0.3 s=3.3 kappa_H=-1.35
+ (1) f(1,1): hypergeometric=12.1783004299195  Beta-integral=12.1783004299195
+     rho=0.01: f hyp=1.97395271161e-5 quad=1.97395271161e-5 rel.diff=2.0e-26
+     rho=0.3: f hyp=0.54114382487 quad=0.54114382487 rel.diff=0.0
+     rho=0.9: f hyp=19.0573945582 quad=19.0573945582 rel.diff=2.17e-26
+     rho=0.999: f hyp=69.023777977 quad=69.023777977 rel.diff=3.83e-25
+     rho=1.001: f hyp=-45.0830227008 quad=-45.0830227008 rel.diff=1.1e-25
+     rho=1.1: f hyp=-4.69278965157 quad=-4.69278965157 rel.diff=2.2e-26
+     rho=3.0: f hyp=-0.390809857061 quad=-0.390809857061 rel.diff=1.65e-26
+     rho=100.0: f hyp=-0.00371900531563 quad=-0.00371900531563 rel.diff=0.0
+     even part g_e(u), kappa=1, u=0.01: 10.900223915819   f(1,1)=12.178300429919
+     even part g_e(u), kappa=1, u=0.0001: 12.127128958957   f(1,1)=12.178300429919
+     even part g_e(u), kappa=1, u=1.0e-6: 12.176263226554   f(1,1)=12.178300429919
+     even part g_e(u), kappa=1, u=1.0e-9: 12.178284247837   f(1,1)=12.178300429919
+ (2) z=-0.75: Mellin quad=8.8124171121644  M_d=8.8124171121644  diff=2.36e-19
+ (2) z=0.5: Mellin quad=4.0246641359608  M_d=4.0246641359608  diff=3.43e-19
+ (2) z=1.0: Mellin quad=3.8590746998852e-19  M_d=0.0  diff=3.86e-19
+ (2) z=1.15: Mellin quad=-5.1919666551862  M_d=-5.1919666551862  diff=3.99e-19
+ (2) z=(0.4 + 0.8j): Mellin quad=(4.8820186267461 - 2.4462842632198j)  M_d=(4.8820186267461 - 2.4462842632198j)  diff=3.41e-19
+ (2) z=(1+3j): Mellin quad=(3.4119511107923 - 3.8040923745866j)  M_d=(3.4119511107923 - 3.8040923745866j)  diff=1.46e-25
+ (3) min_(w in [0.1,300]) Re M_d(1+iw)*(1+w^(4-beta))/w^2 = 8.63831;  M_d(1)=0.0;  M_d(1+b/2)=-5.1919667
+ (4) lam=1.5 kappa=-1.25: Sigma direct=31.3114488018028 Poisson=31.3114488018028 diff=4.65e-19
+ (4) lam=1.5 kappa=1.0: Sigma direct=4.88147708237854 Poisson=4.88147708237854 diff=9.3e-19
+ (4) lam=1.5 kappa=1.15: Sigma direct=-7.77124228522278 Poisson=-7.77124228522278 diff=9.62e-19
+ (4) lam=1.5 kappa=1.27: Sigma direct=-105.51085625256 Poisson=-105.51085625256 diff=9.86e-19
+ (4) lam=2.0 kappa=-1.25: Sigma direct=20.4565219750423 Poisson=20.4565219750423 diff=6.76e-19
+ (4) lam=2.0 kappa=1.0: Sigma direct=6.76822753026194 Poisson=6.76822753026194 diff=1.35e-18
+ (4) lam=2.0 kappa=1.15: Sigma direct=-0.534097521822247 Poisson=-0.534097521822247 diff=1.4e-18
+ (4) lam=2.0 kappa=1.27: Sigma direct=-57.6305874974643 Poisson=-57.6305874974643 diff=1.44e-18
+ (4) lam=5.0 kappa=-1.25: Sigma direct=13.4162380219588 Poisson=13.4162380219588 diff=1.22e-18
+ (4) lam=5.0 kappa=1.0: Sigma direct=9.79292697653144 Poisson=9.79292697653144 diff=2.44e-18
+ (4) lam=5.0 kappa=1.15: Sigma direct=6.74051249290396 Poisson=6.74051249290396 diff=2.52e-18
+ (4) lam=5.0 kappa=1.27: Sigma direct=-17.7784592371257 Poisson=-17.7784592371257 diff=2.59e-18
+ (5) lam=1.05: kappa*=1.0030306337938  kappa*-1=0.00303063  1+beta-kappa*=0.296969  Sigma(1)=1.139653  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=1.2: kappa*=1.0264465697156  kappa*-1=0.0264466  1+beta-kappa*=0.273553  Sigma(1)=2.8522148  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=1.5: kappa*=1.0824694242445  kappa*-1=0.0824694  1+beta-kappa*=0.217531  Sigma(1)=4.8814771  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=2.0: kappa*=1.1442324442795  kappa*-1=0.144232  1+beta-kappa*=0.155768  Sigma(1)=6.7682275  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=5.0: kappa*=1.2285816189724  kappa*-1=0.228582  1+beta-kappa*=0.0714184  Sigma(1)=9.792927  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=30.0: kappa*=1.2662663897588  kappa*-1=0.266266  1+beta-kappa*=0.0337336  Sigma(1)=11.343404  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=1000.0: kappa*=1.283392002198  kappa*-1=0.283392  1+beta-kappa*=0.016608  Sigma(1)=11.965081  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=1.0e+6: kappa*=1.2916960017998  kappa*-1=0.291696  1+beta-kappa*=0.008304  Sigma(1)=12.154459  sign changes on 199-pt grid of (kH,1+b): 0; strictly decreasing: True
+=== d=4 beta=0.7 s=3.7 kappa_H=-1.15
+ (1) f(1,1): hypergeometric=23.6872352682473  Beta-integral=23.6872352682473
+     rho=0.01: f hyp=1.97400206383e-5 quad=1.97400206383e-5 rel.diff=0.0
+     rho=0.3: f hyp=0.554134559959 quad=0.554134559959 rel.diff=2.33e-26
+     rho=0.9: f hyp=30.4514232161 quad=30.4514232161 rel.diff=2.72e-26
+     rho=0.999: f hyp=667.667578273 quad=667.667578273 rel.diff=7.53e-25
+     rho=1.001: f hyp=-628.720123189 quad=-628.720123189 rel.diff=4.84e-25
+     rho=1.1: f hyp=-16.2371589251 quad=-16.2371589251 rel.diff=2.55e-26
+     rho=3.0: f hyp=-0.604046540057 quad=-0.604046540057 rel.diff=0.0
+     rho=100.0: f hyp=-0.00137535154127 quad=-0.00137535154127 rel.diff=0.0
+     even part g_e(u), kappa=1, u=0.01: 14.447739107136   f(1,1)=23.687235268247
+     even part g_e(u), kappa=1, u=0.0001: 21.364289657574   f(1,1)=23.687235268247
+     even part g_e(u), kappa=1, u=1.0e-6: 23.10373744672   f(1,1)=23.687235268247
+     even part g_e(u), kappa=1, u=1.0e-9: 23.613777244732   f(1,1)=23.687235268247
+ (2) z=-0.75: Mellin quad=9.6797446546681  M_d=9.6797446546681  diff=2.32e-14
+ (2) z=0.5: Mellin quad=3.4525018923894  M_d=3.4525018923894  diff=2.32e-14
+ (2) z=1.0: Mellin quad=2.3244719250708e-14  M_d=0.0  diff=2.32e-14
+ (2) z=1.35: Mellin quad=-5.8674993264561  M_d=-5.8674993264561  diff=2.32e-14
+ (2) z=(0.4 + 0.8j): Mellin quad=(4.4349885342069 - 3.5064322431425j)  M_d=(4.4349885342069 - 3.5064322431425j)  diff=2.32e-14
+ (2) z=(1+3j): Mellin quad=(3.5920103188195 - 6.5881707828234j)  M_d=(3.5920103188195 - 6.5881707828234j)  diff=2.32e-14
+ (3) min_(w in [0.1,300]) Re M_d(1+iw)*(1+w^(4-beta))/w^2 = 6.25467;  M_d(1)=0.0;  M_d(1+b/2)=-5.8674993
+ (4) lam=1.5 kappa=-1.05: Sigma direct=40.3428967548863 Poisson=40.3428967548863 diff=5.52e-18
+ (4) lam=1.5 kappa=1.0: Sigma direct=16.3132235211643 Poisson=16.3132235211643 diff=7.73e-18
+ (4) lam=1.5 kappa=1.35: Sigma direct=2.60072619634473 Poisson=2.60072619634473 diff=8.11e-18
+ (4) lam=1.5 kappa=1.63: Sigma direct=-96.0243743388448 Poisson=-96.0243743388448 diff=8.42e-18
+ (4) lam=2.0 kappa=-1.05: Sigma direct=30.4809480720938 Poisson=30.4809480720938 diff=6.48e-18
+ (4) lam=2.0 kappa=1.0: Sigma direct=18.7783021082155 Poisson=18.7783021082155 diff=9.08e-18
+ (4) lam=2.0 kappa=1.35: Sigma direct=11.1145917331103 Poisson=11.1145917331103 diff=9.53e-18
+ (4) lam=2.0 kappa=1.63: Sigma direct=-46.2994348535376 Poisson=-46.2994348535376 diff=9.88e-18
+ (4) lam=5.0 kappa=-1.05: Sigma direct=24.552643135075 Poisson=24.552643135075 diff=8.34e-18
+ (4) lam=5.0 kappa=1.0: Sigma direct=22.0128461550516 Poisson=22.0128461550516 diff=1.17e-17
+ (4) lam=5.0 kappa=1.35: Sigma direct=19.0505469316008 Poisson=19.0505469316008 diff=1.23e-17
+ (4) lam=5.0 kappa=1.63: Sigma direct=-5.40874278455583 Poisson=-5.40874278455583 diff=1.27e-17
+ (5) lam=1.05: kappa*=1.0421223559573  kappa*-1=0.0421224  1+beta-kappa*=0.657878  Sigma(1)=8.741087  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=1.2: kappa*=1.1949435062575  kappa*-1=0.194944  1+beta-kappa*=0.505056  Sigma(1)=12.952595  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=1.5: kappa*=1.3821125718686  kappa*-1=0.382113  1+beta-kappa*=0.317887  Sigma(1)=16.313224  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=2.0: kappa*=1.5015340258922  kappa*-1=0.501534  1+beta-kappa*=0.198466  Sigma(1)=18.778302  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=5.0: kappa*=1.6149964681866  kappa*-1=0.614996  1+beta-kappa*=0.0850035  Sigma(1)=22.012846  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=30.0: kappa*=1.6599699084919  kappa*-1=0.65997  1+beta-kappa*=0.0400301  Sigma(1)=23.334899  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=1000.0: kappa*=1.6802929904835  kappa*-1=0.680293  1+beta-kappa*=0.019707  Sigma(1)=23.659577  sign changes on 199-pt grid of (kH,1+b): 1; strictly decreasing: True
+ (5) lam=1.0e+6: kappa*=1.6901464964816  kappa*-1=0.690146  1+beta-kappa*=0.0098535  Sigma(1)=23.687017  sign changes on 199-pt grid of (kH,1+b): 0; strictly decreasing: True
