@@ -1283,6 +1283,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (min ψ)₊ < (max ψ)₊; method limit |β| < (1+(max ψ)₊²)^(1/2)), Cor. 4.9 computer-assisted (ψ = 0.3+0.5cos2x, |β| ≤ 1.15), Prop. P (exact modes with
   periodic non-monotone doubling index); C¹ (ω = 1/log log): non-rotating models only. Missing Lemma M (Paley–Wiener / completeness for the pencil at
   large twist). Blind statements C (R1–R6); hostile C and blind C launched.
+  Hostile C done (12:34 PT, bc-733be642…): VALID WITH FIXES, no fatal/serious; nine minor (§0 restatements of X, D; Cor. 4.9 covering and rounding notes;
+  Lemma 5.1 regularity citation; §8(a) cite the paper's Theorem E and cor:iterE; Agmon–Nirenberg precedent). Cor. 4.9 certificate reruns identically and
+  independently re-certified (sup τ_g ≤ 0.981 < 1). Novelty: proofs of X and U known in substance (Agmon–Nirenberg 1963, Kondrat'ev, Keldysh); statements
+  S, D, U, U′, U.1, 4.6–4.9, P new AFAWCT. Awaiting blind C.
 - heat-smoothing-real (N213, Mendel–Naor heat smoothing, real case): note-writer + constructor A (bc-54243146…): large-time regime via
   hypercontractivity, special classes (symmetric, few coordinates, d ≥ n − O(1)), numerics.
   Constructor A done (11:20 PT; unaudited): constant-one form NOT proved. [proved] Thm 0.3: (W) ⟹ (C2) via sectoriality (Cauchy contour; C_p, κ_p

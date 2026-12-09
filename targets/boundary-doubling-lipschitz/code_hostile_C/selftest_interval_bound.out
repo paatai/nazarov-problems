@@ -1,0 +1,7 @@
+beta in [0.99, 1.04]: 8e5 random (box point, beta) per subinterval, 5 subintervals
+  min(box upper bound - point value of tau^2) = 5.728e-06  (>= 0 required)
+  max |direct form - q-form| at the sample points = 1.44e-15
+
+real	0m39.391s
+user	0m31.254s
+sys	0m8.135s

@@ -1,0 +1,43 @@
+Computer-assisted certificate for Theorem U': psi = 0.3 + 0.5 cos(2x) (Theorem U covers |beta| < 1)
+
+=== beta in [0.9900, 1.0400]: mesh n=24 rings at beta=1.0150, scaled by 1+delta=1.02, 1801 nodes, 3456 triangles
+  containment: max F on boundary of P (sampled, beta grid) = -1.370e-02; Lipschitz remainders: L_z=8.17 * 2.0e-05/2, L_beta=0.585 * 1.3e-03/2; certified max F <= -1.325e-02  -> Sigma_beta in P: True  (boundary rho in [0.4903, 1.2437]; beta*max|psi'| = 1.04 < 2: True)
+  gauge optimized at beta=b2; continuation (k: sampled max tau): 0: 1.0400  2: 1.4088  8: 1.0161  32: 0.9126  128: 0.8896
+  sampled max tau at beta=b2: 0.8896;  certified sup over P: tau <= 0.9035 (m=16: 256 boxes per triangle; 5 beta-subintervals: 0.8687, 0.8774, 0.8861, 0.8948, 0.9035)
+  self-test: 2e5 random (box point, beta) per subinterval; min(upper bound - point value of tau^2) = 2.50e-06 >= 0
+  CERTIFIED tan(theta_g) < 1 for all beta in [0.9900, 1.0400]: True
+
+=== beta in [1.0400, 1.0800]: mesh n=24 rings at beta=1.0600, scaled by 1+delta=1.02, 1801 nodes, 3456 triangles
+  containment: max F on boundary of P (sampled, beta grid) = -1.399e-02; Lipschitz remainders: L_z=8.25 * 2.0e-05/2, L_beta=0.585 * 1.0e-03/2; certified max F <= -1.362e-02  -> Sigma_beta in P: True  (boundary rho in [0.4902, 1.2437]; beta*max|psi'| = 1.08 < 2: True)
+  gauge optimized at beta=b2; continuation (k: sampled max tau): 0: 1.0800  2: 1.4669  8: 1.0550  32: 0.9468  128: 0.9228
+  sampled max tau at beta=b2: 0.9228;  certified sup over P: tau <= 0.9377 (m=16: 256 boxes per triangle; 4 beta-subintervals: 0.9117, 0.9204, 0.9290, 0.9377)
+  self-test: 2e5 random (box point, beta) per subinterval; min(upper bound - point value of tau^2) = 3.03e-06 >= 0
+  CERTIFIED tan(theta_g) < 1 for all beta in [1.0400, 1.0800]: True
+
+=== beta in [1.0800, 1.1200]: mesh n=24 rings at beta=1.1000, scaled by 1+delta=1.02, 1801 nodes, 3456 triangles
+  containment: max F on boundary of P (sampled, beta grid) = -1.356e-02; Lipschitz remainders: L_z=8.33 * 2.0e-05/2, L_beta=0.585 * 1.0e-03/2; certified max F <= -1.319e-02  -> Sigma_beta in P: True  (boundary rho in [0.4903, 1.2437]; beta*max|psi'| = 1.12 < 2: True)
+  gauge optimized at beta=b2; continuation (k: sampled max tau): 0: 1.1200  2: 1.5269  8: 1.0940  32: 0.9810  128: 0.9558
+  sampled max tau at beta=b2: 0.9558;  certified sup over P: tau <= 0.9717 (m=16: 256 boxes per triangle; 4 beta-subintervals: 0.9459, 0.9545, 0.9631, 0.9717)
+  self-test: 2e5 random (box point, beta) per subinterval; min(upper bound - point value of tau^2) = 3.60e-06 >= 0
+  CERTIFIED tan(theta_g) < 1 for all beta in [1.0800, 1.1200]: True
+
+=== beta in [1.1200, 1.1500]: mesh n=24 rings at beta=1.1350, scaled by 1+delta=1.02, 1801 nodes, 3456 triangles
+  containment: max F on boundary of P (sampled, beta grid) = -1.387e-02; Lipschitz remainders: L_z=8.39 * 2.0e-05/2, L_beta=0.585 * 7.5e-04/2; certified max F <= -1.357e-02  -> Sigma_beta in P: True  (boundary rho in [0.4903, 1.2437]; beta*max|psi'| = 1.15 < 2: True)
+  gauge optimized at beta=b2; continuation (k: sampled max tau): 0: 1.1500  2: 1.5720  8: 1.1233  32: 1.0065  128: 0.9806
+  sampled max tau at beta=b2: 0.9806;  certified sup over P: tau <= 0.9972 (m=16: 256 boxes per triangle; 3 beta-subintervals: 0.9800, 0.9886, 0.9972)
+  self-test: 2e5 random (box point, beta) per subinterval; min(upper bound - point value of tau^2) = 4.09e-06 >= 0
+  CERTIFIED tan(theta_g) < 1 for all beta in [1.1200, 1.1500]: True
+
+=== beta in [1.1500, 1.1700]: mesh n=24 rings at beta=1.1600, scaled by 1+delta=1.02, 1801 nodes, 3456 triangles
+  containment: max F on boundary of P (sampled, beta grid) = -1.429e-02; Lipschitz remainders: L_z=8.43 * 2.0e-05/2, L_beta=0.585 * 5.0e-04/2; certified max F <= -1.406e-02  -> Sigma_beta in P: True  (boundary rho in [0.4903, 1.2437]; beta*max|psi'| = 1.17 < 2: True)
+  gauge optimized at beta=b2; continuation (k: sampled max tau): 0: 1.1700  2: 1.6019  8: 1.1427  32: 1.0235  128: 0.9972
+  sampled max tau at beta=b2: 0.9972;  certified sup over P: tau <= 1.0141 (m=16: 256 boxes per triangle; 2 beta-subintervals: 1.0056, 1.0141)
+  self-test: 2e5 random (box point, beta) per subinterval; min(upper bound - point value of tau^2) = 4.66e-06 >= 0
+  CERTIFIED tan(theta_g) < 1 for all beta in [1.1500, 1.1700]: False
+
+Summary: [0.99,1.04]: tau<=0.9035 OK; [1.04,1.08]: tau<=0.9377 OK; [1.08,1.12]: tau<=0.9717 OK; [1.12,1.15]: tau<=0.9972 OK; [1.15,1.17]: tau<=1.0141 FAIL
+
+real	2m31.060s
+user	2m30.366s
+sys	0m0.656s
+DONE

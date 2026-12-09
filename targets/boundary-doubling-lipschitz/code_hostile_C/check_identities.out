@@ -1,0 +1,10 @@
+1. Lemma 1.1(d) at 20 random points (relative errors, 30-digit arithmetic):
+   |y|^2 Lap v = D^2u + Du + Lap_S u: 1.1e-32;  |grad v|^2 = e^-2t((Du)^2+|grad_S u|^2): 0.0e+00;  D^2w - Bw = e^(t/2)|y|^2 Lap v: 0.0e+00
+2. Lemma 4.5(c) identities, 2e5 random samples each:
+   1+tau^2 = (1+u^2) a: 8.0e-16;  sup_xi identity: 7.3e-16;  max(|V.xi|^2 - bound) = 0.0e+00 (<= 0 required);
+   chart q-form (certify_gauge.py) and direct form vs frame form: 1.3e-15
+3. Lemma 4.3: max over |z| in [1e-3, 60] of log|(1+z)exp(-z+z^2/2)| / |z|^q: q=2.0: 1.0000, q=2.01: 0.9931, q=2.25: 0.8519, q=2.5: 0.7400, q=2.75: 0.6513, q=3.0: 0.5789 (must be <= 9)
+4. Theorem S(a) factorization on a 40-dim model (inner product <Jphi,phi> = phi^* J phi): max rel. error 6.7e-16
+5. Prop. P, P1 beta=0.8: N in [5.458, 6.754] (mean value (2+2a)log2 = 6.106)
+5. Prop. P, P2: N in [4.897, 5.155] (mean value (2+2a)log2 = 5.026)
+5. Prop. P, P5: N in [7.830, 8.910] (mean value (2+2a)log2 = 8.370)
