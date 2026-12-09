@@ -38,7 +38,10 @@
 that are unions of at most $n-1$ arcs; with probability tending to $1$, arithmetic progressions in $A_n$ force every admissible $F$ to
 satisfy $F(x)\le\gamma x^{2\ell-1}$ with $\ell=\lceil2/(1-p)\rceil-1\ge4$; with probability tending to $1$ a bound depending only on $|E|$
 holds for every dilate of a union of up to about $n^{1-p-\varepsilon}$ arcs, with sharp exponents for arcs and periodized arcs; at a fixed
-confidence level, large sets, every fixed set and dilates of unions of up to about $n^{2(1-p)-\varepsilon}$ arcs are covered; general sets remain open; paper final (passed two independent paper audits) --- see the section
+confidence level, large sets, every fixed set and dilates of unions of up to about $n^{2(1-p)-\varepsilon}$ arcs are covered; second pass: every
+fixed set uniformly and at a polynomial rate without Bourgain's theorem, polynomial-size deterministic families, and at every confidence level all
+bounded-rank Bohr-type sets, which settles the paper's open test family of rank-2 boxes; general (adaptive) sets remain open; paper final (first
+pass), version~2 with the second pass in preparation --- see the section
 \emph{Our progress} below.
 
 \section{Statement}
@@ -126,6 +129,8 @@ fixed set $E$, and uniformly over every family of sets that is compact in $L^1$.
 paper audits). For every $\eta\in(0,1)$ and $n\ge n_0$, with probability at least $1-\eta$: $C(E,A_n)\le4/c_*(m)$ for every $m\in(0,1]$
 and every set $E=\{x:Dx\in F\}$ with $D\in\N$ and $F$ a union of at most $\kappa'_\eta(m,n)$ arcs with $\mu(F)\ge m$, where
 $\kappa'_\eta(m,n)\ge a_\eta(m)\,n^{2(1-p)-\varepsilon}$ for large $n$ and $c_*(m)>0$ is explicit (exponentially small in $m^{-3}$).
+\item[(vii)] \emph{Fixed sets, uniformly} (second pass). For $s(1-p)>p$ and every measurable $E$ chosen independently of $A_n$ with $\mu(E)\ge m$, $C(E,A_n)\le2/c_s(m)$ with probability $1-O(n^{p-s(1-p)}\log^{3s}n)$, uniformly in $E$ and without Bourgain's theorem (decoupling and a matrix Bernstein inequality for random principal submatrices); for $s=\lfloor1/(1-p)\rfloor$ the exponent $2s-1$ of $m$ is attained by an arc when $1/(1-p)\notin\Z$. The same holds simultaneously for every deterministic family of at most $n^{A_0}$ sets when $s(1-p)-p>A_0$, e.g.\ Boolean combinations of boundedly many periodized arcs with moduli at most $n^{C_0}$ (for fixed $m$, or uniformly for $m\ge n^{-\theta}$; not for all $m\in(0,1]$ at once, by short arcs). (The qualitative statement for each fixed set was in (v).)
+\item[(viii)] \emph{Bohr-type sets of bounded rank} (second pass). For fixed $K$ and $0<\varepsilon<1-p$, at every confidence level below $1$, $C(E,A_n)$ is bounded in terms of $\mu(E)$, uniformly over all sets $E=\{x:(D_1x,\dots,D_Kx)\in B\}$ with $D\in\Z^K$ and $B$ a union of cells of a product partition of $\T^K$ into at most $\asymp n^{(1-p-\varepsilon)/K}$ arcs per coordinate (using Bourgain's theorem as in the paper). This settles the concrete test family left open in the paper (rank $2$, boxes).
 \end{itemize}
 
 \noindent\emph{Open:} the question itself, for general sets $E$, which may be chosen after $A_n$. By (i) and (iii) it remains to treat
@@ -139,9 +144,9 @@ $\ell(1-p)<2$, which gives (ii). For (iii) and (iv), with high probability every
 contains at most $s$ points of $A_n$; this splits $A_n$ into bounded clusters, each cluster is controlled by Nazarov's form of Tur\'an's
 lemma \cite[Theorem~1.4]{Naz93}, and the interaction between clusters is bounded by a Schur test.
 
-Audit record: \texttt{targets/random-sparse-zygmund/AUDIT.md}.\\
+Audit record: \texttt{targets/random-sparse-zygmund/AUDIT.md} (first and second pass).\\
 Paper: Curated by Paata Ivanisvili, \emph{On Nazarov's question about polynomials with random sparse spectrum}
-(\texttt{paper/random-sparse-zygmund/main.pdf}, 18~pp.; paper final, passed two independent paper audits).
+(\texttt{paper/random-sparse-zygmund/main.pdf}, 18~pp.; paper final, passed two independent paper audits); version~2, with the second pass (items (vii), (viii)): in preparation.
 
 \begin{thebibliography}{99}
 \bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of

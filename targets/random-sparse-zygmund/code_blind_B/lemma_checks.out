@@ -1,0 +1,3 @@
+(1) max over 300 trials of #points/(2n+1)^rank = 1.000  (must be <= 1)
+(2) max over 40 trials of (|psi| - sum_j e_j) = 1.36e-15  (must be <= ~0)
+(2) max over 40 trials of ||psi||_2 / (K sqrt(6k/(pi^2(L+1)))) = 0.408  (must be <= 1)

@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-09 03:22 PT (= 11:22 UTC; hour ~81 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-09 03:47 PT (= 11:47 UTC; hour ~81 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -986,7 +986,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Hostile B (03:44 PT): no fatal; Lemmas 2.1, 2.2, B1, B2, B3, B4.0, B5, Prop 6.1(a,b) VALID; B4 VALID WITH FIXES, B4′ VALID (mod Bourgain/Talagrand);
   B2′ main VALID WITH FIXES; the §11 claim accurate (B2′ settles §11's literal family without Bourgain). Serious: (1) B1 novelty overstated — the
   paper's Thm 1.9(b) has 'every fixed set' mod Bourgain; B1 adds uniformity in E, no Bourgain, explicit rate, exponent s₁; (2) B2′'s last sentence
-  (q:main on ∪_n B_n) INVALID as stated (moduli > n^C₀ not covered). Blind B running.
+  (q:main on ∪_n B_n) INVALID as stated (moduli > n^C₀ not covered).
+  Blind B (03:47 PT; level 2): R1, R2 (fixed m, m ≥ n^−θ, Boolean combinations), R3 (uniform over D, no log loss; §11 settled) proved; 'every m at
+  once' false (short arcs, paper's Prop 1.5). **VERIFIED → N233 PARTIAL (stronger): B1 (as qualified), B2, B2′ (restricted m), B4/B4′ (§11 test
+  family settled)** (AUDIT.md; problems.yaml, sheet items (vii), (viii), NOTE updated; README rebuilt; a YAML quoting slip during the edit was
+  caught by the validator and fixed before commit). Paper v2 writer launched.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

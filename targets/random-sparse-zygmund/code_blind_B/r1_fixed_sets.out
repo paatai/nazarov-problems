@@ -1,0 +1,38 @@
+# p=0.6  s_1=2  1/(1-p)=2.500  tau=0.03
+set cells32of64: mu=0.5000  lambda_2(E)=0.30453 (r*=7)  c_2(mu)=7.97e-05
+  n=   500 N=   41  lam_min: min=0.13398 med=0.24197 max=0.26348  | max comp size (tau) max=38  ||H_A|| med=0.1021 max=0.1164
+  n=  1000 N=   63  lam_min: min=0.15259 med=0.22744 max=0.26695  | max comp size (tau) max=23  ||H_A|| med=0.0976 max=0.1123
+  n=  2000 N=   95  lam_min: min=0.20426 med=0.24930 max=0.29015  | max comp size (tau) max=29  ||H_A|| med=0.0944 max=0.1086
+  n=  4000 N=  144  lam_min: min=0.15214 med=0.24686 max=0.27491  | max comp size (tau) max=16  ||H_A|| med=0.0829 max=0.0931
+  n=  8000 N=  219  lam_min: min=0.20434 med=0.26894 max=0.28625  | max comp size (tau) max=15  ||H_A|| med=0.0802 max=0.0912
+  n= 16000 N=  333  lam_min: min=0.24433 med=0.27339 max=0.29620  | max comp size (tau) max=9  ||H_A|| med=0.0712 max=0.0810
+set arc_half: mu=0.5000  lambda_2(E)=0.18169 (r*=1)  c_2(mu)=7.97e-05
+  n=   500 N=   41  lam_min: min=0.04601 med=0.15550 max=0.17648  | max comp size (tau) max=10  ||H_A|| med=0.0646 max=0.0873
+  n=  1000 N=   63  lam_min: min=0.04948 med=0.16292 max=0.17414  | max comp size (tau) max=8  ||H_A|| med=0.0564 max=0.0721
+  n=  2000 N=   95  lam_min: min=0.03586 med=0.17156 max=0.18084  | max comp size (tau) max=6  ||H_A|| med=0.0514 max=0.0560
+  n=  4000 N=  144  lam_min: min=0.03733 med=0.16855 max=0.18039  | max comp size (tau) max=6  ||H_A|| med=0.0481 max=0.0613
+  n=  8000 N=  219  lam_min: min=0.04970 med=0.16891 max=0.18092  | max comp size (tau) max=5  ||H_A|| med=0.0476 max=0.0563
+  n= 16000 N=  333  lam_min: min=0.16138 med=0.17403 max=0.18142  | max comp size (tau) max=5  ||H_A|| med=0.0399 max=0.0583
+set cells16of64: mu=0.2500  lambda_2(E)=0.12245 (r*=9)  c_2(mu)=9.96e-06
+  n=   500 N=   41  lam_min: min=0.02598 med=0.04817 max=0.06420  | max comp size (tau) max=41  ||H_A|| med=0.0898 max=0.0957
+  n=  1000 N=   63  lam_min: min=0.01718 med=0.06104 max=0.08341  | max comp size (tau) max=32  ||H_A|| med=0.0845 max=0.0917
+  n=  2000 N=   95  lam_min: min=0.05672 med=0.07485 max=0.08718  | max comp size (tau) max=22  ||H_A|| med=0.0787 max=0.0886
+  n=  4000 N=  144  lam_min: min=0.05382 med=0.08154 max=0.09827  | max comp size (tau) max=30  ||H_A|| med=0.0733 max=0.0769
+  n=  8000 N=  219  lam_min: min=0.03425 med=0.08854 max=0.10167  | max comp size (tau) max=15  ||H_A|| med=0.0683 max=0.0737
+  n= 16000 N=  333  lam_min: min=0.07182 med=0.08863 max=0.10776  | max comp size (tau) max=12  ||H_A|| med=0.0634 max=0.0708
+# p=0.7  s_1=3  1/(1-p)=3.333  tau=0.03
+set cells32of64: mu=0.5000  lambda_2(E)=0.30453  lambda_3(E;r<=300)=0.18717 at (7, 14)  c_3(mu)=2.54e-08
+  n=  1000 N=  125  lam_min: min=0.13410 med=0.14590 max=0.15244  | max comp size (tau) max=124  ||H_A|| med=0.1516 max=0.1581
+  n=  4000 N=  332  lam_min: min=0.07938 med=0.13489 max=0.15844  | max comp size (tau) max=77  ||H_A|| med=0.1292 max=0.1344
+  n= 16000 N=  876  lam_min: min=0.11370 med=0.15984 max=0.21039  | max comp size (tau) max=32  ||H_A|| med=0.1097 max=0.1167
+  n= 32000 N= 1424  lam_min: min=0.14720 med=0.16086 max=0.17657  | max comp size (tau) max=26  ||H_A|| med=0.1059 max=0.1169
+set arc_half: mu=0.5000  lambda_2(E)=0.18169  lambda_3(E;r<=300)=0.04984 at (1, 2)  c_3(mu)=2.54e-08
+  n=  1000 N=  125  lam_min: min=0.00350 med=0.03339 max=0.13089  | max comp size (tau) max=11  ||H_A|| med=0.0884 max=0.0974
+  n=  4000 N=  332  lam_min: min=0.01081 med=0.03939 max=0.04615  | max comp size (tau) max=15  ||H_A|| med=0.0818 max=0.0924
+  n= 16000 N=  876  lam_min: min=0.03172 med=0.04679 max=0.04944  | max comp size (tau) max=8  ||H_A|| med=0.0702 max=0.0713
+  n= 32000 N= 1424  lam_min: min=0.01126 med=0.04815 max=0.15646  | max comp size (tau) max=7  ||H_A|| med=0.0646 max=0.0693
+set cells16of64: mu=0.2500  lambda_2(E)=0.12245  lambda_3(E;r<=300)=0.05186 at (9, 18)  c_3(mu)=7.94e-10
+  n=  1000 N=  125  lam_min: min=0.00570 med=0.01665 max=0.02708  | max comp size (tau) max=125  ||H_A|| med=0.1283 max=0.1401
+  n=  4000 N=  332  lam_min: min=0.01441 med=0.02575 max=0.04306  | max comp size (tau) max=81  ||H_A|| med=0.1142 max=0.1175
+  n= 16000 N=  876  lam_min: min=0.01768 med=0.03617 max=0.04439  | max comp size (tau) max=44  ||H_A|| med=0.0983 max=0.1012
+  n= 32000 N= 1424  lam_min: min=0.02099 med=0.03706 max=0.04590  | max comp size (tau) max=35  ||H_A|| med=0.0946 max=0.0960

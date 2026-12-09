@@ -1,3 +1,4 @@
+STATUS (2026-12-09 03:47 PT): VERIFIED (hostile + blind), second pass: Theorem B1 (fixed sets, uniformly, polynomial rate, no Bourgain; the qualitative statement was the paper's Thm 1.9(b)), Corollaries B2, B2′ (restricted m-range), Theorem B4/B4′ (bounded-rank Bohr-type sets; the paper's §11 test family settled) (AUDIT.md). N233 PARTIAL; adaptive sets open.
 # NOTE — random-sparse-zygmund (W001-Q5, problem N233)
 
 Locked note (first version 2026-12-07, written by the note-writer / constructor A). Sources: `catalog/papers/W001.md`

@@ -34,3 +34,34 @@ progressions, no trend in n.
   confidence level, large sets and every fixed set / L¹-compact family (A1, A5 via Bourgain 1989 / Talagrand 1995, with fix; R5).
 - Hostile-only: A4.4 (up to n^{3(1−p)/2−ε} arcs, modulo Nazarov's Theorem 3.6 and Bourgain) and the auditor's observation that no admissible F is polynomial;
   both need a blind check before use as results. Conjecture B is false.
+
+## Second pass (constructor B, finished 2026-12-09 03:10 PT; `constructor_B.md`, md5 9d645f439a1733754243df5db805cf07, commit af77248f)
+Target: Question q:main of the final paper for larger classes of sets E. Claims: Lemma 2.1 (random principal submatrices: decoupling and rectangular
+matrix Bernstein), Lemma 2.2 (clusters); **Theorem B1** (every fixed E, independent of A_n, with μ(E) ≥ m: P[C(E, A_n) ≥ 2/c_s(m)] ≤
+s!(256L_n³/c_s(m)²)^s n^{p−s(1−p)} + n^{−B} + e^{−N/4}, uniformly in E; exponent 2s_1 − 1 sharp (arc) when 1/(1−p) ∉ ℤ); **Corollaries B2, B2′**
+(deterministic families of ≤ n^{A_0} sets; Boolean combinations of boundedly many periodized arcs with moduli ≤ n^{C_0}); Lemma B3 (GAP clusters
+uniformly in D ∈ ℤ^K), Lemma B4.0 (Fejér approximation); **Theorem B4, Corollary B4′** (rank-K Bohr-type sets {x : (D_jx) ∈ B}, B a k-grid set with
+k ≲ n^{(1−p−ε)/K}/log n, all D, every confidence level < 1; modulo Bourgain/Talagrand as in the paper; settles the paper's §11 test family);
+Corollary B5 (shape of a counterexample); Proposition 6.1 (pseudorandom sublevel sets); numerics. Gap: adaptive sets with ≫ n^{2(1−p)} arcs.
+- Hostile audit B (bc-b401d7f4…, `audit_hostile_B.md`, md5 7dcc3539135238d6c45adb0099342f56), finished 03:43 PT: no fatal error. Lemmas 2.1, 2.2, B1,
+  B2, B3, B4.0, B5, Proposition 6.1(a),(b) VALID; B4 VALID WITH FIXES and B4′ VALID (modulo Bourgain/Talagrand); B2′'s main statement VALID WITH
+  FIXES; the §11 claim accurate (B2′ also settles §11's literal family without Bourgain). **Serious:** (1) B1's novelty is overstated — "every fixed
+  set" is the paper's Theorem 1.9(b) modulo Bourgain; B1 adds uniformity in E, no Bourgain, an explicit polynomial rate and the exponent s_1;
+  (2) B2′'s last sentence (Question q:main on ∪_n B_n) is INVALID as stated, since moduli above n^{C_0} are not covered.
+- Blind reconstruction B, level 2 (bc-e3436861…, `blind_reconstruction_B.md`, md5 f6f8f4eccba945798f17f2586cf3d09a), finished 03:45 PT, from
+  `blind_statements_B.md`: R1 (Theorem B1, failure probability ≤ s!(1024L³/c_s(m)²)^s n^{p−s(1−p)} + n^{−B} + e^{−N/4}; the sharpness remark) proved;
+  R2 proved for fixed m, uniformly for m ≥ n^{−θ}, and for Boolean combinations; R3 (Theorem B4, B4′) proved with Bourgain–Talagrand as in the
+  paper, uniformly over all D via a lattice-point count, κ ≍ n^{(1−p−ε)/K} without log loss; the §11 test family is settled. **Believed false:**
+  R2's "for every m at once" if it means all m ∈ (0, 1]: for every N-subset, arcs of length ≤ n^{−(1−p)−ε′} exceed 2/c_s(m) (the paper's Prop. 1.5).
+
+## Coordinator's verdict, second pass (03:47 PT)
+**VERIFIED (hostile audit + blind reconstruction):** **Theorem B1** — for every fixed measurable E (chosen independently of A_n) with μ(E) ≥ m,
+C(E, A_n) ≤ 2/c_s(m) with probability 1 − O(n^{p−s(1−p)} polylog n), uniformly in E, without Bourgain's theorem; with s = s_1 = ⌊1/(1−p)⌋ the exponent
+2s_1 − 1 is sharp (the arc) when 1/(1−p) ∉ ℤ (the qualitative statement "every fixed set" was known, the paper's Theorem 1.9(b) via Bourgain; new
+are the uniformity, the rate and the exponent); **Corollary B2** — simultaneously for every deterministic family of ≤ n^{A_0} sets; **Corollary B2′** —
+for Boolean combinations of boundedly many periodized arcs with moduli ≤ n^{C_0} (and boundedly many fixed sets), for fixed m or uniformly for
+m ≥ n^{−θ} — NOT "for every m ∈ (0, 1] at once" (false: short arcs, the paper's Prop. 1.5); **Theorem B4 and Corollary B4′** — Question q:main holds
+on the class of rank-K Bohr-type sets with up to ≍ n^{(1−p−ε)/K} arcs per coordinate, uniformly in the dilation vector D, at every confidence level
+below one (modulo Bourgain/Talagrand, as in the paper); in particular the paper's open test family of §11 (rank 2, boxes) is settled positively.
+NEW AS FAR AS WE CAN TELL (with B1 as qualified). **N233 stays PARTIAL (stronger):** adaptive sets E (chosen after A_n) with ≫ n^{2(1−p)} arcs
+remain open. Paper: version 2 of `paper/random-sparse-zygmund/`.
