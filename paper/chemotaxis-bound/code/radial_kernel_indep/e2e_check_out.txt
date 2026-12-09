@@ -1,0 +1,14 @@
+gamma=   1000: kernel grid N=402 (node 0.707107), z-grid N=1719, mass(sigma')=1.00000, D_u(r1,r1) at u=1e-3,1e-2,1: 15.670 7.959 3.579
+   T=0.8: mass(tau<=1.6)=1.0000  sup_t>=1 D_t(r0,r1)/(2pi) = 0.582 = 0.1036 g^1/4  at t=1.0002
+   T=0.9: mass(tau<=1.6)=1.0000  sup_t>=1 D_t(r0,r1)/(2pi) = 0.598 = 0.1063 g^1/4  at t=1.0150
+   T=1.0: mass(tau<=1.6)=1.0000  sup_t>=1 D_t(r0,r1)/(2pi) = 0.589 = 0.1048 g^1/4  at t=1.1368
+   T=1.1: mass(tau<=1.6)=1.0000  sup_t>=1 D_t(r0,r1)/(2pi) = 0.583 = 0.1037 g^1/4  at t=1.2591
+   T=1.2: mass(tau<=1.6)=0.9993  sup_t>=1 D_t(r0,r1)/(2pi) = 0.579 = 0.1029 g^1/4  at t=1.3906
+   worst over these starts: 0.598; Theorem P rim step bound (40+212.5 g^1/4)/2pi = 196.6; stated bound 320+34 g^1/4 = 511.2
+gamma=  10000: kernel grid N=440 (node 0.707107), z-grid N=22923, mass(sigma')=1.00000, D_u(r1,r1) at u=1e-3,1e-2,1: 23.872 8.872 3.861
+   T=0.8: mass(tau<=1.6)=1.0000  sup_t>=1 D_t(r0,r1)/(2pi) = 0.617 = 0.0617 g^1/4  at t=1.0001
+   T=0.9: mass(tau<=1.6)=1.0000  sup_t>=1 D_t(r0,r1)/(2pi) = 0.652 = 0.0652 g^1/4  at t=1.0001
+   T=1.0: mass(tau<=1.6)=1.0000  sup_t>=1 D_t(r0,r1)/(2pi) = 0.884 = 0.0884 g^1/4  at t=1.0182
+   T=1.1: mass(tau<=1.6)=1.0000  sup_t>=1 D_t(r0,r1)/(2pi) = 0.854 = 0.0854 g^1/4  at t=1.1203
+   T=1.2: mass(tau<=1.6)=1.0000  sup_t>=1 D_t(r0,r1)/(2pi) = 0.829 = 0.0829 g^1/4  at t=1.2224
+   worst over these starts: 0.884; Theorem P rim step bound (40+212.5 g^1/4)/2pi = 344.6; stated bound 320+34 g^1/4 = 660.0

@@ -1,0 +1,14 @@
+check log I_12.5(3.0): Debye -16.0260464942  mpmath -16.0260400179
+check log I_12.5(40.0): Debye 35.2782090450  mpmath 35.2782091384
+check log I_125.0(50.0): Debye -74.6453806378  mpmath -74.6453806296
+check log I_1250.0(900.0): Debye 121.3198323330  mpmath 121.3198323330
+check log I_1250.0(5000.0): Debye 4839.3562856810  mpmath 4839.3562856810
+mass check mu=12.5, x=20.0: int p_1 dy = 0.25317468, P(Gamma_mu < x/2) = 0.25317469
+mass check mu=12.5, x=30.0: int p_1 dy = 0.77571346, P(Gamma_mu < x/2) = 0.77571100
+mass check mu=125.0, x=240.0: int p_1 dy = 0.33600206, P(Gamma_mu < x/2) = 0.33600207
+mass check mu=125.0, x=260.0: int p_1 dy = 0.68121819, P(Gamma_mu < x/2) = 0.68121820
+mu=    12.5: sqrt(mu)*sup p_1 = 0.19815 at x/mu=2.000, y/mu=1.00e-07; y->0 limit value 0.19815; sup over x>2(mu+1): 0.19014; sup sqrt(y)*p_1 = 0.19611
+mu=   125.0: sqrt(mu)*sup p_1 = 0.19934 at x/mu=2.000, y/mu=1.00e-07; y->0 limit value 0.19934; sup over x>2(mu+1): 0.19799; sup sqrt(y)*p_1 = 0.19596
+mu=  1250.0: sqrt(mu)*sup p_1 = 0.19946 at x/mu=2.000, y/mu=1.00e-07; y->0 limit value 0.19946; sup over x>2(mu+1): 0.19846; sup sqrt(y)*p_1 = 0.19590
+mu= 12500.0: sqrt(mu)*sup p_1 = 0.19946 at x/mu=2.000, y/mu=2.54e-05; y->0 limit value 0.19947; sup over x>2(mu+1): 0.19946; sup sqrt(y)*p_1 = 0.19544
+Gaussian constant 1/(2 sqrt(2 pi)) = 0.19947114020071635

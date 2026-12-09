@@ -1,0 +1,4 @@
+gamma=     100: max gamma(a-r1)*G on annulus = 1.319 (claim 3.31); max gamma*G for a>=1 = 4.501 (claim 9)
+gamma=    1000: max gamma(a-r1)*G on annulus = 1.473 (claim 3.31); max gamma*G for a>=1 = 4.067 (claim 9)
+gamma=   10000: max gamma(a-r1)*G on annulus = 1.531 (claim 3.31); max gamma*G for a>=1 = 4.006 (claim 9)
+gamma=  100000: max gamma(a-r1)*G on annulus = 1.550 (claim 3.31); max gamma*G for a>=1 = 4.001 (claim 9)
