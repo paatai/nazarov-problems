@@ -1433,6 +1433,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   structured LP on Trotter's set (cover or dual certificate), n ≥ 3.
 - ad-regular-zbar-kernel (N053): blind C (bc-8ecd2c6f…) produced no file in 3 h → blind C2 (bc-b4d52eea…) launched with separate output files.
   Blind C (bc-8ecd2c6f…) ended with an activity timeout (14:39 PT), no output; blind C2 continues.
+  Blind C2 done (15:15 PT, bc-b4d52eea…): R5 (Thm E) full proof; R6 detailed outline (stronger T*1 = ∞; two steps less checked); R1(a,c,d) from R6, (b) outline;
+  R3 from R1(b); R4 reduces to the paper's Thm B; R2 outline. Discrepancy: the final paper's own argument gives T*_K1 = ∞ a.e. for every G (listed open there).
+  **VERIFIED → N053 third pass** (15:17 PT; Thm E + Cors D′, D‴ fully; Thm F, C(a,c,d) at outline level; C(b), C-GD, D hostile + outline); N053 → PARTIAL
+  (stronger); YAML, sheet items (5)–(6), NOTE, README updated; paper v2 writer launched.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

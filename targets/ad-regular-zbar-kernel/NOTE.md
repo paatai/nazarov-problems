@@ -1,3 +1,5 @@
+STATUS (2026-12-09 15:17 PT): VERIFIED (hostile + blind), third pass: T_K (z̄/z²) unbounded on every finitely-patterned uniformly SSC Moran set (any pattern sequence; full blind proof); periodic/random Moran sets for every kernel of the span; touching Moran sets and OSC self-similar sets (bounded iff in a line) at outline level. See AUDIT.md.
+
 # N053 (catalogue P094-Q1): AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral?
 
 Status: **STILL OPEN** (re-checked 2026-12-09, see §5). STATUS (2026-12-08 21:47 PT): VERIFIED (hostile + blind level 3) — second pass: no

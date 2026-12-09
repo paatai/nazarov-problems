@@ -42,3 +42,34 @@ self-similar set with strong separation answers the question positively. NEW AS 
 [−√2, −t₀] (CM give a criterion and examples; Chousionis–Urbański a genericity statement); cite David 2001 (a kernel bounded on a Cantor set).
 **N053 → PARTIAL (modest):** the question itself (non-self-similar AD-regular sets, and self-similar sets with touching cells) remains open.
 Paper: `paper/ad-regular-zbar-kernel/` (to be written).
+
+## Third pass (constructor C, finished 2026-12-09 11:36 PT; `constructor_C.md` version 8, 1543 lines)
+Claims: **Thm C** (OSC self-similar 1-sets not in a line, touching cells allowed: (a) T_K unbounded on every AD-regular μ′ with support E, any linear parts;
+(b) every kernel of the span; (c) finite G: T*_K1 = ∞ a.e. and principal values fail; (d) among OSC 1-sets, T_K bounded iff E lies in a line); **Thm C-GD**
+(graph-directed strong OSC); **Thm D** (blow-up principle) and **Cors D′, D‴** (Moran sets with a periodic point in the orbit closure; almost every random Moran set;
+every kernel of the span); **Thm E** (every finitely-patterned uniformly SSC Moran set, any pattern sequence, kernel K; non-stationary Livšic over the natural
+extension of the ω-limit set and cone separation); **Thm F** (touching Moran sets: uniform OSC + SOSC + non-collinear limits, kernel K); certified T4/T4R integrals.
+- Hostile audit C (bc-be4f58ef…, `audit_hostile_C.md`), finished 2026-12-09 12:16 PT: no fatal or serious finding. VALID: Thms C, D (+ D′–D‴), E; VALID WITH FIXES:
+  C-GD, F, Lemmas F.0, F.2–F.4, 11.5′ — key fix: Lemma F.3 is proved only for backward paths with infinitely many special letters; restrict F.3, 11.5′ and the
+  proof of F to those paths; nine further minor fixes (constants, notation, citations, wording). §10 numerics confirmed at 40 digits. Novelty: Thms E, F, C-GD,
+  C under OSC and "bounded iff collinear" NEW AS FAR AS WE CAN TELL; Thm D and the Livšic steps KNOWN IN SUBSTANCE.
+- Blind reconstruction C (bc-8ecd2c6f…) produced no output and ended with an activity timeout; replaced by blind reconstruction C2.
+- Blind reconstruction C2 (bc-b4d52eea…, `blind_reconstruction_C2.md`), finished 2026-12-09 15:15 PT, from `blind_statements_C.md`: no counterexample. **R5 (Thm E):
+  full proof.** R6 (Thm F): detailed outline, giving the stronger T*_K1 = ∞ a.e.; two steps marked as less checked. R1 (Thm C): (a), (c), (d) follow from R6 for any G;
+  (b) outline only. R3 (Thm D) follows from R1(b). R4 (Cors D′, D‴): reduces to the paper's Theorem B by weak limits. R2 (C-GD): outline only ("graph-directed strong
+  OSC" ambiguous). Discrepancy (a strengthening of the final paper): the proof of `lem:M1` never uses boundedness and `lem:livsic` needs only B < ∞, so the paper's
+  own argument gives T*_K1 = ∞ a.e. for every G, which the paper lists as open.
+
+## Coordinator's verdict, third pass (2026-12-09 15:17 PT)
+**VERIFIED (hostile audit + blind reconstruction):** **Theorem E** — for every finitely-patterned uniformly SSC Moran set (ratio sums 1, any linear parts, **any**
+pattern sequence; no such set lies in a line), T_K with K(z) = z̄/z² is unbounded on L²(μ′) for every AD-regular μ′ supported on it (full blind proof); **Corollaries
+D′, D‴** — for every kernel of the span, Moran sets whose pattern orbit closure contains a periodic sequence, and almost every random Moran set.
+**Verified at outline level (hostile VALID / VALID WITH FIXES; blind detailed outline, two steps flagged as less checked — to be re-checked by the paper audits):**
+**Theorem F** (touching Moran sets under uniform OSC + SOSC with non-collinear limits; restrict Lemma F.3 / 11.5′ to paths with infinitely many special letters) and
+**Theorem C(a), (c), (d)** (OSC self-similar sets with touching cells: T_K unbounded; T*_K1 = ∞ a.e.; among OSC self-similar 1-sets, T_K bounded iff E lies in a
+line). **Hostile audit + blind outline only:** Theorem C(b) (whole span under OSC), Theorem C-GD, Theorem D (blow-up principle; known in substance).
+Noted for the paper: by the blind's observation, the final paper's own argument gives T*_K1 = ∞ a.e. for every G (its item 3), to be written out and checked in the
+paper audits. NEW AS FAR AS WE CAN TELL: Thms E, F, C under OSC, C-GD, "bounded iff collinear". **N053 → PARTIAL (stronger):** beyond self-similarity (all uniformly
+separated finitely-patterned Moran sets; random Moran sets); open: non-uniform separation (Huovinen-type sets with unbounded pattern sizes), and the whole span on
+Moran sets (missing twist averaging for non-stationary sets). Paper: version 2 of `paper/ad-regular-zbar-kernel/`.
+
