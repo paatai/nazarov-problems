@@ -1318,6 +1318,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - uncentered-maximal-dimension (N029 = P107-Q1, dimension dependence of A(n,p,λ) − 1): note-writer + constructor A (bc-d423204c…): numerics for
   cube/ball uncentered operators as n grows (decide decay vs dimension-free), then dimension-free lower bounds (all f, or indicators / radial /
   cube-symmetric / products), constructions, quantitative λ → 0.
+  Constructor A done (12:47 PT; unaudited): question (a) NOT settled. [proved] Prop. 2.1 — cubes: c_cube(n+1,p) ≤ c_cube(n,p) ≤ p/(p−1), so ε* cannot
+  grow with n (monotonicity new AFAWCT); Thm 3.3 — conditional on the fractional partition lemma FPL_n (every voxel set has a fractional partition by
+  cubes meeting its boundary): ∫_(Mf>t) f ≤ t|{Mf>t}|, hence ε*_cube = (p/(p−1))^(1/p) − 1 exactly in every dimension; Prop. 4.1 — K-radial
+  non-increasing f: ratio ≥ p/(p−1); Prop. 4.3 — products grow exponentially (cubes); balls: radial ≥ 2^(n/2−p), slabs ≥ 2^(−p)√((n+2)/2) — conjecture
+  c_ball → ∞; Lemma 7.2 M_λ ≥ ((1+λ)/2)^n M_1; Prop. 7.3 balls n ≥ 3, p > n/(n−2): ε* ≤ (n−2)λ + O(n²λ²). [numerical] FPL on 453 voxel sets (exact
+  partitions for 93). Missing: FPL_n. Blind statements A (R1–R7); hostile A and blind A launched.
 - cantor-sums-measure (N190 = P058-Q3, Leb(C_a + C_b) > 0 in the mysterious region; Pisot λ): note-writer + constructor A (bc-5528a556…): exact
   literature map of interval results beyond thickness, computer-assisted interval certification (recurrent-compact-set criterion) for explicit
   pairs/boxes such as (1/4, 1/3), numerics for (b).

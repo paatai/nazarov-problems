@@ -1,0 +1,115 @@
+{
+ "c_star": 1.0915788580599726,
+ "phi_min": -0.23704898768990218,
+ "rho_star = 1/(1+phi_min)": 1.3107001417720838,
+ "monte_carlo": [
+  {
+   "n": 100,
+   "rho": 1.2,
+   "mean_density": 0.9742000000000001,
+   "min_density_over_x": 0.8215
+  },
+  {
+   "n": 100,
+   "rho": 1.25,
+   "mean_density": 0.8972999999999999,
+   "min_density_over_x": 0.67925
+  },
+  {
+   "n": 100,
+   "rho": 1.28,
+   "mean_density": 0.7202125,
+   "min_density_over_x": 0.115
+  },
+  {
+   "n": 100,
+   "rho": 1.3,
+   "mean_density": 0.5429375000000001,
+   "min_density_over_x": 0.12675
+  },
+  {
+   "n": 100,
+   "rho": 1.33,
+   "mean_density": 0.33526249999999996,
+   "min_density_over_x": 0.01
+  },
+  {
+   "n": 100,
+   "rho": 1.36,
+   "mean_density": 0.29615,
+   "min_density_over_x": 0.00025
+  },
+  {
+   "n": 400,
+   "rho": 1.2,
+   "mean_density": 0.9999874999999999,
+   "min_density_over_x": 0.99975
+  },
+  {
+   "n": 400,
+   "rho": 1.25,
+   "mean_density": 0.9855999999999998,
+   "min_density_over_x": 0.8675
+  },
+  {
+   "n": 400,
+   "rho": 1.28,
+   "mean_density": 0.7965125,
+   "min_density_over_x": 0.5895
+  },
+  {
+   "n": 400,
+   "rho": 1.3,
+   "mean_density": 0.6311,
+   "min_density_over_x": 0.14875
+  },
+  {
+   "n": 400,
+   "rho": 1.33,
+   "mean_density": 0.2082375,
+   "min_density_over_x": 0.00625
+  },
+  {
+   "n": 400,
+   "rho": 1.36,
+   "mean_density": 0.02855,
+   "min_density_over_x": 0.0
+  },
+  {
+   "n": 1600,
+   "rho": 1.2,
+   "mean_density": 1.0,
+   "min_density_over_x": 1.0
+  },
+  {
+   "n": 1600,
+   "rho": 1.25,
+   "mean_density": 0.9999625,
+   "min_density_over_x": 0.99925
+  },
+  {
+   "n": 1600,
+   "rho": 1.28,
+   "mean_density": 0.9857625000000001,
+   "min_density_over_x": 0.866
+  },
+  {
+   "n": 1600,
+   "rho": 1.3,
+   "mean_density": 0.7429,
+   "min_density_over_x": 0.15775
+  },
+  {
+   "n": 1600,
+   "rho": 1.33,
+   "mean_density": 0.13542499999999996,
+   "min_density_over_x": 0.0015
+  },
+  {
+   "n": 1600,
+   "rho": 1.36,
+   "mean_density": 0.00013749999999999998,
+   "min_density_over_x": 0.0
+  }
+ ]
+}

@@ -1,0 +1,362 @@
+{
+ "2d_large": {
+  "count": 10,
+  "worst_excess": 1.9984014443252818e-15,
+  "partition_found_all": true,
+  "items": [
+   {
+    "name": "2d_large:disc_R23",
+    "vol": 1708,
+    "n_cubes": 3325,
+    "excess": 8.881784197001252e-16,
+    "partition": true,
+    "sec": 21.4
+   },
+   {
+    "name": "2d_large:annulus_23_10",
+    "vol": 1376,
+    "n_cubes": 2620,
+    "excess": 1.9984014443252818e-15,
+    "partition": true,
+    "sec": 4.0
+   },
+   {
+    "name": "2d_large:triangle",
+    "vol": 1176,
+    "n_cubes": 2257,
+    "excess": 0.0,
+    "partition": true,
+    "sec": 6.4
+   },
+   {
+    "name": "2d_large:ellipse",
+    "vol": 688,
+    "n_cubes": 1313,
+    "excess": 2.220446049250313e-16,
+    "partition": true,
+    "sec": 1.4
+   },
+   {
+    "name": "2d_large:blob_0",
+    "vol": 1382,
+    "n_cubes": 2612,
+    "excess": 0.0,
+    "partition": true,
+    "sec": 5.0
+   },
+   {
+    "name": "2d_large:blob_1",
+    "vol": 1382,
+    "n_cubes": 2587,
+    "excess": 0.0,
+    "partition": true,
+    "sec": 2.1
+   },
+   {
+    "name": "2d_large:blob_2",
+    "vol": 1382,
+    "n_cubes": 2613,
+    "excess": 0.0,
+    "partition": true,
+    "sec": 3.3
+   },
+   {
+    "name": "2d_large:blob_3",
+    "vol": 1382,
+    "n_cubes": 2604,
+    "excess": 0.0,
+    "partition": true,
+    "sec": 3.9
+   },
+   {
+    "name": "2d_large:blob_4",
+    "vol": 1382,
+    "n_cubes": 2583,
+    "excess": 0.0,
+    "partition": true,
+    "sec": 2.3
+   },
+   {
+    "name": "2d_large:blob_5",
+    "vol": 1382,
+    "n_cubes": 2580,
+    "excess": 0.0,
+    "partition": true,
+    "sec": 3.1
+   }
+  ]
+ },
+ "3d": {
+  "count": 10,
+  "worst_excess": 3.3306690738754696e-15,
+  "partition_found_all": true,
+  "items": [
+   {
+    "name": "3d:ball_R3.5",
+    "vol": 160,
+    "n_cubes": 241,
+    "excess": -2.220446049250313e-16,
+    "partition": true,
+    "sec": 0.0
+   },
+   {
+    "name": "3d:ball_R4.2",
+    "vol": 304,
+    "n_cubes": 475,
+    "excess": 3.3306690738754696e-15,
+    "partition": true,
+    "sec": 0.1
+   },
+   {
+    "name": "3d:ball_R4.6",
+    "vol": 432,
+    "n_cubes": 689,
+    "excess": 0.0,
+    "partition": true,
+    "sec": 0.2
+   },
+   {
+    "name": "3d:shell",
+    "vol": 376,
+    "n_cubes": 516,
+    "excess": 0.0,
+    "partition": true,
+    "sec": 0.0
+   },
+   {
+    "name": "3d:blob_0",
+    "vol": 550,
+    "n_cubes": 802,
+    "excess": 0.0,
+    "partition": true,
+    "sec": 0.1
+   },
+   {
+    "name": "3d:blob_1",
+    "vol": 550,
+    "n_cubes": 821,
+    "excess": 0.0,
+    "partition": true,
+    "sec": 0.1
+   },
+   {
+    "name": "3d:blob_2",
+    "vol": 550,
+    "n_cubes": 833,
+    "excess": 0.0,
+    "partition": true,
+    "sec": 0.1
+   },
+   {
+    "name": "3d:blob_3",
+    "vol": 550,
+    "n_cubes": 793,
+    "excess": 0.0,
+    "partition": true,
+    "sec": 0.1
+   },
+   {
+    "name": "3d:blob_4",
+    "vol": 550,
+    "n_cubes": 805,
+    "excess": 0.0,
+    "partition": true,
+    "sec": 0.1
+   },
+   {
+    "name": "3d:blob_5",
+    "vol": 550,
+    "n_cubes": 776,
+    "excess": 0.0,
+    "partition": true,
+    "sec": 0.1
+   }
+  ]
+ },
+ "2d_random_small": {
+  "count": 300,
+  "worst_excess": 1.5543122344752192e-15,
+  "partition_found_all": true,
+  "items": [
+   {
+    "name": "2d_random_small:0",
+    "vol": 146,
+    "n_cubes": 247,
+    "excess": 0.0,
+    "partition": true,
+    "sec": 0.0
+   },
+   {
+    "name": "2d_random_small:1",
+    "vol": 111,
+    "n_cubes": 174,
+    "excess": 0.0,
+    "sec": 0.0
+   },
+   {
+    "name": "2d_random_small:2",
+    "vol": 134,
+    "n_cubes": 236,
+    "excess": 0.0,
+    "sec": 0.0
+   },
+   {
+    "name": "2d_random_small:3",
+    "vol": 97,
+    "n_cubes": 166,
+    "excess": 0.0,
+    "sec": 0.0
+   },
+   {
+    "name": "2d_random_small:4",
+    "vol": 80,
+    "n_cubes": 130,
+    "excess": 0.0,
+    "sec": 0.0
+   },
+   {
+    "name": "2d_random_small:5",
+    "vol": 112,
+    "n_cubes": 190,
+    "excess": 0.0,
+    "sec": 0.0
+   },
+   {
+    "name": "2d_random_small:6",
+    "vol": 120,
+    "n_cubes": 196,
+    "excess": 0.0,
+    "sec": 0.0
+   },
+   {
+    "name": "2d_random_small:7",
+    "vol": 110,
+    "n_cubes": 177,
+    "excess": 0.0,
+    "sec": 0.0
+   },
+   {
+    "name": "2d_random_small:8",
+    "vol": 60,
+    "n_cubes": 81,
+    "excess": 0.0,
+    "sec": 0.0
+   },
+   {
+    "name": "2d_random_small:9",
+    "vol": 81,
+    "n_cubes": 97,
+    "excess": 0.0,
+    "sec": 0.0
+   },
+   {
+    "name": "2d_random_small:10",
+    "vol": 122,
+    "n_cubes": 193,
+    "excess": 0.0,
+    "partition": true,
+    "sec": 0.0
+   },
+   {
+    "name": "2d_random_small:11",
+    "vol": 74,
+    "n_cubes": 110,
+    "excess": 0.0,
+    "sec": 0.0
+   }
+  ]
+ },
+ "3d_random_small": {
+  "count": 100,
+  "worst_excess": 0.0,
+  "partition_found_all": true,
+  "items": [
+   {
+    "name": "3d_random_small:0",
+    "vol": 203,
+    "n_cubes": 219,
+    "excess": 0.0,
+    "partition": true,
+    "sec": 0.0
+   },
+   {
+    "name": "3d_random_small:1",
+    "vol": 150,
+    "n_cubes": 198,
+    "excess": 0.0,
+    "sec": 0.0
+   },
+   {
+    "name": "3d_random_small:2",
+    "vol": 241,
+    "n_cubes": 365,
+    "excess": 0.0,
+    "sec": 0.0
+   },
+   {
+    "name": "3d_random_small:3",
+    "vol": 232,
+    "n_cubes": 306,
+    "excess": 0.0,
+    "sec": 0.0
+   },
+   {
+    "name": "3d_random_small:4",
+    "vol": 224,
+    "n_cubes": 295,
+    "excess": 0.0,
+    "sec": 0.0
+   },
+   {
+    "name": "3d_random_small:5",
+    "vol": 273,
+    "n_cubes": 389,
+    "excess": 0.0,
+    "sec": 0.0
+   },
+   {
+    "name": "3d_random_small:6",
+    "vol": 242,
+    "n_cubes": 354,
+    "excess": 0.0,
+    "sec": 0.0
+   },
+   {
+    "name": "3d_random_small:7",
+    "vol": 119,
+    "n_cubes": 152,
+    "excess": 0.0,
+    "sec": 0.0
+   },
+   {
+    "name": "3d_random_small:8",
+    "vol": 159,
+    "n_cubes": 171,
+    "excess": 0.0,
+    "sec": 0.0
+   },
+   {
+    "name": "3d_random_small:9",
+    "vol": 198,
+    "n_cubes": 251,
+    "excess": 0.0,
+    "sec": 0.0
+   },
+   {
+    "name": "3d_random_small:10",
+    "vol": 110,
+    "n_cubes": 141,
+    "excess": 0.0,
+    "partition": true,
+    "sec": 0.0
+   },
+   {
+    "name": "3d_random_small:11",
+    "vol": 257,
+    "n_cubes": 355,
+    "excess": 0.0,
+    "sec": 0.0
+   }
+  ]
+ }
+}
