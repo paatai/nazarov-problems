@@ -1,0 +1,22 @@
+n=3 p=1.05: min R_p found = 1.0000000000; relative distance of minimiser to nearest c*x_j = 1.60e-08
+n=3 p=1.2: min R_p found = 1.0000000000; relative distance of minimiser to nearest c*x_j = 2.14e-09
+n=3 p=1.5: min R_p found = 1.0000000000; relative distance of minimiser to nearest c*x_j = 1.31e-10
+n=3 p=1.8: min R_p found = 1.0000000000; relative distance of minimiser to nearest c*x_j = 3.33e-09
+n=3 p=1.95: min R_p found = 1.0000000000; relative distance of minimiser to nearest c*x_j = 2.37e-09
+n=3 p=1.99: min R_p found = 1.0000000000; relative distance of minimiser to nearest c*x_j = 1.00e-08
+n=4 p=1.05: min R_p found = 1.0000000000; relative distance of minimiser to nearest c*x_j = 4.57e-08
+n=4 p=1.2: min R_p found = 1.0000000000; relative distance of minimiser to nearest c*x_j = 2.49e-09
+n=4 p=1.5: min R_p found = 1.0000000000; relative distance of minimiser to nearest c*x_j = 3.18e-10
+n=4 p=1.8: min R_p found = 1.0000000000; relative distance of minimiser to nearest c*x_j = 6.25e-09
+n=4 p=1.95: min R_p found = 1.0000000000; relative distance of minimiser to nearest c*x_j = 1.69e-09
+n=4 p=1.99: min R_p found = 1.0000000000; relative distance of minimiser to nearest c*x_j = 9.49e-09
+n=5 p=1.05: min R_p found = 1.0000000000; relative distance of minimiser to nearest c*x_j = 8.81e-08
+n=5 p=1.2: min R_p found = 1.0000000000; relative distance of minimiser to nearest c*x_j = 3.54e-09
+n=5 p=1.5: min R_p found = 1.0000000000; relative distance of minimiser to nearest c*x_j = 9.17e-10
+n=5 p=1.8: min R_p found = 1.0000000000; relative distance of minimiser to nearest c*x_j = 7.22e-09
+n=5 p=1.95: min R_p found = 1.0000000000; relative distance of minimiser to nearest c*x_j = 7.40e-09
+n=5 p=1.99: min R_p found = 1.0000000000; relative distance of minimiser to nearest c*x_j = 1.95e-08
+
+real	0m11.280s
+user	0m12.537s
+sys	0m0.032s

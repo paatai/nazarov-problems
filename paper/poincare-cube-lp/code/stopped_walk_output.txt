@@ -1,0 +1,7 @@
+n=14 p=1.2: min R_p over stopped walks = 1.00000 at (c,t0,k0)=(0.6, 0, 1);  max E|X_tau|^p/E tau^(p/2) = 1.04136 at (0.6, 0, 2) (Davis s_p^p = 1.2285)
+n=14 p=1.5: min R_p over stopped walks = 1.00000 at (c,t0,k0)=(0.6, 0, 1);  max E|X_tau|^p/E tau^(p/2) = 1.03320 at (0.6, 0, 2) (Davis s_p^p = 1.189)
+n=14 p=1.8: min R_p over stopped walks = 1.00000 at (c,t0,k0)=(0.6, 0, 1);  max E|X_tau|^p/E tau^(p/2) = 1.01614 at (0.6, 0, 2) (Davis s_p^p = 1.0835)
+
+n=18 p=1.2: min R_p over stopped walks = 1.00000 at (c,t0,k0)=(0.6, 0, 1);  max E|X_tau|^p/E tau^(p/2) = 1.05355 at (0.6, 6, 1) (Davis s_p^p = 1.2285)
+n=18 p=1.5: min R_p over stopped walks = 1.00000 at (c,t0,k0)=(0.6, 0, 1);  max E|X_tau|^p/E tau^(p/2) = 1.04329 at (0.6, 6, 1) (Davis s_p^p = 1.189)
+n=18 p=1.8: min R_p over stopped walks = 1.00000 at (c,t0,k0)=(0.6, 0, 1);  max E|X_tau|^p/E tau^(p/2) = 1.02102 at (0.6, 6, 1) (Davis s_p^p = 1.0835)

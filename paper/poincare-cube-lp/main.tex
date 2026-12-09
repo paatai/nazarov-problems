@@ -1,0 +1,604 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={On the sharp constant in the Lp Poincare inequality on the Hamming cube for 1<p<2},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\newtheorem{problem}[equation]{Problem}
+\theoremstyle{definition}
+\newtheorem{definition}[equation]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+\theoremstyle{plain}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{thmL}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+\newtheorem{innerprop}{Proposition}
+\newenvironment{propL}[1]{\renewcommand\theinnerprop{#1}\innerprop}{\endinnerprop}
+\newtheorem{innercor}{Corollary}
+\newenvironment{corL}[1]{\renewcommand\theinnercor{#1}\innercor}{\endinnercor}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\pa}{\partial}
+\newcommand{\Om}{\Omega}
+\newcommand{\auditonly}{\textup{(\textdagger)}}
+\newcommand{\newinpaper}{\textup{(\textdaggerdbl)}}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Var}{Var}
+
+\begin{document}
+
+\title[The $L^p$ Poincar\'e inequality on the Hamming cube for $1<p<2$]{On the sharp constant in the $L^p$ Poincar\'e inequality\\ on the Hamming cube for $1<p<2$}
+
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 60E15; Secondary 42C10, 26D15, 33C15, 65G30}
+\keywords{Hamming cube, Poincar\'e inequality, sharp constants, dictator functions, Bellman function, confluent hypergeometric function, Davis' inequality, computer-assisted proof}
+
+\begin{abstract}
+For $1<p<2$ let $\kappa_p$ be the best constant in $\kappa_p(\E|f|^p-|\E f|^p)^{1/p}\le(\E|\nabla f|^p)^{1/p}$ for all real functions $f$ on all Hamming cubes $\{-1,1\}^n$. Ivanisvili, Nazarov and Volberg proved $\kappa_p\ge s_{p'}$, where $s_{p'}$ is the smallest positive zero of a confluent hypergeometric function, and remarked that when $p\to2$ this constant ``seems to be pretty good''. The coordinate function $x_1$ gives $\kappa_p\le1$. We prove that $x_1$ is a strict local minimizer of the Poincar\'e ratio, uniformly in the dimension: the inequality holds with constant $1$ for $x_1+g$ whenever $g$ is orthogonal to $x_1$ and both $|g|$ and $|\nabla g|$ are at most $1/3$. We prove that in every fixed dimension $n$ the sharp constant equals $1$ for $p\in[p_n,2)$, so in each fixed dimension $s_{p'}$ is not sharp near $p=2$. We prove that $\kappa_p<1$ for every $p\in[1,1.1122]$, with one explicit test function on $\{-1,1\}^{20001}$ certified with exact rational data and interval arithmetic, and we give explicit upper bounds. We show that $1-s_{p'}=\sigma(2-p)+O((2-p)^2)$ with $\sigma=\frac12(e^{1/2}\int_0^1e^{-t^2/2}\dd t-1)=0.20534\ldots$. We also record that the two-point (Bellman function) method behind the bound $s_{p'}$ cannot give any constant above $1/s_p$, which agrees with $s_{p'}$ to first order at $p=2$, and that Boolean functions satisfy the inequality with constant $1$ for $p\ge2\log_2\frac32$. Whether $\kappa_p=1$ for $p$ near $2$, uniformly in the dimension, remains open; it would show that $s_{p'}$ is not sharp near $p=2$, not even to first order. Numerical experiments are consistent with $\kappa_p=1$ for $p\ge1.12$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+For $n\ge1$ let $\Om_n=\{-1,1\}^n$ carry the uniform probability measure, and let $\E$ denote expectation. For $f:\Om_n\to\R$, $x\in\Om_n$ and $1\le j\le n$, let $x^{(j)}$ be $x$ with its $j$-th coordinate flipped, and
+\[
+D_jf(x)=\frac{f(x)-f(x^{(j)})}{2},\qquad |\nabla f|(x)=\Big(\sum_{j=1}^nD_jf(x)^2\Big)^{1/2},
+\]
+which is the normalization of \cite{INV17,INV18}. For $\alpha>0$ let
+\[
+N_\alpha(x)={}_1F_1\big(-\tfrac\alpha2;\tfrac12;\tfrac{x^2}2\big),
+\]
+and let $s_\alpha$ be its smallest positive zero (it exists for every $\alpha>0$, Lemma~\ref{lem:zeros}). Ivanisvili, Nazarov and Volberg proved \cite[Theorem~1.1]{INV17}, \cite[Theorem~1.1]{INV18} that for $1<p\le2$, $n\ge1$ and $f:\Om_n\to\R$,
+\begin{equation}\label{eq:INV}
+s_{p'}\big(\E|f|^p-|\E f|^p\big)^{1/p}\le\big(\E|\nabla f|^p\big)^{1/p},\qquad p'=\frac p{p-1}.
+\end{equation}
+For $1\le p\le2$ let $\kappa_{p,n}$ be the best constant in \eqref{eq:INV} on $\Om_n$ and $\kappa_p=\inf_n\kappa_{p,n}$. Equivalently, with the \emph{Poincar\'e ratio}
+\[
+R_p(f)=\frac{\E|\nabla f|^p}{\E|f|^p-|\E f|^p}\qquad(f\ \text{non-constant}),
+\]
+$\kappa_{p,n}^p=\inf\{R_p(f):f:\Om_n\to\R\text{ non-constant}\}$. In the notation of \cite[\S3.5.1]{INV18}, $c_p=\kappa_p^p$. The dictator $x_1$ has $|\nabla x_1|\equiv1$, $\E|x_1|^p=1$ and $\E x_1=0$, so $R_p(x_1)=1$ and
+\begin{equation}\label{eq:trivial}
+s_{p'}\le\kappa_p\le1\qquad(1<p\le2).
+\end{equation}
+At $p=2$ one has $N_2(x)=1-x^2$ and $s_2=1$, and \eqref{eq:INV} is the Poincar\'e inequality, so $\kappa_2=1$.
+
+In the last section of \cite{INV17} (p.~1075) the authors write:
+\begin{quote}
+Our other question concerns the sharpness of the constant $s_{p'}$ in Theorem~1.1. We definitely know that when $p\to1$, it is not sharp. This can be understood via Talagrand's inequality, see [9] or from [2], [1]. But when $p \to 2$ our constant seems to be pretty good.
+\end{quote}
+Here [9], [2] and [1] are \cite{Tal93}, \cite{BG99} and \cite{BELP08}. By \eqref{eq:trivial} both $s_{p'}$ and $\kappa_p$ tend to $1$ as $p\to2$, so the remark can be made precise in two ways. Write $\delta=2-p$.
+\begin{itemize}
+\item[(Q1)] Is $\kappa_p=s_{p'}$ for $p$ close to $2$?
+\item[(Q2)] Is $s_{p'}$ sharp to first order at $p=2$, that is, $1-\kappa_p=(1-s_{p'})(1+o(1))$ as $\delta\to0$?
+\end{itemize}
+A negative answer to (Q2) gives a negative answer to (Q1).
+
+\subsection{What is known}\label{sec:known}
+\emph{Lower bounds.} Besides \eqref{eq:INV}, \cite[Lemma~A.2]{INV18} gives $s_{p'}\ge\sqrt{2/p'}$, a bound ``which is precise when $p\to2$'' \cite[\S1]{INV18}. As $p\to1$, $s_{p'}\to0$, but $\kappa_p$ stays away from $0$. Ben-Efraim and Lust-Piquard \cite{BELP08} proved $\frac2\pi\|f-\E f\|_p\le\|\nabla f\|_p$ for $1\le p\le2$ (quoted as \cite[(3)]{INV18}), and $2\E|f-\E f|^p\ge\E|f|^p-|\E f|^p$ for $1\le p\le2$ \cite[\S3.5.1, (43)]{INV18}. Hence
+\begin{equation}\label{eq:lower}
+\kappa_p\ge\max\big(s_{p'},\,2^{-1/p}\tfrac2\pi\big)\quad(1<p<2),\qquad\kappa_1=T_1\ge\tfrac2\pi=0.63661\ldots,
+\end{equation}
+where $T_1$ is the best constant in $T_1\E|f-\E f|\le\E|\nabla f|$; here $\kappa_1=T_1$ because $\E|g+s|-|s|\le\E|g|$ for mean-zero $g$ \cite[\S3.5.1]{INV18}. Talagrand's inequality \cite{Tal93} gives positivity of the analogous constants $T_p$ for all $p\ge1$ \cite[\S3.5.1]{INV18}.
+
+\emph{Upper bounds.} Apart from $\kappa_p\le1$, the central limit theorem shows that $\kappa_p$ is at most the best constant $\kappa_p^G$ in the Gaussian analogue of \eqref{eq:INV} \cite[(47)]{INV18},
+\begin{equation}\label{eq:gauss}
+(\kappa^G_p)^p\Big(\int|\varphi|^p\dd\gamma-\Big|\int\varphi\dd\gamma\Big|^p\Big)\le\int|\nabla\varphi|^p\dd\gamma .
+\end{equation}
+For $p=1$ the sharp Gaussian constant is $\sqrt{2/\pi}$ \cite[(48)]{INV18}, \cite{Led96}, so $\frac2\pi\le\kappa_1\le\sqrt{2/\pi}$, and it is widely believed that $\kappa_1=\sqrt{2/\pi}$ \cite[\S3.5.1]{INV18}. Consequently $\kappa_p<1$ for $p$ close to $1$: take a mean-zero $f$ with $R_1(f)<1$ and use continuity of $p\mapsto R_p(f)$. For $1<p<2$ we did not find any explicit upper bound below $1$ in the literature.
+
+\emph{Davis' constant.} Davis \cite{Dav76} found the sharp constant in $\|B_\tau\|_p\le s_p\|\tau^{1/2}\|_p$, $0<p\le2$, for a standard Brownian motion $B$ started at $0$ and stopping times $\tau$; it is the smallest positive zero $s_p$ of $N_p$ \cite[(5)]{INV18}. The same sharp estimate holds for dyadic square functions \cite[\S1]{INV18}. In \cite{INV18}, the constant $s_{p'}$ arises from a double Legendre transform of a Bellman function for Davis' estimate $s_q\|\tau^{1/2}\|_q\le\|B_\tau\|_q$ with $q=p'\ge2$ \cite[(4) and \S2]{INV18}. For $1<p<2$ one has $s_p>1>s_{p'}$ (Lemma~\ref{lem:zeros}).
+
+\emph{Boolean functions.} For $f:\Om_n\to\{-1,1\}$, $|\nabla f|(x)^2$ is the number of neighbours $y$ of $x$ with $f(y)\ne f(x)$, and the inequalities above become isoperimetric inequalities. Kahn and Park \cite[Theorem~1.1]{KP20} proved $\E h_A^{\beta}\ge2\mu(A)(1-\mu(A))$ for $\beta=\log_2\frac32$, where $h_A(x)$ is the number of neighbours of $x\in A$ outside $A$ ($h_A=0$ off $A$). Durcik, Ivanisvili and Roos \cite[Theorem~1.10]{DIR26} proved $\|\nabla f\|_p\ge\|f-\E f\|_p$ for Boolean $f$ and $p\ge1.00114$. At the endpoint $p=1$, Durcik, Ivanisvili, Roos and Xie \cite[Theorem~1.3]{DIRX26} proved the sharp inequality $\E|\nabla f|\ge\E|f-\E f|$ for Boolean $f$; for real-valued $f$ the sharp constant at $p=1$ is not known.
+
+\subsection{Results}\label{sec:results}
+Throughout, $1<p<2$ and $\delta=2-p$ unless said otherwise. Our first result says that the dictator is a strict local minimizer of $R_p$, in a neighbourhood whose size depends neither on $n$ nor on $p$.
+
+\begin{thmL}{A}\label{thmA}
+Let $1<p<2$, $n\ge1$, and let $g:\Om_n\to\R$ satisfy $\E[x_1g]=0$, $|g(x)|\le\frac13$ and $|\nabla g|(x)\le\frac13$ for all $x\in\Om_n$. Then
+\begin{equation}\label{eq:thmA}
+\E|x_1+g|^p-|\E g|^p\le\E|\nabla(x_1+g)|^p,
+\end{equation}
+with equality only if $g\equiv0$. More precisely, the difference of the two sides is at least $\frac{2-p}8\E g^2$ \newinpaper. If $1<p\le\frac32$, inequality \eqref{eq:thmA} and its equality case hold with $\frac12$ in place of $\frac13$.
+\end{thmL}
+
+Since $R_p$ is invariant under $f\mapsto\lambda f$ ($\lambda\ne0$), under permutations of the coordinates and under the reflections $x_j\mapsto-x_j$, Theorem~\ref{thmA} covers every $f=\lambda x_j+h$ with $\E[x_jh]=0$ and $|h|,|\nabla h|\le|\lambda|/3$. So test functions near a dictator never give $R_p<1$. The order $2-p$ of the gain is optimal (Remark~\ref{rem:secondvar}).
+
+\begin{thmL}{B}\label{thmB}
+For every $n\ge1$ there is $p_n\in(1,2)$ such that
+\[
+\E|f|^p-|\E f|^p\le\E|\nabla f|^p\qquad\text{for all }p\in[p_n,2)\text{ and all }f:\Om_n\to\R .
+\]
+Thus $\kappa_{p,n}=1>s_{p'}$ for $p\in[p_n,2)$.
+\end{thmL}
+
+So in each fixed dimension (Q1) has a negative answer, and $1-\kappa_{p,n}=0$ for $p$ close to $2$. The proof is by compactness and gives no information on $p_n$. For $n=1$ any $p_1\in(1,2)$ works (Lemma~\ref{lem:twopoint}), while by Theorem~\ref{thmC} every admissible $p_n$ exceeds $1.1122$ for $n\ge20001$ (and for $n\ge4000$, by part~(b)); so $p_n$ must depend on $n$.
+
+\begin{thmL}{C}\label{thmC}
+\textup{(a)} There is an odd function $f_*$ on $\Om_{20001}$, depending only on the number of coordinates equal to $1$ and specified by $114$ rational numbers \textup{(\S\ref{sec:certA})}, such that
+\[
+\E|f_*|^p-\E|\nabla f_*|^p\ge0.00225\qquad\text{for every }p\in[1,1.1122].
+\]
+In particular $R_p(f_*)<1$, so $\kappa_p\le\kappa_{p,20001}<1$ for every $p\in[1,1.1122]$.
+
+\textup{(b)} \auditonly{} $\kappa_{p,n}<1$ for $p\in[1,1.1]$ and $n\ge1000$, and for $p\in[1,1.1122]$ and $n\ge4000$. The upper bounds for $\kappa_p$ in Table~\ref{tab:U} hold.
+\end{thmL}
+
+The proof is computer-assisted. The test functions depend only on the Hamming weight, so $R_p$ is a sum over $n+1$ levels with exact rational data; the sums are enclosed over whole intervals of $p$ by monotonicity, in interval arithmetic with outward rounding (\S\ref{sec:thmC}). Part~(a) and part~(b) use different test functions, computed and certified independently.
+
+\begin{propL}{D}\label{propD}
+As $p\to2$,
+\[
+s_{p'}=1-\sigma\delta+O(\delta^2),\qquad\sigma=\frac12\Big(e^{1/2}\int_0^1e^{-t^2/2}\dd t-1\Big)=0.2053430673212239988\ldots
+\]
+Equivalently, $\frac{d}{d\alpha}s_\alpha\big|_{\alpha=2}=-\sigma$.
+\end{propL}
+
+For comparison, $\sqrt{2/p'}=1-\frac\delta4+O(\delta^2)$, so the exact zero is larger than the bound of \cite[Lemma~A.2]{INV18} at first order. By Proposition~\ref{propD}, (Q2) asks whether $1-\kappa_p=\sigma\delta+o(\delta)$. Theorem~\ref{thmA} shows that this cannot come from test functions near dictators, and Theorem~\ref{thmB} shows that any $f$ with $R_p(f)<1$ for $p$ close to $2$ must live in a dimension $n$ with $p_n>p$.
+
+\subsection{Two remarks}\label{sec:remarks}
+The first remark concerns the method of \cite{INV18}. There, \eqref{eq:INV} follows from a function $M(x,y)$ satisfying an obstacle condition and a two-point inequality \cite[Lemma~2.2, (16)--(17)]{INV18}, which tensorizes \cite[Corollary~2.3]{INV18}. Already the dyadic case $b=0$ of the two-point inequality limits the constant.
+
+\begin{propL}{E}\label{propE}
+Let $1<p<2$, $C>0$, $\kappa>0$, and let $M:\R\times[0,\infty)\to\R$ satisfy
+\begin{align}
+&M(x,u)\ge\tfrac12\Big[M\big(x+a,\sqrt{a^2+u^2}\big)+M\big(x-a,\sqrt{a^2+u^2}\big)\Big]\qquad(x,a\in\R,\ u\ge0),\label{eq:E1}\\
+&M(0,0)\le0,\label{eq:E2}\\
+&M(x,u)\ge C\big(|x|^p-\kappa^{-p}u^p\big)\qquad(x\in\R,\ u\ge0).\label{eq:E3}
+\end{align}
+Then $\kappa\le1/s_p$, where $s_p>1$ is Davis' constant. Moreover $1/s_p=1-\sigma\delta+O(\delta^2)$ with $\sigma$ as in Proposition~\ref{propD}.
+\end{propL}
+
+The function $M$ of \cite[Lemma~2.2]{INV18} satisfies \eqref{eq:E1}--\eqref{eq:E3} with $\kappa=s_{p'}$. Any function satisfying the two-point inequality of \cite{INV17,INV18} (already its case $b=0$) and the obstacle condition proves at most the constant $1/s_p<1$, and $1/s_p=s_{p'}+O(\delta^2)$. So this method can neither prove $\kappa_p=1$ nor improve $s_{p'}$ at first order. Proposition~\ref{propE} is implicit in \cite[\S3.2]{INV18}; see \S\ref{sec:credits}. Applied to the function of \cite[Lemma~2.2]{INV18}, it gives the inequality $s_p\,s_{p'}\le1$ for $1<p<2$ \newinpaper.
+
+The second remark is that Boolean functions are not extremal for $p$ near $2$.
+
+\begin{corL}{F}\label{corF}
+Let $2\log_2\frac32\le p\le2$ \textup{(}$2\log_2\frac32=1.16992\ldots$\textup{)} and $f:\Om_n\to\{-1,1\}$ non-constant. Then $R_p(f)\ge1$.
+\end{corL}
+
+\subsection{The open problem}\label{sec:open-intro}
+The missing step is uniformity in $n$ in Theorem~\ref{thmB}.
+
+\begin{problem}\label{prob:main}
+Is $\sup_np_n<2$? Equivalently, is there $p_0<2$ such that $\E|f|^p-|\E f|^p\le\E|\nabla f|^p$ for all $n$, all $f:\Om_n\to\R$ and all $p\in[p_0,2)$?
+\end{problem}
+
+A positive answer gives $\kappa_p=1>s_{p'}$ on $[p_0,2)$ and, by Proposition~\ref{propD}, $\lim_{p\to2}(1-\kappa_p)/(1-s_{p'})=0$: then $s_{p'}$ is not sharp near $p=2$, not even to first order. By Proposition~\ref{propE} a proof cannot rest on the two-point inequality alone. Section~\ref{sec:open} lists the numerical evidence. In every class of test functions we tried, the minimum of $R_p$ is exactly $1$ for $p\ge1.12$, and the Gaussian (central limit) version of the problem crosses $1$ at $p_*\approx1.1156$. This is evidence, not proof.
+
+\subsection{Credits, novelty and verification}\label{sec:credits}
+Theorems~\ref{thmA} and~\ref{thmB} are new as far as we can tell. The proof of Theorem~\ref{thmA} is elementary. The proof of Theorem~\ref{thmB} is soft (compactness), and $p_n$ is not explicit. That $\kappa_p<1$ for $p$ close to $1$ is folklore (\S\ref{sec:known}); the explicit range $[1,1.1122]$ and the explicit bounds of Theorem~\ref{thmC} are new as far as we can tell. Proposition~\ref{propD} is elementary. It is probably classical in the theory of zeros of Hermite functions as functions of the degree, but we did not find it in the literature on Poincar\'e inequalities, where the bound $s_{p'}\ge\sqrt{2/p'}$ of \cite[Lemma~A.2]{INV18} is used. Proposition~\ref{propE} is implicit in \cite{INV18}. The final remark of \cite[\S3.2]{INV18} observes that the two-point inequality \cite[(29)]{INV18} for $M$ implies the dyadic inequality \cite[(25)]{INV18}, so that $M$ ``will definitely give some estimate for the square function but not the sharp one''; and \cite[\S1]{INV18} records that Davis' sharp estimates hold for dyadic square functions. The explicit bound $\kappa\le1/s_p$ and its first-order coincidence with $s_{p'}$ are, as far as we can tell, not stated there; we do not claim the ceiling as new. Corollary~\ref{corF} is an immediate corollary of \cite[Theorem~1.1]{KP20}. Our literature search covered the works citing \cite{INV17} and \cite{INV18} and arXiv searches for Poincar\'e, Bellman-function and two-point inequalities on the Hamming cube through November 2026. None of the works we found gives an upper bound on $\kappa_p$ below $1$ for $1<p<2$, identifies extremizers for $1<p<2$, or states an obstruction for two-point methods beyond the remark of \cite[\S3.2]{INV18}.
+
+The results were checked in two independent ways before this paper was written. A \emph{hostile audit} re-derived every proof of the original write-up and reran or re-implemented its computations. It found no fatal error: every proved claim survived a line-by-line check and an independent recomputation. Its required fixes are incorporated here:
+\begin{itemize}
+\item the radius in the original form of Theorem~\ref{thmA} is certified on the whole range of $p$ (it had been certified only at sample values of $p$), and its limit as $p\to2$ is $0.43128\ldots$ (Remark~\ref{rem:original});
+\item one entry of the table of upper bounds had been rounded below its proof and is corrected (Table~\ref{tab:U});
+\item the statement on $p_n$ for large $n$ is restated as $p_n>1.1$ for $n\ge1000$ and $p_n>1.1122$ for $n\ge4000$;
+\item references to \cite{INV17,INV18} are corrected, the Boolean result of \cite{DIR26} is cited, and the lower bound at $p=1$ is $2/\pi$;
+\item the ceiling of Proposition~\ref{propE} is credited to \cite[\S3.2]{INV18}.
+\end{itemize}
+The audit also re-certified the six intervals of part~(b) of Theorem~\ref{thmC} with independent code at $40$ digits. A \emph{blind reconstruction}, given only the statements, reproved Theorem~\ref{thmA} with the radius $\frac13$ for every $p\in(1,2)$, and Theorem~\ref{thmB} by a quantitative three-regime version of the compactness argument. It also reproved Theorem~\ref{thmC}, with its own test function on $\Om_{20001}$ certified in ball arithmetic, as well as Proposition~\ref{propD}, Proposition~\ref{propE} (from the sharpness direction of Davis' theorem only) and Corollary~\ref{corF}. Both passed. We follow the blind reconstruction's proofs of Theorem~\ref{thmA}, Proposition~\ref{propD} and Proposition~\ref{propE}, which are shorter or more self-contained than the original ones. For Theorem~\ref{thmB} we follow the original proof (compactness and the first-order test of Lemma~\ref{lem:jensen} on the affine extremals of the case $p=2$), which is shorter than the quantitative one; it uses Theorem~\ref{thmA} with radius $\frac13$. Theorem~\ref{thmC}(a) is the blind reconstruction's certificate and Theorem~\ref{thmC}(b) the original one. Statements marked \auditonly{} were checked by the hostile audit but are not covered by the blind reconstruction. Statements marked \newinpaper{} are new in this write-up and await audit. Unmarked statements were established by both; where the two used different arguments or certificates (the radius $\frac13$ in Theorem~\ref{thmA}, the function $f_*$ of Theorem~\ref{thmC}(a), Remark~\ref{rem:boolean}(c)), the version given here is the blind reconstruction's. Neither kind is used in the proofs of Theorems~\ref{thmA}, \ref{thmB}, \ref{thmC}(a) or Propositions~\ref{propD}, \ref{propE}.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects notation and elementary lemmas. Sections~\ref{sec:thmA}, \ref{sec:thmB}, \ref{sec:thmC} and~\ref{sec:propD} prove Theorems~\ref{thmA}--\ref{thmC} and Proposition~\ref{propD}. Section~\ref{sec:EF} discusses Proposition~\ref{propE} and proves Corollary~\ref{corF}. Section~\ref{sec:open} discusses Problem~\ref{prob:main} and the numerical evidence, Section~\ref{sec:code} lists the computations, and Appendix~\ref{app:ceiling} proves Proposition~\ref{propE}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation}
+For $f:\Om_n\to\R$ and $1\le p\le2$ let
+\[
+\Phi_p(f)=\E|\nabla f|^p-\E|f|^p+|\E f|^p .
+\]
+For $p>1$ and non-constant $f$ the denominator of $R_p(f)$ is positive by strict convexity of $|t|^p$, so $R_p(f)\ge1$ if and only if $\Phi_p(f)\ge0$, with $R_p(f)=1$ if and only if $\Phi_p(f)=0$. Moreover $\Phi_p(\lambda f)=|\lambda|^p\Phi_p(f)$, and $\Phi_p$ is invariant under permutations and reflections of the coordinates; it is not invariant under adding constants. A function on $\Om_n$ is also a function on $\Om_{n+1}$ that does not depend on $x_{n+1}$, with the same values of $\E|f|^p$, $\E f$ and $|\nabla f|$. Hence $\kappa_{p,n}$ is non-increasing in $n$ and $\kappa_p=\lim_n\kappa_{p,n}$.
+
+Write $w_S(x)=\prod_{j\in S}x_j$ for $S\subseteq\{1,\dots,n\}$ and $f=\sum_S\hat f(S)w_S$. Then $D_jf=\sum_{S\ni j}\hat f(S)w_S$, so $\E|\nabla f|^2=\sum_S|S|\hat f(S)^2$ and
+\begin{equation}\label{eq:Phi2}
+\Phi_2(f)=\E|\nabla f|^2-\Var f=\sum_{|S|\ge2}(|S|-1)\hat f(S)^2\ge0 .
+\end{equation}
+This is the Poincar\'e inequality, with equality exactly for affine $f=a+\sum_jb_jx_j$; for such $f$, $|\nabla f|^2=\sum_jb_j^2$ is constant.
+
+\subsection{Elementary lemmas}
+\begin{lemma}[binomial series]\label{lem:binom}
+Let $1\le p\le2$. For $|t|\le1$,
+\[
+\tfrac12\big(|1+t|^p+|1-t|^p\big)=1+\sum_{k\ge1}\binom p{2k}t^{2k},\qquad\binom p{2k}\ge0 .
+\]
+If $1<p<2$, then $\binom p2=\frac{p(p-1)}2$ and $\binom p{2k}\le\frac{p(p-1)\delta}{2k(2k-1)}\le\frac\delta6$ for $k\ge2$. Hence, for $|t|<1$,
+\begin{equation}\label{eq:binom}
+\tfrac12\big((1+t)^p+(1-t)^p\big)\le1+\Big(\frac{p(p-1)}2+\frac\delta6\,\frac{t^2}{1-t^2}\Big)t^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The binomial series of $(1\pm t)^p$ converges absolutely for $|t|\le1$ and $p>0$. We have $\binom p{2k}=\frac{p(p-1)}{(2k)!}\prod_{j=2}^{2k-1}(p-j)$. For $1<p<2$ the product has $2k-2$ negative factors, so it is positive, and its absolute value is $\prod_{j=2}^{2k-1}(j-p)\le\delta\prod_{j=3}^{2k-1}(j-1)=\delta(2k-2)!$. For $p\in\{1,2\}$ all $\binom p{2k}$ with $k\ge2$ vanish. Finally $p(p-1)\le2$, and $\sum_{k\ge2}t^{2k}=t^4/(1-t^2)$.
+\end{proof}
+
+\begin{lemma}[two-point inequality]\label{lem:twopoint}
+For $1\le p\le2$ and $c,t\in\R$,
+\[
+\tfrac12\big(|c+t|^p+|c-t|^p\big)\le|c|^p+|t|^p ,
+\]
+with equality for $1<p<2$ only if $ct=0$. Consequently $\Phi_p\ge0$ on $\Om_1$, and $\kappa_{p,1}=1$ for $1\le p\le2$.
+\end{lemma}
+
+\begin{proof}
+The left side is symmetric in $(c,t)$, so we may assume $0<|t|\le|c|$ and, by homogeneity, $c=1$. By Lemma~\ref{lem:binom} with $\sum_{k\ge1}\binom p{2k}=2^{p-1}-1\le1$, the left side is at most $1+(2^{p-1}-1)t^2\le1+t^2\le1+|t|^p$. For $1<p<2$ the last inequality is strict unless $|t|=1$, and then $2^{p-1}-1<1$. On $\Om_1$, $f=c+tx_1$ has $\E f=c$, $|\nabla f|\equiv|t|$ and $\E|f|^p=\frac12(|c+t|^p+|c-t|^p)$.
+\end{proof}
+
+\begin{lemma}[the zeros $s_\alpha$]\label{lem:zeros}
+\textup{(a)} $N_\alpha(x)=\sum_{j\ge0}c_j(\alpha)x^{2j}$ with $c_0=1$, $c_{j+1}=c_j\frac{2j-\alpha}{(2j+1)(2j+2)}$; it solves $N''-xN'+\alpha N=0$, $N(0)=1$, $N'(0)=0$, and $N_2(x)=1-x^2$.
+
+\textup{(b)} $N_\alpha$ has a positive zero for every $\alpha>0$, and $\alpha\mapsto s_\alpha$ is strictly decreasing. In particular $s_p>1=s_2>s_{p'}$ for $1<p<2$.
+
+\textup{(c)} For $0<\alpha<2$, $N_\alpha$ is decreasing on $[0,s_\alpha]$; in particular $0<N_\alpha\le1$ on $[0,s_\alpha)$.
+\end{lemma}
+
+\begin{proof}
+(a) is the series of ${}_1F_1$, see \cite[(6), (7)]{INV18}. (b) For $0<\alpha<2$, $a=-\frac\alpha2\in(-1,0)$ and $\Gamma(a)<0$, so $N_\alpha(x)\sim\frac{\Gamma(1/2)}{\Gamma(a)}e^{x^2/2}(x^2/2)^{a-1/2}\to-\infty$ as $x\to\infty$ \cite[(13.7.1)]{DLMF}, and $N_\alpha$ has a positive zero. Let $\alpha<\beta$, $u=N_\alpha$, $v=N_\beta$, and suppose $N_\alpha$ has a positive zero. Then $(e^{-x^2/2}(u'v-uv'))'=(\beta-\alpha)e^{-x^2/2}uv$. If $v>0$ on $(0,s_\alpha)$, integrating over $[0,s_\alpha]$ gives $e^{-s_\alpha^2/2}u'(s_\alpha)v(s_\alpha)>0$, which is impossible because $u'(s_\alpha)\le0\le v(s_\alpha)$. So $N_\beta$ has a zero in $(0,s_\alpha)$, that is, $s_\beta$ exists and $s_\beta<s_\alpha$. This gives existence for all $\alpha>0$ and strict monotonicity (compare \cite[Lemma~A.1]{INV18}). (c) $(e^{-x^2/2}N_\alpha')'=-\alpha e^{-x^2/2}N_\alpha<0$ on $[0,s_\alpha)$ and $N_\alpha'(0)=0$; see also \cite[Lemma~A.1]{INV18}.
+\end{proof}
+
+\section{The dictator is a strict local minimizer: proof of \texorpdfstring{Theorem~\ref{thmA}}{Theorem A}}\label{sec:thmA}
+
+We prove a version with a general radius $\eta$. Write $x=(x_1,x')$ with $x'\in\Om_{n-1}$, and let $\nabla'=(D_2,\dots,D_n)$ be the gradient in $x'$. Every $g:\Om_n\to\R$ can be written as $g=a(x')+x_1b(x')$, and $\E[x_1g]=\E b$.
+
+\begin{proposition}\label{prop:A}
+Let $1<p<2$, $0<\eta<1$, and let $g=a+x_1b$ satisfy $\E b=0$, $|g|\le\eta$ and $|\nabla g|\le\eta$ on $\Om_n$. Put $m=\E g=\E a$,
+\[
+W_1=\frac p2(1+\eta)^{-\delta},\qquad W_2=(1-\eta)^{-\delta}\Big[\frac{p(p-1)}2+\frac{\delta\eta^2}{6(1-\eta^2)}\Big].
+\]
+Then
+\begin{equation}\label{eq:R21}
+\Phi_p(x_1+g)\ge(W_1-W_2)\E a^2+W_1\E b^2+\big(|m|^p-W_1m^2\big),
+\end{equation}
+and $|m|^p-W_1m^2\ge0$.
+\end{proposition}
+
+\begin{proof}
+Let $f=x_1+g=x_1\beta+a$ with $\beta=1+b$, and $Q_\pm=|\nabla'a\pm\nabla'b|^2$, functions of $x'$.
+
+\emph{Pointwise facts.} Since $g(\pm1,x')=a\pm b$, we have $|a|+|b|=\max(|a+b|,|a-b|)\le\eta$. Next, $D_1f=x_1\beta$ and $D_jf=D_ja+x_1D_jb$ for $j\ge2$, so $|\nabla f|^2=\beta^2+Q_{x_1}$ and $|\nabla g|^2=b^2+Q_{x_1}$. Hence $Q_\pm\le\eta^2-b^2$. Finally $\beta-|a|\ge1-|b|-|a|\ge1-\eta>0$, so $|f|=\beta+x_1a$. Averaging over $x_1$,
+\[
+\Phi_p(f)=\E_{x'}[G-H]+|m|^p,\qquad G=\tfrac12\textstyle\sum_\pm(\beta^2+Q_\pm)^{p/2},\quad H=\tfrac12\sum_\pm(\beta\pm a)^p .
+\]
+
+\emph{Lower bound for $G$.} The function $y\mapsto y^{p/2}$ is concave, so for $0\le Q\le\eta^2-b^2$,
+$(\beta^2+Q)^{p/2}-\beta^p\ge\frac p2(\beta^2+\eta^2-b^2)^{-\delta/2}Q$. Since $\beta^2+\eta^2-b^2=1+2b+\eta^2\le(1+\eta)^2$,
+\[
+G\ge\beta^p+W_1\bar Q,\qquad\bar Q=\tfrac12(Q_++Q_-)=|\nabla'a|^2+|\nabla'b|^2 .
+\]
+
+\emph{Upper bound for $H$.} $H=\beta^p\cdot\frac12\sum_\pm(1\pm t)^p$ with $t=a/\beta$, and $|t|\le\frac{\eta-|b|}{1-|b|}\le\eta$. By \eqref{eq:binom} and $\beta^{-\delta}\le(1-|b|)^{-\delta}\le(1-\eta)^{-\delta}$,
+\[
+H\le\beta^p+\beta^{p-2}\Big[\frac{p(p-1)}2+\frac{\delta\eta^2}{6(1-\eta^2)}\Big]a^2\le\beta^p+W_2a^2 .
+\]
+
+\emph{Integration.} The Poincar\'e inequality \eqref{eq:Phi2} on $\Om_{n-1}$ gives $\E|\nabla'a|^2\ge\E a^2-m^2$ and $\E|\nabla'b|^2\ge\E b^2$, as $\E b=0$. Hence $\E_{x'}[G-H]\ge W_1(\E a^2-m^2+\E b^2)-W_2\E a^2$, which is \eqref{eq:R21}. Finally $|m|\le\eta<1$ and $p<2$, so $|m|^p\ge m^2\ge W_1m^2$, because $W_1\le1$. (For $n=1$, $\nabla'$ is empty, $a$ is constant, $b=0$, and the same computation applies.)
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thmA}]
+By \eqref{eq:R21}, $\Phi_p(x_1+g)\ge(W_1-W_2)(\E a^2+\E b^2)=(W_1-W_2)\E g^2$ whenever $W_1\ge W_2$, because $W_1\ge W_1-W_2$. The condition $W_1>W_2$ reads
+\begin{equation}\label{eq:condC}
+\frac p2\Big(\frac{1-\eta}{1+\eta}\Big)^\delta>\frac{p(p-1)}2+\frac{\delta\eta^2}{6(1-\eta^2)} .
+\end{equation}
+
+\emph{$\eta=\frac13$.} Here $\frac{1-\eta}{1+\eta}=\frac12$ and $\frac{\eta^2}{6(1-\eta^2)}=\frac1{48}$. Since $p-1=1-\delta$ and $2^{-\delta}\ge1-\delta\log2$,
+\[
+(1-\eta)^\delta(W_1-W_2)=\frac p2\big(2^{-\delta}-(1-\delta)\big)-\frac\delta{48}\ge\frac p2\,\delta(1-\log2)-\frac\delta{48}\ge\delta\Big(\frac{1-\log2}2-\frac1{48}\Big)>0.1325\,\delta .
+\]
+So $W_1-W_2>0.1325\,\delta>\delta/8$, and $\Phi_p(x_1+g)\ge\frac\delta8\E g^2$. This is \eqref{eq:thmA} with the stated gain, and equality forces $\E g^2=0$.
+
+\emph{$\eta=\frac12$, $p\le\frac32$.} Now \eqref{eq:condC} reads $k(p):=\frac p2\,3^{p-2}-\frac{p(p-1)}2-\frac{2-p}{18}>0$. Since $3^{p-2}$ is convex, it lies above its tangent at $p=\frac32$, so $k\ge q$ on $[1,\frac32]$ with
+\[
+q(p)=\frac p{2\sqrt3}\big(1+(p-\tfrac32)\log3\big)-\frac{p(p-1)}2-\frac{2-p}{18}.
+\]
+The coefficient of $p^2$ in $q$ is $\frac{\log3}{2\sqrt3}-\frac12<0$, so $q$ is concave, and $q(1)=0.0745\ldots$, $q(\frac32)=0.0302\ldots$. Hence $q>0$ on $[1,\frac32]$, so $W_1>W_2$, and $\Phi_p(x_1+g)\ge(W_1-W_2)\E g^2$ gives \eqref{eq:thmA} and its equality case. (A ball-arithmetic evaluation gives $\min_{[1,3/2]}k\ge0.0300$, script \texttt{r2\_condC\_check.py}.)
+\end{proof}
+
+\begin{remark}\label{rem:limits}
+As $p\to2$, \eqref{eq:condC} becomes $\log\frac{1+\eta}{1-\eta}+\frac{\eta^2}{6(1-\eta^2)}<1$, that is, $\eta<0.4457\ldots$; at $\eta=\frac12$, \eqref{eq:condC} holds up to $p\approx1.70$. These are limits of the method, not of the statement: a local search on $\Om_n$, $n\le4$, found no violation of \eqref{eq:thmA} with $\eta=\frac12$ near $p=2$ (script \texttt{r2\_numerics.py}). The bound $|\nabla g|\le\eta$ is used to get $Q_\pm\le\eta^2-b^2$. Without it, one still gets, for each fixed $n$, the neighbourhood $|g|\le\eta/\sqrt n$, since $|\nabla g|\le\sqrt n\max|g|$.
+\end{remark}
+
+\begin{remark}[second variation]\auditonly{}\label{rem:secondvar}
+For fixed $g$ with $\E g=\hat g(\{1\})=0$,
+\[
+R_p(x_1+\eps g)=1+\frac p2\eps^2\sum_S\hat g(S)^2\big(|S|-\delta\mathbf 1_{1\in S}-(p-1)\big)+O(\eps^3)\qquad(\eps\to0).
+\]
+The smallest coefficient, $\frac p2\delta$, belongs to the directions $x_j$, $j\ne1$; indeed $\Phi_p(x_1+\eps x_2)=(1+\eps^2)^{p/2}-\frac12(|1+\eps|^p+|1-\eps|^p)=\frac p2\delta\eps^2+O(\eps^4)$. So the order $\delta$ of the gain in Theorem~\ref{thmA} is optimal, in accordance with the fact that at $p=2$ all linear functions are extremal.
+\end{remark}
+
+\begin{remark}[the original form of Theorem~\ref{thmA}]\auditonly{}\label{rem:original}
+The original write-up proves Theorem~\ref{thmA} with two other conditions on $(p,\eta)$, $0<\eta\le\frac12$. It discards the gradient of $b$, keeps the exact chord of the concave function $\psi(B)=((1+\eta)^2+B)^{p/2}-(1+\eta)^p$ on $[0,\eta^2]$, and keeps the exact even binomial series at $\tau=\eta/(1-\eta)$. With $\varphi(t)=\frac12((1+t)^p+(1-t)^p)$ and $\Lambda=\frac{\varphi(\tau)-1}{\tau^2}(1-\eta)^{p-2}$, the conditions are
+\[
+\text{(i)}\ \ \psi(\eta^2)/\eta^2>\Lambda,\qquad\text{(ii)}\ \ \eta^{2-p}\Lambda<1,
+\]
+and the conclusion is $\Phi_p(x_1+g)\ge(\psi(\eta^2)/\eta^2-\Lambda)\E h_0^2+(|c|^p-\Lambda c^2)\ge0$, with $c=\E g$ and $h_0=a-c$. Both margins vanish at $p=2$. The hostile audit certified (i) and (ii) in interval arithmetic on whole ranges of $p$ (script \texttt{check\_A2.py}): with $\eta=0.43$ for every $p\in(1,2)$, with $\eta=\frac12$ for $p\in(1,1.51]$, and with $\eta=0.431$ for $p\in[1.999,2)$, while $\eta=0.4315$ fails near $p=2$. The largest admissible radius is about $0.478$, $0.446$, $0.438$, $0.432$, $0.431$ at $p=1.7$, $1.9$, $1.95$, $1.99$, $1.999$. As $p\to2$ it tends to $\eta_*=0.431280860644\ldots$, the zero of the derivative at $\delta=0$ of the margin of (i),
+\[
+m_1'(0)=-\frac{A_2\log A_2-a_1\log a_1}{2\eta^2}+\Gamma,\qquad m_2'(0)=-\log\eta+\Gamma,\qquad \Gamma=-\frac{\log(1-\eta)}{\tau^2}+\frac{(1-\tau)^2\log(1-2\eta)}{2\tau^2},
+\]
+where $a_1=(1+\eta)^2$, $A_2=a_1+\eta^2$, and $m_2'(0)>0$ is the derivative of the margin of (ii). For example, $m_1'(0)=0.35196863\ldots$ and $m_2'(0)=2.33138907\ldots$ at $\eta=0.3$.
+\end{remark}
+
+\section{Fixed dimension: proof of \texorpdfstring{Theorem~\ref{thmB}}{Theorem B}}\label{sec:thmB}
+
+The extremals of \eqref{eq:INV} at $p=2$ are the affine functions. The next lemma shows that, to first order in $\delta$, none of them violates the inequality with constant $1$, and that the first-order term vanishes only at dictators.
+
+\begin{lemma}[first-order test on the affine extremals]\label{lem:jensen}
+Let $f=a+L$ with $a\in\R$, $L=\sum_jb_jx_j\ne0$ and $|b|^2=\sum_jb_j^2$. Then $\Phi_2(f)=0$ and, with $u(t)=t\log t$ \textup{(}$u(0)=0$\textup{)}, $F=f/|b|$ and $\alpha=a/|b|$,
+\[
+\pa_p\Phi_p(f)\big|_{p=2}=-\frac{|b|^2}2\big(\E u(F^2)-u(\alpha^2)\big)\le0,
+\]
+with equality if and only if $a=0$ and $L=\pm|b|x_j$ for some $j$.
+\end{lemma}
+
+\begin{proof}
+$\Phi_2(f)=0$ by \eqref{eq:Phi2}. We have $\pa_p|t|^p=|t|^p\log|t|$ and $|\nabla f|\equiv|b|$, so
+$\pa_p\Phi_p(f)|_{p=2}=|b|^2\log|b|-\E[f^2\log|f|]+a^2\log|a|$. Writing $\log|f|=\log|F|+\log|b|$, $\log|a|=\log|\alpha|+\log|b|$ and using $\E F^2=\alpha^2+1$, the terms with $\log|b|$ cancel, which gives the formula. By Jensen's inequality for the strictly convex function $u$, $\E u(F^2)\ge u(\alpha^2+1)$, with equality if and only if $F^2$ is constant. Moreover $u(\alpha^2+1)\ge u(\alpha^2)$, strictly if $\alpha\ne0$: if $\alpha^2\le1$ then $u(\alpha^2)\le0<u(\alpha^2+1)$, and $u$ is increasing on $[1,\infty)$. Finally, if $\alpha=0$ and $L^2=|b|^2+\sum_{i\ne k}b_ib_kx_ix_k$ is constant, then all products $b_ib_k$ with $i\ne k$ vanish, so only one $b_j$ is non-zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thmB}]
+Fix $n$ and let $V=\R^{\Om_n}$. The map $(p,f)\mapsto\Phi_p(f)$ is continuous on $[\frac32,2]\times V$ and continuously differentiable in $p$, with $\pa_p\Phi_p(f)$ jointly continuous, since $|t|^p\log|t|$ is continuous (it vanishes at $t=0$). Suppose the claim fails. Then there are $\delta_k\downarrow0$ and $f_k\in V$ with $\Phi_{2-\delta_k}(f_k)<0$. By homogeneity we may assume $\E f_k^2=1$, and after passing to a subsequence, $f_k\to f^*$ with $\E f^{*2}=1$.
+
+\emph{Case 1: $f^*$ is not constant.} Then $\Phi_2(f^*)=\lim_k\Phi_{2-\delta_k}(f_k)\le0$, so $f^*=a+L$ is affine by \eqref{eq:Phi2}, with $L\ne0$.
+
+(1a) If $f^*$ is not of the form $\pm x_j$, Lemma~\ref{lem:jensen} gives $\pa_p\Phi_p(f^*)|_{p=2}=-2c_0<0$. By the mean value theorem, $\Phi_{2-\delta_k}(f_k)=\Phi_2(f_k)-\delta_k\pa_p\Phi_{\tilde p_k}(f_k)$ for some $\tilde p_k\in(2-\delta_k,2)$, and $\pa_p\Phi_{\tilde p_k}(f_k)\to-2c_0$. Since $\Phi_2(f_k)\ge0$, we get $\Phi_{2-\delta_k}(f_k)\ge c_0\delta_k>0$ for large $k$, a contradiction.
+
+(1b) If $f^*=\pm x_j$, write $f_k=\lambda_kx_j+g_k$ with $\lambda_k=\E[x_jf_k]\to\pm1$ and $\E[x_jg_k]=0$. Then $g_k/\lambda_k\to0$, so eventually $|g_k/\lambda_k|\le\frac13$ and $|\nabla(g_k/\lambda_k)|\le\frac13$ on $\Om_n$. Theorem~\ref{thmA}, after a permutation of coordinates, gives $\Phi_p(f_k)=|\lambda_k|^p\Phi_p(x_j+g_k/\lambda_k)\ge0$ for every $p\in(1,2)$, a contradiction.
+
+\emph{Case 2: $f^*$ is constant.} Since $\Phi_p(-f)=\Phi_p(f)$ we may assume $f^*=1$. Write $f_k=c_k+g_k$ with $c_k=\E f_k\to1$, $\E g_k=0$, $g_k\to0$, and $g_k\ne0$ since $\Phi_p$ vanishes on constants. Eventually $|g_k|\le\frac14$ and $c_k\ge\frac34$, so $f_k\ge\frac12$. By Taylor's formula, $f_k^p=c_k^p+pc_k^{p-1}g_k+\frac{p(p-1)}2\xi^{p-2}g_k^2$ with $\xi\ge\frac12$, hence $\xi^{p-2}\le2^{2-p}$ and
+\[
+\E|f_k|^p-|\E f_k|^p\le\frac{p(p-1)}2\,2^{2-p}\,\E g_k^2 .
+\]
+Write $g_k=t_kh_k$ with $t_k=(\E g_k^2)^{1/2}\le1$, $\E h_k=0$, $\E h_k^2=1$. Then $\E|\nabla f_k|^p=t_k^p\E|\nabla h_k|^p\ge t_k^2\E|\nabla h_k|^p$, so
+\[
+R_p(f_k)\ge Q_p(h_k),\qquad Q_p(h):=\frac{2^{p-1}}{p(p-1)}\E|\nabla h|^p .
+\]
+Pass to a subsequence with $h_k\to h^*$. Since $R_{2-\delta_k}(f_k)<1$, we get $Q_2(h^*)=\E|\nabla h^*|^2\le1$, while $\E|\nabla h^*|^2\ge\Var h^*=1$ by \eqref{eq:Phi2}. Equality in \eqref{eq:Phi2} forces $h^*$ to be linear with $\sum_jb_j^2=1$, so $|\nabla h^*|\equiv1$. Then
+\[
+\pa_p\log Q_p(h^*)\big|_{p=2}=\log2-\frac12-1+\frac{\E[|\nabla h^*|^2\log|\nabla h^*|]}{\E|\nabla h^*|^2}=\log2-\frac32<0 .
+\]
+By the mean value theorem and joint continuity, $\log Q_{2-\delta_k}(h_k)\ge\log Q_2(h_k)+0.8\,\delta_k$ for large $k$, and $Q_2(h_k)=\E|\nabla h_k|^2\ge1$ by \eqref{eq:Phi2}. So $R_{2-\delta_k}(f_k)\ge Q_{2-\delta_k}(h_k)>1$, a contradiction.
+
+Finally, $s_{p'}<1$ for $p<2$ by Lemma~\ref{lem:zeros}(b).
+\end{proof}
+
+\begin{remark}\label{rem:pn}
+The proof needs Theorem~\ref{thmA} with a radius that is uniform as $p\to2$, and it is the only place where the near-dictator regime enters. The blind reconstruction gives a more quantitative proof with three regimes (near-constant, near-dictator and affine non-dictator functions); its thresholds also depend on $n$, and it does not make $p_n$ explicit either. By Theorem~\ref{thmC}(b) and the monotonicity of $\kappa_{p,n}$ in $n$, any admissible $p_n$ satisfies $p_n>1.1$ for $n\ge1000$ and $p_n>1.1122$ for $n\ge4000$ \auditonly; by Theorem~\ref{thmC}(a), $p_n>1.1122$ for $n\ge20001$. The numerical searches of \S\ref{sec:open} suggest that $p_n=1.1$ is admissible for $n\le8$.
+\end{remark}
+
+\section{Certified upper bounds: proof of \texorpdfstring{Theorem~\ref{thmC}}{Theorem C}}\label{sec:thmC}
+
+\subsection{Symmetric test functions}
+Let $n\ge1$, let $F:\{0,1,\dots,n\}\to\mathbb Q$, and let $f(x)=F(k(x))$, where $k(x)$ is the number of coordinates of $x$ equal to $1$. (The data of part~(b) count the coordinates equal to $-1$; by the reflection $x\mapsto-x$ this makes no difference.) A point at level $k$ has $k$ neighbours at level $k-1$ and $n-k$ neighbours at level $k+1$, so
+\begin{equation}\label{eq:level}
+|\nabla f|^2(x)=G_{k(x)},\qquad G_k=k\Big(\frac{F(k)-F(k-1)}2\Big)^2+(n-k)\Big(\frac{F(k)-F(k+1)}2\Big)^2,
+\end{equation}
+with the first term absent for $k=0$ and the second for $k=n$, and
+\begin{equation}\label{eq:sums}
+\E|\nabla f|^p=\sum_{k=0}^nw_kG_k^{p/2},\qquad\E|f|^p=\sum_{k=0}^nw_k|F(k)|^p,\qquad\E f=\sum_{k=0}^nw_kF(k),\qquad w_k=\binom nk2^{-n}.
+\end{equation}
+All $w_k$, $G_k$, $|F(k)|$ and $\E f$ are exact rationals.
+
+\subsection{Monotone enclosures and outward rounding}\label{sec:method}
+For $c\ge0$ and $y>0$, $t\mapsto cy^t$ is monotone (increasing if $y\ge1$, decreasing if $y\le1$). Hence for $p\in[\alpha,\beta]\subset[1,2]$,
+\begin{align}
+\E|\nabla f|^p&\le N^+:=\sum_kw_k\max\big(G_k^{\alpha/2},G_k^{\beta/2}\big),\label{eq:Nplus}\\
+\E|f|^p-|\E f|^p&\ge D^-:=\sum_kw_k\min\big(|F(k)|^\alpha,|F(k)|^\beta\big)-\max\big(|\E f|^\alpha,|\E f|^\beta\big),\label{eq:Dminus}
+\end{align}
+where terms with $G_k=0$ or $F(k)=0$ are omitted. If $N^+<D^-$, then $R_p(f)<1$ for every $p\in[\alpha,\beta]$. The right sides of \eqref{eq:Nplus} and \eqref{eq:Dminus} are finite sums of terms $w\,y^{e}$ with exact rational $w$, $y$ and $e$. The programs convert each rational into an interval that contains it, evaluate $y^e=\exp(e\log y)$ with interval functions, add with outward rounding, and accept $[\alpha,\beta]$ only if the upper end of the enclosure of $N^+$ is below the lower end of the enclosure of $D^-$. Part~(a) uses ball arithmetic (arb, through python-flint) at $160$ bits; part~(b) uses the interval arithmetic of mpmath at $25$ digits, and its re-implementation by the hostile audit uses $40$ digits.
+
+\subsection{Part (a): one function on \texorpdfstring{$\Om_{20001}$}{the 20001-cube}}\label{sec:certA}
+Let $n=20001$, $m=10000$, and let $N_1,\dots,N_{114}$ be the integers listed in \texttt{code/r5\_F\_n20001.txt}; they increase from $N_1=38170$ to $N_{114}=999986$, and $N_{114}<10^6$. Define
+\[
+F(m+j)=N_j/10^6\ (1\le j\le114),\qquad F(k)=1\ (m+115\le k\le n),\qquad F(n-k)=-F(k)\ (m+1\le k\le n),
+\]
+and $f_*(x)=F(k(x))$. The map $x\mapsto-x$ sends level $k$ to level $n-k$, so $f_*$ is odd and $\E f_*=0$ exactly. The levels $k\le m$ mirror the levels $k\ge m+1$, $G_k=0$ for $k\ge m+116$, and $|F(k)|=1$ for $k\ge m+115$. So
+\[
+\E|\nabla f_*|^p=2\sum_{k=m+1}^{m+115}w_kG_k^{p/2},\qquad\E|f_*|^p=2\sum_{k=m+1}^{m+114}w_k|F(k)|^p+\Big(1-2\sum_{k=m+1}^{m+114}w_k\Big).
+\]
+The script \texttt{r5\_certify.py} applies \S\ref{sec:method} to these sums on the $57$ intervals $[1+\frac{i-1}{500},1+\frac i{500}]$, $1\le i\le56$, and $[1.112,1.1122]$; all $57$ are certified on the first pass. The certified gap $\inf_p\E|f_*|^p-\sup_p\E|\nabla f_*|^p$ is smallest on $[1.110,1.112]$, where
+\[
+\sup_p\E|\nabla f_*|^p\le0.855293104283,\qquad\inf_p\E|f_*|^p\ge0.857544697380,\qquad\text{gap}\ge0.0022515930981733 .
+\]
+A second run with step $\frac1{20000}$ certifies $2244$ intervals with smallest gap $0.0022675717657$, on $[1.11215,1.1122]$. This proves Theorem~\ref{thmC}(a). On $[1.110,1.112]$ it also gives $R_p(f_*)\le0.997375$ and so $\kappa_p\le0.99764$ \newinpaper, better than Table~\ref{tab:U} there.
+
+As a cross-check that is not part of the proof, \texttt{r5\_verify\_full.py} evaluates all $20002$ levels of \eqref{eq:sums} in $60$-digit arithmetic, without the symmetry reduction. It gives $\E f_*=0$, $R_1(f_*)=0.895465\ldots$, $R_{1.05}(f_*)=0.938397\ldots$, $R_{1.11}(f_*)=0.995155\ldots$, $R_{1.112}(f_*)=0.997150\ldots$ and $R_{1.1122}(f_*)=0.997350\ldots$. At $p=1.112$ and $p=1.1122$, the right ends of the intervals with the smallest gaps, its values of $\E|f_*|^p$ coincide to all $20$ printed digits with the certified lower bounds. The integers $N_j$ come from a floating-point minimization of $R_{1.1122}$ over odd functions of the Hamming weight with $F=1$ for $(2k-n)/\sqrt n\ge1.6$ and $\lceil0.8\sqrt n\rceil$ free levels (script \texttt{r5\_cube.py}), rounded to six decimals. The same family gives $R_{1.1122}\approx1.0063$, $0.99975$, $0.99735$, $0.99700$ for $n=1001$, $4001$, $20001$, $40001$, approaching the value $0.9966$ of the odd Gaussian problem.
+
+\subsection{Part (b): six functions on \texorpdfstring{$\Om_{1000}$ and $\Om_{4000}$}{the 1000- and 4000-cubes}\texorpdfstring{ \auditonly}{}}\label{sec:certB}
+The original write-up uses functions $f(x)=G(k(x))$ obtained by numerical minimization of $R_p$ over symmetric functions at $p=1.02,1.04,1.06,1.08,1.1$ on $\Om_{1000}$, and at $p=1.1,1.104,\dots,1.115$ on $\Om_{2000}$ and $\Om_{4000}$. The stored values are rounded to $9$ decimals, $G(k)\in10^{-9}\mathbb Z$, and these rationals are the certified data. The script \texttt{cert\_upper.py} covers a given range of $p$ by adaptive bisection; each sub-interval must be certified, in the sense of \S\ref{sec:method}, by one of the three stored functions whose optimization parameter is closest to its midpoint. The range $[1,1.1122]$ is covered by six intervals (Table~\ref{tab:cover}); an independent cover of $[1.1,1.109]$ uses two functions on $\Om_{2000}$. Since $\kappa_{p,n}$ is non-increasing in $n$, this proves Theorem~\ref{thmC}(b).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{ccc}
+\toprule
+interval of $p$ & test function & certified bound on $R_p$\\
+\midrule
+$[1,1.05]$ & $n=1000$, optimized at $p=1.02$ & $0.949561$\\
+$[1.05,1.075]$ & $n=1000$, $p=1.06$ & $0.973550$\\
+$[1.075,1.1]$ & $n=1000$, $p=1.08$ & $0.999021$\\
+$[1.1,1.10575]$ & $n=4000$, $p=1.104$ & $0.994180$\\
+$[1.10575,1.1115]$ & $n=4000$, $p=1.109$ & $0.999857$\\
+$[1.1115,1.1122]$ & $n=4000$, $p=1.111$ & $0.999879$\\
+\bottomrule
+\end{tabular}
+\caption{The cover of part~(b) of Theorem~\ref{thmC}. Bounds are the hostile audit's $40$-digit values of $N^+/D^-$, with exact rational endpoints, rounded up. The independent cover by functions on $\Om_{2000}$ gives $0.995586$ on $[1.1,1.1045]$ and $0.999893$ on $[1.1045,1.109]$ (rounded to nearest).}\label{tab:cover}
+\end{table}
+
+The hostile audit checked the outward rounding of the conversions and powers ($0$ failures of containment in $300$ and $200$ random tests). It compared \eqref{eq:level} with brute force on $\Om_5$, $\Om_8$ and $\Om_{11}$ in exact arithmetic. It checked that the binary64 endpoints of consecutive runs coincide and that the cover reaches $1.1122$ (the binary64 number nearest to $1.1122$ lies above it). It also re-certified the six intervals of Table~\ref{tab:cover} with its own code.
+
+Table~\ref{tab:U} lists upper bounds for $\kappa_p$. For each $p$, $U(p)$ is the smallest value of $(N^+/D^-)^{1/p}$, with $\alpha=\beta=p$, over the four stored functions nearest to $p$, rounded up to $5$ decimals. The entry at $p=1.109$ was $0.99701$ in the original write-up, which is below its proof; the certified value is $0.997012\ldots$, so $0.99702$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{cccccc}
+\toprule
+$p$ & $U(p)$ & test function & $s_{p'}$ & $2^{-1/p}\frac2\pi$ & lower bound \eqref{eq:lower}\\
+\midrule
+$1$ & $0.88317$ & $n=1000$, $p=1.02$ & -- & $0.63661$ & $0.63661$\\
+$1.02$ & $0.90968$ & $n=1000$, $p=1.02$ & $0.21888$ & $0.32266$ & $0.32266$\\
+$1.04$ & $0.93460$ & $n=1000$, $p=1.04$ & $0.30515$ & $0.32690$ & $0.32690$\\
+$1.06$ & $0.95743$ & $n=1000$, $p=1.06$ & $0.36858$ & $0.33104$ & $0.36858$\\
+$1.08$ & $0.97333$ & $n=2000$, $p=1.1$ & $0.41989$ & $0.33508$ & $0.41989$\\
+$1.1$ & $0.98877$ & $n=4000$, $p=1.1$ & $0.46334$ & $0.33901$ & $0.46334$\\
+$1.104$ & $0.99250$ & $n=4000$, $p=1.104$ & $0.47130$ & $0.33978$ & $0.47130$\\
+$1.107$ & $0.99523$ & $n=4000$, $p=1.107$ & $0.47713$ & $0.34036$ & $0.47713$\\
+$1.109$ & $0.99702$ & $n=4000$, $p=1.109$ & $0.48095$ & $0.34075$ & $0.48095$\\
+$1.11$ & $0.99790$ & $n=4000$, $p=1.111$ & $0.48284$ & $0.34094$ & $0.48284$\\
+$1.111$ & $0.99877$ & $n=4000$, $p=1.111$ & $0.48472$ & $0.34113$ & $0.48472$\\
+$1.1122$ & $0.99981$ \newinpaper & $n=4000$, $p=1.113$ & $0.48696$ & $0.34136$ & $0.48696$\\
+\bottomrule
+\end{tabular}
+\caption{Certified upper bounds $\kappa_p\le U(p)$ (rounded up) and the known lower bounds (rounded down); at $p=1$ the lower bound is $\kappa_1=T_1\ge2/\pi$. At $p=1$ the bound $\kappa_1\le\sqrt{2/\pi}=0.79788\ldots$ from the central limit theorem is better. The values were recomputed with $p$ entered as an exact decimal (\texttt{cert\_table\_exact.py}) and agree with the audited values at the binary64 inputs to all printed digits.}\label{tab:U}
+\end{table}
+
+\section{The expansion of \texorpdfstring{$s_{p'}$}{s\_p'}: proof of \texorpdfstring{Proposition~\ref{propD}}{Proposition D}}\label{sec:propD}
+
+\emph{Location of the zero.} By Lemma~\ref{lem:zeros}(a), $N_2(1)=0$ and $N_2'(1)=-2\ne0$, and $N_\alpha(x)$ is analytic in $(\alpha,x)$. By the implicit function theorem there are $\rho,\eps>0$ and an analytic function $x(\alpha)$ with $x(2)=1$ such that for $|\alpha-2|<\eps$ the only zero of $N_\alpha$ in $(1-\rho,1+\rho)$ is $x(\alpha)$. On $[0,1-\rho]$, $N_\alpha\to N_2\ge1-(1-\rho)^2>0$ uniformly as $\alpha\to2$, so $N_\alpha$ has no zero there for $\alpha$ close to $2$. Hence $s_\alpha=x(\alpha)$ is analytic near $\alpha=2$ and
+\[
+s'(2)=-\frac{\pa_\alpha N_\alpha(1)|_{\alpha=2}}{N_2'(1)}=\frac12M(1),\qquad M:=\pa_\alpha N_\alpha\big|_{\alpha=2}.
+\]
+
+\emph{The derivative.} Differentiating $N_\alpha''-xN_\alpha'+\alpha N_\alpha=0$ in $\alpha$ gives $M''-xM'+2M=-N_2$ with $M(0)=M'(0)=0$. With $u=N_2$, which solves $u''-xu'+2u=0$, the Wronskian $W=M'u-Mu'$ satisfies $W'=xW-u^2$, that is,
+\[
+\big(e^{-x^2/2}(M'u-Mu')\big)'=-e^{-x^2/2}(1-x^2)^2 .
+\]
+Integrating over $[0,1]$ and using $u(1)=0$, $u'(1)=-2$ and $W(0)=0$ gives $2e^{-1/2}M(1)=-\int_0^1e^{-x^2/2}(1-x^2)^2\dd x$. Put $I_k=\int_0^1x^ke^{-x^2/2}\dd x$. Integration by parts gives $I_{k+2}=(k+1)I_k-e^{-1/2}$, so $I_2=I_0-e^{-1/2}$, $I_4=3I_0-4e^{-1/2}$ and $\int_0^1e^{-x^2/2}(1-x^2)^2\dd x=I_0-2I_2+I_4=2I_0-2e^{-1/2}$. Therefore $M(1)=-(e^{1/2}I_0-1)$ and
+\[
+s'(2)=-\frac12\Big(e^{1/2}\int_0^1e^{-t^2/2}\dd t-1\Big)=-\sigma .
+\]
+Since $p'=\frac{2-\delta}{1-\delta}=2+\frac\delta{1-\delta}$ is analytic in $\delta$, $s_{p'}=1-\sigma\delta+O(\delta^2)$. \qed
+
+Numerically, $e^{1/2}I_0=1.41068613464244799769\ldots$ and $\sigma=0.20534306732122399884\ldots$, and a central difference gives $s'(2)=-0.205343067321\ldots$ (scripts \texttt{check\_A1.py} and \texttt{r1\_r4\_numerics.py}).
+
+\section{The two-point method and Boolean functions}\label{sec:EF}
+
+\subsection{\texorpdfstring{Proposition~\ref{propE}}{Proposition E}}
+The proof is in Appendix~\ref{app:ceiling}. It has two steps. First, \eqref{eq:E1} says that $M(X_k,U_k)$ is a supermartingale for every martingale $X_k$ with Rademacher increments $a_k\eps_{k+1}$ and predictable $a_k$, where $U_k^2=\sum_{i<k}a_i^2$ is its square function. With \eqref{eq:E2} and \eqref{eq:E3} this gives $\E|X_N|^p\le\kappa^{-p}\E U_N^p$. Second, the sharpness of Davis' constant, transferred to such martingales, gives $\kappa\le1/s_p$. Given the sharpness statement for dyadic square functions recorded in \cite[\S1]{INV18}, the second step is immediate, because dyadic martingales are exactly of this form; the appendix gives a self-contained proof of the sharpness direction by a Shepp-type stopping time. The expansion of $1/s_p$ follows from $s'(2)=-\sigma$ (\S\ref{sec:propD}) with $\alpha=p=2-\delta$: $s_p=1+\sigma\delta+O(\delta^2)$.
+
+The function $M$ of \cite[Lemma~2.2]{INV18}, with $\alpha=p'$ and $\beta=p$ there, satisfies $M(x,y)\ge\frac{p'-1}{(p')^p}(|x|^p-y^p/s_{p'}^p)$, with equality at $y=0$ \cite[(16)]{INV18}, and the two-point inequality \cite[(17)]{INV18}, whose case $b=0$ is \eqref{eq:E1}. So Proposition~\ref{propE} applies with $\kappa=s_{p'}$ and gives $s_{p'}\le1/s_p$ \newinpaper. Numerically $s_ps_{p'}=0.585$, $0.945$, $0.9987$ at $p=1.1$, $1.5$, $1.9$, and $(1/s_p-s_{p'})/\delta^2\to0.1188\ldots$ as $\delta\to0$ (\texttt{check\_A1.txt}).
+
+The numerical tests of \S\ref{sec:open} illustrate the mechanism. For random walks $X_k=x_1+\dots+x_k$ on $\Om_n$ stopped at a square-root boundary, which are the near-extremals of Davis' inequality, the ratio $\E|X_\tau|^p/\E\tau^{p/2}$ exceeds $1$, but $R_p(X_\tau)\ge1$: on the cube the full gradient of the stopped walk contains terms from coordinates after the stopping time, which the square function does not see.
+
+\subsection{Proof of \texorpdfstring{Corollary~\ref{corF}}{Corollary F}}
+Let $A=\{f=1\}$ and $\mu=\mu(A)$. Since $D_jf\in\{0,\pm1\}$, $|\nabla f|^2(x)$ is the number of neighbours $y$ of $x$ with $f(y)\ne f(x)$; at each $x$ exactly one of $h_A(x)$, $h_{A^c}(x)$ can be non-zero, and $|\nabla f|^{2\beta}=h_A^\beta+h_{A^c}^\beta$ with $\beta=\log_2\frac32$. Applying \cite[Theorem~1.1]{KP20} to $A$ and to $A^c$,
+\[
+\E|\nabla f|^{2\beta}\ge4\mu(1-\mu)=1-(\E f)^2 .
+\]
+For $2\beta\le p\le2$, $|\nabla f|^p\ge|\nabla f|^{2\beta}$ pointwise because $|\nabla f|^2\in\{0,1,2,\dots\}$, and $|\E f|^p\ge(\E f)^2$ because $|\E f|\le1$. Hence $\E|f|^p-|\E f|^p=1-|\E f|^p\le1-(\E f)^2\le\E|\nabla f|^p$. \qed
+
+\begin{remark}\label{rem:boolean}
+(a) \auditonly{} For $1\le p<2\beta$ the same argument, with $|\nabla f|^p\ge|\nabla f|$ and the inequality $\E|\nabla f|\ge\E|f-\E f|=4\mu(1-\mu)$ of \cite[Theorem~1.3]{DIRX26}, gives $R_p(f)\ge1$ for all Boolean $f$; this part is conditional on \cite{DIRX26}, which we have not refereed.
+(b) \auditonly{} The inequality $\|\nabla f\|_p\ge\|f-\E f\|_p$ of \cite[Theorem~1.10]{DIR26} concerns the functional $\E|f-\E f|^p=2^p\mu(1-\mu)\big(\mu^{p-1}+(1-\mu)^{p-1}\big)$, while ours is $\E|f|^p-|\E f|^p=1-|1-2\mu|^p$. On Boolean functions the two are not comparable: at $p=1.5$ they are $0.7244$ and $0.6464$ for $\mu=\frac14$, and $2.856\cdot10^{-4}$ and $3.000\cdot10^{-4}$ for $\mu=10^{-4}$.
+(c) For $n\le4$ an exhaustive check of all Boolean $f$ (\texttt{r6\_check.py}) finds that the minimum of the slack in Corollary~\ref{corF} is $0$, attained at subcubes and dictators. On these cubes Boolean violations of $R_p\ge1$ occur only for $p\lesssim0.83$; majority on three bits has $R_p=\frac34\,2^{p/2}$.
+\end{remark}
+
+\section{Open problems and numerical evidence}\label{sec:open}
+
+Problem~\ref{prob:main} asks whether the compactness argument of Theorem~\ref{thmB} can be made uniform in $n$. The dimension-free inputs available are Theorem~\ref{thmA} (near dictators), Lemma~\ref{lem:jensen} (first order on the affine extremals) and the stability form \eqref{eq:Phi2} of the Poincar\'e inequality. Two obstacles remain: the possible limit objects as $n\to\infty$, which mix Gaussian parts (through the central limit theorem) with finitely many cube coordinates; and the remainder in the expansion in $\delta$, which is not uniform when $|\nabla f|$ has spikes. Even the first-order statement $\kappa_p\ge1-o(\delta)$ would answer (Q2) negatively. By Proposition~\ref{propE}, an induction on the dimension must keep track of more than the pair $(f,|\nabla f|)$, for example of the derivative in the last coordinate separately. A necessary condition, and a natural intermediate target, is the Gaussian version.
+
+\begin{problem}\label{prob:gauss}
+Is $\kappa_p^G\ge1$ for $p$ close to $2$, that is, $\int|\varphi|^p\dd\gamma-|\int\varphi\dd\gamma|^p\le\int|\nabla\varphi|^p\dd\gamma$ for all $\varphi$ and all $p\in[p_0,2)$?
+\end{problem}
+
+The following experiments are evidence only; none of them is used in a proof. They use local optimization (L-BFGS or BFGS from many starts), so their minima are upper bounds for the true minima within each class.
+\begin{itemize}
+\item \emph{All functions on $\Om_n$, $n\le8$} (original write-up: $n\le4$ with $40$ starts, $5\le n\le8$ with $36$ structured starts, $p\in\{1.1,1.3,1.5,1.7,1.9,1.95,1.99\}$). In every case $\min R_p=1.000000000$, and the five best local minima are dictators $c\,x_j$. An independent search by the hostile audit ($n=3,4,5$, $p\in\{1.05,1.2,1.5,1.8,1.95,1.99\}$, $40$--$60$ starts including adversarial ones) and one by the blind reconstruction ($n=2,3$ for $p\in[1.05,1.95]$, $n=4$ for $p\ge1.4$) found the same.
+\item \emph{Mixtures.} Block-symmetric functions with one, two or three single coordinates and one large block, and functions $f(x_1,x_2+\dots+x_{m+1})$ with $m=1000,2000$: no mixture beats $\min(1,\text{best symmetric})$.
+\item \emph{Symmetric functions} up to $n=4000$. The value of $p$ at which the minimum of $R_p$ over symmetric functions on $\Om_n$ crosses $1$ is about $1.075$, $1.098$, $1.103$, $1.1097$, $1.1124$ for $n=200$, $500$, $1000$, $2000$, $4000$.
+\item \emph{The Gaussian problem} \eqref{eq:gauss} in dimension one (piecewise linear $\varphi$, $600$ cells on $[-7,7]$). The minimum of the Gaussian ratio is $0.9837$, $0.9944$, $0.99943$, $1.0043$ at $p=1.1$, $1.11$, $1.115$, $1.12$, so it crosses $1$ at $p_*\approx1.1156$; the odd family of \S\ref{sec:certA} gives the same crossover. Near $p=2$ the Gaussian minimum is $1+0.365\,\delta+O(\delta^2)$, the value $1/\E|Z|^p=1+\frac12(2-\gamma-\log2)\delta+O(\delta^2)$ of linear $\varphi$ to first order. So $\kappa_p^G>1$ there numerically; on the cube the dictator, which has no Gaussian counterpart, keeps $\kappa_p$ at $1$.
+\item \emph{Stopped random walks} on $\Om_{14}$ and $\Om_{18}$, with $96$ stopping rules $\tau=\min\{k\ge k_0:|X_k|\ge c\sqrt{k+t_0}\}\wedge n$ and $p\in\{1.2,1.5,1.8\}$. The Davis ratio $\E|X_\tau|^p/\E\tau^{p/2}$ reaches $1.054$, but $\min R_p=1$, attained only by $\tau\equiv1$.
+\end{itemize}
+So in all tested classes $\min R_p=1$ for $p\ge1.12$, and below the crossover the best test functions are symmetric and approach the Gaussian problem. This is consistent with $\kappa_p=\min(1,\kappa_p^G)$, which would give $\kappa_p=1$ exactly on $[p_*,2)$, and with $p_n$ increasing to $p_*$. We state this only as a guess suggested by the data.
+
+\section{Computations}\label{sec:code}
+The directory \texttt{code/} contains the scripts, their data and their outputs, all as small text files. The certification scripts and the checks used in the proofs were rerun when this paper was prepared, and their stored outputs were reproduced exactly (timing lines aside). The longer numerical searches of \S\ref{sec:open} were not rerun; their stored logs are included. The origin of each file is given in parentheses.
+
+\begin{sloppypar}
+\begin{itemize}
+\item \texttt{r5\_certify.py}, data \texttt{r5\_F\_n20001.txt} (the $114$ integers $N_j$), output \texttt{r5\_certify\_output.txt} (blind reconstruction). Theorem~\ref{thmC}(a): both runs of \S\ref{sec:certA}. Usage: \texttt{python3 r5\_certify.py 20001 r5\_F\_n20001.txt [D p0 p1 step]}.
+\item \texttt{r5\_verify\_full.py} (blind reconstruction), with \texttt{r5\_F\_n20001\_values.txt}, the same data written as the decimals $N_j/10^6$, which is the input format of this script, and output \texttt{r5\_verify\_full\_output.txt} (run for this paper). The $60$-digit full-level cross-check of \S\ref{sec:certA}. Usage: \texttt{python3 r5\_verify\_full.py 20001 r5\_F\_n20001\_values.txt 1000000 1 21/20 111/100 139/125 5561/5000}.
+\item \texttt{cert\_upper.py}, \texttt{cert\_table.py}, data \texttt{results\_crossover\_n1000.json}, \texttt{testfun\_asym\_n2000.json}, \texttt{testfun\_asym\_n4000.json} (original write-up); outputs \texttt{cert\_upper\_*.txt} and \texttt{cert\_table\_output.txt}. Theorem~\ref{thmC}(b), Table~\ref{tab:cover} and the covers by functions on $\Om_{2000}$. Each data file maps an optimization parameter $p$ to an array of $n+1$ values $G(k)$.
+\item \texttt{cert\_table\_exact.py}, output \texttt{cert\_table\_exact.txt} (new for this paper \newinpaper). Table~\ref{tab:U} with $p$ entered as an exact decimal.
+\item \texttt{check\_A5.py}, output \texttt{check\_A5.txt} (hostile audit). Outward rounding, the level formula against brute force, binary64 endpoints, and the independent $40$-digit re-certification of Table~\ref{tab:cover}. The data path in line 13 is set to the current directory.
+\item \texttt{r2\_condC\_check.py}, \texttt{r2\_chain\_check.py}, \texttt{r2\_numerics.py} with outputs (blind reconstruction). Theorem~\ref{thmA}: the ball-arithmetic check of \eqref{eq:condC} at $\eta=\frac12$; inequality \eqref{eq:R21} on $15000$ random admissible $g$ (minimum slack $1.0\cdot10^{-10}\ge0$); the local search of Remark~\ref{rem:limits}.
+\item \texttt{check\_A2.py}, outputs \texttt{check\_A2.txt} and \texttt{check\_A2\_closed\_forms.txt} (hostile audit). Remark~\ref{rem:original}: whole-range certificates of (i) and (ii), $\eta_*$ and the closed forms.
+\item \texttt{check\_A7a.py}, output \texttt{check\_A7a.txt} (hostile audit). Lemma~\ref{lem:jensen} against numerical differentiation (maximum error $3.5\cdot10^{-30}$ on $200$ affine functions) and the constant $\log2-\frac32$.
+\item \texttt{check\_A1.py}, \texttt{r1\_r4\_numerics.py} with outputs (hostile audit, blind reconstruction). $\sigma$ to $50$ digits, zeros of $N_\alpha$, $s_{p'}$ and $1/s_p$.
+\item \texttt{r6\_check.py}, output \texttt{r6\_check\_output.txt} (blind reconstruction). Remark~\ref{rem:boolean}(c).
+\item \texttt{check\_misc.txt} (hostile audit, output only): the numbers of Remark~\ref{rem:boolean}(b) and the slope $0.36481858$ of $1/\E|Z|^p$ in \S\ref{sec:open}.
+\item Numerical evidence of \S\ref{sec:open} (original write-up): \texttt{ratio.py} (exact evaluation of $R_p$ and its gradient on block-symmetric functions), \texttt{search\_full.py}, \texttt{search\_blocks.py}, \texttt{crossover\_sym.py}, \texttt{continuation.py}, \texttt{push\_crossover.py}, \texttt{mixed\_test.py}, \texttt{gauss1d.py}, \texttt{stopped\_walk.py}, the logs \texttt{log\_*.txt}, the result files \texttt{results\_*.json} and \texttt{testfun\_n2000.json}, and \texttt{stopped\_walk\_output.txt} (run for this paper). The data files of Theorem~\ref{thmC}(b) were produced by \texttt{crossover\_sym.py} and \texttt{push\_crossover.py}.
+\item Numerical evidence (hostile audit and blind reconstruction): \texttt{search\_small\_n.py} with \texttt{search\_small\_n.txt}; \texttt{r3\_small\_n.py}, \texttt{r5\_search.py}, \texttt{r5\_gauss.py}, \texttt{r5\_cube.py} with \texttt{r3\_small\_n\_output.txt} and \texttt{r5\_exploration\_output.txt}. The output path of \texttt{r5\_cube.py} is set to the current directory.
+\end{itemize}
+\end{sloppypar}
+The certification scripts need Python~3 with \texttt{mpmath} (part~(b)) or \texttt{python-flint} (part~(a)); the searches also need \texttt{numpy} and \texttt{scipy}.
+
+\appendix
+\section{Proof of \texorpdfstring{Proposition~\ref{propE}}{Proposition E}}\label{app:ceiling}
+We follow the blind reconstruction. No regularity or measurability of $M$ is needed.
+
+\emph{(a) A discrete consequence of \eqref{eq:E1}--\eqref{eq:E3}.} Let $\eps_1,\eps_2,\dots$ be independent Rademacher signs and $a_k=a_k(\eps_1,\dots,\eps_k)$ arbitrary real functions. Set $X_0=U_0=0$, $X_{k+1}=X_k+a_k\eps_{k+1}$ and $U_{k+1}=\sqrt{U_k^2+a_k^2}$. Condition \eqref{eq:E1} at $(X_k,a_k,U_k)$ says exactly that $\E[M(X_{k+1},U_{k+1})\mid\eps_1,\dots,\eps_k]\le M(X_k,U_k)$. All variables take finitely many values, so there are no integrability issues, and by \eqref{eq:E3} and \eqref{eq:E2},
+\begin{equation}\label{eq:R41}
+C\,\E\big[|X_N|^p-\kappa^{-p}U_N^p\big]\le\E M(X_N,U_N)\le M(0,0)\le0,\qquad\text{so}\qquad\E|X_N|^p\le\kappa^{-p}\E U_N^p .
+\end{equation}
+
+\emph{(b) A Brownian test.} Let $B$ be a standard Brownian motion with $B_0=0$. Fix $a\in(0,s_p)$ and let $\tau=\inf\{t\ge1:|B_t|\ge a\sqrt t\}$. The function $V(x,t)=t^{p/2}N_p(x/\sqrt t)$ satisfies $V_t+\frac12V_{xx}=\frac12t^{p/2-1}(N_p''-yN_p'+pN_p)(y)=0$, $y=x/\sqrt t$. On the event $\{|B_1|<a\}$, the process $V(B_{t\wedge\tau\wedge T},t\wedge\tau\wedge T)$, $1\le t\le T$, stays in the compact set $\{|x|\le a\sqrt t,\ 1\le t\le T\}$, so it is a bounded martingale. There $V\ge N_p(a)t^{p/2}$ with $N_p(a)>0$, and $V(B_1,1)\le1$, by Lemma~\ref{lem:zeros}(c). Hence $N_p(a)\E[(\tau\wedge T)^{p/2};|B_1|<a]\le1$, and on $\{|B_1|\ge a\}$ we have $\tau=1$. Letting $T\to\infty$ gives $\tau<\infty$ almost surely and $\E\tau^{p/2}\le1+1/N_p(a)<\infty$. By continuity $|B_\tau|\ge a\sqrt\tau$.
+
+\emph{(c) Transfer to \eqref{eq:R41}.} Fix $T>1$ and $h>0$. Embed the simple random walk with step $h$ into $B$: $T^h_0=0$, $T^h_{k+1}=\inf\{t>T^h_k:|B_t-B_{T^h_k}|=h\}$, $X^h_k=B_{T^h_k}$. The increments of $T^h$ are independent with mean $h^2$ and variance $\frac23h^4$, so by Doob's inequality $\sup_{k\le T/h^2}|T^h_k-kh^2|\to0$ in probability as $h\to0$, and $Z^h(t):=X^h_{\lfloor t/h^2\rfloor}\to B$ uniformly on $[0,T]$ in probability. Let
+\[
+\sigma_h=\min\big\{k\ge\lceil h^{-2}\rceil:|X^h_k|\ge ah\sqrt k\big\}\wedge\lfloor T/h^2\rfloor,
+\]
+a stopping time of the walk. The choice $a_k=h\mathbf 1_{k<\sigma_h}$ in \eqref{eq:R41}, with $N=\lfloor T/h^2\rfloor$, gives
+\begin{equation}\label{eq:walk}
+\E|X^h_{\sigma_h}|^p\le\kappa^{-p}\E(h^2\sigma_h)^{p/2}.
+\end{equation}
+Almost surely $|B_1|\ne a$ and $|B_T|\ne a\sqrt T$, and if $\tau<T$ the path enters $\{|x|>a\sqrt t\}$ at times arbitrarily close to $\tau$ after $\tau$. The last fact follows from the strong Markov property and $\limsup_{s\downarrow0}W_s/s=\infty$ for a Brownian motion $W$ (Blumenthal's $0$--$1$ law), since $a\sqrt{\tau+s}-a\sqrt\tau\le\frac a2s$ for $\tau\ge1$. Along a sequence $h\to0$ with almost sure uniform convergence $Z^h\to B$, these facts give $h^2\sigma_h\to\tau\wedge T$ and then $X^h_{\sigma_h}\to B_{\tau\wedge T}$ almost surely. The family $|X^h_{\sigma_h}|^p\le\max_{k\le T/h^2}|X^h_k|^p$ is bounded in $L^{2/p}$, since $\E\max_{k\le T/h^2}|X^h_k|^2\le4T$ by Doob's inequality, so it is uniformly integrable; and $h^2\sigma_h\le T$. Passing to the limit in \eqref{eq:walk},
+\[
+\E|B_{\tau\wedge T}|^p\le\kappa^{-p}\E(\tau\wedge T)^{p/2}.
+\]
+
+\emph{(d) $T\to\infty$.} We have $\E|B_{\tau\wedge T}|^p\ge a^p\E[\tau^{p/2};\tau\le T]$ and $\E(\tau\wedge T)^{p/2}\le\E[\tau^{p/2};\tau\le T]+\E[\tau^{p/2};\tau>T]$, where the last term tends to $0$ by (b). Hence $a^p\E\tau^{p/2}\le\kappa^{-p}\E\tau^{p/2}$ with $\E\tau^{p/2}\ge1$, so $\kappa\le1/a$. Since $a<s_p$ was arbitrary, $\kappa\le1/s_p$. Davis' theorem \cite{Dav76} is used only to identify $s_p$ as the sharp constant in $\|B_\tau\|_p\le s_p\|\tau^{1/2}\|_p$; the argument above proves the direction that is needed. \qed
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{DIRX26}
+
+\bibitem[BELP08]{BELP08} L.~Ben-Efraim and F.~Lust-Piquard, \emph{Poincar\'e type inequalities on the discrete cube and in the CAR algebra}, Probab. Theory Related Fields \textbf{141} (2008), no.~3--4, 569--602.
+
+\bibitem[BG99]{BG99} S.~G.~Bobkov and F.~G\"otze, \emph{Discrete isoperimetric and Poincar\'e-type inequalities}, Probab. Theory Related Fields \textbf{114} (1999), no.~2, 245--277.
+
+\bibitem[Dav76]{Dav76} B.~Davis, \emph{On the $L^p$ norms of stochastic integrals and other martingales}, Duke Math. J. \textbf{43} (1976), no.~4, 697--704.
+
+\bibitem[DLMF]{DLMF} F.~W.~J.~Olver, A.~B.~Olde Daalhuis, D.~W.~Lozier, B.~I.~Schneider, R.~F.~Boisvert, C.~W.~Clark, B.~R.~Miller, B.~V.~Saunders, H.~S.~Cohl and M.~A.~McClain (eds.), \emph{NIST Digital Library of Mathematical Functions}, Chapter~13, \texttt{https://dlmf.nist.gov/13}.
+
+\bibitem[DIR26]{DIR26} P.~Durcik, P.~Ivanisvili and J.~Roos, \emph{Sharp isoperimetric inequalities on the Hamming cube near the critical exponent}, Adv. Math. \textbf{503} (2026), Paper No.~111264, doi:10.1016/j.aim.2026.111264; arXiv:2407.12674.
+
+\bibitem[DIRX26]{DIRX26} P.~Durcik, P.~Ivanisvili, J.~Roos and X.~Xie, \emph{Sharp isoperimetric inequalities on the Hamming cube II: The critical exponent}, preprint, 2026, arXiv:2602.20462.
+
+\bibitem[INV17]{INV17} P.~Ivanisvili, F.~Nazarov and A.~Volberg, \emph{Hamming cube and martingales}, C. R. Math. Acad. Sci. Paris \textbf{355} (2017), no.~10, 1072--1076, doi:10.1016/j.crma.2017.09.013.
+
+\bibitem[INV18]{INV18} P.~Ivanisvili, F.~Nazarov and A.~Volberg, \emph{Square functions and the Hamming cube: duality}, Discrete Anal. \textbf{2018}, Paper No.~1, 18~pp., doi:10.19086/da.3113; arXiv:1706.01930.
+
+\bibitem[KP20]{KP20} J.~Kahn and J.~Park, \emph{An isoperimetric inequality for the Hamming cube and some consequences}, Proc. Amer. Math. Soc. \textbf{148} (2020), no.~10, 4213--4224; arXiv:1909.04274.
+
+\bibitem[Led96]{Led96} M.~Ledoux, \emph{Isoperimetry and Gaussian analysis}, in: Lectures on Probability Theory and Statistics (Saint-Flour, 1994), Lecture Notes in Math. \textbf{1648}, Springer, Berlin, 1996, 165--294.
+
+\bibitem[Tal93]{Tal93} M.~Talagrand, \emph{Isoperimetry, logarithmic Sobolev inequalities on the discrete cube, and Margulis' graph connectivity theorem}, Geom. Funct. Anal. \textbf{3} (1993), no.~3, 295--314.
+
+\end{thebibliography}
+
+\end{document}

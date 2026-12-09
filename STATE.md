@@ -1038,6 +1038,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Hostile A (05:40 PT): no fatal; A1, A7, ceiling, Boolean VALID; A2, A5 VALID WITH FIXES (radius certified on all of (1,2) by the auditor);
   serious S1: the ceiling is implicit in INV18 §3.2. Blind A (06:13 PT; level 1): R1–R6 proved (η₀ = 1/3 for all p; own certified function on
   {−1,1}^20001). **VERIFIED → N205 PARTIAL (modest)** (06:14 PT; AUDIT.md; problems.yaml, sheet, NOTE updated; README rebuilt). Paper writer launched.
+  Paper v1 drafted (06:52 PT; 14 pp.; md5 8744af80… / ec8e0663…; clean build; flagged unaudited new claims: gain (2−p)/8·E g² in
+  Theorem A, s_p·s_{p'} ≤ 1, U(1.1122) = 0.99981, κ_p ≤ 0.99764 on [1.11, 1.112]; p = 1 bound 0.63661 (2/π rounded down); Theorem B Case 1b with
+  radius 1/3; Appendix A step (c); two script paths changed); source, STATUS, code committed, main.pdf held back; paper audits launched.
 - bonnesen-constant-sections (N110, constant maximal sections + constant projections in ℝ³): note-writer + constructor A (bc-4d15d9bf…).
   Mechanisms: bodies of revolution; exact second-order perturbation near the ball (the odd part is invisible to first order).
   Constructor A done (04:45 PT; unaudited): open; Theorem 1 (M_K ≡ P_K pointwise ⟹ ball, d ≥ 3, no regularity); Theorem 2 (a mirror

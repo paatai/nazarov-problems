@@ -1,0 +1,4 @@
+n=1: min KP slack = +0.000e+00; min over f, p in [2beta,2] of E|grad f|^p-(1-|Ef|^p) = +0.000e+00; largest grid p<2beta with a Boolean violation: None
+n=2: min KP slack = +0.000e+00; min over f, p in [2beta,2] of E|grad f|^p-(1-|Ef|^p) = +0.000e+00; largest grid p<2beta with a Boolean violation: None
+n=3: min KP slack = +0.000e+00; min over f, p in [2beta,2] of E|grad f|^p-(1-|Ef|^p) = +0.000e+00; largest grid p<2beta with a Boolean violation: 0.8280955697297959
+n=4: min KP slack = +0.000e+00; min over f, p in [2beta,2] of E|grad f|^p-(1-|Ef|^p) = +0.000e+00; largest grid p<2beta with a Boolean violation: 0.8280955697297959

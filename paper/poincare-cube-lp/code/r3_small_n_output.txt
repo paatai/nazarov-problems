@@ -1,0 +1,21 @@
+n=2 p=1.05: numerical inf R_p ~ 1.000000
+n=2 p=1.20: numerical inf R_p ~ 1.000000
+n=2 p=1.40: numerical inf R_p ~ 1.000000
+n=2 p=1.60: numerical inf R_p ~ 1.000000
+n=2 p=1.80: numerical inf R_p ~ 1.000000
+n=2 p=1.95: numerical inf R_p ~ 1.000000
+n=3 p=1.05: numerical inf R_p ~ 1.000000
+n=3 p=1.20: numerical inf R_p ~ 1.000000
+n=3 p=1.40: numerical inf R_p ~ 1.000000
+n=3 p=1.60: numerical inf R_p ~ 1.000000
+n=3 p=1.80: numerical inf R_p ~ 1.000000
+n=3 p=1.95: numerical inf R_p ~ 1.000000
+n=4 p=1.05: numerical inf R_p ~ 1.090984
+n=4 p=1.20: numerical inf R_p ~ 1.024364
+n=4 p=1.40: numerical inf R_p ~ 1.000000
+n=4 p=1.60: numerical inf R_p ~ 1.000000
+n=4 p=1.80: numerical inf R_p ~ 1.000000
+n=4 p=1.95: numerical inf R_p ~ 1.000000
+
+NOTE: the dictator x_1 gives R_p = 1 exactly, so inf R_p <= 1 always; the two n=4 values above 1
+(p=1.05, 1.20) are Nelder-Mead non-convergence in 16 dimensions, not information about kappa_{p,4}.
