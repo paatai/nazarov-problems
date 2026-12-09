@@ -1,0 +1,3 @@
+max ratio in (i)  [must be <= 1]: 0.30133379156139634
+max ratio in (ii) [must be <= 1]: 0.4543565480461737
+max ratio |int_E|f|^2 - mu(H) int_E1|f|^2| / (||w|| ||f||_4^2) [must be <= 1]: 0.9655287200771951

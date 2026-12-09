@@ -941,6 +941,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Sidon sets); Proposition F (uniform constants for E = {D₁x ∈ F₁} ∩ {D₂x ∈ H}, F₁ a union of k₁ arcs, H arbitrary, D₁ | D₂ ≥ 2 diam Λ — outside
   Theorem 1.5); Proposition C (computer-assisted: progressions in test-case unions ≤ 9 terms, sharp; c_{9.1}(1/4) ≤ 2.12·10⁻¹⁵); missing: an assembly
   lemma (⇔ Q9.1). Hostile B (bc-595bb3cf…) and blind B (bc-02dccbdd…; blind_statements_B.md) launched 02:25 PT.
+  Blind B (02:44 PT; level 2): R1 (padding reduction), R2 (Prop F, from Theorem 1.5 and Lemmas 2.2(b), 2.4 only), R3 (a) hand proof + exhaustive
+  checks, (b) ball arithmetic 2.12111·10⁻¹⁵ ± 10⁻³⁵; own 26-element witness gives c_{9.1}(1/4) ≤ 1.389·10⁻¹⁶; none false. Protocol note: the blind
+  inadvertently saw NOTE.md §§4–7 (first-pass summary, no second-pass proofs) and states it did not use it. Hostile B running.
   N138 constructor B done (01:44 PT; unaudited): **Theorem A — two-block sets Λ₁ < Λ₂ in cosets α+ℤ, β+ℤ satisfy ∫_I|f| ≥ W(a)/313.5 uniformly**
   (answers the paper's Question 7.1); Theorem D: any lattice run carries weighted mass ≤ 260·∫_I|f|; Corollary E: k runs ⇒ ρ ≥ 1/(260k), near-
   extremals need ≥ 1/(260ρ) − 1 non-integer gaps; method: Ingham absorption, contour identity, MPS duals cut off at z = −1; open: uniformity in k

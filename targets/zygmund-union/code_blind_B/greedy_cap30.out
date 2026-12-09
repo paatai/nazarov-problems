@@ -1,0 +1,14 @@
+  |S|=16 add  23 to S2: lambda_min = 1.897570e-16
+  |S|=17 add  32 to S2: lambda_min = 1.678106e-16
+  |S|=18 add  40 to S1: lambda_min = 1.548121e-16
+  |S|=19 add  49 to S2: lambda_min = 1.494355e-16
+  |S|=20 add  58 to S1: lambda_min = 1.460577e-16
+  |S|=21 add  71 to S2: lambda_min = 1.441511e-16
+  |S|=22 add  83 to S1: lambda_min = 1.426183e-16
+  |S|=23 add  91 to S2: lambda_min = 1.413853e-16
+  |S|=24 add 107 to S1: lambda_min = 1.406472e-16
+  |S|=25 add 105 to S2: lambda_min = 1.396027e-16
+  |S|=26 add 119 to S2: lambda_min = 1.388815e-16
+RESULT S1 = [-10, 0, 1, 4, 6, 13, 21, 40, 58, 83, 107]
+RESULT S2 = [-8, -4, 2, 3, 5, 7, 8, 15, 23, 32, 49, 71, 91, 105, 119]
+RESULT lambda_min = 1.3888146263e-16   1/lambda = 7.200385e+15
