@@ -1,0 +1,29 @@
+# sphere_direct.py (hostile audit C), mp.dps=25, direct angular quadrature only
+d=2 s=1.2 beta=0.2: phi<0 on (0,1) grid: True; phi>0 on (1,inf) grid: True; phi(h)/h=-0.6283185307 vs -beta*om/d=-0.6283185307; phi(1)=3.20283733706172 vs closed form (Lemma 1.2) 3.20283733706172
+   D(rho)/omega at rho=1.0001:1.0192077, 1.001:1.0179086, 1.01:1.0117152, 1.1:0.99111377, 1.5:0.9739526, 2.0:0.97306388, 3.0:0.97730061, 5.0:0.98400598, 20.0:0.99526782, 1000.0:0.99990011; 2phi(1)/omega=1.0194948; min D>0: True
+   [phi(u)+phi(1/u)-2phi(1)]/delta^(1-beta) at delta=1e-2,1e-3,1e-4: -6.81192, -6.79943, -6.79775
+d=2 s=1.5 beta=0.5: phi<0 on (0,1) grid: True; phi>0 on (1,inf) grid: True; phi(h)/h=-1.570796327 vs -beta*om/d=-1.570796327; phi(1)=3.70814935460274 vs closed form (Lemma 1.2) 3.70814935460274
+   D(rho)/omega at rho=1.0001:1.1728011, 1.001:1.1570931, 1.01:1.1125284, 1.1:1.015122, 1.5:0.94749454, 2.0:0.93939398, 3.0:0.94638684, 5.0:0.96124624, 20.0:0.98825816, 1000.0:0.99975031; 2phi(1)/omega=1.1803406; min D>0: True
+   [phi(u)+phi(1/u)-2phi(1)]/delta^(1-beta) at delta=1e-2,1e-3,1e-4: -8.40418, -8.38895, -8.38719
+d=2 s=1.8 beta=0.8: phi<0 on (0,1) grid: True; phi>0 on (1,inf) grid: True; phi(h)/h=-2.513274123 vs -beta*om/d=-2.513274123; phi(1)=6.50340569095934 vs closed form (Lemma 1.2) 6.50340569095934
+   D(rho)/omega at rho=1.0001:1.8010234, 1.001:1.6449037, 1.01:1.4070121, 1.1:1.0985734, 1.5:0.93662252, 2.0:0.91361111, 3.0:0.91909639, 5.0:0.93991975, 20.0:0.98135383, 1000.0:0.99960056; 2phi(1)/omega=2.0700983; min D>0: True
+   [phi(u)+phi(1/u)-2phi(1)]/delta^(1-beta) at delta=1e-2,1e-3,1e-4: -14.5296, -14.5178, -14.5165
+d=3 s=2.5 beta=0.5: phi<0 on (0,1) grid: True; phi>0 on (1,inf) grid: True; phi(h)/h=-2.094395102 vs -beta*om/d=-2.094395102; phi(1)=8.88576587631673 vs closed form (Lemma 1.2) 8.88576587631673
+   D(rho)/omega at rho=1.0001:1.4010557, 1.001:1.3737761, 1.01:1.2972833, 1.1:1.1327406, 1.5:1.0095138, 2.0:0.98189025, 3.0:0.97358085, 5.0:0.97745538, 20.0:0.99237882, 1000.0:0.99983362; 2phi(1)/omega=1.4142136; min D>0: True
+   [phi(u)+phi(1/u)-2phi(1)]/delta^(1-beta) at delta=1e-2,1e-3,1e-4: -27.2646, -27.2329, -27.2278
+d=3 s=2.9 beta=0.9: phi<0 on (0,1) grid: True; phi>0 on (1,inf) grid: True; phi(h)/h=-3.769911184 vs -beta*om/d=-3.769911184; phi(1)=33.6707563621651 vs closed form (Lemma 1.2) 33.6707563621651
+   D(rho)/omega at rho=1.0001:3.2640501, 1.001:2.7251187, 1.01:2.0693723, 1.1:1.3786244, 1.5:1.0454176, 2.0:0.97994539, 3.0:0.95769577, 5.0:0.96140021, 20.0:0.98642311, 1000.0:0.99970058; 2phi(1)/omega=5.3588673; min D>0: True
+   [phi(u)+phi(1/u)-2phi(1)]/delta^(1-beta) at delta=1e-2,1e-3,1e-4: -75.7588, -75.7326, -75.7293
+d=4 s=3.5 beta=0.5: phi<0 on (0,1) grid: True; phi>0 on (1,inf) grid: True; phi(h)/h=-2.4674011 vs -beta*om/d=-2.4674011; phi(1)=15.532659694445 vs closed form (Lemma 1.2) 15.532659694445
+   D(rho)/omega at rho=1.0001:1.5557539, 1.001:1.5185674, 1.01:1.4157189, 1.1:1.2009301, 1.5:1.0423023, 2.0:1.0037355, 3.0:0.98733298, 5.0:0.98559165, 20.0:0.99443964, 1000.0:0.99987528; 2phi(1)/omega=1.5737875; min D>0: True
+   [phi(u)+phi(1/u)-2phi(1)]/delta^(1-beta) at delta=1e-2,1e-3,1e-4: -57.246, -57.2244, -57.2152
+d=5 s=4.3 beta=0.3: phi<0 on (0,1) grid: True; phi>0 on (1,inf) grid: True; phi(h)/h=-1.579136704 vs -beta*om/d=-1.579136704; phi(1)=16.9663700018474 vs closed form (Lemma 1.2) 16.9663700018474
+   D(rho)/omega at rho=1.0001:1.2863996, 1.001:1.2761657, 1.01:1.2363796, 1.1:1.1279423, 1.5:1.0338663, 2.0:1.0087339, 3.0:0.99680728, 5.0:0.99408416, 20.0:0.99739155, 1000.0:0.99994016; 2phi(1)/omega=1.2892895; min D>0: True
+   [phi(u)+phi(1/u)-2phi(1)]/delta^(1-beta) at delta=1e-2,1e-3,1e-4: -91.8977, -92.1579, -92.1575
+## (B) root kappa* by direct summation
+d=2 s=1.5 lam=2: Psi(kappa_H)=12.54516269; decreasing on 11-pt grid: True; kappa*=1.12883239852 vs constructor 1.12883239851778; diff=4.0e-15; in (1,1+beta): True; Psi(1)=1.844197848
+d=2 s=1.5 lam=10: Psi(kappa_H)=5.042005773; decreasing on 11-pt grid: True; kappa*=1.34729310622 vs constructor 1.34729310621853; diff=-3.54e-16; in (1,1+beta): True; Psi(1)=3.041433094
+d=3 s=2.5 lam=2: Psi(kappa_H)=17.83091515; decreasing on 11-pt grid: True; kappa*=1.22376347013 vs constructor 1.22376347013058; diff=-2.13e-15; in (1,1+beta): True; Psi(1)=5.278166383
+d=3 s=2.5 lam=4: Psi(kappa_H)=11.5248024; decreasing on 11-pt grid: True; kappa*=1.34766861477 vs constructor 1.34766861477333; diff=7.01e-15; in (1,1+beta): True; Psi(1)=6.932106307
+d=3 s=2.9 lam=1.5: Psi(kappa_H)=49.39787989; decreasing on 11-pt grid: True; kappa*=1.64247718852 vs constructor 1.64247718852005; diff=7.59e-15; in (1,1+beta): True; Psi(1)=29.06335975
+d=2 s=1.2 lam=1.1: Psi(kappa_H)=108.2623991; decreasing on 11-pt grid: True; kappa*=1.00113599782 vs constructor 1.00113599781939; diff=-1.95e-15; in (1,1+beta): True; Psi(1)=0.208967142

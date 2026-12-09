@@ -2,7 +2,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
 \usepackage[hidelinks,hypertexnames=false]{hyperref}
-\hypersetup{pdftitle={Reflectionless measures for Riesz transforms of codimension smaller than one: product measures},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\hypersetup{pdftitle={Reflectionless measures for Riesz transforms of codimension smaller than one: product measures and concentric spheres},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
 
 \numberwithin{equation}{section}
 \newtheorem{theorem}[equation]{Theorem}
@@ -34,20 +34,23 @@
 \newcommand{\LipR}{\mathrm{Lip}_0(\mathbb{R})}
 \newcommand{\Lipd}{\mathrm{Lip}_0(\mathbb{R}^d)}
 \newcommand{\cH}{\mathcal{H}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cG}{\mathcal{G}}
 \newcommand{\one}{\mathbf{1}}
 
 \begin{document}
 
-\title[Reflectionless product measures]{Reflectionless measures for Riesz transforms of codimension smaller than one: product measures}
+\title[Reflectionless product measures and concentric spheres]{Reflectionless measures for Riesz transforms of codimension smaller than one: product measures and concentric spheres}
 
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
 
 \subjclass[2020]{Primary 42B20; Secondary 28A75, 31B15}
 
-\keywords{Reflectionless measures, Riesz transform, codimension smaller than one, product measures, periodic configurations, half-spaces, fractional Laplacian}
+\keywords{Reflectionless measures, Riesz transform, codimension smaller than one, product measures, periodic configurations, half-spaces, fractional Laplacian, concentric spheres, self-similar measures, Mellin transform}
 
 \begin{abstract}
-Jaye, Nazarov, Reguera and Tolsa list three examples of reflectionless measures for the $s$-Riesz transform in $\R^d$, $d-1<s<d$: the Lebesgue measure, the surface measure of a hyperplane, and the sum of the surface measures of equally spaced parallel hyperplanes. They add that a full description of the reflectionless measures remains an interesting open problem. We do not give such a description, and the problem remains open. We study product measures $\mu=m_{d-1}\otimes\nu$, which are the measures invariant under the translations parallel to a hyperplane, and prove that $\mu$ is reflectionless if and only if $\nu$ is reflectionless on the line for the kernel $\sign(t)|t|^{-\beta}$, $\beta=s-d+1$. With this reduction we show that the three examples are a small part of the picture. Equally spaced hyperplanes with two alternating weights are reflectionless (a folklore example). There is an explicit one-parameter family of reflectionless periodic configurations of hyperplanes that are not equally spaced. Near the equally spaced configuration, the reflectionless $N$-periodic configurations of weighted hyperplanes form a real-analytic manifold of dimension $N+1$, for every $N$. Consequently, in a sense made precise in Corollary~E, no finite list of finitely parametrized families contains all reflectionless product measures. The measure $(x_d)_+^{(s-d+1)/2}\dd m_d$ on a half-space is reflectionless; the identity behind this is the classical fact that $x_+^\sigma$ is $\sigma$-harmonic on the half-line. The surface measure of a hyperplane plus an explicit density on a parallel half-space is reflectionless, so there are reflectionless measures that are neither absolutely continuous nor singular, and there are reflectionless configurations of parallel hyperplanes with geometric positions and weights that accumulate at a hyperplane. In the other direction, a reflectionless product measure supported in a slab, or in a half-space under a moment condition at infinity, is a multiple of the surface measure of one hyperplane, and a product measure whose field is constant Lebesgue-almost everywhere is a multiple of the Lebesgue measure. We also give a product measure on a half-space whose Riesz field vanishes on the whole open half-space but which is not reflectionless. Whether every reflectionless product measure with full support is a multiple of the Lebesgue measure, which growth rates at infinity are possible for reflectionless product measures supported in a half-space, and whether one of the two hyperplanes bounding a gap of the support must carry a nonzero multiple of its surface measure, remain open.
+Jaye, Nazarov, Reguera and Tolsa list three examples of reflectionless measures for the $s$-Riesz transform in $\R^d$, $d-1<s<d$: the Lebesgue measure, the surface measure of a hyperplane, and the sum of the surface measures of equally spaced parallel hyperplanes. They add that a full description of the reflectionless measures remains an interesting open problem. We do not give such a description, and the problem remains open. We study product measures $\mu=m_{d-1}\otimes\nu$, which are the measures invariant under the translations parallel to a hyperplane, and prove that $\mu$ is reflectionless if and only if $\nu$ is reflectionless on the line for the kernel $\sign(t)|t|^{-\beta}$, $\beta=s-d+1$. With this reduction we show that the three examples are a small part of the picture. Equally spaced hyperplanes with two alternating weights are reflectionless (a folklore example). There is an explicit one-parameter family of reflectionless periodic configurations of hyperplanes that are not equally spaced. Near the equally spaced configuration, the reflectionless $N$-periodic configurations of weighted hyperplanes form a real-analytic manifold of dimension $N+1$, for every $N$. Consequently, in a sense made precise in Corollary~E, no finite list of finitely parametrized families contains all reflectionless product measures. The measure $(x_d)_+^{(s-d+1)/2}\dd m_d$ on a half-space is reflectionless; the identity behind this is the classical fact that $x_+^\sigma$ is $\sigma$-harmonic on the half-line. The surface measure of a hyperplane plus an explicit density on a parallel half-space is reflectionless, so there are reflectionless measures that are neither absolutely continuous nor singular, and there are reflectionless configurations of parallel hyperplanes with geometric positions and weights that accumulate at a hyperplane. In the other direction, a reflectionless product measure supported in a slab, or in a half-space under a moment condition at infinity, is a multiple of the surface measure of one hyperplane, and a product measure whose field is constant Lebesgue-almost everywhere is a multiple of the Lebesgue measure. We also give a product measure on a half-space whose Riesz field vanishes on the whole open half-space but which is not reflectionless. Beyond product measures, for every $\lambda>1$ there is an exponent $\kappa^*(\lambda)$, unique in an explicit range, for which the sum over $j\in\Z$ of the surface measures of the spheres of radius $\lambda^j$ centred at the origin, with weights $\lambda^{j\kappa^*(\lambda)}$, is reflectionless. These measures are not images of product measures under rigid motions, and their growth exponents at infinity fill the interval $(d,s+1)$. For product measures $m_{d-1}\otimes\nu$ with $\nu$ self-similar on a half-line, we prove, under a mild energy condition when the growth exponent is at least $\beta$, that reflectionlessness forces $\nu([0,R])\ge cR^{1+\beta/2}$ for large $R$, as conjectured in the second version of this paper; in particular, the hyperplanes accumulating at a hyperplane have growth exponents in $(d+\frac\beta2,d+\beta)$. Whether every reflectionless product measure with full support is a multiple of the Lebesgue measure, which growth rates at infinity are possible for reflectionless product measures supported in a half-space that are not self-similar, and whether one of the two hyperplanes bounding a gap of the support must carry a nonzero multiple of its surface measure, remain open.
 \end{abstract}
 
 \maketitle
@@ -65,7 +68,7 @@ Examples of diffuse measures with restricted growth at infinity that are reflect
 \end{quote}
 Here Theorem~4.1 of \cite{JNRT} (p.~14) is the main estimate of the memoir. For a finite measure $\mu$ with bounded $s$-densities that satisfies the testing condition $|\langle R(f\mu),1\rangle_\mu|\le\|f\|_{L^2(\mu)}\mu(\R^d)^{1/2}$ for all $f\in\Lipd$ with $\int f\dd\mu=0$, it bounds the sum $\sum_Q D_\mu(Q)^2\mu(Q)$ over dyadic cubes $Q$, where $D_\mu(Q)$ is the $s$-density of $\mu$ in $Q$, by $C\mu(\R^d)$.
 
-The passage lists examples (``include''); it gives no proofs, and it does not assert or conjecture that the list is complete. Accordingly, nothing in this paper disproves a conjecture of \cite{JNRT}. We do not give a full description of the reflectionless measures. We study the measures that are invariant under the translations parallel to a hyperplane, and show that already in this class the reflectionless measures are much more numerous than the three examples: they include configurations of parallel hyperplanes that are not equally spaced, families of every finite dimension, a measure with a power density on a half-space, measures that are neither absolutely continuous nor singular, and infinitely many hyperplanes accumulating at a hyperplane. We also prove rigidity statements, and we formulate the questions that remain open. See \S\ref{subsec:scope} for the scope.
+The passage lists examples (``include''); it gives no proofs, and it does not assert or conjecture that the list is complete. Accordingly, nothing in this paper disproves a conjecture of \cite{JNRT}. We do not give a full description of the reflectionless measures. We study the measures that are invariant under the translations parallel to a hyperplane, and show that already in this class the reflectionless measures are much more numerous than the three examples: they include configurations of parallel hyperplanes that are not equally spaced, families of every finite dimension, a measure with a power density on a half-space, measures that are neither absolutely continuous nor singular, and infinitely many hyperplanes accumulating at a hyperplane. Outside this class, we show that weighted sums of the surface measures of concentric spheres with geometric radii can be reflectionless. We also prove rigidity statements, and we formulate the questions that remain open. See \S\ref{subsec:scope} for the scope.
 
 \subsection{Definitions and notation}\label{subsec:defs}
 Throughout, $d\ge2$ and $s\in(d-1,d)$. Following \cite[\S2, p.~6]{JNRT}, a \emph{measure} on $\R^d$ is a non-atomic, non-negative, locally finite Borel measure, and $\Lipd$ is the space of compactly supported Lipschitz functions on $\R^d$. A measure $\mu$ is \emph{diffuse} if $\iint_{C\times C}|x-y|^{1-s}\dd\mu(x)\dd\mu(y)<\infty$ for every compact set $C\subset\R^d$ \cite[\S3.2, p.~9]{JNRT}. For a diffuse measure and $f,\psi\in\Lipd$,
@@ -258,13 +261,49 @@ Let $\lambda>1$ and $0<\kappa<1+\beta$, and let $\nu_{\lambda,\kappa}=\sum_{j\in
 Consequently, for $\kappa$ as in (ii), $\sum_{j\in\Z}\lambda^{-j\kappa}\cH^{d-1}|_{\{x_d=\lambda^{-j}\}}$ is a reflectionless measure for the $s$-Riesz transform, made of parallel hyperplanes in the half-space $\{x_d>0\}$ that accumulate at the hyperplane $\{x_d=0\}$.
 \end{thmL}
 
-Numerically, the exponent in (ii) is unique, lies in $(1+\frac\beta2,1+\beta)$, and tends to $1+\frac\beta2$ as $\lambda\to1$; we do not prove this (Remark~\ref{rem:L}(b)). For $\kappa=\frac\beta2$ the field of $\nu_{\lambda,\kappa}$ is constant on the atoms, but by Theorem~\ref{thm:K} the measure is not $k$-reflectionless; this is a purely atomic analogue of Proposition~\ref{prop:G} (Remark~\ref{rem:L}(a)). Finally, the periodicity in Proposition~\ref{prop:H} is not needed.
+By Theorem~\ref{thm:Q} below, the exponent in (ii) lies in $(1+\frac\beta2,1+\beta)$. Numerically, it is unique and tends to $1+\frac\beta2$ as $\lambda\to1$; we do not prove this (Remark~\ref{rem:L}(b)). For $\kappa=\frac\beta2$ the field of $\nu_{\lambda,\kappa}$ is constant on the atoms, but by Theorem~\ref{thm:K} the measure is not $k$-reflectionless; this is a purely atomic analogue of Proposition~\ref{prop:G} (Remark~\ref{rem:L}(a)). Finally, the periodicity in Proposition~\ref{prop:H} is not needed.
 
 \begin{propL}{M}[Constant field Lebesgue-almost everywhere]\label{prop:M}
 Let $\nu$ be a locally finite Borel measure on $\R$ with restricted growth. Then Lebesgue-almost every point is admissible for $\nu$, and $W_\nu$ is constant Lebesgue-almost everywhere if and only if $\nu=c\,m_1$ for some $c\ge0$. In particular, if $\nu$ is $k$-reflectionless, satisfies \eqref{eq:H1}, and $m_1$ is absolutely continuous with respect to $\nu$, then $\nu$ is a multiple of $m_1$, and $m_{d-1}\otimes\nu$ is a multiple of $m_d$.
 \end{propL}
 
 As in Proposition~\ref{prop:H}, ``Lebesgue-almost everywhere'' cannot be replaced by ``$\nu$-almost everywhere''. Proposition~\ref{prop:M} is a partial answer to Problem~\ref{prob:full}.
+
+\subsection{Concentric spheres and self-similar half-line measures}\label{subsec:thirdresults}
+The third version adds reflectionless measures that are not product measures, and a proof of the growth conjecture (Conjecture~\ref{conj:growth}) for self-similar measures on a half-line, under the hypothesis \eqref{eq:H1} when the exponent of self-similarity is at least $\beta$. For $r>0$ let $\sigma_r=\cH^{d-1}|_{\{|x|=r\}}$ be the surface measure of the sphere of radius $r$ centred at $0$, and for $\lambda>1$ and $\kappa\in\R$ let
+\[
+\mu_{\lambda,\kappa}=\sum_{j\in\Z}\lambda^{j\kappa}\sigma_{\lambda^j},\qquad\kappa_D=\frac{s+1-2d}2,\qquad\kappa_H=\kappa_D+\frac12=\frac{s+2-2d}2.
+\]
+Then $1-d<\kappa_D<\kappa_H<0$.
+
+\begin{thmL}{N}[Concentric spheres]\label{thm:N}
+Let $\lambda>1$.
+\begin{enumerate}
+\item[(i)] $\mu_{\lambda,\kappa}$ is locally finite if and only if $\kappa>1-d$. In that case it is diffuse if and only if $\kappa>\kappa_D$, it has restricted growth at infinity if and only if $\kappa<1+\beta$, and $\mu_{\lambda,\kappa}(B(0,R))$ is comparable to $R^{d-1+\kappa}$ for $R>0$.
+\item[(ii)] There is exactly one $\kappa^*(\lambda)\in(\kappa_H,1+\beta)$ for which $\mu_{\lambda,\kappa}$ is reflectionless for the $s$-Riesz transform; for the other $\kappa\in(\kappa_H,1+\beta)$ it is not reflectionless.
+\item[(iii)] $\mu_{\lambda,\kappa}$ is invariant under every orthogonal map, but under no translation by a nonzero vector. In particular, it is not the image of a product measure $m_{d-1}\otimes\nu$ under a rigid motion.
+\end{enumerate}
+\end{thmL}
+
+So the answer to Problem~\ref{prob:nonproduct} is negative. The exponent $\kappa^*(\lambda)$ is the unique zero of an explicit series $\Sigma_\lambda(\kappa)$, the radial field of $\mu_{\lambda,\kappa}$ on the unit sphere (Lemma~\ref{lem:Sigma}). For $\kappa_D<\kappa\le\kappa_H$ the measure $\mu_{\lambda,\kappa}$ is diffuse and has restricted growth at infinity, but it is not reflectionless (Remark~\ref{rem:kappaD}, which was checked only by the adversarial audit); so $\kappa^*(\lambda)$ is the only exponent $\kappa$ for which $\mu_{\lambda,\kappa}$ is a reflectionless diffuse measure with restricted growth at infinity.
+
+\begin{thmL}{P}[Growth exponents of concentric spheres]\label{thm:P}
+The function $\kappa^*$ is continuous on $(1,\infty)$, $1<\kappa^*(\lambda)<1+\beta$, $\kappa^*(\lambda)\to1$ as $\lambda\to1$, and $\kappa^*(\lambda)\to1+\beta$ as $\lambda\to\infty$. Consequently, $\kappa^*$ maps $(1,\infty)$ onto $(1,1+\beta)$, and for every $\gamma\in(d,d+\beta)$ there are a reflectionless measure $\mu$, made of concentric spheres, and $C\ge1$ with $C^{-1}R^\gamma\le\mu(B(0,R))\le CR^\gamma$ for all $R>0$.
+\end{thmL}
+
+Numerically, $\kappa^*$ is strictly increasing (Remark~\ref{rem:P}(b)); we do not prove this. The next theorem locates the exponents of Theorem~\ref{thm:L}.
+
+\begin{thmL}{Q}[The exponents of Theorem~\ref{thm:L}]\label{thm:Q}
+Let $\lambda>1$ and $0<\kappa\le1+\frac\beta2$. Then $\nu_{\lambda,\kappa}$ is not $k$-reflectionless. Consequently, every exponent $\kappa$ in Theorem~\ref{thm:L}(ii) lies in $(1+\frac\beta2,1+\beta)$, and the corresponding reflectionless measures $\sum_j\lambda^{-j\kappa}\cH^{d-1}|_{\{x_d=\lambda^{-j}\}}$ give mass comparable to $R^{d-1+\kappa}$, with $d+\frac\beta2<d-1+\kappa<d+\beta$, to the balls $B(0,R)$, $R\ge1$.
+\end{thmL}
+
+Let $\kappa>0$. A locally finite Borel measure $\nu$ on $\R$ with $\supp\nu\subset[0,\infty)$ is \emph{$\lambda$-self-similar of exponent $\kappa$} if $\nu(\lambda A)=\lambda^\kappa\nu(A)$ for every Borel set $A$. The measures $\nu_{\lambda,\kappa}$ and $t_+^{\kappa-1}\dd t$ are examples. If $\nu\ne0$ is such a measure, then $\nu([0,R])$ is comparable to $R^\kappa$ for $R>0$, and $\nu$ is not a single atom (Lemma~\ref{lem:selfsim}).
+
+\begin{thmL}{S}[Self-similar measures on a half-line]\label{thm:S}
+Let $\lambda>1$, $\kappa>0$, and let $\nu\ne0$ be $\lambda$-self-similar of exponent $\kappa$ and $k$-reflectionless. If $\kappa\ge\beta$, assume that $\nu$ satisfies \eqref{eq:H1}. Then $\kappa\ge1+\frac\beta2$, and if $\kappa=1+\frac\beta2$, then $\nu=c\,t_+^{\beta/2}\dd t$ for some $c>0$. In particular, Conjecture~\ref{conj:growth} holds for such measures, and so does its stronger form: $\nu([0,R])\ge cR^{1+\beta/2}$ for some $c>0$ and all $R\ge1$.
+\end{thmL}
+
+Theorem~\ref{thm:S} contains Theorem~\ref{thm:Q} (Section~\ref{sec:selfsim}), and it turns the formal Mellin series computation mentioned after Problem~\ref{prob:growth} in the second version into a proof. The hypothesis \eqref{eq:H1} is a genuine restriction. For a self-similar $\nu$ with $\kappa>\frac\beta2$ it is equivalent to the finiteness of the off-diagonal $\beta$-energy $\iint_{t\ne\tau}|t-\tau|^{-\beta}\dd\nu(t)\dd\nu(\tau)$ over $[1,\lambda^2)^2$ (Lemma~\ref{lem:selfsim}(b)). So Theorem~\ref{thm:S} covers, for instance, self-similar measures whose restriction to $[1,\lambda)$ consists of finitely many atoms, or has a bounded density, or is the sum of two such measures, or is Ahlfors-regular of some dimension $\gamma>\beta$; it does not cover, for $\kappa\ge\beta$, restrictions with a density comparable to $|t-t_0|^{-\gamma}$, $1-\frac\beta2\le\gamma<1$, near a point $t_0$ (Remark~\ref{rem:Dformula}(c)). For $\kappa<\beta$ Theorem~\ref{thm:S} does not need \eqref{eq:H1}; this matters for $\kappa\le\frac\beta2$, where \eqref{eq:H1} fails for every self-similar $\nu\ne0$.
 
 \subsection{Method and relation to earlier work}\label{subsec:method}
 Theorem~\ref{thm:A} is proved by integrating out the variables parallel to the hyperplane (\S\ref{sec:reduction}). The only points that need care are the interchange of this integration with the limits in the definition of the pairing, and the diagonal $t=\tau$ when $\nu$ has atoms; this is where the convention $k(0)=0$ comes from. The reduction is new as far as we can tell, but routine. Once it is available, a discrete measure $\nu=\sum_pw_p\delta_p$ is $k$-reflectionless if and only if its field takes the same value at all atoms (Corollary~\ref{cor:discrete}). For periodic configurations this becomes a finite system of equations in terms of a periodic kernel $\Phi_P$, which is a difference of Hurwitz zeta functions (Lemma~\ref{lem:periodic}). Physically, these are the equilibrium equations of a one-dimensional periodic system of weighted particles with the pair interaction $-|t|^{1-\beta}$. Theorem~\ref{thm:C} solves the system explicitly for three classes. Theorem~\ref{thm:D} solves it near the lattice by the implicit function theorem; the Jacobian is a circulant matrix whose eigenvalues are negative, except for the eigenvalue $0$ that corresponds to translations. Theorems~\ref{thm:C} and~\ref{thm:D} are new as far as we can tell, but elementary. The measures $\nu$ on the line in them with unequal gaps are not symmetric in the sense of Mattila \cite[Theorem~A]{SM}, so their reflectionlessness is not a consequence of symmetry.
@@ -273,16 +312,18 @@ Theorem~\ref{thm:F} uses the mechanism of \cite[Proposition~10.2]{JN2}: test the
 
 The identity behind Theorem~\ref{thm:I} is classical. For $\sigma\in(0,1)$ the function $x_+^\sigma$ is $\sigma$-harmonic on $(0,\infty)$, that is, $(-\Delta)^\sigma x_+^\sigma=0$ there \cite[\S2.4]{BV}; correspondingly, $(x_d)_+^\sigma$ is $\sigma$-harmonic in the half-space $\{x_d>0\}$ \cite[(2.15)]{AV}, and, by differentiation, $x_+^{\sigma-1}$ is $\sigma$-harmonic on $(0,\infty)$ as well \cite[Difference~2.8]{AV}. The derivative of the field $W_\nu$ is a positive multiple of $(-\Delta)^{\beta/2}\nu$ in the sense of distributions (Lemma~\ref{lem:derivative}), so, with $\sigma=\beta/2$, these facts say that the fields of $t_+^{\beta/2}\dd t$ and of $t_+^{\beta/2-1}\dd t$ are constant on $(0,\infty)$, which is Theorem~\ref{thm:I}(ii) without the value of the constant and Proposition~\ref{prop:G}(i) (Remark~\ref{rem:classical}). We give a direct proof with Beta integrals. What is new, as far as we can tell, is the reading of these identities in terms of reflectionless measures: through the pointwise criterion and Theorem~\ref{thm:A}, the first gives a reflectionless measure for the $s$-Riesz transform on a half-space, and the second does not give one, because \eqref{eq:H1} fails at the boundary. The density $c_\beta t^{\beta/2}(1+t)^{-1}$ in Theorem~\ref{thm:J} is a classical half-line Poisson kernel (Remark~\ref{rem:J}(c)); its balance against an atom and a regular part, which is Theorem~\ref{thm:J}, and Theorems~\ref{thm:K} and~\ref{thm:L} are new as far as we can tell. Theorem~\ref{thm:K} combines the virial mechanism of Theorem~\ref{thm:F}, with the compactly supported test functions $(R-|t|)_+$ in place of the clamps, and a selection of scales. Theorem~\ref{thm:L} uses the exact self-similarity of the field and the intermediate value theorem. Proposition~\ref{prop:M} is a Fourier argument; it also follows from Fall's Liouville theorem for entire $\sigma$-harmonic functions \cite[Theorem~1.1]{Fa} (Remark~\ref{rem:M}), and it is new in this context as far as we can tell.
 
-The free-field identity of Lemma~\ref{lem:freefield}, used in \S\ref{sec:open}, is the one-dimensional case of Getoor's formula for the expected exit time of a symmetric stable process from a ball \cite[Theorem~5.2 and (5.5)]{Ge}; we use it in the pointwise form of Dyda \cite[Theorem~1]{Dy}. We are not aware of other examples of reflectionless measures for the $s$-Riesz transform, $s\in(d-1,d)$, in the literature.
+The free-field identity of Lemma~\ref{lem:freefield}, used in \S\ref{sec:open}, is the one-dimensional case of Getoor's formula for the expected exit time of a symmetric stable process from a ball \cite[Theorem~5.2 and (5.5)]{Ge}; we use it in the pointwise form of Dyda \cite[Theorem~1]{Dy}.
+
+Theorems~\ref{thm:N} and~\ref{thm:P} rest on the exact self-similarity of $\mu_{\lambda,\kappa}$ under $x\mapsto\lambda x$, which reduces reflectionlessness to the vanishing of the single number $\Sigma_\lambda(\kappa)$, and on three properties of the field $\phi$ of the unit sphere (\S\ref{sec:spheres}). Its sign, negative inside and positive outside, follows from the subharmonicity of the potential $\int|x-y|^{1-s}\dd\sigma(y)$. The inequality $\rho^s\phi(\rho)+\phi(\rho^{-1})>0$ of Lemma~\ref{lem:kelvin} comes from the Kelvin inversion in the unit sphere, $|\rho e_1-y|=\rho|\rho^{-1}e_1-y|$ for $|y|=1$; its one-dimensional analogue is an identity (Remark~\ref{rem:L}(a)), and it gives the existence of $\kappa^*(\lambda)$. The Mellin transform of $\phi$ has a closed form, which we derive from the composition formula for Riesz kernels \cite{La}. The positivity of $\Sigma_\lambda(1)$, which gives $\kappa^*(\lambda)>1$, follows from Fej\'er's theorem, applied to the even part of the summand, and from a phase computation with the series of the digamma function \cite[5.7.6]{DLMF}. Theorem~\ref{thm:S} is an energy argument: under \eqref{eq:H1}, after the substitution $t=e^x$, the field of a self-similar measure is the convolution of an integrable kernel with a periodic measure, and integrating it against the measure gives a quadratic form whose Fourier multipliers $\Re\cB(\kappa+\mathrm i\xi_n)$ are nonnegative for $\beta<\kappa\le1+\frac\beta2$. The symbol $\cB$ is, up to sign, the Beta difference in the proof of Lemma~\ref{lem:screening}, and its product form is derived there; its zeros at $\frac\beta2$ and $1+\frac\beta2$ are the exponents of the $\frac\beta2$-harmonic functions $x_+^{\beta/2-1}$ and $x_+^{\beta/2}$ (Remark~\ref{rem:classical}); its positivity in the strip $\beta<\Re z<1+\frac\beta2$ follows from a phase computation and the minimum principle. The strict monotonicity of $\Sigma_\lambda$, the Fej\'er argument for $\Sigma_\lambda(1)>0$ and the energy identity in the proof of Theorem~\ref{thm:S} are taken from the blind reconstruction of the third pass (\S\ref{subsec:verification}). Theorems~\ref{thm:N}, \ref{thm:P}, \ref{thm:Q} and~\ref{thm:S} are new as far as we can tell. We are not aware of other examples of reflectionless measures for the $s$-Riesz transform, $s\in(d-1,d)$, in the literature.
 
 \subsection{Scope}\label{subsec:scope}
-This paper does not give a full description of the reflectionless measures for the $s$-Riesz transform, $s\in(d-1,d)$; this remains open, even for product measures. What is proved concerns product measures $m_{d-1}\otimes\nu$ and their images under rigid motions: the reduction (Theorem~\ref{thm:A}), examples (Proposition~\ref{prop:B}, Theorems~\ref{thm:C} and~\ref{thm:D}, Corollary~\ref{cor:E}, Theorems~\ref{thm:I}, \ref{thm:J} and~\ref{thm:L}), and rigidity or warning statements (Theorems~\ref{thm:F} and~\ref{thm:K}, Propositions~\ref{prop:G}, \ref{prop:H} and~\ref{prop:M}). We do not know whether every $k$-reflectionless measure with full support is a multiple of $m_1$ (Proposition~\ref{prop:M} settles the case of a field that is constant Lebesgue-almost everywhere), which growth rates at infinity are possible for $k$-reflectionless measures on a half-line that are not single atoms (Theorem~\ref{thm:K} excludes growth $O(R^a)$ with $a<\beta$, and the examples known to us grow like $R^{1+\beta/2}$ or like $R^\kappa$ with $\kappa\in(\beta,1+\beta)$), or what happens at the ends of a gap of the support. Section~\ref{sec:open} formulates these questions, together with a conjecture on the growth. It also keeps the numerical evidence of the first version for periodic slabs alternating with atoms; this is evidence only and not a theorem. Measures that are not product measures are not studied. The numerical computations in \S\ref{sec:open} are checks and evidence; no proof uses them.
+This paper does not give a full description of the reflectionless measures for the $s$-Riesz transform, $s\in(d-1,d)$; this remains open, even for product measures. Most of what is proved concerns product measures $m_{d-1}\otimes\nu$ and their images under rigid motions: the reduction (Theorem~\ref{thm:A}), examples (Proposition~\ref{prop:B}, Theorems~\ref{thm:C} and~\ref{thm:D}, Corollary~\ref{cor:E}, Theorems~\ref{thm:I}, \ref{thm:J} and~\ref{thm:L}), and rigidity or warning statements (Theorems~\ref{thm:F}, \ref{thm:K}, \ref{thm:Q} and~\ref{thm:S}, Propositions~\ref{prop:G}, \ref{prop:H} and~\ref{prop:M}). Beyond product measures, we study only the self-similar configurations of concentric spheres of Theorems~\ref{thm:N} and~\ref{thm:P}. We do not know whether every $k$-reflectionless measure with full support is a multiple of $m_1$ (Proposition~\ref{prop:M} settles the case of a field that is constant Lebesgue-almost everywhere), which growth rates at infinity are possible for $k$-reflectionless measures on a half-line that are not single atoms and not self-similar (Theorem~\ref{thm:K} excludes growth $O(R^a)$ with $a<\beta$, Theorem~\ref{thm:S} settles the self-similar case under \eqref{eq:H1}, and the examples known to us grow like $R^{1+\beta/2}$ or like $R^\kappa$ with $\kappa\in(1+\frac\beta2,1+\beta)$), or what happens at the ends of a gap of the support. Section~\ref{sec:open} formulates these questions, together with a conjecture on the growth. It also keeps the numerical evidence of the first version for periodic slabs alternating with atoms; this is evidence only and not a theorem. The numerical computations in \S\ref{sec:open} are checks and evidence; no proof uses them.
 
 \subsection{Verification}\label{subsec:verification}
-The results were checked in two passes, each consisting of an adversarial audit, which tried to break the statements and their proofs, and an independent blind reconstruction, which proved the statements from their formulations alone, without access to the proofs. In the first pass both checks confirmed Theorems~\ref{thm:A}, \ref{thm:C}, \ref{thm:D} and~\ref{thm:F}, Corollary~\ref{cor:E} and Propositions~\ref{prop:B}, \ref{prop:G} and~\ref{prop:H}, with two qualifications: for the equally spaced members in Theorem~\ref{thm:D}(iii) the reconstruction proved only an upper bound on their dimension, and their exact description was confirmed by the audit only; and the precise formulation of Corollary~\ref{cor:E} is ours, made at the request of the audit. In the second pass both checks confirmed Theorems~\ref{thm:I}, \ref{thm:J}, \ref{thm:K} and~\ref{thm:L} and Proposition~\ref{prop:M}. The reconstruction proved the value of the field in Theorem~\ref{thm:I}, the uniqueness statements in Theorems~\ref{thm:I}(iii) and~\ref{thm:J}, Theorem~\ref{thm:K} without \eqref{eq:H1}, the range $\kappa\in(\beta,1+\beta)$ in Theorem~\ref{thm:L} and Proposition~\ref{prop:M} by arguments of its own, and several of them are used here. The audit found no fatal and no serious mathematical issue in the second pass; it required the attribution of the identity behind Theorem~\ref{thm:I} to the classical $\sigma$-harmonicity of $x_+^\sigma$ and, among nine minor fixes, a correct description of the relation between Theorems~\ref{thm:K} and~\ref{thm:F}. The numerical statements are evidence and are not among the verified statements, and the conjecture and the heuristics in Section~\ref{sec:open} are not proofs.
+The results were checked in three passes, each consisting of an adversarial audit, which tried to break the statements and their proofs, and an independent blind reconstruction, which proved the statements from their formulations alone, without access to the proofs. In the first pass both checks confirmed Theorems~\ref{thm:A}, \ref{thm:C}, \ref{thm:D} and~\ref{thm:F}, Corollary~\ref{cor:E} and Propositions~\ref{prop:B}, \ref{prop:G} and~\ref{prop:H}, with two qualifications: for the equally spaced members in Theorem~\ref{thm:D}(iii) the reconstruction proved only an upper bound on their dimension, and their exact description was confirmed by the audit only; and the precise formulation of Corollary~\ref{cor:E} is ours, made at the request of the audit. In the second pass both checks confirmed Theorems~\ref{thm:I}, \ref{thm:J}, \ref{thm:K} and~\ref{thm:L} and Proposition~\ref{prop:M}. The reconstruction proved the value of the field in Theorem~\ref{thm:I}, the uniqueness statements in Theorems~\ref{thm:I}(iii) and~\ref{thm:J}, Theorem~\ref{thm:K} without \eqref{eq:H1}, the range $\kappa\in(\beta,1+\beta)$ in Theorem~\ref{thm:L} and Proposition~\ref{prop:M} by arguments of its own, and several of them are used here. The audit found no fatal and no serious mathematical issue in the second pass; it required the attribution of the identity behind Theorem~\ref{thm:I} to the classical $\sigma$-harmonicity of $x_+^\sigma$ and, among nine minor fixes, a correct description of the relation between Theorems~\ref{thm:K} and~\ref{thm:F}. In the third pass both checks confirmed Theorems~\ref{thm:N}, \ref{thm:P}, \ref{thm:Q} and~\ref{thm:S}. The reconstruction proved them from their statements by arguments of its own, and its arguments for the strict monotonicity of $\Sigma_\lambda$, for $\Sigma_\lambda(1)>0$ (Poisson summation applied to the even part of the summand, which we justify by Fej\'er's theorem) and for Theorem~\ref{thm:S} (an energy identity on Fourier modes) are the ones used here. The audit found no fatal and no serious issue; its minor fixes are applied: the statement of the derivative bounds in Lemma~\ref{lem:sphere}(c), the name $h_\beta$ for a constant that clashed with $c_\beta$, the qualifier \eqref{eq:H1} and the list of covered cases after Theorem~\ref{thm:S}, honest precisions for the numerical checks, and the credits to the Kelvin inversion (Lemma~\ref{lem:kelvin}) and to the Beta difference of Lemma~\ref{lem:screening} (Lemma~\ref{lem:symbol}). The extension of Theorem~\ref{thm:N}(ii) to $\kappa_D<\kappa\le\kappa_H$ in Remark~\ref{rem:kappaD} was proposed and checked by the audit only. The numerical statements are evidence and are not among the verified statements, and the conjecture and the heuristics in Section~\ref{sec:open} are not proofs.
 
 \subsection{Organization}
-Section~\ref{sec:reduction} proves Theorem~\ref{thm:A}. Section~\ref{sec:tools} collects one-dimensional tools: the field, the pointwise criterion and the periodic kernel. Section~\ref{sec:discrete} proves Proposition~\ref{prop:B}, Theorems~\ref{thm:C} and~\ref{thm:D} and Corollary~\ref{cor:E}. Sections~\ref{sec:finite}, \ref{sec:halfline} and~\ref{sec:periodic} prove Theorem~\ref{thm:F}, Proposition~\ref{prop:G} and Proposition~\ref{prop:H}. Section~\ref{sec:new} proves Theorems~\ref{thm:I}, \ref{thm:J}, \ref{thm:K} and~\ref{thm:L} and Proposition~\ref{prop:M}. Section~\ref{sec:open} contains the open problems, the growth conjecture, the numerical evidence for periodic mixed configurations and the list of numerical checks.
+Section~\ref{sec:reduction} proves Theorem~\ref{thm:A}. Section~\ref{sec:tools} collects one-dimensional tools: the field, the pointwise criterion and the periodic kernel. Section~\ref{sec:discrete} proves Proposition~\ref{prop:B}, Theorems~\ref{thm:C} and~\ref{thm:D} and Corollary~\ref{cor:E}. Sections~\ref{sec:finite}, \ref{sec:halfline} and~\ref{sec:periodic} prove Theorem~\ref{thm:F}, Proposition~\ref{prop:G} and Proposition~\ref{prop:H}. Section~\ref{sec:new} proves Theorems~\ref{thm:I}, \ref{thm:J}, \ref{thm:K} and~\ref{thm:L} and Proposition~\ref{prop:M}. Section~\ref{sec:spheres} proves Theorems~\ref{thm:N} and~\ref{thm:P}, and Section~\ref{sec:selfsim} proves Theorems~\ref{thm:Q} and~\ref{thm:S}. Section~\ref{sec:open} contains the open problems, the growth conjecture, the numerical evidence for periodic mixed configurations and the list of numerical checks.
 
 \section{The reduction}\label{sec:reduction}
 
@@ -1037,7 +1078,7 @@ The statement in $\R^d$ follows from Theorem~\ref{thm:A}, since $m_{d-1}\otimes\
 \begin{remark}\label{rem:L}
 (a) Let $\kappa=\frac\beta2$. The series $V(t)=\sum_{q\in G_\lambda}q^{\beta/2}k(t-q)$ converges absolutely at the atoms, and $W_{\nu_{\lambda,\beta/2}}-V$ is constant. The involution $q\mapsto1/q$ of $G_\lambda$ satisfies $q^{-\beta/2}k(1-q^{-1})=-q^{\beta/2}k(1-q)$, so $V(1)=0$, and the scaling $V(\lambda t)=\lambda^{-\beta/2}V(t)$ gives $V=0$ at every atom. So the field of $\nu_{\lambda,\beta/2}$ is constant on the atoms, but $\nu_{\lambda,\beta/2}$ is not $k$-reflectionless by Theorem~\ref{thm:L}(iii). As in Proposition~\ref{prop:G}, \eqref{eq:H1} fails at the accumulation point $0$, and Lemma~\ref{lem:pointwise} does not apply. Numerically, for $\beta=\frac12$ and $\lambda\in\{2,4\}$, the direct evaluation of $\ell_\nu(g)$ from \eqref{eq:local1} is stable under truncation of the atoms near $0$, it is nonzero for a function $g$ with $g(0)\ne0$, and it is below $10^{-11}$ in absolute value for functions with $g(0)=0$ (\S\ref{subsec:numerics}(k)). This suggests a defect concentrated at $0$, as in Proposition~\ref{prop:G}; we have not proved this.
 
-(b) Numerically (\S\ref{subsec:numerics}(k)), for $\beta\in\{0.3,0.5,0.8\}$ and $\lambda\in\{1.25,2,5,30\}$, $D$ changes sign exactly once on a grid of $100$ points of $(\beta,1+\beta)$; its zero lies in $(1+\frac\beta2,1+\beta)$ and increases with $\lambda$, for instance $1.2709465$ for $\beta=0.5$ and $\lambda=2$; and the zero tends to $1+\frac\beta2$ as $\lambda\to1$. The limit is consistent with Theorem~\ref{thm:I}, since $(\log\lambda)\,\nu_{\lambda,\kappa}$ converges vaguely to $t_+^{\kappa-1}\dd t$ as $\lambda\to1$. We do not claim that the exponent in Theorem~\ref{thm:L}(ii) is unique, and we do not know whether $\nu_{\lambda,\kappa}$ can be $k$-reflectionless for some $\kappa\in(\beta,1+\frac\beta2]$; compare Problem~\ref{prob:growth}.
+(b) By Theorem~\ref{thm:Q}, every zero of $D$ in $(\beta,1+\beta)$ lies in $(1+\frac\beta2,1+\beta)$, and $D>0$ on $(\beta,1+\frac\beta2]$ (Remark~\ref{rem:Dformula}(a)). Numerically (\S\ref{subsec:numerics}(k),(m)), for $\beta\in\{0.3,0.5,0.8\}$ and $\lambda\in\{1.25,2,5,30\}$, $D$ changes sign exactly once on a grid of $100$ points of $(\beta,1+\beta)$; its zero increases with $\lambda$, for instance $1.2709465$ for $\beta=0.5$ and $\lambda=2$; and the zero tends to $1+\frac\beta2$ as $\lambda\to1$. The limit is consistent with Theorem~\ref{thm:I}, since $(\log\lambda)\,\nu_{\lambda,\kappa}$ converges vaguely to $t_+^{\kappa-1}\dd t$ as $\lambda\to1$. We do not prove that the exponent in Theorem~\ref{thm:L}(ii) is unique, that it increases with $\lambda$, or that it tends to $1+\frac\beta2$.
 \end{remark}
 
 \subsection{Constant field almost everywhere}\label{subsec:constantfield}
@@ -1066,9 +1107,402 @@ For the last statement, if $\nu$ is $k$-reflectionless and satisfies \eqref{eq:H
 (b) Proposition~\ref{prop:M} contains the first statement of Proposition~\ref{prop:H}, and the second one under the weaker hypothesis that $m_1$ is absolutely continuous with respect to $\nu$. It does not settle Problem~\ref{prob:full}: reflectionlessness gives the constancy of $W_\nu$ only $\nu$-almost everywhere, and only under \eqref{eq:H1} (Lemma~\ref{lem:pointwise}), and Remark~\ref{rem:H}(a) shows that the difference matters.
 \end{remark}
 
+\section{Concentric spheres}\label{sec:spheres}
+
+Throughout this section, $\omega_{n-1}=\cH^{n-1}(S^{n-1})$ for $n\ge2$, $\sigma_r=\cH^{d-1}|_{\{|x|=r\}}$ for $r>0$, $\sigma=\sigma_1$, $\hat x=x/|x|$ for $x\ne0$, and
+\[
+\kappa_D=\frac{s+1-2d}2,\qquad\kappa_H=\kappa_D+\frac12=\frac{s+2-2d}2.
+\]
+Since $1<s<d$, we have $1-d<\kappa_D<\kappa_H<0$; moreover, $\kappa_H-\beta=-\frac s2$ and $2\kappa+d-1-\beta=2(\kappa-\kappa_H)$. The measures $\sigma_r$ are invariant under the orthogonal group, and $K(Oz)=OK(z)$ for orthogonal $O$.
+
+\subsection{The field of a sphere}\label{subsec:spherefield}
+
+\begin{lemma}[The field of a sphere]\label{lem:sphere}
+Let $\phi(u)=e_1\cdot\int K(ue_1-y)\dd\sigma(y)$ for $u\ge0$, $u\ne1$, and $\phi(1)=\frac12\int|e_1-y|^{1-s}\dd\sigma(y)$.
+\begin{enumerate}
+\item[(a)] For $a>d-1$ there is $C_a$ such that $\int|ue_1-y|^{-a}\dd\sigma(y)\le C_a|u-1|^{d-1-a}$ for $\frac12\le u\le2$, $u\ne1$.
+\item[(b)] Let $r>0$. For $x\ne0$ with $|x|\ne r$, the integral $\int K(x-y)\dd\sigma_r(y)$ converges absolutely and equals $r^{-\beta}\phi(|x|/r)\hat x$. For $|x|=r$ and $\eps>0$,
+\[
+\int_{\{|x-y|>\eps\}}K(x-y)\dd\sigma_r(y)=r^{-\beta}\phi_{\eps/r}\,\hat x,\qquad 0\le\phi_\delta\le\phi(1),\quad\lim_{\delta\to0}\phi_\delta=\phi(1),
+\]
+and $0<\phi(1)<\infty$. In particular, the principal value of the field of $\sigma_r$ at $x$ is $r^{-\beta}\phi(1)\hat x$.
+\item[(c)] $\phi$ is continuous on $[0,1)\cup(1,\infty)$, and
+\begin{gather*}
+|\phi(u)|\le s\,\omega_{d-1}u(1-u)^{-s-1}\quad(0\le u<1),\qquad|\phi(u)|\le\omega_{d-1}|u-1|^{-s}\quad(u\ne1),\\
+|\phi(u)|\le C|u-1|^{-\beta}\quad(\tfrac12\le u\le2,\ u\ne1).
+\end{gather*}
+Moreover, $\phi$ is smooth on $(1,\infty)$, and $|\phi^{(m)}(u)|\le C_mu^{-s-m}$ for $u\ge2$ and $m=0,1,2$.
+\item[(d)] $\phi(0)=0$, $\phi(u)\le-c_0u$ for $0<u<1$, where $c_0=\beta\,\omega_{d-1}2^{-1-s}/d$, and $\phi(u)>0$ for $u>1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $|y|=1$ and $u\ge\frac12$ we have $|ue_1-y|^2=(u-1)^2+2u(1-y_1)\ge(u-1)^2+(1-y_1)$. The image of $\sigma$ under $y\mapsto y_1$ is $\omega_{d-2}(1-t^2)^{(d-3)/2}\dd t$ on $(-1,1)$. Hence, with $\delta=(u-1)^2$ and $v=1-t$,
+\[
+\int|ue_1-y|^{-a}\dd\sigma(y)\le\omega_{d-2}\int_0^2(\delta+v)^{-a/2}\bigl(v(2-v)\bigr)^{(d-3)/2}\dd v.
+\]
+The part $v\ge1$ is bounded, since $(d-3)/2>-1$. For $v\le1$ we have $(v(2-v))^{(d-3)/2}\le Cv^{(d-3)/2}$, and
+\[
+\int_0^1(\delta+v)^{-a/2}v^{(d-3)/2}\dd v\le\delta^{-a/2}\int_0^\delta v^{(d-3)/2}\dd v+\int_\delta^\infty v^{(d-3-a)/2}\dd v=C\delta^{(d-1-a)/2},
+\]
+because $(d-3)/2>-1$ and $(d-3-a)/2<-1$. Since $\delta^{(d-1-a)/2}=|u-1|^{d-1-a}\ge1$, the claim follows.
+
+(b) For $x\ne0$ and $|x|\ne r$ we have $|x-y|\ge||x|-r|>0$ on $\supp\sigma_r$, so the integral converges absolutely. The substitution $y=rz$ and $K(rw)=r^{-s}K(w)$ give $\int K(x-y)\dd\sigma_r(y)=r^{d-1-s}F(x/r)$ with $F(w)=\int K(w-z)\dd\sigma(z)$, and $d-1-s=-\beta$. If $O$ is orthogonal and $Ow=w$, then $F(w)=F(Ow)=OF(w)$. The vectors fixed by all orthogonal maps that fix $w\ne0$ are the multiples of $w$, so $F(w)=(\hat w\cdot F(w))\hat w$, and $\hat w\cdot F(w)=\phi(|w|)$ by rotation invariance. The same argument applies to $F_\delta(w)=\int_{\{|w-z|>\delta\}}K(w-z)\dd\sigma(z)$ for $|w|=1$, and since $(w-z)\cdot w=1-w\cdot z=\frac12|w-z|^2$ for $|z|=1$,
+\[
+w\cdot F_\delta(w)=\frac12\int_{\{|w-z|>\delta\}}|w-z|^{1-s}\dd\sigma(z)=:\phi_\delta,
+\]
+which increases to $\phi(1)$ as $\delta\downarrow0$, by monotone convergence. Finally, $|e_1-z|^2=2(1-z_1)$ for $|z|=1$, so $\int|e_1-z|^{1-s}\dd\sigma(z)=\omega_{d-2}\int_0^2(2v)^{(1-s)/2}(v(2-v))^{(d-3)/2}\dd v<\infty$, because $\frac{1-s}2+\frac{d-3}2=\frac{d-2-s}2>-1$.
+
+(c) Continuity follows by dominated convergence, since the integrand is bounded for $u$ in compact subsets of $[0,1)\cup(1,\infty)$. Since $\int K(-y)\dd\sigma(y)=0$ by symmetry, $\phi(u)=e_1\cdot\int[K(ue_1-y)-K(-y)]\dd\sigma(y)$. For $0\le u<1$ the segment from $-y$ to $ue_1-y$ stays at distance at least $1-u$ from $0$, and the derivative of $K$ at $z$ has norm $s|z|^{-s-1}$ (proof of Lemma~\ref{lem:local}), which gives the first bound. Since $|ue_1-y|\ge|u-1|$, $|\phi(u)|\le\int|ue_1-y|^{-s}\dd\sigma(y)\le\omega_{d-1}|u-1|^{-s}$, and (a) with $a=s$ gives the third bound. For $u>1$ we may differentiate under the integral sign. The derivatives of order $m$ of $K$ are homogeneous of degree $-s-m$, hence bounded by $C_m|z|^{-s-m}$, and $|ue_1-y|\ge u/2$ for $u\ge2$; this gives the bounds on $\phi^{(m)}$.
+
+(d) Let $\Phi(x)=\int|x-y|^{1-s}\dd\sigma(y)$ and $g(r)=\Phi(re_1)$; then $\Phi(x)=g(|x|)$. On $\{|x|\ne1\}$ we may differentiate under the integral sign, and $\nabla_x|x-y|^{1-s}=(1-s)K(x-y)$, $\Delta_x|x-y|^{1-s}=(1-s)(d-1-s)|x-y|^{-1-s}=(s-1)\beta|x-y|^{-1-s}$. Hence, by (b), $g'(u)=(1-s)\phi(u)$ for $u>0$, $u\ne1$, and
+\[
+r^{1-d}\bigl(r^{d-1}g'(r)\bigr)'=\Delta\Phi(re_1)=(s-1)\beta\int|re_1-y|^{-1-s}\dd\sigma(y)>0\qquad(r>0,\ r\ne1).
+\]
+By symmetry $\phi(0)=0$, and $g'$ is continuous on $[0,1)$ with $g'(0)=0$. For $0<r<1$ we have $|re_1-y|\le2$, so $\Delta\Phi(re_1)\ge(s-1)\beta2^{-1-s}\omega_{d-1}$, and integration from $0$ gives $r^{d-1}g'(r)\ge(s-1)\beta2^{-1-s}\omega_{d-1}r^d/d$, that is, $\phi(r)=-g'(r)/(s-1)\le-c_0r$. For $r>1$ the function $r^{d-1}g'(r)$ is strictly increasing, and by (c), $r^{d-1}|g'(r)|\le(s-1)\omega_{d-1}r^{d-1}(r-1)^{-s}\to0$ as $r\to\infty$, because $s>d-1$. Hence $g'(r)<0$, that is, $\phi(r)>0$, for $r>1$.
+\end{proof}
+
+\begin{lemma}[Inversion]\label{lem:kelvin}
+For $\rho>1$,
+\[
+\phi^\sharp(\rho):=\rho^s\phi(\rho)+\phi(\rho^{-1})=(1+\rho^{-1})\int(1-y_1)\,|\rho^{-1}e_1-y|^{-s-1}\dd\sigma(y)>0.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $r=\rho^{-1}$. For $|y|=1$ we have $|\rho e_1-y|=\rho|re_1-y|$; this is the identity behind the Kelvin inversion in the unit sphere. Hence $\rho^s\phi(\rho)=\rho^s\int(\rho-y_1)\rho^{-s-1}|re_1-y|^{-s-1}\dd\sigma(y)=\int(1-ry_1)|re_1-y|^{-s-1}\dd\sigma(y)$, while $\phi(r)=\int(r-y_1)|re_1-y|^{-s-1}\dd\sigma(y)$. Adding, we get the formula, and $1-y_1>0$ for $\sigma$-almost every $y$.
+\end{proof}
+
+In dimension one, with $\sigma$ replaced by the atom $\delta_1$, $K$ by $k$ and $s$ by $\beta$, the function $\phi$ becomes $k(u-1)$, and the left-hand side of Lemma~\ref{lem:kelvin} becomes $\rho^\beta k(\rho-1)+k(\rho^{-1}-1)=0$; this is the identity used in Remark~\ref{rem:L}(a). The positivity in Lemma~\ref{lem:kelvin} is an effect of the curvature of the sphere.
+
+\subsection{Configurations of concentric spheres}\label{subsec:config}
+For $\lambda>1$ and $\kappa\in\R$ let $\mu_{\lambda,\kappa}=\sum_{j\in\Z}\lambda^{j\kappa}\sigma_{\lambda^j}$, and let $S_j=\{|x|=\lambda^j\}$.
+
+\begin{lemma}\label{lem:config}
+Let $\lambda>1$, $\kappa\in\R$ and $\mu=\mu_{\lambda,\kappa}$.
+\begin{enumerate}
+\item[(a)] $\mu$ is locally finite if and only if $\kappa>1-d$. In that case $\mu$ is non-atomic, and there is $C\ge1$ such that $C^{-1}R^{d-1+\kappa}\le\mu(B(0,R))\le CR^{d-1+\kappa}$ for all $R>0$.
+\item[(b)] Let $\kappa>1-d$. Then $\mu$ has restricted growth at infinity if and only if $\kappa<1+\beta$, and $\mu$ is diffuse if and only if $\kappa>\kappa_D$.
+\item[(c)] $\mu$ is invariant under every orthogonal map. If $v\in\R^d$ and $\mu(A+v)=\mu(A)$ for every Borel set $A$, then $v=0$. In particular, $\mu$ is not the image of a product measure $m_{d-1}\otimes\nu$ under a rigid motion.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $\sigma_{\lambda^j}(\R^d)=\omega_{d-1}\lambda^{j(d-1)}$, we have $\mu(B(0,R))=\omega_{d-1}\sum_{\lambda^j<R}\lambda^{j(d-1+\kappa)}$, which is finite if and only if $d-1+\kappa>0$. In that case, if $\lambda^m<R\le\lambda^{m+1}$, the sum equals $\omega_{d-1}\lambda^{m(d-1+\kappa)}/(1-\lambda^{-(d-1+\kappa)})$, and $R/\lambda\le\lambda^m<R$. The measures $\sigma_r$ are non-atomic because $d\ge2$.
+
+(b) We have $\int_{|x|\ge1}|x|^{-s-1}\dd\mu(x)=\omega_{d-1}\sum_{j\ge0}\lambda^{j(\kappa+d-2-s)}$ and $\kappa+d-2-s=\kappa-1-\beta$; this gives the first claim. Let $E_0=\iint|x-y|^{1-s}\dd\sigma(x)\dd\sigma(y)=2\omega_{d-1}\phi(1)$. By scaling, the self-interaction of $\lambda^{j\kappa}\sigma_{\lambda^j}$ is $\iint|x-y|^{1-s}\lambda^{2j\kappa}\dd\sigma_{\lambda^j}\dd\sigma_{\lambda^j}=\lambda^{j(2\kappa+2d-1-s)}E_0=\lambda^{2j(\kappa-\kappa_D)}E_0$. If $\mu$ is diffuse, then, taking for $C$ the closed unit ball, $\sum_{j\le0}\lambda^{2j(\kappa-\kappa_D)}<\infty$, so $\kappa>\kappa_D$. Conversely, let $\kappa>\kappa_D$, and let $C\subset B(0,\lambda^m)$ be compact. For $i<j$, $x\in S_i$ and $y\in S_j$ we have $|x-y|\ge(1-\lambda^{-1})\lambda^j$, and $\sum_{i<j}\mu(S_i)\le C'\lambda^{j(d-1+\kappa)}$; so the interaction of $S_j$ with the smaller spheres is at most $C''\lambda^{j(1-s)}\lambda^{2j(d-1+\kappa)}=C''\lambda^{2j(\kappa-\kappa_D)}$. Summing over $j<m$, together with the self-interactions, gives $\iint_{C\times C}|x-y|^{1-s}\dd\mu\dd\mu<\infty$.
+
+(c) The invariance under orthogonal maps is clear. Suppose that $\mu$ is invariant under the translation by $v\ne0$. Then $\supp\mu+v=\supp\mu$. The set of norms of points of $\supp\mu=\{0\}\cup\bigcup_jS_j$ is the countable set $\{0\}\cup\{\lambda^j:j\in\Z\}$, while $S_0+v\subset\supp\mu$ and the norms of the points of $S_0+v$ fill the interval $[\,||v|-1|,|v|+1]$, which has positive length. This is a contradiction. A product measure $m_{d-1}\otimes\nu$ is invariant under the translations by the vectors of $\R^{d-1}\times\{0\}$, so its image under a rigid motion $x\mapsto Ox+b$ is invariant under the translations by the vectors of $O(\R^{d-1}\times\{0\})\ne\{0\}$.
+\end{proof}
+
+\begin{lemma}[The field on the spheres]\label{lem:Sigma}
+Let $\lambda>1$. For $1-d<\kappa<1+\beta$ the series
+\[
+\Sigma_\lambda(\kappa)=\sum_{j\in\Z}\lambda^{j(\kappa-\beta)}\phi(\lambda^{-j}),\qquad A_\lambda(\kappa)=\sum_{j\in\Z}\lambda^{j(\kappa-\beta)}|\phi(\lambda^{-j})|
+\]
+converge, locally uniformly in $(\lambda,\kappa)\in(1,\infty)\times(1-d,1+\beta)$, and $(\lambda,\kappa)\mapsto\Sigma_\lambda(\kappa)$ is continuous.
+\begin{enumerate}
+\item[(a)] For fixed $\lambda$, $\Sigma_\lambda$ is strictly decreasing on $(1-d,1+\beta)$, $\Sigma_\lambda(\kappa)\to-\infty$ as $\kappa\to1+\beta$, and
+\[
+\Sigma_\lambda(\kappa_H)=\phi(1)+\sum_{j\ge1}\lambda^{-js/2}\phi^\sharp(\lambda^j)>0.
+\]
+\item[(b)] Let $1-d<\kappa<1+\beta$, $\mu=\mu_{\lambda,\kappa}$, $R>0$ with $R\notin\{\lambda^j:j\in\Z\}$, $U=B(0,R)$, and let $x\in S_i$ with $2|x|<R$. For $\eps>0$ the integrals in
+\[
+F^U_\eps(x)=\int_{U\cap\{|x-y|>\eps\}}K(x-y)\dd\mu(y)+\int_{\R^d\setminus U}\bigl[K(x-y)-K(-y)\bigr]\dd\mu(y)
+\]
+converge absolutely, $F^U_\eps(x)\to|x|^{\kappa-\beta}\Sigma_\lambda(\kappa)\hat x$ as $\eps\to0$, and $|F^U_\eps(x)|\le C(1+|i|)(1+|x|^{\kappa-\beta})$ for all $\eps>0$, where $C$ depends on $\lambda,\kappa,R$ but not on $i$, $x$ or $\eps$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\lambda\ge\lambda_0>1$ and $\kappa\in[\kappa_0,\kappa_1]\subset(1-d,1+\beta)$, and put $\theta=\min(1+\beta-\kappa_1,d-1+\kappa_0)>0$. For $j\ge1$, Lemma~\ref{lem:sphere}(c) gives $|\phi(\lambda^{-j})|\le s\omega_{d-1}(1-\lambda_0^{-1})^{-s-1}\lambda^{-j}$, so the $j$-th terms are at most $C\lambda^{j(\kappa-\beta-1)}\le C\lambda_0^{-j\theta}$. For $j\le-1$, $|\phi(\lambda^{|j|})|\le\omega_{d-1}(1-\lambda_0^{-1})^{-s}\lambda^{-|j|s}$, so the $j$-th terms are at most $C\lambda^{-|j|(\kappa-\beta+s)}=C\lambda^{-|j|(d-1+\kappa)}\le C\lambda_0^{-|j|\theta}$. The terms with $j\ne0$ are continuous in $(\lambda,\kappa)$, because $\phi$ is continuous away from $1$, and the term $j=0$ is $\phi(1)$. The Weierstrass test gives the first claims.
+
+(a) By Lemma~\ref{lem:sphere}(d), the terms with $j\ge1$ are negative multiples of $\lambda^{j(\kappa-\beta)}$, which increases with $\kappa$, and the terms with $j\le-1$ are positive multiples of $\lambda^{j(\kappa-\beta)}$, which decreases with $\kappa$; so every term with $j\ne0$ is strictly decreasing in $\kappa$. Moreover, $\lambda^{j(\kappa-\beta)}\phi(\lambda^{-j})\le-c_0\lambda^{j(\kappa-\beta-1)}$ for $j\ge1$, and $\sum_{j\ge1}\lambda^{j(\kappa-\beta-1)}\to\infty$ as $\kappa\to1+\beta$, while the sum of the terms with $j\le0$ is bounded above for $\kappa\ge\kappa_0$ by its value at $\kappa_0$. Finally, since $\kappa_H-\beta=-\frac s2$, the terms with indices $j$ and $-j$, $j\ge1$, add up to $\lambda^{-js/2}[\phi(\lambda^{-j})+\lambda^{js}\phi(\lambda^j)]=\lambda^{-js/2}\phi^\sharp(\lambda^j)$, which is positive by Lemma~\ref{lem:kelvin}; and $\phi(1)>0$.
+
+(b) For $j\ne i$ we have $\int|K(x-y)|\dd\sigma_{\lambda^j}(y)<\infty$, and by Lemma~\ref{lem:sphere}(b), $\lambda^{j\kappa}\int K(x-y)\dd\sigma_{\lambda^j}(y)=\lambda^{j(\kappa-\beta)}\phi(\lambda^{i-j})\hat x$. For $j<i$, $\lambda^{j\kappa}\int|K(x-y)|\dd\sigma_{\lambda^j}(y)\le\omega_{d-1}\lambda^{j(d-1+\kappa)}(\lambda^i-\lambda^j)^{-s}$, whose sum over $j<i$ is at most $C\lambda^{i(d-1+\kappa-s)}=C|x|^{\kappa-\beta}$. For $i<j$ with $\lambda^j<R$, $\lambda^{j\kappa}\int|K(x-y)|\dd\sigma_{\lambda^j}(y)\le\omega_{d-1}(1-\lambda^{-1})^{-s}\lambda^{j(\kappa-\beta)}$, and there are at most $|i|+C$ such $j$, each term being at most $C(1+|x|^{\kappa-\beta})$. On $S_i$ itself, Lemma~\ref{lem:sphere}(b) bounds the truncated integral by $\lambda^{i(\kappa-\beta)}\phi(1)$ for every $\eps$, and gives its limit $\lambda^{i(\kappa-\beta)}\phi(1)\hat x$. For $|y|\ge R>2|x|$, $|K(x-y)-K(-y)|\le s2^{s+1}|x||y|^{-s-1}$, so the integral over $\R^d\setminus U$ converges absolutely, by restricted growth, and is bounded by $C|x|$; it is the sum of the integrals over the spheres $S_j$ with $\lambda^j>R$, and since $\int K(-y)\dd\sigma_r(y)=0$, these equal $\lambda^{j(\kappa-\beta)}\phi(\lambda^{i-j})\hat x$. For $\eps<(1-\lambda^{-1})|x|$ the truncation affects only $S_i$, and summing all contributions gives $F^U_\eps(x)=|x|^{\kappa-\beta}\bigl[\sum_{m\ne0}\lambda^{m(\kappa-\beta)}\phi(\lambda^{-m})+\phi_{\eps/|x|}\bigr]\hat x$, with $m=j-i$. Letting $\eps\to0$ gives the limit, and the bounds above give the estimate.
+\end{proof}
+
+\begin{proposition}[Pairings for concentric spheres]\label{prop:spheres}
+Let $\lambda>1$ and $\mu=\mu_{\lambda,\kappa}$.
+\begin{enumerate}
+\item[(a)] Let $\kappa_H<\kappa<1+\beta$. For every $f\in\Lipd$ with $\int f\dd\mu=0$,
+\[
+\langle R(f\mu),1\rangle_\mu=-\Sigma_\lambda(\kappa)\int f(x)\,|x|^{\kappa-\beta}\hat x\dd\mu(x),
+\]
+where the integral converges absolutely.
+\item[(b)] Let $\kappa_D<\kappa<1+\beta$, let $\chi$ be a Lipschitz function on $(0,\infty)$ with compact support in $(\lambda^{-1/2},\lambda^{1/2})$ and $\chi(1)=1$, and let $f(x)=x_1\chi(|x|)$. Then $f\in\Lipd$, $\int f\dd\mu=0$, and
+\[
+\langle R(f\mu),1\rangle_\mu=-\frac{\omega_{d-1}}d\,\Sigma_\lambda(\kappa)\,e_1.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:config}, in both cases $\mu$ is diffuse and has restricted growth at infinity, since $\kappa_D<\kappa_H$.
+
+(a) Choose $R_f\ge1$ with $\supp f\subset B(0,R_f)$, $R>2R_f$ with $R\notin\{\lambda^j\}$, and $U=B(0,R)$. By Lemma~\ref{lem:local}(a), $\langle R(f\mu),1\rangle_\mu=I_U+\int_{\R^d\setminus U}R(f\mu)\dd\mu$, where $I_U$ is the absolutely convergent double integral in \eqref{eq:local}. As in the proof of Lemma~\ref{lem:truncated}, $I_U=\lim_{\eps\to0}I_U^\eps$, where $I_U^\eps$ is the integral over $\{|x-y|>\eps\}$, and exchanging the variables in the half containing $f(y)$ gives $I_U^\eps=-\int f(x)\int_{U\cap\{|x-y|>\eps\}}K(x-y)\dd\mu(y)\dd\mu(x)$. Since $\int f\dd\mu=0$, for $x\notin U$ we have $R(f\mu)(x)=\int[K(x-y)-K(x)]f(y)\dd\mu(y)$, and $|K(x-y)-K(x)|\le s2^{s+1}R_f|x|^{-s-1}$ for $y\in\supp f$; by restricted growth and Fubini's theorem, and since $K$ is odd,
+\[
+\int_{\R^d\setminus U}R(f\mu)\dd\mu=-\int f(y)\int_{\R^d\setminus U}\bigl[K(y-x)-K(-x)\bigr]\dd\mu(x)\dd\mu(y).
+\]
+Hence $\langle R(f\mu),1\rangle_\mu=-\lim_{\eps\to0}\int fF^U_\eps\dd\mu$, with $F^U_\eps$ as in Lemma~\ref{lem:Sigma}(b). By that lemma, $F^U_\eps\to|x|^{\kappa-\beta}\Sigma_\lambda(\kappa)\hat x$ pointwise on $\supp\mu\setminus\{0\}$, with the bound $C(1+|i|)(1+\lambda^{i(\kappa-\beta)})$ on $S_i$. Since $\mu(S_i)=\omega_{d-1}\lambda^{i(d-1+\kappa)}$, this bound is $\mu$-integrable over $B(0,R_f)$: the sum $\sum_{\lambda^i<R_f}(1+|i|)\lambda^{i(d-1+\kappa)}(1+\lambda^{i(\kappa-\beta)})$ converges because $d-1+\kappa>0$ and $d-1+2\kappa-\beta=2(\kappa-\kappa_H)>0$. Dominated convergence gives the formula, and the same bound gives the absolute convergence of the integral.
+
+(b) The function $f$ is Lipschitz and supported in the annulus $\{\lambda^{-1/2}<|x|<\lambda^{1/2}\}$, where $\mu$ coincides with $\sigma$; so $\int f\dd\mu=\int y_1\dd\sigma(y)=0$, and $f\mu=f\sigma$. Let $U=\{\lambda^{-3/4}<|x|<\lambda^{3/4}\}$; then $\dist(\supp f,\R^d\setminus U)>0$ and $\mu|_U=\sigma$. By Lemma~\ref{lem:local}(a),
+\[
+\langle R(f\mu),1\rangle_\mu=\frac12\iint K(x-y)\bigl[f(y)-f(x)\bigr]\dd\sigma(x)\dd\sigma(y)+\int_{\R^d\setminus U}R(f\sigma)\dd\mu.
+\]
+As in (a), the first term is $-\lim_{\eps\to0}\int f(x)\int_{\{|x-y|>\eps\}}K(x-y)\dd\sigma(y)\dd\sigma(x)$, and by Lemma~\ref{lem:sphere}(b) and bounded convergence it equals $-\phi(1)\int x_1x\dd\sigma(x)=-\phi(1)\frac{\omega_{d-1}}de_1$. The function $R(f\sigma)$ is $\mu$-integrable on $\R^d\setminus U$ by Lemma~\ref{lem:local}(a), and $\mu|_{\R^d\setminus U}=\sum_{j\ne0}\lambda^{j\kappa}\sigma_{\lambda^j}$, so the second term is $\sum_{j\ne0}\lambda^{j\kappa}\int R(f\sigma)\dd\sigma_{\lambda^j}$, an absolutely convergent series. For $j\ne0$ the kernel $K(x-y)$ is bounded on $S_j\times S_0$, and by Fubini's theorem, the oddness of $K$ and Lemma~\ref{lem:sphere}(b),
+\[
+\int R(f\sigma)\dd\sigma_{\lambda^j}=-\int y_1\int K(y-x)\dd\sigma_{\lambda^j}(x)\dd\sigma(y)=-\lambda^{-j\beta}\phi(\lambda^{-j})\int y_1y\dd\sigma(y)=-\lambda^{-j\beta}\phi(\lambda^{-j})\frac{\omega_{d-1}}de_1.
+\]
+Adding the two terms gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:N}]
+Part (i) is Lemma~\ref{lem:config}(a),(b), and part (iii) is Lemma~\ref{lem:config}(c). (ii) Let $\kappa_H<\kappa<1+\beta$. By Lemma~\ref{lem:config}, $\mu_{\lambda,\kappa}$ is diffuse and has restricted growth at infinity. If $\Sigma_\lambda(\kappa)=0$, then $\mu_{\lambda,\kappa}$ is reflectionless by Proposition~\ref{prop:spheres}(a). If $\Sigma_\lambda(\kappa)\ne0$, the function $f$ of Proposition~\ref{prop:spheres}(b) has $\int f\dd\mu_{\lambda,\kappa}=0$ and $\langle R(f\mu_{\lambda,\kappa}),1\rangle\ne0$, so $\mu_{\lambda,\kappa}$ is not reflectionless. By Lemma~\ref{lem:Sigma}(a), $\Sigma_\lambda$ is continuous and strictly decreasing on $[\kappa_H,1+\beta)$, positive at $\kappa_H$, and tends to $-\infty$ at $1+\beta$; so it has exactly one zero $\kappa^*(\lambda)$ in $(\kappa_H,1+\beta)$.
+\end{proof}
+
+\begin{remark}\label{rem:kappaD}
+For $\kappa_D<\kappa\le\kappa_H$, the measure $\mu_{\lambda,\kappa}$ is diffuse and has restricted growth at infinity, but it is not reflectionless: by Lemma~\ref{lem:Sigma}(a), $\Sigma_\lambda(\kappa)\ge\Sigma_\lambda(\kappa_H)>0$, and Proposition~\ref{prop:spheres}(b) applies. For $1-d<\kappa\le\kappa_D$ it is not diffuse (Lemma~\ref{lem:config}(b)). Hence, for $1-d<\kappa<1+\beta$, $\mu_{\lambda,\kappa}$ is reflectionless if and only if $\kappa=\kappa^*(\lambda)$. This extension of Theorem~\ref{thm:N}(ii) was suggested and checked by the adversarial audit of the third pass only; the blind reconstruction did not consider it. Proposition~\ref{prop:spheres}(a) needs $\kappa>\kappa_H$: for $\kappa\le\kappa_H$ the field $|x|^{\kappa-\beta}$ is not $\mu$-integrable near $0$.
+\end{remark}
+
+\subsection{Growth exponents}\label{subsec:sphereexponents}
+
+\begin{lemma}[A Mellin transform]\label{lem:mellin}
+The integral $\cM(\kappa)=\int_0^\infty u^{\beta-\kappa-1}\phi(u)\dd u$ converges absolutely and locally uniformly for $1-d<\Re\kappa<1+\beta$, and there
+\[
+\cM(\kappa)=\frac{\pi^{d/2}\,\Gamma(1-\frac\beta2)}{\Gamma(\frac{s+1}2)}\cdot\frac{\Gamma(\frac{d-1+\kappa}2)\,\Gamma(\frac{\beta+1-\kappa}2)}{\Gamma(\frac{1-\kappa}2)\,\Gamma(\frac{d+1-\beta+\kappa}2)}.
+\]
+In particular, $\cM(\bar\kappa)=\overline{\cM(\kappa)}$, and on $(1-d,1+\beta)$ the function $\cM$ is real, positive on $(1-d,1)$, zero at $1$ and negative on $(1,1+\beta)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:sphere}(c), $|\phi(u)|\le Cu$ for $u\le\frac12$, $|\phi(u)|\le C|u-1|^{-\beta}$ for $\frac12\le u\le2$, and $|\phi(u)|\le Cu^{-s}$ for $u\ge2$; since $\beta-s=1-d$, this gives the convergence, and $\cM$ is holomorphic in the strip. Both sides of the formula are holomorphic there (the poles of the Gamma functions in the numerator lie outside the strip), so it suffices to prove it for $1-d<\kappa<\beta-1$, an interval that is non-empty since $\beta>0\ge2-d$. Let $g$ be as in the proof of Lemma~\ref{lem:sphere}(d). It is continuous on $[0,\infty)$, $g'=(1-s)\phi$ on $(0,1)\cup(1,\infty)$, $g$ is bounded on $[0,2]$ and $g(u)\le\omega_{d-1}(u-1)^{1-s}$ for $u>1$. Integrating by parts on $(0,1)$ and on $(1,\infty)$, the boundary terms vanish (at $1$ by continuity, at $0$ because $\beta-\kappa-1>0$, and at $\infty$ because $\beta-\kappa-s<0$), and
+\[
+(1-s)\cM(\kappa)=(\kappa+1-\beta)\int_0^\infty u^{\beta-\kappa-2}g(u)\dd u.
+\]
+Since $|e_1-ry|=|re_1-y|$ for $|y|=1$, polar coordinates give, with $b=\beta-\kappa-1>0$,
+\[
+\int_0^\infty u^{b-1}g(u)\dd u=\int_{\R^d}|e_1-y|^{1-s}|y|^{b-d}\dd y.
+\]
+We apply the composition formula for Riesz kernels \cite[Chapter~I, \S1]{La}: for $a,b>0$ with $a+b<d$ and $x\ne0$,
+\[
+\int_{\R^d}|x-y|^{a-d}|y|^{b-d}\dd y=\pi^{d/2}\,\frac{\Gamma(\frac a2)\Gamma(\frac b2)\Gamma(\frac{d-a-b}2)}{\Gamma(\frac{d-a}2)\Gamma(\frac{d-b}2)\Gamma(\frac{a+b}2)}\,|x|^{a+b-d},
+\]
+with $a=2-\beta$, so that $a-d=1-s$ and $a+b=1-\kappa<d$. Then $\frac{d-a-b}2=\frac{d-1+\kappa}2$, $\frac{d-a}2=\frac{s-1}2$, $\frac{d-b}2=\frac{d+1-\beta+\kappa}2$ and $\frac{a+b}2=\frac{1-\kappa}2$. Using $(\kappa+1-\beta)\Gamma(\frac{\beta-1-\kappa}2)=-2\Gamma(\frac{\beta+1-\kappa}2)$ and $\frac{s-1}2\Gamma(\frac{s-1}2)=\Gamma(\frac{s+1}2)$, we obtain the formula. The remaining statements follow from it: the Gamma functions in the numerator and $\Gamma(\frac{d+1-\beta+\kappa}2)$ are positive on $(1-d,1+\beta)$, while $1/\Gamma(\frac{1-\kappa}2)$ is positive for $\kappa<1$, zero for $\kappa=1$, and negative for $1<\kappa<1+\beta$, since then $\frac{1-\kappa}2\in(-\frac12,0)$.
+\end{proof}
+
+For $\tau>0$ let $\vartheta_\tau(x)=\Im\log\Gamma(x+\mathrm i\tau)$ for $x\ge0$, where $\log\Gamma$ is the branch that is holomorphic on $\C\setminus(-\infty,0]$ and real on $(0,\infty)$. By the series $\psi(w)=-\gamma+\sum_{k\ge0}\bigl(\frac1{k+1}-\frac1{k+w}\bigr)$ for the digamma function \cite[5.7.6]{DLMF},
+\[
+\vartheta_\tau'(x)=\Im\psi(x+\mathrm i\tau)=\sum_{k\ge0}\frac{\tau}{(x+k)^2+\tau^2},
+\]
+which is positive and strictly decreasing in $x$. Moreover, $\log\Gamma(w+1)=\log\Gamma(w)+\log w$ on $\C\setminus(-\infty,0]$, both sides being holomorphic there and equal on $(0,\infty)$; hence $\vartheta_\tau(1)-\vartheta_\tau(0)=\Im\log(\mathrm i\tau)=\frac\pi2$, that is, $\int_0^1\vartheta_\tau'=\frac\pi2$.
+
+\begin{lemma}[Phase]\label{lem:phase}
+$\Re\cM(1+\mathrm i\xi)>0$ for every real $\xi\ne0$.
+\end{lemma}
+
+\begin{proof}
+Since $\cM(\bar\kappa)=\overline{\cM(\kappa)}$, we may assume $\xi>0$; let $\tau=\xi/2$. By Lemma~\ref{lem:mellin} and $1/\Gamma(-\mathrm i\tau)=-\mathrm i\tau/\Gamma(1-\mathrm i\tau)$,
+\[
+\cM(1+\mathrm i\xi)=C\,(-\mathrm i\tau)\,\frac{\Gamma(\frac d2+\mathrm i\tau)\,\Gamma(\frac\beta2-\mathrm i\tau)}{\Gamma(1-\mathrm i\tau)\,\Gamma(\frac d2+1-\frac\beta2+\mathrm i\tau)},\qquad C>0.
+\]
+Since $\log\Gamma(\bar w)=\overline{\log\Gamma(w)}$, an argument of $\cM(1+\mathrm i\xi)$ is
+\[
+-\frac\pi2+\bigl[\vartheta_\tau(1)-\vartheta_\tau(\tfrac\beta2)\bigr]-\bigl[\vartheta_\tau(\tfrac d2+1-\tfrac\beta2)-\vartheta_\tau(\tfrac d2)\bigr]=-\int_0^{\beta/2}\vartheta_\tau'-\int_{d/2}^{d/2+1-\beta/2}\vartheta_\tau',
+\]
+where we used $\int_0^1\vartheta'_\tau=\frac\pi2$. Both integrals are positive, and since $\vartheta'_\tau$ is strictly decreasing and $\frac d2>\frac\beta2$, the second is smaller than $\int_{\beta/2}^1\vartheta_\tau'$. So the argument lies in $(-\frac\pi2,0)$, and the real part is positive.
+\end{proof}
+
+\begin{lemma}[A Fourier series for $\Sigma_\lambda$]\label{lem:fejer}
+Let $\lambda>1$, $\Lambda=\log\lambda$, $\xi_n=2\pi n/\Lambda$ and $1-d<\kappa<1+\beta$. Then
+\[
+\Sigma_\lambda(\kappa)=\lim_{N\to\infty}\frac1\Lambda\sum_{|n|\le N}\Bigl(1-\frac{|n|}{N+1}\Bigr)\Re\cM(\kappa+\mathrm i\xi_n).
+\]
+In particular, $\Sigma_\lambda(1)=\frac2\Lambda\sum_{n\ge1}\Re\cM(1+\mathrm i\xi_n)>0$, where the series converges.
+\end{lemma}
+
+\begin{proof}
+Let $h(u)=e^{(\kappa-\beta)u}\phi(e^{-u})$ for $u\ne0$, $h(0)=\phi(1)$, and $h_e(u)=\frac12(h(u)+h(-u))$, so that $\Sigma_\lambda(\kappa)=\sum_mh(m\Lambda)=\sum_mh_e(m\Lambda)$. By Lemma~\ref{lem:sphere}(c), $|h(u)|\le Ce^{(\kappa-\beta-1)u}$ for $u\ge1$ and $|h(u)|\le Ce^{(d-1+\kappa)u}$ for $u\le-1$, so $h$ decays exponentially; and $|h(u)|\le C|u|^{-\beta}$ for $0<|u|\le1$. The substitution $v=e^{-u}$ gives $\hat h(\xi)=\int h(u)e^{-\mathrm iu\xi}\dd u=\cM(\kappa-\mathrm i\xi)$, so that $\hat h_e(\xi)=\Re\cM(\kappa+\mathrm i\xi)$.
+
+We show that $h_e$ is continuous at $0$. For $v>0$, $v\ne1$, and $|y|=1$ we have $v-y_1=\frac1{2v}[(v^2-1)+|ve_1-y|^2]$, so
+\[
+\phi(v)=\frac1{2v}\bigl[(v^2-1)q_2(v)+q_0(v)\bigr],\qquad q_0(v)=\int|ve_1-y|^{1-s}\dd\sigma(y),\quad q_2(v)=\int|ve_1-y|^{-1-s}\dd\sigma(y).
+\]
+The identity $|ve_1-y|=v|v^{-1}e_1-y|$ gives $q_0(v)=v^{1-s}q_0(v^{-1})$ and $q_2(v)=v^{-1-s}q_2(v^{-1})$, so the functions $Q_0(u)=e^{(1-s)u/2}q_0(e^{-u})$ and $Q_2(u)=e^{-(1+s)u/2}q_2(e^{-u})$ are even. A computation gives, with $a=\kappa-\kappa_D$,
+\[
+h(u)=\frac12e^{au}\bigl[Q_0(u)-2\sinh(u)\,Q_2(u)\bigr],\qquad h_e(u)=\frac12\bigl[\cosh(au)Q_0(u)-2\sinh(au)\sinh(u)\,Q_2(u)\bigr].
+\]
+Here $q_0=g$ is continuous, and $Q_2(u)\le C|u|^{-1-\beta}$ for $0<|u|\le1$ by Lemma~\ref{lem:sphere}(a) with $a=s+1$. Hence $h_e(u)\to\frac12q_0(1)=\phi(1)=h_e(0)$ as $u\to0$, and $h_e$ is continuous on $\R$.
+
+So $P(x)=\sum_mh_e(x+m\Lambda)$ is a continuous $\Lambda$-periodic function, with $P(0)=\Sigma_\lambda(\kappa)$ and Fourier coefficients $\frac1\Lambda\int_0^\Lambda P(x)e^{-\mathrm i\xi_nx}\dd x=\frac1\Lambda\hat h_e(\xi_n)=\frac1\Lambda\Re\cM(\kappa+\mathrm i\xi_n)$. By Fej\'er's theorem, the Ces\`aro means of the Fourier series of $P$ converge to $P$ uniformly, which is the formula. For $\kappa=1$ we have $\cM(1)=0$ and $\Re\cM(1+\mathrm i\xi_n)>0$ for $n\ne0$ (Lemma~\ref{lem:phase}); for a series of nonnegative terms the Ces\`aro means converge to the sum, by monotone convergence, so the series converges and its sum is $\Sigma_\lambda(1)$. Its terms are positive, and $\Re\cM(1-\mathrm i\xi_n)=\Re\cM(1+\mathrm i\xi_n)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:P}]
+By Lemma~\ref{lem:fejer}, $\Sigma_\lambda(1)>0$, so $\kappa^*(\lambda)>1$ by the monotonicity of $\Sigma_\lambda$, and $\kappa^*(\lambda)<1+\beta$ by Theorem~\ref{thm:N}. Continuity: let $\lambda_0>1$ and $\eps>0$ with $[\kappa^*(\lambda_0)-\eps,\kappa^*(\lambda_0)+\eps]\subset(1,1+\beta)$. Then $\Sigma_{\lambda_0}(\kappa^*(\lambda_0)-\eps)>0>\Sigma_{\lambda_0}(\kappa^*(\lambda_0)+\eps)$, and by the joint continuity in Lemma~\ref{lem:Sigma} these inequalities persist for $\lambda$ near $\lambda_0$; so $|\kappa^*(\lambda)-\kappa^*(\lambda_0)|<\eps$ there.
+
+$\lambda\to\infty$: let $\kappa_1\in(1,1+\beta)$. For $\lambda\ge2$ the bounds in the proof of Lemma~\ref{lem:Sigma} give $|\Sigma_\lambda(\kappa_1)-\phi(1)|\le C\sum_{j\ge1}\lambda^{-j\theta}\to0$ as $\lambda\to\infty$, with $\theta=\min(1+\beta-\kappa_1,d-1+\kappa_1)$; so $\Sigma_\lambda(\kappa_1)>0$, that is, $\kappa^*(\lambda)>\kappa_1$, for large $\lambda$.
+
+$\lambda\to1$: let $\kappa_1\in(1,1+\beta)$ and let $h$ be as in the proof of Lemma~\ref{lem:fejer}, with $\kappa=\kappa_1$; then $\Lambda\Sigma_\lambda(\kappa_1)=\Lambda\sum_mh(m\Lambda)$. Since $h$ is continuous on $\R\setminus\{0\}$, $|h(u)|\le C|u|^{-\beta}$ for $0<|u|\le1$ and $h$ decays exponentially, these Riemann sums converge to $\int h=\cM(\kappa_1)$ as $\Lambda\to0$: the contributions of $0<|m\Lambda|\le\delta$ are at most $2C\int_0^\delta u^{-\beta}\dd u$, those of $|m\Lambda|\ge A$ are small for large $A$, uniformly in $\Lambda\le1$, the term $m=0$ is $\Lambda\phi(1)$, and on $\delta\le|u|\le A$ the function $h$ is uniformly continuous. By Lemma~\ref{lem:mellin}, $\cM(\kappa_1)<0$, so $\Sigma_\lambda(\kappa_1)<0$, that is, $\kappa^*(\lambda)<\kappa_1$, for $\lambda$ close to $1$. Together with $\kappa^*>1$ this proves the limits. The range of $\kappa^*$ is connected, contained in $(1,1+\beta)$, and has the endpoints as limits, so it is $(1,1+\beta)$. The growth statement follows from Lemma~\ref{lem:config}(a) with $\gamma=d-1+\kappa^*(\lambda)$.
+\end{proof}
+
+\begin{remark}\label{rem:P}
+(a) As $\lambda\to1$, $\Lambda\mu_{\lambda,\kappa}$ converges vaguely to $\int_0^\infty r^{\kappa-1}\sigma_r\dd r=|x|^{\kappa-1}\dd m_d(x)$, and for $\kappa=1$ this is $m_d$, which is reflectionless; this is consistent with $\kappa^*(\lambda)\to1$.
+
+(b) Numerically, $\kappa^*$ is strictly increasing in $\lambda$ (\S\ref{subsec:numerics}(l)); we do not prove this.
+\end{remark}
+
+\section{Self-similar measures on a half-line}\label{sec:selfsim}
+Throughout this section $\lambda>1$, $\Lambda=\log\lambda$ and $\xi_n=2\pi n/\Lambda$ for $n\in\Z$. Let $\kappa>0$. A locally finite Borel measure $\nu$ on $\R$ with $\supp\nu\subset[0,\infty)$ is \emph{$\lambda$-self-similar of exponent $\kappa$} if $\nu(\lambda A)=\lambda^\kappa\nu(A)$ for every Borel set $A\subset\R$; equivalently, $\int f(\lambda t)\dd\nu(t)=\lambda^{-\kappa}\int f\dd\nu$ for every Borel function $f\ge0$. Examples are the measures $\nu_{\lambda,\kappa}$ of Theorem~\ref{thm:L} and, for every $\lambda$, the measures $t_+^{\kappa-1}\dd t$.
+
+\subsection{Basic properties}
+
+\begin{lemma}\label{lem:selfsim}
+Let $\nu\ne0$ be $\lambda$-self-similar of exponent $\kappa>0$, and let $b_\nu=\int_{(1/\lambda,1]}\tau^{-\beta}\dd\nu(\tau)$.
+\begin{enumerate}
+\item[(a)] $\nu(\{0\})=0$, $\nu((1,\lambda])>0$, and there is $C\ge1$ with $C^{-1}R^\kappa\le\nu([0,R])\le CR^\kappa$ for all $R>0$. The measure $\nu$ is not a single atom, and it has restricted growth if and only if $\kappa<1+\beta$.
+\item[(b)] If $\kappa\le\frac\beta2$, then \eqref{eq:H1} fails. If $\kappa>\frac\beta2$, then \eqref{eq:H1} holds if and only if
+\[
+\iint_{\{(t,\tau)\in[1,\lambda^2)^2:\,t\ne\tau\}}|t-\tau|^{-\beta}\dd\nu(t)\dd\nu(\tau)<\infty.
+\]
+\item[(c)] If $t$ is admissible, then so is $\lambda t$, and $W_\nu(\lambda t)=\lambda^{\kappa-\beta}\bigl(W_\nu(t)+b_\nu\bigr)$. Moreover, $b_\nu>0$.
+\item[(d)] Let $\beta<\kappa<1+\beta$ and $\alpha=\kappa-\beta$. Then $S_\nu=\int_{(0,1]}\tau^{-\beta}\dd\nu(\tau)=\lambda^\alpha b_\nu/(\lambda^\alpha-1)<\infty$. At every admissible $t$, the integral $V_\nu(t)=\int[k(t-\tau)+\tau^{-\beta}]\dd\nu(\tau)$ converges absolutely, $V_\nu(t)=W_\nu(t)+S_\nu$, and $V_\nu(\lambda t)=\lambda^\alpha V_\nu(t)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $A_i=[\lambda^i,\lambda^{i+1})$ for $i\in\Z$; then $\nu(A_i)=\lambda^{i\kappa}\nu(A_0)$, and similarly for the intervals $(\lambda^i,\lambda^{i+1}]$.
+
+(a) $\nu(\{0\})=\lambda^\kappa\nu(\{0\})$ forces $\nu(\{0\})=0$, so $\nu$ lives on $(0,\infty)=\bigcup_i(\lambda^i,\lambda^{i+1}]$, and $\nu\ne0$ forces $\nu((1,\lambda])>0$. For $\lambda^m<R\le\lambda^{m+1}$, $\nu([0,R])$ lies between $\sum_{i<m}\lambda^{i\kappa}\nu((1,\lambda])$ and $\sum_{i\le m}\lambda^{i\kappa}\nu((1,\lambda])$, which are comparable to $R^\kappa$. The support of $\nu$ contains a point $t>0$ and is invariant under $t\mapsto\lambda t$, so it is infinite. Finally, $\int_{(1,\infty)}\tau^{-1-\beta}\dd\nu(\tau)=\sum_{i\ge0}\lambda^{i(\kappa-1-\beta)}\int_{(1,\lambda]}\tau^{-1-\beta}\dd\nu(\tau)$, which is finite if and only if $\kappa<1+\beta$.
+
+(b) Let $E(B)=\iint_{\{(t,\tau)\in B\times B:t\ne\tau\}}|t-\tau|^{-\beta}\dd\nu\dd\nu$ for Borel sets $B$, so that \eqref{eq:H1} says that $E(I)<\infty$ for bounded intervals $I$. Self-similarity gives $E(\lambda^iB)=\lambda^{i(2\kappa-\beta)}E(B)$. For $t\in A_i$ and $\tau\in A_{i+2}$ we have $|t-\tau|\le\lambda^{i+3}$, so $E([0,1))\ge\sum_{i\le-3}2\lambda^{-(i+3)\beta}\nu(A_i)\nu(A_{i+2})=c\sum_{i\le-3}\lambda^{i(2\kappa-\beta)}$, which diverges if $2\kappa\le\beta$. Now let $2\kappa>\beta$. If \eqref{eq:H1} holds, then $E([1,\lambda^2))<\infty$. Conversely, let $E([1,\lambda^2))<\infty$ and $N\in\Z$. The interval $[0,\lambda^N)$ is the union of $\{0\}$, which is $\nu$-null, and of the $A_i$ with $i<N$. The pairs of cells with $|i-j|\le1$ contribute at most $\sum_{i<N}E(A_i\cup A_{i+1})=\sum_{i<N}\lambda^{i(2\kappa-\beta)}E([1,\lambda^2))<\infty$. For $j\ge i+2$, $t\in A_i$ and $\tau\in A_j$ we have $\tau-t\ge(1-\lambda^{-1})\lambda^j$, so these pairs contribute at most
+\[
+2(1-\lambda^{-1})^{-\beta}\sum_{j<N}\lambda^{-j\beta}\nu(A_j)\sum_{i\le j-2}\nu(A_i)\le C\sum_{j<N}\lambda^{j(2\kappa-\beta)}<\infty.
+\]
+So $E([0,\lambda^N))<\infty$ for every $N$, and \eqref{eq:H1} holds, since $\nu$ vanishes on $(-\infty,0)$.
+
+(c) The substitution $\tau=\lambda r$ shows that $\lambda t$ is admissible, and, in the absolutely convergent integral \eqref{eq:field}, using $k(\lambda x)=\lambda^{-\beta}k(x)$ and $k(-\tau)=-\tau^{-\beta}$ for $\tau>0$,
+\[
+W_\nu(\lambda t)=\lambda^\kappa\int\bigl[k(\lambda t-\lambda r)+(\lambda r)^{-\beta}\one_{\{\lambda r>1\}}\bigr]\dd\nu(r)=\lambda^{\kappa-\beta}\Bigl[W_\nu(t)+\int_{(1/\lambda,1]}r^{-\beta}\dd\nu(r)\Bigr].
+\]
+Moreover, $b_\nu\ge\nu((1/\lambda,1])=\lambda^{-\kappa}\nu((1,\lambda])>0$.
+
+(d) The same substitution gives $\int_{(\lambda^{-m-1},\lambda^{-m}]}\tau^{-\beta}\dd\nu=\lambda^{-m\alpha}b_\nu$, and summing over $m\ge0$ gives $S_\nu$. At an admissible $t$, $V_\nu(t)$ is the sum of the absolutely convergent integral \eqref{eq:field} and of $S_\nu$, and the substitution $\tau=\lambda r$ gives $V_\nu(\lambda t)=\lambda^{\kappa-\beta}V_\nu(t)$.
+\end{proof}
+
+\subsection{The symbol}
+For $\beta<\Re z<1+\beta$ let
+\[
+\cB(z)=\int_0^\infty u^{z-1}\bigl[k(1-u)+u^{-\beta}\bigr]\dd u,\qquad h_\beta=\frac2\pi\,\Gamma(1-\beta)\cos\frac{\pi\beta}2>0.
+\]
+The integral converges absolutely: the bracket is $O(u^{-\beta})$ as $u\to0$, $O(u^{-1-\beta})$ as $u\to\infty$, and $O(|1-u|^{-\beta})$ near $u=1$.
+
+\begin{lemma}[The symbol]\label{lem:symbol}
+\begin{enumerate}
+\item[(a)] For $\beta<\Re z<1+\beta$,
+\[
+\cB(z)=B(z,1-\beta)-B(\beta-z,1-\beta)=-h_\beta\,\Gamma(z)\Gamma(\beta-z)\sin\Bigl(\pi\Bigl(z-\frac\beta2\Bigr)\Bigr)=\frac{\pi h_\beta}{z-\beta}\cdot\frac{\Gamma(z)\Gamma(1+\beta-z)}{\Gamma(z-\frac\beta2)\Gamma(1+\frac\beta2-z)},
+\]
+and $\cB$ extends meromorphically to $\{0<\Re z<1+\beta\}$, with a single pole, at $z=\beta$, of residue $1$.
+\item[(b)] On $(\beta,1+\beta)$, $\cB$ is real; it is positive on $(\beta,1+\frac\beta2)$, $\cB(1+\frac\beta2)=0$, and $\cB$ is negative on $(1+\frac\beta2,1+\beta)$.
+\item[(c)] $|\cB(x+\mathrm iy)|\le C|y|^{\beta-1}$ for $\beta\le x\le1+\frac\beta2$ and $|y|\ge1$.
+\item[(d)] $\Re\cB(z)>0$ for $\beta<\Re z<1+\frac\beta2$, and, for real $\xi\ne0$,
+\[
+\Re\cB\Bigl(1+\frac\beta2+\mathrm i\xi\Bigr)=\frac{h_\beta(1-\beta)\,\xi\sinh(\pi\xi)\,|\Gamma(1+\frac\beta2+\mathrm i\xi)|^2}{|(1-\frac\beta2+\mathrm i\xi)(\frac\beta2-\mathrm i\xi)|^2}>0.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Split $\cB(z)=\int_0^1+\int_1^\infty$. For $\Re z>\beta$, $\int_0^1u^{z-1}[(1-u)^{-\beta}+u^{-\beta}]\dd u=B(z,1-\beta)+\frac1{z-\beta}$. The integral $G(z)=\int_1^\infty u^{z-1}[k(1-u)+u^{-\beta}]\dd u$ is holomorphic for $\Re z<1+\beta$, and for $0<\Re z<\beta$ it equals $-\int_1^\infty u^{z-1}(u-1)^{-\beta}\dd u+\frac1{\beta-z}=-B(\beta-z,1-\beta)+\frac1{\beta-z}$, by the substitution $u\mapsto1/u$. By the identity theorem, $G(z)=-B(\beta-z,1-\beta)-\frac1{z-\beta}$ for $0<\Re z<1+\beta$, $z\ne\beta$, and adding gives the first formula, as well as the meromorphic extension; the residue at $\beta$ is $1$ because $B(z,1-\beta)$ and $G$ are holomorphic there, while $\frac1{z-\beta}$ comes from $\int_0^1$. The function $B(z,1-\beta)-B(\beta-z,1-\beta)$ is $-h(z)$, where $h$ is the Beta difference in the proof of Lemma~\ref{lem:screening}; the product form derived there from $\Gamma(a)\Gamma(1-a)=\pi/\sin(\pi a)$ gives the second formula. The third follows from $\Gamma(\beta-z)=\Gamma(1+\beta-z)/(\beta-z)$ and $\sin(\pi w)=\pi/(\Gamma(w)\Gamma(1-w))$ with $w=z-\frac\beta2$.
+
+(b) For real $z\in(\beta,1+\beta)$ we have $\Gamma(z)>0$, $\Gamma(\beta-z)<0$ since $\beta-z\in(-1,0)$, and $\sin(\pi(z-\frac\beta2))$ is positive, zero or negative according as $z<1+\frac\beta2$, $z=1+\frac\beta2$ or $z>1+\frac\beta2$.
+
+(c) By Stirling's formula $|\Gamma(x+\mathrm iy)|=\sqrt{2\pi}|y|^{x-1/2}e^{-\pi|y|/2}(1+o(1))$ as $|y|\to\infty$, uniformly for $x$ in compact intervals \cite[5.11.9]{DLMF}, together with $|\sin(\pi w)|\le e^{\pi|\Im w|}$, the second formula in (a) gives $|\cB(x+\mathrm iy)|\le C|y|^{x-\frac12}|y|^{\beta-x-\frac12}e^{-\pi|y|}e^{\pi|y|}=C|y|^{\beta-1}$.
+
+(d) Right edge: let $z=1+\frac\beta2+\mathrm i\xi$. In the third formula of (a), $\Gamma(z)\Gamma(1+\beta-z)=|\Gamma(1+\frac\beta2+\mathrm i\xi)|^2/(\frac\beta2-\mathrm i\xi)$ and $\Gamma(z-\frac\beta2)\Gamma(1+\frac\beta2-z)=\Gamma(1+\mathrm i\xi)\Gamma(-\mathrm i\xi)=\mathrm i\pi/\sinh(\pi\xi)$, since $|\Gamma(1+\mathrm i\xi)|^2=\pi\xi/\sinh(\pi\xi)$. Hence
+\[
+\cB(z)=\frac{h_\beta|\Gamma(1+\frac\beta2+\mathrm i\xi)|^2\sinh(\pi\xi)}{\mathrm i(1-\frac\beta2+\mathrm i\xi)(\frac\beta2-\mathrm i\xi)}=\frac{h_\beta|\Gamma(1+\frac\beta2+\mathrm i\xi)|^2\sinh(\pi\xi)}{(1-\beta)\xi+\mathrm i(\frac\beta2(1-\frac\beta2)+\xi^2)},
+\]
+whose real part is the stated expression.
+
+Left edge: let $z=\beta+\mathrm i\xi$ with $\xi>0$ (the case $\xi<0$ follows by conjugation, since $\cB(\bar z)=\overline{\cB(z)}$). By the third formula of (a), with the notation $\vartheta_\xi$ introduced before Lemma~\ref{lem:phase}, an argument of $\cB(\beta+\mathrm i\xi)$ is
+\[
+-\frac\pi2+\bigl[\vartheta_\xi(\beta)-\vartheta_\xi(\tfrac\beta2)\bigr]-\bigl[\vartheta_\xi(1)-\vartheta_\xi(1-\tfrac\beta2)\bigr]=-\frac\pi2+\int_{\beta/2}^\beta\vartheta'_\xi(x)\dd x-\int_{\beta/2}^\beta\vartheta'_\xi(x+1-\beta)\dd x.
+\]
+Since $\vartheta_\xi'$ is positive and strictly decreasing, the difference of the two integrals lies in $(0,\int_0^1\vartheta'_\xi)=(0,\frac\pi2)$. So the argument lies in $(-\frac\pi2,0)$, and $\Re\cB(\beta+\mathrm i\xi)>0$ for $\xi\ne0$.
+
+Interior: let $\Omega=\{\beta<\Re z<1+\frac\beta2\}$ and $u=\Re\cB$. The only pole of $\cB$ in a neighbourhood of $\overline\Omega$ is $\beta$ (the poles of $\Gamma(\beta-z)$ are $\beta,\beta+1,\dots$, and $\beta+1>1+\frac\beta2$), so $u$ is harmonic on $\Omega$ and continuous on $\overline\Omega\setminus\{\beta\}$, with $u\ge0$ on $\partial\Omega\setminus\{\beta\}$ by the two edge computations and by $\cB(1+\frac\beta2)=0$. By (a), $u(z)\ge\Re\frac1{z-\beta}-M\ge-M$ for $z\in\Omega$ near $\beta$, and by (c), $\delta(T)=\sup\{|u(z)|:z\in\Omega,|\Im z|\ge T\}\to0$ as $T\to\infty$. Let $\Omega_T=\Omega\cap\{|\Im z|<T\}$, $R_T=\operatorname{diam}\Omega_T+1$ and $\eps>0$. The function $u+\eps\log(R_T/|z-\beta|)$ is harmonic on $\Omega_T$, tends to $+\infty$ at $\beta$, and is at least $-\delta(T)$ on the rest of $\partial\Omega_T$; by the minimum principle it is at least $-\delta(T)$ on $\Omega_T$. Letting $\eps\to0$ and then $T\to\infty$ gives $u\ge0$ on $\Omega$. Since $u$ is not constant ($u(x)\to+\infty$ as $x\downarrow\beta$), the strong minimum principle gives $u>0$ on $\Omega$.
+\end{proof}
+
+The zeros of $\cB$ at $\frac\beta2$ (of its continuation to $0<\Re z<\beta$) and at $1+\frac\beta2$ are the exponents of the $\frac\beta2$-harmonic functions $x_+^{\beta/2-1}$ and $x_+^{\beta/2}$: for $\nu=t_+^{\kappa-1}\dd t$ the computation in the proof of Theorem~\ref{thm:S} below gives $V_\nu(t)=t^{\kappa-\beta}\cB(\kappa)$ for $\beta<\kappa<1+\beta$, and Lemma~\ref{lem:powerfield} and Remark~\ref{rem:classical} contain the corresponding statements.
+
+\begin{lemma}[The kernel]\label{lem:kernelG}
+Let $\beta<\kappa<1+\beta$, $\alpha=\kappa-\beta$, and $\cG(u)=e^{-\alpha u}[1+k(e^u-1)]$ for $u\in\R$. Then $\cG\in L^1(\R)$, $\hat\cG(\xi)=\int\cG(u)e^{-\mathrm iu\xi}\dd u=\cB(\kappa+\mathrm i\xi)$, and the even part $\cG_e(u)=\frac12(\cG(u)+\cG(-u))$ is given by
+\[
+\cG_e(u)=\cosh(\alpha u)-\frac{\sinh((\kappa-\frac\beta2)|u|)}{(2\sinh(|u|/2))^\beta}\quad(u\ne0),\qquad\cG_e(0)=1.
+\]
+It is continuous, and $|\cG_e(u)|\le Ce^{-c|u|}$ with $c=\min(\alpha,1-\alpha)>0$.
+\end{lemma}
+
+\begin{proof}
+As $u\to+\infty$, $\cG(u)=O(e^{-\alpha u})$; as $u\to-\infty$, $1-(1-e^u)^{-\beta}=O(e^u)$, so $\cG(u)=O(e^{(1-\alpha)u})$; and $|k(e^u-1)|\le C|u|^{-\beta}$ for $|u|\le1$. So $\cG\in L^1(\R)$, with the stated exponential decay. The substitution $v=e^{-u}$ and $k(v^{-1}-1)=v^\beta k(1-v)$ give $\hat\cG(\xi)=\int_0^\infty v^{\alpha+\mathrm i\xi-1}[1+v^\beta k(1-v)]\dd v=\cB(\kappa+\mathrm i\xi)$. For $u>0$, $(e^u-1)^{-\beta}=e^{-\beta u/2}(2\sinh(u/2))^{-\beta}$ and $(1-e^{-u})^{-\beta}=e^{\beta u/2}(2\sinh(u/2))^{-\beta}$, and
+\[
+\cG(u)+\cG(-u)=2\cosh(\alpha u)+(2\sinh(u/2))^{-\beta}\bigl[e^{-(\alpha+\beta/2)u}-e^{(\alpha+\beta/2)u}\bigr],
+\]
+with $\alpha+\frac\beta2=\kappa-\frac\beta2$. This gives the formula; the second term is $O(|u|^{1-\beta})$ as $u\to0$, so $\cG_e$ is continuous with $\cG_e(0)=1=\cG(0)$.
+\end{proof}
+
+\subsection{Proofs of Theorems~\ref{thm:S} and~\ref{thm:Q}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:S}]
+Let $\nu$ be as in the theorem. By Lemma~\ref{lem:selfsim}(a), $\nu$ is not a single atom, and $\kappa<1+\beta$ because $\nu$ has restricted growth.
+
+\emph{The case $\kappa<\beta$.} By the proof of Lemma~\ref{lem:selfsim}(a), $\int_{(1,\infty)}\tau^{-\beta}\dd\nu=\sum_{i\ge0}\lambda^{i(\kappa-\beta)}\int_{(1,\lambda]}\tau^{-\beta}\dd\nu<\infty$. By Theorem~\ref{thm:K}, $\nu$ would be a single atom; so $\nu$ is not $k$-reflectionless. (This case does not use \eqref{eq:H1}.)
+
+\emph{The case $\kappa=\beta$.} By \eqref{eq:H1} and Lemma~\ref{lem:pointwise}, there are $c\in\R$ and a $\nu$-null set $N_0$ such that every $t\notin N_0$ is admissible with $W_\nu(t)=c$. The set $\lambda^{-1}N_0$ is $\nu$-null as well, so there is $t\notin N_0\cup\lambda^{-1}N_0$, and Lemma~\ref{lem:selfsim}(c) gives $c=W_\nu(\lambda t)=c+b_\nu$, which contradicts $b_\nu>0$.
+
+\emph{The case $\beta<\kappa\le1+\frac\beta2$.} Let $\alpha=\kappa-\beta\in(0,1)$. As in the previous case, $W_\nu=c$ $\nu$-almost everywhere, and Lemma~\ref{lem:selfsim}(d) gives $c+S_\nu=\lambda^\alpha(c+S_\nu)$, so $V_\nu=0$ $\nu$-almost everywhere. Let $\varrho$ be the image of the measure $\tau^{-\kappa}\dd\nu(\tau)$ on $(0,\infty)$ under $\tau\mapsto\log\tau$. Self-similarity gives $\varrho(A+\Lambda)=\varrho(A)$ for Borel sets $A$, and $\varrho$ is locally finite. Let $\varrho_0=\varrho|_{[0,\Lambda)}$ and $m_0=\varrho([0,\Lambda))>0$. For $t=e^x$ and $\tau=e^y$ we have $k(t-\tau)+\tau^{-\beta}=e^{-\beta y}[1+k(e^{x-y}-1)]$, hence $\tau^\kappa[k(t-\tau)+\tau^{-\beta}]=e^{\alpha x}\cG(x-y)$ and
+\[
+\int\bigl|k(t-\tau)+\tau^{-\beta}\bigr|\dd\nu(\tau)=e^{\alpha x}\int|\cG(x-y)|\dd\varrho(y),\qquad V_\nu(e^x)=e^{\alpha x}\int\cG(x-y)\dd\varrho(y)
+\]
+at admissible $t$. We claim that
+\begin{equation}\label{eq:Eabs}
+\int_{[0,\Lambda)}\int_\R|\cG(x-y)|\dd\varrho(y)\dd\varrho(x)=\int_{[1,\lambda)}t^{-\alpha-\kappa}\int\bigl|k(t-\tau)+\tau^{-\beta}\bigr|\dd\nu(\tau)\dd\nu(t)<\infty.
+\end{equation}
+Indeed, let $t\in[1,\lambda)$. For $\tau<\lambda^{-1}$, $|k(t-\tau)|\le(1-\lambda^{-1})^{-\beta}$ and $\int_{(0,1]}\tau^{-\beta}\dd\nu=S_\nu<\infty$. For $\lambda^{-1}\le\tau\le\lambda^2$, $\tau^{-\beta}\le\lambda^\beta$ and $\iint_{[\lambda^{-1},\lambda^2]^2}|k(t-\tau)|\dd\nu\dd\nu<\infty$ by \eqref{eq:H1}. For $\tau>\lambda^2$, $k(t-\tau)+\tau^{-\beta}=\tau^{-\beta}-(\tau-t)^{-\beta}$, whose absolute value is at most $\beta t(\tau-t)^{-1-\beta}\le\beta\lambda(1-\lambda^{-1})^{-1-\beta}\tau^{-1-\beta}$, and this is $\nu$-integrable by restricted growth. Since $\nu([1,\lambda))<\infty$, \eqref{eq:Eabs} follows.
+
+Since $V_\nu=0$ $\nu$-almost everywhere, $\int\cG(x-y)\dd\varrho(y)=0$ for $\varrho$-almost every $x$, and therefore, by \eqref{eq:Eabs}, periodicity and Fubini's theorem,
+\[
+0=\int_{[0,\Lambda)}\int_\R\cG(x-y)\dd\varrho(y)\dd\varrho(x)=\iint\cG^{\mathrm{per}}(x-y)\dd\varrho_0(x)\dd\varrho_0(y)=\iint\cG_e^{\mathrm{per}}(x-y)\dd\varrho_0(x)\dd\varrho_0(y),
+\]
+where $\cG^{\mathrm{per}}(u)=\sum_{n\in\Z}\cG(u+n\Lambda)$ and $\cG^{\mathrm{per}}_e(u)=\sum_{n\in\Z}\cG_e(u+n\Lambda)$; for the last equality, exchange $x$ and $y$ and take the mean. By Lemma~\ref{lem:kernelG}, $\cG_e^{\mathrm{per}}$ is continuous and $\Lambda$-periodic, with Fourier coefficients $a_n=\frac1\Lambda\hat\cG_e(\xi_n)=\frac1\Lambda\Re\cB(\kappa+\mathrm i\xi_n)$, and $a_n\ge0$ for all $n$ by Lemma~\ref{lem:symbol}(b),(d). By Fej\'er's theorem, the Ces\`aro means $\sigma_N(u)=\sum_{|n|\le N}(1-\frac{|n|}{N+1})a_ne^{\mathrm i\xi_nu}$ converge to $\cG_e^{\mathrm{per}}$ uniformly, so
+\[
+0=\lim_{N\to\infty}\iint\sigma_N(x-y)\dd\varrho_0(x)\dd\varrho_0(y)=\lim_{N\to\infty}\sum_{|n|\le N}\Bigl(1-\frac{|n|}{N+1}\Bigr)a_n|\hat\varrho_0(n)|^2=\sum_{n\in\Z}a_n|\hat\varrho_0(n)|^2,
+\]
+where $\hat\varrho_0(n)=\int e^{-\mathrm i\xi_nx}\dd\varrho_0(x)$, and the last equality holds by monotone convergence. If $\kappa<1+\frac\beta2$, then $a_0=\cB(\kappa)/\Lambda>0$ and $\hat\varrho_0(0)=m_0>0$, a contradiction. If $\kappa=1+\frac\beta2$, then $a_n>0$ for $n\ne0$, so $\hat\varrho_0(n)=0$ for all $n\ne0$. A finite measure on the circle $\R/\Lambda\Z$ is determined by its Fourier coefficients, so $\varrho_0=\frac{m_0}\Lambda\dd x$ on $[0,\Lambda)$, hence $\varrho=\frac{m_0}\Lambda\dd x$ on $\R$, and $\dd\nu(t)=\frac{m_0}\Lambda t^{\kappa-1}\dd t=\frac{m_0}\Lambda t^{\beta/2}\dd t$ on $(0,\infty)$.
+
+Conversely, $t_+^{\beta/2}\dd t$ is $\lambda$-self-similar of exponent $1+\frac\beta2$, satisfies \eqref{eq:H1} and is $k$-reflectionless (Theorem~\ref{thm:I}). The statements about Conjecture~\ref{conj:growth} follow from Lemma~\ref{lem:selfsim}(a), since $R^\kappa\ge R^{1+\beta/2}$ for $R\ge1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:Q}]
+If $0<\kappa\le\beta$, this is Theorem~\ref{thm:L}(iii). Let $\beta<\kappa\le1+\frac\beta2$. Then $\nu_{\lambda,\kappa}$ is $\lambda$-self-similar of exponent $\kappa$, it satisfies \eqref{eq:H1} by Theorem~\ref{thm:L}(i), since $\kappa>\frac\beta2$, and it is purely atomic, so it is not a multiple of $t_+^{\beta/2}\dd t$. By Theorem~\ref{thm:S}, it is not $k$-reflectionless. The statement in $\R^d$ follows as in the proof of Theorem~\ref{thm:L}, and the growth of the product measure follows from Lemma~\ref{lem:selfsim}(a).
+\end{proof}
+
+\begin{remark}\label{rem:Dformula}
+(a) For $\nu=\nu_{\lambda,\kappa}$ and $\beta<\kappa<1+\beta$ the measure $\varrho$ in the proof of Theorem~\ref{thm:S} is $\sum_m\delta_{m\Lambda}$, and the function $D$ of Lemma~\ref{lem:geometric}(c) is
+\[
+D(\kappa)=W_\nu(\lambda)-W_\nu(1)=(\lambda^\alpha-1)V_\nu(1)=(\lambda^\alpha-1)\sum_{m\in\Z}\cG_e(m\Lambda)=\frac{\lambda^\alpha-1}\Lambda\lim_{N\to\infty}\sum_{|n|\le N}\Bigl(1-\frac{|n|}{N+1}\Bigr)\Re\cB(\kappa+\mathrm i\xi_n),
+\]
+by Lemma~\ref{lem:selfsim}(d), Lemma~\ref{lem:kernelG} and Fej\'er's theorem, as in the proof of Lemma~\ref{lem:fejer}. For $\beta<\kappa\le1+\frac\beta2$ all terms are nonnegative, the series converges, and $D(\kappa)>0$; this is a direct proof of Theorem~\ref{thm:Q}. Numerically, the right-hand side agrees with the direct evaluation of $D$ (\S\ref{subsec:numerics}(m)).
+
+(b) Theorem~\ref{thm:S} applies to measures that are self-similar with respect to a point $p$, $\nu(p+\lambda(A-p))=\lambda^\kappa\nu(A)$, with $\supp\nu\subset[0,\infty)$: the support is invariant under $t\mapsto p+\lambda(t-p)$, so it lies in $[p,\infty)$, and a translation reduces this case to the theorem.
+
+(c) By Lemma~\ref{lem:selfsim}(b), Theorem~\ref{thm:S} applies, for instance, if $\nu|_{[1,\lambda)}$ consists of finitely many atoms, or has a bounded density, or is the sum of two such measures, or satisfies $\nu(B(t,r))\le Cr^\gamma$ for some $\gamma>\beta$, all $t\in[1,\lambda^2]$ and $0<r\le1$ (for instance, an Ahlfors-regular measure of dimension $\gamma>\beta$); in all these cases the off-diagonal $\beta$-energy of $\nu$ on $[1,\lambda^2)$ is finite. For $\kappa\ge\beta$ it does not apply, for instance, if $\nu|_{[1,\lambda)}$ has a density comparable to $|t-t_0|^{-\gamma}$ near a point $t_0\in(1,\lambda)$, with $1-\frac\beta2\le\gamma<1$: then $\iint_{I\times I}|t-\tau|^{-\beta}|t-t_0|^{-\gamma}|\tau-t_0|^{-\gamma}\dd t\dd\tau=\infty$ for every interval $I\ni t_0$, by homogeneity, since $2-\beta-2\gamma\le0$.
+\end{remark}
+
 \section{Open problems and mixed configurations}\label{sec:open}
 
-A full description of the reflectionless measures for the $s$-Riesz transform, $s\in(d-1,d)$, which \cite{JNRT} call an interesting open problem, remains open, also for product measures. By Theorem~\ref{thm:A}, the following problems about $k$-reflectionless measures on $\R$ are equivalent to problems about reflectionless product measures $m_{d-1}\otimes\nu$. Problems~\ref{prob:halfline} and~\ref{prob:mixed} were asked in the first version of this paper and are answered in Section~\ref{sec:new}; we keep them, with their numbers, for reference.
+A full description of the reflectionless measures for the $s$-Riesz transform, $s\in(d-1,d)$, which \cite{JNRT} call an interesting open problem, remains open, also for product measures. By Theorem~\ref{thm:A}, the following problems about $k$-reflectionless measures on $\R$ are equivalent to problems about reflectionless product measures $m_{d-1}\otimes\nu$. Problems~\ref{prob:halfline} and~\ref{prob:mixed} were asked in the first version of this paper and are answered in Section~\ref{sec:new}, and Problem~\ref{prob:nonproduct} was asked in the second version and is answered in Section~\ref{sec:spheres}; we keep them, with their numbers, for reference. Problem~\ref{prob:nonproduct} concerns measures in $\R^d$ that are not product measures.
 
 \subsection{Open problems}\label{subsec:problems}
 
@@ -1109,21 +1543,23 @@ Is there a $k$-reflectionless measure with a nonzero absolutely continuous part 
 
 Theorem~\ref{thm:J} answers this positively: $\nu^{(2-\beta)/(2\beta)}$ consists of the atom $\delta_{-1}$ and a nonzero absolutely continuous part. We do not know whether there are periodic examples, or examples whose singular part is not purely atomic; \S\ref{subsec:mixed} reports numerical evidence for periodic configurations of slabs alternating with atoms.
 
-\begin{problem}[Beyond products]\label{prob:nonproduct}
-Every reflectionless measure for the $s$-Riesz transform, $s\in(d-1,d)$, known to us is the image of a product measure $m_{d-1}\otimes\nu$ under a rigid motion. Is this always the case?
+\begin{problem}[Beyond products; answered]\label{prob:nonproduct}
+Every reflectionless measure for the $s$-Riesz transform, $s\in(d-1,d)$, known to us at the time of the second version was the image of a product measure $m_{d-1}\otimes\nu$ under a rigid motion. Is this always the case?
 \end{problem}
+
+The answer is negative: for every $\lambda>1$ the measure $\mu_{\lambda,\kappa^*(\lambda)}$ of Theorem~\ref{thm:N}, made of concentric spheres, is reflectionless and invariant under no nonzero translation, and by Theorem~\ref{thm:P} its growth exponents fill $(d,d+\beta)$. What remains open beyond products is the following. We do not know which rotation-invariant measures $\sum_jw_j\sigma_{r_j}$ with radii and weights that are not geometric progressions are reflectionless, nor whether there are reflectionless measures that are neither invariant under the translations parallel to a hyperplane nor invariant under the orthogonal maps fixing a point, for instance measures supported on cylinders $\R^m\times\{|y|=r\}$, $1\le m\le d-2$, or measures with no symmetry at all. For every reflectionless measure $\mu\ne0$ known to us, $\mu(B(0,R))$ is comparable to $R^\gamma$ for large $R$, with $\gamma=d-1$ (one hyperplane) or $\gamma\in[d,d+\beta)$. We do not know whether a reflectionless measure with $\gamma\in(d-1,d)$ exists.
 
 \begin{problem}[Growth on a half-line]\label{prob:growth}
 Let $\nu$ be $k$-reflectionless with $\supp\nu\subset[0,\infty)$, and suppose that $\nu$ is not a single atom. How slowly can $\nu([0,R])$ grow as $R\to\infty$? In particular, can $\nu([0,R])=O(R^a)$ hold for some $a<1+\frac\beta2$?
 \end{problem}
 
-By Theorem~\ref{thm:K}, $\int_{[1,\infty)}\tau^{-\beta}\dd\nu(\tau)=\infty$, so $\nu([0,R])=O(R^a)$ fails for every $a<\beta$. The measures of Theorems~\ref{thm:I} and~\ref{thm:J} give mass of order $R^{1+\beta/2}$ to $[0,R]$, and $\nu_{\lambda,\kappa}$ gives mass of order $R^\kappa$, where, numerically, the exponents $\kappa$ of Theorem~\ref{thm:L}(ii) lie in $(1+\frac\beta2,1+\beta)$ (Remark~\ref{rem:L}(b)). This suggests the following.
+By Theorem~\ref{thm:K}, $\int_{[1,\infty)}\tau^{-\beta}\dd\nu(\tau)=\infty$, so $\nu([0,R])=O(R^a)$ fails for every $a<\beta$. The measures of Theorems~\ref{thm:I} and~\ref{thm:J} give mass of order $R^{1+\beta/2}$ to $[0,R]$, and $\nu_{\lambda,\kappa}$ gives mass of order $R^\kappa$, where the exponents $\kappa$ of Theorem~\ref{thm:L}(ii) lie in $(1+\frac\beta2,1+\beta)$ by Theorem~\ref{thm:Q}. This suggests the following.
 
 \begin{conjecture}\label{conj:growth}
 Let $\nu\ne0$ be $k$-reflectionless with $\supp\nu\subset[0,\infty)$. If $\nu([0,R])=o(R^{1+\beta/2})$ as $R\to\infty$, then $\nu=c\,\delta_p$ for some $c>0$ and $p\ge0$.
 \end{conjecture}
 
-By Theorem~\ref{thm:I}, the exponent $1+\frac\beta2$ would be sharp. A stronger question is whether every such $\nu$ that is not a single atom satisfies $\nu([0,R])\ge cR^{1+\beta/2}$ for some $c>0$ and all large $R$. For measures with $\nu(\lambda A)=\lambda^\kappa\nu(A)$ for all Borel sets $A$ and some $\lambda>1$, such as $\nu_{\lambda,\kappa}$, a formal Mellin series computation suggests that $k$-reflectionlessness is impossible for $\beta<\kappa<1+\frac\beta2$. We have not made this argument rigorous, and we do not use it.
+By Theorem~\ref{thm:I}, the exponent $1+\frac\beta2$ would be sharp. A stronger question is whether every such $\nu$ that is not a single atom satisfies $\nu([0,R])\ge cR^{1+\beta/2}$ for some $c>0$ and all large $R$. In the second version we mentioned a formal Mellin series computation suggesting that a measure with $\nu(\lambda A)=\lambda^\kappa\nu(A)$ for all Borel sets $A$ cannot be $k$-reflectionless if $\beta<\kappa<1+\frac\beta2$. Theorem~\ref{thm:S} proves this, under \eqref{eq:H1}, and gives a positive answer to the stronger question, and hence Conjecture~\ref{conj:growth}, for $\lambda$-self-similar measures, under \eqref{eq:H1} if $\kappa\ge\beta$. Conjecture~\ref{conj:growth} and the stronger question remain open for measures that are not self-similar, and for self-similar measures of exponent $\kappa\ge\beta$ that violate \eqref{eq:H1}, such as those of Remark~\ref{rem:Dformula}(c). For the measures $\nu_{\lambda,\kappa}$, the uniqueness of the exponent in Theorem~\ref{thm:L}(ii), its monotonicity in $\lambda$ and its limit $1+\frac\beta2$ as $\lambda\to1$ are known only numerically (Remark~\ref{rem:L}(b)).
 
 \subsection{Mixed configurations: supporting lemmas and numerical evidence}\label{subsec:mixed}
 Since Theorem~\ref{thm:J} answers Problem~\ref{prob:mixed}, we report the following numerical evidence of the first version only as evidence for periodic mixed configurations: slabs alternating with atoms. The evidence is not a proof. It rests on the following facts.
@@ -1175,7 +1611,7 @@ is reflectionless for the $s$-Riesz transform; it is neither absolutely continuo
 
 \raggedbottom
 \subsection{Numerical checks}\label{subsec:numerics}
-The following computations were carried out as checks of signs, factors and constants, and as the evidence described in \S\ref{subsec:mixed} and Remark~\ref{rem:L}; they are evidence only, and no proof uses them. Items (a)--(h) are those of the first version; items (i)--(k) concern Section~\ref{sec:new}. The scripts and their outputs are in the directory \texttt{code/} accompanying this paper. Field differences of periodic configurations are computed in two independent ways: by the absolutely convergent sums of Lemma~\ref{lem:field}(b), truncated with integral tail corrections, and by the periodic kernel of Lemma~\ref{lem:periodic}(i) in Hurwitz zeta form.
+The following computations were carried out as checks of signs, factors and constants, and as the evidence described in \S\ref{subsec:mixed} and Remark~\ref{rem:L}; they are evidence only, and no proof uses them. Items (a)--(h) are those of the first version; items (i)--(k) concern Section~\ref{sec:new}; items (l)--(n) concern Sections~\ref{sec:spheres} and~\ref{sec:selfsim}, and their scripts come from the three checks of the third pass, as indicated. The precisions quoted are the largest deviations observed between independent evaluations; they are not proved error bounds. The scripts and their outputs are in the directory \texttt{code/} accompanying this paper. Field differences of periodic configurations are computed in two independent ways: by the absolutely convergent sums of Lemma~\ref{lem:field}(b), truncated with integral tail corrections, and by the periodic kernel of Lemma~\ref{lem:periodic}(i) in Hurwitz zeta form.
 \begin{enumerate}
 \item[(a)] \texttt{check\_three\_periodic.py}: Theorem~\ref{thm:C}. The inequalities $A_1>0>A_2$ hold at $35$ sample points $(\beta,\delta)$, and direct partial sums agree with the Hurwitz zeta form up to $5\cdot10^{-11}$. For five pairs $(\beta,\delta)$ the field differences between the three classes of atoms are at most $6.4\cdot10^{-12}$ with the direct sums and at most $10^{-12}$ with the Hurwitz kernel, while multiplying $a$ by $1.3$ produces differences between $0.013$ and $0.127$. The ratios $a/b$ quoted in Remark~\ref{rem:C}(c) are computed here. For $\beta=0.5$ and $\delta=-0.26$, $A_2>0$, in accordance with Remark~\ref{rem:C}(a).
 \item[(b)] \texttt{check\_periodic\_families.py}: Theorem~\ref{thm:D} and Lemma~\ref{lem:S}. For $N=2,\dots,5$ and $\beta=0.3,0.7$, the finite-difference Jacobian $D_xG(0,0)$ agrees with the circulant formula up to $7.2\cdot10^{-8}$, has $N-1$ nonzero singular values, and the eigenvalues of $J$ agree with the formula for $\lambda_j$. Newton's method gives points of $Z$ for $N=3,4,5$ whose supports are not arithmetic progressions, with $|G|\le4\cdot10^{-13}$ and field spread at most $10^{-11}$ with the Hurwitz kernel; for instance, for $\beta=0.3$, $N=3$ and $w=(1,1.1,0.95)$ the gaps are $1.031067$, $1.007622$, $0.961312$. For $N=2$, $G_1$ vanishes on $\{x_0=x_1\}$ up to $3.5\cdot10^{-12}$, with transversal derivative $-2.9422$ ($\beta=0.3$) and $-4.1807$ ($\beta=0.7$). For five values of $\beta$, the function $S$ of Lemma~\ref{lem:S} is positive on a grid of $(0,\pi)$, and at $\theta=1$ its integral formula agrees with the polylogarithm to $20$ digits.
@@ -1188,6 +1624,9 @@ The following computations were carried out as checks of signs, factors and cons
 \item[(i)] \texttt{check\_power\_densities.py} and \texttt{check\_powerfield\_beta\_form.py}: Lemma~\ref{lem:powerfield} and Theorem~\ref{thm:I}, for $\beta=0.3,0.5,0.8$. For $\gamma\in\{\frac\beta2,\frac\beta2\pm0.1,\beta-0.95,\beta-0.05\}$, the field computed by quadrature from \eqref{eq:field} at eight points $t\ne0$ agrees with a closed form in Gamma functions up to $1.6\cdot10^{-28}$, and for $\gamma=\frac\beta2$ it equals $-2/(2-\beta)$ at $t=0.01$ and $t=25$ to $20$ digits. The Beta form of $A(\gamma)$ in Lemma~\ref{lem:powerfield}(a) agrees with the Gamma form up to $2.3\cdot10^{-29}$ at $21$ points of $(\beta-1,\beta)$, and with $W_\gamma(1)+\frac1p$, computed by quadrature, up to $3\cdot10^{-16}$ at $20$ of these points and up to $2.1\cdot10^{-9}$ at the remaining one, $\gamma=0.2925$ for $\beta=0.3$, where the quadrature is hardest; in the range $(-1,\beta-1)$ it agrees with the quadrature up to $6\cdot10^{-29}$ at $15$ points. On a grid of $400$ points of $(-1,\beta)$, $A$ changes sign only near $\frac\beta2-1$ and $\frac\beta2$ and at the pole $\beta-1$. For a function $g$ with $g(0)=1$ and $\int g\dd\nu_\gamma=0$, the direct evaluation of $\ell_{\nu_\gamma}(g)$ from \eqref{eq:local1} gives $6.4\cdot10^{-22}$ ($\beta=0.5$) and $5.1\cdot10^{-21}$ ($\beta=0.8$) for $\gamma=\frac\beta2$; it reproduces the value $\Theta$ of Proposition~\ref{prop:G} for $\gamma=\frac\beta2-1$; and for $\gamma=\frac\beta2+0.1$ it gives $-0.181527136068$ and $-0.0884467768316$, equal to $-\int gW_\gamma\dd\nu_\gamma$ computed from the closed form, as in Lemma~\ref{lem:localcrit}.
 \item[(j)] \texttt{check\_atom\_and\_density.py} and \texttt{check\_atom\_and\_density\_pairing.py}: Lemma~\ref{lem:screening} and Theorem~\ref{thm:J}, for $\beta=0.3,0.5,0.8$. The identity of Lemma~\ref{lem:screening} holds at five points $t\in[0.001,40]$ up to $2\cdot10^{-31}$; for $C=(2-\beta)/(2\beta)$, $|W_{\nu^C}(t)-W_{\nu^C}(-1)|\le1.6\cdot10^{-30}$ at the same points; and multiplying $C$ by $1/2$ and by $3/2$ gives $W_{\nu^C}(-1)-W_{\nu^C}(1)=\mp0.467258$, $\mp0.417313$, $\mp0.319848$, as predicted by the proof. With $16$ digits, the direct evaluation of $\ell_{\nu^C}(g)$ from \eqref{eq:local1} for a function $g$ with $\int g\dd\nu^C=0$ and $g(-1)\ne0$ gives $5.8\cdot10^{-16}$ ($\beta=0.5$) and $2.5\cdot10^{-15}$ ($\beta=0.8$) for $C=(2-\beta)/(2\beta)$, and, for $C$ multiplied by $f=1.1$ and $f=0$, it agrees with the predicted value $-(f-1)m_0g(-1)$ to the ten digits shown.
 \item[(k)] Lemma~\ref{lem:geometric}, Theorem~\ref{thm:L} and Remark~\ref{rem:L}; the scripts are listed at the end of this item. For $\beta\in\{0.3,0.5,0.8\}$ and $\lambda\in\{1.25,2,5,30\}$: $D(\beta)=1$; $D$ changes sign exactly once on a grid of $100$ points of $(\beta,1+\beta)$; the zero $\kappa^*$ lies in $(1+\frac\beta2,1+\beta)$, for instance $\kappa^*=1.27094647737$ for $\beta=0.5$, $\lambda=2$; at $\kappa^*$ the field takes the same value at the atoms $\lambda^{-i}$ up to $2.1\cdot10^{-22}$; and $D>0$ on $(\frac\beta2,\beta]$ (sampled). For $\beta\in\{0.3,0.8\}$ and $\lambda\in\{1.25,2,30\}$, moreover, $D(\frac\beta2)=0$ up to $10^{-25}$, and $D<0$ below $\frac\beta2$ (sampled). For $\lambda=1.1$, $1.05$, $1.02$, $\kappa^*-1-\frac\beta2$ is $3.4\cdot10^{-4}$, $1.1\cdot10^{-4}$, $2.4\cdot10^{-5}$ ($\beta=0.3$), $1.1\cdot10^{-3}$, $4.1\cdot10^{-4}$, $1.1\cdot10^{-4}$ ($\beta=0.5$), and $4.5\cdot10^{-3}$, $2.0\cdot10^{-3}$, $6.8\cdot10^{-4}$ ($\beta=0.8$). For $\beta=0.5$ the direct evaluation of $\ell_\nu(g)$ from \eqref{eq:local1} gives $-1.8\cdot10^{-23}$ ($\lambda=2$) and $-8.9\cdot10^{-24}$ ($\lambda=5$) at $\kappa^*$, and the values $0.0253202647$ and $0.007086349324$ predicted by Lemma~\ref{lem:localcrit} at $\kappa^*+0.01$. For $\kappa=\frac\beta2$, $\beta=0.5$, the same evaluation gives $-7.48338444629$ ($\lambda=2$) and $-2.31272456247$ ($\lambda=4$) for a function $g$ with $g(0)\ne0$, stable when the number of atoms near $0$ is increased from $150$ to $350$, and at most $8.8\cdot10^{-12}$ in absolute value for a function with $g(0)=0$. Scripts: \texttt{check\_geometric\_hyperplanes.py}, \texttt{check\_geometric\_hyperplanes\_pairing.py} and \texttt{check\_geometric\_hyperplanes\_boundary.py}.
+\item[(l)] Section~\ref{sec:spheres}; three independent scripts. \texttt{check\_spheres\_exponents.py} (constructor, $30$ digits), for $(d,s)\in\{(2,1.2),(2,1.5),(2,1.8),(3,2.3),(3,2.5),(3,2.9),(4,3.5)\}$: a hypergeometric expression for $\phi$ agrees with angular quadrature up to a relative error $6.3\cdot10^{-31}$; $\phi'(0)=-\beta\omega_{d-1}/d$, where $\omega_{d-1}=\sigma(S^{d-1})$, to $12$ digits; the Kelvin identity behind Lemma~\ref{lem:kelvin} holds up to $10^{-27}$, and $\rho^s\phi(\rho)+\phi(\rho^{-1})>0$ on a grid of $(1,400]$. For $\lambda\in\{1.1,1.5,2,4,10,100\}$, $\Sigma_\lambda$ is decreasing on a grid and its zero $\kappa^*(\lambda)$ satisfies $|\Sigma_\lambda(\kappa^*)|\le10^{-25}$; for $(d,s)=(3,2.5)$ one finds $\kappa^*=1.01782$, $1.12876$, $1.22376$, $1.34767$, $1.40799$, $1.45404$. \texttt{check\_spheres\_direct.py} (adversarial audit, $25$ digits, angular quadrature only, also $(d,s)=(5,4.3)$): the signs of $\phi$ in Lemma~\ref{lem:sphere}, $\rho^s\phi(\rho)+\phi(\rho^{-1})>0$ on a grid, and six of the values of $\kappa^*$ to $8\cdot10^{-15}$. \texttt{check\_spheres\_poisson.py} (blind reconstruction), for $d\in\{2,3,4\}$ and $\beta\in\{0.3,0.7\}$: the closed form of Lemma~\ref{lem:mellin} agrees with quadrature at $36$ points up to $2.4\cdot10^{-14}$; $\Re\cM(1+\mathrm i\xi)>0$ on a grid of $[0.1,300]$; the direct series for $\Sigma_\lambda$ agrees with its Fourier form at $72$ points up to $1.3\cdot10^{-17}$; and for eight values of $\lambda$ from $1.05$ to $10^6$, in $46$ of the $48$ cases $\Sigma_\lambda$ changes sign exactly once on a grid of $199$ points of $(\kappa_H,1+\beta)$ (in the other two, $d=4$ and $\lambda=10^6$, $\kappa^*$ lies within $0.01$ of $1+\beta$, beyond the last grid point). For instance, for $d=2$ and $\beta=0.3$, $\kappa^*(1.05)=1.00076$ and $\kappa^*(10^6)=1.28179$. In all these cases $\kappa^*$ increases with $\lambda$; this is numerical only (Remark~\ref{rem:P}(b)).
+\item[(m)] Section~\ref{sec:selfsim}, half-line symbol. \texttt{check\_halfline\_symbol.py} (adversarial audit; the output file also contains two floating-point warnings of its double-precision part), for $\beta\in\{0.3,0.5,0.8,0.95\}$: the product form of $\cB$ in Lemma~\ref{lem:symbol} agrees with the Beta form up to a relative error $4.2\cdot10^{-21}$; $\Re\cB>0$ at all points of a $61\times111$ grid of the strip $\beta<\Re z<1+\frac\beta2$ with $\Im z\in[10^{-6},10^5]$; and, for $\lambda\in\{1.01,1.1,2,10,10^3,10^6\}$, the direct sum $D$ of Lemma~\ref{lem:geometric} is positive on a grid of $80$ points of $(\beta,1+\frac\beta2]$ and changes sign exactly once on a grid of $(1+\frac\beta2,1+\beta)$, except for $\lambda=1.01$ and $\beta\in\{0.3,0.5\}$, where no sign change is detected on that grid. For $\beta=0.5$ and $\lambda=2$, $D(1.27094647737)=5.3\cdot10^{-11}$, consistent with (k). \texttt{check\_halfline\_poisson.py}, with \texttt{halfline\_poisson\_tools.py} (blind reconstruction): the direct sum $D$ agrees with the Fourier side of Remark~\ref{rem:Dformula}(a), whose tail is summed by the Euler--Maclaurin formula, at $27$ points up to $1.2\cdot10^{-18}$.
+\item[(n)] Theorem~\ref{thm:S}. \texttt{check\_selfsimilar\_energy.py} (adversarial audit, $30$ digits), for $\beta=0.5$ and the non-atomic $\lambda$-self-similar measures with density $t^{\kappa-1}(1+a\cos(2\pi\log t/\log\lambda))$ on $(0,\infty)$: the field difference $W_\nu(\lambda t)-W_\nu(t)$, computed by quadrature, agrees with the prediction from the two Fourier modes in the proof of Theorem~\ref{thm:S} up to $6.5\cdot10^{-16}$ at $12$ points, and for $a=0$ and $\kappa=1+\frac\beta2$ it vanishes up to $2.1\cdot10^{-16}$, as Theorem~\ref{thm:I} predicts; for $a=0.6$ the quantity $\int_{[1,\lambda)}t^{\beta-2\kappa}(W_\nu(\lambda t)-W_\nu(t))\dd\nu(t)$, a positive multiple of the quadratic form $\sum_na_n|\hat\varrho_0(n)|^2$ of that proof, is positive for $\kappa\in\{0.6,1,1.25\}$ and $\lambda\in\{2,5\}$.
 \end{enumerate}
 
 \subsection*{Acknowledgments}
@@ -1203,6 +1642,9 @@ R.~M.~Blumenthal, R.~K.~Getoor and D.~B.~Ray, \emph{On the distribution of first
 
 \bibitem[BV]{BV}
 C.~Bucur and E.~Valdinoci, \emph{Nonlocal diffusion and applications}, Lecture Notes of the Unione Matematica Italiana 20, Springer, Cham; Unione Matematica Italiana, Bologna, 2016, \href{https://doi.org/10.1007/978-3-319-28739-3}{doi:10.1007/978-3-319-28739-3}; arXiv:1504.08292 (Section~2.4 of the book, ``An $s$-harmonic function'', is Section~3.4 of arXiv:1504.08292v10).
+
+\bibitem[DLMF]{DLMF}
+F.~W.~J.~Olver, A.~B.~Olde Daalhuis, D.~W.~Lozier, B.~I.~Schneider, R.~F.~Boisvert, C.~W.~Clark, B.~R.~Miller, B.~V.~Saunders, H.~S.~Cohl and M.~A.~McClain (eds.), \emph{NIST Digital Library of Mathematical Functions}, \url{https://dlmf.nist.gov/} (the equation numbers cited, 5.7.6 and 5.11.9, are those of the online edition).
 
 \bibitem[Dy]{Dy}
 B.~Dyda, \emph{Fractional calculus for power functions and eigenvalues of the fractional {L}aplacian}, Fract. Calc. Appl. Anal. \textbf{15} (2012), no.~4, 536--555, \href{https://doi.org/10.2478/s13540-012-0038-8}{doi:10.2478/s13540-012-0038-8}; arXiv:1103.3387v2 (theorem and formula numbers cited refer to this version).
@@ -1224,6 +1666,9 @@ B.~Jaye, F.~Nazarov, M.~C.~Reguera and X.~Tolsa, \emph{The {R}iesz transform of 
 
 \bibitem[KP]{KP}
 S.~G.~Krantz and H.~R.~Parks, \emph{A primer of real analytic functions}, 2nd ed., Birkh\"auser Advanced Texts, Birkh\"auser, Boston, MA, 2002, \href{https://doi.org/10.1007/978-0-8176-8134-0}{doi:10.1007/978-0-8176-8134-0}.
+
+\bibitem[La]{La}
+N.~S.~Landkof, \emph{Foundations of modern potential theory}, Grundlehren der mathematischen Wissenschaften 180, Springer, New York--Heidelberg, 1972, \href{https://doi.org/10.1007/978-3-642-65183-0}{doi:10.1007/978-3-642-65183-0}.
 
 \bibitem[Ma]{Ma}
 P.~Mattila, \emph{Geometry of sets and measures in {E}uclidean spaces. {F}ractals and rectifiability}, Cambridge Studies in Advanced Mathematics 44, Cambridge University Press, Cambridge, 1995, \href{https://doi.org/10.1017/CBO9780511623813}{doi:10.1017/CBO9780511623813}.

@@ -1,5 +1,103 @@
 # Status — paper/reflectionless-products
 
+## Version 3: draft (awaiting paper audits; 2026-12-09 12:29 PT)
+
+- Version 3 is written in place (`main.tex`, `main.pdf`). Version 2 was FINAL (30 pp.), and its record is kept
+  unchanged below ("Version 2: FINAL").
+- Files:
+  - `main.tex`, md5 `cdec107cf6cf0f859322115b261256b8`.
+  - `main.pdf`, md5 `f1a18bd486d4239f704fd26c9d1c4c86`.
+  - **42 pp.** according to pdfinfo (version 2 had 30).
+- Build: four pdflatex passes in `/tmp/v3build`; only `main.pdf` was copied back. No errors, no LaTeX warnings, no
+  undefined references or citations, no overfull and no underfull boxes.
+- Unchanged: the author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, pdfauthor "Curated by Paata
+  Ivanisvili", the acknowledgment "This work was done with Grok Bot and Cursor agents."; no company names, e-mail
+  addresses or affiliations.
+- Changed: the title (and pdftitle) is now "… codimension smaller than one: product measures and concentric spheres"
+  (flagged below).
+- No git writes.
+
+### Sources (md5)
+
+| File | md5 | Use |
+|---|---|---|
+| `targets/reflectionless-products/AUDIT.md` | `9786b07904e54e06f86d28d987d6f1f2` | "Third pass", "Coordinator's verdict, third pass": VERIFIED C1/C2, C3, C5, C6 |
+| `constructor_C.md` | `a69e030669a4a0c0a1e0c916a57de4ec` | statements and first proofs |
+| `audit_hostile_C.md` | `c5acf0fcf217e36ebe9cc23925a9cb5c` | every fix applied (table below); m4 as a remark |
+| `blind_reconstruction_C.md` | `6ee4dfc2fa03a1f05faf0ce86918ef63` | adopted: strict monotonicity of Σ_λ, Poisson summation for Σ_λ(1)>0, energy identity for C6 |
+| `code_C/` (10 files) | `f05197fad6d835f1570eb7d4099c622c` | md5 of the sorted `md5sum` listing |
+| `code_hostile_C/` (8 files) | `bec3da49bab466b27ac4d84968f0128b` | same |
+| `code_blind_C/` (8 files) | `e6dcef116d6da892a33641087b7055fa` | same |
+
+### Map: paper numbering (version 3) → third-pass items
+
+| Paper | Content | Constructor C | Blind C |
+|---|---|---|---|
+| §1.5, Theorem N(i) | local finiteness, diffuseness (κ>κ_D), restricted growth (κ<1+β), mass R^{d−1+κ} | C1 setup | R1 |
+| Theorem N(ii); Lemma 9.4, Prop. 9.5 | unique κ*(λ) ∈ (κ_H,1+β); Σ_λ strictly decreasing, Σ_λ(κ_H)>0, →−∞ at 1+β; pointwise criterion and one-sphere test | C1 | R1 (monotonicity adopted) |
+| Theorem N(iii); Lemma 9.3(c) | O(d)-invariant, no translation invariance, not a rigid image of a product; Problem 5 answered | C2 | R1 |
+| Lemma 9.1 (a)–(d) | sphere field φ: sphere estimate, principal value, bounds incl. \|φ^{(m)}\|≤C_m u^{−s−m} (m1), signs via subharmonicity | Lemmas 1.1–1.2 | — |
+| Lemma 9.2 | Kelvin inversion: ρ^sφ(ρ)+φ(1/ρ)>0 | Lemma 1.3 | — |
+| Remark 9.6 | κ_D<κ≤κ_H not reflectionless (one-sphere test) | — | — (hostile m4 only) |
+| Theorem P; Lemmas 9.7–9.9, Remark 9.10 | κ* continuous, range (1,1+β), limits 1 and 1+β; growth exponents fill (d,d+β); Mellin closed form, phase Re𝓜(1+iξ)>0, Fejér/Poisson for Σ_λ(1)>0 | C3 | R2 (Poisson summation adopted, justified by Fejér) |
+| Theorem Q; Remark 10.5(a),(b) | exponents of Theorem L lie in (1+β/2,1+β); D formula; Remark 8.12(b) updated | C5 | R3 |
+| Theorem S; Lemmas 10.1–10.3, Remark 10.5(c) | self-similar half-line measures, (H1) if κ≥β: κ≥1+β/2, equality only for t_+^{β/2}dt; Conjecture 1 in this class; covered/uncovered cells | C6 | R4 (energy identity adopted) |
+| §11.1 | Problem 5 marked answered, with what remains open; text after Problem 6 and Conjecture 1 rewritten | — | — |
+| §11.3 (l), (m), (n) | third-pass numerics, evidence only | `code_C/` | `code_blind_C/` (+ `code_hostile_C/`) |
+
+Renumbering against version 2 (`.aux` comparison; no label removed): §1.5–§1.8 of version 2 are §1.6–§1.9; old §9
+(open problems, mixed configurations, numerics) is §11, with Lemmas/Remarks 9.1–9.4 now 11.1–11.4. New sections:
+§9 (concentric spheres), §10 (self-similar half-line measures), §1.5 (statements of Theorems N, P, Q, S).
+
+### Hostile fixes (`audit_hostile_C.md`)
+
+| Fix | Where | What was done |
+|---|---|---|
+| m1 | Lemma 9.1(c) | states \|φ^{(m)}(u)\| ≤ C_m u^{−s−m} for u ≥ 2, m = 0, 1, 2, with proof (homogeneity of the derivatives of K) |
+| m2 | Lemma 10.2, §10 | the constant of the product form of 𝓑 is h_β = (2/π)Γ(1−β)cos(πβ/2); c_β = sin(πβ/2)/π is kept for Theorem J only |
+| m3 | §1.5 after Theorem S, Remark 10.5(c), abstract, §1.5 opening, §11.1 | the (H1) qualifier (needed if κ ≥ β) everywhere C6 is summarized, with the list of covered cells (finitely many atoms, bounded density, sums, Ahlfors-regular of dimension > β) and the uncovered density \|t−t_0\|^{−γ}, 1−β/2 ≤ γ < 1 |
+| m4 | Remark 9.6 | included with its proof, labelled "suggested and checked by the adversarial audit of the third pass only" |
+| m5 | §11.3 intro, (l)–(n) | no quote from the constructor's Mellin-quadrature offset or truncated Poisson sums, nor from the audit's direct-vs-Poisson comparison at λ=10 (9th-digit discrepancy); precisions stated as largest observed deviations between independent evaluations, not proved bounds |
+| m6 | §1.6, Lemma 9.2, §10 | Kelvin inversion credited for Lemma 9.2; the product form of 𝓑 credited to the Beta difference of Lemma 8.5 and to σ-harmonicity (Remark 8.4) |
+
+### Other changes
+
+- Abstract, §1 opening paragraph, §1.5 (new), §1.6 (method and credit: Kelvin inversion, Riesz composition [La],
+  Fejér, digamma series and Stirling [DLMF], blind arguments, "new as far as we can tell"), §1.7 (scope: Theorems Q, S
+  among the rigidity statements; concentric spheres the only non-product class studied), §1.8 (three passes; third
+  pass: no fatal or serious issue, m1–m6 applied, Remark 9.6 hostile-only), §1.9 (organization).
+- Sentence after Theorem L: the exponent lies in (1+β/2,1+β) by Theorem Q; uniqueness and the limit λ→1 numerical.
+- Remark 8.12(b): now cites Theorem Q; what is not proved is listed (uniqueness, monotonicity in λ, limit).
+- Bibliography: [DLMF] and [La] added.
+- New scripts in `code/` (each docstring has a "Paper numbering (version 3)" line); outputs are `.txt`. The scripts
+  that write their own output now write `<name>_output.txt` (previously `_out.txt` or `.out`); the duplicates were
+  removed. md5s:
+  - `check_spheres_exponents.py` `2221188bab4c57458821eb8c64316959`, `_output.txt` `e24c661553f28d366463968f354169bc` (constructor)
+  - `check_spheres_direct.py` `0a4630212be25dc59b2ccedb2b9010f1`, `_output.txt` `5a9ba220d58102c4081bd8827ebeab69` (hostile)
+  - `check_spheres_poisson.py` `54844b4e12cb11c47f2a819ef7f808f5`, `_output.txt` `f74a886e61027e00b47327422d7ae0d9` (blind)
+  - `check_halfline_symbol.py` `2dcca09ab2469b63a922014e1255ff39`, `_output.txt` `c847a9712a56cd30b2bd8f5b890c5be0` (hostile; includes two numpy warnings)
+  - `halfline_poisson_tools.py` `b52949019c57b9fb2e4c5b7a2965e52f` (blind helper; its own main output is not cited)
+  - `check_halfline_poisson.py` `dfedb368dcf3d687e845411d00c3f36e`, `_output.txt` `b07b6a14ef9e0762be5743992316abbd` (blind)
+  - `check_selfsimilar_energy.py` `91974c20337643f83eae615e81b1a81f`, `_output.txt` `51ec1cdf08edc0acd25dfdd07c0a848e` (hostile)
+
+### Flagged for the auditors
+
+1. Remark 9.6 (κ_D < κ ≤ κ_H) rests on the hostile audit only; the blind reconstruction did not consider it. The
+   sentence after Theorem N ("the only exponent") depends on it and says so.
+2. [La]: the location of the Riesz composition formula (cited as Chapter I, §1) and the DOI were not checked against
+   the book.
+3. [DLMF] 5.11.9 is used for the decay of 𝓑 on vertical lines, uniformly for Re z in compact sets; check that the
+   wording of Lemma 10.2 matches what 5.11.9 gives.
+4. Title changed ("… and concentric spheres"); revert if the title must stay fixed.
+5. Write-ups by the writer, not copied from a source: the minimum-principle argument (with ε log(R_T/\|z−β\|)) in
+   Lemma 10.2; the domination bound C(1+\|i\|)(1+\|x\|^{κ−β}) in Proposition 9.5(a); the Riemann-sum limits in the
+   proof of Theorem P; the restriction κ > 0 in the definition of self-similarity (δ_0 would otherwise contradict
+   Theorem S).
+6. Numerical only: the monotonicity of κ* in λ (Remark 9.10(b)); the uniqueness of the zero of D, its monotonicity
+   and its limit 1+β/2 (Remark 8.12(b)).
+7. The audit's `mellin_direct` script was not copied to `code/` (its offset is not quoted, per m5).
+8. In (m), for λ = 1.01 and β ∈ {0.3, 0.5}, no sign change of D is detected on the grid; the paper says only that.
+
 ## Version 2: FINAL (2026-12-09 00:38 PT; both version-2 paper audits passed with fixes and both confirmed version 2, revision 1 with PASS: `AUDIT_paper_1_v2.md` and `AUDIT_paper_2_v2.md`, sections "Confirmation round (version 2, revision 1)"; `main.tex` md5 03e358babd4e8695467d7a9a9c014223, `main.pdf` md5 ecd5df847dd55a6c4de08101ce49f852, 30 pp., source commit cbdcf906). History: Version 2, revision 1 — awaiting confirmation by both paper auditors (2026-12-09 00:34 PT, revision by the coordinator: audit 1 F1 (§1.7: "no fatal and no serious mathematical issue ... among nine minor fixes") and F2 (§9.3(k): the checked pairs), audit 2 Fix 1 (§1.7: two qualifications on the first-pass verification of Theorem D(iii) and Corollary E); `main.tex` md5 03e358babd4e8695467d7a9a9c014223, `main.pdf` md5 ecd5df847dd55a6c4de08101ce49f852, 30 pp.; see REVISIONS.md). History: Version 2: draft (awaiting two paper audits)
 
 - Version 2 is written in place (`main.tex`, `main.pdf`), dated 2026-12-09. Version 1 was FINAL (20 pp.), and its

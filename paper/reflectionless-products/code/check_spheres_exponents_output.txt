@@ -1,0 +1,60 @@
+# spheres.py output (mp.dps=30)
+## (1)-(3): closed forms vs quadrature
+d=2 s=1.2 beta=0.2: max rel err phi(hyp) vs quad = 2.79e-31; g err = 1.58e-30; phi(1) = 3.20283733706172; PV truncations eps=1e-2,1e-4,1e-6: ['3.17143864453', '3.20204864038', '3.2028175259']; phi'(0) num = -0.628318530718 vs -beta*om/d = -0.628318530718; elementary bound ok: True
+d=2 s=1.5 beta=0.5: max rel err phi(hyp) vs quad = 4.13e-31; g err = 7.89e-31; phi(1) = 3.70814935460274; PV truncations eps=1e-2,1e-4,1e-6: ['3.5081488546', '3.6881493546', '3.7061493546']; phi'(0) num = -1.57079632679 vs -beta*om/d = -1.57079632679; elementary bound ok: True
+d=2 s=1.8 beta=0.8: max rel err phi(hyp) vs quad = 6.22e-31; g err = 7.89e-31; phi(1) = 6.50340569095935; PV truncations eps=1e-2,1e-4,1e-6: ['4.5128675762', '5.71095909464', '6.18792701872']; phi'(0) num = -2.51327412287 vs -beta*om/d = -2.51327412287; elementary bound ok: True
+d=3 s=2.3 beta=0.3: max rel err phi(hyp) vs quad = 1.72e-31; g err = 3.16e-30; phi(1) = 7.29076046072415; PV truncations eps=1e-2,1e-4,1e-6: ['7.11209038039', '7.28364747671', '7.29047728773']; phi'(0) num = -1.25663706144 vs -beta*om/d = -1.25663706144; elementary bound ok: True
+d=3 s=2.5 beta=0.5: max rel err phi(hyp) vs quad = 3.95e-31; g err = 0.0; phi(1) = 8.88576587631673; PV truncations eps=1e-2,1e-4,1e-6: ['8.2574473456', '8.82293402324', '8.87948269101']; phi'(0) num = -2.09439510239 vs -beta*om/d = -2.09439510239; elementary bound ok: True
+d=3 s=2.9 beta=0.9: max rel err phi(hyp) vs quad = 4.56e-31; g err = 0.0; phi(1) = 33.6707563621651; PV truncations eps=1e-2,1e-4,1e-6: ['13.8486467807', '21.1638507386', '25.7794324023']; phi'(0) num = -3.76991118431 vs -beta*om/d = -3.76991118431; elementary bound ok: True
+d=4 s=3.5 beta=0.5: max rel err phi(hyp) vs quad = 3.98e-31; g err = 3.16e-30; phi(1) = 15.532659694445; PV truncations eps=1e-2,1e-4,1e-6: ['14.2760257746', '15.4069959883', '15.5200933238']; phi'(0) num = -2.46740110027 vs -beta*om/d = -2.46740110027; elementary bound ok: True
+## (4): Kelvin identity and D(rho) = rho^s phi(rho) + phi(1/rho) > 0
+d=2 s=1.2: Kelvin identity error 7.89e-30; min D on grid rho in (1,400]: 6.111864198 at rho=1.81; D(1+)=2phi(1)=6.405674674, D(inf)=omega=6.283185307
+d=2 s=1.5: Kelvin identity error 6.63e-29; min D on grid rho in (1,400]: 5.902386457 at rho=2.0; D(1+)=2phi(1)=7.416298709, D(inf)=omega=6.283185307
+d=2 s=1.8: Kelvin identity error 3.41e-28; min D on grid rho in (1,400]: 5.734672644 at rho=2.21; D(1+)=2phi(1)=13.00681138, D(inf)=omega=6.283185307
+d=3 s=2.3: Kelvin identity error 2.84e-29; min D on grid rho in (1,400]: 12.35593206 at rho=2.96; D(1+)=2phi(1)=14.58152092, D(inf)=omega=12.56637061
+d=3 s=2.5: Kelvin identity error 1.07e-28; min D on grid rho in (1,400]: 12.23418708 at rho=3.1025; D(1+)=2phi(1)=17.77153175, D(inf)=omega=12.56637061
+d=3 s=2.9: Kelvin identity error 9.84e-28; min D on grid rho in (1,400]: 12.02555713 at rho=3.4025; D(1+)=2phi(1)=67.34151272, D(inf)=omega=12.56637061
+d=4 s=3.5: Kelvin identity error 1.51e-28; min D on grid rho in (1,400]: 19.44621105 at rho=4.0625; D(1+)=2phi(1)=31.06531939, D(inf)=omega=19.7392088
+## (5): Psi_lam(kappa): tails, monotonicity, Psi(kappa_H)>0, root kappa*
+d=2 s=1.2 lam=1.1: kappa_H=-0.4 Psi(kappa_H)=108.262399129 (alt 108.262399129); kappa*=1.00113599781939 (1+beta=1.2); |Psi(kappa*)| with J+25: 5.48e-26; decreasing on grid: True
+d=2 s=1.2 lam=1.5: kappa_H=-0.4 Psi(kappa_H)=25.6388266013 (alt 25.6388266013); kappa*=1.0144510147344 (1+beta=1.2); |Psi(kappa*)| with J+25: 4.93e-26; decreasing on grid: True
+d=2 s=1.2 lam=2: kappa_H=-0.4 Psi(kappa_H)=15.1928666143 (alt 15.1928666143); kappa*=1.03409122016023 (1+beta=1.2); |Psi(kappa*)| with J+25: 5.22e-26; decreasing on grid: True
+d=2 s=1.2 lam=4: kappa_H=-0.4 Psi(kappa_H)=7.98634557924 (alt 7.98634557924); kappa*=1.08256865989637 (1+beta=1.2); |Psi(kappa*)| with J+25: 1.42e-30; decreasing on grid: True
+d=2 s=1.2 lam=10: kappa_H=-0.4 Psi(kappa_H)=5.2959958279 (alt 5.2959958279); kappa*=1.1231819962342 (1+beta=1.2); |Psi(kappa*)| with J+25: 2.31e-27; decreasing on grid: True
+d=2 s=1.2 lam=100: kappa_H=-0.4 Psi(kappa_H)=3.6255855375 (alt 3.6255855375); kappa*=1.16110550411922 (1+beta=1.2); |Psi(kappa*)| with J+25: 4.37e-26; decreasing on grid: True
+d=2 s=1.5 lam=1.1: kappa_H=-0.25 Psi(kappa_H)=85.5098224869 (alt 85.5098224869); kappa*=1.00781129384927 (1+beta=1.5); |Psi(kappa*)| with J+25: 5.84e-30; decreasing on grid: True
+d=2 s=1.5 lam=1.5: kappa_H=-0.25 Psi(kappa_H)=20.662392683 (alt 20.662392683); kappa*=1.06402806583485 (1+beta=1.5); |Psi(kappa*)| with J+25: 1.23e-30; decreasing on grid: True
+d=2 s=1.5 lam=2: kappa_H=-0.25 Psi(kappa_H)=12.5451626881 (alt 12.5451626881); kappa*=1.12883239851778 (1+beta=1.5); |Psi(kappa*)| with J+25: 1.32e-26; decreasing on grid: True
+d=2 s=1.5 lam=4: kappa_H=-0.25 Psi(kappa_H)=7.03141988997 (alt 7.03141988997); kappa*=1.25799223613624 (1+beta=1.5); |Psi(kappa*)| with J+25: 1.85e-30; decreasing on grid: True
+d=2 s=1.5 lam=10: kappa_H=-0.25 Psi(kappa_H)=5.04200577316 (alt 5.04200577316); kappa*=1.34729310621853 (1+beta=1.5); |Psi(kappa*)| with J+25: 1.49e-31; decreasing on grid: True
+d=2 s=1.5 lam=100: kappa_H=-0.25 Psi(kappa_H)=3.91283876958 (alt 3.91283876958); kappa*=1.42330506878631 (1+beta=1.5); |Psi(kappa*)| with J+25: 3.31e-30; decreasing on grid: True
+d=2 s=1.8 lam=1.1: kappa_H=-0.1 Psi(kappa_H)=73.7163748772 (alt 73.7163748772); kappa*=1.04796583619105 (1+beta=1.8); |Psi(kappa*)| with J+25: 5.33e-28; decreasing on grid: True
+d=2 s=1.8 lam=1.5: kappa_H=-0.1 Psi(kappa_H)=19.8958138889 (alt 19.8958138889); kappa*=1.23974025608055 (1+beta=1.8); |Psi(kappa*)| with J+25: 9.86e-32; decreasing on grid: True
+d=2 s=1.8 lam=2: kappa_H=-0.1 Psi(kappa_H)=13.2848973764 (alt 13.2848973764); kappa*=1.38295930148111 (1+beta=1.8); |Psi(kappa*)| with J+25: 5.94e-26; decreasing on grid: True
+d=2 s=1.8 lam=4: kappa_H=-0.1 Psi(kappa_H)=8.89632567712 (alt 8.89632567712); kappa*=1.56635971635098 (1+beta=1.8); |Psi(kappa*)| with J+25: 2.1e-30; decreasing on grid: True
+d=2 s=1.8 lam=10: kappa_H=-0.1 Psi(kappa_H)=7.38045180467 (alt 7.38045180467); kappa*=1.65801699429068 (1+beta=1.8); |Psi(kappa*)| with J+25: 4.33e-30; decreasing on grid: True
+d=2 s=1.8 lam=100: kappa_H=-0.1 Psi(kappa_H)=6.60419829636 (alt 6.60419829636); kappa*=1.72904564938554 (1+beta=1.8); |Psi(kappa*)| with J+25: 9.29e-30; decreasing on grid: True
+d=3 s=2.3 lam=1.1: kappa_H=-0.85 Psi(kappa_H)=116.131151634 (alt 116.131151634); kappa*=1.00532446064944 (1+beta=1.3); |Psi(kappa*)| with J+25: 1.52e-29; decreasing on grid: True
+d=3 s=2.3 lam=1.5: kappa_H=-0.85 Psi(kappa_H)=28.2784397054 (alt 28.2784397054); kappa*=1.05325176556353 (1+beta=1.3); |Psi(kappa*)| with J+25: 9.46e-26; decreasing on grid: True
+d=3 s=2.3 lam=2: kappa_H=-0.85 Psi(kappa_H)=17.4701305812 (alt 17.4701305812); kappa*=1.10521921913563 (1+beta=1.3); |Psi(kappa*)| with J+25: 1.76e-27; decreasing on grid: True
+d=3 s=2.3 lam=4: kappa_H=-0.85 Psi(kappa_H)=10.4500296011 (alt 10.4500296011); kappa*=1.186706856971 (1+beta=1.3); |Psi(kappa*)| with J+25: 6.01e-31; decreasing on grid: True
+d=3 s=2.3 lam=10: kappa_H=-0.85 Psi(kappa_H)=8.24062095861 (alt 8.24062095861); kappa*=1.23093129059209 (1+beta=1.3); |Psi(kappa*)| with J+25: 6.06e-30; decreasing on grid: True
+d=3 s=2.3 lam=100: kappa_H=-0.85 Psi(kappa_H)=7.35399679918 (alt 7.35399679918); kappa*=1.26546912342718 (1+beta=1.3); |Psi(kappa*)| with J+25: 1.06e-29; decreasing on grid: True
+d=3 s=2.5 lam=1.1: kappa_H=-0.75 Psi(kappa_H)=109.721661803 (alt 109.721661803); kappa*=1.01781661062974 (1+beta=1.5); |Psi(kappa*)| with J+25: 1.38e-26; decreasing on grid: True
+d=3 s=2.5 lam=1.5: kappa_H=-0.75 Psi(kappa_H)=27.7546074757 (alt 27.7546074757); kappa*=1.12876074709903 (1+beta=1.5); |Psi(kappa*)| with J+25: 3.37e-30; decreasing on grid: True
+d=3 s=2.5 lam=2: kappa_H=-0.75 Psi(kappa_H)=17.8309151521 (alt 17.8309151521); kappa*=1.22376347013058 (1+beta=1.5); |Psi(kappa*)| with J+25: 4.11e-27; decreasing on grid: True
+d=3 s=2.5 lam=4: kappa_H=-0.75 Psi(kappa_H)=11.5248024048 (alt 11.5248024048); kappa*=1.34766861477333 (1+beta=1.5); |Psi(kappa*)| with J+25: 6.16e-30; decreasing on grid: True
+d=3 s=2.5 lam=10: kappa_H=-0.75 Psi(kappa_H)=9.6246592824 (alt 9.6246592824); kappa*=1.40799141297081 (1+beta=1.5); |Psi(kappa*)| with J+25: 4.9e-30; decreasing on grid: True
+d=3 s=2.5 lam=100: kappa_H=-0.75 Psi(kappa_H)=8.92556521237 (alt 8.92556521237); kappa*=1.4540423952676 (1+beta=1.5); |Psi(kappa*)| with J+25: 1.43e-30; decreasing on grid: True
+d=3 s=2.9 lam=1.1: kappa_H=-0.55 Psi(kappa_H)=124.715433194 (alt 124.715433194); kappa*=1.25531066845759 (1+beta=1.9); |Psi(kappa*)| with J+25: 6.61e-30; decreasing on grid: True
+d=3 s=2.9 lam=1.5: kappa_H=-0.55 Psi(kappa_H)=49.3978798859 (alt 49.3978798859); kappa*=1.64247718852005 (1+beta=1.9); |Psi(kappa*)| with J+25: 4.8e-28; decreasing on grid: True
+d=3 s=2.9 lam=2: kappa_H=-0.55 Psi(kappa_H)=40.7403877988 (alt 40.7403877988); kappa*=1.74518819768835 (1+beta=1.9); |Psi(kappa*)| with J+25: 4.11e-26; decreasing on grid: True
+d=3 s=2.9 lam=4: kappa_H=-0.55 Psi(kappa_H)=35.5401006851 (alt 35.5401006851); kappa*=1.82300056603533 (1+beta=1.9); |Psi(kappa*)| with J+25: 2.83e-29; decreasing on grid: True
+d=3 s=2.9 lam=10: kappa_H=-0.55 Psi(kappa_H)=34.122085259 (alt 34.122085259); kappa*=1.85386077172302 (1+beta=1.9); |Psi(kappa*)| with J+25: 3.31e-29; decreasing on grid: True
+d=3 s=2.9 lam=100: kappa_H=-0.55 Psi(kappa_H)=33.6865498861 (alt 33.6865498861); kappa*=1.87695439554458 (1+beta=1.9); |Psi(kappa*)| with J+25: 1.18e-28; decreasing on grid: True
+d=4 s=3.5 lam=1.1: kappa_H=-1.25 Psi(kappa_H)=130.80073203 (alt 130.80073203); kappa*=1.03066966902821 (1+beta=1.5); |Psi(kappa*)| with J+25: 1.63e-30; decreasing on grid: True
+d=4 s=3.5 lam=1.5: kappa_H=-1.25 Psi(kappa_H)=34.9721182732 (alt 34.9721182732); kappa*=1.19043788650961 (1+beta=1.5); |Psi(kappa*)| with J+25: 3.98e-26; decreasing on grid: True
+d=4 s=3.5 lam=2: kappa_H=-1.25 Psi(kappa_H)=23.8729312328 (alt 23.8729312328); kappa*=1.29172267854269 (1+beta=1.5); |Psi(kappa*)| with J+25: 4.53e-31; decreasing on grid: True
+d=4 s=3.5 lam=4: kappa_H=-1.25 Psi(kappa_H)=17.4195991288 (alt 17.4195991288); kappa*=1.39305171811687 (1+beta=1.5); |Psi(kappa*)| with J+25: 1.13e-28; decreasing on grid: True
+d=4 s=3.5 lam=10: kappa_H=-1.25 Psi(kappa_H)=15.88659017 (alt 15.88659017); kappa*=1.43589668530471 (1+beta=1.5); |Psi(kappa*)| with J+25: 4.36e-30; decreasing on grid: True
+d=4 s=3.5 lam=100: kappa_H=-1.25 Psi(kappa_H)=15.5388961271 (alt 15.5388961271); kappa*=1.46798554517665 (1+beta=1.5); |Psi(kappa*)| with J+25: 4.33e-29; decreasing on grid: True

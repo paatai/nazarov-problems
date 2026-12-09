@@ -1243,6 +1243,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   R4 energy identity on Fourier modes + Re M > 0 on (β, 1+β/2]; R3 corollary). **VERIFIED → N060 third pass** (AUDIT.md verdict; non-product
   reflectionless measures exist; growth exponents (d, d+β); Theorem L exponents in (1+β/2, 1+β); conj:growth for self-similar half-line measures);
   N060 stays PARTIAL (stronger); problems.yaml, sheet items (11)–(14), NOTE, README updated; paper v3 writer launched.
+  Paper v3 drafted (12:31 PT; 42 pp.; md5 cdec107c… / f1a18bd4…; clean build; title now ends '…and concentric spheres'; flagged: Remark 9.6 hostile-only;
+  Landkof section/DOI and DLMF 5.11.9 wording unverified; writer's own write-ups of Lemma 10.2, Prop. 9.5(a), Theorem P; numerical: κ* increasing, D unique
+  zero). Source, STATUS, code committed (PDF held back); paper audits v3 launched.
   N116 constructor E done (10:45 PT): exact counterexample NOT proved; reductions (fold constraint = hyperplane; one drift equation), conditional route
   via Ekeland–Séré + uniform tame right inverse, high-band non-invariance at a fixed body (modulo an uncertified monotonicity); recorded unaudited in
   AUDIT.md; no audit commissioned; N116 status unchanged.

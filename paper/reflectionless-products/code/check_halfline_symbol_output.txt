@@ -1,0 +1,42 @@
+/workspace/paper/reflectionless-products/code/check_halfline_symbol.py:39: RuntimeWarning: divide by zero encountered in log
+  tot += np.sum(np.sign(br) * np.exp(m * L * kap + np.log(np.abs(br))))
+/workspace/paper/reflectionless-products/code/check_halfline_symbol.py:35: RuntimeWarning: overflow encountered in exp
+  q = np.exp(m * L)
+# halfline_direct.py (hostile audit C)
+beta=0.3: (1) rel err product vs Beta form at 3 points: 3.13e-21
+   (2) Re H on 61x111 grid of strip (xi in [1e-6,1e5]): #nonpositive=0, min normalised Re H=8.6713e-11 at (1.15, 1e-06)
+   (2') H(beta+1e-6)=1.0e+6, H(1+beta/2-1e-6)=1.5794e-5, H(1+beta/2)=0.0
+   (3) lam=1.01: min D_direct on 80-pt grid of (beta,1+beta/2] = 9.855258e-05; sign changes on (1+beta/2,1+beta): 0
+   (3) lam=1.1: min D_direct on 80-pt grid of (beta,1+beta/2] = 4.761197e-03; direct vs Poisson at kappa=beta+.05,1+beta/2,1+.75beta: 1.1393619769/1.1393619769; 0.0047611967/0.0047611967; -2.0960377511/-2.0960377511; sign changes on (1+beta/2,1+beta): 1 near 1.1501
+   (3) lam=2: min D_direct on 80-pt grid of (beta,1+beta/2] = 1.807627e-01; direct vs Poisson at kappa=beta+.05,1+beta/2,1+.75beta: 1.1581170533/1.1581170533; 0.1807626723/0.1807626723; -2.6003627563/-2.6003627563; sign changes on (1+beta/2,1+beta): 1 near 1.1577
+   (3) lam=10: min D_direct on 80-pt grid of (beta,1+beta/2] = 1.004568e+00; direct vs Poisson at kappa=beta+.05,1+beta/2,1+.75beta: 1.2174306095/1.2174306095; 3.0381514072/3.0381514068; -3.0445118432/-3.0445118438; sign changes on (1+beta/2,1+beta): 1 near 1.2006
+   (3) lam=1000: min D_direct on 80-pt grid of (beta,1+beta/2] = 1.007920e+00; sign changes on (1+beta/2,1+beta): 1 near 1.2611
+   (3) lam=1e+06: min D_direct on 80-pt grid of (beta,1+beta/2] = 1.014132e+00; sign changes on (1+beta/2,1+beta): 1 near 1.2788
+beta=0.5: (1) rel err product vs Beta form at 3 points: 2.34e-21
+   (2) Re H on 61x111 grid of strip (xi in [1e-6,1e5]): #nonpositive=0, min normalised Re H=2.9289e-11 at (1.25, 1e-06)
+   (2') H(beta+1e-6)=1.0e+6, H(1+beta/2-1e-6)=1.09832e-5, H(1+beta/2)=0.0
+   (3) lam=1.01: min D_direct on 80-pt grid of (beta,1+beta/2] = 3.106666e-04; sign changes on (1+beta/2,1+beta): 0
+   (3) lam=1.1: min D_direct on 80-pt grid of (beta,1+beta/2] = 9.510800e-03; direct vs Poisson at kappa=beta+.05,1+beta/2,1+.75beta: 1.0787761162/1.0787761162; 0.0095108001/0.0095108001; -2.1199791218/-2.1199791218; sign changes on (1+beta/2,1+beta): 1 near 1.2501
+   (3) lam=2: min D_direct on 80-pt grid of (beta,1+beta/2] = 2.353316e-01; direct vs Poisson at kappa=beta+.05,1+beta/2,1+.75beta: 1.0985500990/1.0985500990; 0.2353315813/0.2353315813; -2.4883130704/-2.4883130704; sign changes on (1+beta/2,1+beta): 1 near 1.2670
+   (3) lam=10: min D_direct on 80-pt grid of (beta,1+beta/2] = 1.003270e+00; direct vs Poisson at kappa=beta+.05,1+beta/2,1+.75beta: 1.1635376691/1.1635376691; 2.8304983037/2.8304983022; -2.1573496456/-2.1573496487; sign changes on (1+beta/2,1+beta): 1 near 1.3429
+   (3) lam=1000: min D_direct on 80-pt grid of (beta,1+beta/2] = 1.007153e+00; sign changes on (1+beta/2,1+beta): 1 near 1.4399
+   (3) lam=1e+06: min D_direct on 80-pt grid of (beta,1+beta/2] = 1.013925e+00; sign changes on (1+beta/2,1+beta): 1 near 1.4695
+beta=0.8: (1) rel err product vs Beta form at 3 points: 4.16e-21
+   (2) Re H on 61x111 grid of strip (xi in [1e-6,1e5]): #nonpositive=0, min normalised Re H=7.7556e-12 at (1.4, 1e-06)
+   (2') H(beta+1e-6)=1.0e+6, H(1+beta/2-1e-6)=9.30677e-6, H(1+beta/2)=0.0
+   (3) lam=1.01: min D_direct on 80-pt grid of (beta,1+beta/2] = 1.665471e-03; sign changes on (1+beta/2,1+beta): 1 near 1.4001
+   (3) lam=1.1: min D_direct on 80-pt grid of (beta,1+beta/2] = 2.572005e-02; direct vs Poisson at kappa=beta+.05,1+beta/2,1+.75beta: 1.0269537021/1.0269537021; 0.0257200488/0.0257200488; -2.2211680548/-2.2211680548; sign changes on (1+beta/2,1+beta): 1 near 1.4001
+   (3) lam=2: min D_direct on 80-pt grid of (beta,1+beta/2] = 3.348675e-01; direct vs Poisson at kappa=beta+.05,1+beta/2,1+.75beta: 1.0518287315/1.0518287315; 0.3348675414/0.3348675412; -2.3330717171/-2.3330717174; sign changes on (1+beta/2,1+beta): 1 near 1.4474
+   (3) lam=10: min D_direct on 80-pt grid of (beta,1+beta/2] = 1.002547e+00; direct vs Poisson at kappa=beta+.05,1+beta/2,1+.75beta: 1.1301892877/1.1301892877; 2.4399040269/2.4399040172; -1.0866201443/-1.0866201766; sign changes on (1+beta/2,1+beta): 1 near 1.5691
+   (3) lam=1000: min D_direct on 80-pt grid of (beta,1+beta/2] = 1.006954e+00; sign changes on (1+beta/2,1+beta): 1 near 1.7111
+   (3) lam=1e+06: min D_direct on 80-pt grid of (beta,1+beta/2] = 1.013912e+00; sign changes on (1+beta/2,1+beta): 1 near 1.7517
+beta=0.95: (1) rel err product vs Beta form at 3 points: 2.79e-21
+   (2) Re H on 61x111 grid of strip (xi in [1e-6,1e5]): #nonpositive=0, min normalised Re H=1.9269e-12 at (1.475, 1e-06)
+   (2') H(beta+1e-6)=1.0e+6, H(1+beta/2-1e-6)=9.6104e-6, H(1+beta/2)=0.0
+   (3) lam=1.01: min D_direct on 80-pt grid of (beta,1+beta/2] = 3.796986e-03; sign changes on (1+beta/2,1+beta): 1 near 1.4751
+   (3) lam=1.1: min D_direct on 80-pt grid of (beta,1+beta/2] = 4.164667e-02; direct vs Poisson at kappa=beta+.05,1+beta/2,1+.75beta: 1.0044220678/1.0044220678; 0.0416466750/0.0416466749; -2.3120618881/-2.3120618881; sign changes on (1+beta/2,1+beta): 1 near 1.4751
+   (3) lam=2: min D_direct on 80-pt grid of (beta,1+beta/2] = 3.933435e-01; direct vs Poisson at kappa=beta+.05,1+beta/2,1+.75beta: 1.0341247570/1.0341247570; 0.3933435399/0.3933435395; -2.2611732431/-2.2611732444; sign changes on (1+beta/2,1+beta): 1 near 1.5394
+   (3) lam=10: min D_direct on 80-pt grid of (beta,1+beta/2] = 1.002355e+00; direct vs Poisson at kappa=beta+.05,1+beta/2,1+.75beta: 1.1208015068/1.1208015068; 2.2316893844/2.2316893604; -0.6575889538/-0.6575890565; sign changes on (1+beta/2,1+beta): 1 near 1.6920
+   (3) lam=1000: min D_direct on 80-pt grid of (beta,1+beta/2] = 1.006935e+00; sign changes on (1+beta/2,1+beta): 1 near 1.8526
+   (3) lam=1e+06: min D_direct on 80-pt grid of (beta,1+beta/2] = 1.013911e+00; sign changes on (1+beta/2,1+beta): 1 near 1.9008
+D_direct(0.5, 2, 1.27094647737) = 5.308e-11
