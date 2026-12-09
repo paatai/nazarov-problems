@@ -1,0 +1,11 @@
+one-parameter family eps = e^{-N}/(2 pi):
+  N=  1  log ratio =    8.9172656  log^2(2/mu) =    24.180022  quotient = 0.36879
+  N=  2  log ratio =    23.530992  log^2(2/mu) =    53.342762  quotient = 0.44113
+  N=  4  log ratio =    76.589368  log^2(2/mu) =    145.83465  quotient = 0.52518
+  N=  8  log ratio =    278.45824  log^2(2/mu) =    467.48404  quotient = 0.59565
+  N= 16  log ratio =    1065.8835  log^2(2/mu) =    1657.4453  quotient = 0.64309
+  N= 32  log ratio =    4176.4072  log^2(2/mu) =    6224.0177  quotient = 0.67101
+two-parameter grid: log ratio / (log(1/p) * log(1/g))
+  N=  2:  ['2.244', '2.435', '2.519']
+  N=  8:  ['2.295', '2.568', '2.689']
+  N= 32:  ['2.3', '2.605', '2.739']

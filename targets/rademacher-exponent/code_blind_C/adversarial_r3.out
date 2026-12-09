@@ -1,0 +1,9 @@
+atom s=3               p=0.1250  min ratio = 0.5063  (proof needs >= 0.2)
+atom s=1 (xi_0=1)      p=0.5000  min ratio = 0.5109  (proof needs >= 0.2)
+pairs d=2              p=0.2500  min ratio = 0.5230  (proof needs >= 0.2)
+xi_0=1 and pairs       p=0.1250  min ratio = 0.6043  (proof needs >= 0.2)
+random q=0.16          p=0.0625  min ratio = 0.8022  (proof needs >= 0.2)
+random q=0.44          p=0.4688  min ratio = 0.5488  (proof needs >= 0.2)
+random q=0.08          p=0.0938  min ratio = 0.7602  (proof needs >= 0.2)
+random q=0.48          p=0.6562  min ratio = 0.5758  (proof needs >= 0.2)
+overall min: 0.5063

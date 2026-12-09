@@ -733,6 +733,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   on s signs (exp(C(s+1) log(2/μ))), stability; so the paper's Cantor-type heuristic sets are not obstructions to the inequality; Lemma C6
   (scale growth), Prop C7 (DL reduces to sets without product subsets of polynomial measure); amortization fails structurally. Hostile audit C
   (bc-45c0c500…) and blind reconstruction C (bc-512e504b…; blind_statements_C.md) launched 19:00 PT.
+  Blind C (19:20 PT; blind_reconstruction_C.md): R1–R5 all proved independently (R1–R3 with exactly the stated constants; R3 needs the lift of b
+  to an extra coordinate; R5: the NNS extremal sets are product sets, NNS §4 misprints as corrected in the paper). Hostile C still running.
 - bounded-onb-exponentials (N187) second pass launched (19:02 PT; constructor B, bc-e7b79ecf…): the paper's Problem prob:two (two clusters
   P_{n−1} ⊕ e_D P_{n−1}; first the point 0 of multiplicity n plus one point D ≍ n; weights suppressing endpoint layers, two-scale
   orthogonalisation, matrix orthogonal polynomials, MSS-type arguments).
