@@ -1,0 +1,31 @@
+Independent re-check of Cor. 4.9 (hostile audit C)
+
+=== beta in [0.99, 1.04]: final sampled max tau of the gauge (constructor optimizer) = 0.8896
+  (a) exact-rational gradient check: max |G_float - G_exact| = 8.67e-16 (certify_gauge.py pads by 1e-10)
+  (b) tiling: all 3456 triangles positively oriented (exact); boundary chain = polygon: True (144 vs 144 edges); min triangle area 2.17e-04
+  (c) independent interval bound (direct form, 1-ulp outward rounding, m=16 -> 256 sub-boxes/triangle, 5 beta-subintervals): sup tau <= 0.8903  [0.8591, 0.8669, 0.8747, 0.8825, 0.8903]
+  (d) containment cross-check (4000 angles x 21 betas): min over grid of r_P - r_Sigma = 8.630e-03 (> 0 expected)
+  independent verdict for this interval: OK
+
+=== beta in [1.04, 1.08]: final sampled max tau of the gauge (constructor optimizer) = 0.9228
+  (a) exact-rational gradient check: max |G_float - G_exact| = 9.09e-16 (certify_gauge.py pads by 1e-10)
+  (b) tiling: all 3456 triangles positively oriented (exact); boundary chain = polygon: True (144 vs 144 edges); min triangle area 2.18e-04
+  (c) independent interval bound (direct form, 1-ulp outward rounding, m=16 -> 256 sub-boxes/triangle, 4 beta-subintervals): sup tau <= 0.9235  [0.8998, 0.9077, 0.9156, 0.9235]
+  (d) containment cross-check (4000 angles x 21 betas): min over grid of r_P - r_Sigma = 8.957e-03 (> 0 expected)
+  independent verdict for this interval: OK
+
+=== beta in [1.08, 1.12]: final sampled max tau of the gauge (constructor optimizer) = 0.9558
+  (a) exact-rational gradient check: max |G_float - G_exact| = 1.17e-15 (certify_gauge.py pads by 1e-10)
+  (b) tiling: all 3456 triangles positively oriented (exact); boundary chain = polygon: True (144 vs 144 edges); min triangle area 2.18e-04
+  (c) independent interval bound (direct form, 1-ulp outward rounding, m=16 -> 256 sub-boxes/triangle, 4 beta-subintervals): sup tau <= 0.9565  [0.9330, 0.9408, 0.9487, 0.9565]
+  (d) containment cross-check (4000 angles x 21 betas): min over grid of r_P - r_Sigma = 8.934e-03 (> 0 expected)
+  independent verdict for this interval: OK
+
+=== beta in [1.12, 1.15]: final sampled max tau of the gauge (constructor optimizer) = 0.9806
+  (a) exact-rational gradient check: max |G_float - G_exact| = 1.13e-15 (certify_gauge.py pads by 1e-10)
+  (b) tiling: all 3456 triangles positively oriented (exact); boundary chain = polygon: True (144 vs 144 edges); min triangle area 2.18e-04
+  (c) independent interval bound (direct form, 1-ulp outward rounding, m=24 -> 576 sub-boxes/triangle, 6 beta-subintervals): sup tau <= 0.9811  [0.9616, 0.9655, 0.9694, 0.9733, 0.9772, 0.9811]
+  (d) containment cross-check (4000 angles x 21 betas): min over grid of r_P - r_Sigma = 9.245e-03 (> 0 expected)
+  independent verdict for this interval: OK
+
+OVERALL: Cor. 4.9 independently confirmed

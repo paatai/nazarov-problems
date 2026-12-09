@@ -1,0 +1,13 @@
+I = [0.99, 1.04]: 1801 nodes, 3456 triangles, 144 outer nodes
+  exact consecutive cross products all > 0: True; min cross = 1.0493e-02; min sin(gap) = 4.3619e-02; winding number = 1.000000000000; outer nodes = nodes of unmatched edges: True
+  OK: True
+I = [1.04, 1.08]: 1801 nodes, 3456 triangles, 144 outer nodes
+  exact consecutive cross products all > 0: True; min cross = 1.0498e-02; min sin(gap) = 4.3619e-02; winding number = 1.000000000000; outer nodes = nodes of unmatched edges: True
+  OK: True
+I = [1.08, 1.12]: 1801 nodes, 3456 triangles, 144 outer nodes
+  exact consecutive cross products all > 0: True; min cross = 1.0493e-02; min sin(gap) = 4.3619e-02; winding number = 1.000000000000; outer nodes = nodes of unmatched edges: True
+  OK: True
+I = [1.12, np.float64(1.1500000000000001)]: 1801 nodes, 3456 triangles, 144 outer nodes
+  exact consecutive cross products all > 0: True; min cross = 1.0491e-02; min sin(gap) = 4.3619e-02; winding number = 1.000000000000; outer nodes = nodes of unmatched edges: True
+  OK: True
+ALL OK: True

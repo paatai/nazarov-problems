@@ -1,0 +1,21 @@
+main.tex md5: fe31f3e69612028c5349f563ff288290
+R1 (Section 1.6): occurrences of old text in main.tex = 1
+R2 (proof of Corollary 10.23(a)): occurrences of old text in main.tex = 1
+R3 (Remark 11.1): occurrences of old text in main.tex = 1
+R4 (Section 10.4, classical facts (1)): occurrences of old text in main.tex = 1
+R5 (proof of Proposition P; overfull hbox): occurrences of old text in main.tex = 1
+R6 (Section 1.4; uncited [Ke]): occurrences of old text in main.tex = 1
+pass 1: exit 0
+pass 2: exit 0
+pass 3: exit 0
+pass 4: exit 0
+log lines matching '^! ': 0
+log lines matching 'undefined': 0
+log lines matching 'Overfull': 0
+log lines matching 'Underfull': 1
+    Underfull \vbox (badness 10000) has occurred while \output is active []
+log lines matching 'LaTeX Warning': 0
+log lines matching 'Citation .* undefined': 0
+log lines matching 'Rerun to get': 0
+pages: 35
+main.tex in repository unchanged: True

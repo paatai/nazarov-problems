@@ -1325,6 +1325,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   polynomial vanishes on an interval, so all q_k = 0), accepted by both checks — the writer misread it as the false almost-periodic claim; the paper's
   Gram-matrix proof only adds the explicit constant g₀. Fixes: §1.6 reword ('replaces an incomplete argument' is false); §1.4 cite [Ke] for Keldysh's
   completeness theorem (see also [Ma]). Awaiting audit 1.
+  Paper audit 1 v3 (14:13 PT, bc-f1296633…): PASS WITH FIXES; mathematics correct incl. Lemma 10.11; certificates reproduce. Fixes: R1 §1.6 original proof
+  complete; R2 Cor. 10.23(a) cross-product check is double precision, not exact; R3 Remark 11.1 rotating-tilt Euler defect omits −|y′|²φ′ψ and 'Cor. 9.5 does
+  not apply' shown only in those coordinates; R4 [GGK] Chs. IX and XI; R5 overfull 2.48pt box (Prop. P); R6 cite [Ke]. Revision 1 sent to the v3 writer
+  (bc-d682f29c…), merging both audits.
 - heat-smoothing-real (N213, Mendel–Naor heat smoothing, real case): note-writer + constructor A (bc-54243146…): large-time regime via
   hypercontractivity, special classes (symmetric, few coordinates, d ≥ n − O(1)), numerics.
   Constructor A done (11:20 PT; unaudited): constant-one form NOT proved. [proved] Thm 0.3: (W) ⟹ (C2) via sectoriality (Cauchy contour; C_p, κ_p
