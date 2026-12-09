@@ -344,3 +344,60 @@ All of the following are correct and introduce no error or overclaim.
 - **Acknowledgment.** The acknowledgment line (l. 904–905) sits just before the bibliography (l. 907). It is the only mention of software tools; the other `@` hits are LaTeX column specifications.
 - **E-mail addresses and tool names.** There are none in `code/certify_intervals.py` or its output.
 - **Scripts** (nice 10, timeout 900, 2 threads). `constants.py` (4.7 s), `band.py` (0.8 s), `tradeoff.py` (0.2 s), `caps.py` (6.4 s), `count.py` (0.2 s) and `certify_intervals.py` (0.6 s) all exit 0 with empty stderr. All six outputs are byte-identical to the committed `.txt` files. Precision is as §9 states: 30 digits for `band.py`/`tradeoff.py`, 40 for `caps.py`/`count.py`.
+
+## Confirmation round (revision 2)
+
+- **Checked:** revision 2, commit 05a62445.
+  - `main.tex` md5 e76c8c302e3a933465bfd4e5ceb220d0 (matches).
+  - `main.pdf` md5 a956cf46d2c8026b444b5809291cd1f8 (matches), 22 pp.
+  - `code/certify_intervals.py` md5 6b260839c81315de5331b7ef0ab2ae89 (matches).
+  - `code/certify_intervals.txt` md5 90b7adffb4881244a660bd1c2713d50a (matches; my rerun reproduces it byte for byte).
+- **Read:** the "Revision 2" section of `REVISIONS.md` and the text diffs `git diff 836347e1 05a62445` of `main.tex` and `code/`.
+- **Scratch:** builds and reruns in `/tmp/audit1_r2`; no other files edited.
+
+### Verdict: PASS
+
+- The problem that remained after the revision-1 round (the misstated upper bound for c_N) is fixed exactly as specified.
+- The new Bérard–Meyer citation is correct in authors, title, journal, volume, issue, pages, year, DOI and theorem number. I checked it against the article itself.
+- The new `frac` helper is correct. The certifying script still verifies all 61 inequalities used in the proofs, and its output is byte-identical.
+- The fresh build is clean and identical to the committed PDF up to dates and /ID.
+
+Nothing remains.
+
+### 1. The upper bound for c_N
+
+- **The five replacements** are verbatim my texts:
+  - l. 46: `Pleijel's method gives $\cN\le0.6917$;`
+  - l. 73: `improves this to $N(g)\le(0.6917+o(1))n^2$;`
+  - l. 73: `thus $\cN\le4/j_{0,1}^2-\delta=0.6916\ldots-\delta$ for some tiny $\delta>0$.`
+  - l. 897: `We now know $0.2510820\ldots\le\cN\le0.6916\ldots-\delta$ with a tiny $\delta>0$.`
+  - l. 899: `Can one prove $\cN\le0.6916\ldots-\delta$ with a reasonable $\delta$,`
+- **Search of the whole `main.tex`.** The only remaining "0.69" is the Nazarov–Sodin quotation at l. 63, which is unchanged ("improved by Pleijel [41] to $0.69n^2$"). No "0.691" or other truncated value stated as a bound remains. The clause "the constant is $4/j_{0,1}^2=0.6916\ldots$" (l. 73) is unchanged and correct.
+- **The values.** 4/j₀,₁² = 0.6916602761…, so 0.6917 is a valid upper bound and "0.6916…" is a correct truncation.
+
+### 2. The Bérard–Meyer citation [BM82]
+
+- **Crossref** (DOI 10.24033/asens.1435): Pierre Bérard and Daniel Meyer, "Inégalités isopérimétriques et applications", Annales scientifiques de l'École normale supérieure, vol. 15, no. 3, pp. 513–541, 1982. The article's header reads "Annales scientifiques de l'É.N.S. 4e série, tome 15, no 3 (1982), p. 513-541". The entry (l. 915–917) matches in every field, including "(4)".
+- **The article.** I read the scan from the journal's digital archive and saved nothing in the repository.
+  - p. 513 sets up a compact Riemannian manifold "avec ou sans bord", with the Dirichlet problem or the problem without boundary.
+  - The introduction (p. 514) states the result as "(théorème II.7)": there is γ(n) < 1 with lim sup ν(k)/k ≤ γ(n). It adds that "le théorème II.7 généralise" the results of Pleijel and Peetre.
+  - Part II, "Généralisation du théorème de Pleijel-Courant" (p. 523), defines in its n° 1 a compact (N, g) "de bord ∂N (éventuellement vide)", and ν(k) as the supremum of the number of nodal domains of eigenfunctions of λ_k.
+  - Item 7 (p. 524) reads "7. THÉORÈME. — Soit N une variété riemannienne compacte à bord (éventuellement vide). Alors … lim sup ν(k)/k ≤ γ(n) < 1".
+  - §II.8 (p. 525) gives "γ(2) = 4/j₀² ≈ 0,692".
+- **Conclusion.** "[BM82, Theorem II.7]" is the right theorem, in the article's own numbering. On S² the eigenvalue n(n+1) first appears at position n² + 1, so the theorem gives D(g) ≤ (4/j₀,₁² + o(1))n². Proposition 1.5 then gives N(g) ≤ (0.6917 + o(1))n², which is the bound stated at l. 73. In the PDF the citation renders as "[BM82, Theorem II.7]", and the entry appears in the reference list on p. 22, in alphabetical order after [BH16].
+
+### 3. The `frac` helper
+
+- **The defect.** In mpmath 1.3.0, `man_exp` returns the unsigned mantissa. The old helper therefore returned |x| for a negative endpoint and 0 for ±∞ or NaN. I tested this: −0.75 gave 3/4, and the lower end of [−2, 3] gave 2.
+- **The new helper** reads (sign, man, exp, bc) from `_mpf_`. It raises an error on non-finite values (zero mantissa with nonzero exponent: +∞, −∞, NaN), accepts zero, and returns the exact signed rational. Tests: −0.75 gives −3/4, [−2, 3] gives −2 and 3, and ±∞ and NaN raise `ValueError`.
+- **Instrumented run.** I ran the revision-2 script with a counter in `frac`. It made 724 endpoint conversions, none negative and none non-finite. So the old and new helpers agree on every call, and the revision-1 certification was already valid. The guards that now take effect (`assert LO(b) > 0` in `band()`/`cap()`, and the range assertions in `iv_asin`/`iv_atan`) all pass. The instrumented output is identical to the committed one.
+- **Rerun.** In a fresh `git archive` copy (timeout 900, nice 10): exit 0, 0.6 s, empty stderr, output byte-identical (md5 90b7adff…). 61/61 proof checks and 54/54 supplementary checks PASS. The list of checks is unchanged from revision 1, whose coverage of every proof inequality I verified in the previous round, and revision 2 adds no inequality to any proof.
+
+### 4. Build and scripts
+
+- **Build.** Fresh copy via `git archive 05a62445` in `/tmp/audit1_r2`; four LaTeX passes, each exiting 0. `main.log` has no LaTeX or package warnings, no undefined references or citations, no overfull or underfull boxes and no rerun request.
+- **PDF.** 22 pages, letter size.
+- **Metadata.** Title in full; Author "Curated by Paata Ivanisvili"; Creator and Producer empty.
+- **Comparison with the committed PDF.** Both files have 488 755 bytes. They differ only in /CreationDate, /ModDate and /ID, and `pdftotext` output is identical.
+- **Author line and acknowledgment.** The author line (l. 41, `pdfauthor` l. 8) and the acknowledgment line (l. 904–905, just before the bibliography at l. 907) are unchanged.
+- **Other scripts.** The other five scripts are unchanged since revision 1. Rerun, they all exit 0 with empty stderr, and their outputs are byte-identical.
