@@ -634,7 +634,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (16:06 PT; 33 pp.; md5 322fe5a9… / f34ca6d6…; commit 9ef40f45; Thm 1.11, Cor 1.12; certification rerun CERTIFIED ~67 s; flagged: Step 4 by monotonicity,
   three float checks with margins, new 2- and 5-edge faces claim, Neumaier year); v2 paper audit 1 (16:43 PT): PASS WITH FIXES, 2 required (drop the
   "no zero in the tubes" hypothesis of Lemma 8.7; exact (C6) test, given and rerun; certificate CERTIFIED, five broken copies fail); v2 revision 1
-  launched; v2 paper audit 2 (16:32 PT):
+  (bc-9d1a3024…; merges both audits' fixes, exact (C4)–(C6)) running, then confirmations; v2 paper audit 2 (16:32 PT):
   PASS WITH FIXES, 4 required (R1: Step 1 wrongly says the tubes contain no zero of g — drop that hypothesis from Lemma 8.7; R2–R4: make the float checks
   (C4)–(C6) exact; the auditor's exact rechecks agree); sheet synced); N210 (NM)
   (saw-maximal-paths constructor_C.md; bc-3bc2e83c…; done 15:18 PT: (NM) open; proved counting reductions, Theorem 5.3 (staircase obstruction),
