@@ -1,0 +1,2 @@
+triangular line lattice: max |T1(x)-T1(x')| over 2000 random pairs of network points = 7.69e-14
+control, square line lattice: max |T1(x)-T1(x')| = 85.461 (nonzero: not reflectionless)

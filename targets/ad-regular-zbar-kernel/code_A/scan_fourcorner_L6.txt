@@ -1,0 +1,19 @@
+square                             J_K=0.000931 J_C=0.377983 ratio=0.00246 | extrap J_K=0.001195 ratio=0.00316
+rectangle lam=0.50                 J_K=0.005145 J_C=0.751128 ratio=0.00685 | extrap J_K=0.005763 ratio=0.00767
+rectangle lam=0.70                 J_K=0.002665 J_C=0.538187 ratio=0.00495 | extrap J_K=0.003066 ratio=0.00569
+rectangle lam=0.85                 J_K=0.001385 J_C=0.444321 ratio=0.00312 | extrap J_K=0.001700 ratio=0.00382
+rectangle lam=0.95                 J_K=0.001007 J_C=0.397843 ratio=0.00253 | extrap J_K=0.001286 ratio=0.00323
+rectangle lam=1.05                 J_K=0.000909 J_C=0.359956 ratio=0.00253 | extrap J_K=0.001161 ratio=0.00322
+rectangle lam=1.20                 J_K=0.001030 J_C=0.314664 ratio=0.00327 | extrap J_K=0.001254 ratio=0.00398
+rectangle lam=1.50                 J_K=0.001360 J_C=0.250979 ratio=0.00542 | extrap J_K=0.001550 ratio=0.00617
+rot alpha=5deg                     J_K=0.006029 J_C=0.377849 ratio=0.01596 | extrap J_K=0.006285 ratio=0.01662
+rot alpha=10deg                    J_K=0.018440 J_C=0.377460 ratio=0.04885 | extrap J_K=0.018627 ratio=0.04932
+rot alpha=20deg                    J_K=0.045873 J_C=0.376078 ratio=0.12198 | extrap J_K=0.046090 ratio=0.12248
+rot alpha=30deg                    J_K=0.065032 J_C=0.374410 ratio=0.17369 | extrap J_K=0.065262 ratio=0.17420
+rot alpha=45deg                    J_K=0.075056 J_C=0.373121 ratio=0.20116 | extrap J_K=0.075409 ratio=0.20199
+rot alpha=60deg                    J_K=0.065032 J_C=0.374410 ratio=0.17369 | extrap J_K=0.065262 ratio=0.17420
+rot alpha=90deg                    J_K=0.000931 J_C=0.377983 ratio=0.00246 | extrap J_K=0.001195 ratio=0.00316
+alt rot alpha=+-10deg              J_K=0.013050 J_C=0.377401 ratio=0.03458 | extrap J_K=0.013292 ratio=0.03520
+alt rot alpha=+-20deg              J_K=0.038689 J_C=0.375939 ratio=0.10291 | extrap J_K=0.038907 ratio=0.10343
+alt rot alpha=+-30deg              J_K=0.061459 J_C=0.374305 ratio=0.16420 | extrap J_K=0.061682 ratio=0.16469
+alt rot alpha=+-45deg              J_K=0.075048 J_C=0.373121 ratio=0.20114 | extrap J_K=0.075388 ratio=0.20193

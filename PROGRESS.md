@@ -754,3 +754,4 @@
 - 2026-12-08 17:47 PT — new first pass launched on N053 (AD-regular purely unrectifiable measure with bounded z̄/z² singular integral; STILL OPEN).
 - 2026-12-08 17:50 PT — barker-larman-planar (N116): paper revision 1 done (14 pp.); confirmations by both paper auditors launched.
 - 2026-12-08 18:00 PT — barker-larman-planar (N116): both confirmations of revision 1 PASS → paper FINAL (14 pp.; rigidity near odd discs, rigorous near-counterexamples near the disc of radius √2). 85 final papers.
+- 2026-12-08 18:29 PT — ad-regular-zbar-kernel (N053): first pass done (unaudited; not solved; reflectionless 60° line arrangements, self-similar criterion, four-corner set unbounded); constructor B launched (no-go for self-similar candidates).

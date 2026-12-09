@@ -1,0 +1,5 @@
+grid 2x2 (M=4, ratio 1/4): J_K/J_C = 0.002987 (extrap 0.003161); top spacing/cell size = 4.0
+grid 3x3 (M=9, ratio 1/9): J_K/J_C = 0.002201 (extrap 0.002760); top spacing/cell size = 4.5
+grid 4x4 (M=16, ratio 1/16): J_K/J_C = 0.003475 (extrap 0.004528); top spacing/cell size = 5.3
+disc lattice R=1 (M=5 maps, ratio 1/5): J_K/J_C = 0.052075 (extrap 0.052979)
+disc lattice R=2 (M=13 maps, ratio 1/13): J_K/J_C = 0.032458 (extrap 0.034197)

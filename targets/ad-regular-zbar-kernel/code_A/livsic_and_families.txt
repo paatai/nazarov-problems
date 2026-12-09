@@ -1,0 +1,20 @@
+four-corner, level 5: F(p_i) = [-0.0026-0.0026j  0.0026-0.0026j  0.0026+0.0026j -0.0026+0.0026j] ; |F(p_0)| = 0.003683, arg/pi = -0.7500
+four-corner, level 6: F(p_i) = [-0.0026-0.0026j  0.0026-0.0026j  0.0026+0.0026j -0.0026+0.0026j] ; |F(p_0)| = 0.003683, arg/pi = -0.7500
+four-corner, level 7: F(p_i) = [-0.0026-0.0026j  0.0026-0.0026j  0.0026+0.0026j -0.0026+0.0026j] ; |F(p_0)| = 0.003683, arg/pi = -0.7500
+five cells (4 corners ratio rc + centre ratio 1-4rc):
+  rc=0.200  ratio J_K/J_C (extrap) = 0.05298
+  rc=0.210  ratio J_K/J_C (extrap) = 0.03955
+  rc=0.220  ratio J_K/J_C (extrap) = 0.02679
+  rc=0.230  ratio J_K/J_C (extrap) = 0.01564
+  rc=0.240  ratio J_K/J_C (extrap) = 0.00716
+  rc=0.245  ratio J_K/J_C (extrap) = 0.00427
+  rc=0.250  ratio J_K/J_C (extrap) = nan
+eight cells (4 corners + 4 midpoints ratio rm):
+  rm=0.000  ratio J_K/J_C (extrap) = 0.00316
+  rm=0.005  ratio J_K/J_C (extrap) = 0.01835
+  rm=0.010  ratio J_K/J_C (extrap) = 0.03781
+  rm=0.020  ratio J_K/J_C (extrap) = 0.07029
+  rm=0.030  ratio J_K/J_C (extrap) = 0.09433
+  rm=0.050  ratio J_K/J_C (extrap) = 0.11866
+  rm=0.080  ratio J_K/J_C (extrap) = 0.10940
+  rm=0.100  ratio J_K/J_C (extrap) = 0.08742

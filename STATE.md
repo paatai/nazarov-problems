@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 18:00 PT (= 02:00 UTC; hour ~70 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 18:29 PT (= 02:29 UTC; hour ~71 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -717,6 +717,14 @@ any statement a writer adds beyond the verified list gets its own blind check be
 
 - 17:47 PT: new first pass on N053 (P094-Q1, STILL OPEN, catalog tractability medium; AD-regular purely unrectifiable measure with bounded z̄/z²
   singular integral; target targets/ad-regular-zbar-kernel; bc-0246c7c5…). N056 stays paused (first-pass decision: nothing worth auditing).
+- ad-regular-zbar-kernel (P094-Q1 / N053): first pass done (18:23 PT; unaudited): not solved. Claims: complex permutation identity
+  p_K = −(c²/2)(1+8cosA cosB cosC) (sign-changing); Melnikov–Verdera identity for K; SSC self-similar: bounded ⟺ energy per scale J₀ = 0, for
+  rotation-free maps ⟺ all CM fixed-point integrals vanish (converse via Livšic, new); reflectionless line arrangements = one line or three
+  equal-weight directions at 60°; four-corner set unbounded (certified CM integral −0.002604(1+i) ± 1.1e−5); uniform ellipses reflectionless for
+  k_t iff t = −3/4 − q/4 ∈ (−1,−1/2) (side result; source asks nothing about other t); J_K/J_C ≥ 0.0027 on tested untwisted families. Missing
+  lemmas: ML− (AD-regular K-reflectionless ⇒ line or 60° three-line star), ML+ (non-collinear SSC IFS with J₀ = 0). No claim answers Q1 or a
+  sub-case → not audited. Constructor B launched (18:29 PT; bc-943a8eab…): no-go theorem for self-similar candidates (rotation-free first;
+  sector sign of K on openings ≤ π/3 at hull vertices + refined argument for fatter hulls) and a numerical search of π/3-twisted IFS.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

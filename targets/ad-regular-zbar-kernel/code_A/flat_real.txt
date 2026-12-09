@@ -1,0 +1,2 @@
+eps=0.01: complex K: p_K/c^2 in [3.3376, 3.4952];  real k_{-3/4}: p/c^2 in [0.0731, 0.1405] (argmin direction 116.5 deg)
+eps=0.001: complex K: p_K/c^2 in [3.4983, 3.5000];  real k_{-3/4}: p/c^2 in [0.0781, 0.1406] (argmin direction 179.7 deg)

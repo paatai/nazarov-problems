@@ -1,0 +1,5 @@
+L=6  F(p_0) = -0.002604202 -0.002604202i   |F| = 0.003682898   rigorous discretisation error <= 6.91e-04
+L=7  F(p_0) = -0.002604204 -0.002604204i   |F| = 0.003682900   rigorous discretisation error <= 1.73e-04
+L=8  F(p_0) = -0.002604204 -0.002604204i   |F| = 0.003682900   rigorous discretisation error <= 4.32e-05
+L=9  F(p_0) = -0.002604204 -0.002604204i   |F| = 0.003682900   rigorous discretisation error <= 1.08e-05
+for scale: field at p_0 of the single neighbouring cell S_2(E): |.| = 0.134341

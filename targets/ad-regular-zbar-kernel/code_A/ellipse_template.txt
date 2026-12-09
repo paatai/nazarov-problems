@@ -1,0 +1,7 @@
+b/a=0.20  alpha_ReK=+0.698132  alpha_ReC=1.047198 (2pi b/(a+b)=1.047198)  linearity spread 3.6e-15  ->  reflectionless for k_t at t=-0.91667
+b/a=0.50  alpha_ReK=+0.698132  alpha_ReC=2.094395 (2pi b/(a+b)=2.094395)  linearity spread 2.3e-15  ->  reflectionless for k_t at t=-0.83333
+b/a=0.80  alpha_ReK=+0.310281  alpha_ReC=2.792527 (2pi b/(a+b)=2.792527)  linearity spread 2.3e-15  ->  reflectionless for k_t at t=-0.77778
+b/a=1.00  alpha_ReK=+0.000000  alpha_ReC=3.141593 (2pi b/(a+b)=3.141593)  linearity spread 4.2e-15  ->  reflectionless for k_t at t=-0.75000
+b/a=1.25  alpha_ReK=-0.387851  alpha_ReC=3.490659 (2pi b/(a+b)=3.490659)  linearity spread 3.5e-15  ->  reflectionless for k_t at t=-0.72222
+b/a=2.00  alpha_ReK=-1.396263  alpha_ReC=4.188790 (2pi b/(a+b)=4.188790)  linearity spread 1.8e-15  ->  reflectionless for k_t at t=-0.66667
+b/a=5.00  alpha_ReK=-3.490659  alpha_ReC=5.235988 (2pi b/(a+b)=5.235988)  linearity spread 4.9e-15  ->  reflectionless for k_t at t=-0.58333

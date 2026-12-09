@@ -1,0 +1,6 @@
+(a) four-corner, L=3: brute-force split-triple sum -0.015526961508 vs telescoping 3(Q_L-Q_{L-1}) -0.015526961508
+(b) 3 lines at 0,60,120 deg, equal weights   max |T mu 1| on support (6 test points) = 3.553e-15
+(b) 3 lines at 0,60,120 deg, weights 1,1,2   max |T mu 1| on support (6 test points) = 3.142e+00
+(b) 2 lines at 0,60 deg                      max |T mu 1| on support (6 test points) = 3.142e+00
+(b) 3 lines at 0,50,120 deg                  max |T mu 1| on support (6 test points) = 1.626e+00
+(b) single line field at distance 1: 0.000000-3.141587i (theory -pi e^{-3i pi/2} = -pi i)
