@@ -1,0 +1,19 @@
+(1) curvature identity residual: 0
+    d_psi k formula residual: 0
+(2) e=0.1: sup (k-1)^2+(dk)^2 ~ 0.041476 (delta ~ 0.203657) at p,p',q,r=[ 0.0588  0.0809 -0.     -0.1   ]
+    sup|k-1| ~ 0.103408 ; sup|d_psi k| ~ 0.203655
+    rigorous crude bound delta^2 <= 0.04536 (delta <= 0.2130); |k-1| <= 0.1049; |d_psi k| <= 0.2066
+    closing (l2 form, sharp K): K*delta^2 = 0.0500 < c0 = 0.6366
+    closing with claimed C_X (sum form): C_X*(0.1049+0.2066) = 4.5393 < 2 pi sqrt(c0) = 5.0133
+    stability constant C = 1/(2 pi (sqrt(c0) - sqrt(K) delta)) = 0.27717
+    [numerical] argument closes (sharp K, pointwise sup) for e up to ~ 0.3674
+(3) identity per1-per2 = I(W h):
+    max |per1-per2 - I(Wh)| over 20 random u: 2.220e-15
+(4) stability test: ratio ||h||_L2 / ||per1-per2||_{H^1/2} (must be <= C = 0.2772)
+    trial 0: scale=0.01 max(|grad|,|Hess|)/m=0.0416 ||h||=8.5754e-03 ||dper||_H1/2=4.9881e-02 ratio=0.1719
+    trial 1: scale=0.01 max(|grad|,|Hess|)/m=0.0754 ||h||=1.2241e-02 ||dper||_H1/2=7.1662e-02 ratio=0.1708
+    trial 2: scale=0.005 max(|grad|,|Hess|)/m=0.0487 ||h||=5.6731e-03 ||dper||_H1/2=3.0145e-02 ratio=0.1882
+    trial 3: scale=0.02 max(|grad|,|Hess|)/m=0.0658 ||h||=5.7324e-02 ||dper||_H1/2=3.5897e-01 ratio=0.1597
+    trial 4: scale=0.005 max(|grad|,|Hess|)/m=0.0455 ||h||=1.3184e-02 ||dper||_H1/2=7.9673e-02 ratio=0.1655
+    trial 5: scale=0.005 max(|grad|,|Hess|)/m=0.0419 ||h||=3.7966e-03 ||dper||_H1/2=1.9443e-02 ratio=0.1953
+    worst ratio 0.1953 vs proven C 0.2772 (linearized ideal near ball: 1/(2 pi sqrt(c0)) = 0.1995)

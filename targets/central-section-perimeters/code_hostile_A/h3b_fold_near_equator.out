@@ -1,0 +1,3 @@
+z*=0.05 eps=0.005 fold cells=8 smooth cells=200: max_s|per-2pi|=8.85e-04; sup|R-1|=0.1884; min (zR)'=-1.1240; max|R'|=40.00; R(1)=0.855753
+z*=0.05 eps=0.005 fold cells=16 smooth cells=400: max_s|per-2pi|=3.40e-04; sup|R-1|=0.1883; min (zR)'=-1.1230; max|R'|=40.00; R(1)=0.854649
+z*=0.05 eps=0.005 fold cells=32 smooth cells=800: max_s|per-2pi|=1.12e-04; sup|R-1|=0.1883; min (zR)'=-1.1228; max|R'|=40.00; R(1)=0.854363

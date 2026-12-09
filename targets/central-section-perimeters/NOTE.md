@@ -1,4 +1,4 @@
-COORDINATOR STATUS (2026-12-09 06:56 PT): constructor A done (unaudited); hostile audit A and blind reconstruction A (R1–R5) running.
+COORDINATOR STATUS (2026-12-09 07:28 PT): VERIFIED (hostile A + blind A): Theorem A (C²-local uniqueness, stability) and Corollary A.1 (constant perimeter + C²-near ⟹ ball), C² families trivial, Lemma X, Theorem B (convex or C¹ bodies of revolution; C¹ case known, HNRZ), Theorem C (non-convex counterexamples). N114 PARTIAL; N115 PARTIAL (modest) by Theorem A. Open: Hausdorff-local convex case.
 STATUS (2026-12-09, constructor A first pass complete; nothing audited): N114 remains OPEN (literature checked December 2026), and in
 particular OPEN in Hausdorff neighbourhoods of the ball.
 - New, unaudited: the ball is rigid in an explicit $C^2$ neighbourhood (Theorem A, which also gives $C^2$-local uniqueness and stability).

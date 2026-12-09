@@ -1113,6 +1113,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   trivial (analytic: Rusu 2008); Theorem B (bodies of revolution: C¹ or convex ⟹ ball); Theorem C (non-convex Lipschitz star bodies of
   revolution near the ball with constant perimeters: convexity essential); missing: curvature control for convex Hausdorff-near solutions.
   Hostile A (bc-a2fb6543…) and blind A (level 1, bc-4f7e10d9…; R1–R5) launched.
+  Hostile A (07:24 PT): no fatal or serious; §1, Lemma X, §4, §5, numerics VALID; Thm A (notation; margin 0.9847 < 1 rigorous), Thm B/B′
+  ('locally Lipschitz'), Thm C (write out local existence/a priori bound) VALID WITH FIXES; novelty: Thm A, C new; Lemma X method standard
+  (sharp constant 2π); Thm B C¹ case known (HNRZ). Blind A (07:27 PT; level 1): R1–R5 proved (C_X ≤ 6.60; stability ≤ 0.2772; my paraphrase
+  'is rB' corrected to (c/2π)B). **VERIFIED → N114 PARTIAL, N115 PARTIAL (modest)** (07:28 PT; AUDIT.md; problems.yaml, both sheets, NOTE
+  updated; README rebuilt). Paper writer launched (paper/central-section-perimeters/).
 - mps-inequality (N138, third pass): constructor C (bc-3be42929…): numerical/rigorous search for a counterexample at the critical length
   among sets with many non-integer gaps (a negative answer needs unboundedly many); otherwise extend Corollary E (k-independent constants).
   Constructor C done (06:57 PT; unaudited): no counterexample (large search; free optimum = tapered dilation, ratio to the integer case

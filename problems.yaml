@@ -2510,8 +2510,19 @@ problems:
   year: 2023
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: an origin-symmetric body whose radial function is C^2-close to a constant (|∇ρ|, |∇²ρ| ≤ 0.1 min ρ) and whose central sections all have the same perimeter is a ball, via an integration by parts along great circles and a half-derivative smoothing estimate for the X-ray transform on the unit tangent bundle; every convex body of revolution (no smoothness) with constant section perimeters is a ball; without convexity the answer is negative: non-convex Lipschitz star bodies of revolution arbitrarily close to the ball have constant section perimeters (new as far as we can tell); open: the Hausdorff-local problem for convex bodies and the global question'
   openness_file: catalog/openness/D_convex.md
+  target: central-section-perimeters
+  progress: partial
+  result: partial
+  short_title: Constant perimeters of central sections - rigidity in C^2 near the ball, bodies of revolution, non-convex examples
+  keywords:
+  - convex bodies
+  - central sections
+  - perimeter
+  - X-ray transform
+  - local rigidity
+  - bodies of revolution
 - id: N115
   slug: gardner-s-problem-7-6-uniqueness
   title: Gardner's Problem 7.6 (uniqueness)
@@ -2523,8 +2534,19 @@ problems:
   year: 2023
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): the local version is settled in C^2: two origin-symmetric bodies whose radial functions satisfy |∇ρ|, |∇²ρ| ≤ 0.1 min ρ and whose central sections have equal perimeters coincide, with a stability estimate (new as far as we can tell; shared target with N114); open: bodies only Hausdorff-close to the ball, and the global question'
   openness_file: catalog/openness/D_convex.md
+  target: central-section-perimeters
+  progress: partial
+  result: partial
+  short_title: Uniqueness from perimeters of central sections - local uniqueness in C^2 near the ball
+  keywords:
+  - convex bodies
+  - central sections
+  - perimeter
+  - uniqueness
+  - X-ray transform
+  - geometric tomography
 - id: N116
   slug: the-planar-barker-larman-problem
   title: the planar Barker–Larman problem

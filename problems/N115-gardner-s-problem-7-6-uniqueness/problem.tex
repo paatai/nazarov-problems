@@ -37,7 +37,8 @@ Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/97831107
 Problem~4, p.~22 (page numbers of the authors' preprint) \cite{ANRY23}. The problem is from R.~J.~Gardner,
 \emph{Geometric Tomography}, 2nd ed., Problem~7.6, p.~289 \cite{Gar06}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (modest) --- local uniqueness for bodies
+$C^2$-close to the ball (shared with problem N114); the question itself remains open --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -82,7 +83,28 @@ report on Problem~7.6: ``The problem as stated, in all its versions, is still op
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+Notation: $\rho$ the radial function of an origin-symmetric star body, $\mathrm{per}_\rho(u)=\int_0^{2\pi}\sqrt{\rho^2+\rho_t^2}\,dt$ along the great
+circle $S^2\cap u^\perp$, $\nabla,\nabla^2$ the gradient and covariant Hessian on $S^2$.
+\begin{itemize}
+\item[(i)] \emph{Uniqueness and rigidity in $C^2$ near the ball.} If $\rho_1,\rho_2$ are even, positive and $C^2$, with $\|\nabla\rho_i\|_\infty\le0.1m$ and
+$\|\nabla^2\rho_i\|_\infty\le0.1m$ ($m=\min_i\min\rho_i$), and $\mathrm{per}_{\rho_1}=\mathrm{per}_{\rho_2}$, then $\rho_1=\rho_2$, with a stability estimate
+$\|\rho_1-\rho_2\|_{L^2}\le C\|\mathrm{per}_{\rho_1}-\mathrm{per}_{\rho_2}\|_{H^{1/2}}$. In particular a body with $\|\rho/r-1\|_{C^2}\le0.09$ for some $r>0$
+and constant section perimeters $c$ is the ball $\frac c{2\pi}B$, and $C^2$-continuous families of such bodies through the ball are trivial.
+Mechanism: the difference of the perimeters is $R(\rho_1-\rho_2)+I[V(\rho_1-\rho_2)]$, after an integration by parts along each closed great circle
+that removes every derivative of $\rho_1-\rho_2$ ($R$ the Funk transform, $I$ the X-ray transform on the unit tangent bundle, $V$ a small weight
+controlled by $\nabla\rho_i,\nabla^2\rho_i$); $I$ gains half a derivative (an explicit estimate on $SO(3)$ via Peter--Weyl), and $R$ is inverted on even
+functions.
+\item[(ii)] \emph{Bodies of revolution.} Every origin-symmetric convex body of revolution (no smoothness assumed), and every star body of revolution
+with $C^1$ radial function, whose central sections all have the same perimeter is a ball (the $C^1$ case was known, Howard--Nazarov--Ryabogin--Zvavitch).
+\item[(iii)] \emph{Convexity is needed.} For every $\varepsilon>0$ there is a non-convex origin-symmetric Lipschitz star body of revolution, not a ball,
+with $(1-\varepsilon)B\subset K\subset(1+\varepsilon)B$ and all central sections of perimeter $2\pi$.
+\end{itemize}
+\noindent\emph{Still open:} the problem for convex bodies that are only Hausdorff-close to the ball (the missing step is an a priori curvature
+bound for convex near-solutions), and the global question.
+
+\noindent\emph{Credits.} Statement (i), the convex case of (ii) and (iii) are new as far as we can tell; the smoothing method for $I$ is standard.
+
+Audit record: \texttt{targets/central-section-perimeters/AUDIT.md} (shared by problems N114 and N115). Paper: in preparation.
 
 \begin{thebibliography}{ANRY23}
 \bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit
