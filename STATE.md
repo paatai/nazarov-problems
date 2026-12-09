@@ -990,7 +990,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Blind B (03:47 PT; level 2): R1, R2 (fixed m, m ≥ n^−θ, Boolean combinations), R3 (uniform over D, no log loss; §11 settled) proved; 'every m at
   once' false (short arcs, paper's Prop 1.5). **VERIFIED → N233 PARTIAL (stronger): B1 (as qualified), B2, B2′ (restricted m), B4/B4′ (§11 test
   family settled)** (AUDIT.md; problems.yaml, sheet items (vii), (viii), NOTE updated; README rebuilt; a YAML quoting slip during the edit was
-  caught by the validator and fixed before commit). Paper v2 writer launched.
+  caught by the validator and fixed before commit; the N233 sheet build then failed on an undefined \T and b15e93f0 dropped problem.pdf — fixed and
+  restored in 629b6596, no dead links remain). Paper v2 writer launched (03:48 PT; bc-fed275c6…).
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
