@@ -30,6 +30,8 @@ C_B         4588.3891193529                                    C_G/pi + cE' cpsi
 C_F         1415.1745451961                                    max{C_A, (pi^2/32) C_B}
 C_int         17.6000000000   exact 88/5                       8(2 + 1/(M-4)), M = 9
 thresh         0.0000022812                                    1/(C_int^2 C_F): Theorem 1.5(a) holds below this
+C_int8        18.0000000000   exact 18                         8(2 + 1/(M-4)), M = 8 (Section 6.5)
+thresh8        0.0000021809                                    1/(C_int8^2 C_F): the C^8 version holds below this
 
 Checks
 ====================================================================================================
@@ -42,6 +44,9 @@ Checks
   OK   17.6^2 = 309.76
   OK   309.76 * 1416 * 2e-6 < 0.88
   OK   threshold > 2e-6
+  OK   Section 6.5, M = 8: 8(2 + 1/4) = 18 and 18^2 = 324
+  OK   Section 6.5, M = 8: 324 * 1416 * 2e-6 < 0.92 < 1 (exact)
+  OK   Section 6.5, M = 8: threshold 1/(324 C_F) > 2e-6
   OK   sqrt(3)/2 - 1/3 > 0.53
   OK   0.53 >= 2.12 lambda^2 for lambda <= 1/2
   OK   2.12 > 16/pi^2
@@ -52,6 +57,7 @@ Checks
   OK   Lemma 5.6: 1/0.78 < 1.29
   OK   Lemma 5.6: 2 * 1.29 <= 2.6
   309.76 * C_F * 2e-6 = 0.8767289342
+  324 * C_F * 2e-6    = 0.9170331053
   121 pi / 2025       = 0.1877198573
 
 all checks passed

@@ -2,7 +2,8 @@
 
 Exact rational arithmetic (fractions.Fraction) wherever the definition is rational; pi and sqrt(3)
 enter only C_G, C_A, C_B, C_F and the threshold, which are evaluated in double precision.
-Every inequality that the paper states as a numerical fact is checked at the end.
+Every inequality that the paper states as a numerical fact is checked at the end, including the case M = 8
+of Lemma 5.7 and Step C stated in Section 6.5 (version 2, revision 1).
 Standard library only.  Run:  python3 constants_local.py > constants_local_output.txt
 """
 from fractions import Fraction as Fr
@@ -82,6 +83,8 @@ CB = CG / math.pi + float(cEp) * float(cpsi0) + float(cE)
 CF = max(CA, math.pi ** 2 / 32 * CB)
 Cint = 8 * (2 + Fr(1, 9 - 4))
 threshold = 1 / (float(Cint) ** 2 * CF)
+Cint8 = 8 * (2 + Fr(1, 8 - 4))
+threshold8 = 1 / (float(Cint8) ** 2 * CF)
 show("mult0", mult0, "sqrt(3)/2 - 1/3  (k = 0 mod 4)")
 show("mult2", mult2, "16/pi^2  (m_k/lambda^2, k = 2 mod 4, |k| >= 6)")
 show("C_G", CG, "(11 pi^2/18) cE' cpsi1")
@@ -90,6 +93,8 @@ show("C_B", CB, "C_G/pi + cE' cpsi0 + cE")
 show("C_F", CF, "max{C_A, (pi^2/32) C_B}")
 show("C_int", Cint, "8(2 + 1/(M-4)), M = 9")
 show("thresh", threshold, "1/(C_int^2 C_F): Theorem 1.5(a) holds below this")
+show("C_int8", Cint8, "8(2 + 1/(M-4)), M = 8 (Section 6.5)")
+show("thresh8", threshold8, "1/(C_int8^2 C_F): the C^8 version holds below this")
 
 print("Constants of Table 1 and Section 5.8 (version 2)")
 print("=" * 100)
@@ -106,6 +111,9 @@ checks = [
     ("17.6^2 = 309.76", Cint ** 2 == Fr(30976, 100)),
     ("309.76 * 1416 * 2e-6 < 0.88", 309.76 * 1416 * 2e-6 < 0.88),
     ("threshold > 2e-6", threshold > 2e-6),
+    ("Section 6.5, M = 8: 8(2 + 1/4) = 18 and 18^2 = 324", Cint8 == 18 and Cint8 ** 2 == 324),
+    ("Section 6.5, M = 8: 324 * 1416 * 2e-6 < 0.92 < 1 (exact)", Fr(324 * 1416 * 2, 10 ** 6) < Fr(92, 100) < 1),
+    ("Section 6.5, M = 8: threshold 1/(324 C_F) > 2e-6", threshold8 > 2e-6),
     ("sqrt(3)/2 - 1/3 > 0.53", mult0 > 0.53),
     ("0.53 >= 2.12 lambda^2 for lambda <= 1/2", 0.53 >= 2.12 * 0.25),
     ("2.12 > 16/pi^2", 2.12 > mult2),
@@ -124,6 +132,7 @@ for text, value in checks:
     ok = ok and bool(value)
     print(f"  {'OK  ' if value else 'FAIL'} {text}")
 print(f"  309.76 * C_F * 2e-6 = {309.76 * CF * 2e-6:.10f}")
+print(f"  324 * C_F * 2e-6    = {324 * CF * 2e-6:.10f}")
 print(f"  121 pi / 2025       = {121 * math.pi / 2025:.10f}")
 print()
 print("all checks passed" if ok else "SOME CHECK FAILED")

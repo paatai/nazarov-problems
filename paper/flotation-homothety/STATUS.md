@@ -416,19 +416,26 @@ new as far as we can tell; N123 PARTIAL. Marked final 2026-12-08 09:51 PT.
 
 # Version 2
 
-**Version 2: awaiting two independent paper audits.**
+**Version 2, revision 1 — awaiting confirmation by both paper auditors.**
 
 Written 2026-12-08, from 22:56 to 23:28 UTC by the system clock. The writer performed no git write operations; only the
 read-only `status`, `log`, `diff` and `check-ignore` were used. The two new files in `code/` are not git-ignored. Everything above this heading (the version-1 record, 415 lines, md5
-b2fec6052578df270d31a0a00737043b before this part was appended) is unchanged.
+b2fec6052578df270d31a0a00737043b before this part was appended) is unchanged. Revision 1 was written on 2026-12-09, from
+00:00 to 00:13 UTC by the system clock, also without git write operations (only the read-only `status`, `log` and `diff`);
+see "Version 2: paper audits and revision 1" below and the part "Version 2, revision 1" of `REVISIONS.md`.
 
 - Files:
-  - **`main.tex` md5 75b718102ca59a6f1a7abc1e4306610e (990 lines); `main.pdf` md5 2fee416f9074125b1614ec20154bceac; 22 pp.**
+  - **Revision 1: `main.tex` md5 1b12e5b8b302a2c87c28ec92af044cb5 (990 lines); `main.pdf` md5 b735ff4080ed49bac4fbb146d51a9540;
+    22 pp.**
+  - The audited version 2 (commit c2d59a59) had `main.tex` 75b718102ca59a6f1a7abc1e4306610e (990 lines) and `main.pdf`
+    2fee416f9074125b1614ec20154bceac, also 22 pp.
   - Version 1 (FINAL, revision 1): `main.tex` fc13e059a9ea1c62dd4c1ab99892e919 (607 lines), `main.pdf`
-    0e79ef47eaa0e0cfceb559ba99c8df5d, 13 pp. `REVISIONS.md`, `AUDIT_paper_1.md`, `AUDIT_paper_2.md`, `code_audit1/` and
-    `code_audit2/` are unchanged and refer to version 1.
+    0e79ef47eaa0e0cfceb559ba99c8df5d, 13 pp. The part "Revision 1" of `REVISIONS.md`, `AUDIT_paper_1.md`, `AUDIT_paper_2.md`,
+    `code_audit1/` and `code_audit2/` are unchanged and refer to version 1.
   - New in `code/`: `constants_local.py` (md5 78232b2691bc5e0435f6ecc066f6939a) and `constants_local_output.txt` (md5
-    4f4b5c08cb342a98683ee42070d40284). The three version-1 files in `code/` are unchanged.
+    4f4b5c08cb342a98683ee42070d40284). Revision 1 added the checks for M = 8 (§6.5); the new md5 values are
+    4cc6249f91f81a5122016db47ca1a937 (138 lines) and af1135098e98a8ee0fb8fd0ec9756f2e. The three version-1 files in `code/`
+    are unchanged.
 - Title: "Symmetric planar bodies homothetic to their convex bodies of flotation: local rigidity and C² limits as the density
   tends to one half" (version 1: "… C² limits as the density tends to one half are ellipses"). The running head ("Symmetric
   flotation homotheties near density one half"), the author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, the
@@ -442,6 +449,9 @@ b2fec6052578df270d31a0a00737043b before this part was appended) is unchanged.
     Keywords, Creator and Producer empty.
   - An intermediate build had one underfull vbox (p. 4). Joining the new credit sentences of §1.5 to the preceding paragraph
     removed it.
+  - Revision 1: the same procedure with `SOURCE_DATE_EPOCH=1796774703` (2026-12-09 00:05:03 UTC). All four passes exit 0,
+    the log is as clean as above, a second build gives the same md5, and the PDF has 22 pages. Before any edit, a rebuild of
+    the audited `main.tex` with `SOURCE_DATE_EPOCH=1796772190` reproduced the audited `main.pdf` byte for byte.
 - A case-insensitive search of `main.tex`, the text of `main.pdf`, the two new files in `code/` and this part for names of
   companies, labs, products or software agents and for e-mail addresses finds only the mandated acknowledgment line in the paper.
   The only other hits are "llm" inside `\smallmatrix`.
@@ -535,11 +545,19 @@ Line numbers refer to version 2 of `main.tex` (md5 75b71810…). Sections 2–4 
     - Problem 6.3 is answered, and every ε ∈ (0, ½) is admissible for m = 9 by Corollary 1.7;
     - the reduction is Corollary 1.6;
     - the method of [ANRSY] does not give it;
-    - why the proof needs m = 9 (M > 8 in Lemma 5.7).
+    - why the proof needs M ≥ 8 in Lemma 5.7 (so C⁸ also suffices; corrected after paper audit 2 v2).
     That version-1 paragraph was the reduction to C^{m,α} classes with audit 1's Fix E proof.
   - New: Problem 6.4 and the paragraph after it (what a positive answer would exclude; the C⁹ case), and Remark 6.5.
   - In the last paragraph, the text up to "not of class C²" is unchanged. Its last two sentences now read "converge to an
     ellipse in C² but not in C⁹", refer to Problem 6.4 and give the summary of open problems.
+- Revision 1 (the required fix of both version-2 paper audits, audit 1 Fix 1 = audit 2 R1, with audit 2's exact texts):
+  - §6.5, l. 914: the interpolation of Lemma 5.7 closes exactly when M ≥ 8; for M = 8, Step C gives a ≤ 324·C_F·Γ·a and
+    324·1416·2·10⁻⁶ < 0.92, so Theorem 1.5 and Corollaries 1.6–1.7 remain true with C⁸ in place of C⁹ (with C₈ in place of C₉,
+    and m = 8 in Corollary 1.6). The theorems are still stated with C⁹.
+  - §6.5, l. 920 and l. 930: "m < 9" became "m < 8".
+  - Optional corrections on l. 50 (abstract), l. 153 (§1.4), l. 747 (after Lemma 5.5) and l. 857 (proof of Corollary 1.7).
+  - Every change stays within one source line, so the line numbers in this section hold for both versions. See "Version 2:
+    paper audits and revision 1" below.
 
 ## Version 2: numbering map
 Every version-1 number is kept.
@@ -664,6 +682,57 @@ and A, B → cosh 2ν, sinh 2ν. C_* of the ledger is C_F.
 - The script is new code in the paper's folder, not a copy of `code_B/constants.py`. Its output agrees with
   `code_B/constants.txt` and `code_hostile_B/constants_hostile.txt` in every common constant.
 - Table 1's caption names the script. The numerics of §6.4 (`code/test_radon.py`) are unchanged.
+- Revision 1 added the case M = 8 of §6.5: two table rows (C_int8 = 8(2 + 1/4) = 18 and thresh8 = 1/(324·C_F) =
+  2.1809·10⁻⁶), three checks (18² = 324; 324·1416·2·10⁻⁶ < 0.92 < 1, in exact rationals; thresh8 > 2·10⁻⁶) and one printed
+  value (324·C_F·2·10⁻⁶ = 0.9170331053). The rest of the output is unchanged, and all checks pass. The script was rerun at
+  `nice -n 10`; `test_radon.py`, rerun from a copy in /tmp, reproduces `test_radon_output.txt` byte for byte.
+
+## Version 2: paper audits and revision 1
+Both audits covered version 2 (`main.tex` 75b71810…, `main.pdf` 2fee416f…, 22 pp., commit c2d59a59). Each rebuilt the PDF
+byte for byte, reran `code/` byte for byte and re-derived the new proofs. Both found Theorem 1.5 and Corollaries 1.6–1.7
+correct as stated.
+
+- **Paper audit 1 v2** (`AUDIT_paper_1_v2.md`, md5 81835d931494ed31d6e0c5b4441f7ca8; scratch `code_audit1_v2/`): PASS WITH
+  FIXES.
+  - Required Fix 1: §6.5 said that the interpolation closes only for M > 8 (l. 914) and called m = 8 open (l. 920, l. 930).
+    It also closes for M = 8.
+  - Optional suggestions 1–6: state the results with C⁸ (1); the abstract sentence on Corollary 1.6 (2); a non-degenerate
+    interval in the proof of Corollary 1.7 (3); "for |k| ≥ 6" in §1.4 (4); records outside the paper (5); the 2026 survey (6).
+- **Paper audit 2 v2** (`AUDIT_paper_2_v2.md`, md5 2c8da507e469970a7d43522da9294a96; scratch `code_audit2_v2/`): PASS WITH
+  FIXES.
+  - Required R1: the same error as Fix 1, with exact texts for l. 914, l. 920 and l. 930 and for this file (l. 538 of the
+    audited version, now l. 548).
+  - Optional O1–O6: "C² but not C⁸" in §1.6 and §6.5 (O1); restate the results with C⁸ (O2); the sentence after Lemma 5.5
+    (O3); the abstract sentence (O4, the same text as audit 1's item 2); the two meanings of M (O5); no change to Remark 6.5
+    (O6).
+- **Revision 1** (writer, 2026-12-09; details in `REVISIONS.md`, part "Version 2, revision 1"):
+  - The required fix was applied with audit 2's exact texts, on l. 914, l. 920 and l. 930 of `main.tex` and on l. 548 of this
+    file. Audit 1's texts for l. 920 and l. 930 are the same; its text for l. 914 has the same content in other words.
+  - The theorems keep the C⁹ norm. That the proof gives C⁸ is stated in the last sentence of audit 2's text for l. 914.
+  - Adopted optional corrections: l. 50 (audit 1 item 2 = audit 2 O4), l. 153 (audit 1 item 4), l. 747 (audit 2 O3) and l. 857
+    (audit 1 item 3).
+  - Not adopted:
+    - audit 1 item 1 and audit 2 O2, which change the stated results;
+    - audit 2 O1, which changes the scope statements; they remain true with C⁹;
+    - audit 2 O5, which is cosmetic;
+    - audit 1 item 5, second half: `targets/flotation-homothety/AUDIT.md` l. 47 ("Gaps: m < 9 (m = 2)") is outside the files of
+      this revision and is left to the coordinator;
+    - audit 1 item 6: the survey is not yet released.
+  - A diff against the audited `main.tex` shows changes on l. 50, 153, 747, 857, 914, 920 and 930 only. All labels keep their
+    numbers and pages (compared in the `.aux` files).
+  - A case-insensitive search of `main.tex`, the PDF text and the two changed files in `code/` for names of companies, labs,
+    products or software agents and for e-mail addresses finds only the mandated acknowledgment line (l. 933). The author line
+    and `pdfauthor` are unchanged.
+  - New md5 values: `main.tex` 1b12e5b8b302a2c87c28ec92af044cb5, `main.pdf` b735ff4080ed49bac4fbb146d51a9540; 22 pp.
+- Records:
+  - Flagged item 5: the paper still says "converge to an ellipse in C² but not in C⁹" (§1.6 and §6.5). This remains true;
+    after Fix 1 the sharp form is C⁸ (audit 2 O1, not adopted).
+  - Flagged item 9 (the survey): audit 1 reports that the publisher lists the volume as series volume 33, to be released on
+    12 April 2027; item 9 and the authors' pages say 32. The paper does not cite the survey. Neither audit could read it, so the
+    residual novelty risk remains; re-check when the volume appears (audit 1 item 6).
 
 ## Version 2: status
-**Version 2: awaiting two independent paper audits.**
+**Version 2, revision 1 — awaiting confirmation by both paper auditors.**
+
+(History) Version 2: awaiting two independent paper audits (finished 23:28 UTC). Both audits returned PASS WITH FIXES, with
+one required fix, the same in both.
