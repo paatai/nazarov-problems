@@ -604,7 +604,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Theorems A, A′, B, C, Cor C → N231 SOLVED** (standalone paper drafted 15:39 PT: paper/almost-periodic-centre, 15 pp., md5 a2ca6507… / 27c3f094…;
   Theorem A stated for H^∞ and a.e. ζ (more general than the constructor's — auditors to check coverage); flagged: second proof of R, the A′ proof,
   the Nevanlinna example blind-only; commit 62ed83a7; paper audit 2 (16:05 PT): PASS WITH FIXES, 1 required (stale theorem numbers in code/checks.py
-  and its output; main.tex unchanged), both proofs of R correct, 8 optional; revision 1 launched; paper audit 1 (16:04 PT): PASS WITH FIXES, 1 required
+  and its output; main.tex unchanged), both proofs of R correct, 8 optional; revision 1 (bc-19038918…) running; paper audit 1 (16:04 PT): PASS WITH FIXES, 1 required
   (one sentence after Question 3 uses Theorem A(b), which gives only Bochner almost periodicity — replacement from the proof of A(a)); Theorem A proved in
   its full stated scope (H^∞, a.e. ζ, every z); mini-observations paper needs a correction after the paper is final));
   N123 Problem local
