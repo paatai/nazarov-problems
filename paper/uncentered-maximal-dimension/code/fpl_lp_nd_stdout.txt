@@ -1,0 +1,420 @@
+2d_large:disc_R23 {'vol': 1708, 'n_cubes': 3325, 'excess': 8.881784197001252e-16, 'partition': True, 'sec': 21.4}
+2d_large:annulus_23_10 {'vol': 1376, 'n_cubes': 2620, 'excess': 1.9984014443252818e-15, 'partition': True, 'sec': 4.0}
+2d_large:triangle {'vol': 1176, 'n_cubes': 2257, 'excess': 0.0, 'partition': True, 'sec': 6.4}
+2d_large:ellipse {'vol': 688, 'n_cubes': 1313, 'excess': 2.220446049250313e-16, 'partition': True, 'sec': 1.4}
+2d_large:blob_0 {'vol': 1382, 'n_cubes': 2612, 'excess': 0.0, 'partition': True, 'sec': 5.0}
+2d_large:blob_1 {'vol': 1382, 'n_cubes': 2587, 'excess': 0.0, 'partition': True, 'sec': 2.1}
+2d_large:blob_2 {'vol': 1382, 'n_cubes': 2613, 'excess': 0.0, 'partition': True, 'sec': 3.3}
+2d_large:blob_3 {'vol': 1382, 'n_cubes': 2604, 'excess': 0.0, 'partition': True, 'sec': 3.9}
+2d_large:blob_4 {'vol': 1382, 'n_cubes': 2583, 'excess': 0.0, 'partition': True, 'sec': 2.3}
+2d_large:blob_5 {'vol': 1382, 'n_cubes': 2580, 'excess': 0.0, 'partition': True, 'sec': 3.1}
+3d:ball_R3.5 {'vol': 160, 'n_cubes': 241, 'excess': -2.220446049250313e-16, 'partition': True, 'sec': 0.0}
+3d:ball_R4.2 {'vol': 304, 'n_cubes': 475, 'excess': 3.3306690738754696e-15, 'partition': True, 'sec': 0.1}
+3d:ball_R4.6 {'vol': 432, 'n_cubes': 689, 'excess': 0.0, 'partition': True, 'sec': 0.2}
+3d:shell {'vol': 376, 'n_cubes': 516, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+3d:blob_0 {'vol': 550, 'n_cubes': 802, 'excess': 0.0, 'partition': True, 'sec': 0.1}
+3d:blob_1 {'vol': 550, 'n_cubes': 821, 'excess': 0.0, 'partition': True, 'sec': 0.1}
+3d:blob_2 {'vol': 550, 'n_cubes': 833, 'excess': 0.0, 'partition': True, 'sec': 0.1}
+3d:blob_3 {'vol': 550, 'n_cubes': 793, 'excess': 0.0, 'partition': True, 'sec': 0.1}
+3d:blob_4 {'vol': 550, 'n_cubes': 805, 'excess': 0.0, 'partition': True, 'sec': 0.1}
+3d:blob_5 {'vol': 550, 'n_cubes': 776, 'excess': 0.0, 'partition': True, 'sec': 0.1}
+2d_random_small:0 {'vol': 146, 'n_cubes': 247, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:1 {'vol': 111, 'n_cubes': 174, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:2 {'vol': 134, 'n_cubes': 236, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:3 {'vol': 97, 'n_cubes': 166, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:4 {'vol': 80, 'n_cubes': 130, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:5 {'vol': 112, 'n_cubes': 190, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:6 {'vol': 120, 'n_cubes': 196, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:7 {'vol': 110, 'n_cubes': 177, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:8 {'vol': 60, 'n_cubes': 81, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:9 {'vol': 81, 'n_cubes': 97, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:10 {'vol': 122, 'n_cubes': 193, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:11 {'vol': 74, 'n_cubes': 110, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:12 {'vol': 103, 'n_cubes': 173, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:13 {'vol': 113, 'n_cubes': 196, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:14 {'vol': 129, 'n_cubes': 221, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:15 {'vol': 130, 'n_cubes': 218, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:16 {'vol': 123, 'n_cubes': 210, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:17 {'vol': 155, 'n_cubes': 258, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:18 {'vol': 96, 'n_cubes': 152, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:19 {'vol': 60, 'n_cubes': 90, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:20 {'vol': 118, 'n_cubes': 195, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:21 {'vol': 101, 'n_cubes': 152, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:22 {'vol': 94, 'n_cubes': 145, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:23 {'vol': 106, 'n_cubes': 178, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:24 {'vol': 78, 'n_cubes': 106, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:25 {'vol': 98, 'n_cubes': 151, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:26 {'vol': 134, 'n_cubes': 235, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:27 {'vol': 85, 'n_cubes': 140, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:28 {'vol': 146, 'n_cubes': 245, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:29 {'vol': 145, 'n_cubes': 247, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:30 {'vol': 76, 'n_cubes': 92, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:31 {'vol': 104, 'n_cubes': 170, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:32 {'vol': 74, 'n_cubes': 113, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:33 {'vol': 108, 'n_cubes': 184, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:34 {'vol': 128, 'n_cubes': 215, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:35 {'vol': 61, 'n_cubes': 92, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:36 {'vol': 97, 'n_cubes': 160, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:37 {'vol': 109, 'n_cubes': 178, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:38 {'vol': 147, 'n_cubes': 251, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:39 {'vol': 86, 'n_cubes': 143, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:40 {'vol': 77, 'n_cubes': 115, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:41 {'vol': 83, 'n_cubes': 127, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:42 {'vol': 156, 'n_cubes': 283, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:43 {'vol': 130, 'n_cubes': 226, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:44 {'vol': 66, 'n_cubes': 98, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:45 {'vol': 116, 'n_cubes': 192, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:46 {'vol': 98, 'n_cubes': 166, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:47 {'vol': 61, 'n_cubes': 83, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:48 {'vol': 150, 'n_cubes': 249, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:49 {'vol': 81, 'n_cubes': 93, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:50 {'vol': 156, 'n_cubes': 270, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:51 {'vol': 89, 'n_cubes': 146, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:52 {'vol': 74, 'n_cubes': 116, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:53 {'vol': 137, 'n_cubes': 234, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:54 {'vol': 101, 'n_cubes': 131, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:55 {'vol': 97, 'n_cubes': 148, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:56 {'vol': 137, 'n_cubes': 247, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:57 {'vol': 142, 'n_cubes': 240, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:58 {'vol': 109, 'n_cubes': 138, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:59 {'vol': 84, 'n_cubes': 135, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:60 {'vol': 140, 'n_cubes': 238, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:61 {'vol': 143, 'n_cubes': 253, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:62 {'vol': 150, 'n_cubes': 259, 'excess': -2.220446049250313e-16, 'sec': 0.0}
+2d_random_small:63 {'vol': 137, 'n_cubes': 237, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:64 {'vol': 66, 'n_cubes': 83, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:65 {'vol': 127, 'n_cubes': 210, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:66 {'vol': 65, 'n_cubes': 106, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:67 {'vol': 79, 'n_cubes': 102, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:68 {'vol': 132, 'n_cubes': 220, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:69 {'vol': 155, 'n_cubes': 263, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:70 {'vol': 107, 'n_cubes': 168, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:71 {'vol': 66, 'n_cubes': 105, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:72 {'vol': 137, 'n_cubes': 219, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:73 {'vol': 85, 'n_cubes': 145, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:74 {'vol': 136, 'n_cubes': 211, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:75 {'vol': 148, 'n_cubes': 257, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:76 {'vol': 73, 'n_cubes': 107, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:77 {'vol': 146, 'n_cubes': 260, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:78 {'vol': 100, 'n_cubes': 166, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:79 {'vol': 115, 'n_cubes': 191, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:80 {'vol': 66, 'n_cubes': 72, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:81 {'vol': 82, 'n_cubes': 130, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:82 {'vol': 60, 'n_cubes': 71, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:83 {'vol': 73, 'n_cubes': 109, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:84 {'vol': 95, 'n_cubes': 162, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:85 {'vol': 118, 'n_cubes': 175, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:86 {'vol': 119, 'n_cubes': 178, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:87 {'vol': 91, 'n_cubes': 126, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:88 {'vol': 68, 'n_cubes': 90, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:89 {'vol': 155, 'n_cubes': 247, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:90 {'vol': 110, 'n_cubes': 144, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:91 {'vol': 139, 'n_cubes': 211, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:92 {'vol': 127, 'n_cubes': 224, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:93 {'vol': 94, 'n_cubes': 112, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:94 {'vol': 150, 'n_cubes': 227, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:95 {'vol': 70, 'n_cubes': 101, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:96 {'vol': 126, 'n_cubes': 205, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:97 {'vol': 93, 'n_cubes': 153, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:98 {'vol': 141, 'n_cubes': 222, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:99 {'vol': 75, 'n_cubes': 117, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:100 {'vol': 109, 'n_cubes': 188, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:101 {'vol': 137, 'n_cubes': 226, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:102 {'vol': 86, 'n_cubes': 119, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:103 {'vol': 155, 'n_cubes': 269, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:104 {'vol': 114, 'n_cubes': 189, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:105 {'vol': 134, 'n_cubes': 224, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:106 {'vol': 72, 'n_cubes': 112, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:107 {'vol': 124, 'n_cubes': 207, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:108 {'vol': 132, 'n_cubes': 206, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:109 {'vol': 99, 'n_cubes': 129, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:110 {'vol': 128, 'n_cubes': 214, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:111 {'vol': 118, 'n_cubes': 201, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:112 {'vol': 130, 'n_cubes': 217, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:113 {'vol': 73, 'n_cubes': 121, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:114 {'vol': 99, 'n_cubes': 122, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:115 {'vol': 116, 'n_cubes': 190, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:116 {'vol': 113, 'n_cubes': 192, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:117 {'vol': 116, 'n_cubes': 163, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:118 {'vol': 113, 'n_cubes': 184, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:119 {'vol': 78, 'n_cubes': 121, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:120 {'vol': 154, 'n_cubes': 233, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:121 {'vol': 141, 'n_cubes': 202, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:122 {'vol': 146, 'n_cubes': 245, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:123 {'vol': 102, 'n_cubes': 170, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:124 {'vol': 129, 'n_cubes': 203, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:125 {'vol': 68, 'n_cubes': 91, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:126 {'vol': 60, 'n_cubes': 68, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:127 {'vol': 116, 'n_cubes': 197, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:128 {'vol': 140, 'n_cubes': 233, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:129 {'vol': 153, 'n_cubes': 265, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:130 {'vol': 141, 'n_cubes': 232, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:131 {'vol': 123, 'n_cubes': 217, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:132 {'vol': 116, 'n_cubes': 192, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:133 {'vol': 128, 'n_cubes': 205, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:134 {'vol': 78, 'n_cubes': 104, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:135 {'vol': 111, 'n_cubes': 185, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:136 {'vol': 116, 'n_cubes': 178, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:137 {'vol': 131, 'n_cubes': 233, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:138 {'vol': 110, 'n_cubes': 141, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:139 {'vol': 91, 'n_cubes': 142, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:140 {'vol': 156, 'n_cubes': 276, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:141 {'vol': 86, 'n_cubes': 115, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:142 {'vol': 83, 'n_cubes': 138, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:143 {'vol': 137, 'n_cubes': 225, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:144 {'vol': 126, 'n_cubes': 212, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:145 {'vol': 70, 'n_cubes': 107, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:146 {'vol': 86, 'n_cubes': 135, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:147 {'vol': 133, 'n_cubes': 229, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:148 {'vol': 145, 'n_cubes': 250, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:149 {'vol': 82, 'n_cubes': 137, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:150 {'vol': 143, 'n_cubes': 253, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:151 {'vol': 141, 'n_cubes': 240, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:152 {'vol': 60, 'n_cubes': 96, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:153 {'vol': 63, 'n_cubes': 99, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:154 {'vol': 148, 'n_cubes': 267, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:155 {'vol': 60, 'n_cubes': 86, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:156 {'vol': 85, 'n_cubes': 126, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:157 {'vol': 153, 'n_cubes': 275, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:158 {'vol': 69, 'n_cubes': 75, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:159 {'vol': 62, 'n_cubes': 75, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:160 {'vol': 116, 'n_cubes': 151, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:161 {'vol': 109, 'n_cubes': 162, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:162 {'vol': 73, 'n_cubes': 95, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:163 {'vol': 74, 'n_cubes': 116, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:164 {'vol': 85, 'n_cubes': 126, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:165 {'vol': 90, 'n_cubes': 109, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:166 {'vol': 93, 'n_cubes': 156, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:167 {'vol': 79, 'n_cubes': 96, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:168 {'vol': 131, 'n_cubes': 210, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:169 {'vol': 70, 'n_cubes': 81, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:170 {'vol': 83, 'n_cubes': 124, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:171 {'vol': 95, 'n_cubes': 165, 'excess': -1.1102230246251565e-16, 'sec': 0.0}
+2d_random_small:172 {'vol': 77, 'n_cubes': 85, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:173 {'vol': 101, 'n_cubes': 139, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:174 {'vol': 119, 'n_cubes': 158, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:175 {'vol': 116, 'n_cubes': 197, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:176 {'vol': 89, 'n_cubes': 120, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:177 {'vol': 100, 'n_cubes': 146, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:178 {'vol': 142, 'n_cubes': 224, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:179 {'vol': 140, 'n_cubes': 249, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:180 {'vol': 112, 'n_cubes': 186, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:181 {'vol': 155, 'n_cubes': 273, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:182 {'vol': 92, 'n_cubes': 126, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:183 {'vol': 104, 'n_cubes': 169, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:184 {'vol': 145, 'n_cubes': 244, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:185 {'vol': 130, 'n_cubes': 202, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:186 {'vol': 107, 'n_cubes': 161, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:187 {'vol': 68, 'n_cubes': 98, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:188 {'vol': 135, 'n_cubes': 243, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:189 {'vol': 70, 'n_cubes': 107, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:190 {'vol': 106, 'n_cubes': 176, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:191 {'vol': 152, 'n_cubes': 229, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:192 {'vol': 61, 'n_cubes': 98, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:193 {'vol': 121, 'n_cubes': 203, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:194 {'vol': 124, 'n_cubes': 213, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:195 {'vol': 68, 'n_cubes': 98, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:196 {'vol': 94, 'n_cubes': 148, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:197 {'vol': 60, 'n_cubes': 90, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:198 {'vol': 141, 'n_cubes': 238, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:199 {'vol': 68, 'n_cubes': 116, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:200 {'vol': 74, 'n_cubes': 87, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:201 {'vol': 119, 'n_cubes': 186, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:202 {'vol': 138, 'n_cubes': 209, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:203 {'vol': 81, 'n_cubes': 123, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:204 {'vol': 142, 'n_cubes': 227, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:205 {'vol': 145, 'n_cubes': 239, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:206 {'vol': 93, 'n_cubes': 152, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:207 {'vol': 150, 'n_cubes': 266, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:208 {'vol': 74, 'n_cubes': 102, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:209 {'vol': 120, 'n_cubes': 196, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:210 {'vol': 94, 'n_cubes': 156, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:211 {'vol': 83, 'n_cubes': 132, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:212 {'vol': 156, 'n_cubes': 275, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:213 {'vol': 77, 'n_cubes': 116, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:214 {'vol': 140, 'n_cubes': 238, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:215 {'vol': 136, 'n_cubes': 210, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:216 {'vol': 125, 'n_cubes': 214, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:217 {'vol': 96, 'n_cubes': 163, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:218 {'vol': 122, 'n_cubes': 167, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:219 {'vol': 147, 'n_cubes': 255, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:220 {'vol': 141, 'n_cubes': 219, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:221 {'vol': 118, 'n_cubes': 188, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:222 {'vol': 148, 'n_cubes': 255, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:223 {'vol': 68, 'n_cubes': 104, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:224 {'vol': 99, 'n_cubes': 127, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:225 {'vol': 120, 'n_cubes': 151, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:226 {'vol': 110, 'n_cubes': 177, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:227 {'vol': 61, 'n_cubes': 96, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:228 {'vol': 70, 'n_cubes': 111, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:229 {'vol': 134, 'n_cubes': 222, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:230 {'vol': 155, 'n_cubes': 284, 'excess': 0.0, 'partition': True, 'sec': 0.1}
+2d_random_small:231 {'vol': 150, 'n_cubes': 270, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:232 {'vol': 124, 'n_cubes': 193, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:233 {'vol': 123, 'n_cubes': 212, 'excess': 1.5543122344752192e-15, 'sec': 0.0}
+2d_random_small:234 {'vol': 128, 'n_cubes': 211, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:235 {'vol': 124, 'n_cubes': 207, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:236 {'vol': 64, 'n_cubes': 87, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:237 {'vol': 99, 'n_cubes': 151, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:238 {'vol': 134, 'n_cubes': 204, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:239 {'vol': 64, 'n_cubes': 90, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:240 {'vol': 151, 'n_cubes': 257, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:241 {'vol': 70, 'n_cubes': 109, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:242 {'vol': 116, 'n_cubes': 200, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:243 {'vol': 85, 'n_cubes': 136, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:244 {'vol': 71, 'n_cubes': 113, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:245 {'vol': 96, 'n_cubes': 147, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:246 {'vol': 73, 'n_cubes': 111, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:247 {'vol': 77, 'n_cubes': 121, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:248 {'vol': 141, 'n_cubes': 234, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:249 {'vol': 73, 'n_cubes': 107, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:250 {'vol': 124, 'n_cubes': 211, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:251 {'vol': 148, 'n_cubes': 230, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:252 {'vol': 156, 'n_cubes': 251, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:253 {'vol': 120, 'n_cubes': 198, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:254 {'vol': 68, 'n_cubes': 99, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:255 {'vol': 156, 'n_cubes': 263, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:256 {'vol': 72, 'n_cubes': 100, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:257 {'vol': 138, 'n_cubes': 231, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:258 {'vol': 75, 'n_cubes': 101, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:259 {'vol': 100, 'n_cubes': 166, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:260 {'vol': 111, 'n_cubes': 181, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:261 {'vol': 123, 'n_cubes': 150, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:262 {'vol': 111, 'n_cubes': 181, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:263 {'vol': 119, 'n_cubes': 200, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:264 {'vol': 86, 'n_cubes': 134, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:265 {'vol': 105, 'n_cubes': 168, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:266 {'vol': 61, 'n_cubes': 78, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:267 {'vol': 153, 'n_cubes': 252, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:268 {'vol': 59, 'n_cubes': 83, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:269 {'vol': 145, 'n_cubes': 244, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:270 {'vol': 118, 'n_cubes': 189, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:271 {'vol': 112, 'n_cubes': 158, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:272 {'vol': 103, 'n_cubes': 134, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:273 {'vol': 85, 'n_cubes': 102, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:274 {'vol': 155, 'n_cubes': 269, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:275 {'vol': 107, 'n_cubes': 152, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:276 {'vol': 136, 'n_cubes': 244, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:277 {'vol': 62, 'n_cubes': 93, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:278 {'vol': 87, 'n_cubes': 153, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:279 {'vol': 135, 'n_cubes': 243, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:280 {'vol': 62, 'n_cubes': 80, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:281 {'vol': 149, 'n_cubes': 231, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:282 {'vol': 147, 'n_cubes': 247, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:283 {'vol': 106, 'n_cubes': 160, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:284 {'vol': 69, 'n_cubes': 101, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:285 {'vol': 93, 'n_cubes': 147, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:286 {'vol': 123, 'n_cubes': 199, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:287 {'vol': 133, 'n_cubes': 214, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:288 {'vol': 124, 'n_cubes': 214, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:289 {'vol': 103, 'n_cubes': 174, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:290 {'vol': 139, 'n_cubes': 230, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+2d_random_small:291 {'vol': 100, 'n_cubes': 160, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:292 {'vol': 73, 'n_cubes': 120, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:293 {'vol': 106, 'n_cubes': 180, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:294 {'vol': 77, 'n_cubes': 126, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:295 {'vol': 78, 'n_cubes': 94, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:296 {'vol': 149, 'n_cubes': 267, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:297 {'vol': 125, 'n_cubes': 210, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:298 {'vol': 101, 'n_cubes': 171, 'excess': 0.0, 'sec': 0.0}
+2d_random_small:299 {'vol': 78, 'n_cubes': 120, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:0 {'vol': 203, 'n_cubes': 219, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+3d_random_small:1 {'vol': 150, 'n_cubes': 198, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:2 {'vol': 241, 'n_cubes': 365, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:3 {'vol': 232, 'n_cubes': 306, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:4 {'vol': 224, 'n_cubes': 295, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:5 {'vol': 273, 'n_cubes': 389, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:6 {'vol': 242, 'n_cubes': 354, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:7 {'vol': 119, 'n_cubes': 152, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:8 {'vol': 159, 'n_cubes': 171, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:9 {'vol': 198, 'n_cubes': 251, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:10 {'vol': 110, 'n_cubes': 141, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+3d_random_small:11 {'vol': 257, 'n_cubes': 355, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:12 {'vol': 123, 'n_cubes': 138, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:13 {'vol': 160, 'n_cubes': 189, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:14 {'vol': 177, 'n_cubes': 205, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:15 {'vol': 167, 'n_cubes': 200, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:16 {'vol': 256, 'n_cubes': 335, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:17 {'vol': 129, 'n_cubes': 146, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:18 {'vol': 160, 'n_cubes': 187, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:19 {'vol': 271, 'n_cubes': 331, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:20 {'vol': 235, 'n_cubes': 348, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+3d_random_small:21 {'vol': 149, 'n_cubes': 175, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:22 {'vol': 257, 'n_cubes': 371, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:23 {'vol': 131, 'n_cubes': 132, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:24 {'vol': 115, 'n_cubes': 115, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:25 {'vol': 205, 'n_cubes': 257, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:26 {'vol': 104, 'n_cubes': 125, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:27 {'vol': 268, 'n_cubes': 333, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:28 {'vol': 127, 'n_cubes': 160, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:29 {'vol': 250, 'n_cubes': 367, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:30 {'vol': 210, 'n_cubes': 274, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+3d_random_small:31 {'vol': 256, 'n_cubes': 348, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:32 {'vol': 173, 'n_cubes': 188, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:33 {'vol': 127, 'n_cubes': 144, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:34 {'vol': 202, 'n_cubes': 248, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:35 {'vol': 204, 'n_cubes': 230, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:36 {'vol': 265, 'n_cubes': 348, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:37 {'vol': 265, 'n_cubes': 319, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:38 {'vol': 166, 'n_cubes': 169, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:39 {'vol': 125, 'n_cubes': 142, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:40 {'vol': 219, 'n_cubes': 265, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+3d_random_small:41 {'vol': 198, 'n_cubes': 281, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:42 {'vol': 221, 'n_cubes': 281, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:43 {'vol': 253, 'n_cubes': 355, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:44 {'vol': 139, 'n_cubes': 154, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:45 {'vol': 111, 'n_cubes': 115, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:46 {'vol': 129, 'n_cubes': 133, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:47 {'vol': 234, 'n_cubes': 328, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:48 {'vol': 221, 'n_cubes': 268, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:49 {'vol': 159, 'n_cubes': 186, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:50 {'vol': 233, 'n_cubes': 304, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+3d_random_small:51 {'vol': 223, 'n_cubes': 309, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:52 {'vol': 120, 'n_cubes': 154, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:53 {'vol': 265, 'n_cubes': 361, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:54 {'vol': 143, 'n_cubes': 153, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:55 {'vol': 115, 'n_cubes': 117, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:56 {'vol': 161, 'n_cubes': 207, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:57 {'vol': 234, 'n_cubes': 298, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:58 {'vol': 175, 'n_cubes': 203, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:59 {'vol': 273, 'n_cubes': 404, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:60 {'vol': 244, 'n_cubes': 328, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+3d_random_small:61 {'vol': 154, 'n_cubes': 156, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:62 {'vol': 128, 'n_cubes': 153, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:63 {'vol': 204, 'n_cubes': 227, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:64 {'vol': 257, 'n_cubes': 343, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:65 {'vol': 110, 'n_cubes': 115, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:66 {'vol': 109, 'n_cubes': 120, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:67 {'vol': 223, 'n_cubes': 243, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:68 {'vol': 136, 'n_cubes': 149, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:69 {'vol': 194, 'n_cubes': 272, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:70 {'vol': 171, 'n_cubes': 205, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+3d_random_small:71 {'vol': 157, 'n_cubes': 170, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:72 {'vol': 189, 'n_cubes': 247, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:73 {'vol': 190, 'n_cubes': 268, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:74 {'vol': 263, 'n_cubes': 388, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:75 {'vol': 123, 'n_cubes': 133, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:76 {'vol': 249, 'n_cubes': 341, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:77 {'vol': 178, 'n_cubes': 186, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:78 {'vol': 163, 'n_cubes': 164, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:79 {'vol': 196, 'n_cubes': 212, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:80 {'vol': 133, 'n_cubes': 138, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+3d_random_small:81 {'vol': 137, 'n_cubes': 160, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:82 {'vol': 151, 'n_cubes': 172, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:83 {'vol': 220, 'n_cubes': 233, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:84 {'vol': 107, 'n_cubes': 110, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:85 {'vol': 143, 'n_cubes': 157, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:86 {'vol': 184, 'n_cubes': 230, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:87 {'vol': 156, 'n_cubes': 183, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:88 {'vol': 133, 'n_cubes': 170, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:89 {'vol': 151, 'n_cubes': 168, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:90 {'vol': 141, 'n_cubes': 145, 'excess': 0.0, 'partition': True, 'sec': 0.0}
+3d_random_small:91 {'vol': 212, 'n_cubes': 287, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:92 {'vol': 268, 'n_cubes': 353, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:93 {'vol': 194, 'n_cubes': 242, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:94 {'vol': 182, 'n_cubes': 244, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:95 {'vol': 259, 'n_cubes': 286, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:96 {'vol': 254, 'n_cubes': 352, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:97 {'vol': 181, 'n_cubes': 224, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:98 {'vol': 188, 'n_cubes': 240, 'excess': 0.0, 'sec': 0.0}
+3d_random_small:99 {'vol': 206, 'n_cubes': 292, 'excess': 0.0, 'sec': 0.0}

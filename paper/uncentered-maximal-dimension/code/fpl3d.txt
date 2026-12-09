@@ -1,0 +1,8 @@
+cube 5^3 minus centre voxel (|V| = 124): exact fractional partition FOUND, #boundary cubes = 180, time = 0.0s
+cube 7^3 minus centre voxel (|V| = 342): exact fractional partition FOUND, #boundary cubes = 550, time = 0.0s
+cube 9^3 minus centre voxel (|V| = 728): exact fractional partition FOUND, #boundary cubes = 1232, time = 0.1s
+cube 9^3 minus 6 random voxels (|V| = 723): exact fractional partition FOUND, #boundary cubes = 1197, time = 0.1s
+random 7^3 dens 0.9 #0 (|V| = 315): exact fractional partition FOUND, #boundary cubes = 432, time = 0.0s
+random 7^3 dens 0.9 #1 (|V| = 314): exact fractional partition FOUND, #boundary cubes = 431, time = 0.0s
+random 7^3 dens 0.9 #2 (|V| = 311): exact fractional partition FOUND, #boundary cubes = 400, time = 0.0s
+ball R=5 voxelized (|V| = 552): exact fractional partition FOUND, #boundary cubes = 893, time = 0.1s

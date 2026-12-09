@@ -1,0 +1,9 @@
+{"area": 332, "n_squares": 625, "tau_lp": 331.99999999999704, "exact_partition_found": true, "excess": -8.881784197001252e-15, "name": "2d24:disc_R10.5 (fpl_lp_2d.tau)", "sec": 0.32}
+{"area": 300, "n_squares": 553, "tau_lp": 300.0, "exact_partition_found": true, "excess": 0.0, "name": "2d24:triangle (fpl_lp_2d.tau)", "sec": 0.19}
+{"area": 320, "n_squares": 593, "tau_lp": 319.99999999999926, "exact_partition_found": true, "excess": -2.3314683517128287e-15, "name": "2d24:plus (fpl_lp_2d.tau)", "sec": 0.13}
+{"vol": 1708, "n_cubes": 3325, "excess": 8.881784197001252e-16, "name": "2d48:disc_R23.4 (fpl_lp_nd.tau)", "sec": 7.38}
+{"vol": 432, "n_cubes": 689, "excess": 0.0, "partition": true, "name": "3d10:ball_R4.6", "sec": 0.16}
+{"vol": 376, "n_cubes": 516, "excess": 0.0, "partition": true, "name": "3d10:shell_4.6_2.2", "sec": 0.03}
+{"vol": 121, "n_cubes": 145, "excess": 0.0, "partition": true, "name": "3d7:random_0", "sec": 0.01}
+{"vol": 268, "n_cubes": 332, "excess": 0.0, "partition": true, "name": "3d7:random_1", "sec": 0.02}
+{"vol": 180, "n_cubes": 244, "excess": 0.0, "partition": true, "name": "3d7:random_2", "sec": 0.02}

@@ -1,0 +1,3 @@
+hole lattice N=17 D=5 off=3: milp status = 0 (0 = exact integral partition found, 2 = infeasible, 1 = time limit), #boundary squares = 500, time = 0.0s
+hole lattice N=25 D=6: milp status = 0 (0 = exact integral partition found, 2 = infeasible, 1 = time limit), #boundary squares = 1121, time = 0.1s
+sparse multiscale unit holes 27x27: milp status = 0 (0 = exact integral partition found, 2 = infeasible, 1 = time limit), #boundary squares = 1360, time = 2.0s

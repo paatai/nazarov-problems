@@ -1,0 +1,50 @@
+[
+ {
+  "vol": 1022,
+  "n_cubes": 1975,
+  "excess": -1.6653345369377348e-15,
+  "partition": true,
+  "name": "sq32_two_holes_gap6",
+  "sec": 3.7
+ },
+ {
+  "vol": 1022,
+  "n_cubes": 1975,
+  "excess": -2.220446049250313e-16,
+  "partition": true,
+  "name": "sq32_two_holes_gap12",
+  "sec": 4.6
+ },
+ {
+  "vol": 2302,
+  "n_cubes": 4503,
+  "excess": -8.881784197001252e-15,
+  "partition": true,
+  "name": "sq48_two_holes_gap8",
+  "sec": 29.1
+ },
+ {
+  "vol": 2302,
+  "n_cubes": 4503,
+  "excess": 5.395683899678261e-14,
+  "partition": true,
+  "name": "sq48_two_holes_gap16",
+  "sec": 28.0
+ },
+ {
+  "vol": 2302,
+  "n_cubes": 4503,
+  "excess": 1.9984014443252818e-15,
+  "partition": true,
+  "name": "sq48_two_holes_gap24",
+  "sec": 31.9
+ },
+ {
+  "vol": 4094,
+  "n_cubes": 8055,
+  "excess": -9.983791571244183e-12,
+  "partition": true,
+  "name": "sq64_two_holes_gap16",
+  "sec": 139.7
+ }
+]

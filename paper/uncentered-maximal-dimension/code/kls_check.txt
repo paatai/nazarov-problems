@@ -1,0 +1,3 @@
+0.8 {'local_ratio_lb': np.float64(1.014), 'global_ratio_lb': np.float64(1.4187)}
+0.875 {'local_ratio_lb': np.float64(1.0259), 'global_ratio_lb': np.float64(1.2871)}
+0.95 {'local_ratio_lb': np.float64(1.0222), 'global_ratio_lb': np.float64(1.1)}

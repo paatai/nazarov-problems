@@ -1,0 +1,141 @@
+{
+ "kappa_table": {
+  "n=3,lam=0.01": {
+   "kappa": 1.01002,
+   "(1+lam)^n": 1.0303,
+   "argmax_v": 1.00667
+  },
+  "n=3,lam=0.1": {
+   "kappa": 1.10163,
+   "(1+lam)^n": 1.331,
+   "argmax_v": 1.06722
+  },
+  "n=3,lam=0.3": {
+   "kappa": 1.31404,
+   "(1+lam)^n": 2.197,
+   "argmax_v": 1.20499
+  },
+  "n=5,lam=0.01": {
+   "kappa": 1.03033,
+   "(1+lam)^n": 1.05101,
+   "argmax_v": 1.008
+  },
+  "n=5,lam=0.1": {
+   "kappa": 1.33454,
+   "(1+lam)^n": 1.61051,
+   "argmax_v": 1.0802
+  },
+  "n=5,lam=0.3": {
+   "kappa": 2.23956,
+   "(1+lam)^n": 3.71293,
+   "argmax_v": 1.2418
+  },
+  "n=10,lam=0.01": {
+   "kappa": 1.0829,
+   "(1+lam)^n": 1.10462,
+   "argmax_v": 1.009
+  },
+  "n=10,lam=0.1": {
+   "kappa": 2.15117,
+   "(1+lam)^n": 2.59374,
+   "argmax_v": 1.09005
+  },
+  "n=10,lam=0.3": {
+   "kappa": 8.36741,
+   "(1+lam)^n": 13.78585,
+   "argmax_v": 1.27045
+  }
+ },
+ "kappa_expansion": {
+  "n=3": {
+   "(kappa-1)/lam": 1.0,
+   "n-2": 1,
+   "c2_numeric": 0.167,
+   "c2_formula": 0.167,
+   "argmax_v_minus_1_over_lam": 0.6666,
+   "(n-1)/n": 0.6667
+  },
+  "n=5": {
+   "(kappa-1)/lam": 3.0003,
+   "n-2": 3,
+   "c2_numeric": 3.3,
+   "c2_formula": 3.3,
+   "argmax_v_minus_1_over_lam": 0.8,
+   "(n-1)/n": 0.8
+  },
+  "n=10": {
+   "(kappa-1)/lam": 8.0028,
+   "n-2": 8,
+   "c2_numeric": 28.412,
+   "c2_formula": 28.4,
+   "argmax_v_minus_1_over_lam": 0.9,
+   "(n-1)/n": 0.9
+  },
+  "n=20": {
+   "(kappa-1)/lam": 18.0154,
+   "n-2": 18,
+   "c2_numeric": 153.615,
+   "c2_formula": 153.45,
+   "argmax_v_minus_1_over_lam": 0.95,
+   "(n-1)/n": 0.95
+  }
+ },
+ "kappa_mc_n3": {
+  "lam=0.1": {
+   "max_sampled_ratio": 1.0608,
+   "kappa_3": 1.1016
+  },
+  "lam=0.3": {
+   "max_sampled_ratio": 1.1604,
+   "kappa_3": 1.314
+  }
+ },
+ "crosspolytope": {
+  "argmin_c": 1.09158,
+  "min_phi": -0.237049,
+  "rho_star": 1.3107,
+  "phi_MC_at_argmin": -0.2367
+ },
+ "slab_C(p)": {
+  "1.5": 2.22778,
+  "2.0": 1.40647,
+  "4.0": 0.81864
+ },
+ "rho_products": {
+  "1.5": {
+   "indicator_exact": 1.8,
+   "indicator_num": 1.7984,
+   "gaussian": 1.7687,
+   "laplace": 1.714
+  },
+  "2.0": {
+   "indicator_exact": 1.6667,
+   "indicator_num": 1.6653,
+   "gaussian": 1.6937,
+   "laplace": 1.6428
+  },
+  "4.0": {
+   "indicator_exact": 1.4,
+   "indicator_num": 1.3992,
+   "gaussian": 1.6058,
+   "laplace": 1.5651
+  }
+ },
+ "reverse_hardy": {
+  "1.5": {
+   "p/(p-1)": 3.0,
+   "indicator": 3.0,
+   "exp(-v)": 3.69786
+  },
+  "2.0": {
+   "p/(p-1)": 2.0,
+   "indicator": 2.0,
+   "exp(-v)": 2.77259
+  },
+  "4.0": {
+   "p/(p-1)": 1.33333,
+   "indicator": 1.33333,
+   "exp(-v)": 2.22918
+  }
+ }
+}

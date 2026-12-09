@@ -1,0 +1,117 @@
+{"vol": 143, "n_cubes": 263, "excess": 0.0, "partition": true, "name": "2d_sq12_hole_0_0", "dim": 2, "sec": 0.08}
+{"vol": 143, "n_cubes": 262, "excess": 0.0, "partition": true, "name": "2d_sq12_hole_0_1", "dim": 2, "sec": 0.06}
+{"vol": 143, "n_cubes": 262, "excess": 0.0, "partition": true, "name": "2d_sq12_hole_0_2", "dim": 2, "sec": 0.06}
+{"vol": 143, "n_cubes": 262, "excess": -4.440892098500626e-16, "partition": true, "name": "2d_sq12_hole_0_3", "dim": 2, "sec": 0.06}
+{"vol": 143, "n_cubes": 262, "excess": -2.7977620220553945e-14, "partition": true, "name": "2d_sq12_hole_0_4", "dim": 2, "sec": 0.06}
+{"vol": 143, "n_cubes": 262, "excess": 0.0, "partition": true, "name": "2d_sq12_hole_0_5", "dim": 2, "sec": 0.06}
+{"vol": 143, "n_cubes": 260, "excess": 0.0, "partition": true, "name": "2d_sq12_hole_1_1", "dim": 2, "sec": 0.06}
+{"vol": 143, "n_cubes": 260, "excess": 0.0, "partition": true, "name": "2d_sq12_hole_1_2", "dim": 2, "sec": 0.06}
+{"vol": 143, "n_cubes": 260, "excess": 0.0, "partition": true, "name": "2d_sq12_hole_1_3", "dim": 2, "sec": 0.05}
+{"vol": 143, "n_cubes": 260, "excess": 0.0, "partition": true, "name": "2d_sq12_hole_1_4", "dim": 2, "sec": 0.05}
+{"vol": 143, "n_cubes": 260, "excess": 0.0, "partition": true, "name": "2d_sq12_hole_1_5", "dim": 2, "sec": 0.05}
+{"vol": 143, "n_cubes": 260, "excess": 0.0, "partition": true, "name": "2d_sq12_hole_2_2", "dim": 2, "sec": 0.06}
+{"vol": 143, "n_cubes": 260, "excess": 0.0, "partition": true, "name": "2d_sq12_hole_2_3", "dim": 2, "sec": 0.05}
+{"vol": 143, "n_cubes": 260, "excess": 0.0, "partition": true, "name": "2d_sq12_hole_2_4", "dim": 2, "sec": 0.05}
+{"vol": 143, "n_cubes": 260, "excess": 0.0, "partition": true, "name": "2d_sq12_hole_2_5", "dim": 2, "sec": 0.06}
+{"vol": 143, "n_cubes": 260, "excess": 1.9761969838327786e-14, "partition": true, "name": "2d_sq12_hole_3_3", "dim": 2, "sec": 0.06}
+{"vol": 143, "n_cubes": 260, "excess": -4.773959005888173e-15, "partition": true, "name": "2d_sq12_hole_3_4", "dim": 2, "sec": 0.05}
+{"vol": 143, "n_cubes": 260, "excess": 0.0, "partition": true, "name": "2d_sq12_hole_3_5", "dim": 2, "sec": 0.05}
+{"vol": 143, "n_cubes": 260, "excess": 1.5543122344752192e-15, "partition": true, "name": "2d_sq12_hole_4_4", "dim": 2, "sec": 0.05}
+{"vol": 143, "n_cubes": 260, "excess": 0.0, "partition": true, "name": "2d_sq12_hole_4_5", "dim": 2, "sec": 0.05}
+{"vol": 143, "n_cubes": 260, "excess": 2.220446049250313e-16, "partition": true, "name": "2d_sq12_hole_5_5", "dim": 2, "sec": 0.03}
+{"vol": 399, "n_cubes": 756, "excess": -8.881784197001252e-16, "partition": true, "name": "2d_sq20_hole_9_9", "dim": 2, "sec": 0.55}
+{"vol": 399, "n_cubes": 756, "excess": -8.881784197001252e-16, "partition": true, "name": "2d_sq20_hole_7_9", "dim": 2, "sec": 0.33}
+{"vol": 399, "n_cubes": 756, "excess": 1.4876988529977098e-14, "partition": true, "name": "2d_sq20_hole_5_9", "dim": 2, "sec": 0.4}
+{"vol": 399, "n_cubes": 756, "excess": 2.220446049250313e-15, "partition": true, "name": "2d_sq20_hole_3_9", "dim": 2, "sec": 0.5}
+{"vol": 399, "n_cubes": 756, "excess": 6.661338147750939e-16, "partition": true, "name": "2d_sq20_hole_6_6", "dim": 2, "sec": 0.4}
+{"vol": 399, "n_cubes": 756, "excess": -5.662137425588298e-15, "partition": true, "name": "2d_sq20_hole_4_7", "dim": 2, "sec": 0.47}
+{"vol": 399, "n_cubes": 756, "excess": 0.0, "partition": true, "name": "2d_sq20_hole_2_5", "dim": 2, "sec": 0.62}
+{"vol": 399, "n_cubes": 756, "excess": 0.0, "partition": true, "name": "2d_sq20_hole_1_9", "dim": 2, "sec": 0.64}
+{"vol": 320, "n_cubes": 593, "excess": 0.0, "partition": true, "name": "2d_sq18_4holes_r0", "dim": 2, "sec": 0.13}
+{"vol": 322, "n_cubes": 603, "excess": 0.0, "partition": true, "name": "2d_sq18_2holes_r1", "dim": 2, "sec": 0.3}
+{"vol": 321, "n_cubes": 598, "excess": 0.0, "partition": true, "name": "2d_sq18_3holes_r2", "dim": 2, "sec": 0.24}
+{"vol": 320, "n_cubes": 593, "excess": 0.0, "partition": true, "name": "2d_sq18_4holes_r3", "dim": 2, "sec": 0.18}
+{"vol": 321, "n_cubes": 598, "excess": -2.6645352591003757e-15, "partition": true, "name": "2d_sq18_3holes_r4", "dim": 2, "sec": 0.13}
+{"vol": 322, "n_cubes": 603, "excess": 6.661338147750939e-16, "partition": true, "name": "2d_sq18_2holes_r5", "dim": 2, "sec": 0.2}
+{"vol": 323, "n_cubes": 608, "excess": -2.6645352591003757e-15, "partition": true, "name": "2d_sq18_1holes_r6", "dim": 2, "sec": 0.22}
+{"vol": 321, "n_cubes": 598, "excess": 0.0, "partition": true, "name": "2d_sq18_3holes_r7", "dim": 2, "sec": 0.16}
+{"vol": 323, "n_cubes": 608, "excess": -6.8833827526759706e-15, "partition": true, "name": "2d_sq18_1holes_r8", "dim": 2, "sec": 0.25}
+{"vol": 321, "n_cubes": 598, "excess": 0.0, "partition": true, "name": "2d_sq18_3holes_r9", "dim": 2, "sec": 0.15}
+{"vol": 320, "n_cubes": 593, "excess": 0.0, "partition": true, "name": "2d_sq18_4holes_r10", "dim": 2, "sec": 0.12}
+{"vol": 320, "n_cubes": 593, "excess": 0.0, "partition": true, "name": "2d_sq18_4holes_r11", "dim": 2, "sec": 0.13}
+{"vol": 322, "n_cubes": 603, "excess": 0.0, "partition": true, "name": "2d_sq18_2holes_r12", "dim": 2, "sec": 0.2}
+{"vol": 322, "n_cubes": 603, "excess": 0.0, "partition": true, "name": "2d_sq18_2holes_r13", "dim": 2, "sec": 0.23}
+{"vol": 321, "n_cubes": 598, "excess": 0.0, "partition": true, "name": "2d_sq18_3holes_r14", "dim": 2, "sec": 0.12}
+{"vol": 321, "n_cubes": 598, "excess": 0.0, "partition": true, "name": "2d_sq18_3holes_r15", "dim": 2, "sec": 0.15}
+{"vol": 322, "n_cubes": 603, "excess": 0.0, "partition": true, "name": "2d_sq18_2holes_r16", "dim": 2, "sec": 0.22}
+{"vol": 322, "n_cubes": 603, "excess": 0.0, "partition": true, "name": "2d_sq18_2holes_r17", "dim": 2, "sec": 0.2}
+{"vol": 320, "n_cubes": 593, "excess": 0.0, "partition": true, "name": "2d_sq18_4holes_r18", "dim": 2, "sec": 0.21}
+{"vol": 322, "n_cubes": 603, "excess": 0.0, "partition": true, "name": "2d_sq18_2holes_r19", "dim": 2, "sec": 0.22}
+{"vol": 323, "n_cubes": 608, "excess": 0.0, "partition": true, "name": "2d_sq18_1holes_r20", "dim": 2, "sec": 0.33}
+{"vol": 320, "n_cubes": 593, "excess": 4.440892098500626e-16, "partition": true, "name": "2d_sq18_4holes_r21", "dim": 2, "sec": 0.11}
+{"vol": 322, "n_cubes": 603, "excess": -6.661338147750939e-16, "partition": true, "name": "2d_sq18_2holes_r22", "dim": 2, "sec": 0.14}
+{"vol": 320, "n_cubes": 593, "excess": 0.0, "partition": true, "name": "2d_sq18_4holes_r23", "dim": 2, "sec": 0.22}
+{"vol": 323, "n_cubes": 608, "excess": 0.0, "partition": true, "name": "2d_sq18_1holes_r24", "dim": 2, "sec": 0.36}
+{"vol": 387, "n_cubes": 723, "excess": 0.0, "partition": true, "name": "2d_sq20_blockholes_r0", "dim": 2, "sec": 0.41}
+{"vol": 387, "n_cubes": 726, "excess": 0.0, "partition": true, "name": "2d_sq20_blockholes_r1", "dim": 2, "sec": 0.49}
+{"vol": 387, "n_cubes": 723, "excess": -1.1102230246251565e-16, "partition": true, "name": "2d_sq20_blockholes_r2", "dim": 2, "sec": 0.18}
+{"vol": 382, "n_cubes": 711, "excess": -9.2148511043888e-15, "partition": true, "name": "2d_sq20_blockholes_r3", "dim": 2, "sec": 0.16}
+{"vol": 387, "n_cubes": 723, "excess": 0.0, "partition": true, "name": "2d_sq20_blockholes_r4", "dim": 2, "sec": 0.36}
+{"vol": 387, "n_cubes": 723, "excess": 0.0, "partition": true, "name": "2d_sq20_blockholes_r5", "dim": 2, "sec": 0.21}
+{"vol": 382, "n_cubes": 711, "excess": -1.1102230246251565e-16, "partition": true, "name": "2d_sq20_blockholes_r6", "dim": 2, "sec": 0.26}
+{"vol": 387, "n_cubes": 723, "excess": 3.774758283725532e-15, "partition": true, "name": "2d_sq20_blockholes_r7", "dim": 2, "sec": 0.28}
+{"vol": 387, "n_cubes": 723, "excess": 4.440892098500626e-16, "partition": true, "name": "2d_sq20_blockholes_r8", "dim": 2, "sec": 0.23}
+{"vol": 387, "n_cubes": 723, "excess": 6.661338147750939e-16, "partition": true, "name": "2d_sq20_blockholes_r9", "dim": 2, "sec": 0.19}
+{"vol": 576, "n_cubes": 576, "excess": 0.0, "partition": true, "name": "2d_swiss_m3_N2_2", "dim": 2, "sec": 0.01}
+{"vol": 324, "n_cubes": 324, "excess": 0.0, "partition": true, "name": "2d_swiss_m3_N1_3", "dim": 2, "sec": 0.01}
+{"vol": 576, "n_cubes": 744, "excess": 0.0, "partition": true, "name": "2d_swiss_m4_N1_2", "dim": 2, "sec": 0.02}
+{"vol": 400, "n_cubes": 568, "excess": 0.0, "partition": true, "name": "2d_swiss_m5_N1_1", "dim": 2, "sec": 0.02}
+{"vol": 512, "n_cubes": 704, "excess": 0.0, "partition": true, "name": "2d_carpet_L3", "dim": 2, "sec": 0.02}
+{"vol": 461, "n_cubes": 674, "excess": 0.0, "partition": true, "name": "2d_antidiag_stripes_m5", "dim": 2, "sec": 0.02}
+{"vol": 411, "n_cubes": 637, "excess": 0.0, "partition": true, "name": "2d_antidiag_thick_m7", "dim": 2, "sec": 0.03}
+{"vol": 189, "n_cubes": 343, "excess": 0.0, "partition": true, "name": "2d_staircase", "dim": 2, "sec": 0.06}
+{"vol": 288, "n_cubes": 529, "excess": 2.4424906541753444e-15, "partition": true, "name": "2d_T", "dim": 2, "sec": 0.09}
+{"vol": 256, "n_cubes": 465, "excess": 5.329070518200751e-15, "partition": true, "name": "2d_rooms_overlap", "dim": 2, "sec": 0.08}
+{"vol": 292, "n_cubes": 537, "excess": 0.0, "partition": true, "name": "2d_rooms_corridor", "dim": 2, "sec": 0.11}
+{"vol": 588, "n_cubes": 1113, "excess": 0.0, "partition": true, "name": "2d_room_neck_room", "dim": 2, "sec": 0.63}
+{"vol": 342, "n_cubes": 550, "excess": -9.992007221626409e-16, "partition": true, "name": "3d_cube7_hole_(3, 3, 3)", "dim": 3, "sec": 0.07}
+{"vol": 342, "n_cubes": 550, "excess": 0.0, "partition": true, "name": "3d_cube7_hole_(2, 3, 3)", "dim": 3, "sec": 0.08}
+{"vol": 342, "n_cubes": 550, "excess": 0.0, "partition": true, "name": "3d_cube7_hole_(2, 3, 3)", "dim": 3, "sec": 0.08}
+{"vol": 342, "n_cubes": 550, "excess": 0.0, "partition": true, "name": "3d_cube7_hole_(1, 3, 3)", "dim": 3, "sec": 0.1}
+{"vol": 342, "n_cubes": 550, "excess": 0.0, "partition": true, "name": "3d_cube7_hole_(2, 2, 3)", "dim": 3, "sec": 0.09}
+{"vol": 342, "n_cubes": 550, "excess": 0.0, "partition": true, "name": "3d_cube7_hole_(1, 1, 3)", "dim": 3, "sec": 0.12}
+{"vol": 511, "n_cubes": 846, "excess": -4.440892098500626e-16, "partition": true, "name": "3d_cube8_hole_(4, 4, 4)", "dim": 3, "sec": 0.17}
+{"vol": 511, "n_cubes": 846, "excess": 2.220446049250313e-16, "partition": true, "name": "3d_cube8_hole_(3, 4, 4)", "dim": 3, "sec": 0.18}
+{"vol": 511, "n_cubes": 846, "excess": 0.0, "partition": true, "name": "3d_cube8_hole_(2, 3, 3)", "dim": 3, "sec": 0.25}
+{"vol": 511, "n_cubes": 846, "excess": 0.0, "partition": true, "name": "3d_cube8_hole_(1, 3, 3)", "dim": 3, "sec": 0.28}
+{"vol": 511, "n_cubes": 846, "excess": -1.1102230246251565e-16, "partition": true, "name": "3d_cube8_hole_(2, 2, 3)", "dim": 3, "sec": 0.28}
+{"vol": 511, "n_cubes": 846, "excess": 0.0, "partition": true, "name": "3d_cube8_hole_(1, 1, 3)", "dim": 3, "sec": 0.34}
+{"vol": 509, "n_cubes": 828, "excess": 0.0, "partition": true, "name": "3d_cube8_randholes_r0", "dim": 3, "sec": 0.18}
+{"vol": 510, "n_cubes": 837, "excess": 0.0, "partition": true, "name": "3d_cube8_randholes_r1", "dim": 3, "sec": 0.21}
+{"vol": 508, "n_cubes": 820, "excess": -1.1102230246251565e-16, "partition": true, "name": "3d_cube8_randholes_r2", "dim": 3, "sec": 0.16}
+{"vol": 510, "n_cubes": 837, "excess": 0.0, "partition": true, "name": "3d_cube8_randholes_r3", "dim": 3, "sec": 0.26}
+{"vol": 510, "n_cubes": 837, "excess": 0.0, "partition": true, "name": "3d_cube8_randholes_r4", "dim": 3, "sec": 0.22}
+{"vol": 508, "n_cubes": 819, "excess": 0.0, "partition": true, "name": "3d_cube8_randholes_r5", "dim": 3, "sec": 0.17}
+{"vol": 508, "n_cubes": 821, "excess": 0.0, "partition": true, "name": "3d_cube8_randholes_r6", "dim": 3, "sec": 0.17}
+{"vol": 509, "n_cubes": 828, "excess": 0.0, "partition": true, "name": "3d_cube8_randholes_r7", "dim": 3, "sec": 0.17}
+{"vol": 189, "n_cubes": 269, "excess": 0.0, "partition": true, "name": "3d_jack_w3", "dim": 3, "sec": 0.02}
+{"vol": 225, "n_cubes": 305, "excess": 0.0, "partition": true, "name": "3d_octahedron", "dim": 3, "sec": 0.02}
+{"vol": 665, "n_cubes": 1113, "excess": 1.7763568394002505e-15, "partition": true, "name": "3d_cube9_minus_corner4", "dim": 3, "sec": 0.52}
+{"vol": 486, "n_cubes": 486, "excess": 0.0, "partition": true, "name": "3d_swiss_sum_mod3", "dim": 3, "sec": 0.01}
+{"vol": 486, "n_cubes": 702, "excess": -1.1102230246251565e-16, "partition": true, "name": "3d_swiss_blocks_mod3", "dim": 3, "sec": 0.05}
+{"vol": 255, "n_cubes": 320, "excess": 0.0, "partition": true, "name": "4d_cube4_hole_(2, 2, 2, 2)", "dim": 4, "sec": 0.03}
+{"vol": 255, "n_cubes": 320, "excess": 0.0, "partition": true, "name": "4d_cube4_hole_(1, 2, 2, 2)", "dim": 4, "sec": 0.03}
+{"vol": 255, "n_cubes": 320, "excess": 0.0, "partition": true, "name": "4d_cube4_hole_(1, 1, 2, 2)", "dim": 4, "sec": 0.03}
+{"vol": 624, "n_cubes": 864, "excess": 0.0, "partition": true, "name": "4d_cube5_hole_(2, 2, 2, 2)", "dim": 4, "sec": 0.07}
+{"vol": 624, "n_cubes": 864, "excess": 0.0, "partition": true, "name": "4d_cube5_hole_(1, 2, 2, 2)", "dim": 4, "sec": 0.11}
+{"vol": 624, "n_cubes": 864, "excess": 0.0, "partition": true, "name": "4d_cube5_hole_(1, 1, 2, 2)", "dim": 4, "sec": 0.15}
+{"vol": 1295, "n_cubes": 1904, "excess": -3.3306690738754696e-16, "partition": true, "name": "4d_cube6_hole_center", "dim": 4, "sec": 0.79}
+{"vol": 800, "n_cubes": 1057, "excess": 0.0, "partition": true, "name": "4d_crosspoly", "dim": 4, "sec": 0.09}
+{"vol": 623, "n_cubes": 867, "excess": 0.0, "partition": true, "name": "4d_cube5_randholes_r0", "dim": 4, "sec": 0.25}
+{"vol": 622, "n_cubes": 858, "excess": 0.0, "partition": true, "name": "4d_cube5_randholes_r1", "dim": 4, "sec": 0.19}
+{"vol": 620, "n_cubes": 844, "excess": 0.0, "partition": true, "name": "4d_cube5_randholes_r2", "dim": 4, "sec": 0.11}
+{"vol": 622, "n_cubes": 864, "excess": 0.0, "partition": true, "name": "4d_cube5_randholes_r3", "dim": 4, "sec": 0.21}
+{"vol": 620, "n_cubes": 848, "excess": 0.0, "partition": true, "name": "4d_cube5_randholes_r4", "dim": 4, "sec": 0.16}
+{"vol": 621, "n_cubes": 849, "excess": 0.0, "partition": true, "name": "4d_cube5_randholes_r5", "dim": 4, "sec": 0.12}
+WORST {'excess': 1.9761969838327786e-14, 'name': '2d_sq12_hole_3_3'}
+DONE

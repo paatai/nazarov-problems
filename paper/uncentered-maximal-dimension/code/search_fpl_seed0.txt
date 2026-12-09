@@ -1,0 +1,3 @@
+trials = 800 (each primal certificate independently verified: admissibility, coverage >= 1, cost), time = 10s
+max tau_1 = 1.000000000, min tau_1 = 1.000000000
+number with tau_1 > 1 + 1e-7 or not converged: 0

@@ -1,0 +1,26 @@
+R4 p=1.2: max_s ||m_s 1||_p^p ~ 1.9084 at s = 1.000;  (p+3)/(p+1) = 1.9091
+R4 p=2.0: max_s ||m_s 1||_p^p ~ 1.6655 at s = 1.000;  (p+3)/(p+1) = 1.6667
+R4 p=5.0: max_s ||m_s 1||_p^p ~ 1.3303 at s = 1.000;  (p+3)/(p+1) = 1.3333
+R5(b): min over n = 1..200 of the slab fraction of the Chebyshev ball = 0.8165 (claim: >= 1/2)
+R7: max over n in (3,4,5,10,20,50), lambda <= 0.1/n of |kappa - 1 - (n-2) lambda| / (n^2 lambda^2) = 0.4656
+   n=3 lambda=0.0: kappa_n = 1.000000, (1+lambda)^(n-2) = 1.000000, second term n/2 lambda^(n-2) = 0.000000
+   n=3 lambda=0.05: kappa_n = 1.050412, (1+lambda)^(n-2) = 1.050000, second term n/2 lambda^(n-2) = 0.075000
+   n=3 lambda=0.2: kappa_n = 1.206378, (1+lambda)^(n-2) = 1.200000, second term n/2 lambda^(n-2) = 0.300000
+   n=3 lambda=0.5: kappa_n = 1.537325, (1+lambda)^(n-2) = 1.500000, second term n/2 lambda^(n-2) = 0.750000
+   n=3 lambda=1.0: kappa_n = 2.134177, (1+lambda)^(n-2) = 2.000000, second term n/2 lambda^(n-2) = 1.500000
+   n=5 lambda=0.0: kappa_n = 1.000000, (1+lambda)^(n-2) = 1.000000, second term n/2 lambda^(n-2) = 0.000000
+   n=5 lambda=0.05: kappa_n = 1.158441, (1+lambda)^(n-2) = 1.157625, second term n/2 lambda^(n-2) = 0.000313
+   n=5 lambda=0.2: kappa_n = 1.744464, (1+lambda)^(n-2) = 1.728000, second term n/2 lambda^(n-2) = 0.020000
+   n=5 lambda=0.5: kappa_n = 3.526408, (1+lambda)^(n-2) = 3.375000, second term n/2 lambda^(n-2) = 0.312500
+   n=5 lambda=1.0: kappa_n = 8.991007, (1+lambda)^(n-2) = 8.000000, second term n/2 lambda^(n-2) = 2.500000
+   n=10 lambda=0.0: kappa_n = 1.000000, (1+lambda)^(n-2) = 1.000000, second term n/2 lambda^(n-2) = 0.000000
+   n=10 lambda=0.05: kappa_n = 1.478842, (1+lambda)^(n-2) = 1.477455, second term n/2 lambda^(n-2) = 0.000000
+   n=10 lambda=0.2: kappa_n = 4.354268, (1+lambda)^(n-2) = 4.299817, second term n/2 lambda^(n-2) = 0.000013
+   n=10 lambda=0.5: kappa_n = 27.162661, (1+lambda)^(n-2) = 25.628906, second term n/2 lambda^(n-2) = 0.019531
+   n=10 lambda=1.0: kappa_n = 299.000497, (1+lambda)^(n-2) = 256.000000, second term n/2 lambda^(n-2) = 5.000000
+R7 direct: n=3 lambda=0.0: sup over sampled balls of avg_B f / f(x) = 1.00000 <= kappa_n = 1.00000
+R7 direct: n=3 lambda=0.1: sup over sampled balls of avg_B f / f(x) = 1.07843 <= kappa_n = 1.10163
+R7 direct: n=3 lambda=0.5: sup over sampled balls of avg_B f / f(x) = 1.48812 <= kappa_n = 1.53733
+R7 direct: n=5 lambda=0.0: sup over sampled balls of avg_B f / f(x) = 1.00000 <= kappa_n = 1.00000
+R7 direct: n=5 lambda=0.1: sup over sampled balls of avg_B f / f(x) = 1.26217 <= kappa_n = 1.33454
+R7 direct: n=5 lambda=0.5: sup over sampled balls of avg_B f / f(x) = 3.17606 <= kappa_n = 3.52641

@@ -1,0 +1,44 @@
+[
+ {
+  "t": 0.8,
+  "local": true,
+  "grid_h": 0.015625,
+  "level_area_lower": 0.9619140625,
+  "t*area/|E|": 1.0260416666666667
+ },
+ {
+  "t": 0.8,
+  "local": false,
+  "grid_h": 0.03125,
+  "level_area_lower": 1.3408203125,
+  "t*area/|E|": 1.4302083333333335
+ },
+ {
+  "t": 0.875,
+  "local": true,
+  "grid_h": 0.015625,
+  "level_area_lower": 0.887451171875,
+  "t*area/|E|": 1.0353597005208333
+ },
+ {
+  "t": 0.875,
+  "local": false,
+  "grid_h": 0.03125,
+  "level_area_lower": 1.08984375,
+  "t*area/|E|": 1.271484375
+ },
+ {
+  "t": 0.95,
+  "local": true,
+  "grid_h": 0.015625,
+  "level_area_lower": 0.810791015625,
+  "t*area/|E|": 1.0270019531249999
+ },
+ {
+  "t": 0.95,
+  "local": false,
+  "grid_h": 0.03125,
+  "level_area_lower": 0.9033203125,
+  "t*area/|E|": 1.1442057291666667
+ }
+]

@@ -1,0 +1,152 @@
+== hole lattice N=13 D=3 off=2  (|V| = 153 voxels)
+#############
+##.##.##.##.#
+#############
+#############
+##.##.##.##.#
+#############
+#############
+##.##.##.##.#
+#############
+#############
+##.##.##.##.#
+#############
+#############
+  k=1: tau_k = 1.000000  converged=True  iters=1  cols used=153  verified cost/|V| = 1.000000  min coverage = 1.000000  integral=True  time=0.0s
+  k=2: tau_k = 1.000000  converged=True  iters=15  cols used=118  verified cost/|V| = 1.000000  min coverage = 1.000000  integral=True  time=2.4s
+== hole lattice N=16 D=4 off=2  (|V| = 240 voxels)
+################
+##.###.###.###.#
+################
+################
+################
+##.###.###.###.#
+################
+################
+################
+##.###.###.###.#
+################
+################
+################
+##.###.###.###.#
+################
+################
+  k=1: tau_k = 1.000000  converged=True  iters=9  cols used=86  verified cost/|V| = 1.000000  min coverage = 1.000000  integral=True  time=0.2s
+  k=2: tau_k = 1.000000  converged=True  iters=19  cols used=187  verified cost/|V| = 1.000000  min coverage = 1.000000  integral=False  time=9.5s
+== hole lattice N=17 D=5 off=3  (|V| = 280 voxels)
+#################
+#################
+#################
+###.####.####.###
+#################
+#################
+#################
+#################
+###.####.####.###
+#################
+#################
+#################
+#################
+###.####.####.###
+#################
+#################
+#################
+  k=1: tau_k = 1.000000  converged=True  iters=9  cols used=91  verified cost/|V| = 1.000000  min coverage = 1.000000  integral=False  time=0.3s
+  k=2: tau_k = 1.000000  converged=True  iters=20  cols used=89  verified cost/|V| = 1.000000  min coverage = 1.000000  integral=False  time=17.0s
+== staggered holes N=16 D=4  (|V| = 242 voxels)
+################
+##.#######.#####
+################
+######.#######.#
+################
+##.#######.#####
+################
+######.#######.#
+################
+##.#######.#####
+################
+######.#######.#
+################
+##.#######.#####
+################
+################
+  k=1: tau_k = 1.000000  converged=True  iters=9  cols used=73  verified cost/|V| = 1.000000  min coverage = 1.000000  integral=True  time=0.2s
+  k=2: tau_k = 1.000000  converged=True  iters=18  cols used=104  verified cost/|V| = 1.000000  min coverage = 1.000000  integral=True  time=9.5s
+== random 9 holes N=16  (|V| = 247 voxels)
+################
+################
+#######.########
+#######.########
+################
+################
+################
+#########.######
+.###########.###
+################
+################
+#########.#.####
+################
+################
+##.#############
+##.#############
+  k=1: tau_k = 1.000000  converged=True  iters=8  cols used=42  verified cost/|V| = 1.000000  min coverage = 1.000000  integral=True  time=0.2s
+  k=2: tau_k = 1.000000  converged=True  iters=18  cols used=66  verified cost/|V| = 1.000000  min coverage = 1.000000  integral=True  time=13.4s
+== random 20 holes N=16  (|V| = 236 voxels)
+################
+###.############
+################
+######..########
+################
+################
+##########.###.#
+#####.##########
+################
+#####.##########
+############.###
+####.##.#.###.#.
+##.#############
+##.#####.#.#####
+################
+#############...
+  k=1: tau_k = 1.000000  converged=True  iters=8  cols used=80  verified cost/|V| = 1.000000  min coverage = 1.000000  integral=True  time=0.2s
+  k=2: tau_k = 1.000000  converged=True  iters=19  cols used=110  verified cost/|V| = 1.000000  min coverage = 1.000000  integral=True  time=8.3s
+== cheese 2 levels m=3 inner 2  (|V| = 144 voxels)
+#.##.#......#.##.#
+##.##.......##.##.
+.##.##.......##.##
+#.##.#......#.##.#
+##.##.......##.##.
+.##.##.......##.##
+#.##.##.##.#......
+##.##.##.##.......
+.##.##.##.##......
+#.##.##.##.#......
+##.##.##.##.......
+.##.##.##.##......
+......#.##.##.##.#
+......##.##.##.##.
+.......##.##.##.##
+......#.##.##.##.#
+......##.##.##.##.
+.......##.##.##.##
+  k=1: tau_k = 1.000000  converged=True  iters=1  cols used=144  verified cost/|V| = 1.000000  min coverage = 1.000000  integral=True  time=0.0s
+  k=2: tau_k = 1.000000  converged=True  iters=1  cols used=576  verified cost/|V| = 1.000000  min coverage = 1.000000  integral=True  time=0.0s
+== cheese 2 levels m=4 inner 1  (|V| = 144 voxels)
+#.##....#.###.##
+##.#....##.###.#
+###.....###.###.
+.###.....###.###
+#.###.##....#.##
+##.###.#....##.#
+###.###.....###.
+.###.###.....###
+#.###.###.##....
+##.###.###.#....
+###.###.###.....
+.###.###.###....
+....#.###.###.##
+....##.###.###.#
+....###.###.###.
+.....###.###.###
+  k=1: tau_k = 1.000000  converged=True  iters=1  cols used=144  verified cost/|V| = 1.000000  min coverage = 1.000000  integral=True  time=0.0s
+  k=2: tau_k = 1.000000  converged=True  iters=14  cols used=203  verified cost/|V| = 1.000000  min coverage = 1.000000  integral=True  time=1.2s
