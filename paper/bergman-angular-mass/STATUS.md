@@ -1,6 +1,6 @@
 # STATUS — paper/bergman-angular-mass
 
-Status: **Version 1, revision 1: the fixes of both paper audits applied (awaiting confirmation)** (2026-12-09, 19:39–19:50 UTC).
+Status: **FINAL (version 1; 2026-12-09 11:57 PT). Version 1, revision 1 passed both paper audits: audit 1 (`AUDIT_paper_1.md`) PASS WITH FIXES → confirmation PASS; audit 2 (`AUDIT_paper_2.md`) PASS WITH FIXES → confirmation PASS (sections "Confirmation round (revision 1)").** Paper 91. Earlier status line: Version 1, revision 1: the fixes of both paper audits applied (2026-12-09, 19:39–19:50 UTC).
 `main.tex` md5 `d374b9de67ecdb06faa28a6a0439b1d4`, `main.pdf` md5 `c2e3342360a4ca893b180534670ad5cb`, **11 pp.** Both paper
 audits returned PASS WITH FIXES: `AUDIT_paper_1.md` (R1–R4) and `AUDIT_paper_2.md` (R1–R4), committed in d534f196. Every required
 fix is applied; see "Revision 1" below. Not committed: the writer ran no git commands that write and did not touch the audit

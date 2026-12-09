@@ -265,3 +265,98 @@ Every ratio is at most its table entry, as rounding up requires.
 
 - **OS88.** The publisher's PDF was behind a bot check, so I could not read it. I checked the paper's account of OS88 pp. 500–501 and of (1.2) against the hostile audit's quotation, and re-derived (1.2) from it; everything is consistent.
 - **Axler 1988 and Huang 1993.** Not accessed; nothing proved depends on either.
+
+## Confirmation round (revision 1)
+
+- **Object:** commit `732a99b2`, the same as the working tree.
+  - `main.tex` md5 `d374b9de67ecdb06faa28a6a0439b1d4`.
+  - `main.pdf` md5 `c2e3342360a4ca893b180534670ad5cb`.
+- **Method:** I compared revision 1 with version 1 (`b5344ff4`, md5 `02c691f8…`) by a token-level diff. There are 39 changed spans in 16 paragraphs, and each is accounted for in the "Revision 1" section of `STATUS.md`.
+- **New scratch files:** `code_audit1/audit1_conf_infg.py` and `.txt`.
+
+### Verdict: PASS
+
+All four of my required fixes are in place, R2 in an improved form. The deviation in §7 is correct and independently certified. The fixes merged from audit 2 introduce no new error, and the build and formalities are clean.
+
+### My required fixes
+
+| Fix | Status in revision 1 |
+|---|---|
+| R1, abstract | Applied verbatim: "the question remains open for every ε ≤ 83.69°". This is true, since ε_C(inf g) = 83.69689757° > 83.69°. |
+| R2, §7 | Applied in the writer's form, with C = inf_α g(α); see below. It is correct and more precise than my text. |
+| R3, Table 1 caption | Applied verbatim (96.31°). `table_thm2.py` now certifies the crossover, 96.3030000656° for C = 5.0543 and 96.3031024349° for C = g(α_*), and the two comparisons at 96.30° and 96.31°. These match my values. |
+| R4, §1.1 | Applied verbatim: "where their (1.1) is this inequality". |
+
+### The deviation in §7 (C = inf g instead of g(α_*))
+
+**The deviation is correct.** Theorem 1(a) gives C_00 ≤ g(α) for every α, so C = inf g is admissible in Theorem 2. Since ε_C = arccos(1/(2C−1)) increases with C, the open range is ε ≤ ε_C(inf g). My R2 text used C = g(α_*), where α_* = 1.140780061 is the paper's rational value; it therefore overstated the open range by 4.13·10⁻¹⁹ degrees, because g(α_*) − inf g = 2.975·10⁻¹⁹.
+
+**Review of the new code in `table_thm2.py`.** The logic is sound:
+
+- The sign of h = (log g)′ is certified piece by piece on [0.45, 1.1407800605907] (negative) and on [1.1407800605908, 2.45] (positive).
+- The pieces have exact rational endpoints.
+- `arb(mid, rad)` adds `rad` as an error bound, so each ball contains its piece.
+- On the middle interval, inf g is bounded below by the lower end of g evaluated on its ball.
+- The reductions from (0, ∞) to [0.45, 2.45] come from `r2_c00_kernel.py`, which I checked in the main audit.
+
+**Rerun.** The rerun output is byte-identical to the stored `table_thm2.txt` (md5 `0aaa764e…`).
+
+**Independent check** (`audit1_conf_infg.py`). It uses a different argument from the writer's script:
+
+1. (log g)″ > 0 on [0.45, 2.45], certified on 5 pieces with minimum 0.0508. So h is increasing and has a single zero there.
+2. h(1.1407800605907) = −2.66·10⁻¹⁴ < 0 < h(1.1407800605908) = 4.37·10⁻¹⁴.
+3. The two reductions are re-checked: g > 5.707 on (0, 0.45], and g(α+2) ≥ g(α) for α ≥ 0.45.
+
+Hence inf g = g(α\*), where α\* = 1.140780060590737815008… and:
+
+- inf g = 5.0542263317322796304810846…, with radius 2·10⁻³⁰;
+- ε_C(inf g) = 83.6968975650668022425…°.
+
+This lies inside the script's interval [83.6968975650665°, 83.6968975650668°] and inside (83.6968975°, 83.6968976°). So both "ε_C = 83.6968975…°" and "it agrees with the threshold for C = g(α_*) in all digits shown" are correct.
+
+### Fixes merged from audit 2 and other changes: no new error
+
+- **Abstract.** "Numerical experiments … do not decide whether δ(ε) vanishes" is accurate, given §8.
+- **After Theorem 2 (l. 112): "for 0 < ε < π/2".** This is correct. The difference (i) − (1.2) is c(t−1+1/C)/(1−c), where c ∈ (0,1) on that range. At ε = π/2 the difference is 0, as the next sentence says.
+- **§1.4 (l. 159), the Huang hedge.** Accurate, and no claim depends on Hu93.
+- **§4 (l. 294): "exact balance (restored by a small correcting atom) and ball arithmetic at the breakpoints would make them rigorous".** Accurate:
+  - The balance residual, at most 2·10⁻¹³, can be cancelled by at most two tiny atoms. These fit in the allowed arc because it spans more than π.
+  - Renormalizing then changes min_β ∫|cos(φ+β)| dν by O(10⁻¹³). That is far inside the margins, 5·10⁻⁴ at 70.7° and 1·10⁻⁴ at 83.65°.
+  - The statements stay labelled numerical.
+- **§8 (l. 363).**
+  - "None for ε ≤ 83.6968975…°" is consistent with §7.
+  - "rms residuals 4 and 8 times those of the best fit with a positive limit" matches `extrap.txt`: 1.57e-3/3.88e-4 = 4.05 at 30°, and 2.74e-3/3.50e-4 = 7.83 at 45°.
+- **§8 (l. 383).** The unstored value 0.0958 is gone. "Degree about 20–25" matches Table 3:
+  - 0.1018 at 45° lies between the n = 16 and n = 24 entries (about n = 19 by interpolation);
+  - 0.0452 at 30° lies between the n = 24 and n = 32 entries (about n = 25).
+- **§9 (l. 393 and l. 404).** Consistent with `STATUS.md` and with the code; see note N1 below.
+- **My optional suggestions.** S1 and S3–S7 are applied as written. S2 is superseded by audit 2's wording. S8–S10 are not applied, which is fine.
+- **Range statements.** All statements of the proved and open ranges are now consistent:
+  - abstract: proved for ε > 83.70°, open for ε ≤ 83.69°;
+  - Theorem 2: 83.69699993…° and 83.6968975…°, hence proved for ε > 83.70°;
+  - §1.4: proved for ε > 83.70°;
+  - Remark 6.1: ε > 83.697°, conditional on (H);
+  - §7 and §8: 83.6968975…°.
+
+### Build and formalities
+
+- **Build** in `/tmp/conf1-build`, `pdflatex` three times:
+  - every pass exits 0, with no warnings, no undefined references and no overfull boxes;
+  - the same two cosmetic underfull hboxes as in version 1 (badness 1082 and 1264, §9 file list);
+  - 11 pages;
+  - the `pdftotext` output of the scratch build is identical to that of the shipped `main.pdf`.
+- **Author line and `pdfauthor`:** exactly "Curated by Paata Ivanisvili".
+- **Acknowledgment:** exactly "This work was done with Grok Bot and Cursor agents."
+- **Company names:** none. OpenAlex appears at l. 159; it is a bibliographic database, which is acceptable. Publisher names appear only in the bibliography.
+- **My own actions:** I did not edit `main.tex` (md5 unchanged) and made no git writes.
+
+### Non-blocking notes (optional)
+
+Each old string is unique. With both notes applied, the build is still clean and 11 pages.
+
+- **N1. §9 (l. 393).** "The optimization scripts of §8 … were not rerun for this paper" could be read as including `c00_lower.py`, which the same paragraph lists as rerun, and `c00_lower_deg16.py`, which was run for this paper (l. 389).
+  - Old: `The optimization scripts of \S\ref{sec:numerics} and`
+  - New: `The other optimization scripts of \S\ref{sec:numerics} and`
+- **N2. §8 (l. 363), unchanged from version 1.** Now that the baseline is explicit ("the best fit with a positive limit"), "at 30° a decay like (log n)^{−q} fits about as well as a positive limit" is loose. Its rms residual is 1.6 times that baseline at 30° (6.37e-4 against 3.88e-4) and 3.1 times at 45°.
+  - Old: `at $30^\circ$ a decay like $(\log n)^{-q}$ fits about as well as a positive limit, and at $45^\circ$ it fits about $3$ times worse`
+  - New: `a decay like $(\log n)^{-q}$ has rms residuals $1.6$ and $3.1$ times those of that fit at $30^\circ$ and $45^\circ$`
