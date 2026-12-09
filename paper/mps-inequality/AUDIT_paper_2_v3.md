@@ -264,3 +264,31 @@ Restrict the clause to those sets:
 
 With this change, three passes in `/tmp/a2v3r1_fix` are clean (no warnings, no bad boxes), and the PDF still has 25
 pages.
+
+
+## Confirmation round (version 3, revision 2)
+
+**Verdict: PASS.**
+
+**Inputs.** Source commit a5389306. `main.tex` has md5 2295cd4fda7e8f4e21ef5a9d6232027d and `main.pdf` (working tree) has
+md5 ffcef49c0013d6266697cf208cc2abb1, as stated.
+
+**Only change.** `git diff feb9f588 a5389306 -- paper/mps-inequality/main.tex` is one hunk that changes one line, line 207
+(§1.6, credits). Replacing `which do not apply to the sets of Remark~\ref{rem:class}.` (one occurrence) by
+`which do not apply to the sets $\{j+\kappa\log j:1\le j\le N\}$ of Remark~\ref{rem:class}.` in the feb9f588 file
+reproduces the a5389306 file exactly. No code, script, log or data file in the paper directory changed. The other files
+changed in the commit are the audit reports, `REVISIONS.md`, `STATUS.md` and `code_audit1_v3/confirm_r1.txt`.
+
+**The fix is correct.** These are the sets $n_j=j$ of Remark 7.8. That remark shows, for $N\ge3$, that all three easy
+cases of Remark 1.3 fail for them:
+- They lie in no $g\Z+c$ with $g\ge1$.
+- Their smallest gap is $1+O(\kappa/N)$, so Nazarov's theorem gives only $C(1+\delta_N)\to C(1)$.
+- $|\lambda_j-m|\ge\kappa\log j$ for $j\le e^{1/(2\kappa)}$, which is not $O(1/j)$.
+
+The constant from Proposition 1.1(a) also tends to $0$. So the clause is now true as stated, and it no longer covers the
+$2$-separated members such as $\{2j+\kappa\log j\}$.
+
+**Rebuild.** I ran three `pdflatex` passes of a `git archive` copy of a5389306 in `/tmp/a2v3r2/paper/mps-inequality`.
+There are no warnings, no undefined references and no over- or underfull boxes. The PDF has 25 pages, its Author is
+"Curated by Paata Ivanisvili", and Creator and Producer are empty. Its `pdftotext` output is identical to that of the
+shipped `main.pdf`.

@@ -31,20 +31,20 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
 abn-constant (7), ad-regular-zbar-kernel (18), almost-periodic-centre (16), backward-uniqueness (21, version 2), barker-larman-planar (14),
 basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), bilipschitz-factorization (14), bonnesen-klee-uniqueness (15), bonnesen-sections (16),
 boundary-doubling-cones (22, version 2), bounded-onb-exponentials (18, version 2), burgers-continuity (14), centers-mean-width (18), central-section-perimeters (18),
-chemotaxis-bound (13), continuous-factorization (12), convex-body-domination (17), cww-constant (17), density-zero-spectrum (22, version 2),
+chemotaxis-bound (24, version 2), continuous-factorization (12), convex-body-domination (17), cww-constant (17), density-zero-spectrum (22, version 2),
 dilation-lifting (21), dilation-transport (24, version 2), dirichlet-convex (19), disc-capacity (11), energy-chain (23), exp-sum-zeros (15), factory-moments (18),
 five-conditions (15), flotation-continuum (12), flotation-homothety (27, version 3), gef-basins (23), gef-deviations (25, version 2),
 gef-normality (18), gradient-curve-tail (23, version 2), green-potential (27, version 2), haar-lp-two-weight (16), hinf-large (22, version 2),
-intersection-twisted (17), jlm-constants (16), large-spaces (13), lattice-lebesgue (29, version 2), leja-complex (15), lp-boundary (21),
-lp-consensus (14), lpp-weights (29, version 2), maximal-lower-bound (12), mini-observations (9, version 2), mps-inequality (10), nazarov-q11 (14),
+intersection-twisted (17), jlm-constants (16), large-spaces (13), lattice-lebesgue (39, version 3), leja-complex (15), lp-boundary (21),
+lp-consensus (14), lpp-weights (29, version 2), maximal-lower-bound (12), mini-observations (9, version 2), mps-inequality (25, version 3), nazarov-q11 (14),
 nazarov-q9 (19), nodal-concentration (19), nodal-concentration-bf (15), nodal-variance (12), nonsmooth-decay (19), nry-constant (14),
 packing-cantor-sums (15), phi-symmetric-measures (19), poincare-cube-lp (14), polygon-lebesgue (20), polymer-tails (16), quasisymmetry-scale (28, version 2),
-rademacher-exponent (33, version 3), random-sparse-zygmund (18), reflectionless-growth (25, version 2), reflectionless-products (30, version 2),
+rademacher-exponent (33, version 3), random-sparse-zygmund (26, version 2), reflectionless-growth (25, version 2), reflectionless-products (30, version 2),
 respectable-interior (16), riesz-max-principle (16), rough-burgers (18), sat-composition (13), saw-maximal-paths (19), schwartz-interpolation (20),
 semi-one-sided (21, version 2), skeleton-topology (33, version 2), small-order-argument (13), smooth-backward-uniqueness (26, version 2),
 sparse-matrix-weights (23), sphere-skeletons (34, version 2), spherical-harmonic-components (22), sqg-gradient-growth (15),
 sublevel-logarithmic-potentials (12), tsirelson-moderate (15), turan-constant (16), turan-small-sets (30, version 2), two-point-bellman (12),
-wat-conjecture (12), weak-boundedness (21), zygmund-exponent (18), zygmund-union (16).
+wat-conjecture (12), weak-boundedness (21), zygmund-exponent (18), zygmund-union (22, version 2).
 (page counts of the final main.pdf; "version k": the final version is a later version)
 
 ## Papers in progress
@@ -1153,7 +1153,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   ship JSON inputs); 2 PASS WITH FIXES (5: κ < 0.010598, Remark 7.8 C(1+δ_N) → C(1), Remark 7.9 growth, gap range, ship JSON + paths).
   Revision 1 merged (09:05 PT; md5 660a188a… / 90f3fd73…; 25 pp.; three JSON inputs shipped); confirmations launched.
   Confirmations: audit 1 PASS; audit 2 FAIL (one point: §1.6 credits must name the sets {j + κ log j}). Revision 2 (09:12 PT; md5 2295cd4f… /
-  ffcef49c…); confirmations of revision 2 launched.
+  ffcef49c…); both confirmations of revision 2 PASS → **PAPER v3 FINAL** (09:14 PT; 25 pp.).
 
 ## Twenty-fifth wave (launched 2026-12-09 07:01 PT; ~3 h time box, ≤ 2 cores at nice 10; all STILL OPEN)
 - bounded-onb-exponentials (N187, fourth pass): constructor D (bc-d03ae134…): the open two-cluster test case {0..n−1} ∪ {D..D+m−1}, D ≍ n

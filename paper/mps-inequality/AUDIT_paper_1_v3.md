@@ -225,3 +225,22 @@ Revision checked: commit feb9f588. The committed and working-tree `main.tex` bot
    - The pdftotext output is identical to that of the working-tree `main.pdf`.
 
 My other optional suggestions were not adopted; none of them affects correctness.
+
+## Confirmation round (version 3, revision 2)
+
+**Verdict: PASS.**
+
+Revision checked: commit a5389306. The committed and working-tree `main.tex` both have md5 2295cd4fda7e8f4e21ef5a9d6232027d. The working-tree `main.pdf` (25 pp.) has md5 ffcef49c0013d6266697cf208cc2abb1.
+
+1. **Only change.** `git diff feb9f588 a5389306 -- paper/mps-inequality/main.tex` changes only line 207. The single change is the insertion of "$\{j+\kappa\log j:1\le j\le N\}$" before "of Remark~\ref{rem:class}" in the credits sentence. Nothing in `code/` changed.
+2. **Correctness.** The new phrase is correct, and it repairs my F4 text, which was too broad.
+   - The class of Remark 7.8 allows any increasing integers n_j. When n_{j+1} − n_j ≥ 2 for all j, as for {2j + κ log j}, every gap exceeds 2, and Nazarov's theorem gives ρ ≥ C(2) > 0 uniformly in N. So the easy cases do apply to some sets of Remark 7.8.
+   - The case n_j = j is exactly the example worked out in Remark 7.8 (line 791). There:
+     - the smallest gap tends to 1, so the second easy case gives only C(1+δ_N) → C(1);
+     - for N ≥ 3 the set is not contained in any gZ + c with g ≥ 1;
+     - |λ_j − m| ≥ κ log j is not O(1/j).
+   - The qualification N ≥ 3, which matters only for the containment case, is stated in Remark 7.8, which the sentence cites. No action needed.
+3. **Build.** I rebuilt in `/tmp/a1v3r2/build/` with three pdflatex passes.
+   - There are no warnings, no overfull or underfull boxes and no undefined references.
+   - The PDF has 25 pages, Author "Curated by Paata Ivanisvili", and empty Creator and Producer. The acknowledgment is exact.
+   - The pdftotext output is identical to that of the working-tree `main.pdf`. It differs from my revision-1 build only in the six reflowed lines of the credits paragraph.
