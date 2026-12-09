@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 17:26 PT (= 01:26 UTC; hour ~70 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 17:27 PT (= 01:27 UTC; hour ~70 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -670,7 +670,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   the first-pass result had never reached it; now 6 pp.).
   Paper drafted (16:52 PT; paper/barker-larman-planar; 14 pp.; md5 223c8504… / f9ac0ddb…; Theorems A–D, Corollary E (weak stability; new); all 12
   certificates rerun in 3 min, identical; flagged: hostile-only (†) items, a remark after Prop 7.1, Lemma 6.2 write-up, independent check only δ = 0.08,
-  Barker–Larman 2001 not read in full); commit 85bca35a; paper audit 2 (bc-e2f8b438…) running; paper audit 1 (17:26 PT): PASS WITH FIXES, 2 required
+  Barker–Larman 2001 not read in full); commit 85bca35a; paper audit 2 (17:26 PT): PASS WITH FIXES, 4 required (abstract wording; credit to
+  Barker–Larman 2001 in §1.5; a missing (†) label after Prop 7.1; an overclaim about L*₁ in §7); certificates and the independent check reproduce,
+  130–160-digit evaluations below every bound; revision 1 launched; paper audit 1 (17:26 PT): PASS WITH FIXES, 2 required
   (Remark 7.2's last sentence contradicts the paragraph after Prop 7.1; the C. A. Rogers credit and the "Lemma 2" label are not in the cited summaries);
   proofs hold, certificates reproduce.
 

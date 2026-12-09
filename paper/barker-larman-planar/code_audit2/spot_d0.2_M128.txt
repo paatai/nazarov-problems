@@ -1,0 +1,28 @@
+# spot_check.py file=../code/data/hp_gn_coeffs_d0.2_M128.txt M=128 dps=130 n_random=24 seed=128 n_grid=64 mpmath 1.3.0
+rho(0) - rho(pi/2) = 0.4002050403549206299880119
+sampled on 2000 points of [0, pi/2] (30 digits): min rho = 1.237251803, max rho = 1.637456844, min kappa~ = 0.74095914
+random theta=   5.90640838474036178  D=  -1.18866117358e-44  residual=2.25e-131  step=2.32e-130
+random theta=   1.48690410308527047  D=   1.06851221772e-43  residual=1.13e-130  step=7.19e-131
+random theta=     3.213920463988774  D=   9.23223678194e-44  residual=9.02e-131  step=6.63e-125
+random theta=   0.84221169803696343  D=  -4.73814311114e-45  residual=4.51e-131  step=1.01e-130
+random theta=  0.180799493395673028  D=   7.19187873377e-44  residual=2.25e-131  step=1.24e-124
+random theta=  0.968929139411414708  D=  -1.99556013971e-44  residual=9.02e-131  step=1.03e-130
+random theta=   4.00854489712600852  D=    4.8162457934e-44  residual=2.25e-131  step=1.11e-130
+random theta=   1.58092096650179232  D=  -7.19901867735e-44  residual=6.76e-131  step=3.27e-130
+random theta=   4.19835451706977711  D=   3.39345799351e-44  residual=2.25e-131  step=1.59e-130
+random theta=   4.48072061292065354  D=   6.82792005503e-44  residual=6.76e-131  step=1.82e-130
+random theta=   3.48643288763626068  D=  -1.53903181662e-44  residual=9.02e-131  step=1.53e-130
+random theta=  0.417651538226042565  D=  -6.59169689128e-44  residual=2.25e-131  step=1.57e-130
+random theta=  0.705273650039509419  D=  -4.09853371065e-44  residual=1.13e-130  step=1.02e-130
+random theta=   1.82800596371229997  D=   8.24645704348e-44  residual=4.51e-131  step=3.95e-131
+random theta=   2.33667214676157285  D=  -6.66937776886e-45  residual=6.76e-131  step=2.6e-125
+random theta=   5.72190038089848689  D=  -2.36968719009e-44  residual=3.38e-131  step=8.92e-131
+random theta=   4.50466625301552641  D=  -3.03702824387e-44  residual=6.76e-131  step=1.24e-130
+random theta=   2.77188080903914283  D=   6.64355833088e-44  residual=4.51e-131  step=1.52e-130
+random theta=   1.04021480389325892  D=  -2.41831695983e-44  residual=4.51e-131  step=1.65e-130
+random theta=   2.50996026560308068  D=   -3.9315371795e-44  residual=2.25e-131  step=2.6e-127
+random theta=     5.768631860457865  D=    -3.832180227e-44  residual=6.76e-131  step=1.19e-130
+random theta=   5.28065477874003857  D=  -4.08955538832e-44  residual=7.89e-131  step=7.17e-131
+random theta=   2.03894160453777719  D=  -6.20069653994e-44  residual=2.25e-131  step=1.83e-130
+random theta=   2.01406258926878817  D=   1.47801147169e-44  residual=4.51e-131  step=2.28e-130
+SUMMARY max|D|: nodes 0.0, grid(64) 1.077563814e-43, random(24) 1.068512218e-43; worst residual 1.69e-130, worst last Newton step 8.84e-123; time 5.9s
