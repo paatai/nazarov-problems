@@ -1,0 +1,16 @@
+b_L = 1.6911886; b_L (mM)^(1/4) = 1.502755
+n=   32 ngrid=   1201  sup_I |U_k o t|, k<n: 1.680066   good-pair constant with sup2=1.686: 1.49814
+n=   32 ngrid=  20001  sup_I |U_k o t|, k<n: 1.680190   good-pair constant with sup2=1.686: 1.49814
+n=   32 ngrid= 400001  sup_I |U_k o t|, k<n: 1.680194   good-pair constant with sup2=1.686: 1.49814
+n=  128 ngrid=   1201  sup_I |U_k o t|, k<n: 1.691188   good-pair constant with sup2=1.686: 1.50275
+n=  128 ngrid=  20001  sup_I |U_k o t|, k<n: 1.691188   good-pair constant with sup2=1.686: 1.50275
+n=  128 ngrid= 400001  sup_I |U_k o t|, k<n: 1.691188   good-pair constant with sup2=1.686: 1.50275
+n=  512 ngrid=   1201  sup_I |U_k o t|, k<n: 1.691188   good-pair constant with sup2=1.686: 1.50275
+n=  512 ngrid=  20001  sup_I |U_k o t|, k<n: 1.691188   good-pair constant with sup2=1.686: 1.50275
+n=  512 ngrid= 400001  sup_I |U_k o t|, k<n: 1.691188   good-pair constant with sup2=1.686: 1.50275
+n= 1024 ngrid=   1201  sup_I |U_k o t|, k<n: 1.691188   good-pair constant with sup2=1.686: 1.50275
+n= 1024 ngrid=  20001  sup_I |U_k o t|, k<n: 1.691188   good-pair constant with sup2=1.686: 1.50275
+n= 1024 ngrid= 400001  sup_I |U_k o t|, k<n: 1.691188   good-pair constant with sup2=1.686: 1.50275
+n= 2048 ngrid=   1201  sup_I |U_k o t|, k<n: 1.691188   good-pair constant with sup2=1.686: 1.50276
+n= 2048 ngrid=  20001  sup_I |U_k o t|, k<n: 1.691188   good-pair constant with sup2=1.686: 1.50276
+n= 2048 ngrid= 400001  sup_I |U_k o t|, k<n: 1.691188   good-pair constant with sup2=1.686: 1.50276

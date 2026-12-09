@@ -1178,6 +1178,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   form is BE's first step; prove it in Lemma 7.1(b) (five-line averaging argument supplied); 'only place' sentence corrected (BE also in §8 kernel bound,
   Remarks 2.6, 8.1); Landau not Muldoon; label the blind's constants unproved; explain pass numbering; §8 / Rem. 7.20(c) inferences numerical;
   roundings (649.49 → 649.50, 1.50 → 1.503; 0.560/2.054/1.168 down). Awaiting audit 2.
+  Paper audit 2 v3 (11:28 PT, bc-39d734a2…): PASS WITH FIXES; §7 correct (Thm E: C < 8.8733; Thm G: 5265.65 < 5266). Fixes: α₂, α₃ rounded up →
+  0.11958, 0.014126; 649.49 → 649.5; drop Muldoon; label blind's constants (2.86, 177, 10.72, T_i, 2190) unaudited/unproved; √n growth, 'cancellation
+  needed', 'not uniform in m' as numerical evidence; four passes, not three; essential case min(n,m) → ∞; good-pair constants ≤ 1.503.
+  Revision 1 sent to the v3 writer (bc-f91fc634…), merging both audits (incl. audit 1's constant-1 proof of (BE)).
 - flotation-homothety (N123, fourth pass): constructor D (bc-c4360804…): local rigidity near ellipses in C³ then C² (where does C⁴ enter
   Theorem C4? Proposition C′ already needs only C²).
   Constructor D done (09:53 PT; unaudited): C⁴ enters only via (E3), (E4); exact chord transport identities give C³ forms (‖λ²𝓔″‖ ≤ 1.635λd₃,
