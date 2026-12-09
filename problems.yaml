@@ -2523,6 +2523,8 @@ problems:
   - X-ray transform
   - local rigidity
   - bodies of revolution
+  recorded: 2026-12-09 07:29 PT
+  recorded_commit: 9266adf
 - id: N115
   slug: gardner-s-problem-7-6-uniqueness
   title: Gardner's Problem 7.6 (uniqueness)
@@ -2547,6 +2549,8 @@ problems:
   - uniqueness
   - X-ray transform
   - geometric tomography
+  recorded: 2026-12-09 07:29 PT
+  recorded_commit: 9266adf
 - id: N116
   slug: the-planar-barker-larman-problem
   title: the planar Barker–Larman problem
