@@ -36,7 +36,9 @@ Mat.\ Fiz.\ Anal.\ Geom.\ \textbf{11} (2004), no.~4, 492--506; arXiv:math/041034
 Location: Section~1 ``Main results'', last paragraph before ``Organization of the paper'' (p.~3 of the arXiv v1 PDF). The
 question originates in D.~E.~Marshall and W.~Smith~\cite{MS99}, Section~1.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (modest, incremental) --- an explicit
+positive answer for every sector of half-angle above $83.70^\circ$ (previously $85.91^\circ$); the question itself remains open --- see the
+section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -108,8 +110,27 @@ Is it true that for every $\varepsilon\in(0,\pi)$ there is $\delta(\varepsilon)>
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+Notation: $\Sigma_\varepsilon=\{|\arg w|<\varepsilon\}$, $\mu_f(E)=\int_{f^{-1}(E)}|f|\,dA$, $\delta(\varepsilon)$ the best constant in the question, and
+$C_{00}$ ($C_0$) the best constant in $\|f\|_1\le C\|\operatorname{Re}f\|_1$ for $f\in L^1_a$ with $f(0)=0$ (with $\operatorname{Im}f(0)=0$).
+\begin{itemize}
+\item[(i)] \emph{Explicit constants.} $C_{00}\le\frac{2(\alpha+1)\Gamma(\alpha)}{\Gamma(1+\alpha/2)^2}$ for every $\alpha>0$ (weighted Bergman reproducing
+kernels), so $C_{00}<5.0543$; also $C_0<5.0543$ (previously $C_0<7$ was the available bound).
+\item[(ii)] \emph{Wide sectors.} Since $\int f\,dA=0$ and $\|\operatorname{Re}(e^{i\beta}f)\|_1\ge\|f\|_1/C_{00}$ for every $\beta$, the linear-moment
+argument of Ortel and Smith gives $\mu_f(\Sigma_\varepsilon)\ge\frac{1-(2C_{00}-1)\cos\varepsilon}{2C_{00}(1-\cos\varepsilon)}\|f\|_1$ for $\varepsilon\le\pi/2$.
+With (i), $\delta(\varepsilon)>0$ explicitly for every $\varepsilon>83.70^\circ$ (e.g.\ $\delta(\pi/2)\ge0.0989$); the 1988 bound $C<7$ gave $85.91^\circ$.
+Also $\mu_f(\Sigma_\varepsilon\cup-\Sigma_\varepsilon)\ge\frac{1/C_{00}-\cos\varepsilon}{1-\cos\varepsilon}\|f\|_1$ (nontrivial for $\varepsilon>78.59^\circ$).
+\item[(iii)] \emph{Limits and special classes.} Arguments using only $\int f\,dA=0$ and the directional inequalities cannot give anything for
+$\varepsilon\le30^\circ$. For polynomials of bounded degree, and for functions with bounded $L^1$ doubling, the answer is positive (by compactness).
+Numerically no counterexample was found (polynomial minima at $30^\circ$ and $45^\circ$ decrease slowly).
+\end{itemize}
+\noindent\emph{Still open:} the question for small sectors; a necessary step is the half-plane version of the inequality.
 
+\noindent\emph{Credits.} The linear-moment argument in (ii) is Ortel and Smith's (1988); the constants in (i), the range $83.70^\circ$, the two-sector
+bound and the limitation in (iii) are new as far as we can tell (incremental).
+
+Audit record: \texttt{targets/bergman-angular-mass/AUDIT.md}. Paper: in preparation.
+
+\small
 \begin{thebibliography}{99}
 \bibitem{Hu93} X.~Huang, \emph{The image domain of an extremal dilatation}, Adv.\ in Math.\ (China) \textbf{22} (1993),
 435--440.

@@ -1,3 +1,4 @@
+COORDINATOR STATUS (2026-12-09 10:01 PT): VERIFIED (hostile A + blind A): C₀₀, C₀ < 5.0543; explicit δ(ε) for ε > 83.70° via the Ortel–Smith linear-moment argument (A1 credited to OS88 §2); C2; A6; C1, C3. N062 PARTIAL (modest, incremental). Open: small sectors (half-plane lemma).
 STATUS (2026-12-09, note-writer + constructor A first pass complete; nothing audited): N062 remains OPEN (literature checked
 December 2026).
 - New, unaudited: a direct proof that $\delta(\varepsilon)>0$ for $\varepsilon>83.70^\circ$ with explicit $\delta$ (A1, A2'), and $C_0\le5.6114$ (A4).

@@ -1179,6 +1179,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   C₀₀ ≤ 5.0543 (Forelli–Rudin kernels), C₀ ≤ 5.6114 ⟹ δ(ε) > 0 explicitly for ε > 83.70° (previously derivable ~85.6°, no numbers in MS99);
   linear-moment arguments cannot reach ε ≤ 30°; symmetric sectors (C2); bounded doubling (C3); polynomial infima positive; numerics: no
   counterexample (δ_96(30°) ≤ 0.0343, still decreasing); missing: the half-plane lemma. Hostile A (bc-3bba6ed0…) and blind A (bc-137c2d94…) launched.
+  Blind A (09:38 PT; level 1): R1–R6 proved (C₀ < 5.0543, sharper; threshold 83.69699993°). Hostile A (09:59 PT): no fatal; A1, A3 VALID WITH FIXES,
+  rest VALID; serious S1 (novelty): A1 is Ortel–Smith 1988 §2 in sharper form (their C < 7 gives 85.91°); new but incremental: constants, 83.70°, C2, A6.
+  **VERIFIED → N062 PARTIAL (modest, incremental)** (10:01 PT; AUDIT.md; problems.yaml, sheet, NOTE updated; README rebuilt). Short paper writer launched.
 
 ## Queue (checkpoint 08:30 PT)
 - Load average 22 on 8 cores at this checkpoint (paper audits re-running scripts at nice 0, plus niced constructor searches); new waves deferred

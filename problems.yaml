@@ -1314,8 +1314,19 @@ problems:
   year: 2004
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest, incremental): explicit bounds C < 5.0543 for the Bergman constants in ||f||_1 ≤ C||Re f||_1, hence, by the Ortel–Smith linear-moment argument in sharp form, the angular-mass inequality without univalence with an explicit constant for every sector of half-angle above 83.70° (previously explicit: 85.91°); a symmetric two-sector bound; linear-moment arguments cannot reach half-angles ≤ 30° (new as far as we can tell); open: small sectors (missing: the half-plane lemma)'
   openness_file: catalog/openness/C1_random_zeros.md
+  target: bergman-angular-mass
+  progress: partial
+  result: partial
+  short_title: Angular mass in the Bergman space without univalence - explicit range of sectors
+  keywords:
+  - Bergman space
+  - angular mass
+  - Marshall-Smith inequality
+  - Ortel-Smith
+  - reproducing kernels
+  - sectors
 - id: N063
   slug: matching-or-transport-to-gef-zeros-and-to-s-g-wi
   title: Matching or transport to GEF zeros (and to $\mathcal S$, $\mathcal G$) with tails $e^{-cR^4}$

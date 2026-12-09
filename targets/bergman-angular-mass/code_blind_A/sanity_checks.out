@@ -1,0 +1,21 @@
+== 1. reproducing identities ==
+  a=0.79 z0=(0.3+0.2j)  |f-2P(Re f)| = 2.21e-10   |f-(2P-1)(Re f)| = 2.78e-10
+  a=0.79 z0=(-0-0.5j)  |f-2P(Re f)| = 5.44e-11   |f-(2P-1)(Re f)| = 6.36e-11
+  a=0.79 z0=0.7  |f-2P(Re f)| = 7.21e-10   |f-(2P-1)(Re f)| = 7.78e-10
+  a=1.14 z0=(0.3+0.2j)  |f-2P(Re f)| = 3.71e-12   |f-(2P-1)(Re f)| = 4.54e-12
+  a=1.14 z0=(-0-0.5j)  |f-2P(Re f)| = 5.93e-13   |f-(2P-1)(Re f)| = 7.59e-13
+  a=1.14 z0=0.7  |f-2P(Re f)| = 1.31e-11   |f-(2P-1)(Re f)| = 1.40e-11
+== 2. column norm of K_a ==
+  a=0.79 s=0.0  quadrature 1.0000000000   2F1 1.0000000000
+  a=0.79 s=0.5  quadrature 1.3198029001   2F1 1.3198029001
+  a=0.79 s=0.8  quadrature 2.6227804241   2F1 2.6227804241
+  a=1.00 s=0.0  quadrature 1.0000000000   2F1 1.0000000000
+  a=1.00 s=0.5  quadrature 1.3795088246   2F1 1.3795088246
+  a=1.00 s=0.8  quadrature 3.0838532833   2F1 3.0838532833
+  a=1.14 s=0.0  quadrature 1.0000000000   2F1 1.0000000000
+  a=1.14 s=0.5  quadrature 1.4233424101   2F1 1.4233424101
+  a=1.14 s=0.8  quadrature 3.4576789922   2F1 3.4576789922
+== 3. per-function R1 / R5 (random polynomials, p(0)=0) ==
+  min over tests of (measured ratio - per-function bound): {'R1a': np.float64(0.149029), 'R1b': np.float64(0.149029), 'R5': np.float64(0.158045)}
+  (nonnegative up to quadrature error ~1e-3 means consistent)
+  largest kappa = ||p||_1/||Re p||_1 seen: 1.7691   (R2: C00 < 5.0543)

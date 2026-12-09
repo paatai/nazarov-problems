@@ -1,0 +1,8 @@
+i z            : 1.570796  (pi/2 = 1.570796)
+i(z - z^3/3)   : 1.703122  (claimed 1.70312)
+max over deg <= 3, f(0)=0: coarse 1.790201, same polynomial on fine grid 1.790202  (claimed 1.7807)
+   coefficients of z^1..z^3: [ 0.000000e+00+1.000000e+00j -6.026359e-07-2.295292e-07j
+ -3.826997e-04-6.627299e-01j]
+max over deg <= 4, f(0)=0: coarse 1.844230, same polynomial on fine grid 1.844231  (claimed 1.7902)
+   coefficients of z^1..z^4: [ 0.000000e+00+1.j       -1.570634e-05-0.535516j -1.033429e-05-0.581027j
+  7.925430e-04+0.52839j ]

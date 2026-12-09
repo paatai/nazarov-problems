@@ -1,0 +1,19 @@
+Lemma 1.3: quadrature vs closed form of int |K_alpha(.,w)| dA
+  alpha=0.69  |w|=0.0   quad=1.69  closed=1.69  rel.diff=0.0
+  alpha=0.69  |w|=0.5   quad=1.79280426868  closed=1.79280426868  rel.diff=0.0
+  alpha=0.69  |w|=0.84  quad=2.09704771016  closed=2.09704771016  rel.diff=0.0
+  alpha=0.69  |w|=0.95  quad=2.37509681204  closed=2.37509681204  rel.diff=1.43e-21
+  alpha=1.14  |w|=0.0   quad=2.14  closed=2.14  rel.diff=0.0
+  alpha=1.14  |w|=0.5   quad=2.19428484407  closed=2.19428484407  rel.diff=1.54e-21
+  alpha=1.14  |w|=0.84  quad=2.33430717529  closed=2.33430717529  rel.diff=1.45e-21
+  alpha=1.14  |w|=0.95  quad=2.43551557612  closed=2.43551557612  rel.diff=4.17e-21
+  alpha=3.0   |w|=0.0   quad=4.0  closed=4.0  rel.diff=0.0
+  alpha=3.0   |w|=0.5   quad=4.12636844161  closed=4.12636844161  rel.diff=0.0
+  alpha=3.0   |w|=0.84  quad=4.36498395167  closed=4.36498395167  rel.diff=4.66e-21
+  alpha=3.0   |w|=0.95  quad=4.47247639926  closed=4.47247639926  rel.diff=1.21e-20
+Lemma 1.2 / A4: P_alpha(2u)(z) vs f(z) + f(0) for f = 0.3 + z/(1-0.6z)^2 + 1j*z^3 (Im f(0) = 0)
+  alpha=0.69 z=(0.3 + 0.2j): P(2u)=(0.8890475511 + 0.3951601186j)  f(z)+f(0)=(0.8890475511 + 0.3951601186j)
+  alpha=0.69 z=(-0.5 + 0.4j): P(2u)=(0.01502714714 + 0.2266398798j)  f(z)+f(0)=(0.01502714714 + 0.2266398798j)
+  alpha=1.14 z=(0.3 + 0.2j): P(2u)=(0.8890475511 + 0.3951601186j)  f(z)+f(0)=(0.8890475511 + 0.3951601186j)
+  alpha=1.14 z=(-0.5 + 0.4j): P(2u)=(0.01502714714 + 0.2266398798j)  f(z)+f(0)=(0.01502714714 + 0.2266398798j)
+EXIT=0

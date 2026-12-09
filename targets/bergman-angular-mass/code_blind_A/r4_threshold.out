@@ -1,0 +1,26 @@
+== R4 threshold angle eps* = arccos(1/(2C-1)) ==
+  C = 5.0543                             eps* = [83.69699993 +/- 4.45e-9] deg   (< 83.70: True)   half-opening complement arcsin(1/(2C-1)) = [6.3030001 +/- 3.45e-8] deg
+  C = g(1.14) (upper end)                eps* = [83.69689907 +/- 2.23e-9] deg   (< 83.70: True)   half-opening complement arcsin(1/(2C-1)) = [6.3031009 +/- 3.23e-8] deg
+  C = g(1.140780061) (upper end)         eps* = [83.69689757 +/- 4.94e-9] deg   (< 83.70: True)   half-opening complement arcsin(1/(2C-1)) = [6.3031024 +/- 3.50e-8] deg
+  C = certified lower bound of inf g     eps* = [83.69689745 +/- 1.40e-9] deg   (< 83.70: True)   half-opening complement arcsin(1/(2C-1)) = [6.3031025 +/- 4.87e-8] deg
+  => threshold of the R1+R2 method (C = inf_alpha g): eps* in [83.69689745, 83.69689757] degrees
+
+== explicit lower bounds (C = g(1.140780061) upper end = [5.05422633173 +/- 2.28e-12]) ==
+  delta(pi/2) >= 1/(2C) = [0.09892710915 +/- 2.36e-12]  ; with C=5.0543: [0.09892566725 +/- 3.63e-12]
+  eps =  83.70 deg : delta >= [5.4473887e-5 +/- 1.83e-13]
+  eps =  83.75 deg : delta >= [0.00093153255 +/- 5.72e-13]
+  eps =  84.00 deg : delta >= [0.0052925686 +/- 4.74e-11]
+  eps =  85.00 deg : delta >= [0.022340538 +/- 2.89e-10]
+  eps =  86.00 deg : delta >= [0.038776343 +/- 3.74e-10]
+  eps =  87.00 deg : delta >= [0.054627585 +/- 3.56e-10]
+  eps =  88.00 deg : delta >= [0.069920302 +/- 1.23e-10]
+  eps =  89.00 deg : delta >= [0.084679072 +/- 4.21e-10]
+  eps =  90.00 deg : delta >= [0.098927109 +/- 1.53e-10]
+  eps =  90.00 deg : delta >= max(1/(2C), |c|/(1+|c|)) = max([0.0989271 +/- 9.17e-9], [+/- 2.99e-38])
+  eps = 100.00 deg : delta >= max(1/(2C), |c|/(1+|c|)) = max([0.0989271 +/- 9.17e-9], [0.147956 +/- 9.56e-8])
+  eps = 110.00 deg : delta >= max(1/(2C), |c|/(1+|c|)) = max([0.0989271 +/- 9.17e-9], [0.254855 +/- 2.99e-7])
+  eps = 120.00 deg : delta >= max(1/(2C), |c|/(1+|c|)) = max([0.0989271 +/- 9.17e-9], [0.333333 +/- 3.34e-7])
+  eps = 135.00 deg : delta >= max(1/(2C), |c|/(1+|c|)) = max([0.0989271 +/- 9.17e-9], [0.414214 +/- 4.38e-7])
+  eps = 150.00 deg : delta >= max(1/(2C), |c|/(1+|c|)) = max([0.0989271 +/- 9.17e-9], [0.464102 +/- 3.85e-7])
+  eps = 170.00 deg : delta >= max(1/(2C), |c|/(1+|c|)) = max([0.0989271 +/- 9.17e-9], [0.496173 +/- 1.34e-7])
+  eps = 179.00 deg : delta >= max(1/(2C), |c|/(1+|c|)) = max([0.0989271 +/- 9.17e-9], [0.499962 +/- 7.92e-8])

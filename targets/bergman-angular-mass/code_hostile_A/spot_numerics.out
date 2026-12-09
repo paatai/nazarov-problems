@@ -1,0 +1,23 @@
+== polynomial optimisers (B2) ==
+  sector_min_eps30_hi.json deg 96 [G1 900x7200] ratio(beta=0) = 0.03427  (claimed .0343 (n=96))  |int f|/||f|| = 9.6e-17  R(beta=0) = 1.6695  min A1 slack over 24 rotations = +0.1109
+  sector_min_eps30_hi.json deg 96 [G2 1500x6000] ratio(beta=0) = 0.03427  (claimed .0343 (n=96))  |int f|/||f|| = 2.3e-17  R(beta=0) = 1.6695  min A1 slack over 24 rotations = +0.1109
+  sector_min_eps45_hi2.json deg 128 [G1 900x7200] ratio(beta=0) = 0.07730  (claimed .0774 (n=128))  |int f|/||f|| = 6.5e-17  R(beta=0) = 1.8044  min A1 slack over 24 rotations = +0.1095
+  sector_min_eps45_hi2.json deg 128 [G2 1500x6000] ratio(beta=0) = 0.07730  (claimed .0774 (n=128))  |int f|/||f|| = 3.2e-17  R(beta=0) = 1.8044  min A1 slack over 24 rotations = +0.1095
+  sector_min_eps90.json deg 24 [G1 900x7200] ratio(beta=0) = 0.38429  (claimed .3842 (n=24))  |int f|/||f|| = 2.2e-17  R(beta=0) = 1.7814  min A1 slack over 24 rotations = +0.1036
+  sector_min_eps90.json deg 24 [G2 1500x6000] ratio(beta=0) = 0.38429  (claimed .3842 (n=24))  |int f|/||f|| = 7.9e-17  R(beta=0) = 1.7814  min A1 slack over 24 rotations = +0.1036
+  sector_min_eps60.json deg 32 [G1 900x7200] ratio(beta=0) = 0.16900  (claimed .1690 (n=32))  |int f|/||f|| = 7.3e-17  R(beta=0) = 1.9409  min A1 slack over 24 rotations = +0.1171
+  sector_min_eps60.json deg 32 [G2 1500x6000] ratio(beta=0) = 0.16899  (claimed .1690 (n=32))  |int f|/||f|| = 5.4e-17  R(beta=0) = 1.9409  min A1 slack over 24 rotations = +0.1171
+== real-coefficient optimiser (C5), 45 deg ==
+  real_min deg 32 [G1 900x7200] ratio(beta=0) = 0.09185  (claimed .0921 (n<=32 running min))  |int f|/||f|| = 8.7e-17  R(beta=0) = 1.7653  min A1 slack over 24 rotations = +0.1143
+  real_min deg 32 [G2 1500x6000] ratio(beta=0) = 0.09185  (claimed .0921 (n<=32 running min))  |int f|/||f|| = 3.7e-17  R(beta=0) = 1.7653  min A1 slack over 24 rotations = +0.1143
+== locally univalent maps (C4) ==
+  locuni_eps30.json: series tail 4.7e-51, f'(z) = e^h never 0 by construction
+  locuni_eps30.json [G1 900x7200] ratio(beta=0) = 0.04518  (claimed .0452 (deg h=6))  |int f|/||f|| = 3.4e-17  R(beta=0) = 1.6422  min A1 slack over 24 rotations = +0.1171
+  locuni_eps30.json [G2 1500x6000] ratio(beta=0) = 0.04518  (claimed .0452 (deg h=6))  |int f|/||f|| = 8.8e-17  R(beta=0) = 1.6422  min A1 slack over 24 rotations = +0.1171
+  locuni_eps45_deg4.json: series tail 1.8e-83, f'(z) = e^h never 0 by construction
+  locuni_eps45_deg4.json [G1 900x7200] ratio(beta=0) = 0.10180  (claimed .1018 (deg h=4))  |int f|/||f|| = 9.7e-17  R(beta=0) = 1.7494  min A1 slack over 24 rotations = +0.1179
+  locuni_eps45_deg4.json [G2 1500x6000] ratio(beta=0) = 0.10180  (claimed .1018 (deg h=4))  |int f|/||f|| = 4.4e-17  R(beta=0) = 1.7494  min A1 slack over 24 rotations = +0.1179
+== half-plane probe (B3), 45 deg: f(z)(1-z)^4 in Sigma ==
+  halfplane deg 21 [G1 900x7200] ratio = 0.17887 (claimed .1788)
+  halfplane deg 21 [G2 1500x6000] ratio = 0.17888 (claimed .1788)
+EXIT=0
