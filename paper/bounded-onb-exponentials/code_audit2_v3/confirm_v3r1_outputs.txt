@@ -1,0 +1,45 @@
+== Remark 7.10 ==
+[OK ] d_j ratio 0.999036 exceeds 0.99903
+[OK ] d2_j ratio 0.997291 exceeds 0.99729
+[OK ] Lam Delta_k max 1.4520292 exceeds 1.45202
+[OK ] lowering c', c'', c_Delta by more than 0.3% contradicts the data
+== Remark 7.20(a) ==
+[OK ] actual m=2 tails 0.56045, 2.05449 at most 0.561, 2.055
+[OK ] ||X||^2 max 0.288903 <= 0.289
+[OK ] sup |r_l| max 1.16815 <= 1.169
+[OK ] Lam^2(omega_(k+1)-omega_k) reaches -0.15675
+[OK ] tau' reaches 1.44705
+[OK ] bessel_checks: |a_1| <= 0.197, |Q| ratio <= 0.68
+[OK ] worpitzky_check boundary values print as 0.1957 and 0.6779
+== Remark 7.20(b), (c) ==
+[OK ] grid: m in {2,3,4,8}, n in {32,128,512}, D/n from 0.25 to 6
+[OK ] extra grid: m in {2,4,8}, n in {1024,2048}, D/n in {1,1.17}
+[OK ] largest supremum 1.6861 at most 1.687
+[OK ] lambda_min, m=2, D/n=1.17: 0.703..0.7175 in [0.7,0.72] (3 values of n)
+[OK ] lambda_min, m=3, D/n=1.17: 0.4566..0.4767 in [0.45,0.48] (3 values of n)
+[OK ] lambda_min, m=4, D/n=1.17: 0.2506..0.265 in [0.25,0.27] (3 values of n)
+[OK ] lambda_min, m=8, D/n=1.17: 0.005957..0.006971 in [0.0059,0.007] (3 values of n)
+[OK ] lambda_min, m=2, D/n=6.0: 0.9976..0.9977 in [0.997,0.998] (3 values of n)
+[OK ] lambda_min, m=3, D/n=6.0: 0.9937..0.9943 in [0.993,0.995] (3 values of n)
+[OK ] lambda_min, m=4, D/n=6.0: 0.9885..0.9887 in [0.988,0.989] (3 values of n)
+[OK ] lambda_min, m=8, D/n=6.0: 0.9367..0.9373 in [0.936,0.938] (3 values of n)
+[OK ] head-domination ratio at n=2048, D/n=1.17: 2.139, 11.62, 349.0 ~ 2.14, 11.6, 349
+== after Theorem G: energy probe ==
+[OK ] bound for ||X||^2 at the computed Lam >= 2.2(n+1): max 0.66 <= 0.661
+[OK ] it increases with n at Lam = 2.2(n+1)
+[OK ] at the switching point: 1.0109..1.1548 in [1.01, 1.155]
+== Section 8 ==
+[OK ] five cases [(1.24, 0.6), (1.24, 1.17), (1.24, 1.5), (3.0, 1.5), (3.0, 2.0)]
+[OK ] factors [1.2923, 1.3586, 1.3834, 1.3815, 1.3907] between 1.292 and 1.391 (3-decimal data)
+[OK ] 3.75 -> 4.85 (L=1.24, 0.6) and 7.92 -> 10.94 (L=3, 1.5)
+[OK ] W_1.24, n=m in {32,64}, D/n <= 1.65: 1.677..1.691 in [1.67, 1.70]
+[OK ] turning point D/n = 1/0.62 = 1.613 is computed for n=m=32, 64
+    n=m=32: window points [1.55, 1.6, 1.613, 1.65, 1.7, 1.8, 2.0]
+[OK ] n=m=32: max over the window of the smaller computed GS supremum = 1.693 <= 1.7
+    n=m=64: window points [1.55, 1.6, 1.613, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2.0]
+[OK ] n=m=64: max over the window of the smaller computed GS supremum = 1.887 <= 1.89
+    n=m=128: window points [1.613, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2.0]
+[OK ] n=m=128: max over the window of the smaller computed GS supremum = 2.186 <= 2.19
+[OK ] grid step 0.05 for n=64 in the window
+
+ALL OK

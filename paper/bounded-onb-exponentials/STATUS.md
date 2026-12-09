@@ -1,6 +1,8 @@
 # Status — paper/bounded-onb-exponentials
 
-## Version 3, revision 1: awaiting confirmation by both paper auditors
+## Version 3: FINAL (2026-12-09 12:09 PT; both version-3 paper audits passed with fixes and both confirmed version 3, revision 1 with PASS: `AUDIT_paper_1_v3.md` and `AUDIT_paper_2_v3.md`, sections "Confirmation round (version 3, revision 1)"; `main.tex` md5 `65bc3400fdda55a6ec4150aed4f8e71e`, `main.pdf` md5 `ae906f60d5a5ea67629b70db9efb15ad`, 29 pp.)
+
+### Version 3, revision 1 (confirmed)
 
 - Revision (2026-12-09) of the version 3 draft after both version 3 paper audits returned PASS WITH FIXES:
   `AUDIT_paper_1_v3.md` (R1–R7, seventeen replacements) and `AUDIT_paper_2_v3.md`, §2 (R1–R8); both committed in

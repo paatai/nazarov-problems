@@ -1,0 +1,59 @@
+(A) Theorem F, eps = 1/2
+   delta = [0.551285598433 +/- 4.70e-13]; a(delta) = [2.88990885100 +/- 2.22e-12] < 2.890: True; (m3M3)^(1/4) = [0.641948763470 +/- 1.60e-13] < 0.641949: True
+   m=2: alpha in [[0.119580310234994 +/- 5.00e-16], [0.119580310234994 +/- 5.00e-16]] (lower by Sylvester: True, upper by Rayleigh quotient); alpha >= 0.11958: True; draft 'alpha >= 0.1196' true: False
+        K_m = [61.2516279696 +/- 2.08e-11] < 61.252: True; 4 s*^2 K^2 |Omega|/(pi alpha^2) in [[326941.879425039 +/- 2.86e-10], [326941.879425039 +/- 2.86e-10]] -> n_0 = 326942 (both ends give the same ceiling: True); displayed 326942: True
+        C(n >= n_0) = 0.641949 * 2 m^(1/2) b3 (1+a(delta))/alpha = [62.6471805957 +/- 4.53e-11] <= 62.65: True; (n_0+m)^(1/2) = [571.790171304 +/- 1.25e-10] < 571.8: True; C with the displayed alpha: [62.64734313 +/- 4.26e-9]
+   m=3: alpha in [[0.0141264482997237 +/- 2.94e-17], [0.0141264482997237 +/- 2.94e-17]] (lower by Sylvester: True, upper by Rayleigh quotient); alpha >= 0.014126: True; draft 'alpha >= 0.01413' true: False
+        K_m = [66.6357785103 +/- 4.94e-11] < 66.636: True; 4 s*^2 K^2 |Omega|/(pi alpha^2) in [[27727046.9352674 +/- 3.02e-8], [27727046.9352674 +/- 3.02e-8]] -> n_0 = 27727047 (both ends give the same ceiling: True); displayed 27727047: True
+        C(n >= n_0) = 0.641949 * 2 m^(1/2) b3 (1+a(delta))/alpha = [649.492067939 +/- 1.76e-10] <= 649.50: True; (n_0+m)^(1/2) = [5265.64810826 +/- 2.11e-9] < 5265.7: True; C with the displayed alpha: [649.5126801 +/- 1.91e-8]
+   m=4: alpha in [[0.00117807084856112 +/- 4.78e-18], [0.00117807084856112 +/- 4.78e-18]] (lower by Sylvester: True, upper by Rayleigh quotient); alpha >= 0.001178: True; draft 'alpha >= 0.001178' true: True
+        K_m = [72.0199290509 +/- 1.96e-11] < 72.020: True; 4 s*^2 K^2 |Omega|/(pi alpha^2) in [[4657117482.86154 +/- 2.31e-6], [4657117482.86154 +/- 2.31e-6]] -> n_0 = 4657117483 (both ends give the same ceiling: True); displayed 4657117483: True
+        C(n >= n_0) = 0.641949 * 2 m^(1/2) b3 (1+a(delta))/alpha = [8993.00416862 +/- 3.20e-9] <= 8993.01: True; (n_0+m)^(1/2) = [68243.0764767 +/- 3.47e-8] < 68243.1: True; C with the displayed alpha: [8993.545036 +/- 3.10e-7]
+(B) Theorem E and (7.8) from the displayed values
+   r < 0.4296560: True; beta = [1.68832756737 +/- 1.10e-12] (displayed 1.6883275...); c' < 0.8604946: True; c_Delta < 0.4527967: True; c'' < 3.066300: True; a_- < 0.1607058: True; eta_bar < 0.580353: True; 1 + c_Delta < 1.4527967: True
+   T0 = [1.78817183192 +/- 1.28e-12] < 1.788172: True; T1 = [4.20493704201 +/- 3.51e-12] < 4.204938: True; B_V = [9.98593149916 +/- 8.40e-13] < 9.985932: True; (m M)^(1/4) = [0.888579322680 +/- 3.93e-13] <= 0.888580: True; 9.985932*0.888580 = [8.87329945656 +/- 3e-15] < 8.8733: True
+   lambda_max(A) = [4.70177970722 +/- 1.59e-12] < 4.701780: True; lambda_min(G) >= [0.261671259283 +/- 1.08e-14] >= 0.261671: True; 4/(3*1.755) < 0.759735: True; sin(phi0-0.36) > 0.764947: True; b3(1+a(0.36)) = [4.28198316192 +/- 2.82e-12] < 4.281984: True
+   2^(1/2)*4.281984*0.261671^(-1/2) = [11.8381064519 +/- 6.26e-12] < 11.83811: True; 11.83811*0.641949 = [7.59946287639 +/- 3e-16] < 7.5995: True
+(C) Chebyshev block U_k o t_1.24, k < n, on I (|t| <= 1/1.24)
+   b_1.24 = 1/sin(arccos(1/1.24)) = 1.69118864932894; < 1.6912: True; > 1.6911: True
+   n = 32: max_(k<n) |U_k(1/1.24)| = 1.66538418692 (k = 31); exceeds 1.6911: False; equals b_1.24: False
+   n = 128: max_(k<n) |U_k(1/1.24)| = 1.69118803348 (k = 71); exceeds 1.6911: True; equals b_1.24: False
+   n = 2048: max_(k<n) |U_k(1/1.24)| = 1.69118849856 (k = 1804); exceeds 1.6911: True; equals b_1.24: False
+   b_1.24 (m_1.24 M_1.24)^(1/4) = [1.50275526454 +/- 4.16e-12] < 1.503: True; b_1.24^(1/2) = [1.3004571 +/- 7.55e-9]; 1.6861*0.888580 = [1.4982347 +/- 3.81e-8]; L=3: max(b3, 1.6572)*0.641949 = [1.0638379 +/- 1.73e-8]
+(D) equal_l1 cases (m = n), degree-order Gram-Schmidt basis of V; full precision
+   L=1.24 D/n=0.6 n=m=32: max l1 = 3.753296, mean |Q_(n+j,j)|^2 = 0.152932
+   L=1.24 D/n=0.6 n=m=64: max l1 = 4.850171, mean |Q_(n+j,j)|^2 = 0.088194
+   L=1.24 D/n=1.17 n=m=32: max l1 = 4.865569, mean |Q_(n+j,j)|^2 = 0.083714
+   L=1.24 D/n=1.17 n=m=64: max l1 = 6.611168, mean |Q_(n+j,j)|^2 = 0.045698
+   L=1.24 D/n=1.5 n=m=32: max l1 = 5.354689, mean |Q_(n+j,j)|^2 = 0.059636
+   L=1.24 D/n=1.5 n=m=64: max l1 = 7.407861, mean |Q_(n+j,j)|^2 = 0.032093
+   L=3.0 D/n=1.5 n=m=32: max l1 = 7.920629, mean |Q_(n+j,j)|^2 = 0.016377
+   L=3.0 D/n=1.5 n=m=64: max l1 = 10.942850, mean |Q_(n+j,j)|^2 = 0.008158
+   L=3.0 D/n=2.0 n=m=32: max l1 = 8.559590, mean |Q_(n+j,j)|^2 = 0.013114
+   L=3.0 D/n=2.0 n=m=64: max l1 = 11.904351, mean |Q_(n+j,j)|^2 = 0.006789
+   growth factors 64/32: L=1.24 D/n=0.6: 1.292243, L=1.24 D/n=1.17: 1.358766, L=1.24 D/n=1.5: 1.383434, L=3.0 D/n=1.5: 1.381563, L=3.0 D/n=2.0: 1.390762
+   all factors in [1.292, 1.391]: True; in [1.29, 1.39]: False; max < 2^(1/2) = 1.414214: True
+   mean |Q|^2: min 0.006789, max 0.152932; in [0.0067, 0.153]: True; in [0.007, 0.153]: False
+(E) Remark 7.20(b) and Section 8 against the stored outputs in code/
+   fixed_m_scan_L1.24_below.txt: m in [2, 3, 4, 8], n in [32, 128, 512], D/n in [0.25, 0.5, 0.75, 1.0, 1.17], max sup2 = 1.6861
+   fixed_m_scan_L3_above.txt: m in [2, 3, 4, 8], n in [32, 128, 512], D/n in [1.17, 1.5, 2.0, 3.0, 6.0], max sup2 = 1.6572
+   fixed_m_scan_L1.24_below_large.txt: m in [2, 4, 8], n in [1024, 2048], D/n in [1.0, 1.17], max sup2 = 1.5832
+   lambda_min(G), D/n=1.17, m=2, n in {32,128,512}: [0.703, 0.7175] inside [0.7, 0.72]: True
+   lambda_min(G), D/n=1.17, m=3, n in {32,128,512}: [0.4566, 0.4767] inside [0.45, 0.48]: True
+   lambda_min(G), D/n=1.17, m=4, n in {32,128,512}: [0.2506, 0.265] inside [0.25, 0.27]: True
+   lambda_min(G), D/n=1.17, m=8, n in {32,128,512}: [0.005957, 0.006971] inside [0.0059, 0.007]: True
+   lambda_min(G), D/n=6.0, m=2, n in {32,128,512}: [0.9976, 0.9977] inside [0.997, 0.998]: True
+   lambda_min(G), D/n=6.0, m=3, n in {32,128,512}: [0.9937, 0.9943] inside [0.993, 0.995]: True
+   lambda_min(G), D/n=6.0, m=4, n in {32,128,512}: [0.9885, 0.9887] inside [0.988, 0.989]: True
+   lambda_min(G), D/n=6.0, m=8, n in {32,128,512}: [0.9367, 0.9373] inside [0.936, 0.938]: True
+   Gram-Schmidt sup, L=1.24, n=m in {32,64}, D/n <= 1.65: [1.677, 1.691] inside [1.67, 1.70]: True
+   window 1.55<=D/n<=2, n=m=32: computed D/n [1.55, 1.6, 1.613, 1.65, 1.7, 1.8, 2.0]; max of the smaller computed sup = 1.693 at D/n=1.8 (1 weight(s) computed there)
+   window 1.55<=D/n<=2, n=m=64: computed D/n [1.55, 1.6, 1.613, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2.0]; max of the smaller computed sup = 1.887 at D/n=1.95 (2 weight(s) computed there)
+   window 1.55<=D/n<=2, n=m=128: computed D/n [1.613, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2.0]; max of the smaller computed sup = 2.186 at D/n=1.9 (2 weight(s) computed there)
+   lambda_min(G), L=3, n=m=64, D/n=1.5: 2.72e-36 (text: about 2.7e-36)
+   energy probe m=3 Lam/(n+1)=1.755: E from 1.0109 to 1.1548
+   energy probe m=3 Lam/(n+1)=2.0: E from 0.654 to 0.842
+   energy probe m=3 Lam/(n+1)=2.2: E from 0.4803 to 0.66
+   energy probe m=3 Lam/(n+1)=2.5: E from 0.3201 to 0.4701
+   energy probe m=3 Lam/(n+1)=3.0: E from 0.1814 to 0.2846
+   energy probe m=3 Lam/(n+1)=4.0: E from 0.0751 to 0.1254

@@ -1185,6 +1185,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Revision 1 done (11:54 PT; 29 pp.; md5 65bc3400… / ae906f60…): all required fixes; deviations: 'Landau extends Muldoon' dropped (unverifiable) →
   'a related monotonicity'; ranges recomputed 1.292–1.391, 0.0067; Chebyshev block 'comes close to b_1.24' (actual 1.691188). Optional items skipped
   (sharper kernel constants, docstrings, 2 pt overfull boxes). Source committed (PDF held back); confirmation requests sent to both v3 auditors.
+  Confirmations (12:09 PT): audit 2 PASS (constant-1 (BE) proof matches step (3) of [BE]; decimals and n₀ certified), audit 1 PASS → **PAPER v3 FINAL**
+  (29 pp.; md5 65bc3400… / ae906f60…); main.pdf committed; sheet and README updated.
 - flotation-homothety (N123, fourth pass): constructor D (bc-c4360804…): local rigidity near ellipses in C³ then C² (where does C⁴ enter
   Theorem C4? Proposition C′ already needs only C²).
   Constructor D done (09:53 PT; unaudited): C⁴ enters only via (E3), (E4); exact chord transport identities give C³ forms (‖λ²𝓔″‖ ≤ 1.635λd₃,

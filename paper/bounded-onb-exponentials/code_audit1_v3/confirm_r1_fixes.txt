@@ -1,0 +1,24 @@
+main.tex md5 65bc3400fdda55a6ec4150aed4f8e71e
+R1: old text 0x, new text 1x
+R2: old text 0x, new text 1x
+R3: old text 0x, new text 0x  <- revised wording, shown below
+    ...{\nu+1}(x)/J_\nu(x)$ in $\nu$, which gives the lower bounds in Lemmas~\ref{lem:spacing} and~\ref{lem:node}, is known: it follows from a theorem of Landau \cite[Theorem~2]{La2} (Remark~\ref{rem:monotone}); Muldoon \cite{Mu} proved a related monotonicity for equal order and argument. What is new, as far as we can tell, is the description of the remainders of the second cluster as $\Lambda$-derivatives of the one-point remainder (Lemm...
+    ...tion of $\nu$ on every interval not containing a zero of $J_{\nu+1}(\nu)$ (equal order and argument; we quote the statement from \cite[\S2]{La2}). Landau \cite[Theorem~2]{La2} proved, for all real $\nu$ and real $x\ne0$ with $J_{\nu+1}(x)\ne0$, that $\partial_\nu[xJ_\nu(x)/J_{\nu+1}(x)]\ge2$; in particular, for fixed $x>0$, $J_{\nu+1}(x)/J_\nu(x)$ decreases in $\nu$ on every interval on which it is positive. What we need beyond thi...
+R4a: old text 1x, new text 0x  <- revised wording, shown below
+R4b: old text 0x, new text 0x  <- revised wording, shown below
+R5: old text 0x, new text 0x  <- revised wording, shown below
+R6a: old text 0x, new text 0x  <- revised wording, shown below
+R6b: old text 0x, new text 1x
+R6c: old text 0x, new text 0x  <- revised wording, shown below
+    ...a bounded orthonormal basis from a bound on the kernel alone, so a solution of Problem~\ref{prob:flat} will presumably have to use the structure of $V$.  \emph{Cancellation appears to be needed (numerical evidence).} Write the degree-order Gram--Schmidt basis of $V$ as $u_j=\sum_{k\ge n}Q_{kj}U_k$. For $m=n$ the coefficient norms $\max_j\sum_k|Q_{kj}|$ were computed only for $n=32$ and $n=64$, and they increase: from $3.75$ to $4.85$ fo...
+R6d: old text 0x, new text 0x  <- revised wording, shown below
+    ...ke $n^{1/2}$ (\texttt{equal\_l1.py}). This is compatible with growth like $n^{1/2}$ but does not determine a rate. The coefficient $Q_{n+j,j}$ is not dominant (the mean of $|Q_{n+j,j}|^2$ is between $0.0067$ and $0.153$), while for $L=1.24$ the suprema of the $u_j$ on $[-1/L,1/L]$ stay between $1.67$ and $1.70$. So, in the computed cases, $b_L\sum_k|Q_{kj}|$, the quantity behind Lemma~\ref{lem:criteria}(b) and every bound through absolute valu...
+R6e: old text 0x, new text 1x
+R6f: old text 0x, new text 0x  <- revised wording, shown below
+R7a: old text 0x, new text 1x
+R7b: old text 0x, new text 1x
+R7c: old text 0x, new text 1x
+R7d: old text 0x, new text 0x  <- revised wording, shown below
+    ...t computed for $m\ge4$, and $5266$ in Theorem~\ref{thm:G} comes from the threshold of Theorem~\ref{thm:F} and Lemma~\ref{lem:reduce2}(b) below it; numerically, for all computed $m\le8$, the second blocks of the bases of the proofs are bounded on $I$ by $1.69$ and the Chebyshev block by $b_{1.24}<1.6912$, giving good-pair constants below $1.503$ (Remark~\ref{rem:fixedm}).  \subsection{What is new and what is known}\label{subsec:credits} Theo...
+R7e: old text 0x, new text 0x  <- revised wording, shown below
+    ...24,2048\}$ and $D/n\in\{1,1.17\}$. The largest supremum on $I$ of these functions is at most $1.687$, below $b_{1.24}>1.6911$; since the Chebyshev block itself comes close to $b_{1.24}$ (its supremum on $I$ exceeds $1.6911$ for $n\ge128$), the corresponding good-pair constants are at most $b_{1.24}(m_{1.24}M_{1.24})^{1/4}<1.503$. Above the switching point, $\lambda_{\min}(G)$ varies little with $n$, decreases roughly geometrically...

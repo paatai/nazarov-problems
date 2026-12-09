@@ -295,3 +295,138 @@ Files in `code_audit1_v3/`:
   block supremum;
 - `check_fix_strings.py` and `fix_strings_check.txt`;
 - `rerun_comparison.txt`.
+
+## Confirmation round (version 3, revision 1)
+
+Object: commit 00ee32c3, `main.tex` md5 `65bc3400fdda55a6ec4150aed4f8e71e`, `main.pdf` md5
+`ae906f60d5a5ea67629b70db9efb15ad` (working tree), 29 pages. HEAD has since moved on (to f050b900 at the end of this
+round), but no later commit touches this directory, so `main.tex` is unchanged since 00ee32c3. Read: the revision-1
+section of `STATUS.md`, with its list of
+the fixes of both audits and of the writer's deviations, and the word diff 74cba5c2 → 00ee32c3 (27 hunks). New
+scratch files: `confirm_r1.py` and `confirm_r1.txt` (all recomputed numbers), and `confirm_r1_fixes.py` and
+`confirm_r1_fixes.txt` (the fix strings).
+
+### Verdict: PASS
+
+All required fixes of this report are applied, and each of the writer's deviations is correct. Four of them correct
+my own fix texts: the attribution in R3, the ranges in R6c and R6d, and "b_{1.24} = 1.6912" in R7d, which is now
+"b_{1.24} < 1.6912". The fixes merged from audit 2 introduce no new error, and they repair an error that I had
+missed, the rounding of α. The rebuild is clean. No fix remains; two optional remarks are at the end.
+
+### Required fixes of this report
+
+`confirm_r1_fixes.txt` counts the old and the new strings in `main.tex`. Of the seventeen old strings, only R4a's
+remains: it is a single sentence, which the merged text keeps and extends. R1, R2, R6b, R6e and R7a–c are verbatim. The
+others were reworded, partly while merging with audit 2, and I read each of them in place.
+
+- **R1 (Lemma 7.1(b)).** Verbatim, and correct in context.
+  - Averaging: ∫_{−1/2}^{1/2} Σ_k|v_k|² = N gives a point y₀ with Σ_k|v_k(y₀)|² ≤ N.
+  - Translation: |v(x)|² ≤ N∫_{x−1}^{x+1}|v|² ≤ N∫_{3I}|v|² for x ∈ I.
+  - The affine change of variables, the kernel bound, and the passage to multisets through Proposition `limits` (with
+    the fixed weight 1_{3I}) and Remark 2.3 are correct.
+  - The note after (1.1) in §1.1 states the same: [BE] has 2^{2/p²}, which is 2^{1/2} at p = 2.
+  - So the use of (1.1) behind 5266 ((n₀(3,½)+3)^{1/2} = 5265.648) is now proved in the paper.
+- **R2.** Verbatim and accurate. Among the proofs, (1.1) enters only through Lemma 7.1(b); elsewhere it appears only
+  in remarks and in the kernel bound of §8.
+- **R3 (§1.4).** The deviation is right, and it corrects my text.
+  - [La2, Theorem 2] is the monotonicity in the order, ∂_ν[xJ_ν(x)/J_{ν+1}(x)] ≥ 2.
+  - According to [La2], the result that extends Lorch–Muldoon is Theorem 1, so my clause "which extends a result of
+    Muldoon" was imprecise.
+  - The revised text, "it follows from a theorem of Landau [La2, Theorem 2] (Remark 7.10); Muldoon [Mu] proved a
+    related monotonicity for equal order and argument", is accurate, and so is Remark 7.10.
+- **R4a, R4b.** Merged with audit 2 into one sentence in §1.5. It lists the constants that only a reconstruction
+  obtained:
+  - 2.86 and the sharper bound after Lemma `JA` (second pass);
+  - 177, 10.72, T_i ≤ 2.62, 13.39, 18.57 and 2190 (fourth pass).
+
+  They are labelled as not audited, with proofs not given here, not claimed and not used. The paragraph after the
+  proof of Theorem G and Remark 6.10(a) say the same. Correct.
+- **R5 (§1.5).** Merged as "The project record of these results has four passes. The third pass was not audited, and
+  nothing from it is used here; each of the other three consisted of …". The later "In the fourth pass, for Section 7,
+  …" matches it, and the numbering is consistent wherever passes are mentioned.
+- **R6a (§8).** Merged with audit 2's wording: "By Theorem H(b) the essential open case is that of two large clusters,
+  min(n,m) → ∞ (for example m ≍ log n, or m ≍ n); we discuss m ≍ n, which contains Problem 2." Correct. The other two
+  occurrences of min(n,m) → ∞, in §1.3 and in the closing paragraph, also agree with Theorem H(b), which gives a
+  C̃(min(n,m))-good pair.
+- **R6c, R6d (§8).** The writer's recomputed ranges are correct, and they fix my numbers.
+  - I had read 1.29–1.39 and 0.007 off the three-decimal output in `equal_l1.txt`.
+  - `confirm_r1.py` (part D) recomputes the five cases at full precision, using the functions of
+    `code/equal_kernel.py` at 300 digits for L = 1.24 and 200 digits for L = 3.
+  - The ratios from n = 32 to n = 64 are 1.292243, 1.358766, 1.383434, 1.381563 and 1.390762.
+  - The means of |Q_{n+j,j}|² range from 0.006789 to 0.152932.
+  - So "1.39" and "0.007" were wrong in the last digit, and "between 1.292 and 1.391" and "between 0.0067 and 0.153"
+    are right. The quoted end values 3.75 → 4.85 and 7.92 → 10.94 also check.
+- **R6f (§8).** Verbatim, with the addition "the evidence is m ≤ 8, at one value of D/n and of n for the
+  head-domination ratio". This is accurate: the computations cover m ∈ {2,3,4,8}, and the ratio is quoted only at
+  D/n = 1.17 and n = 2048.
+- **R7d (§1.3) and R7e (Remark 7.20(b)).** The reworded texts are correct.
+  - §1.3 bounds the second blocks by 1.69 (the stored maximum is 1.6861) and the Chebyshev block by b_{1.24} < 1.6912
+    (b_{1.24} = 1.6911886). My R7d text had "b_{1.24} = 1.6912"; the inequality is the accurate form.
+  - Remark 7.20(b) says "at most 1.687, below b_{1.24} > 1.6911", and that the block's supremum on I exceeds 1.6911
+    for n ≥ 128.
+  - At the endpoint, exactly, max_{k<n}|U_k(1/1.24)| is 1.6653842 for n = 32, 1.6911880 for n = 128 (k = 71) and
+    1.6911885 for n = 2048. Also b_{1.24}(m_{1.24}M_{1.24})^{1/4} = 1.5027553 < 1.503.
+  - So the change from "reaches 1.6912" is right: every element of the block stays below b_{1.24} < 1.6912.
+
+### Fixes merged from audit 2
+
+All of these are recomputed in `confirm_r1.py`, parts A–C and E.
+
+- **Theorem F, ε = ½ (the paragraph after its proof).** λ_min(M) is certified from both sides: from below by
+  Sylvester's criterion, and from above by the Rayleigh quotient of an approximate eigenvector.
+  - α = λ_min(M) = 0.1195803102, 0.0141264483 and 0.0011780708. So α ≥ 0.11958, 0.014126 and 0.001178 hold, while the
+    draft's α ≥ 0.1196 and α ≥ 0.01413 were false. My version-3 audit had the correct values (item 2 of "What was
+    checked") but did not compare them with the printed bounds. Audit 2 caught this.
+  - δ = 0.5512856 and a(δ) = 2.8899089 < 2.890. K_m = 61.2516280, 66.6357785 and 72.0199291, below 61.252, 66.636 and
+    72.020.
+  - 4s_*²K_m²|Ω|/(πα²) = 326941.8794, 27727046.9353 and 4657117482.8615, each with radius below 10⁻⁵. So n₀ = 326942,
+    27727047 and 4657117483 exactly.
+  - For n ≥ n₀, C is 62.647181, 649.492068 and 8993.004169 with the factor 0.641949 of (CF). With the exact
+    (m₃M₃)^{1/4} it is 62.647158, 649.491829 and 8993.000855. Both versions are at most 62.65, 649.50 and 8993.01, and
+    either way 649.49 would be false (R7a).
+  - (n₀+m)^{1/2} = 571.790171, 5265.648108 and 68243.076477, below 571.8, 5265.7 and 68243.1.
+- **Theorem E and the case above the switching point.** I recomputed these from the displayed inputs, and all of them
+  check:
+  - r, β, c′, c_Δ, c″, a₋ and η̄;
+  - T₀ = 1.7881718, T₁ = 4.2049370 and B_V = 9.9859315;
+  - λ_max(A) = 4.7017797, λ_min(G) ≥ 0.2616712 and b₃(1+a(0.36)) = 4.2819832;
+  - 9.985932·0.888580 = 8.8732995 < 8.8733;
+  - 2^{1/2}·4.281984·0.261671^{−1/2} = 11.8381065 < 11.83811;
+  - 11.83811·0.641949 = 7.5994629 < 7.5995.
+- **1.503 (Remark 6.10(a), §1.3, Remark 7.20(b)).** b_{1.24}(m_{1.24}M_{1.24})^{1/4} = 1.5027553. In
+  `check_one_point_output.txt`, part (5) has the bases of Theorem D bounded by 1.6912 ≤ 1.70, with good-pair constants
+  at most 1.5028.
+- **min(n,m) → ∞ and the pass numbering.** Consistent; see R5 and R6a.
+- **Other numbers changed in revision 1.** All of them match the stored outputs in `code/`.
+  - Remark 7.20(b): the parameter sets match the three `fixed_m_scan_*.txt` files. These are m ∈ {2,3,4,8},
+    n ∈ {32,128,512} and D/n from 0.25 to 6, plus m ∈ {2,4,8}, n ∈ {1024,2048} and D/n ∈ {1,1.17}. The λ_min(G)
+    ranges at D/n = 1.17 and 6 lie inside the stated intervals.
+  - Energy probe, in the paragraph after the proof of Theorem G (`energy_m3_probe.txt`): for m = 3 and Λ = 2.2(n+1),
+    the Sonin bound for ‖X‖² rises from 0.4803 to 0.6600 as n goes from 2 to 512. It is smaller for larger Λ, and at
+    the switching point it lies between 1.0109 and 1.1548.
+  - §8, evidence for m = n: with W_{1.24}, the Gram–Schmidt suprema for D/n ≤ 1.65 and n ∈ {32,64} lie between 1.677
+    and 1.691.
+  - §8, window 1.55 ≤ D/n ≤ 2: the smaller of the computed suprema is at most 1.693, 1.887 and 2.186 for n = 32, 64
+    and 128.
+  - λ_min(G) = 2.72·10⁻³⁶ at L = 3, n = m = 64 and D/n = 1.5.
+
+### Build and formalities
+
+- A fresh copy of `main.tex` in /tmp was built with four pdflatex passes.
+  - Every pass exits with 0. There are no LaTeX warnings and no undefined or multiply defined references.
+  - The PDF has 29 pages and two overfull boxes of 2.05 pt and 2.10 pt. The writer left these, and they are optional.
+  - Its text is identical to that of the shipped `main.pdf`.
+- The pdfinfo Author field and the running head read "Curated by Paata Ivanisvili".
+- The acknowledgment reads exactly "This work was done with Grok Bot and Cursor agents."
+- No other company or product names appear in `main.tex` or in the PDF text.
+
+### Optional
+
+- **O-r1-1 (the paragraph after the proof of Theorem F).** The paragraph prints α only as lower bounds, while n₀, C
+  and (n₀+m)^{1/2} are computed from the exact α (`consts.txt` has it to ten digits).
+  - From the printed bounds alone, a reader gets n₀ ≤ 326944, 27728807 and 4657677687.
+  - The same reader gets (n₀+m)^{1/2} ≤ 571.792, 5265.82 and 68247.2, and C ≤ 62.6474, 649.513 and 8993.55.
+  - So 5265.7, 68243.1, 649.50 and 8993.01 cannot be recomputed from the paper. Printing α = 0.11958031…, 0.014126448…
+    and 0.0011780708… would fix this. The constant 5266 is unaffected.
+- **O-r1-2 (§8).** For n = 128 the computed points in the window are 1.613 and 1.70, 1.75, …, 2.00. So "a coarser grid
+  for n = 32 and n = 128" holds for n = 128 only below 1.70.

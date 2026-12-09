@@ -516,3 +516,158 @@ The largest supremum on $I$ of these functions is $1.686$, below $b_{1.24}=1.691
 
 The reruns of `code/` were done in /tmp/code_run (a copy). Their outputs were compared with the shipped files and are
 not stored here.
+
+## Confirmation round (version 3, revision 1)
+
+- Audited: `main.tex` md5 65bc3400fdda55a6ec4150aed4f8e71e and `main.pdf` md5 ae906f60d5a5ea67629b70db9efb15ad
+  (29 pp.; commit 00ee32c3; the PDF is in the working tree). I verified both md5s.
+- I read the whole diff of `main.tex` from 74cba5c2 to 00ee32c3 (54 lines) and checked every changed sentence, including
+  the fixes merged from `AUDIT_paper_1_v3.md`.
+- New scripts: `confirm_v3r1.py`, `confirm_v3r1_outputs.py` and `confirm_v3r1_meanq.py`, with their `.txt` outputs, in
+  `code_audit2_v3/`. All three end with "ALL OK" or match the paper. `code/` was not modified.
+- I made no git writes and did not edit `main.tex`.
+
+### Verdict: **PASS**
+
+All eight required fixes of this report are in place. The new proof of the constant-1 form of (BE) is correct, and every
+use of (BE) is covered. The other merged changes introduce no error. The build is clean and the formalities hold. No
+fix remains.
+
+### C1. The required fixes R1–R8
+
+| Fix | Where | Status |
+|---|---|---|
+| R1 | Theorem F paragraph after (7.12) | ✓ `$\alpha\ge0.11958$, $0.014126$, $0.001178$` and `$C\le62.65$, $649.50$, $8993.01$`. Certified: α₂ = 0.1195803102, α₃ = 0.0141264483, α₄ = 0.0011780708; with the factor 0.641949 the proof gives C = 62.64718, 649.49207, 8993.00417. |
+| R2 | proof of Theorem G | ✓ `$C\le649.50$` (649.49207). |
+| R3 | §1.4 | ✓ Muldoon is no longer credited for the fixed-argument monotonicity. The new wording, "it follows from a theorem of Landau [La2, Theorem 2] (Remark 7.10); Muldoon [Mu] proved a related monotonicity for equal order and argument", agrees with the statement of Muldoon's theorem in Remark 7.10. |
+| R4 | §1.5 and after Theorem G | ✓ 2.86, the sharper bound after Lemma 6.6, 177, 10.72, T_i ≤ 2.62, 13.39, 18.57 and 2190 are listed as not audited, not proved here and not claimed, and nothing depends on them. O1 is also adopted (§1.3, after Lemma 6.6, Remark 6.10(a)). |
+| R5 | §8 and Remark 7.20(c) | ✓ All six places are now stated as evidence, with more hedging than I asked for ("were computed only for n = 32 and n = 64", "does not determine a rate", "if this persists", "the evidence is m ≤ 8"). |
+| R6 | §1.5 | ✓ "four passes. The third pass was not audited, and nothing from it is used here", and "In the fourth pass". |
+| R7 | §1.3, §8 (twice) | ✓ The essential open case is min(n,m) → ∞, and Problem 2 is the case m = n. |
+| R8 | §1.3 and Remark 7.20(b) | ✓ "the Chebyshev block by b_{1.24} < 1.6912, giving good-pair constants below 1.503", and "b_{1.24}(m_{1.24}M_{1.24})^{1/4} < 1.503" (true value 1.502755). |
+
+The writer's deviations from my wording are all correct:
+
+- **R8b.** My text "reaches 1.6912 on I for n ≥ 128" was inaccurate, because the supremum is 1.691188 (`cheb_block_sup.txt`).
+  The revision's "comes close to b_{1.24} (its supremum on I exceeds 1.6911 for n ≥ 128)" is right.
+- **Recomputed ranges.** I recomputed both with more digits (`confirm_v3r1_meanq.txt`):
+  - the growth factors from n = 32 to n = 64 are 1.29224–1.39076, matching "between 1.292 and 1.391";
+  - the means of |Q_{n+j,j}|² are 0.006789–0.152932, matching "between 0.0067 and 0.153".
+
+### C2. The constant-1 form of (BE): Lemma 7.1(b) and its uses
+
+**The statement in [BE].**
+
+- I read the theorem in the authors' preprint of [BE] (T. Erdélyi's web page, `shift_sub.pdf`); the zbMATH review states the same.
+- The theorem: if V_n ⊂ C[a,b] is shift invariant of dimension n+1 and p ∈ (0,2], then
+  ‖f‖_{L∞[a+δ,b−δ]} ≤ 2^{2/p²}((n+1)/δ)^{1/p}‖f‖_{L_p[a,b]}.
+- For p = 2, [a,b] = 3I and δ = |I|, this is (1.1) multiplied by 2^{1/2}.
+- The proof in [BE] begins with exactly the constant-1 estimate, its display (3): |f(0)| ≤ (n+1)^{1/2}‖f‖_{L²[−1,1]}. It is
+  obtained from an orthonormal basis on [−½,½], a point t₀ with Σ|L_k(t₀)|² ≤ n+1, and a shift.
+- So both new sentences on [BE] (after (1.1), and in Lemma 7.1(b)) are accurate, and audit 1's finding is confirmed.
+- In the first round I checked the constant-1 inequality through this averaging argument, but I did not compare it with
+  the theorem as stated in [BE].
+
+**The proof in Lemma 7.1(b).** It is complete and correct. Step by step:
+
+1. H(Ξ) is N-dimensional and translation invariant. Its nonzero elements are nonzero entire functions, so
+   ∫_{−1/2}^{1/2}|v|² is a norm on H(Ξ) and an orthonormal basis (v_k) of H(Ξ) in L²([−½,½]) exists.
+2. Σ_k|v_k|² integrates to N over an interval of length 1. So some y₀ ∈ [−½,½] has Σ_k|v_k(y₀)|² ≤ N, and by
+   Cauchy–Schwarz, |v(y₀)|² ≤ N∫_{−1/2}^{1/2}|v|².
+3. Put w = v(· + x − y₀) ∈ H(Ξ). Then w(y₀) = v(x) and ∫_{−1/2}^{1/2}|w|² = ∫_{x−y₀−1/2}^{x−y₀+1/2}|v|² ≤ ∫_{x−1}^{x+1}|v|²,
+   since |y₀| ≤ ½. For x ∈ I, [x−1, x+1] ⊂ [−1, 2] = 3I.
+4. The substitution y = a + ℓs maps span{e^{iξ_j y}} onto span{e^{iℓξ_j s}}, which again has N distinct frequencies. This gives
+   (1.1) on [a, a+ℓ] with the factor ℓ^{−1/2}.
+5. So K_{1_{3I}}(x,x) ≤ N on I, and by (2.1) every orthonormal basis in L²(3I) is bounded by N^{1/2} on I. Multisets
+   follow from Proposition 2.8 and Remark 2.3, unchanged from version 3.
+
+**Every use of (1.1).** These are all occurrences of `\eqref{eq:BE}`:
+
+- §1.2(c), a remark;
+- the comment after Lemma 2.4, which compares constants and does not use (1.1);
+- Remark 2.6;
+- Lemma 7.1(b);
+- Remark 8.1;
+- the kernel bound of §8, whose constants I rechecked (3/(2a·w_a) = 9.4835 and 51.666, against 9.49 and 51.7).
+
+Lemma 7.1(b) is used in three proofs:
+
+- Theorem F, for n < n₀;
+- Theorem G, for n = 1 and for n < n₀(3,½);
+- Theorem H, for finitely many n.
+
+The proof of Theorem E does not use Lemma 7.1(b): for n = 1 it uses Lemma 7.1(a) and Theorem D. So the new sentence after
+Lemma 7.1 is accurate. With the
+constant 1, Lemma 7.1(b) gives (n+m)^{1/2}, and Theorem G's constant stands: (27727047 + 3)^{1/2} = 5265.648 < 5266.
+
+### C3. The other merged changes
+
+**Decimals of §7** (`confirm_v3r1.txt`, Arb at 256 bits). Every changed decimal is a valid bound:
+
+- r < 0.4296560 and β = 1.6883275…;
+- c′ < 0.8604946, c_Δ < 0.4527967, c″ < 3.066300, a₋ < 0.1607058 and η̄ < 0.580353;
+- T₀ < 1.788172, T₁ < 4.204938 and B_V < 9.985932; also 9.985932·0.888580 < 8.8733;
+- λ_max(A) < 4.701780, and the chain 4/(3·1.755) < 0.759735 < 0.764947 < sin(φ₀−0.36) (the last value is 0.7649472);
+- b₃(1+a(0.36)) < 4.281984, 2^{1/2}·4.281984·0.261671^{−1/2} = 11.838106 < 11.83811, and 11.83811·0.641949 < 7.5995;
+- δ = 0.55128…, a(δ) < 2.890, and K_m < 61.252, 66.636, 72.020;
+- (n₀+m)^{1/2} < 571.8, 5265.7, 68243.1, each the maximum in (7.12);
+- B_V < 231.03 and C ≤ 205.29 (Theorem G).
+
+**The integers n₀.**
+
+- The revision now prints n₀ = 326942, 27727047, 4657117483, defined with the exact α.
+- I bracketed each α from both sides, to width below 10⁻⁴⁰: a Sylvester lower bound and a Rayleigh-quotient upper bound.
+- The quantity 4s_*²K_m²|Ω|/(πα²) is then 326941.879, 27727046.935 and 4657117482.862, so the three ceilings are
+  certified.
+
+**Numerical remarks** (`confirm_v3r1_outputs.txt`, parsed from the shipped `code/` outputs). Every changed statement
+matches:
+
+- Remark 7.10: 0.999036, 0.997291 and 1.4520292. The "0.3%" margins are 0.10%, 0.27% and 0.17%.
+- Remark 7.20(a):
+  - tails 0.56045 and 2.05449;
+  - ‖X‖² ≤ 0.288903 and sup|r_l| ≤ 1.16815;
+  - −0.156753 and 1.4470537;
+  - 0.19666 and 0.67892 (`bessel_checks.txt`), and 0.19571 and 0.67793 (`worpitzky_check.txt`).
+- Remark 7.20(b), (c):
+  - the grids are as described;
+  - the largest supremum is 1.6861;
+  - all eight λ_min ranges hold over n ∈ {32, 128, 512};
+  - the head-domination ratios are 2.139, 11.62 and 349.0.
+- Energy probe after Theorem G: at most 0.6600 for Λ ≥ 2.2(n+1), increasing in n, and between 1.0109 and 1.1548 at the
+  switching point.
+- §8:
+  - the five cases, with factors as in C1;
+  - W_{1.24}: 1.677–1.691 for D/n ≤ 1.65, the turning point D/n = 1.613 included;
+  - the window values 1.693, 1.887 and 2.186, on the grids described (step 0.05 for n = 64).
+
+**Wording changes** are correct:
+
+- "a variant of" Sonin's argument, with E = Q_ν·(u² + u′²/Q_ν), and E′ = Q_ν′u² rechecked;
+- "numerically close to optimal (Remark 7.10)";
+- "concerns in particular gaps of order n_*";
+- "for example m ≍ log n, or m ≍ n", which is consistent with Theorem H(b);
+- §1.3: 5266 "comes from the threshold of Theorem F and Lemma 7.1(b) below it".
+
+### C4. Build and formalities
+
+- **Clean build.** /tmp/audit2_v3r1_build, four pdflatex passes:
+  - 29 pages, no errors, no LaTeX warnings, and no undefined or multiply defined references;
+  - the two known overfull boxes, 2.05 pt and 2.10 pt;
+  - one new notice, "Underfull \vbox (badness 10000) has occurred while \output is active", on page 27. It has no visible
+    effect: I rendered and inspected the page.
+  - The pdftotext output is identical to that of the shipped `main.pdf`.
+- **Author line.** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor={Curated by Paata Ivanisvili}` ✓.
+  pdfinfo gives the same Author, with Creator and Producer empty.
+- **Acknowledgment.** Exactly "This work was done with Grok Bot and Cursor agents." ✓
+- **Company names.** A scan of `main.tex` for company, product and model names and e-mail addresses finds only "an AI assistant" and
+  "an AI assistant", both in the acknowledgment line ✓.
+
+### C5. Optional (not required)
+
+- **The n₀ citation.** The Theorem F paragraph cites `consts.py` and `hd3_and_sep.py` for n₀ = 326942, 27727047,
+  4657117483.
+  - `consts.txt` prints 326941.88, 27727046.94 and 4.657117483·10⁹, whose ceilings these are.
+  - `hd3_and_sep.txt` prints the slightly larger admissible values 3.26943·10⁵, 2.77271·10⁷ and 4.65713·10⁹, because it
+    uses cruder lower bounds for α.
+  - Citing `consts.py` alone for the integers would avoid the apparent mismatch.

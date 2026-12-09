@@ -1,0 +1,103 @@
+== Section 7.3 constants, theta = 0.7254 ==
+    r = 0.429655958962077
+    beta = 1.68832756736891
+    c' = 0.860494551743512
+    c_Delta = 0.452796673279323
+    c'' = 3.06629906159240
+    a_- = 0.160705715033758
+[OK ] theta r^2 - 2r + theta = 0
+[OK ] r < 0.4296560
+[OK ] beta = 1.6883275...
+[OK ] c' < 0.8604946
+[OK ] c_Delta < 0.4527967 and 1 + c_Delta < 1.4527967
+[OK ] c'' < 3.066300
+[OK ] a_- < 0.1607058
+    eta_bar = (1+a_-)/2 = 0.580352857516879
+[OK ] eta_bar < 0.580353 (Prop. 7.14)
+
+== Theorem E, D <= 1.17(n+1) ==
+    T_0 = 1.78817183192127
+    T_1 = 4.20493704201350
+    B_V = 9.98593149916084
+    (m_1.24 M_1.24)^(1/4) = 0.888579322679608
+[OK ] T_0 < 1.788172
+[OK ] T_1 < 4.204938
+[OK ] B_V < 9.985932
+[OK ] (m_1.24 M_1.24)^(1/4) < 0.888580
+[OK ] 9.985932 * 0.888580 < 8.8733
+[OK ] b_1.24^(1/2) < 1.3005
+
+== Theorem E, D > 1.17(n+1) ==
+    lambda_max(A) = 4.70177970722159
+    ||X||^2 bound = 0.738328740717011
+    sin(phi_0 - 0.36) = 0.764947242926461
+    b_3(1 + a(0.36)) = 4.28198316192281
+[OK ] lambda_max(A) < 4.701780
+[OK ] 8/(3 pi) v^3 lambda_max <= 0.738329
+[OK ] 4/(3*1.755) < 0.759735
+[OK ] 0.764947 < sin(phi_0 - 0.36)
+[OK ] b_3(1 + a(0.36)) < 4.281984
+    2^(1/2) * 4.281984 * 0.261671^(-1/2) = 11.8381064518938
+[OK ] 2^(1/2) * 4.281984 * 0.261671^(-1/2) < 11.83811
+[OK ] (m_3 M_3)^(1/4) < 0.641949
+[OK ] 11.83811 * 0.641949 < 7.5995
+[OK ] (9/8)^(1/4) < 7.5995
+
+== Theorem F, eps = 1/2 ==
+    delta = 0.551285598432531
+    a(delta) = 2.88990885100221
+[OK ] delta = 0.55128...
+[OK ] a(delta) < 2.890
+  -- m = 2
+    K_m = 61.2516279696208
+    alpha lower (Sylvester) = 0.119580310234994
+    alpha upper (Rayleigh)  = 0.119580310234994
+[OK ] K_2 < 61.252
+[OK ] alpha_2 >= 0.11958 (Sylvester on M - a I)
+[OK ] alpha bracket [lo, hi] certified, width < 1e-40
+    4 s*^2 K^2 |Omega| / (pi alpha^2), alpha = lo = 326941.879425039
+    4 s*^2 K^2 |Omega| / (pi alpha^2), alpha = hi = 326941.879425039
+[OK ] ceiling certified and n_0 = 326942
+    C for n >= n_0 (true (m_3M_3)^(1/4)) = 62.6471575129369
+    C for n >= n_0 (with 0.641949) = 62.6471805956548
+[OK ] C(n >= n_0) <= 62.65
+    (n_0 + m)^(1/2) = 571.790171304124
+[OK ] (n_0 + m)^(1/2) < 571.8 and it is the maximum in (7.12)
+  -- m = 3
+    K_m = 66.6357785102506
+    alpha lower (Sylvester) = 0.0141264482997237
+    alpha upper (Rayleigh)  = 0.0141264482997237
+[OK ] K_3 < 66.636
+[OK ] alpha_3 >= 0.014126 (Sylvester on M - a I)
+[OK ] alpha bracket [lo, hi] certified, width < 1e-40
+    4 s*^2 K^2 |Omega| / (pi alpha^2), alpha = lo = 27727046.9352674
+    4 s*^2 K^2 |Omega| / (pi alpha^2), alpha = hi = 27727046.9352674
+[OK ] ceiling certified and n_0 = 27727047
+    C for n >= n_0 (true (m_3M_3)^(1/4)) = 649.491828630048
+    C for n >= n_0 (with 0.641949) = 649.492067939176
+[OK ] C(n >= n_0) <= 649.50
+    (n_0 + m)^(1/2) = 5265.64810825790
+[OK ] (n_0 + m)^(1/2) < 5265.7 and it is the maximum in (7.12)
+[OK ] Theorem G: (n_0(3,1/2) + 3)^(1/2) < 5266
+  -- m = 4
+    K_m = 72.0199290508805
+    alpha lower (Sylvester) = 0.00117807084856112
+    alpha upper (Rayleigh)  = 0.00117807084856112
+[OK ] K_4 < 72.020
+[OK ] alpha_4 >= 0.001178 (Sylvester on M - a I)
+[OK ] alpha bracket [lo, hi] certified, width < 1e-40
+    4 s*^2 K^2 |Omega| / (pi alpha^2), alpha = lo = 4657117482.86154
+    4 s*^2 K^2 |Omega| / (pi alpha^2), alpha = hi = 4657117482.86154
+[OK ] ceiling certified and n_0 = 4657117483
+    C for n >= n_0 (true (m_3M_3)^(1/4)) = 8993.00085509854
+    C for n >= n_0 (with 0.641949) = 8993.00416862320
+[OK ] C(n >= n_0) <= 8993.01
+    (n_0 + m)^(1/2) = 68243.0764766654
+[OK ] (n_0 + m)^(1/2) < 68243.1 and it is the maximum in (7.12)
+
+== Theorem G (unchanged decimals, '=' replaced by '<') ==
+    B_V (Theorem G, below) = 231.026995228128
+[OK ] B_V < 231.03
+[OK ] C = B_V (m M)^(1/4) <= 205.29
+
+ALL OK
