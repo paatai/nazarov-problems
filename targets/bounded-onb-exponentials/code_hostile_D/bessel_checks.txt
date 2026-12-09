@@ -1,0 +1,12 @@
+backward recurrence vs besselj: max error 6.68e-52
+Lemma R1/E stress test over n in {2..4096}, Lam/(theta(n+1)) in [1e-6, 1], 86 indices each:
+  min d_j (j+1)(j+2)/Lam = 0.5 at (2, '1e-6', 88) (must be > 0)
+  max d_j / (c' Lam/((j+1)(j+2))) = 0.999036 at (4096, '1', 4097) (must be <= 1)
+  min e_j (j+1)(j+2)(j+3)/Lam = 1.0 at (2, '1e-6', 88) (must be > 0)
+  max e_j / (c'' Lam/((j+1)(j+2)(j+3))) = 0.997291 at (4096, '1', 4097) (must be <= 1)
+  Lam*Delta_k in [1.0, 1.4520292] at (2, '1e-6', 85), (4096, '1', 4096); claimed [1, 1.4528]
+  Lam^2 (eps_(k+1)-eps_k) in [-0.156753, 1.0] at (4096, '1', 4096), (2, '1e-6', 85); claimed [-0.160706, 1]
+Lemma S(d): max relative |eps_k + d sigma_k/dLam| = 1.91e-51
+Lemma A on D(mu0) (boundary and interior samples): max|a_1| = 0.19666 (<= 1/4), max|w| = 0.26603 (<= 1/2), max |Q|/(|Lam'|/|mu+1|) = 0.67892 (<= 1)
+  (theta+rho)/(1-rho) = 0.899244 (sup of |Lam'|/|mu+1| on D, must be < 1)
+Lemma T: tau' in [1.0, 1.4470537] (claimed [1, 1.4528]); max |tau''| / (2 theta rho^-2 (nu+1)^-1) = 0.009074 (<= 1)

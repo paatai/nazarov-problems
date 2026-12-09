@@ -1162,6 +1162,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   every fixed m, all n, D: a C(m)-good pair (non-explicit; analytic continuation of J_{ν+1}/J_ν in ν via Worpitzky + Cauchy estimates), hence
   C(min(n,m)) by swapping; numerics: slow growth for m = n (1.69, 1.89, 2.19 at n = 32, 64, 128); missing: a bounded ONB of the remainder
   space for m ≍ n. Hostile D (bc-d9027b48…) and blind D (level 1, bc-32463230…; R1–R4) launched.
+  Hostile D (08:56 PT): no fatal or serious; items 1–5 (Lemma S, R1/R2 + node spacing, Thm 1 C = 8.88, Thm 2, Lemma E/HD₃/Thm 3) VALID; Thm 4,
+  Cor 4′, swap, numerics VALID WITH FIXES (citations DLMF 10.10.2, Worpitzky, Muldoon; kernel-density range); novelty: Thms 1–4 new. Blind D level 1
+  (09:55 PT): R1 proved (C = 177; qualitative), R4 proved (in the e^{iDx} normalisation, which implies my statement's e^{2πiDx} reading), R2, R3 not
+  reconstructed (missing ℓ¹ bound on remainder coefficients for D ≲ n). Level 2 launched (09:57 PT; blind_statements_D_level2.md: Lemmas S, R1,
+  H, E, HD₃, A, T, Z, HD_m statements).
 - flotation-homothety (N123, fourth pass): constructor D (bc-c4360804…): local rigidity near ellipses in C³ then C² (where does C⁴ enter
   Theorem C4? Proposition C′ already needs only C²).
   Constructor D done (09:53 PT; unaudited): C⁴ enters only via (E3), (E4); exact chord transport identities give C³ forms (‖λ²𝓔″‖ ≤ 1.635λd₃,
