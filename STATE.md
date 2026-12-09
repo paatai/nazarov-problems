@@ -1131,6 +1131,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   general fold height, δ² ≤ 0.0429 (stability 0.2743 vs stated 0.2772), proof of Corollary 4.3; blind's K bound off in the 7th digit (paper uses
   K ≤ 1.103); Lemma 3.5 exact computation l ≤ 200 (not needed for uniqueness); HNRZ unseen; some bibliography from memory); source, STATUS, code
   committed, main.pdf held back; paper audits launched.
+  Paper audits: 1 PASS WITH FIXES (11: B(201) digit, 0.2743 vs 0.2772, origin-symmetric ×2, abstract wording ×3, Remark 6.4 control, §8.1, §8.2,
+  Gardner attribution (2017 slides: star bodies), GN18); 2 PASS WITH FIXES (9, overlapping; state 0.2743; Theorem C bodies not C¹; Remark 6.4 range).
+  Revision 1 merged (08:51 PT; md5 3df6f501… / 1cc0446c…; 18 pp.); confirmations launched.
 - mps-inequality (N138, third pass): constructor C (bc-3be42929…): numerical/rigorous search for a counterexample at the critical length
   among sets with many non-integer gaps (a negative answer needs unboundedly many); otherwise extend Corollary E (k-independent constants).
   Constructor C done (06:57 PT; unaudited): no counterexample (large search; free optimum = tapered dilation, ratio to the integer case

@@ -1,0 +1,46 @@
+(a) Lemma 3.4 against eigenvectors of J_x in the J_z basis
+    max |overlap^2 - w_a w_b| over l <= 40: 1.1e-15
+(b) Lemma 3.5
+    exact: T_l^2 < 1.103^2 for all l <= 200: True; violations: []
+    max_(l<=200) T_l = T_200 = 1.090324630502123038726470603568304117714
+    max_(l<=400) T_l = T_400 = 1.090329711360835428208656635323303915163
+    T_l increasing along even l (l <= 400): True; along odd l: True
+    coth(pi/2) = 1.090331410727368230030012460946981259557; tanh(pi/2) = 0.9171523356672743463730929214426187753679
+    B(201) = 1.102967344159748431123715787004741837139
+    B(401) = 1.097219553193422513630723392711215612454
+    B(201) < 1.103: True; B(201) <= 1.102967 (blind's stated value): False
+    2 pi sqrt(1.103) = 6.598840399464609738554302022473727806387; 2 pi sqrt(coth(pi/2)) = 6.560835218159591181544557962799093668318
+    T_l <= B(l) for 201 <= l <= 400 (exact T_l): True
+(c) Remark 3.6
+    T_0 = 1.0
+    T_1 = 0.866025404
+    T_2 = 1.05830052
+    T_4 = 1.0782531
+    T_8 = 1.08667774
+    T_400 = 1.09032971
+    C_X' = 4 sqrt(pi(2 zeta(3/2)-1)) = 14.5725472058
+    (l+1) w_a w_b <= (4/pi) sqrt(1+|k|) for l <= 400 (with pi^2 < 9.8697): yes
+(d) Lemma 3.7
+    identity for 4a^2+2a+1 - (2a+1/2+3/(8(2a+1)))^2: residual 0
+    identity for f(a+1)/f(a) - 1: residual 0
+    g(a) = (32a^2+24a+7)/(16(2a+1)): residual 0
+    f(0) = 1.374447, f(400) = 1.00000039, decreasing on a <= 400: True
+    C_F = 1/(2 sqrt(2 pi)) = 0.19947114; 2 sqrt(2 pi) = 5.013257
+(e) Lemma 4.1
+    (1+2x)(1+x)^(-3/2) - 1 at x = 0.01: 0.0048890
+    analytic chain 4(q^2+r^2) + 2 sqrt(0.0049^2+0.0132^2) sqrt(q^2+r^2) + 0.0049^2 + 0.0066^2 at q^2+r^2 = 0.01: 0.04288360
+    max of (0.0049+|q|)^2 + (0.0066+2|r|)^2 on the disc: 0.04271524
+    numerical max of (k_s-1)^2+(d_psi k_s)^2 on p^2+p'^2 <= 0.01, q^2+r^2 <= 0.01: 0.0414767 (random interior samples: 0.0411171)
+(f) Theorem A, Remark 4.2
+    writer delta^2 = 0.0429: sqrt(K) delta <= 0.21752862, stability constant 0.27423678
+    blind delta^2 = 0.045356: sqrt(K) delta <= 0.22366866, stability constant 0.27716917
+    sqrt(2/pi) = 0.79788456
+    C_X'(0.1049+0.2066) = 4.5393485 vs 2 sqrt(2 pi) = 5.0132565
+    eta = 0.31800000000000006; 0.2125 C_X' eta = 0.98473988; 0.2125/(1-that) = 13.9252
+    computer-free stability constant 1/(2 sqrt(2pi) - C_X'(0.3115)) = 2.11011
+(g) Corollary 4.3
+    max over (0,1] of 2/((1+a)(2+a)) = 1.000000; of 2^a/((1+a)(2+a)) = 0.500000
+(h) Theorem C, (6.2)
+    a = 0.3: P = 7.6667, c_a = 10423.3, D_a = 83386.1, largest eta_0 allowed by (6.2) = 3.748e-07
+    a = 0.5: P = 5.0000, c_a = 1900.0, D_a = 15200.0, largest eta_0 allowed by (6.2) = 2.056e-06
+    a = 0.8: P = 3.5000, c_a = 462.4, D_a = 3699.5, largest eta_0 allowed by (6.2) = 8.447e-06

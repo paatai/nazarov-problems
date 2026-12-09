@@ -1,0 +1,24 @@
+required  R1    occurrences of old text in main.tex: 1 OK
+required  R2    occurrences of old text in main.tex: 1 OK
+required  R3    occurrences of old text in main.tex: 1 OK
+required  R4    occurrences of old text in main.tex: 1 OK
+required  R5    occurrences of old text in main.tex: 1 OK
+required  R6    occurrences of old text in main.tex: 1 OK
+required  R7    occurrences of old text in main.tex: 1 OK
+required  R8    occurrences of old text in main.tex: 1 OK
+required  R9    occurrences of old text in main.tex: 1 OK
+required  R10a  occurrences of old text in main.tex: 1 OK
+required  R10b  occurrences of old text in main.tex: 1 OK
+required  R10c  occurrences of old text in main.tex: 1 OK
+required  R11   occurrences of old text in main.tex: 1 OK
+optional  O1    occurrences of old text in main.tex: 1 OK
+optional  O2    occurrences of old text in main.tex: 1 OK
+optional  O3    occurrences of old text in main.tex: 1 OK
+optional  O4    occurrences of old text in main.tex: 1 OK
+optional  O5    occurrences of old text in main.tex: 1 OK
+optional  O6    occurrences of old text in main.tex: 1 OK
+optional  O7    occurrences of old text in main.tex: 1 OK
+optional  O8    occurrences of old text in main.tex: 1 OK
+optional  O9    occurrences of old text in main.tex: 1 OK
+all old texts unique: True
+fixed copy (all fixes) written to /tmp/csp_paper1_fixed_pkxfr__y/main.tex

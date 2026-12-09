@@ -1,0 +1,10 @@
+a=0.25, eta=0.01: main solve without invalid operations, diff=2.5e-15, NaN in profile: 0
+   control: NaN cells in profile 0/440, NaN values of P(s) 0/400, nanmax |P(s)-2pi| = 6.170e-01
+a=0.5, eta=0.01: main solve without invalid operations, diff=1.8e-15, NaN in profile: 0
+   control: NaN cells in profile 0/440, NaN values of P(s) 0/400, nanmax |P(s)-2pi| = 1.703e-01
+a=0.75, eta=0.01: main solve without invalid operations, diff=1.9e-15, NaN in profile: 0
+   control: NaN cells in profile 0/440, NaN values of P(s) 0/400, nanmax |P(s)-2pi| = 7.013e-02
+a=0.9, eta=0.005: main solve without invalid operations, diff=4.4e-16, NaN in profile: 0
+   control: NaN cells in profile 0/440, NaN values of P(s) 0/400, nanmax |P(s)-2pi| = 1.615e-02
+a=0.5, eta=0.05: main solve without invalid operations, diff=1.1e-15, NaN in profile: 0
+   control: NaN cells in profile 407/440, NaN values of P(s) 184/400, nanmax |P(s)-2pi| = 2.613e+00

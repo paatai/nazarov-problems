@@ -1,0 +1,23 @@
+(1) Lemma 3.5, exact rationals
+    T_l^2 < 1.103^2 for all l <= 200: True ; for all l <= 400: True
+    argmax_{l<=200} T_l = 200, T = 1.0903246305
+    argmax_{l<=400} T_l = 400, T = 1.0903297114
+    T_l increasing along even l (l<=400): True ; along odd l: True
+    coth(pi/2) = 1.0903314107, tanh(pi/2) = 0.9171523357
+    max_l<=400 T_l < coth(pi/2): True
+    B(201) = 1.1029673442  (< 1.103: True);  B(401) = 1.0972195532
+    B decreasing on 201..5000: True
+    T_l <= B(l) for 201<=l<=400: True
+    2 pi sqrt(1.103) = 6.59884040 ; 2 pi sqrt(coth(pi/2)) = 6.56083522
+    lower bound: (2/pi) sum_j 1/(1+4j^2) = 1.0903314107
+    T_0..T_8: T_0=1.000000, T_1=0.866025, T_2=1.058301, T_4=1.078253, T_8=1.086678 ; T_400 = 1.0903297
+(2) Wallis ratio identities hold symbolically: True True
+    (2.3) holds numerically for a <= 20000: True
+(3) Lemma 3.7 identities: square identity True ; g(a) forms agree True ; f ratio identity True
+    s_a >= 2/pi for sampled a <= 1e5 (mpmath): True ; s_a decreasing on the sample: True ; min a^2 (s_a - 2/pi) = 0.024818
+    s_0 = 1, s_1 = 0.661438, s_2 = 0.644425, 2/pi = 0.636620
+    C_F = 1/(2 sqrt(2 pi)) = 0.199471
+(4) Lemma 3.4 vs J_x eigenvectors (l <= 40): max |overlap^2 - w_a w_b| = 1.05e-15
+(5) C_X' = 4 sqrt(pi (2 zeta(3/2) - 1)) = 14.572547
+    (l+1) w_a w_b <= (4/pi) sqrt(1+|k|) for l <= 400: True
+    sup_{l<=400} sqrt(1+l(l+1)) sum w_a w_b/(1+|k|)^2 = 1.000000 <= (4/pi)(2 zeta(3/2)-1) = 5.379120
