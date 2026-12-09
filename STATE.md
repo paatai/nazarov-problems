@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 17:46 PT (= 01:46 UTC; hour ~70 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 17:47 PT (= 01:47 UTC; hour ~70 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -700,6 +700,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N120, N124, N131, N179, N217; N178/N179 Paper lines). NEEDS SYNC resolved in problems.yaml: N064/N068/N181/N211 "version 2 in preparation" → final;
   N116 "at least four" → "at least N (so at least four)" (as in the audited paper); N179 keeps "disproved" for its main question (a) but now says part (b)
   overlaps N178 and remains open.
+
+- 17:47 PT: new first pass on N053 (P094-Q1, STILL OPEN, catalog tractability medium; AD-regular purely unrectifiable measure with bounded z̄/z²
+  singular integral; target targets/ad-regular-zbar-kernel; bc-0246c7c5…). N056 stays paused (first-pass decision: nothing worth auditing).
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

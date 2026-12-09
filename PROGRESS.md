@@ -751,3 +751,4 @@
 - 2026-12-08 17:32 PT — checkpoint: report and combined-PDF dry runs OK (84 final papers, 1496 pp.); N123 constructor C (lower m) and a sheet-consistency QA launched.
 - 2026-12-08 17:33 PT — rademacher-exponent (N080): both confirmations of version 2, revision 1 PASS → paper version 2 FINAL (25 pp.; κ* ≤ 3).
 - 2026-12-08 17:46 PT — boundary-doubling-cones (N099): both confirmations of version 2, revision 1 PASS → paper version 2 FINAL (22 pp.; conical almost monotonicity, stratified Dini-conical domains).
+- 2026-12-08 17:47 PT — new first pass launched on N053 (AD-regular purely unrectifiable measure with bounded z̄/z² singular integral; STILL OPEN).
