@@ -1177,6 +1177,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   body) into an exact counterexample by a Newton–Kantorovich argument with explicit constants in an analytic (Gevrey/analytic-strip) class
   (Nash–Moser-lite; the tiny residual may close the scheme), computer-assisted; and a third pass on reflectionless-products (N060, half-line
   measures with growth between R^β and R^(1+β/2)).
+- Launched 09:17 PT (load back to 0.1): barker-larman-planar (N116) constructor E (bc-28cb302a…; L*₂ uniform truncation lemma first, then an
+  a-posteriori Nash–Moser with explicit constants; an exact counterexample would answer N116) and reflectionless-products (N060) third pass
+  (bc-0fc87e20…; half-line classification for intermediate growth, or a non-product reflectionless measure).
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
