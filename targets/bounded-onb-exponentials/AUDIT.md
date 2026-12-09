@@ -75,3 +75,31 @@ gives C = 2.86); **Lemma 3.3** (uniform bound for Jacobi–Anger partial sums); 
 D ≥ 1.56n). The numerical claims N1, N2 are corrected as above and are not part of the verified statements. NEW AS FAR AS WE CAN TELL.
 **N187 stays PARTIAL (stronger):** the general case and the two-cluster problem (D ≍ n) remain open. Paper: version 2 of
 `paper/bounded-onb-exponentials/` after the third pass (constructor C, running) reports.
+
+## Fourth pass (constructor D; `constructor_D.md`, md5 196a27c1d657a1a8e3b2a535fc985988, commit 70abe7d4)
+Target: the open two-cluster test case 𝓗(Ξ_{n,m,D}) = P_{n−1} ⊕ e_D P_{m−1}. Claims: **Theorem 1** (m = 2: a C-good pair with C = 8.88 for all n and
+D); **Theorem 2** (fixed m, |D| ≥ (1+ε)(n+m)/√2: explicit C(m, ε)); **Theorem 3** (m = 3: C = 5266 for all n and D); **Theorem 4** (every fixed m: a
+C(m)-good pair for all n and D, C(m) not explicit) and **Corollary 4′** (a C(min(n,m))-good pair, by the symmetry of the two clusters); the
+structure lemma S, node spacing (R1), Lemma H (dual-vector criterion), Lemma E, Proposition HD₃, Lemma A (Bessel ratio as an analytic function of
+the order via a continued fraction and Worpitzky's theorem), Lemma T, Lemma Z, Proposition HD_m; numerics (sups ≤ 1.69 for m ≤ 8; slow growth for
+m = n).
+- Hostile audit D (bc-d9027b48…, `audit_hostile_D.md`, md5 3b66114bb23a250bfa21946cb8ff4618), finished 08:56 PT: **no fatal or serious error**, every
+  constant reproduced in ball arithmetic. VALID: Lemma S, R1/R2 and node spacing, Theorem 1, Theorem 2, Lemma E / HD₃ / Theorem 3. VALID WITH FIXES:
+  §6.4 / Theorem 4 / Corollary 4′ / the swap, and the numerics (cite DLMF 10.10.2, Worpitzky's theorem and Muldoon's monotonicity theorem; the L = 3
+  kernel-density range is [0.60, 0.79]; numerical remarks understate the near-sharpness of the Bessel bounds). Novelty: Theorems 1–4 new as far as
+  we can tell. (It also noted that `blind_statements_D.md` wrote e^{2πiDx} for the paper's e_D = e^{iDx}.)
+- Blind reconstruction D (bc-32463230…, `blind_reconstruction_D.md`, md5 11b286d6b1cc31cd53effcbb7661796d): **level 1** (09:55 PT): R1 (Theorem 1)
+  proved with C = 177 (qualitative), R4 (Theorem 2) proved qualitatively, in the paper's e^{iDx} normalisation (which implies the e^{2πiDx} reading;
+  explicit constant for large D, and C = 10.72 for m = 2, ε ≥ 0.6541); R2, R3 not reconstructed (missing ℓ¹ bound on remainder coefficients for
+  D ≲ n). **Level 2** (10:12 PT; statements of Lemmas S, R1, H, E, HD₃, A, T, Z, HD_m from `blind_statements_D_level2.md`): every lemma proved
+  (Lemma A with the extra hypothesis ρ ≤ (1−θ)/2 = 0.1373, satisfied by the constructor's choice ρ = (1−θ)/3; Worpitzky gives convergence, a
+  contraction argument identifies the limit as the Bessel ratio; HD₃ with T_i ≤ 2.62, 13.39, 18.57); R2 proved with C = 2190 (the above-regime part
+  for n ≥ 25168, smaller n via the paper's (BE)); R3 proved (qualitative).
+
+## Coordinator's verdict, fourth pass (10:13 PT)
+**VERIFIED (hostile audit + blind reconstruction, levels 1–2), with the fixes of `audit_hostile_D.md` and the explicit hypothesis ρ ≤ (1−θ)/2 in
+Lemma A:** **Theorem 4 / Corollary 4′ — for every fixed m, the two-cluster space P_{n−1} ⊕ e_D P_{m−1} has a C(m)-good pair uniformly in n and D;
+hence a C(min(n,m))-good pair** (so a uniform bound can fail only when both clusters are large); Theorem 1 (m = 2, explicit C = 8.88; blind 177);
+Theorem 3 (m = 3, explicit C = 5266; blind 2190); Theorem 2 (fixed m, separated clusters, explicit C(m, ε)). NEW AS FAR AS WE CAN TELL. Open: the
+equal-cluster case m ≍ n (missing: a bounded orthonormal basis of the remainder space for m ≍ n; coefficient ℓ¹ norms grow like √n, so a proof must
+exploit cancellation; numerically slow growth). **N187 stays PARTIAL (stronger).** Paper: version 3 of `paper/bounded-onb-exponentials/`.

@@ -1,0 +1,5 @@
+/workspace/targets/bounded-onb-exponentials/code_blind_D/m2_check.py:32: RuntimeWarning: invalid value encountered in divide
+  q = J[nu + 1 - lo] / J[nu - lo]
+(S) theta=0.9 r=0.62679: q nonincreasing: True;  max of Lambda*d_nu / (2r^2/(1-r^2)) = 0.9796 (<=1 required)
+(S) max over sampled (n, Lambda, v) of ||a||_1/||a||_2 = 3.0573   (proved bound K <= 85.0)
+(P) min lambda_min over sampled (n, D) = 0.7192   (proved: >= 1 - (20/pi)F(0.57) = 0.1204); max Frobenius bound = 0.8796

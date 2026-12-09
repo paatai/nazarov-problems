@@ -1,3 +1,4 @@
+STATUS (2026-12-09 10:13 PT): fourth pass VERIFIED (hostile D + blind D levels 1–2): every fixed m gives a C(m)-good pair for P_{n−1} ⊕ e_D P_{m−1} uniformly in n, D (C(2) = 8.88, C(3) = 5266), hence C(min(n,m)); separated clusters explicit. N187 PARTIAL (stronger); open: m ≍ n.
 STATUS (2026-12-08 20:50 PT): VERIFIED (hostile + blind), two passes: progressions, separated sets, coarse lattices, limits, clusters with large gaps (first pass); Theorem B1 — a point of multiplicity n plus one point at any distance has a 3.31-good pair — with Lemma 3.3 (Jacobi–Anger partial sums) and Proposition B2 (second pass; AUDIT.md). N187 PARTIAL; open: the general case, two clusters at D ≍ n.
 # NOTE — bounded orthonormal bases of span{e^{iξ_j x}} after a bounded change of density (N187 = P054-Q1)
 

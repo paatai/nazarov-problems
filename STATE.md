@@ -1167,6 +1167,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (09:55 PT): R1 proved (C = 177; qualitative), R4 proved (in the e^{iDx} normalisation, which implies my statement's e^{2πiDx} reading), R2, R3 not
   reconstructed (missing ℓ¹ bound on remainder coefficients for D ≲ n). Level 2 launched (09:57 PT; blind_statements_D_level2.md: Lemmas S, R1,
   H, E, HD₃, A, T, Z, HD_m statements).
+  Blind D level 2 (10:12 PT): every lemma proved (Lemma A needs ρ ≤ (1−θ)/2, met by ρ = (1−θ)/3), R2 proved (C = 2190), R3 proved (qualitative).
+  **VERIFIED → N187 PARTIAL (stronger), fourth pass: every fixed m, uniformly in n, D** (10:13 PT; AUDIT.md; problems.yaml, sheet item (7), NOTE;
+  README rebuilt). Paper v3 writer launched.
 - flotation-homothety (N123, fourth pass): constructor D (bc-c4360804…): local rigidity near ellipses in C³ then C² (where does C⁴ enter
   Theorem C4? Proposition C′ already needs only C²).
   Constructor D done (09:53 PT; unaudited): C⁴ enters only via (E3), (E4); exact chord transport identities give C³ forms (‖λ²𝓔″‖ ≤ 1.635λd₃,

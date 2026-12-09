@@ -1,0 +1,15 @@
+m=2 n=    8  (S) max supK=1.7761 at D/(n+1)=0.000   (P) max supK=1.5132 at D/D0=1.26   min lambda_min=0.1993 at D/D0=1.00
+m=2 n=   32  (S) max supK=2.0488 at D/(n+1)=0.000   (P) max supK=1.8399 at D/D0=1.10   min lambda_min=0.1683 at D/D0=1.00
+m=2 n=  128  (S) max supK=2.2383 at D/(n+1)=0.000   (P) max supK=2.1750 at D/D0=1.05   min lambda_min=0.1465 at D/D0=1.00
+m=2 n=  512  (S) max supK=2.2703 at D/(n+1)=0.000   (P) max supK=2.6163 at D/D0=1.00   min lambda_min=0.1429 at D/D0=1.00
+m=2 n= 1024  (S) max supK=2.2619 at D/(n+1)=0.000   (P) max supK=2.5522 at D/D0=1.00   min lambda_min=0.1367 at D/D0=1.00
+m=3 n=    8  (S) max supK=2.0433 at D/(n+1)=0.478   (P) max supK=1.7353 at D/D0=1.26   min lambda_min=0.0667 at D/D0=1.00
+m=3 n=   32  (S) max supK=2.3172 at D/(n+1)=0.657   (P) max supK=2.0032 at D/D0=1.10   min lambda_min=0.0238 at D/D0=1.00
+m=3 n=  128  (S) max supK=2.5257 at D/(n+1)=0.000   (P) max supK=2.3814 at D/D0=1.00   min lambda_min=0.0221 at D/D0=1.00
+m=3 n=  512  (S) max supK=2.5590 at D/(n+1)=0.389   (P) max supK=3.0726 at D/D0=1.00   min lambda_min=0.0189 at D/D0=1.00
+m=3 n= 1024  (S) max supK=2.5465 at D/(n+1)=0.434   (P) max supK=2.8218 at D/D0=1.00   min lambda_min=0.0192 at D/D0=1.00
+m=4 n=    8  (S) max supK=2.2775 at D/(n+1)=0.000   (P) max supK=1.9417 at D/D0=1.26   min lambda_min=0.0241 at D/D0=1.00
+m=4 n=   32  (S) max supK=2.4716 at D/(n+1)=1.170   (P) max supK=2.2407 at D/D0=1.15   min lambda_min=0.0029 at D/D0=1.00
+m=4 n=  128  (S) max supK=2.6706 at D/(n+1)=1.014   (P) max supK=2.6348 at D/D0=1.00   min lambda_min=0.0037 at D/D0=1.00
+m=4 n=  512  (S) max supK=2.6770 at D/(n+1)=1.081   (P) max supK=3.0749 at D/D0=1.00   min lambda_min=0.0021 at D/D0=1.00
+m=4 n= 1024  (S) max supK=2.6894 at D/(n+1)=0.947   (P) max supK=2.8122 at D/D0=1.00   min lambda_min=0.0019 at D/D0=1.00

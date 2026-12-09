@@ -1,0 +1,12 @@
+theta=0.7254 r=0.4296560 beta=theta/r=1.688328 (2-theta r=1.688328) c'=0.860495 c_Delta=c'theta^2=0.452797 2r^2/(1-r^2)=0.452797
+kappa=r^2=0.184604  c''=3.066299  a_-=0.160706 (claimed 0.160706)  rho_max=(1-theta)/2=0.13730
+R1(a): max d_j (j+1)(j+2)/(c' Lambda) = 0.9961 (<=1);  min d_j/q_j = 8.026e-04 (>0)
+R1(b): max e_j (j+1)(j+2)(j+3)/(c'' Lambda) = 0.9891 (<=1); min e_j/d_j (first 120) = 1.781e-03 (>0)
+Lemma T(a)/R1(a): tau(k+1)-tau(k) in [1.00000, 1.44968]  (claimed [1, 1.4528])
+Lemma E: Lambda^2 (eps_(k+1)-eps_k) in [-0.14471, 1.00000]  (claimed [-0.160706, 1])
+HD_3 numerical sup T_i (node form)      = [0.4155 2.4941 4.3074]   (claimed <= 21.976, 91.913, 96.472)
+HD_3 numerical sup T_i (Bessel matrix)  = [0.3341 2.0587 3.7304]   (n <= 100; cross-check of Lemma S)
+max | |v^(i)_k| (matrix) - |v^(i)_k| (node form) | over n <= 100, first 60 k: 6.10e-05
+blind explicit bound: 1-[y] >= (1-a_-)/2 = 0.419647;  T_i <= [ 2.6189 13.3887 18.5646]
+below regime m=3: B_V = b_1.24 (sum (1+T_i)^2)^(1/2) = 41.5256;  C = max(b^(1/2), B_V (mM)^(1/4)) = 36.8988
+(with the claimed T_i: B_V = 231.028, C = 205.287)
