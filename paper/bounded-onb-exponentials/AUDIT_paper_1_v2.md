@@ -177,3 +177,31 @@ cases", which is not true of this one.
 - `run_two_cluster_subset.py`, `two_cluster_subset_output.txt` and `run_tc_*.log`: the two-cluster reruns.
 - `audit1_v2_checks.py`, `audit1_v2_checks_output.txt` and `run_audit1_v2_checks.log`: the independent checks.
 - `done_A.txt`, `done_B.txt` and `done_C.txt`: run markers.
+
+## Confirmation round (version 2, revision 1)
+
+Checked: source commit 6489b1d1, `main.tex` md5 `0ac9d8b1cddce863d3d1eb849e22dcd2` (the working-tree file equals the
+committed one), `main.pdf` md5 `4d49af7d1448479df3af4734e648260a` (working tree, not committed). Only text was diffed
+(`git diff 38c63e0f 6489b1d1 -- paper/bounded-onb-exponentials/main.tex`).
+
+### Verdict: **PASS**
+
+**The five fixes.** Each is resolved; every revised text occurs exactly once and no old text remains.
+
+1. **Fix 1 (claims about one fixed weight).**
+   - 1a, Remark 6.10(b), line 664, the other auditor's text: "is, numerically, not uniformly bounded (we do not prove this): in part~(6), the maximum of". Acceptable. The claim is labelled numerical and explicitly unproved, and the growth statement "it grows like \(n^{1/6}\)" now sits inside the same numerical sentence.
+   - 1b, §1.3, line 122: "The switch appears to be needed:". My exact text.
+2. **Fix 2 (the step to 3.7098 below the switch), lines 627 and 633.** My exact texts: \(r:=r_\theta=0.4296559\ldots\) and \(=3.709798\ldots<3.7098\). Both decimals are correct truncations (\(r_\theta=0.42965595896\ldots\), product \(3.70979895751\ldots\)), so the step can now be checked from the printed digits.
+3. **Fix 3 (description of Proposition 7.2).**
+   - Abstract, line 46: identical to my proposed text.
+   - §1.3, line 122, the other auditor's text: "a basis, bounded by \(4.6\) on \(I\), of the orthogonal complement of the first cluster in the span of both clusters, for the semicircle weight on \(3I\)". Acceptable and correct. The semicircle weight on \(3I=[-1,2]=I_3\) is \(W_3=W_0\), the weight of Proposition 7.2, and naming it makes "orthogonal complement" precise.
+4. **Fix 4 (§7, last paragraph, line 728).** My exact text. It is consistent with Proposition 7.2: there is a bound for all \(l<n\) exactly when \(D>\sqrt2\,n\), and none for \(l=n-1\) when \(D\le\sqrt2\,n\).
+5. **Fix 5 (Remark 6.10(a), line 662).** "\(n\in\{2,3,4,8,16,64,256,1024\}\)", exactly the values computed in part (5).
+
+**Nothing else changed.** The diff of `main.tex` is 7 lines changed (7 insertions, 7 deletions): lines 46, 122 (two edits), 627, 633, 662, 664 and 728, all listed above. The author line, `pdfauthor`, acknowledgment, statements, proofs and numbers elsewhere are unchanged. `REVISIONS.md` ("Version 2, revision 1") and `STATUS.md` describe these edits accurately.
+
+**Fresh build.** `main.tex` was copied to `/tmp/pa1v2r1_build` (md5 checked) and run through four `pdflatex` passes, all exiting 0.
+- The log is clean: no warnings, no undefined references, no over/underfull boxes, no rerun request.
+- `pdfinfo`: 18 pages, Author "Curated by Paata Ivanisvili", empty Creator/Producer. The working-tree `main.pdf` also has 18 pages and the same Author.
+
+Note: `main.pdf` revision 1 is still uncommitted; the committed `main.pdf` is the version-1 file.
