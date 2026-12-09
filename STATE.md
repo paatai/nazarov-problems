@@ -1382,6 +1382,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
   observation: every prism C × I over a planar symmetric convex body C (in particular every cylinder) is a fixed point of Π; conjecture in ℝ³:
   ellipsoids and such prisms only. Attack: bodies of revolution (one-variable functional equation), local rigidity near the cube / cylinders,
   zonoids, smooth bodies; numerics.
+  Constructor A done (14:07 PT; unaudited): [proved] (FP) ⟹ (P2) with c = |ΠK|/|K| (class reduction; not found stated); products of segments, planar
+  bodies and balls solve (FP) (prism constant 4); Weil's theorem for zonotopes/polytopes in every dimension via a matroid (Greene) argument (result known,
+  proof new); ℝ³ trichotomy for finitely many atoms (strictly convex / prism / mixed types); exclusions Z + C, Z + I, Z + C + I; bodies of revolution
+  solving (P2) are cylinders or strictly convex (new); cylinder repels strictly convex summands, rate in [√2, π/2]. [numerical] strictly convex bodies of
+  revolution: only ellipsoids. Missing Lemma S (strictly convex zonoid of revolution with ΠZ = diag(a,a,b)Z is an ellipsoid). Blind statements A (R1–R7);
+  hostile A and blind A launched.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

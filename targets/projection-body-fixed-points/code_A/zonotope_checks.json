@@ -1,0 +1,30 @@
+{
+ "prism_formula_max_rel_err": 4.463521134232047e-16,
+ "direction_counts": {
+  "cube": [
+   3,
+   3,
+   3
+  ],
+  "hex_prism": [
+   4,
+   4,
+   4
+  ],
+  "rhombic_dodecahedron(4 gen)": [
+   4,
+   6,
+   7
+  ],
+  "random5": [
+   5,
+   10,
+   20
+  ],
+  "prism+1 extra": [
+   5,
+   6,
+   7
+  ]
+ }
+}
