@@ -1099,6 +1099,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - central-section-perimeters (N114, Gardner Problem 7.6 existence: constant perimeters of central sections): note-writer + constructor A
   (bc-c126bb3c…). Mechanism: linearization = Funk transform (injective on even functions) ⟹ formal families trivial, finite-dimensional
   local theorem; attack the derivative loss for genuine local rigidity; bodies of revolution.
+  Constructor A done (06:56 PT; unaudited): Lemma X (X-ray transform on SS² gains ½ derivative, C_X = 14.57); Theorem A (C²-local
+  uniqueness: even ρ_1, ρ_2 with |∇ρ_i|, |∇²ρ_i| ≤ 0.1 min ρ and equal section perimeters coincide; stability; integration by parts along great
+  circles removes the derivative loss) ⟹ constant perimeter + ‖ρ/r − 1‖_{C²} ≤ 0.09 ⟹ ball (also local uniqueness for N115); C² families
+  trivial (analytic: Rusu 2008); Theorem B (bodies of revolution: C¹ or convex ⟹ ball); Theorem C (non-convex Lipschitz star bodies of
+  revolution near the ball with constant perimeters: convexity essential); missing: curvature control for convex Hausdorff-near solutions.
+  Hostile A (bc-a2fb6543…) and blind A (level 1, bc-4f7e10d9…; R1–R5) launched.
 - mps-inequality (N138, third pass): constructor C (bc-3be42929…): numerical/rigorous search for a counterexample at the critical length
   among sets with many non-integer gaps (a negative answer needs unboundedly many); otherwise extend Corollary E (k-independent constants).
 

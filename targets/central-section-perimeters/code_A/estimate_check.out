@@ -1,0 +1,22 @@
+== (I1), (I2): exactness of the integration-by-parts and first-variation formulas
+  max |N - int m f| = 1.54e-16  (max |N| = 4.36e-02)
+  max |finite-difference first variation - int rho kappa h| = 1.24e-09
+== (I3): (1/2) int (f_t)^2 = C[|grad f|^2 - det Hess f]
+  max coefficient error (degrees <= 16): 9.45e-12  (max coefficient: 6.20e+01)
+== (E): main estimate, single-degree random even f with ||f||_{C^2} = 0.02
+   k   ||f||_C1   ||f||_C2   ratio_C2 = ||P N||_{H^1/2}/(|f|_C2 |f|_L2)   ratio_C1 = .../(|f|_C1 |f|_L2)   ||R^-1 P N||_L2/(|f|_C2|f|_L2)
+    2  8.91e-03  2.00e-02      0.7835                                1.7578                     0.1535
+    4  5.14e-03  2.00e-02      0.9785                                3.8055                     0.1922
+    6  3.57e-03  2.00e-02      0.9863                                5.5245                     0.1943
+    8  2.86e-03  2.00e-02      0.9509                                6.6543                     0.1879
+   10  2.38e-03  2.00e-02      0.9325                                7.8395                     0.1851
+   12  1.95e-03  2.00e-02      1.0000                                10.2386                     0.1980
+   14  1.61e-03  2.00e-02      0.9577                                11.9007                     0.1900
+   16  1.46e-03  2.00e-02      0.9587                                13.0968                     0.1903
+   18  1.33e-03  2.00e-02      0.8725                                13.0768                     0.1735
+   20  1.11e-03  2.00e-02      0.9139                                16.4262                     0.1815
+== (E'): mixed frequencies f = a (Y_2 + Y_k), C^2 norm 0.02 (high-low interactions)
+  k=  6: ratio_C2 = 0.6744
+  k= 10: ratio_C2 = 0.6293
+  k= 14: ratio_C2 = 0.6394
+  k= 18: ratio_C2 = 0.6788

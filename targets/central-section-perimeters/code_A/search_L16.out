@@ -1,0 +1,9 @@
+L=16: dim V_L=152, circles=2592, M=80
+  delta=0.001 start=0: J=1.719e-04 ratio=0.8754 convex_margin=-0.000 |f|_C2-seminorm=1.069 top degree=16 (0.67) it=300 370.0s
+  delta=0.002 start=0: J=3.297e-04 ratio=0.8395 convex_margin=-0.000 |f|_C2-seminorm=1.127 top degree=16 (0.80) it=300 613.3s
+  delta=0.004 start=0: J=7.548e-04 ratio=0.9609 convex_margin=-0.000 |f|_C2-seminorm=1.209 top degree=14 (0.63) it=300 354.8s
+SUMMARY L=16 (convex bodies)
+  delta    min J      ratio=J/(|P_L(0)| delta)   convexity margin   C2-seminorm   dominant degree (mass)
+  0.001  1.719e-04   0.8754                     -0.000            1.069        16 (0.67)
+  0.002  3.297e-04   0.8395                     -0.000            1.127        16 (0.80)
+  0.004  7.548e-04   0.9609                     -0.000            1.209        14 (0.63)

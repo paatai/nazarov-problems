@@ -1,0 +1,11 @@
+(1)-(2): |<e_q^(1), e_0^(3)>|^2 vs beta_a beta_b, and sup_l (l+1)|d|^2 / sqrt(1+|q|)
+  max |overlap^2 - beta_a beta_b| over l<=40, all q: 5.08e-15
+  max over q<=40 of sup_l (l+1)|d|^2/sqrt(1+|q|) = 1.0000  (claimed bound 4/pi = 1.2732)
+  sample q -> sup_l (l+1)|d^l_q0|^2 : {0: np.float64(1.0), 1: np.float64(1.0), 2: np.float64(1.125), 4: np.float64(1.3672), 8: np.float64(1.7674), 16: np.float64(2.3791), 32: np.float64(3.2784), 40: np.float64(3.646)}
+  beta_j bounds hold for j<=2000: True True
+  max over l<=400 of (l+1) beta_a beta_b / sqrt(1+|q|) = 1.0000 <= 4/pi: True
+  Funk inversion constant C1 = sup_k 1/(2pi|P_k(0)|(1+k(k+1))^(1/4)) over even k<=4000: 0.1995  (limit 1/(2 sqrt(2pi)) = 0.1995)
+(3): direct quadrature of the X-ray transform vs 2pi <v,e0> <pi(g) e0, w>
+  max error: 1.35e-14
+(4): geometry of right multiplications
+  geodesic flow: True  fibre rotation: True  u = theta x tau, tau = u x theta: True

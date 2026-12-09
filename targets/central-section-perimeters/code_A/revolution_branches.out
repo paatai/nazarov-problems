@@ -1,0 +1,28 @@
+== z_star len_minus N = 0.5 0.05 400
+status: reached z_end
+max over 400 values of s in (0, 1.0000] of |per(s) - 2 pi| = 2.75e-06
+R range on [z*, 1.0000]: [0.8117, 1.0000]  sup|R-1| = 0.1883  min (zR)' = -1.1262  max|R'| = 3.995
+== z_star len_minus N = 0.5 0.05 1600
+status: reached z_end
+max over 400 values of s in (0, 1.0000] of |per(s) - 2 pi| = 1.74e-07
+R range on [z*, 1.0000]: [0.8117, 1.0000]  sup|R-1| = 0.1883  min (zR)' = -1.1235  max|R'| = 3.999
+== z_star len_minus N = 0.3 0.01 1600
+status: reached z_end
+max over 400 values of s in (0, 1.0000] of |per(s) - 2 pi| = 4.00e-07
+R range on [z*, 1.0000]: [0.9369, 1.0000]  sup|R-1| = 0.0631  min (zR)' = -1.0556  max|R'| = 6.662
+== z_star len_minus N = 0.5 0.01 1600
+status: reached z_end
+max over 400 values of s in (0, 1.0000] of |per(s) - 2 pi| = 5.74e-08
+R range on [z*, 1.0000]: [0.9604, 1.0000]  sup|R-1| = 0.0396  min (zR)' = -1.0364  max|R'| = 3.999
+== z_star len_minus N = 0.8 0.01 1600
+status: reached z_end
+max over 400 values of s in (0, 1.0000] of |per(s) - 2 pi| = 2.75e-09
+R range on [z*, 1.0000]: [0.9752, 1.0000]  sup|R-1| = 0.0248  min (zR)' = -1.0234  max|R'| = 2.500
+== z_star len_minus N = 0.5 0.002 1600
+status: reached z_end
+max over 400 values of s in (0, 1.0000] of |per(s) - 2 pi| = 1.42e-08
+R range on [z*, 1.0000]: [0.9925, 1.0000]  sup|R-1| = 0.0075  min (zR)' = -1.0080  max|R'| = 3.999
+== z_star len_minus N = 0.5 0.1 1600
+status: reached z_end
+max over 400 values of s in (0, 1.0000] of |per(s) - 2 pi| = 3.14e-07
+R range on [z*, 1.0000]: [0.6484, 1.0000]  sup|R-1| = 0.3516  min (zR)' = -1.1655  max|R'| = 3.999

@@ -1,0 +1,8 @@
+L=12: dim V_L=90, circles=1568, M=64
+  delta=0.001 start=0: J=2.162e-04 ratio=0.9585 convex_margin=+0.509 |f|_C2-seminorm=0.527 top degree=12 (0.89) it=109 25.8s
+  delta=0.001 start=1: J=2.169e-04 ratio=0.9617 convex_margin=+0.775 |f|_C2-seminorm=0.240 top degree=12 (0.99) it=312 69.4s
+  delta=0.001 start=2: J=2.162e-04 ratio=0.9585 convex_margin=+0.505 |f|_C2-seminorm=0.530 top degree=12 (0.89) it=174 43.2s
+  delta=0.002 start=0: J=3.926e-04 ratio=0.8702 convex_margin=+0.013 |f|_C2-seminorm=1.069 top degree=12 (0.74) it=66 31.0s
+  delta=0.002 start=1: J=3.926e-04 ratio=0.8702 convex_margin=+0.015 |f|_C2-seminorm=1.066 top degree=12 (0.74) it=43 9.4s
+  delta=0.002 start=2: J=3.926e-04 ratio=0.8702 convex_margin=+0.011 |f|_C2-seminorm=1.070 top degree=12 (0.74) it=44 9.9s
+  delta=0.005 start=0: J=8.951e-04 ratio=0.7936 convex_margin=-0.000 |f|_C2-seminorm=1.091 top degree=12 (0.92) it=600 296.1s
