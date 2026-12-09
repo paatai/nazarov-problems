@@ -1,5 +1,240 @@
 # Status — paper/reflectionless-products
 
+## Version 2: draft (awaiting two paper audits)
+
+- Version 2 is written in place (`main.tex`, `main.pdf`), dated 2026-12-09. Version 1 was FINAL (20 pp.), and its
+  record is kept unchanged below ("Version 1: FINAL").
+- Sources:
+  - `targets/reflectionless-products/AUDIT.md`, "Coordinator's verdict, second pass". VERIFIED: B1, B2, B3, B4 and B7.
+  - `constructor_B.md`.
+  - `audit_hostile_B.md`. Every fix is applied; see "Hostile fixes" below.
+  - `blind_reconstruction_B.md`. Several of its arguments are adopted.
+- Files:
+  - `main.tex`, md5 `6456fde1d20cd480114a2c12c71c446c`.
+  - `main.pdf`, md5 `d084f751d2a1cbeeb4feeaec2c0e9480`.
+  - **30 pp.** according to pdfinfo (version 1 had 20).
+- Build:
+  - Four pdflatex passes in a scratch directory; only `main.pdf` is copied back.
+  - No errors, no LaTeX warnings, and no undefined references or citations.
+  - No overfull boxes at all (so none over 5pt), and no underfull boxes.
+  - `\raggedbottom` is set from §9.3 (numerical checks) on. Under `\flushbottom` the irregular line heights of that
+    list made p. 29 an underfull vbox (badness 10000).
+- Unchanged from version 1:
+  - the title;
+  - the author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and pdfauthor "Curated by Paata Ivanisvili";
+  - the acknowledgment "This work was done with Grok Bot and Cursor agents.";
+  - no company names, e-mail addresses or affiliations.
+- No git writes.
+
+### Changes from version 1
+
+- **Abstract.** New sentences:
+  - $(x_d)_+^{(s-d+1)/2}dm_d$ is reflectionless, with the identity credited to the classical σ-harmonicity of $x_+^\sigma$;
+  - a hyperplane plus a density gives a reflectionless measure that is neither absolutely continuous nor singular;
+  - hyperplanes accumulating at a hyperplane;
+  - rigidity on a half-space under a moment condition, and constant field a.e. ⇒ Lebesgue.
+
+  The open questions in the last sentence are now: full support, growth rates on a half-space, and the ends of gaps.
+- **§1.4 (new) "Half-lines, mixed measures and full support".** Statements of Theorems I, J, K and L and
+  Proposition M, each with its consequence in $\mathbb R^d$ via Theorem A, and the comparison with Proposition G.
+  Subsections renumbered:
+  - old §1.4 (method) is now §1.5;
+  - old §1.5 (scope) is now §1.6;
+  - §1.7 Verification is a new subsection;
+  - Organization is now §1.8.
+
+  A comparison of the version 1 and version 2 `.aux` files confirms this: no label was removed, and the only
+  renumbered labels are these two subsections and those of old §8.
+- **§1.5 (method and credit).**
+  - The classical identity is credited: [BV, §2.4], [AV, (2.15)], [AV, Difference 2.8].
+  - "New as far as we can tell":
+    - the reflectionless reading of the classical identity;
+    - Theorem J (the balance of the Poisson-kernel density against an atom and a regular part);
+    - Theorems K and L;
+    - Proposition M "in this context", with Fall's theorem [Fa, Thm 1.1] also cited.
+  - The Poisson kernel is credited to [BGR].
+- **§1.6 Scope.** Updated: what is now proved; the open questions (full support, growth on a half-line, ends of gaps); the
+  growth conjecture.
+- **§1.7 Verification.** Two passes, each consisting of a hostile audit and a blind reconstruction.
+  - Lists what both checks confirmed in each pass.
+  - Lists what the reconstruction proved by its own arguments.
+  - States the two required corrections (attribution; relation of K to F).
+  - States that numerics, the conjecture and the heuristics are not proofs.
+- **Organization paragraph.** Updated.
+- **Remark 5.2(b) (`rem:F`).** Now refers to Theorem K for the half-line case.
+- **Remark 6.1(c) (`rem:G`, new part).** Proposition G ($t_+^{\beta/2-1}$, (H1) fails, not reflectionless) is consistent
+  with Theorem I ($t_+^{\beta/2}$, (H1) holds, reflectionless). These are the only two exponents with constant field on
+  $(0,\infty)$ (Lemma 8.3(c)).
+- **§8 (new) `sec:new`.** Full proofs, in six subsections:
+
+  | subsection | contents |
+  |---|---|
+  | 8.1 | Lemma 8.1 `lem:localcrit` (local pointwise criterion) and Lemma 8.2 `lem:derivative` ($W_\nu'=L\nu$, $L$ a positive multiple of $(-\Delta)^{\beta/2}$) |
+  | 8.2 | Lemma 8.3 `lem:powerfield` (closed form of $W_\gamma$, Beta form of $A(\gamma)$, zeros exactly at $\frac\beta2-1$ and $\frac\beta2$), Remark 8.4 `rem:classical`, proof of Theorem I |
+  | 8.3 | Lemma 8.5 `lem:screening` (Mellin proof), proof of Theorem J, Remark 8.6 `rem:J` |
+  | 8.4 | Lemma 8.7 `lem:Qmoment`, (8.8) `eq:ES`, Lemma 8.9 `lem:Egrowth`, proof of Theorem K, Remark 8.10 `rem:K` |
+  | 8.5 | Lemma 8.11 `lem:geometric`, proof of Theorem L, Remark 8.12 `rem:L` |
+  | 8.6 | proof of Proposition M (Fourier), Remark 8.13 `rem:M` (Fall's route) |
+
+- **Old §8 is now §9.** Its internal numbers are shifted by one section: Lemma 9.1 (gap), Lemma 9.2 (free field),
+  §9.2 mixed configurations, §9.3 numerical checks.
+  - Problems 1–5 keep their numbers. Problem 1 (full support) points to Proposition M as the partial answer.
+  - Problem 2 (half-line) is marked "answered".
+    - Negative answer: Theorems I, J (translated) and L.
+    - Positive results: Theorems F and K.
+  - Problem 3 (gaps) mentions Theorems C, D, L and J; in Theorem J's example the answer is yes (Remark 8.6(b)).
+  - Problem 4 (mixed) is marked "answered" by Theorem J. The v1 slab-and-atom numerics in §9.2 are kept only as evidence
+    for *periodic* mixed configurations.
+  - **New Problem 6** (growth on a half-line between $R^\beta$ and $R^{1+\beta/2}$) and **Conjecture 1** (= B6,
+    verbatim in substance): $\nu([0,R])=o(R^{1+\beta/2})$ ⇒ single atom.
+    - A sharpness remark follows, and the stronger question of whether $\nu([0,R])\ge cR^{1+\beta/2}$.
+    - The formal Mellin heuristic (record P5.1) is mentioned in one sentence, labelled "not rigorous … we do not use it".
+- **§9.3 numerics.** New items (i)–(k) cover Section 8; items (a)–(h) are those of version 1.
+- **Bibliography.** New entries [AV], [BGR], [BV] and [Fa], with DOIs checked against Crossref.
+- **Notation.** The self-similar group is called $G_\lambda$ (the record calls it $\Lambda_\lambda$), to avoid a clash
+  with $\Lambda$ in the proof of Theorem K.
+- Sections 2–7 are otherwise untouched, and the equation numbers of §§1–7 are unchanged.
+
+### Numbering map (second-pass records → paper)
+
+| record | paper |
+|---|---|
+| B1 (+ B1u, Lemma 1.1) | Theorem I (ii), (iii); Lemma 8.3; Remark 8.4 |
+| Lemma 2.1 (screening identity) | Lemma 8.5 |
+| B2 | Theorem J; Remark 8.6 |
+| B3 (+ Lemma 5.0 virial identity) | Theorem K; Lemmas 8.7, 8.9; Remark 8.10 |
+| B4, Lemma 4.1, Prop. 4.2 | Theorem L; Lemma 8.11 |
+| Prop. 4.4 / 4.4′ ($\kappa=\beta/2$) | Theorem L(iii) and Remark 8.12(a) |
+| N4 ($\kappa^*$ table, limit $\lambda\to1$) | Remark 8.12(b), §9.3(k) |
+| B7 | Proposition M; Lemma 8.2; Remark 8.13 |
+| B6 | Conjecture 1 (after Problem 6) |
+| P5.1 (Mellin obstruction, [sketch]) | one sentence after Conjecture 1, as an unproved heuristic |
+| R7b ([conditional]) | not included |
+| blind R1–R5 | Theorems I, J, K, L and Proposition M |
+
+### Hostile fixes (`audit_hostile_B.md`)
+
+- **S1 (attribution).** Applied in §1.5 and Remark 8.4. The identity is credited to the classical σ-harmonicity of
+  $x_+^\sigma$:
+  - [BV] Bucur–Valdinoci, *Nonlocal diffusion and applications*, §2.4 "An s-harmonic function";
+  - [AV] Abatangelo–Valdinoci, (2.15) for the half-space and Difference 2.8 for $x_+^{\sigma-1}$;
+  - the blow-up remark after [AV, (2.19)].
+
+  "What is new" is limited to the reflectionless reading.
+- **m1 (B3 must not "contain Theorem F").**
+  - §1.4 says Theorem K contains the case of Theorem F with support bounded on one side, "but not Theorem F itself".
+  - Remark 8.10(a) gives the comparison; Remark 5.2(b) was updated.
+- **m2 (B1u closure).** Both cases are closed in Lemma 8.3(c) and the proof of Theorem I(iii):
+  - $\gamma=\beta-1$: the logarithmic term;
+  - $\gamma<\frac\beta2-1$: the local argument of Lemma 8.1.
+- **m9 (B2 proof: "every point is admissible").** Applied in the proof of Theorem J.
+- **m5 (Lemma 5.0 needs $H(R)>0$).** The virial identity is stated as $E(S)=\Lambda H(S)$ for every $S>0$, with no
+  quotient. The proof of Theorem K uses $H(S)>0$ only for large $S$.
+- **m7 ("the exponents that occur").** §1.6 Scope and Problem 6 say "the examples known to us". P5.1 appears only as a
+  labelled heuristic.
+- **m3, m4, m6, m8.** Moot, because the material is not in the paper:
+  - m3: a typo in the constructor's second proof of B1, which is not used;
+  - m4: stale cross-references inside `constructor_B.md`;
+  - m6: R7b;
+  - m8: the crude `code_B` cross-checks, which are not cited.
+
+### Item table (who checked what)
+
+"Both" means the item, or an equivalent statement, was confirmed by the hostile audit and proved by the blind
+reconstruction. "New in the paper" means the formulation or argument was written for the paper and was checked by
+neither pass; it needs the paper audits.
+
+| item in v2 | both | hostile only | blind only | new in the paper |
+|---|---|---|---|---|
+| Theorem I(i), (ii): restricted growth, (H1), $W\equiv-\frac2{2-\beta}$ on $[0,\infty)$ | ✓ | | | |
+| Theorem I(iii): only $\gamma=\frac\beta2$ in $(-1,\beta)$ | ✓ (hostile with fix m2) | | | the write-up via Lemma 8.3(c) and Lemma 8.1 |
+| Lemma 8.3 closed form of $W_\gamma$ (Gamma form) | ✓ | | | Beta form of $A(\gamma)$ and its derivation (checked numerically, new script) |
+| Remark 8.4 / §1.5 attribution to classical σ-harmonicity | | ✓ (S1) | | exact references located for the paper |
+| Lemma 8.5 screening identity | ✓ | | | |
+| Theorem J, including uniqueness of $C=\frac{2-\beta}{2\beta}$ | ✓ (uniqueness proved by blind; hostile controls) | | | |
+| Remark 8.6(b) ($W\to$ const at the gap end 0) | | ✓ | | |
+| Remark 8.6(c) Poisson kernel credit [BGR] | | ✓ | | the [BGR] reference |
+| Theorem K (no (H1)) | ✓ | | | write-up of Lemma 8.9 (constants, choice of scales) |
+| Remark 8.10(a) relation of K and F | | ✓ (m1) | | |
+| Theorem L(i): (H1) iff $\kappa>\frac\beta2$ | ✓ ($\kappa>\frac\beta2$; failure at $\kappa=\frac\beta2$) | | | failure for $\kappa<\frac\beta2$ (same computation) |
+| Theorem L(ii): $\kappa\in(\beta,1+\beta)$ | ✓ (hostile: $[\beta,1+\beta)$) | | the open endpoint, $D(\beta)=1$ | |
+| Theorem L(iii), Remark 8.12(a) ($\kappa\le\beta$; $\kappa=\frac\beta2$) | ✓ | boundary defect $\propto g(0)$ (numerical) | | |
+| Remark 8.12(b): uniqueness and location of $\kappa^*$, $\kappa^*\to1+\frac\beta2$ | | uniqueness and location (numerical) | the limit $\lambda\to1$ (numerical) | the vague-limit consistency with Theorem I (remark only) |
+| Proposition M (Fourier proof) | ✓ (result) | | the Fourier proof | |
+| Remark 8.13 (Fall's route) | ✓ | | | |
+| Lemma 8.1 (local pointwise criterion) | | the idea (m2(b)) | | formulation as a lemma |
+| Lemma 8.2 ($W'=L\nu$) | ✓ (content) | | | the written proof |
+| Remark 6.1(c) consistency with Proposition G | | ✓ (noted) | | the remark |
+| Problem 6, Conjecture 1, stronger question | | | | ✓ (from the constructor; no proof claimed) |
+| §9.3(i)–(k) numerics | (i), (j): blind scripts; (k): both | (j), (k): pairing scripts | (k): limit scan | (i): Beta-form script |
+
+### Code (`code/`), new in version 2
+
+Each script below was copied from the second-pass record. The cited outputs are stored next to each script as
+`*_output.txt`. In each copied script, a one-line "Paper numbering" note was added to the docstring; this edit is
+comment-only and does not change any output.
+
+| file | provenance |
+|---|---|
+| `check_power_densities.py` | blind `check_R1.py`, plus part (c) from blind `pred_R1b.py` |
+| `check_atom_and_density.py` | blind `check_R2.py` |
+| `check_atom_and_density_pairing.py` | hostile `pairing_mixed.py` |
+| `check_geometric_hyperplanes.py` | blind `check_R4.py`, plus its `low_scan` and `limit_scan` |
+| `check_geometric_hyperplanes_pairing.py` | hostile `selfsimilar_check.py` |
+| `check_geometric_hyperplanes_boundary.py` | hostile `kappa_half_boundary.py`, with the import renamed |
+| `check_powerfield_beta_form.py` | **new** (md5 `1c0154bb122be7a1d1d3d00ec2d88263`; output md5 `8aeb5d0f147cb173edf316280b0ce7a0`) |
+
+What `check_powerfield_beta_form.py` finds:
+- the Beta and Gamma forms of $A(\gamma)$ agree up to $2.2\cdot10^{-29}$;
+- the Beta form agrees with quadrature up to $2.8\cdot10^{-16}$ at 20 of the 21 points, and up to $2.04\cdot10^{-9}$ at
+  $\gamma=0.2925$, $\beta=0.3$;
+- on $(-1,\beta-1)$ the agreement is $5.7\cdot10^{-29}$;
+- sign changes occur only at $\frac\beta2-1$, at the pole $\beta-1$, and at $\frac\beta2$.
+
+### References checked for version 2
+
+- **DOIs.** Checked against Crossref: [AV] 10.1007/978-3-030-18921-1_1; [BGR] 10.1090/S0002-9947-1961-0126885-4;
+  [BV] 10.1007/978-3-319-28739-3; [Fa] 10.1090/proc/13021 (arXiv:1407.5934).
+- **[AV] numbers.** Checked in the arXiv source of 1710.11567v3 (kept outside the repository):
+  - (2.15) is the half-space statement;
+  - (2.19) is followed by the blow-up sentence;
+  - Difference 2.8 "Explosive solutions" contains $x_+^{s-1}$.
+
+  The bibliography says that the numbers refer to arXiv v3.
+- **[Fa] Theorem 1.1.** Checked in the arXiv source: "Every s-harmonic function in $\mathbb R^N$ is affine, and constant
+  if $s\in(0,1/2]$."
+- **[BV].** The section "An s-harmonic function" is Section 3.4 of arXiv:1504.08292v10. "§2.4 of the book" is taken from
+  [AV]'s citation "Section 2.4 in [MR3469920]". The bibliography states both.
+
+### Consistency with version 1
+
+- Proposition G ($t_+^{\beta/2-1}dt$) and Theorem I ($t_+^{\beta/2}dt$) are consistent:
+  - both have constant field on $(0,\infty)$;
+  - only the second satisfies (H1) at 0, so only the second is reflectionless;
+  - this is explained in §1.4 and in Remark 6.1(c).
+- `targets/reflectionless-products/problem.tex` item (6), "a vanishing field is not enough", refers to Proposition G and
+  remains correct. It was not edited.
+
+### Flagged items (for the paper audits)
+
+1. [BV] §2.4 (book) ↔ §3.4 (arXiv v10) relies on [AV]'s citation. The printed book was not seen.
+2. [AV] "Springer INdAM Ser. 33" is not confirmed by Crossref metadata.
+3. Uniqueness of $\kappa^*$, its location in $(1+\frac\beta2,1+\beta)$ and the limit $\kappa^*\to1+\frac\beta2$ are
+   numerical only. The paper says so (Remark 8.12(b)).
+4. The Mellin heuristic (P5.1) appears only as one sentence marked non-rigorous. R7b is not included.
+5. New write-ups not checked by either pass:
+   - Lemma 8.1;
+   - the proof of Lemma 8.2;
+   - the Beta-form derivation in Lemma 8.3(a), (c);
+   - the scale-selection step in Lemma 8.9;
+   - Remark 6.1(c).
+6. Quadrature agreement for the Beta form is only $2.1\cdot10^{-9}$ at one point ($\gamma=0.2925$, $\beta=0.3$; hardest
+   endpoint singularity). Everywhere else it is $\le3\cdot10^{-16}$.
+7. Script docstrings still use the record names (R1–R5, B2–B4, "Proposition 4.4"), with a mapping line added.
+8. `\raggedbottom` from §9.3 on (layout only).
+
+## Version 1: FINAL (20 pp.) — record unchanged
+
 - Target: reflectionless-products (P111-Q2; problem N060).
   - The source is B. Jaye, F. Nazarov, M. C. Reguera and X. Tolsa, *The Riesz transform of codimension smaller than one
     and the Wolff energy*, Mem. Amer. Math. Soc. 266 (2020), no. 1293 (doi:10.1090/memo/1293), arXiv:1602.02821v2. The

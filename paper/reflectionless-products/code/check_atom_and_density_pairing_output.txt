@@ -1,0 +1,7 @@
+dps = 16
+beta=0.5: B2 measure: ell(g) = 5.7592819e-16   [int g dnu = 0.0, g(-1) = -0.197865]
+           control, regular coefficient x1.1: ell(g) = 0.0178957555   predicted -(f-1) m0 g(-1) = 0.0178957555
+           control, regular coefficient x0.0: ell(g) = -0.02700245087   predicted -(f-1) m0 g(-1) = -0.02700245087
+beta=0.8: B2 measure: ell(g) = 2.5326963e-15   [int g dnu = 0.0, g(-1) = -0.179817]
+           control, regular coefficient x1.1: ell(g) = 0.0123102042   predicted -(f-1) m0 g(-1) = 0.0123102042
+           control, regular coefficient x0.0: ell(g) = -0.0342870198   predicted -(f-1) m0 g(-1) = -0.0342870198
