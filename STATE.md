@@ -1170,6 +1170,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Blind D level 2 (10:12 PT): every lemma proved (Lemma A needs ρ ≤ (1−θ)/2, met by ρ = (1−θ)/3), R2 proved (C = 2190), R3 proved (qualitative).
   **VERIFIED → N187 PARTIAL (stronger), fourth pass: every fixed m, uniformly in n, D** (10:13 PT; AUDIT.md; problems.yaml, sheet item (7), NOTE;
   README rebuilt). Paper v3 writer launched.
+  Paper v3 drafted (10:49 PT; 28 pp.; md5 2da3a2b8… / 56d449f6…; clean build; flagged: Landau (not Muldoon) for fixed-argument monotonicity;
+  Borwein–Erdélyi now in proofs (not read); blind's constants quoted without proofs; C(m) non-explicit for m ≥ 4; √n ℓ¹ growth from n = 32, 64 only;
+  paper calls the fourth pass 'third'); source, STATUS, code committed, main.pdf held back; paper audits v3 launched.
 - flotation-homothety (N123, fourth pass): constructor D (bc-c4360804…): local rigidity near ellipses in C³ then C² (where does C⁴ enter
   Theorem C4? Proposition C′ already needs only C²).
   Constructor D done (09:53 PT; unaudited): C⁴ enters only via (E3), (E4); exact chord transport identities give C³ forms (‖λ²𝓔″‖ ≤ 1.635λd₃,

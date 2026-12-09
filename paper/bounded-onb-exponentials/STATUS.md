@@ -1,5 +1,101 @@
 # Status — paper/bounded-onb-exponentials
 
+## Version 3: draft (awaiting two paper audits)
+
+- Written 2026-12-09 in place of version 2 (`main.tex`, `main.pdf`). The records of version 2 (FINAL, 18 pp.) and of
+  version 1 are kept below, unchanged; their numbering is that of their versions.
+- `main.tex` md5 **2da3a2b86b75ce79c15c2a53352962f5**, `main.pdf` md5 **56d449f62bb49385d4b1ca21a49d8d0b**, **28 pp.**
+  (version 2, final: `main.tex` 0ac9d8b1cddce863d3d1eb849e22dcd2, `main.pdf` 4d49af7d1448479df3af4734e648260a, 18 pp.).
+- Answer: **N187 stays PARTIAL (stronger)**, as in `AUDIT.md`, "Coordinator's verdict, fourth pass" (10:13 PT). Open:
+  the general case and two large clusters (m ≍ n); the paper says so in the abstract, §1.4 ("We do not solve
+  Problem 1. …", unchanged), §8 (Problem 3, the missing lemma; last paragraph).
+- Written from `targets/bounded-onb-exponentials/`: `AUDIT.md` (fourth-pass verdict; md5
+  a385c974f2f561aa7bc55849ca80910b), `constructor_D.md` (md5 196a27c1d657a1a8e3b2a535fc985988), `audit_hostile_D.md`
+  (md5 3b66114bb23a250bfa21946cb8ff4618; fixes M1–M4 and M6 applied, M5 concerns a coordinator file),
+  `blind_reconstruction_D.md` (md5 11b286d6b1cc31cd53effcbb7661796d; levels 1 and 2), `blind_statements_D_level2.md`
+  (orientation).
+- Build: in /tmp, four pdflatex passes (pdfTeX, TeX Live 2023): no undefined references or citations, no multiply
+  defined labels. Overfull boxes: two remain, 2.05 pt (proof of Proposition 7.14) and 2.10 pt (Step 4 of the proof of
+  Proposition 7.19), none > 5 pt. A first build had five > 5 pt (54.0, 9.9, 32.0, 45.6, 86.6 pt); all were removed by
+  displaying the Bell recursion and the matrix A, and by rewording three paragraphs. Only `main.pdf` was copied back.
+- Unchanged: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}`, title and
+  short title, and the acknowledgment line "This work was done with Grok Bot and Cursor agents." pdfinfo: Author
+  "Curated by Paata Ivanisvili", Creator and Producer empty. A search of `main.tex`, `code/` and this file for company,
+  product and lab names and for e-mail addresses finds only the acknowledgment line (the `@` in `code/` are matrix
+  products). Normalisation e_D(x) = e^{iDx} throughout (§1.2 and the first paragraph of §7).
+
+### Changes from version 2
+1. Abstract: two sentences on the two-cluster results (constant depending only on min(n, m); 8.88 for m = 2, 5266 for
+   m = 3; explicit for |D| ≥ (1+ε)(n+m)/√2; the tools) and one on the open case (the missing lemma, the kernel
+   condition, slow numerical growth). MSC: 30B70 added; keywords: "Bessel functions, continued fractions".
+2. §1.3: Ξ_{n,m,D}; Theorems E, F, G, H (H(b) = Corollary 4′); a paragraph on the constructions and the method.
+3. §1.4: a credit and novelty paragraph (classical ingredients with references: DLMF 10.6.1–2, 10.10.2, Worpitzky [LW],
+   Sonin [Sz, §7.31]; monotonicity in the order known: Muldoon [Mu], Landau [La2, Theorem 2]; new as far as we can
+   tell: Lemma 7.4, the upper constants of Lemma 7.9, the polydisc bounds of Lemma 7.15, head domination).
+4. §1.5: "three passes"; the third pass (= the fourth pass of `AUDIT.md`) with the hostile audit and the blind
+   reconstruction at levels 1 and 2, the independent constants 177, 10.72, 2190 and T_i ≤ 2.62, 13.39, 18.57, and the
+   hypothesis ρ ≤ (1−θ)/2. §1.6: §7, the new scripts, the remarks with numerics.
+5. §7 (new), "Two clusters, one of them of fixed size": §7.1 Lemma 7.1 (reductions; (b) the N^{1/2}-good pair from
+   (1.1)), the construction and (7.2), Lemma 7.3 (λ_min and dual-vector criteria); §7.2 Lemma 7.4 (structure, Bell
+   polynomials), (7.5), Proposition 7.6 (moved from version-2 §7, Proposition 7.2, and extended from l < n to all
+   l ≥ 0); §7.3 (7.8), Lemma 7.9 (node spacing), Remark 7.10 (monotonicity; near-sharpness), Lemma 7.11 (Sonin);
+   §7.4 proof of Theorem E; §7.5 proof of Theorem F, (7.12); §7.6 Lemma 7.13, Proposition 7.14 (HD₃), proof of
+   Theorem G, the independent constants and the energy probe; §7.7 DLMF (10.10.2) and Worpitzky's theorem stated,
+   Lemma 7.15 (with 0 < ρ ≤ (1−θ)/2; ρ = (1−θ)/3 used), Lemmas 7.16, 7.17, Proposition 7.19 (HD_m), proof of Theorem H,
+   Remark 7.20 (numerics).
+6. §8 (was §7; Remark 7.1 → 8.1, Problem 2 and Table 1 keep their numbers): the definition of r_l now refers to §7 and
+   the copy of Proposition 7.2 is removed; "What is known" adds Theorems D–H and C̃(n); new paragraphs "Two large
+   clusters: what is missing" with Problem 3 (flat basis of the remainder space), the proved kernel bounds 9.49N and
+   51.7N, the numerical kernel ranges [0.60, 0.79] (L = 3, fixed per M1) and [1.32, 1.51] (L = 1.24); "Cancellation is
+   needed" (ℓ¹ norms roughly like n^{1/2}); "Numerical evidence for m = n" (1.60 → 2.74 for GS, 1.56–1.92 Löwdin,
+   1.68–1.69 with W_{1.24}, window maxima 1.69/1.89/2.19). Last paragraph: Problem 3 and the constants C(m).
+7. Bibliography: [La2], [LW], [Mu], [Sz] added.
+8. `code/`: copied from `code_D/` (`fixed_m_scan.py`, `equal_kernel.py`, `equal_l1.py`, `m2_checks.py`,
+   `hd3_and_sep.py`, `worpitzky_check.py`, `lemma_z_check.py`, `energy_m3_probe.py` and their 20 `.txt` outputs) and
+   from `code_hostile_D/` (`bessel_checks.py`, `consts.py`, `dual_gram.py` and their `.txt` outputs; not the `.log`
+   files); 46 files, 276 KB in total, all text, largest 16 KB. `consts.py`, `m2_checks.py` and `hd3_and_sep.py` were
+   re-run from a /tmp copy of `code/`; their outputs agree with the copied `.txt` files.
+
+### Numbering map (constructor_D → paper)
+Theorem 1 → Theorem E; Theorem 2 → Theorem F; Theorem 3 → Theorem G; Theorem 4 → Theorem H(a); Corollary 4′ →
+Theorem H(b); R0–R3 and the swap → Lemma 7.1 and the construction ((7.2)); Lemma H → Lemma 7.3(b); Lemma S → Lemma 7.4;
+`prop:remainders` → Proposition 7.6; R1 → Lemma 7.9; R2 → Lemma 7.11; Lemma E → Lemma 7.13; HD₃ → Proposition 7.14;
+Lemma A → Lemma 7.15; Lemma T → Lemma 7.16; Lemma Z → Lemma 7.17; HD_m → Proposition 7.19; numerics N, N′ → Remark 7.20
+and §8.
+
+### Items: checked by both / hostile only / blind only / new in the paper
+
+| Item (paper numbering) | Checked by |
+|---|---|
+| Theorem E (m = 2), qualitative; Theorem F, qualitative; Theorem G (m = 3) with some explicit constant; Theorem H(a), (b) | both |
+| Lemmas 7.3(b), 7.4, 7.9, 7.13, 7.15, 7.16, 7.17; Propositions 7.14, 7.19 | both (blind at level 2, from the statements) |
+| Lemma 7.1(a) and the construction (7.2); Lemma 7.3(a) | both (the blind used its own equivalent λ_min criterion) |
+| The constants 8.88 (Theorem E), 5266 (Theorem G), T_i ≤ 21.976, 91.913, 96.472 (Proposition 7.14) and the explicit C(m, ε) of (7.12) | hostile only |
+| Lemma 7.11 (Sonin) and its use in the proof of Theorem E; the kernel bounds 9.49N and 51.7N (§8); all numerics | hostile only |
+| The constants 177, 10.72 (m = 2, ε ≥ 0.6541), 2190, T_i ≤ 2.62, 13.39, 18.57 (quoted in §1.5 and after the proof of Theorem G, without proofs) | blind only |
+| The hypothesis ρ ≤ (1−θ)/2 in Lemma 7.15 | blind only (found there; stated in the paper) |
+| Lemma 7.15(b) at every point where all a_j have modulus ≤ 1/4 (not only on the polydisc), so that (d) applies at (μ+1, Λ′); holomorphy of Q via Montel/Vitali | new in the paper |
+| Lemma 7.15(c): identification of the limit with the Bessel ratio by a contraction argument (idea from the blind) | new in the paper (as written) |
+| Proposition 7.6 for all l ≥ 0 (version 2: l < n); Lemma 7.1(b) (N^{1/2}-good pair via (1.1), (2.1), Proposition 2.8) | new in the paper |
+| Remark 7.10: the fixed-argument monotonicity attributed to Landau [La2, Theorem 2], Muldoon's theorem stated as equal order and argument | new in the paper (correction of M3) |
+| Problem 3 (from the constructor's "missing lemma") | new in the paper (a question, nothing to verify) |
+
+### Flagged items
+1. Citations not read in the original: Muldoon [Mu] (statement quoted from [La2, §2]; bibliographic data from the
+   hostile audit, issue number omitted); Landau [La2, Theorem 2] read from a garbled text extraction and checked
+   numerically; Worpitzky's theorem cited as [LW, pp. 35–36] from secondary sources; Szegő [Sz, Theorem 7.31.1] from an
+   OCR copy; DLMF (10.17.3) not re-fetched. M3's attribution of the fixed-argument monotonicity to Muldoon was wrong:
+   Muldoon's theorem is about J_ν(ν)/J_{ν+1}(ν).
+2. The inequality (1.1) of [BE] now enters proofs (Lemma 7.1(b): finitely many n in Theorems F, G, H, and the overall
+   constant 5266 of Theorem G); [BE] was not read, its statement is taken from [NOT, (9)] as in version 2.
+3. The independent constants (177, 10.72, 2190, T_i ≤ 2.62, 13.39, 18.57) are quoted without proofs.
+4. n_1(m), T(m) and C(m) for m ≥ 4 are not explicit (stated in Remark 7.20(a) and §1.3).
+5. The explicit C(m, ε) of (7.12) was checked by the hostile audit only; the blind reconstruction gave it qualitatively.
+6. Numerics: the ℓ¹ growth "roughly like n^{1/2}" rests on n = m = 32, 64 only; the L = 3 kernel range uses one entry
+   at n = 192; the n = 128 window grid is incomplete (both as in `constructor_D.md`).
+7. The paper's "third pass" (§1.5) is the fourth pass of `AUDIT.md` (the third pass, `constructor_C.md`, was not audited
+   and is not used).
+
 ## Version 2: FINAL (2026-12-08 23:07 PT; both version-2 paper audits passed with fixes and both confirmed version 2, revision 1 with PASS: `AUDIT_paper_1_v2.md` and `AUDIT_paper_2_v2.md`, sections "Confirmation round (version 2, revision 1)"; `main.tex` md5 0ac9d8b1cddce863d3d1eb849e22dcd2, `main.pdf` md5 4d49af7d1448479df3af4734e648260a, 18 pp., source commit 6489b1d1). History: Version 2, revision 1 — awaiting confirmation by both paper auditors (2026-12-08 23:04 PT, revision by the coordinator: both v2 audits PASS WITH FIXES; applied audit 2's R1 (Remark 6.10(b) numerical), R2 (abstract and §1.3: complement of the first cluster), R3 (the eight n values), audit 1's fix 1b ("appears to be needed"), fix 2 (r_θ = 0.4296559…, product 3.709798…) and fix 4 (§7, bound not uniform in D/n; none for l = n−1 when D ≤ √2 n); `main.tex` md5 0ac9d8b1cddce863d3d1eb849e22dcd2, `main.pdf` md5 4d49af7d1448479df3af4734e648260a, 18 pp., four pdflatex passes, no warnings; see REVISIONS.md "Version 2, revision 1"). History: Version 2: draft (awaiting two paper audits)
 
 - Written 2026-12-09 in place of version 1 (`main.tex`, `main.pdf`). The record of version 1 (FINAL, 13 pp.) is kept

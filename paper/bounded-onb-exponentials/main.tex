@@ -38,12 +38,12 @@
 
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
 
-\subjclass[2020]{Primary 42C05; Secondary 42A05, 33C10, 42B20}
+\subjclass[2020]{Primary 42C05; Secondary 42A05, 33C10, 30B70, 42B20}
 
-\keywords{Exponential sums, uniformly bounded orthonormal bases, Christoffel function, orthogonal polynomials on the unit circle, Geronimus polynomials, Jacobi--Anger expansion, Calder\'on--Zygmund decomposition}
+\keywords{Exponential sums, uniformly bounded orthonormal bases, Christoffel function, orthogonal polynomials on the unit circle, Geronimus polynomials, Jacobi--Anger expansion, Bessel functions, continued fractions, Calder\'on--Zygmund decomposition}
 
 \begin{abstract}
-Nazarov, Oberlin and Thiele observed that the bad parts of their multi-frequency Calder\'on--Zygmund decomposition could be estimated with an orthonormal basis of $\operatorname{span}\{e^{i\xi_jx}\}_{j\le N}$, after an appropriate perturbation of the Hilbert space, here a bounded change of density on the tripled interval, that consists of functions bounded by a constant independent of $N$. They wrote that this is easy for well separated frequencies, that they could do it for well localized ones, and that they did not know a construction in general. We give such a construction for every arithmetic progression $\xi_j=\xi_0+j\delta$, of every step $\delta>0$ and every length $N$, with the absolute constant $(\pi/\sqrt3)^{1/2}$; a sharper choice of parameters gives $(9/8)^{1/4}$. The density is a Geronimus measure on a circular arc (the orthogonality measure of constant Verblunsky coefficients) transplanted to the tripled interval, and the basis consists of its orthonormal polynomials; the new ingredient is a bound for these polynomials on the middle third of the arc that is uniform in the length of the arc. We also treat unions of polynomial clusters separated by gaps of at least $4.6$ times the square of the largest cluster size, and, with the constant $3.31$, the space of polynomials of degree less than $n$ together with one more exponential $e^{iDx}$, for all $n$ and $D$; there the density is a semicircle law on an interval whose length depends on $D/n$, and the main estimate is a uniform bound for partial sums of the Jacobi--Anger expansion, proved by a contour shift. We give complete proofs with explicit constants of the separated case and of several known reductions, and isolate a basic open case, two clusters of $n$ frequencies at distance $D$ comparable to $n$. For $D\ge1.56n$ we construct a basis, bounded on the interval, of the orthogonal complement of the first cluster in the span of both clusters, but we cannot orthonormalise it with control; we report numerical evidence. The general question remains open.
+Nazarov, Oberlin and Thiele observed that the bad parts of their multi-frequency Calder\'on--Zygmund decomposition could be estimated with an orthonormal basis of $\operatorname{span}\{e^{i\xi_jx}\}_{j\le N}$, after an appropriate perturbation of the Hilbert space, here a bounded change of density on the tripled interval, that consists of functions bounded by a constant independent of $N$. They wrote that this is easy for well separated frequencies, that they could do it for well localized ones, and that they did not know a construction in general. We give such a construction for every arithmetic progression $\xi_j=\xi_0+j\delta$, of every step $\delta>0$ and every length $N$, with the absolute constant $(\pi/\sqrt3)^{1/2}$; a sharper choice of parameters gives $(9/8)^{1/4}$. The density is a Geronimus measure on a circular arc (the orthogonality measure of constant Verblunsky coefficients) transplanted to the tripled interval, and the basis consists of its orthonormal polynomials; the new ingredient is a bound for these polynomials on the middle third of the arc that is uniform in the length of the arc. We also treat unions of polynomial clusters separated by gaps of at least $4.6$ times the square of the largest cluster size, and, with the constant $3.31$, the space of polynomials of degree less than $n$ together with one more exponential $e^{iDx}$, for all $n$ and $D$; there the density is a semicircle law on an interval whose length depends on $D/n$, and the main estimate is a uniform bound for partial sums of the Jacobi--Anger expansion, proved by a contour shift. For two clusters, of $n$ and $m$ frequencies at distance $D$, we obtain a constant that depends only on $\min(n,m)$, uniformly in $D$; it is $8.88$ for $m=2$ and $5266$ for $m=3$, and it is given explicitly for every $m$ when $|D|\ge(1+\varepsilon)(n+m)/\sqrt2$. The main tools are a description of the second cluster as derivatives of the one-point case in the parameter $D$, expressed through Bell polynomials in ratios of Bessel functions, bounds for these ratios as functions of the order (via Worpitzky's theorem for continued fractions), and interpolation in the order. We give complete proofs with explicit constants of the separated case and of several known reductions, and isolate a basic open case, two clusters of $n$ frequencies at distance $D$ comparable to $n$. For it we state a missing lemma, the existence of a flat orthonormal basis of the part of the second cluster orthogonal to the first, show that its kernel condition holds, and report numerical evidence of slow growth of our bases. The general question remains open.
 \end{abstract}
 
 \maketitle
@@ -121,6 +121,29 @@ For every $n\ge1$ and every $D\in\R$, the multiset $\Xi_{n,D}$ consisting of the
 
 The basis is the Gram--Schmidt orthonormalisation of $1,x,\dots,x^{n-1},e_D$ with respect to a semicircle weight on an interval of length $L$ centred at $1/2$, with $L=1.24$ for $|D|\le1.17(n+1)$ and $L=3$ for larger $|D|$ (Section~\ref{sec:onepoint}). The switch appears to be needed: with one fixed semicircle weight the last basis function is, numerically, of size about $n^{1/6}$ on $I$ for some $D$ of order $n$ (Remark~\ref{rem:D}(b)). The main estimate is a bound, uniform in all parameters, for partial sums of the Jacobi--Anger expansion of $e^{i\Lambda\cos\phi}$ (Lemma~\ref{lem:JA}). The constant $3.31$ is not sharp: an independent proof gives $2.86$, and numerically the construction gives about $1.50$ (Remark~\ref{rem:D}(a)). By Lemma~\ref{lem:invariance}(i) the same holds for $e_\eta\cP_{n-1}\oplus\operatorname{span}\{e_{\eta+D}\}$. For two clusters of multiplicity $n$ at distance $D\ge1.56n$ the same estimate gives a basis, bounded by $4.6$ on $I$, of the orthogonal complement of the first cluster in the span of both clusters, for the semicircle weight on $3I$ (Proposition~\ref{prop:remainders}); what is missing for Problem~\ref{prob:two} is its orthonormalisation with control on $I$.
 
+The remaining results concern two clusters of arbitrary sizes at arbitrary distance. For $n,m\ge1$ and $D\in\R$ let $\Xi_{n,m,D}$ be the multiset consisting of the point $0$ with multiplicity $n$ and the point $D$ with multiplicity $m$; for $D\ne0$, $\cH(\Xi_{n,m,D})=\cP_{n-1}\oplus e_D\cP_{m-1}$, and $\Xi_{n,1,D}=\Xi_{n,D}$.
+
+\begin{thmL}{E}\label{thm:E}
+For every $n\ge1$ and $D\in\R$, $\Xi_{n,2,D}$ has a $C$-good pair with $C=8.88$.
+\end{thmL}
+
+\begin{thmL}{F}\label{thm:F}
+Let $m\ge1$ and $\varepsilon>0$. There is an explicit constant $C(m,\varepsilon)$, given in \eqref{eq:CF}, such that for all $n\ge1$ and all real $D$ with $|D|\ge(1+\varepsilon)(n+m)/\sqrt2$, $\Xi_{n,m,D}$ has a $C(m,\varepsilon)$-good pair.
+\end{thmL}
+
+\begin{thmL}{G}\label{thm:G}
+For every $n\ge1$ and $D\in\R$, $\Xi_{n,3,D}$ has a $C$-good pair with $C=5266$.
+\end{thmL}
+
+\begin{thmL}{H}\label{thm:H}
+\begin{enumerate}
+\item[(a)] For every $m\ge1$ there is $C(m)<\infty$ such that for all $n\ge1$ and $D\in\R$, $\Xi_{n,m,D}$ has a $C(m)$-good pair.
+\item[(b)] Let $\tilde C(k)=\max_{j\le k}C(j)$. For all $n,m\ge1$ and $D\in\R$, $\Xi_{n,m,D}$ has a $\tilde C(\min(n,m))$-good pair.
+\end{enumerate}
+\end{thmL}
+
+So a uniform bound for two clusters can fail, if at all, only when both clusters are large; Problem~\ref{prob:two} is the case $m=n$. The constructions are those of Theorem~\ref{thm:D}: the weight is $W_{1.24}$ for $|D|\le1.17(n+1)$ and $W_3$ otherwise, and the basis is the Chebyshev block followed by an orthonormal basis of the part $V$ of $e_D\cP_{m-1}$ orthogonal to $\cP_{n-1}$. The key observation (Lemma~\ref{lem:structure}) is that the coefficients of the elements of $V$ in the Chebyshev basis are derivatives, in the parameter $\Lambda=LD/2$, of the coefficients $\gamma_k$ of the one-point remainder; by Fa\`a di Bruno's formula they are $\gamma_k$ times Bell polynomials in $\sigma_k=k/\Lambda-J_{k+2}(\Lambda)/J_{k+1}(\Lambda)$ and its derivatives. Below the switching point $\Lambda\sigma_k$ behaves like an interpolation node with spacing between $1$ and $1.453$ (Lemma~\ref{lem:spacing}), and the dual vectors of the first $m$ coefficients have geometrically decaying tails (Propositions~\ref{prop:HD3} and~\ref{prop:HDm}); for general $m$ this rests on the continuation of $J_{\nu+1}(\Lambda)/J_\nu(\Lambda)$ to complex orders $\nu$ by a continued fraction, with bounds on polydiscs of radius proportional to $\nu$ (Lemma~\ref{lem:contfrac}). Above the switching point the Gram matrix of the remainders is bounded below by Sonin's energy argument ($m=2$) or by non-stationary phase (Theorem~\ref{thm:F}), and the remainders are bounded by Proposition~\ref{prop:remainders}. The constants $C(m)$ of Theorem~\ref{thm:H} are effective but not computed for $m\ge4$, and $5266$ in Theorem~\ref{thm:G} comes from Theorem~\ref{thm:F}; numerically the bases of the proofs are bounded on $I$ by $1.69$ for all computed $m\le8$, giving good-pair constants at most $1.50$ (Remark~\ref{rem:fixedm}).
+
 \subsection{What is new and what is known}\label{subsec:credits}
 Theorem~\ref{thm:A} is new as far as we can tell. The objects it uses are classical: the measure with constant Verblunsky coefficients and its orthonormal polynomials (the Geronimus polynomials) go back to Geronimus \cite{Ge} and are studied in \cite{GNV,Go}, \cite[Example~1.6.12]{Si1} and \cite{Sm}; the formula for the polynomials that we use is \cite[Theorem~3.1]{Sm}. We include short proofs of these classical facts (Lemmas~\ref{lem:geronimus} and~\ref{lem:formula}) to fix normalisations. What is new, as far as we can tell, is the choice of the arc so that the support of the measure is exactly the image of $3I$, the bound on the middle third that is uniform in the length of the arc (Lemma~\ref{lem:bounds}; the bound \cite[(21)]{GNV} has an unspecified constant and a majorant of order $\delta^{-1}$ on the middle third), and the observation that this answers the question of \cite{NOT} for all arithmetic progressions. The localized case claimed in \cite{NOT} contains a progression of step $\delta$ only when $(N-1)\delta\le C_\epsilon N^{1-\epsilon}$, i.e.\ $\delta\lesssim C_\epsilon N^{-\epsilon}$, and the separated case only when $\delta>2\pi$ (reading the separation in the normalisation $e^{2\pi i\xi x}$) or $\delta>1$ (the literal reading of Remark~\ref{rem:literal}); Theorem~\ref{thm:A} covers all steps $\delta>0$ with one constant.
 
@@ -128,13 +151,15 @@ Theorem~\ref{thm:B} is the separated case of \cite{NOT}, which they call easy. W
 
 Theorem~\ref{thm:D} and Lemma~\ref{lem:JA} are new as far as we can tell. The ingredients of the proof of Theorem~\ref{thm:D} are classical: the expansion of $e^{i\Lambda t}$ in Chebyshev polynomials of the second kind, a Sturm comparison for Bessel's equation, the recurrence of the Bessel functions and Watson's inequality. The bounds for truncations of the Jacobi--Anger expansion that we found concern the opposite regime, in which the number of terms exceeds the argument and the tail is small; Lemma~\ref{lem:JA} bounds the partial sums uniformly at angles $\phi$ where the summation range stays below $\Lambda\sin\psi$ for $\psi$ near $\phi$. Its proof, a Cauchy integral with an outward shift of the contour, is standard and elementary. Proposition~\ref{prop:remainders} is a direct consequence of Lemma~\ref{lem:JA}.
 
+Theorems~\ref{thm:E}--\ref{thm:H} are new as far as we can tell; we found no earlier uniform bounds for two polynomial clusters at distance of order $n$. Their ingredients are classical: the Bessel recurrences \cite[(10.6.1), (10.6.2)]{DLMF} and the Riccati equation for $J_{\nu+1}/J_\nu$ that they imply, the continued fraction \cite[(10.10.2)]{DLMF}, Worpitzky's theorem \cite[pp.~35--36]{LW}, Sonin's energy argument \cite[\S7.31]{Sz}, Cauchy estimates, Montel's theorem, Fa\`a di Bruno's formula, Lagrange and Newton interpolation, and integration by parts. The monotonicity of $J_{\nu+1}(x)/J_\nu(x)$ in $\nu$, which gives the lower bounds in Lemmas~\ref{lem:spacing} and~\ref{lem:node}, is known (Muldoon \cite{Mu}, Landau \cite[Theorem~2]{La2}; Remark~\ref{rem:monotone}). What is new, as far as we can tell, is the description of the remainders of the second cluster as $\Lambda$-derivatives of the one-point remainder (Lemma~\ref{lem:structure}); the upper bounds, with explicit constants $c'$, $c''$ and $c_\Delta$ that are attained asymptotically, for the first and second differences of $J_{\nu+1}(\Lambda)/J_\nu(\Lambda)$ in $\nu$ in the range $\Lambda\le\theta(n+1)$ (Lemma~\ref{lem:spacing}); the bounds for its continuation to complex orders on polydiscs of radius proportional to $\nu$, uniformly up to $\Lambda\le\theta\nu$ (Lemma~\ref{lem:contfrac}); and the head-domination criterion through dual vectors (Lemma~\ref{lem:criteria}(b), Propositions~\ref{prop:HD3} and~\ref{prop:HDm}).
+
 We do not solve Problem~\ref{prob:main}. Its general case, the localized case of \cite{NOT} beyond arithmetic progressions, and the two-cluster case of Problem~\ref{prob:two} below remain open.
 
 \subsection{Verification}\label{subsec:verification}
-The results were checked in two passes, each consisting of an adversarial audit, which tried to break the statements and their proofs, and an independent blind reconstruction, which proved the statements from their formulations alone, without access to the proofs. In the first pass both checks confirmed Theorems~\ref{thm:A} and~\ref{thm:B}, Propositions~\ref{prop:limits}, \ref{prop:poly} and~\ref{prop:lattice}, and the version of Theorem~\ref{thm:C} with gaps of order $n_*^{9/4}$ (Remark~\ref{rem:landau}(a)). Theorem~\ref{thm:C} itself was checked by the audit only (the reconstruction proved it with gaps of at least $8n_*^2$), and the constant $(9/8)^{1/4}$ of Proposition~\ref{prop:sharp}, with Lemmas~\ref{lem:bounds}(b) and~\ref{lem:transplant}(iv), comes from the reconstruction only; one of the two independent auditors of the first version of this paper checked these four items again. In the second pass both checks confirmed Theorem~\ref{thm:D}, Lemma~\ref{lem:JA} and Proposition~\ref{prop:remainders}. The audit found that a parameter and several decimal bounds in the first written proof of Theorem~\ref{thm:D} were wrong, and it confirmed the constant $3.31$ after correcting them; the corrected values are used here. The reconstruction proved Theorem~\ref{thm:D} with the constant $2.86$, partly by different arguments; Lemma~\ref{lem:identity} and Lemma~\ref{lem:besselratio}(b) were checked by the audit only. The numerical statements are evidence and are not among the verified statements, and the heuristics are not proofs.
+The results were checked in three passes, each consisting of an adversarial audit, which tried to break the statements and their proofs, and an independent blind reconstruction, which proved the statements without access to the proofs. In the first pass both checks confirmed Theorems~\ref{thm:A} and~\ref{thm:B}, Propositions~\ref{prop:limits}, \ref{prop:poly} and~\ref{prop:lattice}, and the version of Theorem~\ref{thm:C} with gaps of order $n_*^{9/4}$ (Remark~\ref{rem:landau}(a)). Theorem~\ref{thm:C} itself was checked by the audit only (the reconstruction proved it with gaps of at least $8n_*^2$), and the constant $(9/8)^{1/4}$ of Proposition~\ref{prop:sharp}, with Lemmas~\ref{lem:bounds}(b) and~\ref{lem:transplant}(iv), comes from the reconstruction only; one of the two independent auditors of the first version of this paper checked these four items again. In the second pass both checks confirmed Theorem~\ref{thm:D}, Lemma~\ref{lem:JA} and Proposition~\ref{prop:remainders}. The audit found that a parameter and several decimal bounds in the first written proof of Theorem~\ref{thm:D} were wrong, and it confirmed the constant $3.31$ after correcting them; the corrected values are used here. The reconstruction proved Theorem~\ref{thm:D} with the constant $2.86$, partly by different arguments; Lemma~\ref{lem:identity} and Lemma~\ref{lem:besselratio}(b) were checked by the audit only. In the third pass, for Section~\ref{sec:twoclusters}, the audit found no error in Theorems~\ref{thm:E}--\ref{thm:H} and in the lemmas of Section~\ref{sec:twoclusters}; it asked for references for \cite[(10.10.2)]{DLMF}, for Worpitzky's theorem, for the classical monotonicity in the order and for Sonin's argument in Lemma~\ref{lem:sonine}, and for corrections of numerical remarks; these are made here. The reconstruction was done at two levels. At the first level, given only the statements of the theorems, it proved Theorem~\ref{thm:E} with the constant $177$ instead of $8.88$, and Theorem~\ref{thm:F} with a finite constant that it made explicit only for large $\Lambda=3D/2$ (and, for $m=2$ and $\varepsilon\ge0.6541$, for all $n$, with the constant $10.72$). At the second level, given in addition the statements of Lemmas~\ref{lem:criteria}(b), \ref{lem:structure}, \ref{lem:spacing}, \ref{lem:omega}, \ref{lem:contfrac}, \ref{lem:node} and~\ref{lem:bell} and of Propositions~\ref{prop:HD3} and~\ref{prop:HDm}, without proofs, it proved all of them, Proposition~\ref{prop:HD3} with the smaller bounds $T_i\le2.62,\ 13.39,\ 18.57$, Theorem~\ref{thm:G} with the constant $2190$, and Theorem~\ref{thm:H}; it found that Lemma~\ref{lem:contfrac} needs the hypothesis $\rho\le(1-\theta)/2$, which is stated here (we use $\rho=(1-\theta)/3$). The constants $8.88$ and $5266$ were checked by the audit only. The numerical statements are evidence and are not among the verified statements, and the heuristics are not proofs.
 
 \subsection{Organisation}
-Section~\ref{sec:prelim} contains reductions and tools. Section~\ref{sec:easy} treats polynomials, coarse lattices and separated frequencies (Theorem~\ref{thm:B}). Section~\ref{sec:AP} proves Theorem~\ref{thm:A}, Section~\ref{sec:clusters} proves Theorem~\ref{thm:C}, Section~\ref{sec:onepoint} proves Theorem~\ref{thm:D}, and Section~\ref{sec:open} discusses the open two-cluster case, with bounded remainders for the second cluster at distance $D\ge1.56n$ (Proposition~\ref{prop:remainders}) and numerical evidence. The numerical values quoted in Remarks~\ref{rem:A}, \ref{rem:landau} and~\ref{rem:D}, after Lemma~\ref{lem:JA} and in Section~\ref{sec:open} come from short scripts in the directory \texttt{code/} that accompanies this paper; no proof depends on them. The script \texttt{check\_one\_point.py} also verifies the decimal inequalities in the proofs of Theorem~\ref{thm:D} and Proposition~\ref{prop:remainders} with ball arithmetic.
+Section~\ref{sec:prelim} contains reductions and tools. Section~\ref{sec:easy} treats polynomials, coarse lattices and separated frequencies (Theorem~\ref{thm:B}). Section~\ref{sec:AP} proves Theorem~\ref{thm:A}, Section~\ref{sec:clusters} proves Theorem~\ref{thm:C}, Section~\ref{sec:onepoint} proves Theorem~\ref{thm:D}, Section~\ref{sec:twoclusters} proves Theorems~\ref{thm:E}--\ref{thm:H}, with bounded remainders for the second cluster at distance $D\ge1.56n$ (Proposition~\ref{prop:remainders}), and Section~\ref{sec:open} discusses the open case of two large clusters, with numerical evidence. The numerical values quoted in Remarks~\ref{rem:A}, \ref{rem:landau}, \ref{rem:D}, \ref{rem:monotone} and~\ref{rem:fixedm}, after Lemma~\ref{lem:JA}, after the proofs of Theorems~\ref{thm:F} and~\ref{thm:G}, and in Section~\ref{sec:open} come from short scripts in the directory \texttt{code/} that accompanies this paper; no proof depends on them. The scripts \texttt{check\_one\_point.py}, \texttt{m2\_checks.py}, \texttt{hd3\_and\_sep.py} and \texttt{consts.py} also verify the decimal inequalities in the proofs of Theorems~\ref{thm:D}--\ref{thm:G} and Proposition~\ref{prop:remainders} with ball arithmetic.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -666,6 +691,347 @@ In both cases $C<3.31$.
 (c) By Lemma~\ref{lem:invariance}(i), Theorem~\ref{thm:D} gives the same constant for $e_\eta\cP_{n-1}\oplus\operatorname{span}\{e_{\eta+D}\}$, $\eta\in\R$.
 \end{remark}
 
+\section{Two clusters, one of them of fixed size}\label{sec:twoclusters}
+
+For $n,m\ge1$ and $D\in\R$ let $\Xi_{n,m,D}$ be the multiset consisting of the point $0$ with multiplicity $n$ and the point $D$ with multiplicity $m$. For $D\ne0$, $\cH(\Xi_{n,m,D})=\cP_{n-1}\oplus e_D\cP_{m-1}$ with $e_D(x)=e^{iDx}$, and $\Xi_{n,1,D}=\Xi_{n,D}$ is the multiset of Theorem~\ref{thm:D}. In this section we prove Theorems~\ref{thm:E}--\ref{thm:H}. Decimal values are rounded; the inequalities between them are verified with ball arithmetic by the scripts \texttt{m2\_checks.py}, \texttt{hd3\_and\_sep.py} and \texttt{consts.py} in \texttt{code/}.
+
+\subsection{Reductions and the construction}
+
+\begin{lemma}\label{lem:reduce2}
+\begin{enumerate}
+\item[(a)] $\Xi_{n,m,0}$ has a $1$-good pair. If $\Xi_{n,m,D}$ has a $C$-good pair, then so do $\Xi_{n,m,-D}$ and $\Xi_{m,n,-D}$.
+\item[(b)] Every multiset of $N$ real points has an $N^{1/2}$-good pair.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\Xi_{n,m,0}$ is the point $0$ with multiplicity $n+m$ (Proposition~\ref{prop:poly}). Since $\Xi_{n,m,-D}=-\Xi_{n,m,D}$ and $\Xi_{m,n,-D}=\Xi_{n,m,D}-D$, Lemma~\ref{lem:invariance}(ii) and~(i) apply. (b) For a set $\Xi$ of $N$ points, \eqref{eq:BE} says that $K_{\one_{3I}}(x,x)\le N$ for $x\in I$, so by \eqref{eq:kernel} every orthonormal basis of $\cH(\Xi)$ in $L^2(3I)$ is bounded by $N^{1/2}$ on $I$. A multiset is a limit of sets, so by Proposition~\ref{prop:limits}, applied with the fixed weight $\one_{3I}$, it has an orthonormal basis in $L^2(3I)$ bounded by $N^{1/2}$ on $I$, and Remark~\ref{rem:fixed} gives an $N^{1/2}$-good pair.
+\end{proof}
+
+Part~(b) is the only place where \eqref{eq:BE} enters our proofs. It is used for finitely many $n$ (depending on $m$) in the proofs of Theorems~\ref{thm:F}--\ref{thm:H}.
+
+\emph{The construction.} Let $D>0$ and $L\in\{1.24,3\}$, and use the notation of Section~\ref{sec:onepoint} ($t=t_L(x)$, $W_L$, $\mu$, $b_L$, $m_L$, $M_L$). Put $\Lambda=LD/2$, $E(t)=e^{i\Lambda t}$ and $c_s=i^sJ_s(\Lambda)$, let $\gamma_k$ be as in \eqref{eq:gamma}, and let $\Pi$ be the orthogonal projection of $L^2(\mu)$ onto $\cP_{n-1}$. For $f\in L^2(\mu)$ we write $f_k=\ip f{U_k}_\mu$. Since $e_D(x)=e^{iD/2}E(t_L(x))$ and $\int f(t_L(x))W_L(x)\dd x=\int f\dd\mu$, the map $f\mapsto f\circ t_L$ carries $\cP_{n-1}\oplus E\cP_{m-1}\subset L^2(\mu)$ isometrically onto $\cH(\Xi_{n,m,D})\subset L^2(W_L)$, up to the factor $e^{iD/2}$ on the second summand. In $L^2(\mu)$,
+\[
+\cP_{n-1}\oplus E\cP_{m-1}=\cP_{n-1}\oplus^\perp V,\qquad V=(\Id-\Pi)(E\cP_{m-1})=\operatorname{span}\{r_l:0\le l<m\},\qquad r_l=(\Id-\Pi)(EU_l),
+\]
+and $\dim V=m$: if $(\Id-\Pi)(Ep)=0$ with $p\ne0$, then $Ep$ coincides on $[-1,1]$ with a polynomial $P$, so $E=P/p$ as meromorphic functions on $\C$, which is impossible since $|E(-iy)|=e^{\Lambda y}$ grows faster than every rational function as $y\to+\infty$. Hence $U_0\circ t_L,\dots,U_{n-1}\circ t_L$ followed by $e^{iD/2}u_j\circ t_L$ ($j<m$), for any orthonormal basis $(u_j)$ of $V$ in $L^2(\mu)$, is an orthonormal basis of $\cH(\Xi_{n,m,D})$ in $L^2(W_L)$. By \eqref{eq:bL} and \eqref{eq:CL}: \emph{if the $u_j$ are bounded by $B_V$ on $[-1/L,1/L]$, then $\Xi_{n,m,D}$ has a $C$-good pair with}
+\begin{equation}\label{eq:CV}
+C=\max\bigl\{b_L^{1/2},\,\max\{b_L,B_V\}\,(m_LM_L)^{1/4}\bigr\}.
+\end{equation}
+By Lemma~\ref{lem:expansion}(b), $X_{kl}:=(EU_l)_k=c_{k-l}-c_{k+l+2}$. The coefficients of $r_l$ are $X_{kl}$ for $k\ge n$ and $0$ for $k<n$, and since $|E|=1$ the Gram matrix of $(r_l)_{l<m}$ is $G=\Id-X^*X$ with $X=(X_{kl})_{k<n,\,l<m}$. The elements of $V$ are continuous on $[-1,1]$.
+
+\begin{lemma}[two criteria]\label{lem:criteria}
+Let $D>0$ and $L\in\{1.24,3\}$.
+\begin{enumerate}
+\item[(a)] If $\lambda_{\min}(G)\ge\lambda>0$ and $|r_l|\le s$ on $[-1/L,1/L]$ for all $l<m$, then every orthonormal basis of $V$ in $L^2(\mu)$ is bounded by $s(m/\lambda)^{1/2}$ on $[-1/L,1/L]$.
+\item[(b)] \emph{(Dual vectors.)} Suppose that for every $i<m$ there is $v^{(i)}\in V$ with $v^{(i)}_{n+j}=\delta_{ij}$ for $j<m$ and $\sum_{k\ge n}|v^{(i)}_k|\le1+T_i<\infty$. Then every orthonormal basis of $V$ in $L^2(\mu)$ is bounded on $[-1/L,1/L]$ by $B_V=b_L\bigl(\sum_{i<m}(1+T_i)^2\bigr)^{1/2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) A unit vector of $V$ is $u=\sum_lx_lr_l$ with $1=\|u\|_\mu^2\ge\lambda|x|^2$, so $|u|\le|x|(\sum_l|r_l|^2)^{1/2}\le s(m/\lambda)^{1/2}$ on $[-1/L,1/L]$. (b) The elements of $V$ have $v_k=0$ for $k<n$. The head map $V\to\C^m$, $v\mapsto(v_{n+j})_{j<m}$, is onto by hypothesis, hence bijective since $\dim V=m$. So a unit vector $u\in V$ equals $\sum_iu_{n+i}v^{(i)}$, and $\sum_i|u_{n+i}|^2\le\|u\|_\mu^2=1$. Since $\sum_k|v^{(i)}_k|<\infty$ and $|U_k|\le b_L$ on $[-1/L,1/L]$ by \eqref{eq:bL}, the series $\sum_kv^{(i)}_kU_k$ converges uniformly there, and, as in the proof of Theorem~\ref{thm:D}, its sum is $v^{(i)}$. Hence $|u|\le b_L\sum_i|u_{n+i}|(1+T_i)\le B_V$ on $[-1/L,1/L]$, by the Cauchy--Schwarz inequality.
+\end{proof}
+
+\subsection{The structure of the remainder space}
+
+\begin{lemma}[structure]\label{lem:structure}
+Regard $\gamma_k=\frac{2(k+1)}\Lambda i^kJ_{k+1}(\Lambda)$ as a function of $\Lambda>0$, and put $q_\nu=J_{\nu+1}(\Lambda)/J_\nu(\Lambda)$ and $d_\nu=q_\nu-q_{\nu+1}$ where the denominators do not vanish.
+\begin{enumerate}
+\item[(a)] For every polynomial $p$ and $k\ge0$, $(pE)_k=[p(-i\partial_\Lambda)\gamma_k](\Lambda)$. In particular $X_{kl}=[U_l(-i\partial_\Lambda)\gamma_k](\Lambda)$.
+\item[(b)] The coefficient sequences $(v_k)_{k\ge n}$ of the elements $v\in V$ are exactly the sequences $\bigl(\sum_{j<m}b_j\partial_\Lambda^j\gamma_k\bigr)_{k\ge n}$, $b\in\C^m$.
+\item[(c)] If $J_{k+1}(\Lambda)\ne0$, then $\partial_\Lambda\gamma_k=\sigma_k\gamma_k$ with $\sigma_k=k/\Lambda-q_{k+1}$, and
+\[
+\partial_\Lambda^j\gamma_k=\gamma_k\,Y_j(\sigma_k,\partial_\Lambda\sigma_k,\dots,\partial_\Lambda^{j-1}\sigma_k)\qquad(j\ge0),
+\]
+where the $Y_j$ are the complete Bell polynomials,
+\[
+Y_0=1,\qquad Y_{j+1}(x_1,\dots,x_{j+1})=\sum_{i=0}^j\binom jiY_{j-i}(x_1,\dots,x_{j-i})\,x_{i+1},
+\]
+so that $Y_1=x_1$ and $Y_2=x_1^2+x_2$. In particular $X_{k1}=-2i\sigma_k\gamma_k$.
+\item[(d)] If moreover $J_{k+2}(\Lambda)\ne0$, then $\partial_\Lambda\sigma_k=-\omega_k$ with $\omega_k=k/\Lambda^2+q_{k+1}/\Lambda+q_{k+1}d_{k+1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $\partial_\Lambda^jE=(it)^jE$, we have $pE=p(-i\partial_\Lambda)E$. The integrand of $\gamma_k=\int EU_k\dd\mu$ is smooth in $\Lambda$ and $\mu$ has compact support, so we may differentiate under the integral sign. The second assertion is the case $p=U_l$. (b) By (a), $(r_l)_k=U_l(-i\partial_\Lambda)\gamma_k$ for $k\ge n$. Since $U_l(-i\partial_\Lambda)=(-2i)^l\partial_\Lambda^l+(\text{lower order})$, the operators $U_l(-i\partial_\Lambda)$, $l<m$, span the same space as the $\partial_\Lambda^j$, $j<m$. (c) By \cite[(10.6.2)]{DLMF}, $J_\nu'=\frac\nu\Lambda J_\nu-J_{\nu+1}$, so $\partial_\Lambda\log(J_{k+1}(\Lambda)/\Lambda)=\frac{k+1}\Lambda-q_{k+1}-\frac1\Lambda=\sigma_k$. If $\partial^{j}\gamma_k=\gamma_kY_{j}$ for all $j\le J$, then the Leibniz rule gives $\partial^{J+1}\gamma_k=\partial^J(\sigma_k\gamma_k)=\sum_{i\le J}\binom Ji\partial^i\sigma_k\,\partial^{J-i}\gamma_k$, which is the recursion for $Y_{J+1}$. Finally $U_1(t)=2t$. (d) The two forms $J_\nu'=\frac\nu\Lambda J_\nu-J_{\nu+1}$ and $J_{\nu+1}'=J_\nu-\frac{\nu+1}\Lambda J_{\nu+1}$ of \cite[(10.6.2)]{DLMF} give the Riccati equation $\partial_\Lambda q_\nu=1-\frac{2\nu+1}\Lambda q_\nu+q_\nu^2$. By \cite[(10.6.1)]{DLMF}, $J_{k+1}+J_{k+3}=\frac{2(k+2)}\Lambda J_{k+2}$, i.e.\ $1=\frac{2(k+2)}\Lambda q_{k+1}-q_{k+1}q_{k+2}$. Hence $\partial_\Lambda q_{k+1}=1-\frac{2k+3}\Lambda q_{k+1}+q_{k+1}^2=\frac{q_{k+1}}\Lambda+q_{k+1}d_{k+1}$, and $\partial_\Lambda\sigma_k=-\frac k{\Lambda^2}-\partial_\Lambda q_{k+1}=-\omega_k$.
+\end{proof}
+
+Thus, at the indices $k\ge n$ with $J_{k+1}(\Lambda)\ne0$, the elements of $V$ have coefficients $\gamma_k$ times a polynomial expression in $\sigma_k$ and its $\Lambda$-derivatives; for $m=2$ and $m=3$,
+\begin{equation}\label{eq:m23}
+v_k=\gamma_k(b_0+b_1\sigma_k),\qquad\text{respectively}\qquad v_k=\gamma_k\bigl(b_0+b_1\sigma_k+b_2(\sigma_k^2-\omega_k)\bigr).
+\end{equation}
+Below the turning point, $|\gamma_{k+1}/\gamma_k|=\frac{k+2}{k+1}|q_{k+1}|$ decays geometrically, and the node variable $\Lambda\sigma_k$ increases with steps between $1$ and $1+c_\Delta$ (Lemma~\ref{lem:spacing} below). The arguments below exploit this: a coefficient sequence of this form is determined by its first $m$ values, and its tail is controlled by Lagrange or Newton extrapolation in the node variable.
+
+\begin{proposition}[second-cluster remainders]\label{prop:remainders}
+Let $L=3$, so that $\Lambda=3D/2$, and $\phi_0=\arccos(1/3)$. Let $n\ge1$, $D>0$, $l\ge0$ and $0<\delta<\phi_0$, and suppose that $\Lambda\sin(\phi_0-\delta)\ge n+l+1$. Then $\sup_{|t|\le1/3}|\Pi(EU_l)(t)|\le b_3\,a(\delta)$ and $\sup_{|t|\le1/3}|r_l(t)|\le b_3(1+a(\delta))$. In particular, if $D\ge1.56n$, then $\sup_{|t|\le1/3}|r_l(t)|\le b_3(1+a(0.2))<4.6$ for every $l<n$.
+\end{proposition}
+
+\begin{proof}
+For $f\in L^2(\mu)$ let $(\mathcal Tf)(\phi)=f(\cos\phi)\sin\phi$, an odd $2\pi$-periodic function. Since $\dd\mu=\frac2\pi\sin^2\phi\dd\phi$ for $t=\cos\phi$, $\phi\in(0,\pi)$, we have $\ip fh_\mu=\frac1\pi\int_{-\pi}^\pi\mathcal Tf\,\overline{\mathcal Th}\dd\phi$, so $\mathcal T$ is a multiple of an isometry of $L^2(\mu)$ onto the odd functions in $L^2(-\pi,\pi)$. It maps $U_k$ to $\sin((k+1)\phi)$, hence $\cP_{n-1}$ onto the odd trigonometric polynomials of degree at most $n$. The symmetric partial sum $s_nF=\sum_{|j|\le n}\hat F(j)e^{ij\phi}$ is the orthogonal projection onto the trigonometric polynomials of degree at most $n$, and it maps odd functions to odd functions; therefore $\mathcal T(\Pi f)=s_n(\mathcal Tf)$. Let $\tilde E(\phi)=e^{i\Lambda\cos\phi}$ and $m'=l+1$. Then $\mathcal T(EU_l)=(\tilde Ee^{im'\phi}-\tilde Ee^{-im'\phi})/(2i)$, and by Lemma~\ref{lem:expansion}(a) the Fourier coefficients of $\tilde Ee^{\pm im'\phi}$ are $c_{j\mp m'}$, so $s_n(\tilde Ee^{\pm im'\phi})=e^{\pm im'\phi}A_{-n\mp m',n\mp m'}$. Since both sides of $\mathcal T(\Pi f)=s_n(\mathcal Tf)$ are continuous, for $0<\phi<\pi$
+\begin{equation}\label{eq:projformula}
+\Pi(EU_l)(\cos\phi)=\frac{e^{im'\phi}A_{-n-m',n-m'}(\phi)-e^{-im'\phi}A_{-n+m',n+m'}(\phi)}{2i\sin\phi} .
+\end{equation}
+Let $|t|\le1/3$, $t=\cos\phi$ with $\phi\in[\phi_0,\pi-\phi_0]$. As in step~(i) of the proof of Theorem~\ref{thm:D}, $\delta<\min\{\phi,\pi-\phi\}$ and $\Lambda\sin\psi\ge\Lambda\sin(\phi_0-\delta)\ge n+m'$ for $\psi\in[\phi-\delta,\phi+\delta]$. This is the hypothesis \eqref{eq:JAhyp} for $p=-n-m'$, and it implies \eqref{eq:JAhyp} for $p=-n+m'$ (for every $l\ge0$). By Lemma~\ref{lem:JA} both partial sums in \eqref{eq:projformula} are bounded by $a(\delta)$, and $\sin\phi\ge\sin\phi_0=b_3^{-1}$; this proves the first assertion, and the second follows since $|EU_l|\le b_3$ for $|t|\le1/3$. If $D\ge1.56n$, then $\Lambda\sin(\phi_0-0.2)\ge2.34\,n\sin(\phi_0-0.2)\ge2n\ge n+l+1$ for $l<n$, because $\sin(\phi_0-0.2)=0.85779\ldots>4/(3\cdot1.56)$, and $b_3(1+a(0.2))=4.5695\ldots$.
+\end{proof}
+
+\subsection{Bessel ratios below the turning point}
+In this subsection and in Subsections~\ref{subsec:E}, \ref{subsec:G} and~\ref{subsec:H} (below the switching point) we assume
+\begin{equation}\label{eq:below}
+0<\theta\le0.98,\qquad n\ge2,\qquad 0<\Lambda\le\theta(n+1),
+\end{equation}
+and put $r=r_\theta$, $\beta=2-\theta r$, $c'=2/(\beta^2-\theta^2)$, $c_\Delta=c'\theta^2$, $c''=(2+c'\theta^2)(4+2c'\theta^2)\beta^{-3}(1-r^2)^{-1}$ and $a_-=c'\theta^2+rc''\theta^3+c'^2\theta^4-1$. Since $\theta r^2-2r+\theta=0$, we have $\beta=\theta/r$, $\theta^2/\beta^2=r^2$ and $c_\Delta=2r^2/(1-r^2)$. By Lemma~\ref{lem:besselratio}(b), $J_\nu(\Lambda)>0$ and $0<q_\nu\le r$ for all integers $\nu\ge n+1$. For $\theta=0.7254$: $r=0.4296560$, $\beta=1.6883276$, $c'=0.8604946$, $c_\Delta=0.4527967$, $c''=3.066299$ and $a_-=0.1607057$.
+
+\begin{lemma}[node spacing]\label{lem:spacing}
+Assume \eqref{eq:below}. For all integers $j\ge n+1$:
+\begin{enumerate}
+\item[(a)] $0<d_j\le c'\Lambda/((j+1)(j+2))$. Consequently, for $k\ge n$, $\Delta_k:=\sigma_{k+1}-\sigma_k=\Lambda^{-1}+d_{k+1}\in[\Lambda^{-1},(1+c_\Delta)\Lambda^{-1}]$.
+\item[(b)] $0<d^{(2)}_j:=d_j-d_{j+1}\le c''\Lambda/((j+1)(j+2)(j+3))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $j\ge n+1$ put $D_j=2(j+1)-\Lambda q_{j+1}$. By \cite[(10.6.1)]{DLMF}, $J_j+J_{j+2}=\frac{2(j+1)}\Lambda J_{j+1}$, so $q_j=\Lambda/D_j$. Moreover $D_j\ge2(j+1)-\theta(n+1)r\ge\beta(j+1)$ and $D_{j+1}-D_j=2+\Lambda d_{j+1}$.
+
+(a) $d_j=\Lambda/D_j-\Lambda/D_{j+1}=A_j+\kappa'_jd_{j+1}$ with $A_j=2\Lambda/(D_jD_{j+1})>0$ and $0<\kappa'_j=\Lambda^2/(D_jD_{j+1})\le\theta^2(n+1)^2/(\beta^2(j+1)(j+2))\le r^2$. Iterating $N$ times,
+\[
+d_j=\sum_{i<N}\Bigl(\prod_{l<i}\kappa'_{j+l}\Bigr)A_{j+i}+\Bigl(\prod_{l<N}\kappa'_{j+l}\Bigr)d_{j+N},
+\]
+and $|d_{j+N}|\le r$, so the last term tends to $0$. Hence $d_j=\sum_{i\ge0}(\prod_{l<i}\kappa'_{j+l})A_{j+i}>0$ and $d_j\le\sum_{i\ge0}r^{2i}\cdot2\Lambda/(\beta^2(j+1)(j+2))=c'\Lambda/((j+1)(j+2))$, since $\beta^2(1-r^2)=\beta^2-\theta^2$. For $\Delta_k$: $\sigma_{k+1}-\sigma_k=\Lambda^{-1}+q_{k+1}-q_{k+2}$, and $d_{k+1}\le c'\Lambda/(n+1)^2\le c'\theta^2/\Lambda$.
+
+(b) Put $\delta_1=D_{j+1}-D_j$ and $\delta_2=D_{j+2}-D_{j+1}$. Then $d_j-d_{j+1}=\frac\Lambda{D_{j+1}}\bigl(\frac{\delta_1}{D_j}-\frac{\delta_2}{D_{j+2}}\bigr)$ and $\delta_1D_{j+2}-\delta_2D_j=(\delta_1-\delta_2)D_j+\delta_1(\delta_1+\delta_2)$ with $\delta_1-\delta_2=\Lambda d^{(2)}_{j+1}$, so
+\[
+d^{(2)}_j=P_j+\kappa_jd^{(2)}_{j+1},\qquad P_j=\frac{\Lambda(2+\Lambda d_{j+1})(4+\Lambda d_{j+1}+\Lambda d_{j+2})}{D_jD_{j+1}D_{j+2}}>0,\qquad \kappa_j=\frac{\Lambda^2}{D_{j+1}D_{j+2}}\le r^2 .
+\]
+By (a), $\Lambda d_{j+1},\Lambda d_{j+2}\le c'\theta^2$, so $P_j\le(2+c'\theta^2)(4+2c'\theta^2)\Lambda/(\beta^3(j+1)(j+2)(j+3))$. Iterate as in (a), using $|d^{(2)}_{j+N}|\le2r$.
+\end{proof}
+
+\begin{remark}\label{rem:monotone}
+The lower bounds in Lemma~\ref{lem:spacing}, and in Lemma~\ref{lem:node}(a) below, express the monotonicity of $\nu\mapsto J_{\nu+1}(\Lambda)/J_\nu(\Lambda)$, which is classical. Muldoon \cite{Mu} proved that $J_\nu(\nu)/J_{\nu+1}(\nu)$ is a strictly decreasing function of $\nu$ on every interval not containing a zero of $J_{\nu+1}(\nu)$ (equal order and argument; we quote the statement from \cite[\S2]{La2}). Landau \cite[Theorem~2]{La2} proved, for all real $\nu$ and real $x\ne0$ with $J_{\nu+1}(x)\ne0$, that $\partial_\nu[xJ_\nu(x)/J_{\nu+1}(x)]\ge2$; in particular, for fixed $x>0$, $J_{\nu+1}(x)/J_\nu(x)$ decreases in $\nu$ on every interval on which it is positive. What we need beyond this are the upper bounds, with explicit constants that do not depend on $n$. They are nearly attained: numerically (\texttt{bessel\_checks.py}; $\theta=0.7254$, $2\le n\le4096$, $\Lambda/(\theta(n+1))\in[10^{-6},1]$) the ratio of $d_j$ to the bound of (a) reaches $0.999036$, that of $d^{(2)}_j$ to the bound of (b) reaches $0.997291$, and $\Lambda\Delta_k$ reaches $1.4520292$, against $1+c_\Delta=1.4527967$, at $\Lambda=\theta(n+1)$ and large $n$. So $c'$, $c''$ and $c_\Delta$ cannot be improved.
+\end{remark}
+
+\begin{lemma}[Sonin's energy; classical]\label{lem:sonine}
+For $\nu\ge1/2$ let $u(x)=x^{1/2}J_\nu(x)$ and $Q_\nu(x)=1-(\nu^2-\frac14)x^{-2}$. Then $u'(x)^2+Q_\nu(x)u(x)^2\le2/\pi$ for all $x>0$.
+\end{lemma}
+
+\begin{proof}
+This is the energy function of Sonin's theorem \cite[Theorem~7.31.1 and its footnote]{Sz}. By Bessel's equation \cite[(10.2.1)]{DLMF}, $u''=-Q_\nu u$, so $\mathcal E=u'^2+Q_\nu u^2$ satisfies $\mathcal E'=Q_\nu'u^2=2(\nu^2-\frac14)x^{-3}u^2\ge0$. By \cite[(10.17.3)]{DLMF}, $J_\mu(x)=(2/(\pi x))^{1/2}(\cos(x-\frac{\mu\pi}2-\frac\pi4)+O(x^{-1}))$ as $x\to+\infty$, for $\mu=\nu$ and $\mu=\nu-1$. With $J_\nu'=J_{\nu-1}-\frac\nu xJ_\nu$ \cite[(10.6.2)]{DLMF} this gives $u=(2/\pi)^{1/2}(\cos\varpi+O(x^{-1}))$ and $u'=-(2/\pi)^{1/2}(\sin\varpi+O(x^{-1}))$, $\varpi=x-\frac{\nu\pi}2-\frac\pi4$, so $\mathcal E(x)\to2/\pi$. As $\mathcal E$ is nondecreasing, $\mathcal E\le2/\pi$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:E}}\label{subsec:E}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}]
+By Lemma~\ref{lem:reduce2}(a) we may assume $D>0$. If $n=1$, then by Lemma~\ref{lem:reduce2}(a) it suffices to treat $\Xi_{2,1,-D}=\Xi_{2,-D}$, which has a $3.31$-good pair by Theorem~\ref{thm:D}. So let $n\ge2$, $D>0$ and $m=2$.
+
+\emph{The case $D\le1.17(n+1)$.} Take $L=1.24$. Then $\Lambda=0.62D\le\theta(n+1)$ with $\theta=0.7254$, and \eqref{eq:below} holds. By \eqref{eq:m23}, the coefficients of $v\in V$ are $v_k=\gamma_k(b_0+b_1\sigma_k)$ for $k\ge n$, and every $b\in\C^2$ occurs. Hence
+\[
+v^{(0)}_k=-\frac{\gamma_k(\sigma_k-\sigma_{n+1})}{\gamma_n\Delta_n},\qquad v^{(1)}_k=\frac{\gamma_k(\sigma_k-\sigma_n)}{\gamma_{n+1}\Delta_n}\qquad(k\ge n)
+\]
+define dual vectors as in Lemma~\ref{lem:criteria}(b). For $k\ge n$, $|\gamma_{k+1}/\gamma_k|=\frac{k+2}{k+1}q_{k+1}$, so $|\gamma_{n+1+s}/\gamma_n|\le\frac{n+2+s}{n+1}r^{s+1}\le(1+\frac{s+1}3)r^{s+1}$ and $|\gamma_{n+1+s}/\gamma_{n+1}|\le(1+\frac s4)r^s$ for $n\ge2$. Lemma~\ref{lem:spacing}(a) gives $\sigma_{n+1+s}-\sigma_{n+1}\le s(1+c_\Delta)/\Lambda$ and $\Delta_n\ge1/\Lambda$; writing $\sigma_{n+1+s}-\sigma_n=\Delta_n+(\sigma_{n+1+s}-\sigma_{n+1})$ we get, for $s\ge1$,
+\[
+|v^{(0)}_{n+1+s}|\le\Bigl(1+\frac{s+1}3\Bigr)r^{s+1}s(1+c_\Delta),\qquad|v^{(1)}_{n+1+s}|\le\Bigl(1+\frac s4\Bigr)r^s\bigl(1+s(1+c_\Delta)\bigr).
+\]
+With $S_1=\sum_{s\ge1}sr^s=r(1-r)^{-2}$ and $S_2=\sum_{s\ge1}s^2r^s=r(1+r)(1-r)^{-3}$, summation gives $T_0=(1+c_\Delta)r(\frac43S_1+\frac13S_2)=1.788172$ and $T_1=\frac r{1-r}+(\frac54+c_\Delta)S_1+\frac{1+c_\Delta}4S_2=4.204937$. Lemma~\ref{lem:criteria}(b) gives $B_V\le b_{1.24}((1+T_0)^2+(1+T_1)^2)^{1/2}=9.985932$, and \eqref{eq:CV} gives $C\le\max\{1.3005,\,9.985932\cdot0.888579\}<8.8733$.
+
+\emph{The case $D>1.17(n+1)$.} Take $L=3$. Then $\Lambda=1.5D>1.755(n+1)\ge5.265$. Put $v=(n+1)/\Lambda<1/1.755$ and $v_3=3/\Lambda\le1/1.755$. Let $(a_0,a_1)\in\C^2$ be a unit vector and $\nu=k+1\le n$. By Lemma~\ref{lem:structure}(a), $(X(a_0,a_1)^T)_k=a_0\gamma_k-2ia_1\partial_\Lambda\gamma_k$. Writing $\gamma_k=2\nu i^k\Lambda^{-3/2}u(\Lambda)$ with $u(x)=x^{1/2}J_\nu(x)$, we get
+\[
+(X(a_0,a_1)^T)_k=2\nu i^k\Lambda^{-3/2}\bigl[(a_0+3ia_1/\Lambda)u(\Lambda)-2ia_1u'(\Lambda)\bigr].
+\]
+Since $Q_\nu(\Lambda)\ge1-v^2=:Q_0>0$, the Cauchy--Schwarz inequality and Lemma~\ref{lem:sonine} give
+\[
+|(X(a_0,a_1)^T)_k|^2\le\frac{4\nu^2}{\Lambda^3}\Bigl(\frac{(|a_0|+v_3|a_1|)^2}{Q_0}+4|a_1|^2\Bigr)\bigl(Q_\nu u^2+u'^2\bigr)\le\frac{8\nu^2}{\pi\Lambda^3}\lambda_{\max}(A),
+\]
+where
+\[
+A=\begin{pmatrix}1/Q_0&v_3/Q_0\\ v_3/Q_0&v_3^2/Q_0+4\end{pmatrix}.
+\]
+$A$ has nonnegative entries, which increase with $v$ and $v_3$, so by Perron--Frobenius $\lambda_{\max}(A)$ is at most its value $4.701780$ at $v=v_3=1/1.755$. With $\sum_{\nu\le n}\nu^2\le(n+1)^3/3$ we get $\|X\|^2\le\frac8{3\pi}v^3\lambda_{\max}(A)\le0.738329$, hence $\lambda_{\min}(G)\ge0.261671$. By Proposition~\ref{prop:remainders} with $\delta=0.36$ and $l\le1$, which applies since $(n+2)/\Lambda<4/(3\cdot1.755)=0.759734<\sin(\phi_0-0.36)=0.764947$, we have $|r_l|\le b_3(1+a(0.36))=4.281983$ on $[-1/3,1/3]$. Lemma~\ref{lem:criteria}(a) gives $B_V\le2^{1/2}\cdot4.281983\cdot0.261671^{-1/2}=11.838098$, and \eqref{eq:CV} gives $C\le\max\{(9/8)^{1/4},\,11.838098\cdot0.641949\}<7.5995$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:F}}\label{subsec:F}
+Let $m\ge1$ and $\varepsilon>0$. Put $\sin\phi_0=2\sqrt2/3$, $s_*=\sin\phi_0/(1+\varepsilon)$, $\delta=\phi_0-\arcsin s_*\in(0,\phi_0)$, $s_1=(1+s_*)/2$, $s_2=(1+s_1)/2$, $\kappa_1=(1-s_1^2)^{1/2}$, $\Omega=\{\phi\in(-\pi,\pi]:|\sin\phi|\ge s_1\}$ (two arcs, of total length $|\Omega|=2(\pi-2\arcsin s_1)$),
+\[
+K_m=\frac{\kappa_1/(s_2-s_1)+m}{s_1-s_*}+\frac{\kappa_1}{(s_1-s_*)^2},\qquad\alpha=\lambda_{\min}\Bigl[\frac1\pi\int_{|\sin\phi|\ge s_2}\sin((j+1)\phi)\sin((l+1)\phi)\dd\phi\Bigr]_{j,l<m},
+\]
+the integral being over $\phi\in(-\pi,\pi]$, and $n_0=n_0(m,\varepsilon)=\lceil4s_*^2K_m^2|\Omega|/(\pi\alpha^2)\rceil$. The matrix in the definition of $\alpha$ is positive definite, since the functions $\sin((j+1)\phi)$ are linearly independent on every set of positive measure; so $\alpha>0$. The constant of Theorem~\ref{thm:F} is
+\begin{equation}\label{eq:CF}
+C(m,\varepsilon)=\max\Bigl\{(9/8)^{1/4},\ 0.641949\max\bigl\{b_3,\,2m^{1/2}b_3(1+a(\delta))/\alpha\bigr\},\ (n_0+m)^{1/2}\Bigr\}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:F}]
+By Lemma~\ref{lem:reduce2}(a) we may assume $D>0$, and by Lemma~\ref{lem:reduce2}(b) that $n\ge n_0$. Take $L=3$, so $\Lambda=1.5D$ and $\Lambda s_*\ge1.5(1+\varepsilon)\frac{n+m}{\sqrt2}\cdot\frac{2\sqrt2}{3(1+\varepsilon)}=n+m$.
+
+(i) \emph{Remainders.} $\Lambda\sin(\phi_0-\delta)=\Lambda s_*\ge n+l+1$ for every $l<m$, so $|r_l|\le b_3(1+a(\delta))$ on $[-1/3,1/3]$ by Proposition~\ref{prop:remainders}.
+
+(ii) \emph{Lower bound for $\lambda_{\min}(G)$.} Let $\psi(s)=\min\{1,(s-s_1)_+/(s_2-s_1)\}$ and $\chi(\phi)=\psi(|\sin\phi|)$, so that $\chi(\phi)=\tilde\chi(\cos\phi)$ with $\tilde\chi(t)=\psi((1-t^2)^{1/2})\in[0,1]$. Let $p\in\cP_{m-1}$ with $\|p\|_\mu=1$, and put $h=\tilde\chi p$, so $\|h\|_\mu\le1$. Since $|E|=1$,
+\[
+\ip{(\Id-\Pi)(Ep)}{(\Id-\Pi)(Eh)}_\mu=\ip ph_\mu-\ip{\Pi(Ep)}{\Pi(Eh)}_\mu .
+\]
+Here $\ip ph_\mu=\int\tilde\chi|p|^2\dd\mu\ge\alpha$: with $p=\sum_jx_jU_j$, $\int_{\{|\sin\phi|\ge s_2\}}|p|^2\dd\mu=\frac1\pi\int_{|\sin\phi|\ge s_2}|\sum_jx_j\sin((j+1)\phi)|^2\dd\phi\ge\alpha|x|^2$ and $|x|=1$. As $\|(\Id-\Pi)(Eh)\|_\mu\le1$ and $\|\Pi(Ep)\|_\mu\le1$, we get $\|(\Id-\Pi)(Ep)\|_\mu\ge\alpha-\|\Pi(Eh)\|_\mu$.
+
+With $\mathcal T$ and $\tilde E$ as in the proof of Proposition~\ref{prop:remainders}, let $F=\mathcal T(Eh)=\tilde E\chi g$, where $g=\mathcal Tp=\sum_jx_j\sin((j+1)\phi)$ is a trigonometric polynomial of degree at most $m$ with $\|g\|_{L^2(-\pi,\pi)}=\pi^{1/2}$ and $\|g'\|_{L^2(-\pi,\pi)}\le m\pi^{1/2}$. Then $(Eh)_k=\frac1\pi\int_{-\pi}^\pi F(\phi)\sin((k+1)\phi)\dd\phi=-i(\hat F(-k-1)-\hat F(k+1))$, so $\|\Pi(Eh)\|_\mu^2\le2\sum_{1\le|j|\le n}|\hat F(j)|^2$. On $\Omega=\supp\chi$ the phase $\Phi_j(\phi)=\Lambda\cos\phi-j\phi$ satisfies $|\Phi_j'|\ge\Lambda s_1-n\ge\Lambda(s_1-s_*)$ for $|j|\le n$, with constant sign on each arc, and $|\Phi_j''|\le\Lambda\kappa_1$. The function $\chi g$ is Lipschitz and vanishes at the endpoints of the arcs, and $|\chi'|\le\kappa_1/(s_2-s_1)$. One integration by parts on each arc and the Cauchy--Schwarz inequality on $\Omega$ give
+\[
+|\hat F(j)|\le\frac1{2\pi\Lambda}\Bigl[\frac{\|(\chi g)'\|_{L^1(\Omega)}}{s_1-s_*}+\frac{\kappa_1\|\chi g\|_{L^1(\Omega)}}{(s_1-s_*)^2}\Bigr]\le\frac{(\pi|\Omega|)^{1/2}K_m}{2\pi\Lambda}.
+\]
+Hence $\|\Pi(Eh)\|_\mu^2\le n|\Omega|K_m^2/(\pi\Lambda^2)\le s_*^2|\Omega|K_m^2/(\pi n)\le\alpha^2/4$, using $\Lambda\ge n/s_*$ and $n\ge n_0$. So $\|(\Id-\Pi)(Ep)\|_\mu\ge\alpha/2$ for every unit $p\in\cP_{m-1}$, i.e.\ $\lambda_{\min}(G)\ge\alpha^2/4$.
+
+(iii) By Lemma~\ref{lem:criteria}(a), $B_V\le2m^{1/2}b_3(1+a(\delta))/\alpha$, and \eqref{eq:CV} with $(m_3M_3)^{1/4}<0.641949$ gives the constant \eqref{eq:CF}.
+\end{proof}
+
+For $\varepsilon=\frac12$ we have $\delta=0.5513$ and $a(\delta)=2.890$, and for $m=2,3,4$ respectively: $K_m=61.25$, $66.64$, $72.02$; $\alpha\ge0.1196$, $0.01413$, $0.001178$ (certified by Sylvester's criterion); $n_0=3.27\cdot10^5$, $2.77\cdot10^7$, $4.66\cdot10^9$; for $n\ge n_0$ the proof gives $C=62.65$, $649.49$, $8993.0$; and overall $C(m,\frac12)=(n_0+m)^{1/2}=571.8$, $5265.7$, $6.82\cdot10^4$ (\texttt{hd3\_and\_sep.py}). These constants are useless in practice, but they are uniform in $n$ and $D$. The hypothesis contains $|D|\ge(1+c)(n+m)$ for every $c>0$, with $1+\varepsilon=\sqrt2(1+c)$.
+
+\subsection{Three dual vectors: proof of Theorem~\ref{thm:G}}\label{subsec:G}
+
+\begin{lemma}\label{lem:omega}
+Assume \eqref{eq:below}. For $k\ge n$, $-a_-\Lambda^{-2}\le\omega_{k+1}-\omega_k\le\Lambda^{-2}$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:structure}(d) and $q_{k+2}d_{k+2}-q_{k+1}d_{k+1}=-q_{k+2}d^{(2)}_{k+1}-d_{k+1}^2$,
+\[
+\omega_{k+1}-\omega_k=\frac1{\Lambda^2}-\frac{d_{k+1}}\Lambda-q_{k+2}d^{(2)}_{k+1}-d_{k+1}^2 .
+\]
+The last three terms are $\le0$ by Lemma~\ref{lem:spacing}. By Lemma~\ref{lem:spacing}, $q\le r$ and $\Lambda\le\theta(n+1)$, they are at least $-c'\theta^2\Lambda^{-2}$, $-rc''\theta^3\Lambda^{-2}$ and $-c'^2\theta^4\Lambda^{-2}$.
+\end{proof}
+
+\begin{proposition}\label{prop:HD3}
+Assume \eqref{eq:below} with $\theta=0.7254$, and let $m=3$. Then the dual vectors $v^{(i)}$, $i=0,1,2$, of Lemma~\ref{lem:criteria}(b) exist and satisfy $T_0\le21.976$, $T_1\le91.913$ and $T_2\le96.472$.
+\end{proposition}
+
+\begin{proof}
+Fix $i$. By \eqref{eq:m23} we seek $b\in\C^3$ such that $w_k=\gamma_k(b_0+b_1\sigma_k+b_2(\sigma_k^2-\omega_k))$ satisfies $w_{n+j}=\delta_{ij}$ for $j<3$. Put $y_s=\sigma_{n+s}$, $\eta_s=\omega_{n+s}-\omega_n$, $h_j=\delta_{ij}/\gamma_{n+i}$ and $P(y)=b_0-b_2\omega_n+b_1y+b_2y^2$, so that $w_{n+s}/\gamma_{n+s}=P(y_s)-b_2\eta_s$. The conditions read $P(y_j)=h_j+b_2\eta_j$ ($j<3$). Since $P$ is quadratic with leading coefficient $b_2$, they hold if and only if $P=\sum_{j<3}(h_j+b_2\eta_j)\ell_j$, where $\ell_j$ is the Lagrange basis for the nodes $y_0<y_1<y_2$, and
+\[
+b_2\bigl(1-\eta[y_0,y_1,y_2]\bigr)=h[y_0,y_1,y_2],
+\]
+where $g[y_0,y_1,y_2]$ denotes the divided difference of the values $g_0,g_1,g_2$ at these nodes. By Lemmas~\ref{lem:spacing}(a) and~\ref{lem:omega}, each $\eta[y_j,y_{j+1}]=(\omega_{n+j+1}-\omega_{n+j})/\Delta_{n+j}$ lies in $[-a_-\Lambda^{-1},\Lambda^{-1}]$; since $y_2-y_0\ge2\Lambda^{-1}$, $|\eta[y_0,y_1,y_2]|\le(1+a_-)/2=:\bar\eta=0.580353<1$. So $b$ exists, and $|b_2|\le\Lambda^2/(|\gamma_{n+i}|\pi_i(1-\bar\eta))$ with $\pi_i=\prod_{l\ne i}|i-l|\in\{2,1,2\}$. For $s\ge3$,
+\[
+\frac{w_{n+s}}{\gamma_{n+s}}=h_i\ell_i(y_s)+b_2\Bigl(\sum_{j<3}\eta_j\ell_j(y_s)-\eta_s\Bigr).
+\]
+We have $|\ell_j(y_s)|\le\bar\ell_j(s):=\prod_{l\ne j}(1+c_\Delta)(s-l)/|j-l|$, $|\eta_j|\le j\Lambda^{-2}$ (Lemma~\ref{lem:omega}) and $|\gamma_{n+s}/\gamma_{n+i}|\le(1+\frac{s-i}3)r^{s-i}$. Hence
+\[
+|w_{n+s}|\le\Bigl(1+\frac{s-i}3\Bigr)r^{s-i}\Bigl[\bar\ell_i(s)+\frac{\bar\ell_1(s)+2\bar\ell_2(s)+s}{\pi_i(1-\bar\eta)}\Bigr]\qquad(s\ge3).
+\]
+Summing over $s\ge3$ gives the stated bounds for $T_i=\sum_{s\ge3}|w_{n+s}|$ (\texttt{hd3\_and\_sep.py}, ball arithmetic, with the tail beyond $s=400$ bounded by $10^{-100}$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:G}]
+By Lemma~\ref{lem:reduce2} we may assume $D>0$ and $n\ge2$ (for $n=1$ it gives $2$). If $D\le1.17(n+1)$, take $L=1.24$; then \eqref{eq:below} holds with $\theta=0.7254$, and Proposition~\ref{prop:HD3} and Lemma~\ref{lem:criteria}(b) give $B_V\le b_{1.24}(\sum_i(1+T_i)^2)^{1/2}=231.03$, so \eqref{eq:CV} gives $C\le205.29$. If $D>1.17(n+1)$ and $n\ge n_0(3,\frac12)$, then $D\ge1.5(n+3)/\sqrt2$ (true for $n\ge19$), and the proof of Theorem~\ref{thm:F} with $\varepsilon=\frac12$ gives $C\le649.49$. If $D>1.17(n+1)$ and $n<n_0(3,\frac12)$, Lemma~\ref{lem:reduce2}(b) gives $(n+3)^{1/2}<(n_0(3,\frac12)+3)^{1/2}<5266$.
+\end{proof}
+
+The constant $5266$ comes from the use of Theorem~\ref{thm:F} in the whole range $D>1.17(n+1)$, and the bounds of Proposition~\ref{prop:HD3} are crude. An independent proof (Section~\ref{subsec:verification}) gives $T_i\le2.62,\ 13.39,\ 18.57$ and the constant $2190$. Numerically, the Sonin argument of the proof of Theorem~\ref{thm:E} extends to $m=3$ for $\Lambda\ge2.2(n+1)$ ($\|X\|^2\le0.66$ there) but not down to the switching point, where it gives $1.15>1$ (\texttt{energy\_m3\_probe.py}); we do not use this.
+
+\subsection{Every fixed \texorpdfstring{$m$}{m}: proof of Theorem~\ref{thm:H}}\label{subsec:H}
+For general $m$ we control all differences in the order, and all $\Lambda$-derivatives, of $J_{\nu+1}(\Lambda)/J_\nu(\Lambda)$ at once, through its continuation to complex orders. We use two classical facts. The first is the continued fraction \cite[(10.10.2)]{DLMF}: if $J_{\nu-1}(z)\ne0$ and $\nu\ne0,-1,-2,\dots$, then
+\[
+\frac{J_\nu(z)}{J_{\nu-1}(z)}=\cfrac{\tfrac12z/\nu}{1-\cfrac{\tfrac14z^2/(\nu(\nu+1))}{1-\cfrac{\tfrac14z^2/((\nu+1)(\nu+2))}{1-\cdots}}}\ .
+\]
+The second is Worpitzky's theorem \cite[pp.~35--36]{LW}: if $b_j\in\C$ and $|b_j|\le\frac14$ for all $j\ge1$, then the continued fraction $\mathrm K(b_j/1)=b_1/(1+b_2/(1+b_3/(1+\cdots)))$ converges, all its approximants lie in the disc $|w|<\frac12$, and its value lies in $|w|\le\frac12$. We prove directly that the continued fraction converges to the Bessel ratio in the range we need, so the first fact serves as a consistency check. Throughout this subsection \eqref{eq:below} holds, and $0<\rho\le(1-\theta)/2$; for the proof of Theorem~\ref{thm:H} we take $\theta=0.7254$ and $\rho=(1-\theta)/3$. All constants $K,K',\dots,C_l,C_{j,l}$ below depend only on $m$, $j$, $l$, $\theta$ and $\rho$.
+
+\begin{lemma}[the Bessel ratio as a function of the order]\label{lem:contfrac}
+For complex $\mu,\Lambda'$ and $j\ge1$ put $a_j(\mu,\Lambda')=\Lambda'^2/(4(\mu+j)(\mu+j+1))$, and for real $\mu_0\ge n+1$ let $\mathcal D(\mu_0)=\{(\mu,\Lambda')\in\C^2:|\mu-\mu_0|\le\rho\mu_0,\ |\Lambda'-\Lambda|\le\rho\mu_0\}$.
+\begin{enumerate}
+\item[(a)] On $\mathcal D(\mu_0)$, $|\Lambda'|\le(\theta+\rho)\mu_0$ and $|a_j|<(\theta+\rho)^2/(4(1-\rho)^2)\le\frac14$ for all $j\ge1$.
+\item[(b)] At every point $(\mu,\Lambda')$ with $\mu\ne-1$ and $|a_j(\mu,\Lambda')|\le\frac14$ for all $j\ge1$, in particular on $\mathcal D(\mu_0)$, the continued fraction
+\[
+Q(\mu;\Lambda')=\cfrac{\Lambda'/(2(\mu+1))}{1-\cfrac{a_1}{1-\cfrac{a_2}{1-\cdots}}}
+\]
+converges, and $|Q|\le|\Lambda'|/|\mu+1|$. On $\mathcal D(\mu_0)$ moreover $|Q|<1$, and $Q$ is holomorphic in the interior of $\mathcal D(\mu_0)$.
+\item[(c)] For real $\mu\ge3$ and real $0<\Lambda'\le\theta\mu$, the continued fraction converges to $J_{\mu+1}(\Lambda')/J_\mu(\Lambda')\in(0,r]$.
+\item[(d)] $Q(\mu;\Lambda')=\Lambda'/(2(\mu+1)-\Lambda'Q(\mu+1;\Lambda'))$ at every point where (b) or (c) applies; then it also applies at $(\mu+1,\Lambda')$, since $a_j(\mu+1,\Lambda')=a_{j+1}(\mu,\Lambda')$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $|\Lambda'|\le\Lambda+\rho\mu_0\le\theta(n+1)+\rho\mu_0\le(\theta+\rho)\mu_0$, and $|\mu+j|\ge\operatorname{Re}\mu+j\ge(1-\rho)\mu_0+j>(1-\rho)\mu_0$ for $j\ge1$. Moreover $\theta+\rho\le1-\rho$ if and only if $\rho\le(1-\theta)/2$.
+
+(b) For $J\ge1$ let $t_J=a_J$ and $t_i=a_i/(1-t_{i+1})$ for $i<J$. By backward induction $|t_i|\le\frac12$ (if $|t_{i+1}|\le\frac12$, then $|1-t_{i+1}|\ge\frac12$ and $|t_i|\le\frac14\cdot2$), so no denominator vanishes, and the approximants $Q_J=\frac{\Lambda'}{2(\mu+1)}(1-t_1)^{-1}$ are holomorphic in the interior of $\mathcal D(\mu_0)$ and satisfy $|Q_J|\le|\Lambda'|/|\mu+1|\le(\theta+\rho)\mu_0/((1-\rho)\mu_0+1)<1$. Now $a_1/(1-a_2/(1-\cdots))=\mathrm K(b_j/1)$ with $b_1=a_1$ and $b_j=-a_j$ for $j\ge2$, and $|b_j|\le\frac14$ by hypothesis (on $\mathcal D(\mu_0)$ by (a)). By Worpitzky's theorem the continued fraction converges to a value $w$ with $|w|\le\frac12$, so $|Q|\le|\Lambda'|/|\mu+1|$. The $Q_J$ are holomorphic and bounded by $1$ in the interior of $\mathcal D(\mu_0)$, and they converge pointwise. By Montel's theorem every subsequence has a subsequence that converges locally uniformly there, necessarily to $Q$; hence $Q_J\to Q$ locally uniformly, and $Q$ is holomorphic.
+
+(c) For $j\ge1$ let $\mathfrak s_j(w)=\Lambda'/(2(\mu+j)-\Lambda'w)$. Then $\mathfrak s_1\circ\dots\circ\mathfrak s_J(0)$ is the approximant of the continued fraction with $a_1,\dots,a_{J-1}$, since $\frac{\Lambda'}{2(\mu+j)}\mathfrak s_{j+1}(w)=a_j/(1-\frac{\Lambda'w}{2(\mu+j+1)})$. For $w\in[0,1]$ we have $2(\mu+j)-\Lambda'w\ge(2-\theta)(\mu+j)$, so $\mathfrak s_j$ maps $[0,1]$ into $[0,1]$ and $|\mathfrak s_j'|\le(\theta/(2-\theta))^2=:\lambda_\theta<1$ there. Put $\tilde q_j=J_{\mu+j}(\Lambda')/J_{\mu+j-1}(\Lambda')$. Since $\Lambda'\le\theta\mu<(35/36)^{1/2}(\mu+j-1)\le((\mu+j-1)^2-\frac14)^{1/2}$, Lemma~\ref{lem:besselratio}(a) gives $J_{\mu+j-1}(\Lambda')>0$ for all $j\ge1$, so $\tilde q_j>0$. By \cite[(10.6.1)]{DLMF} (valid for real orders), $\tilde q_j=\mathfrak s_j(\tilde q_{j+1})$. As in the proof of Lemma~\ref{lem:besselratio}(b), $\tilde q_j\to0$ as $j\to\infty$, and if $\tilde q_{j+1}\le r$ then $\tilde q_j\le\theta\mu/(2(\mu+j)-\theta\mu r)\le\theta/(2-\theta r)=r$; so $0<\tilde q_j\le r$ for all $j\ge1$. Hence $\tilde q_1=\mathfrak s_1\circ\dots\circ\mathfrak s_J(\tilde q_{J+1})$ and $|\mathfrak s_1\circ\dots\circ\mathfrak s_J(0)-\tilde q_1|\le\lambda_\theta^Jr\to0$. So the continued fraction converges to $\tilde q_1=J_{\mu+1}(\Lambda')/J_\mu(\Lambda')$, which lies in $(0,r]$.
+
+(d) $a_j(\mu+1,\Lambda')=a_{j+1}(\mu,\Lambda')$, so the approximants satisfy $Q_{J+1}(\mu;\Lambda')=\Lambda'/(2(\mu+1)-\Lambda'Q_J(\mu+1;\Lambda'))$, and the denominator equals $2(\mu+1)(1-t_1)$ with $|1-t_1|\ge\frac12$. Let $J\to\infty$.
+\end{proof}
+
+In particular, for integers $k\ge n+1$, $Q(k;\Lambda)=q_k$; at real points the definitions in (b) and (c) agree.
+
+\begin{lemma}[the node function]\label{lem:node}
+For real $\nu\ge n$ let $\tau(\nu)=\nu-\Lambda Q(\nu+1;\Lambda)$. Then $\tau$ is real-analytic, $\tau(k)=\Lambda\sigma_k$ for integers $k\ge n$, and
+\begin{enumerate}
+\item[(a)] $1<\tau'(\nu)\le1+c_\Delta$;
+\item[(b)] $|\tau^{(l)}(\nu)|\le l!\,\theta\rho^{-l}(\nu+1)^{1-l}$ for $l\ge2$.
+\end{enumerate}
+Hence $\tau$ is an increasing bijection of $[n,\infty)$ onto $[\tau(n),\infty)$, and its inverse $\nu(y)$ satisfies $(1+c_\Delta)^{-1}\le\nu'<1$ and $|\nu^{(l)}(y)|\le C_l(\nu(y)+1)^{1-l}$ for $l\ge1$.
+\end{lemma}
+
+\begin{proof}
+$(\nu+1,\Lambda)$ is an interior point of $\mathcal D(\nu+1)$, so $\tau$ is real-analytic, and $\tau(k)=k-\Lambda q_{k+1}=\Lambda\sigma_k$ by Lemma~\ref{lem:contfrac}(c). For $l\ge1$, Cauchy's estimate on the disc $|\mu-(\nu+1)|<\rho(\nu+1)$, where $Q(\cdot;\Lambda)$ is holomorphic and $|Q|\le1$, together with $\Lambda\le\theta(\nu+1)$, gives $\Lambda|\partial_\mu^lQ(\nu+1;\Lambda)|\le l!\,\theta\rho^{-l}(\nu+1)^{1-l}$. This is (b), since $\tau^{(l)}=-\Lambda\partial_\mu^lQ$ for $l\ge2$. For (a) put $g(\mu)=-\Lambda\partial_\mu Q(\mu;\Lambda)$ for real $\mu\ge n+1$; then $|g|\le\theta/\rho$ by the case $l=1$. Differentiating Lemma~\ref{lem:contfrac}(d) gives $g(\mu)=Q(\mu;\Lambda)^2(2+g(\mu+1))$, and $0<Q\le r$ by Lemma~\ref{lem:contfrac}(c). Iterating $N$ times and letting $N\to\infty$ (the remainder is at most $r^{2N}\theta/\rho$), $g(\mu)=2\sum_{i\ge0}\prod_{l=0}^iQ(\mu+l;\Lambda)^2\in(0,2r^2/(1-r^2)]=(0,c_\Delta]$. Since $\tau'(\nu)=1+g(\nu+1)$, (a) follows. Finally $\nu'=1/\tau'(\nu)$, and by induction on $l$, $\nu^{(l)}$ is a finite sum of terms $c\,\tau'(\nu)^{-a}\prod_i\tau^{(l_i)}(\nu)$ with $a\ge1$, $l_i\ge2$ and $\sum_i(l_i-1)=l-1$ (differentiating $\tau'(\nu)^{-a}$ or $\tau^{(l_i)}(\nu)$ produces a factor $\tau''(\nu)$ or raises $l_i$ by one, together with a factor $\nu'=1/\tau'(\nu)$); now use (b).
+\end{proof}
+
+The node spacing $\tau(k+1)-\tau(k)=\Lambda\Delta_k\in[1,1+c_\Delta]$ of Lemma~\ref{lem:spacing}(a) is recovered by (a).
+
+\begin{lemma}[Bell corrections]\label{lem:bell}
+For $j\ge0$ and integers $k\ge n$ let $\mathcal Y_j(k)=\Lambda^jY_j(\sigma_k,\partial_\Lambda\sigma_k,\dots,\partial_\Lambda^{j-1}\sigma_k)$, so that $\partial_\Lambda^j\gamma_k=\Lambda^{-j}\gamma_k\mathcal Y_j(k)$ by Lemma~\ref{lem:structure}(c). There are real-analytic functions $\zeta_j$ on $[n,\infty)$, with $\zeta_0=\zeta_1=0$, such that
+\begin{equation}\label{eq:bell}
+\mathcal Y_j(k)=\tau(k)^j+\zeta_j(k)\quad(k\ge n),\qquad\bigl|(\zeta_j\circ\nu)^{(l)}(y)\bigr|\le C_{j,l}\,(\nu(y)+1)^{j-1-l}\quad(y\ge\tau(n),\ l\ge0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Each monomial $\prod_ix_i^{k_i}$ of $Y_j$ has weight $\sum_iik_i=j$ (by the recursion in Lemma~\ref{lem:structure}(c)), so $\mathcal Y_j(k)=Y_j(\tau_0(k),\dots,\tau_{j-1}(k))$ with $\tau_i(k)=\Lambda^{i+1}\partial_\Lambda^i\sigma_k$. By Lemma~\ref{lem:contfrac}(c), $J_{k+2}(\Lambda')/J_{k+1}(\Lambda')=Q(k+1;\Lambda')$ for real $\Lambda'\in(0,\Lambda]$, and both sides are analytic in $\Lambda'$ near $\Lambda$ (the left side since $J_{k+1}(\Lambda)>0$, the right side by Lemma~\ref{lem:contfrac}(b)); so their $\Lambda'$-derivatives at $\Lambda$ agree. Since $\sigma_k=k/\Lambda-q_{k+1}$, this gives $\tau_i(k)=\tau_i(\nu)|_{\nu=k}$, where
+\[
+\tau_i(\nu):=(-1)^ii!\,\nu-\Lambda^{i+1}\partial_{\Lambda'}^iQ(\nu+1;\Lambda')\big|_{\Lambda'=\Lambda},\qquad\tau_0=\tau .
+\]
+Put $\zeta_j=Y_j(\tau_0,\dots,\tau_{j-1})-\tau_0^j$. The polynomial $Y_j$ is the sum, over the partitions of $\{1,\dots,j\}$ into blocks, of the products of $x_{|B|}$ over the blocks $B$; the partition into singletons gives $x_1^j$, and every other partition gives a monomial of degree at most $j-1$. So $\zeta_0=\zeta_1=0$, and $\zeta_j$ is a sum of at most $\mathrm{B}_j$ (the Bell number) monomials of degree between $1$ and $j-1$ in $\tau_0,\dots,\tau_{j-1}$.
+
+Fix real $\nu_0\ge n$ and let $\delta_0=\rho(\nu_0+1)/2$. If $\nu\in\C$, $|\nu-\nu_0|\le\delta_0$ and $|\Lambda'-\Lambda|<\rho(\nu_0+1)$, then $(\nu+1,\Lambda')$ is an interior point of $\mathcal D(\nu_0+1)$. By Lemma~\ref{lem:contfrac}(b) and Cauchy's estimate in $\Lambda'$, $|\partial_{\Lambda'}^iQ(\nu+1;\Lambda)|\le i!\,\delta_0^{-i}$, so the $\tau_i$ extend holomorphically to $|\nu-\nu_0|<\delta_0$, and, with $\Lambda\le\theta(\nu_0+1)$, $|\tau_i(\nu)|\le A(\nu_0+1)$ there for $i<j$, where $A\ge1$ depends only on $j$, $\theta$ and $\rho$. Hence $|\zeta_j|\le\mathrm B_jA^{j-1}(\nu_0+1)^{j-1}$ on that disc, and Cauchy's estimate gives $|\zeta_j^{(p)}(\nu_0)|\le p!\,\delta_0^{-p}\mathrm B_jA^{j-1}(\nu_0+1)^{j-1}\le C'_{j,p}(\nu_0+1)^{j-1-p}$. Finally, by Fa\`a di Bruno's formula, $(\zeta_j\circ\nu)^{(l)}$ is a sum of terms $\zeta_j^{(p)}(\nu)\prod_B\nu^{(|B|)}$ over the partitions of $\{1,\dots,l\}$ into $p$ blocks $B$, and by Lemma~\ref{lem:node} each such term is $O((\nu+1)^{j-1-p}(\nu+1)^{p-l})$.
+\end{proof}
+
+\begin{proposition}\label{prop:HDm}
+Let $m\ge1$, $\theta=0.7254$ and $\rho=(1-\theta)/3$. There are $n_1(m)$ and $T(m)$ such that, if $n\ge n_1(m)$ and $0<\Lambda\le\theta(n+1)$, every $v\in V$ satisfies
+\[
+\sum_{k\ge n+m}|v_k|\le T(m)\max_{n\le k<n+m}|v_k| .
+\]
+Consequently the dual vectors of Lemma~\ref{lem:criteria}(b) exist with $T_i\le T(m)$, and every orthonormal basis of $V$ in $L^2(\mu)$ is bounded on $[-1/1.24,1/1.24]$ by $b_{1.24}m^{1/2}(1+T(m))$.
+\end{proposition}
+
+\begin{proof}
+By Lemmas~\ref{lem:structure}(b) and~\ref{lem:bell}, $v_k=\gamma_k\varphi(k)$ for $k\ge n$, with $\varphi(k)=\sum_{j<m}p_j(\tau(k)^j+\zeta_j(k))$ and $p_j=\Lambda^{-j}b_j$. Put $y_s=\tau(n+s)$, $p(y)=\sum_{j<m}p_jy^j$, $z_j=\zeta_j\circ\nu$, $z=\sum_jp_jz_j$ and $f=p+z$ on $[y_0,\infty)$, so that $f(y_s)=\varphi(n+s)$. By Lemma~\ref{lem:node}, $y_{s+1}-y_s\in[1,1+c_\Delta]$, and $0<y_0=n-\Lambda q_{n+1}\le n$. Let $M_*=\max_{s<m}|f(y_s)|$.
+
+\emph{Step 1.} Since $y_{i+l}-y_i\ge l$, induction on $l$ gives $|f[y_i,\dots,y_{i+l}]|\le2^lM_*/l!$ for $i+l<m$.
+
+\emph{Step 2.} For $l<m$, $y^j[y_0,\dots,y_l]=h_{j-l}(y_0,\dots,y_l)$, the complete homogeneous symmetric polynomial of degree $j-l$ ($0$ if $j<l$), and $z_j[y_0,\dots,y_l]=z_j^{(l)}(\xi_{lj})/l!$ for some $\xi_{lj}\in[y_0,y_l]$, by the mean value theorem for divided differences of the real function $z_j$. With $\hat p_j=n^jp_j$,
+\[
+\bigl(n^lf[y_0,\dots,y_l]\bigr)_{l<m}=(A_0+A_1)\hat p,\qquad(A_0)_{lj}=n^{l-j}h_{j-l}(y_0,\dots,y_l),\quad(A_1)_{lj}=n^{l-j}z_j^{(l)}(\xi_{lj})/l! .
+\]
+$A_0$ is upper triangular with unit diagonal. Since $0<y_i\le n+(1+c_\Delta)m$ for $i<m$, its entries are at most $\binom jl(1+(1+c_\Delta)m/n)^{j-l}\le\binom jl3^{j-l}$ for $n\ge m$, so $\|A_0^{-1}\|_\infty\le K$. By \eqref{eq:bell}, with $\nu(\xi_{lj})\in[n,n+m]$, $|(A_1)_{lj}|\le K'/n$ for $n\ge m$. For $n\ge n_1(m):=\max\{m,2mKK',2\}$ the Neumann series gives $\|(A_0+A_1)^{-1}\|_\infty\le2K$, and Step~1 gives $|p_j|\le K''n^{m-1-j}M_*$ for $j<m$.
+
+\emph{Step 3.} For $s\ge m$, Newton's formula with remainder reads
+\[
+f(y_s)=\sum_{l<m}f[y_0,\dots,y_l]\prod_{i<l}(y_s-y_i)+f[y_0,\dots,y_{m-1},y_s]\prod_{i<m}(y_s-y_i).
+\]
+Since $\deg p<m$, $f[y_0,\dots,y_{m-1},y_s]=\sum_jp_jz_j^{(m)}(\xi_j)/m!$ with $\nu(\xi_j)\ge n$, which by \eqref{eq:bell} and Step~2 is at most $\sum_{j<m}K''n^{m-1-j}M_*C_{j,m}n^{j-1-m}/m!\le K'''n^{-2}M_*$. Since $0<y_s-y_i\le(1+c_\Delta)s$,
+\[
+|f(y_s)|\le M_*P_m(s),\qquad P_m(s)=\sum_{l<m}\frac{2^l}{l!}\bigl((1+c_\Delta)s\bigr)^l+K'''\bigl((1+c_\Delta)s\bigr)^m .
+\]
+
+\emph{Step 4.} $|\gamma_{k+1}/\gamma_k|=\frac{k+2}{k+1}q_{k+1}\le\frac43r<1$ for $k\ge n$, so $M_*\le\max_{s<m}|v_{n+s}|/|\gamma_{n+m-1}|$, and $|\gamma_{n+s}/\gamma_{n+m-1}|\le(1+\frac{s-m+1}3)r^{s-m+1}$ for $s\ge m$. Hence
+\[
+\sum_{s\ge m}|v_{n+s}|\le\max_{s<m}|v_{n+s}|\cdot\sum_{s\ge m}\Bigl(1+\frac{s-m+1}3\Bigr)r^{s-m+1}P_m(s)=:T(m)\max_{s<m}|v_{n+s}| .
+\]
+In particular the head map of Lemma~\ref{lem:criteria}(b) is injective, hence bijective, and the dual vectors are the preimages of the unit vectors. The last assertion follows from Lemma~\ref{lem:criteria}(b).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:H}]
+(a) By Lemma~\ref{lem:reduce2}(a) we may assume $D>0$. If $n\ge\max\{n_1(m),2\}$ and $D\le1.17(n+1)$, take $L=1.24$; then $\Lambda=0.62D\le0.7254(n+1)$, and Proposition~\ref{prop:HDm} and \eqref{eq:CV} give $C\le\max\{1.3005,\ 0.888580\,b_{1.24}m^{1/2}(1+T(m))\}$. If $D>1.17(n+1)$ and $n\ge\max\{n_0(m,\frac12),10m\}$, then $D\ge1.5(n+m)/\sqrt2$, because $1.17(n+1)\ge1.5(n+m)/\sqrt2$ for $n\ge9.7006m-10.7006$, and Theorem~\ref{thm:F} with $\varepsilon=\frac12$ applies. For the finitely many remaining $n$, Lemma~\ref{lem:reduce2}(b) gives $(n+m)^{1/2}$. (b) Let $\tilde C(k)=\max_{j\le k}C(j)$. By Lemma~\ref{lem:reduce2}(a), $\Xi_{n,m,D}$ has a $C(m)$-good pair and, applying (a) to $\Xi_{m,n,-D}$, a $C(n)$-good pair; and $\min\{\tilde C(n),\tilde C(m)\}=\tilde C(\min(n,m))$.
+\end{proof}
+
+\begin{remark}[numerical evidence]\label{rem:fixedm}
+(a) \emph{Constants.} Every Cauchy radius above is explicit, so explicit $n_1(m)$ and $T(m)$ are a matter of bookkeeping; we have not carried it out. For $m=2,3$ the explicit Theorems~\ref{thm:E} and~\ref{thm:G} hold for all $n\ge1$. The proofs are far from sharp (\texttt{dual\_gram.py}): for $L=1.24$, $n\le1024$ and $\Lambda\le\theta(n+1)$ the actual tails of the dual vectors for $m=2$ are at most $0.560$ and $2.054$ (proved: $1.788$, $4.205$); for $L=3$, $n\le256$ and $D>1.17(n+1)$, $\|X\|^2\le0.289$ (proved: $0.738$) and $\sup_{|t|\le1/3}|r_l|\le1.168$ (proved: $4.282$). The bounds of Lemma~\ref{lem:omega} and Lemma~\ref{lem:node}(a) are nearly attained: $\Lambda^2(\omega_{k+1}-\omega_k)$ reaches $-0.156753$ (bound $-0.160706$) and $\tau'$ reaches $1.44705$ (bound $1.4528$) for $n\le4096$ (\texttt{bessel\_checks.py}). On boundary and interior points of the polydiscs, $|a_1|\le0.197$ and $|Q|\le0.68|\Lambda'|/|\mu+1|$, and the continued fraction agrees with $J_{\mu+1}/J_\mu$ to $10^{-31}$ at integer and non-integer orders (\texttt{worpitzky\_check.py}); the scaling \eqref{eq:bell} is sharp for $j=2$ (\texttt{lemma\_z\_check.py}).
+
+(b) \emph{The bases themselves.} The script \texttt{fixed\_m\_scan.py} computes the degree-order Gram--Schmidt orthonormalisation of $r_0$, \dots, $r_{m-1}$ for $m\in\{2,3,4,8\}$, $n$ from $32$ to $2048$ below the switching point and up to $512$ above it, and $D/n$ from $0.25$ to $6$. The largest supremum on $I$ is $1.686$, below $b_{1.24}=1.691$; the corresponding good-pair constants are at most $1.50$. Above the switching point, $\lambda_{\min}(G)$ is essentially independent of $n$, decreases roughly geometrically in $m$, and increases with $D/n$: at $D/n=1.17$ it is $0.72$, $0.48$, $0.27$, $0.0070$ for $m=2,3,4,8$, and at $D/n=6$ it is $0.998$, $0.994$, $0.989$, $0.94$.
+
+(c) \emph{Head domination degrades in $m$.} The ratio $\sum_k\|\mathrm{row}_k\|_2$ of the head-to-tail map, which lies between $\max_iT_i$ and $m\max_iT_i$, is bounded in $n$ as Proposition~\ref{prop:HDm} predicts, but grows exponentially in $m$: at $D/n=1.17$ and $n=2048$ it is $2.14$, $11.6$ and $349$ for $m=2,4,8$. So the method of Proposition~\ref{prop:HDm} cannot be uniform in $m$, and neither can the bound through $\lambda_{\min}(G)$ above the switching point.
+\end{remark}
+
+
 \section{The open case}\label{sec:open}
 
 \begin{remark}[Christoffel barrier; known]\label{rem:barrier}
@@ -682,26 +1048,23 @@ The arguments of Sections~\ref{sec:AP} and~\ref{sec:clusters} use explicit bases
 Is there an absolute constant $C$ such that for all $n\ge1$ and $D>0$ the multiset consisting of $0$ and $D$, each with multiplicity $n$, has a $C$-good pair, i.e.\ such that $\cH_{n,D}=\cP_{n-1}\oplus e_D\cP_{n-1}$ has an orthonormal basis bounded by $C$ on $I$ in $L^2(w)$ for some $C$-admissible weight $w$?
 \end{problem}
 
-What is known about Problem~\ref{prob:two} is the following. For $n=1$ the multiset $\{0,D\}$ is a progression, covered by Theorem~\ref{thm:A}. For $D\ge4.6n^2$ Theorem~\ref{thm:C} gives $C=(9/8)^{1/4}$. As $D\to0$ the multiset tends to the point $0$ with multiplicity $2n$, which has a $1$-good pair by Proposition~\ref{prop:poly}. If the second cluster is replaced by the single point $D$, Theorem~\ref{thm:D} gives $C=3.31$ for all $n$ and $D$. For $D\ge1.56n$ the orthogonal complement of $\cP_{n-1}$ in $\cH_{n,D}$, for the weight $W_0$, has a basis of $n$ functions bounded by $4.6$ on $I$ (Proposition~\ref{prop:remainders} below), but we cannot orthonormalise it with control on $I$. A negative answer to Problem~\ref{prob:two} would give a negative answer to Problem~\ref{prob:main}, since by Proposition~\ref{prop:limits} a positive answer to Problem~\ref{prob:main} with constant $C$ gives $C$-good pairs for all multisets. A positive answer would not settle Problem~\ref{prob:main}: one would also need a mechanism that can be iterated over many clusters without loss in the constant.
+In the notation of Section~\ref{sec:twoclusters} this is the multiset $\Xi_{n,n,D}$. What is known about Problem~\ref{prob:two} is the following. For $n=1$ the multiset $\{0,D\}$ is a progression, covered by Theorem~\ref{thm:A}. For $D\ge4.6n^2$ Theorem~\ref{thm:C} gives $C=(9/8)^{1/4}$. As $D\to0$ the multiset tends to the point $0$ with multiplicity $2n$, which has a $1$-good pair by Proposition~\ref{prop:poly}. If one of the two clusters has a fixed size $m$, Theorems~\ref{thm:D}--\ref{thm:H} give a constant depending only on $m$, for all $n$ and $D$; but the constant $\tilde C(n)$ of Theorem~\ref{thm:H}(b) is not known to be bounded. For $D\ge1.56n$ the orthogonal complement of $\cP_{n-1}$ in $\cH_{n,D}$, for the weight $W_0$, has a basis of $n$ functions bounded by $4.6$ on $I$ (Proposition~\ref{prop:remainders}), but we cannot orthonormalise it with control on $I$. A negative answer to Problem~\ref{prob:two} would give a negative answer to Problem~\ref{prob:main}, since by Proposition~\ref{prop:limits} a positive answer to Problem~\ref{prob:main} with constant $C$ gives $C$-good pairs for all multisets. A positive answer would not settle Problem~\ref{prob:main}: one would also need a mechanism that can be iterated over many clusters without loss in the constant.
 
-\emph{The second cluster at distance $D\ge1.56n$.} We use the notation of Section~\ref{sec:onepoint} with $L=3$: $t=(2x-1)/3$, $W_3=W_0$, $\Lambda=3D/2$, $c_m=i^mJ_m(\Lambda)$, $b_3=(9/8)^{1/2}$, $\phi_0=\arccos(1/3)$, and $\Pi$ is the orthogonal projection of $L^2(\mu)$ onto $\cP_{n-1}$. Since $e_D(x)U_l(t(x))=e^{iD/2}e^{i\Lambda t}U_l(t)$, the parts of the functions $e_DU_l\circ t$ ($l<n$) orthogonal to $\cP_{n-1}$ in $L^2(W_0)$ are $e^{iD/2}r_l\circ t$, where
-\[
-r_l=e^{i\Lambda t}U_l-\Pi(e^{i\Lambda t}U_l),\qquad 0\le l<n .
-\]
+\emph{The second cluster at distance $D\ge1.56n$.} We use the notation of Section~\ref{sec:twoclusters} with $L=3$ and $m=n$: $t=(2x-1)/3$, $W_3=W_0$, $\Lambda=3D/2$, $E(t)=e^{i\Lambda t}$, and $r_l=(\Id-\Pi)(EU_l)$ for $l<n$; the parts of the functions $e_DU_l\circ t$ ($l<n$) orthogonal to $\cP_{n-1}$ in $L^2(W_0)$ are $e^{iD/2}r_l\circ t$.
 
-\begin{proposition}[second-cluster remainders]\label{prop:remainders}
-Let $n\ge1$, $D>0$, $0\le l<n$ and $0<\delta<\phi_0$, and suppose that $\Lambda\sin(\phi_0-\delta)\ge n+l+1$. Then $\sup_{|t|\le1/3}|\Pi(e^{i\Lambda t}U_l)(t)|\le b_3\,a(\delta)$. In particular, if $D\ge1.56n$, then $\sup_{|t|\le1/3}|r_l(t)|\le b_3(1+a(0.2))<4.6$ for every $l<n$.
-\end{proposition}
+So for $D\ge1.56n$ the space $\cH_{n,D}$ is spanned by the Chebyshev block $U_k\circ t$, $k<n$, and the functions $e^{iD/2}r_l\circ t$, all bounded on $I$ by $4.6$, and the two families are orthogonal in $L^2(W_0)$. An orthonormal basis of $\operatorname{span}\{r_l:l<n\}$ in $L^2(\mu)$ that is bounded on $[-1/3,1/3]$ by an absolute constant would therefore answer Problem~\ref{prob:two} positively for $D\ge1.56n$, by \eqref{eq:CV}. This is what is missing. The Gram matrix of the $r_l$ is $G=\Id-X^*X$, where $X_{kl}=\ip{EU_l}{U_k}_\mu=c_{k-l}-c_{k+l+2}$ is, up to the factor $e^{iD/2}$, the cross-Gram matrix of Lemma~\ref{lem:cheb}(b). Lemma~\ref{lem:lowdin} would apply if $\|X^*X\|_{1\to1}<1$, but numerically this fails, increasingly with $n$: for $D=3n$, $\|X^*X\|_{1\to1}$ equals $1.40$, $1.66$, $2.07$, $2.40$, $2.77$, $3.11$, $3.47$ for $n=16,32,\dots,1024$, an increase of about $0.35$ per doubling of $n$, which suggests growth like $\log n$; it exceeds $1$ at $D/n=1.56,2,3,4$ for $n\ge16$, and at $D=6n$ for $n\ge32$ (\texttt{check\_one\_point.py}, part~(7)). Numerically the remainders are much smaller than the bound of Proposition~\ref{prop:remainders}: $\max_l\sup_{|t|\le1/3}|r_l|\le1.20$ for the cases computed in part~(4) ($n\le128$, $D/n\in\{1.56,2,3\}$). The Gram--Schmidt orthonormalisation of $1,x,\dots,x^{n-1},e_D,e_Dx,\dots,e_Dx^{n-1}$ in $L^2(W_0)$ has maximum modulus on a grid of $4801$ points of $I$ (a lower bound for its supremum on $I$) equal to $1.307$, $1.321$, $1.354$ at $D=3n$, to $1.229$, $1.240$, $1.248$ at $D=4n$, and to $1.154$, $1.166$, $1.171$ at $D=6n$, for $n=64,128,256$ (script \texttt{two\_cluster\_semicircle.py}, ball arithmetic). These values increase with $n$, and the data do not show whether they stay bounded.
 
-\begin{proof}
-For $f\in L^2(\mu)$ let $(Tf)(\phi)=f(\cos\phi)\sin\phi$, an odd $2\pi$-periodic function. Since $\dd\mu=\frac2\pi\sin^2\phi\dd\phi$ for $t=\cos\phi$, $\phi\in(0,\pi)$, we have $\ip fh_\mu=\frac1\pi\int_{-\pi}^\pi Tf\,\overline{Th}\dd\phi$, so $T$ is a multiple of an isometry of $L^2(\mu)$ onto the odd functions in $L^2(-\pi,\pi)$. It maps $U_k$ to $\sin((k+1)\phi)$, hence $\cP_{n-1}$ onto the odd trigonometric polynomials of degree at most $n$. The symmetric partial sum $s_nF=\sum_{|j|\le n}\hat F(j)e^{ij\phi}$ is the orthogonal projection onto the trigonometric polynomials of degree at most $n$, and it maps odd functions to odd functions; therefore $T(\Pi f)=s_n(Tf)$. Let $E(\phi)=e^{i\Lambda\cos\phi}$ and $m=l+1$. Then $T(e^{i\Lambda t}U_l)=(Ee^{im\phi}-Ee^{-im\phi})/(2i)$, and by Lemma~\ref{lem:expansion}(a) the Fourier coefficients of $Ee^{\pm im\phi}$ are $c_{j\mp m}$, so $s_n(Ee^{\pm im\phi})=e^{\pm im\phi}A_{-n\mp m,n\mp m}$. Since both sides of $T(\Pi f)=s_n(Tf)$ are continuous, for $0<\phi<\pi$
-\begin{equation}\label{eq:projformula}
-\Pi(e^{i\Lambda t}U_l)(\cos\phi)=\frac{e^{im\phi}A_{-n-m,n-m}(\phi)-e^{-im\phi}A_{-n+m,n+m}(\phi)}{2i\sin\phi} .
-\end{equation}
-Let $|t|\le1/3$, $t=\cos\phi$ with $\phi\in[\phi_0,\pi-\phi_0]$. As in step~(i) of the proof of Theorem~\ref{thm:D}, $\delta<\min\{\phi,\pi-\phi\}$ and $\Lambda\sin\psi\ge\Lambda\sin(\phi_0-\delta)\ge n+m$ for $\psi\in[\phi-\delta,\phi+\delta]$. This is the hypothesis \eqref{eq:JAhyp} for $p=-n-m$, and it implies \eqref{eq:JAhyp} for $p=-n+m$. By Lemma~\ref{lem:JA} both partial sums in \eqref{eq:projformula} are bounded by $a(\delta)$, and $\sin\phi\ge\sin\phi_0=b_3^{-1}$; this proves the first assertion. If $D\ge1.56n$, then $\Lambda\sin(\phi_0-0.2)\ge2.34\,n\sin(\phi_0-0.2)\ge2n\ge n+l+1$, because $\sin(\phi_0-0.2)=0.85779\ldots>4/(3\cdot1.56)$. Since $|e^{i\Lambda t}U_l(t)|\le b_3$ for $|t|\le1/3$, $|r_l|\le b_3(1+a(0.2))=4.5695\ldots$ there.
-\end{proof}
+\emph{Two large clusters: what is missing.} By Theorem~\ref{thm:H}(b) the essential case is $m\asymp n$. Both proofs of Section~\ref{sec:twoclusters} bound one specific basis of $V=(\Id-\Pi)(E\cP_{m-1})$ through a quantity that degrades exponentially in $m$: $\lambda_{\min}(G)$ above the switching point and the head-domination ratio below it (Remark~\ref{rem:fixedm}(b), (c)). For $m=n$, $L=3$ and $D/n=1.5$, $\lambda_{\min}(G)$ is about $3\cdot10^{-36}$ at $n=64$ (\texttt{equal\_kernel.py}). The following would suffice.
 
-So for $D\ge1.56n$ the space $\cH_{n,D}$ is spanned by the Chebyshev block $U_k\circ t$, $k<n$, and the functions $e^{iD/2}r_l\circ t$, all bounded on $I$ by $4.6$, and the two families are orthogonal in $L^2(W_0)$. An orthonormal basis of $\operatorname{span}\{r_l:l<n\}$ in $L^2(\mu)$ that is bounded on $[-1/3,1/3]$ by an absolute constant would therefore answer Problem~\ref{prob:two} positively for $D\ge1.56n$, by \eqref{eq:CL}. This is what is missing. The Gram matrix of the $r_l$ is $\Id-X^*X$, where $X_{kl}=\ip{e^{i\Lambda t}U_l}{U_k}_\mu=c_{k-l}-c_{k+l+2}$ is, up to the factor $e^{iD/2}$, the cross-Gram matrix of Lemma~\ref{lem:cheb}(b). Lemma~\ref{lem:lowdin} would apply if $\|X^*X\|_{1\to1}<1$, but numerically this fails, increasingly with $n$: for $D=3n$, $\|X^*X\|_{1\to1}$ equals $1.40$, $1.66$, $2.07$, $2.40$, $2.77$, $3.11$, $3.47$ for $n=16,32,\dots,1024$, an increase of about $0.35$ per doubling of $n$, which suggests growth like $\log n$; it exceeds $1$ at $D/n=1.56,2,3,4$ for $n\ge16$, and at $D=6n$ for $n\ge32$ (\texttt{check\_one\_point.py}, part~(7)). Numerically the remainders are much smaller than the bound of Proposition~\ref{prop:remainders}: $\max_l\sup_{|t|\le1/3}|r_l|\le1.20$ for the cases computed in part~(4) ($n\le128$, $D/n\in\{1.56,2,3\}$). The Gram--Schmidt orthonormalisation of $1,x,\dots,x^{n-1},e_D,e_Dx,\dots,e_Dx^{n-1}$ in $L^2(W_0)$ has maximum modulus on a grid of $4801$ points of $I$ (a lower bound for its supremum on $I$) equal to $1.307$, $1.321$, $1.354$ at $D=3n$, to $1.229$, $1.240$, $1.248$ at $D=4n$, and to $1.154$, $1.166$, $1.171$ at $D=6n$, for $n=64,128,256$ (script \texttt{two\_cluster\_semicircle.py}, ball arithmetic). These values increase with $n$, and the data do not show whether they stay bounded.
+\begin{problem}[flat basis of the remainder space]\label{prob:flat}
+Is there an absolute constant $C$ such that for all $n,m\ge1$ and $D>0$, with $L=1.24$ for $D\le1.17(n+1)$ and $L=3$ otherwise, the space $V$ has an orthonormal basis in $L^2(\mu)$ that is bounded by $C$ on $[-1/L,1/L]$?
+\end{problem}
+
+By \eqref{eq:CV} and Lemma~\ref{lem:reduce2}(a), a positive answer gives a $C'$-good pair for every $\Xi_{n,m,D}$, where $C'=\max\{1.3005,\,0.8886\,C''\}$ and $C''=\max\{b_{1.24},C\}$; in particular it answers Problem~\ref{prob:two} positively. It is not known to be necessary for Problem~\ref{prob:two}, since a good pair may use another weight. A necessary condition is that the reproducing kernel $K_V$ of $V$ in $L^2(\mu)$ satisfies $K_V(t,t)\le C^2m$ for $|t|\le1/L$ (by \eqref{eq:kernel}). It holds for $m\asymp n$: \emph{for every multiset $\Xi$ of $N$ real points and $x\in I$, the reproducing kernels of $\cH(\Xi)$ in $L^2(W_3)$ and $L^2(W_{1.24})$ satisfy $K(x,x)\le9.49N$ and $K(x,x)\le51.7N$, respectively.} Indeed, for a set $\Xi$, \eqref{eq:BE} applied to the interval $I_x=[x-a/3,x+a/3]$, whose triple is $[x-a,x+a]$, gives $|v(x)|^2\le\frac{3N}{2a}\int_{x-a}^{x+a}|v|^2\le\frac{3N}{2a\,w_a}\int|v|^2W_L$ for $v\in\cH(\Xi)$, where $w_a=\min_{[-a,1+a]}W_L$; take $a=\frac12$, $w_a=\frac4{3\pi}\cdot\frac{\sqrt5}3>0.3163$ for $L=3$, and $a=0.081$, $w_a>0.3584$ for $L=1.24$. Multisets follow by passing to the limit, as in Lemma~\ref{lem:reduce2}(b). Since $f\mapsto e^{iD/2}f\circ t_L$ maps $V$ isometrically into $\cH(\Xi_{n,m,D})\subset L^2(W_L)$, it follows that $K_V(t,t)\le51.7(n+m)$ for $|t|\le1/L$. Numerically the kernel density is much smaller and flat: $\max_{|t|\le1/L}K_V(t,t)/m$ lies in $[0.60,0.79]$ for $L=3$ ($n=m\le192$, $1.17\le D/n\le3$) and in $[1.32,1.51]$ for $L=1.24$ ($n=m\le128$, $0.6\le D/n\le3$); for comparison, $\max_{|t|\le1/1.24}K_{\cP_{n-1}}(t,t)/n$ tends to $b_{1.24}^2/2=1.43$ (\texttt{equal\_kernel.py}). We know of no general theorem that produces a bounded orthonormal basis from a bound on the kernel alone, so a solution of Problem~\ref{prob:flat} must use the structure of $V$.
+
+\emph{Cancellation is needed.} Write the degree-order Gram--Schmidt basis of $V$ as $u_j=\sum_{k\ge n}Q_{kj}U_k$. For $m=n$ the coefficient norms $\max_j\sum_k|Q_{kj}|$ grow with $n$, roughly like $n^{1/2}$ in the range computed: from $3.75$ to $4.85$ for $L=1.24$, $D/n=0.6$, and from $7.92$ to $10.94$ for $L=3$, $D/n=1.5$, as $n=m$ goes from $32$ to $64$ (\texttt{equal\_l1.py}); the coefficient $Q_{n+j,j}$ is not dominant (the mean of $|Q_{n+j,j}|^2$ is between $0.01$ and $0.15$), while for $L=1.24$ the suprema of the $u_j$ on $[-1/L,1/L]$ stay at $1.69$. So $b_L\sum_k|Q_{kj}|$, the quantity behind Lemma~\ref{lem:criteria}(b) and every bound through absolute values of coefficients, is off by a factor that grows with $n$, and a proof for $m\asymp n$ must use cancellation in $\sum_kQ_{kj}U_k(t)$, for instance by writing the basis vectors as $(\Id-\Pi)(Ep_j)$ and bounding them through partial sums of the Jacobi--Anger expansion, as Lemma~\ref{lem:JA} does in Proposition~\ref{prop:remainders}.
+
+\emph{Numerical evidence for $m=n$} (\texttt{equal\_kernel.py}). For $L=3$ and $D/n=1.5$, where Proposition~\ref{prop:remainders} applies with $\delta=0.136$ and bounds the remainders by about $4.8$, the supremum on $[-1/3,1/3]$ of the degree-order Gram--Schmidt basis of $V$ is $1.60$, $1.98$, $2.08$, $2.14$ for $n=m=16,32,48,64$ and reaches $2.74$ at $n=m=192$; for the L\"owdin basis $(r_0,\dots,r_{m-1})G^{-1/2}$ it lies between $1.56$ and $1.92$ for $n=m\le192$. With the weight $W_{1.24}$ the Gram--Schmidt basis stays at $1.68$--$1.69$ for all computed $D/n\le1.65$ ($n=m\in\{32,64\}$), including the turning point $\Lambda=n$. The worst case lies in the window $1.55\le D/n\le2$: there the smaller of the two Gram--Schmidt suprema, for $L=1.24$ and for $L=3$, is at most $1.69$, $1.89$, $2.19$ for $n=m=32,64,128$ (grid step $0.05$). This is consistent with growth like $c\log n$; the data neither support nor refute a uniform bound.
 
 \emph{The gluing method stops at the scale $n^2$.} For the Chebyshev blocks of Lemma~\ref{lem:cheb}, let $\eta(D)$ be the column-sum norm of the cross-Gram matrix of two blocks of size $n$ at distance $D$ (the quantity $\eta$ of Proposition~\ref{prop:glue} for these two blocks). Numerically (script \texttt{check\_clusters.py}), $\eta(D)$ at $D=n$ equals $1.040$, $1.496$, $1.983$, $2.720$, $3.669$ for $n=2,4,8,16,32$, and the smallest $D_*$ with $\eta(D)\le1/2$ for all $D\ge D_*$ is $0.905n^2$, $0.840n^2$, $0.733n^2$, $0.714n^2$, $0.698n^2$ for the same $n$. So, numerically, the scale $n^2$ in Theorem~\ref{thm:C} cannot be lowered within this method (Chebyshev blocks, the weight $W_0$ and the criterion $\eta\le1/2$). A heuristic explanation, which we do not prove: near the endpoints of $3I$ the space $\cP_{n-1}$ contains functions oscillating with local frequency up to about $\frac{2n}3(1-t^2)^{-1/2}$, which exceeds $D$ in layers of width of order $(n/D)^2$ at the endpoints; these layers are resolved by $\cP_{n-1}$ unless they are thinner than the Markov scale $n^{-2}$, i.e.\ unless $D\gtrsim n^2$. In such layers the two cluster spaces contain nearly parallel functions, which makes the cross terms large; these functions are small on $I$, so the obstruction concerns the gluing method rather than Problem~\ref{prob:two}.
 
@@ -725,7 +1088,7 @@ progression, step $0.05$ & $16$ & $0.6667$ & $0.4863$ & $0.4791$ & $1.0152$\\
 \caption{Suprema on $I$ of orthonormal bases of $\cH(\Xi)$ in $L^2(3I)$, and the barrier $\lambda$ (numerical evidence).}\label{tab:evidence}
 \end{table}
 
-The Gram--Schmidt basis grows slowly in the two-cluster family with $D=n$, while the optimised bases stay within $2.3\%$ of the barrier in all cases of the table, and within $1.3\%$ at $N=128$. This is evidence, not proof, that Problem~\ref{prob:two}, and even its version with the fixed weight $\one_{3I}$, has a positive answer, with bases whose supremum on $I$ is close to the barrier; it says nothing about $N\gg128$, and it does not suggest a construction. The open questions are therefore: Problem~\ref{prob:main} in general; the localized case of \cite{NOT}, $\xi_N-\xi_1\le C_\epsilon N^{1-\epsilon}$, beyond arithmetic progressions; separated sets with separation between $1$ and $\gamma_0$ in the normalisation $e^{i\xi x}$; and Problem~\ref{prob:two}, where for $D\ge1.56n$ it remains to orthonormalise the remainders of Proposition~\ref{prop:remainders} with control on $I$, and for $D<1.56n$ we have no bound for the remainders that is uniform in $D/n$: for $\sqrt2\,n<D<1.56n$ the first assertion of Proposition~\ref{prop:remainders}, with a smaller $\delta$, gives a bound that depends on $D/n$, and for $D\le\sqrt2\,n$ it gives none for $l=n-1$.
+The Gram--Schmidt basis grows slowly in the two-cluster family with $D=n$, while the optimised bases stay within $2.3\%$ of the barrier in all cases of the table, and within $1.3\%$ at $N=128$. This is evidence, not proof, that Problem~\ref{prob:two}, and even its version with the fixed weight $\one_{3I}$, has a positive answer, with bases whose supremum on $I$ is close to the barrier; it says nothing about $N\gg128$, and it does not suggest a construction. The open questions are therefore: Problem~\ref{prob:main} in general; the localized case of \cite{NOT}, $\xi_N-\xi_1\le C_\epsilon N^{1-\epsilon}$, beyond arithmetic progressions; separated sets with separation between $1$ and $\gamma_0$ in the normalisation $e^{i\xi x}$; and Problem~\ref{prob:two}, the case of two large clusters, for which a positive answer to Problem~\ref{prob:flat} would suffice. There, for $D\ge1.56n$ it remains to orthonormalise the remainders of Proposition~\ref{prop:remainders} with control on $I$, and for $D<1.56n$ we have no bound for the remainders that is uniform in $D/n$: for $\sqrt2\,n<D<1.56n$ the first assertion of Proposition~\ref{prop:remainders}, with a smaller $\delta$, gives a bound that depends on $D/n$, and for $D\le\sqrt2\,n$ it gives none for $l=n-1$. A smaller question is to compute the constants $C(m)$ of Theorem~\ref{thm:H} for $m\ge4$, and to bring the constants of Theorems~\ref{thm:F} and~\ref{thm:G} closer to the numerical values of Remark~\ref{rem:fixedm}.
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.
@@ -753,6 +1116,15 @@ L.~Golinskii, \emph{Geronimus polynomials and weak convergence on a circular arc
 \bibitem[La]{La}
 L.~J. Landau, \emph{Bessel functions: monotonicity and bounds}, J. London Math. Soc. (2) \textbf{61} (2000), no.~1, 197--215, \href{https://doi.org/10.1112/S0024610799008352}{doi:10.1112/S0024610799008352}.
 
+\bibitem[La2]{La2}
+L.~J. Landau, \emph{Ratios of {B}essel functions and roots of $\alpha J_\nu(x)+xJ_\nu'(x)=0$}, J. Math. Anal. Appl. \textbf{240} (1999), no.~1, 174--204, \href{https://doi.org/10.1006/jmaa.1999.6608}{doi:10.1006/jmaa.1999.6608}.
+
+\bibitem[LW]{LW}
+L.~Lorentzen and H.~Waadeland, \emph{Continued fractions with applications}, Studies in Computational Mathematics \textbf{3}, North-Holland, Amsterdam, 1992.
+
+\bibitem[Mu]{Mu}
+M.~E. Muldoon, \emph{A monotonicity property of {B}essel functions}, Ann. Numer. Math. \textbf{2} (1995), 345--351.
+
 \bibitem[NOT]{NOT}
 F.~Nazarov, R.~Oberlin, and C.~Thiele, \emph{A {C}alder\'on {Z}ygmund decomposition for multiple frequencies and an application to an extension of a lemma of {B}ourgain}, Math. Res. Lett. \textbf{17} (2010), no.~3, 529--545, \href{https://doi.org/10.4310/MRL.2010.v17.n3.a11}{doi:10.4310/MRL.2010.v17.n3.a11}; arXiv:0912.3010v1. Page, theorem and equation numbers cited refer to the published version.
 
@@ -764,6 +1136,9 @@ B.~Simon, \emph{O{PUC} on one foot}, Bull. Amer. Math. Soc. (N.S.) \textbf{42} (
 
 \bibitem[Sm]{Sm}
 B.~Simanek, \emph{Universality at an endpoint for orthogonal polynomials with {G}eronimus-type weights}, Proc. Amer. Math. Soc. \textbf{146} (2018), no.~9, 3995--4007, \href{https://doi.org/10.1090/proc/14085}{doi:10.1090/proc/14085}; arXiv:1708.05781v1 (section and theorem numbers cited refer to this version).
+
+\bibitem[Sz]{Sz}
+G.~Szeg\H{o}, \emph{Orthogonal polynomials}, 4th ed., Amer. Math. Soc. Colloq. Publ. \textbf{23}, Amer. Math. Soc., Providence, RI, 1975.
 
 \bibitem[Wa]{Wa}
 G.~N. Watson, \emph{A treatise on the theory of {B}essel functions}, Cambridge University Press, Cambridge, 1922; 2nd ed., 1944.

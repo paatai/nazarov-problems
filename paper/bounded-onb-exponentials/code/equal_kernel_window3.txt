@@ -1,0 +1,3 @@
+# L = 3.0, dps = 220; m = n; truncation K = Lam + m + 16 Lam^(1/3) + 80
+n=m=128 D/n=1.75  kap=max K_V/m= 0.745  gs= 2.395  loewdin= 2.035  principal= 3.027  lmin=9.28e-48   78.1s
+n=m=128 D/n=2.00  kap=max K_V/m= 0.690  gs= 1.743  loewdin= 1.778  principal= 3.028  lmin=1.14e-37   87.0s
