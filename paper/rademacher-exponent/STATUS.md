@@ -1,3 +1,164 @@
+# Version 4
+
+- **Status: Version 4 draft, awaiting the two paper audits.** Written 2026-12-09 in place of version 3, which is FINAL (33 pp.,
+  `main.tex` md5 eb4fa1eba1f073af2aa15141cd09a808, `main.pdf` md5 ac73095a4777d71090450d6a1f3481b6); its record is below, unchanged.
+- **Files.**
+  - `main.tex` md5 476d5ab6102ef45c30eaa61ea6ff078d.
+  - `main.pdf` md5 207eeea86794658c910d9226ebb2711d, **47 pp.**
+  - `code/check_v4.py` md5 e698baeb1699e63c2ea3fd77148892b5.
+  - `code/check_v4.txt` md5 bc62ef49c1e73f3f356df0197466ba3b.
+- **Build.** Four pdflatex passes in `/tmp/v4build`; only `main.pdf` was copied back.
+  - No LaTeX warnings, no undefined references, no overfull boxes; one underfull hbox (badness 5231) in the bibliography.
+  - PDF metadata: Author "Curated by Paata Ivanisvili"; Creator and Producer empty.
+- **Formalities.**
+  - The author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, pdfauthor and the acknowledgment
+    "This work was done with Grok Bot and Cursor agents." are unchanged.
+  - No company names, e-mails or affiliations other than that line. Publisher and thesis-institution names in the bibliography are as in v3.
+  - No git writes.
+
+## Version 4: sources (md5)
+| File (in `targets/rademacher-exponent/`) | md5 | Used for |
+|---|---|---|
+| `AUDIT.md` ("Fourth pass", "Coordinator's verdict, fourth pass") | 7673f359cc3c64ced5fa6acefb7ccbe3 | scope, verdict, novelty tags |
+| `constructor_D.md` | 9ec9fd734de7474a6678fc4e4ebf5fc9 | items D1–D13, D2′, Lemma W, §6 numerics |
+| `audit_hostile_D.md` | 655c23f0d6d29d3f257eaee2bcf03010 | S1, M1–M10, N1, N2, novelty §5 |
+| `blind_reconstruction_D.md` | 12471967a3254f67676fbce753077866 | R1–R8 proofs and constants, definition of piecewise threshold sets |
+| `blind_statements_D.md` | 98702c432738b1de5ac3ccb1d4dc2a33 | statements given to the blind pass |
+| `code_D/twist_search.py` / `_out.txt` | 823d335b3cd2a4822890fc01255f487e / 12967ef0e51dfe823a557cb225a0db0c | §12 twisted products, random starts (B) |
+| `code_D/twist_search2.py` / `_out.txt` | 5e1f0a8096c1cb0a311aaa21475a86a2 / e4cfbc02bacab175a56518124bb35735 | §12 seeded runs (D), atoms (D′), lacunary (C), digit alignment (A) |
+| `code_D/twist_dim.py` / `_out.txt` | 331e35d8471e3a53cba70a5c0cdccd8e / 2ade71fddcbc0df3bff140b95b4b7c19 | §12 twisted bad dimension (E) |
+| `code_D/general_search.py` / `_out.txt` | 9afdd8bdf9a104098a473999d73cc2c1 / 928cf27901cab07bdc0bc5da50ee764a | §12 arbitrary sets (F) |
+| `code_D/general_search2.py` / `_out.txt` | eb9c5ca5d6286c1d284073046aca6ee7 / 8923f1d05e59cd9a932d064c10633f3f | §12 arbitrary sets (F), winners' section counts (N2) |
+| `code_D/general_search3.py` / `_out.txt` | e13bfec2e45f4ebdeebad4f99e2b3766 / a79ca9700f2b95a31e7079990f7e2f90 | §12 fixed μ, growing N (F″) |
+| `code_D/check_D12.py` / `_out.txt` | 84007703046d3004421d948acbbf520d / 78d53b5bd34ba6e81f8b9750e55b16de | §12 checks (G) |
+| v3 `main.tex` (this directory, before editing) | eb4fa1eba1f073af2aa15141cd09a808 | base text |
+
+## Version 4: what changed
+- **New §11 "Beyond product sets"** (11.1–11.22), with complete proofs.
+- **New §12 "Numerical experiments"**, labelled as evidence.
+- **Open problems** move from §11 to §13 (13.1–13.9). The new Proposition 13.7 (D9) is placed after Proposition 13.6, the
+  proposition whose proof it modifies.
+- **Front matter and §1.**
+  - The abstract and keywords mention the new results.
+  - §1.2 has a new paragraph "Beyond product sets", with **Theorem 1.7** (D13) and a summary of §11.
+  - §1.4 has sentences on Corollary 11.22, Proposition 13.7 and §12.
+  - §1.5 has credit sentences: bathtub principle [LL]; Steinhaus [St]; Haemers, De Winter–Schillewaert–Verstraëte and Fox–Pach–Suk
+    [Hae, DSV, FPS]; "not found in the literature" for the new statements.
+  - §1.6 now describes four passes and lists the new † items; §1.7 is updated.
+- **Other edits.**
+  - Remark 9.3(d) is new: Proposition 11.8(b) recovers Corollary 9.2 elementarily. The original proof of Corollary 9.2 is kept.
+  - Remark 6.x(iv) now points to Lemma 11.1(a).
+  - Problem 13.2, the text after Proposition 13.3, Problem 13.4 and the text after Problem 13.8 are updated.
+- **Bibliography:** five entries added (DSV, FPS, Hae, LL, St), 17 in total. DOIs for DSV, FPS, Hae and St were checked on Crossref;
+  LL is a book without a DOI.
+
+## Version 4: numbering map
+Items that moved (v3 → v4): §11 → §13; Problem 11.1 → 13.1, 11.2 → 13.2, Proposition 11.3 → 13.3, Problem 11.4 → 13.4,
+Lemma 11.5 → 13.5, Proposition 11.6 → 13.6, Problem 11.7 → 13.8, Problem 11.8 → 13.9; equation (11.1) → (13.1),
+(11.2) → (13.2). Everything up to §10 keeps its number. Equation (11.1) of v4 is the form (2.1) of Theorem 1.6 used by the
+constructor; (11.2) is the worst-rotation inequality.
+
+| Paper v4 | Constructor D | Blind D | Both passes or † |
+|---|---|---|---|
+| Thm 1.7(a) (proof in §11.4) | D13(a) (20AN) | R4 (8AN, ≤ N−1 arcs) | both; constants and proof of R4 |
+| Thm 1.7(b) | D13(b), M6 form | — | † (hostile); 8AN by the R4 argument (see flags) |
+| Lemma 11.1(a), (b) | D1 | — | † (hostile); KNOWN (bathtub, [LL] Thm 1.14) |
+| Lemma 11.2 (selection), Def. 11.3, Lemma 11.4 (threshold) | parts of D2's proof | Lemmas S, T and the definition in R1 | both, for the statements they serve |
+| Thm 11.5(a)–(d) | D2(a)–(d) | R1(a)–(d) ((c) 4A, (d) 8AK) | both |
+| Remark 11.6 | D2 remarks | — | — |
+| Lemma 11.7 (rotation averaging) | — (D12(b) used a counting step) | Lemma P in R3 | blind's proof; statement of D12(b) checked by both |
+| Prop 11.8(a) | D12(a) | — | † (hostile) |
+| Prop 11.8(b) | D12(b) | R3 (ν/(4s), 8As) | both |
+| Remark 11.9(ii) | D12 "recovers Cor 9.2" | — | constant 3C₁₁log₂(8A) is mine |
+| Lemmas 11.10, 11.11 | arc count in D13 | R4 (degree ≤ N−1, set E* with Z) | both |
+| Remark 11.12 | D13 remarks, §6 (F′) | R4 | — |
+| Thm 11.13 | D11 | R2 (1/10) | both; R2's proof |
+| Lemma 11.14 | D3 | R5(a) (3.21) | both |
+| Thm 11.15 | D4 | R5(b) (C₁₄ = 8c₀⁻¹+3) | both |
+| Prop 11.16(a) | D5(a) | R6 | both |
+| Prop 11.16(b)–(d) | D5(b)–(d) | — | † (hostile) |
+| Remark 11.17 | D10 | — | † (hostile) |
+| Problem 11.18, (11.2) | worst-rotation Turán lemma | — | open problem |
+| Prop 11.19 | Lemma W ⇔ Problem 11.4 (b = 0) | — | † (hostile) |
+| Prop 11.20 | D6 | R7 (proof used) | both; KNOWN IN SUBSTANCE (Steinhaus) |
+| Prop 11.21 | D8 with S1 | R8 (discrepancy for μ₀ < 1) | both; KNOWN IN SUBSTANCE (Haemers; FPS) |
+| Cor 11.22(a)–(d) | D2′ and robust forms (M2–M4, M6) | — | † (hostile); constants mine |
+| Prop 13.7 | D9 (M10: A″) | — | † (hostile), and conditional on Prop 13.6 (†) |
+| §12 | §6 (A)–(G), (F′) | — | numerical |
+
+## Version 4: hostile-audit fixes (`audit_hostile_D.md`) and where they are
+| Fix | Content | Where in v4 |
+|---|---|---|
+| S1 | D8: the ω-section family has VC dimension 3 when μ₀ < 1 (empty sections) | Prop 11.21(a): θ-sections VC 2; ω-sections ≤ 3, exactly 2 if μ₀ = 1 (Z = Ω), exactly 3 if μ₀ < 1, with proofs of both values |
+| M1 | D1: the equivalence (DI_κ) ⇔ small-ball bound needs κ ≥ 1, and both fail for κ < 2 | Lemma 11.1(b) for κ ≥ 1; the paragraph after its proof |
+| M2 | robust D11 with b_j = 0 | Cor 11.22(d) assumes b_j = 0 |
+| M3 | measurable Θ₀ in robust D11 | Cor 11.22(d) |
+| M4 | robust D12 phrased with events, plus measurability | Cor 11.22(b) uses an event Ω′; the remark after it proves measurability of the set of ω with ≤ K_j arcs |
+| M5 | D2: the strict case c* = +∞ cannot occur, and the threshold sets need an explicit definition | Def. 11.3 and Lemma 11.4 (blind's definition and proof; c* = +∞ is handled by the computation) |
+| M6 | D13(b): random constants need spec(f) ∪ {0} in N consecutive integers | Thm 1.7(b); Remark 11.12(i) for [−N, N] |
+| M7 | D4 for b = 0 follows from D13 at the power level | sentence after the proof of Thm 11.15; Remark 11.12(ii) |
+| M8 | D5 remark (i) only for f supported on {k_j} | paragraph after the proof of Prop 11.16 |
+| M9 | D6 "what it shows": only results based on product subsets fail; whether Cor 10.6 applies is not settled | paragraph after the proof of Prop 11.20 |
+| M10 | D9: the parameter is A″, not A′ | Prop 13.7 |
+| N1 | §6 (B)/(D): 7.82 for every N comes from seeded runs; random starts gave 6.08 (N = 8) and 7.05 (N = 10) | §12, "Twisted products with p = 1" |
+| N2 | §6 (F): winners have 5 section values at μ = 2⁻⁴ and 2⁻⁵ | §12, "Arbitrary sets" |
+
+Blind constants adopted, as instructed: R1(c) 4A; R1(d) 8AK; R3 m(I) = ν/(4s) and 8As; R4 8AN with at most max(N−1, 1) arcs;
+R5(a) 3.21; the blind's explicit definition of piecewise threshold sets (Def. 11.3).
+
+## Version 4: flagged for the paper audits
+1. **The constant 3ν/4.** Lemma 11.7 (the blind's Lemma P in R3) gives P(X) ≥ 3ν/4, and I use it. So Thm 1.7, Prop 11.8(b) and
+   Remark 11.9(ii) have log(8/ν) where the statements given to the passes had log(12/ν).
+2. **Theorem 1.7(b).** It combines the hostile-checked statement (M6) with R4's argument, giving 8AN. For spec(f) ⊂ [−N, N],
+   Remark 11.12(i) gives 16AN (the constructor had 40AN). The proof is mine; only (a) was checked by both passes.
+3. **Write-ups or constants that are mine.**
+   - Remark 11.9(ii), constant 3C₁₁log₂(8A).
+   - Cor 11.22: c = (10C₁₁log₂(16A))⁻¹ and the case-by-case constants, which `check_v4` verifies.
+   - Prop 11.8(a): the constants 18/(qh) and 6A/h.
+   - Prop 11.16(a): the asymptotic paragraph.
+   - Prop 11.21(a): the proof that the value is exactly 3 for μ₀ < 1.
+   - Prop 11.19: the truncation step.
+   - The measurability remark after Cor 11.22.
+   - The last two sentences after Prop 13.7: the list of excluded sets with "A″ large in terms of A and a", and the further
+     restriction to f that are not band-limited.
+4. **Proposition 13.7.** It is placed in §13 next to Prop 13.6 rather than in §11, and it is labelled conditional both in the text
+   and in §1.6. The doubling inequality is not claimed.
+5. **Where the written proof differs from the audited one.** For Thm 1.7(a), Thm 11.5, Prop 11.8(b), Thm 11.13 and Prop 11.20 the
+   written proofs are the blind's. The hostile audit checked the constructor's proofs of the same statements, with weaker constants;
+   §1.6 says so.
+6. **Credits.**
+   - Haemers' bound |X||Y| ≤ q(q−√q+1)² is cited through [DSV], whose abstract attributes it to Haemers; [Hae] (JCTB 82, 2001;
+     DOI checked) is cited for eigenvalue bounds for bicliques.
+   - The claim that incidence graphs are "the standard example" of bounded VC dimension without large bicliques cites [FPS]
+     following the hostile audit's §5. I did not check the page in FPS.
+   - [LL] Theorem 1.14: the theorem number is from memory and not checked.
+7. **† items from the fourth pass** (hostile audit only): Lemma 11.1, Thm 1.7(b), Props 11.8(a), 11.16(b)–(d) and 11.19,
+   Remark 11.17, Cor 11.22, Prop 13.7. They are listed in §1.6; no main result depends on them.
+8. **Novelty tags**, as in `audit_hostile_D.md` §5 and `AUDIT.md`.
+   - KNOWN: Lemma 11.1.
+   - KNOWN IN SUBSTANCE: Thm 11.5(c) (quantile combinatorics; the application is new), Prop 11.20 (Steinhaus), Prop 11.21 (Haemers; FPS).
+   - NEW AS FAR AS WE CAN TELL: Thm 1.7, Thm 11.5(a), (b), (d), Thm 11.13, Thm 11.15, Prop 11.16, Cor 11.22, and the formulation
+     in Problem 11.18 / Prop 11.19.
+   - Elementary or routine: Prop 11.8, Remark 11.17, Prop 13.7.
+9. **§12.**
+   - The (G) counting check refers to the constructor's earlier proof of Prop 11.8(b), with ν/2.
+   - The constructor's "all 60 cases" for atoms is not reproduced. The output files contain 44 such rows (20 with s ∈ {2, 4} in
+     `twist_search_out.txt`, 24 with s ∈ {2, 3, 4} in `twist_search2_out.txt`), all with twisted = untwisted, and the paper says 44.
+   - The M = 8 lacunary values are omitted.
+
+## Version 4: reproducibility
+- `code/check_v4.py` (output `code/check_v4.txt`): 48 checks, all pass, about 18 s single-threaded
+  (`OMP_NUM_THREADS=1 nice -n 10 python3 check_v4.py > check_v4.txt`).
+  - Part 1: constants of Lemmas 11.1(b), 11.14, Thm 11.13, Thm 11.15 (including a grid check of the final inequality),
+    Props 11.8(a), 11.16, Remark 11.9(ii), Cor 11.22.
+  - Part 2: exact r_j identity of Prop 11.16 (2560 + 3586 cases) and the eigenvalue counts for (M, d) = (8, 2), (16, 4), (32, 6).
+  - Part 3: Prop 11.21 for q = 2, 3. NNᵀ = qI + J; VC dimensions 2, 2, 3; max |X′||Y″| is 4 and 12 against the bounds 10.9 and 31.7.
+  - Part 4: random tests of Lemmas 11.2, 11.4, 11.7 (min ratio 1.47 to 3ν/4) and 11.10 (#arcs ≤ max(N−1, 1)).
+- Earlier scripts are unchanged (`check_v3.py` md5 743df9d632e056e2ff8562e846ec227a, `check_v3.txt` md5 856fd32f821012f7fc40452394151eeb).
+- The §12 numerics come from `code_D/` (md5s above) and were not rerun for this version.
+
+(Earlier records, unchanged, follow.)
+
 # Status — paper/rademacher-exponent
 
 - Target: rademacher-exponent (P090-Q2; problem N080). The question is the optimal exponent κ* in the distributional inequality

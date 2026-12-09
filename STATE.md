@@ -1276,6 +1276,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Hostile D done (12:05 PT, bc-298afb70…): no fatal; S1 (serious in kind, harmless): D8 VC dim ≤ 3 when μ₀ < 1; M1–M10 one-line fixes; D13 adds most.
   **VERIFIED → N080 fourth pass** (12:07 PT; AUDIT.md verdict; D13, D11, D2, D12, D3/D4, D5, D6, D8 fixed; D9 conditional); N080 stays PARTIAL (stronger);
   problems.yaml, sheet item (5), README updated; paper v4 writer launched.
+  Paper v4 drafted (12:41 PT; 47 pp.; md5 476d5ab6… / 207eeea8…; check_v4.py 48 checks pass; flagged: Lemma 11.7 gives 3ν/4 → log(8/ν); Thm 1.7(b)
+  (8AN) and constants in Cor. 11.22, Rem. 11.9(ii) are the writer's derivations; D9 (Prop. 13.7) conditional; Haemers cited via DSV; §12 reports 44 atom
+  cases (not 60); † items one audit pass only). Source, STATUS, code committed (PDF held back); paper audits v4 launched.
 - boundary-doubling-lipschitz (N099, third pass): constructor C (bc-f0d0d06e…): log-spiral vertices (Mellin–Floquet spectral gap), then C¹ in ℝ³.
   Constructor C done (12:01 PT; unaudited; 661 lines): Thm S (pencil spectrum in a double sector of half-angle θ_* = arctan(|β|m_X), |Re μ| ≥ γ₁,
   resolvent bounds), Thm X (Mellin–Floquet expansion), Thm D (dichotomy: bounded doubling index unless infinite-order vanishing), Thm U + Cor. U.1

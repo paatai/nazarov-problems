@@ -47,14 +47,14 @@
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
 
 \subjclass[2020]{Primary 42A61; Secondary 42A05, 30B20, 60E15}
-\keywords{Rademacher Fourier series, random signs, distributional inequality, logarithmic integrability, Tur\'an lemma, small shifts, spreading lemma, Hanson--Wright inequality, product sets, Cauchy--Binet formula}
+\keywords{Rademacher Fourier series, random signs, distributional inequality, logarithmic integrability, Tur\'an lemma, small shifts, spreading lemma, Hanson--Wright inequality, product sets, Cauchy--Binet formula, bathtub principle, twisted product sets}
 
 \begin{abstract}
 For a Fourier series $f=\sum_k a_k\xi_k e^{2\pi ik\theta}$ with independent Rademacher signs $\xi_k$, regarded as a function on $Q=\Omega\times\mathbb T$ with the product measure $\mu$, Nazarov, Nishry and Sodin proved that
 \[
 \int_Q|f|^2\,d\mu\le\exp\Bigl(C\log^6\frac{2}{\mu(E)}\Bigr)\int_E|f-b|^2\,d\mu
 \]
-for every measurable set $E\subset Q$ of positive measure and every random constant $b$ with $\|b\|_\infty<\frac1{20}\|f\|_2$. They remarked that the power $6$ is not the best possible and that it cannot be replaced by any number less than $2$. We prove the inequality with the factor $\exp(C\log^3\frac{2}{\mu(E)}\max\{1,\log\log\frac{2}{\mu(E)}\})$. Hence the inequality holds with every power $\kappa>3$, and the optimal power $\kappa^*$ satisfies $2\le\kappa^*\le3$; whether the power $3$ itself is admissible, and the exact value of $\kappa^*$, remain open. Consequently $\mu\{|f-b|<e^{-\lambda}\|f\|_2\}\le2\exp(-c(\lambda/\log(e+\lambda))^{1/3})$ for $\lambda\ge0$, and $\int_Q|\log|f-b||^p\,d\mu\le(Cp)^{3p}\log^p(e+p)$ when $\|f\|_2=1$ and $p\ge1$. The proof has two new ingredients. The first is a dimension bound: if $T_E$ is the compression of multiplication by $\mathbf 1_E$ to the space of Rademacher Fourier series, then the spectral subspace of $T_E$ for the interval $[0,\frac12\mu(E))$ has dimension $O(\log\frac{2}{\mu(E)})$, while the corresponding subspace in the original argument has dimension of order $\log^2\frac{2}{\mu(E)}$. It follows from a trace argument and the Hanson--Wright inequality, it is sharp up to the constant, and by itself it gives the power $4$. The second is a sharper count of the measure gained in a spreading step: the measure lost on intervals in which $E$ is sparse is proportional to $\mu(E)$ rather than to $1$, so that every step is either cheap or at least doubles the measure of the set. We also prove the inequality with the power $2$ for sets whose sections are unions of arcs of length at least $\mu(E)^A$, and for product sets $E=\Omega_1\times G$ with an arbitrary event $\Omega_1$ and an arbitrary measurable $G\subset\mathbb T$; in both classes the power $2$ is sharp. For product sets we use a Tur\'an-type lemma for the distance from an exponential curve in $\ell^2$ to a $d$-dimensional subspace, with the exponent $2d+1$ independent of the number of frequencies; in particular, the Cantor-type sets on which, heuristically, the spreading scheme is slow satisfy the inequality with the power $2$. We discuss what a power below $3$ would require and what a counterexample to the power $2$ would look like.
+for every measurable set $E\subset Q$ of positive measure and every random constant $b$ with $\|b\|_\infty<\frac1{20}\|f\|_2$. They remarked that the power $6$ is not the best possible and that it cannot be replaced by any number less than $2$. We prove the inequality with the factor $\exp(C\log^3\frac{2}{\mu(E)}\max\{1,\log\log\frac{2}{\mu(E)}\})$. Hence the inequality holds with every power $\kappa>3$, and the optimal power $\kappa^*$ satisfies $2\le\kappa^*\le3$; whether the power $3$ itself is admissible, and the exact value of $\kappa^*$, remain open. Consequently $\mu\{|f-b|<e^{-\lambda}\|f\|_2\}\le2\exp(-c(\lambda/\log(e+\lambda))^{1/3})$ for $\lambda\ge0$, and $\int_Q|\log|f-b||^p\,d\mu\le(Cp)^{3p}\log^p(e+p)$ when $\|f\|_2=1$ and $p\ge1$. The proof has two new ingredients. The first is a dimension bound: if $T_E$ is the compression of multiplication by $\mathbf 1_E$ to the space of Rademacher Fourier series, then the spectral subspace of $T_E$ for the interval $[0,\frac12\mu(E))$ has dimension $O(\log\frac{2}{\mu(E)})$, while the corresponding subspace in the original argument has dimension of order $\log^2\frac{2}{\mu(E)}$. It follows from a trace argument and the Hanson--Wright inequality, it is sharp up to the constant, and by itself it gives the power $4$. The second is a sharper count of the measure gained in a spreading step: the measure lost on intervals in which $E$ is sparse is proportional to $\mu(E)$ rather than to $1$, so that every step is either cheap or at least doubles the measure of the set. We also prove the inequality with the power $2$ for sets whose sections are unions of arcs of length at least $\mu(E)^A$, and for product sets $E=\Omega_1\times G$ with an arbitrary event $\Omega_1$ and an arbitrary measurable $G\subset\mathbb T$; in both classes the power $2$ is sharp. For product sets we use a Tur\'an-type lemma for the distance from an exponential curve in $\ell^2$ to a $d$-dimensional subspace, with the exponent $2d+1$ independent of the number of frequencies; in particular, the Cantor-type sets on which, heuristically, the spreading scheme is slow satisfy the inequality with the power $2$. Beyond product sets, we prove the inequality for every set $E$ with the factor $\exp(C\log\frac2{\mu(E)}\log\frac{2N}{\mu(E)})$ when the spectrum of $f$ lies in an arithmetic progression of length $N$, with random constants when the spectrum and $0$ lie in $N$ consecutive integers; so a counterexample to the power $\kappa>2$ needs a spectral spread of at least $\exp(c\log^{\kappa-1}\frac2{\mu(E)})$. We also treat threshold sets, sets whose sections take few values in one variable or consist of few arcs, sets whose $\theta$-sections depend on few signs, and twisted product sets, and we formulate a worst-rotation Tur\'an lemma that is equivalent to the power $2$ for twisted product sets when $b=0$. We discuss what a power below $3$ would require and what a counterexample to the power $2$ would look like.
 \end{abstract}
 
 \maketitle
@@ -167,6 +167,23 @@ Consequently, with $C_{11}=2c_0^{-1}+4$ and $C_{12}=C_{11}\log_26\,\log_2(2A)$,
 
 Thus product sets satisfy the inequality with the power $2$, with random constants, and by the example of \S\ref{sec:known} the power $2$ cannot be lowered within product sets; the bilinear form $\log\frac6p\log\frac{2A}g$ of the bound is also sharp up to the constant (Remark~\ref{rem:productsharp}). The integer $d$ is the dimension of a spectral subspace of an operator on $\ell^2(\Z)$ associated with $\Omega_1$, and the bound $d<c_0^{-1}\log\frac6p$ is an analogue of Theorem~\ref{thm:dim} for events (Lemma~\ref{lem:events}). The proof (Section~\ref{sec:product}) does not use the spreading scheme. Its main tool is a Tur\'an-type lemma for the distance from an exponential curve $\theta\mapsto(\alpha_ie(\lambda_i\theta))_{i\in I}$ in $\ell^2(I)$ to a subspace of dimension $d$, with the exponent $2d+1$, which depends only on $d$ and not on the number of frequencies (Lemma~\ref{lem:curve}): by the Cauchy--Binet formula, the squared distance is a sum of squared moduli of exponential polynomials with at most $d+1$ terms. The exponent $2d+1$ cannot be lowered. Theorem~\ref{thm:product} extends to unions of few product sets, to sets whose sections depend on few signs, and to small perturbations of product sets (Corollaries~\ref{cor:unions}--\ref{cor:stability}).
 
+\emph{Beyond product sets.} Theorem~\ref{thm:product} needs a product set of large measure inside $E$. Our fourth main result puts no condition on the set; instead, the spectrum of $f$ has to be short.
+
+\begin{theorem}\label{thm:bandlimited}
+Let $A\ge2$ and $C_{11}$ be as in Theorem~\ref{thm:product}, let $f=\sum_ka_k\varphi_k\in\RF$, $f\ne0$, and let $E\subset Q$ be measurable with $\nu=\mu(E)>0$.
+\begin{enumerate}
+\item[(a)] If the spectrum $\{k:a_k\ne0\}$ of $f$ is contained in an arithmetic progression of $N\ge1$ integers, then
+\[
+\int_Q|f|^2\,d\mu\le\exp\Bigl(C_{11}\log\frac8\nu\,\log\frac{8AN}\nu\Bigr)\int_E|f|^2\,d\mu .
+\]
+\item[(b)]\auditonly{} If the spectrum of $f$, together with $0$, is contained in a set of $N\ge1$ consecutive integers, then the same bound holds with $\int_E|f-b|^2\,d\mu$ on the right, for every random constant $b$ with $\|b\|_\infty\le\frac1{20}\|f\|$.
+\end{enumerate}
+\end{theorem}
+
+So band-limited functions satisfy the inequality with the power $2$ for every set as long as $N\le\mu(E)^{-C}$, and with the factor $\exp(O(\log^3\frac2{\mu(E)}))$ as long as $\log N=O(\log^2\frac2{\mu(E)})$; Proposition~\ref{prop:few} gives a bound exponential in the number of frequencies. Consequently, the function in a counterexample to $(\mathrm{DI}_\kappa)$ with $\kappa>2$ must have a spectral spread of at least $\exp(c\log^{\kappa-1}\frac2{\mu(E)})$ (Corollary~\ref{cor:shape2}), much more than the lower bound $\log^{\kappa-1}\frac2{\mu(E)}$ for the number of its nonzero coefficients that follows from Proposition~\ref{prop:few}, and no numerical experiment with frequencies in a fixed window can exhibit a power above $2$ (Section~\ref{sec:numerics}). For $b=0$ the proof (Section~\ref{sec:beyond}) has three steps: by the bathtub principle a set matters only through the sublevel sets of $|f|$ that it contains; the sublevel sets of a trigonometric polynomial of degree $D$ consist of at most $D$ arcs; and a set whose sections consist of at most $s$ arcs contains a product set with sides $\frac34\mu(E)$ and $\frac{\mu(E)}{4s}$ (Lemma~\ref{lem:rotation}), to which Theorem~\ref{thm:product} applies.
+
+Section~\ref{sec:beyond} also proves the inequality, with a factor $\exp(C\log\frac2{\mu(E)}(\log\frac2{\mu(E)}+\log K))$ and random constants, for sets whose sections take at most $K$ values in one of the two variables, for threshold sets $\{F(\omega)<H(\theta)\}$ (with $K=1$, whatever the number of signs on which $F$ depends), for piecewise threshold sets with $K$ pieces, and for sets whose $\omega$-sections consist of at most $K$ arcs of any lengths (Theorem~\ref{thm:onepoly} and Proposition~\ref{prop:fewarcs}); the last result recovers Corollary~\ref{cor:coarse} by an elementary argument. For $b=0$ it proves $\int_E|f|^2\,d\mu\ge\frac1{10}(\frac{\mu(E)}A)^{2s+2}\|f\|^2$ when each $\theta$-section depends on at most $s$ signs, which may vary with $\theta$ (Theorem~\ref{thm:varying}). For twisted products $\{\omega\in X,\ \theta-\phi(\omega)\in G\}$ and band-limited functions it proves a bilinear bound with random constants (Theorem~\ref{thm:twisted}), and it shows that the loss of $\log N$ in it cannot be avoided by the method (Proposition~\ref{prop:alignment}). Twisted products over nowhere dense sets $G$ contain no product set at all (Proposition~\ref{prop:noproduct}), and sets whose sections have bounded VC dimension need not contain product sets of measure comparable to $\mu(E)$ (Proposition~\ref{prop:vc}); both facts are known in substance. Finally we formulate a worst-rotation Tur\'an lemma (Problem~\ref{prob:worst}), whose power-$2$ form is equivalent to the case $b=0$ of the problem of twisted products (Proposition~\ref{prop:worstequiv} and Problem~\ref{prob:twisted}).
+
 \subsection{Where the exponents come from}\label{sec:budget}
 In the scheme of \cite{NNS} the set $E$ is enlarged step by step. A step replaces a set of measure $x$ by a set of measure at least $x(1+\frac1{4n})$, and it multiplies the ratio $\|f\|^2/\int_E|f-b|^2$ by a factor $\exp(O(n\log\frac{n}{x}))$: the step uses Tur\'an's lemma for exponential sums with about $n$ frequencies on sets of relative density about $\frac{x}{n}$. If $n=n(x)$ is the order used at measure $x$, the number of steps per unit of $\log x$ is about $4n(x)$, so the total loss is, up to constants,
 \[
@@ -179,20 +196,20 @@ where $D(\nu)$ is the best constant in the inequality over sets of measure at le
 which for $n(x)\asymp\log\frac2x$ is of order $\log^3\frac2\nu\cdot\log\log\frac2\nu$ as $\nu\to0$: the exponent $4=1+1+1+1$ becomes $3+o(1)$. The precise version is Proposition~\ref{prop:three}.
 
 \subsection{Further results}\label{sec:further}
-Functions with few frequencies satisfy the inequality with the power $2$: if $f$ has $N$ nonzero coefficients, then $\int_E|f-b|^2\ge(\frac{19}{20})^2(\frac{\mu(E)}{A})^{2N+1}\|f\|^2$, where $A$ is the constant of Nazarov's $L^2$ Tur\'an lemma (Proposition~\ref{prop:few}). Consequently, if $\int_E|f|^2\,d\mu\le\exp(-C\log^\kappa\frac2{\mu(E)})\|f\|^2$ with $\kappa>2$, then $f$ has at least of order $\log^{\kappa-1}\frac2{\mu(E)}$ nonzero coefficients as $\mu(E)\to0$, and $f$ is close to $W_E$ (Remark~\ref{rem:spectral}). In Section~\ref{sec:towards3} we show that the arithmetic-progression condition in the scheme can be relaxed to a polynomially small proportion (Lemma~\ref{lem:relaxed}), that this alone does not produce steps with a gain proportional to $\mu(E)$ (Example~\ref{ex:holes}), and that such steps exist for sets whose sections consist of separated arcs of comparable lengths (Lemma~\ref{lem:singlescale}). We formulate a doubling lemma (Problem~\ref{prob:DL}); in its exact form it would give $(\mathrm{DI}_3)$ (Proposition~\ref{prop:DL}), and by Corollary~\ref{cor:weakDL} it holds up to a factor $\max\{1,\log\log\frac2\nu\}$ in the exponent. Heuristic~\ref{heur:cantor} suggests that a spreading step at a single scale, with white intervals of the length used in \cite{NNS}, cannot give a power below $4$ on Cantor-type sets; Lemma~\ref{lem:gain} removes this premise, and Heuristic~\ref{heur:cantor2} suggests that the same sets block single-scale steps below the power $3$. These sets are product sets, so by Theorem~\ref{thm:product} they satisfy the inequality with the power $2$ for every event and every random constant: they are hard for the method, but they are not obstructions to the inequality (Remark~\ref{rem:productcantor}; Remark~\ref{rem:atom} treats the case $b=0$ for events on which finitely many signs are fixed). In Section~\ref{sec:coarse} we show that if the arithmetic-progression condition holds at a scale that is polynomial in $\mu(E)$, then one step over whole sections gives the inequality with the power $2$, with no recursion (Theorem~\ref{thm:onestep}). In particular, sets whose sections are unions of arcs of length at least $\mu(E)^A$ satisfy the inequality with the power $2$ (Corollary~\ref{cor:coarse}); by the example below, this power cannot be lowered in this class. In Section~\ref{sec:open} we combine these results into a description of what a counterexample to $(\mathrm{DI}_\kappa)$ with $\kappa>2$, with random constants, would have to look like (Proposition~\ref{prop:shape}): it contains no product set of measure at least $\exp(-\log^{\kappa/2}\frac2{\mu(E)})$, its sections do not depend only on a set of at most $\log^{\kappa-1}\frac2{\mu(E)}$ signs, and its shift scale is smaller than every power of $\mu(E)$. We also reduce Problem~\ref{prob:DL}, and with it $(\mathrm{DI}_3)$, to a better spreading step on sets that contain no product set of polynomial measure (Proposition~\ref{prop:reduction}). These two propositions were checked by one verification pass only (\S\ref{sec:verification}).
+Functions with few frequencies satisfy the inequality with the power $2$: if $f$ has $N$ nonzero coefficients, then $\int_E|f-b|^2\ge(\frac{19}{20})^2(\frac{\mu(E)}{A})^{2N+1}\|f\|^2$, where $A$ is the constant of Nazarov's $L^2$ Tur\'an lemma (Proposition~\ref{prop:few}). Consequently, if $\int_E|f|^2\,d\mu\le\exp(-C\log^\kappa\frac2{\mu(E)})\|f\|^2$ with $\kappa>2$, then $f$ has at least of order $\log^{\kappa-1}\frac2{\mu(E)}$ nonzero coefficients as $\mu(E)\to0$, and $f$ is close to $W_E$ (Remark~\ref{rem:spectral}). In Section~\ref{sec:towards3} we show that the arithmetic-progression condition in the scheme can be relaxed to a polynomially small proportion (Lemma~\ref{lem:relaxed}), that this alone does not produce steps with a gain proportional to $\mu(E)$ (Example~\ref{ex:holes}), and that such steps exist for sets whose sections consist of separated arcs of comparable lengths (Lemma~\ref{lem:singlescale}). We formulate a doubling lemma (Problem~\ref{prob:DL}); in its exact form it would give $(\mathrm{DI}_3)$ (Proposition~\ref{prop:DL}), and by Corollary~\ref{cor:weakDL} it holds up to a factor $\max\{1,\log\log\frac2\nu\}$ in the exponent. Heuristic~\ref{heur:cantor} suggests that a spreading step at a single scale, with white intervals of the length used in \cite{NNS}, cannot give a power below $4$ on Cantor-type sets; Lemma~\ref{lem:gain} removes this premise, and Heuristic~\ref{heur:cantor2} suggests that the same sets block single-scale steps below the power $3$. These sets are product sets, so by Theorem~\ref{thm:product} they satisfy the inequality with the power $2$ for every event and every random constant: they are hard for the method, but they are not obstructions to the inequality (Remark~\ref{rem:productcantor}; Remark~\ref{rem:atom} treats the case $b=0$ for events on which finitely many signs are fixed). In Section~\ref{sec:coarse} we show that if the arithmetic-progression condition holds at a scale that is polynomial in $\mu(E)$, then one step over whole sections gives the inequality with the power $2$, with no recursion (Theorem~\ref{thm:onestep}). In particular, sets whose sections are unions of arcs of length at least $\mu(E)^A$ satisfy the inequality with the power $2$ (Corollary~\ref{cor:coarse}); by the example below, this power cannot be lowered in this class. In Section~\ref{sec:open} we combine these results into a description of what a counterexample to $(\mathrm{DI}_\kappa)$ with $\kappa>2$, with random constants, would have to look like (Proposition~\ref{prop:shape}): it contains no product set of measure at least $\exp(-\log^{\kappa/2}\frac2{\mu(E)})$, its sections do not depend only on a set of at most $\log^{\kappa-1}\frac2{\mu(E)}$ signs, and its shift scale is smaller than every power of $\mu(E)$. We also reduce Problem~\ref{prob:DL}, and with it $(\mathrm{DI}_3)$, to a better spreading step on sets that contain no product set of polynomial measure (Proposition~\ref{prop:reduction}). These two propositions were checked by one verification pass only (\S\ref{sec:verification}). Corollary~\ref{cor:shape2} sharpens the description of a counterexample: its sections take more than $\exp(cC\log^{\kappa-1}\frac2{\mu(E)})$ values in each variable, where $C$ is the constant in the violated bound, its $\omega$-sections with at most that many arcs carry less than half of its measure, and the spectrum of its function is spread over more than that many consecutive integers. Proposition~\ref{prop:reduction2}, which rests on the proof of Proposition~\ref{prop:reduction}, restricts the missing spreading step further, to sets on which the product sets of Theorem~\ref{thm:product} give no bound of the form $\exp(C\log^3\frac2{\mu(E)})$. Section~\ref{sec:numerics} reports numerical experiments on twisted products and on arbitrary sets in finite models.
 
 \subsection{Known results and related work}\label{sec:known}
 \emph{The bounds $2\le\kappa^*\le6$.} The upper bound is \cite[Theorem~1.1]{NNS}. The lower bound comes from the following example \cite[\S4]{NNS}. Let $g_N(\theta)=\sin^{2N}(2\pi\theta)=\sum_{|n|\le N}a_ne(2n\theta)$ and $f_N=\sum_{|n|\le N}a_n\varphi_{2n}=\sum_{|n|\le N}\xi_{2n}a_ne(2n\theta)$ (in \cite{NNS} the sign at the frequency $2n$ is written $\xi_n$), let $X_N$ be the event that $\xi_{2n}=1$ for all $|n|\le N$, and let $E_N=X_N\times[-e^{-CN},e^{-CN}]$, where $C$ is so large that $|g_N|\le e^{-cN^2}$ on $[-e^{-CN},e^{-CN}]$. (In \cite{NNS} this interval is printed as $[-e^{CN},e^{CN}]$.) Then $f_N=g_N$ on $X_N\times\T$, so $\int_{E_N}|f_N|^2\,d\mu\le e^{-2cN^2}\mu(E_N)$, while $\mu(E_N)\ge e^{-C'N}$ and $\|f_N\|^2=\int_\T|g_N|^2\,dm\ge\frac cN$. Hence $\|f_N\|^2/\int_{E_N}|f_N|^2\,d\mu\ge\exp(c'\log^2\frac{2}{\mu(E_N)})$ for large $N$. The function $f_N$ has $2N+1$ nonzero coefficients and $\log\frac1{\mu(E_N)}\asymp N$; by Proposition~\ref{prop:few}, functions with $O(\log\frac{2}{\mu(E)})$ nonzero coefficients cannot give a larger ratio, up to the constant in the exponent.
 
-\emph{Tools.} The proof in \cite{NNS} is modelled on Nazarov's treatment of lacunary Fourier series \cite{Na}. It uses Nazarov's Tur\'an-type lemma \cite[Ch.~I]{Na} and his technique of small shifts \cite[Ch.~III]{Na}, extended in \cite{NNS} to functions with values in $L^2(\Omega)$; we use these results in the form given in \cite{NNS} (Section~\ref{sec:machinery}). The first new ingredient, the dimension bound (Theorem~\ref{thm:dim}), rests on a lower-tail estimate for quadratic forms in Rademacher variables (Lemma~\ref{lem:lowertail}), which we derive from the Hanson--Wright inequality \cite{HW} in the form of Rudelson and Vershynin \cite{RV}. Lemma~\ref{lem:lowertail} is known in substance: for fixed $\theta$ it is a lower-tail bound for the squared norm of the projection of the random sign vector $(\xi_k)$ onto a $d$-dimensional subspace, and bounds of this kind for real subspaces appear, for example, in \cite[Lemma~2.2]{TV} (the distance from a random sign vector to a fixed subspace, proved there with Talagrand's convex-distance inequality; see \cite{Ta}) and in \cite[Corollary~3.1]{RV}, where they are deduced from the Hanson--Wright inequality. We apply the Hanson--Wright inequality directly to the relevant real quadratic forms (Remark~\ref{rem:credit}). We have not found Theorem~\ref{thm:dim} or its use in the scheme of \cite{NNS} in the literature. The count of the gain in Lemma~\ref{lem:gain} is elementary; it is a dual form of \cite[Ch.~III, Lemma~3.4]{Na} (Remark~\ref{rem:gain}), and we have not found it in this form, or the dichotomy of Lemma~\ref{lem:cheapsparse} that it yields, in the literature. Theorem~\ref{thm:product} is new as far as we can tell; for $b=0$ and events on which finitely many signs are fixed it reduces to Remark~\ref{rem:atom} up to the constant factor. Its main tool, Lemma~\ref{lem:curve}, is a short consequence of the Cauchy--Binet formula and Nazarov's $L^2$ Tur\'an lemma and may well be known. For exponential polynomials with finitely many terms and values in a Banach space, Tur\'an-type lemmas follow from the scalar case by applying linear functionals, with an exponent that grows with the number of terms; we have not found in the literature the form of Lemma~\ref{lem:curve}, in which the curve may have infinitely many frequencies and the exponent depends only on the dimension of the subspace.
+\emph{Tools.} The proof in \cite{NNS} is modelled on Nazarov's treatment of lacunary Fourier series \cite{Na}. It uses Nazarov's Tur\'an-type lemma \cite[Ch.~I]{Na} and his technique of small shifts \cite[Ch.~III]{Na}, extended in \cite{NNS} to functions with values in $L^2(\Omega)$; we use these results in the form given in \cite{NNS} (Section~\ref{sec:machinery}). The first new ingredient, the dimension bound (Theorem~\ref{thm:dim}), rests on a lower-tail estimate for quadratic forms in Rademacher variables (Lemma~\ref{lem:lowertail}), which we derive from the Hanson--Wright inequality \cite{HW} in the form of Rudelson and Vershynin \cite{RV}. Lemma~\ref{lem:lowertail} is known in substance: for fixed $\theta$ it is a lower-tail bound for the squared norm of the projection of the random sign vector $(\xi_k)$ onto a $d$-dimensional subspace, and bounds of this kind for real subspaces appear, for example, in \cite[Lemma~2.2]{TV} (the distance from a random sign vector to a fixed subspace, proved there with Talagrand's convex-distance inequality; see \cite{Ta}) and in \cite[Corollary~3.1]{RV}, where they are deduced from the Hanson--Wright inequality. We apply the Hanson--Wright inequality directly to the relevant real quadratic forms (Remark~\ref{rem:credit}). We have not found Theorem~\ref{thm:dim} or its use in the scheme of \cite{NNS} in the literature. The count of the gain in Lemma~\ref{lem:gain} is elementary; it is a dual form of \cite[Ch.~III, Lemma~3.4]{Na} (Remark~\ref{rem:gain}), and we have not found it in this form, or the dichotomy of Lemma~\ref{lem:cheapsparse} that it yields, in the literature. Theorem~\ref{thm:product} is new as far as we can tell; for $b=0$ and events on which finitely many signs are fixed it reduces to Remark~\ref{rem:atom} up to the constant factor. Its main tool, Lemma~\ref{lem:curve}, is a short consequence of the Cauchy--Binet formula and Nazarov's $L^2$ Tur\'an lemma and may well be known. For exponential polynomials with finitely many terms and values in a Banach space, Tur\'an-type lemmas follow from the scalar case by applying linear functionals, with an exponent that grows with the number of terms; we have not found in the literature the form of Lemma~\ref{lem:curve}, in which the curve may have infinitely many frequencies and the exponent depends only on the dimension of the subspace. In Section~\ref{sec:beyond}, Lemma~\ref{lem:bathtub}(a) is the bathtub principle \cite[Theorem~1.14]{LL}, and the combinatorics of Theorem~\ref{thm:onepoly}(c) is an elementary quantile argument. Proposition~\ref{prop:noproduct} is a Steinhaus-type argument \cite{St}, and Proposition~\ref{prop:vc} is known in substance: point-line incidence graphs of projective planes have bounded VC dimension and no large bicliques \cite{Hae,DSV,FPS}. We have not found Theorems~\ref{thm:bandlimited}, \ref{thm:onepoly}(a), (b), (d), \ref{thm:varying} and~\ref{thm:twisted}, or Proposition~\ref{prop:alignment}, in the literature. Nazarov's Tur\'an lemma (Theorem~\ref{thm:turan}) gives bounds that are exponential in the number of frequencies, and Theorem~\ref{thm:bandlimited} uses the random signs only through Theorem~\ref{thm:product}.
 
 \emph{Applications.} The logarithmic integrability of Rademacher Fourier series \cite[Corollary~2.2]{NNS}, combined with Jensen's formula, is the basis of the answer in \cite[Theorem~1.3]{NNS} to a question from Kahane's book \cite[p.~xii]{Ka}: if $F(z)=\sum_{k\ge0}\xi_ka_kz^k$ has radius of convergence $1$ and $\sum_k|a_k|^2=\infty$, does $F(\mathbb D)$ fill the plane almost surely? In fact \cite[Theorem~1.3]{NNS} states that if $\zeta_k$ are independent complex-valued symmetric random variables with $\limsup_k|\zeta_k|^{1/k}=1$ and $\sum_k|\zeta_k|^2=\infty$ almost surely, then almost surely $\sum_{w\colon F(w)=b}(1-|w|)=\infty$ for every $b\in\C$, where $F(z)=\sum_k\zeta_kz^k$. Quantitative results use the bounds $(Cp)^{6p}$ and $C\exp(-c\lambda^{1/6})$: Nazarov, Nishry and Sodin \cite{NNS16} on the distribution of zeros of Rademacher Taylor series, and Li, Wang, Yao and Ye \cite{LWYY} on the maximum modulus and the zeros of random entire functions, where terms with $\log^6$ appear. Nishry remarks in his thesis that the power $6$ is ``(probably) not the best'' \cite{Ni}. Corollaries~\ref{cor:main} and~\ref{cor:three} can be substituted in such arguments; we have not checked how their final statements change. As far as we can tell from the works citing \cite{NNS} (about thirty), the exponent $6$ has not been improved before, and product sets have not been treated separately.
 
 \subsection{Verification}\label{sec:verification}
-The main results were checked in three passes, each consisting of an adversarial audit, which tried to break the statements and their proofs, and an independent blind reconstruction, which proved the statements from their formulations alone, without access to the proofs. The first pass covered Theorems~\ref{thm:main} and~\ref{thm:dim} and Proposition~\ref{prop:few}; the second, Theorems~\ref{thm:three} and~\ref{thm:onestep} and Lemma~\ref{lem:gain}; the third, Theorem~\ref{thm:product}, the sharpness of its power $2$ within product sets, Lemmas~\ref{lem:curve} and~\ref{lem:events}, and Corollaries~\ref{cor:unions}, \ref{cor:fewsigns}(a) and~\ref{cor:stability}. Both checks confirmed these statements, in some cases after minor corrections, which are incorporated. Statements marked~\auditonly{} were checked by one verification pass only: Example~\ref{ex:holes}, Remark~\ref{rem:atom}, and, from the third pass, Corollary~\ref{cor:fewsigns}(b) and Propositions~\ref{prop:shape} and~\ref{prop:reduction} with Lemma~\ref{lem:scale}, by the adversarial audit only (with its corrections incorporated); Remark~\ref{rem:coarse}(c) and Remark~\ref{rem:productsharp} by the blind reconstruction only. None of the main results depends on them. Several explicit constants and some details of the written proofs were worked out only for this paper and are not covered by these passes; the heuristics are not proofs.
+The main results were checked in four passes, each consisting of an adversarial audit, which tried to break the statements and their proofs, and an independent blind reconstruction, which proved the statements from their formulations alone, without access to the proofs. The first pass covered Theorems~\ref{thm:main} and~\ref{thm:dim} and Proposition~\ref{prop:few}; the second, Theorems~\ref{thm:three} and~\ref{thm:onestep} and Lemma~\ref{lem:gain}; the third, Theorem~\ref{thm:product}, the sharpness of its power $2$ within product sets, Lemmas~\ref{lem:curve} and~\ref{lem:events}, and Corollaries~\ref{cor:unions}, \ref{cor:fewsigns}(a) and~\ref{cor:stability}; the fourth, Theorem~\ref{thm:bandlimited}(a), Theorems~\ref{thm:onepoly}, \ref{thm:varying} and~\ref{thm:twisted}, Lemma~\ref{lem:twistdim}, and Propositions~\ref{prop:fewarcs}(b), \ref{prop:alignment}(a), \ref{prop:noproduct} and~\ref{prop:vc}. Both checks confirmed these statements, in some cases after corrections, which are incorporated; for several statements of Section~\ref{sec:beyond} we give the proofs of the blind reconstruction, which have better constants, while the adversarial audit checked other proofs of the same statements with weaker constants. Statements marked~\auditonly{} were checked by one verification pass only: Example~\ref{ex:holes}, Remark~\ref{rem:atom}, and, from the third pass, Corollary~\ref{cor:fewsigns}(b) and Propositions~\ref{prop:shape} and~\ref{prop:reduction} with Lemma~\ref{lem:scale}, by the adversarial audit only (with its corrections incorporated); Remark~\ref{rem:coarse}(c) and Remark~\ref{rem:productsharp} by the blind reconstruction only; and, from the fourth pass, Lemma~\ref{lem:bathtub}, Theorem~\ref{thm:bandlimited}(b), Propositions~\ref{prop:fewarcs}(a), \ref{prop:alignment}(b)--(d) and~\ref{prop:worstequiv}, Remark~\ref{rem:longarcs}, Corollary~\ref{cor:shape2} and Proposition~\ref{prop:reduction2}, by the adversarial audit only. Proposition~\ref{prop:reduction2} is in addition conditional on Proposition~\ref{prop:reduction}, whose proof it modifies. None of the main results depends on them. Several explicit constants and some details of the written proofs were worked out only for this paper and are not covered by these passes; the heuristics and the numerical experiments are not proofs.
 
 \subsection{Organization}
-Section~\ref{sec:prelim} collects notation, elementary facts about $T_E$, and the tools we use. Section~\ref{sec:dim} proves Theorem~\ref{thm:dim}. Section~\ref{sec:machinery} states the results of \cite{NNS} on the class $\Exp$ that we use verbatim. Section~\ref{sec:proof} proves Theorem~\ref{thm:main} and Corollary~\ref{cor:main}. Section~\ref{sec:few} treats functions with few frequencies. Section~\ref{sec:towards3} discusses larger gains per step and a doubling problem. Section~\ref{sec:three} proves Theorem~\ref{thm:three} and Corollary~\ref{cor:three}. Section~\ref{sec:coarse} treats sets with a polynomial progression scale. Section~\ref{sec:product} proves Theorem~\ref{thm:product} and its corollaries without the spreading scheme, and Section~\ref{sec:open} lists open problems, with the shape of a counterexample (Proposition~\ref{prop:shape}) and a reduction of Problem~\ref{prob:DL} (Proposition~\ref{prop:reduction}).
+Section~\ref{sec:prelim} collects notation, elementary facts about $T_E$, and the tools we use. Section~\ref{sec:dim} proves Theorem~\ref{thm:dim}. Section~\ref{sec:machinery} states the results of \cite{NNS} on the class $\Exp$ that we use verbatim. Section~\ref{sec:proof} proves Theorem~\ref{thm:main} and Corollary~\ref{cor:main}. Section~\ref{sec:few} treats functions with few frequencies. Section~\ref{sec:towards3} discusses larger gains per step and a doubling problem. Section~\ref{sec:three} proves Theorem~\ref{thm:three} and Corollary~\ref{cor:three}. Section~\ref{sec:coarse} treats sets with a polynomial progression scale. Section~\ref{sec:product} proves Theorem~\ref{thm:product} and its corollaries without the spreading scheme. Section~\ref{sec:beyond} proves Theorem~\ref{thm:bandlimited} and the other results beyond product sets, Section~\ref{sec:numerics} reports numerical experiments, and Section~\ref{sec:open} lists open problems, with the shape of a counterexample (Proposition~\ref{prop:shape}) and reductions of Problem~\ref{prob:DL} (Propositions~\ref{prop:reduction} and~\ref{prop:reduction2}).
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -801,7 +818,7 @@ Summing over $j<s$ gives $\sum_j\log^2\frac{12}{\nu_j}\le\frac{5\cdot2^\alpha}{c
 \]
 because $|\sin4\pi u|\le2|\sin2\pi u|$. Thus replacing the arc $[-s,s]$ by $[-2s,2s]$ in $E=X_N\times[-s,s]$ multiplies $\int_E|f_N|^2\,d\mu$ by at most $2^{4N+1}\le\mu(E)^{-2}$, since $\mu(E)=2^{-2N-1}\cdot2s\le2^{-2N-3}$.
 
-(iv) If the Rademacher variables are replaced by independent standard complex Gaussian variables $\gamma_k$, the analogue of $(\mathrm{DI}_\kappa)$ holds with a polynomial loss: $\|f\|^2\le2\mu(E)^{-2}\int_E|f|^2\,d\mu$. Indeed, for $f=\sum_ka_k\gamma_ke(k\theta)$ and each $\theta$, $|f(\cdot,\theta)|^2$ is exponentially distributed with mean $\|f\|^2$, so $|f|^2$ has this distribution on $Q$ as well. By the bathtub principle, for every measurable $E$ with $\mu(E)=\nu$,
+(iv) If the Rademacher variables are replaced by independent standard complex Gaussian variables $\gamma_k$, the analogue of $(\mathrm{DI}_\kappa)$ holds with a polynomial loss: $\|f\|^2\le2\mu(E)^{-2}\int_E|f|^2\,d\mu$. Indeed, for $f=\sum_ka_k\gamma_ke(k\theta)$ and each $\theta$, $|f(\cdot,\theta)|^2$ is exponentially distributed with mean $\|f\|^2$, so $|f|^2$ has this distribution on $Q$ as well. By the bathtub principle (Lemma~\ref{lem:bathtub}(a)), for every measurable $E$ with $\mu(E)=\nu$,
 \[
 \int_E|f|^2\,d\mu\ge\|f\|^2\int_0^\nu\log\frac1{1-u}\,du\ge\|f\|^2\int_0^\nu u\,du=\frac{\nu^2}2\|f\|^2 .
 \]
@@ -1095,6 +1112,8 @@ Let $n=n(\mu)$ and $\tau=\frac\ell{2n}<1$, and let $t\in(0,\tau]$, so that $nt\l
 (b) In the class of Corollary~\ref{cor:coarse} with $\ell\ge\mu(E)$, the power $2$ cannot be lowered: the sets $E_N=X_N\times[-e^{-CN},e^{-CN}]$ of the example of \S\ref{sec:known} have sections that are arcs of length $\ell=2e^{-CN}\ge\mu(E_N)$.
 
 (c)\auditonly{} The dependence on $\ell$ cannot be removed without proving $(\mathrm{DI}_2)$. Indeed, finite unions of sets $\Omega_i\times I_i$, with $\Omega_i\subset\Omega$ measurable and $I_i\subset\T$ closed arcs, are dense in the measure algebra of $Q$, the sections of $\bigcup_i\Omega_i\times I_i$ are finite unions of closed arcs of length at least $\min_i m(I_i)$, and $E\mapsto\int_E|f-b|^2\,d\mu$ is absolutely continuous with respect to $\mu$. So if Corollary~\ref{cor:coarse} held with a constant $\exp(C\log^2\frac2{\mu(E)})$ independent of $\ell$, then, approximating an arbitrary set $E$ by such unions, the same bound would follow for every measurable $E$ with $0<\mu(E)<1$.
+
+(d) Proposition~\ref{prop:fewarcs}(b) recovers Corollary~\ref{cor:coarse}, up to the value of the constant, by an elementary argument: a set whose sections are unions of at most $s$ arcs contains a product set with sides $\frac34\mu(E)$ and $\frac{\mu(E)}{4s}$, and Theorem~\ref{thm:product} applies (Remark~\ref{rem:fewarcs}(ii)). We keep the proof above, which shows how Theorem~\ref{thm:onestep} applies to sets with a polynomial progression scale, the case used in Remark~\ref{rem:reduction}.
 \end{remark}
 
 \begin{remark}[a reduction]\label{rem:reduction}
@@ -1276,6 +1295,433 @@ because $2\pi\eps\le\eps^{1/2}$, $\log\frac6p=\log12+2N\log2\le3.88N$ and $\log\
 (d) \emph{The extra coordinate.} If $b|_{\Omega_1}=\Psi_0h$ for some $h\in\ell^2(\Z)$, the obvious alternative to the extra coordinate is to apply Lemma~\ref{lem:curve} in $\ell^2(\Z)$ with $V=W_{\Omega_1}+\C h$. This gives nothing in general: for $f=\varphi_k$ and $b=\frac1{40}\xi_k$ one may take $h=\frac1{40}e_k$; then the curve $\theta\mapsto e(k\theta)e_k$ lies in $V$, so its averaged distance to $V$ vanishes, although $\int_E|f-b|^2\,d\mu\ge(\frac{39}{40})^2pg$.
 \end{remark}
 
+\section{Beyond product sets}\label{sec:beyond}
+
+Theorem~\ref{thm:product} and its corollaries apply to sets that contain a product set of large measure. In this section we prove Theorem~\ref{thm:bandlimited}, which holds for every set, and we treat several classes of sets that need not contain such a product set: sets whose sections take few values in one variable, threshold sets, sets whose sections consist of few arcs, sets whose $\theta$-sections depend on few signs, and twisted products. We also describe two kinds of sets without large product subsets. Throughout, $A\ge2$ is the constant of Theorem~\ref{thm:turanL2}, $c_0$ is the constant of Theorem~\ref{thm:dim}, $C_{11}=2c_0^{-1}+4$, and for a measurable set $E\subset Q$ and $\theta\in\T$ we write $E^\theta=\{\omega\in\Omega:(\omega,\theta)\in E\}$. An \emph{arc} is a connected subset of $\T$; the empty set and $\T$ are arcs. The connected components of a union of at most $s$ arcs are at most $s$ pairwise disjoint arcs.
+
+We use Theorem~\ref{thm:product} in the following form. If $E\subset Q$ is measurable and $E\supset X\times G$ up to a null set, where $\cP(X)\ge p>0$ and $m(G)\ge g>0$, then for every $f\in\RF$ and every random constant $b$ with $\|b\|_\infty\le\frac1{20}\|f\|$,
+\begin{equation}\label{eq:productuse}
+\|f\|^2\le\exp\Bigl(C_{11}\log\frac6p\,\log\frac{2A}g\Bigr)\int_E|f-b|^2\,d\mu .
+\end{equation}
+Indeed, $\int_E|f-b|^2\,d\mu\ge\int_{X\times G}|f-b|^2\,d\mu$, and the factor of Theorem~\ref{thm:product} for $X\times G$ is at most the one in \eqref{eq:productuse}. In particular \eqref{eq:productuse} applies to admissible triples.
+
+\subsection{The bathtub principle}
+
+\begin{lemma}[bathtub principle]\auditonly\label{lem:bathtub}
+\begin{enumerate}
+\item[(a)] Let $h\ge0$ be integrable on $Q$, let $\nu\in(0,1)$, and let $\tau=\inf\{s\ge0:\mu\{h\le s\}\ge\nu\}$. Then $\tau<\infty$ and $\mu\{h<\tau\}\le\nu\le\mu\{h\le\tau\}$, there are measurable sets $E^*$ with $\{h<\tau\}\subset E^*\subset\{h\le\tau\}$ and $\mu(E^*)=\nu$, and every such set satisfies $\int_{E^*}h\,d\mu\le\int_Eh\,d\mu$ for every measurable $E$ with $\mu(E)\ge\nu$. In particular,
+\[
+\min\Bigl\{\int_Eh\,d\mu:\ \mu(E)\ge\nu\Bigr\}=\int_{\{h<\tau\}}h\,d\mu+\tau\bigl(\nu-\mu\{h<\tau\}\bigr),
+\]
+and this number depends only on the distribution of $h$.
+\item[(b)] Let $\kappa\ge1$. Statement $(\mathrm{DI}_\kappa)$ holds if and only if there is $c>0$ such that
+\[
+\mu\bigl\{|f|<t\|f\|\bigr\}\le2\exp\Bigl(-c\log^{1/\kappa}\frac1t\Bigr)\qquad\text{for all }f\in\RF\setminus\{0\}\text{ and }0<t<1 .
+\]
+\end{enumerate}
+\end{lemma}
+
+Part (a) is the bathtub principle \cite[Theorem~1.14]{LL}; we include the short proof.
+
+\begin{proof}
+(a) Since $h$ is finite almost everywhere, $\mu\{h\le s\}\to1>\nu$ as $s\to\infty$, so $\tau<\infty$. The function $s\mapsto\mu\{h\le s\}$ is non-decreasing and right-continuous, so $\mu\{h\le\tau\}\ge\nu$; and $\mu\{h<\tau\}=\lim_{s\uparrow\tau}\mu\{h\le s\}\le\nu$ if $\tau>0$, while $\{h<0\}=\emptyset$. For a measurable set $S\subset Q$ the function $x\mapsto\mu(S\cap(\Omega\times[0,x)))$ is continuous on $[0,1]$ and increases from $0$ to $\mu(S)$. Applied to $S=\{h=\tau\}$, this gives a set $E^*=\{h<\tau\}\cup(\{h=\tau\}\cap(\Omega\times[0,x)))$ of measure $\nu$. Now let $E^*$ be any set as in the statement and let $\mu(E)\ge\nu$; applied to $S=E$, the same argument gives $E'\subset E$ with $\mu(E')=\nu$. Since $h\ge\tau$ outside $E^*$, $h\le\tau$ on $E^*$, and $\mu(E'\setminus E^*)=\mu(E^*\setminus E')$,
+\[
+\int_Eh\,d\mu\ge\int_{E'}h\,d\mu=\int_{E^*}h\,d\mu+\int_{E'\setminus E^*}h\,d\mu-\int_{E^*\setminus E'}h\,d\mu\ge\int_{E^*}h\,d\mu .
+\]
+Finally $\int_{E^*}h\,d\mu=\int_{\{h<\tau\}}h\,d\mu+\tau\,\mu(E^*\setminus\{h<\tau\})$, and $\tau$ and the right-hand side are determined by the distribution of $h$.
+
+(b) Suppose $(\mathrm{DI}_\kappa)$ holds with the constant $C_\kappa$, let $f\ne0$, $0<t<1$ and $F=\{|f|<t\|f\|\}$, and suppose $\mu(F)>0$. Then $\|f\|^2\le\exp(C_\kappa\log^\kappa\frac2{\mu(F)})\,t^2\mu(F)\|f\|^2$, so $\log^\kappa\frac2{\mu(F)}\ge\frac2{C_\kappa}\log\frac1t$, which is the claim with $c=(2/C_\kappa)^{1/\kappa}$. Conversely, let $\|f\|=1$, let $E$ be measurable with $\nu=\mu(E)>0$, and let $t_0=\exp(-(c^{-1}\log\frac4\nu)^\kappa)\in(0,1)$. Then $\mu\{|f|<t_0\}\le2\exp(-\log\frac4\nu)=\frac\nu2$, so $\mu(E\cap\{|f|\ge t_0\})\ge\frac\nu2$ and $\int_E|f|^2\,d\mu\ge\frac\nu2t_0^2$. Hence
+\[
+\log\frac{\|f\|^2}{\int_E|f|^2\,d\mu}\le\log\frac2\nu+2c^{-\kappa}\log^\kappa\frac4\nu\le\bigl((\log2)^{1-\kappa}+2^{\kappa+1}c^{-\kappa}\bigr)\log^\kappa\frac2\nu ,
+\]
+because $\log\frac4\nu\le2\log\frac2\nu$ and, as $\kappa\ge1$ and $\log\frac2\nu\ge\log2$, $\log\frac2\nu\le(\log2)^{1-\kappa}\log^\kappa\frac2\nu$.
+\end{proof}
+
+For $0<\kappa<2$ both statements in (b) fail: $(\mathrm{DI}_\kappa)$ by the example of \S\ref{sec:known}, and the small-ball bound because it implies the same bound with $\kappa$ replaced by $\max\{\kappa,1\}$ and $c$ by $\min\{c,\log2\}$, and hence $(\mathrm{DI}_{\max\{\kappa,1\}})$. So for $b=0$ the inequality is a statement about the small-ball probabilities of $f$, and a set matters only through the sublevel sets of $|f|$ that it contains.
+
+\subsection{One polynomial side}
+The bound \eqref{eq:productuse} is bilinear in $\log\frac6p$ and $\log\frac{2A}g$. It gives the power $2$ if both sides of the product set are at least $\mu(E)^C$, and a factor $\exp(O(\log^3\frac2{\mu(E)}))$ if one side is at least $\mu(E)^C$ and the other at least $\exp(-C\log^2\frac2{\mu(E)})$. In the following classes of sets we find product subsets with one side at least $\frac{\mu(E)}4$.
+
+\begin{lemma}[selection]\label{lem:selection}
+Let $K\ge1$, $x_1,\dots,x_K\in[0,1]$ and $y_1,\dots,y_K\ge0$ with $\sum_iy_i\le1$ and $\nu=\sum_ix_iy_i>0$. Then some $i$ satisfies $x_i\ge\frac\nu2$ and $x_iy_i\ge\frac\nu{2K}$; in particular $y_i\ge\frac\nu{2K}$.
+\end{lemma}
+
+\begin{proof}
+Suppose not. Let $S_1=\{i:x_i<\frac\nu2\}$ and $S_2=\{i:x_i\ge\frac\nu2\}$; then $x_iy_i<\frac\nu{2K}$ for $i\in S_2$. Hence $\sum_{i\in S_1}x_iy_i\le\frac\nu2\sum_iy_i\le\frac\nu2$, and $\sum_{i\in S_2}x_iy_i<\frac\nu2$ if $S_2\ne\emptyset$. In both cases $\sum_ix_iy_i<\nu$, a contradiction. Finally $y_i\ge x_iy_i$ because $x_i\le1$.
+\end{proof}
+
+\begin{definition}\label{def:threshold}
+Let $G\subset\T$ be measurable. A \emph{threshold set in $\Omega\times G$} is a set $\{(\omega,\theta)\in\Omega\times G:F(\omega)<H(\theta)\}$ or $\{(\omega,\theta)\in\Omega\times G:F(\omega)\le H(\theta)\}$, where $F\colon\Omega\to[-\infty,\infty]$ and $H\colon G\to[-\infty,\infty]$ are measurable. A measurable set $E\subset Q$ is a \emph{piecewise threshold set with $K$ pieces} if there is a partition $\T=G_1\sqcup\dots\sqcup G_K$ into measurable sets such that, for every $i$ with $m(G_i)>0$, the set $E\cap(\Omega\times G_i)$ coincides up to a null set with a threshold set in $\Omega\times G_i$.
+\end{definition}
+
+\begin{lemma}[threshold sets]\label{lem:threshold}
+Let $G\subset\T$ be measurable, let $E_G$ be a threshold set in $\Omega\times G$ with $\nu_G=\mu(E_G)>0$, and let $\rho=\nu_G/m(G)$. There are an event $X$ with $\cP(X)\ge\frac\rho2$ and a measurable set $G'\subset G$ with $m(G')\ge\frac{\nu_G}2$ such that $X\times G'\subset E_G$.
+\end{lemma}
+
+\begin{proof}
+Let $E_G$ be defined by $F$ and $H$, and let $c^*=\inf\{c\in[-\infty,\infty]:\cP(F\le c)\ge\frac\rho2\}$; the set over which the infimum is taken contains $+\infty$. We have $\cP(F\le c^*)\ge\frac\rho2$: this is clear if $c^*=+\infty$, it follows from the right-continuity of $c\mapsto\cP(F\le c)$ if $c^*$ is finite, and from $\cP(F=-\infty)=\lim_{c\to-\infty}\cP(F\le c)$ if $c^*=-\infty$. Let $X=\{F\le c^*\}$. The section $E_G^\theta$ of $\theta\in G$ is $\{F<H(\theta)\}$, respectively $\{F\le H(\theta)\}$, and $\theta\mapsto\cP(E_G^\theta)$ is measurable by Fubini's theorem.
+
+\emph{The strict case.} Let $G'=G\cap\{H>c^*\}$. If $\theta\in G\setminus G'$, then $\cP(F<H(\theta))\le\cP(F<c^*)\le\frac\rho2$, because $\cP(F\le c)<\frac\rho2$ for $c<c^*$ (and $\cP(F<-\infty)=0$). Hence $\nu_G=\int_G\cP(F<H(\theta))\,dm(\theta)\le m(G')+\frac\rho2m(G)=m(G')+\frac{\nu_G}2$. If $\omega\in X$ and $\theta\in G'$, then $F(\omega)\le c^*<H(\theta)$.
+
+\emph{The non-strict case.} Let $G'=G\cap\{H\ge c^*\}$. If $\theta\in G\setminus G'$, then $H(\theta)<c^*$ and $\cP(F\le H(\theta))<\frac\rho2$ by the definition of $c^*$, and the same computation gives $m(G')\ge\frac{\nu_G}2$. If $\omega\in X$ and $\theta\in G'$, then $F(\omega)\le c^*\le H(\theta)$.
+\end{proof}
+
+\begin{theorem}[one polynomial side]\label{thm:onepoly}
+Let $(E,f,b)$ be admissible and $\nu=\mu(E)$.
+\begin{enumerate}
+\item[(a)] \emph{$\theta$-sections with at most $K$ values.} If $\T=G_1\sqcup\dots\sqcup G_K$ with measurable $G_i$, and $X_1,\dots,X_K$ are events with $E=\bigcup_iX_i\times G_i$ up to a null set, then
+\[
+\|f\|^2\le\exp\Bigl(C_{11}\log\frac{12}\nu\,\log\frac{4AK}\nu\Bigr)\int_E|f-b|^2\,d\mu .
+\]
+\item[(b)] \emph{$\omega$-sections with at most $K$ values.} If $\Omega=Y_1\sqcup\dots\sqcup Y_K$ with events $Y_j$, and $H_1,\dots,H_K\subset\T$ are measurable with $E=\bigcup_jY_j\times H_j$ up to a null set, then $\|f\|^2\le\exp(C_{11}\log\frac{12K}\nu\log\frac{4A}\nu)\int_E|f-b|^2\,d\mu$.
+\item[(c)] \emph{Threshold sets.} If $E$ is a threshold set in $\Omega\times\T$, then $\|f\|^2\le\exp(C_{11}\log\frac{12}\nu\log\frac{4A}\nu)\int_E|f-b|^2\,d\mu$.
+\item[(d)] \emph{Piecewise threshold sets.} If $E$ is a piecewise threshold set with $K$ pieces, then
+\[
+\|f\|^2\le\exp\Bigl(C_{11}\log\frac{24}\nu\,\log\frac{8AK}\nu\Bigr)\int_E|f-b|^2\,d\mu .
+\]
+\end{enumerate}
+\end{theorem}
+
+In (a), (b) and (d) the exponent is at most $C\log\frac2\nu(\log\frac2\nu+\log K)$, with $C$ depending only on $A$ and $c_0$. So these sets satisfy the inequality with the power $2$ if $K\le\nu^{-C'}$, and with a factor $\exp(O(\log^3\frac2\nu))$ if $\log K\le C'\log^2\frac2\nu$. Threshold sets satisfy it with the power $2$, however many signs $F$ depends on.
+
+\begin{proof}
+(a) The union is disjoint, so $\nu=\sum_i\cP(X_i)m(G_i)$. Lemma~\ref{lem:selection} with $x_i=\cP(X_i)$ and $y_i=m(G_i)$ gives $i$ with $\cP(X_i)\ge\frac\nu2$ and $m(G_i)\ge\frac\nu{2K}$, and \eqref{eq:productuse} applied to $X_i\times G_i\subset E$ gives the claim. (b) Similarly $\nu=\sum_j\cP(Y_j)m(H_j)$, and Lemma~\ref{lem:selection} with $x_j=m(H_j)$ and $y_j=\cP(Y_j)$ gives $j$ with $m(H_j)\ge\frac\nu2$ and $\cP(Y_j)\ge\frac\nu{2K}$. (c) Lemma~\ref{lem:threshold} with $G=\T$, $\rho=\nu_G=\nu$ gives $X\times G'\subset E$ with $\cP(X)\ge\frac\nu2$ and $m(G')\ge\frac\nu2$. (d) Let $\nu_i=\mu(E\cap(\Omega\times G_i))$, and for $m(G_i)>0$ let $\rho_i=\nu_i/m(G_i)\in[0,1]$ (and $\rho_i=0$ otherwise). Lemma~\ref{lem:selection} with $x_i=\rho_i$ and $y_i=m(G_i)$ gives $i$ with $\rho_i\ge\frac\nu2$ and $\nu_i=\rho_im(G_i)\ge\frac\nu{2K}$; in particular $m(G_i)>0$. Lemma~\ref{lem:threshold} applied in $\Omega\times G_i$ gives a product set in $E$, up to a null set, with sides at least $\frac{\rho_i}2\ge\frac\nu4$ and $\frac{\nu_i}2\ge\frac\nu{4K}$. In all cases \eqref{eq:productuse} gives the bound.
+\end{proof}
+
+\begin{remark}\label{rem:onepoly}
+(i) Part (a) constrains only the $\theta$-sections, which may depend on all the signs. Part (b) with $K=2^s$ applies to the sets of Corollary~\ref{cor:fewsigns}(a), and to twisted products whose twist takes at most $K-1$ values; in the first case it gives $\exp(C_{11}(s\log2+\log\frac{12}\nu)\log\frac{4A}\nu)$, which is weaker than Corollary~\ref{cor:fewsigns}(a) for fixed $s$ but gives the same power of $\log\frac2\nu$ when $s=O(\log\frac2\nu)$ or $s=O(\log^2\frac2\nu)$.
+
+(ii) Part (c) applies, for example, to $\{(\omega,\theta):\sum_{k\ge1}2^{-k}\xi_k(\omega)<h(\theta)\}$ with a measurable $h$: its $\theta$-sections depend on infinitely many signs and its $\omega$-sections are superlevel sets of $h$, which need not be unions of long arcs. It also applies to $\{(\omega,\theta):|\sum_{k=1}^N\xi_k(\omega)|\le h(\theta)\}$ for every $N$, where Corollary~\ref{cor:fewsigns}(a) gives $\exp(C_{13}(N+1)\log\frac2{\mu(E)})$.
+\end{remark}
+
+\subsection{Sections with few arcs}
+
+\begin{lemma}[averaging over rotations]\label{lem:rotation}
+Let $F\subset Q$ be measurable with $\nu=\mu(F)>0$, let $s\ge1$, and suppose that for almost every $\omega$ the section $F_\omega$ coincides up to a null set with a union of at most $s$ arcs. Let $I=[0,\frac\nu{4s})$. Then there is $t\in\T$ such that the event $X_t=\{\omega:m((I+t)\setminus F_\omega)=0\}$ satisfies $\cP(X_t)\ge\frac34\nu$, and $X_t\times(I+t)\subset F$ up to a null set.
+\end{lemma}
+
+\begin{proof}
+Let $\ell=\frac\nu{4s}$. The function $(\omega,t)\mapsto m((I+t)\setminus F_\omega)=\int_\T\one_I(\theta-t)(1-\one_F(\omega,\theta))\,dm(\theta)$ is measurable on $\Omega\times\T$ by Tonelli's theorem; let $Y=\{(\omega,t):m((I+t)\setminus F_\omega)=0\}$. Fix $\omega$ as in the hypothesis, and let $J_1,\dots,J_r$, $r\le s$, be pairwise disjoint arcs whose union coincides with $F_\omega$ up to a null set. If some $J_i$ is $\T$, then $Y_\omega=\T$. Otherwise each $J_i$ is an arc of length $|J_i|<1$, the set of $t$ with $I+t\subset J_i$ is an arc of length $(|J_i|-\ell)_+$, and these arcs are disjoint for different $i$, because $I+t$ has positive length. Hence in both cases
+\[
+m(Y_\omega)\ge\sum_{i=1}^r(|J_i|-\ell)_+\ge m(F_\omega)-s\ell .
+\]
+By Fubini's theorem, $\int_\T\cP(X_t)\,dm(t)=\int_\Omega m(Y_\omega)\,d\cP\ge\nu-s\ell=\frac34\nu$, so $\cP(X_t)\ge\frac34\nu$ for some $t$. Finally $\mu((X_t\times(I+t))\setminus F)=\int_{X_t}m((I+t)\setminus F_\omega)\,d\cP=0$.
+\end{proof}
+
+\begin{proposition}[few arcs]\label{prop:fewarcs}
+Let $(E,f,b)$ be admissible and $\nu=\mu(E)$.
+\begin{enumerate}
+\item[(a)]\auditonly{} \emph{One long arc.} Let $h\in(0,1]$, and suppose that the set of $\omega$ for which $E_\omega$ contains, up to a null set, an arc of length $h$ has outer probability $q>0$. Then $\|f\|^2\le\exp(C_{11}\log\frac{18}{qh}\log\frac{6A}h)\int_E|f-b|^2\,d\mu$.
+\item[(b)] \emph{Few arcs.} If for almost every $\omega$ the section $E_\omega$ coincides up to a null set with a union of at most $s\ge1$ arcs, of any lengths, then $E$ contains, up to a null set, a product set $X\times I$ with $\cP(X)\ge\frac34\nu$ and $m(I)=\frac\nu{4s}$, and
+\[
+\|f\|^2\le\exp\Bigl(C_{11}\log\frac8\nu\,\log\frac{8As}\nu\Bigr)\int_E|f-b|^2\,d\mu .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let $K=\lceil\frac2h\rceil\le\frac3h$ and $I_j=[\frac jK,\frac{j+1}K)$, $0\le j<K$. An arc of length $h\ge\frac2K$ starting at $a$ contains $I_j$ for $j\equiv\lceil aK\rceil\pmod K$. The events $X_j=\{\omega:m(I_j\setminus E_\omega)=0\}$ are measurable by Fubini's theorem and cover the set in the hypothesis, so $\cP(X_j)\ge\frac qK\ge\frac{qh}3$ for some $j$; moreover $m(I_j)=\frac1K\ge\frac h3$ and $X_j\times I_j\subset E$ up to a null set. Apply \eqref{eq:productuse}. (b) Lemma~\ref{lem:rotation} with $F=E$ gives the product set, and \eqref{eq:productuse} gives the bound, since $\log\frac6{3\nu/4}=\log\frac8\nu$.
+\end{proof}
+
+\begin{remark}\label{rem:fewarcs}
+(i) In (b) the arcs may be arbitrarily short, and the sections may take infinitely many values. The bound gives the power $2$ if $s\le\nu^{-C}$, and a factor $\exp(O(\log^3\frac2\nu))$ if $\log s=O(\log^2\frac2\nu)$, with random constants.
+
+(ii) \emph{Proposition~\ref{prop:fewarcs}(b) recovers Corollary~\ref{cor:coarse} by an elementary argument.} If almost every section of $E$ is a finite union of closed arcs of length at least $\ell\in(0,1)$, then the connected components of a section are pairwise disjoint arcs of length at least $\ell$, so there are at most $s=\lfloor\frac1\ell\rfloor$ of them. Since $\log\frac8\nu\le3\log\frac2\nu$ and $\log\frac{8A}{\ell\nu}\le\log_2(8A)\log\frac2{\ell\nu}$, part (b) gives
+\[
+\|f\|^2\le\exp\Bigl(3C_{11}\log_2(8A)\,\log\frac2\nu\,\log\frac2{\nu\ell}\Bigr)\int_E|f-b|^2\,d\mu ,
+\]
+the bound of Corollary~\ref{cor:coarse} up to the value of the constant, without the spreading scheme and without the progression scale of Theorem~\ref{thm:onestep}.
+\end{remark}
+
+\subsection{Band-limited functions: proof of Theorem~\ref{thm:bandlimited}}
+
+\begin{lemma}\label{lem:sublevel}
+Let $P$ be a real trigonometric polynomial of degree at most $D\ge1$ that is not constant, and let $t\in\R$. Then $\{\theta:P(\theta)=t\}$ is finite, and $\{\theta:P(\theta)<t\}$ is a union of at most $D$ open arcs.
+\end{lemma}
+
+\begin{proof}
+Let $R=P-t=\sum_{|k|\le D}c_ke(k\theta)$; it is real-valued and not identically zero. Then $e(D\theta)R(\theta)=p(e(\theta))$ for the nonzero polynomial $p(z)=\sum_{|k|\le D}c_kz^{k+D}$ of degree at most $2D$, and the order of vanishing of $R$ at $\theta_0$ equals the order of vanishing of $p$ at $e(\theta_0)$. So $R$ has at most $2D$ zeros, counted with multiplicity. If $R$ has no zeros, $\{R<0\}$ is $\emptyset$ or $\T$. Otherwise $\{R<0\}$ is a union of $r$ open arcs whose endpoints are zeros of $R$; count the pairs (arc, endpoint), so that an arc $\T\setminus\{z\}$ contributes two pairs. A zero that occurs in two pairs has $R<0$ on both sides, so it is a local maximum of $R$ with value $0$ and has multiplicity at least $2$. Hence $2r\le2D$.
+\end{proof}
+
+\begin{lemma}\label{lem:sublevelset}
+Let $f\in\RF$ have finitely many nonzero coefficients, let $b$ be a bounded random constant (a fixed bounded representative), and suppose that for every $\omega$ the function $h(\omega,\cdot)=|f(\omega,\cdot)-b(\omega)|^2$ is a real trigonometric polynomial of degree at most $D\ge1$. Then for every measurable $E\subset Q$ with $\nu=\mu(E)\in(0,1)$ there is a measurable set $E^*$ with $\mu(E^*)=\nu$ and $\int_{E^*}h\,d\mu\le\int_Eh\,d\mu$ such that every $\omega$-section of $E^*$ is a union of at most $D$ arcs.
+\end{lemma}
+
+\begin{proof}
+Let $\tau$ be as in Lemma~\ref{lem:bathtub}(a), and let $Z=\{\omega:h(\omega,\cdot)\equiv\tau\}=\{\omega:\int_\T|h(\omega,\theta)-\tau|\,dm(\theta)=0\}$, which is measurable by Fubini's theorem. For $\omega\notin Z$, either $h(\omega,\cdot)$ is a constant different from $\tau$, or it is not constant; by Lemma~\ref{lem:sublevel}, in both cases $\{\theta:h(\omega,\theta)<\tau\}$ is a union of at most $D$ arcs and $\{\theta:h(\omega,\theta)=\tau\}$ is finite. By Fubini's theorem, $\mu\{h\le\tau\}=\mu\{h<\tau\}+\cP(Z)$. Choose $\lambda\in[0,1]$ with $\mu\{h<\tau\}+\lambda\cP(Z)=\nu$ (if $\cP(Z)=0$, then $\mu\{h<\tau\}=\nu$ and $\lambda=0$), and let $E^*=\{h<\tau\}\cup(Z\times[0,\lambda))$. Then $\{h<\tau\}\subset E^*\subset\{h\le\tau\}$ and $\mu(E^*)=\nu$, so $\int_{E^*}h\,d\mu\le\int_Eh\,d\mu$ by Lemma~\ref{lem:bathtub}(a). The section $E^*_\omega$ is $[0,\lambda)$ for $\omega\in Z$ and $\{\theta:h(\omega,\theta)<\tau\}$ otherwise.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bandlimited}]
+Let $D=\max\{N-1,1\}\le N$.
+
+(b) Let $W=\{k_0,\dots,k_0+N-1\}$ contain $0$ and the spectrum of $f$, and fix a representative of $b$ with $|b|\le\frac1{20}\|f\|$ everywhere. For every $\omega$, $f(\omega,\theta)-b(\omega)=e(k_0\theta)\sum_{k\in W}c_k(\omega)e((k-k_0)\theta)$ with $c_k=a_k\xi_k$ for $k\ne0$ and $c_0=a_0\xi_0-b$, so $h(\omega,\cdot)=|f(\omega,\cdot)-b(\omega)|^2$ is a real trigonometric polynomial of degree at most $N-1\le D$. If $\nu=1$, let $E^*=Q$; otherwise let $E^*$ be the set of Lemma~\ref{lem:sublevelset}. In both cases every $\omega$-section of $E^*$ is a union of at most $D$ arcs, $\mu(E^*)=\nu$ and $\int_{E^*}|f-b|^2\,d\mu\le\int_E|f-b|^2\,d\mu$. By Lemma~\ref{lem:rotation}, $E^*$ contains, up to a null set, a product set $X\times I$ with $\cP(X)\ge\frac34\nu$ and $m(I)=\frac\nu{4D}\ge\frac\nu{4N}$, and \eqref{eq:productuse} gives
+\[
+\|f\|^2\le\exp\Bigl(C_{11}\log\frac8\nu\,\log\frac{8AN}\nu\Bigr)\int_{E^*}|f-b|^2\,d\mu\le\exp\Bigl(C_{11}\log\frac8\nu\,\log\frac{8AN}\nu\Bigr)\int_E|f-b|^2\,d\mu .
+\]
+
+(a) If the spectrum of $f$ lies in a set of $N$ consecutive integers, the argument of (b) with $b=0$ applies, because then $|f(\omega,\cdot)|^2$ is a trigonometric polynomial of degree at most $N-1$ for every $\omega$ (the spectrum need not contain $0$). In general let the spectrum lie in $\{k_0+jr:0\le j<N\}$ with $r\ge1$, and let $P=\sum_{j<N}a_{k_0+jr}\varphi_j$. Then $\|P\|=\|f\|$, and $|f|$ and $|P|$ have the same distribution on $Q$: we have $|f(\omega,\theta)|=\Phi((\xi_{k_0+jr}(\omega))_{j<N},r\theta)$ and $|P(\omega,u)|=\Phi((\xi_j(\omega))_{j<N},u)$ with $\Phi(\epsilon,u)=|\sum_ja_{k_0+jr}\epsilon_je(ju)|$, and both maps $(\omega,\theta)\mapsto((\xi_{k_0+jr}(\omega))_j,r\theta)$ and $(\omega,u)\mapsto((\xi_j(\omega))_j,u)$ carry $\mu$ to the product of the uniform measure on $\{\pm1\}^N$ and $m$, since $\theta\mapsto r\theta$ preserves $m$. If $\nu<1$, Lemma~\ref{lem:bathtub}(a) shows that $\min_{\mu(E')\ge\nu}\int_{E'}|f|^2\,d\mu=\min_{\mu(E')\ge\nu}\int_{E'}|P|^2\,d\mu$, and the case of consecutive integers, applied to $P$ and a minimizing set, gives the claim; if $\nu=1$, the claim is trivial.
+\end{proof}
+
+\begin{remark}\label{rem:bandlimited}
+(i) For $N$ frequencies, Proposition~\ref{prop:few} gives the factor $(\frac{20}{19})^2(A/\nu)^{2N+1}$. For $N$ frequencies in a progression, Theorem~\ref{thm:bandlimited} gives the factor $(8AN/\nu)^{C_{11}\log(8/\nu)}$, which is polynomial in $N$ for fixed $\nu$. Both give the power $2$ when $N=O(\log\frac2\nu)$, and Theorem~\ref{thm:bandlimited} also when $N\le\nu^{-C}$. If the spectrum of $f$ lies in $[-N,N]$, part (b) applies with $2N+1$ consecutive integers, and the proof gives $\log\frac{16AN}\nu$ in place of $\log\frac{8A(2N+1)}\nu$, because then $D=2N$.
+
+(ii) For $b=0$, Theorem~\ref{thm:bandlimited}(a) applies to every set; in particular it gives the power $2$ for twisted product sets (Section~\ref{sec:twisted}) and for the sets of Section~\ref{sec:noproduct} when $N\le\mu(E)^{-C}$.
+
+(iii) If $f$ has spectrum in a fixed set of $N$ consecutive integers, then by (a) the best constant over all sets of measure at least $\nu$ is at most $\exp(C_{11}\log\frac8\nu\log\frac{8AN}\nu)=\exp(O_N(\log^2\frac2\nu))$. So no numerical experiment with frequencies in a fixed window can exhibit a power larger than $2$ (Section~\ref{sec:numerics}).
+\end{remark}
+
+\subsection{Sections depending on few signs that vary with \texorpdfstring{$\theta$}{theta}}
+
+\begin{theorem}\label{thm:varying}
+Let $E\subset Q$ be measurable with $\nu=\mu(E)>0$, let $s\ge0$ be an integer, and suppose that for almost every $\theta$ there is a set $J_\theta\subset\Z$ with $|J_\theta|\le s$ such that $E^\theta$ coincides, up to a $\cP$-null set, with an event of the $\sigma$-algebra generated by the $\xi_j$, $j\in J_\theta$; no regularity of $\theta\mapsto J_\theta$ is assumed. Then for every $f\in\RF$,
+\[
+\int_E|f|^2\,d\mu\ge\frac1{10}\Bigl(\frac\nu A\Bigr)^{2s+2}\|f\|^2 .
+\]
+\end{theorem}
+
+So these sets satisfy $(\mathrm{DI}_\kappa)$-type bounds with the power $2$ if $s=O(\log\frac2\nu)$, and with $\exp(O(\log^3\frac2\nu))$ if $s=O(\log^2\frac2\nu)$. Corollary~\ref{cor:fewsigns}(a) is the case of a fixed set $J_\theta=J$, where it holds with random constants. Here the $\theta$-sections may take infinitely many values and depend on infinitely many signs in total. With a random constant $b\ne0$ the first step of the proof fails, because $b$ may depend on the signs $\xi_k$, $k\notin J_\theta$; we do not know whether the theorem extends.
+
+\begin{proof}
+We may assume $\|f\|=1$; write $f=\sum_ka_k\varphi_k$ and $\beta=(\frac\nu A)^{2s+1}$. If $s=0$, almost every $E^\theta$ is null or of full measure, and $\int_E|f|^2\,d\mu=\nu$ by Lemma~\ref{lem:basic}(c), which is more than claimed. Let $s\ge1$. Since $(a_k)\in\ell^2$, there is a set $T\subset\Z$ of $s$ indices with $|a_k|\ge|a_{k'}|$ for $k\in T$, $k'\notin T$; then $\sum_{k\in J}|a_k|^2\le\sum_{k\in T}|a_k|^2$ for every $J$ with $|J|\le s$. Let $\delta=\sum_{k\notin T}|a_k|^2$.
+
+\emph{First bound: $\int_E|f|^2\,d\mu\ge\delta\nu$.} Fix $\theta$ such that Lemma~\ref{lem:basic}(c) holds and $E^\theta$ is as in the hypothesis. Write $f(\cdot,\theta)=Y+Z$ with $Y=\sum_{k\in J_\theta}a_ke(k\theta)\xi_k$ and $Z=\sum_{k\notin J_\theta}a_ke(k\theta)\xi_k$ (convergence in $L^2(\Omega)$). The function $Z$ is independent of the $\sigma$-algebra generated by the $\xi_j$, $j\in J_\theta$, has mean $0$, and $\E|Z|^2=\sum_{k\notin J_\theta}|a_k|^2$, while $\one_{E^\theta}Y$ is measurable with respect to that $\sigma$-algebra up to a null set. Hence the cross term vanishes, and
+\[
+\int_{E^\theta}|f(\omega,\theta)|^2\,d\cP(\omega)=\int_{E^\theta}|Y|^2\,d\cP+\cP(E^\theta)\sum_{k\notin J_\theta}|a_k|^2\ge\cP(E^\theta)\Bigl(1-\sum_{k\in T}|a_k|^2\Bigr)=\cP(E^\theta)\,\delta .
+\]
+Integrating over $\theta$ (Tonelli's theorem) gives the first bound.
+
+\emph{Second bound: $\int_E|f|^2\,d\mu\ge(\sqrt{\beta(1-\delta)}-\sqrt\delta)_+^2$.} Let $f_T=\sum_{k\in T}a_k\varphi_k$. By Proposition~\ref{prop:few} with $b=0$ (or trivially if $f_T=0$), and since $\frac\nu A<1$, $\int_E|f_T|^2\,d\mu\ge\beta\|f_T\|^2=\beta(1-\delta)$; also $\int_E|f-f_T|^2\,d\mu\le\delta$. Apply the triangle inequality in $L^2(E)$.
+
+\emph{Conclusion.} Let $\gamma=\frac1{10}(\frac\nu A)^{2s+2}=\frac{\beta\nu}{10A}$. If $\delta\ge\frac\beta{10A}$, the first bound gives $\int_E|f|^2\ge\gamma$. Otherwise $\delta<\frac\beta{20}\le\frac1{160}$, since $\beta\le2^{-3}$, and the second bound gives $\int_E|f|^2\ge\beta(\sqrt{1-1/160}-\sqrt{1/20})^2\ge0.597\,\beta\ge\gamma$.
+\end{proof}
+
+\subsection{Twisted products}\label{sec:twisted}
+For an event $X$ with $p=\cP(X)>0$, a measurable function $\phi\colon\Omega\to\T$ and a measurable set $G\subset\T$ with $g=m(G)>0$ let
+\[
+E(X,\phi,G)=\{(\omega,\theta)\in Q:\ \omega\in X,\ \theta-\phi(\omega)\in G\}
+\]
+be the twisted product set of Problem~\ref{prob:twisted}; its measure is $pg$. The map $\mathcal R_\phi(\omega,\theta)=(\omega,\theta+\phi(\omega))$ is a measure-preserving bijection of $Q$ with $E(X,\phi,G)=\mathcal R_\phi(X\times G)$, so $\int_{E(X,\phi,G)}h\,d\mu=\int_{X\times G}h\circ\mathcal R_\phi\,d\mu$ for measurable $h\ge0$. For a finite set $W\subset\Z$ and $f=\sum_{k\in W}a_k\varphi_k$ we have $f\circ\mathcal R_\phi(\omega,\theta)=\sum_{k\in W}a_ke(k\theta)\eta_k(\omega)$ with the \emph{twisted signs} $\eta_k=\xi_ke(k\phi)$. Let $S^\phi_W$ be the operator on $\C^W$ with $\langle S^\phi_Wc,c\rangle=\int_X|\sum_{k\in W}c_k\eta_k|^2\,d\cP$; its diagonal entries are $p$, and for $\phi=0$ it is the compression of $S_X$ (Section~\ref{sec:product}) to $\C^W$. Let $d^\phi_W$ be the dimension of the spectral subspace of $S^\phi_W$ for $[0,\frac p2)$.
+
+\begin{lemma}[twisted dimension lemma on a window]\label{lem:twistdim}
+If $W$ consists of $N\ge1$ consecutive integers, then for every event $X$ and every measurable $\phi$,
+\[
+d^\phi_W<c_0^{-1}\Bigl(\log\frac6p+2\log N+3.21\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+If $N=1$, then $S^\phi_W=(p)$ and $d^\phi_W=0$. Let $N\ge2$, $W=\{k_0,\dots,k_0+N-1\}$ and $\bar k=k_0+\frac{N-1}2$. Let $1\le d\le d^\phi_W$ be an integer, and let $u_1,\dots,u_d\in\C^W$ be orthonormal vectors in the spectral subspace of $S^\phi_W$ for $[0,\frac p2)$, so that $\langle S^\phi_Wu_j,u_j\rangle<\frac p2$. For $t\in\T$ put
+\[
+P_j(\omega,t)=\sum_{k\in W}u_{j,k}\xi_k(\omega)e((k-\bar k)t),\qquad K(\omega,t)=\sum_{j=1}^d|P_j(\omega,t)|^2 .
+\]
+Then $K(\omega,\phi(\omega))=\sum_j|\sum_ku_{j,k}\eta_k(\omega)|^2$ is measurable, and $\int_XK(\omega,\phi(\omega))\,d\cP=\sum_j\langle S^\phi_Wu_j,u_j\rangle<\frac{dp}2$.
+
+\emph{Fixed $t$.} The vectors $(u_{j,k}e((k-\bar k)t))_{k\in W}$, $1\le j\le d$, extended by $0$ to $\ell^2(\Z)$, are orthonormal, so $\cP\{K(\cdot,t)<\frac34d\}\le2e^{-c_0d}$ by Lemma~\ref{lem:events}(a).
+
+\emph{All $t$.} Let $v=(\xi_ke((k-\bar k)t))_{k\in W}$ and $v'=(2\pi i(k-\bar k)\xi_ke((k-\bar k)t))_{k\in W}$. Since the vectors $\bar u_j$ are orthonormal, Bessel's inequality gives $K\le\|v\|^2=N$ and $\sum_j|\partial_tP_j|^2\le\|v'\|^2=4\pi^2\sum_{k\in W}(k-\bar k)^2=\frac{\pi^2}3N(N^2-1)$. Hence
+\[
+|\partial_tK|\le2\sum_j|P_j||\partial_tP_j|\le2\sqrt K\Bigl(\sum_j|\partial_tP_j|^2\Bigr)^{1/2}\le L_N:=\frac{2\pi}{\sqrt3}N\sqrt{N^2-1}.
+\]
+Let $n=\lceil4L_N/d\rceil$ and $t_i=\frac in$, $0\le i<n$. Every $t$ is within $\frac1{2n}$ of some $t_i$, so if $K(\omega,t_i)\ge\frac34d$ for all $i$, then $K(\omega,t)\ge\frac34d-\frac{L_N}{2n}\ge\frac58d$ for all $t$, in particular for $t=\phi(\omega)$. Therefore $\cP\{\omega:K(\omega,\phi(\omega))<\frac58d\}\le2ne^{-c_0d}$.
+
+\emph{Trace.} Since $K\ge0$, $\frac{dp}2>\int_XK(\omega,\phi(\omega))\,d\cP\ge\frac58d\,(p-2ne^{-c_0d})$, that is, $e^{c_0d}<\frac{10n}p$. Since $n\le4L_N+1<\frac{8\pi}{\sqrt3}N^2+1$ and $N\ge2$, we have $10n<147.7N^2$, hence $e^{c_0d}<\frac6pN^2\cdot\frac{147.7}6<\frac6pN^2e^{3.21}$. As this holds for every integer $1\le d\le d^\phi_W$, the lemma follows.
+\end{proof}
+
+\begin{theorem}[twisted products, band-limited functions]\label{thm:twisted}
+Let $E=E(X,\phi,G)$ with $p=\cP(X)>0$ and $g=m(G)>0$, let $f=\sum_{k\in W}a_k\varphi_k\ne0$, where $W$ is a set of $N\ge1$ consecutive integers, and let $b$ be a random constant with $\|b\|_\infty\le\frac1{20}\|f\|$. Then
+\[
+\int_E|f-b|^2\,d\mu\ge\frac p{5(N+1)}\Bigl(\frac gA\Bigr)^{2d^\phi_W+3}\|f\|^2,
+\]
+and consequently, with $C_{14}=8c_0^{-1}+3$,
+\[
+\|f\|^2\le\exp\Bigl(C_{14}\Bigl(\log\frac6p+\log(N+1)\Bigr)\log\frac{2A}g\Bigr)\int_E|f-b|^2\,d\mu .
+\]
+\end{theorem}
+
+\begin{proof}
+We follow the proof of Theorem~\ref{thm:product}. Let $\|f\|=1$, $\kappa=\frac1{20}$, $b'=b/\kappa$, so that $|b'|\le1$ almost everywhere, and $H=\C^W\oplus\C$. The map $\Psi\colon H\to L^2(X)$, $\Psi(c,\beta)=(\sum_{k\in W}c_k\eta_k-\beta b')|_X$, satisfies $\|\Psi(c,\beta)\|\le\sqrt p\,(\sum_k|c_k|+|\beta|)\le\sqrt{p(N+1)}\,\|(c,\beta)\|$, because $|\eta_k|=1$. Hence $\widetilde S=\Psi^*\Psi$ satisfies $0\le\widetilde S\le p(N+1)I$; this replaces the bound $\widetilde S\le2I$ of the proof of Theorem~\ref{thm:product}, which fails for twisted signs (Proposition~\ref{prop:alignment}(c)). The compression of $\widetilde S$ to $\C^W\oplus0$ is $S^\phi_W$, so, exactly as in that proof, $\widetilde V=\one_{[0,p/2)}(\widetilde S)H$ has $\dim\widetilde V\le d^\phi_W+1$.
+
+Let $x(\theta)=((a_ke(k\theta))_{k\in W},\kappa)\in H$. Then $\langle\widetilde Sx(\theta),x(\theta)\rangle=\int_X|f(\omega,\theta+\phi(\omega))-b(\omega)|^2\,d\cP(\omega)$, so by the change of variables $\mathcal R_\phi$ and Tonelli's theorem
+\[
+\int_E|f-b|^2\,d\mu=\int_G\langle\widetilde Sx(\theta),x(\theta)\rangle\,dm(\theta),\qquad\int_0^1\langle\widetilde Sx,x\rangle\,dm=\int_X\int_\T|f(\omega,\theta)-b(\omega)|^2\,dm(\theta)\,d\cP(\omega)\ge p(1-\kappa)^2,
+\]
+where we used the invariance of $m$ under rotations and $\int_\T|f(\omega,\theta)|^2\,dm(\theta)=1$ for every $\omega$. With $F=\dist(x,\widetilde V)^2$, the argument of \eqref{eq:productsandwich} gives $\frac p2F\le\langle\widetilde Sx,x\rangle\le\frac p2(1+\kappa^2)+p(N+1)F$, hence
+\[
+\int_0^1F\,dm\ge\frac{(1-\kappa)^2-\frac12(1+\kappa^2)}{N+1}=\frac{0.40125}{N+1}.
+\]
+The curve $x$ is of the form in Lemma~\ref{lem:curve}, with the index set $W\sqcup\{*\}$ and $\lambda_*=0$. Since $\dim\widetilde V\le d^\phi_W+1$ and $\frac gA\le\frac12$, Lemma~\ref{lem:curve} gives $\int_GF\,dm\ge(\frac gA)^{2d^\phi_W+3}\frac{0.40125}{N+1}$, and $\int_E|f-b|^2\,d\mu\ge\frac p2\int_GF\,dm$ gives the first bound.
+
+\emph{The constants.} Let $\ell_p=\log\frac6p$, $\ell_N=\log(N+1)$ and $\ell_g=\log\frac{2A}g\ge\log4$, so that $\ell_p+\ell_N\ge\log12$. Then $\log\frac{5(N+1)}p<\ell_p+\ell_N\le0.73(\ell_p+\ell_N)\ell_g$. By Lemma~\ref{lem:twistdim} and $3.21\le1.292\log12$, $2d^\phi_W+3\le2c_0^{-1}(\ell_p+2\ell_N+3.21)+3\le(6.59c_0^{-1}+1.21)(\ell_p+\ell_N)$, using $3\le1.21\log12$. Since $\log\frac Ag\le\ell_g$,
+\[
+\log\frac{\|f\|^2}{\int_E|f-b|^2\,d\mu}\le\log\frac{5(N+1)}p+(2d^\phi_W+3)\log\frac Ag\le(6.59c_0^{-1}+1.94)(\ell_p+\ell_N)\ell_g\le C_{14}(\ell_p+\ell_N)\ell_g .\qedhere
+\]
+\end{proof}
+
+For $b=0$, the conclusions of Theorem~\ref{thm:twisted} at the level of the power follow already from Theorem~\ref{thm:bandlimited}(a), which applies to every set: it gives $\exp(C_{11}\log\frac8{pg}\log\frac{8AN}{pg})$. What Theorem~\ref{thm:twisted} adds is the bilinear form $(\log\frac6p+\log(N+1))\log\frac{2A}g$, and random constants for windows that do not contain $0$.
+
+\begin{proposition}[digit alignment]\label{prop:alignment}
+Let $M\ge4$ be even, $d\ge2$, $k_j=M^j$ for $1\le j\le d$, $\beta_j=\frac14(1-\xi_{k_j})\in\{0,\frac12\}$, $\phi=\sum_{i=1}^d\beta_iM^{-i}$ and $X=\Omega$, so that $p=1$. Then for every $\omega$ and every $j$,
+\[
+\eta_{k_j}(\omega)=e(r_j(\omega))\qquad\text{with}\qquad0\le r_j(\omega)\le\frac1{2(M-1)} .
+\]
+Let $W=\{M,M+1,\dots,M^d\}$, $N=|W|$, and let $U\subset\C^W$ be the $(d-1)$-dimensional space of vectors $c$ supported on $\{k_1,\dots,k_d\}$ with $\sum_jc_{k_j}=0$.
+\begin{enumerate}
+\item[(a)] If $M-1>\pi\sqrt{2d}$, then $\langle S^\phi_Wc,c\rangle<\frac12\|c\|^2$ for $c\in U\setminus\{0\}$, so $d^\phi_W\ge d-1$, whereas $d_\Omega=0$ (Lemma~\ref{lem:atoms}). With $M$ the least even integer such that $M-1>\pi\sqrt{2d}$, this gives $d^\phi_W\ge(2-o(1))\log N/\log\log N$ as $d\to\infty$; so the term $2\log N$ in Lemma~\ref{lem:twistdim} cannot be replaced by $o(\log N/\log\log N)$.
+\item[(b)]\auditonly{} Let $M\ge8$, let $u_1,\dots,u_{d-1}$ be a real orthonormal basis of $U$, and let
+\[
+K_U(\omega,\theta)=\sum_{i=1}^{d-1}\Bigl|\sum_{j=1}^du_{i,k_j}\xi_{k_j}(\omega)e(k_j\theta)\Bigr|^2 .
+\]
+Then $\inf_\theta K_U(\omega,\theta)<\frac34(d-1)$ for every $\omega$, whereas $\cP\{K_U(\cdot,\theta)<\frac34(d-1)\}\le2e^{-c_0(d-1)}$ for every fixed $\theta$ by Lemma~\ref{lem:events}(a).
+\item[(c)]\auditonly{} If $d\pi\le M-1$, then $c=d^{-1/2}\sum_je_{k_j}$ satisfies $\langle S^\phi_Wc,c\rangle\ge\frac{(d-1)^2}d$, whereas $S_X\le I$ for every event $X$.
+\item[(d)]\auditonly{} Let $M_j=2^{j+4}$, $k'_j=M_1\cdots M_j$ and $\phi'=\sum_{i\ge1}\beta'_i/(M_1\cdots M_i)$ with $\beta'_i=\frac14(1-\xi_{k'_i})$. Then for every $d\ge2$ the Hermitian form $c\mapsto\int_\Omega|\sum_{j=1}^dc_j\xi_{k'_j}e(k'_j\phi')|^2\,d\cP$ on $\C^d$ has at least $d-1$ eigenvalues below $\frac12$ and one eigenvalue at least $\frac{(d-1)^2}d$; so a single twist has this property for every $d$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We have $M^j\phi=\sum_{i<j}\beta_iM^{j-i}+\beta_j+r_j$ with $r_j=\sum_{i>j}\beta_iM^{j-i}\in[0,\frac12\sum_{m\ge1}M^{-m}]=[0,\frac1{2(M-1)}]$. For $i<j$ the number $\beta_iM^{j-i}$ is an integer, because $M$ is even and $\beta_i\in\{0,\frac12\}$; and $e(\beta_j)=\xi_{k_j}$. Hence $\eta_{k_j}=\xi_{k_j}^2e(r_j)=e(r_j)$, and $|\eta_{k_j}-1|=2\sin(\pi r_j)\le2\pi r_j\le\frac\pi{M-1}$.
+
+(a) For $c\in U$, $\sum_jc_{k_j}\eta_{k_j}=\sum_jc_{k_j}(\eta_{k_j}-1)$, so by the Cauchy--Schwarz inequality $|\sum_jc_{k_j}\eta_{k_j}|^2\le\|c\|^2\frac{d\pi^2}{(M-1)^2}<\frac12\|c\|^2$ for every $\omega$. By the min-max principle $S^\phi_W$ has at least $d-1$ eigenvalues in $[0,\frac12)$. For the asymptotics, $M\le\pi\sqrt{2d}+3$, so $\log N\le d\log M=(\frac12+o(1))d\log d$, and since $x\mapsto x/\log x$ is increasing for $x\ge e$, $\log N/\log\log N\le(\frac12+o(1))d$. If Lemma~\ref{lem:twistdim} held with $\psi(N)=o(\log N/\log\log N)$ in place of $2\log N$, we would get $d-1\le d^\phi_W<c_0^{-1}(\log6+\psi(N)+3.21)=o(d)$, which is false for large $d$.
+
+(b) Identify $U$ with the orthogonal complement of $(1,\dots,1)$ in $\C^d$, and let $\eta=(\eta_{k_j})_j$ and $\bar\eta=\frac1d\sum_j\eta_{k_j}$. Since the $u_i$ are real, $K_U(\omega,\phi(\omega))=\sum_i|\langle\eta,u_i\rangle|^2=\sum_j|\eta_{k_j}-\bar\eta|^2\le\sum_j|\eta_{k_j}-1|^2\le\frac{d\pi^2}{49}<\frac38d\le\frac34(d-1)$. For fixed $\theta$ the vectors $(u_{i,k_j}e(k_j\theta))_j$ are orthonormal, and Lemma~\ref{lem:events}(a) applies.
+
+(c) $|\sum_j\eta_{k_j}|\ge d-\sum_j|\eta_{k_j}-1|\ge d-\frac{d\pi}{M-1}\ge d-1$ for every $\omega$, and $\langle S^\phi_Wc,c\rangle=\frac1d\E|\sum_j\eta_{k_j}|^2$. For untwisted products, $S_X\le I$ (Section~\ref{sec:product}).
+
+(d) As above, $k'_j\phi'=\sum_{i<j}\beta'_iM_{i+1}\cdots M_j+\beta'_j+r'_j$, the first sum consists of integers, and $0\le r'_j\le\frac12\sum_{i>j}(M_{j+1}\cdots M_i)^{-1}\le\frac1{M_{j+1}}$. So $|\xi_{k'_j}e(k'_j\phi')-1|\le\frac{2\pi}{M_{j+1}}$. On $\{c:\sum_jc_j=0\}$ the form is at most $\|c\|^2\sum_{j\ge1}4\pi^2M_{j+1}^{-2}=\frac{4\pi^2}{3072}\|c\|^2<\frac12\|c\|^2$, and since $\sum_{j\ge1}\frac{2\pi}{M_{j+1}}=\frac{2\pi}{32}<1$, the argument of (c) gives the large eigenvalue.
+\end{proof}
+
+These twisted sets are not counterexamples for functions supported on $\{k_1,\dots,k_d\}$: by Proposition~\ref{prop:few}, such functions satisfy $\|f\|^2\le(A/\mu(E))^{2d+1}\int_E|f|^2\,d\mu$ for every set $E$. On the aligned frequencies the twist turns the random signs into an almost deterministic lacunary series, and this is what makes the twisted bad subspace large. By Lemma~\ref{lem:twistdim} and part (a), on a window of length $N$ the twisted bad subspace has dimension $O(\log\frac6p+\log N)$ and can have dimension of order $\log N/\log\log N$.
+
+\begin{remark}[twisted products over long arcs]\auditonly\label{rem:longarcs}
+Suppose there are measurable sets $I_1,\dots,I_K\subset\T$ with $m(I_j)\ge h>0$ such that every translate $G+t$ contains some $I_j$ up to a null set. The function $t\mapsto m(I_j\setminus(G+t))$ is continuous, so the events $X_j=\{\omega\in X:m(I_j\setminus(G+\phi(\omega)))=0\}$ are measurable; they cover $X$, so $\cP(X_j)\ge\frac pK$ for some $j$, and $X_j\times I_j\subset E(X,\phi,G)$ up to a null set. By \eqref{eq:productuse}, for every admissible triple $(E(X,\phi,G),f,b)$,
+\[
+\|f\|^2\le\exp\Bigl(C_{11}\log\frac{6K}p\,\log\frac{2A}h\Bigr)\int_{E(X,\phi,G)}|f-b|^2\,d\mu .
+\]
+If $G$ contains an arc of length $g_1$, take $K=\lceil\frac2{g_1}\rceil$ and $I_j=[\frac jK,\frac{j+1}K)$: every arc of length $g_1$ contains some $I_j$, and $\frac1K\ge\frac{g_1}3$. The bound becomes $\exp(C_{11}\log\frac{18}{pg_1}\log\frac{6A}{g_1})$, which is the power $2$ if $g_1\ge(pg)^C$. So Problem~\ref{prob:twisted} is open only for sets $G$ without long arcs, and for nowhere dense $G$ there are no product subsets at all (Proposition~\ref{prop:noproduct}).
+\end{remark}
+
+\begin{problem}[worst-rotation Tur\'an lemma]\label{prob:worst}
+Is there an absolute constant $C$ such that for every event $X$ with $p=\cP(X)>0$, every measurable set $G\subset\T$ with $g=m(G)>0$ and every $f\in\RF$,
+\begin{equation}\label{eq:worst}
+\int_X\inf_{t\in\T}\int_{G+t}|f(\omega,\theta)|^2\,dm(\theta)\,d\cP(\omega)\ge\exp\Bigl(-C\log\frac2p\,\log\frac2g\Bigr)\|f\|^2\ ?
+\end{equation}
+In its \emph{power-$2$ form} the right-hand side is $\exp(-C\log^2\frac2{pg})\|f\|^2$.
+\end{problem}
+
+The integrand on the left is measurable: for almost every $\omega$, $t\mapsto\int_{G+t}|f(\omega,\theta)|^2\,dm(\theta)$ is continuous, by the continuity of translations in $L^1(\T)$, so the infimum may be taken over rational $t$.
+
+\begin{proposition}\auditonly\label{prop:worstequiv}
+Let $B\colon(0,1]^2\to(0,\infty)$ be any function. The following are equivalent:
+\begin{enumerate}
+\item[(i)] $\int_X\inf_t\int_{G+t}|f(\omega,\theta)|^2\,dm(\theta)\,d\cP(\omega)\ge B(\cP(X),m(G))\|f\|^2$ for all $X$, $G$ and $f\in\RF$;
+\item[(ii)] $\int_{E(X,\phi,G)}|f|^2\,d\mu\ge B(\cP(X),m(G))\|f\|^2$ for all $X$, $G$, all measurable $\phi\colon\Omega\to\T$ and all $f\in\RF$.
+\end{enumerate}
+In particular, the power-$2$ form of Problem~\ref{prob:worst} is equivalent to a positive answer to Problem~\ref{prob:twisted} for $b=0$, and \eqref{eq:worst} is the analogue for twisted products of the bilinear bound of Theorem~\ref{thm:product} with $b=0$.
+\end{proposition}
+
+\begin{proof}
+(i)$\Rightarrow$(ii): for every $\phi$, $\int_{E(X,\phi,G)}|f|^2\,d\mu=\int_X\int_{G+\phi(\omega)}|f(\omega,\theta)|^2\,dm(\theta)\,d\cP(\omega)$, which is at least the left-hand side of (i). (ii)$\Rightarrow$(i): let first $f$ have finitely many nonzero coefficients, with indices in a finite set $S$. Then $f(\omega,\cdot)$ depends on $\omega$ only through $\epsilon=(\xi_k(\omega))_{k\in S}$, and for each $\epsilon$ the continuous function $t\mapsto\int_{G+t}|f(\omega,\theta)|^2\,dm(\theta)$ attains its minimum at some $t_\epsilon$. The twist $\phi(\omega)=t_\epsilon$ is measurable, and $\int_{E(X,\phi,G)}|f|^2\,d\mu$ equals the left-hand side of (i). For general $f$, let $f_N$ be its partial sums. Since $|\inf_ta_t-\inf_tb_t|\le\sup_t|a_t-b_t|$, the left-hand sides of (i) for $f$ and $f_N$ differ by at most $\int_Q||f|^2-|f_N|^2|\,d\mu\le\|f-f_N\|(\|f\|+\|f_N\|)\to0$, and $\|f_N\|\to\|f\|$. For $b=0$, Problem~\ref{prob:twisted} asks for (ii) with $B(p,g)=\exp(-C\log^2\frac2{pg})$, because $\mu(E(X,\phi,G))=pg$.
+\end{proof}
+
+What is known about \eqref{eq:worst}: Theorem~\ref{thm:twisted} proves it, with $\log\frac6p+\log(N+1)$ in place of $\log\frac2p$ (up to constants), for $f$ with spectrum in a window of length $N$; Proposition~\ref{prop:alignment} shows that an argument through the dimension of the twisted bad subspace cannot remove $\log N$; for sets $G$ that contain an arc of length $g_1$, Remark~\ref{rem:longarcs} gives the left-hand side at least $\exp(-C_{11}\log\frac{18}{pg_1}\log\frac{6A}{g_1})\|f\|^2$, which is the power-$2$ form when $g_1\ge(pg)^C$; and in the experiments of Section~\ref{sec:numerics}, for $p=1$ and arcs, the left-hand side is about $\frac{\pi^2}6g^3\|f\|^2$. The bilinear form \eqref{eq:worst} is open already for $p=1$, arcs $G$ and general $f$, and for nowhere dense $G$ even the power-$2$ form is open. We regard Problem~\ref{prob:worst} as the smallest missing lemma on the route of this section. By Theorems~\ref{thm:bandlimited} and~\ref{thm:varying}, Corollary~\ref{cor:shape2} and Proposition~\ref{prop:noproduct}, a counterexample to $(\mathrm{DI}_\kappa)$ with $\kappa>2$ must have sections taking many values in both variables, $\theta$-sections that do not depend on few signs, and a large spectral spread, and it may contain no product set at all. Twisted products over Cantor-like sets $G$ are the simplest sets of this kind, and the quantities used by the spreading scheme do not distinguish them from product sets. A proof of \eqref{eq:worst} would have to use more than the dimension of the bad subspace in Lemma~\ref{lem:curve}.
+
+\subsection{Sets without product subsets}\label{sec:noproduct}
+
+\begin{proposition}\label{prop:noproduct}
+Let $X$ be an event with $\cP(X)>0$, let $\phi\colon\Omega\to\T$ be measurable with $\phi_*(\cP|_X)\ll m$, and let $G\subset\T$ be closed with empty interior. Then $E(X,\phi,G)$ contains no product set $Y\times H$ with $\cP(Y)m(H)>0$, even up to a null set.
+\end{proposition}
+
+For example, $\phi=\sum_{j\ge1}2^{-j}\frac{1-\xi_{2j+1}}2$ is uniformly distributed on $[0,1)$, so $\phi_*(\cP|_X)\le m$ for every event $X$, and $G$ may be a fat Cantor set, of positive measure.
+
+\begin{proof}
+Let $E=E(X,\phi,G)$ and suppose that $\mu((Y\times H)\setminus E)=0$ with $\cP(Y)m(H)>0$. Then $m(H\setminus E_\omega)=0$ for almost every $\omega\in Y$. Since $E_\omega=\emptyset$ for $\omega\notin X$, almost every $\omega\in Y$ lies in $X$ and satisfies $m(H\setminus(G+\phi(\omega)))=0$. The function $\psi(t)=m(H\setminus(G+t))$ is continuous, so $Z=\{t:\psi(t)=0\}$ is closed, and $\phi(\omega)\in Z$ for almost every $\omega\in Y$. If $m(Z)=0$, then $\cP(X\cap\phi^{-1}(Z))=0$ because $\phi_*(\cP|_X)\ll m$, which contradicts $\cP(Y)>0$. So $m(Z)>0$. The function $c(u)=\int_Z\one_H(u+t)\,dm(t)$ is continuous, and $\int_\T c\,dm=m(H)m(Z)>0$, so $c>0$ on a nonempty open arc $U$. Moreover, substituting $\theta=u+t$,
+\[
+0=\int_Z\psi(t)\,dm(t)=\int_Z\int_\T\one_H(\theta)\bigl(1-\one_G(\theta-t)\bigr)\,dm(\theta)\,dm(t)=\int_\T c(u)\bigl(1-\one_G(u)\bigr)\,dm(u).
+\]
+Hence $m(U\setminus G)=0$, so $G\cap U$ is dense in $U$, and $U\subset G$ because $G$ is closed. This contradicts the assumption that $G$ has empty interior.
+\end{proof}
+
+Proposition~\ref{prop:noproduct} is a Steinhaus-type argument \cite{St} (the continuity of $c$ is the point of Steinhaus's theorem). Let $E_\mu=E(X_\mu,\phi,G_\mu)$ with $\phi$ uniform as above, $\cP(X_\mu)=m(G_\mu)=\sqrt\mu$, and $G_\mu$ closed with empty interior; for instance $G_\mu$ may consist of fat Cantor sets of relative measure $\frac12$ placed in the component intervals of a Cantor-type set of Heuristic~\ref{heur:cantor}. Theorem~\ref{thm:product}, Corollaries~\ref{cor:unions} and~\ref{cor:fewsigns}, Theorem~\ref{thm:onepoly} and Proposition~\ref{prop:fewarcs} all work by finding a product set inside $E$, so none of them applies to $E_\mu$. Whether Corollary~\ref{cor:stability} applies depends on the gaps of $G_\mu$, and we have not settled it. Theorems~\ref{thm:bandlimited} and~\ref{thm:twisted} apply to $E_\mu$, but only for band-limited functions. On the other hand, as noted after Proposition~\ref{prop:shape}, $\mu(E_\mu)$, $\Delta_s(E_\mu)$ and $\mu(\bigcap_k(E_\mu-kt))$ are the same as for the product set $X_\mu\times G_\mu$, on which the spreading scheme is slow if Heuristics~\ref{heur:cantor} and~\ref{heur:cantor2} are correct. So the sets $E_\mu$ are natural test cases for Problems~\ref{prob:twisted} and~\ref{prob:DLprime}, and the method of Theorem~\ref{thm:product} cannot work on them.
+
+A family $\mathcal F$ of subsets of a set $S$ \emph{shatters} a finite set $F_0\subset S$ if every subset of $F_0$ is of the form $F\cap F_0$ with $F\in\mathcal F$; the \emph{VC dimension} of $\mathcal F$ is the supremum of the cardinalities of the finite sets that it shatters. If $\mathcal F$ has VC dimension $v$ and $F_1$ is any set, then $\mathcal F\cup\{F_1\}$ has VC dimension at most $v+1$: if it shatters $F_0$ and $a\in F_0$, then for each $B\subset F_0\setminus\{a\}$ the two traces $B$ and $B\cup\{a\}$ come from different members of $\mathcal F\cup\{F_1\}$, one of which lies in $\mathcal F$, so $\mathcal F$ shatters $F_0\setminus\{a\}$.
+
+\begin{proposition}[bounded VC dimension]\label{prop:vc}
+Let $q$ be a prime power, $n=q^2+q+1$, and $\mu_0\in(0,1]$. There is a measurable set $E\subset Q$ with $\mu(E)=\mu_0(1-\frac{q+1}n)$ such that:
+\begin{enumerate}
+\item[(a)] the family $\{E^\theta:\theta\in\T\}$ of subsets of $\Omega$ has VC dimension $2$, and the family $\{E_\omega:\omega\in\Omega\}$ of subsets of $\T$ has VC dimension at most $3$; the latter is $2$ if $\mu_0=1$ and $3$ if $\mu_0<1$;
+\item[(b)] every product set $Y\times H\subset E$, up to a null set, satisfies $\cP(Y)m(H)\le\mu_0\frac q{(q+1)^2}\le\frac{\mu(E)}q$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $U=\sum_{j\ge1}2^{-j}\frac{1-\xi_{2j}}2$, which is uniform on $[0,1)$, let $\Omega_i=\{U\in[\frac{i-1}n,\frac in)\}$ and $I_j=[\frac{j-1}n,\frac jn)$ for $1\le i,j\le n$, and let $Z$ be an event with $\cP(Z)=\mu_0$ that depends only on the signs $\xi_{2j+1}$, $j\ge0$, with $Z=\Omega$ if $\mu_0=1$; then $\cP(Z\cap\Omega_i)=\frac{\mu_0}n$. Identify $\{1,\dots,n\}$ with the set of points and with the set of lines of the projective plane $PG(2,q)$, and let
+\[
+E=\bigcup\bigl\{(Z\cap\Omega_i)\times I_j:\ \text{the point $i$ is not on the line $j$}\bigr\}.
+\]
+There are $n(n-q-1)$ pairs of a point and a line not through it, so $\mu(E)=\frac{\mu_0}{n^2}\,n(n-q-1)=\mu_0(1-\frac{q+1}n)=\mu_0\frac{q^2}n$.
+
+(a) For $\theta\in I_j$, $E^\theta$ is $Z$ intersected with the union of the $\Omega_i$ over the points $i$ off the line $j$. Points of $\Omega\setminus Z$ lie in no $\theta$-section, and two points of the same set $Z\cap\Omega_i$ lie in the same $\theta$-sections. So a set shattered by the $\theta$-sections consists of points of $Z$ in distinct sets $\Omega_i$, and it is shattered if and only if the corresponding set of points of the plane is shattered by the complements of lines, that is, by the lines (the map $B\mapsto F_0\setminus B$ permutes the subsets of $F_0$). Two points are shattered by the lines: there are lines through both, through exactly one of them, and through neither, since only $2q+1<n$ lines pass through one of them. Three points are not shattered: if they are collinear, no line contains exactly two of them, and otherwise no line contains all three. So the $\theta$-sections have VC dimension $2$. For $\omega\in Z\cap\Omega_i$, $E_\omega$ is the union of the $I_j$ over the lines $j$ not through $i$, and $E_\omega=\emptyset$ for $\omega\notin Z$. By the duality of points and lines in $PG(2,q)$, the same argument shows that the nonempty $\omega$-sections have VC dimension $2$, so by the remark before the proposition the $\omega$-sections have VC dimension at most $3$, and $2$ if $\mu_0=1$. If $\mu_0<1$, three lines $l_1,l_2,l_3$ not through a common point are shattered: the trace $\emptyset$ comes from an empty section, the trace $\{l_a\}$ from the point $l_b\cap l_c$, the trace $\{l_a,l_b\}$ from one of the $q-1\ge1$ points of $l_c$ off $l_a$ and $l_b$, and the trace $\{l_1,l_2,l_3\}$ from a point on none of them, which exists since $3q<n$.
+
+(b) Let $Y\times H\subset E$ up to a null set, with $\cP(Y)m(H)>0$. Since $E\subset Z\times\T$, we have $\cP(Y\setminus Z)=0$. Let $X'=\{i:\cP(Y\cap Z\cap\Omega_i)>0\}$ and $Y''=\{j:m(H\cap I_j)>0\}$. If $i\in X'$ and $j\in Y''$, then the point $i$ is not on the line $j$, because otherwise $(Y\cap Z\cap\Omega_i)\times(H\cap I_j)$ would be a subset of $Q\setminus E$ of positive measure. Hence $\cP(Y)m(H)\le\frac{\mu_0|X'|}n\cdot\frac{|Y''|}n$. Let $\mathsf N$ be the point-line incidence matrix of $PG(2,q)$. Then $\mathsf N\mathsf N^{\mathsf T}=\mathsf N^{\mathsf T}\mathsf N=qI+J$, where $J$ is the all-ones matrix, so $\mathsf N\one=(q+1)\one$, $\mathsf N^{\mathsf T}\one=(q+1)\one$ and $\|\mathsf Ny\|=\sqrt q\|y\|$ for $y\perp\one$. Write $\one_{X'}=\frac{|X'|}n\one+x$ and $\one_{Y''}=\frac{|Y''|}n\one+y$ with $x,y\perp\one$, so that $\|x\|^2\le|X'|$ and $\|y\|^2\le|Y''|$. Then
+\[
+0=\one_{X'}^{\mathsf T}\mathsf N\one_{Y''}=\frac{(q+1)|X'||Y''|}n+x^{\mathsf T}\mathsf Ny\ge\frac{(q+1)|X'||Y''|}n-\sqrt q\sqrt{|X'||Y''|},
+\]
+so $|X'||Y''|\le\frac{qn^2}{(q+1)^2}$ and $\cP(Y)m(H)\le\mu_0\frac q{(q+1)^2}$. Finally $\mu_0\frac q{(q+1)^2}=\frac{\mu(E)}q\cdot\frac n{(q+1)^2}\le\frac{\mu(E)}q$.
+\end{proof}
+
+So a bound for sets of bounded VC dimension cannot come from product subsets alone. These sets are not hard for the inequality: their $\theta$-sections take $n$ values, and Theorem~\ref{thm:onepoly}(a) gives $\exp(C\log\frac2{\mu(E)}(\log\frac2{\mu(E)}+\log n))$; what fails is a bound uniform in $n$ that would follow from the VC dimension alone. Proposition~\ref{prop:vc} is known in substance. Incidence-free sets $X$ of points and $Y$ of lines in $PG(2,q)$ satisfy $|X||Y|\le q(q-\sqrt q+1)^2$, a result of Haemers that is sharp when $q$ is an even power of $2$ (see \cite{DSV}, and \cite{Hae} for eigenvalue bounds for bicliques); our bound $qn^2/(q+1)^2$ is weaker. Point-line incidence graphs of projective planes are the standard example of graphs of bounded VC dimension without large bicliques, see for example \cite{FPS}.
+
+\subsection{The shape of a counterexample, continued}
+
+\begin{corollary}\auditonly\label{cor:shape2}
+Let $\kappa>2$, and let $(E_j,f_j,b_j)$ be admissible triples with $\mu_j=\mu(E_j)\to0$, $L_j=\log\frac2{\mu_j}$ and $\|f_j\|^2\ge\exp(C_jL_j^\kappa)\int_{E_j}|f_j-b_j|^2\,d\mu$, where $C_j\to\infty$, as in Proposition~\ref{prop:shape}. Let $c=(10C_{11}\log_2(16A))^{-1}$ and $K_j=\exp(cC_jL_j^{\kappa-1})$. Then for all sufficiently large $j$:
+\begin{enumerate}
+\item[(a)] $E_j$ is not of the form of Theorem~\ref{thm:onepoly}(a) or~(b) with $K\le K_j$, that is, neither its $\theta$-sections nor its $\omega$-sections take at most $K_j$ values in that sense, and it is not a piecewise threshold set with at most $K_j$ pieces;
+\item[(b)] if $\Omega'$ is an event such that for almost every $\omega\in\Omega'$ the section $(E_j)_\omega$ coincides up to a null set with a union of at most $K_j$ arcs, then $\mu(E_j\cap(\Omega'\times\T))<\frac{\mu_j}2$;
+\item[(c)] the set consisting of $0$ and the spectrum of $f_j$ is not contained in any set of $K_j$ consecutive integers, and if $b_j=0$, the spectrum of $f_j$ is not contained in any arithmetic progression of length $K_j$;
+\item[(d)] if $b_j=0$ and $\Theta_0\subset\T$ is a measurable set such that for almost every $\theta\in\Theta_0$ the section $E_j^\theta$ coincides up to a null set with an event depending on at most $cC_jL_j^{\kappa-1}$ signs, then $\int_{\Theta_0}\cP(E_j^\theta)\,dm(\theta)<\frac{\mu_j}2$.
+\end{enumerate}
+\end{corollary}
+
+Part (a) sharpens Proposition~\ref{prop:shape}(b): sections that depend only on the signs $\xi_k$, $k\in J$, take at most $2^{|J|}$ values. In (b) the set of $\omega$ for which $(E_j)_\omega$ is a union of at most $K_j$ arcs is itself measurable, since the indicators of unions of at most $K_j$ closed arcs form a compact subset of $L^1(\T)$ and $\omega\mapsto\|\one_{(E_j)_\omega}-u\|_{L^1(\T)}$ is measurable for each $u\in L^1(\T)$; so (b) says that these sections carry less than half of $\mu(E_j)$. Part (d) concerns counterexamples to $(\mathrm{DI}_\kappa)$ itself.
+
+\begin{proof}
+Let $\varrho_j=\|f_j\|^2/\int_{E_j}|f_j-b_j|^2\,d\mu$, so that $\log\varrho_j\ge C_jL_j^\kappa$, and write $L=L_j$, $\mu=\mu_j$ and $C'=5C_{11}\log_2(16A)$, so that $c=\frac1{2C'}$. Since $L\ge\log2$, we have $\log x\le\log_2(x)\,L$ for $x\ge1$; hence $\log\frac8\mu\le3L$, $\log\frac{12}\mu\le3.6L$, $\log\frac{16}\mu\le4L$, $\log\frac{24}\mu\le4.6L$, and $\log\frac{A'K}\mu\le\log_2(A')\,L+\log K$ for $A'\ge2$ and $K\ge1$.
+
+Suppose that one of the claims (a)--(c) fails, with $K\le K_j$ values or pieces in (a), with $K=\lfloor K_j\rfloor$ arcs in (b), and with a window or progression of length $K\le K_j$ in (c). In (b) we apply Proposition~\ref{prop:fewarcs}(b) to the admissible triple $(E_j\cap(\Omega'\times\T),f_j,b_j)$: almost all its $\omega$-sections are unions of at most $K$ arcs (the empty set is an arc), its measure $\nu'$ is at least $\frac\mu2$, and $\int_{E_j\cap(\Omega'\times\T)}|f_j-b_j|^2\,d\mu\le\int_{E_j}|f_j-b_j|^2\,d\mu$, so that $\log\varrho_j\le C_{11}\log\frac{16}\mu\log\frac{16AK}\mu$. In (a) we use Theorem~\ref{thm:onepoly}(a), (b) or (d), and in (c) Theorem~\ref{thm:bandlimited}. By the inequalities above, in each case $\log\varrho_j\le C''L(L+\log K)$ with $C''$ equal to $3.6C_{11}\log_2(4A)$, $4.6C_{11}\log_2(8A)$, $4C_{11}\log_2(16A)$ or $3C_{11}\log_2(8A)$, and each of these is at most $C'$. Since $\log K\le cC_jL^{\kappa-1}$,
+\[
+C_jL^\kappa\le\log\varrho_j\le C'L^2+C'L\cdot cC_jL^{\kappa-1}=C'L^2+\frac12C_jL^\kappa ,
+\]
+so $C_jL^{\kappa-2}\le2C'$, which is false for large $j$. This proves (a)--(c). For (d), apply Theorem~\ref{thm:varying} to $E'=E_j\cap(\Omega\times\Theta_0)$, whose $\theta$-sections are $E_j^\theta$ for $\theta\in\Theta_0$ and empty otherwise; if the claim fails, $\mu(E')\ge\frac\mu2$, and with $s=\lfloor cC_jL^{\kappa-1}\rfloor$ and $\log\frac{2A}\mu\le\log_2(2A)L$ we get
+\[
+C_jL^\kappa\le\log\varrho_j\le\log10+(2s+2)\log_2(2A)L\le\log10+2\log_2(2A)L+2c\log_2(2A)C_jL^\kappa .
+\]
+Since $2c\log_2(2A)\le\frac12$, this is false for large $j$.
+\end{proof}
+
+\section{Numerical experiments}\label{sec:numerics}
+
+The computations in this section are numerical evidence; no result of this paper depends on them. They were made in the fourth verification pass, with exact enumeration of the $2^N$ sign patterns, exact integrals over arcs, and double precision. All of them have $b=0$. Each reported ratio $\|f\|^2/\int_E|f|^2\,d\mu$ is the reciprocal of the least eigenvalue of an explicit quadratic form, so it is attained by an explicit pair $(E,f)$; but the searches are local and can miss better configurations. The adversarial audit of that pass re-ran two of the scripts and obtained identical output.
+
+\emph{Twisted products with $p=1$.} Let $X=\Omega$, let the spectrum of $f$ lie in $\{0,\dots,N-1\}$, and let $G$ be an arc of length $g$. Without a twist the ratio is $\frac1g$, that is, $\log$ ratio $2.77$ for $g=\frac1{16}$. For $f=\frac1{\sqrt2}(\varphi_0-\varphi_1)$ and the twist that moves the zero of $f(\omega,\cdot)$ to the centre of $G$, the ratio is $(g-\frac1\pi\sin\pi g)^{-1}=\frac6{\pi^2g^3}(1+O(g^2))$: $\log$ ratio $7.82$ for $g=\frac1{16}$ and $11.98$ for $g=\frac1{64}$. An alternating minimization over $f$ and over the rotation of each sign pattern, whose starts included this configuration, found $7.82$ for $g=\frac1{16}$ and $11.97$--$11.98$ for $g=\frac1{64}$ for every $N\in\{2,3,4,6,8,10,12\}$, and nothing better. From random starts alone it found $7.82$, $7.81$, $6.08$, $7.05$ and $7.82$ for $g=\frac1{16}$ and $N=4,6,8,10,12$, and $3.69$ (untwisted: $1.39$) for $g=\frac14$. So the configuration with one free zero is a local optimum that the search did not beat; the search did not find it independently in all cases. If it is the worst case, then the left-hand side of \eqref{eq:worst} for $p=1$ and arcs is about $\frac{\pi^2}6g^3\|f\|^2$, which is consistent with the power $2$.
+
+\emph{Twisted products over atoms.} For the atoms $X=\{\xi_0=\dots=\xi_{s-1}=1\}$, $s\in\{2,3,4\}$, and $N\le12$, the best twisted ratio found equals the ratio of the untwisted product set in all $44$ cases tested; for example, the $\log$ ratio is $9.21$ for $s=2$ and $22.08$ for $s=4$ when $g=\frac1{16}$, and $5.08$ for $s=2$ and $12.30$ for $s=4$ when $g=\frac14$.
+
+\emph{Lacunary spectrum.} For the spectrum $\{0\}\cup\{4^j\}$ and $g=\frac1{16}$ the best twisted $\log$ ratio found was $5.08$, below the value $7.82$ of one free zero; the digit-alignment twist of Proposition~\ref{prop:alignment} gives only $3.09$, against $2.77$ without a twist.
+
+\emph{Digit alignment.} For $M\in\{4,8,16,32\}$ and $d\in\{2,4,6,8,10\}$, the compression of $S^\phi_W$ to the span of $e_{k_1},\dots,e_{k_d}$ in Proposition~\ref{prop:alignment} has exactly $d-1$ eigenvalues below $\frac12$, and its largest eigenvalue is close to $d$ (for $d=10$: $8.82$ when $M=4$ and $9.98$ when $M=32$). This includes values of $M$ for which the sufficient condition $M-1>\pi\sqrt{2d}$ of part~(a) fails.
+
+\emph{Twisted bad dimension.} For $p=1$ and windows of length $N=3,4,\dots,10$, the largest dimension $d^\phi_W$ found was $2,2,3,3,4,4,5,6$, in line with Lemma~\ref{lem:twistdim} and Proposition~\ref{prop:alignment}(a).
+
+\emph{Arbitrary sets.} In a finite model with $N=10$ signs and the frequencies $0,\dots,9$, let $E$ be an arbitrary union of pairs (sign pattern, cell) with the $512$ cells $[\frac j{512},\frac{j+1}{512})$. An alternating minimization ($f$ the bottom eigenvector of the quadratic form, $E$ the cells of least energy), with about $25$ starts for each measure, found for $\mu(E)=2^{-2},2^{-3},\dots,2^{-10}$ the $\log$ ratios
+\[
+3.69,\ 7.21,\ 11.10,\ 15.85,\ 21.01,\ 27.27,\ 33.87,\ 40.89,\ 44.67,
+\]
+that is, $0.85$, $0.94$, $0.92$, $0.92$, $0.89$, $0.89$, $0.87$, $0.85$ and $0.77$ times $\log^2\frac2{\mu(E)}$; the best product sets (an atom times an arc) give $1.39,\dots,35.26$. Every set found is a \emph{$k$-fold zero twisted set}: for $\mu(E)=2^{-4},\dots,2^{-10}$ and $k=3,3,4,4,5,5,6$, the coefficients of $f$ satisfy $|a_j|\propto\binom kj$, so that on the events $X_\pm=\{\xi_j=\xi_0(\pm1)^j,\ 1\le j\le k\}$ the function $f(\omega,\cdot)$ is $\xi_0$ times a multiple of $(1\pm e(\theta))^k$, and $E=(X_+\times(\frac12+I))\cup(X_-\times I)$ with a centred arc $I$, for $\mu(E)=2^{-4}$ together with two arcs of $5$ cells on which a larger event is included. Its sections take $3$ values in each variable ($5$ for $\mu(E)=2^{-4}$ and $2^{-5}$), so Theorem~\ref{thm:onepoly}(a) applies to it. At fixed $\mu(E)\in\{2^{-4},2^{-6},2^{-8}\}$ the same search with $N=4,6,8,10,12$ signs found the $\log$ ratios $11.10$, $21.01$, $33.87$ for every $N\ge6$ ($11.09$, $20.70$, $30.40$ for $N=4$), attained by functions with $4$, $5$, $6$ nonzero coefficients; in this range the optimizer does not use the additional signs and frequencies.
+
+\emph{What the experiments cannot show.} By Remark~\ref{rem:bandlimited}(iii), in every model with frequencies in a window of length $N$ the ratio is at most $\exp(C_{11}\log\frac8{\mu(E)}\log\frac{8AN}{\mu(E)})$ for all sets, so no such model can exhibit a power above $2$; by Corollary~\ref{cor:shape2}(c), a search for a counterexample to $(\mathrm{DI}_\kappa)$, $\kappa>2$, needs windows of length at least $\exp(cC\log^{\kappa-1}\frac2{\mu(E)})$, with constants that are not explicit. The experiments above say nothing about $N\to\infty$ at fixed $\mu(E)$, which is where a counterexample would have to live.
+
+\emph{Checks of proved statements.} In the fourth pass, the counting step of an earlier proof of Proposition~\ref{prop:fewarcs}(b), with the guaranteed value $\frac\nu2$ in place of $\frac34\nu$, was tested on $300$ random sets; the observed value was always at least $2.7$ times the guaranteed one. For this version we checked the numerical constants of Section~\ref{sec:beyond}, the identity for $r_j$ in Proposition~\ref{prop:alignment} in exact arithmetic, Proposition~\ref{prop:vc} for $q=2,3$ by exhaustive search, and Lemmas~\ref{lem:selection}, \ref{lem:threshold}, \ref{lem:rotation} and~\ref{lem:sublevel} on random examples.
+
 \section{Open problems}\label{sec:open}
 
 \begin{problem}\label{prob:three}
@@ -1285,7 +1731,7 @@ Determine $\kappa^*\in[2,3]$. In particular, does $(\mathrm{DI}_3)$ hold, and is
 Problem~8.1 of the first version of this paper asked whether $\kappa^*\le3$; Corollary~\ref{cor:three}(a) answers it. By Proposition~\ref{prop:DL}(a), a positive answer to Problem~\ref{prob:DL}, which by Corollary~\ref{cor:weakDL} holds up to the factor $\max\{1,\log\log\frac2\nu\}$, would give $(\mathrm{DI}_3)$. Within spreading schemes of the kind used in this paper, a power below $3$ would require steps with a larger relative gain. Since Theorem~\ref{thm:dim} is sharp (Proposition~\ref{prop:sharp}), the order $n\gtrsim\log\frac2{\mu(E)}$ cannot be lowered, and the steps of the schemes above, which rest on Tur\'an-type lemmas of order $n$, cost at least $e^{cn}$. In such a scheme one doubling of the measure takes about $g^{-1}$ steps, where $g$ is the relative gain per step. The union bound in the proof of Lemma~\ref{lem:step} gives $g\asymp\frac1n$, and Example~\ref{ex:holes} shows that the quantity $\Delta_s(E)$ alone does not give more. Heuristically, if for some $\delta>0$ every step of cost $\exp(C\log\frac2\mu\log\log\frac e\mu)$ multiplied the measure by at least $1+\log^{-1+\delta}\frac2\mu$, then the argument of Proposition~\ref{prop:DL}(b), with this cost per step, would give $\log D(\nu)\lesssim\log^{3-\delta}\frac2\nu\,\log\log\frac e\nu$, and hence $\kappa^*\le3-\delta$. By Heuristic~\ref{heur:cantor2}, on Cantor-type sets such steps must spread across many scales at once, beating the union bound. These sets are hard for the method, but they are product sets, and by Theorem~\ref{thm:product} they satisfy the inequality with the power $2$: they are obstructions to the method, not to the inequality. By the argument of Proposition~\ref{prop:reduction} below, steps with a larger gain are needed only on sets that contain no product set of polynomial measure; the other sets are handled by Theorem~\ref{thm:product} at the cost $\exp(O(\log^2\frac2{\mu(E)}))$.
 
 \begin{problem}\label{prob:two}
-Is $\kappa^*=2$, that is, does $(\mathrm{DI}_2)$ hold? By Proposition~\ref{prop:DL}(c), a doubling inequality with polynomial cost would suffice; by Remark~\ref{rem:evidence}(iii) the extremal example of \cite{NNS} satisfies such a doubling. By Corollary~\ref{cor:coarse} and Remark~\ref{rem:reduction}, sets whose sections are unions of arcs of length at least $\mu(E)^A$, and sets whose shift scale $s_0$ is at least $\mu(E)^A$, satisfy the inequality with the power $2$; by Theorem~\ref{thm:product} and Corollaries~\ref{cor:unions}--\ref{cor:stability}, so do product sets, unions of few product sets, sets whose sections depend on few signs, and small perturbations of product sets. Conversely, by Proposition~\ref{prop:few} and Remark~\ref{rem:spectral}, the functions in a counterexample to $(\mathrm{DI}_\kappa)$ for some $\kappa>2$ must have at least of order $\log^{\kappa-1}\frac2{\mu(E)}$ nonzero coefficients and must lie close to the low spectral subspace $W_E$. In the second version of this paper we proposed the bottom eigenvectors of $T_E$ for the Cantor-type sets of Heuristic~\ref{heur:cantor}, with $\Omega_1$ not of the form in Remark~\ref{rem:atom}, as natural candidates. These sets are product sets, so by Theorem~\ref{thm:product} they are not counterexamples, for any event $\Omega_1$ and any random constant.
+Is $\kappa^*=2$, that is, does $(\mathrm{DI}_2)$ hold? By Proposition~\ref{prop:DL}(c), a doubling inequality with polynomial cost would suffice; by Remark~\ref{rem:evidence}(iii) the extremal example of \cite{NNS} satisfies such a doubling. By Corollary~\ref{cor:coarse} and Remark~\ref{rem:reduction}, sets whose sections are unions of arcs of length at least $\mu(E)^A$, and sets whose shift scale $s_0$ is at least $\mu(E)^A$, satisfy the inequality with the power $2$; by Theorem~\ref{thm:product} and Corollaries~\ref{cor:unions}--\ref{cor:stability}, so do product sets, unions of few product sets, sets whose sections depend on few signs, and small perturbations of product sets. By Section~\ref{sec:beyond}, so do threshold sets, sets whose sections take at most $\mu(E)^{-C}$ values in one variable, sets whose $\omega$-sections consist of at most $\mu(E)^{-C}$ arcs, and, for $b=0$, sets whose $\theta$-sections depend on $O(\log\frac2{\mu(E)})$ signs; and every set satisfies it for functions whose spectrum lies in an arithmetic progression of length at most $\mu(E)^{-C}$ (Theorem~\ref{thm:bandlimited}). Conversely, by Proposition~\ref{prop:few} and Remark~\ref{rem:spectral}, the functions in a counterexample to $(\mathrm{DI}_\kappa)$ for some $\kappa>2$ must have at least of order $\log^{\kappa-1}\frac2{\mu(E)}$ nonzero coefficients and must lie close to the low spectral subspace $W_E$, and by Corollary~\ref{cor:shape2} their spectrum must be spread over more than $\exp(c\log^{\kappa-1}\frac2{\mu(E)})$ consecutive integers. In the second version of this paper we proposed the bottom eigenvectors of $T_E$ for the Cantor-type sets of Heuristic~\ref{heur:cantor}, with $\Omega_1$ not of the form in Remark~\ref{rem:atom}, as natural candidates. These sets are product sets, so by Theorem~\ref{thm:product} they are not counterexamples, for any event $\Omega_1$ and any random constant.
 \end{problem}
 
 The following proposition collects what the results above say about a counterexample.
@@ -1316,13 +1762,15 @@ Let $\varrho_j=\|f_j\|^2/\int_{E_j}|f_j-b_j|^2\,d\mu$; by Theorem~\ref{thm:three
 (d) If $f_j$ has $N_j$ nonzero coefficients, Proposition~\ref{prop:few} gives $\log\varrho_j\le2\log\frac{20}{19}+(2N_j+1)\log\frac A{\mu_j}\le0.11+(2N_j+1)\log_2A\cdot L_j$, where $A\ge2$ is the constant of Theorem~\ref{thm:turanL2}, so $N_j\ge L_j^{\kappa-1}$ for large $j$. If $b_j=0$, Remark~\ref{rem:spectral} with $\delta=\varrho_j^{-1}$ gives the last claim.
 \end{proof}
 
-In (c) the order of the quantifiers matters: the proposition does not say that a single $j_0$ works for all $A$. By (a) and (b), a counterexample must be far from product sets in a strong sense. A natural class of sets that are not covered by these results are twisted products $\{(\omega,\theta):\omega\in\Omega_1,\ \theta-\phi(\omega)\in G\}$ with a twist $\phi$ that depends on many signs; by Corollary~\ref{cor:fewsigns}(b), a twisted Cantor set violating a bound $\exp(C\log^3\frac2{\mu(E)})$ with a large $C$ needs a twist that depends on at least of order $\log^2\frac2{\mu(E)}$ signs. The quantities $\mu(E)$, $\Delta_s(E)$ and $\mu(\bigcap_k(E-kt))$ used by the spreading scheme are computed section by section and are invariant under rotations of the sections, so they do not see the twist.
+In (c) the order of the quantifiers matters: the proposition does not say that a single $j_0$ works for all $A$. Corollary~\ref{cor:shape2} sharpens (b) and (d): for large $j$ the sections of $E_j$ take more than $\exp(cC_jL_j^{\kappa-1})$ values in each variable, the $\omega$-sections that consist of at most that many arcs carry less than half of $\mu(E_j)$, and the spectrum of $f_j$, together with $0$, is not contained in that many consecutive integers, whereas (d) gives only $L_j^{\kappa-1}$ nonzero coefficients. By (a) and (b), a counterexample must be far from product sets in a strong sense. A natural class of sets that are not covered by these results are twisted products $\{(\omega,\theta):\omega\in\Omega_1,\ \theta-\phi(\omega)\in G\}$ with a twist $\phi$ that depends on many signs; by Corollary~\ref{cor:fewsigns}(b), a twisted Cantor set violating a bound $\exp(C\log^3\frac2{\mu(E)})$ with a large $C$ needs a twist that depends on at least of order $\log^2\frac2{\mu(E)}$ signs. The quantities $\mu(E)$, $\Delta_s(E)$ and $\mu(\bigcap_k(E-kt))$ used by the spreading scheme are computed section by section and are invariant under rotations of the sections, so they do not see the twist.
 
 \begin{problem}\label{prob:twisted}
 Does Theorem~\ref{thm:product} extend, with the power $2$, to twisted product sets $\{(\omega,\theta):\omega\in\Omega_1,\ \theta-\phi(\omega)\in G\}$ with an arbitrary measurable function $\phi\colon\Omega\to\T$?
 \end{problem}
 
 The proof of Theorem~\ref{thm:product} does not extend directly. For a twisted set, the analogue of \eqref{eq:productquad} involves the functions $e(k\phi)\xi_k$ on $\Omega_1$, which need not be orthonormal, so the bound $\|\widetilde S\|\le2$ used in \eqref{eq:productsandwich} is not available in general; and the lower tail of Lemma~\ref{lem:events}(a) would be needed uniformly in $\theta=\phi(\omega)$.
+
+Section~\ref{sec:twisted} contains partial results. For $b=0$, Theorem~\ref{thm:bandlimited}(a) answers Problem~\ref{prob:twisted} for functions whose spectrum lies in an arithmetic progression of length at most $(pg)^{-C}$, and Theorem~\ref{thm:twisted} gives the bilinear bound, with random constants, for spectra in a window of length $N$, at the cost of the term $\log(N+1)$; by Proposition~\ref{prop:alignment}, an argument through the dimension of the twisted bad subspace cannot avoid a loss that grows with $N$. Remark~\ref{rem:longarcs} answers the problem when $G$ contains an arc of length at least $(pg)^C$. If $G$ is closed with empty interior and $\phi$ has an absolutely continuous distribution on $\Omega_1$, the twisted set contains no product set of positive measure (Proposition~\ref{prop:noproduct}), so none of the results based on product subsets applies. For $b=0$, Problem~\ref{prob:twisted} is equivalent to the power-$2$ form of the worst-rotation Tur\'an lemma (Problem~\ref{prob:worst} and Proposition~\ref{prop:worstequiv}), which we regard as the smallest missing lemma.
 
 \emph{Problem~\ref{prob:DL} and a missing step.} The following lemma and proposition concern the recursion of Section~\ref{sec:three}. The first shows that steps of type~(C) increase the shift scale quickly; the second reduces Problem~\ref{prob:DL} to a better step on sets that contain no product set of polynomial measure.
 
@@ -1393,11 +1841,27 @@ which is at least $a_i(x)$ because $L_\nu\ge L(x)$. So $\log D(x)\le\Phi(x)$, a 
 
 The hypothesis allows each set to choose between a step of cost $e^{O(n)}$ and one of cost $e^{O(n\log n)}$. This is why the doubling inequality is proved with the potential $\Phi$, which grows logarithmically below $2\nu$, rather than by the induction on the number of steps in the proof of Corollary~\ref{cor:weakDL}.
 
+The next proposition is \emph{conditional}: its proof modifies the proof of Proposition~\ref{prop:reduction}, which was checked by one verification pass only. For a measurable set $E\subset Q$ let
+\[
+\pi(E)=\inf\Bigl\{\log\frac6{\cP(\Omega_1)}\,\log\frac{2A}{m(G)}:\ \Omega_1\times G\subset E\text{ up to a null set},\ \cP(\Omega_1)m(G)>0\Bigr\}\in[\log6\,\log4,\infty],
+\]
+where $A\ge2$ is the constant of Theorem~\ref{thm:turanL2}; by \eqref{eq:productuse}, $\|f\|^2\le e^{C_{11}\pi(E)}\int_E|f-b|^2\,d\mu$ for every admissible triple $(E,f,b)$.
+
+\begin{proposition}[conditional on Proposition~\ref{prop:reduction}]\auditonly\label{prop:reduction2}
+Let $A'\ge1$, $A''\ge1$, $c\in(0,1]$ and $C>0$. Suppose that the hypothesis of Proposition~\ref{prop:reduction} holds for all the triples $(E,f,b)$ considered there that satisfy, in addition, $\pi(E)>A''L(x)^3$, where $x=\mu(E)$. Then $\log D(\nu)\le C'\log^3\frac2\nu$ for $\nu\in(0,1]$, so that $(\mathrm{DI}_3)$ holds, also with random constants. Here $C'$ depends only on $A'$, $A''$, $c$ and $C$.
+\end{proposition}
+
+\begin{proof}
+We follow the proof of \eqref{eq:reductionrec}. Let $(E,f,b)$ be admissible with $y=\mu(E)\ge x$ and $y\le x_*$, such that $E$ satisfies $(\mathrm C_E)$, is in case~(C), and contains no product set $R$ with $\mu(R)\ge y^{A'}$. If $\pi(E)>A''L(y)^3$, the hypothesis applies as before. Otherwise, for every $\eps>0$ there is a product set $\Omega_1\times G\subset E$ with $\log\frac6{\cP(\Omega_1)}\log\frac{2A}{m(G)}<\pi(E)+\eps$, and \eqref{eq:productuse} gives $\|f\|^2\le e^{C_{11}(\pi(E)+\eps)}\int_E|f-b|^2\,d\mu$; letting $\eps\to0$ and using $L(y)\le L(x)$, we get $\|f\|^2\le e^{C_{11}A''L(x)^3}\int_E|f-b|^2\,d\mu$. Hence \eqref{eq:reductionrec} holds with the additional term $e^{C_{11}A''L(x)^3}$ in the maximum. In the part of the proof of Proposition~\ref{prop:reduction} that gives $(\mathrm{DI}_3)$, one shows that the logarithm of each term of \eqref{eq:reductionrec} is at most $F(x)=\Lambda_*+C_6'L(x)^3$; for the new term this holds if $C_6'\ge C_{11}A''$. So that part of the proof goes through with $C_6'=\max\{C_{A'},C_{11}A'',C_5,\frac{4BC''}{2.9c}\}$, and gives $\log D\le F$ on $(0,1]$ and the claim.
+\end{proof}
+
+The doubling inequality of Proposition~\ref{prop:reduction} is not claimed here: its proof uses that the terms of \eqref{eq:reductionrec} without a factor $D(\cdot)$ are $\exp(O(L(x)^2))$, and the new term is $\exp(O(L(x)^3))$. By Theorem~\ref{thm:onepoly}, Proposition~\ref{prop:fewarcs}(b) and their proofs, $\pi(E)\le C\,L(L+\log K)$, with $L=L(\mu(E))$ and $C$ depending only on $A$, if the sections of $E$ in one of the two variables take at most $K$ values, if $E$ is a piecewise threshold set with $K$ pieces, or if the $\omega$-sections of $E$ that consist of at most $K$ arcs carry at least half of $\mu(E)$. Also $\pi(E)\le(a+1)(a+\log(2A))L^3$ if $E$ contains a product set with one side at least $\mu(E)^a$ and the other at least $e^{-aL^2}$, where $a\ge1$. So, if $A''$ is large enough in terms of $A$ and $a$, the hypothesis of Proposition~\ref{prop:reduction2} concerns only sets in case~(C) whose sections take more than $e^{aL^2}$ values in each variable, which are not piecewise threshold sets with at most $e^{aL^2}$ pieces, whose $\omega$-sections with at most $e^{aL^2}$ arcs carry less than half of the measure, and which contain no product set with one side at least $\mu(E)^a$ and the other at least $e^{-aL^2}$. In the same way, by Theorem~\ref{thm:bandlimited}(b), the hypothesis may be restricted further to triples for which the spectrum of $f$, together with $0$, is not contained in any set of $e^{aL^2}$ consecutive integers.
+
 \begin{problem}[the missing step]\label{prob:DLprime}
 Are there $A'\ge1$, $c\in(0,1]$ and $C>0$ such that the hypothesis of Proposition~\ref{prop:reduction} holds? That is, does every set $E$ with $x=\mu(E)\le x_*$ that satisfies $(\mathrm C_E)$, lies in case~(C) of the proof of Lemma~\ref{lem:cheapsparse}, and contains no product set of measure at least $x^{A'}$, admit, for all $f$ and $b$, a spreading step of cost $e^{O(n)}$ with gain $\frac cnx$, or of cost $e^{O(n\log n)}$ with gain $\frac{c\log n}nx$, where $n=n(x)$?
 \end{problem}
 
-By Proposition~\ref{prop:reduction}, a positive answer would give $(\mathrm{DI}_3)$ and a positive answer to Problem~\ref{prob:DL}. The steps of Lemma~\ref{lem:cheapsparse} have the gain $\frac x{4n}$ and the cost $e^{O(n\log n)}$, and Remark~\ref{rem:loglog} lists the three sources of the factor $\log n$: by that remark, even with thresholds of order $1$ the factor $M^{2n+1}$ forced by the last term of Lemma~\ref{lem:gain} is $e^{O(n\log n)}$, and the factor $(C_2n)^{4n}$ of the local approximation of Lemma~\ref{lem:nns22} remains. Heuristically, a cost $e^{O(n)}$ would require replacing that local approximation, and we expect its loss to be necessary for general functions in the class $\Exp$; so a solution would probably have to use the structure of Rademacher Fourier series, as the proof of Theorem~\ref{thm:product} does. Heuristically, as in Heuristic~\ref{heur:cantor2}, a step at a single scale fills the holes of at most one level of a Cantor-type set with hole density $\eta$, or of a twisted version of it, and so gains about $\eta x$; for $\eta$ of order $\frac1n$, below the range $\eta\ge\frac{K\log n}n$ of Heuristic~\ref{heur:cantor}, a gain $\frac{c\log n}nx$ would therefore require filling holes at about $\log n$ levels at once. The sets that remain after Proposition~\ref{prop:reduction} are of the kind described after Proposition~\ref{prop:shape}, for example twisted Cantor sets with twists depending on many signs.
+By Proposition~\ref{prop:reduction}, a positive answer would give $(\mathrm{DI}_3)$ and a positive answer to Problem~\ref{prob:DL}. The steps of Lemma~\ref{lem:cheapsparse} have the gain $\frac x{4n}$ and the cost $e^{O(n\log n)}$, and Remark~\ref{rem:loglog} lists the three sources of the factor $\log n$: by that remark, even with thresholds of order $1$ the factor $M^{2n+1}$ forced by the last term of Lemma~\ref{lem:gain} is $e^{O(n\log n)}$, and the factor $(C_2n)^{4n}$ of the local approximation of Lemma~\ref{lem:nns22} remains. Heuristically, a cost $e^{O(n)}$ would require replacing that local approximation, and we expect its loss to be necessary for general functions in the class $\Exp$; so a solution would probably have to use the structure of Rademacher Fourier series, as the proof of Theorem~\ref{thm:product} does. Heuristically, as in Heuristic~\ref{heur:cantor2}, a step at a single scale fills the holes of at most one level of a Cantor-type set with hole density $\eta$, or of a twisted version of it, and so gains about $\eta x$; for $\eta$ of order $\frac1n$, below the range $\eta\ge\frac{K\log n}n$ of Heuristic~\ref{heur:cantor}, a gain $\frac{c\log n}nx$ would therefore require filling holes at about $\log n$ levels at once. The sets that remain after Proposition~\ref{prop:reduction} are of the kind described after Proposition~\ref{prop:shape}, for example twisted Cantor sets with twists depending on many signs. If the proof of Proposition~\ref{prop:reduction2} is accepted, the step is needed only on the sets described after that proposition, and only for functions of large spectral spread. Twisted products over nowhere dense sets, which contain no product set at all (Proposition~\ref{prop:noproduct}), are the simplest test cases; for them the worst-rotation Tur\'an lemma (Problem~\ref{prob:worst}) would give the inequality itself.
 
 \begin{problem}\label{prob:discard}
 Nazarov, Nishry and Sodin note that the distributional inequality might be improvable if one is ready to discard an event of small probability (see the quotation in \S\ref{sec:question}). We have nothing to add to this question.
@@ -1408,6 +1872,15 @@ This work was done with Grok Bot and Cursor agents.
 
 \begin{thebibliography}{NNS16}
 
+\bibitem[DSV]{DSV}
+S.~De~Winter, J.~Schillewaert and J.~Verstra\"ete, \emph{Large incidence-free sets in geometries}, Electron. J. Combin. \textbf{19} (2012), no.~4, Paper~24, \href{https://doi.org/10.37236/2831}{doi:10.37236/2831}.
+
+\bibitem[FPS]{FPS}
+J.~Fox, J.~Pach and A.~Suk, \emph{Erd\H{o}s--Hajnal conjecture for graphs with bounded VC-dimension}, Discrete Comput. Geom. \textbf{61} (2019), no.~4, 809--829, \href{https://doi.org/10.1007/s00454-018-0046-5}{doi:10.1007/s00454-018-0046-5}.
+
+\bibitem[Hae]{Hae}
+W.~H.~Haemers, \emph{Bicliques and eigenvalues}, J. Combin. Theory Ser. B \textbf{82} (2001), no.~1, 56--66, \href{https://doi.org/10.1006/jctb.2000.2020}{doi:10.1006/jctb.2000.2020}.
+
 \bibitem[HW]{HW}
 D.~L.~Hanson and F.~T.~Wright, \emph{A bound on tail probabilities for quadratic forms in independent random variables}, Ann. Math. Statist. \textbf{42} (1971), no.~3, 1079--1083, \href{https://doi.org/10.1214/aoms/1177693335}{doi:10.1214/aoms/1177693335}.
 
@@ -1416,6 +1889,9 @@ W.~Hoeffding, \emph{Probability inequalities for sums of bounded random variable
 
 \bibitem[Ka]{Ka}
 J.-P.~Kahane, \emph{Some random series of functions}, 2nd ed., Cambridge Studies in Advanced Mathematics, vol.~5, Cambridge University Press, Cambridge, 1985.
+
+\bibitem[LL]{LL}
+E.~H.~Lieb and M.~Loss, \emph{Analysis}, 2nd ed., Graduate Studies in Mathematics, vol.~14, American Mathematical Society, Providence, RI, 2001.
 
 \bibitem[LWYY]{LWYY}
 H.~Li, J.~Wang, X.~Yao and Z.~Ye, \emph{Inequalities concerning maximum modulus and zeros of random entire functions}, Proc. Edinb. Math. Soc. (2) \textbf{67} (2024), no.~1, 57--78, \href{https://doi.org/10.1017/S0013091523000639}{doi:10.1017/S0013091523000639}; arXiv:2012.07453.
@@ -1437,6 +1913,9 @@ F.~Nazarov, A.~Nishry and M.~Sodin, \emph{Distribution of zeroes of Rademacher T
 
 \bibitem[RV]{RV}
 M.~Rudelson and R.~Vershynin, \emph{Hanson--Wright inequality and sub-gaussian concentration}, Electron. Commun. Probab. \textbf{18} (2013), no.~82, 1--9, \href{https://doi.org/10.1214/ECP.v18-2865}{doi:10.1214/ECP.v18-2865}.
+
+\bibitem[St]{St}
+H.~Steinhaus, \emph{Sur les distances des points dans les ensembles de mesure positive}, Fund. Math. \textbf{1} (1920), 93--104, \href{https://doi.org/10.4064/fm-1-1-93-104}{doi:10.4064/fm-1-1-93-104}.
 
 \bibitem[Ta]{Ta}
 M.~Talagrand, \emph{Concentration of measure and isoperimetric inequalities in product spaces}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{81} (1995), 73--205, \href{https://doi.org/10.1007/BF02699376}{doi:10.1007/BF02699376}.
