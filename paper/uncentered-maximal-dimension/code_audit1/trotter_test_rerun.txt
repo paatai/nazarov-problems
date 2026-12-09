@@ -1,0 +1,16 @@
+rerun of trotter_test.py in /tmp/audit1_tt, Wed Dec  9 10:59:43 PM UTC 2026
+{"vol": 1022, "n_cubes": 1975, "excess": -1.6653345369377348e-15, "partition": true, "name": "sq32_two_holes_gap6", "sec": 3.6}
+{"vol": 1022, "n_cubes": 1975, "excess": -2.220446049250313e-16, "partition": true, "name": "sq32_two_holes_gap12", "sec": 4.6}
+{"vol": 2302, "n_cubes": 4503, "excess": -8.881784197001252e-15, "partition": true, "name": "sq48_two_holes_gap8", "sec": 27.8}
+{"vol": 2302, "n_cubes": 4503, "excess": 5.395683899678261e-14, "partition": true, "name": "sq48_two_holes_gap16", "sec": 26.7}
+{"vol": 2302, "n_cubes": 4503, "excess": 1.9984014443252818e-15, "partition": true, "name": "sq48_two_holes_gap24", "sec": 30.5}
+{"vol": 4094, "n_cubes": 8055, "excess": -9.983791571244183e-12, "partition": true, "name": "sq64_two_holes_gap16", "sec": 136.8}
+exit=124 wall=600s
+sq32_two_holes_gap6: vol/cubes/partition identical: True; excess stored -1.67e-15, rerun -1.67e-15
+sq32_two_holes_gap12: vol/cubes/partition identical: True; excess stored -2.22e-16, rerun -2.22e-16
+sq48_two_holes_gap8: vol/cubes/partition identical: True; excess stored -8.88e-15, rerun -8.88e-15
+sq48_two_holes_gap16: vol/cubes/partition identical: True; excess stored 5.40e-14, rerun 5.40e-14
+sq48_two_holes_gap24: vol/cubes/partition identical: True; excess stored 2.00e-15, rerun 2.00e-15
+sq64_two_holes_gap16: vol/cubes/partition identical: True; excess stored -9.98e-12, rerun -9.98e-12
+stored records: 6, rerun records: 6
+TT_FINISHED

@@ -1,0 +1,8 @@
+n=10: R_p/sqrt(n+2) at p=1.5,2,4 = 2.2119, 1.4066, 0.8350   paper 2.2115, 1.4063, 0.8377   rel. diff -2.0e-04, -2.2e-04, +3.2e-03
+n=100: R_p/sqrt(n+2) at p=1.5,2,4 = 2.2249, 1.4059, 0.8203   paper 2.2242, 1.4054, 0.8226   rel. diff -3.0e-04, -3.3e-04, +2.8e-03
+n=800: R_p/sqrt(n+2) at p=1.5,2,4 = 2.2274, 1.4064, 0.8189   paper 2.2264, 1.4059, 0.8211   rel. diff -4.5e-04, -3.6e-04, +2.7e-03
+C(p) = 2.2278, 1.4065, 0.8186 (audit1_checks.txt [4])
+time 12 s
+refined quadrature (12 panels x 40 nodes), n=1: R_p/sqrt(n+2) = 2.88675, 1.73205, 0.96225
+refined quadrature (12 panels x 40 nodes), n=10: R_p/sqrt(n+2) = 2.21194, 1.40659, 0.83503
+refined quadrature (12 panels x 40 nodes), n=800: R_p/sqrt(n+2) = 2.22739, 1.40638, 0.81884

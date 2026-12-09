@@ -1,0 +1,17 @@
+14 old/new pairs found in AUDIT_paper_1.md
+  pair  1: old text occurs 1 time(s) in main.tex: 'is known in substance: it is the motivation of a tiling problem of Ben'
+  pair  2: old text occurs 1 time(s) in main.tex: '``who tried to extend the elementary argument that every bounded open '
+  pair  3: old text occurs 1 time(s) in main.tex: '\\item \\cite[Theorem~3]{Tr85}: the set $S=(-100,100)^2$'
+  pair  4: old text occurs 1 time(s) in main.tex: 'can be tiled by \\emph{boxes} touching the boundary. This is the global'
+  pair  5: old text occurs 1 time(s) in main.tex: "The obstruction in Trotter's examples needs extreme ratios of scales, "
+  pair  6: old text occurs 1 time(s) in main.tex: "while Trotter's planar counterexample needs about $1.6\\cdot10^9$ voxel"
+  pair  7: old text occurs 1 time(s) in main.tex: '$7$ partitions, from the original and the hostile runs, checked in exa'
+  pair  8: old text occurs 1 time(s) in main.tex: 'and the exact integer verification of $7$ partitions.'
+  pair  9: old text occurs 1 time(s) in main.tex: 'The bound previously recorded for (b) is $(1+\\lambda)^n-1$, which foll'
+  pair 10: old text occurs 1 time(s) in main.tex: 'and it grows with $n$ in every family we tested;'
+  pair 11: old text occurs 1 time(s) in main.tex: 'Every family we tested grows with $n$.'
+  pair 12: old text occurs 1 time(s) in main.tex: 'No tested ball family has ratio decreasing in $n$.'
+  pair 13: old text occurs 1 time(s) in main.tex: 'Thus $R_p(\\one_B)\\approx\\int_0^1pt^{p-1}R_t^n\\,dt$ grows like $2^{n/2}'
+  pair 14: old text occurs 1 time(s) in main.tex: 'is $2.2115$, $1.4063$, $0.8377$ for $n=10$, $2.2242$, $1.4054$, $0.822'
+all old texts unique: True
+fixed copy built: exit 0; Pages:           12; warnings/errors in log: 0

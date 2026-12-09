@@ -1387,6 +1387,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   agree. Fixes: quote Trotter §4 verbatim; drop 'it is the motivation of' (Trotter states no inequality); qualify 'no quantitative bound as λ → 0'; credit
   Ivanisvili–Zbarsky for the centred inequality near p = 1; safe wording for Füredi–Loeb and Lerner 2010 '§4'; FPL needed only for the voxel sets V_j; soften
   four overstatements; hostile runs reused the original LP code; the 7 exact partitions were recomputed, not the stored ones. Awaiting audit 1.
+  Paper audit 1 (15:12 PT, bc-a31f5758…): PASS WITH FIXES; proofs correct; reruns reproduce. Fixes: Trotter attribution F1–F6 (verbatim quote; do not
+  overstate Bennett–Sharpley's intent; credit Ganter and Sands; Thm 5 proof omitted by Trotter; scale ratios / voxel count wording); §7.1 and abstract —
+  R_p(1_B) grows faster than 2^(n/2), slab ratio 5 → 4.67; slab values at p = 4 are 0.3% high; 'recomputed' partitions; the 'previously recorded' bound is
+  not from the literature. Revision 1 sent to the writer (bc-2ee9fa2c…), merging both audits.
 - cantor-sums-measure (N190 = P058-Q3, Leb(C_a + C_b) > 0 in the mysterious region; Pisot λ): note-writer + constructor A (bc-5528a556…): exact
   literature map of interval results beyond thickness, computer-assisted interval certification (recurrent-compact-set criterion) for explicit
   pairs/boxes such as (1/4, 1/3), numerics for (b).
