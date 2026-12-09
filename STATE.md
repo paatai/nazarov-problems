@@ -747,7 +747,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   unions / few-sign sections / perturbations** (AUDIT.md third-pass verdict; problems.yaml, sheet item (4), NOTE updated; README rebuilt).
   Paper version 3 writer launched (19:28 PT; bc-e5d33cd4…). Version 3 drafted (20:06 PT; 33 pp.; md5 53fa36d7… / 0f67ab9a…; clean build; † items:
   Cor 10.5(b), Prop 11.3, Lemma 11.5, Prop 11.6 hostile-only; Remark 10.8 blind-only; Prop 11.6 constants new, checked by code/check_v3.py);
-  main.tex/STATUS/code committed, main.pdf held back until FINAL; paper audits v3 launched.
+  main.tex/STATUS/code committed, main.pdf held back until FINAL; paper audits v3 launched (auditor 1 bc-469a0a29…, auditor 2 bc-137ac985…).
 - bounded-onb-exponentials (N187) second pass launched (19:02 PT; constructor B, bc-e7b79ecf…): the paper's Problem prob:two (two clusters
   P_{n−1} ⊕ e_D P_{n−1}; first the point 0 of multiplicity n plus one point D ≍ n; weights suppressing endpoint layers, two-scale
   orthogonalisation, matrix orthogonal polynomials, MSS-type arguments).
