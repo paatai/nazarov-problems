@@ -1,0 +1,18 @@
+# certificate cert_02826_03755_m6.json, a=1413/5000 b=751/2000; cells failing (V) in floats (slack 1e-13) when (a,b) is moved by (da,db)
+da=+0e+00 db=+0e+00  failing cells: 0 of 2000
+da=+1e-08 db=+1e-08  failing cells: 0 of 2000
+da=+1e-08 db=-1e-08  failing cells: 0 of 2000
+da=-1e-08 db=+1e-08  failing cells: 0 of 2000
+da=-1e-08 db=-1e-08  failing cells: 0 of 2000
+da=+1e-07 db=+1e-07  failing cells: 0 of 2000
+da=+1e-07 db=-1e-07  failing cells: 0 of 2000
+da=-1e-07 db=+1e-07  failing cells: 0 of 2000
+da=-1e-07 db=-1e-07  failing cells: 0 of 2000
+da=+3e-07 db=+3e-07  failing cells: 0 of 2000
+da=+3e-07 db=-3e-07  failing cells: 0 of 2000
+da=-3e-07 db=+3e-07  failing cells: 0 of 2000
+da=-3e-07 db=-3e-07  failing cells: 0 of 2000
+da=+1e-06 db=+1e-06  failing cells: 65 of 2000
+da=+1e-06 db=-1e-06  failing cells: 41 of 2000
+da=-1e-06 db=+1e-06  failing cells: 141 of 2000
+da=-1e-06 db=-1e-06  failing cells: 129 of 2000

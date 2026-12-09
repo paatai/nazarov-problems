@@ -1370,6 +1370,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - cantor-sums-measure (N190 = P058-Q3, Leb(C_a + C_b) > 0 in the mysterious region; Pisot λ): note-writer + constructor A (bc-5528a556…): exact
   literature map of interval results beyond thickness, computer-assisted interval certification (recurrent-compact-set criterion) for explicit
   pairs/boxes such as (1/4, 1/3), numerics for (b).
+  Constructor A done (13:54 PT; unaudited): (1/4, 1/3) NOT certified. [proved, computer-assisted, exact rationals] explicit non-resonant pairs in the
+  mysterious region with intervals: (1413/5000, 751/2000) and (283/1000, 3/8) (τ_aτ_b ≈ 0.98, d_a+d_b ≈ 1.256): C_a + C_b ⊇ [0.01, 1.98997]; C_a + λC_b has
+  interior for every λ ≠ 0; an explicit box of half-width 10⁻⁷ around the first pair. Criterion = recurrent compact families (Moreira–Yoccoz / Pourbarat,
+  known in substance). Novelty: explicit instances NEW AFAWCT but KNOWN in kind — all within 5·10⁻⁴ of Pourbarat's resonant stable-intersection pair
+  (γ^(−40), γ^(−31)); every pair farther away collapsed. [proved] usc of λ ↦ Leb, invariance, dense G_δ (known in substance). [numerical] part (b): each
+  coincidence 3^m/4^n cuts the measure ≈ 15% once, no decay. Missing: a recurrent family for (1/4, 1/3). Blind statements A (R1–R5); hostile A and blind A launched.
 
 ## Twenty-eighth wave (launched 2026-12-09 13:04 PT; ~3 h time box, ≤ 2 cores at nice 10; STILL OPEN, never attempted)
 - projection-body-fixed-points (N108 = P068-Q2 / P076-Q2, fixed points of Π and Π² for d ≥ 3): note-writer + constructor A (bc-9187967e…). Starting

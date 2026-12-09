@@ -1,0 +1,15 @@
+# make_cert.py (search) + verify_cert.py (exact check); rho in [3/4,3/2], 2000 cells, moves (1,1),(2,2),(2,3),(3,4),(4,5),
+# eta 1e-6, margin 1e-12, delta0 0.01.  certified = every cell non-empty, search converged, 0 exact failures.
+# a            b             tau*tau'   d_a+d_b  logb/loga  sweeps  nonempty  result
+  1413/5000    751/2000       0.98015   1.25615   0.775088       3      2000  CERTIFIED (exact check: 0 failures)
+  283/1000     3/8            0.97811   1.25581   0.777012       7      2000  CERTIFIED (exact check: 0 failures)
+  141/500      47/125         0.98062   1.25619   0.772736     229         0  failed (family collapsed)
+  71/250       187/500        0.97568   1.25543   0.781311      54         0  failed (family collapsed)
+  7/25         189/500        0.98584   1.25700   0.764248      44         0  failed (family collapsed)
+  29/100       37/100         0.98260   1.25710   0.803193      30         0  failed (family collapsed)
+  57/200       3/8            0.99419   1.25889   0.781372      60         0  failed (family collapsed)
+# --- second block: pairs on the curve log b/log a ~ 31/40 (through Pourbarat's point), deeper inside the mysterious region ---
+  279/1000     1859/5000      0.91532   1.24356   0.775061      16         0  failed (family collapsed)
+  11/40        919/2500       0.84836   1.22953   0.775191      12         0  failed (family collapsed)
+  27/100       29/80          0.77372   1.21247   0.774998      11         0  failed (family collapsed)
+  53/200       3573/10000     0.70587   1.19543   0.774970       9         0  failed (family collapsed)

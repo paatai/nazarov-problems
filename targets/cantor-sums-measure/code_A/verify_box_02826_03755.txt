@@ -1,0 +1,22 @@
+{
+ "certificate": "cert_02826_03755_m6.json",
+ "a_center": "1413/5000",
+ "b_center": "751/2000",
+ "half_width": "1/10000000",
+ "box": [
+  [
+   "2825999/10000000",
+   "2826001/10000000"
+  ],
+  [
+   "3754999/10000000",
+   "3755001/10000000"
+  ]
+ ],
+ "cells": 2000,
+ "nonempty_cells": 2000,
+ "child_images_checked": 1208881,
+ "cells_failing_V": 0,
+ "first_failures": [],
+ "secs": 16.4
+}

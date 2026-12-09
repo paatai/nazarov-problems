@@ -1,0 +1,24 @@
+{
+ "certificate": "cert_0283_0375.json",
+ "a": "283/1000",
+ "b": "3/8",
+ "cells": 2000,
+ "nonempty_cells": 2000,
+ "child_images_checked": 1287696,
+ "cells_failing_V": 0,
+ "first_failures": [],
+ "secs": 13.6,
+ "cell_with_rho_1": {
+  "index": 830,
+  "rho_range": [
+   0.999974007818399,
+   1.0003206324624794
+  ],
+  "F": [
+   [
+    0.01,
+    1.989974007818399
+   ]
+  ]
+ }
+}
