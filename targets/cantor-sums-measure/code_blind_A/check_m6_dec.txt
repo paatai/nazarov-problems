@@ -1,0 +1,21 @@
+cert=../code_A/cert_02826_03755_m6.json mode=dec box=None
+a=1413/5000 b=751/2000 rho_range=3/4,3/2 moves=[(1, 1), (2, 2), (2, 3), (3, 4), (4, 5)] cells=2000 edges=2001
+structure ok: edges strictly increasing, e_0=3/4, e_N=3/2; cells whose interval list needed merging: 0; empty cells: 0
+  cell 0/2000  children so far 532  failures so far 0  0.0s
+  cell 200/2000  children so far 106932  failures so far 0  0.8s
+  cell 400/2000  children so far 217384  failures so far 0  1.6s
+  cell 600/2000  children so far 346462  failures so far 0  2.5s
+  cell 800/2000  children so far 574970  failures so far 0  4.4s
+  cell 1000/2000  children so far 704546  failures so far 0  5.3s
+  cell 1200/2000  children so far 865146  failures so far 0  6.9s
+  cell 1400/2000  children so far 999546  failures so far 0  7.9s
+  cell 1600/2000  children so far 1122146  failures so far 0  9.3s
+  cell 1800/2000  children so far 1162162  failures so far 0  9.6s
+cells checked: 2000
+child images generated: 1209722  (meeting F_i: 1208667)
+cells where move admissible: {'(1, 1)': 1179, '(2, 2)': 359, '(2, 3)': 813, '(3, 4)': 1634, '(4, 5)': 1545}
+cells where move contributes an image meeting F_i: {'(1, 1)': 1179, '(2, 2)': 359, '(2, 3)': 813, '(3, 4)': 1634, '(4, 5)': 1545}
+failures: 0 (uncovered components), in 0 distinct cells
+rho=1 lies in cell 830 = [999974007818399/1000000000000000, 5001603162312397/5000000000000000] ~ [0.999974007818399, 1.000320632462479]; F_i = [0.010000000000000,1.989974007818399];  [1/100,198997/100000] inside F_i: True
+time 10.0s
+RESULT: PASS

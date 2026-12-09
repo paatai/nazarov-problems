@@ -1,0 +1,6 @@
+k=10 l=13 intervals=8388608 width a^k+b^l=6.200e-06
+number of gaps of the level cover in [0,2]: 0
+gaps meeting [0.01,1.98997]: 0
+gaps in [0,0.01): 0; largest-right-end gap below 0.01: none
+first 5 gaps: []
+gaps with left end in (1.98997,2]: 0

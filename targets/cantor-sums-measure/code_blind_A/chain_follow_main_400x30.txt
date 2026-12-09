@@ -1,0 +1,6 @@
+start 0: rho0=1 x0=1/100: 30 steps, |U|=77, |V|=99, |x0 - t_U - rho0 s_V| <= a^77*2.489 = 1.369e-42  (identity exact)
+start 1: rho0=1 x0=198997/100000: 30 steps, |U|=94, |V|=121, |x0 - t_U - rho0 s_V| <= a^94*2.489 = 6.402e-52  (identity exact)
+start 2: rho0=1 x0=1: 30 steps, |U|=90, |V|=116, |x0 - t_U - rho0 s_V| <= a^90*2.489 = 1.004e-49  (identity exact)
+start 3: rho0=3/4 x0=1/100: 30 steps, |U|=94, |V|=121, |x0 - t_U - rho0 s_V| <= a^94*2.489 = 6.402e-52  (identity exact)
+start 4: rho0=3/2 x0=1/100: 30 steps, |U|=82, |V|=106, |x0 - t_U - rho0 s_V| <= a^82*2.489 = 2.467e-45  (identity exact)
+starts 400, steps 12000, stuck 0, min #children seen 2

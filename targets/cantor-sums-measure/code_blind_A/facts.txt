@@ -1,0 +1,9 @@
+factorizations: {1413: [3, 3, 157], 5000: [2, 2, 2, 5, 5, 5, 5], 751: [751], 2000: [2, 2, 2, 2, 5, 5, 5]}
+751 prime: True
+centre: tau_a*tau_b = 353721/360884 = 0.980151517 < 1: True
+box corner (a+d,b+d): tau_a*tau_b = 10611636581001/10826506324004 = 0.980153363 < 1: True
+tau_a*tau_b increasing in a and b (tau(r)=r/(1-2r) increasing on (0,1/2)), so max over the box is at the corner
+a-d > 1/4: True  b-d > 1/4: True  (d_r > 1/2 iff r > 1/4)
+a+d < 1/2, b+d < 1/2: True True
+b/a = 3755/2826 = 1.328733192;  1 < b/a <= 2: True;  box max (b+d)/(a-d) = 1.328734016 <= 2: True
+751 divides 1413: False  751 divides 2000: False

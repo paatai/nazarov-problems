@@ -1,0 +1,4 @@
+(1) exact first-level gap test: (cell,edge) pairs where the gap is non-empty: 116; pairs where some F_i meets the gap: 0
+    cells with that gap: 1195..1253  rho in [1.134819,1.158263]
+(1b) exact level-(4,5) cover test at 4000 (cell,edge) pairs: components of F_i not inside the cover: 0
+(2) level-(7,9) cover test at 4000 (cell,edge) pairs: violations 0

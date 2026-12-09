@@ -1394,6 +1394,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   VALID (certificates reproduce; independent exact checker passes); most serious: the verifiers do not reject the forbidden move (0,0) (a false certificate
   was accepted; shipped certificates do not use it — add assertions); minor: §5 density needs non-resonance, Thm 3.3 holds at every box point, three
   overstated sentences. Novelty: new only as explicit instances; the phenomenon is KNOWN from Pourbarat 2015 — NOT a partial answer to (a). Awaiting blind A.
+  Blind A done (14:24 PT, bc-e4d8129b…): R1–R3, R5 proved (own exact checker: 0 failures over 1,209,834 child images; m6 box passes), R4 except 'P open'.
+  **Verdict (14:25 PT): mathematics verified, novelty insufficient (known in kind, Pourbarat 2015) — N190 status unchanged (STILL OPEN, no progress
+  claimed); no paper.** AUDIT.md and NOTE.md record it; problems.yaml and the sheet unchanged.
 
 ## Twenty-eighth wave (launched 2026-12-09 13:04 PT; ~3 h time box, ≤ 2 cores at nice 10; STILL OPEN, never attempted)
 - projection-body-fixed-points (N108 = P068-Q2 / P076-Q2, fixed points of Π and Π² for d ≥ 3): note-writer + constructor A (bc-9187967e…). Starting

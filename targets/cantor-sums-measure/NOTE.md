@@ -1,3 +1,5 @@
+STATUS (2026-12-09 14:25 PT): first pass audited (hostile + blind). Explicit certified pairs with intervals near Pourbarat's stable-intersection pair are correct but KNOWN in kind (Pourbarat 2015) — no progress claimed; N190 remains STILL OPEN. See AUDIT.md.
+
 # Target cantor-sums-measure — Lebesgue measure / interior of C_a + λC_b (N190 = P058-Q3)
 
 Curated by Paata Ivanisvili.
