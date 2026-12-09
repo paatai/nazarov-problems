@@ -1,5 +1,162 @@
 # Status — paper/bounded-onb-exponentials
 
+## Version 2: draft (awaiting two paper audits)
+
+- Written 2026-12-09 in place of version 1 (`main.tex`, `main.pdf`). The record of version 1 (FINAL, 13 pp.) is kept
+  below, unchanged except that its section headings now say "Version 1"; its numbering is that of version 1.
+- `main.tex` md5 **1fd31ffc0eb9e04f2ab5704e88c31a77**, `main.pdf` md5 **ba44e979cc3e6a4b73788f7afd840b74**, **18 pp.**
+  (version 1, final: `main.tex` 294b91b8c3804a7ecb828d002659f1e2, `main.pdf` 5ee41c453300803c76b3bce33ba244b6, 13 pp.).
+- Answer: **N187 stays PARTIAL (stronger)**, as in `AUDIT.md`, "Coordinator's verdict, second pass" (20:50 PT). The
+  general case and Problem 2 (two clusters at distance D ≍ n) remain open, and the paper says so: abstract (last
+  sentence), §1.4 ("We do not solve Problem 1. …", unchanged), §7 (last paragraph, list of open questions).
+- Build: in /tmp, four pdflatex passes (pdfTeX 1.40.25, TeX Live 2023): no warnings, no undefined references or
+  citations, no overfull or underfull boxes. A first build had two overfull boxes (10.5 pt in the proof of Lemma 6.9(a),
+  45.1 pt in a display of the proof of Theorem D); both were removed (an abbreviation β_ν for the power-series constant;
+  the display split in two). Only `main.pdf` was copied back.
+- Unchanged: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}`, title and
+  short title, MSC, and the required acknowledgment line before the bibliography (same wording). pdfinfo: Author
+  "Curated by Paata Ivanisvili", Creator and Producer empty. A search of `main.tex`, `code/` and this file for company,
+  product and lab names and for e-mail addresses finds only the acknowledgment line (the `@` in `code/` are matrix
+  products). Only text files were diffed or searched; the PDF was not text-processed. Keywords: "Jacobi–Anger expansion"
+  added.
+- Written from `targets/bounded-onb-exponentials/`: `AUDIT.md` (second-pass verdict), `constructor_B.md` (md5
+  023a6f14f732e6adfde739d9aebb81e0; §3, §4.1), `audit_hostile_B.md` (md5 30b8ee51d975cf9c17f56c5a005c1bf5; all fixes
+  applied, list below), `blind_reconstruction_B.md` (md5 2d5c77a63b8673fee546a440f62528a7; its constant 2.86 and its
+  sharper form of Lemma 6.6 appear only as "an independent proof gives"), `blind_statements_B.md` (orientation).
+  `constructor_C.md` (third pass, unaudited) was read; nothing from it is used.
+
+### Changes from version 1
+1. Abstract: a sentence on Theorem D (constant 3.31; a semicircle law on an interval whose length depends on D/n;
+   partial sums of the Jacobi–Anger expansion by a contour shift) and one on Proposition 7.2 (for D ≥ 1.56n a bounded
+   basis of the second cluster orthogonal to the first, without control of its orthonormalisation).
+2. §1.3: Theorem D, and a paragraph (the basis; why two weights; Lemma 6.6; 3.31 not sharp, "an independent proof gives
+   2.86", numerically about 1.50; modulation; Proposition 7.2 and what is missing).
+3. §1.4: a credit paragraph for Theorem D, Lemma 6.6 and Proposition 7.2.
+4. §1.5 Verification (new). §1.6 Organisation (was §1.5): §§6–7, the scripts, the ball-arithmetic check.
+5. §6 (new), "A point of multiplicity n and one more point": §6.1 semicircle weights W_L, (6.1), (6.2), Lemma 6.3;
+   §6.2 Lemmas 6.5, 6.6 ((6.7), (6.8)) and a comment (numerical ratio; the sharper independent bound); §6.3 Lemma 6.9;
+   §6.4 proof of Theorem D; Remark 6.10.
+6. §7 (was §6; Remark 6.1 → 7.1; Problem 2 and Table 1 keep their numbers): the sentence before Problem 2 rewritten (its
+   version-1 parenthetical "already the point 0 with multiplicity n ≥ 2 together with the single point D = n is not
+   covered" removed); "What is known" extended (Theorem D, Proposition 7.2); new paragraph "The second cluster at
+   distance D ≥ 1.56n" with Proposition 7.2, (7.3) and what is missing (Gram matrix Id − X^*X, numerics); last paragraph:
+   "with bases that are flat on I" → "with bases whose supremum on I is close to the barrier" (same content, opt/λ ≤ 1.023
+   in Table 1), and in the open list the further test case (0 with multiplicity n plus one point) is removed, since
+   Theorem D settles it, and Problem 2 is refined (D ≥ 1.56n: orthonormalise the remainders; D < 1.56n: no bound).
+7. `code/`: `check_one_point.py` and `two_cluster_semicircle.py` with outputs (new); the four version-1 scripts and their
+   outputs are unchanged.
+- Numbering of §§1–5 is unchanged apart from §1.5 → §1.6. Coinciding numbers (as in version 1): §6.1 and (6.1), §6.2 and
+  (6.2), §6.3 and Lemma 6.3, §6.4 and (6.4).
+
+### Numbering map (constructor B → paper)
+- Theorem B1 → Theorem D (statement §1.3, proof §6.4); reductions D = 0, D < 0, n = 1 as in hostile M6, M7.
+- Constructor §1 (semicircle weights on intervals of length L, b_L, m_L, M_L, rescaling) → §6.1, (6.1), (6.2).
+- Lemma 3.1 → Lemma 6.3 with (6.4); the description of c_m as Fourier and Laurent coefficients in (a) is the writer's,
+  from [DLMF, (10.9.2)] (as in the proof of Lemma 5.2(b)).
+- Lemma 3.2 → Lemma 6.5. Lemma 3.3 → Lemma 6.6 (hypothesis reduced to Λ sin ψ ≥ −p, hostile M8; indices p ≤ q).
+- B1, below regime, steps 1–2 (Bessel positivity by the Sturm argument; ratio bound by downward induction) → Lemma
+  6.9(a), (b). The two regimes of B1 → §6.4 with hostile S1, M1–M5.
+- N1(a), N1(b) → Remark 6.10(b), (a) (hostile M9, M11); "Lemma 3.3 is 4× too large" → the comment after Lemma 6.6
+  (about 0.33; hostile M10).
+- Proposition B2 → Proposition 7.2 with the projection formula (7.3), written along blind Lemmas 1.1–1.2 and R3.
+- §4.4 (M1, what is missing) → the paragraph after Proposition 7.2 (hostile M13). N2 → the Gram–Schmidt numbers for
+  W_0 at the end of that paragraph (hostile S2).
+- Not used: constructor §2 (phase-space heuristic) beyond the labelled heuristic of Remark 6.10(b), §2.3, §4.2–§4.3
+  (Conjecture B3), §5; all of constructor C.
+
+### Hostile fixes (audit_hostile_B.md) and where they are applied
+- S1 (δ = 0.625 violates (3.1)): §6.4 (i), δ = 0.62, sin(φ_0 − 0.62) = 0.57365… > 1/1.755, a(0.62) < 2.86.
+- S2 (N2 flatness is a grid artifact): §7, values 1.307, 1.321, 1.354 (D = 3n), 1.229, 1.240, 1.248 (4n), 1.154, 1.166,
+  1.171 (6n) for n = 64, 128, 256; "These values increase with n, and the data do not show whether they stay bounded";
+  grid maxima are called lower bounds. No flatness is claimed.
+- M1–M3: §6.4 (ii)–(iv): 3.6738; 0.17573 and ‖R‖² > 0.82427; 5.1480; C < 3.3048. M4: v < 1/1.755.
+- M5: Watson [Wa, §13.74, inequality (1)] cited directly in §6.4 (ii) (pointer to the proof of Lemma 5.4).
+- M6: D = 0 via Proposition 3.1. M7: n = 1 via Proposition 4.10. M8: hypothesis (6.7) is Λ sin ψ ≥ −p only.
+- M9: Remark 6.10(a): bases bounded on I by 1.70, constants at most 1.503; above the switch sup_I|g| ≤ 1.21, ‖R‖² ≥ 0.911.
+- M10: worst ratio about 0.33 (comment after Lemma 6.6). M11: Remark 6.10(b) "with one fixed semicircle weight W_L".
+- M12: not applicable (the constructor's §2.2 table is not used). M13: §7, "which suggests growth like log n", with the
+  computed values.
+
+### Contents and status of the new items
+"Both" = confirmed by the hostile audit and the blind reconstruction (`AUDIT.md`, second pass). "Hostile only" = VALID
+in the hostile audit, not reconstructed in this form. "Blind only" = from the blind reconstruction only. "New" = written
+for the paper.
+
+| Item | Statement | Source in target files | Status |
+|---|---|---|---|
+| Thm D | Ξ_{n,D} has a 3.31-good pair, all n ≥ 1, D ∈ ℝ | constructor B1; hostile S1, M1–M7; blind R1 (C = 2.86) | both (verified); new as far as we can tell (hostile §5) |
+| §6.1, (6.1), (6.2) | W_L, b_L, m_L, M_L; C by Lemma 2.2; the values for L = 1.24, 3 | constructor §1; blind §0 | both; decimals certified by `check_one_point.py` (1) |
+| Lemma 6.3 | (a) c_m as Fourier and Laurent coefficients, c_{−m} = c_m; (b) cross entries c_{k−l} − c_{k+l+2}, γ_k, Σ\|γ_k\|² = 1; (c) S_n, R, ‖R‖² > 0 | constructor Lemma 3.1; blind Lemma 1.2(a),(c) | both; (a) arranged by the writer from DLMF (10.9.2) |
+| Lemma 6.5 | identity for S_n(cos φ) | constructor Lemma 3.2; hostile §4.2 | hostile only; checked numerically (part (2)) |
+| Lemma 6.6 | \|A_{p,q}(φ)\| ≤ a(δ) under (6.7); a(0.62) < 2.86 | constructor Lemma 3.3; hostile §4.3, M8; blind R2 | both (verified); new as far as we can tell |
+| after Lemma 6.6 | worst ratio about 0.33; sharper bound (2/π)[log cot(δ/4) + 2 + δ] | hostile M10; blind R2 | ratio: evidence (part (3)); sharper bound: blind only, mentioned |
+| Lemma 6.9(a) | J_ν > 0 on (0, (ν² − 1/4)^{1/2}] (Sturm) | constructor B1; blind Lemma 4.1 | both |
+| Lemma 6.9(b) | q_ν ≤ r_θ for ν ≥ n + 1 (downward induction), 0 < θ ≤ 0.98 | constructor B1; hostile §4.1 | hostile only (blind: another ratio bound, Lemma 4.2 / Cor. 4.3, by a Riccati comparison) |
+| §6.4, D ≤ 1.17(n+1) | L = 1.24: B_g < 3.7098, C < 3.2965 | constructor; hostile M3; blind Step 2 (2.635) | both for the regime; the written chain hostile only |
+| §6.4, D > 1.17(n+1) | L = 3: steps (i)–(iv), C < 3.3048 | constructor (S1, M1–M4 errors); hostile §6 drop-in | hostile (corrected chain); the blind proves this regime by another route (Prop. 7.2 with l = 0; C ≤ 2.852) |
+| §6.4 (iii) | Σ_{k<n}\|γ_k\|² ≤ (4/π)(arcsin v − v(1 − v²)^{1/2}) | constructor; blind Lemma 4.4 | both |
+| Rem. 6.10(a) | 3.31 not sharp; 2.86 by an independent proof; 1.70, 1.503, 1.21, 0.911 | blind R1; hostile M9 | 2.86: blind only, mentioned; numbers: evidence (part (5), = hostile `switched_bases.py`) |
+| Rem. 6.10(b) | fixed semicircle weight: sup_I\|g\| grows like n^{1/6}; windows; heuristic | constructor §2, N1(a); hostile §4.5, M11 | evidence (part (6), = hostile `window_growth.py`); heuristic labelled "which we do not prove" |
+| Rem. 6.10(c) | modulation | — | new; Lemma 2.5(i) |
+| Prop. 7.2 | sup_{\|t\|≤1/3}\|Π(e^{iΛt}U_l)\| ≤ b_3 a(δ); D ≥ 1.56n: \|r_l\| ≤ 4.5696 < 4.6 | constructor B2; hostile §4.4; blind R3 | both (verified) |
+| (7.3) | projection formula | blind Lemma 1.2(b); constructor §4.1 (sketch) | both |
+| §7, what is missing | Gram matrix Id − X^*X; ‖X^*X‖_{1→1} = 1.40 … 3.47 at D = 3n, n = 16 … 1024; > 1 at D/n = 1.56, 2, 3, 4 for n ≥ 16 and at 6 for n ≥ 32 | constructor §4.4; hostile M13 | evidence (part (7)); "suggests growth like log n" is a reading of the numbers |
+| §7, remainder sizes | max_l sup_{\|t\|≤1/3}\|r_l\| ≤ 1.20 | — | new numerics (part (4)) |
+| §7, Gram–Schmidt for W_0 | the nine values of S2 | constructor N2; hostile S2 (`finegrid.py`) | evidence; recomputed by `two_cluster_semicircle.py`, equal to the hostile's values to the printed digits |
+| §1.3 paragraph, §1.4 credits | — | `AUDIT.md`; hostile §5 | new (writer); credits as in `AUDIT.md` and hostile §5 |
+| §1.5 | verification paragraph | `AUDIT.md` (both passes); version-1 record below | new (writer) |
+| §7 lead-in, "What is known", open list | — | `AUDIT.md` | new (writer) |
+
+### Items flagged for the paper auditors (version 2)
+1. **One check only.** Lemma 6.5 and Lemma 6.9(b) were checked by the hostile audit only; the blind reconstruction avoids
+   them (above the switch it uses the projection formula (7.3) with l = 0, below it a Riccati comparison for
+   J_{ν+1}/J_ν). The written chain of constants in §6.4 is the hostile's corrected chain (its §6 drop-in). Every decimal
+   inequality in §6.4 and Proposition 7.2 is certified by `check_one_point.py` part (1) (17 certified comparisons, all
+   True); the paper states the needed values to the printed digits.
+2. **Choice of route.** The paper keeps the constructor's route with the verified constant 3.31. The blind's 2.86 (2.64
+   with its sharper bound) is mentioned only as "an independent proof gives" (§1.3, Remark 6.10(a)), and the sharper
+   bound for Jacobi–Anger partial sums only in the comment after Lemma 6.6.
+3. **Written for the paper** (not in the target files in this form): Lemma 6.3(a) from DLMF (10.9.2); the identification
+   of the Chebyshev series with R on [−1/L, 1/L] by L² convergence and an almost everywhere convergent subsequence
+   (§6.4, below the switch); Lemma 6.9(b) stated for 0 < θ ≤ 0.98 (used with θ = 0.7254); the arrangement of the proof of
+   (7.3); Remark 6.10(c); the verification paragraph; the lead-in, "What is known" and the open list of §7.
+4. **Citations.** Newly used: [DLMF, (10.2.1)] (Bessel's equation) and [DLMF, (10.2.2)] (power series), read on the
+   DLMF pages on 2026-12-09. [Wa, §13.74, inequality (1)] is now cited directly in §6.4 (ii); it was checked for version 1
+   against a scan of the 1922 edition (version-1 item 4). DLMF (10.9.2) and (10.6.1) as in version 1.
+5. **Numerical statements** (evidence; no proof uses them): Remark 6.10(a),(b), the comment after Lemma 6.6 and the
+   numbers of §7, from `check_one_point.py` (parts (3)–(7)) and `two_cluster_semicircle.py`. They reproduce the hostile's
+   values (`switched_bases.py`: 1.6912 and C = 1.503; `window_growth.py`: 3.2456 at n = 4096; `finegrid.py`: 1.3543 at
+   n = 256, D = 3n). Grid maxima are lower bounds for suprema. The log n growth of ‖X^*X‖_{1→1} (about +0.35 per doubling
+   of n for n = 16 … 1024) is a numerical observation and is presented as a suggestion; the n^{1/6} growth of Remark
+   6.10(b) is numerical (n ≤ 4096), with a labelled heuristic. The stated ranges ("for n ≤ 1024 and grids of D", "near the
+   window", the D/n values) are exactly the computed cases.
+6. **Constructor C** (third pass, unaudited) is not used; the paper contains no statement from it.
+7. **Novelty.** "New as far as we can tell" for Theorem D and Lemma 6.6 rests on hostile §5 (web searches of
+   2026-12-09). The paper says only that the truncation bounds "that we found concern the opposite regime" and cites none
+   of them; they were not read for the paper.
+8. **Version-1 wording changed** without change of content: the lead-in to Problem 2, and "flat on I" → "whose supremum
+   on I is close to the barrier" in the last paragraph of §7.
+
+### Reproducibility (`code/`, version 2)
+Python 3.12.3 with numpy 2.5.5, scipy 1.18.1, mpmath 1.3.0 and python-flint 0.9.0; the directory is 104 KB. Each script
+`X.py` writes `X_output.txt` next to it. Runtimes are wall clock as printed.
+- `check_one_point.py` (md5 829278e09a1c83201c5bcf6819f1fa4d, output md5 d80e5ebc0025f47533094d4ad5eef0d3; 123.9 s;
+  linear algebra single-threaded): (1) arb (200 bits) enclosures of b_L, (m_LM_L)^{1/4}, θ, r_θ, the tail factor
+  2.193604456, a(0.62) = 2.859956802, the Watson term 0.3835856002, 3.673738484, 0.1757207181, a(0.2) = 3.308236900,
+  b_3(1 + a(0.2)) = 4.569575291, and the admissible window 0.6199 ≤ δ < 0.62469626 of the above regime, with 17
+  certified comparisons (all True); (2) Lemma 6.5 at 50 digits (max difference 1.37e−49); (3) worst ratio
+  |A_{a,b}|/a(δ) over all admissible ranges (0.3345), Bessel values checked against arb; (4) (7.3) against the cross-Gram
+  matrix (differences ≤ 1.7e−14), sizes of projections and remainders; (5) the bases of Theorem D, n ≤ 1024 (largest
+  sup on I 1.6912, C = 1.5028); (6) one fixed W_L, n ≤ 4096; (7) ‖X^*X‖_{1→1}, n = 8 … 1024, D/n ∈ {1.56, 2, 3, 4, 6}.
+  Adapted from `code_hostile_B/` (verify_constants.py, check_lemma33.py, switched_bases.py, window_growth.py) and
+  `code_B/check_identity_JA.py`. The docstring was updated to the final numbering after the run (output unaffected).
+- `two_cluster_semicircle.py` (md5 4b3a0e03797122c24ee1bd58a51b0522, output md5 0ab4dd05de00c0aff07bad4acfb1382a;
+  305.1 s wall with 6 single-threaded worker processes): Gram–Schmidt of 1, …, x^{n−1}, e_D, …, e_Dx^{n−1} in L²(W_0)
+  in 1500-bit ball arithmetic (acb), maximum over 4801 points of I, n ∈ {32, 64, 128, 256}, D/n ∈ {3, 4, 6}; largest
+  ball radius ≤ 1.9e−261. Adapted from `code_B/two_cluster_flint.py` and `code_hostile_B/finegrid.py`.
+
+## Version 1 (FINAL, 13 pp.) — record, with the numbering of version 1
+
 - Target: bounded-onb-exponentials (P054-Q1; problem N187).
   - The source is F. Nazarov, R. Oberlin and C. Thiele, *A Calderón Zygmund decomposition for multiple frequencies and an
     application to an extension of a lemma of Bourgain*, Math. Res. Lett. 17 (2010), no. 3, 529–545
@@ -93,7 +250,7 @@
   - Not included: blind H5's self-contained version with gaps ≥ 8 n_*² (Theorem C is stronger); the constructor's
     geometric test family (its coarse-grid optimum did not survive refinement, constructor §7.4).
 
-## Audit fixes and where they are applied
+## Version 1: audit fixes and where they are applied
 - F1 (Lemma 1.1: a fixed weight w_0 with m1_I ≤ w_0 ≤ M1_{3I} and bound B gives C-good pairs with
   C = max{(M/m)^{1/2}, B(mM)^{1/4}}, the same C when w_0 = 1_{3I}): Remark 2.3, with the semicircle weight as an example
   of a non-admissible w_0 (0.400 < W_0 ≤ 0.425 on I, so W_0 is C-admissible only for C > 2.49, while Theorem C gives
@@ -116,7 +273,7 @@
   localized case claimed in [NOT] contains a progression of step δ only when (N − 1)δ ≤ C_ε N^{1−ε}, and §§1.4 and 6 list
   the localized case beyond progressions as open.
 
-## Contents and status of the results
+## Version 1: contents and status of the results
 Numbering is as in the compiled paper. "Verified" refers to `AUDIT.md` (hostile audit + blind reconstruction H1–H5 +
 coordinator's verdict). "Hostile only" means VALID in the hostile audit but not among H1–H5. "Blind only" means proved in
 the blind reconstruction only, after the constructor's version was audited.
@@ -159,7 +316,7 @@ the blind reconstruction only, after the constructor's version was audited.
 | §6, gluing barrier | η(D) at D = n and D_* for Chebyshev blocks (corrected in revision 1, audit 1 R2); heuristic | constructor §7.3 (Geronimus blocks), §7.5 (heuristic); hostile A.8 | writer's numerics (item 3); heuristic labelled, not used |
 | Table 1 | Gram–Schmidt, optimised bases, barrier λ for w = 1_{3I}, N ≤ 128 | constructor §7.2, §7.4 (`code_A/tc_opt.txt`, `tc_opt128.txt`) | evidence only; recomputed (item 6) |
 
-## Items flagged for the paper auditors
+## Version 1: items flagged for the paper auditors
 1. **One proof only.**
    - Proposition 4.10 (the constant (9/8)^{1/4} in Theorem A), Lemma 4.8(b) and Lemma 4.9(iv): blind reconstruction §§3.3–3.4
      only; `AUDIT.md` says that the better constant "has one independent proof only and needs a check by the paper
@@ -221,7 +378,7 @@ the blind reconstruction only, after the constructor's version was audited.
    value. Table 1 shows evidence for N ≤ 128 only, and the paper says that it says nothing about N ≫ 128 and suggests no
    construction.
 
-## Credits (as printed in §1.4)
+## Version 1: credits (as printed in §1.4)
 As in `AUDIT.md` and hostile §B: Theorem A new as far as we can tell; the Geronimus measure and its orthonormal polynomials
 classical ([Ge], [GNV], [Go], [Si1, Example 1.6.12], [Sm]; formula [Sm, Theorem 3.1]); new, as far as we can tell, are the
 choice of the arc so that the support is exactly the image of 3I, the bound on the middle third uniform in the arc length
@@ -232,7 +389,7 @@ answers the question for all progressions. The localized case of [NOT] contains 
 explicit constants are new. Theorem C new as far as we can tell but modest. Propositions 3.1 and 3.2, Lemma 2.7,
 Proposition 5.1 and Remark 6.1 known or standard; Proposition 2.8 a routine compactness argument.
 
-## Audit record
+## Version 1: audit record
 - Before the paper: `targets/bounded-onb-exponentials/AUDIT.md` (hostile audit with fixes F1–F6, blind reconstruction
   H1–H5, coordinator's verdict 2026-12-08 12:16 PT): N187 PARTIAL. All six fixes are applied (section above).
 - Paper audits of revision 0 (both independent, both of commit 187843e7):
@@ -245,7 +402,7 @@ Proposition 5.1 and Remark 6.1 known or standard; Proposition 2.8 a routine comp
   O5 = S1, S2, S3, S4, S5; not adopted: O1 (second part), O3, the optional addition in S3, and a global renaming of η
   (reasons in `REVISIONS.md`). No theorem, proof or constant changed.
 
-## References
+## References (version 1; the same twelve entries in version 2)
 Twelve items. Each DOI was checked against its Crossref record (2026-12-08): title, journal, volume, issue, pages and year
 agree with the entries. Each arXiv identifier and version was checked against the arXiv API (2026-12-08). The cited numbers
 of [GNV], [Sm] and [NOT] refer to the versions named in the entries.
@@ -265,7 +422,7 @@ of [GNV], [Sm] and [NOT] refer to the versions named in the entries.
 - [Wa] Cambridge University Press, 1922; 2nd ed., 1944 (no DOI; page 447 refers to the 1922 edition, as the citation in
   Lemma 5.4(a) now says; item 4).
 
-## Reproducibility (`code/`)
+## Version 1: reproducibility (`code/`)
 Python 3.12 with numpy 2.5, mpmath 1.3 and scipy 1.18; each script `X.py` writes `X_output.txt` next to it; the directory is
 64 KB. Evidence only; no proof uses it. Each script sets the thread count of the linear-algebra libraries to 1 and was run
 with `nice -n 10`; runtimes are wall clock as printed by the scripts.
@@ -295,7 +452,7 @@ with `nice -n 10`; runtimes are wall clock as printed by the scripts.
   (Riemannian gradient descent with Cayley retraction on L^p norms, p = 8 to 64, coarse grid, then evaluation on a finer
   grid), rewritten as one self-contained script.
 
-## Status
+## Version 1: status
 **FINAL** (2026-12-08 14:39 PT; passed two independent paper audits: both PASS WITH FIXES on revision 0, and both confirmed revision 1 with PASS — `AUDIT_paper_1.md` and `AUDIT_paper_2.md`, sections "Confirmation round (revision 1)"; the (9/8)^{1/4} constant, Lemmas 4.8(b), 4.9(iv) and Theorem C now have an independent second check by paper audit 2; commit of revision 1: d89c7c5b). (History) Revision 1 was awaiting confirmation by both paper auditors (revision 1: `main.tex` md5
 294b91b8c3804a7ecb828d002659f1e2, `main.pdf` md5 5ee41c453300803c76b3bce33ba244b6, 13 pp.; revision 0: `main.tex` md5
 f22458014a4df7d41ef8b71992c1bff0, `main.pdf` md5 acb2bf8fe593d7e49be9d59e1bf52c09, 13 pp., written 2026-12-08 13:20 PT;

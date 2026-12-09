@@ -1,0 +1,14 @@
+Two clusters, weight W_3, Gram-Schmidt in the order 1, ..., x^(n-1), e_D, ..., e_D x^(n-1); 1500 bits; maximum over 4801 equally spaced points of I
+n =   32  D/n = 3.00:  max = 1.2465  (function   55, x = 0.01167)  largest ball radius 0.0e+00     12.5 s
+n =   32  D/n = 4.00:  max = 1.1966  (function   50, x = 0.02000)  largest ball radius 0.0e+00     12.4 s
+n =   32  D/n = 6.00:  max = 1.1564  (function   62, x = 0.05729)  largest ball radius 0.0e+00     12.5 s
+n =   64  D/n = 3.00:  max = 1.3071  (function  117, x = 0.04063)  largest ball radius 0.0e+00     30.4 s
+n =   64  D/n = 4.00:  max = 1.2290  (function  127, x = 0.03375)  largest ball radius 0.0e+00     30.3 s
+n =   64  D/n = 6.00:  max = 1.1541  (function  112, x = 0.02958)  largest ball radius 0.0e+00     30.3 s
+n =  128  D/n = 3.00:  max = 1.3212  (function  249, x = 0.00187)  largest ball radius 0.0e+00     82.1 s
+n =  128  D/n = 4.00:  max = 1.2395  (function  251, x = 0.00542)  largest ball radius 0.0e+00     81.0 s
+n =  128  D/n = 6.00:  max = 1.1663  (function  237, x = 0.01750)  largest ball radius 0.0e+00     75.6 s
+n =  256  D/n = 3.00:  max = 1.3543  (function  510, x = 0.00708)  largest ball radius 3.2e-168    273.1 s
+n =  256  D/n = 4.00:  max = 1.2483  (function  510, x = 0.01750)  largest ball radius 1.9e-261    274.6 s
+n =  256  D/n = 6.00:  max = 1.1709  (function  498, x = 0.02667)  largest ball radius 0.0e+00    254.8 s
+wall time 305.1 s with 6 worker processes
