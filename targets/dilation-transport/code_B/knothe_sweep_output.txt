@@ -1,0 +1,18 @@
+delta=0.25 two-level 0.4/1.6  ratio (30 cols / 40 cols, edge rays) = 0.9587 / 0.9600   fibrewise-extremal/target = 1.1356
+delta=0.25 linear 0.3+1.2x    ratio (30 cols / 40 cols, edge rays) = 0.9578 / 0.9659   fibrewise-extremal/target = 1.0478
+delta=0.25 steep 0.1+2.5x     ratio (30 cols / 40 cols, edge rays) = 0.8807 / 0.8818   fibrewise-extremal/target = 1.1409
+delta=0.25 V-shape            ratio (30 cols / 40 cols, edge rays) = 0.9596 / 0.9739   fibrewise-extremal/target = 1.0373
+delta=0.25 concave cap        ratio (30 cols / 40 cols, edge rays) = 0.9650 / 0.9700   fibrewise-extremal/target = 1.0305
+delta=0.25 constant 1.0       ratio (30 cols / 40 cols, edge rays) = 0.9995 / 0.9997   fibrewise-extremal/target = 1.0000
+delta=0.5 two-level 0.4/1.6  ratio (30 cols / 40 cols, edge rays) = 0.9729 / 0.9738   fibrewise-extremal/target = 1.0788
+delta=0.5 linear 0.3+1.2x    ratio (30 cols / 40 cols, edge rays) = 0.9719 / 0.9759   fibrewise-extremal/target = 1.0283
+delta=0.5 steep 0.1+2.5x     ratio (30 cols / 40 cols, edge rays) = 0.9284 / 0.9286   fibrewise-extremal/target = 1.0788
+delta=0.5 V-shape            ratio (30 cols / 40 cols, edge rays) = 0.9738 / 0.9793   fibrewise-extremal/target = 1.0224
+delta=0.5 concave cap        ratio (30 cols / 40 cols, edge rays) = 0.9752 / 0.9792   fibrewise-extremal/target = 1.0179
+delta=0.5 constant 1.0       ratio (30 cols / 40 cols, edge rays) = 0.9997 / 0.9998   fibrewise-extremal/target = 1.0000
+delta=0.8 two-level 0.4/1.6  ratio (30 cols / 40 cols, edge rays) = 0.9881 / 0.9886   fibrewise-extremal/target = 1.0267
+delta=0.8 linear 0.3+1.2x    ratio (30 cols / 40 cols, edge rays) = 0.9903 / 0.9914   fibrewise-extremal/target = 1.0098
+delta=0.8 steep 0.1+2.5x     ratio (30 cols / 40 cols, edge rays) = 0.9758 / 0.9750   fibrewise-extremal/target = 1.0257
+delta=0.8 V-shape            ratio (30 cols / 40 cols, edge rays) = 0.9908 / 0.9936   fibrewise-extremal/target = 1.0079
+delta=0.8 concave cap        ratio (30 cols / 40 cols, edge rays) = 0.9907 / 0.9928   fibrewise-extremal/target = 1.0061
+delta=0.8 constant 1.0       ratio (30 cols / 40 cols, edge rays) = 1.0000 / 0.9999   fibrewise-extremal/target = 1.0000

@@ -1060,6 +1060,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
   G(·,y)); nothing substantive new (Prop. 4.3, Example 6.2 new but elementary). No status change; N174 stays 'no progress' unless B proves ML1.
 - dilation-transport (N105, second pass, ranked item 27): constructor B (bc-453b3e61…): one global transference plan for the sharp
   Bobkov–Nazarov dilation inequality in n = 1 (then Knothe for n ≥ 2), or an obstruction theorem for a precise class of plans.
+  Constructor B done (05:35 PT; unaudited): Theorem R — the ray information (I2) of the single monotone plan μ_C → μ gives the sharp
+  inequality in n = 1 with no loss (decomposition of the gaps by the plan's centres + share identity; one canonical map ν_κ → μ); Corollary R′
+  (sharp B–N in n = 1 from one global plan); equality ⟹ ≤ 2 gaps; limits (unrestricted plans vacuous; variable-time Jacobian estimate fails
+  for one boundary gap, 0.6525 < 0.7202 numerically); K2 (n = 2 Knothe, supergraph cores, monotone ray density) sharp; K′ (ℝ^n via the
+  L¹-optimal plan = Klartag's needles) conditional on Klartag's hypotheses; missing: K2 without monotonicity (a 2D L2). Hostile audit B
+  (bc-405e5963…) and blind B (level 1, bc-7fc6ec2b…; blind_statements_B.md R1–R5) launched.
 
 ## Twenty-fourth wave (launched 2026-12-09 05:33 PT; ~3 h time box, ≤ 2 cores at nice 10; all STILL OPEN)
 - bonnesen-klee-uniqueness (N109, do M_K and P_K determine K up to congruence, d odd): note-writer + constructor A (bc-09594bdf…). Mechanism:

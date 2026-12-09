@@ -1,3 +1,4 @@
+STATUS (2026-12-09 05:35 PT): constructor B (second pass) done, unaudited: Theorem R (single global plan, sharp in n = 1), K2, K′ (conditional); hostile audit B and blind B running.
 # N105 / P051-Q2 — A transport proof of the sharp dilation inequalities
 
 Author: Curated by Paata Ivanisvili. Locked note (note-writer, first version 2026-12-07). Catalogue: `problems/N105-*/problem.tex`,
