@@ -198,3 +198,90 @@ An acceptable minimal alternative keeps the total-mass convention. In R4a, repla
 - `table1_mass_quantiles.py`, with output `table1_mass_quantiles.txt`: data for R4.
 - `kappa_crossover.py`, with output `kappa_crossover.txt`: data for R3 and S1.
 - `apply_fixes_check.py`, with output `apply_fixes_check.txt`: the uniqueness check for every old text and the build of the patched copy.
+
+## Confirmation round (revision 1)
+
+Revision checked: commit `5adb6c41`, `main.tex` md5 `4309da2201f54557b8a723c7a3421dbd`, `main.pdf` md5 `23337c18be0017a456bccc5ff2af17f8` (working tree), together with `STATUS.md`. As in round 1, I did not read `AUDIT_paper_2.md` or open `code_audit2/`. I judged audit 2's fixes from the token-level diff of `main.tex` against version 1 (58 changes, all read).
+
+### Verdict: PASS
+
+No required fix remains.
+
+### My required fixes
+
+- **R1 (HMO17).** Section 1.2 cites `\cite[Theorem~1.2]{HMO17}`, and `Theorem~1.1]{HMO17}` no longer occurs. The bibitem matches R1b verbatim: "369 (2017), no. 7, 4843–4863; arXiv:1406.7855. (Numbering of the arXiv version.)".
+- **R2 ([EI20, Theorem 11]).** The merged sentence makes four claims, each agreeing with what I checked in the sources in round 1. The old texts of R2a and R2b are gone. The four claims:
+  - [EI20, Theorem 11] proves the constant-one bound (1.1) for every `p > 1` and complex `f`.
+  - For `p in (3/2,2) ∪ (2,3)` the proof uses the theorem of [IN22].
+  - The first arXiv version of [EI20] excluded these `p`.
+  - [IN22, Corollary 1.1] is the weaker form quoted in Section 1.1.
+- **R3 (Remark 3.1).** The writer replaced my rounded range by the exact crossover. I recomputed it with 50-digit mpmath (`code_audit1/r1_crossover_check.py`):
+  - `omega* = 2 arccos(1/(2 ln 2)) = 1.5301006042407940888...`;
+  - `p_+ = pi/omega* = 2.0531935252378976085...`;
+  - `p_- = p_+' = 1.9494931140733303111...`;
+  - `kappa_p - kappa_p'` vanishes at both points (to `10^-51`).
+
+  The printed values are right:
+  - `1.53010...`, `1.94949...` and `2.05319...` are correct truncations;
+  - `0.173` and `0.129` (at `p = 6`) and `0.3466` and `0.3536` (at `p = 2`) are correctly rounded;
+  - the identity `kappa_p = 2 ln2 cos(omega_p/2) kappa_p'` holds;
+  - "`kappa_p > kappa_p'` exactly when `p < p_-` or `p > p_+`" holds at all 199,999 grid points `p = 1.0001, ..., 20.9999`.
+
+  The conclusions are right too. Outside `[p_-, p_+]` the disc bound has both the smaller constant (`2 < e <= C_p'`) and the larger rate. Inside, the contour rate is larger, so neither bound implies the other.
+- **R4 (Table 1).** The caption (R4a) and the seven rows (R4b–R4h) are verbatim, no old text is left, and the header reads "mass at `j ≈`".
+  - The rerun: I ran the new `code/table1_quantiles.py` (md5 `15346debf5635fdfb245f4ff02a5e677`) single-threaded at `nice -n 10`, from a `/tmp` copy of `code/`. It took 2 min 9 s (`code_audit1/rerun_table1_quantiles_r1.txt`).
+  - The output is identical to the stored `code/table1_quantiles.txt` in every field except timings.
+  - It also agrees with my independent round-1 file `code_audit1/table1_mass_quantiles.txt`: the 5%, 50% and 95% quantiles of the mass on `j < n/2`, its shares (0.4932–0.5014), and the total-mass quantiles.
+  - The paper agrees with it in all seven rows, in the caption's "between 0.493 and 0.502", and in the new Section 9 sentence (the median of the mass on `j < n/2` moves from 0.07n to 0.10n for n = 100 to 1600 at d = 0.32n).
+  - The script regenerates `F_0` through `exact_p6_check.regenerate` with a fresh `default_rng(11)` per cell, exactly as the certificate does, and its float ratios reproduce the table's exact values.
+
+### My optional suggestions
+
+- S1–S7 and S9 are applied correctly:
+  - S1, the proof of `varphi_p > omega_p` (‡): checked in `r1_crossover_check.txt`, namely the invariance of both angles under `p -> p'`, `cos varphi_p = 1 - 2/p` and `omega_p = pi/p` for `p > 2`, and `g(x) = sin^2(pi x/2) - x < 0` on `(0, 1/2)`.
+  - S3, the dyadic-embedding sentence (‡): correct.
+  - S6: the pointer goes to Lemma 2.4 ("Chebyshev's inequality, vector-valued").
+  - S7: the issues and pages are as I suggested. The two further issue numbers are correct per Crossref: Day41 is Bull. AMS 47 (1941), no. 6, 504–507, and EI20 is PTRF 178 (2020), no. 1-2, 235–287.
+  - S9: the Section 10 list has no underfull lines.
+- The Zh23 DOI was not added; this is harmless.
+- S8 was not applied either. The certified script is byte-identical to version 1 (md5 `5aa97980d9ec5c3e76d159fea44e7059`), which is the right choice for a certified artifact. The exactness of its floor divisions is covered in two ways:
+  - by `check_int_krawtchouk.py`, whose stored output my rerun reproduces exactly: 0 mismatches for `n <= 60`, and exact orthogonality for `n in {50, 200}` and `m, l < 40`, as Section 8 states;
+  - by my independent round-1 check at every certified cell.
+
+### Audit 2's fixes (‡ and † markers)
+
+None introduces an error, and none conflicts with my report.
+
+- **Abstract**, "up to a constant factor, the limit of the method". The Banach-space range `n - d <= sqrt(n/2)` is within a factor `pi/sqrt 2` of the `L^infinity` threshold `pi/(2 arcsin n^{-1/2}) ~ (pi/2) sqrt n` of Proposition 5.1(i).
+- **Section 1.4**, "at `p = 1` the weak form itself fails on levels `c_1 n`, `c_1 < 1/2` [IVX24]". [IVX24, Corollary `heat11`] gives nonzero `f` at level `>= c_1 n` with `||Delta f||_1 <= ||f||_1/c_2`, so (W), `||Delta f||_p >= c'd ||f||_p`, fails for large `n`.
+- **Legend, Section 1.5.** The definition of ‡ (new in the write-up) and the sentence that both audits confirmed the certificate with independent exact checkers are accurate as far as my audit is concerned.
+- **Remark 3.3**, "see [MN14, Theorem 5.6] for the form used here". That theorem (Pisier) is the bound `||e^{-z Delta}|| <= M(K,p)` for `|arg z| <= phi(K,p)`, uniform in `n` and in `X` with `K(X) <= K`. This is the direction the argument uses.
+- **Section 5**, two ‡ statements, both correct:
+  - `||e^{-t Delta} f||_p <= min{1, K_p^{min(d,n-d)} e^{-dt}} ||f||_p` on `T^n_d` follows from three facts: Theorem E(a) (exponent `n - d`), Proposition 7.1 (`e^{d t_p} = K_p^d`, exponent `d`) and contractivity (F1).
+  - `B_p(1) = 1`, because `||L||_p <= (||a+L||_p + ||a-L||_p)/2 = ||a+L||_p` by the symmetry `x -> -x`. With the reflection lemma this gives `||Delta f||_p >= (n-1)||f||_p` on `T^n_{n-1}`, with equality for `w_S`.
+- **† on Proposition 7.1.** The statement is the one I checked in round 1 (check 6).
+- **Marker inventory.** It is exactly the list in `STATUS.md`, and every ‡ statement has now been checked, in this round or in round 1 (the six-digit bounds and the Krawtchouk check):
+  - † at lines 161, 273, 319, 345, 377 and 385;
+  - ∗ at line 346;
+  - ‡ at lines 167, 266, 270 (twice), 320, 338 (twice), 426, 447, 477 and 478;
+  - the legend at line 189.
+
+### Rebuild and formalities
+
+- **Build.** Fresh copy in `/tmp/audit1-r1/build`, 4 pdflatex passes:
+  - no LaTeX or hyperref warnings, and no undefined references or citations;
+  - no overfull or underfull hbox; the only box message is the invisible 1.15 pt overfull vbox on page 1, unchanged from version 1;
+  - 12 pages; `pdfinfo` gives Author "Curated by Paata Ivanisvili" and empty Creator and Producer;
+  - the `pdftotext` output is identical to that of the stored `main.pdf`.
+- **Author.** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and pdfauthor are unchanged. The title block and every running head read "Curated by Paata Ivanisvili".
+- **Acknowledgment.** It is exactly "This work was done with Grok Bot and Cursor agents."
+- **Other.** There is no `\address`, `\email` or `\thanks`. No company or product name occurs elsewhere in `main.tex` or `code/`, including the new `table1_quantiles.py`.
+
+### Optional (not required)
+
+- Remark 3.2: "convex" could read "strictly convex" (`g'' = (pi^2/2) cos(pi x) > 0` on `[0, 1/2)`), which makes the strict `<` immediate. The step is correct as written, since a convex function vanishing at both ends of an interval is negative inside unless it vanishes identically.
+
+### New files in `code_audit1/`
+
+- `r1_crossover_check.py`, with output `r1_crossover_check.txt`: Remarks 3.1 and 3.2.
+- `rerun_table1_quantiles_r1.txt`: the rerun of `code/table1_quantiles.py`.

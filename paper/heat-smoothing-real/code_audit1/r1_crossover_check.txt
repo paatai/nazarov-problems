@@ -1,0 +1,23 @@
+omega* = 1.5301006042407940888
+p_-    = 1.9494931140733303111   check 1/(1-omega*/pi) = 1.9494931140733303111
+p_+    = 2.0531935252378976085
+kappa - kappa' at p_-, p_+: 6.6819e-52 6.6819e-52
+printed '1.53010...' is a truncation of omega*: True
+printed '1.94949...' is a truncation of p_-: True
+printed '2.05319...' is a truncation of p_+: True
+p = 6.0: kappa = 0.1732868 (printed 0.173), kappa' = 0.12940952 (printed 0.129)
+p = 2.0: kappa = 0.34657359 (printed 0.3466), kappa' = 0.35355339 (printed 0.3536)
+max |kappa_p - 2 ln2 cos(omega_p/2) kappa'_p| on a grid of p in (1, 21.6): 1.34e-51
+grid p = 1.0001 ... 20.9999: points where 'kappa_p > kappa'_p iff p < p_- or p > p_+' fails: 0
+C'_p >= e > 2 on the grid: True
+
+max deviation of invariance under p -> p' (omega_p, varphi_p): 8.02e-51
+max |cos(varphi_p) - (1 - 2/p)| for p > 2: 2.67e-51
+g(0), g(1/2): 0.0 1.34e-51
+g < 0 at all grid points of (0, 1/2): True
+g'' = (pi^2/2) cos(pi x) > 0 at all grid points of (0, 1/2): True (and g''(1/2) = 0 exactly, so g is strictly convex on [0, 1/2])
+varphi_p > omega_p on the grid, p != 2: True
+
+real	0m8.138s
+user	0m8.093s
+sys	0m0.044s
