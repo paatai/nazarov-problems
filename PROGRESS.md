@@ -776,3 +776,4 @@
 - 2026-12-08 23:17 PT — turan-small-sets (N234): constructor B proves Problem Q for progressions of clusters with s = o(n), including the paper's open configuration (unaudited); hostile audit and blind reconstruction launched.
 - 2026-12-08 23:31 PT — checkpoint; second passes launched on N161 (density-zero spectrum, Problem dioph) and N178 (chemotaxis, γ-uniform kernel bound).
 - 2026-12-08 23:36 PT — ad-regular-zbar-kernel (N053): both confirmations of revision 2 PASS → paper FINAL (18 pp.; "Singular integrals with kernel z̄/z² on self-similar sets"). 86 final papers.
+- 2026-12-08 23:57 PT — turan-small-sets (N234): second pass VERIFIED (hostile + blind) — Problem Q for progressions of clusters of size o(n) at every spacing, including the paper's open configuration; N234 stays partial (stronger).

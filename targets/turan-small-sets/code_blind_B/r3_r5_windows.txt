@@ -1,0 +1,12 @@
+R3: min over regular periods of int|P|^2 / ((1-2theta) int||h||^2)  (should be >= 1)
+  m=20 s=3 Lam=5.0 D=400.0 theta=0.25: min ratio=1.9987  regular 63/63
+  m=60 s=4 Lam=8.0 D=900.0 theta=0.25: min ratio=1.9991  regular 143/143
+  m=200 s=3 Lam=3.0 D=2000.0 theta=0.25: min ratio=2.0000  regular 318/318
+  m=60 s=4 Lam=8.0 D=900.0 theta=0.1: min ratio=1.2495  regular 143/143
+R5: min over regular windows of int|P|^2 / ((0.8-1.6 theta e^theta) T ||h(a)||^2)  (should be >= 1)
+  k=20 s=3 w=5.0 gamma=600.0 theta=0.125: min ratio=inf  regular 0/12
+  k=20 s=3 w=5.0 gamma=20000.0 theta=0.125: min ratio=1.7340  regular 424/424
+  k=60 s=4 w=8.0 gamma=1500.0 theta=0.125: min ratio=1.7201  regular 19/31
+  k=60 s=4 w=8.0 gamma=30000.0 theta=0.125: min ratio=1.2837  regular 636/636
+  k=150 s=2 w=2.0 gamma=3000.0 theta=0.125: min ratio=1.6907  regular 63/63
+  k=60 s=4 w=8.0 gamma=1500.0 theta=0.25: min ratio=3.3701  regular 31/31

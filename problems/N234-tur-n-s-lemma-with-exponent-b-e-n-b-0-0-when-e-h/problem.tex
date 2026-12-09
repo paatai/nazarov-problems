@@ -38,7 +38,9 @@
 $\Lambda\le K(n-1)$, the inequality holds with $B(x)=7.2\max\{\sqrt x,(Kx)^{1/3}\}$ and $\epsilon_n=0$, and for spread $\Lambda\le\kappa(n-1)$
 with $\kappa\to0$ the optimal rate is $\log\frac{1+\sqrt x}{1-\sqrt x}$; the answer is also yes for any fixed number of polynomial-like
 clusters of frequencies at arbitrary positions and for any number of clusters of bounded size on a lattice; the sup form is equivalent to an
-$L^2$ concentration form; the question remains open in general; paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+$L^2$ concentration form; second pass: yes for progressions of clusters of size $s=o(n)$ at every spacing, including about $\sqrt n$ clusters of
+about $\sqrt n$ terms (the configuration left open in the paper), and for groups at arbitrary positions with gaps of order their size; the question
+remains open in general; paper final (first pass), version~2 with the second pass in preparation --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -127,10 +129,12 @@ were given to the reconstructor, their proofs were not.
 concentration bound $\int_I|P|^2\le e^{2B(|F|)n+o(n)}\int_{I\setminus F}|P|^2$ for measurable $F\subset I$ of small measure (in one direction
 with $B$ replaced by $x\mapsto\sup_{0<y\le2x}B(y)$). The proof uses a known whole-interval Nikolskii inequality,
 $\sup_I|P|\le\frac{\pi n}2\|P\|_{L^2(I)}$ for $n$-term sums.
+\item[(v)] \emph{Progressions of clusters} (second pass). Let $P=\sum_{j<m}e^{ijDt}h_j$ with $h_j$ an $s$-term sum with frequencies in $[0,\kappa s]$, $n\ge c\,ms$ (dense clusters) and $s=o(n)$. Then the problem has a positive answer for every spacing $D>0$, with $B(x)=O(x^{1/3})$ and $\epsilon_n=O(s+\log n)$; in particular for $s\asymp m\asymp\sqrt n$, the configuration left open in the first version of the paper. The same holds for groups $P=\sum_ge^{i\omega_gt}h_g$ at arbitrary positions with gaps $\omega_{g+1}-\omega_g\ge C(s+w+1)$ ($w$ the width of the groups) and spread at most $\kappa''(n-1)\gamma$. The key new tool is a vector form of the zero-counting lemma: for $h=(h_j)$, the number of periods of length $\theta/K$ on which $\|h'\|>K\|h\|$ somewhere is at most $C(s+\Lambda+1)/\theta$, independently of the number $m$ of components (proved with random Gaussian combinations, Jensen's formula and Harnack's inequality, and independently by polynomial approximation). One good period then suffices, at the affordable cost $e^{O(s)}=e^{o(n)}$.
 \end{itemize}
 
-\noindent\emph{Open:} the question in general. By (i) and (iii), a counterexample needs spread of order at least $n/|E|$ and a number of
-clusters that tends to infinity as $|E|\to0$, for instance many large clusters at intermediate scales.
+\noindent\emph{Open:} the question in general. By (i), (iii) and (v), a counterexample needs spread of order at least $n/|E|$, a number of
+clusters that tends to infinity as $|E|\to0$, and no scale separation of progression or well-separated-group type: for instance quadratic or
+Cantor-type frequency sets, or sparse clusters at intermediate spacing.
 \end{quote}
 Mechanism: around a point where $|P|$ is maximal, on a window of length $h>x$, factor $P=Ce^{\beta z}QR$, where the polynomial $Q$ collects
 the zeros of $P$ near the window (at most $n-1+\Lambda h/(2\pi\theta)$ of them, $0<\theta\le\frac12$) and $Ce^{\beta z}R$ has no zeros near
@@ -139,9 +143,9 @@ window is at most $6.32\,\theta(n-1)+1.17\,\Lambda h$; choosing $h$ and $\theta$
 clusters with an induction on the number of clusters, in which groups of frequencies separated by large gaps are handled by a relative
 freezing lemma, and, on a lattice, with an estimate over the periods of $e^{iDt}$ that carry at least half of the $L^2$ mass.
 
-Audit record: \texttt{targets/turan-small-sets/AUDIT.md}.\\
+Audit record: \texttt{targets/turan-small-sets/AUDIT.md} (first and second pass).\\
 Paper: Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with small exceptional sets: partial results on a question of Nazarov}
-(\texttt{paper/turan-small-sets/main.pdf}, 22~pp.; paper final, passed two independent paper audits).
+(\texttt{paper/turan-small-sets/main.pdf}, 22~pp.; paper final, passed two independent paper audits); version~2, with the second pass (item (v)): in preparation.
 
 \begin{thebibliography}{99}
 \bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of

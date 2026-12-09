@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 23:36 PT (= 07:36 UTC; hour ~77 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 23:57 PT (= 07:57 UTC; hour ~77 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -855,7 +855,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   without scale separation, sparse clusters with Λ < D < CΛ. Hostile audit B (bc-7dc03254…) and blind B (bc-14bda657…) launched 23:17 PT.
   Hostile B (23:43 PT; audit_hostile_B.md): no fatal/serious, 12 minor; Lemma G (worst case 0.0099), Theorem VW (a),(b) (no growth in m
   under adversarial search), Theorem P, Theorem G VALID; Corollary Q-prog incl. s ≍ m ≍ √n VALID WITH FIXES (κ′ = 2/c_d); Corollary G VALID WITH
-  FIXES (coverage under ω_k − ω_1 ≤ κ′(k−1)γ, not P10's (n−1)γ form for large clusters); numerics valid as evidence; new AFAWCT. Blind B running.
+  FIXES (coverage under ω_k − ω_1 ≤ κ′(k−1)γ, not P10's (n−1)γ form for large clusters); numerics valid as evidence; new AFAWCT.
+  Blind B (23:57 PT; level 2): R1 (sharp 100/101), R2 for arbitrary frequency sets (polynomial-approximation route), R3, R4 (open configuration,
+  every D) proved; R5: Theorem G proved, Corollary G in the restricted form. **VERIFIED → N234 PARTIAL (stronger): Problem Q for progressions of
+  clusters with s = o(n), every D (incl. s ≍ m ≍ √n), Theorem VW, Theorem G** (AUDIT.md; problems.yaml, sheet item (v), NOTE updated; README
+  rebuilt). Paper v2 writer launched.
   N060 constructor B done (22:34 PT; unaudited): prob:halfline answered NEGATIVELY — t_+^(β/2)dt is k-reflectionless (so (x_d)_+^((s−d+1)/2)dm_d is
   reflectionless for R^s; the paper's Prop G had excluded t_+^(β/2−1)); atomic self-similar half-line examples ν_{λ,κ} for every λ > 1 (hyperplanes
   accumulating at a hyperplane); prob:mixed YES (δ_{−1} + c_β t_+^(β/2)(1/(1+t) + (2−β)/(2β))dt); half-line + ∫^∞τ^(−β)dν < ∞ ⇒ single atom;

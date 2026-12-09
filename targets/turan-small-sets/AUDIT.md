@@ -68,3 +68,31 @@ unrefereed 2026 preprint). Numerics (n ≤ 8): worst ratios found at most 1.151 
   polynomial-like clusters at arbitrary positions, Q6 holds with some B_m(0+) = 0 and ε_n = O_m(1) (constants e^{O(m²)}, not uniform in m).
 - Verified results of the target now: C1 (+ T1), T2, E (blind A); P9 (blind B2); Lemma W, Lemma RF, Theorem M (blind B1). Hostile-only: PV, CC, P6, P7,
   S, P8, P8′, P10 (P10 reconstructed by the hostile auditor), L0; conditional: P3, P4, P5.
+
+## Second pass (constructor B, finished 2026-12-08 23:16 PT; `constructor_B.md`, md5 775f624bef123a8d872ef7fa9cbd8950, commit 91a5736b)
+Target: the paper's simplest uncovered configuration, a progression of large clusters (§`sec:open`). Claims: **Lemma G** (Gaussian comparison);
+**Theorem VW** (vector Lemma W: for a slow vector h = (h_j) of s-term sums with frequencies in [0, Λ], the number of irregular periods, where
+‖h′‖ > K‖h‖, is at most C_V(s + Λ + 1)/θ, independent of the number m of components; common and arbitrary frequency sets); **Theorem P**
+(progressions of clusters P = Σ_{j<m} e^{ijDt}h_j: one good regular period, Lemma PP and Theorem A on it, cost m(2A_N)^{s−1}); **Corollary
+Q-prog** (Problem Q for dense progressions of clusters with s = o(n), every D > 0; in particular the paper's open configuration s ≍ m ≍ √n, the
+whole window s/x ≪ D ≪ e^{Cs}); **Theorem G / Corollary G** (groups at arbitrary positions with gaps γ ≥ C(s + w + 1)); numerics N1–N6.
+- Hostile audit B (bc-7dc03254…, `audit_hostile_B.md`, md5 95c02a4ac4e4594c94f78afb4d0ce72f), finished 23:42 PT: no fatal or serious issue,
+  twelve minor fixes. Lemma G VALID (exact worst-case failure probability 0.0099 < 0.02); Theorem VW (a), (b) VALID (an adversarial search shows
+  no growth in m); Theorem P VALID; Corollary Q-prog, including s ≍ m ≍ √n, VALID WITH FIXES ("m − 1 ≤ (n − 1)/c_d" is false for c_d < 1; use
+  κ′ = 2/c_d, B and ε_n unchanged); Theorem G VALID; Corollary G VALID WITH FIXES (its coverage claim holds under ω_k − ω_1 ≤ κ′(k − 1)γ, not
+  under Proposition P10's (n − 1)γ form when clusters are large); numerics valid as evidence. New as far as we can tell.
+- Blind reconstruction B, level 2 (bc-14bda657…, `blind_reconstruction_B.md`, md5 d6be51e21d2258034a947e6a6d950744), finished 23:56 PT, from
+  `blind_statements_B.md`: R1 (Lemma G, with the sharp probability 100/101) proved; R2 (Theorem VW) proved for arbitrary frequency sets by a
+  different route (each h_j approximated on I by a polynomial of degree O(s + Λ + 1) with small relative error, then Lemma G and Lemma W);
+  R3 (Theorem P) and R4 (Corollary Q-prog, including the open configuration s ≍ m ≍ √n for every D > 0) proved as stated; R5: Theorem G proved,
+  Corollary G proved when γ ≥ γ_1 is part of the class or the gaps are strongly comparable and dense, not if read as covering every γ > 0 under
+  only Λ(P) ≤ κ″(n − 1)γ (Theorem A fails there when s is unbounded). No claim false.
+
+## Coordinator's verdict, second pass (23:58 PT)
+**VERIFIED (hostile audit + blind reconstruction):** **Problem Q holds for progressions of clusters** — Theorem P and Corollary Q-prog (with
+κ′ = 2/c_d): for P = Σ_{j<m} e^{ijDt}h_j with s-term clusters h_j (frequencies in [0, κs]), dense (n ≥ c_d·ms) and s = o(n), the inequality of
+Problem Q holds for every spacing D > 0 with B(x) = O(x^{1/3}) and ε_n = O(log n + s); in particular for the paper's open configuration
+s ≍ m ≍ √n (the window s/x ≪ D ≪ e^{Cs}); **Theorem VW** (vector Lemma W, independent of m) and **Lemma G**; **Theorem G** (groups at arbitrary
+positions with gaps γ ≥ C(s + w + 1)) and **Corollary G in the restricted form** (classes with γ ≥ γ_1, or with comparable gaps
+ω_k − ω_1 ≤ κ′(k − 1)γ). NEW AS FAR AS WE CAN TELL. **N234 stays PARTIAL (stronger):** frequency sets without scale separation (e.g. quadratic
+or Cantor-type) and sparse clusters with Λ < D < CΛ remain open. Paper: version 2 of `paper/turan-small-sets/`.

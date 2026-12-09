@@ -1,3 +1,4 @@
+STATUS (2026-12-08 23:57 PT): VERIFIED (hostile + blind), second pass: Problem Q for progressions of clusters with s = o(n) at every spacing (including the paper's open configuration s ≍ m ≍ √n) and for groups at arbitrary positions with gaps ≥ C(s+w+1); vector Lemma W (Theorem VW) independent of m (AUDIT.md). N234 PARTIAL (stronger).
 # Target turan-small-sets — Turán's lemma with exponent B(|E|)n, B(0+)=0, for small exceptional sets (W001-Q6, problem N234)
 
 Author: Curated by Paata Ivanisvili.
