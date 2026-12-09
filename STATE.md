@@ -612,7 +612,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   the Nevanlinna example blind-only; commit 62ed83a7; paper audit 2 (16:05 PT): PASS WITH FIXES, 1 required (stale theorem numbers in code/checks.py
   and its output; main.tex unchanged), both proofs of R correct, 8 optional; revision 1 done (16:21 PT; md5 12a44649… / 7a1818b8…; 16 pp.); confirmation by
   auditor 1: PASS (16:27 PT), auditor 2: PASS (16:28 PT) → **paper FINAL** (16 pp.; 83 final papers); mini-observations version 2 (correction pointing to it;
-  bc-6c763851…) running, then two confirmations; paper audit 1
+  bc-6c763851…; N231 part done 16:38 PT; extended to §2 = N146, which still called the |E|^{c+ε} bound unproved) running, then two confirmations; paper audit 1
   (16:04 PT): PASS WITH FIXES, 1 required
   (one sentence after Question 3 uses Theorem A(b), which gives only Bochner almost periodicity — replacement from the proof of A(a)); Theorem A proved in
   its full stated scope (H^∞, a.e. ζ, every z); mini-observations paper needs a correction after the paper is final));
