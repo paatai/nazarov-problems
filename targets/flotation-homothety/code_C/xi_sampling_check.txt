@@ -1,0 +1,3 @@
+sampled sup |Xi_t|/d = 3.134 (rigorous c9 = 3.395)
+sampled sup |Xi_tt|/d = 4.510 (rigorous c10 = 5.501)
+sampled sup |Xi_uu - Xi_uu^B|/d = 80.475 (rigorous c11 = 100.86)

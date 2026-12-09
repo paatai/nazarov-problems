@@ -1,0 +1,23 @@
+SA: ETA0=0.01 LAM0=0.5  u0=0.5050 C+=0.5150 S-=0.85719 L_ac=1.16660 kS=0.60080
+    F in [0.98010, 1.02015], q in [0.96060, 1.04060], Q in [0.90474, 1.10523]
+Lemma D: gamma0=0.19958 c1=0.97366 Lambda=1.04091  C_* = 0.60689
+symbolic: Xi_uu at disc = d^2/du^2[-(1-u^2)^(-3/2)] ok; Xi_t, Xi_tt vanish at disc ok
+Xi0 = 1.6037   c9 = 5.0452  (|d_th Xi| <= c9 d3)   c10 = 8.3879  (|d_th^2 Xi| <= c10 d4)
+c11 parts: |G_P|<=61.955 |G_P1|<=13.924 |G_P2|<=2.249 |G_alpha|<=117.024  ->  c11 = 214.6487
+(E2) ||E'|| <= C2 d3, C2 = 1.6843;  (E3) ||E''|| <= C3 d4, C3 = 3.1954
+(E4) osc(E - Psi2) <= C4 lam^2 d4, C4 = 5.2326  (M4B = 33.9647)
+Lemma S: sigma0^2=0.016871 (brute 0.016871) sigma1^2=0.442484 (brute 0.442479, tail ~1e-5)  s_tot=5.3146 c_nl=6.0401 C_S=7.8273
+Prop A: A1=31.499 E1=3.513 kap3=4.0476 A2=15.127 A3=26.496 A4=39.608  ->  d2 <= C_A' lam^2 d4, C_A' = 310.02
+Prop C': sigma_a=0.04759 (brute 0.04759) sigma_b=0.36614 (brute 0.36614) br=1.0472 C_l=3.7878 C_al=1.7499 C_w=6.7785 C_aw=10.5821
+         K_l=19.810 hi=3.034  ->  c0' = 0.02173 gives contraction factor 0.496
+Theorem C4(a): Gamma4 = min(ETA0, c0'/C_A') = 7.008e-05 ; lam <= 0.50
+   D > 1/2 - eps, eps = 0.1520  =>  lam <= pi((1+eta)/(1-eta))^2 eps = 0.4970 <= LAM0
+Theorem C5 (blind route): C_A=309.48  c0 (Prop C, d2<=c0 lam^2, d1<=c0 lam^3) = 0.20641  kint=9.250
+   Gamma5 = min(ETA0, c0 (C_A kint)^(-3/2)) = 1.348e-06   (Theorem C4 gives Gamma4 = 7.008e-05 for d4 <= d5)
+normalisation (paper lem:normalise, eta <= 0.01): C_4 <= 357.573  (strip parameter s=2.65)
+normalisation (paper lem:normalise, eta <= 0.01): C_5 <= 1394.008  (strip parameter s=2.75)
+normalisation (paper lem:normalise, eta <= 0.01): C_9 <= 173895926.782  (strip parameter s=2.80)
+FINAL (m=4): gamma_4 = min(0.06, Gamma4/C_4) = 1.960e-07 for D in (1/2 - 0.1520, 1/2)
+FINAL (m=5, via C4): gamma_5 >= 5.028e-08 ; via blind route alone: 9.667e-10
+paper m=9 gamma with explicit C_9: min(0.06, 2e-6/C_9) = 1.150e-14
+finite-difference check of Xi_t, Xi_tt, Xi_uu formulas on a test body: max error 5.06e-04 (FD step 1e-3)

@@ -727,6 +727,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
   sector sign of K on openings ≤ π/3 at hull vertices + refined argument for fatter hulls) and a numerical search of π/3-twisted IFS.
 - rademacher-exponent (N080) third pass launched (18:30 PT; constructor C = resumed constructor B, bc-51bfe3e7…): Problem DL (remove the
   log log ⇒ (DI₃)), multi-scale spreading steps to go below 3, or a rigorous lower bound κ* > 2; else the precise missing lemma.
+- flotation-homothety (N123) third pass: constructor C done (18:31 PT; unaudited; bc-f891caa3…): **Theorem C4 (m = 4)** — normalised: (N),
+  ‖v‖_{C⁴} ≤ 1.37·10⁻⁴, K^D = λK, λ ≤ 0.4 ⇒ K = B; GL(2) form: D ∈ (½ − 1/9, ½), explicit γ₄ = 3.8·10⁻⁷ (paper v2: C⁹, D ∈ (23/50, ½), γ not
+  explicit). New step: Proposition C′ (duality on the degenerate Fourier modes; d₂ ≤ 0.026λ² ⇒ v = 0, no d₁/λ³ condition) + Proposition A
+  (d₂ ≤ 189.3λ²d₄, interval arithmetic); variant λ ≤ ½: ε = 0.152; Theorem C5; explicit normalisation constants (C₄ ≤ 357.6); m = 3 fails by a
+  factor 1/λ near frequency 1/λ (two-scale estimate missing); m = 2 no foothold. Still open (re-checked). Hostile audit C (bc-418b0997…) and
+  blind reconstruction C (bc-d73f5ffa…; statements in blind_statements_C.md) launched 18:32 PT.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
