@@ -3890,7 +3890,7 @@ problems:
   year: 2020
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: radial lower bound τ_C ≳ L²/γ in a nonempty regime; paper final'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: radial lower bound τ_C ≳ L²/γ in a nonempty regime. Second pass: the γ-uniform bound on the radial transition density at the rim asked for in the paper (a one-dimensional resistance argument), hence for radial data the plateau supremum of the Fokker-Planck flow is at most 320 + 34γ^(1/4) for t ≥ 1, and this order γ^(1/4) is attained (new as far as we can tell); open: the bound deeper in the annulus, non-radial data, and the delay question; paper final'
   progress: partial
   result: partial
   short_title: Sharpness of the chemotactic half-time bound

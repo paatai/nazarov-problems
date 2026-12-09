@@ -790,3 +790,4 @@
 - 2026-12-09 02:36 PT — mps-inequality (N138): second pass VERIFIED (hostile + blind) — Nazarov's L¹ inequality at the critical length for two-block sets and k lattice runs; N138 stays partial (stronger).
 - 2026-12-09 02:56 PT — zygmund-union (N132): second pass VERIFIED (hostile + blind) — reduction of the test case, a new class of sets E, computer-assisted bounds on the constants; N132 stays partial.
 - 2026-12-09 03:12 PT — random-sparse-zygmund (N233): constructor B proves the question for fixed sets and for bounded-rank Bohr-type sets, incl. the paper's open test family (unaudited); hostile audit and blind reconstruction launched.
+- 2026-12-09 03:22 PT — chemotaxis-bound (N178): second pass VERIFIED (hostile + blind) — the paper's Problem kernel answered; plateau rate exactly γ^(1/4) for radial data; N178 stays partial (stronger).

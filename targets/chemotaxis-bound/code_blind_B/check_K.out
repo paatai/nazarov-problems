@@ -1,0 +1,20 @@
+gamma=100  N_killed=424  steps=10069  r0max=12.64
+  crude density: max_x sup_(s>=0.55/g) f_x(s) / gamma = 0.6498   (Lemma 2 bound 0.869)
+  late density : max_x sup_(s>=1/2)   f_x(s) / sqrt(g) = 0.2758
+  t=1.00: max_r0 K = 1.9764 at r0=6.218 (ring radius sqrt(1+nu t)=6.856);  K/g^(1/4) = 0.6250   [claimed bound 25 g^(1/4) = 79.1]
+  t=1.50: max_r0 K = 1.6153 at r0=7.618 (ring radius sqrt(1+nu t)=8.367);  K/g^(1/4) = 0.5108   [claimed bound 25 g^(1/4) = 79.1]
+  t=2.00: max_r0 K = 1.3994 at r0=8.768 (ring radius sqrt(1+nu t)=9.644);  K/g^(1/4) = 0.4425   [claimed bound 25 g^(1/4) = 79.1]
+  plateau r=0.7079: sup over ring radii r0 and t in [1,2.2] of P_t rho_0(r) = 0.4513 (t=1.0000, r0=2.937);  /g^(1/4) = 0.1427
+  plateau r=0.6979: sup over ring radii r0 and t in [1,2.2] of P_t rho_0(r) = 0.4513 (t=1.0000, r0=2.840);  /g^(1/4) = 0.1427
+  plateau r=0.6579: sup over ring radii r0 and t in [1,2.2] of P_t rho_0(r) = 0.4513 (t=1.0000, r0=2.491);  /g^(1/4) = 0.1427
+  plateau r=0.3539: sup over ring radii r0 and t in [1,2.2] of P_t rho_0(r) = 0.4513 (t=1.0000, r0=0.002);  /g^(1/4) = 0.1427
+gamma=1000  N_killed=2412  steps=22270  r0max=41.31
+  crude density: max_x sup_(s>=0.55/g) f_x(s) / gamma = 0.6952   (Lemma 2 bound 0.869)
+  late density : max_x sup_(s>=1/2)   f_x(s) / sqrt(g) = 0.2761
+  t=1.00: max_r0 K = 3.4279 at r0=21.412 (ring radius sqrt(1+nu t)=22.293);  K/g^(1/4) = 0.6096   [claimed bound 25 g^(1/4) = 140.6]
+  t=1.50: max_r0 K = 2.8014 at r0=26.239 (ring radius sqrt(1+nu t)=27.295);  K/g^(1/4) = 0.4982   [claimed bound 25 g^(1/4) = 140.6]
+  t=2.00: max_r0 K = 2.4287 at r0=30.339 (ring radius sqrt(1+nu t)=31.512);  K/g^(1/4) = 0.4319   [claimed bound 25 g^(1/4) = 140.6]
+  plateau r=0.7075: sup over ring radii r0 and t in [1,2.2] of P_t rho_0(r) = 0.5993 (t=1.0000, r0=20.683);  /g^(1/4) = 0.1066
+  plateau r=0.6973: sup over ring radii r0 and t in [1,2.2] of P_t rho_0(r) = 0.5963 (t=1.0000, r0=20.642);  /g^(1/4) = 0.1060
+  plateau r=0.6579: sup over ring radii r0 and t in [1,2.2] of P_t rho_0(r) = 0.5862 (t=1.0000, r0=20.436);  /g^(1/4) = 0.1042
+  plateau r=0.3539: sup over ring radii r0 and t in [1,2.2] of P_t rho_0(r) = 0.5697 (t=1.0000, r0=0.039);  /g^(1/4) = 0.1013

@@ -27,3 +27,32 @@ for γ ≥ 10^8, 1 ≤ T ≤ 10^{−4}γ^{1/2}, some time near T has ||ρ||_∞ 
 Hostile (1) VALID, (2) VALID WITH FIXES, (3) VALID + blind VALID (all) ⇒ **verified (passed hostile audit and blind reconstruction)**,
 2026-12-06 03:40 PT: the γ-free L¹→L^∞ bound of KNRY Remark 6.3 is false (lower bounds ≳ γ^{1/2}/T general, ≳ γ^{1/4}T^{−1/2} radial);
 γ-free bounds can hold only for t ≳ γ^{1/2} (Cor A3 with the corrected hypothesis); radial Q1 lower bound τ_C ≳ L²/γ in a nonempty regime.
+
+## Second pass (constructor B, finished 2026-12-09 01:23 PT; `constructor_B.md` v3, md5 e620e3fced4a8cfb425c7d20f7bde1f6, commit 6e1eb629)
+Target: Problem `prob:kernel` of the final paper (a γ-uniform rim bound for the radial transition density) and its consequences. Claims:
+B-R1 (resistance inequality), B-R2 (on-diagonal bound from one ball in the scale metric); **Theorem K** (Problem prob:kernel:
+e^{H(0)}q_u(r_1, r_1) ≤ 16 + 4√2 u^{−1/2} for all u, γ > 0, and e^{H(0)}q_u(x, x) ≤ 8x^{−2} + 4x^{−1}u^{−1/2} for x ≤ r_1); Theorem K′ (boundary
+layer); Lemma V; Lemma H (Girsanov bound for the hitting density of the rim); Lemma E; Lemma W; Proposition A
+(E_{r_0}[(t − τ_{r_1})^{−1/2}; τ_{r_1} < t] ≤ 25γ^{1/4}); **Theorem P** (radial data, t ≥ 1: sup_{|x|≤r_1} P_t ρ_0 ≤ 320 + 34γ^{1/4}; unconditional
+320 + 2.6γ^{1/2}); Theorem P′ (boundary layer of width ≍ γ^{−1/2}); **Corollary LB** (exact order γ^{1/4} on the plateau); Corollary D (delay
+coefficient ½ log γ, granting Remark rem:route). Conditional/numerical: Lemma F, (F2) for x > 2(μ+1), local estimates (L)(ii), (iii), and the full
+bound sup_{t≥1}‖P_t‖^rad ≲ γ^{1/4}.
+- Hostile audit B (bc-305bc066…, `audit_hostile_B.md`, md5 ff3deb000618d17bc4830122f672d412), finished 01:54 PT: no fatal or serious error. Theorem K
+  VALID, uniform in γ > 0 (a standard one-ball resistance estimate, new only for this problem); Lemmas E, W VALID; Lemma H VALID WITH FIXES (0.305 →
+  0.307); Proposition A VALID WITH FIXES (0.62 → 0.606, 0.91 → 0.931; total 22.2γ^{1/4} < 25γ^{1/4}); Theorems P, P′ and Corollary LB VALID; Corollary
+  D VALID WITH FIXES (relies on rem:route as labelled; "nonnegative data"); conditional items not used in any proof (four places understate what
+  Lemma F still needs). Independent numerics confirm every inequality with wide margins.
+- Blind reconstruction B, level 3 (bc-fe987440…, `blind_reconstruction_B.md`, md5 aeae89b669cca3425cb480838eec303a), finished 03:21 PT, from
+  `blind_statements_B.md`: R1 (Theorem K) proved as stated for all γ > 0 (numerically the true kernel is about a quarter of the bound); R2
+  (Theorem P) proved with better constants (plateau ≤ max{320, 5.1 + 7.0γ^{1/4}}, hitting-time bound 5.2γ^{1/4}; the unconditional 320 + 2.6γ^{1/2}
+  holds); R3 (Corollary LB) proved in a stronger form (from γ ≥ 10⁸ with constant 4.9·10⁻³). None false.
+
+## Coordinator's verdict, second pass (03:23 PT)
+**VERIFIED (hostile audit + blind reconstruction):** **Theorem K** — Problem prob:kernel has a positive answer: e^{H(0)}q_u(r_1, r_1) ≤ 16 + 4√2u^{−1/2}
+for all u > 0, uniformly in γ > 0 (and the bound for x ≤ r_1); **Theorem P** — for radial probability densities and t ≥ 1, the plateau supremum is
+at most 320 + 34γ^{1/4} (unconditionally 320 + 2.6γ^{1/2}); **Corollary LB** — for suitable radial data the plateau supremum is ≳ γ^{1/4}T^{−1/2},
+so the plateau rate is exactly γ^{1/4}. Hostile only (valid): Theorem P′ (boundary layer), Lemmas H, E, W, Proposition A (with constant fixes),
+Corollary D (delay coefficient ½ log γ, granting the paper's Remark rem:route; nonnegative data). The blind's better constants are blind-only.
+NEW AS FAR AS WE CAN TELL (the resistance estimate is standard; its use here is new). **N178 stays PARTIAL (stronger):** the full bound
+sup_{t≥1}‖P_t‖^rad ≲ γ^{1/4} deeper in the annulus (Lemma F, local estimates), non-radial data and Problem prob:delay remain open. Paper: version 2
+of `paper/chemotaxis-bound/`.

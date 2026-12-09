@@ -1,3 +1,4 @@
+STATUS (2026-12-09 03:22 PT): VERIFIED (hostile + blind), second pass: Problem prob:kernel answered (γ-uniform rim bound, Theorem K); plateau supremum ≤ 320 + 34γ^(1/4) for radial data and exact order γ^(1/4) (Theorem P, Corollary LB) (AUDIT.md). N178 PARTIAL; full annulus bound, non-radial data and prob:delay open.
 # Target chemotaxis-bound — γ-free L¹→L^∞ bound for the flat-top Fokker–Planck flow (P126-Q2, main) and sharpness of τ_C (P126-Q1, secondary)
 
 Status: literature verdict STILL OPEN for both (catalog/openness/F_operators_pde.md, blocks P126-Q1/Q2).
