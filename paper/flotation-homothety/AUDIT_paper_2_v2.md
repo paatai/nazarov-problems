@@ -455,3 +455,75 @@ Also record R1 among the version-2 changes.
 - R1 corrects a false side remark that M > 8 is needed (M = 8 also works), together with the two "m < 9 open" statements that
   rest on it.
 - Build, metadata, numbering, credits, bibliography and the name scan are clean.
+
+---
+
+## Confirmation round (version 2, revision 1)
+
+**What was checked**
+- Revision: commit 914bc551.
+- md5 checked:
+  - `main.tex` 1b12e5b8b302a2c87c28ec92af044cb5 (match, 990 lines);
+  - `main.pdf` b735ff4080ed49bac4fbb146d51a9540 (match, 22 pp.);
+  - `code/constants_local.py` 4cc6249f91f81a5122016db47ca1a937 and `code/constants_local_output.txt`
+    af1135098e98a8ee0fb8fd0ec9756f2e (both as stated in `REVISIONS.md`);
+  - the three version-1 files in `code/` are unchanged.
+- Read: `REVISIONS.md` "Version 2, revision 1"; `git diff c2d59a59 914bc551` for `main.tex` (word diff) and for `code/`; in
+  `STATUS.md` only l. 548, l. 660 and a grep for "M > 8"/"m < 9". The other auditor's report was not opened.
+
+**(1) R1 is correctly applied, and there is no overclaim**
+- The diff consists of seven single-line replacements: l. 50, 153, 747, 857, 914, 920, 930. The file still has 990 lines, as
+  `REVISIONS.md` says.
+- R1 texts:
+  - l. 914 is my R1(a) text verbatim;
+  - l. 920 ("Any $m<8$") and l. 930 ("with $m<8$ (in particular $m=2$)") are R1(b) and R1(c) verbatim;
+  - `STATUS.md` l. 548 is R1(d) verbatim.
+- No "M>8" or "m<9" remains in `main.tex`. The only mention of C⁸ is l. 914. The STATUS lines that still contain these strings
+  are records of the change.
+- Consistency with the main results:
+  - Theorem 1.5, Corollaries 1.6–1.7, the abstract, §1.3 and §1.6 keep C⁹, which is weaker than what the proof gives.
+  - The C⁸ statement appears only in §6.5, as a consequence of Lemma 5.7 with M = 8. It agrees with my re-derivation (C6, D5):
+    constant 8(2 + ¼) = 18, Step C a ≤ 324·C_F·Γ·a, 324·1416·2·10⁻⁶ = 0.917568 < 0.92, threshold 1/(324C_F) = 2.1809·10⁻⁶.
+    Lemma 5.6 (M ≥ 4), Lemma 5.7 (M ≥ 5) and Corollary 1.4 (m ≥ 2) all cover the case 8.
+  - The remaining statements are mutually consistent: Problem 6.4 (C²), "Any m < 8 would be of interest", the final summary
+    ("m < 8 … remain open") and the abstract ("local rigidity in C² instead of C⁹ … remain open").
+
+**(2) The other changes are correct against my own re-derivation**
+- Abstract, l. 50: my O4 text. Correct: Corollary 1.7 is Theorem 1.5 + [ANRSY, Theorem 1.1], and Corollary 1.6 is Theorem 1.5 +
+  Corollary 1.4, i.e. "the first result".
+- §1.4, l. 153: "λ⁻²m_k ≥ 16/π² for |k| ≥ 6". Correct, as in Lemma 5.4(b); m_{±2} = 0, and these modes are removed by the
+  normalisation.
+- Remark after Lemma 5.5, l. 747: my O3 text. Correct: within Lemma 5.5 only (b) uses the solution property, and (b) is used
+  only in the proof of (c). Scoping the sentence to the lemma is accurate, since Step A uses Φ_λ ≡ c directly.
+- Proof of Corollary 1.7, l. 857: I = [min{D₀, 2/5}, 23/50]. For D₀ ≤ 23/50 this is a non-degenerate compact subinterval of
+  (0, ½) and contains [D₀, 23/50], so the rest of the proof is unchanged and correct.
+- `code/constants_local.py`: only additions. The new checks are right: Cint8 = 18 and 18² = 324 exactly, the exact rational
+  inequality 324·1416·2/10⁶ < 92/100 < 1, and threshold8 > 2·10⁻⁶. The docstring describes them accurately.
+- Not adopted: O1 (those statements remain true), O2 (it would change the stated results) and O5 (cosmetic). The reasons are
+  acceptable. O6 asked for no change.
+
+**(3) Build, metadata, author line, acknowledgment, code**
+- Fresh build in `/tmp/a2v2r1build` (only `main.tex` copied): four passes of `pdflatex` at nice 10 under timeout 600, all exit 0.
+  The log has no warnings, no undefined references or citations, no over- or underfull boxes and no rerun request; the only
+  matches are package names.
+- PDF comparison: same size (585090 bytes), 22 pages, 66 differing bytes, all inside /CreationDate, /ModDate and /ID.
+- A second fresh build with `SOURCE_DATE_EPOCH=1796774703 FORCE_SOURCE_DATE=1` has md5 b735ff40…, byte-identical to the
+  committed `main.pdf`.
+- Numbering: the 68 `\newlabel` entries (number and page) are identical to those of the audited version, which I rebuilt fresh
+  from c2d59a59 in `/tmp/a2v2r1old`. The PDF text contains no "??".
+- `pdfinfo`: the title is unchanged; author "Curated by Paata Ivanisvili"; Subject, Keywords, Creator and Producer are empty.
+- The author line (l. 44) and the acknowledgment (l. 932–933) are unchanged. The acknowledgment is still the only place where
+  tools are named.
+- Name and e-mail scan of `main.tex`, the PDF text and the two changed code files: the only hit is the acknowledgment line.
+- `code/` rerun from a /tmp copy at nice 10:
+  - `constants_local.py` output is byte-identical to `constants_local_output.txt` and ends "all checks passed". This includes
+    the three M = 8 checks and 324·C_F·2·10⁻⁶ = 0.9170331053.
+  - `test_radon.py` output is byte-identical to `test_radon_output.txt`.
+
+**Remark (records only, not blocking).** `REVISIONS.md` quotes the other audit as giving the survey's series volume as 33.
+`STATUS.md` l. 660 and my sources (an author's CV and the Feb 2026 Concordia thesis) say 32. The paper does not cite the survey,
+so this matters only for the future re-check of the survey.
+
+**Verdict (confirmation round): PASS.** R1 is applied exactly, and the C⁸ remark is correct and consistent with the C⁹
+statements, with no overclaim. The four optional corrections and the code additions are correct. The build, metadata, author
+line, acknowledgment and code reruns are clean.

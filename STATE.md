@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 16:14 PT (= 00:14 UTC; hour ~69 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 16:17 PT (= 00:17 UTC; hour ~69 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -619,7 +619,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   hostile-only, Remark 6.5 (m = 5) single-source, unread 2026 survey); v2 paper audit 1 (15:49 PT): PASS WITH
   FIXES, 1 required (§6.5: the proof also closes at M = 8, so "m < 9" → "m < 8" at l. 914, 920, 930); the survey is not yet released (due April 2027);
   v2 paper audit 2 (15:56 PT): PASS WITH FIXES, the same single fix (exact texts); v2 revision 1 done (16:12 PT; md5 1b12e5b8… / b735ff40…; 22 pp.;
-  results also hold in C⁸, "m < 8"); confirmations by both v2 auditors running; sheets synced);
+  results also hold in C⁸, "m < 8"); confirmation by v2 auditor 2: PASS (16:16 PT); by v2 auditor 1 running; sheets synced);
   N068 configuration Θ (skeleton-topology constructor_B.md; bc-c7aee015…; done 14:20 PT: Θ certified to occur with positive probability, computer-assisted
   (Arb, degree-199 real polynomial; answers [Iva1, Q12.4] negatively; NSV Q12.5 open); hostile B (15:06 PT): VALID WITH FIXES, certification
   trustworthy (code fixes: w(s₂) from Arb, P₁ in the distance check, exact box_in_disk); independent re-certification (15:16 PT): VALID (own disk
