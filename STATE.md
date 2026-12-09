@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-09 11:35 PT (= 19:3x UTC; hour ~88.5 of 135). Checkpoint 11:30 PT: nothing stalled (remote has no new commits; README intro already in build_index.py); twenty-seventh wave launched (N029, N190).
+Last updated: 2026-12-09 11:35 PT (= 19:35 UTC; hour ~88.5 of 135). Checkpoint 11:30 PT: nothing stalled (remote has no new commits; README intro already in build_index.py); twenty-seventh wave launched (N029, N190).
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -1244,7 +1244,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   any Banach space T_m(3)e^(−dt/2) (Thm 3.5); large time e^(−d(t−t_p)) KNOWN. [numerical] no counterexample n ≤ 12; symmetric worst case d ≍ n,
   W_6/d = 0.367 at n = 1600. Missing lemma (L1): ‖Δg‖_p ≤ (1−c)n‖g‖_p for deg g ≤ εn. Blind statements A (R1–R9) written; hostile A and blind A launched.
 
-## Twenty-seventh wave (launched 2026-12-09 11:3x PT; ~3 h time box, ≤ 2 cores at nice 10, save within 20 min; both STILL OPEN, never attempted)
+## Twenty-seventh wave (launched 2026-12-09 11:35 PT; ~3 h time box, ≤ 2 cores at nice 10, save within 20 min; both STILL OPEN, never attempted)
 - uncentered-maximal-dimension (N029 = P107-Q1, dimension dependence of A(n,p,λ) − 1): note-writer + constructor A (bc-d423204c…): numerics for
   cube/ball uncentered operators as n grows (decide decay vs dimension-free), then dimension-free lower bounds (all f, or indicators / radial /
   cube-symmetric / products), constructions, quantitative λ → 0.
