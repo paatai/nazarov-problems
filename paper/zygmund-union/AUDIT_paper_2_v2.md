@@ -293,3 +293,24 @@ seconds". The script md5 values match `STATUS.md`.
 | `check_splittings.py` | `check_splittings.txt`: splitting counts (DFS over Sidon sets), every step of the hand proof |
 | `check_inertia.py` | `check_inertia.txt`: witness properties, both paddings for three witnesses, rigorous inertia brackets, negative controls |
 | `check_twoscale.py` | `check_twoscale.txt`: Proposition 10.5 Steps 1–2, counts of Steps 2 and 5, the E_D arc count |
+
+## Confirmation round (version 2, revision 1)
+
+**Verdict: PASS.**
+
+- Object: source commit 3d86b0c2. `main.tex` md5 `0b970c85efea48986cb32ca8106703ac`, the same in the working tree and
+  in the commit. `main.pdf` md5 `c4e430969a983b4ad85a528102bd7c74` (working tree, not committed).
+- **R1 is resolved verbatim.** `git diff c0d0f834 3d86b0c2 -- paper/zygmund-union/main.tex` (text only) changes a
+  single line, line 750. A word-level diff shows exactly one change on it: "special case:" → "simplification:". The
+  new sentence reads "By Lemma~\ref{lem:padding} it is not a simplification: it is equivalent to (S) for all pairs …".
+  The old string no longer occurs. The file still has 786 lines.
+- **Nothing else changed in `main.tex`.** The commit also adds the two audit reports, the scratch directories and
+  entries in `REVISIONS.md` and `STATUS.md`. `REVISIONS.md`, "Version 2, revision 1", describes the change accurately.
+  My `AUDIT_paper_2_v2.md` and `code_audit2_v2/` in the commit are identical to what I wrote.
+- **Rebuild.** `main.tex` was extracted from 3d86b0c2 into `/tmp/zu_a2v2/build_r1` and built with `pdflatex` three
+  times. Every pass exits with 0. The log has no warnings, no undefined references or citations, and no overfull or
+  underfull boxes; the only text match is the `infwarerr` package banner. The output contains no "??".
+- **Result.** 22 pages. Author "Curated by Paata Ivanisvili", with Creator and Producer empty, on both the fresh PDF
+  and the working-tree `main.pdf`. The numbering is unchanged (Lemma 10.1, Proposition 10.3, Proposition 10.5,
+  Remark 10.10, §11).
+- The optional suggestions O1–O9 were not applied. That is fine, since none was required.

@@ -290,3 +290,35 @@ mention (see O8).
 - The log contains no warnings, undefined references, or overfull or underfull boxes.
 - The PDF has 22 pages, with Title "On Nazarov's question about unions of two Zygmund spectra".
 - The working-tree `main.pdf` also has 22 pages and the same metadata. PDFs were not diffed or text-processed.
+
+## Confirmation round (version 2, revision 1)
+
+**Verdict: PASS.**
+
+**Object.**
+- Source commit 3d86b0c2.
+- `main.tex` md5 0b970c85efea48986cb32ca8106703ac, the same at the commit and in the working tree.
+- `main.pdf` md5 c4e430969a983b4ad85a528102bd7c74. This is the uncommitted working-tree file; it was not modified.
+
+**R1 is resolved.**
+- `git diff c0d0f834 3d86b0c2 -- paper/zygmund-union/main.tex` changes one line: l. 750, in §11.
+- The word diff is exactly "special case:" → "simplification:", which is R1 verbatim.
+- The sentence now reads "By Lemma~\ref{lem:padding} it is not a simplification: it is equivalent to (S) for all pairs with
+  $R(\Lambda_1)\le1$ and $R(\Lambda_2)\le2$, …". This is consistent with §1.5 (l. 158), §9 (l. 567) and Remark 10.2(3) (l. 637).
+
+**Nothing else changed.**
+- No other line of `main.tex` differs.
+- `code/` is unchanged between c0d0f834 and 3d86b0c2, so the first-round reruns and certificates still apply.
+- The commit's other files are the two audit reports, their scratch directories, `STATUS.md` (status line) and `REVISIONS.md`. The
+  new `REVISIONS.md` section "Version 2, revision 1" describes exactly this one change.
+- The author line, `pdfauthor` and the acknowledgment lie outside the diff and are unchanged.
+- The optional suggestions O1–O8 were not applied; none was required.
+
+**Fresh build.**
+- Built in `/tmp/audit1v2/build_v2r1_confirm` from `git show 3d86b0c2:paper/zygmund-union/main.tex`: three `pdflatex` passes, all
+  with exit code 0.
+- The log has no warnings, errors, undefined references, or overfull or underfull boxes. The only case-insensitive match for
+  "warning" is the banner of the `infwarerr` package.
+- The PDF has 22 pages, with Title "On Nazarov's question about unions of two Zygmund spectra", Author "Curated by Paata Ivanisvili",
+  and empty Creator and Producer.
+- The working-tree `main.pdf` has 22 pages and the same metadata. PDFs were not diffed or text-processed.

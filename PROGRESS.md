@@ -794,3 +794,4 @@
 - 2026-12-09 03:24 PT — lattice-lebesgue (N223): constructor B2 refutes the paper's missing lemma ML-B and proves the ln²N bound for unions of convex sets and rectilinear sets (unaudited); hostile audit and blind reconstruction launched.
 - 2026-12-09 03:47 PT — random-sparse-zygmund (N233): second pass VERIFIED (hostile + blind) — fixed sets uniformly, polynomial families, bounded-rank Bohr-type sets (the paper's open test family settled); N233 stays partial (stronger).
 - 2026-12-09 03:52 PT — mps-inequality (N138): paper version 2 FINAL (17 pp.; two-block sets, protected lattice runs) after two independent paper audits and one revision round.
+- 2026-12-09 03:58 PT — zygmund-union (N132): paper version 2 FINAL (22 pp.; Lemma D, Proposition F, Proposition C) after two independent paper audits and one revision round.

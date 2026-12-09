@@ -1,6 +1,6 @@
 # Status — paper/zygmund-union
 
-**Version 2, revision 1 — awaiting confirmation by both paper auditors (2026-12-09 03:56 PT; both audits PASS WITH FIXES with the same single required fix, §11 "not a special case" → "not a simplification"; `main.tex` md5 0b970c85efea48986cb32ca8106703ac, `main.pdf` md5 c4e430969a983b4ad85a528102bd7c74, 22 pp.; see REVISIONS.md). History: Version 2: draft (awaiting two paper audits).** Version 1 (16 pp.; `main.tex` md5 5e65a451…, `main.pdf` md5 db063645…) is FINAL;
+**FINAL (version 2; 2026-12-09 03:58 PT). Version 2, revision 1 passed both paper audits: audit 1 (`AUDIT_paper_1_v2.md`) PASS WITH FIXES → confirmation PASS; audit 2 (`AUDIT_paper_2_v2.md`) PASS WITH FIXES → confirmation PASS (the same single fix in §11). `main.tex` md5 0b970c85efea48986cb32ca8106703ac, `main.pdf` md5 c4e430969a983b4ad85a528102bd7c74, 22 pp. History: Version 2: draft (awaiting two paper audits).** Version 1 (16 pp.; `main.tex` md5 5e65a451…, `main.pdf` md5 db063645…) is FINAL;
 its record is kept unchanged in the section "Version 1 (FINAL)" below. Version 2 is written in place (`main.tex`, `main.pdf`). No git
 writes were made.
 
