@@ -763,3 +763,4 @@
 - 2026-12-08 19:27 PT — rademacher-exponent (N080): third pass VERIFIED (hostile + blind) — exponent 2, sharp, for product sets via a new Turán lemma for distances to a subspace; N080 stays partial (stronger).
 - 2026-12-08 19:45 PT — ad-regular-zbar-kernel (N053): constructor B claims no SSC self-similar counterexample exists (any similarities; all kernels in the span, incl. all k_t); hostile audit and blind reconstruction launched.
 - 2026-12-08 20:00 PT — bounded-onb-exponentials (N187): constructor B proves a 3.31-good pair for a point of multiplicity n plus one point (unaudited); hostile audit and blind reconstruction launched; two-cluster problem still open.
+- 2026-12-08 20:31 PT — checkpoint; bounded-onb-exponentials (N187): third pass launched on the separated two-cluster regime.
