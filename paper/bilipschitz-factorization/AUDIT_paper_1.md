@@ -405,3 +405,137 @@ Below are the checks for the priority items, followed by the rest.
     table agrees to the three printed decimals.
   - The claim that B(ν_Nχ)(z₀) equals (1.6) for radial χ follows from writing χ = ∫₃⁴(−χ′(r))𝟏_{D(0,r)}dr and the
     independence of B_{D(0,r)}ν_N(z₀) from r (Theorem C).
+
+## Confirmation round (revision 1)
+
+- Revision 1, commit cf5e1ae3. md5 checked at the start (2026-12-08 23:35 UTC) and at the end (23:59 UTC) of this
+  round: `main.tex` bb57264343313c659bc6147d7f6b4f2d, `main.pdf` 44f71c04b8b846f7b684dd492b1e0486, both as stated, and
+  the PDF has 14 pages. There is no committed change to the paper directory after cf5e1ae3.
+- Read: `REVISIONS.md` and `git diff c57f9973 cf5e1ae3 -- main.tex` (18 insertions, 9 deletions). I did not read the
+  second audit's report beyond what `REVISIONS.md` quotes, and I did not read `code_audit2/`.
+- All scratch work of this round is in a uniquely named /tmp directory. The only file edited is this report.
+
+### Verdict: PASS
+
+R1–R4 are applied correctly, including the merged R3/O2 text. Every other change is correct and adds no error or
+overclaim. The table is now preceded by an accurate statement of its grid dependence and is still presented as evidence
+only; finer grids that I ran confirm that statement. The build, metadata, author line, acknowledgment and code reruns are
+clean. No required fix remains.
+
+### (1) Required fixes R1–R4
+
+- **R1** (abstract, l. 51): the new parenthesis is present verbatim, and "the phase … is forced" no longer appears in
+  the paper.
+- **R2** (l. 150): present verbatim.
+- **R3 merged with O2** (l. 171). R3's wording is kept ("is classical (…; see, e.g., [AM], …); it is used in [NPS,
+  proof of Lemma 3.4] (see also [LMNN, …])"). The O2 additions are correct:
+  - [BN] and [Bo] are now cited directly. The former second citation of [AM] is merged into the first and describes
+    [AM] accurately (critical points of solutions of elliptic equations in divergence form in the plane).
+  - The Nadirashvili sentence is accurate. On p. 4 of arXiv v2 (the sentence lies between the page-3 and page-4 markers
+    of the PDF text), NPS describe how {f_λ > 0} is carried to {u > 0} by a K-quasiconformal homeomorphism and add "This
+    idea is borrowed from Nadirashvili's paper [N]". Their [N] (Ann. Inst. Fourier 41 (1991), 259–265) is the new [Na].
+  - The sentence on the similarity principle is split off but otherwise unchanged.
+  - Bibliography. [Na] agrees with Crossref for doi:10.5802/aif.1256 (title, author, journal, volume 41, issue 1, pages
+    259–265, year 1991). [BN] agrees with an independent reference list (arXiv:1004.4527, ref. [9]: Trieste 1954,
+    proceedings 1955, pp. 111–140), which also attributes the reduction to Bers–Nirenberg and Bojarski. [Bo] agrees with
+    MR0106324 (Mat. Sb. (N.S.) 43(85) (1957), 451–503) and with published citations of the English translation as
+    Report 118 of the Department of Mathematics and Statistics, University of Jyväskylä, 2009. The three entries are in
+    alphabetical order and all are cited, and the log reports no undefined citations.
+- **R4** (Remark 8.2): present verbatim. The sentence is on l. 509; my R4 said l. 508, the line of `\begin{remark}`.
+
+### (2) Other changes
+
+- **Abstract (O1).** "The first of our two proofs rests on a residue formula" is correct: the second proof (§7.3) uses
+  neither Theorem B nor Theorem C.
+- **§1.2, range of q (second audit's R2).** This change is correct and fixes a real gap that I had missed. In revision 0,
+  Definition 1.3 required a positive solution of (1.1), and (1.1) contains ‖q‖ < ε₀, so for |λ| ≥ ε₀ Theorem A used NPS
+  maps outside their definition (e.g. I₀ for λ < 0, J₀ for λ close to j²₀,₁). I rechecked every use of q:
+  - Lemma 3.1, Theorem D, Remark 3.3, Propositions E and F, Theorems A–C and the lemmas of §§6–7 need only q smooth and
+    bounded.
+  - Proposition F's existence clause has its own condition ‖q‖ < j²₀,₁, and Remark 7.6 has its own hypothesis
+    |φ−1| ≤ C‖q‖ ≤ ½.
+  - Smallness enters only through [NPS, Lemmas 3.3 and 3.4], (BL)–(C¹), Proposition 8.1, Problems 1–2 and Remark 8.2,
+    which uses the φ of [NPS, Lemma 3.3].
+
+  Theorem D and Proposition F are stated in §1.3 with "(1.1)", but the first clause of the new sentence ("is used only
+  in …") makes clear that the condition is not needed there.
+- **(S6), Mori (second audit's R1).** Correct. Mori's theorem gives the upper bound for K-quasiconformal self-maps of 𝔻
+  that fix 0. Applied to h⁻¹, it gives |z₁−z₂| ≤ 16|h(z₁)−h(z₂)|^{1/K}, which is the stated lower bound with 16^{−K}.
+  The old lower bound (1/16)|z₁−z₂|^K is false for K > 5: as z₁ = −z₂ tends to the boundary it would exceed diam 𝔻 = 2.
+  The change therefore removes a false statement. Only the upper bound is ever used: Proposition 8.1 (l. 479) applies it
+  to h and h⁻¹, and with r₂ = 32^{−K₀} and r₃ = (r₂/32)^{K₀} it still gives 16r₂^{1/K₀} = ½ and 16r₃^{1/K₀} = r₂/2.
+- **Lemma 2.2(a) (my O4 merged with the second audit's O4).** Correct, and it proves exactly the statement (holomorphy
+  into L²(ℂ) with derivative Bν at b = 0):
+  - ‖νBf‖₂ ≤ ‖f‖₂ gives ‖(νB)^jν‖₂ ≤ ‖ν‖₂, so the series is an L²-valued power series of radius at least 1.
+  - For p > 2 with |b|‖B‖_p < 1, the L^p sum, which is supported in D(0,R₀), equals the L² sum. This identifies σ_b
+    with the function of (S3).
+  - B is bounded on L², so ∂_zΦ_b − 1 = Bσ_b is holomorphic as well.
+- **Remark 3.3(b) (my O5, in the second audit's text).** (k_φ+ε)/(1−ε) < 1 holds exactly when ε < (1−k_φ)/2. Correct.
+- **Remark 8.2 (my O3, in the reviser's wording).** Correct.
+  - The renormalized blow-ups differ from those of Lemma 7.3(b) only by the factor λ_δ⁻¹, which does not change the
+    Beltrami coefficient. So the limit satisfies H̃_z̄ = bν_N H̃_z with |bν_N| = β, and it is K-quasiconformal with
+    K = (1+β)/(1−β).
+  - Quasisymmetry, together with H̃(0) = 0 and max_{|ζ|=1}|H̃| = 1, gives min_{|ζ|=4}|H̃| ≥ c(K).
+  - Koebe's theorem, applied to g composed with a Riemann map of Φ_b(D(0,4)), together with |Φ_b(z) − z| ≤ C from
+    (S3), bounds |g′(Φ_b(0))| from below.
+  - The remark remains explicitly a sketch of a missing step.
+- **§9(d), new sentence (from the grid script).** Its numbers agree with `code/beltrami_fft_grid_output.txt` and with my
+  rerun:
+  - the largest change 2048² → 4096² is 5.1·10⁻⁴ for N ≤ 16 (stated "less than 6·10⁻⁴") and 3.0·10⁻³ for N = 32
+    (b = 0.3);
+  - the largest change 1024² → 2048² is 6.1·10⁻² (N = 32, b = 0.6), stated as "up to 6·10⁻²", a one-digit rounding.
+- **Unchanged.** Every theorem statement, every proof except Lemma 2.2(a), the table, the author line and the
+  acknowledgment are as in revision 0. `REVISIONS.md` item 13 concerns only `STATUS.md`, which is not part of the paper
+  and which I did not check.
+
+### (3) Precision of the table
+
+- The table is unchanged. Its D(b) entries are the 2048² values rounded to three decimals; I checked every entry against
+  the grid output. The "first order" columns are exact values of Re(b f′(0)), with f′(0) = 1 − H_N + 1/(N(N−1)) = −1,
+  −1.7, −2.3766 and −3.0575 for N = 4, 8, 16, 32.
+- N ≤ 16: the 4096² values differ from the table by at most 5.1·10⁻⁴, so the third decimal is right to within one unit.
+- N = 32: the grid sequence is not monotone. For b = 0.3 the values on 1024², 2048² and 4096² are −0.87434, −0.87961 and
+  −0.87661. For b = −0.6 the change 2048² → 4096² (2.4·10⁻³) is larger than the change 1024² → 2048² (6.3·10⁻⁴). The
+  2048²-to-4096² change alone therefore does not bound the error, so I ran finer grids myself (same solver, same box,
+  2 threads):
+
+  | b | table (2048²) | 4096² | 6144² | 8192² | largest difference from table, 4096²–8192² |
+  |---|---|---|---|---|---|
+  | 0.3 | −0.880 (−0.87961) | −0.87661 | −0.87695 | −0.87694 | 3.0·10⁻³ |
+  | −0.3 | 0.959 (0.95929) | 0.96048 | 0.96068 | 0.96073 | 1.4·10⁻³ |
+  | 0.6 | −1.688 (−1.68793) | −1.68809 | −1.68887 | −1.68769 | 9.4·10⁻⁴ |
+  | −0.6 | 1.998 (1.99801) | 2.00043 | 1.99989 | 2.00006 | 2.4·10⁻³ |
+
+  The values on the three fine grids agree to within 5.4·10⁻⁴ (1.2·10⁻³ for b = 0.6), and every N = 32 table entry is
+  within 3.0·10⁻³ of all of them. So the paper's "up to 3·10⁻³ for N = 32" is representative of the actual error. The
+  third decimal of the N = 32 row is off by up to 3 units, while the row rounded to two decimals agrees with the
+  finer grids.
+- Assessment. In revision 0, the N = 32 row carried one more digit than it supports. The paper reported only the
+  1.3·10⁻³ error of the linear coefficients, not the grid dependence of D(b). Revision 1 adds, directly before the table,
+  the sentence on grid dependence that the confirmation request names as a minimal fix. §9 still says that the scripts
+  are evidence only and that no proof uses them, and no other passage presents the numerics as more than numerical
+  checks (the outline in §1.6 only says "Section 9 lists numerical checks"). The only conclusion drawn
+  from the table, that D(b) grows roughly like |b| log N as the first-order value does, is unaffected by errors of order
+  10⁻² (successive rows differ by 0.2–0.4). No further fix is required.
+
+### (4) Build, metadata, writing rule, code
+
+- **Build.** Fresh build of `main.tex` in a new uniquely named /tmp directory: four LaTeX passes (nonstopmode,
+  halt-on-error, nice 10, timeout 600), all exiting with 0. `main.log` has no errors, warnings, undefined references or
+  citations, overfull or underfull boxes, or rerun requests; the only pattern match is the `rerunfilecheck` banner. The
+  PDF has 14 pages and 447820 bytes. After neutralizing the two date strings and the /ID array, the fresh PDF is
+  byte-identical to the committed `main.pdf`, and the extracted texts are identical.
+- **Metadata.** Title "The quasiconformal factorization of Nazarov-Polterovich-Sodin is not uniformly bi-Lipschitz",
+  Author "Curated by Paata Ivanisvili", Creator and Producer empty, for both the fresh and the committed PDF.
+- **Author line and acknowledgment.** The author line (l. 44) is unchanged, `\author{\NoCaseChange{Curated by Paata
+  Ivanisvili}}`. The acknowledgment (l. 534–535) is unchanged and is still the only mention of software tools in
+  `main.tex` and in the PDF text; the only other hits of my name search are "Mathematical" in two bibliography entries.
+  `main.tex` contains no at-sign, and the new text contains no company names and no e-mail addresses.
+- **Code reruns** (2 threads, nice 10, timeout 600). I ran them from a copy of `code/` in /tmp, so nothing was written
+  to `code/`.
+  - `residue_formula.py` (6 s), `pv_quadrature.py` (45 s) and `beltrami_fft.py` (125 s) exit with 0, and their outputs
+    are identical to the committed ones except for the runtime lines. `exact_models.py` (2 s) is byte-identical. These
+    four scripts and their outputs are unchanged since revision 0.
+  - `beltrami_fft_grid.py 4 8` (285 s) and `beltrami_fft_grid.py 16 32` (200 s), the two documented commands, exit with
+    0, and their combined output is identical to `code/beltrami_fft_grid_output.txt` except for the runtime lines.
+- This section names no company or product and contains no e-mail address.

@@ -111,3 +111,12 @@ configuration of three points is Morse–Smale** (removes the conditional status
 theta for N = 3), reduced to Statement B (B ⇔ B′ ⇒ C; C ⇔ B on Ω ∖ E), and N ≥ 4. N069 stays PARTIAL (stronger). Next: version 2 of
 `paper/sphere-skeletons/` with a section on N = 3, then two paper audits.
 
+
+## Constructor C (Statement B on parts of Ω; finished 2026-12-08 16:03 PT; `constructor_C.md`, md5 see git) — recorded by the coordinator (not audited)
+Statement B proved on two explicit parts of Ω (unaudited): 2514 parameter boxes in the coordinates (k = w_cρ², log ρ), computer-assisted (Lemma C1: one
+barrier polygon implies c ∈ Ω and B; each polygon checked in ball arithmetic and re-verified independently by the constructor, 0 failures; about 78% of
+Ω by volume, numerical estimate), and an explicit neighbourhood of the ideal point (ρ ≥ √10, Re(e^{−iπ/3}k) < 1/4 − ε) via the blow-up model with error
+bounds. Not covered: a neighbourhood of the fold Σ₀ (no finite barrier cover can reach it — proved), the thin strip ρ < 0.8, parts near the wall Π₀ and
+the collision boundary. Missing lemma: at every fold point the strong-unstable branches end at 1 and ω (numerically at 30 of 30 fold points).
+Decision: not audited — Statement B and Conjecture C remain open, the problem's status and the final version-2 paper are unchanged; the file stays as the
+attack record (an audit would be worthwhile only together with a proof of the fold lemma).

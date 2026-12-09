@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 16:02 PT (= 00:02 UTC; hour ~69 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 16:03 PT (= 00:03 UTC; hour ~69 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -462,7 +462,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper audit 1 (relaunch; 14:58 PT; AUDIT_paper_1.md): PASS WITH FIXES, 4 required ("forced phase" wording in the abstract and after Theorem D;
   the stream-function/Beltrami reduction is classical, not NPS's; a uniformity-in-N quantifier in Remark 8.2). Revision 1 done (15:31 PT; md5 bb572643… /
   44f71c04…; 14 pp.; six required fixes + optional; a new grid check shows the N = 32 table entries vary by up to 3·10⁻³, table unchanged);
-  confirmations by both paper auditors running.
+  confirmation by auditor 1: PASS (16:03 PT; the grid-dependence sentence fixes the table's precision; 8192² runs confirm); auditor 2 running.
 - spherical-harmonic-components (P067-Q14 / N089): limsup n^{-2} max N(g) for nodal components of spherical harmonics (known [1/4, 0.691−δ]).
   Constructor A done (11:50 PT; unaudited; commit 7d33e95, constructor_A.md md5 58db3c21…): Prop 1 (N lower semicontinuous; max N = max over
   nonsingular g of D − 1), Prop 2 (resolution formula), Thm 3 (g near Y_{n,m} has N ≤ m(n−m+1): the EJN count is exactly optimal near separable
@@ -495,7 +495,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Revision 1 done (15:46 PT; md5 ce328ecf… / bb2f2701…; 22 pp.; 9 required + 15 optional; certify_intervals.py: 61 proof checks + 54 supplementary pass,
   output md5 90b7adff…; tightest ratio 0.99736 at (6188, 0.001), audit 2's (2268, 0.002) claim corrected; 17.7039… → 17.7038…); confirmation by auditor 1:
   FAIL (15:56 PT; the paper states c_N ≤ 0.69 / 0.691 − δ, but the known bound is 4/j₀,₁² − δ = 0.6916… − δ (Pleijel/Bérard–Meyer; tiny δ) — exact fixes
-  at l. 46, 73, 897, 899; the catalog block and the N089 sheet corrected the same way); auditor 2's confirmation running; then revision 2.
+  at l. 46, 73, 897, 899; the catalog block and the N089 sheet corrected the same way); auditor 2: PASS (16:03 PT); revision 2 launched.
 - barker-larman-planar (P137-Q5 / N116): the planar Barker–Larman problem. Constructor A done (12:54 PT; unaudited; commit f8c0757, md5 36d60ad3…):
   Thm A (first-variation kernel trivial for irrational / odd-denominator rotation numbers), Prop 2 (reproof of Barker–Larman Lemma 2: equal rotation
   numbers p/N, N even ≥ 4), Thm C (uniqueness near discs with q odd in finite-dimensional classes; ≤ 3 intersection components ⇒ K₁ = K₂), Prop 4
@@ -644,6 +644,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - Checkpoint 16:02 PT: no external commits; uncommitted files all belong to running agents. N191 constructor B intentionally unaudited (no status
   change). New launches: N116 paper writer (paper/barker-larman-planar; bc-ae248ec0…) and N089 constructor B (better constant via other order ratios /
   three scales; bc-cc8c2def…). Never-attempted STILL OPEN problems remain rated low (N053 medium per the catalog; N056 had an unaudited first pass).
+
+- N069 constructor C (16:03 PT): B on 2514 certified boxes (~78% of Ω) and near the ideal point; fold unreachable by finite barriers; B and Conjecture C open;
+  not audited (attack record).
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

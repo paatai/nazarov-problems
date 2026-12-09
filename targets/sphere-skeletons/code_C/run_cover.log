@@ -1,0 +1,20 @@
+level 0: 192 cells, 66 to split, 0s
+level 1: 66 cells, 106 to split, 0s
+level 2: 106 cells, 180 to split, 0s
+level 3: 180 cells, 0 to split, 0s
+slab -1.0 -0.5 exit 0
+level 0: 192 cells, 106 to split, 1s
+level 1: 106 cells, 194 to split, 3s
+level 2: 194 cells, 354 to split, 5s
+level 3: 354 cells, 0 to split, 16s
+slab -0.5 0.0 exit 0
+level 0: 192 cells, 106 to split, 15s
+level 1: 106 cells, 192 to split, 44s
+level 2: 192 cells, 324 to split, 95s
+level 3: 324 cells, 0 to split, 167s
+slab 0.0 0.5 exit 0
+level 0: 192 cells, 108 to split, 11s
+level 1: 108 cells, 196 to split, 32s
+level 2: 196 cells, 328 to split, 68s
+level 3: 328 cells, 0 to split, 121s
+slab 0.5 1.0 exit 0

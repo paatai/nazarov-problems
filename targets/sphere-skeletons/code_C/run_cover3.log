@@ -1,0 +1,20 @@
+level 0: 432 cells, 590 to split, 11s
+level 1: 590 cells, 1076 to split, 35s
+level 2: 1076 cells, 502 to split, 95s
+level 3: 502 cells, 746 to split, 153s
+level 4: 746 cells, 0 to split, 239s
+slab l in [-0.2, 0.0] -> cover_v3_a.txt exit 0
+level 0: 448 cells, 672 to split, 23s
+level 1: 672 cells, 1272 to split, 61s
+level 2: 1272 cells, 520 to split, 124s
+level 3: 520 cells, 824 to split, 224s
+level 4: 824 cells, 0 to split, 346s
+slab l in [0.0, 0.2] -> cover_v3_b.txt exit 0
+level 0: 420 cells, 654 to split, 2s
+level 1: 654 cells, 1210 to split, 7s
+level 2: 1210 cells, 378 to split, 16s
+level 3: 378 cells, 522 to split, 27s
+level 4: 522 cells, 0 to split, 51s
+slab l in [-0.5, -0.2] -> cover_v3_c.txt exit 0
+level 0: 360 cells, 576 to split, 21s
+level 1: 576 cells, 1074 to split, 51s

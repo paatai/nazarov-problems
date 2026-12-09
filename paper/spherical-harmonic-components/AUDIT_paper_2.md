@@ -311,3 +311,165 @@ The five required fixes are:
 
 None of them affects the truth of a main result.
 
+---
+
+## Confirmation round (revision 1)
+
+**Verdict: PASS.**
+- Revision 1 applies all five required fixes correctly.
+- The new script `code/certify_intervals.py` rigorously verifies every numerical inequality used in the proofs. The paper's verification statement matches what it checks.
+- The other changes are correct and introduce no error or overclaim.
+- The fresh build and all six scripts reproduce the committed files.
+
+One non-blocking recommendation remains. A helper in the new script mishandles signs, but this affects no result (CR-1; recommendation CR-O1).
+
+**Files checked.**
+
+| file | md5 | result |
+|---|---|---|
+| `main.tex` | `ce328ecf0a8d1824abc97c69d980093f` | as stated |
+| `main.pdf` | `bb2f2701b1716cc2a0f94e0993d9d63c` | as stated; 22 pages |
+| `code/certify_intervals.py` | `ac3eb5370fad434c16752de6e7b75467` | as in `REVISIONS.md` |
+| `code/certify_intervals.txt` | `90b7adffb4881244a660bd1c2713d50a` | identical to my rerun |
+
+I read the following:
+- `REVISIONS.md`;
+- the word diff of `main.tex` between 634bdbc9 and 836347e1;
+- the diff of `code/`.
+
+I did not read the other auditor's report beyond what `REVISIONS.md` quotes. All scratch work for this round is in `/tmp`. The only change to the repository is this appended section.
+
+### CR-1. Required fixes, and the certification script
+
+**R1–R5.** All are applied as specified.
+- R1: the abstract now says "For every $n\ge1008$ divisible by $28$".
+- R2: my credit text for the band construction is used verbatim. It matches Leydold's thesis, pp. 63–64, as checked in round 1.
+- R3: the label inside the Badger–Jeznach quotation is now "[Ley96]".
+- R4: Remark 8.2 is titled "smaller degrees; numerical", opens with my sentence, and says that (C0)–(C6) hold "numerically".
+- R5: §9 now states that every numerical inequality used in a proof is verified in interval arithmetic, and it lists what is verified. The proofs of Lemmas 6.1 and 7.1 and of Corollary 1.3 point to the script, and the script table has a new row.
+  - The reviser departs from my text in two acceptable ways. First, a single new script certifies everything, instead of my pairing of `constants.py` with a second script. Second, §9 keeps the name of the arbitrary-precision library. My O1 was optional, and the name is a reproducibility statement, as in the project's other papers.
+  - The margin clause was corrected (see CR-2).
+
+**Running the script.** I ran it from a `/tmp` copy at nice 10. It exits 0 with empty stderr. Its output is byte-identical to the committed `certify_intervals.txt`. There are 61 proof checks and 54 supplementary checks, all PASS, as `REVISIONS.md` and the paper say.
+
+**Agreement with my own interval computation.** My computation is `code_audit2/ia_check.txt`, done independently in round 1. The script's enclosures agree with my values to every digit printed by either computation:
+- θ₁ = 0.0970632485134102288184519244857, σ₁ = 5.0615392251009269434 and c₀(1/28) = 0.001082072261694334397979295.
+- Band ratios at n = 1008: (B0) 4.641·10⁻⁵, (B1) 9.843·10⁻¹⁰, (B2) 5.551·10⁻¹⁶, (B3) 6.977·10⁻⁸ and (B4) 1.29·10⁻⁷. Also g_b = 2.0411106, sin θ_c(n/2) = 0.499751861 and r_b = 3.61219536·10⁻⁸.
+- Cap ratios:
+  - at (1008, 0.005), (C1) 0.617516 and (C2) 0.62108;
+  - at (2268, 0.002), (C1) 0.99212283944 and (C2) 0.495915;
+  - at (6188, 0.001), (C1) 0.997362886701 and (C2) 0.435347.
+- ρ⁻: the two values used in proofs are 15.31083348 at n = 2128 and 17.7038914 at n = 2268. The others are 14.9983947 at 2100, 3.513997592 at 1008 and 67.16306144 at 6188.
+- The instances of Remark 8.2: (C1) ratios 0.99885856, 0.99872904 and 0.99891509; ρ⁻ = 15.084812, 15.410143 and 15.736227.
+
+**Why the method is rigorous.**
+- Each inequality is decided by comparing exact rational conversions of the endpoints of outward-rounded enclosures. Exact claims are checked in rational arithmetic.
+- Every decimal literal (0.1, 0.49, 0.495, 0.52, 0.4997 and the values of η) is converted to an interval that contains the exact decimal. I tested each one.
+- arcsin and arctan are bracketed, and each bracket is confirmed with interval sine or tangent, which are monotone on the ranges used. artanh and arccosh are computed with interval logarithms.
+- θ₁ is enclosed by a sign change of S − log 2, which is decreasing by Lemma 4.12(a).
+- I spot-checked the library's interval exp, log, sqrt, sin, cos and tan against 150-digit point values. All 5,400 values lie inside their enclosures.
+
+**Coverage.** My round-1 inventory of numerical inequalities used in proofs is:
+- Lemmas 3.1, 4.4, 4.10(1), 5.1, 5.4, 6.3, 7.1 and 7.3;
+- θ₁ < 0.1, and the admissibility of the three values of η;
+- θ_c(n/2) > 0.52, used in the proof of Theorem 1.1;
+- 2^{−n}n^{−4}√(n+½) < 1, used after Theorem 1.4;
+- (B0)–(B4), g_b ≤ 2.042, sin θ_c(n/2) ≥ 0.4997 and r_b < 10⁻⁷;
+- (C0)–(C6) at N₀(η), and s̲ > 1/28;
+- 1/(4I(0.005)²) < 1008, ρ⁻₂₁₂₈ > 15 and ρ⁻₂₂₆₈ > 17;
+- the integer arithmetic of Corollary 1.3.
+
+The script checks all of them; nothing is missing. In each case, the reduction from all n to the checked point is a monotonicity argument proved in the paper, which I re-derived in round 1. The §9 statement and the new table row describe exactly script groups [1]–[5]. The supplementary group [6] is correctly described as confirming printed digits.
+
+**A latent defect in the script (non-blocking).** The helper `frac`, which underlies `LO` and `HI`, builds a rational number from the endpoint's `man_exp`. In the installed library version (1.3.0), that mantissa is unsigned. So `LO` and `HI` return the absolute value of a negative endpoint, and they map an infinite endpoint to 0. This has two consequences:
+- the guards `assert LO(b) > 0` in `band()` and `cap()`, and the lower range test in `iv_asin` and `iv_atan`, can never fail;
+- a ratio whose enclosure blew up to [−∞, +∞] would print as "ratio <= 0" and pass.
+
+Neither happens in the committed run. I ran two modified copies of the script:
+- a copy that logs every negative or non-finite endpoint passed to `frac` recorded none;
+- a copy whose `frac` keeps the sign and rejects non-finite endpoints produced byte-identical output (md5 `90b7adff…`). In that copy the positivity and range assertions are genuinely in force, and they pass.
+
+So every certified inequality stands. The paper's statement that the script "decides each inequality from the endpoints of outward-rounded enclosures" is true. The fix is recommended so that the script guards itself (CR-O1).
+
+### CR-2. The margin correction and 17.7038…
+
+**My error.** My round-1 report named the wrong point as the tightest margin, in three places:
+- the heading of §C8 ("tightest ratio 0.992");
+- the proposed text of R5;
+- the Verdict ("the tightest is (C1) at (2268, 0.002), with ratio 0.99212283944").
+
+It is the same quantity, (C1), at a different point. (C1) at (6188, 0.001) has ratio 0.997362886701, a margin of 0.26 %. That is tighter than the ratio 0.99212283944 at (2268, 0.002), a margin of 0.79 %. Both values were already in my `ia_check.txt`, and the body of §C8 gives the correct margin of 0.26 %. The error was in naming the location. The reviser's correction is right.
+
+**The paper's new statements.**
+- The proof of Lemma 7.1 gives "at most 0.99213" and "at most 0.99737". Both are valid upper bounds.
+- §9 gives "0.99212…" and "0.99736…". Both are correct truncations.
+- "The smallest margin is that of (C1)" is true over all checked points. Among the 26 checked ratios, the next largest is (C2) at (1008, 0.005), at 0.621.
+
+**17.7038….** The script's enclosure is ρ⁻₂₂₆₈ ∈ [17.70389139, 17.7038914], and my value is 17.7038914. The paper uses "…" after truncated digits (as in 15.3108… and 0.25108207…), so 17.7038… is correct. The old 17.7039… was rounded. The inequality the proof uses, ρ⁻₂₂₆₈ > 17, is unaffected.
+
+### CR-3. The other changes
+
+The diff contains exactly the changes that `REVISIONS.md` lists. I checked each one against the definitions in the paper.
+- **Proposition 7.5, condition (Z).** The new text says "no further zeros within distance π/(n+½) > r_c of the ϑ_i". This is what Lemma 4.8 gives, because consecutive zeros are at least π/(n+½) apart. Condition (C3) gives r_c ≤ π/(4(n+1)) < π/(n+½), and the ϑ_i are all the zeros in I_n. Together these give (Z) as stated in §5.2. The old text ("of I_n") did not follow from Lemma 4.8.
+- **Lemma 7.3.**
+  - The bound θ ≤ θ₁ − n^{−1/2} + r_c holds because Ω_c = [θ_a − r_c, θ₁ − n^{−1/2} + r_c] × ℝ/2πℤ.
+  - The formula r_c = q^{1/2}/(40√(2π)nω) follows from r_c = β′_*/(40√2 n²ω) and β′_* = n q^{1/2}/√π.
+  - Then r_c < n^{−1/2}, because q ≤ 1 and 40√(2π) > 100; the second inequality is certified by the script.
+  - The lower bound θ ≥ arcsin μ′ + η/2 follows from (C0).
+- **Southern cap.** In §5.2, F = A a cos νφ. Condition (aBern), condition (Z) and all quantities in (K1)–(K5) depend only on |A|, |a|, |a′|, the zeros of a, and P. So when t′ < 0, replacing (A, a) by (−A, −a) restores A > 0 and changes nothing else, as the new text says.
+- **Proposition titles.** The internal labels "Lemma T(a)", "Lemma T(b)" and "Proposition C" are gone.
+- **§1.3.** The statement after Theorem 1.1 now restricts to n ∈ 28ℕ with n ≥ 1008, which §§6–8 assume. This removes a slight overstatement.
+- **Lemma 4.4.** The new clause is correct. The proof bounds p′/p between −1/(2 sin θ) and (√A + 1)/sin θ ≤ (n+2)/(2 sin θ).
+- **Remark 4.9.** "Q > (n+½)²" is correct for μ = 0. It no longer uses the k that is defined only inside a proof.
+- **Remark 8.4.** "numerically," is appropriate, because the comparison of c₀(1/(4k)) over odd k is numerical.
+- **Proofs of Lemmas 6.1 and 7.1 and Corollary 1.3.** The new pointers to the script are accurate.
+- **Bibliographic edits.** All four agree with the sources as I checked them in round 1 (§B1, §B3, §B4):
+  - "pp. 22–23" for the Nazarov–Sodin passage;
+  - "[Remark 1.2]" for the Eremenko–Jakobson–Nadirashvili quotation;
+  - the clause on Pleijel's method;
+  - the description of Donnelly's scope.
+- **Code diff.** The changes are label-only. The remark numbers 8.2 and 8.3 now match the PDF, and the "Threshold" line printed by `count.py` is corrected. All outputs reproduce.
+
+I found no new error or overclaim.
+
+### CR-4. Build, metadata, scripts
+
+- **Build.** I ran four passes in a fresh `/tmp` directory, and all four exit 0. The log is clean: there are no warnings, no overfull or underfull boxes, and no undefined references or citations. The only lines that match a warning pattern are package-loading and information lines.
+- **PDF.** The result has 22 pages and the same size as the committed file (488,568 bytes). It is byte-identical to the committed `main.pdf` except for /CreationDate, /ModDate and /ID. The md5 of my build is `345c59286ed8bf4cad9ee95389d7ad70`.
+- **Metadata.** Title is the paper's title and Author is "Curated by Paata Ivanisvili". Creator, Producer, Subject and Keywords are empty.
+- **Author line.** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, unchanged.
+- **Acknowledgment.** Unchanged. It is an unnumbered subsection "Acknowledgments" of one sentence and is the last text before the bibliography.
+- **Name and e-mail scan.** A rescan of the revised `main.tex` found no company or product names outside the acknowledgment sentence, and no e-mail addresses. The other hits are:
+  - the library name in §9 (see CR-1);
+  - a publisher's name in an unchanged bibliography entry;
+  - two false positives inside the word "Mathematical" in book titles.
+
+  The new script and its output name only the scripting language and the library.
+- **Scripts.** I reran all six scripts (`constants`, `band`, `caps`, `count`, `tradeoff`, `certify_intervals`) one at a time at nice 10, in about 12 s in total. Each exits 0 with empty stderr and reproduces its committed `.txt` file byte for byte.
+
+### Recommendation (non-blocking)
+
+- **CR-O1.** In `code/certify_intervals.py`, make `frac` keep the sign and reject non-finite endpoints, so that the positivity and range assertions take effect. For example:
+
+```
+def frac(x):
+    sign, man, exp, bc = x._mpf_
+    if not man and exp:
+        raise ValueError("non-finite endpoint")
+    v = Fraction(int(man)) * Fraction(2) ** int(exp)
+    return -v if sign else v
+```
+
+With this change the output is byte-identical (md5 `90b7adffb4881244a660bd1c2713d50a`), so neither the paper nor `certify_intervals.txt` needs to change.
+
+### Verdict (confirmation round)
+
+**PASS.**
+- All five required fixes are correctly applied.
+- Every numerical inequality used in a proof is rigorously certified by the new script, which I ran and compared with my own interval computation. The paper's verification statement matches the script.
+- The margin correction is right: my round-1 location was wrong, and (C1) at (6188, 0.001), at 0.99736, is the tighter margin.
+- 17.7038… is correct.
+- The other changes are correct, and the build and scripts reproduce.
+
+CR-O1 is recommended but does not block acceptance.
+

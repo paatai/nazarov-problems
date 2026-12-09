@@ -1,0 +1,11 @@
+uniform c in Ch: 56375 samples, 2000 in Omega (fraction 0.035); covered fraction of Omega 0.776
+|m' - s'| in [0,0.02): n=    2  covered fraction 0.000
+|m' - s'| in [0.02,0.05): n=   11  covered fraction 0.000
+|m' - s'| in [0.05,0.1): n=   51  covered fraction 0.020
+|m' - s'| in [0.1,0.2): n=  183  covered fraction 0.284
+|m' - s'| in [0.2,2): n= 1753  covered fraction 0.856
+rho in [0,0.8): n=   33  covered fraction 0.091
+rho in [0.8,1.0): n=  555  covered fraction 0.632
+rho in [1.0,1.2): n=  999  covered fraction 0.869
+rho in [1.2,1.65): n=  373  covered fraction 0.802
+rho in [1.65,1000000000.0): n=   40  covered fraction 0.800

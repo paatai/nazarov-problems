@@ -1,0 +1,25 @@
+level 0: 360 cells, 576 to split, 22s
+level 1: 576 cells, 1072 to split, 55s
+level 2: 1072 cells, 442 to split, 106s
+level 3: 442 cells, 674 to split, 186s
+level 4: 674 cells, 0 to split, 293s
+grid l in [0.2, 0.5] -> cover_v4_d.txt exit 0
+level 0: 393 cells, 744 to split, 112s
+level 1: 744 cells, 1134 to split, 285s
+level 2: 1134 cells, 1766 to split, 550s
+refine cover_v3_b.txt -> cover_v4_rb.txt exit 124
+level 0: 271 cells, 524 to split, 72s
+level 1: 524 cells, 884 to split, 185s
+level 2: 884 cells, 1504 to split, 375s
+refine cover_v3_a.txt -> cover_v4_ra.txt exit 124
+level 0: 480 cells, 752 to split, 37s
+level 1: 752 cells, 1376 to split, 86s
+level 2: 1376 cells, 640 to split, 167s
+level 3: 640 cells, 960 to split, 265s
+level 4: 960 cells, 0 to split, 432s
+grid l in [0.5, 1.0] -> cover_v4_e.txt exit 0
+level 0: 132 cells, 262 to split, 23s
+level 1: 262 cells, 494 to split, 63s
+level 2: 494 cells, 946 to split, 136s
+level 3: 946 cells, 0 to split, 261s
+refine cover_v3_c.txt -> cover_v4_rc.txt exit 0

@@ -1,0 +1,30 @@
+certified cells: 2514
+fraction of 4000 samples in certified cells: 0.382;  in N_inf (Prop. C3): 0.0005
+fr in [0.00,0.80): n=  593  certified fraction 0.987
+fr in [0.80,0.90): n= 1032  certified fraction 0.767
+fr in [0.90,0.95): n=  917  certified fraction 0.161
+fr in [0.95,0.98): n=  787  certified fraction 0.005
+fr in [0.98,1.00): n=  671  certified fraction 0.000
+rho in [0,0.5): n=   85  certified fraction 0.000
+rho in [0.5,0.8): n=  468  certified fraction 0.028
+rho in [0.8,1.0): n= 1406  certified fraction 0.256
+rho in [1.0,1.2): n= 1240  certified fraction 0.602
+rho in [1.2,1.65): n=  679  certified fraction 0.511
+rho in [1.65,2.7): n=  112  certified fraction 0.562
+rho in [2.7,1000000000.0): n=   10  certified fraction 0.000
+|m'| in [0,0.1): n=  227  certified fraction 0.899
+|m'| in [0.1,0.3): n= 1195  certified fraction 0.710
+|m'| in [0.3,0.5): n= 1405  certified fraction 0.335
+|m'| in [0.5,0.7): n=  895  certified fraction 0.006
+|m'| in [0.7,1): n=  278  certified fraction 0.000
+arg wc in [0,1) deg: n=  640  certified fraction 0.180
+arg wc in [1,5) deg: n=  886  certified fraction 0.358
+arg wc in [5,55) deg: n= 2346  certified fraction 0.444
+arg wc in [55,59) deg: n=  102  certified fraction 0.480
+arg wc in [59,60) deg: n=   26  certified fraction 0.269
+certified fraction by (fr, rho):  rows fr bins, columns rho bins [0,.8) [.8,1) [1,1.2) [1.2,1.65) [1.65,inf)
+fr [0.00,0.80):    -     0.95(114)  0.99(356)  1.00(122)  1.00(1)
+fr [0.80,0.90): 0.40(15)  0.60(398)  0.87(380)  0.89(207)  1.00(32)
+fr [0.90,0.95): 0.04(112)  0.04(350)  0.25(242)  0.24(169)  0.66(44)
+fr [0.95,0.98): 0.01(201)  0.00(294)  0.01(157)  0.00(108)  0.04(27)
+fr [0.98,1.00): 0.00(225)  0.00(250)  0.00(105)  0.00(73)  0.00(18)
