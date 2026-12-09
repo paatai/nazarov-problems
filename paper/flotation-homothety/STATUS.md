@@ -955,7 +955,7 @@ Notation changed from constructor C:
   |---|---|---|---|
   | `constants_c4.py` | c12a305079b26958e8d572c14d336cf9 | `constants_c4_output.txt` | ee3235e7ec8025ddddfba7574d7b8c23 |
   | | | `constants_c4_lam05_output.txt` | 29668bf94817a768870d439609310dc3 |
-  | `chain_interval.py` | 8220895b2648478d67b2e5d087c542ab | `chain_interval_output.txt` | b55057a220fc6f6fdcedc79201a8113b |
+  | `chain_interval.py` | 81acd1ab082d882bab0817413c232be8 | `chain_interval_output.txt` | b55057a220fc6f6fdcedc79201a8113b | (revision 1; before: 8220895b2648478d67b2e5d087c542ab)
   | `identity_symbolic.py` | a9f386b2a72de378bbf012578dbee070 | `identity_symbolic_output.txt` | 67c7914b63d3bfe6536d703b278601f3 |
   | `xi_fd_check.py` | dd5b79124010c6b8cba04d371618960f | `xi_fd_check_output.txt` | eb65f78f05f92815324e9b88dccf0312 |
   | `xi_sampling_check.py` | 59d6edaaff82afe6fd4553aa6ef6d482 | `xi_sampling_check_output.txt` | d1f91d51c00390fb3c90e95b3050ef86 |

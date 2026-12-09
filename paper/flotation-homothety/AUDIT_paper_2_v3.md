@@ -294,3 +294,70 @@ recorded outputs were reproduced byte for byte, and every md5 equals the one in 
 - The log has no errors, no undefined references or citations, no overfull or underfull boxes and no rerun request.
 - It has exactly **one warning**: the pdfTeX duplicate destination `equation.5.2` (fix R2).
 - With R2 applied the log is clean and the PDF still has 27 pp.
+
+## Confirmation round (version 3, revision 1)
+
+Paper auditor 2, 2026-12-09. Audited: source commit 40ddfec3 (STATUS e7cfdc68), with `main.tex` md5
+abbcc99a2476c24970b0ffb612e66b9b, and the working-tree `main.pdf`, md5 dda3b16f1dc5921607d0362f96b3a06b. Sources
+read: `REVISIONS.md` ("Version 3, revision 1") and the text diff
+`git diff c0b25525 40ddfec3 -- paper/flotation-homothety/main.tex paper/flotation-homothety/code/`. No PDF was diffed.
+No git writes were made, and only this section was added.
+
+### Verdict: **PASS**
+
+### Item-by-item check
+
+- **R1 (l. 991): applied exactly.** `$C_4\le357.5727$` became `$C_4\le357.5728$`, and nothing else on the line
+  changed.
+- **R2 (l. 536 and l. 538): applied exactly.** The (SA) display is now `\begin{equation*}\label{eq:SA}\tag{SA}` …
+  `\end{equation*}`. This is also the other auditor's Fix 2.
+- **R3 (l. 51, abstract): applied exactly, with my wording.** The text now reads "valid for every origin-symmetric
+  convex body with a $C^3$ support function and positive radius of curvature, for the product". This is also the
+  other auditor's Fix 3.
+- **R4 (`code/chain_interval.py`, `_mono`): applied exactly.**
+  - The widening now happens inside `with mp.workdps(60):`, and the function returns `iv.mpf([lo_, hi_])`.
+  - The committed file (md5 81acd1ab082d882bab0817413c232be8) is identical to my tested copy
+    `code_audit2_v3/chain_interval_fixedmono.py`, except for that copy's output path.
+  - The comment in `_mono` and README l. 52 ("widened by 10⁻³⁵") are now true.
+- **Fix 1 (§1.7, l. 164): no error.** I checked every statement against `targets/flotation-homothety/AUDIT.md` and
+  against the pass records it cites:
+  - "three passes, each with a hostile audit of the proofs and a blind reconstruction of the main claims without
+    access to their proofs": true. The passes had the hostile audit and the level-1 blind; hostile B and blind B,
+    level 1; and hostile C and blind C, level 2, the last working from `blind_statements_C.md` only.
+  - "the first pass gave" Theorem 1.1, Corollaries 1.2–1.4 and Sections 2–4, "the second the $C^9$ result of
+    Remark 6.2(i)" (that is, Theorem B), and "the third" Theorem 1.5 and Sections 5.2–5.10: these match AUDIT.md.
+  - In the third pass the hostile audit "re-enclosed the computer-assisted constants with its own interval
+    arithmetic": true (`audit_hostile_C.md` §3.2–3.3, its own evaluator on mpmath `iv`).
+  - "its corrections that concern this paper are applied here": true. AUDIT.md says "all fixes … §2 are to be
+    applied", and with R4 the last open part of m7 is now applied.
+  - "the blind reconstruction proved Theorem 1.5(a)–(c) and Propositions 5.10 and 5.12, partly by different
+    arguments": true. AUDIT.md lists C4(a), C4(b), Prop C′ and Prop A as all proved, together with the variant
+    λ ≤ ½, which is (c).
+  - "Only the hostile audit checked the constants $C_4$ and $C_9$ …, the constant of Remark 6.2(i) and the $C^4$ form
+    of Corollary 1.7": these are exactly AUDIT.md's three "hostile only" items.
+  - The parenthetical "the blind reconstruction proved a smaller constant than $C_4$ for $\eta\le10^{-2}$" is
+    supported by `blind_reconstruction_C.md` §5 (C₄ ≤ 117.2 at η₀ = 10⁻², l. 414 and l. 417). AUDIT.md records only
+    the headline value 95.19 for η ≤ 10⁻⁴; that is no contradiction.
+  - "No pass checked the $C^4$ form of Corollary 1.6, whose proof is that of its $C^9$ form, checked by the hostile
+    audit of the second pass": true. The third pass did not claim C⁴ (C1). Hostile audit B found (C1) "VALID WITH
+    FIXES", and blind B did H1 and H2 only.
+  - The paragraph compiles cleanly, and every reference in it resolves.
+- **Nothing else changed.** Within `main.tex` and `code/`, the diff c0b25525..40ddfec3 changes exactly five lines of
+  `main.tex` (l. 51, l. 164, l. 536, l. 538 and l. 991) and one hunk of `code/chain_interval.py` (+3/−2). No other
+  file in `code/` changed. 40ddfec3..e7cfdc68 changes only one line of STATUS.md.
+- **Build (`/tmp/audit2v3r1_build`, from `git show 40ddfec3:…/main.tex`).**
+  - Settings: `SOURCE_DATE_EPOCH=1796791200` and `FORCE_SOURCE_DATE=1`, four passes of
+    `nice -n 10 timeout 600 pdflatex -interaction=nonstopmode`. Every pass exits 0.
+  - The log has no warnings of any kind (no duplicate destination), no errors, no undefined references or citations
+    and no overfull or underfull boxes.
+  - The PDF has 27 pages, and its md5 dda3b16f1dc5921607d0362f96b3a06b equals the working-tree `main.pdf`.
+- **Rerun of `code/chain_interval.py` (from `git archive 40ddfec3`, with the old output file deleted first).**
+  - Exit 0, ending "all checks passed".
+  - The output md5 is b55057a220fc6f6fdcedc79201a8113b, byte-identical to the recorded `chain_interval_output.txt`.
+
+### Record note for the coordinator (not a paper fix)
+
+- STATUS.md l. 958 still lists the old md5 8220895b2648478d67b2e5d087c542ab for `code/chain_interval.py`. The
+  revision-1 file has md5 81acd1ab082d882bab0817413c232be8, the update my R4 asked for. The output md5 b55057a2… is
+  unchanged.
+- As planned, the 27-page PDF dda3b16f… is so far only in the working tree.
