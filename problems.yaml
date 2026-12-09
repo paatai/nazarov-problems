@@ -2426,6 +2426,8 @@ problems:
   - uniqueness
   - spherical harmonics
   - binary forms
+  recorded: 2026-12-09 07:08 PT
+  recorded_commit: 5acae44
 - id: N110
   slug: constant-maximal-sections-together-with-constant
   title: constant maximal sections together with constant projections
