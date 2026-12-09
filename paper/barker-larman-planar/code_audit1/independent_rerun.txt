@@ -1,0 +1,28 @@
+# Independent check rerun (code/independent/run_independent.sh iv), copy in /tmp, nice 10, 2 processes
+# started 2026-12-09T00:57:52Z, finished 2026-12-09T01:14:49Z, indep exit 0
+# per-log comparison with committed logs (lines containing time/elapsed/date removed before diff):
+cert_d0.08_M128_part0.txt IDENTICAL
+cert_d0.08_M128_part1.txt IDENTICAL
+cert_d0.08_M256_part0.txt IDENTICAL
+cert_d0.08_M256_part1.txt IDENTICAL
+cert_iv_d0.08_M128_part0.txt IDENTICAL
+cert_iv_d0.08_M128_part1.txt IDENTICAL
+cert_iv_d0.08_M256_part0.txt IDENTICAL
+cert_iv_d0.08_M256_part1.txt IDENTICAL
+global_d0.08_M128.txt IDENTICAL
+global_d0.08_M256.txt IDENTICAL
+# SUMMARY lines of the rerun:
+# SUMMARY range=[0,805): sup bound on union of X_j = [3.4250295e-58 +/- 4.48e-66] (at j=778); max_j |D(theta_j)| >= [3.4204597e-58 +/- 1.56e-66] (at j=778, theta=0.380126953125000); max remainder = [3.933e-105 +/- 2.25e-109]; time 206.7s
+# SUMMARY range=[805,1609): sup bound on union of X_j = [3.7629180e-58 +/- 4.00e-66] (at j=1590); max_j |D(theta_j)| >= [3.7620759e-58 +/- 1.76e-66] (at j=1590, theta=0.776611328125000); max remainder = [8.965e-106 +/- 3.47e-111]; time 188.2s
+# SUMMARY range=[0,805): sup bound on union of X_j = [2.2868293e-91 +/- 3.15e-99] (at j=801); max_j |D(theta_j)| >= [2.2789654e-91 +/- 3.34e-99] (at j=801, theta=0.391357421875000); max remainder = [3.933e-105 +/- 2.26e-109]; time 125.7s
+# SUMMARY range=[805,1609): sup bound on union of X_j = [2.7214516e-91 +/- 1.27e-99] (at j=1598); max_j |D(theta_j)| >= [2.7174334e-91 +/- 2.79e-99] (at j=1577, theta=0.770263671875000); max remainder = [8.965e-106 +/- 3.34e-111]; time 92.6s
+# SUMMARY range=[0,805): sup bound on union of X_j <= 3.425029124e-58 (at j=778); max_j |D(theta_j)| >= 3.420459684e-58 (at j=778); max remainder <= 2.375e-105; time 277.6s
+# SUMMARY range=[805,1609): sup bound on union of X_j <= 3.762917996e-58 (at j=1590); max_j |D(theta_j)| >= 3.762075918e-58 (at j=1590); max remainder <= 2.615e-106; time 276.8s
+# SUMMARY range=[0,805): sup bound on union of X_j <= 2.2868274e-91 (at j=801); max_j |D(theta_j)| >= 2.278965433e-91 (at j=801); max remainder <= 2.375e-105; time 392.3s
+# SUMMARY range=[805,1609): sup bound on union of X_j <= 2.721449962e-91 (at j=1598); max_j |D(theta_j)| >= 2.717433372e-91 (at j=1577); max remainder <= 2.615e-106; time 391.7s
+# global checks (M256 and M128 logs identical modulo time):
+  (G1) min rho >= [1.33797753917 +/- 2.75e-12]   -> >= 1.3379 : True
+  (G2) max rho <= [1.49796830216 +/- 3.28e-12]   -> <= 1.498 : True
+  (G3) min kappa~ >= [1.3999355 +/- 4.57e-8]  -> > 0 : True
+  (G4) sup|a'| <= [0.14093630 +/- 3.07e-10]  -> < 1 : True
+  (G5) rho(0) - rho(pi/2) = [0.15999015725786396653 +/- 2.39e-21]  -> >= 0.1599 : True

@@ -1,0 +1,21 @@
+# DOI check: doi.org handle API responseCode + Crossref metadata (resolver target URLs omitted)
+10.1515/9783110775389-011 | handle responseCode=1 (DOI resolves)
+    crossref: title='Analysis and geometry near the unit ball: proofs, counterexamples, and open questions' | authors=M. Angeles Alfonseca; Fedor Nazarov; Dmitry Ryabogin; Vladyslav Yaskin | container='Harmonic Analysis and Convexity' | vol=None | pages=445-468 | year=2023
+10.1016/S0012-365X(01)00111-X | handle responseCode=1 (DOI resolves)
+    crossref: title='Determination of convex bodies by certain sets of sectional volumes' | authors=J.A. Barker; D.G. Larman | container='Discrete Mathematics' | vol=241 | pages=79-96 | year=2001
+10.1090/S0273-0979-1982-15004-2 | handle responseCode=1 (DOI resolves)
+    crossref: title='The inverse function theorem of Nash and Moser' | authors=Richard S. Hamilton | container='Bulletin of the American Mathematical Society' | vol=7 | pages=65-222 | year=1982
+10.1109/TC.2017.2690633 | handle responseCode=1 (DOI resolves)
+    crossref: title='Arb: Efficient Arbitrary-Precision Midpoint-Radius Interval Arithmetic' | authors=Fredrik Johansson | container='IEEE Transactions on Computers' | vol=66 | pages=1281-1292 | year=2017
+10.1017/CBO9780511809187 | handle responseCode=1 (DOI resolves)
+    crossref: title='Introduction to the Modern Theory of Dynamical Systems' | authors=Anatole Katok; Boris Hasselblatt | container='' | vol=None | pages=None | year=1995
+10.4153/S0008439526102355 | handle responseCode=1 (DOI resolves)
+    crossref: title='Hedgehog reconstruction of polygons: Non-central sections and slabs' | authors=Brendan Matthews | container='Canadian Mathematical Bulletin' | vol=None | pages=1-13 | year=2026
+10.1137/1.9780898717716 | handle responseCode=1 (DOI resolves)
+    crossref: title='Introduction to Interval Analysis' | authors=Ramon E. Moore; R. Baker Kearfott; Michael J. Cloud | container='' | vol=None | pages=None | year=2009
+10.1007/s00208-010-0538-y | handle responseCode=1 (DOI resolves)
+    crossref: title='Unique determination of convex polytopes by non-central sections' | authors=Vladyslav Yaskin | container='Mathematische Annalen' | vol=349 | pages=647-655 | year=2010
+10.1007/s11856-017-1532-9 | handle responseCode=1 (DOI resolves)
+    crossref: title='Non-central sections of convex bodies' | authors=Vladyslav Yaskin; Ning Zhang | container='Israel Journal of Mathematics' | vol=220 | pages=763-790 | year=2017
+10.9999/fake-doi-control-12345 | handle responseCode=100 (DOI not found; negative control)
+    crossref: not found / Resource not found.

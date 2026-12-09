@@ -1,0 +1,16 @@
+== 2610.10229
+title: On determination of convex bodies by their section functions
+authors: ['Alexander Fish', 'Dmitry Ryabogin', 'Wen Rui Sun', 'Vladyslav Yaskin']
+published: 2026-10-07T15:19:43Z
+summary: For a convex body $K$ its parallel section function in the direction $θ\in S^{n-1}$ is defined by $$A_{K,θ}(t) = \mathrm{vol}_{n-1} \left( K \cap \{ x \in \mathbb{R}^n ~ | ~ \langle x, θ\rangle = t \} \right) .$$ We study to what extent the body $K$ is determined by partial information about these functions. As applications, we characterize convex bodies with locally separable section functions, establish partial results on the homothety conjecture for bodies of flotation, and answer a question of Barker and Larman concerning the determination of convex bodies from section functions at infinitely many distances from the origin.
+== 2609.10257
+title: An approximate counterexample to the Barker--Larman problem in dimension $4$
+authors: ['J. Haddad']
+published: 2026-09-09T14:42:50Z
+summary: The Barker--Larman problem asks if a convex body $K \subseteq \mathbb R^n$ containing the Euclidean ball $\mathbb B_n$, such that all the sections of $K$ by hyperplanes tangent to $\mathbb B_n$ have constant $(n-1)$-dimensional volume, must necessarily be a Euclidean ball. In this paper we show a result pointing to a negative answer in dimension $4$. Taking $λ_0 = 4 \sqrt{3}π$ and any $N \in \mathbb N$, we obtain the existence of a family of convex bodies $K_{λ,N}$ with $λ\in (λ_0-r_N, λ_0 + r_N)$, such that the sections of $K_{λ,N}$ by hyperplanes tangent to the Euclidean ball, have area within $c |λ- λ_0|^{N+1}$ of $λ$, while the difference between outradius and inradius of $K_{λ,N}$ is larger than $C |λ- λ_0|$. The bodies $K_{λ,N}$ are constructed via radial functions as \[ρ_{K_{λ,N}}(t) = \cos\left( \sum_{n=0}^N \frac{(λ-λ_0)^n}{n!} \varphi_n(t) \right)^{-1},\] where $t \in [0,2π), λ
+== 2605.00299
+NO ENTRY 
+== 2605.00299 (abs page)
+title: On convex bodies with constant non-central sections
+authors: Haddad, J.; Ryabogin, D.
+date: 2026/05/01
