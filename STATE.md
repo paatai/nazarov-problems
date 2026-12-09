@@ -672,7 +672,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   certificates rerun in 3 min, identical; flagged: hostile-only (†) items, a remark after Prop 7.1, Lemma 6.2 write-up, independent check only δ = 0.08,
   Barker–Larman 2001 not read in full); commit 85bca35a; paper audit 2 (17:26 PT): PASS WITH FIXES, 4 required (abstract wording; credit to
   Barker–Larman 2001 in §1.5; a missing (†) label after Prop 7.1; an overclaim about L*₁ in §7); certificates and the independent check reproduce,
-  130–160-digit evaluations below every bound; revision 1 launched; paper audit 1 (17:26 PT): PASS WITH FIXES, 2 required
+  130–160-digit evaluations below every bound; revision 1 (bc-001cfde4…) running; paper audit 1 (17:26 PT): PASS WITH FIXES, 2 required
   (Remark 7.2's last sentence contradicts the paragraph after Prop 7.1; the C. A. Rogers credit and the "Lemma 2" label are not in the cited summaries);
   proofs hold, certificates reproduce.
 
