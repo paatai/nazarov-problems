@@ -1225,6 +1225,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - boundary-doubling-lipschitz (N099, third pass): constructor C (bc-f0d0d06e…): log-spiral vertices (Mellin–Floquet spectral gap), then C¹ in ℝ³.
 - heat-smoothing-real (N213, Mendel–Naor heat smoothing, real case): note-writer + constructor A (bc-54243146…): large-time regime via
   hypercontractivity, special classes (symmetric, few coordinates, d ≥ n − O(1)), numerics.
+  Constructor A done (11:20 PT; unaudited): constant-one form NOT proved. [proved] Thm 0.3: (W) ⟹ (C2) via sectoriality (Cauchy contour; C_p, κ_p
+  explicit) — (W) and (C2) are one conjecture; Lemma 3.8 (Clarkson splitting ‖Δg‖^r + ‖(n−Δ)g‖^r ≤ n^r‖g‖^r) + reflection f = w_[n]g give Thm 3.9 /
+  Cor. 3.10: for d ≥ θn, (W) ⟺ (C1) ⟺ (C2) ⟺ ‖Δg‖_p ≤ (1−c)n‖g‖_p on degree ≤ (1−θ)n; top tails: K_p^(n−d)e^(−dt) (Thm 3.2), (C1) with c = 1/2 for
+  n − d ≤ (n/20)^(1/α_p) (Thm 3.3, via IN Cor. 1.3), any Banach space 2^(n−d)e^(−dt) and n − d ≤ √(n/2) (Thm 3.4; L^∞ limit, Rem. 3.4′); narrow spectrum
+  any Banach space T_m(3)e^(−dt/2) (Thm 3.5); large time e^(−d(t−t_p)) KNOWN. [numerical] no counterexample n ≤ 12; symmetric worst case d ≍ n,
+  W_6/d = 0.367 at n = 1600. Missing lemma (L1): ‖Δg‖_p ≤ (1−c)n‖g‖_p for deg g ≤ εn. Blind statements A (R1–R9) written; hostile A and blind A launched.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
