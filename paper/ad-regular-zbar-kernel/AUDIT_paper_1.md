@@ -414,3 +414,24 @@ Optional: to keep CMT20's general result in a correct form, replace `with some $
 - The log is clean: no warnings, no overfull or underfull boxes, no undefined references.
 - pdfinfo reports 18 pages and Author "Curated by Paata Ivanisvili".
 - The shipped `main.pdf` was not compared with anything.
+
+## Confirmation round 2 (revision 2)
+
+I checked commit 151eb9fa (`main.tex` md5 7b87984ead8abd55cd5768cb7e6e0ca5) against revision 1 (2a68b30f), as text only.
+
+### Verdict: **PASS**
+
+- **C1 is resolved.**
+  - The David–Léger clause now reads "rectifiability for $\cH|_E$ with $0<\cH(E)<\infty$".
+  - The parenthetical in line 95 is gone.
+  - The optional CMT20 clause was added and is accurate. CMT20's Theorem 1.2 derives the L²-boundedness of T_C from that of T_{k_t} for every measure of linear growth, and their Corollary 1.3 then gives rectifiability for H¹|_E.
+  - The only other occurrence of "linear growth" (line 82, on the meaning of boundedness) is unchanged and correct.
+- **Nothing else changed.**
+  - `git diff 2a68b30f 151eb9fa -- paper/ad-regular-zbar-kernel/main.tex` changes two lines, 91 and 95.
+  - Applying C1's two replacements and the optional one to the revision-1 file, by exact string replacement, reproduces the revision-2 file byte for byte.
+  - C1 gave line 93 for the David–Léger clause, but it is at line 91. This does not affect the replacement.
+- **Rebuild.**
+  - `main.tex` was copied to `/tmp/n053_paper_audit1/build_rev2/` and built with 3 passes of pdfLaTeX under `nice -n 10 timeout 600`. All passes exited with 0.
+  - The log has no warnings, no overfull or underfull boxes and no undefined references.
+  - pdfinfo reports 18 pages and Author "Curated by Paata Ivanisvili".
+  - The shipped `main.pdf` was not compared with anything.
