@@ -1,0 +1,15 @@
+L=1: kappa_L=+0.0000000000 (=+0.000000 pi)  max|pi_2L V - kappa pi_2L(Y^2)|=2.09e-15  (scale 0.00e+00)
+      mean formula err=1.07e-14;  max comps of V in degrees 2L+1..2L+4: 4.21e-15;  odd-degree comps <2L: 8.78e-16;  reconstruction err=4.37e-14
+L=2: kappa_L=-12.5663706144 (=-4.000000 pi)  max|pi_2L V - kappa pi_2L(Y^2)|=1.80e-12  (scale 2.11e+02)
+      mean formula err=4.19e-15;  max comps of V in degrees 2L+1..2L+4: 2.31e-12;  odd-degree comps <2L: 7.03e-14;  reconstruction err=9.09e-13
+L=3: kappa_L=+7.0685834706 (=+2.250000 pi)  max|pi_2L V - kappa pi_2L(Y^2)|=1.03e-13  (scale 2.18e+01)
+      mean formula err=1.42e-14;  max comps of V in degrees 2L+1..2L+4: 2.19e-13;  odd-degree comps <2L: 4.34e-14;  reconstruction err=2.84e-13
+L=4: kappa_L=-31.4159265359 (=-10.000000 pi)  max|pi_2L V - kappa pi_2L(Y^2)|=8.95e-13  (scale 4.27e+01)
+      mean formula err=1.51e-15;  max comps of V in degrees 2L+1..2L+4: 8.56e-13;  odd-degree comps <2L: 7.17e-14;  reconstruction err=8.10e-13
+L=5: kappa_L=+20.8621387152 (=+6.640625 pi)  max|pi_2L V - kappa pi_2L(Y^2)|=8.46e-13  (scale 1.20e+02)
+      mean formula err=3.55e-14;  max comps of V in degrees 2L+1..2L+4: 1.43e-12;  odd-degree comps <2L: 2.25e-13;  reconstruction err=3.98e-12
+L=7: kappa_L=+39.3864907098 (=+12.537109 pi)  max|pi_2L V - kappa pi_2L(Y^2)|=3.60e-12  (scale 2.37e+02)
+      mean formula err=4.26e-14;  max comps of V in degrees 2L+1..2L+4: 3.61e-12;  odd-degree comps <2L: 6.20e-13;  reconstruction err=1.06e-11
+phi=Y5+Y3+Y1: max|pi_10 V_phi - kappa_5 pi_10(Y5^2)| = 2.34e-12 (scale 3.73e+01);  osc(V_phi) on quadrature grid = 5.624e+02
+phi in H1: max|V_phi| = 1.71e-13
+exact kappa_L/(2 pi L^2) for odd L: [(1, '0'), (3, '1/8'), (5, '17/128'), (7, '131/1024'), (9, '3985/32768'), (11, '30313/262144'), (13, '462595/4194304'), (15, '3542247/33554432')]

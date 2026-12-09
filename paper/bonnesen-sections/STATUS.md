@@ -139,26 +139,26 @@ Key: "both" = confirmed by the hostile audit A and by the blind reconstruction A
 
 Sources: constructor `code_A/` (`defect_check`, `topdegree_check`, `vformula_check`, `multipliers`, `lemmaV_search`, the two run
 scripts, the four results files); hostile `code_hostile_A/` (`indep_defect`, `indep_topdegree`, `misc_checks`); blind `code_blind_A/`
-(`check_R2_groups`, `check_R3_defect`, `check_R4_topdegree`). Copies are byte-identical to the sources. `multipliers.out` was
-produced by the writer (the constructor stored none); it equals the hostile's `rerun_multipliers.out` apart from its timing lines.
+(`check_R2_groups`, `check_R3_defect`, `check_R4_topdegree`). Copies are byte-identical to the sources. `multipliers.txt` was
+produced by the writer (the constructor stored none); it equals the hostile's `rerun_multipliers.out` (hostile's copy) apart from its timing lines.
 
-Reproducibility (writer, in `/tmp/bonnesen-rerun`): `python3 X.py > X.out` for the ten scripts with stored outputs gives files
+Stored outputs are named `.txt` in the repository (renamed from `.out`, which `.gitignore` excludes outside `targets/`; contents unchanged). Reproducibility (writer, in `/tmp/bonnesen-rerun`): `python3 X.py > X.txt` for the ten scripts with stored outputs gives files
 identical byte for byte to the stored ones (a few minutes in total). Lemma V search: `python3 lemmaV_search.py L 2 6` for
 L = 3, 5, 7, 9, 11 gives RESULT lines identical to `lemmaV_results_s2.txt`. The larger runs (L up to 19; `run_lemmaV.sh`,
 `run_lemmaV_s2.sh`) were not rerun.
 
 | file | md5 |
 |---|---|
-| `check_R2_groups.py` / `.out` | `00fd39a721dce210c9cbbd761cadacfb` / `7a0cfa9491dc64661c4e4c6270064231` |
-| `check_R3_defect.py` / `.out` | `e7d5f6fdebe8a97f947f108d890f9293` / `e34fa2ba61059a6e5e113ca701c2ef67` |
-| `check_R4_topdegree.py` / `.out` | `d44fe3d2e85c670cb208d5a19af97226` / `b6cc0509b72f1de20d507fb35f0cba26` |
-| `defect_check.py` / `.out` | `ea3841071c3d618897f88435ef5b18d1` / `6a568662c6ce16a16be8cf4bdc022e60` |
-| `indep_defect.py` / `.out` | `9fbe26214991816dd6072e7bff291573` / `19b7231661fae2ce973d9de439115671` |
-| `indep_topdegree.py` / `.out` | `f32006574a962bd7f4d05f8d300d96d2` / `939af8fe49225e00817346b0fcab6b84` |
-| `misc_checks.py` / `.out` | `f5d8457ade897adb2d880445b7486072` / `5b24a5b7dba3477f35124e62b0b508c3` |
-| `multipliers.py` / `.out` | `ecc26eb21fe03a16ab4dcee6653a0a38` / `7144c9a18368717a8c32e67356cba586` |
-| `topdegree_check.py` / `.out` | `66f36bed8afab70a964ede1c1f1782df` / `89f3611624e77ba54b2e482dbe43e704` |
-| `vformula_check.py` / `.out` | `987a0bafb601ca5efd3e17fa42397ae6` / `dadcde355fe1ab6fc2ad808f1c1e057d` |
+| `check_R2_groups.py` / `.txt` | `00fd39a721dce210c9cbbd761cadacfb` / `7a0cfa9491dc64661c4e4c6270064231` |
+| `check_R3_defect.py` / `.txt` | `e7d5f6fdebe8a97f947f108d890f9293` / `e34fa2ba61059a6e5e113ca701c2ef67` |
+| `check_R4_topdegree.py` / `.txt` | `d44fe3d2e85c670cb208d5a19af97226` / `b6cc0509b72f1de20d507fb35f0cba26` |
+| `defect_check.py` / `.txt` | `ea3841071c3d618897f88435ef5b18d1` / `6a568662c6ce16a16be8cf4bdc022e60` |
+| `indep_defect.py` / `.txt` | `9fbe26214991816dd6072e7bff291573` / `19b7231661fae2ce973d9de439115671` |
+| `indep_topdegree.py` / `.txt` | `f32006574a962bd7f4d05f8d300d96d2` / `939af8fe49225e00817346b0fcab6b84` |
+| `misc_checks.py` / `.txt` | `f5d8457ade897adb2d880445b7486072` / `5b24a5b7dba3477f35124e62b0b508c3` |
+| `multipliers.py` / `.txt` | `ecc26eb21fe03a16ab4dcee6653a0a38` / `7144c9a18368717a8c32e67356cba586` |
+| `topdegree_check.py` / `.txt` | `66f36bed8afab70a964ede1c1f1782df` / `89f3611624e77ba54b2e482dbe43e704` |
+| `vformula_check.py` / `.txt` | `987a0bafb601ca5efd3e17fa42397ae6` / `dadcde355fe1ab6fc2ad808f1c1e057d` |
 | `lemmaV_search.py` | `72ff09932506011412968c1ff3a313d7` |
 | `run_lemmaV.sh`, `run_lemmaV_s2.sh` | `7953613e264a3a58cf5a827e012c1082`, `54b888fcc742aeac412173bb26c235f7` |
 | `lemmaV_results_s0.txt`, `_s1.txt`, `_s1_large.txt`, `_s2.txt` | `9070302e89b83a2484256ef8205fcebf`, `d8282e77b9dcc0a944361a829821ac9d`, `c56027aa7c9649d9394118c1e0942a0e`, `15699ba82d61447086bcbb21187432ca` |
