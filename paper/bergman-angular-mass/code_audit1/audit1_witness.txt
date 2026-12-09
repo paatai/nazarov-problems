@@ -1,0 +1,9 @@
+ratio mu_p(Sigma_eps)/||p||_1 at beta = 0; crossings by bisection; GL in r
+  sector_min_eps90.json        deg  24 eps 90  nr= 300 M= 4096: ratio = 0.384284  ||p||_1 = 2.34999623  (Table 3: 0.3843 (n=24))
+  sector_min_eps90.json        deg  24 eps 90  nr= 600 M= 4096: ratio = 0.384286  ||p||_1 = 2.34999623  (Table 3: 0.3843 (n=24))
+  sector_min_eps60.json        deg  32 eps 60  nr= 300 M= 4096: ratio = 0.168990  ||p||_1 = 1.88449513  (Table 3: 0.1690 (n=32))
+  sector_min_eps60.json        deg  32 eps 60  nr= 600 M= 4096: ratio = 0.168988  ||p||_1 = 1.88449513  (Table 3: 0.1690 (n=32))
+  sector_min_eps45_hi2.json    deg 128 eps 45  nr= 300 M= 8192: ratio = 0.077298  ||p||_1 = 1.05900678  (Table 3: 0.0774 (n=128))
+  sector_min_eps45_hi2.json    deg 128 eps 45  nr= 600 M= 8192: ratio = 0.077296  ||p||_1 = 1.05900678  (Table 3: 0.0774 (n=128))
+  sector_min_eps30_hi.json     deg  96 eps 30  nr= 300 M= 6144: ratio = 0.034271  ||p||_1 = 0.83717499  (Table 3: 0.0343 (n=96))
+  sector_min_eps30_hi.json     deg  96 eps 30  nr= 600 M= 6144: ratio = 0.034271  ||p||_1 = 0.83717499  (Table 3: 0.0343 (n=96))

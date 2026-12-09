@@ -1201,6 +1201,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   certificate + independent quadrature); new items (recomputed Table 1, numerical C₀₀ ≥ 2.1457 witness, one-line comparison with Ortel–Smith); duality
   remark rests on Huang 1993 (proof not seen); Axler's survey not accessed; LP thresholds numerical only). Source, STATUS, code committed (main.pdf held
   back); paper audits v1 launched.
+  Paper audit 1 (11:26 PT, bc-f45ad31f…): PASS WITH FIXES; all theorems and constants independently confirmed. Fixes: abstract — open range
+  is every ε ≤ 83.69° (not just 'small sectors'); §7 — open for ε ≤ ε_C = 83.6968975…° (Thm 2 proves (83.6969°, 83.70°]); Table 1 caption 96.30° →
+  96.31° (switch at 96.30300007°); §1.1 — MS99's '(1.1)' clashes with the paper's (1.1). OS88 and Axler not accessible. Awaiting audit 2.
 
 ## Queue (checkpoint 08:30 PT)
 - Load average 22 on 8 cores at this checkpoint (paper audits re-running scripts at nice 0, plus niced constructor searches); new waves deferred

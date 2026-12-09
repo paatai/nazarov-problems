@@ -1,0 +1,12 @@
+(a) Phi_alpha by polar quadrature centred at 0
+  alpha=1.14 x=0.50: Phi = 2.0580893 (grid 1) 2.0580893 (grid 2); paper 2.05809
+  alpha=1.14 x=0.90: Phi = 2.2905738 (grid 1) 2.2905738 (grid 2); paper 2.29057
+  alpha=1.14 x=0.95: Phi = 2.3177155 (grid 1) 2.3177155 (grid 2); paper 2.31772
+(b) Cauchy-Schwarz integrals at x = 0.5, alpha = 1.14, beta = 3.1
+  int |2K-1|^2 |1-zeta|^beta dsigma = 9.2928321701 ; 4F(c,c)-4F(c,-b/2)+F(-b/2,-b/2) = 9.2928321701
+  int |1-zeta|^-beta dsigma = 2.2779803586 ; F(b/2,b/2) = 2.2779803586
+  Re int (1-zeta)^(-2-alpha)|1-zeta|^beta dsigma = 0.4630170047 ; F(c,-b/2) = 0.4630170047
+(c) C00 witness, degree 16
+  coefficients read: 16 degree 16  c_0 = 0j
+  nr=400: ||p||_1 = 2.2029317684, ||Re p||_1 = 1.0266380011, ratio = 2.1457727
+  nr=1200: ||p||_1 = 2.2029317684, ||Re p||_1 = 1.0266379746, ratio = 2.1457727

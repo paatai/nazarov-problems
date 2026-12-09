@@ -1,0 +1,35 @@
+Paper audit 1 -- rerun and build record (bergman-angular-mass, version 1; main.tex md5 02c691f885a5d55a5686025119477126)
+
+Reruns: copy of ../code/ in /tmp/audit1-rerun, python3 (python-flint 0.9.0, mpmath 1.3.0, numpy, scipy), each output
+compared byte-for-byte (cmp) with the stored ../code/<name>.txt.
+
+script                         exit  secs  vs stored .txt
+r2_c00_kernel.py               0     0     IDENTICAL
+r4_threshold.py                0     0     IDENTICAL
+os88_direct.py                 0     0     IDENTICAL
+interval_constants.py          0     1     IDENTICAL
+table_thm2.py                  0     0     IDENTICAL
+r3_c0_bound.py                 0     0     IDENTICAL
+r3_c0_exact_kernel.py          0     2     IDENTICAL
+c00_spot.py                    0     7     IDENTICAL
+kernel_bounds.py               0     8     IDENTICAL
+sanity_checks.py               0     13    IDENTICAL
+phi_quadrature_check.py        0     7     IDENTICAL
+c0_column_norm_check.py        0     8     IDENTICAL
+spot_numerics.py               0     52    IDENTICAL
+locuni_check.py 45 (deg4 json) 0     10    IDENTICAL (locuni_check_eps45_deg4.txt)
+locuni_check.py 30             0     14    IDENTICAL (locuni_check_eps30.txt)
+lemma_checks.py                0     94    IDENTICAL
+linear_cap.py                  0     33    IDENTICAL
+lp_cap_check.py                0     20    IDENTICAL
+
+Not rerun (long optimizations, per instructions): sector_min.py, sector_min_hi.py, analyse_opt.py, locuni_min.py,
+real_min.py, halfplane_min.py, families.py, extrap.py, c00_lower.py, c00_lower_deg16.py (quad.py is a helper
+module).  Their witnesses were spot-checked instead:
+audit1_quadrature.txt (C00 degree-16 witness, ratio 2.1457727) and audit1_witness.txt (Table 3 witnesses at
+90, 60, 45, 30 degrees: 0.384286, 0.168988, 0.077296, 0.034271, all <= the table entries).
+
+Build: scratch copy /tmp/audit1-build, pdflatex x3 (TeX Live 2023): 11 pages, no errors, no undefined references,
+no overfull boxes, 2 underfull hboxes (file list of Section 9, cosmetic).  pdfinfo Author = "Curated by Paata
+Ivanisvili".  Acknowledgment text exact.  No company names (OpenAlex/publisher names only).
+Build with the four required fixes of AUDIT_paper_1.md applied (/tmp/audit1-req): clean, 11 pages.
