@@ -166,10 +166,13 @@ def inside_convex(quad, z):
     return all(cross(pts[i], pts[(i + 1) % n], p) > 0 for i in range(n))
 
 
-def seg_dist(p, q, z):
-    d = q - p
-    t = max(0.0, min(1.0, ((z - p) * np.conj(d)).real / abs(d) ** 2))
-    return abs(p + t * d - z)
+def seg_dist2(p, q, z):
+    """exact squared distance from z to the segment [p, q] (binary64 data, rational arithmetic)."""
+    (px, py), (qx, qy), (zx, zy) = fr(p), fr(q), fr(z)
+    dx, dy = qx - px, qy - py
+    t = min(Fraction(1), max(Fraction(0), ((zx - px) * dx + (zy - py) * dy) / (dx * dx + dy * dy)))
+    ex, ey = px + t * dx - zx, py + t * dy - zy
+    return ex * ex + ey * ey
 
 
 # ---------------------------------------------------------------- numerical flow
@@ -425,18 +428,20 @@ for (s, tg) in SEPS:
                     log('    piece %d.%d bad: convex %s gate %s left %s right %s at %.5f%+.5fi, widths %.2e %.2e' % (
                         i, j, fj[0], fj[1], fj[2], fj[3], zb.real, zb.imag, sub[j][4], sub[j][5]))
         pieces.extend(subp)
-    # the initial box P1 and the tube pieces must avoid all known critical points (and their mirror images)
+    # the initial box P1 and the tube pieces must avoid all known critical points (and their mirror images): each centre
+    # lies outside the polygon at distance > 1e-6 > sqrt(2) KR (exact test)
     okc = True
-    dmin = 1e9
+    d2min = None
     for quad in [P1] + pieces:
         for k2, zc_ in crit.items():
             for zz in (zc_, zc_.conjugate()):
                 n_ = len(quad)
-                dq = min(seg_dist(quad[i_], quad[(i_ + 1) % n_], zz) for i_ in range(n_))
-                if inside_convex(quad, zz) or dq < 1e-6:
+                d2 = min(seg_dist2(quad[i_], quad[(i_ + 1) % n_], zz) for i_ in range(n_))
+                if inside_convex(quad, zz) or d2 <= Fraction(1, 10 ** 12):
                     okc = False
-                dmin = min(dmin, dq)
-    log('   min distance from the 10 known critical points to P1 and the tube pieces: %.4f' % dmin)
+                if d2min is None or d2 < d2min:
+                    d2min = d2
+    log('   min distance from the 10 known critical points to P1 and the tube pieces (exact): %.6f' % math.sqrt(d2min))
     check(nbad == 0 and okend and okc, 'tube %s->%s' % (s, tg))
     wid = max(abs(g[1] - g[0]) for g in gates)
     log('   tube: %d pieces, max gate width %.4f, all pieces certified: %s, last gate inside D(%s,%g): %s, no critical point in P1 and pieces: %s' % (

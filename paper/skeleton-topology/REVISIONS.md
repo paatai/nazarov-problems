@@ -212,3 +212,379 @@ existing source line, so old and new line numbers agree.
   Audits log). New: `REVISIONS.md`.
 - Unchanged: `code/`.
 - Kept in /tmp only: the DOI metadata record of [Hat25].
+
+# Version 2, revision 1
+
+Response to the version-2 audits `AUDIT_paper_1_v2.md` (md5 8eb429378f75c1a99e9d70b7ec0d6f42; R1–R2, O1–O6) and
+`AUDIT_paper_2_v2.md` (md5 acd02b004fa41c971ed378f703a8c194; R1–R4, O1–O5). Both audits returned PASS WITH FIXES. "Old l." refers
+to the audited version-2 `main.tex` (commit 9ef40f45); "new l." refers to the revised one. Every change was made inside an existing
+source line, so old and new line numbers agree. The changed lines are 918, 921, 951, 955, 957, 959, 994, 998, 1014, 1026 and 1042.
+Replacing, in these lines, each old text quoted below by the new text reproduces the revised file exactly (checked by a script in
+/tmp). The records of the version-1 revision above are unchanged.
+
+| | `main.tex` (md5, lines) | `main.pdf` (md5, pages) |
+|---|---|---|
+| audited (version 2) | `322fe5a9faf5ce22c354b5c1e39ca9e2`, 1193 | `f34ca6d61c5ec27a098d192ae884146f`, 33 pp. |
+| revised (version 2, revision 1) | `dfc8bf41a9472a4df3626cd78c689622`, 1193 | `966be0d2b9fb36ac6de09de354789859`, 33 pp. |
+
+- Four pdflatex passes (pdfTeX, TeX Live 2023), run in /tmp, all exit with code 0. The log has no warnings, no undefined references
+  or citations and no overfull or underfull boxes. `pdftotext main.pdf - | grep -c '??'` gives 0. Page 26, which holds the rewritten
+  paragraph of §8.3, was rendered to PNG in /tmp and inspected.
+- Only `main.pdf` was copied back, so the folder contains no auxiliary files.
+- PDF metadata: the Title is unchanged, the Author is "Curated by Paata Ivanisvili", Creator, Producer, Subject and Keywords are
+  empty, and there is no XMP stream. The author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (l. 49) and `pdfauthor`
+  (l. 7) are unchanged.
+- The acknowledgment line (l. 1085) is unchanged and is still the only mention of software tools. A grep of `main.tex`, of the PDF
+  text and of `code/` finds nothing else that the writing rule of `targets/ROLES.md` excludes.
+- The statement of Lemma 8.7 loses one hypothesis, as both audits require (R1). No other statement changed and no number changed:
+  the statements of the theorems, propositions and corollaries, the items (C1)–(C6) of Proposition 8.3 and all certified values are
+  as before.
+- In `code/`, `cert_theta.py` and `cert_theta_W.py` now decide (C4), the marking of (C5) and (C6) exactly, and `cert_theta.txt` was
+  regenerated. The certificate gives "RESULT: CERTIFIED". The other files of `code/` are unchanged.
+
+## Required fixes
+
+### R1 of both audits: Lemma 8.7 and Step 1 (zeros of g in the tubes)
+Both audits found the same gap and give the same new text for l. 994 and l. 1014. For l. 998 they give two equivalent texts; audit
+2's text was used, because it also says why the set is compact and why it contains no zero.
+
+- Old l. 994, new l. 994 (statement of Lemma 8.7).
+  - Old: `Let $P_1,\dots,P_N$ be an admissible tube such that $P_1\cup\dots\cup P_N$ contains no zero of $g$ and no critical point of $U$.`
+  - New: `Let $P_1,\dots,P_N$ be an admissible tube such that $P_1\cup\dots\cup P_N$ contains no critical point of $U$.`
+- Old l. 998, new l. 998 (proof of Lemma 8.7; audit 2's text).
+  - Old: `If $t^*=\infty$, the limit set of $\gamma$ would be a nonempty set of critical points in the compact set $P_i$, which contains no zero (Section~\ref{sec:potential}); so $t^*<\infty$ and $\gamma(t^*)\in\partial P_i$.`
+  - New: `If $t^*=\infty$, then $\gamma([0,\infty))$ lies in $P_i\cap\{U\ge U(\gamma(0))\}$, since $U$ increases along $\gamma$; this set is compact and contains no zero of $g$, since $U(z)\to-\infty$ as $z$ tends to a zero. So the limit set of $\gamma$ would be a nonempty set of critical points in $P_i$ (Section~\ref{sec:potential}), which is impossible; hence $t^*<\infty$ and $\gamma(t^*)\in\partial P_i$.`
+- Old l. 1014, new l. 1014 (Step 1).
+  - Old: `So the tube lies in $W^+$, and by (C5) and (C4) it contains no zero of $g$ and no critical point of $U$.`
+  - New: `So the tube lies in $W^+$, and by (C5) and (C4) it contains no critical point of $U$.`
+- Check. U is continuous with values in [−∞, ∞) and equals −∞ exactly at the zeros of g, so P_i ∩ {U ≥ U(γ(0))} is compact and
+  contains no zero; U(γ(0)) is finite because γ starts at a regular point. The limit-set statement of Section 2 holds for compact
+  subsets of ℂ ∖ 𝒵_g. Lemma 8.7 is used only in Step 1, where the tubes contain no critical point of U by (C5) and (C4).
+
+### Audit 2 R2: exact test in (C4)
+- Code, `code/cert_theta.py`.
+  - The floating-point function `seg_dist` (old l. 169–172) is replaced by `seg_dist2` (new l. 169–175), the exact squared distance
+    from a point to a segment in `Fraction` arithmetic on the binary64 data, with the projection parameter clamped to [0, 1].
+  - In the distance loop (old l. 428–439, new l. 431–444) a polygon fails if `inside_convex(quad, zz)` holds (already exact) or if
+    the squared distance is at most (10⁻⁶)² = `Fraction(1, 10 ** 12)`, as the auditor specifies.
+  - Exact change:
+
+```diff
+--- a/code/cert_theta.py
++++ b/code/cert_theta.py
+@@ -166,10 +166,13 @@
+     return all(cross(pts[i], pts[(i + 1) % n], p) > 0 for i in range(n))
+ 
+ 
+-def seg_dist(p, q, z):
+-    d = q - p
+-    t = max(0.0, min(1.0, ((z - p) * np.conj(d)).real / abs(d) ** 2))
+-    return abs(p + t * d - z)
++def seg_dist2(p, q, z):
++    """exact squared distance from z to the segment [p, q] (binary64 data, rational arithmetic)."""
++    (px, py), (qx, qy), (zx, zy) = fr(p), fr(q), fr(z)
++    dx, dy = qx - px, qy - py
++    t = min(Fraction(1), max(Fraction(0), ((zx - px) * dx + (zy - py) * dy) / (dx * dx + dy * dy)))
++    ex, ey = px + t * dx - zx, py + t * dy - zy
++    return ex * ex + ey * ey
+ 
+ 
+ # ---------------------------------------------------------------- numerical flow
+@@ -425,18 +428,20 @@
+                     log('    piece %d.%d bad: convex %s gate %s left %s right %s at %.5f%+.5fi, widths %.2e %.2e' % (
+                         i, j, fj[0], fj[1], fj[2], fj[3], zb.real, zb.imag, sub[j][4], sub[j][5]))
+         pieces.extend(subp)
+-    # the initial box P1 and the tube pieces must avoid all known critical points (and their mirror images)
++    # the initial box P1 and the tube pieces must avoid all known critical points (and their mirror images): each centre
++    # lies outside the polygon at distance > 1e-6 > sqrt(2) KR (exact test)
+     okc = True
+-    dmin = 1e9
++    d2min = None
+     for quad in [P1] + pieces:
+         for k2, zc_ in crit.items():
+             for zz in (zc_, zc_.conjugate()):
+                 n_ = len(quad)
+-                dq = min(seg_dist(quad[i_], quad[(i_ + 1) % n_], zz) for i_ in range(n_))
+-                if inside_convex(quad, zz) or dq < 1e-6:
++                d2 = min(seg_dist2(quad[i_], quad[(i_ + 1) % n_], zz) for i_ in range(n_))
++                if inside_convex(quad, zz) or d2 <= Fraction(1, 10 ** 12):
+                     okc = False
+-                dmin = min(dmin, dq)
+-    log('   min distance from the 10 known critical points to P1 and the tube pieces: %.4f' % dmin)
++                if d2min is None or d2 < d2min:
++                    d2min = d2
++    log('   min distance from the 10 known critical points to P1 and the tube pieces (exact): %.6f' % math.sqrt(d2min))
+     check(nbad == 0 and okend and okc, 'tube %s->%s' % (s, tg))
+     wid = max(abs(g[1] - g[0]) for g in gates)
+     log('   tube: %d pieces, max gate width %.4f, all pieces certified: %s, last gate inside D(%s,%g): %s, no critical point in P1 and pieces: %s' % (
+```
+
+  - Deviation, in the output format only: √(min) is printed with `%.6f` instead of `%.4f`, and the label says "(exact)". The output
+    shows 0.012750 and 0.042500, the auditor's values, which match the value 0.01275 in the new text.
+- Text, old l. 955, new l. 955 (the auditor's text).
+  - Old: `The distances between the tubes and the ten points of (C4) are computed in floating point; they exceed $0.012$, far more than the rounding errors and the size of the squares $Q_p$.`
+  - New: `That none of the ten points of (C4) lies in a polygon of a tube is decided exactly: the centre $\tilde p$ lies outside the polygon, at distance more than $10^{-6}>\sqrt2\rho_0$ from it, in rational arithmetic on the binary64 data. The smallest distance, $0.01275$, is attained by the rectangles $P_1$ at $s_1$; at $t_1$ and $t_2$ it is $0.0425$.`
+  - The last sentence repeats the distances given after Proposition 8.3 (l. 918); it was kept as the auditor wrote it.
+
+### Audit 2 R3, with audit 1 O5: exact marking in (C5)
+- Code, `code/cert_theta_W.py`, old l. 15–39, new l. 15–50 (`bbox_mark`, `poly_bbox`, the new `disk_bbox`, and
+  `enclosure_pieces`).
+  - The enlargement δ = `Fraction(1, 10**9)` is applied in `bbox_mark` to every bounding box: polygons, cone disks, trap disks and
+    their mirror images. Before, the polygons were padded by the binary64 number 1e-9 in `poly_bbox`, and the disks not at all.
+  - The boxes are exact: `poly_bbox` returns the extreme coordinates of the binary64 vertices as `Fraction`s, `disk_bbox` returns
+    centre ± radius in `Fraction`, and the mirror boxes `(a, b, -d, -c)` are exact negations.
+  - The index ranges are those the auditor specifies: `i0 = ceil((xmin − δ − X0)·64) − 1` and `i1 = floor((xmax + δ − X0)·64)`, and
+    the same for j with origin −Y1. The grid constants `HG = 1/64`, `X0 = 1.5` and `Y1 = 3.5` are exact binary64 numbers, and the
+    closed square [X0 + i/64, X0 + (i+1)/64] meets [xmin − δ, xmax + δ] exactly when i0 ≤ i ≤ i1.
+  - The frame condition is kept, as audit 2 asks, but as `check(...)` instead of `assert` (audit 1 O5), so it is part of the
+    certificate and `python3 -O` cannot skip it. The start of each slice is clamped by `max(i0, 0)`, so that a range that does leave
+    the grid cannot wrap around in NumPy.
+  - Exact change:
+
+```diff
+--- a/code/cert_theta_W.py
++++ b/code/cert_theta_W.py
+@@ -12,31 +12,42 @@
+ mark = np.zeros((NX, NY), dtype=bool)
+ 
+ 
+-def bbox_mark(xmin, xmax, ymin, ymax, arr):
+-    i0 = int(math.floor((xmin - X0) / HG - 1e-9)); i1 = int(math.floor((xmax - X0) / HG + 1e-9))
+-    j0 = int(math.floor((ymin + Y1) / HG - 1e-9)); j1 = int(math.floor((ymax + Y1) / HG + 1e-9))
+-    assert 0 < i0 and i1 < NX - 1 and 0 < j0 and j1 < NY - 1, 'enclosure leaves the grid'
+-    arr[i0:i1 + 1, j0:j1 + 1] = True
++DELTA = Fraction(1, 10 ** 9)          # enlargement of every bounding box
++FX0, FY1, FHG = Fraction(X0), Fraction(Y1), Fraction(1, 64)
+ 
+ 
+-def poly_bbox(pts, pad=1e-9):
+-    xs = [p.real for p in pts]; ys = [p.imag for p in pts]
+-    return min(xs) - pad, max(xs) + pad, min(ys) - pad, max(ys) + pad
++def bbox_mark(xmin, xmax, ymin, ymax, arr):
++    """mark the squares that meet the closed box [xmin - DELTA, xmax + DELTA] x [ymin - DELTA, ymax + DELTA]; exact, in
++    rational arithmetic on the binary64 data."""
++    i0 = math.ceil((xmin - DELTA - FX0) / FHG) - 1; i1 = math.floor((xmax + DELTA - FX0) / FHG)
++    j0 = math.ceil((ymin - DELTA + FY1) / FHG) - 1; j1 = math.floor((ymax + DELTA + FY1) / FHG)
++    check(0 < i0 and i1 < NX - 1 and 0 < j0 and j1 < NY - 1, 'enclosure leaves the grid')
++    arr[max(i0, 0):i1 + 1, max(j0, 0):j1 + 1] = True
++
++
++def poly_bbox(pts):
++    xs = [Fraction(p.real) for p in pts]; ys = [Fraction(p.imag) for p in pts]
++    return min(xs), max(xs), min(ys), max(ys)
++
++
++def disk_bbox(zc, r):
++    cx, cy, rr = Fraction(zc.real), Fraction(zc.imag), Fraction(r)
++    return cx - rr, cx + rr, cy - rr, cy + rr
+ 
+ 
+ def enclosure_pieces(keys, discs):
+-    """list of bounding boxes of all pieces (and mirror images) of the given separatrices and trap disks."""
++    """list of the exact bounding boxes of all pieces (and mirror images) of the given separatrices and trap disks."""
+     out = []
+     for key in keys:
+         sc, ep, kap, A, P1 = CONES[key]
+         cK = sc + (A / 2) * ep
+         rK = math.sqrt((A / 2) ** 2 + (kap * A) ** 2) + 4 * KR
+-        out.append((cK.real - rK, cK.real + rK, cK.imag - rK, cK.imag + rK))
++        out.append(disk_bbox(cK, rK))
+         out.append(poly_bbox(P1))
+         for quad in TUBES[key]:
+             out.append(poly_bbox(quad))
+     for (zc, r) in discs:
+-        out.append((zc.real - r, zc.real + r, zc.imag - r, zc.imag + r))
++        out.append(disk_bbox(zc, r))
+     full = []
+     for (a, b, c, d) in out:
+         full.append((a, b, c, d))
+```
+
+  - The marking is unchanged: 4168 marked squares, |W| = 41,024 and 4 further squares in W⁺, as in the exact recomputations of both
+    auditors.
+- Text, old l. 957, new l. 957 (the auditor's text).
+  - Old: `The conversion of bounding boxes to indices uses a margin of $10^{-9}$ side lengths, far more than the floating-point errors, and the enlargement by $10^{-9}$ is a further safety margin.`
+  - New: `The enlarged bounding boxes and the indices of the squares that meet them are computed exactly, in rational arithmetic on the binary64 data.`
+
+### Audit 1 R2 = audit 2 R4: exact test of (C6)
+- Code, `code/cert_theta_W.py`: audit 1's block, verbatim (compared character by character with `AUDIT_paper_1_v2.md`), replaces old
+  l. 176–205, from `x0 = zer['a'].real; ytop = zer['a'].imag + 2 * KR` through the line
+  `log('  vertical segment x = %.6f, … (vertical gap to the nearest piece %.4f)' % (x0, not hit, DMIN[0]))`. It occupies new
+  l. 187–225; the next line, `log('  Re a = %.6f lies in (m, v) …')`, is kept.
+  - It checks that every piece of E_{s₁,v} ∪ E_{s₁,m} is disjoint from the rectangle [Re ã − ρ₀, Re ã + ρ₀] × [0, Im ã + 2ρ₀]: the
+    cone disks and the trap disks D_v, D_m by the exact squared distance from the centre to the rectangle, and P₁ and the tube
+    pieces, which are strictly convex by the exact test of (C4), by a separating coordinate axis or a separating edge. Every
+    comparison is in `Fraction`.
+  - Exact change:
+
+```diff
+--- a/code/cert_theta_W.py
++++ b/code/cert_theta_W.py
+@@ -173,36 +184,45 @@
+ log('     m, v, u, conj(u), s1, conj(s1), s2, t1, conj(t1), t2 (each in its uniqueness disk, located by Krawczyk).')
+ 
+ log('\n[6] The segment from Re(a) up to a misses the enclosure of e1')
+-x0 = zer['a'].real; ytop = zer['a'].imag + 2 * KR
++x0 = zer['a'].real
++RX0, RX1 = Fraction(x0) - Fraction(KR), Fraction(x0) + Fraction(KR)
++RY0, RY1 = Fraction(0), Fraction(zer['a'].imag) + 2 * Fraction(KR)
++CORNERS = [(RX0, RY0), (RX1, RY0), (RX1, RY1), (RX0, RY1)]
++
++
++def disk_misses_rect(c, r):
++    cx, cy = Fraction(c.real), Fraction(c.imag)
++    dx = max(RX0 - cx, Fraction(0), cx - RX1); dy = max(RY0 - cy, Fraction(0), cy - RY1)
++    return dx * dx + dy * dy > Fraction(r) ** 2
++
++
++def poly_misses_rect(quad):
++    P = [(Fraction(q.real), Fraction(q.imag)) for q in quad]
++    n = len(P)
++    if (max(p[0] for p in P) < RX0 or min(p[0] for p in P) > RX1 or
++            max(p[1] for p in P) < RY0 or min(p[1] for p in P) > RY1):
++        return True
++    sg = 1 if sum(P[k][0] * P[(k + 1) % n][1] - P[(k + 1) % n][0] * P[k][1] for k in range(n)) > 0 else -1
++    for k in range(n):
++        (ax, ay), (bx, by) = P[k], P[(k + 1) % n]
++        if all(sg * ((by - ay) * (x - ax) - (bx - ax) * (y - ay)) > 0 for (x, y) in CORNERS):
++            return True
++    return False
++
++
+ hit = False
+-DMIN = [1e9]
+ for key in CKEYS:
+     sc, ep, kap, A, P1 = CONES[key]
+-    polys = [P1] + TUBES[key]
+     cK = sc + (A / 2) * ep
+     rK = math.sqrt((A / 2) ** 2 + (kap * A) ** 2) + 4 * KR
+-    if cK.real - rK <= x0 <= cK.real + rK and cK.imag - rK <= ytop:
++    if not disk_misses_rect(cK, rK) or not all(poly_misses_rect(q) for q in [P1] + TUBES[key]):
+         hit = True
+-    for quad in polys:
+-        xs = [q.real for q in quad]
+-        if min(xs) - 1e-9 <= x0 <= max(xs) + 1e-9:
+-            # intersection of the convex quad with the line x = x0
+-            ys = []
+-            n = len(quad)
+-            for k in range(n):
+-                p, q = quad[k], quad[(k + 1) % n]
+-                if (p.real - x0) * (q.real - x0) <= 0 and p.real != q.real:
+-                    th = (x0 - p.real) / (q.real - p.real)
+-                    ys.append(p.imag + th * (q.imag - p.imag))
+-            if ys and min(ys) - 1e-9 <= ytop and max(ys) + 1e-9 >= 0:
+-                hit = True
+-            if ys:
+-                DMIN[0] = min(DMIN[0], max(min(ys) - ytop, 0 - max(ys)))
+ for (zc, r) in [(crit['v'], TRAP['v']), (crit['m'], TRAP['m'])]:
+-    if zc.real - r <= x0 <= zc.real + r:
++    if not disk_misses_rect(zc, r):
+         hit = True
+ check(not hit, 'segment from Re a to a avoids e1')
+-log('  vertical segment x = %.6f, 0 <= y <= Im a: disjoint from all pieces of the e1 enclosure: %s (vertical gap to the nearest piece %.4f)' % (x0, not hit, DMIN[0]))
++log('  rectangle [Re a~ - %g, Re a~ + %g] x [0, Im a~ + %g], which contains the segment from Re a to a: '
++    'disjoint from all pieces of the e1 enclosure (exact test): %s' % (KR, KR, 2 * KR, not hit))
+ log('  Re a = %.6f lies in (m, v) = (%.6f, %.6f)' % (x0, crit['m'].real, crit['v'].real))
+ 
+ log('\nALL FAILURES:', FAIL)
+```
+
+- Text, old l. 959, new l. 959 (audit 1's text).
+  - Old: `\emph{(C6)} is checked in floating point on the binary64 vertices of the pieces, with margins of $10^{-9}$, along the vertical line through $\Re\tilde a$; the pieces that meet this line are at vertical distance more than $0.95$ from the segment, which absorbs the difference between $a$ and $\tilde a$.`
+  - New: `\emph{(C6)} is decided exactly, in rational arithmetic on the binary64 data: every piece of $E_{s_1,v}$ and of $E_{s_1,m}$ is disjoint from the rectangle $[\Re\tilde a-\rho_0,\Re\tilde a+\rho_0]\times[0,\Im\tilde a+2\rho_0]$, which contains the segment of (C6), since $|a-\tilde a|\le\rho_0$.`
+  - (C1) places a in the closed disk D̄(ã, ρ₀), so |Re a − Re ã| ≤ ρ₀ and Im a ≤ Im ã + ρ₀; hence the segment
+    {Re a + iy : 0 ≤ y ≤ Im a} lies in the rectangle.
+- Deviation from audit 2. Its R4 offers (a) an exact strip test on bounding boxes, with the text "\emph{(C6)} is checked exactly on
+  the bounding boxes of the pieces: every piece whose bounding box meets the strip $|\Re z-\Re\tilde a|\le10^{-9}$ has its bounding
+  box above the segment, at vertical distance more than $0.95$.", or (b) a counting argument in Step 7 that makes (C6) unnecessary.
+  Audit 1's exact test was used instead: it closes the same gap, and it leaves Step 7 and Proposition 8.3 unchanged. Audit 2's text
+  for l. 959 describes the bounding-box test, so audit 1's text was used.
+
+### §8.3, the paragraph on the certification (old l. 921, new l. 921)
+This change merges: the change of the last sentence in audit 1 R2 (adding (C6)); the consequences of audit 2 R2 and R3 (the (C4)
+test and the (C5) marking are now exact); audit 1 O4(a) ("depends on $g$"); audit 1 O4(b) (how the exit faces are checked); audit 2
+O5 (the remaining binary64 steps and their margins); audit 2 O2 (decimal constants, the auditor's sentence verbatim); and the
+required statement that every check is rigorous.
+
+- Old: `Every quantity that enters the proof is computed from the exact coefficients $c_k$`
+- New: `Every quantity that depends on $g$ is computed from the exact coefficients $c_k$`
+- Old: `Strict convexity and orientation of polygons, the inclusion of the exit faces of the cones in the rectangles $P_1$, and the inclusions of squares in disks in (C5) are decided exactly, in rational arithmetic on the binary64 data.`
+- New: `Strict convexity and orientation of polygons, the inclusion of the exit faces of the cones in the rectangles $P_1$, the test that the ten points of (C4) lie outside the tubes, the marking of squares and the inclusions of squares in disks in (C5), and (C6) are decided exactly, in rational arithmetic on the binary64 data. For the exit faces, the program checks that the interior of $P_1$ contains the four corners, computed in binary64 arithmetic, of the exit face of the cone with vertex $\tilde s$ enlarged by $3\rho_0$ on each side; since $|s'-\tilde s|\le\sqrt2\rho_0$ for $s'\in Q_s$, the margin $3\rho_0-\sqrt2\rho_0$ is far larger than the rounding errors. The other computations in binary64 arithmetic, namely the order relations in (C1) and the centres and radii of the disks that cover the squares $Q_p$, the cones, the sides of the polygons and the squares in (C5), also carry explicit margins that exceed their rounding errors; these margins are given in (C3) and below. Decimal constants such as $\rho_0=10^{-10}$, $0.1$, $0.08$, $0.04$ and $0.02$ denote, in the program, the binary64 numbers nearest to them; this changes none of the arguments. So every check of the certification is rigorous.`
+- Deviation from audit 1 R2. Its new text for this sentence ends "the inclusions of squares in disks in (C5), and (C6) are decided
+  exactly, in rational arithmetic on the binary64 data."; the merged sentence also names the (C4) test and the (C5) marking, which
+  audit 2 R2 and R3 made exact.
+- The margins named in the new sentences are stated in the paper: D_{s,p} has radius (¼A² + κ²A²)^{1/2} + 4ρ₀ in (C3) (l. 907); the
+  disks that cover Q_p have radius √2ρ₀(1 + 10⁻⁹), and the order relations hold with margins larger than 10⁻⁹ (l. 951); a side
+  [P, Q] is covered by a disk of radius ½|Q − P|(1 + 10⁻⁹) + 10⁻¹³ (l. 955); a square of (C5) by a disk of radius √2h(1 + 10⁻⁹)
+  (l. 957). The exit-face check is `cert_theta.py` new l. 346–347: the corners of the exit face enlarged by 3ρ₀ are computed in
+  binary64, and each is tested exactly to lie in the interior of P₁.
+
+## Certification rerun
+- `cert_theta.py`, which runs `cert_theta_W.py`, was run in a copy of `ballg.py`, `cert_theta.py`, `cert_theta_W.py` and
+  `g125_coeffs.txt` in /tmp, as `nice -n 10 timeout 900 python3 cert_theta.py`, single-threaded (`OMP_NUM_THREADS=1`,
+  `OPENBLAS_NUM_THREADS=1`, `MKL_NUM_THREADS=1`), on 2026-12-08 PT. Python 3.12.3, python-flint 0.9.0 (Arb, 128 bits), NumPy 2.5.5,
+  SciPy 1.18.1.
+- Two runs, at 16:53 and 16:59 PT, took 72.8 s and 76.1 s of wall time on one core of a shared machine (load average about 5). Both
+  exited with code 0, wrote nothing to stderr and ended with `ALL FAILURES: []` and **`RESULT: CERTIFIED`**. Their outputs are
+  byte-identical; the second was copied to `code/cert_theta.txt`. The version-2 code took about 67 s, and "about 70 seconds" in §8.3
+  is kept.
+- md5: `cert_theta.py` a0978b2b41ba63b1692f31d0573ba3dd (was 37d6dc47e6864a11981a2361d85655f2); `cert_theta_W.py`
+  742a10dbab676d0c7601affec252e350 (was db393cba43d1f8821c92798e072d6d32); `cert_theta.txt` a2d4c7905e9a4dc506a61ec79bd15d46 (was
+  135a5ecae49039912505a46eb905f076). Unchanged: `ballg.py` a3f381d65e0f7abd5eafbaa7d65ee6ba, `g125_coeffs.txt`
+  0dda6dd7caf7f0ee48e6beac6e1f28a5.
+- The output differs from the version-2 output in six lines only:
+  - l. 29 and 34 (the tubes from s₁): `   min distance from the 10 known critical points to P1 and the tube pieces: 0.0128` becomes `   min distance from the 10 known critical points to P1 and the tube pieces (exact): 0.012750`;
+  - l. 39, 44 and 49 (the tubes from t₁ and t₂): the same, with `0.0425` becoming `(exact): 0.042500`;
+  - l. 75: `  vertical segment x = 4.465769, 0 <= y <= Im a: disjoint from all pieces of the e1 enclosure: True (vertical gap to the nearest piece 0.9564)` becomes `  rectangle [Re a~ - 1e-10, Re a~ + 1e-10] x [0, Im a~ + 2e-10], which contains the segment from Re a to a: disjoint from all pieces of the e1 enclosure (exact test): True`.
+  - Every other line is identical, including all certified bounds, the 8480 segment checks, the 4168 marked squares, W = 41,024
+    squares, the 4 squares outside W, the 20,604 box evaluations and the field "time 10s" in l. 68.
+- Negative controls, each in its own copy in /tmp, all end with `RESULT: NOT CERTIFIED`, without a crash (73–78 s each):
+  - (C4) threshold raised to `d2 <= Fraction(13, 1000) ** 2`, above the smallest distance 0.01275: fails exactly `tube s1->v` and
+    `tube s1->m`;
+  - (C5) grid cut at `X1 = 8.109375`, so that an enclosure meets the frame: fails `enclosure leaves the grid` (twice) and
+    `frame outside W`;
+  - (C6) moved to the vertical line through s₁ (`x0 = crit['s1'].real`): fails exactly `segment from Re a to a avoids e1`, as in
+    audit 1's test.
+- The other scripts of `code/` (`constants.py`, `cert_tilings.py`, `cert_triangular_theta.py`, `numerics/`) do not use the changed
+  files and were not rerun; their outputs are unchanged.
+
+## Optional suggestions adopted
+- Audit 1 O1 = audit 2 O3 (where the 4 squares of W⁺ ∖ W lie). Old l. 918, new l. 918, audit 1's wording.
+  - Old: `the $4$ squares of $W^+$ that are not in $W$ lie there.`
+  - New: `the $4$ squares of $W^+$ that are not in $W$ lie there, at distance about $0.3$ to $0.4$ from $s_1$ and $\bar s_1$.`
+  - The output (l. 58) gives their centres, x in [5.2266, 5.2578] and y in [−1.0547, 1.0547]; both auditors computed the distances
+    0.30 and 0.40 to s₁ or s̄₁.
+- Audit 1 O2 (Step 5). Old l. 1026, new l. 1026.
+  - Old: `The edge $e_2=(m,v)$ consists of real points, so it is disjoint from the edges of Step~1.`
+  - New: `The edge $e_2=(m,v)$ consists of real points and does not contain $t_2$, by (C1), so by Step~1 it is disjoint from the edges of Step~1.`
+- Audit 1 O3 (b is real). Old l. 951, new l. 951: after `and $g'\ne0$ on it, since $q<1$.` the sentence
+  `Since $\tilde b$ is real, the same symmetry argument shows that $b$ is real.` is inserted.
+- Audit 1 O4(a) and O4(b): l. 921, see above.
+- Audit 1 O5: `check` instead of `assert` in `bbox_mark`, see audit 2 R3 above.
+- Audit 1 O6, and audit 2 §G: in `STATUS.md` (part "Version 2") the sentence "The output has no timing lines" is corrected (l. 68 of
+  the output contains "time 10s"), the row of Lemma 8.7 mentions R1, and flag 6 says where the 4 squares lie.
+- Audit 2 O2: l. 921, the auditor's sentence verbatim, see above.
+- Audit 2 O4 (Step 8). Old l. 1042, new l. 1042.
+  - Old: `which are nondegenerate by (C1); this is (S3).`
+  - New: `which are nondegenerate by (C1) and symmetry; this is (S3).`
+- Audit 2 O5: l. 921, see above.
+
+## Suggestions not adopted
+- Audit 2 O1 ((C5): "meet no square that meets ∂𝓡" → "lie in the union of the squares that do not meet ∂𝓡"): it would change the
+  statement of Proposition 8.3; the auditor notes that the argument closes by connectivity with the present wording, and the program
+  checks the stronger form.
+- Audit 2 O3, its wording ("…lie near 5.24 ± 1.0i, where the two separatrices meet, just above s₁"): distinct gradient curves do not
+  meet, only their enclosures overlap; audit 1 O1's wording, used instead, makes the same point.
+- The alternative in audit 1 R1 and audit 2 R1 (add the zeros a, ā, b to (C4) and to the distance check): not needed after the text
+  fix, and it would change (C4).
+- Audit 2 R4 (a) and (b): audit 1's exact test was used instead; see (C6) above.
+- Audit 2 §G, flag 10 (move Lemma 8.4 and §8.3 to an appendix): a change of structure, not a correction.
+- Audit 2 §G, flag 11 (record in `paper/gef-basins` that its Question 12.4 is answered): outside the files this revision may change.
+- Neumaier: both audits confirm the year 1990 of [Neu90]; nothing to change.
+
+## Files
+- Changed: `main.tex` (11 lines); `main.pdf` (rebuilt); `code/cert_theta.py`, `code/cert_theta_W.py`, `code/cert_theta.txt`
+  (regenerated); `STATUS.md`, part "Version 2" only. This section was appended to `REVISIONS.md`.
+- Unchanged: the rest of `code/`; the part of `STATUS.md` before "# Version 2"; the earlier sections of `REVISIONS.md`; the audit
+  reports and the auditors' scratch folders.
+- Kept in /tmp only: the build, the two certification runs and the three negative controls.

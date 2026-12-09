@@ -26,27 +26,27 @@ cert_theta: polynomial of degree 199 coefficients g125_coeffs.txt (exact doubles
  separatrix s1 -> v
    cone: kappa=0.05 A=0.015 eps=sup|w-w~| <= 0.0617 ; side cond True, expansion cond True
    initial box P1: entrance True, walls True True, exit True, contains exit face of cone True
-   min distance from the 10 known critical points to P1 and the tube pieces: 0.0128
+   min distance from the 10 known critical points to P1 and the tube pieces (exact): 0.012750
    tube: 151 pieces, max gate width 0.0064, all pieces certified: True, last gate inside D(v,0.08): True, no critical point in P1 and pieces: True
  separatrix s1 -> m
    cone: kappa=0.05 A=0.015 eps=sup|w-w~| <= 0.0627 ; side cond True, expansion cond True
    initial box P1: entrance True, walls True True, exit True, contains exit face of cone True
-   min distance from the 10 known critical points to P1 and the tube pieces: 0.0128
+   min distance from the 10 known critical points to P1 and the tube pieces (exact): 0.012750
    tube: 529 pieces, max gate width 0.0369, all pieces certified: True, last gate inside D(m,0.1): True, no critical point in P1 and pieces: True
  separatrix t1 -> u
    cone: kappa=0.1 A=0.05 eps=sup|w-w~| <= 0.1438 ; side cond True, expansion cond True
    initial box P1: entrance True, walls True True, exit True, contains exit face of cone True
-   min distance from the 10 known critical points to P1 and the tube pieces: 0.0425
+   min distance from the 10 known critical points to P1 and the tube pieces (exact): 0.042500
    tube: 254 pieces, max gate width 0.0460, all pieces certified: True, last gate inside D(u,0.1): True, no critical point in P1 and pieces: True
  separatrix t1 -> m
    cone: kappa=0.1 A=0.05 eps=sup|w-w~| <= 0.1655 ; side cond True, expansion cond True
    initial box P1: entrance True, walls True True, exit True, contains exit face of cone True
-   min distance from the 10 known critical points to P1 and the tube pieces: 0.0425
+   min distance from the 10 known critical points to P1 and the tube pieces (exact): 0.042500
    tube: 656 pieces, max gate width 0.0443, all pieces certified: True, last gate inside D(m,0.1): True, no critical point in P1 and pieces: True
  separatrix t2 -> u
    cone: kappa=0.1 A=0.05 eps=sup|w-w~| <= 0.1041 ; side cond True, expansion cond True
    initial box P1: entrance True, walls True True, exit True, contains exit face of cone True
-   min distance from the 10 known critical points to P1 and the tube pieces: 0.0425
+   min distance from the 10 known critical points to P1 and the tube pieces (exact): 0.042500
    tube: 256 pieces, max gate width 0.0479, all pieces certified: True, last gate inside D(u,0.1): True, no critical point in P1 and pieces: True
   segment checks performed (incl. subdivisions): 8480
 
@@ -72,7 +72,7 @@ FAILURES so far: []
      m, v, u, conj(u), s1, conj(s1), s2, t1, conj(t1), t2 (each in its uniqueness disk, located by Krawczyk).
 
 [6] The segment from Re(a) up to a misses the enclosure of e1
-  vertical segment x = 4.465769, 0 <= y <= Im a: disjoint from all pieces of the e1 enclosure: True (vertical gap to the nearest piece 0.9564)
+  rectangle [Re a~ - 1e-10, Re a~ + 1e-10] x [0, Im a~ + 2e-10], which contains the segment from Re a to a: disjoint from all pieces of the e1 enclosure (exact test): True
   Re a = 4.465769 lies in (m, v) = (2.786870, 5.055160)
 
 ALL FAILURES: []

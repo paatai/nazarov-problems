@@ -134,11 +134,13 @@ suggestions.
 ## Summary
 - Title unchanged: "On the topology of the skeleton of the gradient flow of the Gaussian entire function potential". Author line and PDF
   Author "Curated by Paata Ivanisvili" (`\author{\NoCaseChange{…}}`, `pdfauthor`); Creator and Producer empty.
-- Paper: `main.tex` (1193 lines) / `main.pdf`, **33 pp.** (version 1: 971 lines, 25 pp.). md5: `main.tex` 322fe5a9faf5ce22c354b5c1e39ca9e2,
-  `main.pdf` f34ca6d61c5ec27a098d192ae884146f. Four pdflatex passes in `/tmp`: no warnings, no undefined references or citations, no over- or
+- Paper (version 2, revision 1): `main.tex` (1193 lines) / `main.pdf`, **33 pp.** (version 1: 971 lines, 25 pp.). md5: `main.tex`
+  dfc8bf41a9472a4df3626cd78c689622, `main.pdf` 966be0d2b9fb36ac6de09de354789859 (audited version 2: `main.tex` 322fe5a9faf5ce22c354b5c1e39ca9e2,
+  `main.pdf` f34ca6d61c5ec27a098d192ae884146f). Four pdflatex passes in `/tmp`: no warnings, no undefined references or citations, no over- or
   underfull boxes; no auxiliary files in this folder. The acknowledgment line is unchanged and is still the only mention of software tools; the
   certification names the open-source libraries it uses (Arb through python-flint, mpmath, NumPy, SciPy).
-- **Status: Version 2: awaiting two independent paper audits.**
+- **Status: Version 2, revision 1 — awaiting confirmation by both paper auditors.** Both version-2 audits returned PASS WITH FIXES;
+  revision 1 applies their required fixes (see "Revision 1" below and `REVISIONS.md`, "Version 2, revision 1").
 - N068 stays PARTIAL (stronger): Question 12.5 of [NSV07] and Conjecture 1.10 (= Conjecture A, including "almost surely K has no isthmus") remain
   open. The paper says so in the abstract, at the end of §1.1, after Theorem 1.11 and in §10.
 - Written from `targets/skeleton-topology/AUDIT.md` (md5 ff3c2053…; second pass and coordinator's verdict of 2026-12-08 15:17 PT),
@@ -150,8 +152,8 @@ suggestions.
 | Theorem 1.11 (= Theorem B) [computer-assisted] | g = Σ_{k=0}^{199} c_k z^k, where c_k are the real binary64 numbers of `code/g125_coeffs.txt`. Then g has simple zeros a, ā, b with \|a − (4.465769 + 0.731926i)\| < 10⁻⁶ and \|b − 6.273705\| < 10⁻⁶; (S1)–(S4) of Theorem 1.5 hold for F = {a, ā, b}; and (Γ_g, {B_g(a), B_g(ā), B_g(b)}) is equivalent to Θ (Figure 1(d)). Hence Θ occurs with positive probability | **VERIFIED** (coordinator's verdict, second pass). Constructor: `constructor_B.md`. Hostile audit `audit_hostile_B.md`: VALID WITH FIXES (rerun; all 7 negative controls give NOT CERTIFIED; own re-verification of (C1)–(C6) in Arb with different enclosures and its own region W ⊇ ours; mpmath for the Krawczyk tests, the signs of w(s₂), w(t₂) and the 12 tightest tube walls, smallest margin 9.2·10⁻⁵). Independent re-certification `blind_reconstruction_B.md`: VALID (blind to the constructor's scripts; own complex disk arithmetic and Krawczyk tests in mpmath.iv, no Arb; 15,917 segment inequalities; faces by exact rational winding numbers). Rerun for version 2 below |
 | Corollary 1.12 (= Corollary B) | with positive probability K has a vertex of degree 3 on the boundary of two faces each bounded by exactly two edges, hence a local maximum m with deg(m) − M(m) > the number of loops at m; [Iva1, Question 12.4] has a negative answer | **VERIFIED** (same verdict); Theorem 1.11 with Proposition 1.9 |
 | §1.5, after Corollary 1.12 | in an occurrence of Θ the marked faces are bounded by 2, 2 and 5 edges, so faces bounded by exactly 2 and by exactly 5 edges occur with positive probability | immediate from Theorem 1.11; new in the paper, not in the verdict (flag 1) |
-| Proposition 8.3, (C1)–(C6) [computer-assisted] | the certified facts. (C1): Krawczyk squares for the 7 critical points and disks for the 2 zeros, with types, order on ℝ, w(s₂) > 2.05 and w(t₂) < −4.31. (C2): trap disks at m, v, u. (C3): cones at s₁, t₁, t₂ with (8.2). (C4): admissible tubes with 151, 529, 254, 656 and 256 pieces after P₁; P₁ and the pieces avoid the ten critical points. (C5): the only zeros of g in W⁺ ⊃ W (W: 41,024 squares of side 1/64) are a, ā, b, and the only critical points of U there are the ten. (C6): the segment from Re a to a misses E_{s₁} | `code/cert_theta.py` → `code/cert_theta.txt`, RESULT: CERTIFIED (below); constructor_B (C1)–(C6); both independent checks (Remark 8.9) |
-| Lemma 8.4 (φ-form enclosure); Lemmas 8.5–8.7 (trap disk, cone, tube); Lemma 8.8 (symmetric Jordan curve) | error control, and the lemmas that turn (C1)–(C6) into statements about gradient curves | written for the paper from constructor_B §3 and the hostile audit's re-derivation (its §1.3); Lemma 8.6 contains the L1 argument |
+| Proposition 8.3, (C1)–(C6) [computer-assisted] | the certified facts. (C1): Krawczyk squares for the 7 critical points and disks for the 2 zeros, with types, order on ℝ, w(s₂) > 2.05 and w(t₂) < −4.31. (C2): trap disks at m, v, u. (C3): cones at s₁, t₁, t₂ with (8.2). (C4): admissible tubes with 151, 529, 254, 656 and 256 pieces after P₁; P₁ and the pieces avoid the ten critical points. (C5): the only zeros of g in W⁺ ⊃ W (W: 41,024 squares of side 1/64) are a, ā, b, and the only critical points of U there are the ten. (C6): the segment from Re a to a misses E_{s₁} | `code/cert_theta.py` → `code/cert_theta.txt`, RESULT: CERTIFIED (below); since revision 1 the (C4) test, the marking of (C5) and (C6) are decided exactly, in rational arithmetic; constructor_B (C1)–(C6); both independent checks (Remark 8.9) |
+| Lemma 8.4 (φ-form enclosure); Lemmas 8.5–8.7 (trap disk, cone, tube); Lemma 8.8 (symmetric Jordan curve) | error control, and the lemmas that turn (C1)–(C6) into statements about gradient curves. Since revision 1, Lemma 8.7 assumes only that the tube contains no critical point of U: the hypothesis "no zero of g", which (C4)–(C5) do not give, was removed, since the gradient curve stays in {U ≥ U(γ(0))}, which contains no zero | written for the paper from constructor_B §3 and the hostile audit's re-derivation (its §1.3); Lemma 8.6 contains the L1 argument; Lemma 8.7 revised after R1 of both version-2 audits |
 | §8.5, Steps 1–8, and the proof of Corollary 1.12 | identification of the faces: separatrices from cones and tubes; the Jordan curve T with closure(int T) ⊂ W (flood fill); the real edge [m, v]; the theta inside T; Euler count (4 faces); faces = basins; (S1)–(S4); equivalence with Θ by rotation systems [MT01, §3.2] | written for the paper from constructor_B §4, Steps 1–9 (checked one by one in hostile audit §1.4); Step 4 and the final comparison with Θ are argued differently (flags 3, 4) |
 | Remark 8.9 | the two independent checks | summary of `audit_hostile_B.md` §3 and `blind_reconstruction_B.md` (flag 7) |
 | Remark 8.10 | how g was found; real coefficients favour thetas (reflection argument) | heuristic, labelled as such; constructor_B §1 and Lemma 1 |
@@ -196,16 +198,54 @@ Code (`code/`, copied from `targets/skeleton-topology/code_B/`; `ballg.py` and `
   centre and radius. Before, the corner differences were formed in floats and then passed to Arb.
 - The docstrings now refer to Proposition 8.3 and Theorem 1.11 and give the usage.
 
-## Certification run (version 2)
-- Command, in `code/`: `nice -n 10 timeout 900 python3 cert_theta.py` (single-threaded), 2026-12-08 about 15:30 PT. Wall time about 67 s
-  on one core, exit code 0. The output ends with `ALL FAILURES: []` and **`RESULT: CERTIFIED`**.
+## Revision 1 (response to the version-2 paper audits)
+Full record, with every old and new text and the exact code changes: `REVISIONS.md`, "Version 2, revision 1". `main.tex` changed in 11
+lines (918, 921, 951, 955, 957, 959, 994, 998, 1014, 1026, 1042), all in place. The only statement that changed is that of Lemma 8.7,
+which loses a hypothesis; no theorem, proposition or corollary and no number changed.
+- R1 of both audits (text only): Lemma 8.7 no longer assumes that the tube contains no zero of g (l. 994); its proof (l. 998, audit 2's
+  text) keeps the gradient curve in the compact set P_i ∩ {U ≥ U(γ(0))}, which contains no zero; Step 1 (l. 1014) no longer claims that
+  the tubes are zero-free.
+- Exact checks (audit 2 R2, R3; audit 1 R2 = audit 2 R4), code and §8.3:
+  - (C4): `cert_theta.py` decides exactly, in `Fraction` arithmetic, that the centre p̃ of each of the ten points lies outside every
+    polygon of the tubes, at squared distance more than (10⁻⁶)² (l. 955 rewritten);
+  - (C5): `cert_theta_W.py` computes the enlarged bounding boxes, with δ = 10⁻⁹ for every piece including the disks, and the square
+    indices exactly; the frame condition is a `check` instead of an `assert` (audit 1 O5) (l. 957 rewritten);
+  - (C6): audit 1's exact test, verbatim: every piece of E_{s₁,v} ∪ E_{s₁,m} is disjoint from the rectangle
+    [Re ã − ρ₀, Re ã + ρ₀] × [0, Im ã + 2ρ₀] (l. 959, audit 1's text). Audit 2's alternatives (a bounding-box strip test, or a counting
+    argument in Step 7) were not used.
+  - §8.3 (l. 921) now says that every quantity that depends on g is computed in Arb, lists the exact rational decisions, describes the
+    exit-face check, lists the remaining binary64 steps with their margins, explains decimal constants, and ends "So every check of the
+    certification is rigorous."
+- Optional corrections adopted: the location of the 4 squares of W⁺ ∖ W (l. 918, audit 1 O1 = audit 2 O3); t₂ ∉ e₂ in Step 5 (l. 1026,
+  audit 1 O2); b is real (l. 951, audit 1 O3); "by (C1) and symmetry" in Step 8 (l. 1042, audit 2 O4); the §8.3 items above (audit 1
+  O4, audit 2 O2, O5); the corrections to this part of `STATUS.md` (audit 1 O6, audit 2 §G).
+- Not adopted: audit 2 O1 (it would change the wording of (C5) in Proposition 8.3), audit 2 O3's wording (the separatrices do not meet;
+  their enclosures overlap), the zero disks in (C4) (alternative of R1), audit 2 R4 (a) and (b), audit 2 flags 10 (appendix) and 11
+  (`paper/gef-basins` is outside this paper's files). Neumaier 1990 is confirmed by both audits; no change.
+
+## Certification run (version 2, revision 1)
+- Revision 1, 2026-12-08 16:53 and 16:59 PT: `nice -n 10 timeout 900 python3 cert_theta.py` (single-threaded), in a copy in /tmp of the
+  four files of `code/` that it uses; the output was copied to `code/cert_theta.txt`. Wall time 72.8 s and 76.1 s on one core of a shared
+  machine (load average about 5), exit code 0, empty stderr. The output ends with `ALL FAILURES: []` and **`RESULT: CERTIFIED`**; the two
+  outputs are byte-identical.
 - Versions: Python 3.12.3, python-flint 0.9.0 (Arb, 128-bit precision), NumPy 2.5.5, SciPy 1.18.1; Linux x86_64.
-- md5: `cert_theta.txt` (output) 135a5ecae49039912505a46eb905f076; `cert_theta.py` 37d6dc47e6864a11981a2361d85655f2; `cert_theta_W.py`
-  db393cba43d1f8821c92798e072d6d32; `ballg.py` a3f381d65e0f7abd5eafbaa7d65ee6ba; `g125_coeffs.txt` 0dda6dd7caf7f0ee48e6beac6e1f28a5,
+- md5: `cert_theta.txt` (output) a2d4c7905e9a4dc506a61ec79bd15d46; `cert_theta.py` a0978b2b41ba63b1692f31d0573ba3dd; `cert_theta_W.py`
+  742a10dbab676d0c7601affec252e350; `ballg.py` a3f381d65e0f7abd5eafbaa7d65ee6ba; `g125_coeffs.txt` 0dda6dd7caf7f0ee48e6beac6e1f28a5,
   identical to `code_B/g125_coeffs.txt`. Every file is under 20 kB.
-- Against the constructor's log `code_B/cert_theta_log.txt` (md5 dc6db712…), the output differs only in the new K1 line and in the K2
-  lines. The minimum distances, now to P₁ and the pieces, are 0.0128, 0.0128, 0.0425, 0.0425, 0.0425; before, to the pieces only, they were
-  0.0210, 0.0210, 0.0700, 0.0475, 0.0700. Every other line, including all certified bounds, is identical. The output has no timing lines.
+- Against the version-2 output (md5 135a5eca…), only six lines changed: the five (C4) distance lines, now exact (0.012750, 0.012750,
+  0.042500, 0.042500, 0.042500), and the (C6) line. Every certified bound and count is unchanged (8480 segment checks, 4168 marked
+  squares, W = 41,024 squares, 4 squares in W⁺ ∖ W, 20,604 box evaluations).
+- Negative controls, each in its own copy in /tmp: the (C4) threshold raised to 0.013 fails `tube s1->v` and `tube s1->m`; a grid frame
+  at x = 8.109375, which meets an enclosure, fails `enclosure leaves the grid` (twice) and `frame outside W`; (C6) moved to the line
+  through s₁ fails `segment from Re a to a avoids e1`. All three end with `RESULT: NOT CERTIFIED`.
+- The output has one timing field, "time 10s" in the (C5) line (l. 68). Both auditors' reruns and both runs of revision 1 reproduced it.
+  (Corrected in revision 1: this part said before that the output has no timing lines.)
+- Version 2, before revision 1 (2026-12-08 about 15:30 PT): the same command, in `code/`, about 67 s, exit code 0, CERTIFIED; md5 of
+  the output 135a5ecae49039912505a46eb905f076, of `cert_theta.py` 37d6dc47e6864a11981a2361d85655f2 and of `cert_theta_W.py`
+  db393cba43d1f8821c92798e072d6d32. Against the constructor's log `code_B/cert_theta_log.txt` (md5 dc6db712…), that output differed
+  only in the new K1 line and in the K2 lines. The minimum distances, to P₁ and the pieces, were 0.0128, 0.0128, 0.0425, 0.0425, 0.0425;
+  before, to the pieces only, they were 0.0210, 0.0210, 0.0700, 0.0475, 0.0700. Every other line, including all certified bounds, was
+  identical.
 - Coefficient provenance (not used in the proof): all 200 lines of `g125_coeffs.txt` are reproduced exactly as
   `float(xi[k]*math.exp(-0.5*math.lgamma(k+1)))` with `xi = numpy.random.default_rng(125).standard_normal(260)` (NumPy 2.5.5), as stated
   in constructor_B §1. Remark 8.10 says only that c_k is a binary64 approximation of ξ_k/√k!.
@@ -229,30 +269,48 @@ Code (`code/`, copied from `targets/skeleton-topology/code_B/`; `ballg.py` and `
   - cones → 𝒞 (K is the skeleton, Λ a lattice in §6); the rectangle → 𝓡 (R₀ is used in §5).
 
 ## Flags for the paper auditors
+The outcome of the version-2 audits is added after each flag ("Audits:").
 1. New consequence in §1.5: faces bounded by exactly 2 and by exactly 5 edges occur with positive probability. It is immediate from
-   Theorem 1.11 and the definition of equivalence, but it is not in the verdict.
+   Theorem 1.11 and the definition of equivalence, but it is not in the verdict. Audits: valid, kept (audit 1 §1.2(e), audit 2 C.5).
 2. Trust base: every proof-relevant inequality is checked in Arb through python-flint 0.9.0, or in exact rational arithmetic (convexity,
-   box-in-disk). Three steps are floating-point bookkeeping with stated margins, as the paper says in §8.3: the conversion of bounding boxes
-   to grid indices in (C5) (10⁻⁹ margins), the check of (C6) (vertical distance > 0.95), and the distances in (C4) between the tubes and the
-   ten points (> 0.012). Please confirm that these margins suffice and that nothing else rests on floats.
+   box-in-disk). In version 2, three steps were floating-point bookkeeping with stated margins: the conversion of bounding boxes to grid
+   indices in (C5), the check of (C6), and the distances in (C4) between the tubes and the ten points. Audits: audit 2 required all three
+   to become exact (R2–R4); audit 1 required it for (C6) (R2) and found the other two sound in substance (§1.2(b)); the other binary64
+   steps use sound margins (audit 2 C.4). Revision 1: the three steps are now decided exactly, in rational arithmetic on the binary64
+   data, and §8.3 lists the remaining binary64 steps with their margins.
 3. Step 4 (the real edge [m, v]) is argued by monotonicity of U on ℝ, not from the sign of w(s₂) as in constructor_B and hostile L2.
-   w(s₂) > 1 is still certified, and is used only as a consistency check.
+   w(s₂) > 1 is still certified, and is used only as a consistency check. Audits: verified (audit 1 §1.2(a), audit 2 C.2).
 4. The final comparison with Θ (end of §8.5) uses rotation systems and [MT01, §3.2]. At m, counterclockwise: ē₂, ē₁, f̄₁, f̄₃, ē₃; at v:
-   ē₂, ē₃, ē₁. Please check this against the drawing of Figure 1(d).
+   ē₂, ē₃, ē₁. Please check this against the drawing of Figure 1(d). Audits: verified against the drawing (audit 2 C.2).
 5. New text written for the paper: the L1 argument in Lemma 8.6, Lemma 8.8 (symmetric Jordan curve lemma), and Step 3
-   (closure(int T) ⊂ W by the flood fill).
-6. P₁ comes within 0.01275 of s₁ (printed as 0.0128). The enclosures E_{s₁,m} and E_{t₁,m} overlap near m, which gives the 4 squares of
-   W⁺ ∖ W. The hostile audit judged this harmless, because Step 5 never uses the grid to locate e₁ relative to T.
+   (closure(int T) ⊂ W by the flood fill). Audits: verified (audit 2 C.1, C.2).
+6. P₁ comes within 0.01275 of s₁ (printed as 0.012750 since revision 1). The enclosures E_{s₁,m} and E_{t₁,m} overlap, which gives the 4
+   squares of W⁺ ∖ W. These squares lie at distance about 0.3 to 0.4 from s₁ and s̄₁ (centres 5.2266 ± 1.0547i and 5.2578 ± 0.9609i),
+   about 2.65 from m, and not near m, as this flag said before revision 1 (corrected after audit 1 O1 and audit 2 C.6; §8.2 now says
+   so too). The hostile audit judged this harmless, because Step 5 never uses the grid to locate e₁ relative to T; audit 2 agrees.
 7. Remark 8.9 describes two independent checks that are project reports, not publications. It says that they are not needed for the proof.
+   Audits: fine as a remark that the proof does not use (audit 2 §G).
 8. New references: Kra69 and Moo77 were checked against the DOI metadata; Tuc11 and Neu90 carry standard book data. For Neu90 the DOI
-   metadata give 1991, while the cited year is 1990 (copyright year of Encyclopedia Math. Appl. vol. 37); please confirm.
+   metadata give 1991, while the cited year is 1990 (copyright year of Encyclopedia Math. Appl. vol. 37). Audits: 1990 is correct (the
+   copyright page reads 1990, and 1991 is a later print date; audit 1 §1.2(f), audit 2 B); no change.
 9. The real-coefficient frequencies of constructor_B §5 (7 thetas in seeds 1–6000) are not quoted. Only the reflection argument
    (Remark 8.10) is given, together with the 3018-vertex count for complex samples. This item was optional in the hostile audit, §5 item 3.
+   Audits: fine (audit 2 §G).
 10. Length grew from 25 to 33 pp., mostly in §8. Lemma 8.4 and the verification paragraphs of §8.3 could move to an appendix if a shorter
-    version is preferred.
+    version is preferred. Audits: the length is acceptable, the move is optional (audit 2 §G); not done.
 11. Cross-paper consistency: Corollary 1.12 answers Question 12.4 of the companion paper [Iva1] = `paper/gef-basins`, which still poses
-    it as open.
+    it as open. Audits: true; worth recording in the status of `paper/gef-basins` (audit 2 §G), which is outside this paper's files.
 
 ## Audits (version 2)
 - 2026-12-08 16:10 PT: version 2 written (this part). `main.tex` 322fe5a9…, `main.pdf` f34ca6d6… (33 pp.); certification rerun CERTIFIED.
   Awaiting two independent paper audits.
+- 2026-12-08 16:32 PT (file time): paper audit 2 (version 2), `AUDIT_paper_2_v2.md` (md5 acd02b00…): **PASS WITH FIXES**. Theorem 1.11
+  and Corollary 1.12 are correct. 4 required fixes: R1, the zero hypothesis of Lemma 8.7 (text only); R2–R4, exact versions of the
+  (C4) distances, the (C5) marking and (C6), or for (C6) a counting argument in Step 7. 5 optional suggestions.
+- 2026-12-08 16:43 PT (file time): paper audit 1 (version 2), `AUDIT_paper_1_v2.md` (md5 8eb42937…): **PASS WITH FIXES**. Theorem 1.11
+  and Corollary 1.12 are correct. 2 required fixes: R1, the same gap as audit 2 R1 (text only); R2, an exact test of (C6), with code
+  given and tested. 6 optional suggestions.
+- 2026-12-08 17:15 PT: version 2, revision 1: R1 of both audits (text), exact (C4), (C5) marking and (C6) (code and §8.3), and the
+  optional corrections listed in `REVISIONS.md`, "Version 2, revision 1". `main.tex` dfc8bf41…, `main.pdf` 966be0d2… (33 pp.);
+  certification rerun CERTIFIED (76 s), output `cert_theta.txt` a2d4c790…. Status: **Version 2, revision 1 — awaiting confirmation by
+  both paper auditors.**

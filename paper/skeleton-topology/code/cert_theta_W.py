@@ -12,31 +12,42 @@ NX = int(round((X1 - X0) / HG)); NY = int(round(2 * Y1 / HG))
 mark = np.zeros((NX, NY), dtype=bool)
 
 
+DELTA = Fraction(1, 10 ** 9)          # enlargement of every bounding box
+FX0, FY1, FHG = Fraction(X0), Fraction(Y1), Fraction(1, 64)
+
+
 def bbox_mark(xmin, xmax, ymin, ymax, arr):
-    i0 = int(math.floor((xmin - X0) / HG - 1e-9)); i1 = int(math.floor((xmax - X0) / HG + 1e-9))
-    j0 = int(math.floor((ymin + Y1) / HG - 1e-9)); j1 = int(math.floor((ymax + Y1) / HG + 1e-9))
-    assert 0 < i0 and i1 < NX - 1 and 0 < j0 and j1 < NY - 1, 'enclosure leaves the grid'
-    arr[i0:i1 + 1, j0:j1 + 1] = True
+    """mark the squares that meet the closed box [xmin - DELTA, xmax + DELTA] x [ymin - DELTA, ymax + DELTA]; exact, in
+    rational arithmetic on the binary64 data."""
+    i0 = math.ceil((xmin - DELTA - FX0) / FHG) - 1; i1 = math.floor((xmax + DELTA - FX0) / FHG)
+    j0 = math.ceil((ymin - DELTA + FY1) / FHG) - 1; j1 = math.floor((ymax + DELTA + FY1) / FHG)
+    check(0 < i0 and i1 < NX - 1 and 0 < j0 and j1 < NY - 1, 'enclosure leaves the grid')
+    arr[max(i0, 0):i1 + 1, max(j0, 0):j1 + 1] = True
 
 
-def poly_bbox(pts, pad=1e-9):
-    xs = [p.real for p in pts]; ys = [p.imag for p in pts]
-    return min(xs) - pad, max(xs) + pad, min(ys) - pad, max(ys) + pad
+def poly_bbox(pts):
+    xs = [Fraction(p.real) for p in pts]; ys = [Fraction(p.imag) for p in pts]
+    return min(xs), max(xs), min(ys), max(ys)
+
+
+def disk_bbox(zc, r):
+    cx, cy, rr = Fraction(zc.real), Fraction(zc.imag), Fraction(r)
+    return cx - rr, cx + rr, cy - rr, cy + rr
 
 
 def enclosure_pieces(keys, discs):
-    """list of bounding boxes of all pieces (and mirror images) of the given separatrices and trap disks."""
+    """list of the exact bounding boxes of all pieces (and mirror images) of the given separatrices and trap disks."""
     out = []
     for key in keys:
         sc, ep, kap, A, P1 = CONES[key]
         cK = sc + (A / 2) * ep
         rK = math.sqrt((A / 2) ** 2 + (kap * A) ** 2) + 4 * KR
-        out.append((cK.real - rK, cK.real + rK, cK.imag - rK, cK.imag + rK))
+        out.append(disk_bbox(cK, rK))
         out.append(poly_bbox(P1))
         for quad in TUBES[key]:
             out.append(poly_bbox(quad))
     for (zc, r) in discs:
-        out.append((zc.real - r, zc.real + r, zc.imag - r, zc.imag + r))
+        out.append(disk_bbox(zc, r))
     full = []
     for (a, b, c, d) in out:
         full.append((a, b, c, d))
@@ -173,36 +184,45 @@ log('  => in W (and in the e1 enclosure) the zeros of g are exactly a, conj(a), 
 log('     m, v, u, conj(u), s1, conj(s1), s2, t1, conj(t1), t2 (each in its uniqueness disk, located by Krawczyk).')
 
 log('\n[6] The segment from Re(a) up to a misses the enclosure of e1')
-x0 = zer['a'].real; ytop = zer['a'].imag + 2 * KR
+x0 = zer['a'].real
+RX0, RX1 = Fraction(x0) - Fraction(KR), Fraction(x0) + Fraction(KR)
+RY0, RY1 = Fraction(0), Fraction(zer['a'].imag) + 2 * Fraction(KR)
+CORNERS = [(RX0, RY0), (RX1, RY0), (RX1, RY1), (RX0, RY1)]
+
+
+def disk_misses_rect(c, r):
+    cx, cy = Fraction(c.real), Fraction(c.imag)
+    dx = max(RX0 - cx, Fraction(0), cx - RX1); dy = max(RY0 - cy, Fraction(0), cy - RY1)
+    return dx * dx + dy * dy > Fraction(r) ** 2
+
+
+def poly_misses_rect(quad):
+    P = [(Fraction(q.real), Fraction(q.imag)) for q in quad]
+    n = len(P)
+    if (max(p[0] for p in P) < RX0 or min(p[0] for p in P) > RX1 or
+            max(p[1] for p in P) < RY0 or min(p[1] for p in P) > RY1):
+        return True
+    sg = 1 if sum(P[k][0] * P[(k + 1) % n][1] - P[(k + 1) % n][0] * P[k][1] for k in range(n)) > 0 else -1
+    for k in range(n):
+        (ax, ay), (bx, by) = P[k], P[(k + 1) % n]
+        if all(sg * ((by - ay) * (x - ax) - (bx - ax) * (y - ay)) > 0 for (x, y) in CORNERS):
+            return True
+    return False
+
+
 hit = False
-DMIN = [1e9]
 for key in CKEYS:
     sc, ep, kap, A, P1 = CONES[key]
-    polys = [P1] + TUBES[key]
     cK = sc + (A / 2) * ep
     rK = math.sqrt((A / 2) ** 2 + (kap * A) ** 2) + 4 * KR
-    if cK.real - rK <= x0 <= cK.real + rK and cK.imag - rK <= ytop:
+    if not disk_misses_rect(cK, rK) or not all(poly_misses_rect(q) for q in [P1] + TUBES[key]):
         hit = True
-    for quad in polys:
-        xs = [q.real for q in quad]
-        if min(xs) - 1e-9 <= x0 <= max(xs) + 1e-9:
-            # intersection of the convex quad with the line x = x0
-            ys = []
-            n = len(quad)
-            for k in range(n):
-                p, q = quad[k], quad[(k + 1) % n]
-                if (p.real - x0) * (q.real - x0) <= 0 and p.real != q.real:
-                    th = (x0 - p.real) / (q.real - p.real)
-                    ys.append(p.imag + th * (q.imag - p.imag))
-            if ys and min(ys) - 1e-9 <= ytop and max(ys) + 1e-9 >= 0:
-                hit = True
-            if ys:
-                DMIN[0] = min(DMIN[0], max(min(ys) - ytop, 0 - max(ys)))
 for (zc, r) in [(crit['v'], TRAP['v']), (crit['m'], TRAP['m'])]:
-    if zc.real - r <= x0 <= zc.real + r:
+    if not disk_misses_rect(zc, r):
         hit = True
 check(not hit, 'segment from Re a to a avoids e1')
-log('  vertical segment x = %.6f, 0 <= y <= Im a: disjoint from all pieces of the e1 enclosure: %s (vertical gap to the nearest piece %.4f)' % (x0, not hit, DMIN[0]))
+log('  rectangle [Re a~ - %g, Re a~ + %g] x [0, Im a~ + %g], which contains the segment from Re a to a: '
+    'disjoint from all pieces of the e1 enclosure (exact test): %s' % (KR, KR, 2 * KR, not hit))
 log('  Re a = %.6f lies in (m, v) = (%.6f, %.6f)' % (x0, crit['m'].real, crit['v'].real))
 
 log('\nALL FAILURES:', FAIL)
