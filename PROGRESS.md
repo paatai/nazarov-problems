@@ -738,3 +738,4 @@
 - 2026-12-08 15:58 PT — **N080 second pass VERIFIED** (hostile B + blind B): κ* ≤ 3 for the distributional inequality for Rademacher Fourier series (previously ≤ 4; answers the paper's Problem 8.1); 2 ≤ κ* ≤ 3 now. Paper v2 and sheet sync launched.
 - 2026-12-08 16:02 PT — checkpoint: N116 paper writer and N089 constructor B (better constant) launched.
 - 2026-12-08 16:06 PT — skeleton-topology (N068): paper version 2 (33 pp.; configuration Θ certified); two independent paper audits launched.
+- 2026-12-08 16:17 PT — flotation-homothety (N123): both confirmations of version 2, revision 1 PASS → paper version 2 FINAL (22 pp.; local rigidity, C⁸).

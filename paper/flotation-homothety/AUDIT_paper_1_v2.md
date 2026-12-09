@@ -341,3 +341,91 @@ explains what a positive answer would exclude.
 - **Independent check.** `code_audit1_v2/check_v2.py` recomputes the constants from the bound chains in the proofs rather
   than from `constants_local.py`. It agrees with Table 1. It also contains the multiplier scan, the M = 7, 8, 9 closing
   factors and the symbolic check of the Remark 6.5 identity (output in `check_v2.txt`).
+
+## Confirmation round (version 2, revision 1)
+
+- Revision checked: commit 914bc551. md5 checked: `main.tex` 1b12e5b8b302a2c87c28ec92af044cb5 and `main.pdf`
+  b735ff4080ed49bac4fbb146d51a9540, both matching the working tree and the commit; 22 pp. Also checked:
+  `code/constants_local.py` 4cc6249f91f81a5122016db47ca1a937 and `code/constants_local_output.txt`
+  af1135098e98a8ee0fb8fd0ec9756f2e.
+- Read: `REVISIONS.md`, section "Version 2, revision 1"; the diffs c2d59a59..914bc551 of `main.tex` and `code/` (text only,
+  compared line by line and word by word); `STATUS.md` l. 548. I read nothing of the other audit beyond what `REVISIONS.md`
+  quotes.
+- Scope of the revision: in `main.tex` exactly seven source lines changed (50, 153, 747, 857, 914, 920, 930), each as quoted
+  in `REVISIONS.md`. The line count is unchanged (990 lines).
+
+### Verdict: PASS
+
+The required fix is applied correctly. The claim that the results also hold in C⁸ is justified exactly by the M = 8
+computation, and nothing is overclaimed. All other changes are correct. The build and the code reruns are byte-identical
+to the committed files.
+
+### C1. Required fix (l. 914, 920, 930; `STATUS.md` l. 548)
+- **The l. 914 text.** It uses audit 2's wording, which has the same content as my Fix 1(a). Each step checks:
+  - "closes exactly when 2(1 − 4/M) ≥ 1, that is, M ≥ 8" is accurate as a statement about this argument. For M ≥ 8 the
+    constant of Lemma 5.7, 8(2 + 1/(M − 4)), is at most 18, and a ≤ Γ, so Step C closes for Γ ≤ 2·10⁻⁶. For 5 ≤ M ≤ 7 the
+    exponent is below 1 and Step C gives only an upper bound on a.
+  - For M = 8, Lemma 5.7 (stated for M ≥ 5) gives the constant 8(2 + 1/4) = 18 and exponents ½, ½. Step C then gives
+    a ≤ C_F·a₃² ≤ 324·C_F·Γ·a, and 324·1416·2·10⁻⁶ = 0.917568 < 0.92 < 1 forces a = 0. Steps A and B need only
+    ‖f‖_{C⁴} ≤ 1/10, which follows from ‖f‖_{C⁸} ≤ 2·10⁻⁶ in the sum norm.
+- **"Hence Theorem 1.5 and Corollaries 1.6 and 1.7 remain true with C⁸ in place of C⁹ (with C₈ in place of C₉, and with
+  m = 8 in Corollary 1.6)".** This is justified exactly as far as that computation, plus two lemmas whose stated ranges
+  already cover the case:
+  - Theorem 1.5(a): the only M = 9 step is Step C (l. 831–835), which the computation above replaces; the threshold
+    2·10⁻⁶ is kept.
+  - Theorem 1.5(b): uses Lemma 5.6 with M = 8. The lemma is stated for M ≥ 4, which gives C₈ and
+    γ = min{0.06, 2·10⁻⁶/C₈}. The bound λ < 0.188 does not depend on M.
+  - Corollary 1.6: uses Corollary 1.4 with m = 8, which is stated for m ≥ 2. The Fix-E constant depends only on r and R
+    once m is fixed.
+  - Corollary 1.7: the case D ≤ 23/50 uses only sup-norm closeness.
+  - The remark claims nothing beyond this. It does not change the threshold sentence at l. 838, which is about C⁹, and it
+    does not claim a C⁸ threshold other than 2·10⁻⁶.
+- **No overclaim in the statements or the abstract.**
+  - Theorem 1.5, Corollaries 1.6–1.7, l. 133 and the abstract keep C⁹ and C^{9,α}. These are weaker than what §6.5 now
+    records, so they are consistent with it.
+  - The open-problem statements remain true: the abstract ("local rigidity in C² instead of C⁹"), §1.6 and l. 930 ("in C²
+    but not in C⁹"), Problem 6.4, "m < 8" at l. 920 and l. 930.
+  - Cosmetic only: l. 914 still opens "The value $m=9$ comes from the proof", and then shows that M = 8 also works. In
+    context this says that the stated value 9 comes from the proof as written, not that 9 is necessary. It is not
+    misleading, and no change is required.
+- **Code and record.** The M = 8 additions to `code/constants_local.py` (Cint8 = 18, threshold8 = 1/(324·C_F) =
+  2.1809·10⁻⁶, the exact check 917568/10⁶ < 92/100 < 1, and 324·C_F·2·10⁻⁶ = 0.91703) are correct. They agree with my
+  `check_v2.txt` (M = 8: constant 18, exponent 1.0, factor 0.917568, threshold 2.18095·10⁻⁶). `STATUS.md` l. 548 is
+  correct.
+
+### C2. The other changes
+- **Abstract (l. 50).** My optional item 2, verbatim. "Together with the first result it gives rigidity …" correctly
+  attributes Corollary 1.6 to Corollary 1.4, a consequence of Theorem 1.1, and not to [ANRSY].
+- **§1.4 (l. 153).** "for $|k|\ge6$" matches Lemma 5.4(b), and m_{±2} = 0.
+- **Remark after Lemma 5.5 (l. 747).** "Being a solution enters Lemma 5.5 only through part (b), and part (b) is used only
+  in the proof of part (c)" is accurate:
+  - (a) holds for every body;
+  - (b) is the only part that uses Φ_λ(K) ≡ c;
+  - the proof of (c) uses (b), together with (a) and Lemma 5.3(c), (e);
+  - Step B of §5.8 cites only Lemma 5.5(c) (l. 829);
+  - the other mentions of (b) (l. 867, 885) are descriptive.
+  The added words "enters Lemma 5.5" also make the sentence's subject clear, since the equation is used directly in Step A.
+- **Proof of Corollary 1.7 (l. 857).** I = [min{D₀, 2/5}, 23/50] is my optional item 3, verbatim. In the case
+  D₀ ≤ 23/50 this interval is non-degenerate, compact, contained in (0, ½), and contains [D₀, 23/50]. Correct.
+- The optional suggestions that were not adopted are listed with reasons in `REVISIONS.md`. None of them is needed for
+  correctness.
+
+### C3. Build, metadata, code
+- **Build.** I copied `main.tex` alone to the fresh directory `/tmp/a1v2_r1_build` and ran four
+  `pdflatex -interaction=nonstopmode -halt-on-error` passes (pdfTeX 1.40.25) with `SOURCE_DATE_EPOCH=1796774703` and
+  `FORCE_SOURCE_DATE=1`, at nice 10 under `timeout 600`. All passes exit 0. The result has md5
+  b735ff4080ed49bac4fbb146d51a9540, **byte-identical** to the committed `main.pdf`.
+- **Log.** No warnings, no over- or underfull boxes, no undefined or multiply defined references and no rerun request. All
+  73 `\newlabel` entries, with their numbers and pages, are identical to those of the audited version's build.
+- **Metadata.** `pdfinfo` gives:
+  - the unchanged title (with "C²");
+  - Author "Curated by Paata Ivanisvili";
+  - empty Subject, Keywords, Creator and Producer;
+  - CreationDate = ModDate = 2026-12-09 00:05:03 UTC;
+  - 22 pages, PDF version 1.5.
+- **Author line and acknowledgment.** The author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` is unchanged and
+  appears in the PDF running heads. The acknowledgment (l. 933) is unchanged and is the only line of `main.tex`, and of the
+  PDF text, that names software tools (names not repeated here).
+- **Code.** I copied `code/` to `/tmp/a1v2_r1_code`. `constants_local.py` reproduces `constants_local_output.txt`
+  byte for byte and ends "all checks passed", including the three new M = 8 checks. `test_radon.py` reproduces
+  `test_radon_output.txt` byte for byte (md5 261cb2823850c5972aba6899c0dee9c5).

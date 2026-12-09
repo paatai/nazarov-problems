@@ -416,7 +416,7 @@ new as far as we can tell; N123 PARTIAL. Marked final 2026-12-08 09:51 PT.
 
 # Version 2
 
-**Version 2, revision 1 — awaiting confirmation by both paper auditors.**
+**Version 2: FINAL** (2026-12-08 16:17 PT; both version-2 paper audits passed with the same single fix and both confirmed version 2, revision 1 with PASS: `AUDIT_paper_1_v2.md` and `AUDIT_paper_2_v2.md`, sections "Confirmation round (version 2, revision 1)"; `main.tex` md5 1b12e5b8b302a2c87c28ec92af044cb5, `main.pdf` md5 b735ff4080ed49bac4fbb146d51a9540, 22 pp., commit 914bc551). (History:) Version 2, revision 1 was awaiting confirmation by both paper auditors.
 
 Written 2026-12-08, from 22:56 to 23:28 UTC by the system clock. The writer performed no git write operations; only the
 read-only `status`, `log`, `diff` and `check-ignore` were used. The two new files in `code/` are not git-ignored. Everything above this heading (the version-1 record, 415 lines, md5
@@ -732,7 +732,7 @@ correct as stated.
     residual novelty risk remains; re-check when the volume appears (audit 1 item 6).
 
 ## Version 2: status
-**Version 2, revision 1 — awaiting confirmation by both paper auditors.**
+**Version 2: FINAL** (2026-12-08 16:17 PT; both version-2 paper audits passed with the same single fix and both confirmed version 2, revision 1 with PASS: `AUDIT_paper_1_v2.md` and `AUDIT_paper_2_v2.md`, sections "Confirmation round (version 2, revision 1)"; `main.tex` md5 1b12e5b8b302a2c87c28ec92af044cb5, `main.pdf` md5 b735ff4080ed49bac4fbb146d51a9540, 22 pp., commit 914bc551). (History:) Version 2, revision 1 was awaiting confirmation by both paper auditors.
 
 (History) Version 2: awaiting two independent paper audits (finished 23:28 UTC). Both audits returned PASS WITH FIXES, with
 one required fix, the same in both.
