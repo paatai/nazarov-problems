@@ -731,6 +731,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Corollary 6.4: every non-zero kernel in span{K, K̄, 1/z, 1/z̄} (all k_t, incl. Huovinen's t = −1 ⇒ his set is not SSC self-similar; it uses
   super-fast varying subdivisions) unbounded on the class; twisted numerics min J_K/J_C = 0.0147. Gap: OSC with touching cells; non-self-similar
   sets (the question). Hostile audit B (bc-4c6e33d4…) and blind reconstruction B (bc-236a4bbf…; blind_statements_B.md) launched 19:45 PT.
+  Hostile B (20:23 PT; audit_hostile_B.md): no fatal/serious; Theorems B, B∞, Corollaries B′, 6.4, Props 5.1, 6.1 (⇒), 6.3 VALID; numerics
+  reproduce (~10⁻¹⁰). Huovinen check: his set is not self-similar for any similarity IFS (o(r)-flat along a sequence of scales at every point);
+  freezing m_n = m gives SSC sets where his kernel is unbounded — consistent. Minor: Huovinen proves L² only on a subset (fix the 'from B′'
+  wording); novelty overstated for k_t outside the open window; cite David (2001). Blind B still running.
 - rademacher-exponent (N080) third pass launched (18:30 PT; constructor C = resumed constructor B, bc-51bfe3e7…): Problem DL (remove the
   log log ⇒ (DI₃)), multi-scale spreading steps to go below 3, or a rigorous lower bound κ* > 2; else the precise missing lemma.
   Done (18:59 PT; unaudited): DL NOT solved; κ* ∈ [2,3] unchanged. **Theorem C**: product sets Ω₁ × G (any event, any measurable G, random
