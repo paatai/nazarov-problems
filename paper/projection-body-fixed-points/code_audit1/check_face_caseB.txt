@@ -1,0 +1,15 @@
+Case B (I in the plane of C): relative errors
+  N  #gen(L)  (1)atom|C'|  (2)h_C''(e)=ta  (2)C''  (3)Lemma4.6  (4)face-rest  (4)minus-artefact  (4)atom-w  L2|n^perp  (5)area
+   6     883   2.1e-16      1.4e-16       2.8e-16   3.7e-16     2.81e-01     6.1e-16           1.8e-16    4.3e-16    3.7e-16
+  12    1099   2.0e-16      1.4e-16       4.3e-16   3.7e-16     1.39e-01     6.7e-16           1.8e-16    4.3e-16    3.8e-16
+  24    1531   6.1e-16      1.4e-16       2.8e-16   3.7e-16     6.92e-02     9.7e-16           1.8e-16    4.3e-16    1.4e-16
+  48    2395   8.2e-16      1.4e-16       2.8e-16   3.7e-16     3.46e-02     1.2e-15           1.8e-16    4.3e-16    2.9e-16
+  (4) face-rest: face of Pi L at n minus the atom at +-w, compared with 4|C'| R_n(L_2|n^perp); the difference is
+      the discretisation artefact (pairs on the circles g_k^perp), which decays like 1/N; after subtracting it
+      explicitly the identity is exact.
+Case A (I transversal): relative errors
+  N  #gen(L)  atom|C|  Lemma4.6(K1=Z+I)  face vs 4|C|R_n(L|n^perp)  minus-artefact
+   6     889   0.0e+00   3.7e-16           4.09e-01                  5.6e-16
+  12    1111   1.5e-16   3.7e-16           2.00e-01                  6.7e-16
+  24    1555   7.3e-16   3.7e-16           9.97e-02                  1.1e-15
+  48    2443   5.9e-16   3.7e-16           4.98e-02                  7.8e-16

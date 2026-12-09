@@ -1,0 +1,22 @@
+scratch dir: /tmp/pbfp-audit1-run
+test_rev               stdout vs code/test_rev.txt: identical (5 lines); stderr empty
+zonotope_checks        stdout vs code/zonotope_checks.txt: identical (6 lines); stderr empty
+zonotope_audit         stdout vs code/zonotope_audit.txt: identical (22 lines); stderr empty
+adjoint_L              stdout vs code/adjoint_L.txt: identical (16 lines); stderr empty
+blind_zonotope_checks  stdout vs code/blind_zonotope_checks.txt: identical (5 lines); stderr empty
+revolution_R4_check    stdout vs code/revolution_R4_check.txt: identical (21 lines); stderr empty
+R7_two_step            stdout vs code/R7_two_step.txt: identical (9 lines); stderr empty
+cyl_linear             stdout vs code/cyl_linear.txt: identical (3 lines); stderr empty
+cyl_linear_rerun       stdout vs code/cyl_linear_rerun.txt: identical (5 lines); stderr empty
+rev_newton             stdout vs code/rev_newton.txt: identical (7 lines); stderr empty
+rev_iterate            stdout vs code/rev_iterate.txt: identical (13 lines); stderr empty
+writer_checks          stdout vs code/writer_checks.txt: identical (32 lines); stderr empty
+R7_operator            stdout vs code/R7_operator.txt: identical (8 lines); stderr empty
+R7_two_step_long       stdout vs code/R7_two_step_long.txt: identical (41 lines); stderr empty
+zonotope_checks.json   vs code/zonotope_checks.json: identical (rel. tol. 1e-9)
+cyl_linear.json        vs code/cyl_linear.json: identical (rel. tol. 1e-9)
+rev_newton.json        vs code/rev_newton.json: identical (rel. tol. 1e-9)
+rev_iterate.json       vs code/rev_iterate.json: identical (rel. tol. 1e-9)
+ALL REPRODUCED
+Run: 2026-12-09 23:42-23:46 UTC (about 4 min wall time for all 14 scripts, single-threaded, nice -n 10, scratch copy /tmp/pbfp-audit1-run).
+Only difference in raw stdout: test_rev line 1 'prep 0.122...' (rerun) vs 'prep 0.201...' (stored), a timing.

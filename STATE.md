@@ -1432,6 +1432,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper v1 drafted (15:27 PT; 15 pp.; md5 66084da6… / f38137b7…; clean build; flagged: Weil 1971 and Chen–Feng–Li–Xi–Xu not seen; Gardner/Schneider locators
   unchecked; dBE48, Pet71, Kol05 data from memory; two new arguments (face lemma, Case B bookkeeping, ‡) checked by neither pass; r(L) = √2 numerical; cube
   remark formal). Source, STATUS, code committed (PDF held back); paper audits launched.
+  Paper audit 1 (15:58 PT, bc-9be19671…): PASS WITH FIXES; face lemma and Case B correct (no gaps); 14 scripts reproduce. Fixes: F1 abstract 'nonzero
+  zonoid' (Z = {0} gives a prism, which solves P2); F2 Theorem A (C_n): circles pass through a common atom, add the one-line proof; F3–F5 label r(L) = √2 and
+  2.128 numerical, 'only ellipsoids were found'; F6 credit (Weil known, matroid proof known in substance). Awaiting audit 2.
 
 ## Twenty-ninth wave (launched 2026-12-09 14:32 PT; ~3 h, ≤ 2 cores at nice 10; STILL OPEN)
 - busemann-petty-5-8 (N112, N113 = fifth and eighth Busemann–Petty problems): note-writer + constructor A (bc-0ecae38c…): bodies of revolution (1D
