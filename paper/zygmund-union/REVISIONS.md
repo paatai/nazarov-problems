@@ -213,3 +213,9 @@ are far from those in (1.3), and we have not tried to optimize them."
 - New: `REVISIONS.md`.
 - Unchanged: `code/checks.py` and `code/checks.txt`; a rerun reproduces `checks.txt` byte for byte.
 - Kept in /tmp only: Nazarov's source file, the DataCite, Crossref and zbMATH records, and the independent check script.
+
+## Version 2, revision 1 (2026-12-09 03:56 PT, coordinator)
+Both paper audits (`AUDIT_paper_1_v2.md`, `AUDIT_paper_2_v2.md`) required the same single fix:
+- §11: "By Lemma~\ref{lem:padding} it is not a special case:" → "By Lemma~\ref{lem:padding} it is not a simplification:" (Question 9.1 is a special case of (S) for R = 2).
+No other change. Clean build, 22 pp.
+

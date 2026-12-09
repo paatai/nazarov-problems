@@ -1,0 +1,12 @@
+(1) splittings of [0,l), l = 1..12 (independent enumeration): [2, 4, 7, 12, 19, 26, 27, 22, 14, 0, 0, 0]
+    orderings of {1,1,2,2,3}: 30; with the 1's non-adjacent: 18; and at most one adjacent pair {1,2}: [(1, 2, 2, 3, 1), (1, 3, 1, 2, 2), (1, 3, 2, 2, 1), (2, 2, 1, 3, 1)]
+      gaps (1, 2, 2, 3, 1): S2 = [0, 1, 3, 5, 8, 9] (R = 2), S1 = [2, 4, 6, 7] (R = 2) -> splitting: False
+      gaps (1, 3, 1, 2, 2): S2 = [0, 1, 4, 5, 7, 9] (R = 3), S1 = [2, 3, 6, 8] (R = 1) -> splitting: False
+      gaps (1, 3, 2, 2, 1): S2 = [0, 1, 4, 6, 8, 9] (R = 2), S1 = [2, 3, 5, 7] (R = 2) -> splitting: False
+      gaps (2, 2, 1, 3, 1): S2 = [0, 2, 4, 5, 8, 9] (R = 3), S1 = [1, 3, 6, 7] (R = 1) -> splitting: False
+    6-element R<=2 subsets of [0,10): [(0, 1, 3, 5, 8, 9), (0, 1, 4, 6, 8, 9)]; their sorted gap multisets: [(1, 1, 2, 2, 3)]
+(2) Lemma 10.1(a): 1482 random instances (incl. empty parts, negative elements, M = 1): claim failures 0, padding failures 0
+(3) E_D: number of arcs == ceil(D/2), all of length 1/(2D), separated by gaps, for D = 2..200: failures []
+(4) Proposition 10.5, 60 random cases: chi_E^(r) = chi_E1^(r) = 0 for D1 not dividing r: violations 0; worst ratio to k1/(sqrt3 q) 0.253; to k1/(2 sqrt3 q) (r = 0) 0.363; ||T_E - mu(H) T_E1|| / eps_q 0.032
+(5) Remark 10.10: 20 random test-case pairs; |X_E|^2 = sum_d |X^(d)|^2 holds in 20; per-block count bound holds in 20
+    rank-one example with 7 blocks: each block has [1] singular value(s) equal to |c|; the joint operator has 7

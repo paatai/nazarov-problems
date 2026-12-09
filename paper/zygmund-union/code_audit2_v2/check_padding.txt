@@ -1,0 +1,4 @@
+(1) claim of Lemma 10.1(a) (sets S with arbitrary R(S), both signs, interval bookkeeping): 1500 instances, 0 failures
+(2) construction of Lemma 10.1(a), rho in {1,2}, incl. empty pieces, negative elements, edge cases: 2973 instances, 0 failures
+    padded pair for J_A, J_B: M = 61  #A = #B = 20  R(A) = 1  R(B) = 2  min i = 243  max|elt| = 255852544
+(3) Remark 10.2(3): #L1 = 1 => R(L1 u L2) <= R(L2) + 2: 1500 instances, 0 failures

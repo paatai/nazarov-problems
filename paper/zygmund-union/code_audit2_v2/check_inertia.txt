@@ -1,0 +1,27 @@
+witness sets
+  J_A: R = 1; J_B: R = 2; disjoint: True; #S = 20; R(S) = 13; min S = 1, max S = 61
+  26-element: R(S1) = 1, R(S2) = 2, disjoint: True, #S = 26, R(S) = 11
+  20-element (Remark 10.4(3)): R(S1) = 1, R(S2) = 2, disjoint: True, #S = 20
+  [0,9) = {0,1,4,6} u {2,3,5,7,8}: R = 1, 2; [0,12): R = 11
+  Lemma 10.1(a) padding of J_A, J_B: #A = 20, #B = 20, R(A) = 1, R(B) = 2, disjoint: True, min i (sorted matching) = 243, S1 in A: True, S2 in B: True
+  padding of certificate_exact.py of J_A, J_B: #A = 20, #B = 20, R(A) = 1, R(B) = 2, disjoint: True, min i (sorted matching) = 9747, S1 in A: True, S2 in B: True
+  Lemma 10.1(a) padding of 26-element: #A = 26, #B = 26, R(A) = 1, R(B) = 2, disjoint: True, min i (sorted matching) = 486, S1 in A: True, S2 in B: True
+  padding of certificate_exact.py of 26-element: #A = 26, #B = 26, R(A) = 1, R(B) = 2, disjoint: True, min i (sorted matching) = 18287, S1 in A: True, S2 in B: True
+  Lemma 10.1(a) padding of 20-element: #A = 20, #B = 20, R(A) = 1, R(B) = 2, disjoint: True, min i (sorted matching) = 256, S1 in A: True, S2 in B: True
+  padding of certificate_exact.py of 20-element: #A = 20, #B = 20, R(A) = 1, R(B) = 2, disjoint: True, min i (sorted matching) = 8934, S1 in A: True, S2 in B: True
+rigorous eigenvalue brackets (Sylvester inertia, Arb LDL^T)
+  J_A u J_B, stated value, error < 1e-33               lambda_1 in (2.12110835654325221e-15 - 1e-33, 2.12110835654325221e-15 + 1e-33): True  [neg counts 0, 1]
+  J_A u J_B, threshold of Prop. 10.3(b)                lambda_1 in (0, 2.1212e-15): True  [neg counts 0, 1]
+  J_A u J_B, lambda_2 stated 3.07e-12                  lambda_2 in (3.065e-12, 3.075e-12): True  [neg counts 1, 2]
+  26-element, stated value, error < 1e-34              lambda_1 in (1.3888146263431505520e-16 - 1e-34, 1.3888146263431505520e-16 + 1e-34): True  [neg counts 0, 1]
+  26-element, threshold of Remark 10.4(3)              lambda_1 in (0, 1.3889e-16): True  [neg counts 0, 1]
+  20-element, stated 1.6939e-15                        lambda_1 in (1.69385e-15, 1.69395e-15): True  [neg counts 0, 1]
+  [0,9), stated 1.177e-11                              lambda_1 in (1.1765e-11, 1.1775e-11): True  [neg counts 0, 1]
+  [0,12), stated 8.59e-16                              lambda_1 in (8.585e-16, 8.595e-16): True  [neg counts 0, 1]
+  40-elt padded union of certificate_exact.py, 2.1211078e-15 lambda_1 in (2.12110775e-15, 2.12110785e-15): True  [neg counts 0, 1]
+  40-elt padded union of Lemma 10.1(a), <= lambda_min(S) lambda_1 in (0, 2.12110835654325221e-15 + 1e-33): True  [neg counts 0, 1]
+  negative control (must be False)                     lambda_1 in (2.1212e-15, 2.1213e-15): False  [neg counts 1, 1]
+  negative control (must be False)                     lambda_1 in (1.1775e-11, 1.18e-11): False  [neg counts 1, 1]
+negative controls rejected: True
+ratio lambda_min[0,9) / 2.1212e-15 = 5548.8 ; / lambda_min(S) = 5549.0
+all brackets verified: True

@@ -1,0 +1,38 @@
+== Proposition 10.3(b): S = J_A u J_B
+   #S = 20, R(S) = 13, min S = 1, max S = 61
+   R(S1) = 1, R(S2) = 2, disjoint = True, #S1 + #S2 = 20; Lemma 10.1(a) padding is a test-case pair: True
+   mpmath.iv (90 digits)        #eig < 2.1211e-15: 0 ; #eig < 2.12111e-15: 1 ; #eig < 3.07e-12: 1
+   python-flint arb (320 bits)  #eig < 2.1211e-15: 0 ; #eig < 2.12111e-15: 1 ; #eig < 3.07e-12: 1
+   certified: 2.1211e-15 < lambda_min < 2.12111e-15 : True
+   hence c_test(1/4) <= lambda_min < 2.12111e-15 < 2.1212e-15, and C(J, A u B) > 1/2.12111e-15 = 4.714513e+14 > 4.714e14
+   #eig < 3.07e-12 = 1 certifies lambda_2 > 3.07e-12; #eig < 3.08e-12 = 2 (below) certifies lambda_2 < 3.08e-12
+   mpmath.iv (90 digits)        #eig < 3.08e-12: 2
+   python-flint arb (320 bits)  #eig < 3.08e-12: 2
+== Remark 10.4(3): 26-element configuration
+   #S = 26, R(S) = 11, min S = -10, max S = 119
+   R(S1) = 1, R(S2) = 2, disjoint = True, #S1 + #S2 = 26; Lemma 10.1(a) padding is a test-case pair: True
+   mpmath.iv (90 digits)        #eig < 1.38881e-16: 0 ; #eig < 1.38882e-16: 1
+   python-flint arb (320 bits)  #eig < 1.38881e-16: 0 ; #eig < 1.38882e-16: 1
+   certified: 1.38881e-16 < lambda_min < 1.38882e-16 : True
+   hence c_test(1/4) < 1.38882e-16 < 1.3889e-16
+== Remark 10.4(3): 20-element configuration
+   #S = 20, R(S) = 9, min S = -4, max S = 64
+   R(S1) = 1, R(S2) = 2, disjoint = True, #S1 + #S2 = 20; Lemma 10.1(a) padding is a test-case pair: True
+   mpmath.iv (90 digits)        #eig < 1.6939e-15: 0 ; #eig < 1.694e-15: 1
+   python-flint arb (320 bits)  #eig < 1.6939e-15: 0 ; #eig < 1.694e-15: 1
+   certified: 1.6939e-15 < lambda_min < 1.694e-15 : True
+== Remark 10.4(2): progression [0,9)
+   #S = 9, R(S) = 8, min S = 0, max S = 8
+   R(S1) = 1, R(S2) = 2, disjoint = True, #S1 + #S2 = 9; Lemma 10.1(a) padding is a test-case pair: True
+   mpmath.iv (90 digits)        #eig < 1.177e-11: 0 ; #eig < 1.1771e-11: 1
+   python-flint arb (320 bits)  #eig < 1.177e-11: 0 ; #eig < 1.1771e-11: 1
+   certified: 1.177e-11 < lambda_min < 1.1771e-11 : True
+== Remark 10.4(2): progression [0,12) (single set, R = 11)
+   #S = 12, R(S) = 11, min S = 0, max S = 11
+   mpmath.iv (90 digits)        #eig < 8.585e-16: 0 ; #eig < 8.586e-16: 1
+   python-flint arb (320 bits)  #eig < 8.585e-16: 0 ; #eig < 8.586e-16: 1
+   certified: 8.585e-16 < lambda_min < 8.586e-16 : True
+== cross-check: padded union of certificate_exact.py, L = 1211, #A' = 20, #B' = 20, R(A') = 1, R(B') = 2, disjoint = True
+   mpmath.iv (90 digits)        #eig < 2.12110777e-15: 0 ; #eig < 2.12110778e-15: 1
+   python-flint arb (320 bits)  #eig < 2.12110777e-15: 0 ; #eig < 2.12110778e-15: 1
+   (paper: 2.1211078e-15 in 90-digit arithmetic)

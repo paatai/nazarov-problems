@@ -1,0 +1,8 @@
+Proposition 10.5, 190 random instances, D1 in {1,2,3,5}, q in {1,...,40}, k1 in {1,2,3} and F1 = T, D2 = 2d:
+  max |chat_E(r)| over D1 not dividing r, |r| <= 2 D2:       4.30e-15
+  max |chat_E(r) - mu(H) chat_E1(r)| / (k1/(sqrt3 q)), 0<|r|<=d: 0.3437
+  max |mu(E) - mu(H) mu(F1)| / (k1/(2 sqrt3 q)):             0.5807
+  max ||T_E - mu(H) T_E1|| / eps_q on L^2_Lambda:            0.0819
+  counts 2 floor(d/D1)+1 <= q+1 <= 2q and floor(d/D1)+1 <= floor(q/2)+1: True
+  floor((q0-1)/2)+1 == ceil(q0/2) for q0 = 1..10^4: True
+Remark 10.6: E_D has ceil(D/2) components of length 1/(2D), separated by gaps, D = 2..80: True
