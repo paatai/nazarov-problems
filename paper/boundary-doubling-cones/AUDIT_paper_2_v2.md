@@ -631,3 +631,97 @@ the vertex with ω ≡ 0, and these limits must then be convex.
 - **R1** corrects how the abstract and §1.1 describe the dependence of Theorem G on Theorem F.
 - **R2** makes Remark 9.13 support the scope claim made after Theorem G.
 - Both fixes are wording changes and need no new mathematics.
+
+## Confirmation round (version 2, revision 1)
+
+**Verdict: PASS.**
+
+Checked on 2026-12-09:
+- Revision 1, commit 768c7c96: `main.tex` md5 e1ffcea020c515360c462c42a796fa00 and `main.pdf` md5
+  c3157a38172092712c46212567e50904, as stated in the brief, in `REVISIONS.md` and in `STATUS.md`; 22 pp. The base is
+  version 2 as audited above (commit b7df0563).
+- Read: `REVISIONS.md`, section "Version 2, revision 1"; the diff `git diff b7df0563 768c7c96` of `main.tex` (10 changed
+  lines, 915 lines before and after) and of `STATUS.md`, both as text files. I read nothing of the other audit beyond what
+  `REVISIONS.md` quotes.
+
+### 1. Required fixes R1 and R2
+- **R1 (abstract, l. 52; §1.1, l. 74): applied correctly**, with my texts verbatim.
+  - The abstract now says "Iterating the one-sided Euler defect criterion behind this inequality, we show that …", and
+    §1.1 says "… (Theorem F), and, by iterating the one-sided Euler defect criterion on which it rests (Theorem E), we
+    treat stratified domains …".
+  - Both descriptions are accurate. The proof of Theorem F rests on Theorem E(c). The proofs of Lemma 9.9, Theorem G,
+    Remark G.1 and Corollaries G.2–G.4 (l. 716–820) cite Corollary 9.5, the iteration of Theorem E, and never cite
+    Theorem F or Lemmas 9.6–9.7. I rechecked this on revision 1: after §9.3, Lemmas 9.6–9.7 are cited only in the sketch
+    Remark G.5, which neither the abstract nor §1.1 mentions.
+- **R2 (Remark 9.13, l. 818): applied correctly**, with my text verbatim. I re-derived the argument:
+  - the blow-ups of Ω at 0 exist (for Corollary G.2, the limit ϑ₀ of the twist exists by the Dini condition);
+  - a modulus that does not depend on the point passes to the blow-ups with ω ≡ 0, which gives a local supporting
+    half-space at every boundary point other than the vertex. It cannot be vertical, so the profile has a local affine
+    minorant at every point;
+  - a function with a local affine minorant at every point of an interval is convex there, and |y′|ψ(θ) is convex exactly
+    when ψ + ψ″ ≥ 0, since its Hessian is ((ψ + ψ″)/r) e_θ ⊗ e_θ.
+
+  The scope sentence after Theorem G (l. 206) is now supported.
+
+### 2. Other changes
+I checked each change against the version-2 text and my own derivation. None introduces an error or an overclaim.
+- **l. 197 (the other audit's R1).** The clause "… the maps Θ_j need not converge to a linear map, so Ω need not have a
+  tangent cone at p" is removed, and the sentence now reads "The cones T_j and the maps Θ_j may vary with j." I had not
+  flagged this clause. It was false under the hypotheses of Corollary F.1; take p = 0:
+  - |Θ_j(y) − y| ≤ β_j|y| with β_j → 0, so Θ_j → id locally uniformly;
+  - both representations describe Ω on B(0, 2^{−j}), so the sections T_j ∩ S^{d−1} and T_{j+1} ∩ S^{d−1} are within
+    O(β_j + β_{j+1}) of each other in Hausdorff distance. Since Σβ_j < ∞, the cones T_j converge, and the blow-ups of Ω
+    at p converge to the limit cone.
+
+  The new sentence makes no claim.
+- **Abstract, l. 52 (the other audit's O3 and my O5, in part).** The sentence on the proof of Theorem A is deleted, and
+  every result is still named. The abstract now has 343 words by my count (376 in version 2); the reviser's 344 counts
+  whitespace-separated tokens of the source.
+- **l. 126 (my O7, verbatim).** "… letting δ → 0 gives η_D(p,t) ≥ 0" is correct.
+- **l. 217 (my O3, in the other audit's wording).** The new text says the proofs "use the quasiconvexity of the domain,
+  centred at the boundary points near the base point, only through the inequality [ZZ, (3.16)]". This has the same
+  content as my O3 and is correct.
+- **l. 636 (the other audit's O2).** "|F_n(w′) − z_d| ≤ Λδ" replaces "<". This is correct, since the strict form fails
+  when Λ = 0, and the connectedness step needs only Λδ < 2(Λ + 1)δ.
+- **l. 744 (my O6).** "In particular N_h(q,r) ≤ Ψ_j for c₂s < r ≤ 2s" is correct, since Lemma 9.9 and (9.10) cover
+  (c₂s, 2s] ⊂ [c₂s/2, 2s]. As Λ_η ≥ 1, the final bound M_j ≤ max{M_{j+1}, Λ_η Ψ_j} is unchanged.
+- **l. 753 (my O9).** The new sentence on the numbering is accurate: G.1–G.5 are Remark G.1, Corollaries G.2–G.4 and
+  Remark G.5, and Lemmas 9.11 and 9.12 and Remark 9.13 are numbered within §9.
+- **l. 831 (my O4, verbatim).** Correct. The heading of Problem 2 still says "answered by Theorem F", but the qualifying
+  sentence now directly precedes it, which is acceptable.
+- **`STATUS.md`.** Accurate, with no overclaim. I checked:
+  - the md5 values;
+  - my O8 items: the label "hostile only" on Remark 10.1, the md5 of `AUDIT.md`, and the verdicts of both audits;
+  - the dependence bullet for Theorem G. It lists the direct citations; Lemma 2.4 enters only through the proof of
+    Lemma 9.9;
+  - the §9 page range "pp. 14–21". Remark G.5 prints on p. 21 in both revisions. In version 2 its label recorded p. 20
+    only because the label falls before the page break.
+- **Nothing else changed.** No statement of a theorem, proposition, lemma, corollary or problem changed. All 79 labels
+  keep their numbers (I compared `main.aux` with that of my version-2 build), and only the label page of Remark G.5 moves,
+  from 20 to 21. The suggestions not adopted were optional, and the reasons given are acceptable.
+
+### 3. Build, metadata and code
+- **Fresh build.** Revision 1 was built in `/tmp` with four pdflatex passes, each with exit code 0. The log has no
+  undefined or multiply defined references or citations, no LaTeX warnings and no underfull boxes, and `main.out` is
+  stable.
+- **One overfull box,** on p. 1: `Overfull \vbox (3.21811pt too high) has occurred while \output is active`. It is new in
+  revision 1 and is disclosed in `REVISIONS.md` and `STATUS.md`. I measured p. 1 at 300 dpi against version 2:
+  - the first-page footnotes sit about 3.1pt lower, and the page number does not move;
+  - the clearance between the last footnote line and the page number is about 2.6pt, against about 5.8pt in version 2.
+
+  Nothing overlaps and nothing is visible at reading size, so I treat the box as cosmetic and not blocking.
+- **PDF.** The fresh PDF is identical to the committed `main.pdf` after masking /CreationDate, /ModDate and /ID (545820
+  bytes each). It has 22 pages, letter size. Its metadata show the title and the author "Curated by Paata Ivanisvili";
+  Subject, Keywords, Creator and Producer are empty. The text contains no "??".
+- **Author line and acknowledgment.** `pdfauthor` (l. 5) and `\author` (l. 47) are unchanged. The acknowledgment line
+  (l. 864) is unchanged and is still the only mention of software tools. The name scan gives the same hits as for
+  version 2: the acknowledgment line and two publisher names in the bibliography. There are no e-mail addresses.
+- **`code/`.** Unchanged since version 2. I reran both scripts on copies in `/tmp` (Python 3.12.3, `nice -n 10`), and
+  both outputs are byte-identical to the stored ones (md5 7f9aff7989f2554a7d965c3684b2569b and
+  6ecc950a8234b7c62d496f73fbb2f0b4).
+
+### Verdict
+**PASS.**
+- R1 and R2 are applied with my exact texts and are correct.
+- The other changes, including the other audit's required fix at l. 197, are correct and add no claim.
+- The build is reproducible. Its only log item is the disclosed 3.2pt overfull box on p. 1, which is cosmetic.

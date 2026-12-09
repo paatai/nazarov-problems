@@ -352,7 +352,7 @@ one-sided Euler defect criterion (Theorem E), the bound for stratified domains (
   outputs are byte-identical to the stored ones, and `code/` is unchanged.
 
 ## Version 2: status
-**Version 2, revision 1 — awaiting confirmation by both paper auditors.**
+**Version 2: FINAL** (2026-12-08 17:46 PT; both version-2 paper audits passed with fixes and both confirmed version 2, revision 1 with PASS: `AUDIT_paper_1_v2.md` and `AUDIT_paper_2_v2.md`, sections "Confirmation round (version 2, revision 1)"; `main.tex` md5 e1ffcea020c515360c462c42a796fa00, `main.pdf` md5 c3157a38172092712c46212567e50904, 22 pp., commit 768c7c96). (History: version 2, revision 1 was awaiting confirmation by both paper auditors.)
 (History: version 2, revision 0 — awaiting two independent paper audits; both returned PASS WITH FIXES, see "Version 2: paper
 audits and revision 1".)
 

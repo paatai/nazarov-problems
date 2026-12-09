@@ -443,8 +443,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (stronger)**; paper v2 drafted (16:30 PT; 22 pp.; md5 44561ad7… / 566d5337…; commit b7df0563; Thm F (c_F < 33.46), Cor F.1, Thm G; flagged: Lemma 9.9
   proof, localization in G.1–G.4, G.3 fan lemma, G.4 constants, Remark 9.13 by the writer; Remark 10.1 hostile-only; [Ho] via DOI only); v2 paper
   audit 2 (17:18 PT): PASS WITH FIXES, 2 required (Theorem G presented as a consequence of F in the abstract/§1.1, though its proof does not use F;
-  Remark 9.13 must say the Zhu–Zhuge modulus is uniform); v2 revision 1 done (17:37 PT; md5 e1ffcea0… / c3157a38…; 22 pp.); confirmation by v2 auditor
-  1: PASS (17:43 PT); by v2 auditor 2 running; v2 paper audit 1 (17:02 PT): PASS WITH FIXES, 1 required (l. 197:
+  Remark 9.13 must say the Zhu–Zhuge modulus is uniform); v2 revision 1 done (17:37 PT; md5 e1ffcea0… / c3157a38…; 22 pp.); confirmations: v2 auditor 1
+  PASS (17:43 PT), v2 auditor 2 PASS (17:46 PT) → **paper v2 FINAL** (22 pp.); v2 paper audit 1 (17:02 PT): PASS WITH FIXES, 1 required (l. 197:
   "Ω need not have a tangent cone" is false under
   Cor F.1's hypothesis); §9, Remark 10.1, constants, citations, build OK; sheet synced).
 - The remaining untargeted open problems are rated low tractability or are verification tasks of claimed 2026 preprints (UNCLEAR: N084,
