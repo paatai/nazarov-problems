@@ -36,6 +36,7 @@
 \DeclareMathOperator{\re}{Re}
 \DeclareMathOperator{\im}{Im}
 \DeclareMathOperator{\intr}{int}
+\DeclareMathOperator{\extr}{ext}
 \DeclareMathOperator{\dist}{dist}
 \renewcommand{\Re}{\re}
 \renewcommand{\Im}{\im}
@@ -51,7 +52,7 @@
 \keywords{Gaussian entire function, gradient flow, basins, plane graphs, structural stability, hot spots, computer-assisted proof}
 
 \begin{abstract}
-Let $f$ be the Gaussian entire function and $U=\log|f|-\frac12|z|^2$. Nazarov, Sodin and Volberg called the graph whose vertices are the local maxima of $U$ and whose edges are the boundary curves of the basins of the zeros of $f$ the skeleton of the gradient flow of $U$, and asked whether there are non-trivial topological restrictions on finite parts of the skeleton that hold almost surely. This question remains open. We prove that almost surely the skeleton is a connected, locally finite plane multigraph whose faces are exactly the basins; that an edge is an isthmus if and only if it has the same basin on both sides, which happens if and only if the two descending separatrices of its saddle end at the same zero; that a vertex of degree one lies in a zero-free region bounded by two such separatrices; and that a vertex carrying a loop has degree at least four unless it is incident to an isthmus. We prove a soft realisation principle: a finite configuration of basins that is realised, in a structurally stable way, by the gradient flow of some entire function occurs in the skeleton with positive probability. Consequently vertices of every degree $d\ge3$, monogon faces, and all finite patches of the square, hexagonal and triangular tilings occur with positive probability; the triangular case uses a computer-assisted proof. Finally, we reduce the absence of vertices of degree one to a hot-spot problem for a Neumann potential with a point outlet, prove partial results on this problem, and show that a positive answer to an open question on loop counts would exclude a certain configuration without cut edges.
+Let $f$ be the Gaussian entire function and $U=\log|f|-\frac12|z|^2$. Nazarov, Sodin and Volberg called the graph whose vertices are the local maxima of $U$ and whose edges are the boundary curves of the basins of the zeros of $f$ the skeleton of the gradient flow of $U$, and asked whether there are non-trivial topological restrictions on finite parts of the skeleton that hold almost surely. This question remains open. We prove that almost surely the skeleton is a connected, locally finite plane multigraph whose faces are exactly the basins; that an edge is an isthmus if and only if it has the same basin on both sides, which happens if and only if the two descending separatrices of its saddle end at the same zero; that a vertex of degree one lies in a zero-free region bounded by two such separatrices; and that a vertex carrying a loop has degree at least four unless it is incident to an isthmus. We prove a soft realisation principle: a finite configuration of basins that is realised, in a structurally stable way, by the gradient flow of some entire function occurs in the skeleton with positive probability. Consequently vertices of every degree $d\ge3$, monogon faces, and all finite patches of the square, hexagonal and triangular tilings occur with positive probability; the triangular case uses a computer-assisted proof. We reduce the absence of vertices of degree one to a hot-spot problem for a Neumann potential with a point outlet and prove partial results on this problem. Finally, we give a computer-assisted proof, for an explicit polynomial of degree $199$, that a certain configuration without cut edges occurs with positive probability. Consequently, with positive probability the skeleton has a local maximum whose degree exceeds the number of basins meeting at it by more than the number of loops at it, which answers a question on loop counts negatively.
 \end{abstract}
 
 \maketitle
@@ -75,7 +76,7 @@ The distribution of $U$ is invariant under the translations of the plane, and $\
 \end{quote}
 The passage is on pages~50--51 of arXiv:math/0510654v3. The question is repeated in the survey \cite[\S2.2.3]{NS10}: ``We do not know whether there are any non-trivial topological restrictions on finite parts of the skeleton that hold almost surely.'' We have not found later work that answers it.
 
-In this paper we make the question precise, prove the structural facts behind the description of the skeleton quoted above, and show that a large class of finite configurations occurs with positive probability. \emph{Question~12.5 remains open}: we neither find a non-trivial almost sure restriction nor show that there is none. Section~\ref{sec:open} lists what is missing.
+In this paper we make the question precise, prove the structural facts behind the description of the skeleton quoted above, and show that a large class of finite configurations occurs with positive probability; one of them answers a question of \cite{Iva1} negatively. \emph{Question~12.5 remains open}: we neither find a non-trivial almost sure restriction nor show that there is none. Section~\ref{sec:open} lists what is missing.
 
 \subsection{The skeleton and its finite parts}
 Let $\cZ_f$, $\cS_f$ and $\cM_f$ be the sets of zeros, saddles and local maxima of $U$. Gradient curves are the integral curves of $-\nabla U$, so $U$ decreases along them. Almost surely all zeros of $f$ are simple, all critical points of $U$ are nondegenerate, $U$ has no saddle--saddle connections, every descending separatrix of a saddle terminates at a zero, and every ascending separatrix starts at a local maximum \cite[Proposition~4.1]{Iva1}. For a saddle $s$ we write $\delta_1(s),\delta_2(s)$ for its descending separatrices, $a_1(s),a_2(s)$ for the zeros at which they terminate, $\sigma_1(s),\sigma_2(s)$ for its ascending separatrices, and $m_1(s),m_2(s)$ for the local maxima at which they start. For $a\in\cZ_f$ let $n(s,a)\in\{0,1,2\}$ be the number of indices $j$ with $a_j(s)=a$.
@@ -191,9 +192,9 @@ The hot-spot property concerns the Neumann problem $\Delta V=-2$ in a domain $D$
 \begin{scope}[shift={(9.5,0)}]
 \fill[gray!25] (0,0) -- (2.5,1.3) -- (2.5,-1.3) -- cycle;
 \draw[thick] (0,0) -- (2.5,1.3) -- (2.5,-1.3) -- cycle;
-\draw[thick] (0,0) to[bend left=40] (1.7,0);
+\draw[thick] (0,0) to[bend left=20] (1.7,0);
 \draw[thick] (0,0) -- (1.7,0);
-\draw[thick] (0,0) to[bend right=40] (1.7,0);
+\draw[thick] (0,0) to[bend right=20] (1.7,0);
 \foreach \p in {(0,0),(2.5,1.3),(2.5,-1.3),(1.7,0)} {\fill \p circle (2pt);}
 \node[left] at (0,0) {$m$};
 \node[right] at (1.7,0) {$v$};
@@ -202,7 +203,7 @@ The hot-spot property concerns the Neumann problem $\Delta V=-2$ in a domain $D$
 \node at (1.25,-1.7) {(d)};
 \end{scope}
 \end{tikzpicture}
-\caption{Admissible configurations; vertices are dots and all bounded faces are marked. (a) The monogon. (b) The wheel $W_6$. (c) A configuration with a cut edge, the vertical edge; by Lemma~\ref{lem:cut} it occurs only if $K$ has an isthmus. (d) The configuration $\Theta$ of Proposition~\ref{prop:theta-intro}; it has no cut edge.}
+\caption{Admissible configurations; vertices are dots and all bounded faces are marked. (a) The monogon. (b) The wheel $W_6$. (c) A configuration with a cut edge, the vertical edge; by Lemma~\ref{lem:cut} it occurs only if $K$ has an isthmus. (d) The configuration $\Theta$ of Proposition~\ref{prop:theta-intro}; it has no cut edge, and it occurs with positive probability by Theorem~\ref{thm:theta}.}
 \label{fig:configs}
 \end{figure}
 
@@ -219,15 +220,25 @@ All configurations that we can realise have no cut edges, and this suggests the 
 Every admissible configuration whose graph has no cut edge occurs with positive probability, and almost surely $K$ has no isthmus.
 \end{conjecture}
 
-If Conjecture~\ref{conj:A} holds, then the absence of cut edges is the only non-trivial almost sure restriction in the sense of Question~\ref{q:main}. By Proposition~\ref{prop:theta-intro}, the first half of Conjecture~\ref{conj:A} and an affirmative answer to \cite[Question~12.4]{Iva1} cannot both hold. We do not know which, if either, is true. Numerically (Section~\ref{sec:numerics}), no theta configuration was found among $3018$ vertices of degree $3$, where about $4.7$ would be expected if the faces at a vertex were independent; this is evidence, not proof.
+If Conjecture~\ref{conj:A} holds, then the absence of cut edges is the only non-trivial almost sure restriction in the sense of Question~\ref{q:main}. By Proposition~\ref{prop:theta-intro}, the first half of Conjecture~\ref{conj:A} and an affirmative answer to \cite[Question~12.4]{Iva1} cannot both hold. Numerically (Section~\ref{sec:numerics}), no theta configuration was found among $3018$ vertices of degree $3$ of the GEF, where about $4.7$ would be expected if the faces at a vertex were independent; so thetas are rare. Nevertheless, they occur.
+
+\begin{theorem}[computer-assisted]\label{thm:theta}
+Let $g(z)=\sum_{k=0}^{199}c_kz^k$, where $c_k$ is the binary64 floating-point number, a dyadic rational, nearest to the decimal number in line $k+1$ of the file \texttt{code/g125\_coeffs.txt} that accompanies this paper. Then $g$ has simple zeros $a$, $\bar a$ and $b$ with $|a-(4.465769+0.731926\,i)|<10^{-6}$ and $|b-6.273705|<10^{-6}$, the hypotheses \textup{(S1)--(S4)} of Theorem~\textup{\ref{thm:soft}} hold for $g$ and $F=\{a,\bar a,b\}$, and the configuration $(\Gamma_g,\{B_g(a),B_g(\bar a),B_g(b)\})$ is equivalent to $\Theta$. Consequently, $\Theta$ occurs with positive probability.
+\end{theorem}
+
+\begin{corollary}\label{cor:theta}
+With positive probability, $K$ has a vertex of degree $3$ that lies on the boundary of two faces each of which is bounded by exactly two edges, and hence a local maximum $m$ such that $\deg(m)-M(m)$ is larger than the number of loops at $m$. In particular, \cite[Question~12.4]{Iva1} has a negative answer.
+\end{corollary}
+
+Theorem~\ref{thm:theta} is consistent with Conjecture~\ref{conj:A}, which remains open, and it does not answer Question~\ref{q:main}; it shows that $\Theta$, a natural candidate for an almost sure restriction without cut edges, is not one. In an occurrence of $\Theta$ the three marked faces are basins bounded by exactly two, two and five edges, so faces bounded by $2$ and by $5$ edges also occur with positive probability. The polynomial $g$ is a truncated sample of the GEF with real coefficients; the symmetry of such samples favours thetas (Remark~\ref{rem:real}). The proof, in Section~\ref{sec:loops}, certifies the hypotheses of Theorem~\ref{thm:soft} together with five separatrices of $U_g$ in ball arithmetic, and then identifies the basins by plane topology, using the symmetry of $g$.
 
 \subsection{Methods and related work}
-Theorem~\ref{thm:structure} is proved with plane topology from the description of separatrices and sectors in \cite{Iva1}, together with a quantitative absence of long gradient curves, which follows from \cite[Theorem~1.4]{NSV07}. Theorem~\ref{thm:soft} combines the fact that the GEF approximates every entire function on every compact set with positive probability \cite[Lemma~10.1]{Iva1} with a structural stability argument for finitely many basins; the identification of the perturbed configuration uses rotation systems of plane graphs \cite{MT01,GrTu87}. Local realisation arguments of this kind are standard for nodal sets of random functions \cite{SW19,CS19,GW16}. Theorem~\ref{thm:families} uses the polynomials $z^N-1$, the function $ze^z$, and Jacobi theta and Weierstrass sigma functions; the triangular tiling is certified in ball arithmetic \cite{Joh17}. For smooth gradient-like flows on surfaces, the separatrix configurations are classified by combinatorial data \cite{Pei73,Fle75,OS98}, so an almost sure restriction for the GEF would have to come from the analytic structure of $U$.
+Theorem~\ref{thm:structure} is proved with plane topology from the description of separatrices and sectors in \cite{Iva1}, together with a quantitative absence of long gradient curves, which follows from \cite[Theorem~1.4]{NSV07}. Theorem~\ref{thm:soft} combines the fact that the GEF approximates every entire function on every compact set with positive probability \cite[Lemma~10.1]{Iva1} with a structural stability argument for finitely many basins; the identification of the perturbed configuration uses rotation systems of plane graphs \cite{MT01,GrTu87}. Local realisation arguments of this kind are standard for nodal sets of random functions \cite{SW19,CS19,GW16}. Theorem~\ref{thm:families} uses the polynomials $z^N-1$, the function $ze^z$, and Jacobi theta and Weierstrass sigma functions; the triangular tiling is certified in ball arithmetic \cite{Joh17}. Theorem~\ref{thm:theta} is a second computer-assisted application of Theorem~\ref{thm:soft}, to an explicit real polynomial of degree $199$. Its proof relies on the ball arithmetic of Arb, used through python-flint, and combines standard tools of validated numerics \cite{Tuc11}: Krawczyk tests for the critical points and zeros \cite{Kra69,Moo77,Neu90}, cone conditions at the saddles, chains of flow boxes along the separatrices, and an exclusion of further zeros and critical points on a region found by flood fill; the certified facts were also re-verified independently (Remark~\ref{rem:indep}). For smooth gradient-like flows on surfaces, the separatrix configurations are classified by combinatorial data \cite{Pei73,Fle75,OS98}, so an almost sure restriction for the GEF would have to come from the analytic structure of $U$.
 
-The partition into basins is \cite[Theorem~1.2]{NSV07}. That vertices of large degree should occur was suggested in \cite[\S12.3]{NSV07}, where the authors expect that a lower bound for the tail of the number of basins meeting at a local maximum ``can be extracted from the analysis of perturbations of the polynomial $z^n-1$''; our wheel is such a perturbation. Loops of $K$ and double edges of its dual graph occur with positive probability by \cite[Theorem~B]{Iva1}. As far as we can tell, the remaining results of this paper are new.
+The partition into basins is \cite[Theorem~1.2]{NSV07}. That vertices of large degree should occur was suggested in \cite[\S12.3]{NSV07}, where the authors expect that a lower bound for the tail of the number of basins meeting at a local maximum ``can be extracted from the analysis of perturbations of the polynomial $z^n-1$''; our wheel is such a perturbation. Loops of $K$ and double edges of its dual graph occur with positive probability by \cite[Theorem~B]{Iva1}. Question~12.4 of the companion paper \cite{Iva1} is answered by Corollary~\ref{cor:theta}. As far as we can tell, the remaining results of this paper are new.
 
 \subsection{Organisation}
-Section~\ref{sec:prelim} collects preliminaries and defines the almost sure set $\cP_1$. Theorem~\ref{thm:structure} and Theorem~\ref{thm:isthmus}(a) are proved in Section~\ref{sec:structure}. Section~\ref{sec:config} discusses configurations, Section~\ref{sec:soft} proves Theorem~\ref{thm:soft}, and Section~\ref{sec:families} proves Theorem~\ref{thm:families}. Section~\ref{sec:isthmus} concerns isthmuses and vertices of degree one, Section~\ref{sec:loops} loop counts, Section~\ref{sec:numerics} numerical evidence, and Section~\ref{sec:open} the open problems.
+Section~\ref{sec:prelim} collects preliminaries and defines the almost sure set $\cP_1$. Theorem~\ref{thm:structure} and Theorem~\ref{thm:isthmus}(a) are proved in Section~\ref{sec:structure}. Section~\ref{sec:config} discusses configurations, Section~\ref{sec:soft} proves Theorem~\ref{thm:soft}, and Section~\ref{sec:families} proves Theorem~\ref{thm:families}. Section~\ref{sec:isthmus} concerns isthmuses and vertices of degree one, Section~\ref{sec:loops} loop counts and the computer-assisted proof of Theorem~\ref{thm:theta}, Section~\ref{sec:numerics} numerical evidence, and Section~\ref{sec:open} the open problems.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -797,7 +808,8 @@ Let $s$ be a loop saddle at $a_0$ with a zero-free bulb $\Omega$. By Lemma~\ref{
 
 \section{Loops at a vertex and the theta configuration}\label{sec:loops}
 
-Throughout this section $f\in\cP_1$, $m$ is a vertex of $K$, and $\ell(m)$ is the number of loops at $m$. The darts at $m$ are cyclically ordered by their endpoints on the Jordan curve $\partial V_\eta$ of (F3), and two cyclically consecutive darts bound a sector. For a basin $b$ let $r_b$ be the number of sectors at $m$ contained in $b$. By (F3), $\sum_br_b=\deg(m)$ and $M(m)$ is the number of basins with $r_b\ge1$, so
+\subsection{Gaps}\label{sec:gaps}
+In this subsection $f\in\cP_1$, $m$ is a vertex of $K$, and $\ell(m)$ is the number of loops at $m$. The darts at $m$ are cyclically ordered by their endpoints on the Jordan curve $\partial V_\eta$ of (F3), and two cyclically consecutive darts bound a sector. For a basin $b$ let $r_b$ be the number of sectors at $m$ contained in $b$. By (F3), $\sum_br_b=\deg(m)$ and $M(m)$ is the number of basins with $r_b\ge1$, so
 \begin{equation}\label{eq:defect}
 \deg(m)-M(m)=\sum_{b:\,r_b\ge1}(r_b-1).
 \end{equation}
@@ -843,7 +855,205 @@ The compact set $D_0=\C\setminus\Psi=\Theta_0\cup\Phi\cup\Phi'$ satisfies the hy
 \emph{The configuration $\Theta$.} The configuration $\Theta$ of Figure~\ref{fig:configs}(d) consists of a triangle with vertices $m,u,w$ and three further edges from $m$ to a vertex $v$ inside it, with all three bounded faces marked. It is admissible: (T1) is clear, the two faces bounded by two edges are Jordan domains, and the third marked face is simply connected, because the closed disk bounded by the two outer edges from $m$ to $v$ meets the triangle only at $m$. It has no cut edge since each of its edges lies on a cycle. In an occurrence of $\Theta$ in $f\in\cP_1$, the vertex corresponding to $v$ is interior, so by Lemma~\ref{lem:degree} it has degree $3$ in $K$, and it lies on the boundaries of the two basins corresponding to the two faces of $\Theta$ bounded by two edges, which are bounded by the same two edges in $K$. By the first part, the vertex corresponding to $m$ violates the equality asked for in \cite[Question~12.4]{Iva1}.
 \end{proof}
 
-Since $\Theta$ has no cut edge, Lemma~\ref{lem:cut} shows that its exclusion would not follow from the absence of isthmuses. We do not know whether $\Theta$ occurs with positive probability. By Theorem~\ref{thm:soft}, it would suffice to find an entire function $g$ satisfying (S1)--(S4) whose patch at three of its zeros is equivalent to $\Theta$; this would answer \cite[Question~12.4]{Iva1} negatively. Conversely, a proof that $\Theta$ is excluded almost surely would answer Question~\ref{q:main} affirmatively, whether or not isthmuses occur. Section~\ref{sec:numerics} reports numerical evidence.
+Since $\Theta$ has no cut edge, Lemma~\ref{lem:cut} shows that its exclusion would not follow from the absence of isthmuses. By Theorem~\ref{thm:soft}, to show that $\Theta$ occurs with positive probability it suffices to find an entire function $g$ and a set $F$ of three zeros of $g$ such that (S1)--(S4) hold and $(\Gamma_g,\{B_g(a):a\in F\})$ is equivalent to $\Theta$. In the rest of this section we do this for the polynomial $g$ of Theorem~\ref{thm:theta}. Section~\ref{sec:model} states the facts that are certified by computer, Section~\ref{sec:verify} explains how they are verified, Section~\ref{sec:lemmas} contains three elementary lemmas that turn them into statements about separatrices, and Section~\ref{sec:thetaproof} contains the topological part of the proof.
+
+\subsection{An explicit model of the theta}\label{sec:model}
+From now on $g$ is the polynomial of Theorem~\ref{thm:theta}, $U=U_g$, $L=g'/g$, $w=L'$ and $G=L-\bar z$. By \eqref{eq:grad}, $\nabla U=\overline G$, so $\ip{\nabla U(z)}n=\Re(G(z)n)$ for $n\in\C$; the real derivative of $G$ is $h\mapsto wh-\bar h$, and $\Hess U$ acts on $h\in\C$ by $h\mapsto\overline{wh}-h$. At a saddle $s$ the vectors $e_+=e^{-i\arg w(s)/2}$ and $ie_+$ are eigenvectors of $\Hess U(s)$ for the eigenvalues $|w(s)|-1>0$ and $-|w(s)|-1$. An \emph{ascending curve} is an integral curve of $\nabla U$, that is, a gradient curve traced upward. As in Definition~\ref{def:skeleton}, a bar over an edge denotes its closure, while a bar over a point denotes complex conjugation. The coefficients of $g$ are real, so $g(\bar z)=\overline{g(z)}$, $U(\bar z)=U(z)$, $G(\bar z)=\overline{G(z)}$ and $w(\bar z)=\overline{w(z)}$. Hence the reflection $z\mapsto\bar z$ maps gradient curves onto gradient curves and critical points onto critical points of the same type. Moreover, if a gradient curve meets $\R$, then it coincides with its reflection, by uniqueness, and so it lies in $\R$; thus a gradient curve with a limit point off $\R$ contains no real point.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+point & type & centre $\tilde p$, rounded & $|w(\tilde p)|$, resp.\ $|g'(\tilde p)|$\\
+\midrule
+$m$ & local maximum & $2.786870057810$ & $0.0792$\\
+$s_2$ & saddle & $4.763095680944$ & $2.0507$\\
+$v$ & local maximum & $5.055160334278$ & $0.0974$\\
+$t_2$ & saddle & $6.972121046666$ & $4.3177$\\
+$s_1$ & saddle & $5.294019406799+0.659764171179\,i$ & $1.2867$\\
+$t_1$ & saddle & $6.158094364167+0.785686496221\,i$ & $3.4649$\\
+$u$ & local maximum & $8.092892591512+1.983233324583\,i$ & $0.3868$\\
+$a$ & simple zero & $4.465769114750+0.731925527373\,i$ & $5.2\cdot10^{4}$\\
+$b$ & simple zero & $6.273704867036$ & $3.6\cdot10^{8}$\\
+\bottomrule
+\end{tabular}
+\caption{The critical points of $U_g$ and the zeros of $g$ that form the theta of Theorem~\ref{thm:theta}, apart from the mirror images $\bar s_1$, $\bar t_1$, $\bar u$ and $\bar a$. The centres $\tilde p$ are binary64 numbers, printed with $15$ decimals in \texttt{code/cert\_theta.txt}.}
+\label{tab:theta}
+\end{table}
+
+The configuration will turn out to be the theta of Figure~\ref{fig:configs}(d), with $\bar u$ in the role of the vertex called $w$ there. The edges of $s_1$ and $\bar s_1$ join $m$ to $v$ through the upper and the lower half-plane, the edge of $s_2$ is the segment $(m,v)$, the edges of $t_1$ and $\bar t_1$ join $m$ to $u$ and to $\bar u$, and the edge of $t_2$ joins $u$ to $\bar u$ and crosses $\R$ at $t_2$. The basins of $a$ and $\bar a$ are the two faces bounded by two edges, and the basin of $b$ is the face bounded by five edges. Five ascending separatrices are certified directly, namely those from $s_1$ to $v$ and to $m$, from $t_1$ to $u$ and to $m$, and from $t_2$ to $u$; the others follow from the symmetry and from the flow on $\R$. We use the following objects.
+
+\emph{Cones.} For a point $s$, a unit vector $e$, $\kappa\in(0,1)$ and $A>0$, the \emph{cone} with vertex $s$, axis $e$, aperture $\kappa$ and length $A$ is
+\[
+\mathcal C=\{s+(\alpha+i\beta)e:\ 0\le\alpha\le A,\ |\beta|\le\kappa\alpha\},
+\]
+and its \emph{exit face} is the segment $\{s+(A+i\beta)e:\ |\beta|\le\kappa A\}$.
+
+\emph{Tubes.} A \emph{tube} is a finite sequence $P_1,\dots,P_N$, $N\ge2$, of compact convex quadrilaterals with nonempty interiors such that, for $1\le i<N$, $P_i$ and $P_{i+1}$ have a common side $\Sigma_i$, the $i$-th \emph{gate}, and lie on opposite sides of the line through $\Sigma_i$. The \emph{exit} of $P_i$ is $\Sigma_i$ for $i<N$, and a side $\Sigma_N$ of $P_N$ opposite to $\Sigma_{N-1}$ for $i=N$. The \emph{entrance} of $P_i$ is $\Sigma_{i-1}$ for $i\ge2$, and the side of $P_1$ opposite to $\Sigma_1$ for $i=1$. The two remaining sides of $P_i$ are its \emph{walls}. The tube is \emph{admissible} if at every point of the entrance and of the walls of every $P_i$ the field $\nabla U$ points strictly into $P_i$, that is, $\ip{\nabla U}n>0$ for the inward normal $n$ of that side, and at every point of $\Sigma_N$ it points strictly out of $P_N$. Then $\nabla U$ points strictly out of $P_i$ at every point of $\Sigma_i$, for every $i$.
+
+\emph{Enclosures.} For each of the five pairs
+\[
+(s,p)\in\{(s_1,v),\,(s_1,m),\,(t_1,u),\,(t_1,m),\,(t_2,u)\},
+\]
+Proposition~\ref{prop:cert} below provides a closed disk $D_{s,p}$ that contains a cone with vertex $s$, an admissible tube $P_1,\dots,P_N$, and a closed disk $D_p$ around $p$. We call $D_{s,p}$, $P_1,\dots,P_N$ and $D_p$ the \emph{pieces} of the \emph{enclosure} $E_{s,p}=D_{s,p}\cup P_1\cup\dots\cup P_N\cup D_p$. Let $E_T$ be the union of $E_{t_1,u}$, $E_{t_1,m}$, $E_{t_2,u}$ and of their reflections in $\R$, and let $E_{s_1}$ be the union of $E_{s_1,v}$, $E_{s_1,m}$ and of their reflections; the pieces of $E_T$ and $E_{s_1}$ are the pieces of these enclosures and their reflections.
+
+\emph{The region $W$.} The rectangle $\mathcal R=[1.5,9.5]\times[-3.5,3.5]$ is the union of $512\cdot448$ closed squares of side $1/64$ with vertices in $\frac1{64}\Z^2$. Call such a square \emph{marked} if it meets the bounding box, enlarged by $10^{-9}$ on each side, of a piece of $E_T$. Let $\mathcal O$ be the set of unmarked squares that can be joined to a square meeting $\partial\mathcal R$ by a finite sequence of unmarked squares in which consecutive squares have a common side. Let $W$ be the union of the squares not in $\mathcal O$, and let $W^+$ be the union of $W$ and of the squares that meet the enlarged bounding box of a piece of $E_{s_1}$.
+
+\begin{proposition}[computer-assisted]\label{prop:cert}
+The centres $\tilde p$ in Table~\textup{\ref{tab:theta}} are binary64 numbers, and they are real for $p\in\{m,s_2,v,t_2,b\}$. Let $\rho_0=10^{-10}$.
+\begin{itemize}
+\item[(C1)] For $p\in\{m,s_2,v,t_2,s_1,t_1,u\}$, the closed square $Q_p$ with centre $\tilde p$ and half-side $\rho_0$ contains exactly one critical point of $U$, which we denote by $p$; on $Q_p$ we have $|w|<1$ if $p\in\{m,v,u\}$ and $|w|>1$ otherwise. For $p\in\{a,b\}$, the closed disk $\bar D(\tilde p,\rho_0)$ contains exactly one zero of $g$, which we denote by $p$, and $g'\ne0$ on it. The points $m,s_2,v,t_2,b$ are real, $w(s_2)>2.05$, $w(t_2)<-4.31$, $m<s_2<v<b<t_2$ and $m<\Re a<v$.
+\item[(C2)] Let $D_m=\bar D(\tilde m,0.1)$, $D_v=\bar D(\tilde v,0.08)$ and $D_u=\bar D(\tilde u,0.1)$. For $p\in\{m,v,u\}$, $g$ has no zero on $D_p$, and $|w|\le q_p$ on $D_p$, where $q_m=0.248$, $q_v=0.539$ and $q_u=0.510$.
+\item[(C3)] For each of the five pairs $(s,p)$ there are a unit vector $e=e^{i\vartheta}$, where $\vartheta$ is a binary64 number, and a binary64 number $\mu$, the computed value of $|w(\tilde s)|$, with the following property. Let $(\kappa,A)=(0.05,0.015)$ if $s=s_1$ and $(\kappa,A)=(0.1,0.05)$ if $s\in\{t_1,t_2\}$, and let $D_{s,p}$ be the closed disk with centre $\tilde s+\frac12Ae$ and radius $(\frac14A^2+\kappa^2A^2)^{1/2}+4\rho_0$, both computed in binary64 arithmetic. Then $D_{s,p}$ contains the cone $\mathcal C_{s,p}$ with vertex $s$, axis $e$, aperture $\kappa$ and length $A$; $g$ has no zero on $D_{s,p}$; and $|w-\mu\bar e^2|\le\eps$ on $D_{s,p}$ for a number $\eps$ with
+\begin{equation}\label{eq:cone}
+\eps(1+\kappa^2)<2\kappa\mu\qquad\text{and}\qquad\eps(1+\kappa^2)^{1/2}<\mu-1.
+\end{equation}
+One can take $\eps=0.062$, $0.063$, $0.144$, $0.166$ and $0.105$ for $(s,p)=(s_1,v)$, $(s_1,m)$, $(t_1,u)$, $(t_1,m)$ and $(t_2,u)$, respectively. The axes are $e\approx\mp(0.0404+0.9992\,i)$ for $(s_1,v)$ and $(s_1,m)$, $e\approx\pm(0.9874+0.1584\,i)$ for $(t_1,u)$ and $(t_1,m)$, and $e\approx i$ for $(t_2,u)$; the two axes at $s_1$, and the two axes at $t_1$, are opposite up to rounding errors.
+\item[(C4)] For each of the five pairs $(s,p)$ there is an admissible tube $P_1,\dots,P_N$ of strictly convex quadrilaterals with binary64 vertices, with $N-1=151$, $529$, $254$, $656$ and $256$, respectively, with the following properties. $P_1$ is the rectangle $\{\tilde s+(\alpha+i\beta)e:\ 0.85A\le\alpha\le1.4A,\ |\beta|\le2\kappa A\}$, with $e$, $\kappa$, $A$ as in \textup{(C3)} and with corners computed in binary64 arithmetic, and its interior contains the exit face of the cone with vertex $s'$, axis $e$, aperture $\kappa$ and length $A$ for every $s'\in Q_s$. The exit $\Sigma_N$ lies in the interior of $D_p$. None of the ten points $m,v,u,\bar u,s_1,\bar s_1,s_2,t_1,\bar t_1,t_2$ lies in $P_1\cup\dots\cup P_N$.
+\item[(C5)] The enlarged bounding boxes of the pieces of $E_T$ and of $E_{s_1}$ meet no square that meets $\partial\mathcal R$. Every zero of $g$ in $W^+$ is one of $a,\bar a,b$, and every critical point of $U$ in $W^+$ is one of the ten points listed in \textup{(C4)}.
+\item[(C6)] The segment $\{\Re a+iy:\ 0\le y\le\Im a\}$ is disjoint from the pieces of $E_{s_1,v}$ and of $E_{s_1,m}$.
+\end{itemize}
+\end{proposition}
+
+In (C3), $e$ is a binary64 approximation of $\pm e_+$ at $\tilde s$, so that $\mu\bar e^2\approx w(\tilde s)$. The inequalities \eqref{eq:cone} hold with wide margins; for instance, for $s=s_1$ we have $\mu\approx1.2867$, $2\kappa\mu\approx0.129$ and $\mu-1\approx0.287$. The smallest distance between the tubes and the ten points of (C4) is about $0.0128$, attained by the rectangles $P_1$ at $s_1$; at $t_1$ and $t_2$ it is about $0.0425$. The separatrices from $s_1$ to $m$ and from $t_1$ to $m$ run very close to each other into $m$, and their enclosures overlap; the $4$ squares of $W^+$ that are not in $W$ lie there. The proof below never uses the grid to separate these two separatrices.
+
+\subsection{Verification of Proposition~\ref{prop:cert}}\label{sec:verify}
+Proposition~\ref{prop:cert} is verified by the program \texttt{code/cert\_theta.py}, which uses \texttt{code/ballg.py} for the enclosures described below and runs \texttt{code/cert\_theta\_W.py} for (C5) and (C6). Its output, \texttt{code/cert\_theta.txt}, records the certified quantities and ends with ``RESULT: CERTIFIED''. The program runs in about $70$ seconds on one processor core. Every quantity that enters the proof is computed from the exact coefficients $c_k$ in the midpoint-radius ball arithmetic of Arb \cite{Joh17}, through its Python interface python-flint (version $0.9.0$), at a precision of $128$ bits; a comparison of balls counts as true only if it holds for all points of the balls. Floating-point computations with NumPy only propose the objects to be verified: the centres $\tilde p$, by Newton's method, and the axes and the tubes, by numerical integration of the flow, with the walls of the tubes drifting slightly outward. The flood fill in (C5) is an integer computation, done with SciPy. Strict convexity and orientation of polygons, the inclusion of the exit faces of the cones in the rectangles $P_1$, and the inclusions of squares in disks in (C5) are decided exactly, in rational arithmetic on the binary64 data.
+
+The enclosures of $g$, $G$ and $w$ on disks rest on the following lemma. Let $P(t)=\sum_k|c_k|t^k$.
+
+\begin{lemma}\label{lem:phiform}
+Let $c\in\C$ with $g(c)\ne0$, let $0<\rho<R$, $J\ge2$ and $x=\rho/R$. Let $t_j=g^{(j)}(c)/j!$, $\lambda=t_1/t_0=L(c)$, and
+\[
+\varphi(h)=e^{-\lambda h}g(c+h)=\sum_{j\ge0}\varphi_jh^j,\qquad \varphi_j=\sum_{i=0}^jt_i\frac{(-\lambda)^{j-i}}{(j-i)!}.
+\]
+Then $\varphi_0=g(c)$, $\varphi_1=0$, $2\varphi_2/\varphi_0=w(c)$, and $|\varphi_j|\le MR^{-j}$ for all $j$, where $M=e^{|\lambda|R}P(|c|+R)$. Put
+\begin{align*}
+e_0&=\sum_{j=1}^J|\varphi_j|\rho^j+M\sum_{j>J}x^j,\qquad e_1=\sum_{j=1}^Jj|\varphi_j|\rho^{j-1}+\frac MR\sum_{j>J}jx^{j-1},\\
+e_2&=\sum_{j=3}^Jj(j-1)|\varphi_j|\rho^{j-2}+\frac M{R^2}\sum_{j>J}j(j-1)x^{j-2},
+\end{align*}
+and $m_0=|\varphi_0|-e_0$. If $m_0>0$, then $g$ has no zero on $\bar D(c,\rho)$, and for $|h|\le\rho$
+\[
+|G(c+h)-G(c)|\le\frac{e_1}{m_0}+\rho,\qquad |w(c+h)-w(c)|\le\frac{e_2|\varphi_0|+2|\varphi_2|e_0}{m_0|\varphi_0|}+\Bigl(\frac{e_1}{m_0}\Bigr)^2.
+\]
+\end{lemma}
+
+\begin{proof}
+The formulas for $\varphi_j$ follow from $g(c+h)=\sum_jt_jh^j$; in particular $\varphi_1=t_1-\lambda t_0=0$ and $2\varphi_2/\varphi_0=2t_2/t_0-\lambda^2=g''(c)/g(c)-L(c)^2=w(c)$. For $|h|=R$ we have $|\varphi(h)|\le e^{|\lambda|R}P(|c|+R)=M$, so $|\varphi_j|\le MR^{-j}$ by Cauchy's estimate. Hence, for $|h|\le\rho$, $|\varphi(h)-\varphi_0|\le e_0$, $|\varphi'(h)|\le e_1$ and $|\varphi''(h)-2\varphi_2|\le e_2$; in particular $|\varphi(h)|\ge m_0>0$, so $g(c+h)=e^{\lambda h}\varphi(h)\ne0$. Since $L(c+h)=\lambda+\varphi'(h)/\varphi(h)$, we have $G(c+h)-G(c)=\varphi'(h)/\varphi(h)-\bar h$, which gives the first bound. Since $w(c+h)=\varphi''(h)/\varphi(h)-(\varphi'(h)/\varphi(h))^2$ and
+\[
+\Bigl|\frac{\varphi''(h)}{\varphi(h)}-\frac{2\varphi_2}{\varphi_0}\Bigr|=\frac{|(\varphi''(h)-2\varphi_2)\varphi_0+2\varphi_2(\varphi_0-\varphi(h))|}{|\varphi(h)|\,|\varphi_0|}\le\frac{e_2|\varphi_0|+2|\varphi_2|e_0}{m_0|\varphi_0|},
+\]
+the second bound follows.
+\end{proof}
+
+The program uses $R=1$ and $J=12$ and evaluates the sums over $j>J$ in closed form; all quantities of Lemma~\ref{lem:phiform} are computed as balls. The factor $e^{\lambda h}$ carries the large and strongly correlated growth of $g$ and $g'$; removing it makes the bound for $|G-G(c)|$ close to the optimal value $(1+|w(c)|)\rho$. Near the zeros of $g$, where Lemma~\ref{lem:phiform} does not apply, the program uses instead the Taylor polynomials of $g$ and $g'$ at $c$ of degrees $J$ and $J-1$, with Cauchy bounds for the remainders in which $P(|c|+R)$ replaces $M$. This gives bounds $|g-g(c)|\le e_g$ and $|g'-g'(c)|\le e_{g'}$ on $\bar D(c,\rho)$. Then $g$ has no zero on this disk if $|g(c)|>e_g$, and $H=g'-\bar zg$, whose zeros off $\cZ_g$ are the critical points of $U$, has no zero on it if $|H(c)|>e_{g'}+(|c|+\rho)e_g+\rho|g(c)|$.
+
+\emph{(C1).} For $p\in\{m,s_2,v,t_2,s_1,t_1,u\}$ the program applies the Krawczyk test \cite{Kra69,Moo77,Neu90} to the map $(\Re G,\Im G)$ of $\R^2$ on $Q_p$, whose derivative is $\bigl(\begin{smallmatrix}\Re w-1&-\Im w\\ \Im w&\Re w+1\end{smallmatrix}\bigr)$. It encloses $w$ on the disk with centre $\tilde p$ and radius $\sqrt2\rho_0(1+10^{-9})$, which contains $Q_p$, by Lemma~\ref{lem:phiform}; this gives an interval matrix $\mathbf J$ that contains the derivatives on $Q_p$. With $Y$ the inverse of the floating-point derivative at $\tilde p$, it checks that $\tilde p-Y\,(\Re G,\Im G)(\tilde p)+(I-Y\mathbf J)(Q_p-\tilde p)$ lies in the interior of $Q_p$; then $G$ has exactly one zero in $Q_p$. The enclosure of $w$ is a disk contained in $\{|w|<1\}$ or in $\{|w|>1\}$, which gives the type. If $\tilde p$ is real, then $Q_p$ is symmetric about $\R$, so the mirror image of the critical point in $Q_p$ is a critical point in $Q_p$, and the point is real; then $w(p)$ is real, and its enclosure gives the bounds for $w(s_2)$ and $w(t_2)$. For $p\in\{a,b\}$, let $y$ be the floating-point value of $1/g'(\tilde p)$; the program checks $|y\,g(\tilde p)|+q\rho_0<\rho_0$, where $q$ bounds $|1-yg'|$ on $\bar D(\tilde p,\rho_0)$. Then $z\mapsto z-yg(z)$ maps $\bar D(\tilde p,\rho_0)$ into itself and is a contraction there, so $g$ has exactly one zero in the disk; and $g'\ne0$ on it, since $q<1$. The order relations in (C1) hold with margins larger than $10^{-9}$.
+
+\emph{(C2) and (C3)} follow from Lemma~\ref{lem:phiform}, applied to the disks $D_p$ and $D_{s,p}$; in (C3), $\mu\bar e^2$ is computed as a ball, and $\eps$ is the sum of $|w(c)-\mu\bar e^2|$ and the bound of Lemma~\ref{lem:phiform} at the centre $c$ of $D_{s,p}$. The disk $D_{s,p}$ contains $\mathcal C_{s,p}$, since $|s-\tilde s|\le\sqrt2\rho_0$.
+
+\emph{(C4).} Every side of a polygon of a tube is a segment $[P,Q]$ with binary64 endpoints. To show that $\Re(Gn)>0$ on $[P,Q]$, where $n=\pm i(Q-P)$ is computed exactly, the program covers $[P,Q]$ by the disk with centre $(P+Q)/2$, computed in binary64 arithmetic, and radius $\frac12|Q-P|(1+10^{-9})+10^{-13}$, which absorbs the rounding of the midpoint, and checks that $\Re(G(c)n)-r_G|n|>0$, where $c$ is the centre and $r_G$ the bound for $|G-G(c)|$ from Lemma~\ref{lem:phiform}. If this fails, it bisects the segment, at most $14$ times. For the five tubes, $8480$ disks were tested. That $\Sigma_N$ lies in the interior of $D_p$ is checked at its endpoints in ball arithmetic. The distances between the tubes and the ten points of (C4) are computed in floating point; they exceed $0.012$, far more than the rounding errors and the size of the squares $Q_p$.
+
+\emph{(C5).} The marking of squares and the flood fill are computed on the integer indices of the squares. The conversion of bounding boxes to indices uses a margin of $10^{-9}$ side lengths, far more than the floating-point errors, and the enlargement by $10^{-9}$ is a further safety margin. The program checks that $W$ is symmetric about $\R$. Of the $41{,}024$ squares of $W$, $4168$ are marked, and $W^+$ consists of $W$ and $4$ further squares. Each square of $W$ in the closed upper half-plane and each of the $4$ further squares is tested as follows and, if the test fails, divided into four squares, at most $7$ times. A square $S$ with centre $c$ and half-side $h$ lies in $\bar D(c,\rho)$, $\rho=\sqrt2h(1+10^{-9})$. It is accepted if either (i) Lemma~\ref{lem:phiform} gives $m_0>0$ and $|G(c)|>e_1/m_0+\rho$, so that $S$ contains no zero of $g$ and no critical point of $U$; or (ii) Lemma~\ref{lem:phiform} gives $m_0>0$, and $S$ lies in the uniqueness disk of one of the seven critical points of (C1); or (iii) the Taylor form above shows that $H$ has no zero on $\bar D(c,\rho)$, and either $g$ has no zero there or $S$ lies in the uniqueness disk of $a$ or of $b$. The uniqueness disks are $D_m$, $D_v$ and $D_u$; the disks $\bar D(\tilde p,0.04)$ for $p\in\{s_1,s_2,t_1,t_2\}$, on which Lemma~\ref{lem:phiform} encloses $w$ in a disk contained in $\{|w|>1.11\}$; and $\bar D(\tilde a,0.02)$ and $\bar D(\tilde b,0.02)$, on which $|g'-g'(\tilde p)|<|g'(\tilde p)|$. On each of the first seven disks $G$ is injective: for $z_1\ne z_2$ we have $G(z_2)-G(z_1)=w_0(z_2-z_1)-\overline{z_2-z_1}$, where $w_0$, the mean value of $w$ on $[z_1,z_2]$, lies in the convex enclosure of $w$, so $|w_0|\ne1$ and $G(z_2)\ne G(z_1)$. Hence the only critical point of $U$ in such a disk is the point of (C1). In the same way $g$ is injective on the last two disks, so their only zeros are $a$ and $b$. The tests needed $20{,}604$ evaluations for the $20{,}512$ squares of $W$ in the upper half-plane and the $4$ further squares, and none failed. The lower half of $W$ follows by symmetry.
+
+\emph{(C6)} is checked in floating point on the binary64 vertices of the pieces, with margins of $10^{-9}$, along the vertical line through $\Re\tilde a$; the pieces that meet this line are at vertical distance more than $0.95$ from the segment, which absorbs the difference between $a$ and $\tilde a$.
+
+\subsection{Three lemmas}\label{sec:lemmas}
+
+\begin{lemma}\label{lem:trap}
+Let $D=\bar D(c,r)$ be a closed disk on which $g$ has no zero and $|w|\le q$, where $q<1$, and let $p$ be a critical point of $U$ with $(1+q)|p-c|<(1-q)r$. Then $p$ is the only critical point of $U$ in $D$, it is a nondegenerate local maximum, $\ip{\nabla U(z)}{z-c}<0$ for $z\in\partial D$, and every ascending curve that meets $D$ stays in $D$ and converges to $p$.
+\end{lemma}
+
+\begin{proof}
+For $z_1,z_2\in D$ we have $G(z_2)-G(z_1)=w_0(z_2-z_1)-\overline{z_2-z_1}$, where $w_0$ is the mean value of $w$ on $[z_1,z_2]$, so $|w_0|\le q$ and $|G(z_2)-G(z_1)|\ge(1-q)|z_2-z_1|$. Hence $p$ is the only zero of $G$ in $D$, and $|w(p)|\le q<1$. Let $z\in\partial D$, $\zeta=z-c$ and $d=c-p$. Then $G(z)=w_0(\zeta+d)-\overline{\zeta+d}$ with $|w_0|\le q$, and
+\[
+\ip{\nabla U(z)}{\zeta}=\Re(G(z)\zeta)\le q(r+|d|)r-r^2+|d|r=-(1-q)r^2+(1+q)|d|r<0.
+\]
+So ascending curves cross $\partial D$ inward, an ascending curve that meets $D$ stays in $D$, and its limit set is a nonempty connected set of critical points in $D$ (Section~\ref{sec:potential}), that is, $\{p\}$.
+\end{proof}
+
+\begin{lemma}\label{lem:cone}
+Let $s$ be a critical point of $U$, and let $\mathcal C$ be the cone with vertex $s$, axis $e$, aperture $\kappa\in(0,1)$ and length $A$. Assume that $g$ has no zero on $\mathcal C$ and that $|w-\mu\bar e^2|\le\eps$ on $\mathcal C$, where $\mu>1$ and $\eps>0$ satisfy \eqref{eq:cone}. Then $s$ is a nondegenerate saddle, and exactly one ascending separatrix $\sigma$ of $s$ has the following property: traced upward from $s$, $\sigma$ runs in $\mathcal C$ until it meets the exit face of $\mathcal C$.
+\end{lemma}
+
+\begin{proof}
+Since $\eps<\mu-1$, $|w(s)|\ge\mu-\eps>1$, so $s$ is a nondegenerate saddle. For $z=s+(\alpha+i\beta)e\in\mathcal C$ let $h=z-s$. Then $G(z)=w_0h-\bar h$, where the mean value $w_0$ of $w$ on $[s,z]\subset\mathcal C$ satisfies $|w_0-\mu\bar e^2|\le\eps$; write $w_0e^2=\mu+\eta$ with $|\eta|\le\eps$. Along an ascending curve, $\dot z=\overline{G(z)}$, so $\dot\alpha+i\dot\beta=\overline{G(z)e}$, and $G(z)e=(\mu+\eta)(\alpha+i\beta)-(\alpha-i\beta)$. With $\xi=\bar\eta(\alpha-i\beta)$ this gives
+\[
+\dot\alpha=(\mu-1)\alpha+\Re\xi,\qquad \dot\beta=-(\mu+1)\beta+\Im\xi,\qquad |\xi|\le\eps(\alpha^2+\beta^2)^{1/2}\le\eps(1+\kappa^2)^{1/2}\alpha.
+\]
+Hence $\dot\alpha\ge c\alpha$ on $\mathcal C$, where $c=\mu-1-\eps(1+\kappa^2)^{1/2}>0$. On the side $\beta=\kappa\alpha$, $\alpha>0$, of $\mathcal C$,
+\[
+\frac{d}{dt}(\kappa\alpha-\beta)=2\kappa\mu\alpha+\kappa\Re\xi-\Im\xi\ge\bigl(2\kappa\mu-(1+\kappa^2)\eps\bigr)\alpha>0,
+\]
+and similarly $\frac{d}{dt}(\kappa\alpha+\beta)>0$ on the side $\beta=-\kappa\alpha$, $\alpha>0$. So an ascending curve through a point of $\mathcal C\setminus\{s\}$ cannot leave $\mathcal C$ through its sides, $\alpha$ increases along it at least exponentially, and it reaches the exit face in finite time.
+
+The same computation applies to the linear field $h\mapsto\Hess U(s)h=\overline{w(s)h}-h$, with $w_0$ replaced by $w(s)$. So the closed cone $\mathcal C_0=\{(\alpha+i\beta)e:\ \alpha\ge0,\ |\beta|\le\kappa\alpha\}$ is invariant under the linear flow, the flow points strictly into $\mathcal C_0$ on its two side rays, and $\alpha$ grows at least like $e^{ct}$ on $\mathcal C_0$. For $h\in \mathcal C_0\setminus\{0\}$ the linear orbit of $h$ is therefore unbounded, so $h$ is not an eigenvector for the negative eigenvalue, and the direction of the orbit converges to a unit eigenvector $e^*$ for the positive eigenvalue, which lies in $\mathcal C_0$. If $e^*$ lay on a side ray of $\mathcal C_0$, this ray would be invariant under the linear flow, contrary to the strict inflow; so $e^*$ lies in the interior of $\mathcal C_0$. By the stable manifold theorem (Section~\ref{sec:potential}), $s$ and its two ascending separatrices form a smooth arc that is tangent at $s$ to $\R e^*$. So one ascending separatrix $\sigma$ leaves $s$, traced upward, in the direction $e^*$, and its points close to $s$ lie in the interior of $\mathcal C$; by the first part, $\sigma$ then runs in $\mathcal C$ until it meets the exit face. The other ascending separatrix leaves $s$ in the direction $-e^*$, so its points close to $s$ lie outside $\mathcal C$.
+\end{proof}
+
+\begin{lemma}\label{lem:tube}
+Let $P_1,\dots,P_N$ be an admissible tube such that $P_1\cup\dots\cup P_N$ contains no zero of $g$ and no critical point of $U$. Then an ascending curve through a point of $P_i\setminus\Sigma_i$ stays in $P_i$ until it reaches $\Sigma_i$, which happens after a finite time; if $i<N$, it then enters $P_{i+1}\setminus\Sigma_{i+1}$. In particular, every ascending curve through a point of $P_1\setminus\Sigma_1$ reaches $\Sigma_N$.
+\end{lemma}
+
+\begin{proof}
+Let $\gamma$ be an ascending curve with $\gamma(0)\in P_i\setminus\Sigma_i$ and let $t^*=\sup\{t\ge0:\gamma([0,t])\subset P_i\}$. If $t^*=\infty$, the limit set of $\gamma$ would be a nonempty set of critical points in the compact set $P_i$, which contains no zero (Section~\ref{sec:potential}); so $t^*<\infty$ and $\gamma(t^*)\in\partial P_i$. At a point of the entrance or of a wall of $P_i$, including the vertices where two of these sides meet, $\nabla U$ points strictly into the convex set $P_i$, so an ascending curve through such a point lies in $P_i$ for a short time afterwards. Hence $\gamma(t^*)\in\Sigma_i$. If $i<N$, then $\nabla U$ points strictly into $P_{i+1}$ along $\Sigma_i$, the entrance of $P_{i+1}$, and $\Sigma_i$ is disjoint from $\Sigma_{i+1}$; so $\gamma(t)\in P_{i+1}\setminus\Sigma_{i+1}$ for $t>t^*$ close to $t^*$. The last statement follows by induction.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:theta} and Corollary~\ref{cor:theta}}\label{sec:thetaproof}
+For a Jordan curve $Y$ we write $\intr Y$ and $\extr Y$ for the bounded and the unbounded component of $\C\setminus Y$.
+
+\begin{lemma}\label{lem:symjordan}
+Let $Y$ be a Jordan curve that is symmetric about $\R$ and meets $\R$ in exactly two points $p<q$. Then $\intr Y\cap\R=(p,q)$.
+\end{lemma}
+
+\begin{proof}
+The intervals $(-\infty,p)$ and $(q,\infty)$ are connected, unbounded and disjoint from $Y$, so they lie in $\extr Y$. The interval $(p,q)$ is connected and disjoint from $Y$, so it lies in $\intr Y$ or in $\extr Y$. The reflection maps $Y$ onto $Y$ and bounded sets onto bounded sets, so it maps $\intr Y$ onto itself. If $\intr Y$ did not meet $\R$, it would be the union of the disjoint open sets $\intr Y\cap\{\Im z>0\}$ and $\intr Y\cap\{\Im z<0\}$, which are mirror images of each other and hence both nonempty; this contradicts the connectedness of $\intr Y$. So $\intr Y\cap\R\ne\emptyset$, and therefore $\intr Y\cap\R=(p,q)$.
+\end{proof}
+
+We now prove Theorem~\ref{thm:theta}, using the facts (C1)--(C6) of Proposition~\ref{prop:cert}.
+
+\emph{Step 1: five separatrices and their mirror images.} Let $(s,p)$ be one of the five pairs. By (C1), $s$ is a saddle and $p$ a local maximum. By (C3), Lemma~\ref{lem:cone} applies to the cone $\mathcal C_{s,p}\subset D_{s,p}$: an ascending separatrix $\sigma$ of $s$ runs in $\mathcal C_{s,p}$ until it meets the exit face of $\mathcal C_{s,p}$, which lies in the interior of $P_1$ by (C4). Every polygon $P_i$ of the tube lies in its enlarged bounding box, which is covered by the squares that meet it; if $s\ne s_1$ these squares are marked, so they belong to $W$, and if $s=s_1$ they belong to $W^+$ by definition. So the tube lies in $W^+$, and by (C5) and (C4) it contains no zero of $g$ and no critical point of $U$. By Lemma~\ref{lem:tube}, $\sigma$ passes through the tube and reaches $\Sigma_N$, which lies in the interior of $D_p$. By (C1) and (C2), Lemma~\ref{lem:trap} applies to $D_p$ and $p$, since $(1+q_p)|p-\tilde p|\le2\sqrt2\rho_0<(1-q_p)\cdot0.08$; so $\sigma$ converges to $p$, that is, $\sigma$ starts at $p$, and $\sigma\cup\{s,p\}\subset E_{s,p}$. The two separatrices of $s_1$ obtained in this way start at $v$ and at $m$, so they are different, and the same holds at $t_1$. Thus the ascending separatrices of $s_1$ start at $v$ and at $m$, those of $t_1$ start at $u$ and at $m$, and one ascending separatrix of $t_2$ starts at $u$. Reflecting in $\R$, the ascending separatrices of $\bar s_1$ start at $v$ and at $m$, those of $\bar t_1$ start at $\bar u$ and at $m$, and the mirror image of the separatrix of $t_2$ that starts at $u$ is an ascending separatrix of $t_2$ that starts at $\bar u\ne u$, hence the other one. Let $e_1,e_3,f_1,f_3,f_2$ be the edges of $s_1,\bar s_1,t_1,\bar t_1,t_2$, as in Definition~\ref{def:skeleton}. So $\bar e_1$ and $\bar e_3$ join $m$ to $v$, $\bar f_1$ joins $m$ to $u$, $\bar f_3$ joins $m$ to $\bar u$, and $\bar f_2$ joins $u$ to $\bar u$. The ten separatrices of this step have limit points off $\R$, so they contain no real point. Hence $\bar e_1\cap\R=\bar e_3\cap\R=\{m,v\}$, $(\bar f_1\cup\bar f_3)\cap\R=\{m\}$ and $\bar f_2\cap\R=\{t_2\}$; moreover $e_1$ and $f_1$, which are connected and contain the points $s_1$ and $t_1$ of the upper half-plane, lie in $\{\Im z>0\}$, and $e_3$, $f_3$ lie in $\{\Im z<0\}$.
+
+\emph{Step 2: two Jordan curves.} Distinct gradient curves are disjoint, and the separatrices of Step~1 are pairwise distinct, since they have different limit points; so $\bar e_1,\bar e_3,\bar f_1,\bar f_2,\bar f_3$ are arcs that meet only at common endpoints. Hence
+\[
+T=\bar f_1\cup\bar f_2\cup\bar f_3\qquad\text{and}\qquad Z=\bar e_1\cup\bar e_3
+\]
+are Jordan curves. They are symmetric about $\R$, and $T\cap\R=\{m,t_2\}$ and $Z\cap\R=\{m,v\}$ by Step~1. By Lemma~\ref{lem:symjordan} and (C1), $\intr T\cap\R=(m,t_2)$ and $\intr Z\cap\R=(m,v)$.
+
+\emph{Step 3: $\overline{\intr T}\subset W$.} By Step~1, $T\subset E_T$. Every piece of $E_T$ lies in its enlarged bounding box, which is covered by the marked squares that meet it; so unmarked squares are disjoint from $T$. By (C5), the squares that meet $\partial\mathcal R$ are unmarked, so they belong to $\mathcal O$, and the marked squares lie in the interior of $\mathcal R$. Hence $T$ lies in the interior of $\mathcal R$, the connected unbounded set $\C\setminus\intr\mathcal R$ lies in $\extr T$, and $\overline{\intr T}=\intr T\cup T\subset\mathcal R$. Let $S\in\mathcal O$, and let $S=S_1,\dots,S_k$ be unmarked squares, consecutive ones with a common side, such that $S_k$ meets $\partial\mathcal R$. Then $S_1\cup\dots\cup S_k$ is connected, disjoint from $T$, and contains a point of $\partial\mathcal R\subset\extr T$; so it lies in $\extr T$. Hence the squares of $\mathcal O$ are disjoint from $\overline{\intr T}$, and $\overline{\intr T}\subset W$. By (C5), every zero of $g$ in $\overline{\intr T}$ is one of $a,\bar a,b$, and every critical point of $U$ in $\overline{\intr T}$ is one of the ten points of (C4).
+
+\emph{Step 4: the edge of $s_2$.} By Step~2 and (C1), $[m,v]\subset[m,t_2)\subset\overline{\intr T}$, so by Step~3 and (C1), $[m,v]$ contains no zero of $g$ and no critical point of $U$ other than $m$, $s_2$ and $v$. On $\R$ the field $\nabla U=\overline G$ is real, so $\R$ is invariant. The intervals $(m,s_2)$ and $(s_2,v)$ contain no critical point, so each of them is a single gradient curve, which converges to the two endpoints of the interval, and $U$ is strictly monotone on it. Since $m$ and $v$ are local maxima, $U$ increases towards $m$ on $(m,s_2)$ and towards $v$ on $(s_2,v)$. So both gradient curves terminate at $s_2$, and traced upward they converge to $m$ and to $v$. A saddle has exactly two gradient curves that terminate at it, its ascending separatrices; so these intervals are the ascending separatrices of $s_2$, they start at $m$ and at $v$, and the closed edge of $s_2$ is $\bar e_2=[m,v]$. This agrees with the sign $w(s_2)>1$ in (C1): by \eqref{eq:grad}, the eigenvalue of $\Hess U(s_2)$ in the direction of $\R$ is $w(s_2)-1>0$.
+
+\emph{Step 5: the theta inside the triangle.} The edge $e_2=(m,v)$ consists of real points, so it is disjoint from the edges of Step~1. Together with Step~2, this shows that $\bar e_1,\bar e_2,\bar e_3,\bar f_1,\bar f_2,\bar f_3$ meet only at common endpoints; in particular $Z\cap T=\{m\}$ and $\bar e_2\cap T=\{m\}$. The connected sets $Z\setminus\{m\}$ and $\bar e_2\setminus\{m\}$ are disjoint from $T$ and contain $v\in(m,t_2)\subset\intr T$, so they lie in $\intr T$. The connected set $T\setminus\{m\}$ is disjoint from $Z$ and contains $t_2$, which lies in $\extr Z$ by Step~2; so $T\setminus\{m\}\subset\extr Z$. Hence $\extr T$, which is connected, unbounded and disjoint from $Z$, lies in $\extr Z$, and so $\overline{\intr Z}\subset\intr T\cup\{m\}$. Finally, $e_2=(m,v)\subset\intr Z$ by Step~2.
+
+\emph{Step 6: the faces.} Let $\Gamma=T\cup Z\cup\bar e_2$. It is a connected finite plane multigraph with the four vertices $m,v,u,\bar u$ and the six edges $e_1,e_2,e_3,f_1,f_2,f_3$, so by (P4) it has $1+1-4+6=4$ faces. Let
+\[
+\Omega_+=\intr Z\cap\{\Im z>0\},\qquad\Omega_-=\intr Z\cap\{\Im z<0\},\qquad\Omega_0=\intr T\cap\extr Z.
+\]
+Since $\intr Z\cap\Gamma=e_2=\intr Z\cap\R$ and $\Gamma\cap\extr T=\emptyset$ by Step~5, the set $\C\setminus\Gamma$ is the union of the four disjoint open sets $\extr T$, $\Omega_+$, $\Omega_-$ and $\Omega_0$. They are nonempty: $\Omega_+$ and $\Omega_-$ contain points close to $(m,v)$, and $\Omega_0$ contains $b$, since $b\in(v,t_2)$ lies in $\intr T$ and in $\extr Z$ by Step~2. Each face of $\Gamma$ is connected, so it lies in one of these four sets, and each of them is a union of faces; as there are four faces, the four sets are the faces of $\Gamma$. By (P2), applied to $Z$ and to $T$, and by Step~5, the two sides of $e_1$ lie in $\Omega_+$ and $\Omega_0$, those of $e_2$ in $\Omega_+$ and $\Omega_-$, those of $e_3$ in $\Omega_-$ and $\Omega_0$, and those of $f_1$, $f_2$ and $f_3$ in $\Omega_0$ and $\extr T$. Let $D_{\bar u}$ be the mirror image of $D_u$, and let $p\in\{m,v,u,\bar u\}$. By Lemma~\ref{lem:trap}, every edge of $\Gamma$ that ends at $p$ meets $D_p$ in an arc from $p$ to $\partial D_p$, its \emph{dart} at $p$, which meets $\partial D_p$ in a single point, and no other edge meets $D_p$. So a vertex lies on the boundary of a face exactly if the face lies on a side of an edge at that vertex. Hence
+\[
+\partial\Omega_+=\bar e_1\cup\bar e_2,\qquad\partial\Omega_-=\bar e_2\cup\bar e_3,\qquad\partial\Omega_0=Z\cup T,\qquad\partial(\extr T)=T.
+\]
+
+\emph{Step 7: zeros, critical points and basins.} The half-open segment $(\Re a,a]$ lies in $\{\Im z>0\}$, so it is disjoint from $\bar e_2$ and $\bar e_3$, and by (C6) it is disjoint from $\bar e_1\subset E_{s_1,v}\cup E_{s_1,m}$. It is connected, and it contains points close to $\Re a$, which lies in the open set $\intr Z$ by (C1) and Step~2; so it lies in $\intr Z$, hence in $\Omega_+$. Thus $a\in\Omega_+$, by symmetry $\bar a\in\Omega_-$, and $b\in\Omega_0$ by Step~6. By Step~3, the faces $\Omega_+,\Omega_-,\Omega_0\subset\intr T$ contain no other zero of $g$, and they contain no critical point of $U$, since the ten points of (C4) lie on $\Gamma$. Let $Y$ be one of these three faces and $a_Y$ the zero in it. The boundary of $Y$ consists of critical points and of separatrices, so $Y$ is invariant under the gradient flow. A gradient curve in $Y$ that does not terminate at $a_Y$ stays in a compact subset of $\overline Y$ that contains no zero (Section~\ref{sec:potential}); so its limit set is a single critical point in $\partial Y$, which is not a local maximum. If it were a saddle $s$, the curve would be an ascending separatrix of $s$, but the ascending separatrices of the saddles on $\Gamma$ lie in $\Gamma$. Hence every gradient curve in $Y$ terminates at $a_Y$, and $Y\subset B_g(a_Y)$. Conversely, $B_g(a_Y)$ is connected, contains $a_Y$ and is disjoint from $\Gamma$, whose points are critical or lie on ascending separatrices; so $B_g(a_Y)\subset Y$. Thus
+\[
+B_g(a)=\Omega_+,\qquad B_g(\bar a)=\Omega_-,\qquad B_g(b)=\Omega_0.
+\]
+
+\emph{Step 8: conclusion.} Condition (S1) holds by (C1) and symmetry, and (S2) holds since the three basins lie in $\intr T$. By Steps~6 and~7, $\Gamma_g=\partial B_g(a)\cup\partial B_g(\bar a)\cup\partial B_g(b)=\Gamma$ and $\mathcal B_g=\overline{\intr T}$. By Step~3, the critical points of $U$ on $\mathcal B_g$ are the ten points of (C4), which are nondegenerate by (C1); this is (S3). Every noncritical point of $\Gamma$ lies on one of the twelve ascending separatrices of Steps~1 and~4, each of which starts at a local maximum; so $\Gamma$ contains no saddle--saddle connection, which is (S4). The vertices of $\Gamma_g$, the local maxima on it, are $m$, $v$, $u$ and $\bar u$.
+
+It remains to compare $(\Gamma,\{\Omega_+,\Omega_-,\Omega_0\})$ with $\Theta$. By Step~6 and as in the proof of Theorem~\ref{thm:soft}, the rotation of $\Gamma$ at a vertex $p$ is the counterclockwise order on $\partial D_p$ of the endpoints of the darts at $p$. At $m$, the darts of $\bar e_1$ and $\bar f_1$ end in the upper and those of $\bar e_3$ and $\bar f_3$ in the lower half-plane (Step~1), and the dart of $\bar e_2$ ends at $\tilde m+0.1$. The darts of $\bar f_1$ and $\bar f_3$ divide $D_m$ into two parts; by (P2), one of them lies in $\intr T$ and the other one in $\extr T$, and the latter contains the point $\tilde m-0.1$ of $\extr T$. The darts of $\bar e_1$, $\bar e_2$ and $\bar e_3$ lie, apart from $m$, in $\intr T$ by Step~5, hence in the first part. So, counterclockwise from $\tilde m+0.1$, the darts at $m$ are those of $\bar e_2,\bar e_1,\bar f_1,\bar f_3,\bar e_3$. At $v$ the counterclockwise order is $\bar e_2,\bar e_3,\bar e_1$, and $u$ and $\bar u$ have degree $2$. In Figure~\ref{fig:configs}(d), let $\bar e_1$, $\bar e_2$, $\bar e_3$ correspond to the upper, the straight and the lower edge from $m$ to $v$, let $\bar f_1$, $\bar f_2$, $\bar f_3$ correspond to the sides $[m,u]$, $[u,w]$, $[w,m]$, and let $\bar u$ correspond to $w$. This is an isomorphism of multigraphs that preserves the rotations at all four vertices; so by the rotation principle \cite[Section~3.2]{MT01}, applied as in the proof of Theorem~\ref{thm:soft}, there is an orientation-preserving homeomorphism $H$ of the Riemann sphere that maps $\Gamma$ onto the graph of $\Theta$ and induces this isomorphism. It maps the face $\extr T$ of $\Gamma$, whose boundary is $T$, onto the face of $\Theta$ whose boundary is the triangle, which is the unbounded face; after composing $H$ with a homeomorphism supported in that face we may assume that $H(\infty)=\infty$. Then $H$ restricts to an orientation-preserving homeomorphism of $\C$ that maps $\Gamma$ onto the graph of $\Theta$, the vertices onto the vertices, and the bounded faces $\Omega_+,\Omega_-,\Omega_0$, which are the marked faces $B_g(a)$, $B_g(\bar a)$, $B_g(b)$, onto the three bounded faces of $\Theta$, which are all marked. So $(\Gamma_g,\{B_g(a),B_g(\bar a),B_g(b)\})$ is equivalent to $\Theta$, and $\Theta$ occurs with positive probability by Theorem~\ref{thm:soft}. Finally, $|a-\tilde a|<10^{-9}$, $|b-\tilde b|<10^{-9}$ and Table~\ref{tab:theta} give the localisation of $a$ and $b$ in Theorem~\ref{thm:theta}. \qed
+
+\begin{proof}[Proof of Corollary~\textup{\ref{cor:theta}}]
+By Theorem~\ref{thm:theta} there is an event of positive probability on which $f\in\cP_1$ and $\Theta$ occurs in $f$. By the last paragraph of the proof of Proposition~\ref{prop:theta-intro}, in every such occurrence the vertex corresponding to $v$ has degree $3$ in $K$ and lies on the boundaries of two basins each bounded by exactly two edges, and the vertex corresponding to $m$ satisfies $\deg(m)-M(m)>\ell(m)$. So the equality asked for in \cite[Question~12.4]{Iva1} fails with positive probability.
+\end{proof}
+
+\begin{remark}\label{rem:indep}
+The certification has been repeated independently twice; these checks are not needed for the proof. First, the facts (C1)--(C6) were re-verified for the same cones, tubes and centres with different enclosures (Taylor models of $g$, $g'$, $g''$ and of $L$, existence of the critical points by Brouwer's fixed point theorem and uniqueness by injectivity of $G$), again in Arb, and with an independently computed region containing $W$. The most delicate inequalities, namely the Krawczyk tests, the signs of $w(s_2)$ and $w(t_2)$, and the tightest tube walls, where $\Re(Gn)/|n|\ge9.2\cdot10^{-5}$, were also confirmed in the interval arithmetic of mpmath. Second, the statement of Theorem~\ref{thm:theta} was re-certified from the coefficients alone, without Arb: with an independent complex disk arithmetic with a priori bounds for the rounding errors of binary64 operations, and Krawczyk tests in the interval arithmetic of mpmath. That check encloses all zeros and critical points in $[2.5,8.5]\times[-2.4,2.4]$, certifies the ten non-real ascending separatrices by chains of flow boxes ($15{,}917$ segment inequalities), and identifies the faces by winding numbers instead of Lemma~\ref{lem:symjordan}. For this, each closed curve formed by edges is replaced by a polygon through common points of consecutive convex pieces of its enclosure; the straight-line homotopy inside each piece shows that the curve and the polygon have the same winding number about every point outside all pieces, and the exact rational winding numbers of the polygons about the enclosures of the zeros and critical points give the faces of Step~6 and their contents.
+\end{remark}
+
+\begin{remark}\label{rem:real}
+We found $g$ by a numerical search among truncated samples of the GEF with real coefficients: $c_k$ is a binary64 approximation of $\xi_k/\sqrt{k!}$, where $\xi_0,\dots,\xi_{199}$ are pseudo-random numbers with the standard real Gaussian distribution. How $g$ was found plays no role in the proof. Real coefficients favour thetas. Let $g$ be real and let $m<v$ be real local maxima joined by the edge $(m,v)$ of a real saddle, as in Step~4. The descending separatrices of this saddle are mirror images of each other, so the reflection in $\R$ maps the basin on one side of this edge onto the basin on the other side. Hence if one of them is bounded by exactly two edges, then so is the other, and if moreover $v$ has degree $3$ and the two basins are different, then $v$ is as in Proposition~\ref{prop:theta-intro}. In samples of the GEF itself, whose coefficients are complex, no theta was found (Section~\ref{sec:numerics}).
+\end{remark}
 
 \section{Numerical evidence}\label{sec:numerics}
 
@@ -857,17 +1067,17 @@ The observations in this section are numerical evidence, not proofs.
 \item[(ii)] \emph{Loop counts} (\texttt{cut\_vertices.py}, seeds $700000$--$700599$). The equality $\deg(m)-M(m)=\ell(m)$ held at all $12{,}796$ local maxima tested, which carry $1008$ loops. Together with \cite[\S11]{Iva1}, the equality held at $25{,}734$ local maxima, without exception.
 \item[(iii)] \emph{Theta search} (\texttt{theta\_search.py}, seeds $700000$--$700599$ and $701000$--$703999$). Among $3018$ local maxima of degree $3$, $2811$ have no face bounded by exactly two edges, $207$ have one such face, and none has two or three. So no vertex as in the hypothesis of Proposition~\ref{prop:theta-intro} was found. The proportion of faces bounded by two edges is $p=207/(3\cdot3018)\approx0.0229$ among the faces at local maxima of degree $3$, and $0.384$ among all basins in the windows. If the three faces at a vertex of degree $3$ were independently bounded by two edges with probability $p$, about $3018\,(3p^2(1-p)+p^3)\approx4.7$ vertices with at least two such faces would be expected, and the probability of seeing none would be about $0.009$.
 \end{itemize}
-Thus thetas are much rarer than the independence heuristic predicts. This is consistent with an affirmative answer to \cite[Question~12.4]{Iva1}, and hence with the exclusion of $\Theta$, but it does not rule out that $\Theta$ occurs with a small positive probability, as Conjecture~\ref{conj:A} would require.
+Thus thetas are much rarer than the independence heuristic predicts. Nevertheless, they occur with positive probability by Theorem~\ref{thm:theta}, and by Corollary~\ref{cor:theta} the equality $\deg(m)-M(m)=\ell(m)$, which held at all $25{,}734$ local maxima tested, fails with positive probability; these samples suggest that this probability is small.
 
 \section{Open problems}\label{sec:open}
 
-\emph{Question~12.5 of \cite{NSV07} remains open.} We have neither found a non-trivial topological restriction on finite parts of the skeleton that holds almost surely, nor shown that there is none. In the reading of Question~\ref{q:main}, any of the following would make progress.
+\emph{Question~12.5 of \cite{NSV07} remains open.} We have neither found a non-trivial topological restriction on finite parts of the skeleton that holds almost surely, nor shown that there is none. In the reading of Question~\ref{q:main}, the following problems are natural next steps.
 
 \begin{itemize}
 \item[(1)] \emph{Isthmuses.} A negative answer to Question~\ref{q:isthmus}, that is, to \cite[Question~12.1]{Iva1}, would answer Question~\ref{q:main} affirmatively. For loop saddles with zero-free bulbs, it would follow from the hot-spot property (H) for the class $\cD$ (Theorem~\ref{thm:isthmus}(b)), which we proved only for convex pairs (Proposition~\ref{prop:H}). Loop saddles whose bulbs contain zeros are not addressed by our results. Does every pair in $\cD$ have (H)?
-\item[(2)] \emph{The configuration $\Theta$.} Does $\Theta$ occur with positive probability? A positive answer would answer \cite[Question~12.4]{Iva1} negatively, and a negative answer would answer Question~\ref{q:main} affirmatively (Proposition~\ref{prop:theta-intro}).
+\item[(2)] \emph{Thetas and certified configurations.} By Theorem~\ref{thm:theta}, $\Theta$ occurs with positive probability, although no theta was found among $3018$ vertices of degree $3$ of the GEF (Section~\ref{sec:numerics}). What is the expected number of thetas per unit area? The proof of Theorem~\ref{thm:theta} certifies one explicit model; can such certificates be produced systematically, for instance for every admissible configuration without cut edges that is observed in samples?
 \item[(3)] \emph{Degree two.} Do vertices of degree two occur with positive probability? By Theorem~\ref{thm:soft} and Lemma~\ref{lem:degree} it would suffice to find an entire function $g$ and a set $F$ of zeros satisfying (S1)--(S4) such that the configuration $(\Gamma_g,\{B_g(a):a\in F\})$ has an interior vertex of degree two.
-\item[(4)] \emph{General realisation.} Is every admissible configuration without cut edges realised by some entire function as in Theorem~\ref{thm:soft}? This would prove the first half of Conjecture~\ref{conj:A}. Our examples are highly symmetric, and we do not know a construction that glues local models.
+\item[(4)] \emph{General realisation.} Is every admissible configuration without cut edges realised by some entire function as in Theorem~\ref{thm:soft}? This would prove the first half of Conjecture~\ref{conj:A}. Our analytic examples are highly symmetric, the model of Theorem~\ref{thm:theta} was found by a numerical search, and we do not know a construction that glues local models.
 \item[(5)] \emph{The sphere.} \cite[Question~12.6]{NSV07} asks for a description of all skeletons that occur with positive probability for the gradient flow on the Riemann sphere of $V(z)=\sum_i\log|z-a_i|-\frac N2\log(1+|z|^2)$, where $a_1,\dots,a_N$ are independent and uniformly distributed on the sphere. Our methods do not address this finite model.
 \end{itemize}
 
@@ -936,14 +1146,23 @@ C. Judge and S. Mondal, \emph{Euclidean triangles have no hot spots}, Ann. of Ma
 \bibitem[Joh17]{Joh17}
 F. Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), no.~8, 1281--1292.
 
+\bibitem[Kra69]{Kra69}
+R. Krawczyk, \emph{Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken}, Computing \textbf{4} (1969), no.~3, 187--201.
+
 \bibitem[MT01]{MT01}
 B. Mohar and C. Thomassen, \emph{Graphs on surfaces}, Johns Hopkins University Press, Baltimore, MD, 2001.
+
+\bibitem[Moo77]{Moo77}
+R.~E. Moore, \emph{A test for existence of solutions to nonlinear systems}, SIAM J. Numer. Anal. \textbf{14} (1977), no.~4, 611--615.
 
 \bibitem[NS10]{NS10}
 F. Nazarov and M. Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484, arXiv:1003.4237.
 
 \bibitem[NSV07]{NSV07}
 F. Nazarov, M. Sodin and A. Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom. Funct. Anal. \textbf{17} (2007), no.~3, 887--935, arXiv:math/0510654.
+
+\bibitem[Neu90]{Neu90}
+A. Neumaier, \emph{Interval methods for systems of equations}, Encyclopedia Math. Appl., vol.~37, Cambridge University Press, Cambridge, 1990.
 
 \bibitem[OS98]{OS98}
 A.~A. Oshemkov and V.~V. Sharko, \emph{Classification of Morse--Smale flows on two-dimensional manifolds}, Sb. Math. \textbf{189} (1998), no.~8, 1205--1250.
@@ -965,6 +1184,9 @@ M. Sodin and B. Tsirelson, \emph{Random complex zeroes. I. Asymptotic normality}
 
 \bibitem[SW19]{SW19}
 P. Sarnak and I. Wigman, \emph{Topologies of nodal sets of random band-limited functions}, Comm. Pure Appl. Math. \textbf{72} (2019), no.~2, 275--342.
+
+\bibitem[Tuc11]{Tuc11}
+W. Tucker, \emph{Validated numerics: a short introduction to rigorous computations}, Princeton University Press, Princeton, NJ, 2011.
 
 \end{thebibliography}
 

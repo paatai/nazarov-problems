@@ -1,0 +1,79 @@
+cert_theta: polynomial of degree 199 coefficients g125_coeffs.txt (exact doubles), Arb prec 128, J = 12
+
+[1] Krawczyk enclosures (square half-width r around the float centre)
+  m   centre 2.786870057810203+0.000000000000000i  r=1e-10  unique zero of G: True  |w| in [0.079160, 0.079160] -> max
+  v   centre 5.055160334277836+0.000000000000000i  r=1e-10  unique zero of G: True  |w| in [0.097413, 0.097413] -> max
+  s2  centre 4.763095680943765+0.000000000000000i  r=1e-10  unique zero of G: True  |w| in [2.050690, 2.050690] -> saddle
+  s1  centre 5.294019406799350+0.659764171179302i  r=1e-10  unique zero of G: True  |w| in [1.286678, 1.286678] -> saddle
+  t1  centre 6.158094364167030+0.785686496221182i  r=1e-10  unique zero of G: True  |w| in [3.464856, 3.464856] -> saddle
+  t2  centre 6.972121046665878+0.000000000000000i  r=1e-10  unique zero of G: True  |w| in [4.317652, 4.317652] -> saddle
+  u   centre 8.092892591512186+1.983233324582581i  r=1e-10  unique zero of G: True  |w| in [0.386811, 0.386811] -> max
+  a   zero centre 4.465769114750366+0.731925527373085i r=1e-10 unique simple zero of g: True  |g'| ~ 5.155e+04
+  b   zero centre 6.273704867035624+0.000000000000000i r=1e-10 unique simple zero of g: True  |g'| ~ 3.587e+08
+  m is real (symmetric Krawczyk square contains a unique, hence real, critical point); w = 0.079160
+  s2 is real (symmetric Krawczyk square contains a unique, hence real, critical point); w = 2.050690
+  v is real (symmetric Krawczyk square contains a unique, hence real, critical point); w = 0.097413
+  t2 is real (symmetric Krawczyk square contains a unique, hence real, critical point); w = -4.317652
+  certified from the Arb enclosure of w on the Krawczyk squares: w(s2) >= 2.050690 > 1, w(t2) <= -4.317652 < -1
+  real order m < s2 < v < b < t2: ['2.786870', '4.763096', '5.055160', '6.273705', '6.972121']
+
+[2] Trapping disks at the maxima: sup|w| over the disk (single phi-box) and inward flow
+  D(m, 0.1): g != 0: True, sup|w| <= 0.2474 < 1 -> forward invariant, unique critical point, all orbits -> m
+  D(v, 0.08): g != 0: True, sup|w| <= 0.5386 < 1 -> forward invariant, unique critical point, all orbits -> v
+  D(u, 0.1): g != 0: True, sup|w| <= 0.5090 < 1 -> forward invariant, unique critical point, all orbits -> u
+
+[3] Saddle cones, initial boxes and flow tubes for the five upper ascending separatrices
+ separatrix s1 -> v
+   cone: kappa=0.05 A=0.015 eps=sup|w-w~| <= 0.0617 ; side cond True, expansion cond True
+   initial box P1: entrance True, walls True True, exit True, contains exit face of cone True
+   min distance from the 10 known critical points to P1 and the tube pieces: 0.0128
+   tube: 151 pieces, max gate width 0.0064, all pieces certified: True, last gate inside D(v,0.08): True, no critical point in P1 and pieces: True
+ separatrix s1 -> m
+   cone: kappa=0.05 A=0.015 eps=sup|w-w~| <= 0.0627 ; side cond True, expansion cond True
+   initial box P1: entrance True, walls True True, exit True, contains exit face of cone True
+   min distance from the 10 known critical points to P1 and the tube pieces: 0.0128
+   tube: 529 pieces, max gate width 0.0369, all pieces certified: True, last gate inside D(m,0.1): True, no critical point in P1 and pieces: True
+ separatrix t1 -> u
+   cone: kappa=0.1 A=0.05 eps=sup|w-w~| <= 0.1438 ; side cond True, expansion cond True
+   initial box P1: entrance True, walls True True, exit True, contains exit face of cone True
+   min distance from the 10 known critical points to P1 and the tube pieces: 0.0425
+   tube: 254 pieces, max gate width 0.0460, all pieces certified: True, last gate inside D(u,0.1): True, no critical point in P1 and pieces: True
+ separatrix t1 -> m
+   cone: kappa=0.1 A=0.05 eps=sup|w-w~| <= 0.1655 ; side cond True, expansion cond True
+   initial box P1: entrance True, walls True True, exit True, contains exit face of cone True
+   min distance from the 10 known critical points to P1 and the tube pieces: 0.0425
+   tube: 656 pieces, max gate width 0.0443, all pieces certified: True, last gate inside D(m,0.1): True, no critical point in P1 and pieces: True
+ separatrix t2 -> u
+   cone: kappa=0.1 A=0.05 eps=sup|w-w~| <= 0.1041 ; side cond True, expansion cond True
+   initial box P1: entrance True, walls True True, exit True, contains exit face of cone True
+   min distance from the 10 known critical points to P1 and the tube pieces: 0.0425
+   tube: 256 pieces, max gate width 0.0479, all pieces certified: True, last gate inside D(u,0.1): True, no critical point in P1 and pieces: True
+  segment checks performed (incl. subdivisions): 8480
+
+FAILURES so far: []
+
+[4] Region W: grid flood fill around the enclosure of the triangle T = f1 u f2 u f3 (and mirror images)
+  grid 512 x 448 boxes of side 1/64 over [1.5,9.5]x[-3.5,3.5]; marked (T-enclosure) 4168; W = 41024 boxes (area 10.016)
+  enclosure of e1 = sep(s1->m) u sep(s1->v) (with cones, initial boxes, D(v)): grid boxes in W: 1646, outside W: 4
+    boxes outside W have centres with x in [5.2266, 5.2578], y in [-1.0547, 1.0547]; they are added to the exclusion below
+
+[5] Exclusion of zeros and critical points on W (upper half; the lower half follows by symmetry)
+  D(s1, 0.04): |w| >= 1.1119 > 1 on it -> G injective (at most one critical point)
+  D(s2, 0.04): |w| >= 1.7184 > 1 on it -> G injective (at most one critical point)
+  D(t1, 0.04): |w| >= 3.3205 > 1 on it -> G injective (at most one critical point)
+  D(t2, 0.04): |w| >= 4.2142 > 1 on it -> G injective (at most one critical point)
+  D(a, 0.02): |g'-g'(centre)| < |g'(centre)| on it -> g injective (at most one zero): True
+  D(b, 0.02): |g'-g'(centre)| < |g'(centre)| on it -> g injective (at most one zero): True
+  additional boxes (e1 enclosure outside W) checked: 4
+  W boxes (upper half) 20512, box evaluations 20604, failures 0, time 10s
+  boxes accepted only through uniqueness disks of critical points: ['m', 's1', 's2', 't1', 't2', 'u', 'v']
+  boxes accepted only through uniqueness disks of zeros: ['a', 'b']
+  => in W (and in the e1 enclosure) the zeros of g are exactly a, conj(a), b, and the critical points of U are exactly
+     m, v, u, conj(u), s1, conj(s1), s2, t1, conj(t1), t2 (each in its uniqueness disk, located by Krawczyk).
+
+[6] The segment from Re(a) up to a misses the enclosure of e1
+  vertical segment x = 4.465769, 0 <= y <= Im a: disjoint from all pieces of the e1 enclosure: True (vertical gap to the nearest piece 0.9564)
+  Re a = 4.465769 lies in (m, v) = (2.786870, 5.055160)
+
+ALL FAILURES: []
+RESULT: CERTIFIED
