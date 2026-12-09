@@ -758,3 +758,4 @@
 - 2026-12-08 18:30 PT — rademacher-exponent (N080): third pass launched (Problem DL: exponent exactly 3; attempts below 3).
 - 2026-12-08 18:32 PT — flotation-homothety (N123): constructor C proves local rigidity at C⁴ for D ∈ (7/18, ½) with explicit γ (unaudited); hostile audit and blind reconstruction launched.
 - 2026-12-08 19:00 PT — rademacher-exponent (N080): constructor C proves power 2 for product sets (new Turán lemma for distances to subspaces; unaudited); DL still open; hostile audit and blind reconstruction launched.
+- 2026-12-08 19:02 PT — checkpoint; bounded-onb-exponentials (N187): second pass launched on the two-cluster problem.
