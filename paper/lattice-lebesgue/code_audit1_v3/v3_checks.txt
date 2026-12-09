@@ -1,0 +1,108 @@
+== Lemma 9.5 inputs used in Section 11 (numerical, partial sums to |j| <= 4e6)
+[ok] L=8: sum betahat^2 = 16L/3   (42.666667 vs 42.666667)
+[ok] L=8: sum j^2 betahat^2 <= 47 L^3   (ratio 25.938)
+[ok] L=8, T=2^11: tail <= 28.04(1+3/T) L^4 T^-3   (ratio 10.508)
+[ok] L=16: sum betahat^2 = 16L/3   (85.333333 vs 85.333333)
+[ok] L=16: sum j^2 betahat^2 <= 47 L^3   (ratio 25.938)
+[ok] L=16, T=2^11: tail <= 28.04(1+3/T) L^4 T^-3   (ratio 10.497)
+[ok] L=64: sum betahat^2 = 16L/3   (341.333333 vs 341.333333)
+[ok] L=64: sum j^2 betahat^2 <= 47 L^3   (ratio 25.938)
+[ok] L=64, T=2^11: tail <= 28.04(1+3/T) L^4 T^-3   (ratio 10.274)
+
+== Corollary 11.7
+[ok] 1 + 64 sqrt2 < 92 (disc radius (N-1)/sqrt2 >= 64 for N >= 92)   (91.510)
+
+== Theorem 11.9 / Corollary 11.10 (random halos)
+[ok] betahat(x) <= 6.485 x^-2  (64/pi^2)   (6.48456)
+[ok] 2*6.485*8 = 103.76 <= 104   (103.760)
+[ok] sqrt(2*16*47/3) <= 22.4   (22.3905)
+[ok] (16/3)^2 <= 28.45   (28.4444)
+[ok] 2*14.23/28.45 >= 1 (Hoeffding exponent)   (1.00035)
+[ok] 4*calN <= N^6 for N = 2^12..2^60 (ratio decreasing in N)   (max ratio 0.6100)
+[ok] 4*calN <= N^6 at N=4097   (0.6097)
+[ok] 4*calN <= N^6 at N=6144   (0.2982)
+[ok] 4*calN <= N^6 at N=8193   (0.1789)
+[ok] 4*calN <= N^6 at N=12288   (0.0869)
+[ok] 4*calN <= N^6 at N=16385   (0.0519)
+[ok] 4*calN <= N^6 at N=24576   (0.0250)
+[ok] shifted frequencies |k_i - n0| < 3N/2 for k in (-N,2N)^2, N < 3000
+[ok] 3*pi*N/ceil(6*pi*N) <= 1/2
+[ok] 6*14.23 = 85.38
+[ok] 2 sqrt2 sqrt(85.38) <= 26.2   (26.1350)
+[ok] 4 sqrt(pi) < 7.1   (7.0898)
+[ok] 4 e^-4 < 0.08   (0.0733)
+[ok] 1 - 1/2 - 0.08 > 0.4
+[ok] 1/(2 sqrt2) > 1/4
+[ok] (52.4)^2 <= 2746   (2745.76)
+[ok] Monte Carlo: E|F_xi(t)|^4 <= 3 sigma^4 + sigma^2 (one t, 400 Bernoulli)   (9070.3 vs 13637.5)
+
+== Theorem 11.15 (unions of m convex sets): log-space checks at N = N0 and N = N0^2
+[ok] 4.08*(2 sqrt2)^(1/2) < 6.87   (6.8617)
+[ok] 64*6.87 <= 440 <= 500   (439.68)
+[ok] 192*9 = 1728
+[ok] m=1, C=1, lnN/lnN0=1: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=1, C=1, lnN/lnN0=2: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=1, C=2, lnN/lnN0=1: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=1, C=2, lnN/lnN0=2: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=1, C=100, lnN/lnN0=1: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=1, C=100, lnN/lnN0=2: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=2, C=1, lnN/lnN0=1: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=2, C=1, lnN/lnN0=2: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=2, C=2, lnN/lnN0=1: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=2, C=2, lnN/lnN0=2: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=2, C=100, lnN/lnN0=1: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=2, C=100, lnN/lnN0=2: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=3, C=1, lnN/lnN0=1: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=3, C=1, lnN/lnN0=2: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=3, C=2, lnN/lnN0=1: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=3, C=2, lnN/lnN0=2: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=3, C=100, lnN/lnN0=1: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=3, C=100, lnN/lnN0=2: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=5, C=1, lnN/lnN0=1: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=5, C=1, lnN/lnN0=2: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=5, C=2, lnN/lnN0=1: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=5, C=2, lnN/lnN0=2: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=5, C=100, lnN/lnN0=1: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=5, C=100, lnN/lnN0=2: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=8, C=1, lnN/lnN0=1: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=8, C=1, lnN/lnN0=2: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=8, C=2, lnN/lnN0=1: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=8, C=2, lnN/lnN0=2: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=8, C=100, lnN/lnN0=1: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+[ok] m=8, C=100, lnN/lnN0=2: X>=100, q<N, rho*>=64, ln(rho*/64)>=beta lnN/4 for all k*
+
+== Theorem 11.17 / Corollary 11.18 (rectilinear sets)
+[ok] m=2: log2(M/eps) = 26 + log2(m-1)
+[ok] m=2: a gap spoils at most 27 + log2(m-1) scales   (max 26)
+[ok] m=3: log2(M/eps) = 26 + log2(m-1)
+[ok] m=3: a gap spoils at most 27 + log2(m-1) scales   (max 27)
+[ok] m=5: log2(M/eps) = 26 + log2(m-1)
+[ok] m=5: a gap spoils at most 27 + log2(m-1) scales   (max 28)
+[ok] m=17: log2(M/eps) = 26 + log2(m-1)
+[ok] m=17: a gap spoils at most 27 + log2(m-1) scales   (max 30)
+[ok] m=100: log2(M/eps) = 26 + log2(m-1)
+[ok] m=100: a gap spoils at most 27 + log2(m-1) scales   (max 33)
+[ok] 28.04(1+3*2^-11)(16/3) <= 149.8   (149.7657)
+[ok] (32/3)2^-18 + 299.6*2^-24 < 5.86e-5   (5.854766e-05)
+[ok] sqrt(5.86e-5) < 0.00766   (0.007655)
+[ok] (0.0174-0.00766)/4 > 0.00243   (0.002435)
+[ok] 0.00243/(4 ln^2 2) > 0.00126   (0.001264)
+[ok] 0.00243/ln^2 2 > 0.0050   (0.005058)
+[ok] 0.0174-0.00766 > 0.0097 (Cor 11.18)
+[ok] 1/(4 ln^2 2) > 0.52 (Cor 11.18)   (0.52034)
+[ok] Remark 11.8(c): 0.0174 - sqrt(7.2e-5) > 0.0089   (0.008915)
+
+== Step 2 of Theorem 11.17, inclusion (2e), random rectilinear sets (small M, eps)
+[ok] R triangle S inside the four sets of (2e) (2726 random sets with good scales)
+
+== Lemma 11.4(a): diamond; Remark 11.8(b): octagons
+[ok] diamond: Q_N in R, R in [-(N-1)/2, 3(N-1)/2]^2, 1-doubly Lipschitz, N=2..40
+[ok] octagons of Remark 11.8(b): Q_N in R in [-CN,CN]^2, (1+1/lambda)-doubly Lipschitz
+
+== Lemma 11.4(b): random convex polygons without horizontal/vertical edges
+[ok] Z^2 cap (lambda P + b) is (Lambda_P+1)-doubly Lipschitz (150 polygons)
+
+== Lemma 11.13 (thin convex sets): random thin polygons, inradius by LP, lines by a search over primitive xi
+[ok] Z^2 cap K lies on <= 4(rho' D)^(1/2)+1 parallel lines, rho' slightly above the inradius (120 sets)
+
+ALL CHECKS PASSED

@@ -1,0 +1,2 @@
+(1) Lemma 11.2(a) on the diamond N=64, 40 random (a,b,v,theta): min(rhs - piece) = 8.8314e-01 (must be >= 0 up to quadrature error); max delta/(28 L1/L2) = 0.5718 (must be <= 1)
+(2) Theorem 11.17 Step (2e) inclusion, 300 random rectilinear sets: 0 failures

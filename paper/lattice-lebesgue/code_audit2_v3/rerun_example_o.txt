@@ -1,0 +1,36 @@
+# Dirichlet kernel check: ||{0..N-1}||_Z (quadrature) and ||Q_N|| = ||{0..N-1}||^2
+N=8: 1.832384  3.357631
+N=16: 2.113166  4.465470
+N=32: 2.394053  5.731489
+N=64: 2.674966  7.155443
+# grid check for L_N(W_O): factor 4 vs factor 8
+N=64: factor4 16.4937  factor8 16.4877  rel.diff 3.67e-04
+N=128: factor4 22.4342  factor8 22.4303  rel.diff 1.70e-04
+# N | L(square) | L(W_O) | L(lin) | H(square) | H(W_O) | H(lin) | ln^2 N | L(W_O)/ln^2 N | H(W_O)/ln N
+16 | 4.5683 | 8.5539 | 8.5799 | 7.3528 | 6.2847 | 6.5010 | 7.6872 | 1.1127 | 2.2667  (grid factor 8)
+32 | 5.7920 | 12.1587 | 11.8421 | 9.8398 | 7.5837 | 8.2214 | 12.0113 | 1.0123 | 2.1882  (grid factor 8)
+64 | 7.1900 | 16.4877 | 15.9626 | 12.7608 | 9.0093 | 10.1378 | 17.2963 | 0.9532 | 2.1663  (grid factor 8)
+128 | 8.7558 | 22.4303 | 20.8245 | 16.0998 | 10.4570 | 12.2524 | 23.5422 | 0.9528 | 2.1552  (grid factor 8)
+256 | 10.4851 | 30.8651 | 26.2234 | 19.8456 | 11.9500 | 14.5626 | 30.7490 | 1.0038 | 2.1550  (grid factor 8)
+384 | 11.5714 | 36.9331 | 29.5781 | 22.2223 | 12.8293 | 16.0046 | 35.4101 | 1.0430 | 2.1560  (grid factor 8)
+# square: grid value (factor 8) minus the exact value ||{0..N}||^2 (Dirichlet-kernel quadrature)
+N=16: grid 4.5683  exact 4.5699  difference -0.0016
+N=32: grid 5.7920  exact 5.7914  difference +0.0006
+N=64: grid 7.1900  exact 7.1891  difference +0.0009
+N=128: grid 8.7558  exact 8.7559  difference -0.0001
+N=256: grid 10.4851  exact 10.4872  difference -0.0021
+N=384: grid 11.5714  exact 11.5749  difference -0.0035
+# Table 1 rows (each entry rounded once, to two decimals, from the values above)
+16 & 4.57 & 8.55 & 8.58 & 7.35 & 6.28 & 6.50 & 7.69 & 1.11\\
+32 & 5.79 & 12.16 & 11.84 & 9.84 & 7.58 & 8.22 & 12.01 & 1.01\\
+64 & 7.19 & 16.49 & 15.96 & 12.76 & 9.01 & 10.14 & 17.30 & 0.95\\
+128 & 8.76 & 22.43 & 20.82 & 16.10 & 10.46 & 12.25 & 23.54 & 0.95\\
+256 & 10.49 & 30.87 & 26.22 & 19.85 & 11.95 & 14.56 & 30.75 & 1.00\\
+384 & 11.57 & 36.93 & 29.58 & 22.22 & 12.83 & 16.00 & 35.41 & 1.04\\
+# ||Q_8|| on the coarse grid M = 256 (factor 16 times the box side 16), for comparison with the exact 3.357631
+M=256: ||Q_8|| = 3.3550
+# single-point additions to Q_N inside [-hN,(1+h)N)^2, grid M = factor*(side) with side = 2N: ||Q_N||, smallest increment, at point
+N=8, h=0.5, factor 64: ||Q_N|| = 3.35747; min increment 0.24524 at (-1, 0)
+N=8, h=0.5, factor 128: ||Q_N|| = 3.35759; min increment 0.24512 at (-1, 7)
+N=12, h=0.5, factor 64: ||Q_N|| = 3.98624; min increment 0.24818 at (-1, 0)
+N=12, h=0.5, factor 128: ||Q_N|| = 3.98640; min increment 0.24802 at (0, -1)

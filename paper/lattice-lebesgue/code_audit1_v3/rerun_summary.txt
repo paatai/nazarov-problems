@@ -1,0 +1,7 @@
+Paper audit 1 (v3): reruns of paper/lattice-lebesgue/code/*.py in a /tmp copy (numpy 2.5.5, scipy 1.18.1), compared with the stored outputs.
+theta_check: rerun md5 de20899af07d272dfa2d8e7dcd8e4149, stored md5 de20899af07d272dfa2d8e7dcd8e4149, IDENTICAL, wall time 0m5.664s
+dyadic_pieces: rerun md5 2947dfdefcbcd804698df56c8ce456c1, stored md5 2947dfdefcbcd804698df56c8ce456c1, IDENTICAL, wall time 1m45.378s
+lemma_q: rerun md5 eb9faaf84962fd17d88ef83ce1f8a42c, stored md5 eb9faaf84962fd17d88ef83ce1f8a42c, IDENTICAL, wall time 1m12.915s
+example_o: rerun md5 8ae7a9daeb4b54322648e7685baee35e, stored md5 8ae7a9daeb4b54322648e7685baee35e, IDENTICAL, wall time 2m19.675s
+Script md5s: dyadic_pieces.py 37a72082cae36419c5219df15ef98cf3; example_o.py dfa318c99d38d734553a181e148112f9; lemma_q.py a93ad4a86baf352368b9e494688316f0; pieces_check.py ca7f5bacfe705518012ba9f7776f9a76; theta_check.py 54526484358992a83979e061ad326135; 
+Build: 3 pdflatex passes of main.tex (md5 a15bf8b2e396774f8ffd46d288a494fd) in /tmp: no warnings, no undefined references, no over/underfull boxes; 39 pages; Author 'Curated by Paata Ivanisvili'; Creator/Producer empty; pdftotext identical to the working-tree main.pdf (md5 80d49efdd36eeed161d5dbaab8719e0d).

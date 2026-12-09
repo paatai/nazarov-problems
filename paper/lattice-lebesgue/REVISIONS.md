@@ -114,3 +114,11 @@ Sources: `targets/lattice-lebesgue/AUDIT.md` ("Coordinator's verdict, third roun
 Build: three pdflatex passes, 0 warnings, no undefined references, no over- or underfull boxes; 39 pp.; Author "Curated by Paata Ivanisvili",
 Creator and Producer empty; acknowledgment line unchanged.
 
+## Version 3, revision 1 (2026-12-09 05:23 PT, coordinator)
+Merged the required fixes of `AUDIT_paper_1_v3.md` (R1–R6) and `AUDIT_paper_2_v3.md` (R1(a)–(c)), with their exact texts:
+- Abstract, §1.5, Remark 11.20: audit 1 R1–R3 ('not new: classical for polygons (Travaglini/Podkorytov; Nazarov–Podkorytov), in general from Theorem thm:fat with Corollary cor:protrusions(ii)').
+- §10.4 and Remark 11.11(a): audit 1 R4–R5 ('heuristically' restored for general random protrusions; Theorem thm:halo(b) for smooth-profile halos, with probability ≥ 0.4).
+- After Problem 13.2: audit 1 R6 (= audit 2 R1(c)): 'for C ≥ 2 and large A'.
+- §10.4 and §11.4: audit 2 R1(a), R1(b): 'when C ≥ 2' / 'for C ≥ 2 ... (Corollary cor:frames)'.
+No other change. Clean build, 39 pp.
+

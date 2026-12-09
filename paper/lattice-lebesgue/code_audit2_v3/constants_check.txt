@@ -1,0 +1,146 @@
+== Lemma 9.6 (window sums), used throughout Section 11
+[OK] (a) sum bh^2 = 16L/3 at L=8  42.666665 vs 42.666667
+[OK] (d) sum m(j/L)|j| <= 14 L^2 at L=8  12.9622 L^2 (+tail)
+[OK]     sum bh^2 |j| <= 14 L^2 at L=8  8.9868 L^2
+[OK] (e) sum m(j/L) j^2 <= 47 L^3 at L=8  43.8133 L^3 (+tail)
+[OK] (a) sum bh^2 = 16L/3 at L=16  85.333331 vs 85.333333
+[OK] (d) sum m(j/L)|j| <= 14 L^2 at L=16  12.9678 L^2 (+tail)
+[OK]     sum bh^2 |j| <= 14 L^2 at L=16  8.9888 L^2
+[OK] (e) sum m(j/L) j^2 <= 47 L^3 at L=16  43.8229 L^3 (+tail)
+[OK] (a) sum bh^2 = 16L/3 at L=64  341.333323 vs 341.333333
+[OK] (d) sum m(j/L)|j| <= 14 L^2 at L=64  12.9689 L^2 (+tail)
+[OK]     sum bh^2 |j| <= 14 L^2 at L=64  8.9894 L^2
+[OK] (e) sum m(j/L) j^2 <= 47 L^3 at L=64  43.8242 L^3 (+tail)
+
+== Lemma 11.1: Pi <= 16/3
+[OK] sum_k w^2 = (16/3)^2 L1L2 and (16/3)^2 <= 28.45  (16/3)^2 = 28.4444
+
+== Lemma 11.5 / Theorem 11.6 / Corollary 11.7
+[OK] Lambda=1, c0=5.333: A=2 >= 2 and 28*Lambda*2^-A <= c0^2/4  
+[OK] Lambda=1, c0=1: A=7 >= 2 and 28*Lambda*2^-A <= c0^2/4  
+[OK] Lambda=1, c0=0.1: A=14 >= 2 and 28*Lambda*2^-A <= c0^2/4  
+[OK] Lambda=1, c0=0.01: A=21 >= 2 and 28*Lambda*2^-A <= c0^2/4  
+[OK] Lambda=2, c0=5.333: A=3 >= 2 and 28*Lambda*2^-A <= c0^2/4  
+[OK] Lambda=2, c0=1: A=8 >= 2 and 28*Lambda*2^-A <= c0^2/4  
+[OK] Lambda=2, c0=0.1: A=15 >= 2 and 28*Lambda*2^-A <= c0^2/4  
+[OK] Lambda=2, c0=0.01: A=22 >= 2 and 28*Lambda*2^-A <= c0^2/4  
+[OK] Lambda=5, c0=5.333: A=5 >= 2 and 28*Lambda*2^-A <= c0^2/4  
+[OK] Lambda=5, c0=1: A=10 >= 2 and 28*Lambda*2^-A <= c0^2/4  
+[OK] Lambda=5, c0=0.1: A=16 >= 2 and 28*Lambda*2^-A <= c0^2/4  
+[OK] Lambda=5, c0=0.01: A=23 >= 2 and 28*Lambda*2^-A <= c0^2/4  
+[OK] c0 <= 16/3 < 8 (case d < 2^{-b-2} in Lemma 11.5(b))  
+[OK] |A_b| <= 4K(1+4/c0): ratio rhs/lhs = 7.0000 = 4(1+4/c0) = 7.0000  
+[OK] |A_b| <= 4K(1+4/c0): ratio rhs/lhs = 36.0000 = 4(1+4/c0) = 36.0000  
+[OK] Cor 11.7 c=0.01, K=0.5: 2A-1+8K'(1+4/c0) <= Gamma  3249.000 <= 3249.190
+[OK] Cor 11.7 c=0.01, K=1: 2A-1+8K'(1+4/c0) <= Gamma  3249.000 <= 3249.190
+[OK] Cor 11.7 c=0.01, K=4: 2A-1+8K'(1+4/c0) <= Gamma  12873.000 <= 12873.190
+[OK] Cor 11.7 c=0.01, K=10: 2A-1+8K'(1+4/c0) <= Gamma  32121.000 <= 32121.190
+[OK] Cor 11.7 c=0.1, K=0.5: 2A-1+8K'(1+4/c0) <= Gamma  355.000 <= 355.902
+[OK] Cor 11.7 c=0.1, K=1: 2A-1+8K'(1+4/c0) <= Gamma  355.000 <= 355.902
+[OK] Cor 11.7 c=0.1, K=4: 2A-1+8K'(1+4/c0) <= Gamma  1339.000 <= 1339.902
+[OK] Cor 11.7 c=0.1, K=10: 2A-1+8K'(1+4/c0) <= Gamma  3307.000 <= 3307.902
+[OK] Cor 11.7 c=1.0, K=0.5: 2A-1+8K'(1+4/c0) <= Gamma  53.000 <= 54.615
+[OK] Cor 11.7 c=1.0, K=1: 2A-1+8K'(1+4/c0) <= Gamma  53.000 <= 54.615
+[OK] Cor 11.7 c=1.0, K=4: 2A-1+8K'(1+4/c0) <= Gamma  173.000 <= 174.615
+[OK] Cor 11.7 c=1.0, K=10: 2A-1+8K'(1+4/c0) <= Gamma  413.000 <= 414.615
+[OK] Cor 11.7 c=5.0, K=0.5: 2A-1+8K'(1+4/c0) <= Gamma  19.400 <= 19.727
+[OK] Cor 11.7 c=5.0, K=1: 2A-1+8K'(1+4/c0) <= Gamma  19.400 <= 19.727
+[OK] Cor 11.7 c=5.0, K=4: 2A-1+8K'(1+4/c0) <= Gamma  62.600 <= 62.927
+[OK] Cor 11.7 c=5.0, K=10: 2A-1+8K'(1+4/c0) <= Gamma  149.000 <= 149.327
+[OK] Cor 11.7: (N-1)/sqrt2 >= 64 iff N >= 92  N=91: 63.640, N=92: 64.347
+[OK] n_N = floor(log2 N) - 2 <= log2 N, and >= log2 N - 3, at N=8  n_N=1
+[OK] n_N = floor(log2 N) - 2 <= log2 N, and >= log2 N - 3, at N=9  n_N=1
+[OK] n_N = floor(log2 N) - 2 <= log2 N, and >= log2 N - 3, at N=15  n_N=1
+[OK] n_N = floor(log2 N) - 2 <= log2 N, and >= log2 N - 3, at N=16  n_N=2
+[OK] n_N = floor(log2 N) - 2 <= log2 N, and >= log2 N - 3, at N=1000  n_N=7
+[OK] n_N = floor(log2 N) - 2 <= log2 N, and >= log2 N - 3, at N=1048577  n_N=18
+
+== Theorem 11.9 / Corollary 11.10 (random halos)
+[OK] far centres: 2*6.485 = 12.97, 12.97*8 = 103.76 <= 104  
+[OK] hat beta(xi) <= 6.485 xi^-2  
+[OK] sum_{j>N} j^-2 <= 1/N (N >= 1)  
+[OK] smooth part: sqrt(2*16*47/3) <= 22.4  sqrt(2*250.667) = 22.3905
+[OK] Hoeffding exponent 2*14.23/28.45 >= 1 (so each event has prob <= 1/(2 calN))  1.000351
+[OK] Bernstein + net: 3 pi N / M <= 1/2 for M = ceil(6 pi N)  
+[OK] 4 calN <= N^6 for N >= 2^12 (checked 4096..69999 and log-spaced to 1e15)  max of ln(4calN) - 6 ln N = -0.4943
+     (at N=4095: ln(4calN) - 6 ln N = -0.4939)
+[OK] 6*14.23 = 85.38 and 2 sqrt2 sqrt(85.38) <= 26.2  26.1350
+[OK] 4 sqrt(pi) < 7.1  7.0898
+[OK] sigma/2 - 11.1 <= m - 4 when m >= sigma/2 - 7.1; 4 e^-4 < 0.08  0.0733
+[OK] 1 - 1/2 - 0.08 > 0.4  
+[OK] sigma >= sigma_phi N / sqrt2 and 1/(2 sqrt2) > 1/4  
+[OK] fourth moment: 3 s^4 + s^2 <= 4 s^4 iff s^2 >= 1; Holder gives E|F| >= s^3/(2 s^2)  
+[OK] Cor 11.10: (2*26.2)^2 = 2745.76 <= 2746  2745.76
+[OK] Cor 11.10: pairs with given max{a,b} <= 2 n_N at N=8  1 <= 2
+[OK] Cor 11.10: pairs with given max{a,b} <= 2 n_N at N=64  7 <= 8
+[OK] Cor 11.10: pairs with given max{a,b} <= 2 n_N at N=1048576  35 <= 36
+[OK] Cor 11.10: #{a,b>=3, a+b<=T} <= T^2/2 at T=5.5  0 <= 15.12
+[OK] Cor 11.10: #{a,b>=3, a+b<=T} <= T^2/2 at T=6  1 <= 18.00
+[OK] Cor 11.10: #{a,b>=3, a+b<=T} <= T^2/2 at T=7.3  3 <= 26.64
+[OK] Cor 11.10: #{a,b>=3, a+b<=T} <= T^2/2 at T=12  28 <= 72.00
+[OK] Cor 11.10: #{a,b>=3, a+b<=T} <= T^2/2 at T=30.7  325 <= 471.25
+
+== Lemma 11.13 / Theorem 11.15 (unions of convex sets)
+[OK] Steinhagen planar: 2 sqrt(3 rho' D) + 1 <= 4 sqrt(rho' D) + 1  
+[OK] X >= 100 forces m(X+2) <= 1.02 m X  
+[OK] 4.08 * (2 sqrt2)^(1/2) < 6.87  6.86171
+[OK] 64 * 6.87 <= 440 <= 500  439.68
+[OK] m=1: N0^(3 beta/2) = (500 m sqrt C)^6 (exponent 6.000000) and 4/beta = 36 = 4*3^(m+1)  
+[OK] m=1: C0^2/12 * beta^2/16 = C0^2/(1728*9^m)  
+[OK] m=2: N0^(3 beta/2) = (500 m sqrt C)^6 (exponent 6.000000) and 4/beta = 108 = 4*3^(m+1)  
+[OK] m=2: C0^2/12 * beta^2/16 = C0^2/(1728*9^m)  
+[OK] m=3: N0^(3 beta/2) = (500 m sqrt C)^6 (exponent 6.000000) and 4/beta = 324 = 4*3^(m+1)  
+[OK] m=3: C0^2/12 * beta^2/16 = C0^2/(1728*9^m)  
+[OK] m=4: N0^(3 beta/2) = (500 m sqrt C)^6 (exponent 6.000000) and 4/beta = 972 = 4*3^(m+1)  
+[OK] m=4: C0^2/12 * beta^2/16 = C0^2/(1728*9^m)  
+[OK] m=5: N0^(3 beta/2) = (500 m sqrt C)^6 (exponent 6.000000) and 4/beta = 2916 = 4*3^(m+1)  
+[OK] m=5: C0^2/12 * beta^2/16 = C0^2/(1728*9^m)  
+[OK] m=6: N0^(3 beta/2) = (500 m sqrt C)^6 (exponent 6.000000) and 4/beta = 8748 = 4*3^(m+1)  
+[OK] m=6: C0^2/12 * beta^2/16 = C0^2/(1728*9^m)  
+[OK] exponent identity rho_k/(N rho_{k+1})^(1/2) = N^(3^(k-1) beta/2) (checked for all m<=6, k<=m+1)  
+[OK] X = 4 (rho' D)^(1/2) >= 100 once N >= 221 (N0 >= 500^36)  
+
+== Theorem 11.17 (rectilinear sets)
+[OK] m=2: log2(M/eps) = 26 + log2(m-1)  26.0000
+[OK] m=2: ceil(log2(M/eps)) <= 27 + log2(m-1)  
+[OK] m=3: log2(M/eps) = 26 + log2(m-1)  27.0000
+[OK] m=3: ceil(log2(M/eps)) <= 27 + log2(m-1)  
+[OK] m=5: log2(M/eps) = 26 + log2(m-1)  28.0000
+[OK] m=5: ceil(log2(M/eps)) <= 27 + log2(m-1)  
+[OK] m=17: log2(M/eps) = 26 + log2(m-1)  30.0000
+[OK] m=17: ceil(log2(M/eps)) <= 27 + log2(m-1)  
+[OK] m=100: log2(M/eps) = 26 + log2(m-1)  32.6294
+[OK] m=100: ceil(log2(M/eps)) <= 27 + log2(m-1)  
+[OK] 28.04 (1 + 3*2^-11) * 16/3 <= 149.8  149.7657
+[OK] (32/3) 2^-18 + 299.6 * 2^-24 < 5.86e-5  5.854766e-05
+[OK] sqrt(5.86e-5) < 0.00766  0.007655
+[OK] (0.0174 - 0.00766)/4 > 0.00243  0.002435
+[OK] 0.00243/(4 ln^2 2) > 0.00126  0.001264
+[OK] 0.00243/ln^2 2 > 0.0050  0.005058
+[OK] Lemma 9.3: 0.1321^2 > tau_0 = 0.0174  0.017450
+[OK] Cor 11.18: 0.0174 - 0.00766 > 0.0097 and 1/(4 ln^2 2) > 0.52  0.52034
+
+== Remark 11.8(c) (C = 1)
+[OK] 16*2/(3*3e5) < 3.6e-5  3.5556e-05
+[OK] 302*(4.9e-3)^3 < 3.6e-5 (outer part, Cor 9.8)  3.5530e-05
+[OK] 3.4e-3 < 4.9e-3/sqrt2  0.00346
+[OK] 0.0174 - sqrt(7.2e-5) > 0.0089  0.008915
+
+== Remark 11.8(b) (octagons, 1 < C < 3/2)
+[OK] C=1.01, N=8: c-H = -(C-1)(N-1), c+H = C(N-1)  
+[OK] C=1.01, N=9: c-H = -(C-1)(N-1), c+H = C(N-1)  
+[OK] C=1.01, N=64: c-H = -(C-1)(N-1), c+H = C(N-1)  
+[OK] C=1.01, N=101: c-H = -(C-1)(N-1), c+H = C(N-1)  
+[OK] C=1.2, N=8: c-H = -(C-1)(N-1), c+H = C(N-1)  
+[OK] C=1.2, N=9: c-H = -(C-1)(N-1), c+H = C(N-1)  
+[OK] C=1.2, N=64: c-H = -(C-1)(N-1), c+H = C(N-1)  
+[OK] C=1.2, N=101: c-H = -(C-1)(N-1), c+H = C(N-1)  
+[OK] C=1.49, N=8: c-H = -(C-1)(N-1), c+H = C(N-1)  
+[OK] C=1.49, N=9: c-H = -(C-1)(N-1), c+H = C(N-1)  
+[OK] C=1.49, N=64: c-H = -(C-1)(N-1), c+H = C(N-1)  
+[OK] C=1.49, N=101: c-H = -(C-1)(N-1), c+H = C(N-1)  
+
+== Remark 11.19 (thin frame)
+[OK] (N+1)/(N^(1-eta)+1) >= N^eta/2  
+
+ALL OK
