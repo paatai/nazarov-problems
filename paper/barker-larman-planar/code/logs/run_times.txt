@@ -1,0 +1,12 @@
+hp_gn_coeffs_d0.3_M256.txt       N=1800  s=0.04  t=0.15  prec=512  exit=0 wall=57.5s
+hp_gn_coeffs_d0.12_M256.txt      N=600   s=0.18  t=0.25  prec=512  exit=0 wall=24.2s
+hp_gn_coeffs_d0.35_M256.txt      N=3000  s=0.02  t=0.15  prec=512  exit=0 wall=108.0s
+hp_gn_coeffs_d0.2_M256.txt       N=700   s=0.15  t=0.25  prec=512  exit=0 wall=27.1s
+hp_gn_coeffs_d0.08_M256.txt      N=600   s=0.2   t=0.25  prec=512  exit=0 wall=24.1s
+hp_gn_coeffs_d0.25_M256.txt      N=700   s=0.12  t=0.25  prec=512  exit=0 wall=27.8s
+hp_gn_coeffs_d0.08_M128.txt      N=480   s=0.15  t=0.25  prec=320  exit=0 wall=7.5s
+hp_gn_coeffs_d0.25_M128.txt      N=440   s=0.1   t=0.25  prec=320  exit=0 wall=7.2s
+hp_gn_coeffs_d0.12_M128.txt      N=480   s=0.15  t=0.25  prec=320  exit=0 wall=7.6s
+hp_gn_coeffs_d0.2_M128.txt       N=380   s=0.15  t=0.25  prec=320  exit=0 wall=6.6s
+hp_gn_coeffs_d0.3_M128.txt       N=1100  s=0.04  t=0.15  prec=320  exit=0 wall=12.9s
+hp_gn_coeffs_d0.35_M128.txt      N=1900  s=0.02  t=0.15  prec=320  exit=0 wall=23.9s

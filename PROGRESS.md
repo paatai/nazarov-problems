@@ -745,3 +745,4 @@
 - 2026-12-08 16:36 PT — bilipschitz-factorization (N082): both confirmations of revision 2 PASS → paper FINAL (14 pp.). 84 final papers.
 - 2026-12-08 16:39 PT — rademacher-exponent (N080): paper version 2 (25 pp.; κ* ≤ 3); two independent paper audits launched.
 - 2026-12-08 16:47 PT — mini-observations: version 2 (correction) pointing to the N231 and N146 standalone papers; two correction audits launched.
+- 2026-12-08 16:52 PT — barker-larman-planar (N116): paper drafted (14 pp., rigidity near odd discs and rigorous near-counterexamples); two independent paper audits launched.

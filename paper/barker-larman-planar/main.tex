@@ -1,0 +1,565 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={The planar Barker--Larman problem: rigidity near odd discs and rigorous near-counterexamples},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\newtheorem{problem}{Problem}
+\theoremstyle{definition}
+\newtheorem{definition}[equation]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+
+\theoremstyle{plain}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{thmL}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+\newtheorem{innercor}{Corollary}
+\newenvironment{corL}[1]{\renewcommand\theinnercor{#1}\innercor}{\endinnercor}
+\theoremstyle{definition}
+\newtheorem{innerprob}{Problem}
+\newenvironment{probL}[1]{\renewcommand\theinnerprob{#1}\innerprob}{\endinnerprob}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rt}{\tilde r}
+\newcommand{\sh}{\hat\sigma}
+\newcommand{\auditonly}{\textup{(\textdagger)}}
+\DeclareMathOperator{\rot}{rot}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\Imag}{Im}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\intr}{int}
+\DeclareMathOperator{\length}{length}
+
+\begin{document}
+
+\title[The planar Barker--Larman problem]{The planar Barker--Larman problem: rigidity near odd discs and rigorous near-counterexamples}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\subjclass[2020]{Primary 52A10; Secondary 37E10, 52A40, 65G20}
+\keywords{Convex bodies, non-central sections, Barker--Larman problem, Poncelet map, circle homeomorphisms, rotation number, computer-assisted proof, ball arithmetic}
+
+\begin{abstract}
+The planar case of a question of Barker and Larman asks whether two convex bodies that contain the unit disc $B$ in their interiors and cut chords of equal length from every line tangent to the unit circle must coincide. The question is open, even for bodies close to a disc. We study it through the Poncelet map of a body, the circle homeomorphism that follows the chords of the body from one tangent line to the next. If two distinct bodies have equal tangent chords, then their Poncelet maps have the same rotation number $p/N$ with $N$ even and $N\ge4$, the difference of the two tangent-length functions changes sign along every orbit, and the boundaries meet in at least $N$ connected components; the parity of $N$ is due to Barker and Larman. Near the disc $\sec(\pi p/q)B$ with $q$ odd, the number of components must be at least $\pi/(q\eta)$, where $\eta$ measures the distance to the disc; hence uniqueness holds near such discs in every class with a bounded number of boundary intersections, for instance when the radial functions differ by a trigonometric polynomial of bounded degree. The first variation of the chord function at a body with $C^1$ boundary is injective when the rotation number of its Poncelet map is irrational or has odd denominator. On the other side, we give a computer-assisted proof, in ball arithmetic, that explicit centrally symmetric, strictly convex bodies $K$ with analytic boundary near $\sqrt2B$ come extremely close to counterexamples: for one of them $1.3379B\subset K\subset1.498B$, the radial distance between $K$ and its quarter-turn rotation $R_{\pi/2}K$ is at least $0.1599$, and the chord functions of $K$ and $R_{\pi/2}K$ differ by at most $2.44\cdot10^{-90}$ at every point; five further bodies have radial distances up to $0.688$ and defects at most $9.79\cdot10^{-48}$. Consequently any stability estimate for the uniqueness question in a class containing these bodies has an extremely weak modulus. We explain what is missing for an exact counterexample. The question itself remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{subsec:question}
+For a convex body $K\subset\R^2$ and $e\in S^1$ let $\ell_K(e)$ be the length of the chord $K\cap(e^\perp+e)$ cut from $K$ by the line tangent to the unit circle at $e$. Alfonseca, Nazarov, Ryabogin and Yaskin state the following problem in their survey \cite[Section~7, Problem~5; p.~22 of the authors' preprint]{ANRY23}; we quote it verbatim.
+\begin{quote}
+\textbf{Problem 5.} ([BL]). Do there exist two convex bodies $K_1,K_2\subset\R^2$ containing the disc of radius $1$ in their interiors such that for every $e\in S^1$, $\length(K_1\cap(e^\perp+e))=\length(K_2\cap(e^\perp+e))$ but $K_1\neq K_2$?
+
+We do not know the answer to any of these questions even in a small neighborhood of the unit ball.
+\end{quote}
+Here [BL] is the paper \cite{BL01} of Barker and Larman, who posed the question in every dimension, for sections by hyperplanes tangent to a ball contained in the interiors of both bodies (see \cite[\S1]{FRSY26} and \cite[\S1]{HR26}). The problem is open: Fish, Ryabogin, Sun and Yaskin write in October 2026 that it ``remains open even in the plane'' \cite[\S1]{FRSY26}, and Haddad and Ryabogin that ``despite its simple formulation this problem remains open in general'' \cite[\S1]{HR26}.
+
+Throughout, $B$ is the closed unit disc, $\cK$ is the set of convex bodies $K\subset\R^2$ with $B\subset\intr K$, and $R_\alpha$ is the rotation by the angle $\alpha$ about the origin. The question asks whether $K\mapsto\ell_K$ is injective on $\cK$.
+
+\subsection{Previous results}\label{subsec:previous}
+\begin{itemize}
+\item \emph{One body a disc.} A planar convex body all of whose chords on the lines tangent to a disc in its interior have the same length is a disc concentric with it \cite{BL01} (as recalled in \cite[\S1]{YZ17}); according to \cite{HR26}, this case goes back to Santal\'o \cite{San51}, who also treated an analogue for convex bodies on the sphere $S^2$.
+\item \emph{Poncelet polygons and a necessary condition} \cite{BL01} (as summarized in the review Zbl~0999.52002). If the boundaries of $K_1,K_2\supset B$ each meet the unit circle in a single point and the chords cut by every tangent line have equal lengths, then $K_1=K_2$. All polygons inscribed in $K$ with edges tangent to the unit circle have the same number $N(K)$ of vertices, and in a counterexample $N(K_1)=N(K_2)$ is even; Barker and Larman credit the area argument behind the parity to C.~A.~Rogers.
+\item \emph{Variants} \cite{BL01} (as summarized in \cite[\S1]{HR26} and \cite[\S\S1, 6]{FRSY26}). In dimension~$2$ the bodies coincide if the chords agree on all lines at distance between $1-\eps$ and $1$ from the origin; a similar result holds in odd dimensions; for sections by planes of codimension larger than~$1$ the problem has a positive answer.
+\item \emph{Special classes.} Polytopes in $\R^n$ are determined by their non-central sections \cite{Yas11}. In $\R^2$ the answer is positive if the chord condition holds for two discs, neither contained in the other \cite{YZ17}. A polygon is determined by the lengths of its sections by lines supporting a piecewise-analytic hedgehog in its interior \cite{Mat26}.
+\item \emph{Many distances.} Let $K,L\subset\R^n$, $n\ge2$, contain the origin in their interiors, and let $a$ be the radius of the largest disc or ball centred at the origin and contained in $K\cap L$. If $\operatorname{vol}_{n-1}(K\cap\{x\cdot\theta=t\})=\operatorname{vol}_{n-1}(L\cap\{x\cdot\theta=t\})$ for all $\theta\in S^{n-1}$ and all $t$ in an infinite set $T\subset(-a,a)$ with an accumulation point in $(-a,a)$, then $K=L$ \cite[Theorem~6.2]{FRSY26}; this answers a question of Barker and Larman, who had proved it in odd dimensions.
+\item \emph{Higher dimensions.} A symmetric convex body of revolution in $\R^4$ containing $B^4$ whose sections by hyperplanes tangent to $B^4$ have constant area $A$ is a ball, provided an arithmetic condition on $A$ holds \cite{HR26}. Haddad \cite{Had26} constructs approximate counterexamples in $\R^4$ to the version in which one body is a ball: symmetric convex bodies of revolution, far from balls, whose sections by hyperplanes tangent to $B^4$ have nearly constant volume; the convergence of his construction is left open. An unrefereed 2026 preprint claims an exact counterexample in $\R^3$ to the same version. In the plane this version has a positive answer by the first item, so these constructions have no planar analogue.
+\end{itemize}
+We are not aware of previous numerical or validated work on the planar problem.
+
+\subsection{Notation}\label{subsec:notation}
+Put $u(\theta)=(\cos\theta,\sin\theta)$, $v(\theta)=(\sin\theta,-\cos\theta)$, $L_\theta=\{x\in\R^2:\langle x,u(\theta)\rangle=1\}$ and $x(\theta,s)=u(\theta)+s\,v(\theta)$, so that $s\mapsto x(\theta,s)$ runs along the tangent line $L_\theta$ in the clockwise direction. For $K\in\cK$ the chord $K\cap L_\theta$ is $\{x(\theta,s):-\rt_K(\theta)\le s\le r_K(\theta)\}$ with $r_K,\rt_K>0$ (Lemma~\ref{lem:chart}); we write $\ell_K(\theta)=\ell_K(u(\theta))=r_K(\theta)+\rt_K(\theta)$, and call $r_K$ and $\rt_K$ the clockwise and counterclockwise tangent lengths. The radial function is $\rho_K(\varphi)=\max\{t\ge0:t\,u(\varphi)\in K\}$. The counterclockwise endpoint $x(\theta,-\rt_K(\theta))$ of the chord on $L_\theta$ lies on exactly one other tangent line, $L_{\sigma_K(\theta)}$, where
+\[
+\sigma_K(\theta)=\theta+2\arctan\rt_K(\theta)\pmod{2\pi}.
+\]
+This \emph{Poncelet map} $\sigma_K$ is an orientation-preserving homeomorphism of the circle $\R/2\pi\Z$ (Lemma~\ref{lem:chart}); we normalize its rotation number $\rot(\sigma_K)$ so that the rotation by $2\beta$ has rotation number $\beta/\pi$, and then $\rot(\sigma_K)\in(0,\frac12)$. For the disc $\sec\beta\,B$, $0<\beta<\frac\pi2$, one has $r\equiv\rt\equiv\tan\beta$, and $\sigma$ is the rotation by $2\beta$.
+
+\subsection{Main results}\label{subsec:results}
+\begin{thmL}{A}[two bodies with equal tangent chords]\label{thm:A}
+Let $K_1\neq K_2$ be bodies in $\cK$ with $\ell_{K_1}=\ell_{K_2}$. Then:
+\begin{enumerate}
+\item[(a)] $\rot(\sigma_{K_1})=\rot(\sigma_{K_2})=p/N$ in lowest terms, with $N$ even and $N\ge4$;
+\item[(b)] for every $\theta$ and $i\in\{1,2\}$, $\sgn(r_{K_1}-r_{K_2})(\sigma_{K_i}(\theta))=-\sgn(r_{K_1}-r_{K_2})(\theta)$;
+\item[(c)] $\partial K_1\cap\partial K_2$ has at least $N$ connected components.
+\end{enumerate}
+In particular, two bodies in $\cK$ with equal tangent chords whose boundaries meet in at most three connected components coincide.
+\end{thmL}
+
+\begin{thmL}{B}[rigidity near odd discs]\label{thm:B}
+Let $0<\beta<\frac\pi2$ and $\eta>0$.
+\begin{enumerate}
+\item[(a)] If $K\in\cK$ and $\|r_K-\tan\beta\|_\infty\le\eta$, then $|\rot(\sigma_K)-\beta/\pi|\le\eta/\pi$.
+\item[(b)] Let $\beta/\pi=p/q$ in lowest terms with $q$ odd. If $K_1\neq K_2$ in $\cK$, $\ell_{K_1}=\ell_{K_2}$ and $\|r_{K_1}-\tan\beta\|_\infty\le\eta$, then $\partial K_1\cap\partial K_2$ has at least $\pi/(q\eta)$ connected components.
+\item[(c)] Let $\beta/\pi=p/q$ in lowest terms with $q$ odd, let $d\ge1$, and let $K_1,K_2\in\cK$ with $\|r_{K_1}-\tan\beta\|_\infty\le\eta<\pi/(2dq)$ be such that $\rho_{K_1}-\rho_{K_2}$ is a trigonometric polynomial of degree at most $d$. If $\ell_{K_1}=\ell_{K_2}$, then $K_1=K_2$.
+\end{enumerate}
+\end{thmL}
+
+So uniqueness holds near $\sec(\pi p/q)B$, $q$ odd, in every class of bodies whose boundaries meet in a bounded number of components. The bound in (b) says nothing about uniqueness in a full neighbourhood of the disc, which remains open (Section~\ref{sec:open}).
+
+\begin{thmL}{C}[first variation]\label{thm:C}
+\begin{enumerate}
+\item[(i)] Let $K_t\in\cK$, $|t|<t_0$, be bodies such that $(t,\theta)\mapsto r_{K_t}(\theta)$ is $C^1$. Put $h=\partial_tr_{K_t}|_{t=0}$ and $\sigma=\sigma_{K_0}$. Then $\sigma$ is a $C^1$ diffeomorphism and
+\[
+\partial_t\ell_{K_t}\big|_{t=0}=h+(h\circ\sigma)\,\sigma'.
+\]
+\item[(ii)] Let $\sigma$ be an orientation-preserving $C^1$ diffeomorphism of the circle and $L_\sigma h=h+(h\circ\sigma)\sigma'$ for $h\in C(S^1)$. If $\rot(\sigma)$ is irrational, or $\rot(\sigma)=p/N$ in lowest terms with $N$ odd, then $\ker L_\sigma=\{0\}$. If $\rot(\sigma)=p/N$ in lowest terms with $N$ even, then $\ker L_\sigma\neq\{0\}$ if and only if $\sigma^N=\mathrm{id}$ on a non-empty open arc.
+\item[(iii)] At the disc $\sec\beta\,B$, $\ker L_\sigma=\{h:h(\theta+2\beta)=-h(\theta)\}$. It is $\{0\}$ unless $\beta/\pi=p/q$ in lowest terms with $q$ even, and then it consists of the continuous $h$ whose Fourier coefficients $\hat h(m)$ vanish unless $m\equiv q/2\pmod q$.
+\end{enumerate}
+\end{thmL}
+
+So the first variation of $K\mapsto\ell_K$ is injective at every body with $C^1$ boundary whose Poncelet map has irrational or odd-denominator rotation number. This is an infinitesimal statement: $L_\sigma$ has no bounded inverse in general, and the rotation number is not stable under perturbation.
+
+The last result concerns twelve bodies $K_{\delta,M}$, one for each $\delta\in\{0.08,0.12,0.2,0.25,0.3,0.35\}$ and $M\in\{128,256\}$, defined by
+\[
+K_{\delta,M}=\{t\,u(\varphi):0\le t\le\rho_{\delta,M}(\varphi)\},\qquad\rho_{\delta,M}(\varphi)=\sum_{k=0,2,4,\dots,M}c_k^{(\delta,M)}\cos k\varphi,
+\]
+where the $c_k^{(\delta,M)}$ are the decimal numbers, with $92$ ($M=128$) or $148$ ($M=256$) significant digits, listed in the file \texttt{code/data/hp\_gn\_coeffs\_d$\delta$\_M$M$.txt} that accompanies this paper; $c_2^{(\delta,M)}$ is the binary64 number nearest to $\delta$.
+
+\begin{thmL}{D}[rigorous near-counterexamples; computer-assisted]\label{thm:D}
+For each of the twelve pairs $(\delta,M)$, the body $K=K_{\delta,M}$ is symmetric in both coordinate axes, hence centrally symmetric, and strictly convex with real-analytic boundary; it satisfies $r_{\rm in}B\subset K\subset r_{\rm out}B$, $\|\rho_K-\rho_{R_{\pi/2}K}\|_\infty\ge g$ and
+\[
+\sup_{\theta\in\R}\big|\ell_K(\theta)-\ell_{R_{\pi/2}K}(\theta)\big|\le\eps_{\delta,M},
+\]
+with $r_{\rm in}>1$, $r_{\rm out}$, $g>0$ and $\eps_{\delta,M}$ as in Table~\ref{tab:bodies}. In particular $K\in\cK$ and $K\neq R_{\pi/2}K$. For $(\delta,M)=(0.08,256)$: $1.3379B\subset K\subset1.498B$, $\|\rho_K-\rho_{R_{\pi/2}K}\|_\infty\ge0.1599$ and $\sup_\theta|\ell_K-\ell_{R_{\pi/2}K}|\le2.44\cdot10^{-90}$.
+\end{thmL}
+
+\begin{table}[ht]
+\caption{The bodies of Theorem~\ref{thm:D}. The columns $r_{\rm in}$, $r_{\rm out}$, $\kappa$ and $g$ hold for both $M=128$ and $M=256$; $\kappa$ is a lower bound for $\rho^2+2\rho'^2-\rho\rho''$, which gives strict convexity (Lemma~\ref{lem:convex}).}\label{tab:bodies}
+\centering
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$\delta$ & $r_{\rm in}$ & $r_{\rm out}$ & $\kappa$ & $g$ & $\eps_{\delta,128}$ & $\eps_{\delta,256}$\\
+\midrule
+0.08 & 1.33797 & 1.49800 & 1.40171 & 0.15999 & $3.29\cdot10^{-57}$ & $2.44\cdot10^{-90}$\\
+0.12 & 1.30264 & 1.54273 & 1.15606 & 0.23999 & $3.30\cdot10^{-55}$ & $2.79\cdot10^{-86}$\\
+0.20 & 1.23725 & 1.63810 & 0.74095 & 0.40020 & $9.42\cdot10^{-43}$ & $1.80\cdot10^{-72}$\\
+0.25 & 1.20012 & 1.70212 & 0.52416 & 0.49943 & $2.15\cdot10^{-33}$ & $1.82\cdot10^{-59}$\\
+0.30 & 1.16926 & 1.77410 & 0.51273 & 0.58843 & $1.77\cdot10^{-34}$ & $2.87\cdot10^{-56}$\\
+0.35 & 1.13634 & 1.84434 & 0.30593 & 0.68846 & $1.11\cdot10^{-27}$ & $9.79\cdot10^{-48}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The proof (Section~\ref{sec:cap}) uses $320$- and $512$-bit ball arithmetic; all twelve certificates together take about three minutes on two processor cores. For the two bodies with $\delta=0.08$ we also give an independent second certificate by a different method, with two interval libraries; it gives the sharper bound $2.73\cdot10^{-91}$ for $M=256$ and shows that the supremum is at least $2.717\cdot10^{-91}$ (Section~\ref{subsec:independent}).
+
+\begin{corL}{E}[weak stability]\label{cor:E}
+Let $\mathcal C$ be the class of centrally symmetric, strictly convex bodies with real-analytic boundary and $1.2B\subset K\subset2B$. Let $\omega:[0,\infty)\to[0,\infty)$ be nondecreasing, and suppose that $\|\rho_{K_1}-\rho_{K_2}\|_\infty\le\omega(\|\ell_{K_1}-\ell_{K_2}\|_\infty)$ for all $K_1,K_2\in\mathcal C$. Then
+\[
+\omega(2.44\cdot10^{-90})\ge0.1599,\quad\omega(2.79\cdot10^{-86})\ge0.2399,\quad\omega(1.80\cdot10^{-72})\ge0.4002,\quad\omega(1.82\cdot10^{-59})\ge0.4994.
+\]
+In particular, $\omega(\eps)=C\eps^{1/4}$ requires $C\ge4\cdot10^{21}$, and $\omega(\eps)=C\eps$ requires $C\ge6.5\cdot10^{88}$.
+\end{corL}
+
+These finitely many bodies do not exclude a logarithmic modulus such as $\omega(\eps)=C/\log(1/\eps)$; they only force $C\ge67.5$.
+
+\subsection{Credit, novelty and verification}\label{subsec:credit}
+The chord map of Lemma~\ref{lem:chart}(e), its area preservation and the parity of $N$ in Theorem~\ref{thm:A}(a) are due to Barker and Larman \cite{BL01}, who credit the area argument to C.~A.~Rogers; Theorem~\ref{thm:A} reproves and slightly extends their Lemma~2, and the rest of Lemma~\ref{lem:chart} is standard. The equality of the rotation numbers and the count of $N$ components may be implicit in their proof; we could not consult its full text, and the statements we attribute to \cite{BL01} follow the summaries cited above. The last sentence of Theorem~\ref{thm:A} is known in substance. Theorem~\ref{thm:C}(iii) is the classical linearization at a disc: after the substitution $f(\theta)=h(\theta+\beta)$ the operator reads $f\mapsto f(\theta+\beta)+f(\theta-\beta)$, with multiplier $2\cos(m\beta)$. Arithmetic conditions on an angle also govern the four-dimensional results of \cite{HR26} and \cite{Had26}. As far as we can tell, the following are new: the kernel statement of Theorem~\ref{thm:C}(ii) for general bodies, Theorem~\ref{thm:B}(b)--(c), and the rigorous planar near-counterexamples of Theorem~\ref{thm:D} with Corollary~\ref{cor:E}.
+
+Theorems~\ref{thm:A}--\ref{thm:C} were checked by two independent verification passes: an adversarial audit, and a blind reconstruction of the proofs from the statements alone. Theorem~\ref{thm:D} was checked by an adversarial audit of the certificate, which reran the six certificates with $M=256$ and checked the logs of the six with $M=128$, produced by the same program, and, for the two bodies with $\delta=0.08$, by an independent re-certification with separately written code (Section~\ref{subsec:independent}); all twelve certificates were rerun for this paper (Section~\ref{subsec:reproduce}). Corollary~\ref{cor:E} follows directly from Theorem~\ref{thm:D}. Statements and remarks marked~\auditonly{} were checked by the adversarial audit only. They are included for orientation, and nothing else in the paper depends on them.
+
+\subsection{Organization}
+Section~\ref{sec:chart} sets up tangent-line coordinates, the Poncelet map and the chord map. Sections~\ref{sec:A}, \ref{sec:B} and~\ref{sec:C} prove Theorems~\ref{thm:A}, \ref{thm:B} and~\ref{thm:C}. Section~\ref{sec:cap} contains the computer-assisted proof of Theorem~\ref{thm:D}, every error bound it uses, the independent re-certification and instructions for reproducing it, and the proof of Corollary~\ref{cor:E}. Section~\ref{sec:gap} discusses what an exact counterexample would require, and Section~\ref{sec:open} lists open problems.
+
+\section{Tangent-line coordinates, the Poncelet map and the chord map}\label{sec:chart}
+
+\begin{lemma}[two tangent lines]\label{lem:two}
+For $\theta,s\in\R$ we have $x(\theta,s)=\sec(a)\,u(\theta-a)$ with $a=\arctan s$; so $|x(\theta,s)|^2=1+s^2$, and $x(\theta,s)$ has polar angle $\theta-\arctan s$. Every $x\in\R^2$ with $|x|>1$ lies on exactly two tangent lines: if $x=|x|u(\varphi)$ and $\alpha=\arccos(1/|x|)\in(0,\frac\pi2)$, then $x=x(\varphi+\alpha,\tan\alpha)=x(\varphi-\alpha,-\tan\alpha)$.
+\end{lemma}
+
+\begin{proof}
+$u(\theta)+\tan a\,v(\theta)=\sec a\,(\cos a\cos\theta+\sin a\sin\theta,\ \cos a\sin\theta-\sin a\cos\theta)=\sec a\,u(\theta-a)$. If $x\in L_\theta$, then $x=x(\theta,s)$ with $s=\langle x,v(\theta)\rangle$, so $\sec(\arctan s)=|x|$ and $\theta-\arctan s\equiv\varphi\pmod{2\pi}$; hence $\arctan s=\pm\alpha$ and $\theta\equiv\varphi\pm\alpha$. Conversely both points $x(\varphi\pm\alpha,\pm\tan\alpha)$ equal $x$ by the first formula.
+\end{proof}
+
+Write $S^1=\R/2\pi\Z$. For an orientation-preserving homeomorphism $f$ of $S^1$ with a lift $\hat f:\R\to\R$ we use the following classical facts \cite[Chapter~11]{KH95}.
+\begin{enumerate}
+\item[(R1)] The limit $\lim_{k\to\infty}(\hat f^k(x)-x)/(2\pi k)$ exists and does not depend on $x$; modulo~$1$ it does not depend on the lift, and it defines $\rot(f)\in\R/\Z$. Moreover $\rot(f^k)=k\rot(f)$.
+\item[(R2)] $f$ has a periodic point if and only if $\rot(f)\in\Q/\Z$. If $\rot(f)=p/N$ in lowest terms, then $\Fix(f^N)\ne\emptyset$ and every periodic point of $f$ has least period exactly $N$.
+\item[(R3)] If $\rot(f)\notin\Q/\Z$, then $f$ has exactly one invariant Borel probability measure.
+\end{enumerate}
+
+\begin{lemma}[tangent-line chart]\label{lem:chart}
+Let $K\in\cK$.
+\begin{enumerate}
+\item[(a)] For every $\theta$ there are $r_K(\theta),\rt_K(\theta)>0$ with $K\cap L_\theta=\{x(\theta,s):-\rt_K(\theta)\le s\le r_K(\theta)\}$. For $s>0$ one has $x(\theta,s)\in K$ if and only if $s\le r_K(\theta)$, and $x(\theta,s)\in\intr K$ if and only if $s<r_K(\theta)$; for $s<0$ the same holds with $-s$ and $\rt_K(\theta)$. The functions $r_K,\rt_K$ are continuous on $S^1$ and bounded by $(\max\rho_K^2-1)^{1/2}$.
+\item[(b)] $P_K(\theta)=x(\theta,r_K(\theta))$ and $Q_K(\theta)=x(\theta,-\rt_K(\theta))$ define homeomorphisms of $S^1$ onto $\partial K$. In particular $K$ is determined by $r_K$.
+\item[(c)] $\sigma_K=P_K^{-1}\circ Q_K$ is an orientation-preserving homeomorphism of $S^1$ with the lift $\sh_K=\mathrm{id}+2\arctan\rt_K$. Moreover $r_K\circ\sigma_K=\rt_K$, $\sh_K^{-1}=\mathrm{id}-2\arctan r_K$, and $\rot(\sigma_K)\in(0,\frac12)$, computed with the lift $\sh_K$.
+\item[(d)] Let $k\ge1$. Then $r_K\in C^k$ if and only if $\partial K$ is a regular $C^k$ curve. In this case $\rt_K\in C^k$, and $\sigma_K$ is a $C^k$ diffeomorphism with $\sh_K'>0$.
+\item[(e)] \textup{(Barker--Larman's chord map.)} Let $\ell:S^1\to(0,\infty)$ be continuous. Then
+\[
+T_\ell(\theta,r)=\big(\theta+2\arctan(\ell(\theta)-r),\ \ell(\theta)-r\big)
+\]
+is a homeomorphism of $S^1\times\R$ that preserves the measure $\dd\theta\dd r$. The map $\iota(\theta,s)=x(\theta,s)$ is a homeomorphism of $S^1\times(0,\infty)$ onto $\R^2\setminus B$, and for $0<r<\ell(\theta)$ one has $\iota(T_\ell(\theta,r))=x(\theta,-(\ell(\theta)-r))$. If $\ell=\ell_K$, then $T_\ell(\theta,r_K(\theta))=(\sigma_K(\theta),r_K(\sigma_K(\theta)))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $u(\theta)\in B\subset\intr K$ and $K$ is compact and convex, $K\cap L_\theta$ is a compact segment containing $u(\theta)$ in its relative interior; this gives $r_K(\theta),\rt_K(\theta)>0$. A point of the open segment between an interior point of $K$ and a point of $K$ is interior; so the points of $L_\theta$ strictly inside the chord lie in $\intr K$, and the two endpoints lie in $\partial K$. The bound follows from $|x(\theta,s)|^2=1+s^2$. If $\theta_n\to\theta$ and $r_K(\theta_n)\to r^*$, then $x(\theta,r^*)\in K$ because $K$ is closed, so $r^*\le r_K(\theta)$; if $0<s<r_K(\theta)$, then $x(\theta,s)\in\intr K$ and hence $x(\theta',s)\in K$ for $\theta'$ near $\theta$, so $r_K(\theta')\ge s$. Thus $r_K$ is continuous, and so is $\rt_K$.
+
+(b) $P_K$ is continuous with values in $\partial K$. Every $y\in\partial K$ satisfies $|y|>1$, so by Lemma~\ref{lem:two} it can be written in exactly one way as $x(\theta,s)$ with $s>0$; by (a), $s=r_K(\theta)$. Hence $P_K$ is a continuous bijection of the compact space $S^1$ onto $\partial K$, that is, a homeomorphism. The same argument applies to $Q_K$. Finally $K$ is the convex hull of $\partial K=P_K(S^1)$.
+
+(c) By Lemma~\ref{lem:two}, $x(\theta,-s)=x(\theta+2\arctan s,s)$. With $s=\rt_K(\theta)$ and $\theta'=\theta+2\arctan\rt_K(\theta)$, the point $Q_K(\theta)\in\partial K$ lies on $L_{\theta'}$ with parameter $\rt_K(\theta)>0$, so (a) gives $r_K(\theta')=\rt_K(\theta)$ and $P_K(\theta')=Q_K(\theta)$. Thus $\sigma_K(\theta)\equiv\theta'$ and $r_K\circ\sigma_K=\rt_K$. The map $\sh_K=\mathrm{id}+2\arctan\rt_K$ is a continuous lift of the homeomorphism $\sigma_K$ with $\sh_K(\theta+2\pi)=\sh_K(\theta)+2\pi$, so it is strictly increasing; and $(\mathrm{id}-2\arctan r_K)\circ\sh_K=\mathrm{id}+2\arctan\rt_K-2\arctan(r_K\circ\sigma_K)=\mathrm{id}$. Since $2\arctan\rt_K$ is continuous with values in $(0,\pi)$, there is $c>0$ with $c\le\sh_K-\mathrm{id}\le\pi-c$, whence $\rot(\sigma_K)\in[\frac c{2\pi},\frac12-\frac c{2\pi}]$.
+
+(d) If $r_K\in C^k$, then $P_K$ is a $C^k$ parametrization of $\partial K$ with $P_K'=(r_K'-1)v+r_Ku\neq0$, because $u'=-v$, $v'=u$ and $r_K>0$. Conversely, let $\gamma$ be a regular $C^k$ parametrization of $\partial K$ and $\gamma(t_0)=P_K(\theta_0)$. The tangent line of $\partial K$ at $\gamma(t_0)$ is the unique supporting line of $K$ there, and $L_{\theta_0}$ is not a supporting line because it contains the interior point $u(\theta_0)$. Hence $\langle\gamma'(t_0),u(\theta_0)\rangle\neq0$, and the implicit function theorem applied to $\langle\gamma(t),u(\theta)\rangle=1$ gives a $C^k$ function $t(\theta)$ near $\theta_0$ with $\gamma(t(\theta))\in\partial K\cap L_\theta=\{P_K(\theta),Q_K(\theta)\}$ and $\gamma(t(\theta_0))=P_K(\theta_0)$. Since $P_K(\theta_0)\neq Q_K(\theta_0)$, continuity gives $\gamma(t(\theta))=P_K(\theta)$ near $\theta_0$, and so $r_K(\theta)=\langle\gamma(t(\theta)),v(\theta)\rangle$ is $C^k$ near $\theta_0$. The same argument applies to $\rt_K$. Then $\sh_K$ and $\sh_K^{-1}$ are $C^k$, so $\sigma_K$ is a $C^k$ diffeomorphism, and $\sh_K'>0$ because $\sh_K'\cdot((\sh_K^{-1})'\circ\sh_K)=1$ and $\sh_K$ is increasing.
+
+(e) The map $T_\ell$ is continuous with continuous inverse $(\theta',r')\mapsto(\theta'-2\arctan r',\ \ell(\theta'-2\arctan r')-r')$. It is the composition of $(\theta,r)\mapsto(\theta,\ell(\theta)-r)$, a reflection in $r$ for each fixed $\theta$, with $(\theta,r')\mapsto(\theta+2\arctan r',r')$, a translation in $\theta$ for each fixed $r'$; by Fubini's theorem both preserve $\dd\theta\dd r$. By Lemma~\ref{lem:two}, $\iota$ is a bijection with continuous inverse $x\mapsto(\varphi+\alpha,\tan\alpha)$ in the notation there, and $x(\theta,-(\ell-r))=x(\theta+2\arctan(\ell-r),\ell-r)=\iota(T_\ell(\theta,r))$ for $0<r<\ell$. If $\ell=\ell_K$, then $\ell_K-r_K=\rt_K$ and (c) gives $T_\ell(\theta,r_K(\theta))=(\sh_K(\theta),\rt_K(\theta))=(\sigma_K(\theta),r_K(\sigma_K(\theta)))$.
+\end{proof}
+
+\section{Two bodies with equal tangent chords: proof of Theorem~\ref{thm:A}}\label{sec:A}
+
+For $K_1,K_2\in\cK$ write $r_i=r_{K_i}$, $\rt_i=\rt_{K_i}$, $\sigma_i=\sigma_{K_i}$, $P_i=P_{K_i}$, and put $d=r_1-r_2$, $Z=\{\theta:d(\theta)=0\}$ and $U=S^1\setminus Z$.
+
+\begin{lemma}[sign lemma]\label{lem:sign}
+For all $K_1,K_2\in\cK$, all $\theta$ and $i\in\{1,2\}$: $\sgn(r_1-r_2)(\sigma_i(\theta))=\sgn(\rt_1-\rt_2)(\theta)$.
+\end{lemma}
+
+\begin{proof}
+Let $i=1$, $\theta'=\sigma_1(\theta)$ and $y=Q_1(\theta)=P_1(\theta')$; thus $y=x(\theta,-\rt_1(\theta))=x(\theta',r_1(\theta'))$. Applying Lemma~\ref{lem:chart}(a) to $K_2$ on the line $L_\theta$ and on the line $L_{\theta'}$, we get: $y\in\intr K_2$ if and only if $\rt_1(\theta)<\rt_2(\theta)$, if and only if $r_1(\theta')<r_2(\theta')$; and $y\in K_2$ if and only if $\rt_1(\theta)\le\rt_2(\theta)$, if and only if $r_1(\theta')\le r_2(\theta')$. So the two signs agree. For $i=2$ exchange the roles of $K_1$ and $K_2$.
+\end{proof}
+
+\begin{lemma}\label{lem:Z}
+$P_1$ maps $Z$ homeomorphically onto $\partial K_1\cap\partial K_2$.
+\end{lemma}
+
+\begin{proof}
+If $d(\theta)=0$, then $P_1(\theta)=P_2(\theta)\in\partial K_1\cap\partial K_2$. Conversely, if $y=P_1(\theta)\in\partial K_2$, then $y$ is a point of $\partial K_2$ on $L_\theta$ with parameter $r_1(\theta)>0$, so $r_1(\theta)=r_2(\theta)$ by Lemma~\ref{lem:chart}(a). Now use Lemma~\ref{lem:chart}(b).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Let $\ell=\ell_{K_1}=\ell_{K_2}$.
+
+\emph{Step 1: alternation.} Since $\rt_i=\ell-r_i$, we have $\rt_1-\rt_2=-d$, and Lemma~\ref{lem:sign} gives (b).
+
+\emph{Step 2: equal rotation numbers.} The function $d$ is continuous and not identically zero, by Lemma~\ref{lem:chart}(b). If $d(\theta)\neq0$, then $d(\sigma_1\theta)$ has the opposite sign by (b), so $Z\neq\emptyset$. By (b), $\sigma_i(Z)=Z$ and $\sigma_i(U)=U$. For $\theta\in Z$ we have $\rt_1(\theta)=\ell(\theta)-r_1(\theta)=\rt_2(\theta)$, so $\sh_1=\sh_2$ on the lift $\hat Z\subset\R$ of $Z$, which both maps preserve. Hence $\sh_1^k(\theta_0)=\sh_2^k(\theta_0)$ for $\theta_0\in\hat Z$ and all $k$, and (R1) gives $\rot(\sigma_1)=\rot(\sigma_2)$.
+
+\emph{Step 3: the lenses return.} Let $D=\{(\theta,s)\in S^1\times(0,\infty):s\text{ lies strictly between }r_1(\theta)\text{ and }r_2(\theta)\}$; by Lemma~\ref{lem:chart}(a), $\iota(D)=(\intr K_1\setminus K_2)\cup(\intr K_2\setminus K_1)$. Let $T=T_\ell$. If $(\theta,s)\in D$, say $r_2(\theta)<s<r_1(\theta)$, then $\ell(\theta)-s$ lies strictly between $\rt_1(\theta)$ and $\rt_2(\theta)$; by Lemma~\ref{lem:chart}(a) the point $x(\theta,-(\ell(\theta)-s))=\iota(T(\theta,s))$ lies in $\intr K_2\setminus K_1$, so $T(\theta,s)\in D$. The case $r_1(\theta)<s<r_2(\theta)$ is the same. Conversely, let $(\theta',s')\in D$ and $(\theta,r)=T^{-1}(\theta',s')$, so that $s'=\ell(\theta)-r$ and $\theta'=\theta+2\arctan s'$. The point $\iota(\theta',s')=x(\theta,-s')$ lies in $(\intr K_1\setminus K_2)\cup(\intr K_2\setminus K_1)$, so $s'$ lies strictly between $\rt_1(\theta)$ and $\rt_2(\theta)$, and $r=\ell(\theta)-s'$ lies strictly between $r_1(\theta)$ and $r_2(\theta)$; thus $(\theta,r)\in D$. Hence $T(D)=D$.
+
+For a component $I$ of $U$ let $D_I=\{(\theta,s)\in D:\theta\in I\}$. These sets are open, connected and pairwise disjoint, and they cover $D$; so they are the components of $D$, and $T$ permutes them. Let $T(D_I)=D_J$. For $\theta\in I$ the point $(\theta,r_1(\theta))$ lies in the closure of $D_I$, so $T(\theta,r_1(\theta))=(\sigma_1\theta,r_1(\sigma_1\theta))$ lies in the closure of $D_J$, and $\sigma_1\theta\in\bar J$. Since $\sigma_1(I)$ is a component of $U$ and $\bar J\cap U=J$, we get $\sigma_1(I)=J$. So $T(D_I)=D_{\sigma_1(I)}$.
+
+The measure of $D_I$ is $\int_I|d|\dd\theta>0$, and $D\subset S^1\times(0,\max(\max r_1,\max r_2)]$ has finite measure. As $T$ preserves measure, the sets $D_{\sigma_1^j(I)}$, $j\ge0$, all have measure $|D_I|$, so they cannot be pairwise disjoint: $\sigma_1^m(I)=I$ for some $m\ge1$. Take $m$ minimal.
+
+\emph{Step 4: rotation number, parity and count.} $I$ is an open arc, not all of $S^1$ since $Z\ne\emptyset$, and its endpoints lie in $Z$. The orientation-preserving homeomorphism $\sigma_1^m$ maps $I$ onto $I$, so it fixes the endpoints of $I$. By (R2), $\rot(\sigma_1)=p/N$ in lowest terms, the endpoints have least period $N$, and $N$ divides $m$; conversely $\sigma_1^N$ fixes both endpoints of $I$ and hence maps $I$ onto $I$, so $m=N$. The sign of $d$ is constant on $I$ and, by (b), alternates along $I,\sigma_1(I),\dots,\sigma_1^N(I)=I$; hence $N$ is even. Since $\rot(\sigma_1)\in(0,\frac12)$, $N\ne1,2$. This proves (a).
+
+The arcs $I,\sigma_1(I),\dots,\sigma_1^{N-1}(I)$ are distinct components of $U$, by the minimality of $m=N$. The complement of their union consists of $N$ closed arcs (possibly single points), each containing an endpoint of one of them, hence a point of $Z$. A connected subset of $Z$ cannot meet two of these closed arcs, because each arc of $S^1$ joining two of them contains one of the $\sigma_1^j(I)\subset U$. So $Z$ has at least $N$ components, and by Lemma~\ref{lem:Z} so has $\partial K_1\cap\partial K_2$. This proves (c), and the last sentence follows since $N\ge4$.
+\end{proof}
+
+\section{Rigidity near odd discs: proof of Theorem~\ref{thm:B}}\label{sec:B}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+(a) By Lemma~\ref{lem:chart}(c), $\rt_K=r_K\circ\sigma_K$, so also $\|\rt_K-\tan\beta\|_\infty\le\eta$. Since $\arctan$ is $1$-Lipschitz, $|\sh_K(\theta)-\theta-2\beta|=2|\arctan\rt_K(\theta)-\arctan\tan\beta|\le2\eta$ for all $\theta$. By induction $|\sh_K^k(\theta)-\theta-2k\beta|\le2k\eta$, and dividing by $2\pi k$ gives $|\rot(\sigma_K)-\beta/\pi|\le\eta/\pi$.
+
+(b) By Theorem~\ref{thm:A}(a), $\rot(\sigma_{K_1})=p'/N$ in lowest terms with $N$ even; then $p'$ is odd. The integer $p'q-pN$ is odd, since $p'q$ is odd and $pN$ is even; in particular it is non-zero, and $|p'/N-p/q|=|p'q-pN|/(qN)\ge1/(qN)$. By (a), $1/(qN)\le\eta/\pi$, that is, $N\ge\pi/(q\eta)$. Now apply Theorem~\ref{thm:A}(c).
+
+(c) Suppose $K_1\neq K_2$. A point $y$ lies in $\partial K_1\cap\partial K_2$ if and only if $y=\rho_{K_1}(\varphi)u(\varphi)=\rho_{K_2}(\varphi)u(\varphi)$ for its polar angle $\varphi$. The trigonometric polynomial $\rho_{K_1}-\rho_{K_2}$ is not identically zero and has degree at most $d$, so it has at most $2d$ zeros in $S^1$, and $\partial K_1\cap\partial K_2$ has at most $2d$ components. By (b) it has at least $\pi/(q\eta)>2d$ components, a contradiction.
+\end{proof}
+
+\begin{remark}\label{rem:evenclose}
+Every neighbourhood of $\sec\beta\,B$ contains discs $\sec\beta'\,B$ with $\beta'/\pi$ of even denominator, at which the first variation has an infinite-dimensional kernel (Theorem~\ref{thm:C}(iii)). So a uniqueness theorem in a full $C^k$-neighbourhood of $\sec(\pi p/q)B$ cannot come from the linearization at the disc alone, and some restriction of the class, as in Theorem~\ref{thm:B}(c), is natural for a statement of this kind.
+\end{remark}
+
+\section{The first variation: proof of Theorem~\ref{thm:C}}\label{sec:C}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}(i)]
+Write $R(t,\theta)=r_{K_t}(\theta)$ and $\sh_t=\sh_{K_t}$. Each $R(t,\cdot)$ is $C^1$, so by Lemma~\ref{lem:chart}(d) each $\sigma_{K_t}$ is a $C^1$ diffeomorphism. The map $\phi_t(s)=s-2\arctan R(t,s)$ is $C^1$ in $(t,s)$; by Lemma~\ref{lem:chart}(c) it is the increasing homeomorphism $\sh_t^{-1}$ of $\R$, and $\partial_s\phi_0>0$ everywhere because $\sigma=\sigma_{K_0}$ is a $C^1$ diffeomorphism. Fix $\theta$. The implicit function theorem, applied to $\phi_t(s)=\theta$ at $(0,\sh_0(\theta))$, shows that $t\mapsto\sh_t(\theta)$ is $C^1$ near $t=0$, with
+\[
+\partial_t\sh_t(\theta)\big|_{t=0}=-\frac{\partial_t\phi_t(\sh_0\theta)|_{t=0}}{\phi_0'(\sh_0\theta)}=\frac{2h(\sigma\theta)}{1+r(\sigma\theta)^2}\,\sigma'(\theta),
+\]
+where $r=r_{K_0}$ and $\sigma'(\theta)=1/\phi_0'(\sh_0\theta)$. Since $\rt_{K_t}=r_{K_t}\circ\sigma_{K_t}$, we have $\ell_{K_t}(\theta)=R(t,\theta)+R(t,\sh_t(\theta))$, and the chain rule gives
+\[
+\partial_t\ell_{K_t}(\theta)\big|_{t=0}=h(\theta)+h(\sigma\theta)+r'(\sigma\theta)\,\frac{2h(\sigma\theta)}{1+r(\sigma\theta)^2}\,\sigma'(\theta)=h(\theta)+h(\sigma\theta)\,\sigma'(\theta),
+\]
+because $2r'/(1+r^2)=1-\phi_0'$ and $\phi_0'(\sigma\theta)\sigma'(\theta)=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}(ii)]
+Let $h\in\ker L_\sigma$, so that $h(\theta)=-h(\sigma\theta)\sigma'(\theta)$, and let $\mu=h\dd\theta$. For $f\in C(S^1)$, substituting $\varphi=\sigma(\theta)$,
+\[
+\int f\circ\sigma\dd\mu=-\int f(\sigma\theta)\,h(\sigma\theta)\,\sigma'(\theta)\dd\theta=-\int f\dd\mu,
+\]
+that is, $\sigma_*\mu=-\mu$. Hence $\sigma_*|\mu|=|\mu|$ and $\sigma^2_*\mu=\mu$; in particular $\mu(S^1)=-\mu(S^1)=0$.
+
+\emph{Irrational rotation number.} Then $\rot(\sigma^2)=2\rot(\sigma)$ is irrational, and by (R3) $\sigma^2$ has a unique invariant probability measure $\nu$. Since $\sigma^2_*$ maps the Jordan decomposition $\mu=\mu^+-\mu^-$ to a Jordan decomposition of $\sigma^2_*\mu=\mu$, both $\mu^\pm$ are $\sigma^2$-invariant, so $\mu^\pm=c_\pm\nu$. From $\mu(S^1)=0$ we get $c_+=c_-$, so $\mu=0$ and $h=0$.
+
+\emph{Rational rotation number $p/N$.} We first show that $|\mu|$ is carried by $\Fix(\sigma^N)$, which is non-empty by (R2). Let $J$ be a component of $S^1\setminus\Fix(\sigma^N)$. Then $\sigma^N$ fixes the endpoints of $J$, maps $J$ onto itself, and has no fixed point in $J$; replacing $\sigma^N$ by its inverse if necessary, $\sigma^N(x)>x$ for $x\in J$ in the order of $J$. For $x\in J$ the points $x_k=\sigma^{Nk}(x)$, $k\in\Z$, increase and tend to the endpoints of $J$ as $k\to\pm\infty$ (a limit would be a fixed point of $\sigma^N$ in $J$), so $J$ is the disjoint union of the arcs $[x_k,x_{k+1})=\sigma^{Nk}([x_0,x_1))$. These arcs have equal $|\mu|$-measure because $|\mu|$ is $\sigma$-invariant, and $|\mu|$ is finite, so $|\mu|(J)=0$. Hence $|\mu|(S^1\setminus\Fix(\sigma^N))=0$, and for $f\in C(S^1)$, since $f\circ\sigma^N=f$ on $\Fix(\sigma^N)$,
+\[
+\int f\dd\mu=\int f\circ\sigma^N\dd\mu=\int f\dd(\sigma^N_*\mu)=(-1)^N\int f\dd\mu.
+\]
+If $N$ is odd, then $\mu=0$ and $h=0$. If $N$ is even and $h\neq0$, then the non-empty open set $\{h\neq0\}$ has positive $|\mu|$-measure in each of its non-empty open subsets, while $\{h\neq0\}\setminus\Fix(\sigma^N)$ is open and $|\mu|$-null; so $\{h\ne0\}\subset\Fix(\sigma^N)$, and $\sigma^N=\mathrm{id}$ on a non-empty open arc.
+
+Conversely, let $N$ be even and $\sigma^N=\mathrm{id}$ on an open arc $J_0\neq\emptyset$. Take $x\in J_0$. By (R2), $x,\sigma x,\dots,\sigma^{N-1}x$ are distinct, so there is an open arc $J\ni x$, $J\subset J_0$, such that $J,\sigma(J),\dots,\sigma^{N-1}(J)$ are pairwise disjoint; note $\sigma^N(J)=J$. Choose $h_0\in C(S^1)$, $h_0\ne0$, with compact support in $J$, and define $h$ by $h(\sigma^jy)(\sigma^j)'(y)=(-1)^jh_0(y)$ for $y\in J$ and $0\le j\le N-1$, and $h=0$ outside $\bigcup_j\sigma^j(J)$. Then $h$ is continuous. For $\theta=\sigma^jy$ with $0\le j\le N-2$, the chain rule $(\sigma^{j+1})'(y)=\sigma'(\sigma^jy)(\sigma^j)'(y)$ gives $h(\sigma\theta)\sigma'(\theta)=-h(\theta)$. For $j=N-1$ we have $\sigma\theta=\sigma^Ny=y$ and $(\sigma^N)'(y)=1$ on $J_0$, so $h(\sigma\theta)\sigma'(\theta)=h_0(y)/(\sigma^{N-1})'(y)=-h(\theta)$, as $N$ is even. If $\theta\notin\bigcup_j\sigma^j(J)$, then also $\sigma\theta\notin\bigcup_j\sigma^j(J)$, and both sides vanish. So $0\neq h\in\ker L_\sigma$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}(iii)]
+For the disc $\sec\beta\,B$, $\sigma$ is the rotation by $2\beta$, so $L_\sigma h=h+h(\cdot+2\beta)$ and $\widehat{L_\sigma h}(m)=(1+e^{2im\beta})\hat h(m)$. A continuous function lies in the kernel if and only if $\hat h(m)=0$ whenever $1+e^{2im\beta}\ne0$. Now $1+e^{2im\beta}=0$ if and only if $2m\beta/\pi$ is an odd integer. If $\beta/\pi$ is irrational this never happens for $m\neq0$, and for $m=0$ it does not happen either. Let $\beta/\pi=p/q$ in lowest terms. If $q$ is odd and $q\mid2mp$, then $q\mid m$ and $2mp/q$ is even. If $q=2q'$, then $p$ is odd, and $2mp/q=mp/q'$ is an odd integer if and only if $m$ is an odd multiple of $q'$, that is, $m\equiv q/2\pmod q$.
+\end{proof}
+
+\section{Rigorous near-counterexamples: proof of Theorem~\ref{thm:D}}\label{sec:cap}
+
+\subsection{The ansatz}\label{subsec:ansatz}
+
+\begin{lemma}\label{lem:rot}
+Let $K\in\cK$ and $\alpha\in\R$. Then $r_{R_\alpha K}(\theta)=r_K(\theta-\alpha)$ and $\ell_{R_\alpha K}(\theta)=\ell_K(\theta-\alpha)$. If $K$ is centrally symmetric, then $r_K$ and $\ell_K$ are $\pi$-periodic, and $\ell_{R_{\pi/2}K}(\theta)=\ell_K(\theta+\frac\pi2)$. So $(K,R_{\pi/2}K)$ is a counterexample if and only if $\ell_K$ is $\frac\pi2$-periodic and $K\ne R_{\pi/2}K$.
+\end{lemma}
+
+\begin{proof}
+$R_\alpha u(\theta)=u(\theta+\alpha)$ and $R_\alpha v(\theta)=v(\theta+\alpha)$, so $R_\alpha$ maps the chord $\{x(\theta,s):-\rt_K(\theta)\le s\le r_K(\theta)\}$ of $K$ on $L_\theta$ onto $\{x(\theta+\alpha,s):-\rt_K(\theta)\le s\le r_K(\theta)\}$, the chord of $R_\alpha K$ on $L_{\theta+\alpha}$. If $K=-K=R_\pi K$, this gives $r_K(\theta+\pi)=r_K(\theta)$, and the same for $\rt_K$ and $\ell_K$.
+\end{proof}
+
+At $\sqrt2B$ ($\beta=\frac\pi4$, $q=4$) the Poncelet map is the quarter turn, and by Theorem~\ref{thm:C}(iii) the kernel of the first variation consists of the $h$ with $h(\theta+\frac\pi2)=-h(\theta)$, that is, of the frequencies $m\equiv2\pmod4$. For $\rho=\sqrt2+\delta\cos2\varphi$ one finds $r_K(\theta)=1+\sqrt2\,\delta\sin2\theta+O(\delta^2)$, whose first-order term lies in this kernel; hence $\ell_K-\ell_K(\cdot+\frac\pi2)=O(\delta^2)$, while $\rho_K(0)-\rho_K(\frac\pi2)=2\delta$. The bodies $K_{\delta,M}$ correct this perturbation at higher orders. Their coefficients were found numerically, by a damped least-squares (Levenberg--Marquardt) iteration for $c_0,c_4,c_6,\dots,c_M$ with $c_2$ fixed, applied to the Fourier coefficients of $\ell_K$ of the frequencies $m'\equiv2\pmod4$, $m'\le4M$, in $320$- to $512$-bit arithmetic. This search is not part of the proof: Theorem~\ref{thm:D} is a statement about the bodies defined by the exact decimal coefficients in the data files.
+
+\subsection{Auxiliary lemmas}\label{subsec:aux}
+
+\begin{lemma}[convexity from the polar curvature]\label{lem:convex}
+Let $\rho:\R\to(0,\infty)$ be $2\pi$-periodic and $C^2$ with $\tilde\kappa:=\rho^2+2\rho'^2-\rho\rho''>0$. Then $K=\{t\,u(\varphi):0\le t\le\rho(\varphi)\}$ is a strictly convex body whose boundary is the regular curve $\gamma(\varphi)=\rho(\varphi)u(\varphi)$, and $\rho_K=\rho$.
+\end{lemma}
+
+\begin{proof}
+Put $w=1/\rho$; then $w+w''=\tilde\kappa/\rho^3>0$. Fix $\varphi_0$ and let $\lambda(\varphi)=w(\varphi_0)\cos(\varphi-\varphi_0)+w'(\varphi_0)\sin(\varphi-\varphi_0)$. The function $g=w-\lambda$ satisfies $g(\varphi_0)=g'(\varphi_0)=0$ and $g+g''=w+w''$, so
+\[
+g(\varphi)=\int_{\varphi_0}^{\varphi}\sin(\varphi-\psi)\,(w+w'')(\psi)\dd\psi ,
+\]
+which is positive for $0<|\varphi-\varphi_0|\le\pi$; as $g$ is $2\pi$-periodic, $g>0$ for $\varphi\not\equiv\varphi_0$. Let $n_0=w(\varphi_0)u(\varphi_0)+w'(\varphi_0)u(\varphi_0)^\perp$, where $u^\perp=(-\sin,\cos)$, so that $\langle t\,u(\varphi),n_0\rangle=t\lambda(\varphi)$, and let $H_0=\{x:\langle x,n_0\rangle\le1\}$. If $0\le t\le\rho(\varphi)$, then $t\lambda(\varphi)\le t\,w(\varphi)\le1$; and if $t>\rho(\varphi_0)$, then $t\,u(\varphi_0)\notin H_0$ because $t\lambda(\varphi_0)=t\,w(\varphi_0)>1$. Hence $K=\bigcap_{\varphi_0}H_0$ is convex; it is compact with $0$ in its interior, so it is a convex body, its radial function is $\rho$, and $\partial K=\gamma(\R)$; $\gamma$ is regular since $|\gamma'|^2=\rho^2+\rho'^2$. Moreover $\langle\gamma(\varphi),n_0\rangle=\rho(\varphi)\lambda(\varphi)<1$ for $\varphi\not\equiv\varphi_0$, so the supporting line $\{\langle x,n_0\rangle=1\}$ meets $K$ only at $\gamma(\varphi_0)$. If $\partial K$ contained a segment, the supporting line at a relative interior point $\gamma(\varphi_0)$ of the segment would contain the whole segment. So $K$ is strictly convex.
+\end{proof}
+
+\begin{lemma}[chord endpoints in polar coordinates]\label{lem:polar}
+Let $K\in\cK$ and $\theta\in\R$. The equation $\rho_K(\varphi)\cos(\varphi-\theta)=1$ has exactly one solution $a(\theta)\in(\theta-\frac\pi2,\theta)$ and exactly one solution $b(\theta)\in(\theta,\theta+\frac\pi2)$. Moreover $r_K(\theta)=\tan(\theta-a(\theta))$, $\rt_K(\theta)=\tan(b(\theta)-\theta)$, and $\ell_K(\theta)=\tan(\theta-a(\theta))+\tan(b(\theta)-\theta)$.
+\end{lemma}
+
+\begin{proof}
+For $\varphi=\theta-\arctan s$, $s\in\R$, the ray $\{t\,u(\varphi):t>0\}$ meets $L_\theta$ exactly at $x(\theta,s)$, of modulus $\sec(\theta-\varphi)$ (Lemma~\ref{lem:two}). So $\varphi\in(\theta-\frac\pi2,\theta+\frac\pi2)$ solves the equation if and only if $x(\theta,s)\in\partial K$, if and only if $s\in\{r_K(\theta),-\rt_K(\theta)\}$ (Lemma~\ref{lem:chart}(a)); and $s>0$ if and only if $\varphi<\theta$.
+\end{proof}
+
+The next lemma is the standard interval Newton test \cite{MKC09}; we include its short proof.
+
+\begin{lemma}[interval Newton]\label{lem:newton}
+Let $\Phi=[p-\epsilon,p+\epsilon]$, let $\Theta$ be a set, and let $g:\Phi\times\Theta\to\R$ be $C^1$ in its first variable. Let $G$ be a closed interval containing $\partial_\varphi g(\Phi\times\Theta)$ with $0\notin G$, and $\Gamma$ a closed interval containing $g(p,\Theta)$. If $\mathcal N=p-\Gamma/G\subset(p-\epsilon,p+\epsilon)$, then for every $\theta\in\Theta$ the function $g(\cdot,\theta)$ has exactly one zero in $\Phi$, and it lies in $\mathcal N$.
+\end{lemma}
+
+\begin{proof}
+Fix $\theta$; replacing $g$ by $-g$ if necessary, $G=[m_1,m_2]$ with $m_1>0$. Then $g(\cdot,\theta)$ is strictly increasing. Since $p-g(p,\theta)/m_1\in\mathcal N$, we have $|g(p,\theta)|<m_1\epsilon$, so $g(p+\epsilon,\theta)\ge g(p,\theta)+m_1\epsilon>0>g(p,\theta)-m_1\epsilon\ge g(p-\epsilon,\theta)$, and there is exactly one zero $\varphi^*$. By the mean value theorem $0=g(p,\theta)+\partial_\varphi g(\xi,\theta)(\varphi^*-p)$ for some $\xi\in\Phi$, so $\varphi^*\in\mathcal N$.
+\end{proof}
+
+\begin{lemma}[holomorphic continuation of the chord function]\label{lem:strip}
+Let $K\in\cK$ have a trigonometric polynomial $\rho=\rho_K$ as radial function, regarded as an entire function. Let $0<s<t$ and $U=\{\varphi\in\C:|\Imag\varphi|\le t\}$. Assume that $|\rho|>1$ and $\Real(1-\rho^{-2})>0$ on $U$, and let $\alpha=\arccos(1/\rho)$ and $E=\rho\,(1-\rho^{-2})^{1/2}$, with the principal branches. Assume moreover that
+\[
+\lambda:=\sup_U|\alpha'|<1\qquad\text{and}\qquad s+\sup_U|\Imag\alpha|\le t.
+\]
+Then $\ell_K$ extends to a function holomorphic on $\{|\Imag\theta|<s\}$ and continuous on $\{|\Imag\theta|\le s\}$, with $|\ell_K|\le2\sup_U|E|$ there.
+\end{lemma}
+
+\begin{proof}
+On $U$, $1/\rho$ lies in the open unit disc, which avoids the cuts $(-\infty,-1]\cup[1,\infty)$ of the principal $\arccos$, and $1-\rho^{-2}$ avoids the cut $(-\infty,0]$ of the principal square root. Hence $\alpha$ and $E$ are holomorphic on a neighbourhood of $U$, and $\alpha'=\rho'/(\rho^2(1-\rho^{-2})^{1/2})$. Fix $\theta$ with $|\Imag\theta|\le s$. The maps $f_\mp(\varphi)=\theta\mp\alpha(\varphi)$ send $U$ into $U$, because $|\Imag f_\mp|\le s+\sup_U|\Imag\alpha|\le t$, and they are $\lambda$-Lipschitz on the convex set $U$. By Banach's fixed point theorem they have unique fixed points $a(\theta),b(\theta)\in U$. The iterates of $f_\mp$ starting from $\varphi\equiv0$ are holomorphic in $\theta$ on the open strip, continuous on the closed strip, and converge locally uniformly; so $a$ and $b$ are holomorphic on $\{|\Imag\theta|<s\}$ and continuous on its closure. For real $\theta$, $\rho>1$ on $\R$ and $f_\mp$ map $\R$ into $\R$, so $a(\theta),b(\theta)$ are real. The geometric endpoint $a$ of Lemma~\ref{lem:polar} satisfies $\cos(\theta-a)=1/\rho(a)$ with $\theta-a\in(0,\frac\pi2)$, that is, $f_-(a)=a$; by uniqueness it equals $a(\theta)$, and similarly $b(\theta)-\theta=\alpha(b(\theta))$. Since $\tan\arccos(1/\rho)=E$ for real $\rho>1$, Lemma~\ref{lem:polar} gives $\ell_K(\theta)=E(a(\theta))+E(b(\theta))$ for real $\theta$, and the right-hand side is the required extension.
+\end{proof}
+
+\begin{lemma}[trigonometric interpolation]\label{lem:interp}
+Let $f$ be $2\pi$-periodic, holomorphic on $\{|\Imag\tau|<s'\}$ and continuous on its closure, with $|f|\le M_f$ there. Let $N\ge1$, $n=2N+1$, $\tau_j=2\pi j/n$ and $H_N=\sum_{k=1}^N1/k$. Then
+\[
+\sup_{\tau\in\R}|f(\tau)|\le(2+H_N)\max_{0\le j<n}|f(\tau_j)|+\frac{4M_fe^{-s'(N+1)}}{1-e^{-s'}}.
+\]
+\end{lemma}
+
+\begin{proof}
+Shifting the contour in $\hat f_k=\frac1{2\pi}\int_0^{2\pi}f(\tau)e^{-ik\tau}\dd\tau$ to $\Imag\tau=\mp s''$ and letting $s''\uparrow s'$ gives $|\hat f_k|\le M_fe^{-s'|k|}$. Let $I_nf$ be the trigonometric polynomial of degree at most $N$ that interpolates $f$ at the nodes $\tau_j$. On the nodes $e^{ik\tau}$ agrees with $e^{i\tilde k\tau}$, where $\tilde k\equiv k\pmod n$ and $|\tilde k|\le N$; since the Fourier series of $f$ converges absolutely, $I_nf=\sum_k\hat f_ke^{i\tilde k\tau}$ and
+\[
+\|f-I_nf\|_\infty\le2\sum_{|k|>N}|\hat f_k|\le4M_f\sum_{k>N}e^{-s'k}=\frac{4M_fe^{-s'(N+1)}}{1-e^{-s'}}.
+\]
+Further, $I_nf=\sum_jf(\tau_j)L_j$ with $L_j(\tau)=\sin(n\xi/2)/(n\sin(\xi/2))$, $\xi=\tau-\tau_j$. We have $|L_j|\le1$, and $|L_j|\le\pi/(n|\xi|)$ for $|\xi|\le\pi$ because $|\sin(\xi/2)|\ge|\xi|/\pi$ there. For fixed $\tau$, the nearest node on each side of $\tau$ contributes at most $1$ to $\sum_j|L_j(\tau)|$; the $k$-th further node on either side lies at distance at least $2\pi k/n$ and contributes at most $1/(2k)$, $k=1,\dots,N$. Hence $\sum_j|L_j(\tau)|\le2+H_N$, and $|I_nf(\tau)|\le(2+H_N)\max_j|f(\tau_j)|$.
+\end{proof}
+
+\subsection{The certificate}\label{subsec:certificate}
+Fix one of the twelve pairs $(\delta,M)$, let $\rho=\rho_{\delta,M}$ and $K=K_{\delta,M}$, and let $P$ be the working precision ($P=320$ bits for $M=128$ and $P=512$ for $M=256$). All computations below are done in midpoint-radius ball arithmetic (Arb \cite{Joh17}, part of FLINT \cite{FLINT}, through its Python bindings python-flint), with outward rounding; each coefficient $c_k$ is converted from its decimal string to a ball that contains it exactly. Floating-point numbers enter only as starting values and box centres, and no conclusion depends on them. Write $D(\theta)=\ell_K(\theta)-\ell_{R_{\pi/2}K}(\theta)$.
+
+\emph{Step 1 (symmetry).} Only even $k$ occur, so $\rho$ is even and $\pi$-periodic: $K$ is symmetric in both coordinate axes, hence centrally symmetric.
+
+\emph{Step 2 (inradius and convexity).} Enclosures of $\rho$, $\rho'$, $\rho''$ on $4000$ intervals covering $[0,\frac\pi2]$ give $\min\rho\ge r_{\rm in}$ and $\tilde\kappa=\rho^2+2\rho'^2-\rho\rho''\ge\kappa$, with the values of Table~\ref{tab:bodies}. Since $\rho$ is even and $\pi$-periodic, and $\tilde\kappa$ is invariant under $\varphi\mapsto-\varphi$ and $\varphi\mapsto\varphi+\pi$, these bounds hold on $\R$. By Lemma~\ref{lem:convex}, $K$ is a strictly convex body with $\rho_K=\rho$, whose boundary is a regular real-analytic curve; and $r_{\rm in}B\subset K$, so $K\in\cK$.
+
+\emph{Step 3 (outer radius).} $\max\rho\le\sum_k|c_k|$, and this sum of decimal numbers is computed exactly in rational arithmetic and rounded up to give $r_{\rm out}$. So $K\subset r_{\rm out}B$.
+
+\emph{Step 4 (gap).} By Lemma~\ref{lem:rot}, $\rho_{R_{\pi/2}K}(\varphi)=\rho(\varphi-\frac\pi2)$, so $\|\rho_K-\rho_{R_{\pi/2}K}\|_\infty\ge|\rho(\frac\pi2)-\rho(0)|$. An enclosure of $\rho(0)-\rho(\frac\pi2)$ gives the lower bound $g$ of Table~\ref{tab:bodies}; in particular $K\ne R_{\pi/2}K$.
+
+\emph{Step 5 (nodes).} By Lemma~\ref{lem:rot}, $D(\theta)=\ell_K(\theta)-\ell_K(\theta+\frac\pi2)$, and $D$ is $\pi$-periodic. Let $n=2N+1$ and $\theta_j=\pi j/n$, $0\le j<n$, enclosed in balls. For $\theta$ in the ball of $\theta_j$ and in the ball of $\theta_j+\frac\pi2$, the two chord endpoints are enclosed by Lemma~\ref{lem:newton}, applied to $g(\varphi,\theta)=\rho(\varphi)\cos(\varphi-\theta)-1$ on an interval $\Phi$ of radius $2^{-(P-38)}$ around a floating-point approximation of the root. The program then checks that the enclosures of $\theta-a$ and $b-\theta$ lie in $(0,\frac\pi2)$, so that by Lemma~\ref{lem:polar} they are the chord endpoints, and it encloses $\ell_K=\tan(\theta-a)+\tan(b-\theta)$. This gives the bound for $\max_j|D(\theta_j)|$ in Tables~\ref{tab:cert256} and~\ref{tab:cert128}.
+
+\emph{Step 6 (strip).} The hypotheses of Lemma~\ref{lem:strip} are checked with the parameters $(s,t)$ of the tables. The functions $\rho$, $\alpha$ and $E$ are $\pi$-periodic, and the rectangle $[0,\pi]\times[-t,t]$ is covered by $300\times n_y$ boxes, $n_y=\lceil600t/\pi\rceil$, each enlarged by the factor $1.001$; on each box the program encloses $|\rho|$, $\Real(1-\rho^{-2})$, $|\alpha'|$, $|\Imag\alpha|$ and $|E|$ in complex ball arithmetic. In all twelve cases $\min_U|\rho|\ge1.124$ and $\min_U\Real(1-\rho^{-2})\ge0.209$; the bounds for $\lambda$ and $\sup_U|\Imag\alpha|$ are in the tables, and in every case $s+\sup_U|\Imag\alpha|\le t$ with a margin of at least $0.0027$. By Lemma~\ref{lem:strip}, applied to $\ell_K$ and to $\ell_K(\cdot+\frac\pi2)$, $D$ is holomorphic on $\{|\Imag\theta|<s\}$, continuous on its closure, and bounded there by $M_D=4\sup_U|E|$.
+
+\emph{Step 7 (combination).} The function $f(\tau)=D(\tau/2)$ is $2\pi$-periodic, holomorphic on $\{|\Imag\tau|<2s\}$ and bounded by $M_D$ on the closed strip, and $f(2\pi j/n)=D(\theta_j)$. Lemma~\ref{lem:interp} with $s'=2s$ gives
+\[
+\sup_{\theta\in\R}|D(\theta)|\le(2+H_N)\max_j|D(\theta_j)|+\frac{4M_De^{-2s(N+1)}}{1-e^{-2s}}\le\eps_{\delta,M},
+\]
+where the right-hand side is evaluated in ball arithmetic and rounded up. This completes the proof of Theorem~\ref{thm:D}.\qed
+
+\begin{table}[ht]
+\caption{Error budget for $M=256$ ($512$ bits). Upper bounds are rounded up; in each row $(2+H_N)\cdot\max_j|D(\theta_j)|+{}$tail is at most $\eps_{\delta,256}$.}\label{tab:cert256}
+\centering\small
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$\delta$ & $N$ & $(s,t)$ & $\max_j|D(\theta_j)|$ & $\lambda$ & $\sup_U|\Imag\alpha|$ & $M_D$ & $2+H_N$ & tail\\
+\midrule
+0.08 & 600 & $(0.2,0.25)$ & $2.71600\cdot10^{-91}$ & 0.131 & 0.0417 & 4.522 & 8.97498 & $2.163\cdot10^{-103}$\\
+0.12 & 600 & $(0.18,0.25)$ & $3.10090\cdot10^{-87}$ & 0.200 & 0.0596 & 4.791 & 8.97498 & $6.887\cdot10^{-93}$\\
+0.20 & 700 & $(0.15,0.25)$ & $1.96590\cdot10^{-73}$ & 0.354 & 0.0973 & 5.343 & 9.12902 & $3.839\cdot10^{-90}$\\
+0.25 & 700 & $(0.12,0.25)$ & $1.98851\cdot10^{-60}$ & 0.480 & 0.1245 & 5.692 & 9.12902 & $9.173\cdot10^{-72}$\\
+0.30 & 1800 & $(0.04,0.15)$ & $2.83953\cdot10^{-57}$ & 0.535 & 0.1044 & 5.855 & 10.07304 & $8.140\cdot10^{-61}$\\
+0.35 & 3000 & $(0.02,0.15)$ & $9.20606\cdot10^{-49}$ & 0.637 & 0.1236 & 6.190 & 10.58376 & $4.652\cdot10^{-50}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{Error budget for $M=128$ ($320$ bits), as in Table~\ref{tab:cert256}.}\label{tab:cert128}
+\centering\small
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$\delta$ & $N$ & $(s,t)$ & $\max_j|D(\theta_j)|$ & $\lambda$ & $\sup_U|\Imag\alpha|$ & $M_D$ & $2+H_N$ & tail\\
+\midrule
+0.08 & 480 & $(0.15,0.25)$ & $3.75817\cdot10^{-58}$ & 0.131 & 0.0417 & 4.522 & 8.75205 & $1.497\cdot10^{-61}$\\
+0.12 & 480 & $(0.15,0.25)$ & $3.76708\cdot10^{-56}$ & 0.200 & 0.0596 & 4.791 & 8.75205 & $1.586\cdot10^{-61}$\\
+0.20 & 380 & $(0.15,0.25)$ & $1.10559\cdot10^{-43}$ & 0.354 & 0.0973 & 5.343 & 8.51871 & $1.890\cdot10^{-48}$\\
+0.25 & 440 & $(0.1,0.25)$ & $2.47155\cdot10^{-34}$ & 0.480 & 0.1245 & 5.692 & 8.66513 & $6.227\cdot10^{-37}$\\
+0.30 & 1100 & $(0.04,0.15)$ & $1.82804\cdot10^{-35}$ & 0.535 & 0.1044 & 5.855 & 9.58074 & $1.703\cdot10^{-36}$\\
+0.35 & 1900 & $(0.02,0.15)$ & $1.09465\cdot10^{-28}$ & 0.637 & 0.1236 & 6.190 & 10.12709 & $5.979\cdot10^{-31}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}
+The gap between the certified bounds and the true suprema comes almost entirely from the factor $2+H_N$ of Lemma~\ref{lem:interp}; the tails are negligible. For $\delta=0.08$, $M=256$ the true supremum lies in $[2.717,2.722]\cdot10^{-91}$ by Section~\ref{subsec:independent}, about nine times below $\eps_{0.08,256}$.
+\end{remark}
+
+\subsection{An independent second certificate for \texorpdfstring{$\delta=0.08$}{delta = 0.08}}\label{subsec:independent}
+For the two bodies with $\delta=0.08$, Theorem~\ref{thm:D} was certified a second time by a different method, with code written without access to the code of Section~\ref{subsec:certificate}.
+
+\emph{Global properties.} On $805$ intervals of half-width $2^{-10}$ (Arb, $300$ bits) and on $1000$ intervals (mpmath interval arithmetic \cite{mpmath}, $200$ bits) covering $[0,\frac\pi2]$, Taylor bounds with the constants $S_p=\sum_kk^p|c_k|$ give $\min\rho\ge1.3379775$, $\max\rho\le1.4979684$, $\tilde\kappa\ge1.39993$, $\sup|\alpha'|\le0.14094$ on $\R$, and $\rho(0)-\rho(\frac\pi2)=0.15999015725786396653\ldots$, for both bodies.
+
+\emph{The defect.} Let $R=(\rho^2-1)^{1/2}$, $a=\arccos(1/\rho)$ and $\Phi=(\mathrm{id}+a)^{-1}$, which exists since $|a'|<1$. By Lemma~\ref{lem:two}, $r_K=R\circ\Phi$; since $\rho$ is even, $\rt_K(\theta)=r_K(-\theta)$, so $\ell_K(\theta)=r_K(\theta)+r_K(-\theta)$. Hence $D$ is even and $D(\theta+\frac\pi2)=-D(\theta)$, and $\sup_\R|D|=\sup_{[0,\pi/4]}|D|$. The interval $[0,\frac\pi4]$ is covered by the $1609$ intervals $X_j=[\theta_j-h,\theta_j+h]$, $\theta_j=(2j+1)h$, $h=2^{-12}$. On $X_j$, $D(\theta_j+\tau)$ is its Taylor polynomial of degree $29$ at $\theta_j$ plus a Lagrange remainder $D_{30}(\xi)\tau^{30}$, $\xi\in X_j$. The Taylor coefficients of $r_K$ at a point or interval $\psi$ are computed in ball arithmetic by series reversion and composition, from a bracket for $\Phi(\psi)$ that is certified by monotonicity of $\mathrm{id}+a$; for an interval $\psi$ they enclose the coefficients at every point of $\psi$, which bounds the remainder without cancellation. The polynomial part is bounded on four sub-intervals of $[-h,h]$. The computation was done twice: with python-flint (Arb, $400$ bits), and with mpmath interval arithmetic and separately written power-series routines ($400$ bits); the second version expands both chord endpoints at $\theta$ itself and computes $\ell_{R_{\pi/2}K}$ from the coefficients $(-1)^{k/2}c_k$ of the rotated body, so it does not use the symmetry identities inside $D$.
+
+\emph{Results.} For $M=256$: $\sup_\R|D|\le2.7214517\cdot10^{-91}$ (Arb) and $\le2.721449962\cdot10^{-91}$ (mpmath), and at the node $\theta=0.770263671875$, $|D|\ge2.717433\cdot10^{-91}$ (both libraries); the largest remainder term is below $4\cdot10^{-105}$. For $M=128$: $\sup_\R|D|\le3.7629181\cdot10^{-58}$ and $\le3.762917996\cdot10^{-58}$, and $|D(0.776611328125)|\ge3.762075\cdot10^{-58}$. So $\sup_\theta|\ell_K-\ell_{R_{\pi/2}K}|\in[2.717,2.722]\cdot10^{-91}$ for $K=K_{0.08,256}$, and $\in[3.762,3.763]\cdot10^{-58}$ for $K=K_{0.08,128}$, consistent with Theorem~\ref{thm:D}.
+
+\subsection{Reproducing the computations}\label{subsec:reproduce}
+The directory \texttt{code/} accompanying this paper contains the coefficient files (\texttt{data/}), the certification program \texttt{rigorous\_defect.py} with the driver \texttt{run\_certificates.sh}, the programs of Section~\ref{subsec:independent} (\texttt{independent/}) with the driver \texttt{run\_independent.sh}, and all output logs. The usage is
+\begin{center}
+\texttt{python3 rigorous\_defect.py data/hp\_gn\_coeffs\_d0.08\_M256.txt 600 0.2 0.25 512 OUT.txt}
+\end{center}
+with the arguments $N$, $s$, $t$ and $P$ of Tables~\ref{tab:cert256} and~\ref{tab:cert128}; the program raises an error, and certifies nothing, if any check fails. It prints the inputs, the versions of the libraries, every bound of Steps~2--7 and the final bound. We reran all twelve certificates with Python~3.12.3, python-flint~0.9.0 (FLINT~3.6.0) and NumPy~2.5.5, on two processor cores: the runs took between $6.6$ and $108$ seconds each and about three minutes in total, and every logged bound agreed digit for digit with the original certificates. The independent certificates of Section~\ref{subsec:independent} (also with mpmath~1.3.0) took about $14$ minutes on two cores and reproduced the original logs of that check. The run times, versions and checksums are recorded in the files accompanying the paper.
+
+\subsection{Proof of Corollary~\ref{cor:E}}\label{subsec:corE}
+For $\delta\in\{0.08,0.12,0.2,0.25\}$ the bodies $K_1=K_{\delta,256}$ and $K_2=R_{\pi/2}K_1$ lie in $\mathcal C$, because $r_{\rm in}\ge1.20012$ and $r_{\rm out}\le1.70212$ (Table~\ref{tab:bodies}). By Theorem~\ref{thm:D} and the monotonicity of $\omega$, $\omega(\eps_{\delta,256})\ge\omega(\|\ell_{K_1}-\ell_{K_2}\|_\infty)\ge\|\rho_{K_1}-\rho_{K_2}\|_\infty\ge g$. With $\omega(\eps)=C\eps^{1/4}$ the case $\delta=0.08$ gives $C\ge0.1599\cdot(2.44\cdot10^{-90})^{-1/4}>4\cdot10^{21}$, and with $\omega(\eps)=C\eps$ it gives $C\ge6.5\cdot10^{88}$. With $\omega(\eps)=C/\log(1/\eps)$ the best of the four cases, $\delta=0.25$, gives only $C\ge0.4994\log(1/(1.82\cdot10^{-59}))>67.5$.\qed
+
+\begin{remark}[compactness]\auditonly\label{rem:compact}
+For $1<r_0<R_0$ and $c>0$ let $\mathcal C(r_0,R_0,c)$ be the set of centrally symmetric convex bodies $K$ with $r_0B\subset K\subset R_0B$ and $\rho_K(0)-\rho_K(\frac\pi2)\ge c$, with the Hausdorff metric $d_H$, and let $\eps(K)=\sup_\theta|\ell_K(\theta)-\ell_{R_{\pi/2}K}(\theta)|$. By Blaschke's selection theorem $\mathcal C(r_0,R_0,c)$ is compact; the radial functions about any point $p$ with $B(p,r)\subset K,L\subset B(p,R)$ satisfy $|\rho_{K,p}-\rho_{L,p}|\le(R/r)\,d_H(K,L)$, and taking $p=u(\theta)$, whose radial values in the directions $\pm v(\theta)$ add up to $\ell_K(\theta)$, shows that $\eps$ is Lipschitz with constant $4(R_0+1)/(r_0-1)$. So $\eps$ attains its minimum on $\mathcal C(r_0,R_0,c)$, and a pair $(K,R_{\pi/2}K)$ with $K\in\mathcal C(r_0,R_0,c)$ and equal chord functions, which is a counterexample since $c>0$, exists if and only if this minimum is zero. This equivalence concerns only pairs of this special form. Theorem~\ref{thm:D} shows that $\min_{\mathcal C(1.2,2,0.1599)}\eps\le2.44\cdot10^{-90}$, $\min_{\mathcal C(1.2,2,0.4002)}\eps\le1.80\cdot10^{-72}$ and $\min_{\mathcal C(1.1,2,0.6884)}\eps\le9.79\cdot10^{-48}$. No finite list of bodies with $\eps>0$ can show that the minimum vanishes.
+\end{remark}
+
+\section{Toward an exact counterexample}\label{sec:gap}
+
+By Lemma~\ref{lem:rot}, a centrally symmetric body $K\in\cK$ with $K\ne R_{\pi/2}K$ gives a counterexample $(K,R_{\pi/2}K)$ if and only if
+\[
+F(K):=\ell_K-\ell_K(\cdot+\tfrac\pi2)=0 .
+\]
+Theorem~\ref{thm:D} gives such bodies with $\|F(K)\|_\infty\le2.44\cdot10^{-90}$, but we do not know whether an exact solution exists near them. This section explains why the standard a posteriori argument does not apply directly, and states two open problems, each of which would give a counterexample. Nothing in this section is used elsewhere.
+
+For a family $K_t$ of centrally symmetric bodies as in Theorem~\ref{thm:C}(i), Theorem~\ref{thm:C}(i) and Lemma~\ref{lem:rot} give
+\[
+\partial_tF(K_t)\big|_{t=0}=L_\sigma h-(L_\sigma h)(\cdot+\tfrac\pi2),\qquad h=\partial_tr_{K_t}\big|_{t=0},\quad\sigma=\sigma_{K_0}.
+\]
+
+\begin{proposition}\auditonly\label{prop:coker}
+Let $K_1\ne K_2$ be bodies in $\cK$ with $C^1$ boundaries and $\ell_{K_1}=\ell_{K_2}$. Put $s=\sgn(r_{K_1}-r_{K_2})$ and $\sigma=\sigma_{K_1}$, and let $L_\sigma$ be as in Theorem~\ref{thm:C}(ii).
+\begin{enumerate}
+\item[(a)] $\int_0^{2\pi}s\,L_\sigma h\dd\theta=0$ for every $h\in C(S^1)$.
+\item[(b)] If $K_1$ is centrally symmetric and $K_2=R_{\pi/2}K_1$, then $s(\theta+\frac\pi2)=-s(\theta)$, and for every $h\in C(S^1)$
+\[
+\int_0^{2\pi}s\,\big(L_\sigma h-(L_\sigma h)(\cdot+\tfrac\pi2)\big)\dd\theta=0.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:chart}(d), $\sigma$ is a $C^1$ diffeomorphism, and by Theorem~\ref{thm:A}(b), $s\circ\sigma=-s$, so $s\circ\sigma^{-1}=-s$. Substituting $\varphi=\sigma(\theta)$ gives
+\[
+\int_0^{2\pi}s(\theta)\,h(\sigma\theta)\,\sigma'(\theta)\dd\theta=\int_0^{2\pi}s(\sigma^{-1}\varphi)\,h(\varphi)\dd\varphi=-\int_0^{2\pi}s\,h\dd\varphi,
+\]
+and hence $\int s\,L_\sigma h\dd\theta=0$.
+
+(b) By Lemma~\ref{lem:rot}, $r_{K_2}(\theta)=r_{K_1}(\theta-\frac\pi2)$, and $r_{K_1}$ is $\pi$-periodic. So $s(\theta+\frac\pi2)=\sgn\big(r_{K_1}(\theta+\frac\pi2)-r_{K_1}(\theta)\big)=-\sgn\big(r_{K_1}(\theta)-r_{K_1}(\theta-\frac\pi2)\big)=-s(\theta)$. Hence $\int s\,f(\cdot+\frac\pi2)\dd\theta=-\int s\,f\dd\theta$ for every $f\in C(S^1)$, and (b) follows from (a) with $f=L_\sigma h$.
+\end{proof}
+
+The function $s$ is bounded and not identically zero. So at an exact solution $K\ne R_{\pi/2}K$ of $F(K)=0$ with $C^1$ boundary, the linearization $DF(K)$ maps into a closed hyperplane, and it is not onto in any of the usual spaces ($C^k$, $H^k$) of functions $f$ with $f(\theta+\frac\pi2)=-f(\theta)$, in which $F$ takes its values. Consequently no injective bounded operator $A$ satisfies $\|I-A\,DF(K)\|<1$: otherwise $A\,DF(K)$ would be invertible, $A$ would be onto and hence an isomorphism, and $DF(K)=A^{-1}(A\,DF(K))$ would be onto. A Newton--Kantorovich argument for $F$ that requires $\|I-A\,DF\|<1$, with $A$ injective, on a ball containing the solution is therefore impossible.
+
+\begin{remark}[fixed-space schemes]\auditonly\label{rem:fixedspace}
+The usual radii-polynomial form of the Newton--Kantorovich argument also uses a Lipschitz bound $\|A(DF(K)-DF(\bar K))\|\le Z_2\|r_K-r_{\bar K}\|$ in a fixed function space $X$. For $X=L^2$, $H^k$, or a polynomially weighted $\ell^1$ space of Fourier coefficients, such a bound fails for every injective $A$ with $\|I-A\,DF(\bar K)\|<1$. Indeed, $DF(K)$ contains the composition operator $h\mapsto h\circ\sigma_K$; for circle diffeomorphisms $\sigma_1\ne\sigma_2$ the norm of $h\mapsto h\circ\sigma_1-h\circ\sigma_2$ is bounded below independently of how close $\sigma_2$ is to $\sigma_1$ (test with wave packets localized where $\sigma_1\ne\sigma_2$); and such an $A$ is an isomorphism, so $\|A(DF(K)-DF(\bar K))\|\ge\|DF(K)-DF(\bar K)\|/\|A^{-1}\|$ does not tend to $0$. In spaces of functions analytic on a strip, $h\mapsto h\circ\sigma_K$ is bounded only if $\sigma_K$ maps the strip into itself, and compositions shrink the strip. This rules out only the fixed-space scheme with a Lipschitz bound on $DF$. Schemes that bound $\sup\|I-A\,DF\|$ directly, other formulations of the equation such as the one in Remark~\ref{rem:desing}, and a posteriori Nash--Moser arguments are not excluded by it.
+\end{remark}
+
+\begin{remark}[a desingularized form]\auditonly\label{rem:desing}
+Let $K$ be centrally symmetric with $C^1$ boundary, and write $r_K=1+v+w$ with $v(\theta+\frac\pi2)=v(\theta)$ and $w(\theta+\frac\pi2)=-w(\theta)$. Then $r_{R_{\pi/2}K}=1+v-w$, so $K\ne R_{\pi/2}K$ if and only if $w\ne0$, and the function $s$ of Proposition~\ref{prop:coker}(b) is $\sgn w$. Let $Q(v,w)$ be the antiderivative of $-F(K)$ with $Q(\theta+\frac\pi2)=-Q(\theta)$; it is unique, it is given by an explicit series in $v$, $w$ and their derivatives, and $F(K)=0$ if and only if $Q(v,w)=0$. Substituting $v=wg$, with $g(\theta+\frac\pi2)=-g(\theta)$, one finds $Q(wg,w)=w^2\,G(g,w)$, where $G(g,w)=2g+N(g,w)$ and $N(g,w)$ is an explicit series of differential polynomials in $(g,w)$, each containing a factor $w$ or a derivative of $w$. Consequently, for every smooth $w_1$ with $w_1(\theta+\frac\pi2)=-w_1(\theta)$ there is a formal series $g=\sum_{k\ge0}\delta^{2k+1}g_{2k+1}$, with each $g_{2k+1}$ a differential polynomial in $w_1$, such that $G(g,\delta w_1)=0$ to all orders in $\delta$. So no obstruction to a counterexample near $\sqrt2B$ with $w=\delta w_1$ is visible at any finite order in $\delta$; Haddad's construction in $\R^4$ \cite{Had26} is an analogous formal solution for a body of revolution and a ball. Moreover, at an exact solution whose $w$ has exactly four simple zeros, the linearization of $G$ is onto the functions $f$ with $f(\theta+\frac\pi2)=-f(\theta)$, at the cost of two derivatives, provided that
+\begin{itemize}
+\item[(H$_{\rm lin}$)] the range of the linearization of $F$ with respect to $(v,w)$, in $H^k$ with $k\ge1$, is the whole hyperplane $\{f:f(\theta+\frac\pi2)=-f(\theta),\ \int sf\dd\theta=0\}$.
+\end{itemize}
+Singular values of truncated linearizations at $\delta=0.02$, $0.08$ and $0.2$ are consistent with (H$_{\rm lin}$) up to $1280$ target modes, but at $\delta=0.2$ and $\delta=0.02$ the smallest of them were still decreasing slowly at the largest truncations; this is numerical evidence only.
+\end{remark}
+
+\begin{probL}{L$^*_1$}[tame right inverse; open]\label{prob:L1}
+Let $(\bar g,\bar w)$ be obtained from one of the bodies of Theorem~\ref{thm:D} by passing from the polar coefficients to the coordinates $(v,w)$ of Remark~\ref{rem:desing}, and by projecting $\bar v$, by an amount $O(\eps_{\delta,M})$, onto the functions that vanish at the zeros of $\bar w$, so that $\bar g=\bar v/\bar w$ is defined. Find $k_0$, $d$, explicit constants $C_k$ and an $H^{k_0}$-neighbourhood $\mathcal U$ of $(\bar g,\bar w)$ such that for every smooth $(g,w)\in\mathcal U$ the linearization $DG(g,w)$ has a right inverse $B(g,w)$, depending smoothly and tamely on $(g,w)$, with
+\[
+\|B(g,w)f\|_{H^k}\le C_k\big(\|f\|_{H^{k+d}}+\|(g,w)\|_{H^{k+d}}\|f\|_{H^{k_0}}\big)\qquad(k\ge k_0).
+\]
+\end{probL}
+
+The loss $d\ge2$ is forced by the division by $w^2$. With L$^*_1$ and the standard tame estimates for compositions, Hamilton's Nash--Moser theorem \cite{Ham82} gives an exact solution of $G=0$ near $(\bar g,\bar w)$ if the defect is small enough. But that theorem is qualitative: it needs a smooth tame family of right inverses, and the neighbourhood on which it gives surjectivity is not explicit. To conclude at the bodies of Theorem~\ref{thm:D} one needs, in addition, an a posteriori Nash--Moser theorem with explicit constants, and a certified bound for the defect in $H^{k_0+d}$, which could be obtained from node enclosures as in Section~\ref{subsec:certificate} together with an aliasing estimate as in the proof of Lemma~\ref{lem:interp}. An exact solution so obtained would give a counterexample, because convexity, $B\subset\intr K$ and $K\ne R_{\pi/2}K$ hold with explicit margins (Table~\ref{tab:bodies}). Alternatively, if L$^*_1$ held for all small $\delta$ with constants polynomial in $1/\delta$, the formal solutions of Remark~\ref{rem:desing} and a Nash--Moser theorem with parameters would give exact solutions for all small $\delta$, without explicit constants.
+
+\begin{probL}{L$^*_2$}[uniform truncation; open]\label{prob:L2}
+For some $\delta$, for instance $\delta=0.2$, find $M_0$, $C$ and $q<1$ such that for every $M\ge M_0$ there is a body $K_M\in\mathcal C(1.2,2,0.15)$ whose radial function is a cosine polynomial of degree at most $M$ with $\eps(K_M)\le Cq^M$.
+\end{probL}
+
+By Remark~\ref{rem:compact}, L$^*_2$ implies that $\eps$ has a zero $K$ on $\mathcal C(1.2,2,0.15)$. Then $(K,R_{\pi/2}K)$ is a counterexample, although nothing beyond convexity would be known about $K$. L$^*_2$ is sufficient but not necessary, since it asks for a geometric rate. Alternatively, any argument showing that $\min\eps=0$ on some class $\mathcal C(r_0,R_0,c)$ would give a counterexample. Finitely many truncation levels prove nothing here, since any finite list of defects satisfies such a bound for a suitable $C$. For the record: at $\delta=0.2$ the rigorous defects of thirteen bodies with $M=32,\dots,256$, certified as in Section~\ref{subsec:certificate} but checked only by the adversarial audit and not part of Theorem~\ref{thm:D}, fit $Cq^M$ with $q\approx e^{-0.6}$.
+
+\begin{remark}[numerical evidence]\label{rem:evidence}
+The following observations are not used anywhere. The defects of Theorem~\ref{thm:D} decrease geometrically in $M$: from $M=128$ to $M=256$ they drop by the factors $e^{-0.53\cdot128}$ at $\delta=0.2$ and $e^{-0.36\cdot128}$ at $\delta=0.35$. This is comparable to the decay of the coefficients themselves: least-squares slopes of $\log|c_k^{(\delta,256)}|$ over $128\le k\le256$ are about $-0.48$ and $-0.35$. Truncations of an analytic exact solution would behave in this way, and we regard this as substantial, but not conclusive, evidence that exact solutions of $F(K)=0$ exist near these bodies. It is equally compatible with an obstruction below the levels reached. A heuristic normal-form computation (checked by the adversarial audit only) suggests that an obstruction would appear at the scale $e^{-3\pi/(4\delta^2)}$. At $\delta=0.08$ this is about $10^{-160}$, far below $2.44\cdot10^{-90}$, so the body with the smallest defect is the least informative. At $\delta=0.2$--$0.35$ the certified defects lie $38$--$46$ orders of magnitude below this scale.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item The question of Barker and Larman, quoted in Section~\ref{subsec:question}, remains open, also in a small neighbourhood of the disc.
+\item Is there an exact counterexample $(K,R_{\pi/2}K)$ near one of the bodies $K_{\delta,M}$ of Theorem~\ref{thm:D}? Problems~\ref{prob:L1} and~\ref{prob:L2} describe two routes.
+\item \emph{Odd discs.} Let $\beta/\pi=p/q$ in lowest terms with $q$ odd. Is $K\mapsto\ell_K$ injective on a full $C^k$-neighbourhood of $\sec\beta\,B$ in $\cK$? By Theorem~\ref{thm:B}(b), two distinct bodies with equal tangent chords in a small neighbourhood would have boundaries meeting in many components, and the linearization at the disc is injective (Theorem~\ref{thm:C}(iii)); but discs with even denominators come arbitrarily close (Remark~\ref{rem:evenclose}).
+\item \emph{Irrational angles.} The same question for $\beta/\pi$ irrational. The first variation is injective at every body with $C^1$ boundary whose Poncelet map has irrational rotation number (Theorem~\ref{thm:C}(ii)), but it has no bounded inverse in general.
+\item \emph{Pairs $(K,-K)$.} Near $(2/\sqrt3)B$, where $\beta=\pi/6$, the ansatz $(K,-K)$ with $K$ not centrally symmetric has numerical near-solutions, with defects at most $7\cdot10^{-15}$ at radial differences $0.16$--$0.24$ in $40$-digit arithmetic (adversarial audit only). Certify such bodies, and decide whether exact solutions exist.
+\item \emph{Stability.} Is there a stability estimate $\|\rho_{K_1}-\rho_{K_2}\|_\infty\le C/\log(1/\|\ell_{K_1}-\ell_{K_2}\|_\infty)$ in some class of analytic bodies near $\sqrt2B$? Corollary~\ref{cor:E} excludes H\"older moduli with moderate constants, but not this one.
+\end{enumerate}
+
+\subsection*{Acknowledgment}
+This work was done with Grok Bot and Cursor agents.
+
+\begingroup\raggedright
+\begin{thebibliography}{FRSY26}
+\bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin and V.~Yaskin, \emph{Analysis and geometry near the unit ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity, Adv. Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468. DOI 10.1515/9783110775389-011.
+\bibitem[BL01]{BL01} J.~A.~Barker and D.~G.~Larman, \emph{Determination of convex bodies by certain sets of sectional volumes}, Discrete Math. \textbf{241} (2001), 79--96. DOI 10.1016/S0012-365X(01)00111-X.
+\bibitem[FLINT]{FLINT} The FLINT team, \emph{FLINT: Fast Library for Number Theory}, version 3.6.0, \url{https://flintlib.org}; Python bindings python-flint, version 0.9.0.
+\bibitem[FRSY26]{FRSY26} A.~Fish, D.~Ryabogin, W.~R.~Sun and V.~Yaskin, \emph{On determination of convex bodies by their section functions}, preprint, arXiv:2610.10229 (2026).
+\bibitem[Had26]{Had26} J.~Haddad, \emph{An approximate counterexample to the Barker--Larman problem in dimension~$4$}, preprint, arXiv:2609.10257 (2026).
+\bibitem[Ham82]{Ham82} R.~S.~Hamilton, \emph{The inverse function theorem of Nash and Moser}, Bull. Amer. Math. Soc. (N.S.) \textbf{7} (1982), 65--222. DOI 10.1090/S0273-0979-1982-15004-2.
+\bibitem[HR26]{HR26} J.~Haddad and D.~Ryabogin, \emph{On convex bodies with constant non-central sections}, preprint, arXiv:2605.00299 (2026).
+\bibitem[Joh17]{Joh17} F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), 1281--1292. DOI 10.1109/TC.2017.2690633.
+\bibitem[KH95]{KH95} A.~Katok and B.~Hasselblatt, \emph{Introduction to the Modern Theory of Dynamical Systems}, Encyclopedia Math. Appl. \textbf{54}, Cambridge Univ. Press, Cambridge, 1995. DOI 10.1017/CBO9780511809187.
+\bibitem[Mat26]{Mat26} B.~Matthews, \emph{Hedgehog reconstruction of polygons: non-central sections and slabs}, Canad. Math. Bull. (2026). DOI 10.4153/S0008439526102355.
+\bibitem[MKC09]{MKC09} R.~E.~Moore, R.~B.~Kearfott and M.~J.~Cloud, \emph{Introduction to Interval Analysis}, SIAM, Philadelphia, PA, 2009. DOI 10.1137/1.9780898717716.
+\bibitem[mpm23]{mpmath} The mpmath development team, \emph{mpmath: a Python library for arbitrary-precision floating-point arithmetic}, version 1.3.0, 2023, \url{https://mpmath.org}.
+\bibitem[San51]{San51} L.~A.~Santal\'o, \emph{Dos propiedades caracter\'{\i}sticas de los c\'{\i}rculos sobre la superficie esf\'erica}, Math. Notae \textbf{11} (1951), 73--78.
+\bibitem[Yas11]{Yas11} V.~Yaskin, \emph{Unique determination of convex polytopes by non-central sections}, Math. Ann. \textbf{349} (2011), 647--655. DOI 10.1007/s00208-010-0538-y.
+\bibitem[YZ17]{YZ17} V.~Yaskin and N.~Zhang, \emph{Non-central sections of convex bodies}, Israel J. Math. \textbf{220} (2017), 763--790. DOI 10.1007/s11856-017-1532-9.
+\end{thebibliography}
+\endgroup
+
+\end{document}

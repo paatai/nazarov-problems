@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 16:52 PT (= 00:52 UTC; hour ~69 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 16:53 PT (= 00:53 UTC; hour ~69 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -659,6 +659,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   2.73·10⁻⁹¹ (the brief had named the M128 file by mistake; that body certified at 3.763·10⁻⁵⁸, consistent with Theorem 2). **VERIFIED (15:33 PT):
   Theorems 2, 3 (rigorous ε-counterexamples) → N116 PARTIAL (modest), record upgraded**; sheet synced (15:47 PT; it still said "No progress yet" —
   the first-pass result had never reached it; now 6 pp.).
+  Paper drafted (16:52 PT; paper/barker-larman-planar; 14 pp.; md5 223c8504… / f9ac0ddb…; Theorems A–D, Corollary E (weak stability; new); all 12
+  certificates rerun in 3 min, identical; flagged: hostile-only (†) items, a remark after Prop 7.1, Lemma 6.2 write-up, independent check only δ = 0.08,
+  Barker–Larman 2001 not read in full); paper audits 1 and 2 launched.
 
 - Sheet consistency (15:50 PT): N064's sheet still showed only the first pass and had no Paper line; sync of N064, N181, N211 sheets against problems.yaml
   and the second-pass verdicts launched (bc-2c9744b2…); done 16:11 PT — all three were behind and are updated (N064 lower bound and window; N181 A_M,
