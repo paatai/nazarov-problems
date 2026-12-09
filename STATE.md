@@ -996,6 +996,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Blind B2 (04:16 PT; level 2): R1–R4 proved (better constants: c = 0.00243 in Thm 4; N₀ = (500m√C)^{4·3^{m+1}} in Thm 3); no claim false.
   **VERIFIED → N223 PARTIAL (slightly stronger): ML-B negative (Thms 1, 2); (Q*₂) for unions of convex sets (Thm 3) and rectilinear sets
   (Thm 4)** (AUDIT.md third round; problems.yaml, sheet item (v), NOTE updated; README rebuilt). Paper v3 writer launched (04:17 PT).
+  Paper v3 drafted (04:55 PT; 39 pp.; md5 a15bf8b2… / 80d49efd…; clean build; blind's constants 0.00243 (Thm 4) and N₀ with 500 (Thm 3)
+  adopted after checking; flagged: thin frame is B2-9 in the sources (B2-8, a robust Thm 4, omitted); hostile-only: halo results, fixed-frames
+  corollary (proof by the writer), restricted ML-B; Remark 11.8 blind-only (labelled); unaudited: Lemma 11.4(b), Cor. 11.7 for C ≥ 3/2, the
+  verification subsection; Ledoux/Steinhagen/Ash–De Carli not re-read); source, STATUS, code committed, main.pdf held back; paper audits v3 launched.
   N233 constructor B done (03:10 PT; unaudited): q:main open; proved for two new classes — B1/B2: every fixed E independent of A_n (w.h.p.,
   uniformly, polynomial rate; arc extremal when 1/(1−p) ∉ ℤ) and deterministic families of n^O(1) sets; B4/B4′: rank-K Bohr-type sets with
   k ≲ n^((1−p−ε)/K)/log n arcs (via Bourgain/Talagrand as in the paper), incl. the paper's open test family (rank-2 boxes). Gap: adaptive sets.

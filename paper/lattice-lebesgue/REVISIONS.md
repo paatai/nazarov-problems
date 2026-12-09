@@ -84,3 +84,33 @@ Not applied (optional): audit 1 O14 (superseded by audit 2 R3); audit 2 O1 (dens
 theorem number not checked), O6 (print format in `code/example_o.py`; output unchanged). Build: three pdflatex passes, 0 warnings, no over/underfull
 boxes; 29 pp.; metadata unchanged.
 
+## Version 3 (2026-12-09 12:18–13:00 UTC): the third round (constructor B2, hostile audit B2, blind reconstruction B2)
+Sources: `targets/lattice-lebesgue/AUDIT.md` ("Coordinator's verdict, third round"), `constructor_B2.md`, `audit_hostile_B2.md`,
+`blind_reconstruction_B2.md`, `code_hostile_B2/`. Source before: version 2 as committed (md5 a479075d…, copy in /tmp/ll_v2_final.tex). After:
+`main.tex` / `main.pdf`, 39 pp. (checksums in `STATUS.md`). Statement numbers below refer to version 3.
+
+| Request | Location | Change |
+|---|---|---|
+| Verdict: Theorems 1, 2 (ML-B fails) | new §11.1–11.3 | Lemma 11.1 (L² control), Lemma 11.2 (frozen column; the blind's Lemmas 1.3, 1.4), Definition 11.3 (Λ-doubly Lipschitz, the blind's form), Lemma 11.4 (diamond; polygons with Λ_P + 1, proof written for the paper), Lemma 11.5 (pinning), Theorem 11.6 (any subset of pairs, overlap a.e.), Corollary 11.7 (C ≥ 3/2; the diamond still has ‖R‖ ≳ ln²N), Theorem 11.9 and Corollary 11.10 (random halos), Remark 11.11 |
+| Verdict: Theorem 3 | §11.5 | Lemma 11.13 (thin convex sets; Steinhagen cited), Lemma 11.14 (Yudin's step with superset fibres), Theorem 11.15 with the blind's N₀ = (500m√C)^{4·3^{m+1}} |
+| Verdict: Theorem 4 | §11.6 | Definition 11.16, Theorem 11.17 with the blind's 0.00243 and shift s_m = (m−1)(27 + log₂(m−1)) (the blind's C(m) = 3 + s_m), Corollary 11.18 (ML-B for this class, N ≥ 2^{2(s_m+3)}) |
+| Verdict: thin frame (B2-9 in the constructor/audit files) | §11.7 | Remark 11.19 with proof, no upper containment |
+| Hostile M1, M2 | Theorem 11.6 | stated for an arbitrary set of pairs; overlap only a.e. (the count integrates over Ω_b, so no factor 2 is needed) |
+| Hostile M3 | proof of Corollary 11.10 | "at most 4K such members" under the a.e. reading, with the one-sided neighbourhoods of 0 |
+| Hostile M4 | proof of Lemma 11.2(a) | the frozen-column piece "is equal to the product of the two integrals" |
+| Hostile M5, M6 | Lemma 11.13 | the proof's 2(wD)^{1/2} + 1 (with w ≤ 3ρ′) is used; Steinhagen [St22] cited for w ≤ 3r |
+| Hostile M7 | Remark 11.20; §1.5 | fixed configurations classical (Tr93, Thm 1, attributed to Podkorytov; NP95), and they follow from thm:fat + cor:protrusions(ii); Theorems 11.15, 11.17 new only in their uniformity; negative answer to ML-B new; Ash–De Carli's assertion next to the novelty claim |
+| Hostile M8 | proof of Theorem 11.17 | the blind's corner selection gives literally S(v, (1, 1)) with vertex at the window centre, so Theorem 9.4 applies as stated |
+| Hostile M9 | Corollary 11.18 | only for N ≥ 2^{2(s_m+3)} |
+| Hostile M10 | — | not applicable (the robust version, B2-8 of the constructor, is not included) |
+| Hostile S1 | §10.4; §11.4; Problem 13.2; abstract; §1.3, §1.4 | the replacement text, adapted: ML-B refuted as stated; refuted in fixed finite frame sets for ‖R‖ ≤ A ln²N (Corollary 11.12, irrationally rotated square of side 2); halos only for norm ≍ N; the restriction to ‖R‖ ≤ A ln²N with R-dependent frames is not refuted and would suffice ((11.2), Problem 13.2). No claim that one-matched-witness statements cannot prove (Q*₂) |
+| Hostile N1–N5 | §12.3 | only exact-window values confirmed by `code_hostile_B2/` and recomputed (`code/dyadic_pieces.py`, `code/theta_check.py`; outputs identical to the audit's); diamond a = 3 values 0.1009, 0.0292, 0.0137 / 0.0135, 0.0067 ("roughly halving"); no halo numerics |
+| Blind-only remarks | Remark 11.8 | literal N ≤ 7; octagons for 1 < C < 3/2; C = 1 with c = 0.0089 — labelled "outside the audited results", with proofs; not in any theorem |
+| Updates | abstract; §1.3; §1.4; §1.5; new §1.6 Verification; Organization; §10 introduction; Problem 10.6 (retitled "answered negatively in Section 11"); Problem 13.1 (refers to Problem 13.2) | as listed in `STATUS.md` |
+| Bibliography | | [AD09], [Ho63], [Le01], [St22], [Ta95] added (21 items); DOIs checked on Crossref |
+| Code | `code/` | `pieces_check.py` and `theta_check.py` copied from `code_hostile_B2/` (docstrings only edited), `dyadic_pieces.py` new (driver); outputs `dyadic_pieces.txt` (2 min 26 s) and `theta_check.txt` (6 s) |
+| Layout | §11, §12 | five overfull boxes (13.7–33.6pt) in the first build removed by rewording (no change of content) |
+
+Build: three pdflatex passes, 0 warnings, no undefined references, no over- or underfull boxes; 39 pp.; Author "Curated by Paata Ivanisvili",
+Creator and Producer empty; acknowledgment line unchanged.
+

@@ -1,5 +1,83 @@
 # Status — paper/lattice-lebesgue
 
+## Version 3: draft (awaiting two paper audits)
+- Written 2026-12-09, 12:18–13:00 UTC, in place (`main.tex`, `main.pdf`), from the third-round record in
+  `targets/lattice-lebesgue/AUDIT.md` ("Coordinator's verdict, third round", 04:18 PT): `constructor_B2.md` (md5 8b905ae2…),
+  `audit_hostile_B2.md` (md5 ef1b26c0…; every fix applied, see the table), `blind_reconstruction_B2.md` (md5 8d819bbb…).
+- Files: `main.tex` md5 a15bf8b2e396774f8ffd46d288a494fd, `main.pdf` md5 80d49efdd36eeed161d5dbaab8719e0d, **39 pp.** (version 2: 29 pp.).
+  Code: `code/pieces_check.py` (md5 ca7f5bac…), `code/dyadic_pieces.py` (37a72082…) with `code/dyadic_pieces.txt` (2947dfde…),
+  `code/theta_check.py` (54526484…) with `code/theta_check.txt` (de20899a…); `example_o.*` and `lemma_q.*` unchanged.
+- Build: in /tmp, three pdflatex passes: no LaTeX warnings, no undefined references or citations, **no overfull or underfull boxes**
+  (none > 5pt; five found in the first build were removed by rewording). PDF Author "Curated by Paata Ivanisvili", Creator and Producer
+  empty (pdfinfo). Author line and the acknowledgment line unchanged; no company names, e-mail addresses or affiliations elsewhere.
+- Answer (scope of the third-round verdict): **N223 stays PARTIAL (slightly stronger)**; Conjecture C and (Q*₂) remain open. New: the
+  paper's missing lemma ML-B (Problem 10.6) has a **negative answer**; ML-B restricted to ‖R‖ ≤ A ln²N with R-dependent frames is open
+  and would still suffice (Problem 13.2); (Q*₂) holds uniformly for unions of m convex sets and for rectilinear sets.
+- Changes (details in `REVISIONS.md`, "Version 3"): new §11 "The missing lemma fails; two uniform classes" (Lemmas 11.1, 11.2, 11.5 = the
+  constructor's Lemmas 1.1–1.3 in the blind's formulation, Definition 11.3 and Lemma 11.4 from the blind, Theorems 11.6, 11.9, 11.15, 11.17 = the constructor's Theorems 1, 2, 3, 4,
+  thin frame = Remark 11.19); abstract; §1.3 (new paragraph); §1.4; §1.5 (novelty exactly as in the audit, Ash–De Carli next to it);
+  new §1.6 Verification (three rounds; third round = hostile audit + blind reconstruction); Organization; §10 introduction; §10.4 (S1 replacement text,
+  Problem 10.6 retitled "answered negatively"); new §12.3 Dyadic pieces (Table 2); new Problem 13.2 (restricted ML-B); bibliography
+  [AD09], [Ho63], [Le01], [St22], [Ta95] (DOIs checked on Crossref). Old §§11–12 are now §§12–13.
+- Constants used (stated in the paper): the **blind reconstruction's**, re-verified by the writer: Theorem 11.15 with
+  N₀ = (500m√C)^{4·3^{m+1}} and C₀²/(1728·9^m); Theorem 11.17 with 0.00243 (n_N − s_m)₊², s_m = (m−1)(27 + log₂(m−1)) (the blind's
+  C(m) = 3 + s_m; renamed because b_n is taken), 0.00126 ln²N for N ≥ 2^{2(s_m+3)}; Theorem 11.6 with A = ⌈log₂(112Λ/c₀²)⌉ and
+  |P| ≤ (2A − 1 + 8K(1 + 4/c₀)) n_N; Theorem 11.9 with the constructor's constants as recomputed by the hostile audit (22.4, 104, 26.2, 2746,
+  probability 0.4). Checks: δ < 5.86·10⁻⁵, √δ < 0.00766, (0.0174 − 0.00766)/4 > 0.00243, 0.00243/(4 ln²2) > 0.00126; 4.08(2√2)^{1/2} < 6.87,
+  64·6.87 < 440, exponent 3^{k−1}β/2, 192·9 = 1728; √(1504/3) < 22.4; 4𝒩 ≤ N⁶ for N ≥ 2¹².
+
+### Items of version 3 (numbering as in the compiled paper)
+"Both" = proved in the hostile audit B2 (verdict given) and in the blind reconstruction B2 (R1–R4); "hostile-only", "blind-only" as
+named; "new" = written by the paper writer, not literally in either (needs the paper audits' check).
+
+| Item | Statement | Round-3 status |
+|---|---|---|
+| Lemma 11.1 | L² control; Π ≤ 16/3 | both (constructor Lemma 1.1, VALID; used in blind R1) |
+| Lemma 11.2 | frozen column: product formula + δ^{1/2}; windowed interval ≤ 1/(2(‖s‖ − 1/(8L₂))), ∫ ≤ 2^{−b}/d | both (constructor Lemma 1.2, VALID, M4; blind Lemmas 1.3, 1.4) |
+| Def. 11.3 | Λ-doubly Lipschitz (blind's form, no "+2") | both (blind §1.2; constructor's form with +2 audited) |
+| Lemma 11.4(a) | diamond, Q_N ⊂ R ⊂ [−(N−1)/2, 3(N−1)/2]², 1-doubly Lipschitz | both (blind Lemma 1.2; constructor Theorem 1) |
+| Lemma 11.4(b) | polygons without horizontal/vertical edges are (Λ_P + 1)-doubly Lipschitz | **new** (claim in constructor Theorem 1 and in the audit's S1; constant and proof by the writer) |
+| Lemma 11.5 | pinning: (a) θ₁ + S_a near 0, (b) d ≤ 2^{1−b}/c₀, (c) E ⊃ I × J | both (blind Lemma 1.5; constructor Lemma 1.3 "axis lemma", VALID) |
+| Thm 11.6 | doubly Lipschitz: |P| ≤ (2A − 1 + 8K(1 + 4/c₀)) n_N, any subset of pairs, overlap a.e. | both (Theorem 1, VALID WITH FIXES M1, M2: arbitrary subsets; a.e. reading; blind Theorem 1.6) |
+| Cor. 11.7 | ML-B fails (diamond) for every C ≥ 3/2; ‖R^◇_N‖ ≥ a₂ ln²((N−1)/(64√2)) | both (C = 2 in the constructor; C ≥ 3/2 and the Yudin bound: **new**, one line each) |
+| Rem. 11.8 | (a) literal N ≤ 7; (b) octagons, 1 < C < 3/2; (c) C = 1, c = 0.0089 | **blind-only** (blind §1.1, Remarks 1.8, 1.9); labelled "outside the audited results", with proofs |
+| Thm 11.9 | random halos: pieces ≤ A_φ max L/N + 26.2(ln N/(L₁L₂))^{1/2}, ‖R‖ ≥ σ_φN/4, probability ≥ 0.4 | **hostile-only** (Theorem 2, VALID WITH FIXES M3); Bernstein step with the integer shift n₀ = ⌊N/2⌋: **new** wording |
+| Cor. 11.10 | halo count K + 2n_N(log₂(2A_φ/c) + 1) + ½log₂²(2746 ln N/c²); 4K a.e. | **hostile-only** (M3); one-sided-neighbourhood argument for 4K: **new** wording |
+| Rem. 11.11 | halos are not counterexamples to (Q*₂); frames (sketch, not used) | hostile-only (B2-4 "sketch, as tagged"; S1 point 1) |
+| (11.2), Cor. 11.12 | frame inequality; fixed finite frame sets fail for an irrationally rotated square | **hostile-only** (S1 points 2 and "What is true"); side-2 square and proof via Lemma 11.4(b): **new** |
+| Lemma 11.13 | thin convex sets lie on 4(ρ′D)^{1/2} + 1 lines (Steinhagen + Minkowski) | both (constructor Lemma 4.1, M5, M6; blind Lemma 2.1) |
+| Lemma 11.14 | Yudin's step with superset fibres | both (hostile §5 "Lemma 4.2 against lem:yudin-step"; blind Lemma 2.2); stated as a modification of Lemma 4.2: new wording |
+| Thm 11.15 | unions of m convex sets, C₀²/(1728·9^m), N ≥ (500m√C)^{4·3^{m+1}} | both (Theorem 3 with 1344, VALID WITH FIXES M5–M7; blind Theorem 2.3 with 500) |
+| Def. 11.16, Thm 11.17 | rectilinear, 0.00243(n_N − s_m)₊², no upper containment | both (Theorem 4 with 0.00218, VALID WITH FIXES M8, M9; blind Theorem 3.2 with 0.00243); M8 is moot: the blind's corner is literally S(v, (1,1)) |
+| Cor. 11.18 | ML-B holds for rectilinear sets, N ≥ 2^{2(s_m+3)}, c = 0.0097, K = 4, θ = 0 | both for the claim (M9: only N ≥ N₀(m)); constant 0.0097 and 0.52 ln²N: **new** |
+| Rem. 11.19 | thin frame on one side, C₀² ln(N+1) ln((N+w+1)/(w+1)) | both (B2-9, VALID; blind Theorem 4.1, no upper containment) |
+| Rem. 11.20 | credits: fixed configurations classical (Tr93 Thm 1 / Podkorytov; NP95; thm:fat + cor:protrusions(ii)); uniformity; ML-B answer new | hostile-only (M7, §6) |
+| §10.4 | ML-B refuted as stated; restricted form open and sufficient | hostile-only (S1 replacement text, adapted; no claim that one-matched-witness statements cannot prove (Q*₂)) |
+| Prob. 13.2 | restricted ML-B (‖R‖ ≤ A ln²N, R-dependent frames) | hostile-only (S1); formulation **new** |
+| §12.3, Table 2 | dyadic pieces, θ = 0 and axis-avoiding maxima | hostile-confirmed values (`code_hostile_B2/`), recomputed: identical (n = 10 vs 20 differ ≤ 0.0009) |
+| §1.5 | novelty of §11; Ash–De Carli unsupported | hostile-only (§6) |
+| §1.6 | Verification (rounds 1–3) | **new** (from `AUDIT.md` and this file) |
+
+### Flagged items (version 3)
+1. Numbering: the task calls the thin frame "B2-8"; in `constructor_B2.md` and `audit_hostile_B2.md` B2-8 is the robust version of
+   Theorem 4 and B2-9 the thin frame. The paper includes the thin frame (Remark 11.19) and omits the robust version, so fix M10 does
+   not apply.
+2. Hostile-only results in the paper: Theorem 11.9 and Corollary 11.10 (halos), Corollary 11.12 (fixed frames; the rotated-square
+   example is from S1, the proof is the writer's), Problem 13.2 and the §10.4 text.
+3. Blind-only: Remark 11.8 (a)–(c), outside the theorems, labelled, with proofs; nothing depends on it.
+4. New in the paper (please check): Lemma 11.4(b) with Λ_P + 1; Corollary 11.7 for C ≥ 3/2 and its Yudin bound; the 4K a.e. count in
+   Corollary 11.10; the shifted Bernstein step (frequencies < 3N/2, grid M = ⌈6πN⌉); Corollary 11.18's c = 0.0097; §1.6.
+5. Not re-read against the sources (statements as quoted by the audits): Ledoux, Corollary 4.10 (Talagrand's inequality in the form
+   4e^{−r²/4} for convex 1-Lipschitz functions of [0,1]-valued independent variables); Steinhagen's planar inequality w ≤ 3r;
+   Ash–De Carli §1.3 (wording from `audit_hostile.md` l. 406 and `audit_hostile_B2.md` l. 241). Bibliographic data and DOIs of all five
+   new items checked on Crossref.
+6. `theta_check.py` searches only 15 spatial centres near the constructor's maximizing centres (stated in the paper and the script).
+7. Not reported: the checkerboard values, diamond N = 128 at (4,6), (5,6), the constructor's periodized-window values and halo numerics
+   (N1–N5).
+8. N₀(φ) in Theorem 11.9 is not explicit (as in the source). The title is unchanged.
+
+## Version 2 record (FINAL 2026-12-07 10:47 PT; kept as history, numbering of version 2)
+
 - Target: lattice-lebesgue (problem N223; catalogue entry ATT-nazarov-lebesgue-constants-ball-lower-bound). The conjecture of Nazarov,
   recorded by E. Liflyand, *Lebesgue constants of multiple Fourier series*, Online J. Anal. Comb. 1 (2006), Art. 5 (doi:10.61091/ojac-105),
   §4 "Generalizations of the Bochner–Riesz means", item 4.2, p. 38: L_N(W) ≥ c(W) lnⁿ N for every bounded W ⊂ ℝⁿ containing a ball.
@@ -311,8 +389,8 @@ Sixteen items.
 - 2026-12-07 10:15 PT: version 2 written by the paper writer (R5 (a)–(f), O9, O11; constructor B's verified results as §§7–10; see
   `REVISIONS.md`, "Version 2"). Blind checks needed: the 24 items of "Statements beyond the verified list (version 2)".
 
-## Status
-- Current files: `main.tex` md5 a479075d0649d2d1f0b6be8298df9da3, `main.pdf` md5 1654a485d485c0b7067ddc0744d18597 (29 pp.); `code/example_o.py`, `code/example_o.txt`
+## Status of version 2 (history; version 3 is at the top)
+- Version-2 files: `main.tex` md5 a479075d0649d2d1f0b6be8298df9da3, `main.pdf` md5 1654a485d485c0b7067ddc0744d18597 (29 pp.); `code/example_o.py`, `code/example_o.txt`
   (unchanged output), `code/lemma_q.py`, `code/lemma_q.txt` (new).
 
 **FINAL** (version 2; passed two independent paper audits; both version-2 re-reviews PASS on main.tex md5 a479075d…, main.pdf md5
