@@ -748,7 +748,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper drafted (22:32 PT; "Singular integrals with kernel z̄/z² on self-similar sets", 17 pp.; md5 b8aa2ceb… / 4447563b…; clean build;
   flagged: Huovinen 2001, David 2001, Jaye–Merchán described from the hostile audit only; book theorem numbers (Hurewicz–Wallman, Mattila)
   unchecked; Remark 2.6, the remark after Prop C and the separation details in Prop D unaudited additions; numerics exclude rounding);
-  committed (new paper, draft PDF included); paper audits launched.
+  committed (new paper, draft PDF included); paper audits launched (auditor 1 bc-898131c1…, auditor 2 bc-b46518ec…).
 - rademacher-exponent (N080) third pass launched (18:30 PT; constructor C = resumed constructor B, bc-51bfe3e7…): Problem DL (remove the
   log log ⇒ (DI₃)), multi-scale spreading steps to go below 3, or a rigorous lower bound κ* > 2; else the precise missing lemma.
   Done (18:59 PT; unaudited): DL NOT solved; κ* ∈ [2,3] unchanged. **Theorem C**: product sets Ω₁ × G (any event, any measurable G, random
