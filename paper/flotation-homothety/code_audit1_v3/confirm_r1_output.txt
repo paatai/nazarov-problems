@@ -1,0 +1,4 @@
+my C_4 enclosure at s = 2.65: [357.572725257024, 357.572725257024]
+upper endpoint <= 357.5727: False ; <= 357.5728: True ; <= 357.6: True
+Theorem 1.5(b), lambda_0 = 2/5: Gamma/357.5728 >= 3.831388e-07, Gamma/357.6 >= 3.831096e-07 (>= gamma = 3.8e-7: True) ; 357.6*gamma = 1.358880e-04 < Gamma: True
+Theorem 1.5(c), lambda_0 = 1/2: Gamma/357.5728 >= 1.957643e-07, Gamma/357.6 >= 1.957494e-07 (>= gamma = 1.95e-7: True) ; 357.6*gamma = 6.973200e-05 < Gamma: True

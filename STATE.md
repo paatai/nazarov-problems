@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 20:53 PT (= 04:53 UTC; hour ~74 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 21:16 PT (= 05:16 UTC; hour ~74 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -734,7 +734,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Hostile B (20:23 PT; audit_hostile_B.md): no fatal/serious; Theorems B, B∞, Corollaries B′, 6.4, Props 5.1, 6.1 (⇒), 6.3 VALID; numerics
   reproduce (~10⁻¹⁰). Huovinen check: his set is not self-similar for any similarity IFS (o(r)-flat along a sequence of scales at every point);
   freezing m_n = m gives SSC sets where his kernel is unbounded — consistent. Minor: Huovinen proves L² only on a subset (fix the 'from B′'
-  wording); novelty overstated for k_t outside the open window; cite David (2001). Blind B still running.
+  wording); novelty overstated for k_t outside the open window; cite David (2001).
+  Blind B (21:16 PT; blind_reconstruction_B.md): S1 (sector criterion) proved (CM + Cotlar, and an own proof allowing rotations/reflections); S5
+  (Huovinen's set not SSC self-similar) proved; S2 FAILED in general (proved for hull angle ≤ π/3; computer-assisted for the four-corner and
+  hexagonal sets; stalls at 'the fixed-point field is not a coboundary'; notes that citing CM with rotations/reflections exceeds its
+  hypotheses); S3, S4 failed in general (S4 for rotation-free k_t with t ∉ (−1, 0)). Nothing believed false. → Theorems B, B∞, Cor 6.4 NOT YET
+  VERIFIED. Blind B level 2 launched (21:16 PT; bc-593b9bae…; blind_statements_B2.md = the lemma chain L1–L6 for Theorem B, M1–M4 for B∞).
 - rademacher-exponent (N080) third pass launched (18:30 PT; constructor C = resumed constructor B, bc-51bfe3e7…): Problem DL (remove the
   log log ⇒ (DI₃)), multi-scale spreading steps to go below 3, or a rigorous lower bound κ* > 2; else the precise missing lemma.
   Done (18:59 PT; unaudited): DL NOT solved; κ* ∈ [2,3] unchanged. **Theorem C**: product sets Ω₁ × G (any event, any measurable G, random
