@@ -18,6 +18,7 @@ PASS Lemma 8.1 (exact, Z/512, 1-4 atoms, random N | 512, s <= 512/N, gamma, beta
 PASS Lemma 8.1 for N = 1 without the beta and leak terms (exact): 4000 configurations, 0 violations
 PASS case (S) count of Lemma 8.3 per section (exact): 0 violations
 PASS Remark 8.2: equality in Lemma 8.1 (half circle with N = 1; alternating intervals with gamma = beta = 1)
+PASS Remark 8.2(a): equality in Lemma 8.1 for E = Omega x J_0, gamma = beta = 1, every 2 <= N <= 200 (exact interval arithmetic): 2587 cases (N odd and even, s in [0, 1/N]), 0 failures
 PASS Remark 8.9: int_E|f|^2 = 2^{-s}(int_G|P|^2 + m(G)||r||^2) (exact enumeration of signs): lhs = 0.857575013216, rhs = 0.857575013216
 PASS Theorem 9.1: explicit C_7 bounds the log of the constant (B=2000; C_W=C_2 in {1,10,1000}): max ratio 0.174
 PASS Corollary 9.2: C_8 = 3.6 C_7 (8.2 + log2(4B)) bounds the exponent: max ratio 0.792

@@ -182,14 +182,18 @@ Eleven items.
   - **Open:** the sharp value of κ*; (DI₃) exactly; the doubling lemma (Problem 7.4) without the factor max{1, log log}. The lower bound
     stays 2. The abstract, §1.2, §1.4, §7 and §10 all say this.
 - Paper: `main.tex` / `main.pdf`, **25 pp.**, title unchanged: "An improved exponent in the distributional inequality for Rademacher
-  Fourier series". Version 2: `main.tex` md5 2fa9321438611ef2c8d406a0de8077cb; `main.pdf` md5 8262ebf09d4d20726eaa3783f892bed7.
-  (Version 1, final: `main.tex` md5 c574e09b…, `main.pdf` md5 79d41c83…, 16 pp.; the version-1 record above is unchanged.)
+  Fourier series".
+  - Version 2, revision 1 (current): `main.tex` md5 c2fb6b8d4793636ee68cb312408c185e; `main.pdf` md5
+    a88c8d663f00a04fd5f0dcfdc85d7c0d; 25 pp. The changes are listed in `REVISIONS.md`, "Version 2, revision 1".
+  - Version 2 as audited: `main.tex` md5 2fa9321438611ef2c8d406a0de8077cb; `main.pdf` md5 8262ebf09d4d20726eaa3783f892bed7; 25 pp.
+  - Version 1, final: `main.tex` md5 c574e09b…, `main.pdf` md5 79d41c83…, 16 pp. The version-1 record above is unchanged.
   - Structure: §1 Introduction (Theorem 1.4 and Corollary 1.5 added to §1.2; §§1.3–1.6 updated); §§2–6 as in version 1, except that §4
     gains white and black intervals and Lemma 4.6; §7 Larger gains and a doubling problem (retitled; was "Towards κ* ≤ 3"); §8 The
     exponent 3: proof of Theorem 1.4 (new); §9 Sets with a polynomial progression scale (new); §10 Open problems (was §8);
     Acknowledgments; 12 references (new: [Na00]).
   - Author line "Curated by Paata Ivanisvili" and the PDF metadata as in version 1 (Author "Curated by Paata Ivanisvili", Creator and
     Producer empty). The only mention of companies or software agents is the required last line before the bibliography, unchanged.
+    Since revision 1 the PDF Info dictionary also has no `PTEX.Fullbanner` entry (`\pdfsuppressptexinfo=-1`; audit 2, O1).
   - Built with four pdflatex passes: no warnings, no undefined references, no over- or underfull boxes. Auxiliary files removed.
 - Written from `targets/rademacher-exponent/`: `AUDIT.md` (second pass), `constructor_B.md` (md5 2ae3b126…), `audit_hostile_B.md`
   (md5 f9e43a3d…) and `blind_reconstruction_B.md` (md5 9be558c0…). Other sources:
@@ -197,7 +201,13 @@ Eleven items.
     Lemma C.2 "very similar to Lemma 3.4" of [Na]);
   - Nazarov 1993, `data/pdf/arch_paper.tex` (white and black intervals, lines 3520–3548; Lemma 3.4, lines 3611–3636);
   - `catalog/papers/P017.md` for [Na00].
-- **Status: Version 2: awaiting two independent paper audits.**
+- Paper audits of version 2:
+  - `AUDIT_paper_1_v2.md`: PASS WITH FIXES. One required fix: scope the third sentence after Problem 10.1. Optional (a)–(f).
+  - `AUDIT_paper_2_v2.md`: PASS WITH FIXES. R1: the odd-N case of Remark 8.2(a). R2: the same sentence after Problem 10.1. Optional
+    O1–O5.
+  - Revision 1 applies all required fixes and adopts all optional suggestions; the two fixes to the same sentence are merged into one.
+    No theorem statement changes, and the page count stays 25. Details are in `REVISIONS.md`, "Version 2, revision 1".
+- **Status: Version 2, revision 1 — awaiting confirmation by both paper auditors.**
 
 ## Version 2: contents and status of the new results
 Numbering is as in the compiled paper; constructor numbering is from `constructor_B.md`. In this table, "hostile" means
@@ -214,7 +224,7 @@ the dichotomy of Lemma B2, the recursion, an arXiv search). "Blind" means `blind
 | §1.3 | budget: cost e^{O(n log n)} per step with gain μ/(4n) gives ∫ n² log n dx/x ≍ L³ log L | informal; made precise in Prop 8.5 |
 | Lemma 4.6 | [NNS, Lemma C.1] (white part) with constant C_W ≥ 1; white and black intervals of the partition 𝒥_N | NNS App. C; hostile (re-checked in the source; the constructor's restatement, in the printed form with M^{2n+1}, is faithful); this restatement BEYOND |
 | Lemma 8.1 | Δ_s(E) ≤ μ(W_γ∖E) + μ(E∩B_γ) + μ(E∩B_β) + (sN/β)μ(E) for 0 ≤ s ≤ 1/N, γ, β ∈ (0, 1]; for N = 1, Δ_s(E) ≤ μ(W_γ∖E) + μ(E∩B_γ) | Lemma B1; verified (hostile: sharp, no violation in 329 million exhaustive small cases; blind: counting lemma, 2686 random sets; `code_B/`: 1600 sets); NEW as far as we can tell |
-| Remark 8.2 | (a) equality cases; (b) comparison with [NNS, Lemma C.2]; (c) Lemma 8.1 as the dual of [Na, Lemma 3.4] | (c) hostile (novelty); (a) BEYOND in part |
+| Remark 8.2 | (a) equality cases (N = 1; even N; since revision 1, E = Ω × J₀ for every N ≥ 2); (b) comparison with [NNS, Lemma C.2]; (c) Lemma 8.1 as the dual of [Na, Lemma 3.4] | (c) hostile (novelty); (a) BEYOND in part; the example added in revision 1 comes from both version-2 paper audits, which checked it exactly |
 | Lemma 8.3, (8.1), (8.2) | Below x_*, each step is cheap (γ = n⁻³, cost K_C(x) = e^{O(n log n)}, gain x/(4n)) or sparse (γ = x², cost K_S(x) = e^{O(L²)}, gain ≥ x); log K_C ≤ C₅ L log L, log K_S ≤ C₅ L² | Lemma B2; verified (hostile); x_*, K_C, K_S, C₅ BEYOND |
 | Prop 8.4 | D(x) ≤ max{e^{Λ_*}, 3/x, K_C(x)D(ψ(x)), K_S(x)D(2x)} for x ≤ x_*, with Λ_* = log D(x_*) | Proposition B3; verified (hostile) |
 | Prop 8.5 | log D(ν) ≤ Λ_* + C₆ L(ν)³ log L(ν), C₆ = max{1, BC₅/0.29} | proof of Theorem B; verified (hostile; blind H1); C₆ BEYOND |
@@ -228,7 +238,7 @@ the dichotomy of Lemma B2, the recursion, an arXiv search). "Blind" means `blind
 | Remark 9.3 | (a) complements Lemma 7.3, does not generalise it; (b) in the NNS example ℓ ≥ μ(E), so the power 2 cannot be lowered in this class; (c) the ℓ-dependence cannot be removed without proving (DI₂) | (a), (b) hostile (fix F2); **(c) blind only** (its §6) |
 | Remark 9.4 | reduction: s₀ ≥ exp(−L²) gives exp(O(log³)), s₀ ≥ μ^A gives exp(O_A(log²)); a counterexample to (DI_κ), κ > 2, needs s₀ below every power of μ | reduction remark; verified (hostile) |
 | §7 | title and introduction; paragraph after Problem 7.4 (DL holds up to log log); Prop 7.5(a) no longer claims "κ* ≤ 3"; Remark 7.6(ii) adds the case ℓ ≥ μ^A; paragraph after Heuristic 7.7 (Theorem 1.4 sidesteps the heuristic) | updated text; fix F4 |
-| §10 | Problems 10.1 (determine κ*; (DI₃)? κ* < 3?), 10.2 (κ* = 2?), 10.3 (discarding an event) | open; the discussion after 10.1 is heuristic |
+| §10 | Problems 10.1 (determine κ*; (DI₃)? κ* < 3?), 10.2 (κ* = 2?), 10.3 (discarding an event) | open; the discussion after 10.1 is heuristic; revision 1 limits its third sentence to spreading schemes of the kind used in this paper |
 
 ## Version 2: fixes required by `AUDIT.md` and the hostile audit, and where they are
 - F1: C₂ ≥ 1 is assumed (start of §8; enlarging C₂ weakens Lemma 4.3). "For almost every ω" in the proof of Theorem 9.1. The ℓ/N clash:
@@ -264,6 +274,8 @@ discussion after Problem 10.1, as a heuristic and not as a conjecture. [NNS, Lem
    measure algebra, and E ↦ ∫_E|f − b|² is absolutely continuous.
 3. The discussion after Problem 10.1 is a sketch. It argues that steps of cost exp(C L log L) with gain factor 1 + L^{−1+δ} would give
    κ* ≤ 3 − δ "by the argument of Proposition 7.5(b)", and that the steps of these schemes cost at least e^{cn}. Both are heuristic.
+   Revision 1 limits its third sentence to "spreading schemes of the kind used in this paper" and puts it in the conditional ("would
+   require"), as both version-2 paper audits require.
 4. The explicit constants are my bookkeeping. `code/check_v2.py` checks them, or the elementary inequalities behind them:
    - x_* (64BxL(x) ≤ 1, L(x) ≥ 2e; x_* = 4.5·10⁻⁷ is admissible for B = 2000), K_C, K_S and C₅ = B(5 log C_W + 8 log C₂ + 48 log(2B) + 62)
      + log(48B) + 2;
@@ -276,7 +288,8 @@ discussion after Problem 10.1, as a heuristic and not as a conjecture. [NNS, Lem
    N = 1. So is the measurability of W_γ and B_γ, noted in §4.
 7. Remark 8.2(a): the equality example for even N (alternating intervals, γ = β = 1) is mine and is checked exactly by
    `code/check_v2.py`; the example for N = 1 (E = Ω × [0, ½), s = ½) is the hostile audit's. In Remark 8.2(c), the reading of
-   [Na, Lemma 3.4] is from `data/pdf/arch_paper.tex`.
+   [Na, Lemma 3.4] is from `data/pdf/arch_paper.tex`. Revision 1 adds the example E = Ω × J₀ with γ = β = 1 for every N ≥ 2, from the
+   version-2 paper audits (audit 2, R1; audit 1, (c)). `code/check_v2.py` checks it exactly for every 2 ≤ N ≤ 200.
 8. The written proof of Corollary 8.6 is mine: induction on j with q = 1 + 1/(4n(ν)), J ≤ 4n, and at most one sparse step per doubling.
    So is the first sentence of Remark 8.7.
 9. Remark 8.7 also claims that the log n has three sources and that thresholds of order 1 would not remove it. This is an accounting
@@ -297,8 +310,8 @@ discussion after Problem 10.1, as a heuristic and not as a conjecture. [NNS, Lem
   and [Na, Lemma 3.4] and the white and black intervals against `data/pdf/arch_paper.tex`.
 
 ## Version 2: reproducibility
-`code/check_v2.py` (output `code/check_v2.txt`) contains 24 checks and reports ALL PASS. It is single-threaded, uses the standard
-library, numpy and mpmath, and takes about 4 s. Run it with
+`code/check_v2.py` (output `code/check_v2.txt`) contains 25 checks and reports ALL PASS. Version 2 had 24; revision 1 adds the check of
+the new example in Remark 8.2(a). It is single-threaded, uses the standard library, numpy and mpmath, and takes about 5 s. Run it with
 `OMP_NUM_THREADS=1 nice -n 10 timeout 600 python3 check_v2.py > check_v2.txt` (from `code/`). It checks:
 - x_* for B ∈ {2000, 5000, 10⁵}, and that 4.5·10⁻⁷ is admissible for B = 2000;
 - in the proof of Lemma 8.3: the grid choice (N, M and the leak coefficient; exact arithmetic), n³ − 1 ≥ 32n for n ≥ 6, and the
@@ -307,10 +320,17 @@ library, numpy and mpmath, and takes about 4 s. Run it with
 - the two recursion inequalities behind C₆ (Proposition 8.5) and the elementary constants of its proof;
 - J ≤ 4n and 2·3.6² ≤ 26 (Corollary 8.6); L ≤ 3.6 log(2/ν), log L ≤ 2 max{1, log log(2/ν)} and 2·3.6³ ≤ 94 (Theorem 1.4); the
   elementary bounds in the proof of Corollary 1.5(c);
-- Lemma 8.1 exactly on 4000 random discretised configurations, and its form for N = 1 on 4000 more;
-- the equality cases of Remark 8.2(a);
+- Lemma 8.1 exactly on 4000 random configurations, and its form for N = 1 on 4000 more. The sections are unions of cells of ℤ/512,
+  the shifts are multiples of 1/512, and N divides 512. The version-2 paper audits tested odd N and non-aligned endpoints with their
+  own scripts;
+- the equality cases of Remark 8.2(a):
+  - N = 1 and even N, on cells of ℤ/1024;
+  - since revision 1, E = Ω × J₀ for every 2 ≤ N ≤ 200, with exact interval arithmetic and shifts s ∈ [0, 1/N] that include
+    non-grid rationals;
 - the identity of Remark 8.9 on one example (exact enumeration of the signs; b = 0);
 - C₇ (Theorem 9.1) and C₈ (Corollary 9.2) against the logarithm of the constant, and the progression bound for unions of arcs
   (exact).
 
-md5: `code/check_v2.py` b873a9468d895dc206e884cf770d6d56; `code/check_v2.txt` 7f96132789b9ecf445e34486536c1870.
+md5 (revision 1): `code/check_v2.py` 63e4a77d5fe4141b8e1cff67e19a8ef9; `code/check_v2.txt` edb75a4f0b490d3ab1cf643141b21028. In
+version 2 they were b873a946… and 7f961327…. `code/check_constants.py` is unchanged, and its rerun reproduces `code/check_constants.txt`
+byte for byte.

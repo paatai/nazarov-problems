@@ -311,6 +311,80 @@ def check_lemma81():
     check("Remark 8.2: equality in Lemma 8.1 (half circle with N = 1; alternating intervals with gamma = beta = 1)", ok)
 
 
+# Exact arithmetic for finite unions of half-open intervals [a, b) of T = [0, 1), Fraction endpoints.
+def _norm(ivs):
+    ivs = sorted((a, b) for a, b in ivs if a < b)
+    out = []
+    for a, b in ivs:
+        if out and a <= out[-1][1]:
+            out[-1] = (out[-1][0], max(out[-1][1], b))
+        else:
+            out.append((a, b))
+    return out
+
+
+def _shift(ivs, s):
+    """(G + s) mod 1 for 0 <= s < 1."""
+    res = []
+    for a, b in ivs:
+        a2, b2 = a + s, b + s
+        if b2 <= 1:
+            res.append((a2, b2))
+        elif a2 >= 1:
+            res.append((a2 - 1, b2 - 1))
+        else:
+            res += [(a2, Fraction(1)), (Fraction(0), b2 - 1)]
+    return _norm(res)
+
+
+def _meas(ivs):
+    return sum((b - a for a, b in ivs), Fraction(0))
+
+
+def _inter(X, Y):
+    return _norm([(max(a, c), min(b, d)) for a, b in X for c, d in Y])
+
+
+def _minus(X, Y):
+    res = []
+    for a, b in X:
+        pieces = [(a, b)]
+        for c, d in Y:
+            new = []
+            for p, q in pieces:
+                if d <= p or c >= q:
+                    new.append((p, q))
+                else:
+                    new += [iv for iv in ((p, c), (d, q)) if iv[0] < iv[1]]
+            pieces = new
+        res += pieces
+    return _norm(res)
+
+
+def check_remark82_single():
+    """Remark 8.2(a): E = Omega x J_0 with gamma = beta = 1 and 0 <= s <= 1/N gives equality for every N >= 2."""
+    rng = random.Random(5)
+    bad = count = 0
+    for N in range(2, 201):
+        G = [(Fraction(0), Fraction(1, N))]
+        parts = [[(Fraction(i, N), Fraction(i + 1, N))] for i in range(N)]
+        gam = bet = Fraction(1)
+        white_g = [_meas(_inter(G, J)) >= gam * Fraction(1, N) for J in parts]
+        white_b = [_meas(_inter(G, J)) >= bet * Fraction(1, N) for J in parts]
+        W = _norm([iv for J, w in zip(parts, white_g) if w for iv in J])
+        Bg = _norm([iv for J, w in zip(parts, white_g) if not w for iv in J])
+        Bb = _norm([iv for J, w in zip(parts, white_b) if not w for iv in J])
+        ss = [Fraction(0), Fraction(1, N), Fraction(1, 2 * N), Fraction(1, 3 * N)]
+        ss += [Fraction(rng.randrange(0, q + 1), q * N) for q in (7, 101, 10**6 + 3) for _ in range(3)]
+        for s in ss:
+            lhs = _meas(_minus(_shift(G, s), G))
+            terms = (_meas(_minus(W, G)), _meas(_inter(G, Bg)), _meas(_inter(G, Bb)), s * N / bet * _meas(G))
+            count += 1
+            bad += not (lhs == sum(terms) == s and terms[:3] == (0, 0, 0))
+    check("Remark 8.2(a): equality in Lemma 8.1 for E = Omega x J_0, gamma = beta = 1, every 2 <= N <= 200 (exact interval arithmetic)",
+          bad == 0, f"{count} cases (N odd and even, s in [0, 1/N]), {bad} failures")
+
+
 # ---------------------------------------------------------------------------
 # Remark 8.9: the identity int_E |f|^2 = 2^{-s} (int_G |P|^2 + m(G) ||r||^2) for E = X x G.
 # ---------------------------------------------------------------------------
@@ -414,6 +488,7 @@ if __name__ == "__main__":
     check_induction()
     check_elementary()
     check_lemma81()
+    check_remark82_single()
     check_remark89()
     check_thm91()
     print(f"\n{'ALL PASS' if not FAILED else 'FAILED: ' + ', '.join(FAILED)}")
