@@ -1,6 +1,6 @@
 # Status — paper/random-sparse-zygmund
 
-## Version 2, revision 1 — awaiting confirmation by both paper auditors (2026-12-09 04:54 PT, coordinator: merged both audits' required fixes; `main.tex` md5 a8e7b7198083b6a264476e87476889e6, `main.pdf` md5 b51e79079ea050b060debd3da695bcd9, 26 pp.; see REVISIONS.md). History: Version 2: draft (awaiting two paper audits)
+## FINAL (version 2; 2026-12-09 04:58 PT). Version 2, revision 1 passed both paper audits: audit 1 (`AUDIT_paper_1_v2.md`) PASS WITH FIXES → confirmation PASS; audit 2 (`AUDIT_paper_2_v2.md`) PASS WITH FIXES → confirmation PASS. `main.tex` md5 a8e7b7198083b6a264476e87476889e6, `main.pdf` md5 b51e79079ea050b060debd3da695bcd9, 26 pp. History: Version 2: draft (awaiting two paper audits)
 
 - Paper: `main.tex` / `main.pdf`, written in place, **26 pp.** md5: `main.tex` cfb301f8ad002a2bb7e4505cfdfcda54,
   `main.pdf` bb475f7087871e300a33a94660cdbe5e. Three pdflatex passes in a scratch directory under `/tmp` (no auxiliary files in

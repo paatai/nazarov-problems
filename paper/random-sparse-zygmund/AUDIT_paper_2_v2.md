@@ -442,3 +442,32 @@ These documents were read after the independent pass.
   - Flag 3 (single-check items): checked, §4.5.
   - Flag 5 (references): checked, §4.7.
   - Flag 6 ("≫ $n^{2(1-p)}$ arcs"): leads to Fix 3.
+
+## Confirmation round (version 2, revision 1)
+
+**Version checked.**
+- Source commit `afb876a2`; `main.tex` is unchanged at HEAD `ff248f93`.
+- `main.tex` md5 `a8e7b7198083b6a264476e87476889e6`; `main.pdf` md5 `b51e79079ea050b060debd3da695bcd9` (26 pp., working tree).
+- No git writes. Scratch files are in `/tmp/rsz_a2_conf/`.
+
+**Verdict: PASS.**
+
+1. **My fixes are resolved.** All 12 Old/New blocks of §2 are applied verbatim: 1a–1i, 2a, 2b and 3.
+   - Each new text occurs exactly once in revision 1.
+   - Applying the 12 blocks to v2 (`255cd2b6`) reproduces revision 1, except at the three places in item 2.
+   - No `\cS_K(` and no `\cS_1(2k)` remain, and the families $\cS_j(k)$ of Theorem 1.8 are unchanged.
+2. **The other changes introduce no error.**
+   - **Abstract (line 50).** It now reads "to families of polynomial size and, through an approximation by such families, to Boolean combinations of boundedly many sets $\{x:Dx\in I\}$ with arcs $I$ and $D\le n^C$". This is correct.
+     - Corollary 1.12(c) approximates each $E\in\mathcal B_n$ from inside by a set $E'$ of the polynomial-size family $\mathcal F'_n$ and then applies (b). The family $\mathcal B_n$ itself is not of polynomial size.
+     - "$D\le n^C$" means $D\in\N$, the convention the abstract sets earlier ($\{x:Dx\in E\}$ with $D\in\N$), as in $\mathcal B_n$.
+   - **§12 (line 1000).** It now restricts to "all sets of measure at least $n^{-\theta}$, for a small $\theta>0$, in a family of polynomial size at once (…; by Remark 9.6 the restriction on the measure cannot be dropped)". This is correct.
+     - The statement is Corollary 1.12(b), with $4(2s-1)\theta<1-p$ and $A_0+2s(2s-1)\theta<s(1-p)-p$.
+     - By Remark 9.6, for every $N$-element set $A$, short arcs of length at most $n^{-(1-p)-\eps'}$ violate $2/c_s(\mu(E))$, and hence also $3/(2c_s(\mu(E)))$. Such arcs lie in polynomial-size families.
+   - **§1.6 (line 279).** It now reads "Section 9 then passed two independent audits of the written text." `sec:fixed` resolves to Section 9, and this PASS confirms the sentence on the side of audit 2.
+3. **Nothing else changed.** A word-level diff of v2 against revision 1 finds 27 changed spans; all of them belong to the 12 fixes and the three changes above. The line count is unchanged (1044).
+4. **Build.**
+   - A scratch copy (`/tmp/rsz_a2_conf/build/`, `pdflatex` three times) gives 0 warnings, no undefined references, no `??` and 26 pages.
+   - Its `pdftotext` output is byte-identical to that of the working-tree `main.pdf`.
+   - Formalities are unchanged: `pdfauthor` and the author line read "Curated by Paata Ivanisvili", the acknowledgment is exact, and there are no other company names.
+
+The optional suggestions O1–O7 were not applied; none of them affects correctness.

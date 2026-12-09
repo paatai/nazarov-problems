@@ -1019,7 +1019,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   source, STATUS and code committed, main.pdf held back until FINAL; paper audits v2 launched.
   Paper v2 audits: 1 PASS WITH FIXES (4: k_0 = 2k and |D_j| ≤ n; abstract Boolean combinations via approximation; §12 μ(E) ≥ n^−θ; rename
   𝒮_K → 𝒢_K) — the Bourgain-free fixed-set all-D claim is CORRECT; 2 PASS WITH FIXES (3: rename; k_0/|D_j| at l. 270 and 1002; l. 273
-  overstatement) — the claim fully proved. Revision 1 merged (04:54 PT; md5 a8e7b719… / b51e7907…; 26 pp.); confirmations launched.
+  overstatement) — the claim fully proved. Revision 1 merged (04:54 PT; md5 a8e7b719… / b51e7907…; 26 pp.); both confirmations PASS → **PAPER v2 FINAL** (04:58 PT; 26 pp.).
 
 ## Twenty-third wave (launched 2026-12-09 04:04 PT; ~3 h time box, ≤ 2 cores at nice 10; all STILL OPEN)
 - poincare-cube-lp (N205, sharp L^p Poincaré constant κ_p on the cube, 1 < p < 2): note-writer + constructor A (bc-3a2aa2a8…). Mechanisms:

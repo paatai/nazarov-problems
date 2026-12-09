@@ -362,3 +362,31 @@ Scratch material outside the repository, in `/tmp/audit1v2/`:
 - `build/`: the clean rebuild;
 - `build_fixed/`: the build with F1–F4 applied;
 - Tropp's arXiv v7, the CRAS note, the paving paper and the subdictionaries preprint, as PDFs and text.
+
+## Confirmation round (version 2, revision 1)
+
+**Object.** Source commit afb876a2. `main.tex` md5 `a8e7b7198083b6a264476e87476889e6`; it is identical to the working tree and unchanged at HEAD ff248f93. `main.pdf` md5 `b51e79079ea050b060debd3da695bcd9`, 26 pp., in the working tree.
+
+### Verdict: PASS
+
+**1. My fixes are resolved.** I checked with `code_audit1_v2/check_fixes.py`: each new text occurs exactly once, each old text is gone, and no `\cS_K(` or `\cS_1(2k)` remains.
+- F2 (abstract), F3 (§12) and F4a–F4i (𝒢_K(k) in all nine places) are applied verbatim.
+- F1 (l. 270) is applied as "with $C_0=1$ and with $k_0=2$ for the boxes and $k_0=2k$ for the unions of cells", together with $|D_1|,|D_2|\le n$. This is mathematically the same as my wording.
+
+**2. The other changes introduce no error.**
+- **Line 1002**, "$|D_1|,|D_2|\le n$": correct. The sentence concerns boxes, for which Corollary 1.12(c) applies with k₀ = 2 and C₀ = 1, and {x : Dx ∈ I} = {x : |D|x ∈ −I}.
+- **Line 273**, "have more than $a_\eta(m)n^{2(1-p)-\eps}$ arcs": correct. It now matches the sentence before it in the same paragraph (by Theorem 10.x (windows), at level 1−η such sets have more than a_η(m)n^{2(1−p)−ε} arcs), and a_η(m) is introduced there. The old phrase "many more than n^{2(1−p)}" overstated what is proved.
+- **§1.6**, "Section~\ref{sec:fixed} then passed two independent audits of the written text.": confirmed. Both paper audits of version 2 checked Section 9 in its written form; their required fixes are merged, and this confirmation is a PASS. The sentence reads correctly in context, and its wording parallels the version-1 sentence earlier in the paragraph.
+
+**3. Nothing else changed.** A token-level diff of `main.tex` between 255cd2b6 and afb876a2 shows 27 changed segments, all at the locations above:
+- l. 50 (F2);
+- l. 250, 259, 260, 267, 838, 914 and 1002 (F4);
+- l. 270 (F1);
+- l. 273;
+- l. 279 (§1.6);
+- l. 1000 (F3);
+- l. 1002 ($|D_1|,|D_2|$).
+
+The author line, `pdfauthor` and the acknowledgment are unchanged and exact. `code/` is unchanged since 255cd2b6, so the reruns of the first round remain valid. The "Version 2, revision 1" entry of `REVISIONS.md` describes the diff accurately.
+
+**4. Rebuild.** The scratch copy in `/tmp/audit1v2/confirm/build/` built with three pdflatex passes: 26 pp., no warnings, no undefined references. PDF metadata Author: "Curated by Paata Ivanisvili". The extracted text is identical to the working-tree `main.pdf`.
