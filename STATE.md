@@ -1294,6 +1294,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper audit 2 v4 (13:11 PT, bc-0e5f0cfc…): PASS WITH FIXES (three wording fixes: [FPS] cited for its random construction, not projective planes;
   §12 arbitrary-set description (coefficients near-binomial up to 11%; extra pieces also at μ = 2⁻⁵; sections not arcs at 2⁻⁹, 2⁻¹⁰); 44 runs = 32 distinct
   (s, N, g)). Revision 1 sent to the v4 writer (bc-5835cc59…), merging both audits.
+  Revision 1 done (13:24 PT; 48 pp.; md5 232e604b… / 9017d084…): deviations — R10/F2 merged per code outputs (arcs need a rotation; X₊ one arc at
+  2⁻⁹; error bound 4%, not 5%); R11(b) used instead of F1 (avoids an uncited 'standard example'); optional O5, O6 skipped. Source committed (PDF held
+  back); confirmation requests sent to both v4 auditors.
 - boundary-doubling-lipschitz (N099, third pass): constructor C (bc-f0d0d06e…): log-spiral vertices (Mellin–Floquet spectral gap), then C¹ in ℝ³.
   Constructor C done (12:01 PT; unaudited; 661 lines): Thm S (pencil spectrum in a double sector of half-angle θ_* = arctan(|β|m_X), |Re μ| ≥ γ₁,
   resolvent bounds), Thm X (Mellin–Floquet expansion), Thm D (dichotomy: bounded doubling index unless infinite-order vanishing), Thm U + Cor. U.1

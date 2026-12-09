@@ -1,20 +1,91 @@
 # Version 4
 
-- **Status: Version 4 draft, awaiting the two paper audits.** Written 2026-12-09 in place of version 3, which is FINAL (33 pp.,
-  `main.tex` md5 eb4fa1eba1f073af2aa15141cd09a808, `main.pdf` md5 ac73095a4777d71090450d6a1f3481b6); its record is below, unchanged.
+- **Status: Version 4, revision 1, awaiting confirmation by both paper auditors.** (History: the version 4 draft was audited by
+  `AUDIT_paper_1_v4.md` (md5 45f28c7d07a7daf30c3c9fa33e824c15) and `AUDIT_paper_2_v4.md` (md5 e476df56f79472dcea1c2d1655aca4f4),
+  both PASS WITH FIXES, committed in 1ffaba61; revision 1, 2026-12-09, applies every required fix of both, merged where they
+  overlap, and the optional suggestions listed below.) Version 4 replaces version 3, which is FINAL (33 pp., `main.tex` md5
+  eb4fa1eba1f073af2aa15141cd09a808, `main.pdf` md5 ac73095a4777d71090450d6a1f3481b6); its record is below, unchanged.
 - **Files.**
-  - `main.tex` md5 476d5ab6102ef45c30eaa61ea6ff078d.
-  - `main.pdf` md5 207eeea86794658c910d9226ebb2711d, **47 pp.**
-  - `code/check_v4.py` md5 e698baeb1699e63c2ea3fd77148892b5.
-  - `code/check_v4.txt` md5 bc62ef49c1e73f3f356df0197466ba3b.
-- **Build.** Four pdflatex passes in `/tmp/v4build`; only `main.pdf` was copied back.
-  - No LaTeX warnings, no undefined references, no overfull boxes; one underfull hbox (badness 5231) in the bibliography.
+  - Version 4, revision 1 (current): `main.tex` md5 232e604bf36fbb851bd2d00c960f456e; `main.pdf` md5
+    9017d0848424b0975f32a36f3c125efb, **48 pp.**
+  - Version 4 as audited (source commit f5a82066): `main.tex` md5 476d5ab6102ef45c30eaa61ea6ff078d; `main.pdf` md5
+    207eeea86794658c910d9226ebb2711d, 47 pp.
+  - `code/check_v4.py` md5 e698baeb1699e63c2ea3fd77148892b5 and `code/check_v4.txt` md5 bc62ef49c1e73f3f356df0197466ba3b, unchanged
+    in revision 1.
+- **Build (revision 1).** Four pdflatex passes in `/tmp/v4r1build`; only `main.pdf` was copied back.
+  - No LaTeX warnings, no undefined references, no overfull boxes, no "??" in the text; one underfull hbox (badness 5231) in the
+    [Hae] bibliography entry, as before.
   - PDF metadata: Author "Curated by Paata Ivanisvili"; Creator and Producer empty.
+  - The build of the audited draft was the same, in `/tmp/v4build`, with 47 pp.
 - **Formalities.**
   - The author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, pdfauthor and the acknowledgment
     "This work was done with Grok Bot and Cursor agents." are unchanged.
   - No company names, e-mails or affiliations other than that line. Publisher and thesis-institution names in the bibliography are as in v3.
-  - No git writes.
+  - No git writes. The audit files and the auditors' `code_audit*_v4/` directories were not touched.
+
+## Version 4, revision 1: fixes from the two paper audits
+All required fixes are applied. The old texts were checked to be unique before replacement; the diff against f5a82066 touches 18
+source lines and nothing else.
+
+| Audit | Item | Location in revision 1 | Done |
+|---|---|---|---|
+| 1 | R1: hypothesis of Prop 11.20 (absolutely continuous twist, closed G, positive measure) | §1.3, paragraph after Thm 1.7 | yes, as written |
+| 1 | R2: same | Remark 11.17, last sentence | yes, as written |
+| 1 | R3: same, plus "when b = 0" and the pointer to Prop 11.19 | §13, paragraph after Problem 13.8, last sentence | yes, as written |
+| 1 | R4: spectrum "together with 0" | §1.4, sentence on Cor 11.22 | yes, as written |
+| 1 | R5: same | Problem 13.2 | yes, as written |
+| 1 | R6: "the smallest value ... found was about (π²/6)g³" | §11.6, paragraph after Prop 11.19 | yes, as written |
+| 1 | R7(a): provenance (made while §11 was developed, not by the verification passes) and the 50-digit recomputation | §12, first paragraph | yes, as written |
+| 1 | R7(b): "the adversarial audit of the fourth pass" | §12, first paragraph | yes, as written |
+| 1 | R7(c): "During the same work" | §12, "Checks of proved statements" | yes, as written |
+| 1 + 2 | R8 / F3: 44 runs covering 32 distinct triples (s, N, g) | §12, "Twisted products over atoms" | yes, F3's text (same content as R8) |
+| 1 | R9: 14 to 26 starts per measure, including four basin hops | §12, "Arbitrary sets" | yes, as written; I recounted from `general_search2.py`: 10, 13, 15, 17, 19, 20, 21, 22, 21 starts plus 4 hops |
+| 1 + 2 | R10 / F2: description of the sets found | §12, "Arbitrary sets" | yes, merged text (see below) |
+| 1 + 2 | R11(a) / F1 (and audit 2's O1): [FPS] only for its random construction | §1.5, sentence on Prop 11.21 | yes, R11(a) as written |
+| 1 + 2 | R11(b) / F1: same | §11.7, last sentence after Prop 11.21 | yes, R11(b) as written (see below) |
+| 1 | O1: an arc of length 1 in the proof of Lemma 11.7 | proof of Lemma 11.7 | yes, as written |
+| 1 + 2 | O2 / O4: "spectral spread" defined | §1.3, paragraph after Thm 1.7 | yes, audit 1's text |
+| 1 + 2 | O3 / O2: lacunary spectra {0} ∪ {4^j : 1 ≤ j ≤ d}, d ∈ {3, 5} | §12, "Lacunary spectrum" | yes, as written (checked in `twist_search.py`, experiment (C)) |
+| 1 | O4: the sets at 2⁻² and 2⁻³ are rotated 1- and 2-fold zero sets | §12, "Arbitrary sets" | yes, inside the merged R10 / F2 text |
+| 1 | O5: the constant needed for the restriction by Thm 1.7(b) | §13, paragraph after Prop 13.7 | yes: "with C₆′ ≥ 3C₁₁(a + log₂(8A)/log 2) in the proof" |
+| 2 | O3: "for N ≥ 1" | Remark 11.12(i) | yes, as written |
+| 2 | O8: the 9 runs at 2⁻¹⁰ are not a threshold set; the ratio is the 50-digit value for the set found | §12, "Arbitrary sets" | yes, inside the merged R10 / F2 text |
+| 1 + 2 | bookkeeping (audit 1 §6, audit 2 O7): "48 checks" | this file, "Version 4: reproducibility" | yes: 47 checks plus one informational line |
+| 2 | O5: cite Haemers' 1995 LAA paper | — | not applied: both audits find the present attribution accurate |
+| 2 | O6: Thm 1.7(b) for arithmetic progressions | — | not applied: a new claim, not needed for any result |
+
+**Where the two audits' texts differ.** I checked against `code_audit1_v4/gs2_structure.txt` and `code_audit2_v4/winner_structure.txt`,
+`winner_structure2.txt` and `winner_extent.txt`, which replay `code_D/general_search2.py` with the same seed and reproduce
+its table, and against the scripts in `code_D/`.
+- **Coefficients.** The text says the relative error is at most 11% at μ = 2⁻⁴, 7% at 2⁻³ and 4% otherwise. These are audit 2's
+  full-precision values: 0, 6.6, 10.6, 2.7, 3.8, 0.9, 1.2, 0.3 and 0.9% for μ = 2⁻², …, 2⁻¹⁰. Audit 1's 4.2% at 2⁻⁶, which gave
+  its "5%", comes from parsing the printed three-decimal complex coefficients. The coefficients with j > k vanish exactly (audit 2),
+  as the block structure of the form forces when E depends only on ξ₀, …, ξ_k.
+- **Rotation.** The common arc is offset by 4 cells at 2⁻⁶ and 2⁻⁸, and by −140 and −128 cells at 2⁻² and 2⁻³. So the text says
+  "up to a rotation of θ" (audit 2) and "after this rotation". Audit 1's "centred arcs" without the rotation would be inaccurate.
+- **2⁻⁹ and 2⁻¹⁰.** At 2⁻⁹ the section over X₊ is one arc of 17 cells, and the one over X₋ has 15 cells in 3 runs; at 2⁻¹⁰ they
+  have 5 and 9 runs. Audit 2's "the sections over X± are not arcs" is inaccurate for X₊ at 2⁻⁹, so the text gives the run
+  counts. The bound "within 12 cells of ½ and of 0" is audit 2's and matches `winner_extent.txt` (9, 9, 10, 12).
+- **Extra pieces.** The two audits agree: 5 cells at 2⁻⁴ and 1 cell at 2⁻⁵, where the θ-section becomes an event of probability ¼.
+- **Count of section values.** "At most 3 values", because at 2⁻² the ω-sections take only 2.
+- **Why 9 runs is anomalous.** This follows audit 2's O8. The cell energy is a trigonometric polynomial of degree ≤ k = 6 in the
+  cell position, so by Lemma 11.10 a threshold set has at most 6 runs. The text concludes that rounding affected the selection,
+  and that the reported 44.67 is the 50-digit value for the set found. `alt()` returns the best iterate, whose set was selected
+  with the previous iterate's f, which also has frequencies 0, …, 6.
+- **[FPS] after Prop 11.21.** I used R11(b), not F1. F1 keeps the uncited claim that incidence graphs are "a standard example" of
+  bounded VC dimension without large bicliques. Read literally, that claim is about complete bipartite subgraphs of the incidence
+  graph, which are trivially small; the relevant pairs are the incidence-free ones. The Haemers sentence before it ("a result of
+  Haemers ... (see [DSV], and [Hae] for eigenvalue bounds for bicliques)") is unchanged, since both audits find it accurate.
+- **O2 / O4.** Audit 2's inline † after the reference to Cor 11.22 is not adopted. The paper marks † only on statements, and §1.6
+  lists Cor 11.22.
+- **O5.** Audit 1 derived the constant for L = log(2/ν); the paper's L is log(12/ν). It remains valid: log(8/ν) ≤ L, and
+  log(8AN/ν) ≤ log₂(8A)L + aL² for L ≥ log 12. A grid check over A ∈ [2, 10⁴], a ∈ [1, 20] and ν ∈ [e⁻¹⁰⁰, 1] gives a largest
+  ratio of 0.26 (not saved as a script).
+
+**Flagged for the confirmation round.**
+- The merged R10 / F2 text is new wording, and so is the sentence on the 9 runs.
+- O5 uses audit 1's constant.
+- REVISIONS.md was not updated (not requested); this table is the record of revision 1.
 
 ## Version 4: sources (md5)
 | File (in `targets/rademacher-exponent/`) | md5 | Used for |
@@ -43,7 +114,8 @@
   - §1.2 has a new paragraph "Beyond product sets", with **Theorem 1.7** (D13) and a summary of §11.
   - §1.4 has sentences on Corollary 11.22, Proposition 13.7 and §12.
   - §1.5 has credit sentences: bathtub principle [LL]; Steinhaus [St]; Haemers, De Winter–Schillewaert–Verstraëte and Fox–Pach–Suk
-    [Hae, DSV, FPS]; "not found in the literature" for the new statements.
+    [Hae, DSV, FPS] (revision 1: [Hae, DSV] for the incidence-free pairs, [FPS] only for its random construction); "not found in
+    the literature" for the new statements.
   - §1.6 now describes four passes and lists the new † items; §1.7 is updated.
 - **Other edits.**
   - Remark 9.3(d) is new: Proposition 11.8(b) recovers Corollary 9.2 elementarily. The original proof of Corollary 9.2 is kept.
@@ -81,7 +153,7 @@ constructor; (11.2) is the worst-rotation inequality.
 | Problem 11.18, (11.2) | worst-rotation Turán lemma | — | open problem |
 | Prop 11.19 | Lemma W ⇔ Problem 11.4 (b = 0) | — | † (hostile) |
 | Prop 11.20 | D6 | R7 (proof used) | both; KNOWN IN SUBSTANCE (Steinhaus) |
-| Prop 11.21 | D8 with S1 | R8 (discrepancy for μ₀ < 1) | both; KNOWN IN SUBSTANCE (Haemers; FPS) |
+| Prop 11.21 | D8 with S1 | R8 (discrepancy for μ₀ < 1) | both; KNOWN IN SUBSTANCE (Haemers; DSV; corrected in revision 1, was "Haemers; FPS") |
 | Cor 11.22(a)–(d) | D2′ and robust forms (M2–M4, M6) | — | † (hostile); constants mine |
 | Prop 13.7 | D9 (M10: A″) | — | † (hostile), and conditional on Prop 13.6 (†) |
 | §12 | §6 (A)–(G), (F′) | — | numerical |
@@ -129,14 +201,15 @@ R5(a) 3.21; the blind's explicit definition of piecewise threshold sets (Def. 11
 6. **Credits.**
    - Haemers' bound |X||Y| ≤ q(q−√q+1)² is cited through [DSV], whose abstract attributes it to Haemers; [Hae] (JCTB 82, 2001;
      DOI checked) is cited for eigenvalue bounds for bicliques.
-   - The claim that incidence graphs are "the standard example" of bounded VC dimension without large bicliques cites [FPS]
-     following the hostile audit's §5. I did not check the page in FPS.
+   - The claim that incidence graphs are "the standard example" of bounded VC dimension without large bicliques cited [FPS]
+     following the hostile audit's §5. Both paper audits found that [FPS] contains no projective-plane example; revision 1
+     cites [FPS] only for its random construction (audit 1 R11, audit 2 F1).
    - [LL] Theorem 1.14: the theorem number is from memory and not checked.
 7. **† items from the fourth pass** (hostile audit only): Lemma 11.1, Thm 1.7(b), Props 11.8(a), 11.16(b)–(d) and 11.19,
    Remark 11.17, Cor 11.22, Prop 13.7. They are listed in §1.6; no main result depends on them.
 8. **Novelty tags**, as in `audit_hostile_D.md` §5 and `AUDIT.md`.
    - KNOWN: Lemma 11.1.
-   - KNOWN IN SUBSTANCE: Thm 11.5(c) (quantile combinatorics; the application is new), Prop 11.20 (Steinhaus), Prop 11.21 (Haemers; FPS).
+   - KNOWN IN SUBSTANCE: Thm 11.5(c) (quantile combinatorics; the application is new), Prop 11.20 (Steinhaus), Prop 11.21 (Haemers; DSV; [FPS] is cited only for its random construction, revision 1).
    - NEW AS FAR AS WE CAN TELL: Thm 1.7, Thm 11.5(a), (b), (d), Thm 11.13, Thm 11.15, Prop 11.16, Cor 11.22, and the formulation
      in Problem 11.18 / Prop 11.19.
    - Elementary or routine: Prop 11.8, Remark 11.17, Prop 13.7.
@@ -147,7 +220,7 @@ R5(a) 3.21; the blind's explicit definition of piecewise threshold sets (Def. 11
    - The M = 8 lacunary values are omitted.
 
 ## Version 4: reproducibility
-- `code/check_v4.py` (output `code/check_v4.txt`): 48 checks, all pass, about 18 s single-threaded
+- `code/check_v4.py` (output `code/check_v4.txt`): 47 checks, all pass, plus one informational line (the Prop 11.16(a) ratio; "48 checks" corrected in revision 1), about 18 s single-threaded
   (`OMP_NUM_THREADS=1 nice -n 10 python3 check_v4.py > check_v4.txt`).
   - Part 1: constants of Lemmas 11.1(b), 11.14, Thm 11.13, Thm 11.15 (including a grid check of the final inequality),
     Props 11.8(a), 11.16, Remark 11.9(ii), Cor 11.22.
