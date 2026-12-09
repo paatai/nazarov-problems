@@ -49,15 +49,18 @@ in the form in which it was asked, by a standard example; the separated bump con
 not affected.
 (2)~For the problem of Borichev, Nazarov and Sodin on sublevel sets of logarithmic
 potentials, the ``ideal'' lower bound $|E|^c$ fails, and so does $\kappa(c)|E|^c$ for every
-constant $\kappa(c)>0$; the expected bound $|E|^{c+\epsilon}$ is not affected.
+constant $\kappa(c)>0$; the expected bound $|E|^{c+\epsilon}$ is not affected, and the
+companion paper~\cite{SLP} proves it and determines the sharp order
+$|E|^c(\log(1/|E|))^{-2(1-c)}$.
 (3)~For Euclidean balls in $\R^n$, $n\ge 3$, Lerner's inequality for the centered maximal
 function fails at the endpoint $p=n/(n-2)$, which lies just outside the range asked about by
 Ivanisvili, Jaye and Nazarov.
 (4)~A question from Nazarov's list of unsolved problems, whether almost periodicity of
 $(f_k(z))_k$ at every point of the unit circle forces almost periodicity of $(f_k(0))_k$
 for functions $f_k$ in the disc algebra, has a negative answer when no uniform bound on the
-$f_k$ is assumed, for the notions of Bohr, Weyl and Besicovitch; the version with $k\in\Z$
-and uniformly bounded $f_k$ remains open.
+$f_k$ is assumed, for the notions of Bohr, Weyl and Besicovitch; the natural version, with
+$k\in\Z$ and uniformly bounded $f_k$, has a positive answer, proved in the companion
+paper~\cite{AP}.
 \end{abstract}
 
 \maketitle
@@ -404,11 +407,16 @@ multiplicative constant.
 Theorem~\ref{thm:bns} shows that the ``ideal'' bound fails not only as stated (as
 Proposition~\ref{prop:sym} already shows) but also after multiplication by any constant
 $\kappa(c)>0$. It does not touch the authors' expected ``asymptotic'' bound $|E|^{c+\epsilon}$
-for $|E|$ small depending on $c$ and $\epsilon$; this bound is consistent with
-Corollary~\ref{cor:log}, since $(\log(1/s))^{c-1}\gg s^{\epsilon}$ as $s\to0$. As far as we
-know, the bound $|E|^{c+\epsilon}$ has not been proved, and we have not investigated whether a
-logarithmically corrected bound of the form $\kappa(c)|E|^c(\log(e/|E|))^{c-1}$ holds. We are
-not aware of later work on this problem. The examples are elementary; their only purpose is to
+for small $|E|$; this bound is consistent with
+Corollary~\ref{cor:log}, since $(\log(1/s))^{c-1}\gg s^{\epsilon}$ as $s\to0$. The companion
+paper \cite{SLP} determines the sharp order. For $\delta\ge\delta_0>0$ and $|E|\le e^{-2}$ it
+proves $|\{u\le-c\delta\}|\ge\kappa(c,\delta_0)\,|E|^c(\log(1/|E|))^{-2(1-c)}$, and for every
+fixed $\delta$ this order is attained as $|E|\to0$ \cite[Theorem~1.1]{SLP}. Hence the bound
+$|E|^{c+\epsilon}$ holds for $\delta\ge\delta_0$ and $|E|$ small depending on $c$, $\epsilon$ and
+$\delta_0$ \cite[Corollary~1.2]{SLP}; for $\epsilon<1-c$ the dependence on $\delta_0$ cannot be
+removed \cite[Theorem~1.4(a)]{SLP}. The logarithmically corrected bound
+$\kappa(c)|E|^c(\log(e/|E|))^{c-1}$ fails \cite[Corollary~1.3]{SLP}. Apart from \cite{SLP}, we
+are not aware of later work on this problem. The examples are elementary; their only purpose is to
 show that the ideal bound cannot be rescued by a constant.
 
 \section{Lerner's inequality for the centered maximal function at
@@ -683,20 +691,26 @@ These answers exploit two gaps in the formulation, the index set and the absence
 bound. They are elementary, and we found no literature on the problem. With a uniform bound,
 our examples cover only $k\ge0$ with Bohr's notion (Proposition~\ref{prop:onesided}). The
 natural version of the question, with $k\in\Z$ and $\sup_k\max_{\overline\D}|f_k|<\infty$,
-remains open as far as we know, and so do the uniformly bounded versions with $k\ge0$ for the
-notions of Weyl and Besicovitch. Two comments on the natural version. First, analyticity must
-enter any proof: the functions $f_k(z)=z^k$ for $k\ge0$ and $f_k(z)=\bar z^{|k|}$ for $k<0$ are
+has a positive answer, proved in the companion paper \cite[Theorem~A]{AP}, and so do the
+uniformly bounded versions for the notions of Weyl and Besicovitch, with $k\in\Z$ and with
+$k\ge0$, for which no analyticity is needed \cite[Corollary~C]{AP}. Two comments on the natural
+version. First, for Bohr's notion, analyticity must enter any proof: the functions
+$f_k(z)=z^k$ for $k\ge0$ and $f_k(z)=\bar z^{|k|}$ for $k<0$ are
 harmonic, bounded by $1$ and continuous on $\overline\D$, the sequences
 $(f_k(\zeta))_{k\in\Z}=(\zeta^k)_{k\in\Z}$ are almost periodic for $\zeta\in\T$, but
 $f_k(0)=\delta_{k0}$. Second, $f_k(0)=\int_\T f_k\dd m$ for every $f_k\in A(\D)$, so for
 uniformly bounded $f_k$ the sequence $(f_k(0))_k$ is the average over $\zeta\in\T$ of the almost
 periodic sequences $(f_k(\zeta))_k$; the harmonic example shows that such averages need not be
-almost periodic, and the question is whether analyticity prevents this.
+almost periodic, and by \cite[Theorem~A]{AP} analyticity prevents this.
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.
 
 \begin{thebibliography}{NRTV}
+
+\bibitem[AP]{AP}
+Curated by Paata Ivanisvili, \emph{Almost periodicity at the centre from almost periodicity on
+the circle}, preprint, 2026.
 
 \bibitem[Bes]{Bes}
 A.~S. Besicovitch, \emph{Almost periodic functions}, Cambridge, 1932; reprinted New York, 1955.
@@ -779,6 +793,10 @@ Soc. (3) \textbf{71} (1995), no.~1, 135--157.
 F.~J. P\'erez L\'azaro, \emph{Lower bounds for the centered {H}ardy--{L}ittlewood maximal
 operator on the real line}, J. Math. Anal. Appl. \textbf{486} (2020), no.~2, 123928;
 arXiv:1908.08425.
+
+\bibitem[SLP]{SLP}
+Curated by Paata Ivanisvili, \emph{Sublevel sets of logarithmic potentials on an interval: the
+sharp order}, preprint, 2026.
 
 \bibitem[Zb]{Zb}
 S.~Zbarsky, \emph{Lower bounds and fixed points for the centered {H}ardy--{L}ittlewood maximal
