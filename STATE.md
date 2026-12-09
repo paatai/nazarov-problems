@@ -902,7 +902,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Hostile B (00:36 PT): no fatal; all claims VALID or VALID WITH FIXES; serious attribution: Berend 1990 ('IP-sets on the circle') has Theorem 2 with
   the same proof and covers Theorem 1(3), Prop 5; with Bugeaud Cor 2.6, Theorem 1 is a short corollary. **VERIFIED → N161 PARTIAL (slightly
   stronger): prob:dioph answered positively (credited to Berend + Bugeaud); class of Problem 1 non-empty; Props 6, 7 new AFAWCT** (AUDIT.md;
-  problems.yaml, sheet items (4), (5), NOTE updated; README rebuilt). Paper v2 writer launched.
+  problems.yaml, sheet items (4), (5), NOTE updated; README rebuilt). Paper v2 writer launched (00:37 PT; bc-d9dbe424…).
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
