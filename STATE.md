@@ -1206,6 +1206,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   rotation-invariant, not a rigid image of a product ⟹ Problem prob:nonproduct answered negatively; C3 — κ* continuous with range (1, 1+β): every growth
   exponent in (d, d+β) occurs; C5 — Theorem L's exponents lie in (1+β/2, 1+β); C6 — self-similar half-line measures with (H1) need κ ≥ 1+β/2, equality
   only for c t₊^{β/2} dt (Conjecture conj:growth in this class). Hostile C (bc-e596f815…) and blind C (bc-78cfaa5d…; R1–R4) launched.
+  Hostile C done (10:54 PT): no fatal, no serious; items 1, 2, 3, 5, 7 VALID; 4 VALID WITH FIXES (m1: Lemma 4.1(b) must read |φ^(m)(u)| ≤ Cu^(−s−m),
+  m = 0, 1, 2 — the proof gives it); 6 VALID WITH FIXES (m3: the C6 summary must carry the (H1) qualifier); m2 rename c_β; m5 annotate two code outputs
+  (Mellin offset; truncated Poisson sums); m4 closes Remark 7.4 — for κ_D < κ < 1+β, μ_{λ,κ} is reflectionless iff κ = κ*(λ) (one-sphere test function);
+  novelty provisional (no prior concentric-sphere / non-product example found). Awaiting blind C before the verdict.
   N116 constructor E done (10:45 PT): exact counterexample NOT proved; reductions (fold constraint = hyperplane; one drift equation), conditional route
   via Ekeland–Séré + uniform tame right inverse, high-band non-invariance at a fixed body (modulo an uncertified monotonicity); recorded unaudited in
   AUDIT.md; no audit commissioned; N116 status unchanged.
