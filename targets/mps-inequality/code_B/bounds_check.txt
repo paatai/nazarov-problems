@@ -1,0 +1,41 @@
+(a) J-sum of Theorem B(c) vs bound
+  eps=0.05 a=    1: S=   5.9940  bound= 408.4615  ok=True
+  eps=0.05 a=    2: S=   8.3519  bound= 408.4615  ok=True
+  eps=0.05 a=    5: S=  11.2024  bound= 408.4615  ok=True
+  eps=0.05 a=   10: S=  13.0026  bound= 408.4615  ok=True
+  eps=0.05 a=  100: S=  16.3515  bound= 408.4615  ok=True
+  eps=0.05 a= 1000: S=  16.9367  bound= 408.4615  ok=True
+  eps=0.05 a= 5000: S=  16.9551  bound= 408.4615  ok=True
+  eps=0.12 a=    1: S=   4.2548  bound=  76.1550  ok=True
+  eps=0.12 a=    2: S=   5.7865  bound=  76.1550  ok=True
+  eps=0.12 a=    5: S=   7.4144  bound=  76.1550  ok=True
+  eps=0.12 a=   10: S=   8.2955  bound=  76.1550  ok=True
+  eps=0.12 a=  100: S=   9.4025  bound=  76.1550  ok=True
+  eps=0.12 a= 1000: S=   9.3676  bound=  76.1550  ok=True
+  eps=0.12 a= 5000: S=   9.3774  bound=  76.1550  ok=True
+  eps=0.25 a=    1: S=   2.8332  bound=  21.2426  ok=True
+  eps=0.25 a=    2: S=   3.7585  bound=  21.2426  ok=True
+  eps=0.25 a=    5: S=   4.5776  bound=  21.2426  ok=True
+  eps=0.25 a=   10: S=   4.9347  bound=  21.2426  ok=True
+  eps=0.25 a=  100: S=   5.1859  bound=  21.2426  ok=True
+  eps=0.25 a= 1000: S=   5.0957  bound=  21.2426  ok=True
+  eps=0.25 a= 5000: S=   5.1248  bound=  21.2426  ok=True
+  eps=0.50 a=    1: S=   1.6094  bound=   7.8563  ok=True
+  eps=0.50 a=    2: S=   2.1104  bound=   7.8563  ok=True
+  eps=0.50 a=    5: S=   2.4663  bound=   7.8563  ok=True
+  eps=0.50 a=   10: S=   2.5916  bound=   7.8563  ok=True
+  eps=0.50 a=  100: S=   2.6272  bound=   7.8563  ok=True
+  eps=0.50 a= 1000: S=   2.5625  bound=   7.8563  ok=True
+  eps=0.50 a= 5000: S=   2.6013  bound=   7.8563  ok=True
+(b) Hilbert sum of Theorem C(c)
+  a=     1: sum=0.31831 (+tail<=2.0e-14)  bound=0.84191
+  a=     2: sum=0.39789 (+tail<=8.0e-14)  bound=0.76233
+  a=    10: sum=0.49331 (+tail<=2.0e-12)  bound=0.61683
+  a=   100: sum=0.52042 (+tail<=2.0e-10)  bound=0.54011
+  a=  1000: sum=0.52320 (+tail<=2.0e-08)  bound=0.52598
+  a= 10000: sum=0.52277 (+tail<=2.0e-06)  bound=0.52391
+(c) leakage into arbitrary 1-separated reals (eta=0.03, eps=0.25)
+  Thm B: M=64, 400 random 1-sep reals above (span 654): sum|leak|=0.0528
+  Thm B: M=512, 600 random 1-sep reals above (span 975): sum|leak|=0.0203
+  Thm C: |Lambda_1|=100 random 1-sep reals below, |B|=300: sum|leak|=0.0214  (bound 1.541)
+  Thm C: |Lambda_1|=400 random 1-sep reals below, |B|=800: sum|leak|=0.0047  (bound 1.541)

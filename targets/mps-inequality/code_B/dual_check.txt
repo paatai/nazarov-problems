@@ -1,0 +1,78 @@
+NG=1048576 eta=0.03 eps=0.25; u_n random unimodular
+Lemma R check: deg=15 s=3.816 |lhs-rhs|=3.09e-13 |lhs|=2.408e-02
+Lemma R check: deg=16 s=1.835 |lhs-rhs|=1.80e-16 |lhs|=1.569e-01
+Lemma R check: deg=15 s=3.872 |lhs-rhs|=4.60e-14 |lhs|=3.583e-02
+Lemma R check: deg=8 s=4.248 |lhs-rhs|=4.42e-14 |lhs|=1.152e-01
+Lemma R check: deg=23 s=3.225 |lhs-rhs|=1.21e-13 |lhs|=8.227e-02
+== full blocks A=[1,M], B=[M+1,M+L] ==
+M=   32 |A|=   32 |B|=   32 span(B)=    32 theta=0.50
+    T^A[cut]: sup=2.108 diag=0.078 leakA=0.1166
+    T^A[nocut]: sup=2.148 diag=0.037 leakA=0.1863
+    T^B: sup=0.248 diag=0.000 leakB=0.0783
+M=   32 |A|=   32 |B|=  128 span(B)=   128 theta=0.50
+    T^A[cut]: sup=2.226 diag=0.077 leakA=0.0989
+    T^A[nocut]: sup=2.263 diag=0.042 leakA=0.1190
+    T^B: sup=0.398 diag=0.005 leakB=0.0888
+M=  128 |A|=  128 |B|=  128 span(B)=   128 theta=0.50
+    T^A[cut]: sup=2.181 diag=0.107 leakA=0.0387
+    T^A[nocut]: sup=2.219 diag=0.043 leakA=0.3166
+    T^B: sup=0.162 diag=0.000 leakB=0.0274
+M=  128 |A|=  128 |B|=  512 span(B)=   512 theta=0.50
+    T^A[cut]: sup=2.138 diag=0.108 leakA=0.0280
+    T^A[nocut]: sup=2.236 diag=0.042 leakA=0.5858
+    T^B: sup=0.230 diag=0.003 leakB=0.0410
+M=  512 |A|=  512 |B|=  512 span(B)=   512 theta=0.50
+    T^A[cut]: sup=2.263 diag=0.101 leakA=0.0443
+    T^A[nocut]: sup=2.307 diag=0.045 leakA=0.2605
+    T^B: sup=0.078 diag=0.000 leakB=0.0182
+M=  512 |A|=  512 |B|= 2048 span(B)=  2048 theta=0.50
+    T^A[cut]: sup=2.650 diag=0.107 leakA=0.0633
+    T^A[nocut]: sup=2.693 diag=0.050 leakA=0.7206
+    T^B: sup=0.108 diag=0.002 leakB=0.0161
+M= 2048 |A|= 2048 |B|= 2048 span(B)=  2048 theta=0.50
+    T^A[cut]: sup=2.180 diag=0.103 leakA=0.0255
+    T^A[nocut]: sup=2.217 diag=0.046 leakA=0.2313
+    T^B: sup=0.045 diag=0.000 leakB=0.0111
+M= 2048 |A|= 2048 |B|= 8192 span(B)=  8192 theta=0.50
+    T^A[cut]: sup=2.588 diag=0.099 leakA=0.0111
+    T^A[nocut]: sup=2.643 diag=0.051 leakA=0.4262
+    T^B: sup=0.063 diag=0.001 leakB=0.0129
+== sparse random blocks ==
+M=  256 |A|=   70 |B|=  209 span(B)=   766 theta=0.25
+    T^A[cut]: sup=2.627 diag=0.101 leakA=0.0090
+    T^A[nocut]: sup=2.674 diag=0.045 leakA=0.0761
+    T^B: sup=0.267 diag=0.003 leakB=0.0073
+M= 2048 |A|=  578 |B|= 1737 span(B)=  6143 theta=0.25
+    T^A[cut]: sup=2.513 diag=0.099 leakA=0.0046
+    T^A[nocut]: sup=2.555 diag=0.048 leakA=0.0959
+    T^B: sup=0.115 diag=0.001 leakB=0.0028
+== theta dependence, A=[1,1024], B=[1025,3072] ==
+M= 1024 |A|= 1024 |B|= 2048 span(B)=  2048 theta=0.05
+    T^A[cut]: sup=2.734 diag=0.112 leakA=0.0020
+    T^A[nocut]: sup=2.781 diag=0.050 leakA=0.0797
+    T^B: sup=0.077 diag=0.001 leakB=0.0020
+M= 1024 |A|= 1024 |B|= 2048 span(B)=  2048 theta=0.25
+    T^A[cut]: sup=2.241 diag=0.127 leakA=0.0193
+    T^A[nocut]: sup=2.277 diag=0.050 leakA=0.4766
+    T^B: sup=0.084 diag=0.001 leakB=0.0102
+M= 1024 |A|= 1024 |B|= 2048 span(B)=  2048 theta=0.75
+    T^A[cut]: sup=2.753 diag=0.117 leakA=0.0088
+    T^A[nocut]: sup=2.793 diag=0.046 leakA=0.3919
+    T^B: sup=0.077 diag=0.001 leakB=0.0159
+M= 1024 |A|= 1024 |B|= 2048 span(B)=  2048 theta=0.95
+    T^A[cut]: sup=2.273 diag=0.100 leakA=0.0036
+    T^A[nocut]: sup=2.308 diag=0.044 leakA=0.0759
+    T^B: sup=0.077 diag=0.001 leakB=0.0005
+== small A, long B (A=[1,16], B=[17,16+L]) ==
+M=   16 |A|=   16 |B|=   64 span(B)=    64 theta=0.50
+    T^A[cut]: sup=2.191 diag=0.081 leakA=0.1453
+    T^A[nocut]: sup=2.235 diag=0.035 leakA=0.3725
+    T^B: sup=0.442 diag=0.007 leakB=0.1324
+M=   16 |A|=   16 |B|= 1024 span(B)=  1024 theta=0.50
+    T^A[cut]: sup=1.890 diag=0.084 leakA=0.2346
+    T^A[nocut]: sup=1.931 diag=0.033 leakA=1.0607
+    T^B: sup=0.547 diag=0.012 leakB=0.0404
+M=   16 |A|=   16 |B|= 8192 span(B)=  8192 theta=0.50
+    T^A[cut]: sup=2.282 diag=0.102 leakA=0.5587
+    T^A[nocut]: sup=2.323 diag=0.040 leakA=3.0301
+    T^B: sup=0.652 diag=0.013 leakB=0.0906
