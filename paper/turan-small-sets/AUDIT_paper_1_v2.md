@@ -461,3 +461,107 @@ All agree.
   version 2, and these are checked; Lemmas 2.8 and 7.1 are version-1 material.
 - The Jensen–Harnack route of Remark 9.5(c), which the paper itself labels as a sketch.
 - `code/worst_case.py`, which is unchanged from version 1, was only partly rerun within the 600 s limit (see §4).
+
+# Confirmation round (version 2, revision 1)
+
+Version checked:
+- source commit da449156;
+- `main.tex` md5 5494e4f70837d406d4e685deed562db7, 1284 lines;
+- `main.pdf` md5 b8f7bdd5304e0afbe248123f92ee0376, 30 pp., in the working tree and not committed.
+
+Both hashes were confirmed. I compared `git diff 54e61e30 da449156 -- paper/turan-small-sets/main.tex` as text only. I used the
+scripts `code_audit1_v2/word_diff_r1.py` and `code_audit1_v2/sentence_diff_r1.py`; the second one's output is in
+`code_audit1_v2/r1_sentence_diff.txt`. No git write command was used.
+
+## Verdict: **PASS**
+
+All of F1–F7 are resolved. The merged texts and the nine extra changes are correct and add no new error or overclaim. Nothing
+else in `main.tex` changed. The build is clean, with 30 pages. There are no required fixes.
+
+## F1–F7
+
+| Fix | Line | Revision 1 | Verdict |
+|---|---|---|---|
+| F1 | 1162 | "in particular" → "moreover" (the other audit's wording) | resolved: no implication is asserted any more |
+| F2 | 1171 | my New text verbatim | resolved |
+| F3 | 197 | my New text verbatim | resolved |
+| F4 | 1175 | my New text verbatim | resolved |
+| F5 | 1183 | merged text (below) | resolved |
+| F6 | 828 | merged text (below) | resolved |
+| F7 | 177 | my text plus a parenthesis | resolved |
+
+None of the eight Old strings of F1–F7 occurs in `main.tex` any more. The New texts of F2, F3 and F4 occur exactly once each.
+
+## Merged and modified texts
+
+- **l. 177 (F7 + O5).** The added parenthesis "(for instance, the largest gap at most a constant times the smallest one)" is
+  correct as an example. The max/min condition implies ω_k − ω₁ ≤ κ′(k−1)γ, which is what Corollary 9.10(b) assumes; it is not
+  equivalent to it. The size, interval and density conditions of F7 are kept.
+- **l. 828 (F6 + R2).** Each clause is correct:
+  - "does not remove the bound on the cluster size in general";
+  - progressions with s = o(n), intervals of length O(s) and n ≥ cms (Corollary 9.7);
+  - arbitrary positions with ω_k − ω₁ ≤ κ′(k−1)γ and n ≥ cks (Corollary 9.10(b));
+  - under the (n−1) normalization, only γ ≥ γ₁(s,w) (Corollary 9.10(a), with κ″ = κ′ + 1 since w < γ₁ ≤ γ);
+  - for γ < γ₁ and unbounded size, the normalization is not covered, as Remark 9.11(a) says.
+- **l. 1183 (F5 + R6 + O3).**
+  - (a) restricts the claim to the progressions of Theorem F and spells out their class correctly (n ≥ cms, s = o(n), intervals
+    of length O(s)).
+  - O3's new claim is right. The proof of Theorem 9.6 (l. 947) gives a period W with ∫_W‖h‖² ≥ (T/4)λ²M_*², where
+    λ = (2A_N)^{−(s−1)} and M_* = max_j sup_I|h_j|. So the mean of ‖h‖² over W is at least ¼(2A_N)^{−2(s−1)}M_*².
+  - (b) agrees with the sparse-cluster bullet (F4).
+- **l. 1162 (F1 + R4).** "moreover" has the same content as F1's ", and".
+- **l. 197 (F3 + R1) and l. 1171 (F2 + R5).** These are my texts.
+
+## The nine extra changes
+
+| Line | Change | Check |
+|---|---|---|
+| 167 | "dense progressions of clusters of any size s = o(n) whose frequencies lie in intervals of length O(s)" | matches Theorem F (n ≥ cms, frequencies in [0, κs]) |
+| 177 | "with frequencies in [0, κs]" | Theorem F with c = a⁻², φ(n) = a√n |
+| 197 | "in intervals of length O(s)" in the "In particular" sentence | m, s ≍ √n give n ≥ ms/a² |
+| 690 | the hypotheses γ ≥ γ₁(s,w) and Λ(P) ≤ κ″(n−1)γ | these are Theorem 9.9's hypotheses |
+| 978 | "with frequencies in [0, κs]" | Corollary 9.7's class |
+| 1031 | "in intervals of length O(s)" in Remark 9.11(a) | k, s ≍ √n imply n ≥ cks |
+| 1164 | "groups of s = o(n_ν) frequencies and width w with s + w small compared with γ" | γ₁ = 3840πC_V(s+w+1); the summary is labelled "roughly" |
+| 1171 | "in intervals of length O(s)" | Corollary 9.10(b) assumes frequencies in [0, κs] |
+| 1185 | "with Λ(P) ≤ κ″(n−1)γ" | Theorem 9.9's hypothesis |
+
+Each change only adds hypotheses that the cited result has; none makes a claim broader.
+
+## Other changes in `main.tex`
+
+All are correct:
+- **l. 177 (S5/O6).** The parameters for the inclusion of Theorem D's class in Theorem F's are right:
+  - s = s₀;
+  - κ = max{Λ₀/s₀, 1} > 0, so [0, Λ₀] ⊂ [0, κs₀];
+  - m ≤ κ_D(n−1) + 1 ≤ (κ_D+1)n gives n ≥ cms₀ with c = 1/((κ_D+1)s₀) ∈ (0, 1];
+  - φ ≡ s₀;
+  - ε_n = log(√8(κ_D+1)s₀n) + s₀log(2A_N) = log n + O(1).
+- **l. 197 (O4).** "γ₁(s,w) is a constant multiple of s+w+1" holds, since γ₁ = 3840πC_V(s+w+1).
+- **l. 205 (S4).** My wording.
+- **l. 796 (S6).** (2A_N)^{s−1} = √(C₂/2) for s = s₀, and the class is that of Corollary 9.7.
+- **l. 852 (O1).** "a ≠ 0" is needed: for a = 0 the event |Y| ≥ (K/10)|X| is certain.
+- **l. 960 (O2).** Neither M₀ nor any constant from Lemma 2.2 enters the conditions on x and D of Theorem 9.6.
+- **l. 1031 (S2).** My wording.
+- **l. 1148 (R3).** "levels off as m grows" fits 9.1, 22.6, 24.7, 25.0, and no number changed.
+
+The diff has exactly 18 changed lines (167, 177, 197, 205, 690, 796, 828, 852, 960, 978, 1031, 1148, 1162, 1164, 1171, 1175, 1183,
+1185). Every changed phrase in them is one of the items above. No line was added or removed. `code/` is unchanged.
+
+## Build and writing rule
+
+- A fresh three-pass `pdflatex` build of da449156's `main.tex` in `/tmp/audit1r1_build` has all passes exit 0. The log has 0
+  overfull or underfull boxes, 0 undefined references and no warnings apart from the banner of the `infwarerr` package.
+- The PDF has 30 pages and 634 872 bytes. Its Author is "Curated by Paata Ivanisvili", and Creator and Producer are empty.
+- A rebuild pinned to the working-tree PDF's creation time (`SOURCE_DATE_EPOCH=1796808462`) gives md5
+  b8f7bdd5304e0afbe248123f92ee0376. This is identical to the working-tree `main.pdf`, so that PDF matches da449156.
+- Lines 6 and 50 (pdfauthor, `\author`) and the required closing line (l. 1203) are unchanged. `main.tex` contains no "@", and the
+  only company names are in that line.
+
+## Optional suggestions (not required)
+
+- **l. 1171.** "Clusters of size $s\asymp\sqrt n$ …" leaves the number of clusters implicit. If "size" means "at most s", the
+  density condition is not implied. Writing "Sums of $k\asymp\sqrt n$ clusters of size $s\asymp\sqrt n$ …", as Remark 9.11(a)
+  does, would make it explicit.
+- **l. 960.** Lemma 2.2 is a Turán-type lemma; the Nikolskii-type bound is a consequence of it, as in the proof of Lemma 8.4. So
+  "the Nikolskii-type bound obtained from Lemma~\ref{lem:NT}" would be slightly more precise than "… of Lemma~\ref{lem:NT}".
