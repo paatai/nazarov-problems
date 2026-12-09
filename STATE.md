@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 16:36 PT (= 00:36 UTC; hour ~69 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 16:37 PT (= 00:37 UTC; hour ~69 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -466,8 +466,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   44f71c04…; 14 pp.; six required fixes + optional; a new grid check shows the N = 32 table entries vary by up to 3·10⁻³, table unchanged);
   confirmation by auditor 1: PASS (16:03 PT; the grid-dependence sentence fixes the table's precision; 8192² runs confirm); auditor 2: FAIL (16:08 PT;
   the §9(d) table prints the N = 32 D(b) entries to three decimals but the third decimal is off by up to 3 units → round to −0.88, 0.96, −1.69, 2.00);
-  revision 2 done (16:23 PT; md5 836602fc… / 1090230a…; 14 pp.; N = 32 entries rounded to two decimals); confirmation by auditor 1: PASS (16:36 PT);
-  by auditor 2 running.
+  revision 2 done (16:23 PT; md5 836602fc… / 1090230a…; 14 pp.; N = 32 entries rounded to two decimals); confirmations: auditor 1 PASS, auditor 2
+  PASS (16:36 PT) → **paper FINAL** (14 pp.; 84 final papers).
 - spherical-harmonic-components (P067-Q14 / N089): limsup n^{-2} max N(g) for nodal components of spherical harmonics (known [1/4, 0.691−δ]).
   Constructor A done (11:50 PT; unaudited; commit 7d33e95, constructor_A.md md5 58db3c21…): Prop 1 (N lower semicontinuous; max N = max over
   nonsingular g of D − 1), Prop 2 (resolution formula), Thm 3 (g near Y_{n,m} has N ≤ m(n−m+1): the EJN count is exactly optimal near separable

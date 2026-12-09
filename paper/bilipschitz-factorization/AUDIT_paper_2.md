@@ -785,3 +785,67 @@ Everything else in revision 1 is correct:
 - the build, metadata, author line, acknowledgment and code reruns are clean.
 
 With R3 applied, the paper passes.
+
+## Confirmation round (revision 2)
+
+**Checked.** Revision 2, commit `95558b34`:
+- `main.tex` md5 `836602fc78c3e1695147a091c2b596ce` and `main.pdf` md5 `1090230ae9642ebdea81ae84c86503bf`, in the
+  working tree and at the commit; both match the stated values.
+- This report, before this section, has md5 `d5d5e2d89c722679b565aba2c9517e14`, as recorded in `REVISIONS.md`.
+
+I read the "Revision 2" section of `REVISIONS.md` and the diffs `cf5e1ae3..95558b34` of `main.tex` and `code/` (text
+files only; I did not diff the PDF).
+
+### 1. The fix R3
+
+R3 is applied verbatim. A mechanical check against the "New" blocks of R3 in this report finds:
+- l. 530 is exactly `32 & -0.88 & -0.917 & 0.96 & 0.917 & -1.69 & -1.834 & 2.00 & 1.834`;
+- l. 522 gains exactly ", so for $N=32$ the table gives $D(b)$ to two decimals", with nothing removed;
+- each new text occurs exactly once, and neither old text remains.
+
+The PDF text shows the row as "32 −0.88 −0.917 0.96 0.917 −1.69 −1.834 2.00 1.834", and the sentence ends as
+intended.
+
+The new entries agree with my $8192^2$ runs (`code_audit2/fft_n32_grid_output.txt`, unchanged in the commit):
+$-0.87694$, $0.96073$, $-1.68769$ and $2.00006$ round to $-0.88$, $0.96$, $-1.69$ and $2.00$. They also agree with
+the $2048^2$ and $4096^2$ values of `code/beltrami_fft_grid_output.txt` and with the $6144^2$ values quoted in
+`REVISIONS.md`.
+
+### 2. Nothing else changed
+
+- **`main.tex`.** Only ll. 522 and 530 differ from revision 1 (604 lines in both).
+- **`code/`.** Only two files change.
+  - `beltrami_fft_grid.py`: two docstring lines, the line `dec = 3 if N <= 16 else 2`, and the rounding field of
+    the print statement.
+  - `beltrami_fft_grid_output.txt`: the rounding column of the four $N=32$ lines (now "2 decimals -0.88 / -0.88"
+    and so on, matching the table) and the two runtime lines.
+
+  Every five-decimal value, maximum and iteration count is unchanged, and no file is added or removed in `code/`. The
+  new docstring is accurate.
+- **Other files.** The other files in the range are the rebuilt `main.pdf`, `REVISIONS.md`, `STATUS.md`, the two audit
+  reports and my scratch files.
+
+### 3. Build, metadata, code
+
+- **Build.** A fresh build in `/tmp` with four pdflatex passes exits 0 every time.
+  - The log is clean: the only "warning" and "rerun" matches are package names and the unchanged-`main.out` message,
+    and there are no undefined references and no over- or underfull boxes.
+  - The output has 14 pages and 447900 bytes.
+  - It is byte-identical to the committed `main.pdf` after normalizing the dates and /ID.
+- **Metadata.** The Author field is "Curated by Paata Ivanisvili", Creator and Producer are empty, and the title is
+  unchanged.
+- **Author line, acknowledgment, name scan.** l. 44 is "Curated by Paata Ivanisvili", and the acknowledgment (l. 535) is
+  unchanged. The name and e-mail scan of `main.tex`, the PDF text and `code/` finds only the acknowledgment line.
+- **Code.** I reran from a copy in `/tmp`, at nice 10 with two threads, each command under `timeout 600`. All exit 0,
+  and every output is identical to the committed one apart from runtime lines:
+  - `residue_formula.py`: 5.5 s
+  - `pv_quadrature.py`: 40.9 s
+  - `exact_models.py`: 1.5 s
+  - `beltrami_fft.py`: 80.5 s
+  - `beltrami_fft_grid.py 4 8`: 182.6 s
+  - `beltrami_fft_grid.py 16 32`: 199.8 s
+
+### Verdict (revision 2)
+
+**PASS**. R3 is applied exactly, the new entries agree with the $8192^2$ runs, nothing else changed, and the build,
+metadata and code reruns are clean. No problem remains.

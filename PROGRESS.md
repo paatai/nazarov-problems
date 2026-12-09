@@ -742,3 +742,4 @@
 - 2026-12-08 16:20 PT — **spherical-harmonic-components (N089): paper FINAL** (22 pp., "Spherical harmonics with more than n²/4 nodal components, and a conjecture of Leydold"; both confirmations of revision 2 PASS; interval-certified constants). 82 final papers.
 - 2026-12-08 16:28 PT — almost-periodic-centre (N231): both confirmations of revision 1 PASS → paper FINAL (16 pp.). 83 final papers.
 - 2026-12-08 16:30 PT — boundary-doubling-cones (N099): paper version 2 (22 pp.; conical almost monotonicity, stratified Dini-conical domains); two independent paper audits launched.
+- 2026-12-08 16:36 PT — bilipschitz-factorization (N082): both confirmations of revision 2 PASS → paper FINAL (14 pp.). 84 final papers.

@@ -416,6 +416,6 @@ changed, was replaced (see below).
     4096² solve takes about 41 s and 1.8 GB.
 
 ## Status
-**Status: revision 2 — awaiting confirmation by both paper auditors.** N082 PARTIAL (modest): the NPS map is not
+**Status: FINAL** (2026-12-08 16:36 PT; passed two independent paper audits: both PASS WITH FIXES on revision 0 (audit 1 relaunched after a content-filter stop); on revision 1 auditor 1 PASS and auditor 2 FAIL on the table precision; both confirmed revision 2 with PASS — `AUDIT_paper_1.md` and `AUDIT_paper_2.md`, sections "Confirmation round (revision 2)"; revision 2: `main.tex` md5 836602fc78c3e1695147a091c2b596ce, `main.pdf` md5 1090230ae9642ebdea81ae84c86503bf, 14 pp., commit 95558b34). (History) revision 2 was awaiting confirmation by both paper auditors. N082 PARTIAL (modest): the NPS map is not
 uniformly bi-Lipschitz (Theorem A); the question as posed, (BL) and (C¹), and the one-sided bound (Lip) for the NPS map
 remain open.
