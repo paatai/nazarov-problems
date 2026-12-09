@@ -1,0 +1,32 @@
+## (A) Lemma 9.7: closed form vs quadrature of int u^{beta-kappa-1} phi(u) du
+d=2 s=1.8 beta=0.8 kappa=-0.6: quad=16.3977975909 closed=16.3977976097 |diff|=1.87e-8
+d=2 s=1.8 beta=0.8 kappa=0.5: quad=2.76939302073 closed=2.76939302073 |diff|=1.73e-18
+d=2 s=1.8 beta=0.8 kappa=1.0: quad=9.64939933512e-18 closed=0.0 |diff|=9.65e-18
+d=2 s=1.8 beta=0.8 kappa=1.4: quad=-4.09944939673 closed=-4.09944940242 |diff|=5.68e-9
+d=2 s=1.8 beta=0.8 kappa=(1.0 + 2.0j): quad=(1.29485686557 - 4.37902640554j) closed=(1.29485686557 - 4.37902640554j) |diff|=8.67e-19
+d=3 s=2.9 beta=0.9 kappa=-1.6: quad=35.2338314748 closed=35.233831512 |diff|=3.72e-8
+d=3 s=2.9 beta=0.9 kappa=0.5: quad=3.19985962726 closed=3.19985962726 |diff|=1.3e-18
+d=3 s=2.9 beta=0.9 kappa=1.0: quad=2.49366499672e-18 closed=0.0 |diff|=2.49e-18
+d=3 s=2.9 beta=0.9 kappa=1.45: quad=-5.57683077268 closed=-5.57683077324 |diff|=5.61e-10
+d=3 s=2.9 beta=0.9 kappa=(1.0 + 2.0j): quad=(2.5634372418 - 6.55218861768j) closed=(2.5634372418 - 6.55218861768j) |diff|=2.78e-18
+d=4 s=3.2 beta=0.2 kappa=-2.6: quad=50.2210435639 closed=50.2210435745 |diff|=1.06e-8
+d=4 s=3.2 beta=0.2 kappa=0.5: quad=4.37983606049 closed=4.37983606049 |diff|=6.33e-16
+d=4 s=3.2 beta=0.2 kappa=1.0: quad=0.000148446952019 closed=0.0 |diff|=0.000148
+d=4 s=3.2 beta=0.2 kappa=1.1: quad=-5.03449470066 closed=-5.08862991992 |diff|=0.0541
+d=4 s=3.2 beta=0.2 kappa=(1.0 + 2.0j): quad=(4.0470971205 - 2.9432822201j) closed=(4.04709196691 - 2.94326794423j) |diff|=1.52e-5
+## (B) Lemma 9.1(c),(d), Lemma 9.2 on grids
+d=2 s=1.2: phi<=-c0*u on (0,1) grid: True; |phi|<=s*om*u(1-u)^(-s-1): True; |phi|<=om|u-1|^(-s): True; phi>0 outside: True; min phi^sharp on grid: 6.1139407 (>0: True); phi(1e-4)/1e-4=-0.6283185345 vs -beta*om/d=-0.6283185307, -c0=-0.136746
+d=2 s=1.9: phi<=-c0*u on (0,1) grid: True; |phi|<=s*om*u(1-u)^(-s-1): True; |phi|<=om|u-1|^(-s): True; phi>0 outside: True; min phi^sharp on grid: 5.6972565 (>0: True); phi(1e-4)/1e-4=-2.827433418 vs -beta*om/d=-2.827433388, -c0=-0.378796
+d=3 s=2.5: phi<=-c0*u on (0,1) grid: True; |phi|<=s*om*u(1-u)^(-s-1): True; |phi|<=om|u-1|^(-s): True; phi>0 outside: True; min phi^sharp on grid: 12.234378 (>0: True); phi(1e-4)/1e-4=-2.094395121 vs -beta*om/d=-2.094395102, -c0=-0.18512
+d=5 s=4.8: phi<=-c0*u on (0,1) grid: True; |phi|<=s*om*u(1-u)^(-s-1): True; |phi|<=om|u-1|^(-s): True; phi>0 outside: True; min phi^sharp on grid: 26.015987 (>0: True); phi(1e-4)/1e-4=-4.21103126 vs -beta*om/d=-4.211031211, -c0=-0.0755813
+## (C) Lemma 9.9 at kappa=1: direct sum vs Fourier series
+d=3 s=2.9 lam=2.0: Sigma(1) direct=30.3453954327 Fourier=30.5524758826 rel.diff=0.00678; min_n<=N Re M(1+i xi_n)>0: True
+d=2 s=1.8 lam=3.0: Sigma(1) direct=5.41959974586 Fourier=5.41981653925 rel.diff=4.0e-5; min_n<=N Re M(1+i xi_n)>0: True
+d=4 s=3.2 lam=10.0: Sigma(1) direct=9.4897027911 Fourier=9.48970208253 rel.diff=7.47e-8; min_n<=N Re M(1+i xi_n)>0: True
+## (D) Lemma 10.2: the symbol B
+beta=0.3: Beta vs product rel.err=1.45e-18; integral vs product rel.err=1.41e-5; (z-beta)B(z) at z=beta+1e-12: 1.000000004; B(beta/2)=0.0, B(1+beta/2)=8.38e-19; #(Re B<=0) on 39x10 grid of open strip: 0; max |B(x+iy)| y^(1-beta), y in [10,1e5]: 2.31329
+beta=0.9: Beta vs product rel.err=1.55e-18; integral vs product rel.err=0.00143; (z-beta)B(z) at z=beta+1e-12: 1.000000004; B(beta/2)=0.0, B(1+beta/2)=5.0e-19; #(Re B<=0) on 39x10 grid of open strip: 0; max |B(x+iy)| y^(1-beta), y in [10,1e5]: 2.97648
+## (E) Lemma 10.3: kernel G
+beta=0.5 kappa=0.9: max|(G(u)+G(-u))/2 - G_e(u)|=4.63e-18; hat G(1.7)=(0.3448527514 - 1.832370303j) vs B(kappa+1.7i)=(0.3448527514 - 1.832370303j)
+beta=0.8 kappa=1.4: max|(G(u)+G(-u))/2 - G_e(u)|=2.93e-17; hat G(1.7)=(0.267723799 - 2.464633699j) vs B(kappa+1.7i)=(0.2677237884 - 2.464633699j)
+EXIT=0

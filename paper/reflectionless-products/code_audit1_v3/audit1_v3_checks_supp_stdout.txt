@@ -1,0 +1,18 @@
+## (A') Lemma 9.7: closed form vs quadrature with all endpoint singularities removed
+d=2 s=1.8 beta=0.8 kappa=-0.6: quad=16.397797609669 closed=16.397797609669 |diff|=1.04e-17
+d=2 s=1.8 beta=0.8 kappa=1.4: quad=-4.0994494024172 closed=-4.0994494024172 |diff|=3.7e-16
+d=3 s=2.9 beta=0.9 kappa=-1.6: quad=35.233831512262 closed=35.233831512004 |diff|=2.59e-10
+d=3 s=2.9 beta=0.9 kappa=1.45: quad=-5.5768307732414 closed=-5.5768307732414 |diff|=1.05e-16
+d=4 s=3.2 beta=0.2 kappa=-2.6: quad=50.221043622523 closed=50.221043574484 |diff|=4.8e-8
+d=4 s=3.2 beta=0.2 kappa=1.0: quad=-5.0758388353447e-9 closed=0.0 |diff|=5.08e-9
+d=4 s=3.2 beta=0.2 kappa=1.1: quad=-5.0886325639006 closed=-5.0886299199179 |diff|=2.64e-6
+d=4 s=3.2 beta=0.2 kappa=(1.0 + 2.0j): quad=(4.0470919664663 - 2.943267943955j) closed=(4.0470919669062 - 2.9432679442326j) |diff|=5.2e-10
+same at 24 digits: d=4 s=3.2 kappa=1.1: quad=-5.0886305887326 closed=-5.0886299199179 |diff|=6.69e-7
+## (C') Lemma 9.9 at kappa=1: direct sum (phi(1) exact) vs Fourier series (two-term tail fit)
+d=3 s=2.9 lam=2.0: phi(1) closed=33.6707563622 subst-quad=33.6707563622 plain-quad=33.4636709186; Sigma(1) direct=30.5524808763 Fourier=30.5524901827 rel.diff=3.05e-7
+d=2 s=1.8 lam=3.0: phi(1) closed=6.50340569096 subst-quad=6.50340569096 plain-quad=6.50318846612; Sigma(1) direct=5.4198169707 Fourier=5.41981772573 rel.diff=1.39e-7
+d=4 s=3.2 lam=10.0: phi(1) closed=11.1800113875 subst-quad=11.1800113875 plain-quad=11.1800113875; Sigma(1) direct=9.4897027911 Fourier=9.48970380357 rel.diff=1.07e-7
+## (D') Lemma 10.2: defining integral of B with the singularities removed; residue at beta at 40 digits
+beta=0.3: integral vs product rel.err=4.76e-19; (z-beta)B(z)-1 at z=beta+1e-6: 3.24e-6, at z=beta+1e-12: 3.24e-12
+beta=0.9: integral vs product rel.err=7.06e-19; (z-beta)B(z)-1 at z=beta+1e-6: 3.2e-7, at z=beta+1e-12: 3.2e-13
+EXIT=0

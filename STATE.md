@@ -1246,6 +1246,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper v3 drafted (12:31 PT; 42 pp.; md5 cdec107c… / f1a18bd4…; clean build; title now ends '…and concentric spheres'; flagged: Remark 9.6 hostile-only;
   Landkof section/DOI and DLMF 5.11.9 wording unverified; writer's own write-ups of Lemma 10.2, Prop. 9.5(a), Theorem P; numerical: κ* increasing, D unique
   zero). Source, STATUS, code committed (PDF held back); paper audits v3 launched.
+  Paper audit 1 v3 (13:15 PT, bc-e9732500…): PASS WITH FIXES (wording only): F1 abstract ('conjectured' → asked in v2; drop 'mild' for (H1)); F2 define ω₀
+  for d = 2 (n ≥ 1, ω₀ = 2); F3 §11.3(n) quantity from the two Fourier modes; F4 §1.6 credit Poisson summation (not Fejér) to the blind. Remark 9.6, citations,
+  reruns, build all fine. Awaiting audit 2.
   N116 constructor E done (10:45 PT): exact counterexample NOT proved; reductions (fold constraint = hyperplane; one drift equation), conditional route
   via Ekeland–Séré + uniform tame right inverse, high-band non-invariance at a fixed body (modulo an uncertified monotonicity); recorded unaudited in
   AUDIT.md; no audit commissioned; N116 status unchanged.
