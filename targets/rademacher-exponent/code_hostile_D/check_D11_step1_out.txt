@@ -1,0 +1,5 @@
+Theorem D11 Step 1: min over trials of [int_E|f|^2 / (nu ||r||^2)] (must be >= 1)
+N= 6 s=1 R= 16 trials= 60: cellwise min ratio=1.2627  total min ratio=1.2627  (bottom eigenvector of T_E: inf)
+N= 8 s=2 R= 32 trials= 40: cellwise min ratio=1.0277  total min ratio=1.4987  (bottom eigenvector of T_E: 1.7445)
+N=10 s=3 R= 24 trials= 15: cellwise min ratio=1.3377  total min ratio=1.7909  (bottom eigenvector of T_E: 2.3254)
+N=10 s=1 R= 64 trials= 10: cellwise min ratio=1.1849  total min ratio=1.1849  (bottom eigenvector of T_E: inf)

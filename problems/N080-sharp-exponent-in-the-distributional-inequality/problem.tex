@@ -147,6 +147,11 @@ The extremal sets of the example in Section~\ref{sec:prev} are product sets, so 
 for unions of $K$ product sets (with $\log\frac{2K}{\mu(E)}$), for sets whose sections $E_\omega$ depend on at most $s$ of the signs
 (bound $\exp(C(s+1)\log\frac2{\mu(E)})$), and for small perturbations of product sets. Hence a counterexample to the inequality with an
 exponent $\kappa>2$ must have sections depending on at least of order $\log^{\kappa-1}\frac2{\mu(E)}$ signs.
+\item[(5)] \emph{Band-limited functions, few sections, threshold sets (fourth pass).} Write $\nu=\mu(E)$. If the spectrum of $f$ lies in $N$ consecutive integers (or in an arithmetic progression of length $N$), then for \emph{every} measurable $E$
+\[
+\int_Q|f|^2\,d\mu\le\exp\Bigl(C\log\frac{12}\nu\,\log\frac{CN}\nu\Bigr)\int_E|f|^2\,d\mu ,
+\]
+which is the exponent $2$ when $N\le\nu^{-O(1)}$ and the exponent $3$ when $\log N=O(\log^2\frac2\nu)$; so a counterexample to any exponent $\kappa>2$ needs spectral spread at least $\exp(c\log^{\kappa-1}\frac2\nu)$. Further classes with exponent $2$ or $3$: sets whose sections $E^\theta$ depend on at most $s$ signs that may vary with $\theta$ (for $b=0$: $\int_E|f|^2\ge\frac1{10}(\nu/A)^{2s+2}\int_Q|f|^2$); sets whose sections in either variable take at most $K$ values (bound $\exp(C\log\frac2\nu(\log\frac2\nu+\log K))$); threshold sets $\{F(\omega)<H(\theta)\}$ (exponent $2$, although their sections may depend on infinitely many signs); and sets whose sections $E_\omega$ are unions of at most $s$ arcs. On the other hand, twisted fat Cantor sets $\{\omega\in X,\ \theta-\phi(\omega)\in G\}$ ($G$ closed, nowhere dense, of positive measure) contain no product set of positive measure, so the method of (4) cannot work there.
 \end{itemize}
 
 \emph{Proofs in brief.} (1) The dimension bound is a trace argument combined with the lower tail of Rademacher quadratic forms
@@ -179,7 +184,9 @@ on $d$ only, not on the number of frequencies. For a product set, the event $\Om
 spectral subspace below $p/2$ has dimension $O(\log\frac6p)$ (the dimension lemma for events); adding the random constant as one more
 coordinate and applying the lemma on $G$ gives (4), with no spreading steps at all.
 
-\emph{Credit.} The exponents $4$ and $3$, the exponent $2$ for long arcs and the exponent $2$ for product sets are new as far as we can tell: searches of the works
+(5) For band-limited $f$, each section $\{\theta:|f(\omega,\theta)|<t\}$ of a sublevel set is a union of at most $2N$ arcs (a trigonometric polynomial of degree $N-1$ has at most $2N-2$ zeros); a set whose sections are unions of at most $s$ arcs contains a product set with sides $\ge\nu/2$ and $\ge\nu/(5s)$ by pigeonhole on a grid; the bathtub principle reduces every $E$ to a sublevel set, and (4) finishes. The other classes also reduce to (4) by pigeonhole, except the varying-signs class, which uses conditional expectations; the Cantor-set obstruction is a Steinhaus argument.
+
+\emph{Credit.} The exponents $4$ and $3$, the exponent $2$ for long arcs, the exponent $2$ for product sets and the classes in (5) are new as far as we can tell (the obstruction in (5) is known in substance): searches of the works
 citing \cite{NNS14}, arXiv and the web (2026-12-07 and 2026-12-08) found no improvement of $6$, and every quantitative user quotes
 $6$. The lower-tail estimate behind the dimension lemma is known in substance (Tao--Vu projection lemma,
 Hanson--Wright inequality, Talagrand). The count of the loss on black intervals is elementary, the dual of
@@ -192,9 +199,9 @@ factor $\max\{1,\log\log\frac2{\mu(E)}\}$. A doubling lemma --- doubling the mea
 \end{quote}
 
 {\raggedright
-Audit record: \texttt{targets/rademacher-exponent/AUDIT.md} (first pass, ``Second pass'' and ``Third pass'').\\
+Audit record: \texttt{targets/rademacher-exponent/AUDIT.md} (first pass, ``Second pass'', ``Third pass'' and ``Fourth pass'').\\
 Paper: Curated by Paata Ivanisvili, \emph{An improved exponent in the distributional inequality for Rademacher Fourier series}
-(\texttt{paper/rademacher-exponent/main.pdf}, version~3, 33~pp.; paper final, passed two independent paper audits for each of versions~1, 2 and~3; version~2 contains the second pass, version~3 the third pass, item (4)).\par}
+(\texttt{paper/rademacher-exponent/main.pdf}, version~3, 33~pp.; paper final, passed two independent paper audits for each of versions~1, 2 and~3; version~2 contains the second pass, version~3 the third pass, item (4); version~4 with the fourth pass, item (5), is in preparation).\par}
 
 \begin{thebibliography}{99}
 \bibitem{Ka26} S.~Kawada, \emph{Universal radial laws for random polynomials: Erd\H{o}s Problem \#522 and non-universal

@@ -102,3 +102,35 @@ exp(C(s + 1) log(2/μ)); stability). Consequently the Cantor-type sets of the pa
 obstructions to the inequality. Hostile only (with fixes): Corollary C5 (shape of a counterexample: sections depending on ≳ log^{κ−1}(2/μ)
 signs, no large product subsets), Lemma C6, Proposition C7. NEW AS FAR AS WE CAN TELL. **N080 stays PARTIAL (stronger):** the sharp value of
 κ* ∈ [2, 3] and (DI₃) remain open. Paper: version 3 of `paper/rademacher-exponent/`.
+
+## Fourth pass (constructor D, finished 2026-12-09 11:37 PT; `constructor_D.md`, 556 lines)
+(DI₃) for all sets NOT proved. Claims: D1 (bathtub: for b = 0, (DI_κ) ⟺ a small-ball bound); D2(a)–(d), D2′ (one polynomial side: sections taking ≤ K
+values in either variable ⟹ exp(C L(L + log K)); threshold sets {F(ω) < H(θ)} ⟹ power 2; piecewise threshold sets); D9 (conditional on the (†) proof of
+Proposition 11.6: the missing step is needed on fewer sets); D11 (b = 0: θ-sections measurable w.r.t. ≤ s signs varying with θ ⟹ ∫_E|f|² ≥ (1/10)(ν/A)^(2s+2)‖f‖²);
+D12 (few arcs per ω-section ⟹ a product subset ν/2 × ν/(5s); recovers Corollary 9.2 elementarily); D13 (spectrum in a window or progression of length N,
+every E: ‖f‖² ≤ exp(C₁₁ log(12/ν) log(20AN/ν)) ∫_E|f|²; random constants with spectrum in [−N, N]); D3/D4 (twisted products on windows); D5 (the log N is
+necessary up to log log N); D6 (twisted fat Cantor sets contain no product subsets); D8 (bounded VC dimension without large product subsets); numerics.
+- Hostile audit D (bc-298afb70…, `audit_hostile_D.md`), finished 2026-12-09 12:05 PT: no fatal error. VALID: D2(a)–(d), D2′, D9 (conditional), D12, D13, D3,
+  D4, D5, D10, Lemma W ⟺ Problem 11.4 (b = 0). VALID WITH FIXES: D1 (M1: converse proved for κ ≥ 1), D11 (M2: the counterexample consequence needs b_j = 0;
+  M3: measurable Θ₀), D6 (M9: the final sentence rests on a heuristic point), D8 (**S1, serious in kind, harmless in effect**: for μ₀ < 1 an empty section exists,
+  so the ω-sections have VC dimension 3 — state "≤ 3"; the conclusion is unchanged). Further one-line fixes M4–M8, M10. Novelty: D1 KNOWN; D2(c), D6, D8 KNOWN IN
+  SUBSTANCE (quantile combinatorics; Steinhaus; PG(2,q) incidences — Haemers, Fox–Pach–Suk); D2(a),(b),(d), D11, D12, D13, D3/D4, D5, D9 NEW AS FAR AS WE CAN TELL,
+  D13 adding most.
+- Blind reconstruction D, level 1 (bc-a85e5236…, `blind_reconstruction_D.md`), finished 2026-12-09 12:02 PT, from `blind_statements_D.md`: R1–R7 proved with
+  every stated constant, none false; better constants R1(c) 4A, R1(d) 8AK, R3 m(I) ≥ ν/(4s) and 8As, R4 8AN, R5(a) 3.21 (R4: each ω-section rearranged into a
+  sublevel set of |f(ω,·)|² with ≤ N−1 arcs, rotation averaging gives X × I with P(X) > ν/2 and m(I) = ν/(4(N−1)), then Theorem 1.6 with b = 0); R1(d) needed a
+  definition of "piecewise threshold set". R8 only partly: VC dimension 3 for one family when μ₀ < 1 (as S1); R8 holds for μ₀ = 1, for μ₀ ≤ (q+1)/q², or with
+  empty sections excluded.
+
+## Coordinator's verdict, fourth pass (2026-12-09 12:07 PT)
+**VERIFIED (hostile audit + blind reconstruction, level 1):** **D13** — Rademacher Fourier series with spectrum in N consecutive integers (or an arithmetic
+progression of length N) satisfy, for **every** measurable E, ‖f‖² ≤ exp(C log(12/ν) log(C′AN/ν)) ∫_E|f|² (power 2 for N ≤ ν^(−O(1)), (DI₃) for log N = O(L²));
+hence a counterexample to (DI_κ), κ > 2, needs spectral spread ≥ exp(cL^(κ−1)); **D11** — θ-sections measurable with respect to at most s signs, varying with θ
+(b = 0): ∫_E|f|² ≥ (1/10)(ν/A)^(2s+2)‖f‖²; **D2(a)–(d), D2′** — sections taking at most K values in either variable: exp(C L(L + log K)); threshold sets: power 2
+(their sections may depend on infinitely many signs); **D12** — few arcs per section give a product subset (recovers Corollary 9.2 elementarily); **D3/D4** —
+twisted products on windows; **D5** — the log N in D3 is necessary up to log log N; **D6** — twisted fat Cantor sets contain no product subsets (obstruction to the
+product method; known in substance); **D8** with S1 fixed (VC dimension ≤ 3) — bounded VC dimension does not give large product subsets (known in substance);
+D9 conditional on (†); D1 known. Apply S1, M1–M10 and the blind's constants. NEW AS FAR AS WE CAN TELL where marked. **N080 stays PARTIAL (stronger):**
+2 ≤ κ* ≤ 3; (DI₃) and the sharp value remain open; the smallest missing lemma is the worst-rotation Turán lemma (equivalent, in its power-2 form, to Problem 11.4
+with b = 0). Paper: version 4 of `paper/rademacher-exponent/`.
+

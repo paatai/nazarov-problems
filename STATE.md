@@ -1264,6 +1264,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   m(I) ≥ ν/(4s) and 8As, R4 8AN (sections rearranged into sublevel sets with ≤ N−1 arcs; rotation averaging; Theorem 1.6 with b = 0), R5(a) 3.21; R1(d)
   needed a definition of 'piecewise threshold set'. R8 only partly: for μ₀ < 1 the natural construction has an empty section (one family has VC dim 3);
   holds for μ₀ = 1, for μ₀ ≤ (q+1)/q² (incidence construction), or with empty sections excluded. Awaiting hostile D.
+  Hostile D done (12:05 PT, bc-298afb70…): no fatal; S1 (serious in kind, harmless): D8 VC dim ≤ 3 when μ₀ < 1; M1–M10 one-line fixes; D13 adds most.
+  **VERIFIED → N080 fourth pass** (12:07 PT; AUDIT.md verdict; D13, D11, D2, D12, D3/D4, D5, D6, D8 fixed; D9 conditional); N080 stays PARTIAL (stronger);
+  problems.yaml, sheet item (5), README updated; paper v4 writer launched.
 - boundary-doubling-lipschitz (N099, third pass): constructor C (bc-f0d0d06e…): log-spiral vertices (Mellin–Floquet spectral gap), then C¹ in ℝ³.
   Constructor C done (12:01 PT; unaudited; 661 lines): Thm S (pencil spectrum in a double sector of half-angle θ_* = arctan(|β|m_X), |Re μ| ≥ γ₁,
   resolvent bounds), Thm X (Mellin–Floquet expansion), Thm D (dichotomy: bounded doubling index unless infinite-order vanishing), Thm U + Cor. U.1

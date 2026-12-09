@@ -1,0 +1,3 @@
+Reruns of code_D scripts (single-threaded: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 nice -n 10), compared with stored outputs
+check_D12.py: output IDENTICAL to code_D/check_D12_out.txt (16 lines)
+twist_search.py: output IDENTICAL to code_D/twist_search_out.txt (64 lines)

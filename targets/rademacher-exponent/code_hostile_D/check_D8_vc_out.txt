@@ -1,0 +1,11 @@
+q=2 n=7: VC(theta-sections)=2; VC(omega-sections, omega in Z)=2; VC(omega-sections incl. empty set from omega notin Z)=3 witness lines=(0, 1, 3)
+      witness triple of lines concurrent? False
+      (for comparison: theta-family with an empty set added would have VC=3)
+      max |X'||Y''| (incidence-free) = 4  <=  q n^2/(q+1)^2 = 10.889
+q=3 n=13: VC(theta-sections)=2; VC(omega-sections, omega in Z)=2; VC(omega-sections incl. empty set from omega notin Z)=3 witness lines=(0, 1, 4)
+      witness triple of lines concurrent? False
+      (for comparison: theta-family with an empty set added would have VC=3)
+      max |X'||Y''| (incidence-free) = 12  <=  q n^2/(q+1)^2 = 31.688
+q=5 n=31: VC(theta-sections)=2; VC(omega-sections, omega in Z)=2; VC(omega-sections incl. empty set from omega notin Z)=3 witness lines=(0, 1, 6)
+      witness triple of lines concurrent? False
+      (for comparison: theta-family with an empty set added would have VC=3)
