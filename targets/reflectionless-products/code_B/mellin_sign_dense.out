@@ -1,0 +1,20 @@
+beta=0.05: max Re h/|h| over grid = -4.69063e-6 at (kappa,theta)=(0.07437,1.0e+4);  Re h/asymptotic at theta=1e4: 1.0;  alt-form rel.diff 1.5e-17
+beta=0.1: max Re h/|h| over grid = -6.6375e-6 at (kappa,theta)=(0.1237,1.0e+4);  Re h/asymptotic at theta=1e4: 1.0;  alt-form rel.diff 1.5e-17
+beta=0.15: max Re h/|h| over grid = -8.34063e-6 at (kappa,theta)=(0.1731,1.0e+4);  Re h/asymptotic at theta=1e4: 1.0;  alt-form rel.diff 1.5e-17
+beta=0.2: max Re h/|h| over grid = -9.8e-6 at (kappa,theta)=(0.2225,1.0e+4);  Re h/asymptotic at theta=1e4: 1.0;  alt-form rel.diff 1.5e-17
+beta=0.25: max Re h/|h| over grid = -1.10156e-5 at (kappa,theta)=(0.2719,1.0e+4);  Re h/asymptotic at theta=1e4: 1.0;  alt-form rel.diff 1.5e-17
+beta=0.3: max Re h/|h| over grid = -1.19875e-5 at (kappa,theta)=(0.3212,1.0e+4);  Re h/asymptotic at theta=1e4: 1.0;  alt-form rel.diff 1.5e-17
+beta=0.35: max Re h/|h| over grid = -1.27156e-5 at (kappa,theta)=(0.3706,1.0e+4);  Re h/asymptotic at theta=1e4: 1.0;  alt-form rel.diff 1.5e-17
+beta=0.4: max Re h/|h| over grid = -1.32e-5 at (kappa,theta)=(0.42,1.0e+4);  Re h/asymptotic at theta=1e4: 1.0;  alt-form rel.diff 1.5e-17
+beta=0.45: max Re h/|h| over grid = -1.34406e-5 at (kappa,theta)=(0.4694,1.0e+4);  Re h/asymptotic at theta=1e4: 1.0;  alt-form rel.diff 1.5e-17
+beta=0.5: max Re h/|h| over grid = -1.34375e-5 at (kappa,theta)=(0.5187,1.0e+4);  Re h/asymptotic at theta=1e4: 1.0;  alt-form rel.diff 1.5e-17
+beta=0.55: max Re h/|h| over grid = -1.31906e-5 at (kappa,theta)=(0.5681,1.0e+4);  Re h/asymptotic at theta=1e4: 1.0;  alt-form rel.diff 1.5e-17
+beta=0.6: max Re h/|h| over grid = -1.27e-5 at (kappa,theta)=(0.6175,1.0e+4);  Re h/asymptotic at theta=1e4: 1.0;  alt-form rel.diff 1.5e-17
+beta=0.65: max Re h/|h| over grid = -1.19656e-5 at (kappa,theta)=(0.6669,1.0e+4);  Re h/asymptotic at theta=1e4: 1.0;  alt-form rel.diff 1.5e-17
+beta=0.7: max Re h/|h| over grid = -1.09875e-5 at (kappa,theta)=(0.7162,1.0e+4);  Re h/asymptotic at theta=1e4: 1.0;  alt-form rel.diff 1.5e-17
+beta=0.75: max Re h/|h| over grid = -9.76563e-6 at (kappa,theta)=(0.7656,1.0e+4);  Re h/asymptotic at theta=1e4: 1.0;  alt-form rel.diff 1.5e-17
+beta=0.8: max Re h/|h| over grid = -8.3e-6 at (kappa,theta)=(0.815,1.0e+4);  Re h/asymptotic at theta=1e4: 1.0;  alt-form rel.diff 1.5e-17
+beta=0.85: max Re h/|h| over grid = -6.59063e-6 at (kappa,theta)=(0.8644,1.0e+4);  Re h/asymptotic at theta=1e4: 1.0;  alt-form rel.diff 1.5e-17
+beta=0.9: max Re h/|h| over grid = -4.6375e-6 at (kappa,theta)=(0.9137,1.0e+4);  Re h/asymptotic at theta=1e4: 1.0;  alt-form rel.diff 1.5e-17
+beta=0.95: max Re h/|h| over grid = -2.44063e-6 at (kappa,theta)=(0.9631,1.0e+4);  Re h/asymptotic at theta=1e4: 1.0;  alt-form rel.diff 1.5e-17
+overall max Re h/|h| = -2.44063e-6

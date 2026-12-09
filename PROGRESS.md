@@ -770,3 +770,4 @@
 - 2026-12-08 21:16 PT — ad-regular-zbar-kernel (N053): blind B proved the sector criterion and the Huovinen check but not Theorem B; level-2 blind reconstruction launched with the lemma chain.
 - 2026-12-08 21:47 PT — ad-regular-zbar-kernel (N053): VERIFIED (hostile + level-2 blind) → N053 PARTIAL (modest): no self-similar SSC set supports a bounded z̄/z² operator (any similarities), nor any non-zero kernel of the span (all k_t).
 - 2026-12-08 21:52 PT — second passes launched on N060 (reflectionless measures on a half-line) and N234 (progressions of clusters).
+- 2026-12-08 22:35 PT — reflectionless-products (N060): constructor B answers the paper's half-line problem negatively (power density and atomic examples) and the mixed problem positively (unaudited); hostile audit and blind reconstruction launched.

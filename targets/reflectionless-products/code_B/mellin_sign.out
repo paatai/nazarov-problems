@@ -1,0 +1,33 @@
+beta=0.3: check h vs direct at z=b/3+0.7i: (0.163340342676 + 3.05623679551j) (0.163556958215 + 3.05785474839j)
+  kappa= 0.075: Re h sign for theta=0..20 step .25: -++++++++++++++++++++++++++++++++++++++++...  first sign change at theta~0.25
+  kappa=  0.15: Re h sign for theta=0..20 step .25: 00000000000000000000000000000000000000000...  first sign change at theta~None
+  kappa= 0.225: Re h sign for theta=0..20 step .25: +----------------------------------------...  first sign change at theta~0.25
+  kappa=  0.31: Re h sign for theta=0..20 step .25: -----------------------------------------...  first sign change at theta~None
+  kappa= 0.725: Re h sign for theta=0..20 step .25: -----------------------------------------...  first sign change at theta~None
+  kappa=  1.14: Re h sign for theta=0..20 step .25: -----------------------------------------...  first sign change at theta~None
+  kappa=  1.15: Re h sign for theta=0..20 step .25: 0----------------------------------------...  first sign change at theta~0.25
+  kappa=  1.16: Re h sign for theta=0..20 step .25: +----------------------------------------...  first sign change at theta~0.25
+  kappa= 1.225: Re h sign for theta=0..20 step .25: +----------------------------------------...  first sign change at theta~0.25
+  kappa=  1.29: Re h sign for theta=0..20 step .25: +----------------------------------------...  first sign change at theta~0.25
+beta=0.5: check h vs direct at z=b/3+0.7i: (0.1897368394 + 3.06509923157j) (0.189737574098 + 3.06511676448j)
+  kappa= 0.125: Re h sign for theta=0..20 step .25: -++++++++++++++++++++++++++++++++++++++++...  first sign change at theta~0.25
+  kappa=  0.25: Re h sign for theta=0..20 step .25: 00000000000000000000000000000000000000000...  first sign change at theta~None
+  kappa= 0.375: Re h sign for theta=0..20 step .25: +----------------------------------------...  first sign change at theta~0.25
+  kappa=  0.51: Re h sign for theta=0..20 step .25: -----------------------------------------...  first sign change at theta~None
+  kappa= 0.875: Re h sign for theta=0..20 step .25: -----------------------------------------...  first sign change at theta~None
+  kappa=  1.24: Re h sign for theta=0..20 step .25: -----------------------------------------...  first sign change at theta~None
+  kappa=  1.25: Re h sign for theta=0..20 step .25: 0----------------------------------------...  first sign change at theta~0.25
+  kappa=  1.26: Re h sign for theta=0..20 step .25: +----------------------------------------...  first sign change at theta~0.25
+  kappa= 1.375: Re h sign for theta=0..20 step .25: +----------------------------------------...  first sign change at theta~0.25
+  kappa=  1.49: Re h sign for theta=0..20 step .25: +----------------------------------------...  first sign change at theta~0.25
+beta=0.8: check h vs direct at z=b/3+0.7i: (0.0859789251332 + 3.04909203355j) (0.0859779464771 + 3.0490920528j)
+  kappa=   0.2: Re h sign for theta=0..20 step .25: --+++++++++++++++++++++++++++++++++++++++...  first sign change at theta~0.5
+  kappa=   0.4: Re h sign for theta=0..20 step .25: 00000000000000000000000000000000000000000...  first sign change at theta~None
+  kappa=   0.6: Re h sign for theta=0..20 step .25: ++---------------------------------------...  first sign change at theta~0.5
+  kappa=  0.81: Re h sign for theta=0..20 step .25: -----------------------------------------...  first sign change at theta~None
+  kappa=   1.1: Re h sign for theta=0..20 step .25: -----------------------------------------...  first sign change at theta~None
+  kappa=  1.39: Re h sign for theta=0..20 step .25: -----------------------------------------...  first sign change at theta~None
+  kappa=   1.4: Re h sign for theta=0..20 step .25: 0----------------------------------------...  first sign change at theta~0.25
+  kappa=  1.41: Re h sign for theta=0..20 step .25: +----------------------------------------...  first sign change at theta~0.25
+  kappa=   1.6: Re h sign for theta=0..20 step .25: ++---------------------------------------...  first sign change at theta~0.5
+  kappa=  1.79: Re h sign for theta=0..20 step .25: +----------------------------------------...  first sign change at theta~0.25

@@ -1,0 +1,33 @@
+beta = 0.3
+check vs brute force (lam=2, kap=0.9): 1.06726528440566 1.06968509756422
+lam= 1.05: signs over kappa in (0.05..1.25 step .05): ---++++++++++++++++++++--  roots kappa: ['0.15', '1.15010902716']
+lam=  1.2: signs over kappa in (0.05..1.25 step .05): --+++++++++++++++++++++--  roots kappa: ['0.15', '1.15102064975']
+lam=  1.5: signs over kappa in (0.05..1.25 step .05): ---++++++++++++++++++++--  roots kappa: ['0.15', '1.15391408902']
+lam=    2: signs over kappa in (0.05..1.25 step .05): ---++++++++++++++++++++--  roots kappa: ['0.15', '1.15945329369']
+lam=    3: signs over kappa in (0.05..1.25 step .05): --+++++++++++++++++++++--  roots kappa: ['0.15', '1.16948398693']
+lam=    5: signs over kappa in (0.05..1.25 step .05): --+++++++++++++++++++++--  roots kappa: ['0.15', '1.18376013298']
+lam=   10: signs over kappa in (0.05..1.25 step .05): --++++++++++++++++++++++-  roots kappa: ['0.15', '1.202632991']
+lam=  100: signs over kappa in (0.05..1.25 step .05): --++++++++++++++++++++++-  roots kappa: ['0.15', '1.24376392246']
+(continuum exponents: beta/2 = 0.15, 1+beta/2 = 1.15; Theorem B3 excludes kappa < beta = 0.3)
+beta = 0.5
+check vs brute force (lam=2, kap=0.9): 1.04248732029532 1.04266670574437
+lam= 1.05: signs over kappa in (0.05..1.45 step .05): -----++++++++++++++++++++----  roots kappa: ['0.25', '1.25040768185']
+lam=  1.2: signs over kappa in (0.05..1.45 step .05): -----++++++++++++++++++++----  roots kappa: ['0.25', '1.25293183398']
+lam=  1.5: signs over kappa in (0.05..1.45 step .05): -----++++++++++++++++++++----  roots kappa: ['0.25', '1.25960073924']
+lam=    2: signs over kappa in (0.05..1.45 step .05): ----+++++++++++++++++++++----  roots kappa: ['0.25', '1.27094647737']
+lam=    3: signs over kappa in (0.05..1.45 step .05): -----++++++++++++++++++++----  roots kappa: ['0.25', '1.28984490003']
+lam=    5: signs over kappa in (0.05..1.45 step .05): -----+++++++++++++++++++++---  roots kappa: ['0.25', '1.31514935611']
+lam=   10: signs over kappa in (0.05..1.45 step .05): -----+++++++++++++++++++++---  roots kappa: ['0.25', '1.34706740055']
+lam=  100: signs over kappa in (0.05..1.45 step .05): ----++++++++++++++++++++++++-  roots kappa: ['0.25', '1.4129638064']
+(continuum exponents: beta/2 = 0.25, 1+beta/2 = 1.25; Theorem B3 excludes kappa < beta = 0.5)
+beta = 0.8
+check vs brute force (lam=2, kap=0.9): 1.0181836509121 1.01818693864432
+lam= 1.05: signs over kappa in (0.05..1.75 step .05): --------++++++++++++++++++++-------  roots kappa: ['0.4', '1.40200455879']
+lam=  1.2: signs over kappa in (0.05..1.75 step .05): --------++++++++++++++++++++-------  roots kappa: ['0.4', '1.40975856397']
+lam=  1.5: signs over kappa in (0.05..1.75 step .05): --------++++++++++++++++++++-------  roots kappa: ['0.4', '1.42546051908']
+lam=    2: signs over kappa in (0.05..1.75 step .05): --------++++++++++++++++++++-------  roots kappa: ['0.4', '1.44822820489']
+lam=    3: signs over kappa in (0.05..1.75 step .05): --------+++++++++++++++++++++------  roots kappa: ['0.4', '1.48235156372']
+lam=    5: signs over kappa in (0.05..1.75 step .05): -------+++++++++++++++++++++++-----  roots kappa: ['0.4', '1.52478295925']
+lam=   10: signs over kappa in (0.05..1.75 step .05): -------++++++++++++++++++++++++----  roots kappa: ['0.4', '1.57537939353']
+lam=  100: signs over kappa in (0.05..1.75 step .05): --------+++++++++++++++++++++++++--  roots kappa: ['0.4', '1.67375485813']
+(continuum exponents: beta/2 = 0.4, 1+beta/2 = 1.4; Theorem B3 excludes kappa < beta = 0.8)
