@@ -571,3 +571,97 @@ The discussion after Problem L*₁ says that L*₁ alone does not give a counter
   The independent δ = 0.08 check was rerun identically, and my own 130–160-digit chord computation is below every ε
   and matches the independent node values to ten digits.
 
+## Confirmation round (revision 1)
+
+- **Revision 1:** commit de9887a4. md5 checked: `main.tex` cdf6d9ce3069251b363ef6e4fdf99d07 and `main.pdf`
+  805227a83ba791cc14f51b66c2f0260e both match; 14 pp.
+- **Independence:** still independent of paper audit 1; I did not open `AUDIT_paper_1.md` or `code_audit1/`. I read
+  `REVISIONS.md`, as instructed. The round-1 text of this file was committed unchanged (md5
+  50cd69a84c3721c98454598911d3e5ab, as cited in `REVISIONS.md`).
+- **Method:** text diff only, `git diff --word-diff 85bca35a de9887a4 -- paper/barker-larman-planar/main.tex`.
+  - Exactly the twenty lines listed in `REVISIONS.md` changed (20 insertions, 20 deletions; 565 lines in both
+    revisions), and every hunk is one of R1–R7 or O1–O16.
+  - No theorem statement changed. Inside lettered environments only the heading of Corollary E and the opening
+    words of Problem L*₂ changed.
+- **Status: COMPLETE** (2026-12-09, 01:51–01:58 UTC).
+
+### (a) The required fixes H1–H4
+- **H1 (§1.5, l. 170): applied verbatim, plus one added sentence** (deviation 1): "The statements we attribute to
+  \cite{BL01} were checked against its full text." **Acceptable.**
+  - The sentence is true. I re-checked every statement the paper attributes to [BL01] against the full-text
+    extraction I used in round 1:
+    - the chord map and area preservation, with the Rogers credit ("The method used was proposed by C.A. Rogers");
+    - Lemma 2's statement and the lens and alternation argument of its proof;
+    - the disc case, Theorem 3, Lemmas 1–2, and Theorems 2, 4 and 5 (see the [BL01] numbers below);
+    - §1.1's description of the question.
+  - Theorem and lemma numbers are an adequate locator without page numbers.
+- **H2 (§1.5, l. 172, and l. 498): applied.** The (†) mark opens the paragraph after Proposition 7.1, and §1.5 names
+  the exception. Deviation 2 ("none of Theorems A–D and Corollary E depends on them") is **acceptable, and more
+  accurate** than my "nothing else in the paper depends on them":
+  - the paragraph after Proposition 7.1 depends on Proposition 7.1;
+  - the discussion after L*₂ depends on Remark 6.8;
+  - the new last sentence of Remark 7.2 cites the paragraph after Proposition 7.1;
+  - none of Theorems A–D or Corollary E uses any (†) item.
+- **H3 (abstract, l. 55): both phrases applied verbatim.**
+- **H4 (§7, l. 470): applied verbatim.** `\ref{prob:L1}` and `\ref{prob:L2}` resolve to L*₁ and L*₂ (`.aux`).
+
+### (a) The other changes
+- **[BL01] numbers** (l. 75–77, 170), checked against its full text (the extraction used in round 1):
+  - Theorem 1 ("K is a unique multiple of B", i.e. a concentric disc): correct.
+  - Theorem 3, the single-touching-point result, as stated in l. 76: correct.
+  - Lemma 1 (all such polygons have the same number of vertices): correct.
+  - Lemma 2 ("Then N(K) and N(M) are equal and even", for K ≠ M with equal chords, i.e. "in a counterexample
+    N(K₁) = N(K₂) and … this number is even"): correct.
+  - Theorem 2 (lines supporting (1 − ε′)B, 0 ≤ ε′ ≤ ε): correct.
+  - Theorem 4 (j-planes, 1 ≤ j ≤ d − 2, i.e. codimension larger than 1): correct.
+  - Theorem 5 (d odd, a countably infinite set of distances; "the following analogue of Theorem 2"): correct.
+  - **One caveat.** The labels "Theorem 1, 2, 4, 5" and "Lemma 1, 2" are visible in the extraction; the label of
+    Theorem 3 is lost. That statement is the only unlabelled theorem, the "final two-dimensional result" of the
+    section "A ball on the boundary", between Theorems 2 and 4. So the number 3 is certain up to the extraction; I
+    could not open a paginated copy, and a web search found no source that numbers it.
+  - "Rogers" is now credited once, in §1.5 (removed from l. 76). Correct.
+- **Corollary E, heading "[weak stability; computer-assisted]":** accurate, since it follows from the
+  computer-assisted Theorem D (and matches Theorem D's heading). The statement is unchanged.
+  - The new "for small ε" (l. 167) and "for ε ≤ e^{−1}" (l. 458) are correct: the proof uses ω only at
+    ε_{δ,256} ≤ 1.82·10⁻⁵⁹.
+  - Optional: write "for ε ≤ e^{−1}" also in l. 167. Read literally, "for small ε" would force nothing if "small"
+    excluded 1.82·10⁻⁵⁹.
+- **Step 7 (l. 397), periodicity on the strip:** correct.
+  - D(θ + π) − D(θ) is holomorphic on the connected open strip (Lemma 6.5) and vanishes on R, so it vanishes
+    there by the identity theorem, and on the closed strip by continuity.
+  - Hence f(τ) = D(τ/2) is 2π-periodic on the closed strip, as Lemma 6.6 requires.
+- **(†) after Proposition 7.1 (l. 498) and the inserted sentence (O4):** correct and matches my C.8. Λf = ∫ s f is
+  bounded. Mollification preserves f(θ + π/2) = −f(θ), because s has that property by Proposition 7.1(b). Also,
+  ∫ s s_ε → ∫ s² > 0, since s = ±1 on the non-empty open set where r_K ≠ r_{R_{π/2}K}.
+- **Remark 7.2, last sentence (R1):** correct. A scheme with ‖I − A·DF‖ < 1 on a ball containing a solution, with
+  A injective, needs it at the solution, which the paragraph after Proposition 7.1 forbids. The G-form and a
+  posteriori Nash–Moser arguments are untouched by both arguments.
+  - This removes a tension in revision 0 that I had missed.
+  - `STATUS.md` describes the new sentence consistently.
+- **Step 5 (l. 393):** matches `root_enclosure` in the unchanged `code/rigorous_defect.py`: a binary64 start, Newton
+  steps at P bits (midpoints), then radius 2^{−(P−38)}.
+- **Step 4 (l. 391; my S5):** correct.
+- **§6.4 notation α (l. 446):** consistent with Lemma 6.5 (`lem:strip` resolves to 6.5) and with "sup|α′|" in l. 444.
+- **Problem L*₂ (l. 522):** the dropped phrase did not enter the statement; Remark 6.8's implication is unchanged.
+- **Remark 7.4 (l. 528):** "for M = 256" is correct (my C.10 used ε_{δ,256}), and "also compatible" is my S4.
+- **§1.2 "left open in [Had26]" (l. 80) and Remark 7.3's caution (l. 505):** accurate.
+- **Name scan of the revised `main.tex`:** only l. 543, the acknowledgment line. The author line and acknowledgment
+  are unchanged.
+
+### (b) Build and code
+- Scratch copy of `main.tex` at de9887a4 in /tmp: four `timeout 900 nice -n 10 pdflatex` passes, each exit status 0.
+- Final log: no warnings, no undefined references or citations, no over- or underfull boxes ("main.out has not
+  changed"). "Output written on main.pdf (14 pages, 481903 bytes)", the same size as the committed PDF. No binary
+  comparison was made, as instructed.
+- pdfinfo: 14 pages, Author "Curated by Paata Ivanisvili", Creator and Producer empty.
+- All cross-references used by the changes resolve in the `.aux` (Lemma 6.5, Proposition 7.1, L*₁, L*₂,
+  Corollary E); 15 bibliography entries.
+- `code/`: `git diff 85bca35a de9887a4 -- paper/barker-larman-planar/code` is empty, and `md5sum -c MD5SUMS`
+  passes for all 49 entries.
+
+### Verdict (revision 1)
+**PASS.**
+- H1–H4 are applied; both declared deviations are acceptable.
+- No new error was found.
+- No required fix remains. Optional: "for ε ≤ e^{−1}" in l. 167.
+
