@@ -917,6 +917,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   8.10(c); Prop 8.12 constants; Prop 8.13 Steps 3–4; new §1.6 Verification; [ET, Th. 5] unchecked; a contradictory v1 sentence 'The paper is not
   final.' in STATUS, now corrected in the record, fff28208); source/STATUS/code committed, main.pdf held back until FINAL; paper audits v2 launched
   (auditor 1 bc-59d2394d…, auditor 2 bc-4a49881d…).
+  Paper v2 audit 2 (01:40 PT; AUDIT_paper_2_v2.md): PASS WITH FIXES, 4 wording fixes (R1 after Prop 8.13: a.e. limit needs sup_J‖F_J‖₂ < ∞; R2 §1.3
+  random ratios need k₁ > 4W; R3 abstract/§1.3 F₀ nonzero; R4 abstract/§9: Prop 8.12 is about the sets K(α) containing the fibre spectra); §8 proofs
+  correct; scripts reproduce; clean 22-page build.
 
   N178 constructor B done (01:23 PT; unaudited): **Problem prob:kernel PROVED** — e^(H(0)) q_u(r_1,r_1) ≤ 16 + 4√2 u^(−1/2) for all u, γ > 0 (one-
   dimensional resistance argument); Theorem P: plateau sup ≤ 320 + 34γ^(1/4) for radial data, t ≥ 1; Corollary LB: exact order γ^(1/4); boundary layer
