@@ -941,6 +941,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (answers the paper's Question 7.1); Theorem D: any lattice run carries weighted mass ≤ 260·∫_I|f|; Corollary E: k runs ⇒ ρ ≥ 1/(260k), near-
   extremals need ≥ 1/(260ρ) − 1 non-integer gaps; method: Ingham absorption, contour identity, MPS duals cut off at z = −1; open: uniformity in k
   (dyadic twists first). Hostile B (bc-b07c97b1…) and blind B (bc-01142236…; blind_statements_B.md) launched 01:45 PT.
+  Hostile B (02:13 PT): no fatal/serious; Lemmas R/R′, 2.1, 2.2, 2.4–2.6 VALID (the three flagged steps hold; Ingham at length exactly 1 is
+  published, constant ½); Theorem B VALID; Theorem C VALID WITH FIXES (61.94); **Theorem A VALID**; Theorem D, Corollary E VALID; numerics
+  reproduce (alternating phases leak ~25× more, still within bounds); new AFAWCT. Blind B running.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
