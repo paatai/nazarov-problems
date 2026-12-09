@@ -1,0 +1,15 @@
+# L = 1.24, dps = 120; m = n
+n=m= 16 D/n=0.60  kap=max K_V/m= 1.505  gs= 1.676  loewdin= 1.916  principal= 1.719  lmin=1.52e-55    2.3s
+n=m= 16 D/n=0.90  kap=max K_V/m= 1.488  gs= 1.670  loewdin= 1.807  principal= 1.930  lmin=1.35e-44    2.3s
+n=m= 16 D/n=1.17  kap=max K_V/m= 1.468  gs= 1.671  loewdin= 2.164  principal= 1.886  lmin=1.69e-37    2.3s
+# L = 1.24, dps = 160; m = n
+n=m= 32 D/n=0.60  kap=max K_V/m= 1.428  gs= 1.685  loewdin= 1.967  principal= 1.701  lmin=5.39e-113   18.4s
+n=m= 32 D/n=0.90  kap=max K_V/m= 1.434  gs= 1.677  loewdin= 1.979  principal= 1.883  lmin=9.39e-91   17.8s
+n=m= 32 D/n=1.17  kap=max K_V/m= 1.439  gs= 1.691  loewdin= 1.984  principal= 2.020  lmin=2.34e-76   17.8s
+# L = 1.24, dps = 220; m = n
+n=m= 48 D/n=0.90  kap=max K_V/m= 1.391  gs= 1.680  loewdin= 1.972  principal= 2.030  lmin=6.21e-137   67.9s
+# L = 1.24, dps = 200; m = n; truncation K = Lam + m + 16 Lam^(1/3) + 80
+n=m= 48 D/n=0.90  kap=max K_V/m= 1.391  gs= 1.680  loewdin= 1.972  principal= 2.030  lmin=6.21e-137    3.5s
+n=m= 48 D/n=1.17  kap=max K_V/m= 1.381  gs= 1.689  loewdin= 2.297  principal= 2.152  lmin=2.90e-115    3.7s
+n=m= 64 D/n=0.90  kap=max K_V/m= 1.438  gs= 1.687  loewdin= 2.052  principal= 2.128  lmin=3.96e-183    8.0s
+n=m= 64 D/n=1.17  kap=max K_V/m= 1.427  gs= 1.686  loewdin= 2.106  principal= 2.285  lmin=3.25e-154    8.0s

@@ -1,0 +1,4 @@
+(1) max |Q_cf - J_(mu+1)/J_mu| at real points: 9.86e-32
+(2) on polydisc boundaries: max |a_j| = 0.19571 (<= 1/4 required); max |Q| / (|Lam|/|mu+1|) = 0.67793 (<= 1 claimed)
+(3) tau' on real grid in [1.00002, 1.4311]; claimed [1, 1.4528]
+(4) max over grid of |Lam^(i+1) d^i Q/dLam^i| / (nu+1), i=0..4: 0.3064, 0.4362, 0.6274, 2.647, 16.22

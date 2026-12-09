@@ -1148,6 +1148,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
 ## Twenty-fifth wave (launched 2026-12-09 07:01 PT; ~3 h time box, ≤ 2 cores at nice 10; all STILL OPEN)
 - bounded-onb-exponentials (N187, fourth pass): constructor D (bc-d03ae134…): the open two-cluster test case {0..n−1} ∪ {D..D+m−1}, D ≍ n
   (C-good pair uniformly, or an obstruction); partial targets m fixed, m = 2, 3, D ≥ (1+c)(n+m).
+  Constructor D done (08:23 PT; unaudited): m = 2 with C = 8.88 for all n, D; m = 3 with C = 5266; fixed m, D ≥ (1+ε)(n+m)/√2 explicit C(m,ε);
+  every fixed m, all n, D: a C(m)-good pair (non-explicit; analytic continuation of J_{ν+1}/J_ν in ν via Worpitzky + Cauchy estimates), hence
+  C(min(n,m)) by swapping; numerics: slow growth for m = n (1.69, 1.89, 2.19 at n = 32, 64, 128); missing: a bounded ONB of the remainder
+  space for m ≍ n. Hostile D (bc-d9027b48…) and blind D (level 1, bc-32463230…; R1–R4) launched.
 - flotation-homothety (N123, fourth pass): constructor D (bc-c4360804…): local rigidity near ellipses in C³ then C² (where does C⁴ enter
   Theorem C4? Proposition C′ already needs only C²).
 - bergman-angular-mass (N062, Marshall–Smith angular mass without univalence): note-writer + constructor A (bc-86f8abba…): explicit range of
