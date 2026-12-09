@@ -1,0 +1,5 @@
+ring  gamma=400: full peak=0.5347 (t=1.5102, r=0.7059)  hybrid peak=0.5347 (t=1.5092)
+ring  gamma=1000: full peak=0.5892 (t=1.1461, r=0.7079)  hybrid peak=0.5892 (t=1.1459)
+ring  gamma=3000: full peak=0.6982 (t=1.0609, r=0.7076)  hybrid peak=0.6987 (t=1.0606)
+point gamma=400 K=38: full peak=1.6596 (t=1.0496, r=0.7135)  hybrid peak=1.6630 (t=1.0500)
+point gamma=1000 K=55: full peak=2.7661 (t=1.0322, r=0.7111)  hybrid peak=2.7703 (t=1.0325)

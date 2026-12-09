@@ -181,7 +181,7 @@ Section 10.2
                                      radial_kernel/lemmaF_out_1e4_b.txt (de Hoog's method; runs at smaller
                                      gamma T did not finish within their time limit, so this row covers
                                      gamma T >= 100 only)
-  0.1901, 0.1980, 0.1985, 0.1995 (region x > 2(mu+1)) and the bound 0.1962 for sqrt(y) p_1, after
+  0.19014, 0.19799, 0.19846, 0.19946 (region x > 2(mu+1)) and the bound 0.1962 for sqrt(y) p_1, after
   Proposition 10.3:                  radial_kernel/besq_density_sup_out.txt
   maxima 1.32-1.55 and 4.0-4.5 after Lemma 10.4:
                                      radial_kernel/transit_green_out.txt

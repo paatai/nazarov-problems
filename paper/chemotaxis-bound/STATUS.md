@@ -1,6 +1,6 @@
 # Status — paper/chemotaxis-bound
 
-**Version 2: draft (awaiting two paper audits)**
+**Version 2, revision 1 — awaiting confirmation by both paper auditors** (2026-12-09 04:50 PT, revision by the coordinator merging both audits' required fixes; `main.tex` md5 2b14d8f966ed2d885bb6d92e447ba8b8, `main.pdf` md5 0d3546f92c4082dc09624b781b27787c, 24 pp.; see REVISIONS.md). History: Version 2: draft (awaiting two paper audits)
 
 Version 1 (13 pp.) is FINAL; its record is kept below under "Version 1 (FINAL) — history".
 

@@ -1,0 +1,71 @@
+OK  Thm F: 8/r1^2: recomputed 16.0 | paper 16
+OK  Thm F: 4/r1: recomputed 5.656854249 | paper 4 sqrt2
+OK  (19): 8/(r1/2)^2 and 4/(r1/2): recomputed 64.0 | paper 64 (and 8 sqrt2)
+OK  Rem 7.4(b): e^H0/m((0,inf)) at gamma=9: recomputed 0.3027123799 | paper in (0,4)
+OK  Rem 7.4(b): e^H0/m((0,inf)) at gamma=35: recomputed 2.20792859 | paper in (0,4)
+OK  Rem 7.4(b): e^H0/m((0,inf)) at gamma=100: recomputed 2.835847847 | paper in (0,4)
+OK  Rem 7.4(b): e^H0/m((0,inf)) at gamma=10000: recomputed 3.861060678 | paper in (0,4)
+OK  Rem 7.4(b) fix: P(|N|<1): recomputed 0.6826894921 | paper > 0.68
+OK  Rem 7.4(b) fix: 0.68^2/sqrt2: recomputed 0.3269661756 | paper >= 1/4
+OK  Rem 7.4(b) fix: int_J r dr / sqrt(u) = 2 r1: recomputed 1.414213562 | paper sqrt2
+OK  Rem 7.4(b): sqrt(u)*(r1 sqrt(4 pi u))^-1: recomputed 0.3989422804 | paper 0.40 (numerics)
+OK  Rem 7.4(d): 2 j_{1,1}^2: recomputed 29.36394128 | paper 29.36
+OK  Lem 7.6(b): psi_gamma(1/2) at gamma=35: recomputed 0.891426716 | paper <= 0.8915
+OK  Lem 7.6(c): (1-log2)/16: recomputed 0.01917830122 | paper <= 0.01918
+OK  Lem 7.6(c): d^2/2: recomputed 0.04289321881 | paper >= 0.04289
+OK  Lem 7.6(c): d^2/6 vs 1/70: recomputed 0.0142977396 | paper >= 1/70 = 0.0142857
+OK  Lem 7.6(c): e^{1/4+1/70}: recomputed 1.302500286 | paper <= 1.31
+OK  Lem 7.6(c): 1.31 d 2^{3/2}/(2 sqrt pi): recomputed 0.3061404202 | paper <= 0.307
+OK  Lem 7.6(c): max_g g^{1/2} e^{-0.0237 g}: recomputed 2.785887587 | paper <= 2.786
+OK  Lem 7.6(c): 0.307*2.786: recomputed 0.855302 | paper <= 0.86
+BAD Lem 7.8: delta0*gamma^{3/2} at gamma=100, rounded to 3 decimals: recomputed 18.97546872 | paper 18.976
+OK  Lem 7.8: delta0*gamma^{3/2} <= 19: recomputed 18.97546872 | paper <= 19
+OK  Prop 7.9: window left end 1-3/8-0.019: recomputed 0.606 | paper >= 0.606
+OK  Prop 7.9: (2/0.606)*0.14105*2: recomputed 0.9310231023 | paper <= 0.94
+OK  Prop 7.9: 3.6 sqrt(19): recomputed 15.6920362 | paper <= 15.7
+OK  Prop 7.9: 2 sqrt(1.88): recomputed 2.74226184 | paper <= 2.75
+OK  Prop 7.9: g^{-1/2} log g at 100: recomputed 0.4605170186 | paper <= 0.461
+OK  Prop 7.9: 11.1*0.461/sqrt(1.88): recomputed 3.73202874 | paper <= 3.74
+OK  Prop 7.9: (g3) 2*0.9*1.5/(1/4-1/200): recomputed 11.02040816 | paper <= 11.1
+OK  Prop 7.9: total: recomputed 22.19 | paper <= 22.2
+OK  Thm G: max_v sqrt((16+4s2 v)(64+8s2 v)) - (40+8.5v), v in [0,1000]: recomputed -8.0 | paper <= 0
+OK  Thm G: 64+8 sqrt2: recomputed 75.3137085 | paper <= 76
+OK  Thm G: 8.5*25 (coefficient in (20)): recomputed 212.5 | paper 212.5
+OK  Thm G: 212.5/(2 pi): recomputed 33.82042541 | paper <= 34
+OK  Thm G: max(640 pi, 76, 40)/(2 pi): recomputed 320.0 | paper <= 320
+OK  Thm G: (40+8.5 sqrt2)/(2 pi): recomputed 8.279369896 | paper <= 320
+OK  Thm G: 8.5*1.9/(2 pi): recomputed 2.570352331 | paper <= 2.6
+OK  Lem 7.11: (2^{3/2}/sqrt pi) e^{-1/4+1/200}: recomputed 1.249015733 | paper < 1.25
+OK  Lem 7.11: 1-r1-0.1: recomputed 0.1928932188 | paper >= 0.19
+OK  Lem 7.11: (1-r1-0.1)^2/6 vs t0=1/200: recomputed 0.006201298977 | paper >= 0.005
+OK  Prop 7.12: 5 sqrt(19): recomputed 21.79449472 | paper <= 21.8
+OK  Prop 7.12: 2*1.25*1.5/0.245: recomputed 15.30612245 | paper <= 15.4
+OK  Prop 7.12: 15.4*0.461/sqrt(1.88): recomputed 5.177769603 | paper <= 5.2
+OK  Prop 7.12: sqrt2*1.25*1.5/0.495: recomputed 5.356869554 | paper <= 5.4
+OK  Prop 7.12: case r0<=1 at gamma=100, over gamma^{1/4}: recomputed 8.311140068 | paper <= 30
+OK  Thm 7.13: 4 sqrt2 * 30: recomputed 169.7056275 | paper <= 170
+OK  Thm 7.13: 16/(2 pi): recomputed 2.546479089 | paper <= 3
+OK  Thm 7.13: 170/(2 pi): recomputed 27.05634033 | paper <= 28
+OK  Cor H: 320+3e^2: recomputed 342.1671683 | paper 342.2 (as upper bound)
+OK  Cor H: 34+28e^4: recomputed 1562.748201 | paper 1562.8 (as upper bound)
+OK  Cor H: layer area/gamma^{-1/2}: recomputed 8.885765877 | paper <= 8.89
+OK  Cor H: layer mass at gamma=4e20: recomputed 0.09824056197 | paper <= 0.0983
+OK  Cor H: mu': recomputed 1.7068e+10 | paper >= 1.7e10
+OK  Cor H: e^{-mu' rho'/2}: recomputed 0.4259641889 | paper <= e^{-0.8532} <= 0.4261
+OK  Cor H: P(X_s not in D''): recomputed 0.492663 | paper <= 0.4927
+OK  Cor H: (1-0.34723)(1-0.4927): recomputed 0.331150221 | paper >= 0.3311
+OK  Cor H: 2 pi r1 * 7 sqrt(12): recomputed 107.7341857 | paper <= 107.8
+OK  Cor H: 0.232/107.8: recomputed 0.002152133581 | paper >= 2e-3
+OK  Cor 7.15: (320+34 g^{1/4})/g^{1/4} at gamma=100: recomputed 135.1928851 | paper <= 135.2
+OK  Cor 7.15: log(pi/2)+2 log 135.2: recomputed 10.26509303 | paper <= 10.3
+OK  Prop 10.3: 2(2 sqrt(mu)+pi^{-1/2})/gamma^{1/2} at gamma=100: recomputed 1.527051479 | paper <= 1.53
+OK  Prop 10.3: 2(1+(2/pi)^{1/2} gamma^{-1/2}) at gamma=100: recomputed 2.159576912 | paper <= 2.16
+OK  after Prop 10.3: C_F with C2=(2 sqrt(2pi))^-1, C2'=0.197: recomputed 0.42552 | paper <= 0.43
+OK  after Prop 10.3: (2 sqrt(2 pi))^{-1}: recomputed 0.1994711402 | paper 0.19947
+OK  after Prop 10.3: C2/sqrt2 = (4 sqrt pi)^{-1}: recomputed 0.1410473959 | paper 0.14105
+OK  Lem 10.4: kappa/2/gamma=(1+r1)/4: recomputed 0.4267766953 | paper >= 0.4267
+OK  Lem 10.4: 1/(0.4267 r1): recomputed 3.314304107 | paper <= 3.32
+OK  Lem 10.4: |H'((1+r1)/2)|/gamma: recomputed 0.1338834765 | paper >= 0.1338
+OK  Lem 10.4: 0.8535*0.1338: recomputed 0.1141983 | paper >= 0.114
+OK  Lem 10.4: 1/0.114: recomputed 8.771929825 | paper <= 9
+done: 70 checks, 1 BAD

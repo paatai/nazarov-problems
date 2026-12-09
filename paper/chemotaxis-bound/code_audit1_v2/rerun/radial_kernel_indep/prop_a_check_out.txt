@@ -1,0 +1,12 @@
+gamma=   1000: z-grid N=1841, rim grid N=479, mass(f_1)=1.00000, max G = 30.32 (vs (E sigma')^-1/2 = 17.99), gamma^(1/4)=5.623
+   T= 0.5 (z0=248.9): mass=1.00000 mean tau_1=0.4947 sd=0.0452 (Lemma 3.1 sd ~ 0.0447); sup_t>=1 E[(t-tau)^-1/2] = 1.416 = 0.252 g^1/4 at t=1.0000  [claim <= 25 g^1/4; tau_1 alone: 0.251 g^1/4]
+   T= 0.8 (z0=398.6): mass=1.00000 mean tau_1=0.7933 sd=0.0724 (Lemma 3.1 sd ~ 0.0716); sup_t>=1 E[(t-tau)^-1/2] = 2.377 = 0.423 g^1/4 at t=1.0000  [claim <= 25 g^1/4; tau_1 alone: 0.417 g^1/4]
+   T= 1.0 (z0=497.3): mass=1.00000 mean tau_1=0.9904 sd=0.0904 (Lemma 3.1 sd ~ 0.0894); sup_t>=1 E[(t-tau)^-1/2] = 3.346 = 0.595 g^1/4 at t=1.0507  [claim <= 25 g^1/4; tau_1 alone: 0.562 g^1/4]
+   T= 1.2 (z0=596.1): mass=1.00000 mean tau_1=1.1874 sd=0.1083 (Lemma 3.1 sd ~ 0.1073); sup_t>=1 E[(t-tau)^-1/2] = 3.057 = 0.544 g^1/4 at t=1.2602  [claim <= 25 g^1/4; tau_1 alone: 0.519 g^1/4]
+   T= 2.0 (z0=993.7): mass=1.00000 mean tau_1=1.9808 sd=0.1806 (Lemma 3.1 sd ~ 0.1789); sup_t>=1 E[(t-tau)^-1/2] = 2.367 = 0.421 g^1/4 at t=2.0968  [claim <= 25 g^1/4; tau_1 alone: 0.405 g^1/4]
+gamma=  10000: z-grid N=24194, rim grid N=911, mass(f_1)=1.00000, max G = 98.03 (vs (E sigma')^-1/2 = 48.94), gamma^(1/4)=10.000
+   T= 0.5 (z0=2498.6): mass=1.00000 mean tau_1=0.4948 sd=0.0142 (Lemma 3.1 sd ~ 0.0141); sup_t>=1 E[(t-tau)^-1/2] = 1.408 = 0.141 g^1/4 at t=1.0000  [claim <= 25 g^1/4; tau_1 alone: 0.141 g^1/4]
+   T= 0.8 (z0=3997.3): mass=1.00000 mean tau_1=0.7916 sd=0.0226 (Lemma 3.1 sd ~ 0.0226); sup_t>=1 E[(t-tau)^-1/2] = 2.203 = 0.220 g^1/4 at t=1.0000  [claim <= 25 g^1/4; tau_1 alone: 0.220 g^1/4]
+   T= 1.0 (z0=4997.6): mass=1.00000 mean tau_1=0.9898 sd=0.0283 (Lemma 3.1 sd ~ 0.0283); sup_t>=1 E[(t-tau)^-1/2] = 6.037 = 0.604 g^1/4 at t=1.0108  [claim <= 25 g^1/4; tau_1 alone: 0.572 g^1/4]
+   T= 1.2 (z0=5995.8): mass=1.00000 mean tau_1=1.1875 sd=0.0340 (Lemma 3.1 sd ~ 0.0339); sup_t>=1 E[(t-tau)^-1/2] = 5.501 = 0.550 g^1/4 at t=1.2118  [claim <= 25 g^1/4; tau_1 alone: 0.525 g^1/4]
+   T= 2.0 (z0=9991.9): mass=1.00000 mean tau_1=1.9791 sd=0.0566 (Lemma 3.1 sd ~ 0.0566); sup_t>=1 E[(t-tau)^-1/2] = 4.267 = 0.427 g^1/4 at t=2.0213  [claim <= 25 g^1/4; tau_1 alone: 0.410 g^1/4]

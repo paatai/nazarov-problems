@@ -1,0 +1,107 @@
+ok   Thm F: 8/r1^2: value 16.0 <= 16.000000001 = 16 exactly
+ok   Thm F: 8/r1^2: value 16.0 >= 15.999999999 
+ok   Thm F: 4/r1 = 4 sqrt2: value 0.0 <= 1e-30 
+ok   Rem 7.4(c): 64+8 sqrt2: value 75.3137085 <= 76 
+ok   Thm G: RHS-LHS const coeff 1600-1024: value 576.0 > 0 
+ok   Thm G: RHS-LHS a-coeff 680-384 sqrt2: value 136.941992 > 0 
+ok   Thm G: RHS-LHS a^2-coeff 72.25-64: value 8.25 > 0 
+ok   L7.6 Step4: psi_35(1/2)=(2/sqrt pi)e^{-1/4+1/70}: value 0.891426716 <= 0.8915 
+ok   L7.6 Step4: limit (2/sqrt pi)e^{-1/4}: value 0.878782579 <= 0.8789 
+ok   L7.6 Step5: (1-log2)/16: value 0.0191783012 <= 0.01918 
+ok   L7.6 Step5: d^2/2, d=1-r1: value 0.0428932188 >= 0.04289 
+ok   L7.6 Step5: 1/70 <= d^2/6: value 1.20253188e-5 >= 0 
+ok   L7.6 Step5: e^{1/4+1/70}: value 1.30250029 <= 1.31 
+ok   L7.6 Step5: 1.31 d 2^{3/2}/(2 sqrt pi): value 0.30614042 <= 0.307 
+ok   L7.6 Step5: 0.04289-0.01918 >= 0.0237: value 0.02371 >= 0.0237 
+ok   L7.6 Step5: max_g g^{1/2}e^{-0.0237g}=(2*0.0237e)^{-1/2}: value 2.78588759 <= 2.786 
+ok   L7.6 Step5: 0.307*2.786: value 0.855302 <= 0.86 
+ok   L7.7: (1+r1)/2 >= 0.8535: value 0.853553391 >= 0.8535 
+ok   L7.7: zeta_c sqrt(2pi) kappa^{3/2}/e^{1/k} = 2 sqrt2 sqrt(2pi): value 7.0898154 <= 7.1 
+ok   L7.7: log(4 sqrt2) >= 1.73: value 1.73286795 >= 1.73 
+ok   L7.7: 4(1-r1) <= 1.18: value 1.17157288 <= 1.18 
+ok   L7.7: 1/0.8535 <= 1.172: value 1.17164616 <= 1.172 
+ok   L7.7: gamma*remainder at gamma=100 (decreasing): value 0.166623099 <= 0.17 
+ok   L7.7: 1.172 log100 + 0.17 <= 1.5 log100: value 1.34049582 >= 0 
+ok   L7.8: sqrt(1/(16 pi)): value 0.141047396 <= 0.14105 
+ok   L7.8: delta0*gamma^{3/2} at 100 (paper: 18.976): value 18.9754687 <= 18.976 
+ok   L7.8: delta0*gamma^{3/2} at 100 > 18.975: value 18.9754687 > 18.975 
+ok   L7.8: delta0*gamma^{3/2} at 100 <= 19: value 18.9754687 <= 19 
+ok   L7.8: limit 8^{3/2}/sqrt2 = 16: value 16.0 <= 16.0000000001 
+ok   L7.8: Chebyshev needs mu>=4 (gamma>=32): mu-2-2 at gamma=32 (exact): value 0.0 >= 0 
+ok   P7.9: 1.35/(1/2-t0) <= 2.73: value 2.72727273 <= 2.73 
+ok   P7.9: sqrt2*2.73 <= 3.9: value 3.86080303 <= 3.9 
+ok   P7.9: (sqrt2+3.9 log100)/100^{1/4} (decreasing for g>38): value 6.12671605 <= 6.2 
+ok   P7.9 (g3): 1.35/(1/4-t0) <= 5.52: value 5.51020408 <= 5.52 
+ok   P7.9 (g3): 2*5.52 <= 11.1: value 11.04 <= 11.1 
+ok   P7.9: delta0 at 100 <= 0.019: value 0.0189754687 <= 0.019 
+ok   P7.9: 1-3/8-delta0 >= 0.606: value 0.606024531 >= 0.606 
+ok   P7.9: (2/0.606)*0.14105*2 <= 0.94: value 0.931023102 <= 0.94 
+ok   P7.9: 3.6 sqrt19 <= 15.7: value 15.6920362 <= 15.7 
+ok   P7.9: lambda=1/(1.88 sqrt100) <= 1/8: value 0.0531914894 <= 0.125 
+ok   P7.9: 2 sqrt1.88 <= 2.75: value 2.74226184 <= 2.75 
+ok   P7.9: log100/sqrt100 <= 0.461 (decreasing for g>e^2): value 0.460517019 <= 0.461 
+ok   P7.9: 11.1*0.461/sqrt1.88 <= 3.74: value 3.73202874 <= 3.74 
+ok   P7.9: 2.75+15.7+3.74 <= 22.2: value 22.19 <= 22.2 
+ok   P7.9: 2 sqrt0.9 <= 1.9: value 1.8973666 <= 1.9 
+ok   P7.9: 1/(0.9*100) <= 1/2 (bathtub fits in [0,1/2]): value 0.0111111111 <= 0.5 
+ok   Thm G: 8.5*25: value 212.5 <= 212.5 
+ok   Thm G: 640 pi/(2 pi): value 320.0 <= 320.0000000001 
+ok   Thm G: 76/(2pi) <= 320: value 12.0957757 <= 320 
+ok   Thm G: 40/(2pi) <= 320: value 6.36619772 <= 320 
+ok   Thm G: 212.5/(2pi) <= 34: value 33.8204254 <= 34 
+ok   Thm G uncond.: (40+8.5 sqrt2)/(2pi) <= 320: value 8.2793699 <= 320 
+ok   Thm G uncond.: 8.5*1.9/(2pi) <= 2.6: value 2.57035233 <= 2.6 
+ok   L7.11: (2^{3/2}/sqrt pi)e^{-1/4+1/200} < 1.25 (paper: 1.249013): value 1.24901573 < 1.25 
+ok   L7.11: = 1.249013...: value 1.24901573 > 1.249012 
+ok   L7.11: d=1-r1-0.1 >= 0.19: value 0.192893219 >= 0.19 
+ok   L7.11: t0=0.005 <= 0.19^2/6: value 0.00101666667 >= 0 
+ok   P7.12: 1.25*1.5/(1/2-t0)*sqrt2 <= 5.4: value 5.35686955 <= 5.4 
+ok   P7.12: 5 sqrt(19) <= 21.8: value 21.7944947 <= 21.8 
+ok   P7.12: 2*1.25*1.5/(1/4-t0) <= 15.4: value 15.3061224 <= 15.4 
+ok   P7.12: 15.4*0.461/sqrt1.88 <= 5.2: value 5.1777696 <= 5.2 
+ok   P7.12: 2.75+21.8+5.2 <= 30: value 29.75 <= 30 
+ok   P7.12: sqrt2/100^{1/4}+5.4 log100/100^{1/4} <= 30: value 8.31114007 <= 30 
+ok   T7.13: 4 sqrt2 * 30 <= 170: value 169.705627 <= 170 
+ok   T7.13: 4 sqrt2 <= 170 (r0=r term): value 5.65685425 <= 170 
+ok   T7.13: 16/(2pi) <= 3: value 2.54647909 <= 3 
+ok   T7.13: 170/(2pi) <= 28: value 27.0563403 <= 28 
+ok   T7.13 K=2: 320+3e^2 <= 342.2: value 342.167168 <= 342.2 
+ok   T7.13 K=2: 34+28e^4 <= 1562.8 (paper: 1562.748): value 1562.7482 <= 1562.8 
+ok   T7.13 K=2: 34+28e^4 > 1562.74: value 1562.7482 > 1562.74 
+ok   Cor H: K gamma^{-1/2} <= 0.1 with K=2: value 1.0e-10 <= 0.1 
+ok   Cor H: layer area/gamma^{-1/2} = pi(4 r1 + 4 gamma^{-1/2}): value 8.88576588 <= 8.89 
+ok   Cor H: layer mass (342.2+1562.8 g^{1/4})*8.89 g^{-1/2}: value 0.098240562 <= 0.0983 
+ok   Cor H: strip area coeff 2 pi r1 * 7 sqrt12: value 107.734186 <= 107.8 
+ok   Cor H: 0.331-0.0983 >= 0.232: value 0.2327 >= 0.232 
+ok   Cor H: 0.232/107.8 >= 2e-3: value 0.00215213358 >= 0.002 
+ok   Cor H: mu' = 0.8534 gamma^{1/2} - sqrt2 >= 1.7e10: value 1.7068e+10 >= 1.7e10 
+ok   Cor H: 1.2 gamma^{-1/2} >= 0.6/mu': value 2.48464964e-11 >= 0 
+ok   Cor H: mu' rho+'/2 >= 0.8532: value 0.8534 >= 0.8532 
+ok   Cor H: e^{-0.8532} <= 0.4261: value 0.42604939 <= 0.4261 
+ok   Cor H: 0.4261+0.066563+2e^{-57}+e^{-320}/2 <= 0.4927: value 0.492663 <= 0.4927 
+ok   Cor H: (1-0.34723)(1-0.4927) >= 0.3311: value 0.331150221 >= 0.3311 
+ok   Cor H: w = 12 T g^{-1/2} <= 12*10^{-4}: 10^4*w-12 (exact): value 0.0 <= 0 
+ok   C7.15: 320/100^{1/4}+34 <= 135.2: value 135.192885 <= 135.2 
+ok   C7.15: log(pi/2)+2 log135.2 <= 10.3 (paper: 10.26509): value 10.265093 <= 10.3 
+ok   P10.3: 2(2 sqrt(g/8)+pi^{-1/2})/sqrt g <= 1.53: value 1.52705148 <= 1.53 
+ok   P10.3: 2(1+sqrt(2/pi)/sqrt g) <= 2.16: value 2.15957691 <= 2.16 
+ok   P10.3: 2 mu^{1/2}(2/mu)^{1/2} = sqrt(gamma) (2 sqrt(2mu)=sqrt g): value 0.0 <= 1e-30 
+ok   P10.3: C2=(2 sqrt(2pi))^{-1} = 0.19947..: value 0.19947114 <= 0.19948 
+ok   P10.3: 1.53 C2 <= 0.43: value 0.305190845 <= 0.43 
+ok   P10.3: 2.16*0.197 <= 0.43 (paper's C_F <= 0.43): value 0.42552 <= 0.43 
+ok   P10.3: C2/sqrt2 = 1/(4 sqrt pi) <= 0.14105: value 0.141047396 <= 0.14105 
+ok   Sec 10.2 text: 0.19946 < C2 (the printed 0.1995 is not): value 1.11402007e-5 > 0 
+ok   Sec 10.2 text: printed 0.1995 > C2 (rounding slip): value 2.88597993e-5 > 0 
+ok   L10.4: (1+r1)/4 >= 0.4267: value 0.426776695 >= 0.4267 
+ok   L10.4: 1/(0.4267 r1) <= 3.32: value 3.31430411 <= 3.32 
+ok   L10.4: |H'((1+r1)/2)|/gamma = (2a-1/a)/4 >= 0.1338: value 0.133883476 >= 0.1338 
+ok   L10.4: 0.8535*0.1338 >= 0.114: value 0.1141983 >= 0.114 
+ok   L10.4: 1/8 >= 0.114 (a >= 1.87 branch): value 0.125 >= 0.114 
+ok   L10.4: 1/0.114 <= 9: value 8.77192982 <= 9 
+ok   Rem 7.4(b): P(|N|<1)=erf(1/sqrt2) > 0.68: value 0.682689492 > 0.68 
+ok   Rem 7.4(b): 0.68^2/2 >= 0.23: value 0.2312 >= 0.23 
+ok   Rem 7.4(b): sharp constant 1/sqrt(4 pi) = 0.2821 > 0.23: value 0.282094792 > 0.23 
+ok   Rem 7.4(b): e^{H(0)}/m((0,inf)) < 4 since m((0,r1]) = e^{H(0)} r1^2/2: value 4.0 <= 4.0000000001 
+ok   Rem 7.4(d): (r1 sqrt(4 pi))^{-1} = 0.3989 ('0.40'): value 0.39894228 <= 0.399 
+
+105 checks, 0 failures

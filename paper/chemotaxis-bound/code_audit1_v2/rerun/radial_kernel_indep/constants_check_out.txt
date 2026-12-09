@@ -1,0 +1,72 @@
+OK  8/r1^2: recomputed 15.999999999999996  | claimed 16
+OK  4/r1: recomputed 5.65685424949238  | claimed 4 sqrt2
+OK  8/(r1/2)^2, 4/(r1/2): recomputed (63.999999999999986, 11.31370849898476)  | claimed 64, 8 sqrt2
+OK  64+8sqrt2: recomputed 75.31370849898477  | claimed <= 76
+OK  sqrt((16+4s2 v)(64+8s2 v)) <= 40+8.5v (v<=1e4): recomputed -8.0  | claimed <=0
+OK  Lemma V min V on [r1,1], gamma=8.0: recomputed -4.5  | claimed >= -5.0 (attained at r1: -4.5)
+OK  Lemma V min V on [r1,1], gamma=35.0: recomputed -18.0  | claimed >= -18.5 (attained at r1: -18.0)
+OK  Lemma V min V on [r1,1], gamma=100.0: recomputed -50.5  | claimed >= -51.0 (attained at r1: -50.5)
+OK  Lemma V min V on [r1,1], gamma=10000.0: recomputed -5000.5  | claimed >= -5001.0 (attained at r1: -5000.5)
+OK  Lemma H(a): (2/sqrt pi) e^{-1/4}: recomputed 0.8787825789354448  | claimed 0.879
+OK  Lemma H(a): times e^{1/70} (gamma=35): recomputed 0.89142671600656  | claimed <= 0.9
+OK  H(c): d^2/4: recomputed 0.02144660940672623  | claimed 0.02145
+OK  H(c): (1-log2)/16: recomputed 0.01917830121500342  | claimed <= 0.0192
+OK  H(c): argmax of t^{-3/2}e^{-d^2/4t} = d^2/6: recomputed 0.014297739604484154  | claimed >= 0.0143 >= 1/70
+OK  H(c): e^{1/4+1/70}: recomputed 1.3025002860815604  | claimed <= 1.31
+BAD H(c): 1.31*0.2929*2^{3/2}/(2 sqrt pi): recomputed 0.3061404202041929  | claimed 0.305 (slip: 0.306)
+OK  H(c): exponent (0.0192-0.0429): recomputed -0.023714917598449042  | claimed -0.0237
+OK  H(c): max_gamma sqrt(g) e^{expo g}: recomputed 2.7850112333006307  | claimed <= 2.79
+OK  H(c): final constant: recomputed 0.8526045092360526  | claimed < 0.86
+OK  E: 2sqrt2*sqrt(2pi): recomputed 7.0898154036220635  | claimed 7.1
+OK  E: kappa*Lambda0 = gamma/4: recomputed 0.24999999999999994  | claimed 0.25
+OK  E: max over gamma>=100 of phi(1)-bound / (log g/g): recomputed 1.1899653992496875  | claimed <= 1.5
+OK  E: bound <= 1.172 log g/g + 0.17/g: recomputed -1.0404011152768362e-12  | claimed <= 0
+    W: gamma=32: sqrt(mu/2pi)/sqrt(g)=0.14105, delta0*g^1.5=30.170, sqrt2 sd(S) <= E S: True
+    W: gamma=100: sqrt(mu/2pi)/sqrt(g)=0.14105, delta0*g^1.5=18.975, sqrt2 sd(S) <= E S: True
+    W: gamma=1000: sqrt(mu/2pi)/sqrt(g)=0.14105, delta0*g^1.5=16.260, sqrt2 sd(S) <= E S: True
+    W: gamma=1e+06: sqrt(mu/2pi)/sqrt(g)=0.14105, delta0*g^1.5=16.000, sqrt2 sd(S) <= E S: True
+OK  W: delta0 <= 19 g^{-3/2} at g=100: recomputed 18.975468716173246  | claimed <= 19
+BAD A: smallest window start t-3/8-eps (gamma=100,t=1): recomputed 0.6060245312838267  | claimed >= 0.62 (claimed)
+BAD A: window coefficient 4*0.14105/s_min: recomputed 0.9309682272309249  | claimed 0.91 (claimed)
+OK  A: (g3) 2*0.9*1.5/(1/4-1/200): recomputed 11.020408163265307  | claimed <= 11.1
+OK  A: r0<=1 case 0.9*1.5/0.495: recomputed 2.7272727272727275  | claimed <= 2.73
+OK  A: 3.6 sqrt(19): recomputed 15.692036196746427  | claimed <= 15.7
+OK  A: max_{g>=100} g^{-1/2} log g: recomputed 0.46051701859880917  | claimed <= 0.461
+OK  A: total / g^{1/4} with correct window coefficient, max over g>=100: recomputed 22.130256277924193  | claimed 22.3 (claimed), <= 25
+OK  A: lambda <= 1/8 for all g>=100: recomputed True  | claimed True
+OK  A: case r0<=1: (sqrt2 + sqrt2*2.727 log g)/g^{1/4}: recomputed 6.0640173684952625  | claimed <= 25
+OK  A: unconditional 2 sqrt(0.9): recomputed 1.8973665961010275  | claimed <= 1.9
+OK  P: (40+8.5*25)/2pi coefficient: recomputed 33.82042540702776  | claimed <= 34
+OK  P: 40/2pi: recomputed 6.366197723675814  | claimed <= 320
+OK  P: unconditional (40+8.5 sqrt2)/2pi, 8.5*1.9/2pi: recomputed (8.279369895509664, 2.5703523309341096)  | claimed 8.3, 2.6
+OK  Prop C with delta=r1/2: 40/delta^2: recomputed 319.99999999999994  | claimed 320
+OK  H_a(a): 2^{3/2}/sqrt(pi) e^{-1/4} e^{1/200}: recomputed 1.2490157334670453  | claimed <= 1.25
+OK  H_a(c): (1-r1-0.1)^2/6 >= 1/200: recomputed 0.006201298977369072  | claimed >= 0.005
+OK  A_a: 5 sqrt(19): recomputed 21.79449471770337  | claimed <= 21.8
+OK  A_a: (g3) 2*1.25*1.5/0.245: recomputed 15.306122448979592  | claimed 15.4
+OK  A_a: 15.4/sqrt(1.82)*0.461: recomputed 5.262425398703821  | claimed <= 5.3
+OK  A_a: r0<=1: sqrt2*1.25*1.5/0.495: recomputed 5.356869554443542  | claimed <= 5.4
+OK  P': 4 sqrt2 * 30: recomputed 169.7056274847714  | claimed <= 170
+OK  P': 16/2pi, 170/2pi: recomputed (2.5464790894703255, 27.05634032562221)  | claimed <= 3, <= 28
+OK  LB: mu': recomputed 17067999998.585787  | claimed >= 8532
+OK  LB: 0.1w >= 0.6/mu': recomputed (6e-11, 3.515350363544144e-11)  | claimed 
+OK  LB: e^{-mu' rho'/2}: recomputed 0.42596418887105336  | claimed <= 0.4261
+OK  LB: 2e^{-49/14.4}: recomputed 0.06656139013684659  | claimed <= 0.066563
+OK  LB: P(X_s not in D''): recomputed 0.49252557900789995  | claimed <= 0.4927
+OK  LB: (1-0.34723)(1-0.4927): recomputed 0.331150221  | claimed >= 0.3311
+OK  LB: P' constants K=2: recomputed (np.float64(342.16716829679194), np.float64(1562.7482009280386))  | claimed 342.2, 1562.7
+OK  LB: layer area / g^{-1/2}: recomputed 8.88576354289675  | claimed <= 8.89
+OK  LB: layer mass at g=4e20: recomputed 0.098190491584764  | claimed <= 0.0983
+    LB: layer mass at gamma=3.90e+20: 0.09881
+    LB: layer mass at gamma=4.00e+20: 0.09819
+    LB: layer mass at gamma=1.00e+21: 0.07809
+OK  LB: strip area coefficient 2 pi r1 7 sqrt(12): recomputed 107.73418573359658  | claimed <= 107.8
+OK  LB: final constant 0.232/107.8: recomputed 0.0021521335807050093  | claimed >= 2.1e-3
+BAD (L)(i): 1/(r1*0.4268): recomputed 3.3137084989847607  | claimed 3.31
+BAD (L)(i): |H'(a')|/gamma at a'=(r1+1)/2: recomputed 0.13388347648318438  | claimed 0.134
+OK  (L)(i): 1/(0.854*0.1339): recomputed 8.750690570848436  | claimed <= 9
+    F2 step 4, gamma=100: regime s>=2/mu: 0.3046; regime s<=2/mu: 0.4254  (claim C_F <= 0.43)
+    F2 step 4, gamma=1000: regime s>=2/mu: 0.2892; regime s<=2/mu: 0.4039  (claim C_F <= 0.43)
+    F2 step 4, gamma=1e+06: regime s>=2/mu: 0.2823; regime s<=2/mu: 0.3943  (claim C_F <= 0.43)
+OK  D: 2*log(34 g^{1/4}) slope in log g: recomputed 0.5  | claimed 1/2
+done

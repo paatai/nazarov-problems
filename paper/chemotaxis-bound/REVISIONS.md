@@ -181,3 +181,17 @@ Every file is under 1 MB, and there are no `*.log`, `*.out` or `__pycache__` fil
 
 ## Author line (owner's instruction, 2026-12-06)
 - The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.
+
+## Version 2, revision 1 (2026-12-09 04:50 PT, coordinator)
+Merged the required fixes of `AUDIT_paper_1_v2.md` (R1–R6) and `AUDIT_paper_2_v2.md` (R1–R4), with their exact texts:
+- Abstract: audit 2 R1 (covers audit 1 R1): uniformly in γ > 0 and t ≥ 1; the bound for γ ≥ 100; 'for large γ' for the attained order.
+- Remark 7.4(b): audit 2 R2 (covers audit 1 R2): proofs of the large-u limit (spectral theorem and (D2)) and of the small-u lower bound
+  (0.23 + o(1))(r_1√u)^{-1}; the sharp asymptotic labelled as standard and not used.
+- (D2): audit 2 R3: cited as Fukushima, J. Math. Soc. Japan 66 (2014), Theorem 2.4; new bibliography entry [Fu].
+- §1.8: audit 1 R3a, R3b (the proof details neither check saw are listed). The optional sentence 'They were checked by the two paper
+  audits' was not added (audit 2 does not explicitly cover the a.e. form of eq:firstpassage and the scaling for a > 1).
+- Lemma 7.8: audit 1 R4: 18.975.
+- Section 10.2: audit 1 R5 (covers audit 2 R4): 0.19014, 0.19799, 0.19846, 0.19946, below 0.199471; `code/README.txt` updated.
+- After Proposition 10.3: audit 1 R6: the μs → ∞ remark uses h = o(s), μh → ∞.
+No other change. Clean build, 24 pp.
+
