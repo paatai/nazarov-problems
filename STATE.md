@@ -1411,6 +1411,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   solving (P2) are cylinders or strictly convex (new); cylinder repels strictly convex summands, rate in [√2, π/2]. [numerical] strictly convex bodies of
   revolution: only ellipsoids. Missing Lemma S (strictly convex zonoid of revolution with ΠZ = diag(a,a,b)Z is an ellipsoid). Blind statements A (R1–R7);
   hostile A and blind A launched.
+  Hostile A done (14:39 PT, bc-a9955fa6…): every [proved] claim VALID or VALID WITH FIXES; no fatal/serious math error. Serious (novelty): Thm 2.2's
+  matroid proof KNOWN IN SUBSTANCE (Weil 1971 counts zonotope facets, equality via real projective incidence); moderate: §5 '[proved, formal]' → [formal],
+  one first-variation sub-claim fails for general perturbations; minor: degenerate cases in Lemma 3.1, Cor. 1.4, citations, two numbers. r(L) ≈ √2 supported
+  independently. Novelty: Thms 3.3, 3.5, 4.1, Cor. 3.6, Prop. 4.2 NEW AFAWCT; Prop. 1.5 KNOWN IN SUBSTANCE. Awaiting blind A.
 
 ## Twenty-ninth wave (launched 2026-12-09 14:32 PT; ~3 h, ≤ 2 cores at nice 10; STILL OPEN)
 - busemann-petty-5-8 (N112, N113 = fifth and eighth Busemann–Petty problems): note-writer + constructor A (bc-0ecae38c…): bodies of revolution (1D
