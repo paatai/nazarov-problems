@@ -27,7 +27,9 @@
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial, the question remains open: it is equivalent to
 $\lim_{\Delta\downarrow1}c(\Delta)>0$ for Nazarov's best constants $c(\Delta)$; any admissible constant at $\Delta=1$ satisfies
-$c\le\frac1{2\pi}$; Nazarov's diagonal-dominance step fails at $\Delta=1$; paper final (passed two independent paper audits). See the section \emph{Our progress} below.
+$c\le\frac1{2\pi}$; Nazarov's diagonal-dominance step fails at $\Delta=1$; second pass: the inequality holds at $\Delta=1$ with an absolute constant for
+sets made of two blocks, each in one coset of $\Z$, and for unions of $k$ lattice runs with constant $\ge1/(260k)$; paper final (first pass), version~2 with
+the second pass in preparation. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -88,6 +90,8 @@ $\{0,1,\dots,M-1\}\cup\{M+\theta,\dots,2M-1+\theta\}$, $0<\theta<1$: for every $
 fails for all $M\ge M_0$, all $J\ge0$ and all windows $\varphi$ on $[-\frac12,\frac12]$ with $\hat\varphi(0)=1$ and
 $\|\varphi\|_\infty\le B$; in particular it fails for every fixed window. This concerns one step of one proof; it does not show that
 $C(1)=0$.
+\item[(iv)] \emph{Two blocks} (second pass). If $\Lambda=\Lambda_1\cup\Lambda_2$ is $1$-separated with every element of $\Lambda_1$ below every element of $\Lambda_2$, $\Lambda_1\subset\alpha+\Z$ and $\Lambda_2\subset\beta+\Z$, then $\int_{-1/2}^{1/2}|f_{\Lambda,a}|\ge W(a)/313.5$, uniformly in $\alpha,\beta$, the sizes of the blocks and their sparsity. This answers Question~7.1 of the first version of our paper.
+\item[(v)] \emph{Protected runs} (second pass). If $\Gamma\subset\Lambda$ is a lattice run (consecutive elements of $\Lambda$ in one coset of $\Z$) and $R(\lambda)$ is the rank of $\lambda$ in $\Lambda$, then $\sum_{\lambda\in\Gamma}|a_\lambda|/R(\lambda)\le260.1\int_{-1/2}^{1/2}|f_{\Lambda,a}|$, whatever the other frequencies are. Hence a union of $k$ lattice runs has $\rho\ge1/(260.1k)$, and a family with $\rho\to0$ (a negative answer) needs unboundedly many non-integer gaps. The proofs use Ingham's inequality at the critical length, McGehee--Pigno--Smith dual functions cut off at the endpoint, and a contour identity controlling the leakage onto the other frequencies.
 \end{itemize}
 \textbf{Open:} Nazarov's question, whether $C(1)>0$, and its Littlewood case; we do not even know whether the infimum of
 $\int_{-1/2}^{1/2}|\sum_{j=1}^Ne^{2\pi i\lambda_jt}|\,dt$ over $1$-separated $N$-point sets tends to infinity (Ingham's inequality
@@ -104,8 +108,8 @@ sets with $N\le128$ (evidence only, not proof) gives smallest values that decrea
 ($N=128$), attained by tapered dilations of the integers with gaps between $1.58$ and $1.98$; these values are compatible both with
 $C(1)>0$ and with $C(1)=0$.
 
-\noindent Audit record: \texttt{targets/mps-inequality/AUDIT.md}.\\
-Paper: Curated by Paata Ivanisvili, \emph{On a question of Nazarov about the McGehee--Pigno--Smith inequality at the critical length} (\texttt{paper/mps-inequality/main.pdf}, 10~pp.; paper final, passed two independent paper audits).
+\noindent Audit record: \texttt{targets/mps-inequality/AUDIT.md} (first and second pass).\\
+Paper: Curated by Paata Ivanisvili, \emph{On a question of Nazarov about the McGehee--Pigno--Smith inequality at the critical length} (\texttt{paper/mps-inequality/main.pdf}, 10~pp.; paper final, passed two independent paper audits); version~2, with the second pass (items (iv), (v)): in preparation.
 
 \begin{thebibliography}{99}
 \bibitem{N95} F.~L.~Nazarov, \emph{On a proof of the Littlewood conjecture by McGehee, Pigno and Smith}, Algebra i Analiz \textbf{7} (1995), no.~2, 106--120 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{7} (1996), no.~2, 265--275.
