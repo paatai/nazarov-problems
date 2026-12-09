@@ -351,3 +351,57 @@ All scratch code is in `code_audit2_v3/`:
 - `scale_reduction.py` and `.txt`
 
 Build products and script reruns are in `/tmp` only. No other repository file was changed, and no git command that writes was run.
+
+## Confirmation round (version 3, revision 1)
+
+### Verdict: **PASS**
+
+R1 and R2 are applied exactly. The five optional changes are correct. Nothing else in `main.tex` changed. The rebuild is clean, at 33 pages.
+
+**What I checked:**
+- Commit e3d120b6. Its `main.tex` has md5 `eb4fa1eba1f073af2aa15141cd09a808`, the same as the working tree.
+- The working-tree `main.pdf` (uncommitted) has md5 `ac73095a4777d71090450d6a1f3481b6` and 33 pages.
+
+### Diff
+
+`git diff 6e944e7e e3d120b6 -- paper/rademacher-exponent/main.tex` changes 7 lines in 6 hunks. Both versions have 1450 lines. I verified the diff mechanically:
+- I started from the 6e944e7e file.
+- I applied my R1 and R2 texts, taken verbatim from the code blocks under "Required fixes" above.
+- I then applied the five optional insertions listed below.
+- The result is byte-identical to the e3d120b6 file.
+
+So no other change was made. The section "Version 3, revision 1" of `REVISIONS.md` describes exactly these changes.
+
+### Item by item
+
+1. **R1 (line 1400):** applied exactly. My replacement text appears verbatim, and the old sentence is gone.
+2. **R2 (line 57, abstract):** applied exactly.
+3. **Optional, line 155 (§1.2):** ", heuristically," is inserted with the same wording as R2. This is also my O1. Correct.
+4. **Optional, line 158 (Theorem 1.6):** "(namely $d=d_{\Omega_1}$, defined in Section~\ref{sec:product})". Correct:
+   - $d_{\Omega_1}=\dim W_{\Omega_1}$ is defined in §10, at line 1137, before Lemma 10.2.
+   - The proof of Theorem 1.6 takes exactly this $d$, and Lemma 10.2(b) gives the stated bound.
+   - The pointer also justifies the use of $d_{X_\epsilon}$ in the proof of Corollary 10.5(a) and of $d_{\Omega_1}$ in Corollary 10.6.
+5. **Optional, line 187 (§1.5):** "reduces to Remark~\ref{rem:atom} up to the constant factor". No error:
+   - For an atom of $s$ signs, Theorem 1.6 gives the prefactor $10\cdot4^s$ and Remark 8.9 gives $2^s$, both in front of the same power $(A/m(G))^{2s+1}$ (Remark 10.7(a)).
+   - So the statement is true when "the constant factor" is read as this prefactor, which does not depend on $f$ or $G$ but does depend on $s$.
+   - Optional, not required: append "($10\cdot4^s$ in place of $2^s$)".
+6. **Optional, line 195 (Organization):** the new roadmap sentence matches §11. Proposition 11.3 is the shape of a counterexample, and Proposition 11.6 is the reduction of Problem 7.4. Correct.
+7. **Optional, line 1316 (proof of Proposition 11.3(d)):** "where $A\ge2$ is the constant of Theorem~\ref{thm:turanL2}". Correct:
+   - This is the constant in Proposition 6.1, whose statement says exactly this.
+   - The inequality $\log\frac A{\mu_j}\le\log_2A\cdot L_j$ holds for $L_j\ge\log2$.
+   - The change also removes, within part (d), the clash with the free $A$ of part (c) that I noted as O5.
+
+### Rebuild
+
+- **Input.** A scratch copy in `/tmp/a2_rev1/build`, from `git show e3d120b6:paper/rademacher-exponent/main.tex` (md5 `eb4fa1eb…`).
+- **Passes.** Four `pdflatex` passes, all exit 0. Passes 3 and 4 request no rerun.
+- **Log.** The final log has no LaTeX or package warnings, no overfull or underfull boxes and no undefined references.
+- **Output.**
+  - 33 pages, US letter, 703 722 bytes, the same size as the working-tree `main.pdf`.
+  - `pdfinfo` gives Author "Curated by Paata Ivanisvili" and empty Creator and Producer, for both my build and the working-tree PDF; the latter also has 33 pages.
+- **Numbering and front matter.**
+  - All 99 labels keep their numbers relative to 6e944e7e. The only page change is that Problem 11.4 moves from p. 30 to p. 31.
+  - The author line, the `pdfauthor` field and the acknowledgment are unchanged.
+- I did not diff or regex-process any PDF.
+
+There are no required fixes. I made no git writes; the only file I changed in this round is this one.

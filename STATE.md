@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 20:31 PT (= 04:31 UTC; hour ~73 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 20:43 PT (= 04:43 UTC; hour ~73 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -38,13 +38,13 @@ hinf-large (22, version 2), intersection-twisted (17), jlm-constants (16), large
 lp-boundary (21), lp-consensus (14), lpp-weights (29, version 2), maximal-lower-bound (12), mini-observations (9, version 2), mps-inequality (10),
 nazarov-q11 (14), nazarov-q9 (19), nodal-concentration (19), nodal-concentration-bf (15), nodal-variance (12), nonsmooth-decay (19), nry-constant (14),
 packing-cantor-sums (15), phi-symmetric-measures (19), polygon-lebesgue (20), polymer-tails (16), quasisymmetry-scale (28, version 2),
-rademacher-exponent (25, version 2), random-sparse-zygmund (18), reflectionless-growth (25, version 2), reflectionless-products (20),
+rademacher-exponent (33, version 3), random-sparse-zygmund (18), reflectionless-growth (25, version 2), reflectionless-products (20),
 respectable-interior (16), riesz-max-principle (16), rough-burgers (18), sat-composition (13), saw-maximal-paths (19), schwartz-interpolation (20),
 semi-one-sided (21, version 2), skeleton-topology (33, version 2), small-order-argument (13), smooth-backward-uniqueness (26, version 2),
 sparse-matrix-weights (23), sphere-skeletons (34, version 2), spherical-harmonic-components (22), sqg-gradient-growth (15),
 sublevel-logarithmic-potentials (12), tsirelson-moderate (15), turan-constant (16), turan-small-sets (22), two-point-bellman (12), wat-conjecture (12),
 weak-boundedness (21), zygmund-exponent (18), zygmund-union (16).
-(page counts of the current main.pdf; "version k": the final version is a later version)
+(page counts of the final main.pdf; "version k": the final version is a later version)
 
 ## Papers in progress
 - hinf-large version 2 (N140 second pass): v2 drafted (03:31 PT; 22 pp.; v1 = commit 87ee307); v2 audit 1 (03:52 PT): PASS WITH FIXES (no
@@ -755,7 +755,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper v3 audit 1 (20:31 PT; AUDIT_paper_1_v3.md): PASS WITH FIXES, 2 required (after Problem 11.7, l. 1400: the 'log n levels' claim
   contradicts Heuristic 8.8 — restrict to η ≍ 1/n or delete; abstract l. 57: add 'heuristically'); clean 33-page build; check_v3 reproduces.
   Paper v3 audit 2: PASS WITH FIXES, the same R1, R2. Revision 1 by the coordinator (20:40 PT; R1 with auditor 2's text, R2, five optional
-  texts of auditor 1; md5 eb4fa1eb… / ac73095a…; 33 pp.); confirmations: v3 auditor 1 PASS (20:43 PT), v3 auditor 2 running.
+  texts of auditor 1; md5 eb4fa1eb… / ac73095a…; 33 pp.); confirmations: v3 auditor 1 PASS, v3 auditor 2 PASS (20:43 PT) → **paper v3 FINAL**
+  (33 pp.; PDF committed; sheet synced).
 - bounded-onb-exponentials (N187) second pass launched (19:02 PT; constructor B, bc-e7b79ecf…): the paper's Problem prob:two (two clusters
   P_{n−1} ⊕ e_D P_{n−1}; first the point 0 of multiplicity n plus one point D ≍ n; weights suppressing endpoint layers, two-scale
   orthogonalisation, matrix orthogonal polynomials, MSS-type arguments).
