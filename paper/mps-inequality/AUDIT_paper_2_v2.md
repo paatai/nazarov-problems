@@ -222,3 +222,42 @@ once. Outputs were compared byte for byte with the stored files.
 - **S4.** §1.6: the blind reconstruction also had the published literature (including the survey) and the summary of the problem and known results, not only the statements and the first version. Suggested wording: "…Corollary~\ref{cor:E}, the first version of this paper and the published literature".
 - **S5.** `code/protected_runs/bounds_check.py` line 36: use `tail = a / s[-1] / np.pi`, which is valid because the inner sum is at most \(a/s\), and regenerate. Alternatively, say in Remark 6.11 that 0.5234 comes from `protected_runs_indep/checks_elementary.py`.
 - **S6.** Remark 6.11, the "0.14" sentence: write the modified sum explicitly as \(\sum_iJ(m-i,\varepsilon^2/(\ell+i))/(\ell+i)\), since the displayed sum has denominator \(i\). One could also add that random 1-separated sets understate the Bessel constant, which is sharp (\(\gamma\mathbb Z\), \(\gamma\downarrow1\)).
+
+## Confirmation round (version 2, revision 1)
+
+Object: source commit 5662bfaa. I verified both md5s: `main.tex` is 736429ecf718872713c5643731b850d6, and the
+working-tree `main.pdf` is aabd031aa76fe5f45c1aa4cced803544 (17 pages).
+
+**Verdict: PASS.**
+
+**What changed.** I read `git diff 1a961cfd 5662bfaa -- paper/mps-inequality/main.tex` (text only). Exactly six lines
+changed: 130, 171, 402, 437, 582 and 584. Each change is listed in `REVISIONS.md` under "Version 2, revision 1", and
+nothing else in `main.tex` changed. No file under `code/` changed, so the script reproductions of the first round
+stand.
+
+**My two required fixes are resolved.** Both are now in line 584 exactly as specified:
+
+- Fix 1 reads "the upward leakage is at most $0.214$ for runs of length at least $32$". The maximum over the cited computations is 0.2132.
+- Fix 2 reads "the contribution $0.511$ of $T_0$". The exact value is 0.5114999.
+
+**The other changes introduce no error.**
+
+- **Lemma 6.2 (line 402) now cites `\cite[Theorem~2, inequality~(1.6)]{MV}`.** This is correct: in Montgomery and Vaughan (1974), Theorem 2 is the inequality on the real line, and its display is (1.6).
+- **Remark 6.11 (line 582) now has "76.15\ldots".** This is correct: \(\varepsilon^{-2}+2\log\frac1\varepsilon+2.47=76.15497\) at \(\varepsilon=0.12\). The old "76.16" was a mis-rounding.
+- **Lines 130, 171 and 437 now use the survey's published numbering.** I checked it against the published open-access article, Adv. Pure Appl. Math. 15 (2024), no. 3, 12–76, downloaded to `/tmp` only.
+  - §3.2 is the McGehee–Pigno–Smith proof; §3.3 is "Strongly multidimensional sets".
+  - Lemma 3.9 is the dual-function lemma, and Lemmas 3.10–3.15 are used in its proof.
+  - The factors \(g_{j,k}=e^{-\eta H_{j,k}}\) are defined in Lemma 3.13.
+  - The factor 3, "\(\le3\eta\sum2^{-j}\)", appears in the proof of (2) in Lemma 3.9, so the remark after Lemma 6.4 holds for the published version.
+  - The arXiv v1 numbers in parentheses (§3.3, Lemma 3.11, Lemmas 3.12–3.17, Lemma 3.15) are the ones I verified in the first round.
+  - The two citations of [JS, §2.2] that were not changed (lines 96 and 321) are correct in both versions, where §2.2 is "The condition \(T>1/\gamma\)".
+
+**Fresh build.** I built in `/tmp/audit2v2_r1_build` from the TeX file with md5 736429ec…, using two pdflatex passes.
+
+- The output has 17 pages.
+- The log is clean: no warnings, no undefined references or citations, and no overfull or underfull boxes.
+- `pdfinfo` reports Author "Curated by Paata Ivanisvili", with empty Creator and Producer.
+- The author line, `pdfauthor` and the required acknowledgment sentence are untouched by the diff.
+
+**Optional suggestions.** S1 is adopted in part: Lemma 6.2 now gives the theorem number. Suggestions S2–S6 remain
+optional.

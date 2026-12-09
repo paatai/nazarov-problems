@@ -163,3 +163,23 @@ All of these are correct except 76.16 (F2), 0.117 (F3) and 0.512 (F4).
   - the J-sum, using the closed form J(K,δ) = (1+δ)^K log(1+1/δ) − Σ_{k<K}(1+δ)^{K−1−k}/(k+1), checked against quadrature;
   - the other quoted numbers.
 - `t0_check.py` and `t0_check.txt`: the exact T₀ contribution behind F4.
+
+## Confirmation round (version 2, revision 1)
+
+Checked: source commit `5662bfaa`, with `main.tex` md5 `736429ecf718872713c5643731b850d6` (the same in the commit and the working tree), and the working-tree `main.pdf`, md5 `aabd031aa76fe5f45c1aa4cced803544`, 17 pages, not committed. I also read `REVISIONS.md`, "Version 2, revision 1".
+
+### Verdict: **PASS**
+
+**F1–F5 are resolved, and nothing else changed.**
+- I read the text diff `git diff 1a961cfd 5662bfaa -- paper/mps-inequality/main.tex`. It changes exactly six lines (6 insertions, 6 deletions), which are the paragraphs carrying F1, F2–F4 and F5(a)–(d).
+- `code_audit1_v2/confirm_r1.py` (output in `confirm_r1.txt`) applies the exact old → new texts of F1, F2, F3, F4 and F5(a)–(d) above to `main.tex` of `1a961cfd`. Each old text occurs exactly once.
+- The result is **byte-identical** to `main.tex` of `5662bfaa` (md5 `736429ec…` for both).
+- None of the replaced texts remains in the new source: `\cite[\S3.3]{JS}`, `76.16`, `$0.117$`, `$0.512$`, the old Lemma 3.11 pointer and the unnumbered MV citation are all gone.
+- Between the two commits the paper's `code/` directory, the author line, the `pdfauthor` field and the acknowledgment are unchanged. The other changed files are only audit reports, audit scratch directories, `REVISIONS.md` and `STATUS.md`.
+
+**Fresh build.** I copied `main.tex` alone to `/tmp/audit1v2r1_build` and ran three passes of `pdflatex` under `nice -n 10` and `timeout 600`.
+- All three passes exited 0.
+- `main.log` has no warnings, no undefined references or citations, no overfull or underfull boxes, and no "may have changed" messages.
+- The output has **17 pages**. `pdfinfo` shows Author "Curated by Paata Ivanisvili", with Creator and Producer empty.
+
+Optional suggestions S1–S10 remain optional. The process note in §7 still applies: commit the rebuilt version-2 `main.pdf` together with the source.
