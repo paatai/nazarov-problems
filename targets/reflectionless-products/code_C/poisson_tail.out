@@ -1,0 +1,7 @@
+# poisson_tail.py output (mp.dps=40): Psi_lam(1) direct vs Poisson with N terms + E-M tail
+d=2 s=1.8 lam=2: direct 4.97357662871; Poisson N=50: 4.97357662948; N=200: 4.97357662872; N=800: 4.97357662871
+d=3 s=2.9 lam=2: direct 30.5524808763; Poisson N=50: 30.5524808794; N=200: 30.5524808763; N=800: 30.5524808763
+1D beta=0.8 lam=1.25 kappa=1.1: D direct 0.958284902397; Poisson 0.958284902397
+1D beta=0.8 lam=1.25 kappa=1.4: D direct 0.0742152778631; Poisson 0.0742152778632
+1D beta=0.8 lam=5.0 kappa=1.1: D direct 1.49343914755; Poisson 1.49343914755
+1D beta=0.8 lam=5.0 kappa=1.4: D direct 1.2451608649; Poisson 1.2451608649

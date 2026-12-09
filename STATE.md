@@ -1195,6 +1195,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - Launched 09:17 PT (load back to 0.1): barker-larman-planar (N116) constructor E (bc-28cb302a…; L*₂ uniform truncation lemma first, then an
   a-posteriori Nash–Moser with explicit constants; an exact counterexample would answer N116) and reflectionless-products (N060) third pass
   (bc-0fc87e20…; half-line classification for intermediate growth, or a non-product reflectionless measure).
+  N060 constructor C done (10:21 PT; unaudited): C1 — for every λ > 1 a unique κ* makes Σ_j λ^{jκ*}σ_{λ^j} (concentric spheres) reflectionless:
+  rotation-invariant, not a rigid image of a product ⟹ Problem prob:nonproduct answered negatively; C3 — κ* continuous with range (1, 1+β): every growth
+  exponent in (d, d+β) occurs; C5 — Theorem L's exponents lie in (1+β/2, 1+β); C6 — self-similar half-line measures with (H1) need κ ≥ 1+β/2, equality
+  only for c t₊^{β/2} dt (Conjecture conj:growth in this class). Hostile C (bc-e596f815…) and blind C (bc-78cfaa5d…; R1–R4) launched.
 
 ## Twenty-sixth wave (launched 2026-12-09 10:04 PT; ~3 h time box, ≤ 2 cores at nice 10, save within 20 min; all STILL OPEN)
 - ad-regular-zbar-kernel (N053, third pass): constructor C (bc-fe8d1b19…): self-similar sets with touching cells (OSC), else a non-self-similar class.
