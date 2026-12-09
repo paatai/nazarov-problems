@@ -1,0 +1,14 @@
+[H = 1-3 arcs] #Lambda=16 diam=50 R=1 k1=1 #arcs(H)=1 mu(H)=0.451 D=100: norm = 1.855e-02, bound = 2.204e-01
+[H = 1-3 arcs] #Lambda=16 diam=50 R=1 k1=1 #arcs(H)=1 mu(H)=0.451 D=200: norm = 7.777e-03, bound = 1.102e-01
+[H = 1-3 arcs] #Lambda=16 diam=50 R=1 k1=1 #arcs(H)=1 mu(H)=0.451 D=800: norm = 2.478e-03, bound = 2.755e-02
+[H = 1-3 arcs] #Lambda=16 diam=51 R=1 k1=1 #arcs(H)=2 mu(H)=0.356 D=102: norm = 3.535e-03, bound = 1.938e-01
+[H = 1-3 arcs] #Lambda=16 diam=51 R=1 k1=1 #arcs(H)=2 mu(H)=0.356 D=204: norm = 7.675e-03, bound = 9.692e-02
+[H = 1-3 arcs] #Lambda=16 diam=51 R=1 k1=1 #arcs(H)=2 mu(H)=0.356 D=816: norm = 2.156e-03, bound = 2.423e-02
+[H = 1-3 arcs] max ratio (norm / bound) over 120 cases: 0.095
+[H = 40-400 random arcs] #Lambda=8 diam=14 R=1 k1=2 #arcs(H)=42 mu(H)=0.448 D=28: norm = 5.267e-03, bound = 8.410e-01
+[H = 40-400 random arcs] #Lambda=8 diam=14 R=1 k1=2 #arcs(H)=42 mu(H)=0.448 D=56: norm = 2.907e-03, bound = 4.205e-01
+[H = 40-400 random arcs] #Lambda=8 diam=14 R=1 k1=2 #arcs(H)=42 mu(H)=0.448 D=224: norm = 5.045e-04, bound = 1.051e-01
+[H = 40-400 random arcs] #Lambda=12 diam=27 R=1 k1=1 #arcs(H)=114 mu(H)=0.508 D=54: norm = 3.050e-03, bound = 3.197e-01
+[H = 40-400 random arcs] #Lambda=12 diam=27 R=1 k1=1 #arcs(H)=114 mu(H)=0.508 D=108: norm = 1.380e-03, bound = 1.598e-01
+[H = 40-400 random arcs] #Lambda=12 diam=27 R=1 k1=1 #arcs(H)=114 mu(H)=0.508 D=432: norm = 3.760e-04, bound = 3.996e-02
+[H = 40-400 random arcs] max ratio (norm / bound) over 120 cases: 0.024

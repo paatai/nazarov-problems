@@ -1,0 +1,40 @@
+p = 53, G = 32768, m = 1/4, beta = 2.49209e-02, sin(pi m)/pi = 2.25079e-01
+rand     #S=106 R(S)=8 #I=38 | rank-2 Bohr class (kappa >= 12): 1824 sets, 38 pairs, 6.3s
+    best lam_1 = 5.9568e-03 at (D1,D2) = (1350,2114), kappa = 1732, t = (0.25,0.25), a = 0.5, arcs 1614; lam_1..8 = 5.957e-03 6.430e-03 4.549e-02 4.888e-02 1.454e-01 1.591e-01 1.597e-01 1.606e-01
+    lam_1 over the class: min 5.957e-03, 5% quantile 6.420e-03, median 4.696e-02; max over class of n(<beta/2) = 2, n(<0.9beta) = 2
+    alternation from Bohr (1350,2114): 5.957e-03 -> 1.6610e-03, arcs 1350
+    alternation from Bohr (1350,2114): 5.957e-03 -> 1.6610e-03, arcs 1350
+    alternation from Bohr (1350,2114): 5.957e-03 -> 1.6610e-03, arcs 1350
+    baseline periodized arc d=113: 5.8280e-03, arcs 113
+    baseline periodized arc d=214: 7.3032e-03, arcs 214
+    best lam_1..4 = 1.6610e-03 1.6620e-03 2.5534e-02 2.5562e-02 ; n(<beta/2) = 2 ; max_d sigma_1(X^(d)) = 0.2741
+    sigma_1(X_E) = 0.3174  n_eff = 2.00  max block weight = 0.500
+    sigma_2(X_E) = 0.2741  n_eff = 1.00  max block weight = 1.000
+    sigma_3(X_E) = 0.0048  n_eff = 1.14  max block weight = 0.938
+    sigma_4(X_E) = 0.0046  n_eff = 1.27  max block weight = 0.885
+distinct #S=106 R(S)=8 #I=53 | rank-2 Bohr class (kappa >= 12): 1824 sets, 38 pairs, 5.8s
+    best lam_1 = 5.8453e-03 at (D1,D2) = (950,960), kappa = 191, t = (0.00,0.25), a = 0.5, arcs 982; lam_1..8 = 5.845e-03 4.741e-02 4.793e-02 4.841e-02 4.869e-02 1.422e-01 1.459e-01 1.589e-01
+    lam_1 over the class: min 5.845e-03, 5% quantile 6.241e-03, median 4.526e-02; max over class of n(<beta/2) = 1, n(<0.9beta) = 1
+    alternation from Bohr (950,960): 5.845e-03 -> 1.5648e-03, arcs 950
+    alternation from Bohr (950,960): 5.845e-03 -> 1.5648e-03, arcs 950
+    alternation from Bohr (950,960): 5.845e-03 -> 1.5648e-03, arcs 950
+    baseline periodized arc d=1905: 5.9532e-03, arcs 1740
+    baseline periodized arc d=399: 6.7519e-03, arcs 2641
+    best lam_1..4 = 1.5648e-03 2.5146e-02 2.5194e-02 2.5255e-02 ; n(<beta/2) = 1 ; max_d sigma_1(X^(d)) = 0.2248
+    sigma_1(X_E) = 0.3179  n_eff = 2.00  max block weight = 0.500
+    sigma_2(X_E) = 0.2250  n_eff = 1.00  max block weight = 0.998
+    sigma_3(X_E) = 0.2248  n_eff = 1.00  max block weight = 1.000
+    sigma_4(X_E) = 0.1584  n_eff = 1.00  max block weight = 1.000
+adv      #S=106 R(S)=8 #I=41 | rank-2 Bohr class (kappa >= 12): 1824 sets, 38 pairs, 5.6s
+    best lam_1 = 2.1223e-02 at (D1,D2) = (821,72), kappa = 893, t = (0.25,0.50), a = 2.0, arcs 338; lam_1..8 = 2.122e-02 4.360e-02 4.572e-02 4.600e-02 4.738e-02 1.369e-01 1.385e-01 1.526e-01
+    lam_1 over the class: min 2.122e-02, 5% quantile 2.363e-02, median 4.763e-02; max over class of n(<beta/2) = 0, n(<0.9beta) = 1
+    alternation from Bohr (821,72): 2.122e-02 -> 3.1213e-03, arcs 198
+    alternation from Bohr (821,72): 2.122e-02 -> 3.1213e-03, arcs 198
+    alternation from Bohr (821,72): 2.122e-02 -> 3.1213e-03, arcs 198
+    baseline periodized arc d=133: 7.1245e-03, arcs 2551
+    baseline periodized arc d=821: 9.6124e-03, arcs 1819
+    best lam_1..4 = 3.1213e-03 5.6821e-02 5.8794e-02 5.9322e-02 ; n(<beta/2) = 1 ; max_d sigma_1(X^(d)) = 0.2380
+    sigma_1(X_E) = 0.2413  n_eff = 1.16  max block weight = 0.926
+    sigma_2(X_E) = 0.1932  n_eff = 2.25  max block weight = 0.614
+    sigma_3(X_E) = 0.1921  n_eff = 2.56  max block weight = 0.554
+    sigma_4(X_E) = 0.1910  n_eff = 1.03  max block weight = 0.984
