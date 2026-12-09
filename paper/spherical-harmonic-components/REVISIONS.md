@@ -327,3 +327,174 @@ The old `count.py` printout said "scanning eta over a fine grid", but the code l
 - **Author line:** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor={Curated by Paata Ivanisvili}` are unchanged.
 - **Tool mentions:** the acknowledgment line is unchanged and is the only mention of software tools apart from the mpmath library in §9.
 - **Scans:** no company names or e-mail addresses in the edited files.
+
+---
+
+## Revision 2 (after the confirmation round on revision 1)
+
+Sections 1–8 above describe revision 1. This section describes revision 2.
+
+- **Revision 1:** `main.tex` md5 `ce328ecf0a8d1824abc97c69d980093f`, `main.pdf` md5 `bb2f2701b1716cc2a0f94e0993d9d63c`, 22 pages (commit 836347e1).
+- **Revision 2:** `main.tex` md5 `e76c8c302e3a933465bfd4e5ceb220d0`, `main.pdf` md5 `a956cf46d2c8026b444b5809291cd1f8`, 22 pages (unchanged).
+- **Confirmation round on revision 1:**
+  - `AUDIT_paper_1.md` (md5 `e8097f2cfb58a27ea1d1a6604d285b2a`), section "Confirmation round (revision 1)": **FAIL**. All round-1 fixes are confirmed, but one problem, present since revision 0, remains: the paper misstated the known upper bound for c_N. The report gives the exact fix.
+  - `AUDIT_paper_2.md` (md5 `82f0b71d8e6200ce5e31e5d3cc566947`), section "Confirmation round (revision 1)": **PASS**, with one non-blocking recommendation, CR-O1: the helper `frac` in `code/certify_intervals.py` drops signs.
+
+**Line numbers.** The edits on lines 46, 73, 897 and 899 each replace a line by a line with the same number. The new bibliography entry is new lines 915–917, inserted after old line 914 (the blank line after the entry [BH16]). Old lines 915–971 are new lines 918–974.
+
+### R2.1 The known upper bound for c_N (A1 confirmation round; A1's exact fix)
+
+Pleijel's method, extended to closed surfaces by Bérard and Meyer, gives c_N ≤ 4/j₀,₁² = 0.69166…. Bourgain, Steinerberger and Donnelly lower this constant only by a tiny or unspecified amount. So the old statements "c_N ≤ 0.69" and "c_N ≤ 0.691 − δ" were stronger than anything known. The five replacements below are A1's texts, verbatim.
+
+**(a) Abstract, line 46 → 46.**
+
+Old:
+```tex
+Pleijel's method gives $\cN\le0.69$;
+```
+New:
+```tex
+Pleijel's method gives $\cN\le0.6917$;
+```
+
+**(b) §1.2 "Known bounds", line 73 → 73.**
+
+Old:
+```tex
+improves this to $N(g)\le(0.69+o(1))n^2$;
+```
+New:
+```tex
+improves this to $N(g)\le(0.6917+o(1))n^2$;
+```
+
+**(c) §1.2 "Known bounds", line 73 → 73 (last sentence of the paragraph).**
+
+Old:
+```tex
+thus $\cN\le0.691-\delta$ for some tiny $\delta>0$.
+```
+New:
+```tex
+thus $\cN\le4/j_{0,1}^2-\delta=0.6916\ldots-\delta$ for some tiny $\delta>0$.
+```
+
+**(d) §10, item 1, line 897 → 897.**
+
+Old:
+```tex
+We now know $0.2510820\ldots\le\cN\le0.691-\delta$ with a tiny $\delta>0$.
+```
+New:
+```tex
+We now know $0.2510820\ldots\le\cN\le0.6916\ldots-\delta$ with a tiny $\delta>0$.
+```
+
+**(e) §10, item 3, line 899 → 899.**
+
+Old:
+```tex
+Can one prove $\cN\le0.691-\delta$ with a reasonable $\delta$,
+```
+New:
+```tex
+Can one prove $\cN\le0.6916\ldots-\delta$ with a reasonable $\delta$,
+```
+
+**Kept unchanged:** the quotation on line 63, "For large $n$, this upper bound was improved by Pleijel [41] to $0.69n^2$.", which is Nazarov and Sodin's own wording.
+
+**Search for other occurrences.** I searched all of `main.tex` for `0.69`. The matches are line 46, line 63 (the quotation), line 73 (three matches: the bound 0.69 + o(1), the constant $4/j_{0,1}^2=0.6916\ldots$, and 0.691 − δ), and lines 897 and 899. Every match that states a bound, except the quotation, is covered by (a)–(e). The clause "the constant is $4/j_{0,1}^2=0.6916\ldots$" on line 73 was already correct and is unchanged. Outside `main.tex`, the only match in `code/` is an unrelated ratio in `caps.txt` ("ratio C2 = 0.697339"); `STATUS.md` has none.
+
+**Check of the values.** In 40-digit arithmetic, j₀,₁ = 2.40482555769577276862… (J₀ changes sign across it) and 4/j₀,₁² = 0.69166027612257970767…. So "0.6916…" is a correct truncation and 0.6917 is a valid upper bound. This check was run in `/tmp` and is not shipped.
+
+### R2.2 Citation of Bérard–Meyer for the closed-surface Pleijel bound (task instruction)
+
+The paper did not cite Bérard–Meyer before revision 2.
+
+**(f) §1.2 "Known bounds", line 73 → 73.**
+
+Old:
+```tex
+Pleijel's method \cite{Ple56}, which extends to closed surfaces, improves this to
+```
+New:
+```tex
+Pleijel's method \cite{Ple56}, which extends to closed surfaces \cite[Theorem~II.7]{BM82}, improves this to
+```
+
+**(g) Bibliography, new lines 915–917**, between [BH16] and [Bou15]. The list is ordered by first author, and Bérard–Meyer follows Bérard–Helffer.
+
+Old: none.
+
+New:
+```tex
+\bibitem[BM82]{BM82}
+P.~B\'erard and D.~Meyer, \emph{In\'egalit\'es isop\'erim\'etriques et applications}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{15} (1982), no.~3, 513--541. DOI 10.24033/asens.1435.
+```
+
+**How the reference was checked.**
+- **DOI metadata.** Crossref for 10.24033/asens.1435 gives the authors Pierre Bérard and Daniel Meyer, the title "Inégalités isopérimétriques et applications", and Ann. Sci. École Norm. Sup., vol. 15, no. 3, pp. 513–541, 1982.
+- **The article itself.** I read the scan from the journal's digital archive in `/tmp`; it is not saved in the repository.
+  - The header reads "Annales scientifiques de l'É.N.S. 4e série, tome 15, no 3 (1982), p. 513-541".
+  - Part II is titled "Généralisation du théorème de Pleijel-Courant". Its Théorème 7 (p. 524), which the authors' introduction calls "théorème II.7", covers a compact Riemannian manifold N of dimension n whose boundary may be empty, with the Dirichlet problem or the problem without boundary. It states lim sup_{k→∞} ν(k)/k ≤ γ(n) < 1, where ν(k) is the largest number of nodal domains of an eigenfunction of the k-th eigenvalue.
+  - In §II.8 (p. 525), the article gives γ(2) = 4/j₀² ≈ 0.692.
+- **Why this gives the bound in the paper.** On S², the eigenvalue n(n+1) first appears at position n² + 1. So every g ∈ Hₙ has D(g) ≤ ν(n² + 1) ≤ (4/j₀,₁² + o(1))(n² + 1). Proposition 1.5 then gives N(g) ≤ (0.6917 + o(1))n². This is the same reduction that the paragraph already uses for Courant's bound.
+
+### R2.3 The helper `frac` in `code/certify_intervals.py` (A2 CR-O1; A2's code, verbatim)
+
+Old (script lines 52–54):
+```python
+def frac(x):
+    man, exp = x.man_exp
+    return Fraction(int(man)) * Fraction(2) ** int(exp)
+```
+New (script lines 52–57):
+```python
+def frac(x):
+    sign, man, exp, bc = x._mpf_
+    if not man and exp:
+        raise ValueError("non-finite endpoint")
+    v = Fraction(int(man)) * Fraction(2) ** int(exp)
+    return -v if sign else v
+```
+
+- **The defect.** In mpmath 1.3.0, `man_exp` is the unsigned mantissa together with the exponent; the sign is the first entry of `_mpf_`. So `LO` and `HI` returned the absolute value of a negative endpoint, and they mapped an infinite endpoint to 0.
+- **What the new helper does.**
+  - It keeps the sign.
+  - It raises an error on +∞, −∞ and NaN, which mpmath stores with a zero mantissa and a nonzero exponent. Zero is stored as (0, 0, 0, 0) and is still accepted.
+  - As a result, the guards `assert LO(b) > 0` in `band()` and `cap()`, and the range assertions in `iv_asin` and `iv_atan`, now take effect. They pass.
+- **Tests in `/tmp`.**
+  - `frac(-0.75)` is −3/4.
+  - For the interval [−2, 3], `LO` and `HI` are −2 and 3.
+  - +∞, −∞ and NaN raise `ValueError`.
+  - An instrumented copy of the script found no negative endpoint in the whole run. The run raised no error, so there was no non-finite endpoint either.
+- **Rerun.** `timeout 900 nice -n 10 python3 certify_intervals.py > certify_intervals.txt` exits 0 with empty stderr, in 0.6 s. All 61 proof checks and all 54 supplementary checks PASS. The smallest margins and the ρ⁻ bounds are unchanged.
+- **Files.**
+  - `code/certify_intervals.py`: 25 038 bytes, md5 `6b260839c81315de5331b7ef0ab2ae89`. In revision 1 it was 24 932 bytes, md5 `ac3eb5370fad434c16752de6e7b75467`.
+  - `code/certify_intervals.txt` (new output): 11 932 bytes, md5 **`90b7adffb4881244a660bd1c2713d50a`**. This is byte-identical to the revision-1 output, as A2 predicted.
+- **Not changed:** the script's docstring and every other line. No other script was changed.
+
+### R2.4 Build and checks
+
+- **Build.** Four passes of `pdflatex -interaction=nonstopmode` in a fresh directory (nice 10, timeout 900), each exiting 0. `main.log` has no warnings, no undefined references or citations, no overfull or underfull boxes, and no rerun request. The only pattern matches are the `infwarerr` and `rerunfilecheck` package lines.
+- **PDF.** 22 pages (unchanged), letter size, 488 755 bytes.
+- **Metadata.** The title is the full title, Author is "Curated by Paata Ivanisvili", and Creator and Producer are empty.
+- **Comparison with a fresh build of revision 1.**
+  - `main.aux` differs only by the two lines `\citation{BM82}` and `\bibcite{BM82}{BM82}`. So all theorem, lemma, remark, table and equation numbers are unchanged, and so is the page of every label.
+  - The `pdftotext` outputs differ only in the following places: the first lines of the abstract, the "Known bounds" paragraph (p. 2), items 1 and 3 of §10, and the new reference (p. 22). The extraction of the display of σ(θ) and S(θ) on p. 2 also differs, in whitespace only. The reference list still ends on p. 22.
+- **Scripts.** All six were rerun (nice 10, timeout 900, one thread each). Each exits 0 with empty stderr, and every output is byte-identical to revision 1.
+
+  | Script | Run time |
+  |---|---|
+  | `constants.py` | 5.0 s |
+  | `band.py` | 0.9 s |
+  | `caps.py` | 6.4 s |
+  | `count.py` | 0.2 s |
+  | `tradeoff.py` | 0.2 s |
+  | `certify_intervals.py` | 0.6 s |
+- **Author line and acknowledgment.** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor` and the acknowledgment line are unchanged. Apart from the mpmath library in §9, the acknowledgment is still the only mention of software tools.
+- **Scans.** There are no company names or e-mail addresses in the edited files.
+
+### R2.5 Scope
+
+Revision 2 makes only the changes above: (a)–(g) in `main.tex`, R2.3 in `code/certify_intervals.py`, the rebuilt `main.pdf`, this section, and `STATUS.md`. A1's other confirmation-round findings and A2's verdict require nothing else.

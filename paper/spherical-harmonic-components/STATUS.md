@@ -2,12 +2,12 @@
 
 - **Title:** Spherical harmonics with more than n²/4 nodal components, and a conjecture of Leydold
 - **Author line:** Curated by Paata Ivanisvili
-- **Revision:** 1. Revision 0 was `main.tex` md5 `0f062806d0c0de11eaf099c02b1d602a`, `main.pdf` md5 `48c6e199fd0bc269cc271523a44cd054`, commit 634bdbc9. Every change is listed in `REVISIONS.md`.
+- **Revision:** 2. Revision 1 was `main.tex` md5 `ce328ecf0a8d1824abc97c69d980093f`, `main.pdf` md5 `bb2f2701b1716cc2a0f94e0993d9d63c`, commit 836347e1. Revision 0 was `main.tex` md5 `0f062806d0c0de11eaf099c02b1d602a`, `main.pdf` md5 `48c6e199fd0bc269cc271523a44cd054`, commit 634bdbc9. Every change is listed in `REVISIONS.md`.
 - **Pages:** 22
-- **md5(main.tex):** `ce328ecf0a8d1824abc97c69d980093f`
-- **md5(main.pdf):** `bb2f2701b1716cc2a0f94e0993d9d63c`
-- **Build:** `pdflatex`, four passes. The log is clean: no undefined references or citations, no warnings, no overfull or underfull boxes. Theorem, lemma, remark, table and equation numbers are the same as in revision 0.
-- **Status:** **revision 1 — awaiting confirmation by both paper auditors**
+- **md5(main.tex):** `e76c8c302e3a933465bfd4e5ceb220d0`
+- **md5(main.pdf):** `a956cf46d2c8026b444b5809291cd1f8`
+- **Build:** `pdflatex`, four passes. The log is clean: no undefined references or citations, no warnings, no overfull or underfull boxes. Theorem, lemma, remark, table and equation numbers are the same as in revisions 0 and 1.
+- **Status:** **revision 2 — awaiting confirmation by both paper auditors**
 
 **Paper audits of revision 0.** Both returned PASS WITH FIXES:
 - `AUDIT_paper_1.md` (md5 `2010af6c7723d1465210853a3b5d32f9`): required fixes 1–4.
@@ -15,11 +15,22 @@
 
 Revision 1 applies all nine required fixes and the cheap optional corrections and clarifications from both reports. It also corrects one printed digit found by the new certifying script. `REVISIONS.md` gives each change with its audit item, old and new line, and exact old and new text, and lists the suggestions not adopted with reasons.
 
+**Confirmation round on revision 1.**
+- `AUDIT_paper_1.md` (now md5 `e8097f2cfb58a27ea1d1a6604d285b2a`): **FAIL**, for one problem present since revision 0. The paper stated the known upper bound for c_N as 0.69 and 0.691 − δ. The known bound is 4/j₀,₁² = 0.6916…, lowered only by a tiny δ.
+- `AUDIT_paper_2.md` (now md5 `82f0b71d8e6200ce5e31e5d3cc566947`): **PASS**, with one non-blocking recommendation, CR-O1: the helper `frac` in `code/certify_intervals.py` drops signs.
+
+Revision 2 makes three changes:
+- It applies audit 1's exact fix, on lines 46, 73, 897 and 899.
+- It cites Bérard–Meyer for Pleijel's bound on closed surfaces: the citation is on line 73, and the new bibliography entry [BM82] is on lines 915–917.
+- It applies CR-O1.
+
+`REVISIONS.md`, section "Revision 2", gives each change with its old and new text.
+
 **Files:**
 - `main.tex`, `main.pdf`, `STATUS.md`, `REVISIONS.md`.
 - `code/`, 74 KB in total: six Python 3 + mpmath scripts, `constants.py`, `band.py`, `caps.py`, `count.py`, `tradeoff.py` and `certify_intervals.py`, each with its `.txt` output.
 
-All six scripts were rerun at the end of revision 1 (nice 10, timeout 900) and reproduce their `.txt` files byte for byte. Against revision 0, the outputs of the five old scripts differ only in corrected label lines (A1 O8, A2 O8).
+All six scripts were rerun at the end of revision 2 (nice 10, timeout 900) and reproduce their `.txt` files byte for byte. All six outputs are unchanged from revision 1. Against revision 0, the outputs of the five old scripts differ only in corrected label lines (A1 O8, A2 O8).
 
 | Script | md5 | Output md5 |
 |---|---|---|
@@ -28,9 +39,10 @@ All six scripts were rerun at the end of revision 1 (nice 10, timeout 900) and r
 | `caps.py` | `638471b79e66d56c8300d96a49836a4c` | `ec2705ed576b830390fe27643c57d56e` |
 | `count.py` | `81f7013b3b75d3cdf9439e0ffba2e868` | `946fe5721415cba24ea5b49b87d80ecf` |
 | `tradeoff.py` | `1f83aca57e7af4e2b713e40ea15b5694` | `89290ca189876c712fa011d503d291f4` |
-| `certify_intervals.py` | `ac3eb5370fad434c16752de6e7b75467` | `90b7adffb4881244a660bd1c2713d50a` |
+| `certify_intervals.py` | `6b260839c81315de5331b7ef0ab2ae89` | `90b7adffb4881244a660bd1c2713d50a` |
 
 **Certifying script.** `code/certify_intervals.py` is new in revision 1.
+- **Revision 2:** the helper `frac` now keeps the sign of an endpoint and rejects non-finite endpoints (audit 2, CR-O1). The positivity and range assertions are therefore in force, and they pass. The output is byte-identical to revision 1. In revision 1 the script's md5 was `ac3eb5370fad434c16752de6e7b75467`.
 - **Source:** adapted from the paper auditors' interval scripts `code_audit1/iv_conditions.py` (audit 1) and `code_audit2/ia_check.py` (audit 2).
 - **Method:** mpmath interval arithmetic with outward rounding at 60 digits; every inequality is decided by exact rational comparison of the enclosure endpoints.
 - **Coverage:** it verifies every numerical inequality used in a proof, 61 checks:
@@ -60,7 +72,16 @@ All target files are in `targets/spherical-harmonic-components/`. Both paper aud
 
 ## Fixes applied (location in main.tex)
 
-**Revision 1** (paper audits). Details are in `REVISIONS.md`.
+**Revision 2** (confirmation round on revision 1). Details are in `REVISIONS.md`, section "Revision 2".
+- The known upper bound for c_N is now stated correctly. Source: A1, confirmation round (exact fix).
+  - Abstract: c_N ≤ 0.6917 (line 46).
+  - §1.2: N(g) ≤ (0.6917 + o(1))n² and c_N ≤ 4/j₀,₁² − δ = 0.6916… − δ (line 73).
+  - §10, items 1 and 3: 0.6916… − δ (lines 897 and 899).
+  - The Nazarov–Sodin quotation on line 63 is unchanged.
+- Pleijel's bound on closed surfaces now cites [BM82, Theorem II.7] (line 73), with a new bibliography entry (lines 915–917). Source: task instruction.
+- `code/certify_intervals.py`: `frac` keeps signs and rejects non-finite endpoints; the output is unchanged. Source: A2 CR-O1.
+
+**Revision 1** (paper audits). Details are in `REVISIONS.md`. These line numbers are unchanged in revision 2.
 - Interval verification is stated in the proofs of Lemma 6.1 (line 619) and Lemma 7.1 (line 726), in the proof of Corollary 1.3 (line 829), and in §9 (line 868 and table row 881). Sources: A1 fix 1, A2 R5, A2 O11.
 - Remark 8.2 is labelled numerical (lines 854–855). Sources: A1 fix 2, A2 R4.
 - The proof of Proposition 7.5, item (Z), is corrected (line 796). Source: A1 fix 3.
@@ -81,7 +102,7 @@ All target files are in `targets/spherical-harmonic-components/`. Both paper aud
   - Script labels in `code/`.
 - One printed digit is corrected: ρ⁻₂₂₆₈ = 17.7038… (line 833).
 
-**Revision 0** (target audits). The line numbers below are unchanged in revision 1, except open problem 4, which moved from line 899 to line 900.
+**Revision 0** (target audits). The line numbers below are unchanged in revisions 1 and 2, except open problem 4, which moved from line 899 to line 900 in revision 1.
 - **F1** (Fact Z only for μ ≥ 1): Lemma 4.8 `lem:FactZ` (line 399) is stated and proved for 1 ≤ μ ≤ n. Remark 4.9 (line 408) says it is not available for μ = 0, where Q > (n+½)², and that it is used only for μ ∈ {n/2, n/28}.
 - **F2** (diagonal estimate on the full ball width): Lemma 5.1 `lem:diag` (lines 484–503) is proved for every z on the diagonal of the whole ball B; remark at line 503.
 - **C1** ("m even"): Lemma 4.10 `lem:Pstar` (line 412 ff.); the proof uses n − m = m even.
@@ -117,6 +138,7 @@ All target files are in `targets/spherical-harmonic-components/`. Both paper aud
    - **Nazarov–Sodin quotation:** verbatim (both audits); the location is now pp. 22–23 (A2 O2).
    - **EJN quotation:** located in Remark 1.2 of [EJN07] (A1 O1, A2 O3).
    - **Badger–Jeznach quotation:** verbatim; the label inside it is now [Ley96], as in the source (A2 R3).
+   - **Pleijel on closed surfaces, [BM82]** (new in revision 2, so not yet checked by the audits). The reviser checked the reference against its DOI metadata (Crossref) and against the article itself. Theorem II.7 (p. 524) is Pleijel's bound for compact Riemannian manifolds whose boundary may be empty, and the article gives γ(2) = 4/j₀² on p. 525.
    - **Pleijel improvements:**
      - Bourgain and Steinerberger were checked against their abstracts.
      - Donnelly was checked against the zbMATH review (A2 §B4). The paper now states his setting, relatively compact domains in complete Riemannian manifolds (A1 O2).
@@ -124,5 +146,5 @@ All target files are in `targets/spherical-harmonic-components/`. Both paper aud
    - **Remaining locators:**
      - Audit 2 checked DLMF 14.2.2, 14.5.1 and 14.10.5, Hatcher Thm 3.44, Gilbarg–Trudinger Thm 3.5 and Lemma 7.7, and Maehara 1984.
      - Audit 1 found the section-level citations correct: Zygmund, Hartman, Szegő and Courant–Hilbert.
-     - All 12 DOIs and 6 arXiv identifiers resolve to the cited works.
-4. **Placement of the mandated final sentence.** Following the repository convention (e.g. `paper/nodal-concentration`), it is the only line of an unnumbered Acknowledgments subsection placed just before the bibliography. It is the last line of the text, but the reference list follows it in the PDF. It is unchanged in revision 1.
+     - All 13 DOIs and 6 arXiv identifiers resolve to the cited works. The 13th DOI, that of [BM82], was added and checked in revision 2.
+4. **Placement of the mandated final sentence.** Following the repository convention (e.g. `paper/nodal-concentration`), it is the only line of an unnumbered Acknowledgments subsection placed just before the bibliography. It is the last line of the text, but the reference list follows it in the PDF. It is unchanged in revisions 1 and 2.

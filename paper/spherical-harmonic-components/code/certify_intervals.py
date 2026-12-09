@@ -50,8 +50,11 @@ def hi(x):
 
 
 def frac(x):
-    man, exp = x.man_exp
-    return Fraction(int(man)) * Fraction(2) ** int(exp)
+    sign, man, exp, bc = x._mpf_
+    if not man and exp:
+        raise ValueError("non-finite endpoint")
+    v = Fraction(int(man)) * Fraction(2) ** int(exp)
+    return -v if sign else v
 
 
 def LO(x):
