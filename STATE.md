@@ -752,6 +752,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper version 3 writer launched (19:28 PT; bc-e5d33cd4…). Version 3 drafted (20:06 PT; 33 pp.; md5 53fa36d7… / 0f67ab9a…; clean build; † items:
   Cor 10.5(b), Prop 11.3, Lemma 11.5, Prop 11.6 hostile-only; Remark 10.8 blind-only; Prop 11.6 constants new, checked by code/check_v3.py);
   main.tex/STATUS/code committed, main.pdf held back until FINAL; paper audits v3 launched (auditor 1 bc-469a0a29…, auditor 2 bc-137ac985…).
+  Paper v3 audit 1 (20:31 PT; AUDIT_paper_1_v3.md): PASS WITH FIXES, 2 required (after Problem 11.7, l. 1400: the 'log n levels' claim
+  contradicts Heuristic 8.8 — restrict to η ≍ 1/n or delete; abstract l. 57: add 'heuristically'); clean 33-page build; check_v3 reproduces.
 - bounded-onb-exponentials (N187) second pass launched (19:02 PT; constructor B, bc-e7b79ecf…): the paper's Problem prob:two (two clusters
   P_{n−1} ⊕ e_D P_{n−1}; first the point 0 of multiplicity n plus one point D ≍ n; weights suppressing endpoint layers, two-scale
   orthogonalisation, matrix orthogonal polynomials, MSS-type arguments).

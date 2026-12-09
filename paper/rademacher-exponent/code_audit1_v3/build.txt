@@ -1,0 +1,22 @@
+Paper audit 1, version 3: fresh build and code reruns (scratch copies in /tmp/audit1_v3, nice 10, timeout 600).
+
+Source: main.tex md5 53fa36d780e87262eaf966dde60a8e6c (matches STATUS.md).
+
+Build: three pdflatex passes (-interaction=nonstopmode -halt-on-error), each with exit code 0.
+  LaTeX/package warnings per pass: 600, 2, 0.
+    pass 1: undefined references only (no .aux yet);
+    pass 2: "Label(s) may have changed. Rerun ..." and rerunfilecheck "File `main.out' has changed";
+    pass 3: none.
+  Final main.log: no warnings, no overfull or underfull boxes, no undefined references or citations;
+  the only matches for "rerun" are the rerunfilecheck package banner and its info lines.
+pdfinfo (fresh build): Pages 33, letter, Author "Curated by Paata Ivanisvili", Creator and Producer empty,
+  Custom Metadata no, Metadata Stream no, File size 702971 bytes.
+pdfinfo (committed main.pdf, md5 0f67ab9a47aa10008ec36f00aa40da0c): the same fields and the same file size;
+  only CreationDate/ModDate differ in the pdfinfo output. The PDFs themselves were not diffed.
+Labels: all 78 labels of version 2 (dfc458fd) are present; 21 new labels; no duplicates.
+Bibliography: the thebibliography environment is identical to version 2 (12 entries, all cited).
+
+Code:
+  code/check_v3.py (md5 743df9d632e056e2ff8562e846ec227a), one thread: 20 PASS, "ALL PASS", 6.1 s;
+    output byte-identical to code/check_v3.txt (md5 856fd32f821012f7fc40452394151eeb).
+  code_audit1_v3/check_audit1_v3.py (this audit): ALL PASS, 4.3 s; output in check_audit1_v3.txt.
