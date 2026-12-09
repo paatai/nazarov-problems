@@ -225,3 +225,53 @@ All other text is unchanged.
 | `code_audit1_v2/check_gain.py` (mine) | [1]–[5] PASS; [6] last term needed exactly for N ≥ 2 | `check_gain.txt` |
 
 `check_v2.py` covers x_* (4.57·10⁻⁷ for B = 2000), the inequalities behind C₅, C₆, A₁, C, c, A₂, C₇ and C₈, J ≤ 4n, Lemma 8.1 on Z/512, and the equality example for even N. My hand derivations in section 1 agree with all of these. My `check_gain.py` adds Lemma 8.1 for odd N and the single-interval equality example for every N ≥ 2.
+
+## Confirmation round (version 2, revision 1)
+
+- Revision checked: commit dfc458fd. md5 checked at the start and again at the end: `main.tex` c2fb6b8d4793636ee68cb312408c185e, `main.pdf` a88c8d663f00a04fd5f0dcfdc85d7c0d (both match `REVISIONS.md`). Also checked: `code/check_v2.py` 63e4a77d5fe4141b8e1cff67e19a8ef9, `code/check_v2.txt` edb75a4f0b490d3ab1cf643141b21028.
+- Read: `REVISIONS.md`, section "Version 2, revision 1", and the text diffs `git diff 6a96aff8 dfc458fd` of `main.tex`, `code/` and `STATUS.md`. The other auditor's report was read only as far as `REVISIONS.md` quotes it.
+
+### Verdict: PASS
+
+All fixes are applied correctly. None of the changes introduces an error or an overclaim. The build is clean, and `check_v2.py` reproduces its committed output.
+
+**(1) My required fix and suggestions.**
+- **Required fix** (§10, after Problem 10.1, now l. 1090). The merged sentence reads: "Within spreading schemes of the kind used in this paper, a power below $3$ would require steps with a larger relative gain."
+  - It limits the claim to a class of schemes and puts it in the conditional, which is what my fix asked for.
+  - "Of the kind used in this paper" is a little wider than my "of this paper". It is still a scheme-internal statement, and it matches "the schemes above" and "In such a scheme" in the next two sentences.
+  - The fix is applied.
+- **(a)** All three places are applied in my wording: §1.4 (l. 165), Remark 8.9 (l. 1014), and §10 (l. 1090). Remark 8.9 no longer conflicts with its own phrase "the extremal example". In §1.4 the sentence now says "power 2" twice ("they satisfy the inequality with b = 0 and the power 2 (Remark 8.9): ... but with b = 0 they cannot give a power larger than 2"). This is repetitive but correct, and needs no action.
+- **(b)** Applied (l. 459). I checked it against the [NNS] source: Lemma C.2 is used only in the first case.
+- **(e)** Applied (l. 796): "for small μ(E) much shorter than".
+- **(f)** Applied (l. 1077), as the middle item of the sentence "Indeed, ...". With it, the use of Corollary 9.2 is explicit: the sections of the union are the unions of the I_i with ω ∈ Ω_i.
+- **(c) and (d)** are covered by the other audit's texts:
+  - (c): the new sentence in Remark 8.2(a) (l. 833) has my example with "0 ≤ s ≤ 1/N" added.
+  - (d): Remark 8.2(b) (l. 835) now reads "it forces γ and n/M to be at most of order Δ ([NNS] take γ = Δ/8 and M ≥ 8n/Δ)". This states the constraint up to constants and gives the constants as the choice made in [NNS]; together with l. 459, it refers to the first case.
+- My report cited l. 459, l. 794 and l. 1077 for (b), (e) and (f). The correct version-2 lines are 458, 795 and 1076. The reviser located the passages correctly.
+
+**(2) The other changes.**
+- **The odd-N example in Remark 8.2(a)** is correct, by hand. Take E = Ω × J₀ and γ = β = 1. Then J₀ is the only white interval, so W₁ = E, and μ(W₁∖E) = μ(E ∩ B₁) = μ(E ∩ B_β) = 0. The last term is sN·μ(E) = s. Since s + 1/N ≤ 2/N ≤ 1 for N ≥ 2, (J₀ + s)∖J₀ = [1/N, 1/N + s), so Δ_s(E) = s. "So the last term cannot be omitted when N ≥ 2" now follows for every N ≥ 2. This agrees with my `check_gain.txt`, item [5].
+- **The new check** `check_remark82_single` is correct:
+  - the interval routines are exact (Fraction endpoints, wrap-around in the shift, merging in the normalisation);
+  - white and black intervals are computed from the densities;
+  - there are 13 shifts in [0, 1/N] for each 2 ≤ N ≤ 200, which gives 199·13 = 2587 cases;
+  - it tests both that the first three terms vanish and that Δ_s(E) = s = (sN/β)μ(E).
+- **"Explains why" → "suggests that"** (§1.4, l. 165). This hedges the reference to a labelled heuristic further.
+- **The "Tools" sentence** (l. 170) now calls the dimension bound (Theorem 1.3) the first new ingredient, resting on Lemma 3.1, the lower-tail estimate. This is consistent with the abstract and with "The second new ingredient, Lemma 8.1" in §1.2.
+- **`\pdfsuppressptexinfo=-1`** (new l. 1) only removes the PTEX entries of the PDF Info dictionary.
+- **Nothing else changed in `main.tex`.** The diff has 10 insertions and 9 deletions, which are exactly items 1–12 of `REVISIONS.md`. No statement, proof, constant or citation changed. The 78 labels keep their numbers; only Corollary 8.6 (now p. 21) and Problem 10.3 (now p. 25) move to the next page.
+- **The `STATUS.md` changes** (md5s, 25 checks, the summary of the audits and of the merge) are accurate.
+
+**(3) Build, metadata and code** (fresh copy in /tmp, nice 10, timeout 600).
+- **Passes.** Four pdflatex passes, each with exit code 0. LaTeX warnings per pass: 424, 0, 0, 0; the first pass has only the expected undefined references.
+- **Log.** The final log has no warnings, no overfull or underfull boxes, and no undefined references or citations; the only match for "Rerun" is the banner line of the package rerunfilecheck. The PDF text contains no "??", and all new sentences appear in it.
+- **pdfinfo.**
+  - 25 pages, letter size.
+  - The Title is unchanged, and the Author is "Curated by Paata Ivanisvili" (also at `\author`, l. 45).
+  - Creator and Producer are empty.
+  - There is no metadata stream, and "Custom Metadata: no" (no PTEX entries).
+- **PDF comparison.** The rebuilt PDF has the same size as the committed one (612,522 bytes). It differs in 58 bytes and is identical after blanking CreationDate, ModDate and /ID. No diff of the PDF was made.
+- **Acknowledgment.** It is unchanged (now l. 1101, shifted by the new first line) and is still the last line before the bibliography. A case-insensitive scan of `main.tex` and of the PDF text finds no other mention of companies or software tools, and `main.tex` contains no `@`.
+- **Code.**
+  - `code/check_v2.py`: 25 PASS, "ALL PASS", 4.4 s on one core. Its output is byte-identical to `code/check_v2.txt` (md5 edb75a4f…).
+  - `code/check_constants.py` is unchanged. Its rerun is byte-identical to `code/check_constants.txt`.
