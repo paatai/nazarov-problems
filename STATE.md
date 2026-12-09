@@ -1216,6 +1216,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   vanishes'; §7 open only for ε ≤ 83.6968975…°; Table 1 caption 96.31°. Revision 1 sent to the writer (bc-2cd11322…), merging both audits.
   Revision 1 done (11:49 PT; 11 pp.; md5 d374b9de… / c2e33423…): all fixes applied; §7 phrased with C = inf g (g(α_*) would overstate the open range
   by < 10⁻¹⁸°; 83.6968975…° unchanged, certified in table_thm2.py). Source committed (PDF held back); confirmation requests sent to both auditors.
+  Audit 2 confirmation (11:56 PT): PASS (all four fixes in; §7 C = inf g correct, certified, slightly sharper; one optional §9 wording note). Awaiting audit 1.
 
 ## Queue (checkpoint 08:30 PT)
 - Load average 22 on 8 cores at this checkpoint (paper audits re-running scripts at nice 0, plus niced constructor searches); new waves deferred

@@ -229,3 +229,67 @@ There are two underfull hboxes in the file list of §9 (lines 407–408).
 | `a2_table3.py`, `.txt` | Table 3 against the stored logs. |
 | `a2_misc.py`, `.txt` | The bound 5.358 at \(\alpha=0.786\), the crossing of the crude bound, and the expansion in Remark 2.12. |
 | `rerun_summary.txt` | Reruns of the scripts in `code/`. |
+
+## Confirmation round (revision 1)
+
+Audited object: commit 732a99b2, `main.tex` md5 d374b9de67ecdb06faa28a6a0439b1d4 and `main.pdf` md5 c2e3342360a4ca893b180534670ad5cb (both checksums verified). I compared the revision with version 1 (b5344ff4) word by word. It makes 39 word-level changes in 16 paragraphs (16 lines of `main.tex`). The only code change is in `code/table_thm2.py` and its output.
+
+### Verdict: PASS
+
+All four of my required fixes are applied. The changes merged from audit 1 introduce no mathematical error, and the §7 deviation is correct; in fact it is slightly sharper than the text I proposed. The scratch build is clean and the formalities hold. One optional wording point remains in §9.
+
+### 1. My required fixes
+
+| Fix | Location | Status |
+|---|---|---|
+| R1, the Huang caveat | §1.4, line 159 | Applied verbatim. |
+| R2, "do not decide whether \(\delta(\eps)\) vanishes" | abstract, line 48 | Applied verbatim. |
+| R3, the open range | §7, line 340 | Applied in a different form; see item 3. |
+| R4, 96.31° | Table 1 caption, line 125 | Applied verbatim. `table_thm2.py` now certifies the crossover \(180^\circ-\eps_C=96.3030000656^\circ\), and my own check agrees (`a2r1_checks.txt`). |
+
+None of the old strings occurs any more, and no remaining statement says the Question is open on \((83.6969^\circ,83.70^\circ]\). The optional suggestions S1, S2 (first part), S4, S5 (wording only), S7 and S9 are applied correctly. S3 was also applied; see the wording point below.
+
+### 2. Changes merged from audit 1
+
+Each change below is correct.
+
+- **Abstract, univalent constant.** The univalent constant is now written \(\delta_{\mathrm u}(\eps)\), and \(\delta(\eps)\) is defined as the best constant over all \(f\in L^1_a\) with \(f(0)=0\). This matches the definition in the paper.
+- **Abstract, open range.** "The question remains open for every \(\eps\le83.69^\circ\)" is true. It rounds the open range down, just as "\(\eps>83.70^\circ\)" rounds the proved range up.
+- **§1.1.** "where their (1.1) is this inequality" is correct.
+- **§1.3, exactness.** \(g(\alpha)\) is the exact norm for the operator of part (a), and a lower bound for the operator of part (b). The lower bound follows for every \(\alpha\) from the crude bound \(\Phi_\alpha\ge2G_\alpha-(1-x)^\alpha\): letting \(x\to1\), the norm \((\alpha+1)\sup\Phi_\alpha\) is at least \(2(\alpha+1)G_\alpha(1)=g(\alpha)\). Remark 2.11 gives equality for the three certified values of \(\alpha\). So "nothing below \(\inf g\)" holds.
+- **§3, real coefficients.** "Symmetry gives the linear program … nothing beyond Theorem 2" is correct. The extremal measure of Remark 3.1, with mass \(m_1\) at 0, equal masses at \(\pm\eps\) and \(1/(2C)\) at \(\pi\), is symmetric.
+- **Proof of Remark 6.1.** \(n_0=0\) is now defined.
+- **§8, "none for \(\eps\le83.6968975\ldots^\circ\)".** This is consistent with §7.
+- **§8, "gave, before the rerun described below".** Correct.
+- **§8, "level with polynomials of degree about 20–25".** The stored logs give degree 19 at 45° (0.1018) and degree 25 at 30° (0.0452).
+
+**Optional wording point (§9, line 393).** The new sentence says "The optimization scripts of §8 … were not rerun for this paper". But the preceding sentence says `c00_lower.py` was rerun, and §8 describes `c00_lower_deg16.py` as run for this paper; both are optimization scripts whose results §8 reports. The correct information is in the same paragraph, and no claim depends on it, so this is optional. The suggested text below builds cleanly and stays at 11 pages.
+
+Old:
+```latex
+The optimization scripts of \S\ref{sec:numerics} and \texttt{locuni\_check.py}, \texttt{extrap.py} and \texttt{analyse\_opt.py} were not rerun for this paper; their stored logs are included.
+```
+New:
+```latex
+The other scripts in the last item of the list below were not rerun for this paper; their stored logs are included.
+```
+
+### 3. The §7 deviation (\(C=\inf_\alpha g\) instead of \(g(\alpha_*)\))
+
+The deviation is correct, and better than my text.
+
+- **Why it is the exact open range.** Theorem 1(a) gives \(C_{00}\le g(\alpha)\) for every \(\alpha\), hence \(C_{00}\le\inf g\). Theorem 2 then applies with \(C=\inf g\). So the Question is open exactly for \(\eps\le\eps_{\inf g}\). My R3 text used \(g(\alpha_*)\) and overstated the open range by \(\eps_{g(\alpha_*)}-\eps_{\inf g}\).
+- **Rerun of `table_thm2.py`.** The script and its output match the md5s in `STATUS.md`, and the rerun output is byte-identical (0.18 s). Its new certificate has three parts:
+  - the sign of \((\log g)'\) is certified on \([0.45,1.1407800605907]\) (negative, 1445 pieces) and on \([1.1407800605908,2.45]\) (positive, 1495 pieces);
+  - this gives \(\inf g\ge5.0542263317320342792\), hence \(\eps_{\inf g}\in[83.6968975650665^\circ,83.6968975650668^\circ]\);
+  - the reduction from \((0,\infty)\) to \([0.45,2.45]\) is the one I verified in round 1 (`a2_constants.txt`).
+- **Independent check** (`a2r1_checks.py`, a separate root enclosure). I get \(\inf g=5.05422633173227963\ldots\) and \(\eps_{\inf g}=83.6968975650668022\ldots^\circ\), inside the writer's enclosure. The difference \(\eps_{g(\alpha_*)}-\eps_{\inf g}\) is below \(4.2\cdot10^{-19}\) degrees, consistent with the writer's "under \(10^{-18}\)". So "agrees … in all digits shown" (83.6968975…) is right.
+
+### 4. Build and formalities
+
+- **Build.** I built a scratch copy in `/tmp/audit2_r1/build`, running pdflatex three times. Every pass exited 0, and the result has 11 pages. There are no warnings, no undefined references and no overfull boxes. The only messages are the same two cosmetic underfull hboxes (lines 407–408). The rebuilt PDF's text is identical to the stored `main.pdf`.
+- **Author.** The `\author` line is `\NoCaseChange{Curated by Paata Ivanisvili}`, and `pdfauthor` is "Curated by Paata Ivanisvili". The PDF's Creator and Producer fields are empty.
+- **Acknowledgment.** It is exactly "This work was done with Grok Bot and Cursor agents." (line 413).
+- **No company names.** "an AI assistant" and "an AI assistant" occur only in the acknowledgment, and the revision adds no new proper names.
+
+New files: `code_audit2/a2r1_checks.py` and `a2r1_checks.txt`.

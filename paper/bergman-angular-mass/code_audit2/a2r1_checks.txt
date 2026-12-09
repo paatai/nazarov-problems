@@ -1,0 +1,19 @@
+== (1) Section 7: threshold of Theorem 2 with C = inf g ==
+zero of (log g)' in [[1.140780060590738 +/- 1.86e-16], [1.140780060590738 +/- 1.86e-16]]; sign certified with 2397 + 2565 balls on [0.45, 2.45]
+(reductions (0, 0.45] and [2.45, oo) to [0.45, 2.45]: a2_constants.txt, round 1)
+inf g in [5.054226331732279630481, 5.054226331732279630481]
+eps_C(inf g) in [83.696897565066802243, 83.696897565066802243] deg
+  inside (83.6968975, 83.6968976): True
+  inside the writer's enclosure [83.6968975650665 - 4e-14, 83.6968975650668 + 3e-15]: True
+eps_C(g(alpha_*)) - eps_C(inf g) < 4.1373e-19 deg;  < 1e-18 deg: True
+eps_C(5.0543) - eps_C(inf g) = [0.00010236938 +/- 1.33e-12] deg
+
+== (2) Table 1 caption: for eps >= 96.31 deg, |c|/(1+|c|) >= 1/(2C) with C = 5.0543 ==
+crossover 180 - eps_C = [96.3030000656 +/- 4.82e-11] deg;  < 96.31: True ;  > 96.30: True
+  eps = 96.30: |c|/(1+|c|) = [0.09888340839 +/- 2.74e-12]  1/(2C) = [0.09892566725 +/- 3.63e-12]
+  eps = 96.31: |c|/(1+|c|) = [0.09902425182 +/- 2.84e-12]  1/(2C) = [0.09892566725 +/- 3.63e-12]
+  (|c|/(1+|c|) is increasing in eps on [90, 180), so the inequality at 96.31 gives it on [96.31, 180))
+
+== (3) Section 8, low valence: degree of the polynomials 'level with' 0.1018 (45 deg) and 0.0452 (30 deg) ==
+  eps = 45: first degree with running minimum <= 0.1018: n = 19 (running min 0.101236; at n = 18: 0.103674)
+  eps = 30: first degree with running minimum <= 0.0452: n = 25 (running min 0.045101; at n = 24: 0.045665)
