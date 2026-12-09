@@ -1021,6 +1021,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - conditional-gauge-proof (N174, probabilistic proof of the FNV reverse Jensen bound for the conditional gauge): note-writer + constructor A
   (bc-adc73e34…). Mechanisms: model case ℝ^n / ball under Kato-type smallness via path decomposition + 3G + Khasminskii; then towards
   ‖T‖_{L²(ω)} < 1; careful novelty check against conditional gauge theory.
+  Constructor A done (04:38 PT; unaudited): no probabilistic proof of (S) under ‖T‖ < 1. Proved: renewal lemma (small m harmless once
+  the conditional gauge is bounded); K′: conditional Kato smallness M < 1 ⇒ (S), on ℝ^n θ < 2^{2−n} suffices (known in substance); Kelvin:
+  on ℝ^n (S) ⇔ FNV Thm 3.1 (unconditioned), ‖T‖ invariant (new AFAWCT); spherical means of the conditional gauge ≤ 1/(1−θ); reduction of (S_θ)
+  on ℝ^n to ML1 (boundary conditional gauge of the unit ball from its centre, uniform under sup Gq ≤ θ < 1); half-space example: Kato-small
+  q with M = ∞. Hostile audit A (bc-2a0a0b69…) and constructor B on ML1 (bc-b3b04055…; Kelvin/Bessel-3, scale decomposition, or
+  probabilistic Harnack) launched; blind reconstruction after B, on the combined claims.
 - dilation-transport (N105, second pass, ranked item 27): constructor B (bc-453b3e61…): one global transference plan for the sharp
   Bobkov–Nazarov dilation inequality in n = 1 (then Knothe for n ≥ 2), or an obstruction theorem for a precise class of plans.
 
