@@ -1,0 +1,8 @@
+lam_max = 0.4: C_A <= 15.3505, c0' = 0.63, Gamma_4 = 0.01: C_A*Gamma_4 = 0.15350 <= c0': True
+   gamma_4 = 1e-4: C_4 <= 95.1882, C_4 gamma_4 <= 0.009519 <= Gamma_4: True
+   lam <= pi (R/r)^2 (1/2 - D) < pi (1.01/0.99)^2 eps;  admissible eps <= 0.122331
+   eps = 1/9: pi (R/r)^2 eps <= 0.363312 <= 0.4: True
+lam_max = 0.5: C_A <= 22.2048, c0' = 0.42, Gamma_4 = 0.01: C_A*Gamma_4 = 0.22205 <= c0': True
+   gamma_4 = 1e-4: C_4 <= 95.1882, C_4 gamma_4 <= 0.009519 <= Gamma_4: True
+   lam <= pi (R/r)^2 (1/2 - D) < pi (1.01/0.99)^2 eps;  admissible eps <= 0.152914
+   D > 0.348: pi (R/r)^2 (1/2 - D) <= 0.497011 <= 0.5: True;  D-range limit 1/2 - eps_max = 0.347086

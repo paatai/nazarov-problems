@@ -35,17 +35,19 @@
 conjecture for convex bodies of flotation on the plane}, Rev. Un. Mat. Argentina \textbf{69} (2026), no.~1, 93--108, DOI
 10.33044/revuma.5089; no arXiv version; \S1 (Introduction), p.~94 \cite{ANRSY26}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result, strengthened in a second pass --- rigidity
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result, strengthened in a second and a third pass --- rigidity
 near $D=\frac12$. First pass: if origin-symmetric planar convex bodies $K_n$ satisfy $K_n^{D_n}=\lambda_nK_n$ with $D_n\to\frac12$ and, after linear
 normalisation, their support functions converge in $C^2$, then the limit is an ellipse; hence an origin-symmetric body with a $C^2$ support function
 that satisfies $K^{D_n}=\lambda_nK$ along a sequence $D_n\to\frac12$ is an ellipse, and continuing a smooth non-elliptic Radon body (a solution of the
 limiting problem) to symmetric counterexamples fails in the $C^2$ topology. Second pass: local rigidity near ellipses, uniform as $D\to\frac12$, which
 answers positively Problem~6.3 of version~1 of our paper: there is an absolute $\gamma>0$ such that every origin-symmetric $K$ with $K^D=\lambda K$
 for some $D\in(\frac{23}{50},\frac12)$ and $\|h_{AK}-1\|_{C^9}<\gamma$ for some $A\in GL(2)$ is an ellipse; with \cite[Theorem~1.1]{ANRSY26}, for
-every $D_0\in(0,\frac12)$ some $C^9$-neighbourhood of the ellipses contains no other solutions with $D\in[D_0,\frac12)$. The results of both passes
-are new as far as we can tell. The symmetric case for a single $D$, the same rigidity in $C^m$ for $m<9$ (in particular $m=2$), and solutions with non-smooth Radon limits such as
-the affine-regular hexagon remain open; first pass: paper final; second pass: version~2 of the paper final --- see the section \emph{Our
-progress} below.
+every $D_0\in(0,\frac12)$ some $C^9$-neighbourhood of the ellipses contains no other solutions with $D\in[D_0,\frac12)$. Third pass: the same in $C^4$
+with explicit constants and a wider range: every origin-symmetric $K$ with $K^D=\lambda K$ for some $D\in(\frac7{18},\frac12)$ and
+$\|h_{AK}-1\|_{C^4}<3.8\cdot10^{-7}$ for some $A\in GL(2)$ is an ellipse. The results of all three passes
+are new as far as we can tell. The symmetric case for a single $D$, the same rigidity in $C^m$ for $m<4$ (in particular $m=2$), and solutions with non-smooth Radon limits such as
+the affine-regular hexagon remain open; first pass: paper final; second pass: version~2 of the paper final; third pass: version~3 of the paper in
+preparation --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -154,6 +156,11 @@ such that every $K\in\mathcal C$ with $K^D=\lambda K$ for some $D\in(\frac12-\va
 origin-symmetric convex body $K$ with $K^D=\lambda K$ for some $D\in[D_0,\frac12)$ and $\lambda>0$, and with $\|h_{AK}-1\|_{C^9}<\gamma(D_0)$ for some
 $A\in GL(2)$, is an ellipse. \cite[Theorem~1.1]{ANRSY26} gives this for $D$ in compact subintervals of $(0,\frac12)$ only, and its proof does not give a
 neighbourhood uniform as $D\to\frac12$.
+\item[(9)] \emph{Uniform local rigidity in $C^4$, with explicit constants} (third pass). Every origin-symmetric convex body $K$ with $K^D=\lambda K$
+for some $D\in(\frac12-\frac19,\frac12)=(\frac7{18},\frac12)$ and $\lambda>0$, and with $\|h_{AK}-1\|_{C^4}<3.8\cdot10^{-7}$ for some $A\in GL(2)$, is an
+ellipse centred at the origin. Normalised form: if $h_K=1+v$ with $\hat v_0=\hat v_{\pm2}=0$, $\|v\|_{C^4}\le1.37\cdot10^{-4}$ and $K^D=\lambda K$ for some
+$D\in(0,\frac12)$ and $\lambda\in(0,0.4]$, then $K=B$. With $\lambda\le\frac12$ in the normalised form the range becomes $D\in(0.348,\frac12)$, with
+$\gamma=1.95\cdot10^{-7}$. Consequently (6) and (8) hold with $C^4$ in place of $C^9$ (for (8) with \cite[Theorem~1.1]{ANRSY26} as before).
 \end{itemize}
 
 \emph{Proof in brief.} First pass. For $h_K\in C^2$ with positive radius of curvature, $\Phi_\lambda=\Phi_0+\lambda^2\Psi_2+o(\lambda^2)$, with an explicit
@@ -182,13 +189,16 @@ $\lambda^2$; this degeneracy is what the first pass could not overcome. (7) foll
 (6), (5) with $m=9$ and a linear map taking the approximating ellipse to $B$; (8) follows from (6) and \cite[Theorem~1.1]{ANRSY26} on the compact
 interval $[\min\{D_0,\frac{23}{50}\},\frac{23}{50}]$. The blind reconstruction proved (6) and (8) by a different route: exact identities for the body
 itself first make the normalised body $O(\gamma\lambda^3)$-close to the disc in $C^2$, and only then is the linearisation at the disc inverted. That
-route needs only $C^5$-closeness, i.e.\ it gives (6) with $C^5$ in place of $C^9$ (claimed, audit pending: this version has one proof only and is
-not part of the verified item (6)).
+route needs only $C^5$-closeness. Third pass: an expansion step at $C^4$, $\|f\|_{C^2}\le189.3\,\lambda^2\|f\|_{C^4}$ (constants by interval
+arithmetic), and a new linear step that closes from $\|f\|_{C^2}\le0.026\,\lambda^2$ alone, by duality on the degenerate Fourier modes
+$k\equiv2\pmod4$, give (9) without interpolation; the normalisation constant for $C^4$ is at most $357.6$. The blind reconstruction of the third pass
+proved (9) independently, with better constants ($\|v\|_{C^4}\le10^{-2}$ in the normalised form and $\gamma=10^{-4}$; these are not part of the
+verified statement). In this scheme $m=3$ fails: the expansion estimates lose a factor $1/\lambda$ at frequencies near $1/\lambda$.
 
 \emph{Credit.} (1) is known in substance: Zawalski \cite[\S3.3]{Zaw25} identified the limit, and only explicit bounds are added; the cut-off
 property of $K_\delta$ is the planar case of a theorem of Meyer and Reisner \cite{MR91}. The conjugate-diameter properties of Radon curves are
 classical, and the identity $c^4k(x)k(x^*)=1$ follows in one line from Theorems~5.4 and~5.5 of Balestro, Martini and Teixeira \cite{BMT19}, where we
-did not find it stated. (2)--(5) are new as far as we can tell, and so are (6)--(8) (searches of the second-pass hostile audit: works citing
+did not find it stated. (2)--(5) are new as far as we can tell, and so are (6)--(9) (searches of the second-pass hostile audit: works citing
 \cite{ANRSY26} and works citing those, arXiv and the web; a 2026 survey on flotation by Alfonseca, Ryabogin, Stancu and Yaskin was not accessible to
 us). The multipliers $m_k$ are those of \cite{ANRSY26} in another normalisation; their lower bounds, the affine normalisation and the interpolation are
 elementary. A 2026 manuscript of Rodriguez Marcondes and Stancu on infinitesimal homothety conditions in affine geometry was available to us in
@@ -197,9 +207,8 @@ obstruction $\Psi_2-\Psi_2\circ\psi$ is far from zero; near the disc the quadrat
 stay bounded as $\lambda\to0$, whereas the implicit-function route loses a factor $\lambda^{-2}$.
 
 \noindent\emph{Still open:} the Question above, i.e.\ the symmetric case for a single $D\in(0,\frac12)$ without closeness to the disc; the
-uniform local rigidity (6) with $C^m$ in place of $C^9$ for some $m<9$, in particular $m=2$, which is equivalent to excluding non-elliptic symmetric
-solutions with $D\to\frac12$ that converge to an ellipse in $C^2$ modulo $GL(2)$ (a route that would give $m=5$ is claimed, audit pending; see the
-proof in brief); and symmetric
+uniform local rigidity (9) with $C^m$ in place of $C^4$ for some $m<4$, in particular $m=2$, which is equivalent to excluding non-elliptic symmetric
+solutions with $D\to\frac12$ that converge to an ellipse in $C^2$ modulo $GL(2)$ (for $m=3$ the present scheme lacks a two-scale estimate); and symmetric
 solutions with $D\to\frac12$ whose normalised support functions are not precompact in $C^2$, whose Radon limits may be non-smooth, such as the
 affine-regular hexagon.
 \end{quote}
@@ -208,7 +217,7 @@ affine-regular hexagon.
 Audit record: \texttt{targets/flotation-homothety/AUDIT.md} (both passes).\\
 Paper: Curated by Paata Ivanisvili, \emph{Symmetric planar bodies homothetic to their convex bodies of flotation: local rigidity and $C^2$ limits
 as the density tends to one half} (\texttt{paper/flotation-homothety/main.pdf}, version~2, 22~pp.; paper final, passed two independent paper audits,
-both for version~1 and for version~2; version~2 contains the second pass, items (6)--(8)).\par}
+both for version~1 and for version~2; version~2 contains the second pass, items (6)--(8)); version~3, with the third pass (item (9)): in preparation.\par}
 
 \begin{thebibliography}{ANRSY26}
 \bibitem[ANRSY26]{ANRSY26} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, A.~Stancu, V.~Yaskin, \emph{Two results on the

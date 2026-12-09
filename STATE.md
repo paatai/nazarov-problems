@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-08 19:02 PT (= 03:02 UTC; hour ~71 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-08 19:19 PT (= 03:19 UTC; hour ~72 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -747,7 +747,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Hostile audit C (19:06 PT; audit_hostile_C.md): VALID WITH FIXES, no fatal/serious — C4(a) VALID; C4(b) VALID (λ < 0.3493); Prop C′ VALID and new
   (Lemma L needs a one-line C² justification); variant ε = 0.152 VALID WITH FIXES (C_A′ = 310.02, so use c₀′ = 0.02173, not 0.0217); C5 VALID
   (second proof: add d₂ ≤ η₀ to Prop C; γ₅′ from unrounded Γ₅); C₄, C₅ (holds at s = 2.742), C₉ VALID WITH FIXES; paper's m = 9 γ ≥ 1.15·10⁻¹⁴
-  VALID; code_C reruns byte-identically; all constants reproduced in independent interval arithmetic. Blind C still running.
+  VALID; code_C reruns byte-identically; all constants reproduced in independent interval arithmetic.
+  Blind C (19:19 PT; level 2): C4(a),(b), Prop C′, Prop A all proved with better certified constants (C_A = 15.36, c₀′ = 0.63, Γ₄ = 0.01,
+  γ₄ = 10⁻⁴, any ε ≤ 0.1223); C₄ ≤ 357.6 on the full range η ≤ 0.06 not reached (483.4; unused). **VERIFIED → N123 PARTIAL (stronger): uniform
+  local rigidity in C⁴, D ∈ (7/18, ½), explicit γ₄ = 3.8·10⁻⁷** (AUDIT.md third-pass verdict; problems.yaml item (2), short_title, sheet item (9),
+  NOTE status updated; README rebuilt). Next: paper version 3.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

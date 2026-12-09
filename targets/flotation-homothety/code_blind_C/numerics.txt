@@ -1,0 +1,34 @@
+(1) first variation (Lemma L): d/dt Phi_lam(K_t) vs formula
+   lam=0.1: max |fd - formula| = 9.43e-12  (|formula| ~ 4.98e-03)
+   lam=0.4: max |fd - formula| = 6.63e-12  (|formula| ~ 3.75e-03)
+(2) Prop C': ratio ||N||_L2 / ((d2/lam^2) W)   [proved: <= K = 1.587 (lam<=0.4), 2.374 (lam<=0.5)]
+   lam=0.05 d2=1.42e-03 (c0' lam^2=1.58e-03)  ||N||=7.985e-09  W=3.736e-05  ratio=0.0004
+   lam=0.10 d2=5.67e-03 (c0' lam^2=6.30e-03)  ||N||=7.502e-08  W=6.899e-05  ratio=0.0019
+   lam=0.20 d2=9.00e-03 (c0' lam^2=2.52e-02)  ||N||=9.324e-08  W=7.777e-05  ratio=0.0053
+   lam=0.30 d2=9.00e-03 (c0' lam^2=5.67e-02)  ||N||=2.828e-07  W=2.769e-04  ratio=0.0102
+   lam=0.40 d2=9.00e-03 (c0' lam^2=1.01e-01)  ||N||=2.857e-07  W=2.084e-04  ratio=0.0244
+   lam=0.50 d2=9.00e-03 (c0' lam^2=1.05e-01)  ||N||=1.297e-07  W=9.585e-05  ratio=0.0376
+   lam=0.05 d2=1.42e-03 (c0' lam^2=1.58e-03)  ||N||=9.154e-09  W=4.754e-05  ratio=0.0003
+   lam=0.10 d2=5.67e-03 (c0' lam^2=6.30e-03)  ||N||=5.622e-08  W=8.462e-05  ratio=0.0012
+   lam=0.20 d2=9.00e-03 (c0' lam^2=2.52e-02)  ||N||=1.290e-07  W=8.503e-05  ratio=0.0067
+   lam=0.30 d2=9.00e-03 (c0' lam^2=5.67e-02)  ||N||=2.340e-07  W=1.618e-04  ratio=0.0145
+   lam=0.40 d2=9.00e-03 (c0' lam^2=1.01e-01)  ||N||=1.831e-07  W=1.893e-04  ratio=0.0172
+   lam=0.50 d2=9.00e-03 (c0' lam^2=1.05e-01)  ||N||=1.458e-07  W=1.043e-04  ratio=0.0388
+   worst ratio = 0.0388
+(3)-(5) Prop A ingredients on random bodies with d4 ~ 0.01
+   body 0: lam=0.4, d4=0.0095, d2=0.0003
+      |Phi - F - lam^2 E| = 4.2e-16;  Lemma I residual = 1.1e-11;  min(F - F o psi) = 1.4e-14, max (F - F o psi)/(C_* F'^2) = 0.825
+      sup|E'| = 1.763e-04 <= B1 = 1.346e-02;   sup|E''| = 9.923e-04 <= B2 = 1.482e-02
+      osc E4 = 1.392e-05 <= 1.042e-03;   d2 = 2.748e-04 <= C_S'||q - kappa|| = 6.982e-04
+   body 1: lam=0.2, d4=0.0095, d2=0.0002
+      |Phi - F - lam^2 E| = 3.9e-16;  Lemma I residual = 1.0e-11;  min(F - F o psi) = 2.2e-13, max (F - F o psi)/(C_* F'^2) = 0.824
+      sup|E'| = 1.679e-04 <= B1 = 8.416e-03;   sup|E''| = 1.197e-03 <= B2 = 8.970e-03
+      osc E4 = 4.027e-06 <= 1.969e-04;   d2 = 1.790e-04 <= C_S'||q - kappa|| = 5.031e-04
+   body 2: lam=0.4, d4=0.0095, d2=0.0001
+      |Phi - F - lam^2 E| = 4.5e-16;  Lemma I residual = 1.1e-11;  min(F - F o psi) = 7.8e-16, max (F - F o psi)/(C_* F'^2) = 0.860
+      sup|E'| = 5.697e-05 <= B1 = 1.346e-02;   sup|E''| = 4.446e-04 <= B2 = 1.482e-02
+      osc E4 = 1.227e-05 <= 1.042e-03;   d2 = 9.482e-05 <= C_S'||q - kappa|| = 2.626e-04
+   body 3: lam=0.5, d4=0.0095, d2=0.0003
+      |Phi - F - lam^2 E| = 4.9e-16;  Lemma I residual = 1.7e-11;  min(F - F o psi) = 2.1e-14, max (F - F o psi)/(C_* F'^2) = 0.827
+      sup|E'| = 1.359e-04 <= B1 = 1.961e-02;   sup|E''| = 8.164e-04 <= B2 = 2.226e-02
+      osc E4 = 2.085e-05 <= 2.032e-03;   d2 = 2.575e-04 <= C_S'||q - kappa|| = 6.605e-04

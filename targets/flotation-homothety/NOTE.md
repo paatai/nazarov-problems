@@ -1,4 +1,5 @@
-STATUS (2026-12-08 07:48 PT): VERIFIED (hostile + blind): Theorem 9 (C² limits of symmetric solutions with D → 1/2 are ellipses) and Corollary 10 (the continuation route from non-elliptic Radon bodies fails in C²). N123 PARTIAL; open: global symmetric case for a single D, Lemma L*, non-smooth Radon limits.
+STATUS (2026-12-08 19:17 PT): VERIFIED (hostile + blind), three passes: Theorem 9 and Corollary 10 (first pass); Theorem B, uniform local rigidity in C⁹ for D ∈ (23/50, ½) (second pass); Theorem C4, uniform local rigidity in C⁴ with explicit γ = 3.8·10⁻⁷ for D ∈ (7/18, ½), with the new Proposition C′ (third pass; AUDIT.md). N123 PARTIAL; open: the global symmetric case for a single D, m < 4, non-smooth Radon limits.
+Earlier status line: STATUS (2026-12-08 07:48 PT): VERIFIED (hostile + blind): Theorem 9 (C² limits of symmetric solutions with D → 1/2 are ellipses) and Corollary 10 (the continuation route from non-elliptic Radon bodies fails in C²). N123 PARTIAL; open: global symmetric case for a single D, Lemma L*, non-smooth Radon limits.
 
 # Target flotation-homothety — restricted homothety conjecture, origin-symmetric planar case near D = 1/2 (P144-Q1 / N123)
 

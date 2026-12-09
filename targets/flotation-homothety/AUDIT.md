@@ -67,3 +67,33 @@ C^{9,α}-bounded class as D → ½; **(C2)** with ANRSY Thm 1.1, for every D_0 �
 which every solution is an ellipse. Fixes F1 (range (23/50, ½), matching ε = 1/25), F2–F4. NEW AS FAR AS WE CAN TELL. The blind reconstruction's
 m = 5 has one proof only (not used in the recorded statement). **N123 stays PARTIAL (stronger):** the symmetric global case for a single D, smaller m
 (m = 2) and non-smooth Radon limits such as the affine-regular hexagon remain open. Paper: version 2 of `paper/flotation-homothety/`.
+
+## Third pass (constructor C, finished 2026-12-08 18:31 PT; `constructor_C.md`, md5 c3362979bd3b9b75232202b28a1bbf2f, commit 387cc494)
+Claims: **Theorem C4** — (a) normalised: h_K = 1 + v, v ∈ C⁴, v̂_0 = v̂_{±2} = 0, ‖v‖_{C⁴} ≤ Γ₄ = 1.37·10⁻⁴, K^D = λK for some D ∈ (0, ½) and
+λ ∈ (0, 0.4] ⇒ K = B; (b) GL(2) form: K^D = λK with D ∈ (½ − 1/9, ½) and ‖h_{AK} − 1‖_{C⁴} < γ₄ = 3.8·10⁻⁷ for some A ∈ GL(2) ⇒ K is an ellipse
+centred at the origin (explicit; second pass: C⁹, D ∈ (23/50, ½), γ not explicit). Ingredients: Proposition A (expansion step at C⁴,
+d₂ ≤ 189.3λ²d₄; Lemma X by interval arithmetic) and the new **Proposition C′** (linear step from d₂ ≤ min{0.01, 0.026λ²} alone, no condition on
+d₁/λ³; duality on the degenerate Fourier modes), so no interpolation is needed. Also: variant λ ≤ ½ (ε = 0.152, γ₄ = 1.95·10⁻⁷); Theorem C5;
+explicit normalisation constants C₄ ≤ 357.6, C₅ ≤ 1394, C₉ ≤ 1.74·10⁸; explicit γ ≥ 1.15·10⁻¹⁴ for the second pass's m = 9 theorem; the C⁴
+statement on (D₁, ½) via ANRSY Theorem 1.1. Gaps: m = 3 fails in this scheme by a factor 1/λ at frequencies near 1/λ (two-scale estimate missing);
+m = 2 no foothold.
+- Hostile audit C (bc-418b0997…, `audit_hostile_C.md`, md5 db8343e491428dab03ae8b9dcbdd2934), finished 19:06 PT: overall **VALID WITH FIXES**, no
+  fatal or serious issue, thirteen minor fixes (§2). C4(a) VALID; C4(b) VALID (λ < 0.3493); Prop C′ VALID and new (Lemma L needs a one-line C²
+  justification, fix m6); variant VALID WITH FIXES (C_A′ = 310.02, so c₀′ must be 0.02173, not the rounded 0.0217); C5 VALID (second proof: add
+  d₂ ≤ η₀ to Prop C; γ₅′ from the unrounded Γ₅); C₄, C₅ (holds at s = 2.742, not 2.75), C₉ VALID WITH FIXES; m = 9 γ ≥ 1.15·10⁻¹⁴ VALID; the C⁴
+  statement on (D₁, ½) VALID (ANRSY Thm 1.1 within its hypotheses). `code_C/` reruns byte-identically; every constant reproduced independently.
+- Blind reconstruction C, level 2 (bc-d73f5ffa…, `blind_reconstruction_C.md`, md5 20108239c8af29feef8e3914ccd2f7cc), finished 19:15 PT, from
+  `blind_statements_C.md` only: Theorem C4(a), (b), Prop C′ and Prop A **all proved**, with better constants certified in outward-rounded interval
+  arithmetic: C_A = 15.36, c₀′ = 0.63, Γ₄ = 0.01 (capped only by the hypothesis d₄ ≤ 0.01), C₄ ≤ 95.19 for η ≤ 10⁻⁴, γ₄ = 10⁻⁴, ε = 1/9 (any
+  ε ≤ 0.1223); variant λ ≤ ½: C_A = 22.21, c₀′ = 0.42, γ₄ = 10⁻⁴, any D > 0.3471. Not reached: C₄ ≤ 357.6 on the lemma's full range η ≤ 0.06
+  (blind: 483.4), which the theorem never uses. No statement believed false.
+
+## Coordinator's verdict, third pass (19:17 PT)
+**VERIFIED (hostile audit + blind reconstruction):** **Theorem C4** — every origin-symmetric planar convex body K with K^D = λK for some
+D ∈ (½ − 1/9, ½) = (7/18, ½) and ‖h_{AK} − 1‖_{C⁴} < 3.8·10⁻⁷ for some A ∈ GL(2) is an ellipse centred at the origin; normalised form: v̂_0 = v̂_{±2} = 0,
+‖v‖_{C⁴} ≤ 1.37·10⁻⁴ and λ ≤ 0.4 force K = B; **Proposition C′** (new); the variant with λ ≤ ½ (D ∈ (0.348, ½), γ₄ = 1.95·10⁻⁷, with c₀′ = 0.02173);
+**Theorem C5**. Hostile only: the explicit normalisation constants (with fixes), the explicit γ ≥ 1.15·10⁻¹⁴ for the m = 9 theorem, and the C⁴
+statement on (D₁, ½), which follows from C4(b) and ANRSY Theorem 1.1 exactly as the blind-verified item (C2) of the second pass. The blind's
+better constants (Γ₄ = 0.01, γ₄ = 10⁻⁴) are blind-only. All fixes of `audit_hostile_C.md` §2 are to be applied in the paper. NEW AS FAR AS WE CAN
+TELL (openness re-checked 2026-12-09). **N123 stays PARTIAL (stronger):** the symmetric global case for a single D, local rigidity in C^m for m < 4
+(m = 2, 3) and non-smooth Radon limits such as the affine-regular hexagon remain open. Paper: version 3 of `paper/flotation-homothety/`.

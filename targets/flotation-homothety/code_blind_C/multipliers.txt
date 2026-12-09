@@ -1,0 +1,17 @@
+=== Rigorous constants (interval arithmetic, prec 100 bits) ===
+D-series: |c2| = [0.1111111111111111111111111111110892, 0.1111111111111111111111111111111878]  |c3| = [0.006995884773662551440329218106984051, 0.006995884773662551440329218107008703]
+  term ratio bound pi^2/(0.6625*20) = 0.7448758038558005 < 1 : True
+  |c2| - |c3| pi^2 = 0.04206449595945716 > 0 : True
+lam_max = 0.4: b_max in [0.411516846067, 0.411516846067]
+   mu1 = 32/6 - (1280/120) b_max^2 >= 3.526975;  m_*(b_max)/lam_max^2 >= 3.681503;  mu = 3.526975
+   cos(b_max)/lam_max^2 >= 5.7282 >= mu: True;   6 b_max <= pi: True
+   kappa_D = max(9/4, 2lam/m_* <= 1.358141, 2 tan b_max <= 0.872872) = 2.250000
+lam_max = 0.5: b_max in [0.523598775598, 0.523598775598]
+   mu1 = 32/6 - (1280/120) b_max^2 >= 2.409006;  m_*(b_max)/lam_max^2 >= 2.130768;  mu = 2.130768
+   cos(b_max)/lam_max^2 >= 3.4641 >= mu: True;   6 b_max <= pi: False
+   kappa_D = max(9/4, 2lam/m_* <= 1.877257, 2 tan b_max <= 1.154701) = 2.250000
+
+=== Numerical evidence (double precision grid; not used in proofs) ===
+lam <= 0.4: inf_k m_k/lam^2 ~ 4.1060;  sup_k 2 lam |sin kb|/m_k ~ 2.2500
+lam <= 0.5: inf_k m_k/lam^2 ~ 2.5981;  sup_k 2 lam |sin kb|/m_k ~ 2.2500
+sup_{(0,pi]} x sin x/(sinc(x/3)-sinc(x)) ~ 6.749999247257983  (27/4 = 6.75)
