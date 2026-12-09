@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-09 05:33 PT (= 13:33 UTC; hour ~82 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
+Last updated: 2026-12-09 07:01 PT (= 15:01 UTC; hour ~83 of 135). Checkpoint 13:00 PT: nothing stalled; sheet sync and tier-B second passes launched.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -1112,6 +1112,14 @@ any statement a writer adds beyond the verified list gets its own blind check be
   κ = 10⁻³; every gap may be non-integer); Theorem H + Corollary I (slowly twisted segments protected, C_H ≤ 583.7; a small constant needs
   ≥ 1/(583.7ρ) − 1 fast twist changes); Lemma M (endpoint model, interpretation heuristic); missing: an L¹ junction estimate at jump ½.
   Hostile C (bc-73f67fb4…) and blind C (level 1, bc-2d58df07…; R1–R3) launched.
+
+## Twenty-fifth wave (launched 2026-12-09 07:01 PT; ~3 h time box, ≤ 2 cores at nice 10; all STILL OPEN)
+- bounded-onb-exponentials (N187, fourth pass): constructor D (bc-d03ae134…): the open two-cluster test case {0..n−1} ∪ {D..D+m−1}, D ≍ n
+  (C-good pair uniformly, or an obstruction); partial targets m fixed, m = 2, 3, D ≥ (1+c)(n+m).
+- flotation-homothety (N123, fourth pass): constructor D (bc-c4360804…): local rigidity near ellipses in C³ then C² (where does C⁴ enter
+  Theorem C4? Proposition C′ already needs only C²).
+- bergman-angular-mass (N062, Marshall–Smith angular mass without univalence): note-writer + constructor A (bc-86f8abba…): explicit range of
+  openings via Huang's Ortel–Smith theorem and an explicit bound on C₀; counterexample search; special classes (real coefficients, k-valent).
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
