@@ -1,6 +1,8 @@
 # STATUS — paper/uncentered-maximal-dimension
 
-**Version 1 (draft), written 2026-12-09. Awaiting the two paper audits.** No git writes were made.
+**Version 2 (Revision 1), 2026-12-09.** All required fixes of the two paper audits (`AUDIT_paper_1.md` F1–F11,
+`AUDIT_paper_2.md` R1–R14, both PASS WITH FIXES, committed in 7eeef164) are applied; see "Revision 1" below. Version 1 was
+written earlier the same day. No git writes were made; the audit files were not touched.
 
 - Title: *Lower bounds for uncentered maximal functions over cubes and balls: dimension dependence and a fractional tiling
   problem*.
@@ -8,27 +10,139 @@
   functions (Ivanisvili–Jaye–Nazarov, IMRN 2017, §1.1). Target directory: `targets/uncentered-maximal-dimension/`.
 - Outcome stated in the paper: PARTIAL. Cubes: ε*_cube(n,p,1) is non-increasing in n and at most (p/(p−1))^{1/p} − 1; the sharp
   value in every dimension follows from the fractional tiling statement (FPL_{n,1}), which is open (exact tilings fail by
-  Trotter 1985). Dimension-free classes (K-radial, fewer variables, products). Balls: growth in every tested family, conjecture
-  c_ball → ∞. Question (b): comparison M_λ ≥ ((1+λ)/2)^n M_1 and, for balls, ε* ≤ κ_n(λ) − 1 = (n−2)λ + O(n²λ²) for p > n/(n−2).
+  Trotter 1985). Dimension-free classes (K-radial, fewer variables, products). Balls: the ratio tends to infinity in every tested
+  family (not always monotonically: slabs from n = 1 to 2 at p = 1.5, 2), conjecture c_ball → ∞. Question (b): comparison M_λ ≥ ((1+λ)/2)^n M_1 and, for balls, ε* ≤ κ_n(λ) − 1 = (n−2)λ + O(n²λ²) for p > n/(n−2).
 - Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`; pdfauthor "Curated by Paata Ivanisvili" (checked with
   `pdfinfo`). Acknowledgment exactly "This work was done with Grok Bot and Cursor agents." No other company or product names,
   no e-mails, addresses, affiliations or `\thanks` (grep of `main.tex` and `code/`; only the acknowledgment matches).
+
+## Revision 1 (version 2)
+
+Inputs, read in full and not modified: `AUDIT_paper_1.md` (md5 `d70c2f1dbd50cc9e4eb06d318705e698`, F1–F11 and optional
+suggestions 1–10) and `AUDIT_paper_2.md` (md5 `537135149ec21aa4c92ca7f186d8ecbe`, R1–R14 and O1–O8). Overlapping fixes
+were merged: F1 with R2a, F2 with R1, F3 with O4, F5 with R9, F6 = O8, and F7a with R14. Locations refer to version 2.
+
+### Fix table
+
+| audit | item | location (version 2) | done |
+|---|---|---|---|
+| 1 | F1 (merged with 2 R2a) | §1.3, paragraph after Theorem B | yes, merged: "elementary and known in substance" (R2a); "the higher-dimensional form of the rising sun argument"; Trotter [§4] records that the problems were proposed by Bennett and Sharpley, who tried to extend the one-dimensional tiling result; "he states no maximal inequality" (F1) |
+| 1 | F2 (merged with 2 R1) | §5.1, quotation from Trotter §4 | yes: the quotation is verbatim as given by both audits ("elementary result", "subset $S$", "boundary of $S$"); the next sentence is R1's ("the mechanism of the rising sun proof of Lerner's inequality and of (FPL_{1,1})") with F2's "in substance"; also "we do not know whether Bennett and Sharpley had a maximal inequality in mind" |
+| 1 | F3 (merged with 2 O4) | §5.1, Theorem 3 bullet | yes: "Trotter credits an example with two holes to B. Ganter and B. Sands and describes his proof as a simplification of their argument" |
+| 1 | F4 | §5.1, Theorems 4–5 bullet | yes, verbatim (proof of Theorem 5 omitted by Trotter) |
+| 1 | F5 (merged with 2 R9) | §5.2, last sentence | yes, in R9's wording ("use … ; we do not know whether milder ratios can also obstruct exact tilings"), which has the content of F5 |
+| 1 | F6 (= 2 O8) | §5.3, after Table 1 | yes, verbatim ("has about $1.6\cdot10^9$ voxels") |
+| 1 | F7a (merged with 2 R14) | Table 1, hostile row | yes: "partitions of 7 sets (2 original, 4 hostile, one further square with two holes), recomputed with an independent enumeration of the admissible cubes and an independent integer program, checked in exact integer arithmetic" (count: see deviation 1) |
+| 1 | F7b | §10, hostile bullet | yes, verbatim ("7 recomputed partitions"), followed by the facts of R13: the four hostile LP scripts call `tau` of `fpl_lp_nd.py` (and `rerun_fpl.py` that of `fpl_lp_2d.py`), while `verify_partitions.py` uses `fpl_lp_nd.py` only to build two sets and compare cube lists (checked in the sources) |
+| 1 | F8 | §1.3, after Theorem E | yes, with the attribution asked for in the revision request: "The elementary bound (1+λ)^n − 1 for (b), which was noted in the openness check of this project and which we did not find in the literature, follows from … and M_0 f = f for this f." |
+| 1 | F9a, F9b, F9c | abstract; §1.3 after Theorem D; §7.1 | yes, verbatim; the n = 2 slab values were recomputed: 4.6747, 2.9835 (and 1.7977 > 5/3 at p = 4) in `code/ball_slab_gl.txt` |
+| 1 | F10 | §7.1 | yes, verbatim (rates 1.6109, 1.5325, 1.4469 at n = 320 recomputed in `code/ball_rates.txt`); one sentence added after it, marked ‡: the heuristic limiting radius √(1+(1+√(1−q))²/q) and the limiting rates 1.612, 1.540, 1.466 (recomputed, `code/ball_rates.py`) |
+| 1 | F11 | §7.1 | yes, verbatim; my Gauss–Legendre recomputation (`code/ball_slab_gl.py`) gives 2.2119, 1.4066, 0.8350 (n = 10), 2.2249, 1.4059, 0.8203 (n = 100), 2.2274, 1.4064, 0.8188 (n = 800), which round to the audit's values; the version 1 trapezoid values were 0.28–0.32% high at p = 4; §10 lists the new script |
+| 2 | R1 | §5.1 | yes, see F2 |
+| 2 | R2a | §1.3 | yes, see F1 |
+| 2 | R2b | §1.4, credits | yes, verbatim |
+| 2 | R3 | §1.2, last sentence | yes, verbatim |
+| 2 | R4 | Remark 8.1, last sentence | yes, verbatim (credit to Ivanisvili–Zbarsky [IZ, §1], see also [Zb]) |
+| 2 | R5 | §8, last sentence | yes, verbatim |
+| 2 | R6 | §1.2, Füredi–Loeb | yes, verbatim ("[FL], as stated in [IJN, §4.2]") |
+| 2 | R7a–R7d | §1.2; §1.4; §2 before Lemma 2.2; proof of Theorem A | yes, verbatim: the locator "§4" of [Le10] is dropped in all four places |
+| 2 | R8 | §4, after the proof of Theorem B | yes, verbatim |
+| 2 | R9 | §5.2 | yes, verbatim (see F5) |
+| 2 | R10 | §6, after the proof of Theorem C(c) | yes, verbatim; also audit 1 optional 3 ("a typical point x of {‖x‖₁ = ρ}") |
+| 2 | R11 | §5.4 | yes, verbatim |
+| 2 | R12 | §1.4 | yes, verbatim |
+| 2 | R13 | §5.3, before Table 1 | yes, with "recomputed 7 partitions with its own code, which it checked in exact arithmetic" in place of "checked 7 partitions with its own code", so that the F7 fact (recomputed, not read from storage) is stated (deviation 2) |
+| 2 | R14 | Table 1, hostile row | yes, merged with F7a, with the count 2 original + 4 hostile + 1 further set instead of "2 original, 5 hostile" (deviation 1) |
+| 2 | O1 | Table 2 caption | yes, with my own Gauss–Legendre values (`code/ball_indicator_gl.txt`): 24.56, 10.99, 4.293 at n = 5 and 2.284·10⁴, 4469, 557.9 at n = 20 |
+| 2 | O2 | abstract | yes |
+| 2 | O3 | Theorem E(b), display | yes ("0 ≤ λ ≤ 1/(2n)") |
+| 2 | O4 | §5.1 | yes, see F3 |
+| 2 | O5 | §8 | yes |
+| 2 | O6 | Remark 7.1, §7.1 | yes (V renamed ξ) |
+| 2 | O7 | proof of Theorem A, Caps | yes |
+| 2 | O8 | §5.3 | yes, see F6 |
+| 1 | optional 1 | Remark 4.1 | yes: with C = B(n), Theorem B(ii) gives p/((p−1)B(n)), which exceeds 1 only for p < B(n)/(B(n)−1) and is never better than 1 + 1/((p−1)B(n)) of [IJN] |
+| 1 | optional 2 | after the proof of Theorem D(b) | yes ("at least √(2/3) ≈ 0.8165") |
+| 1 | optional 3 | §6 | yes (with R10) |
+| 1 | optional 4 | Problem 9.1 | yes ("voxel approximations of the octahedron") |
+| 1 | optional 5 | §5.1, Theorem 6 bullet | yes ("the box [−100,100]²×[0,1001] with the two holes of S drilled from its bottom face up to height 1000") |
+| 1 | optional 6 | bibliography [BS79] | yes ("in: Harmonic Analysis in Euclidean Spaces") |
+| 1 | optional 7 | §1.4 | yes (R2b keeps the credits consistent with F1) |
+| 1 | optional 8 | closed form of κ_n | not applied (optional, not needed for any statement; not checked by me) |
+| 1 | optional 9 | reproduction notes | recorded below, not in the paper |
+| 1 | optional 10 | remark after Theorem E(b) | yes ("to 6·10⁻⁶") |
+| — | consistency | §1.3 after Theorem E | "explicit positive lower bounds only for λ close to 1 when n is large" (the thresholds of Remark 8.1 tend to 1 as n → ∞, but not for small n) |
+| — | consistency | §1.4, verification paragraph | made consistent with F7 and R13: floating-point solver output, exact certificates only for the 7 recomputed partitions, the 134 hostile sets run with the code of the original write-up |
+| — | consistency | §10, first paragraph and ball bullet | the scripts run for this paper are now `ball_indicator_exact_t.py`, `ball_slab_gl.py`, `ball_indicator_gl.py`, `ball_rates.py` |
+
+### Deviations from the audit texts
+
+1. **R14 count.** R14 reads "2 original, 5 hostile". The 7 sets of `code/verify_partitions.json` are `disc_R23.4_N48` and
+   `3d_ball_R4.6` (original runs: `fpl_lp_nd_stdout.txt`, `2d_large:disc_R23` with |V| = 1708, and `3d:ball_R4.6`), four
+   sets of the hostile LP runs (`sq20_hole_9_9`, `sq20_hole_5_9`, `3d_cube8_hole`, `4d_cube6_hole`, all in
+   `fpl_adversarial`), and `sq16_two_holes`, which is in no LP run. So the paper says "2 original, 4 hostile, one further
+   square with two holes", as F7 does.
+2. **R13 wording.** "checked 7 partitions with its own code" became "recomputed 7 partitions with its own code, which it
+   checked in exact arithmetic", to state both facts asked for (recomputed, not read from storage; hostile LP runs on the
+   original code).
+3. **Merged texts** (F1/R2a, F2/R1, F3/O4, F5/R9, F7a/R14) and **F8** (attribution to the openness check, as requested)
+   are not verbatim copies of either audit; their content is the union of the two versions.
+
+### Recomputations for Revision 1 (all single-threaded, `nice -n 10`, BLAS threads 1)
+
+- `code/ball_slab_gl.py` → `code/ball_slab_gl.txt` (4 min 28 s): 2∫p e^{−pL} R_{e^{−L}} dL with Gauss–Legendre panels
+  [0, 1e−6, 1e−4, 1e−2, 0.1, 0.5, 1, 2, 3.5, 5, 7.5, 10], m = 20 and m = 40 nodes, and the tail L > 10 with R_t = A/t.
+  The constructor's `R_of_t` loses accuracy for L above about 14 (n = 800) to 16 (n = 1), because the slab mass is a
+  difference of two CDF values near 1/2; a first run with panels up to L = 60 gave 4.99964 instead of 5 at n = 1,
+  p = 1.5, and was discarded. With the tail from L = 10 (where t R_t has converged to about 1e−8): n = 1 exact to 2·10⁻⁷;
+  m = 20 and m = 40 agree to 2.5·10⁻⁹ for all n.
+
+  | n | R_p, p = 1.5, 2, 4 | R_p/√(n+2) |
+  |---|---|---|
+  | 1 | 5.0000, 3.0000, 1.6667 | 2.8868, 1.7321, 0.9623 |
+  | 2 | 4.6747, 2.9835, 1.7977 | 2.3373, 1.4918, 0.8988 |
+  | 3 | 5.0461, 3.2290, 1.9522 | 2.2567, 1.4441, 0.8730 |
+  | 10 | 7.6624, 4.8726, 2.8926 | 2.2119, 1.4066, 0.8350 |
+  | 100 | 22.4699, 14.1984, 8.2842 | 2.2249, 1.4059, 0.8203 |
+  | 800 | 63.0789, 39.8282, 23.1892 | 2.2274, 1.4064, 0.8188 |
+
+  These agree with the refined values of `code_audit1/slab_quadrature_check.txt` (audit 1, F11; 12 panels × 40 nodes at
+  n = 1, 10, 800) to all five printed decimals, and with its first pass (n = 10, 100, 800) to 10⁻⁴.
+- `code/ball_indicator_gl.py` → `code/ball_indicator_gl.txt` (O1): R_p(1_B) at n = 1, 5, 20 with Gauss–Legendre panels
+  up to L = 40 + 2n log 2 (m = 20 and 40 agree to 5·10⁻¹⁰): n = 1 exact; n = 5: 24.558, 10.987, 4.2926 (Table 2: 24.5,
+  10.95, 4.23); n = 20: 22839, 4469.2, 557.88 (Table 2: 2.29·10⁴, 4.47·10³, 554). The constructor's `R_of_t` for the
+  ball indicator is stable at small t (t R_t⁵ → 32 = 2⁵ at n = 5). Agrees with audit 2's O1 values (24.6, 10.99, 4.29).
+- `code/ball_rates.py` → `code/ball_rates.txt` (F10): R_p(1_B)^{1/n} at n = 320 = 1.6109, 1.5325, 1.4469; successive rates
+  (160 → 320) 1.6101, 1.5366, 1.4596; heuristic limits sup_α e^{−pα}R(α) = 1.61185, 1.53960, 1.46581, attained at
+  q* = 3/4, 8/9, 48/49 (that is, √(1−q*) = 1/(2p−1)); R(0.05) = 1.70065. Agrees with audit 1 (F10).
+
+### Reproduction notes (audit 1, optional suggestion 9)
+
+- The stored `code/run_fpl.txt` has refinement levels k = 1, 2 only, i.e. it corresponds to `python3 run_fpl.py 1 2`; the
+  default arguments also run k = 4 (14 more lines, all with τ = 1).
+- Do not pin `code/verify_partitions.py` to one core with `taskset`: HiGHS then stalls on the disc case far past the
+  script's 60 s limit; unpinned, the case finishes in about 15 s.
 
 ## Files and checksums
 
 | file | md5 | notes |
 |---|---|---|
-| `main.tex` | `e0cb2ad0c73ab104a38942ab3caf643a` | amsart, 468 lines |
-| `main.pdf` | `48462aefbb859ede9cd0914e49c2e904` | **12 pages** |
+| `main.tex` | `37e0613f4a3393bed4ad152c3c01a2e1` | amsart, 468 lines (version 2) |
+| `main.pdf` | `023a17b6922abe35f8f6ea74c6e34775` | **12 pages** (version 2) |
 | `STATUS.md` | | this file |
-| `code/` | full list at the end | 70 text files (29 `.py`, 24 `.txt`, 16 `.json`, 1 `.md`), 225 KB, largest 33 KB |
+| `code/` | full list at the end | 76 text files (32 `.py`, 27 `.txt`, 16 `.json`, 1 `.md`), 235 KB, largest 33 KB |
 
-- Build: pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian), four passes in the fresh scratch directory `/tmp/umd-build`;
-  only `main.pdf` was copied back. No undefined references or citations, no "??" in the PDF, no multiply defined labels,
-  **no overfull or underfull boxes at all**, no LaTeX warnings.
+Version 1: `main.tex` `e0cb2ad0c73ab104a38942ab3caf643a`, `main.pdf` `48462aefbb859ede9cd0914e49c2e904` (12 pages),
+`STATUS.md` `853bbc567a0dffc32a7a5d4b3dbe2bfb`.
+
+- Build (version 2): pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian), four passes in the fresh scratch directory
+  `/tmp/umd-build-r1`; only `main.pdf` was copied back. No undefined references or citations, no "??" in the PDF, no
+  multiply defined labels, **no overfull or underfull boxes at all**, no LaTeX warnings. Author line and acknowledgment
+  unchanged; grep of `main.tex` and the new code files for company or product names matches only the acknowledgment.
 - PDF metadata: Title as above, Author "Curated by Paata Ivanisvili", Creator and Producer empty. The PDF md5 changes with every
   build (creation date); the value above is that of the copied file.
-- No PDF or third-party source is stored in the paper directory. Scratch work: `/tmp/umd-work` (the exact-t rerun).
+- No PDF or third-party source is stored in the paper directory. Scratch work: `/tmp/umd-work` (the exact-t rerun and the
+  Revision 1 logs).
 
 ## Contents (paper numbering)
 
@@ -43,7 +157,8 @@
   satisfies (FPL_C) with C = 1 + ε²/|V| †); §5.3 Table 1 (LP evidence, three passes); §5.4 KLS local vs global.
 - §6 proofs of Theorem C(a), (c); remarks (λ^n p/(p−1) for λ < 1; ρ numerics; cross-polytope heuristic).
 - §7 proofs of Theorem D(a), (b), (c) †; Remark 7.1 † (exact slab formula with limit argument); Table 2 (ball indicator,
-  R_t at exact t ‡); §7.1 numerical evidence for Conjecture 1.3, mechanism and obstacle (heuristic).
+  R_t at exact t ‡); §7.1 numerical evidence for Conjecture 1.3 (growth rate of R_p(1_B) with its heuristic limit ‡,
+  Gauss–Legendre slab values), mechanism and obstacle (heuristic).
 - §8 proof of Theorem E(a); Remark 8.1 † (thresholds, corrected per m7); proof of Theorem E(b) with the size of κ_n ∗; c_2
   expansion †; κ_n numerics; n = 1, 2 and the range p ≤ n/(n−2).
 - §9 open problems (fractional tiling problem, Problem 9.1 Trotter's set, balls, question (b)). §10 computations.
@@ -96,7 +211,7 @@ hostile = `audit_hostile_A.md`.
 | m1: truncation argument for functions of fewer variables | proof of Theorem C(b) (§3), lower bound, upper bound, density | yes |
 | m2: one name for the approximate statement | Definition 1.1 only; exact fractional partitions and tilings described as special cases after it | yes |
 | m3: "polyominoes" overclaim | not used; Trotter Thms 1–2 stated instead | yes (via S1 fix 2) |
-| m4: MILP exactness verified only on a sample | §1.4 ("exact certificates only where checked in exact arithmetic"); Table 1 ("floating-point solver output"; "7 partitions … checked in exact integer arithmetic") | yes |
+| m4: MILP exactness verified only on a sample | §1.4 ("exact certificates only where checked in exact arithmetic"); Table 1 ("floating-point solver output"; "7 partitions … checked in exact integer arithmetic") | yes (refined in Revision 1: F7, R13, R14) |
 | m5: slab level-set formula labelled, limit argument | Remark 7.1 † with D_t, sandwich, dominated convergence, weak (1,1) | yes |
 | m6: ball-indicator justification (annuli) | proof of Theorem D(c) | yes |
 | m7: thresholds | Remark 8.1: λ > 1 − (2+o(1))/(np(p−1)B(n)); 2(1−1/p)^{1/(np)} − 1 = 1 − (2/(np))log(p/(p−1)) + O(n^{−2}) | yes |
@@ -111,7 +226,7 @@ hostile = `audit_hostile_A.md`.
 
 Blind-reconstruction items adopted: |∂{Mf>t}| = 0 for all but countably many t (F3) and the outer-approximation proof of
 Theorem B(i); κ_n without the redundant term (n/2)λ^{n−2}; the explicit bounds 1 + (n−2)λ ≤ κ_n(λ) ≤ e^{(n−2)(λ+λ²)} for
-λ ≤ 1/6 and the 2n²λ² error for λ ≤ min{1/6, 1/(2n)} ∗; the slab-fraction remark (≥ 0.8165 for n ≤ 200) ∗; the FPL evidence
+λ ≤ 1/6 and the 2n²λ² error for λ ≤ min{1/6, 1/(2n)} = 1/(2n) ∗ (written λ ≤ 1/(2n) since Revision 1, O3); the slab-fraction remark (≥ 0.8165 for n ≤ 200) ∗; the FPL evidence
 of `code_blind_A` (846 planar and 8 spatial sets, 3 integral partitions) in Table 1.
 
 ## Item table
@@ -125,9 +240,13 @@ Marks in the paper: † = checked by the hostile audit only; ∗ = checked by th
 | Theorem B(iii), Theorem C(b), Theorem D(c), Remarks 2.3, 4.1, 4.2 (heuristic), 7.1, 8.1; (FPL_C) for Trotter's set with C = 1 + ε²/|V|; c_2 expansion and maximizer | **hostile-only** † |
 | Size of κ_n (1 + (n−2)λ ≤ κ_n ≤ e^{(n−2)(λ+λ²)}, 2n²λ² error); slab fraction ≥ 0.8165 | **blind-only** ∗ |
 | R_{1/2}, R_{1/10} at exact t (Table 2, `ball_indicator_exact_t.py`) | **new in the paper** ‡ |
+| Heuristic limiting radius √(1+(1+√(1−q))²/q) and limiting rates 1.612, 1.540, 1.466 of R_p(1_B)^{1/n} (§7.1, from audit 1 F10, recomputed in `ball_rates.py`) | **new in the paper** ‡ (Revision 1) |
 | Conjecture 1.3, Problems 1.2, 9.1, §9 | open |
 
 ## Flagged items for the auditors
+
+These are the version 1 flags; the paper audits resolved them (Trotter checked against his text: F1–F4, R1–R2; LP
+exactness: F7, R13–R14), and Revision 1 applies their fixes (see the fix table above).
 
 1. **Trotter and Bennett–Sharpley not seen by the writer.** §5.1 (statements of Trotter's Theorems 1–6, the Theorem 3 set, the
    Theorem 6 construction, the octahedron remark, and the quoted sentence from Trotter's §4) is taken from the hostile audit's
@@ -197,6 +316,12 @@ Origin: [C] constructor (`code_A/`), [B] blind (`code_blind_A/`), [H] hostile (`
 | `ball_indicator_stdout.txt` | `438f6f3f06b01e7358242d0f6b27a6ec` | [C] |
 | `ball_indicator_exact_t.py` | `e4717b5d62c546106a134db98152c4cf` | [W] ‡ |
 | `ball_indicator_exact_t.txt` | `d98ea5803eeb721a7659782b31e28ca0` | [W] ‡ |
+| `ball_indicator_gl.py` | `37306ef75fe429bdc7ca6c13bde856c1` | [W] Revision 1 (O1) |
+| `ball_indicator_gl.txt` | `483287e857bc52e1a8763ab8358d4c81` | [W] Revision 1 (O1) |
+| `ball_rates.py` | `4bbccfd8d3eac2fe4798d2520c0c61ac` | [W] Revision 1 (F10) ‡ |
+| `ball_rates.txt` | `eb4829be8759b58a4b448d2777243efc` | [W] Revision 1 (F10) ‡ |
+| `ball_slab_gl.py` | `c0227520ef5478f0dacd17fda07d70db` | [W] Revision 1 (F9, F11) |
+| `ball_slab_gl.txt` | `42cbba5f6610b94d70e6e18b57e38012` | [W] Revision 1 (F9, F11) |
 | `ball_slab.py` | `759f327a5457288091e81286957a9131` | [C] |
 | `ball_slab.json` | `d55e8e6072cf6f75790996e5d893f8f6` | [C] |
 | `ball_slab_stdout.txt` | `31006d5e4042d8fff44bdaadfee9f71e` | [C] |
