@@ -1,0 +1,42 @@
+PASS  cert_P4.json: sum lambda_r P_r (residuals from the typeset Prop. 4.18) has only positive integer coefficients  Q: 2229 monomials, coefficients 64..420864; multipliers: 2463 terms, max |coef| 46656; 0.1s
+PASS  cert_P4.json: every multiplier of D0, D_l has only nonpositive coefficients (Remark 4.34(c))
+PASS  Thm 4.31: 2463 multiplier terms  2463
+PASS  Thm 4.31: multiplier coefficients of absolute value at most 46656  46656
+PASS  Thm 4.31: Q has 2229 monomials  2229
+PASS  Thm 4.31: coefficients between 64 and 420864  64..420864
+PASS  Thm 4.31: total degrees 3 to 6  [3, 4, 5, 6]
+PASS  Thm 4.31: Q bihomogeneous of bidegree (4,2)  {(4, 2)}
+PASS  every residual P_r is bihomogeneous for the grading of Section 4.9  At0(2, 2), At1(3, 1), At2(3, 1), At3(3, 1), C1(2, 1), C2(2, 1), C3(2, 1), D0(2, 2), D1(3, 1), D2(3, 1), D3(3, 1), L0_1(1, 1), L0_2(1, 1), L0_3(1, 1), Le1(1, 1), Le2(1, 1), Le3(1, 1), Lp1(2, 0), Lp2(2, 0), Lp3(2, 0)
+PASS  Thm 4.31: Q invariant under permutations of {1,2,3}
+PASS  Thm 4.31: Q vanishes on the prisms (Z = 0, D_l = 0, kappa_0 = 0)
+PASS  Thm 4.31: part of degree 3 equals the typeset Q_3  (9 monomials)
+PASS  Thm 4.31: only monomials in {a_l,k_l} or {a0,k0} alone are 288 a_l^2 k_l^2 and 480 a0^2 k0^2  [((('k1', 2), ('a1', 2)), 288), ((('k2', 2), ('a2', 2)), 288), ((('k3', 2), ('a3', 2)), 288), ((('k0', 2), ('a0', 2)), 480)]
+PASS  Rem 4.34(b): multipliers of body degree <= 2 (<= 1 for D0, D_l)  [('At', 2), ('C', 2), ('D', 1), ('L', 2), ('Le', 2), ('Lp', 2)]
+PASS  cert_P4_slice.json: sum lambda_r P_r (residuals from the typeset Prop. 4.18) has only positive integer coefficients  Q: 2829 monomials, coefficients 2882541616886625999103008..658069695785785584258914869248; multipliers: 1731 terms, max |coef| 85125108369232842764283509760; 0.1s
+PASS  cert_P4_slice.json: every multiplier of D0, D_l has only nonpositive coefficients (Remark 4.34(c))
+PASS  Rem 4.34(b): slice certificate has 1731 multiplier terms and Q with 2829 monomials  1731 terms, 2829 monomials
+PASS  cert_P5_slice_u1o10.json: theta matrix in the file equals q^2 Theta(u) of Lemma 4.35  [[0, 21, 221, 220], [21, 0, 220, 221], [221, 220, 0, 21], [220, 221, 21, 0]]
+PASS  cert_P5_slice_u1o10.json: sum lambda_r P_r (residuals from the typeset Prop. 4.18) has only positive integer coefficients  Q: 914 monomials, coefficients 37550427877264302..6066630305259131616712704; multipliers: 1982 terms, max |coef| 4984063673784446194944; 0.1s
+PASS  cert_P5_slice_u1o10.json: every multiplier of D0, D_l has only nonpositive coefficients (Remark 4.34(c))
+PASS  Prop 4.36: cert_P5_slice_u1o10.json: Q has 914 monomials  914
+PASS  cert_P5_slice_u1o4.json: theta matrix in the file equals q^2 Theta(u) of Lemma 4.35  [[0, 9, 41, 40], [9, 0, 40, 41], [41, 40, 0, 9], [40, 41, 9, 0]]
+PASS  cert_P5_slice_u1o4.json: sum lambda_r P_r (residuals from the typeset Prop. 4.18) has only positive integer coefficients  Q: 976 monomials, coefficients 32866299038815200..272606230747548794880000; multipliers: 2244 terms, max |coef| 446230437235570944000; 0.1s
+PASS  cert_P5_slice_u1o4.json: every multiplier of D0, D_l has only nonpositive coefficients (Remark 4.34(c))
+PASS  Prop 4.36: cert_P5_slice_u1o4.json: Q has 976 monomials  976
+PASS  cert_P5_slice_u1o2.json: theta matrix in the file equals q^2 Theta(u) of Lemma 4.35  [[0, 5, 13, 12], [5, 0, 12, 13], [13, 12, 0, 5], [12, 13, 5, 0]]
+PASS  cert_P5_slice_u1o2.json: sum lambda_r P_r (residuals from the typeset Prop. 4.18) has only positive integer coefficients  Q: 3608 monomials, coefficients 71315779167706133870083756540813121396934811167397893120..96649227718886632821666515672162534781858625161117821152038912000; multipliers: 2227 terms, max |coef| 1841990804757355714751877257923061051828154474415444621170547200; 0.1s
+PASS  cert_P5_slice_u1o2.json: every multiplier of D0, D_l has only nonpositive coefficients (Remark 4.34(c))
+PASS  Prop 4.36: cert_P5_slice_u1o2.json: Q has 3608 monomials  3608
+PASS  cert_P5_slice_u1.json: theta matrix in the file equals q^2 Theta(u) of Lemma 4.35  [[0, 3, 5, 4], [3, 0, 4, 5], [5, 4, 0, 3], [4, 5, 3, 0]]
+PASS  cert_P5_slice_u1.json: sum lambda_r P_r (residuals from the typeset Prop. 4.18) has only positive integer coefficients  Q: 4350 monomials, coefficients 254100745758264544213156717285331055204249576509817475200..22682642692994660945516358004784088849892520122054129403904000; multipliers: 2295 terms, max |coef| 2882300352639577802113840003921020538380797282231018282688000; 0.1s
+PASS  cert_P5_slice_u1.json: every multiplier of D0, D_l has only nonpositive coefficients (Remark 4.34(c))
+PASS  Prop 4.36: cert_P5_slice_u1.json: Q has 4350 monomials  4350
+PASS  cert_P5_slice_u4o3.json: theta matrix in the file equals q^2 Theta(u) of Lemma 4.35  [[0, 40, 58, 42], [40, 0, 42, 58], [58, 42, 0, 40], [42, 58, 40, 0]]
+PASS  cert_P5_slice_u4o3.json: sum lambda_r P_r (residuals from the typeset Prop. 4.18) has only positive integer coefficients  Q: 3197 monomials, coefficients 419442453044668386584084160458523839506752000..76425784970985936878293725076034871494294363004518400; multipliers: 2335 terms, max |coef| 171975486660024327641047945502541065677207831795200; 0.1s
+PASS  cert_P5_slice_u4o3.json: every multiplier of D0, D_l has only nonpositive coefficients (Remark 4.34(c))
+PASS  Prop 4.36: cert_P5_slice_u4o3.json: Q has 3197 monomials  3197
+ALL PASS
+
+real	0m0.964s
+user	0m0.944s
+sys	0m0.020s

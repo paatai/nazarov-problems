@@ -1,5 +1,24 @@
 # STATUS — paper/projection-body-fixed-points
 
+## Version 3, revision 1 (coordinator, 2026-12-10 10:35 UTC) — awaiting confirmation by both v3 auditors
+
+Both v3 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v3.md`; audit 2 `AUDIT_paper_2_v3.md`); no mathematical error. Revision 1 applies every
+required fix as exact string replacements (each Old string occurred once) and three optional accuracy fixes:
+- audit 1 F1 = audit 2 F1 (Remark 4.29(d)): 'So, to leading order, there are no positive solutions near the cube, and' (audit 1's wording);
+- audit 1 F2 (§9): 'For version~2, every script added in that version was rerun';
+- audit 2 F2 (scope paragraph after Theorem A′): Theorem B 'covers the zonoids with $\mu_d\ne0$, one atom and $\mu_\ell$ carried by at most one great circle.';
+- audit 2 F3 (credits): the third write-up excluded solutions near the cube 'in which the support values of the planar summands are comparable';
+- audit 2 F4 (proof of Lemma 4.35): one-pass marker \onepass added;
+- audit 2 F5 (credits ×2, proof of Lemma 4.30): 'blind reconstruction / hostile audit of the fifth write-up' instead of 'second …';
+- optional (audit 1 S1 = audit 2 S2, Proposition 4.18): '$5n-3$ equations, polynomial after multiplication by powers of $A_0$ and $A_l$, in the …';
+- optional (audit 1 S2, Remark 4.33(b)): 'a certificate with fewer multiplier terms' instead of 'a smaller certificate';
+- optional (audit 2 S5, introduction): 'Pólya's theorem on positive forms [Pol28], Handelman's theorem [Han88] and Stengle's Positivstellensatz [Ste74]'.
+Not applied (optional): audit 2 S1, S3, S4 and the rest of the optional suggestions. [CFLXX26] DOI kept (…435, the version DOI; both auditors agree).
+`main.tex` md5 `28b91cb2a5aebe3754bcf66411d88e6a`; `main.pdf` md5 `4c2dce5598d5d70d3ea793fcdf4c75f0`, **36 pages**; four pdflatex passes in the fresh
+directory `/tmp/pbfp_v3_rev1_103459`: 0 errors, 0 warnings, 0 overfull boxes, 2 cosmetic underfull boxes, no undefined references, no '??';
+PDF Author 'Curated by Paata Ivanisvili'. The statements of STATUS items on Remark 4.29(d) and on Lemma 4.35 (†) are now true. The sixth pass (constructor F,
+(𝒫_n) for every n) is NOT in version 3; if verified it goes into a version 4.
+
 ## Version 3
 
 Status: **VERSION 3, written 2026-12-10 (08:59–09:50 UTC), not yet audited.** Paper 94, version 3, written in place from version 2,

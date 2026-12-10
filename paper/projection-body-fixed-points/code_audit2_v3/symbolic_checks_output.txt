@@ -1,0 +1,22 @@
+PASS  (1) kappa-forms (4.19) == line equations with sigma = kappa + 4H, symbolic theta, N = 2
+PASS  (1) kappa-forms (4.19) == line equations with sigma = kappa + 4H, symbolic theta, N = 3
+PASS  (1) kappa-forms (4.19) == line equations with sigma = kappa + 4H, symbolic theta, N = 4
+PASS  (2) Proposition 4.18 at N = 2 (masses 1, p1 = e1, p2 = e2) equals the twelve conditions (4.23), c-form, identically
+PASS  (2') the correspondence of the 12 equations is a bijection
+PASS  (3) Lemma 4.30, symbolic theta and rho, N = 2
+PASS  (3) Lemma 4.30, symbolic theta and rho, N = 3
+PASS  (3) Lemma 4.30, random rational theta and rho, N = 4 (3 trials)
+PASS  (3) Lemma 4.30, random rational theta and rho, N = 5 (2 trials)
+PASS  (3') Lemma 4.30, N = 3: rho_1^2 = theta_23/(theta_12 theta_13) and cyclically gives Theta = 1
+PASS  (4) Remark 4.22, N = 2: prisms solve all 14 residuals with kappa_0 = 0 and c = 16 s0 A0 (kappa_l s_l = a0 + 4*s2*x2)
+PASS  (4) Remark 4.22, N = 3: prisms solve all 20 residuals with kappa_0 = 0 and c = 16 s0 A0 (kappa_l s_l = a0 + 4*s2*s3*t23 + 4*s2*x2 + 4*s3*x3)
+PASS  (4) Remark 4.22, N = 4: prisms solve all 26 residuals with kappa_0 = 0 and c = 16 s0 A0 (kappa_l s_l = a0 + 4*s2*s3*t23 + 4*s2*s4*t24 + 4*s2*x2 + 4*s3*s4*t34 + 4*s3*x3 + 4*s4*x4)
+PASS  (5) weight-0 part of K_i vanishes and its weight-1 part gives kappa_i = a_j + a_k + 4w^j_k + 4w^k_j
+PASS  (5) Remark 4.29(d): weights 0, 1 vanish; weight-2 part after substitution equals the displayed polynomial (21 terms)
+PASS  (5) the variables d, z cancel in the weight-2 part
+PASS  (5') the displayed weight-2 part vanishes for a = 0 and w = (w^1_2 = 1, others 0)  [info]
+ALL PASS
+
+real	0m19.610s
+user	0m19.582s
+sys	0m0.024s

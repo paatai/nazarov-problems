@@ -1,0 +1,6 @@
+unmutated (P_4): True
+mutation D residuals as right side minus left side     -> certificate fails (detected)
+mutation Le1 with an extra +4 s0 x1                    -> certificate fails (detected)
+mutation At2 with 15 s2^2 zeta2 instead of 16          -> certificate fails (detected)
+mutation L0_3 with theta-term dropped for m = 1        -> certificate fails (detected)
+mutation C2 written A_2 sigma_2 - A_0 sigma_0          -> certificate fails (detected)

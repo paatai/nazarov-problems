@@ -1,0 +1,27 @@
+PASS  residual vs (4.23): L12 == kappa w - rhs(L_ij)
+PASS  residual vs (4.23): L13 == kappa w - rhs(L_ij)
+PASS  residual vs (4.23): L21 == kappa w - rhs(L_ij)
+PASS  residual vs (4.23): L23 == kappa w - rhs(L_ij)
+PASS  residual vs (4.23): L31 == kappa w - rhs(L_ij)
+PASS  residual vs (4.23): L32 == kappa w - rhs(L_ij)
+PASS  residual vs (4.23): D1 == rhs(D_i) - c z_i  (c = 4 A_i sigma_i)
+PASS  residual vs (4.23): K1 == rhs(A_i) - c
+PASS  residual vs (4.23): D2 == rhs(D_i) - c z_i  (c = 4 A_i sigma_i)
+PASS  residual vs (4.23): K2 == rhs(A_i) - c
+PASS  residual vs (4.23): D3 == rhs(D_i) - c z_i  (c = 4 A_i sigma_i)
+PASS  residual vs (4.23): K3 == rhs(A_i) - c
+PASS  identity (4.26): typeset residuals x typeset multipliers == Q of cert_F3.json  (677 vs 677 monomials)
+PASS  typeset multipliers (4.24) == multipliers stored in cert_F3.json (15 of them)
+PASS  Q has 677 monomials  677
+PASS  all coefficients positive integers
+PASS  coefficient range 2..1536  2..1536
+PASS  degree counts 45, 266, 366 for degrees 2, 3, 4 (total degree 4)  [(2, 45), (3, 266), (4, 366)]
+PASS  Q invariant under the six permutations of {1,2,3}
+PASS  Q_2 equals the typeset formula  (45 monomials)
+PASS  monomial 1024 w^1_2 w^2_3 present (Corollary 4.27)
+PASS  Q vanishes identically on the prism families (Remark 4.29(a))
+PASS  lambda_{D_i} = 4A_i has only positive coefficients (Remark 4.29(e))
+PASS  lambda_{L_ij} nonzero constant term -128 (at the cube, Remark 4.29(d))
+PASS  lambda_{D_i} constant term 16 (at the cube, Remark 4.29(d))
+PASS  multiplier degrees <= 2, and <= 1 for D_i (Remark 4.29(b))  [('C', 2), ('D', 1), ('K', 2), ('L', 2)]
+ALL PASS
