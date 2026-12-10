@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-10 11:36 PT (= 19:36 UTC; hour ~113 of 135). Checkpoint 11:30 PT: remote in sync; README intro/disks from the generator; load ~0.3. Today: N178 sixth pass VERIFIED → chemotaxis-bound paper v6 FINAL (51 pp.); N060 sixth pass VERIFIED (+ clean blind F2) → reflectionless-products paper v6 FINAL (72 pp.). Running: N178 seventh pass (two-sided τ_C; hostile G done — no main statement fails; blind G bc-e6176284… writing), N060 seventh pass (without (H1); hostile G bc-cb60a125…, blind G bc-53acf74a…), N029 constructor F (λ < 1, bc-9203ce27…; no file saved yet at 11:35 PT, time box to ~12:40 PT).
+Last updated: 2026-12-10 13:03 PT (= 21:03 UTC; hour ~114.5 of 135). Checkpoint 13:00 PT: remote in sync; README intro/disks from the generator; nothing stalled. Today: N178 sixth and seventh passes VERIFIED (log γ needed; two-sided τ_C in the polynomial regime, no additive log γ) — chemotaxis-bound paper v6 FINAL (51 pp.), v7 written (60 pp.) and under audit (bc-436db8e6…, bc-99707d68…); N060 sixth and seventh passes VERIFIED (atoms isolated; prob:full and prob:gaps without (H1)) — reflectionless-products paper v6 FINAL (72 pp.), v7 writer running (bc-6f4d55ea…). Eighth wave launched 13:02 PT: N178 constructor H (Lemma T, the gap regime; bc-78cc5833…), N060 constructor H (Lemma NS, H1-loc; bc-27058db0…). N029 constructor F (bc-9203ce27…) still running (code_F appeared 13:00 PT).
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -1892,6 +1892,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Audit 1 confirmation (08:23 PT): PASS. Audit 2 confirmation (08:25 PT): FAIL on one token ('λ < 1' → 'λ ∈ (0,1)': λ = 0 is not open for balls). Revision 2
   (08:26 PT): md5 421f239b… / d4542fce…; clean build; confirmations requested from both.
   Confirmations of revision 2 (08:27 PT): audit 2 PASS, audit 1 PASS → **N029 PAPER v4 FINAL (32 pp.)**; main.pdf committed; sheet and README updated.
+- **Eighth follow-up wave (launched 13:02 PT; ~2.5 h):** N178 constructor H (bc-78cc5833…): Lemma T (trapped reaction) / the gap regime of τ_C; N060
+  constructor H (bc-27058db0…): Lemma NS (ν(A″) = 0) and Lemma H1-loc. Last constructors of the run: results must be audited by ~17:00 PT and in papers by ~19:00 PT.
 - **Seventh follow-up wave (launched 10:03 PT; constructors ~2.5 h, ≤ 2 cores at nice 10, incremental saving):** N178 constructor G (bc-c950a5b5…): the main
   question Q1 — general lower bound τ_C ≥ cL²/(γ + log(2 + εM₀L²/γ)) (NOTE C5) and the matching upper bound in the diffusion-dominated regime (the two-sided form);
   N060 constructor G (bc-ba5b72df…): Lemma NS (ν(A′) = 0 under (H1), i.e. atoms + continuous density) and whether (H1) is automatic (or a counterexample without it).
