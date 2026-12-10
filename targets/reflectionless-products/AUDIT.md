@@ -157,3 +157,13 @@ continuity); Theorem G′ (Theorems X, AH(a), Z(i), Cor. Y with 'no interior ato
 Propositions TH, FAT (a counterexample needs super-polynomially thin mass beside an atom and a fat closure of the atoms). [numerical] periodic gap ≈ 0.40·W₀ around a
 heavy atom (β = ½, N ≤ 512). Missing lemma (AC-atom): no atom in the interior of the support (equivalent to the full Lemma AC).
 Hostile audit E and blind reconstruction E (level 1, `blind_statements_E.md`: R1–R5) launched (06:21 PT).
+
+## Hostile audit E (bc-2eae1eba…, `audit_hostile_E.md`, md5 21c001289ef6220cd06dbbfd1f506335), finished 2026-12-10 06:47 PT — recorded by the coordinator
+**VALID WITH FIXES; no fatal, serious or moderate error.** VALID: Theorem MP (including uniqueness), Theorem AC0, Lemma 3.1, Theorem S(a)–(d), Corollaries W′ (as in §4),
+FS, AC1, Theorems HL″ and G′, Propositions TH, FAT, E, monotone minimality, the (AC-atom) reductions, the §6 numerics. VALID WITH FIXES: Corollary T′, the §0 statement
+of W′, the §5.1 summary, one §5.3 example, the credits. Fixes: m1 (strict minima of V dense in Ā ∩ J, not in J); m2 (§5.3 example: compose with Λ(x) = |K ∩ (−∞, x]|
+for a fat Cantor set K); m3 (T′: 'from the side of the support'); m4 (T′ inherits the paper's dagger on lem:dirichlet(c), G′ those on Theorem X(ii)–(iii)); m5 (add the
+zero measure to W′ in §0); m6 (credit the one-dimensional displacement-convexity criterion (Carrillo–Chipot–Huang, citing Carrillo–Ferreira–Precioso), classical Riesz
+equilibrium theory for s < 0, and Jaye–Nazarov II §9.1 as the closest known analogue of AC0). Numerics: an explicit reflectionless configuration (Theorem C): first
+variation zero, G″ < 0 on the interval, no monotone competitor lowers Φ, splitting an atom lowers Φ at the predicted rate; code_E outputs reproduce byte for byte.
+Novelty: the ingredients are known; their application to reflectionless measures NEW AS FAR AS WE CAN TELL. Open: (AC-atom), infinitely many gaps, anything without (H1).

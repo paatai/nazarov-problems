@@ -1,0 +1,10 @@
+trial 10 kind 1: min 2nd diff total -1.310e-04, interaction 4.062e-04, exterior -5.528e-04
+   Y1 = [0.0625 1.1347 1.9302 2.9179 4.0441 4.8681]
+   min distance to the nearest exterior atoms (-1.2, 6.0) along path: 1.2 1.1319
+   order preserved along the path: True
+   max G'' at visited points: -5.152e-01
+trial 37 kind 1: min 2nd diff total -2.758e-04, interaction 1.600e-04, exterior -4.470e-04
+   Y1 = [-0.0927  0.981   1.7008  2.8734  4.1946  4.8487]
+   min distance to the nearest exterior atoms (-1.2, 6.0) along path: 1.1073 1.1513
+   order preserved along the path: True
+   max G'' at visited points: -5.170e-01

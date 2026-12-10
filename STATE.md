@@ -1884,6 +1884,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - N060 constructor E done (06:17 PT): **Lemma AC proved on atom-free intervals** (displacement convexity ⟹ maximum principle MP; Theorem AC0); structure Theorem S
   (Lemma AC on J iff no atom; interior atoms are two-sided limits of atoms); ⟹ non-atomic classification unconditional, **prob:full under (H1) when the closure of
   the atoms is countable**; missing lemma (AC-atom). Hostile E (bc-2eae1eba…) and blind E (bc-c52146af…; level 1, R1–R5) launched (06:21 PT).
+  Hostile E (06:47 PT): VALID WITH FIXES (m1–m6 minor; credit Carrillo–Chipot–Huang, Riesz equilibrium theory, Jaye–Nazarov II §9.1); application NEW AFAWCT.
+  Awaiting blind E.
 - N213 constructor C done (06:17 PT): prob:L1 at p = 4 NOT proved; modest results (L⁴ identity, antipodal reformulation, flat case for every p > 2, prob:sym ⟸
   weighted Bernstein); missing lemma (AML₄). Recorded unaudited; no audit commissioned.
 - N108 constructor G done (06:13 PT): Lemma S NOT proved; modest results (G1: monotone on [0, ½] ⟹ ψ ≡ 1; G2: non-nesting of solutions of ΠK = TK / Π²K = cK in every
@@ -1911,7 +1913,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper 95 v4 writer done (06:45 PT): 39 pp. (v3: 33); title 'The fifth Busemann–Petty problem: faces of solutions, and a positive answer for bodies of
   revolution in even dimensions at least six'; new §7 (Lemma 7.1, Cor. 7.6 with F1, Thms 7.12–7.13, Theorem H(a) even n ≥ 6, H(b)† n = 4 under C² and Lipschitz ρ′
   at the ends); main proofs follow the BLIND route (the hostile audited the constructor's route, given in Remark 7.14 with F2–F6); md5 e6e9db53… / 6301dab0…; clean
-  build. Source + STATUS + code committed (PDF held back); two v4 paper audits launched (audit 1 must check the blind-route proofs line by line).
+  build. Source + STATUS + code committed (PDF held back; db560640); two v4 paper audits launched: auditor 1 bc-e1778817… (the blind-route proofs line by line),
+  auditor 2 bc-2f0dabc8… (consistency, credits, literature, code).
 - N029 constructor C done (05:42 PT): **C^cov_n ≤ 1/κ_n < 2 for every n** (continuous average of maximal centred cubes + ray argument; Whitney discretisation),
   and a dimension-free level-set inequality for M_λ over every symmetric convex body ⟹ **ε*_K(n,p,1) > (p/(2(p−1)))^{1/p} − 1 for 1 < p < 2, all n, all K** (would
   answer Question (a) for p < 2). Coordinator re-derived the ray bound and γ_n(λ). Hostile C (bc-f06536f7…; with a serious novelty search) and blind C
