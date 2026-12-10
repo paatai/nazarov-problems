@@ -115,3 +115,9 @@ for general n [proved]; [numerical] no positive solution of the finite (𝒫_3) 
 with all variables positive ⟹ (𝒫_3) excluded); for n ≥ 4 the finite system does not close.
 Coordinator (19:51 PT): no audit commissioned yet; constructor D launched on Lemma F3 (certificate search). If F3 is proved, the n = 3 exclusion (Prop. 2.2 + F3)
 will be verified (hostile + blind) together with Props 2.3–2.4.
+
+## Coordinator's note after the Paper 94 v2 audits (2026-12-09 20:50 PT)
+The fourth sign-changing solution recorded above with ψ(0) = 28.5801478930871 (a double-precision value) is ψ(0) = 28.58014789312917 by the 40-digit
+script (N = 320 and 384 agree to 7·10⁻¹⁷; paper audit 2 of version 2). Both paper audits also found that Remark 6.5(c) of the paper (constructor B's
+Rem. 2.4 alternative with α₀ ∈ (0, 3/4)) used the conditional bound |K| ≤ |B³| in its last step; a convexity argument (F(0) = F(α₀) = F(3/4) = 0 for the
+convex F ⟹ F′(0) = 0, then the equality case of the Jensen inequality) removes the dependence. The verdict is unchanged.

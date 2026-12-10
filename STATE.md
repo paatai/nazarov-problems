@@ -830,6 +830,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Thm 6.17; Jacobian eigenvalue signs (−1)^k and condition number; Table 1 errors; rounding 0.4686/0.4389; S₃ digits; §9 rerun differences; Blaschke for d = 3;
   neutral wording for 2026 preprints). All five ‡ items correct; own solver reproduces S₁–S₄. Coordinator's provisional rulings: F1 convexity argument (‡);
   F5 variant B (neutral wording); F4 drop the condition number; F9, F10 applied; STATUS updated with the fixes. Awaiting audit 2.
+  Paper v2 audit 2 (20:50 PT): PASS WITH FIXES (11: abstract — sign-changing solutions numerical, L^p hypothesis; Thm G applied to Thm E needs continuous
+  positive ψ; eigenvalues πU, πW vs radii 2πU, 2πW; Blaschke; Rem. 6.5(c) convexity (same as audit 1); polynomial sentence needs rotational symmetry; Jacobian
+  signs; S₄ ψ(0) = 28.58014789312917; 'positivity essential in Thm F(b),(c)' unsupported; §9 rerun differences). All ‡ items verified independently.
+  Rulings: S₄ quoted to 11 digits (option B), record annotated; Rem. 6.5(c) convexity argument marked ‡; condition number dropped. Revision 1 by the v2 writer.
   remainders; endpoint-layer splitting, weighted bounds on (I − X*X)^(−1/2), endpoint-vanishing weights).
   Hostile B (20:50 PT): nothing fatal; Theorem B1 VALID WITH FIXES (S1: δ = 0.625 breaks (3.1) for n ≥ 4565 → δ = 0.62; corrected bounds give
   C < 3.3048); Lemmas 3.1–3.3, Prop B2 VALID; numerics corrected (switched bases 1.69 on I, C ≈ 1.50; S2: two-cluster GS for D ≥ 3n is 1.354 at
