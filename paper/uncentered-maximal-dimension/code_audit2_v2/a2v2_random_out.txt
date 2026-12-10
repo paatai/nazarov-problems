@@ -1,0 +1,6 @@
+{"mode": "inside", "seed": 11, "samples": 30000, "admissible": 11736, "violations": 0, "reduction_failures": 0, "off_lattice": 8165, "max_Phi": "-2.3986e-11", "argmax_corner_side_den": [1905, 0, 5, 997], "max_Phi_over_area": "-4.158676e-07", "max_Phi_over_area_in_units_2m20": -0.4360688357421373, "argmax_over_area_corner_side_den": [125811, 80783, 5261, 1024], "max_Phi_side_ge_1": "-9.6046e-07", "min_gap_to_lattice_max_side_ge_1": "0.0000e+00"}
+{"mode": "cross", "seed": 12, "samples": 30000, "admissible": 21189, "violations": 0, "reduction_failures": 0, "off_lattice": 15801, "max_Phi": "-9.3132e-10", "argmax_corner_side_den": [8190, 1279, 2, 64], "max_Phi_over_area": "-4.060499e-07", "max_Phi_over_area_in_units_2m20": -0.4257742304371164, "argmax_over_area_corner_side_den": [4608, 4096, 207, 64], "max_Phi_side_ge_1": "-1.1176e-06", "min_gap_to_lattice_max_side_ge_1": "0.0000e+00"}
+
+real	1m24.236s
+user	1m24.333s
+sys	0m1.012s

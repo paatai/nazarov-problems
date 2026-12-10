@@ -1,0 +1,13 @@
+F1a: old occurs 1x, on line 394: True; new occurs 0x
+F1b: old occurs 1x, on line 399: True; new occurs 0x
+F2a: old occurs 1x, on line 415: True; new occurs 0x
+F2b: old occurs 1x, on line 415: True; new occurs 0x
+F2c: old occurs 1x, on line 416: True; new occurs 0x
+F3: old occurs 1x, on line 418: True; new occurs 0x
+F4: old occurs 1x, on line 150: True; new occurs 0x
+F5: old occurs 1x, on line 202: True; new occurs 0x
+F6: old occurs 1x, on line 622: True; new occurs 0x
+F7: old occurs 1x, on line 423: True; new occurs 0x
+F8: old occurs 1x, on line 493: True; new occurs 0x
+all old strings unique and on the stated lines, no new string present: True
+fixed copy written to /tmp/n029_a2v2_fixtest2_1796868882/main.tex

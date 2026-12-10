@@ -1483,6 +1483,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   stays PARTIAL (stronger); YAML, sheet, NOTE, README updated; Paper 93 v2 writer launched.
   Paper 93 v2 writer done (17:15 PT, bc-2ee9fa2c…): 20 pp. (from 12); main.tex md5 d14b82cd…; coordinator rebuild in /tmp clean (20 pp., no warnings); hostile fixes m3/m4/m6/m7 not applied (B1/B7/B9 replaced by certificates and slicing); finite reduction labelled "known in substance"; new constants ‡, Thm D(d) †; Table 2 LP not rerun. Draft committed without main.pdf (v1 PDF stays until v2 is final); two version-2 paper audits launched.
   Paper v2 audits launched: auditor 1 bc-66f25810…, auditor 2 bc-4560ef2c… (reports AUDIT_paper_1_v2.md / AUDIT_paper_2_v2.md; each writes its own exact certificate verifier).
+  Paper v2 audit 2 (18:16 PT, bc-4560ef2c…): PASS WITH FIXES (8 text fixes F1–F8: Lemma 5.6(b) admissibility sentence; range of the §5.5 maxima; description of the
+  mutation/random tests; Thm D(b) restricted constant proved only ≥ 1/(1−9·10⁻⁶) (or add the limit argument S1); finite reduction 'new in this form; routine methods';
+  open range from 2¹⁹/698525 = 0.75056…; L integer; cross-reference C(e)). Own integer verifier: inside excess 1509153/2¹⁹ = 2.878480911, crossing 249785/2²⁰, 0 violations;
+  paper's checkers and three Table 2 entries reproduce. Coordinator: software names in §11 (Python, NumPy, SciPy, HiGHS) are open-source tools, not company/AI names — kept.
+  Awaiting audit 1; then revision 1 with both audits' fixes.
 - ad-regular-zbar-kernel (N053): blind C (bc-8ecd2c6f…) produced no file in 3 h → blind C2 (bc-b4d52eea…) launched with separate output files.
 - projection-body-fixed-points (N108) constructor B (bc-c1e62cc3…; launched 16:05 PT): Lemma S (strictly convex zonoids of revolution with ΠZ = diag(a,a,b)Z are
   ellipsoids), then Lemma M (mixed configurations).

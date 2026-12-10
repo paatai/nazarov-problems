@@ -1,0 +1,11 @@
+{"mode": "inside", "mutation": "+1 at (72,64)", "valid": false, "violations": 1, "first_violations": [["vertex", 72, 64, 1, 1, 1]], "max_Phi_side_ge_1": {"value": "136835/1051117748224", "decimal": "1.301805e-07", "at": "vertex P=(72,64) sigma=(1,1) m=1 theta*=125365/501212"}, "seconds": 29.75}
+{"mode": "inside", "mutation": "+3 at (73,65)", "valid": true, "violations": 0, "first_violations": [], "max_Phi_side_ge_1": {"value": "-45163/70074236928", "decimal": "-6.445022e-07", "at": "vertex P=(72,64) sigma=(1,1) m=1 theta*=25073/100242"}, "seconds": 30.02}
+{"mode": "inside", "mutation": "+2^20 at (0,0)", "valid": false, "violations": 379, "first_violations": [["theta1", 0, 0, 1, 1, 0], ["theta0", 0, 0, 1, 1, 1], ["theta1", 0, 0, 1, 1, 1], ["theta0", 0, 0, 1, 1, 2]], "max_Phi_side_ge_1": {"value": "1048575/1048576", "decimal": "9.999990e-01", "at": "theta=1 P=(0,0) sigma=(1,1) m=0"}, "seconds": 30.75}
+{"mode": "cross", "mutation": "+1 at (56,63)", "valid": false, "violations": 2, "first_violations": [["vertex", 56, 63, 1, 1, 1], ["vertex", 56, 64, 1, -1, 1]], "max_Phi_side_ge_1": {"value": "16261/342217457664", "decimal": "4.751657e-08", "at": "vertex P=(56,64) sigma=(1,-1) m=1 theta*=70421/163182"}, "seconds": 31.32}
+{"mode": "cross", "mutation": "+1 at (72,64)", "valid": true, "violations": 0, "first_violations": [], "max_Phi_side_ge_1": {"value": "-3343/19767230464", "decimal": "-1.691183e-07", "at": "vertex P=(72,64) sigma=(1,1) m=1 theta*=17404/37703"}, "seconds": 30.97}
+{"mode": "inside", "mutation": "w = 1 on V", "valid": true, "violations": 0, "first_violations": [], "max_Phi_side_ge_1": {"value": "0/1", "decimal": "0.000000e+00", "at": "theta=1 P=(0,0) sigma=(1,1) m=0"}, "seconds": 29.73}
+{"mode": "cross", "mutation": "w = 1 on V", "valid": true, "violations": 0, "first_violations": [], "max_Phi_side_ge_1": {"value": "0/1", "decimal": "0.000000e+00", "at": "theta=1 P=(0,0) sigma=(1,1) m=0"}, "seconds": 29.52}
+
+real	3m32.198s
+user	3m32.733s
+sys	0m0.120s

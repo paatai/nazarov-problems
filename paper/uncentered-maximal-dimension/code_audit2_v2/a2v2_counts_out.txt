@@ -1,0 +1,11 @@
+m<=128 open, meets open box (0,128)^2: 17809752
+m<=128 open, meets open box, leaving box: 16908288
+m<=128 Q_1 in [-129,257]^2: open: 52288872
+m<=128 Q_1 in [-129,257]^2: open, inside V: 65528
+m<=128 Q_1 in [-129,257]^2: open, in box, crossing a hole: 835936
+m<=128 Q_1 in [-129,257]^2: open, leaving box: 51387408
+m<=127 families with Q_1 meeting closed box: 19869440
+m<=127 open, Q_1 meets closed box: 17941848
+m<=127 theta=1 adm, Q_1 meets closed box: 18006332
+m<=127 theta=0 adm, Q_1 meets closed box: 17938732
+m<=127 open, meets open box: 17547608

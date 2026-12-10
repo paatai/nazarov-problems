@@ -1,0 +1,44 @@
+== inside certificate w: ../code/cert_inside_L128_g16_h1.txt
+  cells of V: 16382
+  max w on V: 4913403/1048576 = 4.685786   min w on V: 0/1 = 0.000000
+  |w-1| <= 0.02 on 7047 cells (strict <: 7047)
+  w < 1/2 on 450 cells, w <= 1/2 on 450
+  w > 3/2 on 332 cells, w >= 3/2 on 332
+  cells with w > 3/2 on the lines through the holes: 69 of 332
+  of the 40 largest cells, 36 lie on these lines; the 10 largest:
+     cell (77,63) w = 4913403/1048576 = 4.685786 on_line=True
+     cell (50,63) w = 4913003/1048576 = 4.685405 on_line=True
+     cell (43,63) w = 2317903/524288 = 4.421049 on_line=True
+     cell (84,63) w = 2314765/524288 = 4.415064 on_line=True
+     cell (72,67) w = 4239605/1048576 = 4.043202 on_line=True
+     cell (55,67) w = 4239127/1048576 = 4.042747 on_line=True
+     cell (69,63) w = 2045633/524288 = 3.901735 on_line=True
+     cell (58,63) w = 4091147/1048576 = 3.901622 on_line=True
+     cell (72,59) w = 906671/262144 = 3.458675 on_line=True
+     cell (55,59) w = 3626083/1048576 = 3.458102 on_line=True
+  cells with a vertex on dV: 524; max w there: 1048575/1048576 = 0.999999; all <= 1 - 2^-20: True
+  cells next to the holes (8-neighbours): ['0.324620', '0.324623', '0.324722', '0.324723', '0.569328', '0.569455', '0.656570', '0.656625', '0.760118', '0.760555', '0.905176', '0.905194', '0.955143', '0.955226', '0.966936', '0.966994']
+  symmetry x1 -> 128 - x1: cells with w != reflected: 14048; max |difference| = 245501/1048576 = 0.234128
+  (for comparison, x2 -> 128 - x2: cells differing 15566, max 4382605/1048576 = 4.179578)
+== crossing certificate f: ../code/cert_cross_L128_g16_h1.txt
+  cells of V: 16382
+  max w on V: 698525/524288 = 1.332331   min w on V: 161305/262144 = 0.615330
+  |w-1| <= 0.02 on 12969 cells (strict <: 12969)
+  w < 1/2 on 0 cells, w <= 1/2 on 0
+  w > 3/2 on 0 cells, w >= 3/2 on 0
+  cells with w > 3/2 on the lines through the holes: 0 of 0
+  of the 40 largest cells, 10 lie on these lines; the 10 largest:
+     cell (76,70) w = 698525/524288 = 1.332331 on_line=False
+     cell (51,70) w = 1396277/1048576 = 1.331594 on_line=False
+     cell (76,56) w = 43373/32768 = 1.323639 on_line=False
+     cell (51,56) w = 1387813/1048576 = 1.323522 on_line=False
+     cell (77,55) w = 1380909/1048576 = 1.316937 on_line=False
+     cell (50,55) w = 690057/524288 = 1.316179 on_line=False
+     cell (50,71) w = 1364559/1048576 = 1.301345 on_line=False
+     cell (65,63) w = 1358579/1048576 = 1.295642 on_line=True
+     cell (62,63) w = 679279/524288 = 1.295622 on_line=True
+     cell (77,71) w = 1355807/1048576 = 1.292998 on_line=False
+  cells with a vertex on dV: 524; max w there: 1048575/1048576 = 0.999999; all <= 1 - 2^-20: True
+  cells next to the holes (8-neighbours): ['0.932347', '0.932404', '0.936509', '0.936562', '0.948259', '0.948279', '0.952316', '0.952330', '0.985508', '0.985544', '0.992333', '0.992337', '0.993852', '0.993857', '0.993960', '0.993971']
+  symmetry x1 -> 128 - x1: cells with w != reflected: 14248; max |difference| = 37117/524288 = 0.070795
+  (for comparison, x2 -> 128 - x2: cells differing 15644, max 1040541/1048576 = 0.992337)

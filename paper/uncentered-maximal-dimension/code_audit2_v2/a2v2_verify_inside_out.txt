@@ -1,0 +1,58 @@
+{
+ "file": "../code/cert_inside_L128_g16_h1.txt",
+ "mode": "inside",
+ "header_mode": "inside",
+ "mask_equals_V_star": true,
+ "sum_w_int": 17180790338,
+ "integral": "8590395169/524288",
+ "excess": "1509153/524288",
+ "excess_decimal": "2.878480911255",
+ "relative_excess": "1.7570998115e-04",
+ "sides_ge_128_trivial": false,
+ "counts": {
+  "families": 78686920,
+  "open": 65528,
+  "theta1": 130012,
+  "theta0_m_ge1": 130012,
+  "open_and_vertex": 7313,
+  "violations": 0,
+  "adm_G_vs_M_mismatch": 0,
+  "open_not_constant": 0,
+  "closedness_failures": 0,
+  "lemma56_coeff_mismatch": 0
+ },
+ "counts_m_le_127": {
+  "open": 65528,
+  "theta1": 130012,
+  "theta0_m_ge1": 130012,
+  "open_and_vertex": 7313
+ },
+ "counts_m_le_128_open_categories": {
+  "open": 65528,
+  "open_inside": 65528,
+  "open_hole": 0,
+  "open_leaving_box": 0
+ },
+ "vertex_records": 7313,
+ "vertex_violations_exact_int": 0,
+ "violations_listed": [],
+ "max_Phi_side_ge_1": {
+  "value": "-865589/1051117748224",
+  "decimal": "-8.234938e-07",
+  "at": "vertex P=(72,64) sigma=(1,1) m=1 theta*=125365/501212"
+ },
+ "max_Phi_endpoints_side_ge_1": {
+  "value": "-1/1048576",
+  "decimal": "-9.536743e-07",
+  "at": "theta=1 P=(0,0) sigma=(1,1) m=0"
+ },
+ "max_Phi_interior_vertices": {
+  "value": "-865589/1051117748224",
+  "decimal": "-8.234938e-07",
+  "at": "vertex P=(72,64) sigma=(1,1) m=1 theta*=125365/501212"
+ },
+ "side_lt_1_max_cell_value_minus_1": "-1/1048576",
+ "valid": true,
+ "seconds": 30.94
+}
+wall time 31.026 s
