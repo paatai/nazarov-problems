@@ -1,0 +1,9 @@
+N = 7: Q: 87496 monomials, Q != 0: True, all coefficients integers >= 0: True | VERIFIED
+N = 8: Q: 169105 monomials, Q != 0: True, all coefficients integers >= 0: True | VERIFIED
+N = 9: Q: 305814 monomials, Q != 0: True, all coefficients integers >= 0: True | VERIFIED
+monomials supported on 1..7: 87496; Q^(9) = 2 Q^(8) - Q^(7) on all of them: True
+AFFINE PREDICTION CONFIRMED
+
+real	0m23.276s
+user	0m22.552s
+sys	0m0.724s

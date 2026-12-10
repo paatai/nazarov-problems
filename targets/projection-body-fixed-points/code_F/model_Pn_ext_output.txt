@@ -1,0 +1,30 @@
+=== python3 model_Pn_ext.py 6 1 4 3 2
+N = 6 (type P_7), seed 1, nZ = 4, nC = 3, nD = 2; p_l = [((15, -8, 0), 17), ((-16, 63, 0), 65), ((3, 4, 0), 5), ((39, -80, 0), 89), ((9, 40, 0), 41), ((12, -35, 0), 37)]; s_q = 5819, s = [Fraction(9860, 1), Fraction(96720, 1), Fraction(8410, 1), Fraction(174529, 1), Fraction(33087, 1), Fraction(16539, 1)]
+196 checks, 0 failures: ALL PASS
+=== python3 model_Pn_ext.py 6 2 5 3 2
+N = 6 (type P_7), seed 2, nZ = 5, nC = 3, nD = 2; p_l = [((13, 84, 0), 85), ((48, -55, 0), 73), ((-28, 45, 0), 53), ((-36, 77, 0), 85), ((9, 40, 0), 41), ((3, 4, 0), 5)]; s_q = 8779, s = [Fraction(130985, 1), Fraction(93878, 1), Fraction(37683, 1), Fraction(102255, 1), Fraction(31611, 1), Fraction(6100, 1)]
+196 checks, 0 failures: ALL PASS
+=== python3 model_Pn_ext.py 7 1 4 3 2
+N = 7 (type P_8), seed 1, nZ = 4, nC = 3, nD = 2; p_l = [((15, -8, 0), 17), ((-16, 63, 0), 65), ((3, 4, 0), 5), ((39, -80, 0), 89), ((9, 40, 0), 41), ((12, -35, 0), 37), ((7, 24, 0), 25)]; s_q = 5990, s = [Fraction(29257, 1), Fraction(57265, 1), Fraction(8385, 1), Fraction(147384, 1), Fraction(50225, 1), Fraction(39368, 1), Fraction(30975, 1)]
+239 checks, 0 failures: ALL PASS
+=== python3 model_Pn_ext.py 8 1 3 3 2
+N = 8 (type P_9), seed 1, nZ = 3, nC = 3, nD = 2; p_l = [((15, -8, 0), 17), ((-16, 63, 0), 65), ((3, 4, 0), 5), ((39, -80, 0), 89), ((9, 40, 0), 41), ((12, -35, 0), 37), ((7, 24, 0), 25), ((33, -56, 0), 65)]; s_q = 5990, s = [Fraction(29257, 1), Fraction(57265, 1), Fraction(8385, 1), Fraction(147384, 1), Fraction(50225, 1), Fraction(39368, 1), Fraction(30975, 1), Fraction(123435, 1)]
+286 checks, 0 failures: ALL PASS
+=== python3 model_Pn_ext.py 10 1 3 3 2
+N = 10 (type P_11), seed 1, nZ = 3, nC = 3, nD = 2; p_l = [((15, -8, 0), 17), ((-16, 63, 0), 65), ((3, 4, 0), 5), ((39, -80, 0), 89), ((9, 40, 0), 41), ((12, -35, 0), 37), ((7, 24, 0), 25), ((33, -56, 0), 65), ((-28, 45, 0), 53), ((48, -55, 0), 73)]; s_q = 7485, s = [Fraction(13277, 1), Fraction(91195, 1), Fraction(6110, 1), Fraction(172037, 1), Fraction(50594, 1), Fraction(37185, 1), Fraction(35150, 1), Fraction(126555, 1), Fraction(14310, 1), Fraction(86359, 1)]
+392 checks, 0 failures: ALL PASS
+=== python3 model_Pn_ext.py 10 2 4 3 3
+N = 10 (type P_11), seed 2, nZ = 4, nC = 3, nD = 3; p_l = [((13, 84, 0), 85), ((48, -55, 0), 73), ((-28, 45, 0), 53), ((-36, 77, 0), 85), ((9, 40, 0), 41), ((3, 4, 0), 5), ((33, -56, 0), 65), ((7, 24, 0), 25), ((11, 60, 0), 61), ((-20, -21, 0), 29)]; s_q = 7535, s = [Fraction(69785, 1), Fraction(134028, 1), Fraction(87238, 1), Fraction(161670, 1), Fraction(50512, 1), Fraction(6755, 1), Fraction(81900, 1), Fraction(30975, 1), Fraction(93574, 1), Fraction(42369, 1)]
+392 checks, 0 failures: ALL PASS
+=== python3 model_Pn_ext.py 12 1 3 2 2
+N = 12 (type P_13), seed 1, nZ = 3, nC = 2, nD = 2; p_l = [((15, -8, 0), 17), ((-16, 63, 0), 65), ((3, 4, 0), 5), ((39, -80, 0), 89), ((9, 40, 0), 41), ((12, -35, 0), 37), ((7, 24, 0), 25), ((33, -56, 0), 65), ((-28, 45, 0), 53), ((48, -55, 0), 73), ((65, 72, 0), 97), ((-5, 12, 0), 13)]; s_q = 8222, s = [Fraction(23902, 1), Fraction(126555, 1), Fraction(1350, 1), Fraction(105287, 1), Fraction(28577, 1), Fraction(63751, 1), Fraction(45825, 1), Fraction(66755, 1), Fraction(55544, 1), Fraction(113953, 1), Fraction(53738, 1), Fraction(12363, 1)]
+514 checks, 0 failures: ALL PASS
+=== python3 model_Pn_ext.py 14 1 3 2 2
+N = 14 (type P_15), seed 1, nZ = 3, nC = 2, nD = 2; p_l = [((15, -8, 0), 17), ((-16, 63, 0), 65), ((3, 4, 0), 5), ((39, -80, 0), 89), ((9, 40, 0), 41), ((12, -35, 0), 37), ((7, 24, 0), 25), ((33, -56, 0), 65), ((-28, 45, 0), 53), ((48, -55, 0), 73), ((65, 72, 0), 97), ((-5, 12, 0), 13), ((13, 84, 0), 85), ((-36, 77, 0), 85)]; s_q = 8394, s = [Fraction(26537, 1), Fraction(36010, 1), Fraction(4755, 1), Fraction(117747, 1), Fraction(67199, 1), Fraction(66156, 1), Fraction(39525, 1), Fraction(111215, 1), Fraction(51251, 1), Fraction(27521, 1), Fraction(106506, 1), Fraction(20267, 1), Fraction(105485, 1), Fraction(35785, 1)]
+652 checks, 0 failures: ALL PASS
+=== python3 model_Pn_ext.py 16 1 3 2 2
+N = 16 (type P_17), seed 1, nZ = 3, nC = 2, nD = 2; p_l = [((15, -8, 0), 17), ((-16, 63, 0), 65), ((3, 4, 0), 5), ((39, -80, 0), 89), ((9, 40, 0), 41), ((12, -35, 0), 37), ((7, 24, 0), 25), ((33, -56, 0), 65), ((-28, 45, 0), 53), ((48, -55, 0), 73), ((65, 72, 0), 97), ((-5, 12, 0), 13), ((13, 84, 0), 85), ((-36, 77, 0), 85), ((11, 60, 0), 61), ((-20, -21, 0), 29)]; s_q = 9165, s = [Fraction(7157, 1), Fraction(116610, 1), Fraction(2675, 1), Fraction(112674, 1), Fraction(78720, 1), Fraction(37185, 1), Fraction(23950, 1), Fraction(78130, 1), Fraction(90100, 1), Fraction(18980, 1), Fraction(112617, 1), Fraction(3757, 1), Fraction(70635, 1), Fraction(139400, 1), Fraction(118157, 1), Fraction(42311, 1)]
+806 checks, 0 failures: ALL PASS
+=== python3 model_Pn_ext.py 16 2 4 3 2
+N = 16 (type P_17), seed 2, nZ = 4, nC = 3, nD = 2; p_l = [((13, 84, 0), 85), ((48, -55, 0), 73), ((-28, 45, 0), 53), ((-36, 77, 0), 85), ((9, 40, 0), 41), ((3, 4, 0), 5), ((33, -56, 0), 65), ((7, 24, 0), 25), ((11, 60, 0), 61), ((-20, -21, 0), 29), ((-16, 63, 0), 65), ((15, -8, 0), 17), ((12, -35, 0), 37), ((39, -80, 0), 89), ((65, 72, 0), 97), ((-5, 12, 0), 13)]; s_q = 9605, s = [Fraction(107100, 1), Fraction(90447, 1), Fraction(81302, 1), Fraction(124185, 1), Fraction(57564, 1), Fraction(5160, 1), Fraction(54470, 1), Fraction(42400, 1), Fraction(38125, 1), Fraction(34829, 1), Fraction(81120, 1), Fraction(16150, 1), Fraction(59237, 1), Fraction(131364, 1), Fraction(34338, 1), Fraction(23478, 1)]
+806 checks, 0 failures: ALL PASS

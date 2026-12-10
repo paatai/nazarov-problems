@@ -206,3 +206,21 @@ convex or a linear image of a prism C × [−1,1]**; for Π²K = cK alone, the e
 (𝒫₅) slice certificates are evidence on slices only. Apply the hostile's minor fixes F1–F8 and state (H) (planar summands strictly convex). **N108 stays PARTIAL
 (stronger).** Open: (𝒫_n), n ≥ 5 (a closed finite system; exact certificates on five slices for n = 5), Lemma S, infinitely many atoms, the full classification. Paper 94
 version 3 (with the (𝒫₃) and (𝒫₄) exclusions).
+
+## Sixth pass (constructor F, finished 2026-12-10 02:00 PT; `constructor_F.md`, 368 lines) — UNAUDITED
+Claims: §1 the (𝒫_n) κ-system with the θ_lm = |p_l × p_m| treated as INDEPENDENT positive variables (Z^(2+N) grading; S_N symmetry; Ptolemy/normal form/u not used);
+**Theorem 2.1/3.1: (𝒫₅) excluded for all masses and all configurations** (`code_F/cert_P5_free_homog.json`, masses variables; `cert_P5_free.json`, masses 1;
+Q with 2208 monomials, nonnegative integer coefficients); §4 separate exact certificates for each n = 5..9 (`cert_P5_orbit.json` … `cert_P9_orbit.json`);
+**§5 one uniform certificate for every n ≥ 3** (`cert_uniform.json`, 143 orbit multipliers, the same for all n): Lemma 5.1 (locality: deleting the index-N variables maps
+the N-line residuals to the (N−1)-line residuals; every residual monomial has ≤ 4 indices; S_N symmetry), Lemma 5.2 (affine dependence: Q^(N)[M] = A_M + (N − k)B_M for a
+monomial M with k distinct indices), **Theorem 5.3** (Q^(N) is a nonzero polynomial with nonnegative integer coefficients for every N ≥ 2: direct exact verification for
+N = 2..8 (and 9), and for N ≥ 7 via Q^(7) ≥ 0, Q^(8) − Q^(7) ≥ 0 on monomials with ≤ 6 indices (`check_uniform.py`)), **Theorem 5.4: no convex body of type (𝒫_n), n ≥ 3,
+satisfies Π²K = cK** (modulo the matching system for general n: C Lemma 4.1, D §6, E §1.2, derived uniformly in n; hostile E's exact model checked n ≤ 6, F reran it for
+n = 7..17), **Corollary 5.5 (Lemma M): every solution of ΠK = TK in ℝ³ whose generating measure has finitely many atoms is strictly convex or a linear image of a prism**.
+Coordinator's rerun of `verify_all_F.py`: all certificates VERIFIED (uniform instances N = 2..8), check_uniform ALL PASS, affine prediction for N = 9 confirmed; the two
+cross-checks importing sibling code pass when run with the sibling folders present.
+
+## Launched (2026-12-10 02:03 PT)
+- Hostile audit F (bc-a7e8e1c7…) → `audit_hostile_F.md` (code in `code_hostile_F/`).
+- Blind reconstruction F, level 1 (`blind_statements_F.md`: R1 the general (𝒫_n) system for every n, R2 (𝒫₅) with θ free, R3 the uniform certificate and the
+  affine/locality argument, R4 Lemma M; bc-f6bc9ffe…) → `blind_reconstruction_F.md` (code in `code_blind_F/`).

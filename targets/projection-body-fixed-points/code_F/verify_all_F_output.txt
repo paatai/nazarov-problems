@@ -1,0 +1,25 @@
+cert_P5_free.json: Q: 2208 monomials, Q != 0: True, all coefficients integers >= 0: True; by degree {2: 4, 3: 542, 4: 1374, 5: 252, 6: 36} | VERIFIED
+cert_P5_free_homog.json: Q: 2208 monomials, Q != 0: True, all coefficients integers >= 0: True; by degree {8: 80, 9: 344, 10: 704, 11: 684, 12: 396} | VERIFIED
+cert_P5_orbit.json: Q: 7632 monomials, Q != 0: True, all coefficients integers >= 0: True; by degree {2: 48, 3: 1236, 4: 3756, 5: 2352, 6: 240} | VERIFIED
+cert_P6_orbit.json: Q: 13992 monomials, Q != 0: True, all coefficients integers >= 0: True; by degree {2: 120, 3: 2710, 4: 8472, 5: 2540, 6: 150} | VERIFIED
+cert_P7_orbit.json: Q: 13527 monomials, Q != 0: True, all coefficients integers >= 0: True; by degree {3: 2769, 4: 9588, 5: 1170} | VERIFIED
+cert_P8_orbit.json: Q: 55093 monomials, Q != 0: True, all coefficients integers >= 0: True; by degree {2: 322, 3: 8681, 4: 33868, 5: 11781, 6: 441} | VERIFIED
+cert_P9_orbit.json: Q: 63904 monomials, Q != 0: True, all coefficients integers >= 0: True; by degree {3: 8476, 4: 55092, 5: 336} | VERIFIED
+cert_uniform.json instantiated for N = 2 lines (n = 3): Q: 481 monomials, Q != 0: True, all coefficients integers >= 0: True; by degree {2: 12, 3: 134, 4: 268, 5: 64, 6: 3} | VERIFIED
+cert_uniform.json instantiated for N = 3 lines (n = 4): Q: 2040 monomials, Q != 0: True, all coefficients integers >= 0: True; by degree {2: 27, 3: 433, 4: 1169, 5: 384, 6: 27} | VERIFIED
+cert_uniform.json instantiated for N = 4 lines (n = 5): Q: 6634 monomials, Q != 0: True, all coefficients integers >= 0: True; by degree {2: 56, 3: 1178, 4: 3858, 5: 1452, 6: 90} | VERIFIED
+cert_uniform.json instantiated for N = 5 lines (n = 6): Q: 17833 monomials, Q != 0: True, all coefficients integers >= 0: True; by degree {2: 105, 3: 2771, 4: 10537, 5: 4210, 6: 210} | VERIFIED
+cert_uniform.json instantiated for N = 6 lines (n = 7): Q: 41661 monomials, Q != 0: True, all coefficients integers >= 0: True; by degree {2: 180, 3: 5797, 4: 25079, 5: 10200, 6: 405} | VERIFIED
+cert_uniform.json instantiated for N = 7 lines (n = 8): Q: 87496 monomials, Q != 0: True, all coefficients integers >= 0: True; by degree {2: 287, 3: 11054, 4: 53748, 5: 21714, 6: 693} | VERIFIED
+cert_uniform.json instantiated for N = 8 lines (n = 9): Q: 169105 monomials, Q != 0: True, all coefficients integers >= 0: True; by degree {2: 432, 3: 19583, 4: 106054, 5: 41944, 6: 1092} | VERIFIED
+check_sysF.py: ALL CHECKS PASS
+crosscheck_F.py: ALL CROSS-CHECKS PASS
+crosscheck_general.py: ALL GENERAL CHECKS PASS
+check_uniform.py: ALL UNIFORM CHECKS PASS
+check_affine_N9.py: AFFINE PREDICTION CONFIRMED
+ALL F VERIFICATIONS PASS
+
+real	1m16.892s
+user	1m14.884s
+sys	0m1.915s
+DONE

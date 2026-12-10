@@ -855,6 +855,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   no (𝒫₄) fixed point; fixed points with ≤ 4 atoms are strictly convex or prisms; AUDIT verdict, NOTE T6–T7, YAML, sheet (vii), README updated; Paper 94 v3 writer
   launched (resumed v2 writer).
   Constructor F launched (01:01 PT, bc-3ceca5d3…): exclude (𝒫₅) with u and masses free (parametric certificate in u; V₄ symmetry).
+  Constructor F done (02:00 PT; unaudited): **(𝒫₅) excluded** (θ_lm as independent variables, masses free) and **one uniform certificate excludes (𝒫_n) for every n ≥ 3**
+  (locality + affine dependence on n; direct checks N = 2..9) ⟹ **Lemma M: fixed points ΠK = TK with finitely many atoms are strictly convex or prisms**;
+  coordinator's rerun: ALL certificates and checks pass. Hostile F (bc-a7e8e1c7…) and blind F (bc-f6bc9ffe…) launched (02:04 PT).
   Paper 94 v3 written (01:43 PT): 36 pp. (from 28); main.tex f804f3f2…, main.pdf 93b62e65…; new Theorem A′ ((𝒫₃), (𝒫₄) excluded; ≤ 4 atoms ⟹ strictly convex or
   prism, for ΠK = TK), Lemma M for n ≥ 5, certificates and verifiers in code/; flagged: typeset systems checked by hand/writer script, † and ‡ items, a DOI digit.
   Source + STATUS + code committed (PDF held back); two v3 paper audits launched: auditor 1 bc-cd2a22d3…, auditor 2 bc-6f5da4fc… (AUDIT_paper_*_v3.md).

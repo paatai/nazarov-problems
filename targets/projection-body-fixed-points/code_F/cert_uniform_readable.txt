@@ -1,0 +1,162 @@
+uniform (P_n) certificate (free thetas, masses 1): the same S_N-orbit multipliers for every N = n - 1 >= 2 (direct check N <= 8, all N by check_uniform.py); variables listed for N = 5 (indices 1..5)
+variables (indices 1..5 stand for any distinct indices): k0 k1 k2 k3 k4 k5 a0 d0 x1 x2 x3 x4 x5 y1 y2 y3 y4 y5 z3 a1 a2 a3 a4 a5 w1 w2 w3 w4 w5 v1 v2 v3 v4 v5 e1 e2 e3 e4 e5 t12 t13 t14 t15 t23 t24 t25 t34 t35 t45
+masses = 1; t_lm = |p_l x p_m| as independent variables; lambda_r = sum over the lines below for residual r and all relabellings
+
+[C]  (23 entries)
+  C1       -192 * t12
+  C1        -40 * e1
+  C1       -448 * y1
+  C1       -192 * v2*t12
+  C1       +192 * v1*t12
+  C1        -96 * w2*t12
+  C1       -288 * w1*t12
+  C1        -48 * a2*t12
+  C1        +24 * a1*t23
+  C1        +48 * a1*t12
+  C1        -64 * y1*v1
+  C1       -384 * y1*w1
+  C1        +24 * x2*a1
+  C1       +192 * x1*v1
+  C1       -192 * x1*w1
+  C1        +48 * x1*a1
+  C1        +24 * k1*v1
+  C1        +16 * k0*x1
+  C1       +224 * w2*v1*t12
+  C1       -288 * w1*v2*t12
+  C1       -192 * w1*w2*t12
+  C1        -48 * a2*w1*t12
+  C1        +48 * a1*w2*t12
+
+[At0]  (8 entries)
+  At0       +96 * t12
+  At0       +96 * y1
+  At0       +48 * x1
+  At0       -12 * a0
+  At0       +96 * w1*t12
+  At0       +96 * y1*w1
+  At0       +96 * x1*w1
+  At0       +96 * w1*w2*t12
+
+[At]  (17 entries)
+  At1       -48 * t12
+  At1       -16 * e1
+  At1       -72 * y1
+  At1       -48 * v2*t12
+  At1       +24 * v1*t12
+  At1       -24 * w2*t12
+  At1       -12 * a2*t12
+  At1        -6 * a1*t12
+  At1       -24 * y1*v1
+  At1        -6 * y1*a1
+  At1       +16 * x1*v1
+  At1       -12 * x1*a1
+  At1        +6 * k1*v1
+  At1        -3 * k1*a1
+  At1       +12 * k0*x1
+  At1       -24 * w2*v1*t12
+  At1       -12 * a1*w2*t12
+
+[L0_]  (36 entries)
+  L0_1     -256 * t23
+  L0_1     -768 * t12
+  L0_1     +160 * e1
+  L0_1     +256 * y1
+  L0_1     -256 * x2
+  L0_1     -768 * x1
+  L0_1     -256 * a0
+  L0_1     -128 * k1
+  L0_1     -256 * v1*t23
+  L0_1     -768 * v1*t12
+  L0_1     +256 * w2*t12
+  L0_1     -128 * w1*t12
+  L0_1      -96 * a2*t23
+  L0_1     +160 * a2*t12
+  L0_1      -96 * a1*t23
+  L0_1     -128 * a1*t12
+  L0_1     +128 * z3*t23
+  L0_1     +256 * y1*v1
+  L0_1     +256 * y1*w1
+  L0_1      +64 * y1*a1
+  L0_1      +96 * x2*a1
+  L0_1     +128 * x2*z3
+  L0_1     -768 * x1*v1
+  L0_1     -128 * x1*w1
+  L0_1      -32 * x1*a1
+  L0_1      -96 * k1*v1
+  L0_1     -128 * k1*w1
+  L0_1      -32 * k1*a1
+  L0_1      -64 * k0*t23
+  L0_1      -64 * k0*t12
+  L0_1      -64 * k0*x2
+  L0_1      -64 * k0*x1
+  L0_1      -40 * k0*a0
+  L0_1     +256 * w2*v1*t12
+  L0_1     +256 * w1*w2*t12
+  L0_1      +64 * a1*w2*t12
+
+[Lp]  (25 entries)
+  Lp1     -1152 * t12
+  Lp1     -1536 * y1
+  Lp1     -1920 * x1
+  Lp1     -1152 * v2*t12
+  Lp1      -768 * v1*t12
+  Lp1      -384 * w2*t12
+  Lp1     -1152 * w1*t12
+  Lp1       -96 * a2*t12
+  Lp1       -96 * a1*t23
+  Lp1      -288 * a1*t12
+  Lp1     -1536 * y1*v1
+  Lp1     -1536 * y1*w1
+  Lp1      -384 * y1*a1
+  Lp1     -1536 * x1*v1
+  Lp1     -1536 * x1*w1
+  Lp1      -384 * x1*a1
+  Lp1      -768 * v1*v2*t12
+  Lp1      -384 * w2*v1*t12
+  Lp1     -1152 * w1*v2*t12
+  Lp1      -768 * w1*w2*t12
+  Lp1      -128 * a2*v1*t12
+  Lp1      -192 * a2*w1*t12
+  Lp1      -256 * a1*v2*t12
+  Lp1      -192 * a1*w2*t12
+  Lp1       -48 * a1*a2*t12
+
+[Le]  (27 entries)
+  Le1      +384 * t12
+  Le1       +96 * e1
+  Le1      +896 * y1
+  Le1      +640 * x2
+  Le1      +512 * x1
+  Le1      +384 * v1*t12
+  Le1      +384 * w1*t23
+  Le1      +384 * w1*t12
+  Le1       +96 * a2*t23
+  Le1       +96 * a2*t12
+  Le1      +192 * a1*t23
+  Le1      +192 * a1*t12
+  Le1      +128 * y1*v1
+  Le1       +96 * y1*a1
+  Le1      +384 * x2*w1
+  Le1      +512 * x1*v1
+  Le1      +512 * x1*w1
+  Le1      +384 * x1*a1
+  Le1       +96 * a0*w1
+  Le1       +48 * k1*a1
+  Le1       -96 * k0*t23
+  Le1       -96 * k0*t12
+  Le1       -96 * k0*x2
+  Le1      -128 * k0*x1
+  Le1      +128 * w2*v1*t12
+  Le1       -64 * a2*w1*t12
+  Le1      +192 * a1*w2*t12
+
+[D0]  (3 entries)
+  D0        -48 * t12
+  D0        -48 * x1
+  D0        -12 * a0
+
+[D]  (4 entries)
+  D1        -72 * 1
+  D1        -72 * v1
+  D1        -48 * w1
+  D1        -12 * a1
