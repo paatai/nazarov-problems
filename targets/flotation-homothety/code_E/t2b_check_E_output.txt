@@ -1,0 +1,9 @@
+lam=0.00500 c=0: kernel L1 = 1.88, Carlson (|phi||phi'|)^1/2 = 2.80, |phi|=2.272 |phi'|=3.454
+lam=0.00500 c=2: kernel L1 = 1025.56, Carlson (|phi||phi'|)^1/2 = 1408.56, |phi|=255.996 |phi'|=7750.257
+lam=0.00500: N0=19, max_{|k|>N0} 1/|m_k| = 500.3 (single-frequency lower bound for C_L)
+lam=0.00250 c=0: kernel L1 = 1.91, Carlson (|phi||phi'|)^1/2 = 2.80, |phi|=2.272 |phi'|=3.454
+lam=0.00250 c=2: kernel L1 = 1181.29, Carlson (|phi||phi'|)^1/2 = 1387.38, |phi|=253.416 |phi'|=7595.546
+lam=0.00250: N0=37, max_{|k|>N0} 1/|m_k| = 667.0 (single-frequency lower bound for C_L)
+lam=0.00125 c=0: kernel L1 = 1.92, Carlson (|phi||phi'|)^1/2 = 2.80, |phi|=2.272 |phi'|=3.454
+lam=0.00125 c=2: kernel L1 = 1150.29, Carlson (|phi||phi'|)^1/2 = 1382.23, |phi|=252.783 |phi'|=7558.135
+lam=0.00125: N0=73, max_{|k|>N0} 1/|m_k| = 702.1 (single-frequency lower bound for C_L)

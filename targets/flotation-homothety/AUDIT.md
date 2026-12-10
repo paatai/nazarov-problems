@@ -123,3 +123,17 @@ known at each fixed D from ANRSY's C⁰ rigidity; new are the explicit sizes and
 of (E3), (E4) with the sharp order λ; and the obstruction showing that a uniform C³ (or C²) result must use the equation at frequencies ≳ 1/λ.
 NEW AS FAR AS WE CAN TELL (incremental). Uniform C³ rigidity remains conditional on a tame cubic-remainder estimate. **N123 stays PARTIAL
 (stronger).** Not added to the paper in the time available (the final paper is version 3); recorded on the problem sheet.
+
+## Fifth pass (constructor E, finished 2026-12-10 03:44 PT; `constructor_E.md`, 650 lines, md5 0d6998a42ca36030e8cab710408c4821) — UNAUDITED
+Claims (all [proved], constants interval-certified in `code_E/constants_E.py`, λ₀ = 2/5): Lemma E.1 (key identity: R(β₊(θ,u)) = u² + b², 𝒢 = ½[R∘β₊(u) − R∘β₊(−u)],
+Φ_λ′ = ½ℓ(θ,u₁)h′ + [R(τ⁺) − R(τ⁻)]/(4λ), R = h² + h′²), Lemma E.2 (endpoint maps); **Theorem E.3 = (T2a′) = prob:tame**: ‖N_λ(f)‴‖ ≤ (3.7252 d₁d₃ + 4.1626 d₂²)/λ
++ 5.5059 d₁d₃, C_N ≤ 5.9276; **Prop. E.4 = (T2b)**: ‖G‖ ≤ C_L(κ)‖L_λG‖ for G without modes |k| ≤ ⌈κ/λ⌉, λ ≤ sin(κ/16), C_L ≈ 37κ⁻², C_L(0.091) ≤ 4478.3 (Neumann
+series + Bohr–Favard above |k|β₀ = 3; band classes k ≡ 0, 2 mod 4, Poisson summation, Carlson inequality); **Prop. E.5 = (T1)** (two-scale, any split):
+d₂ ≤ 2.2200λ²‖ϱ_<″‖ + 7.5917λ‖ϱ_>′‖ + 179.50λ²d₃ + 14.761λd₁d₂; **Theorem E.6 = Theorem D.12 (uniform C³ local rigidity)**: (a) normalised solutions with
+‖f‖_C³ ≤ 2.29·10⁻⁷, λ ≤ 2/5, are the disc; (b) K^D = λK, D ∈ (7/18, ½), ‖h_AK − 1‖_C³ < 1.87·10⁻⁹ ⟹ ellipse, uniformly in D (the paper's C⁴ theorem with C³).
+Uses the paper's set-up lemmas and the verified fourth-pass Lemmas D.2–D.4, Prop. D.7, Thm D.8. Numerics: ratios to the proved bounds ≤ 0.97.
+
+## Launched (2026-12-10 03:50 PT)
+- Hostile audit E (bc-a86d351b…) → `audit_hostile_E.md` (code in `code_hostile_E/`).
+- Blind reconstruction E, level 1 (`blind_statements_E.md`: R1 key identity, R2 tame remainder, R3 high-frequency inversion, R4 two-scale step, R5 uniform C³
+  rigidity; bc-bad606f5…) → `blind_reconstruction_E.md` (code in `code_blind_E/`).
