@@ -100,3 +100,14 @@ exact order γ^{1/4}, at every radius (Problem prob:radial)**, independent of co
 (both passes, by exact/Brownian scaling). Owner directive: constants are not pursued further. Paper erratum for version 3: the [numerical] remark 'sup √y p₁ ≤ 0.1962'
 is false (≥ 0.19947). Required fixes: hostile C §9 (13 minor). Novelty: the index-uniform conj:F bound and the γ^{1/4} radial bound NEW AS FAR AS WE CAN TELL; the
 mixture formula KNOWN. **N178 stays PARTIAL (stronger).** Open: non-radial data; the two-sided form outside the regime; whether log γ is needed. Paper version 3 writer launched.
+
+## Fourth pass (constructor D, finished 2026-12-10 05:56 PT; `constructor_D.md`, 246 lines, md5 191c82714c3d1b388755ccfe7227ad49) — UNAUDITED
+Target (coordinator's task): the non-radial exponent β of N(γ,1). **Correction by the constructor: the task's goal γ^{1/4} for all data is false — the first pass's
+verified Theorem A1 already gives β ≥ 1/2 for general (point-like) data** (the coordinator's task statement wrongly listed only β ≥ β_rad = 1/4). Claims [proved]:
+Lemma 2.1 (skew product; standard); **Theorem D1** (p_t(x,y) ≤ (1/2π)E[ϑ(A_s)D_{t−s}(R_s,|y|)] ≤ κ_γ(12.2 + 1.78|x|/√s), γ ≥ 100, t ≥ s + 1; uses C's Theorem 5.1);
+**Corollary D1′** (data in B_ρ: ≤ κ_γ(12.2 + 1.78ρ), the radial order γ^{1/4} in any fixed ball); **Theorem D2 (all data, γ ≥ 100, t ≥ 2: ‖P_t‖_{1→∞} ≤ 10³γ^{3/4})**,
+hence 1/2 ≤ β_2 ≤ 3/4 for N(γ,2) (the source: ≤ Cγ). [conditional] N(γ,1) ≲ γ^{3/4} (C's Theorem 5.1 at time 1/2); Q2(b): log γ coefficient 3/(2c) (general data),
+1/(2c) (data in a ball) via Remark rem:route — cannot remove log γ for general data; ‖P_t‖ ≲ γ^{1/2}log γ for t ≥ 3 given the missing lemma (M2D) (integrated
+short-time bound from a circle). [failed] reversibility + Cauchy–Schwarz alone; D1 at short times. No numerics.
+Coordinator (06:00 PT): item 0 checked against the first-pass verdict (lower bound ≳ γ^{1/2}/T at times near T, 1 ≤ T ≤ 10⁻⁴γ^{1/2}). Hostile audit D and blind
+reconstruction D (level 1, `blind_statements_D.md`: R1–R5, any absolute constants) launched.
