@@ -118,19 +118,20 @@ for a measurable $c$ with $|1-c|\le k|1+c|$ a.e.\ and $\operatorname{Re}\partial
 B\nu(z_0)=\sum_{a\in Z(G)\setminus\{z_0\}}\overline{\bigl(P(a)-P(z_0)\bigr)}\,\operatorname*{Res}_{w=a}\frac1{G(w)(w-z_0)^2};
 \]
 it is the first-order term in $b$ of $\partial_zh$ for the principal solution of $h_{\bar z}=b\,\nu\mathbf 1_D\,h_z$. For the ring with a gap, $G_N(w)=(w^N-1)/(w-1)$ and $\nu_N=\overline{G_N}/G_N$, one gets $B\nu_N(1)=1-H_N$ and $B\nu_N(0)=\frac1N-\frac1{N-1}$, $H_N=\sum_{j\le N}1/j$; so the first-order distortion is unbounded and grows like $\log N$.
+\item[(5)] \emph{The one-sided bound also fails for the NPS map} (second pass). The local scale factor $\lambda_\delta=\delta^{-1}\max_{|z-z^*|\le\delta}|h_\delta(z)-h_\delta(z^*)|$ of the NPS map is bounded below by a positive constant uniformly in the number $N$ of zeros, the phase and small $\delta$, with no assumption on the derivative: near $z^*$ the Beltrami coefficient is that of the model map of (3) up to an error $O(\delta/r+r)$ uniform in $N$, and the errors are summable over dyadic scales. Consequently, for every $L$ there are $N$ and a phase for which $|Dh_\delta|\le L$ fails for all small $\delta$: the NPS construction does not give the one-sided Lipschitz bound (Q2-Lip).
 \end{itemize}
 
 \emph{Proof in brief.} (2): write $U=\operatorname{Re}W$ with $W$ holomorphic; then $W\circ h=u+i\tilde v$ with $\tilde v_{\bar z}=ic\,\overline{u_z}$, and the Beltrami equation of $W\circ h$ reads $(1-c)\,\overline{u_z}=\mu_h(1+\bar c)\,u_z$; the converse uses the Poincar\'e lemma and the measurable Riemann mapping theorem. (3): explicit formulas; for instance $h^{k+1}=z^{k+1}+b\bar z^{k+1}$ gives $h_z=(z/h)^k$, and the plane-wave solution is a shear $z+\eta(\operatorname{Im}z)$ after a rotation. (4): Green's formula and residues; the ring values are sums over roots of unity. (1): blow up at a point $z^*$ with $\varphi(z^*)\ne1$: explicit solutions of $\Delta F+\lambda F=0$ whose rescalings $F(z^*+\delta\zeta)$ tend to $\operatorname{Re}\sum_{j\le N}e^{i\alpha}\zeta^j/j$ turn uniformly bi-Lipschitz NPS maps into uniformly bi-Lipschitz solutions of $h_{\bar z}=\beta e^{i\gamma}\nu_N\,h_z$ with $\beta=|m(z^*)|\ne0$, for every $\gamma$; the holomorphic dependence on the amplitude and Schwarz's lemma bound the first-order term $B\nu_N(1)-B\nu_N(0)$ by a constant depending on $L$ and $\beta$, which contradicts (4) for large $N$. The blind reconstruction proved (1) independently by a soft argument (Runge polynomials approximating $1/(1-w)$ force a radial stretch, which is not bi-Lipschitz).
 
-\emph{Credit.} The similarity principle behind (2) and the models (3) are known in substance (the first model is the local Teichm\"uller map). New as far as we can tell: the parametrization (2) of all admissible maps, the residue formula and the ring computation (4), and the failure (1) for the NPS map.
+\emph{Credit.} The similarity principle behind (2) and the models (3) are known in substance (the first model is the local Teichm\"uller map). New as far as we can tell: the parametrization (2) of all admissible maps, the residue formula and the ring computation (4), and the failures (1) and (5) for the NPS map.
 
-\noindent\emph{Still open:} (Q2-int), i.e.\ whether a different choice of the free amplitude in (2) gives a uniformly bi-Lipschitz map; and (Q2-Lip) for the NPS map, which would already remove the factor $\sqrt{\log\log\lambda}$ in \cite[Theorems~1.4 and 3.2]{NPS}. A single blow-up as in (1) cannot disprove (Q2-int), since the amplitude can be made to vanish at any one point; the smallest missing lemma is a lower bound on the local scale factor of the blow-ups.
+\noindent\emph{Still open:} (Q2-int), i.e.\ whether a different choice of the free amplitude in (2) gives a uniformly bi-Lipschitz map; and (Q2-Lip) for other admissible maps (for the NPS map it fails, (5)); either would already remove the factor $\sqrt{\log\log\lambda}$ in \cite[Theorems~1.4 and 3.2]{NPS}. A single blow-up as in (1) cannot disprove (Q2-int), since the amplitude can be made to vanish at any one point.
 \end{quote}
 
 {\raggedright
 Audit record: \texttt{targets/bilipschitz-factorization/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{The quasiconformal factorization of Nazarov--Polterovich--Sodin is not uniformly bi-Lipschitz}
-(\texttt{paper/bilipschitz-factorization/main.pdf}, 14~pp.; paper final, passed two independent paper audits).\par}
+(\texttt{paper/bilipschitz-factorization/main.pdf}, 14~pp.; paper final, passed two independent paper audits; version~2, with (5), in preparation).\par}
 
 \begin{thebibliography}{99}
 \bibitem{NPS} F.~Nazarov, L.~Polterovich, M.~Sodin, \emph{Sign and area in nodal geometry of Laplace eigenfunctions},

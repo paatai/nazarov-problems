@@ -70,3 +70,19 @@ VALID (Dini sum over dyadic scales bounded independently of δ; Mori's theorem w
 Scope correct (only the NPS map is ruled out; (Lip), (BL), (C¹) stay open). Numerics: §6 reruns reproduce; a true-coefficient check agrees; wording: the N^{±cβ}
 factor is numerical, not from Theorem C. Novelty: Lemma C, Theorem 1, Theorem 2, Corollary 3 NEW AS FAR AS WE CAN TELL (none of the 54 works citing NPS 2005
 addresses the question). Awaiting blind B before the verdict.
+
+## Blind reconstruction B (bc-549785ab…, `blind_reconstruction_B.md`), finished 2026-12-10 05:27 PT — recorded by the coordinator
+**R1, R2, R3 all PROVED at level 1; no discrepancy; no error in the lemmas of [P] used.** R1 (λ_δ ≥ c₀): composition of h_δ with the inverse of the Proposition
+E(a) model map (n = N, b = m(z*)e^{−2iα}); the composite's dilatation is O(δ/|ζ| + |ζ|), summable over scales; a length–area bound and Mori's theorem; neither
+φ(z*) ≠ 1 nor a derivative bound needed. R3 (given R1), slightly stronger: for N ≥ N₀(L) some α breaks |Dh_δ| ≤ L for all small δ; Remark rem:missing made rigorous,
+with two steps it asserts without proof supplied via Teichmüller's ring theorem (injectivity of the blow-up limit; dist(0, ∂H̃(D(0,4))) ≥ c); uses Lemmas blowup(a),
+limits, holo(b,c), distortion, Theorem C. R2 (Beltrami coefficient near z*, uniform in N) via Lemma helmholtz, C₁ = 2, r₁ = min(s/2, 2/√|λ|), constant
+max(8, 36√|λ| + 33Λ_φ). Numerics: R2 error ratio < 0.98 for N ≤ 128; scale factor in [1.03, 2.23] for N ≤ 64.
+
+## Coordinator's verdict, second pass (2026-12-10 05:30 PT)
+**VERIFIED (hostile audit B: VALID WITH FIXES; blind reconstruction B, level 1: R1–R3 proved).** Verified: **Theorem 1 (the local scale factor of the NPS map is
+bounded below, λ_δ ≥ c₀ > 0, uniformly in N, α and small δ, with no derivative bound)**; Lemma C (Beltrami coefficient near z* uniform in N); **Theorem 2 /
+Corollary 3: for every L there are N, α (for all small δ, by the blind's stronger form) with |Dh_δ| ≤ L failing — Problem prob:lip has a negative answer for the
+NPS map; the one-sided Lipschitz bound (Q2-Lip) fails for the NPS construction**. Fixes: Corollary 3 needs c₁|λ| < 1 (inf φ > 0); the N^{±cβ} factor is numerical.
+Novelty: Lemma C, Theorems 1–2, Corollary 3 NEW AS FAR AS WE CAN TELL; Lemma M KNOWN (Belinskiĭ); Proposition P's method known. **N082 stays PARTIAL (stronger).**
+Open: (Q2-int) — whether some other admissible map (another amplitude) is uniformly bi-Lipschitz — and (Lip), (BL), (C¹) in general. Paper version 2 writer launched.

@@ -1,3 +1,5 @@
+STATUS (2026-12-10 05:30 PT): second pass VERIFIED (hostile B + blind B): the local scale factor of the NPS map is bounded below uniformly in N (no derivative bound), so the one-sided Lipschitz bound fails for the NPS construction (Problem prob:lip negative). N082 PARTIAL (stronger). See AUDIT.md.
+
 # NOTE — N082 = P034-Q2: bi-Lipschitz (or $C^1$) factorization $F=\varphi\,(U\circ h)$ for $\Delta F+qF=0$
 
 Status of the problem: **STILL OPEN** (openness re-checked Dec 8, 2026; see §0). The variant (Q2-NPS) (is the NPS map
