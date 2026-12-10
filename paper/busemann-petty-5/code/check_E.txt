@@ -1,0 +1,21 @@
+A. Lemma G1 on random polygons
+   edge points : max rel. error of rho' vs -rho tan(beta-psi)          = 2.17e-09
+   vertices    : max rel. error of one-sided rho' vs G1 (1188 vertices) = 1.15e-06
+B. l_e(r) = Lip(rho on [pi/2-r, pi/2+r]) for |x|^p+|y|^p<=1
+   p=1.0: 1.00e+00  1.00e+00  1.00e+00  1.00e+00  1.00e+00   log-slope -0.00
+   p=1.2: 4.82e-01  3.85e-01  2.50e-01  1.58e-01  1.00e-01   log-slope  0.20
+   p=1.5: 2.06e-01  8.99e-02  3.06e-02  9.90e-03  3.15e-03   log-slope  0.49
+   p=1.8: 5.74e-02  1.51e-02  2.98e-03  5.31e-04  9.00e-05   log-slope  0.74
+   p=2.0: 0.00e+00  0.00e+00  0.00e+00  0.00e+00  0.00e+00   log-slope -0.00
+   p=3.0: 9.06e-02  9.90e-03  9.99e-04  1.00e-04  1.00e-05   log-slope  1.00
+   (p=1: equatorial corner, l_e -> 1; 1<p<2: C^1, not C^{1,1}, l_e ~ r^(p-1) -> 0)
+C. local Lemma L at g = pi/2 - y (superellipses, 1<p<2 and p>=2)
+   violations: 0;  max (h-rho)/(l_e(y+delta_e)|h'|/h) = 0.837
+D. one-sided corner at e(a) (disc cut by the chord with normal a1 < a); B(a) = [a1, a]
+   rho'(a+) = +0.000000  (G1: -rho*max tan(beta-a) = +0.000000)
+   rho'(a-) = +0.202710  (G1: -rho*min tan(beta-a) = +0.202710)
+   r=1e-01: Lip right = 0.00e+00, Lip left = 2.03e-01
+   r=1e-02: Lip right = 0.00e+00, Lip left = 2.03e-01
+   r=1e-03: Lip right = 0.00e+00, Lip left = 2.03e-01
+   h - 1 on the right of a (circle side):  [0. 0. 0. 0. 0.]
+   h - 1 on [a1, a] (corner side, = cos(g-a)-1 < 0): [-0.019933 -0.011229 -0.004996 -0.00125   0.      ]

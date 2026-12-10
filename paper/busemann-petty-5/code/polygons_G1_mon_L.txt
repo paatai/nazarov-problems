@@ -1,0 +1,4 @@
+(a) G1 one-sided derivatives at 902 vertex directions: max scaled error 1.83e-06
+(b) (Mon) pairs tested: 94704, violations: 0
+(c) E1 Step 5 mechanism (sigma(g) >= a when g > beta_a in B(a)): 60000 tests, violations: 0
+(d) Lemma L local form: 6000 tests, violations: 0, max (h-rho)/(Lip_arc |sigma-g|) = 0.9997

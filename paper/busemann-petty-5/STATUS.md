@@ -1,3 +1,121 @@
+## Version 5
+
+Status: **VERSION 5: WRITTEN 2026-12-10 (started 15:34, finished about 15:58 UTC), NOT YET AUDITED.** It supersedes version 4 FINAL
+(record below, unchanged) as the current version.
+
+- `main.tex` md5 `2f9adb5f0206ed7afa21ea501c9e490f` (245,898 bytes, 1452 lines).
+- `main.pdf` md5 `298a4a07b5e04e514bd9727b8ab0da37` (713,284 bytes), **45 pages**.
+- Title, **changed**: "The fifth Busemann--Petty problem: faces of solutions, and a positive answer for bodies of revolution in even
+  dimensions" (v4: "... in even dimensions at least six"); same string in `pdftitle`. Author line
+  `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}`; the acknowledgment sentence
+  "This work was done with Grok Bot and Cursor agents." occurs once (in `main.tex` and in the PDF text); no other company, product or tool
+  names, no e-mail addresses, affiliations or URLs in `main.tex` (a grep over `main.tex` and the nine new code files finds none).
+- Base: version 4 FINAL (`main.tex` md5 `c1c14d99784884c5e6d1a36a5f6b6eda`, `main.pdf` md5 `6709cbc4092937bf2e577fa73c372658`, 39 pp.),
+  edited in place. Drafts in `/tmp/bp5v5-drafts/` (`main_v4_base.tex`, `main_v5_draft1.tex` … `main_v5_draft4.tex`, `newsec.tex`,
+  `main_v5_final.tex`).
+- No git write command was run. Nothing under `targets/`, no `AUDIT_paper_*.md` and no audit code folder was touched. Following the owner
+  directive in `targets/ROLES.md`, no constant was chased (every estimate uses only the existence of a constant), and no new computation was
+  run; the only computations are reruns of existing scripts copied into `code/`.
+
+### Sources (all in `targets/busemann-petty-5-8/` unless noted, read only; md5s rechecked at the end)
+
+| file | md5 | role |
+|---|---|---|
+| `constructor_E.md` | `7ed52da2daa438332d65ff269c6c62e6` | fifth write-up: Lemmas G1, G2 (with closedness and monotonicity of normals), Lemmas 3.1–3.3, E2 (n = 4 ends), E1 (n = 4 interior, h ∈ C¹), E3 (n = 4 theorem), E4, E5 |
+| `audit_hostile_E.md` | `e4dc92cd63c302b248fa730c0c67fe14` | fifth-pass hostile audit: no fatal/serious/moderate error; E2, E3, E4, E5 VALID, E1 VALID WITH FIXES; fixes F1–F4 (presentation); literature search; E3, E4 NEW AS FAR AS WE CAN TELL, G1, G2 KNOWN |
+| `blind_statements_E.md` | `01231a9d892dec9984e2d1d8267a0098` | statements R1 (ends), R2 (interior), R3 (n = 4 theorem), R4 (planar: (a) inequality for ρ′(ψ±), (b) local Lipschitz constant), with cautions |
+| `blind_reconstruction_E.md` | `9127936d9e338a4d2bf458e59ed7f167` | fifth-pass blind reconstruction: R1–R4 PROVED, no extra hypothesis, only h ∈ C¹; exact formula ρ′(ψ±) = −ρ tan(β± − ψ) |
+| `AUDIT.md` | `f3d3edd772fe5b485aba3bf5e247c31e` | coordinator record |
+| `NOTE.md` | `0810d708a23305308d574587bd08f5f8` | problem note |
+| `targets/ROLES.md` | `75d172d33b685f923181b853a76e43d5` | roles and owner directive (constants, no new computations) |
+
+### Changes (new §8 "Dimension four"; old §8 Numerical → §9, old §9 Open problems → §10, old §10 Computations → §11)
+
+1. **New §8 "Dimension four"** (`sec:dimfour`), with full proofs. Mapping:
+
+   | source | paper | checked by |
+   |---|---|---|
+   | closedness of normal cones (write-up), blind Lemma 1.1(b) | Lemma 8.1(a) (upper semicontinuity) | both passes |
+   | monotonicity at a radial normal (blind Lemma 1.3; write-up: general monotonicity) | Lemma 8.1(b), blind proof (u = ψ₀ − β, v = ψ − ψ₀, sin u sin v ≤ 0), plus the support-point form used in Step 4 of Thm 8.9 | both passes |
+   | G1 / R4(a), exact form from the blind | Lemma 8.2(a) ρ′(ψ±) = −ρ tan(β± − ψ), write-up's proof via the gauge and [Sch14, Thm 1.7.2]; (b) Lipschitz bound | both passes |
+   | G2 / R4(b), with hostile F3 | Lemma 8.3 (for ψ₀ ∈ B(ψ₀): (a) two-sided, (b) one-sided; angles kept below π/4); remark that a corner side keeps Lip ≥ \|ρ′(ψ₀−)\| > 0 | both passes |
+   | Lemma lem:R4, non-ridge | §8.2: equation (8.4), B(π/2) = {π/2} | both passes (via Lemma 3.8) |
+   | write-up Lemmas 3.1–3.3, with hostile F1 | Lemma 8.5(a)–(c), one constant C for both base points and both sides | both passes |
+   | E2 / R1 | Theorem 8.6, blind's proof (σ located through Lemma 8.5(a), Λ_e from Lemma 8.3(a)); Remark 8.7 | both passes |
+   | write-up Remark 2 (pole), with hostile F2 | Remark 8.8 (†): B(0) = {0}; the dropped closing sentence (needs h′(0+) = 0) stays out | hostile only |
+   | E1 / R2, with F1 | Theorem 8.9, write-up's five steps (transfer of sides, tangency, no corner on the side of accumulation, one-sided comparison, Gronwall), Lemma 8.1(b) in Step 4; Remark 8.10 (corner on the other side, a = π/4, Zamfirescu) | both passes |
+   | E3 / R3 | Theorem H for n = 4: proof in §8.5 and dependency sentence | both passes |
+   | E4, E5 | Corollary 8.11: (a) Lemma F, (b) Lemma N₄ of earlier versions | hostile (statements via E3: both) |
+   | v4 Prop. 7.15 and Theorem H(b) | **removed**; Remark 8.12 says what they were and why they are special cases | — |
+
+2. **§1.** Title and abstract (main result for every even n ≥ 4; the local ℝ⁴ statements are now "first cases"; the ℝ⁴ method in one
+   sentence, including the exact formula). Paragraph after Theorem C: Lemma F is now Corollary 8.11(a). Theorem G paragraph: "would cross
+   … Theorem H below excludes this". **Theorem H** restated: "Let n ≥ 4 be even … Then K = E_{R,Z}" (no parts (a), (b), no †); the
+   paragraph after it describes the n ≥ 6 method (v4) and the n = 4 method (G1, G2, non-ridge, Theorems 8.6 and 8.9), and what H contains.
+   "Results added in version 4": the blind's view is "the case n ≥ 6 of Theorem H" and "Theorem 7.12 for n = 4 under h ∈ C²"; v4's
+   Proposition 7.15 / Theorem H(b) are said to be superseded and removed; the † list is now Lemmas 7.9–7.11 and the converse in
+   Cor. 7.6(c), and says that Lemma 7.3 has been rechecked by the fifth-pass hostile audit and reproved by its blind reconstruction.
+   "Novelty … version 4": "the case n ≥ 6 of Theorem H". New paragraphs **"Results added in version 5"** (both passes, what each verified,
+   F1–F4 and where they went, what is adopted from the blind, † only on Remark 8.8, reruns) and **"Novelty of the results added in
+   version 5"** (n = 4 case of Theorem H, hence Theorem H, NEW AS FAR AS WE CAN TELL on the basis of the hostile literature search;
+   Theorems 8.6, 8.9 new as stated, methods standard in spirit; Lemmas 8.1–8.3 classical convex analysis, new only in their use).
+   Organization updated.
+3. **§§3, 5.** Remark 3.13(3) (rem:stops): flat perturbations are excluded by Theorem H, whose proof is not local (Corollary 8.11).
+   Remark 5.15 (rem:rigid): the reference "(§open)" replaced by the multiplier facts with a pointer to Proposition D. All "Theorem H(a)"
+   references → "Theorem H" or "the case n ≥ 6 of Theorem H" (§§1, 5, 7).
+4. **§7.** Intro: "we prove Theorem H for n ≥ 6; the case n = 4 is treated in §8". **† removed from Lemma 7.3** (same-angle comparison).
+   "Proof of Theorem H for n ≥ 6". Old §7.6 "Dimension four" (Prop. 7.15, proof of Theorem H(b), closing paragraph) deleted.
+5. **§9.10 "Dimension four"** (new, \numerical): numbers from the five stored outputs below; the test bodies are not solutions, and the
+   uniqueness theorems were not tested.
+6. **§10.** Lemma F block and paragraph replaced by "Bodies of revolution in ℝ⁴" (Lemmas F and N₄ now hold, Corollary 8.11; the
+   linearized rigidity, Remark 5.15). "Accumulating crossings in ℝ⁴" with **Lemma N₄ removed**. "Higher dimensions": Theorem H. "Odd
+   dimensions": §§7 and 8 use (7.5) and (8.4). "The problem": settled for bodies of revolution in every even n ≥ 4; open for bodies not of
+   revolution, and for bodies of revolution in ℝ³ and odd n ≥ 5 beyond the Radon case. The theorem environments `lemmaF`, `lemmaN` are
+   removed from the preamble.
+7. **§11.** Intro sentence (fifth-pass labels), three new list items, rerun paragraph with the times below.
+
+### Code (9 new files in `code/`, copied with `cp -p`, `cmp`-identical to the sources; every file < 1 MB; folder now 120 files)
+
+| file | bytes | md5 | origin |
+|---|---|---|---|
+| `check_E.py` | 7083 | `9ca2f1bcbfb2419ea8e5e832e0a633b0` | `code_E/` (fifth pass) |
+| `check_E.txt` | 1470 | `e77cc6f0686d2882124b25b7d9100c02` | `code_E/` |
+| `ell_e_examples.py` | 7489 | `c042375bfbf3937409fd6f7a07652a66` | `code_hostile_E/` (fifth-pass hostile audit) |
+| `ell_e_examples.txt` | 1547 | `7c21d69b9fb20f26e862ba156658f1ce` | `code_hostile_E/` |
+| `polygons_G1_mon_L.py` | 7588 | `bae5a6e46cd1657a2403d7942cfa83fa` | `code_hostile_E/` |
+| `polygons_G1_mon_L.txt` | 310 | `c589820a13f0bdad366afa8a7e04fd33` | `code_hostile_E/` |
+| `r4_checks.py` | 9727 | `c692c508d716653661fe61a8380ca0e6` | `code_blind_E/` (fifth-pass blind reconstruction) |
+| `r4_checks_seed5.txt` | 500 | `a200efd06a5cd886cf403524979bed76` | `code_blind_E/` (argument `5`) |
+| `r4_checks_seed6.txt` | 501 | `baa9edccef1a38a393177e055e641cab` | `code_blind_E/` (argument `6`) |
+
+Reruns: each script from a fresh copy in its own directory under `/tmp/bp5v5-run/`, `python3 -B`, `OMP/OPENBLAS/MKL/NUMEXPR_NUM_THREADS=1`,
+`timeout 900`, at most three runs at a time. All five outputs agree byte for byte with the stored ones; the two stored `r4_checks_seed*.txt`
+end with four lines from the shell's `time` (a blank line, `real`, `user`, `sys`), and the comparison excludes those lines. All scripts
+print to stdout and write no files; exit codes 0, stderr empty. Wall times (s, from file timestamps): `ell_e_examples` 0.7, `check_E` 1.2,
+`polygons_G1_mon_L` 2.3, `r4_checks 5` 168.4, `r4_checks 6` 170.6 (stored runs: 3m0.9s and 3m4.6s).
+
+### Build
+
+Four pdflatex passes in a fresh `/tmp/bp5v5-final2/`: 0 errors, 0 warnings (the only log line containing "warning" is the `infwarerr`
+package banner), 0 overfull and 0 underfull boxes, no undefined references, no "??" in the PDF text. Only `main.pdf` was copied back.
+
+### Items for the auditors
+
+1. **Routes.** Theorem 8.6 follows the blind's proof; Lemmas 8.2, 8.3, 8.5 and Theorem 8.9 follow the write-up (with F1, F3) but use the
+   blind's Lemma 8.1(b) instead of the write-up's general monotonicity. Please re-derive Lemma 8.1(b) (support-point form), Step 1 (transfer
+   of sides, mean value theorem) and Steps 4–5 of Theorem 8.9 (σ(γ) ≥ a, the choice of x after x₀ and C), and steps (ii)–(iv) of Theorem 8.6
+   (c₀ independent of y; the order of choices of ε and C_*).
+2. **Marks.** † only on Remark 8.8 (pole; hostile only). † removed from Lemma 7.3 because the fifth-pass hostile audit rechecked it and
+   the fifth-pass blind reconstruction reproved its local form; please confirm. Lemmas 7.9–7.11 and the converse in Cor. 7.6(c) keep †.
+3. **F1–F4.** F1: one constant in Lemma 8.5(c) (s₀); F2: Remark 8.8 omits the write-up's closing sentence; F3: angles < π/4 in Lemma 8.3;
+   F4: the novelty paragraph relies on the hostile literature search. Please check each is reflected.
+4. **Removed v4 statements.** Proposition 7.15, Theorem H(b), Lemma F and Lemma N₄ (open) are removed; Remark 8.12 and Corollary 8.11 record
+   them. A grep finds no surviving reference to `prop:n4`, `thmH}(a)`, `thmH}(b)`, `lemmaF`, `lemmaN`.
+5. **Title and claims.** "a positive answer for bodies of revolution in even dimensions" covers n = 4 and all even n ≥ 6; the abstract
+   and §10 say the problem stays open for bodies not of revolution, in ℝ³ and in odd n ≥ 5. Please check that this is not overstated.
+6. **Novelty.** "NEW AS FAR AS WE CAN TELL" for Theorem H rests on the fifth-pass hostile search (arXiv queries, works citing [ANRY21],
+   [MSY25]); Lemmas 8.1–8.3 are credited as classical.
+
 ## Version 4: FINAL (2026-12-10 15:20 UTC) — both v4 auditors confirmed revision 1 (PASS, PASS)
 
 Audit 2 confirmation (`AUDIT_paper_2_v4.md`): PASS — fix 2 verbatim, 1 and 3 in substance; the merged polygon sentence agrees with test_D1.txt (299 tested, 6–59 points,

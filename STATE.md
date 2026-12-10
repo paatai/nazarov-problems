@@ -1883,7 +1883,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N029 paper v4 writer done (07:56 PT): 32 pp. (v3: 26); title 'Lower bounds for uncentered maximal functions: dimension-free bounds for every p and fractional
   covers touching the boundary'; new Theorem E (intro) and Section 7 (D1–D7 as Lemma 7.1–Prop. 7.10, two proofs of D4: write-up's factor 16, blind's factor 1 (∗));
   open problem 5 (λ < 1, p ≥ 1 + λ); 9 new references; md5 0282c9e2… / ac87ba2f…; clean build. Flags: references unchecked (Bojarski, DGM no pages); chain_2d
-  slight violation ~1e−3 on two coarse grid levels (stated). Source + STATUS + code committed (PDF held back); two v4 audits launched.
+  slight violation ~1e−3 on two coarse grid levels (stated). Source + STATUS + code committed (PDF held back; e1dc2e5b); two v4 audits launched: auditor 1
+  bc-0413a2a7… (mathematics, both proofs of D4, Bourgain), auditor 2 bc-938881a4… (consistency, credits, bibliography, code).
 - N178 constructor E done (07:15 PT): claims **‖P_t‖_{1→∞} ≤ Cγ^{1/2}log γ (t ≥ 2) ⟹ exponent exactly ½** (Lemma E4 replaces the false (M2D)). Hostile E
   (bc-3705946f…) and blind E (bc-c727e4f2…; R1–R4) launched (07:19 PT).
   Hostile E (07:35 PT): Theorem E VALID WITH FIXES, Corollary E1 VALID; Lemma 4.5 (one-pass in the ledger) re-derived by this audit; NEW AFAWCT. Blind E (07:37 PT):
@@ -1900,6 +1901,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Hostile E (07:29 PT): VALID WITH FIXES (F1–F4 presentation only); E3, E4 NEW AFAWCT. Blind E (07:33 PT): R1–R4 proved (only h ∈ C¹). **VERIFIED → N112 fifth
   pass** (07:35 PT): BP5 bodies of revolution in every even n ≥ 4 are ellipsoids; N112 PARTIAL (stronger); AUDIT, NOTE, YAML, sheet (vii), README updated; Paper 95 v5
   writer launched (07:37 PT, bc-58e15a23…).
+  Paper 95 v5 writer done (07:57 PT): 45 pp. (v4: 39); title '… a positive answer for bodies of revolution in even dimensions'; new §8 'Dimension four' (G1 with the
+  exact formula, G2 classical; ends theorem (blind route), interior theorem (write-up + blind's monotonicity lemma); Theorem H for every even n ≥ 4; Cor. 8.11);
+  Prop. 7.15 and H(b) removed; † removed from Lemma 7.3; md5 2f9adb5f… / 298a4a07…; clean build. Source + STATUS + code committed (PDF held back); two v5 audits launched.
 - N029 paper v3 audit 2 (07:06 PT): PASS WITH FIXES (R1–R8, 11 pairs: range p < 1 + λ (not ≤, not 1/(1 − γ_n)); Theorem 6.6 ≤; annulus/disc; §6.6 checks; Melas,
   Aldaz, Grafakos–Kinnunen cited with bibitems). Audit 1 (07:08 PT): PASS WITH FIXES (7, mostly the same). Revision 1 by the coordinator (07:10 PT; 12 replacements
   merging both; 26 pp.; md5 5e61daf2… / 8a4b7e91…; clean build); confirmations requested.
