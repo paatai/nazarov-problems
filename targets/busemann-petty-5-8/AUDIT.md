@@ -157,3 +157,16 @@ Required in the paper: hostile F1 (a precise planar reference; the blind's Lemma
 Lemma 1.1 NEW AS FAR AS WE CAN TELL (elementary, possibly folklore; closest: Dobbins–Holmsen–Hubard support-curve duality); Theorem C1 and Cor. 4.1 NEW AFAWCT;
 Cor. 4.2 NEW for n ≥ 6, for n = 4 a new proof of Paper 95 Thm C(d). **N112 stays PARTIAL (stronger).** Open: the problem itself; even-dimensional solutions of
 revolution whose crossings accumulate (Lemma N_n); odd n ≥ 5 beyond the Radon case. Paper 95 version 3 writer and constructor D launched.
+
+## Fourth pass (constructor D, finished 2026-12-10 05:25 PT; `constructor_D.md`, 219 lines, md5 2705345a0db095c00d148963433bf00c) — UNAUDITED
+Claims: **Lemma D1** (same-arc crossing lemma: |S⁻_U(h − 1) − S⁻_U(ρ − 1)| ≤ 2 on every open interval U of angles; 5,980 random polygon arcs, no violation, bound
+attained); Cor. D1′ (accumulation set 𝒜 closed, reflection-invariant; k-jets of h − 1 vanish at interior points of 𝒜 and their reflections; uses C Prop. 4.5,
+hostile-only so far); **Theorem D2 (Lemma N_n: no interior accumulation, even n ≥ 6)** (Euler step + Legendre step with the angle shift ϑ = O(ν^{k−1}F) + a
+shrinking-window iteration) ⟹ r_e = 1 (Lemma M₆ for n = 6); **Theorem D3** (contact of order 2k − 1 at the equatorial normal ⟹ h ≡ 1 near both ends; cycle
+Fuchsian end → regular end gains ν^k); **Theorem D4: every origin-symmetric convex body of revolution solving (BP5) in every even dimension n ≥ 6 is an
+ellipsoid, no smoothness** (given D1–D3, C1, C Prop. 4.5). n = 4: D2 conditional on h ∈ C²; ends open. Odd n: failed (nonlocal half-order step).
+
+## Launched (2026-12-10 05:30 PT)
+- Hostile audit D (bc-814cacbf…) → `audit_hostile_D.md` (code in `code_hostile_D/`).
+- Blind reconstruction D, level 1 (`blind_statements_D.md`: R1 same-arc crossing lemma, R2 structure at interior accumulation points (incl. C Prop. 4.5), R3 no
+  interior accumulation, R4 the two ends, R5 main theorem, R6 n = 4 under C²; bc-5c63bf6b…) → `blind_reconstruction_D.md` (code in `code_blind_D/`).

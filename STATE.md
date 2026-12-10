@@ -1626,6 +1626,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   hostile-only items †; N112 stays PARTIAL (stronger); AUDIT verdict, NOTE ledger, YAML, sheet (v), README updated.
   Paper 95 v3 writer launched (02:55 PT, bc-b0340f53…; adds C1, the crossing lemma and the analytic case; Thm E(c) unconditional). Constructor D launched
   (02:55 PT, bc-90460f51…): Lemma N_n (interior non-oscillation) via a local crossing lemma or interior regularity; endpoint finiteness when r_e = 1; odd n.
+  Constructor D done (05:25 PT; unaudited): **every (BP5) body of revolution in even dimension n ≥ 6 is an ellipsoid (no smoothness)** via a same-arc crossing
+  lemma D1, no interior accumulation D2 (shrinking windows), the two ends D3, and C1; n = 4 conditional on C²; odd n failed. Hostile D (bc-814cacbf…) and
+  blind D (bc-5c63bf6b…; R2 includes C Prop. 4.5) launched (05:30 PT).
   Paper 95 v3 written (03:17 PT): 33 pp. (from 25); title unchanged; main.tex 25c735ce…, main.pdf cba889f2…; new §6 'Finitely many crossings' (monotone normals
   Lemma 6.1, crossing lemma 6.2, quadrant 6.4, Rolle 6.5–6.6, Thm 6.7 = Theorem G with dichotomy, Cors 6.9–6.10); 6.11–6.16 †; Lemma N_n open; Thm E(c) and
   Thm 5.14(b) unconditional for analytic meridians; 14 code files (credited); coordinator rebuild clean (33 pp.); flagged: rewritten proofs of Prop. 6.12(b),
@@ -1761,7 +1764,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N060 paper v4 written (05:22 PT): 57 pp. (from 42); title kept; main.tex 8c73eafb…, main.pdf 28cbabb5…; new §1.6 (Theorems T, U, V, X, Z; Cors W, Y) and §11 (proofs;
   Thm 11.21 IA †); Problem 3 answered under (H1); conj:growth in the finite-gap class; Lemma AC corrected wording; coordinator rebuild clean; flagged: one-pass
   items (Thm 11.21, parts of Thm X, Lemma 11.12, Prop. 11.14), three ‡ additions, bibliographic data of [BB], [FW], [CD], [CLZC] from memory. Source + STATUS +
-  code committed (PDF held back); two v4 paper audits launched.
+  code committed (PDF held back; a332a5e9); two v4 paper audits launched: auditor 1 bc-771f8423…, auditor 2 bc-79f1bee1….
   N082 constructor B done (04:42 PT; unaudited): λ_δ ≥ c₀ uniformly in N, α, small δ, without a derivative bound ⟹ Problem prob:lip negative for the NPS map.
   Hostile B (bc-1bc155b6…) and blind B (bc-549785ab…) launched (04:50 PT).
   Hostile B done (05:12 PT): VALID WITH FIXES (one minor: Cor. 3 needs c₁|λ| < 1); Lemma C uniform in N (80-digit test, N ≤ 2000); Theorems 1–2, Cor. 3 NEW AFAWCT.
