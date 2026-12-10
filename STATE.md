@@ -1896,6 +1896,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Hostile D (06:21 PT): main claims VALID / VALID WITH FIXES (F1–F6), both exponents proved; item 6 INVALID: (M2D) false as stated (short-time 1/v blow-up), D3
   vacuous (F7 retag). Blind D (06:31 PT): R1–R5 proved (C ≤ 790 for R4; far starts even O(γ^{1/4})). **VERIFIED → N178 fourth pass** (06:33 PT): exponent in
   [½, ¾]; (M2D) failed; N178 PARTIAL (stronger); AUDIT, NOTE, YAML, sheet, README updated; paper v4 writer launched (06:35 PT, bc-139794cf…).
+  N178 paper v4 writer done (06:52 PT): 36 pp. (v3: 31); new §9 (Lemma 9.1 skew product, Thm 9.3, Theorem K (disk: γ^{1/4}(1+ρ)), Theorem L (all data, t ≥ 2:
+  Cγ^{3/4}; far field from the blind), Cor. M (exponent in [½, ¾])); Problem 12.7 (exact exponent); Remark 12.8 ((M2D) false); md5 19236114… / 586945d6…; clean
+  build. Flags: Theorem L uses Lemma 8.16 (†) as A(γ) ≤ Cγ^{1/2}; [Ga], [PR] from memory. Source + STATUS + code committed (PDF held back); two v4 audits launched.
 - N205 paper v2 writer done (05:55 PT): 21 pp. (v1: 14); title 'On the sharp constant in the L^p Poincaré inequality on the Hamming cube and in Gauss space for
   1<p<2'; new §8 (Ehrhard reduction credited as known, sketch; Theorem G 1D gain 1 − c(2−p), c = 0.011; Corollary H all n; affine bound 0.044δ; p₀ = 2 − 10⁻⁶
   only in a † remark); Problem 9.1 (Gaussian threshold ≈ 1.1156); md5 51b522e5… / bf09a363…; clean build. Flags: Prop. 8.11 (constant combination) ‡; the level-2

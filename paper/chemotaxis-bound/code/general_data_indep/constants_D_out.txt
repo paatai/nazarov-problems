@@ -1,0 +1,29 @@
+1 + 6.3 sqrt(pi)                                                  12.16645926   claimed    <=12.17   OK
+sqrt(pi)                                                          1.772453851   claimed     <=1.78   OK
+2 sqrt2 + 2 sqrt3 (Lemma 3.1)                                      6.29252874   claimed      <=6.3   OK
+1.78*2*sqrt2 (Remark (a))                                         5.034600282   claimed     <=5.04   OK
+max_z z e^{-z^2/32}                                               2.426122639   claimed   =4e^-1/2   OK
+G^c factor 1+sqrt(pi)(sqrt2*4e^-1/2+6.3)                          18.24784686   claimed     <=18.3   OK
+case (a) total (rho^2>=800, rho sqrt t>=40, t>=2)                 11.13916441   claimed     <=11.2   OK
+case (b) 2 sqrt(2 C_F)                                            2.289104628   claimed     <=2.29   OK
+case (b) constant term                                            32.80990244   claimed       <=33   OK
+case (b) gamma^1/4 coefficient                                    46.37942999   claimed       <=47   OK
+2 e^{-400/256} (P bound at z=20)                                 0.4192227743   claimed     <=0.42   OK
+case (c) 16+4sqrt2                                                21.65685425   claimed     <=21.7   OK
+case (c) 8 sqrt2 sqrt(7.76)                                       31.51634497   claimed     <=31.6   OK
+2 max z e^{-z^2/256}                                              13.72422216   claimed     <=13.8   OK
+sqrt2 max z e^{-z^2/512}                                          13.72422216   claimed     <=13.8   OK
+2 sqrt(2 pi)                                                      5.013256549   claimed     <=5.02   OK
+case (c) constant                                                 1512.386334   claimed     <=1513   OK
+case (c) gamma^1/4 coefficient                                    2209.581783   claimed     <=2210   OK
+case (d) 40+8.5                                                          48.5   claimed      =48.5   OK
+case (d) 8.5*2sqrt(7.76)                                          47.35652014   claimed     <=47.4   OK
+case (d) constant e^1/4*48.5*69.95                                4356.152528   claimed     <=4360   OK
+case (d) gamma^1/4 coefficient                                    4257.353192   claimed     <=4260   OK
+4360/2pi                                                          693.9155519   claimed      <=700   OK
+4260/2pi                                                          678.0000576   claimed      <=680   OK
+Theorem D2 coefficient sum (gamma>=100)                           987.2593843   claimed     <=1000   OK
+max_{100<=g<=1e14} bound/g^{3/4} (grid)                           908.7863843   claimed     <=1000   OK
+smallest gamma for A1 at T=2                                      400000000.0   claimed 1e8 (text)   FAIL
+(M2D) counterexample: c = P(|sqrt2 B_u| < 0.75 sqrt u)           0.1311849437   claimed              OK
+   p_{2u}(y,y) >= e^{-1} c^2/(pi u): coefficient               0.002015225417   claimed              OK

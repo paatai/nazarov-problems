@@ -1,10 +1,13 @@
-Code and outputs for the numerical evidence of Section 10, the heuristic model of Section 11.1, and the numerical
-remarks of Sections 7, 8 and 11.2 of version 3 of
+Code and outputs for the numerical evidence of Section 11, the heuristic model of Section 12.1, and the numerical
+remarks of Sections 7, 8, 9 and 12 of version 4 of
 "On gamma-uniform L-infinity bounds for a Fokker-Planck flow arising in chemotaxis-enhanced reactions"
 Curated by Paata Ivanisvili. Everything here is numerical evidence; no proof in the paper uses it. (The values
 eps(100) and eps(400) quoted in Proposition 8.12 are evaluations of an explicit formula; see radial_bound/ below.)
-Version 2 of the paper numbered the numerics Section 9 and the open problems Section 10; the numbers below are
-those of version 3.
+Version 2 of the paper numbered the numerics Section 9 and the open problems Section 10. Version 4 inserts a new
+Section 9 (general data); the half-time is now Section 10, the numerics Section 11 and the open problems Section
+12. Outside the parts marked "version 4" the section numbers below are those of version 3: read Section 10 as
+11, Section 11.x as 12.x (Conjecture 11.1 as 12.1, Problem 11.2 as 12.2, Section 11.4 as 12.4) and Section
+10.2 as 11.2.
 
 Equation: d_t rho = Lap rho - div(rho grad H) in the plane, H the flat-top potential (4.11), r1 = 2^(-1/2).
 Data: unit mass at radius ell, ell^2 = 1 + T (gamma - 8)/2 (so that E tau_1 = T), either uniform on the circle
@@ -86,6 +89,23 @@ radial_bound_indep/
               hc_return_large_a.py, hc_return_larger_a.py
                                    the same for gamma = 100 and a = 8, ..., 48 and a = 48, ..., 128 (they import
                                    hc_return_part; run with PYTHONDONTWRITEBYTECODE=1 to avoid __pycache__/).
+general_data/ (version 4)
+            Written during the blind reconstruction of the fourth pass (unchanged copies of the files in
+            targets/chemotaxis-bound/code_blind_D/ of this repository, outputs included):
+              radial_modes.py      the planar kernel p_2(x, y) at t = 2 by angular modes: for each l the radial
+                                   kernel with killing rate l^2/r^2 (exponentially fitted finite volumes,
+                                   backward Euler, sparse LU), summed with the weights of Lemma 9.1; it also
+                                   evaluates the intermediate bound of Theorem 9.3 (column sup_y B) and, in
+                                   mode "far", the radial kernel D_2 from far starts.
+general_data_indep/ (version 4)
+            Written during the audit of the fourth pass (unchanged copies of the files in
+            targets/chemotaxis-bound/code_hostile_D/ of this repository, output included):
+              constants_D.py       recomputes the constants of the write-up of the fourth pass and of the
+                                   counterexample to the lemma (M2D) of Remark 12.8; it writes
+                                   constants_D_out.txt next to itself and prints the same lines. Its one FAIL
+                                   line is the hypothesis gamma >= 1e8 of the write-up at T = 2, corrected to
+                                   gamma >= 4e8 in Corollary M. Its last line uses the cruder factor e^(-1)
+                                   in place of e^(-1/4) of Remark 12.8.
 
 
 COMMANDS
@@ -136,6 +156,21 @@ python3 hc_constants.py                        > hc_constants_out.txt           
 (python3 hc_return_part.py; echo RETDONE)      > hc_return_part_out.txt           # about 4 min (225 s)
 (python3 hc_return_large_a.py; echo LARGEDONE) > hc_return_large_a_out.txt        # 6 s
 python3 hc_return_larger_a.py                  > hc_return_larger_a_out.txt       # 1.4 s
+
+cd ../general_data
+python3 radial_modes.py far                    > out_far.txt                      # 1.7 s
+python3 radial_modes.py fourier 100            > out_fourier_100.txt              # 34 s
+(python3 radial_modes.py fourier 400; echo DONE2) > out_fourier_400.txt           # 139 s
+(python3 -c 'import radial_modes as m; m.fourier(400.0,[18.,19.,20.,21.,22.])'; echo DONE3) > out_fourier_400_refine.txt   # 7.5 s
+
+cd ../general_data_indep
+python3 constants_D.py                         > constants_D_stdout.txt           # 0.1 s (also writes constants_D_out.txt)
+
+The times for general_data/ and general_data_indep/ are those of the rerun of 2026-12-10 for version 4 (one
+thread, PYTHONDONTWRITEBYTECODE=1, from a fresh copy of these directories). Every output file was reproduced
+byte for byte, except the elapsed-time stamps such as "(31s)" at the end of the progress lines "#   l=..." of
+the fourier runs, which record wall-clock time; constants_D_stdout.txt is identical to constants_D_out.txt and
+is not stored.
 
 The times for radial_bound/ and radial_bound_indep/ are those of the rerun of 2026-12-10 (one thread:
 OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and NUMBA_NUM_THREADS set to 1, PYTHONDONTWRITEBYTECODE=1,
@@ -261,6 +296,18 @@ Section 11.2 (numerics after Problem 11.2), all for the solver of radial_bound_i
   gamma = 100, a = 8 ... 128: a^2 S(a) from 2.8e-7 to 6.4e-8; -log S/delta_a up to 1.53; -log S/(H(0) - H(a))
   down to 0.21:                      radial_bound_indep/hc_return_large_a_out.txt and
                                      radial_bound_indep/hc_return_larger_a_out.txt
+
+Section 9, Remark 9.5(c) (version 4)
+  gamma = 100: max over starts of sup_y p_2 = 0.5731 (0.0573 gamma^(1/2)) at r0 = 8.5, target r = 0.7137;
+  sup_y B up to 4.0978; sup_y p_2 about 0.04 for r0 >= 13:
+                                     general_data/out_fourier_100.txt
+  gamma = 400: 1.0786 (0.0539 gamma^(1/2)) at r0 = 19, target r = 0.7112; sup_y B 12.1065 (coarse grid) and
+  12.6958 (refined grid); sup_y p_2 about 0.04 for r0 >= 26:
+                                     general_data/out_fourier_400.txt and general_data/out_fourier_400_refine.txt
+  The far-field table general_data/out_far.txt is not quoted in version 4.
+Section 12.5, after Problem 12.7: the values 0.057 gamma^(1/2) and 0.054 gamma^(1/2) are those above.
+Section 9, Remark 9.5(a), and Remark 12.8 (constants checked by the audit of the fourth pass):
+                                     general_data_indep/constants_D_out.txt
 
 Numbers of version 2 that version 3 no longer quotes
   0.19014, 0.19799, 0.19846, 0.19946 (region x > 2(mu+1)) and the false bound 0.1962 for sqrt(y) p_1

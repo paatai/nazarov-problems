@@ -1,3 +1,73 @@
+## Version 4 — WRITTEN, NOT YET AUDITED (2026-12-10)
+
+**Files.** `main.tex` md5 `192361144ae937205873ca1946e4f400` (1596 lines); `main.pdf` md5 `586945d6c2b1d78b2634352c11829611`, **36 pages**
+(v3: 31); `code/README.txt` md5 `7d44e89acd162ad93d96b040509cb668`. **Title unchanged:** "On γ-uniform L^∞ bounds for a Fokker–Planck flow
+arising in chemotaxis-enhanced reactions". Build: four pdflatex passes in a fresh /tmp directory, only `main.pdf` copied back; 0 errors,
+0 warnings, no undefined references, no "??", no overfull or underfull boxes; PDF Author "Curated by Paata Ivanisvili", Creator and
+Producer empty. The acknowledgment sentence appears once; a grep of `main.tex`, `code/README.txt`, the new code folders and this file finds
+no other company, product or tool names, e-mail addresses or URLs.
+
+**Sources** (`targets/chemotaxis-bound/`, read only): `constructor_D.md` 191c82714c3d1b388755ccfe7227ad49; `audit_hostile_D.md`
+39af8aaf568284a62bd43d9ae3db0010; `blind_statements_D.md` 1f2b574d9c200cb3946f008ab413fa5f; `blind_reconstruction_D.md`
+8bb26c06860d34c3f003bb6eb2dc80b8; `AUDIT.md` 3d016d55f8628d1a497abcbf8bed988a (fourth pass and coordinator's verdict); `NOTE.md`
+72087cdf9f8cd184c1fecbb1535795a9; `targets/ROLES.md` 75d172d33b685f923181b853a76e43d5 (owner directive on constants followed: no new
+constants derived; Theorem L is stated with an absolute constant, Theorem K with the two-pass constants 12.2, 1.78 and k_γ).
+
+**Changes.**
+1. New **Section 9, "General data: an angular–radial decomposition"**: Lemma 9.1 (skew product = constructor Lemma 2.1; conditional law
+   proved with the blind's filtration argument; F4: non-hitting of 0 cited from Lemma 2.1(f); s > 0 as required by the blind), Lemma 9.2
+   (moment bound = constructor Lemma 3.1), Theorem 9.3 (= D1, constants 12.2 and 1.78), proof of Theorem K (= D1′, with the duality step
+   F2), Lemma 9.4 (bathtub with a mass constraint = constructor Lemma 4.2 = blind Lemma 4.1), proof of Theorem L (= D2: Step 0 reduction to
+   t = 2 and Steps 2–6 for starts with |z| > 4γ^{1/2} follow the blind reconstruction §4.1/§4.3, credited in the text; Step 1 from D1;
+   Step 2 is F3, Proposition C applied to p_1(z,·); constant not tracked), Remark 9.5 (constants: write-up 10³ via
+   k_γ(30.5+5.04γ^{1/2})+700+680γ^{1/4}, blind 790, blind's 1+2√(3π) and √π; origin of 3/4; [Numerical.] the blind's mode sums),
+   Remark 9.6 ((‡) 1 < T ≤ 2 with constant C(T−1)^{-1/2}, i.e. F5 written out; (†) D2′ conditional on Theorem I for t ≥ ½), proof of
+   Corollary M (F1: γ ≥ 4·10^8 at T = 2; exponent by lim inf / lim sup), Corollary 9.7 ((†) D5: delay coefficient 3/2 for general data
+   and 1/2 for data in a fixed disk, granting Remark 5.2 with start time 2; F6), and the lower bound 1 for the coefficient on this route.
+2. **Introduction**: new §1.7 "General data" with Theorem K (data in a disk), Theorem L (all data, Cγ^{3/4}, t ≥ 2), Corollary M (exponent
+   in [1/2, 3/4]) and a sketch of the mechanism; abstract (new sentence on general data); keyword "skew product"; sentence after
+   Corollary B; Organization; Credits: skew product KNOWN [Ga, IM, PR, RY], Theorems K, L and Corollary M new as far as we can tell, four
+   passes, new paragraph "Results added in version 4" (what the audit and the blind verified, the six minor and one major change, the failed
+   lemma (M2D), the blind's exposure to the claims-only summary), and the dependence of Theorem L on Lemma 8.16 (†) only through A(γ) ≤ Cγ^{1/2}.
+3. Remark 5.2 (route): start time 2, lower bound −17 for γ ≥ 4·10^8, coefficient ≤ 3/2 for general data; no (M2D) clause (F6). Remark 7.16
+   (delay): sentence on 3/2 and 1/2.
+4. Section 11 (numerics): item (c) and the paragraph "Code" (new folders). Section 12: §12.1 last sentence (upper bounds now γ^{3/4} for
+   t ≥ 2); §12.4 delay paragraph; §12.5: the paragraph on the linear flow replaced by the new bracket, new **Problem 12.7** (exact
+   non-radial exponent; numerically about 1/2 up to a logarithm; is sup_{t≥1} ≤ Cγ^{3/4}?), new **Remark 12.8** ((†) the lemma (M2D) is
+   FALSE: p_v(y,y) ≥ 0.008/v for v ≤ 2γ^{-2}; the conditional γ^{1/2} log γ bound is vacuous; F7).
+5. Bibliography: [Ga] Galmarino 1963 and [PR] Pauwels–Rogers 1988 added.
+
+**Numbering v3 → v4.** Subsections 1.7–1.9 → 1.8–1.10; new Section 9; v3 Section 9 (half-time) → 10 (Lemma 9.1 → 10.1, Remark 9.2 → 10.2);
+numerics 10 → 11; open problems 11 → 12 (Conjecture 11.1 → 12.1, Problem 11.2 → 12.2, Remark 11.3 → 12.3, Problems 11.4–11.6 → 12.4–12.6).
+Theorems A–J, Sections 2–8 and Tables 1–2 keep their numbers.
+
+**Code inventory (version 4).** New `code/general_data/` (byte-for-byte copies of `targets/chemotaxis-bound/code_blind_D/`, blind
+reconstruction D; `cmp` checked): `radial_modes.py` 690a3f8e7ba8c0530469e5c9325ca7e6 (6267 B), `out_far.txt` 06c6418e32376af9405933fdf8b6ccd8,
+`out_fourier_100.txt` 70e150c3976ba6002189b8ecfbff9bfc, `out_fourier_400.txt` d1d3127c64adef21fdbd5872486b0454, `out_fourier_400_refine.txt`
+425188c19f2d96d4fc5896a5bc5f4034. New `code/general_data_indep/` (copies of `code_hostile_D/`, hostile audit D): `constants_D.py`
+416bde42b3311cf45584706012e1fe9d, `constants_D_out.txt` 6e7471bdc21ce40b46fbe687ba573046. All files < 7 kB. Rerun twice from fresh /tmp copies
+(one thread, PYTHONDONTWRITEBYTECODE=1, timeout 900 s): constants_D 0.1 s; far 1.7 s; fourier 100 34.2 s; fourier 400 139.4 s; refine 7.5 s.
+All outputs reproduced byte for byte except the elapsed-time stamps "(Ns)" in the progress lines of the fourier runs; constants_D's stdout
+equals its output file. Not copied (not quoted): the audit's `skew_product_2d.py`, `radial_theta.py` and the blind's `mc_theta.py`.
+`out_far.txt` is kept with its script but not quoted. `code/README.txt` updated (header, numbering note, layout, commands, times, number map).
+
+**Items for the auditors.**
+1. Proof of Theorem L is a composite: near field from the write-up (D1 with s = 1), far field from the blind reconstruction (its Steps,
+   rewritten here with the paper's lemma numbers); check Step 3 (pathwise bound R*_1 ≤ r_0 + √2Δ) and Step 5(a)–(d) against Corollary 8.13, Lemmas 8.14–8.16 and
+   Case 6 of §8.4. The constant is deliberately not tracked (owner directive); Remark 9.5(a) quotes 10³ (write-up, audit-checked) and 790 (blind).
+2. Lemma 8.16 (†) is used in Step 5 only as A(γ) ≤ Cγ^{1/2}; its proof (decomposition τ_a = τ_1 + σ) was checked by one pass only.
+3. Lemma 9.1: proof combines the blind's conditional-law argument with a measurability argument written here (localized Lipschitz drifts,
+   Gronwall) — check it. Remark after Lemma 9.1 on s = 0.
+4. (‡) Remark 9.6 (1 < T ≤ 2) is the writer's formulation of F5; Step 2 there uses Proposition C at time ½ after T − ½.
+5. (†) Corollary 9.7 and the new sentences of Remark 5.2 are conditional on Remark 5.2 (granted, with start time 2); the lower bound −17 uses
+   log((π/2)(2.25·10^{-4})^2) = −16.35.
+6. (†) Remark 12.8: the proof (reversibility e^{H(w)}p_u(w,y) = e^{H(y)}p_u(y,w), continuity of the planar kernel, constants 9/64, 0.1311,
+   0.004) follows the audit with e^{-1/4} in place of the audit script's cruder e^{-1}.
+7. Bibliography entries [Ga] and [PR] were written from memory (volume, pages, year) and should be checked; [RY, Ch. V, §2] and
+   [RY, Ch. IV, §2], [RY, Ch. IX, §2] are chapter-level pinpoints.
+8. Disclosure: the blind reconstruction saw the claims-only fourth-pass summary in AUDIT.md (stated in §1.10).
+9. Remark 9.5(c) numbers: 0.5731 (γ = 100), 1.0786 (γ = 400, refined grid), intermediate bound 4.10 and 12.1/12.7; README maps them.
+
 ## Version 3: FINAL (2026-12-10 14:18 UTC) — both v3 auditors confirmed revision 1 (PASS, PASS)
 
 Audit 1 confirmation (`AUDIT_paper_1_v3.md`): PASS — R1, R3a–R3f, R4 verbatim; R2 and R5 in substance; the other auditor's changes correct (DLMF 8.2.6; Lemma 8.16
