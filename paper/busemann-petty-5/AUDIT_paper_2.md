@@ -538,3 +538,214 @@ Numerically, the answer is also negative for convex bodies of revolution close t
 | `ls_restart.py` | `ls_restart.txt` | the least-squares restarts (§2.4) |
 
 Scripts that import from `code/` set `sys.dont_write_bytecode = True`. At the end of the audit, the final versions of `propD_check.py`, `kink_check.py`, `santalo3d_refine.py` (all four parts), `santalo3d_polytopes.py` (both modes) and `ls_restart.py` were rerun in a copy in `/tmp`. Every output agrees byte for byte with the stored one, except for the one rounding-level digit in `ls_restart.txt` noted under decision 2. `santalo_check.txt` was written after the last change to its script. Run times, single-threaded and unloaded: under 1 minute each, except `santalo3d_polytopes.py` (94 s) and `ls_restart.py` (371 s).
+
+---
+
+## Confirmation round (revision 1)
+
+### Verdict: PASS
+
+All ten of my required fixes F1–F10 are in Revision 1. Five were applied verbatim or as equivalent edits. The other five were merged with the other audit's fixes, and each merged version is correct and at least as precise as mine. I found no new error in any changed line, whether from the merged edits, from the other audit's fixes or from the writer's own additions. All of the writer's flagged points check out. The copied scripts reproduce their stored outputs, and the fresh build is clean. **No further change is required.** Two optional wording changes are listed in C6.
+
+**Files checked**
+
+| file | md5 | notes |
+|---|---|---|
+| `main.tex` | `911fa3274be5d995b36e42207f362549` | 555 lines; identical to the file in commit `9d973297` |
+| `main.pdf` (working tree) | `33a229b224bec8450d7304aa04eba0ce` | 15 pages |
+| comparison base: `main.tex` of commit `83bd8d08` | `acb3b45dc8d9e1ca294b4bb3d2bbfc88` | 546 lines |
+
+The diff against the base has 31 hunks. In Revision 1 they are at lines 50, 58, 74, 80, 82, 86, 152, 154, 156, 198, 226, 230, 324, 396, 430, 445, 448, 451, 454, 456–460, 463, 466, 474, 476, 487, 493, 496–499, 511, 535 and 548–549. I read every one. Line numbers below refer to Revision 1. I checked both md5s again after writing this section.
+
+### C1. My required fixes
+
+| fix | where and how | status |
+|---|---|---|
+| F1: the Banach–Mazur neighbourhood | Line 80, verbatim: "Since the Banach--Mazur distance is invariant under $GL(n)$, this neighbourhood contains every ellipsoid, and the ellipsoids are the only solutions in it." This also settles the other audit's F3. | applied |
+| F2: the locator of the main theorem of ANRY21 | Line 80, `\cite[\S1]{ANRY21}`, as the coordinator ruled. | applied |
+| F3: \(t\mapsto\) | Line 198, verbatim. | applied |
+| F4: MM12, Theorem 3 | Line 230, merged with the other audit's F5. The remark's inequality is "the left half of [MM12, inequality (3)], which Martini and Mustafaev use for double cones [MM12, Theorem 8]; for the Holmes–Thompson isoperimetrix they exclude cylinders with the analogous inequality for projections and maximal chords [MM12, inequality (2) and Theorem 3]". This matches MM12: (3) is the section–width inequality, (2) is the projection–chord inequality, and Theorem 3 is the statement about cylinders. | applied, correct |
+| F5: credit for the multipliers and the gap | Lines 82, 152, 430 and 448, and the entry Spe26 (lines 548–549), merged with the other audit's F10. ANRY21 §9 and Spe26 are both cited, as the coordinator ruled. Line 152 keeps the novelty claim on the second-order expansion of the volume product. | applied, correct (see C2) |
+| F6: the cylinder is of revolution | Line 456: "For $15$ bodies in $\R^3$, all except the cylinder not of revolution,". | applied |
+| F7: the polytope values, \(c_3\) and the exponent | Lines 456–460 give the values, the two hull methods, the explanation of the bias, \(c_3\approx0.69\) and \(0.635\). Line 156 reads "the sample value of the constant $c_3$". In the list of computations, lines 496–499 declare the superseded outputs. `santalo3d_polytopes.py` and its two outputs were copied to `code/`, as the coordinator ruled. | applied, correct (see C3) |
+| F8: Proposition D gives a bound | Line 460: "to leading order the ratio is a weighted average of the numbers $(n-1)^2\lambda_k^2$ over the even degrees $k\ge4$ present, hence at most $9/(n+1)^2$ … with equality for perturbations of degree $4$". | applied, more precise than my text |
+| F9: five bounds | \(1.1\times10^{-7}\) (line 445); \(4.1\times10^{-6}\) and \(7.1\times10^{-10}\) (line 448); \(4.5\times10^{-16}\) (line 451); \(2\times10^{-4}\) (line 466). | applied |
+| F10: the least-squares follow-up | Line 451, merged with the other audit's F9: the disclosure is replaced by the two reproductions (see C3). Also line 487 and the list item on line 493. `ls_restart.py` and its output were copied, as the coordinator ruled. | applied, correct |
+
+The suggestions the writer adopted are also applied correctly. These include S7, extended to Corollary 2.7(c) and Remark 2.8 (C3, point 5), and the multiplier proof of S8 (line 474).
+
+### C2. The other audit's fixes and the edits made with them
+
+**AK15 locators.** Lines 86, 152 and 324 cite Theorem 3.5, and line 476 cites Remark 3.6. I checked both in the journal version, Canad. J. Math. 67 (2015), no. 1, 3–27.
+
+- Theorem 3.5 is the main theorem: for \(n\ge4\), intersection bodies of symmetric convex bodies of revolution have uniform equatorial power type 2.
+- Remark 3.6 reads "In general, Theorem 3.5 is not true in dimension 3", with the double cone as the example.
+- The arXiv version 1304.3359 numbers them Theorem 1 and Remark 1. Its §3 contains Lemmas 1–4, Theorem 1 and Remarks 1–2, which the journal's shared counter numbers 3.1–3.7.
+- The entry on line 511 is correct.
+
+**KYZ11.** The entry on line 535 reads Adv. Math. 226 (2011), no. 6, 5320–5337, doi:10.1016/j.aim.2011.01.011, arXiv:1006.1546. The DOI record and an independent citation of the paper agree. "Theorem 5 of the arXiv version" (line 463) is the large-dimension result for \(p\)-convex bodies.
+
+**Line 396.** It now says the functions \(\mathcal F_k,\mathcal F_k'\) "depend on $K$ only through $R$, $Z$ and the indicated coefficients". This is equivalent to the other audit's proposal and correct, since \(r_e=-1/(2a_1)\) is a function of an indicated coefficient.
+
+**The bounds of the other audit's F7, and the writer's \(7.8\times10^{-8}\)**, recomputed from the stored data:
+
+| quoted bound | stored maximum | where |
+|---|---|---|
+| \(1.1\times10^{-7}\) | \(1.014\times10^{-7}\) | `test_rev.txt`, line 12 |
+| \(7.8\times10^{-8}\) (writer's rounding) | \(7.711\times10^{-8}\) | `test_rev.txt`, lines 15–16 (\(T\) applied to the ellipse, \(n=3,4\)) |
+| \(4.1\times10^{-6}\) and \(7.1\times10^{-10}\) | \(4.0045\times10^{-6}\) and \(7.0457\times10^{-10}\) | `rev_iterate_3.0_4.0.json` |
+| \(5.3\times10^{-9}\) | \(5.221\times10^{-9}\) | `santalo_random.json`, ellipse_0.3 with \(n=6\) |
+| \(2\times10^{-4}\) | \(1.91\times10^{-4}\) | `kink_formula_check.txt` |
+
+The five-step ratios of the cylinder's residual, from step 10 on, are 0.243, 0.233, 0.239, 0.237, 0.238 and 0.237 in \(\R^3\), so "0.23–0.24" holds. The only ratio outside that range, 0.200, is the one from step 5 to step 10, which "from step 10 on" excludes. In \(\R^4\) the ratios are 0.079, 0.078, 0.078 and 0.073, after which the stored residuals have no digits left, so "about 0.078" holds.
+
+**Spe26** (lines 82, 152, 154, 430 and 448), checked against arXiv:2607.09412.
+
+- Theorem 1.2 gives the multipliers \((n-1)\mu_d\) of the linearization of \(I\) at the ball. These are the paper's \((n-1)\lambda_k\): both are \(-1\) at degree 2 and \(3/(n+1)\) at degree 4. It also gives the gap \(1-9/(n+1)^2=(n-2)(n+4)/(n+1)^2\) of the linearization of \(I^2\).
+- Corollary 1.5 says that near the ball, the non-ellipsoidal part of the shape contracts by at most \(3/(n+1)+o(1)\) per application of \(I\).
+- To first order at the ball, polarity acts as \(-\mathrm{id}\) on the radial perturbation. So \(T:K\mapsto(IK)^\circ\) has the same multipliers up to sign, and "the contraction rate of [Spe26, Corollary 1.5]" on line 448 is right.
+- The entry on lines 548–549 matches the preprint's title, author and number.
+- Line 154 adds Spe26 to the literature search list. This is accurate: the hostile audit's literature table lists the preprint (`targets/busemann-petty-5-8/audit_hostile_A.md`, line 228).
+
+**Line 74.** The quotation of MSY25 §9.2 is now verbatim, checked against the arXiv text of 2408.08171. The changes on lines 50 and 58 are only wording.
+
+### C3. The writer's flagged points
+
+**1. AK15 Theorem 3.5 and Remark 3.6.** Both are confirmed in the journal version (C2).
+
+**2. §5.3, combining both reproductions.** Every number of §5.3 appears in one of the two stored outputs or in `newton_rev.py`:
+
+| statement on line 451 | stored value | where |
+|---|---|---|
+| penalty at 400 points, limit of 600 evaluations | 400 equally spaced penalty points on \([0,\pi/2]\); `max_nfev=600` | `newton_rev.py` |
+| 28 runs reach the ball with residual \(\le4.5\times10^{-16}\) | \(4.441\times10^{-16}\) | `newton_rev.txt` |
+| the stalled runs end at \(6.7\times10^{-3}\) and \(8.1\times10^{-3}\) | \(6.666\times10^{-3}\) and \(8.085\times10^{-3}\) | both outputs |
+| the first reaches the ball after 57 further evaluations | 57 | both outputs |
+| the second is on the boundary of the convexity constraint | \(\min(h''+h)=4.2\times10^{-8}\) on 20001 points | `ls_followup_check.txt` |
+| 3000 further evaluations: \(5.9\times10^{-3}\) | \(5.936\times10^{-3}\) | `ls_followup_check.txt` |
+| 6000 further evaluations: \(5.4\times10^{-3}\) | \(5.418\times10^{-3}\) | `ls_restart.txt` |
+| a restart with 600 evaluations: \(7.5\times10^{-3}\); a second restart reaches the ball after 47 | \(7.549\times10^{-3}\); 47 | both outputs; `ls_restart.txt` |
+| \(T\) after 40 steps: \(3.4\times10^{-8}\) and \(8.9\times10^{-12}\) | \(3.360\times10^{-8}\) and \(8.861\times10^{-12}\) | `ls_restart.txt` |
+
+"The convex bodies defined by both end points" is accurate. `ls_restart.py` iterates \(T\) from \(\{x:\langle x,u\rangle\le h(u)\}\), which is convex even though the stored \(n=3\) end point has \(\min(h''+h)=-2.8\times10^{-4}\) on a fine grid. "So neither run stopped at a local minimum of the penalized problem" follows, because the first restart of each run lowers the residual.
+
+**3. The rewritten §5.4.**
+
+*Polytopes.*
+
+- Comparing the other audit's values at \(N=8\times10^5\) with my extrapolated values, the two hull computations differ by at most \(9\times10^{-6}\) (random polytope 5). So "They agree to \(10^{-5}\)" holds.
+- The last refinement changes the values by at most \(6.2\times10^{-5}\) in the other audit's computation and \(1.46\times10^{-4}\) in mine. So "less than \(1.5\times10^{-4}\)" holds for the last refinement (see optional note 2).
+- The quoted values 0.8062, 0.7290, 0.8575 and 0.8689 are the common rounding of both computations.
+- The random-polytope margins, 0.1286 to 0.1733, lie between 0.12 and 0.18, as stated.
+- The smallest polytope margin is 0.0976 (cuboctahedron), so "at least \(0.097\)" holds.
+
+*The \(\ell_p\)-balls, checked independently.* The new script `code_audit2/lp_check.py` uses no hulls:
+
+- \(\mathrm{vol}(IK)=\frac13\int A_K^3\) and \(\mathrm{vol}((IK)^\circ)=\frac13\int h_{IK}^{-3}\), computed by a Gauss–Legendre product rule on the octant;
+- \(A_K\) by the periodic trapezoid rule on great circles;
+- \(h_{IK}(u)\) by maximizing \(A_K(\xi)\langle\xi,u\rangle\) over \(\xi\): first over a candidate grid, then by a pattern search with Newton steps;
+- four levels, up to 96 nodes per side and 4096 points per circle.
+
+The control is the ellipsoid with semi-axes \((1,1.3,0.7)\). Its \(IK\) is an ellipsoid, so the exact value is 1, and the script gives 1.000000000 at every level.
+
+| body | \(\bar\Psi(K)\), closed form | \(\bar\Psi(IK)\), finest level | change from previous level | other audit | quoted |
+|---|---|---|---|---|---|
+| \(\ell_{1.2}\) | 0.8230453 | 0.8907907 | \(5\times10^{-7}\) | 0.890828 | 0.8908 |
+| \(\ell_{1.5}\) | 0.9554169 | 0.9745691 | \(1\times10^{-7}\) | 0.974569 | 0.9746 |
+| \(\ell_3\) | 0.9554169 | 0.9774245 | \(1\times10^{-7}\) | 0.977425 | 0.9774 |
+| \(\ell_6\) | 0.8230453 | 0.9136064 | \(6\times10^{-7}\) | 0.913607 | 0.9136 |
+
+All four quoted values are confirmed. The two methods agree to \(10^{-6}\), except for \(\ell_{1.2}\): there the other audit's \(1/N\) extrapolation is \(3.7\times10^{-5}\) high, and that audit itself reports 0.89080 when extrapolating with the observed convergence ratio.
+
+The \(\ell_{1.5}\) margin is 0.019152, so "exceeds \(0.019\)" holds. It is the smallest of the 15 margins: the others are \(\ell_3\) 0.0220, \(\ell_{1.2}\) 0.0677, \(\ell_6\) 0.0906, the cylinder 0.146, and the polytopes at least 0.0976.
+
+*Cylinder and ball.*
+
+- Cylinder: the hull value 0.896249, the value 0.896244 from the computation for bodies of revolution (`lyapunov_test.json`) and my closed-form value of round 1, 0.8962493, agree to \(10^{-5}\), as stated.
+- Ball: the hull computation gives 0.9999967 at \(8\times10^5\) points, an error of \(3.3\times10^{-6}\), within the stated \(4\times10^{-6}\).
+
+*The bias of the first computation*, `santalo_3d.json` minus the corrected values:
+
+- Polytopes: \(1.36\times10^{-3}\) (prism) to \(8.21\times10^{-3}\) (octahedron), within the stated "\(1.3\times10^{-3}\) to \(8.3\times10^{-3}\)".
+- The other five bodies: \(8.6\times10^{-5}\) (\(\ell_3\)) to \(7.0\times10^{-4}\) (\(\ell_{1.2}\)), matching "\(8\times10^{-5}\) to \(7\times10^{-4}\)".
+- Controls: \(7.8\times10^{-5}\) for the ball and \(2.12\times10^{-4}\) for the ellipsoid, within the stated \(2.2\times10^{-4}\).
+
+*The explanation by conical points* is a correct consequence of Lemma 2.2.
+
+- If an edge lies in \(u^\perp\), then \(\omega_u>0\) on an arc of \(S_u\). Hence \(h_{Z_u}(w)>0\) for every nonzero \(w\in u^\perp\), and \(A'(u;w)+A'(u;-w)=-h_{Z_u}(w)<0\) in every direction.
+- So \(\rho_{IK}=A_K\) has a cone point at \(u\), and the normal cone of \(IK\) there has nonempty interior. Inside that cone, a maximum over grid directions misses \(h_{IK}\) at first order.
+- Where \(u^\perp\) contains only a vertex, \(\omega_u>0\) only on a \(\sigma_u\)-null set, and there is no first-order kink. The text claims conical points only for edge directions, which is consistent with this.
+
+*Deficit ratio and exponent.* The octahedron's 0.6912 and 0.6351 are the largest values in \(\R^3\). The other 14 bodies reach at most 0.628 (random polytope 1) and 0.594 (\(\ell_{1.2}\)). The 72 cases of bodies of revolution in \(\R^3\) (56 + 16, two of them duplicates) reach at most 0.6009 and 0.5929.
+
+**4. The extra rounding.** \(7.8\times10^{-8}\) (stored \(7.711\times10^{-8}\)) and \(2.2\times10^{-4}\) (stored \(2.120\times10^{-4}\)) are upper bounds rounded up. "Has its largest value in \(\R^3\), \(0.635\)" states the rounded value of 0.63507, not a bound. All three are consistent.
+
+**5. S7, extended.** Both extensions are correct.
+
+- Corollary 2.7(c): since \(\nu\notin v^\perp\), the projection onto \(H\), restricted to \(v^\perp\), is a bijection onto \(H\). Take the \(w\) of (b) with \(F(B,w)=\{b\}\). The \(u\in v^\perp\) that projects to \(w\) has \(F(B,u)=F(B,w)\), because \(B\subset H\). Hence \(F(K,u)=b+[-v,v]\).
+- Remark 2.8 uses that \(F(K,u)\) is a point for almost every \(u\). This holds because \(h_K\) is differentiable almost everywhere [Sch14, Corollary 1.7.3].
+
+**6. The provenance sentence on line 156** is accurate and contains no names.
+
+- The two audits did lead to the corrected values for the 15 bodies.
+- They led to the corrected citations (AK15, ANRY21, MM12, KYZ11) and to the credit for ANRY21 §9 and Spe26.
+- They led to the reproduction of the restarts.
+- Their scripts are listed in §7 with the labels "(paper audit 1)" and "(paper audit 2)".
+
+### C4. Reruns of the copied scripts
+
+The 13 files copied into `code/` are byte-identical to their originals in `code_audit1/` and `code_audit2/`, and their md5s are those listed in `STATUS.md`. I copied `code/` to `/tmp` and ran the copied scripts there, each single-threaded, six at a time on eight processors.
+
+| script | time | result |
+|---|---|---|
+| `santalo3d_polytopes.py` | 116 s | identical |
+| `santalo3d_polytopes.py fine random_polytope_1 128 512` | 48 s | identical |
+| `polytope3d_check.py` | 102 s | identical |
+| `polytope3d_all.py` | 433 s | identical |
+| `smooth3d_check.py` | 153 s | identical |
+| `ls_followup_check.py` | 411 s | identical |
+| `ls_restart.py` | 383 s | identical except line 14: \(8.860\times10^{-12}\) where the stored file has \(8.861\times10^{-12}\) |
+
+- For the four scripts that only print, I compared the printed output with the stored `.txt` file.
+- The `ls_restart.py` difference is the one §7 discloses ("the last digit of one residual of order \(10^{-11}\)"), and the quoted \(8.9\times10^{-12}\) is unaffected.
+- All error streams were empty, and no bytecode was written anywhere in `paper/busemann-petty-5/`.
+- The §7 statements about the copied scripts hold: `polytope3d_all.py` and `smooth3d_check.py` read `santalo_3d.json`, and the docstring of `santalo_3d.py` claims an error of the order of the squared grid spacing.
+
+### C5. Build and formalities
+
+- **Build.** I built `main.tex` alone in a fresh directory in `/tmp`, with four compilation passes in non-stop mode with halt on error. Every pass exits with code 0. The result has 15 pages, with no warnings, no undefined references or citations, no overfull or underfull boxes, and no "??".
+- **Text.** The text extracted from the fresh build is identical to that of the stored `main.pdf`.
+- **Metadata.** Title "The fifth Busemann-Petty problem: faces of solutions and bodies of revolution", Author "Curated by Paata Ivanisvili", and empty Creator and Producer.
+- **Acknowledgment.** It is exactly "This work was done with Grok Bot and Cursor agents."
+- **Names and e-mails.** `main.tex` contains no e-mail address, and the words added since commit `83bd8d08` contain no company, product or tool name.
+
+### C6. Optional (not required)
+
+Each of the following Old strings occurs exactly once in `main.tex`. A scratch copy with both replacements builds cleanly: 15 pages, no warnings.
+
+**1. Line 451.** "lower the residual only to \(5.9\times10^{-3}\) and \(5.4\times10^{-3}\), but a restart with \(600\) evaluations lowers it to \(7.5\times10^{-3}\)" can read as a contradiction, since \(7.5\times10^{-3}>5.4\times10^{-3}\).
+
+Old:
+```tex
+but a restart with $600$ evaluations lowers it to $7.5\times10^{-3}$, and a second restart, from that point, reaches the ball after $47$ evaluations.
+```
+New:
+```tex
+whereas restarting helps: a first restart with $600$ evaluations ends at $7.5\times10^{-3}$, and a second restart, from that point, reaches the ball after $47$ evaluations.
+```
+
+**2. Line 456.** In my computation, the first refinement, from \(6\cdot64^2\) to \(6\cdot128^2\) cube-sphere points, changed one value by \(3.4\times10^{-4}\). The stated bound holds for the last refinement.
+
+Old:
+```tex
+and within each of them refining the grid changes the values by less than $1.5\times10^{-4}$.
+```
+New:
+```tex
+and within each of them the last refinement of the grid changes the values by less than $1.5\times10^{-4}$.
+```
+
+**New script in `code_audit2/`.**
+
+- `lp_check.py` (md5 `025fd5cd9c7c8b27a4b3c0f4857e12cc`) writes `lp_check.txt` (md5 `fa91ea84d08786def9f5e92febac7839`).
+- It is self-contained: it imports nothing from `code/`, so running it writes no bytecode into the repository. Its 20 independent tasks take 85 s on 8 processes.

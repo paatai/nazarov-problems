@@ -1,5 +1,25 @@
 # STATUS — paper/busemann-petty-5
 
+Status: **Revision 2 (2026-12-09 19:50 PT; coordinator, four optional clarifications), awaiting confirmation by both paper auditors.** `main.tex` md5
+`c772e961d8d288908c33310c04043729`, `main.pdf` md5 `25138a5dc7c8086ff098149d0d4383c9`, **15 pp.** Both auditors confirmed revision 1 with PASS and no
+required change (sections "Confirmation round (revision 1)" of `AUDIT_paper_1.md` and `AUDIT_paper_2.md`); revision 2 applies their optional wording only.
+
+## Revision 2 (2026-12-09 19:50 PT, coordinator)
+
+Made in place from revision 1 (`main.tex` md5 `911fa3274be5d995b36e42207f362549`, commit `9d973297`). Exactly four changes:
+
+| source | place | change |
+|---|---|---|
+| audit 1, confirmation O1 | Remark 2.8, l. 230 | "…the left half of [MM12, (3)], which Martini and Mustafaev use for double cones…" → "…, whose right half Martini and Mustafaev use for double cones…" |
+| audit 1 O2 = audit 2 C6.2 | §5.4, l. 456 | "refining the grid changes the values by less than 1.5·10⁻⁴" → "the last refinement of the grid changes the values by less than 1.5·10⁻⁴" |
+| audit 1, confirmation O3 | §7, l. 497 | sentence added: the comments in `polytope3d_check.py`, `polytope3d_all.py` call the circles v^⊥ ridges of IK; the section function is differentiable at every u with no edge in u^⊥, and the first-order error comes from the conical points of §5.4, which are sampled |
+| audit 2, confirmation C6.1 | §5.3, l. 451 | "but a restart with 600 evaluations lowers it to 7.5·10⁻³" → "whereas restarting helps: a first restart with 600 evaluations ends at 7.5·10⁻³" |
+
+Build: four passes in `/tmp/bp5-r2`, all exit 0; 15 pages; no warnings, undefined references, overfull or underfull boxes, no "??"; pdfinfo Author
+"Curated by Paata Ivanisvili". Only `main.pdf` was copied back; `code/` unchanged.
+
+## Earlier status
+
 Status: **Revision 1 (2026-12-10, 03:21 UTC); awaiting the confirmation round of the paper audits.** `main.tex` md5
 `911fa3274be5d995b36e42207f362549`, `main.pdf` md5 `33a229b224bec8450d7304aa04eba0ce`, **15 pp.** Version 1 was audited twice
 (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`: both PASS WITH FIXES, no theorem changed). Every required fix of both audits is

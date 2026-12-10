@@ -1495,6 +1495,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   copied into code/ by origin; source + STATUS + code committed (PDF held back). Confirmation requests sent to both auditors.
   Audit 1 confirmation of revision 1 (19:48 PT): PASS (all F1–F10; AK15 Theorem 3.5/Remark 3.6 correct in the journal version; conical-point explanation confirmed;
   reruns byte-identical); optional O1 (Rem. 2.8 MM12 right half of (3)), O2 (§5.4 'last refinement'), O3 (§7 note on docstrings). Awaiting audit 2's confirmation.
+  Audit 2 confirmation of revision 1 (19:50 PT): PASS (no required change; ℓ_p values rechecked by a hull-free method). Revision 2 (19:50 PT, coordinator): the four
+  optional clarifications of both audits (Rem. 2.8, §5.3 restart sentence, §5.4 'last refinement', §7 docstring note); 15 pp. clean; main.tex c772e961…, main.pdf 25138a5d….
+  Confirmation requests sent to both.
 - uncentered-maximal-dimension (N029) constructor B (bc-c6211ae1…): the fractional tiling lemma FPL in ℝ² (or a class beyond Trotter's Thms 1–2), a
   structured LP on Trotter's set (cover or dual certificate), n ≥ 3.
   Constructor B done (16:01 PT; unaudited): **FPL_(2,1) is FALSE** [computer-assisted; exact integer dual certificate on V_* = 128×128 square minus two unit holes
