@@ -1053,3 +1053,62 @@ does the following:
 rerun against revision 1, whose Old texts are gone.
 
 STATUS: confirmation complete (PASS).
+
+## Confirmation round (version 2, revision 2)
+
+Date: 2026-12-10 (UTC), from 09:22 to 09:26. I checked revision 2 (commit `f825d04c`) against revision 1, as extracted
+from commit `23aa78be`, and read the revision-2 note at the top of `STATUS.md`. I made no repository writes (no
+staging, commits or pushes). I edited nothing except this section.
+
+### Verdict: PASS
+
+The single change is correct and introduces no error. Nothing else in the paper refers to the dropped count. The fresh
+build is clean, and the formalities are met.
+
+**md5s.**
+
+| File | md5 | Notes |
+|---|---|---|
+| `main.tex` | `d532c4f5f21ad5882051fa22880051ee` | 876 lines, identical to commit `f825d04c` |
+| `main.pdf` (working tree) | `1c08ee832bb9f05894d79fffd4b66677` | 25 pages, not committed, untouched |
+| revision 1 base | `850fe1469e4d78235ab1b0834fdc783a` | at `23aa78be` |
+| `STATUS.md` | `ac40f9eba3fab75709640a7c7c039db4` | as now committed |
+
+**The only change.** The source diff against revision 1 is the single line 696 of Proposition 5.20. The clause
+"(for k ≤ 64 there is exactly one such root if k is even and none if k is odd)" is removed, and the sentence now ends
+"every other real root is less than −1."
+
+**Why the change is safe.**
+- The retained statement is exactly what the proof at l. 704 establishes. There 2 is shown to be the only real root
+  greater than −1, and −1 is not a root.
+- The record agrees. Hostile finding F6 (`audit_hostile_B.md`) supported the count by Sturm counts for k ≤ 60 only, and
+  says that "only 'every other real root is < −1' is used later".
+
+**No other reference to the count.** I searched the whole source for real roots, "such root", the parity of k and
+k ≤ 64.
+- The only remaining uses of real roots are the retained statement, its proof (l. 704) and l. 720. Line 720 uses only
+  "the real roots of Q_k other than 2 are less than −1".
+- At l. 176, the description of the incorporated hostile finding on "the real roots of Q_k in Proposition 5.20"
+  remains accurate.
+- The remaining "k ≤ 64" at l. 716 concerns simple roots, and those at l. 724 and l. 726 concern the root counts with
+  positive real part and their provenance. None of them refers to the dropped count.
+
+**My fixes still apply.** A copy of `confirm_r1_audit1.py` was run in `/tmp` on revision 2. R1–R7 are still applied
+verbatim. Revision 2 differs from version 2 in 19 lines: the 18 lines of revision 1 and l. 696. The Old texts of my
+declined O2 and of the other audit's O3 at l. 696 are gone with the clause. This is consistent with the ruling, since
+no new mathematics is added. The stored `confirm_r1_audit1.txt` was not regenerated, and its md5 is still
+`58042e084c357ed005f3e62f229b5bb5`.
+
+**Build and formalities.** A fresh build in a new `/tmp` directory ran four passes, each with exit code 0.
+- 25 pages. The log has no warning, no undefined or multiply defined reference, no overfull or underfull box and no
+  missing character. There is no "??".
+- All 25 fonts are embedded. The title and author fields are as before, with the author exactly "Curated by Paata
+  Ivanisvili", and the creator and producer fields are empty.
+- The extracted text is identical to that of the working-tree `main.pdf`.
+- Compared with revision 1, only page 18 changes, and its first and last lines are unchanged, so no page break moved.
+  The text extraction also differs in one display of the proof of Lemma 5.18 on the same page. That is a
+  line-grouping artifact of the shifted vertical spacing: the source of the display is unchanged, and the two
+  renderings of page 18 look the same apart from the shortened sentence.
+- The author line and the required acknowledgment sentence are unchanged.
+
+STATUS: confirmation of revision 2 complete (PASS).

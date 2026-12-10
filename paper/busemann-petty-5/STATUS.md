@@ -2,8 +2,10 @@
 
 ## Revision 1 of version 2
 
-Status: **VERSION 2, REVISION 2 (2026-12-10 01:21 PT; coordinator, one clause), awaiting confirmation by both paper auditors.** `main.tex` md5 `d532c4f5f21ad5882051fa22880051ee`,
-`main.pdf` md5 `1c08ee832bb9f05894d79fffd4b66677`, **25 pp.** Both auditors confirmed revision 1 with PASS; audit 2 recommended dropping one unmarked count.
+Status: **VERSION 2: FINAL (2026-12-10 01:24 PT). Paper 95, version 2. Both version-2 paper audits passed with fixes; revision 1 (all required fixes) was
+confirmed with PASS by both; revision 2 (one clause, audit 2's recommendation) was confirmed with PASS by both (sections "Confirmation round (version 2,
+revision 2)" of `AUDIT_paper_1_v2.md` and `AUDIT_paper_2_v2.md`).** `main.tex` md5 `d532c4f5f21ad5882051fa22880051ee`, `main.pdf` md5
+`1c08ee832bb9f05894d79fffd4b66677`, **25 pages**. Version 1 (15 pp.) is FINAL; its record follows.
 
 ## Revision 2 of version 2 (2026-12-10 01:21 PT, coordinator)
 

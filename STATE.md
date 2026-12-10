@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-10 01:01 PT (= 2026-12-10 09:01 UTC; hour ~103 of 135). Checkpoint 01:01 PT: remote in sync; README format current; nothing stalled. Since 23:30 PT: N108 type (𝒫₄) excluded — VERIFIED (fixed points with ≤ 4 atoms are strictly convex or prisms) → Paper 94 v3 writer running; Paper 95 v2 (N112) audits PASS WITH FIXES → revision 1 running; N112 constructor C (ℝ⁶, Lemma M₆) running; N108 constructor F ((𝒫₅), u and masses free) launched. Finals: Papers 91–96; new versions N187 v3, N060 v3, N080 v4, N099 v3, N053 v2, N029 v2, N108 v2.
+Last updated: 2026-12-10 01:01 PT (= 2026-12-10 09:01 UTC; hour ~103 of 135). Checkpoint 01:01 PT: remote in sync; README format current; nothing stalled. Since 23:30 PT: N108 type (𝒫₄) excluded — VERIFIED (fixed points with ≤ 4 atoms are strictly convex or prisms) → Paper 94 v3 writer running; Paper 95 v2 (N112) audits PASS WITH FIXES → revision 1 running; N112 constructor C (ℝ⁶, Lemma M₆) running; N108 constructor F ((𝒫₅), u and masses free) launched. Finals: Papers 91–96; new versions N187 v3, N060 v3, N080 v4, N099 v3, N053 v2, N029 v2, N108 v2, N112 v2.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -31,7 +31,7 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
 abn-constant (7), ad-regular-zbar-kernel (33, version 2), almost-periodic-centre (16), backward-uniqueness (21, version 2),
 barker-larman-planar (14), basin-tails (13), beckner-cube (13), bellman-bump (13), bergman-angular-mass (11), bernoulli-factory (14),
 bilipschitz-factorization (14), bonnesen-klee-uniqueness (15), bonnesen-sections (16), boundary-doubling-cones (36, version 3),
-bounded-onb-exponentials (29, version 3), burgers-continuity (14), busemann-petty-5 (15), centers-mean-width (18), central-section-perimeters (18),
+bounded-onb-exponentials (29, version 3), burgers-continuity (14), busemann-petty-5 (25, version 2), centers-mean-width (18), central-section-perimeters (18),
 chemotaxis-bound (24, version 2), continuous-factorization (12), convex-body-domination (17), cww-constant (17),
 density-zero-spectrum (22, version 2), dilation-lifting (21), dilation-transport (24, version 2), dirichlet-convex (19), disc-capacity (11),
 energy-chain (23), exp-sum-zeros (15), factory-moments (18), five-conditions (15), flotation-continuum (12), flotation-homothety (27, version 3),
@@ -873,6 +873,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Audit 2 confirmation of revision 1 (01:21 PT): PASS; recommended dropping the unmarked real-root count in Prop. 5.20. Revision 2 (01:21 PT, coordinator, one clause);
   main.tex d532c4f5…, main.pdf 1c08ee83…; 25 pp. clean. Confirmations requested.
   Audit 2 confirmation of revision 2 (01:23 PT): PASS. Awaiting audit 1's.
+  Audit 1 confirmation of revision 2 (01:24 PT): PASS → **PAPER 95 v2 FINAL** (25 pp.; md5 d532c4f5… / 1c08ee83…); main.pdf committed; sheet and README updated.
   1026: copy audit 2's S4_highprec outputs into code/ and cite them — ruling R2a); optional C1 (line 198) applied. Revision 2 after audit 2's confirmation.
   Audit 2 confirmation of revision 1 (21:29 PT): PASS (source for '28.57 at n = 80' needed; line 978 acceptable; with R2a line 1019 must change). Revision 2
   (21:29 PT, coordinator): R1a, R2a.1–2 (+2 files copied into code/), line 1019, C1; 28 pp. clean; main.tex bc6f42de…, main.pdf 95bab6a5…. Confirmations requested.
