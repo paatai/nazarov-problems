@@ -1,0 +1,6 @@
+subsets of size 3..7: 5720; spanning: 5671 (paper: 5671); non-spanning: 49
+(P2) solutions: 691 (paper: 691); h(Z) = N(Z): 691; near-pencils: 691; mismatches: 0
+count of near-pencils by hand: spanning triples 246 + (9*4*9 + 4*1*10) quadruples + 9*9 quintuples = 691
+cube: N(Z), N(Pi Z), N(Pi^2 Z) = 3, 3, 3
+rhombic dodecahedron: N(Z), N(Pi Z), N(Pi^2 Z) = 4, 6, 7
+prism + generator in a vertical plane: N(Z), N(Pi Z), N(Pi^2 Z) = 5, 6, 7

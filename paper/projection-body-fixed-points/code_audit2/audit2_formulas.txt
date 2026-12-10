@@ -1,0 +1,20 @@
+(1) product formula, d_i = 1 convention Pi[alpha,beta] = [-1,1]
+   max relative error over 16 products x 40 directions: 5.49e-09
+(2) prism C x [-h,h]: Pi = diag(4hR,|C|/h) K and Pi^2 = 16 h |C| K
+   Pi K = diag(4hR,|C|/h)K: max rel err 6.17e-16;  Pi^2 K = 16h|C| K: max rel err 7.45e-10
+   cube: h_PiQ(u)/h_Q(u) = 4.000000000000 (expect 4)
+(3) cylinder K0 = B^2 x [-1,1]: Pi K0 = diag(4,4,pi) K0 (T0 = diag(4,4,pi))
+   max rel err of |K0|u^perp| vs h_K0(diag(4,4,pi)u): 1.43e-08 (polygonal circles, 20000 vertices)
+   P(K0) = |Pi K0|/|K0|^2 = 8.000000000000, P(B^3) = 3pi^2/4 = 7.402203
+(4) generating measure of Pi Z(mu): h_{Pi Z}(u) = 2 iint |<u, v x w>| dmu dmu
+   random zonotopes (6 generators): max rel err 8.06e-16
+   ball: 2 iint |<u,v x w>| dmu dmu = 3.1414 (Monte Carlo, 2e6 pairs; exact pi = 3.1416)
+   unit disc Z(lam_E/4): area formula of Lemma 2.4(a) gives 3.141592653590 (exact pi)
+(5) projection lemma: Pi(K1+C')|n^perp = Pi K1|n^perp + 4 h_K1(n) R_n C'
+   max rel err 4.37e-16 (6 random K1, C', n; 25 directions each)
+(6) face lemma (exact zonotope version): second differences of h_{Pi L} at n
+   max rel err of face support (finite differences, eps=1e-6): 2.99e-09
+(7) Case B bookkeeping identities (n = e3, w in n^perp, I = [-aw,aw])
+   |C+I| = |C|+4a h_C(e): 3.3e-16;  L|n^perp = PiZ|n^perp + tR_nC + [-tae,tae]: 4.3e-16
+   L_2|n^perp = PiZ|n^perp + tR_nC: 4.5e-16;  h_C''(e) = ta: 1.6e-16;  area identity: 1.9e-16
+(8) Remark R4: 4 pi t^2 (pi+4t) at t=0.3 = 4.9102 (paper: 4.91); h_Pi2K(e3) = pi(pi+4t)^2 = 59.2172

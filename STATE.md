@@ -1435,6 +1435,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper audit 1 (15:58 PT, bc-9be19671…): PASS WITH FIXES; face lemma and Case B correct (no gaps); 14 scripts reproduce. Fixes: F1 abstract 'nonzero
   zonoid' (Z = {0} gives a prism, which solves P2); F2 Theorem A (C_n): circles pass through a common atom, add the one-line proof; F3–F5 label r(L) = √2 and
   2.128 numerical, 'only ellipsoids were found'; F6 credit (Weil known, matroid proof known in substance). Awaiting audit 2.
+  Paper audit 2 (16:02 PT, bc-059cfee6…): PASS WITH FIXES; no math error (‡ face lemma and Case B reproved). Fixes: Ortega-Moreno–Schuster prove balls only and
+  exclude Π; Saroglou's Weil bodies exclude ball factors; Basterfield–Kelly about incidence spaces; drop Gardner 2006 (not searched); replace 'by
+  approximation' (line 174) by a directional-derivative proof; 2.128 numerical; test_rev.txt timing line. Revision 1 sent to the writer (bc-05bcdc09…).
 
 ## Twenty-ninth wave (launched 2026-12-09 14:32 PT; ~3 h, ≤ 2 cores at nice 10; STILL OPEN)
 - busemann-petty-5-8 (N112, N113 = fifth and eighth Busemann–Petty problems): note-writer + constructor A (bc-0ecae38c…): bodies of revolution (1D
