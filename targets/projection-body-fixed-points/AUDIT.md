@@ -146,3 +146,20 @@ integer coefficients 2..1536; Q is S₃-invariant and vanishes on the prism fami
 ΠK = TK (Paper 94 Theorem A is proved for (FP)); for Π²K = cK only the exclusions ((𝒫₃), (𝒞_n), one atom) hold. Novelty: C's structure lemmas and finite systems,
 D's §6 system, Lemma F3 with Theorem 5.1 and the "at most three atoms" consequence NEW AS FAR AS WE CAN TELL (certificate technique known); Lemma 4.2 (prisms)
 known in substance. Awaiting blind CD.
+
+## Blind reconstruction CD (bc-cf2114fe…, `blind_reconstruction_CD.md`), finished 2026-12-09 22:36 PT — recorded by the coordinator
+R1 (structure of ΠK, also for arbitrary s_i; numerical agreement 4·10⁻¹⁶), R2 (all twelve conditions; no formula differs; d_k > 0, κ_i > 0), **R3 (Lemma F3) proved by
+an independent exact certificate** (c eliminated; degree ≤ 2 multipliers, four closed formulas plus permutations; Q with 677 terms, positive integer coefficients in
+[4, 3072]; verified three ways; two further certificates (619 and 663 terms); degree-1 multipliers give none), **R4 proved** (no (𝒫₃) body satisfies Π²K = cK; every
+solution of ΠK = TK in ℝ³ with at most three atoms is strictly convex or a linear image of a prism C × [−1,1]); R5 derived: the (𝒫_n) system closes with 5n − 3
+equations in 6n − 2 unknowns (parameters s₀, s_i, δ_il = |det(p_i,p_l)|), but for n ≥ 4 non-coordinate quantities enter (support values of Z and C₀ at the poles
+n_i = e₃ × p_i; areas of projections of Z + Σ_(l≠i) D_l onto the oblique planes p_i^⊥) — to be reconciled with the hostile's description in the (𝒫₄) work; prisms solve
+it (n = 4, 5); n = 4 slice inconclusive.
+
+## Coordinator's verdict, third and fourth passes (2026-12-09 22:38 PT)
+**VERIFIED (hostile audit CD + blind reconstruction CD, level 1): no convex body of type (𝒫₃) satisfies Π²K = cK** (constructor C's reduction to twelve polynomial
+conditions + constructor D's exact Pólya-type certificate, reproduced independently by both passes). Consequently (with Paper 94's Theorem A, proved for (FP), and the
+exclusion of (𝒞_n)): **every fixed point ΠK = TK in ℝ³ whose generating measure has at most three atoms is strictly convex or a linear image of a prism C × [−1,1]**;
+for (P2) Π²K = cK alone, the exclusions of (𝒫₃), (𝒞_n) and the one-atom case hold. NEW AS FAR AS WE CAN TELL (certificate technique known). Apply the hostile's fixes
+(scope of the classification; citation numbering; wording). **N108 stays PARTIAL (stronger).** Open: type (𝒫_n), n ≥ 4 (a closed finite system exists; constructor E
+running on n = 4), Lemma S, infinitely many atoms, the full classification. Paper 94 needs version 3 (after constructor E reports).

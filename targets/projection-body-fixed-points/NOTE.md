@@ -127,3 +127,14 @@ has finitely many atoms is a linear image of a prism.
 | S* | reverse Jensen $\int_0^1\log\psi\,t^{-1/2}dt\ge0$ for positive smooth solutions (would give Lemma S for $L^p$ densities) | [open] | — |
 
 F4'' is now: type $(\mathcal P_n)$, $n\ge3$, open (type $(\mathcal C_n)$ excluded by S7). F5' (Lemma S) is open; reduced to S* (or monotonicity of the running mean).
+
+## 8. Third and fourth passes (constructors C, D; VERIFIED by hostile audit CD + blind reconstruction CD)
+
+| # | Claim | Tag | Novelty |
+|---|---|---|---|
+| T1 | Structure of ΠK for type (𝒫₃) (C Lemma 2.1) and the twelve conditions (A_i), (L_ij), (D_i) (C Prop. 2.2) | [proved, verified] | NEW AFAWCT |
+| T2 | Lemma F3: the twelve conditions have no positive solution (D's exact certificate; independent certificates by both verification passes) | [proved, verified] | NEW AFAWCT (technique known) |
+| T3 | No convex body of type (𝒫₃) satisfies Π²K = cK | [proved, verified] | NEW AFAWCT |
+| T4 | Every fixed point ΠK = TK in ℝ³ with at most three atoms is strictly convex or a linear image of a prism | [proved, verified] | NEW AFAWCT |
+| T5 | For (𝒫_n), n ≥ 4, the matching conditions close into 5n − 3 equations in 6n − 2 unknowns (D §6; non-coordinate quantities enter for n ≥ 4) | [proved] | NEW AFAWCT |
+| T6 | (𝒫_n), n ≥ 4, excluded | [open] (constructor E on n = 4) | — |
