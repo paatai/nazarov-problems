@@ -174,3 +174,12 @@ pass's hostile audit (F4) — two independent audits, no blind reconstruction of
 Novelty: Theorem E and Corollary E1 NEW AS FAR AS WE CAN TELL. **N178 stays PARTIAL (substantially stronger).** Open: whether the factor log γ is needed (a lower bound
 cγ^{1/2}log γ); N(γ,1) and times T ∈ (1,2); Q2(b) (the delay; on the route of Remark rem:route the log γ coefficient is exactly 1/c); the two-sided form of τ_C outside
 the regime. Paper version 5 writer launched.
+
+## Sixth pass (constructor F, finished 2026-12-10 09:07 PT; `constructor_F.md`, 480 lines, md5 f70c6ea270dc2a0ad26cf681f4a49620) — UNAUDITED
+Targets: is log γ needed; times T ∈ (1,2) and N(γ,1). Claims [proved]: **Theorem F1 (the factor log γ is needed): for γ ≥ γ₀ (huge, ~10^26.5 with the constants used)
+and 1 ≤ T ≤ γ^{1/2}, some bounded compactly supported density gives ‖P_Tρ₀‖_∞ ≥ cγ^{1/2}T⁻¹log γ (c = 4·10⁻⁶), at every fixed T**; **Theorem F8: ‖P_t‖_{1→∞} ≤ Cγ^{1/2}log γ
+for all γ ≥ 100 and t ≥ 1**; **Corollary F9: exact order γ^{1/2}log γ for every t ∈ [1,2]** (β₁ = β₂ = ½); Lemmas F-A, F2 (arrival-window lower bound matching Theorem J),
+F3 (E₁τ_{r₁} ≤ 2γ⁻¹log γ), F4 (rim kernel D_v ≥ 0.1v^{−1/2}), F5/F6 (hitting densities on [1/16, ∞), [1/8, ∞)), Proposition F7 (radial γ^{1/4} for t ≥ ¼; answers
+rem:Ltimes); lem:tail re-derived; delay on the route of rem:route c⁻¹(log γ + 2 log log γ + log σ⁻¹) + O(1). [numerical] capture-time ratio ≈ 0.45–0.48 of log γ;
+√v·D_v ≈ 0.71–0.82. Open: T-decay for T > 2; the constant 1/(16π^{3/2}); Q2(b).
+Hostile audit F and blind reconstruction F (level 1, `blind_statements_F.md`: R1–R6) launched (09:10 PT).
