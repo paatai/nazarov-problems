@@ -1,0 +1,84 @@
+{
+ "delta_in": 0.00017570998115339293,
+ "delta_cr": 1.4541175627123376e-05,
+ "inside_B6": [
+  {
+   "n": 3,
+   "stated_threshold": 1457029.0267501422,
+   "smallest_integer_R_that_works": 1457203,
+   "stated_threshold_suffices": false,
+   "bernoulli_threshold": 1457202.2606481914,
+   "summary_1p5e6_suffices": true
+  },
+  {
+   "n": 4,
+   "stated_threshold": 2914058.0535002844,
+   "smallest_integer_R_that_works": 2914277,
+   "stated_threshold_suffices": false,
+   "bernoulli_threshold": 2914404.521296383,
+   "summary_1p5e6_suffices": true
+  },
+  {
+   "n": 5,
+   "stated_threshold": 4371087.080250427,
+   "smallest_integer_R_that_works": 4371351,
+   "stated_threshold_suffices": false,
+   "bernoulli_threshold": 4371606.781944574,
+   "summary_1p5e6_suffices": true
+  },
+  {
+   "n": 10,
+   "stated_threshold": 11656232.214001138,
+   "smallest_integer_R_that_works": 11656723,
+   "stated_threshold_suffices": false,
+   "bernoulli_threshold": 11657618.085185532,
+   "summary_1p5e6_suffices": true
+  }
+ ],
+ "crossing_B6": [
+  {
+   "n": 3,
+   "stated_threshold": 17606602.475928474,
+   "smallest_integer_R_that_works": 17605436,
+   "stated_threshold_suffices": true,
+   "bernoulli_threshold": 17605435.01472066,
+   "summary_1p5e6_suffices": null
+  },
+  {
+   "n": 4,
+   "stated_threshold": 35213204.95185695,
+   "smallest_integer_R_that_works": 35210743,
+   "stated_threshold_suffices": true,
+   "bernoulli_threshold": 35210870.02944132,
+   "summary_1p5e6_suffices": null
+  },
+  {
+   "n": 5,
+   "stated_threshold": 52819807.42778542,
+   "smallest_integer_R_that_works": 52816050,
+   "stated_threshold_suffices": true,
+   "bernoulli_threshold": 52816305.04416198,
+   "summary_1p5e6_suffices": null
+  },
+  {
+   "n": 10,
+   "stated_threshold": 140852819.8074278,
+   "smallest_integer_R_that_works": 140842585,
+   "stated_threshold_suffices": true,
+   "bernoulli_threshold": 140843480.11776528,
+   "summary_1p5e6_suffices": null
+  }
+ ],
+ "B11": {
+  "s0": 6.063304075117534e-07,
+  "s0_lt_7em7": true,
+  "rho_max_bound": 0.9992990007009993,
+  "layer_area": 0.00031529181484720424,
+  "layer_lt_4em4": true,
+  "E_lower_bound": 12286.666058196155,
+  "t_times_area": 12286.5,
+  "margin": 0.1660581961543162,
+  "stated_0_75x0_2218": 0.1663734879691634,
+  "largest_t_with_rho_le_1_given_fmax_1.3324": 0.7505261182827979
+ }
+}

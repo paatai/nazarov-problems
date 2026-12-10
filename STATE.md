@@ -1460,6 +1460,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   t ≤ 3/4 (so Lerner's C_n(λ) < 1/λ); positive: FPL_(n,2^(n/2)) (C = 2 in the plane) ⟹ ε*_cube(2,p,1) > 0 for p < 2, C_n(λ) ≥ 1/(2^(n/2)λ). The conjectured
   sharp value is not refuted. Missing: a dimension-free covering constant. NOTE: Paper 93 states FPL as open — needs v2 if verified. Blind statements B (R1–R6);
   hostile B and blind B launched.
+  Hostile B done (16:34 PT, bc-cd3c9e9b…): VALID WITH FIXES, no fatal/serious (10 minor; e.g. B6 prism threshold 0.012% too small). Thm B5, crossing
+  certificate, B2, B4, B8, B10, B11, B12 VALID; B1, B3, B6, B7, B9 VALID WITH FIXES. Independent exact checker (no shared code): zero violations in both
+  certificates; both checkers catch 10⁻⁸ one-cell perturbations; the crossing certificate alone gives C ≥ 1 + 1.45·10⁻⁵ (without B1). Novelty: B5, B10, B11,
+  B12 NEW AFAWCT; duality lemmas known in substance; sharp constant not refuted. Awaiting blind B.
 - ad-regular-zbar-kernel (N053): blind C (bc-8ecd2c6f…) produced no file in 3 h → blind C2 (bc-b4d52eea…) launched with separate output files.
 - projection-body-fixed-points (N108) constructor B (bc-c1e62cc3…; launched 16:05 PT): Lemma S (strictly convex zonoids of revolution with ΠZ = diag(a,a,b)Z are
   ellipsoids), then Lemma M (mixed configurations).
