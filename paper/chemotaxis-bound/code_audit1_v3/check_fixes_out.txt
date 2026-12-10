@@ -1,0 +1,23 @@
+main.tex md5 3abfb3fab4e15a959fcc6e83e0390a75 (expected 3abfb3fab4e15a959fcc6e83e0390a75): True
+Old/New pairs:
+  R1   Old occurs 1 time(s) in main.tex
+  R2   Old occurs 1 time(s) in main.tex
+  R3a  Old occurs 1 time(s) in main.tex
+  R3b  Old occurs 1 time(s) in main.tex
+  R3c  Old occurs 1 time(s) in main.tex
+  R3d  Old occurs 1 time(s) in main.tex
+  R3e  Old occurs 1 time(s) in main.tex
+  R3f  Old occurs 1 time(s) in main.tex
+  R4   Old occurs 1 time(s) in main.tex
+  R5a  Old occurs 1 time(s) in main.tex
+  R5b  Old occurs 1 time(s) in main.tex
+Printed roundings:
+  exact coefficients: C = 0.426777, A = 0.211681, B = 0.643625
+  u=10: derivative -0.228722; printed bound -0.228847; corrected bound -0.228230
+  printed 'at most' fails at u=10: True; corrected coefficients are safe for u >= 10: True; corrected bound negative at u=10: True
+  d/dgamma v_* = 0.426777 gamma^(-1/2) (printed 0.4268: safe True); 1/4 - 0.426777/10 = 0.207322 >= 0.207
+  stored max ratio in code/radial_bound/check_Fprime_out.txt: 0.21705 (> 0.217: True; <= 0.2171: True)
+Builds (four pdflatex passes each):
+  /tmp/audit1v3_build_orig: errors 0, warnings 0, 'undefined' 0, bad boxes 0, '??' 0, pages 31, PDF author 'Curated by Paata Ivanisvili'
+  /tmp/audit1v3_build_patched: errors 0, warnings 0, 'undefined' 0, bad boxes 0, '??' 0, pages 31, PDF author 'Curated by Paata Ivanisvili'
+ALL CHECKS PASSED

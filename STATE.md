@@ -1865,7 +1865,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   false — Prop. 8.18), Theorem F at every radius, erratum 0.1962 → ≥ 0.19947; md5 3abfb3fa… / eecbc73d…; clean build. Source + STATUS + code committed (PDF held
   back; b2cea8f8); two v3 paper audits launched: auditor 1 bc-08d7653f… (mathematics), auditor 2 bc-f6bd6373… (consistency, credits, bibliography, code).
   N178 paper v3 audit 2 (06:02 PT): PASS WITH FIXES (5 minor: DLMF 8.2.6; Prop. 8.12 is used in Lemma 8.16; Remark 7.4(d) grid and 0.218; credits: hostile m8, m9
-  not applicable; ε(400) = 0.0147); §8 correct; references verified. Awaiting audit 1.
+  not applicable; ε(400) = 0.0147); §8 correct; references verified.
+  N178 paper v3 audit 1 (06:09 PT): PASS WITH FIXES (R1 Prop. 8.12 coefficients; R2 0.2171; R3 † on Lemmas 8.11, 8.16 and ε(γ), §1.9 sentences; R4 κ; R5 m9 not
+  made). Revision 1 by the coordinator (06:10 PT; 14 replacements merging both; 31 pp.; md5 ec2d44e6… / 8b65e9ff…; clean build); confirmations requested.
 - N178 constructor D done (05:56 PT): the coordinator's target (γ^{1/4} for all data) was false — the first pass's Theorem A1 gives β ≥ 1/2; proved: data in a fixed
   ball keep the radial order γ^{1/4} (Thm D1, Cor. D1′), and **‖P_t‖_{1→∞} ≤ Cγ^{3/4} for all data, t ≥ 2 (Thm D2)** ⟹ 1/2 ≤ β_2 ≤ 3/4 (source: ≤ Cγ); missing lemma
   (M2D) for γ^{1/2}log γ. Hostile D (bc-905b056c…) and blind D (bc-384c6422…; level 1, R1–R5) launched (06:00 PT).
@@ -1882,7 +1884,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - N112 blind reconstruction D done (05:52 PT; bc-5c63bf6b…): R1–R6 all proved at level 1, incl. **R5: every (BP5) body of revolution in even n ≥ 6 is an
   ellipsoid** (simpler route: one fixed window); unrequested one-pass extra: n = 4 under C^{1,1} of ρ at the ends. Hostile D (06:06 PT): VALID WITH FIXES (F1–F7 minor;
   D4 NEW AFAWCT). **VERIFIED → N112 fourth pass** (06:08 PT): BP5 bodies of revolution in even n ≥ 6 are ellipsoids; N112 PARTIAL (stronger); AUDIT, NOTE, YAML,
-  sheet (vi), README updated; Paper 95 v4 writer launched.
+  sheet (vi), README updated; Paper 95 v4 writer launched (06:10 PT, bc-b147cadb…).
 - N029 constructor C done (05:42 PT): **C^cov_n ≤ 1/κ_n < 2 for every n** (continuous average of maximal centred cubes + ray argument; Whitney discretisation),
   and a dimension-free level-set inequality for M_λ over every symmetric convex body ⟹ **ε*_K(n,p,1) > (p/(2(p−1)))^{1/p} − 1 for 1 < p < 2, all n, all K** (would
   answer Question (a) for p < 2). Coordinator re-derived the ray bound and γ_n(λ). Hostile C (bc-f06536f7…; with a serious novelty search) and blind C

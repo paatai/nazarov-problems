@@ -1,3 +1,15 @@
+## Version 3, revision 1 (coordinator, 2026-12-10 14:10 UTC) — awaiting confirmation by both v3 auditors
+
+Both v3 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v3.md`: R1–R5; audit 2 `AUDIT_paper_2_v3.md`: R1–R5); no mathematical error. Revision 1 = 14 exact
+replacements: Prop. 8.12 proof '4/u − 0.4267(0.2116u − 0.6437)' (a1 R1); Remark 7.4(d) the actual grid (a2 R3) with the bound 0.2171 (a1 R2; stored max 0.21705);
+† on Lemma 8.11, on the explicit ε(γ) of Prop. 8.12 and on Lemma 8.16, and the two §1.9 sentences (a1 R3a–R3f); κ := γ(1+r₁)/2 defined in Lemma 8.11 (a1 R4);
+credits: 'thirteen minor changes. Eleven are incorporated: …' and 'The other two concern only material that is not reproduced here: six under-rounded
+constants in a proof of the write-up (Remark 11.3), and an annotation of … a script of the write-up, which does not accompany this paper.' (a1 R5 and a2 R4
+merged: both agree m9 was not made; m8 concerns a proof not reproduced, disclosed in Remark 11.3); DLMF 8.2.6 (a2 R1); §1.6 'Proposition 8.12, which is
+used in the proof of Theorem I; the other is false as stated … and is not needed' (a2 R2); ε(400) = 0.0147 (a2 R5). (STATUS.md's own mention of DLMF 8.2.7 in
+earlier sections is historical.) `main.tex` md5 `ec2d44e6c12e9cd647910256eda2deda`; `main.pdf` md5 `8b65e9ffb98945129db5071f9a4bc7b1`, 31 pages; four pdflatex
+passes in `/tmp/chemo_v3_rev1_141015`: 0 errors, 0 warnings, 0 overfull or underfull boxes, no '??'.
+
 # Status — paper/chemotaxis-bound
 
 ## Version 3 — WRITTEN, NOT YET AUDITED (2026-12-10)
