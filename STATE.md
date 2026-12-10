@@ -1747,6 +1747,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (04:00 PT; 13 replacements merging both audits; 14 pp.; md5 bfec27ce… / a7005009…; clean build; sheet: Vasilyev Thm. 1); confirmations requested.
   Audit 1 confirmation of revision 1 (04:03 PT): FAIL on audit 2's R4 only — [KK24] pages are 1841–1849 (coordinator checked: Crossref and OpenAlex,
   DOI 10.1134/s1995080224601395, Lobachevskii J. Math. 45(4) 1841–1849); revision 2 = revert '1866--1874.' → '1841--1849.' after audit 2's confirmation of revision 1.
+  Audit 2 confirmation of revision 1 (04:06 PT): PASS. Revision 2 applied (04:07 PT; md5 00fea530… / 54ac0c92…; 14 pp.; clean); confirmations of revision 2 requested.
   N123 paper v4 written (03:40 PT): 36 pp. (from 27); main.tex 21a9479b…, main.pdf fcd99a9b…; new Theorem 1.8 (C³ radius 3.3·10⁻⁶(½−D), C² radius
   1.37·10⁻³(½−D)²), Section 6 (proofs, hostile fixes, blind's constants, obstruction), §1.8 pass attribution, Problem 7.6 (tame estimate) + Remark 7.7; five
   scripts (credited); coordinator rebuild clean; flagged: hostile m1 partly wrong (only the correct part applied), [Sh] is a recorded lecture, six bounds

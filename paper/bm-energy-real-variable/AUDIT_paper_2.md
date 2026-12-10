@@ -236,3 +236,39 @@ Remark 4.2 (Nazarov cost $=\infty$) is unmarked; it is (B3) of the write-up, whi
 `a2_energy_L.py` (+`.txt`): $E(\psi_L)$ exact/FFT, $E(k_j)$, $L(\Om)$, supports, flat tops, $\sum1/j$. `a2_lemmaN_cost.py` (+`.txt`):
 Lemma N on random signed Poisson sums, flat tops under $P_\eps$, cost bound on bumps. `a2_rerun.sh` (+`a2_rerun_summary.txt`): fresh
 `/tmp` rerun of the six scripts of `code/`. All run single-threaded on one core.
+
+## Confirmation of revision 1
+
+**Verdict: PASS.**
+
+Version checked: `main.tex` md5 `bfec27cebd108c6ef0fee4b7b3beda87`, the same as commit `d053208e` and unchanged at HEAD `11b05be3`. Working-tree `main.pdf` md5 `a700500952c92c18512a70dea937642b`. Compared with the audited file `f1136e8237223cb94132f12dfc2f66ff` (commit `e449fbb2`).
+
+**(a) My fixes are in place.** Each New string of R1–R4 occurs exactly once, and no Old string occurs (checked by script). The range in R1 ("this step … for $0<\eps\le1$") is consistent with the new §1.4 range ("checked by the hostile audit for $0\le\eps\le1$"). The case $\eps=0$ is $\Om$ itself, which the hostile audit also checked.
+
+**(b) The other changes are correct.**
+1. §1.4, numerics of the hostile audit. The new wording is accurate. `audit_hostile.md` (lines 258–266) and `code_hostile/check_lemmaH_example.py`, the hostile's only script, compute both examples: the original one (0.065, 0.031, 0.016) and the corrected one (0.876, 0.986, 0.9997).
+2. §1.4, qualifications.
+   - Theorem A: the qualification agrees with my §9 item 2.
+   - Theorem B: the blind's Theorem 3.2 and Proposition 3.4 assume $0<\beta<1$ (`blind_reconstruction.md` lines 187 and 237). The reduction of $\beta=1$ to BM1 is the hostile's (`AUDIT.md` line 23; Remark 5.5(i)).
+3. New references, checked against Crossref and arXiv. All three are correct.
+   - [Va22]: Proc. Amer. Math. Soc. 150, no. 4, 1601–1611, DOI 10.1090/proc/15805. The arXiv:1911.07364 journal reference agrees.
+   - [Va25]: Math. Ann. 391, issue 4, 6057–6072, DOI 10.1007/s00208-024-03071-9. The arXiv:2306.12397 journal reference agrees.
+   - [Wei26]: Longben Wei, arXiv:2611.35593 (math.CA, submitted 26 Nov 2026), exact title.
+
+   The novelty sentence describes all three works correctly. None of them contains a result of the type of Theorems A–C or Proposition D; Wei's counterexamples live in $\R^d$ and are of a different kind.
+4. §8, "the script's message tests the weaker bound $20$". Accurate: `code/shadow_check.py` line 43 prints "(lemma: <= 20)", while the shadow lemma of Remark 5.5(ii) gives 12.
+5. ‡ on Proposition 3.3. Consistent with my §9 item 3.
+6. † on Lemmas 5.1 and 5.2. Consistent with `AUDIT.md`. The hostile verdict on line 26 reads "Lemmas 1, N valid, Lemma 2 VALID WITH FIXES". The blind's entry on line 34 records only the Nazarov–Vasilyev construction applied to Hölder shadows.
+   - Lemma 5.2: the blind's Proposition 3.4 assumes blockwise Hölder continuity and never states the cost criterion, so the † is exact.
+   - Lemma 5.1: the blind's "Lemma R" (lines 76–89) is the same statement. However, the blind lists it among cited results and relies on a re-reading of [MNH, §§2.5–2.7] rather than a proof; its §5 item 2 asks the hostile to re-check it. So the † is conservative but correct.
+
+`STATUS.md` now gives the correct count of `code/` (18 files, 11 `.txt`). `code/` itself is unchanged since `d053208e`.
+
+**(c) Nothing else changed.** `git diff e449fbb2 d053208e -- main.tex` has 12 hunks, with 16 insertions and 10 deletions. They are exactly the 13 announced replacements; the six extra lines are the three new bibitems and their blank lines. All 17 bibitems are cited, and every citation key is defined.
+
+**(d) A fresh build is clean.** I built a fresh copy in `/tmp/bmerv-audit2-rev1-lQ8wg5` with four `pdflatex` passes, each of which exited with status 0. The final log has 0 errors, 0 LaTeX or package warnings, no overfull or underfull boxes, and no undefined references or citations; the text contains no "??".
+- The output has 14 pages (461633 bytes).
+- Its `pdftotext` output is identical to that of the working-tree `main.pdf`, and the two PDFs differ only in their dates and trailer ID.
+- The author line ("Curated by Paata Ivanisvili") and the acknowledgment are unchanged.
+
+There are no new required fixes. O1–O8 remain optional.
