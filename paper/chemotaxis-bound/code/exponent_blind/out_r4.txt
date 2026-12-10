@@ -1,0 +1,18 @@
+R4: P_c(tau_{2c} <= V); bound_proved = 0.15 (1+V) g^2 e^{-g/8}; stated = g^2 e^{-3g/32}
+  gamma=   50 c=1.0 V=1.0  P_c= 9.244e-04  max_(r<=c)= 9.244e-04  proved_bound= 1.448e+00  ratio= 6.38e-04  log(P)/gamma=-0.1397
+  gamma=   50 c=1.0 V=2.0  P_c= 1.703e-03  max_(r<=c)= 1.703e-03  proved_bound= 2.172e+00  ratio= 7.84e-04  log(P)/gamma=-0.1275
+  gamma=   50 c=2.0 V=1.0  P_c= 1.707e-04  max_(r<=c)= 1.707e-04  proved_bound= 1.448e+00  ratio= 1.18e-04  log(P)/gamma=-0.1735
+  gamma=   50 c=2.0 V=2.0  P_c= 1.728e-04  max_(r<=c)= 1.728e-04  proved_bound= 2.172e+00  ratio= 7.96e-05  log(P)/gamma=-0.1733
+  gamma=  100 c=1.0 V=1.0  P_c= 8.140e-08  max_(r<=c)= 8.140e-08  proved_bound= 1.118e-02  ratio= 7.28e-06  log(P)/gamma=-0.1632
+  gamma=  100 c=1.0 V=2.0  P_c= 1.270e-07  max_(r<=c)= 1.270e-07  proved_bound= 1.677e-02  ratio= 7.57e-06  log(P)/gamma=-0.1588
+  gamma=  100 c=2.0 V=1.0  P_c= 2.980e-08  max_(r<=c)= 2.980e-08  proved_bound= 1.118e-02  ratio= 2.67e-06  log(P)/gamma=-0.1733
+  gamma=  100 c=2.0 V=2.0  P_c= 2.980e-08  max_(r<=c)= 2.980e-08  proved_bound= 1.677e-02  ratio= 1.78e-06  log(P)/gamma=-0.1733
+  gamma=  200 c=1.0 V=1.0  P_c= 1.048e-15  max_(r<=c)= 1.048e-15  proved_bound= 1.667e-07  ratio= 6.29e-09  log(P)/gamma=-0.1725
+  gamma=  200 c=1.0 V=2.0  P_c= 1.113e-15  max_(r<=c)= 1.113e-15  proved_bound= 2.500e-07  ratio= 4.45e-09  log(P)/gamma=-0.1722
+  gamma=  200 c=2.0 V=1.0  P_c= 8.882e-16  max_(r<=c)= 8.882e-16  proved_bound= 1.667e-07  ratio= 5.33e-09  log(P)/gamma=-0.1733
+  gamma=  200 c=2.0 V=2.0  P_c= 8.882e-16  max_(r<=c)= 8.882e-16  proved_bound= 2.500e-07  ratio= 3.55e-09  log(P)/gamma=-0.1733
+  gamma=  400 c=1.0 V=1.0  P_c= 8.243e-31  max_(r<=c)= 8.243e-31  proved_bound= 9.258e-18  ratio= 8.90e-14  log(P)/gamma=-0.1732
+  gamma=  400 c=1.0 V=2.0  P_c= 8.244e-31  max_(r<=c)= 8.244e-31  proved_bound= 1.389e-17  ratio= 5.94e-14  log(P)/gamma=-0.1732
+  gamma=  400 c=2.0 V=1.0  P_c= 7.889e-31  max_(r<=c)= 7.889e-31  proved_bound= 9.258e-18  ratio= 8.52e-14  log(P)/gamma=-0.1733
+  gamma=  400 c=2.0 V=2.0  P_c= 7.889e-31  max_(r<=c)= 7.889e-31  proved_bound= 1.389e-17  ratio= 5.68e-14  log(P)/gamma=-0.1733
+DONE

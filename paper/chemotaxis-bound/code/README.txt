@@ -1,5 +1,5 @@
 Code and outputs for the numerical evidence of Section 11, the heuristic model of Section 12.1, and the numerical
-remarks of Sections 7, 8, 9 and 12 of version 4 of
+remarks of Sections 7, 8, 9 and 12 of version 5 of
 "On gamma-uniform L-infinity bounds for a Fokker-Planck flow arising in chemotaxis-enhanced reactions"
 Curated by Paata Ivanisvili. Everything here is numerical evidence; no proof in the paper uses it. (The values
 eps(100) and eps(400) quoted in Proposition 8.12 are evaluations of an explicit formula; see radial_bound/ below.)
@@ -8,6 +8,10 @@ Section 9 (general data); the half-time is now Section 10, the numerics Section 
 12. Outside the parts marked "version 4" the section numbers below are those of version 3: read Section 10 as
 11, Section 11.x as 12.x (Conjecture 11.1 as 12.1, Problem 11.2 as 12.2, Section 11.4 as 12.4) and Section
 10.2 as 11.2.
+Version 5 keeps the section numbers of version 4 and adds Sections 9.4-9.7 (the exponent 1/2 for general data).
+Inside Section 9, Theorem L of version 4 is now Theorem 9.4, and Lemma 9.4, Remarks 9.5 and 9.6 and Corollary
+9.7 of version 4 are now Lemma 9.5, Remarks 9.6 and 9.7 and Corollary 9.15; Theorem L and Corollary M of
+version 5 are new statements (the bound C gamma^(1/2) log gamma and the exponent 1/2).
 
 Equation: d_t rho = Lap rho - div(rho grad H) in the plane, H the flat-top potential (4.11), r1 = 2^(-1/2).
 Data: unit mass at radius ell, ell^2 = 1 + T (gamma - 8)/2 (so that E tau_1 = T), either uniform on the circle
@@ -106,6 +110,29 @@ general_data_indep/ (version 4)
                                    line is the hypothesis gamma >= 1e8 of the write-up at T = 2, corrected to
                                    gamma >= 4e8 in Corollary M. Its last line uses the cruder factor e^(-1)
                                    in place of e^(-1/4) of Remark 12.8.
+exponent/ (version 5)
+            Written for the write-up of the fifth pass (unchanged copies of the files in
+            targets/chemotaxis-bound/code_E/ of this repository, output included):
+              constants_E.py       recomputes the displayed constants of the write-up of the fifth pass,
+                                   among them 2.3 e^(1/4) <= 2.954 (Lemma 9.10) and the totals C = 4.3e3 and 776
+                                   of Remark 9.14(b); it prints each check with the flag "ok" and ends with "ALL OK".
+            Not copied: the write-up's run_peaks.py and its outputs, whose gamma = 1600 value is superseded
+            (Remark 9.14(e)) and which the paper does not quote.
+exponent_indep/ (version 5)
+            Written during the audit of the fifth pass (unchanged copies of the files in
+            targets/chemotaxis-bound/code_hostile_E/ of this repository, outputs included):
+              e4_green.py          compares Lemma 9.11 (the write-up's bound (3.2)) with e times the exact
+                                   angular-mode sum of radial resolvents, for gamma = 100 and 1600, V = 3/2,
+                                   levels a1, 1.5, 3, alpha = 1e-1 ... 1e-6 (Remark 9.12(c)).
+              peaks_bdf2.py        sup_y p_2(x, y) by angular modes with an independent scheme (vertex-centred
+                                   finite volumes, Scharfetter-Gummel fluxes, BDF2 in time); arguments
+                                   GAMMA DT r0 r0 ... (Remark 9.14(e)).
+exponent_blind/ (version 5)
+            Written during the blind reconstruction of the fifth pass (unchanged copies of the files in
+            targets/chemotaxis-bound/code_blind_E/ of this repository, outputs included):
+              r3_r4_check.py       mode "r3 GAMMA A": the left side of Lemma 9.11 for the shell [A - 4/gamma, A)
+                                   against 1 + log+(V/alpha) (Remark 9.12(c)); mode "r4": P_c(tau_2c <= V) by a
+                                   killed radial solver against the bound of Lemma 9.9 (after Lemma 9.9).
 
 
 COMMANDS
@@ -165,6 +192,28 @@ python3 radial_modes.py fourier 100            > out_fourier_100.txt            
 
 cd ../general_data_indep
 python3 constants_D.py                         > constants_D_stdout.txt           # 0.1 s (also writes constants_D_out.txt)
+
+cd ../exponent
+python3 constants_E.py                         > constants_E_out.txt              # 0.1 s
+
+cd ../exponent_indep
+python3 e4_green.py                            > e4_green_out.txt                 # 4.4 s
+python3 peaks_bdf2.py 100 0.0005 7.5 8 8.5 9 9.5               > peaks_100_out.txt           # 4.0 s
+python3 peaks_bdf2.py 400 0.00025 17 18 18.5 19 19.5 20 21     > peaks_400_out.txt           # 23.5 s
+python3 peaks_bdf2.py 1600 0.00025 35 36 37 37.5 38 38.5 39 40 > peaks_1600_out.txt          # 59.6 s
+python3 peaks_bdf2.py 1600 0.00025 39.25 39.5 39.75            > peaks_1600_refine_out.txt   # 30.6 s
+python3 peaks_bdf2.py 1600 0.000125 39 39.5                    > peaks_1600_dt_out.txt       # 43.8 s
+
+cd ../exponent_blind
+(python3 r3_r4_check.py r3 100 1; python3 r3_r4_check.py r3 400 1; python3 r3_r4_check.py r3 100 2; python3 r3_r4_check.py r3 400 2) > out_r3.txt   # 45.4 s
+(python3 r3_r4_check.py r4; echo DONE)        > out_r4.txt                       # 0.9 s
+
+The times for exponent/, exponent_indep/ and exponent_blind/ are those of the rerun of 2026-12-10 for version 5
+(one thread: OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and NUMBA_NUM_THREADS set to 1,
+PYTHONDONTWRITEBYTECODE=1, from a fresh copy of these directories). Every output file was reproduced byte for
+byte, except (i) the elapsed-time stamps such as "(23s)" in the progress lines "#   l=..." of the peaks runs,
+and (ii) the stored peaks_100_out.txt, peaks_400_out.txt and peaks_1600_out.txt end with the "real/user/sys"
+lines of the shell's time command, which the original runs appended; the numbers are identical.
 
 The times for general_data/ and general_data_indep/ are those of the rerun of 2026-12-10 for version 4 (one
 thread, PYTHONDONTWRITEBYTECODE=1, from a fresh copy of these directories). Every output file was reproduced
@@ -297,7 +346,7 @@ Section 11.2 (numerics after Problem 11.2), all for the solver of radial_bound_i
   down to 0.21:                      radial_bound_indep/hc_return_large_a_out.txt and
                                      radial_bound_indep/hc_return_larger_a_out.txt
 
-Section 9, Remark 9.5(c) (version 4)
+Section 9, Remark 9.6(c) (Remark 9.5(c) of version 4)
   gamma = 100: max over starts of sup_y p_2 = 0.5731 (0.0573 gamma^(1/2)) at r0 = 8.5, target r = 0.7137;
   sup_y B up to 4.0978; sup_y p_2 about 0.04 for r0 >= 13:
                                      general_data/out_fourier_100.txt
@@ -305,9 +354,29 @@ Section 9, Remark 9.5(c) (version 4)
   12.6958 (refined grid); sup_y p_2 about 0.04 for r0 >= 26:
                                      general_data/out_fourier_400.txt and general_data/out_fourier_400_refine.txt
   The far-field table general_data/out_far.txt is not quoted in version 4.
-Section 12.5, after Problem 12.7: the values 0.057 gamma^(1/2) and 0.054 gamma^(1/2) are those above.
-Section 9, Remark 9.5(a), and Remark 12.8 (constants checked by the audit of the fourth pass):
+Section 12.5, after Problem 12.7: the values 0.057 gamma^(1/2) and 0.054 gamma^(1/2) are those above, and
+  0.055 gamma^(1/2) for gamma = 1600 is that of Remark 9.14(e) below.
+Section 9, Remark 9.6(a), and Remark 12.8 (constants checked by the audit of the fourth pass):
                                      general_data_indep/constants_D_out.txt
+Section 9, after Lemma 9.9 (version 5)
+  gamma^(-1) log P_c(tau_2c <= V) between -0.1733 and -0.1588 for gamma = 100, 200, 400 and c, V in {1, 2};
+  ratio to the proved bound at most 7.57e-6:
+                                     exponent_blind/out_r4.txt
+Section 9, Remark 9.12(c) (version 5)
+  audit: ratio of e times the resolvent sum to the bound (3.2) of the write-up at most 0.0352 (column "ratio",
+  all cases); slope towards 1.151 per decade on the circle; saturation inside the shell:
+                                     exponent_indep/e4_green_out.txt
+  blind reconstruction: ratio to 1 + log+(V/alpha) at most 0.2165 (gamma = 100, 400; a = 1, 2):
+                                     exponent_blind/out_r3.txt
+Section 9, Remark 9.14(b) (version 5)
+  C = 4.3e3 (printed 4259, with 60 in place of 7.76) and 776 (with 7.76), write-up of the fifth pass:
+                                     exponent/constants_E_out.txt
+Section 9, Remark 9.14(e), and Section 11, item (c) (version 5)
+  gamma = 100: 0.5743 at r0 = 9.0 (0.5738 at 8.5):          exponent_indep/peaks_100_out.txt
+  gamma = 400: 1.0833 at r0 = 19:                            exponent_indep/peaks_400_out.txt
+  gamma = 1600: 2.1984 at r0 = 39.25 (2.1977 at 39.5):       exponent_indep/peaks_1600_out.txt and
+                                                             exponent_indep/peaks_1600_refine_out.txt
+  gamma = 1600, dt halved: 2.1977 at r0 = 39.5, 2.1562 at 39: exponent_indep/peaks_1600_dt_out.txt
 
 Numbers of version 2 that version 3 no longer quotes
   0.19014, 0.19799, 0.19846, 0.19946 (region x > 2(mu+1)) and the false bound 0.1962 for sqrt(y) p_1

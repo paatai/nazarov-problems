@@ -1,3 +1,88 @@
+## Version 5 — WRITTEN, NOT YET AUDITED (2026-12-10, paper writer)
+
+**Files.** `main.tex` md5 `034d2e9f82962748a9a0424e89959dcd` (225782 B); `main.pdf` md5 `3bf022e1dca5e1701987205338c30ced`
+(814998 B), **43 pages**; `code/README.txt` md5 `4abdef0c88dbe36f00784c57753dd0c5`. Title unchanged: "On gamma-uniform L-infinity
+bounds for a Fokker-Planck flow arising in chemotaxis-enhanced reactions". Author line and pdfauthor `Curated by Paata Ivanisvili`;
+the acknowledgment sentence 'This work was done with Grok Bot and Cursor agents.' appears once (no other company/product names, e-mails,
+affiliations or URLs). Build: four pdflatex passes in a fresh /tmp directory, only `main.pdf` copied back; 0 errors, 0 warnings,
+no undefined references, no '??' in the text, no overfull or underfull boxes; pdfinfo Creator/Producer empty. v4 backup of the source
+was taken from git (`git show HEAD:…`, md5 8936145834ab813a69397615a93b3916); no git write command was run.
+
+**Sources (md5).** `targets/chemotaxis-bound/constructor_E.md` 3e4201391b61cb0091b516ccca134f36; `audit_hostile_E.md`
+e9a81827adfa30ccdb168171c9fba736; `blind_statements_E.md` b29d2110d5ea047e0b598af0e0c18a6e; `blind_reconstruction_E.md`
+868132bdca836d677789e215b579c4b6; `AUDIT.md` (fifth pass to 'Coordinator's verdict, fifth pass') f89837d4d5f42a63222f2fcf451e4192;
+`NOTE.md` 04f3d6f360ef0541d7c4e67978205b06; `targets/ROLES.md` 75d172d33b685f923181b853a76e43d5; code in `code_E/`, `code_hostile_E/`,
+`code_blind_E/` (md5s below; copies are byte-identical, checked with `cmp`).
+
+**Numbering (v4 → v5).** Sections 1–12 keep their numbers; Section 9 gains §§9.4–9.7. Intro: Theorem K unchanged; **Theorem L is new**
+(‖P_t‖_{1→∞} ≤ Cγ^{1/2} log γ, γ ≥ 100, t ≥ 2; constructor's Theorem E); **Corollary M is new** (2.25e-4 γ^{1/2} ≤ N(γ,2) ≤ Cγ^{1/2} log γ
+for γ ≥ 4e8, so log N(γ,2)/log γ → 1/2; constructor's Corollary E1). v4 Theorem L (Cγ^{3/4}) → **Theorem 9.4** (label `thm:Lold`, kept
+as stepping stone, proof unchanged); v4 Corollary M (bracket [1/2,3/4]) removed, replaced by the new Corollary M. v4 Lemma 9.4 → 9.5,
+Remark 9.5 → 9.6, Remark 9.6 → 9.7, Corollary 9.7 → 9.15. New: Lemma 9.8 (drawup, first write-up's Lemma 4), Lemma 9.9 (upcrossings = E2,
+blind's proof, 0.15(1+V)γ²e^{−γ/8}), level–shell pairs (P1)/(P2) and eq. (shell), Lemma 9.10 (kernel next to a level = E3), Lemma 9.11
+(angular-weighted kernel from a circle = E4, the replacement of (M2D)), Remark 9.12 (planar meaning, variant, numerics), Proposition 9.13
+(two clocks = E5), proofs of Theorem L and Corollary M, Remark 9.14 (dependence, constants, log, other times, numerics).
+New marker **(∗)** (`\twoaudits`): checked by two passes, but both proofs use Lemma 8.16 in the weak form A(γ) ≤ Cγ^{1/2} at levels
+a ∈ [a₁,1) with r₀ > 1 (targets r₁/2 ≤ |y| < 1), checked there by the audits of the third and fifth passes and by no blind
+reconstruction. Applied to Proposition 9.13, Theorem L, Corollary M. Lemma 8.16 keeps †.
+
+**Changes.**
+1. Abstract: the γ^{3/4} / [1/2,3/4] sentence replaced by the γ^{1/2} log γ bound, the exact exponent 1/2, the mechanism (hitting time of
+   a circle next to the target; angular spread before the hit removes the 2-D diagonal singularity at the cost of one log), and "whether
+   log γ is needed is open".
+2. §1.4 after Corollary B: sup_{t≥2}‖P_t‖ ≲ γ^{1/2} log γ; sentence that Theorem L proves the order up to log γ.
+3. §1.7: new Theorem L, Corollary M, the dependence paragraph (at the theorem), mechanism paragraph rewritten (fixed-time split → Theorem
+   9.4; two clocks → Theorem L; delay coefficient 1). §1.9 updated.
+4. §1.10: novelty (Lemma 9.11, Proposition 9.13 new for this problem; Theorem 9.4 added to the list; fifth-pass search, still 17 citing
+   works); "five passes"; version-4 paragraph re-pointed to Theorem 9.4 and "the bracket"; new paragraph **"Results added in version 5"**
+   (what the audit and the blind verified; F1–F5 and optional F6–F7, all incorporated; what the blind was given and did not see; which
+   parts follow the blind; the ‡ extension; the Lemma 8.16 dependence); marker paragraph: Theorem 9.4 uses no †; definition of (∗).
+5. After Lemma 8.16's proof: one sentence (fifth-pass audit re-derived the case a < 1 < r₀; no blind; Theorem L depends on it).
+6. Remark 5.2 (route), Remark 7.16 (delay), Corollary 9.15 and the sentence after it: coefficient 1 of log γ, up to 2c^{-1} log log γ,
+   optimal "on this route with an L^∞ constant K_* valid for all data" (F7); Corollary 9.15 keeps †.
+7. Remark 9.6(b), (c): pointers to the two-clock proof and to the independent computation; Remark 9.7 re-pointed to Theorem 9.4.
+8. §11 item (c): exponent exactly 1/2; two computations ≈ 0.055γ^{1/2}. §11 Code paragraph: the three new folders.
+9. §12.1: Theorem L gives the conjectured order for t ≥ 2; T ∈ (1,2) and t ≥ 1 unchanged. §12.4: coefficient 1. §12.5: paragraph,
+   **Problem 12.7 revised** (is the factor log γ needed, N(γ,2) ≥ cγ^{1/2} log γ? orders of N(γ,1), N(γ,T) for 1 < T < 2), discussion
+   (three factors; ingredients described but unproved; numerics; no 2-D analogue of Theorem F needed). Remark 12.8: last sentence now
+   points to Lemma 9.11.
+Hostile fixes: F1 (Lemma 9.11's proof argues at the level of h, via strong Markov at τ_b and τ_a); F2 (Remark 9.12(a): Φ_h/(2π‖h‖) is the
+planar density at radius ρ, angle 0); F3 (sentence after Lemma 9.10: H-distance of order γ); F4 (dependence: at Theorem L, Remark 9.14(a),
+§1.10, mark (∗)); F5 (Remark 9.14(e): 2.198 = 0.055γ^{1/2} near |x| = 39.3; 0.052 attributed to a coarser grid); F6 ([RY, Ch. III §3] +
+monotone class in the proof of Proposition 9.13); F7 (route wording).
+
+**Code inventory (new folders; all files < 1 MB).**
+- `code/exponent/` (constructor E): `constants_E.py` eea0cc82471031eddaec22152e33480e, `constants_E_out.txt` c25a9779f98535c4d7b39af8c136604c.
+- `code/exponent_indep/` (hostile E): `e4_green.py` 1a4ee836c27deeba44b097bd45b4cc4e, `e4_green_out.txt` 8a0564b1b90817edbcaced49362dfce4,
+  `peaks_bdf2.py` 5a6dc3613e8e1c7e9ced0605cac28bd5, `peaks_100_out.txt` 55a61d38eb16ef968658be4033aa3e22, `peaks_400_out.txt`
+  78b7bdc18882873114edc098d9a9f26d, `peaks_1600_out.txt` 1501f82679e7f420299ced3be8d926f7, `peaks_1600_refine_out.txt`
+  8d99e361bf50bd7f5486dc1c08363e12, `peaks_1600_dt_out.txt` 7d346caa106fae038c271b907c292c2a.
+- `code/exponent_blind/` (blind E): `r3_r4_check.py` 7c6e0a9858ad83af24aaa4157295721b, `out_r3.txt` 922f45cda0170e8b54fb7d2fe15a9f37,
+  `out_r4.txt` 7e993a9267eb608734e24f6eb85a809c.
+- Not copied: `code_E/run_peaks.py` and its outputs (γ = 1600 value superseded; not quoted; imports `../code_blind_D`).
+- Rerun (twice; the second run timed) from fresh /tmp copies, one thread (OMP/OPENBLAS/MKL/NUMBA_NUM_THREADS=1, PYTHONDONTWRITEBYTECODE=1,
+  timeout 900 s each): constants_E 0.1 s; e4_green 4.4 s; peaks 100 / 400 / 1600 / 1600-refine / 1600-dt: 4.0 / 23.5 / 59.6 / 30.6 /
+  43.8 s; r3 (four blocks) 45.4 s; r4 0.9 s; all rc = 0. Byte-identical except the elapsed-time stamps "(Ns)" in the peaks progress lines
+  and the "real/user/sys" lines that the original peaks_100/400/1600 runs appended. `code/README.txt` updated (header, numbering note,
+  layout, commands with times, number map).
+
+**Items for the auditors.**
+1. ‡ The extension of Proposition 9.13 from 2a ≤ |x| < 2(2γ)^{1/2} to |x| ≤ 4γ^{1/2} (48γ and 20.1 in place of 24γ and 14.2; also
+   (17.3 + 3.55 r₀) with r₀ ≤ 4γ^{1/2} in part (i)), so that far starts |z| > 4γ^{1/2} go through Steps 2–6 of the proof of Theorem 9.4
+   instead of the fourth write-up's far-field proposition (which is not in the paper). Check that Steps 2–6 indeed only need |z| > 4γ^{1/2}.
+2. Mixed sources: Lemma 9.9 is the blind's proof (statement with e^{−γ/8}; the audit checked the constructor's e^{−3γ/32} proof); the
+   finite shell partition uses the constructor's width 2/γ with the blind's finite indexing (P2) (not literally either source); Lemma 9.11
+   is the constructor's arcsinh form (3.2) with P_a(τ_b < V) in place of ε(γ,V) and the F1 argument; the large-target case of Theorem L's
+   proof is the blind's (Corollary 8.7(b) + Lemmas 8.14, 8.15; claim D₁(ρ,r) ≤ 11.8, then ≤ 16γ^{1/2}).
+3. Lemma 9.8 (drawup): written out from the first write-up's Lemma 4 (first-pass audit: "Correct"); proof written for the paper.
+4. Marker (∗) and its definition; whether † would be preferred; the dependence sentences at Theorem L, Remark 9.14(a), §1.10, after Lemma 8.16.
+5. Remark 9.12(c): the audit's "≤ 0.04" is quoted relative to the write-up's bound (3.2), i.e. with ε(γ,V) in place of P_a(τ_b < V).
+6. Corollary 9.15 (†): t'_13 ≤ c^{-1}(log γ + 2 log log γ + log σ^{-1} + C); "exactly 1 on this route with a global K_*" (F7).
+7. Credits paragraph "Results added in version 5": what the blind was given (statements R1–R4; Lemma 8.16 with some constant allowed;
+   AUDIT.md read only to the fourth-pass verdict).
+8. Constants quoted in Remark 9.14(b) (4.3e3 = printed 4259 with C_A = 60; 776 with 7.76; blind 269 + 45.1 C_A) come from proofs with a
+   different far-start argument; the paper does not track its own constant.
+
 ## Version 4: FINAL (2026-12-10 15:33 UTC) — both v4 auditors confirmed revision 1 (PASS, PASS)
 
 Audit 1 confirmation (`AUDIT_paper_1_v4.md`): PASS — R1, R2, R4a, R4b verbatim, R3 in substance; the other auditor's changes correct ('{|x| ≤ ϱ}' a real correction);
