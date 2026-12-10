@@ -1,3 +1,5 @@
+STATUS (2026-12-10 04:42 PT): second pass VERIFIED (hostile B + blind B): power trick — prob:L1 (hence prob:sym) at p ∈ {6, 10, 14, …}; (W), (C1), (C2) on tails d ≥ θn for every θ > 1 − 2/p at these p; transfer q → mq (m odd), so p ∈ (1, 3] decides. N213 PARTIAL (stronger). Literature: unrefereed Nov 2026 note claims failure for 1 < p < 2. See AUDIT.md.
+
 STATUS (2026-12-09 11:51 PT): VERIFIED (hostile + blind) → N213 PARTIAL (modest): weak form ⟺ semigroup form (known in substance); for d ≥ θn the weak, constant-one and semigroup forms and a dimension-dependent Bernstein inequality are equivalent (Clarkson splitting + reflection); top tails; narrow spectrum in any Banach space; certified p = 6 bounds (c′ ≤ 0.3673; HMO rate fails). See AUDIT.md.
 
 # Target heat-smoothing-real — heat smoothing conjecture (Mendel–Naor), real-valued case (N213 = P125-Q2)
@@ -59,7 +61,8 @@ Variants (all for real $f\in\mathcal T^n_d$, constants depending only on $p$):
   $\{-1,0,1\}$-valued $f\in\mathcal T_k$ with rate $2k\min\{\frac{p-1}p,\frac1p\}$.
 - Domelevo–Durcik–Fragkiadaki–Klein–Oliveira e Silva–Slavíková–Wróbel, Studia Math. 280 (2025), Prop. 1.8 (mixed norms):
   $\|e^{-t\Delta}f\|_p\le e^{-c(p,\varepsilon)td}\|f\|_2^{1-\theta}\|f\|_{p_\varepsilon}^{\theta}$; for $p\ge2$, $\le e^{-ctd}\|f\|_{p+\varepsilon}$. The linear
-  Bernstein–Markov conjecture $\|\Delta g\|_p\le C_pk\|g\|_p$ is open for general real $g$.
+  Bernstein–Markov conjecture $\|\Delta g\|_p\le C_pk\|g\|_p$ is open for general real $g$. (For $1<p<2$ an unrefereed note of 18 Nov 2026 by Heilman–Ivanisvili claims
+  that it, and the conjecture, fail on the cube with examples at $d/n\to0$; proofs not checked — see AUDIT.md, hostile audit B.)
 - Mendel–Naor 2014 (K-convex targets, $Ce^{-Ak\min\{t,t^B\}}$); Volberg, JMAA 2024 (K-convex, $d^{\alpha}$ with Pisier's angle);
   H. Zhang, PAMS 2023 (free-group / holomorphic analogues; "the scalar case still remains open").
 - Eskenazis–Ivanisvili, Israel J. Math. 253 (2023): weak form in the 1D Gaussian space (= the CLT limit of symmetric cube

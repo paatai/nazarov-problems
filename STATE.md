@@ -18,6 +18,13 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   nzsanitize.py allows the line 'assembled by Grok Bot'. Pull/rebase before push.
 - Commit and push at least every 2 hours.
 
+## Owner directive (2026-12-10 04:40 PT): no constant chasing
+- Do not chase explicit constants and do not spend compute on them: no new runs to improve, re-derive or interval-certify constants unless a constant is essential
+  to the truth of a main result. Stop or skip any such pending side work; compute goes to main open problems, required audits/blinds for main results, and the
+  scheduled finalization by Fri Dec 11 11:00 AM PT. All other rules unchanged. (Recorded in targets/ROLES.md for all agents.)
+- Applied: no follow-ups on improving p₀ (N205), the C³ radius (N123) or the radial constants (N178); N029 constructor C's part (c) (better low-dimensional
+  covering bounds) is side work — not followed up unless it settles the qualitative question; paper writers quote verified constants and only rerun existing scripts.
+
 ## Phases
 - Catalogue: DONE (144 papers + Nazarov's own page W001 + 26 attributed problems). `CATALOG.md` via `scripts/build_catalog.py`.
 - Openness: DONE (`catalog/openness/*.md` → `OPEN_STATUS.md` via `scripts/build_open_status.py`).
@@ -1733,7 +1740,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   δ up to 1.177·10⁻⁶); Theorems 2/2E, Cor. 3/3E NEW AFAWCT. Awaiting blind B.
   N213 constructor B done (04:04 PT; unaudited): power trick — prob:L1 (hence prob:sym) at p ∈ {6, 10, 14, …}; transfer q → mq (m odd), so p ∈ (1, 3] is the
   whole problem; top tails d > (1 − 2/p)n; localization lemma; open: local discrete Freud inequality (L2)_p. Hostile B (bc-9a06dd92…) and blind B (bc-eecd1b9a…)
-  launched (04:10 PT). Blind B done (04:21 PT): R1–R5 all proved, exact constants, no discrepancy. Awaiting hostile B.
+  launched (04:10 PT). Blind B done (04:21 PT): R1–R5 all proved, exact constants, no discrepancy. Hostile B done (04:39 PT): VALID WITH FIXES (Cor. 3.1 scope:
+  d ≥ θn for each θ > 1 − 2/p; literature: unrefereed Nov 2026 Heilman–Ivanisvili note claims failure for 1 < p < 2). **VERIFIED → N213 second pass** (04:42 PT);
+  N213 stays PARTIAL (stronger); AUDIT verdict, NOTE, YAML, sheet (vi) + literature, README updated; paper v2 writer launched.
   N060 constructor D done (04:15 PT; unaudited): Theorem HL (half-line classification ν = b·t_+^{β/2}), HL′ (Martin representation via Choquet–Deny), GAP (prob:gaps
   positive under (H1)), G (finitely many gaps), AH (two-atom threshold r_* > 2; every number of gaps), IA; missing Lemma AC. Hostile D (bc-ed27364a…) and
   blind D (bc-50ca98dd…) launched (04:20 PT).

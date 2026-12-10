@@ -48,6 +48,12 @@ be given the statements of the key lemmas without proofs (level 2) — record th
 then compare with the written proof. Verdict: VALID (independent reconstruction succeeded and agrees) / INVALID (found a problem) /
 INCONCLUSIVE (could not reconstruct). Append to `AUDIT.md`.
 
+## Owner directive on constants (2026-12-10 04:40 PT)
+Do not chase explicit constants and do not spend compute on them. No new runs to improve, re-derive or interval-certify constants unless a constant is essential to
+the truth of a main result (for example an absorption inequality or a certificate without which the theorem is not proved). Qualitative statements with any
+constant are enough; existing verified constants may be quoted as they are. Put the effort into the main open problems and into the audits and blind
+reconstructions that main results require.
+
 ## Writing rule
 Never write company names (technology companies, AI labs, their products or email domains) in any file. Refer to such works neutrally, e.g. "an unrefereed 2026 preprint". Author line on any paper or note (`\author`, PDF `pdfauthor` metadata, README/REPORT 'by' lines, and citations of the project's own papers): exactly "Curated by Paata Ivanisvili" — no affiliation, address or e-mail. (Citations of published works that Paata Ivanisvili co-authored keep their normal form.) In `amsart` write `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` so the class does not capitalize it, and set `pdfauthor={Curated by Paata Ivanisvili}`.
 

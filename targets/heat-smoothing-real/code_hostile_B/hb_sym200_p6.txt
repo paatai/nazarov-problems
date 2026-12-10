@@ -1,0 +1,7 @@
+n=200 p=6.0 k=2: r_1=0.0614 (r_1/sqrt(k/n)=0.614), r_Delta/n=0.0117, r_Delta/k=1.174  [0s]
+n=200 p=6.0 k=8: r_1=0.1226 (r_1/sqrt(k/n)=0.613), r_Delta/n=0.0572, r_Delta/k=1.429  [0s]
+n=200 p=6.0 k=16: r_1=0.1792 (r_1/sqrt(k/n)=0.633), r_Delta/n=0.1195, r_Delta/k=1.494  [0s]
+n=200 p=6.0 k=32: r_1=0.2757 (r_1/sqrt(k/n)=0.689), r_Delta/n=0.2305, r_Delta/k=1.440  [0s]
+n=200 p=6.0 k=48: r_1=0.4220 (r_1/sqrt(k/n)=0.861), r_Delta/n=0.3751, r_Delta/k=1.563  [0s]
+n=200 p=6.0 k=64: r_1=0.6576 (r_1/sqrt(k/n)=1.162), r_Delta/n=0.5856, r_Delta/k=1.830  [0s]
+n=200 p=6.0 k=100: r_1=0.7957 (r_1/sqrt(k/n)=1.125), r_Delta/n=0.7149, r_Delta/k=1.430  [0s]

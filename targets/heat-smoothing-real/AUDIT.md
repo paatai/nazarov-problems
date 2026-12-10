@@ -77,3 +77,23 @@ and Hölder. R2 (prob:L1 at p ∈ 4ℕ+2) immediate, c = 1 − (mε)^{1/p}. R4 (
 (the hypothesis is needed only for that h). R3 (top tails): R1 plus the reflection f = w_[n]g. R5 (localization): Hölder, Bonami, Hoeffding (interpolation L^p–L^4 for
 p < 2; the factor 2 improves to √2 for p ≥ 2). Numerics: n ≤ 10, p = 6, 10, real and complex g: nothing exceeds min{mk, n}; the largest ratio is exactly k
 (characters), also at p = 3, 4, 8, so mk looks non-sharp (consistent with the constructor's Conjecture 4.1). Awaiting hostile B before the verdict.
+
+## Hostile audit B (bc-9a06dd92…, `audit_hostile_B.md`), finished 2026-12-10 04:39 PT — recorded by the coordinator
+**VALID WITH FIXES; no fatal or serious finding; one moderate finding (literature).** VALID: Lemmas 2.1, 2.2, (2.1), **Theorem 2.3** (real and complex),
+**Corollary 2.4**, Proposition 4.2, the second variation, §6, Lemma 7.1, (L2) ⟹ prob:sym. Corollary 3.1 VALID WITH FIXES (the summaries say (W), (C1) hold for all
+tails of level d > (1 − 2/p)n, but the constant tends to 0 there; what is proved: for each θ > 1 − 2/p, on d ≥ θn). Proposition 3.2 VALID WITH FIXES (Remark (iv)
+cites step (c), not (b)). Minor: Lemma 2.1's equality case also a = b; Lemma 7.1 is informative only for ε < b_p/(2a_p); 'r_Δ/n ≤ 0.80' → '≤ 0.802'. Numerics:
+exact enumerations (up to 43 million vectors) and adversarial searches up to n = 10: no counterexample; Conjecture 4.1's maximum is exactly 1, at characters;
+symmetric tables reproduced to 3–4 digits. Novelty: Theorem 2.3 NEW AS FAR AS WE CAN TELL on the cube (the device g ↦ g^{p/2} appears for continuous product
+spaces in Kosov, arXiv:2606.13575, 2026); Corollaries 2.4, 3.1 and Proposition 3.2 NEW AFAWCT, modest. Literature (moderate): Heilman–Ivanisvili, 'Markov–Bernstein
+inequalities and heat smoothing below L²' (note of 18 Nov 2026, not journal-refereed, proofs not checked) claims that for 1 < p < 2 the dimension-free
+Markov–Bernstein inequalities and the conjecture fail on the cube (examples with d/n → 0), even for real functions; prob:L1, prob:sym and the classes d ≥ θn are
+not affected, but 'open for every p ≠ 2' in NOTE.md and the paper must be revisited.
+
+## Coordinator's verdict, second pass (2026-12-10 04:42 PT)
+**VERIFIED (hostile audit B: VALID WITH FIXES; blind reconstruction B, level 1: R1–R5 proved with the stated constants).** Verified: **Theorem 2.3 (power trick)**:
+for p = 2m, m odd, and every real or complex g of degree ≤ k, Σ_i‖D_ig‖_p^p ≤ min{mk, n}‖g‖_p^p; **Corollary 2.4: Problem prob:L1 (hence prob:sym) at
+p ∈ {6, 10, 14, …}** for every ε < 2/p with c = 1 − (pε/2)^{1/p}; **Corollary 3.1 (corrected scope): (W), (C1), (C2) on tails of level d ≥ θn for every θ > 1 − 2/p**;
+**Proposition 3.2 (transfer q → mq for odd m; so p ∈ (1, 3] decides prob:L1 / prob:sym for all p)**; Lemma 7.1 (localization); Proposition 4.2 (Conjecture 4.1
+implies (W), (C1)). Fixes as listed above. Literature: the Heilman–Ivanisvili claim for 1 < p < 2 is recorded (unrefereed, unchecked); literature status stays STILL
+OPEN (p > 2 open; the claim concerns 1 < p < 2 only and is not refereed). **N213 stays PARTIAL (stronger).** Paper version 2 writer launched.

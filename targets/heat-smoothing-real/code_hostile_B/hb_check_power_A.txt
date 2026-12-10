@@ -1,0 +1,18 @@
+== Part A: Lemma 2.1  |phi_q(a)-phi_q(b)| >= 2^{1-q}|a-b|^q ==
+q=  1.00: min ratio = 1.000000000000 at (a,b)=(+1.000000,+0.000000)  [equality expected at b=-a]
+q=  1.01: min ratio = 1.000000000000 at (a,b)=(-0.707107,+0.707107)  [equality expected at b=-a]
+q=  1.10: min ratio = 1.000000000000 at (a,b)=(-0.707107,+0.707107)  [equality expected at b=-a]
+q=  1.50: min ratio = 1.000000000000 at (a,b)=(-0.707107,+0.707107)  [equality expected at b=-a]
+q=  2.00: min ratio = 1.000000000000 at (a,b)=(-0.707107,+0.707107)  [equality expected at b=-a]
+q=  2.50: min ratio = 1.000000000000 at (a,b)=(-0.707107,+0.707107)  [equality expected at b=-a]
+q=  3.00: min ratio = 1.000000000000 at (a,b)=(-0.707107,+0.707107)  [equality expected at b=-a]
+q=  3.50: min ratio = 1.000000000000 at (a,b)=(-0.707107,+0.707107)  [equality expected at b=-a]
+q=  4.00: min ratio = 1.000000000000 at (a,b)=(-0.707107,+0.707107)  [equality expected at b=-a]
+q=  5.00: min ratio = 1.000000000000 at (a,b)=(-0.707107,+0.707107)  [equality expected at b=-a]
+q=  7.00: min ratio = 1.000000000000 at (a,b)=(-0.707107,+0.707107)  [equality expected at b=-a]
+q=  9.00: min ratio = 1.000000000000 at (a,b)=(-0.707107,+0.707107)  [equality expected at b=-a]
+q= 13.00: min ratio = 1.000000000000 at (a,b)=(-0.707107,+0.707107)  [equality expected at b=-a]
+q= 25.00: min ratio = 1.000000000000 at (a,b)=(-0.707107,+0.707107)  [equality expected at b=-a]
+q=0.50 (outside hypothesis): min ratio = 0.0009  (< 1 expected: lemma needs q >= 1)
+q=0.90 (outside hypothesis): min ratio = 0.2535  (< 1 expected: lemma needs q >= 1)
+m=3 identity a^3-b^3=(a-b)((a-b)^2/4+3(a+b)^2/4): max abs error on 1e6 normal pairs = 2.84e-14

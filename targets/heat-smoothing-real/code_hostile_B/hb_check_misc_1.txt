@@ -1,0 +1,51 @@
+== Proposition 3.2 ==
+(a) q=1.0500 r=21.0000: max (||E_ih||^r+||D_ih||^r)/||h||^r random = 0.99845596, adversarial(n=3) = 1.00000000  (claim <= 1)
+(a) q=1.2500 r=5.0000: max (||E_ih||^r+||D_ih||^r)/||h||^r random = 0.99997705, adversarial(n=3) = 1.00000000  (claim <= 1)
+(a) q=1.3333 r=4.0000: max (||E_ih||^r+||D_ih||^r)/||h||^r random = 0.99997856, adversarial(n=3) = 1.00000000  (claim <= 1)
+(a) q=1.5000 r=3.0000: max (||E_ih||^r+||D_ih||^r)/||h||^r random = 0.99999990, adversarial(n=3) = 1.00000000  (claim <= 1)
+(a) q=1.7500 r=2.3333: max (||E_ih||^r+||D_ih||^r)/||h||^r random = 1.00000000, adversarial(n=3) = 1.00000000  (claim <= 1)
+(a) q=2.0000 r=2.0000: max (||E_ih||^r+||D_ih||^r)/||h||^r random = 1.00000000, adversarial(n=3) = 1.00000000  (claim <= 1)
+(a) q=2.5000 r=2.5000: max (||E_ih||^r+||D_ih||^r)/||h||^r random = 0.99974916, adversarial(n=3) = 1.00000000  (claim <= 1)
+(a) q=3.0000 r=3.0000: max (||E_ih||^r+||D_ih||^r)/||h||^r random = 0.99995401, adversarial(n=3) = 1.00000000  (claim <= 1)
+(a) q=4.0000 r=4.0000: max (||E_ih||^r+||D_ih||^r)/||h||^r random = 0.99954431, adversarial(n=3) = 1.00000000  (claim <= 1)
+(a) q=6.0000 r=6.0000: max (||E_ih||^r+||D_ih||^r)/||h||^r random = 0.99965053, adversarial(n=3) = 1.00000000  (claim <= 1)
+(b) q=1.0500: min over random h of ||Delta h||_q - n(1-(1-eta^(r/q))^(1/r))||h||_q = 0.000e+00  (claim >= 0)
+(b) q=1.2500: min over random h of ||Delta h||_q - n(1-(1-eta^(r/q))^(1/r))||h||_q = 0.000e+00  (claim >= 0)
+(b) q=1.3333: min over random h of ||Delta h||_q - n(1-(1-eta^(r/q))^(1/r))||h||_q = 0.000e+00  (claim >= 0)
+(b) q=1.5000: min over random h of ||Delta h||_q - n(1-(1-eta^(r/q))^(1/r))||h||_q = 0.000e+00  (claim >= 0)
+(b) q=1.7500: min over random h of ||Delta h||_q - n(1-(1-eta^(r/q))^(1/r))||h||_q = 0.000e+00  (claim >= 0)
+(b) q=2.0000: min over random h of ||Delta h||_q - n(1-(1-eta^(r/q))^(1/r))||h||_q = 0.000e+00  (claim >= 0)
+(b) q=2.5000: min over random h of ||Delta h||_q - n(1-(1-eta^(r/q))^(1/r))||h||_q = 0.000e+00  (claim >= 0)
+(b) q=3.0000: min over random h of ||Delta h||_q - n(1-(1-eta^(r/q))^(1/r))||h||_q = 0.000e+00  (claim >= 0)
+(b) q=4.0000: min over random h of ||Delta h||_q - n(1-(1-eta^(r/q))^(1/r))||h||_q = 0.000e+00  (claim >= 0)
+(b) q=6.0000: min over random h of ||Delta h||_q - n(1-(1-eta^(r/q))^(1/r))||h||_q = 0.000e+00  (claim >= 0)
+(c) m=3: max |D_ig|^m/|D_i g^m| = 1.00000000  (claim <= 1)
+(c) m=5: max |D_ig|^m/|D_i g^m| = 1.00000000  (claim <= 1)
+(c) m=7: max |D_ig|^m/|D_i g^m| = 1.00000000  (claim <= 1)
+(d) n=9, q=4/3, K0=3: local-search max ||Delta h||_q/(n||h||_q) = 3.3539 (so c <= 0.6273); Prop 3.2 then predicts (1/n)sum||D_ig||_4^4/||g||_4^4 <= 0.9454 on P^9_1 (valid only if c is the true constant); local-search max found = 0.1111
+== Remark (ii) arithmetic ==
+every p in (3,400] (200000 grid points) is m q with m odd, q in (1,3): failures = 0
+every p in (3,400] is m q with m odd, q in (1,2]: failures = 0
+(a,b) -> (m0 a, inf) claim, 3000 random intervals: failures = 0
+== Section 6.3 / 6.4 ==
+6.3 p=2.0: max sum_i||D_ig||_p^p / E[(Delta g) phi_(p-1)(g)] = 1.000000 (claim <= 1)
+6.3 p=2.5: max sum_i||D_ig||_p^p / E[(Delta g) phi_(p-1)(g)] = 0.963991 (claim <= 1)
+6.3 p=3.0: max sum_i||D_ig||_p^p / E[(Delta g) phi_(p-1)(g)] = 0.967427 (claim <= 1)
+6.3 p=4.0: max sum_i||D_ig||_p^p / E[(Delta g) phi_(p-1)(g)] = 0.906308 (claim <= 1)
+6.3 p=5.5: max sum_i||D_ig||_p^p / E[(Delta g) phi_(p-1)(g)] = 0.845324 (claim <= 1)
+6.3 p=6.0: max sum_i||D_ig||_p^p / E[(Delta g) phi_(p-1)(g)] = 0.776047 (claim <= 1)
+6.3 p=9.0: max sum_i||D_ig||_p^p / E[(Delta g) phi_(p-1)(g)] = 0.761491 (claim <= 1)
+6.3 reflection identity and 6.4 identity E g^4 = E[E^4+6E^2D^2+D^4]: max rel. error = 4.21e-16; 6.4 bound checked
+== Second variation at characters: ratio = 1 - t^2 p(p-1)/(2k) sum_{i in S}||D_i u||_2^2 + o(t^2) ==
+n=6 k=2 p=3.0: t=1e-02  (1-R)/t^2 = 60.627373  predicted 61.853306
+n=6 k=2 p=3.0: t=3e-03  (1-R)/t^2 = 61.578896  predicted 61.853306
+n=6 k=2 p=3.0: t=1e-03  (1-R)/t^2 = 61.770931  predicted 61.853306
+n=6 k=3 p=4.0: t=1e-02  (1-R)/t^2 = 153.248535  predicted 158.446907
+n=6 k=3 p=4.0: t=3e-03  (1-R)/t^2 = 157.585057  predicted 158.446907
+n=6 k=3 p=4.0: t=1e-03  (1-R)/t^2 = 158.229428  predicted 158.446907
+n=8 k=3 p=6.0: t=1e-02  (1-R)/t^2 = 714.126207  predicted 791.544506
+n=8 k=3 p=6.0: t=3e-03  (1-R)/t^2 = 779.816545  predicted 791.544506
+n=8 k=3 p=6.0: t=1e-03  (1-R)/t^2 = 788.905267  predicted 791.544506
+n=7 k=4 p=10.0: t=1e-02  (1-R)/t^2 = 2074.864573  predicted 2351.152609
+n=7 k=4 p=10.0: t=3e-03  (1-R)/t^2 = 2354.590868  predicted 2351.152609
+n=7 k=4 p=10.0: t=1e-03  (1-R)/t^2 = 2361.881501  predicted 2351.152609
