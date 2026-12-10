@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-09 14:32 PT (= 22:32 UTC; hour ~91.5 of 135). Checkpoint 14:30 PT: remote in sync; README intro generated; N053 blind C stalled (no output in 3 h) → replacement blind C2 launched (separate files); twenty-ninth wave launched (N112/N113) and N029 constructor B (fractional tilings). Today's finals: Papers 91 (N062), 92 (N213); new versions N187 v3, N060 v3, N080 v4, N099 v3.
+Last updated: 2026-12-09 16:05 PT (= 2026-12-10 00:05 UTC; hour ~93 of 135). Checkpoint 16:00 PT: remote in sync; README intro generated; nothing stalled; N108 constructor B (Lemma S) launched. Today's finals: Papers 91 (N062), 92 (N213), 93 (N029); new versions N187 v3, N060 v3, N080 v4, N099 v3. N029 constructor B claims FPL_{2,1} false (audits running; Paper 93 v2 if verified).
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -1457,6 +1457,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   sharp value is not refuted. Missing: a dimension-free covering constant. NOTE: Paper 93 states FPL as open — needs v2 if verified. Blind statements B (R1–R6);
   hostile B and blind B launched.
 - ad-regular-zbar-kernel (N053): blind C (bc-8ecd2c6f…) produced no file in 3 h → blind C2 (bc-b4d52eea…) launched with separate output files.
+- projection-body-fixed-points (N108) constructor B (bc-…; launched 16:05 PT): Lemma S (strictly convex zonoids of revolution with ΠZ = diag(a,a,b)Z are
+  ellipsoids), then Lemma M (mixed configurations).
   Blind C (bc-8ecd2c6f…) ended with an activity timeout (14:39 PT), no output; blind C2 continues.
   Blind C2 done (15:15 PT, bc-b4d52eea…): R5 (Thm E) full proof; R6 detailed outline (stronger T*1 = ∞; two steps less checked); R1(a,c,d) from R6, (b) outline;
   R3 from R1(b); R4 reduces to the paper's Thm B; R2 outline. Discrepancy: the final paper's own argument gives T*_K1 = ∞ a.e. for every G (listed open there).
