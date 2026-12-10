@@ -1,3 +1,5 @@
+STATUS (2026-12-10 02:45 PT): sixth pass VERIFIED (hostile F + blind F) → Lemma M: every fixed point ΠK = TK in ℝ³ whose generating measure has finitely many atoms is strictly convex or a linear image of a prism (one uniform exact certificate excludes the near-pencil type (𝒫_n) for every n ≥ 3). N108 stays PARTIAL (stronger). See AUDIT.md.
+
 STATUS (2026-12-09 14:40 PT): VERIFIED (hostile + blind) → N108 PARTIAL (modest): ℝ³ structure of non-strictly-convex fixed points (prisms, restricted mixed types; Z+C, Z+I, Z+C+I excluded); bodies of revolution are cylinders or strictly convex; the cylinder repels strictly convex summands; Weil via matroids (known in substance). See AUDIT.md.
 
 STATUS (2026-12-09, note-writer + constructor A, first pass complete; nothing audited). Main new items: (FP) ⇒ (P2); a matroid
@@ -128,7 +130,7 @@ has finitely many atoms is a linear image of a prism.
 
 F4'' is now: type $(\mathcal P_n)$, $n\ge3$, open (type $(\mathcal C_n)$ excluded by S7). F5' (Lemma S) is open; reduced to S* (or monotonicity of the running mean).
 
-## 8. Third and fourth passes (constructors C, D; VERIFIED by hostile audit CD + blind reconstruction CD)
+## 8. Third to sixth passes (constructors C, D, E, F; C and D VERIFIED by hostile audit CD + blind reconstruction CD, E by hostile E + blind E, F by hostile F + blind F)
 
 | # | Claim | Tag | Novelty |
 |---|---|---|---|
@@ -138,4 +140,5 @@ F4'' is now: type $(\mathcal P_n)$, $n\ge3$, open (type $(\mathcal C_n)$ exclude
 | T4 | Every fixed point ΠK = TK in ℝ³ with at most three atoms is strictly convex or a linear image of a prism | [proved, verified] | NEW AFAWCT |
 | T5 | For (𝒫_n), n ≥ 4, the matching conditions close into 5n − 3 equations in 6n − 2 unknowns (D §6; non-coordinate quantities enter for n ≥ 4) | [proved] | NEW AFAWCT |
 | T6 | (𝒫₄) excluded (constructor E's exact certificate, masses free); fixed points ΠK = TK with ≤ 4 atoms are strictly convex or prisms | [proved, verified] (hostile E + blind E) | NEW AFAWCT |
-| T7 | (𝒫_n), n ≥ 5, excluded | [open]; exact certificates on five (𝒫₅) slices [proved, slices only] | — |
+| T7 | (𝒫_n) excluded for every n ≥ 3 by one uniform exact certificate (constructor F, Thms 5.3–5.4; (𝒫₅) also with θ and masses free, Thm 2.1) | [proved, verified] (hostile F + blind F) | NEW AFAWCT (technique known) |
+| T8 | Lemma M: every fixed point ΠK = TK in ℝ³ whose generating measure has finitely many atoms is strictly convex or a linear image of a prism (for Π²K = cK exclusions only) | [proved, verified] (hostile F + blind F) | NEW AFAWCT |

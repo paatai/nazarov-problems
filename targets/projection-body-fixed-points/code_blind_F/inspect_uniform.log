@@ -1,0 +1,15 @@
+description: uniform (P_n) certificate (free thetas, masses 1): the same S_N-orbit multipliers for every N = n - 1 >= 2 (direct check N <= 8, all N by check_uniform.py); variables listed for N = 5 (indices 1..5)
+lines: 5 | theta: independent variables t_lm (l < m)
+keys: ['description', 'lines', 'theta', 'variables', 'equations', 'orbit_multipliers']
+number of variables listed: 49 (masses as variables: False )
+orbit representatives: 143
+coefficient types: {'int': 143}
+representatives per equation family: {'C': 23, 'At0': 8, 'At': 17, 'L0': 36, 'Lp': 25, 'Le': 27, 'D0': 3, 'D': 4}
+sign counts per family (pos, neg): {'C': [10, 13], 'At0': [7, 1], 'At': [4, 13], 'L0': [13, 23], 'Lp': [0, 25], 'Le': [22, 5], 'D0': [0, 3], 'D': [0, 4]}
+number of distinct indices (equation index + monomial): {0: 2, 1: 62, 2: 67, 3: 12}
+number of distinct indices in the monomial alone: {0: 5, 1: 64, 2: 68, 3: 6}
+max indices in multiplier monomial, by family: {'C': 3, 'At0': 2, 'At': 2, 'L0': 3, 'Lp': 3, 'Le': 3, 'D0': 2, 'D': 1}
+total degrees of multiplier monomials: {0: 1, 1: 32, 2: 87, 3: 23}
+representatives in the same orbit (duplicates): 0
+max |coefficient|: 1920
+indices used by representatives: [1, 2, 3]

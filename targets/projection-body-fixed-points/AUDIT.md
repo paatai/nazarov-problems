@@ -248,3 +248,31 @@ F6 tagged proved); list of model runs worded as a range; Lemma 5.1 symmetry chec
 NEW AS FAR AS WE CAN TELL (Weil 1971 covers polytopes only; the related works are local, inclusions, or other operators; Paper 94 v3 lists Lemma M as open);
 the certificate method is classical, its uniformity in N elementary. Still open: infinitely many atoms, Lemma S, strictly convex solutions in general.
 Awaiting blind F before the verdict.
+
+## Blind reconstruction F (bc-f6bc9ffe…, `blind_reconstruction_F.md`), finished 2026-12-10 02:41 PT — recorded by the coordinator
+**R1–R4 all PROVED; no discrepancy.** R1 (general (𝒫_n) system): proved for every N ≥ 2 under (H), which holds automatically for (𝒫_n); 6N+2 equations in 7N+4
+strictly positive unknowns (κ-form); exact identities for N = 2..8; numerical tests on discretized bodies, n = 5, 6, 7 (generators of ΠK sort into atoms, line
+parts and diffuse part as predicted; first-level readings agree to 9·10⁻¹⁶; second-level atoms exact; line and diffuse identities converge like 1/M). R2 ((𝒫₅),
+θ and masses free): proved with its own builder (26 polynomials in 43 variables; matches the fifth blind pass's builder): Q with 2208 monomials, coefficients
+20–30720, degrees 8–12, 2701 multiplier terms; (D₀) has multiplier 0 and each of the other 25 is needed; controls: 19/20 perturbations rejected (the 20th is
+another valid certificate), 25/25 drops rejected, prisms zero every polynomial and Q. R3 (every n): proved for all N ≥ 2 when each orbit representative of
+`cert_uniform.json` is read as 'each distinct S_N-image once' (the other reading gives negative coefficients already at N = 2 — the file must say so); own
+orbit expansion: Q^(N), N = 2..8, has 481 … 169,105 monomials, all coefficients ≥ 8; by hand: residual monomials carry ≤ 4 line indices, multiplier monomials
+≤ 3, monomials of Q^(N) ≤ 6; locality (every summation index occurs in every term; deleting the index-N variables maps the N-line system to the (N−1)-line one;
+checked N = 3..8); affine law A + (N − k)B; exact checks Q^(2)..Q^(7): B = 0 for all 3054 index patterns and A ≥ 8, so every coefficient of Q^(N) is
+independent of N and lies in [8, 12288]. Grading: every positive solution rescales to masses 1 with t′_lm = s_l s_m θ_lm > 0. R4 (Lemma M and the
+classification): proved within its scope (finitely many atoms; classification for ΠK = TK only, exclusions only for Π²K = cK), using the verified structure
+theorem, Prop. FPP2, Cor. Cn and Theorem B; also re-proves (𝒫₃), (𝒫₄). Diffuse multipliers ≤ 0 in both certificates (weakening to h_{W′} ≤ c·h_Z is allowed).
+Disclosure (report header): while reading AUDIT.md the blind saw the ~15-line 'Sixth pass' summary (claims only, no proofs; the same claims are in its
+statements file); it derived the index bound and the finite range of N itself.
+
+## Coordinator's verdict, sixth pass (2026-12-10 02:45 PT)
+**VERIFIED (hostile audit F: VALID; blind reconstruction F, level 1: R1–R4 proved).** The blind's sight of the claims-only summary does not affect the verdict
+(no proofs were visible; the claims were already in its statements). Verified: the (𝒫_n) system for every n (R1); (𝒫₅) excluded with θ and masses free
+(F Thm 2.1, Thm 3.1, Cor. 3.2); one uniform certificate excludes (𝒫_n) for every n ≥ 3 (F Thms 5.3, 5.4: locality, affine law, finite checks); **Lemma M
+(F Cor. 5.5): every solution of ΠK = TK in ℝ³ whose generating measure has finitely many atoms is strictly convex or a linear image of a prism C × [−1, 1]**;
+for Π²K = cK only exclusions (no zonoid of type (𝒫_n), n ≥ 3, or (𝒞_n), n ≥ 2, satisfies it). Novelty: NEW AS FAR AS WE CAN TELL (the certificate method is
+classical; its uniformity in n is elementary). Required in the paper (version 4): state the orbit convention of `cert_uniform.json`; hostile F §9 minor fixes
+(true index bounds 4 / 6 / 3; cite Lemma PiPn and Prop. Pnsystem directly; a verifier for N ≥ 10 or the all-n argument for N ≥ 9; wording). **N108 stays
+PARTIAL (stronger).** Open: infinitely many atoms; Lemma S (strictly convex zonoids of revolution); strictly convex fixed points in general; dimensions d ≥ 4.
+Paper 94 version 4 writer launched.

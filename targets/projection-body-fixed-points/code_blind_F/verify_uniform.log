@@ -1,0 +1,47 @@
+=== (1) direct verification ===
+N=2: 19 variables, 14 residuals, 257 multiplier terms; Q: 481 monomials, coefficients in [8, 10240], negative: 0, total degrees {2: 12, 3: 134, 4: 268, 5: 64, 6: 3}  (0.0 s)
+N=3: 28 variables, 20 residuals, 623 multiplier terms; Q: 2040 monomials, coefficients in [8, 11264], negative: 0, total degrees {2: 27, 3: 433, 4: 1169, 5: 384, 6: 27}  (0.0 s)
+N=4: 38 variables, 26 residuals, 1204 multiplier terms; Q: 6634 monomials, coefficients in [8, 12288], negative: 0, total degrees {2: 56, 3: 1178, 4: 3858, 5: 1452, 6: 90}  (0.0 s)
+N=5: 49 variables, 32 residuals, 2042 multiplier terms; Q: 17833 monomials, coefficients in [8, 12288], negative: 0, total degrees {2: 105, 3: 2771, 4: 10537, 5: 4210, 6: 210}  (0.1 s)
+N=6: 61 variables, 38 residuals, 3179 multiplier terms; Q: 41661 monomials, coefficients in [8, 12288], negative: 0, total degrees {2: 180, 3: 5797, 4: 25079, 5: 10200, 6: 405}  (0.4 s)
+N=7: 74 variables, 44 residuals, 4657 multiplier terms; Q: 87496 monomials, coefficients in [8, 12288], negative: 0, total degrees {2: 287, 3: 11054, 4: 53748, 5: 21714, 6: 693}  (0.9 s)
+N=8: 88 variables, 50 residuals, 6518 multiplier terms; Q: 169105 monomials, coefficients in [8, 12288], negative: 0, total degrees {2: 432, 3: 19583, 4: 106054, 5: 41944, 6: 1092}  (2.1 s)
+=== (2) index bounds ===
+N=8 max #indices in residual monomials by family: {'C': 3, 'At0': 3, 'At': 3, 'L0': 2, 'Lp': 2, 'Le': 3, 'D0': 4, 'D': 3}
+N=8 max #indices in multiplier monomials by family: {'C': 3, 'At0': 2, 'At': 2, 'L0': 3, 'Lp': 3, 'Le': 3, 'D0': 2, 'D': 1}
+bound sum by family: {'C': 6, 'At0': 5, 'At': 5, 'L0': 5, 'Lp': 5, 'Le': 6, 'D0': 6, 'D': 4}
+N=2: max #indices in monomials of Q^(N) = 2
+N=3: max #indices in monomials of Q^(N) = 3
+N=4: max #indices in monomials of Q^(N) = 4
+N=5: max #indices in monomials of Q^(N) = 5
+N=6: max #indices in monomials of Q^(N) = 6
+N=7: max #indices in monomials of Q^(N) = 6
+N=8: max #indices in monomials of Q^(N) = 6
+=== (3) deletion property ===
+N=3: residuals P_r (r without index N) delete to P^(N-1)_r: True; multipliers delete: True
+N=4: residuals P_r (r without index N) delete to P^(N-1)_r: True; multipliers delete: True
+N=5: residuals P_r (r without index N) delete to P^(N-1)_r: True; multipliers delete: True
+N=6: residuals P_r (r without index N) delete to P^(N-1)_r: True; multipliers delete: True
+N=7: residuals P_r (r without index N) delete to P^(N-1)_r: True; multipliers delete: True
+N=8: residuals P_r (r without index N) delete to P^(N-1)_r: True; multipliers delete: True
+=== (4) symmetry ===
+N=3: Q^(N) S_N-invariant and P, lambda equivariant (2 random permutations): True
+N=4: Q^(N) S_N-invariant and P, lambda equivariant (2 random permutations): True
+N=5: Q^(N) S_N-invariant and P, lambda equivariant (2 random permutations): True
+N=6: Q^(N) S_N-invariant and P, lambda equivariant (2 random permutations): True
+N=7: Q^(N) S_N-invariant and P, lambda equivariant (2 random permutations): True
+N=8: Q^(N) S_N-invariant and P, lambda equivariant (2 random permutations): True
+=== (5) affine pattern check ===
+k=0 indices: 3 monomials with I(M) = {1..0}; value at N=2 positive for 3; B>0 for 0, B=0 for 3
+k=1 indices: 73 monomials with I(M) = {1..1}; value at N=2 positive for 73; B>0 for 0, B=0 for 73
+k=2 indices: 332 monomials with I(M) = {1..2}; value at N=2 positive for 332; B>0 for 0, B=0 for 332
+k=3 indices: 822 monomials with I(M) = {1..3}; value at N=3 positive for 822; B>0 for 0, B=0 for 822
+k=4 indices: 1059 monomials with I(M) = {1..4}; value at N=4 positive for 1059; B>0 for 0, B=0 for 1059
+k=5 indices: 630 monomials with I(M) = {1..5}; value at N=5 positive for 630; B>0 for 0, B=0 for 630
+k=6 indices: 135 monomials with I(M) = {1..6}; value at N=6 positive for 135; B>0 for 0, B=0 for 135
+min A (value at N1) = 8, min B = 0, violations: 0
+all monomials with I(M) in {1..6}: 41661; [M]Q7 - [M]Q6 < 0 for 0
+affine prediction [M]Q8 = 2[M]Q7 - [M]Q6 on 41661 monomials with I(M) in {1..6}: 0 mismatches
+affine law in N on all patterns (N = k, 6, 7, 8): 3054 tested, 0 violations
+total time 17.0 s
+R3 FINITE CHECKS PASSED

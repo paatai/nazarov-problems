@@ -1,0 +1,6 @@
+original: Q >= 0: True
+  not rejected: L0_3 term 24 changed by -1 (the perturbed identity is again a valid certificate)
+negative control A (one coefficient +-1, 20 trials): rejected 19 of 20
+negative control B (one multiplier dropped, 25 equations): rejected 25 of 25
+negative control C (t12 -> t12+1 in the residuals only): Q >= 0: False
+prism family (5 random exact points): all P_r = 0 and Q = 0: True

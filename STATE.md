@@ -860,6 +860,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   coordinator's rerun: ALL certificates and checks pass. Hostile F (bc-a7e8e1c7…) and blind F (bc-f6bc9ffe…) launched (02:04 PT).
   Hostile F done (02:36 PT): VALID (no fatal/serious/moderate; 7 minor): Lemma M holds — every solution of ΠK = TK in ℝ³ with finitely many atoms is strictly
   convex or a linear image of a prism; uniform certificate independently verified for N = 2..10, all-n argument sound. Awaiting blind F.
+  Blind F done (02:41 PT): R1–R4 proved, no discrepancy (the orbit convention of cert_uniform.json must be stated; the blind saw the claims-only AUDIT summary —
+  disclosed, no effect). **VERIFIED → N108 sixth pass** (02:45 PT): Lemma M — fixed points ΠK = TK in ℝ³ with finitely many atoms are strictly convex or prisms;
+  N108 stays PARTIAL (stronger); AUDIT verdict, NOTE T7–T8, YAML, sheet (viii), README updated; Paper 94 v4 writer launched (fresh agent).
   Paper 94 v3 written (01:43 PT): 36 pp. (from 28); main.tex f804f3f2…, main.pdf 93b62e65…; new Theorem A′ ((𝒫₃), (𝒫₄) excluded; ≤ 4 atoms ⟹ strictly convex or
   prism, for ΠK = TK), Lemma M for n ≥ 5, certificates and verifiers in code/; flagged: typeset systems checked by hand/writer script, † and ‡ items, a DOI digit.
   Source + STATUS + code committed (PDF held back); two v3 paper audits launched: auditor 1 bc-cd2a22d3…, auditor 2 bc-6f5da4fc… (AUDIT_paper_*_v3.md).

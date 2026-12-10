@@ -1,0 +1,11 @@
+certificate: (P_n) certificate, N = 4 lines on E_3, theta_lm independent variables, masses variables (homogenized)
+multiplier terms: 2701; equations with nonzero multiplier: 25 of 26
+unused equations: ['D0']
+Q: 2208 monomials; min coefficient 20; max coefficient 30720; negative coefficients: 0
+Q total degrees: {8: 80, 9: 344, 10: 704, 11: 684, 12: 396}
+Q multidegrees (Lambda, T, rho_1..rho_4): {(8, 2, -1, -1, -1, -1): 2208}
+multiplier sign counts per family (pos, neg): {'C': [264, 240], 'At0': [32, 13], 'At': [92, 52], 'L0': [252, 400], 'Lp': [280, 568], 'Le': [372, 120], 'D': [0, 16]}
+residuals multi-homogeneous: True
+identity re-checked at 4 random integer points with the independent builder: True
+time 0.3 s
+R2 CERTIFICATE VERIFIED

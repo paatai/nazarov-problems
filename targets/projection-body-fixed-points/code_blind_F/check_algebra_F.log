@@ -1,0 +1,9 @@
+N=2: second level = first level on Pi K: {'At0': True, 'Atl': True, 'L0': True, 'Lp': True, 'Le': True, 'D0': True, 'Dl': True}; kappa identities: True; residuals multi-homogeneous: True  (0.0 s)
+N=3: second level = first level on Pi K: {'At0': True, 'Atl': True, 'L0': True, 'Lp': True, 'Le': True, 'D0': True, 'Dl': True}; kappa identities: True; residuals multi-homogeneous: True  (0.0 s)
+   residual weights (Lambda, T, rho_1..rho_N) for r in {At0, D0} and index-1 equations: [('At', (3, 1, -1, 0, 0)), ('At0', (2, 2, 0, 0, 0)), ('C', (2, 1, 0, 0, 0)), ('D', (3, 1, 1, 0, 0)), ('D0', (2, 2, 0, 0, 0)), ('L0', (1, 1, 1, 0, 0)), ('Le', (1, 1, 1, 0, 0)), ('Lp', (2, 0, 0, 0, 0))]
+N=4: second level = first level on Pi K: {'At0': True, 'Atl': True, 'L0': True, 'Lp': True, 'Le': True, 'D0': True, 'Dl': True}; kappa identities: True; residuals multi-homogeneous: True  (0.0 s)
+N=5: second level = first level on Pi K: {'At0': True, 'Atl': True, 'L0': True, 'Lp': True, 'Le': True, 'D0': True, 'Dl': True}; kappa identities: True; residuals multi-homogeneous: True  (0.0 s)
+N=6: second level = first level on Pi K: {'At0': True, 'Atl': True, 'L0': True, 'Lp': True, 'Le': True, 'D0': True, 'Dl': True}; kappa identities: True; residuals multi-homogeneous: True  (0.1 s)
+N=7: second level = first level on Pi K: {'At0': True, 'Atl': True, 'L0': True, 'Lp': True, 'Le': True, 'D0': True, 'Dl': True}; kappa identities: True; residuals multi-homogeneous: True  (0.1 s)
+N=8: second level = first level on Pi K: {'At0': True, 'Atl': True, 'L0': True, 'Lp': True, 'Le': True, 'D0': True, 'Dl': True}; kappa identities: True; residuals multi-homogeneous: True  (0.2 s)
+ALL ALGEBRA CHECKS PASSED

@@ -1,0 +1,8 @@
+N=2 convention=distinct multiplier terms    257  Q monomials     481  min 8  negatives 0  (0.0 s)
+N=2 convention=all      multiplier terms    257  Q monomials     537  min -6144  negatives 53  (0.0 s)
+N=3 convention=distinct multiplier terms    623  Q monomials    2040  min 8  negatives 0  (0.0 s)
+N=3 convention=all      multiplier terms    623  Q monomials    2391  min -12288  negatives 384  (0.0 s)
+N=4 convention=distinct multiplier terms   1204  Q monomials    6634  min 8  negatives 0  (0.0 s)
+N=4 convention=all      multiplier terms   1204  Q monomials    7936  min -12288  negatives 1473  (0.0 s)
+N=5 convention=distinct multiplier terms   2042  Q monomials   17833  min 8  negatives 0  (0.0 s)
+N=5 convention=all      multiplier terms   2042  Q monomials   21543  min -12288  negatives 4175  (0.0 s)

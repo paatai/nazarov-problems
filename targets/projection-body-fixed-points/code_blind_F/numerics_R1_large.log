@@ -1,0 +1,48 @@
+n=5 (N=4) M=24 MZ=24 seed=1 | gens K 149, Pi K 11026 | pair table agrees: True | W separation 6.19e-05 | level-1 max rel err 6.1e-16 | 14 s
+    level 2 At0                        rel err 2.47e-15
+    level 2 At_l                       rel err 9.51e-16
+    level 2 L0 (h_G0''(Jp_l))          rel err 1.08e-02
+    level 2 Lp (h_Gl''(p_l))           rel err 2.70e-02
+    level 2 Le (h_Gl''(e3))            rel err 2.94e-02
+    level 2 |G0''|=16A0^2|N0'|         rel err 2.01e-02
+    level 2 |Gl''|=16Al^2|Nl'|         rel err 5.65e-02
+    level 2 D0 (h_W''(e3))             rel err 1.31e-02
+    level 2 Dl (h_W''(Jp_l))           rel err 1.08e-02
+    level 2 main term L0               rel err 6.65e-16
+n=5 (N=4) M=24 MZ=24 seed=2 | gens K 149, Pi K 11026 | pair table agrees: True | W separation 9.87e-06 | level-1 max rel err 6.4e-16 | 14 s
+    level 2 At0                        rel err 5.41e-16
+    level 2 At_l                       rel err 1.29e-15
+    level 2 L0 (h_G0''(Jp_l))          rel err 1.09e-02
+    level 2 Lp (h_Gl''(p_l))           rel err 2.91e-02
+    level 2 Le (h_Gl''(e3))            rel err 2.91e-02
+    level 2 |G0''|=16A0^2|N0'|         rel err 1.86e-02
+    level 2 |Gl''|=16Al^2|Nl'|         rel err 5.59e-02
+    level 2 D0 (h_W''(e3))             rel err 1.37e-02
+    level 2 Dl (h_W''(Jp_l))           rel err 1.09e-02
+    level 2 main term L0               rel err 4.71e-16
+n=6 (N=5) M=18 MZ=18 seed=1 | gens K 132, Pi K 8646 | pair table agrees: True | W separation 4.06e-05 | level-1 max rel err 5.9e-16 | 10 s
+    level 2 At0                        rel err 8.18e-16
+    level 2 At_l                       rel err 1.54e-15
+    level 2 L0 (h_G0''(Jp_l))          rel err 1.10e-02
+    level 2 Lp (h_Gl''(p_l))           rel err 3.54e-02
+    level 2 Le (h_Gl''(e3))            rel err 3.46e-02
+    level 2 |G0''|=16A0^2|N0'|         rel err 1.77e-02
+    level 2 |Gl''|=16Al^2|Nl'|         rel err 6.36e-02
+    level 2 D0 (h_W''(e3))             rel err 1.53e-02
+    level 2 Dl (h_W''(Jp_l))           rel err 1.19e-02
+    level 2 main term L0               rel err 2.39e-16
+n=6 (N=5) M=18 MZ=18 seed=2 | gens K 132, Pi K 8646 | pair table agrees: True | W separation 9.80e-05 | level-1 max rel err 5.8e-16 | 10 s
+    level 2 At0                        rel err 1.04e-15
+    level 2 At_l                       rel err 9.54e-16
+    level 2 L0 (h_G0''(Jp_l))          rel err 1.02e-02
+    level 2 Lp (h_Gl''(p_l))           rel err 4.19e-02
+    level 2 Le (h_Gl''(e3))            rel err 3.52e-02
+    level 2 |G0''|=16A0^2|N0'|         rel err 1.83e-02
+    level 2 |Gl''|=16Al^2|Nl'|         rel err 7.42e-02
+    level 2 D0 (h_W''(e3))             rel err 1.58e-02
+    level 2 Dl (h_W''(Jp_l))           rel err 1.30e-02
+    level 2 main term L0               rel err 4.20e-16
+
+real	0m47.409s
+user	0m46.481s
+sys	0m1.703s
