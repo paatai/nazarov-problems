@@ -1,0 +1,27 @@
+OK   N=2: Lemma 4.35, every residual (masses variables) homogeneous of the stated weight
+OK   N=2: the line residuals equal kappa*u minus the right sides of (4.19) (masses variables)
+OK   N=3: Lemma 4.35, every residual (masses variables) homogeneous of the stated weight
+OK   N=3: the line residuals equal kappa*u minus the right sides of (4.19) (masses variables)
+OK   N=4: Lemma 4.35, every residual (masses variables) homogeneous of the stated weight
+OK   N=4: the line residuals equal kappa*u minus the right sides of (4.19) (masses variables)
+OK   N=5: Lemma 4.35, every residual (masses variables) homogeneous of the stated weight
+OK   N=5: the line residuals equal kappa*u minus the right sides of (4.19) (masses variables)
+OK   N=6: Lemma 4.35, every residual (masses variables) homogeneous of the stated weight
+OK   N=6: the line residuals equal kappa*u minus the right sides of (4.19) (masses variables)
+OK   N=5: pi P_r = P_(pi r) for 3 random permutations
+OK   N=6: pi P_r = P_(pi r) for 3 random permutations
+
+per-summand max |I(M) u I(r)| at N=6 (before cancellation) and in the expanded residual:
+  C_l   expanded residual: 4; summands: {'A0 sig0': 4, 'A_l sig_l': 2}; maximal summands: ['A0 sig0']
+  At0   expanded residual: 3; summands: {'A0 sig0 s0': 3, 's0^2 zeta0': 0, 's0 A_m(x_m+y_m)': 1, "t A_m A_m'": 2}; maximal summands: ['A0 sig0 s0']
+  At_l  expanded residual: 4; summands: {'A_l sig_l s_l': 2, 's_l^2 zeta_l': 2, 's_l A0 eta_l': 4, 's_l A_l xi_l': 2, 'A0 A_l': 3}; maximal summands: ['s_l A0 eta_l']
+  L0_l  expanded residual: 2; summands: {'sig0 x_l': 2, 'S_l': 3, 't_lm A_m': 2, 't_lm s_m eta_m': 3}; maximal summands: ['S_l', 't_lm s_m eta_m']
+  Lp_l  expanded residual: 3; summands: {'sig_l w_l': 2, 'h3': 3, 's_m xi_m': 3}; maximal summands: ['h3', 's_m xi_m']
+  Le_l  expanded residual: 3; summands: {'sig_l v_l': 2, 'S_l': 3, 't_lm A_m': 2, 's0(x_l+y_l)': 1}; maximal summands: ['S_l']
+  D0    expanded residual: 4; summands: {'A0 sig0 z3': 3, 'sig0^2 a0': 2, 'sig0 s_m eta_m x_m': 3, 't s s eta eta': 4, 's0^2 zeta0': 0}; maximal summands: ['t s s eta eta']
+  D_l   expanded residual: 3; summands: {'A_l sig_l y_l': 2, 'sig_l^2 a_l': 3, 'sig_l gam_l w_l': 2, 'sig_l dlt_l v_l': 3, 'gam_l dlt_l': 2, 't_lm s_m^2 zeta_m': 3}; maximal summands: ['sig_l^2 a_l', 'sig_l dlt_l v_l', 't_lm s_m^2 zeta_m']
+
+free (P_5) certificate: 2701 multiplier terms; Q: 2208 monomials, coefficients [20, 30720], negative 0, degrees 8..12, weights {(8, 2, (1, 1, 1, 1))}, D0 multiplier terms 0
+OK   Remark 4.43(b): 2701 terms, Q with 2208 monomials in [20,30720], degrees 8..12, weight (8,2;1,1,1,1), D0 multiplier 0
+FAILURES: []
+ALL LEMMA CHECKS PASSED (0.2 s)

@@ -868,6 +868,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Cor. 4.42 = Lemma M); v3 slices and per-n certificates as cross-checks (Rem. 4.43); hostile F fixes m1–m7; code adds cert_uniform.json, per-n certificates,
   the hostile's verifiers (N = 2..10); coordinator rebuild clean (40 pp.); flagged: Lemma 4.36(iii) per-residual list; four unmarked one-pass statements in
   Thm 4.40. Source + STATUS + code committed (PDF held back); two v4 paper audits launched: auditor 1 bc-b0fcd5a4…, auditor 2 bc-4887228d… (AUDIT_paper_*_v4.md).
+  Paper v4 audit 1 (03:33 PT): PASS WITH FIXES (one minor wording fix in the proof of Lemma 4.36(iii): (Lᵉ_l) has no t_lm s_m η_m summand); own residuals from
+  the paper and own expansion: uniform certificate N = 2..11 (coefficients 8–12288, pattern-only), B_M = 0 for all 3054 patterns, prediction from Q^(2..7) = Q^(8..11),
+  other orbit reading fails (min −6144 at N = 2); the four Thm 4.40 statements need no †; credits, §8, title, scope accurate. Optional: drop an inert thread
+  variable from run_v4.sh (applied in revision 1). Awaiting audit 2.
   Paper 94 v3 written (01:43 PT): 36 pp. (from 28); main.tex f804f3f2…, main.pdf 93b62e65…; new Theorem A′ ((𝒫₃), (𝒫₄) excluded; ≤ 4 atoms ⟹ strictly convex or
   prism, for ΠK = TK), Lemma M for n ≥ 5, certificates and verifiers in code/; flagged: typeset systems checked by hand/writer script, † and ‡ items, a DOI digit.
   Source + STATUS + code committed (PDF held back); two v3 paper audits launched: auditor 1 bc-cd2a22d3…, auditor 2 bc-6f5da4fc… (AUDIT_paper_*_v3.md).
@@ -1707,7 +1711,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N151 paper v1 written (03:27 PT): 'An obstruction to the two-step real-variable proof of the Beurling–Malliavin energy theorem', 13 pp.; main.tex f1136e82…,
   main.pdf 5d3ce439…; Theorem A (= Prop. B) main; Theorem B known in substance; Theorem C, Prop. D †; Lemma QN open; coordinator rebuild clean; flagged: general
   form/constants of Prop. 3.3 and the ε > 1 extension written by the writer (‡), Vasilyev numbering, [BeHa15] Lemma 1.1, shadow-script constant 20 vs 12.
-  Source + STATUS + code committed (PDF held back); two paper audits launched.
+  Source + STATUS + code committed (PDF held back; e449fbb2); two paper audits launched: auditor 1 bc-154f5c9b…, auditor 2 bc-14fa43d8… (AUDIT_paper_*.md).
 - Audits: triangle-dissection (N230) hostile A (bc-0a988a7c…) and blind A (bc-55d838c8…; blind_statements_A.md R1–R6); AUDIT.md created.
 - Tier B (N082, N029, N105) when slots free; the last constructor should start by ~18:00 PT on Dec 10.
 

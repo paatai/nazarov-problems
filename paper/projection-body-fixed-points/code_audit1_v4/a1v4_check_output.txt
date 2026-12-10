@@ -1,0 +1,140 @@
+entries: 143
+per type: {'C_l': 23, 'At0': 8, 'At_l': 17, 'L0_l': 36, 'Lp_l': 25, 'Le_l': 27, 'D0': 3, 'D_l': 4}
+OK   Theorem 4.40: 143 entries with counts 23,8,17,36,25,27,3,4
+OK   indices of the entries in {1,2,3} (found [1, 2, 3])
+OK   entry monomials of degree <= 3 (max 3)
+OK   entry monomials of degree <= 1 for D0, D_l (max 1)
+OK   |c_eps| <= 1920 (max 1920)
+OK   |J_eps| <= 3 (max 3)
+OK   |J_eps| <= 2 for At0 and D0 (max 2)
+max |J_eps| per type: {'C_l': 3, 'At0': 2, 'At_l': 2, 'L0_l': 3, 'Lp_l': 3, 'Le_l': 3, 'D0': 2, 'D_l': 1}
+D entries: [(('D', 0), (('t', (1, 2), 1),), -48), (('D', 0), (('a0', (), 1),), -12), (('D', 0), (('x', (1,), 1),), -48), (('D', 1), (), -72), (('D', 1), (('a', (1,), 1),), -12), (('D', 1), (('w', (1,), 1),), -48), (('D', 1), (('v', (1,), 1),), -72)]
+OK   N=2: 14 residuals = 6N+2
+OK   N=2: Lemma 4.36(iii) |I(M) u I(r)| <= 4 (max 2)
+OK   N=2: lambda_D0 = -12 A0 and lambda_Dl = -12 A_l - 24 alpha_l
+OK   N=2: multipliers of (Lp_l) have only negative coefficients
+OK   N=2: product bound |I(mu) u I(M')| <= 6 (max 2)
+OK   N=2: Q^(N) nonzero, 481 monomials, no negative coefficient (0 negative)
+OK   N=2: coefficient depends only on the pattern within Q^(N)
+OK   N=2: #monomials = sum_k C(N,k) * #patterns_k (481)
+  N=2: patterns per k {0: 3, 1: 73, 2: 332}; coefficients in [8, 10240]; total degree 2..6; max indices 2; multiplier degree <= 3; 0.0s
+  other reading (every injective map counted), N=2: 537 monomials, 53 negative, min -6144
+OK   Definition 4.37 remark: other reading at N=2 gives 53 negative coefficients, smallest -6144
+OK   N=3: 20 residuals = 6N+2
+OK   N=3: Lemma 4.36(iii) |I(M) u I(r)| <= 4 (max 3)
+OK   N=3: Lemma 4.36(i) (index-N variables set to 0 give the N-1 system)
+OK   N=3: lambda_D0 = -12 A0 and lambda_Dl = -12 A_l - 24 alpha_l
+OK   N=3: multipliers of (Lp_l) have only negative coefficients
+OK   N=3: product bound |I(mu) u I(M')| <= 6 (max 3)
+OK   N=3: Q^(N) nonzero, 2040 monomials, no negative coefficient (0 negative)
+OK   N=3: coefficient depends only on the pattern within Q^(N)
+OK   N=3: #monomials = sum_k C(N,k) * #patterns_k (2040)
+  N=3: patterns per k {0: 3, 1: 73, 2: 332, 3: 822}; coefficients in [8, 11264]; total degree 2..6; max indices 3; multiplier degree <= 3; 0.0s
+  other reading, N=3: 2391 monomials, 384 negative, min -12288
+OK   N=4: 26 residuals = 6N+2
+OK   N=4: Lemma 4.36(iii) |I(M) u I(r)| <= 4 (max 4)
+OK   N=4: Lemma 4.36(i) (index-N variables set to 0 give the N-1 system)
+OK   N=4: lambda_D0 = -12 A0 and lambda_Dl = -12 A_l - 24 alpha_l
+OK   N=4: multipliers of (Lp_l) have only negative coefficients
+OK   N=4: product bound |I(mu) u I(M')| <= 6 (max 4)
+OK   N=4: Q^(N) nonzero, 6634 monomials, no negative coefficient (0 negative)
+OK   N=4: coefficient depends only on the pattern within Q^(N)
+OK   N=4: #monomials = sum_k C(N,k) * #patterns_k (6634)
+  N=4: patterns per k {0: 3, 1: 73, 2: 332, 3: 822, 4: 1059}; coefficients in [8, 12288]; total degree 2..6; max indices 4; multiplier degree <= 3; 0.1s
+OK   N=5: 32 residuals = 6N+2
+OK   N=5: Lemma 4.36(iii) |I(M) u I(r)| <= 4 (max 4)
+OK   N=5: Lemma 4.36(i) (index-N variables set to 0 give the N-1 system)
+OK   N=5: lambda_D0 = -12 A0 and lambda_Dl = -12 A_l - 24 alpha_l
+OK   N=5: multipliers of (Lp_l) have only negative coefficients
+OK   N=5: product bound |I(mu) u I(M')| <= 6 (max 5)
+OK   N=5: Q^(N) nonzero, 17833 monomials, no negative coefficient (0 negative)
+OK   N=5: coefficient depends only on the pattern within Q^(N)
+OK   N=5: #monomials = sum_k C(N,k) * #patterns_k (17833)
+  N=5: patterns per k {0: 3, 1: 73, 2: 332, 3: 822, 4: 1059, 5: 630}; coefficients in [8, 12288]; total degree 2..6; max indices 5; multiplier degree <= 3; 0.2s
+OK   N=6: 38 residuals = 6N+2
+OK   N=6: Lemma 4.36(iii) |I(M) u I(r)| <= 4 (max 4)
+OK   N=6: Lemma 4.36(i) (index-N variables set to 0 give the N-1 system)
+OK   N=6: lambda_D0 = -12 A0 and lambda_Dl = -12 A_l - 24 alpha_l
+OK   N=6: multipliers of (Lp_l) have only negative coefficients
+OK   N=6: product bound |I(mu) u I(M')| <= 6 (max 6)
+OK   N=6: Q^(N) nonzero, 41661 monomials, no negative coefficient (0 negative)
+OK   N=6: coefficient depends only on the pattern within Q^(N)
+OK   N=6: #monomials = sum_k C(N,k) * #patterns_k (41661)
+  N=6: patterns per k {0: 3, 1: 73, 2: 332, 3: 822, 4: 1059, 5: 630, 6: 135}; coefficients in [8, 12288]; total degree 2..6; max indices 6; multiplier degree <= 3; 0.4s
+OK   N=7: 44 residuals = 6N+2
+OK   N=7: Lemma 4.36(iii) |I(M) u I(r)| <= 4 (max 4)
+OK   N=7: Lemma 4.36(i) (index-N variables set to 0 give the N-1 system)
+OK   N=7: lambda_D0 = -12 A0 and lambda_Dl = -12 A_l - 24 alpha_l
+OK   N=7: multipliers of (Lp_l) have only negative coefficients
+OK   N=7: product bound |I(mu) u I(M')| <= 6 (max 6)
+OK   N=7: Q^(N) nonzero, 87496 monomials, no negative coefficient (0 negative)
+OK   N=7: coefficient depends only on the pattern within Q^(N)
+OK   N=7: #monomials = sum_k C(N,k) * #patterns_k (87496)
+  N=7: patterns per k {0: 3, 1: 73, 2: 332, 3: 822, 4: 1059, 5: 630, 6: 135}; coefficients in [8, 12288]; total degree 2..6; max indices 6; multiplier degree <= 3; 0.9s
+OK   N=8: 50 residuals = 6N+2
+OK   N=8: Lemma 4.36(iii) |I(M) u I(r)| <= 4 (max 4)
+OK   N=8: Lemma 4.36(i) (index-N variables set to 0 give the N-1 system)
+OK   N=8: lambda_D0 = -12 A0 and lambda_Dl = -12 A_l - 24 alpha_l
+OK   N=8: multipliers of (Lp_l) have only negative coefficients
+OK   N=8: product bound |I(mu) u I(M')| <= 6 (max 6)
+OK   N=8: Q^(N) nonzero, 169105 monomials, no negative coefficient (0 negative)
+OK   N=8: coefficient depends only on the pattern within Q^(N)
+OK   N=8: #monomials = sum_k C(N,k) * #patterns_k (169105)
+  N=8: patterns per k {0: 3, 1: 73, 2: 332, 3: 822, 4: 1059, 5: 630, 6: 135}; coefficients in [8, 12288]; total degree 2..6; max indices 6; multiplier degree <= 3; 1.8s
+OK   N=9: 56 residuals = 6N+2
+OK   N=9: Lemma 4.36(iii) |I(M) u I(r)| <= 4 (max 4)
+OK   N=9: Lemma 4.36(i) (index-N variables set to 0 give the N-1 system)
+OK   N=9: lambda_D0 = -12 A0 and lambda_Dl = -12 A_l - 24 alpha_l
+OK   N=9: multipliers of (Lp_l) have only negative coefficients
+OK   N=9: product bound |I(mu) u I(M')| <= 6 (max 6)
+OK   N=9: Q^(N) nonzero, 305814 monomials, no negative coefficient (0 negative)
+OK   N=9: coefficient depends only on the pattern within Q^(N)
+OK   N=9: #monomials = sum_k C(N,k) * #patterns_k (305814)
+  N=9: patterns per k {0: 3, 1: 73, 2: 332, 3: 822, 4: 1059, 5: 630, 6: 135}; coefficients in [8, 12288]; total degree 2..6; max indices 6; multiplier degree <= 3; 3.5s
+OK   N=10: 62 residuals = 6N+2
+OK   N=10: Lemma 4.36(iii) |I(M) u I(r)| <= 4 (max 4)
+OK   N=10: Lemma 4.36(i) (index-N variables set to 0 give the N-1 system)
+OK   N=10: lambda_D0 = -12 A0 and lambda_Dl = -12 A_l - 24 alpha_l
+OK   N=10: multipliers of (Lp_l) have only negative coefficients
+OK   N=10: product bound |I(mu) u I(M')| <= 6 (max 6)
+OK   N=10: Q^(N) nonzero, 523813 monomials, no negative coefficient (0 negative)
+OK   N=10: coefficient depends only on the pattern within Q^(N)
+OK   N=10: #monomials = sum_k C(N,k) * #patterns_k (523813)
+  N=10: patterns per k {0: 3, 1: 73, 2: 332, 3: 822, 4: 1059, 5: 630, 6: 135}; coefficients in [8, 12288]; total degree 2..6; max indices 6; multiplier degree <= 3; 6.2s
+OK   N=11: 68 residuals = 6N+2
+OK   N=11: Lemma 4.36(iii) |I(M) u I(r)| <= 4 (max 4)
+  N=11: max |I(M) u I(r)| per residual type: {'C_l': 4, 'At0': 3, 'At_l': 4, 'L0_l': 2, 'Lp_l': 3, 'Le_l': 3, 'D0': 4, 'D_l': 3}
+OK   N=11: Lemma 4.36(i) (index-N variables set to 0 give the N-1 system)
+OK   N=11: lambda_D0 = -12 A0 and lambda_Dl = -12 A_l - 24 alpha_l
+OK   N=11: multipliers of (Lp_l) have only negative coefficients
+OK   N=11: product bound |I(mu) u I(M')| <= 6 (max 6)
+OK   N=11: Q^(N) nonzero, 857596 monomials, no negative coefficient (0 negative)
+OK   N=11: coefficient depends only on the pattern within Q^(N)
+OK   N=11: #monomials = sum_k C(N,k) * #patterns_k (857596)
+  N=11: patterns per k {0: 3, 1: 73, 2: 332, 3: 822, 4: 1059, 5: 630, 6: 135}; coefficients in [8, 12288]; total degree 2..6; max indices 6; multiplier degree <= 3; 10.9s
+
+--- finite reduction (proof of Theorem 4.40) ---
+OK   B_M = 0 and A_M in [8,12288] for every pattern occurring in Q^(2..7) (3054 patterns)
+n_k from Q^(2..7): [3, 73, 332, 822, 1059, 630, 135] total 3054
+OK   (n_0..n_6) = (3,73,332,822,1059,630,135), 3054 patterns
+OK   total degrees of the patterns 2..6
+OK   pattern coefficients range [8, 12288] (found [8, 12288])
+OK   N=2: #monomials 481 = sum C(N,k) n_k = 481
+OK   N=3: #monomials 2040 = sum C(N,k) n_k = 2040
+OK   N=4: #monomials 6634 = sum C(N,k) n_k = 6634
+OK   N=5: #monomials 17833 = sum C(N,k) n_k = 17833
+OK   N=6: #monomials 41661 = sum C(N,k) n_k = 41661
+OK   N=7: #monomials 87496 = sum C(N,k) n_k = 87496
+OK   N=8: #monomials 169105 = sum C(N,k) n_k = 169105
+OK   N=9: #monomials 305814 = sum C(N,k) n_k = 305814
+OK   N=10: #monomials 523813 = sum C(N,k) n_k = 523813
+OK   N=11: #monomials 857596 = sum C(N,k) n_k = 857596
+OK   N=8: Q^(N) equals the prediction from Q^(2..7) (affine law with B_M = 0)
+OK   N=9: Q^(N) equals the prediction from Q^(2..7) (affine law with B_M = 0)
+OK   N=10: Q^(N) equals the prediction from Q^(2..7) (affine law with B_M = 0)
+OK   N=11: Q^(N) equals the prediction from Q^(2..7) (affine law with B_M = 0)
+OK   Remark 4.43(d): 481 and 2040 monomials
+
+summary: {"2": {"monomials": 481, "cmin": 8, "cmax": 10240, "dmin": 2, "dmax": 6, "maxidx": 2}, "3": {"monomials": 2040, "cmin": 8, "cmax": 11264, "dmin": 2, "dmax": 6, "maxidx": 3}, "4": {"monomials": 6634, "cmin": 8, "cmax": 12288, "dmin": 2, "dmax": 6, "maxidx": 4}, "5": {"monomials": 17833, "cmin": 8, "cmax": 12288, "dmin": 2, "dmax": 6, "maxidx": 5}, "6": {"monomials": 41661, "cmin": 8, "cmax": 12288, "dmin": 2, "dmax": 6, "maxidx": 6}, "7": {"monomials": 87496, "cmin": 8, "cmax": 12288, "dmin": 2, "dmax": 6, "maxidx": 6}, "8": {"monomials": 169105, "cmin": 8, "cmax": 12288, "dmin": 2, "dmax": 6, "maxidx": 6}, "9": {"monomials": 305814, "cmin": 8, "cmax": 12288, "dmin": 2, "dmax": 6, "maxidx": 6}, "10": {"monomials": 523813, "cmin": 8, "cmax": 12288, "dmin": 2, "dmax": 6, "maxidx": 6}, "11": {"monomials": 857596, "cmin": 8, "cmax": 12288, "dmin": 2, "dmax": 6, "maxidx": 6}}
+FAILURES: []
+ALL CHECKS PASSED (24.2 s)
