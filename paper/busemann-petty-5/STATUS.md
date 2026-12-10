@@ -1,5 +1,127 @@
 # STATUS — paper/busemann-petty-5
 
+## Version 4
+
+Status: **VERSION 4: WRITTEN 2026-12-10 (finished about 14:45 UTC), NOT YET AUDITED.** It supersedes version 3 FINAL (record below,
+unchanged) as the current version.
+
+- `main.tex` md5 `e6e9db53a299e2647c5aa483623dec59` (215,395 bytes, 1292 lines).
+- `main.pdf` md5 `6301dab084953912c80ff21d0a3fcf83` (669,028 bytes), **39 pages**.
+- Title, **changed**: "The fifth Busemann--Petty problem: faces of solutions, and a positive answer for bodies of revolution in even
+  dimensions at least six" (v3: "... faces of solutions and bodies of revolution"); same string in `pdftitle`. Author line
+  `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}`; the acknowledgment sentence
+  "This work was done with Grok Bot and Cursor agents." occurs once; no other company, product or tool names, no e-mail addresses,
+  affiliations or URLs.
+- Base: version 3 FINAL (`main.tex` md5 `40a070407ec73e5c3b1cfec6ce112370`, `main.pdf` md5 `f0753e041451d3beea1bf757e26a00be`, 33 pp.),
+  edited in place. Drafts were saved in `/tmp/bp5v4-drafts/` (`main_v4_draft1.tex` … `main_v4_draft5.tex`, `newsec.tex`).
+- No git write command was run. Nothing under `targets/`, no `AUDIT_paper_*.md` and no audit code folder was touched. Following the owner
+  directive in `targets/ROLES.md`, no constant was chased or re-derived (results are stated with constants that merely exist), and no new
+  computation was run; the only computations are reruns of existing scripts copied into `code/`.
+
+### Sources (all in `targets/busemann-petty-5-8/` unless noted, read only; md5s rechecked at the end)
+
+| file | md5 | role |
+|---|---|---|
+| `constructor_D.md` | `2705345a0db095c00d148963433bf00c` | fourth write-up: D1 (same-arc crossing lemma), D1′ (accumulation set), D2 (interior), D3 (ends), D4 (even n ≥ 6) |
+| `audit_hostile_D.md` | `dce7f2bf4b830523195174d95514ceae` | fourth-pass hostile audit: VALID WITH FIXES; no fatal/serious/moderate error; minor fixes F1–F7; literature search |
+| `blind_statements_D.md` | `d959072006e3f47828153a0edd5775bd` | statements R1–R6 given to the blind pass (R2 = D1′ in the write-up's uncorrected form), with cautions |
+| `blind_reconstruction_D.md` | `fcc16f9762d0cb5016fa674d0e4a48d8` | fourth-pass blind reconstruction (level 1): R1–R6 PROVED, sharpness of the constant 2; R6⁺ (n = 4 ends) |
+| `AUDIT.md` | `8dac21a90bc3e73a831c5b1d8277a0fa` | coordinator record |
+| `NOTE.md` | `5c89609e0b26d0274ea18dc84e322ed9` | problem note |
+| `targets/ROLES.md` | `75d172d33b685f923181b853a76e43d5` | roles and owner directive (constants, no new computations) |
+
+### Changes (new §7; old §7 Numerical → §8, old §8 Open problems → §9, old §9 Computations → §10)
+
+1. **New §7 "Accumulating crossings"** (`sec:accumulating`). The main proofs follow the blind reconstruction's route; the write-up's route is
+   described in Remarks 7.2(2) and 7.14, with credit. Mapping:
+
+   | source | paper | checked by |
+   |---|---|---|
+   | D1 / R1 (same-arc crossing lemma, constant 2) | Lemma 7.1, blind proof (via conv(M ∪ B²) and Lemma 6.1) | both passes (statement) |
+   | blind: constant 2 attained; write-up's proof of D1 | Remark 7.2: (1) sharpness, with the square example ‡; (2) write-up's route | (1) ‡ new in paper; (2) hostile |
+   | blind: same-angle comparison 0 ≤ h − ρ ≤ Λ\|h′\|/h ([Sch14, Thm 1.7.2]) | Lemma 7.3 | † (blind only) |
+   | v3 Prop. 6.13 (accumulation point and its reflection) | Proposition 7.4, equation (7.5) now numbered, "converse not proved" removed | now unmarked: rechecked by hostile D, reproved by blind D |
+   | D1′ / R2, corrected per hostile F1 | Corollary 7.6: (a) Σ closed, same for ρ − 1, Σ = ∅ ⟺ finitely many sign changes; (b) interior symmetry and jets; (c) 0 ∈ Σ ⟹ π/2 ∈ Σ, and † the converse (blind only) | both passes, except † converse |
+   | blind: causal Taylor form, reflected windows, polar estimate | Lemmas 7.9, 7.10, 7.11 (with (7.7) for χ = h − 1 and (7.8), the mean value constant (n−1)ρ_max^{n−2} replacing the false 2(n−1) of F2) | † (blind only) |
+   | D2 / R3 | Theorem 7.12 (interior; single absorption with C_* x^{2k−2}) | both passes (statement) |
+   | D3 / R4 | Theorem 7.13 (ends; m(ε) ≤ C_* ε^{2k−2} m(ε)) | both passes (statement) |
+   | write-up's route for D2, D3; hostile F2–F6 | Remark 7.14 (i)–(v) | hostile |
+   | D4 / R5 | Theorem H(a) in §1, proof after Theorem 7.13, followed by the dependency list (hostile F7) | both passes (statement) |
+   | R6 (n = 4 interior, h ∈ C²) | Proposition 7.15(a), stated locally (h C² near a and near π/2 − a) | both passes (statement) |
+   | R6⁺ (n = 4 ends, ρ′ Lipschitz) | Proposition 7.15(b), Theorem H(b) | † (blind only) |
+
+2. **§1.** Title and abstract (main result: every solution of revolution in even n ≥ 6 is an ellipsoid, no regularity; the two planar facts;
+   the n = 4 statement). New **Theorem H** with a paragraph on the method. **Theorem E(c)** is now unconditional for even n ≥ 6 (v3: h
+   real-analytic); **E(d)** "or if n is even and n ≤ 122" → "or if n is even", and its trailing † sentence is removed. "Results added in
+   version 3" revised: lists the v3 † items that are removed, and says Proposition 7.4 is rechecked. New paragraphs "Results added in
+   version 4" (both passes, what each verified, F1–F7, adopted route, † list) and "Novelty of the results added in version 4" (Theorem H(a)
+   NEW AS FAR AS WE CAN TELL, from the hostile literature search, which found only local results near the ball; Theorems 7.12, 7.13 and
+   Cor. 7.6 new as stated, method standard in spirit; Lemma 7.1 new as stated, possibly folklore). Organization updated.
+3. **§5.** The (5.7)/(ellcond) paragraph: (5.7) holds for every solution in even n ≥ 6 (Theorem H(a)); the free-data paragraph and the
+   paragraph after Theorem 5.19 (Radon) updated; proof of Theorem E: (c) is Theorem H(a).
+4. **§6.** Remark 6.8(2) updated. **Removed (superseded by Theorem H):** Corollary 6.11 (Lemma M₆ under finitely many crossings, †),
+   subsection "Where the crossings of a counterexample lie" with Proposition 6.12 (end signs, †), Remark 6.14 (C^∞ meridians, †),
+   Proposition 6.15 (Lemma N₆ ⟹ Lemma M₆, †) and the ‡ sentence on n ≥ 8. Proposition 6.13 moved to §7 as Proposition 7.4.
+5. **§8.9 "Accumulating crossings"** (new, \numerical): numbers from the nine stored outputs listed below.
+6. **§9.** Lemma F paragraph (n = 4: by Prop. 7.15, † ends, Lemma F holds if h ∈ C²(0, π/2); it follows from Lemma N₄). "Higher
+   dimensions": even n ≥ 6 settled; (ellcond) open for odd n ≥ 5. **Lemma M₆ (open) removed** (now proved). "Accumulating crossings in
+   R⁴" with **Lemma N₄** (open; v3's Lemma N_n for n ≥ 6 is now Theorem 7.12; Zamfirescu; ends without regularity; the blind's unchecked
+   C¹ sketch is mentioned at the end of §7.6). "Odd dimensions": the method of §7 also fails (uses (7.5)). "The problem": open for bodies
+   not of revolution; for bodies of revolution open in R⁴ without extra regularity, in R³, and for odd n ≥ 5 beyond the Radon case.
+7. **§10.** Intro sentence and five new list items; rerun paragraph with the times below. `\raggedbottom` moved from before §10 into the
+   preamble (layout only; it removed an underfull page).
+
+### Code (17 new files in `code/`, copied with `cp -p`, `cmp`-identical to the sources; every file < 1 MB; folder now 111 files)
+
+| file | bytes | md5 | origin |
+|---|---|---|---|
+| `test_D1.py` | 1972 | `c4b081ac8cb04d673e1c6b0629b18058` | `code_D/` (fourth pass) |
+| `test_D1.txt` | 118 | `6c408717b14284850eecdfa8fec3cd39` | `code_D/` |
+| `exact_D1.py` | 14065 | `3e0946511ec297a2f35d4570a530d42f` | `code_hostile_D/` (fourth-pass hostile audit) |
+| `exact_D1.txt` | 2624 | `6a680b2f22fb70d55b05c41bc8f7c7ff` | `code_hostile_D/` |
+| `check_D3_operators.py` | 4307 | `e48a422e6ee0359a431cff62f9e40432` | `code_hostile_D/` |
+| `check_D3_operators.txt` | 1297 | `eff1445adb7463a88620fd6acfd371b8` | `code_hostile_D/` |
+| `check_legendre.py` | 7662 | `80a656392ddcb9e930d0637202931ff4` | `code_hostile_D/` |
+| `check_legendre.txt` | 2493 | `b3a9793604f48b170de0f758c568b50b` | `code_hostile_D/` |
+| `test_r1_polygons.py` | 10033 | `fda09dc03e0821253c73862f150a4f13` | `code_blind_D/` (fourth-pass blind reconstruction) |
+| `test_r1_polygons_seed11.txt` | 1306 | `293c8a6c1e422fd38571d6df30631d8c` | `code_blind_D/` (arguments `4000 11`) |
+| `test_r1_polygons_seed12.txt` | 1178 | `554f0ac79961c6a10ed22a784c6b1351` | `code_blind_D/` (arguments `4000 12`) |
+| `test_lemma_L.py` | 4646 | `5648221deb801fe96121f5615b56fced` | `code_blind_D/` (imports `test_r1_polygons.py`) |
+| `test_lemma_L.txt` | 193 | `1785db3403342feec29c05f2446bc6bf` | `code_blind_D/` |
+| `check_conventions.py` | 1154 | `157298087423283b4996b80c1cceff74` | `code_blind_D/` |
+| `check_conventions.txt` | 266 | `3c8a4cea094ba4f9e8950c655921fea2` | `code_blind_D/` |
+| `check_normalization.py` | 596 | `96b6166907e70674f5b34b065c5f0a7c` | `code_blind_D/` |
+| `check_normalization.txt` | 84 | `300e23cff936068784d7858746282e52` | `code_blind_D/` |
+
+Reruns: each script from a fresh copy in its own directory under `/tmp/bp5v4-run2/`, `python3 -B`, `OMP/OPENBLAS/MKL/NUMEXPR_NUM_THREADS=1`,
+`timeout 900`, at most three runs at a time. All nine outputs are byte-identical to the stored ones (`exact_D1`, `check_D3_operators`,
+`check_legendre` write their own `.txt`; for the other five the stored file is the printed output); exit codes 0, stderr empty. Wall
+times (s): `check_conventions` 0.2, `check_normalization` 0.4, `check_D3_operators` 1.4, `check_legendre` 4.8, `test_lemma_L` 10.9,
+`test_D1` 11.5, `test_r1_polygons 4000 11` 23.7, `test_r1_polygons 4000 12` 23.9, `exact_D1` 38.8 (sum 115.6). An earlier identical
+round in `/tmp/bp5v4-run/` gave the same outputs.
+
+### Build
+
+Four pdflatex passes in a fresh `/tmp/bp5v4-final/`: 0 errors, 0 warnings (the only log line containing "warning" is the `infwarerr`
+package banner), 0 overfull and 0 underfull boxes, no undefined references, no "??" in the PDF text. Only `main.pdf` was copied back.
+
+### Items for the auditors
+
+1. **Route.** The proofs of Lemma 7.1, Theorems 7.12, 7.13, H(a) and Proposition 7.15(a) are the blind reconstruction's; as written they
+   were checked only by their author and by the writer. The hostile audit checked the statements and the write-up's route (Remarks 7.2(2),
+   7.14), not these proofs. Please re-derive Lemmas 7.3, 7.9–7.11 (†) and the absorption steps in Theorems 7.12 and 7.13, in particular
+   the polar estimate (q and q/γ) and the order of choices of the window and the constants.
+2. **Marks.** † on Lemmas 7.3, 7.9, 7.10, 7.11, the converse in Cor. 7.6(c), Prop. 7.15(b) and Theorem H(b); Proposition 7.4 is now
+   unmarked (it was † in v3); Proposition 7.15(a) is unmarked although stated locally, which is slightly more than R6 (h ∈ C²(0, π/2));
+   the proof is local. Please confirm these choices.
+3. **‡** The square example in Remark 7.2(1) (new in the paper, checked by hand): M = [−9/10, 9/10]², U = (3/10, 127/100).
+4. **F2.** The write-up's constant 2(n−1) is false for even n ≥ 10 (`check_legendre.txt`); the paper uses only the existence of a
+   constant ((7.8)); Remark 7.14(i) records the hostile fix.
+5. **Removed v3 statements** (§6 and §9 items in change 4 and 6) and the revised Theorem E(c), (d); please check that no surviving sentence
+   still depends on them (a grep for the removed labels finds none).
+6. **Novelty** of Theorem H(a) rests on the hostile literature search of the fourth pass; no new search was made. The title now announces
+   the positive answer for bodies of revolution in even n ≥ 6; please check that it is not overstated.
+
 # **VERSION 3 FINAL** (2026-12-10 11:56 UTC): both v3 paper audits confirmed revision 1 (PASS, PASS); `main.tex` md5 `40a070407ec73e5c3b1cfec6ce112370`,
 # `main.pdf` md5 `f0753e041451d3beea1bf757e26a00be`, 33 pages; main.pdf committed.
 

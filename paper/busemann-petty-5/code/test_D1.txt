@@ -1,0 +1,2 @@
+tests 5980 violations(|diff|>2) 0 max|diff| 2
+histogram of S(h-1)-S(rho-1): {-2: 60, -1: 796, 0: 4380, 1: 703, 2: 41}
