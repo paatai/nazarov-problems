@@ -1,0 +1,17 @@
+md5 main.tex: 512dbe8c52cf0969084da84646d5708d (expected 512dbe8c52cf0969084da84646d5708d): match
+md5 main.pdf: c9ec21589c64c185f46244be63cfee68 (expected c9ec21589c64c185f46244be63cfee68): match
+revision-1 source md5: e354fdc7669151708dfc4f93cdf39143
+changed lines (revision 1 -> revision 2): [418, 425]
+change 1 (l.418, audit 1 R1): old in r1/r2 1/0, new in r1/r2 0/1: OK
+change 2 (l.418, audit 2 R1): old in r1/r2 1/0, new in r1/r2 0/1: OK
+change 3 (l.425, audit 2 O1): old in r1/r2 1/0, new in r1/r2 0/1: OK
+change 4 (l.425, audit 1 O1): old in r1/r2 1/0, new in r1/r2 0/1: OK
+revision 1 with exactly these four replacements equals revision 2: True
+\newinpaper: 11 in revision 1, 10 in revision 2
+\blindonly: 6 in revision 1, 7 in revision 2
+\auditonly: 15 in revision 1, 15 in revision 2
+legend (line 204) present once: True
+blind reconstruction, lines 87-88, contains "The supremum 0 is approached only by squares shrinking to a point.": True
+blind reconstruction, lines 184-185, contains "For both stored certificates the overall supremum over admissible squares is 0 and is not attained by any nondegenerate square": True
+hostile audit mentions neither 'supremum' nor 'shrink': True
+ALL CHECKS: PASS

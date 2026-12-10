@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-09 19:00 PT (= 2026-12-10 03:00 UTC; hour ~97 of 135). Checkpoint 19:00 PT: remote in sync; README format current; nothing stalled. Since 17:40 PT: N053 v2 FINAL; N029 v2 audits PASS WITH FIXES → revision 1 → confirmations running; N112 v1 audits PASS WITH FIXES → revision 1 running; N108 second pass VERIFIED → PARTIAL (stronger), Paper 94 v2 writer running; N130 first pass (Theorem M) under hostile + blind; N139 closed (no progress). Today's finals: Papers 91–94; new versions N187 v3, N060 v3, N080 v4, N099 v3, N053 v2.
+Last updated: 2026-12-09 19:00 PT (= 2026-12-10 03:00 UTC; hour ~97 of 135). Checkpoint 19:00 PT: remote in sync; README format current; nothing stalled. Since 17:40 PT: N053 v2 FINAL; N029 v2 audits PASS WITH FIXES → revision 1 → confirmations running; N112 v1 audits PASS WITH FIXES → revision 1 running; N108 second pass VERIFIED → PARTIAL (stronger), Paper 94 v2 writer running; N130 first pass (Theorem M) under hostile + blind; N139 closed (no progress). Today's finals: Papers 91–94; new versions N187 v3, N060 v3, N080 v4, N099 v3, N053 v2, N029 v2.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -46,7 +46,7 @@ reflectionless-products (42, version 3), respectable-interior (16), riesz-max-pr
 saw-maximal-paths (19), schwartz-interpolation (20), semi-one-sided (21, version 2), skeleton-topology (33, version 2), small-order-argument (13),
 smooth-backward-uniqueness (26, version 2), sparse-matrix-weights (23), sphere-skeletons (34, version 2), spherical-harmonic-components (22),
 sqg-gradient-growth (15), sublevel-logarithmic-potentials (12), tsirelson-moderate (15), turan-constant (16), turan-small-sets (30, version 2),
-two-point-bellman (12), uncentered-maximal-dimension (12), wat-conjecture (12), weak-boundedness (21), zygmund-exponent (18),
+two-point-bellman (12), uncentered-maximal-dimension (20, version 2), wat-conjecture (12), weak-boundedness (21), zygmund-exponent (18),
 zygmund-union (22, version 2).
 (page counts of the final main.pdf; "version k": the final version is a later version)
 
@@ -1515,6 +1515,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Audit 1 confirmation of revision 1 (19:12 PT): FAIL on one clause only (line 418: blind reconstruction also tested crossing squares). Revision 2 (19:12 PT,
   coordinator, 4 lines: both required clauses + both optional O1); 20 pp. clean; main.tex md5 512dbe8c…, main.pdf c9ec2158…. Confirmation requests sent to both.
   Audit 2 confirmation of revision 2 (19:15 PT): PASS (exactly the four changes, on lines 418 and 425). Awaiting audit 1's confirmation.
+  Audit 1 confirmation of revision 2 (19:16 PT): PASS → **PAPER 93 v2 FINAL** (20 pp.; md5 512dbe8c… / c9ec2158…); main.pdf committed; sheet and README updated.
 - ad-regular-zbar-kernel (N053): blind C (bc-8ecd2c6f…) produced no file in 3 h → blind C2 (bc-b4d52eea…) launched with separate output files.
 - projection-body-fixed-points (N108) constructor B (bc-c1e62cc3…; launched 16:05 PT): Lemma S (strictly convex zonoids of revolution with ΠZ = diag(a,a,b)Z are
   ellipsoids), then Lemma M (mixed configurations).

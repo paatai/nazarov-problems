@@ -933,3 +933,108 @@ and with rational corners in exact arithmetic (hostile audit and blind reconstru
 | file | purpose |
 |---|---|
 | `confirm_r1.py`, `confirm_r1_output.txt` | the checks of this section |
+
+## Confirmation round (version 2, revision 2)
+
+**Verdict: PASS.** Revision 2 makes exactly the four announced changes, and all four are correct. My R1 is applied
+verbatim, so nothing remains from my revision-1 confirmation. The build is clean and the formalities are unchanged.
+Nothing further is needed in `main.tex`.
+
+### Files and method
+
+* **Checked files.**
+  * `main.tex`: md5 `512dbe8c52cf0969084da84646d5708d`, 686 lines, the same file as in commit `6e0ffdaa`.
+  * Working-tree `main.pdf`: md5 `c9ec21589c64c185f46244be63cfee68`, 20 pages.
+
+  Both match the task and `STATUS.md`. I checked them at the start and again before writing this section.
+* **Comparison with revision 1.** I compared the file with revision 1 (commit `aee23b5f`, md5
+  `e354fdc7669151708dfc4f93cdf39143`) line by line and word by word.
+  * Only lines 418 and 425 differ.
+  * Applying the four announced old/new pairs to revision 1 reproduces revision 2 byte for byte, so there is no other
+    change.
+  * The "four lines" of `STATUS.md` are four changes on these two source lines.
+* **Other files.** Besides `main.tex`, only `STATUS.md`, the audit reports and the audit scratch folders changed
+  between the two commits. `code/` and the certificate files are unchanged.
+* **Reading.** I read the top section of `STATUS.md` and the confirmation section of `AUDIT_paper_2_v2.md`, for the
+  exact texts of its R1 and O1. I did not read `code_audit2_v2/`.
+* **Script.** The new script `code_audit1_v2/confirm_r2.py` (output `confirm_r2_output.txt`) checks:
+  * the md5s;
+  * the changed lines;
+  * each of the four pairs, and that applying them reproduces revision 2;
+  * the marker counts;
+  * the legend;
+  * the quoted lines of the second-pass reports.
+
+  Its arguments are the revision-1 source and the output path. All checks pass.
+* **Version control and protected files.** No version-control writes. `main.tex`, `main.pdf` and `STATUS.md` were not
+  modified.
+
+### The four changes
+
+| # | line | change | source | status |
+|---|---|---|---|---|
+| 1 | 418 | "(hostile audit and blind reconstruction)" | my R1, verbatim | correct |
+| 2 | 418 | marker of the supremum clause ‡ → ∗ | the other audit's R1, verbatim | correct (below) |
+| 3 | 425 | "Let $1\le C<1+1.454\cdot10^{-5}$" | the other audit's O1, verbatim | correct (below) |
+| 4 | 425 | "with $f$, respectively $F$, in place of $w$, … $g=f*\varphi_\eps$, respectively $g=F*\varphi_\eps$" | my O1, verbatim | correct |
+
+**Change 2: the marker.** The legend on line 204 reserves ∗ for statements checked by the blind reconstruction of the
+relevant pass only, ‡ for statements new in this write-up, and no mark for statements established by both. ∗ is right
+for this sentence.
+* **The blind reconstruction states it.** Lines 87–88 of `blind_reconstruction_B.md`, for the inside certificate:
+  "The supremum 0 is approached only by squares shrinking to a point". Lines 184–185, for both certificates: "For both
+  stored certificates the overall supremum over admissible squares is 0 and is not attained by any nondegenerate
+  square", with the boundary-cell bound and the maxima over sides at least 1 as reasons.
+* **It also checks it.** Its stored output gives the maximum 1048575/1048576 on the 524 boundary cells of each
+  certificate.
+* **The hostile audit does not state it.** Its note i3 only attributes the construction's computed value 0 to the
+  degenerate square, and its report uses neither "supremum" nor "shrink".
+
+This corrects my revision-1 remark that the crossing half of the statement was not in the record: lines 184–185 cover
+both certificates. After the change:
+* The sentence carries ∗ twice in a row; the following clause, on the boundary cells, is also ∗. The two marks are
+  consistent.
+* ‡ now occurs 10 times (11 before) and ∗ 7 times (6 before).
+* No other passage lists or counts the ‡ statements. The sentence added to line 204 in revision 1 concerns only
+  Theorems C and D.
+
+**Changes 3 and 4: the proof of Theorem C(d).** It now reads: "Let $1\le C<1+1.454\cdot10^{-5}$. … Apply
+Lemma~\ref{lem:lsa}(b) with $f$, respectively $F$, in place of $w$, and with $\eps$ so small that
+$\int f/|(V_*)_\eps|>C$, respectively $\int F/|S_\eps|>C$; the function $g=f*\varphi_\eps$, respectively
+$g=F*\varphi_\eps$, has the required property." This is correct.
+* For n = 2, ∫f/|V_*| = 1 + 1.45412·10⁻⁵ > C.
+* For n ≥ 3, ∫F/|S| ≥ 1 + (1 − 256/L)^{n−2}·1.4541·10⁻⁵ > C for large integer L.
+* f and F are crossing certificates with integral above |V|, as Lemma 5.3(b) requires.
+* Since C ≥ 1, the choice of ε gives |V_ε| < ∫f, respectively |S_ε| < ∫F, which is the lemma's other hypothesis. The
+  lemma then gives ∫_{Mg>1} g > C|{Mg>1}| ≥ |{Mg>1}| > 0.
+* The case C = 1 is the first statement of (d), and every C < 1 follows from it.
+
+### Build and formalities
+
+* **Build.** `main.tex` alone was compiled four times in a fresh directory under `/tmp`, in non-stop mode with halt on
+  error. All four passes exit with status 0.
+  * The final log has no warnings, no undefined or multiply defined references, no overfull or underfull boxes, and no
+    rerun request.
+  * The PDF has 20 pages, and its extracted text has no "??" and is identical to that of the working-tree `main.pdf`.
+  * The new wordings of lines 418 and 425 appear in the text as intended.
+  * PDF metadata: Author "Curated by Paata Ivanisvili"; the title is unchanged.
+* **Author.** The author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (line 47) and pdfauthor are
+  unchanged.
+* **Acknowledgment.** It reads exactly "This work was done with Grok Bot and Cursor agents.", once in the source and
+  once in the PDF text.
+* **Other names, e-mails, affiliations.** The source and the PDF text contain no other company or AI-product name, no
+  e-mail address and no affiliation command. The "@" signs occur only in the column specifications on lines 457, 474
+  and 572.
+
+### Remaining changes
+
+None in the paper. Two sentences of `STATUS.md` are now out of date, for the coordinator (no effect on the paper):
+* The revision-1 section says "The only new statement is the ‡ sentence on the supremum of Φ". After change 2 that
+  sentence carries ∗, as the other audit also notes.
+* "Exactly four lines changed" means four changes on two lines.
+
+### Files added in `code_audit1_v2/`
+
+| file | purpose |
+|---|---|
+| `confirm_r2.py`, `confirm_r2_output.txt` | the checks of this section |

@@ -1,7 +1,7 @@
 # STATUS — paper/uncentered-maximal-dimension
 
-Status: **VERSION 2, REVISION 2 (2026-12-09 19:12 PT; coordinator, four changes on two lines), awaiting confirmation by both paper auditors.** `main.tex` md5
-`512dbe8c52cf0969084da84646d5708d`, `main.pdf` md5 `c9ec21589c64c185f46244be63cfee68`, **20 pages**. Both paper audits of version 2 were PASS WITH FIXES;
+Status: **VERSION 2: FINAL (2026-12-09 19:16 PT). Both version-2 paper audits passed with fixes; revision 1 applied all their required fixes; in the confirmation round each auditor failed revision 1 on one clause of line 418 only; revision 2 (four changes on two lines) was confirmed by both with PASS (sections "Confirmation round (version 2, revision 2)" of `AUDIT_paper_1_v2.md` and `AUDIT_paper_2_v2.md`).** Paper 93, version 2.
+`main.tex` md5 `512dbe8c52cf0969084da84646d5708d`, `main.pdf` md5 `c9ec21589c64c185f46244be63cfee68`, **20 pages**. History: both paper audits of version 2 were PASS WITH FIXES;
 revision 1 (below) applied all their required fixes; in the confirmation round each auditor returned FAIL on one clause of line 418 only (sections
 "Confirmation round (version 2, revision 1)" of `AUDIT_paper_1_v2.md` and `AUDIT_paper_2_v2.md`). Version 1 (Paper 93, 12 pp.) is FINAL; its record
 follows the Version 2 sections.
@@ -31,7 +31,7 @@ Revision 1 was made in place from version 2 (`main.tex` md5 `d14b82cdc8ad0a9afdf
   - Line 202: label the finite reduction "new in this form; routine methods".
   - Software names in §5.5 and §11 are kept (audit 2's S11 is not applied).
 
-No theorem statement, proof step or numerical result changes. The only new statement is the ‡ sentence on the supremum of Φ in
+No theorem statement, proof step or numerical result changes. The only new statement is the sentence on the supremum of Φ (marked ‡ in revision 1, ∗ since revision 2) in
 §5.5, which both audits asked for.
 
 Results:
@@ -74,7 +74,7 @@ Lines are those of version 2. "A1" is `AUDIT_paper_1_v2.md` and "A2" is `AUDIT_p
 | A1-F2 | Remark 5.5, l. 381 | "only if" became "if and only if", and "this means L > …" became "this sufficient condition reads L > …". Merged with A2-S2 ("For an integer L > 2D, …"). |
 | A1-F8 + A2-F1 | Lemma 5.6(b), l. 394; its proof, l. 399 | The statement now lists the closed cells met by Q_θ (the (m+2)² cells with indices −1..m for 0 ≤ θ < 1, and −1..m+1 for θ = 1) and the open cells met (indices 0..m−1 for θ = 0, and 0..m for 0 < θ ≤ 1). Membership is constant on (0,1); for 𝒜 = 𝒬(V) only the closed cells matter, and membership is constant on [0,1). A1's "(m+2)²" and A2's 𝒬(V) clause are both kept. The proof now reads: "The closed and the open cells met by Q_θ are those listed." |
 | A1-F3 + A2-F2 | §5.5 items (2), (3), ll. 415–416 | The inside counts use A1-F3's text: families "visited"; 65528 admissible for θ ∈ (0,1) and 130012 at θ = 1 (the 32503 squares of integer side, once for each vertex); the 64484 families with m ≥ 1 among the former are also tested at θ = 0, and every other admissible Q_0 is the square Q_1 of the family m − 1. Every stated maximum of Φ (both maxima of (2) and the category maxima of (3)) now says "over the squares of side at least 1". The supremum statement is the next row. Editorial addition: the crossing triple is labelled (17941848 admissible for θ ∈ (0,1), 18006332 at θ = 1, 17938732 at θ = 0 with m ≥ 1), with the meanings stated in A1 (lines 256–257). A2 reproduces the same counts. |
-| (A1-F3 + A2-F2, continued) and A2-F3 | §5.5, after item (3), l. 418 | New ‡ sentence: over all admissible squares the supremum of Φ is 0, approached by squares that shrink to a point of ∂V_*. "The cells with a vertex on ∂V_* have w ≤ 1 − 2⁻²⁰" became "both certificates are at most 1 − 2⁻²⁰ on the cells with a vertex on ∂V_*" (∗ kept). Both audits verified this on the 524 such cells, and it was rechecked here for both certificate files. The rest of the paragraph is A2-F3's text verbatim. It now names the programs: unit tests of the hostile checker; mutation tests of that checker and of the construction's verifier; and random squares in floating point (construction, hostile audit) and in exact arithmetic (hostile audit, blind reconstruction for inside squares). Each mutation adds a multiple of 2⁻²⁰ to one cell, and 1.3·10⁻⁷ is the size of the resulting violation. The "one rounding unit" remark now refers to the maxima over sides ≥ 1, with 2⁻²⁰ ≈ 9.54·10⁻⁷. |
+| (A1-F3 + A2-F2, continued) and A2-F3 | §5.5, after item (3), l. 418 | New sentence (‡ in revision 1; ∗ since revision 2): over all admissible squares the supremum of Φ is 0, approached by squares that shrink to a point of ∂V_*. "The cells with a vertex on ∂V_* have w ≤ 1 − 2⁻²⁰" became "both certificates are at most 1 − 2⁻²⁰ on the cells with a vertex on ∂V_*" (∗ kept). Both audits verified this on the 524 such cells, and it was rechecked here for both certificate files. The rest of the paragraph is A2-F3's text verbatim. It now names the programs: unit tests of the hostile checker; mutation tests of that checker and of the construction's verifier; and random squares in floating point (construction, hostile audit) and in exact arithmetic (hostile audit, blind reconstruction for inside squares). Each mutation adds a multiple of 2⁻²⁰ to one cell, and 1.3·10⁻⁷ is the size of the resulting violation. The "one rounding unit" remark now refers to the maxima over sides ≥ 1, with 2⁻²⁰ ≈ 9.54·10⁻⁷. |
 | A2-F7 | Proof of Theorem C(c), l. 423 | "For n = 2 the first statement of (c) is (b). For n ≥ 3, k = n − 2 and an integer L > 256, take …" |
 | A2-F8 | §5.8, l. 493 | "by Theorem C(d),(e)" became "by Theorem C(e)". |
 | A1-F4 | Open problem 2, l. 621 | Uses A1's text. As far as we know there is no lower bound independent of n. The gain in [IJN] is at most 1/((p−1)2ⁿ) (Remark 4.1), and [PD] also goes through the Besicovitch constant. Theorem D(c) is non-trivial only for p < 2^{n/2}/(2^{n/2} − 1); it becomes trivial rather than decaying. The centered inequality is known only for n ≤ 2 [Zb] and for p close to 1 [IZ, §1]. |
@@ -121,7 +121,7 @@ Skipped:
 
 ## For the confirmation round
 
-- **§5.5, l. 418.** The new ‡ sentence: the supremum of Φ over all admissible squares is 0, approached by squares shrinking to a
+- **§5.5, l. 418.** The new sentence (‡ in revision 1; ∗ since revision 2): the supremum of Φ over all admissible squares is 0, approached by squares shrinking to a
   point of ∂V_*. Also the change from "w" to "both certificates are at most 1 − 2⁻²⁰ on the cells with a vertex on ∂V_*",
   still marked ∗.
 - **Lemma 5.6(b).** The merged text combines A1-F8 and A2-F1.
