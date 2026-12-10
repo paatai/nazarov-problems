@@ -1,0 +1,33 @@
+OK  int w = 8590395169/2^19   [8590395169/524288]
+OK  excess inside = 1509153/2^19   [2.878480911255]
+OK  excess crossing = 249785/2^20   [0.238213539124]
+OK  1509153/2^19 > 2.878
+OK  249785/2^20 > 0.2382
+OK  relative excess inside ~ 1.7571e-4   [1.75709981e-04]
+OK  int f/|V| > 1 + 1.4541e-5   [1.45411756e-05]
+OK  relative excess crossing ~ 1.4541176e-5
+OK  inside threshold 256(1+d)/d <= 1.4573e6   [1457202.26]
+OK  inside threshold > 1.4572e6 (stated value not too generous)
+OK  1.5e6 > inside threshold
+OK  crossing threshold <= 1.7606e7   [17605435.01]
+OK  crossing threshold > 1.7605e7
+OK  256/d_in < 256(1+d_in)/d_in (Bernoulli needs the (1+d) factor)   [1456946.26]
+OK  1/16382 < 6.105e-5   [6.104261e-05]
+OK  |S_*| = 6323454
+OK  129 * 249785/2^20 > 30.72   [30.729547]
+OK  30.72/6323454 > 4.85e-6   [4.858104e-06]
+OK  exact polycube excess ratio > 4.85e-6   [4.859614e-06]
+OK  Y=[128,257]: |Y| = 129, dist(Y, R minus (0,385)) = 128
+OK  W = max f = 698525/2^19, (3/4) W <= 1   [1.332331]
+OK  1/W = 0.750564...   [0.75056440]
+OK  1/W > 0.7505 and 1/W < 0.7506
+OK  D0 + eps < 1e-4 (eps <= (3/4) kappa D0 / 24)
+OK  512 r + 2((1+2r)^2 - 1) <= 522 r at r = 1e-4
+OK  ... and for r = 1/4 (8 r^2 <= 2 r)
+OK  (1-kappa)(int f - 522e-4 W) >= 16382.152   [16382.152284]
+OK  16382/16382.152 <= 1 - 9.2e-6   [1 - 9.278390e-06]
+OK  1 - 9.2e-6 < 1 - 9e-6 (room for the factor (1+2l/L)^(n-2))
+OK  1/(1-9e-6) - 1 < 1.454e-5 (indicator constant from C(e) is weaker than 1+1.454e-5)   [9.000081e-06]
+OK  V(96,12,1): 603894075/2^16 - 9214 = 0.6923...   [0.692307]
+
+31 of 31 checks OK

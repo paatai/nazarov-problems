@@ -1473,6 +1473,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   claimed** (16:43 PT; AUDIT.md created; N112 YAML, sheet, NOTE, README updated). Paper v1 writer (paper/busemann-petty-5) launched.
   Paper v1 writer done (17:26 PT, bc-7164034a…): 14 pp.; main.tex md5 acb3b45d…; coordinator rebuild in /tmp clean (14 pp., no warnings); flagged: most cited papers not read by the writer (AK15, MM12, Campi, Zhang, KYZ11, MdP14, MSY25, Gardner), KYZ11 arXiv number omitted (sources disagree), least-squares restart not reproduced, ‡ proofs of Cor. 2.7(b),(c) checked only by the writer, corrected source numbers (smallest margin 3.8e-7; 266 distinct cases). Draft committed without main.pdf; two paper audits launched.
   Paper v1 audits launched: auditor 1 bc-f8972077…, auditor 2 bc-6e3b7c09… (AUDIT_paper_1.md / AUDIT_paper_2.md; independent checks of Cor. 2.7(b),(c) and Prop. D; KYZ11 entry).
+  Paper v1 audit 1 (18:33 PT, bc-f8972077…): PASS WITH FIXES (10: AK15 is Theorem 3.5 of the journal version; KYZ11 = Kim–Yaskin–Zvavitch, Adv. Math. 226 (2011)
+  no. 6, 5320–5337, arXiv:1006.1546; BM-neighbourhood wording; typo; MM12 attribution; Lemma 3.8 dependence; rounding of five bounds; ℝ³ non-revolution values
+  biased upward (grid max of h_IK; corrected c₃ ≈ 0.69, octahedron 0.691/0.635; Conjecture S still holds, min margin 0.0191); least-squares follow-up reproduced;
+  cite Spektor 2026 preprint arXiv:2607.09412 for the multipliers and rate 3/(n+1)). Cor. 2.7(b),(c) and Prop. D independently confirmed. Awaiting audit 2.
 - uncentered-maximal-dimension (N029) constructor B (bc-c6211ae1…): the fractional tiling lemma FPL in ℝ² (or a class beyond Trotter's Thms 1–2), a
   structured LP on Trotter's set (cover or dual certificate), n ≥ 3.
   Constructor B done (16:01 PT; unaudited): **FPL_(2,1) is FALSE** [computer-assisted; exact integer dual certificate on V_* = 128×128 square minus two unit holes
@@ -1494,7 +1498,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   mutation/random tests; Thm D(b) restricted constant proved only ≥ 1/(1−9·10⁻⁶) (or add the limit argument S1); finite reduction 'new in this form; routine methods';
   open range from 2¹⁹/698525 = 0.75056…; L integer; cross-reference C(e)). Own integer verifier: inside excess 1509153/2¹⁹ = 2.878480911, crossing 249785/2²⁰, 0 violations;
   paper's checkers and three Table 2 entries reproduce. Coordinator: software names in §11 (Python, NumPy, SciPy, HiGHS) are open-source tools, not company/AI names — kept.
-  Awaiting audit 1; then revision 1 with both audits' fixes.
+  Paper v2 audit 1 (18:33 PT, bc-66f25810…): PASS WITH FIXES (8: Thm D(b) indicator constant only 1/(1−9·10⁻⁶); Rem. 5.5 'if and only if'; §5.5 counts and
+  range of the maxima; open problem 4 literature ([Zb], [PD], [IZ]); open range from 1/W = 0.750564…, Lerner's lower bound; finite reduction 'new in this form,
+  routine methods'; abstract 'conjectured sharp value' referent; Lemma 5.6(b) θ = 0). Own exact verifier agrees (1509153/2¹⁹; 249785/2²⁰; 76.5M families).
+  Coordinator: weaken line 150 (no new argument S1); label 'new in this form; routine methods'; software names kept. Revision 1 by the v2 writer (resumed).
 - ad-regular-zbar-kernel (N053): blind C (bc-8ecd2c6f…) produced no file in 3 h → blind C2 (bc-b4d52eea…) launched with separate output files.
 - projection-body-fixed-points (N108) constructor B (bc-c1e62cc3…; launched 16:05 PT): Lemma S (strictly convex zonoids of revolution with ΠZ = diag(a,a,b)Z are
   ellipsoids), then Lemma M (mixed configurations).

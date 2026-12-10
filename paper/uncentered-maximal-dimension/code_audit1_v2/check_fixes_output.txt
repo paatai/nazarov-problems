@@ -1,0 +1,43 @@
+F1: old text occurs 1 time(s), line 150
+F2: old text occurs 1 time(s), line 381
+F3a: old text occurs 1 time(s), line 415
+F3b: old text occurs 1 time(s), line 415
+F3c: old text occurs 1 time(s), line 416
+F4: old text occurs 1 time(s), line 621
+F5a: old text occurs 1 time(s), line 622
+F5b: old text occurs 1 time(s), line 622
+F6: old text occurs 1 time(s), line 202
+F7: old text occurs 1 time(s), line 53
+F8a: old text occurs 1 time(s), line 394
+F8b: old text occurs 1 time(s), line 399
+build with the required fixes:
+  pass 1: exit 0
+  pass 2: exit 0
+  pass 3: exit 0
+  pass 4: exit 0
+  pages: 20
+  undefined references: 0
+  overfull boxes: 0
+  underfull boxes: 1
+  LaTeX warnings: 0
+  '??' in PDF text: 0
+  build directory: /tmp/a1v2_fixes_gsccgka0
+S1: old text occurs 1 time(s), line 410
+S2: old text occurs 1 time(s), line 412
+S3: old text occurs 1 time(s), line 441
+S4: old text occurs 1 time(s), line 404
+S6: old text occurs 1 time(s), line 305
+S7: old text occurs 1 time(s), line 204
+S8: old text occurs 1 time(s), line 480
+build with the required fixes and the suggestions:
+  pass 1: exit 0
+  pass 2: exit 0
+  pass 3: exit 0
+  pass 4: exit 0
+  pages: 20
+  undefined references: 0
+  overfull boxes: 0
+  underfull boxes: 1
+  LaTeX warnings: 0
+  '??' in PDF text: 0
+  build directory: /tmp/a1v2_fixes_and_suggestions_368vu3da

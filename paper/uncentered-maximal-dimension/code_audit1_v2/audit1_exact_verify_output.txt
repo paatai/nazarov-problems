@@ -1,0 +1,113 @@
+====================================================================================================
+cert_inside_L128_g16_h1.txt  mode = inside
+  L = 128, |V| = 16382, non-V cells inside the box: [(55, 63), (72, 63)]
+  min w_int = 0, w_int on non-V cells: [0, 0]
+  sum w_int = 17180790338; int w = 8590395169/524288 = 16384.878480911255
+  excess = int w - |V| = 1509153/524288 = 2.878480911255; relative excess = 1.757100e-04
+  header: sum_w_int = 17180790338, LB_fraction = 8590395169/524288, area = 16382
+  max w = 4913403/1048576 = 4.685786
+  enumeration: P in [-128,256]^2, sigma in {+-1}^2, m in [0,128]: 76484100 families, 9.1 s
+  adm_open                     = 65528
+  adm_t0                       = 132092
+  adm_t0_nondeg                = 130012
+  adm_t1                       = 130012
+  adm_open_meets_box           = 65528
+  adm_t0_meets_box             = 132092
+  adm_t1_meets_box             = 130012
+  vertex                       = 7313
+  violations                   = 0
+  geom_cell_mismatch           = 0
+  open_nonconstant             = 0
+  closure_fail                 = 0
+  m0_open_adm                  = 1044
+  m0_c_le_D_minus_1            = 1044
+  largest Phi over admissible squares of side >= 1 (endpoints and interior vertices): -865589/1051117748224 = -8.234938e-07 at {'P': (72, 64), 'sigma': (1, 1), 'm': 1, 'theta': '125365/501212'}
+  largest Phi at an interior vertex (m >= 1): -865589/1051117748224 = -8.234938e-07 at {'P': (72, 64), 'sigma': (1, 1), 'm': 1, 'theta': '125365/501212'}
+  RESULT: VALID inside certificate (exact)
+  random exact tests: {'quad_samples': 3000, 'quad_mismatch': 0, 'off_samples': 6000, 'off_admissible': 210, 'off_admissible_no_lattice_vertex': 0, 'off_positive': 0, 'off_best': (-5.6430432923446744e-09, '-1/177209344', ('0', '5805/169', '1/13')), 'face_bilinear_mismatch': 0, 'face_vertex_inadmissible': 0}
+====================================================================================================
+cert_cross_L128_g16_h1.txt  mode = cross
+  L = 128, |V| = 16382, non-V cells inside the box: [(55, 63), (72, 63)]
+  min w_int = 0, w_int on non-V cells: [0, 0]
+  sum w_int = 17178021817; int w = 17178021817/1048576 = 16382.238213539124
+  excess = int w - |V| = 249785/1048576 = 0.238213539124; relative excess = 1.454118e-05
+  header: sum_w_int = 17178021817, LB_fraction = 17178021817/1048576, area = 16382
+  max w = 698525/524288 = 1.332331
+  enumeration: P in [-128,256]^2, sigma in {+-1}^2, m in [0,128]: 76484100 families, 7.2 s
+  adm_open                     = 74556508
+  adm_t0                       = 74556508
+  adm_t0_nondeg                = 74028092
+  adm_t1                       = 74620992
+  adm_open_meets_box           = 18008412
+  adm_t0_meets_box             = 18008412
+  adm_t1_meets_box             = 18270528
+  vertex                       = 75351
+  violations                   = 0
+  geom_cell_mismatch           = 0
+  open_nonconstant             = 0
+  closure_fail                 = 0
+  m0_open_adm                  = 528416
+  m0_c_le_D_minus_1            = 528416
+  cat_inside                   = 65528
+  cat_hole                     = 835936
+  cat_leave                    = 73655044
+  cat_leave_meets_openbox      = 16908288
+  largest Phi over admissible squares of side >= 1 (endpoints and interior vertices): -24797/50385125376 = -4.921492e-07 at {'P': (55, 64), 'sigma': (-1, -1), 'm': 1, 'theta': '17600/48051'}
+  largest Phi at an interior vertex (m >= 1): -24797/50385125376 = -4.921492e-07 at {'P': (55, 64), 'sigma': (-1, -1), 'm': 1, 'theta': '17600/48051'}
+  sides >= 128: int w = 17178021817/1048576 < 16384 = L^2 : True
+  RESULT: VALID cross certificate (exact)
+  random exact tests: {'quad_samples': 3000, 'quad_mismatch': 0, 'off_samples': 6000, 'off_admissible': 5566, 'off_admissible_no_lattice_vertex': 5004, 'off_positive': 0, 'off_best': (-4.966525826751647e-09, '-49/9866051584', ('885558/9409', '12409/97', '7/97')), 'face_bilinear_mismatch': 0, 'face_vertex_inadmissible': 0}
+====================================================================================================
+cert_cross_L128_g16_h1.txt  mode = inside
+  L = 128, |V| = 16382, non-V cells inside the box: [(55, 63), (72, 63)]
+  min w_int = 0, w_int on non-V cells: [0, 0]
+  sum w_int = 17178021817; int w = 17178021817/1048576 = 16382.238213539124
+  excess = int w - |V| = 249785/1048576 = 0.238213539124; relative excess = 1.454118e-05
+  header: sum_w_int = 17178021817, LB_fraction = 17178021817/1048576, area = 16382
+  max w = 698525/524288 = 1.332331
+  enumeration: P in [-128,256]^2, sigma in {+-1}^2, m in [0,128]: 76484100 families, 9.1 s
+  adm_open                     = 65528
+  adm_t0                       = 132092
+  adm_t0_nondeg                = 130012
+  adm_t1                       = 130012
+  adm_open_meets_box           = 65528
+  adm_t0_meets_box             = 132092
+  adm_t1_meets_box             = 130012
+  vertex                       = 8820
+  violations                   = 0
+  geom_cell_mismatch           = 0
+  open_nonconstant             = 0
+  closure_fail                 = 0
+  m0_open_adm                  = 1044
+  m0_c_le_D_minus_1            = 1044
+  largest Phi over admissible squares of side >= 1 (endpoints and interior vertices): -24797/50385125376 = -4.921492e-07 at {'P': (55, 64), 'sigma': (-1, -1), 'm': 1, 'theta': '17600/48051'}
+  largest Phi at an interior vertex (m >= 1): -24797/50385125376 = -4.921492e-07 at {'P': (55, 64), 'sigma': (-1, -1), 'm': 1, 'theta': '17600/48051'}
+  RESULT: VALID inside certificate (exact)
+====================================================================================================
+cert_inside_L96_g12_h1.txt  mode = inside
+  L = 96, |V| = 9214, non-V cells inside the box: [(41, 47), (54, 47)]
+  min w_int = 0, w_int on non-V cells: [0, 0]
+  sum w_int = 9662305200; int w = 603894075/65536 = 9214.692306518555
+  excess = int w - |V| = 45371/65536 = 0.692306518555; relative excess = 7.513637e-05
+  header: sum_w_int = 9662305200, LB_fraction = 603894075/65536, area = 9214
+  max w = 2182505/524288 = 4.162798
+  enumeration: P in [-96,192]^2, sigma in {+-1}^2, m in [0,96]: 32406148 families, 3.8 s
+  adm_open                     = 36856
+  adm_t0                       = 74492
+  adm_t0_nondeg                = 72924
+  adm_t1                       = 72924
+  adm_open_meets_box           = 36856
+  adm_t0_meets_box             = 74492
+  adm_t1_meets_box             = 72924
+  vertex                       = 3741
+  violations                   = 0
+  geom_cell_mismatch           = 0
+  open_nonconstant             = 0
+  closure_fail                 = 0
+  m0_open_adm                  = 788
+  m0_c_le_D_minus_1            = 788
+  largest Phi over admissible squares of side >= 1 (endpoints and interior vertices): -386159/1099511627776 = -3.512096e-07 at {'P': (42, 47), 'sigma': (1, 1), 'm': 1, 'theta': '268631/1048576'}
+  largest Phi at an interior vertex (m >= 1): -386159/1099511627776 = -3.512096e-07 at {'P': (42, 47), 'sigma': (1, 1), 'm': 1, 'theta': '268631/1048576'}
+  RESULT: VALID inside certificate (exact)
+====================================================================================================
+total time 31.0 s

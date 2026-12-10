@@ -1,0 +1,5 @@
+hostile crossing range: {'families': 19869440, 'adm_open': 17941848, 'adm_t1': 18006332, 'adm_t0_m_ge_1': 17938732, 'adm_t0_not_open': 0}
+blind crossing range  : {'families': 78081636, 'open_adm': 76154044, 'inside': 65528, 'hole': 835936, 'leave': 75252580, 'leave_meets_closed_box': 17106948, 'leave_meets_open_box': 16908288, 'open_adm_meets_closed_box': 18008412, 'open_adm_meets_open_box': 17809752}
+time 0.7 s
+blind checker's own range: {'families': 52288872, 'inside': 65528, 'hole': 835936, 'leave': 51387408, 'vertexless': None}
+category maxima (side >= 1): {'inside': ('-24797/50385125376', -4.921492169554386e-07), 'hole': ('-1/262144', -3.814697265625e-06), 'leave': ('-1/1048576', -9.5367431640625e-07)}

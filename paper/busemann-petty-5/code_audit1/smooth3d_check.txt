@@ -1,0 +1,5 @@
+l1.2      Psi(K) = 0.82305 (stored 0.82304);  Psi(IK) hull, N = 25k, 100k, 400k: 0.891619, 0.891072, 0.890889;  1/N-extrapolated 0.890828 (stored 0.89149);  deficit ratio 0.6170 (stored 0.6132);  exponent 0.5936 (stored 0.5898)
+l1.5      Psi(K) = 0.95542 (stored 0.95542);  Psi(IK) hull, N = 25k, 100k, 400k: 0.974516, 0.974556, 0.974566;  1/N-extrapolated 0.974569 (stored 0.97468);  deficit ratio 0.5704 (stored 0.5680);  exponent 0.5648 (stored 0.5624)
+l3.0      Psi(K) = 0.95542 (stored 0.95542);  Psi(IK) hull, N = 25k, 100k, 400k: 0.977335, 0.977402, 0.977419;  1/N-extrapolated 0.977425 (stored 0.97751);  deficit ratio 0.5064 (stored 0.5044);  exponent 0.5007 (stored 0.4987)
+l6.0      Psi(K) = 0.82305 (stored 0.82304);  Psi(IK) hull, N = 25k, 100k, 400k: 0.913579, 0.913599, 0.913605;  1/N-extrapolated 0.913607 (stored 0.91372);  deficit ratio 0.4882 (stored 0.4876);  exponent 0.4640 (stored 0.4633)
+cylinder  Psi(K) = 0.75000 (stored 0.75000);  Psi(IK) hull, N = 25k, 100k, 400k: 0.896275, 0.896255, 0.896250;  1/N-extrapolated 0.896249 (stored 0.89638);  deficit ratio 0.4150 (stored 0.4145);  exponent 0.3808 (stored 0.3803)
