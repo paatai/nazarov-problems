@@ -1,3 +1,233 @@
+## Version 7: written, not yet audited (2026-12-10, paper writer)
+
+Coordinator's note (2026-12-10 21:24 UTC): the PDF size above 1 MB is accepted — the 1 MB limit of ROLES.md concerns data files, not the papers; the build
+settings are those of version 6.
+
+- Written by the paper writer from the seventh-pass sources below; **not audited**. It incorporates the coordinator's verdict on the seventh
+  pass (VERIFIED; `AUDIT.md`, "Coordinator's verdict, seventh pass"): the window arguments without the energy condition (H1).
+- Files: `main.tex` md5 `041ab09f85a27e5f0003c655647b28a2` (478,487 bytes, 3,045 lines); `main.pdf` md5 `342aef49629956f76e9cedb1bb6760dc`
+  (1,092,295 bytes, **above 1 MB**, see item 1 for the auditors), **86 pp.** (pdfinfo; v6: 72 pp.).
+- v6 backups taken before editing, identical to git `HEAD` (checked with `git show HEAD:…`): `/tmp/refl_v7_backup/v6_main.tex` (md5
+  `9c8ce8e3147f69194a8a59a2bc0d4460`), `/tmp/refl_v7_backup/v6_main.pdf` (md5 `e786678a5f3414a9f48ece75f9f53493`) and
+  `/tmp/refl_v7_backup/v6_STATUS.md` (md5 `d3abb5fc85cc4726bfa236193083d6bc`). `HEAD` still holds these v6 files.
+- Title unchanged: 'Reflectionless measures for Riesz transforms of codimension smaller than one: product measures and concentric spheres'
+  (the new results concern k-reflectionless measures, that is, product measures).
+- Formalities: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}`, acknowledgment sentence once
+  (unnumbered Acknowledgments subsection); no other company/product/tool names (also no names of numerical libraries in the paper), e-mails
+  or affiliations; no new URLs (the only URLs are the `doi.org` links of v6); no new bibliography entries ([PT], [CFiP], [JN2] were present).
+- No git write command was run. Writes: `main.tex`, `main.pdf`, `STATUS.md` and six new files in `code/`; scratch work only in `/tmp`.
+
+### Sources (read only)
+
+| file (`targets/reflectionless-products/`) | md5 |
+|---|---|
+| `constructor_G.md` (write-up, 791 lines) | `bf9740bdb3b502f955b068710ebef479` |
+| `audit_hostile_G.md` (VALID WITH FIXES: F1–F3, optional O1–O3; no fatal, serious or moderate error) | `5bc7d0ed6fc019862370fdcc9b841d8f` |
+| `blind_statements_G.md` (level 1: R1–R6) | `a0c6fd2dd85a331ca509be5eaa0a74f6` |
+| `blind_reconstruction_G.md` (R1–R6 proved; isolated packet, clean access) | `58076dbf8de59a52dc640a59eb4df7de` |
+| `AUDIT.md` (read from "Seventh pass (constructor G …)" to the end; unchanged during this task) | `d9e96eb9b205950ccaaf30db5f079784` |
+| `NOTE.md` | `9b065861024e4b09ced8a22330328679` |
+| `targets/ROLES.md` | `75d172d33b685f923181b853a76e43d5` |
+
+Code read: `code_G/`, `code_hostile_G/`, `code_blind_G/`. Not copied: `code_G/sym_cluster.py`, `code_G/two_atom.py` and their outputs (a
+numerical search for symmetric self-similar clusters that violate (H1); the paper does not quote it).
+
+### Name map (constructor G / blind G → paper)
+
+| constructor G | blind G | paper | marker |
+|---|---|---|---|
+| Lemma 2.1 (absolute convergence) | — | Lemma 14.2 (`lem:windowconv`) | † |
+| extended pairing ℓ̃_ν | — | (14.3) (`eq:elltilde`), defined for mean-zero G only | † (F1 applied) |
+| Lemma 2.2 (approximation) | — | Lemma 14.4 (`lem:windowapprox`) | † |
+| Proposition 2.3, Definition 2.4, Lemma 2.4 | — | (1.4), (1.5) in §1.9 (`eq:WOmega`, `eq:Gamma`); Lemma 14.5(a)–(c) (`lem:windowfun`); (14.6) | † ("Lemmas 2.1–2.4 as stated") |
+| Proposition 2.5 (window identity) | its own form, for windows whose endpoints are good or screened by a gap | Proposition WI (`prop:WI`), (1.6) (`eq:WIdentity`); proof §14.1 | both checks |
+| Remark 2.6, paragraph after Theorem 4.3 | — | Remark 14.17 (`rem:FEfield`) | † |
+| Theorem 3.1 | R1 | Theorem IP* (`thm:IPs`); proof §14.2 | both on the line; sentence in ℝ^d ‡ |
+| Lemma 3.2 | — | Lemma 14.7 (`lem:windowH1free`) | none (step of the proof of IP*) |
+| Corollary 3.3 | — | Corollary 14.8 (`cor:atomsH1free`) | † |
+| Theorem 4.1, Corollary 4.2 | R2; T*(i),(ii) also proved (its endpoint lemma) | Theorem T* (`thm:Ts`) | both; the sentence in ℝ^d is in Corollary 4.2, no marker |
+| Theorem 4.3 | — | Theorem 14.9 (`thm:fieldS`) | † |
+| Theorem 5.1 | Lipschitz competitors (Remark 14.27(d)) | Theorem 14.10 (`thm:MPs`) | † (F3 applied) |
+| Theorem 5.2 | R3 | Corollary AC* (`cor:ACs`) | both |
+| Corollary 6.1 | R4 | Corollary M* (`cor:Ms`) | both, including the sentence in ℝ^d (verdict) |
+| Corollary 6.2 | R5 (supp ν = [0,∞)) | Corollary V* (`cor:Vs`) | first statement both; second statement and sentence in ℝ^d †; an alternative step ‡ |
+| Lemma 6.3 | — | Lemma 14.11 (`lem:defect`) | † |
+| Corollary 6.4 | — | Corollary 14.12 (`cor:perfectH1free`) | † |
+| Corollary 6.5 | — | Corollary 14.13 (`cor:structureH1free`) | † |
+| Remark 6.6 | — | Remark 14.14 (`rem:gapboundH1free`) | † |
+| Proposition 7.1 | R6 (case analysis) | Proposition FE (`prop:FE`); proof §14.4 | both |
+| Lemma 7.2 | — | Lemma 14.15 (`lem:harnack`) | † |
+| Lemma 7.3 | — | Lemma 14.16 (`lem:onesided`) | † |
+| Corollary 7.4 | — | Corollary 14.18 (`cor:powersing`) | † |
+| Corollary 7.5 | — | Corollary 14.19 (`cor:SH1free`) | † |
+| Corollary 7.6 | — | Corollary 14.20 (`cor:locfinite`) | † |
+| Remark 7.7 | — | Remark 14.21 (`rem:dirichletH1free`) | † |
+| Proposition 7.8 | — | Proposition 14.22 (`prop:slowgrowth`), (14.23) | † |
+| Corollary 7.9 | — | Corollary 14.24 (`cor:selfsimline`) | † (F2 applied) |
+| Proposition 7.10 | — | Proposition 14.25 (`prop:straddle`) | † |
+| Lemmas 8.1, 8.2 | — | Lemma 14.26 (`lem:Asecond`) | † |
+| Lemma H1-loc, Lemma NS (missing) | — | (H1-loc) and (NS), now in the form ν(A″) = 0, in §15.1 | open |
+| — | its routes | Remark 14.27 (`rem:blindroutes`) | † (checked by neither) |
+| numerics of the three checks | | Remark 14.28 (`rem:noH1num`), item (r) of §15.3 | [numerical] |
+
+The starred letters keep the v6 letters of the statements with (H1) (IP, T, AC′, M″, V″), which stay in the paper unchanged; WI and FE are new
+letters. Existing letters, numbers, Problems 1–6 and Conjecture 1 are unchanged.
+
+### Numbering changes (v6 → v7)
+
+- New §1.9 "Without the energy condition" (`subsec:seventhresults`), with (1.4)–(1.6); old §1.9 Method → §1.10, §1.10 Scope → §1.11,
+  §1.11 Verification → §1.12, §1.12 Organization → §1.13.
+- New Section 14 "Without the energy condition" (`sec:noH1`): §14.1 window functions and the window identity, §14.2 atoms and gaps, §14.3 open
+  intervals of the support, full support and half-lines, §14.4 the energy condition away from accumulation points of atoms; items (14.1) to
+  Remark 14.28.
+- Old Section 14 → Section 15: §14.1–§14.3 → §15.1–§15.3; Lemma 14.1 (`lem:gap`) → 15.1, Lemma 14.2 (`lem:freefield`) → 15.2, Remark 14.3
+  (`rem:poly`) → 15.3, Lemma 14.4 (`lem:slabatom`) → 15.4.
+- Everything else is unchanged (comparison of the `.aux` labels of v6, rebuilt from the backup with the same md5 as the v6 PDF, and v7:
+  11 changed, as listed, 0 removed, 44 new).
+
+### Which statements lost (H1), and which keep it
+
+- Without (H1), confirmed by both checks (no marker): Proposition WI; Theorems IP* and T*; Corollaries AC* and M*; the first statement of
+  Corollary V*; Proposition FE. Hence, without (H1): Theorems T, V, AC, V′, IP and R(d), Corollaries M′, AC′, M″, V″ and the first statement
+  of T″, and the last statements of Propositions H and M (§1.9).
+- Without (H1), audit only (†): Corollary 14.8 (atoms are admissible, W_ν = c there), Theorem 14.9 (W_ν = c at admissible points of S that
+  are not gap endpoints), Theorem 14.10 (Theorem MP), Lemma 14.11, Corollaries 14.12, 14.13, 14.18–14.20 and 14.24, Remarks 14.14, 14.17 and
+  14.21, Proposition 14.22, Proposition 14.25, Lemma 14.26, the second statement of Corollary T″, the second statement and the sentence in
+  ℝ^d of Corollary V*; hence Theorems MP and R(a),(b), Corollaries W, W′, T′, 13.8 and 13.9, Lemma 11.12 and Remark 13.10 without (H1);
+  Theorems X, X′, Z(i) and 11.17(a) and Corollaries Y and X″ apply when supp ν is [0,∞) minus finitely many bounded open intervals, since
+  then (H1) holds (Corollary 14.20); Theorem S without (H1) when the atoms accumulate only at 0 (Corollary 14.19).
+- Vacuous (no atom is a limit of points of the support, by IP*): Theorem R(c), Propositions 12.5 (FAT) and 12.6 (TH).
+- Still assuming (H1): Lemma 3.4 (the pointwise criterion); Theorem S for κ ≥ β unless the atoms accumulate only at 0; Proposition 11.14;
+  and every statement of §§1.6–1.8 and Sections 11–13 as stated (kept verbatim with its proof; the paragraph at the end of §1.9 says which
+  of them now hold without (H1)). Whether every k-reflectionless measure satisfies (H1) is open; it is equivalent to (H1-loc).
+
+### Changes from version 6
+
+1. New §1.9 and new Section 14 (see the name map). §1.9: windows, W^Ω and Γ_Ω; Proposition WI with the mechanism and the statement that the
+   write-up's form is followed (the blind's form in Remark 14.27); Theorems IP*, T*, Corollaries AC*, M*, V*, Proposition FE, each with
+   comments (Problems 1 and 3 answered); a paragraph listing the † statements of Section 14; a paragraph listing which statements still
+   assume (H1) and which hold without it. §14.4 starts with the convention that statements involving c assume that ν is not a single atom.
+2. Abstract tail rewritten: the four conclusions (isolated weighted hyperplanes, a weighted hyperplane at a bounded gap, continuous positive
+   density on open slabs, full support and half-spaces) now hold with no condition beyond the definition; earlier versions needed the local
+   integrability condition; the new test functions; (H1) away from accumulation hyperplanes; open questions now: growth rates, mass on
+   hyperplanes accumulated from both sides, failure of local integrability near accumulation hyperplanes.
+3. Introduction: §1.1 (full support and the half-line description with finitely many gaps now unconditional, §1.9); the paragraph on
+   Proposition WI's mechanism; after Proposition M (Corollary M* answers Problem 1); after Theorem S († Corollaries 14.19, 14.18); §1.6
+   introduction (T and V, † X and Y without (H1)); after Theorem T (Theorem T*); §1.7 (four additions: IP*, M*, V* and † 14.20, MP and AC);
+   §1.8 (four additions: M*, T*, † 14.20, ν(A′) still open without (H1)).
+4. §1.10 Method: new paragraph on the proofs of §1.9 (which parts follow the write-up and which the blind; novelty with [PT], [CFiP] and
+   [JN2, Proposition 3.3]). §1.11 Scope: seventh-version sentence; the open list (mass on A″, (H1) near accumulation points, growth rates, the
+   field at endpoints that are limits of atoms); the items "full support" and "ends of a gap without (H1)" removed.
+5. §1.12 Verification: "seven passes"; new paragraph "Results added in version 7" (audit checks and its 126-case test; F1–F3; literature
+   search; what the blind was given and its isolated packet; what it proved and which paper results it used; which proofs follow it; the
+   two-pass list; why WI, AC* and FE are unmarked although their proofs here use † statements; the audit-only list; Remark 14.27 checked by
+   neither; the ‡ items). Markers paragraph extended to §§1.6–1.9, Sections 11–14 and versions 4 to 7. §1.13 Organization: Sections 14, 15.
+6. Remarks 8.13(b) (Corollary M* settles it without (H1)), 11.13(a) (T* uses the window identity on windows that begin in the gap) and
+   13.11 (by IP* and AC* all of it holds without (H1); for Corollary T′ by † Remark 14.21).
+7. Section 15 (old 14): introduction; Problem 1 "Full support; answered" (M* via IP*, AC*, Proposition M; no singular k-reflectionless measure
+   with full support); (NS) restated as ν(A″) = 0, with † Lemma 14.26 (equivalent to the v6 form ν(A′) = 0), † Corollary 14.13, examples
+   (A″ empty) and the updated discussion; new (H1-loc) with its discussion (equivalent to (H1); † Proposition 14.25; Theorem L(i),(iii);
+   † Corollaries 14.19, 14.24); Problem 2 (V*; † X″ with 14.20); Problem 3 "Gaps; answered" (T*); Problem 4 († 14.13); the growth paragraph
+   after Conjecture 1 († 14.19, 14.20; the open case: κ ≥ β with atoms accumulating in (0,∞)); §15.3 introduction; new item (r).
+
+### Code added (`code/`, byte-for-byte copies, checked with `cmp`; 90 files in `code/`, largest new file 16,880 bytes)
+
+| file | md5 | origin | rerun (fresh `/tmp/refl_v7_rerun`, one thread, wall) |
+|---|---|---|---|
+| `window_defect.py` | `efd7204b0b29df5163e90c9852330790` | `code_hostile_G/` (audit) | 9 min 59.6 s |
+| `window_defect_output.txt` | `5ec50b935cbb032e550d9ea0ee18aa44` | `code_hostile_G/` | identical (`cmp`) |
+| `check_windows.py` | `293cf62828565b73b8006809a1cf09fb` | `code_blind_G/` (blind G) | 4.3 s |
+| `check_windows_output.txt` | `e027b6655a047daefedf53644d8ae6b9` | `code_blind_G/check_windows.out` (renamed) | identical (`cmp`) |
+| `check_prop78.py` | `220c785b5c929a8c19f8feddc03c3dfd` | `code_G/` (write-up) | 0.5 s |
+| `check_prop78_output.txt` | `2d6e8246f32fefa4e104b8fe00540cc0` | `code_G/` | identical (`cmp`) |
+
+Python 3.12.3, mpmath 1.3.0 (`window_defect.py`, 18 digits; `check_windows.py`, 25 digits), numpy 2.5.5 (`check_prop78.py`, double
+precision). No new computations; only reproductions of stored outputs. All numbers quoted in Remark 14.28 and item (r) are in the outputs.
+
+### Markers
+
+- ‡ (new in the paper, seen by no check): (1) the sentence in ℝ^d of Theorem IP* and its proof (end of the proof of IP*, §14.2), as for IP
+  in v6; (2) in the proof of Corollary V*, the alternative argument for the second statement (the form given by Theorem U has support
+  [0,∞) if ν ≠ 0, so the first argument applies). Nothing else is ‡.
+- † (audit only): the lemmas of §14.1; Corollary 14.8; Theorems 14.9, 14.10; Lemma 14.11; Corollaries 14.12, 14.13, 14.18–14.20, 14.24;
+  Remarks 14.14, 14.17, 14.21; Lemmas 14.15, 14.16, 14.26; Propositions 14.22, 14.25; the second statement of Corollary T″ without (H1)
+  (after T*); the second statement and the sentence in ℝ^d of Corollary V*; Remark 14.27 (checked by neither); the §1.9, §1.6–§1.8 and
+  §15 sentences that rest on these carry †.
+- Both checks (no marker): Proposition WI, Theorem IP* on the line, Theorem T* (with its sentence in ℝ^d from Corollary 4.2), Corollaries
+  AC* and M* (with the sentence in ℝ^d), the first statement of Corollary V*, Proposition FE, and Lemma 14.7 as a step of IP*.
+- [numerical]: Remark 14.28, item (r).
+
+### Proof details new in the paper
+
+1. ‡ Theorem IP* in ℝ^d (statement in §1.9; proof at the end of the proof of IP*): Theorem A, supp(m_{d−1}⊗ν) = ℝ^{d−1}×supp ν, and the
+   restriction of m_{d−1}⊗ν to ℝ^{d−1}×{p} is ν({p}) times the surface measure.
+2. ‡ Corollary V*, second statement, alternative argument (item 2 under Markers).
+3. Unmarked elementary consequences, each a short deduction from verified statements; listed for the auditors:
+   (a) §1.9: the statements of v6 contained in WI–V* (Theorems T, V, AC, V′, IP, R(d); Corollaries M′, AC′, M″, V″, T″ first statement; the
+       last statements of Propositions H and M, since m₁ ≪ ν forces supp ν = ℝ); R(d) via AC* and IP*;
+   (b) the vacuity of Theorem R(c) and Propositions 12.5, 12.6 without (H1) (by IP*), also in Remark 13.11;
+   (c) (H1) holds if and only if every point of A′ has a neighbourhood of finite energy, equivalently (H1-loc) (the localization in the proof
+       of FE), and "if (H1-loc) holds, all statements that assume (H1) hold for every k-reflectionless measure";
+   (d) (H1-loc) at 0 for the reflectionless measures of Theorem L (Theorem L(i),(iii)); A″ is empty in the examples of Theorems C, J, L, X, Z;
+   (e) "there is no singular k-reflectionless measure with full support" (Problem 1, from M*);
+   (f) the "for instance" clauses in Corollaries 14.19 ([1,λ) contains finitely many atoms) and 14.24 ({1 ≤ |t| < λ} contains finitely many
+       atoms), by self-similarity;
+   (g) Theorem X′ in the list after Corollary 14.20, and the additions to Remarks 11.13(a) and 13.11;
+   (h) Remark 14.28(b): equality in T*(i) for the measures of Theorem J "as it must by Remark J(b)";
+   (i) Proposition 14.25: the straddling part of E((x−r,x+r)) is at most 2X_{(a,b]}(x), counting both orders of the pair (the constructor's
+       proof wrote X_{(a,b]}(x) while its statement has 2X); the paper states the consequence as "E((x−r,x+r)) < ∞ iff both one-sided
+       energies are finite".
+4. Remark 14.27 is the writer's summary of the blind's routes (good and screened windows, its endpoint lemma, its maximum-principle
+   competitors, its bound ρ ≤ C(t−x)^σ); marked † as checked by neither.
+
+### Discrepancies between constructor G, the audit and the blind reconstruction, and their resolution
+
+1. Windows: the write-up uses windows with admissible endpoints and the extended pairing on finite sums of windowed Lipschitz functions;
+   the blind proved its own identity for intervals whose endpoints have finite upper density or are screened by a gap. The paper follows the
+   write-up (§14.1) and says so in §1.9 and §1.10; the blind's form is in Remark 14.27.
+2. F1 (ℓ̃_ν only for mean-zero G): applied in (14.3) and the sentence after it, and in the descriptions in §1.9 and §1.10.
+3. F2 ((H1) for self-similar measures only when the atoms accumulate only at 0): applied in Corollary 14.24, the sentences after Corollaries
+   14.19 and 14.24, the §1.9 summary, (H1-loc) and the growth paragraph in §15.1.
+4. F3 (the quantile map extended to the ends of its interval by one-sided limits): applied in the proof of Theorem 14.10.
+5. Optional O1 (WI also holds for a single atom), O2 (a factor ½ lost in Lemma 2.4(a)) and O3 (a cross term in Lemma 6.3 by dominated
+   convergence): not adopted; WI keeps "not a single atom", as in the write-up and the blind statements.
+6. R5: the write-up excludes t_+^{σ−1} by Lemma 6.3 (its defect Θg(0)); the blind by the admissibility of the endpoint 0. The paper's proof
+   of the first statement of V* follows the blind (it uses only AC*, Theorem U and T*(i)); the second statement uses † Lemma 14.11, with
+   the ‡ alternative.
+7. R6: the write-up uses a Harnack inequality (Lemmas 7.2, 7.3); the blind a case analysis with the bound ρ ≤ C(t−x)^σ. The paper uses the
+   blind's case analysis with Lemma 14.16 (write-up) in the case of an endpoint next to a gap; the blind's bound is described in Remark 14.27.
+8. Theorem MP without (H1): quantile transport and Fatou (write-up, followed) versus Lipschitz competitors and weak continuity (blind,
+   Remark 14.27).
+9. AC*: the write-up has two proofs (via Theorem 4.3 and via Theorem 5.1), which the audit found independent; both are given (Theorem 14.9
+   main, Theorem 14.10 alternative). AC* is unmarked because the blind proved all its conclusions (R3) by its own route.
+10. Sentences in ℝ^d: the verdict attaches ℝ^d to R4 only; the write-up states ℝ^d forms in Corollaries 4.2, 6.1 and 6.2, and none in
+    Theorem 3.1. The paper: M* and T* unmarked (verdict and Corollary 4.2), V* †, IP* ‡.
+11. Constants near an atom: the paper keeps C₁ = |c| + C_F of (13.1) from v6.
+
+### Items for the auditors
+
+1. `main.pdf` is 1,092,295 bytes, the first PDF in the repository above 1 MB (v6: 961,462 bytes). ROLES.md asks to keep *data files* below
+   1 MB; the paper PDF is not a data file, and the build settings are those of v6 (PDF 1.5, object streams), so nothing was changed.
+   Please confirm.
+2. The unmarked statements WI, AC* and FE, whose proofs here use † statements; §1.12 now explains this (the blind proved them without
+   these statements). Please check that this is consistent with "Statements that rest on marked statements carry the same qualification".
+3. The marker choices for the sentences in ℝ^d (discrepancy 10) and the ‡ alternative in V*.
+4. The lists at the end of §1.9 (which statements hold without (H1), which are vacuous, which keep (H1)), and the elementary consequences
+   in "Proof details new in the paper", item 3.
+5. Remark 14.27 (description of the blind's routes) and the §1.12 description of what the blind was given.
+6. Item (r) and Remark 14.28: all numbers are in the stored outputs (126 cases, relative error 1.56·10⁻¹⁷, quoted as 1.6·10⁻¹⁷ and 2·10⁻¹⁷;
+   Θ = 44.749992169813, 16.474873499707, 6.9800805178392; 9.06·10⁻¹⁶; the Theorem J numbers; 1.2·10⁻¹⁸; 200 trials, ratio 0.0333).
+7. Not touched: other papers with uncommitted changes by others in the working tree (`paper/chemotaxis-bound/`).
+
+### Build report
+
+Four pdflatex passes (pdfTeX 3.141592653-2.6-1.40.25, TeX Live 2023/Debian) in the fresh directory `/tmp/refl_v7_20261210_211552_a`, with
+`SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1`, so that CreationDate and ModDate are 2026-12-09 04:40:00 UTC as in v6 and the PDF is
+reproducible (an independent build in `/tmp/refl_v7_20261210_211557_b` gave the same md5). Only `main.pdf` was copied back. 0 errors, 0 LaTeX,
+package or pdfTeX warnings, 0 overfull or underfull boxes, no undefined references or citations, no '??' in the log or in pdftotext;
+pdfinfo: Title as above, Author 'Curated by Paata Ivanisvili', Creator and Producer empty, 86 pages; the acknowledgment sentence occurs once.
+The v6 source rebuilt the same way reproduces the v6 PDF md5 `e786678a5f3414a9f48ece75f9f53493`.
+
 ## Version 6: FINAL (2026-12-10 19:20 UTC) — both v6 auditors confirmed revision 1 (PASS, PASS)
 
 Audit 1 confirmation (`AUDIT_paper_1_v6.md`): PASS — the 12 replacements applied to the audited source reproduce `main.tex` byte for byte; RF1, RF2 in the other

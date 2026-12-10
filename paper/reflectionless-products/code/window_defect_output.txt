@@ -1,0 +1,130 @@
+beta = 0.3: Theta = 44.749992169813
+  (A,B)=(1,0) Omega=(-1.0,1.0] g=1  : Gamma=   -0.30554772536841 predicted=   -0.30554772536841 rel.err= 4.3e-18 defect=44.74999217
+  (A,B)=(1,0) Omega=(-1.0,1.0] g=t  : Gamma=(5.7971014492754 + 3.1261713185606e-43j) predicted=     5.7971014492754 rel.err= 1.3e-19 defect=0.0
+  (A,B)=(1,0) Omega=(-1.0,1.0] g=t^2: Gamma=(3.1007751937984 + 2.3719632704277e-43j) predicted=     3.1007751937984 rel.err= 5.8e-44 defect=0.0
+  (A,B)=(1,0) Omega=(-0.5,0.7] g=1  : Gamma=    -2.6208915434471 predicted=    -2.6208915434471 rel.err= 2.4e-19 defect=44.74999217
+  (A,B)=(1,0) Omega=(-0.5,0.7] g=t  : Gamma=(3.8465700571899 + 5.1440674050701e-43j) predicted=     3.8465700571899 rel.err= 2.7e-19 defect=0.0
+  (A,B)=(1,0) Omega=(-0.5,0.7] g=t^2: Gamma=(1.440227393506 + 3.2178708959773e-43j) predicted=      1.440227393506 rel.err= 2.7e-19 defect=0.0
+  (A,B)=(1,0) Omega=(-1.0,2.5] g=1  : Gamma=(6.2427636329865 + 1.6631938742858e-33j) predicted=     6.2427636329865 rel.err= 3.6e-19 defect=44.74999217
+  (A,B)=(1,0) Omega=(0.25,1.0] g=1  : Gamma=     8.3443379397229 predicted=     8.3443379397229 rel.err= 3.7e-19 defect=0.0
+  (A,B)=(1,0) Omega=(0.25,1.0] g=t  : Gamma=     4.6199240632518 predicted=     4.6199240632518 rel.err=     0.0 defect=0.0
+  (A,B)=(1,0) Omega=(0.25,1.0] g=t^2: Gamma=     2.9433619386907 predicted=     2.9433619386907 rel.err=     0.0 defect=0.0
+  (A,B)=(1,0) Omega=(0.5,2.0] g=1  : Gamma=      9.258622642534 predicted=      9.258622642534 rel.err= 5.1e-19 defect=0.0
+  (A,B)=(1,0) Omega=(1.5,3.0] g=1  : Gamma=     5.1751237566473 predicted=     5.1751237566473 rel.err= 1.1e-18 defect=0.0
+  (A,B)=(0,1) Omega=(-1.0,1.0] g=1  : Gamma=    -1.0230179028133 predicted=    -1.0230179028133 rel.err=     0.0 defect=0.0
+  (A,B)=(0,1) Omega=(-0.5,0.7] g=1  : Gamma=   -0.67880648068057 predicted=   -0.67880648068057 rel.err= 2.6e-19 defect=0.0
+  (A,B)=(0,1) Omega=(-1.0,2.5] g=1  : Gamma=(-2.9343657431278 + 1.2460233634608e-31j) predicted=    -2.9343657431278 rel.err= 1.5e-18 defect=0.0
+  (A,B)=(0,1) Omega=(0.25,1.0] g=1  : Gamma=   -0.81528071704444 predicted=   -0.81528071704444 rel.err=     0.0 defect=0.0
+  (A,B)=(0,1) Omega=(0.5,2.0] g=1  : Gamma=    -1.8092211895962 predicted=    -1.8092211895962 rel.err= 7.7e-20 defect=0.0
+  (A,B)=(0,1) Omega=(1.5,3.0] g=1  : Gamma=    -1.9881144709042 predicted=    -1.9881144709042 rel.err=     0.0 defect=0.0
+  (A,B)=(1,1) Omega=(-1.0,1.0] g=1  : Gamma=    -3.3746014338083 predicted=    -3.3746014338083 rel.err= 3.0e-19 defect=44.74999217
+  (A,B)=(1,1) Omega=(-1.0,1.0] g=t  : Gamma=(7.3276631178255 + 6.2460801548481e-43j) predicted=     7.3276631178255 rel.err= 7.5e-44 defect=0.0
+  (A,B)=(1,1) Omega=(-1.0,1.0] g=t^2: Gamma=(4.2964989613416 + 6.3018436526685e-43j) predicted=     4.2964989613416 rel.err= 1.6e-19 defect=0.0
+  (A,B)=(1,1) Omega=(-0.5,0.7] g=1  : Gamma=    -6.8876751362964 predicted=    -6.8876751362964 rel.err= 6.6e-19 defect=44.74999217
+  (A,B)=(1,1) Omega=(-0.5,0.7] g=t  : Gamma=(4.3538331946907 + 9.1282879703031e-43j) predicted=     4.3538331946907 rel.err= 3.2e-19 defect=0.0
+  (A,B)=(1,1) Omega=(-0.5,0.7] g=t^2: Gamma=(1.7527473246459 + 7.103531332239e-43j) predicted=     1.7527473246459 rel.err= 3.2e-19 defect=0.0
+  (A,B)=(1,1) Omega=(-1.0,2.5] g=1  : Gamma=(10.937748821991 + 2.4422057923832e-31j) predicted=     10.937748821991 rel.err= 4.4e-19 defect=44.74999217
+  (A,B)=(1,1) Omega=(0.25,1.0] g=1  : Gamma=     10.676451061273 predicted=     10.676451061273 rel.err= 3.0e-19 defect=0.0
+  (A,B)=(1,1) Omega=(0.25,1.0] g=t  : Gamma=     6.2285884721879 predicted=     6.2285884721879 rel.err= 1.2e-19 defect=0.0
+  (A,B)=(1,1) Omega=(0.25,1.0] g=t^2: Gamma=     4.1447443526593 predicted=     4.1447443526593 rel.err=     0.0 defect=0.0
+  (A,B)=(1,1) Omega=(0.5,2.0] g=1  : Gamma=     16.067780276673 predicted=     16.067780276673 rel.err= 4.1e-19 defect=0.0
+  (A,B)=(1,1) Omega=(1.5,3.0] g=1  : Gamma=     13.539734154008 predicted=     13.539734154008 rel.err= 3.6e-19 defect=0.0
+  (A,B)=(1,3) Omega=(-1.0,1.0] g=1  : Gamma=    -15.650816267568 predicted=    -15.650816267568 rel.err= 3.1e-19 defect=44.74999217
+  (A,B)=(1,3) Omega=(-0.5,0.7] g=1  : Gamma=    -19.494081206079 predicted=    -19.494081206079 rel.err= 6.8e-19 defect=44.74999217
+  (A,B)=(1,3) Omega=(-1.0,2.5] g=1  : Gamma=(2.7215247412331 + 1.4404030081607e-30j) predicted=     2.7215247412331 rel.err= 1.6e-17 defect=44.74999217
+  (A,B)=(1,3) Omega=(0.25,1.0] g=1  : Gamma=     10.448993002107 predicted=     10.448993002107 rel.err= 1.5e-19 defect=0.0
+  (A,B)=(1,3) Omega=(0.5,2.0] g=1  : Gamma=     18.830768407374 predicted=     18.830768407374 rel.err= 5.2e-19 defect=0.0
+  (A,B)=(1,3) Omega=(1.5,3.0] g=1  : Gamma=     18.340268123303 predicted=     18.340268123303 rel.err=     0.0 defect=0.0
+  (A,B)=(2,1) Omega=(-1.0,1.0] g=1  : Gamma=    -6.3372804155401 predicted=    -6.3372804155401 rel.err= 1.8e-18 defect=178.9999687
+  (A,B)=(2,1) Omega=(-0.5,0.7] g=1  : Gamma=    -18.338326878807 predicted=    -18.338326878807 rel.err= 9.0e-19 defect=178.9999687
+  (A,B)=(2,1) Omega=(-1.0,2.5] g=1  : Gamma=(37.295390653083 + 4.0371156976131e-31j) predicted=     37.295390653083 rel.err= 3.6e-19 defect=178.9999687
+  (A,B)=(2,1) Omega=(0.25,1.0] g=1  : Gamma=     38.856858719037 predicted=     38.856858719037 rel.err= 3.5e-19 defect=0.0
+  (A,B)=(2,1) Omega=(0.5,2.0] g=1  : Gamma=      52.46202702801 predicted=      52.46202702801 rel.err= 5.2e-19 defect=0.0
+  (A,B)=(2,1) Omega=(1.5,3.0] g=1  : Gamma=     39.417830292214 predicted=     39.417830292214 rel.err= 6.9e-19 defect=0.0
+beta = 0.5: Theta = 16.474873499707
+  (A,B)=(1,0) Omega=(-1.0,1.0] g=1  : Gamma=   -0.47487349970749 predicted=   -0.47487349970749 rel.err= 1.5e-18 defect=16.4748735
+  (A,B)=(1,0) Omega=(-1.0,1.0] g=t  : Gamma=(3.2 + 4.405085140356e-39j) predicted=                 3.2 rel.err= 1.0e-19 defect=0.0
+  (A,B)=(1,0) Omega=(-1.0,1.0] g=t^2: Gamma=(1.7777777777778 + 2.4851924516127e-39j) predicted=     1.7777777777778 rel.err= 8.9e-40 defect=0.0
+  (A,B)=(1,0) Omega=(-0.5,0.7] g=1  : Gamma=    -1.8398139920484 predicted=    -1.8398139920484 rel.err= 5.3e-19 defect=16.4748735
+  (A,B)=(1,0) Omega=(-0.5,0.7] g=t  : Gamma=(2.0489083310723 + 4.2339312913345e-39j) predicted=     2.0489083310723 rel.err= 1.4e-19 defect=0.0
+  (A,B)=(1,0) Omega=(-0.5,0.7] g=t^2: Gamma=(0.79679768430588 + 2.8358929705069e-39j) predicted=    0.79679768430588 rel.err= 6.0e-20 defect=0.0
+  (A,B)=(1,0) Omega=(-1.0,2.5] g=1  : Gamma=(3.6440613752195 + 8.2360031185023e-29j) predicted=     3.6440613752195 rel.err= 7.5e-19 defect=16.4748735
+  (A,B)=(1,0) Omega=(0.25,1.0] g=1  : Gamma=     4.6862915010152 predicted=     4.6862915010152 rel.err=     0.0 defect=0.0
+  (A,B)=(1,0) Omega=(0.25,1.0] g=t  : Gamma=     2.6343145750508 predicted=     2.6343145750508 rel.err= 1.2e-19 defect=0.0
+  (A,B)=(1,0) Omega=(0.25,1.0] g=t^2: Gamma=     1.6992103576459 predicted=     1.6992103576459 rel.err=     0.0 defect=0.0
+  (A,B)=(1,0) Omega=(0.5,2.0] g=1  : Gamma=     5.5729711959841 predicted=     5.5729711959841 rel.err= 2.6e-19 defect=0.0
+  (A,B)=(1,0) Omega=(1.5,3.0] g=1  : Gamma=     3.3502734920347 predicted=     3.3502734920347 rel.err= 1.0e-19 defect=0.0
+  (A,B)=(0,1) Omega=(-1.0,1.0] g=1  : Gamma=    -1.0666666666667 predicted=    -1.0666666666667 rel.err=     0.0 defect=0.0
+  (A,B)=(0,1) Omega=(-0.5,0.7] g=1  : Gamma=   -0.68296944369076 predicted=   -0.68296944369076 rel.err= 1.9e-19 defect=0.0
+  (A,B)=(0,1) Omega=(-1.0,2.5] g=1  : Gamma=(-3.3531558124878 + 2.850473728768e-28j) predicted=    -3.3531558124878 rel.err= 8.0e-19 defect=0.0
+  (A,B)=(0,1) Omega=(0.25,1.0] g=1  : Gamma=   -0.87810485835025 predicted=   -0.87810485835025 rel.err= 5.8e-20 defect=0.0
+  (A,B)=(0,1) Omega=(0.5,2.0] g=1  : Gamma=    -2.0884970905372 predicted=    -2.0884970905372 rel.err= 1.4e-19 defect=0.0
+  (A,B)=(0,1) Omega=(1.5,3.0] g=1  : Gamma=    -2.4407457699275 predicted=    -2.4407457699275 rel.err=     0.0 defect=0.0
+  (A,B)=(1,1) Omega=(-1.0,1.0] g=1  : Gamma=    -3.6748734997075 predicted=    -3.6748734997075 rel.err= 7.4e-19 defect=16.4748735
+  (A,B)=(1,1) Omega=(-1.0,1.0] g=t  : Gamma=(3.3185185185185 + 6.1679725936134e-39j) predicted=     3.3185185185185 rel.err= 1.0e-19 defect=0.0
+  (A,B)=(1,1) Omega=(-1.0,1.0] g=t^2: Gamma=(2.005698005698 + 5.7318976441428e-39j) predicted=      2.005698005698 rel.err= 1.9e-39 defect=0.0
+  (A,B)=(1,1) Omega=(-0.5,0.7] g=1  : Gamma=    -5.3522282738866 predicted=    -5.3522282738866 rel.err= 2.7e-19 defect=16.4748735
+  (A,B)=(1,1) Omega=(-0.5,0.7] g=t  : Gamma=(1.8971373435854 + 7.8603675739287e-39j) predicted=     1.8971373435854 rel.err= 7.5e-20 defect=0.0
+  (A,B)=(1,1) Omega=(-0.5,0.7] g=t^2: Gamma=(0.78862540036429 + 5.8261560796092e-39j) predicted=    0.78862540036429 rel.err= 3.3e-39 defect=0.0
+  (A,B)=(1,1) Omega=(-1.0,2.5] g=1  : Gamma=(3.6440613752195 + 5.5869285083852e-28j) predicted=     3.6440613752195 rel.err= 2.5e-18 defect=16.4748735
+  (A,B)=(1,1) Omega=(0.25,1.0] g=1  : Gamma=     4.8804040507107 predicted=     4.8804040507107 rel.err= 1.5e-19 defect=0.0
+  (A,B)=(1,1) Omega=(0.25,1.0] g=t  : Gamma=     2.8890166217978 predicted=     2.8890166217978 rel.err= 1.1e-19 defect=0.0
+  (A,B)=(1,1) Omega=(0.25,1.0] g=t^2: Gamma=     1.9442542540564 predicted=     1.9442542540564 rel.err= 7.4e-20 defect=0.0
+  (A,B)=(1,1) Omega=(0.5,2.0] g=1  : Gamma=     7.8923083117304 predicted=     7.8923083117304 rel.err= 2.0e-19 defect=0.0
+  (A,B)=(1,1) Omega=(1.5,3.0] g=1  : Gamma=     7.1150072012114 predicted=     7.1150072012114 rel.err= 1.1e-19 defect=0.0
+  (A,B)=(1,3) Omega=(-1.0,1.0] g=1  : Gamma=    -16.474873499707 predicted=    -16.474873499707 rel.err= 2.0e-19 defect=16.4748735
+  (A,B)=(1,3) Omega=(-0.5,0.7] g=1  : Gamma=    -16.474873499707 predicted=    -16.474873499707 rel.err=     0.0 defect=16.4748735
+  (A,B)=(1,3) Omega=(-1.0,2.5] g=1  : Gamma=(-16.474873499707 + 3.2951476304558e-27j) predicted=    -16.474873499707 rel.err= 2.2e-18 defect=16.4748735
+  (A,B)=(1,3) Omega=(0.25,1.0] g=1  : Gamma= 6.9896761760731e-22 predicted=                 0.0 rel.err= 7.0e-22 defect=0.0
+  (A,B)=(1,3) Omega=(0.5,2.0] g=1  : Gamma= 2.5609511764642e-21 predicted=                 0.0 rel.err= 2.6e-21 defect=0.0
+  (A,B)=(1,3) Omega=(1.5,3.0] g=1  : Gamma=  3.838118042246e-22 predicted=                 0.0 rel.err= 3.8e-22 defect=0.0
+  (A,B)=(2,1) Omega=(-1.0,1.0] g=1  : Gamma=    -7.2328273321633 predicted=    -7.2328273321633 rel.err= 8.4e-19 defect=65.899494
+  (A,B)=(2,1) Omega=(-0.5,0.7] g=1  : Gamma=    -13.701115088179 predicted=    -13.701115088179 rel.err= 5.9e-19 defect=65.899494
+  (A,B)=(2,1) Omega=(-1.0,2.5] g=1  : Gamma=(17.929401313366 + 9.2355348812082e-28j) predicted=     17.929401313366 rel.err= 7.3e-19 defect=65.899494
+  (A,B)=(2,1) Omega=(0.25,1.0] g=1  : Gamma=     20.011495961802 predicted=     20.011495961802 rel.err=     0.0 defect=0.0
+  (A,B)=(2,1) Omega=(0.5,2.0] g=1  : Gamma=     29.019056105966 predicted=     29.019056105966 rel.err= 2.3e-19 defect=0.0
+  (A,B)=(2,1) Omega=(1.5,3.0] g=1  : Gamma=      23.37130715642 predicted=      23.37130715642 rel.err=     0.0 defect=0.0
+beta = 0.8: Theta = 6.9800805178392
+  (A,B)=(1,0) Omega=(-1.0,1.0] g=1  : Gamma=   -0.73008051783925 predicted=   -0.73008051783925 rel.err= 1.9e-18 defect=6.980080518
+  (A,B)=(1,0) Omega=(-1.0,1.0] g=t  : Gamma=(1.7857142857143 + 1.0762986326762e-31j) predicted=     1.7857142857143 rel.err= 7.8e-20 defect=0.0
+  (A,B)=(1,0) Omega=(-1.0,1.0] g=t^2: Gamma=(1.0416666666667 + 6.1618145359969e-32j) predicted=     1.0416666666667 rel.err= 1.1e-19 defect=0.0
+  (A,B)=(1,0) Omega=(-0.5,0.7] g=1  : Gamma=(-1.5610794904572 + 2.2368760447741e-23j) predicted=    -1.5610794904572 rel.err= 7.6e-19 defect=6.980080518
+  (A,B)=(1,0) Omega=(-0.5,0.7] g=t  : Gamma=(1.0838002054764 + 1.5658132412437e-23j) predicted=     1.0838002054764 rel.err= 7.5e-24 defect=0.0
+  (A,B)=(1,0) Omega=(-0.5,0.7] g=t^2: Gamma=(0.44255175056953 + 1.0960692659801e-23j) predicted=    0.44255175056953 rel.err= 1.1e-19 defect=0.0
+  (A,B)=(1,0) Omega=(-1.0,2.5] g=1  : Gamma=(2.0367938940808 + 1.2976937306477e-23j) predicted=     2.0367938940808 rel.err= 1.0e-18 defect=6.980080518
+  (A,B)=(1,0) Omega=(0.25,1.0] g=1  : Gamma=     2.6603176406343 predicted=     2.6603176406343 rel.err=     0.0 defect=0.0
+  (A,B)=(1,0) Omega=(0.25,1.0] g=t  : Gamma=     1.5293084029024 predicted=     1.5293084029024 rel.err=     0.0 defect=0.0
+  (A,B)=(1,0) Omega=(0.25,1.0] g=t^2: Gamma=     1.0042741420899 predicted=     1.0042741420899 rel.err=     0.0 defect=0.0
+  (A,B)=(1,0) Omega=(0.5,2.0] g=1  : Gamma=     3.5103101719856 predicted=     3.5103101719856 rel.err= 9.6e-20 defect=0.0
+  (A,B)=(1,0) Omega=(1.5,3.0] g=1  : Gamma=     2.3485409461918 predicted=     2.3485409461918 rel.err= 1.3e-19 defect=0.0
+  (A,B)=(0,1) Omega=(-1.0,1.0] g=1  : Gamma=    -1.1904761904762 predicted=    -1.1904761904762 rel.err=     0.0 defect=0.0
+  (A,B)=(0,1) Omega=(-0.5,0.7] g=1  : Gamma=(-0.7225334703176 + 1.0960692619393e-23j) predicted=    -0.7225334703176 rel.err= 3.1e-19 defect=0.0
+  (A,B)=(0,1) Omega=(-1.0,2.5] g=1  : Gamma=(-4.2937497199619 + 4.4484036958597e-23j) predicted=    -4.2937497199619 rel.err= 8.2e-19 defect=0.0
+  (A,B)=(0,1) Omega=(0.25,1.0] g=1  : Gamma=    -1.0195389352683 predicted=    -1.0195389352683 rel.err=     0.0 defect=0.0
+  (A,B)=(0,1) Omega=(0.5,2.0] g=1  : Gamma=     -2.690579380855 predicted=     -2.690579380855 rel.err=     0.0 defect=0.0
+  (A,B)=(0,1) Omega=(1.5,3.0] g=1  : Gamma=    -3.4421645094751 predicted=    -3.4421645094751 rel.err= 9.8e-20 defect=0.0
+  (A,B)=(1,1) Omega=(-1.0,1.0] g=1  : Gamma=    -4.3015090892678 predicted=    -4.3015090892678 rel.err= 6.5e-19 defect=6.980080518
+  (A,B)=(1,1) Omega=(-1.0,1.0] g=t  : Gamma=(0.94246031746032 + 3.3274040521158e-31j) predicted=    0.94246031746032 rel.err= 1.7e-31 defect=0.0
+  (A,B)=(1,1) Omega=(-1.0,1.0] g=t^2: Gamma=(0.59232026143791 + 1.548051888331e-31j) predicted=    0.59232026143791 rel.err= 6.8e-20 defect=0.0
+  (A,B)=(1,1) Omega=(-0.5,0.7] g=1  : Gamma=(-4.8124801068864 + 6.464571769397e-23j) predicted=    -4.8124801068864 rel.err= 1.5e-19 defect=6.980080518
+  (A,B)=(1,1) Omega=(-0.5,0.7] g=t  : Gamma=(0.50878398534865 + 4.5252002515898e-23j) predicted=    0.50878398534865 rel.err= 7.9e-19 defect=0.0
+  (A,B)=(1,1) Omega=(-0.5,0.7] g=t^2: Gamma=(0.22040812675424 + 1.6468828568604e-23j) predicted=    0.22040812675424 rel.err= 5.1e-19 defect=0.0
+  (A,B)=(1,1) Omega=(-1.0,2.5] g=1  : Gamma=(-1.8275808538849 + 8.718871243885e-23j) predicted=    -1.8275808538849 rel.err= 6.1e-19 defect=6.980080518
+  (A,B)=(1,1) Omega=(0.25,1.0] g=1  : Gamma=     1.3965420145122 predicted=     1.3965420145122 rel.err=     0.0 defect=0.0
+  (A,B)=(1,1) Omega=(0.25,1.0] g=t  : Gamma=    0.84452751499746 predicted=    0.84452751499746 rel.err= 5.9e-20 defect=0.0
+  (A,B)=(1,1) Omega=(0.25,1.0] g=t^2: Gamma=    0.57765652630978 predicted=    0.57765652630978 rel.err=     0.0 defect=0.0
+  (A,B)=(1,1) Omega=(0.5,2.0] g=1  : Gamma=     2.5153930810894 predicted=     2.5153930810894 rel.err=     0.0 defect=0.0
+  (A,B)=(1,1) Omega=(1.5,3.0] g=1  : Gamma=     2.5039292368015 predicted=     2.5039292368015 rel.err= 1.2e-19 defect=0.0
+  (A,B)=(1,3) Omega=(-1.0,1.0] g=1  : Gamma=    -18.587223374982 predicted=    -18.587223374982 rel.err=     0.0 defect=6.980080518
+  (A,B)=(1,3) Omega=(-0.5,0.7] g=1  : Gamma=(-15.65048216165 + 1.1176148708517e-22j) predicted=     -15.65048216165 rel.err= 3.1e-19 defect=6.980080518
+  (A,B)=(1,3) Omega=(-1.0,2.5] g=1  : Gamma=(-35.318828669588 + 5.1423546724138e-22j) predicted=    -35.318828669588 rel.err= 9.6e-19 defect=6.980080518
+  (A,B)=(1,3) Omega=(0.25,1.0] g=1  : Gamma=    -7.2482428493416 predicted=    -7.2482428493416 rel.err=     0.0 defect=0.0
+  (A,B)=(1,3) Omega=(0.5,2.0] g=1  : Gamma=    -15.617917385833 predicted=    -15.617917385833 rel.err= 1.0e-19 defect=0.0
+  (A,B)=(1,3) Omega=(1.5,3.0] g=1  : Gamma=     -17.83828123883 predicted=     -17.83828123883 rel.err= 1.8e-19 defect=0.0
+  (A,B)=(2,1) Omega=(-1.0,1.0] g=1  : Gamma=    -8.8727030237379 predicted=    -8.8727030237379 rel.err= 1.6e-18 defect=27.92032207
+  (A,B)=(2,1) Omega=(-0.5,0.7] g=1  : Gamma=(-12.02458572437 + 1.6306826366403e-22j) predicted=     -12.02458572437 rel.err= 5.3e-19 defect=27.92032207
+  (A,B)=(2,1) Omega=(-1.0,2.5] g=1  : Gamma=(4.7121758003538 + 1.4412827974585e-22j) predicted=     4.7121758003538 rel.err= 9.1e-19 defect=27.92032207
+  (A,B)=(2,1) Omega=(0.25,1.0] g=1  : Gamma=     9.1332582455613 predicted=     9.1332582455613 rel.err=     0.0 defect=0.0
+  (A,B)=(2,1) Omega=(0.5,2.0] g=1  : Gamma=     14.741985887005 predicted=     14.741985887005 rel.err= 1.1e-19 defect=0.0
+  (A,B)=(2,1) Omega=(1.5,3.0] g=1  : Gamma=     13.147104875462 predicted=     13.147104875462 rel.err= 1.2e-19 defect=0.0
+max relative error: 1.56e-17
