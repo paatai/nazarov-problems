@@ -1875,6 +1875,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N178 paper v3 audit 1 (06:09 PT): PASS WITH FIXES (R1 Prop. 8.12 coefficients; R2 0.2171; R3 † on Lemmas 8.11, 8.16 and ε(γ), §1.9 sentences; R4 κ; R5 m9 not
   made). Revision 1 by the coordinator (06:10 PT; 14 replacements merging both; 31 pp.; md5 ec2d44e6… / 8b65e9ff…; clean build); confirmations requested.
   Audit 1 confirmation (06:17 PT): PASS. Audit 2 confirmation (06:17 PT): PASS → **N178 PAPER v3 FINAL (31 pp.)**; main.pdf committed; sheet and README updated.
+- N082 constructor C done (06:42 PT): (Q2-int) NOT settled; structural results (parametrization of admissible amplitudes by ρ, real-amplitude class, exact pole
+  model — first-order criterion false, moduli lower bounds); missing lemma (ML) multiscale ρ. Recorded unaudited; no audit commissioned.
 - N060 constructor E done (06:17 PT): **Lemma AC proved on atom-free intervals** (displacement convexity ⟹ maximum principle MP; Theorem AC0); structure Theorem S
   (Lemma AC on J iff no atom; interior atoms are two-sided limits of atoms); ⟹ non-atomic classification unconditional, **prob:full under (H1) when the closure of
   the atoms is countable**; missing lemma (AC-atom). Hostile E (bc-2eae1eba…) and blind E (bc-c52146af…; level 1, R1–R5) launched (06:21 PT).
@@ -1910,7 +1912,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (06:16 PT): Question (a) answered for 1 < p < 2 (dimension-free, all K); C^cov_n < 2; N029 PARTIAL (stronger); AUDIT, NOTE, YAML, sheet (vi), README updated;
   paper v3 writer launched (06:19 PT, bc-83a4ce7b…). Writer done (06:40 PT): 25 pp. (v2: 20); title '… dimension-free bounds for 1<p<2 and fractional
   covers touching the boundary'; new Theorem D (intro) and §6 (C0–C5 with F1a, F1b, F2; old Theorem D → Prop. 6.10); md5 80966d43… / 26c995c2…; clean build. Flags:
-  notation renames, thmCov removed, Melas/Aldaz/Grafakos–Kinnunen without bib entries. Source + STATUS + code committed (PDF held back); two v3 paper audits launched. N205 paper v2 audit 2 (06:14 PT): PASS WITH FIXES (R1 δ₁ in Prop. 8.11; R2 marks
+  notation renames, thmCov removed, Melas/Aldaz/Grafakos–Kinnunen without bib entries. Source + STATUS + code committed (PDF held back; a3b57fd2); two v3 paper audits launched: auditor 1 bc-419ae973… (mathematics), auditor 2
+  bc-bca2862b… (consistency, credits, literature incl. Melas/Aldaz/Grafakos–Kinnunen, code). N205 paper v2 audit 2 (06:14 PT): PASS WITH FIXES (R1 δ₁ in Prop. 8.11; R2 marks
   paragraph). N205 v2 audit 1 (06:29 PT): PASS WITH FIXES (R1 disclose the blind's slip — real but minor, two-pass claim stands; R2 marks; R3 δ₁).
   Revision 1 by the coordinator (06:31 PT; 3 replacements merging both; 21 pp.; md5 84c5f4da… / f57def33…; clean build); confirmations requested.
   Audit 1 confirmation (06:33 PT): PASS (c₁/(2C₄²) required and correct; the 'other constants' clause accurate). Audit 2 confirmation (06:34 PT): PASS →

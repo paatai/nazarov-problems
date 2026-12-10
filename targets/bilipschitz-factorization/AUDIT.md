@@ -86,3 +86,15 @@ Corollary 3: for every L there are N, α (for all small δ, by the blind's stron
 NPS map; the one-sided Lipschitz bound (Q2-Lip) fails for the NPS construction**. Fixes: Corollary 3 needs c₁|λ| < 1 (inf φ > 0); the N^{±cβ} factor is numerical.
 Novelty: Lemma C, Theorems 1–2, Corollary 3 NEW AS FAR AS WE CAN TELL; Lemma M KNOWN (Belinskiĭ); Proposition P's method known. **N082 stays PARTIAL (stronger).**
 Open: (Q2-int) — whether some other admissible map (another amplitude) is uniformly bi-Lipschitz — and (Lip), (BL), (C¹) in general. Paper version 2 writer launched.
+
+## Third pass (constructor C, finished 2026-12-10 06:42 PT; `constructor_C.md`, md5 bedf669a098cf85037f13ea10e7b2bb3) — UNAUDITED; no audit commissioned
+Target: (Q2-int), starting from the test case S8 (q = λ, rescaled rings with a gap at many points and scales). **Not settled**: no obstruction found for S8, no
+uniform bound proved. Claimed [proved]: Props 1–2 (every admissible amplitude is c = φ² − i∇ρ/∇u for one real ρ = ṽ − v; Re c − φ² = ∂_⊥ρ/|∇u|, Im c = −∂_∥ρ/|∇u|;
+K ≤ 1 + C‖q‖ iff ρ is O(‖q‖)-Lipschitz for the flat metric |∇u||dz|); Prop 3 (real amplitudes ⟺ ρ = G(v); contains the NPS map and the single-point fix); Prop 4
+(exact pole model μ = κ(|z|)z/z̄, h = z e^{τ(log|z|)}: bi-Lipschitz iff the log-scale integral of (1 − Re c)/Re c stays bounded; for imaginary κ the first-order
+Beurling sums vanish but h is not bi-Lipschitz, so a first-order criterion is false); Prop 5 (flux identity and jump budget); Prop 6 (lower bound on image moduli via
+the tangential dilatation; the one-sided target |Dh| ≤ L ⟺ uniform lower bounds on these moduli; criteria testing only round circles hold only for conformal maps).
+[heuristic] first-order cancellation in every S8 configuration built; the negative direction failed (required jumps proportional to jumps of v). Missing lemma (ML):
+a multiscale choice of ρ with |∇ρ| ≤ C‖q‖|∇u| giving mod h(A(z₀; r, ¼)) ≥ log(1/(4r)) − M.
+Coordinator's decision (2026-12-10 06:43 PT, owner directive): structural results that do not change the status of N082 (PARTIAL (stronger)); recorded unaudited,
+no audit commissioned now.
