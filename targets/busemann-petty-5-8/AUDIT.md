@@ -101,3 +101,6 @@ classical inversion formula, KNOWN IN SUBSTANCE; cite Alfonseca–Kim Theorem 5.
 The verdict above says "in every even n ≤ 130 … a Radon meridian gives an ellipsoid with no regularity". The hostile audit checked the root conditions only for
 k ≤ 60 (n ≤ 122); the blind reconstruction for k ≤ 64 (n ≤ 130). Under the protocol (both passes), the VERIFIED range is **even n ≤ 122**; the cases
 124 ≤ n ≤ 130 were checked by one verification pass (blind) only (paper audit 1 of Paper 95 version 2 agrees with an independent exact computation).
+Further note (00:51 PT, after paper audit 2 of Paper 95 version 2): Alfonseca–Kim 2015, Lemma 5.2, states only that the radial function of IK is C² on (0, π);
+the second derivative at the equator is computed in its proof, and only for odd n. The label KNOWN IN SUBSTANCE for the equatorial formula (n ≥ 5) stands, since
+the computation carries over to even n; the paper states it as "in substance in [AK15, proof of Lemma 5.2]".

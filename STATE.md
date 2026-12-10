@@ -1570,6 +1570,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper v2 audit 1 (00:43 PT): PASS WITH FIXES (7: † split n ≤ 122 / 124–130 in Thm E(d) and Thm 5.23 and the † definition; 'for 12 ≤ k ≤ 64'; two analytic-h
   sentences; Thm C(b) wording); smoothness step of Thm 5.14 correct; numerics reproduce. Rulings: adopt the † split; record corrected (VERIFIED range n ≤ 122;
   AUDIT note, NOTE, YAML, sheet); no optional new mathematics (O1, O2, O4). Awaiting audit 2.
+  Paper v2 audit 2 (00:51 PT): PASS WITH FIXES (AK15 Lemma 5.2 states only C², the equatorial second derivative is in its proof for odd n — 'in substance';
+  wording of the blind's independence; scope n ≤ 122 with 124–130 one-pass). Smoothness step of Thm 5.14 correct. Rulings: merge audit 1's † split with audit 2's
+  C1–C5; keep ‡ on the smoothness step with a note that both paper audits checked it; record annotated on AK15. Revision 1 by the v2 writer (resumed).
 - uncentered-maximal-dimension (N029) constructor B (bc-c6211ae1…): the fractional tiling lemma FPL in ℝ² (or a class beyond Trotter's Thms 1–2), a
   structured LP on Trotter's set (cover or dual certificate), n ≥ 3.
   Constructor B done (16:01 PT; unaudited): **FPL_(2,1) is FALSE** [computer-assisted; exact integer dual certificate on V_* = 128×128 square minus two unit holes
