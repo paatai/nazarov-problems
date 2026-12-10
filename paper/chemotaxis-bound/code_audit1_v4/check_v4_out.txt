@@ -1,0 +1,67 @@
+main.tex md5 192361144ae937205873ca1946e4f400 (expected 192361144ae937205873ca1946e4f400): True
+1. Printed inequalities:
+ Section 9 preamble and (eq:Kgamma)
+  [OK] theta(a) <= 1 + sqrt(pi/a) on a in [1e-4, 1e2] (25 points)   (max of theta(a)-1-sqrt(pi/a) = -0.17725)
+  [OK] 2 pi 10.7 >= 66.9 and 2 pi 9.7 >= 60.9 (so D_v <= 2 pi k_gamma)   (67.2301, 60.9469)
+  [OK] k_gamma <= 101.2 gamma^(1/4) for gamma >= 100   (max ratio on grid = 101.193 (at gamma=100: 320/100^(1/4)))
+ Lemma 9.2
+  [OK] 2 sqrt2 + 2 sqrt3 <= 6.3   (6.29253)
+  [OK] 1 + 6.3 sqrt(pi) <= 12.2   (12.1665)
+  [OK] sqrt(pi) <= 1.78   (1.77245)
+  [OK] quadratic: sqrt(m) <= sqrt(8s) + sqrt(8s + r^2 + 4s) = sqrt(8s) + sqrt(r^2 + 12s)
+ Theorem K, Remark 9.5(a)
+  [OK] 1 + 2 sqrt(3 pi) <= 7.15   (7.13996)
+  [OK] k_gamma (30.5 + 5.04 gamma^(1/2)) + 700 + 680 gamma^(1/4) <= 1e3 gamma^(3/4), gamma in [1e2, 1e14] (grid)   (max ratio = 908.786)
+  [OK] same for gamma >= 1e6, via k_gamma <= 13.1 gamma^(1/4)   (ratio <= 67.13)
+ Theorem L
+  [OK] Step 1: 1.78*4 = 7.12, 12.2 <= 1.22*100^(1/2), 1.22 + 7.12 <= 8.4
+  [OK] Step 2: delta = r1/2 gives delta^2 = 1/8 and 40 delta^(-2) = 320 on B_{r1-delta} = B_{r1/2}
+  [OK] Step 3: E sup_{u<=1}|beta_u| <= (4 E beta_1^2)^(1/2) = 2, so E Delta <= 4
+  [OK] Step 4: c = 5 r0/(8 sqrt2), c^2/(2*2) = 25 r0^2/512 >= r0^2/21   (25/512 = 0.0488281, 1/21 = 0.047619)
+  [OK] Step 5: 1 + sqrt(pi) r0 <= 1.8 r0 for r0 >= 40   (needs r0 >= 36.303)
+  [OK] Step 5(a): 1.8 (8/40 + 2 sqrt2) <= 5.5   (5.45117)
+  [OK] Step 5(b): 128/40 = 3.2
+  [OK] Step 5(c): r >= a1 > r1 gives 8/r^2 <= 16 and 4/r <= 4 sqrt2; 16 + 4 sqrt2 sqrt2 = 24
+  [OK] Case 6 bound: 1024 <= 1600, 384 sqrt2 <= 680, 64 <= 72.25   (543.058)
+ Corollary M, Remark 5.2 (start time 2), Remark 12.8
+  [OK] 2 <= 1e-4 gamma^(1/2) iff gamma >= 4e8
+  [OK] 4.5e-4 / 2 = 2.25e-4
+  [OK] log(pi/2) + 2 log(2.25e-4) >= -17   (-16.3472)
+  [OK] P(|sqrt2 W_u| < 0.75 sqrt u) = 1 - e^(-9/64) >= 0.1311   (0.13118494)
+  [OK] e^(-1/4) 0.1311^2 / pi >= 0.004   (0.00426071)
+2. Substitute bound for fix R4b:
+  [OK] Lemma 8.10: Mbar <= 0.0915 gamma^2 (gamma = 100, the worst case)   (Mbar/gamma^2 = 0.0914901)
+  [OK] Step 5(c) with Mbar: sup_{r0 in [40,240]} 1.8 r0 (24 p + 8 sqrt2 sqrt(Mbar p)) <= 1   (sup = 7.032e-13 (at r0 = 40))
+  [OK] Step 5(d) with Mbar: sup_{r0 in [40,240]} 1.8 e^(1/4) r0 (40 p + 8.5 sqrt2 p + 17 sqrt(Mbar p)) <= 1   (sup = 1.357e-12 (at r0 = 40))
+  [OK] both are at most C r0^3 e^(-r0^2/42), and r0^3 e^(-r0^2/42) decreases on [40, inf)   (max ratio to r0^3 e^(-r0^2/42) = 0.7428; the envelope decreases for r0^2 > 63)
+3. Old/New pairs, R1-R3 with variant A (R4a, R4b):
+  R1   Old occurs 1 time(s) in main.tex
+  R2   Old occurs 1 time(s) in main.tex
+  R3   Old occurs 1 time(s) in main.tex
+  R4a  Old occurs 1 time(s) in main.tex
+  R4b  Old occurs 1 time(s) in main.tex
+   Old/New pairs, R1-R3 with variant B (B1-B3):
+  R1   Old occurs 1 time(s) in main.tex
+  R2   Old occurs 1 time(s) in main.tex
+  R3   Old occurs 1 time(s) in main.tex
+  B1   Old occurs 1 time(s) in main.tex
+  B2   Old occurs 1 time(s) in main.tex
+  B3   Old occurs 1 time(s) in main.tex
+   Old/New pairs, R1-R3, variant A and the optional suggestions O1-O6:
+  R1   Old occurs 1 time(s) in main.tex
+  R2   Old occurs 1 time(s) in main.tex
+  R3   Old occurs 1 time(s) in main.tex
+  R4a  Old occurs 1 time(s) in main.tex
+  R4b  Old occurs 1 time(s) in main.tex
+  O1   Old occurs 1 time(s) in main.tex
+  O2   Old occurs 1 time(s) in main.tex
+  O3   Old occurs 1 time(s) in main.tex
+  O4   Old occurs 1 time(s) in main.tex
+  O5   Old occurs 1 time(s) in main.tex
+  O6   Old occurs 1 time(s) in main.tex
+4. Builds (four pdflatex passes each):
+  /tmp/audit1v4_build_orig: errors 0, warnings 0, 'undefined' 0, bad boxes 0, '??' 0, pages 36, PDF author 'Curated by Paata Ivanisvili'
+  /tmp/audit1v4_build_fixA: errors 0, warnings 0, 'undefined' 0, bad boxes 0, '??' 0, pages 36, PDF author 'Curated by Paata Ivanisvili'
+  /tmp/audit1v4_build_fixB: errors 0, warnings 0, 'undefined' 0, bad boxes 0, '??' 0, pages 36, PDF author 'Curated by Paata Ivanisvili'
+  /tmp/audit1v4_build_fixA_opt: errors 0, warnings 0, 'undefined' 0, bad boxes 0, '??' 0, pages 37, PDF author 'Curated by Paata Ivanisvili'
+ALL CHECKS PASSED

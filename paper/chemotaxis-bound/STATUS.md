@@ -1,3 +1,13 @@
+## Version 4, revision 1 (coordinator, 2026-12-10 15:25 UTC) — awaiting confirmation by both v4 auditors
+
+Both v4 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v4.md`: R1–R4; audit 2 `AUDIT_paper_2_v4.md`: R1a, R1b, R2–R5); no mathematical error. Audit 1's decision
+on Lemma 8.16: the weak form A(γ) ≤ Cγ^{1/2} is two-pass for levels a ≥ 1 (Cor. 8.7(b)) but not for a < 1 < r₀; there Steps 5(c), 5(d) of Theorem L need only the
+cruder two-pass bound M̄ ≤ 0.0915γ² (Lemmas 8.9, 8.10), so with variant A (R4a credits sentence + a ‡ paragraph after Step 5) Theorem L and Corollary M need no †.
+Revision 1 = 9 exact replacements: abstract 'For γ ≥ 100 we prove … for general data and t ≥ 2' (a2 R1a; a1 R3 in substance) and '{|x| ≤ ϱ}' (a2 R1b); the remark
+after Lemma 9.1 in a1 R1's wording (a2 R2 in substance); §1.7 'the clock 2𝒜_t' (a1 R2); a1 R4a (credits) and R4b (‡ paragraph); a2 R3–R5 (wording).
+`main.tex` md5 `8936145834ab813a69397615a93b3916`; `main.pdf` md5 `52f097e19b33bddb0e163e6c5b09d279`, 37 pages; four pdflatex passes in `/tmp/chemo_v4_rev1_152414`:
+0 errors, 0 warnings, 0 overfull or underfull boxes, no '??'.
+
 ## Version 4 — WRITTEN, NOT YET AUDITED (2026-12-10)
 
 **Files.** `main.tex` md5 `192361144ae937205873ca1946e4f400` (1596 lines); `main.pdf` md5 `586945d6c2b1d78b2634352c11829611`, **36 pages**
