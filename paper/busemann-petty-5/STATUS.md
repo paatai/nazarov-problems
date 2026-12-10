@@ -1,8 +1,160 @@
 # STATUS — paper/busemann-petty-5
 
+## Revision 1 of version 2
+
+Status: **VERSION 2, REVISION 1, written 2026-12-10 (08:57–09:10 UTC), awaiting the confirmation round of both paper
+audits.** `main.tex` md5 `850fe1469e4d78235ab1b0834fdc783a`, `main.pdf` md5 `0901e3dea28e74b23d3c423b75e24f08`, **25 pp.**
+
+- **Base.** Version 2 (`main.tex` md5 `d78577e08b2bade4102091f9a07f11a4`, `main.pdf` md5 `9a99b874fb11c6ff9ea273e2f2ab295e`,
+  25 pp.), edited in place.
+- **Audits.** Both are PASS WITH FIXES, and neither found a mathematical error.
+  - `AUDIT_paper_1_v2.md` (md5 `2d5864617318aa4833d8e7262046087a`): required R1–R7, optional O1–O8.
+  - `AUDIT_paper_2_v2.md` (md5 `77c80471ace6245f926cfa0851db2a39`): required R1a–R1c, R2a–R2b and R3, which is the wording
+    C1–C5 of its §2; optional O1–O6.
+- **Ruling applied.**
+  - Even n ≤ 122 is stated unmarked (both verification passes), and the extension 124 ≤ n ≤ 130 is marked † (one
+    verification pass, the blind reconstruction).
+  - Audit 1's † split is used in Theorem E(d) and Theorem 5.23, with its extended definition of †. The abstract, l. 165 and
+    l. 685 are made consistent with it.
+  - ‡ is kept at l. 622, with a note that both paper audits checked the step.
+  - No optional new mathematics is added.
+- **Record used.**
+  - `targets/busemann-petty-5-8/AUDIT.md` (md5 `ccaa4ae9c040090784e125938497cb12`): the "Coordinator's correction to the
+    second-pass verdict" (2026-12-10 00:43 PT, commit `9e7efddb`) and its further note on [AK15, Lemma 5.2] (00:51 PT,
+    commit `b624a56e`).
+  - `NOTE.md` (md5 `aca658b2ba22b66e8c736cb726dce25c`), whose claim table now reads "VERIFIED (n ≤ 122)".
+  - `blind_statements_B.md` (md5 `fe69e47a81c209ded45c0eb42b467b5b`), for what the blind reconstruction had seen (A2 R2b).
+- **Housekeeping.**
+  - Not committed: no git command that writes was run.
+  - The audit files, `code_audit1_v2/`, `code_audit2_v2/`, the version-1 audit files and folders, and everything under
+    `targets/` are unchanged.
+  - Audit 1's `check_fixes_audit1.py` was not run in place, because it writes into its folder. Its build-and-scan logic
+    was reproduced in a scratch script under `/tmp`.
+  - `code/` is unchanged (80 files).
+
+### Files
+
+| file | md5 | notes |
+|---|---|---|
+| `main.tex` | `850fe1469e4d78235ab1b0834fdc783a` | 876 lines, as in version 2. 18 lines changed: the preamble (l. 3) and 17 lines of text. No line was added or removed, so the audits' line numbers still apply. |
+| `main.pdf` | `0901e3dea28e74b23d3c423b75e24f08` | **25 pages**, 546804 bytes |
+| `code/` | unchanged | 80 files |
+
+### Required fixes and where they are applied
+
+"Verbatim" means that the audit's New text occurs unchanged in `main.tex`. Result numbers are unchanged.
+
+| fix | place | change |
+|---|---|---|
+| A1 R1 = A2 R3/C2 | Theorem E(d), l. 161 | A1's text, verbatim: "… or if n is even and n ≤ 122, then K = E_{R,Z}. (†) The same holds if n is even and 124 ≤ n ≤ 130." Per the ruling, this replaces A2's C2 wording ("by root computations checked in one pass only"). |
+| A1 R2 = A2 R3/C5 | Theorem 5.23, l. 708 | A1's text, verbatim: "In particular K = E_{R,Z} for every even n ≤ 122 and, (†), for every even n with 124 ≤ n ≤ 130 (Remark 5.24)." |
+| A1 R3 | §1.4, l. 176 | A1's text, verbatim. The † definition now covers "Statements of §5, and their versions in Theorem E" checked by one pass only. They are Corollary 5.11, Remarks 5.12 and 5.15 and Theorem 5.14 (hostile audit only), and the cases 124 ≤ n ≤ 130 of Theorem 5.23 (blind reconstruction only; the hostile program was rerun for this paper). This also meets A2's remark in §2 that † was defined by "the hostile audit". |
+| A2 R3/C1 | abstract, l. 52 | Verbatim: "in every even dimension n ≤ 122 without regularity assumptions". The abstract does not mention the † extension. |
+| A2 R3/C3, first pair | after Theorem E, l. 165 | Verbatim: "for n ≥ 26 we use Perron's theorem". |
+| A2 R3/C3, second pair | after Theorem E, l. 165 | Adapted to the † split: "The bound 122 comes from exact computations of the roots of an explicit polynomial Q_k that were checked by both the hostile audit and the blind reconstruction of the second pass (§1.4); the extension (†) to 124 ≤ n ≤ 130 rests on computations checked by the blind reconstruction only. The conclusion holds in every even dimension in which Q_k has no purely imaginary root (Theorem 5.23)." |
+| A2 R3/C4 | after Theorem 5.19, l. 685 | Adapted to the † split: "at least for n ≤ 122 and, (†), for 124 ≤ n ≤ 130 (Theorem 5.23)". |
+| A1 R4 | Remark 5.24, l. 724 | Verbatim: "For 12 ≤ k ≤ 64 this root condition fails". |
+| A1 R5 | after Theorem 5.14, l. 627 | Verbatim: "For n = 4 there are no free data, and Theorem C(d) gives K = E_{R,Z} when the radial function of M is real-analytic." |
+| A1 R6 | after Theorem 5.14, l. 627 | Verbatim: "Theorem 5.10 is purely formal and does not use analyticity:". |
+| A1 R7 | after Theorem E, l. 165 | Verbatim: "For n = 4, Theorem C(a) and part (a) force both radii." |
+| A2 R1a | §1.2, l. 88 | Verbatim. [AK15, Lemma 5.2] is cited for C² on (0, π), with "for odd n the proof of that lemma computes its second derivative at the equator". |
+| A2 R1b, merged with A1 O5 | after Proposition 5.6, l. 539 | A2's text verbatim, followed by A1 O5's precision: "; for even n its proof refers to [Alf10, Proposition 8]." A2 §4.3 says that the proof does this. |
+| A2 R1c, merged with A2 O1 | §1.4, l. 176 | "are in substance in the proof of [AK15, Lemma 5.2] and in [AK15, Theorem 5.4]". This is A2's "in substance in", with the locator of the record's note of 00:51 PT ("in substance in [AK15, proof of Lemma 5.2]"). |
+| A2 R2a | §1.4, l. 176 | Verbatim: "working from the statements," ("only" dropped). |
+| A2 R2b | §1.4, l. 176 | Verbatim: it had seen "the statements of the claims with the ranges n ≤ 24 and n ≤ 122 of the second pass, an optional hint for Theorem 5.19, the outline of the argument for Theorem 5.23 (…) and the reference [CL55], but no proofs". Checked against `blind_statements_B.md`. |
+| ‡ step (A1 §2.3 and §5.2, A2 "For the coordinator" 2; ruling) | proof of Theorem 5.14, l. 622 | ‡ is kept, and the paragraph now ends "Both independent audits of the present version of this paper checked this argument." A1's optional O3 is included; see below. |
+
+Unchanged on purpose: l. 174, which defines ‡ and describes the first-pass checks; the blind reconstruction's own range "for every even n ≤ 130" at l. 176, which A1 confirms; and l. 696, 716 and 726, where "k ≤ 64" describes the computations. A2 says that l. 176 and 726 already state the provenance accurately.
+
+### Optional suggestions
+
+Applied, since they improve accuracy or clarity without new claims:
+- **A1 O3 (l. 622).** The covering step of the ‡ argument is spelled out: the curve x(α) is the boundary point with outer normal (sin α, cos α), regular and analytic near π/2, and it covers ∂M near (R, 0). This is A1's text plus the pointer "(Proposition 5.6(a))" for the single outer normal at (R, 0). It makes an implicit step explicit; the argument is unchanged.
+- **A1 O5 (l. 539):** merged into A2 R1b.
+- **A1 O6 (l. 610):** "The k − 1 identities left open by the jets are therefore".
+- **A1 O7 (l. 780):** "the moment ratio r_e of Proposition 5.6 is their curvature radius at the equator whenever the meridian is twice differentiable there".
+- **A1 O8 (l. 714):** "Since Y(τ) → 0 and the system is autonomous, …".
+- **A2 O1 (l. 165, 172, 731):** "proof of" in the remaining AK15 Lemma 5.2 locators. l. 165 and 172 are verbatim. At l. 731 the text reads "in substance in the proof of [AK15, Lemma 5.2]" (A2: "in substance the proof of"), for grammar.
+- **A2 O5 (l. 824):** "no. 1" in Alf10.
+
+Skipped:
+- **A1 O1, O2 and O4; A2 O3.** These are new mathematics, declined by the ruling. A1 O1 proves that the root condition fails for every k ≥ 12, A1 O2 proves the real-root statement for every k, and A1 O4 is the stronger ‡ statement for n = 4. A2 O3 drops "k ≤ 64" at l. 696, 704 and 716 by two new arguments.
+- **A2 O2.** This is a sentence on the paper audits' recount for k ≤ 64 at l. 726. It would add a claim about a check outside the verification passes, which are what decide the † status. Skipped.
+- **A2 O4.** This would extend the sentence on the paper audits at l. 174. A2 marks it as not required, and the sentence is true as it stands. What the version-2 audits checked that matters for a marker is now stated at l. 622.
+- **A2 O6.** These are the stale section numbers in `code/` docstrings. §8 says the audit scripts are included unchanged, and changing the docstrings would change no output.
+- **A1's minor points without text**, such as the overloaded u and w: not changed.
+
+### Layout
+
+- **The problem.** The first four-pass build after the edits logged two "Underfull \vbox (badness 10000) has occurred while
+  \output is active", on p. 5 and p. 24, the pages audit 1 called sensitive.
+  - amsart sets `\parskip` to 0 pt and its lists use `\itemsep` 0 pt. A page made only of text lines, such as p. 5 inside
+    §1.4 or p. 24 inside the §8 list, therefore has no stretchable glue.
+  - With `margin=1in` the text height is 650.43 pt, while 54 lines take 10 pt + 53 × 12 pt = 646 pt, so 4.43 pt cannot be
+    filled.
+  - The added lines (about 7 in §1, about 13 in all) moved the §1.5 heading from p. 5 to p. 6 and the end of the §8 list
+    from p. 24 to p. 25.
+  - A text-only fix would have needed about six lines cut from §1.4.
+- **The fix.** The preamble now loads `\usepackage[margin=1in,heightrounded]{geometry}` (l. 3).
+  - The option rounds the text height down to 646 pt, a whole number of lines, so a page of plain text needs no stretch.
+  - No text was changed for layout.
+  - Pages 1–3, 6–11, 15, 17–20 and 25 break as they do without the option. On pp. 4–5, 12–14, 16 and 21–24 the break moves
+    by about one line.
+  - The page count is unchanged.
+
+### Build report
+
+- **Build.** pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian). **Four passes** of `pdflatex -interaction=nonstopmode
+  -halt-on-error main.tex` ran in the fresh scratch directory `/tmp/bp5-v2r1-build2`, which held only a copy of `main.tex`.
+  Each pass exited with code 0. Only `main.pdf` was copied back.
+- **Log.** No LaTeX warnings, no undefined references or citations, no multiply defined labels and no missing characters.
+  **No overfull and no underfull boxes.** No "??" in the log or in the text of the PDF.
+- **Fonts and metadata.** All 25 fonts are embedded. pdfinfo gives Title "The fifth Busemann-Petty problem: faces of
+  solutions and bodies of revolution" and Author "Curated by Paata Ivanisvili", with Creator and Producer empty, and 25
+  pages. pdfTeX writes a creation date, so a rebuild changes the md5 of `main.pdf`.
+- **Fix check.** A scratch script in `/tmp` took every Old/New pair of both audits.
+  - Every required Old text is gone from `main.tex`.
+  - A1 R1–R7, A2 R1a, R2a and R2b, C1 and the first pair of C3 occur verbatim.
+  - A2 R1b, R1c, C2, the second pair of C3, C4 and C5 were merged or adapted as in the table above.
+  - The optional pairs that were not applied still have their Old texts.
+- **Proofreading.** The rendered text of every changed passage was read in the PDF (pdftotext), and pages 4–6 and 23–25 were
+  inspected as images.
+- **Formalities.**
+  - The author line, pdfauthor and the acknowledgment are unchanged.
+  - A case-insensitive scan for company, product and tool names and for e-mail addresses was run over `main.tex`, all 80
+    files in `code/` and this file. Its only hits are the acknowledgment (`main.tex` l. 820) and its quotation in the
+    version-1 record below.
+
+### For the confirmation round
+
+1. **The † split** at l. 161, 165, 685 and 708, and the extended † definition at l. 176. At l. 165, in particular, check "the
+   extension (†) to 124 ≤ n ≤ 130 rests on computations checked by the blind reconstruction only". The abstract states only
+   n ≤ 122.
+2. **The merged text at l. 176:** the R1c locator, R2a, R2b and the new † sentences.
+3. **l. 622.**
+   - A1 O3, with the added pointer to Proposition 5.6(a).
+   - The note "Both independent audits of the present version of this paper checked this argument", read next to the
+     unchanged ‡ definition at l. 174 ("not checked by any of the passes described here").
+4. **l. 539**, where A2 R1b and A1 O5 are merged ("for even n its proof refers to [Alf10, Proposition 8]").
+5. **The layout fix**, `heightrounded` in the preamble: the only change that is not a change of text.
+
+### Corrections to the version-2 record below
+
+- **Status line:** marked as audited and superseded.
+- **"Range" and flagged item 1.** Both said "The verdict says n ≤ 130". They now describe the record as corrected in commit
+  `9e7efddb`, and what revision 1 states.
+- **"Disclosure":** says what the blind reconstruction had in fact seen (A2 R2).
+- **"One-pass markers" and flagged items 2–3:** the † cases 124 ≤ n ≤ 130, and the paper audits' check of the ‡ step.
+- **F1 row:** "after Proposition 5.6 (l. 538)" is corrected to l. 539, with the revision-1 credit to the proof of
+  [AK15, Lemma 5.2].
+- **Abstract row:** notes n ≤ 122 since revision 1.
+
+---
+
 ## Version 2
 
-Status: **VERSION 2, written 2026-12-10 (06:47–07:35 UTC), not yet audited.** `main.tex` md5 `d78577e08b2bade4102091f9a07f11a4`,
+Status: **VERSION 2, written 2026-12-10 (06:47–07:35 UTC); audited by two independent paper audits, both PASS WITH FIXES
+(`AUDIT_paper_1_v2.md`, `AUDIT_paper_2_v2.md`); superseded by revision 1 above.** `main.tex` md5 `d78577e08b2bade4102091f9a07f11a4`,
 `main.pdf` md5 `9a99b874fb11c6ff9ea273e2f2ab295e`, **25 pp.**
 
 - **Base.** Made in place from FINAL version 1, revision 3 (`main.tex` md5 `471cf8a6421ac0978aec0d906917375f`, `main.pdf` md5
@@ -45,7 +197,7 @@ numbers. The new §5 comes after §4, so version-1 §§5–7 (numerical experime
 | place | change |
 |---|---|
 | preamble, l. 16 and 35 | New environment `lemmaM` ("Lemma M₆") and new marker `\onepass` (†, "checked by one pass only"). |
-| abstract, l. 52 | The second half now states the higher-dimensional results: r_e r_p = RZ for n ≥ 3; for even n = 2k+2 ≥ 6, k−1 free jet parameters, so the ℝ⁴ argument cannot close; analytic solutions are determined by R, Z and k−1 moments; Radon meridians give ellipsoids in every n ≥ 3 if twice differentiable at the equator, and in every even n ≤ 130 with no regularity. |
+| abstract, l. 52 | The second half now states the higher-dimensional results: r_e r_p = RZ for n ≥ 3; for even n = 2k+2 ≥ 6, k−1 free jet parameters, so the ℝ⁴ argument cannot close; analytic solutions are determined by R, Z and k−1 moments; Radon meridians give ellipsoids in every n ≥ 3 if twice differentiable at the equator, and in every even n ≤ 130 with no regularity (n ≤ 122 since revision 1). |
 | §1.2, l. 88 | Adds [AK15, Lemma 5.2 and Theorem 5.4] for n ≥ 5, the classical inversion formula [Gar06, Cor. C.2.11], [Alf10, (8)], and the regularity [Alf10, Prop. 8]. |
 | §1.3, l. 120 | Lemma 3.5 is introduced as following "by the classical inversion formula for the section function". |
 | §1.3, l. 133 | After Theorem C: "for even n ≥ 6 it cannot close (Theorem E(b) below)". |
@@ -70,7 +222,7 @@ numbers. The new §5 comes after §4, so version-1 §§5–7 (numerical experime
 
 | fix | where it is applied |
 |---|---|
-| F1 (serious, attribution) | AK15 Lemma 5.2 and Theorem 5.4 are credited for r_e and strict convexity when n ≥ 5: §1.2 l. 88, §1.3 l. 165, §1.4 l. 168, 172 and 176, the proof of Theorem B (l. 348), after Proposition 5.6 (l. 538), and Remark 5.25 (l. 731). |
+| F1 (serious, attribution) | AK15 Lemma 5.2 and Theorem 5.4 are credited for r_e and strict convexity when n ≥ 5: §1.2 l. 88, §1.3 l. 165, §1.4 l. 168, 172 and 176, the proof of Theorem B (l. 348), after Proposition 5.6 (l. 539), and Remark 5.25 (l. 731). Revision 1: the second derivative is credited to the proof of [AK15, Lemma 5.2], for odd n, and the lemma itself to C² regularity (audit 2, R1). |
 | F2 (moderate) | Theorem 5.23: Perron's theorem replaced by the chain [CL55, Ch. 13, Theorem 4.1 with (4.12), Theorem 4.3, Theorem 4.5], with the hypotheses checked in the proof (l. 711–721). Remark 5.24 uses Theorems 4.1 and 4.2 for the C¹ manifold S when n ≤ 24. |
 | F3 (moderate, attribution) | Proposition 5.4 and §1.4: the inversion formula is [Gar06, Cor. C.2.11], [Alf10, (8)], the regularity is [Alf10, Prop. 8], and Lemma 5.3 is called classical. |
 | F4 | Converse in Proposition 5.4 without the factor (k−1)!: D_k[I_k − C′s^{2k−1}/H] = 0 (l. 502). |
@@ -90,8 +242,11 @@ numbers. The new §5 comes after §4, so version-1 §§5–7 (numerical experime
 
 The coordinator recorded: R1–R5 reconstructed, none false, no extra hypothesis, no constant differs.
 
-- **Range.** The brief asks for the range both passes support, with a statement of which pass checked what. The verdict
-  says n ≤ 130, and the paper states n ≤ 130 in Theorems E(d) and 5.23, with the provenance in §1.4 l. 176 and Remark 5.24:
+- **Range.** The brief asks for the range both passes support, with a statement of which pass checked what. When version 2
+  was written the verdict said n ≤ 130, and version 2 stated n ≤ 130 in Theorems E(d) and 5.23, with the provenance in §1.4
+  l. 176 and Remark 5.24. The coordinator's correction of the verdict (`AUDIT.md`, 2026-12-10 00:43 PT, commit `9e7efddb`)
+  puts the VERIFIED range at even n ≤ 122, with 124 ≤ n ≤ 130 checked by one verification pass (blind) only. Revision 1
+  (above) states n ≤ 122 unmarked and 124 ≤ n ≤ 130 with †. The facts behind both:
   - k ≤ 60 (n ≤ 122) was checked by both passes;
   - 61 ≤ k ≤ 64 was checked by the blind reconstruction (R4, k ≤ 64), and by the hostile audit's program, rerun for this
     paper with k ≤ 64.
@@ -102,9 +257,12 @@ The coordinator recorded: R1–R5 reconstructed, none false, no extra hypothesis
 - **Numerics in §6.7.** Its non-elliptic Radon curve, which misses (BP5) by 4–12 % for n = 3..8, and its stable-manifold numerics
   for k = 2, 3, 4.
 - **Jets.** Its symbolic check of Theorem 5.10 for n = 6, 8, 10 (§1.4, §6.7).
-- **Disclosure.** Its independence caveat is stated in §1.4: it saw the claim names and ranges, but no proofs.
+- **Disclosure.** Its independence caveat is stated in §1.4. Version 2 said that it saw the claim names and ranges, but no
+  proofs. In fact it had seen the full statements with their ranges, an optional hint for R3, the outline of the argument for
+  R4 and the reference [CL55] (`blind_statements_B.md`), and revision 1 says so (audit 2, R2).
 - **One-pass markers.** Results that R1–R5 do not cover are marked † as checked by the hostile audit only: Theorem E(c),
-  Corollary 5.11, Remark 5.12, Theorem 5.14 and Remark 5.15.
+  Corollary 5.11, Remark 5.12, Theorem 5.14 and Remark 5.15. Revision 1 also marks with † the cases 124 ≤ n ≤ 130 of
+  Theorems E(d) and 5.23, which only the blind reconstruction checked (audit 1, R1–R3).
 
 ### Code
 
@@ -187,18 +345,23 @@ are "(second pass)" (`code_B/`), "(second-pass hostile audit)" (`code_hostile_B/
 
 ### Items flagged for the paper auditors
 
-1. **Range n ≤ 130.** The verdict says n ≤ 130, and so does the paper.
+1. **Range n ≤ 130.** When version 2 was written the verdict said n ≤ 130, and so did the paper. Since then the coordinator's
+   correction (`AUDIT.md`, 2026-12-10 00:43 PT, commit `9e7efddb`) puts the VERIFIED range at even n ≤ 122, with
+   124 ≤ n ≤ 130 checked by the blind reconstruction only; revision 1 states n ≤ 122 unmarked and 124 ≤ n ≤ 130 with †.
    - For k ≤ 60 (n ≤ 122) both second-pass checks did the root computations.
    - For 61 ≤ k ≤ 64 they come from the blind reconstruction and from a rerun of the hostile program for this paper
      (`roots_check_k64.txt`), not from the hostile audit itself.
    - This is disclosed in §1.4 (l. 176) and Remark 5.24.
    - If the auditors prefer the range checked within both passes, n ≤ 122, the bound has to change in: the abstract (l. 52),
      Theorem E(d) (l. 161), l. 165, l. 176, the paragraph after Theorem 5.19 (l. 685), Proposition 5.20 (l. 696, "k ≤ 64"),
-     Theorem 5.23 (l. 708), its proof (l. 716) and Remark 5.24 (l. 724, 726).
+     Theorem 5.23 (l. 708), its proof (l. 716) and Remark 5.24 (l. 724, 726). Revision 1 changed l. 52, 161, 165, 176, 685,
+     708 and 724; at l. 696, 716 and 726 "k ≤ 64" describes the computations and stays.
 2. **One-pass items (†).** Theorem E(c), Corollary 5.11, Remark 5.12, Theorem 5.14 and Remark 5.15 were checked by the hostile
-   audit only. The verdict lists the analytic statement as VERIFIED.
+   audit only. The verdict lists the analytic statement as VERIFIED. Revision 1 adds the cases 124 ≤ n ≤ 130 of Theorems E(d)
+   and 5.23 (blind reconstruction only).
 3. **‡ argument.** The smoothness step in the proof of Theorem 5.14 (l. 622: curvature radius h + h″ at the endpoints) was
-   written for this paper and has not been checked by any pass.
+   written for this paper and has not been checked by any pass. Both version-2 paper audits checked it; revision 1 keeps ‡
+   and says so at l. 622.
 4. **Citations added for this paper.**
    - [Whi43] is cited in the proof of Theorem 5.10 for the fact that an even C^∞ function of y is a C^∞ function of y².
    - The bibliographic data of Whi43 and CL55 come from memory and were not checked against the sources.

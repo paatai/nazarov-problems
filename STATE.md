@@ -1579,6 +1579,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper v2 audit 2 (00:51 PT): PASS WITH FIXES (AK15 Lemma 5.2 states only C², the equatorial second derivative is in its proof for odd n — 'in substance';
   wording of the blind's independence; scope n ≤ 122 with 124–130 one-pass). Smoothness step of Thm 5.14 correct. Rulings: merge audit 1's † split with audit 2's
   C1–C5; keep ‡ on the smoothness step with a note that both paper audits checked it; record annotated on AK15. Revision 1 by the v2 writer (resumed).
+  Revision 1 of v2 done (01:08 PT): all required fixes merged; 25 pp., clean (heightrounded geometry option for two underfull pages); main.tex 850fe146…, main.pdf
+  0901e3de…. Source + STATUS committed (PDF held back). Confirmation requests sent to both v2 auditors.
 - uncentered-maximal-dimension (N029) constructor B (bc-c6211ae1…): the fractional tiling lemma FPL in ℝ² (or a class beyond Trotter's Thms 1–2), a
   structured LP on Trotter's set (cover or dual certificate), n ≥ 3.
   Constructor B done (16:01 PT; unaudited): **FPL_(2,1) is FALSE** [computer-assisted; exact integer dual certificate on V_* = 128×128 square minus two unit holes
