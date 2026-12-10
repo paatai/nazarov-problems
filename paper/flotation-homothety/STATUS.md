@@ -1,3 +1,14 @@
+## Version 4, revision 1 (coordinator, 2026-12-10 12:09 UTC) — awaiting confirmation by both v4 auditors
+
+Both v4 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v4.md`: fixes 1a, 1b, 2, 3a–3c; audit 2 `AUDIT_paper_2_v4.md`: R1–R7); no mathematical error.
+Revision 1 = 11 exact replacements (each Old occurred once), merging both audits: Lemma 6.4 rounding caveat for both λ₀ (audit 1 1a = audit 2 R6; audit 1's
+wording); Table 2 caption (audit 1 1b = audit 2 R7; audit 1's wording, with the C_A′ ≤ 100.7514 example and Γ₃, γ₃, γ₂ unaffected); §1.8 blind bullet (audit 1 fix 2:
+the order λ cannot be improved to λ²; Prop. 6.8 for λ₀ = 2/5 with Γ₃ = 2.58·10⁻⁴); markers after Problem 7.6 (audit 1 3a–3c); abstract, §1.4 and §1.8 now say
+that (T1) and (T2b) of Remark 7.7 were only sketched (audit 2 R1–R3); the quadratic-level obstruction is described as heuristic in §1.4 and at the opening of
+Section 6 (audit 2 R4–R5). STATUS: the description of hostile fix m1 corrected (the hostile called the linearisation, not the quadratic part, 'only C¹').
+`main.tex` md5 `a78f135889d70d07a6a28940eb13450e`; `main.pdf` md5 `27c3f5808cfad4a59069230fea7f9b96`, **37 pages**; four pdflatex passes in
+`/tmp/flot_v4_rev1_120853`: 0 errors, 0 warnings, 0 overfull or underfull boxes, no undefined references, no '??'.
+
 # Status — paper/flotation-homothety
 
 # Version 4
@@ -135,7 +146,7 @@ checked by neither; [numerical] numerical evidence only. They are used only in t
 ## Version 4: hostile-audit fixes (`audit_hostile_D.md`), all applied
 - m1: Φ₀(K) = F is C³ when h ∈ C³ (Lemma D.2's corollary said only C²). Applied in the (†) paragraph after Lemma 6.1
   and in the sentence after Problem 7.6. **Correction:** the audit's suggested text says L₀f = f + (f + f″)(· + π/2)
-  and that the quadratic part is "only C¹"; by Lemma 5.4(c), L₀f = f + f(· + π/2). Only the correct part was used:
+  and that this linearisation is "only C¹"; by Lemma 5.4(c), L₀f = f + f(· + π/2), which is C³ (the audit's remark on the quadratic part, whose third derivative contains f′f⁗, is right and was used). Only the correct part was used:
   F ∈ C³, and the quadratic part f·f(· + π/2) − ½f′(· + π/2)² has a third derivative containing (f′f⁗)(· + π/2), so
   it is not tame in C³.
 - m2: the three bounds for Γ′ in the proof of Theorem 1.8 are rounded up (4.49·10⁻⁵, 7.87·10⁻⁴, 1.23·10⁻³; the

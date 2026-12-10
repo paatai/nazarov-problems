@@ -1,0 +1,108 @@
+================================================================================================
+lambda_0 = 2/5
+  S_- in [0.9102769, 0.9102769]  xi0 <= 1.339196  xi1 <= 3.395341  C_E2 <= 1.266094  C_* <= 0.606893  C_S <= 7.827255  M4B <= 18.50298
+  F_- = 0.980100  F_+ <= 1.020150  Q_- >= 0.904744  Q_+ <= 1.105227
+  Lemma 6.3: w0 <= 2.605717
+  xi3' (400 cells, as in the paper): sup|g_P| <= 4.224456, sup|g_P1| <= 1.501068, sup|g_alpha| <= 9.288376; xi3' <= 15.9294266
+     from the printed (rounded) entries ('4.2245', '1.5011', '9.2884'): xi3' in [15.9295283, 15.9295283]
+  xi3' (2000 x 4 x 4 cells): 4.162358, 1.501068, 9.143872; xi3' <= 15.7085802
+  Lemma 6.4: C_E3' <= 1.634731   C_E4' <= 1.702257
+  Prop 6.7 chain: A1 <= 10.23689  E1 <= 1.78420  dmax <= 0.00325  k3 <= 4.02281  A2 <= 5.27915  A3 <= 8.80350  A4 <= 12.87164  CA <= 100.74961
+  Prop 6.7 chain from the printed C_E3' = 1.6348, C_E4' = 1.7023: C_A' <= 100.7514
+  [OK] lambda0=2/5: Table 2 entries A1',E1',A2',A3',A4' (unrounded chain) <= printed 10.2369, 1.7842, 5.2792, 8.8036, 12.8717
+  C_S (rounded 7.8273) x A4' (rounded 12.8717) = 100.75066
+  [OK] lambda0=2/5: w0 <= 2.6058
+  [OK] lambda0=2/5: C_E3' <= 1.6348
+  [OK] lambda0=2/5: C_E4' <= 1.7023
+  [OK] lambda0=2/5: C_A' (unrounded chain) <= 100.75
+  INFO lambda0=2/5: chain from the printed C_E3', C_E4' gives C_A' <= 100.7514 (ABOVE the printed 100.75)
+  [OK] lambda0=2/5: C_A' Gamma_3 = 100.75*2.58e-4 < c0' = 0.026
+  [OK] lambda0=2/5: Gamma_3 lambda_0 < eta_0
+  [OK] xi3' (400 cells) <= 15.9295
+  Lemma 6.5: c~ = 0.635647, 0.566350, 0.056680; e~ = 0.130168, 0.349898, 0.976930, 0.862919
+  Prop 6.7 chain with Lemma 6.5 constants: A1' <= 5.8849, E1' <= 0.7017, A4' <= 9.2398, C_A' <= 72.3223
+  [OK] lambda0=2/5: max c~ <= 0.6357
+  [OK] lambda0=2/5: max e~ <= 0.9770
+  [OK] lambda0=2/5: C_A' (Lemma 6.5) <= 72.33
+  [OK] 72.33 * 3.5e-4 < 0.026
+================================================================================================
+lambda_0 = 1/2
+  S_- in [0.8571902, 0.8571902]  xi0 <= 1.603737  xi1 <= 5.045242  C_E2 <= 1.684339  C_* <= 0.606893  C_S <= 7.827255  M4B <= 33.96473
+  F_- = 0.980100  F_+ <= 1.020150  Q_- >= 0.904744  Q_+ <= 1.105227
+  Lemma 6.3: w0 <= 3.045097
+  xi3' (400 cells, as in the paper): sup|g_P| <= 7.078199, sup|g_P1| <= 1.908911, sup|g_alpha| <= 16.287710; xi3' <= 27.9883896
+     from the printed (rounded) entries ('7.0782', '1.9090', '16.2878'): xi3' in [27.9885843, 27.9885843]
+  xi3' (2000 x 4 x 4 cells): 6.973862, 1.908911, 16.031646; xi3' <= 27.5853275
+  Lemma 6.4: C_E3' <= 2.002639   C_E4' <= 3.163399
+  Prop 6.7 chain: A1 <= 19.03205  E1 <= 2.19536  dmax <= 0.00675  k3 <= 4.04761  A2 <= 8.03273  A3 <= 15.42168  A4 <= 22.30422  CA <= 174.58083
+  Prop 6.7 chain from the printed C_E3' = 2.0027, C_E4' = 3.1634: C_A' <= 174.5812
+  [OK] lambda0=1/2: Table 2 entries A1',E1',A2',A3',A4' (unrounded chain) <= printed 19.0321, 2.1954, 8.0328, 15.4217, 22.3043
+  C_S (rounded 7.8273) x A4' (rounded 22.3043) = 174.58245
+  [OK] lambda0=1/2: w0 <= 3.0451
+  [OK] lambda0=1/2: C_E3' <= 2.0027
+  [OK] lambda0=1/2: C_E4' <= 3.1634
+  [OK] lambda0=1/2: C_A' (unrounded chain) <= 174.59
+  INFO lambda0=1/2: chain from the printed C_E3', C_E4' gives C_A' <= 174.5812 (below the printed 174.59)
+  [OK] lambda0=1/2: C_A' Gamma_3 = 174.59*1.244e-4 < c0' = 0.02173
+  [OK] lambda0=1/2: Gamma_3 lambda_0 < eta_0
+  [OK] xi3' (400 cells) <= 27.9884
+  Lemma 6.5: c~ = 0.717792, 0.847629, 0.074490; e~ = 0.165535, 0.587800, 1.742210, 1.671332
+  Prop 6.7 chain with Lemma 6.5 constants: A1' <= 10.5049, E1' <= 0.9440, A4' <= 15.7362, C_A' <= 123.1714
+  [OK] lambda0=1/2: max c~ <= 0.8477
+  [OK] lambda0=1/2: max e~ <= 1.7423
+  [OK] lambda0=1/2: C_A' (Lemma 6.5) <= 123.18
+  blind lambda0=1/2: c0'/C_A' >= 1.764208e-04 (implies Gamma_3 = 1.244e-4)
+================================================================================================
+  C_2(0.01) <= 46.49254  (s = 1.73, W_s <= 0.1764); claimed 46.50
+  [OK] C_2(0.01) <= 46.50
+  C_3(0.01) <= 122.23718  (s = 2.284, W_s <= 0.2995); claimed 122.24
+  [OK] C_3(0.01) <= 122.24
+  C_2(1.9e-5) <= 41.38348  (s = 1.79, W_s <= 0.0004); claimed 41.384
+  [OK] C_2(1.9e-5) <= 41.384
+  C_3(6e-7) <= 102.77188  (s = 2.48, W_s <= 0.0000); claimed 102.772
+  [OK] C_3(6e-7) <= 102.772
+  C_4(0.01) <= 357.57273  (s = 2.65, W_s <= 0.4288); claimed 357.6
+  [OK] C_4(0.01) <= 357.6
+  C_2(eta) at eta = 5e-3, 1e-3, 1e-5, 1e-8 (s = 1.73): 43.7678, 41.8604, 41.4203, 41.4159
+  [OK] C_2(eta) <= C_2(0.01) at the sampled eta
+  C_3(eta) at eta = 5e-3, 1e-3, 1e-5, 1e-8 (s = 2.284): 111.7235, 105.2100, 103.7866, 103.7726
+  [OK] C_3(eta) <= C_3(0.01) at the sampled eta
+================================================================================================
+  [OK] (a): gamma eps^1 <= eta* = 0.01
+  [OK] (a): Gamma' = 4.482133e-05 <= printed 4.49e-5
+  [OK] (a): pi (R/r)^2 eps = 0.3491285 <= printed 0.34913 <= lambda_0
+  [OK] (a): C3 gamma = 4.033920e-04 <= 4.0340e-4; (pi/2)(r/R)^2 Gamma3 = 4.0519267e-04 >= 4.0519e-4
+  [OK] (a): Gamma' <= eta_0 and eta* <= 0.01
+  [OK] (a) dagger: gamma eps^1 <= eta* = 6e-7
+  [OK] (a) dagger: Gamma' = 6.052129e-05 <= printed 6.2e-5
+  [OK] (a) dagger: pi (R/r)^2 eps = 0.3491524 <= printed 0.34916 <= lambda_0
+  [OK] (a) dagger: C3 gamma (2/pi)(R/r)^2 = 3.4684745e-04 <= 3.4685e-4 < Gamma3
+  [OK] (a) dagger: Gamma' <= eta_0 and eta* <= 0.01
+  [OK] (b): gamma eps^2 <= eta* = 0.01
+  [OK] (b): Gamma' = 7.864815e-04 <= printed 7.87e-4
+  [OK] (b): pi (R/r)^2 eps = 0.3501664 <= printed 0.35017 <= lambda_0
+  [OK] (b): C2 gamma = 6.370500e-02 (exact) <= 6.3705e-2; (pi^2/4)(r/R)^4 c0' = 6.3749794e-02 >= 6.3749e-2
+  [OK] (b): Gamma' <= eta_0 and eta* <= 0.01
+  [OK] (b) dagger: gamma eps^2 <= eta* = 1.9e-5
+  [OK] (b) dagger: Gamma' = 7.663704e-04 <= printed 7.9e-4
+  [OK] (b) dagger: pi (R/r)^2 eps = 0.3501706 <= printed 0.35018 <= lambda_0
+  [OK] (b) dagger: C2 gamma (4/pi^2)(R/r)^4 = 2.5317960e-02 <= 0.025318 < c0'
+  [OK] (b) dagger: Gamma' <= eta_0 and eta* <= 0.01
+  [OK] (c) C3: gamma eps^1 <= eta* = 0.01
+  [OK] (c) C3: Gamma' = 2.954296e-05 <= printed 2.96e-5
+  [OK] (c) C3: pi (R/r)^2 eps = 0.4775786 <= printed 0.47758 <= lambda_0
+  [OK] (c) C3: C3 gamma = 1.943616e-04 <= 1.9437e-4; (pi/2)(r/R)^2 Gamma3 = 1.9538393e-04 >= 1.9538e-4
+  [OK] (c) C3: Gamma' <= eta_0 and eta* <= 0.01
+  [OK] (c) C2: gamma eps^2 <= eta* = 0.01
+  [OK] (c) C2: Gamma' = 1.224743e-03 <= printed 1.23e-3
+  [OK] (c) C2: pi (R/r)^2 eps = 0.4798773 <= printed 0.47988 <= lambda_0
+  [OK] (c) C2: C2 gamma = 5.301000e-02 (exact) <= 5.3010e-2; (pi^2/4)(r/R)^4 c0' = 5.3091625e-02 >= 5.3091e-2
+  [OK] (c) C2: Gamma' <= eta_0 and eta* <= 0.01
+================================================================================================
+  Prop 6.6: 1/(2*3.6*1.14258) >= 0.121557; n_k lower bound >= 1.333182; second limit >= 0.013917
+  [OK] Prop 6.6: first bound > 0.1215
+  [OK] Prop 6.6: n_k > 1.3331
+  [OK] Prop 6.6: second bound > 0.0139
+  (a) radius > (b) radius iff 1/2-D < 3.3e-6/1.37e-3 = 2.4088e-03
+================================================================================================
+63 checks, 0 failed

@@ -1,0 +1,15 @@
+main.tex md5: 21a9479bf3dfbb3d61e4827e45dfe361
+R1: Old occurs 1 time(s) in main.tex; New occurs 0 time(s)
+R2: Old occurs 1 time(s) in main.tex; New occurs 0 time(s)
+R3: Old occurs 1 time(s) in main.tex; New occurs 0 time(s)
+R4: Old occurs 1 time(s) in main.tex; New occurs 0 time(s)
+R5: Old occurs 1 time(s) in main.tex; New occurs 0 time(s)
+R6: Old occurs 1 time(s) in main.tex; New occurs 0 time(s)
+R7: Old occurs 1 time(s) in main.tex; New occurs 0 time(s)
+O1: Old occurs 1 time(s) in main.tex; New occurs 0 time(s)
+O2: Old occurs 1 time(s) in main.tex; New occurs 0 time(s)
+O3: Old occurs 1 time(s) in main.tex; New occurs 0 time(s)
+O4: Old occurs 1 time(s) in main.tex; New occurs 0 time(s)
+O5: Old occurs 1 time(s) in main.tex; New occurs 0 time(s)
+all Old strings unique and non-overlapping (required, then optional): True
+patched copy (required fixes only): /tmp/a2v4_fix/main.tex md5 5e74e564d458c99337bbe25b4a583cbd

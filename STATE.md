@@ -1756,6 +1756,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N123 paper v4 audit 1 (04:06 PT): PASS WITH FIXES (math of Thm 1.8 and §6 correct; own interval script 55 checks, 0 failed; flagged items: m1 writer right,
   six loosened bounds hold, ξ₃′ ≤ 15.9295 true; reruns byte-identical; [Sh] a recorded lecture); fixes: rounding caveat for both λ₀ (Lemma 6.4, Table 2 caption),
   §1.8 blind bullet (order λ sharp; Prop. 6.8 with Γ₃), markers after Problem 7.6; STATUS misquotes hostile m1. Awaiting audit 2.
+  N123 paper v4 audit 2 (04:08 PT): PASS WITH FIXES (own interval arithmetic 63 checks, 0 failed; §6 proofs by hand); R1–R3 (T1), (T2b) only sketched — say so
+  in abstract, §1.4, §1.8; R4–R5 obstruction heuristic; R6–R7 rounding (= audit 1). Revision 1 by the coordinator (04:09 PT; 11 replacements merging both audits
+  + STATUS m1 wording; 37 pp.; md5 a78f1358… / 27c3f580…; clean build); confirmations requested.
 - Audits: triangle-dissection (N230) hostile A (bc-0a988a7c…) and blind A (bc-55d838c8…; blind_statements_A.md R1–R6); AUDIT.md created.
 - Tier B launched (03:58 PT; load ~5 from the N230 SAT audits): bilipschitz-factorization (N082) B (bc-fd351d18…; local scale factor λ_δ ≥ c₀ ⟹ prob:lip
   negative); uncentered-maximal-dimension (N029) C (bc-4ea3629e…; dimension-free covering constant or a growing lower bound); dilation-transport (N105) C

@@ -1,0 +1,9 @@
+Lemma 6.2(a): Y + 1 = -U/(P S^3): True
+Lemma 6.2(b): d_u^3 b = -(P1 S + 3 P C)/(P^3 S^5): True
+Lemma 6.2(b): W formula: True;  W at the disc (P=1, P1=U=V=0): 0
+Lemma 6.5(a),(b): d_u Z = 1/(P S^3): True; d_theta Z = -U/(P S^3): True; d_theta^2 Z formula: True
+Lemma 6.4 proof: partial derivatives of g: d_P True, d_P1 True, d_alpha True
+Lemma 6.1 (i)-(iii) residuals at theta=0.37, u=0.23: -1.23e-17, -1.26e-17, -9.95e-19, 2.38e-17
+Lemma 6.1(iv): Phi_lambda' by finite differences -3.980390006456e-02, formula -3.980390006456e-02, diff 1.86e-17
+Lemma 6.2(d): M' by finite differences 7.5402606457e-03, formula 7.5402606553e-03, relative diff 1.27e-09
+symbolic checks all true: True
