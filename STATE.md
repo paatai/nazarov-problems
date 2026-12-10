@@ -1729,6 +1729,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N205 constructor B done (03:58 PT; unaudited): Problem prob:gauss answered positively — (G) for all n and p ∈ [2 − 10⁻⁶, 2) (Ehrhard rearrangement reduces to
   1D nondecreasing; explicit perturbative 1D theorem; gain 1 − 0.00285δ near p = 2); numerical threshold p_* ≈ 1.1156. Hostile B (bc-2c0065e6…) and blind B
   (bc-2a077d0a…) launched (04:05 PT).
+  N213 constructor B done (04:04 PT; unaudited): power trick — prob:L1 (hence prob:sym) at p ∈ {6, 10, 14, …}; transfer q → mq (m odd), so p ∈ (1, 3] is the
+  whole problem; top tails d > (1 − 2/p)n; localization lemma; open: local discrete Freud inequality (L2)_p. Hostile B (bc-9a06dd92…) and blind B (bc-eecd1b9a…)
+  launched (04:10 PT).
   N123 constructor E done (03:44 PT; unaudited): (T2a′), (T1), (T2b) all proved ⟹ Theorem D.12, uniform C³ local rigidity for D ∈ (7/18, ½) (neighbourhood
   1.87·10⁻⁹ in C³, independent of D); key identity Φ_λ′ = ½ℓh′ + [R(τ⁺) − R(τ⁻)]/(4λ), R = h² + h′²; constants interval-certified. Hostile E (bc-a86d351b…) and blind E (bc-bad606f5…) launched (03:50 PT).
 - Paper writers: bm-energy-real-variable (N151) v1 (bc-3a556133…; new paper); flotation-homothety (N123) v4 (bc-512719f4…; fourth pass).

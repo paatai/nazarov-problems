@@ -56,3 +56,16 @@ statement new, technique EI's; §2 KNOWN / KNOWN IN SUBSTANCE; p = 6 certificate
   and the constant-one form fails with the degree-one rate 10/26.
 Apply M1–M6. **N213 → PARTIAL (modest).** The conjecture, its weak form and the constant-one form remain open for every p ≠ 2; the smallest missing lemma is
 ‖Δg‖_p ≤ (1−c)n‖g‖_p for deg g ≤ εn (equivalent to the conjecture for d ≥ (1−ε)n). Paper: `paper/heat-smoothing-real/` (version 1).
+
+## Second pass (constructor B, finished 2026-12-10 04:04 PT; `constructor_B.md`, 356 lines, md5 b4609873e896a6004eb96dfd06a7b693) — UNAUDITED
+Claims: **Theorem 2.3 (power trick)**: for p = 2m, m odd, every real or complex g of degree ≤ k on {−1,1}^n: Σ_i‖D_ig‖_p^p ≤ min{mk, n}‖g‖_p^p (Lemma 2.1
+|a^m − b^m| ≥ 2^{1−m}|a − b|^m and deg g^m ≤ mk); **Corollary 2.4: Problem prob:L1 (hence prob:sym) at p ∈ {6, 10, 14, …}**, any ε < 2/p, c = 1 − (pε/2)^{1/p};
+Corollary 3.1: (W), (C1), (C2) for real tails of level d > (1 − 2/p)n at these p; **Proposition 3.2 (transfer)**: prob:L1 / prob:sym at q ⟹ at mq for every odd m
+(Clarkson), so (1, 3] suffices; Lemma 7.1 (localization of the L^p mass of degree-k polynomials to |Σx_i| ≲ √(kn)); Proposition 4.2 (Conjecture 4.1 ⟹ (W), (C1)).
+[numerical] Conjecture 4.1 (Σ_i‖D_ig‖_p^p ≤ k‖g‖_p^p, p ≥ 2); symmetric ratios scale as 0.61√(k/n). Open: the local discrete Freud inequality (L2)_p for p ∈ (1, 3].
+Novelty only checked by two quick searches (closest: the L^∞ version of Filmus–Hatami–Keller–Lifshitz 2016).
+
+## Launched (2026-12-10 04:10 PT)
+- Hostile audit B (bc-9a06dd92…) → `audit_hostile_B.md` (code in `code_hostile_B/`).
+- Blind reconstruction B, level 1 (`blind_statements_B.md`: R1 power trick, R2 prob:L1 at p ∈ 4ℕ+2, R3 top tails, R4 transfer, R5 localization; bc-eecd1b9a…)
+  → `blind_reconstruction_B.md` (code in `code_blind_B/`).

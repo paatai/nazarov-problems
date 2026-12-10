@@ -1,0 +1,15 @@
+n=6 p=2.5 k=1: max sum_i||D_i g||_p^p/(k||g||_p^p) = 1.00000
+n=6 p=2.5 k=2: max sum_i||D_i g||_p^p/(k||g||_p^p) = 1.00000
+n=6 p=2.5 k=3: max sum_i||D_i g||_p^p/(k||g||_p^p) = 1.00000
+n=6 p=2.5 k=4: max sum_i||D_i g||_p^p/(k||g||_p^p) = 0.98647
+n=6 p=2.5 k=5: max sum_i||D_i g||_p^p/(k||g||_p^p) = 1.00000
+n=6 p=4.0 k=1: max sum_i||D_i g||_p^p/(k||g||_p^p) = 1.00000
+n=6 p=4.0 k=2: max sum_i||D_i g||_p^p/(k||g||_p^p) = 1.00000
+n=6 p=4.0 k=3: max sum_i||D_i g||_p^p/(k||g||_p^p) = 0.96445
+n=6 p=4.0 k=4: max sum_i||D_i g||_p^p/(k||g||_p^p) = 0.95401
+n=6 p=4.0 k=5: max sum_i||D_i g||_p^p/(k||g||_p^p) = 0.94616
+n=6 p=6.0 k=1: max sum_i||D_i g||_p^p/(k||g||_p^p) = 1.00000
+n=6 p=6.0 k=2: max sum_i||D_i g||_p^p/(k||g||_p^p) = 1.00000
+n=6 p=6.0 k=3: max sum_i||D_i g||_p^p/(k||g||_p^p) = 0.95984
+n=6 p=6.0 k=4: max sum_i||D_i g||_p^p/(k||g||_p^p) = 0.91320
+n=6 p=6.0 k=5: max sum_i||D_i g||_p^p/(k||g||_p^p) = 0.92373
