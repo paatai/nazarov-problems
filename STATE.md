@@ -1488,6 +1488,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   nine scripts reproduce). Fixes: abstract — add (F3) for touching Moran sets and 'uniformly separated' for the whole-span claim; open problem 2 — when all
   linear parts are ±id the proofs already cover every kernel of the span; open problem 3 — OSC already suffices for Thm G (J. Wang 1997, cite); verification
   list — only Thm E's unboundedness fully reconstructed and audited. Awaiting audit 1.
+  Paper audit 1 v2 (16:46 PT, bc-eb662fb6…): PASS WITH FIXES; no math error except a small gap in Thm G (F7: factor 1/min π_v missing). Fixes: F1–F2 abstract and
+  intro overstate scope (touching Moran sets need (F3) — explicit counterexample; graph-directed sets need separation; whole span only for uniformly separated);
+  F3–F4 first blind C not audited; Thm A for infinite G and Thm E's a.e. divergence / pure unrectifiability not fully checked; F5 cite Wang 1997 (GD OSC ⟹
+  SOSC); F6 rotation-free Moran sets already get the whole span; F8 §7.1 'first part' of Thm A. Revision 1 sent to the v2 writer (bc-160f7ea4…).
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

@@ -1,0 +1,34 @@
+== hostile check of constructor C section 10: exact moments + multipole (mp.dps=40, N=70, q0=0.4)
+-- T4: barycentre c = 5.833333333e-1+3.333333333e-1i, M_{2,0} = 1.250000000e-2+1.000000000e-1i, M_{1,1} = 2.125000000e-1+0.0i, R_E <= 0.8858454844
+T4 w=1     x_w=3.333333333e-1+3.333333333e-1i cells=   6 Phi_K=-6.18666336186e-1-3.99614496640e-1i (trunc<=1.9e-30) Phi_C=-7.55096292759e-2-6.50494459413e-1i (trunc<=1.9e-32)  |diff vs constructor|=4.2e-11
+T4 w=10    x_w=2.666666667e-1+2.666666667e-1i cells=  15 Phi_K=-1.16326089135+2.61089210887e-1i (trunc<=4.9e-28) Phi_C=-5.91114892902e-1-7.25852874310e-1i (trunc<=4.8e-30)  |diff vs constructor|=5.6e-11
+T4 w=12    x_w=4.666666667e-1+4.666666667e-1i cells=   9 Phi_K=-3.86886606434e-1-2.17971630147e-1i (trunc<=1.3e-27) Phi_C=5.44143009024e-2-1.14338839721i (trunc<=1.3e-29)  |diff vs constructor|=6.3e-11
+T4 w=13    x_w=4.666666667e-1+2.666666667e-1i cells=  15 Phi_K=6.60559309350e-1-7.37605193206e-1i (trunc<=7.2e-35) Phi_C=6.61725116420e-1+3.11114867285e-1i (trunc<=7.6e-37)  |diff vs constructor|=5.0e-11
+T4 w=110   x_w=3.174603175e-1+3.174603175e-1i cells=  21 Phi_K=-1.82078440740-1.28387852894e-1i (trunc<=2.8e-28) Phi_C=-6.87372528464e-1-1.35928468656i (trunc<=2.8e-30)  |diff vs constructor|=7.5e-12
+T4 w=101   x_w=2.698412698e-1+2.698412698e-1i cells=  21 Phi_K=-1.82078440740-1.28387852894e-1i (trunc<=2.8e-28) Phi_C=-6.87372528464e-1-1.35928468656i (trunc<=2.8e-30)  |diff vs constructor|=7.5e-12
+T4 w=132   x_w=4.920634921e-1+3.015873016e-1i cells=  15 Phi_K=3.82591414875e-1-1.16591798548i (trunc<=6.5e-29) Phi_C=1.02779980953-6.08154013622e-1i (trunc<=6.5e-31)  |diff vs constructor|=3.3e-11
+T4 w=0     x_w=0.0+0.0i cells=   6 Phi_K=1.13275634625e-1+6.28799367313e-1i (trunc<=2.0e-42) Phi_C=-8.04996668182e-1+4.85189014976e-1i (trunc<=2.2e-44)  |diff vs constructor|=2.8e-11
+T4 w=2     x_w=1.000000000+1.000000000i cells=   3 Phi_K=-4.56958184906e-1-3.79371962378e-2i (trunc<=2.3e-42) Phi_C=3.53073649768e-1-6.24243062897e-1i (trunc<=2.6e-44)  |diff vs constructor|=3.8e-11
+T4 w=3     x_w=1.000000000+0.0i cells=   3 Phi_K=1.74101163447e-1+1.57656814004e-1i (trunc<=4.6e-34) Phi_C=6.41649023163e-1+4.99467482699e-1i (trunc<=4.8e-36)  |diff vs constructor|=5.3e-11
+T4 w=11    x_w=3.333333333e-1+3.333333333e-1i cells=  12 Phi_K=-1.23733267237-7.99228993279e-1i (trunc<=3.8e-30) Phi_C=-1.51019258552e-1-1.30098891883i (trunc<=3.8e-32)
+T4 w=1111  x_w=3.333333333e-1+3.333333333e-1i cells=  24 Phi_K=-2.47466534474-1.59845798656i (trunc<=7.6e-30) Phi_C=-3.02038517104e-1-2.60197783765i (trunc<=7.7e-32)
+-- T4R: barycentre c = 5.714285714e-1+3.571428571e-1i, M_{2,0} = 1.530612245e-2+9.183673469e-2i, M_{1,1} = 2.173469388e-1+0.0i, R_E <= 0.8601138985
+T4R w=11    x_w=4.000000000e-1+4.000000000e-1i cells=  12 Phi_K=4.30478888241e-42+1.86540851571e-41i (trunc<=2.5e-29) Phi_C=1.43492962747e-42-4.30478888241e-42i (trunc<=2.5e-31)  |diff vs constructor|=1.9e-41
+T4R w=101   x_w=4.761904762e-1+4.761904762e-1i cells=  18 Phi_K=7.83542037837e-2-2.39840841475e-1i (trunc<=6.6e-28) Phi_C=7.47499308309e-1-5.03657678749e-1i (trunc<=6.6e-30)  |diff vs constructor|=3.0e-11
+T4R w=110   x_w=3.809523810e-1+3.809523810e-1i cells=  18 Phi_K=-7.83542037837e-2+2.39840841475e-1i (trunc<=6.6e-28) Phi_C=-7.47499308309e-1+5.03657678749e-1i (trunc<=6.6e-30)  |diff vs constructor|=3.0e-11
+T4R w=112   x_w=4.285714286e-1+4.285714286e-1i cells=  18 Phi_K=5.14491401378e-1+2.70215970991e-2i (trunc<=3.2e-29) Phi_C=-1.85295488640e-2-2.38123857669e-1i (trunc<=3.3e-31)  |diff vs constructor|=2.2e-11
+T4R w=113   x_w=4.285714286e-1+3.809523810e-1i cells=  15 Phi_K=6.29492553671e-1-8.47623520702e-1i (trunc<=1.0e-27) Phi_C=8.87662196937e-1+7.39706235043e-1i (trunc<=1.0e-29)  |diff vs constructor|=2.9e-11
+T4R w=121   x_w=2.857142857e-1+2.857142857e-1i cells=  18 Phi_K=-5.14491401378e-1-2.70215970991e-2i (trunc<=3.2e-29) Phi_C=1.85295488640e-2+2.38123857669e-1i (trunc<=3.3e-31)  |diff vs constructor|=2.2e-11
+T4R w=131   x_w=2.857142857e-1+4.761904762e-1i cells=  15 Phi_K=-6.29492553671e-1+8.47623520702e-1i (trunc<=1.0e-27) Phi_C=-8.87662196937e-1-7.39706235043e-1i (trunc<=1.0e-29)  |diff vs constructor|=2.9e-11
+T4R w=011   x_w=9.523809524e-2+9.523809524e-2i cells=  18 Phi_K=-7.83542037837e-2+2.39840841475e-1i (trunc<=6.6e-28) Phi_C=-7.47499308309e-1+5.03657678749e-1i (trunc<=6.6e-30)  |diff vs constructor|=3.0e-11
+T4R w=1111  x_w=4.000000000e-1+4.000000000e-1i cells=  24 Phi_K=8.19344817285e-40+6.04105373164e-40i (trunc<=5.0e-29) Phi_C=-3.88865929044e-40+3.01335221768e-41i (trunc<=5.0e-31)
+T4R w=0110  x_w=9.411764706e-2+9.411764706e-2i cells=  27 Phi_K=9.05795958354e-2+6.47287643315e-1i (trunc<=8.1e-29) Phi_C=-1.48397417901+1.01507344722i (trunc<=8.1e-31)
+-- identities
+T4  : |Phi_K(110)-Phi_K(101)| = 3.49e-40 (cyclic invariance, eps = id)
+T4  : |Phi_K(11)-2Phi_K(1)| = 2.3e-41, |Phi_K(1111)-4Phi_K(1)| = 2.3e-41 (Phi(J^2) = (1+eps_J)Phi(J))
+T4R : |Phi_K(11)| = 1.91e-41, |Phi_K(1111)| = 1.02e-39 (eps_1 = -1 => Phi(J^2) = 0)
+T4R : |Phi_K(101)+Phi_K(110)| = 2.71e-40, |Phi_K(011)-Phi_K(110)| = 9.88e-41 (Phi(vu) = eps_v Phi(uv))
+T4R : |Phi_K(0110)| = 0.653595 vs 2|Phi_K(011)|... note 0110 = (01)(10): Phi(0110) = Phi_K computed directly
+T4R : |Phi_K(112)+Phi_K(121)| = 1.36e-40, |Phi_K(113)+Phi_K(131)| = 3.77e-40 (u=1, v=12 / 13: eps_v = -1)
+T4  : beta = -arg Phi_K(1) = 2.56808465726; Re(e^{i beta} Phi_K(1)) = |Phi_K(1)| = 0.736505112986 (CU15 Thm 4.1 input)
+elapsed 3.9 s (single thread, nice 10)
