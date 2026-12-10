@@ -3,7 +3,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{booktabs}
 \usepackage[hidelinks,hypertexnames=false]{hyperref}
-\hypersetup{pdftitle={On the sharp constant in the Lp Poincare inequality on the Hamming cube for 1<p<2},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\hypersetup{pdftitle={On the sharp constant in the Lp Poincare inequality on the Hamming cube and in Gauss space for 1<p<2},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
 \ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
 
 \numberwithin{equation}{section}
@@ -31,22 +31,24 @@
 \newcommand{\dd}{\,\mathrm{d}}
 \newcommand{\pa}{\partial}
 \newcommand{\Om}{\Omega}
-\newcommand{\auditonly}{\textup{(\textdagger)}}
+\newcommand{\onepass}{\textup{(\textdagger)}}
 \newcommand{\newinpaper}{\textup{(\textdaggerdbl)}}
+\newcommand{\numerical}{\textup{[numerical]}}
+\newcommand{\cN}{\mathcal N}
 \DeclareMathOperator{\sgn}{sgn}
 \DeclareMathOperator{\Var}{Var}
 
 \begin{document}
 
-\title[The $L^p$ Poincar\'e inequality on the Hamming cube for $1<p<2$]{On the sharp constant in the $L^p$ Poincar\'e inequality\\ on the Hamming cube for $1<p<2$}
+\title[The $L^p$ Poincar\'e inequality on the cube and in Gauss space for $1<p<2$]{On the sharp constant in the $L^p$ Poincar\'e inequality\\ on the Hamming cube and in Gauss space for $1<p<2$}
 
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
 
-\subjclass[2020]{Primary 60E15; Secondary 42C10, 26D15, 33C15, 65G30}
-\keywords{Hamming cube, Poincar\'e inequality, sharp constants, dictator functions, Bellman function, confluent hypergeometric function, Davis' inequality, computer-assisted proof}
+\subjclass[2020]{Primary 60E15; Secondary 42C10, 26D15, 33C15, 46E35, 65G30}
+\keywords{Hamming cube, Gaussian measure, Poincar\'e inequality, sharp constants, dictator functions, Bellman function, confluent hypergeometric function, Davis' inequality, Ehrhard symmetrization, computer-assisted proof}
 
 \begin{abstract}
-For $1<p<2$ let $\kappa_p$ be the best constant in $\kappa_p(\E|f|^p-|\E f|^p)^{1/p}\le(\E|\nabla f|^p)^{1/p}$ for all real functions $f$ on all Hamming cubes $\{-1,1\}^n$. Ivanisvili, Nazarov and Volberg proved $\kappa_p\ge s_{p'}$, where $s_{p'}$ is the smallest positive zero of a confluent hypergeometric function, and remarked that when $p\to2$ this constant ``seems to be pretty good''. The coordinate function $x_1$ gives $\kappa_p\le1$. We prove that $x_1$ is a strict local minimizer of the Poincar\'e ratio, uniformly in the dimension: the inequality holds with constant $1$ for $x_1+g$ whenever $g$ is orthogonal to $x_1$ and both $|g|$ and $|\nabla g|$ are at most $1/3$. We prove that in every fixed dimension $n$ the sharp constant equals $1$ for $p\in[p_n,2)$, so in each fixed dimension $s_{p'}$ is not sharp near $p=2$. We prove that $\kappa_p<1$ for every $p\in[1,1.1122]$, with one explicit test function on $\{-1,1\}^{20001}$ certified with exact rational data and interval arithmetic, and we give explicit upper bounds. We show that $1-s_{p'}=\sigma(2-p)+O((2-p)^2)$ with $\sigma=\frac12(e^{1/2}\int_0^1e^{-t^2/2}\dd t-1)=0.20534\ldots$. We also record that the two-point (Bellman function) method behind the bound $s_{p'}$ cannot give any constant above $1/s_p$, which agrees with $s_{p'}$ to first order at $p=2$, and that Boolean functions satisfy the inequality with constant $1$ for $p\ge2\log_2\frac32$. Whether $\kappa_p=1$ for $p$ near $2$, uniformly in the dimension, remains open; it would show that $s_{p'}$ is not sharp near $p=2$, not even to first order. Numerical experiments are consistent with $\kappa_p=1$ for $p\ge1.12$.
+For $1<p<2$ let $\kappa_p$ be the best constant in $\kappa_p(\E|f|^p-|\E f|^p)^{1/p}\le(\E|\nabla f|^p)^{1/p}$ for all real functions $f$ on all Hamming cubes $\{-1,1\}^n$. Ivanisvili, Nazarov and Volberg proved $\kappa_p\ge s_{p'}$, where $s_{p'}$ is the smallest positive zero of a confluent hypergeometric function, and remarked that when $p\to2$ this constant ``seems to be pretty good''. The coordinate function $x_1$ gives $\kappa_p\le1$. We prove that $x_1$ is a strict local minimizer of the Poincar\'e ratio, uniformly in the dimension: the inequality holds with constant $1$ for $x_1+g$ whenever $g$ is orthogonal to $x_1$ and both $|g|$ and $|\nabla g|$ are at most $1/3$. We prove that in every fixed dimension $n$ the sharp constant equals $1$ for $p\in[p_n,2)$, so in each fixed dimension $s_{p'}$ is not sharp near $p=2$. We prove that $\kappa_p<1$ for every $p\in[1,1.1122]$, with one explicit test function on $\{-1,1\}^{20001}$ certified with exact rational data and interval arithmetic. We show that $1-s_{p'}=\sigma(2-p)+O((2-p)^2)$ with $\sigma=\frac12(e^{1/2}\int_0^1e^{-t^2/2}\dd t-1)=0.20534\ldots$. We also record that the two-point (Bellman function) method behind the bound $s_{p'}$ cannot give any constant above $1/s_p$, which agrees with $s_{p'}$ to first order at $p=2$, and that Boolean functions satisfy the inequality with constant $1$ for $p\ge2\log_2\frac32$. In Gauss space we prove that the analogous inequality holds with constant $1$ near $p=2$ in every dimension: there is $p_0<2$ such that $\int|\varphi|^p\dd\gamma_n-|\int\varphi\dd\gamma_n|^p\le\int|\nabla\varphi|^p\dd\gamma_n$ for all $n$, all $\varphi$ and all $p\in[p_0,2)$, even with a gain of order $2-p$. The proof reduces to dimension one by Ehrhard's Gaussian rearrangement and then uses a compactness argument around the affine functions, in which tall narrow spikes of the derivative are controlled by a Gaussian Hardy inequality. So the central limit theorem gives no obstruction to $\kappa_p=1$ near $p=2$. Whether $\kappa_p=1$ for $p$ near $2$, uniformly in the dimension, remains open; it would show that $s_{p'}$ is not sharp near $p=2$, not even to first order. Numerical experiments are consistent with $\kappa_p=1$ for $p\ge1.12$.
 \end{abstract}
 
 \maketitle
@@ -96,8 +98,9 @@ where $T_1$ is the best constant in $T_1\E|f-\E f|\le\E|\nabla f|$; here $\kappa
 
 \emph{Upper bounds.} Apart from $\kappa_p\le1$, the central limit theorem shows that $\kappa_p$ is at most the best constant $\kappa_p^G$ in the Gaussian analogue of \eqref{eq:INV} \cite[(47)]{INV18},
 \begin{equation}\label{eq:gauss}
-(\kappa^G_p)^p\Big(\int|\varphi|^p\dd\gamma-\Big|\int\varphi\dd\gamma\Big|^p\Big)\le\int|\nabla\varphi|^p\dd\gamma .
+(\kappa^G_p)^p\Big(\int|\varphi|^p\dd\gamma_n-\Big|\int\varphi\dd\gamma_n\Big|^p\Big)\le\int|\nabla\varphi|^p\dd\gamma_n\qquad(n\ge1),
 \end{equation}
+where $\gamma_n$ is the standard Gaussian measure on $\R^n$; we write $\kappa^G_{p,n}$ for the best constant in \eqref{eq:gauss} for a fixed $n$, so $\kappa^G_p=\inf_n\kappa^G_{p,n}$. By \cite[\S3.5.2]{INV18}, \eqref{eq:gauss} holds with the constant $s_{p'}$.
 For $p=1$ the sharp Gaussian constant is $\sqrt{2/\pi}$ \cite[(48)]{INV18}, \cite{Led96}, so $\frac2\pi\le\kappa_1\le\sqrt{2/\pi}$, and it is widely believed that $\kappa_1=\sqrt{2/\pi}$ \cite[\S3.5.1]{INV18}. Consequently $\kappa_p<1$ for $p$ close to $1$: take a mean-zero $f$ with $R_1(f)<1$ and use continuity of $p\mapsto R_p(f)$. For $1<p<2$ we did not find any explicit upper bound below $1$ in the literature.
 
 \emph{Davis' constant.} Davis \cite{Dav76} found the sharp constant in $\|B_\tau\|_p\le s_p\|\tau^{1/2}\|_p$, $0<p\le2$, for a standard Brownian motion $B$ started at $0$ and stopping times $\tau$; it is the smallest positive zero $s_p$ of $N_p$ \cite[(5)]{INV18}. The same sharp estimate holds for dyadic square functions \cite[\S1]{INV18}. In \cite{INV18}, the constant $s_{p'}$ arises from a double Legendre transform of a Bellman function for Davis' estimate $s_q\|\tau^{1/2}\|_q\le\|B_\tau\|_q$ with $q=p'\ge2$, for stopping times with $\|\tau^{1/2}\|_q<\infty$ \cite[(4) and \S2]{INV18}. For $1<p<2$ one has $s_p>1>s_{p'}$ (Lemma~\ref{lem:zeros}).
@@ -134,7 +137,7 @@ So in each fixed dimension (Q1) has a negative answer, and $1-\kappa_{p,n}=0$ fo
 \]
 In particular $R_p(f_*)<1$, so $\kappa_p\le\kappa_{p,20001}<1$ for every $p\in[1,1.1122]$.
 
-\textup{(b)} \auditonly{} $\kappa_{p,n}<1$ for $p\in[1,1.1]$ and $n\ge1000$, and for $p\in[1,1.1122]$ and $n\ge4000$. The upper bounds for $\kappa_p$ in Table~\ref{tab:U} hold.
+\textup{(b)} \onepass{} $\kappa_{p,n}<1$ for $p\in[1,1.1]$ and $n\ge1000$, and for $p\in[1,1.1122]$ and $n\ge4000$. The upper bounds for $\kappa_p$ in Table~\ref{tab:U} hold.
 \end{thmL}
 
 The proof is computer-assisted. The test functions depend only on the Hamming weight, so $R_p$ is a sum over $n+1$ levels with exact rational data; the sums are enclosed over whole intervals of $p$ by monotonicity, in interval arithmetic with outward rounding (\S\ref{sec:thmC}). Part~(a) and part~(b) use different test functions, computed and certified independently.
@@ -170,6 +173,30 @@ The second remark is that Boolean functions are not extremal for $p$ near $2$.
 Let $2\log_2\frac32\le p\le2$ \textup{(}$2\log_2\frac32=1.16992\ldots$\textup{)} and $f:\Om_n\to\{-1,1\}$ non-constant. Then $R_p(f)\ge1$.
 \end{corL}
 
+\subsection{The Gaussian inequality}\label{sec:gauss-intro}
+Let $W^{1,p}(\gamma_n)=\{u\in W^{1,1}_{\mathrm{loc}}(\R^n):u,|\nabla u|\in L^p(\gamma_n)\}$ and, for $u\in L^p(\gamma_n)$,
+\[
+\Var_p(u)=\int|u|^p\dd\gamma_n-\Big|\int u\dd\gamma_n\Big|^p ,
+\]
+which is the variance for $p=2$ and is non-negative by Jensen's inequality. The first version of this paper asked whether $\kappa^G_p\ge1$ for $p$ close to $2$, a necessary condition for a positive answer to Problem~\ref{prob:main} below. By Ehrhard's Gaussian rearrangement \cite{Ehr83,Ehr84,CK01}, $\kappa^G_{p,n}$ does not depend on $n$, and it suffices to consider nondecreasing functions of one variable (Theorem~\ref{thm:ehrhard}). We prove the one-dimensional inequality near $p=2$, with a gain.
+
+\begin{thmL}{G}\label{thmG}
+There are $\delta_0\in(0,\frac12]$ and $c>0$ such that for every $p\in[2-\delta_0,2)$ and every $\psi\in W^{1,p}(\gamma_1)$,
+\[
+\Var_p(\psi)\le\big(1-c\,(2-p)\big)\int|\psi'|^p\dd\gamma_1 .
+\]
+\end{thmL}
+
+\begin{corL}{H}\label{corH}
+Let $p_0=2-\delta_0$. For all $n\ge1$, all $\varphi\in W^{1,p}(\gamma_n)$ and all $p\in[p_0,2)$,
+\begin{equation}\label{eq:gaussH}
+\int|\varphi|^p\dd\gamma_n-\Big|\int\varphi\dd\gamma_n\Big|^p\le\big(1-c\,(2-p)\big)\int|\nabla\varphi|^p\dd\gamma_n .
+\end{equation}
+In particular $\kappa^G_p\ge(1-c(2-p))^{-1/p}>1$ for $p\in[p_0,2)$.
+\end{corL}
+
+So the Gaussian version of the question has a positive answer, and the central limit theorem, which gives $\kappa_p\le\kappa^G_p$, is no obstruction to $\kappa_p=1$ near $p=2$. The proof of Theorem~\ref{thmG} is by compactness, and $\delta_0$ is not explicit; the write-up on which Section~\ref{sec:gauss} is based also proves the explicit value $p_0=2-10^{-6}$, which only the hostile audit checked (Remark~\ref{rem:G-explicit} \onepass). The two inputs that are not soft are a bound for the affine functions $a+x$ (Lemma~\ref{lem:G-affine}) and a Gaussian Hardy inequality, which shows that tall narrow spikes of $\psi'$ carry no mass in the limit (Lemma~\ref{lem:G-spikes}). We also show that in dimension one the inequality with constant $1$ holds for every $p\in[1.769,2]$ when $\int\psi'\dd\gamma_1=0$, for example for even $\psi$ (Proposition~\ref{prop:G-meanzero}). For the cube, Corollary~\ref{corH} removes the Gaussian obstruction but does not settle Problem~\ref{prob:main}: the limits of extremal sequences may mix finitely many cube coordinates with a Gaussian part, and the dimension reduction is not known to extend to them (Remark~\ref{rem:G-cube}).
+
 \subsection{The open problem}\label{sec:open-intro}
 The missing step is uniformity in $n$ in Theorem~\ref{thmB}.
 
@@ -177,12 +204,12 @@ The missing step is uniformity in $n$ in Theorem~\ref{thmB}.
 Is $\sup_np_n<2$? Equivalently, is there $p_0<2$ such that $\E|f|^p-|\E f|^p\le\E|\nabla f|^p$ for all $n$, all $f:\Om_n\to\R$ and all $p\in[p_0,2)$?
 \end{problem}
 
-A positive answer gives $\kappa_p=1>s_{p'}$ on $[p_0,2)$ and, by Proposition~\ref{propD}, $\lim_{p\to2}(1-\kappa_p)/(1-s_{p'})=0$: then $s_{p'}$ is not sharp near $p=2$, not even to first order. By Proposition~\ref{propE} a proof cannot rest on the two-point inequality alone. Section~\ref{sec:open} lists the numerical evidence. In every class of test functions we tried, the minimum of $R_p$ is exactly $1$ for $p\ge1.12$, and the Gaussian (central limit) version of the problem crosses $1$ at $p_*\approx1.1156$. This is evidence, not proof.
+A positive answer gives $\kappa_p=1>s_{p'}$ on $[p_0,2)$ and, by Proposition~\ref{propD}, $\lim_{p\to2}(1-\kappa_p)/(1-s_{p'})=0$: then $s_{p'}$ is not sharp near $p=2$, not even to first order. By Proposition~\ref{propE} a proof cannot rest on the two-point inequality alone, and by Corollary~\ref{corH} its Gaussian version holds. Section~\ref{sec:open} lists the numerical evidence. In every class of test functions we tried, the minimum of $R_p$ is exactly $1$ for $p\ge1.12$, and the minimum of the Gaussian ratio, which by Theorem~\ref{thm:ehrhard} is the same in every dimension, crosses $1$ at $p_*\approx1.1156$ \numerical. This is evidence, not proof.
 
 \subsection{Credits, novelty and verification}\label{sec:credits}
 Theorems~\ref{thmA} and~\ref{thmB} are new as far as we can tell. The proof of Theorem~\ref{thmA} is elementary. The proof of Theorem~\ref{thmB} is soft (compactness), and $p_n$ is not explicit. That $\kappa_p<1$ for $p$ close to $1$ is folklore (\S\ref{sec:known}); the explicit range $[1,1.1122]$ and the explicit bounds of Theorem~\ref{thmC} are new as far as we can tell. Proposition~\ref{propD} is elementary. It is probably classical in the theory of zeros of Hermite functions as functions of the degree, but we did not find it in the literature on Poincar\'e inequalities, where the bound $s_{p'}\ge\sqrt{2/p'}$ of \cite[Lemma~A.2]{INV18} is used. Proposition~\ref{propE} is implicit in \cite{INV18}. The final remark of \cite[\S3.2]{INV18} observes that the two-point inequality \cite[(29)]{INV18} for $M$ implies the dyadic inequality \cite[(25)]{INV18}, so that $M$ ``will definitely give some estimate for the square function but not the sharp one''; and \cite[\S1]{INV18} records that Davis' sharp estimates hold for dyadic square functions. The explicit bound $\kappa\le1/s_p$ and its first-order coincidence with $s_{p'}$ are, as far as we can tell, not stated there; we do not claim the ceiling as new. Corollary~\ref{corF} is an immediate corollary of \cite[Theorem~1.1]{KP20}. Our literature search covered the works citing \cite{INV17} and \cite{INV18} and arXiv searches for Poincar\'e, Bellman-function and two-point inequalities on the Hamming cube through November 2026. None of the works we found gives an upper bound on $\kappa_p$ below $1$ for $1<p<2$, identifies extremizers for $1<p<2$, or states an obstruction for two-point methods beyond the remark of \cite[\S3.2]{INV18}.
 
-The results were checked in two independent ways before this paper was written. A \emph{hostile audit} re-derived every proof of the original write-up and reran or re-implemented its computations. It found no fatal error: every proved claim survived a line-by-line check and an independent recomputation. Its required fixes are incorporated here:
+The results of the first version of this paper were checked in two independent ways before it was written. A \emph{hostile audit} re-derived every proof of the original write-up and reran or re-implemented its computations. It found no fatal error: every proved claim survived a line-by-line check and an independent recomputation. Its required fixes are incorporated here:
 \begin{itemize}
 \item the radius in the original form of Theorem~\ref{thmA} is certified on the whole range of $p$ (it had been certified only at sample values of $p$), and its limit as $p\to2$ is $0.43128\ldots$ (Remark~\ref{rem:original});
 \item one entry of the table of upper bounds had been rounded below its proof and is corrected (Table~\ref{tab:U});
@@ -190,10 +217,14 @@ The results were checked in two independent ways before this paper was written. 
 \item references to \cite{INV17,INV18} are corrected, the Boolean result of \cite{DIR26} is cited, and the lower bound at $p=1$ is $2/\pi$;
 \item the ceiling of Proposition~\ref{propE} is credited to \cite[\S3.2]{INV18}.
 \end{itemize}
-The audit also re-certified the six intervals of part~(b) of Theorem~\ref{thmC} with independent code at $40$ digits. A \emph{blind reconstruction}, given only the statements, reproved Theorem~\ref{thmA} with the radius $\frac13$ for every $p\in(1,2)$, and Theorem~\ref{thmB} by a quantitative three-regime version of the compactness argument. It also reproved Theorem~\ref{thmC}, with its own test function on $\Om_{20001}$ certified in ball arithmetic, as well as Proposition~\ref{propD}, Proposition~\ref{propE} (from the sharpness direction of Davis' theorem only) and Corollary~\ref{corF}. Both passed. We follow the blind reconstruction's proofs of Theorem~\ref{thmA}, Proposition~\ref{propD} and Proposition~\ref{propE}, which are shorter or more self-contained than the original ones. For Theorem~\ref{thmB} we follow the original proof (compactness and the first-order test of Lemma~\ref{lem:jensen} on the affine extremals of the case $p=2$), which is shorter than the quantitative one; it uses Theorem~\ref{thmA} with radius $\frac13$. Theorem~\ref{thmC}(a) is the blind reconstruction's certificate and Theorem~\ref{thmC}(b) the original one. Statements marked \auditonly{} were checked by the hostile audit but are not covered by the blind reconstruction. Statements marked \newinpaper{} are new in this write-up and await audit. Unmarked statements were established by both; where the two used different arguments or certificates (the radius $\frac13$ in Theorem~\ref{thmA}, the function $f_*$ of Theorem~\ref{thmC}(a), Remark~\ref{rem:boolean}(c)), the version given here is the blind reconstruction's. Neither kind is used in the proofs of Theorems~\ref{thmA}, \ref{thmB}, \ref{thmC}(a) or Propositions~\ref{propD}, \ref{propE}.
+The audit also re-certified the six intervals of part~(b) of Theorem~\ref{thmC} with independent code at $40$ digits. A \emph{blind reconstruction}, given only the statements, reproved Theorem~\ref{thmA} with the radius $\frac13$ for every $p\in(1,2)$, and Theorem~\ref{thmB} by a quantitative three-regime version of the compactness argument. It also reproved Theorem~\ref{thmC}, with its own test function on $\Om_{20001}$ certified in ball arithmetic, as well as Proposition~\ref{propD}, Proposition~\ref{propE} (from the sharpness direction of Davis' theorem only) and Corollary~\ref{corF}. Both passed. We follow the blind reconstruction's proofs of Theorem~\ref{thmA}, Proposition~\ref{propD} and Proposition~\ref{propE}, which are shorter or more self-contained than the original ones. For Theorem~\ref{thmB} we follow the original proof (compactness and the first-order test of Lemma~\ref{lem:jensen} on the affine extremals of the case $p=2$), which is shorter than the quantitative one; it uses Theorem~\ref{thmA} with radius $\frac13$. Theorem~\ref{thmC}(a) is the blind reconstruction's certificate and Theorem~\ref{thmC}(b) the original one.
+
+\emph{Results added in version 2.} Section~\ref{sec:gauss} (Theorem~\ref{thm:ehrhard}, Theorem~\ref{thmG}, Corollary~\ref{corH}, Lemma~\ref{lem:G-affine}, Proposition~\ref{prop:G-meanzero}) comes from a second write-up, which proved them together with the explicit value $p_0=2-10^{-6}$. A hostile audit checked it line by line and recomputed its constants in interval arithmetic. It found no fatal or serious error, and its required fixes are incorporated: the dimension reduction is credited to Ehrhard \cite{Ehr83,Ehr84} and Carlen--Kerce \cite{CK01}; the constant claimed for the affine functions, $0.0228\,\delta$, is not given by the original proof at $p=1.9$ (it gives $0.022797\,\delta$), and splitting at $|a|=1$ gives $0.044\,\delta$ (Lemma~\ref{lem:G-affine}); a rounding in the bound for large perturbations, which enters only the explicit argument of Remark~\ref{rem:G-explicit} ($0.916$ should be $0.9161$; the conclusion is unaffected); the paragraph on the cube is a remark, not a proved statement (Remark~\ref{rem:G-cube}); and an unsupported estimate of how far the explicit argument could be pushed is dropped. A blind reconstruction, given only the statements, proved the dimension reduction (with Bobkov's functional isoperimetric inequality and the coarea formula, removing critical points by an extra Gaussian coordinate), Proposition~\ref{prop:G-meanzero} (in a stronger form), Lemma~\ref{lem:G-affine} (with $0.205\,\delta$) and Corollary~\ref{corH} given Theorem~\ref{thmG}, but did not reconstruct Theorem~\ref{thmG}. A second blind reconstruction, at level~2 (the statement of Theorem~\ref{thmG} and the strategy of the write-up as a hint, no proofs), proved Theorem~\ref{thmG} by a global compactness argument, with a non-explicit $\delta_0$ and the gain $c=\frac1{40}$. With these, the results of Section~\ref{sec:gauss} named above were verified by both kinds of pass, the reconstruction of Theorem~\ref{thmG} at level~2. We follow the second blind reconstruction's proof of Theorem~\ref{thmG} (Lemmas~\ref{lem:G-pointwise}--\ref{lem:G-spikes}, \ref{lem:G-blowup} and Propositions~\ref{prop:G-local}, \ref{prop:G-global}), with the write-up's bounds for the affine functions (Lemma~\ref{lem:G-affine}, corrected) and for the linear term (Lemma~\ref{lem:G-linear}) in place of its own; this gives $c=c_1/4$ with $c_1=0.044$. We follow the write-up's proof of Proposition~\ref{prop:G-meanzero}, and we sketch the first blind reconstruction's proof of Theorem~\ref{thm:ehrhard}. Theorem~\ref{thm:ehrhard} is known. Theorem~\ref{thmG} and Corollary~\ref{corH} are new as far as we can tell: the audit searched the works citing \cite{INV17} and \cite{INV18}, Beckner-type and $\Phi$-entropy inequalities, $L^p$ Poincar\'e inequalities of Maurey--Pisier type, and arXiv for sharp Gaussian $L^p$ Poincar\'e constants near $p=2$, and found no statement of this kind; \cite[\S3.5.2]{INV18} gives \eqref{eq:gauss} with the constant $s_{p'}$, and the sharp Gaussian constant is discussed there only at $p=1$. Lemma~\ref{lem:G-affine} and Proposition~\ref{prop:G-meanzero} are elementary.
+
+\emph{Marks.} Statements marked \onepass{} were checked by a hostile audit but are not covered by a blind reconstruction; \numerical{} marks numerical evidence. Statements marked \newinpaper{} are new in this write-up; those present in the first version were checked by its two audits, and those added in the second version await audit. Unmarked statements were established by both kinds of pass; where the two used different arguments or certificates (the radius $\frac13$ in Theorem~\ref{thmA}, the function $f_*$ of Theorem~\ref{thmC}(a), Remark~\ref{rem:boolean}(c), the lemmas of Section~\ref{sec:gauss} named above), the version given here is a blind reconstruction's. Of the marked statements only Proposition~\ref{prop:G-local}, the second blind reconstruction's local theorem with the write-up's constants, is used in the proofs of Theorems~\ref{thmA}, \ref{thmB}, \ref{thmC}(a), \ref{thmG}, Corollary~\ref{corH} and Propositions~\ref{propD}, \ref{propE}.
 
 \subsection{Organization}
-Section~\ref{sec:prelim} collects notation and elementary lemmas. Sections~\ref{sec:thmA}, \ref{sec:thmB}, \ref{sec:thmC} and~\ref{sec:propD} prove Theorems~\ref{thmA}--\ref{thmC} and Proposition~\ref{propD}. Section~\ref{sec:EF} discusses Proposition~\ref{propE} and proves Corollary~\ref{corF}. Section~\ref{sec:open} discusses Problem~\ref{prob:main} and the numerical evidence, Section~\ref{sec:code} lists the computations, and Appendix~\ref{app:ceiling} proves Proposition~\ref{propE}.
+Section~\ref{sec:prelim} collects notation and elementary lemmas. Sections~\ref{sec:thmA}, \ref{sec:thmB}, \ref{sec:thmC} and~\ref{sec:propD} prove Theorems~\ref{thmA}--\ref{thmC} and Proposition~\ref{propD}. Section~\ref{sec:EF} discusses Proposition~\ref{propE} and proves Corollary~\ref{corF}. Section~\ref{sec:gauss} proves Theorem~\ref{thmG} and Corollary~\ref{corH}. Section~\ref{sec:open} discusses Problem~\ref{prob:main} and the numerical evidence, Section~\ref{sec:code} lists the computations, and Appendix~\ref{app:ceiling} proves Proposition~\ref{propE}.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -311,7 +342,7 @@ The coefficient of $p^2$ in $q$ is $\frac{\log3}{2\sqrt3}-\frac12<0$, so $q$ is 
 As $p\to2$, \eqref{eq:condC} becomes $\log\frac{1+\eta}{1-\eta}+\frac{\eta^2}{6(1-\eta^2)}<1$, that is, $\eta<0.4457\ldots$; at $\eta=\frac12$, \eqref{eq:condC} holds up to $p\approx1.70$. These are limits of the method, not of the statement: a local search on $\Om_n$, $n\le4$, found no violation of \eqref{eq:thmA} with $\eta=\frac12$ near $p=2$ (script \texttt{r2\_numerics.py}). The bound $|\nabla g|\le\eta$ is used to get $Q_\pm\le\eta^2-b^2$. Without it, one still gets, for each fixed $n$, the neighbourhood $|g|\le\eta/\sqrt n$, since $|\nabla g|\le\sqrt n\max|g|$.
 \end{remark}
 
-\begin{remark}[second variation]\auditonly{}\label{rem:secondvar}
+\begin{remark}[second variation]\onepass{}\label{rem:secondvar}
 For fixed $g$ with $\E g=\hat g(\{1\})=0$,
 \[
 R_p(x_1+\eps g)=1+\frac p2\eps^2\sum_S\hat g(S)^2\big(|S|-\delta\mathbf 1_{1\in S}-(p-1)\big)+O(\eps^3)\qquad(\eps\to0).
@@ -319,7 +350,7 @@ R_p(x_1+\eps g)=1+\frac p2\eps^2\sum_S\hat g(S)^2\big(|S|-\delta\mathbf 1_{1\in 
 The smallest coefficient, $\frac p2\delta$, belongs to the directions $x_j$, $j\ne1$; indeed $\Phi_p(x_1+\eps x_2)=(1+\eps^2)^{p/2}-\frac12(|1+\eps|^p+|1-\eps|^p)=\frac p2\delta\eps^2+O(\eps^4)$. So the order $\delta$ of the gain in Theorem~\ref{thmA} is optimal, in accordance with the fact that at $p=2$ all linear functions are extremal.
 \end{remark}
 
-\begin{remark}[the original form of Theorem~\ref{thmA}]\auditonly{}\label{rem:original}
+\begin{remark}[the original form of Theorem~\ref{thmA}]\onepass{}\label{rem:original}
 The original write-up proves Theorem~\ref{thmA} with two other conditions on $(p,\eta)$, $0<\eta\le\frac12$. It discards the gradient of $b$, keeps the exact chord of the concave function $\psi(B)=((1+\eta)^2+B)^{p/2}-(1+\eta)^p$ on $[0,\eta^2]$, and keeps the exact even binomial series at $\tau=\eta/(1-\eta)$. With $\varphi(t)=\frac12((1+t)^p+(1-t)^p)$ and $\Lambda=\frac{\varphi(\tau)-1}{\tau^2}(1-\eta)^{p-2}$, the conditions are
 \[
 \text{(i)}\ \ \psi(\eta^2)/\eta^2>\Lambda,\qquad\text{(ii)}\ \ \eta^{2-p}\Lambda<1,
@@ -375,7 +406,7 @@ Finally, $s_{p'}<1$ for $p<2$ by Lemma~\ref{lem:zeros}(b).
 \end{proof}
 
 \begin{remark}\label{rem:pn}
-The proof needs Theorem~\ref{thmA} with a radius that is uniform as $p\to2$, and it is the only place where the near-dictator regime enters. The blind reconstruction gives a more quantitative proof with three regimes (near-constant, near-dictator and affine non-dictator functions); its thresholds also depend on $n$, and it does not make $p_n$ explicit either. By Theorem~\ref{thmC}(b) and the monotonicity of $\kappa_{p,n}$ in $n$, any admissible $p_n$ satisfies $p_n>1.1$ for $n\ge1000$ and $p_n>1.1122$ for $n\ge4000$ \auditonly; by Theorem~\ref{thmC}(a), $p_n>1.1122$ for $n\ge20001$. The numerical searches of \S\ref{sec:open} suggest that $p_n=1.1$ is admissible for $n\le8$.
+The proof needs Theorem~\ref{thmA} with a radius that is uniform as $p\to2$, and it is the only place where the near-dictator regime enters. The blind reconstruction gives a more quantitative proof with three regimes (near-constant, near-dictator and affine non-dictator functions); its thresholds also depend on $n$, and it does not make $p_n$ explicit either. By Theorem~\ref{thmC}(b) and the monotonicity of $\kappa_{p,n}$ in $n$, any admissible $p_n$ satisfies $p_n>1.1$ for $n\ge1000$ and $p_n>1.1122$ for $n\ge4000$ \onepass; by Theorem~\ref{thmC}(a), $p_n>1.1122$ for $n\ge20001$. The numerical searches of \S\ref{sec:open} suggest that $p_n=1.1$ is admissible for $n\le8$.
 \end{remark}
 
 \section{Certified upper bounds: proof of \texorpdfstring{Theorem~\ref{thmC}}{Theorem C}}\label{sec:thmC}
@@ -416,7 +447,7 @@ A second run with step $\frac1{20000}$ certifies $2244$ intervals with smallest 
 
 As a cross-check that is not part of the proof, \texttt{r5\_verify\_full.py} evaluates all $20002$ levels of \eqref{eq:sums} in $60$-digit arithmetic, without the symmetry reduction. It gives $\E f_*=0$, $R_1(f_*)=0.895465\ldots$, $R_{1.05}(f_*)=0.938397\ldots$, $R_{1.11}(f_*)=0.995155\ldots$, $R_{1.112}(f_*)=0.997150\ldots$ and $R_{1.1122}(f_*)=0.997350\ldots$. At $p=1.112$ and $p=1.1122$, the right ends of the intervals with the smallest gaps, its values of $\E|f_*|^p$ coincide to all $20$ printed digits with the certified lower bounds. The integers $N_j$ come from a floating-point minimization of $R_{1.1122}$ over odd functions of the Hamming weight with free values on the $\lceil0.8\sqrt n\rceil$ levels $\frac{n+1}2\le k\le\frac{n-1}2+\lceil0.8\sqrt n\rceil$ and $F=1$ above them, so that $F$ saturates at $(2k-n)/\sqrt n\approx1.6$ (script \texttt{r5\_cube.py}), rounded to six decimals. The same family gives $R_{1.1122}\approx1.0063$, $0.99975$, $0.99735$, $0.99700$ for $n=1001$, $4001$, $20001$, $40001$, approaching the value $0.9966$ of the odd Gaussian problem.
 
-\subsection{Part (b): six functions on \texorpdfstring{$\Om_{1000}$ and $\Om_{4000}$}{the 1000- and 4000-cubes}\texorpdfstring{ \auditonly}{}}\label{sec:certB}
+\subsection{Part (b): six functions on \texorpdfstring{$\Om_{1000}$ and $\Om_{4000}$}{the 1000- and 4000-cubes}\texorpdfstring{ \onepass}{}}\label{sec:certB}
 The original write-up uses functions $f(x)=G(k(x))$ obtained by numerical minimization of $R_p$ over symmetric functions at $p=1.02,1.04,1.06,1.08,1.1$ on $\Om_{1000}$, and at $p=1.1,1.104,\dots,1.115$ on $\Om_{2000}$ and $\Om_{4000}$. The stored values are rounded to $9$ decimals, $G(k)\in10^{-9}\mathbb Z$, and these rationals are the certified data. The script \texttt{cert\_upper.py} covers a given range of $p$ by adaptive bisection; each sub-interval must be certified, in the sense of \S\ref{sec:method}, by one of the three stored functions whose optimization parameter is closest to its midpoint. The range $[1,1.1122]$ is covered by six intervals (Table~\ref{tab:cover}); an independent cover of $[1.1,1.109]$ uses two functions on $\Om_{2000}$. Since $\kappa_{p,n}$ is non-increasing in $n$, this proves Theorem~\ref{thmC}(b).
 
 \begin{table}[ht]
@@ -501,31 +532,281 @@ Let $A=\{f=1\}$ and $\mu=\mu(A)$. Since $D_jf\in\{0,\pm1\}$, $|\nabla f|^2(x)$ i
 For $2\beta\le p\le2$, $|\nabla f|^p\ge|\nabla f|^{2\beta}$ pointwise because $|\nabla f|^2\in\{0,1,2,\dots\}$, and $|\E f|^p\ge(\E f)^2$ because $|\E f|\le1$. Hence $\E|f|^p-|\E f|^p=1-|\E f|^p\le1-(\E f)^2\le\E|\nabla f|^p$. \qed
 
 \begin{remark}\label{rem:boolean}
-(a) \auditonly{} For $1\le p<2\beta$ the same argument, with $|\nabla f|^p\ge|\nabla f|$ and the inequality $\E|\nabla f|\ge\E|f-\E f|=4\mu(1-\mu)$ of \cite[Theorem~1.3]{DIRX26}, gives $R_p(f)\ge1$ for all Boolean $f$; this part is conditional on \cite{DIRX26}, which we have not refereed.
-(b) \auditonly{} The inequality $\|\nabla f\|_p\ge\|f-\E f\|_p$ of \cite[Theorem~1.10]{DIR26} concerns the functional $\E|f-\E f|^p=2^p\mu(1-\mu)\big(\mu^{p-1}+(1-\mu)^{p-1}\big)$, while ours is $\E|f|^p-|\E f|^p=1-|1-2\mu|^p$. On Boolean functions the two are not comparable: at $p=1.5$ they are $0.7244$ and $0.6464$ for $\mu=\frac14$, and $2.856\cdot10^{-4}$ and $3.000\cdot10^{-4}$ for $\mu=10^{-4}$.
+(a) \onepass{} For $1\le p<2\beta$ the same argument, with $|\nabla f|^p\ge|\nabla f|$ and the inequality $\E|\nabla f|\ge\E|f-\E f|=4\mu(1-\mu)$ of \cite[Theorem~1.3]{DIRX26}, gives $R_p(f)\ge1$ for all Boolean $f$; this part is conditional on \cite{DIRX26}, which we have not refereed.
+(b) \onepass{} The inequality $\|\nabla f\|_p\ge\|f-\E f\|_p$ of \cite[Theorem~1.10]{DIR26} concerns the functional $\E|f-\E f|^p=2^p\mu(1-\mu)\big(\mu^{p-1}+(1-\mu)^{p-1}\big)$, while ours is $\E|f|^p-|\E f|^p=1-|1-2\mu|^p$. On Boolean functions the two are not comparable: at $p=1.5$ they are $0.7244$ and $0.6464$ for $\mu=\frac14$, and $2.856\cdot10^{-4}$ and $3.000\cdot10^{-4}$ for $\mu=10^{-4}$.
 (c) For $n\le4$ an exhaustive check of all Boolean $f$ (\texttt{r6\_check.py}) finds that the minimum of the slack in Corollary~\ref{corF} is $0$, attained at subcubes and dictators. On these cubes Boolean violations of $R_p\ge1$ occur only for $p\lesssim0.83$; majority on three bits has $R_p=\frac34\,2^{p/2}$.
+\end{remark}
+
+\section{The Gaussian inequality near \texorpdfstring{$p=2$}{p=2}: proof of \texorpdfstring{Theorem~\ref{thmG}}{Theorem G} and \texorpdfstring{Corollary~\ref{corH}}{Corollary H}}\label{sec:gauss}
+
+Throughout this section $\rho(x)=(2\pi)^{-1/2}e^{-x^2/2}$, $\rho_n$ is the density of $\gamma_n$, $\cN(s)=\gamma_1((-\infty,s])$, $\bar\cN=1-\cN$, and $I=\rho\circ\cN^{-1}$ on $(0,1)$, with $I(0)=I(1)=0$, is the Gaussian isoperimetric profile. For $u\in W^{1,p}(\gamma_n)$ we write $\Phi_p(u)=\int|\nabla u|^p\dd\gamma_n-\Var_p(u)$, in analogy with the notation of Section~\ref{sec:prelim}; so \eqref{eq:gauss} with $\kappa^G_p$ replaced by $1$ says that $\Phi_p\ge0$, and $\Phi_p(\lambda u)=|\lambda|^p\Phi_p(u)$.
+
+\subsection{Reduction to dimension one}\label{sec:ehrhard}
+For a Borel function $u:\R^n\to\R$ let $\mu_u(t)=\gamma_n(u>t)$, and let
+\[
+u^\sharp(s)=\inf\{t\in\R:\mu_u(t)\le\bar\cN(s)\}\qquad(s\in\R)
+\]
+be its nondecreasing Gaussian rearrangement. Since $\mu_u$ is nonincreasing and right-continuous, $u^\sharp(s)>t$ if and only if $\mu_u(t)>\bar\cN(s)$, so $\gamma_1(u^\sharp>t)=\mu_u(t)$ for every $t\in\R$: $u^\sharp$ has the same law as $u$. In particular $\int|u^\sharp|^p\dd\gamma_1=\int|u|^p\dd\gamma_n$, $\int u^\sharp\dd\gamma_1=\int u\dd\gamma_n$ and $\Var_p(u^\sharp)=\Var_p(u)$. No sign condition is needed: every superlevel set of $u$ is replaced by a half-line of the same Gaussian measure.
+
+\begin{theorem}[Ehrhard]\label{thm:ehrhard}
+Let $1<p<\infty$ and $u\in W^{1,p}(\gamma_n)$. Then $u^\sharp\in W^{1,p}(\gamma_1)$ and $\int|(u^\sharp)'|^p\dd\gamma_1\le\int|\nabla u|^p\dd\gamma_n$. Consequently $\kappa^G_{p,n}=\kappa^G_{p,1}$ for every $n$, and in the definition of $\kappa^G_{p,1}$ the infimum may be restricted to nondecreasing functions.
+\end{theorem}
+
+This is the Gaussian P\'olya--Szeg\H{o} principle of Ehrhard \cite{Ehr83,Ehr84}; see also \cite{CK01}. It is usually stated for locally Lipschitz $u$ and integrands $\vartheta(|\nabla u|)$ with $\vartheta$ convex and nondecreasing. For the convenience of the reader we sketch a proof of the form used here, following the first blind reconstruction of the second pass.
+
+\begin{proof}[Sketch of proof]
+\emph{(a) Smooth functions without critical points.} Let $v\in C^\infty(\R^N)$ with $\nabla v\ne0$ everywhere and $|\nabla v|\in L^p(\gamma_N)$, and suppose that the law of $v$ has a continuous positive density $\varrho$. Then $\mu=\mu_v$ is $C^1$ with $\mu'=-\varrho$, $T=\bar\cN^{-1}\circ\mu$ is an increasing $C^1$ bijection of $\R$ with $T'=\varrho/I(\mu)$, and $v^\sharp=T^{-1}$. Put
+\[
+m(t)=\int_{\{v=t\}}\frac{\rho_N}{|\nabla v|}\dd\mathcal H^{N-1},\qquad P(t)=\int_{\{v=t\}}\rho_N\dd\mathcal H^{N-1},\qquad G(t)=\int_{\{v=t\}}\rho_N|\nabla v|^{p-1}\dd\mathcal H^{N-1}.
+\]
+The coarea formula gives $\mu(t)=\int_t^\infty m$, so $m=\varrho$ almost everywhere, and $\int|\nabla v|^p\dd\gamma_N=\int_\R G\dd t$. Bobkov's functional form of the Gaussian isoperimetric inequality \cite{Bob97}, $I(\int f\dd\gamma_N)\le\int(I(f)^2+|\nabla f|^2)^{1/2}\dd\gamma_N$ for smooth $f$ with values in $[0,1]$ (it is equivalent to the isoperimetric inequality of Sudakov--Tsirel'son and Borell \cite{ST74,Bor75}), applied to $f=\theta(v)$ with $\theta$ smooth, nondecreasing, $0$ on $(-\infty,t]$ and $1$ on $[t+h,\infty)$, gives $I(\mu(t))\le P(t)$ for almost every $t$ as $h\downarrow0$. By H\"older's inequality on the level set, $P\le m^{1/p'}G^{1/p}$, so $G\ge I(\mu)^p\varrho^{1-p}$ almost everywhere. The substitution $s=T(t)$ and $\rho(T(t))=I(\mu(t))$ give
+\[
+\int|(v^\sharp)'|^p\dd\gamma_1=\int_\R I(\mu)^p\varrho^{1-p}\dd t\le\int_\R G\dd t=\int|\nabla v|^p\dd\gamma_N .
+\]
+\emph{(b) Approximation.} Two soft facts are used: if $u_k\to u$ in probability, then $u_k^\sharp\to u^\sharp$ at every continuity point of $u^\sharp$; and if $\psi_k\to\psi$ almost everywhere and $\liminf_k\int|\psi_k'|^p\dd\gamma_1<\infty$, then $\psi$ is locally absolutely continuous and $\int|\psi'|^p\dd\gamma_1\le\liminf_k\int|\psi_k'|^p\dd\gamma_1$ (weak compactness in $L^p(-M,M)$ and weak lower semicontinuity). For $u\in C^\infty(\R^n)$ with $u,|\nabla u|\in L^p(\gamma_n)$, apply (a) to $v_\eps(x,y)=u(x)+\eps y$ on $\R^{n+1}$: $\nabla v_\eps=(\nabla u,\eps)\ne0$, the law of $v_\eps$ is the law of $u$ convolved with a centred normal law of variance $\eps^2$, which has a continuous positive density, $\int|\nabla v_\eps|^p\dd\gamma_{n+1}\to\int|\nabla u|^p\dd\gamma_n$, and $v_\eps\to u$ in probability as $\eps\to0$. For general $u$ use that $C_c^\infty(\R^n)$ is dense in $W^{1,p}(\gamma_n)$ (cut off and mollify; $\rho_n$ is bounded above and below on balls).
+
+\emph{(c) The consequence.} By equimeasurability $\Var_p(u^\sharp)=\Var_p(u)$, and $u^\sharp$ is non-constant if $u$ is; so the ratio $\int|\nabla u|^p\dd\gamma_n/\Var_p(u)$ does not increase under $u\mapsto u^\sharp$. Conversely, a function of $x_1$ alone has the same ratio in every dimension.
+\end{proof}
+
+The write-up of the second pass contains a different self-contained proof, based on Sard's theorem, the enlargement form of the Gaussian isoperimetric inequality on smooth level sets, and the $L^p$ nonexpansivity of $u\mapsto u^\sharp$, which follows from the optimality of the monotone coupling on $\R$.
+
+\subsection{One-dimensional preliminaries}\label{sec:G-prelim}
+From now on $n=1$, $Z$ is a standard normal random variable, $\E$ is the expectation, and $\|\cdot\|_q$ is the norm of $L^q(\gamma_1)$. Elements of $W^{1,p}(\gamma_1)$ are identified with their locally absolutely continuous representatives. ``Lipschitz'' means globally Lipschitz on $\R$; Lipschitz functions belong to $W^{1,q}(\gamma_1)$ for every $q<\infty$. Put $\delta=2-p$ and
+\[
+F(y)=|y|^{p-2}y\ \ (F(0)=0),\qquad \mathcal R(y,h)=|y+h|^p-|y|^p-pF(y)h,\qquad \mathcal Q(s)=\mathcal R(1,s)=|1+s|^p-1-ps ,
+\]
+and write $F_p$, $\mathcal R_p$, $\mathcal Q_p$ when $p$ varies. By convexity $\mathcal R\ge0$ and $\mathcal Q\ge0$, and Taylor's formula with integral remainder gives
+\begin{equation}\label{eq:Rint}
+\mathcal R(y,h)=p(p-1)\int_0^1(1-r)\,|y+rh|^{p-2}h^2\dd r .
+\end{equation}
+
+\begin{lemma}\label{lem:G-pointwise}
+Let $1<p\le2$ and $x,y,h,s\in\R$. Then
+\textup{(a)} $|F(x)-F(y)|\le2^\delta|x-y|^{p-1}$;
+\textup{(b)} $0\le \mathcal R(y,h)\le2^\delta|h|^p$;
+\textup{(c)} if $p\ge\frac32$, then $\mathcal Q(s)\ge\frac{p(p-1)}2\,2^{-\delta}s^2$ for $|s|\le1$ and $\mathcal Q(s)\ge\frac14|s|^p$ for $|s|\ge1$.
+Consequently, if $p\ge\frac32$, $g$ is Lipschitz and $\eps:=\E \mathcal Q(g')\le\frac14$, then $\E|g'|^p\le2(4\eps)^{p/2}$.
+\end{lemma}
+
+\begin{proof}
+(a) Let $x>y$. If $0\le y<x$, subadditivity of the concave function $t\mapsto t^{p-1}$ gives $F(x)-F(y)\le(x-y)^{p-1}$, and the case $y<x\le0$ follows by oddness. If $y<0<x$, concavity gives $x^{p-1}+|y|^{p-1}\le2^{2-p}(x+|y|)^{p-1}$. (b) $\mathcal R(y,h)=p\int_0^1(F(y+rh)-F(y))h\dd r\le p\int_0^12^\delta(r|h|)^{p-1}|h|\dd r=2^\delta|h|^p$ by (a). (c) For $|s|\le1$ use $|1+rs|\le2$ in \eqref{eq:Rint}. For $s\ge1$, $\mathcal Q(s)=s^pf(1/s)$ with $f(u)=(1+u)^p-u^p-pu^{p-1}$, which is nonincreasing on $(0,1]$ by concavity of $t^{p-1}$, so $\mathcal Q(s)\ge(2^p-1-p)s^p\ge(2^{3/2}-\frac52)s^p$. For $s=-\sigma\le-1$ and $u=1/\sigma$, $\mathcal Q(s)=\sigma^p[(1-u)^p-u^p+pu^{p-1}]$, and the bracket is at least $(1-u)^2+(p-1)u\ge\frac7{16}$. Finally $\frac{p(p-1)}2\,2^{-\delta}\ge\frac38\,2^{-1/2}>\frac14$. For the consequence, Jensen's inequality and (c) give $\E[|g'|^p;|g'|\le1]\le(\E[g'^2;|g'|\le1])^{p/2}\le(4\eps)^{p/2}$, and $\E[|g'|^p;|g'|>1]\le4\eps\le(4\eps)^{p/2}$.
+\end{proof}
+
+\begin{lemma}\label{lem:G-tools}
+\textup{(a)} \emph{(Integration by parts.)} If $h$ is locally absolutely continuous, $|h(x)|\le C(1+|x|)^m$ for some $C,m$, and $h'\rho\in L^1(\R)$, then $\E[Zh(Z)]=\E h'(Z)$.
+
+\textup{(b)} \emph{(Hermite expansion.)} If $u\in W^{1,2}(\gamma_1)$, then $\Var u\le\E u'^2$, with equality if and only if $u$ is affine; and if $\E u=\E[Zu]=0$, then $\E u^2\le\frac12\E u'^2$.
+
+\textup{(c)} \emph{(Maurey--Pisier.)} If $1\le q\le2$ and $g$ is Lipschitz, then $\|g-\E g\|_q\le\frac\pi2\|g'\|_q$.
+
+\textup{(d)} \emph{(Tails.)} Let $M\ge2$. If $u$ is locally absolutely continuous with $\E u^2\le C$ and $\E u'^2\le C$, then $\E[u^2;|Z|>M]\le10C/(M-1)$. If $1<q\le2$, $W$ is locally absolutely continuous on $[M,\infty)$, $W(M)=0$ and $\int_M^\infty|W|^q\rho<\infty$, then
+\[
+\int_M^\infty|W|^q\rho\le\Big(\frac qM\Big)^q\int_M^\infty|W'|^q\rho ,
+\]
+and similarly on $(-\infty,-M]$.
+
+\textup{(e)} \emph{(Density.)} $C_c^\infty(\R)$ is dense in $W^{1,p}(\gamma_1)$ for the norm $\|u\|_p+\|u'\|_p$, and $\Var_p$ and $u\mapsto\E|u'|^p$ are continuous for this norm.
+\end{lemma}
+
+\begin{proof}
+(a) Integrate by parts on $[-r,r]$ with $-\rho'=x\rho$ and let $r\to\infty$. (b) For the normalized Hermite polynomials $h_k$, an orthonormal basis of $L^2(\gamma_1)$, integration by parts gives $\E[u'h_k]=\sqrt{k+1}\,\E[uh_{k+1}]$ (the boundary terms vanish along suitable sequences $r\to\pm\infty$). With $\hat u_k=\E[uh_k]$ this gives $\E u'^2=\sum_{k\ge1}k\hat u_k^2$ and $\Var u=\sum_{k\ge1}\hat u_k^2$, while $\hat u_0=\E u$ and $\hat u_1=\E[Zu]$. (c) This is the inequality of Maurey and Pisier \cite{Pis86}. With independent standard normal $X,Y$ and $X_\theta=X\sin\theta+Y\cos\theta$, $Y_\theta=X\cos\theta-Y\sin\theta$, one has $g(X)-g(Y)=\int_0^{\pi/2}g'(X_\theta)Y_\theta\dd\theta$; since $(X_\theta,Y_\theta)$ is a pair of independent standard normal variables, H\"older's inequality in $\theta$ gives $\E|g(X)-g(Y)|^q\le(\frac\pi2)^q\E|g'(Z)|^q\E|Z|^q$, and $\E|Z|^q\le1$ and conditional Jensen give the claim. (d) Let $T=\int_M^\infty u^2\rho$. Integration by parts gives $MT\le\int_M^\infty u^2x\rho\le u(M)^2\rho(M)+2(TC)^{1/2}$, and averaging $u(M)^2\le2u(x)^2+2\int_{M-1}^Mu'^2$ over $x\in[M-1,M]$ against $\rho\ge\rho(M)$ gives $u(M)^2\rho(M)\le4C$. Hence $MT\le5C+T$; the same holds on $(-\infty,-M]$. The second claim, a Gaussian Hardy inequality, follows in the same way from $M\int_M^r|W|^q\rho\le\int_M^r|W|^qx\rho\le q\int_M^r|W|^{q-1}|W'|\rho$ and H\"older's inequality. (e) Cut off with $\chi(\cdot/R)$ and mollify; $\rho$ is bounded above and below on bounded intervals.
+\end{proof}
+
+\begin{lemma}[compactness]\label{lem:G-compact}
+Let $u_k$ be Lipschitz with $\E u_k=0$ and $\E u_k'^2\le C$. Then a subsequence converges locally uniformly and in $L^2(\gamma_1)$ to some $u_*\in W^{1,2}(\gamma_1)$ with $\E u_*=0$, $u_k'\rightharpoonup u_*'$ weakly in $L^2(\gamma_1)$ and $\E u_*'^2\le\liminf_k\E u_k'^2$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:G-tools}(b), $\E u_k^2\le C$. On $[-M,M]$, $|u_k(x)-u_k(y)|\le|x-y|^{1/2}(C/\rho(M))^{1/2}$, and $|u_k(0)|$ is bounded, as one sees by averaging $|u_k(0)|\le|u_k(x)|+(C/\rho(1))^{1/2}$ over $x\in[-1,1]$. By the Arzel\`a--Ascoli theorem and a diagonal argument, a subsequence converges locally uniformly to a continuous $u_*$. By Fatou's lemma and Lemma~\ref{lem:G-tools}(d), $\E[(u_k-u_*)^2;|Z|>M]\le40C/(M-1)$, so $u_k\to u_*$ in $L^2(\gamma_1)$, and $\E u_*=0$. A further subsequence has $u_k'\rightharpoonup H$ weakly in $L^2(\gamma_1)$. Testing against $\zeta\in C_c^\infty(\R)$, for which $\zeta/\rho\in L^2(\gamma_1)$, gives $u_*'=H$, and the norm is weakly lower semicontinuous.
+\end{proof}
+
+\begin{lemma}[spikes carry no mass]\label{lem:G-spikes}
+Let $q_k\in[\frac32,2]$, and let $V_k$ be Lipschitz with $V_k(0)=0$, $\E|V_k'|\to0$ and $\sup_k\E|V_k'|^{q_k}=:C_V<\infty$. Then $\E|V_k|^{q_k}\to0$ and $\E|V_k-\E V_k|^{q_k}\to0$.
+\end{lemma}
+
+\begin{proof}
+Fix $M\ge2$. For $|x|\le M$, $|V_k(x)|\le\int_{-M}^M|V_k'|\le\E|V_k'|/\rho(M)=:\eta_k$. For $x\ge M$ write $V_k=V_k(M)+W_k$ with $W_k(M)=0$; the Hardy inequality of Lemma~\ref{lem:G-tools}(d) gives $\int_M^\infty|W_k|^{q_k}\rho\le(2/M)^{q_k}C_V$. With the same bound on $(-\infty,-M]$, $\E|V_k|^{q_k}\le5\eta_k^{q_k}+4(2/M)^{3/2}C_V$. Let $k\to\infty$ and then $M\to\infty$. Finally $|\E V_k|\le\|V_k\|_{q_k}$.
+\end{proof}
+
+If $V_k'$ consists of steep pieces of height $J$ and width $w$, then $\E|V_k'|\approx Jw$ and $\E|V_k'|^q\approx J^qw$; bounded $L^q$ energy with vanishing $L^1$ mass means that the jumps $Jw$ of $V_k$ tend to $0$, and the Hardy inequality prevents the mass of $V_k$ from escaping to infinity.
+
+\subsection{Affine functions and functions with mean-zero derivative}
+
+\begin{lemma}[affine functions]\label{lem:G-affine}
+Let $1.9\le p<2$ and $a\in\R$. Then $\Phi_p(a+Z)=1+|a|^p-\E|a+Z|^p\ge0.044\,\delta$, and $\Phi_p(a+Z)\ge\delta/2$ if $|a|\ge1$.
+\end{lemma}
+
+\begin{proof}
+The function $a+x$ has derivative $1$ and mean $a$, which gives the formula. Put $\beta=\frac p2$, $S=(a+Z)^2$ and $\bar s=\E S=1+a^2$, and write $\Phi_p(a+Z)=B_1+B_2$ with $B_1=1+|a|^p-\bar s^\beta$ and $B_2=\bar s^\beta-\E S^\beta$. By subadditivity of $t\mapsto t^\beta$, $B_1\ge0$, and $B_2\ge0$ by Jensen's inequality. If $|a|\ge1$, the mean value theorem gives $\bar s^\beta-a^{2\beta}\le\beta a^{2\beta-2}$, so $\Phi_p(a+Z)\ge B_1\ge1-\frac p2|a|^{-\delta}\ge\frac\delta2$. Let $|a|<1$. For $f(s)=s^\beta$,
+\[
+f(\bar s)+f'(\bar s)(s-\bar s)-f(s)=\beta(1-\beta)\int_{[s,\bar s]}|r-s|\,r^{\beta-2}\dd r\ge\frac{\beta(1-\beta)}2(s-\bar s)^2\max(s,\bar s)^{\beta-2}.
+\]
+Taking expectations and keeping only the event $\{|Z|\le1\}$, on which $S\le(1+|a|)^2\le2\bar s$, we get $B_2\ge\frac{\beta(1-\beta)}2(2\bar s)^{\beta-2}\E[(S-\bar s)^2;|Z|\le1]$. Since $S-\bar s=(Z^2-1)+2aZ$ and the cross term is odd, $\E[(S-\bar s)^2;|Z|\le1]=\kappa_0+4a^2\kappa_2\ge\kappa_0\bar s$, where $\kappa_2=\E[Z^2;|Z|\le1]=2\cN(1)-1-2\rho(1)=0.198748\ldots$ and $\kappa_0=\E[(1-Z^2)^2;|Z|\le1]=2\kappa_2=0.397496\ldots$. As $\beta(1-\beta)=\frac{p\delta}4$ and $\bar s<2$,
+\[
+\Phi_p(a+Z)\ge B_2\ge\frac{p\,\kappa_0\,\delta}{2^{4+\delta/2}}\,\bar s^{-\delta/2}\ge\frac{p\,\kappa_0}{2^{4+\delta}}\,\delta\ge\frac{1.9\cdot0.397496}{2^{4.1}}\,\delta\ge0.044\,\delta . \qedhere
+\]
+\end{proof}
+
+The constant is crude: numerically $\min_a\Phi_p(a+Z)/\delta$ is attained at $a=0$ and equals $0.3468$, $0.3557$, $0.3630$, $0.3646$ at $p=1.9$, $1.95$, $1.99$, $1.999$ \numerical{} (\texttt{r5\_affine\_scan.py}), and $\Phi_p(Z)=1-\E|Z|^p=\frac12(2-\gamma_{\mathrm E}-\log2)\,\delta+O(\delta^2)$, where $\gamma_{\mathrm E}$ is Euler's constant and $\frac12(2-\gamma_{\mathrm E}-\log2)=0.36481\ldots$.
+
+\begin{proposition}[mean-zero derivative]\label{prop:G-meanzero}
+Let $1.769\le p\le2$ and let $\psi\in W^{1,p}(\gamma_1)$ satisfy $\E\psi'=0$. Then $\Phi_p(\psi)\ge0$. More precisely, for $1<p\le2$ and such $\psi$, $\Var_p(\psi)\le\frac12(16\sqrt{\pi/2})^{2-p}\,\E|\psi'|^p$ \onepass.
+\end{proposition}
+
+\begin{proof}
+Let $a=\E\psi$ and $g=\psi-a$. Since $\E g=0$, $\Var_p(\psi)=\E \mathcal R(a,g)\le2^\delta\E|g|^p$ by Lemma~\ref{lem:G-pointwise}(b). For $v\in L^1(\gamma_1)$ let $H_v(x)=\int_0^x(v-\E v)$ and $Sv=H_v-\E H_v$. By Tonelli's theorem and the Mills ratio bound $\bar\cN(r)\le\sqrt{\pi/2}\,\rho(r)$ for $r\ge0$, every locally absolutely continuous $u$ with $u'\in L^1(\gamma_1)$ satisfies
+\[
+\E|u-u(0)|\le\int_\R|u'(y)|\,\bar\cN(|y|)\dd y\le\sqrt{\pi/2}\,\E|u'| .
+\]
+Hence $\|Sv\|_1\le2\E|H_v|\le4\sqrt{\pi/2}\,\|v\|_1$, also for complex $v$. For bounded $v$, $G=Sv$ is Lipschitz with $\E G=0$ and $\E[ZG]=\E G'=0$ (Lemma~\ref{lem:G-tools}(a)), so $\|Sv\|_2\le2^{-1/2}\|v-\E v\|_2\le2^{-1/2}\|v\|_2$ by Lemma~\ref{lem:G-tools}(b), again also for complex $v$. The Riesz--Thorin theorem on simple functions, extended to $L^q(\gamma_1)$ by the $L^1$-boundedness of $S$ and Fatou's lemma, gives for $1\le q\le2$
+\[
+\E|Sv|^q\le C^\perp_q\,\E|v|^q,\qquad C^\perp_q=\big(4\sqrt{\pi/2}\big)^{2-q}2^{1-q}=\tfrac12\big(8\sqrt{\pi/2}\big)^{2-q}.
+\]
+Since $\E g'=\E\psi'=0$ and $\E g=0$, we have $g=g(0)+H_{g'}=Sg'$. Therefore $\Var_p(\psi)\le2^\delta C^\perp_p\E|\psi'|^p=\frac12(16\sqrt{\pi/2})^\delta\E|\psi'|^p$, and the factor is at most $1$ for $\delta\le\log2/\log(16\sqrt{\pi/2})=0.23117\ldots$, that is, for $p\ge1.7689$.
+\end{proof}
+
+\subsection{The linear term and the quadratic remainder}
+From now on $\frac32\le p<2$, so $\delta\in(0,\frac12]$ and $p'\le3$.
+
+\begin{lemma}[the linear term]\label{lem:G-linear}
+Let $a\in\R$, and let $g\in L^p(\gamma_1)$ satisfy $\E g=\E[Zg]=0$. Then
+\[
+|\E[F(a+Z)g]|\le13\,\delta\,\|1+Z^2\|_{p'}\|g\|_p\le45.1\,\delta\,\|g\|_p .
+\]
+\end{lemma}
+
+\begin{proof}
+For all $\alpha,\beta\in\R$, $\E[F(a+Z)g]=\E[\theta(Z)g]$ with $\theta(z)=F(a+z)-\alpha-\beta z$. We choose $\alpha,\beta$ with $|\theta(z)|\le13\delta(1+z^2)$; then H\"older's inequality and $\|1+Z^2\|_{p'}\le\|1+Z^2\|_3\le1+15^{1/3}<3.467$ give the claim.
+
+\emph{Case $|a|\le2$.} Take $(\alpha,\beta)=(a,1)$, so $\theta(z)=F(y)-y$ with $y=a+z$. For $|y|\ge1$, $|y|-|y|^{1-\delta}\le\delta|y|\log|y|\le\delta y^2$; for $0<|y|<1$, $|y|^{1-\delta}-|y|\le\delta|y|^{1-\delta}\log\frac1{|y|}\le\frac\delta{e(1-\delta)}<\delta$. So $|\theta(z)|\le\delta(1+y^2)\le\delta(9+2z^2)\le9\delta(1+z^2)$.
+
+\emph{Case $|a|>2$.} Take $(\alpha,\beta)=(F(a),F'(a))$, so $\theta(z)=(1-\delta)\int_0^z(|a+r|^{-\delta}-|a|^{-\delta})\dd r$. If $|z|\le|a|/2$, then for $|r|\le|z|$ the mean value theorem gives $\big||a+r|^{-\delta}-|a|^{-\delta}\big|\le\delta(|a|/2)^{-1-\delta}|r|\le\delta|r|$, so $|\theta(z)|\le\delta z^2/2$. If $|z|>|a|/2$, then $|z|>1$ and the segment from $a$ to $a+z$ lies in $[-3|z|,3|z|]$. Where $|a+r|\ge1$, $\big||a+r|^{-\delta}-|a|^{-\delta}\big|\le\delta\log(3|z|)$. Where $|a+r|<1$, $|a+r|^{-\delta}-|a|^{-\delta}\le\delta\big(\log\frac1{|a+r|}+\log|a|\big)|a+r|^{-\delta}$, and the integral of the right side over $\{r:|a+r|<1\}$ is $2\delta\big(\frac1{(1-\delta)^2}+\frac{\log|a|}{1-\delta}\big)\le\delta(8+4\log(2|z|))$. Hence
+\[
+|\theta(z)|\le\delta\big(|z|\log(3|z|)+8+4\log(2|z|)\big)\le\delta(z^2+4.1|z|+8)\le\delta(2z^2+12.21)\le13\delta(1+z^2),
+\]
+using $|z|\log(3|z|)+4\log(2|z|)\le z^2+4.1|z|$ for $|z|\ge1$ and $4.1^2<4\cdot4.21$.
+\end{proof}
+
+\begin{lemma}[the quadratic remainder]\label{lem:G-blowup}
+For every $\eps_2>0$ there are $\eps_B\in(0,\frac14]$ and $\delta_B\in(0,\frac12]$ such that for all $\delta\in(0,\delta_B]$, all $a\in\R$ and all Lipschitz $g$ with $\E g=\E g'=0$ and $\eps_2\delta\le\E \mathcal Q(g')\le\eps_B$,
+\[
+\E \mathcal R(a+Z,g)\le\tfrac34\,\E \mathcal Q(g').
+\]
+\end{lemma}
+
+\begin{proof}
+If not, there are $\eps_2>0$ and, for every $k$, numbers $\delta_k\in(0,\frac1k]$, $a_k\in\R$ and Lipschitz $g_k$ with $\E g_k=\E g_k'=0$, $\eps_2\delta_k\le t_k^2:=\E \mathcal Q_{p_k}(g_k')\le\frac1k$ and $\E \mathcal R_{p_k}(a_k+Z,g_k)>\frac34t_k^2$, where $p_k=2-\delta_k$.
+
+\emph{Step 1.} $1\le t_k^{-\delta_k}\le(\eps_2\delta_k)^{-\delta_k/2}\to1$. This is the only place where the lower bound on $\E \mathcal Q(g')$ is used.
+
+\emph{Step 2 (blow-up and splitting).} Let $G_k=g_k/t_k$, $u_k=G_k'\mathbf 1_{\{|t_kG_k'|\le1\}}$, $v_k=G_k'-u_k$, $U_k(x)=\int_0^xu_k$, $V_k(x)=\int_0^xv_k$, $\bar U_k=U_k-\E U_k$ and $\bar V_k=V_k-\E V_k$. Since $\E G_k=0$, $G_k=\bar U_k+\bar V_k$.
+
+\emph{Step 3 (the bounded part).} By Lemma~\ref{lem:G-pointwise}(c), $\E u_k^2\le\frac2{p_k(p_k-1)}2^{\delta_k}\to1$.
+
+\emph{Step 4 (the spikes).} By Lemma~\ref{lem:G-pointwise}(c), $|t_kG_k'|^{p_k}\le4\mathcal Q_{p_k}(t_kG_k')$ where $|t_kG_k'|>1$. Hence $\E|v_k|^{p_k}\le4t_k^{\delta_k}\le4$, $\gamma_1(|t_kG_k'|>1)\le4t_k^2$, and by H\"older's inequality $\E|v_k|\le4t_k^{2/p_k'}\to0$. By Lemma~\ref{lem:G-spikes}, $\|\bar V_k\|_{p_k}\to0$.
+
+\emph{Step 5 (the limit).} By Lemma~\ref{lem:G-compact}, along a subsequence $\bar U_k\to U_*$ in $L^2(\gamma_1)$, with $\E U_*=0$ and $\E U_*'^2\le1$. By Lemma~\ref{lem:G-tools}(a), $\E[Z\bar U_k]=\E G_k'-\E[Z\bar V_k]=-\E[Z\bar V_k]$, and $|\E[Z\bar V_k]|\le\|Z\|_3\|\bar V_k\|_{p_k}\to0$. So $\E[ZU_*]=0$, and Lemma~\ref{lem:G-tools}(b) gives $\E U_*^2\le\frac12$.
+
+\emph{Step 6.} By Lemma~\ref{lem:G-pointwise}(b) and Minkowski's inequality,
+\[
+\frac34<\frac{\E \mathcal R_{p_k}(a_k+Z,g_k)}{t_k^2}\le2^{\delta_k}t_k^{-\delta_k}\,\E|G_k|^{p_k}\le2^{\delta_k}t_k^{-\delta_k}\big(\|\bar U_k\|_2+\|\bar V_k\|_{p_k}\big)^{p_k}\longrightarrow\|U_*\|_2^2\le\frac12,
+\]
+a contradiction.
+\end{proof}
+
+The proof shows where the gradient spikes go: they form the part $v_k$, whose energy is of the same order as the right side and whose $L^1$ mass tends to $0$, so by Lemma~\ref{lem:G-spikes} they contribute nothing to the left side in the limit. Below the threshold $\E \mathcal Q(g')=\eps_2\delta$ the factor $t^{-\delta}$ could blow up, and that regime is handled by the main term.
+
+\subsection{Proofs of Theorem~\ref{thmG} and Corollary~\ref{corH}}
+
+\begin{proposition}[the local theorem]\newinpaper{}\label{prop:G-local}
+Let $c_1=0.044$. There are $\delta_1\in(0,0.1]$ and $\eps_0\in(0,\frac14]$ such that for all $\delta\in(0,\delta_1]$, all $a\in\R$ and all Lipschitz $g$ with $\E g=\E g'=0$ and $\eps:=\E \mathcal Q(g')\le\eps_0$,
+\[
+\Phi_p(a+Z+g)\ge\tfrac{c_1}2\,\delta .
+\]
+\end{proposition}
+
+\begin{proof}
+All quantities are finite. Since $\E g'=0$, $\E|1+g'|^p=1+\eps$; since $\E g=0$, $|\E(a+Z+g)|^p=|a|^p$; and $|a+Z+g|^p=|a+Z|^p+pF(a+Z)g+\mathcal R(a+Z,g)$. Hence
+\begin{equation}\label{eq:G-expansion}
+\Phi_p(a+Z+g)=\Phi_p(a+Z)+\eps-p\,\E[F(a+Z)g]-\E \mathcal R(a+Z,g).
+\end{equation}
+By Lemma~\ref{lem:G-tools}(c) and Lemma~\ref{lem:G-pointwise}, $\|g\|_p\le\frac\pi2\|g'\|_p\le\frac\pi2\,2^{1/p}(4\eps)^{1/2}\le5\eps^{1/2}$. Since $\E[Zg]=\E g'=0$ (Lemma~\ref{lem:G-tools}(a)), Lemma~\ref{lem:G-linear} gives $p|\E[F(a+Z)g]|\le C_4\delta\eps^{1/2}$ with $C_4=451$. By Lemma~\ref{lem:G-affine}, $\Phi_p(a+Z)\ge c_1\delta$ for $\delta\le0.1$. Fix $\eps_2=c_1/224$, let $\eps_B$ and $\delta_B$ be given by Lemma~\ref{lem:G-blowup} for this $\eps_2$, and put $\eps_0=\eps_B$.
+
+\emph{Regime $\eps\le\eps_2\delta$.} By Lemma~\ref{lem:G-pointwise}(b), Lemma~\ref{lem:G-tools}(c) and Lemma~\ref{lem:G-pointwise},
+\[
+\E \mathcal R(a+Z,g)\le2^\delta\E|g|^p\le2^{1/2}\big(\tfrac\pi2\big)^2\cdot2(4\eps)^{p/2}\le7(4\eps_2\delta)^{p/2}=28\,\eps_2\delta\,(4\eps_2\delta)^{-\delta/2},
+\]
+and the last factor is at most $2$ for small $\delta$, so $\E \mathcal R(a+Z,g)\le56\eps_2\delta=\frac{c_1}4\delta$. The linear term is at most $C_4\delta(\eps_2\delta)^{1/2}\le\frac{c_1}4\delta$ for small $\delta$. By \eqref{eq:G-expansion}, $\Phi_p(a+Z+g)\ge\frac{c_1}2\delta$.
+
+\emph{Regime $\eps_2\delta\le\eps\le\eps_0$, $\delta\le\delta_B$.} Lemma~\ref{lem:G-blowup} gives $\E \mathcal R(a+Z,g)\le\frac34\eps$, and $C_4\delta\eps^{1/2}\le\frac{c_1}2\delta+\frac{C_4^2}{2c_1}\delta\eps$. By \eqref{eq:G-expansion}, $\Phi_p(a+Z+g)\ge\frac{c_1}2\delta+\eps\big(\frac14-\frac{C_4^2}{2c_1}\delta\big)\ge\frac{c_1}2\delta$ for $\delta\le c_1/(2C_4^2)$.
+
+The conditions ``for small $\delta$'' depend only on $c_1$, $C_4$ and $\eps_2$, which gives $\delta_1$.
+\end{proof}
+
+\begin{proposition}[global compactness]\label{prop:G-global}
+Let $\delta_k\to0$ and $\eta_k\to0$, put $p_k=2-\delta_k$, and let $\psi_k\in C_c^\infty(\R)$ satisfy $\E|\psi_k'|^{p_k}=1$ and $\Var_{p_k}(\psi_k)\ge1-\eta_k$. Then, along a subsequence, $b_k:=\E\psi_k'\to\pm1$, and for large $k$, with $a_k=\E\psi_k/b_k$ and $g_k=(\psi_k-\E\psi_k)/b_k-Z$, the function $g_k$ is Lipschitz, $\E g_k=\E g_k'=0$, $\psi_k=b_k(a_k+Z+g_k)$ and $\E \mathcal Q_{p_k}(g_k')=|b_k|^{-p_k}-1\to0$.
+\end{proposition}
+
+\begin{proof}
+Let $m_k=\E\psi_k$, $h_k=\psi_k-m_k$ and $L_k=\exp(\delta_k^{-1/2})$. Split $h_k'=u_k+v_k$ with $u_k=h_k'\mathbf 1_{\{|h_k'|\le L_k\}}$, and define $\bar U_k$, $\bar V_k$ as in the proof of Lemma~\ref{lem:G-blowup}, so that $h_k=\bar U_k+\bar V_k$. Then $\E u_k^2\le L_k^{\delta_k}=e^{\sqrt{\delta_k}}\to1$, $\E|v_k|\le L_k^{1-p_k}\to0$ and $\E|v_k|^{p_k}\le1$. By Lemma~\ref{lem:G-spikes}, $\|\bar V_k\|_{p_k}\to0$, and by Lemma~\ref{lem:G-compact}, along a subsequence $\bar U_k\to U_*$ in $L^2(\gamma_1)$ and $u_k\rightharpoonup U_*'$ weakly in $L^2(\gamma_1)$, with $\E U_*=0$ and $\E U_*'^2\le1$. Since $\E h_k=0$, Lemma~\ref{lem:G-pointwise}(b) gives
+\[
+1-\eta_k\le\Var_{p_k}(\psi_k)=\E \mathcal R_{p_k}(m_k,h_k)\le2^{\delta_k}\big(\|\bar U_k\|_2+\|\bar V_k\|_{p_k}\big)^{p_k},
+\]
+so $\E U_*^2\ge1$. By Lemma~\ref{lem:G-tools}(b), $\E U_*^2\le\E U_*'^2\le1$, so equality holds and $U_*=\beta Z$ with $\beta^2=1$. Then $b_k=\E u_k+\E v_k\to\E U_*'=\beta$. For large $k$, $b_k\ne0$, $g_k$ is Lipschitz with $\E g_k=0$ and $\E g_k'=0$, $\psi_k=b_k(a_k+Z+g_k)$, and $\E \mathcal Q_{p_k}(g_k')=\E|h_k'/b_k|^{p_k}-1=|b_k|^{-p_k}-1\to0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thmG}]
+Let $c_1=0.044$, let $\delta_1$ and $\eps_0$ be as in Proposition~\ref{prop:G-local}, and put $c=c_1/4$. For $p\in(1,2)$ the functional $\Phi^\flat_p(\psi)=(1-c\delta)\E|\psi'|^p-\Var_p(\psi)$ is continuous on $W^{1,p}(\gamma_1)$ and $p$-homogeneous. Suppose that the theorem fails for every $\delta_0>0$. Then there are $\delta_k\in(0,\delta_1]$ with $\delta_k\to0$ and, by Lemma~\ref{lem:G-tools}(e), functions $\psi_k\in C_c^\infty(\R)$ with $\Phi^\flat_{p_k}(\psi_k)<0$. Such $\psi_k$ is not constant, so we may normalize $\E|\psi_k'|^{p_k}=1$, and then $\Var_{p_k}(\psi_k)>1-c\delta_k$. Proposition~\ref{prop:G-global} with $\eta_k=c\delta_k$ gives, along a subsequence, $\psi_k=b_k(a_k+Z+g_k)$ with $\eps_k:=\E \mathcal Q_{p_k}(g_k')\to0$. For large $k$, $\eps_k\le\eps_0$, and since $\E|\psi_k'|^{p_k}=|b_k|^{p_k}(1+\eps_k)$, Proposition~\ref{prop:G-local} gives
+\[
+\Phi^\flat_{p_k}(\psi_k)=|b_k|^{p_k}\big[\Phi_{p_k}(a_k+Z+g_k)-c\delta_k(1+\eps_k)\big]\ge|b_k|^{p_k}\delta_k\Big(\frac{c_1}2-\frac54c\Big)>0,
+\]
+a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{corH}]
+Let $p\in[2-\delta_0,2)$, $n\ge1$ and $\varphi\in W^{1,p}(\gamma_n)$. By Theorem~\ref{thm:ehrhard}, $\varphi^\sharp\in W^{1,p}(\gamma_1)$, $\Var_p(\varphi^\sharp)=\Var_p(\varphi)$ and $\int|(\varphi^\sharp)'|^p\dd\gamma_1\le\int|\nabla\varphi|^p\dd\gamma_n$. Theorem~\ref{thmG} applied to $\psi=\varphi^\sharp$ gives \eqref{eq:gaussH}.
+\end{proof}
+
+\subsection{Remarks}
+
+\begin{remark}[explicit constants]\onepass{}\label{rem:G-explicit}
+The original proof of Theorem~\ref{thmG} in the write-up of the second pass gives the gain $c=0.00285$. In place of Proposition~\ref{prop:G-global} it treats functions with $\E\psi'=0$ by Proposition~\ref{prop:G-meanzero} and large perturbations by an explicit bound, and it handles the quadratic remainder by a blow-up lemma with the sharp asymptotic factor $\frac12$. The write-up also proves an explicit exponent: $\Var_p(\varphi)\le\int|\nabla\varphi|^p\dd\gamma_n$ for all $n$, all $\varphi\in W^{1,p}(\gamma_n)$ and all $p\in[2-10^{-6},2)$. For this the blow-up is replaced by the explicit bound $\E \mathcal R(a+Z,g)\le0.79\,\E \mathcal Q(g')$ for $\delta\le10^{-6}$ and $\E \mathcal Q(g')\le399$, obtained by splitting $g'$ at the height $e^{6000}$. Below that height the energy is quadratic up to the factor $1.00602$; above it the spikes have Gaussian $L^1$ mass at most $1.00001\,e^{-5999.99}\,\E\mathcal Q(g')$; and outside $[-100,100]$ the Hardy inequality of Lemma~\ref{lem:G-tools}(d) gives a factor at most $0.0016001$. The hostile audit checked every constant of this argument in interval arithmetic (\texttt{check\_constants.py}). The final margin is $0.0034\,\delta$, and the argument works up to $\delta=1.177\cdot10^{-6}$. Neither blind reconstruction reconstructed the explicit value, which is far from the numerical threshold $p_*\approx1.1156$ of Section~\ref{sec:open}.
+\end{remark}
+
+\begin{remark}[why the mean is kept exact]\numerical{}\label{rem:G-halfline}
+Since $\Var_p(\psi)=\min_m\E \mathcal R(m,\psi-m)$, one may try to take $m=\psi(0)$ for nondecreasing $\psi$ and treat the two half-lines separately. This would need $\int_0^\infty \mathcal R(m,u)\rho\le\int_0^\infty|u'|^p\rho$ for all $m\in\R$ and all $u$ with $u(0)=0$, which is false: for $u(x)=x$ the ratio of the two sides is $1.000855$ at $p=1.99$ and $1.009958$ at $p=1.9$, with $m=-0.25$ (\texttt{explore\_HL2.py}; reproduced by the hostile audit at $40$ digits and by the first blind reconstruction). So the two half-lines are coupled through the mean, and the proof above expands around $a=\E\psi$.
+\end{remark}
+
+\begin{remark}[the cube]\newinpaper{}\label{rem:G-cube}
+For each fixed non-constant $\varphi\in C^2(\R)$ with bounded second derivative, the functions $f_n(x)=\varphi(n^{-1/2}(x_1+\dots+x_n))$ on $\Om_n$ satisfy $R_p(f_n)\to\int|\varphi'|^p\dd\gamma_1/\Var_p(\varphi)$ by the central limit theorem, as in \cite[(47)]{INV18}, and the limit is at least $(1-c\delta)^{-1}$ for $p\in[p_0,2)$ by Theorem~\ref{thmG}. So $R_p(f_n)>1$ for $n\ge n_0(\varphi,p)$, and the same holds for functions of several normalized block sums, by Corollary~\ref{corH}. This is not uniform in $\varphi$ and gives nothing on Problem~\ref{prob:main}. The remaining limit objects mix finitely many cube coordinates with a Gaussian part: functions $f$ on $\Om_k\times\R^m$ with $|\nabla f|^2=\sum_{i\le k}|D_if|^2+|\nabla_yf|^2$. To extend the dimension reduction to them one would need a mixed P\'olya--Szeg\H{o} inequality: if $f^{\sharp_y}(x,\cdot)$ is the Gaussian rearrangement of $f(x,\cdot)$ for each $x\in\Om_k$, is
+\[
+\E\Big(\sum_{i\le k}|D_if^{\sharp_y}|^2+|\pa_sf^{\sharp_y}|^2\Big)^{p/2}\le\E\Big(\sum_{i\le k}|D_if|^2+|\nabla_yf|^2\Big)^{p/2}\ ?
+\]
+The $L^p$ nonexpansivity of the rearrangement controls each difference $D_if^{\sharp_y}$ separately in $L^p$, and Theorem~\ref{thm:ehrhard} controls the Gaussian gradient, but the two are combined inside $(\cdot)^{p/2}$. Even with such an inequality, Problem~\ref{prob:main} also contains the pure cube part, Theorem~\ref{thmB} made uniform in $n$.
 \end{remark}
 
 \section{Open problems and numerical evidence}\label{sec:open}
 
-Problem~\ref{prob:main} asks whether the compactness argument of Theorem~\ref{thmB} can be made uniform in $n$. The dimension-free inputs available are Theorem~\ref{thmA} (near dictators), Lemma~\ref{lem:jensen} (first order on the affine extremals) and the stability form \eqref{eq:Phi2} of the Poincar\'e inequality. Two obstacles remain: the possible limit objects as $n\to\infty$, which mix Gaussian parts (through the central limit theorem) with finitely many cube coordinates; and the remainder in the expansion in $\delta$, which is not uniform when $|\nabla f|$ has spikes. Even the first-order statement $\kappa_p\ge1-o(\delta)$ would answer (Q2) negatively. By Proposition~\ref{propE}, an induction on the dimension must keep track of more than the pair $(f,|\nabla f|)$, for example of the derivative in the last coordinate separately. A necessary condition, and a natural intermediate target, is the Gaussian version.
-
-\begin{problem}\label{prob:gauss}
-Is $\kappa_p^G\ge1$ for $p$ close to $2$, that is, $\int|\varphi|^p\dd\gamma-|\int\varphi\dd\gamma|^p\le\int|\nabla\varphi|^p\dd\gamma$ for all $\varphi$ and all $p\in[p_0,2)$?
-\end{problem}
+Problem~\ref{prob:main} asks whether the compactness argument of Theorem~\ref{thmB} can be made uniform in $n$. The dimension-free inputs available are Theorem~\ref{thmA} (near dictators), Lemma~\ref{lem:jensen} (first order on the affine extremals) and the stability form \eqref{eq:Phi2} of the Poincar\'e inequality. Two obstacles remain: the possible limit objects as $n\to\infty$, which mix Gaussian parts (through the central limit theorem) with finitely many cube coordinates; and the remainder in the expansion in $\delta$, which is not uniform when $|\nabla f|$ has spikes. Even the first-order statement $\kappa_p\ge1-o(\delta)$ would answer (Q2) negatively. By Proposition~\ref{propE}, an induction on the dimension must keep track of more than the pair $(f,|\nabla f|)$, for example of the derivative in the last coordinate separately. The first version of this paper proposed the Gaussian version, $\kappa^G_p\ge1$ for $p$ close to $2$, as a necessary condition and a natural intermediate target. Corollary~\ref{corH} answers it. In Gauss space the first obstacle is removed by Ehrhard's rearrangement (Theorem~\ref{thm:ehrhard}), which reduces everything to dimension one, and the second by the Gaussian Hardy inequality (Lemma~\ref{lem:G-spikes}), which shows that narrow spikes of the derivative carry no mass in the limit. On the cube a reduction of this kind would need the mixed P\'olya--Szeg\H{o} inequality of Remark~\ref{rem:G-cube}, and the pure cube part, Theorem~\ref{thmB} made uniform in $n$, would remain.
 
 The following experiments are evidence only; none of them is used in a proof. They use local optimization (L-BFGS or BFGS from many starts), so their minima are upper bounds for the true minima within each class.
 \begin{itemize}
 \item \emph{All functions on $\Om_n$, $n\le8$} (original write-up: $n\le4$ with $40$ starts, $5\le n\le8$ with $36$ structured starts, $p\in\{1.1,1.3,1.5,1.7,1.9,1.95,1.99\}$). In every case $\min R_p=1.000000000$, and the five best local minima are dictators $c\,x_j$. An independent search by the hostile audit ($n=3,4,5$, $p\in\{1.05,1.2,1.5,1.8,1.95,1.99\}$, $40$--$60$ starts including adversarial ones) and one by the blind reconstruction ($n=2,3$ for $p\in[1.05,1.95]$, $n=4$ for $p\ge1.4$) found the same.
 \item \emph{Mixtures.} Block-symmetric functions with one, two or three single coordinates and one large block, and functions $f(x_1,x_2+\dots+x_{m+1})$ with $m=1000,2000$: no mixture beats $\min(1,\text{best symmetric})$.
 \item \emph{Symmetric functions} up to $n=4000$. The value of $p$ at which the minimum of $R_p$ over symmetric functions on $\Om_n$ crosses $1$ is about $1.075$, $1.098$, $1.103$, $1.1097$, $1.1124$ for $n=200$, $500$, $1000$, $2000$, $4000$.
-\item \emph{The Gaussian problem} \eqref{eq:gauss} in dimension one (piecewise linear $\varphi$, $600$ cells on $[-7,7]$). The minimum of the Gaussian ratio is $0.9837$, $0.9944$, $0.99943$, $1.0043$ at $p=1.1$, $1.11$, $1.115$, $1.12$, so it crosses $1$ at $p_*\approx1.1156$; the odd family of \S\ref{sec:certA} gives the same crossover. Near $p=2$ the Gaussian minimum is $1+0.365\,\delta+O(\delta^2)$, the value $1/\E|Z|^p=1+\frac12(2-\gamma-\log2)\delta+O(\delta^2)$ of linear $\varphi$ to first order. So $\kappa_p^G>1$ there numerically; on the cube the dictator, which has no Gaussian counterpart, keeps $\kappa_p$ at $1$.
+\item \emph{The Gaussian problem} \eqref{eq:gauss} in dimension one, which by Theorem~\ref{thm:ehrhard} is the problem in every dimension (piecewise linear $\varphi$, $600$ cells on $[-7,7]$). The minimum of the Gaussian ratio $\int|\varphi'|^p\dd\gamma_1/\Var_p(\varphi)$ is $0.9837$, $0.9944$, $0.99943$, $1.0043$ at $p=1.1$, $1.11$, $1.115$, $1.12$, so it crosses $1$ at $p_*\approx1.1156$; the odd family of \S\ref{sec:certA} gives the same crossover. Near $p=2$ the Gaussian minimum is $1+0.365\,\delta+O(\delta^2)$, the value $1/\E|Z|^p=1+\frac12(2-\gamma_{\mathrm E}-\log2)\delta+O(\delta^2)$ of linear $\varphi$ to first order. An independent computation by the second blind reconstruction of the second pass (piecewise linear $\psi$ on $[-6,6]$ with $240$ cells, $23$ starts, \texttt{gauss1d\_ratio.py}) gives the minima $1.121589$, $1.034878$, $1.017861$, $1.003634$ at $p=1.5$, $1.9$, $1.95$, $1.99$, that is, $(\min-1)/\delta=0.243$, $0.349$, $0.357$, $0.363$. So $\kappa_p^G>1$ there numerically, as Corollary~\ref{corH} now proves for $p$ close to $2$; on the cube the dictator, which has no Gaussian counterpart, keeps $\kappa_p$ at $1$.
 \item \emph{Stopped random walks} on $\Om_{14}$ and $\Om_{18}$, with $96$ stopping rules $\tau=\min\{k\ge k_0:|X_k|\ge c\sqrt{k+t_0}\}\wedge n$ and $p\in\{1.2,1.5,1.8\}$. The Davis ratio $\E|X_\tau|^p/\E\tau^{p/2}$ reaches $1.054$, but $\min R_p=1$, attained only by $\tau\equiv1$.
 \end{itemize}
-So in all tested classes $\min R_p=1$ for $p\ge1.12$, and below the crossover the best test functions are symmetric and approach the Gaussian problem. This is consistent with $\kappa_p=\min(1,\kappa_p^G)$, which would give $\kappa_p=1$ exactly on $[p_*,2)$, and with $p_n$ increasing to $p_*$. We state this only as a guess suggested by the data.
+So in all tested classes $\min R_p=1$ for $p\ge1.12$, and below the crossover the best test functions are symmetric and approach the Gaussian problem. This is consistent with $\kappa_p=\min(1,\kappa_p^G)$, which would give $\kappa_p=1$ exactly on $[p_*,2)$, and with $p_n$ increasing to $p_*$. We state this only as a guess suggested by the data. Near $p=2$, Corollary~\ref{corH} gives $\kappa^G_p>1$, so there the guess reduces to $\kappa_p=1$, which is Problem~\ref{prob:main}. Away from $p=2$ it leaves the following question.
+
+\begin{problem}\label{prob:threshold}
+Determine $p_G=\inf\{p_0\in(1,2):\kappa^G_p\ge1\text{ for all }p\in[p_0,2)\}$. Is $p_G=p_*$?
+\end{problem}
+
+By Corollary~\ref{corH}, $p_G\le2-\delta_0<2$, and $p_G>1$ by the sharp Gaussian constant $\sqrt{2/\pi}<1$ at $p=1$ (\S\ref{sec:known}) and continuity in $p$ for a fixed test function. Since $\kappa_p\le\kappa^G_p$, every $p_0$ as in Problem~\ref{prob:main} satisfies $p_0\ge p_G$. Numerically $p_G\approx1.1156$ \numerical, while the explicit bound of Remark~\ref{rem:G-explicit} is $p_G\le2-10^{-6}$ \onepass.
 
 \section{Computations}\label{sec:code}
-The directory \texttt{code/} contains the scripts, their data and their outputs, all as small text files. The certification scripts and the checks used in the proofs were rerun when this paper was prepared, and their stored outputs were reproduced exactly (timing lines aside). The longer numerical searches of \S\ref{sec:open} were not rerun; their stored logs are included. The origin of each file is given in parentheses.
+The directory \texttt{code/} contains the scripts, their data and their outputs, all as small text files. The certification scripts and the checks used in the proofs were rerun when this paper was prepared, and their stored outputs were reproduced exactly (timing lines aside). The longer numerical searches of \S\ref{sec:open} were not rerun; their stored logs are included. The four scripts added in the second version (the last four items) were rerun for it with one thread and reproduced their stored outputs exactly. The origin of each file is given in parentheses.
 
 \begin{sloppypar}
 \begin{itemize}
@@ -542,6 +823,10 @@ The directory \texttt{code/} contains the scripts, their data and their outputs,
 \item \texttt{check\_misc.txt} (hostile audit, output only): the numbers of Remark~\ref{rem:boolean}(b) and the slope $0.36481858$ of $1/\E|Z|^p$ in \S\ref{sec:open}.
 \item Numerical evidence of \S\ref{sec:open} (original write-up): \texttt{ratio.py} (exact evaluation of $R_p$ and its gradient on block-symmetric functions), \texttt{search\_full.py}, \texttt{search\_blocks.py}, \texttt{crossover\_sym.py}, \texttt{continuation.py}, \texttt{push\_crossover.py}, \texttt{mixed\_test.py}, \texttt{gauss1d.py}, \texttt{stopped\_walk.py}, the logs \texttt{log\_*.txt}, the result files \texttt{results\_*.json} and \texttt{testfun\_n2000.json}, and \texttt{stopped\_walk\_output.txt} (run for this paper). The data files of Theorem~\ref{thmC}(b) were produced by \texttt{crossover\_sym.py} and \texttt{push\_crossover.py}.
 \item Numerical evidence (hostile audit and blind reconstruction): \texttt{search\_small\_n.py} with \texttt{search\_small\_n.txt}; \texttt{r3\_small\_n.py}, \texttt{r5\_search.py}, \texttt{r5\_gauss.py}, \texttt{r5\_cube.py} with \texttt{r3\_small\_n\_output.txt} and \texttt{r5\_exploration\_output.txt}. The output path of \texttt{r5\_cube.py} is set to the current directory.
+\item \texttt{check\_constants.py}, output \texttt{check\_constants\_output.txt} (hostile audit of the second pass). Interval-arithmetic checks at $40$ digits of the constants of the second write-up: Lemma~\ref{lem:G-affine} (the corrected value $0.044$), the threshold $0.23117$ of Proposition~\ref{prop:G-meanzero}, Lemma~\ref{lem:G-linear} and the explicit argument of Remark~\ref{rem:G-explicit}. Of its $45$ checks, the two marked \texttt{FAIL} are the two corrections listed in \S\ref{sec:credits} (the values $0.0228$ and $0.916$ as originally written).
+\item \texttt{explore\_HL2.py}, output \texttt{explore\_HL2\_output.txt} (second write-up). Remark~\ref{rem:G-halfline}: the half-line inequality for $u(x)=\pm x$, with $m$ on a grid of step $0.05$ in $[-6,6]$.
+\item \texttt{r5\_affine\_scan.py}, output \texttt{r5\_affine\_scan\_output.txt} (first blind reconstruction of the second pass). The values of $\Phi_p(a+Z)/\delta$ after Lemma~\ref{lem:G-affine}, for $a$ on a grid of step $\frac1{40}$ in $[0,10]$, and the first-order coefficient $0.3648185773$ at $a=0$. Its columns for $a\ge20$ are not reliable (the quadrature is not adapted to large $a$) and are not used.
+\item \texttt{gauss1d\_ratio.py}, output \texttt{gauss1d\_ratio\_output.txt} (second blind reconstruction of the second pass). The Gaussian minima near $p=2$ in \S\ref{sec:open}.
 \end{itemize}
 \end{sloppypar}
 The certification scripts need Python~3 with \texttt{mpmath} (part~(b)) or \texttt{python-flint} (part~(a)); the searches also need \texttt{numpy} and \texttt{scipy}.
@@ -581,13 +866,23 @@ This work was done with Grok Bot and Cursor agents.
 
 \bibitem[BG99]{BG99} S.~G.~Bobkov and F.~G\"otze, \emph{Discrete isoperimetric and Poincar\'e-type inequalities}, Probab. Theory Related Fields \textbf{114} (1999), no.~2, 245--277.
 
+\bibitem[Bob97]{Bob97} S.~G.~Bobkov, \emph{An isoperimetric inequality on the discrete cube, and an elementary proof of the isoperimetric inequality in Gauss space}, Ann. Probab. \textbf{25} (1997), 206--214.
+
+\bibitem[Bor75]{Bor75} C.~Borell, \emph{The Brunn--Minkowski inequality in Gauss space}, Invent. Math. \textbf{30} (1975), 207--216.
+
+\bibitem[CK01]{CK01} E.~A.~Carlen and C.~Kerce, \emph{On the cases of equality in Bobkov's inequality and Gaussian rearrangement}, Calc. Var. Partial Differential Equations \textbf{13} (2001), 1--18.
+
 \bibitem[Dav76]{Dav76} B.~Davis, \emph{On the $L^p$ norms of stochastic integrals and other martingales}, Duke Math. J. \textbf{43} (1976), no.~4, 697--704.
 
-\bibitem[DLMF]{DLMF} F.~W.~J.~Olver, A.~B.~Olde Daalhuis, D.~W.~Lozier, B.~I.~Schneider, R.~F.~Boisvert, C.~W.~Clark, B.~R.~Miller, B.~V.~Saunders, H.~S.~Cohl and M.~A.~McClain (eds.), \emph{NIST Digital Library of Mathematical Functions}, Chapter~13, \texttt{https://dlmf.nist.gov/13}.
+\bibitem[DLMF]{DLMF} F.~W.~J.~Olver, A.~B.~Olde Daalhuis, D.~W.~Lozier, B.~I.~Schneider, R.~F.~Boisvert, C.~W.~Clark, B.~R.~Miller, B.~V.~Saunders, H.~S.~Cohl and M.~A.~McClain (eds.), \emph{NIST Digital Library of Mathematical Functions}, Chapter~13.
 
 \bibitem[DIR26]{DIR26} P.~Durcik, P.~Ivanisvili and J.~Roos, \emph{Sharp isoperimetric inequalities on the Hamming cube near the critical exponent}, Adv. Math. \textbf{503} (2026), Paper No.~111264, doi:10.1016/j.aim.2026.111264; arXiv:2407.12674.
 
 \bibitem[DIRX26]{DIRX26} P.~Durcik, P.~Ivanisvili, J.~Roos and X.~Xie, \emph{Sharp isoperimetric inequalities on the Hamming cube II: The critical exponent}, preprint, 2026, arXiv:2602.20462.
+
+\bibitem[Ehr83]{Ehr83} A.~Ehrhard, \emph{Sym\'etrisation dans l'espace de Gauss}, Math. Scand. \textbf{53} (1983), 281--301.
+
+\bibitem[Ehr84]{Ehr84} A.~Ehrhard, \emph{In\'egalit\'es isop\'erim\'etriques et int\'egrales de Dirichlet gaussiennes}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{17} (1984), 317--332.
 
 \bibitem[INV17]{INV17} P.~Ivanisvili, F.~Nazarov and A.~Volberg, \emph{Hamming cube and martingales}, C. R. Math. Acad. Sci. Paris \textbf{355} (2017), no.~10, 1072--1076, doi:10.1016/j.crma.2017.09.013.
 
@@ -596,6 +891,10 @@ This work was done with Grok Bot and Cursor agents.
 \bibitem[KP20]{KP20} J.~Kahn and J.~Park, \emph{An isoperimetric inequality for the Hamming cube and some consequences}, Proc. Amer. Math. Soc. \textbf{148} (2020), no.~10, 4213--4224; arXiv:1909.04274.
 
 \bibitem[Led96]{Led96} M.~Ledoux, \emph{Isoperimetry and Gaussian analysis}, in: Lectures on Probability Theory and Statistics (Saint-Flour, 1994), Lecture Notes in Math. \textbf{1648}, Springer, Berlin, 1996, 165--294.
+
+\bibitem[Pis86]{Pis86} G.~Pisier, \emph{Probabilistic methods in the geometry of Banach spaces}, in: Probability and Analysis (Varenna, 1985), Lecture Notes in Math. \textbf{1206}, Springer, Berlin, 1986, 167--241.
+
+\bibitem[ST74]{ST74} V.~N.~Sudakov and B.~S.~Tsirel'son, \emph{Extremal properties of half-spaces for spherically invariant measures}, Zap. Nauchn. Sem. Leningrad. Otdel. Mat. Inst. Steklov. (LOMI) \textbf{41} (1974), 14--24 (in Russian); English transl. in J. Soviet Math. \textbf{9} (1978), 9--18.
 
 \bibitem[Tal93]{Tal93} M.~Talagrand, \emph{Isoperimetry, logarithmic Sobolev inequalities on the discrete cube, and Margulis' graph connectivity theorem}, Geom. Funct. Anal. \textbf{3} (1993), no.~3, 295--314.
 

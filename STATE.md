@@ -1859,6 +1859,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N178 paper v3 writer done (05:38 PT): 31 pp. (v2: 24), title unchanged; new §8 (Theorem I radial bound, Theorem J = conj:F, item (iii) strong form, item (ii)
   false — Prop. 8.18), Theorem F at every radius, erratum 0.1962 → ≥ 0.19947; md5 3abfb3fa… / eecbc73d…; clean build. Source + STATUS + code committed (PDF held
   back; b2cea8f8); two v3 paper audits launched: auditor 1 bc-08d7653f… (mathematics), auditor 2 bc-f6bd6373… (consistency, credits, bibliography, code).
+- N205 paper v2 writer done (05:55 PT): 21 pp. (v1: 14); title 'On the sharp constant in the L^p Poincaré inequality on the Hamming cube and in Gauss space for
+  1<p<2'; new §8 (Ehrhard reduction credited as known, sketch; Theorem G 1D gain 1 − c(2−p), c = 0.011; Corollary H all n; affine bound 0.044δ; p₀ = 2 − 10⁻⁶
+  only in a † remark); Problem 9.1 (Gaussian threshold ≈ 1.1156); md5 51b522e5… / bf09a363…; clean build. Flags: Prop. 8.11 (constant combination) ‡; the level-2
+  blind's linear-term lemma has a slip in an intermediate step (paper uses the write-up's lemma); 7 references from memory. Source + STATUS + code committed (PDF
+  held back); two v2 paper audits launched.
 - N060 paper v4 audits (05:46 / 05:53 PT): audit 1 PASS WITH FIXES (R1–R9), audit 2 PASS WITH FIXES (F1–F7; F2 moderate: Theorem U credit); no math error.
   Revision 1 by the coordinator (05:55 PT; 11 replacements merging both; 57 pp.; md5 4dc20d0d… / e36a69ca…; clean build); confirmations requested.
 - N112 blind reconstruction D done (05:52 PT; bc-5c63bf6b…): R1–R6 all proved at level 1, incl. **R5: every (BP5) body of revolution in even n ≥ 6 is an

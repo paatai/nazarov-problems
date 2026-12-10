@@ -1,5 +1,143 @@
 # STATUS — paper/poincare-cube-lp
 
+## Version 2 (written 2026-12-10, not yet audited)
+
+Status: **Version 2: written, awaiting paper audits.** `main.tex` md5 `51b522e5ea50951a5e7803cbff53dd40` (903 lines),
+`main.pdf` md5 `bf09a363d666d5043f3d1e5b1885d115`, **21 pp.** Not committed: the writer ran no git commands that write.
+Starting point: version 1 FINAL (`main.tex` `9495575877e7d4d8e362222d6af3d6a2`, `main.pdf` `6fc59e6db4461511a7554f354b3eb377`, 14 pp.).
+
+- Title (updated): *On the sharp constant in the L^p Poincaré inequality on the Hamming cube and in Gauss space for 1 < p < 2*.
+  Running head: *The L^p Poincaré inequality on the cube and in Gauss space for 1<p<2*. pdftitle (ASCII): "On the sharp constant in
+  the Lp Poincare inequality on the Hamming cube and in Gauss space for 1<p<2". As in version 1, "on the sharp constant" claims
+  no determination of κ_p; the cube problem is stated as open.
+- Build: pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian), four passes in a fresh `/tmp/pcl2-final`; only `main.pdf` was
+  copied back. 0 errors, 0 LaTeX/package warnings, no undefined references or citations, no "??" in the PDF text, **no overfull
+  boxes**, no underfull `\vbox`. Eight underfull `\hbox`es in the `sloppypar` file list of §10 (badness 1406–10000); version 1
+  rebuilt the same way today gives the same eight. PDF metadata: Title as above, Author "Curated by Paata Ivanisvili", Creator,
+  Producer, Subject, Keywords empty (CreationDate/ModDate present, so the PDF md5 changes on every rebuild).
+- Formalities: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}`; the
+  prescribed acknowledgment sentence appears exactly once, verbatim (unchanged from version 1). A grep of `main.tex` and of the 8 new
+  code files for company and product names, e-mail patterns, URLs, `\address`, `\email`, `\thanks` finds only the acknowledgment
+  line. The DLMF URL of version 1 was removed (the entry stays, ending "Chapter 13."); the paper now has no URL.
+
+### Sources (read only)
+
+| file | md5 |
+|---|---|
+| `targets/poincare-cube-lp/AUDIT.md` (coordinator's verdict, second pass) | `c59bff1664e1da9df5d78e82267e1dd9` |
+| `targets/poincare-cube-lp/NOTE.md` | `8b3e6e2a3e9191792153ea298b7ea472` |
+| `targets/poincare-cube-lp/constructor_B.md` (second write-up) | `2a056e745747573464a6a81fccc58e66` |
+| `targets/poincare-cube-lp/audit_hostile_B.md` | `7f9b2f5726c261184d0d2c4e0b8a6e88` |
+| `targets/poincare-cube-lp/blind_statements_B.md` | `406411875883cec6a16235bd62413447` |
+| `targets/poincare-cube-lp/blind_reconstruction_B.md` (level 1) | `fd3da6affb0d384e32a49e6a7e996f3b` |
+| `targets/poincare-cube-lp/blind_reconstruction_B2.md` (level 2, R2 only) | `b56fdee3f7cb16f0d412ceba68791b78` |
+| `targets/ROLES.md` (changed since version 1, which recorded `29591905…`) | `75d172d33b685f923181b853a76e43d5` |
+| `problems/N205-sharp-constant-in-the-l-p-poincar-inequality-on/problem.tex` | `3368316fb4a51aaa7bdf6bcc31ff022a` |
+| `paper/poincare-cube-lp/AUDIT_paper_1.md`, `AUDIT_paper_2.md` (for the ‡ legend, S2) | not modified |
+
+### Changes from version 1
+
+- Abstract: adds the Gaussian theorem (p_0 < 2, all n, gain of order 2 − p), the proof idea (Ehrhard reduction, compactness
+  around affine functions, spikes controlled by a Gaussian Hardy inequality), "the CLT gives no obstruction", cube still open.
+  The phrase "and we give explicit upper bounds" was cut for length (Theorem C(b) and Table 2 are unchanged).
+- §1.2: (1.4) now written with γ_n; defines κ^G_{p,n} and κ^G_p = inf_n κ^G_{p,n}; cites [INV18, §3.5.2] (constant s_{p'}).
+- New §1.5 "The Gaussian inequality": Var_p notation, Ehrhard credit, **Theorem G** (1D, gain 1 − c(2−p)), **Corollary H**
+  (all n; κ^G_p > 1 on [p_0,2)), pointers to Remark 8.14 †, Lemma 8.7, Lemma 8.6, Proposition 8.8, Remark 8.16.
+- §1.6 (old §1.5): Problem 1.9 is now **Problem 1.10** (numbering shift from (1.9) = eq:gaussH); text notes Corollary H.
+- §1.7 Credits: new paragraph "Results added in version 2" (second write-up; hostile audit, VALID WITH FIXES, fixes listed
+  and incorporated; blind B; blind B2 at level 2; proof followed; novelty with the hostile's search list, without naming the
+  search database). New "Marks" paragraph: † = hostile only; ‡ = new in this write-up (version-1 ‡ items were checked by the two
+  paper audits, as suggested in AUDIT_paper_1 S2; version-2 ‡ items await audit); [numerical]; unmarked = both kinds of pass.
+  The macro `\auditonly` was renamed `\onepass` (same symbol †); `\numerical` added.
+- New **§8** "The Gaussian inequality near p = 2: proof of Theorem G and Corollary H" (§8.1–8.6, Theorem 8.1 to Remark 8.16).
+- §9 (old §8): obstacles paragraph updated (both obstacles removed in Gauss space; cube would need a mixed Pólya–Szegő
+  inequality); old Problem prob:gauss replaced by the statement that Corollary H answers it; new **Problem 9.1** (determine
+  p_G; is p_G = p_*?) with p_G ≤ 2 − δ_0, p_G > 1, p_0 ≥ p_G, p_G ≈ 1.1156 [numerical], p_G ≤ 2 − 10⁻⁶ †. Gaussian numerics
+  bullet: valid in every dimension by Theorem 8.1; B2's cross-check (1.121589, 1.034878, 1.017861, 1.003634 at p = 1.5, 1.9, 1.95,
+  1.99); "γ" in ½(2 − γ − log 2) fixed to γ_E (Euler's constant; it clashed with the Gaussian measure).
+- §10 (old §9): four new bullets (below) and a sentence that they were rerun for version 2.
+- Bibliography: added Bob97, Bor75, CK01, Ehr83, Ehr84, Pis86, ST74; DLMF URL removed.
+
+### Contents of §8 and numbering map (paper ↔ second pass)
+
+| paper | content | constructor B | blind B (lvl 1) | blind B2 (lvl 2) | hostile B | proof followed | mark |
+|---|---|---|---|---|---|---|---|
+| Thm 8.1 | Ehrhard: u^♯ ∈ W^{1,p}(γ_1), ∫|(u^♯)'|^p ≤ ∫|∇u|^p; κ^G_{p,n} = κ^G_{p,1} | Thm 1 | R1 proved | — | KNOWN, credit | sketch of blind B (Bobkov + coarea + v_ε = u + εy) | known, cited |
+| Lemma 8.3 | pointwise (F, R, Q), E|g'|^p ≤ 2(4ε)^{p/2} | (E1)–(E3) | — | Lemma 1.1, Cor 1.2 | — | B2 | unmarked |
+| Lemma 8.4 | IBP, Hermite, Maurey–Pisier, tails 10C/(M−1), Hardy, density | Lemma T, (2.1) | — | Lemmas 2.1–2.4, 2.7 | — | B2 (rotation proof of (c) written out) | unmarked |
+| Lemma 8.5, 8.6 | compactness; spikes carry no mass | — | — | Lemmas 2.5, 2.6 | — | B2 | unmarked |
+| Lemma 8.7 | affine: ≥ 0.044δ (p ≥ 1.9), ≥ δ/2 if |a| ≥ 1 | Lemma 2.6 (0.0228 claimed) | R5 (0.205δ) | Lemma 3.1 (0.1δ) | fix: split at |a| = 1 | constructor, corrected per hostile | unmarked |
+| Prop 8.8 | Eψ' = 0: Φ_p ≥ 0 for p ≥ 1.769; Var_p ≤ ½(16√(π/2))^{2−p}E|ψ'|^p | Lemma 2.4, Lemma P | R4 (stronger, 0.886) | — | VALID | constructor | explicit bound † |
+| Lemma 8.9 | linear term: 13δ‖1+Z²‖_{p'}‖g‖_p ≤ 45.1δ‖g‖_p | Lemma 2.7 | — | Lemma 4.1 (own) | VALID, interval-checked | constructor | unmarked |
+| Lemma 8.10 | blow-up: E R ≤ ¾ E Q(g') for ε_2δ ≤ E Q(g') ≤ ε_B | (Lemma 3.1, factor ½) | — | Lemma 5.1 | — | B2 | unmarked |
+| Prop 8.11 | local theorem, c_1 = 0.044, C_4 = 451, ε_2 = c_1/224 | — | — | Prop 6.1 (c_1 = 0.1) | — | B2 with constructor's constants | **‡** |
+| Prop 8.13 | global compactness, L_k = exp(δ_k^{−1/2}) | — | — | Prop 7.1 | — | B2 | unmarked |
+| Thm G, Cor H | proofs, c = c_1/4 = 0.011 | Thm 2 (c = 0.00285), Cor 3 | R3 given R2 | Thm 7.2 (c = 1/40) | VALID | B2 + Thm 8.1 | unmarked |
+| Rem 8.14 | explicit: c = 0.00285, p_0 = 2 − 10⁻⁶, split at e^{6000}, 0.79, margin 0.0034δ, up to δ = 1.177·10⁻⁶ | Lemma 4.1, Thm 2E, Cor 3E | — | — | table A (interval) | description only | † |
+| Rem 8.15 | (HL) half-line decoupling fails: 1.000855 (p = 1.99), 1.009958 (p = 1.9), m = −0.25 | §5 failed route | reproduced | — | 40 digits | — | [numerical] |
+| Rem 8.16 | cube: CLT test functions, mixed Pólya–Szegő question | §8 stretch | — | — | "a remark, not proved" | own formulation | ‡ |
+
+### Code added in version 2 (byte-for-byte copies, each < 1 MB; `cmp` against the source confirmed)
+
+| file | md5 | bytes | source | supports |
+|---|---|---|---|---|
+| `code/check_constants.py` | `8901c051bc78c162152624f45e6a2845` | 9261 | `targets/poincare-cube-lp/code_hostile_B/` | Lemma 8.7 fix (0.0440416 at p = 1.9), threshold 0.23117, Lemma 8.9, Remark 8.14 |
+| `code/check_constants_output.txt` | `5ba319f3d160c9466baf954d030c710c` | 13655 | same | 45 checks: 43 PASS, 2 FAIL (= the two corrections 0.0228, 0.916) |
+| `code/explore_HL2.py` | `1b1b2536268f6844e9098289d2e6fbf0` | 1209 | `targets/poincare-cube-lp/code_B/` | Remark 8.15 |
+| `code/explore_HL2_output.txt` | `9e70c4bc3461a7f5ce0e351a6f9f4dab` | 310 | same | |
+| `code/r5_affine_scan.py` | `469e94e328d591f6c8b49407a12f60b2` | 1373 | `targets/poincare-cube-lp/code_blind_B/` | values after Lemma 8.7 (0.3468, 0.3557, 0.3630, 0.3646; 0.3648185773) |
+| `code/r5_affine_scan_output.txt` | `32d9e80435171202efae9bec9d52a31e` | 884 | same | columns a ≥ 20 unreliable, not used |
+| `code/gauss1d_ratio.py` | `e8c0a0b915a7430d80caeb6f664ebfd4` | 4290 | `targets/poincare-cube-lp/code_blind_B2/` | §9 Gaussian bullet (B2 cross-check) |
+| `code/gauss1d_ratio_output.txt` | `85afedb1759e0a3a04bab92c8bce3e89` | 765 | same | |
+
+`code/` now has 87 files, 881 709 bytes in total; none over 1 MB (largest `testfun_asym_n4000.json`, unchanged).
+
+Reruns (fresh copy in `/tmp/pcl2-rerun`, `OMP/OPENBLAS/MKL/NUMEXPR_NUM_THREADS=1`, `nice -n 10`, `timeout 900`; Python 3.12.3,
+numpy 2.5.5, scipy 1.18.1, mpmath 1.3.0). stdout compared with `cmp` to the stored outputs: **byte-identical for all four**;
+stderr empty; rc = 0.
+
+| script | wall time |
+|---|---|
+| `explore_HL2.py` | 0.54 s |
+| `r5_affine_scan.py` | 46.3 s |
+| `check_constants.py` | 0.12 s |
+| `gauss1d_ratio.py` | 97.5 s |
+
+No new computations were run.
+
+### Items for the auditors
+
+1. **Hybrid proof of Theorem G (‡).** §8 follows B2 (Lemmas 1.1–2.7, 5.1, Props 6.1, 7.1), but with the constructor's Lemma 2.6
+   (corrected: 0.044δ for p ∈ [1.9, 2), δ/2 for |a| ≥ 1) in place of B2's Lemma 3.1 (0.1δ), and the constructor's Lemma 2.7
+   (13δ(1+z²), hostile-checked) in place of B2's Lemma 4.1. Hence c_1 = 0.044, C_4 = 10·45.1 = 451, ε_2 = c_1/224, δ_1 ≤ 0.1 and
+   the gain c = c_1/4 = 0.011 (B2: c_1 = 0.1, c = 1/40). Proposition 8.11 is marked ‡ and the Marks paragraph says it is the only
+   marked statement used in the main proofs. Please check that the substituted hypotheses match (Lemma 8.9 needs Eg = E[Zg] = 0
+   and p ≥ 3/2; Lemma 8.7 needs δ ≤ 0.1).
+2. **B2's Lemma 4.1** has a slip in an intermediate step (a bound that is false for large |z|; the final bound holds). This is why
+   the constructor's Lemma 2.7 is used. Not mentioned in the paper.
+3. **Ehrhard sketch (Theorem 8.1)** follows blind B's proof and is labelled a sketch; the write-up's different proof is mentioned
+   in one sentence. Theorem 8.1 is credited as known [Ehr83, Ehr84, CK01]; Bobkov [Bob97], Sudakov–Tsirel'son [ST74] and Borell
+   [Bor75] are cited for the functional isoperimetric inequality.
+4. **† items:** Remark 8.14 (c = 0.00285, p_0 = 2 − 10⁻⁶, all its constants), the explicit bound ½(16√(π/2))^{2−p} in
+   Proposition 8.8, and p_G ≤ 2 − 10⁻⁶ in §9. The explicit constant 45.1 of Lemma 8.9 is used in the proof (any constant would do)
+   and is left unmarked; the hostile checked it in interval arithmetic and B2 proved a lemma of the same kind.
+5. **‡ items new in version 2:** Proposition 8.11 (constants), Remark 8.16 (block sums via Corollary H; the displayed mixed
+   Pólya–Szegő question; the remark on L^p nonexpansivity). Also written by the writer without a source line-by-line: the rotation
+   proof of Maurey–Pisier in Lemma 8.4(c) (standard), the proof details of Lemma 8.3(c) for s ≤ −1, and Problem 9.1 with its
+   short justification (p_G > 1 via the sharp constant √(2/π) at p = 1 and continuity).
+6. **Notation:** Var_p(u) = ∫|u|^p dγ_n − |∫u dγ_n|^p (the sources' Ent_p); in §8 the remainder and its normalized form are
+   𝓡(y,h), 𝓠(s) (calligraphic, to avoid clashing with the cube ratio R_p(f) and with Q_p(h) of §4); Euler's constant γ_E.
+7. **New bibliography entries** (Bob97, Bor75, CK01, Ehr83, Ehr84, Pis86, ST74) were written from memory and **not checked
+   against a database**; issue numbers omitted. Please verify volumes and pages.
+8. **Credits wording:** "the sharp Gaussian constant is discussed there only at p = 1" and the novelty search list are taken
+   from `audit_hostile_B.md` §4; the search database is not named (ROLES rule on product names).
+9. The required hostile fixes are all applied: Ehrhard credit; Lemma 2.6 constant (0.022797 < 0.0228 at p = 1.9 → split at
+   |a| = 1, 0.044); the 0.916 → 0.9161 rounding (mentioned; enters only Remark 8.14; conclusion unaffected: exact factor 0.91598);
+   cube paragraph as a remark; the "δ ≈ 10⁻³–10⁻⁴" estimate dropped.
+10. Page count grew from 14 to 21.
+
+## Version 1 (FINAL) — record kept unchanged below
+
 Status: **FINAL (version 1; 2026-12-09 07:35 PT). Version 1, revision 1 passed both paper audits: audit 1 (`AUDIT_paper_1.md`) PASS WITH FIXES → confirmation PASS; audit 2 (`AUDIT_paper_2.md`) PASS WITH FIXES → confirmation PASS. `main.tex` md5 9495575877e7d4d8e362222d6af3d6a2, `main.pdf` md5 6fc59e6db4461511a7554f354b3eb377, 14 pp. History: Version 1: draft (awaiting two paper audits)** (2026-12-09). `main.tex` md5 `8744af80e829ceb08eaff1d390039bec`,
 `main.pdf` md5 `ec8e0663480abf8276977b5604a3ba48`, **14 pp.** Not committed: the writer ran no git commands that write.
 

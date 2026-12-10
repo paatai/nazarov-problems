@@ -1,0 +1,4 @@
+p=1.5: min ratio over 23 starts = 1.121589 (start 'tanh(2x)'); 1/E|Z|^p = 1.162737; (min-1)/delta = 0.2432; rel. deviation of minimizer from linear on |x|<3: 9.61e-01; all starts > 1: True
+p=1.9: min ratio over 23 starts = 1.034878 (start 'x + noise 0'); 1/E|Z|^p = 1.035926; (min-1)/delta = 0.3488; rel. deviation of minimizer from linear on |x|<3: 1.52e-01; all starts > 1: True
+p=1.95: min ratio over 23 starts = 1.017861 (start 'affine a=0'); 1/E|Z|^p = 1.018109; (min-1)/delta = 0.3572; rel. deviation of minimizer from linear on |x|<3: 7.17e-02; all starts > 1: True
+p=1.99: min ratio over 23 starts = 1.003634 (start 'affine a=0'); 1/E|Z|^p = 1.003643; (min-1)/delta = 0.3634; rel. deviation of minimizer from linear on |x|<3: 1.18e-02; all starts > 1: True
