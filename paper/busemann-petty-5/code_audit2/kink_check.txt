@@ -1,0 +1,28 @@
+(1) Lemma 2.2 on the tilted double cone conv(D u {+-p}), p = (0.35, -0.2, 1), D = unit disc in x3 = 0
+  u=e3 w=(+1.00,+0.00,0): finite-difference A'(u;w) = -5.099557428756 (extrapolation spread 2.7e-10), Lemma 2.2: -pi<w,p'> - 4|w| = -5.0995574287564, diff 4.0e-13
+  u=e3 w=(+0.00,+1.00,0): finite-difference A'(u;w) = -3.371681469282 (extrapolation spread 4.1e-11), Lemma 2.2: -pi<w,p'> - 4|w| = -3.371681469282, diff 3.6e-14
+  u=e3 w=(+0.60,-0.80,0): finite-difference A'(u;w) = -5.1623892818278 (extrapolation spread 2.9e-10), Lemma 2.2: -pi<w,p'> - 4|w| = -5.1623892818282, diff 4.3e-13
+  u=e3 w=(-0.28,+0.96,0): finite-difference A'(u;w) = -3.0889381304589 (extrapolation spread 2.7e-11), Lemma 2.2: -pi<w,p'> - 4|w| = -3.088938130459, diff 2.1e-14
+  kink sum A'(e3;e1) + A'(e3;-e1) = -7.9999999999996  (Lemma 2.2: -h_Z(e1) = -8)
+  generic u: A'(u;w) = -0.7361855762118, -A'(u;-w) = -0.7361855762118, Lemma 2.2 = -0.73618557621183, max diff 3.5e-14
+  generic u: A'(u;w) = -0.41983809375141, -A'(u;-w) = -0.41983809375141, Lemma 2.2 = -0.4198380937514, max diff 6.4e-15
+
+(2) Remark 2.5: cube [-1,1]^3, u = (1,1,0)/sqrt2, theta_t = u cos t + e3 sin t
+  max |clipped section area - (4-|eps|)sqrt(2+eps^2)| over t in [-0.3,0.3]: 1.8e-15
+  one-sided slope in direction +e3: -1.9999999998
+  one-sided slope in direction -e3: -1.9999999998
+  h_Z(e3) = int |<xi,e3>| rho^3 omega over the two edges = 4.000000000000 (kink sum -h_Z = -4 claimed)
+
+(3) identity (1.2) on the ellipsoid diag(1.0, 1.7, 0.6) B^3 (smooth, b_u != 0)
+  max deviation of h u - (h/A) b_u from the support point, and of A from pi det(D)/|Du|, over 5 directions: 5.6e-14
+
+(4) identity (1.2) in the plane for affine images of the regular hexagon (planar solutions with corners)
+  regular hexagon: max deviation over the 6 edges = 5.6e-16
+  affine image (seed 0, det 0.098): max deviation = 3.3e-16
+  affine image (seed 1, det 0.722): max deviation = 4.4e-16
+  affine image (seed 2, det 0.677): max deviation = 8.9e-16
+  control, the square (not a solution): max deviation = 1.000
+
+(5) Corollary 2.7(b),(c): brute-force faces of the constructed directions
+  (b) double cone over an l_3-type disc, apex p = (0.4,0.3,0.9), H = nu^perp tilted: maximizers of <w+s nu,.> over B u {+-p} are a point of B and p in all 5 random tests: True
+  (c) cylinder B + [-v,v], v = (0.3,-0.5,0.8): for u in v^perp projecting to w the face is b + [-v,v] (length 2|v|) in all 5 random tests: True

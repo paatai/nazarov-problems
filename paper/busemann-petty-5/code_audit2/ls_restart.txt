@@ -1,0 +1,14 @@
+n=3.0 trial=7: stored end point: residual 6.666e-03 (json 6.666e-03), ellipse distance 3.044e-02, min(h+h'') = -2.760e-04
+  restart 1: residual 2.220e-16 after 57 evaluations, ellipse distance 1.110e-16, min(h+h'') = +1.000e+00
+  restart 2: residual 0.000e+00 after 3 evaluations, ellipse distance 1.110e-16, min(h+h'') = +1.000e+00
+  restart 3: residual 0.000e+00 after 1 evaluations, ellipse distance 1.110e-16, min(h+h'') = +1.000e+00
+  restart 4: residual 0.000e+00 after 1 evaluations, ellipse distance 1.110e-16, min(h+h'') = +1.000e+00
+  one run of up to 6000 evaluations from the stored point: residual 2.220e-16 after 57, ellipse distance 1.110e-16, min(h+h'') = +1.000e+00
+  T iterated from the body defined by the stored h: residual 6.695e-03 -> 2.079e-03 (5 steps) -> 3.360e-08 (40 steps); distance to the ball 3.044e-02 -> 2.443e-08
+n=4.0 trial=5: stored end point: residual 8.085e-03 (json 8.085e-03), ellipse distance 1.045e-02, min(h+h'') = +4.224e-08
+  restart 1: residual 7.549e-03 after 600 evaluations, ellipse distance 1.078e-02, min(h+h'') = +3.157e-06
+  restart 2: residual 1.110e-16 after 47 evaluations, ellipse distance 1.110e-16, min(h+h'') = +1.000e+00
+  restart 3: residual 0.000e+00 after 9 evaluations, ellipse distance 1.110e-16, min(h+h'') = +1.000e+00
+  restart 4: residual 0.000e+00 after 1 evaluations, ellipse distance 1.110e-16, min(h+h'') = +1.000e+00
+  one run of up to 6000 evaluations from the stored point: residual 5.418e-03 after 6000, ellipse distance 1.205e-02, min(h+h'') = +1.509e-07
+  T iterated from the body defined by the stored h: residual 8.084e-03 -> 7.354e-04 (5 steps) -> 8.861e-12 (40 steps); distance to the ball 1.045e-02 -> 5.546e-12

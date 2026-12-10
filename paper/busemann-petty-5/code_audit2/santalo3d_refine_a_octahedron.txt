@@ -1,0 +1,5 @@
+(a) paper's routines, h_IK by discrete maximum over a Fibonacci grid of NT points (octahedron)
+  NQ=6000 NT= 40000 octahedron Psi(K)=0.60792  Psi(IK)=0.73721
+  NQ=6000 NT=160000 octahedron Psi(K)=0.60792  Psi(IK)=0.73280
+  NQ=6000 NT=640000 octahedron Psi(K)=0.60792  Psi(IK)=0.73081
+  octahedron: deficit ratio with NT = 640000: 0.6866 (paper, NT = 40000: see santalo_3d.txt)

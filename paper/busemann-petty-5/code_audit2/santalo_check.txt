@@ -1,0 +1,29 @@
+(i) band eps = 2e-4, w = 0.08
+  n=3 m=  800: deficit(K) = 4.512494e-07  deficit(IK) = 6.968034e-08  margin Psi(IK)-Psi(K) = 3.815690e-07
+  n=3 m= 1600: deficit(K) = 4.512494e-07  deficit(IK) = 6.968034e-08  margin Psi(IK)-Psi(K) = 3.815690e-07
+  n=3 m= 3200: deficit(K) = 4.512494e-07  deficit(IK) = 6.968034e-08  margin Psi(IK)-Psi(K) = 3.815690e-07
+  n=3 change of the margin from m=1600 to m=3200: 1.1e-16
+  n=3 Proposition D (second order): deficit(K) = 4.514987e-07  deficit(IK) = 6.916534e-08  margin = 3.823333e-07
+  n=3 paper's code (lyapunov_test.json): deficit(K) = 4.512000e-07  margin = 3.815000e-07
+  n=4 m=  800: deficit(K) = 7.560180e-07  deficit(IK) = 3.049733e-08  margin Psi(IK)-Psi(K) = 7.255206e-07
+  n=4 m= 1600: deficit(K) = 7.560180e-07  deficit(IK) = 3.049733e-08  margin Psi(IK)-Psi(K) = 7.255206e-07
+  n=4 m= 3200: deficit(K) = 7.560180e-07  deficit(IK) = 3.049733e-08  margin Psi(IK)-Psi(K) = 7.255206e-07
+  n=4 change of the margin from m=1600 to m=3200: 0.0e+00
+  n=4 Proposition D (second order): deficit(K) = 7.565308e-07  deficit(IK) = 3.021428e-08  margin = 7.263165e-07
+  n=4 paper's code (lyapunov_test.json): deficit(K) = 7.560000e-07  margin = 7.255000e-07
+
+(ii) cylinder B^2 x [-1,1] in R^3
+  Psi(K)/Psi(B) = (2 pi)(2 pi/3)/(4 pi/3)^2 = 0.7500000000
+  Psi(IK)/Psi(B) = 0.89624934   (paper: 0.8962440 revolution code, 0.89638 3-d code)
+
+(iii) cube and octahedron: inner hull approximations of IK on cube-sphere grids
+  sanity: cube sections at e3, (1,1,0), (1,1,1): 4.00000000, 5.65685425, 5.19615242  (exact 4, 5.65685425, 5.19615242); octahedron: 2.00000000, 1.41421356, 1.29903811  (exact 2, 1.41421356, 1.29903811)
+  cube: Psi(K)/Psi(B) = 0.607927;  Psi(P_m)/Psi(B) for N = 64, 128, 256: 0.811075, 0.808419, 0.807403;  Richardson (N^-2): 0.807533, 0.807064
+  octahedron: Psi(K)/Psi(B) = 0.607927;  Psi(P_m)/Psi(B) for N = 64, 128, 256: 0.737984, 0.732663, 0.731694;  Richardson (N^-2): 0.730889, 0.731371
+  deficit ratio of the octahedron (1 - Psi(IK))/(1 - Psi(K)) = 0.6852  (paper: 0.670); cube: 0.4921
+  paper (santalo_3d): cube 0.60792 -> 0.81033, octahedron 0.60792 -> 0.73721
+
+(iv) Banach-Mazur distance to the ball in the positions diag(1,..,1,lam), band eps = 2e-4, w = 0.08
+  K: d - 1 = 1.9225e-04  (paper 1.92e-4)
+  IK, n=3: d - 1 = 3.0433e-04  (paper 3.04e-4)
+  IK, n=4: d - 1 = 4.1045e-04  (paper 4.1e-4)

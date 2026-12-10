@@ -1,0 +1,7 @@
+(b) inner hull approximations with the conical points of IK added (cube)
+  cube       N=  64 (24588 directions): Psi(P_m)/Psi(B) = 0.806159
+  cube       N= 128 (98316 directions): Psi(P_m)/Psi(B) = 0.806205
+  cube       N= 256 (393228 directions): Psi(P_m)/Psi(B) = 0.806216
+  cube       Richardson (N^-2) from successive pairs: 0.806220, 0.806220
+  cube       Psi(K)/Psi(B) = 6/pi^2 = 0.607927; with the last Richardson value: deficit ratio 0.4942, exponent log Psi(IK)/log Psi(K) = 0.4328
+  paper: cube 0.81033, octahedron 0.73721, ratio 0.670 (octahedron), exponent at most 0.613

@@ -36,3 +36,10 @@ form of Petty's theorem is Marini–De Philippis 2014 (Petty covered C² bodies)
 **N112 → PARTIAL (modest).** **N113 (BP8): no progress claimed** — the BP8 statements (regularity; BP5 ∧ BP8 ⟹ ellipsoid; K, K° both BP5 ⟹ ellipsoid) are known in
 substance. Apply the hostile's fixes (attributions; c₃; Conjecture S ⟹ MSY for convex bodies only; the three one-line gaps) and the blind's (redundant hypothesis;
 Marini–De Philippis). Open: Lemma F (smooth meridians in ℝ⁴), odd n and n ≥ 6, the general problem. Paper: `paper/busemann-petty-5/` (version 1).
+
+## Coordinator's note after the paper audits (2026-12-09 18:59 PT)
+Both paper audits of `paper/busemann-petty-5/` (version 1) found the ℝ³ values of Ψ(IK) for bodies that are not of revolution biased upward (the support
+function of IK was taken as a maximum over grid points, wrong at first order at ridges and conical points of IK). Corrected by two independent methods:
+c₃ ≈ 0.69 (not 0.67 as recorded above); octahedron deficit ratio 0.691, exponent 0.635; Conjecture S still holds in every computed case. The verdict is
+unchanged. Both audits also reproduced the least-squares restart and found the multipliers of Proposition D already in ANRY21 §9 (spectral gap in an
+unrefereed 2026 preprint); the second-order expansion of the volume product remains new.

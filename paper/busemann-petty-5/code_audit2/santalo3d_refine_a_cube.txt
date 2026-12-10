@@ -1,0 +1,5 @@
+(a) paper's routines, h_IK by discrete maximum over a Fibonacci grid of NT points (cube)
+  NQ=6000 NT= 40000 cube       Psi(K)=0.60792  Psi(IK)=0.81033
+  NQ=6000 NT=160000 cube       Psi(K)=0.60792  Psi(IK)=0.80819
+  NQ=6000 NT=640000 cube       Psi(K)=0.60792  Psi(IK)=0.80708
+  cube: deficit ratio with NT = 640000: 0.4921 (paper, NT = 40000: see santalo_3d.txt)

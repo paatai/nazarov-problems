@@ -1477,6 +1477,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   no. 6, 5320–5337, arXiv:1006.1546; BM-neighbourhood wording; typo; MM12 attribution; Lemma 3.8 dependence; rounding of five bounds; ℝ³ non-revolution values
   biased upward (grid max of h_IK; corrected c₃ ≈ 0.69, octahedron 0.691/0.635; Conjecture S still holds, min margin 0.0191); least-squares follow-up reproduced;
   cite Spektor 2026 preprint arXiv:2607.09412 for the multipliers and rate 3/(n+1)). Cor. 2.7(b),(c) and Prop. D independently confirmed. Awaiting audit 2.
+  Paper v1 audit 2 (18:59 PT, bc-6e3b7c09…): PASS WITH FIXES (10: BM-neighbourhood wording; ANRY21 locator §1; typo; MM12 (2) vs (3); multipliers of Prop. D already in
+  ANRY21 §9, spectral gap in arXiv:2607.09412 — expansion of the volume product new; cylinder listed as non-revolution; polytope values biased (c₃ ≈ 0.69, exponent
+  0.635, margins ≥ 0.097); Prop. D gives 9/(n+1)² only as an upper bound; rounding of five bounds; least-squares restarts reproduced). Prop. D recomputed from volumes
+  (2.4·10⁻⁹); smallest margin 3.815690·10⁻⁷. Both audits in → revision 1 by the v1 writer (resumed). Record note on c₃ added to targets/busemann-petty-5-8/AUDIT.md.
 - uncentered-maximal-dimension (N029) constructor B (bc-c6211ae1…): the fractional tiling lemma FPL in ℝ² (or a class beyond Trotter's Thms 1–2), a
   structured LP on Trotter's set (cover or dual certificate), n ≥ 3.
   Constructor B done (16:01 PT; unaudited): **FPL_(2,1) is FALSE** [computer-assisted; exact integer dual certificate on V_* = 128×128 square minus two unit holes

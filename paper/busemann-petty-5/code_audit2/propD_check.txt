@@ -1,0 +1,23 @@
+Multipliers: closed form of lambda_k = P_k^{(n)}(0) vs Gegenbauer values, n = 3..30, even k <= 200
+  max relative difference 3.1e-13; (n-1)|lambda_k| <= 3/(n+1) for all even k >= 4: True; q_k > 0 for even k >= 4: True; (n-1) lambda_2 = -1 and (n-1) lambda_4 = 3/(n+1): True
+
+Second-order coefficients of Psi(K)/Psi(B) and Psi(IK)/Psi(B): fitted from actual volumes vs Proposition D
+  n=3 phi=P4                         Psi(K): fit -2.33333333 pred -2.33333333 | Psi(IK): fit -1.31250000 pred -1.31250000 | difference coefficient fit +1.02083333 pred +1.02083333
+  n=3 phi=P6                         Psi(K): fit -4.15384615 pred -4.15384615 | Psi(IK): fit -1.62259615 pred -1.62259615 | difference coefficient fit +2.53125000 pred +2.53125000
+  n=3 phi=P8                         Psi(K): fit -5.82352941 pred -5.82352941 | Psi(IK): fit -1.74165614 pred -1.74165614 | difference coefficient fit +4.08187328 pred +4.08187328
+  n=3 phi=0.7 + 0.5 P2 + P4 - 0.6 P6 Psi(K): fit -3.82871795 pred -3.82871795 | Psi(IK): fit -1.89663462 pred -1.89663462 | difference coefficient fit +1.93208333 pred +1.93208333
+  n=4 phi=P4                         Psi(K): fit -1.28000000 pred -1.28000000 | Psi(IK): fit -0.46080000 pred -0.46080000 | difference coefficient fit +0.81920000 pred +0.81920000
+  n=4 phi=P6                         Psi(K): fit -1.63265306 pred -1.63265306 | Psi(IK): fit -0.29987505 pred -0.29987505 | difference coefficient fit +1.33277801 pred +1.33277801
+  n=4 phi=P8                         Psi(K): fit -1.77777778 pred -1.77777778 | Psi(IK): fit -0.19753086 pred -0.19753086 | difference coefficient fit +1.58024691 pred +1.58024691
+  n=4 phi=0.7 + 0.5 P2 + P4 - 0.6 P6 Psi(K): fit -1.86775510 pred -1.86775510 | Psi(IK): fit -0.56875502 pred -0.56875502 | difference coefficient fit +1.29900008 pred +1.29900008
+  n=5 phi=P4                         Psi(K): fit -0.81818182 pred -0.81818182 | Psi(IK): fit -0.20454545 pred -0.20454545 | difference coefficient fit +0.61363636 pred +0.61363636
+  n=5 phi=P6                         Psi(K): fit -0.78571429 pred -0.78571429 | Psi(IK): fit -0.07672991 pred -0.07672991 | difference coefficient fit +0.70898437 pred +0.70898438
+  n=5 phi=P8                         Psi(K): fit -0.68421053 pred -0.68421053 | Psi(IK): fit -0.03274054 pred -0.03274054 | difference coefficient fit +0.65146998 pred +0.65146998
+  n=5 phi=0.7 + 0.5 P2 + P4 - 0.6 P6 Psi(K): fit -1.10103896 pred -1.10103896 | Psi(IK): fit -0.23216822 pred -0.23216822 | difference coefficient fit +0.86887074 pred +0.86887074
+  n=6 phi=P4                         Psi(K): fit -0.57142857 pred -0.57142857 | Psi(IK): fit -0.10495627 pred -0.10495627 | difference coefficient fit +0.46647230 pred +0.46647230
+  n=6 phi=P6                         Psi(K): fit -0.42857143 pred -0.42857143 | Psi(IK): fit -0.02429543 pred -0.02429543 | difference coefficient fit +0.40427600 pred +0.40427600
+  n=6 phi=P8                         Psi(K): fit -0.30545455 pred -0.30545455 | Psi(IK): fit -0.00701227 pred -0.00701227 | difference coefficient fit +0.29844227 pred +0.29844227
+  n=6 phi=0.7 + 0.5 P2 + P4 - 0.6 P6 Psi(K): fit -0.72571429 pred -0.72571429 | Psi(IK): fit -0.11370262 pred -0.11370262 | difference coefficient fit +0.61201166 pred +0.61201166
+  largest relative deviation of a fitted coefficient from Proposition D: 2.4e-09
+
+Paper's quoted values (n = 3): k = 4: -21/9 = -2.33333, -21/16 = -1.31250; k = 6: -54/13 = -4.15385, -(54/13)(25/64) = -1.62260
