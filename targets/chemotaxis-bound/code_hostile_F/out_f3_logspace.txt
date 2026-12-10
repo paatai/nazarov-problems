@@ -1,0 +1,29 @@
+/workspace/targets/chemotaxis-bound/code_hostile_F/f3_logspace.py:31: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  tot += quad(f, a, b, epsabs=0, epsrel=1e-11, limit=200)[0]
+/workspace/targets/chemotaxis-bound/code_hostile_F/f3_logspace.py:34: IntegrationWarning: The algorithm does not converge.  Roundoff error is detected
+  in the extrapolation table.  It is assumed that the requested tolerance
+  cannot be achieved, and that the returned result (if full_output = 1) is 
+  the best which can be obtained.
+  tot += quad(f, a, u, epsabs=0, epsrel=1e-11, limit=200)[0]
+/workspace/targets/chemotaxis-bound/code_hostile_F/f3_logspace.py:31: IntegrationWarning: The maximum number of subdivisions (200) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  tot += quad(f, a, b, epsabs=0, epsrel=1e-11, limit=200)[0]
+/workspace/targets/chemotaxis-bound/code_hostile_F/f3_logspace.py:34: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  tot += quad(f, a, u, epsabs=0, epsrel=1e-11, limit=200)[0]
+# Lemma F3 (independent, swapped order): gamma*E_1 tau_{r1}; F3 proves <= 0.8285 log g + 1.67 and uses <= 2 log g
+#  gamma    gamma*E   ratio/log g   0.8285log g+1.67   2 log g
+  1e2     2.0751     0.4506       5.4854      9.2103
+  1e3     3.0904     0.4474       7.3931     13.8155
+  1e4     4.2128     0.4574       9.3008     18.4207
+  1e5     5.3557     0.4652      11.2085     23.0259
+  1e6     6.5044     0.4708      13.1162     27.6310
+  1e7     7.6549     0.4749      15.0238     32.2362
+  1e8     8.8059     0.4780      16.9315     36.8414

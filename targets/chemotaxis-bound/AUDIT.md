@@ -183,3 +183,13 @@ F3 (E₁τ_{r₁} ≤ 2γ⁻¹log γ), F4 (rim kernel D_v ≥ 0.1v^{−1/2}), F5
 rem:Ltimes); lem:tail re-derived; delay on the route of rem:route c⁻¹(log γ + 2 log log γ + log σ⁻¹) + O(1). [numerical] capture-time ratio ≈ 0.45–0.48 of log γ;
 √v·D_v ≈ 0.71–0.82. Open: T-decay for T > 2; the constant 1/(16π^{3/2}); Q2(b).
 Hostile audit F and blind reconstruction F (level 1, `blind_statements_F.md`: R1–R6) launched (09:10 PT).
+
+## Hostile audit F (bc-bebcb1f2…, `audit_hostile_F.md`, md5 34d35266ad59f6fdd5315b94748fdb0d), finished 2026-12-10 09:32 PT — recorded by the coordinator
+**No fatal, serious or moderate error.** **Theorem F1 (log γ needed at every fixed T ∈ [1, γ^{1/2}]) VALID** (the binding condition (G2) puts γ₀ at ~10^26); F0, F-A, F2, F3, F4,
+the assembly, the lem:tail re-derivation, F5, F7 VALID; F6 VALID WITH FIXES (wording); **Theorem F8 VALID** (dependency to disclose); **Corollary F9 VALID**; the route
+remark VALID WITH FIXES (tag). Fixes: (1) e^{−1/4}(4π)^{−1/2} = 0.219696 (not ≥ 0.2197; c = 4·10⁻⁶ still holds); (2) F6 is the paper's lem:densitya argument with thresholds
+1/16 and 1/8, not an independent route; (3) retag the route remark '[proved, granting rem:route]'; (4) rename |S|_m (it is ∫ρdρ). Numerics (independent): F3 to four
+digits up to γ = 10⁸; F4 floors with margin ≥ 5.8; F2's window arrival density 0.12–0.14 vs 0.023 used. Dependency: F8 needs the case a < 1 < r₀ of the γ^{1/2}
+hitting-density bound — three audits have re-derived it (same argument), no blind reconstruction. Novelty: NEW AS FAR AS WE CAN TELL (the only new work citing KNRY,
+flux-limited chemotaxis 2026, treats a bounded-drift model). Most dangerous steps: in F1 the arrival mass per dyadic block (F2's deconvolution error 1/Γ(μ+1) beaten
+through (G3), where T ≤ γ^{1/2} is essential); in F8 the a < 1 < r₀ hitting density.

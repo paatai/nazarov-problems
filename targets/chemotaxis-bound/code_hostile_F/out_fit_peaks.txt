@@ -1,0 +1,5 @@
+(i)  a + b log g : a=0.0328 b=0.00766  max|res|=0.0018  (asymptotic slope 1/(16 pi^1.5) = 0.01122)
+(ii) c g^p       : c=0.0544 p=0.0687  max|res|=0.0003
+(iii) source model: max rel. dev = 0.039
+per-decade increments of peak/g^(1/2): [0.0147 0.0179 0.0201]
+local slope d(peak/g^.5)/d log g on successive half-decades: [0.00592 0.00681 0.00746 0.00806 0.00856 0.00889]

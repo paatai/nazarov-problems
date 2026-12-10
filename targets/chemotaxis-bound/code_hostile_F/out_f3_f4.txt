@@ -1,0 +1,25 @@
+# Lemma F3: gamma * E_1 tau_{r1}, swapped-order quadrature (independent of code_F)
+#   (1/m overflows in double precision for gamma >= 1e5; f3_logspace.py covers gamma = 1e2..1e8)
+#   gamma   gamma*E_1tau   /log(gamma)   F3 bound 0.8285 log g + 1.67   used: 2 log g
+  1e2       2.0751     0.4506       5.4854       9.2103
+  1e3       3.0904     0.4474       7.3931      13.8155
+  1e4       4.2128     0.4574       9.3008      18.4207
+
+# Lemma F4: sqrt(v) D_v(r1, rho); claimed >= 0.112 at rho = r1 (v >= 4/g) and >= 0.1 for rho in [r1 - sqrt(v)/10, r1] (v >= 8/g)
+  gamma=   1e+04  h=2.00e-04 n= 1987  v=4.000e-04 (diag only)  sqrt(v)D(r1,r1)=0.6639  min_window=0.6470 (cells 11)  mass=1.000000
+  gamma=   1e+04  h=2.00e-04 n= 1987  v=4.660e-04 (diag only)  sqrt(v)D(r1,r1)=0.6825  min_window=0.6668 (cells 11)  mass=1.000000
+  gamma=   1e+04  h=2.00e-04 n= 1987  v=5.429e-04 (diag only)  sqrt(v)D(r1,r1)=0.6997  min_window=0.6838 (cells 12)  mass=1.000000
+  gamma=   1e+04  h=2.00e-04 n= 1987  v=6.325e-04 (diag only)  sqrt(v)D(r1,r1)=0.7155  min_window=0.6997 (cells 13)  mass=1.000000
+  gamma=   1e+04  h=2.00e-04 n= 1987  v=7.368e-04 (diag only)  sqrt(v)D(r1,r1)=0.7299  min_window=0.7144 (cells 14)  mass=1.000000
+  gamma=   1e+04  h=2.00e-04 n= 1987  v=8.584e-04 (v>=8/g)     sqrt(v)D(r1,r1)=0.7430  min_window=0.7281 (cells 15)  mass=1.000000
+  gamma=   1e+04  h=2.00e-04 n= 1987  v=1.000e-03 (v>=8/g)     sqrt(v)D(r1,r1)=0.7550  min_window=0.7408 (cells 16)  mass=1.000000
+  gamma=   1e+05  h=6.32e-05 n= 5307  v=4.000e-05 (diag only)  sqrt(v)D(r1,r1)=0.6598  min_window=0.6427 (cells 11)  mass=1.000000
+  gamma=   1e+05  h=6.32e-05 n= 5307  v=6.840e-05 (diag only)  sqrt(v)D(r1,r1)=0.7148  min_window=0.6984 (cells 14)  mass=1.000000
+  gamma=   1e+05  h=6.32e-05 n= 5307  v=1.170e-04 (v>=8/g)     sqrt(v)D(r1,r1)=0.7521  min_window=0.7377 (cells 18)  mass=1.000000
+  gamma=   1e+05  h=6.32e-05 n= 5307  v=2.000e-04 (v>=8/g)     sqrt(v)D(r1,r1)=0.7768  min_window=0.7648 (cells 23)  mass=1.000000
+  gamma=   1e+05  h=6.32e-05 n= 5307  v=3.420e-04 (v>=8/g)     sqrt(v)D(r1,r1)=0.7940  min_window=0.7840 (cells 30)  mass=1.000000
+  gamma=   1e+05  h=6.32e-05 n= 5307  v=5.848e-04 (v>=8/g)     sqrt(v)D(r1,r1)=0.8074  min_window=0.7992 (cells 39)  mass=1.000000
+  gamma=   1e+05  h=6.32e-05 n= 5307  v=1.000e-03 (v>=8/g)     sqrt(v)D(r1,r1)=0.8197  min_window=0.8128 (cells 51)  mass=1.000000
+  refinement gamma=1e4 v=8.0e-04: sqrt(v)D(r1,r1) = 0.73712 (h=2.0e-04), 0.73712 (h=1.0e-04)
+  refinement gamma=1e4 v=1.0e-03: sqrt(v)D(r1,r1) = 0.75497 (h=2.0e-04), 0.75497 (h=1.0e-04)
+  reference: free value 1/(r1 sqrt(4 pi v)) * sqrt(v) = 0.3989 ; reflected value 1/(r1 sqrt(pi v)) * sqrt(v) = 0.7979
