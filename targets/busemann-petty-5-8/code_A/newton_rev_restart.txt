@@ -1,0 +1,6 @@
+n=3.0 trial=7 restarted from its endpoint (min h''+h there = -1.113e-07): res=2.22e-16 ell_dist=1.11e-16 nfev=64
+n=4.0 trial=5 restarted from its endpoint (min h''+h there = 4.224e-08): res=5.94e-03 ell_dist=1.17e-02 nfev=3000
+Probe of the stalled run n=4 trial 5:
+Wulff body of stalled c: true BP5 residual 0.008083858722953474 convex (False, 4.6454212565549824e-07)
+T-iteration from it: res [0.00808379, 3.696e-05, 2.4e-07, 0.0, 0.0]
+J=16 LM from stalled point: res 0.007544584670044818 ell_dist (0.010931794705250197, 0.9999893436197633) min h''+h 6.47336790837727e-08 nfev 2500

@@ -1442,6 +1442,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
 ## Twenty-ninth wave (launched 2026-12-09 14:32 PT; ~3 h, ≤ 2 cores at nice 10; STILL OPEN)
 - busemann-petty-5-8 (N112, N113 = fifth and eighth Busemann–Petty problems): note-writer + constructor A (bc-0ecae38c…): bodies of revolution (1D
   functional equations), structural facts, a quantitative local result, numerics.
+  Constructor A done (16:03 PT; unaudited): both problems OPEN, no counterexample. [proved] kink balance — every face of a BP5 body is a point or a strictly
+  convex facet (no polytopes, cylinders, double cones; C¹ ⟹ strictly convex; polytopes n ≥ 4 already Zhang 1999); [proved, given Caffarelli/Petty/MSY] BP8
+  solutions C^∞₊, BP5 ∧ BP8 ⟹ ellipsoid, K and K° both BP5 ⟹ ellipsoid; ℝ⁴ bodies of revolution: strictly convex, endpoint curvatures and all jets agree with
+  the same-axes ellipse, real-analytic ⟹ ellipsoid, Radon meridian ⟹ ellipsoid. [numerical] Conjecture S (Santaló monotonicity of I) implies BP5; 271/271
+  tests. Missing Lemma F (smooth meridian with infinite-order contact at pole and equator equals the ellipse). Blind statements A (R1–R6); hostile A and blind
+  A launched.
 - uncentered-maximal-dimension (N029) constructor B (bc-c6211ae1…): the fractional tiling lemma FPL in ℝ² (or a class beyond Trotter's Thms 1–2), a
   structured LP on Trotter's set (cover or dual certificate), n ≥ 3.
   Constructor B done (16:01 PT; unaudited): **FPL_(2,1) is FALSE** [computer-assisted; exact integer dual certificate on V_* = 128×128 square minus two unit holes

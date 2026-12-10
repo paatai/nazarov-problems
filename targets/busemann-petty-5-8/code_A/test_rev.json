@@ -1,0 +1,18 @@
+{
+ "ellipse a=1 b=1 n=2.5 max|res|": 4.440892098500626e-16,
+ "ellipse a=1 b=2 n=2.5 max|res|": 8.429901221518321e-09,
+ "ellipse a=2 b=0.5 n=2.5 max|res|": 7.144352276444721e-08,
+ "ellipse a=1 b=1 n=3 max|res|": 4.440892098500626e-16,
+ "ellipse a=1 b=2 n=3 max|res|": 6.794927620568103e-09,
+ "ellipse a=2 b=0.5 n=3 max|res|": 7.746862329405246e-08,
+ "ellipse a=1 b=1 n=4 max|res|": 4.440892098500626e-16,
+ "ellipse a=1 b=2 n=4 max|res|": 7.529246337512063e-09,
+ "ellipse a=2 b=0.5 n=4 max|res|": 9.1330959683944e-08,
+ "ellipse a=1 b=1 n=5 max|res|": 6.661338147750939e-16,
+ "ellipse a=1 b=2 n=5 max|res|": 1.0395834082466138e-08,
+ "ellipse a=2 b=0.5 n=5 max|res|": 1.0135657424470423e-07,
+ "cylinder R^3 A(alpha<=pi/4) err": 2.9564928283321024e-09,
+ "cylinder R^3 A(pi/2) - 4/pi": -3.272462909320595e-06,
+ "T(ellipse 1x2) normalised, n=3: max|rho-1|": 7.71062953486279e-08,
+ "T(ellipse 1x2) normalised, n=4: max|rho-1|": 7.710629512658329e-08
+}
