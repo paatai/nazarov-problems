@@ -1,25 +1,76 @@
 # STATUS — paper/projection-body-fixed-points
 
-Status: **Version 1: draft (awaiting paper audits)** (2026-12-09, 23:25 UTC; `main.tex` md5 66084da6eb492b5094b649f8f61f7381,
-`main.pdf` md5 f38137b70fe1b876e9b4779a9a6a8924, **15 pp.**). Not committed: the writer ran no git commands that write.
+Status: **Version 1, revision 1 (2026-12-10, 00:10 UTC): every required fix of both paper audits applied; awaiting
+confirmation.** `main.tex` md5 5551037452e18bcca0cd0db5039bd6e1, `main.pdf` md5 f791835ed3fde7cadfbf6013cde389e3, **15 pp.**
+Audit 1 (`AUDIT_paper_1.md`, F1–F6) and audit 2 (`AUDIT_paper_2.md`, F1–F8) both returned PASS WITH FIXES on version 1.
+History: Version 1: draft (2026-12-09, 23:25 UTC; `main.tex` md5 66084da6eb492b5094b649f8f61f7381, `main.pdf` md5
+f38137b70fe1b876e9b4779a9a6a8924, 15 pp.). Not committed: the writer ran no git commands that write, and did not edit the audit
+files or `code_audit1/`, `code_audit2/`.
 
 - Title: *Fixed points of the projection body operator in R³: prisms, mixed configurations and bodies of revolution*
 - Problem: N108, fixed points of the projection body operator ([FNRZ11, §1]; [FNRZ10, §1]), read as (FP) ΠK = TK and
-  (P2) Π²K = cK. **The problem is not solved** (verdict PARTIAL (modest) in `AUDIT.md`). The paper proves Theorem A (structure in
-  R³ with finitely many atoms, sharpened: strictly convex, prism, or mixed type 𝒞ₙ (n ≥ 2) / 𝒫ₙ (n ≥ 3)), Theorem B (no
-  Z+C, Z+I, Z+C+I solves (P2)), Theorem C (bodies of revolution: cylinder or strictly convex; normal form T = diag(aU, b)) and
-  Proposition D (cylinder linearization L, √2 ≤ r(L) ≤ π/2). Known in substance and credited: (FP) ⇒ (P2), the product formula
-  and family, Weil's theorem with the matroid write-up of its proof. Open (§7): Lemma S, Lemma M, infinitely many atoms, the
-  converse (P2) ⇒ (FP), the classification (Conjecture 1.3).
-- Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor={Curated by Paata Ivanisvili}`. The
-  acknowledgment is exactly "This work was done with Grok Bot and Cursor agents." No affiliations, addresses or e-mail
-  addresses. A grep of `main.tex` and `code/` for company and product names, e-mail patterns, URLs and absolute paths finds only
-  the acknowledgment line (and `@` as the matrix product in Python).
+  (P2) Π²K = cK. **The problem is not solved** (verdict PARTIAL (modest) in `AUDIT.md`). The paper proves the following.
+  - Theorem A: the structure in R³ when the generating measure has finitely many atoms. K is strictly convex, a prism, or of
+    mixed type 𝒞ₙ (n ≥ 2; the other circles pass through a common atom) or 𝒫ₙ (n ≥ 3).
+  - Theorem B: no Z+C, Z+I or Z+C+I solves (P2).
+  - Theorem C: a body of revolution is a cylinder or strictly convex, with normal form T = diag(aU, b).
+  - Proposition D: the cylinder linearization L has √2 ≤ r(L) ≤ π/2.
+
+  Credited: Weil's theorem is known. Known in substance: (FP) ⇒ (P2), the product formula and family, and the matroid proof of
+  Weil's theorem. Open (§7): Lemma S, Lemma M, infinitely many atoms, the converse (P2) ⇒ (FP), and the classification
+  (Conjecture 1.3).
+- Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor={Curated by Paata Ivanisvili}`, both unchanged.
+  The acknowledgment is exactly "This work was done with Grok Bot and Cursor agents." There are no affiliations, addresses or
+  e-mail addresses.
+
+## Revision 1: fixes from the paper audits
+
+Line numbers refer to the revised `main.tex`. "As written" means the auditor's replacement text was used verbatim.
+
+| audit | item | location | done |
+|---|---|---|---|
+| 1 | F1: abstract, "zonoid" → "nonzero zonoid" (Z = {0} gives a prism, which solves (P2)) | l. 60, abstract | yes, as written |
+| 1 | F2(a): Theorem A (𝒞ₙ), "pass through one common atom" | l. 115, Theorem A | yes, as written |
+| 1 | F2(b): proof of Thm 4.4, z_*^⊥ = TL ∈ T𝓛_c(μ) = 𝓛_c(ν) = {z^⊥ : z ∈ 𝒜(μ)}, so z_* is an atom | l. 370, proof of Thm 4.4 | yes, as written; checked (see below) |
+| 1 | F3: Prop. D, "Numerically r(L) = √2" moved out of the statement and labelled [numerical]; upper bound not proved | l. 136, after Prop. D | yes, as written |
+| 1 + 2 | audit 1 F4 = audit 2 F7: max L*²1 ≈ 2.128 > 2 labelled [numerical] | l. 515, §5.3 | yes, merged: audit 2's text (≈ and the label). Audit 1's extra word "numerically" is dropped as redundant with the label |
+| 1 (+ 2) | audit 1 F5 = audit 2 S1: "in our numerical experiments only ellipsoids were found … [numerical]" | l. 131, §1.4 | yes, as written |
+| 1 | F6(a): "known or known in substance" | l. 139, §1.5 | yes, as written |
+| 1 | F6(b): "Theorem 3.7 is known: it is Weil's theorem … Its matroid proof is known in substance: …" | l. 139, §1.5 | yes, as written |
+| 2 | F1: [OMS21] near the ball: balls in place of ellipsoids, valuations intertwining rigid motions, Π not covered [OMS21, §1] | l. 92, §1.2 | yes, as written |
+| 2 | F2: §7, "Only local results are known [SZ17, Iva18]; for other Minkowski valuations see [OMS21]" | l. 558, §7 | yes, as written |
+| 2 | F3: Weil bodies are only the products whose factors are segments and centrally symmetric planar convex bodies | l. 139, §1.5 | yes, as written |
+| 2 | F4: Basterfield–Kelly for incidence spaces | l. 289, §3.3 fact (i) | yes, as written (supersedes audit 1 S3) |
+| 2 | F5: Gar06 dropped from the list of searched sources | l. 141, §1.5 | yes, as written. Gar06 is still cited for Chapter 4 and Problem 4.4 |
+| 2 | F6: proof of Lemma 2.3, directional-derivative argument replaces "by approximation" | l. 175, proof of Lemma 2.3 | yes, as written; checked (see below) |
+| 2 | F8: §8, exactness claim now excepts the timing line of `test_rev.txt` | l. 561, §8 | yes, as written. The file was not regenerated, because `test_rev.py` prints a wall-clock time that changes on every run |
+
+Checks of the two fixes that touch proofs:
+- **Audit 1 F2(b).** In the case μ_d ≠ 0 the proof has already shown R(μ) = 𝓛_c(μ) and 𝓛_c(ν) = {z^⊥ : z ∈ 𝒜(μ)}, the latter
+  by Lemma 4.2(2). The atoms T𝒜(μ) of ν lie on the great circle TL. So TL = z_*^⊥ ∈ T𝓛_c(μ) = 𝓛_c(T⋆μ) (Lemma 4.3), and z_*
+  is an atom. Remark 4.5 still holds for the sharpened type: the common atom of ν is the pole of L. Lemma M now refers to the
+  sharpened (𝒞ₙ), which suffices together with Theorem A.
+- **Audit 2 F6.** The difference quotients (|⟨u+tx,v⟩| − |⟨u,v⟩|)/t are bounded by |⟨x,v⟩| ≤ |x|, which is integrable for finite
+  μ. Their limits are sgn⟨u,v⟩⟨x,v⟩ off u^⊥ and |⟨x,v⟩| on u^⊥. Dominated convergence then gives
+  h′(u;x) = ⟨x,x_u⟩ + h_{Z(μ|u^⊥)}(x), and [Sch14, Thm 1.7.2] (h_{F(K,u)} = h′_K(u;·)) gives the face.
+
+Optional suggestions applied:
+- Audit 1 S5 = audit 2 S2: [Sch14, pp. 570–571] at both places (ll. 87, 225).
+- Audit 1 S11 = audit 2 S5: [numerical] added in Remark 3.8 (l. 307).
+- Audit 1 S8: the title of §3 is now "Known results and results known in substance", with the matching sentence in §1.6
+  (ll. 216, 146). This keeps the title consistent with F6.
+
+Optional suggestions not applied:
+- Audit 1: S1, S2 (the CFLXX26 bibitem was not verified by the writer), S3 (superseded by audit 2 F4), S4, S6, S7, S9, S10, S12
+  and S13.
+- Audit 2: S3, S4, S6, S7, S8 and S9.
 
 ## Sources (md5)
 
 | source | md5 | use |
 |---|---|---|
+| `paper/projection-body-fixed-points/AUDIT_paper_1.md` | `92842710cbc23d3c9d171f0d0e0b4eba` | paper audit 1 (commit 9d00c21e); fixes F1–F6 |
+| `paper/projection-body-fixed-points/AUDIT_paper_2.md` | `fa421e61d67e6cf4330b7ae463122626` | paper audit 2 (commit 9d00c21e); fixes F1–F8 |
 | `targets/projection-body-fixed-points/AUDIT.md` | `c98f0dd2b321b68b6fa7abe9d7497879` | coordinator's verdict: scope, tags, list of fixes |
 | `targets/projection-body-fixed-points/NOTE.md` | `7030ddaad33aea4c48afe6b67c45facb` | problem statement, readings (FP)/(P2), literature |
 | `targets/projection-body-fixed-points/constructor_A.md` | `646f15fc0b459a4514bd182646370220` | original write-up (all results) |
@@ -33,24 +84,29 @@ Status: **Version 1: draft (awaiting paper audits)** (2026-12-09, 23:25 UTC; `ma
 | `paper/bonnesen-sections/main.tex` | `bbd9a1f00c70bd89150ef835094033e5` | house style |
 | `code_A/`, `code_hostile_A/`, `code_blind_A/` | per file, see Code | scripts copied into `code/` |
 
-Bibliographic data: Crossref queries (`/tmp/crq.py`, outside the repository) for Sar15, Iva18, Gre70, Her73, BK68, Mot51, KM58,
-Wei71, BL88, BM90. FNRZ10, FNRZ11, MSY25, Sch87, SZ17 and Gar95 as in `paper/intersection-twisted`; Gar06, Gar26 and Sch14 as in
-`paper/bonnesen-sections`. The arXiv numbers of MS26 (NOTE) and OMS21 (hostile m10) come from the sources. dBE48, Pet71 and
-Kol05 are from memory (flagged).
+Bibliographic data: Crossref queries for Sar15, Iva18, Gre70, Her73, BK68, Mot51, KM58, Wei71, BL88 and BM90 (`/tmp/crq.py`,
+outside the repository).
+- FNRZ10, FNRZ11, MSY25, Sch87, SZ17 and Gar95 are as in `paper/intersection-twisted`.
+- Gar06, Gar26 and Sch14 are as in `paper/bonnesen-sections`.
+- The arXiv numbers of MS26 (NOTE) and OMS21 (hostile m10) come from the sources.
+- dBE48, Pet71 and Kol05 were written from memory; both paper audits confirmed them.
 
 ## Files and checksums
 
 | file | md5 | notes |
 |---|---|---|
-| `main.tex` | `66084da6eb492b5094b649f8f61f7381` | amsart, house style |
-| `main.pdf` | `f38137b70fe1b876e9b4779a9a6a8924` | **15 pages** |
+| `main.tex` | `5551037452e18bcca0cd0db5039bd6e1` | amsart, house style, 632 lines |
+| `main.pdf` | `f791835ed3fde7cadfbf6013cde389e3` | **15 pages**, 444890 bytes |
 | `STATUS.md` | | this file |
-| `code/` | see "Code" | 15 Python scripts, 14 text outputs, 4 JSON outputs; no `.out`, no `__pycache__` |
+| `code/` | see "Code" | 15 Python scripts, 14 text outputs, 4 JSON outputs; no `.out`, no `__pycache__`; unchanged in revision 1 |
 
-- Build: pdfTeX (TeX Live, Debian), **four passes** in `/tmp/pbfp-build`; only `main.pdf` copied back. No LaTeX warnings, no
-  undefined references or citations, no multiply defined labels, **no overfull boxes** (two of 13pt and 24pt in the first build
-  were fixed), no underfull boxes.
-- PDF metadata: Title as above, Author "Curated by Paata Ivanisvili"; Creator, Producer, Subject, Keywords empty.
+- **Build (revision 1).** pdfTeX (TeX Live, Debian), **four passes** in `/tmp/pbfp-build-r1`, each with exit code 0. Only
+  `main.pdf` was copied back.
+  - No LaTeX warnings, no undefined references or citations, no multiply defined labels.
+  - **No overfull boxes** and no underfull boxes.
+- **Numbering.** Unchanged from version 1: all 53 labels have the same numbers. Two items moved one page later: Lemma 4.6
+  (now p. 9) and Prop. 5.2 (now p. 11).
+- **PDF metadata.** Title as above and Author "Curated by Paata Ivanisvili"; Creator, Producer, Subject and Keywords are empty.
 
 ## Contents and numbering map
 
@@ -59,24 +115,24 @@ Paper ↔ original write-up (`constructor_A.md`, "C") ↔ blind reconstruction (
 | paper | content | C | R | status in paper |
 |---|---|---|---|---|
 | Conj. 1.3 | C3 / Cd | Conj. C3, Cd (NOTE) | — | conjecture, formulated here |
-| Thm A | structure, n = 1 excluded | Thm 3.3 + Cor. 3.6 | R6, sharpened by R4 | new as far as we can tell |
+| Thm A | structure, n = 1 excluded; (𝒞ₙ) with a common atom | Thm 3.3 + Cor. 3.6 | R6 (dual condition (L)), sharpened by R4 | new as far as we can tell |
 | Thm B | no Z+C, Z+I, Z+C+I | Thm 3.5 | R4, Lemmas 4.1–4.4 | new; proof = R's face-normal comparison |
 | Thm C | revolution: cylinder or strictly convex; normal form | Thm 4.1, §4 normal form | R5 | new |
-| Prop. D = Prop. 5.5 | cylinder linearization, √2 ≤ r(L) ≤ π/2 | Prop. 4.2 | R7 (explicit L) | new |
-| Lemma 2.3 | faces of zonoids | §0 (Z5) | — | standard |
+| Prop. D = Prop. 5.5 | cylinder linearization, √2 ≤ r(L) ≤ π/2 | Prop. 4.2 | R7 (explicit L) | new; r(L) = √2 numerical |
+| Lemma 2.3 | faces of zonoids | §0 (Z5) | — | standard; directional-derivative proof (audit 2 F6) |
 | Prop. 2.5 | generating measure of ΠZ(μ) in R³ | §0, Lemma 3.1 setup | — | standard computation |
 | Lemma 2.6 | rules (a)–(c) for μ∧μ′ | inside Lemma 3.1, Thm 3.5 | inside Lemmas 4.2–4.4 | written for the paper |
 | Prop. 3.1 | (FP) ⇒ (P2), c = \|ΠK\|/\|K\| | Prop. 1.5 | R1 | known in substance (m9) |
 | Prop. 3.2, Cor. 3.3 | product formula, prisms | Prop. 1.1, Cor. 1.2 | R2 | known in substance |
 | Prop. 3.4, Cor. 3.5 | products of solutions, known family | Prop. 1.3, Cor. 1.4 | R2 | known in substance; m1 applied |
-| Lemma 3.6, Thm 3.7, Rem. 3.8 | zonotope generators; Weil; R³ case | Lemma 2.1, Thm 2.2 | R3, Lemmas 3.1–3.2 | Weil's theorem; proof known in substance (S1) |
+| Lemma 3.6, Thm 3.7, Rem. 3.8 | zonotope generators; Weil; R³ case | Lemma 2.1, Thm 2.2 | R3, Lemmas 3.1–3.2 | Weil's theorem known; matroid proof known in substance (S1; audit 1 F6) |
 | Def. 4.1, Lemma 4.2 | decomposition; structure of ν | Lemma 3.1 | R6 | m2 applied |
 | Lemma 4.3 | T⋆ preserves decomposition, \|A\| = \|R\| | Lemma 3.2 | R6 | |
-| Thm 4.4 | structure with n = 1 types | Thm 3.3 | R6 | m5 applied |
+| Thm 4.4 | structure with n = 1 types | Thm 3.3 | R6 | m5 applied; common atom (audit 1 F2) |
 | Rem. 4.5 | self-duality of the mixed types | §3, remark after Thm 3.3 | — | |
 | Lemma 4.6 | projection lemma | — | Lemma 4.4 | from R |
-| Lemma 4.7 | face lemma (generating-measure form) | Thm 3.5 proof | Lemmas 4.1–4.3 | ‡ |
-| (4.8), §4.4 | proof of Thm B, Cases A, B, Z+I | Thm 3.5 | R4 (B1)–(B5) | Case B bookkeeping ‡ |
+| Lemma 4.7 | face lemma (generating-measure form) | Thm 3.5 proof | Lemmas 4.1–4.3 | ‡; verified by both paper audits |
+| (4.8), §4.4 | proof of Thm B, Cases A, B, Z+I | Thm 3.5 | R4 (B1)–(B5) | Case B bookkeeping ‡; verified by both paper audits |
 | Rem. 4.9 | ball + disc check | — | `revolution_R4_check.py` | numerical |
 | Lemma 5.1 | invariant generating measures | Thm 4.1 proof | R5 | |
 | Prop. 5.2 | normal form T = diag(aU, b) | §4 normal form | R5 | m6 applied (both steps) |
@@ -86,38 +142,48 @@ Paper ↔ original write-up (`constructor_A.md`, "C") ↔ blind reconstruction (
 | Rem. 6.1 | cube first variation | §5 | — | [formal]; M1 applied |
 | Lemma S, Lemma M | open | §8 | — | open |
 
-## Hostile fixes (`audit_hostile_A.md`)
+## Hostile fixes (`audit_hostile_A.md`, applied in version 1)
 
 | fix | item | where applied |
 |---|---|---|
-| S1 | Thm 2.2 proof known in substance: Weil counts facets (Bourgain–Lindenstrauss §1(v)); matroid phrasing is a repackaging | §1.2, §1.5, Thm 3.7 and its proof |
+| S1 | Thm 2.2 proof known in substance: Weil counts facets (Bourgain–Lindenstrauss §1(v)); matroid phrasing is a repackaging | §1.2, §1.5 (reworded in revision 1 per audit 1 F6), Thm 3.7 and its proof |
 | M1 | §5 tag "[formal]" only; first-variation sub-claim false for general μ₁ | Rem. 6.1: tag [formal]; E₃ statement given only for μ₁ᶜ carried by E₁∪E₂∪E₃, with the false general claim named |
 | m1 | Cor. 1.4: centred factors; (FP)/(P2) classes separately; balls | Cor. 3.5, Prop. 3.4 |
 | m2 | Lemma 3.1(2): condition μ(S²∖(U_z∪{±z})) > 0; Fubini for non-rich circles | Lemma 4.2(2) statement and proof |
-| m3 | citations: Greene (modular equality), Heron (equality structure), Basterfield–Kelly, Motzkin T_d, Dilworth | §3.3 facts (i), (ii), refs Gre70, Her73, BK68, Mot51 (Dilworth not cited separately) |
+| m3 | citations: Greene (modular equality), Heron (equality structure), Basterfield–Kelly, Motzkin T_d, Dilworth | §3.3 facts (i), (ii), refs Gre70, Her73, BK68, Mot51 (Dilworth not cited separately; BK68 wording corrected in revision 1 per audit 2 F4) |
 | m4 | polytope ⇒ zonotope step | proof of Thm 3.7 |
 | m5 | de Bruijn–Erdős: near-pencil **or projective plane**; latter excluded over R | Rem. 3.8, proof of Thm 4.4 |
 | m6 | normal form: identity component; O(2)×{±1} ⊂ Sym(K) | proof of Prop. 5.2 |
 | m7 | two misreported numbers: ball error ≤ 7·10⁻⁴ (not 3·10⁻⁴); 10 of 13 runs at the floor, three still decreasing | §6.2, with the original numbers named; first polar cell (7.60 vs 2π) mentioned |
-| m8 | "no genuine eigenvector" → "nature of the top of the spectrum not settled"; max L*²1 = 2.128 > 2 | after Prop. 5.5, §6.3 |
+| m8 | "no genuine eigenvector" → "nature of the top of the spectrum not settled"; max L*²1 = 2.128 > 2 | after Prop. 5.5 (labelled [numerical] in revision 1), §6.3 |
 | m9 | (FP) ⇒ (P2) known in substance | §1.5 |
 | m10 | OMS21 is arXiv:2104.11552 | bibliography |
 | m11 | (P2) solution = equality case of class reduction = 2-periodic point modulo homotheties | §1.2 |
 
-Blind items adopted: face-normal comparison (Thm B, hence Thm C); normal form T = diag(aU, b); Thm B excludes the one-atom
-configurations (sharpened Thm A); explicit L with r(L) = √2 numerically; Greene-modularity route mentioned in Rem. 3.8.
+Blind items adopted:
+- the face-normal comparison (Theorem B, hence Theorem C);
+- the normal form T = diag(aU, b);
+- Theorem B excludes the one-atom configurations (sharpened Theorem A); in revision 1, also the common atom of (𝒞ₙ);
+- the explicit operator L, with r(L) = √2 numerically;
+- the Greene-modularity route, mentioned in Remark 3.8.
 
-## Code (`code/`; all rerun for this paper, outputs reproduced exactly)
+## Code (`code/`; rerun for this paper; unchanged in revision 1)
 
-Reruns in `/tmp/pbfp-run` (`nice -n 10`, 2 threads): JSON outputs identical to `code_A/` (0 differences), blind `.txt`
-identical to `code_blind_A/`, hostile outputs identical to `code_hostile_A/*.out` except the `time` lines appended there.
-Total run time about 4.5 minutes (longest: `R7_two_step_long.py` 88 s, `R7_operator.py` 79 s).
+Reruns in `/tmp/pbfp-run` (`nice -n 10`, 2 threads):
+- the JSON outputs are identical to `code_A/` (0 differences);
+- the blind `.txt` outputs are identical to `code_blind_A/`;
+- the hostile outputs are identical to `code_hostile_A/*.out` except for the `time` lines appended there.
+
+Total run time was about 4.5 minutes; the longest scripts were `R7_two_step_long.py` (88 s) and `R7_operator.py` (79 s).
+
+Both paper audits reran every script (files in `code_audit1/` and `code_audit2/`). Every output reproduced byte for byte except
+the first line of `test_rev.txt`, `prep <seconds>`, which is a wall-clock time. §8 now says so (audit 2 F8).
 
 | script (source) | md5 | output (md5) |
 |---|---|---|
 | `writer_checks.py` (this paper) | `e5e56861c1d51abceff808900dc01a5a` | `writer_checks.txt` (`579839fe03e43bad145333585d9f1e07`) |
 | `rev_zonoid.py` (C; module, no output) | `bb0c126df5199007f117c96ba050bea9` | — |
-| `test_rev.py` (C) | `0f3608698d4dee66acc8a5304d6094aa` | `test_rev.txt` (`09ddb1a85e0f7ff50f14550832551acf`) |
+| `test_rev.py` (C) | `0f3608698d4dee66acc8a5304d6094aa` | `test_rev.txt` (`09ddb1a85e0f7ff50f14550832551acf`; line 1 is a timing) |
 | `rev_iterate.py` (C) | `156f770813cb19f1f9d82184af35e87f` | `rev_iterate.txt` (`efcff27738fd13a66197c6a5527b8264`), `rev_iterate.json` (`538238cf94ba7ca6cda6688661f12d27`) |
 | `rev_newton.py` (C) | `1067278ede69a14a60a7e277f89a61b1` | `rev_newton.txt` (`bf9f972a62362df20a1f0b890ff52f99`), `rev_newton.json` (`76e777df5903c18c31ecef4f9f6ebf23`) |
 | `cyl_linear.py` (C) | `4b2b934d73df781dfb17b99e956f51f8` | `cyl_linear.txt` (`9f744a794109b7119a2569df699b6531`), `cyl_linear.json` (`6ae193bcab9c557d8a7ab47388a8460c`) |
@@ -135,24 +201,35 @@ Total run time about 4.5 minutes (longest: `R7_two_step_long.py` 88 s, `R7_opera
 
 ## Flagged items
 
-1. **Not seen:** Weil's paper [Wei71] (method described from [BL88, §1] and [SZ17, §1], [MSY25, §9.2]); the Chen–Feng–Li–Xi–Xu
-   proof of Petty's conjecture for d = 3 (cited only as reported in [Gar26], no bibitem); Heron [Her73] checked from its
-   abstract by the hostile audit, not by the writer.
-2. **Locators not checked against the books:** [Gar06, Chapter 4] (Cauchy formula, (1.2)); [Sch14, §1.7, §3.5] (faces,
-   zonoids); [Sch14, p. 570] (class reduction, from the intersection-twisted paper); Problem 4.4 of [Gar06] (taken from
-   NOTE/[Gar26]; the paper says only that [Gar26] reports on the question under that number).
-3. **Bibliographic data from memory, not checked online:** [dBE48] (Indag. Math. 10 (1948) 421–423), [Pet71] (Oklahoma 1971,
-   26–41), [Kol05] (series number 116), [Gar95] (place New York as in FNRZ11).
-4. **Quotation:** the FNRZ paragraph is quoted from the published text (`data/pdf/P076.txt`) with references renamed; the MSY
-   phrase "very interesting" is taken from NOTE, not from the paper itself.
-5. **‡ items (written for this paper, checked by neither pass):** Lemma 4.7 (face lemma in generating-measure form) and the
-   bookkeeping of Case B in §4.4.
-6. **Numerical only:** r(L) = √2; "only ellipsoids among strictly convex bodies of revolution" (N = 60, 120); Rem. 4.9. The
-   numbers produced only by `writer_checks.py` (projection-lemma check, Gauss–Legendre adjoint iteration, Richardson values
-   1.41442 and 1.41424) were not seen by either pass.
-7. **Formal only:** Remark 6.1 (cube).
-8. No result about fixed points with infinitely many atoms; Lemma S and Lemma M remain open.
+1. **Not seen by the writer.**
+   - Weil's paper [Wei71]. Audit 1 confirmed its bibliographic data and that its reference list contains Mot51 and KM58.
+   - The Chen–Feng–Li–Xi–Xu preprint, which audit 1 found to exist. The paper cites it only as reported in [Gar26], without
+     a bibitem.
+2. **Locators checked by no one against the books.**
+   - [Sch14, §1.7], which now carries h_{F(K,u)} = h′_K(u;·) in the proof of Lemma 2.3.
+   - [Sch14, §3.5], for the uniqueness of generating measures.
+   - [Sch14, pp. 570–571]. MSY25 and Gar26 give this range and SZ17 gives p. 570, as read by the audits.
+   - [Gar06, Chapter 4], whose chapter title audit 2 confirmed from the publisher's table of contents.
+3. **Resolved by the paper audits.**
+   - The dBE48, Pet71 and Kol05 data.
+   - Heron's theorem (audit 2).
+   - The MSY phrase "very interesting" (audit 2 read MSY25).
+   - Problem 4.4 in [Gar26].
+   - The two ‡ items, reproved by both audits and checked numerically on zonotopes by both.
+   - The numbers produced only by `writer_checks.py` (audit 2).
+4. **Numerical only.**
+   - r(L) = √2.
+   - Only ellipsoids were found among strictly convex bodies of revolution (N = 60, 120).
+   - Remark 4.9.
+   - max L*²1 ≈ 2.128.
+5. **Formal only:** Remark 6.1 (cube).
+6. **Open:**
+   - Lemma S;
+   - Lemma M, for the sharpened (𝒞ₙ) and (𝒫ₙ);
+   - fixed points with infinitely many atoms;
+   - the converse (P2) ⇒ (FP);
+   - the classification.
 
 ## Page count
 
-15 pages (`main.pdf`, md5 `f38137b70fe1b876e9b4779a9a6a8924`).
+15 pages (`main.pdf`, md5 `f791835ed3fde7cadfbf6013cde389e3`; `main.tex` md5 `5551037452e18bcca0cd0db5039bd6e1`).
