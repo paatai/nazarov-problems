@@ -1,0 +1,6 @@
+lines: stored 39 rerun 39
+non-record line differs: 'total sec 283.2' vs 'total sec 283.0'
+records: 38  records differing outside the 'sec' field: 0
+l^inf: max |min_ray - gamma| = 1.43e-14 over 20 records
+l^2:   min, max of (min_ray - gamma) = 1.08e-08 3.58e-06 over 18 records
+lambdas: [0.25, 0.5, 1.0]  dimensions: [2, 3]

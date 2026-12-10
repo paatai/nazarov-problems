@@ -1,0 +1,14 @@
+latex blocks in the report: 22  expected: 22
+R1 abstract                Old == script, New == script
+R2 section 1.2             Old == script, New == script
+R3 after Theorem G         Old == script, New == script
+R4 Remark 6.8              Old == script, New == script
+R5 Theorem 6.6             Old == script, New == script
+R6 after Proposition 6.9   Old == script, New == script
+R7 numerical evidence      Old == script, New == script
+R8a credits                Old == script, New == script
+R8b bibitem Al11           Old == script, New == script
+R8c bibitem GK98           Old == script, New == script
+R8d bibitem Me03           Old == script, New == script
+occurrences in main.tex of each Old block: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+RESULT: REPORT MATCHES SCRIPT

@@ -1,0 +1,29 @@
+main.tex md5 (read only): 80966d435276be390624359e7b24b48b
+R1 abstract                Old occurs 1x in main.tex, 1x after earlier fixes: OK
+R2 section 1.2             Old occurs 1x in main.tex, 1x after earlier fixes: OK
+R3 after Theorem G         Old occurs 1x in main.tex, 1x after earlier fixes: OK
+R4 Remark 6.8              Old occurs 1x in main.tex, 1x after earlier fixes: OK
+R5 Theorem 6.6             Old occurs 1x in main.tex, 1x after earlier fixes: OK
+R6 after Proposition 6.9   Old occurs 1x in main.tex, 1x after earlier fixes: OK
+R7 numerical evidence      Old occurs 1x in main.tex, 1x after earlier fixes: OK
+R8a credits                Old occurs 1x in main.tex, 1x after earlier fixes: OK
+R8b bibitem Al11           Old occurs 1x in main.tex, 1x after earlier fixes: OK
+R8c bibitem GK98           Old occurs 1x in main.tex, 1x after earlier fixes: OK
+R8d bibitem Me03           Old occurs 1x in main.tex, 1x after earlier fixes: OK
+patched copy md5: 642b0482e4c650fa00069fa6c331d35f
+pdflatex pass 1: exit 0
+pdflatex pass 2: exit 0
+pdflatex pass 3: exit 0
+pdflatex pass 4: exit 0
+log errors (lines starting with '!'): 0
+log warnings: 0
+log undefined: 0
+log overfull boxes: 0
+log underfull boxes: 0
+pages: 26
+'??' in PDF text: 0
+[Al11] occurrences in PDF text (citation + bibliography): 2
+[GK98] occurrences in PDF text (citation + bibliography): 2
+[Me03] occurrences in PDF text (citation + bibliography): 2
+main.tex unchanged: True
+RESULT: ALL CHECKS PASSED

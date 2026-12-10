@@ -200,3 +200,13 @@ shrinking windows. One pass only (blind, †): n = 4 under C^(1,1) regularity of
 FAR AS WE CAN TELL; D1–D3 new as stated (methods standard; D1 possibly folklore). **N112 stays PARTIAL (stronger).** Open: the problem itself (bodies that are not
 of revolution); bodies of revolution in ℝ⁴ without extra regularity (crossings accumulating at the pole and the equator); odd n ≥ 5 beyond the Radon case.
 Paper 95 version 4 writer launched.
+
+## Fifth pass (constructor E, finished 2026-12-10 07:06 PT; `constructor_E.md`, 434 lines, md5 7ed52da2daa438332d65ff269c6c62e6) — UNAUDITED
+Target: n = 4 without smoothness. Claims [proved]: **Theorem E2** (n = 4, the two ends, no regularity hypothesis: h ≡ 1 near the pole and the equator; the R6⁺ loop
+closes with the vanishing factor τ(ε) = ε + ℓ_e(ε + δ_e(ε)) in ONE of the two Legendre steps instead of ε²; ℓ_e → 0 because the equator is not a ridge (lem:R4) and
+Lemmas G1, G2); **Theorem E1** (n = 4, only h ∈ C¹: no interior accumulation; one-sided R6: accumulation at a from the right transfers to π/2 − a from the left; the
+normal cones at the tangency points cannot extend toward the accumulating side; convexity makes the one-sided Lipschitz constants of ρ tend to 0; Gronwall on
+one-sided windows); **Theorem E3: every origin-symmetric convex body of revolution in ℝ⁴ solving (BP5) is an ellipsoid, no smoothness** (with D4: every even n ≥ 4);
+Lemmas G1, G2 (classical convex analysis); Lemma L (one pass before, re-proved). [numerical] G1 on random polygons; ℓ_e ~ r^(p−1) for superellipses C¹ but not
+C^(1,1) at the equator; local Lemma L. Open: odd n, bodies not of revolution.
+Hostile audit E and blind reconstruction E (level 1, `blind_statements_E.md`: R1–R4) launched (07:09 PT).

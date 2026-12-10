@@ -1,0 +1,9 @@
+Python 3.12.3
+numpy 2.5.5 scipy 1.18.1 mpmath 1.3.0
+constants_and_ray_lemma: exit 0, wall 2.0 s, stderr 0 bytes, stdout md5 b1ff8436c1f04bac82357a8865e62c39, vs stored: identical
+consistency: exit 0, wall 3.1 s, stderr 0 bytes, stdout md5 b7ce2f6bf085384d9d69332b2f843c78, vs stored: identical
+cover_2d: exit 0, wall 30.1 s, stderr 0 bytes, stdout md5 ae7dfa029df4e8482468b9da7a7b6ffc, vs stored: identical
+whitney_check: exit 0, wall 26.4 s, stderr 0 bytes, stdout md5 6831bddd89f5008f74e76ac548058078, vs stored: identical
+rho_rays: exit 0, wall 51.8 s, stderr 0 bytes, stdout md5 99f3d0456a1ced5156f42e08479616e0, vs stored: identical
+run_rho: exit 0, wall 283.4 s, stderr 0 bytes, stdout md5 a50ab85c447341e6757b2296544b07fd, vs stored: DIFFERS
+done
