@@ -632,3 +632,167 @@ Each Old string occurs exactly once.
 5. **CL55 (4.12).** I confirmed Theorems 4.1, 4.2, 4.3 and 4.5 of CL55 Ch. 13 myself. The equation number (4.12) rests on the two
    record readings, which agree.
 6. **Third-pass files.** `constructor_C.md` and `code_C/` are unaudited, and the paper does not use them.
+
+## Confirmation round (version 2, revision 1)
+
+- **Audited.** Revision 1 of version 2, commit `23aa78be`. I compared it with version 2 (`git show dc6bb2cf:…/main.tex`).
+  - `main.tex`: md5 `850fe1469e4d78235ab1b0834fdc783a` (checked), 876 lines, identical to the committed file.
+  - Working-tree `main.pdf`: md5 `0901e3dea28e74b23d3c423b75e24f08` (checked), 25 pages. The committed PDF was neither
+    overwritten nor deleted.
+  - `STATUS.md`: md5 `b30eec81ba31255d7d15ddb205a0af98` (checked).
+  - `targets/busemann-petty-5-8/AUDIT.md`: md5 `ccaa4ae9c040090784e125938497cb12`, as listed in `STATUS.md`.
+- **Date.** 2026-12-10 (UTC).
+- **Read.** I read the fix table at the top of `STATUS.md`. I now also read the other paper audit, `AUDIT_paper_1_v2.md` (md5
+  `2d5864617318aa4833d8e7262046087a`), as permitted.
+- **Scratch.** `/tmp/a2v2/conf/`.
+- **No git writes.** Nothing other than this section was edited.
+
+### Verdict: PASS
+
+Every one of my required fixes is applied, either verbatim or merged in a correct form. The other audit's fixes and the merged
+edits introduce no new error. The fresh build is clean and the formalities are met.
+
+I found one labelling gap that already existed in version 2. Proposition 5.20 states a count of real roots (l. 696) that only
+one verification pass checked, and only for k ≤ 60, but the count carries no mark (§C6 below). Revision 1 did not introduce it,
+so under the criteria of this round it is not a reason to fail. I recommend fixing it before the paper is final, and I give exact
+text for that.
+
+### C1. What changed
+
+- **Changed lines.** Exactly 18 lines differ from version 2: l. 3, 52, 88, 161, 165, 172, 176, 539, 610, 622, 627, 685, 708,
+  714, 724, 731, 780 and 824. No line was added or removed, so the line numbers of both reports still apply.
+- **Unchanged files.** `code/` is unchanged (80 files).
+- **Old texts.** A script took every Old/New pair of both reports: my 19 pairs and the other audit's 14. Every Old text is gone
+  from Revision 1, except those of the optional suggestions that were skipped on purpose: my O2 and O3, and the other audit's O1
+  and O2.
+
+### C2. My required fixes
+
+| Fix | Line | How applied | Ruling |
+|---|---|---|---|
+| R1a | 88 | Verbatim | correct |
+| R1b | 539 | My text verbatim, followed by the other audit's O5: "; for even $n$ its proof refers to \cite[Proposition~8]{Alf10}." | correct: the journal text of the proof of Lemma 5.2 begins "The part of this lemma corresponding to even values of n was proven in [1, Proposition 8]", and [1] is Alf10 |
+| R1c | 176 | Merged with my O1: "are in substance in the proof of \cite[Lemma~5.2]{AK15} and in \cite[Theorem~5.4]{AK15}" | correct; matches the record's note of 00:51 PT |
+| R2a | 176 | Verbatim ("working from the statements,") | correct |
+| R2b | 176 | Verbatim | correct; agrees with `blind_statements_B.md` |
+| R3 = C1 | 52 | Verbatim: the abstract states only n ≤ 122 | correct |
+| R3 = C2 | 161 | Replaced by the other audit's R1 wording: "… $n\le122$, then $K=E_{R,Z}$. \onepass\ The same holds if $n$ is even and $124\le n\le130$." | equivalent; matches the ruling |
+| R3 = C3, first pair | 165 | Verbatim ("for $n\ge26$ we use Perron's theorem") | correct |
+| R3 = C3, second pair | 165 | Adapted to the † split | correct (§C4) |
+| R3 = C4 | 685 | Adapted: "at least for $n\le122$ and, \onepass, for $124\le n\le130$ (Theorem~\ref{thm:radoneven})" | correct |
+| R3 = C5 | 708 | Replaced by the other audit's R2 wording ("… $n\le122$ and, \onepass, for every even $n$ with $124\le n\le130$ …") | equivalent; matches the ruling |
+
+Optional fixes:
+- **O1.** Applied at l. 165 and 172 verbatim. At l. 731 the writer improved my text: I had proposed "in substance the proof of",
+  and the text now reads "in substance in the proof of", which is better.
+- **O5.** "no.~1" was added to the Alf10 entry (l. 824).
+
+### C3. The other audit's fixes and the merged edits
+
+Each one is correct, and none introduces an error.
+- **R1–R3 (l. 161, 708, 176).** These are the † split and the extended definition (§C4).
+- **R4 (l. 724).** "For $12\le k\le64$ this root condition fails". Nothing in the paper supports the claim beyond k = 64, so the
+  restriction is right. The counts at l. 724 give N₊ ≥ 3 for these k.
+- **R5 (l. 627).** Theorem C(d) does assume a real-analytic radial function (l. 128), so "Theorem C(d) gives K = E_{R,Z} when the
+  radial function of M is real-analytic" is exact.
+- **R6 (l. 627).** "is purely formal and does not use analyticity" is correct.
+- **R7 (l. 165).** "For n = 4, Theorem C(a) and part (a) force both radii" is correct. Theorem C(a) gives r_e = Z²/R. Theorem
+  E(a), under its hypothesis of twice differentiability at both points, then gives r_p = RZ/r_e = R²/Z.
+- **O6 (l. 610), O7 (l. 780), O8 (l. 714).** Each is verbatim and correct. The new "whenever the meridian is twice differentiable
+  there" at l. 780 is exactly Proposition 5.6(b).
+
+### C4. The points the writer flagged
+
+- **The † wording at l. 161, 165, 685 and 708: correct.**
+  - The marks render where intended.
+  - The † definition at l. 176 lists exactly the marked statements. These are Theorem E(c), the second sentence of E(d),
+    Corollary 5.11, Remarks 5.12 and 5.15, Theorem 5.14, and the cases 124 ≤ n ≤ 130 of Theorem 5.23. The † at l. 165 and l. 685
+    occur in prose that refers to these statements.
+  - At l. 165, "the extension (†) to 124 ≤ n ≤ 130 rests on computations checked by the blind reconstruction only" is accurate in
+    its frame. The same sentence contrasts the two checks of the second pass ("checked by both the hostile audit and the blind
+    reconstruction of the second pass"). It also agrees with l. 176, which says the root computations "were made in the blind
+    reconstruction only; for this paper the program of the hostile audit was rerun for these cases", and with Remark 5.24.
+  - `\S\ref{sec:credits}` resolves to §1.4.
+- **The † definition at l. 176: correct as far as it goes.**
+  - It no longer names the hostile audit as the only possible single pass, which answers my remark in §2.
+  - "and their versions in Theorem E" covers E(c) and E(d).
+  - I checked the other statements of §5 against the record.
+    - Theorem 5.10 is two-pass: the blind reconstruction proved it for every k ≥ 2 (`blind_reconstruction_B.md`, Theorem R5) and
+      also checked it by computer algebra for n = 6, 8, 10.
+    - The one exception is the count of real roots in Proposition 5.20 (§C6).
+- **The merged text at l. 176: correct.**
+  - The locator for the serious finding now matches the record's note on Lemma 5.2.
+  - R2a and R2b say exactly what the blind reconstruction had seen. Nothing in §1.4 now claims more independence than that.
+  - "In substance" stays on the credit for AK15, as in my R1c.
+- **The smoothness step at l. 622, with the other audit's O3: correct.**
+  - x(α) = h n + h′n′ is the boundary point with outer normal n(α) when h ∈ C¹. Its derivative is (h + h″)n′, so it is regular
+    near π/2, where h + h″ = r_e > 0, and analytic because h is.
+  - The pointer is right: Proposition 5.6(a), "the equator is not a ridge", says exactly that (R,0) has only one outer normal.
+    Its proof treats a ridge as h(β) = R cos β near β = 0, which means a non-trivial normal cone at (R,0).
+  - Upper semicontinuity of normal cones then gives the covering.
+  - The covering at the pole is still implicit ("Hence … near (R,0) and (0,Z)"), as it was in version 2. It follows in the same
+    way: h + h″ > 0 near α = 0 excludes a non-trivial normal cone at (0,Z). This is not an error.
+- **The new note at l. 622 and the ‡ definition at l. 174: consistent and accurate.**
+  - The note says "Both independent audits of the present version of this paper checked this argument". That is true: §1.5 of
+    this report, and §2.3 of the other audit. I checked the spelled-out text in this round.
+  - The ‡ definition at l. 174, which is unchanged, refers to "the passes described here". §1.4 calls the paper audits
+    "independent audits" and never "passes", so the mark and the note do not contradict each other.
+- **l. 539 (my R1b merged with the other audit's O5): correct.** See §C2.
+- **The geometry option: harmless.**
+  - A build with the verbose option reports `\textheight=646.0pt`, which is 10 pt + 53 × 12 pt, a whole number of lines, in
+    place of 650.43 pt. The horizontal layout is unchanged.
+  - The log has no underfull boxes, and the page count is still 25.
+  - I inspected pages 5 and 24, the two that had warnings before the option; they show no gaps.
+
+### C5. Build and formalities
+
+- **Build.** In `/tmp/a2v2/conf/build`, from a copy of `main.tex` only, four LaTeX passes, all with exit code 0.
+  - The log has no warnings, no undefined or multiply defined references and no overfull or underfull boxes. The only line that
+    matches "warning" is the name of a package.
+  - There is no "??" in the text.
+  - 25 pages. All 25 fonts are embedded subsets.
+  - The extracted text is identical to that of the working-tree `main.pdf`.
+- **Metadata.** Title "The fifth Busemann-Petty problem: faces of solutions and bodies of revolution"; Author exactly "Curated
+  by Paata Ivanisvili"; Creator and Producer empty.
+- **Author line and acknowledgment.** The author line (l. 46) is exactly "Curated by Paata Ivanisvili". The acknowledgment
+  (l. 819–820) is exactly the prescribed sentence, and it is the only place that names a company or product.
+- **No other names, e-mails or affiliations.** A scan finds no e-mail address, no `\thanks`, `\address` or `\email`, and no
+  affiliation.
+- **The rendered changes.** I read every changed passage in the extracted text.
+
+### C6. Remaining change (recommended, not a condition of this PASS)
+
+**Proposition 5.20, l. 696.** The statement says "every other real root is less than −1 (for k ≤ 64 there is exactly one such
+root if k is even and none if k is odd)". The claim is true for every k; both paper audits proved it, in §1.8 here and in the
+other audit's §2.5. In the verification passes, however:
+- the hostile audit computed the count only for k ≤ 60, by Sturm counts (its check (D)), and its own fix F6 reads "for k ≤ 60";
+- the blind reconstruction was not given the count (`blind_statements_B.md`), did not state it, and did not compute it: its
+  output records only roots with positive real part, the imaginary axis and squarefreeness;
+- for 61 ≤ k ≤ 64 the count rests only on the writer's rerun of the hostile program (`code/roots_check_k64.txt`, column (D)).
+
+So under the † definition of version 2, and of revision 1, this parenthetical is checked by one pass for k ≤ 60, and by no pass
+for 61 ≤ k ≤ 64. Yet it is unmarked and missing from the list at l. 176. No proof uses it: l. 720 uses only "less than −1",
+which the proof of the proposition (l. 704) establishes for every k.
+
+I missed this in my first report. Its "For the coordinator" item 3 grouped l. 696 with lines that "report computations", but
+this parenthetical is part of the statement of the proposition.
+
+- **Recommended: drop the count** (the Old text occurs exactly once).
+  - Old: `every other real root is less than $-1$ (for $k\le64$ there is exactly one such root if $k$ is even and none if $k$ is odd).`
+  - New: `every other real root is less than $-1$.`
+- **Alternative: keep the count, marked, for k ≤ 60.**
+  - l. 696:
+    - Old: the same as above.
+    - New: `every other real root is less than $-1$ (\onepass\ for $k\le60$ there is exactly one such root if $k$ is even and none if $k$ is odd).`
+  - l. 176:
+    - Old: `Corollary~\ref{cor:contact}, Remarks~\ref{rem:moments} and~\ref{rem:rigid}, and Theorem~\ref{thm:analytic}, checked by the hostile audit only,`
+    - New: `Corollary~\ref{cor:contact}, Remarks~\ref{rem:moments} and~\ref{rem:rigid}, Theorem~\ref{thm:analytic} and the count of real roots in Proposition~\ref{prop:radonode}, checked by the hostile audit only,`
+
+Each variant was applied to a copy of Revision 1 (`/tmp/a2v2/conf/fixA`, `fixB`) and built in four passes. Each builds cleanly at
+25 pages, with no undefined references and no overfull or underfull boxes. Neither variant changes any other line.
+
+### C7. For the coordinator
+
+1. **The count at l. 696.** Decide between the recommended change, the alternative, or leaving the text as it is (§C6). Leaving
+   it means that the † list at l. 176 does not cover this count.
+2. **Nothing else is open.** I have no other required or recommended change for Revision 1.

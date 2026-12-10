@@ -2,6 +2,18 @@
 
 ## Revision 1 of version 2
 
+Status: **VERSION 2, REVISION 2 (2026-12-10 01:21 PT; coordinator, one clause), awaiting confirmation by both paper auditors.** `main.tex` md5 `d532c4f5f21ad5882051fa22880051ee`,
+`main.pdf` md5 `1c08ee832bb9f05894d79fffd4b66677`, **25 pp.** Both auditors confirmed revision 1 with PASS; audit 2 recommended dropping one unmarked count.
+
+## Revision 2 of version 2 (2026-12-10 01:21 PT, coordinator)
+
+Made in place from revision 1 (`main.tex` md5 `850fe1469e4d78235ab1b0834fdc783a`, commit `23aa78be`). Exactly one change (Proposition 5.20, l. 696; audit 2's
+confirmation-round recommendation): "every other real root is less than $-1$ (for $k\le64$ there is exactly one such root if $k$ is even and none if $k$ is odd)." →
+"every other real root is less than $-1$." (the count was checked by one verification pass for k ≤ 60 only, and no proof uses it). Build: four passes in `/tmp/bp5v2r2`,
+clean, 25 pages.
+
+## Earlier status
+
 Status: **VERSION 2, REVISION 1, written 2026-12-10 (08:57–09:10 UTC), awaiting the confirmation round of both paper
 audits.** `main.tex` md5 `850fe1469e4d78235ab1b0834fdc783a`, `main.pdf` md5 `0901e3dea28e74b23d3c423b75e24f08`, **25 pp.**
 
