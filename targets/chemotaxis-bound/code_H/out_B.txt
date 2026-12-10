@@ -1,0 +1,42 @@
+# (B) dynamic: E J / (theta w / gamma) (proved >= 1.5 for w >= gamma/4, starts in B_1/2);  max_u E|X_u|^2 (proved <= 2.01)
+gamma=100, w=25, start=|x|=1/2:
+   intact: 100 / 0.217
+   eaten core: 28.8 / 0.364
+   sudden eat at u=1: 31.6 / 0.364
+   inside-out, fast (u*=0.05): 28.8 / 0.364
+   inside-out, slow (u*=w/2): 41.7 / 0.364
+   outside-in (shrink to r1): 100 / 0.217
+   ring at 0.2 + rim: 28.2 / 0.342
+   self-consistent kappa=3: 23.8 / 0.306
+   self-consistent kappa=30: 23.9 / 0.317
+gamma=100, w=25, start=x=0:
+   intact: 100 / 0.040
+   eaten core: 28.7 / 0.364
+   sudden eat at u=1: 31.6 / 0.364
+   inside-out, fast (u*=0.05): 28.7 / 0.364
+   inside-out, slow (u*=w/2): 41.7 / 0.364
+   outside-in (shrink to r1): 100 / 0.040
+   ring at 0.2 + rim: 28.2 / 0.342
+   self-consistent kappa=3: 23.8 / 0.306
+   self-consistent kappa=30: 23.9 / 0.316
+gamma=400, w=100, start=|x|=1/2:
+   intact: 400 / 0.144
+   eaten core: 64 / 0.305
+   sudden eat at u=1: 67.3 / 0.301
+   inside-out, fast (u*=0.05): 64 / 0.301
+   inside-out, slow (u*=w/2): 108 / 0.301
+   outside-in (shrink to r1): 400 / 0.144
+   ring at 0.2 + rim: 47.2 / 0.230
+   self-consistent kappa=3: 48 / 0.269
+   self-consistent kappa=30: 48.1 / 0.272
+gamma=400, w=100, start=x=0:
+   intact: 400 / 0.010
+   eaten core: 63.9 / 0.301
+   sudden eat at u=1: 67.3 / 0.301
+   inside-out, fast (u*=0.05): 64 / 0.301
+   inside-out, slow (u*=w/2): 108 / 0.301
+   outside-in (shrink to r1): 400 / 0.010
+   ring at 0.2 + rim: 47.2 / 0.230
+   self-consistent kappa=3: 48 / 0.269
+   self-consistent kappa=30: 48.1 / 0.271
+DONE_B

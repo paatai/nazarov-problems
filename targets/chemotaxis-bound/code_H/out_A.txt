@@ -1,0 +1,4 @@
+# (A) static: gamma*E_pi[rho2]/theta (proved >= 4/E_pi R^2 >= 3.98); E_pi[chi A] (identity: = 2)
+gamma=100: intact core 100 (E chiA 2.0000); eaten core 28.83; min over 1006 configs = 20.08 at thinned (np.float64(0.7564102564102565), np.float64(0.12611318586613063)); min/log(gamma) = 4.36; violations of the proved bounds: 0
+gamma=1000: intact core 1000 (E chiA 2.0000); eaten core 105.1; min over 1006 configs = 47.26 at ring (np.float64(0.39999999999999997), 0.01); min/log(gamma) = 6.84; violations of the proved bounds: 0
+gamma=10000: intact core 1e+04 (E chiA 2.0000); eaten core 347.3; min over 1006 configs = 93.84 at ring (np.float64(0.37999999999999995), 0.001); min/log(gamma) = 10.2; violations of the proved bounds: 0

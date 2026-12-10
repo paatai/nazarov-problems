@@ -275,3 +275,15 @@ the half-time is sketched after it without proof) and is proved here; NEW AS FAR
 the two-sided formula in the polynomial regime (Corollary C(c)), Corollary D's two-sided bound, Proposition T0. **N178 stays PARTIAL (substantially stronger):** the
 sheet's two-sided formula holds in the polynomial regime; open: the gap regime (L² and 1/(εθ) super-polynomial in max{εM₀, e^γ}; conditionally on Lemma T the
 formula fails there), the dependence on T for T > 2 in the L¹→L∞ problem, and the delay of the convergence estimate (N179(b)). Paper version 7 writer launched.
+
+## Eighth pass (constructor H, finished 2026-12-10 13:54 PT; `constructor_H.md`, 671 lines, md5 86fc5155748f8f6eca68c77b840b3939) — UNAUDITED
+Target: the missing Lemma T (the gap regime of τ_C). Claims [proved], radial data under (S): **Proposition 3.3 (Lemma T′, window form): for γ ≥ 100, w ≥ γ/4,
+t + w ≤ τ_C: D(t+w) − D(t) ≥ (3/(2γ))(1 − e^{−εθw})M(½,t)**; **Proposition 3.6 (Lemma T as posed, unit windows): D(t+1) − D(t) ≥ 0.0396(1 − e^{−εθ})M(½,t)/(γ(1 + log 25γ)),
+i.e. (κ, C) = (0.0249, 3/2) if εθ ≤ 1 and (0.0249 min{1,c}, 7/2) under χγ/ε ≥ c** (a loss of order 1/(εθ) is necessary in the posed form); mechanism: Feynman–Kac
+for the linear flow in the actual potential, a virial identity (time average of χA(|X|) ≈ 2), a potential identity (Φ̃ nondecreasing in time since ρ₂ decreases),
+Cauchy–Schwarz with |∇Φ| = χA/|x| and E|X_u|² ≤ 2.01; Proposition S (static bound ∫ρ₂dπ_Φ ≥ 3.98θ/γ; sharp up to log γ, Example 3.7); **Theorems H, H′ (gap-regime upper
+bounds: τ_C ≤ L²/Λ_T + γ/4 + ½, Λ_T = log min{εM₀L², M₀/θ} − log(C₅γ); without (1.6))**; **Theorem H2: under (S), supp ρ₁(0) ⊂ {L/2 ≤ |x| ≤ L}, χγ/ε ≥ c, (1.6) with
+B ≥ B₂(c): L²/(1152Q*) < τ_C ≤ 4L²/Q* + 2, Q* = max{γ, log min{εM₀L², M₀/θ}} — the two-sided formula in all regimes (radial)**; **Corollary 4.3: in the gap regime the
+formula L²/max{γ, log(εM₀)} fails, and the source's belief fails (an unbounded gain τ_D/τ_C with γ ≪ log(εM₀))**; Corollary R (risky regime: penalty at most a factor γ).
+[failed] non-radial data. Open: the 1/log γ loss in unit windows; the regime L² ≲ Q*; non-radial data; the exact power of γ in the risky regime.
+Hostile audit H (bc-88abc730…) and blind reconstruction H (bc-bca8b0bf…; level 1, `blind_statements_H.md`: R1–R6; isolated packet /tmp/n178_blindH) launched (13:58 PT).
