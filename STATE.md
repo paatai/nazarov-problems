@@ -41,7 +41,7 @@ lattice-lebesgue (39, version 3), leja-complex (15), lp-boundary (21), lp-consen
 mini-observations (9, version 2), mps-inequality (25, version 3), nazarov-q11 (14), nazarov-q9 (19), nodal-concentration (19),
 nodal-concentration-bf (15), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), one-sided-morgan-distribution (20),
 packing-cantor-sums (15), phi-symmetric-measures (19), poincare-cube-lp (14), polygon-lebesgue (20), polymer-tails (16),
-projection-body-fixed-points (36, version 3), quasisymmetry-scale (28, version 2), rademacher-exponent (48, version 4),
+projection-body-fixed-points (41, version 4), quasisymmetry-scale (28, version 2), rademacher-exponent (48, version 4),
 random-sparse-zygmund (26, version 2), reflectionless-growth (25, version 2), reflectionless-products (42, version 3), respectable-interior (16),
 riesz-max-principle (16), rough-burgers (18), sat-composition (13), saw-maximal-paths (19), schwartz-interpolation (20),
 semi-one-sided (21, version 2), skeleton-topology (33, version 2), small-order-argument (13), smooth-backward-uniqueness (26, version 2),
@@ -881,6 +881,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Revision 2 (this phrase) to follow after audit 2's confirmation of revision 1.
   Audit 2 confirmation of revision 1 (03:44 PT): PASS. Revision 2 applied by the coordinator (03:45 PT; the one phrase; 41 pp.; md5 9046125e… / 56592895…;
   clean build); confirmation of revision 2 requested from both auditors.
+  Confirmations of revision 2 (03:47 PT): audit 1 PASS, audit 2 PASS → **PAPER 94 v4 FINAL** (41 pp.; md5 9046125e… / 56592895…); main.pdf committed; sheet and README updated.
   Paper 94 v3 written (01:43 PT): 36 pp. (from 28); main.tex f804f3f2…, main.pdf 93b62e65…; new Theorem A′ ((𝒫₃), (𝒫₄) excluded; ≤ 4 atoms ⟹ strictly convex or
   prism, for ΠK = TK), Lemma M for n ≥ 5, certificates and verifiers in code/; flagged: typeset systems checked by hand/writer script, † and ‡ items, a DOI digit.
   Source + STATUS + code committed (PDF held back); two v3 paper audits launched: auditor 1 bc-cd2a22d3…, auditor 2 bc-6f5da4fc… (AUDIT_paper_*_v3.md).

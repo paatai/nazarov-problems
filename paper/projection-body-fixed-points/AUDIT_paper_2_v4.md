@@ -439,3 +439,62 @@ I built the revised `main.tex` with four `pdflatex` passes in `/tmp/a2v4_conf/bu
   extraction, and is not in the source.
 
 The seven replacements add no names, e-mail addresses or URLs; the author line and the acknowledgment are unchanged.
+
+## Confirmation of revision 2
+
+Checked 2026-12-10, 11:45–11:47 UTC. The revision is commit `8d186ecc`. The revised `main.tex` has md5
+`9046125e33ae3f4c7325e7234eddb5d8`, the same in the commit and the working tree (checked). The working-tree `main.pdf` has md5
+`565928950a27bbd6ea425b662f8d1f7c`, 41 pages (checked). As before, I did not open `AUDIT_paper_1_v4.md` or `code_audit1_v4/`,
+ran no git write command, and edited only this report.
+
+**Verdict: PASS.**
+
+### (a) The new wording is accurate, and the credit error was mine
+
+My R3 sentence said that the hostile audit "proved the nonnegativity for N ≥ 7 by another finite check". That mis-credits the
+check. The record shows that the check belongs to the sixth write-up and that the hostile audit verified it:
+
+- **The sixth write-up's own argument.** In its Theorem 5.3, the sixth write-up proves the case N ≥ 7 "via Q^(7) ≥ 0,
+  Q^(8) − Q^(7) ≥ 0 on monomials with ≤ 6 indices" (`AUDIT.md` lines 216–217). Its proof (`constructor_F.md` lines 216–220)
+  takes a monomial M with k ≤ 6 indices and, by symmetry, I(M) ⊆ {1,…,7}. It then concludes from Q^(7)[M] ≥ 0 and
+  Q^(8)[M] − Q^(7)[M] = B_M ≥ 0.
+- **The hostile audit verified it.** `audit_hostile_F.md` §(d), "Theorem 5.3: the two-point check, and why it suffices for all
+  N ≥ 7" (line 288), ends with the verdict "Lemmas 5.1, 5.2 and Theorem 5.3 are VALID" (line 304). Its verifier prints
+  "Q^(7) >= 0 …, and Q^(8)[M] >= Q^(7)[M] on all 87496 monomials supported on 1..7".
+
+So the new text, "the hostile audit verified the nonnegativity for $N\ge7$ by the sixth write-up's finite check, ... on the
+monomials with indices in $\{1,\dots,7\}$", is accurate. The description of the domain matches both the reduction in the
+sixth write-up and the hostile audit's check. The rest of the sentence still stands:
+
+- the B_M = 0 route, n_k, the degree range and |J_ε| ≤ 2 are the blind reconstruction's;
+- the closed forms of the diffuse multipliers were checked by the hostile audit;
+- the dagger marks these as one-pass.
+
+Nonnegativity itself was established by two passes: the hostile audit verified the sixth write-up's argument, and the blind
+reconstruction proved it independently. It therefore stays unmarked.
+
+### (b) The diff is exactly this one replacement
+
+Applying the replacement 'the hostile audit proved the nonnegativity for $N\ge7$ by another finite check,' → 'the hostile audit
+verified the nonnegativity for $N\ge7$ by the sixth write-up's finite check,' to the revision-1 file (`git show 89441338`) gives
+the revised `main.tex` byte for byte. The Old string occurred once, and the New string occurs once.
+
+Besides `main.tex`, commit `8d186ecc` changes only `STATUS.md` and the two audit reports:
+
+- `STATUS.md` gets a new top section, which describes revision 2 accurately;
+- my report gets the revision-1 confirmation, committed unchanged;
+- the other report was not opened.
+
+`code/` is unchanged.
+
+### (c) Fresh build
+
+I built the revised `main.tex` with four `pdflatex` passes in `/tmp/a2v4_conf/build2`.
+
+- Every pass exited with code 0.
+- 41 pages, 694908 bytes, the same size as the working-tree PDF.
+- 0 errors, 0 warnings, 0 overfull boxes, no undefined references, no "??". The three cosmetic underfull `\vbox` messages
+  remain.
+- The PDF Author field is "Curated by Paata Ivanisvili".
+- The text extraction is identical to that of the working-tree `main.pdf`.
+- The changed sentence renders as intended.

@@ -1,6 +1,9 @@
 # STATUS — paper/projection-body-fixed-points
 
-## Version 4, revision 2 (coordinator, 2026-12-10 11:44 UTC) — awaiting confirmation by both v4 auditors
+# **VERSION 4 FINAL** (2026-12-10 11:47 UTC): both v4 paper audits confirmed revision 2 (PASS, PASS); `main.tex` md5 `9046125e33ae3f4c7325e7234eddb5d8`,
+# `main.pdf` md5 `565928950a27bbd6ea425b662f8d1f7c`, 41 pages; main.pdf committed.
+
+## Version 4, revision 2 (coordinator, 2026-12-10 11:44 UTC) — confirmed by both v4 auditors (PASS, PASS)
 
 Revision 1: audit 2 confirmation PASS; audit 1 confirmation FAIL on one credit phrase (the N ≥ 7 finite check Q^(7) ≥ 0, Q^(8) ≥ Q^(7) is the sixth write-up's own
 Theorem 5.3 argument, verified by the hostile audit). Revision 2 = one replacement in the proof of Theorem 4.40: 'the hostile audit proved the nonnegativity for

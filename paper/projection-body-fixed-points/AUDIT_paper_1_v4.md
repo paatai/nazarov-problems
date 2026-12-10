@@ -370,3 +370,35 @@ All three md5s and the size match the request and `STATUS.md`. I compared commit
 - All three outputs are identical to the stored ones apart from timing lines.
 
 **After R1-c1 is applied,** I expect to confirm PASS; nothing else is required.
+
+---
+
+## Confirmation of revision 2
+
+Date: 2026-12-10, about 11:46 UTC.
+
+**Files checked.**
+- `main.tex`: md5 `9046125e33ae3f4c7325e7234eddb5d8`, equal to commit `8d186ecc`.
+- Working-tree `main.pdf`: md5 `565928950a27bbd6ea425b662f8d1f7c`.
+
+No git write was run, and I did not open the other auditor's files.
+
+**Result: PASS.**
+
+**(a) The fix is in place.**
+- `the hostile audit verified the nonnegativity for $N\ge7$ by the sixth write-up's finite check,` occurs once.
+- The old phrase no longer occurs.
+
+**(b) The diff against revision 1 is exactly this one replacement.**
+- `git diff 89441338 8d186ecc` changes one line of `main.tex` (line 884).
+- Applying exactly R1-c1's Old → New to revision 1 reproduces revision 2 byte for byte (Python check).
+- `code/` is unchanged between the two commits.
+
+**(c) Build.** Fresh four pdflatex passes in `/tmp/a1v4r2_build`:
+- all four passes returned rc 0;
+- 0 errors, 0 warnings, 0 overfull boxes, and the same 3 cosmetic underfull `\vbox` messages;
+- no undefined references and no "??";
+- **41 pages**, Author "Curated by Paata Ivanisvili";
+- the `pdftotext` output is identical to that of the working-tree `main.pdf`.
+
+All findings of this audit are now resolved.
