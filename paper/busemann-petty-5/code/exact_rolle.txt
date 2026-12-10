@@ -1,0 +1,25 @@
+k=1 family=R: tested=150 (J_k==0: 0), violations of S(f)>=S(J_k)+1: 0, chain-link violations: 0, dJ_j/dt identity failures: 0, tight (S(f)=S(J_k)+1): 148
+    histogram (S(f), S(J_k)): {(1, 0): 132, (2, 1): 16, (3, 0): 2}
+k=1 family=S: tested=150 (J_k==0: 0), violations of S(f)>=S(J_k)+1: 0, chain-link violations: 0, dJ_j/dt identity failures: 0, tight (S(f)=S(J_k)+1): 133
+    histogram (S(f), S(J_k)): {(1, 0): 83, (2, 1): 42, (3, 0): 10, (3, 2): 7, (4, 1): 2, (4, 3): 1, (5, 0): 2, (5, 2): 1, (6, 1): 1, (7, 2): 1}
+k=1 family=T: tested=60 (J_k==0: 0), violations of S(f)>=S(J_k)+1: 0, chain-link violations: 0, dJ_j/dt identity failures: 0, tight (S(f)=S(J_k)+1): 60
+    histogram (S(f), S(J_k)): {(1, 0): 60}
+k=2 family=R: tested=149 (J_k==0: 1), violations of S(f)>=S(J_k)+1: 0, chain-link violations: 0, dJ_j/dt identity failures: 0, tight (S(f)=S(J_k)+1): 142
+    histogram (S(f), S(J_k)): {(1, 0): 114, (2, 0): 6, (2, 1): 26, (3, 0): 1, (3, 2): 2}
+k=2 family=S: tested=150 (J_k==0: 0), violations of S(f)>=S(J_k)+1: 0, chain-link violations: 0, dJ_j/dt identity failures: 0, tight (S(f)=S(J_k)+1): 116
+    histogram (S(f), S(J_k)): {(1, 0): 86, (2, 0): 12, (2, 1): 22, (3, 0): 6, (3, 1): 2, (3, 2): 7, (4, 0): 4, (4, 1): 3, (4, 2): 1, (4, 3): 1, (5, 0): 2, (5, 2): 1, (6, 0): 1, (6, 1): 1, (7, 1): 1}
+k=2 family=T: tested=60 (J_k==0: 0), violations of S(f)>=S(J_k)+1: 0, chain-link violations: 0, dJ_j/dt identity failures: 0, tight (S(f)=S(J_k)+1): 60
+    histogram (S(f), S(J_k)): {(1, 0): 60}
+k=3 family=R: tested=146 (J_k==0: 4), violations of S(f)>=S(J_k)+1: 0, chain-link violations: 0, dJ_j/dt identity failures: 0, tight (S(f)=S(J_k)+1): 126
+    histogram (S(f), S(J_k)): {(1, 0): 110, (2, 0): 16, (2, 1): 14, (3, 0): 1, (3, 1): 3, (3, 2): 2}
+k=3 family=S: tested=150 (J_k==0: 0), violations of S(f)>=S(J_k)+1: 0, chain-link violations: 0, dJ_j/dt identity failures: 0, tight (S(f)=S(J_k)+1): 112
+    histogram (S(f), S(J_k)): {(1, 0): 82, (2, 0): 14, (2, 1): 26, (3, 0): 7, (3, 1): 4, (3, 2): 2, (4, 0): 3, (4, 1): 4, (4, 3): 2, (5, 0): 2, (5, 2): 1, (6, 0): 1, (7, 0): 1, (7, 2): 1}
+k=3 family=T: tested=60 (J_k==0: 0), violations of S(f)>=S(J_k)+1: 0, chain-link violations: 0, dJ_j/dt identity failures: 0, tight (S(f)=S(J_k)+1): 60
+    histogram (S(f), S(J_k)): {(1, 0): 60}
+k=4 family=R: tested=149 (J_k==0: 1), violations of S(f)>=S(J_k)+1: 0, chain-link violations: 0, dJ_j/dt identity failures: 0, tight (S(f)=S(J_k)+1): 127
+    histogram (S(f), S(J_k)): {(1, 0): 110, (2, 0): 20, (2, 1): 17, (3, 0): 1, (3, 1): 1}
+k=4 family=S: tested=150 (J_k==0: 0), violations of S(f)>=S(J_k)+1: 0, chain-link violations: 0, dJ_j/dt identity failures: 0, tight (S(f)=S(J_k)+1): 97
+    histogram (S(f), S(J_k)): {(1, 0): 79, (2, 0): 18, (2, 1): 14, (3, 0): 7, (3, 1): 6, (3, 2): 4, (4, 0): 4, (4, 1): 5, (4, 2): 1, (5, 0): 5, (5, 1): 2, (5, 2): 1, (6, 0): 1, (7, 0): 1, (7, 2): 1, (9, 0): 1}
+k=4 family=T: tested=60 (J_k==0: 0), violations of S(f)>=S(J_k)+1: 0, chain-link violations: 0, dJ_j/dt identity failures: 0, tight (S(f)=S(J_k)+1): 60
+    histogram (S(f), S(J_k)): {(1, 0): 60}
+TOTAL violations (all kinds): 0

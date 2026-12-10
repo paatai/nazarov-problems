@@ -867,7 +867,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Theorem A two alternatives; Theorem A′ all n ≥ 3; new §4.10 (normalization, locality, affine law, orbit convention, Thm 4.40 uniform certificate, Thm 4.41,
   Cor. 4.42 = Lemma M); v3 slices and per-n certificates as cross-checks (Rem. 4.43); hostile F fixes m1–m7; code adds cert_uniform.json, per-n certificates,
   the hostile's verifiers (N = 2..10); coordinator rebuild clean (40 pp.); flagged: Lemma 4.36(iii) per-residual list; four unmarked one-pass statements in
-  Thm 4.40. Source + STATUS + code committed (PDF held back); two v4 paper audits launched.
+  Thm 4.40. Source + STATUS + code committed (PDF held back); two v4 paper audits launched: auditor 1 bc-b0fcd5a4…, auditor 2 bc-4887228d… (AUDIT_paper_*_v4.md).
   Paper 94 v3 written (01:43 PT): 36 pp. (from 28); main.tex f804f3f2…, main.pdf 93b62e65…; new Theorem A′ ((𝒫₃), (𝒫₄) excluded; ≤ 4 atoms ⟹ strictly convex or
   prism, for ΠK = TK), Lemma M for n ≥ 5, certificates and verifiers in code/; flagged: typeset systems checked by hand/writer script, † and ‡ items, a DOI digit.
   Source + STATUS + code committed (PDF held back); two v3 paper audits launched: auditor 1 bc-cd2a22d3…, auditor 2 bc-6f5da4fc… (AUDIT_paper_*_v3.md).
@@ -1605,6 +1605,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   hostile-only items †; N112 stays PARTIAL (stronger); AUDIT verdict, NOTE ledger, YAML, sheet (v), README updated.
   Paper 95 v3 writer launched (02:55 PT, bc-b0340f53…; adds C1, the crossing lemma and the analytic case; Thm E(c) unconditional). Constructor D launched
   (02:55 PT, bc-90460f51…): Lemma N_n (interior non-oscillation) via a local crossing lemma or interior regularity; endpoint finiteness when r_e = 1; odd n.
+  Paper 95 v3 written (03:17 PT): 33 pp. (from 25); title unchanged; main.tex 25c735ce…, main.pdf cba889f2…; new §6 'Finitely many crossings' (monotone normals
+  Lemma 6.1, crossing lemma 6.2, quadrant 6.4, Rolle 6.5–6.6, Thm 6.7 = Theorem G with dichotomy, Cors 6.9–6.10); 6.11–6.16 †; Lemma N_n open; Thm E(c) and
+  Thm 5.14(b) unconditional for analytic meridians; 14 code files (credited); coordinator rebuild clean (33 pp.); flagged: rewritten proofs of Prop. 6.12(b),
+  6.13(b), fact (S4); one ‡ item (even n ≥ 8 consequence after Prop. 6.15); DHH14 bibliography (arXiv only). Source + STATUS + code committed (PDF held back);
+  two v3 paper audits launched.
   Paper 95 v2 written (23:34 PT): 25 pp. (from 15); main.tex d78577e0…, main.pdf 9a99b874…; coordinator rebuild clean; new §5 (higher dimensions), lem:even relabelled
   known in substance, Thm B cites AK15 Thm 5.4; flagged: n ≤ 130 vs hostile's n ≤ 122, † items, one unchecked smoothness step in Thm 5.14, bibliographic data from
   memory (Whi43, CL55, Alf10, Gar06). Source + STATUS + code committed (PDF held back); two v2 paper audits launched: auditor 1 bc-ab7e1396…,

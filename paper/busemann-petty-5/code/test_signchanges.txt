@@ -1,0 +1,8 @@
+  coarse-grid mismatch trial 240 ('poly', 'disc'): S(rho diff)=4 S(h diff)=2  min|rho diff|=4.92e-07 min|h diff|=4.16e-05
+    after local refinement (216000 angles): S(rho diff)=4 S(h diff)=4
+(G) general pairs: 500 tested, 0 mismatches between S_cyc(h_M-h_N) and S_cyc(rho_M-rho_N); histogram of S_cyc(rho diff): {0: 120, 2: 112, 4: 199, 6: 51, 8: 13, 10: 4, 12: 1}
+  coarse-grid mismatch (quarter) trial 206: S(rho-1)=2 S(h-1)=0  min|rho-1|=5.48e-07 min|h-1|=2.80e-05
+    after local refinement (486000 angles): S(rho-1)=2 S(h-1)=2
+(G') symmetric bodies with R = Z = 1 vs unit disc: 500 tested, 0 mismatches; histogram of S(rho-1) on the open quarter: {0: 85, 1: 205, 2: 144, 3: 55, 4: 10, 6: 1}
+(V) variation diminishing for (s^2-z^2)_+ : 300 random f (1..7 simple zeros in (0,1)), 0 violations, 28 cases of equality
+(V') total positivity: 3000 random square minors (orders 2..6) of (s^2 - z^2)_+ with s_1<...<s_m, z_1<...<z_m: 0 negative

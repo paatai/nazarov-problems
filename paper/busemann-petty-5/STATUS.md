@@ -1,6 +1,136 @@
 # STATUS — paper/busemann-petty-5
 
+## Version 3
+
+Status: **VERSION 3: WRITTEN 2026-12-10 (about 10:00–11:20 UTC), NOT YET AUDITED.** It supersedes version 2 (record below, unchanged) as the
+current version.
+
+- `main.tex` md5 `25c735cede74511b052c06ce73df7c30` (178,236 bytes, 1116 lines).
+- `main.pdf` md5 `cba889f22c7d7ba5952aaaf2f18e1d55` (615,645 bytes), **33 pages**.
+- Title, unchanged: "The fifth Busemann--Petty problem: faces of solutions and bodies of revolution". The author line is
+  `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, with `pdfauthor={Curated by Paata Ivanisvili}`. The acknowledgment
+  sentence "This work was done with Grok Bot and Cursor agents." occurs once.
+- Base: version 2 FINAL (`main.tex` md5 `d532c4f5f21ad5882051fa22880051ee`, `main.pdf` md5 `1c08ee832bb9f05894d79fffd4b66677`, 25 pp.), edited in place.
+  Drafts were saved in `/tmp/bp5v3-drafts/`.
+- No git command was run. Nothing under `targets/`, no `AUDIT_paper_*.md` and no `code_audit*/` folder was touched.
+
+### Sources (all in `targets/busemann-petty-5-8/`, read only; md5s rechecked at the end)
+
+| file | md5 | role |
+|---|---|---|
+| `constructor_C.md` | `9e42653e5ec472d2c628d9be8f7613eb` | third write-up (crossing lemma, Theorem C1, Cors 4.1–4.3, Props 4.4–4.5, Remark 4.6, §§5–8) |
+| `audit_hostile_C.md` | `9178bbaf7b52fae8dd116da3f1b05484` | third-pass hostile audit: VALID WITH FIXES, only MINOR/TRIVIAL fixes F1–F8 |
+| `blind_reconstruction_C.md` | `97aeb3e272a2ab830b4cc3e2dab0e0fc` | third-pass blind reconstruction: R1–R4 PROVED; R5 not reconstructed; stopped before its summary |
+| `blind_statements_C.md` | `7a1262ae563e62874463e60a78b54106` | statements R1–R5 given to the blind pass (hint for R3; R5 optional) |
+| `AUDIT.md` | `9cec2361c4e9595fd2855dc0bad3d332` | coordinator record |
+| `NOTE.md` | `186d028122a4e9e4a17de6394eaeb96d` | problem note |
+
+### Changes (old section numbers: §6 Numerical → §7, §7 Open problems → §8, §8 Computations → §9)
+
+1. **New §6 "Finitely many crossings"** (`sec:crossings`). Mapping from the third write-up:
+
+   | write-up | paper | status |
+   |---|---|---|
+   | §1 definitions, compactness | §6.1, facts (S1)–(S4) | both passes |
+   | monotonicity of normals (write-up cited Schneider Thm 1.7.4, F1) | Lemma 6.1, the blind reconstruction's self-contained proof (its Lemma 1.1) | both passes |
+   | Lemma 1.1 (crossing lemma) | Lemma 6.2 | both passes |
+   | — (hostile R1, star bodies) | Remark 6.3, second half | † |
+   | Lemma 1.2 (quadrant) | Lemma 6.4, stated for any two doubly symmetric bodies (hostile F8) | both passes |
+   | Lemma 2.1 | Lemma 6.5 (the blind reconstruction's integrated form, no regularity of H) | both passes |
+   | Lemma 2.2 (Rolle) | Lemma 6.6 (the blind reconstruction's integrated form) | both passes |
+   | Theorem C1 | Theorem 6.7 (normalized), with the dichotomy | both passes |
+   | remarks | Remark 6.8 (1), (2); (3) is \numerical | — |
+   | Cor. 4.1 | Corollary 6.9 = Theorem G(a) | both passes |
+   | Cor. 4.2 | Corollary 6.10 = Theorem G(b) | both passes |
+   | Cor. 4.3 | Corollary 6.11 | † |
+   | Prop. 4.4 (a)–(c), and (d) from hostile §2.9 (F2) | Proposition 6.12 (a)–(d) | † |
+   | Prop. 4.5, wording F3 | Proposition 6.13 ("its reflection is an accumulation point…; the converse is not proved") | † |
+   | Remark 4.6 | Remark 6.14 | † |
+   | §8 Lemma N₆ ⟹ M₆, analytic open arc | Proposition 6.15 | † |
+   | — | sentence after Prop. 6.15: the same proof gives r_e = 1 for even n ≥ 8 | ‡ |
+   | §5 odd n, with hostile F7 example | Remark 6.16 | † |
+
+2. **§1.** Abstract: the "determined by R, Z and k−1 moments" sentence is replaced by the finite-crossing theorem, the crossing lemma and
+   the analytic corollary. Keywords: "sign changes" added. After Theorem C: smooth flat perturbations must cross infinitely often.
+   **Theorem E(c)** now reads "h real-analytic on a neighbourhood of [0, π/2] ⟹ K = E_{R,Z}" (unmarked); the old content survives as a
+   † last sentence. New **Theorem G** (letter F is taken by Lemma F) with a paragraph on the method. §1.4: the † list of the second pass
+   now names Theorem 5.14(a); new paragraphs "Results added in version 3" and "Novelty of the results added in version 3"
+   (DHH14, DHH16 cited). Organization updated.
+3. **§5.** After Cor. 5.9: (5.7) holds for solutions with finitely many crossings. **Theorem 5.14**: (a) † "determined by R, Z and the
+   free data"; (b) unmarked "K = E_{R,Z}", proved by Corollary 6.10, whose proof does not use (a). The paragraph after it (old
+   l. 627) now says that the global count forces the free data. Proof of Theorem E updated.
+4. **§7.8 "Crossings"** (new, \numerical): the floating-point and exact tests of §6.
+5. **§8.** Lemma F paragraph (infinitely many crossings); "Higher dimensions" and the Lemma M₆ paragraph (old l. 786) are now
+   unconditional for analytic solutions; new "Accumulating crossings" with **Lemma N_n** (open; new `lemmaN` environment) and Zamfirescu
+   [Zam81]; new "Odd dimensions"; "The problem" states what remains open.
+6. **§9.** Two new list items, labels (third pass) and (third-pass hostile audit), and a closing paragraph with the reruns.
+   `\raggedbottom` is set before §9 (removes an underfull vbox on the page with the list; layout only).
+7. **Bibliography.** Added DHH14 (arXiv:1412.0371, as in the hostile report), DHH16 (Trans. Amer. Math. Soc. 368 (2016), no. 5,
+   3271–3303; doi:10.1090/tran/6437; arXiv:1307.0909, checked by a web search) and Zam81 (J. Austral. Math. Soc. Ser. A 31 (1981),
+   no. 4, 456–458, checked by a web search).
+
+### Code (`code/`, now 94 files, all < 1 MB; largest `santalo_random.json`, 27,479 bytes)
+
+New files, copied unchanged with `cp -p`:
+
+| file | origin | md5 | bytes |
+|---|---|---|---|
+| `test_signchanges.py` | `code_C/` | `e28c96350d717060b32e25185d50d69e` | 7927 |
+| `test_signchanges.txt` | `code_C/` | `0be22d447cf39820ec3a60b3699637ec` | 941 |
+| `test_rolle.py` | `code_C/` | `9e2d256343fc4d4b7f1a0903bba4661b` | 1981 |
+| `test_rolle.txt` | `code_C/` | `7dcbe6e4f7a00f98796d9e5415052dae` | 860 |
+| `test_endtoend.py` | `code_C/` | `09c1c4f2d17d70021358fdc8ab15bc0f` | 4654 |
+| `test_endtoend.txt` | `code_C/` | `2ec5fd1c3a4d3d3d74ea13f0883d3cfa` | 665 |
+| `exact_crossing.py` | `code_hostile_C/` | `efc66a94d8833200af706dc03ffdbf49` | 16312 |
+| `exact_crossing.txt` | `code_hostile_C/` | `3ffbe4fc89da1e005fbf830a89f46c2a` | 1622 |
+| `exact_disc.py` | `code_hostile_C/` | `e5779e31a85932b7f9cf6677b088448c` | 9945 |
+| `exact_disc.txt` | `code_hostile_C/` | `62aa2bf0b9fea470768f17fb574e368c` | 872 |
+| `exact_rolle.py` | `code_hostile_C/` | `72469c3e96dad364bc7f385e9a2f0a0a` | 4696 |
+| `exact_rolle.txt` | `code_hostile_C/` | `a5931594d94a1882f681a6d5ba50b608` | 3131 |
+| `abel_half_step.py` | `code_hostile_C/` | `973ba2fba48a663143b7b87ed5e985ba` | 1611 |
+| `abel_half_step.txt` | `code_hostile_C/` | `b4efb4c871d87ffac1855329146492f6` | 430 |
+
+Reruns: each script from a fresh copy in its own directory `/tmp/bp5v3-run/<name>/`, `OMP/OPENBLAS/MKL/NUMEXPR_NUM_THREADS=1`,
+`timeout 900 nice -n 10 python3 -B`, no arguments, at most three at a time. All exit 0, empty stderr, and all seven outputs are
+byte-identical (`cmp`) to the stored ones. Wall times: `abel_half_step` 0.2 s, `exact_disc` 15.7 s, `exact_crossing` 28.7 s,
+`test_rolle` 32.2 s, `test_signchanges` 63.4 s, `exact_rolle` 96.1 s, `test_endtoend` 242.9 s.
+
+Not included: the ℝ⁶ least-squares search of the third pass (`bp6.py`, `bp6conv.py`, `continuation_mu1.py`, `search_conv.py`,
+`polish_best.py`, `refine_check.py` and their outputs). These numerics are optional, no proof uses them, and some reruns exceed 15
+minutes. The hostile findings F4–F6, which concern only them, are therefore moot.
+
+### Build
+
+Four `pdflatex -interaction=nonstopmode -halt-on-error` passes in the fresh directory `/tmp/bp5v3-final`. All exit 0, with 0 errors,
+0 warnings, 0 undefined references, no "??" in the text, and no overfull or underfull boxes. `pdfinfo`: Title "The fifth
+Busemann-Petty problem: faces of solutions and bodies of revolution", Author "Curated by Paata Ivanisvili", Creator and Producer
+empty, 33 pages. Only `main.pdf` was copied back. Name scan of `main.tex`, `STATUS.md` and the 14 new code files: the only
+company or product names are in the acknowledgment sentence, and there are no e-mail addresses, affiliations or URLs.
+
+### For the paper auditors
+
+1. **† items (hostile audit of the third pass only).** Corollary 6.11, Propositions 6.12, 6.13 and 6.15, Remarks 6.14 and 6.16, and the
+   star-body part of Remark 6.3. Also the last sentence of Theorem E(c) and Theorem 5.14(a), which are second-pass † items.
+2. **Proofs rewritten for the paper.**
+   - Prop. 6.12(b) uses the hostile's (d) argument (a corner at w would force h_M ≤ 1 near w) instead of the write-up's r_e > 0 argument.
+   - The proof of Prop. 6.13(b) spells out the hostile's "local mean value" step.
+   - (S4) gets a short compactness proof.
+   Please check these three.
+3. **‡ item.** The sentence after Proposition 6.15 (r_e = 1 for even n ≥ 8 under the hypothesis), repeated in §8 after Lemma N_n.
+4. **Restructured statements.** Theorem E(c) and Theorem 5.14(b) are now unconditional, unmarked, and rest on Corollary 6.10, which both
+   passes checked. Check that the remaining † marks are right.
+5. **Credits.**
+   - The disclosure of what the blind reconstruction had seen (`blind_reconstruction_C.md` l. 6–14 and `blind_statements_C.md`).
+   - The sentence on Schneider Thm 1.7.4 (hostile F1).
+   - The novelty claims, which follow hostile §5 and the brief.
+   - The bibliographic data of DHH14 (not checked beyond the hostile report), DHH16 and Zam81.
+6. **Numbers in §7.8 and Remark 6.8(3).** They are quoted from the stored outputs: 500/500 pairs; 11,488 pairs including 1,488
+   degenerate and 4,500 doubly symmetric; 3,277; 4,500; 900; 1,434 with 1,241 tight; 300.
+7. **Theorem letter.** The new theorem is Theorem G, since "Lemma F" already exists.
+
 ## Revision 1 of version 2
+
+(Superseded as the current version by version 3 above; this record is unchanged.)
 
 Status: **VERSION 2: FINAL (2026-12-10 01:24 PT). Paper 95, version 2. Both version-2 paper audits passed with fixes; revision 1 (all required fixes) was
 confirmed with PASS by both; revision 2 (one clause, audit 2's recommendation) was confirmed with PASS by both (sections "Confirmation round (version 2,
