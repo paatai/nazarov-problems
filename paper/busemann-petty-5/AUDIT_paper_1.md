@@ -1073,3 +1073,32 @@ New:
 ```latex
 from the conical points described in \S\ref{sec:numsantalo}, which \texttt{polytope3d\_all.py} samples exactly and the circle samples of \texttt{polytope3d\_check.py} approach to within $1.6\times10^{-4}$ radians.
 ```
+
+---
+
+# Confirmation round (revision 3)
+
+Paper Auditor 1, 2026-12-10 (UTC). I made no repository writes and edited nothing except this report.
+
+## Verdict: PASS
+
+- **md5s.**
+  - `main.tex`: `471cf8a6421ac0978aec0d906917375f`, 555 lines, identical to the file in commit `02ff9dc7`.
+  - Working-tree `main.pdf`: `aaff4241bd9b32dc81a348d836e36ce1`, 15 pages.
+
+  Both were confirmed at the start and at the end of this round.
+- **The only change.** Against the Revision 2 `main.tex` of commit `0412635e` (md5
+  `c772e961d8d288908c33310c04043729`), only line 497 differs, and all other lines are identical. The change is my O4,
+  word for word: "which are among the sampled directions" becomes "which \texttt{polytope3d\_all.py} samples exactly
+  and the circle samples of \texttt{polytope3d\_check.py} approach to within $1.6\times10^{-4}$ radians". It is
+  correct (see O4 above).
+- **Build.** I built a copy of `main.tex` in a fresh `/tmp` directory with four typesetting passes, all ending
+  without error.
+  - The log has no warnings, no overfull or underfull boxes, and no undefined references.
+  - The text has no "??", and the new clause renders as intended.
+  - The PDF has 15 pages and 25 fonts, all embedded.
+  - Its extracted text is identical to that of the working-tree `main.pdf`.
+  - The metadata, the author line and the acknowledgment ("This work was done with Grok Bot and Cursor agents.") are
+    unchanged.
+
+Nothing further is needed.

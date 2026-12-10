@@ -1504,6 +1504,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   polytope3d_all.py; polytope3d_check.py within 1.6·10⁻⁴ rad) — to be applied as revision 3 after audit 2's confirmation.
   Audit 2 confirmation of revision 2 (20:04 PT): PASS, endorses O4. Revision 3 (20:04 PT, coordinator, one clause); main.tex 471cf8a6…, main.pdf aaff4241…; 15 pp.
   clean. Final confirmation requests sent to both.
+  Audit 1 confirmation of revision 3 (20:05 PT): PASS. Awaiting audit 2's.
 - uncentered-maximal-dimension (N029) constructor B (bc-c6211ae1…): the fractional tiling lemma FPL in ℝ² (or a class beyond Trotter's Thms 1–2), a
   structured LP on Trotter's set (cover or dual certificate), n ≥ 3.
   Constructor B done (16:01 PT; unaudited): **FPL_(2,1) is FALSE** [computer-assisted; exact integer dual certificate on V_* = 128×128 square minus two unit holes
