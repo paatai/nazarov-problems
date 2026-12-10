@@ -1852,6 +1852,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - Tier B launched (03:58 PT; load ~5 from the N230 SAT audits): bilipschitz-factorization (N082) B (bc-fd351d18…; local scale factor λ_δ ≥ c₀ ⟹ prob:lip
   negative); uncentered-maximal-dimension (N029) C (bc-4ea3629e…; dimension-free covering constant or a growing lower bound); dilation-transport (N105) C
   (bc-41d52793…; Prop. K2 without monotonicity (b)). The last constructor should start by ~18:00 PT on Dec 10.
+  N178 paper v3 writer done (05:38 PT): 31 pp. (v2: 24), title unchanged; new §8 (Theorem I radial bound, Theorem J = conj:F, item (iii) strong form, item (ii)
+  false — Prop. 8.18), Theorem F at every radius, erratum 0.1962 → ≥ 0.19947; md5 3abfb3fa… / eecbc73d…; clean build. Source + STATUS + code committed (PDF held
+  back); two v3 paper audits launched.
 - Fourth wave of follow-up passes on STILL OPEN tier-A/B problems (launched 05:38 PT, owner directive: main problems, no constant work), each on the missing lemma
   named by its latest verified pass: reflectionless-products (N060) constructor E (bc-5a8308a8…; Lemma AC: σ-harmonicity on the interior of the support ⟹ prob:full
   under (H1)); projection-body-fixed-points (N108) constructor G (bc-45c1ebeb…; Lemma S / reverse Jensen S*, never attacked directly); chemotaxis-bound (N178)

@@ -1,0 +1,13 @@
+/workspace/targets/chemotaxis-bound/code_C/iii_constants.py:33: RuntimeWarning: overflow encountered in expm1
+  term1 = one_minus_a * v / np.expm1(g / 4 - 1 - v)
+w* = 1+sqrt5, max_w w e^{w/2-w^2/8} = 4.407801327735533
+gamma=      100: Mbar analytic=0.09149 g^2, numeric=0.03826 g^2; v*=7.1213, R*=3.370; tail terms 9.749e-08, 5.608e-02; eps=51.31
+gamma=      150: Mbar analytic=0.08658 g^2, numeric=0.03722 g^2; v*=9.0396, R*=4.038; tail terms 3.140e-12, 1.087e-02; eps=21.17
+gamma=      200: Mbar analytic=0.08425 g^2, numeric=0.03672 g^2; v*=10.6569, R*=4.598; tail terms 6.952e-17, 1.911e-03; eps=6.44
+gamma=      400: Mbar analytic=0.08090 g^2, numeric=0.03598 g^2; v*=15.6569, R*=6.323; tail terms 2.924e-36, 1.139e-06; eps=0.01475
+gamma=     1000: Mbar analytic=0.07897 g^2, numeric=0.03555 g^2; v*=25.5775, R*=9.735; tail terms 6.973e-97, 4.707e-17; eps=3.717e-12
+gamma=    10000: Mbar analytic=0.07784 g^2, numeric=0.03529 g^2; v*=83.9411, R*=29.771; tail terms 0.000e+00, 1.882e-185; eps=1.465e-178
+gamma=   100000: Mbar analytic=0.07773 g^2, numeric=0.03526 g^2; v*=268.5031, R*=93.105; tail terms 0.000e+00, 0.000e+00; eps=0
+gamma=  1000000: Mbar analytic=0.07771 g^2, numeric=0.03526 g^2; v*=852.1392, R*=293.378; tail terms 0.000e+00, 0.000e+00; eps=0
+max eps over gamma in [100,1e7]: 51.30901286336326 at gamma = 100.0
+eps monotone decreasing on the grid: True

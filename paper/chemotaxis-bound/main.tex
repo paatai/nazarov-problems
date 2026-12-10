@@ -27,7 +27,9 @@
 \newcommand{\cE}{\mathcal{E}}
 \newcommand{\cM}{\mathcal{M}}
 \newcommand{\rad}{\mathrm{rad}}
-\newcommand{\auditonly}{\textup{(\textdagger)}}
+\newcommand{\onepass}{\textup{(\textdagger)}}
+\newcommand{\newinpaper}{\textup{(\ddag)}}
+\newcommand{\numerical}{\textup{[Numerical.]}}
 \DeclareMathOperator{\Var}{Var}
 \DeclareMathOperator{\supp}{supp}
 \newenvironment{kquote}{\begin{quote}\small}{\end{quote}}
@@ -39,10 +41,10 @@
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
 
 \subjclass[2020]{Primary 35K15, 35Q92; Secondary 60J60, 92C17}
-\keywords{Chemotaxis, Fokker--Planck equation, flat-top potential, $L^1\to L^\infty$ bounds, hitting times, resistance forms, squared Bessel process, reaction half-time}
+\keywords{Chemotaxis, Fokker--Planck equation, flat-top potential, $L^1\to L^\infty$ bounds, hitting times, resistance forms, squared Bessel process, noncentral chi-square distribution, reaction half-time}
 
 \begin{abstract}
-Kiselev, Nazarov, Ryzhik and Yao studied chemotaxis-enhanced reactions through the planar Fokker--Planck flow $\partial_t\rho=\Delta\rho-\nabla\cdot(\rho\nabla H)$, where $H$ is an explicit potential of strength $\gamma$ whose ground state $e^H$ is constant on the disk $|x|<1/\sqrt2$. They proved $\|\rho(t)\|_\infty\le C\gamma\|\rho_0\|_1$ for $t\ge1$, and remarked that because of the flat top the bound should hold without the factor $\gamma$. We show that it does not. For $\gamma\ge10^8$ and $1\le T\le10^{-4}\gamma^{1/2}$ there are bounded, compactly supported probability densities $\rho_0$ with $\|\rho(T)\|_\infty\ge4.5\cdot10^{-4}\,\gamma^{1/2}/T$, and radial ones with $\|\rho(T)\|_\infty\ge4.9\cdot10^{-3}\,\gamma^{1/4}/T^{1/2}$. The cause is a nearly synchronous arrival of mass at the edge of the flat top. Consequently an $L^1\to L^\infty$ bound independent of $\gamma$ can hold only from times of order $\gamma^{1/2}$ on, although at a fixed distance inside the flat top a $\gamma$-free bound holds for $t\ge1$ by a standard interior estimate. For radial data the transition kernel of $|x|$ at the edge of the flat top is bounded uniformly in $\gamma>0$ and $t\ge1$, by a one-ball resistance estimate; with bounds for the arrival times this gives $\rho(x,t)\le(320+34\gamma^{1/4})\|\rho_0\|_1$ for $\gamma\ge100$, $t\ge1$ and $|x|\le1/\sqrt2$, and for large $\gamma$ this order $\gamma^{1/4}$ is attained inside the flat top. For radial data we also prove the lower bound $\tau_C\gtrsim L^2/\gamma$ for the chemotactic half-time when $\epsilon M_0L^2<20\pi\gamma e^{\gamma/8}$ (in their notation), which matches their upper bound $\tau_C\lesssim L^2/\gamma+\log\gamma$ in a nonempty range of parameters. Two independent numerical solvers indicate growth like $\gamma^{1/2}$, up to a slowly varying factor, for general data and like $\gamma^{1/4}$ for radial data; we state the corresponding conjectures and open problems.
+Kiselev, Nazarov, Ryzhik and Yao studied chemotaxis-enhanced reactions through the planar Fokker--Planck flow $\partial_t\rho=\Delta\rho-\nabla\cdot(\rho\nabla H)$, where $H$ is an explicit potential of strength $\gamma$ whose ground state $e^H$ is constant on the disk $|x|<1/\sqrt2$. They proved $\|\rho(t)\|_\infty\le C\gamma\|\rho_0\|_1$ for $t\ge1$, and remarked that because of the flat top the bound should hold without the factor $\gamma$. We show that it does not. For $\gamma\ge10^8$ and $1\le T\le10^{-4}\gamma^{1/2}$ there are bounded, compactly supported probability densities $\rho_0$ with $\|\rho(T)\|_\infty\ge4.5\cdot10^{-4}\,\gamma^{1/2}/T$, and radial ones with $\|\rho(T)\|_\infty\ge4.9\cdot10^{-3}\,\gamma^{1/4}/T^{1/2}$. The cause is a nearly synchronous arrival of mass at the edge of the flat top. Consequently an $L^1\to L^\infty$ bound independent of $\gamma$ can hold only from times of order $\gamma^{1/2}$ on, although at a fixed distance inside the flat top a $\gamma$-free bound holds for $t\ge1$ by a standard interior estimate. For radial data the lower bound has the right order: for $\gamma\ge100$, $t\ge1$ and all $x$ we prove $\rho(x,t)\le\max\{320,\,10.7+9.7\gamma^{1/4}\}\,\|\rho_0\|_1$, so the radial $L^1\to L^\infty$ norm for $t\ge1$ has exact order $\gamma^{1/4}$, and this order is attained inside the flat top. The proof combines a one-ball resistance estimate for the transition kernel of $|x|$, valid at every radius and uniformly in $\gamma$, with a bound, uniform in the dimension, for the density of the hitting time of a squared Bessel process of negative dimension, which we derive from the Poisson--Gamma mixture form of its transition density. For radial data we also prove the lower bound $\tau_C\gtrsim L^2/\gamma$ for the chemotactic half-time when $\epsilon M_0L^2<20\pi\gamma e^{\gamma/8}$ (in their notation), which matches their upper bound $\tau_C\lesssim L^2/\gamma+\log\gamma$ in a nonempty range of parameters. Two independent numerical solvers indicate growth like $\gamma^{1/2}$, up to a slowly varying factor, for general data; we state the corresponding conjectures and open problems.
 \end{abstract}
 
 \maketitle
@@ -192,7 +194,7 @@ Likewise, if $\|P_t\|^\rad_{1\to\infty}\le K$ for all $t\ge t_0$, and $t_0\ge1$ 
 \end{enumerate}
 \end{maincor}
 
-Thus $\gamma^{1/2}\lesssim\sup_{t\ge1}\|P_t\|_{1\to\infty}\lesssim\gamma$ and $\gamma^{1/4}\lesssim\sup_{t\ge1}\|P_t\|^\rad_{1\to\infty}\lesssim\gamma$ (for radial data and $|x|\le r_1+K\gamma^{-1/2}$ the upper bound improves to $O(\gamma^{1/4})$, Section~\ref{subsec:kernelintro}), and by (b) an $L^1\to L^\infty$ bound uniform in $\gamma$ can only hold from times of order $\gamma^{1/2}$ on. The alternative hypothesis in (b) cannot simply be dropped: by~\eqref{eq:CL}, $t_0=\gamma^{-1}$ is admissible with $K=C\gamma$. Section~\ref{sec:numerics} gives numerical evidence that the true orders are $\gamma^{1/4}$ for radial data and $\gamma^{1/2}$, up to a slowly varying factor (conjecturally $\log\gamma$), for general data (Conjecture~\ref{conj:rates}). Theorem~\ref{thm:A} is consistent with Theorem~6.2 (Remark~\ref{rem:consistent}), but it shows that the route proposed in Remark~6.3 cannot remove $\log\gamma$ from $t_1$ (Remark~\ref{rem:route}).
+Thus $\gamma^{1/2}\lesssim\sup_{t\ge1}\|P_t\|_{1\to\infty}\lesssim\gamma$, while for radial data $\sup_{t\ge1}\|P_t\|^\rad_{1\to\infty}\asymp\gamma^{1/4}$ by Theorem~\ref{thm:I} below, and by (b) an $L^1\to L^\infty$ bound uniform in $\gamma$ can only hold from times of order $\gamma^{1/2}$ on. The alternative hypothesis in (b) cannot simply be dropped: by~\eqref{eq:CL}, $t_0=\gamma^{-1}$ is admissible with $K=C\gamma$. Section~\ref{sec:numerics} gives numerical evidence that the true order for general data is $\gamma^{1/2}$, up to a slowly varying factor (conjecturally $\log\gamma$), and that the radial supremum is close to $0.077\gamma^{1/4}$ for large $\gamma$ (Conjecture~\ref{conj:rates}). Theorem~\ref{thm:A} is consistent with Theorem~6.2 (Remark~\ref{rem:consistent}), but it shows that the route proposed in Remark~6.3 cannot remove $\log\gamma$ from $t_1$ (Remark~\ref{rem:route}).
 
 The flat top does matter away from the rim: inside $B_{r_1}$ the flow is the heat flow, and a standard interior estimate gives a $\gamma$-free bound at a fixed depth.
 
@@ -203,7 +205,7 @@ Let $\gamma>0$, $0\le\rho_0\in L^1(\R^2)$, $\rho(\cdot,t):=P_t\rho_0$ and $0<\de
 \]
 \end{mainprop}
 
-In the proof of Theorem~\ref{thm:A} the mass is captured within distance $7(12T)^{1/2}\gamma^{-1/4}$ inside and $(12T)^{1/2}\gamma^{-1/4}$ outside the rim, so the failure of (Q) is a boundary-layer effect at the rim. For radial data the supremum of $\rho(x,t)$ over $t\ge1$ and $|x|<r_1$ is nevertheless unbounded in $\gamma$, of exact order $\gamma^{1/4}$ (Theorem~\ref{thm:G} and Corollary~\ref{cor:H} below); numerically the supremum of $\rho(\cdot,t)$ over the open disk $B_{r_1}$ agrees with its global supremum to within $0.1\%$ (Table~\ref{tab:plateau}).
+In the proof of Theorem~\ref{thm:A} the mass is captured within distance $7(12T)^{1/2}\gamma^{-1/4}$ inside and $(12T)^{1/2}\gamma^{-1/4}$ outside the rim, so the failure of (Q) is a boundary-layer effect at the rim. For radial data the supremum of $\rho(x,t)$ over $t\ge1$ and $|x|<r_1$ is nevertheless unbounded in $\gamma$, of exact order $\gamma^{1/4}$ (Theorem~\ref{thm:G} and Corollary~\ref{cor:H} below), the same order as the supremum over the whole plane (Theorem~\ref{thm:I}); numerically the supremum of $\rho(\cdot,t)$ over the open disk $B_{r_1}$ agrees with its global supremum to within $0.1\%$ (Table~\ref{tab:plateau}).
 
 Our second topic is the sharpness of (1.7). Write $\log^+s:=\max\{\log s,0\}$.
 
@@ -237,14 +239,14 @@ Our third topic is the radial kernel. Let $q_u(r,r')$ be the transition density 
 The answer is positive.
 
 \begin{mainthm}\label{thm:F}
-For every $\gamma>0$, every $0<x\le r_1$ and every $u>0$,
+For every $\gamma>0$, every $x>0$ and every $u>0$,
 \[
-e^{H(0)}q_u(x,x)\le\frac8{x^2}+\frac4{x\sqrt u}.
+e^{H(x)}q_u(x,x)\le\frac8{x^2}+\frac4{x\sqrt u}.
 \]
-In particular $e^{H(0)}q_u(r_1,r_1)\le16+4\sqrt2\,u^{-1/2}\le16(1+u^{-1/2})$, so (K) holds with $C=16$.
+In particular, since $H(x)=H(0)$ for $x\le r_1$, we have $e^{H(0)}q_u(r_1,r_1)\le16+4\sqrt2\,u^{-1/2}\le16(1+u^{-1/2})$, so (K) holds with $C=16$.
 \end{mainthm}
 
-The proof (Section~\ref{sec:rim}) is the standard on-diagonal estimate for resistance forms, applied to a single ball inside the plateau, where the speed measure is explicit; no volume doubling or Poincar\'e inequality is needed, and $H$ outside $B_{r_1}$ does not enter. So the intuition of Remark~6.3 is correct for the kernel started at the rim, and the growth in Theorem~\ref{thm:A} comes from the transport of mass from outside the unit disk. Combined with bounds for the times at which the mass reaches the rim, Theorem~\ref{thm:F} gives the first upper bound of order $\gamma^{1/4}$ in this problem.
+The proof (Section~\ref{sec:rim}) is the standard on-diagonal estimate for resistance forms, applied to the single ball $(xe^{-\lambda},x]$, on which the speed measure and the scale function are controlled by the monotonicity of $H$ alone; no volume doubling or Poincar\'e inequality is needed. The quantity $e^{H(x)}q_u(x,x)/(2\pi)$ is the density at $|y|=x$ at time $u$ when the mass starts uniformly distributed on the circle $\{|y|=x\}$ (Lemma~\ref{lem:radial}). So the intuition of Remark~6.3 is correct for the kernel on the diagonal, at the rim and elsewhere, and the growth in Theorem~\ref{thm:A} comes from the transport of mass from outside the unit disk. Combined with bounds for the times at which the mass reaches the rim, Theorem~\ref{thm:F} gives an upper bound of order $\gamma^{1/4}$ on the plateau.
 
 \begin{mainthm}\label{thm:G}
 Let $\gamma\ge100$ and $t\ge1$, and let $\rho_0$ be a radial probability density on $\R^2$. Then
@@ -267,20 +269,50 @@ Thus, for $\gamma\ge4\cdot10^{20}$, with the supremum taken over radial probabil
 \[
 2\cdot10^{-3}\gamma^{1/4}\le\sup_{\rho_0}\,\sup_{t\ge1}\,\sup_{|x|<r_1}P_t\rho_0(x)\le320+34\gamma^{1/4}:
 \]
-for radial data the supremum of $\rho$ over $t\ge1$ and the open plateau is unbounded in $\gamma$, of exact order $\gamma^{1/4}$. For nonnegative radial data Theorem~\ref{thm:G} also bounds the quantity $I_1$ of (6.8) by $O(\gamma^{1/2})$, uniformly in $t\ge1$, and, granting Remark~\ref{rem:route}, the route of Remark~6.3 then gives the delay $c^{-1}(\frac12\log\gamma+\log\sigma^{-1}+C)$ (Corollary~\ref{cor:delay}): a quarter of the coefficient of $\log\gamma$ in $t_{13}$. The bound $\sup_{t\ge1}\|P_t\|^\rad_{1\to\infty}\lesssim\gamma^{1/4}$ on the whole plane remains open. Section~\ref{sec:beyond} reduces it to an arrival-density bound for a squared Bessel process and to two local estimates; the arrival-density bound would follow from two bounds for an explicit density, one of which is proved on part of its range, and both hold numerically.
+for radial data the supremum of $\rho$ over $t\ge1$ and the open plateau is unbounded in $\gamma$, of exact order $\gamma^{1/4}$. For nonnegative radial data Theorem~\ref{thm:G} also bounds the quantity $I_1$ of (6.8) by $O(\gamma^{1/2})$, uniformly in $t\ge1$, and, granting Remark~\ref{rem:route}, the route of Remark~6.3 then gives the delay $c^{-1}(\frac12\log\gamma+\log\sigma^{-1}+C)$ (Corollary~\ref{cor:delay}): a quarter of the coefficient of $\log\gamma$ in $t_{13}$.
+
+\subsection{The radial bound on the whole plane}\label{subsec:globalintro}
+Version~2 of this paper left open whether the bound of order $\gamma^{1/4}$ holds on the whole plane, and reduced this to a conjectured bound for the arrival density of a squared Bessel process and to two conjectured local estimates. The answer is positive.
+
+\begin{mainthm}\label{thm:I}
+Let $\gamma\ge100$ and $t\ge1$, and let $\rho_0$ be a radial probability density on $\R^2$. Then
+\[
+P_t\rho_0(x)\le\max\big\{320,\ 10.7+9.7\,\gamma^{1/4}\big\}\qquad(x\ne0).
+\]
+Hence $\sup_{t\ge1}\|P_t\|^\rad_{1\to\infty}\le\max\{320,10.7+9.7\gamma^{1/4}\}$.
+\end{mainthm}
+
+By Corollary~\ref{cor:B}(a), for $\gamma\ge10^8$,
+\[
+4.9\cdot10^{-3}\,\gamma^{1/4}\le\sup_{t\ge1}\|P_t\|^\rad_{1\to\infty}\le10.7+9.7\,\gamma^{1/4}:
+\]
+for radial data, the setting of~\cite[Theorem~1.1]{KNRY}, the $L^1\to L^\infty$ norm for $t\ge1$ has exact order $\gamma^{1/4}$. So, for radial data, the $\gamma$-free bound suggested in Remark~6.3 fails by exactly the factor $\gamma^{1/4}$, and~\eqref{eq:CL} is off by the factor $\gamma^{3/4}$. The proof (Section~\ref{sec:global}) decomposes the radial kernel at the first passage through the target radius, or through $r_1+\gamma^{-1/2}$ for targets near the rim, and needs two ingredients: Theorem~\ref{thm:F} at every radius, and a bound $O(\gamma^{1/2})$ for the density on $[\frac12,\infty)$ of the hitting time of every level $a\ge r_1+\gamma^{-1/2}$. Inside the annulus $r_1<|x|<1$ the inward drift makes late hitting exponentially unlikely, and the density is bounded by an absolute constant (Proposition~\ref{prop:iii}). For mass arriving from outside the unit disk the bound comes from the following estimate. For $|x|\ge1$ the process $|X|^2/2$ is a squared Bessel process of dimension $2-\gamma/4$, so that the arrival time at the unit circle is the hitting time of $\frac12$ by such a process.
+
+\begin{mainthm}\label{thm:J}
+Let $\gamma\ge100$, $\mu:=\gamma/8$ and $y_0>\frac12$, and let $Y$ be a squared Bessel process of dimension $2-2\mu$ started at $y_0$. Its hitting time $T_{1/2}$ of $\frac12$ has a density $f(\cdot\,;y_0)$ with
+\[
+s\,f(s;y_0)\le C_F\,\gamma^{1/2}\qquad(s>0),\qquad C_F:=\big(1+\sqrt{2/\pi}\,\gamma^{-1/2}\big)e^{-1/2}\le0.655 .
+\]
+\end{mainthm}
+
+At $s\approx\E T_{1/2}$ this bound has the order of the reciprocal of the standard deviation of $T_{1/2}$ (Lemma~\ref{lem:arrival}), and it is uniform in the dimension. The proof rests on two bounds for the transition density $p_1$ of $Y$ killed at $0$, which follow from its classical representation as a Poisson mixture of Gamma densities: the sharp bound $p_1(x,y)\le(2\sqrt{2\pi\mu})^{-1}$ and the bound $p_1(x,y)\le(2\sqrt e)^{-1}y^{-1/2}$ (Propositions~\ref{prop:F2a} and~\ref{prop:F2b}). One of the two local estimates of version~2 is proved in a stronger form (Proposition~\ref{prop:iii}), and the other is false as stated (Proposition~\ref{prop:iifalse}); neither is needed for Theorem~\ref{thm:I}. A numerical remark of version~2 about $p_1$ was wrong; it is corrected in Remark~\ref{rem:erratum}.
 
 \subsection{Mechanism}
 For $|x|\ge1$ the drift is $\nabla H=-\gamma x/(4|x|^2)$, and $|X_t|^2$ for the associated diffusion decreases at the constant rate $\nu=\gamma/2-4$ up to a martingale (Lemma~\ref{lem:arrival}). Mass started on the circle $|x|^2=1+\nu m$ therefore reaches the unit circle at time $m\pm O(m\gamma^{-1/2})$, with an angular spread of order $(\gamma^{-1}\log\gamma)^{1/2}$. In the annulus $r_1<|x|<1$ the inward drift has size of order $\gamma(|x|-r_1)$, so the mass is swept to the rim in a time much shorter than the spread of the arrival times; there it is held by the drift from outside and spreads into the plateau only diffusively (Lemma~\ref{lem:capture}). At time $T$ a fixed fraction of the mass therefore lies in a region of area $O(T\gamma^{-1/2})$ at the rim, or in an annulus of area $O(T^{1/2}\gamma^{-1/4})$ for radial data. The flatness of $e^H$, a property of the equilibrium, does not prevent this transient concentration.
 
-The exponent $\frac14$ in Theorem~\ref{thm:G} has the same origin. By Theorem~\ref{thm:F} and a first-passage decomposition, the radial density on the plateau at time $t$ is at most a constant multiple of $1+\E[(t-\tau)^{-1/2};\tau<t]$, where $\tau$ is the time at which the mass reaches the rim. The law of $\tau$ has density $O(\gamma^{1/2})$ on time scales longer than $\gamma^{-3/2}$ and density $O(\gamma)$ on all time scales (Lemmas~\ref{lem:H} and~\ref{lem:W}), so this expectation is $O(\lambda^{-1/2}+(\gamma\lambda)^{1/2})=O(\gamma^{1/4})$ with $\lambda=\gamma^{-1/2}$.
+The exponent $\frac14$ in Theorem~\ref{thm:G} has the same origin. By Theorem~\ref{thm:F} and a first-passage decomposition, the radial density on the plateau at time $t$ is at most a constant multiple of $1+\E[(t-\tau)^{-1/2};\tau<t]$, where $\tau$ is the time at which the mass reaches the rim. The law of $\tau$ has density $O(\gamma^{1/2})$ on time scales longer than $\gamma^{-3/2}$ and density $O(\gamma)$ on all time scales (Lemmas~\ref{lem:H} and~\ref{lem:W}), so this expectation is $O(\lambda^{-1/2}+(\gamma\lambda)^{1/2})=O(\gamma^{1/4})$ with $\lambda=\gamma^{-1/2}$. Away from the plateau the decomposition is made at the target radius $a$ itself, which Theorem~\ref{thm:F} allows, and the kernel is at most a constant multiple of $1+\E[(t-\tau_a)^{-1/2};\tau_a<t]$, where $\tau_a$ is the hitting time of $a$. For $t\ge1$ only the law of $\tau_a$ on $[t-\frac12,t)$ matters; its density is $O(\gamma^{1/2})$ there (Theorem~\ref{thm:J} and Proposition~\ref{prop:iii}), and the expectation is then $O(\gamma^{1/4})$, the extreme case being a density of order $\gamma^{1/2}$ on an interval of length $\gamma^{-1/2}$ just before $t$.
 
 \subsection{Organization}
-Section~\ref{sec:prelim} collects facts about $H$ and about the diffusion associated with (5.1). Sections~\ref{sec:arrival} and~\ref{sec:capture} contain the two probabilistic estimates, arrival at the unit circle and capture at the rim, and Section~\ref{sec:proofA} proves Theorem~\ref{thm:A} and Corollary~\ref{cor:B}. Proposition~\ref{prop:C} is proved in Section~\ref{sec:interior}. Section~\ref{sec:kernel} treats the radial kernel: Theorem~\ref{thm:F}, the estimates for the hitting times of the rim, Theorem~\ref{thm:G}, the boundary layer (Theorem~\ref{thm:layer}), Corollary~\ref{cor:H} and the delay (Corollary~\ref{cor:delay}). Theorem~\ref{thm:D} and Corollary~\ref{cor:E} are proved in Section~\ref{sec:halftime}. Section~\ref{sec:numerics} reports numerical evidence and Section~\ref{sec:open} lists open problems.
+Section~\ref{sec:prelim} collects facts about $H$ and about the diffusion associated with (5.1). Sections~\ref{sec:arrival} and~\ref{sec:capture} contain the two probabilistic estimates, arrival at the unit circle and capture at the rim, and Section~\ref{sec:proofA} proves Theorem~\ref{thm:A} and Corollary~\ref{cor:B}. Proposition~\ref{prop:C} is proved in Section~\ref{sec:interior}. Section~\ref{sec:kernel} treats the radial kernel: Theorem~\ref{thm:F}, the estimates for the hitting times of the rim, Theorem~\ref{thm:G}, the boundary layer (Theorem~\ref{thm:layer}), Corollary~\ref{cor:H} and the delay (Corollary~\ref{cor:delay}). Section~\ref{sec:global} proves Theorems~\ref{thm:I} and~\ref{thm:J}, and shows that a local estimate proposed in version~2 is false as stated. Theorem~\ref{thm:D} and Corollary~\ref{cor:E} are proved in Section~\ref{sec:halftime}. Section~\ref{sec:numerics} reports numerical evidence and Section~\ref{sec:open} lists open problems.
 
 \subsection{Credits, novelty and verification}\label{subsec:verification}
-Proposition~\ref{prop:C} is standard (compare~\cite{Mo}) and is included with an explicit constant. The resistance inequality (Lemma~\ref{lem:resistance}) is the Cauchy--Schwarz inequality, and the one-ball estimate (Lemma~\ref{lem:oneball}) is the standard on-diagonal estimate for resistance forms and strongly recurrent graphs, which needs no volume doubling (compare~\cite{Ku,BCK}); we give it with explicit constants. Its use for the present problem is new as far as we can tell. Lemma~\ref{lem:W} combines the Gamma law of the hitting time of $0$ by a squared Bessel process of negative dimension~\cite{GJY} with Stirling's formula and Chebyshev's inequality, and Lemma~\ref{lem:H} is a ground-state (Girsanov) bound. As far as we can tell, Theorems~\ref{thm:A}, \ref{thm:D}, \ref{thm:F} and~\ref{thm:G}, Corollary~\ref{cor:H} and Theorem~\ref{thm:layer} are new; searches of the literature in December 2026, including the works citing~\cite{KNRY}, found no other work on Remark~6.3, on the $\gamma$-dependence of the radial kernel, or on the delay in Theorem~6.2.
+Proposition~\ref{prop:C} is standard (compare~\cite{Mo}) and is included with an explicit constant. The resistance inequality (Lemma~\ref{lem:resistance}) is the Cauchy--Schwarz inequality, and the one-ball estimate (Lemma~\ref{lem:oneball}) is the standard on-diagonal estimate for resistance forms and strongly recurrent graphs, which needs no volume doubling (compare~\cite{Ku,BCK}); we give it with explicit constants. Its use for the present problem is new as far as we can tell. Lemma~\ref{lem:W} combines the Gamma law of the hitting time of $0$ by a squared Bessel process of negative dimension~\cite{GJY} with Stirling's formula and Chebyshev's inequality, and Lemmas~\ref{lem:H} and~\ref{lem:Girsanov} are ground-state (Girsanov) bounds. Lemma~\ref{lem:mixture} is the classical Poisson--Gamma (noncentral chi-square) representation of squared Bessel densities, and the Laplace transform of hitting times used in Lemma~\ref{lem:flux} is classical~\cite{BS}. As far as we can tell, Theorems~\ref{thm:A}, \ref{thm:D}, \ref{thm:F}, \ref{thm:G}, \ref{thm:I} and~\ref{thm:J}, Corollary~\ref{cor:H} and Theorem~\ref{thm:layer} are new. For Theorem~\ref{thm:J} the new point is the explicit bound uniform in the dimension: the two-sided estimates of Byczkowski, Ma\l{}ecki and Ryznar~\cite{BMR} for the densities of hitting times of Bessel processes have constants that depend on the index, and Propositions~\ref{prop:F2a} and~\ref{prop:F2b} are elementary consequences of Lemma~\ref{lem:mixture}. Searches of the literature in December 2026, including the seventeen works citing~\cite{KNRY} that are listed in a bibliographic database, found no other work on Remark~6.3, on the radial $L^1\to L^\infty$ bound, on the $\gamma$-dependence of the radial kernel, or on the delay in Theorem~6.2.
 
-The results were checked in two passes, each consisting of an adversarial audit, which tried to break the statements and their proofs, and an independent blind reconstruction, which proved the statements from their formulations alone, without access to the proofs. In the first pass both checks confirmed Theorems~\ref{thm:A} and~\ref{thm:D} and Corollaries~\ref{cor:B} and~\ref{cor:E}, and the audit confirmed Proposition~\ref{prop:C}; the first version of this paper, which did not contain Section~\ref{sec:kernel}, then passed two independent paper audits. The results of Section~\ref{sec:kernel} were checked in a second pass. The audit re-derived every step and constant of the proofs it was given and reran independent numerics; it found no fatal or serious error. Its minor corrections are incorporated, among them three arithmetic slips, in the proofs of Lemma~\ref{lem:H}(c) and Proposition~\ref{prop:A} and in a constant of Lemma~\ref{lem:transit}, none of which affects a stated result; the restriction of Corollary~\ref{cor:delay} to nonnegative data; and a precise statement of what Conjecture~\ref{conj:F} still needs. Some proof details were written for this paper, and neither check saw them in this form: the measure form of Lemma~\ref{lem:H}(b), the a.e.\ form of~\eqref{eq:firstpassage} and its use in the proofs of Theorems~\ref{thm:G} and~\ref{thm:layer}, the constant $10.3$ in Corollary~\ref{cor:delay}, the formula for $C_F$ in Proposition~\ref{prop:Freduction}, and the scaling for $a>1$ in Remark~\ref{rem:conditional}. The blind reconstruction was given the statements of Theorems~\ref{thm:F} and~\ref{thm:G} and of Corollary~\ref{cor:H} (with $\gamma\ge4\cdot10^{20}$) and the first version of this paper. It proved all three, partly by different arguments: Theorem~\ref{thm:F} as stated, Theorem~\ref{thm:G} with the better bound $\max\{320,5.1+7.0\gamma^{1/4}\}$, and Corollary~\ref{cor:H} already for $\gamma\ge10^8$, with the constant $4.9\cdot10^{-3}$ (Remarks~\ref{rem:plateau} and~\ref{rem:LB}); we state the constants checked by the audit. Statements marked~\auditonly{} were checked by the audit only. Among them are the lemmas on which our proofs of Theorem~\ref{thm:G} and Corollary~\ref{cor:H} rest; the statements of Theorem~\ref{thm:G} and Corollary~\ref{cor:H} were proved independently by the blind reconstruction, with lemmas of its own. The conjectures and the conditional sketch in Section~\ref{sec:open} are not results, and no proof depends on numerical computations.
+The results were checked in three passes, each consisting of an adversarial audit, which tried to break the statements and their proofs, and an independent blind reconstruction, which proved the statements from their formulations, without access to the proofs. In the first pass both checks confirmed Theorems~\ref{thm:A} and~\ref{thm:D} and Corollaries~\ref{cor:B} and~\ref{cor:E}, and the audit confirmed Proposition~\ref{prop:C}; the first version of this paper, which did not contain Sections~\ref{sec:kernel} and~\ref{sec:global}, then passed two independent paper audits. The results of Section~\ref{sec:kernel}, with Theorem~\ref{thm:F} stated for $x\le r_1$, were checked in a second pass. The audit re-derived every step and constant of the proofs it was given and reran independent numerics; it found no fatal or serious error. Its minor corrections are incorporated, among them arithmetic slips in the proofs of Lemma~\ref{lem:H}(c) and Proposition~\ref{prop:A}, which affect no stated result, and the restriction of Corollary~\ref{cor:delay} to nonnegative data. Some proof details were written for version~2 of this paper, and neither check of the second pass saw them in this form: the measure form of Lemma~\ref{lem:H}(b), the a.e.\ form of~\eqref{eq:firstpassage} (checked later by the audit of the third pass) and its use in the proofs of Theorems~\ref{thm:G} and~\ref{thm:layer}, and the constant $10.3$ in Corollary~\ref{cor:delay}. The blind reconstruction of the second pass was given the statements of Theorems~\ref{thm:F} (for $x\le r_1$) and~\ref{thm:G} and of Corollary~\ref{cor:H} (with $\gamma\ge4\cdot10^{20}$) and the first version of this paper. It proved all three, partly by different arguments: Theorem~\ref{thm:F} as stated, Theorem~\ref{thm:G} with the better bound $\max\{320,5.1+7.0\gamma^{1/4}\}$, and Corollary~\ref{cor:H} already for $\gamma\ge10^8$, with the constant $4.9\cdot10^{-3}$ (Remarks~\ref{rem:plateau} and~\ref{rem:LB}); we state the constants checked by the audit.
+
+\emph{Results added in version~3.} Section~\ref{sec:global}, the extension of Theorem~\ref{thm:F} to all $x>0$, and the proof of Theorem~\ref{thm:Kprime} from it come from a third write-up, which was checked by a hostile audit and by a blind reconstruction from the statements only. The audit re-derived every step, recomputed every constant in ball arithmetic, reran the scripts of the write-up, and computed the return part of Section~\ref{sec:itemii} with an independent solver. It found no fatal, serious or moderate error and required thirteen minor changes, all incorporated: rounding (the factor $1.5271$ in the proof of Theorem~\ref{thm:J}, and six under-rounded constants in a proof that is not reproduced here, Remark~\ref{rem:iistar}); citations and justifications in Section~\ref{sec:besq} (Doob's inequality for the martingale property, the scaling of squared Bessel processes of negative dimension, the enlarged probability space in the Dambis--Dubins--Schwarz theorem); wording (the decay of $\varepsilon(\gamma)$ in Proposition~\ref{prop:iii} is exponential, not superexponential; Case~2 in the proof of Theorem~\ref{thm:I}; the precise form of the corrected numerical value in Remark~\ref{rem:erratum} and of the numerics in Remark~\ref{rem:iistar}); a complete list of the results used in the proof of Theorem~\ref{thm:I} (Remark~\ref{rem:global}(a)); the statement that the bound on $[a_2,1]$ in Remark~\ref{rem:iistar} is item~(ii) in its original form; an annotation of an underflowing part of a script that is not used here; and the upgrade of the failure of item~(ii) of Section~\ref{sec:itemii} from numerical evidence to a proved statement, by exact scaling (Proposition~\ref{prop:iifalse}). The blind reconstruction was given the statements of Propositions~\ref{prop:F2a} and~\ref{prop:F2b}, Theorem~\ref{thm:J}, Proposition~\ref{prop:iii}, Theorem~\ref{thm:F} for all $x>0$ and Theorem~\ref{thm:I}, and was asked whether item~(ii) holds. Before starting it also saw, in the audit record, a summary listing the claims of the third write-up, with a few words on the methods but without proofs. It proved Propositions~\ref{prop:F2a} and~\ref{prop:F2b} and Theorem~\ref{thm:J} with the same constants, Theorem~\ref{thm:F} for all $x>0$ with better constants (compare Remark~\ref{rem:kernel}(e)), and Theorem~\ref{thm:I} with the smaller bound $\max\{320,4.46+3.10\gamma^{1/4}\}$, by a variant of the argument (Remark~\ref{rem:global}(e)). It proved Proposition~\ref{prop:iii} for $a\in[r_1,1)$ with an absolute constant at most $570$ in place of $\varepsilon(\gamma)$; it did not reproduce the value $51.4$ or the monotonicity of $\varepsilon$, which are therefore marked~\onepass. It proved that item~(ii) is false as stated, by Brownian scaling, and it found the error in version~2 that is corrected in Remark~\ref{rem:erratum}.
+
+Statements marked~\onepass{} were checked by one pass only, namely by the audit. Among them are the lemmas on which our proofs of Theorem~\ref{thm:G} and Corollary~\ref{cor:H} rest; the statements of Theorem~\ref{thm:G} and Corollary~\ref{cor:H} were proved independently by the blind reconstruction of the second pass, with lemmas of its own. The proof of Theorem~\ref{thm:I} uses no statement marked~\onepass{} except the numerical bound $\varepsilon(\gamma)\le51.4$ of Proposition~\ref{prop:iii}, which enters only its constants; the statement of Theorem~\ref{thm:I} was proved independently, with smaller constants, by the blind reconstruction of the third pass. Arguments marked~\newinpaper{} were written for this paper, and no check saw them in this form. Numerical observations are marked~\numerical; they are evidence only. The conjectures and problems in Section~\ref{sec:open} are not results, and no proof depends on the numerical computations of Section~\ref{sec:numerics}; the values of $\varepsilon(\gamma)$ in Proposition~\ref{prop:iii} are evaluations of an explicit formula, checked in ball arithmetic by the audit.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -497,7 +529,7 @@ Altogether $\rho(x_0,t_0)\le\big(\frac1{2\pi}+\frac{537.6}{\pi e^2}+\frac{104}{\
 
 \section{The radial kernel, the plateau and the boundary layer}\label{sec:kernel}
 
-In this section we prove Theorems~\ref{thm:F} and~\ref{thm:G} and Corollary~\ref{cor:H}, the bound on the boundary layer (Theorem~\ref{thm:layer}) and the consequence for the delay in~\cite[Theorem~6.2]{KNRY} (Corollary~\ref{cor:delay}). Statements marked~\auditonly{} were checked by the adversarial audit only (Section~\ref{subsec:verification}).
+In this section we prove Theorems~\ref{thm:F} and~\ref{thm:G} and Corollary~\ref{cor:H}, the bound on the boundary layer (Theorem~\ref{thm:layer}) and the consequence for the delay in~\cite[Theorem~6.2]{KNRY} (Corollary~\ref{cor:delay}). Theorem~\ref{thm:F} is proved at every radius; Section~\ref{sec:global} uses it in this generality. Statements marked~\onepass{} were checked by the adversarial audit only (Section~\ref{subsec:verification}).
 
 \subsection{The radial diffusion and its kernel}\label{sec:kernel-setup}
 Let $R:=|X|$ be the radial process of Lemma~\ref{lem:rep}(f). We write $\P_{r_0}$ and $\E_{r_0}$ when $R_0=r_0>0$; the law of $R$ depends only on $r_0$, because $b$ is locally Lipschitz on $(0,\infty)$ and $R$ neither hits $0$ nor explodes. For $a>0$ let $\tau_a:=\inf\{t\ge0:R_t=a\}$, and let $\tau:=\tau_{r_1}$ be the hitting time of the rim; for $r_0>1$, $\tau_1$ is the time of Lemma~\ref{lem:arrival}. Put
@@ -540,7 +572,7 @@ with equality if $r\le r_1$. If $0<a<r_0$ and $A\subset(0,a)$ is a Borel set, th
 q_t(r_0,y)=\E_{r_0}\big[q_{t-\tau_a}(a,y);\ \tau_a<t\big]\qquad\text{for $m$-a.e. }y\in(0,a).
 \end{equation}
 
-\subsection{The kernel at the rim}\label{sec:rim}
+\subsection{The kernel on the diagonal}\label{sec:rim}
 
 \begin{lemma}[Resistance inequality]\label{lem:resistance}
 For $f\in\mathcal D(\cE)$ and $x,y>0$, $|f(x)-f(y)|^2\le|s(x)-s(y)|\,\cE(f,f)$.
@@ -569,15 +601,15 @@ Since $f_t(x)=q_t(x,x)=\psi(t/2)\ge\psi(t)$, we obtain $\psi(t)^2\le\frac2{m(B)}
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:F}]
-Let $0<x\le r_1$, $\lambda>0$ and $\theta:=e^{-H(0)}\lambda$. On $(0,r_1]$ we have $m(r)=e^{H(0)}r$, so $s(x)-s(y)=e^{-H(0)}\log(x/y)$ for $0<y\le x$, and the set $B$ of Lemma~\ref{lem:oneball} contains $(xe^{-\lambda},x]$. Hence $m(B)\ge e^{H(0)}\int_{xe^{-\lambda}}^xr\,dr=\frac12e^{H(0)}x^2(1-e^{-2\lambda})$, and Lemma~\ref{lem:oneball} with $2t=u$ gives
+Let $x>0$, $\lambda>0$ and $\theta:=e^{-H(x)}\lambda$. By~\eqref{eq:Hprime}, $H$ is nonincreasing on $(0,\infty)$. Hence, for $0<y\le x$, we have $m(y)=ye^{H(y)}\ge ye^{H(x)}$ and $s(x)-s(y)\le e^{-H(x)}\log(x/y)$, so the set $B$ of Lemma~\ref{lem:oneball} contains $(xe^{-\lambda},x]$, and $m(B)\ge e^{H(x)}\int_{xe^{-\lambda}}^xr\,dr=\frac12e^{H(x)}x^2(1-e^{-2\lambda})$. Lemma~\ref{lem:oneball} with $2t=u$ gives
 \[
-e^{H(0)}q_u(x,x)\le\max\Big\{\frac{8}{x^2(1-e^{-2\lambda})},\ \frac{4\lambda}u\Big\}.
+e^{H(x)}q_u(x,x)\le\max\Big\{\frac{8}{x^2(1-e^{-2\lambda})},\ \frac{4\lambda}u\Big\}.
 \]
 Since $1/(1-e^{-y})\le1+1/y$ for $y>0$, the first entry is at most $8/x^2+4/(x^2\lambda)$. For $\lambda:=\sqrt u/x$ both $4/(x^2\lambda)$ and $4\lambda/u$ equal $4/(x\sqrt u)$.
 \end{proof}
 
 \begin{remark}\label{rem:kernel}
-(a) Only the flatness of $H$ on $[0,r_1]$ and (D1)--(D2) are used: the factors $e^{\pm H(0)}$ in $\theta$ and in $m(B)$ cancel, and $H$ outside $B_{r_1}$ does not enter. This is why no volume doubling is needed, although $m$ is far from doubling across the annulus $r_1<r<1$. The bound does not follow from $\Delta H\ge-\gamma$, the only property of $H$ used in~\cite[Theorem~3.1]{KNRY}: within that class the factor $\gamma$ is attained, since $\widetilde H:=\gamma(-\Delta)^{-1}\chi_{B_1}$ satisfies $\Delta\widetilde H\ge-\gamma$, and its stationary probability density $e^{\widetilde H}/\|e^{\widetilde H}\|_1$ has maximum $(1+o(1))\gamma/(4\pi)$ (cf.\ Remark~6.3).
+(a) Only (D1)--(D2) and the monotonicity of $H$ on $(0,x]$ are used: the factors $e^{\pm H(x)}$ in $\theta$ and in the lower bound for $m(B)$ cancel. For $x\le r_1$ only the flatness of $H$ on $(0,r_1]$ enters, and $H$ outside $B_{r_1}$ does not. This is why no volume doubling is needed, although $m$ is far from doubling across the annulus $r_1<r<1$. The bound does not follow from $\Delta H\ge-\gamma$, the only property of $H$ used in~\cite[Theorem~3.1]{KNRY}: within that class the factor $\gamma$ is attained, since $\widetilde H:=\gamma(-\Delta)^{-1}\chi_{B_1}$ satisfies $\Delta\widetilde H\ge-\gamma$, and its stationary probability density $e^{\widetilde H}/\|e^{\widetilde H}\|_1$ has maximum $(1+o(1))\gamma/(4\pi)$ (cf.\ Remark~6.3).
 
 (b) Both terms in Theorem~\ref{thm:F} have the right order. If $\gamma>8$, then $e^{H(0)}q_u(r_1,r_1)\to e^{H(0)}/m((0,\infty))\in(0,4)$ as $u\to\infty$; for $\gamma\le8$ the limit is $0$. Indeed, for $u>2$ we have $q_u(r_1,r_1)=\|P^R_{u/2-1}f\|^2_{L^2(m)}$ with $f:=q_1(r_1,\cdot)$ and $\int f\,dm=1$, and as $v\to\infty$ the operators $P^R_v$ converge strongly to the orthogonal projection onto the null space of the generator, which by (D2) consists of the constant functions in $L^2(m)$. As $u\to0$, the Chapman--Kolmogorov equations and the Cauchy--Schwarz inequality give $q_u(r_1,r_1)\ge\P_{r_1}(R_{u/2}\in J)^2/m(J)$ for $J:=(r_1-\sqrt u,r_1+\sqrt u)$. Here $m(J)\le2r_1\sqrt u\,e^{H(0)}$, because $H\le H(0)$, and $\P_{r_1}(R_{u/2}\in J)\to\P(|N|<1)>0.68$ for a standard normal variable $N$, because $b$ is bounded on $[r_1/2,\infty)$. Hence $e^{H(0)}q_u(r_1,r_1)\ge(0.23+o(1))(r_1\sqrt u)^{-1}$, so the factor $u^{-1/2}$ cannot be removed. (The standard small-time asymptotics give $e^{H(0)}q_u(r_1,r_1)\sim(r_1\sqrt{4\pi u})^{-1}$; this is not used.)
 
@@ -586,30 +618,30 @@ Since $1/(1-e^{-y})\le1+1/y$ for $y>0$, the first entry is at most $8/x^2+4/(x^2
 e^{H(0)}q_u(x,y)\le64+8\sqrt2\,u^{-1/2}\qquad(x,y\in[r_1/2,r_1],\ u>0).
 \end{equation}
 
-(d) [Numerical.] For $\gamma\in\{2,20,10^2,10^4,10^6\}$, $10^{-7}\le u\le10^2$ and several $x$ between $0.05$ and about $r_1+2\gamma^{-1/2}$, the computed $e^{H(0)}q_u(x,x)$ is at most $0.241$ times the bound of Theorem~\ref{thm:F}, or of Theorem~\ref{thm:Kprime} below. At the rim, $\sqrt u\,e^{H(0)}q_u(r_1,r_1)$ increases from $0.40$ for $u\ll\gamma^{-1}$ to about $0.8$ for $\gamma^{-1}\ll u\ll1$ (free diffusion, and diffusion reflected at the rim), and the radial spectral gap is about $29.3$ for $\gamma=10^6$, close to the first radial Neumann eigenvalue $2j_{1,1}^2=29.36$ of the generator $\Delta$ on $B_{r_1}$ (here $j_{1,1}=j'_{0,1}$).
+(d) \numerical{} For $\gamma\in\{2,20,10^2,10^4,10^6\}$, $10^{-7}\le u\le10^2$ and several $x$ between $0.05$ and about $r_1+2\gamma^{-1/2}$, the computed $e^{H(0)}q_u(x,x)$ is at most $0.241$ times the bound of Theorem~\ref{thm:F} for $x\le r_1$, or of Theorem~\ref{thm:Kprime} below. For $\gamma\in\{10^2,10^3,10^4\}$, $x$ from $0.6$ to $1.5$ and $10^{-3}\le u\le10$, the computed $e^{H(x)}q_u(x,x)$ is at most $0.217$ times the bound of Theorem~\ref{thm:F}. At the rim, $\sqrt u\,e^{H(0)}q_u(r_1,r_1)$ increases from $0.40$ for $u\ll\gamma^{-1}$ to about $0.8$ for $\gamma^{-1}\ll u\ll1$ (free diffusion, and diffusion reflected at the rim), and the radial spectral gap is about $29.3$ for $\gamma=10^6$, close to the first radial Neumann eigenvalue $2j_{1,1}^2=29.36$ of the generator $\Delta$ on $B_{r_1}$ (here $j_{1,1}=j'_{0,1}$).
 
-(e) The blind reconstruction (Section~\ref{subsec:verification}) proved the slightly stronger bound
+(e) The blind reconstruction of the second pass (Section~\ref{subsec:verification}) proved the slightly stronger bound
 \[
-e^{H(0)}q_u(x,x)\le\max\big\{8x^{-2},\ 4x^{-2}+4x^{-1}u^{-1/2}\big\},
+e^{H(0)}q_u(x,x)\le\max\big\{8x^{-2},\ 4x^{-2}+4x^{-1}u^{-1/2}\big\}\qquad(x\le r_1),
 \]
-by averaging the resistance inequality linearly.
+by averaging the resistance inequality linearly, and that of the third pass proved $e^{H(x)}q_u(x,x)\le4x^{-2}+2\sqrt2\,x^{-1}u^{-1/2}$ for all $x>0$, by averaging linearly and using $\int_Bq_t(x,\cdot)\,dm\le1$, which replaces $4/m(B)$ by $2/m(B)$ in Lemma~\ref{lem:oneball}.
 \end{remark}
 
 \begin{theorem}\label{thm:Kprime}
-\auditonly{} Let $K\ge0$ and $a_K:=r_1+K\gamma^{-1/2}$. For $0<x\le a_K$ and $u>0$,
+\onepass{} Let $K\ge0$ and $a_K:=r_1+K\gamma^{-1/2}$. For $0<x\le a_K$ and $u>0$,
 \[
 e^{H(0)}q_u(x,x)\le e^{K^2/2}\Big(\frac8{x^2}+\frac4{x\sqrt u}\Big).
 \]
 \end{theorem}
 
 \begin{proof}
-For $r\ge r_1$ we have $|H'(r)|\le\gamma(r-r_1)$: on $[r_1,1]$ by~\eqref{eq:Hprime}, since $(r+r_1)/(2r)\le1$, and on $[1,\infty)$ because $|H'|\le\gamma/4\le\gamma(1-r_1)$. Hence $H\ge H(0)-K^2/2$ on $(0,a_K]$, so that $m(y)\ge e^{H(0)-K^2/2}y$ and $s(x)-s(y)\le e^{-H(0)+K^2/2}\log(x/y)$ for $0<y\le x$. The set $B$ of Lemma~\ref{lem:oneball} with $\theta:=e^{-H(0)+K^2/2}\lambda$ therefore contains $(xe^{-\lambda},x]$, whose $m$-measure is at least $e^{H(0)-K^2/2}\,\frac{x^2}2(1-e^{-2\lambda})$, and the proof of Theorem~\ref{thm:F} gives the claim.
+For $r\ge r_1$ we have $|H'(r)|\le\gamma(r-r_1)$: on $[r_1,1]$ by~\eqref{eq:Hprime}, since $(r+r_1)/(2r)\le1$, and on $[1,\infty)$ because $|H'|\le\gamma/4\le\gamma(1-r_1)$. Hence $H(x)\ge H(0)-K^2/2$ for $0<x\le a_K$, and the claim follows from Theorem~\ref{thm:F}, since $e^{H(0)}q_u(x,x)\le e^{K^2/2}e^{H(x)}q_u(x,x)$.
 \end{proof}
 
 \subsection{Hitting the rim}\label{sec:hitting}
 
 \begin{lemma}\label{lem:H}
-\auditonly{} Let $\gamma\ge35$ and $t_0:=1/(2\gamma)$. For $x>r_1$ and $t>0$ put $d:=x-r_1$ and
+\onepass{} Let $\gamma\ge35$ and $t_0:=1/(2\gamma)$. For $x>r_1$ and $t>0$ put $d:=x-r_1$ and
 \[
 \Psi_x(t):=\Big(\frac{m(r_1)}{m(x)}\Big)^{1/2}e^{(\gamma/2+1)t}\,\frac{d}{2\sqrt\pi\,t^{3/2}}\,e^{-d^2/(4t)} .
 \]
@@ -649,7 +681,7 @@ Now (a) gives (c).
 \end{proof}
 
 \begin{lemma}\label{lem:E}
-\auditonly{} Let $\gamma\ge100$. Then $\E_x\tau\le1.5\,\gamma^{-1}\log\gamma$ for $r_1<x\le1$.
+\onepass{} Let $\gamma\ge100$. Then $\E_x\tau\le1.5\,\gamma^{-1}\log\gamma$ for $r_1<x\le1$.
 \end{lemma}
 
 \begin{proof}
@@ -667,7 +699,7 @@ which is at most $1.172\gamma^{-1}\log\gamma+0.17\gamma^{-1}\le1.5\gamma^{-1}\lo
 \end{proof}
 
 \begin{lemma}\label{lem:W}
-\auditonly{} Let $\gamma\ge32$, $\mu:=\gamma/8$ and $r_0>1$. For all $u,\eta>0$,
+\onepass{} Let $\gamma\ge32$, $\mu:=\gamma/8$ and $r_0>1$. For all $u,\eta>0$,
 \[
 \P_{r_0}\big(\tau_1\in[u,u+\eta]\big)\le\frac2u\sqrt{\frac\mu{2\pi}}\,(\eta+\delta_0),\qquad\delta_0:=\frac1{\sqrt2\,(\mu-1)\sqrt{\mu-2}} .
 \]
@@ -683,7 +715,7 @@ For $\gamma\ge100$, $\sqrt{\mu/(2\pi)}=\sqrt{\gamma/(16\pi)}$, and $\delta_0\gam
 \end{proof}
 
 \begin{proposition}\label{prop:A}
-\auditonly{} Let $\gamma\ge100$, $t\ge1$ and $r_0>r_1$. Then
+\onepass{} Let $\gamma\ge100$, $t\ge1$ and $r_0>r_1$. Then
 \[
 \E_{r_0}\big[(t-\tau)^{-1/2};\ \tau<t\big]\le25\,\gamma^{1/4};
 \]
@@ -739,16 +771,18 @@ and by continuity this holds for every $y\in[r_1/2,r_1]$, in particular for $y=r
 
 (b) The exponent $\frac14$ comes from balancing $\lambda^{-1/2}$ against $\sqrt{\gamma\lambda}$ in the proof of Proposition~\ref{prop:A}; this is the same balance as in the heuristic model of Section~\ref{sec:open}. The proof does not give the decay $T^{-1/2}$ of $\sup_{t\ge T}$ predicted by Conjecture~\ref{conj:rates}, because the term $3.6\gamma\sqrt{\delta_0}$ does not decay in $T$.
 
-(c) [Numerical.] The constants are far from sharp. For the tested starts, the left side of Proposition~\ref{prop:A}, maximized over $t\ge1$, is $0.595\gamma^{1/4}$ for $\gamma=10^3$ and $0.604\gamma^{1/4}$ for $\gamma=10^4$, and $\sup_{t\ge1}D_t(r_0,r_1)/(2\pi)$ is $0.598$ for $\gamma=10^3$ and $0.884$ for $\gamma=10^4$, against $511.2$ and $660.0$ from Theorem~\ref{thm:G}. For these values of $\gamma$ the arrival burst barely exceeds the equilibrium level, so these computations test the inequalities, not the order $\gamma^{1/4}$; for the order see Table~\ref{tab:peaks}. For $\gamma=35$, $10^2$, $10^3$ and $10^4$, the computed density of $\tau$ under $\P_1$ has maximum $0.549\gamma$, $0.451\gamma$, $0.452\gamma$ and $0.471\gamma$ (Lemma~\ref{lem:H}(c) gives $0.9\gamma$), and $\E_1\tau$ equals $0.522$, $0.451$, $0.447$ and $0.453$ times $\gamma^{-1}\log\gamma$ (Lemma~\ref{lem:E} gives $1.5$).
+(c) \numerical{} The constants are far from sharp. For the tested starts, the left side of Proposition~\ref{prop:A}, maximized over $t\ge1$, is $0.595\gamma^{1/4}$ for $\gamma=10^3$ and $0.604\gamma^{1/4}$ for $\gamma=10^4$, and $\sup_{t\ge1}D_t(r_0,r_1)/(2\pi)$ is $0.598$ for $\gamma=10^3$ and $0.884$ for $\gamma=10^4$, against $511.2$ and $660.0$ from Theorem~\ref{thm:G}. For these values of $\gamma$ the arrival burst barely exceeds the equilibrium level, so these computations test the inequalities, not the order $\gamma^{1/4}$; for the order see Table~\ref{tab:peaks}. For $\gamma=35$, $10^2$, $10^3$ and $10^4$, the computed density of $\tau$ under $\P_1$ has maximum $0.549\gamma$, $0.451\gamma$, $0.452\gamma$ and $0.471\gamma$ (Lemma~\ref{lem:H}(c) gives $0.9\gamma$), and $\E_1\tau$ equals $0.522$, $0.451$, $0.447$ and $0.453$ times $\gamma^{-1}\log\gamma$ (Lemma~\ref{lem:E} gives $1.5$).
 
 (d) The blind reconstruction proved Theorem~\ref{thm:G} with the better bound $\max\{320,5.1+7.0\gamma^{1/4}\}$, using a bound $5.2\gamma^{1/4}$ for the left side of Proposition~\ref{prop:A}, obtained by a layer-cake argument.
+
+(e) Theorem~\ref{thm:I}, proved in Section~\ref{sec:global} by a different decomposition, gives the better bound $\max\{320,10.7+9.7\gamma^{1/4}\}$ on the whole plane. We keep the proof above because Theorem~\ref{thm:layer} and Corollary~\ref{cor:H} build on it.
 \end{remark}
 
 \subsection{The boundary layer and the lower bound}\label{sec:layer}
 Throughout this subsection $K\ge0$ satisfies $K\gamma^{-1/2}\le0.1$, and $a_K=r_1+K\gamma^{-1/2}$ as in Theorem~\ref{thm:Kprime}.
 
 \begin{lemma}\label{lem:Ha}
-\auditonly{} Let $\gamma\ge100$ and $a\in[r_1,a_K]$. Then Lemma~\ref{lem:H}(a) holds with $r_1$ replaced by $a$, for $x>a$ and with $\tau_a$ in place of $\tau$; and Lemma~\ref{lem:H}(b),(c) hold with $\tau_a$ in place of $\tau$ and $1.25e^{K^2/2}\gamma$ in place of $0.9\gamma$. Moreover $\E_x\tau_a\le\E_x\tau\le1.5\gamma^{-1}\log\gamma$ for $a<x\le1$.
+\onepass{} Let $\gamma\ge100$ and $a\in[r_1,a_K]$. Then Lemma~\ref{lem:H}(a) holds with $r_1$ replaced by $a$, for $x>a$ and with $\tau_a$ in place of $\tau$; and Lemma~\ref{lem:H}(b),(c) hold with $\tau_a$ in place of $\tau$ and $1.25e^{K^2/2}\gamma$ in place of $0.9\gamma$. Moreover $\E_x\tau_a\le\E_x\tau\le1.5\gamma^{-1}\log\gamma$ for $a<x\le1$.
 \end{lemma}
 
 \begin{proof}
@@ -764,7 +798,7 @@ and (b) follows as in Step~4. For (c), let $t<t_0$ and $x=1$; then $d=1-a\ge0.19
 \end{proof}
 
 \begin{proposition}\label{prop:Aa}
-\auditonly{} Let $\gamma\ge100$, $a\in[r_1,a_K]$, $t\ge1$ and $r_0>a$. Then $\E_{r_0}\big[(t-\tau_a)^{-1/2};\ \tau_a<t\big]\le30\,e^{K^2/2}\gamma^{1/4}$.
+\onepass{} Let $\gamma\ge100$, $a\in[r_1,a_K]$, $t\ge1$ and $r_0>a$. Then $\E_{r_0}\big[(t-\tau_a)^{-1/2};\ \tau_a<t\big]\le30\,e^{K^2/2}\gamma^{1/4}$.
 \end{proposition}
 
 \begin{proof}
@@ -772,7 +806,7 @@ Repeat the proof of Proposition~\ref{prop:A}, with Lemma~\ref{lem:Ha} in place o
 \end{proof}
 
 \begin{theorem}[Plateau and boundary layer]\label{thm:layer}
-\auditonly{} Let $\gamma\ge100$, $K\ge0$ with $K\gamma^{-1/2}\le0.1$, and $t\ge1$, and let $\rho_0$ be a radial probability density. Then
+\onepass{} Let $\gamma\ge100$, $K\ge0$ with $K\gamma^{-1/2}\le0.1$, and $t\ge1$, and let $\rho_0$ be a radial probability density. Then
 \[
 P_t\rho_0(x)\le320+3e^{K^2/2}+(34+28e^{K^2})\,\gamma^{1/4}\qquad(|x|\le r_1+K\gamma^{-1/2}).
 \]
@@ -802,7 +836,7 @@ The threshold $4\cdot10^{20}$ comes only from the factor $e^{K^2}$ in Theorem~\r
 \subsection{The delay for radial data}\label{sec:delayradial}
 
 \begin{corollary}\label{cor:delay}
-\auditonly{} Let $\gamma\ge100$, let $0\le\rho_0\in L^1(\R^2)$ be radial, and let $f:=\rho e^{-H}$, where $\rho(\cdot,t)=P_t\rho_0$. Then, with $I_1$ as in (6.8),
+\onepass{} Let $\gamma\ge100$, let $0\le\rho_0\in L^1(\R^2)$ be radial, and let $f:=\rho e^{-H}$, where $\rho(\cdot,t)=P_t\rho_0$. Then, with $I_1$ as in (6.8),
 \[
 I_1(t)\le\frac\pi2\big(320+34\gamma^{1/4}\big)^2\|f_0e^H\|_1^2\,e^{-H(0)}\qquad(t\ge1).
 \]
@@ -817,8 +851,304 @@ As in Remark~\ref{rem:route}: by Theorem~\ref{thm:G} and linearity, on $\overlin
 \end{proof}
 
 \begin{remark}\label{rem:delay}
-The coefficient $\frac12$ of $\log\gamma$ is a quarter of the coefficient $2$ in the bound $t_{13}\le c^{-1}\log(\gamma^2/\sigma)$ of~\cite{KNRY}, and half of the coefficient $1$ that Remark~\ref{rem:route} shows to be unavoidable on this route when general data are allowed. For radial data it is optimal for this route if the growth of $\max_tI_1(t)$ like $\gamma^{1/2}$ observed in item~(g) of Section~\ref{sec:numerics} persists [numerical]. Problem~\ref{prob:delay} remains open.
+The coefficient $\frac12$ of $\log\gamma$ is a quarter of the coefficient $2$ in the bound $t_{13}\le c^{-1}\log(\gamma^2/\sigma)$ of~\cite{KNRY}, and half of the coefficient $1$ that Remark~\ref{rem:route} shows to be unavoidable on this route when general data are allowed. For radial data it is optimal for this route if the growth of $\max_tI_1(t)$ like $\gamma^{1/2}$ observed in item~(g) of Section~\ref{sec:numerics} persists \numerical. Theorem~\ref{thm:I} gives the same coefficient $\frac12$ \newinpaper: the argument above uses the bound $K_*$ only on $\overline{B_{r_1}}$, and $\max\{320,10.7+9.7\gamma^{1/4}\}\le C\gamma^{1/4}$ for $\gamma\ge100$. Problem~\ref{prob:delay} remains open.
 \end{remark}
+
+\section{The radial bound on the whole plane}\label{sec:global}
+
+In this section we prove Theorems~\ref{thm:I} and~\ref{thm:J}. Throughout, $\mu:=\gamma/8$ and $a_1:=r_1+\gamma^{-1/2}$. Section~\ref{sec:besq} treats the squared Bessel process that governs the arrival at the unit circle and proves Theorem~\ref{thm:J}; Section~\ref{sec:annulus} treats the hitting times of levels inside the annulus $r_1<r<1$; Section~\ref{sec:target} combines these with Theorem~\ref{thm:F}, and Section~\ref{sec:proofI} proves Theorem~\ref{thm:I}. Section~\ref{sec:itemii} shows that a local estimate proposed in version~2 of this paper is false as stated; it is not used.
+
+\subsection{A squared Bessel process of negative dimension}\label{sec:besq}
+If $R_0=r_0\ge1$, Lemma~\ref{lem:rep}(f) and $2rH'(r)=-\gamma/2$ show that $R^2/2$ solves $dY=(2-2\mu)\,dt+2\sqrt Y\,d\beta$ as long as $R\ge1$. We write $Y$ for the solution of $dY_t=(2-2\mu)\,dt+2\sqrt{|Y_t|}\,d\beta_t$, which is pathwise unique by the Yamada--Watanabe criterion, since $|2\sqrt{|u|}-2\sqrt{|v|}|^2\le4|u-v|$ \cite[Ch.~IX, \S3]{RY}; it is the squared Bessel process of dimension $2-2\mu<0$. We write $\P_y$ for its law when $Y_0=y>0$, and $T_c$ for its hitting time of $c\ge0$. Thus, for $r_0>1$, the time $\tau_1$ under $\P_{r_0}$ is distributed as $T_{1/2}$ under $\P_{r_0^2/2}$. For $c>0$ the process $c^{-1}Y_{ct}$ solves the same equation, with a new Brownian motion, and starts at $Y_0/c$; this follows from the equation and pathwise uniqueness (\cite[Ch.~XI, \S1]{RY} states it for nonnegative dimensions). Let $p_t(x,y)$ be the density of $Y_t$ on the event $\{T_0>t\}$ under $\P_x$. Then
+\begin{equation}\label{eq:besqdensity}
+p_t(x,y)=\frac1{2t}\Big(\frac xy\Big)^{\mu/2}e^{-(x+y)/(2t)}\,I_\mu\Big(\frac{\sqrt{xy}}t\Big)=\frac1t\,p_1\Big(\frac xt,\frac yt\Big)\qquad(x,y,t>0),
+\end{equation}
+where $I_\mu$ is the modified Bessel function of order $\mu$; we prove this for $\mu>1$, which covers $\gamma\ge100$, and in Lemma~\ref{lem:mixture} and Propositions~\ref{prop:F2a} and~\ref{prop:F2b} we write $p_t$ for the right side of~\eqref{eq:besqdensity} for every $\mu>0$. Indeed, $y^\mu$ is annihilated by the generator $2y\partial_y^2+(2-2\mu)\partial_y$, and $Y^\mu_{t\wedge T_0}$ is a true martingale: it is dominated by $\sup_{s\le t}(Y^{(0)}_s)^\mu$, which is integrable by Doob's $L^\mu$ inequality, where $Y^{(0)}\ge Y$ is the squared Bessel process of dimension $0$ started at $x$ and driven by the same Brownian motion (comparison theorem~\cite[Ch.~IX, \S3]{RY}). Under $(Y_{t\wedge T_0}/x)^\mu\cdot\P_x$, Girsanov's theorem turns $Y$ into the squared Bessel process of dimension $2+2\mu$, whose transition density $q^{(2+2\mu)}_t$ is given in~\cite[Ch.~XI, \S1]{RY}. Hence $p_t(x,y)=(x/y)^\mu q^{(2+2\mu)}_t(x,y)$, which is~\eqref{eq:besqdensity}.
+
+\begin{lemma}[Poisson--Gamma mixture]\label{lem:mixture}
+For $\mu>0$ and $x,y>0$,
+\[
+p_1(x,y)=\frac12\sum_{j\ge0}\pi_{y/2}(j)\,g_{\mu+j+1}(x/2),\qquad\sum_{j\ge0}g_{\mu+j+1}(x/2)=P(\mu,x/2)\le1,
+\]
+where $\pi_v(j):=e^{-v}v^j/j!$, $g_\alpha(u):=u^{\alpha-1}e^{-u}/\Gamma(\alpha)$, and $P(a,z)$ is the regularized lower incomplete gamma function.
+\end{lemma}
+
+\begin{proof}
+Insert the series $I_\mu(z)=\sum_{j\ge0}(z/2)^{2j+\mu}/(j!\,\Gamma(j+\mu+1))$ \cite[10.25.2]{DLMF} with $z=\sqrt{xy}$, and use $(x/y)^{\mu/2}(xy/4)^{j+\mu/2}=(x/2)^{\mu+j}(y/2)^j$; all terms are nonnegative. The second identity is \cite[8.7.1 and 8.2.7]{DLMF}: $\gamma^*(a,z)=e^{-z}\sum_{k\ge0}z^k/\Gamma(a+k+1)$ and $\gamma^*(a,z)=z^{-a}P(a,z)$.
+\end{proof}
+
+Lemma~\ref{lem:mixture} is the classical representation of the squared Bessel density of dimension $2+2\mu$ as a Poisson mixture of Gamma densities (the noncentral chi-square distribution \cite[Ch.~29]{JKB}), combined with $p_1(x,y)=q^{(2+2\mu)}_1(y,x)$. Probabilistically, $\int p_1(x,y)\,dy=P(\mu,x/2)=\P_x(T_0>1)$.
+
+\begin{proposition}\label{prop:F2a}
+For all $\mu>0$ and $x,y>0$, $p_1(x,y)\le(2\sqrt{2\pi\mu})^{-1}$. The constant is sharp as $\mu\to\infty$: the supremum of $p_1$ over $x,y>0$ is $(1+o(1))\,(2\sqrt{2\pi\mu})^{-1}$.
+\end{proposition}
+
+\begin{proof}
+For $\beta>0$, $\sup_{u>0}g_{\beta+1}(u)=g_{\beta+1}(\beta)=\beta^\beta e^{-\beta}/\Gamma(\beta+1)\le(2\pi\beta)^{-1/2}$, because $\Gamma(\beta+1)>\sqrt{2\pi\beta}\,\beta^\beta e^{-\beta}$ for all real $\beta>0$ \cite[5.6.1]{DLMF}. With $\beta=\mu+j\ge\mu$, every factor $g_{\mu+j+1}(x/2)$ in Lemma~\ref{lem:mixture} is at most $(2\pi\mu)^{-1/2}$, and $\sum_j\pi_{y/2}(j)=1$. For the sharpness, let $x=2\mu$ and $y\downarrow0$; then only the term $j=0$ survives, and $p_1\to\frac12g_{\mu+1}(\mu)=\frac12\mu^\mu e^{-\mu}/\Gamma(\mu+1)$, which is $(1+o(1))(2\sqrt{2\pi\mu})^{-1}$ as $\mu\to\infty$ by Stirling's formula.
+\end{proof}
+
+\begin{lemma}\label{lem:poisson}
+For all $v>0$ and integers $j\ge0$, $\sqrt v\,\pi_v(j)\le c_0:=(2e)^{-1/2}=0.42888\ldots$
+\end{lemma}
+
+\begin{proof}
+For fixed $j$, $\max_{v>0}v^{j+1/2}e^{-v}/j!=c_j:=(j+\frac12)^{j+1/2}e^{-(j+1/2)}/\Gamma(j+1)$. Here $c_0=(2e)^{-1/2}$ and $c_1=(3/2)^{3/2}e^{-3/2}\le0.4100$. For $j\ge2$ put $m:=j+1\ge3$. By $\log\Gamma(m)\ge(m-\frac12)\log m-m+\frac12\log2\pi$ \cite[5.6.1]{DLMF} and $\log(1-x)\le-x-x^2/2$,
+\[
+\log c_j\le\Big(m-\frac12\Big)\log\Big(1-\frac1{2m}\Big)+\frac12-\frac12\log2\pi\le\frac1{8m}+\frac1{16m^2}-\frac12\log2\pi\le-0.8703,
+\]
+so $c_j\le0.4189<c_0$.
+\end{proof}
+
+\begin{proposition}\label{prop:F2b}
+For all $\mu>0$ and $x,y>0$, $p_1(x,y)\le(2\sqrt e)^{-1}y^{-1/2}$.
+\end{proposition}
+
+\begin{proof}
+By Lemmas~\ref{lem:mixture} and~\ref{lem:poisson}, $p_1(x,y)\le\frac12c_0(y/2)^{-1/2}\sum_jg_{\mu+j+1}(x/2)\le2^{-1/2}c_0\,y^{-1/2}=(2\sqrt e)^{-1}y^{-1/2}$.
+\end{proof}
+
+\begin{remark}[Erratum]\label{rem:erratum}
+Version~2 of this paper stated, as a numerical observation, that $\sup_{x,y}\sqrt y\,p_1(x,y)\le0.1962$, and concluded that the constant $0.197$ would do in Proposition~\ref{prop:F2b}. This is false. Since $I_\mu(z)=(1+o(1))e^z/\sqrt{2\pi z}$ as $z\to\infty$ \cite[10.40.1]{DLMF}, we have $\sqrt x\,p_1(x,x)=\frac12\sqrt x\,e^{-x}I_\mu(x)\to(2\sqrt{2\pi})^{-1}=0.199471\ldots$ as $x\to\infty$, for every $\mu>0$, so the supremum is at least $0.19947$. The value $0.1962$ came from a grid that did not reach large $x=y$; it was used in no proof. \numerical{} The supremum appears to equal this limit: for $\mu=12.5$ the maximum over $y$ of $\sqrt y\,p_1(x,y)$ is $0.198255$, $0.199459$ and $0.199471$ at $x=10^3$, $10^5$ and $10^8$. Also, $\sqrt\mu\,\sup_{x,y}p_1(x,y)$ is $0.198146$, $0.199338$, $0.199458$ and $0.199470$ for $\mu=12.5$, $125$, $1250$ and $12500$, in accordance with Proposition~\ref{prop:F2a}.
+\end{remark}
+
+Let $T:=T_{1/2}$. Since $T_0$ has the law of $y/(2G_\mu)$ under $\P_y$, where $G_\mu$ has the Gamma distribution with shape parameter $\mu$ and scale $1$~\cite{GJY}, we have $T\le T_0<\infty$ a.s. Define the measure $\Phi(dh):=\int_{1/2}^\infty\P_y(T\in dh)\,dy$ on $(0,\infty)$.
+
+\begin{lemma}[Flux bound]\label{lem:flux}
+Let $\mu\ge1$. The measure $\Phi$ has a density $\Phi'$ with $2\mu\le\Phi'(h)\le2\mu+(\pi h)^{-1/2}$ for a.e.\ $h>0$.
+\end{lemma}
+
+\begin{proof}
+(a) \emph{Laplace transform of $T$.} Fix $\lambda>0$ and put $\phi(y):=y^{\mu/2}K_\mu(\sqrt{2\lambda y})$, where $K_\mu$ is the modified Bessel function of the second kind. With $z=\sqrt{2\lambda y}$ and $w(z):=z^\mu K_\mu(z)$ one computes $2y\phi''+(2-2\mu)\phi'-\lambda\phi=c_\lambda\big(w''+\frac{1-2\mu}zw'-w\big)$ for a constant $c_\lambda>0$, and the bracket vanishes because $z^2K_\mu''+zK_\mu'-(z^2+\mu^2)K_\mu=0$ \cite[10.25.1]{DLMF}. Since $(z^\mu K_\mu)'=-z^\mu K_{\mu-1}<0$ (\cite[10.29.4]{DLMF}, applied to $e^{\mu\pi i}K_\mu$ with $k=1$), $\phi>0$ is decreasing, and $\phi(y)$ and $y\phi'(y)$ tend to $0$ exponentially as $y\to\infty$, because $K_\nu(z)=(1+o(1))\sqrt{\pi/(2z)}\,e^{-z}$ \cite[10.40.2]{DLMF}. By It\^o's formula, $e^{-\lambda(t\wedge T)}\phi(Y_{t\wedge T})$ is a local martingale bounded by $\phi(\frac12)$ under $\P_y$, $y\ge\frac12$, hence a martingale, and letting $t\to\infty$ gives $\psi(y):=\E_ye^{-\lambda T}=\phi(y)/\phi(\frac12)$; compare~\cite{BS}.
+
+(b) \emph{Integration of the equation.} The equation $2y\psi''+(2-2\mu)\psi'=\lambda\psi$ reads $(2y\psi')'-2\mu\psi'=\lambda\psi$. Integrating over $(\frac12,\infty)$, using $\psi(\frac12)=1$, $\psi(\infty)=0$ and $y\psi'(y)\to0$, and using Tonelli's theorem, we obtain
+\[
+\int_0^\infty e^{-\lambda h}\,\Phi(dh)=\int_{1/2}^\infty\psi(y)\,dy=\frac{2\mu+|\psi'(\frac12)|}{\lambda}.
+\]
+
+(c) \emph{The boundary derivative.} We have
+\[
+|\psi'(\tfrac12)|=\lim_{y\downarrow1/2}\frac{1-\psi(y)}{y-\frac12}\qquad\text{and}\qquad\frac{1-\psi(y)}\lambda=\int_0^\infty e^{-\lambda h}\,\P_y(T>h)\,dh .
+\]
+Put $g_y(h):=\P_y(T>h)/(y-\frac12)$; we claim that $0\le g_y(h)\le(\pi h)^{-1/2}$. Let $Y^{(0)}$ be the squared Bessel process of dimension $0$ started at $y$ and driven by the same Brownian motion as $Y$. By pathwise uniqueness and the comparison theorem~\cite[Ch.~IX, \S3]{RY} (the drifts are the constants $2-2\mu\le0$ and $0$), $Y\le Y^{(0)}$, hence $T\le T^{(0)}:=\inf\{t:Y^{(0)}_t=\frac12\}$. By the Dambis--Dubins--Schwarz theorem \cite[Ch.~V, \S1]{RY}, on an enlarged probability space if necessary, $Y^{(0)}_t=W(A_t)$ with $W$ a Brownian motion started at $y$ and $A_t:=\int_0^t4Y^{(0)}_v\,dv$. On $\{T^{(0)}>h\}$ we have $A_h\ge2h$ and $W>\frac12$ on $[0,A_h]$. Hence, by the reflection principle, $\P_y(T>h)\le\P(\min_{[0,2h]}W>\frac12)=\P(|N|<(y-\frac12)/\sqrt{2h})\le(y-\frac12)/\sqrt{\pi h}$, where $N$ is a standard normal variable.
+
+(d) \emph{Identification.} Let $y_n\downarrow\frac12$ and $g_n:=g_{y_n}$. The measures $g_n(h)\,dh$ are dominated by $(\pi h)^{-1/2}\,dh$, so by Helly's selection theorem a subsequence converges vaguely on $(0,\infty)$ to a measure $\nu\le(\pi h)^{-1/2}\,dh$, that is, $\nu=g(h)\,dh$ with $0\le g\le(\pi h)^{-1/2}$. Since $(\pi h)^{-1/2}e^{-\lambda h}$ is integrable on $(0,\infty)$, $\int e^{-\lambda h}g_n\,dh\to\int e^{-\lambda h}g\,dh$ along the subsequence, for every $\lambda>0$. By (b) and (c), $\int e^{-\lambda h}\,\Phi(dh)=\int e^{-\lambda h}(2\mu+g(h))\,dh$ for every $\lambda>0$. A locally finite measure on $[0,\infty)$ is determined by its Laplace transform \cite[Ch.~XIII, \S1]{Fe}, so $\Phi(dh)=(2\mu+g(h))\,dh$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:J}]
+Let $0<h<s$ and $\eta>0$. On $\{T\in[s,s+\eta]\}$ we have $T>s-h$, and the Markov property at time $s-h$ gives $\P_{y_0}(T\in[s,s+\eta])=\E_{y_0}\big[\P_{Y_{s-h}}(T\in[h,h+\eta]);\,T>s-h\big]$. On $\{T>s-h\}$ the law of $Y_{s-h}$ is carried by $(\frac12,\infty)$ and is at most the law of $Y_{s-h}$ on $\{T_0>s-h\}$, which has the density $p_{s-h}(y_0,\cdot)$. Hence, by Lemma~\ref{lem:flux},
+\[
+\P_{y_0}(T\in[s,s+\eta])\le\sup_{y>1/2}p_{s-h}(y_0,y)\,\Phi([h,h+\eta])\le\eta\sup_{y>1/2}p_{s-h}(y_0,y)\,\big(2\mu+(\pi h)^{-1/2}\big).
+\]
+So the distribution function of $T$ is locally Lipschitz on $(0,\infty)$, $T$ has a density, and the version $f(s):=\limsup_{\eta\downarrow0}\eta^{-1}\P_{y_0}(T\in[s,s+\eta])$ satisfies $f(s)\le\sup_{y>1/2}p_{s-h}(y_0,y)\,(2\mu+(\pi h)^{-1/2})$ for all $0<h<s$.
+
+If $s\ge2/\mu$, take $h=1/\mu$. Since $s-h\ge s/2$, \eqref{eq:besqdensity} and Proposition~\ref{prop:F2a} give $p_{s-h}(y_0,y)\le\mu^{-1/2}(\sqrt{2\pi}\,s)^{-1}$. As $2\sqrt\mu=\gamma^{1/2}/\sqrt2$ and $\gamma\ge100$,
+\[
+sf(s)\le\frac{2\sqrt\mu+\pi^{-1/2}}{\sqrt{2\pi}}=\frac{2\big(2^{-1/2}+\pi^{-1/2}\gamma^{-1/2}\big)}{2\sqrt{2\pi}}\,\gamma^{1/2}\le\frac{1.5271}{2\sqrt{2\pi}}\,\gamma^{1/2}\le0.305\,\gamma^{1/2}.
+\]
+If $s<2/\mu$, take $h=s/2$. By~\eqref{eq:besqdensity} and Proposition~\ref{prop:F2b}, for $y\ge\frac12$,
+\[
+p_{s/2}(y_0,y)=\frac2s\,p_1\Big(\frac{2y_0}s,\frac{2y}s\Big)\le\frac2s\cdot\frac1{2\sqrt e}\Big(\frac{2y}s\Big)^{-1/2}\le e^{-1/2}s^{-1/2},
+\]
+so $sf(s)\le e^{-1/2}\big(2\mu s^{1/2}+\sqrt{2/\pi}\big)\le e^{-1/2}\big(\gamma^{1/2}+\sqrt{2/\pi}\big)=C_F\gamma^{1/2}$, since $2\mu s^{1/2}<2\mu(2/\mu)^{1/2}=\gamma^{1/2}$. Finally $0.305<e^{-1/2}\le C_F$, and $C_F\le1.0798\,e^{-1/2}\le0.655$ for $\gamma\ge100$.
+\end{proof}
+
+\begin{corollary}\label{cor:arrivaldensity}
+Let $\gamma\ge100$.
+\begin{enumerate}
+\item[(a)] For $r_0>1$, the law of $\tau_1$ under $\P_{r_0}$ has a density at most $C_F\gamma^{1/2}/s$ at every $s>0$.
+\item[(b)] For $a\ge1$ and $r_0>a$, the law of $\tau_a$ under $\P_{r_0}$ has a density at most $C_F\gamma^{1/2}/s$ at every $s>0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) is Theorem~\ref{thm:J} with $y_0=r_0^2/2$. (b) Up to $\tau_a$ the path stays in $[a,\infty)\subset[1,\infty)$, so $\tau_a$ is distributed as the hitting time of $a^2/2$ by $Y$ under $\P_{r_0^2/2}$. By the scaling with $c=a^2$, this is the law of $a^2T_{1/2}$ under $\P_{r_0^2/(2a^2)}$, and $r_0^2/(2a^2)>\frac12$. By Theorem~\ref{thm:J}, its density at $s$ is at most $a^{-2}C_F\gamma^{1/2}/(s/a^2)=C_F\gamma^{1/2}/s$.
+\end{proof}
+
+\begin{remark}\label{rem:J}
+(a) Lemma~\ref{lem:W} is an integrated form of Theorem~\ref{thm:J}, with the additive error $\delta_0$. \numerical{} With $y_0=\frac12+(\frac\gamma4-2)T$, so that $\E T_{1/2}=T$, the computed maximum of $sf(s;y_0)/\gamma^{1/2}$ increases with $\gamma T$, from $0.048$ to $0.137$ for $\gamma=100$ and $0.5\le\gamma T\le100$, and from $0.047$ to $0.140$ for $\gamma=1000$ and $0.5\le\gamma T\le1000$; for $\gamma=10^4$ it is $0.138$ at $\gamma T=10^2$ and $0.141$ at $\gamma T=10^4$. All values stay below the Gaussian value $(4\sqrt\pi)^{-1}=0.14105$, which corresponds to the variance $8T^2/\gamma$ of Lemma~\ref{lem:arrival}. \newinpaper{} As $\mu s\to\infty$, the proof with $h=o(s)$ and $\mu h\to\infty$ in place of $h=1/\mu$ gives $sf(s)\le(0.14105+o(1))\gamma^{1/2}$, the Gaussian value; so the first case of the proof loses nothing in this limit.
+
+(b) The blind reconstruction of the third pass (Section~\ref{subsec:verification}) obtained $C_F\le0.233$ by choosing $h$ optimally for each $s$, with an outer supremum over $\mu s$ computed numerically; we use the proved value $0.655$.
+\end{remark}
+
+\subsection{Hitting times of levels inside the annulus}\label{sec:annulus}
+Let $\kappa:=\gamma(1+r_1)/2$, as in the proof of Lemma~\ref{lem:E}. We use $|H'(r)|\le\gamma(r-r_1)$ for $r\ge r_1$ (proof of Theorem~\ref{thm:Kprime}), \eqref{eq:b2}, and $b(r)=(1-\gamma/4)/r$ for $r\ge1$.
+
+\begin{lemma}[Girsanov bound at any level]\label{lem:Girsanov}
+Let $\gamma\ge4$, $a\ge r_1$, $x>a$ and $d:=x-a$, and put
+\[
+\Psi^a_x(t):=\Big(\frac{m(a)}{m(x)}\Big)^{1/2}e^{(\gamma/2+1)t}\,\frac{d}{2\sqrt\pi\,t^{3/2}}\,e^{-d^2/(4t)}\qquad(t>0).
+\]
+Then $\P_x(\tau_a\in A)\le\int_A\Psi^a_x(t)\,dt$ for every Borel set $A\subset(0,\infty)$.
+\end{lemma}
+
+\begin{proof}
+This is Step~2 of the proof of Lemma~\ref{lem:H}, with $r_1$ replaced by $a$. Let $\bar b(r):=b(\max\{r,a\})$, a bounded Lipschitz function on $\R$, and let $\bar R$ solve $d\bar R=\bar b(\bar R)\,dt+\sqrt2\,d\beta$, $\bar R_0=x$; it coincides with $R$ up to $\tau_a$. Fix $T_*>0$ and let $Q$ be the law of $\omega:=x+\sqrt2\beta$ on $C([0,T_*])$. By Girsanov's theorem (Novikov's condition holds) and optional stopping, $\P_x(\tau_a\in A)=E_Q[\Lambda_{\tau_a};\tau_a\in A]$ for Borel $A\subset(0,T_*]$, where $\Lambda_t:=\exp\big(\int_0^t\frac{\bar b}2(\omega)\,d\omega-\int_0^t\frac{\bar b^2}4(\omega_v)\,dv\big)$. It\^o's formula for $\bar\Phi(r):=\frac12\int_a^r\bar b$, which is $C^1$ with a Lipschitz derivative and equals $\frac12\log(m/m(a))$ on $[a,\infty)$, gives $\Lambda_{\tau_a}=(m(a)/m(x))^{1/2}\exp\big(-\int_0^{\tau_a}V(\omega_v)\,dv\big)$ with $V:=b^2/4+b'/2$, because $\omega\ge a$ on $[0,\tau_a]$ and $\omega$ spends zero Lebesgue time at $1$. By Step~1 of the proof of Lemma~\ref{lem:H}, which uses only $\gamma\ge4$, $V\ge-(\gamma/2+1)$ on $(r_1,\infty)\setminus\{1\}$. Since the density of $\tau_a$ under $Q$ is $d\,(4\pi t^3)^{-1/2}e^{-d^2/(4t)}$, the claim follows.
+\end{proof}
+
+\begin{lemma}\label{lem:lag}
+Let $\gamma\ge100$, $a\ge r_1$ and $\ell:=16\gamma^{-2}$. Then
+\[
+\sup_{x>a}\ \sup_{t\in[\ell,2\ell]}\Psi^a_x(t)\le\bar M:=e^{(\gamma+2)\ell}\,\frac{\gamma^2}{32\sqrt\pi}\,(1+\sqrt5)\,e^{\frac{1+\sqrt5}2-\frac{3+\sqrt5}4}\le0.0915\,\gamma^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+On $[r_1,\infty)$ we have $-b\le\gamma/4$: on $(r_1,1)$, $-b(r)<\gamma(r^2-r_1^2)/(2r)\le\gamma/4$, since $(r^2-r_1^2)/(2r)$ increases to $\frac14$ at $r=1$; on $[1,\infty)$, $-b=(\gamma/4-1)/r<\gamma/4$. As $(\log m)'=b$, we get $(m(a)/m(x))^{1/2}=\exp(-\frac12\int_a^xb)\le e^{\gamma d/8}$. For $t\in[\ell,2\ell]$ we have $e^{(\gamma/2+1)t}\le e^{(\gamma+2)\ell}$, $t^{-3/2}\le\ell^{-3/2}$ and $e^{-d^2/(4t)}\le e^{-d^2/(8\ell)}$. With $d=w\sqrt\ell=4w/\gamma$ we have $\gamma d/8=w/2$, $d^2/(8\ell)=w^2/8$ and $d\,\ell^{-3/2}=w\gamma^2/16$, so $\Psi^a_x(t)\le e^{(\gamma+2)\ell}\gamma^2(32\sqrt\pi)^{-1}we^{w/2-w^2/8}$. The maximum of $we^{w/2-w^2/8}$ over $w>0$ is attained where $w^2-2w-4=0$, at $w=1+\sqrt5$, and equals $4.4079$. Finally $e^{(\gamma+2)\ell}\le e^{0.1632}$ for $\gamma\ge100$, and $4.4079\,e^{0.1632}/(32\sqrt\pi)\le0.0915$.
+\end{proof}
+
+\begin{lemma}\label{lem:tail}
+Let $\gamma\ge100$, $a\in[a_1,1)$ and $r_0\in(a,1]$, and put $v_*:=\kappa\gamma^{-1/2}-\sqrt2$ and $R_*:=(\gamma/4-1)/v_*$. Then $R_*>1$, and for every $t>0$ with $v_*t>1-a$,
+\[
+\P_{r_0}(\tau_a>t)\le\frac{(1-a)\,v_*}{e^{\gamma/4-1-v_*}-1}+\frac12\exp\Big(-\frac{(v_*t-(1-a))^2}{4t}\Big).
+\]
+\end{lemma}
+
+\begin{proof}
+(1) \emph{Drift.} For $r\in[a,1]$, \eqref{eq:b2} gives $b(r)\le\sqrt2-\kappa(a_1-r_1)=-v_*$, and for $r\in[1,R_*]$, $b(r)=-(\gamma/4-1)/r\le-v_*$. So $b\le-v_*<0$ on $[a,R_*]$; and $R_*>1$ because $\gamma/4-1-v_*=\gamma/4-\frac{1+r_1}2\gamma^{1/2}+\sqrt2-1>0$ for $\gamma\ge100$.
+
+(2) \emph{Exit through the top.} By~\cite[Ch.~VII, \S3]{RY}, $\P_{r_0}(\tau_{R_*}<\tau_a)=(s(r_0)-s(a))/(s(R_*)-s(a))$. By (1), $m$ is decreasing on $[a,R_*]$, and $m(r_0)/m(r)=\exp(-\int_{r_0}^rb)\ge e^{v_*(r-r_0)}$ for $r\in[r_0,R_*]$. Hence $s(r_0)-s(a)\le(r_0-a)/m(r_0)$ and $s(R_*)-s(a)\ge\int_{r_0}^{R_*}dr/m(r)\ge(e^{v_*(R_*-r_0)}-1)/(v_*m(r_0))$, so that $\P_{r_0}(\tau_{R_*}<\tau_a)\le(r_0-a)v_*/(e^{v_*(R_*-r_0)}-1)$. Moreover $r_0\le1$ and $v_*(R_*-1)=\gamma/4-1-v_*$.
+
+(3) \emph{Pathwise comparison.} Let $\tilde R_t:=r_0-v_*t+\sqrt2\beta_t$, with the Brownian motion $\beta$ of Lemma~\ref{lem:rep}(f), so that $R_t=r_0+\int_0^tb(R_u)\,du+\sqrt2\beta_t$. For $t\le\zeta:=\tau_a\wedge\tau_{R_*}$, (1) gives $R_t-\tilde R_t=\int_0^t(b(R_u)+v_*)\,du\le0$. If $\tau_a>t$ and $\tau_{R_*}>\tau_a$, then $\zeta=\tau_a>t$, so $\tilde R_t\ge R_t>a$. Thus $\{\tau_a>t\}\subset\{\tau_{R_*}<\tau_a\}\cup\{\sqrt2\beta_t>v_*t-(r_0-a)\}$, and Lemma~\ref{lem:BM}(a) bounds the probability of the last event by $\frac12e^{-(v_*t-(1-a))^2/(4t)}$.
+\end{proof}
+
+\begin{proposition}\label{prop:iii}
+Let $\gamma\ge100$, $a\in[a_1,1)$ and $r_0\in(a,1]$. Then the law of $\tau_a$ under $\P_{r_0}$, restricted to $[\frac14,\infty)$, has a density at most
+\[
+\varepsilon(\gamma):=\bar M\Big[\frac{0.2929\,v_*}{e^{\gamma/4-1-v_*}-1}+\frac12e^{-(0.248\,v_*-0.2929)^2/0.992}\Big],
+\]
+with $\bar M$ and $v_*$ as in Lemmas~\ref{lem:lag} and~\ref{lem:tail}. In particular this density is bounded by an absolute constant. \onepass{} Moreover, $\varepsilon$ is decreasing on $[100,\infty)$, $\varepsilon(100)\le51.4$ and $\varepsilon(400)\le0.015$; and $\varepsilon(\gamma)$ decays exponentially in $\gamma$.
+\end{proposition}
+
+\begin{proof}
+Let $\ell:=16\gamma^{-2}\le0.0016$, let $t\ge\frac14$, and let $A\subset[t,t+\ell]$ be a Borel set. On $\{\tau_a\in A\}$ we have $\tau_a>t-\ell$. By the Markov property at time $t-\ell$ and Lemma~\ref{lem:Girsanov}, applied at the point $R_{t-\ell}>a$,
+\[
+\P_{r_0}(\tau_a\in A)=\E_{r_0}\big[\P_{R_{t-\ell}}\big(\tau_a\in A-(t-\ell)\big);\ \tau_a>t-\ell\big]\le\bar M\,|A|\,\P_{r_0}(\tau_a>t-\ell),
+\]
+because $A-(t-\ell)\subset[\ell,2\ell]$ and Lemma~\ref{lem:lag} bounds $\Psi^a_z$ there for every $z>a$. A Borel set $A\subset[\frac14,\infty)$ is the disjoint union of such pieces, and $\P_{r_0}(\tau_a>t-\ell)\le\P_{r_0}(\tau_a>0.248)$ for $t\ge\frac14$. Lemma~\ref{lem:tail} with $t=0.248$ applies, since $v_*\ge7.12$ gives $0.248v_*>0.2929\ge1-r_1\ge1-a$. Both terms of Lemma~\ref{lem:tail} increase with $1-a$, so we may replace $1-a$ by $0.2929$; this gives the density bound $\varepsilon(\gamma)$, which is finite for each $\gamma$ and tends to $0$ as $\gamma\to\infty$, since $v_*\asymp\gamma^{1/2}$ and $\gamma/4-1-v_*\ge\gamma/8$ for large $\gamma$. This proves the first two sentences, with an absolute constant $\sup_{\gamma\ge100}\varepsilon(\gamma)<\infty$.
+
+For the monotonicity, write $u:=\gamma^{1/2}\ge10$. The $u$-derivative of $\log\big(\gamma^2e^{-(0.248v_*-0.2929)^2/0.992}\big)$ is at most $4/u-0.4268(0.2117u-0.6436)$, which is negative at $u=10$ and decreasing in $u$. The function $\gamma^2v_*/(e^{\gamma/4-1-v_*}-1)$ decreases, because $\frac d{d\gamma}(\gamma/4-1-v_*)\ge0.207$ while $\frac d{d\gamma}\log(\gamma^2v_*)\le\frac2\gamma+\frac{0.4268\gamma^{-1/2}}{v_*}\le0.026$ for $\gamma\ge100$. And $e^{(\gamma+2)\ell}$ decreases. The values $\varepsilon(100)=51.31$ and $\varepsilon(400)=0.0148$ are evaluations of the formula (Section~\ref{sec:numerics}, paragraph ``Code''); the audit bounded $\sup_{[100,10^4]}\varepsilon$ by $51.37$ in ball arithmetic, the supremum being attained at $\gamma=100$.
+\end{proof}
+
+\subsection{First passage at the target}\label{sec:target}
+
+\begin{corollary}\label{cor:offdiag}
+Let $\gamma>0$, $0<y\le z$ and $v>0$. Then
+\[
+e^{H(y)}q_v(z,y)\le\big(e^{H(y)-H(z)}D_v(z,z)\,D_v(y,y)\big)^{1/2}\qquad\text{and}\qquad e^{H(z)}q_v(z,y)\le\frac zy\Big(\frac8{z^2}+\frac4{z\sqrt v}\Big).
+\]
+\end{corollary}
+
+\begin{proof}
+By Remark~\ref{rem:kernel}(c), $q_v(z,y)^2\le q_v(z,z)q_v(y,y)$. Multiplying by $e^{2H(y)}$ gives the first claim. Multiplying by $e^{2H(z)}$ and using $e^{H(z)}\le e^{H(y)}$ gives $e^{H(z)}q_v(z,y)\le(D_v(z,z)D_v(y,y))^{1/2}$, and by Theorem~\ref{thm:F}, $D_v(y,y)\le8/y^2+4/(y\sqrt v)\le(z/y)^2(8/z^2+4/(z\sqrt v))$, since $z/y\ge1$.
+\end{proof}
+
+\begin{lemma}\label{lem:target}
+For $\gamma>0$, $0<a<r_0$ and $t>0$,
+\[
+D_t(r_0,a)\le\frac8{a^2}\,\P_{r_0}(\tau_a<t)+\frac4a\,\E_{r_0}\big[(t-\tau_a)^{-1/2};\ \tau_a<t\big].
+\]
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:firstpassage}, for $m$-a.e.\ $y\in(a/2,a)$ we have $e^{H(a)}q_t(r_0,y)=\E_{r_0}[e^{H(a)}q_{t-\tau_a}(a,y);\tau_a<t]$, and the second bound of Corollary~\ref{cor:offdiag}, with $z=a$, bounds this by $a/y$ times the right side. Let $y\uparrow a$ along such points, and use the continuity of $q_t(r_0,\cdot)$ (D1).
+\end{proof}
+
+\begin{lemma}[Bathtub]\label{lem:bathtub}
+Let $t\ge1$ and $A>0$, and let $\tau\ge0$ be a random time whose law, restricted to $[t-\frac12,t)$, has a density at most $A$. Then $\E[(t-\tau)^{-1/2};\tau<t]\le\sqrt2+2\sqrt A$.
+\end{lemma}
+
+\begin{proof}
+On $\{\tau<t-\frac12\}$ the integrand is at most $\sqrt2$. The integral of the decreasing function $s\mapsto(t-s)^{-1/2}$ over $[t-\frac12,t)$ against a measure with density at most $A$ and mass at most $1$ is at most $\int_0^{1/A}Aw^{-1/2}\,dw=2\sqrt A$ if $A\ge2$, and at most $\int_0^{1/2}Aw^{-1/2}\,dw=\sqrt2A\le2\sqrt A$ if $A<2$.
+\end{proof}
+
+\begin{lemma}\label{lem:densitya}
+Let $\gamma\ge100$, $a\ge a_1$ and $r_0>a$. Then the law of $\tau_a$ under $\P_{r_0}$, restricted to $[\frac12,\infty)$, has a density at most $A(\gamma):=4C_F\gamma^{1/2}+\varepsilon(\gamma)$, and $A(\gamma)\le7.76\gamma^{1/2}$.
+\end{lemma}
+
+\begin{proof}
+If $a<1$ and $r_0\le1$, the claim follows from Proposition~\ref{prop:iii}. If $a\ge1$, Corollary~\ref{cor:arrivaldensity}(b) gives the density bound $C_F\gamma^{1/2}/s\le2C_F\gamma^{1/2}$ for $s\ge\frac12$. Let $a<1<r_0$. Paths from $r_0$ reach $1$ before $a$, so $\tau_a=\tau_1+\sigma$ with $\sigma:=\tau_a\circ\theta_{\tau_1}$, where $\theta$ is the shift; here $\tau_1<\infty$ a.s.\ by Lemma~\ref{lem:arrival}, and by the strong Markov property $\sigma$ is independent of $\tau_1$ and has the law of $\tau_a$ under $\P_1$. Let $B\subset[\frac12,\infty)$ be a Borel set. On $\{\tau_1+\sigma\in B,\ \tau_1\ge\sigma\}$ we have $\tau_1\ge\frac14$; conditioning on $\sigma$ and using Corollary~\ref{cor:arrivaldensity}(a), which gives the density bound $4C_F\gamma^{1/2}$ on $[\frac14,\infty)$, we bound the probability of this event by $4C_F\gamma^{1/2}|B|$. On $\{\tau_1+\sigma\in B,\ \sigma>\tau_1\}$ we have $\sigma>\frac14$; conditioning on $\tau_1$ and using Proposition~\ref{prop:iii} with $r_0=1$, we bound its probability by $\varepsilon(\gamma)|B|$. Finally, $4C_F\le2.62$ and, by Proposition~\ref{prop:iii}, $\varepsilon(\gamma)\le51.4\le5.14\gamma^{1/2}$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:I}}\label{sec:proofI}
+We prove that, for $\gamma\ge100$ and $t\ge1$,
+\begin{equation}\label{eq:globalkernel}
+D_t(r_0,r)\le\max\big\{640\pi,\ 66.9+60.9\,\gamma^{1/4}\big\}\qquad(r_0,r>0).
+\end{equation}
+Dividing by $2\pi$ and using Lemma~\ref{lem:radial} then gives Theorem~\ref{thm:I}, since $66.9/(2\pi)\le10.7$ and $60.9/(2\pi)\le9.7$; in $B_{r_1}$ the bound holds at every point for the continuous version of $P_t\rho_0$.
+
+\begin{proof}[Proof of~\eqref{eq:globalkernel}]
+Let $A:=A(\gamma)\le7.76\gamma^{1/2}$ be as in Lemma~\ref{lem:densitya}, so that $2\sqrt A\le5.572\gamma^{1/4}$, and note that $H(0)-H(a_1)\le\int_{r_1}^{a_1}\gamma(w-r_1)\,dw=\frac12$.
+
+\emph{Case 1: targets $r\le r_1/2$.} By the first step of the proof of Theorem~\ref{thm:G}, $D_t(r_0,r)\le640\pi$ for every $r_0>0$.
+
+\emph{Case 2: reduction.} If $r\ge r_1/2$ and $r_0<r$, then $D_t(r_0,r)\le D_t(r,r_0)$ by~\eqref{eq:inward}; in the new pair the start is at least the target, and if the new target $r_0$ is less than $r_1/2$, then Case~1 applies. So we may assume $r_0\ge r\ge r_1/2$.
+
+\emph{Case 3: $r_0=r$.} By Theorem~\ref{thm:F}, $D_t(r,r)\le8/r^2+4/(r\sqrt t)\le64+8\sqrt2\le75.4$.
+
+\emph{Case 4: $r\ge a_1$ and $r_0>r$.} We use Lemma~\ref{lem:target} with $a=r$, and Lemma~\ref{lem:bathtub}, which applies by Lemma~\ref{lem:densitya} because $[t-\frac12,t)\subset[\frac12,\infty)$. Since $8/r^2\le16$ and $4/r\le4\sqrt2$,
+\[
+D_t(r_0,r)\le16+4\sqrt2\big(\sqrt2+2\sqrt A\big)\le24+31.6\,\gamma^{1/4}.
+\]
+
+\emph{Case 5: $r_1/2\le r<a_1$ and $r<r_0\le a_1$.} By the first bound of Corollary~\ref{cor:offdiag}, Theorem~\ref{thm:F} at $r_0$ and at $r$, and $H(r)-H(r_0)\le H(0)-H(a_1)\le\frac12$, we get $D_t(r_0,r)\le e^{1/4}(64+8\sqrt2)\le96.8$.
+
+\emph{Case 6: $r_1/2\le r<a_1<r_0$.} For $y\in[r_1/2,a_1)$ and $v>0$, the first bound of Corollary~\ref{cor:offdiag} with $z=a_1$, together with $H(y)-H(a_1)\le\frac12$ and Theorem~\ref{thm:F} at $a_1\ge r_1$ and at $y\ge r_1/2$, gives, with $\alpha:=v^{-1/2}$,
+\[
+e^{H(y)}q_v(a_1,y)\le e^{1/4}\big((16+4\sqrt2\,\alpha)(64+8\sqrt2\,\alpha)\big)^{1/2}\le e^{1/4}(40+8.5\,\alpha);
+\]
+for the last step compare coefficients after squaring: $1024\le1600$, $384\sqrt2\le680$ and $64\le72.25$. By~\eqref{eq:firstpassage} with $a=a_1$, for $m$-a.e.\ $y\in[r_1/2,a_1)$,
+\[
+e^{H(y)}q_t(r_0,y)=\E_{r_0}\big[e^{H(y)}q_{t-\tau_{a_1}}(a_1,y);\ \tau_{a_1}<t\big]\le e^{1/4}\Big(40+8.5\,\E_{r_0}\big[(t-\tau_{a_1})^{-1/2};\ \tau_{a_1}<t\big]\Big),
+\]
+and by continuity (D1) this holds for every $y\in[r_1/2,a_1]$, in particular for $y=r$. Lemmas~\ref{lem:bathtub} and~\ref{lem:densitya}, at the level $a_1$, give $D_t(r_0,r)\le e^{1/4}(40+8.5\sqrt2+8.5\cdot5.572\,\gamma^{1/4})\le66.9+60.9\,\gamma^{1/4}$.
+
+The largest of the bounds in Cases 1--6 is $\max\{640\pi,66.9+60.9\gamma^{1/4}\}$.
+\end{proof}
+
+The two-sided bound after Theorem~\ref{thm:I} follows from Corollary~\ref{cor:B}(a) at $t=1$, since $10.7+9.7\gamma^{1/4}\ge980>320$ for $\gamma\ge10^8$.
+
+\begin{remark}\label{rem:global}
+(a) \emph{What is used.} Besides Sections~\ref{sec:besq}--\ref{sec:target}, the proof of Theorem~\ref{thm:I} uses Lemma~\ref{lem:radial}, \eqref{eq:inward}, \eqref{eq:firstpassage} in its a.e.\ form, Theorem~\ref{thm:F}, Remark~\ref{rem:kernel}(c), \eqref{eq:Hprime}, \eqref{eq:b2}, Lemma~\ref{lem:BM}(a), Lemma~\ref{lem:arrival} (only $\tau_1<\infty$), Proposition~\ref{prop:C} (through the first step of the proof of Theorem~\ref{thm:G}), Step~1 of the proof of Lemma~\ref{lem:H} (the bound $V\ge-(\gamma/2+1)$), and the identification of $\tau_1$ with a hitting time of a squared Bessel process, from the proof of Lemma~\ref{lem:W}; the two-sided bound also uses Corollary~\ref{cor:B}(a). It does not use Lemma~\ref{lem:H}(a)--(c), Lemma~\ref{lem:E}, the bound of Lemma~\ref{lem:W}, Propositions~\ref{prop:A} and~\ref{prop:Aa}, Theorems~\ref{thm:Kprime} and~\ref{thm:layer}, or item~(ii) of Section~\ref{sec:itemii}.
+
+(b) \emph{Comparison.} On the plateau Theorem~\ref{thm:I} improves Theorem~\ref{thm:G}, and near the rim it removes the factors $e^{K^2}$ of Theorem~\ref{thm:layer}. As $\gamma\to\infty$ we have $C_F\to e^{-1/2}$ and $\varepsilon(\gamma)\to0$, and the proof gives $(5.5+o(1))\gamma^{1/4}$; Table~\ref{tab:peaks} and Conjecture~\ref{conj:rates} suggest that the true constant is close to $c_\rad\approx0.077$.
+
+(c) \emph{The decomposition at the target.} The conditional argument of version~2 split the kernel $D_{t-\tau_a}(a,a)$ at the target into a transit part and a return part, and needed bounds for both (Section~\ref{sec:itemii}). Lemma~\ref{lem:target} needs only the on-diagonal bound $D_v(a,a)\lesssim1+v^{-1/2}$, which Theorem~\ref{thm:F} gives at every radius, and the density of $\tau_a$ on $[t-\frac12,t)$.
+
+(d) Like Theorem~\ref{thm:G}, the bound does not decay in $t$ (Remark~\ref{rem:plateau}(b)).
+
+(e) The blind reconstruction of the third pass proved Theorem~\ref{thm:I} with the smaller bound $\max\{320,4.46+3.10\gamma^{1/4}\}$, by a variant of the argument: it uses the sharper on-diagonal bound of Remark~\ref{rem:kernel}(e), the arrival density of Theorem~\ref{thm:J} at every level $a\ge1$ in place of Lemma~\ref{lem:densitya}, and, inside the annulus, a tail bound for $\tau_a$ obtained by iterating Markov's inequality with Lemma~\ref{lem:E}, in place of Lemma~\ref{lem:tail}.
+\end{remark}
+
+\subsection{A local estimate of version~2}\label{sec:itemii}
+For $a>r_1$ let $a':=(r_1+a)/2$, let $q^{(a')}$ be the transition density, with respect to $m$, of $R$ killed at $a'$, and put $D^{\rm tr}_u:=e^{H(a)}q^{(a')}_u(a,a)$, the part of $D_u(a,a)$ that comes from paths not reaching $a'$; thus $0\le D^{\rm tr}_u\le D_u(a,a)$. Version~2 of this paper reduced Theorem~\ref{thm:I} to Theorem~\ref{thm:J}, then a conjecture, and to two local estimates, for $\gamma\ge100$, $a_2:=r_1+2\gamma^{-1/2}$ and absolute constants $C,c>0$:
+\begin{enumerate}
+\item[(ii)] $D_u(a,a)-D^{\rm tr}_u\le C\,e^{-c(H(0)-H(a))}(1+u^{-1/2})$ for $a\ge a_2$ and $u>0$;
+\item[(iii)] for $a_2\le a<r_0\le1$, the law of $\tau_a$ under $\P_{r_0}$ has density at most $C\gamma^{1/2}$ on $[\frac14,\infty)$.
+\end{enumerate}
+Proposition~\ref{prop:iii} proves (iii) in a stronger form, with an absolute constant in place of $C\gamma^{1/2}$, and Theorem~\ref{thm:I} does not need (ii). By Theorem~\ref{thm:F}, (ii) holds with $c=0$: $D_u(a,a)-D^{\rm tr}_u\le D_u(a,a)\le16+4\sqrt2\,u^{-1/2}$ for all $a\ge r_1$. With an absolute $c>0$ it is false.
+
+\begin{proposition}\label{prop:iifalse}
+For every $\gamma>0$ there is a function $\kappa_\gamma>0$ on $(0,\infty)$ such that
+\[
+D_{a^2v}(a,a)-D^{\rm tr}_{a^2v}\ge4\kappa_\gamma(v)\,a^{-2}\qquad(a\ge4,\ v>0).
+\]
+Consequently, for all $C,c>0$ and every $\gamma>\max\{100,8/c\}$, the inequality in item~(ii) fails for all sufficiently large $a$.
+\end{proposition}
+
+\begin{proof}
+For $r\ge1$ the radial process solves $dR=(1-\gamma/4)R^{-1}\,dt+\sqrt2\,d\beta$ (Lemma~\ref{lem:rep}(f)), an equation that is invariant under the Brownian scaling $R\mapsto\lambda R_{\cdot/\lambda^2}$. For $\ell\ge1$ let $p^{(\ell)}_u(x,y)$, $x,y>\ell$, be the transition density, with respect to Lebesgue measure, of the solution of this equation killed at $\ell$; the scaling gives $p^{(\lambda\ell)}_{\lambda^2u}(\lambda x,\lambda y)=\lambda^{-1}p^{(\ell)}_u(x,y)$ whenever $\lambda\ell\ge1$. Let $a\ge4$, so that $a/4\ge1$ and $a/2<a'<a$. A path from $a$ that reaches $a/2$ has reached $a'$, and up to its hitting time of $a/4$ it solves the equation above. Hence, for $y>a'$,
+\begin{align*}
+\big(q_u(a,y)-q^{(a')}_u(a,y)\big)m(y)\,dy&=\P_a(R_u\in dy,\ \tau_{a'}\le u)\\
+&\ge\P_a(R_u\in dy,\ \tau_{a/2}\le u<\tau_{a/4})=\big(p^{(a/4)}_u(a,y)-p^{(a/2)}_u(a,y)\big)\,dy .
+\end{align*}
+All these densities are continuous in $y$ \cite[\S4.11]{IM}. Taking $y=a$ and multiplying by $e^{H(a)}/m(a)=1/a$, we obtain, with $u=a^2v$ and $\lambda=a/4$,
+\[
+D_u(a,a)-D^{\rm tr}_u\ge\frac1a\big(p^{(a/4)}_u(a,a)-p^{(a/2)}_u(a,a)\big)=\frac4{a^2}\big(p^{(1)}_{16v}(4,4)-p^{(2)}_{16v}(4,4)\big)=:\frac{4\kappa_\gamma(v)}{a^2}.
+\]
+By the strong Markov property at $\tau_2$, $\kappa_\gamma(v)=\E_4\big[p^{(1)}_{16v-\tau_2}(2,4);\ \tau_2<16v\big]>0$. For $a\ge1$ we have $H(0)-H(a)=H(0)+\frac\gamma4\log a$, so (ii) with $u=a^2$ would give $4\kappa_\gamma(1)\le2C\,e^{-cH(0)}a^{2-c\gamma/4}$, whose right side tends to $0$ as $a\to\infty$ when $c\gamma>8$.
+\end{proof}
+
+\newinpaper{} So at fixed $\gamma$ the left side of (ii), maximized over $u$, is at least of order $a^{-2}$ as $a\to\infty$, and an exponent $c\,\Phi(a)$ in place of $c(H(0)-H(a))$ can be admissible for large $a$ only if $c\,\Phi(a)\le2\log a+O_\gamma(1)$. The exponent $\delta_a:=H(a')-H(a)$ passes this test: for $a\ge2-r_1$ we have $a'\ge1$ and $\delta_a=\frac\gamma4\log\frac{2a}{a+r_1}<\frac\gamma4\log2$, while on $[a_2,1]$ it is comparable with $H(0)-H(a)$. The corresponding corrected form of (ii) is stated as Problem~\ref{prob:iistar} in Section~\ref{sec:open}.
 
 \section{The half-time}\label{sec:halftime}
 
@@ -895,7 +1225,7 @@ The computations in this section are evidence only; no proof uses them. They can
 
 \emph{Solvers.} We used two independently written solvers. (I) A hybrid scheme. For $|x|\ge1$ the process $|X|^2/2$ is a squared Bessel process of dimension $2-\gamma/4$; its hitting time of $0$, started from $\ell^2/2$, has the law of $\ell^2/(4\Gamma)$, where $\Gamma$ has the Gamma distribution with shape parameter $\gamma/8$ \cite{GJY}. The influx through the circle $|x|=3/2$ is taken from this law, shifted by the mean of the remaining, sharply concentrated, time, with a Gaussian angular profile of variance $\frac4\gamma\log(\ell^2/(3/2)^2)$ (cf.\ Lemma~\ref{lem:arrival}). Inside $|x|\le3/2$ the equation is solved in angular Fourier modes by finite volumes with exponentially fitted fluxes, which keep $e^H$ as an exact discrete equilibrium, and second-order backward differentiation in time; the results are stable to four digits under grid and time-step refinement. (II) A direct solve of (5.1) on the disk $|x|\le\ell+10+4\sqrt T$ with a no-flux boundary condition, by finite volumes in $r$ for each angular Fourier mode. The radial mesh has width $0.05\gamma^{-1/2}$ at the rim and grows by the factor $1.03$ per cell up to the width $0.004$ for $r<r_1$, $0.002$ for $r_1\le r<1$, $0.005$ for $1\le r<3$ and $h_{\rm far}$ for $r\ge3$. The fluxes are exponentially fitted, except where $r>3/2$ and the cell P\'eclet number $|\Delta(\log r+H)|$ is at most $1.8$; there they are central, because exponentially fitted fluxes add numerical diffusion during the long inward transit (with them everywhere, the ring peak at $\gamma=10^4$ would be $0.35\%$ too low for $h_{\rm far}=\gamma^{-1/2}$ and $1.3\%$ too low for $h_{\rm far}=2\gamma^{-1/2}$). Time stepping is by a two-stage L-stable diagonally implicit Runge--Kutta method, and mass is conserved to $10^{-11}$. For point data all angular modes up to order $\lceil7V^{-1/2}\rceil$ are used, where $V=\frac4\gamma\log\ell^2$ (up to $\lceil6V^{-1/2}\rceil$ for $\gamma=3\cdot10^4$). The ring values in Table~\ref{tab:peaks} use the time step $0.01s_T$, with $h_{\rm far}=0.02$ for $\gamma=10^3$ and $h_{\rm far}=\gamma^{-1/2}$ for $\gamma=10^4,10^5$, and the time step $0.02s_T$ with $h_{\rm far}=2\gamma^{-1/2}$ for $\gamma=10^6$; the point values and Table~\ref{tab:plateau} use the time step $0.02s_T$ and $h_{\rm far}=\gamma^{-1/2}$. For $\gamma\le10^5$, refining $h_{\rm far}$ or halving the time step changes the ring values by at most $0.02\%$, whereas $h_{\rm far}=2\gamma^{-1/2}$ would lower them by $0.15\%$ at $\gamma=10^4$ and by $0.21\%$ at $\gamma=10^5$. At $\gamma=10^6$, halving $h_{\rm far}$ raises the ring value by $0.24\%$, and halving the time step lowers it by $0.16\%$; the two errors partly cancel. Solver (II) takes the peak over $T/2\le t\le T+30s_T$ for ring data and over $T/2\le t\le T+10s_T$ for point data.
 
-\emph{Code.} The scripts of both solvers, the commands that produce every number reported in this section and in Section~\ref{sec:open}, and their outputs are in the directory \nolinkurl{paper/chemotaxis-bound/code/} that accompanies the source of this paper; its file \nolinkurl{README.txt} lists the commands and the output file containing each number. The scripts behind the numerical remarks of Sections~\ref{sec:kernel} and~\ref{sec:open} (spectral computations of the radial kernel, quadratures for the hitting times and for Lemma~\ref{lem:transit}, and the squared Bessel densities of Section~\ref{sec:beyond}) are in its subdirectory \nolinkurl{radial_kernel/}, together with independent checks written during the audit, in \nolinkurl{radial_kernel_indep/}.
+\emph{Code.} The scripts of both solvers, the commands that produce every number reported in this section and in Section~\ref{sec:open}, and their outputs are in the directory \nolinkurl{paper/chemotaxis-bound/code/} that accompanies the source of this paper; its file \nolinkurl{README.txt} lists the commands and the output file containing each number. The scripts behind the numerical remarks of Section~\ref{sec:kernel} and Remark~\ref{rem:J}(a) (spectral computations of the radial kernel, and quadratures and Laplace inversions for the hitting times) are in its subdirectory \nolinkurl{radial_kernel/}, together with independent checks written during the audit of the second pass, in \nolinkurl{radial_kernel_indep/}. The scripts of the third pass are in \nolinkurl{radial_bound/}: the evaluation of $\varepsilon(\gamma)$ and of the constants of Proposition~\ref{prop:iii}, the computation of the squared Bessel densities behind Remark~\ref{rem:erratum}, and the check of Theorem~\ref{thm:F} away from the plateau in Remark~\ref{rem:kernel}(d). The scripts of the audit of the third pass are in \nolinkurl{radial_bound_indep/}: a check in ball arithmetic of the constants of Section~\ref{sec:global}, and the independent solver for the return part behind Section~\ref{sec:beyond}.
 
 \begin{table}[ht]
 \caption{Peaks at $T=1$. The column ``eq.'' is the equilibrium value $\max e^H/\|e^H\|_1$.}\label{tab:peaks}
@@ -932,11 +1262,11 @@ $(10^5,4)$ & 0.8449 & 0.8449 (1.0000) & 0.8293 (0.982) & 0.8010 (0.948) & 0.7179
 We draw the following conclusions from Tables~\ref{tab:peaks} and~\ref{tab:plateau}.
 \begin{enumerate}
 \item[(a)] Wherever both solvers were run they agree to within $0.1\%$.
-\item[(b)] For ring data the local exponents $\Delta\log(\text{peak})/\Delta\log\gamma$ are $0.176$, $0.222$ and $0.236$ on the successive decades. They increase towards $1/4$, while peak$/\gamma^{1/4}$ decreases towards the value $0.0771$ of the heuristic model of Section~\ref{sec:open}. This is consistent with $\gamma^{1/4}$, the rate in Theorem~\ref{thm:A}(ii), being the true radial rate.
+\item[(b)] For ring data the local exponents $\Delta\log(\text{peak})/\Delta\log\gamma$ are $0.176$, $0.222$ and $0.236$ on the successive decades. They increase towards $1/4$, while peak$/\gamma^{1/4}$ decreases towards the value $0.0771$ of the heuristic model of Section~\ref{sec:open}. This agrees with Theorem~\ref{thm:I} and Corollary~\ref{cor:B}, by which $\gamma^{1/4}$ is the true radial rate, and suggests that the constant is $c_\rad$.
 \item[(c)] For point data the local exponent between $10^3$ and $3\cdot10^4$ is about $0.57$. This is consistent with $\gamma^{1/2}$ times a slowly growing factor, such as $\log\gamma$; the data cannot distinguish $\gamma^{1/2}\log\gamma$ from a power such as $\gamma^{0.57}$.
 \item[(d)] In all runs with $\gamma\ge10^3$ the peak is at the rim, at radius $r\in[0.707,0.712]$, at a time $t=T+\tau s_T$ with $\tau\in[0.2,0.4]$ for point data and $\tau\in[0.8,2]$ for ring data; the largest values, $\tau\approx1.6$ and $\tau\approx2.0$, occur for ring data at $\gamma=10^3$ and at $(\gamma,T)=(10^5,16)$. At $\gamma=400$ no burst is visible yet: the ring peak $0.5347$ exceeds the equilibrium value $0.5346$ by only $10^{-4}$.
 \item[(e)] Dependence on $T$ (solver (I), $\gamma=10^5$, $T=1,4,16$): the ring peaks are $1.4736$, $0.8442$ and $0.6352$, the last being close to the equilibrium value $0.630$. The point peaks are $38.02$, $12.05$ and $3.762$, so that peak$\cdot T/\gamma^{1/2}=0.120$, $0.152$, $0.190$; the slow increase is consistent with the factor $\log(\gamma T^2)$ in Conjecture~\ref{conj:rates}.
-\item[(f)] Inside the plateau (Table~\ref{tab:plateau}) the supremum at depth $\delta=0.3$ does not exceed the equilibrium level $\max e^H/\|e^H\|_1$, which is $0.6145$ for $\gamma=10^4$ and $0.6295$ for $\gamma=10^5$; this is consistent with the $\gamma$-free bound of Proposition~\ref{prop:C}. At $(\gamma,T)=(10^5,1)$ it is still below that level at the end of the window of Table~\ref{tab:plateau}: over $T/2\le t\le T+30s_T$ and $T/2\le t\le T+100s_T$ it is $0.6294$ and $0.6295$. The supremum over the open disk ($\delta=0$), by contrast, coincides with the global peak to within $0.1\%$. The burst occupies a layer of width of order $\gamma^{-1/4}$ on the inner side of the rim. For radial data, Theorem~\ref{thm:G} bounds the supremum over the closed disk $\overline{B_{r_1}}$ by $320+34\gamma^{1/4}$, and Corollary~\ref{cor:H} shows that it is unbounded in $\gamma$.
+\item[(f)] Inside the plateau (Table~\ref{tab:plateau}) the supremum at depth $\delta=0.3$ does not exceed the equilibrium level $\max e^H/\|e^H\|_1$, which is $0.6145$ for $\gamma=10^4$ and $0.6295$ for $\gamma=10^5$; this is consistent with the $\gamma$-free bound of Proposition~\ref{prop:C}. At $(\gamma,T)=(10^5,1)$ it is still below that level at the end of the window of Table~\ref{tab:plateau}: over $T/2\le t\le T+30s_T$ and $T/2\le t\le T+100s_T$ it is $0.6294$ and $0.6295$. The supremum over the open disk ($\delta=0$), by contrast, coincides with the global peak to within $0.1\%$. The burst occupies a layer of width of order $\gamma^{-1/4}$ on the inner side of the rim. For radial data, Theorem~\ref{thm:G} bounds the supremum over the closed disk $\overline{B_{r_1}}$ by $320+34\gamma^{1/4}$, Theorem~\ref{thm:I} bounds the supremum over the whole plane by $\max\{320,10.7+9.7\gamma^{1/4}\}$, and Corollary~\ref{cor:H} shows that the supremum over the plateau is unbounded in $\gamma$.
 \item[(g)] The quantity $e^{H(0)}\max_tI_1(t)=\max_t\int_{B_{r_1}}|\rho-\tilde\rho(r_1)|^2\,dx$ of (6.8), with $\tilde\rho(r_1)$ the average of $\rho$ over the rim (solver (I), unit mass), equals $0.047$, $0.372$, $1.87$, $7.36$ for ring data and $\gamma=10^3,\dots,10^6$, that is $(0.0015,\,0.0037,\,0.0059,\,0.0074)\cdot\gamma^{1/2}$, and $0.379$, $1.95$, $7.67$ for point data and $\gamma=10^3,10^4,10^5$, that is $(0.012,\,0.020,\,0.024)\cdot\gamma^{1/2}$. For nonnegative radial data, Corollary~\ref{cor:delay} proves the matching upper bound $O(\gamma^{1/2})$ for all $t\ge1$.
 \end{enumerate}
 
@@ -958,90 +1288,38 @@ As $\gamma\to\infty$,
 More generally, for $1\le T\ll\gamma^{1/2}$, $\sup_{t\ge T}\|P_t\|_{1\to\infty}\asymp\gamma^{1/2}T^{-1}\log(\gamma T^2)$ and $\sup_{t\ge T}\|P_t\|^\rad_{1\to\infty}\asymp\gamma^{1/4}T^{-1/2}$.
 \end{conjecture}
 
-The constants $1/(16\pi^{3/2})$ and $c_\rad$ in Conjecture~\ref{conj:rates} come from the model alone. The computed point peaks divided by $\gamma^{1/2}\log\gamma/(16\pi^{3/2})$ decrease from $1.13$ at $\gamma=10^3$ to $0.905$ at $\gamma=10^6$ and are still decreasing, and the computed ring peaks divided by $\gamma^{1/4}$ decrease towards $c_\rad$ (item~(b) of Section~\ref{sec:numerics}). Theorem~\ref{thm:A} gives the lower bounds up to constants and, for general data, up to the factor $\log\gamma$. For radial data, Theorems~\ref{thm:G} and~\ref{thm:layer} give the upper bound $O(\gamma^{1/4})$ for the supremum over the disks $\{|x|\le r_1+K\gamma^{-1/2}\}$, and Corollary~\ref{cor:H} shows that this order is attained on the plateau. Elsewhere, and for general data, the best upper bound we know is $C\gamma$, from~\eqref{eq:CL}. None of these upper bounds decays in $T$ (Remark~\ref{rem:plateau}(b)).
+The constants $1/(16\pi^{3/2})$ and $c_\rad$ in Conjecture~\ref{conj:rates} come from the model alone. The computed point peaks divided by $\gamma^{1/2}\log\gamma/(16\pi^{3/2})$ decrease from $1.13$ at $\gamma=10^3$ to $0.905$ at $\gamma=10^6$ and are still decreasing, and the computed ring peaks divided by $\gamma^{1/4}$ decrease towards $c_\rad$ (item~(b) of Section~\ref{sec:numerics}). Theorem~\ref{thm:A} gives the lower bounds up to constants and, for general data, up to the factor $\log\gamma$. For radial data, Theorem~\ref{thm:I} gives the matching upper bound $O(\gamma^{1/4})$ for $T=1$ on the whole plane, and Corollary~\ref{cor:H} shows that this order is attained on the plateau; what remains open for radial data is the constant $c_\rad$ and the dependence on $T$, since our upper bounds do not decay in $T$ (Remark~\ref{rem:plateau}(b)). For general data the best upper bound we know is $C\gamma$, from~\eqref{eq:CL}.
 
-\subsection{The radial bound beyond the boundary layer}\label{sec:beyond}
-For radial data it remains to bound $D_t(r_0,a)$ for $a>r_1+K\gamma^{-1/2}$; by~\eqref{eq:inward} we may assume $r_0>a$, and then $D_t(r_0,a)=\E_{r_0}[D_{t-\tau_a}(a,a);\tau_a<t]$ by~\eqref{eq:firstpassage} and continuity. Two difficulties appear. First, a particle at $a$ is swept inward with speed $|b(a)|\gtrsim\gamma(a-r_1)$, so $D_u(a,a)$ is essentially a transit kernel of total integral $O(1/(a|b(a)|))$ that lives on the time scale $b(a)^{-2}\approx\gamma^{-2}(a-r_1)^{-2}$ (Lemma~\ref{lem:transit} below). Then $D_t(r_0,a)=O(1)$ requires the law of $\tau_a$ to have density $O(\gamma^{1/2})$ at this resolution. Lemma~\ref{lem:W} has resolution $\delta_0\approx16\gamma^{-3/2}$, which suffices only if $a-r_1\lesssim\gamma^{-1/4}$; and the passage from $1$ to $a$ is nearly deterministic, so it does not smooth $\tau_1$ on shorter time scales. Second, the ground-state bound $V\ge-(\gamma/2+1)$ in the proof of Lemma~\ref{lem:H} loses the factor $e^{\gamma(a-r_1)^2/2}$, which is harmless inside the boundary layer and fatal outside it; the full potential $V=b^2/4+b'/2$ would have to be used. We isolate the missing estimates. Let $\mu:=\gamma/8$. By the proof of Lemma~\ref{lem:W}, for $r_0>1$ the time $\tau_1$ is the hitting time $T_{1/2}$ of $\frac12$ by a squared Bessel process $Y$ of dimension $2-2\mu$ started at $y_0=r_0^2/2$.
+\subsection{The kernel beyond the boundary layer}\label{sec:beyond}
+Proposition~\ref{prop:iifalse} shows that item~(ii) of Section~\ref{sec:itemii} fails for large $a$ at fixed $\gamma$, because outside the unit disk the radial diffusion is invariant under Brownian scaling. The exponent $\delta_a=H(a')-H(a)$ is compatible with this scaling, and the numerics below suggest the following corrected form. It is not needed for Theorem~\ref{thm:I}, but it would describe how the return of mass to a level $a$ outside the boundary layer is suppressed.
 
-\begin{conjecture}\label{conj:F}
-There is an absolute constant $C_F$ such that, for $\gamma\ge100$, $y_0>\frac12$ and $s>0$, the density $f(s;y_0)$ of $T_{1/2}$ satisfies $s\,f(s;y_0)\le C_F\,\gamma^{1/2}$.
-\end{conjecture}
-
-Lemma~\ref{lem:W} is an integrated form of Conjecture~\ref{conj:F}, with the additive error $\delta_0$. [Numerical.] We computed $f$ by numerical Laplace inversion, with $y_0=\frac12+(\frac\gamma4-2)T$, so that $\E T_{1/2}=T$. The maximum of $s f(s;y_0)/\gamma^{1/2}$ near $s=T$ increases with $\gamma T$: from $0.048$ to $0.137$ for $\gamma=100$ and $0.5\le\gamma T\le100$, and from $0.047$ to $0.140$ for $\gamma=1000$ and $0.5\le\gamma T\le1000$; for $\gamma=10^4$ it is $0.138$ at $\gamma T=10^2$ and $0.141$ at $\gamma T=10^4$. All values stay below the Gaussian value $(4\sqrt\pi)^{-1}=0.14105$, which corresponds to the variance $8T^2/\gamma$ of Lemma~\ref{lem:arrival}.
-
-The conjecture reduces to two bounds for the density $p_t(x,y)$ of $Y_t$ on the event that $Y$ has not hit $0$ by time $t$. By~\cite[Ch.~XI]{RY},
+\begin{problem}\label{prob:iistar}
+Are there absolute constants $C,c>0$ such that, for $\gamma\ge100$, $a\ge a_2=r_1+2\gamma^{-1/2}$ and $u>0$,
 \[
-p_t(x,y)=\frac1{2t}\Big(\frac xy\Big)^{\mu/2}e^{-(x+y)/(2t)}\,I_\mu\Big(\frac{\sqrt{xy}}t\Big)=\frac1t\,p_1\Big(\frac xt,\frac yt\Big),
+\textup{(ii*)}\qquad D_u(a,a)-D^{\rm tr}_u\le C\,e^{-c(H(a')-H(a))}\big(1+u^{-1/2}\big)\ ?
 \]
-where $I_\mu$ is the modified Bessel function of order $\mu$. Consider the bounds
-\begin{enumerate}
-\item[(F2a)] $p_1(x,y)\le C_2\,\mu^{-1/2}$ for all $x,y>0$;
-\item[(F2b)] $p_1(x,y)\le C_2'\,y^{-1/2}$ for all $x,y>0$.
-\end{enumerate}
-
-\begin{proposition}\label{prop:Freduction}
-\auditonly{} Let $\gamma\ge100$. If \textup{(F2a)} and \textup{(F2b)} hold, then Conjecture~\ref{conj:F} holds with $C_F=\max\{1.53\,C_2,\,2.16\,C_2'\}$. Moreover, \textup{(F2a)} holds with $C_2=(2\sqrt{2\pi})^{-1}$ in the range $x\le2(\mu+1)$.
-\end{proposition}
-
-\begin{proof}
-Write $f(s)=f(s;y_0)$, let $f_y(h)$ be the density of $T_{1/2}$ for the start $y$, and let $0<h<s$. By the Markov property at time $s-h$, and since the density of $Y_{s-h}$ on $\{T_{1/2}>s-h\}$ is at most $p_{s-h}(y_0,\cdot)$,
-\[
-f(s)\le\sup_{y\ge1/2}p_{s-h}(y_0,y)\cdot\Phi'(h),\qquad\Phi'(h):=\int_{1/2}^\infty f_y(h)\,dy .
-\]
-The function $u(h,y):=\P_y(T_{1/2}\le h)$ solves $\partial_hu=2yu_{yy}+(2-2\mu)u_y=\partial_y(2yu_y)-2\mu u_y$ for $y>\frac12$, with $u(h,\frac12)=1$, and integration over $y>\frac12$ gives the flux identity $\Phi'(h)=2\mu+|\partial_yu(h,\frac12+)|$. A squared Bessel process $Y^{(0)}$ of dimension $0$ driven by the same Brownian motion lies above $Y$, and $Y^{(0)}_t=B(\int_0^t4Y^{(0)}_v\,dv)$ for a Brownian motion $B$ started at $y$, where $\int_0^h4Y^{(0)}_v\,dv\ge2h$ as long as $Y^{(0)}\ge\frac12$ on $[0,h]$. Hence $\P_y(T_{1/2}>h)\le\P(\min_{[0,2h]}B>\frac12)\le(y-\frac12)/\sqrt{\pi h}$, and $\Phi'(h)\le2\mu+(\pi h)^{-1/2}$.
-
-If $s\ge2/\mu$, take $h=1/\mu$. By (F2a), $p_{s-h}\le C_2\mu^{-1/2}/(s-h)\le2C_2\mu^{-1/2}/s$, so $sf(s)\le2C_2(2\sqrt\mu+\pi^{-1/2})\le1.53\,C_2\gamma^{1/2}$. If $s<2/\mu$, take $h=s/2$. By (F2b), $p_{s/2}(y_0,y)\le C_2'(s/2)^{-1/2}y^{-1/2}\le2C_2's^{-1/2}$ for $y\ge\frac12$, so $sf(s)\le2C_2'(2\mu s^{1/2}+(2/\pi)^{1/2})\le2C_2'(\gamma^{1/2}+(2/\pi)^{1/2})\le2.16\,C_2'\gamma^{1/2}$.
-
-For the last statement, $\Gamma(k+\mu+1)\ge\Gamma(\mu+1)(\mu+1)^k$ and the power series of $I_\mu$ give $I_\mu(z)\le(z/2)^\mu e^{z^2/(4(\mu+1))}/\Gamma(\mu+1)$. Hence, for $x\le2(\mu+1)$,
-\[
-p_1(x,y)\le\frac{(x/2)^\mu e^{-x/2}}{2\,\Gamma(\mu+1)}\,e^{-\frac y2\left(1-\frac x{2(\mu+1)}\right)}\le\frac{\mu^\mu e^{-\mu}}{2\,\Gamma(\mu+1)}\le\frac1{2\sqrt{2\pi\mu}},
-\]
-by Stirling's bound $\Gamma(\mu+1)\ge\sqrt{2\pi\mu}\,\mu^\mu e^{-\mu}$.
-\end{proof}
-
-Thus Conjecture~\ref{conj:F} would follow from two bounds that remain open: (F2a) in the range $x>2(\mu+1)$, and (F2b) in its whole range. [Numerical.] For $\mu=12.5$, $125$, $1250$ and $12500$, the computed $\sqrt\mu\,\sup\{p_1(x,y):x>2(\mu+1)\}$ is $0.19014$, $0.19799$, $0.19846$ and $0.19946$, below $(2\sqrt{2\pi})^{-1}=0.199471$, and $\sup_{x,y}\sqrt y\,p_1(x,y)\le0.1962$, so $C_2'=0.197$ would do and would give $C_F\le0.43$. As $\mu s\to\infty$, the argument of the proof with $h=o(s)$ and $\mu h\to\infty$ in place of $h=1/\mu$ gives $(C_2/\sqrt2+o(1))\gamma^{1/2}=(0.14105+o(1))\gamma^{1/2}$, the Gaussian value above, so the reduction loses nothing in this limit.
-
-For the transit part, let $a>r_1$ and $a':=(r_1+a)/2$, let $q^{(a')}$ be the transition density, with respect to $m$, of $R$ killed at $a'$, and put $D^{\rm tr}_u:=e^{H(a)}q^{(a')}_u(a,a)$.
-
-\begin{lemma}\label{lem:transit}
-\auditonly{} Let $\gamma\ge100$ and $a>r_1$. Then $\int_0^\infty D^{\rm tr}_u\,du\le3.32/(\gamma(a-r_1))$ if $a\le1$, and $\int_0^\infty D^{\rm tr}_u\,du\le9/\gamma$ if $a\ge1$.
-\end{lemma}
-
-\begin{proof}
-The killed process is transient and $s(\infty)=\infty$, so its Green function with respect to $m$ is $s(x\wedge y)-s(a')$ for $x,y>a'$~\cite[\S4.11]{IM}. Hence, with $h_*:=\min_{[a',a]}|H'|$ and since $H(z)-H(a)\ge h_*(a-z)$ for $z\in[a',a]$,
-\[
-\int_0^\infty D^{\rm tr}_u\,du=e^{H(a)}\big(s(a)-s(a')\big)=\int_{a'}^a\frac{e^{-(H(z)-H(a))}}z\,dz\le\frac1{a'h_*}.
-\]
-If $a\le1$, then $|H'|$ increases on $[r_1,1]$ by~\eqref{eq:Hprime}, so $h_*=|H'(a')|\ge\kappa(a'-r_1)\ge0.4267\gamma(a-r_1)$, with $\kappa=\gamma(1+r_1)/2$ as in the proof of Lemma~\ref{lem:E}; moreover $a'\ge r_1$ and $1/(0.4267\,r_1)\le3.32$. If $a\ge1$, then $h_*\ge\gamma\min\{0.1338,1/(4a)\}$, because $|H'((1+r_1)/2)|\ge0.1338\gamma$, and $a'\ge\max\{0.8535,a/2\}$; so $a'h_*\ge0.114\gamma$, and $1/0.114\le9$.
-\end{proof}
-
-[Numerical.] For $\gamma=10^2,\dots,10^5$ the exact integral gives $\max_{r_1<a\le1}\gamma(a-r_1)\int_0^\infty D^{\rm tr}_u\,du$ between $1.32$ and $1.55$, and $\max_{1\le a\le10^3}\gamma\int_0^\infty D^{\rm tr}_u\,du$ between $4.0$ and $4.5$.
-
-\begin{conjecture}\label{conj:L}
-There are absolute constants $C,c>0$ such that, for $\gamma\ge100$ and $a_2:=r_1+2\gamma^{-1/2}$:
-\begin{enumerate}
-\item[(ii)] $D_u(a,a)-D^{\rm tr}_u\le C\,e^{-c(H(0)-H(a))}(1+u^{-1/2})$ for $a\ge a_2$ and $u>0$;
-\item[(iii)] for $a_2\le a<r_0\le1$, the law of $\tau_a$ under $\P_{r_0}$ has density at most $C\gamma^{1/2}$ on $[\frac14,\infty)$.
-\end{enumerate}
-\end{conjecture}
-
-The numbering continues Lemma~\ref{lem:transit}, which is item (i). Both items concern the process started near the target and are of the same kind as Lemmas~\ref{lem:H} and~\ref{lem:E}; item (iii) is probably true with an exponentially small bound, since $\E_{r_0}\tau_a\le\E_{r_0}\tau\le1.5\gamma^{-1}\log\gamma$.
-
-\begin{remark}[A conditional sketch, not a result]\label{rem:conditional}
-Assume Conjectures~\ref{conj:F} and~\ref{conj:L}, and let $a>a_2$, $r_0>a$ and $t\ge1$. Then the law of $\tau_a$ has density at most $A:=C'\gamma^{1/2}$ on $[\frac12,\infty)$: for $r_0\le1$ by (iii); for $r_0>1\ge a$ by writing $\tau_a=\tau_1+\sigma$, with $\sigma$ independent of $\tau_1$ and distributed as $\tau_a$ under $\P_1$, and using Conjecture~\ref{conj:F} on $\{\sigma\le s/2\}$ and (iii) with $r_0=1$ on $\{\sigma>s/2\}$; and for $a>1$ by Conjecture~\ref{conj:F} and the scaling of squared Bessel processes. Split $D_{t-\tau_a}(a,a)$ in the formula above into $D^{\rm tr}_{t-\tau_a}$ and the rest. The function $u\mapsto D^{\rm tr}_u$ is nonincreasing, by the spectral argument in the proof of Lemma~\ref{lem:oneball}, so $\sup_{u\ge1/2}D^{\rm tr}_u\le2\int_0^\infty D^{\rm tr}$, and the transit part is at most $3A\int_0^\infty D^{\rm tr}=O(1)$ by Lemma~\ref{lem:transit}. By (ii), the rest is $O(1+\E_{r_0}[(t-\tau_a)^{-1/2};\tau_a<t])=O(1+A^{1/2})=O(\gamma^{1/4})$, as in the last part of the proof of Proposition~\ref{prop:A}. Together with Theorem~\ref{thm:layer} for $K=2$ and~\eqref{eq:inward}, this would give $\sup_{t\ge1}\|P_t\|^\rad_{1\to\infty}\lesssim\gamma^{1/4}$, the exact order by Corollary~\ref{cor:B}.
-\end{remark}
-
-\begin{problem}\label{prob:radial}
-Prove Conjectures~\ref{conj:F} and~\ref{conj:L}, or prove $\sup_{t\ge1}\|P_t\|^\rad_{1\to\infty}\lesssim\gamma^{1/4}$ by other means. For Conjecture~\ref{conj:F} it suffices to prove \textup{(F2a)} for $x>2(\mu+1)$ and \textup{(F2b)}.
 \end{problem}
 
-Olver's uniform asymptotic expansion of $I_\mu(\mu w)$, with explicit error bounds, is a natural tool for (F2a).
+\numerical{} Let $S(a)$ be the maximum over a grid of $u$ of $(D_u(a,a)-D^{\rm tr}_u)/(1+u^{-1/2})$, computed with the independent solver of the audit of the third pass. For $\gamma=100$ and $1.25\le a\le4$ the ratio $-\log S(a)/\delta_a$ lies in $[1.21,1.24]$; for $1.5\le a\le4$ it is about $1.10$ for $\gamma=200$ and about $1.05$ for $\gamma=400$. For $\gamma=100$ it rises slowly with $a$, to $1.53$ at $a=128$. Meanwhile $a^2S(a)$ decreases ever more slowly, from $2.8\cdot10^{-7}$ at $a=8$ to $6.4\cdot10^{-8}$ at $a=128$, and $-\log S(a)/(H(0)-H(a))$ decreases from $0.79$ at $a=1.25$ to $0.21$ at $a=128$, in accordance with Proposition~\ref{prop:iifalse}.
+
+\begin{remark}\label{rem:iistar}
+\onepass{} The write-up of the third pass also proves item~(ii) in its original form for $a\in[a_2,1]$, with $c=0.16$ and $C=98$, in the stronger form with the factor $e^{-\delta_a/4}$ (on $[a_2,1]$ one has $\delta_a\ge0.64(H(0)-H(a))$), and it proves (ii*) for $a\ge2-r_1$, with $C=16.3$ and $c=\frac14$. These proofs were checked by the audit, which corrected six under-rounded intermediate constants without changing the stated ones; we do not reproduce them, since no result of this paper depends on them. Problem~\ref{prob:iistar} is open for $1<a<2-r_1$.
+\end{remark}
+
+\subsection{The half-time outside the regime \texorpdfstring{\eqref{eq:regime}}{of Corollary E}}
+Corollary~\ref{cor:E} gives $\tau_C\asymp L^2/\gamma$ in the regime~\eqref{eq:regime}, and Theorem~\ref{thm:D} gives the lower bound $\tau_C\gtrsim L^2/\Lambda$ in general.
+
+\begin{problem}\label{prob:twosided}
+Under the hypotheses of~\cite[Theorem~1.1]{KNRY}, find the order of $\tau_C$ outside the regime~\eqref{eq:regime}. In particular, is the term $\log\gamma$ in (1.7) needed when $L^2<\gamma\log\gamma$, that is, is $\tau_C\lesssim L^2/\gamma+1$ there? And does a two-sided bound $\tau_C\asymp L^2/\gamma$ hold when $\epsilon M_0L^2\ge20\pi\gamma e^{\gamma/8}$, where the lower bound of Theorem~\ref{thm:D}(i) is not available?
+\end{problem}
+
+For $L^2<\gamma\log\gamma$ the transport time $L^2/\gamma$ is shorter than the delay $\log\gamma$ in (1.7), which comes from~\cite[Theorem~6.2]{KNRY}; the next problem asks whether that delay can be shortened.
 
 \subsection{The delay in Theorem~6.2}
 \begin{problem}\label{prob:delay}
 Does the conclusion of~\cite[Theorem~6.2]{KNRY} hold with $t_1=C(1+\log\sigma^{-1})$?
 \end{problem}
-By Remark~\ref{rem:route}, the route proposed in Remark~6.3 cannot give this for general data. For nonnegative radial data it gives the coefficient $\frac12$ of $\log\gamma$ (Corollary~\ref{cor:delay}), and by item~(g) in Section~\ref{sec:numerics} this is optimal for the route if the observed growth of $\max_tI_1(t)$ like $\gamma^{1/2}$ persists [numerical]. A different argument would be needed, for instance one that uses the smallness of $I_1$ integrated in time rather than its supremum; heuristically, by the mechanism behind Theorem~\ref{thm:G} and Proposition~\ref{prop:A}, $I_1$ is large only during times of order $\gamma^{-1/2}$ after an arrival burst. For transport alone, \cite[Section~7]{KNRY} shows by comparison principles, without a delay term, that a significant portion of the mass enters a ball of radius less than $1$ within time of order $L^2/\gamma$.
+By Remark~\ref{rem:route}, the route proposed in Remark~6.3 cannot give this for general data. For nonnegative radial data it gives the coefficient $\frac12$ of $\log\gamma$ (Corollary~\ref{cor:delay}; Theorem~\ref{thm:I} gives the same coefficient, Remark~\ref{rem:delay}), and by item~(g) in Section~\ref{sec:numerics} this is optimal for the route if the observed growth of $\max_tI_1(t)$ like $\gamma^{1/2}$ persists \numerical. A different argument would be needed, for instance one that uses the smallness of $I_1$ integrated in time rather than its supremum; heuristically, by the mechanism behind Theorem~\ref{thm:G} and Proposition~\ref{prop:A}, $I_1$ is large only during times of order $\gamma^{-1/2}$ after an arrival burst. For transport alone, \cite[Section~7]{KNRY} shows by comparison principles, without a delay term, that a significant portion of the mass enters a ball of radius less than $1$ within time of order $L^2/\gamma$.
 
 \subsection{Non-radial data}
 Theorem~1.1 assumes radial data. As \cite[p.~6]{KNRY} explains, ``As the chemical concentration is $(-\Delta)^{-1}\rho_2$, the $\rho_1$ species concentrates near the center of the support of $\rho_2$, and, in general, it may arrive there without ever meeting $\rho_2$, so that reaction is not enhanced at all. This is prohibited in the radial geometry where $\rho_1$-species will have to see $\rho_2$ as they move toward the origin.'' By Remark~\ref{rem:nonradial}, the lower bound $\tau_C\gtrsim L^2/\gamma$ survives without symmetry, so the open part is the upper bound.
@@ -1050,7 +1328,7 @@ Theorem~1.1 assumes radial data. As \cite[p.~6]{KNRY} explains, ``As the chemica
 Under (1.6) and the support assumptions of Corollary~\ref{cor:E}, but without radial symmetry, is $\tau_C\lesssim L^2/\gamma+\log\gamma$? If not, what is the order of $\tau_C$?
 \end{problem}
 
-For the linear flow (5.1) with general data, $\sup_{t\ge1}\|P_t\|_{1\to\infty}$ lies between the lower bound of order $\gamma^{1/2}$ of Theorem~\ref{thm:A} and the upper bound $C\gamma$ of~\eqref{eq:CL}. The upper bounds of Section~\ref{sec:kernel} do not extend directly: the resistance inequality is one-dimensional, and in two dimensions points have zero capacity. A two-dimensional analogue of Theorem~\ref{thm:F} for the kernel of $X$ started on the rim, combined with the angular law of the arrivals at the unit circle, would be needed.
+For the linear flow (5.1) with general data, $\sup_{t\ge1}\|P_t\|_{1\to\infty}$ lies between the lower bound of order $\gamma^{1/2}$ of Theorem~\ref{thm:A} and the upper bound $C\gamma$ of~\eqref{eq:CL}. The upper bounds of Sections~\ref{sec:kernel} and~\ref{sec:global} do not extend directly: the resistance inequality is one-dimensional, and in two dimensions points have zero capacity. A two-dimensional analogue of Theorem~\ref{thm:F} for the kernel of $X$ started on the rim, combined with the angular law of the arrivals at the unit circle, would be needed.
 
 \subsection*{Acknowledgments}
 The question studied here was raised by A.~Kiselev, F.~Nazarov, L.~Ryzhik and Y.~Yao in~\cite[Remark~6.3]{KNRY}.
@@ -1065,8 +1343,20 @@ M.~T.~Barlow, T.~Coulhon, and T.~Kumagai, \emph{Characterization of sub-Gaussian
 \bibitem[BKRS]{BKRS}
 V.~I.~Bogachev, N.~V.~Krylov, M.~R\"ockner, and S.~V.~Shaposhnikov, \emph{Fokker--Planck--Kolmogorov Equations}, Mathematical Surveys and Monographs, Vol.~207, American Mathematical Society, Providence, RI, 2015.
 
+\bibitem[BMR]{BMR}
+T.~Byczkowski, J.~Ma\l{}ecki, and M.~Ryznar, \emph{Hitting times of Bessel processes}, Potential Anal. \textbf{38} (2013), no.~3, 753--786; arXiv:1009.3513.
+
+\bibitem[BS]{BS}
+A.~N.~Borodin and P.~Salminen, \emph{Handbook of Brownian Motion---Facts and Formulae}, 2nd ed., Basel, 2002.
+
 \bibitem[CL]{CL}
 E.~A.~Carlen and M.~Loss, \emph{Optimal smoothing and decay estimates for viscously damped conservation laws, with applications to the 2-D Navier--Stokes equation}, Duke Math. J. \textbf{81} (1995), no.~1, 135--157.
+
+\bibitem[DLMF]{DLMF}
+F.~W.~J.~Olver, D.~W.~Lozier, R.~F.~Boisvert, and C.~W.~Clark (eds.), \emph{NIST Handbook of Mathematical Functions}, Cambridge, 2010.
+
+\bibitem[Fe]{Fe}
+W.~Feller, \emph{An Introduction to Probability Theory and Its Applications}, Vol.~II, 2nd ed., New York, 1971.
 
 \bibitem[FOT]{FOT}
 M.~Fukushima, Y.~Oshima, and M.~Takeda, \emph{Dirichlet Forms and Symmetric Markov Processes}, 2nd ed., Berlin, 2011.
@@ -1079,6 +1369,9 @@ A.~G\"oing-Jaeschke and M.~Yor, \emph{A survey and some generalizations of Besse
 
 \bibitem[IM]{IM}
 K.~It\^o and H.~P.~McKean, Jr., \emph{Diffusion Processes and their Sample Paths}, Grundlehren der mathematischen Wissenschaften, Vol.~125, Berlin, 1965.
+
+\bibitem[JKB]{JKB}
+N.~L.~Johnson, S.~Kotz, and N.~Balakrishnan, \emph{Continuous Univariate Distributions}, Vol.~2, 2nd ed., New York, 1995.
 
 \bibitem[KNRY]{KNRY}
 A.~Kiselev, F.~Nazarov, L.~Ryzhik, and Y.~Yao, \emph{Chemotaxis and reactions in biology}, J. Eur. Math. Soc. (JEMS) \textbf{25} (2023), no.~7, 2641--2696; arXiv:2004.06441.

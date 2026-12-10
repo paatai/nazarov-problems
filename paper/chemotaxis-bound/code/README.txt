@@ -1,7 +1,10 @@
-Code and outputs for the numerical evidence of Section 9, the heuristic model of Section 10.1, and the numerical
-remarks of Sections 7 and 10.2 of
+Code and outputs for the numerical evidence of Section 10, the heuristic model of Section 11.1, and the numerical
+remarks of Sections 7, 8 and 11.2 of version 3 of
 "On gamma-uniform L-infinity bounds for a Fokker-Planck flow arising in chemotaxis-enhanced reactions"
-Curated by Paata Ivanisvili. Everything here is numerical evidence; no proof in the paper uses it.
+Curated by Paata Ivanisvili. Everything here is numerical evidence; no proof in the paper uses it. (The values
+eps(100) and eps(400) quoted in Proposition 8.12 are evaluations of an explicit formula; see radial_bound/ below.)
+Version 2 of the paper numbered the numerics Section 9 and the open problems Section 10; the numbers below are
+those of version 3.
 
 Equation: d_t rho = Lap rho - div(rho grad H) in the plane, H the flat-top potential (4.11), r1 = 2^(-1/2).
 Data: unit mass at radius ell, ell^2 = 1 + T (gamma - 8)/2 (so that E tau_1 = T), either uniform on the circle
@@ -13,36 +16,43 @@ and D_u(r0, r) = e^{H(r)} q_u(r0, r).
 
 REQUIREMENTS
 
-python3 (tested with 3.12.3), numpy (2.5.5), scipy (1.18.1), numba (0.68.1), mpmath (1.3.0).
-numba is used by solver_I/ and solver_II/ only; it compiles the kernels on first use and caches them in a
-directory __pycache__/ next to the scripts. mpmath is used by radial_kernel/besq_density_sup.py and
-radial_kernel/lemmaF_check.py only.
+python3 (tested with 3.12.3), numpy (2.5.5), scipy (1.18.1), numba (0.68.1), mpmath (1.3.0), and, for
+radial_bound_indep/hc_constants.py only, python-flint (0.9.0; ball arithmetic).
+numba is used by solver_I/, solver_II/ and radial_bound_indep/hc_return_part.py; in solver_I/ and solver_II/ it
+compiles the kernels on first use and caches them in a directory __pycache__/ next to the scripts, while
+hc_return_part.py compiles them at every run without caching. mpmath is used by radial_kernel/besq_density_sup.py,
+radial_kernel/lemmaF_check.py and radial_bound/check_F2b.py.
 numpy may print RuntimeWarnings about overflow in x/expm1(x) at large x on standard error; they are harmless
 (the computed value is the correct limit 0). The output files contain standard output only.
 
 
 LAYOUT AND PROVENANCE
 
-solver_I/   Solver (I) of Section 9: exact squared-Bessel arrival law outside |x| = 3/2, finite volumes with
+solver_I/   Solver (I) of Section 10: exact squared-Bessel arrival law outside |x| = 3/2, finite volumes with
             exponentially fitted fluxes and angular Fourier modes inside, BDF2 in time.
             inner_solver.py, extras.py and full_solver.py are unchanged copies of the scripts that produced the
             solver (I) numbers of the paper (they are also in targets/chemotaxis-bound/code_A/ of this repository).
             run_table1_I.py and run_refinement_I.py only call inner_solver.run with the settings of the reported runs.
-solver_II/  Solver (II) of Section 9: direct solve of (5.1) on the disk |x| <= ell + 10 + 4 sqrt(T), written from
+solver_II/  Solver (II) of Section 10: direct solve of (5.1) on the disk |x| <= ell + 10 + 4 sqrt(T), written from
             scratch, independently of solver (I), during the audit of the result
             (targets/chemotaxis-bound/audit_hostile.md, Section 5). radial_fp.py, point_fp.py and inside_rim.py are
             unchanged copies of that solver; the run_*_II.py drivers only call them with the settings of the
             reported runs (listed at the top of each driver).
-model/      model_check.py evaluates the heuristic model of Section 10.1 at finite gamma.
+model/      model_check.py evaluates the heuristic model of Section 11.1 at finite gamma.
 radial_kernel/
             Scripts written with the results of Section 7 (unchanged copies of the files in
             targets/chemotaxis-bound/code_B/ of this repository, outputs included):
               rim_kernel.py        spectral computation of e^{H(0)} q_u(r1, r1) on a Gauss-Legendre grid;
-              transit_green.py     the integral of Lemma 10.4, by quadrature of the Green function;
-              besq_density_sup.py  suprema of the squared Bessel density p_1 of Section 10.2 (Debye expansion of
-                                   log I_mu, checked against mpmath);
-              lemmaF_check.py      the density of the hitting time T_{1/2} of Conjecture 10.2, by numerical
-                                   Laplace inversion (Talbot's method; de Hoog's method with METHOD=dehoog).
+              transit_green.py     the integral of a transit lemma of version 2 (Lemma 10.4 there), by
+                                   quadrature of the Green function; version 3 no longer contains that lemma
+                                   and does not cite this script;
+              besq_density_sup.py  suprema of the squared Bessel density p_1 (Debye expansion of log I_mu,
+                                   checked against mpmath). Version 2 quoted from its output the bound 0.1962 for
+                                   sup sqrt(y) p_1, which is false: its grid does not reach large x = y.
+                                   Version 3 corrects this in Remark 8.5 and takes its numbers from
+                                   radial_bound/check_F2b.py instead; version 3 does not cite this script;
+              lemmaF_check.py      the density of the hitting time T_{1/2} of Theorem J, by numerical Laplace
+                                   inversion (Talbot's method; de Hoog's method with METHOD=dehoog).
 radial_kernel_indep/
             Independent checks of Section 7, written from scratch during its audit (unchanged copies of the files
             in targets/chemotaxis-bound/code_hostile_B/ of this repository, outputs included):
@@ -54,6 +64,28 @@ radial_kernel_indep/
                                    prop_a_check).
             Because of these imports, running prop_a_check.py or e2e_check.py creates __pycache__/ in this
             directory.
+radial_bound/
+            Scripts written with the results of Section 8 (version 3), unchanged copies of the files in
+            targets/chemotaxis-bound/code_C/ of this repository, outputs included:
+              iii_constants.py     the constants of Lemmas 8.10 and 8.11 and eps(gamma) of Proposition 8.12 on a
+                                   grid of gamma, and its monotonicity on the grid;
+              check_F2b.py         suprema of p_1 and of sqrt(y) p_1 (Olver's uniform expansion of log I_mu,
+                                   checked against mpmath): Remark 8.5;
+              check_Fprime.py      e^{H(x)} q_u(x, x) on a uniform finite-volume grid out to r = 1.5, against
+                                   Theorem F: Remark 7.4(d). It imports rim_kernel from ../code_B (its location in
+                                   the original repository); here rim_kernel.py is in ../radial_kernel, so run it
+                                   with PYTHONPATH=../radial_kernel (command below). It writes no __pycache__.
+radial_bound_indep/
+            Independent checks of Section 8, written from scratch during its audit (unchanged copies of the
+            files in targets/chemotaxis-bound/code_hostile_C/ of this repository, outputs included):
+              hc_constants.py      ball-arithmetic check of every constant of Section 8, including the bound
+                                   51.37 for the supremum of eps on [100, 1e4];
+              hc_return_part.py    the return part D_u(a, a) - D^tr_u of Sections 8.5 and 11.2 by an
+                                   independent solver that records visits to a' = (r1 + a)/2; S(a) and the ratios
+                                   -log S/Delta_a, -log S/delta_a, a^2 S(a) for gamma = 100, 200, 400;
+              hc_return_large_a.py, hc_return_larger_a.py
+                                   the same for gamma = 100 and a = 8, ..., 48 and a = 48, ..., 128 (they import
+                                   hc_return_part; run with PYTHONDONTWRITEBYTECODE=1 to avoid __pycache__/).
 
 
 COMMANDS
@@ -94,10 +126,31 @@ python3 hitting_check.py                       > hitting_check_out.txt          
 python3 prop_a_check.py                        > prop_a_check_out.txt             # about 25 s
 python3 e2e_check.py                           > e2e_check_out.txt                # about 20 s
 
+cd ../radial_bound
+python3 iii_constants.py                       > iii_constants_out.txt            # 0.4 s
+python3 check_F2b.py                           > check_F2b_out.txt                # 2.4 s
+PYTHONPATH=../radial_kernel python3 check_Fprime.py > check_Fprime_out.txt        # 0.7 s
+
+cd ../radial_bound_indep
+python3 hc_constants.py                        > hc_constants_out.txt             # 0.3 s
+(python3 hc_return_part.py; echo RETDONE)      > hc_return_part_out.txt           # about 4 min (225 s)
+(python3 hc_return_large_a.py; echo LARGEDONE) > hc_return_large_a_out.txt        # 6 s
+python3 hc_return_larger_a.py                  > hc_return_larger_a_out.txt       # 1.4 s
+
+The times for radial_bound/ and radial_bound_indep/ are those of the rerun of 2026-12-10 (one thread:
+OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and NUMBA_NUM_THREADS set to 1, PYTHONDONTWRITEBYTECODE=1,
+from a fresh copy of this directory). Every output file was reproduced byte for byte, with two kinds of
+exception that do not touch any number: the stored iii_constants_out.txt begins with the two lines of a numpy
+RuntimeWarning (overflow in expm1, harmless) that the original run wrote to standard error and merged into the
+file, with the path of the original location of the script; and the stored hc_return_part_out.txt and
+hc_return_large_a_out.txt end with the marker lines RETDONE and LARGEDONE, which the original commands appended
+(the commands above do the same). Apart from these lines the rerun outputs are identical.
+
 The first argument of run_table1_point_II.py and the second argument of run_mesh_study_II.py are numbers of
 worker processes; the results do not depend on them. The arguments of lemmaF_check.py are gamma, the number of
 mpmath digits, and the values of T. On 2026-12-09 all commands in radial_kernel/ and radial_kernel_indep/ were
-rerun; every output file was reproduced byte for byte.
+rerun; every output file was reproduced byte for byte. On 2026-12-10 radial_kernel/besq_density_sup.py was rerun
+again, with the same result.
 
 
 WHERE THE NUMBERS OF THE PAPER COME FROM
@@ -107,6 +160,8 @@ Section 7, Remark 7.4(d)
                                      column "max ratio to bound" of radial_kernel_indep/kernel_check_out.txt
   sqrt(u) e^{H(0)} q_u(r1, r1) from 0.40 to about 0.8; spectral gap 29.26 for gamma = 1e6:
                                      rows "sqrt(u)*val" and "spectral gap" of radial_kernel/rim_kernel_output.txt
+  ratio at most 0.217 to the bound of Theorem F at every radius (gamma = 1e2, 1e3, 1e4; x from 0.6 to 1.5;
+  u = 1e-3, ..., 10):                last line of radial_bound/check_Fprime_out.txt
 Section 7, Remark 7.10(c)
   0.595 gamma^(1/4) (gamma = 1e3) and 0.604 gamma^(1/4) (gamma = 1e4), maximized over the tested starts:
                                      radial_kernel_indep/prop_a_check_out.txt, lines T=1.0
@@ -118,17 +173,41 @@ Section 7, Remark 7.10(c)
                                      the line with fine=0.01)
 Section 7, constants of Lemmas 7.6-7.8, Propositions 7.9 and 7.12, Theorem 7.13 and Corollary H
                                      radial_kernel_indep/constants_check_out.txt (an independent check; the paper
-                                     states the corrected constants 0.307, 0.606 and 3.32 of the audit)
+                                     states the corrected constants 0.307 and 0.606 of the audit; the corrected
+                                     constant 3.32 belonged to the transit lemma of version 2, which version 3
+                                     no longer contains)
 
-Section 9, Table 1
+Section 8, Remark 8.5 (erratum)
+  for mu = 12.5: max_y sqrt(y) p_1(x, y) = 0.198255, 0.199459, 0.199471 at x = 1e3, 1e5, 1e8;
+  sqrt(mu) sup p_1 = 0.198146, 0.199338, 0.199458, 0.199470 for mu = 12.5, 125, 1250, 12500:
+                                     radial_bound/check_F2b_out.txt (lines "x -> sup_y sqrt(y) p1(x,y)", the two
+                                     mpmath lines, and lines "sqrt(mu) sup p1")
+Section 8, Remark 8.8(a)
+  values of max s f(s; y0)/gamma^(1/2) (0.048 ... 0.137 for gamma = 100, 0.047 ... 0.140 for gamma = 1000):
+                                     radial_kernel/lemmaF_out.txt
+  0.138 and 0.141 for gamma = 1e4, gamma T = 1e2 and 1e4:
+                                     radial_kernel/lemmaF_out_1e4_b.txt (de Hoog's method; runs at smaller
+                                     gamma T did not finish within their time limit, so this row covers
+                                     gamma T >= 100 only)
+Section 8, Lemma 8.10 and Proposition 8.12
+  max_w w e^{w/2 - w^2/8} = 4.4079; Mbar(100) = 0.09149 gamma^2; v*(100) = 7.1213; eps(100) = 51.31,
+  eps(400) = 0.0148 (printed 0.01475); eps decreasing on the grid of gamma:
+                                     radial_bound/iii_constants_out.txt
+  the same constants in ball arithmetic, and the rigorous bound 51.37 (printed [51.361369 +/- 1.95e-7]) for the
+  supremum of eps on [100, 1e4], attained at gamma = 100:
+                                     radial_bound_indep/hc_constants_out.txt, Section 3
+  (the remaining constants of Section 8, e.g. C_F <= 0.655, 1.5271, A <= 7.76 gamma^(1/2), 66.9/(2 pi) <= 10.7,
+  60.9/(2 pi) <= 9.7, are checked in Sections 1, 2, 4 and 5 of the same file)
+
+Section 10, Table 1
   column "eq."                       solver_II/out_equilibrium_II.txt
   ring (I), point (I)                solver_I/out_table1_I.txt, lines with T=1
   ring (II)                          solver_II/out_table1_ring_II.txt
   point (II)                         solver_II/out_table1_point_II.txt
   ring/gamma^(1/4), point/gamma^(1/2) computed from the (I) values
-Section 9, Table 2                   solver_II/out_table2_II.txt, first three blocks (window T/2 <= t <= T + 10 s_T)
+Section 10, Table 2                  solver_II/out_table2_II.txt, first three blocks (window T/2 <= t <= T + 10 s_T)
 
-Section 9, paragraph "Solvers"
+Section 10, paragraph "Solvers"
   solver (I) stable to four digits under grid and time-step refinement:
                                      solver_I/out_refinement_I.txt (also more angular modes for point data);
                                      solver_I/out_full_solver_I.txt compares the hybrid scheme with a solve on the
@@ -148,7 +227,7 @@ Section 9, paragraph "Solvers"
   peak windows of solver (II)        mask tt >= 0.5 T in radial_fp.simulate and point_fp.point_peak; end times
                                      t_end_sig = 30 (ring, simulate) and 10 (point, point_peak)
 
-Section 9, items
+Section 10, items
   (a) agreement within 0.1%          Table 1
   (b) local exponents, ring/gamma^(1/4); the value 0.0771 is c_rad in model/out_model_check.txt
   (c) local exponent about 0.57      Table 1, point (I)
@@ -168,20 +247,23 @@ Section 9, items
                                      solver_II/out_discrete_equilibrium_II.txt
   (g) I_1 values                     block (2) of solver_I/out_extras_I.txt
 
-Section 10.1 (and 10.3)
+Section 11.1 (and 11.4)
   max F, c_rad, 1/(16 pi^(3/2)); the factors 1.36, 1.15, 1.07, 1.04 (ring); the 11-13% excess of the point model;
-  the ratios 1.13, ..., 0.905 after Conjecture 10.1:
+  the ratios 1.13, ..., 0.905 after Conjecture 11.1:
                                      model/out_model_check.txt
-  Section 10.3, "the observed growth of max_t I_1(t) like gamma^(1/2)": item (g).
+  Section 11.4, "the observed growth of max_t I_1(t) like gamma^(1/2)": item (g).
 
-Section 10.2
-  values of max s f(s; y0)/gamma^(1/2) after Conjecture 10.2 (0.048 ... 0.137 for gamma = 100,
-  0.047 ... 0.140 for gamma = 1000):  radial_kernel/lemmaF_out.txt
-  0.138 and 0.141 for gamma = 1e4, gamma T = 1e2 and 1e4:
-                                     radial_kernel/lemmaF_out_1e4_b.txt (de Hoog's method; runs at smaller
-                                     gamma T did not finish within their time limit, so this row covers
-                                     gamma T >= 100 only)
-  0.19014, 0.19799, 0.19846, 0.19946 (region x > 2(mu+1)) and the bound 0.1962 for sqrt(y) p_1, after
-  Proposition 10.3:                  radial_kernel/besq_density_sup_out.txt
-  maxima 1.32-1.55 and 4.0-4.5 after Lemma 10.4:
+Section 11.2 (numerics after Problem 11.2), all for the solver of radial_bound_indep/
+  gamma = 100, 1.25 <= a <= 4: -log S/delta_a in [1.21, 1.24]; gamma = 200 and 400, 1.5 <= a <= 4: about 1.10
+  and 1.05; -log S/(H(0) - H(a)) = 0.79 at a = 1.25:
+                                     radial_bound_indep/hc_return_part_out.txt (block "gamma = 100, h = 0.01" and
+                                     the blocks for gamma = 200 and 400)
+  gamma = 100, a = 8 ... 128: a^2 S(a) from 2.8e-7 to 6.4e-8; -log S/delta_a up to 1.53; -log S/(H(0) - H(a))
+  down to 0.21:                      radial_bound_indep/hc_return_large_a_out.txt and
+                                     radial_bound_indep/hc_return_larger_a_out.txt
+
+Numbers of version 2 that version 3 no longer quotes
+  0.19014, 0.19799, 0.19846, 0.19946 (region x > 2(mu+1)) and the false bound 0.1962 for sqrt(y) p_1
+  (version 2, after Proposition 10.3): radial_kernel/besq_density_sup_out.txt; see Remark 8.5 of version 3
+  maxima 1.32-1.55 and 4.0-4.5 (version 2, after Lemma 10.4):
                                      radial_kernel/transit_green_out.txt

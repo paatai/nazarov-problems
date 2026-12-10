@@ -1,5 +1,108 @@
 # Status — paper/chemotaxis-bound
 
+## Version 3 — WRITTEN, NOT YET AUDITED (2026-12-10)
+
+Version 3 awaits the two paper audits. Version 2 (FINAL, 24 pp., record below) is unchanged in git `HEAD`.
+
+- Title (unchanged): "On gamma-uniform L^infinity bounds for a Fokker-Planck flow arising in chemotaxis-enhanced reactions".
+- Files:
+  - `main.tex`: md5 `3abfb3fab4e15a959fcc6e83e0390a75` (1396 lines);
+  - `main.pdf`: md5 `eecbc73da71451f0a31cb1cb1e5a8b46`, **31 pp.** (version 2: 24 pp.);
+  - `code/README.txt`: md5 `8a1c37f3be4c013e82b31947c34fa5f7`.
+  - Version 2 in git `HEAD`: `main.tex` `2b14d8f966ed2d885bb6d92e447ba8b8`, `main.pdf` `0d3546f92c4082dc09624b781b27787c`,
+    `code/README.txt` `2435f335fa4330377cad6dc6e149356f`.
+- Build: four pdflatex passes in a fresh directory under /tmp; only `main.pdf` was copied here. 0 errors, 0 warnings,
+  no undefined references or citations, no "??" in the text, no overfull or underfull boxes. The first builds had literal Greek
+  case labels (fatal), five hyperref warnings from `\eqref` in a subsection title (fixed with `\texorpdfstring`) and four overfull
+  boxes (1.6–40.5pt; removed by rewording or displaying formulas). pdfinfo: title as above, Author "Curated by Paata Ivanisvili",
+  Creator and Producer empty.
+- Formalities, unchanged: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}`, the
+  acknowledgment sentence in the required wording, once. A grep of `main.tex` for company, product and tool names, e-mail
+  addresses and URLs finds only that sentence (arXiv numbers only). The bibliographic database behind "seventeen works citing
+  [KNRY]" is not named.
+
+### Sources (md5 at the time of writing; all under `targets/chemotaxis-bound/`)
+- `constructor_C.md` `d5397bae4bb213d687cf858089aa6801` (third write-up; 463 lines).
+- `audit_hostile_C.md` `40cd017d0d179c7f0eced56c7dec866f` (VALID WITH FIXES; 13 minor fixes, §9).
+- `blind_statements_C.md` `3457b15476e0975b2b7859102f717693`.
+- `blind_reconstruction_C.md` `b91b9d7dd62523860908a5bb6f5e3898` (R1, R2, R4, R5 proved; R3 with constant ≤ 570; R6: (ii) false).
+- `AUDIT.md` `33ee4eabbed31b81ae639a012e1aa3b5` (sections "Third pass" to "Coordinator's verdict, third pass").
+- `targets/ROLES.md` `75d172d33b685f923181b853a76e43d5` (owner directive on constants followed: no constant was chased,
+  improved or re-derived; values are quoted as verified).
+- Code: `code_C/`, `code_hostile_C/` (copied, see below); `code_blind_C/` (not copied; the blind's constants are quoted only in
+  remarks, from its report).
+
+### Changes from version 2
+1. New §1.6 and Section 8 ("The radial bound on the whole plane"), with full proofs from `constructor_C.md` and the 13 hostile fixes:
+   - Theorem I (constructor Theorem 5.1): for γ ≥ 100, t ≥ 1 and radial ρ0, P_tρ0(x) ≤ max{320, 10.7 + 9.7γ^{1/4}} for all x ≠ 0;
+     with Corollary B(a) the radial norm has exact order γ^{1/4} for γ ≥ 10^8 (version 2's Problem prob:radial).
+   - Theorem J (= version 2's Conjecture conj:F): s f(s; y0) ≤ C_F γ^{1/2}, C_F = (1 + √(2/π)γ^{-1/2})e^{-1/2} ≤ 0.655.
+   - Lemma 8.1 (Poisson–Gamma mixture; classical), Propositions 8.2 (F2a, sharp) and 8.4 (F2b), Lemma 8.3, Lemma 8.6 (flux bound),
+     Corollary 8.7, Lemmas 8.9–8.11 (Girsanov bound at any level, lag, tail), Proposition 8.12 (item (iii) in the strong form;
+     the value ε(100) ≤ 51.4, ε(400) ≤ 0.015 and the monotonicity marked †), Corollary 8.13, Lemmas 8.14–8.16, the proof of
+     Theorem I (Cases 1–6; constructor's (α)–(ζ)), Remark 8.17 (dependency list, hostile m7; blind's variant).
+   - §8.5: item (ii) of version 2's Conjecture conj:L is false as stated (Proposition 8.18, proof by exact scaling, both passes).
+2. Theorem F extended to all x > 0 (e^{H(x)} q_u(x,x) ≤ 8/x² + 4/(x√u)); proof of Theorem 7.5 now via Theorem F (still †);
+   Remark 7.4(a), (d) (new numerics, ratio ≤ 0.217) and (e) (blind's 4/x² + 2√2/(x√u)) updated; subsection 7.2 renamed.
+3. Erratum (Remark 8.5): version 2's "sup √y p₁ ≤ 0.1962" is false; the supremum is ≥ (8π)^{-1/2} = 0.19947 (DLMF 10.40.1);
+   the proved (F2b) constant is (2√e)^{-1}; the false value was used in no proof.
+4. Removed: Conjecture conj:F, Proposition prop:Freduction, Lemma lem:transit, Conjecture conj:L, Remark rem:conditional,
+   Problem prob:radial, the Olver sentence. Items (ii), (iii) are restated in §8.5.
+5. Abstract, keywords, §1.4 (summary), §1.5, Mechanism (§1.7), Organization (§1.8), Credits (§1.9: three passes; "Results added
+   in version 3" with what each check verified, the 13 required changes, the blind's exposure to the claims-only summary in
+   `AUDIT.md`; novelty of Theorems I and J; markers † one pass, ‡ new in the paper, [Numerical.]).
+6. Open problems (Section 11): §11.1 updated (radial order settled; open: c_rad and the decay in T; general data); §11.2
+   Problem 11.2 = corrected item (ii*) with exponent H(a′) − H(a), numerics of the audit's solver [Numerical.], Remark 11.3
+   († partial results quoted without proof: (ii) on [a₂,1] with c = 0.16, C = 98; (ii*) for a ≥ 2 − r₁ with C = 16.3;
+   open on (1, 2 − r₁)); new §11.3 Problem 11.4 (order of τ_C outside the regime (4) of Corollary E; whether log γ is
+   needed when L² < γ log γ; two-sided bound when εM0L² ≥ 20πγe^{γ/8}); §11.4 delay (Theorem I gives the same ½, ‡);
+   §11.5 non-radial data.
+7. Numerics section (now Section 10): item (b) (radial rate proved), item (f) (Theorem I), paragraph "Code" (new folders).
+8. Bibliography: added [BMR], [BS], [DLMF], [Fe], [JKB].
+9. Markers: macro `\auditonly` renamed `\onepass` (†); new `\newinpaper` (‡) and `\numerical` ([Numerical.]).
+
+### Code inventory (new in version 3; all files < 1 MB; byte-for-byte copies, verified with `cmp`)
+`code/radial_bound/` (from `targets/chemotaxis-bound/code_C/`, constructor C):
+- `iii_constants.py` `b526167af621e85a44edb8fcf06f8e60`, output `iii_constants_out.txt` `d693bb1c7fba3ec896ec9afc69aeefb6`
+- `check_F2b.py` `c9f298feb6d3c5e2c17a3329ad4f8841`, output `check_F2b_out.txt` `8eed7c8d99cdd8f4b807e4049df69f67`
+- `check_Fprime.py` `2cadf50f1712531102aab186d490c837`, output `check_Fprime_out.txt` `525dd0eb88f767825d4a8286308102fa`
+`code/radial_bound_indep/` (from `targets/chemotaxis-bound/code_hostile_C/`, hostile audit C):
+- `hc_constants.py` `81d794c269aa9d017170ebf543f4dc85`, output `hc_constants_out.txt` `2cd8d88c539220f1e161094d42bb3b86`
+- `hc_return_part.py` `e4c2acf1e787f63856232f778c118949`, output `hc_return_part_out.txt` `e89bd72d5760836706e48c988d64eccb`
+- `hc_return_large_a.py` `fd72dae70b8b05fc43f5035f13545dc5`, output `hc_return_large_a_out.txt` `ec2b7206c1e9e949588bc8bab9881b7c`
+- `hc_return_larger_a.py` `49d25b4491192c38e57e75e49671477b`, output `hc_return_larger_a_out.txt` `ac346ae7c6026901a67b517268a71c4f`
+
+Rerun (2026-12-10, fresh copy under /tmp, one thread, `timeout 900`, PYTHONDONTWRITEBYTECODE=1): all exit 0. Times:
+iii_constants 0.4 s, check_F2b 2.4 s, check_Fprime 0.7 s (with PYTHONPATH=../radial_kernel), hc_constants 0.3 s,
+hc_return_part 224.7 s, hc_return_large_a 5.6 s, hc_return_larger_a 1.4 s; also radial_kernel/besq_density_sup.py 1.2 s.
+Outputs identical byte for byte, except: the stored `iii_constants_out.txt` starts with two lines of a numpy RuntimeWarning
+(overflow in expm1) that the original run merged from standard error, with the original path; the stored `hc_return_part_out.txt`
+and `hc_return_large_a_out.txt` end with the marker lines RETDONE and LARGEDONE appended by the original commands. No number differs.
+README documents this and the commands that reproduce the files. `transit_green.py` and `besq_density_sup.py` (radial_kernel/) are
+kept but no longer cited; README notes that the latter produced the false 0.1962.
+
+### Items for the auditors
+1. Bibliography details written from memory, to be checked: [BMR] Potential Anal. 38 (2013), no. 3, 753–786, arXiv:1009.3513;
+   [BS] 2nd ed., Basel, 2002; [DLMF] (eds. Olver, Lozier, Boisvert, Clark), Cambridge, 2010 (the book title contains the agency
+   name "NIST"; it is not a company); [Fe] Vol. II, 2nd ed., 1971; [JKB] Vol. 2, 2nd ed., 1995. Also the pointers [Fe, Ch. XIII
+   §1], [JKB, Ch. 29], [RY, Ch. V §1, Ch. VII §3, Ch. IX §3, Ch. XI §1], [DLMF 5.6.1, 8.2.7, 8.7.1, 10.25.1, 10.25.2, 10.29.4,
+   10.40.1, 10.40.2].
+2. Theorem I: its constants use the † value ε(γ) ≤ 51.4; the statement is two-pass because the blind proved max{320,
+   4.46 + 3.10γ^{1/4}} independently (and an absolute constant ≤ 570 for Proposition 8.12). Check that §1.9 says this correctly.
+3. ‡ items (no check saw them in this form): the sentence in Remark 7.16 (Theorem I gives the same coefficient ½); the Gaussian
+   limit sentence in Remark 8.8(a); the paragraph after Proposition 8.18 on admissible exponents.
+4. Presentational deviations from `constructor_C.md`, to be checked: Lemma 8.6(a) verifies the ODE for φ directly from the modified
+   Bessel equation (DLMF 10.25.1) instead of DLMF 10.13; (21) is proved for μ > 1 only, and Lemma 8.1 and Propositions 8.2, 8.4
+   are stated for the formula for all μ > 0; Lemma 8.9 is stated for γ ≥ 4; Lemma 8.10 quotes ≤ 0.0915 directly (the constructor's
+   intermediate "= 0.09149" is 0.0914901); the equalities claimed in hostile §3 are unchanged.
+5. Remark 11.3 quotes one-pass results on (ii)/(ii*) without proofs (no result depends on them); the §11.2 numerics are from the
+   audit's solver only.
+6. Problem 11.4 (half-time outside the regime) is my formulation of the open items in the third-pass verdict.
+7. Not changed (owner directive): the constants of Theorems G, 7.13 and Corollary H (γ ≥ 4·10^20), although Theorem I would give
+   other thresholds.
+8. Credits wording about the blind's exposure ("a summary listing the claims ..., with a few words on the methods but without
+   proofs") is based on `AUDIT.md`, section "Third pass", and its disclosure line.
+
 **FINAL (version 2; 2026-12-09 04:56 PT).** Version 2, revision 1 passed both paper audits: audit 1 (`AUDIT_paper_1_v2.md`) PASS WITH FIXES → confirmation PASS; audit 2 (`AUDIT_paper_2_v2.md`) PASS WITH FIXES → confirmation PASS. `main.tex` md5 2b14d8f966ed2d885bb6d92e447ba8b8, `main.pdf` md5 0d3546f92c4082dc09624b781b27787c, 24 pp. History: Version 2: draft (awaiting two paper audits)
 
 Version 1 (13 pp.) is FINAL; its record is kept below under "Version 1 (FINAL) — history".
