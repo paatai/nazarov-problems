@@ -300,3 +300,77 @@ This argument does not use Lemma~\ref{lem:CM}, so it gives a second proof of the
   - In Lemma 9.1(d), $N_0=9D^2/(r_{\min}\rho_0)^2$ can be $4D^2/(r_{\min}\rho_0)^2$, since the discs lie in $B(z,2s)$; the stated bound is still valid.
   - The overfull boxes (2.3pt vbox, 3.1pt hbox at lines 971–972) are harmless.
 - **O6 (Theorem D credit).** "Known in substance" could cite a standard reference for the stability of uniform $L^2$ bounds under weak limits of AD-regular measures, for example the weak-limit lemmas in [Tol14, Ch. 8] or in Mattila–Verdera.
+
+## Confirmation round (version 2, revision 1)
+
+Checked: commit 98a16640, `main.tex` md5 a00ba68e432a8d7efa58491dc889ed3f and `main.pdf` md5 1efab8b75216524b6c07f6cf21518222 (both md5s verified), 33 pp. Date: 2026-12-10. I compared revision 1 with the audited draft (8de3b349…) by a word diff, and read `AUDIT_paper_2_v2.md` (R1–R4, S1–S6) and the revision record in `STATUS.md`. No git writes were made and `main.tex` was not edited.
+
+### Verdict: **FAIL** (one exact fix, C1 below)
+
+All eight of my required fixes and all four of audit 2's are applied correctly, and the merges are sound. The corrected proof of Theorem G is now complete. The single remaining error is one clause added to the second verification item while implementing my optional O4. It credits the audited first-return-map proof with the divergence almost everywhere for finite $G$, and that is not what the audit checked.
+
+### C1. §1.8, second verification item (line 217, p. 6)
+
+The audited constructor proved C(a) for every $G$ (its C.1) by first-return maps (its §7), under the assumption that $T_K$ is bounded; that proof gives only unboundedness. The divergence almost everywhere for finite $G$ (its C.3) comes from the fixed-point criterion (its Corollary 6.3 with Lemma 4.1, at a good homothety witness in $O$). The hostile audit marks C.1–C.3, §6 and §7 VALID. With the new text below, a `/tmp` copy builds cleanly (3 passes, 0 warnings, 33 pp.).
+
+Old:
+```tex
+The audit checked a different proof, by first-return maps, which gives the divergence almost everywhere in Theorem~\ref{thm:C}(a) only for finite $G$;
+```
+New:
+```tex
+The audit checked a different proof, by first-return maps, which gives the unboundedness; it checked the divergence almost everywhere in Theorem~\ref{thm:C}(a) only for finite $G$, where it follows from the fixed-point criterion;
+```
+
+### My required fixes F1–F8
+
+All are applied and correct.
+
+- **F1 (abstract).**
+  - Replacements 1 and 3 are verbatim.
+  - Replacement 2 is merged with audit 2's R1: "provided in the latter case that no Moran set given by a limit of shifts of the sequence of patterns lies in a line", followed by "and to graph-directed sets with a graph-directed strong open set condition". This is correct. If "limit of shifts" is read to include $\sigma^n\omega$ itself, the condition is stronger than (F3), so the claim is still true.
+  - The new abstract sentence on $\pm\mathrm{id}$ (audit 2's S3) is correct by Remark 9.10, below.
+- **F2 (§1.1)** is verbatim.
+- **F3 (§1.8).**
+  - "The first pass … was not checked" is verbatim.
+  - The second pass confirmed Theorem A "without the divergence almost everywhere for infinite $G$".
+  - The third-pass sentence is accurate: the first blind reconstruction produced no output and checked nothing, and the audit and the second blind reconstruction checked the pass.
+- **F4 and R4 (verification levels).**
+  - The first item is verbatim from F4.
+  - The merged last item is accurate. Both paper audits of version 2 verified in full the divergence for infinite $G$ in Theorem A, the divergence in Theorem E (through Lemma 8.10), and Lemma 9.2. No pass of work checked these written proofs: the constructor's F.0(iv) and the blind's (T0e) were sketches or outlines.
+  - The new § mark in the statement of Lemma 8.10 (S2) matches "These steps are marked §".
+- **F5 and R3 (Wang).**
+  - Open problem 3 and the new paragraph after Theorem G (S5/O2) are correct. Wang's Theorem 2.2.6 requires a strongly connected graph and gives exactly the paper's strong form, with $O_v\cap E_v\ne\emptyset$ for every $v$.
+  - Intersecting with a disc $B$ such that $S_e(\overline B)\subset B$ keeps the inclusions, the disjointness, and $O_v\cap E_v\ne\emptyset$, because $E_v\subset B$.
+  - `\bibitem{Wan97}` is correct, and it renders as [27].
+- **F6 and R2 (open problem 2).** The merge uses R2's $\pm\mathrm{id}$, which is the exact exception and better than my "identity".
+  - Remark 9.10 is correct: $K,\bar K,C,\bar C$ are odd, so the twists are $\pm1$ on $V=\C$.
+  - Every $\R$-linear $\ell:\C\to\R$ is $\Real(\bar\alpha\,\cdot)$, and $\Real(\bar\alpha k)\in\cK$.
+  - The proofs of Theorems E and F are written for every admissible kernel (lines 891 and 1029).
+  - Unboundedness then follows by Cotlar, Lemma 8.4(b) or 9.1(d), and the comparability argument of Lemma 2.4(d).
+  - The §1.4 sentence and the open problem now agree with the remark.
+- **F7 with S1 (Theorem G, Step 2).** Correct and complete.
+  - Under the stationary measure on $\hat X$, the forward Markov property gives the per-block bound $p_*$.
+  - Bayes' rule, $\PP(A\mid X_0=v_0)\le\PP(A)/\pi_{v_0}$, gives (c) with $\eps(S)/\min_v\pi_v$.
+  - The choice $\eps(S_0)<\min_v\pi_v/2$ is exactly what Lemma 9.5(d) needs: conditional probability below $1/2$ for $s_0>S_0$. $L_\eta$ stays uniform.
+- **F8 (§7.1)** is verbatim.
+
+### Audit 2's other changes, and the adopted optional items
+
+No new error, apart from C1.
+- R1 with its example: $T_K$ is bounded on $E_\omega=[0,\frac12]\cup([\frac12,1]+\frac i4)$, and (F1)–(F2) hold.
+- O1 (the [CU15, Theorem 4.1] credit for C(a), applied to the real kernel $\Real(e^{i\beta}K)$ at the fixed point $x_1\in O$ of $T_4$) is accurate.
+- O3 (Lemma 9.2 for a constant environment under the OSC, via Schief) is accurate.
+
+### Build and formalities
+
+- Clean rebuild in `/tmp/audit1v2r1_build`: 4 passes, all exit 0, 0 LaTeX warnings, no undefined references or citations, 33 pages.
+- One overfull 3.1pt hbox (lines 973–974, unchanged from the draft) and one underfull vbox on p. 28 (cosmetic).
+- The PDF text is identical to that of the committed `main.pdf`. Every label keeps its draft number; the only new label is `rem:pmid` = Remark 9.10.
+- Author line and `pdfauthor`: "Curated by Paata Ivanisvili" (also in `pdfinfo`).
+- The acknowledgment is exactly "This work was done with Grok Bot and Cursor agents."
+- No company or product names, e-mail addresses, URLs, `\email`, `\address` or `\thanks` appear beyond the mandated acknowledgment.
+
+### Optional (not required)
+
+Remark 9.10 is titled "[patterns without rotations]", but its hypothesis $L^a_j=\pm\mathrm{id}$ also allows the half-turn $-\mathrm{id}$, so the title understates its scope. A title such as "[linear parts $\pm\mathrm{id}$]" would fit.

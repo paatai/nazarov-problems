@@ -1494,6 +1494,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   SOSC); F6 rotation-free Moran sets already get the whole span; F8 §7.1 'first part' of Thm A. Revision 1 sent to the v2 writer (bc-160f7ea4…).
   Revision 1 done (16:55 PT; 33 pp.; md5 a00ba68e… / 1efab8b7…): all required fixes (merged: abstract touching clause F1+R1; last verification item
   F4+R4; open problem 2 per R2 '±id'; F7 plus S1's choice of S₀). Source committed (PDF held back); confirmation requests sent to both v2 auditors.
+  Audit 1 confirmation (17:01 PT): FAIL on one wording fix only (line 217: 'which gives the divergence almost everywhere in Theorem C(a) only for finite G;'
+  → 'which gives the unboundedness; it checked the divergence almost everywhere in Theorem C(a) only for finite G, where it follows from the fixed-point
+  criterion;'); F1–F8 and merges correct; Thm G proof complete. Revision 2 (this one line) to follow after audit 2's confirmation.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
