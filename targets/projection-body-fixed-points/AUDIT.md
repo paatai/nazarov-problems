@@ -276,3 +276,16 @@ classical; its uniformity in n is elementary). Required in the paper (version 4)
 (true index bounds 4 / 6 / 3; cite Lemma PiPn and Prop. Pnsystem directly; a verifier for N ≥ 10 or the all-n argument for N ≥ 9; wording). **N108 stays
 PARTIAL (stronger).** Open: infinitely many atoms; Lemma S (strictly convex zonoids of revolution); strictly convex fixed points in general; dimensions d ≥ 4.
 Paper 94 version 4 writer launched.
+
+## Seventh pass (constructor G, finished 2026-12-10 06:13 PT; `constructor_G.md`, 446 lines, md5 6db06694c28daf51661b19527a797eee) — UNAUDITED; no audit commissioned
+Task: Lemma S (strictly convex zonoids of revolution with ΠZ = diag(a,a,b)Z are ellipsoids), via the reverse Jensen inequality S* or monotonicity. **Lemma S is not
+proved; no positive nonconstant solution found.** Claimed [proved]: G0 (differentiated equation); **G1 (reflection at the self-dual point: a C¹ solution of (E) on
+[0, ½] with U(½), W(½) > 0 that is monotone on [0, ½] is ψ ≡ 1)** — localizes the earlier 'monotone ψ ⟹ ball' (Cor. 5.2) to [0, ½]; G1.1 (a positive nonconstant
+solution has ψ′ of both signs in (0, ½)); G1.2 (geometric form, L^p density, p > 2); **G2 (non-nesting, every d ≥ 3: two solutions of ΠK = TK (same T) or of Π²K = cK
+(same c) are never nested unless equal; also for sub/super-solutions)** with corollaries G2.1 (John/Löwner and prism volume bounds for Π²K = cK in ℝ³) and G2.2 (a
+strictly convex solution crosses B³, the cylinder C*, the cube [−π/4, π/4]³; π/4 < ∫ψ < π/2); G3 (single-critical-point counterexamples: unimodal with peak in
+(0, ½) and ψ(0) < 1, or U-shaped with bottom in (0, ½) and ψ(0) > 1); G4 (exact Minkowski identity, known in substance). [numerical] G1.3: the sign-changing solution
+S₁ is decreasing on [0, ½] but U(½) < 0, so positivity is needed in G1. Failed routes listed (§5). Missing lemma: every positive solution of (E) is monotone on [0, ½]
+(equivalent to Lemma S in the L^p class).
+Coordinator's decision (2026-12-10 06:15 PT, owner directive: compute on main results): the results are modest and do not change the status of N108 (PARTIAL
+(stronger)); recorded unaudited, no audit commissioned now (to be revisited only if capacity frees, G2 first).

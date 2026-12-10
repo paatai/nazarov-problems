@@ -1868,6 +1868,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   not applicable; ε(400) = 0.0147); §8 correct; references verified.
   N178 paper v3 audit 1 (06:09 PT): PASS WITH FIXES (R1 Prop. 8.12 coefficients; R2 0.2171; R3 † on Lemmas 8.11, 8.16 and ε(γ), §1.9 sentences; R4 κ; R5 m9 not
   made). Revision 1 by the coordinator (06:10 PT; 14 replacements merging both; 31 pp.; md5 ec2d44e6… / 8b65e9ff…; clean build); confirmations requested.
+- N108 constructor G done (06:13 PT): Lemma S NOT proved; modest results (G1: monotone on [0, ½] ⟹ ψ ≡ 1; G2: non-nesting of solutions of ΠK = TK / Π²K = cK in every
+  d ≥ 3; G3 shape of simplest counterexamples). Recorded unaudited; no audit commissioned (owner directive; revisit G2 only if capacity frees).
 - N178 constructor D done (05:56 PT): the coordinator's target (γ^{1/4} for all data) was false — the first pass's Theorem A1 gives β ≥ 1/2; proved: data in a fixed
   ball keep the radial order γ^{1/4} (Thm D1, Cor. D1′), and **‖P_t‖_{1→∞} ≤ Cγ^{3/4} for all data, t ≥ 2 (Thm D2)** ⟹ 1/2 ≤ β_2 ≤ 3/4 (source: ≤ Cγ); missing lemma
   (M2D) for γ^{1/2}log γ. Hostile D (bc-905b056c…) and blind D (bc-384c6422…; level 1, R1–R5) launched (06:00 PT).
