@@ -1,0 +1,52 @@
+
+=== beta=0.5, delta=0.25, a=1.160917, b=0.232291, I=(-0.4, 5.6) ===
+(1) F at atoms q_sigma: [-4.3140830754274083e-32, 2.545153606538591e-18, -2.5451536065388867e-18]
+    atoms of I: [0.   1.25 1.75 3.   4.25 4.75] weights: [1.160917 0.232291 0.232291 1.160917 0.232291 0.232291] mass m = 3.250998
+(2) max over grid of G'' = -6.1959e-01 (must be < 0); max rel. diff from -beta*sum_ext = 1.5e-06 (exact lattice sum; finite-difference step 1e-3)
+(3) |grad Phi| (positions) = 2.84e-10 ;  Hessian eigenvalues: [0.2592 0.318  0.4613 0.4634 1.1008 1.3255]
+(4) min over 60 order-preserving competitors of Phi(mu_1)-Phi(nu_I) = 2.1559e-02 (must be >= 0); paths with a negative second difference: 0
+    min_y Phi(m delta_y) - Phi(nu_I) = 8.9705e+00 (must be >= 0)
+(5) split atom at 0.000, eps=1e-02: dPhi = -9.5239e-02, predicted -9.5299e-02, ratio 0.9994
+(5) split atom at 0.000, eps=1e-03: dPhi = -3.0136e-02, predicted -3.0136e-02, ratio 1.0000
+(5) split atom at 0.000, eps=1e-04: dPhi = -9.5299e-03, predicted -9.5299e-03, ratio 1.0000
+(6) atom 0.000: V0(t-h)-V0(t)=2.3213e-01, V0(t+h)-V0(t)=2.3213e-01, w h^(1-b)/(1-b)=2.3218e-01 (h=1e-02)
+(6) atom 0.000: V0(t-h)-V0(t)=2.3218e-02, V0(t+h)-V0(t)=2.3218e-02, w h^(1-b)/(1-b)=2.3218e-02 (h=1e-04)
+(6) atom 1.250: V0(t-h)-V0(t)=4.6375e-02, V0(t+h)-V0(t)=4.6375e-02, w h^(1-b)/(1-b)=4.6458e-02 (h=1e-02)
+(6) atom 1.250: V0(t-h)-V0(t)=4.6458e-03, V0(t+h)-V0(t)=4.6458e-03, w h^(1-b)/(1-b)=4.6458e-03 (h=1e-04)
+(6) atom 1.750: V0(t-h)-V0(t)=4.6375e-02, V0(t+h)-V0(t)=4.6375e-02, w h^(1-b)/(1-b)=4.6458e-02 (h=1e-02)
+(6) atom 1.750: V0(t-h)-V0(t)=4.6458e-03, V0(t+h)-V0(t)=4.6458e-03, w h^(1-b)/(1-b)=4.6458e-03 (h=1e-04)
+
+=== beta=0.3, delta=0.25, a=0.947182, b=0.208057, I=(-0.4, 5.6) ===
+(1) F at atoms q_sigma: [-3.697785493223493e-32, -2.0948269269347505e-18, 2.0948269269345533e-18]
+    atoms of I: [0.   1.25 1.75 3.   4.25 4.75] weights: [0.947182 0.208057 0.208057 0.947182 0.208057 0.208057] mass m = 2.726593
+(2) max over grid of G'' = -6.5052e-01 (must be < 0); max rel. diff from -beta*sum_ext = 9.1e-07 (exact lattice sum; finite-difference step 1e-3)
+(3) |grad Phi| (positions) = 9.77e-11 ;  Hessian eigenvalues: [0.1962 0.2206 0.2787 0.2794 0.7878 0.9058]
+(4) min over 60 order-preserving competitors of Phi(mu_1)-Phi(nu_I) = 0.0000e+00 (must be >= 0); paths with a negative second difference: 0
+    min_y Phi(m delta_y) - Phi(nu_I) = 4.7480e+00 (must be >= 0)
+(5) split atom at 0.000, eps=1e-02: dPhi = -2.0680e-02, predicted -2.0722e-02, ratio 0.9980
+(5) split atom at 0.000, eps=1e-03: dPhi = -4.1341e-03, predicted -4.1346e-03, ratio 0.9999
+(5) split atom at 0.000, eps=1e-04: dPhi = -8.2495e-04, predicted -8.2495e-04, ratio 1.0000
+(6) atom 0.000: V0(t-h)-V0(t)=5.3824e-02, V0(t+h)-V0(t)=5.3824e-02, w h^(1-b)/(1-b)=5.3869e-02 (h=1e-02)
+(6) atom 0.000: V0(t-h)-V0(t)=2.1445e-03, V0(t+h)-V0(t)=2.1445e-03, w h^(1-b)/(1-b)=2.1445e-03 (h=1e-04)
+(6) atom 1.250: V0(t-h)-V0(t)=1.1773e-02, V0(t+h)-V0(t)=1.1773e-02, w h^(1-b)/(1-b)=1.1833e-02 (h=1e-02)
+(6) atom 1.250: V0(t-h)-V0(t)=4.7106e-04, V0(t+h)-V0(t)=4.7106e-04, w h^(1-b)/(1-b)=4.7107e-04 (h=1e-04)
+(6) atom 1.750: V0(t-h)-V0(t)=1.1773e-02, V0(t+h)-V0(t)=1.1773e-02, w h^(1-b)/(1-b)=1.1833e-02 (h=1e-02)
+(6) atom 1.750: V0(t-h)-V0(t)=4.7106e-04, V0(t+h)-V0(t)=4.7106e-04, w h^(1-b)/(1-b)=4.7107e-04 (h=1e-04)
+
+=== beta=0.8, delta=0.25, a=1.529775, b=0.263373, I=(-0.4, 5.6) ===
+(1) F at atoms q_sigma: [0.0, 1.587557764927189e-17, -1.587557764927194e-17]
+    atoms of I: [0.   1.25 1.75 3.   4.25 4.75] weights: [1.529775 0.263373 0.263373 1.529775 0.263373 0.263373] mass m = 4.113042
+(2) max over grid of G'' = -5.5795e-01 (must be < 0); max rel. diff from -beta*sum_ext = 2.4e-06 (exact lattice sum; finite-difference step 1e-3)
+(3) |grad Phi| (positions) = 8.53e-10 ;  Hessian eigenvalues: [0.3616 0.5038 0.8758 0.8842 1.7171 2.1376]
+(4) min over 60 order-preserving competitors of Phi(mu_1)-Phi(nu_I) = 2.5568e-02 (must be >= 0); paths with a negative second difference: 0
+    min_y Phi(m delta_y) - Phi(nu_I) = 3.2139e+01 (must be >= 0)
+(5) split atom at 0.000, eps=1e-02: dPhi = -1.3376e+00, predicted -1.3377e+00, ratio 0.9999
+(5) split atom at 0.000, eps=1e-03: dPhi = -8.4405e-01, predicted -8.4406e-01, ratio 1.0000
+(5) split atom at 0.000, eps=1e-04: dPhi = -5.3256e-01, predicted -5.3256e-01, ratio 1.0000
+(6) atom 0.000: V0(t-h)-V0(t)=3.0450e+00, V0(t+h)-V0(t)=3.0450e+00, w h^(1-b)/(1-b)=3.0451e+00 (h=1e-02)
+(6) atom 0.000: V0(t-h)-V0(t)=1.2123e+00, V0(t+h)-V0(t)=1.2123e+00, w h^(1-b)/(1-b)=1.2123e+00 (h=1e-04)
+(6) atom 1.250: V0(t-h)-V0(t)=5.2412e-01, V0(t+h)-V0(t)=5.2412e-01, w h^(1-b)/(1-b)=5.2425e-01 (h=1e-02)
+(6) atom 1.250: V0(t-h)-V0(t)=2.0871e-01, V0(t+h)-V0(t)=2.0871e-01, w h^(1-b)/(1-b)=2.0871e-01 (h=1e-04)
+(6) atom 1.750: V0(t-h)-V0(t)=5.2412e-01, V0(t+h)-V0(t)=5.2412e-01, w h^(1-b)/(1-b)=5.2425e-01 (h=1e-02)
+(6) atom 1.750: V0(t-h)-V0(t)=2.0871e-01, V0(t+h)-V0(t)=2.0871e-01, w h^(1-b)/(1-b)=2.0871e-01 (h=1e-04)
+DONE

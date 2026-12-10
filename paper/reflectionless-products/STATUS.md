@@ -1,3 +1,96 @@
+## Version 5: written, not yet audited (2026-12-10 15:20 UTC)
+
+- Written by the paper writer from the fifth-pass sources below; **not audited**.
+- Files: `main.tex` md5 `94ddd4f2b53b4027f819c5527d6f0e6b` (348,124 bytes); `main.pdf` md5 `6dfbc779aa7ffa6d0623aa6afa003b85` (899,572 bytes), **65 pp.**
+  (pdfinfo; v4: 57 pp.). Build: four pdflatex passes in a fresh `/tmp/v5build`, only `main.pdf` copied back: 0 errors, 0 warnings, 0 overfull or
+  underfull boxes, no undefined references, no '??'.
+- Title unchanged: 'Reflectionless measures for Riesz transforms of codimension smaller than one: product measures and concentric spheres' (all new
+  results concern product measures, so the title stays accurate).
+- Formalities: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}`, acknowledgment sentence once; no other
+  company/product/tool names, e-mails, affiliations; the only URLs are `doi.org` links of DOIs (as in v4).
+
+### Sources (read only)
+
+| file (`targets/reflectionless-products/`) | md5 |
+|---|---|
+| `constructor_E.md` | `c25d0d56cb0ed7d8960d0cab63dce48b` |
+| `audit_hostile_E.md` (VALID WITH FIXES, m1–m6) | `21c001289ef6220cd06dbbfd1f506335` |
+| `blind_statements_E.md` | `b0601caa75bb293e70ef289056bc4240` |
+| `blind_reconstruction_E.md` | `d35f77721e0f7da94ad8de7a103f240f` |
+| `AUDIT.md` (coordinator) | `548d1ddac4d1172f9f113e191968fbff` |
+| `targets/ROLES.md` | `75d172d33b685f923181b853a76e43d5` |
+
+### Name map (constructor → paper)
+
+| constructor | paper | marker |
+|---|---|---|
+| Theorem MP (blind's stronger form: max at every point of supp ν ∩ I) | Theorem MP (`thm:MP`), proof §12.1 | verified by both |
+| Lemma 3.1 / blind Remark 2 (cusp) | Lemma 12.3 (`lem:cusp`) | both |
+| Theorem AC0 | Theorem AC (`thm:AC`) | both; "W_ν = c everywhere on J" (blind only) is Remark `rem:AC`, † |
+| Theorem S (structure) + Prop. E + blind (c′) | Theorem R (`thm:R`) (renamed: "Theorem S" is taken by self-similar measures) | both |
+| Corollary W′ (with zero measure, m5) | Corollary W′ (`cor:Wp`) | both |
+| FS (prob:full under (H1), Ā Lebesgue-null) | Corollary M′ (`cor:Mp`) | both |
+| HL″ | Theorem V′ (`thm:Vp`) | both |
+| G′ | Theorem X′ (`thm:Xp`) | both; inherits † of X(ii) bounded components and X(iii) (m4) |
+| T′ ("from the side of the support", m3) | Corollary T′ (`cor:Tp`) | † inherited from Lemma `lem:dirichlet`(c) (m4) |
+| Proposition TH | Proposition `prop:TH` | † (hostile only) |
+| Corollary AC1 | Corollary `cor:AC1` | † (hostile only) |
+| §5.1 fat-set statement | Proposition `prop:FAT` | † (coordinator lists it in neither group) |
+| MP uniqueness | Remark `rem:MP`(b) | † (hostile only) |
+| monotone minimality, physical reading, credits | Remark `rem:MP`(c),(d),(e) | both / m6 |
+| §6 numerics, hostile and blind checks | Remark `rem:AFnum`, item (p) of §13.3 | [numerical] |
+
+### Changes from version 4
+
+1. New §1.7 "Atom-free intervals" (statements MP, AC, R, W′, M′, V′, X′, T′; summary of TH/AC1; (AC-atom) as the remaining question) and new
+   Section 12 "Atom-free intervals" with full proofs (MP Steps 1–5 by quantile interpolation + Frostman; cusp lemma; AC; R; FAT †; W′, M′, V′, X′, T′;
+   TH †, AC1 †; Remark `rem:AFnum`).
+2. Superseded v4 text revised: end of §1.6 (absolute-continuity paragraph); Remark `rem:M`(b); Remark `rem:V`(a) (points to V′); Remark `rem:T`(b)
+   (T′); §13 intro (prob:full status); after Problem `prob:full`: status under (H1) and the v4 "missing statement" rewritten as (AC-atom), with
+   hostile m1 (strict minima dense in Ā∩J, not J) and m2 (example rebuilt with Λ(x) = |K∩(−∞,x]| for a fat Cantor set K); answer to Problem
+   `prob:halfline` (V′, X′); paragraph after Lemma `lem:gap` (T′); growth paragraph (X′).
+3. Abstract (tail rewritten: absolute continuity on atom-free slabs, maximum principle, V′/X′/M′ consequences, open questions now "weighted hyperplane
+   in the interior of the support" and the local integrability assumption); keywords (+ maximum principle, displacement convexity); §1.8 Method
+   (new paragraph with m6 credits and novelty: "ingredients known; application new as far as we can tell"); §1.9 Scope; §1.10 Verification ("five
+   passes", new paragraph "Results added in version 5", markers extended to versions 4 and 5); §1.11 Organization; §13.3 intro and new item (p).
+4. Bibliography: + [BHS], [CCH], [CFP], [CSW], [DOSW], [Mc], [ST].
+
+### Code added (`code/`, byte-for-byte copies; 74 files in `code/`, largest new file 7,845 bytes)
+
+| file | md5 | origin | rerun (1 thread, fresh `/tmp/v5time`, wall) |
+|---|---|---|---|
+| `periodic_gap.py` | `6abf72819d337fa2699b807a181b7f8b` | `code_E/` (constructor) | 20.9 s |
+| `periodic_gap_output.txt` | `d3a8616c35feba5fcc141e2f80504ac3` | `code_E/` | rerun differs only in residual columns (≤ 1e-13 level) |
+| `extrapolate.py` | `99dc115e8684e8a508b43e56834fc39c` | `code_E/` | < 0.1 s |
+| `extrapolate_output.txt` | `8130ff51ed76908a1326872edcf27aae` | `code_E/` | identical |
+| `gap_vs_weight.py` | `52df6cb82f119e4bc5a9dd848a240464` | `code_E/` | 15.0 s |
+| `gap_vs_weight_output.txt` | `22017c0993e12d98f686a4d29389955e` | `code_E/` | differs only in residual column (≤ 4e-14) |
+| `test_energy_discrete.py` | `abeae9cc58fbb1af78704f8a5d9868ac` | `code_hostile_E/` (adversarial audit) | 48.7 s |
+| `test_energy_discrete_output.txt` | `b53e7bcb288b50aa45cc97c55d413c05` | `code_hostile_E/` | identical except a trailing line `DONE` in the stored file |
+| `check_periodic_gap.py` | `d8c891cb82c7474af9703973c15e5583` | `code_hostile_E/` | 9.0 s |
+| `check_periodic_gap_output.txt` | `2a4c9cf64d319decad881d64f890320e` | `code_hostile_E/` | identical |
+| `check_thmJ_V.py` | `8f7979bdaa54e53cc8111c53f8a5e7ea` | `code_blind_E/` (blind reconstruction) | 2.8 s |
+| `check_thmJ_V_output.txt` | `b46ac4196019da761abefac0a1ed46c0` | `code_blind_E/check_thmJ_V.out` (renamed) | identical |
+
+`extrapolate.py` reads `periodic_gap_output.txt` from the working directory; `gap_vs_weight.py` imports `periodic_gap`. Not copied:
+`code_hostile_E/debug_convexity.py` (debugging only). No new computations.
+
+### Items for the auditors
+
+1. Proof of Theorem MP, Step 4 (monotone convergence for the right derivative; the change of variables g̃ = g∘F₀) and Step 5 (closedness gives the
+   blind's every-point form directly, instead of the blind's localization). Remark `rem:MP`(b) was corrected by the writer: Φ is not concave along
+   linear interpolation (the kernel −|x|^{1−β} is conditionally positive definite); the text now only says the reflectionless condition is a
+   first-order condition for transport.
+2. Lemma `lem:cusp` is stated with o(|t−p|) (dominated convergence; the blind wrote O(|t−p|), the constructor o(r^{1−β})).
+3. Proof of Corollary T′: the argument that (b, b+δ′) ⊂ supp ν was rewritten by the writer (two gap points x′ < x with support between them).
+4. Theorem X′ proof relies on the constructor/audit claim that absolute continuity enters the proofs of X, Y, AH(a), Z(i) only at the start of X(ii)
+   and through Theorem V (n = 0); the converse directions use that m₁|supp ≪ ν implies no interior atom (via Theorem R(d)).
+5. Bibliographic details not checked by the writer: [BHS, Theorem 4.4.8] (quoted from the hostile audit); [ST] (from memory); [La] cited without
+   a chapter. [Mc], [CFP], [CCH] (Remark 3.4), [CSW], [DOSW] checked against publisher/arXiv metadata.
+6. Marker decisions: Proposition `prop:FAT` marked † (listed in neither verified group); Remark `rem:AC` † (blind only); uniqueness in
+   `rem:MP`(b) † (hostile only); no ‡ was needed in the v5 material.
+7. Remark `rem:AFnum` and item (p) quote only numbers present in the stored outputs.
+
 ## Version 4: FINAL (2026-12-10 14:00 UTC) — both v4 auditors confirmed revision 1 (PASS, PASS)
 
 Audit 1 confirmation (`AUDIT_paper_1_v4.md`): PASS — the 11 replacements applied to the audited source reproduce `main.tex` byte for byte; the two other changes

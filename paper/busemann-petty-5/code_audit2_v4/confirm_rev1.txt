@@ -1,0 +1,20 @@
+main.tex md5 c1c14d99784884c5e6d1a36a5f6b6eda (expected c1c14d99784884c5e6d1a36a5f6b6eda)
+main.pdf md5 6709cbc4092937bf2e577fa73c372658 (expected 6709cbc4092937bf2e577fa73c372658)
+audited source md5 e6e9db53a299e2647c5aa483623dec59 (expected e6e9db53a299e2647c5aa483623dec59)
+  abstract, linear map (audit 1 R3): Old in db560640 1x, New in revision 1 1x, Old left in revision 1 0x
+  abstract, R^4 sentence (audit 2 fix 2): Old in db560640 1x, New in revision 1 1x, Old left in revision 1 0x
+  introduction (audit 2 fix 3 = audit 1 R5): Old in db560640 1x, New in revision 1 1x, Old left in revision 1 0x
+  Remark 7.14, windows (audit 1 R2): Old in db560640 1x, New in revision 1 1x, Old left in revision 1 0x
+  Remark 7.14, polar normal (audit 1 R1): Old in db560640 1x, New in revision 1 1x, Old left in revision 1 0x
+  Section 8.9, polygons (audit 2 fix 1 merged with audit 1 R7): Old in db560640 1x, New in revision 1 1x, Old left in revision 1 0x
+  Section 9, normalization (audit 1 R6): Old in db560640 1x, New in revision 1 1x, Old left in revision 1 0x
+db560640 + 7 replacements == revision 1 byte for byte: True
+fresh build in /tmp/bp5_audit2_v4_rev1_dregpb_t: errors 0, 'Warning' 0, 'warning' lines ['Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)'], overfull 0, underfull 0, 'undefined' 0, pages 39
+'??' in fresh text: 0 ; text of fresh PDF == text of working-tree main.pdf: True ; fresh PDF bytes 669417 working-tree bytes 669417
+  probe 'after a linear map that takes the ellipsoid to the ball' in fresh PDF text: True
+  probe 'near whose mirror images the support' in fresh PDF text: True
+  probe 'excludes an interior accumulation point' in fresh PDF text: True
+  probe 'about a and about' in fresh PDF text: True
+  probe 'At the polar normal' in fresh PDF text: True
+  probe 'For 299 random convex polygons' in fresh PDF text: True
+  probe 'after the normalization R = Z = 1' in fresh PDF text: True

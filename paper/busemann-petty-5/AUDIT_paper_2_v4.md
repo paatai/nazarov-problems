@@ -158,3 +158,48 @@ Each Old string is checked unique, and the copy with these applied builds cleanl
      undefined references, no "??", 39 pages. The text is identical to the working-tree `main.pdf`.
    - `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor` are correct. The acknowledgment sentence appears
      exactly once. There are no other company names, e-mail addresses, affiliations, or URLs other than DOIs.
+
+---
+
+## Confirmation of revision 1
+
+**Verdict: PASS.** Revision 1 (commit `845004c2`) is confirmed. `main.tex` md5 is `c1c14d99784884c5e6d1a36a5f6b6eda`, and the
+working-tree `main.pdf` md5 is `6709cbc4092937bf2e577fa73c372658` (39 pages). Script and output:
+`code_audit2_v4/confirm_rev1.py` and `confirm_rev1.txt`. Git was used read-only (`git show`, `git diff`).
+
+**(a) My fixes are in place.**
+- Fix 2 (abstract) is applied verbatim.
+- Fix 3 (introduction) is applied in substance: "excludes an interior accumulation point $a$ if $h$ is twice continuously
+  differentiable near $a$ and near $\frac\pi2-a$". This is exactly the hypothesis of Proposition 7.15(a).
+- Fix 1 (§8.9) is applied in substance. The merged sentence matches `code/test_D1.txt` (md5 `6c408717…`, unchanged), which
+  reports 5980 tests, and the replay in `check_testD1_counts.txt`:
+  - 299 polygons were tested and 1 of 300 samples was skipped, so 299 × 20 = 5980 arcs;
+  - the tested polygons are convex hulls of 6 to 59 random points (`rng.integers(6, 60)`) and have 5 to 37 vertices;
+  - the skipped sample failed `min(c) <= 0` in `body()`, that is, its hull did not contain the origin in its interior;
+  - the histogram 60/796/4380/703/41 is unchanged.
+
+**(b) The other changes are correct.**
+- **Remark 7.14, "At the polar normal".** In the write-up (`constructor_D.md` §3), the resolvents
+  $\prod_j(x\partial_x+c_j)^{-1}$ and the partial fractions of $z^i/P_k(z)$ invert (E1),
+  $W_p=P_k(0)P_k(x\partial_x)^{-1}G_e$. This is the Fuchsian end, on the support side at the polar normal. The equatorial
+  normal is the regular end (E2). So "equatorial" was wrong and "polar" is right.
+- **Remark 7.14, windows about $a$ and about $\frac\pi2-a$.** The write-up sets $F=\max(F_a,F_b)$ (my S4 in substance).
+- **Abstract, "after a linear map that takes the ellipsoid to the ball … with that of the ball".** The pairing
+  $a\leftrightarrow\frac\pi2-a$ and the flatness $h-1=O(|\gamma-a|^{k+1})$ hold for the normalized body
+  ($R=Z=1$, Corollary 7.6(b)). Before normalization the paired point is not the mirror image in the bisector, so the
+  correction is genuine.
+- **§9, "or, after the normalization $R=Z=1$, at points near which, or near whose mirror images, …".** This is the
+  contrapositive of Proposition 7.15(a) for the normalized body, combined with Theorem G. It is correct.
+
+**(c) Nothing else changed.**
+- The seven replacements listed in `STATUS.md` ("Version 4, revision 1") each occur exactly once in the audited source.
+  Applied to `db560640`, they reproduce the revision 1 `main.tex` byte for byte: 5 lines and 15 word-level changes, all
+  accounted for.
+- `code/` is unchanged between the two commits.
+
+**(d) Fresh build.** Four pdflatex passes in a fresh `/tmp` directory give:
+- 39 pages, 0 errors and 0 warnings (the only log line containing "warning" is the `infwarerr` package banner);
+- 0 overfull and 0 underfull boxes, no undefined references, and no "??";
+- a PDF whose `pdftotext` output is identical to that of the working-tree `main.pdf`, with the same size (669,417 bytes).
+
+All seven new phrases appear in the PDF text.

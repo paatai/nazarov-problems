@@ -1,0 +1,13 @@
+main.tex md5 192361144ae937205873ca1946e4f400
+R1a: Old occurs 1 time(s); New occurs 0 time(s) before patching
+R1b: Old occurs 1 time(s); New occurs 0 time(s) before patching
+R2: Old occurs 1 time(s); New occurs 0 time(s) before patching
+R3: Old occurs 1 time(s); New occurs 0 time(s) before patching
+R4: Old occurs 1 time(s); New occurs 0 time(s) before patching
+R5: Old occurs 1 time(s); New occurs 0 time(s) before patching
+patched copy: /tmp/chemo_a2v4_fixed_61btb_5j md5 47bc6171e763a4dc29192189c70a2edd
+pass 1: exit 0
+pass 2: exit 0
+pass 3: exit 0
+pass 4: exit 0
+errors 0, warnings 0, over/underfull boxes 0, 'undefined' 0, '??' in text 0, pages 36

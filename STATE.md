@@ -1899,6 +1899,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Hostile E (06:47 PT): VALID WITH FIXES (m1–m6 minor; credit Carrillo–Chipot–Huang, Riesz equilibrium theory, Jaye–Nazarov II §9.1); application NEW AFAWCT.
   Blind E (06:57 PT): R1–R4 proved (R1, R3(c), R4(ii) stronger: prob:full when Ā Lebesgue-null), R5 not reconstructed (AC1 one-pass †). **VERIFIED → N060
   fifth pass** (06:59 PT); N060 PARTIAL (stronger); AUDIT, NOTE, YAML, sheet (17), README updated; paper v5 writer launched (07:01 PT, bc-e539980e…).
+  N060 paper v5 writer done (07:18 PT): 65 pp. (v4: 57); title unchanged; new §1.7 and Section 12 (Theorems MP, AC0, R (= constructor's S), W′, prob:full for
+  Lebesgue-null closure of atoms, HL″, X′, T′; † on TH, AC1, FAT; m1–m6 applied; 7 new references); md5 94ddd4f2… / 6dfbc779…; clean build. Flags: [BHS 4.4.8],
+  [ST], [La] unchecked; Theorem X′'s reliance on where absolute continuity enters. Source + STATUS + code committed (PDF held back); two v5 audits launched.
 - N213 constructor C done (06:17 PT): prob:L1 at p = 4 NOT proved; modest results (L⁴ identity, antipodal reformulation, flat case for every p > 2, prob:sym ⟸
   weighted Bernstein); missing lemma (AML₄). Recorded unaudited; no audit commissioned.
 - N108 constructor G done (06:13 PT): Lemma S NOT proved; modest results (G1: monotone on [0, ½] ⟹ ψ ≡ 1; G2: non-nesting of solutions of ΠK = TK / Π²K = cK in every
@@ -1913,6 +1916,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Cγ^{3/4}; far field from the blind), Cor. M (exponent in [½, ¾])); Problem 12.7 (exact exponent); Remark 12.8 ((M2D) false); md5 19236114… / 586945d6…; clean
   build. Flags: Theorem L uses Lemma 8.16 (†) as A(γ) ≤ Cγ^{1/2}; [Ga], [PR] from memory. Source + STATUS + code committed (PDF held back; d8871b2b); two v4
   audits launched: auditor 1 bc-7d96a1d8… (mathematics; decide the Lemma 8.16 dependence), auditor 2 bc-a9f9f518… (consistency, credits, literature, code).
+  N178 paper v4 audit 2 (07:18 PT): PASS WITH FIXES (R1a abstract 'For γ ≥ 100'; R1b '{|x| ≤ ϱ}'; R2 Lemma 9.1 remark; R3–R5 wording); [Ga], [PR] correct.
+  Awaiting audit 1.
 - N205 paper v2 writer done (05:55 PT): 21 pp. (v1: 14); title 'On the sharp constant in the L^p Poincaré inequality on the Hamming cube and in Gauss space for
   1<p<2'; new §8 (Ehrhard reduction credited as known, sketch; Theorem G 1D gain 1 − c(2−p), c = 0.011; Corollary H all n; affine bound 0.044δ; p₀ = 2 − 10⁻⁶
   only in a † remark); Problem 9.1 (Gaussian threshold ≈ 1.1156); md5 51b522e5… / bf09a363…; clean build. Flags: Prop. 8.11 (constant combination) ‡; the level-2
@@ -1935,6 +1940,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper 95 v4 audit 2 (07:06 PT): PASS WITH FIXES (3 wording/count: test_D1 299 polygons 5–37 vertices; abstract and intro: C² near a AND near π/2 − a for n = 4);
   §7 mathematics correct. Audit 1 (07:13 PT): PASS WITH FIXES (R1–R7 wording; §7 line by line). Revision 1 by the coordinator (07:15 PT; 7 replacements merging
   both; 39 pp.; md5 c1c14d99… / 6709cbc4…; clean build); confirmations requested.
+  Audit 2 confirmation (07:18 PT): PASS. Awaiting audit 1.
 - N029 constructor C done (05:42 PT): **C^cov_n ≤ 1/κ_n < 2 for every n** (continuous average of maximal centred cubes + ray argument; Whitney discretisation),
   and a dimension-free level-set inequality for M_λ over every symmetric convex body ⟹ **ε*_K(n,p,1) > (p/(2(p−1)))^{1/p} − 1 for 1 < p < 2, all n, all K** (would
   answer Question (a) for p < 2). Coordinator re-derived the ray bound and γ_n(λ). Hostile C (bc-f06536f7…; with a serious novelty search) and blind C
