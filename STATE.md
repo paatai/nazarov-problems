@@ -1508,6 +1508,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Coordinator: weaken line 150 (no new argument S1); label 'new in this form; routine methods'; software names kept. Revision 1 by the v2 writer (resumed).
   Revision 1 of v2 done (18:53 PT): all 16 required fixes (merged), A1 S1–S8 and A2 S2–S4, S6, S8–S10 applied; 20 pp., clean build; main.tex md5 e354fdc7…,
   main.pdf 967bce90…; source + STATUS committed (PDF held back). Confirmation requests sent to both v2 auditors.
+  Audit 2 confirmation of revision 1 (19:07 PT): FAIL on one marker only — line 418 'supremum of Φ is 0 …' must be ∗ (\blindonly: blind B states and checks it),
+  not ‡ (\newinpaper); optional O1 (line 425: 'Let $1\le C<1+1.454\cdot10^{-5}$'). Everything else PASS. Revision 2 after audit 1's confirmation.
 - ad-regular-zbar-kernel (N053): blind C (bc-8ecd2c6f…) produced no file in 3 h → blind C2 (bc-b4d52eea…) launched with separate output files.
 - projection-body-fixed-points (N108) constructor B (bc-c1e62cc3…; launched 16:05 PT): Lemma S (strictly convex zonoids of revolution with ΠZ = diag(a,a,b)Z are
   ellipsoids), then Lemma M (mixed configurations).

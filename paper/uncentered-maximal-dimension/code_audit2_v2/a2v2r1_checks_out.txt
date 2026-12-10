@@ -1,0 +1,14 @@
+== mirror symmetry (line 412)
+  inside w: mirror x1 -> 128 - x1 over all 16384 cells: mean 2.449078e-03, median 3.924370e-04, max 0.234128; mean < 2.45e-3: True, mean >= 2.35e-3: True, mean in [1.15e-3,1.25e-3): False, median < 5e-4: True
+  crossing f: mirror x1 -> 128 - x1 over all 16384 cells: mean 1.196895e-03, median 2.641678e-04, max 0.070795; mean < 2.45e-3: True, mean >= 2.35e-3: False, mean in [1.15e-3,1.25e-3): True, median < 5e-4: True
+== neighbours of the holes (line 410)
+  crossing f: edge neighbours of the holes 0.9855..0.9940, diagonal neighbours 0.9323..0.9523
+  crossing f: edge in [0.985,0.995]: True; diagonal in [0.93,0.96]: True
+== boundary cells (line 418)
+  inside w: 524 cells with a vertex on the boundary; max there 1048575/2^20; all <= 1 - 2^-20: True
+  crossing f: 524 cells with a vertex on the boundary; max there 1048575/2^20; all <= 1 - 2^-20: True
+== (cell of V, vertex on the boundary) pairs: 1044; 65528 - 64484 = 1044; equal: True
+   4 * 32503 = 130012 (paper: 130012)
+== Table 2 row g=10, h=1 (line 480) and the entries 0 (line 489)
+  L values with g=10, h=1: [56, 64, 72, 80]
+  entries with excess below 0.01: 14; largest of them 3.756e-05

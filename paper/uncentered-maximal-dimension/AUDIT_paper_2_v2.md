@@ -484,3 +484,148 @@ minus $|V|$ (floating-point solver output, evidence only; the entries $0$ are be
 - `a2v2_stats.py`: the cell statistics claimed in §5.5. Output: `a2v2_stats_out.txt`.
 - `a2v2_fixes_check.py`: the required fixes as old/new pairs, the uniqueness check, and a fixed copy written to `/tmp`. Output: `a2v2_fixes_check_out.txt`.
 - `rerun_verify_certificate_out.txt`, `rerun_exact_check_out.txt`, `rerun_blind_check_out.txt`, `rerun_twohole_out.txt`: outputs of the paper's code, rerun from copies in `/tmp` (§2.4–2.5).
+
+## Confirmation round (version 2, revision 1)
+
+### Verdict: FAIL (one marker to correct)
+
+All eight of my required fixes are applied correctly. F3–F8 are verbatim. F1 is merged with the other audit's F8, and F2 with the other audit's F3; both merges are equivalent to my texts. The other audit's fixes and the applied suggestions introduce no mathematical or numerical error, and I rechecked every new number exactly. The fresh build is clean and the formalities are in order.
+
+One new error was introduced. The new sentence on the supremum of \(\Phi\) (line 418) carries the marker ‡, which the paper's legend (line 204) defines as "new in this write-up". But the second pass's blind reconstruction states and checks exactly this statement, and the hostile audit does not. By the same legend the marker must therefore be ∗. The fix is a one-macro change (R1 in C.7). I tested that it applies uniquely and that the copy builds cleanly at 20 pages. **With R1 applied, my verdict is PASS.**
+
+### C.1 Files checked
+
+- **`main.tex`:** md5 `e354fdc7669151708dfc4f93cdf39143`, 686 lines, identical to the file in commit `aee23b5f`. Against the audited version 2 (the file at commit `52f3a58d`, md5 `d14b82cdc8ad0a9afdf3181d1fb3ec11`), 32 lines differ, in 30 hunks. Every changed line corresponds to a row of the fix table in `STATUS.md`, and all other lines are identical. The writer worked from my report at md5 `783d200a17031f6d14a99704dccd950a`, which is its final first-round version.
+- **`main.pdf` (working tree):** md5 `967bce901bc7c595017bb08ac63d57a9`, 20 pages, with Author field "Curated by Paata Ivanisvili" in the PDF metadata. For information: the PDF stored in commit `aee23b5f` is a different file (md5 `023a17b6922abe35f8f6ea74c6e34775`), so the revision-1 PDF exists only in the working tree.
+- **Certificate files:** unchanged (md5 `c07bf27255b91bdb29600939e0f7aef1` and `9c9bbc0744f1727c15418dadfee95192`). My first-round exact verification (§2) therefore still applies, and no number in §5.5 that depends on the data has changed.
+
+### C.2 My required fixes F1–F8
+
+| Fix | Place | Status |
+|---|---|---|
+| F1 | Lemma 5.6(b), l. 394, and its proof, l. 399 | Applied, merged with the other audit's F8 (details below). Correct. The proof sentence is my F1b verbatim. |
+| F2 | §5.5 items (2) and (3), ll. 415–416 | Applied at all three places. The paper reads "over the squares of side at least \(1\)" where my text had "over squares"; this is the only difference. |
+| F3 | l. 418 | Applied verbatim. |
+| F4 | l. 150 | Applied verbatim, in the weakened form of the ruling. |
+| F5 | l. 202 | Applied verbatim. |
+| F6 | l. 622 | Applied verbatim. It is followed by the other audit's bounds for \(C_n(\lambda)\), now with their two sources (see C.3). |
+| F7 | l. 423 | Applied verbatim. |
+| F8 | l. 493 | Applied verbatim. |
+
+The merged F1 text states the following:
+
+- the closed cells met by \(Q_\theta\) are the \((m+2)^2\) cells with indices \(-1,\dots,m\) for \(0\le\theta<1\), and those with indices \(-1,\dots,m+1\) for \(\theta=1\);
+- the open cells met have indices \(0,\dots,m-1\) for \(\theta=0\), and \(0,\dots,m\) for \(0<\theta\le1\);
+- membership is constant on \((0,1)\), and for \(\mathcal A=\mathcal Q(V)\) it is constant on \([0,1)\).
+
+This is my F1 together with the other audit's count \((m+2)^2\), which is right: there are \(m+2\) indices in each coordinate.
+
+### C.3 The other audit's fixes and the merged edits
+
+No error is introduced.
+
+- **Its F1 (line 150)** is merged with my F4, and my text is used.
+- **Its F2 (Remark 5.5, l. 381).** "If and only if" is right, as dividing by \(L^k|V|\) shows. "This sufficient condition reads" correctly labels the Bernoulli thresholds. The merge with my S2 ("For an integer \(L>2D\)") reads correctly.
+- **Its F3 (inside counts, l. 415).** I checked each part:
+  - \(130012=4\cdot32503\). Each of the \(32503\) inside-admissible lattice squares of integer side is the square \(Q_1\) of exactly four families, one for each vertex.
+  - \(64484=65528-1044\). Here \(1044\) is the number of pairs (cell of \(V_*\), vertex of that cell on \(\partial V_*\)): \(1020\) on the outer boundary and \(12\) for each hole (my script). These pairs are exactly the families with \(m=0\) that are admissible on \((0,1)\).
+  - For \(m\ge1\), admissibility on \((0,1)\) implies admissibility of \(Q_0\), since \(Q_0\subset Q_\theta\) and the closed cells met are the same. The hostile checker reaches \(\theta=0\) only for families whose half-way square lies in \(V_*\). So "the \(64484\) families with \(m\ge1\) among the former are also tested at \(\theta=0\)" is exact.
+  - "Every other admissible \(Q_0\) is the square \(Q_1\) of the family \(m-1\)" holds because \([0,m]^2\) is the \(\theta=1\) square of \((P,\sigma,m-1)\).
+- **Its F4 (open problem 2, l. 621)** agrees with line 82 and Remark 4.1:
+  - Line 82 cites the centered inequality for \(n=1,2\) and for \(p\) close to \(1\) in every dimension.
+  - Since \(B(n)\ge2^n\), the gain in the bound of [IJN] is at most \(1/((p-1)2^n)\).
+  - Theorem D(c) is non-trivial exactly for \(p<2^{n/2}/(2^{n/2}-1)\).
+- **Its F5 (open problem 3, l. 622)** is merged with my F6:
+  - The lower bound \(\max\{1/(2^{n/2}\lambda),\,1+\frac{1-\lambda}{B_n\lambda}\}\) is Theorem D(d) together with Lerner's bound as quoted at line 150, and the two sources are now named.
+  - The upper bound \((1-9\cdot10^{-6})/\lambda\) for \(\lambda\le\frac34\) is Theorem C(e).
+- **Its F6 (line 202)** is identical to my F5.
+- **Its F7 (abstract, l. 53).** "The one-dimensional value" is defined earlier in the abstract, and the sentence agrees with line 136.
+- **Its F8** is merged into F1 (C.2).
+
+### C.4 The writer's flagged points
+
+1. **The new sentence on the supremum of \(\Phi\) (l. 418).** The statement is correct:
+   - Every certificate has \(\Phi\le0\) on its class.
+   - Squares of side \(s\) inside a cell \(c\) that touch \(\partial V_*\) have \(\Phi=(w_c-1)s^2\to0\).
+   - For inside squares, along any sequence with \(\Phi\to0\) the sides tend to \(0\) while the squares meet \(\partial V_*\). Indeed, the maximum over squares of side at least \(s_0>0\) is negative: it is \(-8.23\cdot10^{-7}\) for side at least \(1\), and at most \(-2^{-20}s_0^2\) for sides in \([s_0,1)\), by Lemma 5.6 and the bound on the boundary cells.
+
+   The marker is wrong. The blind reconstruction has the statement in `blind_reconstruction_B.md`:
+   - lines 87–88 (inside certificate): "The supremum 0 is approached only by squares shrinking to a point";
+   - lines 184–185: "For both stored certificates the overall supremum over admissible squares is 0 and is not attained by any nondegenerate square", with its reasons (the boundary-cell bound and the maxima over side at least \(1\)).
+
+   The hostile audit does not state it. Its note i3 only says that a value \(0\) in the construction's output comes from the degenerate square. By the legend of line 204, the marker must be ∗, which is required change R1.
+2. **"Both certificates are at most \(1-2^{-20}\)" on the cells with a vertex on \(\partial V_*\).** Correct. All \(524\) such cells have value at most \(1048575/2^{20}\) for both certificates (`a2v2r1_checks_out.txt`). The blind reconstruction states it for both certificates (lines 87 and 106), and the hostile audit does not, so ∗ is right. It also settles the squares of side less than \(1\) in both classes. By Lemma 5.6 these reduce to the families with \(m=0\), which have \(\Phi=(c-1)\theta^2\). Here \(c\) is either the value on a cell having the vertex \(P\in\partial V_*\), or \(0\).
+3. **The merged Lemma 5.6(b).** Correct (C.2).
+4. **The labels of the three crossing counts in §5.5(2).** Correct. "\(17941848\) admissible for \(\theta\in(0,1)\), \(18006332\) at \(\theta=1\) and \(17938732\) at \(\theta=0\) with \(m\ge1\)" matches the hostile checker's three counters: the half-way test for \((0,1)\), the \(\theta=1\) test, and the \(\theta=0\) test, which that checker runs only for \(m\ge1\). It also matches my independent counts on the same range (\(m\le127\), with \(Q_1\) meeting the closed box \([0,128]^2\)), where \(\theta=0\) is counted only for \(m\ge1\) (`a2v2_counts_out.txt`).
+5. **The renames.**
+   - \(\gamma\) replaces \(\kappa\) at all \(11\) places in the proof of Theorem C(e) (ll. 427–439). No \(\kappa\) remains there, and \(\gamma\) is used nowhere else; \(\kappa\) now denotes only \(\kappa(V)\) and \(\kappa_n(\lambda)\).
+   - In Lemma 5.3(b) the mollified function is \(g\) throughout the statement and the proof. The step \(\int g=\int w\) is used implicitly and is right.
+   - The added sentence in the proof of Theorem C(d), "the function \(g=w*\varphi_\varepsilon\) has the required property", is correct. For \(C\ge1\), the choice of \(\varepsilon\) gives \(|V_\varepsilon|<\int w\), and then \(\int_{\{Mg>1\}}g>C|\{Mg>1\}|\ge|\{Mg>1\}|>0\). Smaller \(C\) follow from \(C=1\). See the optional O1 in C.8, which makes this explicit; the point was already present in version 2.
+6. **Remark 4.2 (l. 305).** Correct. Theorem B(i) is stated for continuous compactly supported \(f\), so the violation comes from \(g=w*\varphi_\varepsilon\) of Lemma 5.3(b): since \(|V_\varepsilon|\downarrow|V|\) and \(\int w>C|V|\), for small \(\varepsilon\) we get \(\int_{\{Mg>1\}}g\ge\frac{\int w}{|V_\varepsilon|}|\{Mg>1\}|>C|\{Mg>1\}|\) with \(|\{Mg>1\}|>0\). Lemma 5.3(a) alone gives the same inequality for \(w\) itself, which is not in the class of (i). The remark cites the whole of Lemma 5.3, which is right. The fix table's "via Lemma 5.3(a)" is incomplete, but the paper's text is not.
+7. **Line 150 and open problems 2 and 3.** Correct (C.2 and C.3).
+
+### C.5 Applied suggestions
+
+None of them changes the meaning wrongly. I checked every new number exactly (`a2v2r1_checks.py`):
+
+- **l. 410.** The crossing certificate has values \(0.9855\)–\(0.9940\) on the cells that share an edge with a hole, and \(0.9323\)–\(0.9523\) on those that share only a vertex. These lie inside the stated ranges \([0.985,0.995]\) and \([0.93,0.96]\).
+- **l. 412.** Over the \(16384\) cells, the mirror differences have mean \(2.449\cdot10^{-3}\) for \(w\) and \(1.197\cdot10^{-3}\) for \(f\), medians \(3.92\cdot10^{-4}\) and \(2.64\cdot10^{-4}\), and maxima \(0.2341\) and \(0.0708\). This matches "\(2.4\cdot10^{-3}\)", "\(1.2\cdot10^{-3}\)", "below \(5\cdot10^{-4}\)", "at most \(0.24\) and \(0.071\)".
+- **l. 480.** The stored logs have \(L=56,64,72,80\) for \(g=10\), \(h=1\).
+- **l. 489.** Table 2 has \(14\) entries \(0\); the largest raw value among them is \(3.76\cdot10^{-5}<4\cdot10^{-5}\).
+- **l. 404.** A square that misses \(\operatorname{int}V_*\) has \(\int_Qf=0\), since \(f\) vanishes off \(V_*\); so \(\Phi=-s^2\).
+- **l. 441.** "\(0.75056\ldots\)" is right, since \(2^{19}/698525=0.750564\ldots\).
+- **l. 204, first addition.** The parts of Theorems C and D marked † or ‡ are C(c) for \(S_*\), the constant in C(d), the bound on \(C_n(\lambda)\) in C(e), and D(d). None of them is among the blind statements R1–R6 (`blind_statements_B.md`).
+- **l. 204, second addition.** This is my S6.
+- **l. 452.** The new sentence is weaker and accurate. "Some" is right, since Table 2 also has larger sets with excess \(0\).
+- **Remark 5.5, renames, Remark 4.2.** See C.3 and C.4.
+
+The new descriptive numbers at lines 410 and 412 come from the two paper audits and are unmarked. So are the other descriptive statistics of §5.5, which come from the construction record (`constructor_B.md`, lines 284 and 318). I do not count this as a marker error, because the paper consistently treats descriptive statistics of the data files as unmarked numerical evidence. The sentence of R1 is different: it is a mathematical statement with an explicit marker that contradicts the record.
+
+### C.6 Build and formalities
+
+- **Build.** I copied `main.tex` alone (it has no other inputs) to a fresh directory under `/tmp` and ran four compiler passes with `-interaction=nonstopmode -halt-on-error`. All four exited with code 0, and the PDF has 20 pages. The final log has:
+  - no warnings;
+  - no undefined references or citations, and no multiply defined labels;
+  - no overfull or underfull boxes.
+- **PDF text.** There is no "??", and the extracted text is identical to that of the working-tree `main.pdf`. Nothing was written into the repository.
+- **Author.** The author line is `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`. Both `pdfauthor` and the Author field of the PDF metadata read "Curated by Paata Ivanisvili".
+- **Acknowledgment.** It is exactly "This work was done with Grok Bot and Cursor agents.", and it occurs once in `main.tex` and once in the PDF text.
+- **No other names, e-mails or affiliations.**
+  - There are no thanks, address, e-mail or affiliation commands.
+  - Neither `main.tex` nor the PDF text contains an affiliation word, a URL or an e-mail address.
+  - "@" occurs only in three table column specifications.
+  - The software names are kept, per the ruling.
+  - `code/` was not changed by this revision.
+
+### C.7 Remaining required change
+
+**R1. Line 418: the marker of the new sentence on the supremum of \(\Phi\).** The legend (line 204) uses ∗ for statements established by the blind reconstruction only, and ‡ for statements new in this write-up. The blind reconstruction establishes this statement for both certificates (`blind_reconstruction_B.md`, lines 87–88 and 184–185, quoted in C.4). The hostile audit does not. The old text occurs exactly once, on line 418, and the copy with the change builds cleanly at 20 pages, with no warnings and no boxes (`a2v2r1_fix_check.py`).
+
+Replace
+```latex
+approached by squares that shrink to a point of $\partial V_*$ \newinpaper;
+```
+with
+```latex
+approached by squares that shrink to a point of $\partial V_*$ \blindonly;
+```
+
+After this change, the fix table's "the only new statement is the ‡ sentence" no longer applies, since revision 1 then adds no ‡ statement.
+
+### C.8 Optional suggestion
+
+**O1. Proof of Theorem C(d), line 425.** This is not an error, and the wording was already in version 2. With \(C<1\), the choice "\(\varepsilon\) so small that \(\int f/|(V_*)_\varepsilon|>C\)" does not by itself give the hypothesis \(|V_\varepsilon|<\int w\) of Lemma 5.3(b). Starting from \(C\ge1\) makes this automatic. Smaller \(C\) follow from \(C=1\), and \(C=1\) is the first statement of (d). The old text is unique, and the copy builds cleanly with R1 and O1.
+
+Replace
+```latex
+Let $C<1+1.454\cdot10^{-5}$. If $n=2$
+```
+with
+```latex
+Let $1\le C<1+1.454\cdot10^{-5}$. If $n=2$
+```
+
+### C.9 Files added to `code_audit2_v2/` in this round
+
+- `a2v2r1_checks.py`: exact checks of the new numbers of §5.5 and Table 2. It covers the mirror statistics, the ranges next to the holes, the boundary cells of both certificates, the identity \(1044=65528-64484\), the row \(g=10\), \(h=1\) of Table 2, and the entries \(0\). Arguments: the two certificate files, then the two two-hole log files. Output: `a2v2r1_checks_out.txt`.
+- `a2v2r1_fix_check.py`: R1 and O1 as old/new pairs, with the uniqueness check; it writes a changed copy to `/tmp`. Output: `a2v2r1_fix_check_out.txt`.
