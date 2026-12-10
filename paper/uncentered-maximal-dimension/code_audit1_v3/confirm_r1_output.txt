@@ -1,0 +1,17 @@
+main.tex md5 5e61daf2dacc1af292ab447aa34b8d91 (expected 5e61daf2dacc1af292ab447aa34b8d91)
+F1 Theorem 6.6             Old remaining: 0   New verbatim: 1
+F2 abstract                Old remaining: 0   New verbatim: 1
+F3 Section 1.2             Old remaining: 0   New verbatim: 1
+F4 after Theorem G         Old remaining: 0   New verbatim: 0
+F5 after Theorem 6.4       Old remaining: 0   New verbatim: 1
+F6 Remark 6.8              Old remaining: 0   New verbatim: 1
+F7 after Proposition 6.9   Old remaining: 0   New verbatim: 0
+F4 (other audit's wording) occurs 1 time(s)
+F7 (other audit's wording) occurs 1 time(s)
+Proposition 6.9 hypothesis 'm\ge r' present: True
+acknowledgment sentence occurrences: 1
+\cite{Me03}: 1, \bibitem{Me03}: 1
+\cite{Al11}: 1, \bibitem{Al11}: 1
+\cite{GK98}: 1, \bibitem{GK98}: 1
+
+fresh build of 9040152d in /tmp/umd-audit1-v3-rev1-build: 26 pages; errors 0, warnings 0, undefined 0, overfull 0, underfull 0, '??' in text 0; text vs working-tree main.pdf: identical

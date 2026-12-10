@@ -1,0 +1,33 @@
+audited source a3b57fd2 md5: 80966d435276be390624359e7b24b48b
+R1 abstract                        Old occurs 1x before it is applied: OK
+R2 section 1.2                     Old occurs 1x before it is applied: OK
+R3 after Theorem G                 Old occurs 1x before it is applied: OK
+R4 Remark 6.8 (audit 1 wording)    Old occurs 1x before it is applied: OK
+R5 Theorem 6.6                     Old occurs 1x before it is applied: OK
+R6 after Proposition 6.9           Old occurs 1x before it is applied: OK
+R7 numerical evidence              Old occurs 1x before it is applied: OK
+R8a credits                        Old occurs 1x before it is applied: OK
+R8b bibitem Al11                   Old occurs 1x before it is applied: OK
+R8c bibitem GK98                   Old occurs 1x before it is applied: OK
+R8d bibitem Me03                   Old occurs 1x before it is applied: OK
+audit 1 coverage sentence          Old occurs 1x before it is applied: OK
+number of replacements: 12
+working-tree main.tex md5: 5e61daf2dacc1af292ab447aa34b8d91  expected (audited + 12 replacements): 5e61daf2dacc1af292ab447aa34b8d91
+working-tree main.tex equals audited source + the 12 replacements: True
+pdflatex pass 1: exit 0
+pdflatex pass 2: exit 0
+pdflatex pass 3: exit 0
+pdflatex pass 4: exit 0
+log errors (lines starting with '!'): 0
+log warnings: 0
+log undefined: 0
+log overfull boxes: 0
+log underfull boxes: 0
+pages of the fresh build: 26
+'??' in the fresh PDF text: 0
+working-tree main.pdf md5: 8a4b7e91407de63f52fb294a2f2fed89
+text of the fresh PDF equals text of the working-tree main.pdf: True
+[Al11] occurrences in the fresh PDF text: 2
+[GK98] occurrences in the fresh PDF text: 2
+[Me03] occurrences in the fresh PDF text: 2
+RESULT: ALL CHECKS PASSED
