@@ -1492,6 +1492,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   intro overstate scope (touching Moran sets need (F3) — explicit counterexample; graph-directed sets need separation; whole span only for uniformly separated);
   F3–F4 first blind C not audited; Thm A for infinite G and Thm E's a.e. divergence / pure unrectifiability not fully checked; F5 cite Wang 1997 (GD OSC ⟹
   SOSC); F6 rotation-free Moran sets already get the whole span; F8 §7.1 'first part' of Thm A. Revision 1 sent to the v2 writer (bc-160f7ea4…).
+  Revision 1 done (16:55 PT; 33 pp.; md5 a00ba68e… / 1efab8b7…): all required fixes (merged: abstract touching clause F1+R1; last verification item
+  F4+R4; open problem 2 per R2 '±id'; F7 plus S1's choice of S₀). Source committed (PDF held back); confirmation requests sent to both v2 auditors.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

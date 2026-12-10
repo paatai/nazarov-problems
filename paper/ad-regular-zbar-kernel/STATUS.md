@@ -2,8 +2,67 @@
 
 ## Version 2
 
-Status: **DRAFT v2** (2026-12-09), awaiting paper audits. Written in place: `main.tex` and `main.pdf`. The writer ran no git
-command that writes.
+Status: **REVISION 1 of version 2** (2026-12-10), awaiting confirmation by both paper auditors. `main.tex` md5
+`a00ba68e432a8d7efa58491dc889ed3f`, `main.pdf` md5 `1efab8b75216524b6c07f6cf21518222`, 33 pp.
+
+History:
+- Draft v2 (2026-12-09): `main.tex` `8de3b34922b610c6b9830cd1cc644de7`, `main.pdf` `320c5c22f1152e6141c721eadaf3cd99`, 32 pp.
+- Both paper audits returned **PASS WITH FIXES** (committed in b124b71c): `AUDIT_paper_1_v2.md` (F1–F8) and
+  `AUDIT_paper_2_v2.md` (R1–R4).
+- The writer ran no git command that writes and did not touch the audit files.
+
+### Revision 1 of version 2
+
+- Files: `main.tex` `a00ba68e432a8d7efa58491dc889ed3f` and `main.pdf` `1efab8b75216524b6c07f6cf21518222`, **33 pages**. The
+  bibliography now runs onto p. 33, as in both auditors' test builds. `code/` is unchanged.
+- Build: pdfTeX (TeX Live 2023), four passes in the scratch directory `/tmp/v2r1build`, each exiting 0. Only `main.pdf` was
+  copied back.
+  - No errors, no LaTeX warnings, and no undefined references or citations.
+  - Overfull boxes: only the 3.1pt `\hbox` in the first paragraph of §9.3, unchanged from the draft. The draft's 2.3pt title-page
+    `\vbox` is gone.
+  - One underfull `\vbox` (badness 10000) on p. 28, the page ending with the proof of Theorem G before §12. It is not an overfull
+    box.
+- Numbering: every existing label keeps its number. New items are Remark 9.10 (`rem:pmid`, patterns without rotations, at the
+  end of §9) and the bibliography entry [Wan97] (number 27).
+- Formalities: the author line, `pdfauthor` and the acknowledgment are unchanged. The grep for company and product names, e-mail
+  patterns, URLs, `\address`, `\email` and `\thanks` again finds only the acknowledgment line.
+
+#### Required fixes
+
+| audit | item | location in `main.tex` | done |
+|---|---|---|---|
+| 1 | F1: scope of the abstract (three replacements) | abstract, sentences 2, 6 and 7 | yes. Replacements 1 and 3 as written. Replacement 2 is merged with R1: "provided in the latter case that no Moran set given by a limit of shifts of the sequence of patterns lies in a line" (R1), then "and to graph-directed sets with a graph-directed strong open set condition" (F1) |
+| 2 | R1: (F3) for touching Moran sets; uniform separation for the whole span | abstract | yes, merged with F1 as above. The whole-span sentence is the same in both audits |
+| 1 | F2: §1.1 "uniformly controlled overlaps" | §1.1, paragraph after Problem 1 | yes, as written |
+| 1 | F3: first pass not checked; second pass confirmed Theorem A without the divergence for infinite G | §1.8, verification paragraph | yes, as written. Per the task, the sentence on the third pass now reads: "Its first blind reconstruction produced no output, so it checked nothing; a second blind reconstruction was run, and the third pass was checked by its audit and by this second reconstruction" |
+| 1 | F4: Theorem E's verification level | §1.8, first and last items of the list | first item as written in F4. The last item is merged with R4 and the task's wording (next row) |
+| 2 | R4: only the unboundedness in Theorem E was fully reconstructed and audited | §1.8, first and last items | yes, merged with F4. The last item is now headed "Written for this paper and checked only by the two independent paper audits of this version, which verified them in full; no pass of work checked these proofs". It lists three items: the divergence a.e. in Theorem A for infinite G (§7.1); the divergence a.e. in Theorem E (through Lemma 8.10); and the pure unrectifiability (Lemma 9.2), "which the passes treated only in outline". It keeps F4's "in a remark that it did not check in detail" and R4's description of the Theorem E combination. The second item adds that the written proofs of Lemmas 9.2 and 9.5(d) were checked only by the two paper audits |
+| 1, 2 | F5 / R3: graph-directed OSC ⇒ SOSC (Wang 1997) | §15 item 3; bibliography | yes, merged. F5's sentence plus R3's disc remark and conclusion "So Theorem G holds under the graph-directed open set condition". `\bibitem{Wan97}` as in both audits |
+| 1, 2 | F6 / R2: Moran patterns with linear parts ±id are covered | §15 item 2 | yes, merged. R2's inserted sentence is as written, with a reference to the new Remark 9.10. F6's last clause reads "when some linear parts are not ±id" (F6 had "are non-trivial"; R2's ±id is the exact exception). F6's added final sentence became Remark 9.10, with proof |
+| 1 | F7: Theorem G, Step 2, factor 1/min_v π_v | §11, proof of Theorem G, Step 2 | yes, as written. Audit 2's S1 consequence is appended: "and S_0 in Lemma 9.5(d) is chosen with ε(S_0) < min_v π_v/2" |
+| 1 | F8: §7.1 remark, "first part" of Theorem A | §7.1, paragraph after the proof of Theorem A | yes, as written |
+
+#### Optional suggestions
+
+| audit | item | location | done |
+|---|---|---|---|
+| 2 | S1: S_0 under conditioning | §11 Step 2 | yes, merged into F7 |
+| 2 | S2: § mark on the divergence in Lemma 8.10 | Lemma 8.10 | yes |
+| 2 | S3: state the ±id strengthening where readers see it | §1.4 after Theorem F; abstract (one sentence); Remark 9.10 | yes |
+| 2 | S4: abstract first sentence | abstract | superseded by F1's required text |
+| 1, 2 | O2 / S5: Theorem G under the graph-directed OSC | §1.5, paragraph after Theorem G | yes. Theorem G's statement keeps the strong form |
+| 1 | O1: [CU15, Thm 4.1] credit for C(a) on rotation-free OSC sets such as T_4 | §1.8, novelty sentence | yes |
+| 1 | O3: principal values under the OSC also cite Lemma 9.2 | §15, "Principal values" | yes |
+| 1 | O4: the audit's proof of C(a) gives the divergence only for finite G | §1.8, second item | yes |
+| 2 | S6, last nit: "checked only by the paper audits" | §1.8, last item | yes, as part of the R4 merge |
+| 1, 2 | O5 / S6: N_0 = 4D² in Lemma 9.1(d); explicit coding choice in Lemma 9.4(a) | — | no; both audits call them harmless |
+| 1 | O6: a reference for weak limits (Tol14 Ch. 8 or Mattila–Verdera) | — | no; I could not check the exact location |
+
+#### Flagged items after revision 1
+
+These are the items of the list below, plus Lemma 8.10's sentence "if B = ∞ then T*_k1 = ∞ μ_ω-a.e." (now marked §). Both paper
+audits of version 2 checked all flagged items and found no mathematical error. The one gap they found was the missing conditioning
+factor in the proof of Theorem G, which is now fixed by F7.
 
 - Title: *Singular integrals with kernel z̄/z² on self-similar and Moran sets*.
 - Problem N053 (question of Jaye and Nazarov) is **not** answered. Version 2 adds the following:
@@ -19,7 +78,7 @@ command that writes.
   - A grep of `main.tex` for company and product names, e-mail patterns, URLs, `\address`, `\email` and `\thanks` finds only the
     acknowledgment line.
 
-### Files and checksums (version 2)
+### Files and checksums (version 2 draft; `code/` unchanged in revision 1)
 
 | file | md5 | notes |
 |---|---|---|
