@@ -560,6 +560,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
     localized/finitely-many-centres versions; missing lemma (LOC). AUDIT.md + blind_statements_A.md written; hostile A (bc-0be89a39…) and blind A (bc-c89d15ca…) launched.
     Blind A done (19:14 PT): Theorem M proved with exactly b₂(p) (sharp, also at the threshold); R2–R4 proved; R5 (= Prop. 4.2) needs f₁, f₂ supported in ℝ₋;
     R6 (Ingham obstruction) false as written, true with c = (1/L)cot(π/(2L|J|)). Awaiting hostile A.
+    Hostile A done (19:28 PT): VALID WITH FIXES, no fatal/serious; Theorem M re-derived incl. sharp b₂(p) (Morgan extremals p ≠ 2 checked); moderate: F1 (Prop. 4.2
+    support hypothesis), F4 (Rem. 4.4 heuristic claims false), F6 (prior art Dzhrbashyan 1957 gives the non-sharp form), F7 (Ex. 3.3 closing paragraph).
+    **VERIFIED → N130 PARTIAL (modest)** (19:31 PT; Theorem M with the sharp constant NEW AFAWCT); AUDIT.md verdict, NOTE status table, YAML, sheet, README updated;
+    paper v1 writer (paper/one-sided-morgan-distribution) launched.
 
 ## Twenty-second wave: second passes (launched 2026-12-08 11:58 PT; ~3 h; ranked list `targets/SECOND_PASS_CANDIDATES.md`, all STILL OPEN)
 - mini-observations / N146: the |E|^{c+ε} sublevel bound of Borichev–Nazarov–Sodin via equal-mass atomisation + BNS comparison lemma;

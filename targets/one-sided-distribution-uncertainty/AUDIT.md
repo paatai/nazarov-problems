@@ -30,3 +30,30 @@ R4 proved (constant BK^(−p) − δ). **R5 needs an extra hypothesis**: f₁, f
 equivalent to the open form (b)); with it, proved. **R6 false as written** (no c depending only on L|J|: q ≡ 1, |J| → 0); **proved with c = (1/L)cot(π/(2L|J|))**
 (= |J| × a function of L|J|), so the "in particular" clause holds; L|J| > 1 cannot be dropped (Runge). Independence: five status-table lines of NOTE.md beyond §3
 were seen after all proofs were finished (disclosed). Awaiting hostile A.
+
+## Hostile audit A (bc-0be89a39…, `audit_hostile_A.md`), finished 2026-12-09 19:28 PT — recorded by the coordinator
+**VALID WITH FIXES; no fatal or serious error.** Theorem M (Steps 1–7, Lemmas 2.2–2.3, half-disc kernel) re-derived: VALID, including the sharp constant b₂(p);
+numerics: (J) an identity for the Gaussian (5·10⁻¹⁴) and for P005's Morgan extremals with p ≠ 2 (q = 1.25, 1.5, 1.75; 2·10⁻¹²; ratio exactly sin^q(π/q));
+spreading the exceptional sets never beats the concentrated configuration. VALID: Lemma R (sharp), Prop. 1.1(i),(iii), the p ∈ (1,2) reduction, Props 1.2, 1.4,
+Rem. 2.8, Prop. 3.1, Rem. 3.2, Prop. 4.1; VALID (minor): Prop. 1.1(ii) (P005 only sketches F → f), Prop. 1.3 (non-monotone ψ), Cor. 2.4–2.6 (γ overloaded),
+Rem. 2.7 (arc term exactly 0), Rem. 4.3 (Ingham constant (1/L)cot(π/(2L|J|))). **Moderate:** F1 Prop. 4.2 — use f̂'s own majorant, and (LOC′) must require
+f₁, f₂ supported in (−∞, 0] (else the trivial split makes it the open statement (b)); F4 Rem. 4.4 heuristic claims false (γ(x)+γ(x+10) reaches any value
+below π; several configurations reach π) — restrict to near-side far atoms uniformly in positions; F6 missing prior art — Dzhrbashyan, Izv. Akad. Nauk
+Armyan. SSR Ser. Fiz.-Mat. Nauk 10 (1957), no. 6, Thm 1 and its one-sided remark, plus Lemma R, gives Theorem M with the non-sharp half-plane constant of
+Rem. 2.8; F7 Ex. 3.3 closing paragraph is heuristic and its claim "unbounded λ_k is exactly the failure of (LOC)" is false (counterexample given). Novelty:
+Theorem M with the sharp constant NEW AS FAR AS WE CAN TELL (sector step new; check Havin–Jöricke pp. 128–137 and Levin, Lectures 24–25 before publication);
+Theorem M with the half-plane constant KNOWN IN SUBSTANCE (Dzhrbashyan 1957 + Lemma R); Lemma R, Prop. 1.1, Lemmas 2.2–2.3 KNOWN; Props 1.2–1.4, 3.1 KNOWN IN
+SUBSTANCE; Cor. 2.4–2.6, Ex. 3.3, Props 4.1–4.2, Rem. 4.3 NEW (elementary). Stronger form available: (H2) may be replaced by the log-integral condition
+limsup_(R→∞) (1/log R)∫₁^R log⁻|f̂(−r)| r^(−q−1) dr > c_p(B) sin^q(π/q).
+
+## Coordinator's verdict (2026-12-09 19:30 PT)
+**VERIFIED (hostile audit A + blind reconstruction A, level 1):** if f ∈ L²(ℝ) decays like e^(−B|x|^p) on ℝ₋ (pointwise, or as an L¹ tail) and |f̂| is
+majorized in distribution on ℝ₋ by C₀e^(−B′t^(p′)), then f ≡ 0 as soon as B^(1/p)B′^(1/p′) > b₂(p) = 2π sin(π/p′)/(p^(1/p)p′^(1/p′)) (Morgan's one-sided
+constant), for every p ∈ (1,∞), and symmetrically with f and f̂ exchanged; the constant is sharp (nonzero examples, pointwise on both sides, for every
+B^(1/p)B′^(1/p′) ≤ b₂(p)); consequences: the order-level form, and the doubly distributional problem whenever the exceptional sets of one side are
+K-localized around finitely many centres (constant K·b₂(p)); any admissible constant in the e^(Cab) form exceeds 2π; degenerate cases (vanishing on a left
+half-line; one-sided H² characterization). Theorem M with the sharp constant: NEW AS FAR AS WE CAN TELL (a non-sharp version is known in substance:
+Dzhrbashyan 1957 + layer-cake). **N130 → PARTIAL (modest).** Apply the fixes: F1 (support hypothesis in (LOC′) and the proof of Prop. 4.2), F4 (Rem. 4.4
+restricted and the counterexamples mentioned), F6 (cite Dzhrbashyan 1957, the new point is the sharp constant via the sector), F7 (Ex. 3.3 closing paragraph
+heuristic, claim removed), the Ingham constant, and the minor fixes. Open: the doubly distributional problem (a)–(c) without localization; the localization
+lemma (LOC). Paper: `paper/one-sided-morgan-distribution/` (version 1).

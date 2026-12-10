@@ -217,3 +217,16 @@ Tags: [proved] means self-checked by its author, **not** audited or blind-recons
 | 11b | Modulation-free (AB−) via separated shifts (F8) | [failed] (obstruction proved) | §4 Rem. 4.3 |
 | 11c | Gaussian-atom count: far atoms need $\sqrt{BB'}\le\pi/2$ ($p=2$); suggests (LOC) with $K=1$, i.e. sharp $K(2)=\pi$ | [heuristic] | §4 Rem. 4.4 |
 | 12 | (a), (b), (c) in the doubly distributional, unlocalized case | **[open]** | — |
+
+## Verification status (coordinator, after hostile audit A and blind reconstruction A; see `AUDIT.md`)
+
+| Claim (constructor A) | Status | Novelty |
+|---|---|---|
+| Theorem M (Thm 2.1; one side pointwise or L¹-tail, the other in distribution; constant $b_2(p)$, sharp also at the threshold), roles exchanged (Cor. 2.4) | **VERIFIED** (hostile + blind) | NEW AFAWCT with the sharp constant; non-sharp form known in substance (Dzhrbashyan 1957 + Lemma R) |
+| Cor. 2.5 (order level), Cor. 2.6 and Prop. 4.1 (localized / finitely many centres, constant $K b_2(p)$) | **VERIFIED** | NEW AFAWCT (elementary) |
+| Prop. 1.1 (C > 2π; K(p) ≥ b₂(p); (a) ⟹ (b) ⟹ (c)), Props 1.2–1.4, Lemma R | **VERIFIED** | KNOWN / KNOWN IN SUBSTANCE |
+| Prop. 4.2 ((LOC′) ⟹ (b) with $K^2b_2(p)$) | VERIFIED **only with** $f_1,f_2$ supported in $(-\infty,0]$ (fix F1) | NEW AFAWCT (elementary) |
+| Rem. 4.3 (Ingham obstruction) | VERIFIED with the constant $(1/L)\cot(\pi/(2L|J|))$ | — |
+| Prop. 3.1, Rem. 3.2, Ex. 3.3 (first part) | hostile VALID (blind not asked) | KNOWN IN SUBSTANCE / NEW (elementary) |
+| Rem. 4.4, Ex. 3.3 closing paragraph | heuristic; specific claims FALSE as stated (fixes F4, F7) | — |
+| (LOC), (a)–(c) doubly distributional | **open** | — |

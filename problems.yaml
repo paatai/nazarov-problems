@@ -2938,8 +2938,22 @@ problems:
   year: 1992
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): if f decays like e^(−B|x|^p) on the negative half-line (pointwise, or as an L¹ tail) and |f̂| is majorized in distribution there by e^(−B′t^(p′)), then f ≡ 0 as soon as B^(1/p)B′^(1/p′) exceeds Morgan''s one-sided constant b₂(p), which is sharp (also at the threshold), and the same holds with f and f̂ exchanged; hence the doubly distributional problem holds whenever the exceptional sets on one side are localized around finitely many centres (constant K·b₂(p)); any admissible constant in the e^(Cab) form must exceed 2π (new as far as we can tell; a non-sharp version follows from Dzhrbashyan 1957 with a rearrangement lemma)'
   openness_file: catalog/openness/E1_uncertainty.md
+  target: one-sided-distribution-uncertainty
+  paper: one-sided-morgan-distribution
+  progress: partial
+  result: partial
+  short_title: One-sided uncertainty in distribution - a sharp one-sided Morgan theorem with one condition in distribution
+  keywords:
+  - uncertainty principle
+  - Morgan theorem
+  - decay in distribution
+  - one-sided conditions
+  - Jensen inequality in a sector
+  - decreasing rearrangement
+  recorded: 2026-12-09 19:30 PT
+  recorded_commit: 9d973297
 - id: N131
   slug: sharp-exponent-in-the-amrein-berthier-nazarov-in
   title: Sharp exponent in the Amrein–Berthier–Nazarov inequality (π/2 conjecture)

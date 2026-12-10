@@ -29,7 +29,7 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: Amrein--Berthier--Nazarov inequality and Morgan-type theorems).\\
 \textbf{Source:} (1) F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{201} (1992), 117--123 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{78} (1996), no.~2, 195--198, DOI 10.1007/BF02366034 \cite{N92}; passage after the uniqueness theorem for decreasing rearrangements, p.~121 of the Russian original. (2) F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66; English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717 \cite{N93}; introduction to Chapter~2 and end of \S2.3 (before Theorem~2.4). No arXiv versions.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (modest) --- a sharp one-sided Morgan theorem with one condition in distribution: $f$ decaying on $\R_-$ and $|\hat f|$ small in distribution on $\R_-$ force $f\equiv0$ above Morgan's one-sided constant; hence the doubly distributional problem when the exceptional sets of one side are localized.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -61,7 +61,17 @@ Prove a genuinely quantitative uniqueness theorem in this doubly one-sided setti
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+Notation: $p\in(1,\infty)$, $p'=p/(p-1)$, $b_2(p)=\frac{2\pi}{p^{1/p}p'^{1/p'}}\sin\frac\pi{p'}$ (so $b_2(2)=\pi$ and $b_2(p)=b_2(p')$); a decreasing $\Psi$ \emph{majorizes $|g|$ in distribution on $\R_-$} if $|\{\xi<0:|g(\xi)|>\Psi(t)\}|\le t$ for all large $t$.
+\begin{itemize}
+\item[(i)] \emph{A sharp one-sided Morgan theorem with one condition in distribution.} Let $f\in L^2(\R)$ with $|f(x)|\le Ce^{-B|x|^p}$ for a.e.\ $x<0$ (or merely $\int_{-\infty}^{-r}|f|\le Ce^{-Br^p}$ for all $r\ge0$), and let $C_0e^{-B't^{p'}}$ majorize $|\hat f|$ in distribution on $\R_-$. If $B^{1/p}B'^{1/p'}>b_2(p)$, then $f\equiv0$. The same holds with the roles of $f$ and $\hat f$ exchanged. The constant is sharp: for every $B^{1/p}B'^{1/p'}\le b_2(p)$ there is $f\not\equiv0$ with pointwise bounds on both sides (for $p=2$ the Gaussian). The proof replaces Phragm\'en--Lindel\"of by Jensen's inequality in a half-disc pulled back to the sector of opening $\pi/p'$ next to $\R_-$, together with a rearrangement (layer-cake) lemma; in that sector the distributional and the pointwise hypotheses enter with the same leading coefficient.
+\item[(ii)] \emph{Consequences.} The order-level form when one side has position-type decay of order $p$ and the other side decays in distribution with $\frac1p+\frac1q<1$; and the doubly distributional problem (b) whenever the exceptional sets $\{x<0:|f(x)|>\Phi(t)\}$ of one side lie within $Kt$ of finitely many fixed points, with the constant $K\,b_2(p)$.
+\item[(iii)] \emph{Constants and degenerate cases.} In the form (a) every admissible constant exceeds $2\pi$, and in the form (b) $K(p)\ge b_2(p)$. If $f$ or $\hat f$ vanishes on a left half-line, then (a) holds for every $C>0$. A nonzero $f\in L^2$ vanishing on $\R_-$ can have $|\hat f|$ majorized in distribution on $\R_-$ by $e^{-\psi}$ ($\psi$ non-decreasing) if and only if $\int_0^\infty\psi(t)\frac{dt}{1+t^2}<\infty$.
+\end{itemize}
+\noindent\emph{Still open:} questions (a)--(c) when both conditions are in distribution and no localization is assumed; a localization lemma for the exceptional sets of one side would suffice for (b) and (c).
+
+\noindent\emph{Credits.} (i) with the sharp constant is new as far as we can tell; with a non-sharp (half-plane) constant it follows from M.~M.~Dzhrbashyan's 1957 integral version of Morgan's theorem (Carleman's formula) combined with the rearrangement lemma, i.e.\ it is known in substance. (ii) is new (elementary); (iii) is known or known in substance.
+
+Audit record: \texttt{targets/one-sided-distribution-uncertainty/AUDIT.md}. Paper: in preparation.
 
 \begin{thebibliography}{99}
 \bibitem{N92} F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{201} (1992), 117--123 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{78} (1996), no.~2, 195--198, DOI 10.1007/BF02366034.
