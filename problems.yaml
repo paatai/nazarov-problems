@@ -1830,7 +1830,7 @@ problems:
   target: bilipschitz-factorization
   progress: partial
   result: partial
-  short_title: The NPS quasiconformal factorization map is not uniformly bi-Lipschitz
+  short_title: The NPS quasiconformal factorization map is not uniformly Lipschitz
   keywords:
   - Schrodinger equation
   - quasiconformal maps
