@@ -1913,6 +1913,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N178 constructor H done (13:54 PT): **Lemma T proved** (window form C = 1; unit windows with 1/log γ), Theorems H, H′, **Theorem H2 (two-sided τ_C ≍ L²/max{γ,
   log min{εM₀L², M₀/θ}} in all regimes, radial)**, Corollary 4.3 (the source's formula and belief fail in the gap regime). Hostile H (bc-88abc730…) and blind H
   (bc-bca8b0bf…; isolated packet /tmp/n178_blindH) launched (13:58 PT).
+  Hostile H (14:34 PT): no numbered result fails (fixes F1–F4: the 'must lose 1/(εθ)' remark conditional; Example 3.7 C^{1,1}; examples (a)/(b) scope; (S6) one check);
+  Theorems H, H′, H2, Propositions 3.3, 3.6 NEW AFAWCT. Awaiting blind H.
   Checkpoint 10:00 PT: remote in sync; README intro/disks from the generator; nothing stalled; load ~0.3. Added N029 constructor F (10:10 PT, bc-9203ce27…):
   (OM_C) and question (a) for fixed λ ∈ (0,1) and every p (dimension-free gain or ε* → 0).
   N029 constructor F done (13:23 PT): (OM_C) with C = 3 (Theorem F1); gain from outside mass (F2); every body p < p_F(λ) (F2′); **question (a) for balls and

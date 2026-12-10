@@ -1,0 +1,21 @@
+# gamma=100, theta=1, w=25, Euler-Maruyama dt=5e-4, 4000 paths; +- = one standard error
+thinning core (rc=0.75, q->0.111), start |x|=1/2: max eaten mass/(pi/2) = 1.0000
+   (a) E int chiA = 50.0862 +- 0.0515   vs 2w-(E|X_T|^2-|x|^2)/2 = 49.9942
+   (b) chi E J = 629.9301 +- 0.3636   vs E int|b|^2 + E int d_uPhi + Phi(x,0) - E Phi(X_T,T) = 636.9199 + 2.0868 + (-6.2500) - (-0.7686) = 633.5253
+   (c) (E int chiA)^2 / (E int R^2 * E int |b|^2) = 0.7013 (<= 1)
+   Lemma 3.1: max_u E|X_u|^2 = 0.2705 (<= 2.01);  Prop 3.3(a): E J/(theta w/gamma) = 25.197 (>= 1.66)
+thinning core (rc=0.75, q->0.111), start x=0: max eaten mass/(pi/2) = 1.0000
+   (a) E int chiA = 49.9603 +- 0.0515   vs 2w-(E|X_T|^2-|x|^2)/2 = 49.8692
+   (b) chi E J = 629.9301 +- 0.3636   vs E int|b|^2 + E int d_uPhi + Phi(x,0) - E Phi(X_T,T) = 630.6512 + 2.0589 + (0.0000) - (-0.7686) = 633.4786
+   (c) (E int chiA)^2 / (E int R^2 * E int |b|^2) = 0.7050 (<= 1)
+   Lemma 3.1: max_u E|X_u|^2 = 0.2705 (<= 2.01);  Prop 3.3(a): E J/(theta w/gamma) = 25.197 (>= 1.66)
+expanding hole (rc->r1 by u=5), start |x|=1/2: max eaten mass/(pi/2) = 1.0000
+   (a) E int chiA = 50.1000 +- 0.0628   vs 2w-(E|X_T|^2-|x|^2)/2 = 49.9437
+   (b) chi E J = 780.6576 +- 0.7414   vs E int|b|^2 + E int d_uPhi + Phi(x,0) - E Phi(X_T,T) = 800.2483 + 2.9179 + (-6.2500) - (-0.1727) = 797.0889
+   (c) (E int chiA)^2 / (E int R^2 * E int |b|^2) = 0.3783 (<= 1)
+   Lemma 3.1: max_u E|X_u|^2 = 0.3740 (<= 2.01);  Prop 3.3(a): E J/(theta w/gamma) = 31.226 (>= 1.66)
+expanding hole (rc->r1 by u=5), start x=0: max eaten mass/(pi/2) = 1.0000
+   (a) E int chiA = 49.9740 +- 0.0628   vs 2w-(E|X_T|^2-|x|^2)/2 = 49.8187
+   (b) chi E J = 780.5499 +- 0.7414   vs E int|b|^2 + E int d_uPhi + Phi(x,0) - E Phi(X_T,T) = 793.9646 + 2.7864 + (0.0000) - (-0.1727) = 796.9237
+   (c) (E int chiA)^2 / (E int R^2 * E int |b|^2) = 0.3795 (<= 1)
+   Lemma 3.1: max_u E|X_u|^2 = 0.3740 (<= 2.01);  Prop 3.3(a): E J/(theta w/gamma) = 31.222 (>= 1.66)

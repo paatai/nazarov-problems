@@ -1,0 +1,12 @@
+[D] gamma=400 theta=1 eps=0.002 M0=40 L=8 h=0.0025 dt=0.004: tau_C=114.672;  max M(1/2,t)/M0=1.000; mass balance err 1.3e-12; |D(kill)-D(rho2)|/maxD 2.1e-04
+    Prop 3.3(c), w=gamma/4=100: min ratio 43.8 at t=14.66 (733 windows); min (D-increment)/(eps w M(1/2,t)) = 59.6 theta/gamma (claim: >= 0.94 when eps theta w <= 1)
+    Prop 3.6, w=1: min ratio 1.95e+04 at t=36.60 (5683 windows); min (D-increment)/(eps M(1/2,t)) = 75.7 theta/gamma
+    rho2/(theta eta) at the end, at radii 0:0.00, 0.05:0.00, 0.1:0.00, 0.2:0.00, 0.3:0.00, 0.5:0.01, 0.7:0.44, 0.9:1.00;  E|X|^2 of rho1 at the end = 0.269
+[E (tau_C infinite, eps theta = 1)] gamma=100 theta=1 eps=1 M0=1.2 L=8 h=0.004 dt=0.004: tau_C=not reached by T=80;  max M(1/2,t)/M0=0.800; mass balance err 5.6e-14; |D(kill)-D(rho2)|/maxD 1.3e-03
+    Prop 3.3(c), w=gamma/4=25: min ratio 68.5 at t=0.74 (2746 windows); min (D-increment)/(eps w M(1/2,t)) = 4.11 theta/gamma (claim: >= 0.94 when eps theta w <= 1)
+    Prop 3.6, w=1: min ratio 1.19e+04 at t=1.46 (3346 windows); min (D-increment)/(eps M(1/2,t)) = 33.7 theta/gamma
+    rho2/(theta eta) at the end, at radii 0:0.01, 0.05:0.01, 0.1:0.01, 0.2:0.01, 0.3:0.03, 0.5:0.21, 0.7:0.76, 0.9:0.99;  E|X|^2 of rho1 at the end = 0.239
+[F (tau_C infinite, eps theta = 10)] gamma=100 theta=1 eps=10 M0=1.2 L=8 h=0.004 dt=0.002: tau_C=not reached by T=80;  max M(1/2,t)/M0=0.333; mass balance err 1.8e-14; |D(kill)-D(rho2)|/maxD 2.5e-03
+    Prop 3.3(c), w=gamma/4=25: min ratio 84.8 at t=0.68 (378 windows); min (D-increment)/(eps w M(1/2,t)) = 0.509 theta/gamma (claim: >= 0.94 when eps theta w <= 1)
+    Prop 3.6, w=1: min ratio 2.64e+04 at t=0.70 (378 windows); min (D-increment)/(eps M(1/2,t)) = 11.8 theta/gamma
+    rho2/(theta eta) at the end, at radii 0:0.01, 0.05:0.01, 0.1:0.01, 0.2:0.02, 0.3:0.05, 0.5:0.29, 0.7:0.79, 0.9:0.95;  E|X|^2 of rho1 at the end = 0.208

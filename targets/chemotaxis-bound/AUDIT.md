@@ -287,3 +287,13 @@ B ≥ B₂(c): L²/(1152Q*) < τ_C ≤ 4L²/Q* + 2, Q* = max{γ, log min{εM₀L
 formula L²/max{γ, log(εM₀)} fails, and the source's belief fails (an unbounded gain τ_D/τ_C with γ ≪ log(εM₀))**; Corollary R (risky regime: penalty at most a factor γ).
 [failed] non-radial data. Open: the 1/log γ loss in unit windows; the regime L² ≲ Q*; non-radial data; the exact power of γ in the risky regime.
 Hostile audit H (bc-88abc730…) and blind reconstruction H (bc-bca8b0bf…; level 1, `blind_statements_H.md`: R1–R6; isolated packet /tmp/n178_blindH) launched (13:58 PT).
+
+## Hostile audit H (bc-88abc730…, `audit_hostile_H.md`, md5 5619114dc1a97a38e8b2f1f48923855c), finished 2026-12-10 14:34 PT — recorded by the coordinator
+**No numbered result fails.** VALID: Lemma B1 and Proposition T0 (§1.3); Lemmas 2.1, 2.2 (with (S6)), 3.1, 3.2, 3.5, 4.2; **Propositions 3.3, S, 3.6 (Lemma T holds as
+posed)**; Remark 3.4; **Theorems H, H′, H2**; Corollaries 4.1, R; Remark 5.1 (correctly [failed]). VALID WITH FIXES: Example 3.7, Corollary 4.3, the ledger. NOT PROVED:
+the remark that (T) in the posed form 'must lose a factor 1/(εθ)'. Fixes (minor): F1 (that remark needs a time t ≤ τ_C − 1 with ‖ρ₁(t)‖₁ ≤ 2M(½,t), not shown and
+doubtful — reword as conditional, also in the record of constructor H above); F2 (Example 3.7's potential is C^{1,1}, not C²: smooth it or cite Krylov's
+Itô formula); F3 (example (a) refutes the sharpness belief; example (b) refutes only the 'exactly when' reading — fix §0 item 5(c)); F4 ((S6) had one earlier check,
+not two). Most dangerous steps: Lemma 3.1 at the end of the window (its only use of τ_C); then Lemma 2.2 with (S6) — both hold. Numerics (evidence): along coupled
+solutions Proposition 3.3(c) holds with margin ≥ 23 (γ = 100) and ≥ 44 (γ = 400); Monte Carlo confirms Lemma 3.2's identities incl. the sign of ∂_uΦ̃. Novelty:
+Propositions 3.3, 3.6, Theorems H, H′, H2, Corollaries 4.3, R NEW AS FAR AS WE CAN TELL (Corollary R's flux-limited analogue and Lemma 4.2 known). Awaiting blind H.

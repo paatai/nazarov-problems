@@ -1,0 +1,21 @@
+# gamma=100, theta=1, w=25, Euler-Maruyama dt=5e-4, 4000 paths; +- = one standard error
+narrow core 2/sqrt(gamma), eaten annulus growing, start |x|=1/2: max eaten mass/(pi/2) = 1.0000
+   (a) E int chiA = 50.2715 +- 0.0421   vs 2w-(E|X_T|^2-|x|^2)/2 = 50.0444
+   (b) chi E J = 1142.8059 +- 0.6709   vs E int|b|^2 + E int d_uPhi + Phi(x,0) - E Phi(X_T,T) = 1166.0011 + 0.5731 + (-6.2500) - (-1.7587) = 1162.0829
+   (c) (E int chiA)^2 / (E int R^2 * E int |b|^2) = 0.5806 (<= 1)
+   Lemma 3.1: max_u E|X_u|^2 = 0.2500 (<= 2.01);  Prop 3.3(a): E J/(theta w/gamma) = 45.712 (>= 1.66)
+narrow core 2/sqrt(gamma), eaten annulus growing, start x=0: max eaten mass/(pi/2) = 1.0000
+   (a) E int chiA = 50.1455 +- 0.0421   vs 2w-(E|X_T|^2-|x|^2)/2 = 49.9194
+   (b) chi E J = 1142.8035 +- 0.6709   vs E int|b|^2 + E int d_uPhi + Phi(x,0) - E Phi(X_T,T) = 1159.7529 + 0.5196 + (0.0000) - (-1.7587) = 1162.0313
+   (c) (E int chiA)^2 / (E int R^2 * E int |b|^2) = 0.5813 (<= 1)
+   Lemma 3.1: max_u E|X_u|^2 = 0.1696 (<= 2.01);  Prop 3.3(a): E J/(theta w/gamma) = 45.712 (>= 1.66)
+static thinned core q=0.131 (worst static, gamma=100), start |x|=1/2: max eaten mass/(pi/2) = 1.0000
+   (a) E int chiA = 50.0604 +- 0.0536   vs 2w-(E|X_T|^2-|x|^2)/2 = 50.0029
+   (b) chi E J = 500.7527 +- 0.3553   vs E int|b|^2 + E int d_uPhi + Phi(x,0) - E Phi(X_T,T) = 504.2904 + 0.0000 + (-0.8187) - (-0.8293) = 504.3009
+   (c) (E int chiA)^2 / (E int R^2 * E int |b|^2) = 0.8204 (<= 1)
+   Lemma 3.1: max_u E|X_u|^2 = 0.2594 (<= 2.01);  Prop 3.3(a): E J/(theta w/gamma) = 20.030 (>= 1.66)
+static thinned core q=0.131 (worst static, gamma=100), start x=0: max eaten mass/(pi/2) = 1.0000
+   (a) E int chiA = 49.9316 +- 0.0536   vs 2w-(E|X_T|^2-|x|^2)/2 = 49.8779
+   (b) chi E J = 500.1917 +- 0.3550   vs E int|b|^2 + E int d_uPhi + Phi(x,0) - E Phi(X_T,T) = 502.8710 + 0.0000 + (0.0000) - (-0.8293) = 503.7003
+   (c) (E int chiA)^2 / (E int R^2 * E int |b|^2) = 0.8205 (<= 1)
+   Lemma 3.1: max_u E|X_u|^2 = 0.2527 (<= 2.01);  Prop 3.3(a): E J/(theta w/gamma) = 20.008 (>= 1.66)
