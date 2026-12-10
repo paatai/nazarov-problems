@@ -1,0 +1,2 @@
+[start 158] NEW solution: psi(0)=28.579819088531 psi(1)-psi(0)^2=-3.4e-07 min=-14.3135 max=816.8061 roots=[0.003999 0.098458 0.830848 0.993226] resE=1.2e-01 tail=4.3e-02
+N=96 seed=22: 159 oscillatory starts, {'conv': 1, 'fail': 0}, new solutions beyond the known three: 1, time 11.3s

@@ -1,0 +1,4 @@
+N=32 seed=11 deflate=1: 3000 starts, 3000 completed, converged to psi=1: 0, nonconstant solutions: 0, failures: 3000
+   failures: undeflated max|r| quantiles (min, 10%, 50%, 90%) = [0.439 0.465 1.389 1.58 ]; ||log psi|| median = 6.68
+   failures with max|r| < 1e-3: 0
+time 30.7s

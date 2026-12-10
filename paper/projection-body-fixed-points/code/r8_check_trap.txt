@@ -1,0 +1,4 @@
+S1 (stated)  N=256: psi(0)=5.0700347870313  max|(E) residual| at 502 points = 3.9e-12  (relative to max|psi|^2: 5.9e-15)
+S2           N=256: psi(0)=-1.5250987174916  max|(E) residual| at 502 points = 2.5e-13  (relative to max|psi|^2: 2.6e-14)
+S3           N=256: psi(0)=-10.9884832950577  max|(E) residual| at 502 points = 2.1e-11  (relative to max|psi|^2: 1.4e-15)
+S4           N=320: psi(0)=28.5801478930871  max|(E) residual| at 502 points = 2.3e-09  (relative to max|psi|^2: 3.4e-15)

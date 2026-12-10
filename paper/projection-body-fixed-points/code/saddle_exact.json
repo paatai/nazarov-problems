@@ -1,0 +1,65 @@
+{
+ "k=2": {
+  "lambda_exact": "pi/2",
+  "lambda_exact_float": 1.5707963267948966,
+  "lambda_GL400": 1.5707802173784273,
+  "lambda_GL400_rel_err": -1.0255573045618545e-05,
+  "coef_exact": "-3/20",
+  "coef_exact_float": -0.15,
+  "closed_form": "-3/20",
+  "V0": "32*pi**4/3",
+  "Q0": "8*pi**2",
+  "second_differences_exact_lambda": [
+   -0.15000037503887828,
+   -0.15000009375242987,
+   -0.15000002343765187
+  ],
+  "constructor_text_value": -0.15,
+  "constructor_json_predicted": -0.149997692503953,
+  "constructor_json_numeric_eps0.005": -0.14999874148102776,
+  "rel_dev_json_predicted_vs_exact": -1.5383306979921407e-05,
+  "rel_dev_json_numeric_vs_json_predicted": 6.993288078283498e-06
+ },
+ "k=4": {
+  "lambda_exact": "-pi/12",
+  "lambda_exact_float": -0.26179938779914946,
+  "lambda_GL400": -0.2617873048266138,
+  "lambda_GL400_rel_err": -4.615355535115854e-05,
+  "coef_exact": "1/576",
+  "coef_exact_float": 0.001736111111111111,
+  "closed_form": "1/576",
+  "V0": "32*pi**4/3",
+  "Q0": "8*pi**2",
+  "second_differences_exact_lambda": [
+   0.0017361121158029405,
+   0.0017361113622844622,
+   0.0017361111739044735
+  ],
+  "constructor_text_value": 0.0017363,
+  "constructor_json_predicted": 0.0017362713554171006,
+  "constructor_json_numeric_eps0.005": 0.0017359509207892643,
+  "rel_dev_json_predicted_vs_exact": 9.230072025002978e-05,
+  "rel_dev_json_numeric_vs_json_predicted": -0.00018455331123020166
+ },
+ "k=6": {
+  "lambda_exact": "pi/32",
+  "lambda_exact_float": 0.09817477042468103,
+  "lambda_GL400": 0.09816470008756646,
+  "lambda_GL400_rel_err": -0.00010257561154471117,
+  "coef_exact": "-3/1024",
+  "coef_exact_float": -0.0029296875,
+  "closed_form": "-3/1024",
+  "V0": "32*pi**4/3",
+  "Q0": "8*pi**2",
+  "second_differences_exact_lambda": [
+   -0.002929687320551473,
+   -0.0029296874551378214,
+   -0.0029296874887844524
+  ],
+  "constructor_text_value": -0.0029293,
+  "constructor_json_predicted": -0.002929271414874018,
+  "constructor_json_numeric_eps0.005": -0.002929425502173899,
+  "rel_dev_json_predicted_vs_exact": -0.0001420237230017977,
+  "rel_dev_json_numeric_vs_json_predicted": 5.260260251013048e-05
+ }
+}

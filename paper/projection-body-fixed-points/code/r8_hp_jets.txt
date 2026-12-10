@@ -1,0 +1,15 @@
+solution #2: psi(0) = 5.070034787029295, psi'(0) = -148.360184167, psi''(0) = 5604.98870644
+   psi(1) - psi(0)^2 = 1.04e-34
+   psi'(1) + psi(0) psi'(0) = -2.53e-25
+   psi''(1) - (3/4 psi(0) psi''(0) + 3/8 psi'(0)^2) = -5.52e-21
+   max_j<=6 relative error of a'_j = (j+1) sum b_k b_l a_k a_l: 8.47e-18
+solution #3: psi(0) = -1.525098717491595, psi'(0) = -3.05146344918, psi''(0) = 2.05478575936
+   psi(1) - psi(0)^2 = -2.52e-36
+   psi'(1) + psi(0) psi'(0) = -1.57e-35
+   psi''(1) - (3/4 psi(0) psi''(0) + 3/8 psi'(0)^2) = -1.95e-32
+   max_j<=6 relative error of a'_j = (j+1) sum b_k b_l a_k a_l: 1.86e-21
+solution #1: psi(0) = -10.9884832950589, psi'(0) = 1095.98569627, psi''(0) = -89073.1806171
+   psi(1) - psi(0)^2 = -9.36e-34
+   psi'(1) + psi(0) psi'(0) = -6.79e-13
+   psi''(1) - (3/4 psi(0) psi''(0) + 3/8 psi'(0)^2) = -1.48e-8
+   max_j<=6 relative error of a'_j = (j+1) sum b_k b_l a_k a_l: 2.27e-8

@@ -1,0 +1,19 @@
+== ball psi=1 ==
+W: [1. 1. 1.]  U: [1. 1. 1.]  V: [1. 1. 1.]
+h_K(u) for psi=1 (should be 2*pi = 6.283185307180): [6.28318530718 6.28318530718 6.28318530718]
+
+== ellipsoids diag(a,a,b)B ==
+a=1.0000 b=1.0000: max|h_Z - h_E|=7.99e-15; max rel|4pi^2 UW - f_E|=0.00e+00; (E) residual=1.338e-01
+a=6.2832 b=6.2832: max|h_Z - h_E|=5.06e-14; max rel|4pi^2 UW - f_E|=6.66e-16; (E) residual=4.441e-16
+a=1.0000 b=2.0000: max|h_Z - h_E|=1.51e-14; max rel|4pi^2 UW - f_E|=2.62e-12; (E) residual=1.267e+00
+a=3.0000 b=0.5000: max|h_Z - h_E|=2.31e-14; max rel|4pi^2 UW - f_E|=3.78e-11; (E) residual=8.205e+00
+a=6.2832 b=5.0000: max|h_Z - h_E|=4.97e-14; max rel|4pi^2 UW - f_E|=1.74e-12; (E) residual=1.075e+00
+
+== random test functions: U = W + 2 s W', U+W = 2V, (E) <-> (E') bookkeeping ==
+trial 0: |U-W-2sW'|=8.6e-11  |U+W-2V|=6.8e-13  |(sW^2)'-WU|=3.4e-10  W(0)-psi(0)=0.0e+00
+trial 1: |U-W-2sW'|=9.5e-11  |U+W-2V|=8.2e-13  |(sW^2)'-WU|=8.0e-10  W(0)-psi(0)=4.4e-16
+trial 2: |U-W-2sW'|=2.8e-10  |U+W-2V|=3.2e-13  |(sW^2)'-WU|=6.4e-10  W(0)-psi(0)=0.0e+00
+
+== principal radii from the support function H(theta) (independent of the formula) ==
+ellipsoid(1,2): max|r_par - 2pi W|=3.10e-12, max|r_mer - 2pi U|=1.40e-11; horizontal radius rho=H sin+H' cos vs 2pi sqrt(s) W: 2.99e-12
+random: max|r_par - 2pi W|=7.16e-12, max|r_mer - 2pi U|=3.63e-11; horizontal radius rho=H sin+H' cos vs 2pi sqrt(s) W: 6.90e-12

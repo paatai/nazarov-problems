@@ -1,0 +1,25 @@
+file r8_search_N32_seed0.npz: 3 solutions at N=32
+
+=== solution #1 ===
+N=  48 conv=True it=  2 psi(0)=-10.9884835971445 psi(1)-psi(0)^2=4.1e-13 roots=[0.0239477258 0.4202055187 0.9607975631] min=-10.9884835971 resE=8.6e-05 resE'=5.1e-07 tail=1.4e-04 jet1=6.8e-02 jet2=2.1e+02 sigma_min(J)=2.08e-03
+N=  64 conv=True it=  1 psi(0)=-10.9884832957201 psi(1)-psi(0)^2=8.7e-13 roots=[0.0239477419 0.4202296297 0.9607974839] min=-10.9884832957 resE=3.4e-07 resE'=1.2e-09 tail=2.6e-07 jet1=-4.8e-04 jet2=-2.7e+00 sigma_min(J)=2.16e-03
+N=  96 conv=True it=  1 psi(0)=-10.9884832949878 psi(1)-psi(0)^2=-3.6e-13 roots=[0.0239477413 0.4202296844 0.9607974842] min=-10.9884832950 resE=6.2e-10 resE'=4.3e-11 tail=1.7e-11 jet1=1.2e-08 jet2=2.5e-04 sigma_min(J)=2.24e-03
+N= 128 conv=True it=  0 psi(0)=-10.9884832949879 psi(1)-psi(0)^2=-1.3e-12 roots=[0.0239477413 0.4202296844 0.9607974842] min=-10.9884832950 resE=6.2e-10 resE'=4.3e-11 tail=3.7e-14 jet1=-4.4e-09 jet2=1.8e-04 sigma_min(J)=2.28e-03
+N= 192 conv=True it=  1 psi(0)=-10.9884832947023 psi(1)-psi(0)^2=1.3e-12 roots=[0.0239477413 0.4202296844 0.9607974842] min=-10.9884832947 resE=9.2e-10 resE'=4.4e-11 tail=3.8e-14 jet1=-6.2e-08 jet2=-8.4e-04 sigma_min(J)=2.33e-03
+N= 256 conv=True it=  1 psi(0)=-10.9884832950578 psi(1)-psi(0)^2=-4.3e-12 roots=[0.0239477413 0.4202296844 0.9607974842] min=-10.9884832951 resE=5.7e-10 resE'=4.3e-11 tail=3.3e-14 jet1=8.9e-08 jet2=3.0e-03 sigma_min(J)=2.36e-03
+
+=== solution #2 ===
+N=  48 conv=True it=  1 psi(0)=5.0700347870295 psi(1)-psi(0)^2=-6.4e-14 roots=[0.1294069336 0.7933869049] min=-0.8231287835 resE=9.9e-10 resE'=1.8e-11 tail=2.7e-09 jet1=-6.4e-07 jet2=-2.0e-03 sigma_min(J)=1.29e-02
+N=  64 conv=True it=  1 psi(0)=5.0700347870268 psi(1)-psi(0)^2=-2.0e-13 roots=[0.1294069336 0.793386905 ] min=-0.8231287830 resE=1.1e-10 resE'=1.8e-11 tail=1.4e-12 jet1=5.8e-10 jet2=4.9e-07 sigma_min(J)=1.31e-02
+N=  96 conv=True it=  0 psi(0)=5.0700347870267 psi(1)-psi(0)^2=1.5e-13 roots=[0.1294069336 0.793386905 ] min=-0.8231287830 resE=1.1e-10 resE'=1.8e-11 tail=7.9e-15 jet1=6.6e-10 jet2=5.0e-07 sigma_min(J)=1.34e-02
+N= 128 conv=True it=  0 psi(0)=5.0700347870267 psi(1)-psi(0)^2=2.4e-13 roots=[0.1294069336 0.793386905 ] min=-0.8231287830 resE=1.1e-10 resE'=1.8e-11 tail=1.1e-14 jet1=3.3e-09 jet2=6.4e-06 sigma_min(J)=1.35e-02
+N= 192 conv=True it=  1 psi(0)=5.0700347869687 psi(1)-psi(0)^2=-5.4e-13 roots=[0.1294069336 0.793386905 ] min=-0.8231287830 resE=1.7e-10 resE'=1.8e-11 tail=1.5e-14 jet1=-1.7e-09 jet2=-3.8e-05 sigma_min(J)=1.36e-02
+N= 256 conv=True it=  1 psi(0)=5.0700347870312 psi(1)-psi(0)^2=-2.5e-14 roots=[0.1294069336 0.793386905 ] min=-0.8231287830 resE=1.1e-10 resE'=1.8e-11 tail=1.2e-14 jet1=-2.4e-08 jet2=-8.3e-04 sigma_min(J)=1.37e-02
+
+=== solution #3 ===
+N=  48 conv=True it=  1 psi(0)=-1.5250987174916 psi(1)-psi(0)^2=1.8e-14 roots=[0.4467720987] min=-1.9040458153 resE=7.8e-12 resE'=2.8e-12 tail=1.8e-15 jet1=2.2e-11 jet2=2.0e-08 sigma_min(J)=9.83e-02
+N=  64 conv=True it=  1 psi(0)=-1.5250987174917 psi(1)-psi(0)^2=-1.4e-14 roots=[0.4467720987] min=-1.9040458153 resE=8.0e-12 resE'=2.6e-12 tail=2.9e-15 jet1=-9.5e-11 jet2=-1.4e-07 sigma_min(J)=9.81e-02
+N=  96 conv=True it=  1 psi(0)=-1.5250987174921 psi(1)-psi(0)^2=4.0e-15 roots=[0.4467720987] min=-1.9040458153 resE=7.8e-12 resE'=2.7e-12 tail=2.7e-15 jet1=1.3e-11 jet2=6.5e-08 sigma_min(J)=9.78e-02
+N= 128 conv=True it=  1 psi(0)=-1.5250987174917 psi(1)-psi(0)^2=5.1e-14 roots=[0.4467720987] min=-1.9040458153 resE=7.8e-12 resE'=2.8e-12 tail=3.3e-15 jet1=3.0e-10 jet2=2.0e-06 sigma_min(J)=9.76e-02
+N= 192 conv=True it=  1 psi(0)=-1.5250987174944 psi(1)-psi(0)^2=5.3e-15 roots=[0.4467720987] min=-1.9040458153 resE=8.8e-12 resE'=1.6e-12 tail=3.8e-15 jet1=3.0e-10 jet2=1.5e-06 sigma_min(J)=9.74e-02
+N= 256 conv=True it=  1 psi(0)=-1.5250987174916 psi(1)-psi(0)^2=-1.6e-14 roots=[0.4467720987] min=-1.9040458153 resE=7.7e-12 resE'=2.8e-12 tail=3.7e-15 jet1=2.8e-09 jet2=9.5e-05 sigma_min(J)=9.73e-02

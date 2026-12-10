@@ -1,0 +1,8 @@
+[start 12, kind 3, it 7] NEW solution #1: psi(0)=-1.525098717492 psi(1)=2.3259260981 psi(1)-psi(0)^2=-4.88e-15 min=-1.9040 max=3.0984 roots=[0.446772] resE=7.8e-12 resE'=2.8e-12 cheb tail=1.6e-15
+[start 21, kind 2, it 14] NEW solution #2: psi(0)=5.070034787029 psi(1)=25.7052527417 psi(1)-psi(0)^2=-1.32e-12 min=-0.8231 max=25.7053 roots=[0.129407 0.793387] resE=9.9e-10 resE'=1.8e-11 cheb tail=2.7e-09
+[start 33, kind 3, it 120] NEW solution #3: psi(0)=-10.988483597144 psi(1)=120.7467717647 psi(1)-psi(0)^2=1.96e-12 min=-10.9885 max=120.7468 roots=[0.023948 0.420206 0.960798] resE=8.6e-05 resE'=5.1e-07 cheb tail=1.4e-04
+
+N=48 seed=1: 3000 starts, {'conv': 3, 'fail': 2997, 'conv_known': 0}, distinct nonconstant solutions: 3, time 107.7s
+#1: psi(0)=-1.525098717492, psi(1)=2.32592610, min=-1.904046, positive=False, roots=[0.446772], resE=7.8e-12, tail=1.6e-15
+#2: psi(0)=5.070034787029, psi(1)=25.70525274, min=-0.823129, positive=False, roots=[0.129407 0.793387], resE=9.9e-10, tail=2.7e-09
+#3: psi(0)=-10.988483597144, psi(1)=120.74677176, min=-10.988484, positive=False, roots=[0.023948 0.420206 0.960798], resE=8.6e-05, tail=1.4e-04
