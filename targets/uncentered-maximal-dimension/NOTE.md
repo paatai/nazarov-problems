@@ -1,3 +1,5 @@
+STATUS (2026-12-09 16:37 PT): VERIFIED (hostile + blind), second pass: the fractional tiling lemma with constant 1 is FALSE (exact certificate on a 128×128 square with two unit holes; all n ≥ 2); LSA_1 and the restricted inequality fail; constant 2^(n/2) holds (ε*_cube(2,p,1) > 0 for p < 2). Sharp value not refuted. See AUDIT.md.
+
 STATUS (2026-12-09 13:51 PT): VERIFIED (hostile + blind) → N029 PARTIAL (modest): cubes — ε* ≤ (p/(p−1))^(1/p) − 1 in every dimension and non-increasing in n; sharp value in every dimension conditional on the fractional partition lemma (exact tilings fail: Trotter 1985 / Bennett–Sharpley problem); K-radial classes; balls — radial and slab families grow with n; small-λ bound (n−2)λ + O(n²λ²). See AUDIT.md.
 
 # Target uncentered-maximal-dimension — dimension dependence of Lerner's lower bound for uncentered maximal operators over cubes and balls (N029 = P107-Q1)

@@ -45,3 +45,31 @@ KNOWN IN SUBSTANCE; Prop. 7.3 NEW AS FAR AS WE CAN TELL. The restricted inequali
 - λ → 0: M_λ ≥ ((1+λ)/2)^n M_1; balls, n ≥ 3, p > n/(n−2): ε*(n,p,λ) ≤ (n−2)λ + O(n²λ²) (new; the term (n/2)λ^(n−2) is redundant).
 Apply S1 and m1–m10. **N029 → PARTIAL (modest).** Question (a) remains open (cubes: the fractional partition lemma; balls: conjectured growth), and (b) is open below
 the fixed-point range. Paper: `paper/uncentered-maximal-dimension/` (version 1).
+
+## Second pass (constructor B, finished 2026-12-09 16:00 PT; `constructor_B.md`, 485 lines)
+Target: the fractional tiling lemma (FPL). Claims: Lemmas B1–B4 (crossing cubes useless in the limit η → 0; certificates; a finite exact check in the plane;
+cell-averaged relaxation); **Thm B5** (FPL_(2,1) is false: V_* = [0,128]² minus the open unit squares (55,56)×(63,64) and (72,73)×(63,64) has an exact integer inside
+certificate w with ∫_Q w ≤ |Q| for every closed square Q ⊂ V̄_* touching ∂V_*, ∫w = |V_*| + 2.8785); Lemmas B6–B9 (tensorization, slicing, crossing certificate ⟹
+LSA_1 fails, existence of crossing certificates); **Cor. B10** (LSA_1 false in every n ≥ 2; explicit crossing certificate f with ∫f = |V_*| + 0.2382); **Cor. B11**
+(|{M1_E > t}| ≥ |E|/t false for t ≤ 3/4 in every n ≥ 2; Lerner's C_n(λ) < 1/λ); **Prop. B12** (FPL_(n,2^(n/2)): C = 2 in the plane, ε*_cube(2,p,1) > 0 for p < 2,
+C_n(λ) ≥ 1/(2^(n/2)λ)). The conjectured sharp value is not refuted. Missing: a dimension-free covering constant.
+- Hostile audit B (bc-cd3c9e9b…, `audit_hostile_B.md`), finished 2026-12-09 16:34 PT: **VALID WITH FIXES**, no fatal or serious finding (10 minor, each with an
+  exact fix; e.g. the B6 prism threshold is 0.012% too small). VALID: Thm B5, the crossing certificate, B2, B4, B8, B10, B11, B12; VALID WITH FIXES: B1, B3, B6, B7, B9.
+  Independent exact checker (no shared code with `code_B/`): zero violations in both certificates; both checkers catch one-cell perturbations of size 10⁻⁸; the
+  crossing certificate alone gives C ≥ 1 + 1.45·10⁻⁵ without B1. Novelty: B5, B10, B11, B12 NEW AS FAR AS WE CAN TELL; the duality lemmas KNOWN IN SUBSTANCE.
+- Blind reconstruction B (bc-83df9601…, `blind_reconstruction_B.md`), finished 2026-12-09 16:36 PT: all six claims reconstructed, none false. Own exact checker
+  (integers and fractions only): R2 — 65,528 square families plus 32,503 integer squares, max ∫_Q w − |Q| = −8.23·10⁻⁷, ∫w = |V_*| + 2.878480911; R4 — 52,288,872
+  families (835,936 crossing a hole, 51,387,408 leaving [0,128]²), max excess −4.92·10⁻⁷, ∫f = |V_*| + 0.238213539; sides < 1 pass (cells touching ∂V or a hole have
+  w ≤ 1 − 2⁻²⁰). R1 ((a) needs w bounded, true here), R3, R6 proved; R5 proved for t ≤ 0.7506.
+
+## Coordinator's verdict, second pass (2026-12-09 16:37 PT)
+**VERIFIED (hostile audit + blind reconstruction, three independent exact checkers):** the fractional tiling lemma with constant 1 is **false**: the voxel set V_*
+(a 128×128 square with two unit holes 16 apart) is not 1-coverable (exact integer certificate, excess 2.8785), and FPL_(n,1) fails in every dimension n ≥ 2 (products,
+slicing; a polycube ball in ℝ³); the level-set inequality ∫_(Mf>t) f ≤ t|{Mf>t}| fails for the uncentered cube maximal function in every n ≥ 2 (explicit f), and so
+does the restricted inequality |{M1_E > t}| ≥ |E|/t for every t ≤ 0.75 (hence Lerner's local constant satisfies C_n(λ) < 1/λ for n ≥ 2, λ ≤ 3/4); positively, every
+open set has a cover by cubes not contained in it of total measure ≤ 2^(n/2)|U|, so ‖M_cube f‖_p^p ≥ p/((p−1)2^(n/2))‖f‖_p^p, ε*_cube(2,p,1) ≥ (p/(2(p−1)))^(1/p) − 1 > 0 for
+1 < p < 2, and C_n(λ) ≥ 1/(2^(n/2)λ). NEW AS FAR AS WE CAN TELL (duality lemmas known in substance). The conjectured sharp value ε*_cube = (p/(p−1))^(1/p) − 1 is
+**not** refuted; the level-set route to it is closed. Apply the hostile's ten minor fixes. **N029 stays PARTIAL; status upgraded to (stronger)**: the first-pass
+open statement "FPL" is now settled negatively. Open: a dimension-free covering constant C (FPL_(n,C)), which would give a dimension-free bound for p < C/(C−1);
+the true order of ε*(n,p,1) for cubes and balls. Paper 93 needs version 2 (its §4 states FPL as open).
+

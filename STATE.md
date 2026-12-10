@@ -1464,6 +1464,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   certificate, B2, B4, B8, B10, B11, B12 VALID; B1, B3, B6, B7, B9 VALID WITH FIXES. Independent exact checker (no shared code): zero violations in both
   certificates; both checkers catch 10⁻⁸ one-cell perturbations; the crossing certificate alone gives C ≥ 1 + 1.45·10⁻⁵ (without B1). Novelty: B5, B10, B11,
   B12 NEW AFAWCT; duality lemmas known in substance; sharp constant not refuted. Awaiting blind B.
+  Blind B done (16:36 PT, bc-83df9601…): all six reconstructed, none false; own exact checker 0 violations (R2: max excess −8.23e−7; R4: 52.3M families, max
+  −4.92e−7); R5 for t ≤ 0.7506. **VERIFIED → N029 second pass** (16:37 PT; FPL_(n,1) false, LSA_1 and restricted inequality false, C = 2^(n/2) positive); N029
+  stays PARTIAL (stronger); YAML, sheet, NOTE, README updated; Paper 93 v2 writer launched.
 - ad-regular-zbar-kernel (N053): blind C (bc-8ecd2c6f…) produced no file in 3 h → blind C2 (bc-b4d52eea…) launched with separate output files.
 - projection-body-fixed-points (N108) constructor B (bc-c1e62cc3…; launched 16:05 PT): Lemma S (strictly convex zonoids of revolution with ΠZ = diag(a,a,b)Z are
   ellipsoids), then Lemma M (mixed configurations).

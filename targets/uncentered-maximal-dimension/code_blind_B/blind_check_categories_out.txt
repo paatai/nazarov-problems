@@ -1,0 +1,62 @@
+{
+ "inside": {
+  "inV": {
+   "families": 65528,
+   "at": {
+    "corner": [
+     72,
+     64
+    ],
+    "orientation": "LD",
+    "m": 1,
+    "kind": "vertex"
+   },
+   "best_value": "-865589/1051117748224",
+   "best_float": -8.234938487743405e-07
+  }
+ },
+ "cross": {
+  "inV": {
+   "families": 65528,
+   "at": {
+    "corner": [
+     55,
+     64
+    ],
+    "orientation": "RU",
+    "m": 1,
+    "kind": "vertex"
+   },
+   "best_value": "-24797/50385125376",
+   "best_float": -4.921492169554386e-07
+  },
+  "hole": {
+   "families": 835936,
+   "at": {
+    "corner": [
+     72,
+     67
+    ],
+    "orientation": "LU",
+    "m": 3,
+    "kind": "theta=0"
+   },
+   "best_value": "-1/262144",
+   "best_float": -3.814697265625e-06
+  },
+  "out": {
+   "families": 51387408,
+   "at": {
+    "corner": [
+     0,
+     127
+    ],
+    "orientation": "LD",
+    "m": 1,
+    "kind": "theta=0"
+   },
+   "best_value": "-1/1048576",
+   "best_float": -9.5367431640625e-07
+  }
+ }
+}

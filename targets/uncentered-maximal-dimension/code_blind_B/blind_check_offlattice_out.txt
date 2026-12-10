@@ -1,0 +1,22 @@
+{
+ "tested": 232662,
+ "admissible": 200000,
+ "admissible_side_ge1": 140340,
+ "admissible_side_lt1": 59660,
+ "with_lattice_corner": 22372,
+ "violations_of_prediction": 0,
+ "max_F_side_ge1": "-1/1048576",
+ "max_F_side_ge1_float": -9.5367431640625e-07,
+ "at_ge1": [
+  "762/7",
+  "0",
+  "1"
+ ],
+ "max_F_side_lt1": "-4761/65536393216589824",
+ "max_F_side_lt1_float": -7.264665884595561e-14,
+ "at_lt1": [
+  "25371797407436/1000006000009",
+  "0",
+  "276/1000003"
+ ]
+}
