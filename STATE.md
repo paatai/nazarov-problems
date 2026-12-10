@@ -1885,7 +1885,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (Lemma AC on J iff no atom; interior atoms are two-sided limits of atoms); ⟹ non-atomic classification unconditional, **prob:full under (H1) when the closure of
   the atoms is countable**; missing lemma (AC-atom). Hostile E (bc-2eae1eba…) and blind E (bc-c52146af…; level 1, R1–R5) launched (06:21 PT).
   Hostile E (06:47 PT): VALID WITH FIXES (m1–m6 minor; credit Carrillo–Chipot–Huang, Riesz equilibrium theory, Jaye–Nazarov II §9.1); application NEW AFAWCT.
-  Awaiting blind E.
+  Blind E (06:57 PT): R1–R4 proved (R1, R3(c), R4(ii) stronger: prob:full when Ā Lebesgue-null), R5 not reconstructed (AC1 one-pass †). **VERIFIED → N060
+  fifth pass** (06:59 PT); N060 PARTIAL (stronger); AUDIT, NOTE, YAML, sheet (17), README updated; paper v5 writer launched.
 - N213 constructor C done (06:17 PT): prob:L1 at p = 4 NOT proved; modest results (L⁴ identity, antipodal reformulation, flat case for every p > 2, prob:sym ⟸
   weighted Bernstein); missing lemma (AML₄). Recorded unaudited; no audit commissioned.
 - N108 constructor G done (06:13 PT): Lemma S NOT proved; modest results (G1: monotone on [0, ½] ⟹ ψ ≡ 1; G2: non-nesting of solutions of ΠK = TK / Π²K = cK in every
@@ -1898,7 +1899,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   [½, ¾]; (M2D) failed; N178 PARTIAL (stronger); AUDIT, NOTE, YAML, sheet, README updated; paper v4 writer launched (06:35 PT, bc-139794cf…).
   N178 paper v4 writer done (06:52 PT): 36 pp. (v3: 31); new §9 (Lemma 9.1 skew product, Thm 9.3, Theorem K (disk: γ^{1/4}(1+ρ)), Theorem L (all data, t ≥ 2:
   Cγ^{3/4}; far field from the blind), Cor. M (exponent in [½, ¾])); Problem 12.7 (exact exponent); Remark 12.8 ((M2D) false); md5 19236114… / 586945d6…; clean
-  build. Flags: Theorem L uses Lemma 8.16 (†) as A(γ) ≤ Cγ^{1/2}; [Ga], [PR] from memory. Source + STATUS + code committed (PDF held back); two v4 audits launched.
+  build. Flags: Theorem L uses Lemma 8.16 (†) as A(γ) ≤ Cγ^{1/2}; [Ga], [PR] from memory. Source + STATUS + code committed (PDF held back; d8871b2b); two v4
+  audits launched: auditor 1 bc-7d96a1d8… (mathematics; decide the Lemma 8.16 dependence), auditor 2 bc-a9f9f518… (consistency, credits, literature, code).
 - N205 paper v2 writer done (05:55 PT): 21 pp. (v1: 14); title 'On the sharp constant in the L^p Poincaré inequality on the Hamming cube and in Gauss space for
   1<p<2'; new §8 (Ehrhard reduction credited as known, sketch; Theorem G 1D gain 1 − c(2−p), c = 0.011; Corollary H all n; affine bound 0.044δ; p₀ = 2 − 10⁻⁶
   only in a † remark); Problem 9.1 (Gaussian threshold ≈ 1.1156); md5 51b522e5… / bf09a363…; clean build. Flags: Prop. 8.11 (constant combination) ‡; the level-2

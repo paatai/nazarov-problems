@@ -167,3 +167,22 @@ zero measure to W′ in §0); m6 (credit the one-dimensional displacement-convex
 equilibrium theory for s < 0, and Jaye–Nazarov II §9.1 as the closest known analogue of AC0). Numerics: an explicit reflectionless configuration (Theorem C): first
 variation zero, G″ < 0 on the interval, no monotone competitor lowers Φ, splitting an atom lowers Φ at the predicted rate; code_E outputs reproduce byte for byte.
 Novelty: the ingredients are known; their application to reflectionless measures NEW AS FAR AS WE CAN TELL. Open: (AC-atom), infinitely many gaps, anything without (H1).
+
+## Blind reconstruction E (bc-c52146af…, `blind_reconstruction_E.md`, md5 d35f77721e0f7da94ad8de7a103f240f), finished 2026-12-10 06:57 PT — recorded by the coordinator
+Level 1 (`blind_statements_E.md`): **R1–R4 PROVED, no extra hypotheses; R5 not reconstructed.** R1 stronger: V attains its maximum over Ī at EVERY point of supp ν ∩ I
+(energy argument: convexity under monotone rearrangement on an atom-free interval, ν|_I a minimiser, moving a small mass to any point); the no-atom hypothesis is
+necessary (V has a strict local minimum at every atom). R2 from R1 with lem:derivative and lem:weyl. R3 with (c) strengthened: near an interior atom, Ā has positive
+Lebesgue measure. R4 with (ii) strengthened: prob:full holds under (H1) whenever Ā is Lebesgue-null (not only countable). R5 (polynomial lower mass bound): not
+reconstructed — it amounts to 'the mass bound excludes atoms' (the constructor's Proposition TH, verified by the hostile audit only). Numerics agree with Theorem J.
+
+## Coordinator's verdict, fifth pass (2026-12-10 06:59 PT)
+**VERIFIED (hostile audit E: VALID WITH FIXES; blind reconstruction E, level 1: R1–R4 proved, R5 not reconstructed).** Verified by two passes: **Theorem MP (maximum
+principle on atom-free intervals; the blind's stronger form: maximum at every support point)**; **Theorem AC0: Lemma AC holds on every open interval J ⊂ supp ν without
+atoms, with a continuous positive density**; Theorem S (structure; every interior atom is a two-sided limit of atoms; near it Ā has positive Lebesgue measure; the
+singular continuous part is carried by Ā; Lemma AC on J iff J has no atom); consequences: **Corollary W′ (every non-atomic k-reflectionless ν with (H1) is c·m₁ or
+c(±(t − p))_+^{β/2}dt, unconditionally)**; **Problem prob:full under (H1) whenever Ā is Lebesgue-null (in particular countable, e.g. finitely many atoms)**; Theorem HL″;
+Theorem G′ (with the paper's daggers inherited, hostile m4). One pass only (hostile, †): Corollary AC1 (Lemma AC under a polynomial lower mass bound) and Proposition TH.
+Required fixes: hostile m1–m6 (m6: credit Carrillo–Chipot–Huang / Carrillo–Ferreira–Precioso for the 1D displacement-convexity criterion, classical Riesz equilibrium
+theory for s < 0, and Jaye–Nazarov II §9.1 as the closest analogue of AC0). Novelty: the ingredients are known; their application to reflectionless measures NEW AS
+FAR AS WE CAN TELL. **N060 stays PARTIAL (stronger).** Open: (AC-atom) — whether an atom can lie in the interior of the support (equivalent to the full Lemma AC and
+to prob:full under (H1)); infinitely many gaps; anything without (H1). Paper version 5 writer launched.
