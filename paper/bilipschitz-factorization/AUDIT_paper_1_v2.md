@@ -302,3 +302,36 @@ paper uses the Lipschitz bound.
 - **O6 (l. 207).** The blind reconstruction was given Theorem H in the weaker form with δ_i → 0 (see
   `blind_statements_B.md`, R3). "was given … the statements of … Theorem H" could read "a weaker form of Theorem H
   (failure along a sequence δ_i → 0)". The next sentence already says that it proved the stronger form.
+
+## Confirmation of revision 1
+
+**Result: PASS.**
+
+- **Files checked (2026-12-10 14:25 UTC).** Revision 1 is commit c2c50642. `main.tex` md5 is
+  32bc6b4c55918e38a077b5c42eff19e0, identical to `git show c2c50642:…/main.tex`. The working-tree `main.pdf` md5 is
+  13e9d8ab329c9b579292197e852f49b4, with 20 pages.
+- **(a) My fixes are in place, exactly.** For each of R1, R2 and R3, the Old string now occurs 0 times and the New
+  string exactly once (l. 762, l. 762, l. 497).
+- **(b) The other changes are correct.**
+  - **Marker paragraph (l. 209).** It now adds "parts (i)(b) and (ii) of Theorem D by the hostile audit of the first
+    pass (the blind reconstruction of the first pass checked only the form (c) of μ_h)". This agrees with `AUDIT.md`
+    l. 22–24: the blind H1 is "nearly a tautology", and the constraint on c was left to the hostile audit. It also
+    agrees with version 1's record in `STATUS.md` l. 401–402.
+  - **Unmarked parts of Theorem D.** Leaving (i)(a), (i)(c) and (iii) unmarked is right. (a) is equivalent to |κ| ≤ k,
+    which is part of the form (c) that the blind checked, and (iii) is algebra.
+  - **New markers in Theorem D (l. 146, l. 149).** `\onepass{}` is now at the start of items (b) and (ii). The fresh
+    PDF renders them as "(b) (†) …" and "(ii) (†) Conversely, …", matching the paragraph.
+  - **Novelty of Lemma 8.4 (l. 203).** "Lemma 8.4 is elementary and new as far as we can tell" agrees with the
+    second-pass verdict in `AUDIT.md` l. 87, which lists Lemma C as new as far as we can tell.
+- **(c) Nothing else changed.** `git diff b7d631c3 c2c50642 -- paper/bilipschitz-factorization/main.tex` has exactly
+  six changed lines: l. 146, 149, 203, 209, 497 and 762. They hold the seven replacements listed in `STATUS.md`
+  ("Version 2, revision 1"): R1 and R2 are both on l. 762.
+  - There are 10 uses of `\onepass{}` (the paragraph plus nine statements) and 2 of `\newinpaper{}`.
+  - The author line and the single acknowledgment are unchanged.
+- **(d) Fresh build.** Four `pdflatex` passes in `/tmp/audit1v2_rev1_bVfQ` give:
+  - exit code 0 for every pass, and 20 pages;
+  - 0 errors and 0 warnings;
+  - 0 undefined references, 0 overfull and 0 underfull boxes, and no rerun request;
+  - no "??" in the text.
+  The `pdftotext -layout` output is byte-identical to that of the working-tree `main.pdf`. The PDF md5s differ only
+  through build timestamps. Author and title metadata are as before, with Creator and Producer empty.

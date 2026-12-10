@@ -1,4 +1,12 @@
-## Version 2, revision 1 (coordinator, 2026-12-10 14:24 UTC) — awaiting confirmation by both v2 auditors
+## Version 2: FINAL (2026-12-10 14:28 UTC) — both v2 auditors confirmed revision 1 (PASS, PASS)
+
+Audit 1 confirmation (`AUDIT_paper_1_v2.md`): PASS — R1–R3 exactly; the other changes correct (Theorem D marker claim matches AUDIT.md and version 1's STATUS;
+Lemma 8.4 new per the second-pass verdict); six lines differ, holding the seven replacements. Audit 2 confirmation (`AUDIT_paper_2_v2.md`): PASS — its six pairs exactly;
+the Remark 7.6 addition correct (Step 5 of Lemma 8.4 uses |m(z) − m(z*)| ≤ Λ_φ r); the audited source plus the seven replacements reproduces `main.tex` byte for byte.
+Final files: `main.tex` md5 `32bc6b4c55918e38a077b5c42eff19e0`, `main.pdf` md5 `13e9d8ab329c9b579292197e852f49b4`, 20 pages. Title: 'The quasiconformal
+factorization of Nazarov–Polterovich–Sodin is not uniformly Lipschitz'.
+
+## Version 2, revision 1 (coordinator, 2026-12-10 14:24 UTC) (confirmed)
 
 Both v2 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v2.md`: R1–R3; audit 2 `AUDIT_paper_2_v2.md`: R1–R3, six pairs); no mathematical error; [LV, p. 222]
 confirmed by audit 2. Revision 1 = 7 exact replacements: §10(e) maxima 0.95 and 1.15 (a1 R1, R2 = a2 R1a, R1b; stored 0.951 and 1.153); Remark 7.6: the proof of

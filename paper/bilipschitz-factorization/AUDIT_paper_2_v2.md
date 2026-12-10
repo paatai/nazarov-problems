@@ -376,3 +376,60 @@ No error was found.
 - `code_audit2_v2/check_fixes.py` (4.1 kB): checks that each Old occurs exactly once, applies the fixes to a `/tmp` copy,
   builds it with four passes, and checks the log and text.
 - `code_audit2_v2/out_check_fixes.txt` (0.7 kB): its output.
+
+## Confirmation of revision 1
+
+**Result: PASS.** Revision 1 (commit `c2c50642`) is confirmed. No further fix is needed.
+
+- **Files checked.**
+  - `main.tex`: md5 `32bc6b4c55918e38a077b5c42eff19e0`, the same in the working tree and in `c2c50642`.
+  - Working-tree `main.pdf`: md5 `13e9d8ab329c9b579292197e852f49b4`, 20 pages.
+- **What this confirmation wrote.** No git write command was run. Only this section was added; the build was done in a
+  fresh `/tmp` directory.
+
+### (a) My fixes are in place
+
+All six pairs were applied exactly: R1a, R1b, R2a, R2b, R2c and R3.
+
+- Each Old string occurred once in `b7d631c3` and occurs nowhere in `c2c50642`.
+- Each New string occurs exactly once in `c2c50642`.
+- The rebuilt PDF shows all six changes:
+  - "the maxima are 0.85 and 0.95" and "they are 1.99 and 1.15";
+  - "(b) (†) …" and "(ii) (†) Conversely, …" in Theorem D;
+  - "parts (i)(b) and (ii) of Theorem D" in the marker paragraph;
+  - "elementary and new as far as we can tell" for Lemma 8.4.
+
+### (b) The Remark 7.6 change is correct
+
+- Old: `that is real and non-zero at $z^*$; so does the proof of Theorem~\ref{thm:H}.`
+- New: `that is real and non-zero at $z^*$; so does the proof of Theorem~\ref{thm:H}, which uses in addition that $m$ is Lipschitz near $z^*$ (Lemma~\ref{lem:coeff}).`
+
+The added claim is true. The proof of Theorem H goes through Theorem G, which uses Lemma 8.4. Step 5 of the proof of
+Lemma 8.4 bounds \(|m(z)-m(z^*)|\le\Lambda_\varphi r\) on \(\overline{D(z^*,s/2)}\), using
+\(|\nabla m|\le|\nabla\varphi|/\varphi\). Mere continuity of \(m\) would not give the \(O(r)\) term that Proposition 8.6
+needs. This is the point of my optional suggestion O1.
+
+The following "They do not apply to (BL)" still reads correctly.
+
+### (c) Nothing else changed
+
+- Applying the seven replacements (my six pairs and the Remark 7.6 pair) to the audited `main.tex` of `b7d631c3`
+  reproduces the `main.tex` of `c2c50642` byte for byte.
+- `git diff b7d631c3 c2c50642` changes no file in `code/`. Apart from `main.tex`, it touches only `STATUS.md` (the new
+  'Version 2, revision 1' section, which lists the seven replacements correctly) and the two audit reports and their
+  scripts.
+
+### (d) Fresh build
+
+Four pdflatex passes of the new `main.tex` in `/tmp/audit2v2_confirm_142623`:
+
+- every pass exited 0;
+- 0 errors, 0 warnings, 0 undefined references, 0 overfull and 0 underfull boxes;
+- 20 pages, 516 487 bytes;
+- no `??` in the extracted text.
+
+The extracted text is identical to that of the working-tree `main.pdf`. The two PDFs are also byte-identical apart from
+`/CreationDate`, `/ModDate` and `/ID`.
+
+The metadata are unchanged: the ASCII title, `pdfauthor` "Curated by Paata Ivanisvili", and empty Creator and Producer
+fields. The acknowledgment sentence occurs once.

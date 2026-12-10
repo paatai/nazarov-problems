@@ -1788,6 +1788,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   the new title verified.
   N082 paper v2 audit 2 (06:23 PT): PASS WITH FIXES (R1 = a1 R1/R2; R2 † for Theorem D (i)(b), (ii); R3 Lemma 8.4 new AFAWCT); [LV p. 222] confirmed. Revision 1
   by the coordinator (06:24 PT; 7 replacements merging both; 20 pp.; md5 32bc6b4c… / 13e9d8ab…; clean build); confirmations requested.
+  Audit 1 confirmation (06:26 PT): PASS. Audit 2 confirmation (06:27 PT): PASS → **N082 PAPER v2 FINAL (20 pp.; title '… is not uniformly Lipschitz')**; main.pdf
+  committed; sheet and README updated.
   N178 constructor C done (04:17 PT; unaudited): Bessel bounds (F2a sharp, F2b), conj:F, conj:L(iii) strong form, universal on-diagonal bound ⟹ **sup_{t≥1}‖P_t‖^rad
   ≤ max{320, 10.7 + 9.7γ^{1/4}} (exact order γ^{1/4}, prob:radial)**, avoiding conj:L(ii) (which fails as stated for large a, numerically). Hostile C (bc-60b933ae…) and
   blind C (bc-76edd811…) launched (04:22 PT).
