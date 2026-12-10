@@ -1,0 +1,60 @@
+
+=== beta = 0.3: Theorem C, a/b = 4.5525063675
+    positions mod P: ['0.000000', '1.250000', '1.750000']  weights: ['0.947182', '0.208057', '0.208057']
+  (1) spread of W at the atoms: direct 1.84e-13, Hurwitz 3.38e-17; max |direct - Hurwitz| 1.84e-13;  c = -0.000000000000
+  atom p = +0.000000 (w = 0.947182): C1 = 1.66775;  identity residual right 7.1e-14, left 8.3e-14;  min[R - (w r^-b - C1)] right 2.0385, left 2.0385;  min averaged margin 4.8361
+  atom p = +1.250000 (w = 0.208057): C1 = 1.85336;  identity residual right 3.8e-14, left 1.4e-14;  min[R - (w r^-b - C1)] right 2.9945, left 2.8976;  min averaged margin 3.4962
+  atom p = +1.750000 (w = 0.208057): C1 = 1.85336;  identity residual right 2.0e-14, left 3.2e-14;  min[R - (w r^-b - C1)] right 2.8976, left 2.9945;  min averaged margin 4.0403
+
+=== beta = 0.5: Theorem C, a/b = 0.4748488115
+    positions mod P: ['0.000000', '0.900000', '2.100000']  weights: ['0.280100', '0.589873', '0.589873']
+  (1) spread of W at the atoms: direct 3.30e-14, Hurwitz 3.18e-16; max |direct - Hurwitz| 1.97e-14;  c = -0.000000000000
+  atom p = +0.000000 (w = 0.280100): C1 = 1.30718;  identity residual right 7.9e-15, left 9.9e-15;  min[R - (w r^-b - C1)] right 2.3318, left 2.3318;  min averaged margin 4.0502
+  atom p = +0.900000 (w = 0.589873): C1 = 1.27355;  identity residual right 1.2e-14, left 9.1e-15;  min[R - (w r^-b - C1)] right 2.0059, left 2.0090;  min averaged margin 4.6056
+  atom p = +2.100000 (w = 0.589873): C1 = 1.27355;  identity residual right 3.6e-15, left 7.9e-15;  min[R - (w r^-b - C1)] right 2.0090, left 2.0059;  min averaged margin 4.0188
+
+=== beta = 0.7: Theorem C, a/b = 29.9105889815
+    positions mod P: ['0.000000', '1.400000', '1.600000']  weights: ['2.996145', '0.100170', '0.100170']
+  (1) spread of W at the atoms: direct 6.51e-15, Hurwitz 7.45e-17; max |direct - Hurwitz| 3.72e-15;  c = 0.000000000000
+  atom p = +0.000000 (w = 2.996145): C1 = 1.76293;  identity residual right 5.5e-16, left 7.3e-16;  min[R - (w r^-b - C1)] right 1.9152, left 1.9152;  min averaged margin 15.1548
+  atom p = +1.400000 (w = 0.100170): C1 = 2.12475;  identity residual right 7.2e-16, left 1.8e-16;  min[R - (w r^-b - C1)] right 3.6629, left 3.6560;  min averaged margin 2.9427
+  atom p = +1.600000 (w = 0.100170): C1 = 2.12475;  identity residual right 9.2e-16, left 3.3e-16;  min[R - (w r^-b - C1)] right 3.6560, left 3.6629;  min averaged margin 6.4925
+
+=== beta = 0.8: Theorem C, a/b = 5.8083908678
+    positions mod P: ['0.000000', '1.250000', '1.750000']  weights: ['1.529775', '0.263373', '0.263373']
+  (1) spread of W at the atoms: direct 5.89e-15, Hurwitz 1.04e-16; max |direct - Hurwitz| 5.11e-15;  c = -0.000000000000
+  atom p = +0.000000 (w = 1.529775): C1 = 0.97502;  identity residual right 2.3e-15, left 1.3e-15;  min[R - (w r^-b - C1)] right 1.3645, left 1.3645;  min averaged margin 11.8340
+  atom p = +1.250000 (w = 0.263373): C1 = 1.17125;  identity residual right 2.2e-15, left 4.6e-16;  min[R - (w r^-b - C1)] right 2.1856, left 2.1334;  min averaged margin 2.8911
+  atom p = +1.750000 (w = 0.263373): C1 = 1.17125;  identity residual right 2.4e-15, left 1.1e-16;  min[R - (w r^-b - C1)] right 2.1334, left 2.1856;  min averaged margin 5.9887
+
+=== beta = 0.5: Theorem C, a/b = 4.9976831814, translated by 0.37
+    positions mod P: ['0.370000', '1.620000', '2.120000']  weights: ['1.160917', '0.232291', '0.232291']
+  (1) spread of W at the atoms: direct 3.69e-15, Hurwitz 0.00e+00; max |direct - Hurwitz| 1.42e-14;  c = -0.137220770866
+  atom p = +0.370000 (w = 1.160917): C1 = 1.36016;  identity residual right 1.1e-14, left 1.3e-14;  min[R - (w r^-b - C1)] right 1.7440, left 1.7440;  min averaged margin 5.8421
+  atom p = +1.620000 (w = 0.232291): C1 = 1.55320;  identity residual right 8.8e-15, left 1.0e-14;  min[R - (w r^-b - C1)] right 2.6507, left 2.6184;  min averaged margin 3.1772
+  atom p = +2.120000 (w = 0.232291): C1 = 1.55320;  identity residual right 9.7e-15, left 9.8e-15;  min[R - (w r^-b - C1)] right 2.6184, left 2.6507;  min averaged margin 4.3242
+
+=== beta = 0.8: Theorem C, a/b = 0.1221324425, translated by -0.61
+    positions mod P: ['-0.610000', '0.190000', '1.590000']  weights: ['0.103764', '0.849600', '0.849600']
+  (1) spread of W at the atoms: direct 3.08e-15, Hurwitz 5.55e-16; max |direct - Hurwitz| 2.79e-15;  c = -0.119782130174
+  atom p = -0.610000 (w = 0.103764): C1 = 0.99061;  identity residual right 2.1e-15, left 2.3e-15;  min[R - (w r^-b - C1)] right 2.0315, left 2.0315;  min averaged margin 6.8139
+  atom p = +0.190000 (w = 0.849600): C1 = 0.90645;  identity residual right 3.9e-16, left 1.9e-15;  min[R - (w r^-b - C1)] right 1.6050, left 1.6147;  min averaged margin 7.5754
+  atom p = +1.590000 (w = 0.849600): C1 = 0.90645;  identity residual right 1.2e-15, left 2.9e-15;  min[R - (w r^-b - C1)] right 1.6147, left 1.6050;  min averaged margin 6.7021
+
+=== beta = 0.3: three weights (1.0, 1.1, 0.95), gaps 1.031067, 1.007622, 0.961312
+    positions mod P: ['0.000000', '1.031067', '2.038688']  weights: ['1.000000', '1.100000', '0.950000']
+  (1) spread of W at the atoms: direct 5.19e-13, Hurwitz 1.11e-16; max |direct - Hurwitz| 2.65e-13;  c = 0.961311950035
+  atom p = +0.000000 (w = 1.000000): C1 = 3.83807;  identity residual right 7.0e-14, left 1.0e-13;  min[R - (w r^-b - C1)] right 5.6961, left 5.6979;  min averaged margin 10.1633
+  atom p = +1.031067 (w = 1.100000): C1 = 3.82726;  identity residual right 6.5e-14, left 6.4e-14;  min[R - (w r^-b - C1)] right 5.5920, left 5.5915;  min averaged margin 10.3583
+  atom p = +2.038688 (w = 0.950000): C1 = 3.84250;  identity residual right 8.7e-14, left 7.0e-14;  min[R - (w r^-b - C1)] right 5.7498, left 5.7484;  min averaged margin 9.0463
+
+=== beta = 0.7: three weights (1.0, 1.1, 0.95), gaps 1.028817, 1.006910, 0.964273
+    positions mod P: ['0.000000', '1.028817', '2.035727']  weights: ['1.000000', '1.100000', '0.950000']
+  (1) spread of W at the atoms: direct 6.44e-15, Hurwitz 4.44e-16; max |direct - Hurwitz| 4.11e-15;  c = 0.974503897619
+  atom p = +0.000000 (w = 1.000000): C1 = 1.88471;  identity residual right 1.0e-15, left 1.1e-15;  min[R - (w r^-b - C1)] right 3.5423, left 3.5450;  min averaged margin 11.3700
+  atom p = +1.028817 (w = 1.100000): C1 = 1.87194;  identity residual right 1.3e-15, left 6.2e-16;  min[R - (w r^-b - C1)] right 3.4409, left 3.4401;  min averaged margin 11.8173
+  atom p = +2.035727 (w = 0.950000): C1 = 1.88989;  identity residual right 9.1e-16, left 1.2e-15;  min[R - (w r^-b - C1)] right 3.5962, left 3.5943;  min averaged margin 8.6739
+
+real	0m24.299s
+user	0m13.291s
+sys	0m11.004s

@@ -241,3 +241,20 @@ Corollary AC1 is superseded by Corollary I.1. Required fixes: hostile F1–F4. N
 excludes atoms). **N060 stays PARTIAL (stronger):** the paper's Problem prob:full is answered positively under (H1), i.e. for reflectionless product measures with
 the energy condition; open: everything without (H1), the full description (half-line measures of intermediate growth, non-product measures), and the missing
 lemma NS (ν(A′) = 0 for the set A′ of accumulation points of atoms; proved when A′ is countable, one pass). Paper version 6 writer launched.
+
+## Clean confirmation blind F2 (bc-f0ddcabe…, `blind_reconstruction_F2.md`, md5 5cfbf7c3ca524fb8cd2a6e141df2e879), finished 2026-12-10 10:10 PT — recorded by the coordinator
+Level 1 (`blind_statements_F2.md`: R1 only), from an isolated packet (the audit record cut before the sixth pass, NOTE and the paper as of the fifth pass, ROLES; no
+access to the repository, no web search): **R1 PROVED; no extra hypothesis.** Only black box: Lemma lem:pointwise (with eq:field); the admissibility of atoms is
+re-derived from (H1); no (†) result, no Theorem X′ and no Proposition TH is used. Proof: the block identity over B = (p, p+r] (Fubini by (H1); the internal term
+vanishes by antisymmetry, with k(0) = 0 on the diagonal); the atom term is ≥ w r^{−β}m(r), the mass left of p contributes ≥ 0, the far field and c contribute ≤ C₁m(r),
+so the mass beyond the cut gives X(r) ≥ (w r^{−β} − C₁)m(r); for q ≤ p+r < τ, (τ−q)^{−β} ≤ (τ−p−r)^{−β}, so X(r) ≤ m(r)R(r) with R(r) the field at the cut point of the
+mass beyond it; dividing by m(r) > 0 gives R(r) ≥ w r^{−β} − C₁; integrating over r ∈ [s, 2s] and dividing by s^{1−β}, the left side stays ≥ w(2^{1−β} − 1)/(1−β) > 0 while
+the right side tends to 0 (continuity from above, dominated convergence) — a contradiction; the left side by reflection. The difference from Proposition TH: the
+division by m(r) comes before the averaging. Numerics (evidence only): the block identity to 1e−13 on eight 3-periodic configurations (four with c ≠ 0). Access
+disclosure: only the five packet files were read; only environment metadata (session preamble, search-result headers) was seen; no mathematical text from outside
+the packet.
+
+## Coordinator's addendum to the sixth-pass verdict (2026-12-10 10:13 PT)
+The clean confirmation blind F2 reconstructs Theorem I (R1) independently, with clean access. Theorem I now has a hostile audit and two level-1 blind
+reconstructions, one of them from an isolated packet, so the disclosure concerning blind F no longer affects the verification. The sixth-pass verdict stands
+unchanged: VERIFIED.
