@@ -1875,6 +1875,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N178 paper v3 audit 1 (06:09 PT): PASS WITH FIXES (R1 Prop. 8.12 coefficients; R2 0.2171; R3 † on Lemmas 8.11, 8.16 and ε(γ), §1.9 sentences; R4 κ; R5 m9 not
   made). Revision 1 by the coordinator (06:10 PT; 14 replacements merging both; 31 pp.; md5 ec2d44e6… / 8b65e9ff…; clean build); confirmations requested.
   Audit 1 confirmation (06:17 PT): PASS. Audit 2 confirmation (06:17 PT): PASS → **N178 PAPER v3 FINAL (31 pp.)**; main.pdf committed; sheet and README updated.
+- Fifth wave (launched 06:45 PT; STILL OPEN problems; the gap named by each latest verified pass): busemann-petty-5-8 (N112) constructor E (bc-a82ed960…; n = 4
+  without smoothness: one-sided R6 with h ∈ C¹, regularity at the ends); chemotaxis-bound (N178) constructor E (bc-b3611179…; exact non-radial exponent ½, a
+  reformulated short-time lemma replacing the false (M2D)); uncentered-maximal-dimension (N029) constructor D (bc-bc693acb…; Question (a) for p ≥ 2: (M2) gain
+  inequality, (M1) kernel with coverage > ½, or a negative family).
 - N082 constructor C done (06:42 PT): (Q2-int) NOT settled; structural results (parametrization of admissible amplitudes by ρ, real-amplitude class, exact pole
   model — first-order criterion false, moduli lower bounds); missing lemma (ML) multiscale ρ. Recorded unaudited; no audit commissioned.
 - N060 constructor E done (06:17 PT): **Lemma AC proved on atom-free intervals** (displacement convexity ⟹ maximum principle MP; Theorem AC0); structure Theorem S
