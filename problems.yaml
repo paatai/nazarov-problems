@@ -4627,7 +4627,7 @@ problems:
   target: poincare-cube-lp
   progress: partial
   result: partial
-  short_title: L^p Poincaré constant on the cube near p = 2 - the coordinate function is locally extremal
+  short_title: L^p Poincaré constant on the cube near p = 2 - local extremality, and constant 1 in Gauss space in every dimension
   keywords:
   - Hamming cube
   - Poincaré inequality
