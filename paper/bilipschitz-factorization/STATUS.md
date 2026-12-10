@@ -1,3 +1,12 @@
+## Version 2, revision 1 (coordinator, 2026-12-10 14:24 UTC) — awaiting confirmation by both v2 auditors
+
+Both v2 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v2.md`: R1–R3; audit 2 `AUDIT_paper_2_v2.md`: R1–R3, six pairs); no mathematical error; [LV, p. 222]
+confirmed by audit 2. Revision 1 = 7 exact replacements: §10(e) maxima 0.95 and 1.15 (a1 R1, R2 = a2 R1a, R1b; stored 0.951 and 1.153); Remark 7.6: the proof of
+Theorem H uses in addition that m is Lipschitz near z* (Lemma 8.4) (a1 R3); † list extended by parts (i)(b) and (ii) of Theorem D (first-pass hostile audit only;
+the first-pass blind checked only form (c) of μ_h) and \onepass on Theorem D items (b) and (ii) (a2 R2a–R2c); Lemma 8.4 'new as far as we can tell' (a2 R3).
+`main.tex` md5 `32bc6b4c55918e38a077b5c42eff19e0`; `main.pdf` md5 `13e9d8ab329c9b579292197e852f49b4`, 20 pages; four pdflatex passes in `/tmp/bilip_v2_rev1_142410`:
+0 errors, 0 warnings, 0 overfull or underfull boxes, no '??'.
+
 # Status — paper/bilipschitz-factorization
 
 ## Version 2 (written, not yet audited)

@@ -1,0 +1,15 @@
+main.tex md5 1747e5d02915d454606c7013f72b28a9 (matches audited 1747e5d02915d454606c7013f72b28a9)
+R1a: Old occurs 1 time(s), New occurs 0 time(s)
+R1b: Old occurs 1 time(s), New occurs 0 time(s)
+R2a: Old occurs 1 time(s), New occurs 0 time(s)
+R2b: Old occurs 1 time(s), New occurs 0 time(s)
+R2c: Old occurs 1 time(s), New occurs 0 time(s)
+R3: Old occurs 1 time(s), New occurs 0 time(s)
+patched copy in /tmp/audit2v2_fixcheck_l3y47e3r, md5 a655e52084e0074a21e82b4c85e81c5d
+pdflatex pass 1: exit 0
+pdflatex pass 2: exit 0
+pdflatex pass 3: exit 0
+pdflatex pass 4: exit 0
+log counts: {'errors': 0, 'warnings': 0, 'undefined': 0, 'overfull': 0, 'underfull': 0, '??': 0} | pages: 20
+acknowledgment sentence occurs 1 time(s)
+ALL CHECKS PASS
