@@ -161,3 +161,13 @@ every n). [conditional] E5 (a per-level outside-mass bound ⟹ R ≥ 1 + γ²/(�
 p < 1 + λ for λ near 1). Missing lemma (OM_C): ∫_{outside U} ρ_{U,K,λ} ≤ C(1−λ)|U| for all n, K, U (proved on ℝ and for the cube).
 Coordinator's decision (2026-12-10 09:31 PT, owner directive): modest results that do not change the status of N029 (PARTIAL (substantially stronger)); recorded unaudited,
 no audit commissioned now.
+
+## Sixth pass (constructor F, finished 2026-12-10 13:23 PT; `constructor_F.md`, 391 lines, md5 1e9cbb1608bedfae15aef397704314db) — UNAUDITED
+Target: fixed λ ∈ (0,1): the missing lemma (OM_C) and question (a). Claims [proved]: **Theorem F1 (outside mass): Out_λ(U) ≤ (1 − λⁿ)((1−μ)/(λ−μ))τ_K(μ)|U| for
+0 ≤ μ < λ** (rays, a one-dimensional lemma on lines, Rademacher; τ_K the cap function of the cone measure); Corollary F1: **(OM_C) with C = 3** (every K, via Brunn:
+Out_λ ≤ (1−λ)(1+2λ)|U| for λ ≥ ½), balls Out_λ ≤ ((2−λ)/λ)(1 − λ²/4)^{n/2}|U|, cross-polytopes exponentially small in n; Proposition F3 (the order 1 − λ is sharp:
+cube in cube); **Theorem F2 (gain from an outside-mass bound): if Out_λ ≤ ω|U| for all U and ε = γ_n(λ)/(p−1) − ω > 0, then c_K ≥ 1 + min{1, ε²/(4A_K² + 2ωε)}**;
+**Corollary F2′ (every body, dimension-free for p < p_F(λ) = 1 + λ/((1+λ)ω(λ)); beats p < 1 + λ for λ > 0.7808; p_F → ∞ as λ → 1)**; **Theorem F4 (question (a)
+for balls and cross-polytopes: inf_n ε*(n,p,λ) > 0 for every λ ∈ (0,1] and p > 1** — Theorem F2 for n ≥ n₀(p,λ), IJN's Theorem 1 for n < n₀); cubes: Lemmas F5, F6,
+Proposition F7 (two-level absorption at a fixed ratio is false). Open: cubes for fixed λ < 1 and p ≥ p_F(λ) (missing lemma ML_p). [numerical] Monte Carlo of Out_λ/|U|.
+Hostile audit F (bc-9c80d777…) and blind reconstruction F (bc-f32bf4cf…; level 1, `blind_statements_F.md`: R1–R5; isolated packet /tmp/n029_blindF) launched (13:29 PT).

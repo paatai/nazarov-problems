@@ -1,0 +1,93 @@
+K=cube, U=cube                     n=   1 lam=0.50  Out/|U|=0.2996 (+-0.0020)  Out/((1-lam)|U|)=0.599  bound omega/(1-lam)=2.000
+K=cube, U=cube                     n=   2 lam=0.50  Out/|U|=0.3291 (+-0.0021)  Out/((1-lam)|U|)=0.658  bound omega/(1-lam)=2.000
+K=cube, U=cube                     n=   5 lam=0.50  Out/|U|=0.3340 (+-0.0021)  Out/((1-lam)|U|)=0.668  bound omega/(1-lam)=2.000
+K=cube, U=cube                     n=  20 lam=0.50  Out/|U|=0.3347 (+-0.0021)  Out/((1-lam)|U|)=0.669  bound omega/(1-lam)=2.000
+K=cube, U=cube                     n= 200 lam=0.50  Out/|U|=0.3317 (+-0.0021)  Out/((1-lam)|U|)=0.663  bound omega/(1-lam)=2.000
+K=cube, U=cube                     n=   1 lam=0.75  Out/|U|=0.1354 (+-0.0015)  Out/((1-lam)|U|)=0.542  bound omega/(1-lam)=2.500
+K=cube, U=cube                     n=   2 lam=0.75  Out/|U|=0.1416 (+-0.0016)  Out/((1-lam)|U|)=0.566  bound omega/(1-lam)=2.500
+K=cube, U=cube                     n=   5 lam=0.75  Out/|U|=0.1432 (+-0.0016)  Out/((1-lam)|U|)=0.573  bound omega/(1-lam)=2.500
+K=cube, U=cube                     n=  20 lam=0.75  Out/|U|=0.1430 (+-0.0016)  Out/((1-lam)|U|)=0.572  bound omega/(1-lam)=2.500
+K=cube, U=cube                     n= 200 lam=0.75  Out/|U|=0.1421 (+-0.0016)  Out/((1-lam)|U|)=0.568  bound omega/(1-lam)=2.500
+K=cube, U=cube                     n=   1 lam=0.90  Out/|U|=0.0520 (+-0.0010)  Out/((1-lam)|U|)=0.520  bound omega/(1-lam)=2.800
+K=cube, U=cube                     n=   2 lam=0.90  Out/|U|=0.0522 (+-0.0010)  Out/((1-lam)|U|)=0.523  bound omega/(1-lam)=2.800
+K=cube, U=cube                     n=   5 lam=0.90  Out/|U|=0.0536 (+-0.0010)  Out/((1-lam)|U|)=0.536  bound omega/(1-lam)=2.800
+K=cube, U=cube                     n=  20 lam=0.90  Out/|U|=0.0530 (+-0.0010)  Out/((1-lam)|U|)=0.530  bound omega/(1-lam)=2.800
+K=cube, U=cube                     n= 200 lam=0.90  Out/|U|=0.0528 (+-0.0010)  Out/((1-lam)|U|)=0.528  bound omega/(1-lam)=2.800
+K=cube, U=cube                     n=   1 lam=0.99  Out/|U|=0.0050 (+-0.0003)  Out/((1-lam)|U|)=0.497  bound omega/(1-lam)=2.980
+K=cube, U=cube                     n=   2 lam=0.99  Out/|U|=0.0052 (+-0.0003)  Out/((1-lam)|U|)=0.518  bound omega/(1-lam)=2.980
+K=cube, U=cube                     n=   5 lam=0.99  Out/|U|=0.0052 (+-0.0003)  Out/((1-lam)|U|)=0.519  bound omega/(1-lam)=2.980
+K=cube, U=cube                     n=  20 lam=0.99  Out/|U|=0.0051 (+-0.0003)  Out/((1-lam)|U|)=0.508  bound omega/(1-lam)=2.980
+K=cube, U=cube                     n= 200 lam=0.99  Out/|U|=0.0050 (+-0.0003)  Out/((1-lam)|U|)=0.497  bound omega/(1-lam)=2.980
+K=ball, U=ball                     n=   2 lam=0.50  Out/|U|=0.2919 (+-0.0020)  Out/((1-lam)|U|)=0.584  bound omega/(1-lam)=2.000
+K=ball, U=cube                     n=   2 lam=0.50  Out/|U|=0.2582 (+-0.0020)  Out/((1-lam)|U|)=0.516  bound omega/(1-lam)=2.000
+K=cross-polytope, U=cube           n=   2 lam=0.50  Out/|U|=0.1613 (+-0.0016)  Out/((1-lam)|U|)=0.323  bound omega/(1-lam)=2.000
+K=cube, U=ball                     n=   2 lam=0.50  Out/|U|=0.2181 (+-0.0018)  Out/((1-lam)|U|)=0.436  bound omega/(1-lam)=2.000
+K=cube, U=cross-polytope           n=   2 lam=0.50  Out/|U|=0.1627 (+-0.0017)  Out/((1-lam)|U|)=0.325  bound omega/(1-lam)=2.000
+K=ball, U=ball                     n=   5 lam=0.50  Out/|U|=0.1824 (+-0.0017)  Out/((1-lam)|U|)=0.365  bound omega/(1-lam)=2.000
+K=ball, U=cube                     n=   5 lam=0.50  Out/|U|=0.1298 (+-0.0015)  Out/((1-lam)|U|)=0.260  bound omega/(1-lam)=2.000
+K=cross-polytope, U=cube           n=   5 lam=0.50  Out/|U|=0.0180 (+-0.0006)  Out/((1-lam)|U|)=0.036  bound omega/(1-lam)=2.000
+K=cube, U=ball                     n=   5 lam=0.50  Out/|U|=0.0782 (+-0.0012)  Out/((1-lam)|U|)=0.156  bound omega/(1-lam)=2.000
+K=cube, U=cross-polytope           n=   5 lam=0.50  Out/|U|=0.0345 (+-0.0008)  Out/((1-lam)|U|)=0.069  bound omega/(1-lam)=2.000
+K=ball, U=ball                     n=  20 lam=0.50  Out/|U|=0.0148 (+-0.0005)  Out/((1-lam)|U|)=0.030  bound omega/(1-lam)=2.000
+K=ball, U=cube                     n=  20 lam=0.50  Out/|U|=0.0087 (+-0.0004)  Out/((1-lam)|U|)=0.017  bound omega/(1-lam)=2.000
+K=cross-polytope, U=cube           n=  20 lam=0.50  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.000
+K=cube, U=ball                     n=  20 lam=0.50  Out/|U|=0.0008 (+-0.0001)  Out/((1-lam)|U|)=0.002  bound omega/(1-lam)=2.000
+K=cube, U=cross-polytope           n=  20 lam=0.50  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.000
+K=ball, U=ball                     n= 100 lam=0.50  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.000
+K=ball, U=cube                     n= 100 lam=0.50  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.000
+K=cross-polytope, U=cube           n= 100 lam=0.50  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.000
+K=cube, U=ball                     n= 100 lam=0.50  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.000
+K=cube, U=cross-polytope           n= 100 lam=0.50  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.000
+K=ball, U=ball                     n=   2 lam=0.90  Out/|U|=0.0258 (+-0.0007)  Out/((1-lam)|U|)=0.258  bound omega/(1-lam)=2.800
+K=ball, U=cube                     n=   2 lam=0.90  Out/|U|=0.0197 (+-0.0006)  Out/((1-lam)|U|)=0.197  bound omega/(1-lam)=2.800
+K=cross-polytope, U=cube           n=   2 lam=0.90  Out/|U|=0.0049 (+-0.0003)  Out/((1-lam)|U|)=0.049  bound omega/(1-lam)=2.800
+K=cube, U=ball                     n=   2 lam=0.90  Out/|U|=0.0068 (+-0.0004)  Out/((1-lam)|U|)=0.068  bound omega/(1-lam)=2.800
+K=cube, U=cross-polytope           n=   2 lam=0.90  Out/|U|=0.0049 (+-0.0003)  Out/((1-lam)|U|)=0.049  bound omega/(1-lam)=2.800
+K=ball, U=ball                     n=   5 lam=0.90  Out/|U|=0.0020 (+-0.0002)  Out/((1-lam)|U|)=0.020  bound omega/(1-lam)=2.800
+K=ball, U=cube                     n=   5 lam=0.90  Out/|U|=0.0011 (+-0.0002)  Out/((1-lam)|U|)=0.011  bound omega/(1-lam)=2.800
+K=cross-polytope, U=cube           n=   5 lam=0.90  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.800
+K=cube, U=ball                     n=   5 lam=0.90  Out/|U|=0.0001 (+-0.0000)  Out/((1-lam)|U|)=0.001  bound omega/(1-lam)=2.800
+K=cube, U=cross-polytope           n=   5 lam=0.90  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.800
+K=ball, U=ball                     n=  20 lam=0.90  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.800
+K=ball, U=cube                     n=  20 lam=0.90  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.800
+K=cross-polytope, U=cube           n=  20 lam=0.90  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.800
+K=cube, U=ball                     n=  20 lam=0.90  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.800
+K=cube, U=cross-polytope           n=  20 lam=0.90  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.800
+K=ball, U=ball                     n= 100 lam=0.90  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.800
+K=ball, U=cube                     n= 100 lam=0.90  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.800
+K=cross-polytope, U=cube           n= 100 lam=0.90  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.800
+K=cube, U=ball                     n= 100 lam=0.90  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.800
+K=cube, U=cross-polytope           n= 100 lam=0.90  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.800
+K=ball, U=ball                     n=   2 lam=0.99  Out/|U|=0.0008 (+-0.0001)  Out/((1-lam)|U|)=0.079  bound omega/(1-lam)=2.980
+K=ball, U=cube                     n=   2 lam=0.99  Out/|U|=0.0007 (+-0.0001)  Out/((1-lam)|U|)=0.069  bound omega/(1-lam)=2.980
+K=cross-polytope, U=cube           n=   2 lam=0.99  Out/|U|=0.0001 (+-0.0000)  Out/((1-lam)|U|)=0.006  bound omega/(1-lam)=2.980
+K=cube, U=ball                     n=   2 lam=0.99  Out/|U|=0.0001 (+-0.0000)  Out/((1-lam)|U|)=0.006  bound omega/(1-lam)=2.980
+K=cube, U=cross-polytope           n=   2 lam=0.99  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.002  bound omega/(1-lam)=2.980
+K=ball, U=ball                     n=   5 lam=0.99  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.980
+K=ball, U=cube                     n=   5 lam=0.99  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.980
+K=cross-polytope, U=cube           n=   5 lam=0.99  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.980
+K=cube, U=ball                     n=   5 lam=0.99  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.980
+K=cube, U=cross-polytope           n=   5 lam=0.99  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.980
+K=ball, U=ball                     n=  20 lam=0.99  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.980
+K=ball, U=cube                     n=  20 lam=0.99  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.980
+K=cross-polytope, U=cube           n=  20 lam=0.99  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.980
+K=cube, U=ball                     n=  20 lam=0.99  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.980
+K=cube, U=cross-polytope           n=  20 lam=0.99  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.980
+K=ball, U=ball                     n= 100 lam=0.99  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.980
+K=ball, U=cube                     n= 100 lam=0.99  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.980
+K=cross-polytope, U=cube           n= 100 lam=0.99  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.980
+K=cube, U=ball                     n= 100 lam=0.99  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.980
+K=cube, U=cross-polytope           n= 100 lam=0.99  Out/|U|=0.0000 (+-0.0000)  Out/((1-lam)|U|)=0.000  bound omega/(1-lam)=2.980
+K=cube, U=cube minus 5 holes       n=   2 lam=0.50  Out/|U|=0.1852 (+-0.0017)  Out/((1-lam)|U|)=0.370  bound omega/(1-lam)=2.000
+K=cube, U=cube minus 25 holes      n=   2 lam=0.50  Out/|U|=0.0894 (+-0.0013)  Out/((1-lam)|U|)=0.179  bound omega/(1-lam)=2.000
+K=cube, U=cube minus 12 holes      n=   3 lam=0.50  Out/|U|=0.2219 (+-0.0019)  Out/((1-lam)|U|)=0.444  bound omega/(1-lam)=2.000
+K=cube, U=cube minus 30 holes      n=  10 lam=0.50  Out/|U|=0.3334 (+-0.0021)  Out/((1-lam)|U|)=0.667  bound omega/(1-lam)=2.000
+K=cube, U=cube minus 5 holes       n=   2 lam=0.90  Out/|U|=0.0323 (+-0.0008)  Out/((1-lam)|U|)=0.323  bound omega/(1-lam)=2.800
+K=cube, U=cube minus 25 holes      n=   2 lam=0.90  Out/|U|=0.0185 (+-0.0006)  Out/((1-lam)|U|)=0.185  bound omega/(1-lam)=2.800
+K=cube, U=cube minus 12 holes      n=   3 lam=0.90  Out/|U|=0.0350 (+-0.0008)  Out/((1-lam)|U|)=0.350  bound omega/(1-lam)=2.800
+K=cube, U=cube minus 30 holes      n=  10 lam=0.90  Out/|U|=0.0519 (+-0.0010)  Out/((1-lam)|U|)=0.519  bound omega/(1-lam)=2.800
+K=cube, U=cube minus 5 holes       n=   2 lam=0.99  Out/|U|=0.0034 (+-0.0003)  Out/((1-lam)|U|)=0.345  bound omega/(1-lam)=2.980
+K=cube, U=cube minus 25 holes      n=   2 lam=0.99  Out/|U|=0.0018 (+-0.0002)  Out/((1-lam)|U|)=0.175  bound omega/(1-lam)=2.980
+K=cube, U=cube minus 12 holes      n=   3 lam=0.99  Out/|U|=0.0034 (+-0.0003)  Out/((1-lam)|U|)=0.338  bound omega/(1-lam)=2.980
+K=cube, U=cube minus 30 holes      n=  10 lam=0.99  Out/|U|=0.0052 (+-0.0003)  Out/((1-lam)|U|)=0.517  bound omega/(1-lam)=2.980
+Lemma F1b: max over 4000 random profiles of |O|/(2|P|) = 0.8658 (should be <= 1)
