@@ -1746,6 +1746,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   reconstructed (order κ⁻² sharp; heuristic C_L(0.091) ≈ 1.1·10³). Blind E2 (level 2, R3 only; bc-223cab72…) launched (04:15 PT).
   Hostile E done (04:12 PT): VALID WITH FIXES (six minor); all constants confirmed independently incl. C_L(0.091) = 4478.20, γ′_u admissible to 1.8734·10⁻⁹; E.3 and
   E.6(b) NEW AFAWCT. Awaiting blind E2 (R3) for the verdict.
+  Blind E2 done (04:32 PT): R3 proved (level 2), C_L(0.091) ≤ 1016.58 (better than claimed), order κ⁻² necessary. **VERIFIED → N123 fifth pass** (04:35 PT): uniform C³
+  local rigidity (1.87·10⁻⁹, uniform in D); prob:tame solved; N123 stays PARTIAL (stronger); AUDIT verdict, NOTE, YAML, sheet (11), README updated; paper v5 writer launched.
 - Paper writers: bm-energy-real-variable (N151) v1 (bc-3a556133…; new paper); flotation-homothety (N123) v4 (bc-512719f4…; fourth pass).
   N151 paper v1 written (03:27 PT): 'An obstruction to the two-step real-variable proof of the Beurling–Malliavin energy theorem', 13 pp.; main.tex f1136e82…,
   main.pdf 5d3ce439…; Theorem A (= Prop. B) main; Theorem B known in substance; Theorem C, Prop. D †; Lemma QN open; coordinator rebuild clean; flagged: general

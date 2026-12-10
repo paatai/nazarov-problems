@@ -1,0 +1,8 @@
+Part 1, beta0=5.687e-03: ||g||_L1(R) ~ 927.66 (t up to 13809), Carlson bound 1013.57, psi2(0)=458.51, sup|psi2|=735.36
+Part 1, beta0=1.000e-06: ||g||_L1(R) ~ 911.87 (t up to 13809), Carlson bound 996.16, psi2(0)=451.34, sup|psi2|=723.85
+Part 2, lambda=2.247e-03 N0=41 k*=42 classes=(2,) nvar=93: 1/m_k* = 675.55, LP value 817.49, verified ratio 817.33
+Part 2, lambda=2.247e-03 N0=41 k*=42 classes=(0, 2) nvar=185: 1/m_k* = 675.55, LP value 817.49, verified ratio 817.33
+Part 2, lambda=9.055e-04 N0=101 k*=102 classes=(2,) nvar=228: 1/m_k* = 703.97, LP value 851.96, verified ratio 850.78
+Part 2, lambda=9.055e-04 N0=101 k*=102 classes=(0, 2) nvar=455: 1/m_k* = 703.97, LP value 851.96, verified ratio 850.78
+Part 2, lambda=4.539e-04 N0=201 k*=202 classes=(2,) nvar=453: 1/m_k* = 714.20, LP value 864.41, verified ratio 863.24
+Part 2, lambda=2.272e-04 N0=401 k*=402 classes=(2,) nvar=903: 1/m_k* = 719.47, LP value 870.83, verified ratio 869.67
