@@ -1,5 +1,5 @@
 Code and outputs for the numerical evidence of Section 11, the heuristic model of Section 12.1, and the numerical
-remarks of Sections 7, 8, 9 and 12 of version 5 of
+remarks of Sections 7, 8, 9 and 12 of version 6 of
 "On gamma-uniform L-infinity bounds for a Fokker-Planck flow arising in chemotaxis-enhanced reactions"
 Curated by Paata Ivanisvili. Everything here is numerical evidence; no proof in the paper uses it. (The values
 eps(100) and eps(400) quoted in Proposition 8.12 are evaluations of an explicit formula; see radial_bound/ below.)
@@ -12,6 +12,13 @@ Version 5 keeps the section numbers of version 4 and adds Sections 9.4-9.7 (the 
 Inside Section 9, Theorem L of version 4 is now Theorem 9.4, and Lemma 9.4, Remarks 9.5 and 9.6 and Corollary
 9.7 of version 4 are now Lemma 9.5, Remarks 9.6 and 9.7 and Corollary 9.15; Theorem L and Corollary M of
 version 5 are new statements (the bound C gamma^(1/2) log gamma and the exponent 1/2).
+Version 6 keeps the numbers of version 5 and adds Section 8.6 (Lemmas 8.19-8.21, Proposition 8.22, Remark 8.23:
+hitting densities and the radial bound from the time 1/4 on) and Section 9.7 (Lemmas 9.15-9.18, Remark 9.19,
+equations (29) and (30): Theorem N, the factor log gamma is needed). The delay for general data moves from
+Section 9.7 to Section 9.8, Corollary 9.15 of version 5 is now Corollary 9.20, and equations (29) and (30) of
+version 5 are now (31) and (32). Theorem L now holds for t >= 1, Corollary M of version 6 gives the exact order
+gamma^(1/2) log gamma for t in [1, 2], and Problem 12.7 has new content (the order of N(gamma, T) for
+2 < T <= gamma^(1/2)).
 
 Equation: d_t rho = Lap rho - div(rho grad H) in the plane, H the flat-top potential (4.11), r1 = 2^(-1/2).
 Data: unit mass at radius ell, ell^2 = 1 + T (gamma - 8)/2 (so that E tau_1 = T), either uniform on the circle
@@ -28,9 +35,11 @@ radial_bound_indep/hc_constants.py only, python-flint (0.9.0; ball arithmetic).
 numba is used by solver_I/, solver_II/ and radial_bound_indep/hc_return_part.py; in solver_I/ and solver_II/ it
 compiles the kernels on first use and caches them in a directory __pycache__/ next to the scripts, while
 hc_return_part.py compiles them at every run without caching. mpmath is used by radial_kernel/besq_density_sup.py,
-radial_kernel/lemmaF_check.py and radial_bound/check_F2b.py.
+radial_kernel/lemmaF_check.py, radial_bound/check_F2b.py and log_factor_indep/f2_arrival_density.py.
 numpy may print RuntimeWarnings about overflow in x/expm1(x) at large x on standard error; they are harmless
-(the computed value is the correct limit 0). The output files contain standard output only.
+(the computed value is the correct limit 0). The output files contain standard output only, except
+radial_bound/iii_constants_out.txt, log_factor/out_check_234.txt and log_factor_indep/out_f3_logspace.txt,
+whose original runs merged standard error (numpy and scipy warnings) into the file (see the rerun notes below).
 
 
 LAYOUT AND PROVENANCE
@@ -108,7 +117,8 @@ general_data_indep/ (version 4)
                                    counterexample to the lemma (M2D) of Remark 12.8; it writes
                                    constants_D_out.txt next to itself and prints the same lines. Its one FAIL
                                    line is the hypothesis gamma >= 1e8 of the write-up at T = 2, corrected to
-                                   gamma >= 4e8 in Corollary M. Its last line uses the cruder factor e^(-1)
+                                   gamma >= 4e8 in Corollary M of version 5 (Corollary B(a) at t = 2). Its last
+                                   line uses the cruder factor e^(-1)
                                    in place of e^(-1/4) of Remark 12.8.
 exponent/ (version 5)
             Written for the write-up of the fifth pass (unchanged copies of the files in
@@ -133,6 +143,34 @@ exponent_blind/ (version 5)
               r3_r4_check.py       mode "r3 GAMMA A": the left side of Lemma 9.11 for the shell [A - 4/gamma, A)
                                    against 1 + log+(V/alpha) (Remark 9.12(c)); mode "r4": P_c(tau_2c <= V) by a
                                    killed radial solver against the bound of Lemma 9.9 (after Lemma 9.9).
+log_factor/ (version 6)
+            Written for the write-up of the sixth pass (unchanged copies of the files in
+            targets/chemotaxis-bound/code_F/ of this repository, outputs included):
+              check_F.py           part 1: E_1 tau_{r1} = f(1) by quadrature, against the bound of Lemma 9.17;
+                                   part 2: the minimum of x g_mu(x)/sqrt(mu) in the window of Lemma 9.16;
+                                   part 3: eps_5(gamma) and C_5 of Lemma 8.20 on a grid of gamma; part 4: the
+                                   first grid value of log10(gamma) from which each of (G2)-(G4) of the proof
+                                   of Theorem N holds; part 5: sqrt(v) D_v(r1, rho) at the rim (Lemma 9.18) by
+                                   the backward-Euler scheme of general_data/radial_modes.py. check_F.py looks
+                                   for radial_modes.py in ../code_blind_D (its location in the original
+                                   repository); here it is in ../general_data, so run part 5 with
+                                   PYTHONPATH=../general_data (command below).
+log_factor_indep/ (version 6)
+            Written during the audit of the sixth pass (unchanged copies of the files in
+            targets/chemotaxis-bound/code_hostile_F/ of this repository, outputs included):
+              f2_arrival_density.py  s f(s)/gamma^(1/2) in the window of Lemma 9.16 for T = 1 and gamma = 100,
+                                   400, 1600, by numerical Laplace inversion (Talbot's method);
+              f3_f4_check.py       E_1 tau_{r1} by quadrature in the swapped order (gamma = 1e2, 1e3, 1e4), and
+                                   sqrt(v) D_v(r1, rho) by an exact-in-time spectral solution of a conservative
+                                   discretization of the radial generator (Lemmas 9.17 and 9.18);
+              f3_logspace.py       E_1 tau_{r1} for gamma = 1e2, ..., 1e8, with exponents in ratio form;
+              fit_peaks.py         fits of point/gamma^(1/2) of Table 1 (Section 11, item (c)).
+log_factor_blind/ (version 6)
+            Written during the blind reconstruction of the sixth pass (unchanged copies of the files in
+            targets/chemotaxis-bound/code_blind_F/ of this repository, output included):
+              check_R5_R6.py       E_1 tau_{r1} by quadrature; sqrt(v) D_v(r1, rho) on [r1 - 0.036 sqrt(v), r1]
+                                   by implicit finite volumes; the constant of its window lemma; and C_16 of its
+                                   form of Lemma 8.20 (Remarks 8.23(c) and 9.19(c)).
 
 
 COMMANDS
@@ -207,6 +245,27 @@ python3 peaks_bdf2.py 1600 0.000125 39 39.5                    > peaks_1600_dt_o
 cd ../exponent_blind
 (python3 r3_r4_check.py r3 100 1; python3 r3_r4_check.py r3 400 1; python3 r3_r4_check.py r3 100 2; python3 r3_r4_check.py r3 400 2) > out_r3.txt   # 45.4 s
 (python3 r3_r4_check.py r4; echo DONE)        > out_r4.txt                       # 0.9 s
+
+cd ../log_factor
+python3 check_F.py 2 3 4                       > out_check_234.txt 2>&1           # 0.4 s
+PYTHONPATH=../general_data PYTHONDONTWRITEBYTECODE=1 python3 check_F.py 1 5 > out_check_15.txt   # 1.0 s
+
+cd ../log_factor_indep
+python3 f2_arrival_density.py                  > out_f2.txt                       # 160 s
+python3 f3_f4_check.py                         > out_f3_f4.txt                    # 5.7 s
+python3 f3_logspace.py                         > out_f3_logspace.txt 2>&1         # 3.2 s
+python3 fit_peaks.py                           > out_fit_peaks.txt                # 0.1 s
+
+cd ../log_factor_blind
+python3 check_R5_R6.py                         > check_R5_R6.out                  # 8.0 s
+
+The times for log_factor/, log_factor_indep/ and log_factor_blind/ are those of the rerun of 2026-12-10 for
+version 6 (one thread: OMP_NUM_THREADS, OPENBLAS_NUM_THREADS and MKL_NUM_THREADS set to 1, from a fresh copy of
+these directories and of general_data/). Every output file was reproduced, with one kind of exception that does
+not touch any number: out_check_234.txt and out_f3_logspace.txt contain warnings that the original runs wrote
+to standard error and merged into the files, with the paths of the original locations of the scripts, and in
+the rerun only these paths differ. The command for out_check_15.txt keeps standard error out of the file; there
+it prints a harmless scipy IntegrationWarning.
 
 The times for exponent/, exponent_indep/ and exponent_blind/ are those of the rerun of 2026-12-10 for version 5
 (one thread: OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and NUMBA_NUM_THREADS set to 1,
@@ -377,6 +436,39 @@ Section 9, Remark 9.14(e), and Section 11, item (c) (version 5)
   gamma = 1600: 2.1984 at r0 = 39.25 (2.1977 at 39.5):       exponent_indep/peaks_1600_out.txt and
                                                              exponent_indep/peaks_1600_refine_out.txt
   gamma = 1600, dt halved: 2.1977 at r0 = 39.5, 2.1562 at 39: exponent_indep/peaks_1600_dt_out.txt
+Section 9, Remark 9.19(d) (version 6): about 0.055 gamma^(1/2) for 100 <= gamma <= 1600: the values of
+  Remarks 9.6(c) and 9.14(e) above.
+Section 8, Remark 8.23(b) (version 6)
+  C_5 about 1351 (printed 1350.7 at gamma = 308.3); eps_5(100) about 422; eps_5(3000) <= 6e-6:
+                                     part (3) of log_factor/out_check_234.txt
+Section 8, Remark 8.23(c) (version 6)
+  C_16 about 982, near gamma = 290:  line "R4" of log_factor_blind/check_R5_R6.out
+Section 9, proof of Theorem N (version 6)
+  (G2), (G3), (G4) first hold at log10(gamma) = 26.25, 2, 6.25 on the grid:
+                                     part (4) of log_factor/out_check_234.txt
+Section 9, Remark 9.19(c) (version 6)
+  E_1 tau = 0.4506, 0.4474, 0.4574, 0.4652, 0.4708, 0.4749, 0.4780 times log(gamma)/gamma, gamma = 1e2, ..., 1e8:
+                                     part (1) of log_factor/out_check_15.txt (write-up);
+                                     log_factor_indep/out_f3_logspace.txt and out_f3_f4.txt (audit);
+                                     lines after "R6" of log_factor_blind/check_R5_R6.out (blind, gamma <= 1e6)
+  sqrt(v) D_v(r1, rho) between 0.71 and 0.82 (write-up):
+                                     part (5) of log_factor/out_check_15.txt
+  between 0.728 and 0.820 on the range of Lemma 9.18(b), and sqrt(w) D_w(r1, r1) >= 0.659 (audit):
+                                     log_factor_indep/out_f3_f4.txt (rows marked "v>=8/g" for the first, column
+                                     sqrt(v)D(r1,r1) of all rows for the second)
+  0.73 to 0.89 (blind):              lines after "R5" of log_factor_blind/check_R5_R6.out
+  reflected value 0.798:             last line of log_factor_indep/out_f3_f4.txt
+  min x g_mu(x)/sqrt(mu) between 0.2366 and 0.2420:
+                                     part (2) of log_factor/out_check_234.txt
+  s f(s)/gamma^(1/2) between 0.123 and 0.141:
+                                     log_factor_indep/out_f2.txt
+  window constant at least 0.0627 (blind):
+                                     lines after "R1" of log_factor_blind/check_R5_R6.out
+Section 11, item (c) (version 6)
+  fits 0.0328 + 0.00766 log gamma (maximal residual 0.0018) and 0.0544 gamma^0.0687 (0.0003); slopes from 0.0059
+  to 0.0089 on successive half-decades; 1/(16 pi^(3/2)) = 0.0112:
+                                     log_factor_indep/out_fit_peaks.txt (its input, typed in fit_peaks.py, is the
+                                     column point (I) of Table 1 divided by gamma^(1/2), to four digits)
 
 Numbers of version 2 that version 3 no longer quotes
   0.19014, 0.19799, 0.19846, 0.19946 (region x > 2(mu+1)) and the false bound 0.1962 for sqrt(y) p_1

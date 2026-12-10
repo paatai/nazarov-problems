@@ -1,3 +1,169 @@
+## Version 6 — WRITTEN, NOT YET AUDITED (2026-12-10, paper writer)
+
+**Files.** `main.tex` md5 `798a096a600546fb9152ce3901c0f539` (271516 B); `main.pdf` md5 `fa098d52d66095678f0ffb52e78e9546` (888465 B), **51 pages**;
+`code/README.txt` md5 `012c6a0e2fc5e409d2bd3489c2c9ae2d`. Title unchanged: "On $\gamma$-uniform $L^\infty$ bounds for a Fokker--Planck flow arising in
+chemotaxis-enhanced reactions" (pdftitle "On gamma-uniform L-infinity bounds for a Fokker-Planck flow arising in chemotaxis-enhanced reactions"). Author line
+and pdfauthor `Curated by Paata Ivanisvili`, in the form of v5. The required acknowledgment sentence appears exactly once, in the unnumbered Acknowledgments
+subsection (checked in the tex and in the pdftotext output); no other company, model or product names, no URLs, e-mails or affiliations (grep of `main.tex`,
+the pdf text, this file and `code/README.txt`). The v5 source was backed up from git before editing (`git show HEAD:paper/chemotaxis-bound/main.tex`, md5
+1d55f291fdb99cb70bc380b6dd5a0094; `main.pdf` d7cd60c55d85926e103819275b279c96). No git write command was run.
+
+**Sources (md5).** `targets/chemotaxis-bound/constructor_F.md` f70c6ea270dc2a0ad26cf681f4a49620 (480 lines); `audit_hostile_F.md`
+34d35266ad59f6fdd5315b94748fdb0d; `blind_statements_F.md` 371775d509f43403744da472d7268c18; `blind_reconstruction_F.md` 823e155fd6e4707266290d1eab9bdd4a;
+`AUDIT.md` lines 1–219 (through 'Coordinator's verdict, sixth pass') 4928f0b4675fa6860dd6aa11e767cd55 (the file has since been extended by the seventh-pass
+entry, whole-file md5 f38732fd25fbb0ea241ab2c900919611; the first 219 lines are byte-identical; nothing of the seventh pass is used); `NOTE.md`
+c1f81b7bacff9b01ec2b828788508b56; `targets/ROLES.md` 75d172d33b685f923181b853a76e43d5. Code: `code_F/`, `code_hostile_F/`, `code_blind_F/`, copied
+byte-identically (checked with `cmp`) to `code/log_factor/` (check_F.py cf2e451d0b1e517ddd80ad8f2fe18f97, out_check_15.txt 0c362b2d727996a4afb6c60794c764ec,
+out_check_234.txt b42e3f30f57a474a94cf5dd6c143100d), `code/log_factor_indep/` (f2_arrival_density.py 8b2a781d9316e2193c03ec28a971473b, f3_f4_check.py
+e293b64e5da92aa40f27324dc84b3444, f3_logspace.py 3fc2689d13264567d023d26d74cbe62a, fit_peaks.py 29aab43b56bafa6260d9ddd54de83bbb, out_f2.txt
+7499890b4b9f7d7960cf226152a8889c, out_f3_f4.txt 8d6bc39551dd5214de92428af212cb82, out_f3_logspace.txt 95b0becb58febcf13b680412e51bbb2f, out_fit_peaks.txt
+6d64c97518eb17c4707b6ef2d5d00f56) and `code/log_factor_blind/` (check_R5_R6.py afed682854477ebe1d87261ab8080e0a, check_R5_R6.out
+4335fa2156cee72f649d54c376480881).
+
+**Main results (numbering of v6).** Theorem L: ‖P_t‖_{1→∞} ≤ Cγ^{1/2} log γ for γ ≥ 100 and **t ≥ 1** (was t ≥ 2; constructor's Theorem F8, blind R2).
+**Theorem N (new):** for γ ≥ 10^28 and 1 ≤ T ≤ γ^{1/2} there are bounded, compactly supported probability densities ρ₀ with
+ess sup_{|x|<r₁} P_Tρ₀ ≥ 4·10⁻⁶ γ^{1/2} T⁻¹ log γ, so the factor log γ is needed (F1, blind R1). **Corollary M (replaced):** for γ ≥ 10^28 and every
+t ∈ [1,2], 2·10⁻⁶ γ^{1/2} log γ ≤ ‖P_t‖_{1→∞} ≤ Cγ^{1/2} log γ; hence N(γ,1) ≍ N(γ,2) ≍ γ^{1/2} log γ and log N(γ,T)/log γ = ½ + O(log log γ/log γ)
+uniformly on [1,2] (F9, blind R3). The statements of Theorems A, D, F, G, I, J, K, Proposition C and Corollaries B, E, H are unchanged (compared with v5).
+
+**Numbering (v5 → v6)** (from the aux files of both builds). Sections 1–12 keep their numbers. **New:** §8.6 'Earlier times' with Lemma 8.19 (bathtub on a
+half-interval = the constructor's F0, constructor D's Lemma 4.2), Lemma 8.20 (hitting densities on [1/16, ∞), = F5), Lemma 8.21 (hitting densities on
+[1/8, ∞), = F6; blind Lemma 5.3), Proposition 8.22 (radial bound K_♭(γ) ≤ C₇γ^{1/4} for t ≥ ¼, = F7; blind R4), Remark 8.23; §9.7 'The factor log γ: proof of
+Theorem N' with Lemma 9.15 (the clock before the arrival, = F-A), Lemma 9.16 (arrival in a window, = F2), Lemma 9.17 (capture time, = F3; blind R6), Lemma
+9.18 (the kernel at the rim from below, = F4; part (b) is blind R5), equations (29) and (30) (= (F.1), (F.2)), the proofs of Theorem N and Corollary M, and
+Remark 9.19. **Moved:** §9.7 (the delay for general data) → §9.8; Corollary 9.15 → **Corollary 9.20**; equations (29), (30) → (31), (32). **Unchanged
+numbers:** everything else, in particular Remark 5.2, Remark 7.16, Lemmas 8.11 and 8.16, Theorem 9.4, Remarks 9.6, 9.7, Proposition 9.13, Remark 9.14,
+Tables 1 and 2, Conjecture 12.1, Problems 12.2–12.7 (Problem 12.7 keeps its number with a new content) and Remark 12.8.
+
+**Changes.**
+1. Abstract: "whether log γ is needed is open" replaced by the answer (the logarithm is needed; densities with ‖ρ(T)‖_∞ ≥ cγ^{1/2}T⁻¹ log γ for
+   1 ≤ T ≤ γ^{1/2}; exact order γ^{1/2} log γ for every t ∈ [1,2]) and one sentence on the mechanism (dyadic time scales after the arrival at the rim, from the
+   angular spread before the arrival to the width of the arrival window); the general-data upper bound now for t ≥ 1.
+2. §1.4 after Corollary B: sup_{t≥1}‖P_t‖_{1→∞} ≍ γ^{1/2} log γ for large γ by Theorems L and N (the sentence on numerical evidence for the general order removed).
+3. §1.7: Theorem L for t ≥ 1; new Corollary M; new Theorem N, with a paragraph (threshold 10^28 far from optimal, blind's ≈10^11 and ≈10⁻⁶; exact order on
+   [1,2]; for 2 < T ≤ γ^{1/2} the bracket 4·10⁻⁶γ^{1/2}T⁻¹ log γ ≤ N(γ,T) ≤ Cγ^{1/2} log γ, Problem 12.7); mechanism paragraph: the time-1 argument needs
+   Section 8.6; numerics at t = 2 versus the asymptotic Theorem N; delay sentence (both coefficients exact on the route).
+4. §1.8: new paragraph on the factor log γ (window arrival density γ^{1/2}/T, clock ≲ γ⁻¹ log γ at the rim, radial and angular factors u^{-1/2}, the integral
+   ∫_{γ⁻¹logγ}^{γ^{-1/2}} u⁻¹ du; the upper bound from the same three factors). §1.9 updated (Section 8.6; Section 9 proves Theorems K, L, N and Corollary M;
+   Section 9.7; Corollary 9.20).
+5. §1.10: "six passes"; novelty (the audit of the sixth pass repeated the literature search and found one further citing work, a 2026 study of reaction
+   enhancement by flux-limited chemotaxis with bounded drift, not on these questions; described neutrally, not cited); the version-5 paragraph now says that
+   version 5 extended Proposition 9.13 to |x| ≤ 4γ^{1/2} in an argument written for the paper and that version 6 states it at the time 1 for |x| ≤ 4γ^{1/2}
+   as in the sixth write-up; new paragraph **"Results added in version 6"** (what the hostile audit checked and recomputed; no fatal, serious or moderate
+   error; fixes (1)–(4) and the optional m5, m6, all incorporated; the three corrections of the write-up that neither check saw; what the blind
+   reconstruction was given and did not see; the disclosure of the one search line and the coordinator's judgement; what the blind proved and how; which
+   statements are marked †; the closed (∗) dependence); marker paragraph: definition of (∗) removed; "The proof of Theorem L uses no statement marked (†)";
+   "The proof of Theorem N uses no statement marked (†) except Lemmas 9.15 and 9.16".
+6. Remark 5.2 (route): Theorem L gives K_* for t ≥ 1 (the start time 2 not needed for general data); by Theorem N at T = 1 every admissible K_* is
+   ≥ 4·10⁻⁶γ^{1/2} log γ for γ ≥ 10^28, even on B̄_{r₁} alone, so both coefficients (1 and 2/c) are exact on the route. Remark 7.16: the same, briefly.
+7. Lemma 8.11 (`lem:tail`): † removed (re-derived by the sixth write-up, VALID in the hostile audit, re-proved as Lemma 5.1 of the blind reconstruction).
+8. Lemma 8.16: split into an unmarked first sentence (density ≤ Cγ^{1/2} on [½, ∞) with an absolute constant) and the explicit A(γ) ≤ 7.76γ^{1/2}, which keeps
+   †; one sentence at the end of the proof derives the first sentence from the first (unmarked) sentence of Proposition 8.12; the paragraph after the proof
+   records the checks (audits of the third, fifth and sixth passes; blind reconstruction of the sixth pass on [1/8, ∞)).
+9. New §8.6 (Lemmas 8.19–8.21, Proposition 8.22, Remark 8.23 with C₅ ≈ 1351 [Numerical.] and the blind's C₁₆ ≈ 982, K_♭ ≤ 745γ^{1/4}).
+10. Section 9: introduction (Theorems K, L, N and Corollary M; Sections 9.7, 9.8); after Theorem 9.4 (its Steps 0, 2–6 are rerun at the time 1); Remark 9.7
+    ends with the answer of Proposition 8.22 to its question (t ≥ ½); §9.4 introduction ("Sections 9.4–9.6 prove Theorem L").
+11. Proposition 9.13 at the time 1 for 2a ≤ |x| ≤ 4γ^{1/2}, (∗) removed; its proof split at ¼ (part (i): G = {R*_{1/4} ≤ 2r₀}, Proposition 8.22 at ¾; part
+    (ii): v − ¼ ∈ (½, ¾]; part (iii): Lemma 8.21 on [1/8, ∞), V = ¾, z² ∈ [1, 48γ], J_a(¾) ≤ 37.9, ϑ(α₀) ≤ 1 + 28.4γ^{1/2}); the v5 ‡ paragraph on the
+    extension to |x| ≤ 4γ^{1/2} deleted (the sixth write-up states and proves this range).
+12. Proof of Theorem L rewritten at the time 1 following the sixth write-up (reductions; targets near the origin with δ² = 1/8; far starts with s = ¾ and the
+    four cases; large targets with 22.7, 3.4, 6.8 and the ‡ case ρ ≤ r/2; shells). The v5 proof of Corollary M deleted.
+13. Remark 9.14 (a) hitting densities used (history of the v5 mark; closed; far starts use M̄); (b) constants (t ≥ 2 values of the fifth pass labelled as such);
+    (c) where the logarithm comes from, now pointing to Theorem N; (d) other times (the split at ¼; Step 0 covers t ≥ 1; the blind used s = ½); (e) numerics,
+    ending "this does not contradict Theorem N, which is asymptotic".
+14. New §9.7 (Lemmas 9.15–9.18; proof of Theorem N in six steps with (G1)–(G4); proof of Corollary M; Remark 9.19 (a) mechanism and heuristic constant, (b) the
+    blind's route, (c) [Numerical.] capture time, rim kernel, window, (d) finite γ).
+15. §9.8: Corollary 9.20 (†) for general data granting Remark 5.2 (start time 1), for data in B_ϱ granting it with the start time 2, and the lower bound
+    t′₁₃ ≥ c⁻¹(log γ + 2 log log γ + log σ⁻¹ − C) for γ ≥ 10^28; the paragraph after it (coefficients exact on the route; the lower half uses Lemmas 9.15–9.16).
+16. Section 11: the code paragraph names `log_factor/`, `log_factor_indep/`, `log_factor_blind/`; item (c) rewritten (consistent with a + b log γ; the fits
+    0.0328 + 0.00766 log γ, residual 0.0018, and 0.0544γ^{0.0687}, residual 0.0003, [Numerical.]; the numerics cannot separate the two laws, Corollary M does).
+17. Section 12: after Conjecture 12.1 (Theorems L and N prove the first statement up to the constant; open: the constant and the decay in T for T > 2); after
+    Problem 12.5 (on the route: exactly c⁻¹(log γ + 2 log log γ + log σ⁻¹ + O(1)) for general data; ½ for disk data with the start time 2); §12.5: Corollary M
+    answers Problem 12.7 of version 5; the bracket for 2 < T ≤ γ^{1/2}; **new Problem 12.7** (the order of N(γ,T) for 2 < T ≤ γ^{1/2}; is it
+    ≤ Cγ^{1/2}T⁻¹ log(γT²)?); the paragraph after it (the sixth write-up's observation: part (iii) would decay, the terms with K_♭ do not; the radial analogue
+    C(γ^{1/4}T^{-1/2} + 1) is open and would not suffice alone; t = 2 numerics). Kept open in §12: the two-sided τ_C (Problem 12.4), whether the additive
+    log γ of Theorem 1.1 is needed, Q2(b) (Problem 12.5, the delay), the constant 1/(16π^{3/2}), the T-dependence for T > 2.
+18. `code/`: three new directories (above); `code/README.txt` for version 6 (numbering paragraph, requirements, layout, commands with single-thread times,
+    rerun note, sources of the numbers of Remarks 8.23, 9.19, the (G2)–(G4) thresholds and Section 11 item (c)).
+
+**Markers.** (∗) (`\twoaudits`) is gone: macro, legend and all uses (Proposition 9.13, Theorem L, Corollary M) removed; no "(∗)" in the pdf text. Reason: the
+dependence it recorded (the weak form of Lemma 8.16 at the levels a ∈ [a₁, 1), including a < 1 < r₀) is now checked by the audits of the third, fifth and
+sixth passes and proved by the blind reconstruction of the sixth pass (Lemma 5.3 there, on [1/8, ∞), bound 16C_Fγ^{1/2} + C₁₆), as the sixth-pass verdict
+states; the time-1 proof uses Lemma 8.21, of which that is the blind form. † (`\onepass`, 26 uses, v5: 22): new on Lemma 9.15, Lemma 9.16 (hostile only; the
+blind proved Theorem N with its own analogues) and kept on Corollary 9.20 (the route statement, hostile fix (3)) and on the explicit part of Lemma 8.16 and
+of Proposition 8.12, on Lemma 7.7 (capture constant 1.5) and the other v5 single-pass statements; removed from Lemma 8.11, from the first sentence of
+Lemma 8.16, and from Remark 9.7, whose conditional sentence (Cγ^{3/4} for t ≥ 1 if Theorem I held for t ≥ ½) is replaced, as the write-up proposes, by the
+answer of Proposition 8.22 and the pointer to Theorem L. The remaining new uses of the macro are in the §1.10 text and in the note after Lemma 9.17. Unmarked:
+Lemmas 8.19–8.21, Proposition 8.22, Lemmas 9.17, 9.18, Theorems L and N, Corollary M. ‡ (`\newinpaper`): two new marks (below); the v5 ‡ paragraph on the
+extension of Proposition 9.13 deleted; the other v5 ‡ marks unchanged. [Numerical.] (18 uses, v5: 14): new on Remark 8.23(b), on the grid thresholds of
+(G2)–(G4), on Remark 9.19(c) and on Section 11 item (c); the mark on the t = 2 numerics after Problem 12.7 is kept from v5.
+
+**Proof details new in the paper** (no check saw them in this form):
+1. ‡ Proof of Theorem N, after (G1)–(G4): each condition holds at γ = 10^28 and persists for larger γ — in (G2) the difference of the two sides,
+   ¼log₂γ − log₂ log γ − log₂ C₁ − 1, increases for γ ≥ e⁴; in (G3) and (G4) the ratio of the left side to the right side decreases for γ ≥ 10⁴. (The
+   write-up says '(G1)–(G4) hold for all large γ; e.g. γ₀ = 10^28 works'; the audit checked (G2) at 10^26.25 and (G3), (G4) at their thresholds and found
+   'γ₀ = 10^28 works' correct; neither gives the monotonicity.)
+2. ‡ Proof of Theorem L, large targets, ρ ≤ r/2: D_{1/4}(ρ,r) ≤ 2^{−γ/4}K_♭(γ) ≤ C since K_♭(γ) ≤ C₇γ^{1/4}. The write-up has '≤ 1', which needs the numerical
+   value C₅ ≈ 1351 (Remark 8.23(b)); the absolute constant suffices.
+3. Roundings (disclosed in §1.10, not ‡): Step 5 of the proof of Theorem N, 1.2·10⁻⁵·log₂γ/4 ≥ 4.32·10⁻⁶ log γ (the write-up's 4.3 gives 0.93·4.3 < 4; with
+   4.32, 0.93·4.32 ≥ 4.0); large targets, (4/r)·2(8C_F)^{1/2}γ^{1/4} ≤ 8·5.24^{1/2} = 18.313 ≤ 18.32 (the write-up and the audit have 18.3); the total
+   0.8 + 3.58 + 18.32 = 22.70 ≤ 22.7 is unchanged.
+4. Lemma 8.16, last sentence of the proof: the first sentence of Proposition 8.12 in place of ε(γ) gives the first (unmarked) sentence of the lemma (the
+   substance is the audits' re-derivations and the blind's Lemma 5.3).
+5. Lemma 9.18(a), first paragraph: the proof of Lemma 4.1, with μ′ in place of μ, uses the start |z| = 1 and the condition on s in part (a) only in case (ii)
+   of part (a) (the line 'as μs ≥ 0.6' of that proof); the write-up says only that cases (i), (iii) and (b) apply verbatim and concludes 'for all u > 0'.
+6. Wording only (no new mathematics): Remark 9.14(a), (d); the paragraphs after Theorem N, after Corollary 9.20 and after Problem 12.7; the Section 12 paragraphs
+   after Conjecture 12.1 and Problem 12.5; Remark 9.19(d) (its numbers are the write-up's §5). The upgrades of Lemma 8.11 and of the first sentence of Lemma
+   8.16 to unmarked follow the sixth-pass verdict.
+
+**Discrepancies between the sixth write-up (F), the hostile audit (H) and the blind reconstruction (B), and their resolution.**
+- Threshold and constant of Theorem N: F γ₀ = 10^28, c = 4·10⁻⁶; H confirms, (G2) binding at ≈10^26.25; B γ₀ ≈ 10^11, c ≈ 10⁻⁶. Paper: F's values; B's after
+  Theorem N and in Remark 9.19(b).
+- Route to Theorem N: F (DDS clock bound, Lemma 9.15; arrival window by deconvolution with the cut w₂ = 50/(μ−1), Lemma 9.16) versus B (Chebyshev bound for the
+  clock; its own window lemma with windows of length 16/γ and a different cut). Paper: F; B described in Remark 9.19(b); Lemmas 9.15, 9.16 marked †.
+- Hitting-density constant: F C₅ ≈ 1351 (Lemma 8.20, window [1/16, ∞) via t_♭ = 0.0609); B C₁₆ ≈ 982 (time 1/16 − 16γ⁻², 1 − a₁ in place of 0.2929). Paper:
+  only finiteness is used; both quoted in Remark 8.23 [Numerical.].
+- Radial bound from ¼: F K_♭ ≤ max{640π, 82.3 + 21.9A_♭^{1/2}} ≤ 640γ^{1/4} numerically; B K ≤ 745 (bathtub window [t − 1/8, t), Lemma 9.10 in Case 6).
+  Paper: absolute C₇ (Proposition 8.22); 640 and 745 in Remark 8.23.
+- Capture time: F 2γ⁻¹ log γ (from (0.8285 log γ + 1.67)/γ); B 1.25γ⁻¹ log γ by the argument of Lemma 7.7, whose constant 1.5 is †. Paper: F's Lemma 9.17,
+  with a note after it.
+- Rim kernel: F γ ≥ 200, v ≤ 10⁻³, window r₁ − v^{1/2}/10, constant 0.1; B γ ≥ 10⁴, c₁ = 1/100, c₂ = 0.036, c₃ = 0.075. Paper: F; B in §1.10 and Remark
+  9.19(c).
+- Far starts and large targets at the time 1: F s = ¾; B s = ½. Paper: F; B in Remark 9.14(d).
+- Numerics of the rim kernel: F √v D_v ∈ [0.71, 0.82] (minimum 0.7140); H ∈ [0.728, 0.820] on the range of Lemma 9.18(b) (rows v ≥ 8/γ) and diagonal ≥ 0.6598
+  on [4/γ, 10⁻³]; B 0.73–0.89 on its window. Different schemes and sample points; all quoted in Remark 9.19(c); the proved floors are 0.1 and 0.112.
+- e-folds at T = 2: F 'about 1.8 at γ = 100 and 2.7 at γ = 1600' (clock scale γ⁻¹ log(γT/2) to the window √2Tγ^{-1/2}); H 'fewer than two e-folds when
+  γ ≤ 1600' (at its 'natural scale', apparently γ⁻¹ log γ to γ^{-1/2}). Heuristic only, no proof uses it; the paper keeps F's count with F's convention stated
+  (Remark 9.19(d)).
+- e^{−1/4}(4π)^{−1/2}: F ≥ 0.2197; H 0.219696… (fix (1)). Paper: 0.2196; the chain 0.2196·5.5·10⁻⁵ ≥ 1.2·10⁻⁵ is unchanged.
+- H's m2 asks to add that 'the case a < 1 < r₀ still has no blind reconstruction'; B's Lemma 5.3 (finished after H) proves that case, and the sixth-pass
+  verdict records the dependence as closed, so the paper adopts m2's credit wording (Lemma 8.21 is the argument of Lemma 8.16, not an independent route) but
+  not that parenthetical. H's 18.3 (large targets) is the rounding corrected to 18.32 above.
+- H's m6 compares with 'a power γ^{0.57}', i.e. 0.0544γ^{0.0687} times γ^{1/2}; the paper states the fit as 0.0544γ^{0.0687} for the ratio to γ^{1/2}.
+
+**Open points for the paper auditors.**
+1. Check the two new ‡ details and the roundings 4.32·10⁻⁶ and 18.32 (items 1–3 above), and items 4 and 5.
+2. Check that removing (∗) and the † of Lemma 8.11 and of the first sentence of Lemma 8.16 matches the sixth-pass verdict, and that the proofs of Proposition
+   9.13 and Theorem L at the time 1 use no † statement (the bound e^{H(y)}q_v(a₁,y) ≤ e^{1/4}(40 + 8.5v^{-1/2}) of Case 6 of the proof of (22), used in
+   Proposition 8.22 and in Case (d) of the far starts, rests on Corollary 8.13 and Theorem F only; the M̄ bound of Cases (c), (d) is the unmarked first step
+   of Proposition 8.12, as in the ‡ paragraph of v5 after Step 5 of Theorem 9.4).
+3. Check the §1.10 wording of the disclosure (one search line seen by the blind reconstruction) and of the novelty sentence (one further citing work).
+4. Remark 7.10(c) (unchanged from v5) gives E₁τ = 0.451, 0.447 and 0.453 times γ⁻¹ log γ for γ = 10², 10³, 10⁴; the two quadratures of the sixth pass
+   (Remark 9.19(c)) give 0.4506 and 0.4474, which agree, but 0.4574 at γ = 10⁴. Not touched in v6 (no new computation was run); flagged only.
+5. The seventh pass (constructor G: the two-sided τ_C and the additive log γ of Theorem 1.1) appeared during the writing; it is unaudited and not used.
+   Problem 12.4, the additive log γ and Q2(b) are therefore still stated as open in §12.
+6. The thresholds γ ≥ 10^28 (Theorem N, Corollary M, Corollary 9.20's lower bound) are the write-up's; the owner's directive on constants was followed (no
+   new computations; constants quoted as verified or stated as absolute).
+
+**Reruns** (single thread, < 10 minutes each, from fresh /tmp copies; only to reproduce existing outputs): `check_F.py 2 3 4` 0.4 s, `check_F.py 1 5`
+1.0 s (with PYTHONPATH=../general_data, PYTHONDONTWRITEBYTECODE=1), `f2_arrival_density.py` 160 s, `f3_f4_check.py` 5.7 s, `f3_logspace.py` 3.2 s,
+`fit_peaks.py` 0.07 s, `check_R5_R6.py` 8.0 s. All outputs reproduced byte for byte, except that the two files with merged standard error
+(out_check_234.txt, out_f3_logspace.txt) differ only in the script paths of the warning lines. No `__pycache__` was written into the workspace.
+
+**Build report.** Four pdflatex passes in the fresh directory `/tmp/chemo_v6_20261210_183906` (only `main.tex` copied in, only `main.pdf` copied back):
+all exit 0; final log: 0 errors, 0 LaTeX warnings, 0 package warnings, no undefined references or citations, 0 overfull and 0 underfull boxes (passes 3 and 4
+print identical output); pdftotext: no '??'; pdfinfo: Title as above, Author 'Curated by Paata Ivanisvili', Creator and Producer empty (as in v5), 51 pages.
+
 ## Version 5: FINAL (2026-12-10 16:40 UTC) — both v5 auditors confirmed revision 1 (PASS, PASS)
 
 Audit 1 confirmation (`AUDIT_paper_1_v5.md`): PASS — the replacements reproduce `main.tex` byte for byte; the merged T ≤ 3/2 wording correct (at T = 3/2 hits with τ_a

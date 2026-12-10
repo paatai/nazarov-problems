@@ -1936,6 +1936,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   R1–R6 proved (its Lemma 5.3 closes the a < 1 < r₀ dependency). **VERIFIED → N178 sixth pass** (09:40 PT): log γ needed; exact order γ^{1/2}log γ on [1,2];
   N178 PARTIAL (substantially stronger); AUDIT, NOTE, YAML (N178, N179), sheets (N178, N179), README updated; paper v6 writer launched (09:47 PT,
   bc-c0846b7b…; remove (∗) if the blind's Lemma 5.3 covers the weak form of Lemma 8.16).
+  Paper v6 written (10:48 PT; 51 pp.; main.tex 798a096a…, main.pdf fa098d52…): Theorem L for t ≥ 1, new Theorem N (log γ needed), Corollary M (exact order
+  on [1,2]); (∗) removed everywhere (closed by blind F Lemma 5.3); † on Lemmas 9.15, 9.16 (F-A, F2). Paper v6 audits 1 and 2 launched; the seventh pass (τ_C) will go
+  into a version 7 if verified.
 - Sixth wave (launched 08:36 PT; STILL OPEN problems; gaps named by the latest verified passes): uncentered-maximal-dimension (N029) constructor E (bc-56cce811…;
   fixed λ ∈ (0,1), every p: repair the centred transport or a decaying family); chemotaxis-bound (N178) constructor F (bc-1decfdcd…; is log γ needed; T ∈ (1,2),
   N(γ,1)); busemann-petty-5-8 (N112) constructor F (bc-a796ed77…; odd n ≥ 5 bodies of revolution: variation diminishing for the half-order operator, slicing);
