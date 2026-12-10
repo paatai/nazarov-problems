@@ -1,0 +1,26 @@
+(a) n=1, U=(-1,1): quadrature of the outside fraction vs r(lam)
+  lam=0.10  numeric=0.729525  r(lam)=0.729525  (1-lam)/2=0.450000
+  lam=0.25  numeric=0.520927  r(lam)=0.520927  (1-lam)/2=0.375000
+  lam=0.50  numeric=0.297267  r(lam)=0.297267  (1-lam)/2=0.250000
+  lam=0.75  numeric=0.134387  r(lam)=0.134387  (1-lam)/2=0.125000
+  lam=0.90  numeric=0.051340  r(lam)=0.051340  (1-lam)/2=0.050000
+  lam=0.99  numeric=0.005013  r(lam)=0.005013  (1-lam)/2=0.005000
+(b) K=U=(-1,1)^n: Monte Carlo outside mass / |U|  [lower bound (1-lam)/2, heuristic (1-lam)/(2 lam)]
+  n=  1 lam=0.50  outside=0.2973  lower=0.2500  heuristic=0.5000
+  n=  1 lam=0.75  outside=0.1344  lower=0.1250  heuristic=0.1667
+  n=  1 lam=0.90  outside=0.0513  lower=0.0500  heuristic=0.0556
+  n=  2 lam=0.50  outside=0.3278  lower=0.2500  heuristic=0.5000
+  n=  2 lam=0.75  outside=0.1422  lower=0.1250  heuristic=0.1667
+  n=  2 lam=0.90  outside=0.0526  lower=0.0500  heuristic=0.0556
+  n=  5 lam=0.50  outside=0.3331  lower=0.2500  heuristic=0.5000
+  n=  5 lam=0.75  outside=0.1427  lower=0.1250  heuristic=0.1667
+  n=  5 lam=0.90  outside=0.0526  lower=0.0500  heuristic=0.0556
+  n= 10 lam=0.50  outside=0.3336  lower=0.2500  heuristic=0.5000
+  n= 10 lam=0.75  outside=0.1429  lower=0.1250  heuristic=0.1667
+  n= 10 lam=0.90  outside=0.0526  lower=0.0500  heuristic=0.0556
+  n= 50 lam=0.50  outside=0.3327  lower=0.2500  heuristic=0.5000
+  n= 50 lam=0.75  outside=0.1428  lower=0.1250  heuristic=0.1667
+  n= 50 lam=0.90  outside=0.0526  lower=0.0500  heuristic=0.0556
+  n=200 lam=0.50  outside=0.3333  lower=0.2500  heuristic=0.5000
+  n=200 lam=0.75  outside=0.1429  lower=0.1250  heuristic=0.1667
+  n=200 lam=0.90  outside=0.0526  lower=0.0500  heuristic=0.0556

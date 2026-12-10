@@ -150,3 +150,14 @@ both passes), **Corollary D5: for every p > 1, every n and every centrally symme
 and balls)**; D4(s)/D5(s); D6 (coverage unbounded on slabs); D7. Required fixes: hostile F1 (credit the Boman covering-lemma mechanism), F4, F5. Novelty: Theorem D4 /
 Corollary D5 NEW AS FAR AS WE CAN TELL. **N029 stays PARTIAL (substantially stronger)**: Question (a) is answered; open: Question (b) (the dependence on λ; λ < 1 is
 not reached by the method, which needs S ⊂ Ū), the sharp constants (e.g. whether ε*_cube = (p/(p−1))^{1/p} − 1), (M1), growth for balls. Paper version 4 writer launched.
+
+## Fifth pass (constructor E, finished 2026-12-10 09:29 PT; `constructor_E.md`, md5 34cd4cb3d09c82270374aecc7ec50583) — UNAUDITED; no audit commissioned
+Target: fixed λ ∈ (0,1), every p (Question (b) direction). **Not reached** (neither a dimension-free gain for all p nor a family with ε* → 0). Claimed [proved]: E1 (cubes:
+c_cube(n,p,λ) is non-increasing in n and ≤ 1 + 2((1+λ)/2)^p/(p−1), so any dimension-free gain for cubes at fixed λ < 1 is exponentially small in p); E2 (balls: radial
+non-increasing f have R ≥ 2^{−p}(1+λ²)^{n/2}; slabs and the centred fixed points also grow — route (B) through the fixed points is closed); E3 (M_λ1_Q ≤ (1+λ)/2 outside Q,
+sharp: the levels [(1+λ)/2, 1) have no gain, so the fourth-pass per-level argument cannot be repaired); E6 (power tails: level-set inequalities alone give no gain); E7/E8
+(two-level gain ⟹ R ≥ 1 + cθ^{p−1}/(p−1)); E9 (outside mass of the λ-transport ≤ (1−λ+λlog(2λ/(1+λ)))|U| on ℝ; for the cube exact, between ½(1−λ) and (3/2)(1−λ) in
+every n). [conditional] E5 (a per-level outside-mass bound ⟹ R ≥ 1 + γ²/(γ² + 32(p−1)²A_K²)); E9(c) ((OM_C) ⟹ a dimension-free gain for p ≤ 1 + λ/(8C(1−λ²)), larger than
+p < 1 + λ for λ near 1). Missing lemma (OM_C): ∫_{outside U} ρ_{U,K,λ} ≤ C(1−λ)|U| for all n, K, U (proved on ℝ and for the cube).
+Coordinator's decision (2026-12-10 09:31 PT, owner directive): modest results that do not change the status of N029 (PARTIAL (substantially stronger)); recorded unaudited,
+no audit commissioned now.

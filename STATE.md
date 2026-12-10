@@ -1909,6 +1909,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (R1–R7, 17 pairs; R5: X′ and T′ were never in the blind statements → one pass; the coordinator's fifth-pass ledger corrected, sheet (17) corrected). Revision 1
   by the coordinator (07:46 PT; 19 replacements merging both; 65 pp.; md5 ce1c6aa0… / 0039190a…; clean build); confirmations requested.
   Audit 1 confirmation (07:48 PT): PASS. Audit 2 confirmation (07:50 PT): PASS → **N060 PAPER v5 FINAL (65 pp.)**; main.pdf committed; sheet and README updated.
+- N029 constructor E done (09:29 PT): λ < 1 NOT reached; modest results (cubes: the gain at fixed λ < 1 is at most exponentially small in p; the per-level argument
+  cannot be repaired; outside-mass bounds; conditional on (OM_C) a larger range). Recorded unaudited; no audit commissioned.
 - N112 constructor F done (09:13 PT): odd n NOT reached; modest results (≥ 2 crossings per quadrant for odd n ≥ 5; end-sign structure; conditional m ≥ (n−1)/2);
   sign counting cannot finish odd n; missing lemma O₅. Recorded unaudited; no audit commissioned.
 - N060 constructor F done (09:10 PT): claims **(AC-atom⁺): every atom is isolated in the support** (window identity + one-sided pressure) ⟹ Lemma AC in full and

@@ -1,0 +1,49 @@
+Part A: f = 1_[0,1], brute-force M_lam f vs (1+lam)/(2x)
+  lam=0.25 x=  1.02  brute=0.612728  formula=0.612745
+  lam=0.25 x=  1.10  brute=0.568154  formula=0.568182
+  lam=0.25 x=  1.50  brute=0.416384  formula=0.416667
+  lam=0.25 x=  2.00  brute=0.312230  formula=0.312500
+  lam=0.25 x=  4.00  brute=0.155914  formula=0.156250
+  lam=0.25 x= 10.00  brute=0.062352  formula=0.062500
+  lam=0.25 max rel. error (x>=1) = 2.36e-03; min over interior samples = 1.000000 (should be 1)
+  lam=0.50 x=  1.02  brute=0.735279  formula=0.735294
+  lam=0.50 x=  1.10  brute=0.681728  formula=0.681818
+  lam=0.50 x=  1.50  brute=0.499600  formula=0.500000
+  lam=0.50 x=  2.00  brute=0.374602  formula=0.375000
+  lam=0.50 x=  4.00  brute=0.187182  formula=0.187500
+  lam=0.50 x= 10.00  brute=0.074872  formula=0.075000
+  lam=0.50 max rel. error (x>=1) = 1.70e-03; min over interior samples = 1.000000 (should be 1)
+  lam=0.75 x=  1.02  brute=0.857823  formula=0.857843
+  lam=0.75 x=  1.10  brute=0.795289  formula=0.795455
+  lam=0.75 x=  1.50  brute=0.582898  formula=0.583333
+  lam=0.75 x=  2.00  brute=0.437057  formula=0.437500
+  lam=0.75 x=  4.00  brute=0.218541  formula=0.218750
+  lam=0.75 x= 10.00  brute=0.087254  formula=0.087500
+  lam=0.75 max rel. error (x>=1) = 2.81e-03; min over interior samples = 1.000000 (should be 1)
+  ||M_lam f||_p^p / ||f||_p^p : quadrature of brute-force values on [1,40] + exact tail, vs 1 + 2((1+lam)/2)^p/(p-1)
+  lam=0.25 p=  2  numeric=1.778575  formula=1.781250
+  lam=0.25 p=  4  numeric=1.101498  formula=1.101725
+  lam=0.25 p=  8  numeric=1.006667  formula=1.006652
+  lam=0.50 p=  2  numeric=2.121278  formula=2.125000
+  lam=0.50 p=  4  numeric=1.210463  formula=1.210938
+  lam=0.50 p=  8  numeric=1.028663  formula=1.028604
+  lam=0.75 p=  2  numeric=2.525826  formula=2.531250
+  lam=0.75 p=  4  numeric=1.389895  formula=1.390788
+  lam=0.75 p=  8  numeric=1.098387  formula=1.098174
+Part B: Q=[-1,1]^n, sup of <1_Q>_S over sampled cubes S with x in lam*S, x outside Q; bound (1+lam)/2
+  n= 2 lam=0.25  sup found=0.624500  bound=0.625000  ok=True
+  n= 2 lam=0.50  sup found=0.749476  bound=0.750000  ok=True
+  n= 2 lam=0.75  sup found=0.874500  bound=0.875000  ok=True
+  n= 3 lam=0.25  sup found=0.624294  bound=0.625000  ok=True
+  n= 3 lam=0.50  sup found=0.749500  bound=0.750000  ok=True
+  n= 3 lam=0.75  sup found=0.874500  bound=0.875000  ok=True
+  n= 5 lam=0.25  sup found=0.619745  bound=0.625000  ok=True
+  n= 5 lam=0.50  sup found=0.749412  bound=0.750000  ok=True
+  n= 5 lam=0.75  sup found=0.874312  bound=0.875000  ok=True
+  n=10 lam=0.25  sup found=0.622863  bound=0.625000  ok=True
+  n=10 lam=0.50  sup found=0.749204  bound=0.750000  ok=True
+  n=10 lam=0.75  sup found=0.873516  bound=0.875000  ok=True
+Part C: ball cap fraction tau_B(lam) = |{w in B: w_1 >= lam}|/|B|
+  lam=0.25  n=1:3.750e-01  n=2:3.425e-01  n=3:3.164e-01  n=5:2.752e-01  n=10:2.050e-01  n=20:1.250e-01  n=50:3.550e-02  n=100:5.435e-03   [(1-lam)/2=0.375]
+  lam=0.50  n=1:2.500e-01  n=2:1.955e-01  n=3:1.562e-01  n=5:1.035e-01  n=10:4.093e-02  n=20:7.559e-03  n=50:6.890e-05  n=100:3.780e-08   [(1-lam)/2=0.250]
+  lam=0.75  n=1:1.250e-01  n=2:7.215e-02  n=3:4.297e-02  n=5:1.605e-02  n=10:1.575e-03  n=20:1.889e-05  n=50:5.113e-11  n=100:3.880e-20   [(1-lam)/2=0.125]
