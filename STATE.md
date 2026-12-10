@@ -1917,7 +1917,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   **prob:full under (H1)** (full support ⟹ b·m₁). Hostile F (bc-b714ec73…) and blind F (bc-b868b793…; R1–R3) launched (09:13 PT).
   Hostile F (09:30 PT): VALID WITH FIXES (wording F1–F4); Theorem I and I.1–I.3, I.7 VALID; NEW AFAWCT. Blind F (09:43 PT): R1–R3 proved;
   disclosed exposure of AUDIT.md lines 196–203 (after its proofs). **VERIFIED → N060 sixth pass** (09:50 PT): atoms isolated; prob:full under (H1); N060 PARTIAL
-  (stronger); AUDIT, NOTE, YAML, sheet, README updated. Clean confirmation blind F2 of R1 (bc-f0ddcabe…, isolated packet /tmp/n060_clean) and paper v6 writer launched.
+  (stronger); AUDIT, NOTE, YAML, sheet, README updated. Clean confirmation blind F2 of R1 (bc-f0ddcabe…, isolated packet /tmp/n060_clean; outputs in
+  /tmp/n060_clean/out/, to be copied into the target) and paper v6 writer (bc-1ad1dba0…; leaves one sentence on the F2 outcome for the coordinator) launched (09:55 PT).
 - N178 constructor F done (09:07 PT): claims **log γ is needed** (‖P_Tρ₀‖_∞ ≥ cγ^{1/2}T⁻¹log γ for γ ≥ γ₀, 1 ≤ T ≤ γ^{1/2}) and the upper bound for all t ≥ 1 ⟹
   **exact order γ^{1/2}log γ on t ∈ [1,2]**. Hostile F (bc-bebcb1f2…) and blind F (bc-dbb011d4…; R1–R6) launched (09:10 PT).
   Hostile F (09:32 PT): F1, F8, F9 VALID (minor fixes 1–4; F8's a < 1 < r₀ hitting-density dependency to disclose); NEW AFAWCT. Blind F (09:36 PT):
