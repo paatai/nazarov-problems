@@ -1,0 +1,27 @@
+(A) roots of Phi(lam) = 1 on a grid (Phi - 1 sign changes) and values at sigma, 1+sigma
+ beta=0.3 theta=0.3: Phi(sig)-1=-3.33e-16, Phi(1+sig)-1=-8.88e-16, sign changes in [(np.float64(0.138), np.float64(0.151)), (np.float64(1.149), np.float64(1.162))], min second difference 2.85e-04
+ beta=0.3 theta=0.6: Phi(sig)-1=0.00e+00, Phi(1+sig)-1=-8.88e-16, sign changes in [(np.float64(0.138), np.float64(0.151)), (np.float64(1.149), np.float64(1.162))], min second difference 3.53e-04
+ beta=0.3 theta=0.95: Phi(sig)-1=-4.44e-16, Phi(1+sig)-1=-1.11e-15, sign changes in [(np.float64(0.138), np.float64(0.151)), (np.float64(1.149), np.float64(1.162))], min second difference 3.83e-04
+ beta=0.5 theta=0.3: Phi(sig)-1=-1.11e-16, Phi(1+sig)-1=0.00e+00, sign changes in [(np.float64(0.248), np.float64(0.263)), (np.float64(1.237), np.float64(1.252))], min second difference 3.29e-04
+ beta=0.5 theta=0.6: Phi(sig)-1=2.22e-16, Phi(1+sig)-1=0.00e+00, sign changes in [(np.float64(0.248), np.float64(0.263)), (np.float64(1.237), np.float64(1.252))], min second difference 4.72e-04
+ beta=0.5 theta=0.95: Phi(sig)-1=0.00e+00, Phi(1+sig)-1=-1.11e-16, sign changes in [(np.float64(0.248), np.float64(0.263)), (np.float64(1.237), np.float64(1.252))], min second difference 5.78e-04
+ beta=0.8 theta=0.3: Phi(sig)-1=0.00e+00, Phi(1+sig)-1=-2.22e-16, sign changes in [(np.float64(0.387), np.float64(0.405)), (np.float64(1.395), np.float64(1.413))], min second difference 3.05e-04
+ beta=0.8 theta=0.6: Phi(sig)-1=0.00e+00, Phi(1+sig)-1=0.00e+00, sign changes in [(np.float64(0.387), np.float64(0.405)), (np.float64(1.395), np.float64(1.413))], min second difference 5.46e-04
+ beta=0.8 theta=0.95: Phi(sig)-1=-3.33e-16, Phi(1+sig)-1=-4.44e-16, sign changes in [(np.float64(0.387), np.float64(0.405)), (np.float64(1.395), np.float64(1.413))], min second difference 7.86e-04
+(B) Poisson formula for omega_{-1} = delta_{-1} + c t^s/(1+t) dt on off-centre points of intervals in (0,inf)
+ beta=0.3 I=(0.5,1.5) x=0.7: rho=0.080577293675, Poisson=0.080577293687, rel.err=1.4e-10
+ beta=0.3 I=(0.5,5.5) x=5.2: rho=0.029847344908, Poisson=0.029847344917, rel.err=2.9e-10
+ beta=0.3 I=(0.05000000000000002,0.35) x=0.33: rho=0.092007311837, Poisson=0.092007311846, rel.err=9.8e-11
+ beta=0.5 I=(0.5,1.5) x=0.7: rho=0.121104621900, Poisson=0.121104621906, rel.err=5.2e-11
+ beta=0.5 I=(0.5,5.5) x=5.2: rho=0.054820662028, Poisson=0.054820662034, rel.err=1.1e-10
+ beta=0.5 I=(0.05000000000000002,0.35) x=0.33: rho=0.128266124660, Poisson=0.128266124664, rel.err=3.7e-11
+ beta=0.8 I=(0.5,1.5) x=0.7: rho=0.154399804990, Poisson=0.154399804996, rel.err=3.9e-11
+ beta=0.8 I=(0.5,5.5) x=5.2: rho=0.094420457587, Poisson=0.094420457594, rel.err=8.3e-11
+ beta=0.8 I=(0.05000000000000002,0.35) x=0.33: rho=0.146086602136, Poisson=0.146086602140, rel.err=2.9e-11
+(C) Poisson formula for x^(s-1) + 3 x^s
+ beta=0.3 I=(0.5,1.5) x=0.7: rho=4.197863955270, Poisson=4.197863942038, rel.err=3.2e-09
+ beta=0.3 I=(0.5,5.5) x=5.2: rho=4.087946900135, Poisson=4.087946892286, rel.err=1.9e-09
+ beta=0.5 I=(0.5,1.5) x=0.7: rho=4.050775399441, Poisson=4.050775393421, rel.err=1.5e-09
+ beta=0.5 I=(0.5,5.5) x=5.2: rho=4.820649770681, Poisson=4.820649767287, rel.err=7.0e-10
+ beta=0.8 I=(0.5,1.5) x=0.7: rho=3.839749299402, Poisson=3.839749297043, rel.err=6.1e-10
+ beta=0.8 I=(0.5,5.5) x=5.2: rho=6.173139366915, Poisson=6.173139365878, rel.err=1.7e-10

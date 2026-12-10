@@ -1740,7 +1740,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   δ up to 1.177·10⁻⁶); Theorems 2/2E, Cor. 3/3E NEW AFAWCT. Blind B done (04:51 PT): R1, R4, R5 proved; R2 (the 1D inequality) NOT reconstructed; R3 given R2.
   Blind B2 (level 2, R2 only, qualitative p₀ < 2; bc-ef894317…) launched (04:55 PT). Blind B2 done (05:20 PT): R2 proved (non-explicit p₀, gain δ/40).
   **VERIFIED → N205 second pass** (05:22 PT): prob:gauss positive (Gaussian L^p Poincaré with constant 1, all n, p ∈ [p₀, 2)); explicit p₀ = 2 − 10⁻⁶ †; N205 stays
-  PARTIAL (stronger); AUDIT verdict, NOTE, YAML, sheet (vi), README updated; paper v2 writer launched.
+  PARTIAL (stronger); AUDIT verdict, NOTE, YAML, sheet (vi), README updated; paper v2 writer launched (05:25 PT, bc-e9f8ecdc…).
   N213 constructor B done (04:04 PT; unaudited): power trick — prob:L1 (hence prob:sym) at p ∈ {6, 10, 14, …}; transfer q → mq (m odd), so p ∈ (1, 3] is the
   whole problem; top tails d > (1 − 2/p)n; localization lemma; open: local discrete Freud inequality (L2)_p. Hostile B (bc-9a06dd92…) and blind B (bc-eecd1b9a…)
   launched (04:10 PT). Blind B done (04:21 PT): R1–R5 all proved, exact constants, no discrepancy. Hostile B done (04:39 PT): VALID WITH FIXES (Cor. 3.1 scope:
@@ -1758,6 +1758,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Blind D done (04:36 PT): R1–R6 reconstructed (R6 in outline), r_*(0.5) ≈ 2.40397; no discrepancy. Hostile D done (04:42 PT): VALID WITH FIXES (Lemma P known,
   HL′ known for functions — credits). **VERIFIED → N060 fourth pass** (04:46 PT); N060 stays PARTIAL (stronger); AUDIT verdict, NOTE, YAML, sheet (15)–(16), README
   updated; paper v4 writer launched (04:50 PT, bc-6582a738…).
+  N060 paper v4 written (05:22 PT): 57 pp. (from 42); title kept; main.tex 8c73eafb…, main.pdf 28cbabb5…; new §1.6 (Theorems T, U, V, X, Z; Cors W, Y) and §11 (proofs;
+  Thm 11.21 IA †); Problem 3 answered under (H1); conj:growth in the finite-gap class; Lemma AC corrected wording; coordinator rebuild clean; flagged: one-pass
+  items (Thm 11.21, parts of Thm X, Lemma 11.12, Prop. 11.14), three ‡ additions, bibliographic data of [BB], [FW], [CD], [CLZC] from memory. Source + STATUS +
+  code committed (PDF held back); two v4 paper audits launched.
   N082 constructor B done (04:42 PT; unaudited): λ_δ ≥ c₀ uniformly in N, α, small δ, without a derivative bound ⟹ Problem prob:lip negative for the NPS map.
   Hostile B (bc-1bc155b6…) and blind B (bc-549785ab…) launched (04:50 PT).
   Hostile B done (05:12 PT): VALID WITH FIXES (one minor: Cor. 3 needs c₁|λ| < 1); Lemma C uniform in N (80-digit test, N ≤ 2000); Theorems 1–2, Cor. 3 NEW AFAWCT.

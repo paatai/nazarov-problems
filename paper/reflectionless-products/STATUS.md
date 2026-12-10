@@ -1,5 +1,147 @@
 # Status — paper/reflectionless-products
 
+## Version 4: written, not yet audited (2026-12-10 05:20 PT)
+
+- Version 4 is written by the paper writer and has **not been audited**. It adds the fourth-pass results
+  (coordinator's verdict, fourth pass, in `targets/reflectionless-products/AUDIT.md`: VERIFIED; N060 PARTIAL
+  (stronger)) with full proofs.
+- Files:
+  - `main.tex`, md5 `8c73eafba40cc524fc78d8e013a06af6` (302,621 bytes).
+  - `main.pdf`, md5 `28cbabb578a8e5ef59437d124bba0d4f` (831,806 bytes), **57 pp.** according to pdfinfo (version 3: 42 pp.).
+- Title: **kept**, "Reflectionless measures for Riesz transforms of codimension smaller than one: product measures
+  and concentric spheres". The new results are about product measures and are covered by it, and the title
+  claims no more than the paper proves. The running head and pdftitle are unchanged.
+- Formalities: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor={Curated by Paata Ivanisvili}`
+  are unchanged. The acknowledgment "This work was done with Grok Bot and Cursor agents." occurs exactly once. No
+  other company, product or tool names: a numerical library name in item (o) was removed before the final build.
+  No e-mail addresses, affiliations or URLs. The DLMF entry lost its `\url` (it now says "online edition"). DOIs
+  are kept as `doi:` links, as in version 3.
+- Build: four pdflatex passes in the fresh directory `/tmp/rp_v4_final3_1796908765`; only `main.pdf` was copied
+  back. 0 errors, 0 LaTeX warnings, no undefined references or citations, no "??" in the log or the PDF text,
+  no overfull and no underfull boxes. Two layout commands are new: `\raggedbottom` in the preamble and
+  `\enlargethispage{2pt}` after `\maketitle`. amsart has `\parskip=0pt`, so without them page 1 was 1.3 pt too
+  high and page 10, a single paragraph with tall inline formulas, was underfull.
+- No git writes. Writes only in `paper/reflectionless-products/`: `main.tex`, `main.pdf`, `STATUS.md` and 17 new
+  files in `code/`. Nothing under `targets/` and none of the audit reports or audit code folders were edited.
+- Owner directive on constants respected: no constants were chased, improved or re-derived. The values quoted are
+  those of the source outputs, and the only computations run were the copied scripts.
+
+### Sources (md5 at the time of writing; read only)
+
+| File | md5 | Use |
+|---|---|---|
+| `targets/reflectionless-products/constructor_D.md` | `cd82679ef51310d638fb6aa3fe2a0e02` | statements and proofs of §11, with the fixes below |
+| `targets/reflectionless-products/audit_hostile_D.md` | `d36ae59020d7d2eaff53de2e9b2240f7` | M1 and m1–m5 applied (table below) |
+| `targets/reflectionless-products/blind_reconstruction_D.md` | `051b83c3e05eb32530afaa630f3c71d2` | adopted: proof of Theorem T(i) (window average), m₀ < 1 by log-convexity of Γ |
+| `targets/reflectionless-products/AUDIT.md` | `b257bbfcc67491554ca8b98e8e6c0214` | sections "Blind reconstruction D", "Hostile audit D", "Coordinator's verdict, fourth pass" |
+| `targets/reflectionless-products/blind_statements_D.md` | `7902c724db4dcf094998d12bc2adc9fa` | names R1–R6 only |
+| `targets/ROLES.md` | `75d172d33b685f923181b853a76e43d5` | rules, owner directive on constants |
+| `code_D/` (20 files, `__pycache__/` excluded) | `11c2fc3bfc57294dfb982af41e78d942` | md5 of the sorted `md5sum` listing |
+| `code_hostile_D/` (4 files) | `cec3ffdb381e04db44dfdafd9ca92cf4` | same |
+| `code_blind_D/` (4 files) | `b083c8c9e4a95eddc348a6e34c5af91a` | same; not copied |
+
+### Map: paper (version 4) → fourth-pass items
+
+| Paper | `constructor_D.md` | Blind | Checked |
+|---|---|---|---|
+| Theorem T (`thm:T`), proof in §11.4 | Theorem GAP, Corollary E | R3 | both; the blind's proof is used |
+| Theorem U (`thm:U`) | Theorem HL′ | R1 | both; known for functions [BKK, Thm 3] |
+| Theorem V (`thm:V`) | Theorem HL | R2 | both |
+| Corollary W (`cor:W`) | Corollary GAP2 | — | both, per the coordinator's verdict |
+| Theorem X (`thm:X`) | Theorem G | R4 | both, except the representation on the bounded components in (ii) and (iii): audit only (†) |
+| Corollary Y (`cor:Y`) | Corollary G1 | R4 | both |
+| Theorem Z (`thm:Z`), Theorem 11.17 (`thm:AH`), Lemma 11.16 (`lem:SA`) | Theorem AH, Lemma SA | R5 | both |
+| Theorem 11.21 (`thm:IA`) | Theorem IA | R6, outline | audit in full, reconstruction at outline level (†) |
+| Lemmas 11.1, 11.2, 11.3 (`lem:Lu`, `lem:mollify`, `lem:weyl`), 11.6 (`lem:edge`) | Lemmas 1, 2, P; edge lemma | used in R1 | audit (m1 fix) |
+| Lemmas 11.9–11.12 (`lem:ext`, `lem:HS`, `lem:contfield`, `lem:dirichlet`) | Lemmas 3, HS, 4, D | — | audit; Lemma 11.12 marked (†) |
+| Proposition 11.14 (`prop:selfsimedge`) | Proposition 6.1 | — | (†) |
+| After Problem 1 (missing statement) | Lemma AC (missing) | — | m5 wording |
+
+### Changes from version 3
+
+- New §1.6 "Gaps, half-lines and finitely many gaps" with the lettered statements T, U, V, W, X, Y and Z, plus
+  Theorem 11.21 in prose (†).
+- New Section 11 "Gaps, half-lines and finitely many gaps" with full proofs. §11.1 covers measures to functions
+  (Lemmas 11.1–11.3 and the edge Lemma 11.6), §11.2 the Martin representation (Theorems U and V), §11.3 exterior
+  data (Lemmas 11.9–11.12), §11.4 gaps (Theorem T, Corollary W, Proposition 11.14), §11.5 finitely many gaps
+  (Theorem X, Corollary Y), §11.6 atoms followed by a half-line (Lemma 11.16, Theorem 11.17, Theorem Z) and §11.7
+  an interval, an atom and a half-line (Theorem 11.21). The old Section 11 is now Section 12.
+- r_* > 2 is proved by 𝒬(2) ≥ 2^{−β}m₀ together with m₀ < 1, and m₀ < 1 is shown in two ways: directly, by
+  m₀ = 𝒬(1) < 𝒬(0) = 1, and by the log-convexity of Γ (the blind's argument).
+- Problem 3 (`prob:gaps`) is retitled "Gaps; answered under (H1)", and the paragraph after Lemma 12.1 now says
+  what Theorem T gives and what remains open (equality at non-atom endpoints; no (H1)). Conjecture 1 and the
+  stronger lower bound are stated to hold in the class of Theorem X (Theorem X(v)). Problems 1, 2 and 4 and the
+  growth paragraph get the new results. The missing statement (Lemma AC) is added after Problem 1 with the
+  hostile's m5 wording and its conditional consequences.
+- Updated: abstract (last sentences), keywords (Martin representation, Poisson kernel), §1.1, §1.4 (sentence on
+  Problem 1), §1.7 method, credits and novelty paragraph, §1.8 scope, §1.9 verification ("four passes", a part
+  "Results added in version 4", the markers), §1.10 organization, Remark 8.6(b), Remark 8.13(b), the §12
+  introduction, the numerics introduction and a new item (o).
+- Markers (defined in the preamble and explained in §1.9): `\onepass` = (†), `\newinpaper` = (‡), `\numerical` = [numerical].
+- Bibliography: added [BB], [BKK], [Bu], [CD], [CLZC], [De], [FW]; DLMF URL removed.
+- Hostile fixes: M1 (credits of Lemma 11.3 to the fractional Weyl lemma [BB, p. 65], [FW, Lemma 2.6],
+  [Fa, (2.5)], and of Theorem U for functions to [BKK, Theorem 3], with the Choquet–Deny route described as
+  different), m1 (O_ε is an open interval, Lemma 11.2(c)), m2 ("for every sufficiently small δ > 0" in
+  Theorem 11.21), m3 (constant in the half-line Poisson kernel bound), m4 (authors of [CLZC]), m5 (two
+  statements about Lemma AC). In addition, in Lemma 11.9(b) the exponent of C₁ is 1+σ (the source had 1+β).
+
+### Code inventory (new in `code/`; copied byte for byte, rerun from the fresh copy `/tmp/v4code`)
+
+Rerun settings: one thread (`OMP_NUM_THREADS=1` and the like), 15-minute timeout per run. All 11 outputs are
+identical to the source outputs and to the stored files (checked with `cmp` and md5). Run times are wall clock.
+
+| File | md5 | Origin | Run time |
+|---|---|---|---|
+| `check_kernel_tail.py` | `b6fa20f3f69519148efb7bd7f9ad34ab` | `code_D/` (constructor) | 0.6 s |
+| `r_star_scan.py` | `903e8c939b99acf86aae602ce4505c93` | `code_D/` (constructor) | 1.5 s |
+| `atoms_halfline.py` | `5bedf8944ce7daf52c0abc5094cbbcb4` | `code_D/` (constructor) | 0.9 s, 1.2 s, 1.7 s (β = 0.3, 0.5, 0.8) |
+| `interval_atom.py` | `d3583861064524c4d27f6acc1ec9830d` | `code_D/` (constructor) | 20.9 s, 20.1 s, 20.2 s (curve, β = 0.3, 0.5, 0.8); 4.8 s (conv, β = 0.5) |
+| `indep_rstar.py` | `83c98283b1159e8d0d22343c6b33d7aa` | `code_hostile_D/` (adversarial audit) | 10.3 s |
+| `indep_phi_poisson.py` | `f46ba561cb83d2becdd3afa603c24a70` | `code_hostile_D/` (adversarial audit) | 0.4 s |
+| `check_kernel_tail_output.txt` | `b5308f3a77ffff8a4c394feddeaf8532` | = `code_D/check_kernel_tail.out` | |
+| `r_star_scan_output.txt` | `de38e3bfca8d34897aef8b90fe2f0284` | = `code_D/r_star_scan.out` | |
+| `atoms_halfline_b03_output.txt` | `e9d996f2d94faedb718a6c7d613e4e05` | = `code_D/atoms_halfline_b03.out` | |
+| `atoms_halfline_b05_output.txt` | `a9f41bfeb3304ab9ce4f08da03534ca1` | = `code_D/atoms_halfline_b05.out` | |
+| `atoms_halfline_b08_output.txt` | `116498a59b02d22bd38a5e3cbb9fff03` | = `code_D/atoms_halfline_b08.out` | |
+| `interval_atom_curve_b03_output.txt` | `e9de4841cc6578cb152fb081da40d836` | = `code_D/interval_atom_curve_b03.out` | |
+| `interval_atom_curve_b05_output.txt` | `0e93b38da355ee03ca0435567b91b5db` | = `code_D/interval_atom_curve_b05.out` | |
+| `interval_atom_curve_b08_output.txt` | `1252c22fd6c8f4367a55353a295a2202` | = `code_D/interval_atom_curve_b08.out` | |
+| `interval_atom_conv_b05_output.txt` | `fb5d80c3b4483699ea7e8bef95ef006d` | = `code_D/interval_atom_conv_b05.out` | |
+| `indep_rstar_output.txt` | `132455f9e52726c941c3acae48b4f13b` | = `code_hostile_D/indep_rstar.out` | |
+| `indep_phi_poisson_output.txt` | `138f331ed5095bf9fbc9da8faebca44f` | = `code_hostile_D/indep_phi_poisson.out` | |
+
+Every run exited with code 0. `interval_atom.py` prints a floating-point warning (divide by zero in `log1p`,
+line 87) on stderr in each of its four runs; stdout is unaffected and identical to the source outputs. The other
+scripts in `code_D/` (`check_kernel.py`, `field_check_dps30.py`, `two_atoms.py`) and `code_blind_D/` were not
+copied, and the paper quotes no value from them. All files are far below 1 MB.
+
+### Items for the auditors
+
+1. Theorem 11.21 (interval + atom + half-line) was checked in full by one pass only (the hostile audit); the blind
+   reconstruction gave an outline. It is marked (†), with the quantifier "for every sufficiently small δ > 0".
+2. Also marked (†): Lemma 11.12 (Dirichlet problem, hostile only), the representation on bounded components in
+   Theorem X(ii) and Theorem X(iii) (the blind's R4 did not cover them), Proposition 11.14, Remarks 11.7(b),
+   11.8(b) and 11.15(b), and the Lemma 11.12(c) and Proposition 11.14 references in Remark 11.13(b).
+3. Marked (‡), my own additions that no check saw: the sentence after Lemma 11.16 (the sign pattern of ϑ read
+   through Lemma 12.1), the d → 0 heuristic in Remark 11.22(a), and the Corollary Y sentence in Remark 8.6(b).
+   Also mine but unmarked: the restated wording of the abstract, the introduction and §12, and the remark in
+   §1.4 that Proposition M answers Problem 1 under (H1) if m₁ ≪ ν (already in the version 3 text after Problem 1).
+4. Bibliography details not in the sources, supplied from memory and unverified: the titles and the issue
+   numbers ("no. 1") of [BB] and [FW] (the sources give journal, volume, year and pages or article number; no
+   DOIs given, none invented), and the title of the Choquet–Deny note [CD] (the sources give only C. R. Acad.
+   Sci. Paris 250 (1960), 799–801). Also to check: the issue of [BKK] (omitted), its Theorem 3 (quoted from the
+   hostile audit), and the author order of [CLZC] (W. Chen, C. Li, L. Zhang, T. Cheng, as in `AUDIT.md`; the
+   hostile audit also mentions the order L. Zhang, C. Li, W. Chen, T. Cheng for the published version). The
+   title of [De] follows `constructor_D.md`.
+5. The DLMF `\url` was removed to comply with the no-URL rule. The entry now says "online edition".
+6. Title kept (see above); the auditors may prefer a subtitle that mentions half-lines and gaps.
+7. The proof of Theorem T(i) is the blind's (window average with ν = ν_n + ν_f). The constructor's proof is not
+   reproduced.
+8. Numerical item (o) and Remarks 11.20(b) and 11.22(b) quote the stored outputs. The precisions given (digits of
+   the scripts: 40, 20, 20, 30; others in double precision) were read from the script sources.
+9. Layout: `\raggedbottom` and `\enlargethispage{2pt}` were added to remove one overfull and one underfull vbox
+   (see Build).
+
 ## Version 3: FINAL (2026-12-09 13:28 PT; both version-3 paper audits passed with fixes and both confirmed version 3, revision 1 with PASS: `AUDIT_paper_1_v3.md` and `AUDIT_paper_2_v3.md`, sections "Confirmation round (version 3, revision 1)"; `main.tex` md5 `38e02480a8f836736aee69e4205e9193`, `main.pdf` md5 `ef982c08fb0c937740525d6f2c2234aa`, 42 pp.)
 
 ### Version 3, revision 1 (confirmed; 2026-12-09 13:22 PT)
