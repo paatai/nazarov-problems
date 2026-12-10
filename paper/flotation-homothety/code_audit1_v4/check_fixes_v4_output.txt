@@ -1,0 +1,8 @@
+fix 1a: Old occurs 1 time(s) in main.tex
+fix 1b: Old occurs 1 time(s) in main.tex
+fix 2: Old occurs 1 time(s) in main.tex
+fix 3a: Old occurs 1 time(s) in main.tex
+fix 3b: Old occurs 1 time(s) in main.tex
+fix 3c: Old occurs 1 time(s) in main.tex
+all Old strings unique and all New strings present once in the patched copy: True
+patched copy written to /tmp/audit1v4_fixed/main.tex
