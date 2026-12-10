@@ -1880,6 +1880,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Blind D (07:35 PT): R1–R4 proved (R2 with 16 → 1). Hostile D (07:35 PT): no error (F1 credit Boman; Bourgain citation confirmed; NEW AFAWCT). **VERIFIED → N029
   fourth pass** (07:38 PT): Question (a) answered for every p; N029 PARTIAL (substantially stronger); AUDIT, NOTE, YAML, sheet (vii), README updated; paper v4 writer
   launched (07:40 PT, bc-4305fc45…).
+  N029 paper v4 writer done (07:56 PT): 32 pp. (v3: 26); title 'Lower bounds for uncentered maximal functions: dimension-free bounds for every p and fractional
+  covers touching the boundary'; new Theorem E (intro) and Section 7 (D1–D7 as Lemma 7.1–Prop. 7.10, two proofs of D4: write-up's factor 16, blind's factor 1 (∗));
+  open problem 5 (λ < 1, p ≥ 1 + λ); 9 new references; md5 0282c9e2… / ac87ba2f…; clean build. Flags: references unchecked (Bojarski, DGM no pages); chain_2d
+  slight violation ~1e−3 on two coarse grid levels (stated). Source + STATUS + code committed (PDF held back); two v4 audits launched.
 - N178 constructor E done (07:15 PT): claims **‖P_t‖_{1→∞} ≤ Cγ^{1/2}log γ (t ≥ 2) ⟹ exponent exactly ½** (Lemma E4 replaces the false (M2D)). Hostile E
   (bc-3705946f…) and blind E (bc-c727e4f2…; R1–R4) launched (07:19 PT).
   Hostile E (07:35 PT): Theorem E VALID WITH FIXES, Corollary E1 VALID; Lemma 4.5 (one-pass in the ledger) re-derived by this audit; NEW AFAWCT. Blind E (07:37 PT):

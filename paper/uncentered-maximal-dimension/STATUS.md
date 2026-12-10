@@ -1,3 +1,124 @@
+# Version 4 (written, not yet audited) — 2026-12-10 15:55 UTC
+
+Status: **VERSION 4: WRITTEN, NOT YET AUDITED.** Version 3 (FINAL, 26 pages) is recorded below, unchanged.
+
+- `main.tex` md5 `0282c9e2fd1a67803bc5fb89f45503fd` (1070 lines; version 3 final: 853); `main.pdf` md5 `ac87ba2f910dd145b1fbc2a43b6c9687`, **32 pages** (version 3: 26), 686616 bytes.
+- Title: "Lower bounds for uncentered maximal functions: dimension-free bounds for every $p$ and fractional covers touching the boundary" (pdftitle the same, with "every p"; running head "Uncentered maximal functions: dimension-free lower bounds"). "Every $p$" refers to $\lambda=1$ (the uncentered operator $M_1$); for $\lambda<1$ the abstract, Theorem D(c) and Remark 7.8 say that bounds independent of $n$ are known only for $1<p<1+\lambda$. The title no longer names cubes and balls, since Theorem E holds for every symmetric convex body.
+- Build: four passes of `pdflatex -interaction=nonstopmode -halt-on-error` in the fresh directory `/tmp/umd-build-v4b` (final; an earlier draft was built in `/tmp/umd-build-v4`), all exit 0. The log has no errors, no warnings, no undefined references or citations, and no overfull or underfull boxes; the text has no "??". pdfinfo Author is "Curated by Paata Ivanisvili". Only `main.pdf` was copied back.
+- Formalities: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor={Curated by Paata Ivanisvili}` are unchanged. The acknowledgment sentence appears exactly once in `main.tex` and once in the PDF text. A scan of `main.tex`, the PDF text and the 22 new code files finds no other company, product or AI-tool names, no e-mail addresses and no URLs. The new bibitems contain arXiv numbers and DOIs only.
+- No git command was run. Nothing outside `paper/uncentered-maximal-dimension/` was written, except scratch copies in `/tmp`.
+
+## Sources (fourth pass, `targets/uncentered-maximal-dimension/`, read only)
+
+| file | md5 | content |
+|---|---|---|
+| `constructor_D.md` | `edcef88418de47e9986134fa973f82d8` | fourth write-up: D1–D7, D8 (limits), numerics (`code_D/`) |
+| `audit_hostile_D.md` | `dfa0a7519b6a8714ec2cf324c77b3a3a` | all results VALID; required fixes F1, F4, F5; optional F2, F3; Bourgain citation check; novelty scan (`code_hostile_D/`) |
+| `blind_statements_D.md` | `0670989678afb56232128be6b8de74b8` | statements given to the blind reconstruction (D1, D4 + D5 for $c_K$, D4(s), D6) |
+| `blind_reconstruction_D.md` | `d493e6a8c6c1a2295b5b36756079a8f3` | all four proved, no extra hypothesis; second proof of D4 (Hölder in $t$), factors $16\to1$, $4\to2$; $\rho=0$ a.e. off $U$ (`code_blind_D/`) |
+| `AUDIT.md` | `b44358a207d0c33b9a109a832106f8ec` | coordinator's verdict, fourth pass (D4/D5 NEW AS FAR AS WE CAN TELL, Boman credited; still open items) |
+| `NOTE.md` | `04acafc36618dbe419220fee0c24402a` | problem note (context only) |
+
+## Numbering map (fourth pass → version 4)
+
+| source | version 4 |
+|---|---|
+| D1 ($\int\rho^q\le A^q\lvert U\rvert$, tail bound) | Lemma 7.1 (`lem:L2cov`), with the Boman credit (F1) in the paragraph after it |
+| Bourgain's theorem (cited) | Theorem 7.2 (`thm:bourgain`), with GL($n$) invariance, [DGM, Thm 5.1] "below 140" (†), $s>3/2$ and balls/cubes results |
+| facts (F1), (F3) for every $K$; layer cake | §7.2 preamble and (7.3) (`eq:layer`) |
+| D2 (gain at each level) | Proposition 7.4 (`prop:gain`); sentence after it: hypothesis $\lvert\partial U_t\rvert=0$ removable (∗) |
+| D3 (levels), Markov proof (F2) | Lemma 7.5 (`lem:levels`, †) |
+| D4 and D4(s) | Theorem 7.6 (`thm:everyp`) (a), (b); first proof = write-up (factors 16, 4); second proof = blind reconstruction (factors 1, 2; ∗) |
+| D5 and D5(s), F4 | Corollary 7.7 (`cor:everyp`) and the paragraph after it (orders in $p$; cube limit) |
+| D8 (limits of the method) | Remark 7.8 (`rem:limits`) |
+| D6 (slab) | Proposition 7.9 (`prop:unbounded`), blind reconstruction's proof |
+| D7 (two-sided coverage), F5 | Proposition 7.10 (`prop:tsc`, †) and the paragraph after it ((TSC$_\beta$) as the missing lemma) |
+| numerics | §7.6 (evidence only) |
+| summary of D4, D5 | new Theorem E (`thmAll`) in §1.3, (a)–(c) |
+| version 3 Theorems E, F, G | Theorems F, G, H (labels `thmNat`, `thmBall`, `thmLam` unchanged; only the letters changed) |
+| version 3 Sections 7–11 | Sections 8–12 (classes 8, balls 9, question (b) 10, open problems 11, computations 12) |
+
+## Hostile fixes (fourth pass)
+
+| fix | where | status |
+|---|---|---|
+| F1 (credit the Boman covering-lemma mechanism for the duality in D1: Bojarski, LNM 1351 (1988); Aldaz, arXiv:1812.01876) | paragraph after Lemma 7.1; discussion after Theorem E; credits (novelty); bibitems [Bj88], [Al18]; keyword | applied |
+| F2 (optional: Markov proof of D3) | proof of Lemma 7.5 | applied |
+| F3 (optional: Deleaval–Guédon–Maurey 2018, Theorem 5.1) | after Theorem 7.2; §1.2; bibitem [DGM18] | applied; the constant "below 140" is marked † |
+| F4 ($\eps^*_K(n,p,1)\ge1/(66A_0^2p^3)$ for every $p>1$, not only $p\ge2$) | Corollary 7.7 (proof written out); Theorem E(b); abstract; credits | applied |
+| F5 (the hypothesis $\lvert\{Mf=t\}\rvert=0$ in D7 is redundant) | Proposition 7.10 states no such hypothesis; the paragraph after it says it is needed only to construct the IJN family | applied |
+
+## Changes from version 3
+
+| place | change |
+|---|---|
+| title, pdftitle, running head, keywords | new title (above); keywords add "centred maximal function, Boman covering lemma" |
+| abstract | rewritten: Theorem E(a) with $\kappa_n$ and $A_K$, Bourgain's theorem, $\eps^*\ge1/(66A_0^2p^3)$ for every $p$, $n$, $K$; the mechanism (touching bodies, $\rho\ge\kappa_n$, duality as in the Boman lemma, unbounded density, levels combined); Theorem D(c) for $1<p<2$ kept as the simpler bound; $\lambda<1$: only $1<p<1+\lambda$, open for $p\ge1+\lambda$; "$\eps^*_\cube$ … has a positive limit"; rest unchanged |
+| §1.2 | new sentence on dimension-free upper bounds for centred operators (Stein, Stein–Strömberg, Bourgain 1986 ×2, Carbery, Bourgain 2014, DGM); last sentence now points to Theorem E (every $p$, $\lambda=1$) and Theorem D ($1<p<1+\lambda$) |
+| after Theorem A | "it is a constant for every $p$, by Theorem E" |
+| paragraph after Theorem D | "answers question (a) for $1<p<2$" and "for $p>2$ the IJN bound is the only one we know" replaced: part (c) is the simple explicit bound for $1<p<2$, trivial for fixed $p>2$ and large $n$, "Theorem E below removes this restriction"; the balls sentence moved after Theorem E |
+| §1.3 | new Theorem E (dimension-free bounds for every $p$) with a discussion paragraph (consequences, mechanism, $L^s$ version and orders in $p$, comparison with Theorem D(c) near $p=1$, $\lambda<1$ not covered) |
+| after Problem 1.4 | "would extend the range of the simple bound of Theorem D(c)"; "For some natural classes of functions the one-dimensional bound $p/(p-1)$ holds in every dimension" |
+| after Theorem H | "Theorem E does not extend to $\lambda<1$" |
+| credits | novelty of Theorem E, Boman credit, status of Lemma 7.5, Propositions 7.9, 7.10; fourth-pass searches; "four verification passes"; new paragraph "Fourth pass: results added in version 4" (write-up, hostile audit with the Bourgain check and required fixes, blind reconstruction and its second proof, marking) |
+| organization | Section 7 added |
+| new Section 7 | Lemma 7.1 – Proposition 7.10, numerics (above) |
+| Remark 4.1 (`rem:besicovitch`) | adds: for every $p$, Theorem E(b) gives a constant depending only on $p$ and $A_0$ |
+| Remark 6.8 (`rem:compare`) | "there the bound of IJN remains the only one we know" → "there Theorem 7.6 gives a bound independent of $n$" |
+| Remark 10.1 (`rem:thresholds`) | new sentence: with Corollary 7.7 the range of Theorem H(a) becomes $\lambda>2(1+x_p)^{-1/(np)}-1$, $x_p=1/(1+64A_0^2(p-1)^2)$ (‡) |
+| end of §10 (question (b)) | adds Theorem H(a) with Theorem E for $\lambda$ within $O(1/n)$ of 1, and "Theorem E itself applies only to $\lambda=1$" |
+| open problems | item 2 rewritten (question (a) answered; limit for cubes; $c_\cube=p/(p-1)$?; level-set route; order in $p$: $p^{-2}$, $(p-1)^{-1-\delta}$ vs $1/(p-1)$; the gain inequality (M2) and its reduction to a two-sided coverage (TSC$_\beta$) via Proposition 7.10; balls); new item 5 (dimension-free bounds for $\lambda<1$, $p\ge1+\lambda$) |
+| §12 computations | renaming note extended; version-4 rerun sentence; three new bullets for the seven fourth-pass scripts |
+| bibliography | 9 new entries: [Al18], [Bj88], [Bo86a], [Bo86b], [Bo14], [Ca86], [DGM18], [SS83], [St82] |
+
+## Code (`code/`: 185 files, was 163; largest `cert_cross_L128_g16_h1.txt`, 147737 bytes; all < 1 MB)
+
+Copied byte for byte from the fourth-pass folders (read only), credited in §12:
+
+| file | md5 | origin |
+|---|---|---|
+| `cube_coverage.py` | `e340706b5e0517dbfb8ee09dafb73b6c` | write-up (`code_D/`) |
+| `cube_coverage_out.txt` | `421d247bf6d02d296d24e2dbf1831140` | write-up |
+| `check_D2_1d.py` | `bfd8336a35d8af25ba02f7eeb2ea3494` | write-up |
+| `check_D2_1d_out.txt` | `ed12a226d12b5269c2d389c013ebe751` | write-up |
+| `README_code_D.md` | `182380bae62503173ba7f9ea08271fb4` | write-up, `code_D/README.md` (renamed only) |
+| `lemma_D3_markov.py` | `120bb7cd0335e95e679e307ff0abee12` | hostile audit (`code_hostile_D/`) |
+| `lemma_D3_markov_out.txt` | `424252c80de485e0e62449a2fddc04ab` | hostile audit |
+| `chain_2d.py` | `eca38ab243c43b4b040043d4319f4d98` | hostile audit |
+| `chain_2d_out.txt` | `e2d11d6c1a85fedf9ffbdf457711ab24` | hostile audit |
+| `check_r4_slab.py` | `56d8c2e69374741b4c868594f06320b0` | blind reconstruction (`code_blind_D/`) |
+| `check_r4_slab.txt` | `4b9113e351ac11b899ba3deb998cf031` | blind reconstruction, `check_r4_slab.out` (renamed) |
+| `check_scalar_steps.py` | `25ccef3022097864ed174e884557b6fe` | blind reconstruction |
+| `check_scalar_steps.txt` | `321705065b3b5e8b97ac8773900b108b` | blind reconstruction, `.out` renamed |
+| `check_chain_1d.py` | `662f50098d12d812526d7d9e506da7b4` | blind reconstruction |
+| `check_chain_1d.txt` | `6a2f5b33caa66a31eb9adef5eab9abf7` | blind reconstruction, `.out` renamed |
+
+Reruns for version 4: the seven scripts were copied from `code/` to the fresh directory `/tmp/umd-v4-rerun2` and run one after another with `OMP/OPENBLAS/MKL/NUMEXPR_NUM_THREADS=1`, `nice -n 10`, `timeout 900`. All exit 0 with empty stderr; total about 95 s. (A first identical run in `/tmp/umd-v4-rerun` also exited 0 everywhere but did not record wall times.) Outputs copied to `code/`:
+
+| rerun output | md5 | wall time | agreement with stored output |
+|---|---|---|---|
+| `v4_rerun_check_scalar_steps.txt` | `321705065b3b5e8b97ac8773900b108b` | 1.6 s | identical |
+| `v4_rerun_check_D2_1d.txt` | `ed12a226d12b5269c2d389c013ebe751` | 1.8 s | identical |
+| `v4_rerun_check_r4_slab.txt` | `4b9113e351ac11b899ba3deb998cf031` | 13.9 s | identical |
+| `v4_rerun_check_chain_1d.txt` | `6a2f5b33caa66a31eb9adef5eab9abf7` | 1.1 s | identical |
+| `v4_rerun_lemma_D3_markov.txt` | `d1e1385564c387b33aa59ed43617d99e` | 9.5 s | identical except the shell `time` lines appended to the stored output |
+| `v4_rerun_chain_2d.txt` | `479ab56222d525780a2b4bea02842bc8` | 26.7 s | identical except elapsed-seconds stamps (3 lines, ±1 s, and the total) and the appended `time` lines |
+| `v4_rerun_cube_coverage.txt` | `421d247bf6d02d296d24e2dbf1831140` | 38.4 s | identical |
+
+No new computations were run.
+
+## Items for the auditors
+
+1. **Marking.** Unmarked: established by both fourth-pass reports (Lemma 7.1, Theorem 7.2 as cited, Proposition 7.4 — both inequalities are steps of the blind reconstruction's proof —, Theorem 7.6 with factors 16 and 4, Corollary 7.7 except the factor-1 bound, Remark 7.8, Proposition 7.9). Corollary 7.7's $\eps^*$ bound and the class statement ($\frac12(8A_s(p-1))^{-s}$) are unmarked: the blind reconstruction proved the $c_K$ bounds and D4(s), and the passage is the elementary algebra written out in the proof; the "for every $p>1$" is F4 from the hostile audit. Please confirm or mark †.
+2. **†:** Lemma 7.5 and Proposition 7.10 (not among the blind statements and not used by its proof); [DGM] "below 140"; the open-problem threshold $6.9\cdot10^4$ (unchanged).
+3. **∗:** factor 1 in Theorem 7.6(a)/Theorem E(a), factor 2 in 7.6(b), $c_K\ge1+1/(1+4A_0^2(p-1)^2)$, the whole second proof, and "$\rho=0$ a.e. off $U_t$" (so $\lvert\partial U_t\rvert=0$ is removable in Proposition 7.4).
+4. **‡ (new in this write-up):** one sentence in Remark `rem:thresholds` (range $\lambda>2(1+x_p)^{-1/(np)}-1$). Its expansion $1-\frac2{np}\log(1+x_p)+O(n^{-2})$ is a one-line Taylor step; please check.
+5. **Bourgain's theorem** is stated for every centrally symmetric convex body with $A_K\le A_0$ absolute and no normalisation (GL($n$) invariance written out); both fourth-pass reports checked this against the abstract of the preprint and [DGM, Thm 5.1]. The paper does not quote a numerical value of $A_0$ except DGM's "below 140" (†).
+6. **Bibliography not verified online in this session:** [Bj88] (pages omitted), [Al18] (listed as arXiv preprint only), [DGM18] (volume, issue and DOI from the fourth-pass reports; pages omitted), [Bo86b], [Bo14], [Ca86], [St82], [SS83] (volume, issue, pages from the reports and standard records). Please check against the publishers' records.
+7. **Renaming:** old Theorems E, F, G are now F, G, H (letters only); old Sections 7–11 are 8–12. The first-pass credits sentence "Theorems A, B and F–H" refers to the same results as before.
+8. **chain_2d** shows transport excesses of about $10^{-3}$ (up to 4.07 s.e.) on two small top levels; §7.6 states this and the audit's attribution to the grid model. Smaller top levels were skipped by the script.
+9. **Wording to check:** "the first lower bounds for general $f$ that do not decay with $n$" for balls (now attributed to Theorems D(c) and E); "we found no use of a dimension-free bound for a centred maximal operator in a lower bound for an uncentered one" (novelty of Theorem E, per the hostile audit's scan and the coordinator's verdict).
+
 ## Version 3: FINAL (2026-12-10 15:13 UTC) — both v3 auditors confirmed revision 1 (PASS, PASS)
 
 Audit 1 confirmation (`AUDIT_paper_1_v3.md`): PASS — fixes 1, 2, 3, 5, 6 verbatim; 4 and 7 in substance (Proposition 6.9 assumes m ≥ r); §6.6 sentence correct; the

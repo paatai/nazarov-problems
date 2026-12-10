@@ -1,0 +1,15 @@
+(1) kappa_n
+  n=   1 kappa=0.69314718056  ray-diff=0.0e+00  centre-diff=0.0e+00  kappa-1/2=0.193147
+  n=   2 kappa=0.61370563888  ray-diff=0.0e+00  centre-diff=0.0e+00  kappa-1/2=0.113706
+  n=   3 kappa=0.57944154168  ray-diff=0.0e+00  centre-diff=0.0e+00  kappa-1/2=0.0794415
+  n=   5 kappa=0.549069236133  ray-diff=0.0e+00  centre-diff=0.0e+00  kappa-1/2=0.0490692
+  n=  10 kappa=0.52487740075  ray-diff=0.0e+00  centre-diff=0.0e+00  kappa-1/2=0.0248774
+  n=  50 kappa=0.504999000799  ray-diff=0.0e+00  centre-diff=0.0e+00  kappa-1/2=0.004999
+  n= 200 kappa=0.501249984376  ray-diff=0.0e+00  centre-diff=0.0e+00  kappa-1/2=0.00124998
+(2) layer-cake kernel
+  p = 1 + r, r > 0: int_0^a l^(p-2)(a-l) dl - a^p/(p(p-1)) = 0
+(3) final algebra
+  s=2: min over t of root-1 - t/(1+t) = 1.0e-24 (must be >= 0)
+  general s: min over (s,t) of root-1 - t/(t+2^(s-1)) = 6.90848e-9 (must be >= 0)
+(4) 1D coverage L^2 mass
+  int rho^2 = 1.17753296657589  2-pi^2/12 = 1.17753296657589
