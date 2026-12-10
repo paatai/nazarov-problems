@@ -1,5 +1,112 @@
 # STATUS — paper/uncentered-maximal-dimension
 
+Status: **VERSION 3: WRITTEN, NOT YET AUDITED (2026-12-10).** Version 2 (FINAL, 20 pages) is recorded below, unchanged.
+
+# Version 3 (written, not yet audited)
+
+- `main.tex` md5 `80966d435276be390624359e7b24b48b` (847 lines); `main.pdf` md5 `26c995c263f7e15592ac9642d08de468`, **25 pages** (version 2: 20).
+- Title: "Lower bounds for uncentered maximal functions over cubes and balls: dimension-free bounds for $1<p<2$ and fractional covers touching the boundary" (pdftitle the same, with "1<p<2"). The title claims dimension-free bounds only for $1<p<2$, the range where they are proved for general $f$.
+- Build: four passes of `pdflatex -interaction=nonstopmode -halt-on-error` in the fresh directory `/tmp/umd-build-v3`, all exit 0. The log has no errors, no warnings, no undefined references, and no overfull or underfull boxes; the text has no "??". pdfinfo Author is "Curated by Paata Ivanisvili". Only `main.pdf` was copied back.
+- Formalities: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor` are unchanged. The acknowledgment sentence appears exactly once in `main.tex` and once in the PDF text. A scan of `main.tex`, the PDF text and the 19 new code files finds no other company, product or AI-tool names, no e-mail addresses and no URLs.
+- No git command was run.
+
+## Sources (third pass, `targets/uncentered-maximal-dimension/`, read only)
+
+| file | md5 | content |
+|---|---|---|
+| `constructor_C.md` | `0d5a9221ccb4bf96434c02b44c407f9e` | third write-up: C0–C5, the lattice route, numerics, open items M1, M2 |
+| `audit_hostile_C.md` | `83e991638c5474126c16189b8c14aba1` | C0–C3 VALID; C4, C5 VALID WITH FIXES (F1a, F1b, F2); novelty scan; W1 optional |
+| `blind_statements_C.md` | `25df07dc95b44ad20a3478295a2ca926` | statements R1–R5 given to the blind reconstruction |
+| `blind_reconstruction_C.md` | `4538f37023ae27f2ab48510f7815a1ca` | level 1: R1–R5 proved, no extra hypothesis; R2 for every open set of finite measure; $\kappa_n\le\frac12+\frac1{2(n+1)}$ |
+| `AUDIT.md` | `b1fecedb589cf8d67f7d1355d96797bd` | coordinator's verdict, third pass |
+| `NOTE.md` | `1fb87497bbac0d0763c4238e66fb7dbc` | problem note (context only) |
+
+## Numbering map (third pass → version 3)
+
+| source | version 3 |
+|---|---|
+| C0 (transport bookkeeping) | Lemma 6.1 (`lem:transport`) |
+| polar coordinates | (6.2) (`eq:polar`) |
+| ray lemma (blind T2) | Lemma 6.3 (`lem:ray`); proof of the bounds (1.3) (`eq:kappa`) follows it |
+| C1 (coverage $\rho\ge\gamma_n(\lambda)$, $\rho_U\ge\kappa_n$) | Theorem 6.4 (`thm:coverage`), stated for every symmetric $K$ and $\lambda\in(0,1]$ |
+| C2 ($C^{\mathrm{cov}}_n\le1/\kappa_n<2$) | Corollary 6.5 (`cor:cover`) |
+| C3 (level sets, constant $1/\gamma_n(\lambda)$) | Theorem 6.6 (`thm:lsK`) |
+| C4 ($L^p$ and indicator bounds) | Corollary 6.7 (`cor:Lp`) and Remark 6.8 (`rem:compare`, F2) |
+| C5 (sharpness of $\kappa_n$ for this kernel) | Proposition 6.9 (`prop:sharp`, with F1a, F1b) |
+| summary of C2–C4 | new Theorem D (`thmDF`) in §1.3, with (1.3) |
+| version 2 Theorem D (`thmCov`, constant $2^{n/2}$) | Proposition 6.10 (`prop:half`): (a) = old first statement and (a); (b) = old (d) (†). Old (b), (c) dropped as superseded |
+| constructor §7.3 (local problem) | Remark 6.12 (`rem:local`, †) |
+
+## Hostile fixes
+
+| fix | where | status |
+|---|---|---|
+| F1a (on every ray the admissible centres stop exactly at $d/2$) | proof of Proposition 6.9, case $s>d/2$ | applied |
+| F1b ($V$ a union of closed cells; $\interior V=(0,L)^n\setminus\bigcup H_{i,\pm}$) | statement and proof of Proposition 6.9 | applied |
+| F2 (the remark "trivial for $p\ge2$ and large $n$" is wrong at $p=2$) | Remark 6.8, Corollary 6.7(a), Theorem D(c), paragraph after Theorem D, credits | applied with the replacement text (thresholds 2.08 at $n=3$, 2.10 at $n=10$) |
+| W1 (wording, optional) | | not applied |
+
+## Changes from version 2
+
+| place | change |
+|---|---|
+| title, pdftitle, keywords | new title (above); keywords add "dimension-free constants, covering constants, Whitney decomposition" |
+| abstract | rewritten: the answer for $1<p<2$ (all $K$), $p=2$ bound, level-set inequality with $\gamma_n(\lambda)$, the averaging method, covers of mass $(\kappa_n^{-1}+\eta)\lvert U\rvert$; the $2^{n/2}$ sentence removed; rest condensed |
+| §1.2, after Theorem A | pointers to Theorem D (for $1<p<2$ the order for cubes is a constant) |
+| §1.3 | old Theorem D and its paragraph replaced by the definitions of $\kappa_n,\gamma_n(\lambda)$, (1.3), new Theorem D (a)–(d), two paragraphs of discussion (Question (a) for $1<p<2$; $p=2$; $p>2$ open; comparison with IJN; $2^{n/2}$ improved; Lerner's local constant); Problem 1.4 now asks whether $\sup_nC^{\mathrm{cov}}_n<2$ |
+| after Theorem G | Theorem D(c) for small $\lambda$, only for $p<1/(1-\gamma_n(\lambda))$ |
+| credits | novelty of Theorem D (new as far as we can tell; dimension-dependent constants everywhere else; elementary, might be folklore); extended searches; "three verification passes"; new paragraph "Third pass: results added in version 3" (write-up, hostile audit, blind reconstruction, required changes); credits paragraph split into three paragraphs |
+| organization | §6 description |
+| Remark 2.3 (indicators) | dimension-free $C=1/\gamma_n(\lambda)$, $R_p(\one_E)\ge1+\kappa_n^p/(p-1)$ |
+| Remark 4.1 | comparisons rewritten (Proposition 6.10, Theorem D(a), (c); IJN comparison moved to Remark 6.8); "The whole question is the constant." removed |
+| §6 | new section "Dimension-free covering and level-set constants" (6.1–6.9, 6.12, numerics subsection); the $2^{n/2}$ material is the subsection "Unit weights and the local constant" (Proposition 6.10, Lemma 6.11 unchanged, proof of 6.10, `check_prop_b12` paragraph with a pointer to $1/\kappa_2$) |
+| Remark 9.1 | the ‡ sentence on the $2^{n/2}$ thresholds replaced by Theorem D(c) |
+| end of §9 | small-$\lambda$ status; consistency of Theorem D(c) with Theorem G(b) (∗) |
+| open problems 1–4 | 1: answered, now $\sup_n C^{\mathrm{cov}}_n<2$ (M1), $\eta=0$; 2: $p\ge2$ open, $p=2$ range, level-set route limit (†), missing gain inequality (M2), balls; 3: Theorem D(d), local constant; 4: range of Theorem D(c) |
+| §11 | version-3 reruns; two new bullets for the third-pass code |
+| notation | Theorem G's $\kappa_n(\lambda)$ renamed $\vartheta_n(\lambda)$ (and bare $\kappa_n$ there); $\gamma=10^{-6}$ in the proof of Theorem C(e) renamed $\zeta$; $\kappa(V)$ renamed $\Theta(V)$; so $\kappa_n$, $\gamma_n(\lambda)$ are now the constants of Theorem D |
+| preamble | `\raggedbottom` added (removes an underfull page in the credits) |
+
+## Code (`code/`, 163 files; 19 new, all < 1 MB, copied byte for byte, no `__pycache__`)
+
+| file | md5 | origin |
+|---|---|---|
+| `constants_and_ray_lemma.py` | `5b14e057c6dc93f1d062dc715b0a33e1` | `code_blind_C` (third blind reconstruction) |
+| `constants_and_ray_lemma.txt` | `b1ff8436c1f04bac82357a8865e62c39` | `code_blind_C` |
+| `rho_rays.py` | `129a00b807b08cdba9fa83ef457bbe44` | `code_blind_C` |
+| `rho_rays.txt` | `99f3d0456a1ced5156f42e08479616e0` | `code_blind_C` |
+| `cover_2d.py` | `be2c997c13af43697af1e428c107974a` | `code_blind_C` |
+| `cover_2d.txt` | `ae7dfa029df4e8482468b9da7a7b6ffc` | `code_blind_C` |
+| `consistency.py` | `c04645cbafdd9f07fc9fc20bb0c1758d` | `code_hostile_C` (third hostile audit) |
+| `consistency.txt` | `b7ce2f6bf085384d9d69332b2f843c78` | `code_hostile_C` |
+| `rho_indep.py` | `53f4ca449c926b83a9c948253a18d7e8` | `code_hostile_C` (module used by `run_rho.py`) |
+| `run_rho.py` | `b1e1a5f077fa72c5faffd0a1dbd4383b` | `code_hostile_C` |
+| `run_rho.txt` | `d6de2c3a97248eec7703b52057182149` | `code_hostile_C` |
+| `whitney_check.py` | `553f8db9492d7581ce101b5654ee0551` | `code_hostile_C` |
+| `whitney_check.txt` | `6831bddd89f5008f74e76ac548058078` | `code_hostile_C` |
+| `v3_rerun_constants_and_ray_lemma.txt` | `b1ff8436c1f04bac82357a8865e62c39` | rerun (this version) |
+| `v3_rerun_rho_rays.txt` | `99f3d0456a1ced5156f42e08479616e0` | rerun |
+| `v3_rerun_cover_2d.txt` | `ae7dfa029df4e8482468b9da7a7b6ffc` | rerun |
+| `v3_rerun_consistency.txt` | `b7ce2f6bf085384d9d69332b2f843c78` | rerun |
+| `v3_rerun_whitney_check.txt` | `6831bddd89f5008f74e76ac548058078` | rerun |
+| `v3_rerun_run_rho.txt` | `4007c749cf5112f1e3bad4ca733766e4` | rerun |
+
+Reruns: from a fresh copy in `/tmp/umd-v3-rerun`, one thread (`OMP/OPENBLAS/MKL/NUMEXPR_NUM_THREADS=1`), `nice -n 10`, `timeout 900` each, no bytecode files; all exit 0 with empty stderr. Wall times: `constants_and_ray_lemma` 2.0 s, `rho_rays` 51.7 s, `cover_2d` 30.0 s, `consistency` 3.5 s, `whitney_check` 25.7 s, `run_rho` 284.8 s (about 398 s in total). Five outputs are byte-identical to the stored ones (the md5s above coincide); `v3_rerun_run_rho.txt` differs from `run_rho.txt` only in the printed timings (`"sec"` fields and the total), identical after removing them.
+
+Not copied (not cited in the paper): `code_C/` (the constructor's `centered_transport.py`, `explore_rho.py`, `mc_rho.py`, `run_mc.py`, `mc_results.txt`, `README.md`; the Monte Carlo of `run_mc.py` takes more than 15 minutes) and `code_hostile_C/ratio2d.py`, `ratio2d.txt`.
+
+## Items for the auditors
+
+1. Theorem D restructure: the version 2 Theorem D (`thmCov`) is now Proposition 6.10; its parts (b) (level set with $2^{n/2}$) and (c) ($c_\cube\ge p/((p-1)2^{n/2})$) were dropped as superseded by Theorem D(b), (c) for $n\ge2$. The label `thmCov` no longer exists. Check every place that cited it (credits, Remark 4.1, proof of Theorem C(e), Remark 9.1, open problems 2 and 3).
+2. Corollary 6.5 uses the blind reconstruction's discretisation (maximal good dyadic cubes, $Q_P$ enlarged by $h_P$, factor $(1+\frac32\eps)^n$), which also gives unbounded $U$ (marked ∗), not the constructor's. Theorem 6.4 is stated for every symmetric $K$ and $\lambda\in(0,1]$ (the constructor's C1 is for cubes; the general ray bound is inside C3/R3).
+3. Marks: ∗ for unbounded $U$ in Corollary 6.5 and Theorem D(a), the upper bound of $\kappa_n$ in (1.3), the half-space remark, upper semicontinuity, the measure-valued cover and the consistency with Theorem G(b); † for the lower bound of $\kappa_n$ in (1.3), $\eps^*_K(n,2,1)\ge\frac1{5(n+1)}$, Remark 6.8, the equality case $y+r\interior K$ for general $\lambda$ (Theorem 6.4, Lemma 6.3), Trotter's $|V|+3$, Remark 6.12, the bound $6.9\cdot10^4$, Proposition 6.10(b). No new ‡ items in version 3 (the old ‡ sentence of Remark 9.1 was replaced). Please check that no unmarked statement is one-pass only.
+4. Novelty: "new as far as we can tell … elementary, might be folklore". Melas, Aldaz, and Grafakos–Kinnunen are named in the credits without bibliography entries; the hostile's other scanned works are not listed.
+5. Not used: the hostile's optional observations O2 (Stein- and Herz-type consequences) and W1 (wording); the constructor's Monte Carlo numbers (`run_mc.py`, `mc_results.txt`) and lattice-sum evidence (`explore_rho.py`) are not cited; the lattice $(2/3)^n$ observation appears only in the credits.
+6. Symbols: $\rho$ is also used locally for $\rho(g)$ (Theorem E(c)) and as dummy variables in §§3, 5, 7; $\delta$ is both the voxel spacing (Definition 1.2 text) and the distance function of §6.
+7. Layout: `\raggedbottom` added; the page count rose from 20 to 25.
+
+# Version 2 record
+
 Status: **VERSION 2: FINAL (2026-12-09 19:16 PT). Both version-2 paper audits passed with fixes; revision 1 applied all their required fixes; in the confirmation round each auditor failed revision 1 on one clause of line 418 only; revision 2 (four changes on two lines) was confirmed by both with PASS (sections "Confirmation round (version 2, revision 2)" of `AUDIT_paper_1_v2.md` and `AUDIT_paper_2_v2.md`).** Paper 93, version 2.
 `main.tex` md5 `512dbe8c52cf0969084da84646d5708d`, `main.pdf` md5 `c9ec21589c64c185f46244be63cfee68`, **20 pages**. History: both paper audits of version 2 were PASS WITH FIXES;
 revision 1 (below) applied all their required fixes; in the confirmation round each auditor returned FAIL on one clause of line 418 only (sections

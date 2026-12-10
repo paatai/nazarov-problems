@@ -1,0 +1,32 @@
+== constants ==
+kappa_1 - log 2          = 0.0
+kappa_2 - (2 - 2 log 2)  = 0.0
+kappa_3 - (3 log2 - 3/2) = -1.9722e-31
+1/kappa_2 = 1.629445677  1/kappa_3 = 1.725799633
+n=    1 kappa_n=0.69314718056 1/kappa_n=1.44269504089 1/2+1/(2(n+1))=0.75
+n=    2 kappa_n=0.61370563888 1/kappa_n=1.62944567664 1/2+1/(2(n+1))=0.66666667
+n=    3 kappa_n=0.57944154168 1/kappa_n=1.72579963304 1/2+1/(2(n+1))=0.625
+n=    4 kappa_n=0.560744611094 1/kappa_n=1.78334304105 1/2+1/(2(n+1))=0.6
+n=    5 kappa_n=0.549069236133 1/kappa_n=1.82126393939 1/2+1/(2(n+1))=0.58333333
+n=    6 kappa_n=0.54111691664 1/kappa_n=1.84802945398 1/2+1/(2(n+1))=0.57142857
+n=   10 kappa_n=0.52487740075 1/kappa_n=1.90520681319 1/2+1/(2(n+1))=0.54545455
+n=  100 kappa_n=0.502499875025 1/kappa_n=1.99005024618 1/2+1/(2(n+1))=0.5049505
+n= 1000 kappa_n=0.500249999875 1/kappa_n=1.99900050025 1/2+1/(2(n+1))=0.5004995
+max |gamma_def - gamma_sub| over grid = 2.4055e-31
+gamma_n(lambda) > lambda/(1+lambda) and gamma_n(1) = kappa_n: OK on the grid
+== ray lemma (random 1-Lipschitz g, g(0) = 1) ==
+n= 1 lam=0.05 bound=3.044522e+00 min J/bound over 400 random g = 1.000000000; extremal J/bound = 1.000000000000
+n= 1 lam=0.30 bound=1.466337e+00 min J/bound over 400 random g = 1.000000000; extremal J/bound = 1.000000000000
+n= 1 lam=1.00 bound=6.931472e-01 min J/bound over 400 random g = 1.000000000; extremal J/bound = 1.000000000000
+n= 2 lam=0.05 bound=1.695548e+01 min J/bound over 400 random g = 1.000000000; extremal J/bound = 1.000000000000
+n= 2 lam=0.30 bound=1.866996e+00 min J/bound over 400 random g = 1.000000000; extremal J/bound = 1.000000000000
+n= 2 lam=1.00 bound=3.068528e-01 min J/bound over 400 random g = 1.000000000; extremal J/bound = 1.000000000000
+n= 3 lam=0.05 bound=1.830445e+02 min J/bound over 400 random g = 1.000000000; extremal J/bound = 1.000000000000
+n= 3 lam=0.30 bound=3.688559e+00 min J/bound over 400 random g = 1.000000000; extremal J/bound = 1.000000000000
+n= 3 lam=1.00 bound=1.931472e-01 min J/bound over 400 random g = 1.000000000; extremal J/bound = 1.000000000000
+n= 5 lam=0.05 bound=3.751638e+04 min J/bound over 400 random g = 1.000000000; extremal J/bound = 1.000000000000
+n= 5 lam=0.30 bound=2.220708e+01 min J/bound over 400 random g = 1.000000000; extremal J/bound = 1.000000000000
+n= 5 lam=1.00 bound=1.098138e-01 min J/bound over 400 random g = 1.000000000; extremal J/bound = 1.000000000000
+n=10 lam=0.05 bound=5.386168e+10 min J/bound over 400 random g = 1.000000000; extremal J/bound = 1.000000000000
+n=10 lam=0.30 bound=4.224516e+03 min J/bound over 400 random g = 1.000000000; extremal J/bound = 1.000000000000
+n=10 lam=1.00 bound=5.248774e-02 min J/bound over 400 random g = 1.000000000; extremal J/bound = 1.000000000000

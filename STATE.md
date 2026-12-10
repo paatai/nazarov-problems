@@ -1908,7 +1908,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (bc-662e8d55…; level 1, R1–R5) launched (05:46 PT).
   Blind C (06:14 PT): R1–R5 proved. Hostile C (06:14 PT): C0–C3 VALID, C4–C5 VALID WITH FIXES (F1a, F1b, F2); C1–C4 NEW AFAWCT. **VERIFIED → N029 third pass**
   (06:16 PT): Question (a) answered for 1 < p < 2 (dimension-free, all K); C^cov_n < 2; N029 PARTIAL (stronger); AUDIT, NOTE, YAML, sheet (vi), README updated;
-  paper v3 writer launched (06:19 PT, bc-83a4ce7b…). N205 paper v2 audit 2 (06:14 PT): PASS WITH FIXES (R1 δ₁ in Prop. 8.11; R2 marks
+  paper v3 writer launched (06:19 PT, bc-83a4ce7b…). Writer done (06:40 PT): 25 pp. (v2: 20); title '… dimension-free bounds for 1<p<2 and fractional
+  covers touching the boundary'; new Theorem D (intro) and §6 (C0–C5 with F1a, F1b, F2; old Theorem D → Prop. 6.10); md5 80966d43… / 26c995c2…; clean build. Flags:
+  notation renames, thmCov removed, Melas/Aldaz/Grafakos–Kinnunen without bib entries. Source + STATUS + code committed (PDF held back); two v3 paper audits launched. N205 paper v2 audit 2 (06:14 PT): PASS WITH FIXES (R1 δ₁ in Prop. 8.11; R2 marks
   paragraph). N205 v2 audit 1 (06:29 PT): PASS WITH FIXES (R1 disclose the blind's slip — real but minor, two-pass claim stands; R2 marks; R3 δ₁).
   Revision 1 by the coordinator (06:31 PT; 3 replacements merging both; 21 pp.; md5 84c5f4da… / f57def33…; clean build); confirmations requested.
   Audit 1 confirmation (06:33 PT): PASS (c₁/(2C₄²) required and correct; the 'other constants' clause accurate). Audit 2 confirmation (06:34 PT): PASS →
