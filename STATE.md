@@ -1715,6 +1715,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   main.pdf 5d3ce439…; Theorem A (= Prop. B) main; Theorem B known in substance; Theorem C, Prop. D †; Lemma QN open; coordinator rebuild clean; flagged: general
   form/constants of Prop. 3.3 and the ε > 1 extension written by the writer (‡), Vasilyev numbering, [BeHa15] Lemma 1.1, shadow-script constant 20 vs 12.
   Source + STATUS + code committed (PDF held back; e449fbb2); two paper audits launched: auditor 1 bc-154f5c9b…, auditor 2 bc-14fa43d8… (AUDIT_paper_*.md).
+  N123 paper v4 written (03:40 PT): 36 pp. (from 27); main.tex 21a9479b…, main.pdf fcd99a9b…; new Theorem 1.8 (C³ radius 3.3·10⁻⁶(½−D), C² radius
+  1.37·10⁻³(½−D)²), Section 6 (proofs, hostile fixes, blind's constants, obstruction), §1.8 pass attribution, Problem 7.6 (tame estimate) + Remark 7.7; five
+  scripts (credited); coordinator rebuild clean; flagged: hostile m1 partly wrong (only the correct part applied), [Sh] is a recorded lecture, six bounds
+  loosened after rounding, ξ₃′ ≤ 15.9295 needs unrounded enclosures, Prop. 6.8 at λ₀ = ½ counted hostile-only. Source + STATUS + code committed (PDF held
+  back); two v4 paper audits launched.
 - Audits: triangle-dissection (N230) hostile A (bc-0a988a7c…) and blind A (bc-55d838c8…; blind_statements_A.md R1–R6); AUDIT.md created.
 - Tier B (N082, N029, N105) when slots free; the last constructor should start by ~18:00 PT on Dec 10.
 

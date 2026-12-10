@@ -1,0 +1,57 @@
+====================================================================================================
+lambda_0 = 0.4
+   S_- in [0.9102769,0.9102769]  C_+ = 0.4140  xi_0 <= 1.33920  F_- = 0.98010  F_+ <= 1.020150  Q_- >= 0.904744  Q_+ <= 1.105227
+   M_4^B closed form 6(1+4u0^2)(1-u0^2)^(-7/2) in [18.5029760, 18.5029760]; paper table 18.503 : OK
+   C_E2 = h+^2 xi0/2 + h+^3 xi1/6 <= 1.266104
+   V_0        enclosure [2.60571653, 2.60571653]   claimed <= 2.6058 : OK
+   C_E3' terms: 0.273223, 0.027052, 0.005410, 1.329046
+   C_E3'      enclosure [1.63473068, 1.63473068]   claimed <= 1.6348 : OK
+   sup|g_P|   enclosure [4.15201112, 4.15201112]   claimed <= 4.2245 : OK
+   sup|g_P1|  enclosure [1.50106799, 1.50106799]   claimed <= 1.5011 : OK
+   sup|g_a|   enclosure [9.12038595, 9.12038595]   claimed <= 9.2884 : OK
+   exact suprema (endpoint formula): 4.14166, 1.50107, 9.09632 -> c_11' (exact) ~ 15.6356
+   c_11'      enclosure [15.67243272, 15.67243272]   claimed <= 15.9295 : OK
+   C_E4'      enclosure [1.67997088, 1.67997129]   claimed <= 1.7023 : OK
+   delta_max <= 0.003247  kappa_3 <= 4.02281
+   A_1'       enclosure [10.10317422, 10.10317672]   claimed <= 10.2369 : OK
+   E_1'       enclosure [1.78419588, 1.78419588]   claimed <= 1.7842 : OK
+   A_2'       enclosure [5.27917955, 5.27917955]   claimed <= 5.2792 : OK
+   A_3'       enclosure [8.72511305, 8.72511451]   claimed <= 8.8036 : OK
+   A_4'       enclosure [12.78148997, 12.78149166]   claimed <= 12.8717 : OK
+   C_A''      enclosure [100.04455644, 100.04456965]   claimed <= 100.75 : OK
+   Gamma_3 = c_0'/C_A'' >= 2.5988417e-04 ; quoted 0.000258 : OK
+====================================================================================================
+lambda_0 = 0.5
+   S_- in [0.8571902,0.8571902]  C_+ = 0.5150  xi_0 <= 1.60374  F_- = 0.98010  F_+ <= 1.020150  Q_- >= 0.904744  Q_+ <= 1.105227
+   M_4^B closed form 6(1+4u0^2)(1-u0^2)^(-7/2) in [33.9647305, 33.9647305]; paper table 33.965 : OK
+   C_E2 = h+^2 xi0/2 + h+^3 xi1/6 <= 1.684349
+   V_0        enclosure [3.04509707, 3.04509707]   claimed <= 3.0451 : OK
+   C_E3' terms: 0.408993, 0.032395, 0.008099, 1.553152
+   C_E3'      enclosure [2.00263925, 2.00263925]   claimed <= 2.0027 : OK
+   sup|g_P|   enclosure [6.95647935, 6.95647935]   claimed <= 7.0782 : OK
+   sup|g_P1|  enclosure [1.90891097, 1.90891097]   claimed <= 1.909 : OK
+   sup|g_a|   enclosure [15.99024440, 15.99024440]   claimed <= 16.2878 : OK
+   exact suprema (endpoint formula): 6.93909, 1.90891, 15.94762 -> c_11' (exact) ~ 27.4525
+   c_11'      enclosure [27.51964561, 27.51964561]   claimed <= 27.9884 : OK
+   C_E4'      enclosure [3.12275102, 3.12275686]   claimed <= 3.1634 : OK
+   delta_max <= 0.006749  kappa_3 <= 4.04761
+   A_1'       enclosure [18.78815998, 18.78819503]   claimed <= 19.0321 : OK
+   E_1'       enclosure [2.19536340, 2.19536340]   claimed <= 2.1954 : OK
+   A_2'       enclosure [8.03276181, 8.03276181]   claimed <= 8.0328 : OK
+   A_3'       enclosure [15.27868455, 15.27870510]   claimed <= 15.4217 : OK
+   A_4'       enclosure [22.13976902, 22.13979266]   claimed <= 22.3043 : OK
+   C_A''      enclosure [173.29461401, 173.29479908]   claimed <= 174.59 : OK
+   Gamma_3 = c_0'/C_A'' >= 1.2539326e-04 ; quoted 0.0001244 : OK
+====================================================================================================
+   C_2 <= 46.4925 at s = 1.73 (claimed 46.5 : OK); value at smaller eta below it: True
+      at the constructor's s: C_2 <= 46.4925
+   C_3 <= 122.2377 at s = 2.28 (claimed 122.24 : OK); value at smaller eta below it: True
+      at the constructor's s: C_3 <= 122.2372
+   C_4 <= 357.5711 at s = 2.64 (claimed 357.6 : OK); value at smaller eta below it: True
+====================================================================================================
+GL(2) thresholds (Thm D.8(b), D.9(b) and (c)); C_M taken as the claimed rounded-up values 46.50, 122.24
+   C^3, gamma = 3.3e-6, 1/2-D < 0.1111: Gamma' in [4.482133e-05, 4.482133e-05]; lambda <= 0.349128 (<= 0.4); C_M gamma = 4.033920e-04 <= 4.051928e-04 : OK
+   C^2, gamma = 1.37e-3, 1/2-D < 0.1111: Gamma' in [7.864815e-04, 7.864815e-04]; lambda <= 0.350166 (<= 0.4); C_M gamma = 6.370500e-02 <= 6.375006e-02 : OK
+   C^3, gamma = 1.59e-6, 1/2-D < 0.1520: Gamma' in [2.954296e-05, 2.954296e-05]; lambda <= 0.477579 (<= 0.5); C_M gamma = 1.943616e-04 <= 1.953840e-04 : OK
+   C^2, gamma = 1.14e-3, 1/2-D < 0.1520: Gamma' in [1.224743e-03, 1.224743e-03]; lambda <= 0.479867 (<= 0.5); C_M gamma = 5.301000e-02 <= 5.309386e-02 : OK
+all independent checks passed: True

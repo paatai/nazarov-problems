@@ -1,5 +1,226 @@
 # Status — paper/flotation-homothety
 
+# Version 4
+
+**Version 4: written, not yet audited** (2026-12-10, started 11:03 UTC and finished 11:41 UTC by the system clock).
+`main.tex` md5 21a9479bf3dfbb3d61e4827e45dfe361 (1557 lines, 201 979 bytes); `main.pdf` md5
+fcd99a9bac240cb8d342745ec52d3221 (734 022 bytes); **36 pp.** It replaces version 3 (FINAL; `main.tex`
+abbcc99a2476c24970b0ffb612e66b9b, `main.pdf` dda3b16f1dc5921607d0362f96b3a06b, 27 pp.) in place.
+
+The writer performed no git write operations. Only read-only git commands were used, such as `git show` to extract the
+version-3 `main.tex` into /tmp. Files were written only inside `paper/flotation-homothety/`: `main.tex`, `main.pdf`,
+this file and `code/`. Nothing under `targets/`, no `AUDIT_paper_*.md` and no `code_audit*` folder was changed.
+Everything below the heading "# Version 1" is the earlier record, unchanged. Before this part was added the file had
+1028 lines and md5 31ff1f1f8a59a68cbf3749f3f66a374c; the only change to the earlier record is that heading line.
+
+## Version 4: files and build
+- Unchanged from version 3:
+  - the title and the running head;
+  - `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor={Curated by Paata Ivanisvili}`;
+  - the mandated acknowledgment line, now l. 1497 of `main.tex`. It occurs once in `main.tex` and once in the PDF
+    text.
+- Build (pdfTeX 1.40.25, TeX Live 2023):
+  - four passes of `timeout 600 nice -n 10 pdflatex -interaction=nonstopmode main.tex` in a fresh /tmp directory, with
+    `SOURCE_DATE_EPOCH=1796902620` (2026-12-10 11:37:00 UTC, the PDF's CreationDate) and `FORCE_SOURCE_DATE=1`;
+  - only `main.pdf` was copied back, so there are no auxiliary files in the paper directory.
+  - All four passes exit 0. The log has no errors, no warnings, no undefined references or citations, no over- or
+    underfull boxes and no rerun request. The PDF text (from pdftotext) contains no "??".
+  - A second build in another fresh directory with the same epoch gives the same md5.
+  - `pdfinfo`: Title unchanged; Author "Curated by Paata Ivanisvili"; Subject, Keywords, Creator and Producer empty.
+  - Intermediate builds had four overfull boxes (4–78pt): Table 2, the displays for ξ₃′ (Lemma 6.4) and for 𝓑_λ
+    (Lemma 6.9), and one sentence of Proposition 6.10(iv). Splitting rows and displays, `\tabcolsep` 4pt in Table 2
+    and rephrasing removed them.
+- Bibliography: seventeen inline items, so no bibtex run. One item is new: [Sh], a recorded lecture, cited by its DOI.
+  In [RMS] the repository URL is replaced by "eprint 997132", so the paper has no URLs other than DOI links in
+  citations.
+- Name search: a case-insensitive search of `main.tex`, the PDF text, the new files in `code/` and this part, for names
+  of companies, labs, products or software agents and for e-mail addresses and URLs.
+  - In the paper it finds only the mandated acknowledgment line and DOI links.
+  - Nothing is found in the new code files. Tool names were also removed from §5.10 ("in interval arithmetic with
+    outward rounding", "by symbolic computation").
+  - In this part the only hit is the phrase "software agents" in this description. This part does not quote the
+    acknowledgment line.
+- `code/`: see "Version 4: code" below.
+
+## Version 4: sources
+All in `targets/flotation-homothety/`, except `targets/ROLES.md` (md5 19bba85be9265b89591eacf5ef1875fc):
+
+| File | md5 | Used for |
+|---|---|---|
+| `AUDIT.md` | 0708457cdaa42ff6437871befcef3e20 | "Fourth pass" and "Coordinator's verdict, fourth pass" (10:33 PT): what is verified, the incremental novelty, N123 stays PARTIAL |
+| `constructor_D.md` | 2d8395a401d69e3d7c1f7eafe53a6ae1 | statements, proofs and constants of Section 6; §8 for Remark 7.7 and Problem 7.6 |
+| `audit_hostile_D.md` | e24702d5a7ce61b63983f12a1427ebb7 | VALID WITH FIXES, no fatal or serious issue; eight minor fixes m1–m8, all applied (m1 and m8 with corrections, see below) |
+| `blind_statements_D.md` | d44a325df7f5c80eb7c0160123e001ed | what the blind reconstruction saw (§1.8 of the paper) |
+| `blind_reconstruction_D.md` | bd7c0120e3c49a7be31d11310638d6c4 | Lemma 6.5, the explicit bounds of Proposition 6.6, the (†) constants |
+| `NOTE.md` | 29a5293a360062e12df2ea1b586bfaa8 | the fourth-pass note |
+| `code_D/`, `code_blind_D/`, `code_hostile_D/` | see "Version 4: code" | copied to `code/` |
+
+## Version 4: statements and their verification
+Markers in the paper (§1.7): (†) checked by only one of the two fourth-pass verifications; (‡) written for the paper and
+checked by neither; [numerical] numerical evidence only. They are used only in the version-4 material.
+
+| Paper | Content | Hostile audit | Blind reconstruction | Marker |
+|---|---|---|---|---|
+| Theorem 1.8(a) | C³, 3.3·10⁻⁶(½ − D), D ∈ (7/18, ½) | yes (thresholds re-enclosed) | yes (proved with 5.3·10⁻⁶) | none |
+| Theorem 1.8(a), better constant | 5.3·10⁻⁶ | no | yes | (†) |
+| Theorem 1.8(b) | C², 1.37·10⁻³(½ − D)² | yes | yes (proved with 1.5·10⁻³) | none |
+| Theorem 1.8(b), better constant | 1.5·10⁻³ | no | yes | (†) |
+| Theorem 1.8(c) | D ∈ (0.348, ½), 1.59·10⁻⁶, 1.14·10⁻³ | yes | no | (†) |
+| §6 introduction | C⁴ enters only through (E3), (E4) | yes | yes (R1) | none |
+| Lemma 6.1 | chord identities (i)–(v) | yes (symbolic) | no | (†) |
+| after Lemma 6.1 | midpoint-property reading of Lemma 6.1(iv) | no | no | (‡) |
+| after Lemma 6.1 | F ∈ C³ when h ∈ C³ (fix m1) | yes | no | (†) |
+| Lemma 6.2 | second-order identities, 𝓡 | yes (symbolic) | no | (†) |
+| Lemma 6.3 | w₀ ≤ 2.6058, 3.0451 | yes (intervals) | no | (†) |
+| Lemma 6.4 | (E3′), (E4′) with 1.6348/1.7023 and 2.0027/3.1634 | yes (intervals) | yes (better constants) | none; the constants 0.6357/0.9770 and 0.8477/1.7423 (†) |
+| Lemma 6.5 | once-integrated form | no | yes | (†) |
+| Proposition 6.6 | order λ sharp, 0.1215λ and 0.0139λ | no | yes | (†) |
+| after Proposition 6.6 | asymptotic ratios 1/π and 2(π²/6 − 1)/π³, from the linearised computation of Remark 7.5 (version-3 material) | – | – | none |
+| after Proposition 6.6 | 𝓔 − Ψ₂ need not be C² when f ∈ C³ | no | yes | (†) |
+| Proposition 6.7 | C′_A ≤ 100.75 (λ₀ = 2/5), 174.59 (λ₀ = ½) | yes (100.05, 173.30) | yes (72.33, 123.18) | none; 72.33 and 123.18 (†) |
+| Proposition 6.8 | Γ₃ = 2.58·10⁻⁴ (λ₀ = 2/5) | yes | yes (3.5·10⁻⁴) | none |
+| Proposition 6.8, other cases | Γ₃ = 3.5·10⁻⁴; Γ₃ = 1.244·10⁻⁴ for λ₀ = ½ | the second | the first | (†) |
+| §6.3 | C₂(0.01) ≤ 46.50, C₃(0.01) ≤ 122.24, monotonicity in η | yes (incl. a proof of monotonicity) | yes | none |
+| §6.3 | C₂(1.9·10⁻⁵) ≤ 41.384, C₃(6·10⁻⁷) ≤ 102.772 | no | yes | (†) |
+| Lemma 6.9 | bilinear symbol 𝔟_{j,l}, 𝔟_{2,2} = m₄ | yes (symbolic) | no | (†) |
+| after Lemma 6.9 | λ → 0 limit, ellipse check with ⅛ (fix m3), size bound | yes | no | (†) |
+| Proposition 6.10(i)–(iii) | obstruction | yes | no | (†) |
+| Proposition 6.10(iv) | table values, relative errors 4.6·10⁻⁷, 8.7·10⁻⁶ | – | – | (†) [numerical] |
+| after Proposition 6.10 | interpretation, labelled heuristic (fix m5) | – | – | not proved |
+| Problem 7.6 | tame estimate (T2a′) | – | – | open |
+| after Problem 7.6 | coefficient-wise bound | yes | no | (†) |
+| after Problem 7.6 | slaving test, max ratio 0.2127 in 40 cases, 35 round-off-controlled cases to 4.3·10⁻³ | – | – | [numerical] |
+| Remark 7.7 | conditional route (T1), (T2a), (T2b) ⇒ uniform C³ rigidity | yes (the implication) | no | (†); (T1), (T2b) only sketched |
+| §1.5 | the abstract of the lecture [Sh] | no | no | (‡) |
+
+## Version 4: what changed and where
+- Abstract: sentences on Theorem 1.8 (explicit shrinking neighbourhoods in C³ and C², incremental with respect to
+  [ANRSY], the loss of one factor λ, the open tame estimate); the open-problem sentence now asks for a neighbourhood
+  that does not shrink as D → ½.
+- §1.3: Theorem 1.8 and a paragraph on its proof, its relation to [ANRSY, Theorem 1.1] and Problems 7.4, 7.6.
+- §1.4: a paragraph on the idea of the C³ proof (chord identities, Lemmas 6.1, 6.2, 6.4).
+- §1.5: a paragraph on novelty: Theorem 1.8 is incremental; qualitative local rigidity in C² and C³ at fixed D is known
+  from [ANRSY, Theorem 1.1]; new are the explicit neighbourhoods; Theorem 1.8(b) is a direct consequence of
+  Proposition 5.12; the lecture [Sh] on the body of buoyancy (‡).
+- §1.6: scope updated (Theorem 1.8; Problems 7.4, 7.6; Remarks 7.5, 7.7; the numerical items of Section 6 and 7).
+- §1.7: "four passes"; the fourth pass and what it gave; "The first three versions of this paper were also read by two
+  independent auditors each"; the paragraph explaining the markers.
+- §1.8 (new) "Results added in version 4": the hostile audit (what it re-derived and re-enclosed, its verdict and the
+  eight fixes), the blind reconstruction (what it saw and proved), which items were checked by both or by one, and the
+  incremental novelty.
+- §1.9 (was §1.8) Organisation: mentions Section 6 and §6.5.
+- §5.10: tool names removed.
+- Section 6 (new) "Local rigidity below C⁴": §6.1 Lemmas 6.1–6.3 and two unnumbered paragraphs; §6.2 Lemma 6.4, Lemma 6.5,
+  Proposition 6.6 and a paragraph; §6.3 Propositions 6.7, 6.8, the paragraph on C_M(η*), the proof of Theorem 1.8 and
+  Table 2; §6.4 Lemma 6.9, a paragraph, Proposition 6.10 and the heuristic interpretation; §6.5 the five scripts.
+- Section 7 (was Section 6): after Problem 7.4, a sentence noting that Theorem 1.8's neighbourhoods shrink; in Remark 7.5
+  the heuristic part that is now proved is replaced by references to Lemma 6.4 and Propositions 6.6, 6.7, and the
+  two-scale sentence refers to Remark 7.7; new Problem 7.6 with the paragraph of evidence; new Remark 7.7; the final
+  summary sentence.
+- Bibliography: [Sh] added; [RMS] URL replaced by "eprint 997132".
+
+## Version 4: numbering map
+- Version 3 → version 4: Section 6 → Section 7; §6.1–§6.4 → §7.1–§7.4; Remarks 6.1, 6.2 → 7.1, 7.2; Problems 6.3, 6.4
+  → 7.3, 7.4; Remark 6.5 → 7.5; §1.8 → §1.9. Sections 1–5 and their statements keep their numbers; Theorem 1.8 is new
+  and follows Corollary 1.7.
+- `constructor_D.md` → paper: Lemma D.1 → the introduction of Section 6; Lemma D.2 → Lemma 6.1 and the paragraph after
+  it; Lemma D.3 → Lemma 6.2; Lemmas D.4–D.6 → Lemmas 6.3 and 6.4; Proposition D.7 → Proposition 6.7; Theorem D.8 →
+  Proposition 6.8 and Theorem 1.8(a); Theorem D.9 → Theorem 1.8(b) (its normalised part is Proposition 5.12);
+  the λ₀ = ½ versions → Theorem 1.8(c) and the λ₀ = ½ case of Proposition 6.8; Lemma D.10 → Lemma 6.9;
+  Proposition D.11 → Proposition 6.10; Theorem D.12 → Remark 7.7; (T2a′) → Problem 7.6.
+- `blind_reconstruction_D.md` → paper: R1 → the introduction of Section 6; R2 → Lemma 6.5, Proposition 6.6 and the
+  (†) constants of Lemma 6.4; R3 → the (†) constants of Propositions 6.7, 6.8 and Theorem 1.8(a); R4 → the (†)
+  constant of Theorem 1.8(b).
+
+## Version 4: hostile-audit fixes (`audit_hostile_D.md`), all applied
+- m1: Φ₀(K) = F is C³ when h ∈ C³ (Lemma D.2's corollary said only C²). Applied in the (†) paragraph after Lemma 6.1
+  and in the sentence after Problem 7.6. **Correction:** the audit's suggested text says L₀f = f + (f + f″)(· + π/2)
+  and that the quadratic part is "only C¹"; by Lemma 5.4(c), L₀f = f + f(· + π/2). Only the correct part was used:
+  F ∈ C³, and the quadratic part f·f(· + π/2) − ½f′(· + π/2)² has a third derivative containing (f′f⁗)(· + π/2), so
+  it is not tame in C³.
+- m2: the three bounds for Γ′ in the proof of Theorem 1.8 are rounded up (4.49·10⁻⁵, 7.87·10⁻⁴, 1.23·10⁻³; the
+  (†) bullets 6.2·10⁻⁵, 7.9·10⁻⁴; part (c) 2.96·10⁻⁵).
+- m3: the factor ⅛ in the ellipse-family check after Lemma 6.9.
+- m4: the matching upper bounds in Proposition 6.10(ii).
+- m5: the interpretation after Proposition 6.10 is labelled "Heuristic interpretation (not proved)".
+- m6: γ_u ≤ η₁ added in Remark 7.7.
+- m7: Theorem 1.8(b) is presented as a direct consequence of Proposition 5.12 (§1.3, §1.5).
+- m8: the lecture [Sh] is mentioned in §1.5. **Correction:** the audit calls the DOI 10.14288/1.0452427 a thesis; its
+  metadata describe a recorded lecture by V. Shaw (2026), so it is cited as a lecture, and the sentence that reports its
+  abstract is marked (‡).
+
+## Version 4: items flagged for the paper audits
+1. The m1 and m8 corrections above.
+2. ξ₃′ ≤ 15.9295 for λ₀ = 2/5 (Lemma 6.4, Table 2) is computed from the unrounded enclosures; adding the rounded table
+   entries 4.2245 + 1.5011 + 9.2884/S₋ gives 15.92954, which rounds up to 15.9296. The paper says "computed from the
+   unrounded enclosures"; the hostile audit's own enclosure is 15.6724, and C′_E3, C′_E4 have ample margin.
+3. Rounding in the proof of Theorem 1.8. With R/r and r/R evaluated at the rounded-up Γ′ (fix m2), I recomputed every
+   printed bound in 30-digit arithmetic and loosened six that were rounded to nearest: λ-bounds 0.34915 → 0.34916
+   ((a), (†) constants), 0.35017 → 0.35018 ((b), (†) constants), 0.47987 → 0.47988 ((c), C²); 0.025317 → 0.025318;
+   the middle terms of two chains 6.3750·10⁻² → 6.3749·10⁻² ((b)) and 5.3094·10⁻² → 5.3091·10⁻² ((c), C²). All
+   conditions still hold with margin (for instance C₂γ = 5.3010·10⁻² against 5.3091·10⁻²). The sentence before the
+   list now says that R/r is evaluated at the stated upper bound for Γ′. Recomputed values: (a) 0.3491285, 4.0519267·10⁻⁴;
+   (a, †) 0.3491524, 3.4684745·10⁻⁴; (b) 0.3501664, 6.3749794·10⁻²; (b, †) 0.3501706, 0.02531796; (c, C³) 0.4775786,
+   1.9538393·10⁻⁴; (c, C²) 0.4798773, 5.3091625·10⁻².
+4. Proposition 6.8 for λ₀ = ½: the blind reconstruction's C′_A ≤ 123.18 (and its script's Γ₃ ≥ 1.764·10⁻⁴) implies
+   the case Γ₃ = 1.244·10⁻⁴, but the blind write-up does not state it; the paper counts it as hostile-only and says so
+   in §1.8.
+5. The paragraph after Proposition 6.6 no longer quotes the blind reconstruction's numerical suprema (0.309–0.314 and
+   0.0435–0.0471), because `code_blind_D/numeric_checks.py` is not in `code/`. No statement depends on it.
+6. Remark 7.7 is conditional: (T1) and (T2b) are only sketched (constants not computed), and Problem 7.6 is open. The
+   implication was checked by the hostile audit only.
+7. Problem 7.6's evidence: the coefficient-wise bound (†) does not give the supremum-norm bound; the slaving test is
+   numerical (in 5 of the 40 cases round-off was not controlled, so the nonlinear comparison uses 35 cases).
+8. The (‡) items: the midpoint-property paragraph after Lemma 6.1, and the description of [Sh] in §1.5.
+9. §1.7 says "The first three versions of this paper were also read by two independent auditors each."; version 4
+   has not been audited.
+10. During this work `targets/flotation-homothety/constructor_E.md` and `code_E/` appeared (written by another process).
+    They were not read and are not used; version 4 contains the fourth pass only.
+
+## Version 4: code (`code/`)
+Five scripts and their recorded outputs were added, copied byte for byte from `targets/flotation-homothety/` (md5s
+checked against the sources); `README.md` was updated (version-4 table, commands, run times; version-3 references
+renumbered). All other files in `code/` are unchanged. Every file in `code/` is below 17 kB.
+
+| File | Source | md5 | Bytes |
+|---|---|---|---|
+| `constants_D.py` | `code_D/` | c5e3169e679a349e926f79056ef2aa3d | 12437 |
+| `constants_D_output.txt` | `code_D/` | 27579a6b77745f9b997d863c955f40ae | 3619 |
+| `intervals_D.py` | `code_hostile_D/` | eff57a3e46994eb986210712676d493f | 10657 |
+| `intervals_D_output.txt` | `code_hostile_D/` | eeb3db9c98cbb3e363a53e177203d643 | 4569 |
+| `constants_interval.py` | `code_blind_D/` | a3326405f791a5ea6d06c5201bb483d4 | 15533 |
+| `constants_interval_output.txt` | `code_blind_D/` | 23d75f7c1a0a6326847e226e5a801d46 | 6588 |
+| `bilinear_D.py` | `code_D/` | 4909f4c865c8cc0e9a738efa4b2a5437 | 5336 |
+| `bilinear_D_output.txt` | `code_D/` | 3ea2842a07e8710ccb2e1d56b6624f11 | 2985 |
+| `slaving_D.py` | `code_D/` | c4ec5cea083fabbacfff30e39bb39d52 | 6267 |
+| `slaving_D_output.txt` | `code_D/` | 9e563dc39b7fd3c4aae6ac8009ece916 | 7465 |
+| `README.md` | updated | 6e7b558e262fa806e4feb3e5f0b41977 | 9769 |
+
+- `nb.py` (md5 e43b6584b6c5cb3645de441522a7b8aa) is identical to `code_B/nb.py`; `bilinear_D.py` and `slaving_D.py`
+  insert `../code_B` into the import path and, run from `code/`, import `nb.py` from `code/`.
+- Reruns, 2026-12-10: each script was run twice from a fresh /tmp copy with one thread (every thread-count environment
+  variable of the numerical libraries set to 1; the first rerun also pinned to one CPU) and `timeout 900`: once from
+  copies of the source folders containing only the script (and `nb.py`), once from a copy of `code/`. Each script
+  writes its own `*_output.txt` and prints the same text. In both reruns the file written by the script was
+  byte-identical to the recorded output, and every run exited 0. Wall-clock times (source copy, `code/` copy):
+
+| Script | Times | Result |
+|---|---|---|
+| `constants_D.py` | 0.33 s, 0.32 s | "all checks passed" |
+| `intervals_D.py` | 6.00 s, 6.21 s | "all independent checks passed: True" |
+| `constants_interval.py` | 0.73 s, 0.75 s | 23 checks, all [OK] |
+| `bilinear_D.py` | 0.31 s, 0.30 s | numerical only (Lemma 6.9 check, Proposition 6.10(iv)) |
+| `slaving_D.py` | 28.90 s, 28.52 s | numerical only (max ratio 0.2127) |
+
+- Not copied: `code_D/e3e4_check_D.py` (a floating-point check of Lemma 6.4, rerun with identical output but not cited),
+  `code_blind_D/numeric_checks.py` and `code_hostile_D/symbolic_D.py` (not cited in the paper).
+
+## Version 4: status
+Written, not yet audited. Two paper audits of version 4 are needed. N123 stays PARTIAL; uniform C³ and C² rigidity
+(Problems 7.4, 7.6) remain open.
+
+# Version 1
+
 Written 2026-12-08. Version 1 was finished at 17:07 UTC and revision 1 at 17:46 UTC, by the system clock (see
 `REVISIONS.md`). The writer performed no git write operations; only the read-only `status`, `log`, `show`, `diff`,
 `ls-files` and `check-ignore` were used.

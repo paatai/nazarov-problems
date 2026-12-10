@@ -1,0 +1,30 @@
+====================================================================================================
+(1) bilinear symbol vs mixed second differences of Phi_lambda, steps eps = 1e-4 and 5e-5 (error should drop ~4x)
+    lambda = 0.40 (j,l) = ( 2, 2): max|FD - symbol| = 2.34e-07, 4.55e-08 ; max|symbol| = 3.643e+00
+    lambda = 0.40 (j,l) = ( 4, 2): max|FD - symbol| = 2.09e-06, 5.13e-07 ; max|symbol| = 3.525e+00
+    lambda = 0.40 (j,l) = ( 6, 4): max|FD - symbol| = 1.40e-05, 3.50e-06 ; max|symbol| = 1.152e+01
+    lambda = 0.40 (j,l) = ( 8,14): max|FD - symbol| = 1.19e-03, 2.98e-04 ; max|symbol| = 1.594e+01
+    lambda = 0.40 (j,l) = (20,14): max|FD - symbol| = 7.08e-03, 1.77e-03 ; max|symbol| = 4.470e+01
+    lambda = 0.40 (j,l) = (30,24): max|FD - symbol| = 5.15e-02, 1.29e-02 ; max|symbol| = 9.247e+01
+    lambda = 0.10 (j,l) = ( 2, 2): max|FD - symbol| = 4.12e-07, 1.06e-07 ; max|symbol| = 3.923e+00
+    lambda = 0.10 (j,l) = ( 4, 2): max|FD - symbol| = 3.25e-06, 8.26e-07 ; max|symbol| = 5.685e+00
+    lambda = 0.10 (j,l) = ( 6, 4): max|FD - symbol| = 9.91e-05, 2.48e-05 ; max|symbol| = 1.957e+01
+    lambda = 0.10 (j,l) = ( 8,14): max|FD - symbol| = 4.68e-03, 1.17e-03 ; max|symbol| = 6.917e+01
+    lambda = 0.10 (j,l) = (20,14): max|FD - symbol| = 9.76e-03, 2.44e-03 ; max|symbol| = 1.218e+02
+    lambda = 0.10 (j,l) = (30,24): max|FD - symbol| = 3.50e-01, 8.79e-02 ; max|symbol| = 3.665e+02
+    b(2,2) - m_4 at lambda = 0.4, 0.1: 2.22e-16, 4.44e-16   (ellipse family: must vanish)
+====================================================================================================
+(2) no-go ratio rho = |f_6|/||v||_{L^2} for v = a(cos K t + cos(K-6) t) at the edge of the C^3 ball (gamma = 0.01),
+    K restricted to K >= 1/lambda, so that d_2(v) <= lambda d_3(v) (the output of Proposition D.7 up to its constant)
+    lambda   sup_K rho_C3 K*     lam*rho/gam  rho_C3.5     lam^.5 rho/gam rho_C4/gam  
+    0.20000  0.00033      10     0.00664      0.00007      0.00303        0.00347     
+    0.10000  0.00151      10     0.01510      0.00031      0.00977        0.01577     
+    0.05000  0.00456      20     0.02280      0.00068      0.01517        0.02473     
+    0.02500  0.00958      40     0.02396      0.00101      0.01604        0.02541     
+    0.01250  0.01910      80     0.02387      0.00144      0.01609        0.02469     
+    0.00625  0.03791      160    0.02369      0.00204      0.01610        0.02412     
+    asymptotics (Prop. D.11): b(K,6-K) = K^2 + O(K), m_6 = (16/3) lambda^2 (1 + O(lambda^2)), a ~ gamma/(2K^3), so at K = 1/lambda
+    lambda rho/gamma -> 3/128 = 0.0234 (C^3), and rho/gamma stays bounded (C^4)
+    nonlinear check of the quadratic prediction N_6 = b(K,6-K) a^2/4:
+      lambda = 0.10, K = 34: coefficient of cos 6t in N: nonlinear 1.120879e-11, bilinear prediction 1.120878e-11 (rel. diff 4.6e-07)
+      lambda = 0.05, K = 64: coefficient of cos 6t in N: nonlinear 8.464657e-13, bilinear prediction 8.464584e-13 (rel. diff 8.7e-06)
