@@ -326,3 +326,37 @@ Each Old string below occurs exactly once, and all of them were applied in the t
 - 13:20–13:27 Checked the hint quotation (R5), the four-pass build, hygiene, numbering, and the uniqueness of every
   Old string (with a test build of the fixed copy).
 - 13:29 Report finalised.
+
+## Confirmation of revision 1
+
+2026-12-10, 13:31–13:35 UTC. Revision 1 is commit ebe367cb. `main.tex` md5 867f75fbdd2441e1a88525390ec90663 is the
+same in the working tree and in the commit. The working-tree `main.pdf` md5 is 1b1ebb3a7959f6dca3741f74cbb75a57,
+46 pages. Owner directive respected: no constants were computed. No git writes; only this report was edited. I did
+not open the other auditor's report or folder.
+
+**Verdict: PASS.**
+
+- **(a) My fixes are in place.** Script `/tmp/a1v5_confirm_rev1.py` takes `main.tex` at 2d735da3 and applies, in
+  turn, my eight replacements R1a–R5b (the Old/New strings of `code_audit1_v5/check_fixes.py`) and the coordinator's
+  four further replacements. Each Old string occurred exactly once. The result is byte-identical to `main.tex` at
+  ebe367cb (255633 bytes). The changes appear in the PDF text: "2.0621" in both places, "4.4·10⁻⁸" and "1.7·10⁻⁷",
+  "(†) Assume" in Lemma 7.7, "Proposition 6.8 applies directly", the full hint in §1.9, and "the one-line strategy of
+  the write-up as a hint" in Remark 7.6(iii).
+- **(b) The four other changes are correct.**
+  - §1.7, "a better constant that implies it (a smaller upper bound, or a larger radius)". Correct: a smaller
+    certified upper bound, or a larger certified radius, implies the stated one. This also covers my optional O5.
+  - §1.9, the new sentence on Lemma 6.2 (`lem:chordid2`). Lemma 6.2 is marked (†). §1.8 says that in the fourth
+    pass only the hostile audit re-derived its identities. In the fifth pass, the write-up took it from the fourth
+    pass (`constructor_E.md` line 52), the blind reconstruction's proof of Proposition 7.8 starts from
+    "lem:chordid2(d)" (`blind_reconstruction_E.md` line 251), and the hostile audit does not re-derive it.
+  - §1.4, "a function of k arcsin λ that depends on λ only through two parameters close to 1". Correct: on each class,
+    m^(c) depends on λ only through cos β₀ and ς = β₀/λ, using ς·sinc(2β₀) = cos β₀. This also covers my optional O2.
+  - §7.4, "only through the parameters cos β₀ and ς, which stay in fixed intervals near 1 (Step 1 of the proof
+    below)". Correct: Step 1 of the proof of Proposition 7.5 states ς ∈ [1, b_κ] and cos β₀ ≥ c_κ.
+- **(c) Nothing else changed in `main.tex`.** This follows from the byte-identity in (a). The diff has 11 changed
+  lines, all accounted for by the 12 replacements. The `STATUS.md` entry "Version 5, revision 1" describes exactly
+  these replacements.
+- **(d) Fresh build.** Four pdflatex passes in `/tmp/a1v5_rev1_build_133259`: 46 pages, 0 errors, 0 warnings, no
+  undefined references, no overfull or underfull boxes, and no "??". After whitespace normalisation, the pdftotext
+  output is identical to that of the working-tree `main.pdf`. The PDF Author is "Curated by Paata Ivanisvili", and
+  the acknowledgment appears exactly once.

@@ -1799,6 +1799,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   bc-d9aac418… (AUDIT_paper_*_v5.md; owner directive: no constant work).
   N123 paper v5 audits (05:29 PT): audit 1 PASS WITH FIXES (R1–R5), audit 2 PASS WITH FIXES (R1–R6; the new proof correct at referee level); no math error.
   Revision 1 by the coordinator (05:30 PT; 12 replacements merging both; 46 pp.; md5 867f75fb… / 1b1ebb3a…; clean build); confirmations requested.
+  Audit 1 confirmation (05:38 PT): PASS. Audit 2 confirmation (05:38 PT): PASS → **N123 PAPER v5 FINAL (46 pp.)**; main.pdf committed; sheet and README updated.
 - Paper writers: bm-energy-real-variable (N151) v1 (bc-3a556133…; new paper); flotation-homothety (N123) v4 (bc-512719f4…; fourth pass).
   N151 paper v1 written (03:27 PT): 'An obstruction to the two-step real-variable proof of the Beurling–Malliavin energy theorem', 13 pp.; main.tex f1136e82…,
   main.pdf 5d3ce439…; Theorem A (= Prop. B) main; Theorem B known in substance; Theorem C, Prop. D †; Lemma QN open; coordinator rebuild clean; flagged: general

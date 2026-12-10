@@ -1,4 +1,12 @@
-## Version 5, revision 1 (coordinator, 2026-12-10 13:30 UTC) — awaiting confirmation by both v5 auditors
+## Version 5: FINAL (2026-12-10 13:40 UTC) — both v5 auditors confirmed revision 1 (PASS, PASS)
+
+Audit 1 confirmation (`AUDIT_paper_1_v5.md`, 'Confirmation of revision 1'): PASS — its eight replacements and the other auditor's four reproduce `main.tex`
+byte for byte; nothing else changed; fresh build 46 pp., clean. Audit 2 confirmation (`AUDIT_paper_2_v5.md`): PASS — R1–R6 in place, the three other changes
+correct, fresh build byte-identical with a fixed SOURCE_DATE_EPOCH. Final files: `main.tex` md5 `867f75fbdd2441e1a88525390ec90663`, `main.pdf` md5
+`1b1ebb3a7959f6dca3741f74cbb75a57`, 46 pages. Title: 'Symmetric planar bodies homothetic to their convex bodies of flotation: uniform local rigidity in C³ and C²
+limits as the density tends to one half'.
+
+## Version 5, revision 1 (coordinator, 2026-12-10 13:30 UTC) (confirmed)
 
 Both v5 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v5.md`: R1–R5; audit 2 `AUDIT_paper_2_v5.md`: R1–R6); no mathematical error. Revision 1 = 12 exact
 replacements (each Old occurred once), merging both audits: K₄ printed 2.0621 (a1 R1 = a2 R6, two places); κ-sensitivity lower bounds 4.4·10⁻⁸ and 1.7·10⁻⁷

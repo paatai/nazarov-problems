@@ -452,3 +452,34 @@ C\texttwosuperior{} limits as the density tends to one half, and uniform local r
 - `rerun_v5_scripts.sh`: fresh `/tmp` copy, one thread, `cmp` against the stored outputs, md5s and sizes.
 - `build_v5.sh [dir]`: four `pdflatex` passes and all the log and PDF checks of section 5. With `EPOCH=1` it does the reproducible build and the md5 comparison.
 - `check_old_strings.py [--apply OUT]`: checks the counts of the Old and New strings of every fix above. With `--apply` it writes the fully patched copy used for the test build.
+
+---
+
+## Confirmation of revision 1
+
+**Result: PASS.** I checked revision 1: commit `ebe367cb`, `main.tex` md5 `867f75fbdd2441e1a88525390ec90663`, and working-tree `main.pdf` md5 `1b1ebb3a7959f6dca3741f74cbb75a57` (46 pages). The working-tree `main.tex` is identical to the committed one. I ran no git write command and edited only this report; the checks ran in `/tmp/a2v5_conf`.
+
+**(a) My fixes are in place.** I took my eight exact replacements from `code_audit2_v5/check_old_strings.py`: R1, R2, R3, R4a, R4b, R5, R6a and R6b.
+- Each Old string occurs once in the audited file (`d4888138…`, commit `2d735da3`) and not at all in revision 1.
+- Each New string occurs exactly once in revision 1.
+- For R5 the other auditor's shorter Old string gives the same result: only 4.5·10⁻⁸ → 4.4·10⁻⁸ and 1.8·10⁻⁷ → 1.7·10⁻⁷ change on that line.
+
+**(b) The other changes are correct.** After applying my eight replacements to the audited file, it differs from revision 1 only on lines 174, 222 and 1594.
+- *Line 174, §1.3 outline.* "for $\lambda\le\sin(\kappa/16)$ and" is inserted before "on the frequencies above $\kappa/\lambda$". After "Proposition 5.12 applies", the text "; for $\lambda>\sin(\kappa/16)$, Proposition 6.8 applies directly" is added. This is correct: Proposition 7.5 needs λ ≤ sin(κ/16). For λ₁ < λ ≤ 2/5, the proof of Theorem 1.9(a) uses d₃ ≤ γ_u ≤ Γ₃λ₁ < Γ₃λ and then Proposition 6.8 directly.
+- *Line 222, §1.9.* The hint is now quoted as "Neumann series plus Bohr–Favard above |k|β₀ = 3; on the band, the classes k ≡ 0, 2 (mod 4), Poisson summation and the Carlson inequality".
+  - This is the constructor's one-line strategy, word for word, from item 3 of `constructor_E.md`, except that the quotation stops before the formula for Carlson's inequality.
+  - `blind_reconstruction_E2.md` confirms that it was given "the constructor's one-line strategy".
+- *Line 1594, Remark 7.6(iii).* The shorter quotation is replaced by "which was given the one-line strategy of the write-up as a hint". This is consistent with §1.9.
+
+**(c) Nothing else changed.**
+- The remaining differences in `main.tex` are exactly the three lines above.
+- In the paper folder, `2d735da3..ebe367cb` changes only `main.tex`, `STATUS.md`, the two v5 audit reports and the two audit-code folders. The new section "Version 5, revision 1" in `STATUS.md` describes the revision accurately.
+- `code/` is unchanged.
+- Apart from this report, the working tree differs from `ebe367cb` only in the held-back `main.pdf`.
+
+**(d) The build is clean and matches the working-tree PDF.**
+- I ran `build_v5.sh /tmp/a2v5_conf/build` on revision 1. All four `pdflatex` passes exit with status 0.
+- The log has 0 errors, 0 warnings, 0 undefined references, 0 overfull and 0 underfull boxes, and 0 rerun requests. The PDF has no "??".
+- The PDF has 46 pages and the Author field "Curated by Paata Ivanisvili". The acknowledgment occurs once in `main.tex` and once in the PDF text.
+- Its `pdftotext` output, both plain and `-layout`, is identical to that of the working-tree `main.pdf`.
+- With `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1` the build is byte-identical to the working-tree `main.pdf` (md5 `1b1ebb3a…`). This epoch is the PDF's own date, `D:20261209044000Z`. It replaces, for revision 1, the epoch given in item 7 of "For the coordinator".
