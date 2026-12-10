@@ -1,0 +1,11 @@
+L=1.0, L*l=1.05: bound (1/L)cot(pi/(2Ll)) = 0.07494; min over 120 configurations of lambda_min/bound = 7.9181
+L=1.0, L*l=1.5: bound (1/L)cot(pi/(2Ll)) = 0.57735; min over 120 configurations of lambda_min/bound = 1.4575
+L=1.0, L*l=3.0: bound (1/L)cot(pi/(2Ll)) = 1.73205; min over 120 configurations of lambda_min/bound = 1.3963
+L=2.5, L*l=1.05: bound (1/L)cot(pi/(2Ll)) = 0.02998; min over 120 configurations of lambda_min/bound = 7.8612
+L=2.5, L*l=1.5: bound (1/L)cot(pi/(2Ll)) = 0.23094; min over 120 configurations of lambda_min/bound = 1.4583
+L=2.5, L*l=3.0: bound (1/L)cot(pi/(2Ll)) = 0.69282; min over 120 configurations of lambda_min/bound = 1.3915
+worst ratio lambda_min / bound = 1.3915 (>= 1 confirms the cosine-weight Ingham bound)
+homogeneity: L lambda_min(L, l) / lambda_min(1, L l) = 1.0
+below the threshold (L l < 1, equally spaced frequencies 0, L, ..., M L): lambda_min -> 0
+   L*l=0.5: M=5: 4.56e-04, M=20: 2.96e-15, M=80: -6.08e-16, M=320: -1.42e-15
+   L*l=0.9: M=5: 4.53e-01, M=20: 1.42e-02, M=80: 1.97e-10, M=320: -1.57e-15

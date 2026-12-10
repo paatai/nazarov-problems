@@ -1,0 +1,27 @@
+(1) Lemma R: min over 300 random tests of (LHS - RHS) = 3.5136e+00  (>= 0 up to discretisation)
+    tightness case: LHS = 6.061755, RHS = 6.061755
+(2a) Gaussian f = e^{-pi x^2} (threshold case B = B' = pi, p = 2): G(z) = e^{-pi z}, equality expected
+   y0=0.5, R=    50: R_- part   -2.0526 (vs -y0 log R =   -1.9560), ray part    2.0526, arc  -0.0000, total -1.09e-16 = log|G(z0)| = 0
+   y0=0.5, R=  3200: R_- part   -4.1320 (vs -y0 log R =   -4.0355), ray part    4.1320, arc   0.0000, total +1.86e-14 = log|G(z0)| = 0
+   y0=3.0, R=    50: R_- part   -6.9483 (vs -y0 log R =  -11.7361), ray part    6.9483, arc   0.0000, total +8.99e-17 = log|G(z0)| = 0
+   y0=3.0, R=  3200: R_- part  -19.4169 (vs -y0 log R =  -24.2127), ray part   19.4169, arc  -0.0000, total -2.52e-15 = log|G(z0)| = 0
+(2b) Poisson-Jensen chain, p = q = 2, F = e^{-pi zeta^2}(1 + e^{-10 pi zeta - 25 pi}) (bump at -5, zeros inside):
+    pieces are integrated in the original variable: zeta = -s on R_-, zeta = -i tau on the ray, arc |zeta| = sqrt R
+   y0=  0.5 R=    50: log|G(z0)|=   0.00000 <=    1.53151  gap= 1.53151 [R_- part    -1.448, ray part     2.053, arc    0.927]
+   y0=  0.5 R=   400: log|G(z0)|=   0.00000 <=    1.93820  gap= 1.93820 [R_- part    -1.696, ray part     3.092, arc    0.542]
+   y0=  0.5 R=  3200: log|G(z0)|=   0.00000 <=    1.99241  gap= 1.99241 [R_- part    -2.360, ray part     4.132, arc    0.220]
+   y0=  2.0 R=    50: log|G(z0)|=   0.00000 <=    6.07661  gap= 6.07661 [R_- part    -3.071, ray part     5.440, arc    3.708]
+   y0=  2.0 R=   400: log|G(z0)|=   0.00000 <=    7.70299  gap= 7.70299 [R_- part    -4.063, ray part     9.597, arc    2.169]
+   y0=  2.0 R=  3200: log|G(z0)|=   0.00000 <=    7.91982  gap= 7.91982 [R_- part    -6.716, ray part    13.756, arc    0.880]
+   y0= 10.0 R=    50: log|G(z0)|=   0.00011 <=   26.61630  gap=26.61619 [R_- part    -3.122, ray part    11.388, arc   18.350]
+   y0= 10.0 R=   400: log|G(z0)|=   0.00011 <=   34.69809  gap=34.69799 [R_- part    -8.040, ray part    31.893, arc   10.845]
+   y0= 10.0 R=  3200: log|G(z0)|=   0.00011 <=   35.78199  gap=35.78188 [R_- part   -21.303, ray part    52.683, arc    4.402]
+(3) spread-out bumps, p = 2, f = e^{-pi x^2} sum_k a_k e^{2 pi i xi_k x} (so B = pi):
+    B'_eff(window) = coefficient of t^2 in a fit of -log g*(t) on the window; the majorant definition is asymptotic
+   one bump at 0         : t in (6, 12): B'=3.1416, t in (100, 200): B'=3.1416, t in (300, 450): B'=3.1416
+   one bump at -40       : t in (6, 12): B'=0.7854, t in (100, 200): B'=3.1416, t in (300, 450): B'=3.1416
+   bumps at 0 and -40    : t in (6, 12): B'=0.3491, t in (100, 200): B'=3.1416, t in (300, 450): B'=3.1416
+   bumps at -2^k, a_k=e^(-pi 4^k): pointwise -log|hat f(-s)|/s^2 at s=2^(k+1): 1.5708, 1.5708, 1.5708, 1.5708, 1.5708, 1.5708  (-> pi/2)
+   bumps at -2^k, a_k=e^(-pi 4^k): t in (5,10): distributional B'_eff=2.1746, sqrt(B B'_eff)=2.6138 < pi
+   bumps at -2^k, a_k=e^(-pi 4^k): t in (20,40): distributional B'_eff=2.1764, sqrt(B B'_eff)=2.6148 < pi
+   bumps at -2^k, a_k=e^(-pi 4^k): t in (80,160): distributional B'_eff=2.1765, sqrt(B B'_eff)=2.6149 < pi

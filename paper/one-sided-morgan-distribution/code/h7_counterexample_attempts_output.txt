@@ -1,0 +1,16 @@
+(a) critical examples (B = B' = pi pointwise on R_-, hence also in distribution):
+   y=0.5,X=0 : |fhat(quadrature) - closed form| <= 3.5e-15; sup_(x<0)|f|/gamma = 0.4559, sup_(xi<0)|fhat|/gamma = 1.0000 (<= 1)
+   y=0,X=1.3 : |fhat(quadrature) - closed form| <= 1.2e-16; sup_(x<0)|f|/gamma = 1.0000, sup_(xi<0)|fhat|/gamma = 0.0049 (<= 1)
+   y=2,X=3   : |fhat(quadrature) - closed form| <= 2.2e-14; sup_(x<0)|f|/gamma = 0.0000, sup_(xi<0)|fhat|/gamma = 0.0000 (<= 1)
+   two atoms : |fhat(quadrature) - closed form| <= 8.4e-16; sup_(x<0)|f|/gamma = 1.0000, sup_(xi<0)|fhat|/gamma = 1.0000 (<= 2)
+(b) spread-out frequency bumps, X_j = 12, 50, 200, delta = 0.3:
+   B'_eff(t) at t = 4, 20, 80, 400, 3000: [0.1306, 0.0667, 0.091, 0.7854, 2.7367] (pi/49 = 0.0641 while all three bumps are outside; -> pi = 3.1416)
+   log-integral L(U) for U = 1e2..1e10: [3.802, 4.444, 5.462, 9.186, 13.696]; slopes [0.1392, 0.221, 0.8087, 0.9793] (-> 1); deficit vs Gaussian [0.303, 4.267, 7.854, 8.735, 8.83] (bounded: between the single-bump value 4 and 3 x 4)
+   Theorem M needs B B' > pi^2 with (H2) at a fixed B': here B = pi and every admissible B' is < pi -> not applicable; the log-integral sits exactly at the threshold slope 1 -> no contradiction.
+(c) infinitely many temporarily far bumps: amplitudes gamma(X_j/2) at -X_j, X_j = 2^j:
+   over levels T in [4, 1000] (exceptional set at level exp(-pi T^2)): max measure/T = 2.236, far end/T in [1.868, 2.236], number of separate far components per level <= 1
+   => Gaussian distribution majorant with B' about pi/5.00; bumps escape to -infinity (X_j = 2^j), one at a time, always within 2.24 T of the origin, i.e. K-localized with K about 2.24.
+(d) a fixed far time atom is absorbed: f = gamma(x) + gamma(x + 10), fhat = gamma(xi)(1 + e^{20 pi i xi}):
+   sup_(x<0) |f|/gamma = 7.504e+272 (no pointwise Gaussian bound with B = pi); sup_(xi<0)|fhat|/gamma = 2 (pointwise B' = pi)
+   time-side B_eff(t) at t = 4, 20, 80, 400, 3000: [0.3491, 0.7854, 2.4053, 2.9865, 3.1207] -> pi: (H2)-type majorant on the time side with every B < pi, so sqrt(B B') can be any number < pi although
+   the configuration has a far atom (Remark 4.4 claims sqrt(BB') <= pi/2 for this); exceptional sets lie in [-t, 0] for large t (K = 1 localized), consistent with (LOC).

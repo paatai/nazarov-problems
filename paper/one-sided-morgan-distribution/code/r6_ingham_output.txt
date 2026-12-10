@@ -1,0 +1,14 @@
+== R6: exact minimum of int_J |q|^2 vs Ingham-type bound (1/L) cot(pi/(2 L |J|)) ==
+  L|J|=1.05: bound=0.07494; min over random tests of (exact min)/bound = 13.0892; lattice s_j=jL, n=24: exact min=1.03635
+  L|J|=1.20: bound=0.26795; min over random tests of (exact min)/bound = 4.2393; lattice s_j=jL, n=24: exact min=1.14987
+  L|J|=1.50: bound=0.57735; min over random tests of (exact min)/bound = 2.4453; lattice s_j=jL, n=24: exact min=1.41561
+  L|J|=2.00: bound=1.00000; min over random tests of (exact min)/bound = 1.9520; lattice s_j=jL, n=24: exact min=2.00000
+  L|J|=4.00: bound=2.41421; min over random tests of (exact min)/bound = 1.6472; lattice s_j=jL, n=24: exact min=4.00000
+== below the threshold L|J|<1 the obstruction disappears (lattice frequencies) ==
+  L|J|=0.95: exact min for n=4,8,16,24: 9.38e-01, 9.24e-01, 8.89e-01, 8.50e-01
+  L|J|=0.8: exact min for n=4,8,16,24: 6.00e-01, 4.13e-01, 1.88e-01, 8.47e-02
+  L|J|=0.5: exact min for n=4,8,16,24: 4.18e-02, 2.68e-03, 1.06e-05, 4.17e-08
+== scaling: q == 1 has int_J |q|^2 = |J| -> 0 while L|J| stays fixed ==
+  |J|=1.0, L=2.0, L|J|=2: int_J |1|^2 = 1.0;  normalized bound c0(2) * |J| = 0.5000
+  |J|=0.1, L=20.0, L|J|=2: int_J |1|^2 = 0.1;  normalized bound c0(2) * |J| = 0.0500
+  |J|=0.01, L=200.0, L|J|=2: int_J |1|^2 = 0.01;  normalized bound c0(2) * |J| = 0.0050

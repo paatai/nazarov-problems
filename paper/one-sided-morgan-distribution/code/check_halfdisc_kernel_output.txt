@@ -1,0 +1,10 @@
+U=2.0: one          integral=1.0  exact=1.0
+U=2.0: Re w^3       integral=0.0  exact=0.0
+U=2.0: Im w^2       integral=0.0  exact=0.0
+U=2.0: log|w+2i|    integral=1.09861228866811  exact=1.09861228866811
+U=2.0: Re 1/(w+3i)  integral=7.3468396926393e-40  exact=0.0
+U=7.5: one          integral=1.0  exact=1.0
+U=7.5: Re w^3       integral=0.0  exact=0.0
+U=7.5: Im w^2       integral=0.0  exact=0.0
+U=7.5: log|w+2i|    integral=1.09861228866811  exact=1.09861228866811
+U=7.5: Re 1/(w+3i)  integral=-2.57139389242375e-39  exact=0.0

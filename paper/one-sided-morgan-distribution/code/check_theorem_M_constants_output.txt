@@ -1,0 +1,21 @@
+1. Lemma 2.3
+   max relative error: 1.5557555244072319e-12
+   b2(2) - pi = -8.881784197001252e-16 ; b2(3) - b2(3/2) = 4.440892098500626e-16
+2. Step 6 kernel bounds and the lower-bound integral
+   q=1.2 U=1e+02: dominated=True monotone=True integral=0.8502 >= bound=0.4308: True; (q/pi)log R=1.4659
+   q=1.2 U=1e+04: dominated=True monotone=True integral=2.2996 >= bound=1.8967: True; (q/pi)log R=2.9317
+   q=1.2 U=1e+08: dominated=True monotone=True integral=5.2310 >= bound=4.8284: True; (q/pi)log R=5.8635
+   q=2.0 U=1e+02: dominated=True monotone=True integral=0.4979 >= bound=-0.4078: True; (q/pi)log R=1.4659
+   q=2.0 U=1e+04: dominated=True monotone=True integral=1.8173 >= bound=1.0581: True; (q/pi)log R=2.9317
+   q=2.0 U=1e+08: dominated=True monotone=True integral=4.7323 >= bound=3.9898: True; (q/pi)log R=5.8635
+   q=3.5 U=1e+02: dominated=True monotone=True integral=0.1148 >= bound=-2.5292: True; (q/pi)log R=1.4659
+   q=3.5 U=1e+04: dominated=True monotone=True integral=0.8895 >= bound=-1.0634: True; (q/pi)log R=2.9317
+   q=3.5 U=1e+08: dominated=True monotone=True integral=3.5345 >= bound=1.8684: True; (q/pi)log R=5.8635
+3. Gaussian ray term: pi*int_0^U u k_U(u) du - (log U - 1/2)
+   U=1e+01: 7.46e-03
+   U=1e+03: 7.50e-07
+   U=1e+06: 7.73e-13
+4. Lemma R on random instances
+   min (lhs - rhs) over 200 trials: 25.50850959905943 (must be >= 0)
+5. Example 3.3 frequency-side majorant, uniform in X
+   max measure / (3 sqrt(log(2/s)/pi)): 0.9753 (must be <= 1)

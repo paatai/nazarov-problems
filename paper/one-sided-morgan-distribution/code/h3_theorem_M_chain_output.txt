@@ -1,0 +1,47 @@
+Theorem M chain, p = q = 2, gamma = pi/2
+case (a): ||f||_2^2 = 0.707107
+   eps=0.01  U=10       (J): lhs= 0.044743 rhs= 0.044743 gap= 4.57e-14 | (2.2): L=1.8099 <= R=2.7940 [True] | ray=1.8378 arc+=1.0009 neg+=0.0000 [4c: True]
+   eps=0.01  U=100      (J): lhs= 0.044743 rhs= 0.044743 gap= 4.51e-14 | (2.2): L=4.1051 <= R=5.1031 [True] | ray=4.1445 arc+=1.0034 neg+=0.0000 [4c: True]
+   eps=0.01  U=1000     (J): lhs= 0.044743 rhs= 0.044743 gap= 4.50e-14 | (2.2): L=6.4076 <= R=7.4070 [True] | ray=6.4507 arc+=1.0011 neg+=0.0000 [4c: True]
+   eps=0.01  U=10000    (J): lhs= 0.044743 rhs= 0.044743 gap= 4.32e-14 | (2.2): L=8.7102 <= R=9.7100 [True] | ray=8.7544 arc+=1.0003 neg+=0.0000 [4c: True]
+   eps=0.1   U=10       (J): lhs= 0.475704 rhs= 0.475704 gap= 0.00e+00 | (2.2): L=1.7964 <= R=2.7268 [True] | ray=2.0998 arc+=1.1026 neg+=0.0000 [4c: True]
+   eps=0.1   U=100      (J): lhs= 0.475704 rhs= 0.475704 gap=-7.22e-16 | (2.2): L=4.0898 <= R=5.0708 [True] | ray=4.5117 arc+=1.0348 neg+=0.0000 [4c: True]
+   eps=0.1   U=1000     (J): lhs= 0.475704 rhs= 0.475704 gap= 2.22e-16 | (2.2): L=6.3921 <= R=7.3862 [True] | ray=6.8509 arc+=1.0109 neg+=0.0000 [4c: True]
+   eps=0.1   U=10000    (J): lhs= 0.475704 rhs= 0.475704 gap= 9.99e-16 | (2.2): L=8.6947 <= R=9.6928 [True] | ray=9.1650 arc+=1.0035 neg+=0.0000 [4c: True]
+   eps=1.0   U=10       (J): lhs= 7.584476 rhs= 7.584476 gap= 1.78e-15 | (2.2): L=0.8724 <= R=1.3092 [True] | ray=5.9421 arc+=2.5177 neg+=0.4338 [4c: True]
+   eps=1.0   U=100      (J): lhs= 7.584476 rhs= 7.584476 gap=-4.44e-15 | (2.2): L=2.9932 <= R=3.8059 [True] | ray=9.5656 arc+=1.3860 neg+=0.4388 [4c: True]
+   eps=1.0   U=1000     (J): lhs= 7.584476 rhs= 7.584476 gap= 2.66e-15 | (2.2): L=5.2778 <= R=6.2182 [True] | ray=12.2508 arc+=1.1131 neg+=0.4388 [4c: True]
+   eps=1.0   U=10000    (J): lhs= 7.584476 rhs= 7.584476 gap= 8.88e-16 | (2.2): L=7.5786 <= R=8.5597 [True] | ray=14.6705 arc+=1.0349 neg+=0.4388 [4c: True]
+case (b): ||f||_2^2 = 1.205648
+   eps=0.01  U=10       (J): lhs=-0.006132 rhs= 1.808111 gap= 1.81e+00 | (2.2): L=0.8285 <= R=2.8600 [True] | ray=1.8498 arc+=1.0010 neg+=0.0031 [4c: True]
+   eps=0.01  U=100      (J): lhs=-0.006132 rhs= 4.103594 gap= 4.11e+00 | (2.2): L=1.0290 <= R=5.1693 [True] | ray=4.1567 arc+=1.0034 neg+=0.0031 [4c: True]
+   eps=0.01  U=1000     (J): lhs=-0.006132 rhs= 6.407270 gap= 6.41e+00 | (2.2): L=1.0560 <= R=7.4732 [True] | ray=6.4628 arc+=1.0011 neg+=0.0031 [4c: True]
+   eps=0.01  U=10000    (J): lhs=-0.006132 rhs= 8.710259 gap= 8.72e+00 | (2.2): L=1.0593 <= R=9.7762 [True] | ray=8.7666 arc+=1.0003 neg+=0.0031 [4c: True]
+   eps=0.1   U=10       (J): lhs= 0.456585 rhs= 2.136854 gap= 1.68e+00 | (2.2): L=0.8646 <= R=2.7566 [True] | ray=2.1079 arc+=1.1026 neg+=0.0027 [4c: True]
+   eps=0.1   U=100      (J): lhs= 0.456585 rhs= 4.461172 gap= 4.00e+00 | (2.2): L=1.0660 <= R=5.1008 [True] | ray=4.5199 arc+=1.0348 neg+=0.0027 [4c: True]
+   eps=0.1   U=1000     (J): lhs= 0.456585 rhs= 6.775910 gap= 6.32e+00 | (2.2): L=1.0930 <= R=7.4161 [True] | ray=6.8590 arc+=1.0109 neg+=0.0027 [4c: True]
+   eps=0.1   U=10000    (J): lhs= 0.456585 rhs= 9.082538 gap= 8.63e+00 | (2.2): L=1.0963 <= R=9.7227 [True] | ray=9.1732 arc+=1.0035 neg+=0.0027 [4c: True]
+   eps=1.0   U=10       (J): lhs= 7.584474 rhs= 8.309339 gap= 7.25e-01 | (2.2): L=0.4632 <= R=1.3111 [True] | ray=5.9422 arc+=2.5177 neg+=0.4357 [4c: True]
+   eps=1.0   U=100      (J): lhs= 7.584474 rhs= 10.704361 gap= 3.12e+00 | (2.2): L=0.6615 <= R=3.8079 [True] | ray=9.5656 arc+=1.3860 neg+=0.4407 [4c: True]
+   eps=1.0   U=1000     (J): lhs= 7.584474 rhs= 13.112481 gap= 5.53e+00 | (2.2): L=0.6885 <= R=6.2201 [True] | ray=12.2508 arc+=1.1131 neg+=0.4407 [4c: True]
+   eps=1.0   U=10000    (J): lhs= 7.584474 rhs= 15.453839 gap= 7.87e+00 | (2.2): L=0.6918 <= R=8.5616 [True] | ray=14.6705 arc+=1.0349 neg+=0.4407 [4c: True]
+case (c): ||f||_2^2 = 0.770746
+   eps=0.01  U=10       (J): lhs= 0.044743 rhs= 0.069630 gap= 2.49e-02 | (2.2): L=1.8094 <= R=2.7940 [True] | ray=1.8378 arc+=1.0009 neg+=0.0000 [4c: True] | zeros in D_U^+: 5, Green sum=0.024887
+   eps=0.01  U=100      (J): lhs= 0.044743 rhs= 3.306239 gap= 3.26e+00 | (2.2): L=2.6328 <= R=5.9328 [True] | ray=4.1445 arc+=1.8330 neg+=0.0000 [4c: True] | zeros in D_U^+: 57, Green sum=3.261496
+   eps=0.01  U=1000     (J): lhs= 0.044743 rhs= 3.928011 gap= 3.88e+00 | (2.2): L=3.3912 <= R=7.7544 [True] | ray=6.4507 arc+=1.3485 neg+=0.0000 [4c: True] | zeros in D_U^+: 189, Green sum=3.883268
+   eps=0.01  U=10000    (J): lhs= 0.044743 rhs= 3.993170 gap= 3.95e+00 | (2.2): L=5.0672 <= R=9.8228 [True] | ray=8.7544 arc+=1.1131 neg+=0.0000 [4c: True] | zeros in D_U^+: 600, Green sum=3.948427
+   eps=0.1   U=10       (J): lhs= 0.475704 rhs= 0.500972 gap= 2.53e-02 | (2.2): L=1.7962 <= R=2.7268 [True] | ray=2.0998 arc+=1.1026 neg+=0.0000 [4c: True] | zeros in D_U^+: 5, Green sum=0.025267
+   eps=0.1   U=100      (J): lhs= 0.475704 rhs= 3.735367 gap= 3.26e+00 | (2.2): L=2.6194 <= R=5.9155 [True] | ray=4.5117 arc+=1.8795 neg+=0.0000 [4c: True] | zeros in D_U^+: 57, Green sum=3.259663
+   eps=0.1   U=1000     (J): lhs= 0.475704 rhs= 4.357121 gap= 3.88e+00 | (2.2): L=3.3775 <= R=7.7356 [True] | ray=6.8509 arc+=1.3604 neg+=0.0000 [4c: True] | zeros in D_U^+: 188, Green sum=3.881417
+   eps=0.1   U=10000    (J): lhs= 0.475704 rhs= 4.422280 gap= 3.95e+00 | (2.2): L=5.0536 <= R=9.8058 [True] | ray=9.1650 arc+=1.1164 neg+=0.0000 [4c: True] | zeros in D_U^+: 599, Green sum=3.946576
+   eps=1.0   U=10       (J): lhs= 7.584476 rhs= 7.609522 gap= 2.50e-02 | (2.2): L=0.8719 <= R=1.3092 [True] | ray=5.9421 arc+=2.5177 neg+=0.4338 [4c: True] | zeros in D_U^+: 5, Green sum=0.025047
+   eps=1.0   U=100      (J): lhs= 7.584476 rhs= 10.846023 gap= 3.26e+00 | (2.2): L=1.5262 <= R=4.8073 [True] | ray=9.5656 arc+=2.3821 neg+=0.4441 [4c: True] | zeros in D_U^+: 57, Green sum=3.261547
+   eps=1.0   U=1000     (J): lhs= 7.584476 rhs= 11.467786 gap= 3.88e+00 | (2.2): L=2.2674 <= R=6.5938 [True] | ray=12.2508 arc+=1.4825 neg+=0.4449 [4c: True] | zeros in D_U^+: 189, Green sum=3.883311
+   eps=1.0   U=10000    (J): lhs= 7.584476 rhs= 11.532945 gap= 3.95e+00 | (2.2): L=3.9417 <= R=8.6809 [True] | ray=14.6705 arc+=1.1500 neg+=0.4449 [4c: True] | zeros in D_U^+: 600, Green sum=3.948469
+eps -> 0: L(U) = int_{-U}^0 log^-|fhat(-sqrt|u|)| k_U du, slope in log U (Theorem M needs B'/pi; ray slope c/pi = 1)
+   f-case a   : L = [4.1052, 8.7103, 13.3155, 17.9207]  slopes = [1.0, 1.0, 1.0]
+   f-case b   : L = [1.0252, 1.0555, 1.0559, 1.0559]  slopes = [0.0066, 0.0001, 0.0]
+   f-case c6  : L = [2.6329, 5.0673, 9.3917, 13.9681]  slopes = [0.5286, 0.939, 0.9938]
+   f-case c20 : L = [4.1052, 5.7009, 9.4252, 13.9352]  slopes = [0.3465, 0.8087, 0.9793]
+   (c6, c20: the far bump costs only a bounded amount (about 4, for every X); the slope stays 1 although the
+    X-uniform distributional constant of Example 3.3 is only pi/9: the proof uses a log-integral, not (H2) itself)

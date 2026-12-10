@@ -1,0 +1,772 @@
+\documentclass{amsart}
+\usepackage[T2A,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian,english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={A sharp one-sided Morgan theorem with one condition in distribution},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{thmM}{Theorem M}
+\newtheorem*{lemR}{Lemma R}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{LOC}{Statement (LOC)}
+\newtheorem*{LOCp}{Statement (LOC$'$)}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+% the T2A font encoding predefines \C
+\renewcommand{\C}{\mathbb{C}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Rm}{{\mathbb{R}_-}}
+\newcommand{\Cp}{{\mathbb{C}_+}}
+\newcommand{\Cm}{{\mathbb{C}_-}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\chi}
+\newcommand{\auditonly}{\textup{(\textdagger)}}
+\newcommand{\blindonly}{\textup{($\ast$)}}
+\newcommand{\newinpaper}{\textup{(\textdaggerdbl)}}
+\newcommand{\heur}{\textup{[heuristic]}}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\raggedbottom
+
+\begin{document}
+
+\title[One-sided Morgan theorem with one condition in distribution]{A sharp one-sided Morgan theorem with one condition in distribution}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A38; Secondary 30D15, 30H10, 42A05}
+\keywords{Uncertainty principle, Morgan's theorem, one-sided decay, decay in distribution, decreasing rearrangement, Jensen's inequality, Carleman's formula, Hardy space}
+
+\begin{abstract}
+Nazarov asked whether $f\in L^2(\mathbb R)$ must vanish when both $|f|$ and $|\hat f|$ are small \emph{in distribution} on the half-line $(-\infty,0)$ only, for instance when they are majorized in distribution there by $e^{-Bt^p}$ and $e^{-B't^{p'}}$ with $B^{1/p}B'^{1/p'}$ large. This doubly distributional question remains open; this paper gives a partial answer. We prove that it suffices that one of the two conditions holds in distribution and the other one pointwise or as an $L^1$ tail: if $|f(x)|\le Ce^{-B|x|^p}$ for $x<0$ and $C_0e^{-B't^{p'}}$ majorizes $|\hat f|$ in distribution on $(-\infty,0)$, then $f\equiv0$ as soon as $B^{1/p}B'^{1/p'}>b_2(p)=2\pi\sin(\pi/p')/(p^{1/p}p'^{1/p'})$, which is Morgan's one-sided constant. The same holds with $f$ and $\hat f$ exchanged, and the constant is sharp, also at the threshold. The proof replaces the Phragm\'en--Lindel\"of argument by Jensen's inequality in a half-disc pulled back to the sector of opening $\pi/p'$ next to $(-\infty,0)$; a rearrangement lemma shows that in this inequality a distributional bound enters with the same leading coefficient as a pointwise one. With the constant of the half-plane instead of $b_2(p)$, the result follows from an integral uniqueness theorem of Dzhrbashyan (1957) and the same lemma. As consequences we obtain the doubly distributional statement when the exceptional sets of one side stay within distance $Kt$ of finitely many points, with the constant $Kb_2(p)$, and an order-level version. We also show that in the exponential form of the question, with tails $e^{-Cab}$ of $|f|^2$ and $|\hat f|^2$ outside sets of measure $a$ and $b$ in $(-\infty,0)$, every admissible constant $C$ exceeds $2\pi$; we also treat the degenerate cases, give a single-scale quantitative one-sided Amrein--Berthier construction and explain why it does not close, and isolate a localization lemma that would settle the Morgan form of the problem.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{sec:question}
+We use $\hat f(\xi)=\int_\R f(x)e^{-2\pi i x\xi}\,dx$, write $|\cdot|$ for Lebesgue measure, $\Rm=(-\infty,0)$, $\Cp=\{\im z>0\}$, $\Cm=\{\im z<0\}$, and $p'=p/(p-1)$ for $1<p<\infty$. Throughout,
+\[
+b_2(p)=\frac{2\pi}{p^{1/p}p'^{1/p'}}\sin\frac{\pi}{p'},\qquad\text{so that } b_2(2)=\pi\text{ and } b_2(p)=b_2(p').
+\]
+In \cite{N92} Nazarov proved a uniqueness theorem for pairs $f,\hat f$ that are small in distribution on the whole line and compared it with Morgan's theorem. The passage on p.~121 of the Russian original reads:
+\begin{quote}
+\begin{otherlanguage}{russian}
+Последний результат интересно сравнить с теоремой Моргана ([6], 1934~г.), утверждающей, что из условий $|f(x)|=O(e^{-B|x|^p})$ $|\hat f(x)|=O(e^{-B'|x|^{p'}})$ $(x\to\pm\infty)$ следует, что $f\equiv0$, если только $B^{1/p}B'^{1/p'}>a(p)=\frac{2\pi}{p^{1/p}p'^{1/p'}}\bigl|\cos\frac{\pi p'}{2}\bigr|^{1/p'}$ $(p\ge2,\ p'=\frac{p}{p-1})$, причем постоянная $a(p)$ неулучшаема. Заключение теоремы Моргана остается справедливым, если ограничиться быстрым убыванием $f$ и $\hat f$ лишь на левой полуоси $\R_-$ (константу $a(p)$ в этом случае надо заменить на $b(p)=\frac{2\pi}{p^{1/p}p'^{1/p'}}\sin\frac{\pi}{p'}$). Хорошего аналога для убывания по распределению здесь получить не удается. Я могу доказать лишь, что носители функций $f$ и $\hat f$ не могут одновременно пересекаться с $\R_-$ по множеству конечной меры. Верно также некоторое промежуточное утверждение: $\hat f$ не может убывать по распределению как $e^{-\varepsilon x^q}$ на левой полуоси, если $f\not\equiv0$ убывает по распределению как $e^{-\varepsilon x^p}$ на всей оси и $\frac1p+\frac1q<1$.
+\end{otherlanguage}
+\end{quote}
+In translation: ``It is interesting to compare the last result with Morgan's theorem ([6], 1934), which asserts that the conditions $|f(x)|=O(e^{-B|x|^p})$, $|\hat f(x)|=O(e^{-B'|x|^{p'}})$ $(x\to\pm\infty)$ imply $f\equiv0$ provided $B^{1/p}B'^{1/p'}>a(p)=\ldots$ $(p\ge2)$, and the constant $a(p)$ is unimprovable. The conclusion of Morgan's theorem remains valid if one restricts oneself to fast decay of $f$ and $\hat f$ only on the left half-line $\R_-$ (in this case the constant $a(p)$ must be replaced by $b(p)=\ldots$). \emph{A good analogue for decay in distribution cannot be obtained here. I can only prove that the supports of the functions $f$ and $\hat f$ cannot both intersect $\R_-$ in a set of finite measure. A certain intermediate statement is also true: $\hat f$ cannot decay in distribution like $e^{-\eps x^q}$ on the left half-line if $f\not\equiv0$ decays in distribution like $e^{-\eps x^p}$ on the whole line and $\frac1p+\frac1q<1$.}'' Here [6] is Morgan's paper \cite{Mor}, ``the last result'' is the two-sided uniqueness theorem for decay in distribution, and $b(p)$ is our $b_2(p)$.
+
+Nazarov returned to the question in \cite{N93}. Quotations from \cite{N93} are taken from the English file described in the bibliography, and ``l.''\ refers to its line numbers; ``\S4'' and ``\S5'' in that file are \S2.4 and \S2.5 of the printed paper. In the introduction to Chapter~2 (l.~1689--1693) he writes: ``In Theorems 2.4 and 2.6 we try to treat the case where we have some information about `smallness' of $|f|$ and $|\hat f|$ not on the whole real line $\R$ but only on one of its half-lines, say, $\R_-$ (though we do not succeed very much).'' At the end of \S2.3 (l.~2339--2344 and 2374--2378):
+\begin{quote}
+``Comparing the statements of the Morgan theorem and Theorem 2.3, it is quite natural to ask the following question: What happens if the condition of fast distribution decrease is one-sided (i.e., it holds only on one of the semiaxis)? All I know about that is presented in \S4 and \S5. \ldots\ If the condition of fast decrease is one-sided for both $f$ and $\hat f$, we know much less: in \S5 it will be shown only that the intersections of $\R_-$ with the supports of $f$ and $\hat f$ cannot have finite measure simultaneously.''
+\end{quote}
+\begin{sloppypar}\noindent The notion of smallness is defined in \cite[\S2.2, l.~2100--2111]{N93}: ``We say that a decreasing function $\Phi\colon(0,+\infty)\to[0,+\infty]$ majorizes $|f|$ in distribution if $\mu\{t\in\R:|f(t)|>y\}\le\mu\{t\in(0,+\infty):\Phi(t)>y\}$ for all $y>0$. This condition is equivalent to the inequality $\mu\{t\in\R:|f(t)|>\Phi(y)\}\le y$ for all $y>0$.''
+\end{sloppypar}
+
+\subsection{The problem}\label{sec:problem}
+Only large values of the parameter matter, and only the half-line $\Rm$ is used, so we work with the following one-sided, asymptotic form of the definition.
+
+\begin{definition}\label{def:maj}
+Let $g$ be measurable on $\R$ and let $\Phi\colon(0,\infty)\to[0,\infty)$ be non-increasing. We say that $\Phi$ \emph{majorizes $|g|$ in distribution on $\Rm$} if there is $t_0>0$ with
+\begin{equation}\label{eq:maj}
+|\{x<0:\ |g(x)|>\Phi(t)\}|\le t\qquad\text{for all }t\ge t_0 .
+\end{equation}
+The sets on the left are the \emph{exceptional sets} of $(g,\Phi)$.
+\end{definition}
+
+Let $g^*$ be the decreasing rearrangement of $g\one_{\Rm}$ on $(0,\infty)$. Then \eqref{eq:maj} is equivalent to $g^*(t)\le\Phi(t)$ for $t\ge t_0$ (Section~\ref{sec:rearr}), so $g^*$ is the smallest majorant. For $f\in L^2(\R)$ put
+\[
+\alpha(a)=\int_a^\infty (f^*)^2,\qquad \beta(b)=\int_b^\infty(\hat f^{\,*})^2 ,
+\]
+where $f^*$ and $\hat f^{\,*}$ are the rearrangements of $f\one_{\Rm}$ and $\hat f\one_{\Rm}$. Equivalently, $\alpha(a)=\min\{\int_{\Rm\setminus E}|f|^2:\ E\subset\Rm,\ |E|\le a\}$, and similarly for $\beta$.
+
+\begin{problem}[Nazarov's question N130, in the form of the problem sheet]\label{prob:main}
+\leavevmode
+\begin{enumerate}
+\item[(a)] Is there an absolute constant $C$ such that $\liminf_{a,b\to\infty}e^{Cab}(\alpha(a)+\beta(b))=0$ implies $f\equiv0$?
+\item[(b)] \textup{(Morgan form.)} Is there $K(p)$ such that, if $C_0e^{-Bt^p}$ and $C_0e^{-B't^{p'}}$ majorize $|f|$ and $|\hat f|$ in distribution on $\Rm$ and $B^{1/p}B'^{1/p'}>K(p)$, then $f\equiv0$?
+\item[(c)] \textup{(Order level.)} If $C_0e^{-\eps t^p}$ and $C_0e^{-\eps t^s}$ majorize $|f|$ and $|\hat f|$ in distribution on $\Rm$ and $\frac1p+\frac1s<1$, must $f\equiv0$?
+\end{enumerate}
+\end{problem}
+As in the two-sided case \cite[after Corollary~2.3]{N93}, a positive answer to (a) with a constant $C$ gives (b) with $K(p)=C/2$, and (b) gives (c) (Proposition~\ref{prop:constants}). \textbf{Questions (a), (b), (c) remain open; we do not answer them.}
+
+\subsection{Known results}\label{sec:known}
+\emph{Two-sided decay in distribution.} If $\Phi,\Psi$ majorize $|f|,|\hat f|$ in distribution on all of $\R$, then $\int_a^\infty\Phi^2+\int_b^\infty\Psi^2\ge\frac1{130}e^{-66ab}\|f\|_2^2$ \cite[Theorem~2.2, Corollary~2.3]{N93}. Hence such majorants cannot decay like $e^{-Bt^p}$ and $e^{-B't^{p'}}$ with $B^{1/p}B'^{1/p'}>33$.
+
+\emph{Semi-one-sided case} ($f$ small on $\R$, $\hat f$ on $\Rm$). Nazarov's Theorem~2.4 in \cite{N93} has the rate $e^{97ab\log ab}$; it contains the ``intermediate statement'' quoted above. Whether the logarithm can be removed is problem N134 of this collection, on which the project's own paper \cite{SOS} gives a partial answer.
+
+\emph{Doubly one-sided case.} The only result in \cite{N93} is the one-sided Amrein--Berthier theorem \cite[\S2.5]{N93}, which we call (AB$-$): $|\operatorname{supp}f\cap\Rm|$ and $|\operatorname{supp}\hat f\cap\Rm|$ cannot both be finite unless $f\equiv0$ (cf.\ \cite{AB,Ben} for the two-sided version).
+
+\emph{Pointwise one-sided decay.} Morgan's theorem, in the form of \cite[\S2.3, l.~2142--2158]{N93}, says that $f(x)=O(e^{-B|x|^p})$ and $\hat f(x)=O(e^{-B'|x|^{p'}})$ as $x\to-\infty$ with $B^{1/p}B'^{1/p'}>b_2(p)$ imply $f\equiv0$, and that ``Constants $b_1(p)$ and $b_2(p)$ are the best possible''. The proof uses analytic continuation and the Phragm\'en--Lindel\"of principle; \cite[l.~2196--2227]{N93} reduces the statement to one about an analytic function $F$ in $\Cp$ and leaves the passage between $F$ and $f$ to the reader (and l.~2222 prints $(\sin\frac\pi2)^q$ for $(\sin\frac\pi q)^q$). Phragm\'en--Lindel\"of has no analogue for smallness in distribution. Demange \cite[Theorem~1.6.5]{Dem} proved a one-sided Morgan theorem with $S'$-weighted conditions on $f$ and $\hat f$ along one half-line and threshold $ab>\sin(\pi/p)$, which is $b_2(p)$ in our normalization; both conditions are of pointwise type and not invariant under rearrangement. For the critical case \cite[\S1.6]{Dem} states: ``Unlike the case of Morgan's Theorem, we do not know examples of solutions for $ab=\sin(\pi/p)$.'' Two-sided integral conditions of Beurling--H\"ormander type are treated in \cite{BDJ,BD}.
+
+\emph{Integral conditions and Carleman's formula.} Dzhrbashyan \cite{Dz} proved uniqueness theorems for Fourier pairs under integral conditions, using Carleman's formula in the upper half-plane. His Theorem~1 \cite[p.~9]{Dz} assumes that $f(t)e^{p(|t|)}$ is integrable on $\R$, where $p$ and $q$ are dual in the sense of Young, and that a $\liminf$ condition holds which combines the growth term $\frac1R\int_0^\pi q(R\sin\vartheta)\sin\vartheta\,d\vartheta$ with $\int_1^R(u^{-2}-R^{-2})\log|\Phi(u)\Phi(-u)|\,du$, where $\Phi=\hat f$ up to normalization; the conclusion is $f=\Phi=0$. The remark that closes the proof \cite[pp.~10--11]{Dz} replaces the integrability of $f(t)e^{p(|t|)}$ on $\R$ by $f\in L^1(\R)$ together with the integrability of $f(t)e^{p(t)}$ on a half-line, in which case $\Phi$ is analytic only in a half-plane, and observes that the same argument applies. Havin's survey \cite[\S2.2]{Hv} describes this work: ``Using another complex tool (the Carleman formula for a contour integral involving the logarithm of a function analytic in $\mathbb C_+$) Dzhrbashyan obtained some sufficiency criteria (replacing the pointwise majorization (19) by integral estimates); he also got a description of some `unilaterally sufficient' pairs'', and refers to \cite[pp.~128--137]{HJ}.
+
+\emph{Other work.} Malman \cite{Mal} shows that one-sided decay of $f$ forces spectral clumping, a related theme with a different conclusion. Recent Morgan- and Hardy-type results are pointwise, discrete or dynamical, e.g.\ \cite{CGP,Lys,JPR,HW}. We found no paper treating one-sided decay in distribution.
+
+\subsection{Results}\label{sec:results}
+Our main result is a one-sided Morgan theorem in which one of the two conditions is in distribution.
+
+\begin{thmM}
+Let $1<p<\infty$, $f\in L^2(\R)$ and $B,B'>0$. Assume that
+\begin{enumerate}
+\item[(i)] $|f(x)|\le Ce^{-B|x|^p}$ for a.e.\ $x<0$, or $\int_{-\infty}^{-r}|f|\le Ce^{-Br^p}$ for all $r\ge r_0$;
+\item[(ii)] $C_0e^{-B't^{p'}}$ majorizes $|\hat f|$ in distribution on $\Rm$.
+\end{enumerate}
+If $B^{1/p}B'^{1/p'}>b_2(p)$, then $f=0$ a.e.
+\end{thmM}
+
+Condition (i) can be weakened to a growth condition on $\int_{-\infty}^0|f(x)|e^{2\pi\eta|x|}\,dx$ (Theorem~\ref{thm:Mgen}), and (ii) to a condition on a logarithmic integral of $\hat f$ (Remark~\ref{rem:logint}). The constant is sharp, also at the threshold:
+
+\begin{theorem}\label{thm:sharp}
+Let $1<p<\infty$ and $B,B'>0$ with $B^{1/p}B'^{1/p'}\le b_2(p)$. There is $f\in L^2(\R)$, $f\not\equiv0$, with $|f(x)|\le Ce^{-B|x|^p}$ for $x<0$ and $|\hat f(\xi)|\le Ce^{-B'|\xi|^{p'}}$ for $\xi<0$.
+\end{theorem}
+
+Below the threshold this is the sharpness part of Morgan's theorem; at the threshold it is the Gaussian for $p=2$ and an explicit example for $p\ne2$ \blindonly\ (Section~\ref{sec:sharp}). Since $\overline{\hat f}$ has Fourier transform $\overline f$, the roles of $f$ and $\hat f$ can be exchanged:
+
+\begin{corollary}\label{cor:exchange}
+Let $1<p<\infty$, $f\in L^2(\R)$, $B,B'>0$. If $|\hat f(\xi)|\le Ce^{-B|\xi|^p}$ for a.e.\ $\xi<0$ \textup(or $\int_{-\infty}^{-r}|\hat f|\le Ce^{-Br^p}$ for $r\ge r_0$\textup), $C_0e^{-B't^{p'}}$ majorizes $|f|$ in distribution on $\Rm$, and $B^{1/p}B'^{1/p'}>b_2(p)$, then $f\equiv0$.
+\end{corollary}
+
+In the doubly distributional problem, Theorem~M applies as soon as the exceptional sets of one side do not escape to $-\infty$ faster than linearly. We say that the exceptional sets of $(g,\Phi)$ are \emph{$K$-localized around finitely many centres} if there are $y_1,\dots,y_N\le0$ and $t_0$ such that, for all $t\ge t_0$, $\{x<0:|g(x)|>\Phi(t)\}\subset\bigcup_{i=1}^N[y_i-Kt,y_i+Kt]$ up to a null set (Definition~\ref{def:loc}).
+
+\begin{corollary}\label{cor:loc}
+Let $C_0e^{-Bt^p}$ and $C_0e^{-B't^{p'}}$ majorize $|f|$ and $|\hat f|$ in distribution on $\Rm$, and assume that the exceptional sets of one of the two pairs are $K$-localized around finitely many centres. If $B^{1/p}B'^{1/p'}>K\,b_2(p)$, then $f\equiv0$.
+\end{corollary}
+
+Further results:
+\begin{itemize}
+\item An order-level version (Corollary~\ref{cor:order}) and a version with polynomially growing exceptional sets around the origin (Corollary~\ref{cor:poly}).
+\item \emph{Constants} (Proposition~\ref{prop:constants}). In (a) every admissible constant exceeds $2\pi$; in (b), $K(p)\ge b_2(p)$.
+\item \emph{Degenerate cases.} If $f$ or $\hat f$ vanishes on a left half-line, then (a) holds for every $C>0$ (Proposition~\ref{prop:halfline}). A nonzero $f\in L^2$ vanishing on $\Rm$ can have $|\hat f|$ majorized in distribution on $\Rm$ by $e^{-\psi}$, $\psi$ non-decreasing, if and only if $\int^\infty\psi(t)\,\frac{dt}{1+t^2}<\infty$ (Proposition~\ref{prop:H2}). No inequality at a single scale holds (Proposition~\ref{prop:noscale}).
+\item \emph{A single-scale one-sided Amrein--Berthier construction} (Proposition~\ref{prop:AB}), which recovers (AB$-$) and shows where the doubly distributional case fails: the modulation it needs is not controlled by the distributional data (Example~\ref{ex:mod}).
+\item \emph{An obstruction from Ingham's inequality} (Proposition~\ref{prop:ingham}): the modulation cannot be removed by separated shifts.
+\item \emph{A localization lemma} (LOC), which we cannot prove: for one of $f,\hat f$ the exceptional sets are $K$-localized around finitely many centres. It would give (b) with $K(p)=Kb_2(p)$, and hence (c); a decomposition form (LOC$'$) would give (b) with $K^2b_2(p)$ (Proposition~\ref{prop:LOCp}).
+\end{itemize}
+
+\textbf{What remains open.} The doubly distributional problem, i.e.\ questions (a)--(c) of Problem~\ref{prob:main} when both conditions are in distribution and no localization is assumed, remains open, and so does (LOC) (Section~\ref{sec:open}).
+
+\subsection{Credits, novelty and verification}\label{sec:credits}
+The results were checked in one verification pass consisting of a \emph{hostile audit}, which re-derived every proof of the original write-up line by line, reran its computations and wrote its own, and a \emph{blind reconstruction}, which proved the main statements from their formulations alone, without seeing the proofs. The audit found no error in Theorem~M and asked for the corrections that are incorporated here: the support hypothesis in (LOC$'$) and a new proof of Proposition~\ref{prop:LOCp} (without it, Proposition~\ref{prop:LOCp} would have asserted the open question (b)); the correct constant in Ingham's inequality (Proposition~\ref{prop:ingham}); the restriction of the heuristic atom count (Remark~\ref{rem:atoms}); the correction of a false heuristic claim after Example~\ref{ex:mod}; the citation of Dzhrbashyan's theorem; and several minor points.
+
+\emph{Checked by both passes:} Theorem~M (the blind reconstruction found an independent proof with exactly $b_2(p)$), Corollary~\ref{cor:exchange}, Theorem~\ref{thm:sharp} below the threshold and at the threshold for $p=2$, Corollaries~\ref{cor:loc}, \ref{cor:order}, \ref{cor:poly}, Lemma~R, Lemmas~\ref{lem:H1} and~\ref{lem:cp}, Propositions~\ref{prop:constants}, \ref{prop:halfline} and~\ref{prop:H2} (for non-decreasing $\psi$), Proposition~\ref{prop:LOCp} (with the support hypothesis), and Proposition~\ref{prop:ingham} (with the corrected constant). Results marked \auditonly\ were checked by the hostile audit only: Proposition~\ref{prop:noscale}, Proposition~\ref{prop:AB}, Remark~\ref{rem:ABrecover}, Example~\ref{ex:mod}, Remark~\ref{rem:halfplane}, the log-integral form (Remark~\ref{rem:logint}), and the extension of Proposition~\ref{prop:H2} to arbitrary $\psi$. Results marked \blindonly\ were checked by the blind reconstruction only: Theorem~\ref{thm:sharp} at the threshold for $p\ne2$, and the necessity of $L|J|>1$ in Proposition~\ref{prop:ingham}. Statements marked \newinpaper\ were added in this write-up and checked only by its writer. Statements labelled \heur\ are not proved.
+
+\emph{Novelty.} Theorem~M with the sharp constant $b_2(p)$ is new as far as we can tell. A non-sharp version is known in substance: Dzhrbashyan's Theorem~1 with the one-sided remark after its proof \cite{Dz}, combined with the rearrangement Lemma~R, gives Theorem~M with the half-plane constant of Remark~\ref{rem:halfplane} in place of $b_2(p)$ ($2\pi$ instead of $\pi$ at $p=2$). The new point is the sharp constant, obtained by applying Jensen's inequality in the sector of opening $\pi/p'$ next to $\Rm$, i.e.\ by a Carleman--Nevanlinna formula for an angle rather than for the half-plane, after which the distributional hypothesis enters through Lemma~R with the same leading coefficient as a pointwise one. Lemma~R (a form of the bathtub principle \cite[Theorem~1.14]{LL}), Lemmas~\ref{lem:H1} and~\ref{lem:cp} and Proposition~\ref{prop:constants} are known. Propositions~\ref{prop:halfline}, \ref{prop:H2}, \ref{prop:noscale} and~\ref{prop:AB} are known in substance (Hardy space theory; Proposition~\ref{prop:AB} is a quantitative reading of Nazarov's proof of (AB$-$)). Corollaries~\ref{cor:exchange}, \ref{cor:loc}, \ref{cor:order}, \ref{cor:poly}, Example~\ref{ex:mod} and Proposition~\ref{prop:LOCp} are new but elementary; Proposition~\ref{prop:ingham} applies Ingham's inequality \cite{In}, which is classical, and its use as an obstruction is new as far as we can tell. For Theorem~\ref{thm:sharp} we make no novelty claim.
+
+\emph{What we could access.} We read Dzhrbashyan's paper \cite{Dz} in the scanned copy of the journal (Theorem~1, its proof and the remark after it, pp.~9--11), Havin's survey \cite[\S2.2]{Hv}, and the English file of \cite{N93}. The pages 128--137 of Havin--J\"oricke \cite{HJ}, to which \cite[\S2.2]{Hv} refers for the results of Dzhrbashyan and their proofs, were not accessible to us (only the publisher's abstract of the chapter, pp.~119--195, was). Of Levin's book \cite{Le} only the table of contents was accessible; Lecture~24 is ``The formulas of Carleman and R.~Nevanlinna and their applications'' and Lecture~25 ``Uniqueness problems for Fourier transforms and for infinitely differentiable functions''. We therefore cannot exclude that the sharp sector version is in one of these two sources. The identification of the half-plane constant with the threshold of Dzhrbashyan's theorem combined with Lemma~R is the hostile audit's \auditonly; we checked the statement of Theorem~1 and the remark, not the computation of the constant that their combination gives.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects rearrangements, Lemma~R, Hardy space facts and the harmonic measure of a half-disc. Section~\ref{sec:degenerate} proves the statements about constants and the degenerate cases. Section~\ref{sec:proofM} proves Theorem~M and its corollaries, Section~\ref{sec:sharp} Theorem~\ref{thm:sharp}. Section~\ref{sec:AB} contains the single-scale Amrein--Berthier construction and its obstructions, Section~\ref{sec:loc} the localization statements and the Ingham obstruction. Section~\ref{sec:numerics} summarizes the numerical checks, Section~\ref{sec:open} lists open problems, and Section~\ref{sec:code} lists the programs.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Rearrangements}\label{sec:rearr}
+For a measurable $g$ on $\R$ let $g^*(t)=\inf\{y\ge0:\ |\{x<0:|g(x)|>y\}|\le t\}$ $(t>0)$ be the decreasing rearrangement of $g\one_{\Rm}$. It is non-increasing and right-continuous, and
+\begin{equation}\label{eq:rearr}
+|\{x<0:\ |g(x)|>g^*(t)\}|\le t\qquad(t>0).
+\end{equation}
+If $\Phi$ is non-increasing, then $|\{x<0:|g(x)|>\Phi(t)\}|\le t$ holds if and only if $g^*(t)\le\Phi(t)$: one direction is the definition of $g^*$, the other follows from \eqref{eq:rearr}. So Definition~\ref{def:maj} says that $g^*\le\Phi$ on $[t_0,\infty)$. If $|g(x)|\le\Phi(|x|)$ for a.e.\ $x<0$, then $g^*\le\Phi$ everywhere; thus pointwise bounds by non-increasing functions of $|x|$ are distribution majorants with the same constants. Finally, by the Hardy--Littlewood inequality $\int_E|g|^2\le\int_0^{|E|}(g^*)^2$ for $E\subset\Rm$, we have $\int_{\Rm\setminus E}|g|^2\ge\int_{|E|}^\infty(g^*)^2$, with equality for a suitable $E$ of each measure; this is the formula for $\alpha$ and $\beta$ in Section~\ref{sec:problem}.
+
+\subsection{The rearrangement lemma}
+The following form of the bathtub principle \cite[Theorem~1.14]{LL} is how distributional hypotheses enter all our proofs.
+
+\begin{lemR}
+Let $-\infty<c<d\le\infty$, let $w\colon(c,d)\to[0,\infty)$ be non-increasing, $h\colon(c,d)\to[0,\infty]$ measurable and $\psi\colon[0,\infty)\to[0,\infty)$ non-decreasing, and assume
+\[
+|\{x\in(c,d):\ h(x)<\psi(s)\}|\le s\qquad\text{for every }s>0.
+\]
+Then $\int_c^dw\,h\ge\int_c^dw(x)\,\psi(x-c)\,dx$.
+\end{lemR}
+
+\begin{proof}
+By Tonelli, $\int_c^dwh=\int_0^\infty\bigl(\int_{\{h>y\}}w\bigr)\,dy$. Fix $y\ge0$ and let $s(y)=\sup\{s\ge0:\psi(s)\le y\}$ ($\sup\emptyset=0$). For every $s>s(y)$ we have $\psi(s)>y$, so $\{h\le y\}\subset\{h<\psi(s)\}$ has measure at most $s$; hence $|\{h\le y\}|\le s(y)$. Since $w$ is non-increasing, among the measurable $A\subset(c,d)$ with $|(c,d)\setminus A|\le s(y)$ the integral $\int_Aw$ is smallest for $A=(c+s(y),d)$. Therefore $\int_{\{h>y\}}w\ge\int_c^dw(x)\one[x-c>s(y)]\,dx$, and by Tonelli
+\[
+\int_c^dwh\ge\int_c^dw(x)\,\bigl|\{y\ge0:\ s(y)<x-c\}\bigr|\,dx .
+\]
+If $y<\psi(r')$ for some $r'<r$, then $\psi(s)\le y$ forces $s<r'$, so $s(y)\le r'<r$. Hence $|\{y:s(y)<r\}|\ge\psi(r-)$, and $\psi(r-)=\psi(r)$ off a countable set.
+\end{proof}
+
+We use Lemma~R in the following form. Suppose that $C_0e^{-B't^q}$ majorizes $|g|$ in distribution on $\Rm$, with $t_0$ as in \eqref{eq:maj}, and put $h(r)=\log^-|g(-r)|$ for $r>0$, where $\log^-y=\max\{0,-\log y\}$. Let $\psi(s)=\max\{0,B's^q-\log C_0\}$ for $s\ge t_0$ and $\psi(s)=0$ for $s<t_0$. If $\psi(s)>0$, then $h(r)<\psi(s)$ means $|g(-r)|>C_0e^{-B's^q}$, a condition satisfied on a set of $r$ of measure at most $s$; if $\psi(s)=0$, the set $\{h<\psi(s)\}$ is empty. So for every non-increasing $w\ge0$ on an interval $(c,d)\subset(0,\infty)$,
+\begin{equation}\label{eq:Rapplied}
+\int_c^dw(r)\log^-|g(-r)|\,dr\ \ge\ \int_{c+t_0}^dw(r)\bigl(B'(r-c)^q-\log^+C_0\bigr)\,dr .
+\end{equation}
+
+\subsection{Hardy spaces}\label{sec:hardy}
+We use three standard facts \cite[Chapter~II]{Ga}, \cite{PW}. (H-a) If $g\in L^2(\R)$ vanishes on $(-\infty,0)$, then $\hat g$ is the boundary function of $\int_0^\infty g(x)e^{-2\pi ix\zeta}\,dx\in H^2(\Cm)$; if $g$ vanishes on $(0,\infty)$, then $\hat g$ is the boundary function of a function in $H^2(\Cp)$; if $\hat g$ vanishes on $\Rm$, then $g$ is the boundary function of a function in $H^2(\Cp)$. Conversely every function in $H^2(\Cm)$ (resp.\ $H^2(\Cp)$) is of this form. (H-b) If $F\in H^2(\C_\pm)$ and $F\not\equiv0$, then $\int_\R|\log|F(x)||\,\frac{dx}{1+x^2}<\infty$. (H-c) If $W$ is real and measurable on $\R$, $\int_\R|W|\frac{dx}{1+x^2}<\infty$ and $e^{-W}\in L^2(\R)$, there is an outer function $F\in H^2(\C_\pm)$ with $|F|=e^{-W}$ a.e.\ on $\R$.
+
+\subsection{The harmonic measure of a half-disc}\label{sec:kernel}
+For $U>1$ let $D_U^+=\{w:|w|<U,\ \im w>0\}$ and $Y_U=\frac12(U-U^{-1})$.
+
+\begin{lemma}\label{lem:kernel}
+The harmonic measure of $D_U^+$ at $w=i$ is $k_U(u)\,du$ on the diameter $(-U,U)$ and $a_U(\tau)\,d\tau$ on the arc $\{Ue^{i\tau}:0<\tau<\pi\}$, where
+\[
+k_U(u)=\frac1\pi\Bigl(\frac1{1+u^2}-\frac{U^2}{U^4+u^2}\Bigr)=\frac{(U^2-1)(U^2-u^2)}{\pi(1+u^2)(U^4+u^2)},\qquad a_U(\tau)=\frac{Y_U\sin\tau}{\pi(\cos^2\tau+Y_U^2)} .
+\]
+Moreover:
+\begin{enumerate}
+\item[(i)] $0\le k_U(u)\le\frac1{\pi(1+u^2)}$ and $k_U(u)\ge\frac1\pi\bigl(\frac1{1+u^2}-U^{-2}\bigr)$ for $|u|<U$;
+\item[(ii)] $a_U(\tau)\le\frac{8\sin\tau}{3\pi U}$ for $U\ge2$;
+\item[(iii)] if $H$ is continuous on $\overline{D_U^+}$, analytic in $D_U^+$ and $H(i)\ne0$, then
+\begin{equation}\label{eq:J}
+\log|H(i)|\le\int_{-U}^U\log|H(u)|\,k_U(u)\,du+\int_0^\pi\log|H(Ue^{i\tau})|\,a_U(\tau)\,d\tau .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The map $J(w)=-\frac12(w/U+U/w)$ maps $D_U^+$ conformally onto $\Cp$, with $J(i)=iY_U$; it maps the arc onto $[-1,1]$ by $s=-\cos\tau$ and the two halves of the diameter onto $\R\setminus[-1,1]$. Harmonic measure is conformally invariant, so it is the pull-back of the Poisson kernel $Y_U/(\pi(s^2+Y_U^2))\,ds$ of $\Cp$ at $iY_U$. On the arc $ds=\sin\tau\,d\tau$, which gives $a_U$. On the diameter $s=-(u^2+U^2)/(2Uu)$, $|ds/du|=|U^2-u^2|/(2Uu^2)$ and $s^2+Y_U^2=(1+u^2)(U^4+u^2)/(4U^2u^2)$, which gives the second formula for $k_U$; the first is its partial fraction decomposition. (i) follows from the two formulas and $U^2/(U^4+u^2)\le U^{-2}$. For (ii), $a_U(\tau)\le\sin\tau/(\pi Y_U)=2U\sin\tau/(\pi(U^2-1))$, and $2U/(U^2-1)\le 8/(3U)$ for $U\ge2$. For (iii), $\max\{\log|H|,-M\}$ is continuous on $\overline{D_U^+}$ and subharmonic in $D_U^+$, hence bounded by the harmonic extension of its boundary values; let $M\to\infty$ by monotone convergence.
+\end{proof}
+
+\section{Constants and degenerate cases}\label{sec:degenerate}
+
+\begin{proposition}\label{prop:constants}
+\leavevmode
+\begin{enumerate}
+\item[(i)] If question~\textup{(a)} has a positive answer with a constant $C$, then $C>2\pi$.
+\item[(ii)] If question~\textup{(b)} has a positive answer with $K(p)$, then $K(p)\ge b_2(p)$.
+\item[(iii)] A positive answer to \textup{(a)} with $C$ gives \textup{(b)} with $K(p)=C/2$, and a positive answer to \textup{(b)} gives \textup{(c)}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Let $f(x)=e^{-\pi x^2}$, so $\hat f=f$ and $\alpha(a)=\beta(a)=\int_a^\infty e^{-2\pi t^2}dt\le e^{-2\pi a^2}/(4\pi a)$. With $a=b\to\infty$ and $C\le2\pi$ we get $e^{Ca^2}(\alpha(a)+\beta(a))\to0$, although $f\not\equiv0$. (For the semi-one-sided problem the same function gives only $C>\pi$ \cite{SOS}, because there $f$ is rearranged over all of $\R$.)
+
+(ii) The functions of Theorem~\ref{thm:sharp} satisfy pointwise bounds by non-increasing functions of $|x|$ and $|\xi|$, hence the hypotheses of (b) (Section~\ref{sec:rearr}), for every $B^{1/p}B'^{1/p'}\le b_2(p)$.
+
+(iii) If $C_0e^{-Bt^p}$ and $C_0e^{-B't^{p'}}$ majorize $|f|$ and $|\hat f|$, then $\alpha(a)\le C_1e^{-2Ba^p}$ and $\beta(b)\le C_1e^{-2B'b^{p'}}$ for $a,b\ge\max\{1,t_0\}$. Take $b=(Ba^p/B')^{1/p'}$, so that $B'b^{p'}=Ba^p$ and $ab=(B/B')^{1/p'}a^p$. Then $e^{Cab}(\alpha(a)+\beta(b))\le2C_1\exp\{a^p(C(B/B')^{1/p'}-2B)\}\to0$ as $a\to\infty$ provided $C<2B^{1/p}B'^{1/p'}$, i.e.\ provided $B^{1/p}B'^{1/p'}>C/2$. If $\frac1p+\frac1s<1$, then $s>p'$ and $e^{-\eps t^s}\le C_{B'}e^{-B't^{p'}}$ for every $B'$; choose $B'$ with $\eps^{1/p}B'^{1/p'}>K(p)$.
+\end{proof}
+
+\begin{proposition}\label{prop:halfline}
+Let $f\in L^2(\R)$. If $f$ or $\hat f$ vanishes a.e.\ on a half-line $(-\infty,-R)$, and $e^{Cab}(\alpha(a)+\beta(b))\to0$ along some sequence $a_k,b_k\to\infty$, with any $C>0$, then $f\equiv0$.
+\end{proposition}
+
+\begin{proof}
+Suppose $f=0$ on $(-\infty,-R)$ and $f\not\equiv0$. Then $g(x)=f(x-R)$ vanishes on $\Rm$ and $\hat g(\xi)=e^{-2\pi iR\xi}\hat f(\xi)$, so by (H-a) and (H-b), $\int_\R\log^-|\hat f|\,\frac{d\xi}{1+\xi^2}<\infty$. Let $\Psi=\hat f^{\,*}$ and $b\ge1$. Then $\beta(b)\ge\int_b^{2b}\Psi^2\ge b\Psi(2b)^2$, and by \eqref{eq:rearr} the set $S_b=\{\xi<0:|\hat f(\xi)|>\Psi(2b)\}$ has measure at most $2b$. On $\Rm\setminus S_b$ we have $|\hat f|\le(\beta(b)/b)^{1/2}$, and since $\frac1{1+\xi^2}$ decreases in $|\xi|$, $\int_{\Rm\setminus S_b}\frac{d\xi}{1+\xi^2}\ge\int_{2b}^\infty\frac{d\xi}{1+\xi^2}=\arctan\frac1{2b}\ge\frac\pi{8b}$. Hence, when $\beta(b)<1$,
+\[
+\int_{\Rm}\log^-|\hat f|\,\frac{d\xi}{1+\xi^2}\ge\frac12\log\frac b{\beta(b)}\cdot\frac\pi{8b}\ge\frac{\pi}{16b}\log\frac1{\beta(b)} .
+\]
+Along the sequence, $\beta(b_k)\le e^{-Ca_kb_k}$ eventually, so the right side is at least $\pi Ca_k/16\to\infty$, a contradiction. If $\hat f=0$ on $(-\infty,-R)$, then $h=e^{2\pi iRx}f$ has $\hat h(\xi)=\hat f(\xi-R)=0$ for $\xi<0$, so $h$ is the boundary function of a function in $H^2(\Cp)$ with $|h|=|f|$, and the same argument applies to $f$ and $\alpha$.
+\end{proof}
+
+\begin{proposition}\label{prop:H2}
+Let $\psi\colon[0,\infty)\to[0,\infty)$ be non-decreasing.
+\begin{enumerate}
+\item[(i)] If $f\in L^2(\R)$, $f\not\equiv0$, $f=0$ on $\Rm$, and $e^{-\psi}$ majorizes $|\hat f|$ in distribution on $\Rm$, then $\int_0^\infty\psi(t)\frac{dt}{1+t^2}<\infty$.
+\item[(ii)] Conversely, if $\int_0^\infty\psi(t)\frac{dt}{1+t^2}<\infty$, there is $f\in L^2(\R)$, $f\not\equiv0$, $f=0$ on $\Rm$, with $|\hat f(\xi)|\le e^{-\psi(|\xi|)}$ for $\xi<0$; in particular $e^{-\psi}$ majorizes $|\hat f|$ in distribution on $\Rm$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) By (H-a) and (H-b), $\int_0^\infty\log^-|\hat f(-r)|\frac{dr}{1+r^2}<\infty$. Apply Lemma~R on $(0,\infty)$ with $w(r)=\frac1{1+r^2}$, $h(r)=\log^-|\hat f(-r)|$ and the non-decreasing function $\psi(s)\one[s\ge t_0]$: if $\psi(s)>0$ and $s\ge t_0$, then $h(r)<\psi(s)$ means $|\hat f(-r)|>e^{-\psi(s)}$, which happens on a set of measure at most $s$. So $\int_{t_0}^\infty\psi(s)\frac{ds}{1+s^2}<\infty$, and $\psi$ is bounded on $[0,t_0]$.
+
+(ii) Let $W(\xi)=\psi(|\xi|)+\log(1+\xi^2)$ for $\xi<0$ and $W(\xi)=\log(1+\xi^2)$ for $\xi\ge0$. Then $\int|W|\frac{d\xi}{1+\xi^2}<\infty$ and $e^{-W}\le\frac1{1+\xi^2}\in L^2$, so by (H-c) there is an outer $G\in H^2(\Cm)$ with $|G|=e^{-W}$ on $\R$, and by (H-a) $G=\hat f$ for some $f\in L^2$ vanishing on $\Rm$. On $\Rm$, $|\hat f|\le e^{-\psi(|\xi|)}$.
+\end{proof}
+
+\begin{remark}[arbitrary $\psi$ \auditonly]\label{rem:H2gen}
+Monotonicity of $\psi$ is not needed in (i). If $\psi\ge0$ is measurable and $|\{\xi<0:|\hat f(\xi)|>e^{-\psi(t)}\}|\le t$ for $t\ge t_0$, then $\hat f^{\,*}(t)\le e^{-\psi(t)}$ for $t\ge t_0$, and since $\hat f^{\,*}$ is non-increasing, $\hat f^{\,*}(t)\le e^{-\hat\psi(t)}$ with $\hat\psi(t)=\sup_{t_0\le s\le t}\psi(s)$. By (H-b), $\hat\psi$ is finite (otherwise $\hat f$ would vanish on a subset of $\Rm$ of infinite measure). So $e^{-\hat\psi}$ is a majorant with $\hat\psi$ non-decreasing and $\hat\psi\ge\psi$ on $[t_0,\infty)$, and (i) gives $\int_{t_0}^\infty\psi(t)\frac{dt}{1+t^2}<\infty$.
+\end{remark}
+
+\begin{proposition}[no inequality at a single scale \auditonly]\label{prop:noscale}
+\leavevmode
+\begin{enumerate}
+\item[(i)] For every $a\ge\frac14$ and $\eta\in(0,1)$ there is $f\in L^2(\R)$ with $\hat f=0$ on $\Rm$ \textup(so $\beta\equiv0$\textup), $\int_{\Rm}|f|^2\ge\frac14$ and $\alpha(a)\le\eta^2$. In particular there is no inequality $\int_\Rm|f|^2\le K\,(\alpha(a)+\beta(b))^\theta$ with $K,\theta>0$ independent of $f$.
+\item[(ii)] The subspaces $\{f\in L^2:f=0\text{ on }\Rm\}$ and $\{f\in L^2:\hat f=0\text{ on }\Rm\}$ of $L^2(\R)$ are at angle zero.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) By (H-c) there is an outer function in $H^2(\Cp)$ whose boundary function $f$ has $|f|=1$ on $(-\frac14,\frac14)$ and $|f(x)|=\eta/(1+|x|)$ elsewhere; by (H-a), $\hat f=0$ on $\Rm$. With $E=(-\frac14,0)$, $\alpha(a)\le\alpha(\frac14)\le\int_{\Rm\setminus E}|f|^2\le\eta^2\int_{1/4}^\infty\frac{dx}{(1+x)^2}\le\eta^2$, while $\int_{\Rm}|f|^2\ge\frac14$. (ii) Let $g\in L^2(0,\infty)$, $\|g\|_2=1$, and $f_N=e^{2\pi iNx}g$. Then $f_N=0$ on $\Rm$, $\|f_N\|_2=1$, and $\int_{\Rm}|\hat f_N|^2=\int_{-\infty}^{-N}|\hat g|^2\to0$, so the distance from $f_N$ to the second subspace tends to $0$.
+\end{proof}
+
+So a uniqueness theorem in the doubly one-sided setting must use infinitely many scales, and by Proposition~\ref{prop:halfline} the exceptional sets of both $f$ and $\hat f$ must reach $-\infty$.
+
+\section{Proof of Theorem M}\label{sec:proofM}
+
+Throughout this section $q=p'$, $\gamma=\pi/q\in(0,\pi)$ and
+\[
+c_p(B)=(p-1)\Bigl(\frac{2\pi}p\Bigr)^qB^{-1/(p-1)} .
+\]
+
+\begin{lemma}\label{lem:cp}
+\textup{(i)} $\sup_{s\ge0}(2\pi\eta s-Bs^p)=c_p(B)\eta^q$ for $\eta\ge0$. \textup{(ii)} $c_p(\lambda^pB)=\lambda^{-q}c_p(B)$ for $\lambda>0$. \textup{(iii)} $(c_p(B)\sin^q\gamma)^{1/q}=b_2(p)B^{-1/p}$; hence $B'>c_p(B)\sin^q\gamma$ if and only if $B^{1/p}B'^{1/q}>b_2(p)$.
+\end{lemma}
+
+\begin{proof}
+More generally, for $a,A>0$ and $r>1$,
+\begin{equation}\label{eq:young}
+\sup_{\sigma\ge0}(a\sigma-A\sigma^r)=\frac{a^{r'}}{r'(rA)^{r'/r}},
+\end{equation}
+attained at $\sigma=(a/(rA))^{1/(r-1)}$. With $r=p$, $a=2\pi\eta$, $A=B$, and $q/p=1/(p-1)$, $1+q/p=q$, this is (i); (ii) is immediate. For (iii), $q(p-1)=p$ gives $c_p(B)^{1/q}=(p-1)^{1/q}\frac{2\pi}pB^{-1/p}$, and $(p-1)^{1/q}p^{1/p}q^{1/q}=((p-1)q)^{1/q}p^{1/p}=p$.
+\end{proof}
+
+\begin{lemma}\label{lem:H1}
+Let $f\in L^2(\R)$ and $B>0$. Each of the conditions
+\begin{enumerate}
+\item[(i)] $|f(x)|\le Ce^{-B|x|^p}$ for a.e.\ $x<0$,
+\item[(ii)] $\int_{-\infty}^{-r}|f|\le Ce^{-Br^p}$ for all $r\ge r_0$,
+\end{enumerate}
+implies \textup{(H1)} below: for every $\delta>0$ there is $C_\delta<\infty$ with $\int_{-\infty}^0|f(x)|e^{2\pi\eta|x|}\,dx\le C_\delta e^{(c_p(B)+\delta)\eta^q}$ for all $\eta>0$.
+\end{lemma}
+
+\begin{proof}
+(i) For $0<\theta<B$, Lemma~\ref{lem:cp}(i) gives $2\pi\eta s-Bs^p\le c_p(B-\theta)\eta^q-\theta s^p$, so $\int_0^\infty e^{-Bs^p+2\pi\eta s}ds\le e^{c_p(B-\theta)\eta^q}\int_0^\infty e^{-\theta s^p}ds$; choose $\theta$ with $c_p(B-\theta)\le c_p(B)+\delta$. (ii) Let $T(r)=\int_{-\infty}^{-r}|f|$. Since $f\in L^2(-r_0,0)\subset L^1(-r_0,0)$, $T(0)<\infty$, and $T(r)\le C'e^{-Br^p}$ for all $r\ge0$. By Tonelli, $\int_{-\infty}^0|f(x)|e^{2\pi\eta|x|}dx=T(0)+2\pi\eta\int_0^\infty T(r)e^{2\pi\eta r}dr$, and we conclude as in (i), absorbing the factor $\eta$ into $e^{\delta\eta^q/2}$.
+\end{proof}
+
+\begin{theorem}\label{thm:Mgen}
+Let $1<p<\infty$, $f\in L^2(\R)$, $B,B',C_0,t_0>0$, and assume
+\begin{enumerate}
+\item[(H1)] for every $\delta>0$ there is $C_\delta<\infty$ with $\int_{-\infty}^0|f(x)|e^{2\pi\eta|x|}\,dx\le C_\delta e^{(c_p(B)+\delta)\eta^q}$ for all $\eta>0$;
+\item[(H2)] $|\{\xi<0:\ |\hat f(\xi)|>C_0e^{-B't^q}\}|\le t$ for all $t\ge t_0$.
+\end{enumerate}
+If $B^{1/p}B'^{1/q}>b_2(p)$, then $f=0$ a.e.
+\end{theorem}
+
+By Lemma~\ref{lem:H1}, Theorem~\ref{thm:Mgen} contains Theorem~M.
+
+\begin{proof}
+Suppose $f\not\equiv0$. Write $c=c_p(B)$. By Lemma~\ref{lem:cp}(iii), $c\sin^q\gamma<B'$; fix $\delta>0$ with $(c+\delta)\sin^q\gamma<B'$. Constants $A_1,A_2,\dots$ depend on $f,p,B,B',C_0,t_0,\delta$ and $C_\delta$, never on $U$ or $\eps$.
+
+\emph{Step 1: the analytic function.} For $\zeta=\xi+i\eta\in\Cp$ let
+\[
+G_-(\zeta)=\int_{-\infty}^0\overline{f(x)}e^{2\pi ix\zeta}dx,\qquad G_+(\zeta)=\int_0^\infty\overline{f(x)}e^{2\pi ix\zeta}dx,\qquad G=G_-+G_+ .
+\]
+For $x<0$, $|e^{2\pi ix\zeta}|=e^{2\pi|x|\eta}$, so by (H1) $G_-$ is entire with $|G_-(\xi+i\eta)|\le C_\delta e^{(c+\delta)\eta^q}$ for $\eta\ge0$; $G_+$ is analytic in $\Cp$ and $|G_+(\xi+i\eta)|\le\|f\|_2(4\pi\eta)^{-1/2}$ by Cauchy--Schwarz. Hence
+\begin{equation}\label{eq:growth}
+|G(\xi+i\eta)|\le C_\delta e^{(c+\delta)\eta^q}+\|f\|_2(4\pi\eta)^{-1/2}\qquad(\eta>0).
+\end{equation}
+As $\eta\downarrow0$, $G_-(\cdot+i\eta)\to G_-$ uniformly on $\R$ (dominated convergence), and $G_+(\cdot+i\eta)\to G_+(\cdot)=\int_0^\infty\overline{f}e^{2\pi ix\,\cdot}dx$ in $L^2(\R)$ (Plancherel). Since $G_-+G_+=\overline{\hat f}$ on $\R$, there is a sequence $\eta_j\downarrow0$ with $G(\xi+i\eta_j)\to\overline{\hat f(\xi)}$ for a.e.\ $\xi$. In particular $G\not\equiv0$.
+
+\emph{Step 2: normalization.} For $\lambda>0$ the function $f_\lambda(x)=f(\lambda x)$ satisfies (H1) with $\lambda^pB$, $\lambda^{-q}\delta$, $\lambda^{-1}C_\delta$ in place of $B$, $\delta$, $C_\delta$ (by Lemma~\ref{lem:cp}(ii)), and (H2) with $C_0/\lambda$, $\lambda^{-q}B'$, $\lambda t_0$ in place of $C_0$, $B'$, $t_0$, since $\hat f_\lambda(\xi)=\lambda^{-1}\hat f(\xi/\lambda)$. The inequality $(c+\delta)\sin^q\gamma<B'$ is invariant, and the function of Step~1 for $f_\lambda$ is $\lambda^{-1}G(\zeta/\lambda)$. Let $z_*=e^{i(\pi-\gamma/2)}$. As $G\not\equiv0$, $G$ does not vanish on the whole ray $\{rz_*:r>0\}\subset\Cp$; replacing $f$ by a suitable $f_\lambda$ we may assume $G(z_*)\ne0$.
+
+\emph{Step 3: the sector and Jensen's inequality.} Let $S=\{re^{i\theta}:r>0,\ \pi-\gamma<\theta<\pi\}$, the sector of opening $\gamma$ adjacent to $\Rm$. The map $Z(w)=e^{i(\pi-\gamma)}w^{1/q}$ (principal branch) is a homeomorphism of $\overline{\Cp}$ onto $\overline S$, conformal from $\Cp$ onto $S$, with $Z(i)=z_*$, $Z(u)=e^{i(\pi-\gamma)}u^{1/q}$ for $u\ge0$ and $Z(u)=-|u|^{1/q}$ for $u<0$. For $0<\eps\le1$ let $H_\eps(w)=G(Z(w)+i\eps)$; it is continuous on $\overline{\Cp}$, since $\im(Z(w)+i\eps)\ge\eps$, and analytic in $\Cp$. Fix $\eps_0\in(0,1]$ with $G(z_*+i\eps)\ne0$ for $\eps\le\eps_0$, and $U\ge2$. Applying \eqref{eq:J} to $H_\eps$ and writing $\log=\log^+-\log^-$ on the negative half of the diameter, we get, for $\eps\le\eps_0$,
+\begin{multline}\label{eq:Jsplit}
+\int_{-U}^0\log^-|H_\eps(u)|k_U(u)\,du\le-\log|H_\eps(i)|+\int_0^U\log^+|H_\eps(u)|\,k_U(u)\,du\\
++\int_0^\pi\log^+|H_\eps(Ue^{i\tau})|\,a_U(\tau)\,d\tau+\int_{-U}^0\log^+|H_\eps(u)|\,k_U(u)\,du .
+\end{multline}
+
+\emph{Step 4: the three upper terms.} Let $A=\log2+\log^+C_\delta+\log^+(\|f\|_2(4\pi)^{-1/2})$. By \eqref{eq:growth}, for $\im\zeta=y>0$,
+\begin{equation}\label{eq:logplus}
+\log^+|G(\zeta)|\le A+(c+\delta)y^q+\tfrac12\log^+(1/y).
+\end{equation}
+(4a) \emph{The ray $u>0$.} Here $y_u:=\im(Z(u)+i\eps)=u^{1/q}\sin\gamma+\eps$. If $u\ge1$, then $y_u\ge\sin\gamma$ and, by the mean value theorem, $y_u^q\le u\sin^q\gamma+q\eps(u^{1/q}+1)^{q-1}\le u\sin^q\gamma+q2^{q-1}u^{1-1/q}$. If $0<u<1$, then $u^{1/q}\sin\gamma\le y_u\le2$, so $\log^+|H_\eps(u)|\le A'+\frac1{2q}\log\frac1u$. With $k_U\le\frac1{\pi(1+u^2)}$, $\int_1^U\frac{u\,du}{1+u^2}\le\log U$ and $\int_1^\infty\frac{u^{1-1/q}}{1+u^2}du<\infty$,
+\[
+\int_0^U\log^+|H_\eps|\,k_U\,du\le A_1+\frac{(c+\delta)\sin^q\gamma}\pi\log U .
+\]
+(4b) \emph{The arc.} For $w=Ue^{i\tau}$, $Z(w)=U^{1/q}e^{i(\pi-\gamma+\tau/q)}$, so $\im Z(w)=U^{1/q}\sin\frac{\pi-\tau}q\ge U^{1/q}\frac{\pi-\tau}\pi\sin\gamma$ by concavity of $\sin$ on $[0,\gamma]$, and $\im(Z(w)+i\eps)\le U^{1/q}+1\le2U^{1/q}$. By \eqref{eq:logplus}, $\log^+|H_\eps(Ue^{i\tau})|\le A''+2^q(c+\delta)U+\frac12\log\frac\pi{\pi-\tau}$. By Lemma~\ref{lem:kernel}(ii) and $\int_0^\pi\sin\tau\log\frac\pi{\pi-\tau}d\tau\le\pi$,
+\[
+\int_0^\pi\log^+|H_\eps(Ue^{i\tau})|\,a_U\,d\tau\le\frac8{3\pi U}\bigl(2A''+2^{q+1}(c+\delta)U+\tfrac\pi2\bigr)\le A_2 .
+\]
+(4c) \emph{The negative axis.} For $u<0$, $H_\eps(u)=G_-(-|u|^{1/q}+i\eps)+G_+(-|u|^{1/q}+i\eps)$, and $|G_-(\cdot+i\eps)|\le C_\delta e^{c+\delta}$ for $\eps\le1$. Using $\log^+|a+b|\le\log2+\log^+|a|+\log^+|b|$, $\log^+y\le y^2/2$, the substitution $|u|=r^q$, $k_U(u)\le\frac1{\pi(1+u^2)}$ and $\frac{r^{q-1}}{1+r^{2q}}\le1$,
+\[
+\int_{-U}^0\log^+|H_\eps|\,k_U\,du\le\log2+\log^+(C_\delta e^{c+\delta})+\frac q{2\pi}\int_0^\infty|G_+(-r+i\eps)|^2\,dr\le A_3,
+\]
+since $\|G_+(\cdot+i\eps)\|_2\le\|f\|_2$.
+
+\emph{Step 5: $\eps\to0$.} Let $\eps=\eta_j\to0$ along the sequence of Step~1. For a.e.\ $u<0$, $H_{\eta_j}(u)\to\overline{\hat f(-|u|^{1/q})}$, because the inverse map $\xi\mapsto-|\xi|^q$ is locally Lipschitz and hence maps null sets to null sets, and $\log|H_{\eta_j}(i)|=\log|G(z_*+i\eta_j)|\to\log|G(z_*)|$. By Fatou's lemma, \eqref{eq:Jsplit} and Step~4, for every $U\ge2$,
+\begin{equation}\label{eq:upper}
+\int_{-U}^0\log^-|\hat f(-|u|^{1/q})|\,k_U(u)\,du\le A_6+\frac{(c+\delta)\sin^q\gamma}\pi\log U,
+\end{equation}
+with $A_6=-\log|G(z_*)|+A_1+A_2+A_3$ independent of $U$.
+
+\emph{Step 6: the lower bound from \textup{(H2)}.} Let $R=U^{1/q}$. The substitution $u=-r^q$ turns the left side of \eqref{eq:upper} into $\int_0^R\log^-|\hat f(-r)|\,k_U(r^q)qr^{q-1}dr$. By Lemma~\ref{lem:kernel}(i),
+\[
+k_U(r^q)qr^{q-1}\ge m_R(r):=\frac q\pi\max\Bigl\{0,\ r^{q-1}\Bigl(\frac1{1+r^{2q}}-\frac1{R^{2q}}\Bigr)\Bigr\}.
+\]
+On $[1,R]$ the function $m_R$ is non-increasing, since $\frac{d}{dr}\frac{r^{q-1}}{1+r^{2q}}=\frac{r^{q-2}((q-1)-(q+1)r^{2q})}{(1+r^{2q})^2}<0$ for $r\ge1$ and $r^{q-1}R^{-2q}$ increases. By \eqref{eq:Rapplied} on $(1,R)$ with $w=m_R$,
+\[
+\int_1^R\log^-|\hat f(-r)|\,m_R(r)\,dr\ge B'\int_{1+t_0}^Rm_R(r)(r-1)^q\,dr-\log^+C_0\int_1^\infty m_R .
+\]
+Here $\int_1^\infty m_R\le\frac q\pi\int_1^\infty r^{-q-1}dr=\frac1\pi$. Let $r_2=\max\{2,1+t_0\}$ and $R\ge r_2$. For $r\ge2$, by Bernoulli's inequality (for either sign of $1-q/r$),
+\[
+\frac{r^{q-1}(r-1)^q}{1+r^{2q}}=\frac1r\Bigl(1-\frac1r\Bigr)^q\frac{r^{2q}}{1+r^{2q}}\ge\frac1r\Bigl(1-\frac qr\Bigr)\bigl(1-r^{-2q}\bigr)\ge\frac1r\Bigl(1-\frac qr-r^{-2q}\Bigr),
+\]
+and $r^{q-1}(r-1)^qR^{-2q}\le r^{2q-1}R^{-2q}$, whose integral over $(0,R)$ is $\frac1{2q}$. Hence $\int_{1+t_0}^Rm_R(r)(r-1)^qdr\ge\frac q\pi\bigl(\log R-\log r_2-\frac q2-1-\frac1{2q}\bigr)$. Since $q\log R=\log U$,
+\begin{equation}\label{eq:lower}
+\int_{-U}^0\log^-|\hat f(-|u|^{1/q})|\,k_U(u)\,du\ge\frac{B'}\pi\log U-A_7 .
+\end{equation}
+
+\emph{Step 7: conclusion.} By \eqref{eq:upper} and \eqref{eq:lower}, $\frac{B'}\pi\log U-A_7\le A_6+\frac{(c+\delta)\sin^q\gamma}\pi\log U$ for all $U\ge2$, which is false for large $U$ because $(c+\delta)\sin^q\gamma<B'$. Hence $f\equiv0$.
+\end{proof}
+
+The sector $S$ is where the two hypotheses balance: in Step~7 both sides are multiples of $\log U$, with coefficients $(c+\delta)\sin^q\gamma/\pi$ from the growth (H1) along the ray $\arg z=\pi-\gamma$ and $B'/\pi$ from the decay (H2) along $\Rm$. A pointwise bound $|\hat f(\xi)|\le C_0e^{-B'|\xi|^q}$ gives the same coefficient $B'/\pi$; Lemma~R shows that the distributional bound loses nothing in the leading order.
+
+\begin{remark}[a log-integral form \auditonly]\label{rem:logint}
+Steps~1--5 do not use (H2): they give \eqref{eq:upper} for every $U\ge2$, with a constant independent of $U$, and (H2) is used only in Step~6 to bound the left side of \eqref{eq:upper} from below. Hence (H2) can be replaced by
+\begin{equation}\label{eq:logint}
+\limsup_{R\to\infty}\frac1{\log R}\int_1^R\log^-|\hat f(-r)|\,\frac{dr}{r^{q+1}}>c_p(B)\sin^q\frac\pi q .
+\end{equation}
+Indeed, for $r\ge1$ the kernel of Step~6 satisfies $m_R(r)\ge\frac q\pi r^{-q-1}(1-r^{-2q}-(r/R)^{2q})$ and $m_R(r)\ge\frac q{4\pi}r^{-q-1}$ for $1\le r\le2^{-1/q}R$. If $\int_1^M\log^-|\hat f(-r)|r^{-q-1}dr=\infty$ for some $M$, the second bound contradicts \eqref{eq:upper} for large $U$. Otherwise $I(R)=\int_1^R\log^-|\hat f(-r)|r^{-q-1}dr$ is finite, and for $1<M<R$, $0<\eta<1$ and $\tilde R=R^{1/(1-\eta)}$, \eqref{eq:upper} with $U=\tilde R^q$ and the first bound give
+\[
+\frac q\pi\Bigl(I(R)\bigl(1-M^{-2q}-R^{-2q\eta/(1-\eta)}\bigr)-I(M)\Bigr)\le A_6+\frac{(c+\delta)\sin^q\gamma}\pi\cdot\frac q{1-\eta}\log R ;
+\]
+dividing by $\frac q\pi\log R$ and letting $R\to\infty$, then $M\to\infty$ and $\eta,\delta\to0$, we get $\limsup I(R)/\log R\le c\sin^q\gamma$, contradicting \eqref{eq:logint}. Both sides of \eqref{eq:logint} are multiplied by $\lambda^{-q}$ under the dilation of Step~2, so the normalization is harmless. Conversely, (H2) implies \eqref{eq:logint} with the $\limsup$ at least $B'$, by \eqref{eq:Rapplied} with $w(r)=r^{-q-1}$; so the remark strengthens Theorem~\ref{thm:Mgen}. As a condition on $|\hat f|$, \eqref{eq:logint} is strictly weaker than (H2): a sparse sequence of bumps, such as $\sum_jj^{-2}e^{-2\pi(\xi+X_j)^2}$ with $X_j=2^{2^j}$ added to $e^{-2\pi\xi^2}$, changes $\int_1^R$ only by $o(\log R)$ (each bump costs a bounded amount, and $O(\log\log R)$ bumps lie below $R$), but destroys every distribution majorant of the form $C_0e^{-B't^2}$. (This particular sum is the Fourier transform of a function with $|f(x)|\le Ce^{-\pi x^2/2}$, and its log-integral has slope exactly the critical value $2\pi=c_2(\pi/2)$.)
+\end{remark}
+
+\begin{remark}[$p=2$: the Gaussian is extremal]\label{rem:hardy}
+For $p=2$, $b_2(2)=\pi$, and with $B=\pi A$, $B'=\pi A'$ Theorem~M says that $AA'>1$ suffices, as in Hardy's theorem. For $f=e^{-\pi x^2}$ ($A=A'=1$) we have $G(\zeta)=e^{-\pi\zeta^2}$, $Z(w)^2=-w$ and $H(w)=G(Z(w))=e^{\pi w}$, and \eqref{eq:J} is an identity. The arc term is exactly $0$ for every $U$, because $\log|H(Ue^{i\tau})|=\pi U\cos\tau$ and $a_U(\pi-\tau)=a_U(\tau)$. The ray and the negative axis contribute $\pm\pi\int_0^Uuk_U(u)du=\pm\bigl(\frac12\log(1+U^2)-\frac{U^2}2\log(1+U^{-2})\bigr)=\pm(\log U-\frac12)+O(U^{-2})$. So both logarithmic coefficients in Step~7 are attained, and the argument loses nothing at the leading order.
+\end{remark}
+
+\begin{remark}[the half-plane constant \auditonly]\label{rem:halfplane}
+Running the argument in $\Cp$ without the power map, that is, with Carleman's formula for half-discs centred at $0$, gives only
+\[
+B^{1/p}B'^{1/p'}>\frac{2\pi}p\bigl[(p-1)(p'^2-1)J_{p'}\bigr]^{1/p'},\qquad J_s=\int_0^\pi\sin^{s+1}\theta\,d\theta .
+\]
+Indeed, the arc term of Carleman's formula is at most $\frac{c+\delta}\pi J_qR^{q-1}+o(R^{q-1})$ by \eqref{eq:growth}, while Lemma~R with the non-increasing weight $u^{-2}-R^{-2}$ on $(1,R)$ shows that the half-line $\Rm$ contributes at most $-\frac{B'}\pi\frac{R^{q-1}}{q^2-1}(1+o(1))$; the contribution of $(0,\infty)$ is bounded above because $\hat f\in L^2$, and the sum over zeros is non-negative. The resulting constant is $2\pi$ at $p=2$, and its ratio to $b_2(p)$ is $3.20$, $2.44$, $2.00$, $1.71$, $1.49$, $1.29$ at $p=1.25$, $1.5$, $2$, $3$, $5$, $10$. This is the threshold that Dzhrbashyan's Theorem~1, in the one-sided form of the remark after its proof \cite{Dz}, gives when combined with Lemma~R; this is why we regard the non-sharp form of Theorem~M as known in substance.
+\end{remark}
+
+\begin{remark}[relation to Morgan's theorem]\label{rem:morgan}
+If (ii) of Theorem~M is replaced by the pointwise bound $|\hat f(\xi)|\le Ce^{-B'|\xi|^{p'}}$ for $\xi<0$, Theorem~M becomes the one-sided Morgan theorem \cite[\S2.3, (B)]{N93} (stated there for $p\ge2$ and $f$ in the Schwartz class; the case $p<2$ follows by exchanging $f$ and $\hat f$). The proof above, with Jensen's inequality in place of the Phragm\'en--Lindel\"of principle, is what allows the distributional hypothesis.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:exchange}]
+Let $g=\overline{\hat f}$. Then $\hat g=\overline f$, so $|g|=|\hat f|$ and $|\hat g|=|f|$ on $\R$, and Theorem~M applied to $g$ gives $g\equiv0$.
+\end{proof}
+
+\begin{corollary}[order level]\label{cor:order}
+Let $1<p<\infty$, $s>1$ with $\frac1p+\frac1s<1$, $\eps>0$ and $f\in L^2(\R)$. If $|f(x)|\le Ce^{-\eps|x|^p}$ for a.e.\ $x<0$ \textup(or $\int_{-\infty}^{-r}|f|\le Ce^{-\eps r^p}$ for $r\ge r_0$\textup) and $C_0e^{-\eps t^s}$ majorizes $|\hat f|$ in distribution on $\Rm$, then $f\equiv0$. The same holds with $f$ and $\hat f$ exchanged.
+\end{corollary}
+
+\begin{proof}
+Since $s>p'$, $e^{-\eps t^s}\le C_{B'}e^{-B't^{p'}}$ for every $B'>0$; take $B'$ with $\eps^{1/p}B'^{1/p'}>b_2(p)$ and apply Theorem~M, or Corollary~\ref{cor:exchange}.
+\end{proof}
+
+\begin{corollary}[exceptional sets growing polynomially at the origin]\label{cor:poly}
+Let $C_0e^{-Bt^p}$ and $C_0e^{-\eps t^s}$ majorize $|f|$ and $|\hat f|$ in distribution on $\Rm$, and assume that for some $K>0$ and $1\le\nu<p$, $\{x<0:|f(x)|>C_0e^{-Bt^p}\}\subset[-Kt^\nu,0]$ up to a null set for all $t\ge t_0$. If $\frac\nu p+\frac1s<1$, then $f\equiv0$. The same holds with $f$ and $\hat f$ exchanged.
+\end{corollary}
+
+\begin{proof}
+Outside a null set, for $x<-Kt_0^\nu$ every rational $t\in[t_0,(|x|/K)^{1/\nu})$ satisfies $x\notin[-Kt^\nu,0]$, so $|f(x)|\le C_0e^{-Bt^p}$; letting $t\uparrow(|x|/K)^{1/\nu}$ gives $|f(x)|\le C_0e^{-BK^{-p/\nu}|x|^{p/\nu}}$. Hence $\int_{-\infty}^{-r}|f|\le C_1e^{-BK^{-p/\nu}r^{p/\nu}}$ for $r\ge\max\{1,Kt_0^\nu\}$, a decay of order $p/\nu>1$, and Corollary~\ref{cor:order} with the exponents $p/\nu$ and $s$ applies because $\frac\nu p+\frac1s<1$.
+\end{proof}
+
+For $\nu=1$ and $s=p'$ the same argument gives $f\equiv0$ when $B^{1/p}B'^{1/p'}>K\,b_2(p)$; this is the case $N=1$, $y_1=0$ of Corollary~\ref{cor:loc}, proved in Section~\ref{sec:loc}.
+
+\section{Sharpness}\label{sec:sharp}
+
+Below the threshold, Theorem~\ref{thm:sharp} is the sharpness part of Morgan's theorem; Nazarov's construction \cite[l.~2296--2331]{N93} uses $F(z)=P(z)P(-\alpha^{1/q}z)$ with a suitable entire $P$ and gives the bounds up to factors $e^{o(|x|^q)}$, hence all strictly subcritical pairs. The following explicit construction, from the blind reconstruction, also covers the threshold \blindonly. For $p=2$ the threshold is attained by the Gaussian $e^{-\pi Ax^2}$ with $B=\pi A$, $B'=\pi/A$.
+
+\begin{lemma}\label{lem:angular}
+Let $1<q\le2$ and $H(\theta)=-\sin(q\theta+\pi/q)/\sin^q\theta$ for $0<\theta<\pi$. Then $H(\theta)\le H(\pi/q)=\sin^{1-q}(\pi/q)$. Moreover $\sin(\pi/q)>0$ and $\sin(q\pi+\pi/q)>0$.
+\end{lemma}
+
+\begin{proof}
+A computation gives $H'(\theta)=q\sin((q-1)\theta+\pi/q)/\sin^{q+1}\theta$. For $0<\theta<\pi$, $(q-1)\theta+\pi/q$ lies in $(\pi/q,(q-1)\pi+\pi/q)\subset(0,2\pi)$, because $q+1/q<3$; so $H'>0$ exactly for $\theta<\pi/q$, and the maximum is $H(\pi/q)=\sin(\pi/q)/\sin^q(\pi/q)$. Finally $q\pi+\pi/q\in(2\pi,\frac52\pi]$ for $1<q\le2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+\emph{The case $p\ge2$}, i.e.\ $1<q=p'\le2$. For $\mu>0$ and $\zeta\in\overline{\Cm}$ let
+\[
+E(\zeta)=\exp\bigl(i\mu e^{i\pi/q}(-\zeta)^q\bigr),\qquad F_1(\zeta)=\frac{E(\zeta)}{\zeta-i},
+\]
+where $(-\zeta)^q=r^qe^{iq\theta}$ for $-\zeta=re^{i\theta}$, $0\le\theta\le\pi$. Then $\log|E(\zeta)|=-\mu r^q\sin(q\theta+\pi/q)$, $F_1$ is analytic in $\Cm$ and continuous on $\overline{\Cm}$, and $|\zeta-i|\ge1+\eta$ on $\{\im\zeta=-\eta\}$, $\eta\ge0$.
+\begin{itemize}
+\item For $\xi<0$ ($\theta=0$): $|F_1(\xi)|\le|E(\xi)|=e^{-B'|\xi|^q}$ with $B'=\mu\sin(\pi/q)$.
+\item For $\xi>0$ ($\theta=\pi$): $|E(\xi)|=e^{-\mu\sin(q\pi+\pi/q)\xi^q}$, which decays by Lemma~\ref{lem:angular}. So $F_1\in L^1\cap L^2(\R)$.
+\item On $\im\zeta=-\eta$, $\eta>0$: $-\zeta=re^{i\theta}$ with $0<\theta<\pi$ and $r=\eta/\sin\theta$, so $\log|E(\zeta)|=\mu\eta^qH(\theta)\le\mu H_*\eta^q$ with $H_*=\sin^{1-q}(\pi/q)$. By Lemma~\ref{lem:angular} and continuity there are $\delta_1,c_0>0$ with $-\sin(q\theta+\pi/q)\le-c_0$ for $\theta\in[0,\delta_1]\cup[\pi-\delta_1,\pi]$; there $\log|E(\zeta)|\le-\mu c_0r^q\le-\mu c_0|\re\zeta|^q$, while for $\theta\in[\delta_1,\pi-\delta_1]$ we have $|\re\zeta|\le\eta\cot\delta_1$. Hence $\int_\R|F_1(\xi-i\eta)|\,d\xi\le C_1e^{\mu H_*\eta^q}$ for all $\eta\ge0$, with $C_1$ independent of $\eta$.
+\end{itemize}
+Let $f_1(x)=\int_\R F_1(\xi)e^{2\pi ix\xi}d\xi$, so that $f_1\in L^2\cap C_0(\R)$, $\hat f_1=F_1$ on $\R$ and $f_1\not\equiv0$. For $x<0$ we shift the contour to $\im\zeta=-\eta$; the vertical sides do not contribute, because $|F_1(\xi-i\eta')|\le e^{-\mu c_0|\xi|^q}$ for $|\xi|\ge\eta\cot\delta_1$ and $0\le\eta'\le\eta$. Since $|e^{2\pi ix(\xi-i\eta)}|=e^{-2\pi|x|\eta}$ for $x<0$,
+\[
+|f_1(x)|\le C_1\exp\bigl(\mu H_*\eta^q-2\pi|x|\eta\bigr)\qquad(\eta>0),
+\]
+and minimizing over $\eta$ by \eqref{eq:young} (with $r=q$, so $r'=p$) gives $|f_1(x)|\le C_1e^{-B_*|x|^p}$ for $x<0$, where $B_*=(2\pi)^p/(p(q\mu H_*)^{p/q})$. Then
+\[
+B_*^{1/p}B'^{1/q}=\frac{2\pi}{p^{1/p}(q\mu H_*)^{1/q}}(\mu\sin\tfrac\pi q)^{1/q}=\frac{2\pi}{p^{1/p}q^{1/q}}\Bigl(\frac{\sin(\pi/q)}{H_*}\Bigr)^{1/q}=b_2(p).
+\]
+Given $B,B'$ with $B^{1/p}B'^{1/q}\le b_2(p)$, take $\mu=B'/\sin(\pi/q)$; then $B_*=(b_2(p)B'^{-1/q})^p\ge B$, and $f_1$ has the required properties.
+
+\emph{The case $1<p<2$.} Then $\tilde p=p'>2$ and $\tilde p'=p$. By the first case, applied with $(\tilde p,B',B)$ in place of $(p,B,B')$ (note $b_2(\tilde p)=b_2(p)$ and $B'^{1/p'}B^{1/p}\le b_2(p)$), there is $h\not\equiv0$ with $|h(x)|\le Ce^{-B'|x|^{p'}}$ for $x<0$ and $|\hat h(\xi)|\le e^{-B|\xi|^p}$ for $\xi<0$. The function $f=\overline{\hat h}$ has $\hat f=\overline h$ and the required bounds.
+\end{proof}
+
+\begin{remark}[the critical case in Demange's setting \newinpaper]\label{rem:demange}
+In the normalization of \cite[Theorem~1.6.5]{Dem}, the threshold $B^{1/p}B'^{1/p'}=b_2(p)$ corresponds to $ab=\sin(\pi/p)$. The functions of Theorem~\ref{thm:sharp} at the threshold satisfy $|f(x)|e^{B|x|^p}\le C$ and $|\hat f(\xi)|e^{B'|\xi|^{p'}}\le C$ on the same half-line. We could not consult \cite[\S1.6]{Dem} beyond the statement quoted in Section~\ref{sec:known}, so we do not know whether these functions are ``solutions'' in the sense of that remark; we record the observation for the reader.
+\end{remark}
+
+\section{A single-scale one-sided Amrein--Berthier construction}\label{sec:AB}
+
+In this section $f\in L^2(\R)$ and $\|f\|_2=1$. For measurable $E,\Sigma\subset\Rm$ put $\alpha_E=\int_{\Rm\setminus E}|f|^2$ and $\beta_\Sigma=\int_{\Rm\setminus\Sigma}|\hat f|^2$, so that $\alpha(a)=\min_{|E|\le a}\alpha_E$ and $\beta(b)=\min_{|\Sigma|\le b}\beta_\Sigma$ (Section~\ref{sec:rearr}). Given $L>0$ and $\lambda\ge0$ let $I=(-L,0)$ and $f_\lambda(x)=e^{2\pi i\lambda x}f(x)$, so that $\hat f_\lambda(\xi)=\hat f(\xi-\lambda)$, and put
+\[
+\Sigma'=\bigl(\Sigma\cap(-\infty,-\lambda)\bigr)+\lambda\subset\Rm,\qquad \sigma=L\,\bigl|(\Sigma'+L^{-1}\Z)\cap(0,L^{-1})\bigr|\le L|\Sigma'|,
+\]
+\[
+E_L=E\cap(-\infty,-L),\qquad e=I\cap\bigcup_{k\ge1}(E_L+kL).
+\]
+
+\begin{proposition}[\auditonly]\label{prop:AB}
+Assume $\sigma<1$ and put $\kappa=\sigma/(1-\sigma)$. Then $|e|\le|E_L|$, and for all $\rho\in(0,1)$ and $\eta>0$ there is $\Phi\in H^2(\Cp)$ with $\|\Phi\|_2\le\rho^{-\kappa}$ and
+\begin{equation}\label{eq:ABapprox}
+\|\Phi-f_\lambda\|_{L^2(I\setminus e)}\le(1+\eta)\rho+\rho^{-\kappa}\bigl(\alpha_E^{1/2}+\beta_\Sigma^{1/2}\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since $I\cap(E_L+kL)=\bigl(E_L\cap(-(k+1)L,-kL)\bigr)+kL$, we have $|e|\le\sum_{k\ge1}|E_L\cap(-(k+1)L,-kL)|\le|E_L|$.
+
+\emph{The multiplier.} Let $T\subset\R/\Z$ be the image of $\Sigma'$ under $\xi\mapsto L\xi\bmod1$; then $|T|=\sigma$. Let $Q$ be the outer function in the unit disc with $|Q(e^{2\pi it})|=\rho$ for $t\in T$ and $|Q(e^{2\pi it})|=\rho^{-\kappa}$ otherwise. Then $\log|Q(0)|=\sigma\log\rho-(1-\sigma)\kappa\log\rho=0$, so after a unimodular factor $Q(0)=1$, and $|Q|\le\rho^{-\kappa}$ in the disc. The Fej\'er means $Q_n$ of $Q$ are polynomials of degree at most $n$ with $Q_n(0)=1$ and $|Q_n|\le\rho^{-\kappa}$ on the circle, and $Q_n\to Q$ a.e.\ on the circle. Put $q(\xi)=\overline{Q_n(e^{2\pi iL\xi})}=\sum_{k=0}^nq_ke^{-2\pi ikL\xi}$. Then $q_0=1$, $|q|\le\rho^{-\kappa}$, and $(q\hat g)^\vee(x)=\sum_kq_kg(x-kL)$ for $g\in L^2(\R)$.
+
+\emph{Frequency side.} For a.e.\ $\xi\in\Sigma'$ we have $|Q(e^{2\pi iL\xi})|=\rho$, so by dominated convergence $\int_{\Sigma'}|q\hat f_\lambda|^2\to\rho^2\int_{\Sigma'}|\hat f_\lambda|^2\le\rho^2$ as $n\to\infty$; fix $n$ with $\|q\hat f_\lambda\one_{\Sigma'}\|_2\le(1+\eta)\rho$. If $\xi\in\Rm\setminus\Sigma'$, then $\xi-\lambda\in\Rm\setminus\Sigma$, so $\|q\hat f_\lambda\one_{\Rm\setminus\Sigma'}\|_2\le\rho^{-\kappa}\beta_\Sigma^{1/2}$. Let $\Phi=(q\hat f_\lambda\one_{[0,\infty)})^\vee$; by (H-a), $\Phi\in H^2(\Cp)$, and $\|\Phi\|_2\le\rho^{-\kappa}$. Moreover $\|\Phi-(q\hat f_\lambda)^\vee\|_2=\|q\hat f_\lambda\one_{\Rm}\|_2\le(1+\eta)\rho+\rho^{-\kappa}\beta_\Sigma^{1/2}$.
+
+\emph{Time side.} Write $f_\lambda\one_{(-\infty,-L)}=g_1+h$ with $g_1=f_\lambda\one_{E_L}$ and $h=f_\lambda\one_{(-\infty,-L)\setminus E}$. Let $x\in I\setminus e$ and $k\ge1$. Then $x-kL<-L$ and $x-kL\notin E_L$, so $f_\lambda(x-kL)=h(x-kL)$. Since $q_0=1$ and $h=0$ on $I$,
+\[
+(q\hat f_\lambda)^\vee(x)-f_\lambda(x)=\sum_{k\ge1}q_kh(x-kL)=(q\hat h)^\vee(x)\qquad(x\in I\setminus e).
+\]
+Hence $\|(q\hat f_\lambda)^\vee-f_\lambda\|_{L^2(I\setminus e)}\le\rho^{-\kappa}\|h\|_2\le\rho^{-\kappa}\alpha_E^{1/2}$, and \eqref{eq:ABapprox} follows from the triangle inequality.
+\end{proof}
+
+\begin{remark}[recovering (AB$-$) \auditonly]\label{rem:ABrecover}
+Let $\alpha_E=\beta_\Sigma=0$, i.e.\ $E\supset\operatorname{supp}f\cap\Rm$ and $\Sigma\supset\operatorname{supp}\hat f\cap\Rm$ up to null sets, with $|E|,|\Sigma|<\infty$. Then $|E_L|\to0$ as $L\to\infty$ and $L|\Sigma'|\le L|\Sigma\cap(-\infty,-\lambda)|\to0$ as $\lambda\to\infty$ for fixed $L$. So, after Nazarov's normalization \cite[\S2.5]{N93}, one can take $\sigma\le\frac17$, hence $\kappa\le\frac16$, and Proposition~\ref{prop:AB} gives, for every $\rho\in(0,\frac12)$, $\Phi_\rho\in H^2(\Cp)$ with $\int_{I\setminus e}|\Phi_\rho-f_\lambda|^2\le4\rho^2$ and $\|\Phi_\rho\|_2\le\rho^{-1/6}$. These are the hypotheses of the approximation lemma \cite[Lemma~2.6, l.~2677--2694]{N93}, from which Nazarov's argument (l.~2880--2902) concludes. The parameters $(L,\lambda,e)$ are the same for every $\rho$; this is what makes the limit $\rho\to0$ possible.
+\end{remark}
+
+\subsection{Why the construction does not close the doubly distributional case}
+In the distributional setting the sets $E=E_a$ and $\Sigma=\Sigma_b$ must grow along a sequence of scales $(a_k,b_k)\to\infty$, so $(L,\lambda,e)$ must change with $k$. Three things go wrong.
+
+(O1) \emph{The modulation is not controlled by the data.} A useful choice of parameters needs $\kappa$ bounded while $\beta_\Sigma\to0$. Smallness of $L|\Sigma_b\cap(-\infty,-\lambda)|$ suffices, but in general $\lambda$ must pass the far components of $\Sigma_b$, and $a,b,\alpha(a),\beta(b)$ do not bound their position; see Example~\ref{ex:mod}.
+
+(O2) \heur\ \emph{The modulation enters exponentially.} Approximants at two scales can be compared only after multiplication by $e^{2\pi i(\lambda_k-\lambda_{k'})z}$, which is bounded in $\Cp$ only when $\lambda_k\ge\lambda_{k'}$, and interior information about $f$ itself carries the factor $e^{2\pi\lambda\im z}$. A comparison of scales therefore seems to need smallness of order $e^{-c\lambda(b)L}$, which is not implied by $\beta(b)\le e^{-Cab}$.
+
+(O3) \emph{There is no lower bound at a fixed scale} (Proposition~\ref{prop:noscale}). The far part $E_L$ can carry most of the mass of $f$ on $\Rm$ and reaches $I$ only through $e$, and an $H^2$ function can be $O(\eps)$ on most of $I$ and of size $\asymp1$ on a set of measure $a$, with norm $O(1)$. A multi-scale argument would need $I_k,e_k,\lambda_k$ consistent across $k$; in (AB$-$) all three are fixed once and for all.
+
+\begin{example}[\auditonly]\label{ex:mod}
+Let $\varphi(x)=e^{-\pi x^2}$, so $\hat\varphi=\varphi$. For $0<\delta\le\frac12$ and $X>0$ let
+\[
+f_X(x)=\varphi(x)\bigl(1+\delta e^{-2\pi iXx}\bigr),\qquad \hat f_X(\xi)=\varphi(\xi)+\delta\varphi(\xi+X).
+\]
+Let $r_0=\sqrt{\log(4/3)/\pi}\approx0.3026$, so that $\varphi(r_0)=\frac34$, and $X_0(\delta)=r_0+\sqrt{\log(4/\delta)/\pi}$.
+\begin{enumerate}
+\item[(i)] \emph{Time side, uniformly in $X$.} $|f_X|\le\frac32\varphi$ on $\R$, so $f_X^*(t)\le\frac32e^{-\pi t^2}$ and $\alpha(a)\le\frac94\int_a^\infty e^{-2\pi t^2}dt$.
+\item[(ii)] \emph{Frequency side, uniformly in $X$.} For $0<s<2$,
+\[
+|\{\xi<0:|\hat f_X(\xi)|>s\}|\le|\{\xi<0:\varphi(\xi)>\tfrac s2\}|+|\{\xi:\delta\varphi(\xi+X)>\tfrac s2\}|\le3\sqrt{\log(2/s)/\pi}.
+\]
+With $s=\Psi(t)=2e^{-\pi t^2/9}$ the right-hand side equals $t$. This covers the levels $\Psi(t)<1$, i.e.\ $t>t_1=(9\log2/\pi)^{1/2}\approx1.41$, which is all a distribution majorant needs; in fact it covers all $t>0$. So $\Psi$ majorizes $|\hat f_X|$ in distribution on $\Rm$ for every $X$, and $\beta(b)\le\int_b^\infty\Psi^2$.
+\item[(iii)] \emph{The modulation is forced to be large.} Let $X\ge X_0(\delta)$ and $J=(-X-r_0,-X+r_0)\subset\Rm$. For $\xi\in J$ we have $|\xi|\ge X-r_0$, hence $\varphi(\xi)\le\frac\delta4$, and $\delta\varphi(\xi+X)\ge\frac{3\delta}4$; so $|\hat f_X|\ge\frac\delta2$ on $J$, and every measurable $\Sigma\subset\Rm$ satisfies $|J\setminus\Sigma|\le4\beta_\Sigma/\delta^2$. Suppose $\lambda\le X-r_0$ and $L\ge1/(2r_0)$. Then $J\subset(-\infty,-\lambda)$, so $\Sigma'\cap(J+\lambda)=(\Sigma\cap J)+\lambda$, and $J+\lambda$ contains an interval of length $1/L$, i.e.\ a full period of $\R/L^{-1}\Z$. Hence $1-\sigma\le4L\beta_\Sigma/\delta^2$, i.e.
+\[
+\kappa\ge\frac{\delta^2}{4L\beta_\Sigma}-1 .
+\]
+The error in \eqref{eq:ABapprox} is at least $\beta_\Sigma^{1/2}$, so it is small only if $\beta_\Sigma$ is small, and then the norm bound $\rho^{-\kappa}$ explodes. For $L\ge1/(2r_0)$, useful parameters therefore require $\lambda>X-r_0$. Smaller $L$ escape this (e.g.\ $L=1/(7|\Sigma|)$ and $\lambda=0$ give $\sigma\le\frac17$), but they are useless on the time side once the time exceptional set $E$ contains $(-2L,0)$, since then $e=I$.
+\end{enumerate}
+Thus $\lambda$ cannot be bounded in terms of $(a,b,\alpha(a),\beta(b))$ (for $L\ge1/(2r_0)$), even with pointwise control on the time side. Each $f_X$ is, of course, covered by Theorem~M with the roles exchanged (Corollary~\ref{cor:exchange}).
+
+\heur\ For a single $f$, escaping far components of $\Sigma_b$ force $\lambda_k\to\infty$, but this is compatible with (LOC) of Section~\ref{sec:loc}. For example, $\hat f=\varphi+\sum_{j\ge1}\varphi(X_j/2)\,\varphi(\cdot+X_j)$ with $X_j=2^j$ has a Gaussian distribution majorant on $\Rm$ (with constant slightly below $\pi/5$) and infinitely many far components escaping to $-\infty$ one at a time, yet all its exceptional sets at the level $e^{-\pi T^2}$ lie in $[-2.24\,T,0]$ (numerically, Section~\ref{sec:numerics}). So (O1) obstructs the route of Proposition~\ref{prop:AB}, not the localization lemma. Gaussian-type majorants do not limit the number of far bumps, only how many are far at a given level.
+\end{example}
+
+\section{Localization}\label{sec:loc}
+
+\begin{definition}\label{def:loc}
+Let $g$ be measurable on $\Rm$, $\Phi$ positive and non-increasing, and $K>0$. The exceptional sets of $(g,\Phi)$ are \emph{$K$-localized around finitely many centres} if there are $N\in\N$, $y_1,\dots,y_N\le0$ and $t_0>0$ such that for every $t\ge t_0$
+\[
+\{x<0:|g(x)|>\Phi(t)\}\subset\bigcup_{i=1}^N[y_i-Kt,\,y_i+Kt]\quad\text{up to a null set.}
+\]
+The number $N$, the centres and $t_0$ may depend on $g$.
+\end{definition}
+
+\begin{proof}[Proof of Corollary~\ref{cor:loc}]
+Suppose first that the exceptional sets of $(f,C_0e^{-Bt^p})$ are $K$-localized, and let $Y=\max_i|y_i|$. Outside a null set the following holds for every $x<-Y-Kt_0$. Put $d=|x|-Y\le\operatorname{dist}(x,\{y_1,\dots,y_N\})$. Every rational $t\in[t_0,d/K)$ satisfies $x\notin\bigcup_i[y_i-Kt,y_i+Kt]$, hence $|f(x)|\le C_0e^{-Bt^p}$; letting $t\uparrow d/K$ gives $|f(x)|\le C_0e^{-BK^{-p}(|x|-Y)^p}$. For $\theta\in(0,1)$, convexity of $u\mapsto u^p$ gives $|x|^p\le\theta^{1-p}(|x|-Y)^p+(1-\theta)^{1-p}Y^p$, hence
+\[
+|f(x)|\le C_\theta e^{-\theta^{p-1}BK^{-p}|x|^p}\qquad(x<-Y-Kt_0),
+\]
+and $\int_{-\infty}^{-r}|f|\le C'_\theta e^{-\theta^{p-1}BK^{-p}r^p}$ for $r\ge\max\{1,Y+Kt_0\}$. Theorem~M with $\theta^{p-1}BK^{-p}$ in place of $B$ applies as soon as $\theta^{(p-1)/p}B^{1/p}B'^{1/p'}/K>b_2(p)$, which holds for $\theta$ close to $1$. If the exceptional sets of $(\hat f,C_0e^{-B't^{p'}})$ are $K$-localized, the same argument gives $|\hat f(\xi)|\le C_\theta e^{-\theta^{p'-1}B'K^{-p'}|\xi|^{p'}}$ for $\xi<-Y-Kt_0$, and Corollary~\ref{cor:exchange} with $p'$ in place of $p$ applies, since $b_2(p')=b_2(p)$ and $(B'K^{-p'})^{1/p'}B^{1/p}=B^{1/p}B'^{1/p'}/K$.
+\end{proof}
+
+\begin{LOC}[open]
+For every $p\in(1,\infty)$ there is $K=K(p)$ with the following property. If $C_0e^{-Bt^p}$ and $C_0e^{-B't^{p'}}$ majorize $|f|$ and $|\hat f|$ in distribution on $\Rm$, then for at least one of the pairs $(f,C_0e^{-Bt^p})$, $(\hat f,C_0e^{-B't^{p'}})$ the exceptional sets are $K$-localized around finitely many centres.
+\end{LOC}
+
+By Corollary~\ref{cor:loc}, (LOC) implies a positive answer to (b) with $K(p)=K\,b_2(p)$, and hence to (c) (Proposition~\ref{prop:constants}(iii)). Only one of the two sides is required to localize, and the number of centres may depend on $f$. All examples we know are consistent with (LOC) with $K=1$ (Remark~\ref{rem:atoms} and Example~\ref{ex:mod}).
+
+\begin{LOCp}[open]
+There is $K=K(p)\ge1$ such that, under the hypotheses of \textup{(LOC)}, $f\one_{\Rm}=f_1+f_2$ with $f_1,f_2\in L^2(\R)$ supported in $(-\infty,0]$, where
+\begin{enumerate}
+\item[(i)] $f_1$ satisfies \textup{(H1)} with $BK^{-p}$ in place of $B$, and
+\item[(ii)] $\hat f-\hat f_2$ has the distribution majorant $C_1e^{-B'K^{-p'}t^{p'}}$ on $\Rm$.
+\end{enumerate}
+\end{LOCp}
+
+If the exceptional sets of $(f,C_0e^{-Bt^p})$ are $K$-localized, then (LOC$'$) holds with any $K'>\max\{K,1\}$ in place of $K$, with $f_1=f\one_{\Rm}$ and $f_2=0$, by the proof of Corollary~\ref{cor:loc}. The support condition on $f_1,f_2$ is essential: without it the split $f_1=-f\one_{(0,\infty)}$, $f_2=f$ would satisfy (i) and (ii) for every $f$ (because $f_1=0$ on $\Rm$ and $\hat f-\hat f_2=0$), and Proposition~\ref{prop:LOCp} below would assert the open statement (b).
+
+\begin{proposition}\label{prop:LOCp}
+Let $C_0e^{-Bt^p}$ and $C_0e^{-B't^{p'}}$ majorize $|f|$ and $|\hat f|$ in distribution on $\Rm$, and suppose that $f\one_{\Rm}=f_1+f_2$ as in \textup{(LOC$'$)}. If $B^{1/p}B'^{1/p'}>K^2b_2(p)$, then $f\equiv0$. In particular \textup{(LOC$'$)} implies a positive answer to \textup{(b)} with $K(p)=K^2b_2(p)$.
+\end{proposition}
+
+\begin{proof}
+Let $h=f-f_2$. On $\Rm$ we have $h=f_1$, so $h$ satisfies (H1) with $BK^{-p}$, and $\hat h=\hat f-\hat f_2$ has the distribution majorant $C_1e^{-B'K^{-p'}t^{p'}}$ on $\Rm$. Since $(BK^{-p})^{1/p}(B'K^{-p'})^{1/p'}=B^{1/p}B'^{1/p'}/K^2>b_2(p)$, Theorem~M gives $h\equiv0$, i.e.\ $f=f_2$ is supported in $(-\infty,0]$. Suppose $f\not\equiv0$. By (H-a) and (H-b), $\int_{\Rm}\log^-|\hat f|\frac{d\xi}{1+\xi^2}<\infty$. On the other hand, by the hypothesis of (b), $\hat f$ itself has the distribution majorant $C_0e^{-B't^{p'}}$ on $\Rm$. Lemma~R on $(0,\infty)$ with $w(r)=\frac1{1+r^2}$, $h(r)=\log^-|\hat f(-r)|$ and $\psi(s)=\max\{0,B's^{p'}-\log C_0\}\one[s\ge t_0]$, as in the proof of Proposition~\ref{prop:H2}(i), gives $\int_{\Rm}\log^-|\hat f|\frac{d\xi}{1+\xi^2}\ge\int_{t_0}^\infty\psi(s)\frac{ds}{1+s^2}=\infty$, since $p'>1$. This contradiction shows $f\equiv0$.
+\end{proof}
+
+\subsection{An obstruction from Ingham's inequality}
+Obstruction (O1) would disappear if the multiplier $q$ of Proposition~\ref{prop:AB} could be replaced by a sum
+\[
+q(\xi)=1+\sum_{j=1}^nc_je^{-2\pi is_j\xi},\qquad s_1\ge L,\quad s_{j+1}-s_j\ge L,
+\]
+that is small on $\Sigma$ itself, $|q|\le\rho$ on $\Sigma$, with $\|q\|_\infty\le e^{O(Lb)}\rho^{-\kappa}$. The time side would survive, because the shifts are separated: the windows $I-s_j$ are disjoint, so $|I\cap\bigcup_j(E_L+s_j)|\le|E_L|$. Such $q$ do not exist once $\Sigma$ contains an interval $J$ with $L|J|>1$.
+
+\begin{proposition}\label{prop:ingham}
+Let $L>0$, let $J\subset\R$ be an interval with $L|J|>1$, and let $0=s_0<s_1<\dots<s_n$ with $s_{j+1}-s_j\ge L$. For $c_1,\dots,c_n\in\C$ and $q(\xi)=1+\sum_{j=1}^nc_je^{-2\pi is_j\xi}$,
+\[
+\int_J|q|^2\ge\frac1L\cot\frac{\pi}{2L|J|}\Bigl(1+\sum_{j=1}^n|c_j|^2\Bigr)\ge|J|\,\tilde c(L|J|),\qquad \tilde c(u)=\frac{\cot(\pi/(2u))}u>0\quad(u>1).
+\]
+In particular $|q|\le\rho$ a.e.\ on $J$ is impossible when $\rho^2<\tilde c(L|J|)$, whatever $n$, the $c_j$ and the $s_j$.
+\end{proposition}
+
+\begin{proof}
+This is Ingham's argument \cite{In} with the weight $w(\xi)=\cos(\pi(\xi-\xi_J)/\ell)$ on $J$, where $\ell=|J|$ and $\xi_J$ is the centre of $J$. Put $c_0=1$ and $d_j=c_je^{-2\pi is_j\xi_J}$. Since $0\le w\le1$ on $J$,
+\[
+\int_J|q|^2\ge\int_Jw|q|^2=\sum_{j,k}d_j\bar d_k\,K(s_j-s_k),\qquad K(s)=\int_{-\ell/2}^{\ell/2}\cos\frac{\pi u}\ell\,e^{-2\pi isu}\,du=\frac{2\ell\cos(\pi s\ell)}{\pi(1-4s^2\ell^2)} .
+\]
+For $|s|\ge L$ we have $|K(s)|\le\frac{2\ell}{\pi(4s^2\ell^2-1)}$, a decreasing function of $|s|$, and for fixed $j$ the $m$-th nearest point $s_k$ on each side of $s_j$ has $|s_j-s_k|\ge mL$. With $|d_j\bar d_k|\le\frac12(|d_j|^2+|d_k|^2)$ and $a=L\ell>1$,
+\[
+\Bigl|\sum_{j\ne k}d_j\bar d_kK(s_j-s_k)\Bigr|\le\sum_j|d_j|^2\sum_{k\ne j}|K(s_j-s_k)|\le\frac{4\ell}\pi\sum_{m\ge1}\frac1{4m^2a^2-1}\sum_j|c_j|^2 .
+\]
+By the partial fraction expansion of the cotangent, $\sum_{m\ge1}\frac1{4m^2a^2-1}=\frac12-\frac\pi{4a}\cot\frac\pi{2a}$. Since $K(0)=\frac{2\ell}\pi$, we get $\int_J|q|^2\ge\frac\ell a\cot\frac\pi{2a}\sum_{j\ge0}|c_j|^2=\frac1L\cot\frac\pi{2L|J|}\bigl(1+\sum_{j\ge1}|c_j|^2\bigr)$, and $\frac1L\cot\frac\pi{2L|J|}=|J|\,\tilde c(L|J|)$.
+\end{proof}
+
+The hypothesis $L|J|>1$ cannot be dropped \blindonly. If $L|J|<1$, the closed arc $A=\{e^{-2\pi iL\xi}:\xi\in\overline J\}$ is a proper arc of the unit circle. The union of $A$ with a small closed disc around $0$ has connected complement, so by Runge's theorem \cite[Theorem~13.6]{Ru} there are polynomials $P$ with $P(0)=1$ and $|P|\le\rho$ on $A$, for every $\rho>0$; then $q(\xi)=P(e^{-2\pi iL\xi})$ has the form above with $s_j=jL$ and $|q|\le\rho$ on $J$. Numerically, the minimum of $\int_J|q|^2$ over such $q$ tends to $0$ as $n\to\infty$ when $L|J|<1$ (Section~\ref{sec:numerics}).
+
+\heur\ Allowing gaps $g<L$ between the $s_j$, the windows $I-s_j$ overlap up to $\lceil L/g\rceil$ times, so $|e|\le\lceil L/g\rceil|E_L|$; if $\Sigma$ contains intervals of length $\asymp b$, Proposition~\ref{prop:ingham} forces $g\lesssim1/b$, and the upper bound becomes $|e|\lesssim Lb|E_L|$, which is $\ll L$ only if $|E_L|\ll1/b$. So the separated-shift route also requires localization: the far part of the time exceptional set must be a fraction $\ll1/(ab)$ of it, a quantitative form of the hypothesis on $E_L$ in Nazarov's proof of (AB$-$). Jessen's theorem (the mean value of $\log|q|$ is at least $\log|q_0|=0$ for such one-sided almost periodic polynomials) gives no obstruction for sets of finite measure; the obstruction is local, not global.
+
+\begin{remark}[a heuristic atom count, $p=2$ \heur]\label{rem:atoms}
+Test (LOC) on finite sums of Gaussian atoms $c\,e^{2\pi iXx}e^{-\pi(x-y)^2/w^2}$ with incoherent phases. A one-sided majorant $e^{-Bt^2}$ is a level-by-level budget of measure: at level $s$ the exceptional set may have measure $\sqrt{\log(1/s)/B}$. At deep levels an atom centred at $y=0$ costs the one-sided width $w\sqrt{\log(1/s)/\pi}$, and an atom centred at $y\ll0$ the two-sided width $2w\sqrt{\log(1/s)/\pi}$; in frequency the costs are the same with $w\leftrightarrow1/w$ and $y\leftrightarrow-X$, and widths of separated atoms add. Consequences of the count, \emph{uniformly in the positions of far atoms} (atoms whose distance to the origin exceeds their width at the levels considered), for atoms centred on the near side ($y_k<0$ in time, $X_k<0$ in frequency): one far atom forces $\sqrt{BB'}\le\pi/2$, and $N$ far time atoms force $\sqrt{BB'}\le\pi/(2N)$.
+
+For a fixed configuration the count fails at deep levels. A far atom of width $\le1$ is eventually absorbed: $f=\varphi(x)+\varphi(x+10)$ satisfies the hypotheses of (b) with every $\sqrt{BB'}<\pi$ (Section~\ref{sec:numerics}). Atoms centred on the far side cost nothing: $\varphi(x-y)e^{2\pi iXx}$ with $y,X\ge0$, and finite sums of such atoms such as $\varphi(x)+\varphi(x-3)e^{4\pi ix}$, reach $\sqrt{BB'}=\pi$. All these examples have exceptional sets in $[-t,0]$ for large $t$, i.e.\ they are consistent with (LOC) with $K=1$, which would give the sharp answer $K(2)=b_2(2)=\pi$ in (b). The count ignores cancellations between atoms; controlling them is what a proof of (LOC) would have to supply.
+\end{remark}
+
+\section{Numerical evidence}\label{sec:numerics}
+No proof in this paper depends on a computation. The programs of Section~\ref{sec:code} were rerun for this paper, and the numbers below are taken from these reruns.
+\begin{enumerate}
+\item \emph{Harmonic measure of the half-disc} (Lemma~\ref{lem:kernel}). The densities $k_U,a_U$ reproduce at $w=i$ the values of the asymmetric harmonic functions $\im w$, $\re w^2$, $\im(w-0.37)^3$, $\log|w-(0.4-0.9i)|$, $\re(w+0.6+0.2i)^{-1}$ and $\re e^{(0.3+0.8i)w}$ for $U\in\{2,7.5,50,1000\}$, with worst relative error $8.2\cdot10^{-11}$ (\texttt{h1}); random tests give $2.5\cdot10^{-11}$, and the densities agree with the pull-back of the Poisson kernel of the half-plane to $9.25\cdot10^{-13}$ (\texttt{r1\_harmonic\_measure}) and symbolically (\texttt{r1\_kernel\_symbolic}). The bounds (i) and (ii) hold on grids for $2\le U\le10^6$, and the bound for $a_U$ is attained at $U=2$, $\tau=\pi/2$ (\texttt{h1}).
+\item \emph{Constants} (Lemma~\ref{lem:cp}). The identities hold to relative errors $5.3\cdot10^{-15}$ and $4.0\cdot10^{-16}$ (\texttt{h1}) and $1.6\cdot10^{-12}$ (\texttt{check\_theorem\_M\_constants}); $|b_2(p)-b_2(p')|\le2.2\cdot10^{-15}$, and $\max_pb_2(p)=\pi$ is attained at $p=2$ (\texttt{h1}).
+\item \emph{Lemma~R.} On $3000$ random step-function instances ($429$ of them with $h=+\infty$ on a cell) there is no violation; the minimal finite slack is $-1.1\cdot10^{-16}$, i.e.\ round-off. In the equality case the two sides agree to $4.4\cdot10^{-16}$; improving the shift in Lemma~R by $0.05$ or $0.2$, or taking an increasing weight, violates the inequality (by $0.188$, $0.786$ and $44.3$), so neither the shift nor the monotonicity of the weight can be dropped (\texttt{h2}). Further random tests: $200$ instances with minimal slack $25.5$ (\texttt{check\_theorem\_M\_constants}), and $300$ instances and a tight case with both sides equal to $6.061755$ (\texttt{lemma\_r\_and\_spread}).
+\item \emph{Step~6 of the proof of Theorem~M.} For $q\in\{1.2,2,3.5\}$ and $U\in\{10^2,10^4,10^8\}$ the weight $m_R$ is dominated by the pulled-back kernel and is non-increasing, and the integral in \eqref{eq:lower} exceeds the proved lower bound, e.g.\ $4.7323$ against $3.9898$ for $q=2$, $U=10^8$ (\texttt{check\_theorem\_M\_constants}). For the minimal exceptional configuration allowed by the majorant, the left side of \eqref{eq:lower} grows in $\log U$ with slopes $0.9943$, $0.6361$, $0.2116$ (between $U=10^4$ and $10^8$) against the asymptotic values $B'/\pi=1$, $0.6366$, $0.2228$ for $q=2,1.5,3$, and spread-out configurations give larger values (\texttt{h2}).
+\item \emph{The chain of inequalities for $p=2$} (\texttt{h3}). For $f=e^{-\pi x^2}$, \eqref{eq:J} is an identity (error $\le5\cdot10^{-14}$). For the Gaussian plus a bump, which creates zeros in the half-disc, \eqref{eq:J} is strict, and the gap equals the Green potential of the zeros ($3.948427$ for $600$ zeros at $U=10^4$, $\eps=0.01$). As $\eps\to0$, the left side of \eqref{eq:upper} grows with slope $1$ in $\log U$ for the Gaussian, and with slopes tending to $1$ ($0.994$ and $0.979$ at the largest $U$) for bumps at distance $6$ and $20$: a far bump costs a bounded amount.
+\item \emph{Morgan's extremal function} (\texttt{h4}). For the extremal function of \cite[l.~2256--2331]{N93} with $q=1.25,1.5,1.75$, the ratio of the decay on the decay ray to the growth is $\sin^q(\pi/q)$ ($0.514663$, $0.805927$, $0.956537$), and \eqref{eq:J} holds as an identity to $1.8\cdot10^{-12}$, with up to $82$ zeros on the decay ray inside the half-disc.
+\item \emph{Threshold examples} (Theorem~\ref{thm:sharp}, \texttt{r2\_extremal}). The maximum of the function $H$ of Lemma~\ref{lem:angular} on $(0,\pi)$ is attained at $\pi/q$ for $1<q\le2.617$; for $q>(3+\sqrt5)/2$ it moves to $\theta\to\pi$, but the construction is used only for $q\le2$. The formula for $H'$ is confirmed to $8.2\cdot10^{-10}$. At $x=-3$, $-\log|f(x)|/|x|^p$ equals $471.505$, $31.738$, $9.806$ against $B_*=471.529$, $31.825$, $\pi^2$ for $q=1.25,1.5,2$, and $B_*^{1/p}B'^{1/q}=b_2(p)$ to all printed digits; for $F_1=E/(\zeta-i)$, $\log|f_1(x)|+B_*|x|^p$ stays between $-5.1$ and $-0.29$ on $[-3,-0.5]$.
+\item \emph{The half-plane constant} (Remark~\ref{rem:halfplane}, \texttt{h1}). The closed form agrees with the value derived from Carleman's formula; its ratio to $b_2(p)$ is $3.2005$, $2.4391$, $2$ for $p=1.25,1.5,2$ (and $1.7069$, $1.4850$, $1.2929$ for $p=3,5,10$ by a direct quadrature, which is not among the programs), and $\int_1^R(x^{-2}-R^{-2})x^q\,dx/R^{q-1}\to2/(q^2-1)$.
+\item \emph{Example~\ref{ex:mod}} (\texttt{h5}). $r_0=0.302609$, and $X_0(\delta)=1.6836$, $1.3862$, $1.1162$ for $\delta=0.01,0.1,0.5$; the ratio $\min_J|\hat f_X|/(\delta/2)$ is $1.5$. The majorant $\Psi$ holds for all $t\in(0,12]$ and $X\in\{X_0(\delta),5,50,300\}$. The effective constant computed by the program at $t=64$ is $0.349\approx\pi/9$ for $X\ge50$, where the bump lies outside the main superlevel interval, and $2.67$ for $X=5$, where it has been absorbed. With $\Sigma=\{|\hat f_X|>10^{-6}\}$, the choice $L=1/(7|\Sigma|)\approx0.024$, $\lambda=0$ gives $\sigma\le\frac17$. The bound in (ii) holds with the factor $0.9753$ (\texttt{check\_theorem\_M\_constants}).
+\item \emph{Ingham's inequality} (Proposition~\ref{prop:ingham}). Over $720$ configurations of $L$-separated frequencies, the smallest eigenvalue of the Gram matrix of $\int_J|q|^2$, divided by $\frac1L\cot\frac\pi{2L|J|}$, is at least $1.39$ (\texttt{h6}); in other random tests the ratio is at least $13.09$, $4.24$, $2.45$, $1.95$, $1.65$ for $L|J|=1.05,1.2,1.5,2,4$ (\texttt{r6\_ingham}). Below the threshold the minimum tends to $0$ for equally spaced frequencies: for $L|J|=0.5$ it is $4.2\cdot10^{-2}$, $2.7\cdot10^{-3}$, $1.1\cdot10^{-5}$, $4.2\cdot10^{-8}$ with $n=4,8,16,24$ (\texttt{r6\_ingham}).
+\item \emph{Attempts at counterexamples} (\texttt{h7}). (a) The far-side atoms $\varphi(x-y)e^{2\pi iXx}$ ($y,X\ge0$) and $\varphi(x)+\varphi(x-3)e^{4\pi ix}$ satisfy $|f|\le\varphi$ and $|\hat f|\le\varphi$ (resp.\ $\le2\varphi$) on $\Rm$. (b) For frequency bumps at $-12$, $-50$, $-200$ the effective distributional constant at $t=4,20,80,400,3000$ is $0.131$, $0.067$, $0.091$, $0.785$, $2.737$, tending to $\pi$, while the log-integral of Remark~\ref{rem:logint} has slope tending to the critical value, with a bounded deficit ($8.83$ at $U=10^{10}$). (c) For the sum in the last paragraph of Example~\ref{ex:mod}, the exceptional sets at the level $e^{-\pi T^2}$, $T\in[4,1000]$, have measure at most $2.236\,T$ and lie in $[-2.236\,T,0]$. (d) For $f=\varphi(x)+\varphi(x+10)$ the time-side effective constant at $t=4,20,80,400,3000$ is $0.3491$, $0.7854$, $2.4053$, $2.9865$, $3.1207$, tending to $\pi$, while $|\hat f|\le2\varphi$.
+\item \emph{Checks of the blind reconstruction} (\texttt{lemma\_r\_and\_spread}). For the Gaussian the pieces of the Poisson--Jensen identity cancel to $10^{-14}$ for several base points; for a Gaussian plus a bump at $-5$ the Jensen gap stays bounded ($1.53$ to $1.99$); for bumps at $-2^k$ with amplitudes $e^{-\pi4^k}$ the pointwise exponent of $\hat f$ on $\Rm$ is $\pi/2$, while the distributional one is about $2.18$ ($\sqrt{BB'}\approx2.615<\pi$).
+\end{enumerate}
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item \emph{The doubly distributional problem.} Questions (a), (b) and (c) of Problem~\ref{prob:main} remain open when both conditions are in distribution and no localization is assumed. Theorem~M settles the case where one of the two conditions is a pointwise or an $L^1$-tail bound, and Corollary~\ref{cor:loc} the case where the exceptional sets of one side are $K$-localized around finitely many centres.
+\item \emph{The localization lemma.} Prove or disprove (LOC), or its decomposition form (LOC$'$). Either would give (b), with $K(p)=K\,b_2(p)$ and $K(p)=K^2b_2(p)$ respectively, and hence (c). All examples we know are consistent with (LOC) with $K=1$ (Remark~\ref{rem:atoms}, Example~\ref{ex:mod}).
+\item \emph{Constants.} If (b) holds, is $K(p)=b_2(p)$, the lower bound of Proposition~\ref{prop:constants}(ii)? If (a) holds, what is the best constant $C$? We only know $C>2\pi$.
+\item \emph{A multi-scale construction.} Is there a version of Proposition~\ref{prop:AB} with parameters $(I_k,e_k,\lambda_k)$ consistent across scales, or a substitute for the modulation, which avoids (O1)--(O3)?
+\item \emph{Literature.} Is the sector version of Morgan's theorem with the sharp constant $b_2(p)$, for one-sided integral conditions, contained in Havin--J\"oricke \cite[pp.~128--137]{HJ} or in Levin's Lectures~24--25 \cite{Le}? We could not access these pages.
+\item \emph{Demange's critical case.} Check Remark~\ref{rem:demange} against \cite[\S1.6]{Dem}.
+\end{enumerate}
+
+\section{Computations}\label{sec:code}
+The folder \texttt{code/} next to this paper contains the programs used in Section~\ref{sec:numerics} and their outputs (the files \texttt{*\_output.txt}). They come from three sources: the original write-up of the results (\emph{construction}), the hostile audit, and the blind reconstruction, and they are unchanged copies. Comments in the programs refer to the numbering of the write-ups for which they were written (for example, Example~3.3 there is Example~\ref{ex:mod} here). All programs were rerun for this paper from copies in a scratch directory, with Python~3.12.3, NumPy~2.5.5, SciPy~1.18.1, SymPy~1.14.0 and mpmath~1.3.0. The reruns reproduce the numbers quoted in the construction and in the hostile audit, and the outputs of the blind reconstruction are byte-identical to its stored outputs. Each program runs in at most ten seconds, except \texttt{h4\_morgan\_extremal.py} (about $40$ seconds) and \texttt{h5\_example\_3\_3.py} (about $70$ seconds).
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}}
+program & origin & used for\\\hline
+\texttt{check\_halfdisc\_kernel.py} & construction & Lemma~\ref{lem:kernel}: mass and symmetric test functions\\
+\texttt{check\_theorem\_M\_constants.py} & construction & Lemma~\ref{lem:cp}; Step~6; the Gaussian ray term; Lemma~R; Example~\ref{ex:mod}(ii)\\
+\texttt{h1\_kernel\_and\_constants.py} & hostile audit & Lemma~\ref{lem:kernel} (asymmetric tests, bounds); Lemma~\ref{lem:cp}; $b_2$; Remark~\ref{rem:halfplane}\\
+\texttt{h2\_lemma\_R\_adversarial.py} & hostile audit & Lemma~R (random, equality, sharpness); Step~6 configurations\\
+\texttt{h3\_theorem\_M\_chain.py} & hostile audit & Steps~3--5 for $p=2$; Green potentials of zeros\\
+\texttt{h4\_morgan\_extremal.py} & hostile audit & Morgan's extremal function; \eqref{eq:J}\\
+\texttt{h5\_example\_3\_3.py} & hostile audit & Example~\ref{ex:mod}\\
+\texttt{h6\_ingham.py} & hostile audit & Proposition~\ref{prop:ingham}\\
+\texttt{h7\_counterexample\_attempts.py} & hostile audit & Remarks~\ref{rem:logint} and~\ref{rem:atoms}; Example~\ref{ex:mod}, last paragraph\\
+\texttt{lemma\_r\_and\_spread.py} & blind reconstruction & Lemma~R; Poisson--Jensen identity; spread-out bumps\\
+\texttt{r1\_harmonic\_measure.py} & blind reconstruction & Lemma~\ref{lem:kernel}; monotonicity of the weight; $\log R$ asymptotics\\
+\texttt{r1\_kernel\_symbolic.py} & blind reconstruction & Lemma~\ref{lem:kernel}, symbolically\\
+\texttt{r2\_extremal.py} & blind reconstruction & Theorem~\ref{thm:sharp}; Lemma~\ref{lem:angular}\\
+\texttt{r6\_ingham.py} & blind reconstruction & Proposition~\ref{prop:ingham}; necessity of $L|J|>1$\\
+\end{tabular}
+\end{center}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{JPR}
+\raggedright
+
+\bibitem[AB]{AB}
+W.~O.~Amrein and A.~M.~Berthier, \emph{On support properties of $L^p$-functions and their Fourier transforms}, J. Funct. Anal. \textbf{24} (1977), no.~3, 258--267, \href{https://doi.org/10.1016/0022-1236(77)90056-8}{doi:10.1016/0022-1236(77)90056-8}.
+
+\bibitem[BD]{BD}
+A.~Bonami and B.~Demange, \emph{A survey on uncertainty principles related to quadratic forms}, Collect. Math. \textbf{2006}, Vol. Extra, 1--36.
+
+\bibitem[BDJ]{BDJ}
+A.~Bonami, B.~Demange and P.~Jaming, \emph{Hermite functions and uncertainty principles for the Fourier and the windowed Fourier transforms}, Rev. Mat. Iberoamericana \textbf{19} (2003), no.~1, 23--55.
+
+\bibitem[Ben]{Ben}
+M.~Benedicks, \emph{On Fourier transforms of functions supported on sets of finite Lebesgue measure}, J. Math. Anal. Appl. \textbf{106} (1985), no.~1, 180--183, \href{https://doi.org/10.1016/0022-247X(85)90140-4}{doi:10.1016/0022-247X(85)90140-4}.
+
+\bibitem[CGP]{CGP}
+E.~Cordero, G.~Giacchi and E.~Pucci, \emph{Anisotropic uncertainty principles for metaplectic operators}, \href{https://arxiv.org/abs/2601.16279}{arXiv:2601.16279} (2026).
+
+\bibitem[Dem]{Dem}
+B.~Demange, \emph{Uncertainty principles associated to non-degenerate quadratic forms}, M\'em. Soc. Math. Fr. (N.S.) \textbf{119} (2009), \href{https://doi.org/10.24033/msmf.431}{doi:10.24033/msmf.431}.
+
+\bibitem[Dz]{Dz}
+M.~M.~Dzhrbashyan (\foreignlanguage{russian}{М.~М.~Джрбашян}), \foreignlanguage{russian}{\emph{Теоремы единственности для преобразований Фурье и для бесконечно дифференцируемых функций}} [Uniqueness theorems for Fourier transforms and for infinitely differentiable functions], Izv. Akad. Nauk Armyan. SSR Ser. Fiz.-Mat. Nauk \textbf{10} (1957), no.~6, 7--24 (Russian). Scanned copy in the Pan-Armenian Digital Library: \url{https://arar.sci.am/Content/23626/file_0.pdf}.
+
+\bibitem[Ga]{Ga}
+J.~B.~Garnett, \emph{Bounded Analytic Functions}, revised first edition, Graduate Texts in Mathematics \textbf{236}, Springer, New York, 2007, \href{https://doi.org/10.1007/0-387-49763-3}{doi:10.1007/0-387-49763-3}.
+
+\bibitem[HJ]{HJ}
+V.~Havin and B.~J\"oricke, \emph{The Uncertainty Principle in Harmonic Analysis}, Ergebnisse der Mathematik und ihrer Grenzgebiete (3) \textbf{28}, Springer, Berlin, 1994, \href{https://doi.org/10.1007/978-3-642-78377-7}{doi:10.1007/978-3-642-78377-7}.
+
+\bibitem[HW]{HW}
+S.~Huang and Z.~Wang, \emph{Dynamical versions of Morgan's uncertainty principle and electromagnetic Schr\"odinger evolutions}, \href{https://arxiv.org/abs/2502.02255}{arXiv:2502.02255} (2025).
+
+\bibitem[Hv]{Hv}
+V.~P.~Havin, \emph{On the uncertainty principle in harmonic analysis}, in: Twentieth Century Harmonic Analysis---A Celebration, NATO Sci. Ser. II Math. Phys. Chem. \textbf{33}, Kluwer, Dordrecht, 2001, 3--29, \href{https://doi.org/10.1007/978-94-010-0662-0_1}{doi:10.1007/978-94-010-0662-0\_1}.
+
+\bibitem[In]{In}
+A.~E.~Ingham, \emph{Some trigonometrical inequalities with applications to the theory of series}, Math. Z. \textbf{41} (1936), 367--379.
+
+\bibitem[JPR]{JPR}
+T.~S.~Jensen, D.~Pilod and J.~P.~G.~Ramos, \emph{Discrete unique continuation for Schr\"odinger equations}, \href{https://arxiv.org/abs/2611.17073}{arXiv:2611.17073} (2026).
+
+\bibitem[Le]{Le}
+B.~Ya.~Levin, \emph{Lectures on Entire Functions}, in collaboration with Yu.~Lyubarskii, M.~Sodin and V.~Tkachenko, Transl. Math. Monogr. \textbf{150}, Amer. Math. Soc., Providence, RI, 1996, \href{https://doi.org/10.1090/mmono/150}{doi:10.1090/mmono/150}.
+
+\bibitem[LL]{LL}
+E.~H.~Lieb and M.~Loss, \emph{Analysis}, 2nd edition, Graduate Studies in Mathematics \textbf{14}, Amer. Math. Soc., Providence, RI, 2001.
+
+\bibitem[Lys]{Lys}
+T.~K.~Lysen, \emph{A discrete Hardy uncertainty principle}, \href{https://arxiv.org/abs/2605.03679}{arXiv:2605.03679} (2026).
+
+\bibitem[Mal]{Mal}
+B.~Malman, \emph{Spectral clumping for functions decreasing rapidly on a half-line}, \href{https://arxiv.org/abs/2310.20188}{arXiv:2310.20188} (2023).
+
+\bibitem[Mor]{Mor}
+G.~W.~Morgan, \emph{A note on Fourier transforms}, J. London Math. Soc. \textbf{9} (1934), no.~3, 187--192, \href{https://doi.org/10.1112/jlms/s1-9.3.187}{doi:10.1112/jlms/s1-9.3.187}.
+
+\bibitem[N92]{N92}
+F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap. Nauchn. Sem. POMI \textbf{201} (1992), 117--123 (Russian); English transl. J. Math. Sci. (N.Y.) \textbf{78} (1996), no.~2, 195--198, \href{https://doi.org/10.1007/BF02366034}{doi:10.1007/BF02366034}. Quoted from the Russian original.
+
+\bibitem[N93]{N93}
+F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl. St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717 (Zbl 0822.42001). Quoted from the English AMS-\TeX{} file \texttt{paper.tex}, dated 28 December 1992, posted on the author's web page; archived copy of 22 March 2023: \url{https://web.archive.org/web/20230322034253/https://users.math.msu.edu/users/fedja/Published/paper.tex}. Line numbers refer to this file.
+
+\bibitem[PW]{PW}
+R.~E.~A.~C. Paley and N.~Wiener, \emph{Fourier Transforms in the Complex Domain}, Amer. Math. Soc. Colloq. Publ. \textbf{19}, Amer. Math. Soc., New York, 1934, \href{https://doi.org/10.1090/coll/019}{doi:10.1090/coll/019}.
+
+\bibitem[Ru]{Ru}
+W.~Rudin, \emph{Real and Complex Analysis}, 3rd edition, McGraw-Hill, New York, 1987.
+
+\bibitem[SOS]{SOS}
+Curated by Paata Ivanisvili, \emph{On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem}, preprint, 2026, in this collection (\texttt{paper/semi-one-sided}).
+
+\end{thebibliography}
+
+\end{document}

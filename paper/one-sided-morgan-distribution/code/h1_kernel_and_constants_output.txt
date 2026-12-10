@@ -1,0 +1,60 @@
+1. Half-disc harmonic measure at w=i, asymmetric harmonic test functions
+   U=    2.0 1                      quadrature= 1.000000000000000 exact= 1.000000000000000 err=0.0e+00
+   U=    2.0 Im w                   quadrature= 1.000000000000000 exact= 1.000000000000000 err=0.0e+00
+   U=    2.0 Re w^2                 quadrature=-1.000000000000000 exact=-1.000000000000000 err=0.0e+00
+   U=    2.0 Im (w-0.37)^3          quadrature=-0.589300000000000 exact=-0.589300000000000 err=0.0e+00
+   U=    2.0 log|w-(0.4-0.9i)|      quadrature= 0.663537500729960 exact= 0.663537500729960 err=1.1e-16
+   U=    2.0 Re 1/(w-(-0.6-0.2i))   quadrature= 0.333333333333333 exact= 0.333333333333333 err=5.6e-17
+   U=    2.0 Re exp((0.3+0.8i)w)    quadrature= 0.429260355042192 exact= 0.429260355042192 err=0.0e+00
+   U=    7.5 1                      quadrature= 1.000000000000000 exact= 1.000000000000000 err=0.0e+00
+   U=    7.5 Im w                   quadrature= 1.000000000000000 exact= 1.000000000000000 err=0.0e+00
+   U=    7.5 Re w^2                 quadrature=-1.000000000000001 exact=-1.000000000000000 err=8.9e-16
+   U=    7.5 Im (w-0.37)^3          quadrature=-0.589300000000006 exact=-0.589300000000000 err=6.4e-15
+   U=    7.5 log|w-(0.4-0.9i)|      quadrature= 0.663537500729960 exact= 0.663537500729960 err=1.1e-16
+   U=    7.5 Re 1/(w-(-0.6-0.2i))   quadrature= 0.333333333333333 exact= 0.333333333333333 err=5.6e-17
+   U=    7.5 Re exp((0.3+0.8i)w)    quadrature= 0.429260355042192 exact= 0.429260355042192 err=1.7e-16
+   U=   50.0 1                      quadrature= 1.000000000000000 exact= 1.000000000000000 err=0.0e+00
+   U=   50.0 Im w                   quadrature= 1.000000000000000 exact= 1.000000000000000 err=4.4e-16
+   U=   50.0 Re w^2                 quadrature=-1.000000000000000 exact=-1.000000000000000 err=0.0e+00
+   U=   50.0 Im (w-0.37)^3          quadrature=-0.589300000000350 exact=-0.589300000000000 err=3.5e-13
+   U=   50.0 log|w-(0.4-0.9i)|      quadrature= 0.663537500729960 exact= 0.663537500729960 err=0.0e+00
+   U=   50.0 Re 1/(w-(-0.6-0.2i))   quadrature= 0.333333333333333 exact= 0.333333333333333 err=1.1e-16
+   U=   50.0 Re exp((0.3+0.8i)w)    quadrature= 0.429260355042228 exact= 0.429260355042192 err=3.6e-14
+   U= 1000.0 1                      quadrature= 1.000000000000000 exact= 1.000000000000000 err=2.2e-16
+   U= 1000.0 Im w                   quadrature= 1.000000000000000 exact= 1.000000000000000 err=2.2e-16
+   U= 1000.0 Re w^2                 quadrature=-1.000000000000114 exact=-1.000000000000000 err=1.1e-13
+   U= 1000.0 Im (w-0.37)^3          quadrature=-0.589300000081835 exact=-0.589300000000000 err=8.2e-11
+   U= 1000.0 log|w-(0.4-0.9i)|      quadrature= 0.663537500729960 exact= 0.663537500729960 err=1.1e-16
+   U= 1000.0 Re 1/(w-(-0.6-0.2i))   quadrature= 0.333333333333334 exact= 0.333333333333333 err=3.3e-16
+   worst relative error 8.2e-11
+2. Kernel bounds
+   U=      2.0: min k=0.00e+00, max(k-1/(pi(1+u^2)))=-6.37e-02, min(k-lower)=0.00e+00, max a_U/(8 sin/(3 pi U))=1.000000
+   U=      2.5: min k=0.00e+00, max(k-1/(pi(1+u^2)))=-4.39e-02, min(k-lower)=0.00e+00, max a_U/(8 sin/(3 pi U))=0.892857
+   U=     10.0: min k=0.00e+00, max(k-1/(pi(1+u^2)))=-3.15e-03, min(k-lower)=0.00e+00, max a_U/(8 sin/(3 pi U))=0.757576
+   U=   1000.0: min k=0.00e+00, max(k-1/(pi(1+u^2)))=-3.18e-07, min(k-lower)=0.00e+00, max a_U/(8 sin/(3 pi U))=0.750001
+   U=1000000.0: min k=0.00e+00, max(k-1/(pi(1+u^2)))=-3.18e-13, min(k-lower)=0.00e+00, max a_U/(8 sin/(3 pi U))=0.750000
+   all kernel bounds hold: True  (ratio = 1 exactly at U = 2, tau = pi/2: the bound is sharp)
+3. c_p identity and Lemma 2.3
+   max rel. error of sup identity: 5.3e-15;  of Lemma 2.3: 4.0e-16
+4. b_2 symmetry and maximum
+   max |b2(p)-b2(p')| = 2.2e-15;  max b2 = 3.141592653589791 at p = 2.000000;  pi = 3.141592653589793
+   b2(1.25)=2.239116 b2(1.5)=2.879227 b2(2)=3.141593 b2(3)=2.879227 b2(10)=1.402751
+5. Remark 2.8: half-plane threshold (Carleman's formula in C_+) versus b_2(p)
+   p= 1.25: stated=7.1663841456 derived=7.1663841456 ratio to b2=3.2005; int_1^R (x^-2-R^-2)x^q dx / R^(q-1) at R=1e30: 0.083333 vs 2/(q^2-1)=0.083333
+   p= 1.50: stated=7.0226709505 derived=7.0226709505 ratio to b2=2.4391; int_1^R (x^-2-R^-2)x^q dx / R^(q-1) at R=1e30: 0.250000 vs 2/(q^2-1)=0.250000
+   p= 2.00: stated=6.2831853072 derived=6.2831853072 ratio to b2=2.0000; int_1^R (x^-2-R^-2)x^q dx / R^(q-1) at R=1e30: 0.666667 vs 2/(q^2-1)=0.666667
+   p= 3.00: stated=4.9144835429 derived=4.9144835429 ratio to b2=1.7069; int_1^R (x^-2-R^-2)x^q dx / R^(q-1) at R=1e30: 1.600000 vs 2/(q^2-1)=1.600000
+   p= 5.00: stated=3.3251942487 derived=3.3251942487 ratio to b2=1.4850; int_1^R (x^-2-R^-2)x^q dx / R^(q-1) at R=1e30: 3.555555 vs 2/(q^2-1)=3.555556
+   p=10.00: stated=1.8135507075 derived=1.8135507075 ratio to b2=1.2929; int_1^R (x^-2-R^-2)x^q dx / R^(q-1) at R=1e30: 8.522138 vs 2/(q^2-1)=8.526316
+6. Elementary bounds
+   Step 4a MVT bound violations on grid: 0
+   Step 4b concavity bound violations: 0
+   int_0^pi sin(t) log(pi/(pi-t)) dt = 1.648277638705 <= pi = 3.141592653590: True
+   max_r r^(q-1)/(1+r^(2q)) over q-list = 0.893583 <= 1
+   min_[0,1] (arctan u - pi u/4) = 0.00e+00 (>= 0, equality at 0 and 1)
+   Step 6: violations of k_U(r^q)qr^(q-1) >= m_R, of monotonicity, or of the integral bound: 0
+7. Remark 2.7 (Gaussian): exact values
+   U=      2.0: arc= 5.6e-17  ray=0.358431853589  closed form=0.358431853589  ray-(log U-1/2)= 1.65e-01
+   U=     10.0: arc= 0.0e+00  ray=1.810043715762  closed form=1.810043715762  ray-(log U-1/2)= 7.46e-03
+   U=   1000.0: arc= 0.0e+00  ray=6.407756028982  closed form=6.407756028982  ray-(log U-1/2)= 7.50e-07
+   U=1000000.0: arc= 0.0e+00  ray=13.315510557965  closed form=13.315510557965  ray-(log U-1/2)= 7.53e-13

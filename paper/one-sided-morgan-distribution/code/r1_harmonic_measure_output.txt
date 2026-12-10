@@ -1,0 +1,15 @@
+== 1. half-disc harmonic measure ==
+max |Poisson integral - exact| over random tests: 2.46e-11
+== 1b. explicit kernels = pull-back of the upper half-plane Poisson kernel under ((R+z)/(R-z))^2 ==
+   max relative difference over random points: 9.25e-13
+== 2. monotonicity of W_R on [s1, R^(1/q)] and W_R >= V_R ==
+  all (q, y0, R) tested: W_R non-increasing on [s1, R^(1/q)] and W_R >= V_R  (no FAIL lines above)
+== 3. log R asymptotics of the two competing terms ==
+  q=1.25: L(R) - (y0 B'/pi) log R = -1.1252 (R=1e+02), -1.1465 (R=1e+04), -1.1470 (R=1e+06), -1.1470 (R=1e+08)
+  q=1.5: L(R) - (y0 B'/pi) log R = -1.3466 (R=1e+02), -1.4006 (R=1e+04), -1.4029 (R=1e+06), -1.4030 (R=1e+08)
+  q=2.0: L(R) - (y0 B'/pi) log R = -1.7522 (R=1e+02), -1.9507 (R=1e+04), -1.9704 (R=1e+06), -1.9724 (R=1e+08)
+  q=3.0: L(R) - (y0 B'/pi) log R = -2.2889 (R=1e+02), -3.0584 (R=1e+04), -3.2422 (R=1e+06), -3.2828 (R=1e+08)
+  U(R) - (y0 A sin^q/pi) log R = +0.000030  (R=1e+02)
+  U(R) - (y0 A sin^q/pi) log R = +0.000000  (R=1e+04)
+  U(R) - (y0 A sin^q/pi) log R = +0.000000  (R=1e+06)
+  U(R) - (y0 A sin^q/pi) log R = +0.000000  (R=1e+08)

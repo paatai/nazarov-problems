@@ -564,6 +564,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
     support hypothesis), F4 (Rem. 4.4 heuristic claims false), F6 (prior art Dzhrbashyan 1957 gives the non-sharp form), F7 (Ex. 3.3 closing paragraph).
     **VERIFIED → N130 PARTIAL (modest)** (19:31 PT; Theorem M with the sharp constant NEW AFAWCT); AUDIT.md verdict, NOTE status table, YAML, sheet, README updated;
     paper v1 writer (paper/one-sided-morgan-distribution) launched (bc-2d411767…).
+    Paper v1 written (20:25 PT): 19 pp.; main.tex md5 c351c37e…, main.pdf e7927867…; coordinator rebuild clean; flagged: Havin–Jöricke / Levin not accessible;
+    Dzhrbashyan's one-sided half-line (OCR (0,∞) vs hostile (−∞,0)); one-pass items; Rem. 5.2 (Demange) and Rem. 4.4 (log-integral form) writer-only; constants in
+    Steps 4, 6; merged proof of Prop. 7.2; five items without DOI. Source + STATUS + code committed (PDF held back); two paper audits launched.
 
 ## Twenty-second wave: second passes (launched 2026-12-08 11:58 PT; ~3 h; ranked list `targets/SECOND_PASS_CANDIDATES.md`, all STILL OPEN)
 - mini-observations / N146: the |E|^{c+ε} sublevel bound of Borichev–Nazarov–Sodin via equal-mass atomisation + BNS comparison lemma;

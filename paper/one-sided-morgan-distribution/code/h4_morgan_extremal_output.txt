@@ -1,0 +1,27 @@
+q=1.25: g_P=4.442883, alpha=0.819101, beta=3.180753, phi=0.942478 (= pi/q - pi/2), growth c_F=3.632664, decay B'=1.869600, B'/c_F=0.514663 = sin^q(pi/q)=0.514663; N=508
+   truncation check |logF(N) - logF(larger N)| = 5.7e-14
+   R=   20: logF/R^q at theta=(gamma/2, gamma, (gamma+pi)/2): [2.5653 1.5154 0.3443] vs model [2.5733 1.8696 0.7425]; decay-axis average logF/x^q = -1.6638 vs -B' = -1.8696; max_th logF/(R sin th)^q = 3.1690 at th=2.111 (c_F=3.6327 at 2.513)
+   R=  100: logF/R^q at theta=(gamma/2, gamma, (gamma+pi)/2): [2.6183 1.6831 0.5267] vs model [2.5733 1.8696 0.7425]; decay-axis average logF/x^q = -1.6816 vs -B' = -1.8696; max_th logF/(R sin th)^q = 3.3556 at th=2.270 (c_F=3.6327 at 2.513)
+   R=  400: logF/R^q at theta=(gamma/2, gamma, (gamma+pi)/2): [2.6144 1.747  0.5992] vs model [2.5733 1.8696 0.7425]; decay-axis average logF/x^q = -1.7273 vs -B' = -1.8696; max_th logF/(R sin th)^q = 3.4363 at th=2.344 (c_F=3.6327 at 2.513)
+   U=  10.3: (J) lhs=1.37137392 rhs=1.37137392 diff= 1.3e-12 | ray=0.28035 neg=-1.21963 arc=2.31065  [zeros on the decay ray inside: 8]
+   U=  31.7: (J) lhs=1.37137392 rhs=1.37137392 diff= 1.8e-12 | ray=0.71023 neg=-1.85605 arc=2.51720  [zeros on the decay ray inside: 25]
+   U= 101.0: (J) lhs=1.37137392 rhs=1.37137392 diff= 1.1e-12 | ray=1.25097 neg=-2.47667 arc=2.59707  [zeros on the decay ray inside: 82]
+   slopes in log U over [10,101]: ray=0.4252, -neg=0.5506; limit for both = B'/pi = c_F sin^q(gamma)/pi = 0.5951 (slow o(R^q) convergence, see the profile lines); arc -> beta sin(phi) = 2.5733 (observed 2.5971)
+q=1.5: g_P=3.141593, alpha=0.577350, beta=3.627599, phi=0.523599 (= pi/q - pi/2), growth c_F=3.898109, decay B'=3.141593, B'/c_F=0.805927 = sin^q(pi/q)=0.805927; N=614
+   truncation check |logF(N) - logF(larger N)| = 8.5e-14
+   R=   20: logF/R^q at theta=(gamma/2, gamma, (gamma+pi)/2): [1.8526 3.0125 0.7484] vs model [1.8138 3.1416 0.9389]; decay-axis average logF/x^q = -3.0188 vs -B' = -3.1416; max_th logF/(R sin th)^q = 3.7500 at th=2.016 (c_F=3.8981 at 2.094)
+   R=  100: logF/R^q at theta=(gamma/2, gamma, (gamma+pi)/2): [1.8457 3.0984 0.8682] vs model [1.8138 3.1416 0.9389]; decay-axis average logF/x^q = -3.0722 vs -B' = -3.1416; max_th logF/(R sin th)^q = 3.8465 at th=2.058 (c_F=3.8981 at 2.094)
+   R=  400: logF/R^q at theta=(gamma/2, gamma, (gamma+pi)/2): [1.8317 3.122  0.9055] vs model [1.8138 3.1416 0.9389]; decay-axis average logF/x^q = -3.1049 vs -B' = -3.1416; max_th logF/(R sin th)^q = 3.8742 at th=2.079 (c_F=3.8981 at 2.094)
+   U=  10.3: (J) lhs=1.14063983 rhs=1.14063983 diff= 8.9e-16 | ray=1.21335 neg=-1.76442 arc=1.69171  [zeros on the decay ray inside: 5]
+   U=  31.7: (J) lhs=1.14063983 rhs=1.14063983 diff= 4.7e-15 | ray=2.17569 neg=-2.85045 arc=1.81540  [zeros on the decay ray inside: 18]
+   U= 101.0: (J) lhs=1.14063983 rhs=1.14063983 diff= 8.4e-15 | ray=3.24892 neg=-3.96251 arc=1.85423  [zeros on the decay ray inside: 58]
+   slopes in log U over [10,101]: ray=0.8916, -neg=0.9628; limit for both = B'/pi = c_F sin^q(gamma)/pi = 1.0000 (slow o(R^q) convergence, see the profile lines); arc -> beta sin(phi) = 1.8138 (observed 1.8542)
+q=1.75: g_P=4.442883, alpha=0.418247, beta=5.904893, phi=0.224399 (= pi/q - pi/2), growth c_F=6.018423, decay B'=5.756845, B'/c_F=0.956537 = sin^q(pi/q)=0.956537; N=745
+   truncation check |logF(N) - logF(larger N)| = 1.1e-13
+   R=   20: logF/R^q at theta=(gamma/2, gamma, (gamma+pi)/2): [1.3402 5.7203 0.911 ] vs model [1.314  5.7568 0.9891]; decay-axis average logF/x^q = -5.7028 vs -B' = -5.7568; max_th logF/(R sin th)^q = 5.9807 at th=1.783 (c_F=6.0184 at 1.795)
+   R=  100: logF/R^q at theta=(gamma/2, gamma, (gamma+pi)/2): [1.3261 5.7502 0.9701] vs model [1.314  5.7568 0.9891]; decay-axis average logF/x^q = -5.7364 vs -B' = -5.7568; max_th logF/(R sin th)^q = 6.0115 at th=1.793 (c_F=6.0184 at 1.795)
+   R=  400: logF/R^q at theta=(gamma/2, gamma, (gamma+pi)/2): [1.3187 5.7549 0.9828] vs model [1.314  5.7568 0.9891]; decay-axis average logF/x^q = -5.7492 vs -B' = -5.7568; max_th logF/(R sin th)^q = 6.0164 at th=1.793 (c_F=6.0184 at 1.795)
+   U=  10.3: (J) lhs=0.95875170 rhs=0.95875170 diff=-1.9e-14 | ray=2.92082 neg=-3.20452 arc=1.24245  [zeros on the decay ray inside: 4]
+   U=  31.7: (J) lhs=0.95875170 rhs=0.95875170 diff=-1.2e-14 | ray=4.87103 neg=-5.23233 arc=1.32005  [zeros on the decay ray inside: 13]
+   U= 101.0: (J) lhs=0.95875170 rhs=0.95875170 diff= 1.6e-15 | ray=6.94582 neg=-7.32908 arc=1.34201  [zeros on the decay ray inside: 42]
+   slopes in log U over [10,101]: ray=1.7630, -neg=1.8067; limit for both = B'/pi = c_F sin^q(gamma)/pi = 1.8325 (slow o(R^q) convergence, see the profile lines); arc -> beta sin(phi) = 1.3140 (observed 1.3420)

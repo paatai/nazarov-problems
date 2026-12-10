@@ -1,0 +1,45 @@
+== (a) max of H(theta) on (0, pi) vs H(pi/q) ==
+  q=1.0100: argmax=3.11049 (pi/q=3.11049), max H=1.035315, H(pi/q)=1.035315, log|F| on R_+ coefficient -sin(q pi+pi/q)=-0.0003
+  q=1.1000: argmax=2.85600 (pi/q=2.85599), max H=1.135053, H(pi/q)=1.135053, log|F| on R_+ coefficient -sin(q pi+pi/q)=-0.0286
+  q=1.2500: argmax=2.51328 (pi/q=2.51327), max H=1.142077, H(pi/q)=1.142077, log|F| on R_+ coefficient -sin(q pi+pi/q)=-0.1564
+  q=1.5000: argmax=2.09440 (pi/q=2.09440), max H=1.074570, H(pi/q)=1.074570, log|F| on R_+ coefficient -sin(q pi+pi/q)=-0.5000
+  q=1.7500: argmax=1.79519 (pi/q=1.79520), max H=1.019226, H(pi/q)=1.019226, log|F| on R_+ coefficient -sin(q pi+pi/q)=-0.8467
+  q=2.0000: argmax=1.57080 (pi/q=1.57080), max H=1.000000, H(pi/q)=1.000000, log|F| on R_+ coefficient -sin(q pi+pi/q)=-1.0000
+  q=2.3000: argmax=1.36591 (pi/q=1.36591), max H=1.027860, H(pi/q)=1.027860, log|F| on R_+ coefficient -sin(q pi+pi/q)=-0.7401
+  q=2.6000: argmax=1.20830 (pi/q=1.20830), max H=1.113498, H(pi/q)=1.113498, log|F| on R_+ coefficient -sin(q pi+pi/q)=-0.0483
+  q=2.6170: argmax=1.20044 (pi/q=1.20044), max H=1.120227, H(pi/q)=1.120227, log|F| on R_+ coefficient -sin(q pi+pi/q)=-0.0027
+  q=2.7000: argmax=3.14149 (pi/q=1.16355), max H=13818924165.245743, H(pi/q)=1.156095, log|F| on R_+ coefficient -sin(q pi+pi/q)=+0.2193
+  q=3.0000: argmax=3.14149 (pi/q=1.04720), max H=865875369136.259155, H(pi/q)=1.333333, log|F| on R_+ coefficient -sin(q pi+pi/q)=+0.8660
+  (for q > (3+sqrt5)/2 = 2.6180 the maximum moves to theta -> pi, the construction is used only for q <= 2)
+== (b) H'(theta) = q sin((q-1)theta + pi/q)/sin^{q+1}(theta) ==
+  max relative error 8.18e-10
+== (c) decay of f on R_-: -log|f(x)|/|x|^p -> B_* and B_*^{1/p} B'^{1/q} = b_2(p) ==
+  q=1.25 (p=5.0000): B_*=471.528525, B'=0.587785, B_*^(1/p) B'^(1/q)=2.239116, b_2(p)=2.239116
+     x=-0.50: log|f|=    -11.8515, -log|f|/|x|^p=379.24755, |f|/saddle-prediction=1.00089
+     x=-1.00: log|f|=   -467.7027, -log|f|/|x|^p=467.70271, |f|/saddle-prediction=0.90774
+     x=-1.50: log|f|=  -3576.1622, -log|f|/|x|^p=470.93494, |f|/saddle-prediction=0.97696
+     x=-2.00: log|f|= -15084.1181, -log|f|/|x|^p=471.37869, |f|/saddle-prediction=0.84569
+     x=-3.00: log|f|=-114575.6426, -log|f|/|x|^p=471.50470, |f|/saddle-prediction=1.24424
+  q=1.5 (p=3.0000): B_*=31.824857, B'=0.866025, B_*^(1/p) B'^(1/q)=2.879227, b_2(p)=2.879227
+     x=-0.50: log|f|=     -2.5408, -log|f|/|x|^p= 20.32614, |f|/saddle-prediction=1.00494
+     x=-1.00: log|f|=    -30.0452, -log|f|/|x|^p= 30.04522, |f|/saddle-prediction=1.00065
+     x=-1.50: log|f|=   -105.4273, -log|f|/|x|^p= 31.23771, |f|/saddle-prediction=0.99989
+     x=-2.00: log|f|=   -252.4674, -log|f|/|x|^p= 31.55843, |f|/saddle-prediction=1.00588
+     x=-3.00: log|f|=   -856.9305, -log|f|/|x|^p= 31.73817, |f|/saddle-prediction=1.01247
+  q=2.0 (p=2.0000): B_*=9.869604, B'=1.000000, B_*^(1/p) B'^(1/q)=3.141593, b_2(p)=3.141593
+     x=-0.50: log|f|=     -1.8950, -log|f|/|x|^p=  7.58014, |f|/saddle-prediction=1.00000
+     x=-1.00: log|f|=     -9.2972, -log|f|/|x|^p=  9.29724, |f|/saddle-prediction=1.00000
+     x=-1.50: log|f|=    -21.6342, -log|f|/|x|^p=  9.61522, |f|/saddle-prediction=1.00000
+     x=-2.00: log|f|=    -38.9061, -log|f|/|x|^p=  9.72651, |f|/saddle-prediction=1.00000
+     x=-3.00: log|f|=    -88.2541, -log|f|/|x|^p=  9.80601, |f|/saddle-prediction=1.00000
+  q=2.5 (p=1.6667): B_*=6.627718, B'=0.951057, B_*^(1/p) B'^(1/q)=3.048603, b_2(p)=3.048603
+     x=-0.50: log|f|=     -1.8800, -log|f|/|x|^p=  5.96857, |f|/saddle-prediction=0.98771
+     x=-1.00: log|f|=     -6.5276, -log|f|/|x|^p=  6.52756, |f|/saddle-prediction=0.99571
+     x=-1.50: log|f|=    -12.9925, -log|f|/|x|^p=  6.61010, |f|/saddle-prediction=0.99776
+     x=-2.00: log|f|=    -21.0542, -log|f|/|x|^p=  6.63165, |f|/saddle-prediction=0.99859
+     x=-3.00: log|f|=    -41.4380, -log|f|/|x|^p=  6.64044, |f|/saddle-prediction=0.99928
+== (d) critical example F_1 = F/(zeta - i): log|f_1(x)| + B_*|x|^p stays bounded above on R_- ==
+   (and |F_1(xi)| <= |F(xi)| = exp(-B'|xi|^q) on R_-, so B_*^{1/p} B'^{1/q} = b_2(p) exactly)
+  q=1.25: log|f_1(x)| + B_* |x|^p at x=-0.5,-1,-2,-3: -0.8296, -2.6342, -4.4369, -5.0643
+  q=1.5: log|f_1(x)| + B_* |x|^p at x=-0.5,-1,-2,-3: -0.2856, -1.1444, -2.1334, -2.7272
+  q=2.0: log|f_1(x)| + B_* |x|^p at x=-0.5,-1,-2,-3: -0.4368, -0.8760, -1.4224, -1.7764

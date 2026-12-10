@@ -1,0 +1,22 @@
+A. random instances (exact step-function arithmetic)
+   3000 instances (429 with h=+inf on a cell): violations = 0, minimal finite slack = -1.110e-16
+B. equality and sharpness
+   equality case h = psi(x-c): lhs - rhs = 4.44e-16
+   shift x-c -> x-c+0.05: lhs - rhs = -1.878e-01  (negative = the shift cannot be improved)
+   shift x-c -> x-c+0.2: lhs - rhs = -7.860e-01  (negative = the shift cannot be improved)
+   increasing weight (hypothesis violated): lhs - rhs = -4.430e+01  (negative = monotonicity of w is needed)
+C. tightness of the hypothesis
+   h_sharp admissible: True;  h_sharp raised on one step admissible: False
+D. Step-6 configuration: (1,R), weight m_R, psi_0; minimal versus spread-out exceptional sets
+   q=2.0, B'=3.142, U=1e+04: minimal=    5.5304  pointwise=    8.0892  spread-out swaps=[595.6593, 4322.714, 132.2308, 36.5476]  (all >= minimal: True)
+   q=2.0, B'=3.142, U=1e+06: minimal=   10.0877  pointwise=   12.6943  spread-out swaps=[60568.2346, 437147.2843, 12554.5173, 41.1049]  (all >= minimal: True)
+   q=2.0, B'=3.142, U=1e+08: minimal=   14.6881  pointwise=   17.2995  spread-out swaps=[6070999.5765, 43767967.7042, 1252127.8824, 45.7053]  (all >= minimal: True)
+      slopes d/dlogU between U=1e4 and 1e8: minimal=0.9943, pointwise=1.0000, swaps=[659085.731, 4751577.3818, 135933.7007, 0.9943];  B'/pi=1.0000
+   q=1.5, B'=2.000, U=1e+04: minimal=    4.2639  pointwise=    5.3245  spread-out swaps=[624.447, 2420.8909, 201.1159, 9.343]  (all >= minimal: True)
+   q=1.5, B'=2.000, U=1e+06: minimal=    7.1913  pointwise=    8.2563  spread-out swaps=[62266.2404, 242170.3332, 19667.9287, 12.2704]  (all >= minimal: True)
+   q=1.5, B'=2.000, U=1e+08: minimal=   10.1228  pointwise=   11.1880  spread-out swaps=[6226946.4875, 24218624.9813, 1965753.8155, 15.2019]  (all >= minimal: True)
+      slopes d/dlogU between U=1e4 and 1e8: minimal=0.6361, pointwise=0.6366, swaps=[676014.3262, 2629240.9523, 213407.1728, 0.6361];  B'/pi=0.6366
+   q=3.0, B'=0.700, U=1e+04: minimal=    0.7226  pointwise=    1.4495  spread-out swaps=[35.1224, 967.1941, 4.673, 86.9081]  (all >= minimal: True)
+   q=3.0, B'=0.700, U=1e+06: minimal=    1.6640  pointwise=    2.4755  spread-out swaps=[4263.8794, 105003.0342, 405.5709, 87.8492]  (all >= minimal: True)
+   q=3.0, B'=0.700, U=1e+08: minimal=    2.6714  pointwise=    3.5016  spread-out swaps=[444951.1274, 10686076.223, 39843.1475, 88.8566]  (all >= minimal: True)
+      slopes d/dlogU between U=1e4 and 1e8: minimal=0.2116, pointwise=0.2228, swaps=[48306.1415, 1160120.9725, 4325.4074, 0.2116];  B'/pi=0.2228
