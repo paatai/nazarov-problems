@@ -1,5 +1,13 @@
 # STATUS — paper/ad-regular-zbar-kernel
 
+## Version 2, revision 2 (17:03 PT; coordinator, one line)
+
+- Audit 1's confirmation of revision 1 (`AUDIT_paper_1_v2.md`) returned FAIL on one wording item only; audit 2's confirmation returned PASS.
+- Applied exactly (line 217): "which gives the divergence almost everywhere in Theorem~\ref{thm:C}(a) only for finite $G$;" →
+  "which gives the unboundedness; it checked the divergence almost everywhere in Theorem~\ref{thm:C}(a) only for finite $G$, where it follows from the
+  fixed-point criterion;".
+- Rebuilt in /tmp (four pdflatex passes): 33 pp., no undefined references, no LaTeX warnings, one pre-existing 3.09pt overfull hbox.
+- `main.tex` md5 `66d643ca832cbaa175268c8d33b1aa7e`, `main.pdf` md5 `d896919dfdcfd7c910b470177fe4b722`. Awaiting confirmation of revision 2 by both auditors.
 ## Version 2
 
 Status: **REVISION 1 of version 2** (2026-12-10), awaiting confirmation by both paper auditors. `main.tex` md5

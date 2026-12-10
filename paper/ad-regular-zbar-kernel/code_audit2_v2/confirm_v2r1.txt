@@ -1,0 +1,49 @@
+--- identifiers
+main.tex (working tree) md5:  a00ba68e432a8d7efa58491dc889ed3f   expected a00ba68e432a8d7efa58491dc889ed3f
+main.tex at 98a16640 md5:      a00ba68e432a8d7efa58491dc889ed3f
+main.pdf (working tree) md5:  1efab8b75216524b6c07f6cf21518222   expected 1efab8b75216524b6c07f6cf21518222
+--- build in /tmp/n053_audit2_v2r1_build
+pdflatex pass 1 exit 0
+pdflatex pass 2 exit 0
+pdflatex pass 3 exit 0
+errors (lines starting with '!'): 0
+LaTeX/package warnings: 0
+undefined references/citations: 0
+rerun requests in final log: 0
+overfull boxes:
+Overfull \hbox (3.09113pt too wide) in paragraph at lines 973--974
+underfull boxes:
+Underfull \vbox (badness 10000) has occurred while \output is active []
+page shipped out after the underfull vbox: 28
+Title:           Singular integrals with kernel conj(z)/z^2 on self-similar and Moran sets
+Author:          Curated by Paata Ivanisvili
+Creator:         
+Producer:        
+Pages:           33
+extracted text identical to working-tree main.pdf
+unresolved '??' or '[?]' in PDF text: 0
+--- formalities
+58:\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+6:pdfauthor={Curated by Paata Ivanisvili}
+1246:\subsection*{Acknowledgments}
+1247-This work was done with Grok Bot and Cursor agents.
+PDF text: 'Curated by Paata Ivanisvili' occurrences (title page and running heads): 17
+PDF text: prescribed acknowledgment present: 1
+company/product/contact names in main.tex (excluding the prescribed acknowledgment line):
+  none
+company/product names in PDF text outside the acknowledgment sentence:
+  none
+--- key phrases of the required fixes in main.tex (count of lines containing each)
+R1a: 1  [provided in the latter case that no Moran set given by a limit of shifts of the sequence of patterns lies in a line]
+R1b: 1  [For the whole span we obtain them for uniformly separated Moran sets whose sequence of patterns has a periodic sequence in its orbit closure]
+R2a: 1  [Their proofs apply to every admissible twisted kernel (Section~\ref{sec:moran}); since every kernel in $\cK$ is odd, they give the conclusions for every $k\in\cK\setminus\{0\}$ when all linear parts $L^a_j$ are $\pm\mathrm{id}$]
+R2b: 1  [and the problem concerns patterns with other linear parts.]
+R3a: 1  [since Wang \cite{Wan97} extended Schief's theorem \cite{Sch94} to graph-directed sets]
+R3b: 2  [So Theorem~\ref{thm:G} holds under the graph-directed open set condition.]
+R3c: 1  [\bibitem{Wan97} J. Wang, \emph{The open set conditions for graph directed self-similar sets}, Random Comput. Dynam. \textbf{5} (1997), no.~4, 283--305.]
+R4a: 1  [\emph{Full independent reconstruction and audit:} the unboundedness of $T_K$ in Theorem~\ref{thm:E}]
+R4b: 1  [the pure unrectifiability in Theorem~\ref{thm:E} rests on Lemma~\ref{lem:touchpu}, see the next item, and its divergence almost everywhere is covered by the last item]
+R4c: 1  [the divergence almost everywhere in Theorem~\ref{thm:A} for infinite $G$ (Section~\ref{subsec:everyG}) and in Theorem~\ref{thm:E} (through Lemma~\ref{lem:morandich})]
+R4d: 1  [the proof for Theorem~\ref{thm:E} combines the transport argument of Lemma~\ref{lem:morandich}, which the blind reconstruction gave under the assumption of boundedness but which does not use it, with the reconstructed proof that $B<\infty$]
+F7a: 1  [conditioning on the vertex at time $0$, which replaces $\hat\PP_{\hat\zeta}$, multiplies probabilities by at most $1/\min_v\pi_v$]
+F7b: 1  [$S_0$ in Lemma~\ref{lem:touchlivsic}(d) is chosen with $\eps(S_0)<\min_v\pi_v/2$]

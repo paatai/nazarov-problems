@@ -1497,6 +1497,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Audit 1 confirmation (17:01 PT): FAIL on one wording fix only (line 217: 'which gives the divergence almost everywhere in Theorem C(a) only for finite G;'
   → 'which gives the unboundedness; it checked the divergence almost everywhere in Theorem C(a) only for finite G, where it follows from the fixed-point
   criterion;'); F1–F8 and merges correct; Thm G proof complete. Revision 2 (this one line) to follow after audit 2's confirmation.
+  Audit 2 confirmation (17:03 PT): PASS. Revision 2 applied by the coordinator (17:03 PT; the one line; 33 pp.; md5 66d643ca… / d896919d…; clean rebuild);
+  confirmation of revision 2 requested from both auditors.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

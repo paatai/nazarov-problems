@@ -313,3 +313,80 @@ So $T^*_K1=\infty$ almost everywhere for every $G$. Principal values then fail, 
 - `build_check.sh` and `build_check.txt`: clean build, PDF metadata, text comparison and formalities.
 - `check_fixes.py` and `check_fixes.txt`: uniqueness of every OLD text, and a build of the paper with R1–R4 applied.
 - `verify_report_blocks.py` and `verify_report_blocks.txt`: every OLD/NEW block in this report is one of the tested pairs, and each OLD occurs exactly once.
+
+## Confirmation round (version 2, revision 1)
+
+- Checked: commit 98a16640; `main.tex` md5 a00ba68e432a8d7efa58491dc889ed3f (identical at 98a16640 and in the working tree); `main.pdf` md5 1efab8b75216524b6c07f6cf21518222 (working tree), 33 pp.
+- Method: I read every changed paragraph of `git diff 94d66df4 98a16640 -- paper/ad-regular-zbar-kernel/main.tex` against the revision 1 table in `STATUS.md`. I also reread what each change depends on:
+  - Definitions 2.2 and 8.1; Lemmas 2.4(d), 2.11, 8.4(b), 9.1(d) and 9.5(c),(d);
+  - the statements of Theorems A and G, and §14.1;
+  - the first-pass record in `targets/ad-regular-zbar-kernel/AUDIT.md`.
+- Independence: I still have not read `AUDIT_paper_1_v2.md`. I judged audit 1's fixes from the revised text alone.
+- Scratch: `code_audit2_v2/confirm_v2r1.sh` and `confirm_v2r1.txt`. No git writes; `main.tex` was not edited.
+
+### Verdict: PASS
+
+All four required fixes of this audit are applied correctly. Audit 1's fixes F1–F8 and the optional changes made with them introduce no error. The corrected Step 2 of the proof of Theorem G is right. The build is clean and the formalities hold. No fix remains.
+
+### 1. Required fixes of this audit
+
+- **R1 (abstract).** Applied, merged with audit 1's F1.
+  - The touching claim now carries "provided in the latter case that no Moran set given by a limit of shifts of the sequence of patterns lies in a line", which is hypothesis (F3).
+  - It is followed by F1's "and to graph-directed sets with a graph-directed strong open set condition".
+  - The whole-span sentence is restricted to uniformly separated Moran sets, as required.
+  - The new first sentence names only OSC self-similar sets and uniformly separated Moran sets. This understates Theorem F but is true.
+- **R2 (open problem 2).** Applied verbatim, with a reference to the new Remark 9.10. The closing clause now reads "when some linear parts are not $\pm\mathrm{id}$", which is exactly the case left open.
+  - I checked Remark 9.10. The four basis kernels are odd, so $k(L^a_j\zeta)=\pm k(\zeta)$ for $L^a_j=\pm\mathrm{id}$. Every $\R$-linear $\ell:\C\to\R$ has the form $\Real(\bar\alpha\,\cdot)$, and $\Real(\bar\alpha k)\in\cK$ because $\cK$ is closed under conjugation. So $k$, with $V=\C$ and twists $\pm1$, is admissible in the sense of Definition 8.1.
+  - Unboundedness then follows from $T^*_k1=\infty$ a.e. by Cotlar (Lemma 2.11), the comparison $\mu'=g\mu_\omega$ (Lemma 8.4(b) or 9.1(d)) and the argument of Lemma 2.4(d).
+  - The same statement after Theorem F in §1.4 and in the abstract is accurate. Both labels it uses (`def:moranker`, `rem:pmid`) resolve.
+- **R3 (open problem 3, Wang).** Applied, merged with audit 1's F5. The `\bibitem{Wan97}` is exact.
+  - I checked the new paragraph after Theorem G in §1.5. A disc $B=B(c,R)$ with $R>\max_e|S_ec-c|/(1-r_e)$ satisfies $S_e(\overline B)\subset B$. It contains every $E_v$, since the list $(\overline B)_v$ is mapped into itself, so $E_v=\bigcup_eS_e(E_{t(e)})\subset B$.
+  - Intersecting with $B$ keeps the inclusions $S_e(O_{t(e)}\cap B)\subset O_{s(e)}\cap B$, the disjointness, and $O_v\cap E_v\ne\emptyset$.
+  - If Wang's strong condition gives $U_v\cap E_v\ne\emptyset$ for one vertex only, strong connectivity gives it for all, since $S_\gamma(U_v\cap E_v)\subset U_w\cap E_w$ for a path $\gamma$ from $w$ to $v$.
+  - These are exactly the hypotheses of Theorem G, so "Theorem G holds under the graph-directed open set condition" is correct, in §1.5 and in §15.
+- **R4 (verification levels).**
+  - The first item now covers only "the unboundedness of $T_K$ in Theorem E", with R4a's parenthesis ("rests on" replaces "is proved by").
+  - The last item, merged with audit 1's F4, lists three things: the divergence a.e. in Theorem A for infinite $G$; the divergence a.e. in Theorem E through Lemma 8.10; and Lemma 9.2. It keeps R4b's description of the Theorem E combination verbatim.
+  - Lemma 8.10's divergence sentence now carries § (S2), so "These steps are marked §" is true.
+  - The item says the paper audits verified these proofs in full. That is true of this audit (points 1–3 of the report above). For audit 1, I rely on `STATUS.md`.
+
+### 2. Audit 1's fixes
+
+- **F1–F2 (scope).** The abstract and §1.1 now claim exactly what is proved:
+  - OSC self-similar sets (Theorem C);
+  - uniformly separated Moran sets (Theorem E);
+  - touching Moran sets under (F1)–(F3) (Theorem F);
+  - graph-directed sets under the strong graph-directed OSC (Theorem G);
+  - the whole span for uniformly separated Moran sets with a periodic sequence in the orbit closure (Corollaries D1, D2), and for $\pm\mathrm{id}$ patterns (Remark 9.10).
+- **F3–F4 (verification levels).**
+  - "The first pass produced no result used here and was not checked" agrees with `AUDIT.md` ("Not audited").
+  - That the second pass confirmed Theorem A "without the divergence almost everywhere for infinite $G$" agrees with §7.1: version 1 listed that case as open.
+  - The third-pass sentence agrees with `AUDIT.md`: the first blind reconstruction produced no output, and the pass was checked by its audit and the second reconstruction.
+  - Two additions to the second item are accurate: the first-return proof gives the divergence only for finite $G$, and the written proofs of Lemmas 9.2 and 9.5(d) were checked only by the paper audits.
+- **F5, F6.** See R3 and R2.
+- **F7 (Theorem G, Step 2): correct.**
+  - Under the stationary measure on $\hat X$, read the past forward in time from the far end of a finite window. By the Markov property, each aligned block is special with probability at least $p_*$ given the earlier blocks. So the bound in the proof of Lemma 9.5(c) holds with $p_*$ in place of $r_{\min}^{n_0}$.
+  - The law of the past given the vertex at time 0, which replaces $\hat\PP_{\hat\zeta}$, satisfies $\PP(\,\cdot\mid v_0=v)\le\PP(\,\cdot\,)/\pi_v$. This gives the bound $\eps(S)/\min_v\pi_v$.
+  - With $\eps(S_0)<\min_v\pi_v/2$, the pasts that are good for both futures and have $s_0\le S_0$ have conditional probability above $1/2$. That is all Lemma 9.5(d) uses. Independence of past and future given the vertex at time 0 is stated in Step 2.
+  - $\Lambda_0(\eta)$ and $L_\eta$ keep their form with the new $S_0$.
+  - The other uses of the past measure in the proof are almost-sure statements, which conditioning on an event of positive probability does not affect.
+  - This also settles my optional S1.
+- **F8: correct.** §7.1 proves the divergence, the failure of principal values and the unboundedness, which form the first part of Theorem A. It does not prove the statement on homothety words for finite $G$.
+- **Optional changes made with them: no error.**
+  - S2 and S3: see above.
+  - O1: $T_4$ is rotation-free (maps $z/4+b$), and its fixed point $x_1=(1+i)/3$ lies in $O=(0,1)^2$ with $\Phi_K(1)\ne0$. This matches the description of [CU15, Theorem 4.1] in §15 item 3.
+  - O3: Lemma 9.2 for a constant environment applies under the OSC through Lemma 9.8.
+  - O4: accurate.
+
+### 3. Build and formalities (`confirm_v2r1.txt`)
+
+- **Scratch build.** A copy in `/tmp/n053_audit2_v2r1_build` ran three pdflatex passes with exit 0. The log has:
+  - no errors, no LaTeX or package warnings, no undefined references or citations, and no rerun request;
+  - 33 pages, and no "??" in the text;
+  - extracted text identical to the working-tree `main.pdf`.
+- **Box messages.** Only one overfull box remains: the 3.09pt `\hbox` at lines 973–974 (first paragraph of §9.3), unchanged from version 2. Version 2's 2.31pt `\vbox` is gone.
+  - The one underfull `\vbox` (badness 10000) is on p. 28, which holds the proof of Theorem G and is stretched before §12. It is cosmetic, and the page renders normally.
+- **Formalities hold.**
+  - The author line is `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, and `pdfauthor` and the PDF Author field both read "Curated by Paata Ivanisvili".
+  - The acknowledgment is exactly "This work was done with Grok Bot and Cursor agents." (line 1247, and once in the PDF text).
+  - There are no other company or product names, e-mails, URLs, `\thanks` or `\address`, in `main.tex` or in the PDF text.
