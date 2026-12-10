@@ -1,0 +1,16 @@
+count bary(s=2,n=2): paper CNF |G'|=60 projected models=6144 (0.7s); indep corner0: pairs=6144 dissections=6128 complete=True; top: pairs=6144 dissections=6128 complete=True -> AGREE
+count bary(s=2,n=3): paper CNF |G'|=60 projected models=2430 (0.3s); indep corner0: pairs=2430 dissections=2187 complete=True; top: pairs=2430 dissections=2187 complete=True -> AGREE
+count bary(s=2,n=4): paper CNF |G'|=60 projected models=216 (0.0s); indep corner0: pairs=216 dissections=1 complete=True; top: pairs=216 dissections=1 complete=True -> AGREE
+count bary(s=2,n=6): paper CNF |G'|=60 projected models=216 (0.0s); indep corner0: pairs=216 dissections=216 complete=True; top: pairs=216 dissections=216 complete=True -> AGREE
+count bary(s=2,n=8): paper CNF |G'|=60 projected models=2430 (0.3s); indep corner0: pairs=2430 dissections=244 complete=True; top: pairs=2430 dissections=244 complete=True -> AGREE
+count bary(s=2,n=12): paper CNF |G'|=60 projected models=6144 (1.0s); indep corner0: pairs=6144 dissections=3 complete=True; top: pairs=6144 dissections=3 complete=True -> AGREE
+count bary(s=2,n=24): paper CNF |G'|=60 projected models=1 (0.0s); indep corner0: pairs=1 dissections=1 complete=True; top: pairs=1 dissections=1 complete=True -> AGREE
+count unit(s=2,n=2): paper CNF |G'|=60 projected models=0 (0.0s); indep corner0: pairs=0 dissections=0 complete=True; top: pairs=0 dissections=0 complete=True -> AGREE
+count unit(s=2,n=4): paper CNF |G'|=60 projected models=216 (0.0s); indep corner0: pairs=216 dissections=1 complete=True; top: pairs=216 dissections=1 complete=True -> AGREE
+count unit(s=3,n=3): paper CNF |G'|=174 projected models=18 (0.0s); indep corner0: pairs=18 dissections=9 complete=True; top: pairs=18 dissections=9 complete=True -> AGREE
+count unit(s=4,n=2): paper CNF |G'|=348 projected models=0 (0.0s); indep corner0: pairs=0 dissections=0 complete=True; top: pairs=0 dissections=0 complete=True -> AGREE
+count unit(s=4,n=4): paper CNF |G'|=348 projected models=216 (0.1s); indep corner0: pairs=216 dissections=1 complete=True; top: pairs=216 dissections=1 complete=True -> AGREE
+count unit(s=4,n=8): paper CNF |G'|=348 projected models=1536 (0.9s); indep corner0: pairs=1536 dissections=12 complete=True; top: pairs=1536 dissections=12 complete=True -> AGREE
+count unit(s=5,n=5): paper CNF |G'|=582 projected models=0 (0.1s); indep corner0: pairs=0 dissections=0 complete=True; top: pairs=0 dissections=0 complete=True -> AGREE
+count bary(s=3,n=54): paper CNF |G'|=174 projected models=1 (0.1s); indep corner0: pairs=1 dissections=1 complete=True; top: pairs=1 dissections=1 complete=True -> AGREE
+done 2026-12-10T12:58:05Z

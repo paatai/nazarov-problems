@@ -1776,7 +1776,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N123 paper v5 written (05:06 PT): 46 pp.; title '… uniform local rigidity in C³ and C² limits as the density tends to one half'; main.tex d4888138…, main.pdf
   8004380a…; Theorem 1.9 (uniform C³: 2.29·10⁻⁷ at the disc, 1.87·10⁻⁹ near ellipses for D ∈ (7/18, ½)); new Section 7 (tame remainder answers old Problem 7.6);
   §1.9 credits (hostile, blind E, level-2 blind E2); coordinator rebuild clean; flagged: rounding in scripts vs paper, κ = 0.091 choice unchecked (stated),
-  ‡ C³ corollaries, title. Source + STATUS + code committed (PDF held back); two v5 paper audits launched.
+  ‡ C³ corollaries, title. Source + STATUS + code committed (PDF held back; 2d735da3); two v5 paper audits launched: auditor 1 bc-5efcc794…, auditor 2
+  bc-d9aac418… (AUDIT_paper_*_v5.md; owner directive: no constant work).
 - Paper writers: bm-energy-real-variable (N151) v1 (bc-3a556133…; new paper); flotation-homothety (N123) v4 (bc-512719f4…; fourth pass).
   N151 paper v1 written (03:27 PT): 'An obstruction to the two-step real-variable proof of the Beurling–Malliavin energy theorem', 13 pp.; main.tex f1136e82…,
   main.pdf 5d3ce439…; Theorem A (= Prop. B) main; Theorem B known in substance; Theorem C, Prop. D †; Lemma QN open; coordinator rebuild clean; flagged: general
@@ -1813,7 +1814,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N230 paper v1 written (04:45 PT): 'Congruent dissections of the equilateral triangle: certified impossibility for grid-aligned pieces', 10 pp.; main.tex 0fbc3511…,
   main.pdf 3430a2d3…; Theorem A (side 7 / side 11 results; n = 21 †), Theorem B (heptiamonds, known in substance); coordinator rebuild clean; flagged: Laczkovich
   squarefree part 11 ((x,y) = (−25,18), 158400 = 11·120², writer's arithmetic ‡), character lemma marking, blind checker isometry count, four tool references
-  from memory. Source + STATUS + code committed (PDF held back); two paper audits launched.
+  from memory. Source + STATUS + code committed (PDF held back; e8fc9240); two paper audits launched: auditor 1 bc-f01250e3…, auditor 2 bc-80b3c7c7….
+  N230 paper audit 2 (05:07 PT): PASS WITH FIXES (5 minor, verification-record accuracy: Lemma 3.4 hostile + blind's own version; corner tests solver-only;
+  independent encoding's cardinality constraints; certify/recertify roles; 'every dissection reported'); independent solver-free enumerator matches solution
+  counts on 15 instances; Laczkovich 158400 = 11·120² confirmed. Coordinator decision: Math.SE / MathOverflow question citations kept (standard mathematical
+  references to research Q&A forums, used throughout the sheets; the writing rule targets technology companies, AI labs and their products). Awaiting audit 1.
 - Tier B launched (03:58 PT; load ~5 from the N230 SAT audits): bilipschitz-factorization (N082) B (bc-fd351d18…; local scale factor λ_δ ≥ c₀ ⟹ prob:lip
   negative); uncentered-maximal-dimension (N029) C (bc-4ea3629e…; dimension-free covering constant or a growing lower bound); dilation-transport (N105) C
   (bc-41d52793…; Prop. K2 without monotonicity (b)). The last constructor should start by ~18:00 PT on Dec 10.

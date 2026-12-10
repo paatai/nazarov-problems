@@ -1,0 +1,8 @@
+status bary(s=3,n=2): paper CNF SAT (0.0s); indep SAT (0.0s) -> AGREE
+status bary(s=3,n=3): paper CNF SAT (0.0s); indep SAT (0.0s) -> AGREE
+status bary(s=3,n=6): paper CNF SAT (0.0s); indep SAT (0.0s) -> AGREE
+status bary(s=3,n=9): paper CNF SAT (0.0s); indep SAT (0.0s) -> AGREE
+status bary(s=3,n=18): paper CNF SAT (0.0s); indep SAT (0.0s) -> AGREE
+status bary(s=3,n=27): paper CNF SAT (0.0s); indep SAT (0.0s) -> AGREE
+status bary(s=4,n=2): paper CNF SAT (0.0s); indep SAT (0.0s) -> AGREE
+status bary(s=4,n=3): paper CNF SAT (0.0s); indep SAT (189.0s) -> AGREE
