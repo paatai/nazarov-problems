@@ -39,7 +39,7 @@ abn-constant (7), ad-regular-zbar-kernel (33, version 2), almost-periodic-centre
 barker-larman-planar (14), basin-tails (13), beckner-cube (13), bellman-bump (13), bergman-angular-mass (11), bernoulli-factory (14),
 bilipschitz-factorization (14), bm-energy-real-variable (14), bonnesen-klee-uniqueness (15), bonnesen-sections (16), boundary-doubling-cones (36, version 3),
 bounded-onb-exponentials (29, version 3), burgers-continuity (14), busemann-petty-5 (33, version 3), centers-mean-width (18), central-section-perimeters (18),
-chemotaxis-bound (24, version 2), continuous-factorization (12), convex-body-domination (17), cww-constant (17),
+chemotaxis-bound (51, version 6), continuous-factorization (12), convex-body-domination (17), cww-constant (17),
 density-zero-spectrum (22, version 2), dilation-lifting (21), dilation-transport (24, version 2), dirichlet-convex (19), disc-capacity (11),
 energy-chain (23), exp-sum-zeros (15), factory-moments (18), five-conditions (15), flotation-continuum (12), flotation-homothety (37, version 4),
 gef-basins (23), gef-deviations (25, version 2), gef-normality (18), gradient-curve-tail (23, version 2), green-potential (27, version 2),
@@ -1949,7 +1949,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   into a version 7 if verified.
   Paper v6 audit 2 (11:18 PT): PASS WITH FIXES (4 text fixes: §1.10 v3 paragraph tense; blind disclosure named F-A/F2 too (AUDIT correction added);
   delay coefficients 1 and 2 in the c⁻¹(·) convention; Remark 7.10(c) 0.453 → 0.4574). Audit 1 (11:23 PT): PASS WITH FIXES (R1 = fix 2, R2 = fix 4;
-  optional O1–O4). Revision 1 (11:26 PT): 14 replacements + README; main.tex 1eef525f…, main.pdf 96c2327b…, 51 pp.; confirmations requested from both auditors.
+  optional O1–O4). Revision 1 (11:26 PT): 14 replacements + README; main.tex 1eef525f…, main.pdf 96c2327b…, 51 pp.; both confirmations PASS →
+  **paper version 6 FINAL** (11:31 PT; 51 pp.). Next: version 7 with the seventh pass (τ_C) if blind G confirms.
 - Sixth wave (launched 08:36 PT; STILL OPEN problems; gaps named by the latest verified passes): uncentered-maximal-dimension (N029) constructor E (bc-56cce811…;
   fixed λ ∈ (0,1), every p: repair the centred transport or a decaying family); chemotaxis-bound (N178) constructor F (bc-1decfdcd…; is log γ needed; T ∈ (1,2),
   N(γ,1)); busemann-petty-5-8 (N112) constructor F (bc-a796ed77…; odd n ≥ 5 bodies of revolution: variation diminishing for the half-order operator, slicing);

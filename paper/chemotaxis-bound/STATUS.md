@@ -1,4 +1,11 @@
-## Version 6, revision 1 (coordinator, 2026-12-10 19:26 UTC) — awaiting confirmation by both auditors
+## Version 6: FINAL (2026-12-10 19:31 UTC) — both v6 auditors confirmed revision 1 (PASS, PASS)
+
+Audit 1 confirmation (`AUDIT_paper_1_v6.md`): PASS — R1 verbatim, the merged R2 equivalent and slightly more precise, README pointer verbatim, O1–O3 verbatim; the diff
+contains exactly the 14 replacements and 2 README edits; PDF text identical to the committed `main.pdf`. Audit 2 confirmation (`AUDIT_paper_2_v6.md`): PASS — fixes 1, 3
+verbatim, fix 2 in auditor 1's wording (every clause matches the record), fix 4 merged correctly (0.4533/0.4574 = 0.991); nothing unlisted. Final files: `main.tex`
+md5 `1eef525f783712039711d283f998687e`, `main.pdf` md5 `96c2327b9a360424ea7a6dd49107d96d`, 51 pages. Title unchanged.
+
+## Version 6, revision 1 (coordinator, 2026-12-10 19:26 UTC) (confirmed)
 
 Both v6 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v6.md`, md5 bdbdc6b4d6e33a5f4b57ce17eb5c25f2: R1–R2, optional O1–O4; audit 2 `AUDIT_paper_2_v6.md`,
 md5 64ad6de286eb7482a73060c5d2f4b4a3: fixes 1–4, optional O1–O7); no mathematical error. Revision 1 = 14 exact replacements in `main.tex` plus 2 edits of

@@ -404,3 +404,67 @@ All `\ref`s resolve, and the references in the new text point to the intended re
 - `lem:density8`, `prop:quarter`, `lem:clock`, `lem:window`, `rem:lower`, `cor:delaygeneral`;
 - Problem 12.7 = `prob:exponent`;
 - "the paragraph marked ‡ after Step 5" of the proof of Theorem 9.4.
+
+## Confirmation of revision 1
+
+**Verdict: PASS.** Both required fixes are applied, my R1 verbatim and my R2 in an equivalent, slightly more precise wording. No change
+of revision 1 introduces an error or an overclaim, and the build is clean.
+
+**Checked files** (commit 2e7f5bd4): `main.tex` md5 `1eef525f783712039711d283f998687e` (2041 lines), `main.pdf` md5
+`96c2327b9a360424ea7a6dd49107d96d` (51 pages), `code/README.txt` md5 `ec628014668e4e3f33b1e743ed24b83a`; the working-tree files and
+the committed files are identical. I read the full diff `git diff 2a0fed92 2e7f5bd4 -- paper/chemotaxis-bound/main.tex
+paper/chemotaxis-bound/code/README.txt` word by word, and the top section of STATUS.md ("Version 6, revision 1"). The diff consists of
+exactly the 14 replacements and 2 README edits that STATUS.md lists, and nothing else. I did not open the other auditor's report, and
+I ran no git write command.
+
+### (a) My fixes
+- **R1** (line 362): my new text appears verbatim, once, and the old sentence is gone. The paragraph reads correctly around it.
+- **R2** (line 823): merged as "the mean of the computed density is 0.522, …, 0.453 times $\gamma^{-1}\log\gamma$ (Lemma 7.7 gives 1.5
+  for $\mathbb E_1\tau$)", followed by my discretization sentence, ending "the quadratures of the exact formula in Remark 9.19(c) give
+  $\mathbb E_1\tau=0.4574\,\gamma^{-1}\log\gamma$". This is equivalent to my R2 and more precise:
+  - `hitting_check.py` computes `mean = trapezoid(T1*F1, T1)` from the computed density `F1`, whose computed mass is 1.00000, so "the
+    mean of the computed density" describes the quoted numbers exactly.
+  - "The exact formula" is right: $\mathbb E_1\tau=f(1)$ holds with equality. Dynkin's formula up to $\tau\wedge\tau_c$ gives
+    $\mathbb E_1[\tau\wedge\tau_c]=f(1)-f(c)\,\mathbb P_1(\tau_c<\tau)$, and $f(c)\,\mathbb P_1(\tau_c<\tau)=O(c^{2-\gamma/4})\to0$.
+    Remark 9.19(c) already rests on this equality.
+- **README** (after line 316): my two pointer lines are inserted verbatim, under the heading line "mean of the computed density of tau,
+  about 0.456 log(gamma)/gamma for gamma = 1e4 with the mesh width and the time step halved:", with the same wording as the paper.
+  Line 313 now says "the mean of the computed density of tau".
+- **Optional O1–O3**: verbatim (line 364; line 362; lines 362 and 1254). O4 is addressed in the record: the correction to the
+  coordinator's sixth-pass verdict in `AUDIT.md` (lines 234–238) states the point accurately.
+
+### (b) The other changes
+Each is correct and claims no more than the records support:
+
+- **Line 356** (version-3 paragraph). "Were therefore marked †", followed by "(since version 6 only the explicit bounds $\varepsilon(\gamma)$
+  and $A(\gamma)$ keep the mark; see below)". This is accurate: Lemma 8.11 and the first sentence of Lemma 8.16 are unmarked, and the
+  mark remains only on the "More precisely" part of Proposition 8.12 (the bound $\varepsilon(\gamma)$ with its values and its
+  monotonicity) and on the bound $A(\gamma)$ of Lemma 8.16.
+- **Line 362.** "Theorems N (in the form $\|P_T\rho_0\|_\infty\ge c\gamma^{1/2}T^{-1}\log\gamma$) and L": this is statement R1 of
+  `blind_statements_F.md`, verbatim.
+- **Lines 1110 and 1212.** "Increasing function $s\mapsto(t-s)^{-1/2}$" is correct, since the function increases as $s\uparrow t$. The
+  bathtub bounds are unchanged and correct.
+- **Lines 1385–1387** (Remark 9.7). The blank line falls between the ‡ argument for $1<T\le2$ and the sentence on Theorem L and
+  Proposition 8.22, outside any math environment. The ‡ now visibly covers only the argument.
+- **Line 1634.** "The intermediate bound $(0.8285\log\gamma+1.67)/\gamma$ was checked by the audit only" is accurate:
+  - the blind reconstruction's $1.25\gamma^{-1}\log\gamma$ does not imply that bound for $\gamma\ge100$, since $1.25\log\gamma$ exceeds
+    $0.8285\log\gamma+1.67$ once $\log\gamma>3.96$;
+  - the proof of Theorem N uses only $\mathbb P_1(\tau>4\gamma^{-1}\log\gamma)\le\frac12$, which follows from
+    $\mathbb E_1\tau\le2\gamma^{-1}\log\gamma$, and both checks give that bound. The legend therefore stays accurate.
+- **Line 1769.** "Inside $c^{-1}(\cdot)$ the coefficient of $\log\gamma$ is exactly 1 and that of $\log\log\gamma$ exactly 2" agrees with
+  $c^{-1}(\log\gamma+2\log\log\gamma+\log\sigma^{-1})$. No "2/c" remains, and lines 335, 552, 903 and 1940 use the same convention
+  ("the coefficient 1 of $\log\gamma$", "the additive term $2c^{-1}\log\log\gamma$").
+- **Line 1958.** The citation now matches the argument. The density on $[T/4,\infty)$ is at most $8C_F\gamma^{1/2}/T+C_5$, by the
+  decomposition $\tau_a=\tau_1+\sigma$ of the proof of Lemma 8.21, Corollary 8.7 and Lemma 8.20.
+
+### (c) Build
+- Four `pdflatex` passes on a fresh copy of `main.tex` (md5 `1eef525f…`) in `/tmp/audit1v6_rev1_build_192925/` all exited with
+  status 0.
+- The final log has 0 errors and 0 LaTeX or package warnings (the only match of "warning" is the banner of the package `infwarerr`).
+  It has no undefined references, no rerun request (`rerunfilecheck`: `main.out` unchanged) and no overfull or underfull boxes.
+- The output has 51 pages, and the PDF text has no "??". The `pdftotext` output of the rebuild is identical to that of the committed
+  `main.pdf`.
+- Author "Curated by Paata Ivanisvili". The acknowledgment sentence occurs once in the source and once in the PDF text. There are no
+  other names, e-mail addresses or URLs.
+- The new passages render correctly, with all references resolved (Lemmas 9.15 and 9.16, Theorem J, Remark 9.19(b), Proposition 8.22,
+  Lemmas 7.7, 8.20 and 8.21).

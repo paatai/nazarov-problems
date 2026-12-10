@@ -267,3 +267,55 @@ All agree with the paper, except Remark 7.10(c) (Fix 4).
   - pdftotext: no "??".
   - The rebuilt PDF (md5 `34e09d12736697af90e898e41522427b`) differs from the stored `main.pdf` only in /CreationDate, /ModDate and /ID (72 bytes), and its pdftotext output is identical.
 - `code/` has no file above 1 MB.
+
+## Confirmation of revision 1
+
+Date: 2026-12-10. Commit 2e7f5bd4; pre-revision commit 2a0fed92 (`main.tex` md5 `798a096a…`). The top section of `STATUS.md` ("Version 6, revision 1") was read. Auditor 1's report was not opened, and no git write command was run.
+
+Checked files:
+
+| file | md5 |
+|---|---|
+| `main.tex` | `1eef525f783712039711d283f998687e` |
+| `main.pdf` | `96c2327b9a360424ea7a6dd49107d96d` (51 pages) |
+| `code/README.txt` | `ec628014668e4e3f33b1e743ed24b83a` |
+
+All three match the values stated by the coordinator. The diff from 2a0fed92 to 2e7f5bd4 changes exactly 11 lines of the pre-revision file (356, 362, 364, 823, 1110, 1212, 1254, 1385, 1632, 1767, 1956), which hold the 14 replacements. Nothing else in `main.tex` changed. The README has 2 edits.
+
+### Verdict: PASS
+
+### (a) My required fixes
+
+- **Fix 1** (line 356): applied verbatim.
+- **Fix 3** (now line 1769): applied verbatim.
+- **Fix 2** (line 362): applied with auditor 1's wording, which states the same correction in more detail. Every clause matches the record:
+  - The line (AUDIT.md line 181) contained the tail of Theorem F8's statement ("for all γ ≥ 100 and t ≥ 1") and Corollary F9. These are parts of the statements of Theorem L and Corollary M, which the blind was given (R2, R3).
+  - It also named Lemmas F-A and F2 with the words "arrival-window lower bound matching Theorem J". By `constructor_F.md` §§2.3–2.4 these are the clock and window lemmas, i.e. Lemmas 9.15 and 9.16. They are not in `blind_statements_F.md`.
+  - The idea appears as ingredient (L-a) of `constructor_E.md` §6, which the blind was allowed to read.
+  - The blind proved its own form (its Lemma 4.2, described in Remark 9.19(b)).
+  - The line contained no proof.
+
+  The record's new "Correction to the coordinator's sixth-pass verdict" (AUDIT.md line 234) agrees.
+- **Fix 4** (line 823): merged with auditor 1's sentence. Correct:
+  - In `code/radial_kernel_indep/hitting_check.py` the second γ = 10⁴ run halves the fine width, the coarse width and the time-step factor: `(1e4, 0.005, 0.025, 1e-3)` against `(1e4, 0.01, 0.05, 2e-3)`. Its stored mean is 0.4564, i.e. "0.456".
+  - 0.4533/0.4574 = 0.991, so "about 1% low" is right.
+  - 0.4574 is the value of Remark 9.19(c).
+  - The new README pointer (block with fine=0.005) covers 0.456.
+
+### (b) No new error or overclaim
+
+- **My optional suggestions.** O1 (lines 1110, 1212), O2, O3 (line 1634), O5 (line 1958) and O6 (paragraph break in Remark 9.7, now lines 1385–1387) are applied verbatim. O7 is adapted correctly in the README. O4 was not adopted; it was optional and there is no unchecked dependence.
+- **Marker legend (line 364).** The blind's Theorem N holds "for γ larger than about 10^11 and with a constant of about 10⁻⁶". This matches `blind_reconstruction_F.md` §0.1 and §8 item 3, and the paragraph after Theorem N. The statement that "the explicit constants 10^28 and 4·10⁻⁶ were checked by the audit only" is accurate: the hostile audit confirmed them, and the blind's constants differ. It is a disclosure, not an overclaim.
+- **Constant 0.075 (line 362).** "with the constant 0.075 in place of 0.1" is the blind's c₃ against Lemma 9.18(b)'s 0.1. Correct.
+- **"The bound of Proposition 8.22 with 745γ^{1/4} in place of K_♭(γ)" (lines 362 and 1254).** This matches the blind's K₄ ≤ 745γ^{1/4}, which uses C₁₆ ≤ 10³. It is more accurate than the old "K_♭ ≤ 745γ^{1/4}", since K_♭ is the paper's own function.
+
+### (c) Build
+
+- Four pdflatex passes in the fresh directory `/tmp/audit2_v6_rev1_build_20261210_192839`, with only `main.tex` copied in. All exit 0.
+- Final log: 0 errors, 0 LaTeX warnings, 0 package warnings, no undefined references or citations, 0 overfull and 0 underfull boxes; passes 3 and 4 identical.
+- 51 pages; no "??" in the pdftotext output.
+- pdfinfo: Author "Curated by Paata Ivanisvili", Creator and Producer empty.
+- The rebuilt PDF is byte-identical to the stored `main.pdf` once /CreationDate, /ModDate and /ID are removed (76 bytes differ), and the pdftotext outputs are identical.
+- Formalities are unchanged: the prescribed acknowledgment sentence appears once (now line 1975); the author line and pdfauthor are exact; no other company or product names, e-mails or URLs appear in `main.tex` or `code/README.txt`.
+
+No remaining fix.
