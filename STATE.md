@@ -817,7 +817,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   numerically), R2 (Jacobi–Anger bound, slightly sharper form) and R3 (remainders) proved; none false. Hostile B still running.
   Constructor C launched (20:31 PT; bc-ee8ee33a…): two clusters in the separated regime D ≥ C·n (missing lemma M1: orthonormalise the bounded
   Constructor C done (19:49 PT; unaudited): (𝒫_3) ⟺ 12 polynomial conditions (Prop. 2.2); excluded near the cube and for symmetric/cyclic data; numerically no positive
-  solution; missing Lemma F3 (no positive solution of the 12 equations); n ≥ 4 open. Constructor D launched (19:51 PT) on Lemma F3.
+  solution; missing Lemma F3 (no positive solution of the 12 equations); n ≥ 4 open. Constructor D launched (19:51 PT) on Lemma F3 (bc-558a1e6e…; LP/Positivstellensatz certificate or elimination).
   Paper 94 v2 written (19:39 PT, bc-7935f777…): 28 pp. (from 15); main.tex md5 aec7a784…, main.pdf 271f9130…; coordinator rebuild clean; (C_n) excluded (Thm 4.10),
   new §6 zonoids of revolution (scalar equation, regularity, near-ball, monotone, polynomial, jets, Jensen = Thm G), corrected numerics + S₄; ‡ items (β > 0 in Prop. 4.13,
   BM completion Rem. 6.14, S₄ integrals) and locators flagged. Source + STATUS + code committed (PDF held back); two v2 paper audits launched:
