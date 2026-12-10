@@ -192,3 +192,13 @@ The verdict listed Theorem G′ (paper: Theorem X′) among the results verified
 (R1–R5 of `blind_statements_E.md`), and `blind_reconstruction_E.md` does not treat them. **G′ (X′) and T′ were checked by the hostile audit only (VALID / VALID WITH
 FIXES) — one pass (†).** Two passes cover: Theorem MP, Theorem AC0, Theorem S (= paper's R), Corollary W′, prob:full under (H1) for a Lebesgue-null closure of the atoms,
 and Theorem HL″ (= paper's V′, which needs supp ν = [0, ∞)). The paper (version 5, revision 1) and the problem sheet are corrected accordingly.
+
+## Sixth pass (constructor F, finished 2026-12-10 09:10 PT; `constructor_F.md`, 321 lines, md5 4c3d5e23364d2cbc956162adcf27555a) — UNAUDITED
+Target: (AC-atom). Claims [proved]: **Theorem I: if ν is k-reflectionless with (H1), every atom of ν is an isolated point of supp ν** (window identity: integrate W_ν = c over
+(p, p+r] against ν; self-interaction cancels; the atom pushes with force ≥ w r^{−β} per unit window mass; the leftward force ≤ the one-sided pressure P(r) = ∫_{(p+r,p+½]}
+(τ−p−r)^{−β}dν; dividing by the window mass gives P(r) ≥ w r^{−β} − C for every small r; averaging over r ∈ (0,s) gives O(s^{−β}ν((p,p+2s])) + O(1); contradiction);
+Corollary I.1 (no interior atom; **Lemma AC in full**); **Corollary I.2 (Problem prob:full under (H1): full support ⟹ ν = b·m₁; product measures in ℝ^d)**; I.3 (half-line
+⟹ b t_+^{β/2}dt); I.4 (Theorems X, AH(a), Z(i), Cor. Y under (H1) alone; one-pass markers inherited); I.5 (structure ν = atoms + ρ1_{int S}dt + ν|_{A′}); I.7 (every bounded
+gap has an isolated endpoint); Remark I.6 (quantitative gap lower bound). [numerical] window identity, pressure inequality on Theorem C's configuration. Missing
+lemma NS: ν(A′) = 0 (proved when A′ is countable). Open: everything without (H1).
+Hostile audit F and blind reconstruction F (level 1, `blind_statements_F.md`: R1–R3) launched (09:13 PT).

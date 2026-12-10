@@ -1909,6 +1909,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (R1–R7, 17 pairs; R5: X′ and T′ were never in the blind statements → one pass; the coordinator's fifth-pass ledger corrected, sheet (17) corrected). Revision 1
   by the coordinator (07:46 PT; 19 replacements merging both; 65 pp.; md5 ce1c6aa0… / 0039190a…; clean build); confirmations requested.
   Audit 1 confirmation (07:48 PT): PASS. Audit 2 confirmation (07:50 PT): PASS → **N060 PAPER v5 FINAL (65 pp.)**; main.pdf committed; sheet and README updated.
+- N060 constructor F done (09:10 PT): claims **(AC-atom⁺): every atom is isolated in the support** (window identity + one-sided pressure) ⟹ Lemma AC in full and
+  **prob:full under (H1)** (full support ⟹ b·m₁). Hostile F (bc-b714ec73…) and blind F (bc-b868b793…; R1–R3) launched (09:13 PT).
 - N178 constructor F done (09:07 PT): claims **log γ is needed** (‖P_Tρ₀‖_∞ ≥ cγ^{1/2}T⁻¹log γ for γ ≥ γ₀, 1 ≤ T ≤ γ^{1/2}) and the upper bound for all t ≥ 1 ⟹
   **exact order γ^{1/2}log γ on t ∈ [1,2]**. Hostile F (bc-bebcb1f2…) and blind F (bc-dbb011d4…; R1–R6) launched (09:10 PT).
 - Sixth wave (launched 08:36 PT; STILL OPEN problems; gaps named by the latest verified passes): uncentered-maximal-dimension (N029) constructor E (bc-56cce811…;
