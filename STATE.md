@@ -1459,6 +1459,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   cylinders Brunn; Thm 1.2 + Alfonseca–Kim ⟹ strict convexity for all n ≥ 4); BP8 items known in substance. **VERIFIED → N112 PARTIAL (modest); N113 no progress
   claimed** (16:43 PT; AUDIT.md created; N112 YAML, sheet, NOTE, README updated). Paper v1 writer (paper/busemann-petty-5) launched.
   Paper v1 writer done (17:26 PT, bc-7164034a…): 14 pp.; main.tex md5 acb3b45d…; coordinator rebuild in /tmp clean (14 pp., no warnings); flagged: most cited papers not read by the writer (AK15, MM12, Campi, Zhang, KYZ11, MdP14, MSY25, Gardner), KYZ11 arXiv number omitted (sources disagree), least-squares restart not reproduced, ‡ proofs of Cor. 2.7(b),(c) checked only by the writer, corrected source numbers (smallest margin 3.8e-7; 266 distinct cases). Draft committed without main.pdf; two paper audits launched.
+  Paper v1 audits launched: auditor 1 bc-f8972077…, auditor 2 bc-6e3b7c09… (AUDIT_paper_1.md / AUDIT_paper_2.md; independent checks of Cor. 2.7(b),(c) and Prop. D; KYZ11 entry).
 - uncentered-maximal-dimension (N029) constructor B (bc-c6211ae1…): the fractional tiling lemma FPL in ℝ² (or a class beyond Trotter's Thms 1–2), a
   structured LP on Trotter's set (cover or dual certificate), n ≥ 3.
   Constructor B done (16:01 PT; unaudited): **FPL_(2,1) is FALSE** [computer-assisted; exact integer dual certificate on V_* = 128×128 square minus two unit holes
