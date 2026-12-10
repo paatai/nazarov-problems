@@ -1,0 +1,13 @@
+  N=256: |F_double - F_40digits| at the double-precision solution = 1.3e-10
+  N=256 it=0 max|F| (40 digits) = 1.32e-10
+  N=256 it=1 max|F| (40 digits) = 1.7e-21
+  N=256 it=2 max|F| (40 digits) = 1.02e-33
+  N=256 it=3 max|F| (40 digits) = 1.46e-36
+N=256: psi(0) = 28.58014789312891271849905   psi(1) - psi(0)^2 = 2.47e-37   Chebyshev tail = 4.52e-9
+  N=320: |F_double - F_40digits| at the double-precision solution = 3.7e-09
+  N=320 it=0 max|F| (40 digits) = 2.16e-9
+  N=320 it=1 max|F| (40 digits) = 1.33e-20
+  N=320 it=2 max|F| (40 digits) = 1.71e-30
+  N=320 it=3 max|F| (40 digits) = 1.4e-36
+N=320: psi(0) = 28.58014789312916846410053   psi(1) - psi(0)^2 = -1.1e-36   Chebyshev tail = 6.65e-12
+psi(0)[N=320] - psi(0)[N=256] = 2.56e-13

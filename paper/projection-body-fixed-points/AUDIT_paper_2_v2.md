@@ -548,3 +548,220 @@ Moderate (a wrong quoted number in a ‡ item; no conclusion depends on it).
 1. **F9, option A or B.** Option A adds one 40-digit S₄ output to `code/` (a few minutes of computation) and quotes 28.58014789312917. Option B leaves `code/` unchanged and quotes 11 digits. Either way, the record's value 28.5801478930871 (AUDIT.md line 88) carries the same error; whether to annotate the record is the coordinator's call (I did not edit `targets/`).
 2. **F6.** The corrected Remark 6.5(c) needs no preprint, but it is a new argument, short and elementary. It could be marked ‡ (written for this paper). Line 1002 needs no change, since F(¾) ≤ 0 still needs Petty's inequality.
 3. **F8.** The condition-number range in the New text (15.5 to 16.7 for 24 ≤ N ≤ 256) comes from my run of the paper's discretization (`code_audit2_v2/jacobian_ball.out`); no stored output in `code/` contains it. Alternatively drop the number and keep "of modulus at least ¼".
+
+## Confirmation round (version 2, revision 1)
+
+| item | value |
+|---|---|
+| `main.tex` md5 | `1da317262eed20984af1016e97b22659`, equal to the md5 given for this round (**match**); commit `deec54b7`; 1108 lines |
+| working-tree `main.pdf` md5 | `a0ae18d31ab6c0b9380e22bcb23852f0` (**match**, re-checked at the end); 28 pages |
+| `STATUS.md` md5 | `2f9104c41311ceb12966a9accbbccef1` (**match**) |
+| other report | `AUDIT_paper_1_v2.md` (md5 `590ae1ecd1b999758def0dbca8e4b3ee`), read in full; `code_audit1_v2/` read, one script rerun. During this round, commit `4be483b9` appended the other audit's own confirmation round (md5 now `cb311bd14c86151937c6c1a579bcdc3b`); I read that too (§8). It changed nothing in `main.tex`, `main.pdf`, `STATUS.md` or `code/` |
+| comparison | word-level diff of every line against `main.tex` at `f932f7f7`: exactly 26 lines changed (70, 106, 187, 198, 689, 722, 740, 772, 823, 856, 936, 948, 949, 955, 956, 964, 970–973, 978, 980, 991, 1019, 1020, 1041), the lines listed in `STATUS.md` |
+| `code/` | unchanged since `f932f7f7` (no file added, removed or edited); re-checked at the end |
+| version control | no writes; `main.tex`, `main.pdf`, `STATUS.md`, `code/` and `targets/` not edited; one file added to `code_audit2_v2/` (§6 below) |
+| scratch | `/tmp/a2v2r1/` |
+
+### Verdict
+
+**PASS.**
+
+- All 11 required fixes of this audit are applied. F1–F5, F9 (option B) and F10 are verbatim. F6, F7, F8 and F11 are applied in a merged or ruled form that is equivalent or better.
+- The other audit's ten fixes and the merged edits are correct. I found no new error.
+- Every number changed in this revision is reproducible from the repository, and all but one from `code/` itself.
+- Still needed (not a FAIL condition): "28.57 at n = 80" in Table 1 has no source in `code/`, although §9 assigns the searches of Table 1 to `code/`. §7 gives two exact remedies, both test-built.
+- The other audit, which also passes this revision, additionally asks for a source for the 11 reliable digits of S₄ (line 978). I consider that sentence acceptable as it stands. If its preferred remedy is chosen, line 1019 needs one more edit, given exactly in §8.
+
+### 1. This audit's required fixes
+
+| fix | line | applied as | result |
+|---|---|---|---|
+| F1 | 70 | verbatim | correct |
+| F2 | 70 | verbatim | correct |
+| F3 | 187 | verbatim | correct |
+| F4 | 198 | verbatim, inside the sentence merged with the other audit's F2(b) | correct |
+| F5 | 689 | verbatim (identical to the other audit's F9) | correct |
+| F6 | 722 | the other audit's F1: my New with "thus" for "then", marked ‡ by ruling | equivalent |
+| F7 | 856 | the other audit's F3: "In particular, if $K=Z(g)$ is a zonoid of revolution about $\R e_3$ …" | equivalent, and more accurate than my "Equivalently" |
+| F8 | 936 | ruled form: the eigenvalues and their reason kept, the condition number dropped | correct |
+| F9 | 973, 978 | option B verbatim; F9b and F9d correctly not applied (line 978 keeps "for $S_1$, $S_2$, $S_3$", and line 1026 stays accurate) | correct |
+| F10 | 978 | verbatim | correct |
+| F11 | 1019 | merged with the other audit's F8, plus "and the Chebyshev tails" | correct (§4(d)) |
+
+- **F6.** I rechecked the new argument. From $F(\alpha_0)\ge0$ and $F(\alpha_0)\le\frac43\alpha_0F(\frac34)\le0$, both $F(\alpha_0)$ and $F(\frac34)$ vanish. By convexity, F then vanishes on $[0,\frac34]$, so $F'(0)=\langle\log f\rangle=0$, and the equality case of Theorem 6.4 gives $K=B^3$. Part (c) no longer uses $|K|\le|B^3|$; its only conditional input is the stated hypothesis $F(\frac34)\le0$.
+- **F7.** Theorem 6.17 covers every real polynomial $\psi\not\equiv0$ satisfying (E′), signed or not. The statement about zonoids is therefore a consequence, not an equivalent. $\psi\not\equiv0$ holds because K is a body.
+- **F8.** The Jacobian $R\circ(I-\pi^{-1}\mathcal F)$ is triangular on polynomials in s. Its eigenvalues are $(-1)^k(1-2P_{2k}(0))=-1,-2,\frac14,-\frac{13}8,\frac{29}{64},\dots$, of modulus at least ¼. Line 936 states exactly this, with the reason.
+
+### 2. The other audit's fixes and the merged edits
+
+- **A1 F2(a), line 722.** "This bound is used only as the hypothesis $F(\frac34)\le0$ in (c) and in the conditional remark after Lemma S$^*$ in §8." This is correct. Remark 6.5 is cited only at line 198 (novelty) and at line 1002, the remark after Lemma S$^*$, which is marked [conditional] and uses (c). No other line uses $\langle f^{3/4}\rangle\le1$ or $|K|\le|B^3|$. The other occurrences of ¾ (lines 797, 801, 863, 906) are Hölder exponents and Taylor coefficients.
+- **A1 F2(b) with my F4, line 198.** Correct (§4(e)).
+- **A1 F5 (variant B), lines 948–949; A1 F6, lines 955–956; A1 F7, line 972.** Correct; the numbers are checked in §3.
+- **A1 F8 with my F11, line 1019.** Correct (§4(d)).
+- **A1 F10, lines 106 and 991.** The wording is now neutral ("gives a proof of", "give one", "The main theorem of the preprint … concerns"). Correct.
+- **Line 740** (a consequence of my S3). "These eigenvalues are computed … by Mielke-Sulz" now matches Proposition 6.6, which concerns the eigenvalues πU, πW of $M_g$. Correct.
+
+### 3. Numbers changed in this revision, against the stored outputs
+
+| line | quoted | source | stored value |
+|---|---|---|---|
+| 948 | 136, 20, 25, 17, 2; ψ(0) = 27.46 | `code/newton_search_n40.json` | classes 136 (ball), 20 (zero), 25 (not converged), 19 other: 17 with ψ(0) = 5.0700347561, 2 with ψ(0) = 27.461416 |
+| 948 | 28.57 at n = 80 | not in `code/`; in `code_audit1_v2/check_spurious_is_S4.json` | 28.574715384808883 (key `newton_search_n40`, `start 10`, entry n = 80) |
+| 949 | n = 48, 400 starts; S₂, S₃, 2 unresolved | `code/signed_solution.json`, key `deflation` | n 48, starts 400; S₂ (start 1), S₃ (start 11), and two with `stable_in_n` false (ψ(0) = 28.324 and −82.20) |
+| 955 | 2962 + 2957 to ψ ≡ 1, the rest stall at ≥ 0.46 | `code/r8_positive_lm_N32_seed12_d0.txt`, `r8_positive_lm_N48_seed14_d0.txt` | minima over the failed runs 0.489 and 0.469 (unrounded 0.48942 and 0.46860, from the `.npz` arrays the script writes on rerun; these are not stored) |
+| 956 | none closer than 0.43 | `code/r8_positive_lm_N32_seed11_d1.txt`, `r8_positive_lm_N48_seed13_d1.txt` | 0.439 and 0.449 (unrounded 0.43894 and 0.44857) |
+| 970–972 | σ_min 0.014, 0.097, 0.0024 | `code/r8_refine_N32_seed0.txt`, N = 256 (the largest N) | 1.37×10⁻², 9.73×10⁻², 2.36×10⁻³ |
+| 973 | σ_min 0.00037 | `code/r8_refine_osc_N96_seed22.txt`, N = 320 (the largest N) | 3.70×10⁻⁴ |
+| 972 | ψ(0) of S₃ = −10.988483295058898331 | `code/r8_highprec.txt`, N = 128 and N = 160 | −10.98848329505889833097627 and −10.9884832950588983309497; both round to the 20 digits quoted, and they first differ at the 22nd |
+| 973 | ψ(0) of S₄ = 28.580147893 | `code/r8_refine_osc_N96_seed22.txt`, N = 256 and N = 320 | 28.5801478930875 and 28.5801478930871; the 40-digit value 28.58014789312917 also rounds to the quoted value |
+
+The unchanged 22-digit values of S₁ and S₂ agree with `r8_highprec.txt` at N = 96, 128 and 160.
+
+### 4. The writer's flagged points
+
+**(a) Table 2, σ_min (my S6, modified).** Correct. N = 256 (S₁–S₃) and N = 320 (S₄) are the largest N in the two refinement outputs, and the caption says so. Quoting all values at one N is an improvement, since σ_min drifts with N: for S₃ it is 2.08×10⁻³ at N = 48 and 2.36×10⁻³ at N = 256.
+
+**(b) Table 1, "28.57 at n = 80".**
+- The value is correct: ψ(0) = 28.574715 for both starts (10 and 138) after re-solving at n = 80.
+- It is reproducible from the repository, so this is not a FAIL condition. The value is stored in `code_audit1_v2/check_spurious_is_S4.json`, which the committed `check_spurious_is_S4.py` produces, and `check_spurious_n40.py` prints it.
+- It is not in `code/`. `newton_search.py` re-solves at 2n but stores only `diff_n_2n` = 85.912338, the maximum of |ψ₈₀ − ψ₄₀| over 401 points (script line 106). §9 assigns "the searches of Table 1" to `newton_search.py` and `newton_search_n40.json`, so the number needs a source there. The other audit's variant B ("needs no new code") overlooked this.
+- **Decision:** either copy the script and its output into `code/` and cite them in §9 (R1 in §7), or reword the cell using the stored diagnostic (R2).
+- I ran R1's script, unchanged, from a fresh copy of `code/`. It imports `newton_search.py` from its own directory, which is on the import path; its extra path entry `../code` is then either `code/` itself or absent. It takes 0.5 s with two threads, and its two output lines are identical to the other audit's. §9's statements about reruns and timing therefore stay true.
+
+**(c) Line 978, "only the 11 digits shown … are reliable".** Acceptable as is; nothing needs to be copied.
+- The quoted value 28.580147893 is reproducible from `code/`: both double-precision values in `r8_refine_osc_N96_seed22.txt` round to it.
+- The sentence withholds digits. It claims no precision beyond what `code/` shows.
+- Its basis is reproducible from the repository. `code/r8_highprec.py`, run on the stored `code/r8_search_osc_N96_seed22_sol1_N320.npy`, gives 28.58014789312917. My committed outputs `code_audit2_v2/S4_highprec_N256_N320.txt` and `S4_highprec_N384.txt` contain this, and the writer's rerun at N = 320 agrees. At N = 320 the double-precision operator differs from the 40-digit one by 3.7×10⁻⁹ at the double-precision solution. That is why the 12th and 13th digits are stable but wrong.
+- Storing that run in `code/` would make it the longest run in §9: about four minutes on one thread, against "about two minutes". The timing sentence would then have to change too. That is the option-A route the ruling declined, and this sentence does not need it.
+
+**(d) §9, "and the Chebyshev tails".** Correct. My one-thread rerun of `r8_refine.py` on `r8_search_N32_seed0.npz` differs from the stored file as follows:
+- 1.0×10⁻¹³ in ψ(0);
+- 8×10⁻¹⁵ in the Chebyshev tails;
+- 8×10⁻¹³ in ψ(1) − ψ(0)²;
+- 6×10⁻⁸ in jet1 and 1.4×10⁻³ in jet2.
+
+Every other field (convergence flags, iteration counts, roots, minima, residuals, σ_min) is identical, and `signed_solution.json` differed by at most 1.6×10⁻¹⁵. The sentence at line 1019 states exactly this.
+
+**(e) Line 198.** Correct. The principal radii are now 2πU, 2πW. The bounds (a) and (b) are attributed to Minkowski's inequality and the affine isoperimetric inequality, and the conditional bound in (b) to the unrefereed preprints. The clause "(c) is elementary and was written for this paper" sits inside the "Known:" list, but it states its own status, so it does not mislead. No change is needed.
+
+**(f) Line 936 and the abstract, read as a whole.**
+- Line 936 is correct (see F8). "(degree 4)" means harmonic degree 4, i.e. k = 2, as in "the mode of degree 2 (the ellipsoids)" earlier in the paragraph. The same sentence then uses "degree at most k" for polynomials in s, and at k = 4 the modulus would be 29/64. O1 in §7 removes this ambiguity; it is optional.
+- The four changes to the abstract fit together, and each sentence matches the body:
+  - regularity and positivity of nonnegative $L^p$ solutions: Theorem E(ii);
+  - the polynomial, monotone and near-ball cases: Theorem 6.17, Theorem 6.15 and Corollary 6.13;
+  - $\int\log f\le0$ without rotational symmetry: Theorem 6.4;
+  - the conditional consequence for densities in $L^p$: §8 together with Theorem E(ii);
+  - the numerical sign-changing solutions: Table 2.
+- "So positivity is essential" refers to the scalar equation as a whole, as at line 1002. It is consistent with F10's change at line 978, which concerns Theorems E and F(b),(c) only.
+
+**(g) The applied suggestions.** All are correct:
+- S1 and S2 (abstract);
+- S3 (line 772, with line 740);
+- S4 (line 823);
+- S5 (line 980): "interpolation and rounding errors" fits the relative −3.1×10⁻¹⁵;
+- S6 (see (a));
+- S7: a `\raggedright` group, giving 0 underfull boxes.
+
+The writer's reasons for skipping the other audit's S2 and S4 are sound.
+
+**(h) Records.**
+- The fix table at the top of `STATUS.md` matches the diff row by row.
+- The annotation in `targets/projection-body-fixed-points/AUDIT.md` is accurate. It gives 28.58014789312917, with N = 320 and N = 384 agreeing to 7×10⁻¹⁷, and the Remark 6.5(c) note.
+
+### 5. Build and formalities
+
+- **Fresh build.** Only `main.tex` was copied to `/tmp/a2v2r1/build/`. I ran four passes of the LaTeX engine in non-stop mode with halt on error; each pass exited with code 0.
+- **Log.**
+  - 0 errors.
+  - 0 warnings: no undefined or multiply defined references and no rerun request.
+  - 0 overfull and 0 underfull boxes (version 2 had 7 underfull).
+- **PDF.**
+  - 28 pages; 27 fonts, all embedded; no "??" in the text extraction.
+  - PDF metadata: Title unchanged, Author exactly "Curated by Paata Ivanisvili", Creator and Producer empty.
+  - The text extraction of the fresh build is identical to that of the working-tree `main.pdf`.
+- **Fixed lines.** Lines 6 (PDF metadata), 64 (author line) and 1044 (acknowledgment) are unchanged from `f932f7f7`. The acknowledgment appears once in the PDF.
+- **Names, e-mails.** There are no e-mail addresses in `main.tex` or in the PDF text. Outside the acknowledgment, a case-insensitive search for company, AI-product and tool names finds nothing; the only hits are the word "mathematical" and the vectors $a_i$.
+
+### 6. Note on the audit folders
+
+The repository's ignore rules exclude `*.out` files outside `targets/`, so the `.out` outputs in both audit folders were never committed. For this audit, this affects only `code_audit2_v2/jacobian_ball.out`, which F8 cites for the condition number. The paper no longer contains that number. I stored an identical copy as `code_audit2_v2/jacobian_ball.txt`. My other outputs already have committed `.json` or `.txt` versions.
+
+### 7. Remaining changes
+
+No change is required for PASS.
+
+**Still needed: a source in `code/` for "28.57 at n = 80" (Table 1, line 948).** Apply one of the following.
+
+**R1 (preferred; keeps the number).**
+1. Copy `code_audit1_v2/check_spurious_n40.py` to `code/check_spurious_n40.py`, unchanged (or with the other audit's line-13 change, §8).
+2. Run it inside `code/` with standard output redirected to `code/check_spurious_n40.txt`. Use `.txt`, because an `.out` file would be excluded from the repository. The file must contain exactly these two lines:
+
+```text
+start 10: n=40 psi(0)=27.461416 psi(1)=729.8160 | n=80 psi(0)=28.574715 psi(1)=815.7284 | change of psi(0) +1.1133; sup-change 85.9123 at t=1.0000; converged at 2n: True
+start 138: n=40 psi(0)=27.461416 psi(1)=729.8160 | n=80 psi(0)=28.574715 psi(1)=815.7284 | change of psi(0) +1.1133; sup-change 85.9123 at t=1.0000; converged at 2n: True
+```
+
+3. Edit §9, line 1024; the Old text occurs exactly once (count 1).
+
+Old:
+
+```tex
+the searches of Table~\ref{tab:searches}, the solutions $S_1,S_2,S_3$ and the jet identities.
+```
+
+New:
+
+```tex
+the searches of Table~\ref{tab:searches}, the solutions $S_1,S_2,S_3$ and the jet identities. \texttt{check\_spurious\_n40.py}, output \texttt{check\_spurious\_n40.txt} (paper audit of this version): the unresolved solution of the first row of Table~\ref{tab:searches} at $n=40$ and at $n=80$.
+```
+
+The statement in `STATUS.md` that `code/` is unchanged would then need updating.
+
+**R2 (no new code; drops the number).** Edit line 948; the Old text occurs exactly once (count 1).
+
+Old:
+
+```tex
+($\psi(0)=27.46$; $28.57$ at $n=80$)
+```
+
+New:
+
+```tex
+($\psi(0)=27.46$; $\max|\psi_{80}-\psi_{40}|=86$)
+```
+
+The source is `diff_n_2n` = 85.912338 in `code/newton_search_n40.json`.
+
+I test-built each variant, and R1 together with O1, from scratch copies with four passes each. Every build had 1108 lines and 28 pages, with 0 errors, 0 warnings, 0 overfull and 0 underfull boxes, and no "??".
+
+**Optional.**
+- **O1 (line 936).** Replace "of modulus at least $\frac14$ (degree $4$)" with "of modulus at least $\frac14$ (harmonic degree $4$, $k=2$)". The Old text occurs exactly once (count 1).
+
+### 8. Relation to the other audit's confirmation round
+
+The other audit's confirmation (commit `4be483b9`) is also **PASS**. It lists two documentation changes, R1 and R2, and an optional C1; its strings are in `code_audit1_v2/fixes_v2r1.py`.
+
+- **Table 1, "28.57 at n = 80" (its R1, my R1 or R2).** We agree that the number needs a source in `code/`. Any of the four options closes the gap; the coordinator should apply exactly one.
+  - Its R1a drops the value. My R2 replaces it with the stored $\max|\psi_{80}-\psi_{40}|=86$.
+  - Its R1b copies the script with line 13 changed to import from the script's own directory, which is cleaner than my unchanged copy; both work. R1b adds a separate §9 item after line 1022, where my R1 extends the item at line 1024.
+- **Line 978, the 11 reliable digits of S₄ (its R2).** Here we disagree. It requires a source; I consider the sentence acceptable as it stands (§4(c)).
+  - Its R2b, which drops the clause, is also acceptable to me, though the information that the 12th digit of the double-precision value is wrong is then lost.
+  - Its R2a is correct in content. The two files are byte-identical to my committed outputs, and the quoted 28.58014789312917 and "correct to 11 digits" are right. But it needs one more edit, given next.
+- **Its C1 (optional, line 198).** "(c) is elementary; its present argument was written for this paper" is accurate. I have no objection.
+
+**If R2a is applied, line 1019 must change too.** R2a's own text says the 40-digit runs of S₄ took about three and four minutes, but line 1019 says the longest run took about two minutes. The Old text occurs exactly once (count 1).
+
+Old:
+
+```tex
+none was skipped, the longest run (\texttt{r8\_search.py} at $N=48$ with $3000$ starts) took about two minutes, and all reruns together about seven minutes.
+```
+
+New:
+
+```tex
+none was skipped. Not counting the two $40$-digit runs of $S_4$ described below (about three and four minutes on one thread), the longest run (\texttt{r8\_search.py} at $N=48$ with $3000$ starts) took about two minutes, and all reruns together about seven minutes.
+```
+
+R2a together with this change builds cleanly: 1108 lines, 28 pages, 0 errors, 0 warnings, 0 overfull and 0 underfull boxes, no "??".

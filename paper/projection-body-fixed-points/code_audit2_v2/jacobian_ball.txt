@@ -1,0 +1,8 @@
+predicted (-1)^k(1-2P_2k(0)), k<12: -1.000000 -2.000000 0.250000 -1.625000 0.453125 -1.492188 0.548828 -1.418945 0.607239 -1.370941 0.647606 -1.336376
+N=  24 cond2=15.485 min|eig|=0.250000000000 max dist of (-1)^k(1-2P_2k(0)) to spectrum=4.9e-12 max dist of 1-2P_2k(0) to spectrum=1.229
+N=  32 cond2=15.625 min|eig|=0.250000000000 max dist of (-1)^k(1-2P_2k(0)) to spectrum=1.5e-09 max dist of 1-2P_2k(0) to spectrum=1.199
+N=  40 cond2=15.741 min|eig|=0.250000000000 max dist of (-1)^k(1-2P_2k(0)) to spectrum=2.4e-10 max dist of 1-2P_2k(0) to spectrum=1.178
+N=  48 cond2=15.839 min|eig|=0.250000000000 max dist of (-1)^k(1-2P_2k(0)) to spectrum=1.1e-08 max dist of 1-2P_2k(0) to spectrum=1.162
+N=  64 cond2=15.997 min|eig|=0.250000000000 max dist of (-1)^k(1-2P_2k(0)) to spectrum=6.0e-07 max dist of 1-2P_2k(0) to spectrum=1.141
+N= 128 cond2=16.371 min|eig|=0.250000000000 max dist of (-1)^k(1-2P_2k(0)) to spectrum=1.9e-05 max dist of 1-2P_2k(0) to spectrum=1.098
+N= 256 cond2=16.717 min|eig|=0.250000000000 max dist of (-1)^k(1-2P_2k(0)) to spectrum=6.3e-03 max dist of 1-2P_2k(0) to spectrum=1.064

@@ -2,6 +2,29 @@
 
 ## Revision 1 of version 2
 
+Status: **VERSION 2, REVISION 2 (2026-12-09 21:29 PT; coordinator), awaiting confirmation by both paper auditors.** `main.tex` md5 `bc6f42de47097d7a4aa83b31e541c8c9`
+(1108 lines), `main.pdf` md5 `95bab6a5698412a8788ecbd8e75bf81e`, **28 pages**. Both auditors confirmed revision 1 with PASS, asking only for sources in `code/` for
+two quoted statements (sections "Confirmation round (version 2, revision 1)").
+
+## Revision 2 of version 2 (2026-12-09 21:29 PT, coordinator)
+
+Made in place from revision 1 (`main.tex` md5 `1da317262eed20984af1016e97b22659`, commit `deec54b7`). Changes:
+
+| source | place | change |
+|---|---|---|
+| audit 1 confirmation R1a (= audit 2's alternatives) | Table 1, l. 948 | "; $28.57$ at $n=80$" dropped (no source in `code/`) |
+| audit 1 confirmation R2a.1 | l. 978 | "but a 40-digit refinement of S₄ (§9) shows that only the 11 digits shown … are reliable" |
+| audit 1 confirmation R2a.2 | §9, l. 1026 | sentence added: `r8_highprec.py` run on the stored S₄ at N = 256, 320, 384; outputs `r8_highprec_S4_N256_N320.txt`, `r8_highprec_S4_N384.txt`; ψ(0) = 28.58014789312917 |
+| audit 2 confirmation §8 (needed with R2a) | §9, l. 1019 | runtime sentence: the two 40-digit S₄ runs (about three and four minutes) are excluded from "the longest run took about two minutes" |
+| audit 1 confirmation C1 (optional) | l. 198 | "(c) is elementary; its present argument was written for this paper" |
+
+`code/` gains two files, copied unchanged from `code_audit2_v2/` (outputs of the existing `code/r8_highprec.py` on the stored S₄):
+`r8_highprec_S4_N256_N320.txt` (md5 `9adc7a326ffd82cb50298554d73f929d`) and `r8_highprec_S4_N384.txt` (md5 `14c4c685198eb9e11951f9c67dd18c5f`).
+Audit 2's optional "(harmonic degree 4, k = 2)" was not applied (the string "(degree 4)" does not occur verbatim).
+Build: four passes in `/tmp/pb-r2`, clean (0 warnings, 0 overfull/underfull boxes, no "??"), 28 pages; pdfinfo Author "Curated by Paata Ivanisvili".
+
+## Earlier status
+
 Status: **REVISION 1 OF VERSION 2, written 2026-12-10 (04:51–05:05 UTC), for the confirmation round.** Paper 94. Both
 version-2 paper audits were PASS WITH FIXES with no theorem changed. All required fixes (audit 1 F1–F10, audit 2 F1–F11) are
 applied, with the overlaps merged into one edit each; no theorem statement changed.
