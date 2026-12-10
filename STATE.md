@@ -1745,6 +1745,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   d ≥ θn for each θ > 1 − 2/p; literature: unrefereed Nov 2026 Heilman–Ivanisvili note claims failure for 1 < p < 2). **VERIFIED → N213 second pass** (04:42 PT);
   N213 stays PARTIAL (stronger); AUDIT verdict, NOTE, YAML, sheet (vi) + literature, README updated; paper v2 writer launched (04:45 PT, bc-0225864b…;
   told to follow the no-constant-chasing directive).
+  N213 paper v2 written (05:08 PT): 19 pp. (from 12); title '… top tails, odd powers and narrow spectra'; main.tex 100e9fa1…, main.pdf 827d0131…; new §9 (Theorem H
+  power trick, Corollary I with corrected scope, Proposition J transfer, influence conjecture [numerical], localization lemma, missing lemma); literature: the
+  Heilman–Ivanisvili note (unrefereed, 1 < p < 2 only); six audit fixes; 39 code files; coordinator rebuild clean; flagged: check_power_trick.py capped at 300 s
+  (47/52 lines match), exact enumeration not repeated; [HI26], [Kos26], [FHKL16] data unchecked; two ‡ items (k = 1 counterexample for p < 2; consistency remark).
+  Source + STATUS + code committed (PDF held back; 141d1568); two v2 paper audits launched: auditor 1 bc-eb9644c4…, auditor 2 bc-e0e50779….
   N060 constructor D done (04:15 PT; unaudited): Theorem HL (half-line classification ν = b·t_+^{β/2}), HL′ (Martin representation via Choquet–Deny), GAP (prob:gaps
   positive under (H1)), G (finitely many gaps), AH (two-atom threshold r_* > 2; every number of gaps), IA; missing Lemma AC. Hostile D (bc-ed27364a…) and
   blind D (bc-50ca98dd…) launched (04:20 PT).
