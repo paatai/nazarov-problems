@@ -1,0 +1,9 @@
+(validation) exact counts vs float sampling (20000 directions in Q): 150/150 polygons agree (both h and rho)
+(D1 random in/on/out) 1500 doubly symmetric polygons with R=Z=1: 0 mismatches of S_Q(h-1) vs S_Q(rho-1); histogram of S_Q(h-1) {0: 515, 2: 856, 4: 128, 6: 1}
+(D2 tangent edges) 1500 doubly symmetric polygons with R=Z=1: 0 mismatches of S_Q(h-1) vs S_Q(rho-1); histogram of S_Q(h-1) {1: 18, 2: 1050, 3: 5, 4: 403, 6: 24}
+(D3 near-circular) 1500 doubly symmetric polygons with R=Z=1: 0 mismatches of S_Q(h-1) vs S_Q(rho-1); histogram of S_Q(h-1) {0: 16, 1: 8, 2: 525, 3: 15, 4: 723, 5: 4, 6: 204, 8: 5}
+hand case unit square [-1,1]^2: S_Q(h-1)=0, S_Q(rho-1)=0
+hand case diamond |x|+|y|<=1: S_Q(h-1)=0, S_Q(rho-1)=0
+hand case inscribed (vertices on the circle): S_Q(h-1)=0, S_Q(rho-1)=0
+hand case one vertex out, one in: S_Q(h-1)=2, S_Q(rho-1)=2
+TOTAL mismatches: 0

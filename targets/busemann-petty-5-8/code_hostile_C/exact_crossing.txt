@@ -1,0 +1,11 @@
+(E1) random lattice polygon pairs (coordinates in [-R,R], R in {2,3,4,6}): 4000 pairs, 0 mismatches of S_cyc(h_M-h_N) vs S_cyc(rho_M-rho_N); histogram {0: 723, 2: 1977, 4: 1182, 6: 116, 8: 2}
+(E2) Step-1 mechanism (support points outside the other body, predicted rho signs, distinct points, strict cyclic order): 0 failures; 3277 pairs with a nonempty witness set
+(E1') structured degenerate pairs (extra vertex / removed vertex / affine image / translate / rotation / identical): 1488 pairs, 0 mismatches, 0 Step-1 failures
+(E3) doubly symmetric lattice polygon pairs: 3000 pairs, 0 mismatches S_Q(h_M-h_N) vs S_Q(rho_M-rho_N), 0 violations of S_cyc = 4 S_Q; histogram of S_Q {0: 2296, 1: 614, 2: 90}
+(E1b) near-circular lattice polygons (radius 20-200, 6-25 random vertices): 1500 pairs, 0 mismatches, 0 Step-1 failures; histogram {0: 3, 2: 72, 4: 365, 6: 594, 8: 343, 10: 104, 12: 18, 14: 1}
+(E3b) near-circular doubly symmetric lattice polygons: 1500 pairs, 0 quadrant mismatches, 0 violations of S_cyc = 4 S_Q; histogram of S_Q {0: 213, 1: 531, 2: 504, 3: 202, 4: 44, 5: 6}
+  hand case 'square vs rotated square (8 crossings)': S_cyc(h diff)=8, S_cyc(rho diff)=8, Step-1 check (True, 8)
+  hand case 'square vs diamond touching at vertices': S_cyc(h diff)=0, S_cyc(rho diff)=0, Step-1 check (True, 0)
+  hand case 'square vs square sharing two edges': S_cyc(h diff)=0, S_cyc(rho diff)=0, Step-1 check (True, 0)
+  hand case 'hexagon vs triangle (vertex on edge)': S_cyc(h diff)=0, S_cyc(rho diff)=0, Step-1 check (True, 0)
+  hand case 'triangle vs -triangle': S_cyc(h diff)=6, S_cyc(rho diff)=6, Step-1 check (True, 6)

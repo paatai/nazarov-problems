@@ -119,3 +119,16 @@ deflated starts; defect ≈ 0.21–0.24|m − 1| when μ₁ = m is forced). Miss
 - Hostile audit C (bc-20da351d…) → `audit_hostile_C.md` (code in `code_hostile_C/`).
 - Blind reconstruction C, level 1 (`blind_statements_C.md`: R1 crossing lemma, R2 quadrant version, R3 Theorem C1, R4 analytic ⟹ ellipsoid, R5 optional structure at
   an accumulation point; bc-fb450238…) → `blind_reconstruction_C.md` (code in `code_blind_C/`).
+
+## Hostile audit C (bc-20da351d…, `audit_hostile_C.md`), finished 2026-12-10 02:17 PT — recorded by the coordinator
+**VALID WITH FIXES; no fatal, serious or moderate finding.** Lemma 1.1 (crossing lemma) VALID WITH FIXES (minor: the cited Schneider Thm 1.7.4 does not state the
+planar cyclic order of support points — replace by a precise planar reference or the short argument in the report §2.1); exact rational tests: 0 mismatches on 11,488
+polygon pairs (tangencies, shared vertices, coinciding edges, up to 14 crossings). Lemma 1.2 VALID (also for any doubly symmetric N; 0 mismatches on 4,500 polygons).
+Lemma 2.1 VALID (R = 1 gives J_k(1) = 0; Z = 1 makes both sides compare with the same unit disc). Lemma 2.2 VALID (exact test k ≤ 4: 0 violations in 1,434 cases).
+**Theorem C1 VALID** (the chain, the cases k = 1 and m = 0, J_k ≢ 0 iff K ≠ Bⁿ; convexity used only in S⁻(ρ − 1) ≤ S⁻(h − 1)). **Cor. 4.1–4.3 VALID** (analyticity
+transfers under T and on the closed interval; consistent with Paper 95 Thm C(d) and B's T4.1(c), which Cor. 4.2 makes unconditional). Prop. 4.4 VALID as stated
+(F2: the Summary claims a definite sign of ρ − 1 near the pole — add a part (d), proof supplied, or trim); Prop. 4.5 VALID (F3 wording); §5 odd n [failed] accurate
+(strengthened: the half-order Abel integral does not diminish sign changes); §6 numerics VALID (F4–F6 trivial). Novelty: Lemma 1.1 NEW AS FAR AS WE CAN TELL (may be
+folklore; closest: support-curve duality of Dobbins–Holmsen–Hubard); Lemma 1.2 NEW (immediate); Lemma 2.1 KNOWN IN SUBSTANCE; Lemma 2.2 KNOWN; **C1, Cor. 4.1, 4.3,
+Props 4.4–4.5 NEW AS FAR AS WE CAN TELL; Cor. 4.2 NEW for n ≥ 6** (for n = 4 a new proof of Paper 95 Thm C(d)). No prior treatment of (BP5) bodies of revolution beyond
+ANRY21's local result. Note: Zamfirescu (1981): tangent convex curves generically cross infinitely often — Lemma N₆ must come from the equation. Awaiting blind C.

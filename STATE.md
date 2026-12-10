@@ -1582,6 +1582,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Constructor C done (01:39 PT; unaudited): crossing lemma (support vs radial sign changes of planar convex bodies); **Theorem C1**: in every even n ≥ 4 a (BP5)
   body of revolution (R = Z = 1) with finitely many sign changes of ρ − 1 is the ball ⟹ real-analytic solutions of revolution are ellipsoids in every even dimension;
   numerics: only ellipsoids; missing Lemma N₆. Hostile C (bc-20da351d…) and blind C (bc-fb450238…) launched (01:42 PT).
+  Hostile C done (02:17 PT): VALID WITH FIXES (no fatal/serious/moderate); Theorem C1 and Cor. 4.2 hold (analytic solutions of revolution are ellipsoids in every even n). Awaiting blind C.
   Paper 95 v2 written (23:34 PT): 25 pp. (from 15); main.tex d78577e0…, main.pdf 9a99b874…; coordinator rebuild clean; new §5 (higher dimensions), lem:even relabelled
   known in substance, Thm B cites AK15 Thm 5.4; flagged: n ≤ 130 vs hostile's n ≤ 122, † items, one unchecked smoothness step in Thm 5.14, bibliographic data from
   memory (Whi43, CL55, Alf10, Gar06). Source + STATUS + code committed (PDF held back); two v2 paper audits launched: auditor 1 bc-ab7e1396…,
