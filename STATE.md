@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-09 22:01 PT (= 2026-12-10 06:01 UTC; hour ~100 of 135). Checkpoint 22:01 PT: remote in sync; README format current; nothing stalled. Since 20:30 PT: Paper 94 v2 FINAL (N108, 28 pp.); N130 paper audits PASS WITH FIXES → revision 1 running; N108 Lemma F3 proved by exact certificate (constructor D) → hostile CD + blind CD running (P₃ exclusion; if verified → Paper 94 v3); N112 constructor B (higher dimensions; Radon meridians) → hostile B + blind B running. Today's finals: Papers 91–96; new versions N187 v3, N060 v3, N080 v4, N099 v3, N053 v2, N029 v2, N108 v2. Next candidate: N108 constructor E on (𝒫₄) after hostile CD rules on constructor D §6.
+Last updated: 2026-12-09 23:31 PT (= 2026-12-10 07:31 UTC; hour ~102 of 135). Checkpoint 23:31 PT: remote in sync; README format current; nothing stalled. Since 22:00 PT: Paper 96 FINAL (N130, 20 pp.); N108 type (𝒫₃) excluded — VERIFIED (fixed points with ≤ 3 atoms are strictly convex or prisms); N112 second pass VERIFIED (Radon meridians in every dimension; r_e r_p = RZ; jet count) → Paper 95 v2 writer running; N108 constructor E (𝒫₄) running; N112 constructor C (ℝ⁶ connection problem, Lemma M₆) launched. Paper 94 v3 waits for constructor E. Today's finals: Papers 91–96; new versions N187 v3, N060 v3, N080 v4, N099 v3, N053 v2, N029 v2, N108 v2.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -1559,6 +1559,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   independently confirmed. New: r_e r_p = RZ, T3.2, Radon theorems T5.4/5.6/5.7, reduction to moment identities. Awaiting blind B.
   Blind B done (22:44 PT): R1–R5 reconstructed, none false (R4 for k ≤ 64). **VERIFIED → N112 second pass** (22:46 PT); N112 stays PARTIAL (modest, extended); AUDIT
   verdict, NOTE, YAML, sheet item (iv), README updated; Paper 95 v2 writer launched (resumed v1 writer).
+  Constructor C launched (23:31 PT, bc-8c8a7c4b…): the ℝ⁶ connection problem (Lemma M₆) — numerical search for non-ellipsoidal solutions and proof attempts.
 - uncentered-maximal-dimension (N029) constructor B (bc-c6211ae1…): the fractional tiling lemma FPL in ℝ² (or a class beyond Trotter's Thms 1–2), a
   structured LP on Trotter's set (cover or dual certificate), n ≥ 3.
   Constructor B done (16:01 PT; unaudited): **FPL_(2,1) is FALSE** [computer-assisted; exact integer dual certificate on V_* = 128×128 square minus two unit holes
