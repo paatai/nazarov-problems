@@ -374,3 +374,44 @@ No new error, apart from C1.
 ### Optional (not required)
 
 Remark 9.10 is titled "[patterns without rotations]", but its hypothesis $L^a_j=\pm\mathrm{id}$ also allows the half-turn $-\mathrm{id}$, so the title understates its scope. A title such as "[linear parts $\pm\mathrm{id}$]" would fit.
+
+## Confirmation round (version 2, revision 2)
+
+Checked: commit 6dc0c5b9 (HEAD), `main.tex` md5 66d643ca832cbaa175268c8d33b1aa7e (verified; equal to the committed file) and working-tree `main.pdf` md5 d896919dfdcfd7c910b470177fe4b722 (verified), 33 pp. Date: 2026-12-10. No git writes were made and `main.tex` was not edited.
+
+### Verdict: **PASS**
+
+No required fixes remain.
+
+### The only change, and its correctness
+
+- **Diff against 98a16640.**
+  - `git diff --numstat 98a16640 6dc0c5b9 -- main.tex` shows one line changed (line 217).
+  - The word diff shows exactly the C1 replacement of the revision-1 round, verbatim.
+  - `main.tex` is byte-identical (`cmp`) to my test copy with C1 applied, `/tmp/audit1v2r1_fix/main.tex`.
+  - No other paper source changed between the two commits. The only other changed files are the audit reports, `STATUS.md`, `STATE.md` and audit 2's scratch files.
+- **Correctness.** The clause now states what the audit checked:
+  - the first-return-map proof (the constructor's §7, its C.1) gives the unboundedness;
+  - the divergence almost everywhere for finite $G$ (its C.3) follows from the fixed-point criterion (its Corollary 6.3 with Lemma 4.1);
+  - the hostile audit marks both VALID.
+- **Context.** "Fixed-point criterion" is the paper's own term (abstract, §1.8 line 212, title of §3).
+  - The rendered sentence reads correctly.
+  - It agrees with the other verification items and with the unchanged closing sentence of open problem 3 on [CU15, Theorem 4.1].
+
+### Build and formalities
+
+- **Clean rebuild in `/tmp/audit1v2r2_build`.**
+  - 4 passes, all exit 0.
+  - 0 LaTeX warnings, 0 errors, no undefined references or citations.
+  - 33 pages.
+  - The same two boxes as in revision 1: an overfull 3.09pt hbox at lines 973–974, and one underfull vbox on p. 28 (cosmetic).
+- **Comparison with the PDFs.**
+  - The text is identical to that of the working-tree `main.pdf`.
+  - Against the revision-1 build, the text differs only in the corrected clause.
+  - All 108 labels keep their numbers and pages.
+- **Formalities.**
+  - `\author` and `pdfauthor` both read "Curated by Paata Ivanisvili" (also in `pdfinfo` and in the running heads).
+  - The acknowledgment is exactly "This work was done with Grok Bot and Cursor agents."
+  - No company or product names, e-mail addresses, URLs, `\email`, `\address` or `\thanks` appear beyond the mandated acknowledgment.
+
+The optional title nit on Remark 9.10 from the revision-1 round remains optional.
