@@ -22,6 +22,18 @@ Nothing under `targets/` was edited.
   `\email` and `\thanks` finds only the acknowledgment line. There are no URLs. arXiv numbers and DOIs appear only in the
   bibliography; the word "arXiv" appears once more in the novelty paragraph, as in other papers of the project.
 
+## Version 1, revision 1 (coordinator, 2026-12-10 12:00 UTC) — awaiting confirmation by both paper auditors
+
+Both paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1.md`: R1–R6; audit 2 `AUDIT_paper_2.md`: R1–R4); no mathematical error. Revision 1 = 13 exact
+replacements (each Old occurred once): audit 1 R1 (§1.4: the hostile audit checked the original and corrected example of Remark rem:growth numerically),
+R2 (§1.4: qualifications — Theorem A's weight checked by the hostile audit for 0 ≤ ε ≤ 1, ε > 1 ‡; Theorem B: blind 0 < β < 1 only, β = 1 hostile only),
+R3a–c (citations Wei26, Va22, Va25 with bibitems), R4 (shadow script tests the weaker bound 20), R5 (‡ on Proposition 3.3 in this generality), R6a–b († on
+Lemmas 5.1, 5.2); audit 2 R1 (end of the proof of Theorem A: hostile audit, this weight, 0 < ε ≤ 1; blind used its own weights), R2 (Example 6.2: f vanishes
+at x_j, j > n_0, to order at least ⌈θ_j⌉), R3 (abstract: the naive local lemma was proposed as a step towards the energy theorem), R4 ([KK24] pages
+1866–1874). STATUS code count corrected to 18 files (11 `.txt`). Problem sheet: Vasilyev's theorem cited as Thm. 1 (journal numbering = arXiv numbering).
+`main.tex` md5 `bfec27cebd108c6ef0fee4b7b3beda87`; `main.pdf` md5 `a700500952c92c18512a70dea937642b`, **14 pages**; four pdflatex passes in
+`/tmp/bmer_v1_rev1_115930`: 0 errors, 0 warnings, 0 overfull or underfull boxes, no undefined references, no '??'.
+
 ## Files and checksums
 
 | file | md5 | notes |
@@ -29,7 +41,7 @@ Nothing under `targets/` was edited.
 | `main.tex` | `f1136e8237223cb94132f12dfc2f66ff` | amsart, 459 lines |
 | `main.pdf` | `5d3ce439cd63a2c9c837c7e71a85a113` | **13 pages** |
 | `STATUS.md` | | this file |
-| `code/` | list below | 19 text files (6 `.py`, 1 `.sh`, 12 `.txt`), largest 2.4 KB |
+| `code/` | list below | 18 text files (6 `.py`, 1 `.sh`, 11 `.txt`), largest 2.4 KB |
 
 - Build: pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian), four passes in the fresh directory `/tmp/bmerv-build`.
   Only `main.pdf` was copied back. Log: 0 errors, 0 LaTeX or hyperref warnings, no undefined references or citations, no

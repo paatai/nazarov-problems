@@ -1736,6 +1736,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N151 paper audit 2 (03:49 PT): PASS WITH FIXES (no gap; Theorem A reconstructed before reading the proof; Prop. 3.3 constants and the ε > 1 extension correct;
   numerics on the explicit weight; reruns byte-identical); R1 (end of Thm A proof: only the hostile checked this weight, for 0 < ε ≤ 1), R2 (Example 6.2
   overclaims zero multiplicities), R3 (abstract overclaim on the naive local lemma), R4 ([KK24] pages 1866–1874); STATUS code count 18 files (11 .txt). Awaiting audit 1.
+  N151 paper audit 1 (03:58 PT): PASS WITH FIXES (no error; all proofs line by line incl. the writer's Prop. 3.3 constants and ε > 1; 14 bibliography entries;
+  reruns byte-identical); R1–R6 (attribution precision, citations Wei26/Va22/Va25, markers ‡ Prop. 3.3, † Lemmas 5.1–5.2). Revision 1 by the coordinator
+  (04:00 PT; 13 replacements merging both audits; 14 pp.; md5 bfec27ce… / a7005009…; clean build; sheet: Vasilyev Thm. 1); confirmations requested.
   N123 paper v4 written (03:40 PT): 36 pp. (from 27); main.tex 21a9479b…, main.pdf fcd99a9b…; new Theorem 1.8 (C³ radius 3.3·10⁻⁶(½−D), C² radius
   1.37·10⁻³(½−D)²), Section 6 (proofs, hostile fixes, blind's constants, obstruction), §1.8 pass attribution, Problem 7.6 (tame estimate) + Remark 7.7; five
   scripts (credited); coordinator rebuild clean; flagged: hostile m1 partly wrong (only the correct part applied), [Sh] is a recorded lecture, six bounds
