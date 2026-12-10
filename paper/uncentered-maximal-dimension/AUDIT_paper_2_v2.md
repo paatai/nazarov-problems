@@ -629,3 +629,56 @@ Let $1\le C<1+1.454\cdot10^{-5}$. If $n=2$
 
 - `a2v2r1_checks.py`: exact checks of the new numbers of §5.5 and Table 2. It covers the mirror statistics, the ranges next to the holes, the boundary cells of both certificates, the identity \(1044=65528-64484\), the row \(g=10\), \(h=1\) of Table 2, and the entries \(0\). Arguments: the two certificate files, then the two two-hole log files. Output: `a2v2r1_checks_out.txt`.
 - `a2v2r1_fix_check.py`: R1 and O1 as old/new pairs, with the uniqueness check; it writes a changed copy to `/tmp`. Output: `a2v2r1_fix_check_out.txt`.
+
+## Confirmation round (version 2, revision 2)
+
+### Verdict: PASS
+
+Revision 2 makes exactly the four listed changes and nothing else, and all four are correct. The fresh build is clean and the formalities are in order. No change is still needed.
+
+### D.1 Files checked
+
+- **`main.tex`:** md5 `512dbe8c52cf0969084da84646d5708d`, 686 lines, identical to the file in commit `6e0ffdaa`.
+- **`main.pdf` (working tree):** md5 `c9ec21589c64c185f46244be63cfee68`, 20 pages, with Author field "Curated by Paata Ivanisvili" in the PDF metadata. For information: the PDF stored in commit `6e0ffdaa` is still the older file (md5 `023a17b6922abe35f8f6ea74c6e34775`).
+- **Against revision 1** (the file at commit `aee23b5f`, md5 `e354fdc7669151708dfc4f93cdf39143`): only lines 418 and 425 differ. I applied the four listed changes to revision 1 as five old/new pairs, since change (4) edits two places on line 425. Each old text occurs exactly once, on its line, and the result equals revision 2 byte for byte (`a2v2r2_change_check.py`). The "four lines" of `STATUS.md` are four changes on two lines.
+
+### D.2 The four changes
+
+1. **Line 418, the marker of the sentence on the supremum of \(\Phi\).** This is my R1, verbatim.
+2. **Line 418, attribution of the random squares with rational corners in exact arithmetic.** The text now reads "(hostile audit and blind reconstruction)". This is correct; I checked it against the blind reconstruction's record and code:
+   - The routine `brute` in `code_blind_B/blind_check_details.py` runs once in each mode.
+   - Each run tests \(67048\) squares: \(27048\) on a \(\frac18\)-grid near the holes, the outer corners and the edges, and \(40000\) random squares whose corners and sides have odd denominators.
+   - It decides admissibility from the definitions and computes \(\int_Qw-|Q|\) with exact rationals.
+   - Inside mode: \(306\) admissible squares, none positive. Crossing mode: \(37393\) admissible squares, none positive, with maximum \(-9/2^{26}\). Sources: `blind_check_details_log.txt`, and `blind_reconstruction_B.md`, lines 90–91 and 106–107.
+
+   My F3 text ("the blind reconstruction for inside squares") understated this, because I had counted only the inside-only off-lattice test. The new wording is accurate, and it agrees with the hostile audit's exact random test, which also ran in both modes.
+3. **Line 425, "Let \(1\le C<1+1.454\cdot10^{-5}\)".** This is my O1, verbatim. The case \(C<1\) follows from \(C=1\), which is the first statement of (d).
+4. **Line 425, the letter \(w\).** The text now reads "with \(f\), respectively \(F\), in place of \(w\), …; the function \(g=f*\varphi_\varepsilon\), respectively \(g=F*\varphi_\varepsilon\), has the required property". This is correct:
+   - Lemma 5.3(b) applies to the crossing certificates \(f\) of \(V_*\) and \(F\) of \(S=V_*\times[0,L]^{n-2}\). Both have integral larger than the volume of their set.
+   - Since \(C\ge1\), the condition \(\int f/|(V_*)_\varepsilon|>C\) gives the hypothesis \(|(V_*)_\varepsilon|<\int f\), and likewise for \(F\).
+   - The lemma then gives \(g\in C_c^+\) with \(\int_{\{Mg>1\}}g>C|\{Mg>1\}|\ge|\{Mg>1\}|>0\).
+
+   The letter \(w\) no longer denotes two things in this proof.
+
+### D.3 Build and formalities
+
+- **Build.** I copied `main.tex` alone to a fresh directory under `/tmp` and ran four compiler passes with `-interaction=nonstopmode -halt-on-error`. All four exited with code 0, and the PDF has 20 pages. The final log has:
+  - no warnings;
+  - no undefined references or citations, and no multiply defined labels;
+  - no overfull or underfull boxes.
+- **PDF text.** There is no "??", and the extracted text is identical to that of the working-tree `main.pdf`. Nothing was written into the repository.
+- **Author.** The author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor`, and the Author field of the PDF metadata all read "Curated by Paata Ivanisvili".
+- **Acknowledgment.** It is exactly "This work was done with Grok Bot and Cursor agents.", and it occurs once in `main.tex` and once in the PDF text.
+- **No other names, e-mails or affiliations.**
+  - There are no thanks, address, e-mail or affiliation commands.
+  - The PDF text contains no affiliation word, URL or e-mail address.
+  - "@" occurs only in the three table column specifications.
+  - The rest of `main.tex` is unchanged from revision 1, which I checked in the previous round.
+
+### D.4 Remaining changes
+
+None.
+
+### D.5 File added to `code_audit2_v2/` in this round
+
+- `a2v2r2_change_check.py`: it applies the four listed changes to revision 1, checks that each old text is unique, and compares the result with revision 2. Arguments: the revision-1 file, then the revision-2 file. Output: `a2v2r2_change_check_out.txt`.

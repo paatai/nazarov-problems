@@ -1,6 +1,6 @@
 # STATUS — paper/uncentered-maximal-dimension
 
-Status: **VERSION 2, REVISION 2 (2026-12-09 19:12 PT; coordinator, four lines), awaiting confirmation by both paper auditors.** `main.tex` md5
+Status: **VERSION 2, REVISION 2 (2026-12-09 19:12 PT; coordinator, four changes on two lines), awaiting confirmation by both paper auditors.** `main.tex` md5
 `512dbe8c52cf0969084da84646d5708d`, `main.pdf` md5 `c9ec21589c64c185f46244be63cfee68`, **20 pages**. Both paper audits of version 2 were PASS WITH FIXES;
 revision 1 (below) applied all their required fixes; in the confirmation round each auditor returned FAIL on one clause of line 418 only (sections
 "Confirmation round (version 2, revision 1)" of `AUDIT_paper_1_v2.md` and `AUDIT_paper_2_v2.md`). Version 1 (Paper 93, 12 pp.) is FINAL; its record
@@ -8,7 +8,7 @@ follows the Version 2 sections.
 
 # Revision 2 of version 2 (2026-12-09 19:12 PT, coordinator)
 
-Made in place from revision 1 (`main.tex` md5 `e354fdc7669151708dfc4f93cdf39143`, commit `aee23b5f`). Exactly four lines changed:
+Made in place from revision 1 (`main.tex` md5 `e354fdc7669151708dfc4f93cdf39143`, commit `aee23b5f`). Exactly four changes, on two lines (418 and 425):
 
 | source | place | change |
 |---|---|---|

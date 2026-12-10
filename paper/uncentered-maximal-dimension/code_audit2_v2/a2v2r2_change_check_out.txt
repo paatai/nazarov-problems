@@ -1,0 +1,7 @@
+(1) marker, audit 2 R1: occurrences in revision 1 1, on line 418: True
+(2) attribution, audit 1 R1: occurrences in revision 1 1, on line 418: True
+(3) range of C, audit 2 O1: occurrences in revision 1 1, on line 425: True
+(4a) letter w, audit 1 O1: occurrences in revision 1 1, on line 425: True
+(4b) letter w, audit 1 O1: occurrences in revision 1 1, on line 425: True
+revision 1 with the four changes equals revision 2 byte for byte: True
+lines differing between revision 1 and revision 2: [418, 425]; line counts 686 and 686
