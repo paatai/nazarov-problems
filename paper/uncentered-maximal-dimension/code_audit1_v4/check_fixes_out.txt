@@ -1,0 +1,25 @@
+main.tex md5 0282c9e2fd1a67803bc5fb89f45503fd (matches the audited version)
+[OK] R1 Theorem E(b): dagger on the eps* bound: Old occurs 1 time(s), New occurs 0 time(s)
+[OK] R2 Corollary 7.7: dagger on the eps* bound: Old occurs 1 time(s), New occurs 0 time(s)
+[OK] R3 Corollary 7.7: dagger on the statement for classes: Old occurs 1 time(s), New occurs 0 time(s)
+[OK] R4 credits, fourth pass: explain the two new daggers: Old occurs 1 time(s), New occurs 0 time(s)
+[OK] R5 Proposition 7.10(iii): almost everywhere: Old occurs 1 time(s), New occurs 0 time(s)
+[OK] R6 after Theorem H: the proof, not the statement, fails to extend: Old occurs 1 time(s), New occurs 0 time(s)
+[OK] R7 bibliography [Al18]: published version: Old occurs 1 time(s), New occurs 0 time(s)
+[OK] R8 chain_2d numerics: the printed minimum ratio is 4.346: Old occurs 1 time(s), New occurs 0 time(s)
+fixed copy written to /tmp/umd-audit1-v4-fixes-o74x4uyl/main.tex
+diff: 9 line(s) removed, 9 added
+pdflatex pass 1: exit 0
+pdflatex pass 2: exit 0
+pdflatex pass 3: exit 0
+pdflatex pass 4: exit 0
+[OK] errors (lines starting with '!'): 0
+[OK] warnings: 0
+[OK] undefined references/citations: 0
+[OK] overfull boxes: 0
+[OK] underfull boxes: 0
+pages: 32
+[OK] '??' in PDF text: 0
+[OK] eps* bound followed by (†): 2 occurrence(s) (expected 2: Theorem E(b), Corollary 7.7)
+[OK] class statement followed by (†): 1 occurrence(s) (expected 1)
+ALL OK

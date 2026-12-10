@@ -1,3 +1,14 @@
+## Version 4, revision 1 (coordinator, 2026-12-10 16:20 UTC) — awaiting confirmation by both v4 auditors
+
+Both v4 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v4.md`: R1–R8; audit 2 `AUDIT_paper_2_v4.md`: R1–R14); no mathematical error. Revision 1 = 18 exact
+replacements: \auditonly on the ε* bound in Theorem E(b) and Corollary 7.7 and on the class statement (a1 R1–R3) with the credits sentence explaining them (a1 R4);
+Proposition 7.10(iii) 'a.e.' (a1 R5 = a2 R7); after Theorem H: 'The proof of Theorem E does not extend to λ < 1 …; whether … is open' (a1 R6; a2 R1 in substance);
+4.34 (a1 R8 = a2 R14); Remark 6.8 cites Corollary 7.7 (a2 R2); credits 'follow at once from results it proved …' (a2 R3); n ∈ {1,2,3,5,10,20,40} (a2 R4); the 6·10⁻⁵
+agreement only on the adaptive n = 3 grid (a2 R5); quantifier in the proof of Prop. 7.9 (a2 R6); parentheses (a2 R8); [Al18] published with DOI and corrigendum
+(a2 R9; a1 R7 in substance); [Bj88] pages and DOI (a2 R10); [DGM18] pages (a2 R11); [SS83] (a2 R12); [Bo86a] title (a2 R13). `main.tex` md5
+`64708b39340e64ae2c0a954125f362c0`; `main.pdf` md5 `dbb4bbfd27203ff420d66f277665b438`, 32 pages; four pdflatex passes in `/tmp/uncent_v4_rev1_161910`: 0 errors,
+0 warnings, 0 overfull or underfull boxes, no '??'.
+
 # Version 4 (written, not yet audited) — 2026-12-10 15:55 UTC
 
 Status: **VERSION 4: WRITTEN, NOT YET AUDITED.** Version 3 (FINAL, 26 pages) is recorded below, unchanged.

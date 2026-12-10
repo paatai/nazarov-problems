@@ -1,0 +1,29 @@
+trial 0 t/max=0.15 |U|=  636  MC excess=-0.7748 (se 0.0320)  identity Q=-0.72639  max(<f>_S(c)-t)=+0.04217 (t=0.1124)  frac(c: <f>_S(c)>t)=0.1246
+trial 0 t/max=0.30 |U|=  236  MC excess=-0.4206 (se 0.0238)  identity Q=-0.40830  max(<f>_S(c)-t)=+0.06044 (t=0.2249)  frac(c: <f>_S(c)>t)=0.2019
+trial 0 t/max=0.50 |U|=   89  MC excess=-0.1783 (se 0.0117)  identity Q=-0.17482  max(<f>_S(c)-t)=+0.10434 (t=0.3748)  frac(c: <f>_S(c)>t)=0.2690
+trial 0 t/max=0.70 |U|=   37  MC excess=-0.0301 (se 0.0028)  identity Q=-0.03165  max(<f>_S(c)-t)=+0.11963 (t=0.5248)  frac(c: <f>_S(c)>t)=0.3725
+trial 1 t/max=0.15 |U|= 1663  MC excess=-0.9426 (se 0.0369)  identity Q=-0.94735  max(<f>_S(c)-t)=+0.00700 (t=0.0557)  frac(c: <f>_S(c)>t)=0.0974
+trial 1 t/max=0.30 |U|=  690  MC excess=-0.7053 (se 0.0342)  identity Q=-0.71115  max(<f>_S(c)-t)=+0.02421 (t=0.1114)  frac(c: <f>_S(c)>t)=0.1362
+trial 1 t/max=0.50 |U|=  327  MC excess=-0.4133 (se 0.0274)  identity Q=-0.41019  max(<f>_S(c)-t)=+0.04716 (t=0.1857)  frac(c: <f>_S(c)>t)=0.1938
+trial 1 t/max=0.70 |U|=  155  MC excess=-0.1395 (se 0.0134)  identity Q=-0.15054  max(<f>_S(c)-t)=+0.05503 (t=0.2599)  frac(c: <f>_S(c)>t)=0.2718
+trial 1 t/max=0.85 |U|=   82  MC excess=-0.0477 (se 0.0053)  identity Q=-0.04114  max(<f>_S(c)-t)=+0.05181 (t=0.3156)  frac(c: <f>_S(c)>t)=0.3969
+trial 1 t/max=0.95 |U|=   44  MC excess=+0.0015 (se 0.0004)  identity Q=+0.00174  max(<f>_S(c)-t)=+0.01857 (t=0.3527)  frac(c: <f>_S(c)>t)=0.7429
+trial 2 t/max=0.15 |U|= 1230  MC excess=-0.8734 (se 0.0444)  identity Q=-0.88478  max(<f>_S(c)-t)=+0.00875 (t=0.0694)  frac(c: <f>_S(c)>t)=0.0740
+trial 2 t/max=0.30 |U|=  452  MC excess=-0.5623 (se 0.0295)  identity Q=-0.51283  max(<f>_S(c)-t)=+0.03919 (t=0.1389)  frac(c: <f>_S(c)>t)=0.1461
+trial 2 t/max=0.50 |U|=  200  MC excess=-0.2509 (se 0.0192)  identity Q=-0.25320  max(<f>_S(c)-t)=+0.07053 (t=0.2315)  frac(c: <f>_S(c)>t)=0.2808
+trial 2 t/max=0.70 |U|=  100  MC excess=-0.0768 (se 0.0082)  identity Q=-0.06653  max(<f>_S(c)-t)=+0.07285 (t=0.3241)  frac(c: <f>_S(c)>t)=0.3711
+trial 2 t/max=0.85 |U|=   52  MC excess=-0.0097 (se 0.0031)  identity Q=-0.00830  max(<f>_S(c)-t)=+0.06944 (t=0.3935)  frac(c: <f>_S(c)>t)=0.5021
+trial 3 t/max=0.15 |U|= 2189  MC excess=-2.0258 (se 0.0832)  identity Q=-2.03827  max(<f>_S(c)-t)=+0.00665 (t=0.0863)  frac(c: <f>_S(c)>t)=0.0710
+trial 3 t/max=0.30 |U|=  904  MC excess=-1.5019 (se 0.0745)  identity Q=-1.42357  max(<f>_S(c)-t)=+0.02672 (t=0.1725)  frac(c: <f>_S(c)>t)=0.1305
+trial 3 t/max=0.50 |U|=  403  MC excess=-0.8000 (se 0.0507)  identity Q=-0.76821  max(<f>_S(c)-t)=+0.05005 (t=0.2875)  frac(c: <f>_S(c)>t)=0.1778
+trial 3 t/max=0.70 |U|=  189  MC excess=-0.2967 (se 0.0307)  identity Q=-0.28197  max(<f>_S(c)-t)=+0.06454 (t=0.4025)  frac(c: <f>_S(c)>t)=0.3217
+trial 3 t/max=0.85 |U|=  112  MC excess=-0.0552 (se 0.0072)  identity Q=-0.08289  max(<f>_S(c)-t)=+0.05941 (t=0.4888)  frac(c: <f>_S(c)>t)=0.3783
+trial 3 t/max=0.95 |U|=   62  MC excess=-0.0095 (se 0.0015)  identity Q=-0.00914  max(<f>_S(c)-t)=+0.02875 (t=0.5463)  frac(c: <f>_S(c)>t)=0.5141
+trial 4 t/max=0.15 |U|= 1190  MC excess=-1.1493 (se 0.0553)  identity Q=-1.08501  max(<f>_S(c)-t)=+0.01635 (t=0.0980)  frac(c: <f>_S(c)>t)=0.1207
+trial 4 t/max=0.30 |U|=  505  MC excess=-0.8071 (se 0.0519)  identity Q=-0.78448  max(<f>_S(c)-t)=+0.06014 (t=0.1960)  frac(c: <f>_S(c)>t)=0.1743
+trial 4 t/max=0.50 |U|=  195  MC excess=-0.2698 (se 0.0246)  identity Q=-0.27698  max(<f>_S(c)-t)=+0.08251 (t=0.3267)  frac(c: <f>_S(c)>t)=0.2652
+trial 4 t/max=0.70 |U|=   73  MC excess=-0.0648 (se 0.0057)  identity Q=-0.06136  max(<f>_S(c)-t)=+0.08805 (t=0.4573)  frac(c: <f>_S(c)>t)=0.3217
+trial 4 t/max=0.85 |U|=   30  MC excess=+0.0012 (se 0.0007)  identity Q=+0.00237  max(<f>_S(c)-t)=+0.08364 (t=0.5553)  frac(c: <f>_S(c)>t)=0.6000
+
+levels: 26; levels with MC excess > 0: 2; levels with identity Q > 0: 2; levels with some <f>_S(c) > t: 26
+total time 27s

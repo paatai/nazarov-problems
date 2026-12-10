@@ -1886,7 +1886,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   slight violation ~1e−3 on two coarse grid levels (stated). Source + STATUS + code committed (PDF held back; e1dc2e5b); two v4 audits launched: auditor 1
   bc-0413a2a7… (mathematics, both proofs of D4, Bourgain), auditor 2 bc-938881a4… (consistency, credits, bibliography, code).
   N029 paper v4 audit 2 (08:16 PT): PASS WITH FIXES (14 pairs: R1 'the proof does not extend to λ < 1'; R2 cite Cor. 7.7; R3 credits; R4, R5, R14 numerics; R6, R7
-  quantifier / a.e.; R8 parentheses; R9–R13 bibliography incl. [Al18] published, [Bj88] pages and DOI, [DGM18] pages). Awaiting audit 1.
+  quantifier / a.e.; R8 parentheses; R9–R13 bibliography incl. [Al18] published, [Bj88] pages and DOI, [DGM18] pages). Audit 1 (08:18 PT): PASS WITH FIXES (R1–R8: † on
+  the ε* bound and class statement; a.e.; λ < 1 wording; [Al18]; 4.34). Revision 1 by the coordinator (08:20 PT; 18 replacements merging both; 32 pp.; md5
+  64708b39… / dbb4bbfd…; clean build); confirmations requested.
 - N178 constructor E done (07:15 PT): claims **‖P_t‖_{1→∞} ≤ Cγ^{1/2}log γ (t ≥ 2) ⟹ exponent exactly ½** (Lemma E4 replaces the false (M2D)). Hostile E
   (bc-3705946f…) and blind E (bc-c727e4f2…; R1–R4) launched (07:19 PT).
   Hostile E (07:35 PT): Theorem E VALID WITH FIXES, Corollary E1 VALID; Lemma 4.5 (one-pass in the ledger) re-derived by this audit; NEW AFAWCT. Blind E (07:37 PT):

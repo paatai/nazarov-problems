@@ -1,0 +1,21 @@
+[OK] (7.3) layer-cake integral (p = 1 + r) 
+[OK] eta = 1/(2(p-1)) 
+[OK] eps/eta = kappa/2 
+[OK] 4(p-1)(Lambda+eps) = 16(p-1)^2A^2/kappa + kappa 
+[OK] gain = kappa^2/(kappa^2+16(p-1)^2A^2) 
+[OK] Theorem 7.6(b) first proof: A^q Lambda^(1-q) = eps, 4(p-1)Lambda and gain formula 
+[OK] t^(p-2) = t^((p-1)/s') t^((p-1-s)/s) 
+[OK] X^(s-1)(X-1) >= tau  =>  X-1 >= tau/(tau+2^(s-1)) (minimum slack at the root) min slack 6.9075e-11
+[OK] s = 2: X(X-1) >= tau  =>  X-1 >= tau/(1+tau) min slack 1.0e-24
+[OK] 1+2tau <= (1+tau)^2 
+[OK] Cor 7.7: (1+x)^(1/p)-1 >= 1/(66A^2p^3) for p>1, A>=1 min slack 2.4317e-20
+[OK] Cor 7.7: 1/(2+64A^2(p-1)^2) >= 1/(66A^2p^2) min slack 2.4317e-16
+[OK] Theorem E(c): 1+1/(1+64A^2(p-1)^2) <= p/(p-1) (limit interval non-empty) 
+[OK] Cor 7.7 classes: kappa^s/(kappa^s+(4(p-1)A)^s) >= (1/2)(8A(p-1))^(-s), p>=2 min slack 3.3880234981241085e-18
+[OK] kappa=1/2 limits: factor 1 -> 1/(1+4A^2(p-1)^2), factor 16 -> 1/(1+64A^2(p-1)^2) 
+[OK] Prop 7.9: int_0^1 (1/2 log 1/(u(1-u)))^2 = 2 - pi^2/12 = 1.17753296658
+[OK] int_0^1 log u log(1-u) = 2 - pi^2/6 
+[OK] Prop 7.9: 1D reduction integral = (1/2) log 1/(y1(1-y1)) max err 3.94e-31
+[OK] Remark 10.1: ((1+lam)/2)^(np)(1+x_p) = 1 at lam = 2(1+x_p)^(-1/(np))-1; error of expansion is O(n^-2) max n^2*err 4.52e-12
+[OK] kappa_n > 1/2 for n in {1,2,3,10,100,1000} ['0.69314718', '0.61370564', '0.57944154', '0.5248774', '0.50249988', '0.50025']
+ALL OK
