@@ -202,3 +202,13 @@ Corollary I.1 (no interior atom; **Lemma AC in full**); **Corollary I.2 (Problem
 gap has an isolated endpoint); Remark I.6 (quantitative gap lower bound). [numerical] window identity, pressure inequality on Theorem C's configuration. Missing
 lemma NS: ν(A′) = 0 (proved when A′ is countable). Open: everything without (H1).
 Hostile audit F and blind reconstruction F (level 1, `blind_statements_F.md`: R1–R3) launched (09:13 PT).
+
+## Hostile audit F (bc-b714ec73…, `audit_hostile_F.md`, md5 959e59e100a20fb7d009eee094ab256f), finished 2026-12-10 09:30 PT — recorded by the coordinator
+**VALID WITH FIXES; no fatal, serious or moderate error; all required fixes are wording.** **Theorem I VALID** (W = c only ν-a.e. is harmless since the identity is
+integrated against ν; the atom is admissible under (H1); the diagonal vanishes since k(0) = 0; every sign correct; C₁ independent of r; R_r ≤ P(r) pointwise; reflection
+covers accumulation from the left; Tonelli and (2.6) check). **I.1, I.2 (incl. the ℝ^d version), I.3, I.7 VALID**; I.4 VALID conditional on the one-pass Theorem X′ (as stated);
+I.5, Remark I.6, §6, §7 VALID WITH FIXES. Fixes: F1 (I.5(d): for ν = wδ_a both neighbouring gaps are unbounded); F2 (I.6: since τ > g, (4.1) is exactly w ≤ K_β(N₀ + C₁)g^β,
+an explicit gap lower bound; drop the 'g → 0 with the rest fixed' sentence); F3 (§6: delete a vacuous clause about Lemma NS); F4 (§7: cite this audit's literature
+search). Optional: I.1(a) + Corollary W′ ⟹ a support without isolated points forces b·m₁ or a half-line power. Numerics: window identities to ~2.4e−13 on Theorem C, the
+heavy-atom periodic equilibria and Theorem J; the sharp pressure ratio P/Q ≥ 1 (equality at r = g); code_F reproduces byte for byte. Most dangerous step: dividing by
+m(r) — valid since R_r ≤ P(r) uniformly on the window and m(r) > 0. **Novelty: NEW AS FAR AS WE CAN TELL** (closest: Prat–Tolsa, assuming growth and excluding atoms).

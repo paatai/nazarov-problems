@@ -1915,6 +1915,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   sign counting cannot finish odd n; missing lemma O₅. Recorded unaudited; no audit commissioned.
 - N060 constructor F done (09:10 PT): claims **(AC-atom⁺): every atom is isolated in the support** (window identity + one-sided pressure) ⟹ Lemma AC in full and
   **prob:full under (H1)** (full support ⟹ b·m₁). Hostile F (bc-b714ec73…) and blind F (bc-b868b793…; R1–R3) launched (09:13 PT).
+  Hostile F (09:30 PT): VALID WITH FIXES (wording F1–F4); Theorem I and I.1–I.3, I.7 VALID; NEW AFAWCT. Awaiting blind F.
 - N178 constructor F done (09:07 PT): claims **log γ is needed** (‖P_Tρ₀‖_∞ ≥ cγ^{1/2}T⁻¹log γ for γ ≥ γ₀, 1 ≤ T ≤ γ^{1/2}) and the upper bound for all t ≥ 1 ⟹
   **exact order γ^{1/2}log γ on t ∈ [1,2]**. Hostile F (bc-bebcb1f2…) and blind F (bc-dbb011d4…; R1–R6) launched (09:10 PT).
 - Sixth wave (launched 08:36 PT; STILL OPEN problems; gaps named by the latest verified passes): uncentered-maximal-dimension (N029) constructor E (bc-56cce811…;

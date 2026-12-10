@@ -1,0 +1,171 @@
+# python3 check_hostile_F.py A D   (11 s)
+/workspace/targets/reflectionless-products/code_hostile_F/check_hostile_F.py:217: IntegrationWarning: The algorithm does not converge.  Roundoff error is detected
+  in the extrapolation table.  It is assumed that the requested tolerance
+  cannot be achieved, and that the returned result (if full_output = 1) is 
+  the best which can be obtained.
+  direct = quad(Pf, 0, s, points=list(pts) if pts.size else None, limit=500)[0]
+
+Theorem C, beta=0.3, delta=0.25, lam=0.025: a=0.947182, b=0.208057; E(q_i) = ['5.6e-17', '-1.1e-16', '-8.3e-17']
+[C d=0.25] beta=0.3: w=0.947182, gap g=0.03125, c=W(0)=-2.109e-15, C_F=40.874, C_1=40.874
+   r=0.05: 2 window atoms, m(r)=0.41611; sum_q w_q S_r(q)=0.0e+00; (2.2) LHS=5.776803737177 RHS=5.776803737177 rel.diff=0.0e+00
+   r=0.1: 3 window atoms, m(r)=1.36330; sum_q w_q S_r(q)=0.0e+00; (2.2) LHS=16.268109448492 RHS=16.268109448492 rel.diff=4.4e-16
+   r=0.25: 9 window atoms, m(r)=4.08989; sum_q w_q S_r(q)=0.0e+00; (2.2) LHS=29.685950838290 RHS=29.685950838290 rel.diff=2.4e-16
+   (2.1) max |w q^-b + S_r + L - R_r + F - c| over window atoms = 3.89e-15
+   (2.3) on 4498 r in [g,1/4]: min[P-(w r^-b - C_1)]=47.841 (>=0); min P/Q (sharp, >=1)=1.000000000000; min P/(w r^-b)=5.3800
+   (4.1) w=0.9472 <= K_b(int min(1,(g/t)^b) dnu + C_1 g^b) = 110.226
+
+Theorem C, beta=0.3, delta=-0.2, lam=0.025: a=0.082787, b=0.611841; E(q_i) = ['0.0e+00', '2.2e-16', '-1.8e-16']
+[C d=-0.2] beta=0.3: w=0.082787, gap g=0.02000, c=W(0)=-2.220e-16, C_F=40.336, C_1=40.336
+   r=0.05: 1 window atoms, m(r)=0.61184; sum_q w_q S_r(q)=0.0e+00; (2.2) LHS=8.020925969718 RHS=8.020925969718 rel.diff=4.4e-16
+   r=0.1: 4 window atoms, m(r)=1.91831; sum_q w_q S_r(q)=0.0e+00; (2.2) LHS=20.353265555580 RHS=20.353265555580 rel.diff=0.0e+00
+   r=0.25: 10 window atoms, m(r)=4.53125; sum_q w_q S_r(q)=0.0e+00; (2.2) LHS=28.430031302758 RHS=28.430031302758 rel.diff=1.2e-16
+   (2.1) max |w q^-b + S_r + L - R_r + F - c| over window atoms = 5.55e-15
+   (2.3) on 4498 r in [g,1/4]: min[P-(w r^-b - C_1)]=47.937 (>=0); min P/Q (sharp, >=1)=1.000000000000; min P/(w r^-b)=48.9703
+   (4.1) w=0.0828 <= K_b(int min(1,(g/t)^b) dnu + C_1 g^b) = 94.045
+
+Theorem C, beta=0.5, delta=0.25, lam=0.025: a=1.160917, b=0.232291; E(q_i) = ['6.9e-17', '-1.7e-16', '-1.1e-16']
+[C d=0.25] beta=0.5: w=1.160917, gap g=0.03125, c=W(0)=5.995e-15, C_F=60.324, C_1=60.324
+   r=0.05: 2 window atoms, m(r)=0.46458; sum_q w_q S_r(q)=0.0e+00; (2.2) LHS=11.366078082092 RHS=11.366078082092 rel.diff=1.6e-16
+   r=0.1: 3 window atoms, m(r)=1.62550; sum_q w_q S_r(q)=4.4e-16; (2.2) LHS=32.946982177093 RHS=32.946982177093 rel.diff=2.2e-16
+   r=0.25: 9 window atoms, m(r)=4.87650; sum_q w_q S_r(q)=-5.3e-15; (2.2) LHS=58.596168124647 RHS=58.596168124647 rel.diff=3.6e-16
+   (2.1) max |w q^-b + S_r + L - R_r + F - c| over window atoms = 1.31e-14
+   (2.3) on 4498 r in [g,1/4]: min[P-(w r^-b - C_1)]=73.357 (>=0); min P/Q (sharp, >=1)=1.000000000000; min P/(w r^-b)=3.9140
+   (4.1) w=1.1609 <= K_b(int min(1,(g/t)^b) dnu + C_1 g^b) = 142.756
+
+Theorem C, beta=0.5, delta=-0.2, lam=0.025: a=0.092080, b=0.707705; E(q_i) = ['0.0e+00', '2.8e-16', '-2.2e-16']
+[C d=-0.2] beta=0.5: w=0.092080, gap g=0.02000, c=W(0)=-3.331e-16, C_F=57.586, C_1=57.586
+   r=0.05: 1 window atoms, m(r)=0.70770; sum_q w_q S_r(q)=0.0e+00; (2.2) LHS=15.572679675435 RHS=15.572679675435 rel.diff=4.6e-16
+   r=0.1: 4 window atoms, m(r)=2.21520; sum_q w_q S_r(q)=8.9e-16; (2.2) LHS=38.253931004156 RHS=38.253931004156 rel.diff=1.9e-16
+   r=0.25: 10 window atoms, m(r)=5.23018; sum_q w_q S_r(q)=-3.6e-15; (2.2) LHS=52.649136761275 RHS=52.649136761275 rel.diff=5.4e-16
+   (2.1) max |w q^-b + S_r + L - R_r + F - c| over window atoms = 1.01e-14
+   (2.3) on 4498 r in [g,1/4]: min[P-(w r^-b - C_1)]=71.719 (>=0); min P/Q (sharp, >=1)=1.000000000000; min P/(w r^-b)=33.7955
+   (4.1) w=0.0921 <= K_b(int min(1,(g/t)^b) dnu + C_1 g^b) = 107.816
+
+Theorem C, beta=0.8, delta=0.25, lam=0.025: a=1.529775, b=0.263373; E(q_i) = ['9.7e-17', '-3.3e-16', '-1.7e-16']
+[C d=0.25] beta=0.8: w=1.529775, gap g=0.03125, c=W(0)=-1.776e-15, C_F=107.040, C_1=107.040
+   r=0.05: 2 window atoms, m(r)=0.52675; sum_q w_q S_r(q)=0.0e+00; (2.2) LHS=31.267732139178 RHS=31.267732139178 rel.diff=1.1e-16
+   r=0.1: 3 window atoms, m(r)=2.05652; sum_q w_q S_r(q)=-1.8e-15; (2.2) LHS=93.131774369422 RHS=93.131774369422 rel.diff=3.1e-16
+   r=0.25: 9 window atoms, m(r)=6.16956; sum_q w_q S_r(q)=7.1e-15; (2.2) LHS=157.652726019342 RHS=157.652726019342 rel.diff=0.0e+00
+   (2.1) max |w q^-b + S_r + L - R_r + F - c| over window atoms = 1.24e-14
+   (2.3) on 4498 r in [g,1/4]: min[P-(w r^-b - C_1)]=140.203 (>=0); min P/Q (sharp, >=1)=1.000000000000; min P/(w r^-b)=2.6174
+   (4.1) w=1.5298 <= K_b(int min(1,(g/t)^b) dnu + C_1 g^b) = 317.518
+
+Theorem C, beta=0.8, delta=-0.2, lam=0.025: a=0.103764, b=0.849600; E(q_i) = ['0.0e+00', '3.7e-16', '-3.3e-16']
+[C d=-0.2] beta=0.8: w=0.103764, gap g=0.02000, c=W(0)=-3.331e-16, C_F=96.491, C_1=96.491
+   r=0.05: 1 window atoms, m(r)=0.84960; sum_q w_q S_r(q)=0.0e+00; (2.2) LHS=41.404630983579 RHS=41.404630983579 rel.diff=1.7e-16
+   r=0.1: 4 window atoms, m(r)=2.65256; sum_q w_q S_r(q)=0.0e+00; (2.2) LHS=95.121784783626 RHS=95.121784783626 rel.diff=4.5e-16
+   r=0.25: 10 window atoms, m(r)=6.25849; sum_q w_q S_r(q)=3.6e-15; (2.2) LHS=127.136543102633 RHS=127.136543102633 rel.diff=0.0e+00
+   (2.1) max |w q^-b + S_r + L - R_r + F - c| over window atoms = 3.16e-14
+   (2.3) on 4498 r in [g,1/4]: min[P-(w r^-b - C_1)]=132.219 (>=0); min P/Q (sharp, >=1)=1.000000000000; min P/(w r^-b)=20.5406
+   (4.1) w=0.1038 <= K_b(int min(1,(g/t)^b) dnu + C_1 g^b) = 198.368
+Step 4, beta=0.3: 200 random atomic measures; max rel |direct int_0^s P - int h_s dnu| = 5.5e-10; max ratio (int_0^s P)/(bound (2.4)) = 0.8179 (<=1)
+Step 4, beta=0.5: 200 random atomic measures; max rel |direct int_0^s P - int h_s dnu| = 7.9e-10; max ratio (int_0^s P)/(bound (2.4)) = 0.7556 (<=1)
+Step 4, beta=0.8: 200 random atomic measures; max rel |direct int_0^s P - int h_s dnu| = 3.5e-08; max ratio (int_0^s P)/(bound (2.4)) = 0.6158 (<=1)
+
+# python3 check_hostile_F.py B   (about 1 min)
+/workspace/targets/reflectionless-products/code_hostile_F/check_hostile_F.py:172: IntegrationWarning: The algorithm does not converge.  Roundoff error is detected
+  in the extrapolation table.  It is assumed that the requested tolerance
+  cannot be achieved, and that the returned result (if full_output = 1) is 
+  the best which can be obtained.
+  return quad(f, 1.0, 50.0, **Q)[0] + quad(f, 50.0, np.inf, **Q)[0]
+/workspace/targets/reflectionless-products/code_hostile_F/check_hostile_F.py:196: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  rhs = quad(lambda q: rho(q) * (w * q ** (-beta) + F(q) - c), lam, r, limit=200, epsabs=1e-11, epsrel=1e-10)[0]
+
+Theorem J, beta=0.3: atom w=1 at 0, density on (lam, inf), lam=g=0.03125; c=W(0)=-24.9943349400
+   reflectionless (implementation check): max_q |W(q)-c| over 6 points of (g,1/4] = 1.3e-07
+   r=0.05: m(r)=0.251636; (2.2) LHS=3.507105509 RHS=3.507105510 rel.diff=1.4e-10; P(r)=14.5512 >= LHS/m(r)=13.9372 >= w r^-b - C_1=-54.656
+   r=0.1: m(r)=1.038816; (2.2) LHS=12.792751036 RHS=12.792751039 rel.diff=2.3e-10; P(r)=13.7325 >= LHS/m(r)=12.3147 >= w r^-b - C_1=-55.118
+   r=0.25: m(r)=3.657532; (2.2) LHS=28.729767043 RHS=28.729767081 rel.diff=1.3e-09; P(r)=10.3528 >= LHS/m(r)=7.8550 >= w r^-b - C_1=-55.597
+   C_1=57.113; (4.1) w=1 <= 143.301
+
+Theorem J, beta=0.5: atom w=1 at 0, density on (lam, inf), lam=g=0.03125; c=W(0)=-32.9281432498
+   reflectionless (implementation check): max_q |W(q)-c| over 6 points of (g,1/4] = 1.5e-08
+   r=0.05: m(r)=0.215101; (2.2) LHS=4.550611393 RHS=4.550611392 rel.diff=7.2e-11; P(r)=23.4988 >= LHS/m(r)=21.1557 >= w r^-b - C_1=-72.529
+   r=0.1: m(r)=0.960984; (2.2) LHS=17.764310283 RHS=17.764310282 rel.diff=1.9e-11; P(r)=23.3247 >= LHS/m(r)=18.4855 >= w r^-b - C_1=-73.839
+   r=0.25: m(r)=3.605561; (2.2) LHS=43.076546455 RHS=43.076546443 rel.diff=3.0e-10; P(r)=20.1715 >= LHS/m(r)=11.9473 >= w r^-b - C_1=-75.001
+   C_1=77.001; (4.1) w=1 <= 165.920
+
+Theorem J, beta=0.8: atom w=1 at 0, density on (lam, inf), lam=g=0.03125; c=W(0)=-46.3311240903
+   reflectionless (implementation check): max_q |W(q)-c| over 6 points of (g,1/4] = 7.1e-10
+   r=0.05: m(r)=0.158846; (2.2) LHS=6.140395266 RHS=6.140395266 rel.diff=2.7e-12; P(r)=59.1074 >= LHS/m(r)=38.6563 >= w r^-b - C_1=-100.524
+   r=0.1: m(r)=0.798665; (2.2) LHS=26.026021949 RHS=26.026021949 rel.diff=2.7e-14; P(r)=66.4179 >= LHS/m(r)=32.5869 >= w r^-b - C_1=-105.200
+   r=0.25: m(r)=3.269986; (2.2) LHS=69.712521728 RHS=69.712521729 rel.diff=5.5e-12; P(r)=73.2327 >= LHS/m(r)=21.3189 >= w r^-b - C_1=-108.478
+   C_1=111.510; (4.1) w=1 <= 289.106
+exit=0
+
+# python3 check_hostile_F.py C   (about 1 min)
+
+Heavy-atom periodic (code_E solver): beta=0.5, W0=1.0, N=16, residual=2.7e-15, gap=0.23964 (period 1)
+[heavy N=16] beta=0.5: w=1.000000, gap g=0.02996, c=W(0)=-8.882e-16, C_F=44.128, C_1=44.128
+   r=0.05: 5 window atoms, m(r)=0.31250; sum_q w_q S_r(q)=0.0e+00; (2.2) LHS=5.958462998426 RHS=5.958462998426 rel.diff=1.5e-16
+   r=0.1: 16 window atoms, m(r)=1.00000; sum_q w_q S_r(q)=-3.3e-16; (2.2) LHS=16.327234420074 RHS=16.327234420074 rel.diff=2.2e-16
+   r=0.25: 34 window atoms, m(r)=4.00000; sum_q w_q S_r(q)=0.0e+00; (2.2) LHS=35.019195398047 RHS=35.019195398047 rel.diff=2.0e-16
+   (2.1) max |w q^-b + S_r + L - R_r + F - c| over window atoms = 1.15e-14
+   (2.3) on 2248 r in [g,1/4]: min[P-(w r^-b - C_1)]=53.448 (>=0); min P/Q (sharp, >=1)=1.000000000000; min P/(w r^-b)=3.5500
+   (4.1) w=1.0000 <= K_b(int min(1,(g/t)^b) dnu + C_1 g^b) = 104.186
+
+Heavy-atom periodic (code_E solver): beta=0.5, W0=1.0, N=64, residual=3.8e-15, gap=0.22058 (period 1)
+[heavy N=64] beta=0.5: w=1.000000, gap g=0.02757, c=W(0)=-3.442e-15, C_F=44.128, C_1=44.128
+   r=0.05: 20 window atoms, m(r)=0.31250; sum_q w_q S_r(q)=-2.8e-17; (2.2) LHS=5.964228238347 RHS=5.964228238347 rel.diff=1.5e-16
+   r=0.1: 64 window atoms, m(r)=1.00000; sum_q w_q S_r(q)=2.9e-16; (2.2) LHS=16.331290390755 RHS=16.331290390755 rel.diff=8.7e-16
+   r=0.25: 130 window atoms, m(r)=4.00000; sum_q w_q S_r(q)=-1.8e-15; (2.2) LHS=35.023680766429 RHS=35.023680766429 rel.diff=6.1e-16
+   (2.1) max |w q^-b + S_r + L - R_r + F - c| over window atoms = 3.19e-14
+   (2.3) on 2248 r in [g,1/4]: min[P-(w r^-b - C_1)]=53.451 (>=0); min P/Q (sharp, >=1)=1.000000000000; min P/(w r^-b)=3.4815
+   (4.1) w=1.0000 <= K_b(int min(1,(g/t)^b) dnu + C_1 g^b) = 100.396
+
+Heavy-atom periodic (code_E solver): beta=0.5, W0=0.2, N=16, residual=1.1e-15, gap=0.10492 (period 1)
+[heavy N=16] beta=0.5: w=0.200000, gap g=0.01312, c=W(0)=-2.054e-15, C_F=26.552, C_1=26.552
+   r=0.05: 6 window atoms, m(r)=0.37500; sum_q w_q S_r(q)=2.8e-17; (2.2) LHS=4.028636449577 RHS=4.028636449577 rel.diff=2.2e-16
+   r=0.1: 14 window atoms, m(r)=0.87500; sum_q w_q S_r(q)=-1.1e-16; (2.2) LHS=7.923604112482 RHS=7.923604112482 rel.diff=3.4e-16
+   r=0.25: 34 window atoms, m(r)=2.40000; sum_q w_q S_r(q)=1.3e-15; (2.2) LHS=12.706339227671 RHS=12.706339227671 rel.diff=2.8e-16
+   (2.1) max |w q^-b + S_r + L - R_r + F - c| over window atoms = 8.27e-15
+   (2.3) on 2248 r in [g,1/4]: min[P-(w r^-b - C_1)]=33.998 (>=0); min P/Q (sharp, >=1)=1.000000000000; min P/(w r^-b)=7.0685
+   (4.1) w=0.2000 <= K_b(int min(1,(g/t)^b) dnu + C_1 g^b) = 42.382
+
+Heavy-atom periodic (code_E solver): beta=0.5, W0=0.2, N=64, residual=2.1e-15, gap=0.08078 (period 1)
+[heavy N=64] beta=0.5: w=0.200000, gap g=0.01010, c=W(0)=-5.829e-16, C_F=26.552, C_1=26.552
+   r=0.05: 24 window atoms, m(r)=0.37500; sum_q w_q S_r(q)=1.5e-16; (2.2) LHS=4.034662244604 RHS=4.034662244604 rel.diff=0.0e+00
+   r=0.1: 55 window atoms, m(r)=0.85938; sum_q w_q S_r(q)=6.9e-17; (2.2) LHS=7.828279848563 RHS=7.828279848563 rel.diff=1.1e-16
+   r=0.25: 130 window atoms, m(r)=2.40000; sum_q w_q S_r(q)=-2.7e-15; (2.2) LHS=12.712224427387 RHS=12.712224427387 rel.diff=4.2e-16
+   (2.1) max |w q^-b + S_r + L - R_r + F - c| over window atoms = 1.48e-14
+   (2.3) on 2248 r in [g,1/4]: min[P-(w r^-b - C_1)]=34.013 (>=0); min P/Q (sharp, >=1)=1.000000000000; min P/(w r^-b)=6.4468
+   (4.1) w=0.2000 <= K_b(int min(1,(g/t)^b) dnu + C_1 g^b) = 37.588
+
+Heavy-atom periodic (code_E solver): beta=0.8, W0=1.0, N=16, residual=7.9e-15, gap=0.22392 (period 1)
+[heavy N=16] beta=0.8: w=1.000000, gap g=0.02799, c=W(0)=-4.663e-15, C_F=61.603, C_1=61.603
+   r=0.05: 5 window atoms, m(r)=0.31250; sum_q w_q S_r(q)=-1.1e-16; (2.2) LHS=11.458955580766 RHS=11.458955580766 rel.diff=3.1e-16
+   r=0.1: 16 window atoms, m(r)=1.00000; sum_q w_q S_r(q)=0.0e+00; (2.2) LHS=29.198006320119 RHS=29.198006320119 rel.diff=1.2e-16
+   r=0.25: 34 window atoms, m(r)=4.00000; sum_q w_q S_r(q)=-3.6e-15; (2.2) LHS=58.580617857364 RHS=58.580617857364 rel.diff=4.9e-16
+   (2.1) max |w q^-b + S_r + L - R_r + F - c| over window atoms = 7.93e-14
+   (2.3) on 2248 r in [g,1/4]: min[P-(w r^-b - C_1)]=80.815 (>=0); min P/Q (sharp, >=1)=1.000000000000; min P/(w r^-b)=2.3905
+   (4.1) w=1.0000 <= K_b(int min(1,(g/t)^b) dnu + C_1 g^b) = 171.526
+
+Heavy-atom periodic (code_E solver): beta=0.8, W0=1.0, N=64, residual=1.3e-14, gap=0.19965 (period 1)
+[heavy N=64] beta=0.8: w=1.000000, gap g=0.02496, c=W(0)=-3.331e-15, C_F=61.603, C_1=61.603
+   r=0.05: 21 window atoms, m(r)=0.32812; sum_q w_q S_r(q)=2.2e-16; (2.2) LHS=12.002357009501 RHS=12.002357009501 rel.diff=4.4e-16
+   r=0.1: 63 window atoms, m(r)=0.98438; sum_q w_q S_r(q)=6.1e-16; (2.2) LHS=28.916115612942 RHS=28.916115612942 rel.diff=1.2e-16
+   r=0.25: 130 window atoms, m(r)=4.00000; sum_q w_q S_r(q)=0.0e+00; (2.2) LHS=58.623626310088 RHS=58.623626310088 rel.diff=2.4e-16
+   (2.1) max |w q^-b + S_r + L - R_r + F - c| over window atoms = 2.36e-13
+   (2.3) on 2248 r in [g,1/4]: min[P-(w r^-b - C_1)]=80.847 (>=0); min P/Q (sharp, >=1)=1.000000000000; min P/(w r^-b)=2.2986
+   (4.1) w=1.0000 <= K_b(int min(1,(g/t)^b) dnu + C_1 g^b) = 157.898
+
+Heavy-atom periodic (code_E solver): beta=0.8, W0=0.2, N=16, residual=2.2e-15, gap=0.10201 (period 1)
+[heavy N=16] beta=0.8: w=0.200000, gap g=0.01275, c=W(0)=-4.219e-15, C_F=37.092, C_1=37.092
+   r=0.05: 6 window atoms, m(r)=0.37500; sum_q w_q S_r(q)=1.1e-16; (2.2) LHS=7.598913818235 RHS=7.598913818235 rel.diff=3.5e-16
+   r=0.1: 14 window atoms, m(r)=0.87500; sum_q w_q S_r(q)=-4.4e-16; (2.2) LHS=14.071829279091 RHS=14.071829279091 rel.diff=1.3e-16
+   r=0.25: 34 window atoms, m(r)=2.40000; sum_q w_q S_r(q)=4.4e-16; (2.2) LHS=21.517729963009 RHS=21.517729963009 rel.diff=3.3e-16
+   (2.1) max |w q^-b + S_r + L - R_r + F - c| over window atoms = 2.73e-14
+   (2.3) on 2248 r in [g,1/4]: min[P-(w r^-b - C_1)]=54.004 (>=0); min P/Q (sharp, >=1)=1.000000000000; min P/(w r^-b)=3.9262
+   (4.1) w=0.2000 <= K_b(int min(1,(g/t)^b) dnu + C_1 g^b) = 58.021
+
+Heavy-atom periodic (code_E solver): beta=0.8, W0=0.2, N=64, residual=2.9e-14, gap=0.07495 (period 1)
+[heavy N=64] beta=0.8: w=0.200000, gap g=0.00937, c=W(0)=4.496e-15, C_F=37.092, C_1=37.092
+   r=0.05: 24 window atoms, m(r)=0.37500; sum_q w_q S_r(q)=2.2e-16; (2.2) LHS=7.646440623611 RHS=7.646440623611 rel.diff=1.2e-16
+   r=0.1: 55 window atoms, m(r)=0.85938; sum_q w_q S_r(q)=-1.1e-15; (2.2) LHS=13.957779740851 RHS=13.957779740851 rel.diff=3.8e-16
+   r=0.25: 130 window atoms, m(r)=2.40000; sum_q w_q S_r(q)=6.2e-15; (2.2) LHS=21.565611611891 RHS=21.565611611890 rel.diff=1.2e-15
+   (2.1) max |w q^-b + S_r + L - R_r + F - c| over window atoms = 1.88e-13
+   (2.3) on 2248 r in [g,1/4]: min[P-(w r^-b - C_1)]=54.147 (>=0); min P/Q (sharp, >=1)=1.000000000000; min P/(w r^-b)=3.3842
+   (4.1) w=0.2000 <= K_b(int min(1,(g/t)^b) dnu + C_1 g^b) = 46.547
+exit=0
