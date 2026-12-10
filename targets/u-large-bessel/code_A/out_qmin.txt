@@ -1,0 +1,11 @@
+geometric N= 4 Np=  8 K=  0 | q_all=1/lam_max=9.96e-02 (||e||_1=0.411) | q_perp=2.41e-01 (||psi||_1=0.549) | lam_min(H)=1.027
+geometric N= 4 Np= 12 K=  4 | q_all=1/lam_max=7.24e-03 (||e||_1=0.394) | q_perp=1.99e-01 (||psi||_1=0.509) | lam_min(H)=1.021
+geometric N= 4 Np= 16 K=  8 | q_all=1/lam_max=2.37e-04 (||e||_1=0.360) | q_perp=1.31e-01 (||psi||_1=0.560) | lam_min(H)=1.011
+geometric N= 4 Np= 20 K= 12 | q_all=1/lam_max=9.56e-05 (||e||_1=0.339) | q_perp=4.21e-04 (||psi||_1=0.450) | lam_min(H)=1.009
+cauchy    N= 2 Np=  4 K=  0 | q_all=1/lam_max=2.01e-01 (||e||_1=0.533) | q_perp=4.08e-01 (||psi||_1=0.687) | lam_min(H)=1.051
+cauchy    N= 4 Np=  8 K=  0 | q_all=1/lam_max=4.27e-02 (||e||_1=0.442) | q_perp=2.42e-01 (||psi||_1=0.571) | lam_min(H)=1.022
+cauchy    N= 6 Np= 12 K=  0 | q_all=1/lam_max=3.39e-03 (||e||_1=0.405) | q_perp=1.21e-01 (||psi||_1=0.526) | lam_min(H)=1.011
+cauchy    N= 8 Np= 16 K=  0 | q_all=1/lam_max=1.02e-03 (||e||_1=0.369) | q_perp=3.76e-02 (||psi||_1=0.502) | lam_min(H)=1.007
+uniform   N= 4 Np=  8 K=  0 | q_all=1/lam_max=1.07e-01 (||e||_1=0.405) | q_perp=2.45e-01 (||psi||_1=0.529) | lam_min(H)=1.030
+uniform   N= 4 Np= 16 K=  8 | q_all=1/lam_max=7.32e-03 (||e||_1=0.357) | q_perp=1.46e-01 (||psi||_1=0.539) | lam_min(H)=1.012
+uniform   N= 4 Np= 24 K= 16 | q_all=1/lam_max=2.62e-03 (||e||_1=0.316) | q_perp=1.21e-02 (||psi||_1=0.370) | lam_min(H)=1.010

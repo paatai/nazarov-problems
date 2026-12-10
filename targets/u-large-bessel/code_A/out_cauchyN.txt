@@ -1,0 +1,5 @@
+cauchy    0.00 dirichlet N= 2 Np=  4 K=  0 M=16D | L2=    1.145 max|g|=     5.52 | lam_max(H)=     4.970 L1(top eigvec)=0.533 | 0.0s
+cauchy    0.00 dirichlet N= 4 Np=  8 K=  0 M=16D | L2=    2.571 max|g|=    51.86 | lam_max(H)=    23.398 L1(top eigvec)=0.442 | 0.2s
+cauchy    0.00 dirichlet N= 6 Np= 12 K=  0 M=16D | L2=   19.129 max|g|=   428.35 | lam_max(H)=   295.386 L1(top eigvec)=0.405 | 0.9s
+cauchy    0.00 dirichlet N= 8 Np= 16 K=  0 M=16D | L2=   48.237 max|g|=   861.85 | lam_max(H)=   981.232 L1(top eigvec)=0.369 | 16.7s
+cauchy    0.00 dirichlet N=12 Np= 24 K=  0 M=16D | L2=  268.613 max|g|=  4189.80 | lam_max(H)=  6891.684 L1(top eigvec)=0.318 | 33.5s

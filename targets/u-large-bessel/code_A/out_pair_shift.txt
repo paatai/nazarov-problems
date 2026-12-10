@@ -1,0 +1,8 @@
+geometric N= 4 Np=  8 K=  0 a2=0.200 | lam_max=     4.01 ||psi2||_1=0.549 | (F,psi1)/a1= 0.5437 eps2(F,psi2)/a2= 0.25199 max|GammaF|=1.4747
+geometric N= 4 Np=  8 K=  0 a2=0.050 | lam_max=     4.15 ||psi2||_1=0.549 | (F,psi1)/a1= 0.5453 eps2(F,psi2)/a2= 0.24125 max|GammaF|=1.4719
+geometric N= 4 Np= 12 K=  4 a2=0.200 | lam_max=    18.28 ||psi2||_1=0.778 | (F,psi1)/a1= 0.5077 eps2(F,psi2)/a2= 1.34923 max|GammaF|=1.5531
+geometric N= 4 Np= 12 K=  4 a2=0.050 | lam_max=    20.86 ||psi2||_1=0.779 | (F,psi1)/a1= 0.4690 eps2(F,psi2)/a2= 3.86561 max|GammaF|=1.5640
+geometric N= 4 Np= 16 K=  8 a2=0.200 | lam_max=  1279.49 ||psi2||_1=0.644 | (F,psi1)/a1= 0.5199 eps2(F,psi2)/a2= 0.98448 max|GammaF|=1.5701
+geometric N= 4 Np= 16 K=  8 a2=0.050 | lam_max=  1402.40 ||psi2||_1=0.644 | (F,psi1)/a1= 0.4949 eps2(F,psi2)/a2= 3.50897 max|GammaF|=1.5703
+geometric N= 4 Np= 20 K= 12 a2=0.200 | lam_max=  4921.77 ||psi2||_1=0.530 | (F,psi1)/a1= 0.5010 eps2(F,psi2)/a2= 0.56928 max|GammaF|=1.5706
+geometric N= 4 Np= 20 K= 12 a2=0.050 | lam_max=  5329.63 ||psi2||_1=0.528 | (F,psi1)/a1= 0.4824 eps2(F,psi2)/a2= 2.10673 max|GammaF|=1.5706

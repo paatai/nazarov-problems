@@ -1,0 +1,8 @@
+cauchy    N= 2 Np=  4 K=  0 a2=0.200 | lam_max=     2.38 ||psi2||_1=0.687 | (F,psi1)/a1= 0.6589 eps2(F,psi2)/a2= 0.41681 max|GammaF|=1.3941
+cauchy    N= 2 Np=  4 K=  0 a2=0.050 | lam_max=     2.44 ||psi2||_1=0.687 | (F,psi1)/a1= 0.6633 eps2(F,psi2)/a2= 0.40882 max|GammaF|=1.3921
+cauchy    N= 4 Np=  8 K=  0 a2=0.200 | lam_max=     4.94 ||psi2||_1=0.705 | (F,psi1)/a1= 0.6120 eps2(F,psi2)/a2= 1.01967 max|GammaF|=1.5157
+cauchy    N= 4 Np=  8 K=  0 a2=0.050 | lam_max=     5.49 ||psi2||_1=0.704 | (F,psi1)/a1= 0.5811 eps2(F,psi2)/a2= 2.79809 max|GammaF|=1.5470
+cauchy    N= 6 Np= 12 K=  0 a2=0.200 | lam_max=    48.85 ||psi2||_1=0.631 | (F,psi1)/a1= 0.5364 eps2(F,psi2)/a2= 0.98955 max|GammaF|=1.5608
+cauchy    N= 6 Np= 12 K=  0 a2=0.050 | lam_max=    54.38 ||psi2||_1=0.632 | (F,psi1)/a1= 0.5071 eps2(F,psi2)/a2= 3.00448 max|GammaF|=1.5671
+cauchy    N= 8 Np= 16 K=  0 a2=0.200 | lam_max=   175.87 ||psi2||_1=0.584 | (F,psi1)/a1= 0.4778 eps2(F,psi2)/a2= 0.95421 max|GammaF|=1.5694
+cauchy    N= 8 Np= 16 K=  0 a2=0.050 | lam_max=   177.95 ||psi2||_1=0.584 | (F,psi1)/a1= 0.4552 eps2(F,psi2)/a2= 3.08511 max|GammaF|=1.5687

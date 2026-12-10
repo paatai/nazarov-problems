@@ -1,0 +1,6 @@
+geometric N= 4 Np= 12 K=  4 a2=0.200 | q_perp=2.08e-01 ||psi2||_1=0.509 (F0,psi2)=-1.07e-16 | (F,psi1)/a1=0.4551 eps2(F,psi2)/a2=0.21705 Br/a2^2=4.34e-01
+geometric N= 4 Np= 12 K=  4 a2=0.050 | q_perp=2.00e-01 ||psi2||_1=0.509 (F0,psi2)=-9.90e-18 | (F,psi1)/a1=0.4568 eps2(F,psi2)/a2=0.20014 Br/a2^2=4.00e-01
+geometric N= 4 Np= 16 K=  8 a2=0.200 | q_perp=1.44e-01 ||psi2||_1=0.558 (F0,psi2)=+1.30e-01 | (F,psi1)/a1=0.5051 eps2(F,psi2)/a2=0.71416 Br/a2^2=2.01e-01
+geometric N= 4 Np= 16 K=  8 a2=0.050 | q_perp=1.31e-01 ||psi2||_1=0.559 (F0,psi2)=-1.31e-01 | (F,psi1)/a1=0.4914 eps2(F,psi2)/a2=2.72380 Br/a2^2=2.30e-01
+geometric N= 4 Np= 20 K= 12 a2=0.200 | q_perp=4.88e-04 ||psi2||_1=0.450 (F0,psi2)=+5.90e-02 | (F,psi1)/a1=0.4865 eps2(F,psi2)/a2=0.29559 Br/a2^2=1.42e-03
+geometric N= 4 Np= 20 K= 12 a2=0.050 | q_perp=4.25e-04 ||psi2||_1=0.450 (F0,psi2)=+5.91e-02 | (F,psi1)/a1=0.4789 eps2(F,psi2)/a2=1.18171 Br/a2^2=7.92e-04

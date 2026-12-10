@@ -1,0 +1,4 @@
+cauchy    N= 6 Np= 12 K=  0 a2=0.200 | q_perp=1.32e-01 ||psi2||_1=0.525 (F0,psi2)=-3.23e-15 | (F,psi1)/a1=0.4950 eps2(F,psi2)/a2=0.15983 Br/a2^2=3.20e-01
+cauchy    N= 6 Np= 12 K=  0 a2=0.050 | q_perp=1.22e-01 ||psi2||_1=0.526 (F0,psi2)=-2.29e-15 | (F,psi1)/a1=0.4975 eps2(F,psi2)/a2=0.12372 Br/a2^2=2.47e-01
+cauchy    N= 8 Np= 16 K=  0 a2=0.200 | q_perp=4.51e-02 ||psi2||_1=0.501 (F0,psi2)=-8.35e-15 | (F,psi1)/a1=0.4460 eps2(F,psi2)/a2=0.09263 Br/a2^2=1.85e-01
+cauchy    N= 8 Np= 16 K=  0 a2=0.050 | q_perp=3.80e-02 ||psi2||_1=0.502 (F0,psi2)=+8.48e-15 | (F,psi1)/a1=0.4478 eps2(F,psi2)/a2=0.04125 Br/a2^2=8.25e-02

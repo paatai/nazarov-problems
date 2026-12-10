@@ -1,0 +1,2 @@
+uniform   N= 4 Np= 16 K=  8 a2=0.050 | q_perp=1.91e-01 ||psi2||_1=0.403 (F0,psi2)=-1.07e-18 | (F,psi1)/a1=0.4724 eps2(F,psi2)/a2=0.19249 Br/a2^2=3.85e-01
+uniform   N= 4 Np= 24 K= 16 a2=0.050 | q_perp=2.21e-02 ||psi2||_1=0.396 (F0,psi2)=-8.65e-18 | (F,psi1)/a1=0.4737 eps2(F,psi2)/a2=0.02378 Br/a2^2=4.76e-02

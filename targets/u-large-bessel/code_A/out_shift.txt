@@ -1,0 +1,7 @@
+geometric 0.80 dirichlet N= 4 Np=  8 K=  0 M=16D | L2=    1.251 max|g|=    10.03 | lam_max(H)=    10.045 L1(top eigvec)=0.411 | 0.1s
+geometric 0.80 dirichlet N= 4 Np= 12 K=  4 M=16D | L2=    7.654 max|g|=   187.75 | lam_max(H)=   138.079 L1(top eigvec)=0.394 | 0.9s
+geometric 0.80 dirichlet N= 4 Np= 16 K=  8 M=16D | L2=  157.042 max|g|=  2444.59 | lam_max(H)=  4224.358 L1(top eigvec)=0.360 | 14.5s
+geometric 0.80 dirichlet N= 4 Np= 20 K= 12 M=16D | L2=  390.396 max|g|=  5856.83 | lam_max(H)= 10454.869 L1(top eigvec)=0.339 | 24.2s
+geometric 0.80 dirichlet N= 4 Np= 24 K= 16 M=16D | L2=  869.612 max|g|= 13954.41 | lam_max(H)= 25210.123 L1(top eigvec)=0.324 | 147.0s
+geometric 0.80 dirichlet N= 4 Np= 28 K= 20 M=16D | L2= 2598.272 max|g|= 32697.65 | lam_max(H)= 61546.934 L1(top eigvec)=0.344 | 31.2s
+geometric 0.80 dirichlet N= 4 Np= 32 K= 24 M=16D | L2=11269305.902 max|g|=5586619.60 | lam_max(H)=662250440.552 L1(top eigvec)=0.283 | 726.2s

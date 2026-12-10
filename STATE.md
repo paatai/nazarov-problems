@@ -550,6 +550,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - Recurring 90-minute checkpoint timer (subscription nazarov-checkpoint-90min): fetch, port the public README format, commit and push.
 - New first passes (17:36 PT, 2026-12-09; never-attempted STILL OPEN problems; N174 skipped: two passes in conditional-gauge-proof, closed):
   - u-large-bessel (N139 = P014-Q1, is U(𝕋) large for Bessel systems with ∫|ψ_j| ≥ β): note-writer + constructor A (bc-fb600b26…).
+    Constructor A done (18:32 PT): (Q) not settled; lifting of U^∞ to bounded elements of a closed subspace + N140 inf-projection machinery (conditional on a
+    moment bound that fails numerically); Bang route re-weighted (loss L(log L)^(1+η), anticipated by the source) and its O(log) limit; orthonormal L^p (p > 2)
+    subclass (routine extension, probably folklore). **Coordinator: no substantive new result; no audits; N139 stays 'no progress'; target closed** (AUDIT.md).
   - one-sided-distribution-uncertainty (N130 = P004-Q6 / P005-Q6, f and f̂ small in distribution only on ℝ_−): note-writer + constructor A (bc-18f6c8c0…).
     Constructor A done (18:23 PT; unaudited): **Theorem M** — sharp one-sided Morgan theorem with ONE side in distribution (f pointwise or L¹-tail e^(−B|x|^p)
     on ℝ_−, |f̂| majorized in distribution by e^(−B′t^(p′)) on ℝ_−, B^(1/p)B′^(1/p′) > b₂(p) ⟹ f ≡ 0; Gaussian critical; roles exchangeable; proof: Jensen in a

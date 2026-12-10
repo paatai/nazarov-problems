@@ -1,0 +1,6 @@
+geometric theta=0.80 n=3 N=3 gap=7 Np=28 a=flat | ||psi||_1 min=0.593 | eps=--+ min ratio=0.4683 ratios=[0.468, 0.511, 0.594] max|GammaF|=1.5707 solves=5 78s
+geometric theta=0.80 n=3 N=3 gap=7 Np=28 a=geom | ||psi||_1 min=0.593 | eps=-++ min ratio=0.5051 ratios=[0.601, 0.562, 0.505] max|GammaF|=1.5706 solves=4 77s
+geometric theta=0.80 n=4 N=3 gap=7 Np=35 a=flat | ||psi||_1 min=0.593 | eps=--+- min ratio=0.4397 ratios=[0.44, 0.496, 0.65, 0.48] max|GammaF|=1.5708 solves=9 795s
+geometric theta=0.80 n=4 N=3 gap=7 Np=35 a=geom | ||psi||_1 min=0.593 | eps=-++- min ratio=0.5105 ratios=[0.615, 0.579, 0.511, 0.734] max|GammaF|=1.5705 solves=8 21s
+uniform   theta=0.00 n=4 N=3 gap=7 Np=35 a=flat | ||psi||_1 min=0.593 | eps=++-+ min ratio=0.4320 ratios=[0.432, 0.473, 0.62, 0.473] max|GammaF|=1.5660 solves=9 22s
+cauchy    theta=0.00 n=4 N=3 gap=7 Np=35 a=flat | ||psi||_1 min=0.593 | eps=--+- min ratio=0.4452 ratios=[0.445, 0.494, 0.645, 0.473] max|GammaF|=1.5708 solves=9 17s
