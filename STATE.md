@@ -1499,6 +1499,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   near-ball corollary (with Ivaki), monotone-running-mean and polynomial theorems, jets; (C_n) excluded for all n ≥ 2; (P_n) area conditions only; numerics: no positive
   nonconstant solution, three sign-changing analytic ones. Missing: Lemma S* (reverse Jensen). AUDIT.md second-pass section + blind_statements_B.md written;
   hostile audit B (bc-431171d8…) and blind reconstruction B (bc-ba140adb…) launched.
+  Hostile B done (18:25 PT): VALID WITH FIXES, no fatal/serious; moderate: §7.4 certificate invalid (conclusion valid, new example); Thm 9.1 re-derived and
+  numerically confirmed; novelty NEW AFAWCT for Thms 2.3, 3.2, 4.1, 5.1, 6.1, 9.1, Cor. 4.2, 5.2, Prop. 9.3. Awaiting blind B.
   Blind C (bc-8ecd2c6f…) ended with an activity timeout (14:39 PT), no output; blind C2 continues.
   Blind C2 done (15:15 PT, bc-b4d52eea…): R5 (Thm E) full proof; R6 detailed outline (stronger T*1 = ∞; two steps less checked); R1(a,c,d) from R6, (b) outline;
   R3 from R1(b); R4 reduces to the paper's Thm B; R2 outline. Discrepancy: the final paper's own argument gives T*_K1 = ∞ a.e. for every G (listed open there).

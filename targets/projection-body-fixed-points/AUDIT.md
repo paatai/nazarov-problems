@@ -61,3 +61,20 @@ on (0.129, 0.793)); failed routes (analytic continuation, contraction, variation
 - Hostile audit B (bc-431171d8…) → `audit_hostile_B.md` (code in `code_hostile_B/`).
 - Blind reconstruction B, level 1 (`blind_statements_B.md`: R1 scalar equation, R2 Jensen, R3 regularity, R4 near-ball, R5 monotone, R6 polynomial and jets,
   R7 (C_n) excluded, R8 sign-changing solution; bc-ba140adb…) → `blind_reconstruction_B.md` (code in `code_blind_B/`).
+
+## Hostile audit B (bc-431171d8…, `audit_hostile_B.md`), finished 2026-12-09 18:25 PT — recorded by the coordinator
+**VALID WITH FIXES; no fatal or serious error.** VALID: Prop. 1.1, Lemma 2.1, **Thm 2.3**, Prop. 3.1, **Thm 3.2** (independently confirmed from projection
+areas to 2·10⁻⁸), **Thm 4.1**, **Cor. 4.2** (Ivaki 2018 quoted correctly), **Thm 5.1**, Rem. 5.3, **Thm 6.1**, Cor. 6.3, §7.1, **Thm 9.1** (re-derived line by line;
+numerically confirmed on non-round n = 3 bodies to 10⁻⁹), Cor. 9.2, **Prop. 9.3** (to 4·10⁻¹¹). VALID WITH FIXES (minor): Cor. 2.2 (converse needs h_K ∈ C² or
+distributions; determinant formula Weil 1976); Rem. 2.4 (∫h_K dσ = S(K)); Prop. 3.3(d) (test functions vanish on the equator); Cor. 5.2 (needs (E′) for L¹ densities —
+lemma supplied); Prop. 6.2 ("triangular bijection" only for orders ≥ 1); §7.2 reporting; §7.3 values (S₁: ∫ψ = 0.84104628; S₃: ψ(0) = −10.988483, ψ(1) = 120.746765;
+S₂ rate ≈ 2.3; only U changes sign); §8 saddle coefficients exactly −3/20, 1/576, −3/1024; LaSalle needs "finite ω-limit set of fixed points is a point"; §9 check
+(report both bodies); §11 (α₀ ∈ (0, 3/4)); Rem. 4.3 label "[sketch]". **Moderate:** §7.4 certificate INVALID (holds only at grid points; violates the pole condition
+ℓ′(1)+ℓ′(0) = 0), conclusion VALID via a new smooth example (`code_hostile_B/jensen_pair_bump.py`, margins ≥ 4.1) — replace §7.4 by finding H1. Novelty: NEW AFAWCT —
+Thm 2.3, (E)/(E′), Prop. 3.3(b),(d), Thm 4.1, Cor. 4.2, Thm 5.1, Cor. 5.2, Thm 6.1, Prop. 6.2, Cor. 6.3, S₁–S₃ and the §7.4 example (numerical), Thm 9.1, Cor. 9.2,
+Prop. 9.3; KNOWN IN SUBSTANCE — Lemma 2.1, Cor. 2.2 (Weil 1976), Prop. 3.1, 3.3(a),(c) (Mielke–Sulz), linearization at the ball, Lyapunov/LaSalle; KNOWN — Prop. 1.1,
+Rem. 2.4. Citations: Ivaki 2018 only; P(ΠK) ≤ P(K) is Schneider's. The September 2026 page exists (unrefereed preprint claiming Petty's inequality for n ≥ 4);
+an unrefereed August 2026 preprint claims the ℝ³ case. Awaiting blind B.
+Coordinator's provisional rulings: keep §7.4 with the replacement example (numerical); Banach–Mazur version of Cor. 4.2 stays a remark unless completed and
+checked in the paper audits; unrefereed 2026 preprints are mentioned neutrally and nothing depends on them; Thm 5.1 / Cor. 5.2 for L¹ densities with the
+hostile's lemma (paper audits to check it); include S₁–S₃ with corrected values; Thm 9.1 goes into Paper 94 version 2 if blind B confirms.
