@@ -1,0 +1,4 @@
+worst double-precision ratio: 291.9959274639296
+same points recomputed with 80 digits, max ratio: 0.9983112224332901
+structured grid (80 digits): max ratio = 0.9999824749766674 at (p,y,h) = (1.9999, np.float64(-1e-06), np.float64(3.981071705534969e-06))
+expected supremum: p 2^{1-p} / 2^{2-p} = p/2 at y = -h/2 (value < 1)

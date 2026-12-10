@@ -81,16 +81,20 @@ arithmetic (two independent certifications).
 \item[(v)] \emph{Two remarks.} Any function $M$ satisfying the two-point inequality of the source proves at most $\kappa\le1/s_p$ (Davis' constant), and
 $1/s_p=1-\sigma\delta+O(\delta^2)$: this method cannot go beyond $s_{p'}$ at first order (implicit in the companion paper, \S3.2). For
 $\pm1$-valued $f$ and $p\ge2\log_2\frac32$, $R_p(f)\ge1$ (a corollary of the Kahn--Park inequality).
+\item[(vi)] \emph{The Gaussian version} (second pass). There is $p_0<2$ such that for every $n$, every $\varphi\in W^{1,p}(\gamma_n)$ and every $p\in[p_0,2)$,
+$\int|\varphi|^p\,d\gamma_n-|\int\varphi\,d\gamma_n|^p\le\int|\nabla\varphi|^p\,d\gamma_n$. Ehrhard's Gaussian rearrangement (known) reduces this to nondecreasing functions of one
+variable, for which a perturbation argument around the affine functions, with a compactness step for gradient spikes, proves it near $p=2$ with a gain
+$1-c\delta$. So the Gaussian limit is no obstruction to $\kappa_p=1$ near $p=2$.
 \end{itemize}
 \noindent\emph{Still open:} whether $\kappa_p=1$ for $p$ near $2$ uniformly in $n$ (equivalently $\sup_np_n<2$), which would show that $s_{p'}$ is
 not sharp near $p=2$, not even to first order. Numerically the minimum of $R_p$ is $1$ (at $x_1$) for $p\ge1.12$, and the Gaussian crossover is
 $p_*\approx1.1156$.
 
-\noindent\emph{Credits.} Statements (ii)--(iv) are new as far as we can tell; the ceiling in (v) is implicit in the companion paper of the source.
+\noindent\emph{Credits.} Statements (ii)--(iv) and (vi) are new as far as we can tell (the rearrangement step of (vi) is Ehrhard's); the ceiling in (v) is implicit in the companion paper of the source.
 
 Audit record: \texttt{targets/poincare-cube-lp/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{On the sharp constant in the $L^p$ Poincar\'e inequality on the Hamming cube for $1<p<2$}
-(\texttt{paper/poincare-cube-lp/main.pdf}, 14~pp.; paper final, passed two independent paper audits).
+(\texttt{paper/poincare-cube-lp/main.pdf}, 14~pp.; paper final, passed two independent paper audits; version~2, with (vi), in preparation).
 
 \small
 ued $f$''. Nothing newer for $1<p<2$ was found (December 2026).

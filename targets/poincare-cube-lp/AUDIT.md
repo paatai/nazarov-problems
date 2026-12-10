@@ -61,3 +61,20 @@ sharp). → R2 needs an independent check before Corollary 3E can be verified: b
 
 ## Launched (2026-12-10 04:55 PT)
 - Blind reconstruction B2, level 2 (R2 only; hint: the constructor's strategy, compactness route allowed; bc-ef894317…) → `blind_reconstruction_B2.md` (code in `code_blind_B2/`).
+
+## Blind reconstruction B2 (bc-ef894317…, `blind_reconstruction_B2.md`), finished 2026-12-10 05:20 PT — recorded by the coordinator
+**R2 PROVED (level 2, R2 only; non-explicit p₀ < 2; no extra hypotheses; signed ψ allowed).** Route: density to C_c^∞; global compactness (a normalized
+counterexample sequence converges to ±Z, so E ψ′ → ±1 and E Q_p(g′) → 0 — the cases E ψ′ = 0 and large perturbations need no direct treatment); local theorem near
+a + Z: main term Φ_p(a + Z) ≥ 0.1δ for δ ≤ 0.005 uniformly in a, linear term O(δ)‖g‖_p (orthogonality to {1, x}), quadratic remainder split at E Q_p(g′) = ε₂δ
+(crude bounds below; blow-up above gives E R ≤ ¾ E Q_p(g′); gradient spikes have vanishing L¹ mass and a Gaussian Hardy inequality removes them). By-product:
+Ent_p(ψ) ≤ (1 − δ/40) E|ψ′|^p near p = 2. The explicit p₀ = 2 − 10⁻⁶ and the constant 0.00285 not attempted (owner directive). Numerics: 1D minimum ≈ 1 + 0.363δ.
+
+## Coordinator's verdict, second pass (2026-12-10 05:22 PT)
+**VERIFIED (hostile audit B: VALID WITH FIXES; blind reconstruction B: R1, R4, R5 proved, R3 given R2; blind reconstruction B2, level 2: R2 proved).** Verified by
+two passes: Theorem 1 (dimension reduction by Ehrhard rearrangement; KNOWN — Ehrhard 1983/84, Carlen–Kerce 2001; credit it); **Theorem 2 (there is δ₀ > 0 such that
+Ent_p(ψ) ≤ (1 − cδ) E|ψ′|^p for p ∈ [2 − δ₀, 2) and every ψ ∈ W^{1,p}(γ₁))**; **Corollary 3: Problem prob:gauss has a positive answer — there is p₀ < 2 such that
+∫|φ|^p dγ_n − |∫φ dγ_n|^p ≤ ∫|∇φ|^p dγ_n for all n, all φ ∈ W^{1,p}(γ_n) and all p ∈ [p₀, 2)**; Lemmas 2.4 (E ψ′ = 0, p ≥ 1.769), 2.6 (affine functions) in their
+corrected forms. One pass (hostile): the explicit p₀ = 2 − 10⁻⁶ (Theorem 2E / Corollary 3E) and the gain 0.00285δ (†). Owner directive: constants not pursued.
+Fixes (hostile B): credit Theorem 1 as known; Lemma 2.6 constant at p = 1.9; Lemma 2.5 rounding; §8 CLT paragraph a remark; drop the unsupported 'δ ≈ 10⁻³–10⁻⁴'.
+Novelty: Theorems 2/2E and Corollaries 3/3E NEW AS FAR AS WE CAN TELL. **N205 stays PARTIAL (stronger)**: the Gaussian obstruction to κ_p = 1 near p = 2 is removed;
+open: the cube problem itself (a mixed cube–Gaussian Pólya–Szegő inequality would be needed), the threshold p_* ≈ 1.1156 [numerical]. Paper version 2 writer launched.

@@ -1738,7 +1738,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (bc-2a077d0a…) launched (04:05 PT).
   Hostile B done (04:26 PT): VALID WITH FIXES (Theorem 1 = Ehrhard's principle, KNOWN; Lemma 2.6 constant at p = 1.9; all constants of Theorem 2E confirmed,
   δ up to 1.177·10⁻⁶); Theorems 2/2E, Cor. 3/3E NEW AFAWCT. Blind B done (04:51 PT): R1, R4, R5 proved; R2 (the 1D inequality) NOT reconstructed; R3 given R2.
-  Blind B2 (level 2, R2 only, qualitative p₀ < 2; bc-ef894317…) launched (04:55 PT). Awaiting blind B2 for the verdict.
+  Blind B2 (level 2, R2 only, qualitative p₀ < 2; bc-ef894317…) launched (04:55 PT). Blind B2 done (05:20 PT): R2 proved (non-explicit p₀, gain δ/40).
+  **VERIFIED → N205 second pass** (05:22 PT): prob:gauss positive (Gaussian L^p Poincaré with constant 1, all n, p ∈ [p₀, 2)); explicit p₀ = 2 − 10⁻⁶ †; N205 stays
+  PARTIAL (stronger); AUDIT verdict, NOTE, YAML, sheet (vi), README updated; paper v2 writer launched.
   N213 constructor B done (04:04 PT; unaudited): power trick — prob:L1 (hence prob:sym) at p ∈ {6, 10, 14, …}; transfer q → mq (m odd), so p ∈ (1, 3] is the
   whole problem; top tails d > (1 − 2/p)n; localization lemma; open: local discrete Freud inequality (L2)_p. Hostile B (bc-9a06dd92…) and blind B (bc-eecd1b9a…)
   launched (04:10 PT). Blind B done (04:21 PT): R1–R5 all proved, exact constants, no discrepancy. Hostile B done (04:39 PT): VALID WITH FIXES (Cor. 3.1 scope:

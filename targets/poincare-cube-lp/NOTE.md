@@ -1,3 +1,5 @@
+STATUS (2026-12-10 05:22 PT): second pass VERIFIED (hostile B + blind B + level-2 blind B2): Problem prob:gauss answered positively — the Gaussian L^p Poincaré inequality with constant 1 holds in every dimension for p ∈ [p₀, 2) (Ehrhard reduction + a 1D theorem near p = 2); explicit p₀ = 2 − 10⁻⁶ one pass. N205 PARTIAL (stronger). See AUDIT.md.
+
 STATUS (2026-12-09 06:14 PT): VERIFIED (hostile A + blind A): A2 (x_1 strict local minimizer uniformly in n; radius 1/3), A7 (κ_{p,n} = 1 near p = 2 in each fixed n), A5 (κ_p < 1 on [1, 1.1122], certified twice), A1; ceiling implicit in INV18 §3.2; Boolean case a corollary. N205 PARTIAL (modest); open: sup_n p_n < 2.
 # Target poincare-cube-lp — sharp constant in the L^p Poincaré inequality on the cube, 1 < p < 2 (problem N205)
 

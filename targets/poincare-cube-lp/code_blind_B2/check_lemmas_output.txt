@@ -1,0 +1,19 @@
+Lemma 1.1(b): max R/(2^d|h|^p) = 0.9999830978572738 (should be <= 1)
+Lemma 1.1(c): min Q/((p(p-1)/2)2^-d s^2) on |s|<=1 = 1.0000420568789041 (>= 1)
+Lemma 1.1(c): min Q/(|s|^p/4) on |s|>=1 = 1.3137084989847612 (>= 1)
+
+Lemma 3.1 (main term):
+  delta=0.0001: min_a Phi/delta = 0.364800 at a=0; max_a (K-1)/delta = 1.135320; K<=1+1.32d+15d^2: True; lemma lower bound 0.18-15.5d = 0.1784
+  delta=0.001: min_a Phi/delta = 0.364635 at a=0; max_a (K-1)/delta = 1.136569; K<=1+1.32d+15d^2: True; lemma lower bound 0.18-15.5d = 0.1645
+  delta=0.005: min_a Phi/delta = 0.363902 at a=0; max_a (K-1)/delta = 1.142149; K<=1+1.32d+15d^2: True; lemma lower bound 0.18-15.5d = 0.1025
+  delta=0.01: min_a Phi/delta = 0.362988 at a=0; max_a (K-1)/delta = 1.149192; K<=1+1.32d+15d^2: True; lemma lower bound 0.18-15.5d = 0.0250
+  delta=0.05: min_a Phi/delta = 0.355731 at a=0; max_a (K-1)/delta = 1.208388; K<=1+1.32d+15d^2: True; lemma lower bound 0.18-15.5d = -0.5950
+  delta=0.1: min_a Phi/delta = 0.346801 at a=0; max_a (K-1)/delta = 1.290291; K<=1+1.32d+15d^2: True; lemma lower bound 0.18-15.5d = -1.3700
+  delta=0.5: min_a Phi/delta = 0.279920 at a=0; max_a (K-1)/delta = 2.586880; K<=1+1.32d+15d^2: True; lemma lower bound 0.18-15.5d = -7.5700
+
+Lemma 4.1 (linear term):
+  ||Lambda_1(Z)||_3 = 5.1542, ||Lambda_2(Z)||_3 = 11.5124, C_L = 11.5124
+  pointwise max |F(a+z)-l_a(z)| / (delta max(Lam1,Lam2)) = 0.3458 (should be <= 1)
+  delta=0.001: max_a ||F(a+Z)-l_a(Z)||_p' / delta = 2.3153
+  delta=0.01: max_a ||F(a+Z)-l_a(Z)||_p' / delta = 2.3079
+  delta=0.1: max_a ||F(a+Z)-l_a(Z)||_p' / delta = 2.2387
