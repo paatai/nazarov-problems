@@ -1,0 +1,49 @@
+Lemma 5.1 (my residuals, masses 1, t_lm free)
+  [PASS] (i) locality: residuals of N lines with all index-N variables set to 0 = residuals of N-1 lines, N = 3..11
+  [PASS] (ii) N = 10: max indices in a residual monomial = 4 (<= 4); with the own index: 4; residual types with 4-index monomials: ['D0']
+  [PASS] (ii) N = 11: max indices in a residual monomial = 4 (<= 4); with the own index: 4; residual types with 4-index monomials: ['D0']
+  [PASS] (iii) S_7-equivariance (generators (12) and the 7-cycle): sigma(P_r) = P_sigma(r)
+  [PASS] (iii) S_9-equivariance (generators (12) and the 9-cycle): sigma(P_r) = P_sigma(r)
+Z^(2+N) grading (masses variables, t_lm weight (0,0;-e_l-e_m))
+     N = 4: weight of ('C', 1): (2, 1, (0, 0, 0, 0))
+     N = 4: weight of ('At0',): (2, 2, (0, 0, 0, 0))
+     N = 4: weight of ('At', 1): (3, 1, (1, 0, 0, 0))
+     N = 4: weight of ('L0', 1): (1, 1, (-1, 0, 0, 0))
+     N = 4: weight of ('Lp', 1): (2, 0, (0, 0, 0, 0))
+     N = 4: weight of ('Le', 1): (1, 1, (-1, 0, 0, 0))
+     N = 4: weight of ('D0',): (2, 2, (0, 0, 0, 0))
+     N = 4: weight of ('D', 1): (3, 1, (-1, 0, 0, 0))
+  [PASS] every residual is homogeneous for the Z^(2+N) grading, N = 2..8
+kappa-forms: line residual = kappa*u - R with R >= 0 coefficientwise, containing d_0 or e_l
+     N = 3, ('L0', 1): R has 5 terms
+     N = 3, ('Lp', 1): R has 10 terms
+     N = 3, ('Le', 1): R has 8 terms
+  [PASS] kappa-forms with positive right sides, masses variables, N = 2..8
+  [PASS] residuals = kappa*u - (closed forms of Paper 94 eq:kappaforms), masses variables, N = 2..8
+uniform certificate cert_uniform.json
+  143 entries; per residual type {'C': 23, 'At0': 8, 'At': 17, 'L0': 36, 'Lp': 25, 'Le': 27, 'D0': 3, 'D': 4}; max multiplier degree per type {'C': 3, 'At0': 3, 'At': 3, 'L0': 3, 'Lp': 3, 'Le': 3, 'D0': 1, 'D': 1}; max indices involved in an entry (residual + monomial): 3; |c| <= 1920
+  coefficient signs per residual type: {'C': [-1, 1], 'At0': [-1, 1], 'At': [-1, 1], 'L0': [-1, 1], 'Lp': [-1], 'Le': [-1, 1], 'D0': [-1], 'D': [-1]}
+  N = 2 (n = 3): multiplier terms 257; Q: 481 monomials, min 8, max 10240, negative 0; max indices in a monomial of Q: 2; flint == own: True; random points: True (0.0 s)
+  [PASS] N = 2: Q^(N) != 0 and all coefficients >= 0
+  N = 3 (n = 4): multiplier terms 623; Q: 2040 monomials, min 8, max 11264, negative 0; max indices in a monomial of Q: 3; flint == own: True; random points: True (0.1 s)
+  [PASS] N = 3: Q^(N) != 0 and all coefficients >= 0
+  N = 4 (n = 5): multiplier terms 1204; Q: 6634 monomials, min 8, max 12288, negative 0; max indices in a monomial of Q: 4; flint == own: True; random points: True (0.3 s)
+  [PASS] N = 4: Q^(N) != 0 and all coefficients >= 0
+  N = 5 (n = 6): multiplier terms 2042; Q: 17833 monomials, min 8, max 12288, negative 0; max indices in a monomial of Q: 5; flint == own: True; random points: True (0.8 s)
+  [PASS] N = 5: Q^(N) != 0 and all coefficients >= 0
+  N = 6 (n = 7): multiplier terms 3179; Q: 41661 monomials, min 8, max 12288, negative 0; max indices in a monomial of Q: 6; flint == own: True; random points: True (2.0 s)
+  [PASS] N = 6: Q^(N) != 0 and all coefficients >= 0
+  N = 7 (n = 8): multiplier terms 4657; Q: 87496 monomials, min 8, max 12288, negative 0; max indices in a monomial of Q: 6; flint == own: True; random points: True (4.8 s)
+  [PASS] N = 7: Q^(N) != 0 and all coefficients >= 0
+  N = 8 (n = 9): multiplier terms 6518; Q: 169105 monomials, min 8, max 12288, negative 0; max indices in a monomial of Q: 6; flint == own: True; random points: True (10.4 s)
+  [PASS] N = 8: Q^(N) != 0 and all coefficients >= 0
+  N = 9 (n = 10): multiplier terms 8804; Q: 305814 monomials, min 8, max 12288, negative 0; max indices in a monomial of Q: 6; flint == own: None; random points: True (13.2 s)
+  [PASS] N = 9: Q^(N) != 0 and all coefficients >= 0
+  N = 10 (n = 11): multiplier terms 11557; Q: 523813 monomials, min 8, max 12288, negative 0; max indices in a monomial of Q: 6; flint == own: flint only; random points: None (13.9 s)
+  [PASS] N = 10: Q^(N) != 0 and all coefficients >= 0
+  [PASS] (b) max indices in (multiplier monomial) x (residual monomial) over the certificate, N = 10: 6 (<= 6 claimed)
+Theorem 5.3, two-point argument (all N >= 7) and the affine prediction
+  [PASS] Q^(7) >= 0 (87496 positive coefficients), and Q^(8)[M] >= Q^(7)[M] on all 87496 monomials supported on 1..7
+  [PASS] N = 9: Q^(N) is S_N-invariant, and Q^(N) = Q^(7) + (N-7)(Q^(8) - Q^(7)) on every monomial (compressed to its index set); 305814 monomials
+  [PASS] N = 10: Q^(N) is S_N-invariant, and Q^(N) = Q^(7) + (N-7)(Q^(8) - Q^(7)) on every monomial (compressed to its index set); 523813 monomials
+ALL HOSTILE-F UNIFORM CHECKS PASS (58 s)

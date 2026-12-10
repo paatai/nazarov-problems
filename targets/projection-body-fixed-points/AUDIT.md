@@ -224,3 +224,27 @@ cross-checks importing sibling code pass when run with the sibling folders prese
 - Hostile audit F (bc-a7e8e1c7…) → `audit_hostile_F.md` (code in `code_hostile_F/`).
 - Blind reconstruction F, level 1 (`blind_statements_F.md`: R1 the general (𝒫_n) system for every n, R2 (𝒫₅) with θ free, R3 the uniform certificate and the
   affine/locality argument, R4 Lemma M; bc-f6bc9ffe…) → `blind_reconstruction_F.md` (code in `code_blind_F/`).
+
+## Hostile audit F (bc-a7e8e1c7…, `audit_hostile_F.md`), finished 2026-12-10 02:36 PT — recorded by the coordinator
+**VALID; no fatal, serious or moderate finding; seven minor (wording / text versus code), each with an exact fix in §9 of the report.** Lemma M holds: every
+solution of ΠK = TK in ℝ³ whose generating measure has finitely many atoms is strictly convex or a linear image of a prism. The proof uses only Paper 94 v3
+(Theorem A, Prop. FPP2, Lemma PiPn, Prop. Pnsystem) and `cert_uniform.json` (17 KB). Per claim: §1.2 / Lemma 1.1 (θ as free variables, grading, normalization
+t_lm = s_l s_m θ_lm) VALID; §1.3 / F7 (slice LPs) not rerun, superseded by F1 and unused; Thm 2.1, Thm 3.1, Cor. 3.2 / F1, F2 ((𝒫₅) excluded; at most five
+atoms) VALID, independently verified; §4 / F3 (certificates n = 5..9) VALID; Lemma 5.1 (locality: ≤ 4 indices per residual monomial; symmetry) VALID;
+Lemma 5.2 (affine dependence on N) VALID; Thm 5.3 / F4 (Q^(N) ≥ 0 coefficientwise and ≠ 0 for every N ≥ 2) VALID; **Thm 5.4 / F5 (no (𝒫_n) body, n ≥ 3,
+satisfies Π²K = cK) VALID** — Paper 94's Lemma M extended from n ≥ 5 to all n ≥ 3; **Cor. 5.5 / F6 (Lemma M) VALID** (classifies only ΠK = TK; for Π²K = cK
+exclusions only); §5.5 / F8 (one-sided use of the diffuse equations; closed diffuse multipliers) VALID; §6 (general-n derivation) VALID, no step bounds N.
+Independent verification (own residuals and arithmetic, second expansion in python-flint, exact checks at random rational points; imports nothing from code_F,
+code_E, code_D): both (𝒫₅) files and the five per-n files verified with every stated count (Q: 2208 monomials, coefficients 20–30720, single multidegree
+(8,2;1,1,1,1)); the uniform certificate verified for N = 2..10 (monomial counts 481 … 169105 for N = 2..8, 305814 for N = 9 as in F; N = 10 new: 523813);
+negative controls rejected (6 of 60 ±1 perturbations accepted, each confirmed by a second expansion to be itself a valid certificate); residuals identical to
+the hostile-E derivation (symbolic θ and masses, N = 2..11) and to F's printed residuals (N = 2..9); exact discrete model for n = 8, 10, 12, 16 (new seeds):
+239, 337, 451, 727 checks, no failure. All-n argument: every summand carries its summation index (N = 3..11); residual monomials ≤ 4 indices, products and
+monomials of Q ≤ 6, certificate entries ≤ 3, for every N; Lemma 5.2's proof sound line by line; Q^(7) ≥ 0 and Q^(8) ≥ Q^(7) on all 87,496 monomials
+supported on {1..7}, which by symmetry covers every monomial for every N ≥ 7; beyond F: Q^(N) = Q^(7) + (N − 7)(Q^(8) − Q^(7)) on every monomial at N = 9, 10.
+Minor: index bound 7 in check_uniform.py versus 6 in the text; loose index counts in the proof of Thm 5.4 (5 and 9; true 4 and 7); verify_F.py only N ≤ 9
+(single-digit names); 'up to the sign convention' (§6) unnecessary; cite Lemma PiPn and Prop. Pnsystem directly instead of 'modulo the matching system' (then F5,
+F6 tagged proved); list of model runs worded as a range; Lemma 5.1 symmetry checked exactly at N = 4 (the audit adds N = 7, 9). Novelty: Thm 5.4 and Cor. 5.5
+NEW AS FAR AS WE CAN TELL (Weil 1971 covers polytopes only; the related works are local, inclusions, or other operators; Paper 94 v3 lists Lemma M as open);
+the certificate method is classical, its uniformity in N elementary. Still open: infinitely many atoms, Lemma S, strictly convex solutions in general.
+Awaiting blind F before the verdict.

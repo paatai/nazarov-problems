@@ -1,0 +1,5 @@
+homog certificate: Q has 2208 monomials, coefficients 20..30720; multidegrees of Q: [(8, 2, (1, 1, 1, 1))]
+every nonzero lambda_r P_r is homogeneous of the multidegree of Q: True
+terms per equation: {'C': [126], 'At0': [45], 'At': [36], 'L0': [163], 'Lp': [212], 'Le': [123], 'D0': [0], 'D': [4]} | D0 used: False | total 2701 | max |c| 3072
+cert_P5_free.json = cert_P5_free_homog.json with masses 1 (multiplier by multiplier): True | masses-1 variables: 38
+{"multidegree": [[8, 2, 1, 1, 1, 1]]}

@@ -1,0 +1,13 @@
+baseline N = 5: accepted True (negative coefficients 0, 17833 monomials)
+(1) 60 perturbed certificates (30 entries, coefficient +1 / -1): accepted 6 of 60
+    accepted: entry 77 (('L0', 1), [(('x', 2), 1), (('a', 1), 1)], c = 96 -> 95); flint expansion: 17873 monomials, min coefficient 4 (a valid certificate as well: slack of the LP vertex)
+    accepted: entry 33 (('At', 1), [(('a', 1), 1), (('t', 1, 2), 1)], c = -6 -> -7); flint expansion: 18963 monomials, min coefficient 8 (a valid certificate as well: slack of the LP vertex)
+    accepted: entry 115 (('Le', 1), [(('a', 1), 1), (('t', 1, 2), 1)], c = 192 -> 191); flint expansion: 18003 monomials, min coefficient 4 (a valid certificate as well: slack of the LP vertex)
+    accepted: entry 60 (('L0', 1), [(('a', 2), 1), (('t', 1, 2), 1)], c = 160 -> 159); flint expansion: 17933 monomials, min coefficient 1 (a valid certificate as well: slack of the LP vertex)
+    accepted: entry 114 (('Le', 1), [(('y', 1), 1)], c = 896 -> 895); flint expansion: 17943 monomials, min coefficient 1 (a valid certificate as well: slack of the LP vertex)
+    accepted: entry 134 (('Le', 1), [(('a', 2), 1), (('w', 1), 1), (('t', 1, 2), 1)], c = -64 -> -63); flint expansion: 17853 monomials, min coefficient 1 (a valid certificate as well: slack of the LP vertex)
+(2) one residual type dropped: C: accepted False (4825 negative), At0: accepted False (3961 negative), At: accepted False (9805 negative), L0: accepted False (1545 negative), Lp: accepted False (6275 negative), Le: accepted False (385 negative), D0: accepted False (262 negative), D: accepted False (1940 negative)
+(3) system variant noTAA: accepted False (40 negative coefficients of 22613)
+(3) system variant Dsign: accepted True (0 negative coefficients of 18143)
+(3) system variant sigma0: accepted False (730 negative coefficients of 19073)
+(3) system variant noGamDel: accepted False (200 negative coefficients of 18013)

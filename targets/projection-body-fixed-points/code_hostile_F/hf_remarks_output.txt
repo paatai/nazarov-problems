@@ -1,0 +1,11 @@
+N = 2: lambda_D0 = -12 A0: True; lambda_Dl = -12 A_l - 24 alpha_l for all l: True; D0, D_l, Lp_l multipliers nonpositive: True
+N = 3: lambda_D0 = -12 A0: True; lambda_Dl = -12 A_l - 24 alpha_l for all l: True; D0, D_l, Lp_l multipliers nonpositive: True
+N = 4: lambda_D0 = -12 A0: True; lambda_Dl = -12 A_l - 24 alpha_l for all l: True; D0, D_l, Lp_l multipliers nonpositive: True
+N = 5: lambda_D0 = -12 A0: True; lambda_Dl = -12 A_l - 24 alpha_l for all l: True; D0, D_l, Lp_l multipliers nonpositive: True
+N = 6: lambda_D0 = -12 A0: True; lambda_Dl = -12 A_l - 24 alpha_l for all l: True; D0, D_l, Lp_l multipliers nonpositive: True
+N = 7: lambda_D0 = -12 A0: True; lambda_Dl = -12 A_l - 24 alpha_l for all l: True; D0, D_l, Lp_l multipliers nonpositive: True
+N = 8: lambda_D0 = -12 A0: True; lambda_Dl = -12 A_l - 24 alpha_l for all l: True; D0, D_l, Lp_l multipliers nonpositive: True
+N = 9: lambda_D0 = -12 A0: True; lambda_Dl = -12 A_l - 24 alpha_l for all l: True; D0, D_l, Lp_l multipliers nonpositive: True
+N = 10: lambda_D0 = -12 A0: True; lambda_Dl = -12 A_l - 24 alpha_l for all l: True; D0, D_l, Lp_l multipliers nonpositive: True
+cert_P5_free.json: D_l multipliers nonpositive: True; D0 unused: True
+REMARKS 5.5 CONFIRMED
