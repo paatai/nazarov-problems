@@ -1,0 +1,8 @@
+A(e3) = 3.5332775005708994
+w-angle 0.00: -dA/dt+ (t=1e-3,1e-4,1e-5) = 5.887575 5.895860 5.896689 ; formula = 5.896782 ; linear part <z_u,w> = +1.059983
+w-angle 0.70: -dA/dt+ (t=1e-3,1e-4,1e-5) = 5.759763 5.767926 5.768744 ; formula = 5.768834 ; linear part <z_u,w> = +1.038340
+w-angle 1.30: -dA/dt+ (t=1e-3,1e-4,1e-5) = 5.424943 5.431960 5.432663 ; formula = 5.432741 ; linear part <z_u,w> = +0.623996
+w-angle 2.20: -dA/dt+ (t=1e-3,1e-4,1e-5) = 4.394795 4.399402 4.399863 ; formula = 4.399914 ; linear part <z_u,w> = -0.338137
+w-angle 3.90: -dA/dt+ (t=1e-3,1e-4,1e-5) = 3.711422 3.714641 3.714963 ; formula = 3.714999 ; linear part <z_u,w> = -1.012483
+w-angle 5.10: -dA/dt+ (t=1e-3,1e-4,1e-5) = 4.851899 4.857472 4.858030 ; formula = 4.858092 ; linear part <z_u,w> = +0.073534
+sum of one-sided derivatives  -(A'(u;w)+A'(u;-w)) = 9.460988957235214  ; 2 h_Z(w) = 9.460988957235212

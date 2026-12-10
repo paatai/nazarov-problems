@@ -1,0 +1,9 @@
+cube u=(1,1,0)/sqrt2, w=e3: Lemma RHS d+ = -2.000046 (expect -2), h_Z(e3) = 4.000092 (expect 4); finite-difference d+ = -2.000000, d+(-w) = -2.000000; kink sum = -4.000000 (expect -4)
+random polytope 0: d+ Lemma = -2.941225, FD = -2.941286 (-2.941286);  d+(-w) Lemma = -9.167079, FD = -9.167168;  kink: -h_Z(w) = -12.108304, FD sum = -12.108454
+random polytope 0: d+ Lemma = -3.241347, FD = -3.241425 (-3.241425);  d+(-w) Lemma = -9.730553, FD = -9.730666;  kink: -h_Z(w) = -12.971900, FD sum = -12.972091
+random polytope 1: d+ Lemma = -2.503326, FD = -2.503307 (-2.503307);  d+(-w) Lemma = -0.010990, FD = -0.011057;  kink: -h_Z(w) = -2.514315, FD sum = -2.514364
+random polytope 1: d+ Lemma = -6.272800, FD = -6.272799 (-6.272799);  d+(-w) Lemma = +1.502362, FD = +1.502374;  kink: -h_Z(w) = -4.770438, FD sum = -4.770424
+random polytope 2: d+ Lemma = -4.541355, FD = -4.541342 (-4.541342);  d+(-w) Lemma = -2.107678, FD = -2.107697;  kink: -h_Z(w) = -6.649033, FD sum = -6.649040
+random polytope 2: d+ Lemma = -5.725431, FD = -5.725443 (-5.725443);  d+(-w) Lemma = -1.778759, FD = -1.778745;  kink: -h_Z(w) = -7.504190, FD sum = -7.504187
+random polytope 3: d+ Lemma = -11.178814, FD = -11.178804 (-11.178804);  d+(-w) Lemma = -4.993382, FD = -4.993408;  kink: -h_Z(w) = -16.172196, FD sum = -16.172211
+random polytope 3: d+ Lemma = -13.970109, FD = -13.970063 (-13.970063);  d+(-w) Lemma = -6.793399, FD = -6.793469;  kink: -h_Z(w) = -20.763507, FD sum = -20.763532

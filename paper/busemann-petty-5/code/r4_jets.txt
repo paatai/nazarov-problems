@@ -1,0 +1,31 @@
+--- Part A: structure, R=2, Z=3, all unknowns symbolic, N=3
+  (ii) beta^2: symbols [a1]; d/da1 at ellipse = 243 ; value at ellipse = 0
+  (i)  s^2:    symbols [a1, b1]; d/db1 at ellipse = 128/9 ; value at ellipse = 0
+  (ii) beta^4: symbols [a1, a2, b1]; d/da2 at ellipse = 19683/4 ; predicted Z R^2 r_e^4 = 19683/4 ; value at ellipse = 0
+  (i)  s^4:    symbols [a1, a2, b1, b2]; d/db2 at ellipse = 2048/81 ; predicted R^3 r_p^4 = 2048/81 ; value at ellipse = 0
+  (ii) beta^6: symbols [a1, a2, a3, b1, b2]; d/da3 at ellipse = 1594323/16 ; predicted Z R^2 r_e^6 = 1594323/16 ; value at ellipse = 0
+  (i)  s^6:    symbols [a1, a2, a3, b1, b2, b3]; d/db3 at ellipse = 32768/729 ; predicted R^3 r_p^6 = 32768/729 ; value at ellipse = 0
+--- Part B: sequential exact solve, R=2, Z=3, N=6
+  a_1 = -1/9   (ellipse -1/9, equal True; deg in a_1: 1)
+  b_1 = -3/8   (ellipse -3/8, equal True; deg in b_1: 1)
+  a_2 = -1/324   (ellipse -1/324, equal True; deg in a_2: 1)
+  b_2 = -3/128   (ellipse -3/128, equal True; deg in b_2: 1)
+  a_3 = -1/5832   (ellipse -1/5832, equal True; deg in a_3: 1)
+  b_3 = -3/1024   (ellipse -3/1024, equal True; deg in b_3: 1)
+  a_4 = -5/419904   (ellipse -5/419904, equal True; deg in a_4: 1)
+  b_4 = -15/32768   (ellipse -15/32768, equal True; deg in b_4: 1)
+  a_5 = -7/7558272   (ellipse -7/7558272, equal True; deg in a_5: 1)
+  b_5 = -21/262144   (ellipse -21/262144, equal True; deg in b_5: 1)
+  a_6 = -7/90699264   (ellipse -7/90699264, equal True; deg in a_6: 1)
+  b_6 = -63/4194304   (ellipse -63/4194304, equal True; deg in b_6: 1)
+--- Part B: sequential exact solve, R=5, Z=2, N=5
+  a_1 = -5/8   (ellipse -5/8, equal True; deg in a_1: 1)
+  b_1 = -1/25   (ellipse -1/25, equal True; deg in b_1: 1)
+  a_2 = -5/128   (ellipse -5/128, equal True; deg in a_2: 1)
+  b_2 = -1/2500   (ellipse -1/2500, equal True; deg in b_2: 1)
+  a_3 = -5/1024   (ellipse -5/1024, equal True; deg in a_3: 1)
+  b_3 = -1/125000   (ellipse -1/125000, equal True; deg in b_3: 1)
+  a_4 = -25/32768   (ellipse -25/32768, equal True; deg in a_4: 1)
+  b_4 = -1/5000000   (ellipse -1/5000000, equal True; deg in b_4: 1)
+  a_5 = -35/262144   (ellipse -35/262144, equal True; deg in a_5: 1)
+  b_5 = -7/1250000000   (ellipse -7/1250000000, equal True; deg in b_5: 1)

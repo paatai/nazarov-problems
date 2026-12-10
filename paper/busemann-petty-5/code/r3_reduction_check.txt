@@ -1,0 +1,14 @@
+(1) Archimedes reduction of the section function in R^4
+   alpha=0.000  direct=4.1887902  formula=4.1887902
+   alpha=0.300  direct=4.0788363  formula=4.0788363
+   alpha=0.800  direct=3.5590046  formula=3.5590046
+   alpha=1.200  direct=3.1829060  formula=3.1829060
+   alpha=1.571  direct=3.0592442  formula=3.0592442
+(2) ellipsoid R=1.30 Z=0.70: G(s)H(s)/(Z R^3 s) should be 1
+   s=0.10  ratio=1.000000000
+   s=0.40  ratio=1.000000000
+   s=0.70  ratio=1.000000000
+   s=0.95  ratio=1.000000000
+   s=1.00  ratio=1.000000000
+(3) perturbed meridian: R=1.339000 Z=0.721000 r_e=0.342018
+   numerical H'(1-) = 0.99698 ;  R - r_e = 0.99698 ;  R - Z^2/R (forced by BP5) = 0.95077

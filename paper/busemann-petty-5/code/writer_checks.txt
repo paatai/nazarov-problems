@@ -1,0 +1,58 @@
+Part 1. Summaries of the stored outputs
+  iteration n=3.0: 15 starts, max residual after 40 steps = 4.00e-06, convex after 5 and 40 steps in all runs: True; convexity test fails at step 0 for 7: cylinder_tall(1x3), bumpy_eps0.03_k3, random_0, random_1, random_2, random_3, random_4
+  iteration n=4.0: 15 starts, max residual after 40 steps = 7.05e-10, convex after 5 and 40 steps in all runs: True; convexity test fails at step 0 for 7: cylinder_tall(1x3), bumpy_eps0.03_k3, random_0, random_1, random_2, random_3, random_4
+  cylinder n=3.0, residual every 5 steps: 0.367 0.084 0.0167 0.00407 0.000946 0.000226 5.34e-05 1.27e-05 3.01e-06
+  successive ratios (residuals >= 1e-6): 0.229 0.199 0.243 0.233 0.239 0.237 0.238 0.237 ; (0.75)^5 = 0.2373
+  cylinder n=4.0, residual every 5 steps: 0.406 0.0285 0.00202 0.000159 1.23e-05 9.6e-07 7e-08 1e-08 0
+  successive ratios (residuals >= 1e-6): 0.070 0.071 0.079 0.078 ; (0.6)^5 = 0.0778
+  least squares: 28/30 runs with residual <= 1e-12 (max 4.44e-16); others: n=3.0 trial=7 res=6.67e-03, n=4.0 trial=5 res=8.08e-03
+  Santalo: non-ellipsoidal cases: 256 bodies of revolution + 15 in R^3 = 271; Psi(IK) > Psi(K) in 271
+  cases in both lyapunov_test and santalo_random: n=3.0 cylinder, n=3.0 double_cone, n=4.0 cylinder, n=4.0 double_cone (identical values: True); distinct bodies-of-revolution cases: 252
+  smallest margin (bodies of revolution): 3.82e-07 (lyapunov_test: n=3.0 band_eps2e-4_w0.08; its deficit 1-Psi(K) = 4.51e-07)
+    smallest margin within lyapunov_test: 3.82e-07 (n=3.0 band_eps2e-4_w0.08)
+    smallest margin within santalo_random: 7.12e-06 (n=3.0 band_1e-3_0.1)
+  R^3 cylinder, 3d code vs code for bodies of revolution: |dPsi(K)| = 7.1e-05, |dPsi(IK)| = 1.3e-04
+  smallest margin (R^3): 0.0193 (l1.5)
+  ellipsoid controls (revolution): 12 cases, max |Psi(IK)-Psi(K)| = 5.22e-09
+  R^3 controls: ball: Psi(K)=1.00000 Psi(IK)=1.00008, ellipsoid_1_2_0.5: Psi(K)=1.00000 Psi(IK)=1.00021
+    cube: 0.6079 -> 0.8103
+    octahedron: 0.6079 -> 0.7372
+    cuboctahedron: 0.7599 -> 0.8627
+    prism_hex: 0.6839 -> 0.8702
+    l1.2: 0.8230 -> 0.8915
+    l1.5: 0.9554 -> 0.9747
+    l3.0: 0.9554 -> 0.9775
+    l6.0: 0.8230 -> 0.9137
+    cylinder: 0.7500 -> 0.8964
+    random polytopes: margins 0.133 to 0.177
+  bodies of revolution n=3.0: 72 cases, max q = 0.593, max deficit ratio = 0.601, 9/(n+1)^2 = 0.5625
+  bodies of revolution n=4.0: 72 cases, max q = 0.385, max deficit ratio = 0.392, 9/(n+1)^2 = 0.3600
+  bodies of revolution n=5.0: 56 cases, max q = 0.269, max deficit ratio = 0.282, 9/(n+1)^2 = 0.2500
+  bodies of revolution n=6.0: 56 cases, max q = 0.199, max deficit ratio = 0.216, 9/(n+1)^2 = 0.1837
+  R^3: max q = 0.613 (octahedron), max deficit ratio = 0.670 (octahedron)
+  Banach-Mazur (n=3.0 cylinder): d(K)-1 = 4.142e-01, d(IK)-1 = 2.803e-01
+  Banach-Mazur (n=3.0 band_eps2e-4_w0.08): d(K)-1 = 1.923e-04, d(IK)-1 = 3.043e-04
+  Banach-Mazur (n=3.0 band_eps1e-3_w0.15): d(K)-1 = 8.920e-04, d(IK)-1 = 1.267e-03
+  Banach-Mazur (n=4.0 cylinder): d(K)-1 = 4.142e-01, d(IK)-1 = 2.303e-01
+  Banach-Mazur (n=4.0 band_eps2e-4_w0.08): d(K)-1 = 1.923e-04, d(IK)-1 = 4.105e-04
+  Banach-Mazur (n=4.0 band_eps1e-3_w0.15): d(K)-1 = 8.920e-04, d(IK)-1 = 1.591e-03
+
+Part 2. Closed-form checks
+  n=3: c_n = 2.000000, c_n*int = 3.141592653590, kappa_(n-1) = 3.141592653590
+  n=4: c_n = 4.188790, c_n*int = 4.188790204786, kappa_(n-1) = 4.188790204786
+  n=5: c_n = 6.283185, c_n*int = 4.934802200545, kappa_(n-1) = 4.934802200545
+  n=6: c_n = 7.895684, c_n*int = 5.263789013914, kappa_(n-1) = 5.263789013914
+  n=7: c_n = 8.772982, c_n*int = 5.167712780050, kappa_(n-1) = 5.167712780050
+  n=8: c_n = 8.858936, c_n*int = 4.724765970331, kappa_(n-1) = 4.724765970331
+  ellipse: G(0) = 0 ; simplify(G' - g(s)) = 0
+  ellipse: simplify(H*G - Z*R^3*s) = 0
+  ellipse: H'(1) - (R - Z^2/R) = 0
+  ellipse curvature radius at (R,0) minus Z^2/R: 0
+  multipliers: exact formula matches Gegenbauer values (n=3..10, even k=4..40); max of (n-1)|lambda_k|/(3/(n+1)) = 1.000000000000; all q_k > 0
+  R^3, phi = P_k: predicted second-order coefficients of Psi(K)/Psi(B), Psi(IK)/Psi(B):
+    k=4: -2.3333, -1.3125
+    k=6: -4.1538, -1.6226
+  linearised R^4 recursion factor at k=1: 0
+  cube: (A(t)-A(0))/t = -1.999717, (A(-t)-A(0))/t = -1.999717, t=0.0001
+  cube: (A(t)-A(0))/t = -1.999997, (A(-t)-A(0))/t = -1.999997, t=1e-06
+  n=3 polar facet: r_F = 0.180668903327, (4/pi) Z tan nu0 = 0.180668903327
