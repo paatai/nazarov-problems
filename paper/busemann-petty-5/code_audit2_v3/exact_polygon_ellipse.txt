@@ -1,0 +1,14 @@
+Exact test of Lemmas 6.2 and 6.4 (Paper 95 v3): convex polygons with rational vertices against ellipses
+All counts exact (fractions.Fraction); zeros deleted; cyclic counts on S^1, quadrant counts on the closed first quadrant.
+G polygon vs rotated ellipse: 1500 pairs, 0 mismatches of S_cyc(h_M-h_N) vs S_cyc(rho_M-rho_N)
+    histogram of S_cyc: {0:115, 2:392, 4:771, 6:210, 8:12}
+D doubly symmetric vs axis ellipse: 1500 pairs, 0 mismatches of S_cyc(h_M-h_N) vs S_cyc(rho_M-rho_N), 0 failures of S_cyc = 4 S_Q (both) and S_Q(h) = S_Q(rho)
+    histogram of S_cyc: {0:571, 4:713, 8:187, 12:24, 16:5}
+B R=Z=1 vs unit disc (Theorem 6.7 setting): 975 pairs, 0 mismatches of S_cyc(h_M-h_N) vs S_cyc(rho_M-rho_N), 0 failures of S_cyc = 4 S_Q (both) and S_Q(h) = S_Q(rho)
+    histogram of S_cyc: {0:230, 4:108, 8:295, 12:120, 16:173, 20:21, 24:27, 28:1}
+floating-point sanity check (first 150 pairs of family G, 4000 directions): 0 cases with a sampled count above the exact count, 149 of 150 with both sampled counts equal to the exact ones
+hand cases:
+  square [-1,1]^2 vs unit disc (circumscribed, 4 tangencies): h_cyc=0 rho_cyc=0 h_Q=0 rho_Q=0 (expected cyclic 0) OK
+  diamond |x|+|y|<=1 vs unit disc (inscribed, 4 common points): h_cyc=0 rho_cyc=0 h_Q=0 rho_Q=0 (expected cyclic 0) OK
+  square scaled 0.8 vs unit disc: h_cyc=8 rho_cyc=8 h_Q=2 rho_Q=2 (expected cyclic 8) OK
+  square vs ellipse a=1.3,b=0.9: h_cyc=4 rho_cyc=4 h_Q=1 rho_Q=1 (expected cyclic 4) OK

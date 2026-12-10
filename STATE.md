@@ -1624,6 +1624,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Thm 5.14(b) unconditional for analytic meridians; 14 code files (credited); coordinator rebuild clean (33 pp.); flagged: rewritten proofs of Prop. 6.12(b),
   6.13(b), fact (S4); one ‡ item (even n ≥ 8 consequence after Prop. 6.15); DHH14 bibliography (arXiv only). Source + STATUS + code committed (PDF held back;
   d15a0564); two v3 paper audits launched: auditor 1 bc-b0b1ff9d…, auditor 2 bc-27ccdc33… (AUDIT_paper_*_v3.md).
+  Paper 95 v3 audit 2 (03:47 PT): PASS WITH FIXES (no math error; §6 proofs reconstructed incl. polarity step, the extra sign change from F_k(1) = 0,
+  τ′ = 1/(RZλ²); own exact tests: polygons vs ellipses 0/3975 mismatches, Rolle chain for step functions 0/720 violations; reruns byte-identical); R1 (minor,
+  §8 l. 1000: smooth solutions lack more than the moment identities — reword to 'contact of infinite order … (Cor. contact)'), R2 (trivial: DHH14 published,
+  Discrete Comput. Geom. 58 (2017) 1–29). Awaiting audit 1.
   Paper 95 v2 written (23:34 PT): 25 pp. (from 15); main.tex d78577e0…, main.pdf 9a99b874…; coordinator rebuild clean; new §5 (higher dimensions), lem:even relabelled
   known in substance, Thm B cites AK15 Thm 5.4; flagged: n ≤ 130 vs hostile's n ≤ 122, † items, one unchecked smoothness step in Thm 5.14, bibliographic data from
   memory (Whi43, CL55, Alf10, Gar06). Source + STATUS + code committed (PDF held back); two v2 paper audits launched: auditor 1 bc-ab7e1396…,

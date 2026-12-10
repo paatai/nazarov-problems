@@ -1,0 +1,19 @@
+Exact test of Lemma 6.6 and the Rolle chain of Theorem 6.7 (Paper 95 v3) for step functions phi
+S = exact number of sign changes on (0,1); J_k(1) = 0 enforced; claim: S(phi) >= S(J_1) >= ... >= S(J_k) + 1
+k=1 (uniform): 120 step functions (0 skipped), violations of S(phi)>=S(J_k)+1: 0, chain-link violations: 0, equality S(phi)=S(J_k)+1: 91
+    histogram S(phi)->S(J_k): {1->0:58, 2->1:22, 3->0:13, 3->2:7, 4->1:8, 4->3:4, 5->0:4, 5->2:3, 6->3:1}
+k=1 (near1): 60 step functions (0 skipped), violations of S(phi)>=S(J_k)+1: 0, chain-link violations: 0, equality S(phi)=S(J_k)+1: 46
+    histogram S(phi)->S(J_k): {1->0:44, 2->1:2, 3->0:12, 5->0:2}
+k=2 (uniform): 120 step functions (0 skipped), violations of S(phi)>=S(J_k)+1: 0, chain-link violations: 0, equality S(phi)=S(J_k)+1: 84
+    histogram S(phi)->S(J_k): {1->0:59, 2->1:19, 3->0:27, 3->2:6, 4->1:7, 5->0:2}
+k=2 (near1): 60 step functions (0 skipped), violations of S(phi)>=S(J_k)+1: 0, chain-link violations: 0, equality S(phi)=S(J_k)+1: 32
+    histogram S(phi)->S(J_k): {1->0:31, 2->1:1, 3->0:27, 5->0:1}
+k=3 (uniform): 120 step functions (0 skipped), violations of S(phi)>=S(J_k)+1: 0, chain-link violations: 0, equality S(phi)=S(J_k)+1: 68
+    histogram S(phi)->S(J_k): {1->0:48, 2->1:15, 3->0:32, 3->2:3, 4->0:1, 4->1:12, 4->3:2, 5->0:7}
+k=3 (near1): 60 step functions (0 skipped), violations of S(phi)>=S(J_k)+1: 0, chain-link violations: 0, equality S(phi)=S(J_k)+1: 38
+    histogram S(phi)->S(J_k): {1->0:38, 3->0:22}
+k=4 (uniform): 120 step functions (0 skipped), violations of S(phi)>=S(J_k)+1: 0, chain-link violations: 0, equality S(phi)=S(J_k)+1: 81
+    histogram S(phi)->S(J_k): {1->0:69, 2->1:12, 3->0:26, 3->1:1, 4->1:10, 5->0:1, 7->2:1}
+k=4 (near1): 60 step functions (0 skipped), violations of S(phi)>=S(J_k)+1: 0, chain-link violations: 0, equality S(phi)=S(J_k)+1: 36
+    histogram S(phi)->S(J_k): {1->0:36, 3->0:20, 5->0:4}
+TOTAL violations: 0
