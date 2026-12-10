@@ -1,0 +1,24 @@
+main.tex md5: 94ddd4f2b53b4027f819c5527d6f0e6b (expected 94ddd4f2b53b4027f819c5527d6f0e6b) OK
+R1       Old occurs 1 time(s), New 0 time(s) in main.tex OK
+R2a      Old occurs 1 time(s), New 0 time(s) in main.tex OK
+R2b      Old occurs 1 time(s), New 0 time(s) in main.tex OK
+R2c      Old occurs 1 time(s), New 0 time(s) in main.tex OK
+R2d      Old occurs 1 time(s), New 0 time(s) in main.tex OK
+R2e      Old occurs 1 time(s), New 0 time(s) in main.tex OK
+R3a      Old occurs 1 time(s), New 0 time(s) in main.tex OK
+R3b      Old occurs 1 time(s), New 0 time(s) in main.tex OK
+R3c      Old occurs 1 time(s), New 0 time(s) in main.tex OK
+R4       Old occurs 1 time(s), New 0 time(s) in main.tex OK
+R5a      Old occurs 1 time(s), New 0 time(s) in main.tex OK
+R5b      Old occurs 1 time(s), New 0 time(s) in main.tex OK
+R5c      Old occurs 1 time(s), New 0 time(s) in main.tex OK
+R5d      Old occurs 1 time(s), New 0 time(s) in main.tex OK
+R6a      Old occurs 1 time(s), New 0 time(s) in main.tex OK
+R6b      Old occurs 1 time(s), New 0 time(s) in main.tex OK
+R7       Old occurs 1 time(s), New 0 time(s) in main.tex OK
+R5a-alt  Old occurs 1 time(s), New 0 time(s) in main.tex OK
+R5c-alt  Old occurs 1 time(s), New 0 time(s) in main.tex OK
+all 17 fixes applied in order; patched length 348685 (original 348124)
+build original CLEAN {'dir': '/tmp/audit1v5_original_tg6k96q_', 'errors': 0, 'warnings': 0, 'undefined': 0, 'boxes': 0, 'qq': 0, 'pages': '65', 'pdfauthor': 'Curated by Paata Ivanisvili', 'ack_tex': 1, 'author_line': 1, 'non_doi_urls': 0, 'details': []}
+build patched  CLEAN {'dir': '/tmp/audit1v5_patched_7dz9537y', 'errors': 0, 'warnings': 0, 'undefined': 0, 'boxes': 0, 'qq': 0, 'pages': '65', 'pdfauthor': 'Curated by Paata Ivanisvili', 'ack_tex': 1, 'author_line': 1, 'non_doi_urls': 0, 'details': []}
+RESULT: ALL CHECKS PASSED

@@ -1,3 +1,13 @@
+## Version 5, revision 1 (coordinator, 2026-12-10 15:46 UTC) — awaiting confirmation by both v5 auditors
+
+Both v5 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v5.md`: R1–R7, 17 pairs; audit 2 `AUDIT_paper_2_v5.md`: 4 fixes); no mathematical error. Revision 1 =
+19 exact replacements: 'repulsion by the exterior mass' (a1 R1 = a2 #2); the multiplier c → b in Corollaries W′, M′ and proofs (a1 R2a–e); Theorem V′ needs
+supp ν = [0,∞) (a1 R3a–c); the version-4 record rephrased as history (a1 R4); a1 R5 main variant — Theorem X′ and Corollary T′ were not among the blind statements and
+were checked by the audit only: moved to the one-check list, \onepass on X′ (subsumes a2 #1; the coordinator's fifth-pass ledger corrected accordingly in AUDIT.md);
+item (p) precision statements (a1 R6a–b; a2 #4 in substance); 'item (p) of §13.3' (a1 R7); [BHS, §4.4] twice (a2 #3). `main.tex` md5 `ce1c6aa0f39aae3e04a93f6739b1ef55`;
+`main.pdf` md5 `0039190ad59d2dc701277dad1bf85f26`, 65 pages; four pdflatex passes in `/tmp/refl_v5_rev1_154523`: 0 errors, 0 warnings, 0 overfull or underfull boxes,
+no '??'.
+
 ## Version 5: written, not yet audited (2026-12-10 15:20 UTC)
 
 - Written by the paper writer from the fifth-pass sources below; **not audited**.

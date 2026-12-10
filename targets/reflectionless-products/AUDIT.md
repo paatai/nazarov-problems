@@ -186,3 +186,9 @@ Required fixes: hostile m1–m6 (m6: credit Carrillo–Chipot–Huang / Carrillo
 theory for s < 0, and Jaye–Nazarov II §9.1 as the closest analogue of AC0). Novelty: the ingredients are known; their application to reflectionless measures NEW AS
 FAR AS WE CAN TELL. **N060 stays PARTIAL (stronger).** Open: (AC-atom) — whether an atom can lie in the interior of the support (equivalent to the full Lemma AC and
 to prob:full under (H1)); infinitely many gaps; anything without (H1). Paper version 5 writer launched.
+
+### Correction to the coordinator's fifth-pass verdict (2026-12-10 07:46 PT; found by paper v5 audit 1, R5)
+The verdict listed Theorem G′ (paper: Theorem X′) among the results verified by two passes. That was wrong: neither G′ nor Corollary T′ was among the blind statements
+(R1–R5 of `blind_statements_E.md`), and `blind_reconstruction_E.md` does not treat them. **G′ (X′) and T′ were checked by the hostile audit only (VALID / VALID WITH
+FIXES) — one pass (†).** Two passes cover: Theorem MP, Theorem AC0, Theorem S (= paper's R), Corollary W′, prob:full under (H1) for a Lebesgue-null closure of the atoms,
+and Theorem HL″ (= paper's V′, which needs supp ν = [0, ∞)). The paper (version 5, revision 1) and the problem sheet are corrected accordingly.
