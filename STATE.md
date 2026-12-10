@@ -1940,7 +1940,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - N060 constructor G done (11:21 PT): **the window arguments need no (H1)** (extended pairing at admissible cut points; window identity) ⟹ without (H1):
   atoms isolated, prob:gaps, MP/AC, **prob:full (full support ⟹ b·m₁)**, half-lines, structure up to ν|_{A′}; (H1) holds off A′; NS ⟺ ν(A″) = 0. Hostile G
   (bc-cb60a125…) and blind G (bc-53acf74a…; isolated packet /tmp/n060_blindG; outputs /tmp/n060_blindG/out/) launched (11:26 PT).
-  Blind G (12:02 PT; clean access): R1–R6 all proved without (H1), by its own route (good/screened windows; endpoint lemma). Awaiting hostile G.
+  Blind G (12:02 PT; clean access): R1–R6 all proved without (H1), by its own route (good/screened windows; endpoint lemma). Hostile G (12:09 PT): VALID
+  WITH FIXES (F1–F3). **VERIFIED → N060 seventh pass** (12:12 PT): prob:full and prob:gaps without (H1); N060 PARTIAL (substantially stronger); AUDIT, NOTE,
+  YAML, sheet, README updated; paper v7 writer launched.
 - N178 constructor F done (09:07 PT): claims **log γ is needed** (‖P_Tρ₀‖_∞ ≥ cγ^{1/2}T⁻¹log γ for γ ≥ γ₀, 1 ≤ T ≤ γ^{1/2}) and the upper bound for all t ≥ 1 ⟹
   **exact order γ^{1/2}log γ on t ∈ [1,2]**. Hostile F (bc-bebcb1f2…) and blind F (bc-dbb011d4…; R1–R6) launched (09:10 PT).
   Hostile F (09:32 PT): F1, F8, F9 VALID (minor fixes 1–4; F8's a < 1 < r₀ hitting-density dependency to disclose); NEW AFAWCT. Blind F (09:36 PT):

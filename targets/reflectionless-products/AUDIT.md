@@ -286,3 +286,28 @@ Proposition M. R5: R3 + Theorem U, and the endpoint lemma at 0 kills the singula
 points via the Poisson formula and the endpoint lemma, ρ(t) ≤ C(t−x)^σ — replacing the one-pass lem:dirichlet), then compactness. Paper results used (none assumes
 (H1) or carries †): lem:local(b), lem:derivative(b), lem:weyl, lem:gap, Theorem U, Proposition M (Theorem F in one side remark). Numerics (evidence): for t_+^{σ−1}dt
 the screened window identity fails by exactly Θ (Proposition G, ~1e−15); on Theorem J's measure the endpoint bookkeeping reproduces W(0). Awaiting hostile G.
+
+## Hostile audit G (bc-cb60a125…, `audit_hostile_G.md`, md5 5bc7d0ed6fc019862370fdcc9b841d8f), finished 2026-12-10 12:09 PT — recorded by the coordinator
+**VALID WITH FIXES; no fatal, serious or moderate error: the window arguments go through without (H1).** §2 (extended pairing, Lemmas 2.1–2.4, Proposition 2.5,
+Remark 2.6) VALID WITH FIX F1 — every limit in Lemma 2.2 uses only the (one-sided) admissibility of the cut points; c exists and is unique, also for a single atom;
+§§3–4 (Theorems 3.1, 4.1, 4.3; Corollaries 3.3, 4.2 = prob:gaps) VALID; §5: Theorem 5.1 VALID WITH FIX F3 (Fatou in Step 4′ runs in the favourable direction),
+Theorem 5.2 VALID (both proofs independent); §6 (Corollary 6.1 = prob:full, b·m_d; Lemma 6.3; Corollaries 6.2, 6.4, 6.5; Remark 6.6) VALID — every cited paper result
+is free of (H1) as stated; §7 VALID (Harnack constant, the cases of Proposition 7.1, the tail bound of Proposition 7.8), three summary sentences need F2; §8 VALID
+(Lemma H1-loc and Lemma NS correctly labelled open). Fixes: F1 (define ℓ̃_ν only for mean-zero G); F2 (lines 54, 545, 647–648: (H1) for self-similar clusters is
+proved only when the atoms accumulate only at 0); F3 (Step 4′: extend the quantile map Q₁ to 0 and m by one-sided limits). Most dangerous step: Lemma 2.2 with
+Proposition 2.3 and Lemma 2.4(b) — tested by quadrature on t_+^{β/2−1}dt alone and mixed with t_+^{β/2}dt, where (H1) fails inside the window: 126 cases match to
+2e−17, including the exact defect Θg(0). Novelty: NEW AS FAR AS WE CAN TELL (arXiv, OpenAlex citation lists, web; the closest results assume s-growth, minimality or
+a bounded density).
+
+## Coordinator's verdict, seventh pass (2026-12-10 12:12 PT)
+**VERIFIED (hostile audit G: VALID WITH FIXES; blind reconstruction G, level 1, clean access: R1–R6 proved without (H1)).** Verified by two passes, **all without
+(H1)**: the window identity (Proposition 2.5; the blind's own form for good or screened windows); **Theorem 3.1 (every atom is an isolated point of S)** = R1;
+**Theorem 4.1 / Corollary 4.2 (every bounded gap has an atom at an endpoint: Problem prob:gaps)** = R2 (the blind's endpoint lemma = Theorem 4.1's first part);
+**Theorem 5.2 (an open interval of S contains no atom and carries a continuous positive density)** = R3; **Corollary 6.1 (supp ν = ℝ ⟹ ν = b·m₁: Problem prob:full;
+by Theorem A, every reflectionless product measure with full support is b·m_d)** = R4; **Corollary 6.2 for supp ν = [0,∞) (ν = b·t_+^{β/2}dt)** = R5; **Proposition 7.1
+((H1) holds on every compact K ⊂ ℝ∖A′)** = R6. Single pass (hostile only): Lemmas 2.1–2.4 as stated, Corollary 3.3 (W_ν(p) = c at atoms), Theorem 4.3, Theorem 5.1
+(MP), Lemma 6.3 and the general form of Corollary 6.2, Corollaries 6.4, 6.5, Remark 6.6, Lemmas 7.2, 7.3, Corollaries 7.4–7.6, Remark 7.7, Proposition 7.8,
+Corollary 7.9 (with F2), Proposition 7.10, Lemmas 8.1, 8.2. Required fixes: hostile F1–F3. Novelty: NEW AS FAR AS WE CAN TELL. **N060 stays PARTIAL (substantially
+stronger):** the paper's Problems prob:full and prob:gaps are answered for every k-reflectionless measure, hence for all reflectionless product measures, with no
+condition beyond the definition; open: whether (H1) holds near A′ (Lemma H1-loc), Lemma NS (⟺ ν(A″) = 0), the full description (half-line measures of intermediate
+growth; non-product measures beyond concentric spheres). Paper version 7 writer launched.

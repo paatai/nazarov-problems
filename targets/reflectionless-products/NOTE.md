@@ -1,3 +1,8 @@
+STATUS (2026-12-10 12:12 PT): seventh pass VERIFIED (hostile G + blind G, clean access): the window arguments need no (H1) — for every k-reflectionless ν: atoms
+isolated; every bounded gap has an atom at an endpoint (prob:gaps); intervals of S carry continuous positive densities; supp ν = ℝ ⟹ ν = b·m₁ (prob:full, hence every
+reflectionless product measure with full support is b·m_d); supp ν = [0,∞) ⟹ b·t_+^{β/2}dt; (H1) holds off A′. Open: Lemma H1-loc, Lemma NS (⟺ ν(A″) = 0), the full
+description. N060 PARTIAL (substantially stronger). See AUDIT.md.
+
 STATUS (2026-12-10 10:13 PT): sixth pass VERIFIED (hostile F + blind F + clean confirmation blind F2 of R1 from an isolated packet): under (H1)
 every atom of a k-reflectionless measure is an isolated point of its support (Theorem I); hence no interior atom, Lemma AC in full, prob:full under (H1)
 (supp ν = ℝ ⟹ ν = b·m₁), half-line support ⟹ b·t_+^{β/2}dt, every bounded gap has an isolated endpoint. Open: everything without (H1); missing lemma NS. N060 PARTIAL
