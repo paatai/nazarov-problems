@@ -1,4 +1,12 @@
-## Version 7, revision 1 (coordinator, 2026-12-10 21:13 UTC) — awaiting confirmation by both auditors
+## Version 7: FINAL (2026-12-10 21:18 UTC) — both v7 auditors confirmed revision 1 (PASS, PASS)
+
+Audit 1 confirmation (`AUDIT_paper_1_v7.md`): PASS — F1–F3 verbatim, optional 1, 3–7 as applied; the diff touches 10 lines with exactly the 12 replacements; the
+abstract's added hypotheses are exactly the parts of (S) missing from KNRY's setup; the item (h) and Theorem P sentences checked. Audit 2 confirmation
+(`AUDIT_paper_2_v7.md`): PASS — F1 + S2, F3, S1, S3 verbatim, F2 equivalent; the other auditor's seven changes correct; 33 † markers unchanged. Both rebuilt PDFs
+have text identical to `main.pdf`. Final files: `main.tex` md5 `13ce2e312f5f0d09ec60ff0bbe5cda6a`, `main.pdf` md5 `3e80436a5d4729a1555809be3a982a77`, 60 pages.
+Title unchanged.
+
+## Version 7, revision 1 (coordinator, 2026-12-10 21:13 UTC) (confirmed)
 
 Both v7 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v7.md`, md5 bcfd076956b896404d19f035b9de1f19: F1–F3, optional 1–7; audit 2 `AUDIT_paper_2_v7.md`,
 md5 5e28e464f8e9e8fd1c867602abce7c7d: F1–F3, optional S1–S3); no mathematical error. Revision 1 = 12 exact replacements: (1) proof of Lemma 10.3: the false

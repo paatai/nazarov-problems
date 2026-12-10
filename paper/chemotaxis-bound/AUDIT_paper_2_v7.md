@@ -280,3 +280,63 @@ Apart from the sentence of F2, the proof is correct:
   - `n1_trapping.py` (3.8 s), `n2_runs.py` (9.0 s) and `n2_diffusive.py` (1.2 s) reproduce their outputs byte for byte;
   - `coupled_radial.py` plus `--fine` (41.9 s) reproduces `out_coupled_radial.txt` byte for byte, after the two comment lines documented in the README.
   - `b2_trapping_ie.py` (about 5 minutes) was not rerun; its quoted values were checked against the stored file.
+
+## Confirmation of revision 1
+
+**PASS.** No remaining fix.
+
+### Files checked
+
+- `main.tex`: md5 `13ce2e312f5f0d09ec60ff0bbe5cda6a`, commit 751b0f38, 2337 lines.
+- `main.pdf`: md5 `3e80436a5d4729a1555809be3a982a77`, 60 pages.
+- `STATUS.md`: top section "Version 7, revision 1".
+
+I compared `main.tex` with the pre-revision version (commit 1308e224, md5 `e96199fa38f6b4045e7ffe9580a6bae6`). The diff consists of exactly the 12 replacements listed in STATUS. They are on lines 49, 370, 415, 1920, 1980, 2059, 2076 (two), 2078, 2178 (two) and 2233, and no other line changed. The other auditor's report was not opened, and no git write command was run.
+
+### (a) My fixes
+
+- **F1 with S2 (line 49): applied verbatim.** The new text is "with radial data, $\rho_2(\cdot,0)$ supported in $B_2$, $\rho_1(\cdot,0)$ of mass $M_0$ vanishing on $\{|x|<L/2\}$ and $L\ge8$, we prove, in their notation,". The abstract now states the hypotheses of Theorem O that go beyond the setting of [KNRY].
+- **F2 (line 1920): applied in equivalent wording, which is correct.** The new text is "Since also $\int_{B_r}\rho_2(x,s)\,dx\ge0$ and $\int_{B_r}g\,dx=\max\{\pi\theta(\min\{r^2,1\}-\frac12),0\}$, we get …".
+  - $\int_{B_r}g=\pi\theta(\min\{r^2,1\}-\min\{r^2,\frac12\})$, which equals that maximum.
+  - Together with the preceding inequality, this gives the claim for all $r\ge0$.
+- **F3 (line 2076):** applied verbatim.
+- **S1 (line 2178) and S3 (line 2059):** applied verbatim.
+
+### (b) The other seven changes
+
+None introduces an error or an overclaim.
+
+- **Line 370 (§1.8).** [KNRY, Lemma 8.2] is "false as a statement about nonnegative solutions of equations of the form (8.6) with bounded coefficients".
+  - This is exactly the scope of the counterexample of Remark 10.9, the heat equation with vanishing coefficients.
+  - The wording agrees with Remark 10.9 and with §1.11.
+  - Nothing is claimed about solutions of the system.
+- **Line 415 (§1.11).** "The project notes and the role description" is correct. The packet listed in `blind_statements_G.md` (l. 3–5) and `blind_reconstruction_G.md` (l. 7–8) contains the note file and the role file, besides the files already named.
+- **Line 1980 (Remark 10.6(c)).** The new sentence is supported by the stored outputs:
+  - For $\gamma=32$, $64$, $256$ and $1024$, the blind's minimum over $u\in[\frac12,U]$ is attained at $u=0.50$. It matches the equilibrium mass to within $0.0006$: $0.2664$ against $0.2670$ at $\gamma=32$, and equal to four digits for the others.
+  - For $\gamma=16$ the minimum is attained at $u=40$ ($0.1732$, against equilibrium $0.1729$), so excluding $\gamma=16$ is right.
+  - The audit's values are the same to four digits for $u\in[0.5,5]$. At $\gamma=1000$ they agree with the equilibrium value $q/2\approx0.4475$ of `audit_hostile_G.md` §4.
+  - "For every $\gamma$ it is far above the proved constants" refers to the computed values of $\gamma$, as the [Numerical.] context shows. These values are at least $0.17$, against the blind's $c_3=0.004$ (for $\gamma\ge16$) and the smaller $c_3$ of Lemma 10.5.
+- **Line 2076 (Remark 10.10(a)).** "Besides the facts (S1)–(S5)" is accurate. The proof of Theorem P uses (S1) and (S3) (the latter from [KNRY, (3.5)]) for the regularity and the bounded drift, (S2) in Lemma 10.3, (S4) for radial symmetry, and (S5) for the consumption.
+- **Line 2078 (Remark 10.10(b)).** $C_H(\max\{2,1+\frac1c\})$ is correct.
+  - The blind defines $C_H(c):=C_H(K(c))$ with $K(c)=\max\{2,1+1/c\}$ (`blind_reconstruction_G.md`, l. 38).
+  - Its Harnack lemma uses the same cylinders as Lemma 10.7 (l. 141–148).
+  - The new form fits the paper's notation $C_H(K)$.
+- **Line 2178 (item (h)).** "Independent of $\epsilon$ to within $10^{-4}$ in relative terms" holds: $|2.3735-2.3733|/2.3734=8.4\cdot10^{-5}$.
+- **Line 2233 (§12.5).** "For radial data supported in $\{L/2\le|x|\le L\}$, under (1.6) with $B\ge B_1(c)$, Corollary~Q(a) gives …" is correct as a pointer to Corollary Q(a). Its other hypotheses are (S) and $\chi\gamma/\epsilon\ge c$. The sentence is more precise than before and claims nothing beyond Corollary Q(a).
+
+### (c) Build
+
+I ran four pdflatex passes in the fresh directory `/tmp/audit2v7/rev1_build_211536`. The final log has:
+- 0 errors;
+- 0 LaTeX, package or class warnings (the only match of "warning" is the `infwarerr` package banner);
+- 0 overfull or underfull boxes;
+- 0 undefined references, and no rerun request.
+
+The pdftotext output contains no "??", and the document has 60 pages. Its text is identical to that of the committed `main.pdf`; the PDF md5s differ only through timestamps.
+
+Formalities:
+- pdfinfo shows the author "Curated by Paata Ivanisvili", with Creator and Producer empty.
+- Line 43 is `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, and `pdfauthor` is identical.
+- The prescribed acknowledgment sentence occurs exactly once (line 2265).
+- No other company or product names, e-mail addresses or affiliations occur.
+- The 33 † markers are unchanged.

@@ -370,3 +370,102 @@ The runs of the blind reconstruction with $M_0=20\gamma$ in item~(h) of Section~
     $0.039$, $0.034$ (stored $0.0295$, $0.0360$, $0.0393$, $0.0337$, from $\tau_C=1.5129$, $0.9226$, $0.5029$, $0.2154$).
   - The only misattribution is F3.
 - **No new computation was made.**
+
+## Confirmation of revision 1
+
+Auditor: paper auditor 1, 2026-12-10. This section is appended to the report above (md5 `bcfd076956b896404d19f035b9de1f19`, lines 1–372
+unchanged).
+
+**Verdict: PASS.** No fix remains.
+
+**Checked files** (commit 751b0f38, against the pre-revision commit 1308e224):
+
+| file | md5 | notes |
+|---|---|---|
+| `paper/chemotaxis-bound/main.tex` | `13ce2e312f5f0d09ec60ff0bbe5cda6a` | 2337 lines; md5 as stated |
+| `paper/chemotaxis-bound/main.pdf` | `3e80436a5d4729a1555809be3a982a77` | 60 pages, 978634 bytes; md5 as stated |
+| `paper/chemotaxis-bound/STATUS.md` | `2ea3377354a50dfda2ae91dd966eb6e9` | top section "Version 7, revision 1" read |
+
+- `git diff 1308e224 751b0f38 -- paper/chemotaxis-bound/main.tex` changes 10 lines in 9 hunks: l. 49, 370, 415, 1920, 1980, 2059, 2076,
+  2078, 2178 and 2233. A character-level comparison of the old and new version of each changed line (in `/tmp/audit1_v7/rev1/`) shows the
+  12 replacements listed in STATUS.md and nothing else. No line was added or removed, so the line numbers of this report still apply.
+- I did not open `AUDIT_paper_2_v7.md`. I ran only read-only git commands (`log`, `show`, `diff`) and wrote no script in the repository. I
+  made no computation: the numerical checks below read the stored outputs and the solver source.
+
+### (a) My fixes
+
+- **F1** (l. 1920), **F2** (l. 370) and **F3** (l. 2076): the new text of each occurs exactly once in the new `main.tex`, verbatim, and the
+  old text no longer occurs. §1.8 and §1.11 now describe [KNRY, Lemma 8.2] in the same words.
+- Optional suggestions 1, 3, 4, 5 and 7 are applied verbatim.
+- Suggestion 6 is applied with the addition "and the role description". The addition is accurate: the packet of the blind reconstruction
+  contained the role file in full (`blind_statements_G.md`, l. 3–5; `blind_reconstruction_G.md`, l. 7). The list in §1.11 now names every
+  file of that packet.
+- Suggestion 2 (renaming $C_1$) was not adopted; it was cosmetic.
+
+### (b) The 12 changes
+
+None introduces an error or an overclaim. Numbered as in STATUS.md:
+
+1. **Proof of Lemma 10.3** (l. 1920): F1.
+2. **§1.8** (l. 370): F2.
+3. **Remark 10.10(a)** (l. 2076): F3. The range $0.27$–$0.34$ is that of the blind's runs with $M_0=20\gamma$ ($0.2724$ to $0.3355$).
+4. **Abstract** (l. 49). The added hypotheses are the parts of (S) that the notation of [KNRY] does not already contain.
+   - [KNRY] take $\rho_2(\cdot,0)=\theta\eta$ with $\eta$ radial and $\chi_{B_1}\le\eta\le1$, but do not bound its support, and they take
+     $\rho_1(\cdot,0)\ge0$ smooth and decaying, with mass at least $M_0$ in $B_L$ (source, l. 424–439). (S) adds
+     $\operatorname{supp}\eta\subset B_2$, $\|\rho_1(\cdot,0)\|_1=M_0$, $\rho_1(\cdot,0)=0$ on $B_{L/2}$ and $L\ge8$, and the abstract now
+     states exactly these.
+   - "For all values of the parameters" now refers to $\gamma,\epsilon,\theta,M_0>0$ and $L\ge8$, as in Theorem O.
+   - The upper bound in the next sentence keeps its own hypotheses ("under their hypotheses", "for data supported in
+     $\{L/2\le|x|\le L\}$"), which are those of Theorem P and Corollary Q. So the new clause does not understate them.
+5. **Remark 10.10(a)** (l. 2076): "besides the facts (S1)--(S5)" (optional 1).
+6. **§12.5** (l. 2233): optional 3. The sentence now carries the support and size hypotheses of Corollary Q. The remaining ones, (S) and
+   $\chi\gamma/\epsilon\ge c$, are the setting of Theorem 1.1, with which the paragraph begins.
+7. **Remark 10.6(c)** (l. 1980): optional 4.
+   - In `n1_output.txt`, for $\gamma=32$, $64$, $256$ and $1024$, the minimum over $u\ge\frac12$ is attained at $u=0.50$ and lies within
+     $0.0006$ of the equilibrium mass. For $\gamma=16$ it is attained at $u=40$.
+   - The audit's values are the same for every $u\in[0.5,5]$.
+   - So the restriction to $\gamma\ge32$ and the audit's runs is correct. "For every $\gamma$" is correct for the computed values, which
+     are all at least $0.1732$.
+8. **Item (h)** (l. 2178): "independent of $\epsilon$ to within $10^{-4}$ in relative terms" (optional 5).
+   - `coupled_radial.py` returns as $\tau_C$ the first grid time $t=k\,dt$ at which the consumed mass reaches $\pi\theta/2$ (its l. 68–73).
+     The fine mesh has $dt=10^{-4}$.
+   - So the stored values $2.3733$ and $2.3735$ are exact grid times, two steps apart, with relative difference
+     $2\cdot10^{-4}/2.3733=8.4\cdot10^{-5}<10^{-4}$. Rounding does not affect the statement.
+9. **§1.11** (l. 415): optional 6; see (a).
+10. **Remark 10.10(b)** (l. 2078): optional 7. Lemma 10.7 defines $C_H(K)$ for coefficients with $|\beta|,|\zeta|\le K$, and the blind's
+    coefficient bounds are $2$ and $1+\frac1c$, so its constant is $C_H(\max\{2,1+\frac1c\})$. The paper's own proofs use the larger
+    argument $2+\frac1c$ (l. 2008, 2055); the two are consistent.
+11. **Item (h)** (l. 2178): "Neither satisfies the hypotheses of Theorem~P: …".
+    - The runs of item (h) with $\gamma\ge1000$ are the blind's runs with $\gamma=1024$ and $4096$. They have $M_0=20\gamma$ and
+      $\epsilon=\theta=1$.
+    - In the proof of Theorem P, $C_0=\max\{8\pi(\log3)C_H,4\pi\}/\kappa_0$ with $\kappa_0=c_3/8\le\frac18$, since $c_3$ bounds a
+      probability. So $C_0\ge32\pi>20$, and $a=\log\big(20\gamma/(C_0(\gamma+1))\big)<0$.
+    - The other runs have $\gamma\in\{20,40,64,256\}$, and the proof takes $\gamma_0\ge1000$ (l. 2055).
+    - The sentence is correct. It is also more precise than the old "Neither reaches the range $\gamma\ge\gamma_0$", which was not
+      guaranteed for $\gamma=1024$ and $4096$, since $\gamma_0$ is only known to be at least $1000$.
+12. **Proof of Theorem P** (l. 2059): "(otherwise $\tau_C\le T+1$ trivially)". This is correct: the proof concludes
+    $\tau_C\le T+1=s+\frac32$ (l. 2063), and the insertion covers the case $\tau_C\le T$, which "suppose that $\tau_C>T$" had left implicit.
+
+### (c) Clean build
+
+Four passes of `pdflatex -interaction=nonstopmode` on the new `main.tex` (md5 checked) ran in the fresh directory
+`/tmp/audit1_v7/build_rev1_211520/`, each with exit status 0. The final pass and `main.log` show:
+
+- 0 errors and 0 warnings; the only match of "warning" is the banner line of the package infwarerr;
+- no undefined references or citations;
+- no overfull or underfull boxes;
+- 60 pages (978634 bytes), and no "??" in the pdftotext output.
+
+The `pdftotext -layout` output is identical to that of the committed `main.pdf`. The two PDFs have the same length and differ in 72 bytes,
+all in CreationDate, ModDate and the derived /ID.
+
+The first pass has one overfull box (3.66 pt, l. 2078–2079) while the references are still undefined. The build of the pre-revision version
+has the same box in its first pass, and it disappears from the second pass on.
+
+### Formalities
+
+- The author line (l. 43) and `pdfauthor` (l. 6) are unchanged. pdfinfo of the rebuilt PDF gives Author "Curated by Paata Ivanisvili", with
+  Creator and Producer empty.
+- The required acknowledgment sentence occurs exactly once in `main.tex` and once in the PDF text. The only matches of the name grep are
+  inside that sentence, as before the revision.
+- The added text contains no name, e-mail address, URL or affiliation.
