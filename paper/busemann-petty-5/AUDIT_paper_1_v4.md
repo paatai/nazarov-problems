@@ -369,3 +369,52 @@ hold for every even \(n\ge4\). For \(k=1\) the loop gains no power, as the closi
 - `AUDIT_paper_1_v4.md`: this report.
 - `code_audit1_v4/check_fixes.py` and `check_fixes.txt`: uniqueness of every Old string, and the three clean four-pass builds.
 - `code_audit1_v4/check_math.py` and `check_math.txt`: independent exact and symbolic checks of the hand claims in §7.
+
+## Confirmation of revision 1
+
+Result: **PASS.** Revision 1 is confirmed.
+
+Checked on 2026-12-10 against commit `845004c2`:
+- `main.tex`: md5 `c1c14d99784884c5e6d1a36a5f6b6eda`, 215,696 bytes, 1292 lines. The working tree matches the commit.
+- Working-tree `main.pdf`: md5 `6709cbc4092937bf2e577fa73c372658`, 39 pages.
+
+No git write command was run, and only this report was edited. Scratch files are in `/tmp/audit1v4_rev1*`.
+
+**(a) My fixes are in place.**
+- R1, R2, R3, R5 and R6 were applied exactly: each of my New strings occurs once in the new `main.tex`.
+- R4 was replaced by the other auditor's wording of the same sentence. It says the same as my R4 and is more precise; see (b).
+- R7 was merged with the other auditor's version. It contains all of my R7, plus the vertex counts; see (b).
+- The optional O1 and O2 were not applied. They are optional.
+
+**(b) The merged wordings are correct.**
+- *Abstract.* The new sentence reads "excludes interior accumulation points near which and near whose mirror images the support
+  function is twice continuously differentiable". This is exactly the hypothesis of Proposition 7.15(a): \(h\) is \(C^2\) near \(a\)
+  and near \(\frac\pi2-a\). It follows the sentence that introduces the linear map taking the ellipsoid to the ball (R3), so "mirror
+  images" is read after the normalization, where the pairing \(a\leftrightarrow\frac\pi2-a\) holds. Being \(C^2\) does not depend on
+  the map, since the angle map \(\tau\) and the factor \(\lambda\) are real-analytic. It is consistent with R5 in the introduction.
+- *§8.9.* I reran a copy of `code/test_D1.py` in `/tmp` with the same seed (12345), recording each sample's point count and hull
+  vertex count. Its two output lines are identical to the stored `test_D1.txt`: 5980 tests and the histogram
+  \(\{-2{:}60,-1{:}796,0{:}4380,1{:}703,2{:}41\}\).
+  - It accepted 299 samples and skipped one: 6 points, a hull with 5 vertices, and the origin not in the interior.
+  - The accepted samples have 6 to 59 points and 5 to 37 hull vertices.
+  - So "convex hulls of \(6\) to \(59\) random points, with \(5\) to \(37\) vertices; one further sample, whose hull did not contain
+    the origin in its interior, was discarded" is exact, and 299 × 20 = 5980.
+
+**(c) Nothing else changed.**
+- Applying the seven replacements to the audited `main.tex` (commit `db560640`, md5 `e6e9db53…`) reproduces the new `main.tex`
+  byte for byte. These are R1, R2, R3, R5 and R6 as I gave them, plus R4 and R7 in their merged form.
+- Each Old string occurred once in the audited file. The word diff `git diff --word-diff db560640 845004c2 -- main.tex` shows only
+  these seven edits.
+- The section "Version 4, revision 1" of `STATUS.md` lists the same seven replacements.
+- The author line, `pdfauthor`, the acknowledgment sentence and the title are untouched.
+
+**(d) The build is clean.** Four pdflatex passes in a fresh `/tmp` directory gave:
+- return code 0 on every pass and 0 errors;
+- no log line containing "warning" other than the `infwarerr` package banner;
+- 0 overfull and 0 underfull boxes, no undefined references and no rerun request;
+- no "??" in the extracted text, and 39 pages;
+- pdfinfo title as before, and author "Curated by Paata Ivanisvili".
+
+The `pdftotext` output is identical to that of the working-tree `main.pdf`. I also rebuilt with `SOURCE_DATE_EPOCH` set to the
+stored PDF's date (2026-12-09 04:40:00 UTC) and `FORCE_SOURCE_DATE=1`. That build is byte-identical to the working-tree `main.pdf`
+(md5 `6709cbc4…`).

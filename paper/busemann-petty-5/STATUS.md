@@ -1,4 +1,12 @@
-## Version 4, revision 1 (coordinator, 2026-12-10 15:15 UTC) — awaiting confirmation by both v4 auditors
+## Version 4: FINAL (2026-12-10 15:20 UTC) — both v4 auditors confirmed revision 1 (PASS, PASS)
+
+Audit 2 confirmation (`AUDIT_paper_2_v4.md`): PASS — fix 2 verbatim, 1 and 3 in substance; the merged polygon sentence agrees with test_D1.txt (299 tested, 6–59 points,
+5–37 vertices, one skipped, 5980 arcs); the seven replacements reproduce `main.tex` byte for byte. Audit 1 confirmation (`AUDIT_paper_1_v4.md`): PASS — R1, R2, R3, R5,
+R6 exact, R4 and R7 in substance; a same-seed rerun of test_D1.py reproduces the stored output; with the stored date the build is byte-identical. Final files:
+`main.tex` md5 `c1c14d99784884c5e6d1a36a5f6b6eda`, `main.pdf` md5 `6709cbc4092937bf2e577fa73c372658`, 39 pages. Title: 'The fifth Busemann–Petty problem: faces of
+solutions, and a positive answer for bodies of revolution in even dimensions at least six'.
+
+## Version 4, revision 1 (coordinator, 2026-12-10 15:15 UTC) (confirmed)
 
 Both v4 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v4.md`: R1–R7, wording only; §7 checked line by line, n ≥ 6 enters only in the two absorptions; audit 2
 `AUDIT_paper_2_v4.md`: 3 fixes); no mathematical error. Revision 1 = 7 exact replacements: Remark 7.14 'At the polar normal' and 'windows of radius ν about a and about
