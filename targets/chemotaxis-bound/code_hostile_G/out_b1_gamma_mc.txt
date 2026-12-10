@@ -1,0 +1,16 @@
+gamma=40, |y|=4.0: E tau_1 MC = 0.9309 (exact 0.9375), missing 0
+   s=0.2912: P_MC(tau_1<=s)=0.0100 >= P(T_0<=s)=0.0022 >= exp(-|y|^2/4s)=0.0000
+   s=0.3766: P_MC(tau_1<=s)=0.0500 >= P(T_0<=s)=0.0195 >= exp(-|y|^2/4s)=0.0000
+   s=0.5314: P_MC(tau_1<=s)=0.2001 >= P(T_0<=s)=0.1301 >= exp(-|y|^2/4s)=0.0005
+   s=0.7942: P_MC(tau_1<=s)=0.5001 >= P(T_0<=s)=0.4341 >= exp(-|y|^2/4s)=0.0065
+   s=1.2290: P_MC(tau_1<=s)=0.8000 >= P(T_0<=s)=0.7708 >= exp(-|y|^2/4s)=0.0386
+   s=4|y|^2/gamma=1.6000: P_MC = 0.9070 (claim >= 1/8)
+   KS(tau_1 + S vs |y|^2/(4G_mu)): D=0.0049, p=0.773  (Euler bias O(sqrt dt) in the hitting time expected)
+gamma=200, |y|=8.0: E tau_1 MC = 0.6568 (exact 0.6562), missing 0
+   s=0.4142: P_MC(tau_1<=s)=0.0100 >= P(T_0<=s)=0.0080 >= exp(-|y|^2/4s)=0.0000
+   s=0.4648: P_MC(tau_1<=s)=0.0500 >= P(T_0<=s)=0.0398 >= exp(-|y|^2/4s)=0.0000
+   s=0.5403: P_MC(tau_1<=s)=0.2001 >= P(T_0<=s)=0.1745 >= exp(-|y|^2/4s)=0.0000
+   s=0.6384: P_MC(tau_1<=s)=0.5000 >= P(T_0<=s)=0.4684 >= exp(-|y|^2/4s)=0.0000
+   s=0.7624: P_MC(tau_1<=s)=0.8001 >= P(T_0<=s)=0.7831 >= exp(-|y|^2/4s)=0.0000
+   s=4|y|^2/gamma=1.2800: P_MC = 0.9990 (claim >= 1/8)
+   KS(tau_1 + S vs |y|^2/(4G_mu)): D=0.0055, p=0.646  (Euler bias O(sqrt dt) in the hitting time expected)

@@ -1,0 +1,46 @@
+# coupled_radial.py: all cases, coarse and fine mesh (OMP 1 thread each, nice 10). Evidence only.
+# Note: the 'rho1 mass lost' check is meaningless at log(M0)=30, 60 (float round-off at M0 ~ 1e13, 1e26); D is computed from rho2 directly.
+# mesh h=0.005, dt=0.0002
+case 0: gamma=20 theta=1 eps=1 log(M0)=15.00 L=16 omega=1.103
+   tau_C(numerical) = 0.9184   (rho1 mass lost by tau_C: 1.5723; pi theta/2 = 1.5708)
+   Theorem A lower bound 0.02498 (paper Thm D(ii): 0.01908);  scales: 4L^2/gamma=51.2, L^2/(4 log(eps M0/gamma))=5.33, (L/2)^2/(4 log(eps M0/gamma))=1.33
+case 1: gamma=20 theta=1 eps=1 log(M0)=30.00 L=16 omega=1.103
+   tau_C(numerical) = 0.4532   (rho1 mass lost by tau_C: 1.8047; pi theta/2 = 1.5708)
+   Theorem A lower bound 0.01277 (paper Thm D(ii): 0.01103);  scales: 4L^2/gamma=51.2, L^2/(4 log(eps M0/gamma))=2.37, (L/2)^2/(4 log(eps M0/gamma))=0.592
+case 2: gamma=20 theta=1 eps=1 log(M0)=60.00 L=16 omega=1.103
+   tau_C(numerical) = 0.2200   (rho1 mass lost by tau_C: 1700807049216.0000; pi theta/2 = 1.5708)
+   Theorem A lower bound 0.006458 (paper Thm D(ii): 0.00598);  scales: 4L^2/gamma=51.2, L^2/(4 log(eps M0/gamma))=1.12, (L/2)^2/(4 log(eps M0/gamma))=0.281
+case 3: gamma=200 theta=1 eps=1 log(M0)=8.00 L=16 omega=1.103
+   tau_C(numerical) = 0.3176   (rho1 mass lost by tau_C: 1.5786; pi theta/2 = 1.5708)
+   Theorem A lower bound 0.01568 (paper Thm D(ii): 0.01568);  scales: 4L^2/gamma=5.12, L^2/(4 log(eps M0/gamma))=23.7, (L/2)^2/(4 log(eps M0/gamma))=5.92
+case 4: gamma=200 theta=1 eps=1 log(M0)=15.00 L=16 omega=1.103
+   tau_C(numerical) = 0.2074   (rho1 mass lost by tau_C: 1.5822; pi theta/2 = 1.5708)
+   Theorem A lower bound 0.01568 (paper Thm D(ii): 0.01568);  scales: 4L^2/gamma=5.12, L^2/(4 log(eps M0/gamma))=6.6, (L/2)^2/(4 log(eps M0/gamma))=1.65
+case 5: gamma=40 theta=1 eps=100 log(M0)=2.30 L=16 omega=1.103
+   tau_C(numerical) = 2.3738   (rho1 mass lost by tau_C: 1.5710; pi theta/2 = 1.5708)
+   Theorem A lower bound 0.07839 (paper Thm D(ii): 0.03147);  scales: 4L^2/gamma=25.6, L^2/(4 log(eps M0/gamma))=19.9, (L/2)^2/(4 log(eps M0/gamma))=4.97
+case 6: gamma=40 theta=1 eps=10000 log(M0)=2.30 L=16 omega=1.103
+   tau_C(numerical) = 2.3748   (rho1 mass lost by tau_C: 1.5731; pi theta/2 = 1.5708)
+   Theorem A lower bound 0.07839 (paper Thm D(ii): 0.02298);  scales: 4L^2/gamma=25.6, L^2/(4 log(eps M0/gamma))=8.18, (L/2)^2/(4 log(eps M0/gamma))=2.04
+# mesh h=0.0025, dt=0.0001
+case 0: gamma=20 theta=1 eps=1 log(M0)=15.00 L=16 omega=1.103
+   tau_C(numerical) = 0.9189   (rho1 mass lost by tau_C: 1.5719; pi theta/2 = 1.5708)
+   Theorem A lower bound 0.02498 (paper Thm D(ii): 0.01908);  scales: 4L^2/gamma=51.2, L^2/(4 log(eps M0/gamma))=5.33, (L/2)^2/(4 log(eps M0/gamma))=1.33
+case 1: gamma=20 theta=1 eps=1 log(M0)=30.00 L=16 omega=1.103
+   tau_C(numerical) = 0.4545   (rho1 mass lost by tau_C: 1.7793; pi theta/2 = 1.5708)
+   Theorem A lower bound 0.01277 (paper Thm D(ii): 0.01103);  scales: 4L^2/gamma=51.2, L^2/(4 log(eps M0/gamma))=2.37, (L/2)^2/(4 log(eps M0/gamma))=0.592
+case 2: gamma=20 theta=1 eps=1 log(M0)=60.00 L=16 omega=1.103
+   tau_C(numerical) = 0.2229   (rho1 mass lost by tau_C: 1271310319616.0000; pi theta/2 = 1.5708)
+   Theorem A lower bound 0.006458 (paper Thm D(ii): 0.00598);  scales: 4L^2/gamma=51.2, L^2/(4 log(eps M0/gamma))=1.12, (L/2)^2/(4 log(eps M0/gamma))=0.281
+case 3: gamma=200 theta=1 eps=1 log(M0)=8.00 L=16 omega=1.103
+   tau_C(numerical) = 0.3174   (rho1 mass lost by tau_C: 1.5732; pi theta/2 = 1.5708)
+   Theorem A lower bound 0.01568 (paper Thm D(ii): 0.01568);  scales: 4L^2/gamma=5.12, L^2/(4 log(eps M0/gamma))=23.7, (L/2)^2/(4 log(eps M0/gamma))=5.92
+case 4: gamma=200 theta=1 eps=1 log(M0)=15.00 L=16 omega=1.103
+   tau_C(numerical) = 0.2085   (rho1 mass lost by tau_C: 1.5752; pi theta/2 = 1.5708)
+   Theorem A lower bound 0.01568 (paper Thm D(ii): 0.01568);  scales: 4L^2/gamma=5.12, L^2/(4 log(eps M0/gamma))=6.6, (L/2)^2/(4 log(eps M0/gamma))=1.65
+case 5: gamma=40 theta=1 eps=100 log(M0)=2.30 L=16 omega=1.103
+   tau_C(numerical) = 2.3733   (rho1 mass lost by tau_C: 1.5709; pi theta/2 = 1.5708)
+   Theorem A lower bound 0.07839 (paper Thm D(ii): 0.03147);  scales: 4L^2/gamma=25.6, L^2/(4 log(eps M0/gamma))=19.9, (L/2)^2/(4 log(eps M0/gamma))=4.97
+case 6: gamma=40 theta=1 eps=10000 log(M0)=2.30 L=16 omega=1.103
+   tau_C(numerical) = 2.3735   (rho1 mass lost by tau_C: 1.5720; pi theta/2 = 1.5708)
+   Theorem A lower bound 0.07839 (paper Thm D(ii): 0.02298);  scales: 4L^2/gamma=25.6, L^2/(4 log(eps M0/gamma))=8.18, (L/2)^2/(4 log(eps M0/gamma))=2.04

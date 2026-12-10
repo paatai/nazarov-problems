@@ -1898,6 +1898,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N178 constructor G done (10:31 PT): Theorem A (lower bound, all parameters, arrival constraint), Lemma B2 (trapping), Theorem B (upper bound
   min{4L²/γ, L²/(4a)} + 2), Corollary C (two-sided in the polynomial regime), Corollary D (additive log γ never needed); gap regime conditional on Lemma T.
   Hostile G (bc-ecb9b3a6…) and blind G (bc-e6176284…; isolated packet /tmp/n178_blindG; outputs in /tmp/n178_blindG/out/) launched (10:36 PT).
+  Hostile G (11:18 PT): no main statement fails (fixes R1–R6; R1: credit KNRY Thm 7.3 + remark for 'no additive log γ', KNOWN in substance); Theorem B,
+  Lemma B2, Corollary C(c), Theorem A's arrival branch NEW AFAWCT. Awaiting blind G.
   Checkpoint 10:00 PT: remote in sync; README intro/disks from the generator; nothing stalled; load ~0.3. Added N029 constructor F (10:10 PT, bc-9203ce27…):
   (OM_C) and question (a) for fixed λ ∈ (0,1) and every p (dimension-free gain or ε* → 0).
 - N178 constructor E done (07:15 PT): claims **‖P_t‖_{1→∞} ≤ Cγ^{1/2}log γ (t ≥ 2) ⟹ exponent exactly ½** (Lemma E4 replaces the false (M2D)). Hostile E
@@ -1942,6 +1944,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper v6 written (10:48 PT; 51 pp.; main.tex 798a096a…, main.pdf fa098d52…): Theorem L for t ≥ 1, new Theorem N (log γ needed), Corollary M (exact order
   on [1,2]); (∗) removed everywhere (closed by blind F Lemma 5.3); † on Lemmas 9.15, 9.16 (F-A, F2). Paper v6 audits 1 and 2 launched; the seventh pass (τ_C) will go
   into a version 7 if verified.
+  Paper v6 audit 2 (11:18 PT): PASS WITH FIXES (4 text fixes: §1.10 v3 paragraph tense; blind disclosure named F-A/F2 too (AUDIT correction added);
+  delay coefficients 1 and 2 in the c⁻¹(·) convention; Remark 7.10(c) 0.453 → 0.4574). Awaiting audit 1.
 - Sixth wave (launched 08:36 PT; STILL OPEN problems; gaps named by the latest verified passes): uncentered-maximal-dimension (N029) constructor E (bc-56cce811…;
   fixed λ ∈ (0,1), every p: repair the centred transport or a decaying family); chemotaxis-bound (N178) constructor F (bc-1decfdcd…; is log γ needed; T ∈ (1,2),
   N(γ,1)); busemann-petty-5-8 (N112) constructor F (bc-a796ed77…; odd n ≥ 5 bodies of revolution: variation diminishing for the half-order operator, slicing);

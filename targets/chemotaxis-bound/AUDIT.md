@@ -230,3 +230,22 @@ Corollary E); Proposition T0 (trapping in the gap regime). [conditional on the m
 (L² and 1/(εθ) super-polynomial in εM₀) τ_C ≍ L²/max{γ, log min{εM₀L², M₀/θ}}, so the sheet's formula and the source's belief would fail there.
 Hostile audit G (bc-ecb9b3a6…) and blind reconstruction G (bc-e6176284…; level 1, `blind_statements_G.md`: R1–R4; isolated packet /tmp/n178_blindG with the
 audit record through the sixth pass, NOTE, the paper v5, constructor A, the source TeX, the sheet; no repository access) launched (10:36 PT).
+
+## Correction to the coordinator's sixth-pass verdict (2026-12-10 11:22 PT; found by paper v6 audit 2, fix 2)
+The verdict said that the AUDIT.md line seen by blind F 'contained only claim names, all of which are stated in blind_statements_F.md anyway'. That is inaccurate:
+besides Corollary F9 the line also named Lemmas F-A and F2 ('arrival-window lower bound matching Theorem J'), which are not among the blind statements. The
+arrival-window ingredient is, however, listed in `constructor_E.md` §6 (ingredient (L-a)), which the blind was allowed to read, and the line contained no proof text;
+the blind's own proof of it (its Lemma 4.2, a deconvolution of the Gamma law) differs from the constructor's. The judgment 'immaterial' and the verdict stand.
+
+## Hostile audit G (bc-ecb9b3a6…, `audit_hostile_G.md`, md5 8537b7724c7253486bc89e9b56b2c842), finished 2026-12-10 11:18 PT — recorded by the coordinator
+**No main statement fails.** Lemma A1 / Theorem A VALID; Lemma B1 VALID; **Lemma B2 (trapping) VALID** (numerically the trapped fraction is ≈ 0.45 at every u ≥ ½);
+Proposition P VALID WITH FIXES; **Theorem B VALID**; Corollaries C and D VALID WITH FIXES; Proposition T0 VALID; Theorem T and §5.4 VALID as conditional statements
+(correctly tagged). Required fixes (minor): R1 (attribution: KNRY Theorem 7.3 shows that a quarter of ρ₂ reacts by C₁L²/γ, and the remark after it sketches the
+half-time without proof; Corollary D's 'the additive log γ is never needed' must cite this); R2 (Proposition P: u = 2πrρ₁ ∈ W^{2,1}_{2,loc}); R3 (one precise
+Harnack statement; the time gap is necessary — KNRY's adjacent-interval Lemma 8.2 is false as a local statement); R4 (the enlargement of the paper's Corollary E
+needs B ≥ max{B(c), B₁(c)}); R5 (measure the gap regime against max{εM₀, e^γ}); R6 (the §5.1 heuristic factor is L²/a, not L²/a²). Most dangerous steps: Proposition
+P's Harnack chain (regularity of u, the time gap, coefficient bounds on (¼, 5/4)); then KNRY Prop. 4.3 for a general η at time T — both hold. Numerics (evidence):
+in a coupled simulation τ_C·log(εM₀)/L² ∈ [0.052, 0.054] in the diffusion-dominated regime; on Theorem A's arrival branch τ_C does not depend on ε. Novelty:
+**KNOWN in substance: the removal of the additive log γ (KNRY Theorem 7.3 and the remark after it, a sketch for the half-time); NEW AS FAR AS WE CAN TELL:
+Theorem A's arrival branch, the diffusion-dominated upper bound (Theorem B with a = log(M₀/(C₀(γ/ε + θ)))), Corollary C(c) (the two-sided formula in the
+polynomial regime), Corollary D's two-sided bound, Proposition T0.** Searches: OpenAlex citing works (17), a second citation index (16), arXiv, web. Awaiting blind G.
