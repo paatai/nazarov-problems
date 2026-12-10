@@ -1,0 +1,75 @@
+gamma=100, N=20000 per start, Cartesian Euler-Maruyama dt=0.0002
+ t=0.25 rho=0.50
+   l=1: E cos(l dTheta)=+0.28307  E exp(-l^2 A)=+0.27911  diff=+0.00396 (MC s.e. 0.00442)  E sin=+0.00872
+   l=2: E cos(l dTheta)=+0.02894  E exp(-l^2 A)=+0.02932  diff=-0.00038 (MC s.e. 0.00500)  E sin=-0.00516
+   l=3: E cos(l dTheta)=-0.00413  E exp(-l^2 A)=+0.00134  diff=-0.00546 (MC s.e. 0.00502)  E sin=-0.00162
+   conditional on A-quartile, E[cos dTheta - e^-A]: +0.0038+-0.0071, -0.0076+-0.0084, +0.0157+-0.0096, +0.0039+-0.0100
+   E[dTheta^2]=6.94654  2E[A_t]=14.91360  (s.e. of diff 2.04155)
+ t=0.25 rho=0.90
+   l=1: E cos(l dTheta)=+0.36652  E exp(-l^2 A)=+0.35672  diff=+0.00980 (MC s.e. 0.00418)  E sin=+0.00025
+   l=2: E cos(l dTheta)=+0.05406  E exp(-l^2 A)=+0.04952  diff=+0.00454 (MC s.e. 0.00497)  E sin=-0.00209
+   l=3: E cos(l dTheta)=+0.00102  E exp(-l^2 A)=+0.00304  diff=-0.00202 (MC s.e. 0.00499)  E sin=+0.00048
+   conditional on A-quartile, E[cos dTheta - e^-A]: +0.0010+-0.0064, +0.0008+-0.0077, +0.0142+-0.0090, +0.0232+-0.0099
+   E[dTheta^2]=5.24727  2E[A_t]=7.78753  (s.e. of diff 0.30757)
+ t=0.25 rho=3.00
+   l=1: E cos(l dTheta)=+0.76158  E exp(-l^2 A)=+0.75694  diff=+0.00464 (MC s.e. 0.00221)  E sin=-0.00352
+   l=2: E cos(l dTheta)=+0.42257  E exp(-l^2 A)=+0.42212  diff=+0.00045 (MC s.e. 0.00395)  E sin=-0.00723
+   l=3: E cos(l dTheta)=+0.20369  E exp(-l^2 A)=+0.20863  diff=-0.00494 (MC s.e. 0.00462)  E sin=-0.00547
+   conditional on A-quartile, E[cos dTheta - e^-A]: -0.0008+-0.0015, +0.0009+-0.0030, +0.0038+-0.0042, +0.0146+-0.0070
+   E[dTheta^2]=0.97230  2E[A_t]=2.47385  (s.e. of diff 1.26442)
+ t=1.00 rho=0.50
+   l=1: E cos(l dTheta)=+0.00681  E exp(-l^2 A)=+0.00774  diff=-0.00094 (MC s.e. 0.00500)  E sin=+0.00165
+   l=2: E cos(l dTheta)=-0.00060  E exp(-l^2 A)=+0.00000  diff=-0.00061 (MC s.e. 0.00499)  E sin=-0.00785
+   l=3: E cos(l dTheta)=+0.00756  E exp(-l^2 A)=+0.00000  diff=+0.00756 (MC s.e. 0.00501)  E sin=-0.00829
+   conditional on A-quartile, E[cos dTheta - e^-A]: -0.0020+-0.0100, +0.0047+-0.0099, -0.0139+-0.0100, +0.0075+-0.0100
+   E[dTheta^2]=28.04150  2E[A_t]=65.82657  (s.e. of diff 14.58424)
+ t=1.00 rho=0.90
+   l=1: E cos(l dTheta)=+0.00372  E exp(-l^2 A)=+0.01006  diff=-0.00634 (MC s.e. 0.00497)  E sin=-0.00352
+   l=2: E cos(l dTheta)=-0.01152  E exp(-l^2 A)=+0.00000  diff=-0.01153 (MC s.e. 0.00501)  E sin=-0.00267
+   l=3: E cos(l dTheta)=+0.00068  E exp(-l^2 A)=+0.00000  diff=+0.00068 (MC s.e. 0.00500)  E sin=+0.00166
+   conditional on A-quartile, E[cos dTheta - e^-A]: -0.0144+-0.0099, -0.0305+-0.0100, +0.0010+-0.0099, +0.0186+-0.0099
+   E[dTheta^2]=26.39089  2E[A_t]=51.35604  (s.e. of diff 5.99304)
+ t=1.00 rho=3.00
+   l=1: E cos(l dTheta)=+0.01984  E exp(-l^2 A)=+0.02326  diff=-0.00342 (MC s.e. 0.00497)  E sin=-0.00357
+   l=2: E cos(l dTheta)=-0.00946  E exp(-l^2 A)=+0.00003  diff=-0.00949 (MC s.e. 0.00500)  E sin=-0.01033
+   l=3: E cos(l dTheta)=+0.00446  E exp(-l^2 A)=+0.00000  diff=+0.00446 (MC s.e. 0.00499)  E sin=+0.00138
+   conditional on A-quartile, E[cos dTheta - e^-A]: -0.0061+-0.0098, -0.0146+-0.0100, +0.0252+-0.0100, -0.0181+-0.0100
+   E[dTheta^2]=21.84152  2E[A_t]=66.92520  (s.e. of diff 24.97106)
+gamma=100, N=20000 per start, Cartesian Euler-Maruyama dt=0.0001
+ t=0.25 rho=0.50
+   l=1: E cos(l dTheta)=+0.28240  E exp(-l^2 A)=+0.28126  diff=+0.00113 (MC s.e. 0.00441)  E sin=+0.00796
+   l=2: E cos(l dTheta)=+0.02488  E exp(-l^2 A)=+0.02956  diff=-0.00469 (MC s.e. 0.00499)  E sin=+0.00117
+   l=3: E cos(l dTheta)=-0.00544  E exp(-l^2 A)=+0.00135  diff=-0.00679 (MC s.e. 0.00499)  E sin=-0.00195
+   conditional on A-quartile, E[cos dTheta - e^-A]: +0.0071+-0.0070, -0.0125+-0.0085, +0.0092+-0.0096, +0.0008+-0.0099
+   E[dTheta^2]=7.58143  2E[A_t]=11.09240  (s.e. of diff 0.44696)
+ t=0.25 rho=0.90
+   l=1: E cos(l dTheta)=+0.36288  E exp(-l^2 A)=+0.35765  diff=+0.00523 (MC s.e. 0.00420)  E sin=+0.00575
+   l=2: E cos(l dTheta)=+0.05835  E exp(-l^2 A)=+0.04937  diff=+0.00898 (MC s.e. 0.00497)  E sin=-0.00664
+   l=3: E cos(l dTheta)=+0.00521  E exp(-l^2 A)=+0.00302  diff=+0.00220 (MC s.e. 0.00499)  E sin=-0.00373
+   conditional on A-quartile, E[cos dTheta - e^-A]: +0.0022+-0.0065, +0.0074+-0.0077, -0.0012+-0.0090, +0.0125+-0.0100
+   E[dTheta^2]=5.40905  2E[A_t]=11.69114  (s.e. of diff 3.13012)
+ t=0.25 rho=3.00
+   l=1: E cos(l dTheta)=+0.75686  E exp(-l^2 A)=+0.75863  diff=-0.00177 (MC s.e. 0.00226)  E sin=+0.00200
+   l=2: E cos(l dTheta)=+0.42491  E exp(-l^2 A)=+0.42269  diff=+0.00222 (MC s.e. 0.00397)  E sin=+0.00077
+   l=3: E cos(l dTheta)=+0.20818  E exp(-l^2 A)=+0.20842  diff=-0.00024 (MC s.e. 0.00463)  E sin=+0.00204
+   conditional on A-quartile, E[cos dTheta - e^-A]: +0.0002+-0.0015, +0.0014+-0.0030, -0.0002+-0.0043, -0.0085+-0.0072
+   E[dTheta^2]=0.99097  2E[A_t]=1.35859  (s.e. of diff 0.11182)
+ t=1.00 rho=0.50
+   l=1: E cos(l dTheta)=+0.00604  E exp(-l^2 A)=+0.00772  diff=-0.00168 (MC s.e. 0.00498)  E sin=+0.00016
+   l=2: E cos(l dTheta)=-0.00639  E exp(-l^2 A)=+0.00000  diff=-0.00639 (MC s.e. 0.00500)  E sin=-0.00813
+   l=3: E cos(l dTheta)=+0.00866  E exp(-l^2 A)=+0.00000  diff=+0.00866 (MC s.e. 0.00497)  E sin=+0.00153
+   conditional on A-quartile, E[cos dTheta - e^-A]: -0.0091+-0.0099, -0.0072+-0.0101, +0.0203+-0.0099, -0.0107+-0.0099
+   E[dTheta^2]=31.62595  2E[A_t]=63.82649  (s.e. of diff 12.25632)
+ t=1.00 rho=0.90
+   l=1: E cos(l dTheta)=+0.00804  E exp(-l^2 A)=+0.00989  diff=-0.00185 (MC s.e. 0.00499)  E sin=+0.00755
+   l=2: E cos(l dTheta)=-0.00530  E exp(-l^2 A)=+0.00000  diff=-0.00531 (MC s.e. 0.00501)  E sin=-0.00068
+   l=3: E cos(l dTheta)=-0.00641  E exp(-l^2 A)=+0.00000  diff=-0.00641 (MC s.e. 0.00502)  E sin=-0.00516
+   conditional on A-quartile, E[cos dTheta - e^-A]: -0.0110+-0.0099, +0.0060+-0.0100, -0.0143+-0.0100, +0.0119+-0.0100
+   E[dTheta^2]=28.75609  2E[A_t]=51.39985  (s.e. of diff 3.88187)
+ t=1.00 rho=3.00
+   l=1: E cos(l dTheta)=+0.02834  E exp(-l^2 A)=+0.02341  diff=+0.00493 (MC s.e. 0.00497)  E sin=-0.00664
+   l=2: E cos(l dTheta)=-0.00719  E exp(-l^2 A)=+0.00004  diff=-0.00723 (MC s.e. 0.00498)  E sin=-0.00120
+   l=3: E cos(l dTheta)=-0.00804  E exp(-l^2 A)=+0.00000  diff=-0.00804 (MC s.e. 0.00499)  E sin=+0.00109
+   conditional on A-quartile, E[cos dTheta - e^-A]: +0.0088+-0.0099, -0.0019+-0.0099, -0.0022+-0.0099, +0.0150+-0.0100
+   E[dTheta^2]=22.54737  2E[A_t]=38.70270  (s.e. of diff 1.88903)
+DONE

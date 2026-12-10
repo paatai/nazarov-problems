@@ -111,3 +111,12 @@ hence 1/2 ≤ β_2 ≤ 3/4 for N(γ,2) (the source: ≤ Cγ). [conditional] N(γ
 short-time bound from a circle). [failed] reversibility + Cauchy–Schwarz alone; D1 at short times. No numerics.
 Coordinator (06:00 PT): item 0 checked against the first-pass verdict (lower bound ≳ γ^{1/2}/T at times near T, 1 ≤ T ≤ 10⁻⁴γ^{1/2}). Hostile audit D and blind
 reconstruction D (level 1, `blind_statements_D.md`: R1–R5, any absolute constants) launched.
+
+## Hostile audit D (bc-905b056c…, `audit_hostile_D.md`, md5 39af8aaf568284a62bd43d9ae3db0010), finished 2026-12-10 06:21 PT — recorded by the coordinator
+**Both exponents proved: γ^{3/4} for all data (t ≥ 2) and γ^{1/4}(1 + ρ) for data in B_ρ.** VALID: Lemma 2.1, Theorem D1, Lemmas 3.1, 4.1, 4.2, the D2′ reduction.
+VALID WITH FIXES: item 0, Corollary D1′, Proposition 4.3, **Theorem D2 (so ½ ≤ β₂ ≤ ¾)**, the 'any T > 1' claim, D5. **INVALID: item 6 — the missing lemma (M2D) is
+false for every γ (p_v(y,y) ≥ 0.008/v for small v, so the integral diverges for |y| = a); the conditional Theorem D3 is vacuous and needs a reformulation; D1, D1′, D2
+do not use it.** Fixes: F1 (Theorem A1 at T = 2 needs γ ≥ 4·10⁸; define β₂ by liminf/limsup); F2 (duality step to the operator norm); F3 (Proposition C applied to
+the law of X_ε); F4 (cite lem:rep(f) for non-hitting of 0); F5 (changes for T ∈ (1,2)); F6 (grant rem:route from start time 2; drop the (M2D) clause); F7 (not minor:
+retag (M2D) and D3 as failed/false). All 26 constants pass; every cited result used within its hypotheses; numerics confirm the skew product; D1's intermediate bound
+grows like γ^{0.75–0.81}, the true density like γ^{0.4–0.6}. Novelty: the skew-product technique KNOWN; both bounds NEW AS FAR AS WE CAN TELL.
