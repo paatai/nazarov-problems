@@ -180,3 +180,23 @@ C·x^{2k−2} — only h ∈ C¹ and the (k−1)-jets used, no shrinking-window 
 exactly r_e = 1); **R5: every (BP5) body of revolution in even dimension n ≥ 6 is an ellipsoid, no smoothness** (accumulation at π/2 forces R4's hypothesis by Rolle;
 R2 at α = 0, R3 in the interior, C1 concludes); R6 (under the stated C², Gronwall). Unrequested, one pass only (blind): for n = 4, if ρ is also C^{1,1} at the two
 ends, the body is an ellipsoid. Awaiting hostile audit D.
+
+## Hostile audit D (bc-814cacbf…, `audit_hostile_D.md`, md5 dce7f2bf4b830523195174d95514ceae), finished 2026-12-10 06:06 PT — recorded by the coordinator
+**VALID WITH FIXES; no fatal, serious or moderate error.** D1 VALID (exact rational test on 19,333 arcs incl. tangencies and coinciding edges; constant 2 attained);
+D1′ VALID WITH FIXES (F1: endpoint reflection only half proved — state 'A closed, A ∩ (0, π/2) reflection-invariant, 0 ∈ A ⟹ π/2 ∈ A'; not used by D4); C Prop. 4.5
+VALID (second pass); D2 VALID WITH FIXES (F2: constant 2(n−1) false for n ≥ 10, replace by (n−1)(6/5)^(n−2) — any constant works; F3: covering sentence for the
+direction windows; F4: degenerate case F(ν_i) = 0 and order of choices); D2′ VALID; D3 VALID WITH FIXES (F5: resolvent identity for the partial fractions; F6: the
+pole point in (S4)); **D4 and corollaries VALID** (F7: dependency list — add C Lemma 1.2, B Lemma 1.1, evenness of h about the equator); §5 (n = 4) and §6 (odd n)
+accurate as labelled. Most dangerous step (D2 Steps 2–4, the normal–direction angle depending on the unknown): sound, no circularity (shift bounded by F at the
+larger window; F halves each step; windows lose at most half their radius); D3's cycle closes the same way. Novelty: **D4 NEW AS FAR AS WE CAN TELL** (only local
+results near the ball in the literature); D1–D3 new as stated, methods standard in spirit, D1 possibly folklore.
+
+## Coordinator's verdict, fourth pass (2026-12-10 06:08 PT)
+**VERIFIED (hostile audit D: VALID WITH FIXES; blind reconstruction D, level 1: R1–R6 proved, by a partly different route).** Verified by two passes: Lemma D1
+(same-arc crossing lemma, −2 sharp); Cor. D1′ in the corrected form (F1); Theorem D2 (no interior accumulation of crossings in even n ≥ 6); Theorem D3 (contact at
+the ends ⟹ h ≡ 1 near both ends); **Theorem D4: every origin-symmetric convex body of revolution solving (BP5) in every even dimension n ≥ 6 is an ellipsoid, with
+no smoothness assumption**. The blind's route: the inequality 0 ≤ h − ρ ≤ Λ|h′|/h at the same angle and absorption on one fixed window (factor C·x^(2k−2)), no
+shrinking windows. One pass only (blind, †): n = 4 under C^(1,1) regularity of ρ at the two ends. Required fixes in the paper: hostile F1–F7. Novelty: D4 NEW AS
+FAR AS WE CAN TELL; D1–D3 new as stated (methods standard; D1 possibly folklore). **N112 stays PARTIAL (stronger).** Open: the problem itself (bodies that are not
+of revolution); bodies of revolution in ℝ⁴ without extra regularity (crossings accumulating at the pole and the equator); odd n ≥ 5 beyond the Radon case.
+Paper 95 version 4 writer launched.

@@ -1,0 +1,13 @@
+D2 step 2, k=2, eps=0.3: psi increasing & h+h''>0 True; |theta|<=2|eta'| True; |phi|<=|eta|+eta'^2 True; window covering True; sup|phi| <= 2 nu^k F(nu) True (max of sup|phi|/(nu^k F) = 0.294; 5 windows with |eta|,|eta'|,|eta''|<=1/10)
+D2 step 2, k=2, eps=3.0: psi increasing & h+h''>0 True; |theta|<=2|eta'| True; |phi|<=|eta|+eta'^2 True; window covering True; sup|phi| <= 2 nu^k F(nu) True (max of sup|phi|/(nu^k F) = 0.273; 1 windows with |eta|,|eta'|,|eta''|<=1/10)
+D2 step 2, k=3, eps=0.3: psi increasing & h+h''>0 True; |theta|<=2|eta'| True; |phi|<=|eta|+eta'^2 True; window covering True; sup|phi| <= 2 nu^k F(nu) True (max of sup|phi|/(nu^k F) = 0.067; 6 windows with |eta|,|eta'|,|eta''|<=1/10)
+D2 step 2, k=3, eps=3.0: psi increasing & h+h''>0 True; |theta|<=2|eta'| True; |phi|<=|eta|+eta'^2 True; window covering True; sup|phi| <= 2 nu^k F(nu) True (max of sup|phi|/(nu^k F) = 0.044; 5 windows with |eta|,|eta'|,|eta''|<=1/10)
+D3 (S2), k=2, eps=0.5: |theta_e|<=12 f sin^(2k-1) True; covering sin^2 e<=mu & e increasing True; sin b <= sin e (1+24 nu^(k-1) f) True; max a(mu)/f(nu) = 4.132 over 5 windows
+D3 (S2), k=2, eps=5.0: |theta_e|<=12 f sin^(2k-1) True; covering sin^2 e<=mu & e increasing True; sin b <= sin e (1+24 nu^(k-1) f) True; max a(mu)/f(nu) = 3.747 over 2 windows
+D3 (S2), k=3, eps=0.5: |theta_e|<=12 f sin^(2k-1) True; covering sin^2 e<=mu & e increasing True; sin b <= sin e (1+24 nu^(k-1) f) True; max a(mu)/f(nu) = 1.898 over 6 windows
+D3 (S2), k=3, eps=5.0: |theta_e|<=12 f sin^(2k-1) True; covering sin^2 e<=mu & e increasing True; sin b <= sin e (1+24 nu^(k-1) f) True; max a(mu)/f(nu) = 1.810 over 5 windows
+D3 (S4), k=2, eps=0.5: |eta_p'|<=6 b sin^(2k-1) True; max |eta_p''|/(b sin^(2k-2)) = 3.09; psi increasing True; p(mu) <= 2(n-1)(2b nu^k+36 b^2 nu^(2k-1)) True over 3 windows
+D3 (S4), k=2, eps=5.0: |eta_p'|<=6 b sin^(2k-1) True; max |eta_p''|/(b sin^(2k-2)) = 3.09; psi increasing True; p(mu) <= 2(n-1)(2b nu^k+36 b^2 nu^(2k-1)) True over 2 windows
+D3 (S4), k=3, eps=0.5: |eta_p'|<=6 b sin^(2k-1) True; max |eta_p''|/(b sin^(2k-2)) = 3.36; psi increasing True; p(mu) <= 2(n-1)(2b nu^k+36 b^2 nu^(2k-1)) True over 5 windows
+D3 (S4), k=3, eps=5.0: |eta_p'|<=6 b sin^(2k-1) True; max |eta_p''|/(b sin^(2k-2)) = 3.36; psi increasing True; p(mu) <= 2(n-1)(2b nu^k+36 b^2 nu^(2k-1)) True over 4 windows
+constant check: |(1+phi)^(n-1)-1| <= 2(n-1)|phi| fails at phi=1/5 for even n in [10, 12, 14, 16, 18, 20]...; at phi=0.11 for [14, 16, 18, 20, 22, 24]...

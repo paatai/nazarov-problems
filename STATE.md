@@ -1880,7 +1880,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Audit 1 confirmation (05:58 PT): PASS. Audit 2 confirmation (05:58 PT): PASS (W_ν ≡ 2/β verified) → **N060 PAPER v4 FINAL (57 pp.)**; main.pdf committed; sheet
   and README updated.
 - N112 blind reconstruction D done (05:52 PT; bc-5c63bf6b…): R1–R6 all proved at level 1, incl. **R5: every (BP5) body of revolution in even n ≥ 6 is an
-  ellipsoid** (simpler route: one fixed window); unrequested one-pass extra: n = 4 under C^{1,1} of ρ at the ends. Awaiting hostile D (bc-814cacbf…).
+  ellipsoid** (simpler route: one fixed window); unrequested one-pass extra: n = 4 under C^{1,1} of ρ at the ends. Hostile D (06:06 PT): VALID WITH FIXES (F1–F7 minor;
+  D4 NEW AFAWCT). **VERIFIED → N112 fourth pass** (06:08 PT): BP5 bodies of revolution in even n ≥ 6 are ellipsoids; N112 PARTIAL (stronger); AUDIT, NOTE, YAML,
+  sheet (vi), README updated; Paper 95 v4 writer launched.
 - N029 constructor C done (05:42 PT): **C^cov_n ≤ 1/κ_n < 2 for every n** (continuous average of maximal centred cubes + ray argument; Whitney discretisation),
   and a dimension-free level-set inequality for M_λ over every symmetric convex body ⟹ **ε*_K(n,p,1) > (p/(2(p−1)))^{1/p} − 1 for 1 < p < 2, all n, all K** (would
   answer Question (a) for p < 2). Coordinator re-derived the ray bound and γ_n(λ). Hostile C (bc-f06536f7…; with a serious novelty search) and blind C

@@ -1,3 +1,6 @@
+STATUS (2026-12-10 06:08 PT): fourth pass VERIFIED (hostile D + blind D): every origin-symmetric convex body of revolution solving (BP5) in every even dimension
+n ≥ 6 is an ellipsoid (no smoothness). Open: the problem itself; n = 4 without extra regularity; odd n ≥ 5 beyond Radon. N112 PARTIAL (stronger). See AUDIT.md.
+
 STATUS (2026-12-10 02:50 PT): third pass VERIFIED (hostile C + blind C) → in every even n ≥ 4 a (BP5) body of revolution whose radial function crosses the same-axes ellipsoid finitely often is that ellipsoid (Theorem C1, no smoothness); real-analytic solutions of revolution in even dimensions are ellipsoids (Cor. 4.2); crossing lemma for planar convex bodies. N112 stays PARTIAL (stronger). See AUDIT.md.
 
 STATUS (2026-12-09 16:43 PT): VERIFIED (hostile + blind) → N112 (BP5) PARTIAL (modest): faces of BP5 bodies are points or strictly convex facets; bodies of revolution strictly convex (n ≥ 4); ℝ⁴ bodies of revolution: endpoint curvatures and all jets of the same-axes ellipse, real-analytic ⟹ ellipsoid. N113 (BP8): no progress claimed (relations known in substance). See AUDIT.md.

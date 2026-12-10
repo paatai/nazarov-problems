@@ -1,0 +1,10 @@
+(a) k=2: max rel. difference between (0.2) and the resolvent product at x in {0.05,0.3,0.6,0.9,1}: 1.75e-09
+(a) k=3: max rel. difference between (0.2) and the resolvent product at x in {0.05,0.3,0.6,0.9,1}: 3.63e-09
+(a) k=4: max rel. difference between (0.2) and the resolvent product at x in {0.05,0.3,0.6,0.9,1}: 7.55e-09
+(b) resolvent identity R_(1/2) R_(3/2) F = (R_(1/2) - R_(3/2)) F on the rough F: max rel. diff 1.75e-09
+(b') (x d/dx) P_2(x d/dx)^(-1) F, difference quotient vs. partial fractions: max rel. diff 4.42e-08
+(c) k=2: partial fractions verified for i=0,1,2: [True, True, True]; constants for i=0,1,2: [0.5143, 0.4714, 1.3071]  (i=0 equals P_k(0)/P_k(k) = 0.0857)
+(c) k=3: partial fractions verified for i=0,1,2: [True, True, True]; constants for i=0,1,2: [0.855, 1.1851, 2.0698]  (i=0 equals P_k(0)/P_k(k) = 0.0216)
+(c) k=4: partial fractions verified for i=0,1,2: [True, True, True]; constants for i=0,1,2: [1.4903, 2.7889, 6.3446]  (i=0 equals P_k(0)/P_k(k) = 0.0054)
+(c) k=5: partial fractions verified for i=0,1,2: [True, True, True]; constants for i=0,1,2: [2.6739, 6.3181, 17.6281]  (i=0 equals P_k(0)/P_k(k) = 0.0014)
+(c) k=6: partial fractions verified for i=0,1,2: [True, True, True]; constants for i=0,1,2: [4.8899, 13.9729, 46.1]  (i=0 equals P_k(0)/P_k(k) = 0.0003)
