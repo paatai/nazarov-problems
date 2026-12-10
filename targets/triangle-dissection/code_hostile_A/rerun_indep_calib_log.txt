@@ -1,0 +1,15 @@
+== indep_model.py 5 5
+[indep] s=5 n=5 tiles=150 isometries=582 (4.4s)
+[indep] result=SAT time=0.4s
+== indep_model.py 5 10
+[indep] s=5 n=10 tiles=150 isometries=582 (4.4s)
+[indep] result=SAT time=0.4s
+== indep_model.py 5 15
+[indep] s=5 n=15 tiles=150 isometries=582 (4.4s)
+[indep] result=SAT time=0.7s
+== indep_model.py 5 30
+[indep] s=5 n=30 tiles=150 isometries=582 (4.4s)
+[indep] result=SAT time=0.3s
+== indep_model.py 5 5 unit
+[indep] s=5 n=5 tiles=150 isometries=582 (4.5s)
+[indep] result=UNSAT time=0.4s

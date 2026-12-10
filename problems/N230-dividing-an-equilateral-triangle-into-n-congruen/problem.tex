@@ -90,7 +90,9 @@ can cut an equilateral triangle into n equal pieces for any n. The question is a
 solver to find solutions but no luck so far.'' The latest answer in \cite{QA} (2 Aug 2025) only gives new $6$-piece
 dissections.
 \item \emph{Best known results now:} $S\supseteq\{k^2,2k^2,3k^2,5k^2,6k^2,10k^2,15k^2,30k^2:\ k\ge1\}$ (and, by
-Laczkovich's theorem, some multiples $sk^2$ for each squarefree $s$ listed above). Among $n\le20$ the undecided values are
+Laczkovich's theorem, some multiples $sk^2$ for each squarefree $s$ listed above), and $7j^2$ for every $j\ge36$: public but unrefereed
+straight-heptiamond tilings (T.~Sirgedas, answer in \cite{QA2}, 2021, a trapezium that stacks to a triangle; C.~Cain, November 2026, every
+triangle whose side is a multiple of $7$ and at least $252$, reported in \cite{Sic}) realize M.~Reid's claim. Among $n\le20$ the undecided values are
 $7,11,13,14,17,19$ (tabulation of the known constructions in this project's openness check). No impossibility result is
 known for polygonal or disconnected pieces; for triangular pieces, primes $N>3$ are impossible \cite{Bee2}.
 \end{itemize}
@@ -110,7 +112,7 @@ and the triangle of side $11$ cannot be cut into $11$ congruent cell-made pieces
 its encoding; the correctness of the encoding is argued in the record but not yet audited (for side $7$ and $n=7$ an independent
 encoding with a different solver agrees). Solver results without full certificates (only the side-$7$ case is DRAT-checked): no
 heptiamond (polyiamond of $7$ cells) tiles an equilateral triangle of side $\le42$; such a tiling would give $7k^2\in S$, as in Reid's
-unpublished claim.
+unpublished claim (such tilings exist for every side $7j\ge252$, see above; none of side $\le42$ is grid-aligned in our search).
 
 These are statements about restricted finite families; none of them settles $7\in S$ or any other open $n$.
 
@@ -141,5 +143,7 @@ arXiv:2405.11132 (2024).
 \bibitem{Bee3} M.~Beeson, \emph{No prime tiling of an isosceles triangle}, arXiv:2607.19572 (2026).
 \bibitem{BLZ} M.~Beeson, M.~Laczkovich, Y.~X.~Zhang, \emph{Solution of Erd\H{o}s Problem 633}, arXiv:2604.03609 (2026).
 \bibitem{Dam} G.~Dam\'asdi, \emph{Unusual tilings}, blog post, 15 May 2025.
+\bibitem{QA2} Mathematics Stack Exchange, question 2215781 (straight-heptiamond tilings), answers by T.~Sirgedas (2021).
+\bibitem{Sic} G.~Sicherman, \emph{Tiling a Triangle with a Polyiamond}, web page, revised 29 November 2026.
 \end{thebibliography}
 \end{document}

@@ -1,0 +1,12 @@
+== my_corner_test.py 11 12 (11:40:28)
+1186 free 11-iamonds (1.8s)
+corner test W(P,12) (region side 22): 2 of 1186 survive (102.4s)
+survivor: [((-18, -6), (-12, -12), (-6, -6)), ((-18, -6), (-12, 0), (-6, -6)), ((-12, 0), (-6, -6), (0, 0)), ((-6, -6), (0, 0), (6, -6)), ((0, 0), (6, -6), (12, 0)), ((0, 0), (6, 6), (12, 0)), ((6, 6), (12, 0), (18, 6)), ((12, 0), (18, 6), (24, 0)), ((18, 6), (24, 0), (30, 6)), ((18, 6), (24, 12), (30, 6)), ((24, 12), (30, 6), (36, 12))]
+survivor: [((-12, -12), (-6, -18), (0, -12)), ((-12, -12), (-6, -6), (0, -12)), ((-6, -6), (0, -12), (6, -6)), ((-6, -6), (0, 0), (6, -6)), ((0, 0), (6, -6), (12, 0)), ((0, 0), (6, 6), (12, 0)), ((6, 6), (12, 0), (18, 6)), ((6, 6), (12, 12), (18, 6)), ((12, 12), (18, 6), (24, 12)), ((12, 12), (18, 18), (24, 12)), ((18, 18), (24, 12), (30, 18))]
+== exact check of the straight-pentiamond tiling of the side-30 triangle (11:42:11)
+wrote /tmp/hostileA/rec_p5_30.json: s=30 n=180
+VALID: s=30, n=180, 900 triangles, 5858 close pairs tested exactly; areas exact; union = Delta; all pieces congruent to piece 1 via explicit isometries
+== end extras (11:42:12)
+pieces 180 isometries 180 n 180 s 30
+constructor poly11#1106  == mine2
+constructor poly11#1185 == mine1 

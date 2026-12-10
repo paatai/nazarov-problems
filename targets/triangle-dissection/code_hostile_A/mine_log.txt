@@ -1,0 +1,6 @@
+2026-12-10T11:15:52Z [mine] s=7 n=7 mode=unit units=49 |G'|=1230 vars=23333 clauses=157066 (0.4s) -> /tmp/hostileA/mine/unit_s7_n7.cnf; cadical: s UNSATISFIABLE (1s)
+2026-12-10T11:17:36Z [mine] s=7 n=7 mode=bary units=294 |G'|=1230 vars=110007 clauses=801431 (2.3s) -> /tmp/hostileA/mine/bary_s7_n7.cnf; cadical: s UNSATISFIABLE (102s)
+2026-12-10T11:20:55Z [mine] s=7 n=42 mode=bary units=294 |G'|=1230 vars=112311 clauses=886745 (3.7s) -> /tmp/hostileA/mine/bary_s7_n42.cnf; cadical: s UNSATISFIABLE (195s)
+2026-12-10T11:27:06Z [mine] s=11 n=11 mode=unit units=121 |G'|=3246 vars=117054 clauses=892201 (6.2s) -> /tmp/hostileA/mine/unit_s11_n11.cnf; cadical: s UNSATISFIABLE (364s)
+2026-12-10T11:33:50Z [mine] s=7 n=14 mode=bary units=294 |G'|=1230 vars=110837 clauses=810522 (5.5s) -> /tmp/hostileA/mine/bary_s7_n14.cnf; cadical: s UNSATISFIABLE (398s)
+2026-12-10T11:39:16Z [mine] s=7 n=21 mode=bary units=294 |G'|=1230 vars=111389 clauses=828112 (2.3s) -> /tmp/hostileA/mine/bary_s7_n21.cnf; cadical: s UNSATISFIABLE (324s)

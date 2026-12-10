@@ -1,0 +1,10 @@
+sol_s5_n5_bary.json (s=5, n=5): det: E(Delta)=0, (p-q)=3, E(S)=0 -> OK; chi_c: E(Delta)=30, (p-q)=5, E(S)=6 -> OK; det*chi_c: E(Delta)=0, (p-q)=3, E(S)=0 -> OK
+   isometry linear parts: [0, 4, 4, 2, 9]; rotation angles (None = reflection): [0, 240, 240, 120, None]; chi_c values: [1, 1, 1, 1, 1]
+   piece 0: tiles per cell [3, 3, 6, 6, 6, 6]; 3-tile parts are propellers (3 distinct vertices, one handedness): True
+   piece 1: tiles per cell [3, 3, 6, 6, 6, 6]; 3-tile parts are propellers (3 distinct vertices, one handedness): True
+   piece 2: tiles per cell [3, 3, 6, 6, 6, 6]; 3-tile parts are propellers (3 distinct vertices, one handedness): True
+   piece 3: tiles per cell [3, 3, 6, 6, 6, 6]; 3-tile parts are propellers (3 distinct vertices, one handedness): True
+   piece 4: tiles per cell [3, 3, 6, 6, 6, 6]; 3-tile parts are propellers (3 distinct vertices, one handedness): True
+sol_s5_n10_bary.json (s=5, n=10): det: E(Delta)=0, (p-q)=0, E(S)=3 -> OK; chi_c: E(Delta)=30, (p-q)=10, E(S)=3 -> OK; det*chi_c: E(Delta)=0, (p-q)=0, E(S)=3 -> OK
+sol_s5_n15_bary.json (s=5, n=15): det: E(Delta)=0, (p-q)=9, E(S)=0 -> OK; chi_c: E(Delta)=30, (p-q)=15, E(S)=2 -> OK; det*chi_c: E(Delta)=0, (p-q)=9, E(S)=0 -> OK
+sol_s5_n30_bary.json (s=5, n=30): det: E(Delta)=0, (p-q)=0, E(S)=3 -> OK; chi_c: E(Delta)=30, (p-q)=30, E(S)=1 -> OK; det*chi_c: E(Delta)=0, (p-q)=0, E(S)=3 -> OK

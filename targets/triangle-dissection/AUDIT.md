@@ -17,3 +17,16 @@ Status before this audit: recorded in problems.yaml as 'claimed, audit pending';
 - Hostile audit A → `audit_hostile_A.md` (code in `code_hostile_A/`).
 - Blind reconstruction A, level 1 (`blind_statements_A.md`: R1 F_unit(7,7) = ∅; R2 F_bary(7,n) = ∅, n = 7, 14, 21, 42; R3 F_unit(11,11) = ∅;
   R4 calibration; R5 Lemma 8.1; R6 heptiamonds) → `blind_reconstruction_A.md` (code in `code_blind_A/`).
+
+## Hostile audit A (bc-0a988a7c…, `audit_hostile_A.md`), finished 2026-12-10 04:24 PT — recorded by the coordinator
+**VALID WITH FIXES; one serious finding, in the literature statements only (no proof affected).** VALID: Lemma 2.1 (model soundness and completeness), Prop. 4.1
+(side 7: F_unit(7,7) = ∅, F_bary(7,n) = ∅ for n = 7, 14, 21, 42), F_unit(11,11) = ∅, the calibrations, Lemmas 8.1, 9.1. VALID WITH FIXES: the exact checker does not
+check that there are n isometries (the audit made it accept an invalid record); the mirror-symmetric `m_1` results cover only dissections with exactly one
+mirror-invariant piece; Lemma 8.2 / Cor. 8.3 need 'grid-aligned'; solver-only results must not be labelled 'proved'. **INVALID as written: the statement that
+Reid's heptiamond claim is unverified and unpublished** — public, unrefereed straight-heptiamond tilings exist (T. Sirgedas, Math.SE 2215781, 2021; C. Cain, Nov.
+2026, every side 7j ≥ 252, reported on G. Sicherman's page), so 7j² ∈ S for all j ≥ 36; 7j² with j ≤ 35 (e.g. 7, 28, 63) remain open. Re-certified: all six DRAT
+certificates (CNFs regenerated, md5 match; CaDiCaL proofs; drat-trim backward mode VERIFIED); an independent encoding gives UNSAT on all six; brute force agrees on
+28 small cases; polyiamond corner tests reproduce. Novelty: side-7 and side-11 grid, symmetric, tilted and 11-iamond results NEW AS FAR AS WE CAN TELL; Lemmas 8.1,
+8.2, 9.1 and the side ≤ 42 heptiamond bound KNOWN IN SUBSTANCE (side ≤ 49 by Sirgedas's solver run; ≤ 35 in MO 267095 comments); calibrations KNOWN.
+Coordinator's actions: NOTE.md §3 (heptiamond tilings), status line, item (B) and P1 corrected (hostile fixes 1–4; constructor_A.md left as the historical record);
+problem sheet 'Best known results' now includes 7j² for j ≥ 36 (public, unrefereed). Awaiting blind A before the verdict.
