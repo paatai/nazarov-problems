@@ -27,10 +27,10 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces). Sheets of N055, N060, N123, N186, N210 synced at 10:22 PT (Dec 8); N060, N186, N210 marked paper final at 10:26 PT.
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 96
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 97
 abn-constant (7), ad-regular-zbar-kernel (33, version 2), almost-periodic-centre (16), backward-uniqueness (21, version 2),
 barker-larman-planar (14), basin-tails (13), beckner-cube (13), bellman-bump (13), bergman-angular-mass (11), bernoulli-factory (14),
-bilipschitz-factorization (14), bonnesen-klee-uniqueness (15), bonnesen-sections (16), boundary-doubling-cones (36, version 3),
+bilipschitz-factorization (14), bm-energy-real-variable (14), bonnesen-klee-uniqueness (15), bonnesen-sections (16), boundary-doubling-cones (36, version 3),
 bounded-onb-exponentials (29, version 3), burgers-continuity (14), busemann-petty-5 (33, version 3), centers-mean-width (18), central-section-perimeters (18),
 chemotaxis-bound (24, version 2), continuous-factorization (12), convex-body-domination (17), cww-constant (17),
 density-zero-spectrum (22, version 2), dilation-lifting (21), dilation-transport (24, version 2), dirichlet-convex (19), disc-capacity (11),
@@ -1748,6 +1748,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Audit 1 confirmation of revision 1 (04:03 PT): FAIL on audit 2's R4 only — [KK24] pages are 1841–1849 (coordinator checked: Crossref and OpenAlex,
   DOI 10.1134/s1995080224601395, Lobachevskii J. Math. 45(4) 1841–1849); revision 2 = revert '1866--1874.' → '1841--1849.' after audit 2's confirmation of revision 1.
   Audit 2 confirmation of revision 1 (04:06 PT): PASS. Revision 2 applied (04:07 PT; md5 00fea530… / 54ac0c92…; 14 pp.; clean); confirmations of revision 2 requested.
+  Confirmations of revision 2 (04:10 PT): audit 1 PASS, audit 2 PASS (R4 withdrawn) → **N151 PAPER FINAL (Paper 97, 14 pp.)**; main.pdf committed; sheet and README updated.
   N123 paper v4 written (03:40 PT): 36 pp. (from 27); main.tex 21a9479b…, main.pdf fcd99a9b…; new Theorem 1.8 (C³ radius 3.3·10⁻⁶(½−D), C² radius
   1.37·10⁻³(½−D)²), Section 6 (proofs, hostile fixes, blind's constants, obstruction), §1.8 pass attribution, Problem 7.6 (tame estimate) + Remark 7.7; five
   scripts (credited); coordinator rebuild clean; flagged: hostile m1 partly wrong (only the correct part applied), [Sh] is a recorded lecture, six bounds

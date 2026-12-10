@@ -22,7 +22,10 @@ Nothing under `targets/` was edited.
   `\email` and `\thanks` finds only the acknowledgment line. There are no URLs. arXiv numbers and DOIs appear only in the
   bibliography; the word "arXiv" appears once more in the novelty paragraph, as in other papers of the project.
 
-## Version 1, revision 2 (coordinator, 2026-12-10 12:07 UTC) — awaiting confirmation by both paper auditors
+# **FINAL (version 1; 2026-12-10 12:10 UTC)**: both paper audits confirmed revision 2 (PASS, PASS); `main.tex` md5 `00fea530c416f3a966f42c599a7268e9`,
+# `main.pdf` md5 `54ac0c92cf7dbb5f3926385deea0f65e`, 14 pages; main.pdf committed. Paper 97.
+
+## Version 1, revision 2 (coordinator, 2026-12-10 12:07 UTC) — confirmed by both paper auditors (PASS, PASS)
 
 Revision 1: audit 2 confirmation PASS; audit 1 confirmation FAIL on audit 2's R4 only. The coordinator checked Crossref and OpenAlex: [KK24] is Lobachevskii J.
 Math. 45(4), pp. 1841–1849 (DOI 10.1134/s1995080224601395). Revision 2 = one replacement: '1866--1874.' → '1841--1849.' (the original pages). `main.tex` md5

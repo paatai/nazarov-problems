@@ -498,3 +498,25 @@ New:
   "1866–1874" → "1841–1849" in [KK24].
 - **For the coordinator.** After the fix, the STATUS line for revision 1 should no longer say "R4 ([KK24] pages
   1866–1874)".
+
+## Confirmation of revision 2
+
+Checked files:
+- `main.tex` with md5 `00fea530c416f3a966f42c599a7268e9`, from commit f6411ff4. It is identical to the working tree.
+- The working-tree `main.pdf`, with md5 `54ac0c92cf7dbb5f3926385deea0f65e` and 14 pages.
+
+The check script is `code_audit1/confirm_rev2.py` and its log is `code_audit1/confirm_rev2.log`.
+
+**Verdict: PASS.**
+
+- **(a) The fix.** [KK24] now reads "Lobachevskii J. Math. \textbf{45} (2024), no.~4, 1841--1849." The string
+  "1866--1874." no longer occurs.
+- **(b) The diff.** `git diff d053208e f6411ff4 -- paper/bm-energy-real-variable/main.tex` is this one line. Applying the
+  single replacement '1866--1874.' → '1841--1849.' to the revision-1 `main.tex` reproduces the revision-2 `main.tex`
+  byte for byte.
+- **(c) Fresh build.** I ran four pdflatex passes in `/tmp`. The result has 14 pages and 461633 bytes, with 0 errors and
+  0 warnings. The only "warning" in the log is the description line of the package infwarerr. There are 0 overfull and
+  0 underfull boxes, no undefined references and no "??". The `pdftotext` output is identical to that of the
+  working-tree `main.pdf`. The PDF Author field is "Curated by Paata Ivanisvili".
+
+With this, every required fix of both audits is in place and correct.

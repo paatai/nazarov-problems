@@ -183,7 +183,8 @@ Remark 4.2 (Nazarov cost $=\infty$) is unmarked; it is (B3) of the write-up, whi
 - Bibliography (web check of the uncertain items; the rest from my own knowledge): [MNH06], [BM62], [Dur70], [HJ94], [Koo92] (CSAM 21),
   [HM03a/b], [Va24], [BaHa06] look right. [BeHa15]: pages 581–607 and DOI 10.1007/978-3-0348-0667-1_2 confirmed (it is Chapter 24
   of D. Alpay (ed.), *Operator Theory*; the editor is missing, optional O7). **[KK24]: wrong pages** — Math-Net.Ru and the publisher
-  record give Lobachevskii J. Math. 45:4 (2024), **1866–1874** (DOI 10.1134/S1995080224601395), not 1841–1849. Fix R4. [MP07]: the
+  record give Lobachevskii J. Math. 45:4 (2024), **1866–1874** (DOI 10.1134/S1995080224601395), not 1841–1849. Fix R4. *(Withdrawn: this
+  claim was wrong. The DOI record gives 1841–1849; see "Confirmation of revision 2".)* [MP07]: the
   issue number is inconsistent between sources (author's CV "51(2)", the DML harvest of Project Euclid "no. 3"; pages 499–511 agree);
   optional O6. [Li26] not checked (as STATUS says).
 
@@ -201,7 +202,7 @@ Remark 4.2 (Nazarov cost $=\infty$) is unmarked; it is (B3) of the write-up, whi
 - Old: `and a naive local form of the quantized majorant lemma that would give the energy theorem is false.`
 - New: `and a naive local form of the quantized majorant lemma, proposed as a step towards the energy theorem, is false.`
 
-**R4 (minor; bibliographic data of [KK24]).**
+**R4 (minor; bibliographic data of [KK24]).** **Withdrawn: this fix was wrong; the original 1841–1849 is correct. See "Confirmation of revision 2".**
 - Old: `\textbf{45} (2024), no.~4, 1841--1849.`
 - New: `\textbf{45} (2024), no.~4, 1866--1874.`
 
@@ -272,3 +273,29 @@ Version checked: `main.tex` md5 `bfec27cebd108c6ef0fee4b7b3beda87`, the same as 
 - The author line ("Curated by Paata Ivanisvili") and the acknowledgment are unchanged.
 
 There are no new required fixes. O1–O8 remain optional.
+
+## Confirmation of revision 2
+
+**Verdict: PASS.**
+
+Version checked: commit `f6411ff4`. `main.tex` md5 is `00fea530c416f3a966f42c599a7268e9`, and the working tree equals the commit. Working-tree `main.pdf` md5 is `54ac0c92cf7dbb5f3926385deea0f65e`.
+
+**My R4 was wrong, and revision 2 correctly reverts it.**
+- What I claimed: in §6 I wrote that "Math-Net.Ru and the publisher record" give 1866–1874.
+- What the sources say: only Khabibullin's publication list on Math-Net.Ru (item 29) gives 1866–1874. Math-Net.Ru's own citation entries for the paper give first page 1841, and the DOI record gives 1841–1849.
+- Consequences: R4 and my §6 statement are now marked as withdrawn. My revision-1 confirmation that "R4 is in place" confirmed a wrong fix and is withdrawn too.
+
+**(a) The page range matches the DOI record.** Crossref (`api.crossref.org/works/10.1134/s1995080224601395`, deposited by Pleiades) gives:
+- B. N. Khabibullin and E. G. Kudasheva;
+- "Subharmonic Additions to the Beurling–Malliavin Theorems. I. On the Multiplier";
+- Lobachevskii J. Math. 45, issue 4 (April 2024), page 1841–1849.
+
+The bibitem now matches this record. The Springer landing page agrees on the title and authors but shows no pages. OpenAlex refused my request (HTTP 403), so I did not check it.
+
+**(b) The diff is exactly this one replacement.** `git diff d053208e f6411ff4 -- main.tex` shows one changed line (1 insertion, 1 deletion), in the [KK24] bibitem: `1866--1874.` became `1841--1849.`
+
+**(c) A fresh build is clean.** I built a fresh copy in `/tmp/bmerv-audit2-rev2-xnsdwP` with four `pdflatex` passes, each of which exited with status 0.
+- The log has 0 errors and 0 warnings (the only match for "warning" is the name of the `infwarerr` package). It has no overfull or underfull boxes and no undefined references.
+- The output has 14 pages (461633 bytes), and the text contains no "??".
+- Its `pdftotext` output is identical to that of the working-tree `main.pdf`, and the two PDFs are byte-identical apart from their dates and trailer ID.
+- The text shows "[KK24] … 45 (2024), no. 4, 1841–1849."
