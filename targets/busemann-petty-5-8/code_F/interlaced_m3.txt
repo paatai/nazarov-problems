@@ -1,0 +1,2 @@
+s=+1, trials=30000: 0 with S^-(phi)=S^-(Psi)=3, Psi(1)=0 and F3 end signs; 0 also interlaced
+s=-1, trials=30000: 0 with S^-(phi)=S^-(Psi)=3, Psi(1)=0 and F3 end signs; 0 also interlaced

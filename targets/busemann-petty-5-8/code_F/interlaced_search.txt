@@ -1,0 +1,3 @@
+trials=60000: 1468 with S^-(phi)=S^-(Psi)=2 and Psi(1)=0 (pattern -,+,-); 183 also satisfy the interlacing
+example breakpoints [0.0, 0.00541, 0.53794, 0.60358, 0.61328, 0.66035, 0.66755, 1.0]
+example values      [0.0, -0.81827, 0.0, 154.1975, 0.0, -135.56732, 0.0]

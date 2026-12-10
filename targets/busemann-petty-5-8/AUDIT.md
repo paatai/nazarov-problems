@@ -236,3 +236,14 @@ origin-symmetric convex body of revolution in ℝ⁴ solving (BP5) is an ellipso
 for bodies of revolution in every even dimension n ≥ 4 (they are ellipsoids)**; Corollaries E4, E5 (Lemma F and Lemma N₄ of the paper hold; Proposition prop:n4,
 Theorem H(b) subsumed). Required fixes: hostile F1–F4 (presentation). Novelty: E3, E4 NEW AS FAR AS WE CAN TELL; G1, G2 KNOWN. **N112 stays PARTIAL (stronger).**
 Open: the problem for bodies that are not of revolution; odd n ≥ 5 beyond the Radon case. Paper 95 version 5 writer launched.
+
+## Sixth pass (constructor F, finished 2026-12-10 09:13 PT; `constructor_F.md`, md5 b7b03e3b3e8c0259aa715b498435274c) — UNAUDITED; no audit commissioned
+Target: odd dimensions n ≥ 5 for bodies of revolution. **Not reached.** Claimed [proved] (R = Z = 1; m = sign changes of ρ − 1 per quadrant): F1 (a one-sided sign lemma for
+the fractional integral I^ν, ν ≥ 1); F2 (for odd n ≥ 5 a non-ellipsoidal solution crosses E_{R,Z} at least twice per quadrant — no lower bound was known for odd n);
+F3 (if r_e ≠ Z²/R the signs at all four ends are fixed, so crossings do not accumulate there and a finite m is odd, hence ≥ 3); F4/F6 (accumulation at an end forces
+r_e = Z²/R and accumulation at the equator); an exact identity Ψ = −W_K·φ(1−·) − E (W_K > 0 explicit, 0 ≤ E bounded by Lemma L). [conditional] F5: m ≥ (n−1)/2 (Karlin's
+variation-diminishing theorem; TP_{k+1} of (t−τ)_+^{k−1/2} assumed, believed classical, not re-derived). [numerical] for n = 5, LP tests: all known sign constraints are
+consistent with m = 2 and m = 3 (and sign anti-alignment allows m = 3, 5) — sign counting cannot finish odd n; a proof must use magnitudes. Missing lemma O₅: a (BP5) body of
+revolution in ℝ⁵ with R = Z = 1 and finitely many crossings is the ball.
+Coordinator's decision (2026-12-10 09:15 PT, owner directive): modest results that do not change the status of N112 (PARTIAL (stronger)); recorded unaudited, no audit
+commissioned now.

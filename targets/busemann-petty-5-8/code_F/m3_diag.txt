@@ -1,0 +1,3 @@
+(a) s=+1: histogram of S^-(Psi) (4000 trials): {'3+ends': 1, 'rejected': 1085, 0: 2621, 1: 7, 2: 284, 4: 2}
+(a) s=-1: histogram of S^-(Psi) (4000 trials): {'rejected': 1117, 0: 2584, 1: 4, 2: 295}
+(b) N1 + 4th negative bump: histogram of S^-(Psi): {2: 5640} ; interlaced among m=3: 0

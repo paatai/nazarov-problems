@@ -1,0 +1,13 @@
+[exact sign anti-alignment mode]
+m=1, s=+1, trials=1500: {'d1': 0, 'comb': 0, 'infeasible': 1500, 'feasible': 0, 'verified': 0}
+[exact sign anti-alignment mode]
+m=1, s=-1, trials=1500: {'d1': 0, 'comb': 0, 'infeasible': 1500, 'feasible': 0, 'verified': 0}
+[exact sign anti-alignment mode]
+m=3, s=+1, trials=1500: {'d1': 0, 'comb': 0, 'infeasible': 1158, 'feasible': 172, 'verified': 167}
+  verified example: a=[0.0697, 0.1381, 0.8362], t=[0.1638, 0.8619, 0.9303], S^-(Psi)=3, Psi(1)=-1.32e-12
+[exact sign anti-alignment mode]
+m=3, s=-1, trials=1500: {'d1': 0, 'comb': 0, 'infeasible': 1170, 'feasible': 155, 'verified': 1}
+  verified example: a=[0.1151, 0.364, 0.7184], t=[0.2816, 0.636, 0.8849], S^-(Psi)=3, Psi(1)=-4.15e-11
+[exact sign anti-alignment mode]
+m=5, s=+1, trials=1500: {'d1': 0, 'comb': 0, 'infeasible': 825, 'feasible': 145, 'verified': 88}
+  verified example: a=[0.1123, 0.1486, 0.2341, 0.3361, 0.603], t=[0.397, 0.6639, 0.7659, 0.8514, 0.8877], S^-(Psi)=5, Psi(1)=5.10e-12
