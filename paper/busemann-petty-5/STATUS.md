@@ -1,5 +1,15 @@
 # STATUS — paper/busemann-petty-5
 
+Status: **Revision 3 (2026-12-09 20:04 PT; coordinator, one clause), awaiting confirmation by both paper auditors.** `main.tex` md5 `471cf8a6421ac0978aec0d906917375f`,
+`main.pdf` md5 `aaff4241bd9b32dc81a348d836e36ce1`, **15 pp.** Both auditors confirmed revision 2 with PASS and both proposed the same optional correction of the §7 clause
+added in revision 2 (audit 1 O4, endorsed by audit 2).
+
+## Revision 3 (2026-12-09 20:04 PT, coordinator)
+
+Made in place from revision 2 (`main.tex` md5 `c772e961d8d288908c33310c04043729`, commit `0412635e`). Exactly one change (§7, l. 497):
+"…from the conical points described in §5.4, which are among the sampled directions." → "…, which `polytope3d_all.py` samples exactly and the circle
+samples of `polytope3d_check.py` approach to within 1.6·10⁻⁴ radians." Build: four passes in `/tmp/bp5-r3`, clean, 15 pages.
+
 Status: **Revision 2 (2026-12-09 19:50 PT; coordinator, four optional clarifications), awaiting confirmation by both paper auditors.** `main.tex` md5
 `c772e961d8d288908c33310c04043729`, `main.pdf` md5 `25138a5dc7c8086ff098149d0d4383c9`, **15 pp.** Both auditors confirmed revision 1 with PASS and no
 required change (sections "Confirmation round (revision 1)" of `AUDIT_paper_1.md` and `AUDIT_paper_2.md`); revision 2 applies their optional wording only.

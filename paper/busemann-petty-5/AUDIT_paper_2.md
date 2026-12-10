@@ -749,3 +749,107 @@ and within each of them the last refinement of the grid changes the values by le
 
 - `lp_check.py` (md5 `025fd5cd9c7c8b27a4b3c0f4857e12cc`) writes `lp_check.txt` (md5 `fa91ea84d08786def9f5e92febac7839`).
 - It is self-contained: it imports nothing from `code/`, so running it writes no bytecode into the repository. Its 20 independent tasks take 85 s on 8 processes.
+
+---
+
+## Confirmation round (revision 2)
+
+### Verdict: PASS
+
+Revision 2 makes exactly the four announced clarifications and nothing else, and each of them is correct. In particular, the mathematics of the sentence added to §7 is right, and my own computation confirms it:
+
+- the section function of a polytope is differentiable at every \(u\) for which \(u^\perp\) contains no edge;
+- only the conical points of \(IK\) cause first-order errors.
+
+Only the sentence's last clause, "which are among the sampled directions", is too strong. It is exact for `polytope3d_all.py`, the script behind the §5.4 values. `polytope3d_check.py`, however, samples the circles \(v^\perp\) only to within half a step of the conical points. No value or mathematical statement of the paper depends on the clause. So, by the standard I applied to C6.2 in the previous round, its correction is optional (D4). It is the same correction the other audit proposes. The fresh build is clean. **No further change is required.**
+
+**Files checked**
+
+| file | md5 | notes |
+|---|---|---|
+| `main.tex` | `c772e961d8d288908c33310c04043729` | 555 lines; identical to the file in commit `0412635e` |
+| `main.pdf` (working tree) | `25138a5dc7c8086ff098149d0d4383c9` | 15 pages |
+| comparison base: `main.tex` of commit `9d973297` | `911fa3274be5d995b36e42207f362549` | 555 lines |
+
+I checked both md5s at the start of this round and again after writing this section.
+
+### D1. Exactly four changes
+
+Exactly four lines differ from the base: 230, 451, 456 and 497. Each of the four announced Old texts occurs exactly once in the base. Replacing them by the announced New texts turns the base into Revision 2 byte for byte. So nothing else changed, and my C6.1 and C6.2 were applied verbatim.
+
+### D2. The four changes
+
+| change | line | check |
+|---|---|---|
+| the other audit's O1 | 230 | Correct. MM12's inequality (3) bounds the product of the central section and the width. Its left half has equality exactly for cylinders, and its right half exactly for double cones. Theorem 8, on double cones, is obtained "from (3)", so it rests on the right half. "whose right half" says this, whereas "which" could be read as referring to the left half. The rest of the sentence is unchanged and was checked in the previous round (C1, F4). |
+| my C6.1 | 451 | Verbatim. The numbers are those of `ls_restart.txt` (C3, point 2): the first restart ends at \(7.549\times10^{-3}\) after 600 evaluations, and the second reaches the ball after 47. The sentence no longer seems to contradict the \(5.9\times10^{-3}\) and \(5.4\times10^{-3}\) of the single runs. |
+| my C6.2, the other audit's O2 | 456 | Verbatim. Correct: the last refinement changes the values by at most \(6.2\times10^{-5}\) in the other audit's computation and \(1.46\times10^{-4}\) in mine (C3, point 3). |
+| the other audit's O3 | 497 | The description of the comments and the mathematics are correct (D3). The last clause is exact for only one of the two scripts (D4). |
+
+### D3. The mathematics of the sentence added to §7
+
+**The comments.** `polytope3d_all.py` calls the circles \(v^\perp\) the place "on which A is not smooth (IK has ridges there)". The docstring of `singular_circles` in `polytope3d_check.py` says "A is not smooth and IK has ridges and corners" there. The sentence describes both correctly.
+
+**Differentiability.** By Lemma 2.2, \(A'(u;w)+A'(u;-w)=-h_{Z_u}(w)\).
+
+- For an origin-symmetric polytope, \(\omega_u\) is positive on a set of positive \(\sigma_u\)-measure only if an edge lies in \(u^\perp\). A vertex \(v\) in \(u^\perp\) without an edge contributes only the directions \(\pm v/|v|\).
+- So if \(u^\perp\) contains no edge, \(A'(u;\cdot)\) is linear. Since \(A\) is locally Lipschitz, \(A\) is then differentiable at \(u\).
+- If \(u^\perp\) contains an edge, \(\omega_u>0\) on an arc, so \(h_{Z_u}(w)>0\) for every \(w\neq0\). This is the conical point of \(IK\) described in §5.4.
+
+**Numerical check** (`code_audit2/ridge_check.py`, part 1). I used exact section areas and Richardson-extrapolated one-sided derivatives. The test bodies are the cube, the octahedron and a random origin-symmetric polytope with 14 vertices. Each difference step is kept below 5% of the distance from \(u\) to the nearest plane \(v^\perp\) that does not contain \(u\).
+
+- **On the circles.** I took nine points of circles \(v^\perp\), three per polytope, each with four directions \(w\), including the direction across the circle. There \(|A'(u;w)+A'(u;-w)|\le3.5\times10^{-8}\). The largest value occurs at a point \(1.9\times10^{-4}\) rad from an edge direction, where the step must be \(5\times10^{-6}\). At the other eight points the sums are at most \(4.9\times10^{-10}\).
+- **At edge directions.** At nine edge directions, three per polytope, the sums lie between \(-11.1\) and \(-0.014\). The smallest kink belongs to an edge whose two facets have outer normals only \(1.8^\circ\) apart.
+
+**First-order error only from the conical points.** My computation `santalo3d_polytopes.py` adds the edge directions to its cube-sphere grids, but not the circles.
+
+- **Cube and octahedron.** Successive refinements change the cube's value by \(4.6\times10^{-5}\) and then \(1.1\times10^{-5}\), and the octahedron's by \(5.6\times10^{-5}\) and then \(1.4\times10^{-5}\). The changes shrink by a factor of 4 each time the grid spacing halves, which is second-order convergence. So leaving the circles unsampled causes no first-order error, as differentiability across them predicts.
+- **Other bodies.** The cuboctahedron, the prism and random polytope 4 also converge at second order. The other random polytopes converge more slowly, but just as slowly in `polytope3d_all.py`, which samples the circles densely. For random polytope 1, the last refinement changes the value by \(4.9\times10^{-5}\) in my computation and by \(4.7\times10^{-5}\) in that one.
+
+### D4. Optional (not required): the last clause of line 497
+
+**`polytope3d_all.py`.** This script adds \(\pm\) the normalized cross product of every pair of vertices, shifted by \(10^{-10}\) to avoid degenerate incidences. These directions include every edge direction. So for this script, the one behind the §5.4 values, the clause holds.
+
+**`polytope3d_check.py`.** This script samples each circle only at the parameters \((k+\frac12)2\pi/M\), with \(M=20000\), \(50000\) and \(200000\) for \(N=5\cdot10^4\), \(2\cdot10^5\) and \(8\cdot10^5\).
+
+- **Distance to the conical points.** Part 2 of `ridge_check.py` shows that none of the 24 edge directions of the cube or of the octahedron is among these samples. The nearest sample is half a step away: \(1.571\times10^{-4}\), \(6.283\times10^{-5}\) and \(1.571\times10^{-5}\) rad.
+- **Effect on the values.** Part 3 measures the consequence for the script's values with circles.
+  - Without additions, my run reproduces the stored values of `polytope3d_check.txt` digit for digit: 0.8062352 and 0.7290826 at \(N=5\cdot10^4\), and 0.8062302 and 0.7290405 at \(N=2\cdot10^5\).
+  - Adding the exact edge directions lowers the cube and octahedron values by \(4.5\times10^{-5}\) and \(1.1\times10^{-4}\) at \(N=5\cdot10^4\), and by \(1.8\times10^{-5}\) and \(4.5\times10^{-5}\) at \(N=2\cdot10^5\).
+  - These shifts are proportional to \(1/M\), so they are a small first-order residual.
+
+**Why it is optional.** No value of the paper depends on the clause. §5.4 quotes the values of `polytope3d_all.py` and `santalo3d_polytopes.py`. §7 lists `polytope3d_check.py` only for the exact section areas, the ball control and the first-order error of a grid maximum.
+
+**The proposed text.** The other audit proposes the same correction as its O4, and its text is correct:
+
+- "samples exactly" holds up to the deliberate shift of \(10^{-10}\);
+- \(1.6\times10^{-4}\) rad bounds the distances above at every \(N\).
+
+Its Old text occurs exactly once in Revision 2. A scratch copy with the replacement builds cleanly: 15 pages, a clean final log, and extracted text that differs from that of the stored `main.pdf` only in this clause. I endorse that text rather than propose a second wording.
+
+Old:
+```tex
+from the conical points described in \S\ref{sec:numsantalo}, which are among the sampled directions.
+```
+New:
+```tex
+from the conical points described in \S\ref{sec:numsantalo}, which \texttt{polytope3d\_all.py} samples exactly and the circle samples of \texttt{polytope3d\_check.py} approach to within $1.6\times10^{-4}$ radians.
+```
+
+### D5. Build and formalities
+
+- **Build.** I built `main.tex` alone in a fresh directory in `/tmp`, with four compilation passes in non-stop mode with halt on error.
+  - Every pass exits with code 0.
+  - The result has 15 pages and 25 fonts, all embedded.
+  - The final log has no warnings, no undefined references or citations, and no overfull or underfull boxes.
+  - The text has no "??".
+- **Text.** The text extracted from the fresh build is identical to that of the working-tree `main.pdf`.
+- **Metadata.** The title, the author "Curated by Paata Ivanisvili" and the empty Creator and Producer fields are unchanged.
+- **Acknowledgment.** It is still exactly "This work was done with Grok Bot and Cursor agents."
+- **Names and e-mails.** `main.tex` contains no e-mail address, and the words added in Revision 2 contain no company, product or tool name.
+
+**New script in `code_audit2/`.**
+
+- `ridge_check.py` (md5 `b76688b8c82bd631c076b7604162f395`) writes `ridge_check.txt` (md5 `654b373f61a02f525dcc6e7537cc1e34`).
+- Part 1 uses its own exact section areas. Parts 2 and 3 import the routines of `code/polytope3d_check.py` unchanged, after setting `sys.dont_write_bytecode = True`.
+- I ran it in a copy in `/tmp`. It takes 14 s, and its error stream is empty. No bytecode was written anywhere in `paper/busemann-petty-5/`.

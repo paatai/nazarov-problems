@@ -1,0 +1,33 @@
+Part 1. One-sided directional derivatives of the section function (exact areas, Richardson-extrapolated).
+  Zero sum = differentiable at u.  'circle' = u on a great circle v^perp, u^perp containing no edge.
+  cube            circle v^perp, alpha = 0.37                  h0 = 1.0e-03; A'(u;w)+A'(u;-w) for 4 w: +1.85e-10, -6.07e-11, -4.15e-11, +1.56e-10
+  cube            circle v^perp, alpha = 1.91                  h0 = 1.0e-03; A'(u;w)+A'(u;-w) for 4 w: -7.93e-11, +3.27e-10, +1.24e-11, -4.48e-11
+  cube            circle v^perp, alpha = 4.4                   h0 = 1.0e-03; A'(u;w)+A'(u;-w) for 4 w: +3.96e-11, +4.88e-10, +9.33e-11, +1.21e-10
+  cube            edge direction (edge 0-1, normals 90.0 deg)  h0 = 1.0e-03; A'(u;w)+A'(u;-w) for 3 w: -1.11e+01, -5.93e+00, -4.27e+00
+  cube            edge direction (edge 0-4, normals 90.0 deg)  h0 = 1.0e-03; A'(u;w)+A'(u;-w) for 3 w: -4.03e+00, -1.07e+01, -9.85e+00
+  cube            edge direction (edge 1-5, normals 90.0 deg)  h0 = 1.0e-03; A'(u;w)+A'(u;-w) for 3 w: -4.71e+00, -5.52e+00, -1.11e+01
+  octahedron      circle v^perp, alpha = 0.37                  h0 = 1.0e-03; A'(u;w)+A'(u;-w) for 4 w: +1.22e-10, +9.12e-11, +4.46e-11, +2.75e-11
+  octahedron      circle v^perp, alpha = 1.91                  h0 = 1.0e-03; A'(u;w)+A'(u;-w) for 4 w: +1.77e-10, +2.28e-11, +7.54e-11, +5.80e-11
+  octahedron      circle v^perp, alpha = 4.4                   h0 = 1.0e-03; A'(u;w)+A'(u;-w) for 4 w: +1.89e-11, +7.96e-11, +1.09e-10, -5.28e-12
+  octahedron      edge direction (edge 0-1, normals 70.5 deg)  h0 = 1.0e-03; A'(u;w)+A'(u;-w) for 3 w: -4.10e+00, -4.14e+00, -4.14e+00
+  octahedron      edge direction (edge 2-4, normals 70.5 deg)  h0 = 1.0e-03; A'(u;w)+A'(u;-w) for 3 w: -4.22e+00, -4.22e+00, -4.17e+00
+  octahedron      edge direction (edge 1-2, normals 70.5 deg)  h0 = 1.0e-03; A'(u;w)+A'(u;-w) for 3 w: -4.22e+00, -4.22e+00, -4.17e+00
+  random polytope circle v^perp, alpha = 0.37                  h0 = 1.0e-03; A'(u;w)+A'(u;-w) for 4 w: +1.02e-10, +3.15e-11, +1.19e-10, +7.19e-11
+  random polytope circle v^perp, alpha = 1.91                  h0 = 5.0e-06; A'(u;w)+A'(u;-w) for 4 w: +3.46e-08, +2.19e-08, +9.23e-09, +3.15e-08
+  random polytope circle v^perp, alpha = 4.4                   h0 = 1.0e-03; A'(u;w)+A'(u;-w) for 4 w: +1.68e-10, +6.41e-11, +2.64e-10, +2.24e-10
+  random polytope edge direction (edge 4-9, normals 1.8 deg)   h0 = 1.0e-03; A'(u;w)+A'(u;-w) for 3 w: -1.44e-02, -1.97e-02, -1.90e-02
+  random polytope edge direction (edge 3-7, normals 29.0 deg)  h0 = 1.0e-03; A'(u;w)+A'(u;-w) for 3 w: -1.94e+00, -1.96e+00, -2.17e+00
+  random polytope edge direction (edge 5-7, normals 92.4 deg)  h0 = 1.0e-03; A'(u;w)+A'(u;-w) for 3 w: -2.55e+00, -1.51e+00, -2.35e+00
+  largest |sum| at circle points: 3.5e-08;  smallest -sum at edge directions: 0.014
+  (the kink at an edge direction shrinks with the angle between the outer normals of the two facets at the edge)
+
+Part 2. Distance from the edge directions to the circle samples of polytope3d_check.py, t = (k + 1/2) 2 pi / M.
+  cube        24 edge directions, largest distance to the nearest sample: M = 20000: 1.571e-04 rad (pi/M = 1.571e-04); M = 50000: 6.283e-05 rad (pi/M = 6.283e-05); M = 200000: 1.571e-05 rad (pi/M = 1.571e-05)
+  octahedron  24 edge directions, largest distance to the nearest sample: M = 20000: 1.571e-04 rad (pi/M = 1.571e-04); M = 50000: 6.283e-05 rad (pi/M = 6.283e-05); M = 200000: 1.571e-05 rad (pi/M = 1.571e-05)
+
+Part 3. Psi(IK)/Psi(B) as in polytope3d_check.py (Fibonacci points and circle samples), and with the exact edge
+  directions added.
+  N =  50000, cube      : as in polytope3d_check.py 0.8062352; with the edge directions 0.8061905; difference 4.5e-05
+  N =  50000, octahedron: as in polytope3d_check.py 0.7290826; with the edge directions 0.7289710; difference 1.1e-04
+  N = 200000, cube      : as in polytope3d_check.py 0.8062302; with the edge directions 0.8062124; difference 1.8e-05
+  N = 200000, octahedron: as in polytope3d_check.py 0.7290405; with the edge directions 0.7289959; difference 4.5e-05
