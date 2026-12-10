@@ -1,4 +1,13 @@
-## Version 7, revision 1 (coordinator, 2026-12-10 22:13 UTC) — awaiting confirmation by both auditors
+## Version 7: FINAL (2026-12-10 22:20 UTC) — both v7 auditors confirmed revision 1 (PASS, PASS)
+
+Audit 1 confirmation (`AUDIT_paper_1_v7.md`): PASS — fixes 1, 3 verbatim, fix 2 in the other auditor's equivalent four-pair form (consistent with the seventh-pass
+verdict); the added sign argument and the new §15 wording checked; rebuilt PDF identical to `main.pdf`; non-blocking remark: IP* and T* stay unmarked since their
+proofs need only endpoints of the blind's kind and the blind proved both. Audit 2 confirmation (`AUDIT_paper_2_v7.md`): PASS — R1-alt, R2 (four pairs), O2–O7 verbatim;
+the 15 replacements reproduce `main.tex` exactly; rebuilt PDF identical. Optional C1, C2 (a † before two citations of marked statements in §15) not adopted: the cited
+statements are marked where they are stated, as for the other citations in §15. Final files: `main.tex` md5 `dba85253df4256a2d16c12f68c498253`, `main.pdf` md5
+`0786e93f6478e2487e9b0a417ccc0cbf`, 86 pages. Title unchanged.
+
+## Version 7, revision 1 (coordinator, 2026-12-10 22:13 UTC) (confirmed)
 
 Both v7 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v7.md`, md5 8b850869fad34bb92a25702ab0e85924: fixes 1–3, optional 1–10; audit 2
 `AUDIT_paper_2_v7.md`, md5 560629e3126699e1977afe18fbd64e27: R1 (or R1-alt), R2 (four pairs), optional O1–O8); no mathematical error. Revision 1 = 15 exact

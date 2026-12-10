@@ -1,0 +1,59 @@
+1. md5
+  revised main.tex dba85253df4256a2d16c12f68c498253 (expected dba85253df4256a2d16c12f68c498253): True
+  pre-revision main.tex (cc260dd5) 041ab09f85a27e5f0003c655647b28a2 (expected 041ab09f85a27e5f0003c655647b28a2): True
+
+2. Reconstruction from the 15 replacements
+  (1)   mine R1-alt        Old x1 at application (line 481), New x1 in revised file: OK
+  (2)   mine R2(a)         Old x1 at application (line 501), New x1 in revised file: OK
+  (3)   mine R2(b)         Old x1 at application (line 582), New x1 in revised file: OK
+  (4)   mine R2(c)         Old x1 at application (line 582), New x1 in revised file: OK
+  (5)   mine R2(d)         Old x1 at application (line 582), New x1 in revised file: OK
+  (6)   mine O2            Old x1 at application (line 2787), New x1 in revised file: OK
+  (7)   other, line 121    Old x1 at application (line 121), New x1 in revised file: OK
+  (8)   other, line 582    Old x1 at application (line 582), New x1 in revised file: OK
+  (9)   mine O7            Old x1 at application (line 2791), New x1 in revised file: OK
+  (10)  other, line 2791   Old x1 at application (line 2791), New x1 in revised file: OK
+  (11)  other, line 2847   Old x1 at application (line 2847), New x1 in revised file: OK
+  (12)  mine O3            Old x1 at application (line 315), New x1 in revised file: OK
+  (13)  mine O4            Old x1 at application (line 2721), New x1 in revised file: OK
+  (14)  mine O5            Old x1 at application (line 547), New x1 in revised file: OK
+  (15)  mine O6            Old x1 at application (line 2773), New x1 in revised file: OK
+  all pairs: OK; result equals the revised main.tex byte for byte: True
+  lines: 3046 before, 3046 after; changed lines (11): [121, 315, 481, 501, 547, 582, 2721, 2773, 2787, 2791, 2847]
+
+3. References added by the revision
+  (2)   \ref{prop:WI} at line 501: cited statement marked: no; marker before the citation: True
+  (5)   \ref{cor:ACs} at line 582: cited statement marked: no; marker before the citation: False
+  (5)   \ref{prop:FE} at line 582: cited statement marked: no; marker before the citation: False
+  (5)   \ref{prop:WI} at line 582: cited statement marked: no; marker before the citation: False
+  (5)   \ref{prop:WI} at line 582: cited statement marked: no; marker before the citation: False
+  (5)   \ref{subsec:seventhresults} at line 582: cited statement marked: no; marker before the citation: False
+  (8)   \ref{lem:defect} at line 582: cited statement marked: yes (line 2639); marker before the citation: False
+  (11)  \ref{rem:FEfield} at line 2847: cited statement marked: yes (line 2698); marker before the citation: False
+  (12)  \ref{subsec:problems} at line 315: cited statement marked: no; marker before the citation: False
+  Section 15, citations of marked statements with no marker before them in the same sentence:
+    pre-revision: 2810 thm:Xp, 2810 cor:Xpp, 2810 prop:FAT, 2816 lem:Asecond, 2828 thm:IA, 2853 thm:IA, 2939 thm:IA
+    revised:      2810 thm:Xp, 2810 cor:Xpp, 2810 prop:FAT, 2816 lem:Asecond, 2828 thm:IA, 2847 rem:FEfield, 2853 thm:IA, 2939 thm:IA
+
+4. Added text
+  capitalized words in the New strings: ACs, Corollaries, Corollary, FE, FEfield, Hence, IPs, In, Lemma, Let, Ms, Proposition, Remark, Sections, So, The, Theorem, Theorems, Ts, Vs, WI, Without
+  'http' or 'www' in the New strings: 0
+  acknowledgment line: line 2946, unchanged: True, occurrences in the revised main.tex: 1
+
+5. Build of the revised main.tex (four pdflatex passes)
+  directory /tmp/audit2_v7_rev1_revised_8_aj8b8l, pdflatex exit codes [0, 0, 0, 0]
+  errors=0 warnings=0 undefined=0 over/underfull=0 '??'=0
+  main.aux and main.out unchanged by the fourth pass: True
+  pages=86 Author='Curated by Paata Ivanisvili' Creator='' Producer=''
+  pdf md5 0786e93f6478e2487e9b0a417ccc0cbf, committed main.pdf 0786e93f6478e2487e9b0a417ccc0cbf (expected 0786e93f6478e2487e9b0a417ccc0cbf): IDENTICAL
+
+6. Optional pairs of the confirmation
+  C1 (line 2847)  Old x1 (line 2847), New x0
+  C2 (line 2816)  Old x1 (line 2816), New x0
+  Section 15 with C1 and C2, citations of marked statements with no marker before them: 2810 thm:Xp, 2810 cor:Xpp, 2810 prop:FAT, 2828 thm:IA, 2853 thm:IA, 2939 thm:IA
+  build of the revised main.tex with C1 and C2 (four pdflatex passes)
+  directory /tmp/audit2_v7_rev1_C1C2_2faahvnd, pdflatex exit codes [0, 0, 0, 0]
+  errors=0 warnings=0 undefined=0 over/underfull=0 '??'=0
+  main.aux and main.out unchanged by the fourth pass: True
+  pages=86 Author='Curated by Paata Ivanisvili' Creator='' Producer=''
+  pdf md5 688f853594c6e7d4ced9436946c7d54a

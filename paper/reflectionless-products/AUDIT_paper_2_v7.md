@@ -539,3 +539,113 @@ All three are applied:
 5. Remark 14.27 is accurate apart from its first sentence (O2). The §1.12 description of what the blind reconstruction was given is
    accurate.
 6. All numbers in item (r) and Remark 14.28 were verified (§8 above).
+
+## Confirmation of revision 1
+
+**What was checked**
+
+- Revision 1 is commit `8c376f5e`: `main.tex` md5 `dba85253df4256a2d16c12f68c498253`, `main.pdf` md5
+  `0786e93f6478e2487e9b0a417ccc0cbf` (86 pages). The working tree is identical to this commit for both files.
+- It was checked against the pre-revision source, commit `cc260dd5` (`main.tex` md5 `041ab09f85a27e5f0003c655647b28a2`, the file
+  audited above), and against the list in the top section of `STATUS.md` ("Version 7, revision 1"; file md5
+  `ec1e9501fa9cb300833972b2caab097b`).
+- Script: `code_audit2_v7/check_rev1.py` (md5 `201404d83bdc860417ba8a8259339886`), with output
+  `code_audit2_v7/check_rev1_output.txt` (md5 `0d79bab40c70ff67d3a47793b336f433`; deterministic apart from the names of the
+  temporary directories; about 10 s). It imports my pairs unchanged from `check_fixes.py`.
+- The other auditor's report was not opened. No git write command was run. Only this section and the two files above were added.
+
+**Verdict: PASS**
+
+The revision consists of exactly the 15 replacements listed in `STATUS.md`. My fixes are applied verbatim, none of the 15 changes
+introduces an error or overclaim, and the build is clean. One optional consistency fix, C1 below, concerns the marker on a citation
+added by the revision. C2 is an older item of the same kind.
+
+### (a) My fixes are applied correctly
+
+- R1 is applied in its one-edit form R1-alt (line 481), and R2(a)–(d) (lines 501 and 582) are applied verbatim. So are the optional
+  O2 (line 2787), O3 (line 315), O4 (line 2721), O5 (line 547), O6 (line 2773) and O7 (line 2791).
+- For each of these eleven pairs, the Old string occurs exactly once in the pre-revision source when it is applied, and the New
+  string occurs exactly once in the revised `main.tex` (`check_rev1_output.txt`, part 2).
+- With R1-alt, R1(a), R1(b) and O1 are not needed:
+  - Proposition WI (line 494), the † list (line 545) and Theorem T* (line 508) are all in §1.9, whose standing assumption now
+    includes $\nu\ne0$;
+  - Section 14 has the same standing assumption (line 2445);
+  - line 121, which restates WI in §1.2, now says "nonzero" (change (7) below);
+  - "$\nu\ne0$" in the second statement of V* (line 530) is now redundant, as expected.
+- O8 (the letter $S$) was not adopted. It was optional.
+- Each sentence reads correctly in context.
+  - At line 501, the new † sentence ends the paragraph after WI.
+  - At line 582, the three edits make the passage consistent: WI was confirmed by both checks for intervals whose endpoints have
+    finite upper density or are screened by a gap, and by the audit only in its stated generality, with a pointer to §1.9.
+
+### (b) None of the 15 changes introduces an error or overclaim
+
+- The revision changes 11 lines: 121, 315, 481, 501, 547, 582, 2721, 2773, 2787, 2791 and 2847.
+- Applying the 15 replacements of `STATUS.md`, in its numbering, to the pre-revision source reproduces the revised `main.tex` byte
+  for byte (part 2). So there are no other changes.
+- My eleven pairs are justified in the audit above (R1, R2, O2–O7).
+
+The other auditor's four changes were each checked:
+
+- **(7) Line 121.** The new text is "every nonzero $k$-reflectionless measure that is not a single atom satisfies an integrated form
+  of this identity … (Proposition WI); for a single atom such an identity holds trivially".
+  - The first part is WI as now stated.
+  - The second part is right. For $\nu=w\delta_p$, every point is admissible, since $k(0)=0$. If $p\notin\Omega$, both sides of
+    (eq:WIdentity) vanish. If $p\in\Omega$, the double integral in (eq:Gamma) vanishes and
+    $W^\Omega(p)=-w\,k(-p)\mathbf 1_{\{|p|>1\}}$. So $\Gamma_\Omega(g)=c\int_\Omega g\,d\nu$ with
+    $c=w\,k(p)\mathbf 1_{\{|p|>1\}}=W_\nu(p)$, the same constant for every window.
+  - This is what "Not adopted, correctly" above relied on. The sentence now says it explicitly, and it agrees with R1-alt.
+- **(8) Line 582.** "including the exact defect of Lemma 14.11" replaces "including the exact defect $\Theta g(0)$".
+  - The 126 cases include $(A,B)=(0,1)$ and $(2,1)$. For these, the defect $A^2\Theta g(0)$ of Lemma 14.11 is $0$ and
+    $4\Theta g(0)$.
+  - The new wording is right for all cases, and it agrees with O7 in Remark 14.28(a).
+  - Lemma 14.11 carries †, but this citation needs no marker. It is in §1.12, which records what each check did, and it describes a
+    numerical test. The same sentence already cited Lemmas 14.5 and 14.11 without a marker.
+- **(10) Line 2791.** "$g=1$, and in some cases also $g(t)=t$ and $g(t)=t^2$ (item~(r))" replaces "$g\in\{1,t,t^2\}$".
+  - This matches item (r) (line 2942) and the stored output read in §8 above.
+  - $g=1$ is used on all six windows, for five pairs $(A,B)$ and three values of $\beta$ (90 cases).
+  - $g=t$ and $g=t^2$ are used on the first, second and fourth windows for $(A,B)\in\{(1,0),(1,1)\}$ (36 cases), so there are 126
+    cases in all.
+  - The old wording suggested all three functions in every case.
+- **(11) Line 2847.** "the field is known to be constant $\nu$-almost everywhere only off $A'$ (Remark 14.17), but" replaces "the
+  field need not be constant $\nu$-almost everywhere, but".
+  - The old wording suggested a known failure, which the paper does not have.
+  - The new wording states exactly Remark 14.17: $W_\nu=c$ $\nu$-almost everywhere on $\mathbb R\setminus A'$. It agrees with line
+    545 ("can fail only on $A'$") and with (H1-loc). The content is right.
+  - Remark 14.17 carries † (line 2698), but the new citation has no marker, while the same sentence writes "\onepass\ Remark 14.21".
+  - I do not count this as an overclaim, for two reasons:
+    - the cited remark carries † where it is stated;
+    - Section 15 already cited marked statements without a marker at seven places before the revision (part 3).
+  - Two of those seven places mix a marked and an unmarked citation within one sentence, as here:
+    - at line 2810, Proposition 12.5 has no marker and Proposition 12.6 has one;
+    - at line 2828, Theorem 11.21 has no marker and Corollaries X″ and 14.20 have one.
+  - The other five are at line 2810 (Theorem X′ and Corollary X″), line 2816 (Lemma 14.26), and lines 2853 and 2939 (Theorem 11.21).
+  - Correction to §4 above, on "lines 2847, 2853 and 2871 carry … the † markers correctly":
+    - that statement covers the markers present;
+    - line 2853 also cites † Theorem 11.21 without a marker, as it did in version 6;
+    - the unmarked citation of † Lemma 14.26 at line 2816, in a passage added in version 7, should have been an optional item there.
+
+Optional, for consistency with the rest of the sentence and with the rule at line 584. Each Old occurs exactly once in the revised
+`main.tex`. With both applied, the build is equally clean: 0 errors, 0 warnings, 0 boxes, 86 pages (part 6).
+
+- C1 (from revision 1):
+  - Old (line 2847): `only off $A'$ (Remark~\ref{rem:FEfield}), but`
+  - New: `only off $A'$ (\onepass\ Remark~\ref{rem:FEfield}), but`
+- C2 (older, not from revision 1):
+  - Old (line 2816): `by Lemma~\ref{lem:Asecond}, the two forms are equivalent`
+  - New: `by \onepass\ Lemma~\ref{lem:Asecond}, the two forms are equivalent`
+
+Formalities of the added text:
+
+- It contains no company, AI or product names and no URLs. Part 4 lists the capitalized words of all New strings.
+- The acknowledgment line (line 2946) is unchanged and occurs once.
+- The author line is unchanged.
+
+### (c) The build is clean
+
+- Four pdflatex passes were run in the fresh directory `/tmp/audit2_v7_rev1_revised_8_aj8b8l`, with
+  `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1`. All four passes exited with code 0.
+- 0 errors, 0 LaTeX, package or pdfTeX warnings, 0 undefined references or citations, and 0 overfull or underfull boxes.
+- No "??" appears in the pdftotext output. The PDF has 86 pages, and `main.aux` and `main.out` were unchanged by the fourth pass.
+- The rebuilt PDF has md5 `0786e93f6478e2487e9b0a417ccc0cbf`, identical to the committed `main.pdf`.
+- pdfinfo shows Author 'Curated by Paata Ivanisvili', with Creator and Producer empty.

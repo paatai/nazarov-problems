@@ -321,3 +321,64 @@ The code files are byte-identical to the copies in the records. The numbers quot
 - 200 trials with maximum ratio 0.0333, quoted as 0.033.
 
 The owner directive was respected: no constants were pursued, and no computation beyond these reruns was made.
+
+## Confirmation of revision 1
+
+**Checked.** Commit 8c376f5e:
+- `main.tex` md5 `dba85253df4256a2d16c12f68c498253`. It still has 3045 lines: the 15 replacements are made in place on 11 lines, so the
+  line numbers above remain valid.
+- `main.pdf` md5 `0786e93f6478e2487e9b0a417ccc0cbf`.
+- `STATUS.md` (md5 `ec1e9501fa9cb300833972b2caab097b`), top section "Version 7, revision 1".
+
+I read `git diff cc260dd5 8c376f5e -- paper/reflectionless-products/main.tex` in full. The other auditor's report and folder were not
+opened.
+
+**Verdict: PASS.**
+
+**(a) Required fixes.**
+- Fix 1 is applied verbatim (line 481).
+- Fix 2 is replaced by an equivalent version. §1.12 (line 582) now says three things:
+  - the reconstruction proved the window identity "in its own form, for intervals whose endpoints have finite upper density or are
+    screened by a gap";
+  - "Proposition WI for these intervals" was confirmed by both checks;
+  - in its stated generality, Proposition WI was checked by the audit only.
+
+  Line 501 adds the matching † sentence. This is the alternative that §3 above calls also correct (marking the general form with †), and
+  it agrees with the coordinator's seventh-pass verdict. I checked every mention of Proposition WI: no other passage claims both checks
+  for it without this qualification.
+- Fix 3 is applied verbatim (line 2787).
+
+**(b) The 15 changes.** I read each one in context. None introduces an error or overclaim.
+- Line 121 is correct. For a single atom wδ_p the identity holds with c = W_ν(p) (hostile G, O1).
+- Line 315 is correct. (H1) restricts the self-similar measures to which the proof applies (Lemma `selfsim`(b)). Whether a
+  k-reflectionless measure can fail (H1) is open: see line 547 and §15.1. Corollary 14.24 settles only the case where the atoms accumulate
+  only at 0.
+- Lines 481, 501, 582 (the three edits on the window identity) and 2787: see (a).
+- Line 547 ("that assume (H1)") is correct.
+- Line 582 ("the exact defect of Lemma 14.11") and line 2791 ("$A^2\Theta g(0)$", and "$g=1$, and in some cases also $g(t)=t$ and
+  $g(t)=t^2$ (item~(r))") agree with the stored output. For (A,B) = (2,1) the printed defect is 4Θ, and 126 = 3·(30 + 12).
+- Line 2721 ("a translate of") is correct: (H1) and the reflectionless property are invariant under translation.
+- Line 2773: the added justification is correct. Since g = min(· − p, s) > 0 on (p,b] and C(s) ≥ 0, either ∫_Ω g dν > 0 and
+  c ≥ W^Ω(b), or ν((p,b]) = 0 and both sides vanish.
+- Line 2847 is correct by † Remark 14.17 (W_ν = c ν-almost everywhere off A′).
+
+Non-blocking remark (no change needed). Now that WI is † in its stated generality, note that the proofs of Theorems IP* and T* given
+here use WI on windows with merely admissible endpoints: through Lemma 14.7 for IP*, and for y ↓ b in T*(i). Both proofs need WI only
+for endpoints that can be chosen with finite upper density or in a gap. Both theorems were also proved independently by the blind
+reconstruction. So leaving them unmarked, as §1.12 does, is consistent; this is the point of optional suggestion 10.
+
+**(c) Clean build.** Four pdflatex passes in the fresh directory `/tmp/audit1_v7_rev1_build_1796941142`, with
+`SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1`:
+- 0 errors.
+- 0 LaTeX, package or pdfTeX warnings. The only log line containing "warning" is the `infwarerr` banner; the lines containing "rerun"
+  are the `rerunfilecheck` banner and an Info line.
+- 0 overfull or underfull boxes.
+- No undefined references or citations, and no "??" in the log or in the pdftotext output.
+- The log reports "Output written on main.pdf (86 pages, 1092591 bytes)".
+- The md5 of the rebuilt PDF is `0786e93f6478e2487e9b0a417ccc0cbf`, identical to the committed PDF.
+- pdfinfo reports Author "Curated by Paata Ivanisvili", empty Creator and Producer, and CreationDate and ModDate 2026-12-09 04:40:00 UTC.
+- The author line and the acknowledgment sentence are unchanged; the sentence occurs once (line 2946).
+
+Erratum to §3: the sentence cited there as "line 500" ("We follow the write-up of the seventh pass; …") is on line 501.
+
+No git write command was run.
