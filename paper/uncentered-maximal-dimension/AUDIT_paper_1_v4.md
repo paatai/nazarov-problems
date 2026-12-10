@@ -366,3 +366,31 @@ In total, 17 lines changed, and the file still has 1070 lines.
 - 32 pages.
 
 Its pdftotext output (176,948 characters) is identical to that of the working-tree `main.pdf`. pdfinfo Title, Author ("Curated by Paata Ivanisvili") and Pages agree.
+
+## Confirmation of revision 2
+
+**Verdict: PASS.**
+
+Checked files:
+
+- `main.tex`, md5 `421f239b68ff08be1600b5727804b26c`. It is identical to commit `a5faad62`.
+- Working-tree `main.pdf`, md5 `d4542fce2e09b3e8b628a1c97562e606`, 32 pages.
+- The comparison base is revision 1, commit `43a7709c` (md5 `64708b39…`).
+
+Script: `code_audit1_v4/confirm_rev2.py`. Its output, `confirm_rev2_out.txt`, ends in `ALL OK`. I ran no git write command.
+
+**The change is correct.** In my R6 sentence after Theorem H, "for fixed \(\lambda<1\)" now reads "for fixed \(\lambda\in(0,1)\)".
+
+- The paper defines \(\lambda S\) for \(\lambda\in[0,1]\) (Section 1.1), so "\(\lambda<1\)" included \(\lambda=0\).
+- At \(\lambda=0\) the question is not open for balls. By Section 1.2, \(\varepsilon^*_{\mathrm{ball}}(n,p,0)=0\) for \(p>\frac n{n-2}\). For any fixed \(p>1\) this holds for all large \(n\), so no bound independent of \(n\) exists at \(\lambda=0\).
+- The new wording agrees with open problem 5 ("For fixed \(\lambda\in(0,1)\) and \(p\ge1+\lambda\)").
+
+**Nothing else changed.** `git diff 43a7709c a5faad62` touches one line of `main.tex`. The Old string occurs exactly once in revision 1, the New string exactly once in revision 2, and revision 1 with this single replacement equals revision 2 byte for byte.
+
+**Build.** A fresh `/tmp/umd-audit1-v4-rev2-*` directory, with four pdflatex passes, all exiting 0:
+
+- 0 errors, 0 warnings, 0 undefined references or citations, 0 overfull or underfull boxes;
+- no `??`;
+- 32 pages.
+
+Its pdftotext output (176,953 characters) is identical to that of the working-tree `main.pdf`, and contains "for fixed λ ∈ (0, 1) and p ≥ 1 + λ is open". pdfinfo Title, Author and Pages agree.

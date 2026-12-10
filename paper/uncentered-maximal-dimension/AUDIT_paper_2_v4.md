@@ -362,3 +362,19 @@ for fixed $\lambda<1$ and $p\ge1+\lambda$ is open
 for fixed $\lambda\in(0,1)$ and $p\ge1+\lambda$ is open
 ```
 With C1 applied, revision 1 passes. To reproduce: `python3 -B code_audit2_v4/confirm_rev1.py`.
+
+## Confirmation of revision 2
+
+**Verdict: PASS.**
+
+Checked: revision 2 at commit `a5faad62`, with `main.tex` md5 `421f239b68ff08be1600b5727804b26c` (the same in the working tree)
+and working-tree `main.pdf` md5 `d4542fce2e09b3e8b628a1c97562e606`.
+
+- **The change.** `git diff 43a7709c a5faad62` changes one line of `main.tex` and nothing in `code/`. The word diff is the single
+  token `$\lambda<1$` → `$\lambda\in(0,1)$`. Applying C1 to the revision-1 `main.tex` reproduces the new `main.tex` byte for byte;
+  the Old string occurred exactly once.
+- **Fresh build.** Four pdflatex passes in a new `/tmp` directory all exit with code 0. The log has 0 errors, 0 warnings,
+  0 undefined references and 0 overfull or underfull boxes. The PDF has 32 pages and no "??". Its pdftotext output is identical to
+  that of the working-tree `main.pdf`, which also has 32 pages, and the corrected sentence appears once. The author line is unchanged.
+
+With revision 2, all of this audit's required fixes (R1 in substance, R2–R14, C1) are in place.

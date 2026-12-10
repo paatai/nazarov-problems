@@ -1,4 +1,10 @@
-## Version 4, revision 2 (coordinator, 2026-12-10 16:26 UTC) — awaiting confirmation by both v4 auditors
+## Version 4: FINAL (2026-12-10 16:28 UTC) — both v4 auditors confirmed revision 2 (PASS, PASS)
+
+Audit 1 and audit 2 confirmations of revision 2: PASS — the only change from revision 1 is C1 ('λ ∈ (0,1)'); revision 1 plus C1 reproduces `main.tex` byte for byte;
+fresh builds clean (32 pages). Final files: `main.tex` md5 `421f239b68ff08be1600b5727804b26c`, `main.pdf` md5 `d4542fce2e09b3e8b628a1c97562e606`, 32 pages. Title:
+'Lower bounds for uncentered maximal functions: dimension-free bounds for every p and fractional covers touching the boundary'.
+
+## Version 4, revision 2 (coordinator, 2026-12-10 16:26 UTC) (confirmed)
 
 Revision 1 confirmations: audit 1 PASS; audit 2 FAIL on one wording point (C1): 'for fixed $\lambda<1$ and $p\ge1+\lambda$ is open' → 'for fixed $\lambda\in(0,1)$ and
 $p\ge1+\lambda$ is open' (λ = 0 is not open for balls, §1.2; open problem 5 says λ ∈ (0,1)). `main.tex` md5 `421f239b68ff08be1600b5727804b26c`; `main.pdf` md5 `d4542fce2e09b3e8b628a1c97562e606`, 32 pages; clean build.
