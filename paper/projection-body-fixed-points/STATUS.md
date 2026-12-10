@@ -1,5 +1,157 @@
 # STATUS — paper/projection-body-fixed-points
 
+## Version 4
+
+Status: **VERSION 4, written 2026-12-10 (about 10:45–11:15 UTC), not yet audited.** Paper 94, version 4, written in place from
+version 3, revision 1 (FINAL; `main.tex` md5 `28b91cb2a5aebe3754bcf66411d88e6a`, `main.pdf` md5 `4c2dce5598d5d70d3ea793fcdf4c75f0`, 36 pp.).
+
+- `main.tex` md5 `8b0cb4fc50dec7c4229cfa01ec3283b7` (1456 lines, 224593 bytes); `main.pdf` md5 `172561e8199bc96abe229abe0558f559`
+  (692846 bytes), **40 pages**.
+- Title and pdftitle: **"Fixed points of the projection body operator in R3: finitely many atoms, bodies of revolution and a scalar
+  equation"** (version 3: "…: prisms, mixed configurations, bodies of revolution and a scalar equation"). The main new result is the
+  classification of the solutions of (FP) with finitely many atoms, so "finitely many atoms" replaces "prisms, mixed configurations".
+- Build: four pdflatex passes in the fresh directory `/tmp/pbfp_v4_final_111141`, only `main.pdf` copied back: 0 errors, 0 LaTeX or
+  package warnings, 0 overfull boxes, 3 cosmetic underfull `\vbox` messages (badness 10000 while `\output` is active, on pages 5, 6
+  and 38; version 3 had 2), no undefined references or citations, no "??" in the PDF text. PDF Title as above, Author
+  "Curated by Paata Ivanisvili", Creator and Producer empty.
+- Not committed: no git write command was run. Not edited: anything under `targets/`, the audit files `AUDIT_paper_*.md` and the audit
+  code folders `code_audit*/`. Drafts of `main.tex` were kept outside the repo in `/tmp/pbfp_v4_drafts/`.
+- Formalities: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (line 63) and `pdfauthor={Curated by Paata Ivanisvili}` (line 6)
+  unchanged; the acknowledgment is exactly "This work was done with Grok Bot and Cursor agents." and occurs once (line 1384). A
+  case-insensitive search of `main.tex` finds no other company, product or tool names (in particular no name of the polynomial
+  library used by the second expansion of `hf_verify.py`; §9 says "an independent library for multivariate integer polynomials"), no
+  e-mail addresses, affiliations or URLs. No new citation.
+
+### Sources (all under `targets/projection-body-fixed-points/`; md5 at the time of writing)
+
+| file | md5 | used for |
+|---|---|---|
+| `constructor_F.md` | `e92d159f14aedabece7f7dca7cfbe405` (the md5 audited by the hostile audit) | §1 (θ free, grading, normalization), §2 locality, §3 orbits, §4 affine law, §5 Theorem 5.3 and the exclusion, §6 Lemma M, §7 the (𝒫₅) free and per-n certificates |
+| `audit_hostile_F.md` | `de795301c0fafcc09ccb160c7a1c901b` | required changes (orbit convention, bounds 4/3/6, eq. (4.19) and term-by-term homogeneity, Lemma 4.17/Prop. 4.18 cited directly, the N ≤ 9 limit of the constructor's verifier), wording fixes m1–m7, scope, what was verified |
+| `blind_reconstruction_F.md` | `eb8e831f5ff366bab8b129d171ee84fe` | disclosure (claims summary of about fifteen lines seen, no proofs), per-family index table, N₁ = max(k,2) finite check, B_M = 0 for all 3054 patterns, n_k, total degrees, the 53 negatives of the other orbit reading, scope |
+| `AUDIT.md` | `8435336e584c8298138cdd8ec62217aa` | section on the sixth pass and the coordinator's verdict: attribution and scope |
+| `../ROLES.md` | `19bba85be9265b89591eacf5ef1875fc` | writing rules |
+| `code_F/` | certificates: see the code table (identical md5s) | `cert_uniform.json`, `cert_P5_free_homog.json`, `cert_P5_orbit.json` … `cert_P9_orbit.json` |
+| `code_hostile_F/` | modules: see the code table; stored outputs `hf_uniform_output.txt` `a8e24b54f9eae1c30d6d5aa1a3ef74d7`, `hf_verify_output.txt` `645b74b8e0a9ce8f0913130db32a9366` | `hf_poly.py`, `hf_system.py`, `hf_verify.py`, `hf_uniform.py`; the stored outputs were compared with the reruns |
+| `code_blind_F/` | — | logs read for comparison only; nothing copied |
+
+Not included: the constructor's `verify_F.py` (variable names restrict it to N ≤ 9) and `check_uniform.py` (asserts the product bound
+7, not 6); `cert_P5_free.json` (the masses-1 form of the free certificate; the homogeneous form is the one stated in Remark 4.43(b));
+the constructor's linear programs on further (𝒫₅) slices (its §1.3), which are superseded and not used.
+
+### Changes from version 3 (by section; new numbers)
+
+- Preamble: pdftitle; `\newtheorem*{lemmaM}` removed. Title as above.
+- Abstract: rewritten. (FP) with finitely many atoms ⇒ strictly convex or a linear image of a prism; the main step excludes the
+  near-pencils with n ≥ 3 atoms, even for (P2); 5n−3 equations in 6n−2 positive unknowns; one certificate for all n (143
+  representatives summed over the permutations of the n−1 collinear atoms, coefficients independent of n); locality and symmetry
+  reduce all n to finitely many expansions.
+- Theorem A: case (iii) dropped; two alternatives (i) strictly convex, (ii) a linear image of a prism. Theorem A′ (`thmH`): one
+  statement, "for every n ≥ 3 no zonoid of type (𝒫_n) satisfies Π²K = cK", with a description of the near-pencil. The scope
+  paragraphs after Theorem A′ rewritten: Theorem 4.4 reduces to three configurations; Theorem 4.10/Corollary 4.11 exclude one atom
+  and (𝒞_n), Theorem A′ excludes (𝒫_n); the classification is for (FP) only, for (P2) alone only exclusions; then a description of the
+  certificate (θ as variables, Lemma 4.35, Theorem 4.40, Lemmas 4.36, 4.39, Pólya/Handelman/Stengle, the version-3 certificates kept).
+- Credits: version-2 and version-3 paragraphs reworded where they referred to case (iii), Theorem A′(i)/(ii), the removed lemma and
+  proposition (now Remark 4.43(e)); new paragraphs **"Results added in version 4"** (what the sixth write-up did; its slice LPs
+  superseded and unused; the blind's disclosure; what both passes verified, what only the hostile audit verified, what only the blind
+  reconstruction found; no fatal, serious or moderate error; the required changes) and **"Novelty of the results added in version 4"**
+  (Theorem A′ for n ≥ 5, Corollary 4.42, Theorem A in its present form and Theorem 4.40 new as far as we can tell; Weil classifies
+  polytopes only; the method is classical and its uniformity elementary; Lemma 4.35 contains Lemma 4.30). Markers paragraph kept.
+- Organization paragraph: §4.10 described. Remark 4.5 last sentence, the sentence after Proposition 4.13 (superseded by Theorem 4.41,
+  kept because it uses the face comparison only) and Remark 4.34(c) updated.
+- **§4.10 new** "Type (𝒫_n) for every n: a uniform certificate" (replaces version 3's §4.10 on (𝒫₅), Lemma 4.36 = normal form
+  and Proposition 4.37 = slices): introduction; Notation (labels, own index I(r), I(M), patterns, S_N action, πP_r = P_{πr});
+  **Lemma 4.35** (normalization: weights in Z²×Z^N, homogeneity of every residual, masses 1 with t_lm = s_l s_m θ_lm; proof term by
+  term); **Lemma 4.36** (locality: (i) setting index-N variables to 0 gives the (N−1)-system, (ii) coefficient stability,
+  (iii) |I(M) ∪ I(r)| ≤ 4; proofs); **Definition 4.37** (entries, J_ε, O_N(ε) = each distinct S_N image once, (4.38)) with the
+  sentence on the other reading (53 negative coefficients, smallest −6144, †); **Lemma 4.39** (dependence on N: A_M + (N−k)B_M);
+  **Theorem 4.40** (the uniform certificate: 143 entries, per-type counts, degrees, |c| ≤ 1920, |J_ε| ≤ 3 and ≤ 2 for At₀, D₀;
+  Q^(N) ≠ 0 nonnegative, coefficients depend on the pattern only, in [8, 12288], total degree 2–6, ≤ 6 indices, the count
+  Σ C(N,k) n_k with n = (3, 73, 332, 822, 1059, 630, 135), closed diffuse multipliers λ_D0 = −12A₀, λ_Dl = −12A_l − 24α_l; proof
+  via the product bound 6 and Q^(2), …, Q^(7)); **Theorem 4.41** (no convex body of type (𝒫_n), n ≥ 3, satisfies (P2); proof cites
+  Lemma 4.17, Proposition 4.18, (4.15), (4.19) for κ₀, κ_l > 0, Lemma 4.35); **Corollary 4.42 (Lemma M)** (n ≥ 5; case (iii) of Theorem 4.4 does not
+  occur; classification for (FP)); a paragraph on scope; **Remark 4.43** (a) one-sided use of (D₀), (D_l), the (L^p_l) multipliers
+  negative (†); (b) the free (𝒫₅) certificate; (c) the per-n certificates n = 5, …, 9 (†); (d) new proofs for n = 3, 4; (e) the
+  version-3 slice material (normal form Θ(u) and five slice certificates), superseded, kept as cross-checks, with its proof paragraph.
+- §4.11 "Proof of Theorems A and A′": Corollary 4.42 excludes case (iii); n = 1 also by Theorem B; the alternatives are exclusive;
+  Theorem A′ is Theorem 4.41.
+- §8: the Lemma M environment and its discussion replaced by a paragraph "Finitely many atoms" (Lemma M is now Corollary 4.42; open:
+  the strictly convex case and the (P2) statement); "The converse" refers to Theorem A.
+- §9: first paragraph (which expansions enter proofs); version-3 paragraph "(the fourth to sixth items below)"; new version-4
+  paragraph (what was added, why the constructor's verifier is not included, the reruns, the bounds asserted, the one-line change);
+  three new items (`cert_uniform.json` + `hf_*` modules; the six certificates; `writer_checks_v4.py` + `run_v4.sh`); references in
+  the version-3 items moved from the removed lemma and proposition to Remark 4.43(e).
+- Numbering: everything up to Remark 4.34 keeps its number; §4.10 now runs 4.35–4.43; later sections unchanged.
+
+### Code added in version 4 (`code/`; all files < 1 MB)
+
+| file | md5 | bytes | origin |
+|---|---|---|---|
+| `cert_uniform.json` | `cbe3401f000f05277b04b347486b3adb` | 16807 | `code_F/`, unchanged |
+| `cert_P5_free_homog.json` | `85e709d40ef2ef1285f539cf8e352611` | 255939 | `code_F/`, unchanged |
+| `cert_P5_orbit.json` | `d1087eafb227d128aae2a4a4666d98e5` | 32592 | `code_F/`, unchanged |
+| `cert_P6_orbit.json` | `49eccd536ed0d82a1a2b355fa4987f59` | 40881 | `code_F/`, unchanged |
+| `cert_P7_orbit.json` | `a4c4141091b43302bf06e3dd5aa227b7` | 45970 | `code_F/`, unchanged |
+| `cert_P8_orbit.json` | `2de43f3330227edc864d539a51bd8157` | 46370 | `code_F/`, unchanged |
+| `cert_P9_orbit.json` | `012aeb090a7980375bdc7213f57167fe` | 36731 | `code_F/`, unchanged |
+| `hf_poly.py` | `e02d808c363ae6b29933d7daf3ebf499` | 2889 | `code_hostile_F/`, unchanged |
+| `hf_system.py` | `df90e66ac0ff31033c68927b062ac9e5` | 7937 | `code_hostile_F/`, unchanged |
+| `hf_verify.py` | `bfc8071e4a8bd2f77f12d9090893743f` | 7469 | `code_hostile_F/`, unchanged |
+| `hf_uniform.py` | `b68d43c88eac5323b3c2560f9e18e4d6` | 11785 | `code_hostile_F/` (md5 `94abb5e99d487b40fb872481e967c115`) with **one-line change**: line 14 `CERT = '../code_F/cert_uniform.json'` → `CERT = 'cert_uniform.json'` |
+| `writer_checks_v4.py` | `90ecd22ca7578ed69fbf7cc29f3a76a4` | 10835 | new (this writer) |
+| `run_v4.sh` | `251c77b6817913ec7b07fb72e9e28470` | 883 | new (this writer): driver, one thread, `timeout 900` per run |
+| `hf_verify_output.txt` | `4032c3f95a413eb9ef04139dc9a790c9` | 2972 | rerun output |
+| `hf_uniform_output.txt` | `0c8e8a01522b6437d41fa6dbbb0be66b` | 4727 | rerun output |
+| `writer_checks_v4_output.txt` | `9a9351f7fb98bc4e13e2c193c6648617` | 2873 | rerun output |
+
+`writer_checks_v4.py` checks the statements of §4.10 as printed: (1) the weights of Lemma 4.35, N = 2..6; (2) the list of Theorem
+4.40 (143 entries, per-type counts, degrees, |c| ≤ 1920, |J_ε| ≤ 3, ≤ 2 for At₀ and D₀); (3) the bound 4 with the own index at
+N = 11, the entry bounds, the product bound 6 at N = 10; (4) the orbit convention against counting every injective map (53
+negatives, minimum −6144 at N = 2); (5) for N = 2..9: Q^(N) ≠ 0 and ≥ 0, pattern-only coefficients, B_M = 0 for all 3054 patterns,
+range [8, 12288], n_k, the monomial count; (6) for N = 2..8 the closed forms of λ_D0, λ_Dl and the signs of the D and L^p multipliers.
+
+### Reruns (fresh directory `/tmp/pbfp_v4_run_105145`, `run_v4.sh`, one thread, limit 15 min each; all exit code 0)
+
+| run | time | result |
+|---|---|---|
+| `hf_verify.py cert_P5_free_homog.json` | 0.43 s | VERIFIED (independent); 2701 multiplier terms, Q 2208 monomials, coefficients 20..30720, degrees 8–12 |
+| `hf_verify.py cert_P5_orbit.json` | 0.63 s | VERIFIED (independent); 3728 terms, Q 7632 monomials |
+| `hf_verify.py cert_P6_orbit.json` | 1.32 s | VERIFIED (independent); 7828 terms, Q 13992 monomials |
+| `hf_verify.py cert_P7_orbit.json` | 1.9 s | VERIFIED (independent); 11806 terms, Q 13527 monomials |
+| `hf_verify.py cert_P8_orbit.json` | 6.2 s | VERIFIED (independent); 16186 terms, Q 55093 monomials |
+| `hf_verify.py cert_P9_orbit.json` | 6.91 s | VERIFIED (independent); 14345 terms, Q 63904 monomials |
+| `hf_uniform.py 10` | 58.54 s | ALL HOSTILE-F UNIFORM CHECKS PASS (locality N = 3..11; bound 4 at N = 10, 11; S₇, S₉ equivariance; grading and κ-forms N = 2..8; certificate N = 2..10, Q monomials 481 … 523813, coefficients in [8, 12288]; product bound 6; affine prediction at N = 9, 10) |
+| `writer_checks_v4.py` | 17.53 s | ALL WRITER CHECKS (VERSION 4) PASSED |
+
+The reruns agree with the hostile audit's stored outputs apart from timing lines and file paths (`hf_uniform_output.txt`), and line for
+line for the six certificates (`hf_verify_output.txt`; the stored file also covers `cert_P5_free.json`, not included here).
+
+### Items for the paper auditors
+
+1. The proofs of §4.10 as written here (new text, following both passes): Lemma 4.35 (term-by-term weights, the sign convention
+   ρ_l = 1/s_l), Lemma 4.36 — in particular the per-residual list in the proof of (iii) of where the most indices occur
+   (C_l, At₀ from A₀σ₀; At_l from s_lA₀η_l; L⁰_l, Lᵉ_l from S_l and t_lm s_m η_m; L^p_l from h₃ and s_mξ_m; D₀ from
+   t_mm′ s_m s_m′ η_m η_m′; D_l from σ_l²a_l, σ_lδ_lv_l, t_lm s_m² ζ_m), Lemma 4.39, and the proof of Theorem 4.40, which uses the
+   blind's finite check with N₁ = max(k, 2) (Q^(2), …, Q^(7)) rather than the hostile's two-point check at N = 7, 8.
+2. Statements in Theorem 4.40 checked by one pass and the writer's script, not marked (†) because they are read off the data:
+   |J_ε| ≤ 2 for At₀ and D₀ (blind table); total degree 2–6 (blind, N = 2..8; writer, N = 2..9); the numbers n_k and the count
+   (blind; writer); the closed forms of λ_D0, λ_Dl (hostile, N = 2..10; writer, N = 2..8; the proof derives them by hand from the
+   seven D-entries listed there). Check whether (†) should be added.
+3. One-pass items marked (†): the 53 negatives / −6144 of the other orbit reading (blind + writer); the L^p_l multipliers negative
+   (hostile + writer); the per-n certificates of Remark 4.43(c) (hostile); the version-3 marks kept in Remark 4.43(e).
+4. Theorem A′ is now a single statement for all n ≥ 3; Theorem A has two alternatives; check that no remaining sentence refers to a
+   case (iii) of Theorem A, to Theorem A′(i)/(ii), or to Lemma M as open (a search found none; "case (iii) of Theorem 4.4" is meant).
+5. The rewording of the version-2 and version-3 credits (history: "the form of Theorem A of that version, in which the only
+   configurations left were the near-pencils"; "the classification for at most four atoms") and of Remark 4.34(c) (scope now
+   includes the slice certificates of Remark 4.43(e)).
+6. The §8 paragraph "Finitely many atoms" (new wording: what remains open is the strictly convex case and the (P2) statement), the
+   abstract and the introduction wording, and the new title.
+7. The credits' account of what each pass verified and of the blind's disclosure (from the headers and verdicts of
+   `blind_reconstruction_F.md` and `audit_hostile_F.md`), and the novelty claims (Weil: polytopes only).
+8. §9: the description of `hf_verify.py`'s second expansion without naming the library; the statement that the hostile verifier asserts
+   the bounds 4 and 6 and prints 3, while the writer's check asserts all three.
+9. Cosmetic: three underfull `\vbox` messages (pages 5, 6, 38).
+
 # **VERSION 3 FINAL** (2026-12-10 10:40 UTC): both v3 paper audits confirmed revision 1 (PASS, PASS); `main.tex` md5 `28b91cb2a5aebe3754bcf66411d88e6a`,
 # `main.pdf` md5 `4c2dce5598d5d70d3ea793fcdf4c75f0`, 36 pages; main.pdf committed.
 

@@ -863,6 +863,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Blind F done (02:41 PT): R1–R4 proved, no discrepancy (the orbit convention of cert_uniform.json must be stated; the blind saw the claims-only AUDIT summary —
   disclosed, no effect). **VERIFIED → N108 sixth pass** (02:45 PT): Lemma M — fixed points ΠK = TK in ℝ³ with finitely many atoms are strictly convex or prisms;
   N108 stays PARTIAL (stronger); AUDIT verdict, NOTE T7–T8, YAML, sheet (viii), README updated; Paper 94 v4 writer launched (fresh agent, bc-87fb14e2…).
+  Paper 94 v4 written (03:12 PT): 40 pp.; title '… in R³: finitely many atoms, bodies of revolution and a scalar equation'; main.tex 8b0cb4fc…, main.pdf 172561e8…;
+  Theorem A two alternatives; Theorem A′ all n ≥ 3; new §4.10 (normalization, locality, affine law, orbit convention, Thm 4.40 uniform certificate, Thm 4.41,
+  Cor. 4.42 = Lemma M); v3 slices and per-n certificates as cross-checks (Rem. 4.43); hostile F fixes m1–m7; code adds cert_uniform.json, per-n certificates,
+  the hostile's verifiers (N = 2..10); coordinator rebuild clean (40 pp.); flagged: Lemma 4.36(iii) per-residual list; four unmarked one-pass statements in
+  Thm 4.40. Source + STATUS + code committed (PDF held back); two v4 paper audits launched.
   Paper 94 v3 written (01:43 PT): 36 pp. (from 28); main.tex f804f3f2…, main.pdf 93b62e65…; new Theorem A′ ((𝒫₃), (𝒫₄) excluded; ≤ 4 atoms ⟹ strictly convex or
   prism, for ΠK = TK), Lemma M for n ≥ 5, certificates and verifiers in code/; flagged: typeset systems checked by hand/writer script, † and ‡ items, a DOI digit.
   Source + STATUS + code committed (PDF held back); two v3 paper audits launched: auditor 1 bc-cd2a22d3…, auditor 2 bc-6f5da4fc… (AUDIT_paper_*_v3.md).

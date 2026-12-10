@@ -1,0 +1,21 @@
+[PASS] (1) every residual (masses variables) is homogeneous of the weight printed in the paper, N = 2..6
+    entries 143; per type {'C': 23, 'At0': 8, 'At': 17, 'L0': 36, 'Lp': 25, 'Le': 27, 'D0': 3, 'D': 4}; max multiplier degree per type {'C': 3, 'At0': 3, 'At': 3, 'L0': 3, 'Lp': 3, 'Le': 3, 'D0': 1, 'D': 1}; |c| <= 1920; indices used [1, 2, 3]
+[PASS] (2) 143 entries (C 23, At0 8, At 17, L0 36, Lp 25, Le 27, D0 3, D 4); degree <= 3, <= 1 for D0 and D; |c| <= 1920; only the indices 1, 2, 3
+    N = 11: max indices of a residual monomial 4 (types reaching 4: ['D0']); with the own index 4 (types reaching 4: ['At', 'C', 'D0'])
+    max indices of an entry (own index and monomial) per type: {'C': 3, 'At0': 2, 'At': 2, 'L0': 3, 'Lp': 3, 'Le': 3, 'D0': 2, 'D': 1}
+[PASS] (3) residual monomials with the own index <= 4 (N = 11): 4; entries with the own index <= 3, and <= 2 for At0, D0: 3, 2, 2; (multiplier monomial) x (residual monomial) <= 6 (N = 10): 6
+    N = 2: distinct images: 481 monomials, min 8; every injective relabelling: 53 negative coefficients, min -6144
+[PASS] (4) orbit convention: distinct images give Q^(2) >= 0; counting every injective relabelling gives negative coefficients at N = 2
+    N = 2: multiplier terms 257; Q: 481 monomials, coefficients in [8, 10240], total degrees 2..6, max indices 2 (0.0 s)
+    N = 3: multiplier terms 623; Q: 2040 monomials, coefficients in [8, 11264], total degrees 2..6, max indices 3 (0.0 s)
+    N = 4: multiplier terms 1204; Q: 6634 monomials, coefficients in [8, 12288], total degrees 2..6, max indices 4 (0.1 s)
+    N = 5: multiplier terms 2042; Q: 17833 monomials, coefficients in [8, 12288], total degrees 2..6, max indices 5 (0.3 s)
+    N = 6: multiplier terms 3179; Q: 41661 monomials, coefficients in [8, 12288], total degrees 2..6, max indices 6 (0.8 s)
+    N = 7: multiplier terms 4657; Q: 87496 monomials, coefficients in [8, 12288], total degrees 2..6, max indices 6 (1.9 s)
+    N = 8: multiplier terms 6518; Q: 169105 monomials, coefficients in [8, 12288], total degrees 2..6, max indices 6 (4.2 s)
+    N = 9: multiplier terms 8804; Q: 305814 monomials, coefficients in [8, 12288], total degrees 2..6, max indices 6 (8.4 s)
+[PASS] (5a) Q^(N) != 0 with nonnegative coefficients, and the coefficient of a monomial depends only on its compressed pattern, N = 2..9
+    patterns 3054; n_k = (3, 73, 332, 822, 1059, 630, 135); patterns whose coefficient changes with N: 0; nonzero values in [8, 12288]
+[PASS] (5b) B_M = 0 for all 3054 patterns (coefficient independent of N from N = max(k, 2) to 9); values in [8, 12288]; n_k = (3, 73, 332, 822, 1059, 630, 135); #monomials = sum_k binom(N, k) n_k, N = 2..9
+[PASS] (6) lambda_D0 = -12 A_0, lambda_Dl = -12 A_l - 24 alpha_l (masses 1); the multipliers of D_0, D_l, Lp_l have only negative coefficients, N = 2..8
+ALL WRITER CHECKS (VERSION 4) PASSED (17 s)

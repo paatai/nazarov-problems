@@ -1,0 +1,24 @@
+file: cert_P5_free_homog.json | (P_n) certificate, N = 4 lines on E_3, theta_lm independent variables, masses variables (homogenized)
+N = 4 lines, masses var; residuals 26; multiplier terms 2701; Q: 2208 monomials, Q != 0: True, negative coefficients: 0, min 20, max 30720, by degree {8: 80, 9: 344, 10: 704, 11: 684, 12: 396}
+(B) flint expansion equals own expansion: True; (C) identity at 6 random rational points (residuals evaluated as numbers): True
+VERDICT: VERIFIED (independent) (0.4 s)
+file: cert_P5_orbit.json | (P_n) certificate, n = 5 (4 lines on E_3), theta_lm independent variables, masses equal to 1; S_4-orbit form
+N = 4 lines, masses one; residuals 26; multiplier terms 3728; Q: 7632 monomials, Q != 0: True, negative coefficients: 0, min 96, max 1548288, by degree {2: 48, 3: 1236, 4: 3756, 5: 2352, 6: 240}
+(B) flint expansion equals own expansion: True; (C) identity at 6 random rational points (residuals evaluated as numbers): True
+VERDICT: VERIFIED (independent) (0.6 s)
+file: cert_P6_orbit.json | (P_n) certificate, n = 6 (5 lines on E_3), theta_lm independent variables, masses equal to 1; S_5-orbit form
+N = 5 lines, masses one; residuals 32; multiplier terms 7828; Q: 13992 monomials, Q != 0: True, negative coefficients: 0, min 384, max 1572864, by degree {2: 120, 3: 2710, 4: 8472, 5: 2540, 6: 150}
+(B) flint expansion equals own expansion: True; (C) identity at 6 random rational points (residuals evaluated as numbers): True
+VERDICT: VERIFIED (independent) (1.3 s)
+file: cert_P7_orbit.json | (P_n) certificate, n = 7 (6 lines on E_3), theta_lm independent variables, masses equal to 1; S_6-orbit form
+N = 6 lines, masses one; residuals 38; multiplier terms 11806; Q: 13527 monomials, Q != 0: True, negative coefficients: 0, min 912, max 2334720, by degree {3: 2769, 4: 9588, 5: 1170}
+(B) flint expansion equals own expansion: True; (C) identity at 6 random rational points (residuals evaluated as numbers): True
+VERDICT: VERIFIED (independent) (1.9 s)
+file: cert_P8_orbit.json | (P_n) certificate, n = 8 (7 lines on E_3), theta_lm independent variables, masses equal to 1; S_7-orbit form
+N = 7 lines, masses one; residuals 44; multiplier terms 16186; Q: 55093 monomials, Q != 0: True, negative coefficients: 0, min 720, max 6451200, by degree {2: 322, 3: 8681, 4: 33868, 5: 11781, 6: 441}
+(B) flint expansion equals own expansion: True; (C) identity at 6 random rational points (residuals evaluated as numbers): True
+VERDICT: VERIFIED (independent) (6.1 s)
+file: cert_P9_orbit.json | (P_n) certificate, n = 9 (8 lines on E_3), theta_lm independent variables, masses equal to 1; S_8-orbit form
+N = 8 lines, masses one; residuals 50; multiplier terms 14345; Q: 63904 monomials, Q != 0: True, negative coefficients: 0, min 12, max 12288, by degree {3: 8476, 4: 55092, 5: 336}
+(B) flint expansion equals own expansion: True; (C) identity at 6 random rational points (residuals evaluated as numbers): True
+VERDICT: VERIFIED (independent) (6.8 s)
