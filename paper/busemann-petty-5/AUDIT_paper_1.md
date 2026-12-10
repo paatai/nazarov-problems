@@ -12,7 +12,7 @@ folder (`code_audit2/`). Date: 2026-12-10 (UTC).
   The literature I obtained and read is listed in §4. Sources were kept in `/tmp` and not copied into the repository.
 - **Scratch.** My scripts and their outputs are in `paper/busemann-petty-5/code_audit1/` (list at the end). Builds and
   reruns were done in fresh directories under `/tmp`.
-- I made no git writes of any kind. I edited nothing except this report and `code_audit1/`.
+- I made no repository writes of any kind. I edited nothing except this report and `code_audit1/`.
 
 ## Verdict: PASS WITH FIXES
 
@@ -382,7 +382,7 @@ Every bibliography entry is cited, and every cited statement was checked against
 
 ## 5. Build and formalities
 
-- I built a copy in a fresh `/tmp` directory with four LaTeX passes. There were no warnings, overfull or
+- I built a copy in a fresh `/tmp` directory with four typesetting passes. There were no warnings, overfull or
   underfull boxes, undefined references or "??". The result has 14 pages. Its extracted text is identical to that of
   the working-tree `main.pdf`.
 - The author line and `pdfauthor` are exactly "Curated by Paata Ivanisvili". `pdfcreator` and `pdfproducer` are
@@ -737,3 +737,283 @@ so $(n-1)\lambda_2=-1$, $(n-1)\lambda_4=\frac3{n+1}$ and $|\lambda_{k+2}/\lambda
 * `ls_followup_check.py`, `ls_followup_check.txt`: reproduction of the least-squares follow-up (§2.5, F9).
 * `check_fixes.py`, `check_fixes.txt`: uniqueness of every old text, application of all fixes to a scratch copy, and
   a clean rebuild.
+
+---
+
+# Confirmation round (revision 1)
+
+Paper Auditor 1, 2026-12-10 (UTC). In this round I also read the other auditor's report `AUDIT_paper_2.md` and the
+Revision 1 part of `STATUS.md`. I made no repository writes (no staging, commits or pushes). I edited nothing except
+this report and `code_audit1/`, to which I added `conical_check.py` and its output `conical_check.txt` (§3.3).
+
+## Verdict: PASS
+
+- **My fixes.** All ten required fixes are applied correctly:
+  - F1, F2, F4, F6, F7 and F10 as given, or with equivalent wording;
+  - F3, F5, F8 and F9 in edits merged with the other audit's fixes, and each merged edit is correct.
+- **No new errors.** The other audit's fixes, the coordinator's rulings and the writer's own changes introduce no
+  error. I read all 30 changed passages in context.
+- **Two corrections to my round 1.** The writer departed from my texts in two places, both improvements, and on both
+  points my round-1 report was wrong:
+  - §5.3 does not call the stalled n = 4 run a local minimum. A second restart reaches the ball, so it is not one.
+  - §5.4 attributes the bias of the grid maximum to conical points of IK, not to ridges. A new check confirms this
+    (§3.3).
+- **Optional.** Three clarifications are proposed at the end (O1–O3). None is required.
+
+## Files checked
+
+- `main.tex` (commit `9d973297`): md5 `911fa3274be5d995b36e42207f362549`, 555 lines. Confirmed at the start and at
+  the end of this round.
+- Working-tree `main.pdf`: md5 `33a229b224bec8450d7304aa04eba0ce`, 15 pages. Confirmed at the start and at the end;
+  not overwritten or deleted.
+- Comparison: the version-1 `main.tex` of commit `83bd8d08` (md5 `acb3b45dc8d9e1ca294b4bb3d2bbfc88`). The word diff
+  against it has 30 changed passages.
+
+## 1. My required fixes F1–F10
+
+Line numbers refer to Revision 1.
+
+| fix | where in Revision 1 | status |
+|---|---|---|
+| F1 AK15 locator | "Theorem 3.5" at lines 86, 152 and 324. Entry (line 511) has "no. 1" and arXiv:1304.3359 | applied |
+| F2 KYZ11 entry | Line 535 has no. 6, a DOI (added by the other audit; correct) and arXiv:1006.1546. The locator at line 463 reads "Theorem 5 of the arXiv version", per the coordinator's ruling | applied |
+| F3 line 80 | "Since the Banach–Mazur distance is invariant under GL(n), this neighbourhood contains every ellipsoid, and the ellipsoids are the only solutions in it", after the other audit's "this is the main theorem of [ANRY21, §1]" | applied equivalently |
+| F4 line 198 | "t ↦ \|⟨ξ, w+tv⟩\|" | applied |
+| F5 line 230 | MM12 Theorem 3 now rests on "the analogous inequality for projections and maximal chords [MM12, inequality (2) and Theorem 3]" (the other audit's text). The paper's inequality is "the left half of [MM12, inequality (3)]" | applied equivalently; see O1 |
+| F6 line 396 | "that depend on K only through R, Z and the indicated coefficients" | applied equivalently |
+| F7 | 1.1·10⁻⁷ (l. 445); 4.1·10⁻⁶, 7.1·10⁻¹⁰ and "from step 10 on" (l. 448); 5.3·10⁻⁹ (l. 454); 2·10⁻⁴ (l. 466) | applied |
+| F8 | Values of the 15 bodies (l. 456); the mechanism and the old method (l. 458); c₃ ≈ 0.69, with ratio 0.691 and exponent 0.635 (l. 460); "the sample value of the constant c₃" (l. 156); §7 items (l. 496–498) | applied, rewritten with both audits' computations; checked in §3.3 |
+| F9 | §5.3 restart text (l. 451); §7 text (l. 487) and item (l. 493). `ls_followup_check.py` and its output are copied into `code/` | applied, merged with the other audit's `ls_restart.py`; checked in §3.2 |
+| F10 Spe26 | Lines 82, 152, 154, 430 and 448; entry at line 549 | applied, and extended per the coordinator's ruling to credit ANRY21 §9 as well |
+
+Two of these differ in substance from my New texts:
+
+- **F5.** The merged sentence follows MM12's own wording ("From (3), we obtain the following Theorem 8"). But its
+  "which" can be read as referring to the left half of (3), while the double-cone argument uses the right half
+  (see O1).
+- **F9.** See §3.2.
+
+## 2. The other audit's fixes and the merged edits
+
+I checked each of these, and each is correct.
+
+- **§1.2, line 82 (linearization and credit).**
+  - "Its linearization at the ball multiplies the spherical harmonics of even degree k in the radial function by the
+    numbers (n−1)λ_k" is the computation in the proof of Proposition D. At line 430, IK_ε is a dilate of the body with
+    radial function 1 + ε(n−1)𝓡φ + O(ε²).
+  - For even k ≥ 4, the operator of ANRY21 §9 has multipliers −(n−1)λ_k, with the same explicit formula. I checked
+    this in the arXiv source of ANRY21.
+  - Spe26 Theorem 1.2 gives the spectrum and the gap (n−2)(n+4)/(n+1)² = 1 − 9/(n+1)². Corollary 1.5 gives the
+    factor 3/(n+1) + o(1) per application of I.
+  - MSY25 Theorem 1.1 is as cited.
+- **§1.4, lines 152–156 (credits and novelty).**
+  - The credit for the spectral input is accurate, and the novelty claim is now limited to the second-order expansion.
+  - Spe26 is added to the search list.
+  - The new provenance sentence names no person or product. It matches what the two audits did: the corrected values
+    in ℝ³, the citation corrections and the restarts.
+- **Corollary 2.7(b), (c) and Remark 2.8 (the almost-everywhere choice).**
+  - (b): for almost every w ∈ H the face F(B, w) is a point. This follows from [Sch14, Corollary 1.7.3] and the
+    almost-everywhere differentiability of the convex function h_B on H.
+  - (c) needs exactly such a w, and Remark 2.8 needs the analogous statement for F(K, u) in ℝⁿ.
+  - Extending the justification to (c) and Remark 2.8 is correct. It makes explicit why such directions exist,
+    which version 1 used in (c) and Remark 2.8 without proof.
+- **Remark 2.8, MM12.** "the analogous inequality for projections and maximal chords [MM12, inequality (2) and
+  Theorem 3]" matches MM12: "From (2) and the considerations above we obtain the following Theorem 3", on cylinders
+  and the Holmes–Thompson isoperimetrix.
+- **§5.4, last paragraph.** "a weighted average of the numbers (n−1)²λ_k² over the even degrees k ≥ 4 present" is
+  right. By Proposition D the ratio is Σ q_k(n−1)²λ_k²‖φ_k‖² / Σ q_k‖φ_k‖², with weights q_k‖φ_k‖² ≥ 0 and
+  q₂ = 0. So the bound 9/(n+1)² holds, with equality for degree 4.
+- **§5.5.** The KYZ11 locator follows the ruling. The new sentence "Numerically, the answer is also negative for
+  convex bodies of revolution close to the ball" is supported by the band example that follows it.
+- **§5.6.** "with u normal to the plane through the origin and an edge, so that the edge lies in u^⊥ and ω_u > 0 on
+  an arc" (my optional suggestion 2).
+- **§6, linearized Lemma F.**
+  - With ρ = 1 + εf one has h_K = 1 + εf + O(ε²) and A_K = c(1 + ε(n−1)𝓡f + O(ε²)), so the linearization is
+    f + (n−1)𝓡f = const.
+  - The multiplier 1 + (n−1)λ_k vanishes only for k = 2, since (n−1)λ₂ = −1 and (n−1)|λ_k| ≤ 3/(n+1) < 1 for k ≥ 4.
+  - For n = 4 the zonal solutions are spanned by 1 and t², as stated.
+- **§6, "[AK15, Remark 3.6]".** See §3.1.
+- **My other optional suggestions.** The abstract (suggestion 1), "at 400 points" in §5.3 (suggestion 6), and §7's
+  remark that the error estimate in the docstring of `santalo_3d.py` does not hold for polytopes (suggestion 5) are
+  all applied correctly.
+- **§7.** The description of each copied script matches its content and its origin label.
+- **Bibliography.** The Spe26 entry matches the arXiv record (author, title, number). The AK15 and KYZ11 entries are
+  as in F1 and F2.
+
+## 3. The writer's flagged points
+
+### 3.1 AK15 numbering
+
+I re-read both statements in the journal version (Canad. J. Math. 67 (2015), no. 1), which is the version in the
+bibliography:
+
+- **Theorem 3.5.** For a symmetric convex body of revolution K in ℝⁿ, n ≥ 4, IK has modulus of convexity
+  c_Kε² + O(ε³) at the equator, with c_K > 0.
+- **Remark 3.6.** "In general, Theorem 3.5 is not true in dimension 3", with the double cone B₁ ⊂ ℝ³ as the example.
+
+Lines 86, 152, 324 and 476 are therefore correct.
+
+### 3.2 §5.3: both reproductions combined
+
+Every number in the new text is in one of the two stored outputs:
+
+- **Mine** (`ls_followup_check.txt`). The n = 3 restart reaches the ball after 57 evaluations. For n = 4, a restart
+  with 600 evaluations gives 7.549·10⁻³, and one with 3000 gives 5.936·10⁻³.
+- **The other audit's** (`ls_restart.txt`). A run of 6000 evaluations gives 5.4·10⁻³. A second restart, from the
+  600-evaluation point, reaches the ball after 47 evaluations. T applied to the bodies of both end points gives
+  residuals 3.360·10⁻⁸ (n = 3) and 8.86·10⁻¹² (n = 4) after 40 steps.
+- **The setup.** The limit of 600 evaluations is `max_nfev=600` in `newton_rev.py`. The 61 angles and 400 penalty
+  points also match the script.
+
+The conclusion "So neither run stopped at a local minimum of the penalized problem" is supported:
+
+- both original runs stopped at the evaluation limit (`nfev` = 600 for both in `newton_rev.json`), not by a
+  convergence test;
+- restarting reaches the ball from both end points, once for n = 3 and twice for n = 4;
+- for n = 4 the longer runs keep lowering the residual.
+
+My round-1 F9 text read the n = 4 end point as a local minimum. That reading was wrong, and the writer was right not
+to adopt it.
+
+### 3.3 The rewritten §5.4
+
+**Values.** The ten polytope values are quoted to four decimals, which both computations support. My values at
+N = 8·10⁵ and the other audit's extrapolated values differ by at most 9·10⁻⁶. The ℓ_p-ball and cylinder values are
+mine and are attributed to `smooth3d_check.py`. The other stated quantities check out as follows:
+
+| quantity | mine | the other audit's | paper |
+|---|---|---|---|
+| margins of the six random polytopes | 0.1286–0.1733 | 0.1287–0.1734 | "between 0.12 and 0.18" |
+| smallest polytope margin (cuboctahedron) | 0.0976 | 0.0976 | "at least 0.097" |
+| smallest margin of all 15 (ℓ_{1.5}) | 0.0192 | — | "exceeds 0.019" |
+| deficit ratio of the octahedron | 0.69119 | 0.69119 | 0.691, c₃ ≈ 0.69 |
+| exponent of the octahedron | 0.635078 | 0.635073 | "largest value … 0.635" |
+| change in the last grid refinement | ≤ 6.2·10⁻⁵ (N = 2·10⁵ → 8·10⁵) | ≤ 1.46·10⁻⁴ (N = 128 → 256) | "less than 1.5·10⁻⁴" |
+
+The last row holds for the last refinement of each computation. The other audit's first step, N = 64 → 128,
+changes the values by up to 3.38·10⁻⁴ (see O2).
+
+**Mechanism: conical points, not ridges.** My new script `code_audit1/conical_check.py` (output
+`conical_check.txt`) tests the paper's explanation directly, on the cube and the octahedron. The script uses the
+routines of `polytope3d_check.py`.
+
+- **(i) The vertex circles v^⊥.** At generic points of these circles, the left and right difference quotients of A_K
+  differ by O(h). For the cube across (1,1,1)^⊥ the difference is −6.3·10⁻² at h = 3·10⁻⁴; for the octahedron across
+  e₁^⊥ it is −6.3·10⁻³. Both shrink linearly in h. So A_K is C¹ across the circles, as the writer says.
+- **(ii) Directions u for which u^⊥ contains an edge.** There the difference quotients jump in every direction
+  tested: by −4.0 and −11.3 for the cube at (1,−1,0)/√2, and by −4.1 for the octahedron at e₃. These are the kinks of
+  Lemma 2.2, so IK has conical points there.
+- **(iii) A hull from Fibonacci points plus only these edge-plane normals.** No circle samples are used. The normals
+  are shifted by 10⁻¹⁰, because exactly at them the plane passes through vertices and the area routine degenerates;
+  the script prints A there (4√2 for the cube, 2 for the octahedron) to confirm the shift is harmless. The hull
+  values converge like 1/N:
+  - cube: 0.806160, 0.806205, 0.806216 at N = 25k, 100k, 400k, extrapolated 0.806220;
+  - octahedron: 0.728938, 0.728988, 0.729000, extrapolated 0.729004.
+
+  These are the §5.4 values.
+
+So the conical points of IK account for the whole first-order bias. The paper's wording is right. My round-1
+wording, "ridges and corners" (in the verdict, §2.3 and the F8 New text), was wrong. My values were unaffected,
+because my samples of the circle intersections include the edge-plane normals.
+
+**The old method.**
+
+- "It overestimated Ψ̄(IK) by 1.3·10⁻³ to 8.3·10⁻³ for the polytopes, and by 8·10⁻⁵ to 7·10⁻⁴ for the other five
+  bodies" is right. The stored values of `santalo_3d.txt` exceed the new ones by 1.36·10⁻³ to 8.21·10⁻³, and by
+  8.5·10⁻⁵ to 6.62·10⁻⁴.
+- "reproduces the ball and an ellipsoid to 2.2·10⁻⁴" is right. The stored values are 1.0000777 and 1.0002120.
+
+**The writer's extra rounding.**
+
+- 7.8·10⁻⁸ (l. 445): the stored value is 7.711·10⁻⁸ for both n = 3 and n = 4 (`test_rev.txt`).
+- 2.2·10⁻⁴: see above.
+- "has its largest value in ℝ³, 0.635": the value is 0.63507–0.63508, so "at most 0.635" would be false, and this
+  wording is right. The ℝ³ bodies of revolution reach at most 0.593 (`deficit_ratio_check.txt`), so the octahedron
+  does have the largest value in ℝ³.
+
+The almost-everywhere changes and the provenance sentence, the writer's remaining flagged items, are covered in §2.
+
+## 4. Reruns of the files copied into `code/`
+
+- **The copied files.** All 13 files match the md5s listed in `STATUS.md`. My four scripts are identical to those in
+  `code_audit1/`.
+- **Setup.** I copied `code/` to a fresh directory under `/tmp` and ran the seven computations there, single-threaded
+  and without writing bytecode: six scripts, with `santalo3d_polytopes.py` run twice. They ran in parallel at low
+  priority, alongside other jobs, so the wall times are upper bounds.
+- **Results.** Every exit code is 0, and every error output is empty.
+
+| run | wall time | output against the stored one |
+|---|---|---|
+| `polytope3d_check.py` | 264 s | byte-identical |
+| `polytope3d_all.py` | 587 s | byte-identical |
+| `smooth3d_check.py` | 340 s | byte-identical |
+| `ls_followup_check.py` | 605 s | byte-identical |
+| `santalo3d_polytopes.py` | 300 s | byte-identical |
+| `santalo3d_polytopes.py fine random_polytope_1 128 512` | 142 s | byte-identical |
+| `ls_restart.py` | 572 s | identical except line 14: 8.860·10⁻¹² against the stored 8.861·10⁻¹² |
+
+The one difference is the last-digit difference that §7 discloses, and the paper quotes 8.9·10⁻¹². No bytecode is
+in `code/` or `code_audit1/`.
+
+## 5. Build and formalities
+
+- **Build.** I built a copy of `main.tex` in a fresh `/tmp` directory with four typesetting passes, all ending without
+  error.
+  - The log has no warnings, no overfull or underfull boxes, and no undefined references or multiply defined labels.
+  - The text has no "??".
+  - The PDF has 15 pages and 25 fonts, all embedded.
+  - Its extracted text is identical to that of the working-tree `main.pdf`.
+- **Metadata.**
+  - The title metadata is the paper's title.
+  - The author line and `pdfauthor` are exactly "Curated by Paata Ivanisvili".
+  - `pdfcreator` and `pdfproducer` are empty, and `\pdfsuppressptexinfo` is set.
+- **Acknowledgment.** It reads exactly: "This work was done with Grok Bot and Cursor agents."
+- **Names.** `main.tex` and the 13 new files in `code/` contain no other company, product or tool names and no
+  e-mail addresses.
+
+## 6. Optional clarifications (not required)
+
+Each old text occurs exactly once in Revision 1.
+
+**O1. Remark 2.8, line 230.** MM12 derive Theorem 8 "from (3)" through the equality case of its right half, which
+holds for double cones. The left half, which the paper uses, is the one with equality for cylinders. In the present
+sentence, "which" can be read as referring to the left half.
+
+Old:
+```latex
+Its inequality is the left half of \cite[inequality~(3)]{MM12}, which Martini and Mustafaev use for double cones \cite[Theorem~8]{MM12};
+```
+New:
+```latex
+Its inequality is the left half of \cite[inequality~(3)]{MM12}, whose right half Martini and Mustafaev use for double cones \cite[Theorem~8]{MM12};
+```
+
+**O2. §5.4, line 456.** The bound holds for the last refinement step of each computation (§3.3). The other audit's
+first step changes the values by up to 3.4·10⁻⁴.
+
+Old:
+```latex
+and within each of them refining the grid changes the values by less than $1.5\times10^{-4}$.
+```
+New:
+```latex
+and within each of them the last refinement of the grid changes the values by less than $1.5\times10^{-4}$.
+```
+
+**O3. §7, line 497.** The docstrings of my scripts `polytope3d_check.py` and `polytope3d_all.py`, included unchanged,
+repeat my round-1 description: "IK has ridges there" and "ridges and corners". This sentence would tell the reader
+that the description is superseded.
+
+Old:
+```latex
+The last two read \texttt{santalo\_3d.json} for comparison.
+```
+New:
+```latex
+The last two read \texttt{santalo\_3d.json} for comparison. The comments in \texttt{polytope3d\_check.py} and \texttt{polytope3d\_all.py} call the great circles $v^\perp$ ridges of $IK$; in fact the section function is differentiable at every $u$ for which $u^\perp$ contains no edge, and the first-order error comes from the conical points described in \S\ref{sec:numsantalo}, which are among the sampled directions.
+```
+
+## Files added to `code_audit1/` in this round
+
+* `conical_check.py`, `conical_check.txt`: the mechanism of the grid bias for the cube and the octahedron (§3.3).
+  It imports the routines of `polytope3d_check.py` from the same directory.

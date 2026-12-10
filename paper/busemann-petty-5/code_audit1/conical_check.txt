@@ -1,0 +1,30 @@
+cube, across the circle v^perp, v = (1,1,1)
+   h = 1e-02:  left slope +4.02716545, right slope +2.31535445, difference -1.712e+00
+   h = 3e-03:  left slope +4.14965471, right slope +3.55918713, difference -5.905e-01
+   h = 1e-03:  left slope +4.18522678, right slope +3.97996318, difference -2.053e-01
+   h = 3e-04:  left slope +4.19773818, right slope +4.13523218, difference -6.251e-02
+cube, at u = (1,-1,0)/sqrt2 (u^perp contains two edges), w = e3
+   h = 1e-02:  left slope +1.91585771, right slope -1.91585771, difference -3.832e+00
+   h = 3e-03:  left slope +1.97460744, right slope -1.97460744, difference -3.949e+00
+   h = 1e-03:  left slope +1.99152173, right slope -1.99152173, difference -3.983e+00
+   h = 3e-04:  left slope +1.99745505, right slope -1.99745505, difference -3.995e+00
+cube, at u = (1,-1,0)/sqrt2, w = (1,1,0)/sqrt2
+   h = 1e-02:  left slope +5.40812119, right slope -5.40812119, difference -1.082e+01
+   h = 3e-03:  left slope +5.58101816, right slope -5.58101816, difference -1.116e+01
+   h = 1e-03:  left slope +5.63145769, right slope -5.63145769, difference -1.126e+01
+   h = 3e-04:  left slope +5.64922284, right slope -5.64922284, difference -1.130e+01
+octahedron, across the circle e1^perp at (0, cos 0.4, sin 0.4)
+   h = 1e-02:  left slope +0.09454501, right slope -0.09454501, difference -1.891e-01
+   h = 3e-03:  left slope +0.03046630, right slope -0.03046630, difference -6.093e-02
+   h = 1e-03:  left slope +0.01036751, right slope -0.01036751, difference -2.074e-02
+   h = 3e-04:  left slope +0.00313291, right slope -0.00313291, difference -6.266e-03
+octahedron, at u = e3 (u^perp contains four edges), w = (1, 0.37, 0)/|.|
+   h = 1e-02:  left slope +1.97517270, right slope -1.97517270, difference -3.950e+00
+   h = 3e-03:  left slope +2.03634270, right slope -2.03634270, difference -4.073e+00
+   h = 1e-03:  left slope +2.05417961, right slope -2.05417961, difference -4.108e+00
+   h = 3e-04:  left slope +2.06046098, right slope -2.06046098, difference -4.121e+00
+
+cube: A at the edge-plane normals: 5.656854, 5.656854, 5.656854, 5.656854
+cube        Fibonacci + 12 edge-plane normals, N = 25k, 100k, 400k: 0.806160, 0.806205, 0.806216;  successive differences -4.57e-05, -1.10e-05;  1/N-extrapolated 0.806220  (Section 5.4: 0.80622)
+octahedron: A at the edge-plane normals: 2.000000, 2.000000, 2.000000, 2.000000
+octahedron  Fibonacci + 6 edge-plane normals, N = 25k, 100k, 400k: 0.728938, 0.728988, 0.729000;  successive differences -4.94e-05, -1.25e-05;  1/N-extrapolated 0.729004  (Section 5.4: 0.72900)

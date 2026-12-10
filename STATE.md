@@ -1493,6 +1493,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (2.4·10⁻⁹); smallest margin 3.815690·10⁻⁷. Both audits in → revision 1 by the v1 writer (resumed). Record note on c₃ added to targets/busemann-petty-5-8/AUDIT.md.
   Revision 1 done (19:23 PT): all 20 required fixes merged; 15 pp. (from 14), clean; main.tex md5 911fa327…, main.pdf 33a229b2…; auditors' ℝ³ and least-squares scripts
   copied into code/ by origin; source + STATUS + code committed (PDF held back). Confirmation requests sent to both auditors.
+  Audit 1 confirmation of revision 1 (19:48 PT): PASS (all F1–F10; AK15 Theorem 3.5/Remark 3.6 correct in the journal version; conical-point explanation confirmed;
+  reruns byte-identical); optional O1 (Rem. 2.8 MM12 right half of (3)), O2 (§5.4 'last refinement'), O3 (§7 note on docstrings). Awaiting audit 2's confirmation.
 - uncentered-maximal-dimension (N029) constructor B (bc-c6211ae1…): the fractional tiling lemma FPL in ℝ² (or a class beyond Trotter's Thms 1–2), a
   structured LP on Trotter's set (cover or dual certificate), n ≥ 3.
   Constructor B done (16:01 PT; unaudited): **FPL_(2,1) is FALSE** [computer-assisted; exact integer dual certificate on V_* = 128×128 square minus two unit holes
