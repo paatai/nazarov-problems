@@ -1,9 +1,122 @@
 # STATUS — paper/uncentered-maximal-dimension
 
-Status: **VERSION 2, written 2026-12-10, not yet audited.** `main.tex` md5 `d14b82cdc8ad0a9afdf3181d1fb3ec11` (686 lines),
-`main.pdf` md5 `c5363898da4a3176d3250f59ec051263`, **20 pages**. Version 1 (Paper 93, 12 pp.) is FINAL. Its record follows the
-Version 2 section and is unchanged, except for relabelling: it called its revised paper "version 2", and that paper is now
-"version 1, revision 1".
+Status: **VERSION 2, REVISION 1, written 2026-12-10, ready for the confirmation round.** `main.tex` md5
+`e354fdc7669151708dfc4f93cdf39143` (686 lines), `main.pdf` md5 `967bce901bc7c595017bb08ac63d57a9`, **20 pages**. Both paper
+audits of version 2 were PASS WITH FIXES, with no theorem changed, and all their required fixes are applied (next section).
+Version 1 (Paper 93, 12 pp.) is FINAL. Its record follows the Version 2 section and is unchanged, except for relabelling: it
+called its revised paper "version 2", and that paper is now "version 1, revision 1".
+
+# Revision 1 of version 2 (2026-12-10)
+
+Revision 1 was made in place from version 2 (`main.tex` md5 `d14b82cdc8ad0a9afdf3181d1fb3ec11`). Inputs:
+
+- `AUDIT_paper_1_v2.md` (md5 `bbb02d6545595e6bcc770d5437d75a00`): PASS WITH FIXES, required fixes F1–F8, suggestions S1–S9.
+- `AUDIT_paper_2_v2.md` (md5 `783d200a17031f6d14a99704dccd950a`): PASS WITH FIXES, required fixes F1–F8, suggestions S1–S11.
+- The coordinator's rulings:
+  - Line 150: weaken the claim, and do not add audit 2's limit argument (S1).
+  - Line 202: label the finite reduction "new in this form; routine methods".
+  - Software names in §5.5 and §11 are kept (audit 2's S11 is not applied).
+
+No theorem statement, proof step or numerical result changes. The only new statement is the ‡ sentence on the supremum of Φ in
+§5.5, which both audits asked for.
+
+Results:
+
+- `main.tex` md5 `e354fdc7669151708dfc4f93cdf39143` (686 lines, 104461 bytes).
+- `main.pdf` md5 `967bce901bc7c595017bb08ac63d57a9` (20 pages, 566650 bytes).
+- No other file changed except this `STATUS.md`. No script was added, and no `__pycache__` was created.
+
+## Build (revision 1 of version 2)
+
+- pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian). Four passes of `pdflatex -interaction=nonstopmode -halt-on-error`
+  in the fresh scratch directory `/tmp/umd-build-v2r1`, all with exit code 0. Only `main.pdf` was copied back.
+- Final pass:
+  - no LaTeX warnings, no undefined references or citations, and no multiply defined labels;
+  - no "??" in the PDF text;
+  - no overfull and no underfull boxes. The underfull \vbox on page 5 of version 2 is gone.
+- 20 pages, unchanged. PDF metadata: Title unchanged, Author "Curated by Paata Ivanisvili" (`pdfinfo`).
+
+## Formalities (revision 1 of version 2)
+
+- The author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and pdfauthor "Curated by Paata Ivanisvili" are
+  unchanged.
+- The acknowledgment is exactly "This work was done with Grok Bot and Cursor agents." It occurs once in `main.tex` and once in
+  the PDF text.
+- There are no other company or product names, e-mails or affiliations. A grep of the PDF text and `main.tex` matches only the
+  acknowledgment; the only "@" in `main.tex` is in a table column specification.
+- Per the ruling, the names of the programming language, numerical libraries and solver in §5.5 and §11 are unchanged.
+- No git writes. Not modified: `AUDIT_paper_1_v2.md`, `AUDIT_paper_2_v2.md`, the audit code folders, anything under
+  `targets/`, `AUDIT_paper_1.md` and `AUDIT_paper_2.md`.
+
+## Required fixes (all 16 applied; overlapping fixes merged into one edit)
+
+Lines are those of version 2. "A1" is `AUDIT_paper_1_v2.md` and "A2" is `AUDIT_paper_2_v2.md`.
+
+| Fix | Place | What was changed |
+|---|---|---|
+| A1-F7 | Abstract, l. 53 | "The conjectured sharp value is not refuted, but …" became "Whether the one-dimensional value is sharp for n ≥ 2 remains open, but this route to it is closed." |
+| A1-F1 = A2-F4 | After Theorem D, l. 150 | Weakened, per the ruling, using A2's text. By Theorem C(c),(d), the best constants in (a) and in the first inequality of (b) are at least 1 + 1.454·10⁻⁵. By the proof of Theorem C(e), the best constant in the second (indicator) inequality of (b) is at least 1/(1 − 9·10⁻⁶). A2-S1 is not added. |
+| A1-F6 = A2-F5 | Novelty labels, l. 202 | Both audits give the same text, which matches the ruling. The finite reduction (Lemma 5.6) moves from "known in substance" to "use routine methods and are new in this form", together with the slicing (Lemma 5.4). Only Lemmas 5.2 and 5.3 stay "known in substance". |
+| A1-F2 | Remark 5.5, l. 381 | "only if" became "if and only if", and "this means L > …" became "this sufficient condition reads L > …". Merged with A2-S2 ("For an integer L > 2D, …"). |
+| A1-F8 + A2-F1 | Lemma 5.6(b), l. 394; its proof, l. 399 | The statement now lists the closed cells met by Q_θ (the (m+2)² cells with indices −1..m for 0 ≤ θ < 1, and −1..m+1 for θ = 1) and the open cells met (indices 0..m−1 for θ = 0, and 0..m for 0 < θ ≤ 1). Membership is constant on (0,1); for 𝒜 = 𝒬(V) only the closed cells matter, and membership is constant on [0,1). A1's "(m+2)²" and A2's 𝒬(V) clause are both kept. The proof now reads: "The closed and the open cells met by Q_θ are those listed." |
+| A1-F3 + A2-F2 | §5.5 items (2), (3), ll. 415–416 | The inside counts use A1-F3's text: families "visited"; 65528 admissible for θ ∈ (0,1) and 130012 at θ = 1 (the 32503 squares of integer side, once for each vertex); the 64484 families with m ≥ 1 among the former are also tested at θ = 0, and every other admissible Q_0 is the square Q_1 of the family m − 1. Every stated maximum of Φ (both maxima of (2) and the category maxima of (3)) now says "over the squares of side at least 1". The supremum statement is the next row. Editorial addition: the crossing triple is labelled (17941848 admissible for θ ∈ (0,1), 18006332 at θ = 1, 17938732 at θ = 0 with m ≥ 1), with the meanings stated in A1 (lines 256–257). A2 reproduces the same counts. |
+| (A1-F3 + A2-F2, continued) and A2-F3 | §5.5, after item (3), l. 418 | New ‡ sentence: over all admissible squares the supremum of Φ is 0, approached by squares that shrink to a point of ∂V_*. "The cells with a vertex on ∂V_* have w ≤ 1 − 2⁻²⁰" became "both certificates are at most 1 − 2⁻²⁰ on the cells with a vertex on ∂V_*" (∗ kept). Both audits verified this on the 524 such cells, and it was rechecked here for both certificate files. The rest of the paragraph is A2-F3's text verbatim. It now names the programs: unit tests of the hostile checker; mutation tests of that checker and of the construction's verifier; and random squares in floating point (construction, hostile audit) and in exact arithmetic (hostile audit, blind reconstruction for inside squares). Each mutation adds a multiple of 2⁻²⁰ to one cell, and 1.3·10⁻⁷ is the size of the resulting violation. The "one rounding unit" remark now refers to the maxima over sides ≥ 1, with 2⁻²⁰ ≈ 9.54·10⁻⁷. |
+| A2-F7 | Proof of Theorem C(c), l. 423 | "For n = 2 the first statement of (c) is (b). For n ≥ 3, k = n − 2 and an integer L > 256, take …" |
+| A2-F8 | §5.8, l. 493 | "by Theorem C(d),(e)" became "by Theorem C(e)". |
+| A1-F4 | Open problem 2, l. 621 | Uses A1's text. As far as we know there is no lower bound independent of n. The gain in [IJN] is at most 1/((p−1)2ⁿ) (Remark 4.1), and [PD] also goes through the Besicovitch constant. Theorem D(c) is non-trivial only for p < 2^{n/2}/(2^{n/2} − 1); it becomes trivial rather than decaying. The centered inequality is known only for n ≤ 2 [Zb] and for p close to 1 [IZ, §1]. |
+| A1-F5 + A2-F6 | Open problem 3, l. 622 | The range is now t ∈ (2¹⁹/698525, 1), followed by "For t ≤ 2¹⁹/698525 = 0.75056… it fails, by the proof of Theorem C(e)". This is A2's form, with A1's value. C_n(λ) "is at least max{1/(2^{n/2}λ), 1 + (1−λ)/(B_nλ)} (Theorem D(d) and [Le26]) and at most (1 − 9·10⁻⁶)/λ for λ ≤ 3/4" (A1's text, with the two sources named). |
+
+## Optional suggestions
+
+Applied (each improves accuracy or clarity and adds no mathematical claim):
+
+- **A1-S1 + A2-S4** (l. 410): the old "about 0.99 next to the holes" now reads "between 0.985 and 0.995 on the cells that share an edge
+  with a hole, and between 0.93 and 0.96 on the cells that share only a vertex with a hole". The exact ranges are 0.9855–0.9940
+  and 0.932–0.953.
+- **A1-S2 + A2-S8** (l. 412): the mirror symmetry is quantified. Mirror cells differ on average by 2.4·10⁻³ (w) and 1.2·10⁻³ (f),
+  with medians below 5·10⁻⁴, and by at most 0.24 and 0.071. The exact maximum for w is 0.2341, hence "0.24".
+- **A1-S3** (l. 441): "1/W = 0.75056" became "0.75056…". Theorem C(e) is still stated for t ≤ 3/4, which A1 says is fine. The
+  range up to 2¹⁹/698525 is now in open problem 3.
+- **A1-S4** (l. 404): added "squares that miss int V_* have Φ = −s²".
+- **A1-S5 + A2-S3** (notation clashes):
+  - The constant κ = 10⁻⁶ in the proof of Theorem C(e) is now γ (all 11 occurrences, ll. 427–439). κ now means only κ(V) and
+    κ_n(λ).
+  - The mollified function of Lemma 5.3(b) is now g, in the statement and the proof.
+  - The proof of Theorem C(d) now reads: "Apply Lemma 5.3(b) to w = f, respectively w = F, …; the function g = w∗φ_ε has the
+    required property."
+- **A1-S6** (Remark 4.2, l. 305): "and if C = 1 it violates the level-set inequality (i)" became "and it violates the level-set
+  inequality (i) with constant C". This is what Lemma 5.3(a) gives.
+- **A1-S7** (l. 204): added that the parts of Theorems C and D marked † or ‡ were not among the blind reconstruction's statements.
+- **A1-S8** (Table 2, l. 480): "56–80" became "56, 64, 72, 80".
+- **A2-S2** (Remark 5.5, l. 381): L is now an integer. Merged with A1-F2.
+- **A2-S6** (l. 204): "Numerical statements are evidence only, except the exact integer checks of the two certificates
+  (Section 5.5), on which the proof of Theorem C rests."
+- **A2-S9** (l. 452): "this was a matter of scale" became "Theorem C and Table 2 show that some larger sets behave differently". "Some"
+  was added because Table 2 also has larger sets with excess about 0.
+- **A2-S10** (Table 2 caption, l. 489): added "the entries 0 are below 4·10⁻⁵".
+
+Skipped:
+
+- **A1-S9** (underfull \vbox on page 5): nothing to do, since the new build has no underfull box.
+- **A2-S1** (limit argument to keep the stronger claim on line 150): the coordinator's ruling is to weaken, with no new
+  mathematics.
+- **A2-S5** (an optional citation on boundary-touching tilings of polyominoes): it is a new literature claim that no statement
+  needs, and its source was not checked in this revision.
+- **A2-S7** (the count 64484): superseded by the required fix A1-F3, which explains the same count more fully.
+- **A2-S11** (replace the software names): the coordinator's ruling is to keep them.
+
+## For the confirmation round
+
+- **§5.5, l. 418.** The new ‡ sentence: the supremum of Φ over all admissible squares is 0, approached by squares shrinking to a
+  point of ∂V_*. Also the change from "w" to "both certificates are at most 1 − 2⁻²⁰ on the cells with a vertex on ∂V_*",
+  still marked ∗.
+- **Lemma 5.6(b).** The merged text combines A1-F8 and A2-F1.
+- **§5.5(2).** The editorial labels of the crossing triple are not in either audit's replacement text.
+- **Renames.** κ → γ in the proof of Theorem C(e), and f → g in Lemma 5.3(b), including the added sentence in the proof of
+  Theorem C(d).
+- **Remark 4.2.** It now claims a violation of the level-set inequality with constant C for every C, via Lemma 5.3(a).
+- **Open problems 2 and 3.** Open problem 3 now has 2¹⁹/698525 and Lerner's bound, and open problem 2 is A1-F4's text.
+- **Line 150.** The claim is weakened, per the ruling.
 
 # Version 2 (2026-12-10)
 
