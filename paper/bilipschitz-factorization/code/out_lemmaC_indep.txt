@@ -1,0 +1,27 @@
+recurrence vs series, lam=1.0, t=0.07, j<=40: max abs diff = 6.33e-81
+recurrence vs series, lam=-1.0, t=0.07, j<=40: max abs diff = 8.43e-81
+recurrence vs series, lam=3.0, t=0.07, j<=40: max abs diff = 1.27e-80
+lam=1.0 phi=2*J0: G=0.2951, a=11.08, A=44.62, kphi=0.6, C1=278.9, r1=0.003585, Lam=0.321
+  N=    1 beta=0.584 | proved range [C1 d, r1], d=3.21e-06: max|eta|/(d/r+r)=0.127 (a=11.08), maxQ=0.127 (A=44.62) | wide range [2d, 1/4], d=1e-3: max|eta|/(d/r+r)=0.189, maxQ=0.187
+  N=    2 beta=0.584 | proved range [C1 d, r1], d=3.21e-06: max|eta|/(d/r+r)=0.815 (a=11.08), maxQ=0.916 (A=44.62) | wide range [2d, 1/4], d=1e-3: max|eta|/(d/r+r)=0.997, maxQ=1.085
+  N=    5 beta=0.584 | proved range [C1 d, r1], d=3.21e-06: max|eta|/(d/r+r)=0.809 (a=11.08), maxQ=0.608 (A=44.62) | wide range [2d, 1/4], d=1e-3: max|eta|/(d/r+r)=1.868, maxQ=1.084
+  N=   20 beta=0.584 | proved range [C1 d, r1], d=3.21e-06: max|eta|/(d/r+r)=0.804 (a=11.08), maxQ=0.809 (A=44.62) | wide range [2d, 1/4], d=1e-3: max|eta|/(d/r+r)=1.992, maxQ=1.147
+  N=  100 beta=0.584 | proved range [C1 d, r1], d=3.21e-06: max|eta|/(d/r+r)=0.803 (a=11.08), maxQ=0.783 (A=44.62) | wide range [2d, 1/4], d=1e-3: max|eta|/(d/r+r)=1.992, maxQ=1.151
+  N=  500 beta=0.584 | proved range [C1 d, r1], d=3.21e-06: max|eta|/(d/r+r)=0.803 (a=11.08), maxQ=0.764 (A=44.62) | wide range [2d, 1/4], d=1e-3: max|eta|/(d/r+r)=1.992, maxQ=0.705
+  N= 2000 beta=0.584 | proved range [C1 d, r1], d=3.21e-06: max|eta|/(d/r+r)=0.803 (a=11.08), maxQ=0.528 (A=44.62) | wide range [2d, 1/4], d=1e-3: max|eta|/(d/r+r)=1.992, maxQ=0.924
+lam=-1.0 phi=0.5*I0: G=0.2723, a=10.54, A=42.42, kphi=0.6, C1=265.1, r1=0.003772, Lam=0.321
+  N=    1 beta=0.584 | proved range [C1 d, r1], d=3.56e-06: max|eta|/(d/r+r)=0.124 (a=10.54), maxQ=0.124 (A=42.42) | wide range [2d, 1/4], d=1e-3: max|eta|/(d/r+r)=0.174, maxQ=0.184
+  N=    2 beta=0.584 | proved range [C1 d, r1], d=3.56e-06: max|eta|/(d/r+r)=0.815 (a=10.54), maxQ=0.951 (A=42.42) | wide range [2d, 1/4], d=1e-3: max|eta|/(d/r+r)=0.996, maxQ=1.041
+  N=    5 beta=0.584 | proved range [C1 d, r1], d=3.56e-06: max|eta|/(d/r+r)=0.803 (a=10.54), maxQ=0.790 (A=42.42) | wide range [2d, 1/4], d=1e-3: max|eta|/(d/r+r)=1.868, maxQ=1.089
+  N=   20 beta=0.584 | proved range [C1 d, r1], d=3.56e-06: max|eta|/(d/r+r)=0.803 (a=10.54), maxQ=0.598 (A=42.42) | wide range [2d, 1/4], d=1e-3: max|eta|/(d/r+r)=1.992, maxQ=0.941
+  N=  100 beta=0.584 | proved range [C1 d, r1], d=3.56e-06: max|eta|/(d/r+r)=0.803 (a=10.54), maxQ=0.854 (A=42.42) | wide range [2d, 1/4], d=1e-3: max|eta|/(d/r+r)=1.992, maxQ=1.153
+  N=  500 beta=0.584 | proved range [C1 d, r1], d=3.56e-06: max|eta|/(d/r+r)=0.803 (a=10.54), maxQ=0.878 (A=42.42) | wide range [2d, 1/4], d=1e-3: max|eta|/(d/r+r)=1.992, maxQ=1.016
+  N= 2000 beta=0.584 | proved range [C1 d, r1], d=3.56e-06: max|eta|/(d/r+r)=0.803 (a=10.54), maxQ=0.514 (A=42.42) | wide range [2d, 1/4], d=1e-3: max|eta|/(d/r+r)=1.992, maxQ=0.963
+lam=3.0 phi=2*J0: G=0.9711, a=27.31, A=110.2, kphi=0.6, C1=688.7, r1=0.001452, Lam=1.588
+  N=    1 beta=0.549 | proved range [C1 d, r1], d=5.27e-07: max|eta|/(d/r+r)=0.391 (a=27.31), maxQ=0.380 (A=110.19) | wide range [2d, 1/4], d=1e-3: max|eta|/(d/r+r)=0.622, maxQ=0.568
+  N=    2 beta=0.549 | proved range [C1 d, r1], d=5.27e-07: max|eta|/(d/r+r)=0.847 (a=27.31), maxQ=0.827 (A=110.19) | wide range [2d, 1/4], d=1e-3: max|eta|/(d/r+r)=0.998, maxQ=0.977
+  N=    5 beta=0.549 | proved range [C1 d, r1], d=5.27e-07: max|eta|/(d/r+r)=0.820 (a=27.31), maxQ=0.514 (A=110.19) | wide range [2d, 1/4], d=1e-3: max|eta|/(d/r+r)=1.869, maxQ=1.029
+  N=   20 beta=0.549 | proved range [C1 d, r1], d=5.27e-07: max|eta|/(d/r+r)=0.806 (a=27.31), maxQ=0.820 (A=110.19) | wide range [2d, 1/4], d=1e-3: max|eta|/(d/r+r)=1.992, maxQ=0.910
+  N=  100 beta=0.549 | proved range [C1 d, r1], d=5.27e-07: max|eta|/(d/r+r)=0.802 (a=27.31), maxQ=0.548 (A=110.19) | wide range [2d, 1/4], d=1e-3: max|eta|/(d/r+r)=1.992, maxQ=0.949
+  N=  500 beta=0.549 | proved range [C1 d, r1], d=5.27e-07: max|eta|/(d/r+r)=0.801 (a=27.31), maxQ=0.769 (A=110.19) | wide range [2d, 1/4], d=1e-3: max|eta|/(d/r+r)=1.992, maxQ=0.905
+  N= 2000 beta=0.549 | proved range [C1 d, r1], d=5.27e-07: max|eta|/(d/r+r)=0.801 (a=27.31), maxQ=0.802 (A=110.19) | wide range [2d, 1/4], d=1e-3: max|eta|/(d/r+r)=1.992, maxQ=0.652

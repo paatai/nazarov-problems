@@ -1779,6 +1779,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Hostile B done (05:12 PT): VALID WITH FIXES (one minor: Cor. 3 needs c₁|λ| < 1); Lemma C uniform in N (80-digit test, N ≤ 2000); Theorems 1–2, Cor. 3 NEW AFAWCT.
   Blind B done (05:27 PT): R1–R3 proved (R3 stronger: all small δ). **VERIFIED → N082 second pass** (05:30 PT): prob:lip negative for the NPS map;
   N082 stays PARTIAL (stronger); AUDIT verdict, NOTE, YAML, sheet (5), README updated; paper v2 writer launched (05:32 PT, bc-dc2781f9…).
+  N082 paper v2 writer done (05:58 PT): 20 pp. (v1: 14); title '… is not uniformly Lipschitz' (was 'bi-Lipschitz'); new §8 (Lemma 8.2 Belinskiĭ, Lemma 8.4 =
+  Lemma C, Prop. 8.6 classical method, Theorem G λ_δ ≥ c₀, Theorem H, Remark 8.11 blind's ring-theorem steps); §9 Cor. 9.2 (prob:lip answered negatively, with
+  c₁|λ| < 1); md5 1747e5d0… / 06328fe9…; clean build. Flags: [LV p. 222], [Ah] not accessed; Prop. 8.6 / Remark 8.11 one check each; ‡ quantifier step in Thm H.
+  Source + STATUS + code committed (PDF held back); two v2 paper audits launched.
   N178 constructor C done (04:17 PT; unaudited): Bessel bounds (F2a sharp, F2b), conj:F, conj:L(iii) strong form, universal on-diagonal bound ⟹ **sup_{t≥1}‖P_t‖^rad
   ≤ max{320, 10.7 + 9.7γ^{1/4}} (exact order γ^{1/4}, prob:radial)**, avoiding conj:L(ii) (which fails as stated for large a, numerically). Hostile C (bc-60b933ae…) and
   blind C (bc-76edd811…) launched (04:22 PT).

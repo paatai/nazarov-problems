@@ -1,5 +1,144 @@
 # Status — paper/bilipschitz-factorization
 
+## Version 2 (written, not yet audited)
+
+**Status: written, not yet audited.** Everything below the next horizontal rule is the record of version 1 (revision 2),
+kept unchanged.
+
+- `main.tex` md5 `1747e5d02915d454606c7013f72b28a9`; `main.pdf` md5 `06328fe93cf4e38238aa1f54df8db511`; **20 pages**.
+- Title: *The quasiconformal factorization of Nazarov–Polterovich–Sodin is not uniformly Lipschitz* (short title "The NPS
+  factorization is not uniformly Lipschitz"; pdftitle with ASCII hyphens). Version 1 had "… bi-Lipschitz". The new title is
+  implied by Theorem H for the normalized NPS map h_F; it says nothing about NPS-type maps A∘h_F, which is where Theorem A
+  is still needed.
+- Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}`, pdfcreator and
+  pdfproducer empty (checked with pdfinfo). The acknowledgment sentence occurs exactly once in the PDF text. No other company,
+  product or tool names, e-mail addresses, affiliations or URLs in `main.tex` or the PDF text; the only `https://doi.org/…`
+  strings are the `\href` targets of the DOIs in the bibliography, unchanged from version 1. Script file names were left
+  out of the paper (§10 says "a script of the second write-up" / "a script written by the hostile audit"); the mapping
+  is in the code inventory below.
+- Build: four `pdflatex` passes (pdfTeX 1.40.25, TeX Live 2023/Debian) in a fresh `/tmp/bl_v2build_*` directory; only
+  `main.pdf` was copied back. Log: 0 errors, 0 warnings, 0 undefined references or citations, no `??` (log or PDF text),
+  no overfull or underfull boxes. `\raggedbottom` was added to the preamble to remove one underfull `\vbox` (badness 1158,
+  page 19); this changes only the vertical glue.
+
+### Sources (read only; md5 at the time of writing)
+
+| File | md5 | Use |
+|---|---|---|
+| `paper/bilipschitz-factorization/main.tex` of version 1 (HEAD `95558b34`) | `836602fc78c3e1695147a091c2b596ce` | starting point |
+| `paper/bilipschitz-factorization/main.pdf` of version 1 | `1090230ae9642ebdea81ae84c86503bf` | — |
+| `targets/bilipschitz-factorization/constructor_B.md` | `0fbb4f2b8d979fe3ad4f333bf07a62b2` | second write-up: Lemma M, Lemma C, Prop. P, Theorems 1, 2, Corollary 3, numerics (N1), (N2) |
+| `targets/bilipschitz-factorization/audit_hostile_B.md` | `9c5517ecf69383eb57048357d38e4473` | hostile audit of the second pass: fixes C3-a, S-a, T2-a, P-a, N-a; literature §8 |
+| `targets/bilipschitz-factorization/blind_statements_B.md` | `aa5635a08213dc27b27a65e411428f13` | what the blind was given |
+| `targets/bilipschitz-factorization/blind_reconstruction_B.md` | `582190ac4b4f2e3ca3bba8c358a8ee28` | blind reconstruction of the second pass: Teichmüller steps 3 and 7 (Remark 8.11), stronger form of Theorem H |
+| `targets/bilipschitz-factorization/AUDIT.md` | `1da80b251df40960a659ac7ccf53dbf6` | first-pass audit record (consulted) |
+| `targets/bilipschitz-factorization/NOTE.md` | `f3b7515a5f93916ad6088039845ba40f` | consulted |
+| `targets/ROLES.md` | `75d172d33b685f923181b853a76e43d5` | role description |
+
+### Changes from version 1
+
+- **New §8 "The local scale factor: proofs of Theorems G and H"** (`sec:scale`), with full proofs:
+  - (8.1) composition formula for Beltrami coefficients and the standard facts used (constructor's (Q1), (Q2));
+  - Lemma 8.2 `lem:belinskii` = constructor's Lemma M (upper half of Belinskiĭ's modulus inequality);
+  - (8.3) constants a, A, C₁, r₁ (constructor's (2.1), with G renamed Λ_φ and Λ renamed Λ_λ);
+  - Lemma 8.4 `lem:coeff` = constructor's Lemma C (renamed to avoid a clash with Theorem C). Non-constancy of u_δ is now
+    proved for every δ from F_δ(z*) = 0 and 2∂_zF_δ(z*) = e^{iα}/δ (the hostile audit's observation, §4 there);
+  - (8.5) the model-map bounds; Proposition 8.6 `prop:dini` = constructor's Proposition P, with K written as K_k = (1+k)/(1−k)
+    (this is the hostile audit's P-a, in the form that makes the identity K_{h̃} ≤ K_k L_b exact), marked (†);
+  - §8.4 proof of Theorem G = constructor's Theorem 1 (constants δ₀, c₀ as in (4.1), (4.2) there);
+  - Remark 8.9 `rem:mechanism`: constructor's Remark 4(c) plus the S-a wording (first-order formula from Theorem C,
+    the power law in N marked [Numerical.]);
+  - §8.5 proof of Theorem H = constructor's Theorem 2 with T2-a (Hurwitz on an exhaustion) and the blind's stronger
+    quantifiers (failure for all δ < δ₁; the proof uses the bound only along a sequence; marked (‡));
+  - Remark 8.11 `rem:blind`: the blind's Steps 3 and 7 (injectivity of the limit, and dist(0, ∂H̃(D(0,4))) ≥ c(β), by
+    Teichmüller's ring theorem), marked (†). These are the two steps that version 1's Remark `rem:missing` asserted
+    without proof.
+- **Theorem labels.** Constructor's Theorem 1 → Theorem G (`thm:G`), Theorem 2 → Theorem H (`thm:H`), Corollary 3 →
+  Corollary 9.2 (`cor:lip`). Both theorems are stated in §1.3 after Proposition F, with the definition (1.7) of
+  F_{N,α,δ} and of λ_δ.
+- **§9 (old §8).** Remark `rem:missing` removed. Problem 1 (`prob:bl`) now asks about (BL), (Lip) and (C¹), with the
+  sentence that a positive answer cannot come from the NPS map for a fixed φ (Theorems A, H, Prop. F). Problem 2
+  (`prob:lip`) is headed "answered negatively in Corollary 9.2". New Corollary 9.2 with proof (C3-a applied:
+  c₁|λ| < 1, so inf φ > 0; the statement also allows any positive solution with 1 − c₁|λ| ≤ φ ≤ 1). Scope sentence after it.
+- **§10 (old §9).** Markers [Numerical.] on (a)–(d); new items (e) (Lemma 8.4 tests) and (f) (scale factor versus
+  pointwise derivative), with numbers taken from the rerun outputs; an opening paragraph on the reruns.
+- **Abstract, §1.1, §1.2, §1.3, §1.4, §1.6** updated: the one-sided bound fails for the NPS map; the remaining open
+  questions are (BL), (Lip), (C¹) for other admissible maps and whether some admissible factorization satisfies the one-sided bound.
+- **§1.5 credits**: novelty of Lemma 8.2 (known; [LV, p. 222]), Prop. 8.6 (classical method, routine combination not found),
+  Lemma 8.4 (elementary, N-uniform), Theorems G, H and Corollary 9.2 (new as far as we can tell); the second literature
+  check (54 citing works, titles screened, six 2026 abstracts read; hostile audit §8). New paragraphs "Verification" and
+  "Results added in version 2", and the marker paragraph.
+- **Markers.** (†) `\onepass`: Theorem B, Proposition F, Proposition 9.1 (`prop:lip`) [hostile audit of the first pass
+  only]; Lemma 7.5 (`lem:runge`) and the second proof of Theorem A [blind of the first pass only]; Proposition 8.6 [hostile
+  audit of the second pass only]; Remark 8.11 [blind of the second pass only]. (‡) `\newinpaper`: the quantifier sentence in
+  the proof of Theorem H. `\numerical`: §10 (a)–(f) and the last two sentences of Remark 8.9.
+- Remark 7.6 (`rem:single`) notes that the proof of Theorem H uses the same structure; §1.2 lists Corollary 9.2 and §8 in the
+  sentence on where ‖q‖ < ε₀ is used.
+- Numbering: sections 1–7 unchanged (the new display (1.7) is the last numbered item of §1, so no earlier number moves);
+  new §8; old §8 → §9 (Proposition 9.1, Problems 1 and 2, Corollary 9.2); old §9 → §10.
+
+### Code inventory (`code/`; every file is under 10 kB)
+
+New in version 2 (copied byte for byte, `cmp` identical):
+
+| File | md5 | Origin | Supports | Rerun wall time |
+|---|---|---|---|---|
+| `check_lemmaC.py` | `ae20007cde579cf98f9d6ba9bf16d9e5` | `code_B/` (second write-up) | §10(e), last sentence | 29.6 s |
+| `lemmaC_indep.py` | `3288cbf0e59a4c4dfe5c466545a8dd6d` | `code_hostile_B/` (hostile audit of the second pass) | §10(e) | 29.4 s |
+| `fft_scale.py` | `14c39d4de83fe122c6f15e7901c585a1` | `code_B/` | §10(f), Remark 8.9 | (via the next line) |
+| `run_fft_scan.sh` | `fbcc90b789f31deac64199b81304348f` | `code_B/` | §10(f): runs `fft_scale.py` 37 times | 323.3 s |
+| `out_check_lemmaC.txt` | `5b35378e2c2d2462b857a7a541181078` | rerun output | identical to `code_B/out_check_lemmaC.txt` | — |
+| `out_lemmaC_indep.txt` | `11fc678349e69f0900dba5be5c5eef6d` | rerun output | identical to `code_hostile_B/out_lemmaC_indep.txt` | — |
+| `out_fft_scale.txt` | `6866823d376d830861f093df24af72f4` | rerun output (scan only, 40 lines) | equal to lines 1–40 of `code_B/out_fft_scale.txt` (md5 `9c38078a…`, 61 lines) apart from the start/end times and the per-run seconds | — |
+
+The extension runs of `code_B/` (`run_fft_ext.sh`, lines 41–61 of its output: N = 64, 128) were not copied, because they
+would exceed the time limit; the paper does not use them.
+
+Version-1 files (unchanged; rerun for version 2):
+
+| File | md5 | Rerun wall time | Rerun output versus stored output |
+|---|---|---|---|
+| `residue_formula.py` / `residue_formula_output.txt` | `1b27c7c0…` / `dd520784…` | 5.7 s | identical except the runtime line |
+| `pv_quadrature.py` / `pv_quadrature_output.txt` | `da7b86e3…` / `fcfa972e…` | 41.8 s | identical except the runtime line |
+| `exact_models.py` / `exact_models_output.txt` | `99af662a…` / `095c203e…` | 1.7 s | identical (same md5) |
+| `beltrami_fft.py` / `beltrami_fft_output.txt` | `f5fb5074…` / `94f15794…` | 105.8 s | identical except the runtime line (105.5 s vs 70.4 s) |
+| `beltrami_fft_grid.py` / `beltrami_fft_grid_output.txt` | `813e9788…` / `cc8ce429…` | not rerun | (grid study of §10(d); long run, not needed for version 2) |
+
+The stored version-1 outputs were kept, since they differ from the rerun outputs only in the printed run times.
+
+Rerun protocol: all scripts copied to a fresh directory `/tmp/bl_v2rerun_133244`, run one after another from 13:32:45 to
+13:41:42 UTC, each pinned to one core (`taskset -c 0`), `nice -n 10`, `timeout 900`, with `OMP_NUM_THREADS`,
+`OPENBLAS_NUM_THREADS` and `MKL_NUM_THREADS` set to 1; all exit codes 0; total 537 s. Note: `run_fft_scan.sh` itself sets
+the thread variables to 2 and `fft_scale.py` requests 2 FFT workers, so for that script the one-thread limit was enforced
+only by the pinning to one core. Python 3.12.3, numpy 2.5.5, scipy 1.18.1, mpmath 1.3.0. No new computations were done.
+
+### Items for the auditors
+
+1. **Citations not accessed.** [LV, p. 222] for Belinskiĭ's inequality (taken from the hostile audit, §8); [Ah, Ch. I],
+   [Ah, Chs. I and II], [LV, Chs. III and IV] for the standard facts before (8.1) (from the constructor's (Q1), (Q2)); and
+   [Ah, Ch. III], [LV, Ch. II] for Teichmüller's ring theorem in Remark 8.11 (from the blind's (T4)). Please check the
+   chapter and page numbers against the books.
+2. **One-pass material.** Proposition 8.6 was checked only by the hostile audit of the second pass, and Remark 8.11 only by
+   the blind reconstruction of the second pass. Theorem H does not depend on Remark 8.11.
+3. **(‡) quantifier change in Theorem H.** The constructor's Theorem 2 gives failure along a sequence δ_i → 0; the paper
+   states the blind's stronger form (failure for all δ < δ₁). The proof is the constructor's, with the contradiction
+   hypothesis weakened to "for every α there are arbitrarily small δ with the bound". Please check this step.
+4. **Lemma 8.4 non-constancy.** The constructor derived non-constancy of u_δ from the lemma when C₁δ < r₁; the paper uses the
+   hostile audit's direct argument at z* for every δ > 0 (needed in the definition of λ_δ in §1.3).
+5. **Proposition 8.6 formulation.** The constructor's hypothesis "K-qc with ‖μ_h‖ ≤ k" was replaced by "W^{1,2}_loc
+   homeomorphism with |μ_h| ≤ k", with K_k = (1+k)/(1−k) in the conclusion. In the proof of Theorem G, k = k_φ and K_k = K.
+6. **Corollary 9.2.** Includes C3-a. The statement is phrased as sup_F ess sup_{½D} |Dh_F| = ∞ and also covers any positive
+   solution φ with 1 − c₁|λ| ≤ φ ≤ 1; the reduction to Problem 2 (choose |λ| ≤ ε₁) is in the last sentence of the proof.
+7. **Numerical wording.** Remark 8.9 says |∂_zΦ_b(1)| "behaves roughly like N^{−b}"; the data (§10(f)) are 0.744, 0.508,
+   0.417 (b = 0.3) and 2.237, 4.977, 7.482 (b = −0.6) at N = 4, 16, 32. §10(f) says it uses the limit coefficient (the
+   hostile's N-a); the hostile's true-coefficient run is described only in the credits, since its script was not copied.
+8. **Title change** (bi-Lipschitz → Lipschitz); see above. Please confirm that it is accurate and not overstated.
+9. **Theorem D**, the DOI `\href`s and the other version-1 items below are unchanged; the version-1 flags still apply.
+10. **Novelty.** "Second search … December 2026 … 54 works citing [NPS] … in a bibliographic database" paraphrases the
+    hostile audit's §8 (database name omitted from the paper by the formalities).
+
+---
+
 - Target: bilipschitz-factorization (P034-Q2; problem N082).
   - The source is F. Nazarov, L. Polterovich and M. Sodin, *Sign and area in nodal geometry of Laplace eigenfunctions*,
     Amer. J. Math. 127 (2005), no. 4, 879–910 (doi:10.1353/ajm.2005.0030), arXiv:math/0402412v2. The passage is §7.1
