@@ -263,3 +263,62 @@ My PDF (550,659 bytes) differs from the stored `main.pdf` only in timestamps, an
 5. **The ‡ legend.** After both paper audits, the legend in §1.6 may need updating, at your discretion. Its clause "and those added in
    version~2 are not yet audited" occurs once in `main.tex`.
 6. **Resources.** The reruns used one core; their total wall time was about 35 s.
+
+## Confirmation of revision 1
+
+Checked: commit `f0f45bf1`; `main.tex` md5 `63e9bbb954d50941a26fec025cab6035` (the working tree is identical to the commit);
+working-tree `main.pdf` md5 `ee63a95953cb00da8dc4580313f977e0`, 19 pages; `STATUS.md`, section "Version 2, revision 1". No git
+write command was run, only this report was edited, and `AUDIT_paper_2_v2.md` and `code_audit2_v2/` were not opened.
+
+### Verdict: FAIL, with a one-token fix; everything else passes
+
+The upper endpoint of the r_1 range in §10 is exceeded by the stored value.
+- Old: `$0.652\sqrt{k/n}$` (occurs exactly once in `main.tex`)
+- New: `$0.653\sqrt{k/n}$`
+
+The stored values of $r_1/\sqrt{k/n}$ at $p=6$, $n=200$, $k=2,4,8,12,16$ (`code/sym_bern_n200_p6.jsonl`) are 0.6143, 0.60600,
+0.6132, 0.6296 and 0.65212. The lower endpoint 0.606 holds, but the upper endpoint 0.652 is exceeded at $k=16$ by
+$1.2\cdot10^{-4}$.
+
+Read as rounded extremes, the sentence would be acceptable. The paper, however, treats such numbers as bounds:
+- §1.6 lists F6, "a numerical bound reads $r_\Delta/n\le0.802$, not $0.80$";
+- revision 1 itself rejected "at most 1.14" because $1.1416>1.14$.
+
+Under that reading, "between $0.606\sqrt{k/n}$ and $0.652\sqrt{k/n}$" is false at $k=16$, and 0.653 makes it true. My R1 used 0.60
+and 0.66 for this reason; either version is fine.
+
+### (a) My fixes
+
+R2, R3, R4, R5a and R5b are in place exactly as I wrote them. R1 is in place in substance except for the upper endpoint above.
+
+### (b) The other changes
+
+**The legend.** The new sentence "and those added in version~2 were checked in the audits of version~2 of this paper" is accurate.
+Comparing the `\newinpaper` occurrences in `0540fc73` and `141d1568` shows that version 2 added exactly two ‡ items: the $k=1$ sentence
+in §9.4 and the "no conflict with [HI26]" remark in §9.6. This audit confirmed both.
+
+**The rejected "at most" wording.** Not applying the other auditor's "at most" wording is correct. With 1.14 and 1.25 it would be
+false, since the stored maxima are 1.1416 and 1.2515. "The largest values found … are 0.96, 1.14, 1.25" is accurate as the roundings of
+0.9576, 1.1416 and 1.2515.
+
+### (c) Nothing else changed
+
+Applying the seven replacements listed in `STATUS.md` to `main.tex` of `141d1568` reproduces `main.tex` of `f0f45bf1` byte for byte.
+Five lines changed. Each Old string occurred once before the change and does not occur after it.
+
+Between the two commits, `code/` is unchanged. Within `paper/heat-smoothing-real/`, only `main.tex`, `STATUS.md` and the audit files
+changed.
+
+### (d) Fresh build
+
+I ran four `pdflatex` passes of the working-tree `main.tex` in a fresh `/tmp` directory:
+- each pass exits 0;
+- 0 errors and 0 warnings (the only log lines matching "warning" or "rerun" are package information from `infwarerr` and
+  `rerunfilecheck`);
+- 0 overfull or underfull boxes, no undefined references, no "??" in the text;
+- 19 pages, with author "Curated by Paata Ivanisvili".
+
+The fresh PDF has the same size as the working-tree `main.pdf` (550,727 bytes). The two files differ only in CreationDate, ModDate
+and `/ID` (74 bytes), and their text dumps are identical.
+
+Once the one-token fix is applied, rebuild and update the md5s of `main.tex` and `main.pdf` in `STATUS.md`. No other change is needed.

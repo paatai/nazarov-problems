@@ -1760,6 +1760,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N213 paper v2 audit 1 (05:38 PT): PASS WITH FIXES (R1–R5: §10 numbers, abstract 'not journal-refereed', FHKL16 pages, §11 wording); §9 re-derived; both ‡
   items correct; 86 code files match. Revision 1 by the coordinator (05:41 PT; 7 replacements merging both; a2 R1 resolved by a1 R2's exact roundings; 19 pp.;
   md5 63e9bbb9… / ee63a959…; clean build); confirmations requested.
+  Confirmations (05:46 PT): audit 2 PASS; audit 1 FAIL on one token (stored max 0.6521179 > 0.652). Revision 2 (05:48 PT): 0.652 → 0.653 (min 0.6060003 ≥ 0.606 kept);
+  md5 e1f575d0… / 60baded1…; clean build; confirmations requested from both.
   N060 constructor D done (04:15 PT; unaudited): Theorem HL (half-line classification ν = b·t_+^{β/2}), HL′ (Martin representation via Choquet–Deny), GAP (prob:gaps
   positive under (H1)), G (finitely many gaps), AH (two-atom threshold r_* > 2; every number of gaps), IA; missing Lemma AC. Hostile D (bc-ed27364a…) and
   blind D (bc-50ca98dd…) launched (04:20 PT).

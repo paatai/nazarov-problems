@@ -1,0 +1,12 @@
+main.tex md5 8c73eafba40cc524fc78d8e013a06af6 (expected)
+R1 (minor): Old occurs 1x (line 1799), New occurs 0x -> OK
+R2 (minor): Old occurs 1x (line 1799), New occurs 0x -> OK
+R3 (minor): Old occurs 1x (line 1053), New occurs 0x -> OK
+R4 (minor): Old occurs 1x (line 393), New occurs 0x -> OK
+R5 (minor): Old occurs 1x (line 1685), New occurs 0x -> OK
+R6 (minor): Old occurs 1x (line 2119), New occurs 0x -> OK
+R7 (minor): Old occurs 1x (line 1912), New occurs 0x -> OK
+R8 (minor): Old occurs 1x (line 1957), New occurs 0x -> OK
+R9 (minor): Old occurs 1x (line 2089), New occurs 0x -> OK
+patched build in /tmp/audit1_v4_patched_11b_okby: rc=0 errors=0 warnings=0 undefined=0 overfull=0 underfull=0 pages=['57']
+ALL OK

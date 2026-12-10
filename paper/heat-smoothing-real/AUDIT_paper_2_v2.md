@@ -212,3 +212,32 @@ checked both items (Section 4). The final version should not say that they are u
 5. I checked the fixes mechanically. All nine Old strings of §§6-7 occur exactly once in `main.tex`, and none of the New strings
    occurs before replacement. With all of them applied to a copy in /tmp, four pdflatex passes give 0 errors, 0 warnings, 0
    overfull/underfull boxes and 19 pages. The repository's `main.tex` was not touched.
+
+## Confirmation of revision 1 (2026-12-10, 13:45 UTC)
+
+Audited: commit `f0f45bf1`, `main.tex` md5 `63e9bbb954d50941a26fec025cab6035` (equal to the committed blob), working-tree `main.pdf`
+md5 `ee63a95953cb00da8dc4580313f977e0`, 19 pages. No git write command was run; only this section was added.
+
+**Verdict: PASS.**
+
+- **(a) My fixes.** R2 and R3 are applied exactly. R1 is resolved in substance. The sentence now reads "the largest values found at
+  $n=200$ are $0.96$ ($p=3$, $k\le64$), $1.14$ ($p=1.5$, $k\le100$) and $1.25$ ($p=1.25$, $k\le100$)". These are the nearest roundings of the
+  stored maxima 0.9576, 1.1416 and 1.2515 (`sym_bern_n200_otherp.jsonl`) and of the hostile audit's 0.958, 1.142 and 1.251
+  (`hb_sym200b_otherp.txt`). That removes the overstatement R1 was about. With the new numbers my "at most" wording would indeed be
+  false, so not applying it is right.
+- **(b) The other changes.** The abstract's "a 2026 note, not journal-refereed," matches §1.2 and the entry for [HI26] (my O2).
+  [FHKL16] "no.~1, 167--192" matches OpenAlex (vol. 214, issue 1, pp. 167-192; my O1). In §11, "of the original write-up" twice is
+  correct and needed. Without it, "the checks of the verification passes were rerun" and "the optimizations of §10 were not rerun"
+  would conflict with the version 2 paragraph, which says that the second pass's checks were rerun only in part and that some §10
+  optimizations of the second write-up (`sym_bern.py` at $n=200$, $p=6$; `conj21_cube.py` at $n=8$; three `hb_adversarial.py` runs) were
+  rerun. Restricted to the original write-up, both sentences are the version 1 statements that the version 1 audits verified.
+- **(c) Nothing else changed.** Applying exactly the seven replacements listed in `STATUS.md` to the audited source (commit `141d1568`)
+  gives the revision 1 `main.tex` byte for byte. Each Old string occurred once, and each New string occurs once. The word diff has
+  exactly these changes on five lines (59, 240, 654, 673, 718). Under `paper/heat-smoothing-real/`, only `main.tex`, `STATUS.md` and the
+  audit files changed between the two commits, and `code/` is unchanged. The strings "unrefereed", "not yet audited", "0.61\sqrt",
+  "$1.15$" and "$1.26$" no longer occur. My optional O3-O5 were not applied, which is fine; they were optional.
+- **(d) Build.** Fresh copy in `/tmp/audit2v2_rev1_build`, four pdflatex passes: exit 0 each, 0 errors, 0 warnings, 0 overfull or
+  underfull boxes, no undefined or multiply defined references, no "??", 19 pages. PDF Title is unchanged and PDF Author is "Curated by
+  Paata Ivanisvili". The acknowledgment occurs once. The `pdftotext -layout` output is identical to that of the working-tree `main.pdf`,
+  and all 19 page images (40 dpi) are byte-identical; the PDF md5 differs only through timestamps. The changed sentences render as
+  intended.

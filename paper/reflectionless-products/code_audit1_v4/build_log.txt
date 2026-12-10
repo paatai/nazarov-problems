@@ -1,0 +1,22 @@
+builddir: /tmp/audit1_v4_build_ag0ZuD
+8c73eafba40cc524fc78d8e013a06af6  main.tex
+pass 1: rc=0
+pass 2: rc=0
+pass 3: rc=0
+pass 4: rc=0
+--- log checks (final pass)
+errors (lines starting with '!'): 0
+LaTeX/Package/Class warnings: 0
+undefined: 0
+overfull: 0  underfull: 0
+?? in log: 0
+Title:           Reflectionless measures for Riesz transforms of codimension smaller than one: product measures and concentric spheres
+Author:          Curated by Paata Ivanisvili
+Creator:         
+Producer:        
+Pages:           57
+?? in PDF text: 0
+md5 of built PDF: f20be251142f5caf53335961badd3ee6 (working-tree PDF: 28cbabb578a8e5ef59437d124bba0d4f)
+PDF text of fresh build IDENTICAL to working-tree PDF text
+pages of working-tree PDF: Pages:           57
+DONE

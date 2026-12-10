@@ -1,0 +1,18 @@
+workdir: /tmp/audit1_v4_rerun_vecE8u
+python 3.12.3 numpy 2.5.5 scipy 1.18.1 mpmath 1.3.0
+check_kernel_tail_output.txt             rc=0     0.6 s  IDENTICAL  stored_md5=b5308f3a77ffff8a4c394feddeaf8532  rerun_md5=b5308f3a77ffff8a4c394feddeaf8532
+r_star_scan_output.txt                   rc=0     1.5 s  IDENTICAL  stored_md5=de38e3bfca8d34897aef8b90fe2f0284  rerun_md5=de38e3bfca8d34897aef8b90fe2f0284
+atoms_halfline_b03_output.txt            rc=0     0.9 s  IDENTICAL  stored_md5=e9d996f2d94faedb718a6c7d613e4e05  rerun_md5=e9d996f2d94faedb718a6c7d613e4e05
+atoms_halfline_b05_output.txt            rc=0     1.3 s  IDENTICAL  stored_md5=a9f41bfeb3304ab9ce4f08da03534ca1  rerun_md5=a9f41bfeb3304ab9ce4f08da03534ca1
+atoms_halfline_b08_output.txt            rc=0     1.8 s  IDENTICAL  stored_md5=116498a59b02d22bd38a5e3cbb9fff03  rerun_md5=116498a59b02d22bd38a5e3cbb9fff03
+indep_phi_poisson_output.txt             rc=0     0.4 s  IDENTICAL  stored_md5=138f331ed5095bf9fbc9da8faebca44f  rerun_md5=138f331ed5095bf9fbc9da8faebca44f
+indep_rstar_output.txt                   rc=0    10.8 s  IDENTICAL  stored_md5=132455f9e52726c941c3acae48b4f13b  rerun_md5=132455f9e52726c941c3acae48b4f13b
+interval_atom_conv_b05_output.txt        rc=0     4.7 s  IDENTICAL  stored_md5=fb5d80c3b4483699ea7e8bef95ef006d  rerun_md5=fb5d80c3b4483699ea7e8bef95ef006d
+    stderr: /tmp/audit1_v4_rerun_vecE8u/interval_atom.py:87: RuntimeWarning: divide by zero encountered in log1p   one_minus = lambda x: -np.expm1(beta * np.log1p(-(1 - t) / (x - t))) 
+interval_atom_curve_b03_output.txt       rc=0    20.9 s  IDENTICAL  stored_md5=e9de4841cc6578cb152fb081da40d836  rerun_md5=e9de4841cc6578cb152fb081da40d836
+    stderr: /tmp/audit1_v4_rerun_vecE8u/interval_atom.py:87: RuntimeWarning: divide by zero encountered in log1p   one_minus = lambda x: -np.expm1(beta * np.log1p(-(1 - t) / (x - t))) 
+interval_atom_curve_b05_output.txt       rc=0    20.5 s  IDENTICAL  stored_md5=0e93b38da355ee03ca0435567b91b5db  rerun_md5=0e93b38da355ee03ca0435567b91b5db
+    stderr: /tmp/audit1_v4_rerun_vecE8u/interval_atom.py:87: RuntimeWarning: divide by zero encountered in log1p   one_minus = lambda x: -np.expm1(beta * np.log1p(-(1 - t) / (x - t))) 
+interval_atom_curve_b08_output.txt       rc=0    19.8 s  IDENTICAL  stored_md5=1252c22fd6c8f4367a55353a295a2202  rerun_md5=1252c22fd6c8f4367a55353a295a2202
+    stderr: /tmp/audit1_v4_rerun_vecE8u/interval_atom.py:87: RuntimeWarning: divide by zero encountered in log1p   one_minus = lambda x: -np.expm1(beta * np.log1p(-(1 - t) / (x - t))) 
+DONE

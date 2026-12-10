@@ -1,4 +1,9 @@
-## Version 2, revision 1 (coordinator, 2026-12-10 13:40 UTC) — awaiting confirmation by both v2 auditors
+## Version 2, revision 2 (coordinator, 2026-12-10 13:48 UTC) — awaiting confirmation by both v2 auditors
+
+Revision 1 confirmations: audit 2 PASS; audit 1 FAIL on one token — the stored maximum at k = 16 is 0.6521179 > 0.652 (strict reading). Revision 2: '$0.652\sqrt{k/n}$'
+→ '$0.653\sqrt{k/n}$' (the stored minimum 0.6060003 ≥ 0.606, so the lower endpoint stays). `main.tex` md5 `e1f575d0748b636e8ea735d2ed6e4da3`; `main.pdf` md5 `60baded17c9e2a3b69ec3b34bc83822a`, 19 pages; clean build.
+
+## Version 2, revision 1 (coordinator, 2026-12-10 13:40 UTC) (audit 2 PASS; audit 1 FAIL on one token, fixed in revision 2)
 
 Both v2 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v2.md`: R1–R5; audit 2 `AUDIT_paper_2_v2.md`: R1–R3); no mathematical error. Revision 1 = 7 exact
 replacements: (1) §10, p = 6: 'between 0.606√(k/n) and 0.652√(k/n)' (a2 R2; a1 R1 in substance — exact stored range 0.606–0.652); (2) §10, (L2)_p maxima: '1.14
