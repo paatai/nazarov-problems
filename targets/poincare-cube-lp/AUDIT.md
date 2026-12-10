@@ -26,3 +26,16 @@ by two independent computations); A1 — the first-order expansion of s_{p'} at 
 two-point method is correct but implicit in INV18 §3.2 (credited, not claimed); the Boolean case is a corollary of Kahn–Park. Open: whether
 κ_p = 1 near p = 2 uniformly in the dimension (the missing lemma sup_n p_n < 2), which would show that s_{p'} is not sharp near p = 2, not even
 to first order; numerics support κ_p = 1 on [1.1156, 2). **N205: PARTIAL (modest).** Paper: `paper/poincare-cube-lp/`.
+
+## Second pass (constructor B, finished 2026-12-10 03:58 PT; `constructor_B.md`, 519 lines, md5 2a056e745747573464a6a81fccc58e66) — UNAUDITED
+Claims: **Theorem 1** (Ehrhard rearrangement: for 1 < p < ∞, u ∈ W^{1,p}(γ_n) ⟹ u^♯ ∈ W^{1,p}(γ_1), equimeasurable, ∫|(u^♯)′|^p dγ_1 ≤ ∫|∇u|^p dγ_n; self-contained
+Gaussian Pólya–Szegő via isoperimetry, Sard, coarea; the best constant in (G) is dimension-free); **Theorem 2** (Ent_p(ψ) ≤ (1 − 0.00285δ)E|ψ′|^p for p ∈ [2 − δ₀, 2),
+δ₀ non-explicit; blow-up lemma); **Theorem 2E / Corollary 3E: (G) for all n, all φ ∈ W^{1,p}(γ_n), p ∈ [2 − 10⁻⁶, 2) — Problem prob:gauss answered positively**;
+explicit lemmas: E ψ′ = 0 case for p ≥ 1.769 (Lemma 2.4), large perturbations (2.5), Φ_p(a + Z) ≥ 0.0228δ (2.6), linear term ≤ 45.1δ‖g‖_p (2.7), quantitative
+remainder with the gradient split at e^{6000} (4.1). [failed]: half-line decoupling (numerical counterexample); pointwise Bregman bound (first-order loss).
+[numerical]: true threshold p_* ≈ 1.1156 in every dimension. Remaining for the cube: a mixed cube–Gaussian Pólya–Szegő inequality.
+
+## Launched (2026-12-10 04:05 PT)
+- Hostile audit B (bc-2c0065e6…) → `audit_hostile_B.md` (code in `code_hostile_B/`).
+- Blind reconstruction B, level 1 (`blind_statements_B.md`: R1 dimension reduction, R2 1D inequality near p = 2, R3 prob:gauss, R4 mean-zero derivative, R5 affine
+  functions; bc-2a077d0a…) → `blind_reconstruction_B.md` (code in `code_blind_B/`).

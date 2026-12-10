@@ -1,0 +1,15 @@
+/workspace/targets/poincare-cube-lp/code_B/check_lemmas.py:31: RuntimeWarning: invalid value encountered in divide
+  r = (np.abs(1+ts)**q - 1 - q*ts)/np.abs(ts)**q
+min relative slack (should be >= 0 up to rounding): {'E1': np.float64(-0.00022102440263605536), 'E2': np.float64(-0.00022102440263605536), 'E3': np.float64(-0.0002733831965393675)}
+q=1.5: K_q=nan <= 2^(2-q)=1.414214
+q=1.8: K_q=nan <= 2^(2-q)=1.148698
+q=1.9: K_q=nan <= 2^(2-q)=1.071773
+q=1.99: K_q=nan <= 2^(2-q)=1.006956
+p=1.99: min_a A_p(a)/delta = 0.3630 at a=0.0; min of the Lemma-M lower bound /delta = 0.0492
+p=1.95: min_a A_p(a)/delta = 0.3557 at a=0.0; min of the Lemma-M lower bound /delta = 0.0472
+p=1.9: min_a A_p(a)/delta = 0.3468 at a=0.0; min of the Lemma-M lower bound /delta = 0.0449
+delta=0.5: max |theta|/(delta(1+z^2)) = 1.4717  (claimed <= 13)
+delta=0.2: max |theta|/(delta(1+z^2)) = 1.6745  (claimed <= 13)
+delta=0.1: max |theta|/(delta(1+z^2)) = 1.7513  (claimed <= 13)
+delta=0.01: max |theta|/(delta(1+z^2)) = 1.8250  (claimed <= 13)
+delta=0.001: max |theta|/(delta(1+z^2)) = 1.8326  (claimed <= 13)

@@ -1,0 +1,6 @@
+p=1.99: K_p=1.005255 at t=-4.6143; lam_p(num)=1.003633; 1/E|Z|^p=1.003643; lam-K=-0.00162; (K-1)/delta=0.5255 (lam-1)/delta=0.3633
+p=1.95: K_p=1.026556 at t=-4.7117; lam_p(num)=1.017858; 1/E|Z|^p=1.018109; lam-K=-0.00870; (K-1)/delta=0.5311 (lam-1)/delta=0.3572
+p=1.9: K_p=1.053837 at t=-4.8452; lam_p(num)=1.034872; 1/E|Z|^p=1.035926; lam-K=-0.01897; (K-1)/delta=0.5384 (lam-1)/delta=0.3487
+p=1.8: K_p=1.110772 at t=-5.1603; lam_p(num)=1.065842; 1/E|Z|^p=1.070521; lam-K=-0.04493; (K-1)/delta=0.5539 (lam-1)/delta=0.3292
+p=1.7: K_p=1.171298 at t=-5.5620; lam_p(num)=1.091712; 1/E|Z|^p=1.103438; lam-K=-0.07959; (K-1)/delta=0.5710 (lam-1)/delta=0.3057
+(run stopped by the 600 s timeout after p=1.7; values for p<1.7 not computed)
