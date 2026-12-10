@@ -156,3 +156,21 @@ O(γ^{1/2}). Fixes: F1 (E4: the first-passage identity holds for a.e. target at 
 F3 (wording, §8); F4 (note that C's Lemma 4.5 is one-pass in the paper's ledger — re-derived independently in this audit); F5 (the γ = 1600 peak is 0.055γ^{1/2} at
 |x| ≈ 39.3, not 0.052; independent solver: 0.057, 0.054, 0.055); F6, F7 optional. Novelty: NEW AS FAR AS WE CAN TELL (none of the 17 works citing KNRY). Most dangerous
 step: the O(γ^{1/2}) density of the hitting time on [½, ∞) from C's Lemma 4.5 — the only source of γ^{1/2}.
+
+## Blind reconstruction E (bc-c727e4f2…, `blind_reconstruction_E.md`, md5 868132bdca836d677789e215b579c4b6), finished 2026-12-10 07:37 PT — recorded by the coordinator
+Level 1 (`blind_statements_E.md`): **R1–R4 all PROVED; none false; no extra hypothesis.** **R1: ‖P_t‖_{1→∞} ≤ (269 + 45.1·C_A)γ^{1/2}log γ for γ ≥ 100, t ≥ 2** (C_A the
+arrival-density constant of C's Lemma 4.5; cut at the first hit of a circle just outside the target; the angle has spread ≥ 1/(8|x|²) before the hit; R3 integrated
+against the arrival density O(γ^{1/2}); the log γ only from this step); R4 stronger (e^{−γ/8} instead of e^{−3γ/32}, via the first pass's drawup lemma; numerically
+2^{−γ/4}); R3 for γ ≥ 100 at every level a ≥ r₁ (shell [a − 4/γ, a)) and at a₁ = r₁ + γ^{−1/2} (shell [r₁/2, a₁)), C = 727, ε(γ,V) = 0.028(1+V)γ²e^{−γ/8} — so the targets
+r₁/2 ≤ |y| < 1 are covered; R2 (limit ½, Theorem A1 at T = 2 for γ ≥ 4·10⁸). Numerics: R3 ratio ≤ 0.22; R4 far below the bound.
+
+## Coordinator's verdict, fifth pass (2026-12-10 07:40 PT)
+**VERIFIED (hostile audit E: Theorem E VALID WITH FIXES, Corollary E1 VALID; blind reconstruction E, level 1: R1–R4 proved).** Verified by two passes: Lemma E2
+(upcrossing; the blind's stronger e^{−γ/8}), Lemma E3, **Lemma E4 (the correct replacement of the false (M2D): the angular-weighted integrated kernel from a circle is
+O(1 + log⁺(V/α)))**, Proposition E5, **Theorem E: ‖P_t‖_{1→∞} ≤ Cγ^{1/2}log γ for all γ ≥ 100 and t ≥ 2**, **Corollary E1: lim log N(γ,2)/log γ = ½ — the non-radial
+exponent is exactly ½ (the first-pass lower bound is of order γ^{1/2})**. Dependence to disclose: Theorem E uses the arrival-density bound of C's Lemma 4.5 (paper
+Lemma 8.16) at levels a ∈ [a₁, 1) for targets r₁/2 ≤ |y| < 1; that weak form A(γ) ≤ Cγ^{1/2} was checked by the third-pass audit and re-derived independently by this
+pass's hostile audit (F4) — two independent audits, no blind reconstruction of that lemma itself. Required fixes: hostile F1–F5 (F5: the γ = 1600 peak is 0.055γ^{1/2}).
+Novelty: Theorem E and Corollary E1 NEW AS FAR AS WE CAN TELL. **N178 stays PARTIAL (substantially stronger).** Open: whether the factor log γ is needed (a lower bound
+cγ^{1/2}log γ); N(γ,1) and times T ∈ (1,2); Q2(b) (the delay; on the route of Remark rem:route the log γ coefficient is exactly 1/c); the two-sided form of τ_C outside
+the regime. Paper version 5 writer launched.

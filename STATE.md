@@ -1879,10 +1879,13 @@ any statement a writer adds beyond the verified list gets its own blind check be
   ‖M₁f‖_p^p ≥ (1 + κ_n²/(κ_n² + 16(p−1)²A_K²))‖f‖_p^p). Hostile D (bc-7cfaced7…; Bourgain citation + novelty) and blind D (bc-196f13cf…; R1–R4) launched (07:19 PT).
   Blind D (07:35 PT): R1–R4 proved (R2 with 16 → 1). Hostile D (07:35 PT): no error (F1 credit Boman; Bourgain citation confirmed; NEW AFAWCT). **VERIFIED → N029
   fourth pass** (07:38 PT): Question (a) answered for every p; N029 PARTIAL (substantially stronger); AUDIT, NOTE, YAML, sheet (vii), README updated; paper v4 writer
-  launched.
+  launched (07:40 PT, bc-4305fc45…).
 - N178 constructor E done (07:15 PT): claims **‖P_t‖_{1→∞} ≤ Cγ^{1/2}log γ (t ≥ 2) ⟹ exponent exactly ½** (Lemma E4 replaces the false (M2D)). Hostile E
   (bc-3705946f…) and blind E (bc-c727e4f2…; R1–R4) launched (07:19 PT).
-  Hostile E (07:35 PT): Theorem E VALID WITH FIXES, Corollary E1 VALID; Lemma 4.5 (one-pass in the ledger) re-derived by this audit; NEW AFAWCT. Awaiting blind E.
+  Hostile E (07:35 PT): Theorem E VALID WITH FIXES, Corollary E1 VALID; Lemma 4.5 (one-pass in the ledger) re-derived by this audit; NEW AFAWCT. Blind E (07:37 PT):
+  R1–R4 proved (levels a ≥ r₁ and a₁ covered). **VERIFIED → N178 fifth pass** (07:40 PT): exponent exactly ½; N178 PARTIAL (substantially stronger); AUDIT, NOTE,
+  YAML, sheet, README updated; paper v5 writer launched.
+- N060 paper v5 audit 2 (07:37 PT): PASS WITH FIXES (4: T′ credit group; 'repulsion by the exterior mass'; [BHS, §4.4]; 30 digits). Awaiting audit 1.
 - N112 constructor E done (07:06 PT): claims **n = 4 without smoothness** (E2 ends: one vanishing factor suffices, equator not a ridge; E1 interior with h ∈ C¹;
   E3: every BP5 body of revolution in ℝ⁴ is an ellipsoid ⟹ all even n ≥ 4). Hostile E (bc-b70b5840…) and blind E (bc-842ac41b…; level 1, R1–R4) launched (07:09 PT).
   Hostile E (07:29 PT): VALID WITH FIXES (F1–F4 presentation only); E3, E4 NEW AFAWCT. Blind E (07:33 PT): R1–R4 proved (only h ∈ C¹). **VERIFIED → N112 fifth

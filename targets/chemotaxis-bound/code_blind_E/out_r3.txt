@@ -1,0 +1,32 @@
+R3 gamma=100 a=1 shell=[a-4/gamma,a) V=1.5 cells=1125 modes=0..159
+  alpha= 1.0e-03  J=   1.7999  1+log+(V/alpha)=  8.313  ratio= 0.2165
+  alpha= 3.0e-03  J=   1.4409  1+log+(V/alpha)=  7.215  ratio= 0.1997
+  alpha= 1.0e-02  J=   1.0591  1+log+(V/alpha)=  6.011  ratio= 0.1762
+  alpha= 3.0e-02  J=   0.7688  1+log+(V/alpha)=  4.912  ratio= 0.1565
+  alpha= 1.0e-01  J=   0.5342  1+log+(V/alpha)=  3.708  ratio= 0.1441
+  alpha= 3.0e-01  J=   0.3862  1+log+(V/alpha)=  2.609  ratio= 0.1480
+  alpha= 1.0e+00  J=   0.2762  1+log+(V/alpha)=  1.405  ratio= 0.1965
+R3 gamma=400 a=1 shell=[a-4/gamma,a) V=1.5 cells=1125 modes=0..159
+  alpha= 1.0e-03  J=   0.5390  1+log+(V/alpha)=  8.313  ratio= 0.0648
+  alpha= 3.0e-03  J=   0.3316  1+log+(V/alpha)=  7.215  ratio= 0.0460
+  alpha= 1.0e-02  J=   0.1868  1+log+(V/alpha)=  6.011  ratio= 0.0311
+  alpha= 3.0e-02  J=   0.1088  1+log+(V/alpha)=  4.912  ratio= 0.0222
+  alpha= 1.0e-01  J=   0.0598  1+log+(V/alpha)=  3.708  ratio= 0.0161
+  alpha= 3.0e-01  J=   0.0346  1+log+(V/alpha)=  2.609  ratio= 0.0132
+  alpha= 1.0e+00  J=   0.0189  1+log+(V/alpha)=  1.405  ratio= 0.0135
+R3 gamma=100 a=2 shell=[a-4/gamma,a) V=1.5 cells=1625 modes=0..159
+  alpha= 1.0e-03  J=   1.3521  1+log+(V/alpha)=  8.313  ratio= 0.1626
+  alpha= 3.0e-03  J=   0.9785  1+log+(V/alpha)=  7.215  ratio= 0.1356
+  alpha= 1.0e-02  J=   0.6262  1+log+(V/alpha)=  6.011  ratio= 0.1042
+  alpha= 3.0e-02  J=   0.3890  1+log+(V/alpha)=  4.912  ratio= 0.0792
+  alpha= 1.0e-01  J=   0.2204  1+log+(V/alpha)=  3.708  ratio= 0.0594
+  alpha= 3.0e-01  J=   0.1287  1+log+(V/alpha)=  2.609  ratio= 0.0493
+  alpha= 1.0e+00  J=   0.0708  1+log+(V/alpha)=  1.405  ratio= 0.0504
+R3 gamma=400 a=2 shell=[a-4/gamma,a) V=1.5 cells=1625 modes=0..159
+  alpha= 1.0e-03  J=   0.5139  1+log+(V/alpha)=  8.313  ratio= 0.0618
+  alpha= 3.0e-03  J=   0.3128  1+log+(V/alpha)=  7.215  ratio= 0.0434
+  alpha= 1.0e-02  J=   0.1753  1+log+(V/alpha)=  6.011  ratio= 0.0292
+  alpha= 3.0e-02  J=   0.1020  1+log+(V/alpha)=  4.912  ratio= 0.0208
+  alpha= 1.0e-01  J=   0.0560  1+log+(V/alpha)=  3.708  ratio= 0.0151
+  alpha= 3.0e-01  J=   0.0324  1+log+(V/alpha)=  2.609  ratio= 0.0124
+  alpha= 1.0e+00  J=   0.0177  1+log+(V/alpha)=  1.405  ratio= 0.0126

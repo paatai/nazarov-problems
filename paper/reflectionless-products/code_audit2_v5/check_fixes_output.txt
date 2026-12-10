@@ -1,0 +1,12 @@
+fix 1: Old occurs 1 time(s), New occurs 0 time(s) before applying
+fix 2: Old occurs 1 time(s), New occurs 0 time(s) before applying
+fix 3: Old occurs 1 time(s), New occurs 0 time(s) before applying
+fix 4: Old occurs 1 time(s), New occurs 0 time(s) before applying
+fix 5: Old occurs 1 time(s), New occurs 0 time(s) before applying
+fix 6: Old occurs 1 time(s), New occurs 0 time(s) before applying
+pass 1: exit code 0
+pass 2: exit code 0
+pass 3: exit code 0
+pass 4: exit code 0
+errors 0, warnings 0, undefined 0, overfull 0, underfull 0, '??' 0, pages 65
+CLEAN

@@ -1,3 +1,6 @@
+STATUS (2026-12-10 07:40 PT): fifth pass VERIFIED (hostile E + blind E): ‖P_t‖_{1→∞} ≤ Cγ^{1/2}log γ for all data, t ≥ 2; with the first-pass lower bound the
+non-radial exponent is exactly ½. Open: whether log γ is needed; T ∈ (1,2); the delay. N178 PARTIAL (substantially stronger). See AUDIT.md.
+
 STATUS (2026-12-10 06:33 PT): fourth pass VERIFIED (hostile D + blind D): non-radial data in a ball keep the radial order γ^{1/4}; ‖P_t‖_{1→∞} ≲ γ^{3/4} for all data
 (t ≥ 2), so the non-radial exponent lies in [½, ¾]; the missing lemma (M2D) is false as stated. N178 PARTIAL (stronger). See AUDIT.md.
 
