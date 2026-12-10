@@ -1,0 +1,16 @@
+A1. Threshold example f_1 of Theorem 1.3, direct real-axis quadrature (no contour shift), mu = 1
+  q=1.5 (p=3.0000): B'=0.866025, B_*=31.824857, B_*^(1/p) B'^(1/q)=2.8792270188, b_2(p)=2.8792270188
+    x=-0.500: dps= 41, log|f_1(x)|=    -4.26375, log|f_1|+B_*|x|^p=-0.28565, quadrature error estimate / |f_1| = 8.4e-41  (shifted contour, r2_extremal.py: -0.2856)  [0.3s]
+    x=-1.000: dps= 53, log|f_1(x)|=   -32.96927, log|f_1|+B_*|x|^p=-1.14441, quadrature error estimate / |f_1| = 2.1e-40  (shifted contour, r2_extremal.py: -1.1444); local rate -dlog|f_1|/d|x|^p=32.8063  [0.5s]
+    x=-1.500: dps= 86, log|f_1(x)|=  -109.12787, log|f_1|+B_*|x|^p=-1.71897, quadrature error estimate / |f_1| = 5.5e-40; local rate -dlog|f_1|/d|x|^p=32.0668  [1.7s]
+    x=-2.000: dps=150, log|f_1(x)|=  -256.73807, log|f_1|+B_*|x|^p=-2.13921, quadrature error estimate / |f_1| = 5.6e-40  (shifted contour, r2_extremal.py: -2.1334); local rate -dlog|f_1|/d|x|^p=31.9157  [5.5s]
+  q=1.25 (p=5.0000): B'=0.587785, B_*=471.528525, B_*^(1/p) B'^(1/q)=2.2391157375, b_2(p)=2.2391157375
+    x=-0.500: dps= 46, log|f_1(x)|=   -15.56484, log|f_1|+B_*|x|^p=-0.82957, quadrature error estimate / |f_1| = 2.1e-40  (shifted contour, r2_extremal.py: -0.8296)  [1.3s]
+    x=-0.625: dps= 59, log|f_1(x)|=   -46.33945, log|f_1|+B_*|x|^p=-1.37099, quadrature error estimate / |f_1| = 6.4e-40; local rate -dlog|f_1|/d|x|^p=479.9726  [2.2s]
+    x=-0.750: dps= 88, log|f_1(x)|=  -113.71740, log|f_1|+B_*|x|^p=-1.82147, quadrature error estimate / |f_1| = 9.8e-40; local rate -dlog|f_1|/d|x|^p=474.7023  [4.1s]
+    x=-1.000: dps=245, log|f_1(x)|=  -474.06611, log|f_1|+B_*|x|^p=-2.53758, quadrature error estimate / |f_1| = 4.9e-40  (shifted contour, r2_extremal.py: -2.6342); local rate -dlog|f_1|/d|x|^p=472.4674  [34.9s]
+  The direct values agree with r2_extremal.py at x=-0.5 and x=-1 (q=1.5) and at x=-0.5 (q=1.25): the contour
+  shift is legitimate (the branch point at 0 does not spoil the decay on x<0). They disagree with r2 at x=-2
+  (q=1.5) and x=-1 (q=1.25); the steepest-descent computation of a1b agrees with the direct values there, so
+  r2's horizontal-line quadrature is inaccurate for q<2 and |x|>=1. log|f_1|+B_*|x|^p stays bounded above,
+  and the local rate decreases to B_* from above (a slowly decaying prefactor).

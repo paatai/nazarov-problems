@@ -576,6 +576,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
     Ex. 6.3 setting; Prop. 7.2 cites Thm 4.3; r2_extremal not converged for q < 2 (471.506, 31.739, range [−5.29, −0.28] at four points); BD vol. 57; DOIs;
     §8 item 8 provenance). Rulings: neutral wording for the one-sided theorem's attribution (S10 + note S4); no novelty claim for the threshold examples;
     copy audit 2's a1_threshold scripts into code/ and quote accurate values (supersedes audit 1's F9 variant); software names kept. Revision 1 by the writer.
+    Revision 1 done (22:09 PT): all 24 required fixes merged; 20 pp. (from 19), clean; main.tex e9de86bb…, main.pdf c8cdcbd8…; audit 2's two threshold scripts copied
+    into code/. Source + STATUS + code committed (PDF held back). Confirmation requests sent to both auditors.
 
 ## Twenty-second wave: second passes (launched 2026-12-08 11:58 PT; ~3 h; ranked list `targets/SECOND_PASS_CANDIDATES.md`, all STILL OPEN)
 - mini-observations / N146: the |E|^{c+ε} sublevel bound of Borichev–Nazarov–Sodin via equal-mass atomisation + BNS comparison lemma;
