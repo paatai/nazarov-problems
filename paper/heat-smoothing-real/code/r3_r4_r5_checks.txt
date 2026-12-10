@@ -1,0 +1,190 @@
+/workspace/targets/heat-smoothing-real/code_blind_B/r3_r4_r5_checks.py:38: RuntimeWarning: invalid value encountered in scalar divide
+  return lhs / rhs, c
+== R4 (2): max over h of LHS/RHS (must be <= 1); random h of various degrees, and L-BFGS-free random search ==
+   n=4 q=1.25: max LHS/RHS = 0.993976 (at c_h = 0.0067)
+   n=4 q=1.50: max LHS/RHS = 0.981180 (at c_h = 0.0183)
+   n=4 q=2.00: max LHS/RHS = 0.951727 (at c_h = 0.0379)
+   n=4 q=3.00: max LHS/RHS = 0.900168 (at c_h = 0.0519)
+   n=4 q=4.00: max LHS/RHS = 0.726386 (at c_h = 0.1414)
+   n=4 q=6.00: max LHS/RHS = 0.747178 (at c_h = 0.0872)
+   n=6 q=1.25: max LHS/RHS = 0.839568 (at c_h = 0.2507)
+   n=6 q=1.50: max LHS/RHS = 0.848684 (at c_h = 0.1885)
+   n=6 q=2.00: max LHS/RHS = 0.817887 (at c_h = 0.2045)
+   n=6 q=3.00: max LHS/RHS = 0.711164 (at c_h = 0.1732)
+   n=6 q=4.00: max LHS/RHS = 0.597271 (at c_h = 0.2409)
+   n=6 q=6.00: max LHS/RHS = 0.382360 (at c_h = 0.3115)
+   n=8 q=1.25: max LHS/RHS = 0.748155 (at c_h = 0.3567)
+   n=8 q=1.50: max LHS/RHS = 0.708120 (at c_h = 0.3513)
+   n=8 q=2.00: max LHS/RHS = 0.707112 (at c_h = 0.3453)
+   n=8 q=3.00: max LHS/RHS = 0.499439 (at c_h = 0.3756)
+   n=8 q=4.00: max LHS/RHS = 0.369108 (at c_h = 0.4116)
+   n=8 q=6.00: max LHS/RHS = 0.242899 (at c_h = 0.3777)
+== R4 chain with h = g^m (function-wise constants) ==
+   n=6 q=1.25 m=1: max ratio (influence form) 0.669542, (Bernstein form) 0.498943
+   n=6 q=1.25 m=3: max ratio (influence form) 0.318915, (Bernstein form) 0.483084
+   n=6 q=1.25 m=5: max ratio (influence form) 0.208744, (Bernstein form) 0.482172
+   n=6 q=1.50 m=1: max ratio (influence form) 0.648932, (Bernstein form) 0.514204
+   n=6 q=1.50 m=3: max ratio (influence form) 0.310249, (Bernstein form) 0.491969
+   n=6 q=1.50 m=5: max ratio (influence form) 0.207570, (Bernstein form) 0.488748
+   n=6 q=2.00 m=1: max ratio (influence form) 0.657503, (Bernstein form) 0.569421
+   n=6 q=2.00 m=3: max ratio (influence form) 0.463791, (Bernstein form) 0.516586
+   n=6 q=2.00 m=5: max ratio (influence form) 0.416484, (Bernstein form) 0.501221
+   n=6 q=3.00 m=1: max ratio (influence form) 0.448576, (Bernstein form) 0.516528
+   n=6 q=3.00 m=3: max ratio (influence form) 0.341000, (Bernstein form) 0.500573
+   n=6 q=3.00 m=5: max ratio (influence form) 0.133683, (Bernstein form) 0.482469
+   n=8 q=1.25 m=1: max ratio (influence form) 0.550043, (Bernstein form) 0.377658
+   n=8 q=1.25 m=3: max ratio (influence form) 0.181274, (Bernstein form) 0.363258
+   n=8 q=1.25 m=5: max ratio (influence form) 0.141987, (Bernstein form) 0.365662
+   n=8 q=1.50 m=1: max ratio (influence form) 0.541429, (Bernstein form) 0.407790
+   n=8 q=1.50 m=3: max ratio (influence form) 0.184639, (Bernstein form) 0.369146
+   n=8 q=1.50 m=5: max ratio (influence form) 0.143398, (Bernstein form) 0.364317
+   n=8 q=2.00 m=1: max ratio (influence form) 0.604741, (Bernstein form) 0.471093
+   n=8 q=2.00 m=3: max ratio (influence form) 0.509620, (Bernstein form) 0.390339
+   n=8 q=2.00 m=5: max ratio (influence form) 0.411054, (Bernstein form) 0.381279
+   n=8 q=3.00 m=1: max ratio (influence form) 0.368407, (Bernstein form) 0.403487
+   n=8 q=3.00 m=3: max ratio (influence form) 0.283127, (Bernstein form) 0.378656
+   n=8 q=3.00 m=5: max ratio (influence form) 0.115506, (Bernstein form) 0.373849
+== R3: min over f in T^n_d of E[(Delta f) f^(p-1)] / E f^p (L-BFGS) vs lambda ==
+   p= 6 n= 6 d= 3: min Poincare quotient  2.24937  lambda  0.00000  (d = 3)
+   p= 6 n= 6 d= 4: min Poincare quotient  3.68567  lambda  0.00000  (d = 4)
+   p= 6 n= 6 d= 5: min Poincare quotient  5.00000  lambda  0.65461  (d = 5)
+   p= 6 n= 6 d= 6: min Poincare quotient  6.00000  lambda  6.00000  (d = 6)
+   p= 6 n= 8 d= 5: min Poincare quotient  4.17717  lambda  0.00000  (d = 5)
+   p= 6 n= 8 d= 6: min Poincare quotient  5.68567  lambda  0.37453  (d = 6)
+   p= 6 n= 8 d= 7: min Poincare quotient  7.00000  lambda  1.20647  (d = 7)
+   p= 6 n= 8 d= 8: min Poincare quotient  8.00000  lambda  8.00000  (d = 8)
+   p= 6 n=10 d= 7: min Poincare quotient  6.18538  lambda  0.17407  (d = 7)
+   p= 6 n=10 d= 8: min Poincare quotient  7.69943  lambda  0.81614  (d = 8)
+   p= 6 n=10 d= 9: min Poincare quotient  9.00000  lambda  1.81811  (d = 9)
+   p= 6 n=10 d=10: min Poincare quotient 10.00000  lambda 10.00000  (d = 10)
+   p=10 n= 6 d= 3: min Poincare quotient  1.71170  lambda  0.00000  (d = 3)
+   p=10 n= 6 d= 4: min Poincare quotient  3.43459  lambda  0.00000  (d = 4)
+   p=10 n= 6 d= 5: min Poincare quotient  5.00000  lambda  0.10840  (d = 5)
+   p=10 n= 6 d= 6: min Poincare quotient  6.00000  lambda  6.00000  (d = 6)
+   p=10 n= 8 d= 5: min Poincare quotient  3.54979  lambda  0.00000  (d = 5)
+   p=10 n= 8 d= 6: min Poincare quotient  5.43290  lambda  0.00000  (d = 6)
+   p=10 n= 8 d= 7: min Poincare quotient  7.00000  lambda  0.36730  (d = 7)
+   p=10 n= 8 d= 8: min Poincare quotient  8.00000  lambda  8.00000  (d = 8)
+   p=10 n=10 d= 7: min Poincare quotient  5.47969  lambda -0.00000  (d = 7)
+   p=10 n=10 d= 8: min Poincare quotient  7.43290  lambda -0.00000  (d = 8)
+   p=10 n=10 d= 9: min Poincare quotient  9.00000  lambda  0.66967  (d = 9)
+   p=10 n=10 d=10: min Poincare quotient 10.00000  lambda 10.00000  (d = 10)
+== R5: symmetric f of degree <= k; max over f (L-BFGS, Chebyshev basis) of E[|f|^p 1{|sum x|>=s}]/||f||_p^p vs 2 e^(-lam) ==
+   p=1.25 n=100 k=0 lam=0.0: s=   0.00  max ratio 1.000e+00  bound 2.000e+00
+   p=1.25 n=100 k=0 lam=1.0: s=  17.06  max ratio 8.863e-02  bound 7.358e-01
+   p=1.25 n=100 k=0 lam=3.0: s=  29.54  max ratio 3.518e-03  bound 9.957e-02
+   p=1.25 n=100 k=1 lam=0.0: s=  20.96  max ratio 1.330e-01  bound 2.000e+00
+   p=1.25 n=100 k=1 lam=1.0: s=  27.03  max ratio 3.214e-02  bound 7.358e-01
+   p=1.25 n=100 k=1 lam=3.0: s=  36.22  max ratio 1.243e-03  bound 9.957e-02
+   p=1.25 n=100 k=2 lam=0.0: s=  29.65  max ratio 6.100e-02  bound 2.000e+00
+   p=1.25 n=100 k=2 lam=1.0: s=  34.20  max ratio 1.074e-02  bound 7.358e-01
+   p=1.25 n=100 k=2 lam=3.0: s=  41.85  max ratio 1.214e-03  bound 9.957e-02
+   p=1.25 n=100 k=4 lam=0.0: s=  41.93  max ratio 1.415e-02  bound 2.000e+00
+   p=1.25 n=100 k=4 lam=1.0: s=  45.26  max ratio 3.254e-03  bound 7.358e-01
+   p=1.25 n=100 k=4 lam=3.0: s=  51.29  max ratio 2.326e-04  bound 9.957e-02
+   p=1.25 n=400 k=0 lam=0.0: s=   0.00  max ratio 1.000e+00  bound 2.000e+00
+   p=1.25 n=400 k=0 lam=1.0: s=  34.11  max ratio 7.999e-02  bound 7.358e-01
+   p=1.25 n=400 k=0 lam=3.0: s=  59.08  max ratio 3.129e-03  bound 9.957e-02
+   p=1.25 n=400 k=1 lam=0.0: s=  41.93  max ratio 1.485e-01  bound 2.000e+00
+   p=1.25 n=400 k=1 lam=1.0: s=  54.05  max ratio 2.904e-02  bound 7.358e-01
+   p=1.25 n=400 k=1 lam=3.0: s=  72.45  max ratio 1.688e-03  bound 9.957e-02
+   p=1.25 n=400 k=2 lam=0.0: s=  59.29  max ratio 5.631e-02  bound 2.000e+00
+   p=1.25 n=400 k=2 lam=1.0: s=  68.40  max ratio 1.385e-02  bound 7.358e-01
+   p=1.25 n=400 k=2 lam=3.0: s=  83.70  max ratio 1.212e-03  bound 9.957e-02
+   p=1.25 n=400 k=4 lam=0.0: s=  83.85  max ratio 1.441e-02  bound 2.000e+00
+   p=1.25 n=400 k=4 lam=1.0: s=  90.52  max ratio 3.543e-03  bound 7.358e-01
+   p=1.25 n=400 k=4 lam=3.0: s= 102.58  max ratio 2.980e-04  bound 9.957e-02
+   p=1.50 n=100 k=0 lam=0.0: s=   0.00  max ratio 1.000e+00  bound 2.000e+00
+   p=1.50 n=100 k=0 lam=1.0: s=  17.89  max ratio 8.863e-02  bound 7.358e-01
+   p=1.50 n=100 k=0 lam=3.0: s=  30.98  max ratio 1.790e-03  bound 9.957e-02
+   p=1.50 n=100 k=1 lam=0.0: s=  20.96  max ratio 1.593e-01  bound 2.000e+00
+   p=1.50 n=100 k=1 lam=1.0: s=  27.56  max ratio 4.037e-02  bound 7.358e-01
+   p=1.50 n=100 k=1 lam=3.0: s=  37.41  max ratio 1.668e-03  bound 9.957e-02
+   p=1.50 n=100 k=2 lam=0.0: s=  29.65  max ratio 8.791e-02  bound 2.000e+00
+   p=1.50 n=100 k=2 lam=1.0: s=  34.62  max ratio 1.686e-02  bound 7.358e-01
+   p=1.50 n=100 k=2 lam=3.0: s=  42.88  max ratio 9.170e-04  bound 9.957e-02
+   p=1.50 n=100 k=4 lam=0.0: s=  41.93  max ratio 2.951e-02  bound 2.000e+00
+   p=1.50 n=100 k=4 lam=1.0: s=  45.58  max ratio 7.489e-03  bound 7.358e-01
+   p=1.50 n=100 k=4 lam=3.0: s=  52.13  max ratio 2.343e-04  bound 9.957e-02
+   p=1.50 n=400 k=0 lam=0.0: s=   0.00  max ratio 1.000e+00  bound 2.000e+00
+   p=1.50 n=400 k=0 lam=1.0: s=  35.78  max ratio 7.999e-02  bound 7.358e-01
+   p=1.50 n=400 k=0 lam=3.0: s=  61.97  max ratio 2.248e-03  bound 9.957e-02
+   p=1.50 n=400 k=1 lam=0.0: s=  41.93  max ratio 1.771e-01  bound 2.000e+00
+   p=1.50 n=400 k=1 lam=1.0: s=  55.12  max ratio 3.664e-02  bound 7.358e-01
+   p=1.50 n=400 k=1 lam=3.0: s=  74.82  max ratio 1.573e-03  bound 9.957e-02
+   p=1.50 n=400 k=2 lam=0.0: s=  59.29  max ratio 8.151e-02  bound 2.000e+00
+   p=1.50 n=400 k=2 lam=1.0: s=  69.25  max ratio 2.152e-02  bound 7.358e-01
+   p=1.50 n=400 k=2 lam=3.0: s=  85.76  max ratio 1.403e-03  bound 9.957e-02
+   p=1.50 n=400 k=4 lam=0.0: s=  83.85  max ratio 3.016e-02  bound 2.000e+00
+   p=1.50 n=400 k=4 lam=1.0: s=  91.17  max ratio 8.177e-03  bound 7.358e-01
+   p=1.50 n=400 k=4 lam=3.0: s= 104.26  max ratio 5.078e-04  bound 9.957e-02
+   p=2.00 n=100 k=0 lam=0.0: s=   0.00  max ratio 1.000e+00  bound 2.000e+00
+   p=2.00 n=100 k=0 lam=1.0: s=  20.00  max ratio 5.689e-02  bound 7.358e-01
+   p=2.00 n=100 k=0 lam=3.0: s=  34.64  max ratio 4.088e-04  bound 9.957e-02
+   p=2.00 n=100 k=1 lam=0.0: s=  20.96  max ratio 2.174e-01  bound 2.000e+00
+   p=2.00 n=100 k=1 lam=1.0: s=  28.97  max ratio 3.609e-02  bound 7.358e-01
+   p=2.00 n=100 k=1 lam=3.0: s=  40.49  max ratio 6.022e-04  bound 9.957e-02
+   p=2.00 n=100 k=2 lam=0.0: s=  29.65  max ratio 1.612e-01  bound 2.000e+00
+   p=2.00 n=100 k=2 lam=1.0: s=  35.76  max ratio 3.667e-02  bound 7.358e-01
+   p=2.00 n=100 k=2 lam=3.0: s=  45.59  max ratio 1.074e-03  bound 9.957e-02
+   p=2.00 n=100 k=4 lam=0.0: s=  41.93  max ratio 9.633e-02  bound 2.000e+00
+   p=2.00 n=100 k=4 lam=1.0: s=  46.45  max ratio 1.522e-02  bound 7.358e-01
+   p=2.00 n=100 k=4 lam=3.0: s=  54.39  max ratio 5.258e-04  bound 9.957e-02
+   p=2.00 n=400 k=0 lam=0.0: s=   0.00  max ratio 1.000e+00  bound 2.000e+00
+   p=2.00 n=400 k=0 lam=1.0: s=  40.00  max ratio 5.104e-02  bound 7.358e-01
+   p=2.00 n=400 k=0 lam=3.0: s=  69.28  max ratio 5.444e-04  bound 9.957e-02
+   p=2.00 n=400 k=1 lam=0.0: s=  41.93  max ratio 2.397e-01  bound 2.000e+00
+   p=2.00 n=400 k=1 lam=1.0: s=  57.95  max ratio 4.297e-02  bound 7.358e-01
+   p=2.00 n=400 k=1 lam=3.0: s=  80.98  max ratio 8.863e-04  bound 9.957e-02
+   p=2.00 n=400 k=2 lam=0.0: s=  59.29  max ratio 1.514e-01  bound 2.000e+00
+   p=2.00 n=400 k=2 lam=1.0: s=  71.52  max ratio 3.499e-02  bound 7.358e-01
+   p=2.00 n=400 k=2 lam=3.0: s=  91.19  max ratio 1.162e-03  bound 9.957e-02
+   p=2.00 n=400 k=4 lam=0.0: s=  83.85  max ratio 9.923e-02  bound 2.000e+00
+   p=2.00 n=400 k=4 lam=1.0: s=  92.90  max ratio 2.412e-02  bound 7.358e-01
+   p=2.00 n=400 k=4 lam=3.0: s= 108.77  max ratio 1.225e-03  bound 9.957e-02
+   p=4.00 n=100 k=0 lam=0.0: s=   0.00  max ratio 1.000e+00  bound 2.000e+00
+   p=4.00 n=100 k=0 lam=1.0: s=  20.00  max ratio 5.689e-02  bound 7.358e-01
+   p=4.00 n=100 k=0 lam=3.0: s=  34.64  max ratio 4.088e-04  bound 9.957e-02
+   p=4.00 n=100 k=1 lam=0.0: s=  39.46  max ratio 7.797e-03  bound 2.000e+00
+   p=4.00 n=100 k=1 lam=1.0: s=  44.23  max ratio 7.790e-04  bound 7.358e-01
+   p=4.00 n=100 k=1 lam=3.0: s=  52.50  max ratio 1.674e-05  bound 9.957e-02
+   p=4.00 n=100 k=2 lam=0.0: s=  55.80  max ratio 3.480e-04  bound 2.000e+00
+   p=4.00 n=100 k=2 lam=1.0: s=  59.27  max ratio 4.263e-05  bound 7.358e-01
+   p=4.00 n=100 k=2 lam=3.0: s=  65.68  max ratio 1.081e-06  bound 9.957e-02
+   p=4.00 n=100 k=4 lam=0.0: s=  78.91  max ratio 7.117e-08  bound 2.000e+00
+   p=4.00 n=100 k=4 lam=1.0: s=  81.41  max ratio 1.182e-08  bound 7.358e-01
+   p=4.00 n=100 k=4 lam=3.0: s=  86.18  max ratio 2.394e-11  bound 9.957e-02
+   p=4.00 n=400 k=0 lam=0.0: s=   0.00  max ratio 1.000e+00  bound 2.000e+00
+   p=4.00 n=400 k=0 lam=1.0: s=  40.00  max ratio 5.104e-02  bound 7.358e-01
+   p=4.00 n=400 k=0 lam=3.0: s=  69.28  max ratio 5.444e-04  bound 9.957e-02
+   p=4.00 n=400 k=1 lam=0.0: s=  78.91  max ratio 7.685e-03  bound 2.000e+00
+   p=4.00 n=400 k=1 lam=1.0: s=  88.47  max ratio 1.255e-03  bound 7.358e-01
+   p=4.00 n=400 k=1 lam=3.0: s= 105.01  max ratio 3.773e-05  bound 9.957e-02
+   p=4.00 n=400 k=2 lam=0.0: s= 111.60  max ratio 5.281e-04  bound 2.000e+00
+   p=4.00 n=400 k=2 lam=1.0: s= 118.55  max ratio 8.051e-05  bound 7.358e-01
+   p=4.00 n=400 k=2 lam=3.0: s= 131.35  max ratio 3.257e-06  bound 9.957e-02
+   p=4.00 n=400 k=4 lam=0.0: s= 157.82  max ratio 3.011e-06  bound 2.000e+00
+   p=4.00 n=400 k=4 lam=1.0: s= 162.81  max ratio 4.330e-07  bound 7.358e-01
+   p=4.00 n=400 k=4 lam=3.0: s= 172.36  max ratio 1.274e-08  bound 9.957e-02
+   p=6.00 n=100 k=0 lam=0.0: s=   0.00  max ratio 1.000e+00  bound 2.000e+00
+   p=6.00 n=100 k=0 lam=1.0: s=  20.00  max ratio 5.689e-02  bound 7.358e-01
+   p=6.00 n=100 k=0 lam=3.0: s=  34.64  max ratio 4.088e-04  bound 9.957e-02
+   p=6.00 n=100 k=1 lam=0.0: s=  53.64  max ratio 1.026e-04  bound 2.000e+00
+   p=6.00 n=100 k=1 lam=1.0: s=  57.25  max ratio 1.214e-05  bound 7.358e-01
+   p=6.00 n=100 k=1 lam=3.0: s=  63.86  max ratio 3.034e-07  bound 9.957e-02
+   p=6.00 n=100 k=2 lam=0.0: s=  75.86  max ratio 2.657e-08  bound 2.000e+00
+   p=6.00 n=100 k=2 lam=1.0: s=  78.45  max ratio 8.015e-10  bound 7.358e-01
+   p=6.00 n=100 k=2 lam=3.0: s=  83.40  max ratio 1.531e-11  bound 9.957e-02
+   p=6.00 n=400 k=0 lam=0.0: s=   0.00  max ratio 1.000e+00  bound 2.000e+00
+   p=6.00 n=400 k=0 lam=1.0: s=  40.00  max ratio 5.104e-02  bound 7.358e-01
+   p=6.00 n=400 k=0 lam=3.0: s=  69.28  max ratio 5.444e-04  bound 9.957e-02
+   p=6.00 n=400 k=1 lam=0.0: s= 107.28  max ratio 1.429e-04  bound 2.000e+00
+   p=6.00 n=400 k=1 lam=1.0: s= 114.50  max ratio 2.047e-05  bound 7.358e-01
+   p=6.00 n=400 k=1 lam=3.0: s= 127.71  max ratio 7.709e-07  bound 9.957e-02
+   p=6.00 n=400 k=2 lam=0.0: s= 151.72  max ratio 2.904e-07  bound 2.000e+00
+   p=6.00 n=400 k=2 lam=1.0: s= 156.91  max ratio 3.933e-08  bound 7.358e-01
+   p=6.00 n=400 k=2 lam=3.0: s= 166.79  max ratio 1.069e-09  bound 9.957e-02
+   p=6.00 n=400 k=4 lam=0.0: s= 214.57  max ratio 3.904e-13  bound 2.000e+00
+   p=6.00 n=400 k=4 lam=1.0: s= 218.26  max ratio 5.404e-14  bound 7.358e-01
+   p=6.00 n=400 k=4 lam=3.0: s= 225.48  max ratio 2.458e-15  bound 9.957e-02
+elapsed 3.9s

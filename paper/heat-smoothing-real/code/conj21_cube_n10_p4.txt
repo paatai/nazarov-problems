@@ -1,0 +1,9 @@
+n=10 p=4.0 k=1: max sum_i||D_i g||_p^p/(k||g||_p^p) = 1.00000
+n=10 p=4.0 k=2: max sum_i||D_i g||_p^p/(k||g||_p^p) = 1.00000
+n=10 p=4.0 k=3: max sum_i||D_i g||_p^p/(k||g||_p^p) = 1.00000
+n=10 p=4.0 k=4: max sum_i||D_i g||_p^p/(k||g||_p^p) = 0.90896
+n=10 p=4.0 k=5: max sum_i||D_i g||_p^p/(k||g||_p^p) = 0.95001
+n=10 p=4.0 k=6: max sum_i||D_i g||_p^p/(k||g||_p^p) = 0.90318
+n=10 p=4.0 k=7: max sum_i||D_i g||_p^p/(k||g||_p^p) = 0.87632
+n=10 p=4.0 k=8: max sum_i||D_i g||_p^p/(k||g||_p^p) = 0.91868
+n=10 p=4.0 k=9: max sum_i||D_i g||_p^p/(k||g||_p^p) = 0.94785

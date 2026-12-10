@@ -1,0 +1,61 @@
+== A. Lemma P: min over samples of (|a^m-b^m|/2) / |(a-b)/2|^m ==
+  m=1: min ratio = 1.000000000000  (Lemma P claims >= 1)
+  m=3: min ratio = 1.000000000000  (Lemma P claims >= 1)
+  m=5: min ratio = 1.000000000000  (Lemma P claims >= 1)
+  m=7: min ratio = 1.000000000000  (Lemma P claims >= 1)
+  m=9: min ratio = 1.000000000000  (Lemma P claims >= 1)
+  m=2, a=1, b=-1: |a^2-b^2|/2 = 0 < |(a-b)/2|^2 = 1  (fails for even m)
+  m=3, a=1, b=e^(2 pi i/3): |a^3-b^3|/2 = 3.25e-16 < |(a-b)/2|^3 = 0.6495  (fails for complex)
+== D. Symmetric g: max of sum_i ||D_i g||_p^p / ||g||_p^p over symmetric degree <= k ==
+   p= 6 n= 30 k=  1: max    0.00008   min(mk,n) =    3   ratio/bound 0.0000
+   p= 6 n= 30 k=  2: max    0.00061   min(mk,n) =    6   ratio/bound 0.0001
+   p= 6 n= 30 k=  3: max    0.00244   min(mk,n) =    9   ratio/bound 0.0003
+   p= 6 n= 30 k=  5: max    0.02164   min(mk,n) =   15   ratio/bound 0.0014
+   p= 6 n= 30 k=  9: max    1.62489   min(mk,n) =   27   ratio/bound 0.0602
+   p= 6 n= 60 k=  1: max    0.00002   min(mk,n) =    3   ratio/bound 0.0000
+   p= 6 n= 60 k=  2: max    0.00013   min(mk,n) =    6   ratio/bound 0.0000
+   p= 6 n= 60 k=  3: max    0.00045   min(mk,n) =    9   ratio/bound 0.0001
+   p= 6 n= 60 k=  6: max    0.00512   min(mk,n) =   18   ratio/bound 0.0003
+   p= 6 n= 60 k= 10: max    0.05979   min(mk,n) =   30   ratio/bound 0.0020
+   p= 6 n= 60 k= 19: max   10.98514   min(mk,n) =   57   ratio/bound 0.1927
+   p= 6 n=120 k=  1: max    0.00000   min(mk,n) =    3   ratio/bound 0.0000
+   p= 6 n=120 k=  2: max    0.00003   min(mk,n) =    6   ratio/bound 0.0000
+   p= 6 n=120 k=  3: max    0.00010   min(mk,n) =    9   ratio/bound 0.0000
+   p= 6 n=120 k= 13: max    0.01581   min(mk,n) =   39   ratio/bound 0.0004
+   p= 6 n=120 k= 20: max    0.03236   min(mk,n) =   60   ratio/bound 0.0005
+   p= 6 n=120 k= 39: max    0.48755   min(mk,n) =  117   ratio/bound 0.0042
+   p=10 n= 30 k=  1: max    0.00000   min(mk,n) =    5   ratio/bound 0.0000
+   p=10 n= 30 k=  2: max    0.00000   min(mk,n) =   10   ratio/bound 0.0000
+   p=10 n= 30 k=  3: max    0.00000   min(mk,n) =   15   ratio/bound 0.0000
+   p=10 n= 30 k=  5: max    0.00051   min(mk,n) =   25   ratio/bound 0.0000
+   p=10 n= 60 k=  1: max    0.00000   min(mk,n) =    5   ratio/bound 0.0000
+   p=10 n= 60 k=  2: max    0.00000   min(mk,n) =   10   ratio/bound 0.0000
+   p=10 n= 60 k=  3: max    0.00000   min(mk,n) =   15   ratio/bound 0.0000
+   p=10 n= 60 k=  4: max    0.00000   min(mk,n) =   20   ratio/bound 0.0000
+   p=10 n= 60 k=  6: max    0.00001   min(mk,n) =   30   ratio/bound 0.0000
+   p=10 n= 60 k= 11: max    0.07342   min(mk,n) =   55   ratio/bound 0.0013
+   p=10 n=120 k=  1: max    0.00000   min(mk,n) =    5   ratio/bound 0.0000
+   p=10 n=120 k=  2: max    0.00000   min(mk,n) =   10   ratio/bound 0.0000
+   p=10 n=120 k=  3: max    0.00000   min(mk,n) =   15   ratio/bound 0.0000
+   p=10 n=120 k=  8: max    0.00000   min(mk,n) =   40   ratio/bound 0.0000
+   p=10 n=120 k= 12: max    0.00002   min(mk,n) =   60   ratio/bound 0.0000
+   p=10 n=120 k= 23: max    3.63791   min(mk,n) =  115   ratio/bound 0.0316
+   p= 4 n= 30 k=  1: max    0.01136   min(mk,n) =    2   ratio/bound 0.0057
+   p= 4 n= 30 k=  2: max    0.04314   min(mk,n) =    4   ratio/bound 0.0108
+   p= 4 n= 30 k=  3: max    0.10013   min(mk,n) =    6   ratio/bound 0.0167
+   p= 4 n= 30 k=  5: max    0.32173   min(mk,n) =   10   ratio/bound 0.0322
+   p= 4 n= 30 k=  7: max    0.79518   min(mk,n) =   14   ratio/bound 0.0568
+   p= 4 n= 30 k= 14: max    9.05213   min(mk,n) =   28   ratio/bound 0.3233
+   p= 4 n= 60 k=  1: max    0.00562   min(mk,n) =    2   ratio/bound 0.0028
+   p= 4 n= 60 k=  2: max    0.02055   min(mk,n) =    4   ratio/bound 0.0051
+   p= 4 n= 60 k=  3: max    0.04574   min(mk,n) =    6   ratio/bound 0.0076
+   p= 4 n= 60 k= 10: max    0.66271   min(mk,n) =   20   ratio/bound 0.0331
+   p= 4 n= 60 k= 15: max    2.24083   min(mk,n) =   30   ratio/bound 0.0747
+   p= 4 n= 60 k= 29: max    9.07269   min(mk,n) =   58   ratio/bound 0.1564
+   p= 4 n=120 k=  1: max    0.00279   min(mk,n) =    2   ratio/bound 0.0014
+   p= 4 n=120 k=  2: max    0.01004   min(mk,n) =    4   ratio/bound 0.0025
+   p= 4 n=120 k=  3: max    0.02192   min(mk,n) =    6   ratio/bound 0.0037
+   p= 4 n=120 k= 20: max    0.63557   min(mk,n) =   40   ratio/bound 0.0159
+   p= 4 n=120 k= 30: max    1.59296   min(mk,n) =   60   ratio/bound 0.0265
+   p= 4 n=120 k= 59: max   10.87092   min(mk,n) =  118   ratio/bound 0.0921
+elapsed 8.0s

@@ -3,15 +3,17 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{booktabs}
 \usepackage[hidelinks,hypertexnames=false]{hyperref}
-\hypersetup{pdftitle={The heat smoothing conjecture on the Hamming cube: equivalent forms, top tails and narrow spectra},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\hypersetup{pdftitle={The heat smoothing conjecture on the Hamming cube: equivalent forms, top tails, odd powers and narrow spectra},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
 \ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
 
 \numberwithin{equation}{section}
+\raggedbottom
 \newtheorem{theorem}[equation]{Theorem}
 \newtheorem{proposition}[equation]{Proposition}
 \newtheorem{lemma}[equation]{Lemma}
 \newtheorem{corollary}[equation]{Corollary}
 \newtheorem{problem}[equation]{Problem}
+\newtheorem{conjecture}[equation]{Conjecture}
 \theoremstyle{definition}
 \newtheorem{definition}[equation]{Definition}
 \theoremstyle{remark}
@@ -39,20 +41,22 @@
 \newcommand{\auditonly}{\textup{(\textdagger)}}
 \newcommand{\blindonly}{\textup{($\ast$)}}
 \newcommand{\newinpaper}{\textup{(\textdaggerdbl)}}
+\newcommand{\onepass}{\auditonly}
+\newcommand{\numerical}{\textup{[numerical]}}
 \DeclareMathOperator{\Rea}{Re}
 \DeclareMathOperator{\arccosh}{arccosh}
 
 \begin{document}
 
-\title[Heat smoothing on the Hamming cube]{The heat smoothing conjecture on the Hamming cube:\\ equivalent forms, top tails and narrow spectra}
+\title[Heat smoothing on the Hamming cube]{The heat smoothing conjecture on the Hamming cube:\\ equivalent forms, top tails, odd powers and narrow spectra}
 
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
 
 \subjclass[2020]{Primary 42C10; Secondary 47D06, 41A17, 46B20, 65G30}
-\keywords{Hamming cube, heat semigroup, tail spaces, heat smoothing conjecture, Bernstein--Markov inequality, Clarkson's inequalities, analytic semigroups, computer-assisted proof}
+\keywords{Hamming cube, heat semigroup, tail spaces, heat smoothing conjecture, Bernstein--Markov inequality, influences, Clarkson's inequalities, analytic semigroups, computer-assisted proof}
 
 \begin{abstract}
-For $1<p<\infty$ the heat smoothing conjecture of Mendel and Naor asserts that every real function $f$ on $\{-1,1\}^n$ whose Walsh spectrum lies in $\{|S|\ge d\}$ satisfies $\|e^{-t\Delta}f\|_p\le Ce^{-cdt}\|f\|_p$, with $c,C>0$ depending only on $p$. It is open for every $p\ne2$. We collect reductions and special cases. The weak form $\|\Delta f\|_p\ge c'd\|f\|_p$ implies the conjecture with $C=2$, by Stein's analyticity sector and Cauchy's formula; this is known in substance. A splitting inequality obtained from Clarkson's inequalities, $\|\Delta g\|_p^r+\|(n-\Delta)g\|_p^r\le n^r\|g\|_p^r$ with $r=\max\{p,p'\}$, shows that for levels $d\ge\theta n$ the weak form, the conjecture, its version with $C=1$, and the dimension-dependent Bernstein inequality $\|\Delta g\|_p\le(1-c)n\|g\|_p$ for polynomials of degree at most $(1-\theta)n$ are equivalent. Through the reflection $f\mapsto f\prod_ix_i$ we obtain, for levels close to $n$, the sharp rate $e^{-dt}$ with $C=K_p^{\,n-d}$, the version with $C=1$ when $n-d\le(n/20)^{1/\alpha_p}$, and, in every Banach space, the version with $C=1$ when $n-d\le\sqrt{n/2}$. In $L^\infty$ the Bernstein constant on polynomials of degree $k$ equals $n$ once $k\ge\pi/(2\arcsin n^{-1/2})$, so this last range is, up to a constant factor, the limit of the method. For spectra in $\{d\le|S|\le d+m\}$ we prove $\|e^{-t\Delta}f\|\le T_m(3)e^{-dt/2}\|f\|$ in every Banach space. Exact rational arithmetic gives explicit symmetric tail functions at $p=6$ showing that the best constant in the weak form is less than $0.36722$, and that the version with $C=1$ fails at $p=6$ with the rate $10/26$ known for $d=1$. The smallest open case is the inequality $\|\Delta g\|_p\le(1-c)n\|g\|_p$ for $\deg g\le\eps n$, which is equivalent to the conjecture on levels $d\ge(1-\eps)n$.
+For $1<p<\infty$ the heat smoothing conjecture of Mendel and Naor asserts that every real function $f$ on $\{-1,1\}^n$ whose Walsh spectrum lies in $\{|S|\ge d\}$ satisfies $\|e^{-t\Delta}f\|_p\le Ce^{-cdt}\|f\|_p$, with $c,C>0$ depending only on $p$. It is open for $p>2$; for $1<p<2$ an unrefereed 2026 note claims that it fails, with examples at levels $d=o(n)$. We collect reductions and special cases. The weak form $\|\Delta f\|_p\ge c'd\|f\|_p$ implies the conjecture with $C=2$, by Stein's analyticity sector and Cauchy's formula; this is known in substance. A splitting inequality obtained from Clarkson's inequalities, $\|\Delta g\|_p^r+\|(n-\Delta)g\|_p^r\le n^r\|g\|_p^r$ with $r=\max\{p,p'\}$, shows that for levels $d\ge\theta n$ the weak form, the conjecture, its version with $C=1$, and the dimension-dependent Bernstein inequality $\|\Delta g\|_p\le(1-c)n\|g\|_p$ for polynomials of degree at most $(1-\theta)n$ are equivalent. For $p=2m$ with $m$ odd ($p=6,10,14,\dots$) the odd power $g\mapsto g^m$ gives $\sum_i\|D_ig\|_p^p\le mk\|g\|_p^p$ for every $g$ of degree at most $k$. Hence this Bernstein inequality holds for degrees at most $\eps n$ with $\eps<2/p$, and at these $p$ the conjecture holds, with $C=1$, on the levels $d\ge\theta n$ for every $\theta>1-2/p$. The Bernstein inequality at an exponent $q$ implies it at every odd multiple of $q$, so the exponents $1<p\le3$ decide it. Through the reflection $f\mapsto f\prod_ix_i$ we also obtain, for every $p$ and levels close to $n$, the sharp rate $e^{-dt}$ with $C=K_p^{\,n-d}$, the version with $C=1$ when $n-d\le(n/20)^{1/\alpha_p}$, and, in every Banach space, the version with $C=1$ when $n-d\le\sqrt{n/2}$; in $L^\infty$ this last range is, up to a constant factor, the limit of the method. For spectra in $\{d\le|S|\le d+m\}$ we prove $\|e^{-t\Delta}f\|\le T_m(3)e^{-dt/2}\|f\|$ in every Banach space. Exact rational arithmetic gives explicit symmetric tail functions at $p=6$ showing that the best constant in the weak form is less than $0.36722$, and that the version with $C=1$ fails at $p=6$ with the rate $10/26$ known for $d=1$. For symmetric polynomials, the Bernstein inequality at all exponents would follow from a local discrete Freud inequality for the binomial weight at $1<p\le3$, $p\ne2$.
 \end{abstract}
 
 \maketitle
@@ -85,7 +89,7 @@ where for $p\in(\frac32,2)\cup(2,3)$ the proof uses the complex hypercontractivi
 \begin{equation}\label{eq:INbern}
 \|\Delta g\|_p\le10\,k^{\alpha_p}\|g\|_p\qquad(g\in\cP^n_k,\ p>1),
 \end{equation}
-and for every Banach space $X$ and $p\in[1,\infty]$, \cite[Theorems~1 and~4]{EI20} give $\|e^{t\Delta}g\|_{L^p(X)}\le T_k(e^t)\|g\|_{L^p(X)}$ and $\|\Delta g\|_{L^p(X)}\le k^2\|g\|_{L^p(X)}$ for $g$ of degree at most $k$, where $T_k$ is the Chebyshev polynomial (Lemma~\ref{lem:cheb} below gives both for real and for complex $X$, see the proof of Theorem~\ref{thmE}(c)). The linear Bernstein--Markov inequality $\|\Delta g\|_p\le C_pk\|g\|_p$ is open \cite{DDF25}. Domelevo, Durcik, Fragkiadaki, Klein, Oliveira e Silva, Slav\'ikov\'a and Wr\'obel \cite[Proposition~1.8]{DDF25} proved a version of (C2) with mixed norms, $\|e^{-t\Delta}f\|_p\le e^{-c(p,\eps)td}\|f\|_2^{1-\theta}\|f\|_{p_\eps}^\theta$. Mendel and Naor \cite{MN14} and Volberg \cite{Vol24} treat $K$-convex targets, and Zhang \cite{Zh23} proves sharp noncommutative analogues and writes that ``the scalar case still remains open''. In Gauss space of dimension one, the analogue of (W) holds for all $1<p<\infty$ \cite{EI23}. At the endpoint $p=1$ the weak form fails: Ivanisvili, Vershynin and Xie \cite{IVX24} constructed, for every $c_1<\frac12$, functions $f\in\cT^n_{c_1n}$ with $\|\Delta f\|_1\le C(c_1)\|f\|_1$, and they call the case $1<p<\infty$ ``a major open problem''.
+and for every Banach space $X$ and $p\in[1,\infty]$, \cite[Theorems~1 and~4]{EI20} give $\|e^{t\Delta}g\|_{L^p(X)}\le T_k(e^t)\|g\|_{L^p(X)}$ and $\|\Delta g\|_{L^p(X)}\le k^2\|g\|_{L^p(X)}$ for $g$ of degree at most $k$, where $T_k$ is the Chebyshev polynomial (Lemma~\ref{lem:cheb} below gives both for real and for complex $X$, see the proof of Theorem~\ref{thmE}(c)). The linear Bernstein--Markov inequality $\|\Delta g\|_p\le C_pk\|g\|_p$ is open \cite{DDF25} for $p>2$; for $1<p<2$ it is claimed false in \cite{HI26} (see below). For $p\ge2$ and $g$ of degree at most $k$ with values in $[-1,1]$, the elementary bound $\sum_i\|D_ig\|_p^p\le\sum_i\|D_ig\|_2^2\le k$ of Filmus, Hatami, Keller and Lifshitz \cite{FHKL16} (restated as (32) in \cite{EI20}) gives $\sum_i\|D_ig\|_p^p\le k\|g\|_\infty^p$. Domelevo, Durcik, Fragkiadaki, Klein, Oliveira e Silva, Slav\'ikov\'a and Wr\'obel \cite[Proposition~1.8]{DDF25} proved a version of (C2) with mixed norms, $\|e^{-t\Delta}f\|_p\le e^{-c(p,\eps)td}\|f\|_2^{1-\theta}\|f\|_{p_\eps}^\theta$. Mendel and Naor \cite{MN14} and Volberg \cite{Vol24} treat $K$-convex targets, and Zhang \cite{Zh23} proves sharp noncommutative analogues and writes that ``the scalar case still remains open''. In Gauss space of dimension one, the analogue of (W) holds for all $1<p<\infty$ \cite{EI23}. At the endpoint $p=1$ the weak form fails: Ivanisvili, Vershynin and Xie \cite{IVX24} constructed, for every $c_1<\frac12$, functions $f\in\cT^n_{c_1n}$ with $\|\Delta f\|_1\le C(c_1)\|f\|_1$, and they call the case $1<p<\infty$ ``a major open problem''. For $1<p<2$, a note of Heilman and Ivanisvili \cite{HI26}, dated 18 November 2026, claims that the dimension-free Markov--Bernstein inequalities and the heat smoothing conjecture fail on the cube, already for real functions; its examples have levels $d$ with $d/n\to0$. The note is not journal-refereed, and we have not checked its proofs. Its claim concerns only $1<p<2$: it does not concern $p>2$, nor the classes $d\ge\theta n$ of Corollary~\ref{corD} below, nor Problems~\ref{prob:L1} and~\ref{prob:sym}.
 
 \subsection{Results}\label{sec:results}
 Throughout, $1<p<\infty$, $p'=p/(p-1)$, $r=\max\{p,p'\}$, $K_p=\max\{\sqrt{p-1},1/\sqrt{p-1}\}$, and
@@ -146,7 +150,7 @@ and $\|\Delta f\|_{L^q(X)}\ge(n-k^2)\|f\|_{L^q(X)}$. In particular \textup{(C1)}
 \end{itemize}
 \end{thmL}
 
-Part~(c) cannot be pushed beyond $n-d\asymp\sqrt n$ by its method: in $L^\infty$ the Bernstein constant of $\cP^n_k$ equals $n$ as soon as $k\ge\pi/(2\arcsin n^{-1/2})$, which is less than $\frac\pi2\sqrt n$ (Proposition~\ref{prop:linf}). For $1<p<\infty$ no such obstruction is visible numerically.
+Part~(c) cannot be pushed beyond $n-d\asymp\sqrt n$ by its method: in $L^\infty$ the Bernstein constant of $\cP^n_k$ equals $n$ as soon as $k\ge\pi/(2\arcsin n^{-1/2})$, which is less than $\frac\pi2\sqrt n$ (Proposition~\ref{prop:linf}). For $1<p<\infty$ no such obstruction is visible numerically, and for $p\in\{6,10,14,\dots\}$ Corollary~\ref{corI} below reaches every $n-d\le(1-\theta)n$ with $\theta>1-\frac2p$.
 
 \begin{thmL}{F}[narrow spectrum]\label{thmF}
 Let $X$ be a Banach space, $q\in[1,\infty]$, $d\ge1$, $m\ge0$, and let $f:\Om_n\to X$ satisfy $\hat f(S)=0$ unless $d\le|S|\le d+m$. Then
@@ -166,14 +170,48 @@ For bounded $m$ this gives the semigroup form, in every Banach space and for $q=
 
 The proof is a finite computation in exact rational arithmetic (\S\ref{sec:propG}). The hostile audit certified the bounds $0.3673$ in (a) and $\frac{10}{26}$ in (b) with these functions; the six-digit bounds come from our rerun of the same certificate \newinpaper. At $p=1.25$ the analogous bound $0.4847$ is numerical only.
 
+\subsection{Odd powers}\label{sec:odd-intro}
+For $p=2m$ with $m$ odd, the map $g\mapsto g^m$ preserves low degree, and the pointwise inequality $|D_i(g^m)|\ge|D_ig|^m$ bounds the $L^p$ influences of $g$ by the $L^2$ influences of $g^m$. This gives the following results, proved in Section~\ref{sec:odd}. Let $E_ig=\frac12(g+g\circ\sigma_i)$, so that $g=E_ig+D_ig$.
+
+\begin{thmL}{H}[power trick]\label{thmH}
+Let $m\ge1$ be odd, $p=2m$, $0\le k\le n$, and let $g:\Om_n\to\C$ have degree at most $k$. Then
+\[
+\sum_{i=1}^n\|D_ig\|_p^p\le\min\{mk,n\}\,\|g\|_p^p,\qquad \|\Delta g\|_p\le n^{1-\frac1p}\big(\min\{mk,n\}\big)^{\frac1p}\|g\|_p .
+\]
+\end{thmL}
+
+\begin{corL}{I}\label{corI}
+Let $m\ge1$ be odd and $p=2m$.
+\begin{itemize}
+\item[(a)] For $0<\eps<\frac1m=\frac2p$, all $n$ and all real or complex $g\in\cP^n_k$ with $k\le\eps n$, $\|\Delta g\|_p\le(m\eps)^{1/p}\,n\,\|g\|_p$. So Problems~\ref{prob:L1} and~\ref{prob:sym} have positive answers at $p$, with $c=1-(p\eps/2)^{1/p}$.
+\item[(b)] Let $1\le d\le n$ and $\lambda=n-n^{1-1/p}(\min\{m(n-d),n\})^{1/p}$. For every real $f\in\cT^n_d$ and $t\ge0$,
+\[
+\|\Delta f\|_p\ge\lambda\|f\|_p,\qquad\|e^{-t\Delta}f\|_p\le e^{-\lambda t}\|f\|_p,\qquad\E\big[(\Delta f)f^{p-1}\big]\ge\lambda\|f\|_p^p .
+\]
+\item[(c)] Let $1-\frac2p<\theta\le1$. On the class of real $f\in\cT^n_d$ with $n\ge1$ and $\theta n\le d\le n$, the forms \textup{(W)}, \textup{(C1)} and \textup{(C2)}, the last with $C=1$, hold with $c'=c=1-(m(1-\theta))^{1/p}$ \onepass.
+\end{itemize}
+\end{corL}
+
+The constant in (c) tends to $0$ as $\theta\downarrow1-\frac2p$, and the proof gives no constant that is uniform over all levels $d>(1-\frac2p)n$. At $p=6$, (c) covers every class $d\ge\theta n$ with $\theta>\frac23$; for instance $\theta=0.9$ gives $c=1-0.3^{1/6}=0.18$. Without Theorem~\ref{thmH}, the largest range of (C1) at $p=6$ obtained here is $n-d\le(n/20)^{1/\alpha_6}$ (Theorem~\ref{thmE}(b)), that is, $n-d=o(n)$. The cells of Proposition~\ref{propG} have $d/n\in\{0.16,0.32\}$ and lie outside the range of (c).
+
+\begin{propL}{J}[transfer to odd multiples]\label{propJ}
+Let $1<q<\infty$, $r_q=\max\{q,q'\}$, $m\ge1$ odd, $n\ge1$, $0<c<1$ and $K_0\ge0$. Suppose that $\|\Delta h\|_q\le(1-c)n\|h\|_q$ for every real $h\in\cP^n_{K_0}$ \textup{(}respectively, every symmetric real $h\in\cP^n_{K_0}$\textup{)}. Then for every real \textup{(}respectively, symmetric real\textup{)} $g\in\cP^n_k$ with $mk\le K_0$,
+\[
+\frac1n\sum_{i=1}^n\|D_ig\|_{mq}^{mq}\le(1-c^{r_q})^{q/r_q}\,\|g\|_{mq}^{mq},\qquad \|\Delta g\|_{mq}\le(1-c^{r_q})^{\frac1{mr_q}}\,n\,\|g\|_{mq}.
+\]
+Hence, if Problem~\ref{prob:L1} \textup{(}respectively, Problem~\ref{prob:sym}\textup{)} has a positive answer at the exponent $q$ with constants $(\eps,c)$, it has one at $mq$ with constants $(\eps/m,\,1-(1-c^{r_q})^{1/(mr_q)})$. Every $p>3$ equals $mq$ for some odd $m$ and some $q\in(1,3)$, so a positive answer for all $1<p\le3$ gives one for all $1<p<\infty$.
+\end{propL}
+
+Through Corollary~\ref{corD}, the same transfer holds for (W) and (C1) on the classes $d\ge(1-\eps)n$, with $\eps$ replaced by $\eps/m$. Section~\ref{sec:odd} also contains a numerical conjecture, $\sum_i\|D_ig\|_p^p\le k\|g\|_p^p$ for $p\ge2$ and $\deg g\le k$, which would give (W) and (C1) with constant $\frac1p$ at all levels for every $p\ge2$, and a localization lemma for the $L^p$ mass of polynomials of degree $k$.
+
 \subsection{The open problem}\label{sec:open-intro}
-The conjecture, its weak form and (C1) remain open for every $p\ne2$. By Corollary~\ref{corD} with $\theta=1-\eps$, the levels $d\ge(1-\eps)n$ form a single problem, and its smallest form is the following.
+For $p>2$ the conjecture, its weak form and (C1) remain open. For $1<p<2$ they are claimed false in \cite{HI26}, through examples with $d/n\to0$; for these $p$ the classes $d\ge\theta n$ remain open. By Corollary~\ref{corD} with $\theta=1-\eps$, the levels $d\ge(1-\eps)n$ form a single problem, and its smallest form is the following.
 
 \begin{problem}\label{prob:L1}
 Are there $\eps,c>0$ depending only on $p$ such that $\|\Delta g\|_p\le(1-c)\,n\,\|g\|_p$ for all $n$ and all real $g\in\cP^n_k$ with $k\le\eps n$?
 \end{problem}
 
-A positive answer is equivalent to (W), and to (C1), on the class $d\ge(1-\eps)n$. It would follow from the linear Bernstein--Markov inequality $\|\Delta g\|_p\le C_pk\|g\|_p$ (with $\eps=1/(2C_p)$), but it needs a linear bound only at the single scale $k\asymp n$; \eqref{eq:INbern} reaches only $k\le(n/20)^{1/\alpha_p}$, and every bound $Ck^\gamma$ with $\gamma>1$ reaches only $k=o(n)$. By Proposition~\ref{prop:linf} it fails in $L^\infty$, and at $p=1$ the weak form itself fails on levels $c_1n$, $c_1<\frac12$ \cite{IVX24}. Any proof must therefore use $1<p<\infty$.
+A positive answer is equivalent to (W), and to (C1), on the class $d\ge(1-\eps)n$. By Corollary~\ref{corI}(a) the answer is positive for $p\in\{2,6,10,14,\dots\}$, and by Proposition~\ref{propJ} the exponents $1<p\le3$ decide it for all $p$. It would follow from the linear Bernstein--Markov inequality $\|\Delta g\|_p\le C_pk\|g\|_p$ (with $\eps=1/(2C_p)$), which is open for $p>2$ and claimed false for $1<p<2$ \cite{HI26}. But it needs a linear bound only at the single scale $k\asymp n$: \eqref{eq:INbern} reaches only $k\le(n/20)^{1/\alpha_p}$, and every bound $Ck^\gamma$ with $\gamma>1$ reaches only $k=o(n)$. By Proposition~\ref{prop:linf} it fails in $L^\infty$, and at $p=1$ the weak form itself fails on levels $c_1n$, $c_1<\frac12$ \cite{IVX24}. Any proof must therefore use $1<p<\infty$. For symmetric $g$ the problem reduces further: the $L^p$ mass of a polynomial of degree $k\le\eps n$ sits in a window of width of order $\sqrt\eps\,n$ around the middle Hamming weight (Lemma~\ref{lem:loc}), and the smallest missing lemma is a local discrete Freud inequality for the binomial weight on that window, needed only for $1<p\le3$, $p\ne2$ (\S\ref{sec:missing}).
 
 \subsection{Credits, novelty and verification}\label{sec:credits}
 Theorem~\ref{thmA} is known in substance: a sectorial operator with a bounded inverse generates an exponentially stable analytic semigroup, with constants depending only on the sector, the resolvent bound and the norm of the inverse \cite[Theorems~2.5.2 and~2.6.13]{Pazy}. Cauchy's formula on discs in the sector is the device of \cite{EI20}. The sources on the conjecture record only the implication (C2)$\Rightarrow$(W) for tail spaces; the low-degree analogue (a reverse heat bound gives a Bernstein inequality) is a remark in \cite{DDF25}, attributed there to a discussion with Eskenazis. Multiplication by $w_{[n]}$ (Lemma~\ref{lem:refl}) is a standard duality. Lemma~\ref{lemB}, Theorem~\ref{thmC}, Corollary~\ref{corD}, Remark~\ref{rem:uc} and Proposition~\ref{prop:linf} are new as far as we can tell; they are elementary. The statements of Theorem~\ref{thmE} are new as far as we can tell, but they are immediate consequences of \eqref{eq:INbern}, of \cite[Theorems~1 and~4]{EI20} and of Lemma~\ref{lem:refl}. The statement of Theorem~\ref{thmF} is new as far as we can tell; its technique (Chebyshev's extremal property, and the representation of the semigroup by the contractions $T_s$) is that of \cite{EI20}. The large-time facts of \S\ref{sec:large} are known or known in substance. Proposition~\ref{propG} is new as far as we can tell. Our searches covered the works citing \cite{MN14,EI20,IN22,HMO17,EI23,Vol24,DDF25}, arXiv searches for ``heat smoothing'', tail spaces, reverse Bernstein inequalities and Clarkson's inequalities on the cube, and full-text searches of the sources for the reflection $f\mapsto w_{[n]}f$, through December 2026.
@@ -186,10 +224,23 @@ The results were checked in two independent ways before this paper was written. 
 \item the lower bound $B_\infty(n,k)\ge\frac23k^2$ for $k\le\sqrt n$ is added to Proposition~\ref{prop:linf}, and the statements about $L^p$ Bernstein constants and about proof strategies are labelled as numerical and heuristic;
 \item the word ``certified'' is reserved for the exact computations of Proposition~\ref{propG}, and an unjustified error estimate is removed.
 \end{itemize}
-The audit also turned the $p=6$ upper bounds of the original write-up, which were high-precision floating-point computations, into proofs by exact rational arithmetic (Proposition~\ref{propG}). A \emph{blind reconstruction}, given only the statements, reproved Theorem~\ref{thmA} (by the contour argument), Lemma~\ref{lemB}, Theorem~\ref{thmC} and Corollary~\ref{corD}, Theorem~\ref{thmE}, Theorem~\ref{thmF}, the lower bound of Proposition~\ref{prop:linf} for $k$ near $\frac\pi2\sqrt n$, and Proposition~\ref{prop:barrier}, and found none of them false. We follow its arguments where they are shorter: the exact constant in Corollary~\ref{corD}, the field-free Chebyshev inequality (Lemma~\ref{lem:cheb}), the exact threshold in Proposition~\ref{prop:linf}, and the barrier example of Proposition~\ref{prop:barrier}. Statements marked \auditonly{} were checked by the hostile audit only, and statements marked \blindonly{} by the blind reconstruction only; statements marked \newinpaper{} are new in this write-up: neither verification pass saw them, and each was checked in, or taken from, the audits of this paper. Unmarked statements were established by both verification passes; the standard facts of \S\ref{sec:prelim} are not marked. The certificate of Proposition~\ref{propG} was rerun for this paper, with identical results, and both audits of this paper confirmed it with independent exact checkers.
+The audit also turned the $p=6$ upper bounds of the original write-up, which were high-precision floating-point computations, into proofs by exact rational arithmetic (Proposition~\ref{propG}). A \emph{blind reconstruction}, given only the statements, reproved Theorem~\ref{thmA} (by the contour argument), Lemma~\ref{lemB}, Theorem~\ref{thmC} and Corollary~\ref{corD}, Theorem~\ref{thmE}, Theorem~\ref{thmF}, the lower bound of Proposition~\ref{prop:linf} for $k$ near $\frac\pi2\sqrt n$, and Proposition~\ref{prop:barrier}, and found none of them false. We follow its arguments where they are shorter: the exact constant in Corollary~\ref{corD}, the field-free Chebyshev inequality (Lemma~\ref{lem:cheb}), the exact threshold in Proposition~\ref{prop:linf}, and the barrier example of Proposition~\ref{prop:barrier}. The certificate of Proposition~\ref{propG} was rerun for this paper, with identical results, and both audits of version~1 of this paper confirmed it with independent exact checkers.
+
+\emph{Results added in version 2.} Theorem~\ref{thmH}, Corollary~\ref{corI}, Proposition~\ref{propJ} and the rest of Section~\ref{sec:odd} come from a second write-up, an attack on Problem~\ref{prob:sym} made after version~1 of this paper. It was checked in the same two ways. A hostile audit re-derived every proof; it tested Theorem~\ref{thmH} by exact integer enumeration (all integer coefficient vectors in small boxes, up to $4.3\cdot10^7$ vectors) and by adversarial local searches on cubes of dimension at most $10$, and it reproduced the symmetric tables of the write-up with independent code. It found no fatal and no serious error. A blind reconstruction, given only the statements of Theorem~\ref{thmH}, Corollary~\ref{corI}(a), Corollary~\ref{corI}(b), Proposition~\ref{propJ} and Lemma~\ref{lem:loc}, proved all five with the stated constants and without extra hypotheses. We follow its proofs of Lemma~\ref{lem:oddpow}, of the Poincar\'e form in Corollary~\ref{corI}(b) and of Proposition~\ref{propJ}. The changes required by the audit are incorporated:
+\begin{itemize}
+\item the class statement of Corollary~\ref{corI}(c) holds on each class $d\ge\theta n$ with $\theta>1-\frac2p$, with a constant that tends to $0$ as $\theta\downarrow1-\frac2p$; the write-up had stated it for all levels $d>(1-\frac2p)n$, where the proof gives no uniform constant;
+\item the equality case of Lemma~\ref{lem:oddpow} includes $a=b$;
+\item Lemma~\ref{lem:loc} is informative only for $k=\eps n$ with $\eps<b_p/(2a_p)$;
+\item the transfer of influence bounds in Remark~\ref{rem:transfer}(ii) uses step~(c) of the proof of Proposition~\ref{propJ} alone;
+\item a numerical bound reads $r_\Delta/n\le0.802$, not $0.80$ (\S\ref{sec:numerics});
+\item the literature now records the continuous precedent of \cite{Kos26} and the claim of \cite{HI26}.
+\end{itemize}
+Theorem~\ref{thmH} is new on the Hamming cube as far as we can tell. Its device, the reduction of $L^{2m}$ to $L^2$ through $g^m$, is that of Bonami-type arguments \cite{Bon70}, and for continuous product measures at even $p$ it appears in Kosov's preprint \cite[Lemma~2.3 and Remark~1.3]{Kos26}, which has no discrete statement. On the cube the closest known statement is the bound $\sum_i\|D_ig\|_p^p\le k\|g\|_\infty^p$ of \cite{FHKL16} recalled in \S\ref{sec:known}. Corollary~\ref{corI} and Proposition~\ref{propJ} are new as far as we can tell; they are modest. Lemma~\ref{lem:oddpow} is a classical monotonicity inequality, and Lemma~\ref{lem:loc} is known in substance. The searches for version~2 covered the full texts of \cite{FHKL16,EI20,Kos26}, the works citing \cite{FHKL16,EI20}, and searches for $L^p$-normalized influence bounds of low-degree functions, odd-power arguments on the cube, Bernstein inequalities at degree $k\asymp n$ and heat smoothing for $1<p<2$, through December 2026.
+
+Statements marked \auditonly{} were checked by the hostile audit only, and statements marked \blindonly{} by the blind reconstruction only. In Section~\ref{sec:odd} the blind reconstruction saw only the five statements named above, so most one-pass statements there are marked \auditonly. Statements marked \newinpaper{} are new in this paper, and neither verification pass saw them; those of version~1 were checked in, or taken from, the audits of version~1 of this paper, and those added in version~2 are not yet audited. Statements marked \numerical{} are numerical evidence, not proofs. Unmarked statements were established by both verification passes of the corresponding write-up; the standard facts of \S\ref{sec:prelim} are not marked.
 
 \subsection{Organization}
-Section~\ref{sec:prelim} collects standard facts. Sections~\ref{sec:thmA}--\ref{sec:thmF} prove Theorem~\ref{thmA}, Lemma~\ref{lemB} with Theorem~\ref{thmC} and Corollary~\ref{corD}, Theorem~\ref{thmE} with Proposition~\ref{prop:linf}, and Theorem~\ref{thmF}. Section~\ref{sec:large} records the large-time facts, Section~\ref{sec:propG} the certificate, Section~\ref{sec:numerics} the numerical evidence and open problems, and Section~\ref{sec:code} the computations.
+Section~\ref{sec:prelim} collects standard facts. Sections~\ref{sec:thmA}--\ref{sec:thmF} prove Theorem~\ref{thmA}, Lemma~\ref{lemB} with Theorem~\ref{thmC} and Corollary~\ref{corD}, Theorem~\ref{thmE} with Proposition~\ref{prop:linf}, and Theorem~\ref{thmF}. Section~\ref{sec:large} records the large-time facts and Section~\ref{sec:propG} the certificate. Section~\ref{sec:odd} proves Theorem~\ref{thmH}, Corollary~\ref{corI} and Proposition~\ref{propJ}, and states the numerical conjecture, the localization lemma and the missing lemma. Section~\ref{sec:numerics} gives the numerical evidence and open problems, and Section~\ref{sec:code} the computations.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -449,13 +500,158 @@ $(800,128)$ & $\E[(\Delta f)f^5]/(d\E f^6)$ & $0.36140366\ldots$ & $0.361404$ & 
 
 For $p=1.25$ the same procedure gives $\|\Delta f\|_{1.25}/(d\|f\|_{1.25})=0.484623$ at $(n,d)=(1600,256)$ in $536$-digit floating point, but the fractional power prevents an exact evaluation, and we regard this value as numerical; interval arithmetic would make it a proof.
 
+\section{Odd powers: proofs of \texorpdfstring{Theorem~\ref{thmH}, Corollary~\ref{corI} and Proposition~\ref{propJ}}{Theorem H, Corollary I and Proposition J}}\label{sec:odd}
+
+Throughout, $E_ig=\frac12(g+g\circ\sigma_i)$, so that $g=E_ig+D_ig$, $g\circ\sigma_i=E_ig-D_ig$ and $\sum_iE_ig=ng-\Delta g$. Since $D_iw_S=w_S$ for $i\in S$ and $D_iw_S=0$ otherwise, $\sum_i\|D_ih\|_2^2=\sum_S|S|\hat h(S)^2$ for every $h$.
+
+\subsection{The power trick}
+
+\begin{lemma}[odd powers]\label{lem:oddpow}
+Let $m\ge1$ be odd and $a,b\in\R$. Then $|a^m-b^m|\ge2^{1-m}|a-b|^m$; for $m\ge3$, equality holds if and only if $a=b$ or $a=-b$. Consequently $|D_i(g^m)|\ge|D_ig|^m$ pointwise, for every real $g$ on $\Om_n$ and every $i$.
+\end{lemma}
+
+\begin{proof}
+Put $c=\frac{a+b}2$ and $h=\frac{a-b}2$. Then
+\[
+a^m-b^m=(c+h)^m-(c-h)^m=2\sum_{j\text{ odd}}\binom mjc^{m-j}h^j .
+\]
+For odd $j$ the exponent $m-j$ is even, so each term has the sign of $h$ or vanishes, and $|a^m-b^m|=2\sum_{j\text{ odd}}\binom mj|c|^{m-j}|h|^j\ge2|h|^m=2^{1-m}|a-b|^m$. For $m\ge3$ the terms with $j<m$ all vanish if and only if $c=0$ or $h=0$. For the last assertion take $a=g(x)$ and $b=g(\sigma_ix)$, so that $D_i(g^m)(x)=\frac{a^m-b^m}2$ and $D_ig(x)=\frac{a-b}2$.
+\end{proof}
+
+This is the case $q=m$ of the classical inequality $|\phi_q(a)-\phi_q(b)|\ge2^{1-q}|a-b|^q$ for $\phi_q(x)=|x|^{q-1}x$ and $q\ge1$. For even $m$ the inequality fails at $b=-a\ne0$, and for complex numbers and $m\ge3$ it fails at $a=1$, $b=e^{2\pi i/m}$. Oddness of $m$ and real values are used only here.
+
+\begin{proof}[Proof of Theorem~\ref{thmH}]
+First let $g$ be real, and let $h=g^m$. Since $w_{S_1}\cdots w_{S_m}=w_{S_1\triangle\cdots\triangle S_m}$, the degree of $h$ is at most $\min\{mk,n\}$, so $\sum_i\|D_ih\|_2^2=\sum_S|S|\hat h(S)^2\le\min\{mk,n\}\|h\|_2^2$. By Lemma~\ref{lem:oddpow}, $(D_ig)^{2m}\le(D_ih)^2$ pointwise. Hence
+\[
+\sum_{i=1}^n\|D_ig\|_p^p=\sum_{i=1}^n\E(D_ig)^{2m}\le\sum_{i=1}^n\E(D_ih)^2\le\min\{mk,n\}\,\E g^{2m}=\min\{mk,n\}\,\|g\|_p^p .
+\]
+The second bound follows from the triangle inequality and H\"older's inequality for $n$ numbers:
+\[
+\|\Delta g\|_p\le\sum_{i=1}^n\|D_ig\|_p\le n^{1-\frac1p}\Big(\sum_{i=1}^n\|D_ig\|_p^p\Big)^{\frac1p}.
+\]
+For complex $g$ let $g_\xi=\Rea(e^{-i\xi}g)$, a real function of degree at most $k$. Since $D_i$ has real coefficients, $D_ig_\xi=\Rea(e^{-i\xi}D_ig)$, and the circular average of Remark~\ref{rem:contour} and the real case give
+\[
+\sum_{i=1}^n\|D_ig\|_p^p=\frac1{\gamma_p}\int_0^{2\pi}\sum_{i=1}^n\|D_ig_\xi\|_p^p\frac{\dd\xi}{2\pi}\le\frac{\min\{mk,n\}}{\gamma_p}\int_0^{2\pi}\|g_\xi\|_p^p\frac{\dd\xi}{2\pi}=\min\{mk,n\}\,\|g\|_p^p .
+\]
+The second bound follows as before.
+\end{proof}
+
+\begin{remark}\label{rem:powertrick}
+(i) For $m=1$, Theorem~\ref{thmH} is the spectral bound $\sum_i\|D_ig\|_2^2\le k\|g\|_2^2$. For a character, $\sum_i\|D_iw_S\|_p^p=|S|$ for every $p$, so characters do not attain the factor $m$; numerically the factor is not needed (Conjecture~\ref{conj:infl}).
+
+(ii) Since $E_i(w_{[n]}g)=w_{[n]}D_ig$, Theorem~\ref{thmH} says, through Lemma~\ref{lem:refl}, that $\sum_i\|E_if\|_p^p\le\min\{m(n-d),n\}\,\|f\|_p^p$ for $f\in\cT^n_d$ \onepass.
+
+(iii) A proof of this kind uses a function $\Phi$ with $|a-b|^p\le C|\Phi(a)-\Phi(b)|^2$ for all real $a,b$, with $\Phi(x)^2\le C|x|^p$ (to bound $\|\Phi(g)\|_2^2$ by $C\|g\|_p^p$), and with $\Phi$ a polynomial (to bound $\deg\Phi(g)$ by a multiple of $k$). These conditions force $\frac p2$ to be an odd integer and $\Phi=cx^{p/2}$: the second gives $|\Phi(x)|\le C|x|^{p/2}$ near $0$ and near $\infty$, so $\Phi$ is a multiple of $x^{p/2}$ with $\frac p2$ an integer, and for even $\frac p2$ the first fails at $b=-a\ne0$ \onepass. For even $m$ the obstruction is structural: $(w_{[n]}g)^m=g^m$, while $D_i(w_{[n]}g)=w_{[n]}E_ig$, so an argument that sees $g$ only through $g^m$ cannot tell the polynomial $g$ of low degree from the tail function $w_{[n]}g$. The monotone substitute $\phi_m(g)$ satisfies the inequality of Lemma~\ref{lem:oddpow}, but it is not a polynomial.
+\end{remark}
+
+\subsection{Consequences for the conjecture}
+
+\begin{proof}[Proof of Corollary~\ref{corI}]
+(a) If $k\le\eps n$ and $m\eps<1$, then $\min\{mk,n\}\le m\eps n$, and Theorem~\ref{thmH} gives $\|\Delta g\|_p\le n^{1-1/p}(m\eps n)^{1/p}\|g\|_p=(m\eps)^{1/p}n\|g\|_p$. Problem~\ref{prob:sym} is the restriction of Problem~\ref{prob:L1} to symmetric $g$.
+
+(b) Let $k=n-d$ and $b=n^{1-1/p}(\min\{mk,n\})^{1/p}$, so that $\lambda=n-b\in[0,n]$, and let $g=w_{[n]}f$. By Lemma~\ref{lem:refl}, $g\in\cP^n_k$ is real, $\|g\|_p=\|f\|_p$, $\|\Delta f\|_p=\|(n-\Delta)g\|_p$, $\|e^{-t\Delta}f\|_p=e^{-nt}\|e^{t\Delta}g\|_p$, and $(n-\Delta)f=w_{[n]}\Delta g$. By Theorem~\ref{thmH}, $\|\Delta h\|_p\le b\|h\|_p$ on the $\Delta$-invariant real space $\cP^n_k$. Hence $\|\Delta f\|_p\ge n\|g\|_p-\|\Delta g\|_p\ge\lambda\|f\|_p$, and (F5) gives $\|e^{t\Delta}g\|_p\le e^{bt}\|g\|_p$, that is, $\|e^{-t\Delta}f\|_p\le e^{-\lambda t}\|f\|_p$. Finally $|f|^{p-2}f=f^{p-1}$ because $p$ is even, and by H\"older's inequality
+\[
+\E\big[(\Delta f)f^{p-1}\big]=n\|f\|_p^p-\E\big[((n-\Delta)f)f^{p-1}\big]\ge n\|f\|_p^p-\|\Delta g\|_p\|f\|_p^{p-1}\ge\lambda\|f\|_p^p .
+\]
+
+(c) If $d\ge\theta n$, then $k\le(1-\theta)n$ and $mk\le m(1-\theta)n<n$, because $\theta>1-\frac1m$. So $\lambda\ge\big(1-(m(1-\theta))^{1/p}\big)n\ge c\,d$ with $c=1-(m(1-\theta))^{1/p}>0$, and (b) gives (W) and (C1) with this constant, and (C2) with $C=1$.
+\end{proof}
+
+Part (a) and Corollary~\ref{corD} with $\theta=1-\eps$ give (B), and hence (W) and (C1) on the levels $d\ge(1-\eps)n$, with the same constant $c_B=1-(m\eps)^{1/p}$ as (c) \onepass. At $d=n$, $\lambda=n$, which is sharp ($f=w_{[n]}$).
+
+\subsection{Transfer to odd multiples}
+
+\begin{proof}[Proof of Proposition~\ref{propJ}]
+Write $r=r_q$.
+
+(a) \emph{Clarkson's inequalities, one coordinate at a time.} For every $h$ and every $i$, $\|E_ih\|_q^r+\|D_ih\|_q^r\le\|h\|_q^r$. Indeed, $u=h$ and $v=h\circ\sigma_i$ satisfy $\|u\|_q=\|v\|_q=\|h\|_q$, $\frac{u+v}2=E_ih$ and $\frac{u-v}2=D_ih$, and Clarkson's inequalities at the exponent $q$, in the form used in the proof of Lemma~\ref{lemB}, give the claim.
+
+(b) \emph{Averaging over $i$.} Let $h$ be as in the hypothesis. Since $0<\frac qr\le1$, the function $x\mapsto x^{q/r}$ is concave on $[0,\infty)$, so by (a) and Jensen's inequality
+\[
+\frac1n\sum_{i=1}^n\|D_ih\|_q^q\le\frac1n\sum_{i=1}^n\big(\|h\|_q^r-\|E_ih\|_q^r\big)^{q/r}\le\Big(\|h\|_q^r-\frac1n\sum_{i=1}^n\|E_ih\|_q^r\Big)^{q/r}.
+\]
+By the power-mean inequality, Minkowski's inequality, $\sum_iE_ih=nh-\Delta h$ and the hypothesis,
+\[
+\frac1n\sum_{i=1}^n\|E_ih\|_q^r\ge\Big(\frac1n\sum_{i=1}^n\|E_ih\|_q\Big)^r\ge\Big\|h-\frac{\Delta h}n\Big\|_q^r\ge\Big(\|h\|_q-\frac{\|\Delta h\|_q}n\Big)^r\ge c^r\|h\|_q^r .
+\]
+Hence $\frac1n\sum_i\|D_ih\|_q^q\le(1-c^r)^{q/r}\|h\|_q^q$.
+
+(c) \emph{Transfer.} Let $g$ be real (respectively, symmetric real) of degree at most $k$ with $mk\le K_0$, and let $h=g^m$. Then $h$ is real, of degree at most $mk\le K_0$, and symmetric if $g$ is. By Lemma~\ref{lem:oddpow}, $|D_ig|^{mq}\le|D_ih|^q$ pointwise, and $\|h\|_q^q=\|g\|_{mq}^{mq}$. So (b) gives the first bound, and the triangle and H\"older inequalities give
+\[
+\|\Delta g\|_{mq}\le n^{1-\frac1{mq}}\Big(\sum_{i=1}^n\|D_ig\|_{mq}^{mq}\Big)^{\frac1{mq}}\le n^{1-\frac1{mq}}\big(n(1-c^r)^{q/r}\big)^{\frac1{mq}}\|g\|_{mq}=(1-c^r)^{\frac1{mr}}\,n\,\|g\|_{mq}.
+\]
+
+For the consequence, take $K_0=\eps n$ for each $n$: if $g$ has degree $k\le\eps n/m$, then $mk\le K_0$. Finally, if $p>3$, the interval $(\frac p3,p)$ has length greater than $2$, so it contains an odd integer $m$, and $q=\frac pm\in(1,3)$.
+\end{proof}
+
+\begin{remark}\label{rem:transfer}
+(i) At $q=2$ the hypothesis holds with $1-c=K_0/n$ for $K_0<n$, and Proposition~\ref{propJ} gives $\sum_i\|D_ig\|_{2m}^{2m}\le(2K_0-K_0^2/n)\|g\|_{2m}^{2m}$ for $mk\le K_0$, which is weaker than Theorem~\ref{thmH}: there Parseval's identity replaces Clarkson's inequalities \blindonly.
+
+(ii) Step (c) alone transfers $\ell^q$-influence bounds: if $\sum_i\|D_ih\|_q^q\le\Psi(K)\|h\|_q^q$ for all real $h\in\cP^n_K$, then $\sum_i\|D_ig\|_{mq}^{mq}\le\Psi(mk)\|g\|_{mq}^{mq}$ for all real $g\in\cP^n_k$, and the same holds within symmetric functions \onepass. Theorem~\ref{thmH} is the case $q=2$, $\Psi(K)=\min\{K,n\}$.
+\end{remark}
+
+\subsection{An \texorpdfstring{$\ell^p$}{lp}-influence conjecture}
+
+\begin{conjecture}\numerical\label{conj:infl}
+For $p\ge2$, all $n\ge k\ge0$ and all real $g\in\cP^n_k$, $\sum_{i=1}^n\|D_ig\|_p^p\le k\|g\|_p^p$.
+\end{conjecture}
+
+By Remark~\ref{rem:powertrick}(ii) an equivalent form is $\sum_i\|E_if\|_p^p\le(n-d)\|f\|_p^p$ for real $f\in\cT^n_d$. The conjecture is the $L^p$-normalized form of the bound $\sum_i\|D_ig\|_p^p\le k\|g\|_\infty^p$ of \cite{FHKL16}, and Theorem~\ref{thmH} proves it with the factor $m$ when $p=2m$, $m$ odd. It holds for $p=2$, and for $k=1$: then $D_ig=\hat g(\{i\})x_i$, and $\sum_i|\hat g(\{i\})|^p\le(\sum_i\hat g(\{i\})^2)^{p/2}\le\|g\|_2^p\le\|g\|_p^p$ \blindonly. Characters are strict local maxima of the ratio, modulo scaling \onepass: if $|S|=k$, $p>2$ and $g=w_S(1+tu)$ has degree at most $k$, then $D_ig=w_S(1+tE_iu)$ for $i\in S$ and $D_ig=t\,w_SD_iu$ for $i\notin S$, and expanding $\E|1+tv|^p$ to second order (the terms $i\notin S$ are $O(t^p)=o(t^2)$) gives
+\[
+\frac{\sum_i\|D_ig\|_p^p}{k\|g\|_p^p}=1-t^2\,\frac{p(p-1)}{2k}\sum_{i\in S}\|D_iu\|_2^2+o(t^2)\qquad(t\to0),
+\]
+because $\E u^2=\E(E_iu)^2+\E(D_iu)^2$. The sum vanishes only if $u$ does not depend on the coordinates in $S$, and then $\deg(w_Su)\le k$ forces $u$ to be constant. Exact enumerations and adversarial searches on cubes of dimension at most $10$ find no counterexample (\S\ref{sec:numerics}).
+
+\begin{proposition}\onepass\label{prop:conjimpl}
+Let $p\ge2$ and $C_p>0$, and suppose that $\sum_i\|D_ig\|_p^p\le C_pk\|g\|_p^p$ for all $n\ge k\ge0$ and all real $g\in\cP^n_k$. Let $1\le d\le n$ and $\lambda=n\big(1-(C_p(1-\frac dn))^{1/p}\big)$. Then $\|\Delta f\|_p\ge\lambda\|f\|_p$ and $\|e^{-t\Delta}f\|_p\le e^{-\lambda t}\|f\|_p$ for every real $f\in\cT^n_d$ and $t\ge0$. If $C_p=1$, then $\lambda\ge\frac dp$, so Conjecture~\ref{conj:infl} at an exponent $p$ implies \textup{(W)} and \textup{(C1)} at that $p$, with constant $\frac1p$, at all levels.
+\end{proposition}
+
+\begin{proof}
+As in the proof of Theorem~\ref{thmH}, $\|\Delta g\|_p\le n^{1-1/p}(C_pk)^{1/p}\|g\|_p$ on $\cP^n_k$. With $k=n-d$ the first part of the proof of Corollary~\ref{corI}(b) applies with $b=n^{1-1/p}(C_p(n-d))^{1/p}=n-\lambda$. If $C_p=1$, then $1-(1-x)^{1/p}\ge\frac xp$ for $x=\frac dn\in[0,1]$, by Bernoulli's inequality.
+\end{proof}
+
+So Conjecture~\ref{conj:infl} at an exponent $p\ge2$ is at least as strong as the conjecture in the form (C1) at that $p$. For $1\le p<2$ the inequality of the conjecture fails already for $k=1$: $g=\sum_ix_i$ has $\sum_i\|D_ig\|_p^p=n$ and $\|g\|_p^p\le\|g\|_2^p=n^{p/2}$ \newinpaper. For symmetric $g$ of degree $k\ll n$ the numerics give $\|D_1g\|_p$ of order $\sqrt{k/n}\,\|g\|_p$, hence $n\|D_1g\|_p^p$ of order $k(n/k)^{1-p/2}\|g\|_p^p$.
+
+\subsection{Localization}
+
+\begin{lemma}[localization]\label{lem:loc}
+Let $1<p<\infty$, and let $a_p=\frac p2\log(2p-1)$ and $b_p=\frac12$ if $p\ge2$, and $a_p=\frac{4-p}2\log3$ and $b_p=1-\frac p4$ if $1<p<2$. For every real $f$ on $\Om_n$ of degree at most $k$ and every $\lambda\ge0$,
+\[
+\E\Big[|f|^p\,\one\Big\{\Big|\sum_{i=1}^nx_i\Big|\ge s\Big\}\Big]\le2e^{-\lambda}\|f\|_p^p,\qquad s=\sqrt{2n(a_pk+\lambda)/b_p}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $A_\pm=\{\pm\sum_ix_i\ge s\}$. By Hoeffding's inequality \cite{Hoe63}, $\Pr(A_\pm)\le e^{-s^2/(2n)}$. Let $Q=2p$ if $p\ge2$ and $Q=4$ if $p<2$, so that $1-\frac pQ=b_p$; by H\"older's inequality, $\E[|f|^p\one_{A_\pm}]\le\|f\|_Q^p\Pr(A_\pm)^{b_p}$. If $p\ge2$, (F3) and $\|f\|_2\le\|f\|_p$ give $\|f\|_{2p}^p\le(2p-1)^{pk/2}\|f\|_p^p=e^{a_pk}\|f\|_p^p$. If $1<p<2$, let $\vartheta=\frac p{4-p}$, so that $\frac12=\frac\vartheta p+\frac{1-\vartheta}4$. By H\"older's inequality and (F3), $\|f\|_2\le\|f\|_p^\vartheta\|f\|_4^{1-\vartheta}\le\|f\|_p^\vartheta(3^{k/2}\|f\|_2)^{1-\vartheta}$, so $\|f\|_2\le3^{k(1-\vartheta)/(2\vartheta)}\|f\|_p$ and $\|f\|_4^p\le3^{pk/(2\vartheta)}\|f\|_p^p=e^{a_pk}\|f\|_p^p$. In both cases $\E[|f|^p\one_{A_\pm}]\le e^{a_pk-b_ps^2/(2n)}\|f\|_p^p=e^{-\lambda}\|f\|_p^p$, and $A_+\cup A_-$ is the event of the lemma.
+\end{proof}
+
+Since $|\sum_ix_i|\le n$, the lemma is informative only when $s\le n$, that is, $a_pk+\lambda\le\frac12b_pn$. For $k=\eps n$ and $\lambda>0$ this requires $\eps<b_p/(2a_p)$, which is about $0.035$ at $p=6$, $0.104$ at $p=3$ and $0.23$ at $p=1.5$ \onepass. In that range, for symmetric $f=F(|x|)$, the window $|\sum_ix_i|<s$ is $|j-\frac n2|<\frac s2$ in the Hamming weight $j$, of width of order $\sqrt\eps\,n$. The lemma, and the reduction below, use $p<\infty$; in $L^\infty$ Problem~\ref{prob:L1} fails, since the Bernstein constant on $\cP^n_k$ equals $n$ once $k\ge\frac\pi2\sqrt n$ (Proposition~\ref{prop:linf}).
+
+\subsection{The missing lemma}\label{sec:missing}
+For symmetric $g(x)=G(|x|)$, with $G$ a polynomial of degree at most $k$, one has $|D_1g(x)|=\frac12|G(j+1)-G(j)|$, where $j$ is the number of coordinates $x_2,\dots,x_n$ equal to $-1$, a $\mathrm{Bin}(n-1,\frac12)$ variable; and $\|\Delta g\|_p\le\sum_i\|D_ig\|_p=n\|D_1g\|_p$. Lemma~\ref{lem:loc} applied to $D_1g$, which has degree at most $k$, reduces Problem~\ref{prob:sym} to an inequality on the window of the lemma \onepass. Let $s=s(k,\lambda)$ be as in Lemma~\ref{lem:loc}.
+
+\smallskip\noindent\textup{(L2loc)}$_p$\quad There are $\eps>0$, $\lambda>\log2$ and $\vartheta<1-2e^{-\lambda}$ such that $\E\big[|D_1g|^p\one\{|\sum_ix_i|<s\}\big]\le\vartheta\|g\|_p^p$ for all $n$ and all symmetric real $g$ of degree $k\le\eps n$.
+
+\smallskip
+Indeed, $\|D_1g\|_p^p\le2e^{-\lambda}\|D_1g\|_p^p+\vartheta\|g\|_p^p$ by Lemma~\ref{lem:loc}, so (L2loc)$_p$ gives Problem~\ref{prob:sym} at $p$ with $(1-c)^p=\vartheta/(1-2e^{-\lambda})$. A global sufficient condition is a discrete Freud inequality for the binomial weight:
+
+\smallskip\noindent\textup{(L2)}$_p$\quad There are $A_p<\infty$ and $\eps_p>0$ such that for all $n$, all $k\le\eps_pn$ and all real polynomials $G$ of degree at most $k$,
+\[
+\tfrac12\|G(\cdot+1)-G\|_{L^p(\mathrm{Bin}(n-1,\frac12))}\le A_p\sqrt{k/n}\;\|G\|_{L^p(\mathrm{Bin}(n,\frac12))}.
+\]
+
+\smallskip
+The left side is $\|D_1g\|_p$, so (L2)$_p$ gives $\|\Delta g\|_p\le A_p\sqrt\eps\,n\|g\|_p$ for $k\le\eps n$, and Problem~\ref{prob:sym} with $\eps<\min\{\eps_p,A_p^{-2}\}$ and $c=1-A_p\sqrt\eps$ \onepass. Both are open for $1<p\le3$, $p\ne2$. By Proposition~\ref{propJ} in its symmetric form, Problem~\ref{prob:sym} for $1<p\le3$ gives it for all $p$, and it holds at $p=2$. So \emph{the smallest missing lemma is the local discrete Freud inequality} (L2loc)$_p$, or its global form (L2)$_p$, \emph{for $1<p\le3$, $p\ne2$.} For fixed $k$ and $n\to\infty$ the normalized symmetric functions converge to polynomials in one Gaussian variable, and heuristically (L2)$_p$ becomes Freud's inequality for the Gaussian weight; the difficulty is uniformity in $n$ at $k=\eps n$. Neither form conflicts with the claim of \cite{HI26}: (L2)$_p$ allows $\|\Delta g\|_p$ of order $\sqrt{kn}\,\|g\|_p$, far above a dimension-free bound $C_pk\|g\|_p$ when $k=o(n)$, and Problem~\ref{prob:sym} concerns degrees $k\le\eps n$, while under Lemma~\ref{lem:refl} tails of level $d=o(n)$ correspond to degrees $n-o(n)$ \newinpaper. The numerical evidence is in \S\ref{sec:numerics}.
+
 \section{Numerical evidence and open problems}\label{sec:numerics}
 
 The computations of this section are evidence only. They are local optimizations (L-BFGS-B from several starts), so the minima reported are upper bounds for the true infima within each class; the values for symmetric functions use the accurate tail-space basis of \S\ref{sec:propG}.
 \begin{itemize}
 \item \emph{All real functions, $3\le n\le12$} ($2^n$ unknowns, $p\in\{1.25,1.5,3,4,6\}$). No counterexample to (W) was found. The smallest values of $\|\Delta f\|_p/(d\|f\|_p)$ are $0.714$ at $p=6$ (attained at $d=4$) and $0.839$ at $p=1.25$ ($d=3$); $d=n-1$ gives exactly $1$, as Theorem~\ref{thmE}(b) predicts. At $n=12$ the symmetric optimum is within $6\%$ of the general one.
 \item \emph{Symmetric functions, $n\le1600$.} For fixed $d$ the ratios hardly depend on $n$ (for $p=6$, $d=16$: $0.503$, $0.493$, $0.489$, $0.487$ at $n=100$, $200$, $400$, $800$), consistent with the Gaussian result \cite{EI23}. The worst levels are proportional to $n$, $d/n\approx0.15$--$0.35$. At fixed $d/n$ the ratio still decreases in $n$: for $p=6$, $d=0.32n$, it is $0.469$, $0.426$, $0.398$, $0.379$, $0.367$ at $n=100$, $200$, $400$, $800$, $1600$ (Table~\ref{tab:cert}); for $p=1.25$, $d=0.16n$, it is $0.653$, $0.591$, $0.544$, $0.509$, $0.485$. The decrements shrink roughly geometrically, and extrapolation suggests positive limits near $0.345$ and $0.42$, but slow decay to $0$ cannot be excluded. For $p=6$ and $d=0.32n$ the extremal mass sits near Hamming weight $0.1n$ and its mirror image (the median of the mass on $j<n/2$ moves from $0.07n$ to $0.10n$ as $n$ grows from $100$ to $1600$); for $p=1.25$ it spreads over the bulk; in both cases the extremizers have about $d$ sign changes. The analogous minima of the Poincar\'e quotient $\E[(\Delta f)|f|^{p-2}f]/(d\|f\|_p^p)$ fall from about $0.58$ at $d=1$ to $0.361$ at $(800,128)$ for $p=6$ (Proposition~\ref{propG}(b)): the constant in (C1) must decrease with the level.
-\item \emph{Symmetric Bernstein constants.} For symmetric $g$ of degree $k=0.32n$ and $p=6$ the largest computed ratios $\|\Delta g\|_6/\|g\|_6$ are $2.09k$, $2.18k$, $2.23k$ at $n=100$, $200$, $400$, that is, at most $0.72n$; at $k=0.16n$ they are at most $1.90k$. So Problem~\ref{prob:L1} for symmetric functions (a discrete Freud-type inequality for the binomial weight) looks true numerically, with $\eps\approx0.3$ and $c\approx0.28$.
+\item \emph{Symmetric Bernstein constants.} For symmetric $g$ of degree $k=0.32n$ and $p=6$ the largest computed ratios $\|\Delta g\|_6/\|g\|_6$ are $2.09k$, $2.18k$, $2.23k$ at $n=100$, $200$, $400$, that is, at most $0.72n$; at $k=0.16n$ they are at most $1.90k$. So Problem~\ref{prob:L1} for symmetric functions looks true numerically, with $\eps\approx0.3$ and $c\approx0.28$. At $p=6$, Corollary~\ref{corI}(a) now proves it for every $\eps<\frac13$.
+\item \emph{The $\ell^p$-influence ratio} (Conjecture~\ref{conj:infl}; second write-up and hostile audit). Exact integer enumeration of all coefficient vectors in small boxes (for instance, all $43{,}046{,}721$ vectors with coefficients in $\{-1,0,1\}$ for $n=5$, $k\le2$; also $n\le10$ with $k=1$, and $n=3$ with $k\le3$) at $p\in\{6,10\}$, and adversarial local searches on cubes of dimension $n\le10$ with $p\in\{2.5,3,4,6,8,10,20\}$, find no value of $\sum_i\|D_ig\|_p^p/(k\|g\|_p^p)$ above $1$; the maximum $1$ is attained at characters. The searches of the second write-up are weak for larger $k$: at $n=10$, $p=4$ and $4\le k\le9$ they do not reach the characters (maxima between $0.876$ and $0.950$), while those of the hostile audit, which include structured starts, reach the value $1$ there.
+\item \emph{Symmetric ratios at $n=200$ and $400$} (second write-up, with an orthonormal basis of the weighted polynomial space; reproduced to $3$--$4$ digits by the hostile audit with independent code). These are local maximizations, so the values are lower bounds for the true maxima. Let $r_1$ and $r_\Delta$ be the largest computed values of $\|D_1g\|_p/\|g\|_p$ and $\|\Delta g\|_p/\|g\|_p$ over symmetric $g$ of degree at most $k$. At $p=6$ and $n=200$: $r_\Delta/n\le0.802$ for all computed $k\le100$, far below the bound $(3k/n)^{1/6}$ of Theorem~\ref{thmH} (for instance $0.057$ against $0.70$ at $k=8$); $r_1$ is between $0.61\sqrt{k/n}$ and $0.65\sqrt{k/n}$ for $k\le16$; and $r_1/\sqrt{k/n}$ jumps from $0.83$ to $1.40$ between $k=32$ and $k=48$, where the mass of the maximizer reaches the edges $j\approx0$ and $j\approx n$. For the ratio $r_1/\sqrt{k/n}$ of (L2)$_p$ the largest values found at $n=200$ are $0.96$ ($p=3$, $k\le64$), $1.15$ ($p=1.5$, $k\le100$) and $1.26$ ($p=1.25$, $k\le100$). At fixed $k/n\le0.08$ it changes by less than $1\%$ from $n=200$ to $n=400$ (checked at $p=6$ by both computations, and at $p\in\{1.5,3\}$ by the second write-up only). In Lemma~\ref{lem:loc}, with $n\in\{200,400\}$, $k\le16$ and $\lambda\in\{1,3\}$, the largest fraction of $\|f\|_p^p$ found outside the window is $4.3\cdot10^{-2}$, against the bound $2e^{-\lambda}$ (hostile audit).
 \item \emph{The Stroock--Varopoulos route.} For real $f$, $\E[(\Delta f)|f|^{p-2}f]\ge\frac{4(p-1)}{p^2}\E[h\Delta h]$ with $h=|f|^{p/2}\operatorname{sgn}f$, so (C1) would follow if $h$ kept a fixed fraction of its $L^2$ mass at levels at least $d$; for $d=1$ this is the method of \cite{HMO17}. Over symmetric tail functions with $p=6$ and $n=200$, the smallest fraction found is $0.70$, $0.48$, $0.13$, $2.9\cdot10^{-3}$, $1.0\cdot10^{-6}$ for $d=2$, $4$, $8$, $16$, $32$ (similar for $p=1.5$ and $3$), while the Poincar\'e quotient stays near $0.4d$. This method does not reach large levels.
 \end{itemize}
 
@@ -465,9 +661,13 @@ Besides Problem~\ref{prob:L1}, we record two problems.
 Prove Problem~\ref{prob:L1} for symmetric $g$: $\|\Delta g\|_p\le(1-c)n\|g\|_p$ for symmetric $g\in\cP^n_k$, $k\le\eps n$. By Corollary~\ref{corD} within symmetric functions, this is equivalent to (W), and to (C1), for symmetric tail functions of level $d\ge(1-\eps)n$.
 \end{problem}
 
+It holds for $p\in\{2,6,10,14,\dots\}$ (Corollary~\ref{corI}(a)). By Proposition~\ref{propJ} it suffices to treat $1<p\le3$, and there it would follow from (L2loc)$_p$ (\S\ref{sec:missing}).
+
 \begin{problem}\label{prob:window}
 Show that $\|e^{-t\Delta}f\|_p\le\frac12\|f\|_p$ for $t=\kappa/d$, all $n\ge d$ and all real $f\in\cT^n_d$, with $\kappa$ depending only on $p$. By Theorem~\ref{thmA} and the semigroup property this is equivalent to the conjecture. Numerically the largest ratios found at $t=1/d$ are at most $0.70$.
 \end{problem}
+
+For $1<p<2$ the note \cite{HI26} claims a negative answer to Problem~\ref{prob:window}.
 
 \section{Computations}\label{sec:code}
 The directory \texttt{code/} contains the scripts and their outputs as text files. The certificate of Proposition~\ref{propG} and the checks of the verification passes were rerun for this paper, single-threaded at low priority, and reproduced the stored outputs, apart from timing lines, the names of the output fields of \texttt{exact\_p6\_check.py} (they changed when the second mode was added), and two values of a randomized local maximization in \texttt{checks\_A.py} (the stored output was produced in two runs, so the random stream differs; all values stay below the bound tested). The optimizations of \S\ref{sec:numerics} were not rerun; their stored outputs are included. The origin of each file is given in parentheses.
@@ -482,12 +682,24 @@ The directory \texttt{code/} contains the scripts and their outputs as text file
 \item \texttt{novelty\_arxiv\_queries.txt} (hostile audit): the arXiv queries of the novelty search.
 \end{itemize}
 \par}
+For version~2 the following files were added, unchanged; they belong to Section~\ref{sec:odd} and to the new items of \S\ref{sec:numerics}. Their comments and outputs use the numbering of the second write-up (for instance, Theorem~2.3, Corollary~3.1, Proposition~3.2, Conjecture~4.1 and Lemma~7.1 there are Theorem~\ref{thmH}, Corollary~\ref{corI}, Proposition~\ref{propJ}, Conjecture~\ref{conj:infl} and Lemma~\ref{lem:loc} here). Part of these runs was repeated for this paper, single-threaded, from a fresh copy: all runs of \texttt{hb\_sym200b.py} and of the blind reconstruction's scripts, \texttt{sym\_bern.py} at $n=200$, $p=6$, \texttt{conj21\_cube.py} at $n=8$, the runs of \texttt{hb\_adversarial.py} behind \texttt{hb\_adv\_n8.txt}, \texttt{hb\_adv\_conj\_n7.txt} and \texttt{hb\_adv\_conj\_n10.txt}, parts A--C of \texttt{hb\_check\_power.py}, the modes \texttt{L71} and \texttt{SV} of \texttt{hb\_check\_misc.py}, and \texttt{check\_power\_trick.py}, which was stopped after $47$ of its $52$ output lines. The repeated runs reproduced the stored outputs apart from timing lines and warning messages, except that the randomized tests (\texttt{conj21\_cube.py}, \texttt{hb\_adversarial.py} at $n=8$, and two random tests of \texttt{hb\_check\_power.py}) gave different random values, all within the tested bounds. The other runs, among them the exact enumeration \texttt{hb\_check\_power.py D}, were not repeated; their stored outputs are included.
+{\raggedright
+\begin{itemize}
+\item \texttt{check\_power\_trick.py}, output \texttt{check\_power\_trick.txt}; \texttt{conj21\_cube.py}, outputs \texttt{conj21\_cube\_n6.txt}, \texttt{conj21\_cube\_n8.txt}, \texttt{conj21\_cube\_n10\_p4.txt} (second write-up). Lemma~\ref{lem:oddpow}, Theorem~\ref{thmH} and Conjecture~\ref{conj:infl} on small cubes.
+\item \texttt{sym\_bern.py}, outputs \texttt{sym\_bern\_n200\_p6.jsonl}, \texttt{sym\_bern\_n200\_otherp.jsonl}, \texttt{sym\_bern\_n200\_largek.jsonl}, \texttt{sym\_bern\_n400\_p6.jsonl}, \texttt{sym\_bern\_n400\_p1.5\_p3.jsonl} (second write-up). The symmetric ratios of \S\ref{sec:numerics}.
+\item \texttt{hb\_common.py}, \texttt{hb\_check\_power.py}, outputs \texttt{hb\_check\_power\_A.txt}, \texttt{hb\_check\_power\_BC.txt}, \texttt{hb\_check\_power\_D.txt} (hostile audit). Lemma~\ref{lem:oddpow} and Theorem~\ref{thmH} on random families, real and complex, and the exact integer enumeration.
+\item \texttt{hb\_adversarial.py}, outputs \texttt{hb\_adv\_n5.txt}, \texttt{hb\_adv\_n5\_RL.txt}, \texttt{hb\_adv\_n6.txt}, \texttt{hb\_adv\_n7.txt}, \texttt{hb\_adv\_n8.txt}, \texttt{hb\_adv\_conj\_n7.txt}, \texttt{hb\_adv\_conj\_n10.txt} (hostile audit). Adversarial searches for Theorem~\ref{thmH} and Conjecture~\ref{conj:infl}.
+\item \texttt{hb\_check\_misc.py}, outputs \texttt{hb\_check\_misc\_1.txt}, \texttt{hb\_check\_misc\_2.txt}, \texttt{hb\_check\_misc\_SV.txt} (hostile audit). Proposition~\ref{propJ} and Remark~\ref{rem:transfer}(ii), Lemma~\ref{lem:loc}, Corollary~\ref{corI} at $p=6$, and the second variation at characters.
+\item \texttt{hb\_sym200b.py}, outputs \texttt{hb\_sym200b\_p6.txt}, \texttt{hb\_sym200b\_otherp.txt}, \texttt{hb\_sym400b\_p6.txt} (hostile audit). The independent reproduction of the symmetric ratios.
+\item \texttt{r1\_checks.py}, outputs \texttt{r1\_checks\_main.txt}, \texttt{r1\_checks\_control.txt}, \texttt{r1\_checks\_sym.txt}; \texttt{r3\_r4\_r5\_checks.py}, output \texttt{r3\_r4\_r5\_checks.txt} (blind reconstruction). Checks of Theorem~\ref{thmH}, Corollary~\ref{corI}, Proposition~\ref{propJ} and Lemma~\ref{lem:loc}.
+\end{itemize}
+\par}
 The scripts need Python~3 with \texttt{numpy}, \texttt{scipy} and \texttt{mpmath}.
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.
 
-\begin{thebibliography}{DDF25}
+\begin{thebibliography}{FHKL16}
 
 \bibitem[Bec75]{Bec75} W.~Beckner, \emph{Inequalities in Fourier analysis}, Ann. of Math. (2) \textbf{102} (1975), no.~1, 159--182.
 
@@ -503,11 +715,19 @@ This work was done with Grok Bot and Cursor agents.
 
 \bibitem[EI23]{EI23} A.~Eskenazis and P.~Ivanisvili, \emph{Sharp growth of the Ornstein--Uhlenbeck operator on Gaussian tail spaces}, Israel J. Math. \textbf{253} (2023), no.~1, 469--485; arXiv:2011.01359.
 
+\bibitem[FHKL16]{FHKL16} Y.~Filmus, H.~Hatami, N.~Keller and N.~Lifshitz, \emph{On the sum of the $L_1$ influences of bounded functions}, Israel J. Math. \textbf{214} (2016); arXiv:1404.3396.
+
+\bibitem[HI26]{HI26} S.~Heilman and P.~Ivanisvili, \emph{Markov--Bernstein inequalities and heat smoothing below $L^2$}, note, 18 November 2026 (not journal-refereed).
+
 \bibitem[HMO17]{HMO17} S.~Heilman, E.~Mossel and K.~Oleszkiewicz, \emph{Strong contraction and influences in tail spaces}, Trans. Amer. Math. Soc. \textbf{369} (2017), no.~7, 4843--4863; arXiv:1406.7855. (Numbering of the arXiv version.)
+
+\bibitem[Hoe63]{Hoe63} W.~Hoeffding, \emph{Probability inequalities for sums of bounded random variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), no.~301, 13--30.
 
 \bibitem[IN22]{IN22} P.~Ivanisvili and F.~Nazarov, \emph{On Weissler's conjecture on the Hamming cube I}, Int. Math. Res. Not. IMRN \textbf{2022}, no.~9, 6991--7020; arXiv:1907.11359. (Numbering of the arXiv version.)
 
 \bibitem[IVX24]{IVX24} P.~Ivanisvili, R.~Vershynin and X.~Xie, \emph{Jackson's inequality on the hypercube}, preprint, 2024, arXiv:2410.19949.
+
+\bibitem[Kos26]{Kos26} E.~Kosov, \emph{Dimension-free Markov--Bernstein inequalities for product measures}, preprint, 2026, arXiv:2606.13575.
 
 \bibitem[LP95]{LP95} V.~A.~Liskevich and M.~A.~Perelmuter, \emph{Analyticity of sub-Markovian semigroups}, Proc. Amer. Math. Soc. \textbf{123} (1995), no.~4, 1097--1104.
 

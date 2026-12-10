@@ -1,0 +1,13 @@
+== Second variation at characters: ratio = 1 - t^2 p(p-1)/(2k) sum_{i in S}||D_i u||_2^2 + o(t^2) ==
+n=6 k=2 p=3.0: t=1e-02  (1-R)/t^2 = 0.300354  predicted 0.300627
+n=6 k=2 p=3.0: t=1e-03  (1-R)/t^2 = 0.300600  predicted 0.300627
+n=6 k=2 p=3.0: t=1e-04  (1-R)/t^2 = 0.300624  predicted 0.300627
+n=6 k=3 p=4.0: t=1e-02  (1-R)/t^2 = 0.733541  predicted 0.733830
+n=6 k=3 p=4.0: t=1e-03  (1-R)/t^2 = 0.733807  predicted 0.733830
+n=6 k=3 p=4.0: t=1e-04  (1-R)/t^2 = 0.733828  predicted 0.733830
+n=8 k=3 p=6.0: t=1e-02  (1-R)/t^2 = 1.039168  predicted 1.039607
+n=8 k=3 p=6.0: t=1e-03  (1-R)/t^2 = 1.039574  predicted 1.039607
+n=8 k=3 p=6.0: t=1e-04  (1-R)/t^2 = 1.039604  predicted 1.039607
+n=7 k=4 p=10.0: t=1e-02  (1-R)/t^2 = 4.199438  predicted 4.201618
+n=7 k=4 p=10.0: t=1e-03  (1-R)/t^2 = 4.201569  predicted 4.201618
+n=7 k=4 p=10.0: t=1e-04  (1-R)/t^2 = 4.201615  predicted 4.201618

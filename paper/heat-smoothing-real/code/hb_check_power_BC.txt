@@ -1,0 +1,23 @@
+== Part B: Theorem 2.3 chain for real g (p = 2m, m odd) ==
+tested 69507 (g, p) pairs; violations: {'L2.2-sum': 0, 'spectral': 0, 'degree': 0, 'Delta': 0}
+p=6: max sum_i||D_ig||_p^p/(min(mk,n)||g||_p^p) = 1.000000 at n=2, k=2, family=top; there sum/(k||g||^p) = 1.000000
+p=10: max sum_i||D_ig||_p^p/(min(mk,n)||g||_p^p) = 1.000000 at n=2, k=2, family=top; there sum/(k||g||^p) = 1.000000
+p=14: max sum_i||D_ig||_p^p/(min(mk,n)||g||_p^p) = 1.000000 at n=2, k=2, family=top; there sum/(k||g||^p) = 1.000000
+equality check n=3, k=n, g=w_[n], p=6: sum_i||D_ig||^p = 3.000000, min(mk,n)||g||^p = 3.000000
+equality check n=3, k=n, g=w_[n], p=10: sum_i||D_ig||^p = 3.000000, min(mk,n)||g||^p = 3.000000
+equality check n=5, k=n, g=w_[n], p=6: sum_i||D_ig||^p = 5.000000, min(mk,n)||g||^p = 5.000000
+equality check n=5, k=n, g=w_[n], p=10: sum_i||D_ig||^p = 5.000000, min(mk,n)||g||^p = 5.000000
+equality check n=8, k=n, g=w_[n], p=6: sum_i||D_ig||^p = 8.000000, min(mk,n)||g||^p = 8.000000
+equality check n=8, k=n, g=w_[n], p=10: sum_i||D_ig||^p = 8.000000, min(mk,n)||g||^p = 8.000000
+-- (2.1): sum_i||D_ig||_p^p <= E(phi_{p/2}(g)) for non-integer p/2 --
+p= 2.00: max ratio over 480 random g = 1.000000 (claim <= 1)
+p= 2.30: max ratio over 480 random g = 0.970427 (claim <= 1)
+p= 3.00: max ratio over 480 random g = 0.943535 (claim <= 1)
+p= 4.00: max ratio over 480 random g = 0.885948 (claim <= 1)
+p= 4.70: max ratio over 480 random g = 0.872310 (claim <= 1)
+p= 8.00: max ratio over 480 random g = 0.612848 (claim <= 1)
+p=11.00: max ratio over 480 random g = 0.597442 (claim <= 1)
+== Part C: complex g ==
+p=6.0: gamma_p numerically [0.3125 0.3125 0.3125 0.3125 0.3125]; Gamma formula 0.312500000000
+p=10.0: gamma_p numerically [0.24609375 0.24609375 0.24609375 0.24609375 0.24609375]; Gamma formula 0.246093750000
+complex: 3520 tests, violations 0; max sum/(min(mk,n)||g||^p): {6: np.float64(0.9993508210607551), 10: np.float64(0.9986010257958905)}; max ||Lap g||/bound: {6: np.float64(0.9998513609013744), 10: np.float64(0.9998132669658414)}

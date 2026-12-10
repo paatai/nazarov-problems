@@ -1,5 +1,236 @@
 # STATUS — paper/heat-smoothing-real
 
+## Version 2 (2026-12-10): written, not yet audited
+
+Status: **VERSION 2 WRITTEN, NOT YET AUDITED.** Version 2 adds the second-pass results (odd powers, transfer,
+localization, ℓ^p-influence conjecture) with full proofs, and revises the open-problem statements and the literature to
+record the Heilman–Ivanisvili claim for 1 < p < 2. Writer: paper writer for version 2. No git write command was run. Nothing under
+`targets/`, nor `AUDIT_paper_1.md`, `AUDIT_paper_2.md`, `code_audit1/`, `code_audit2/`, was touched.
+
+- `main.tex` md5 `100e9fa1f83c3bce3f6f45d28642c83e` (93,607 bytes); `main.pdf` md5 `827d01314f0d827e90792bd17d2241ba`
+  (550,659 bytes), **19 pp.** Version 1 (final): `main.tex` `4309da2201f54557b8a723c7a3421dbd`, `main.pdf`
+  `23337c18be0017a456bccc5ff2af17f8`, 12 pp.
+- Title (also `pdftitle`): *The heat smoothing conjecture on the Hamming cube: equivalent forms, top tails, odd powers and narrow
+  spectra* (v1 title plus "odd powers"). Running head unchanged.
+- Formalities: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}`; acknowledgment
+  "This work was done with Grok Bot and Cursor agents." appears exactly once (checked in the PDF text). No affiliations,
+  addresses, e-mail addresses or URLs. A grep of `main.tex` for company and product names, e-mail patterns, `\address`,
+  `\email`, `\thanks` and URLs finds only the acknowledgment line. In the 39 added code files the same grep finds only a
+  local file path inside a stored warning message (first line of `r3_r4_r5_checks.txt`); the files are byte-for-byte copies and
+  were not edited.
+- Build: four `pdflatex` passes in the fresh directory `/tmp/hsr-v2-build`; 0 errors, 0 warnings, 0 overfull and 0 underfull
+  boxes, no undefined references, no "??" in the PDF text. Only `main.pdf` was copied back. `\raggedbottom` was added to the
+  preamble (it removed two underfull `\vbox` warnings from page breaking); the cosmetic 1.15 pt overfull `\vbox` of v1 is gone.
+
+### Sources (md5)
+
+| file | md5 |
+|---|---|
+| `targets/heat-smoothing-real/constructor_B.md` (second write-up) | `b4609873e896a6004eb96dfd06a7b693` |
+| `targets/heat-smoothing-real/audit_hostile_B.md` (hostile audit; fixes F1–F6 in its §4) | `12bbea896008655cbb33dfeb3656e684` |
+| `targets/heat-smoothing-real/blind_reconstruction_B.md` | `1b463bd3343fe0d9e740fb35cc295cb0` |
+| `targets/heat-smoothing-real/blind_statements_B.md` | `4801b35554b3fb7932c609464cd089a0` |
+| `targets/ROLES.md` | `75d172d33b685f923181b853a76e43d5` |
+| v1 `main.tex` (starting point) | `4309da2201f54557b8a723c7a3421dbd` |
+
+Code sources: `targets/heat-smoothing-real/code_B/`, `code_hostile_B/`, `code_blind_B/`.
+
+### Numbering
+
+Sections 1–8 keep their v1 numbering (Theorems A–F, Proposition G, Problem 1.3, Lemma 2.1, etc.). New: §1.4 "Odd powers"
+(Theorem H, Corollary I, Proposition J, lettered like A–G, no numbered displays) and §9. Old §9 (numerics, Problems 9.1, 9.2) is
+now §10 (Problems 10.1, 10.2); old §10 (computations) is now §11.
+
+| second write-up | paper v2 |
+|---|---|
+| Lemma 2.1 (odd powers) | Lemma 9.1 |
+| Theorem 2.3 (power trick) | Theorem H (§1.4; proof §9.1) |
+| Corollary 2.4 | Corollary I(a) |
+| Corollary 3.1 | Corollary I(b), (c) (scope corrected, F2) |
+| Proposition 3.2 | Proposition J |
+| Remark (iv) after Proposition 3.2 | Remark 9.3(ii) |
+| Remarks after Theorem 2.3, §6.1 | Remark 9.2 |
+| Conjecture 4.1 | Conjecture 9.4 [numerical] |
+| §4 item 2 (second variation) | paragraph after Conjecture 9.4 |
+| Proposition 4.2 | Proposition 9.5 (†) |
+| Lemma 7.1 | Lemma 9.6 |
+| (L2)_p, local form, smallest missing lemma (§7, §8) | §9.6 |
+| §4–§5 numerics | §10, new bullets |
+
+### Changes from version 1
+
+1. Title: "odd powers" added.
+2. Abstract: "open for p > 2; for 1 < p < 2 an unrefereed 2026 note claims that it fails, with examples at levels d = o(n)"
+   (was: open for every p ≠ 2); added the power trick, Problem 1.3 for ε < 2/p at p = 6, 10, 14, …, the conjecture with C = 1
+   on the levels d ≥ θn for every θ > 1 − 2/p (corrected scope), the transfer q → mq, and the missing lemma.
+3. §1.2: linear Bernstein–Markov "open for p > 2; claimed false for 1 < p < 2 in [HI26]"; the bound Σ_i‖D_ig‖_p^p ≤ k‖g‖_∞^p of
+   [FHKL16] ((32) in [EI20]); a neutral paragraph on [HI26]: what it claims (1 < p < 2, Markov–Bernstein and heat smoothing fail,
+   real functions, examples with d/n → 0), dated 18 November 2026, not journal-refereed, proofs not checked by us, and what it
+   does not concern (p > 2, the classes d ≥ θn of Corollary D, Problems 1.3 and 10.1).
+4. §1.3: one sentence after Theorem E (Corollary I reaches n − d ≤ (1 − θ)n at p ∈ {6, 10, 14, …}).
+5. New §1.4: Theorem H, Corollary I, Proposition J, with the corrected scope of Corollary I(c) and the remark that its constant
+   tends to 0 as θ ↓ 1 − 2/p, so there is no uniform constant on all d > (1 − 2/p)n; the p = 6 example θ = 0.9, c = 0.18;
+   comparison with Theorem E(b) and Proposition G.
+6. §1.5: "For p > 2 … remain open. For 1 < p < 2 they are claimed false in [HI26], through examples with d/n → 0; for these p
+   the classes d ≥ θn remain open." After Problem 1.3: positive at p ∈ {2, 6, 10, 14, …}; the exponents 1 < p ≤ 3 decide it;
+   the symmetric reduction to the local discrete Freud inequality, needed only for 1 < p ≤ 3, p ≠ 2.
+7. §1.6: new paragraph "Results added in version 2" (origin; what the hostile audit and the blind reconstruction verified; the
+   six required changes); novelty paragraph (Theorem H new on the cube as far as we can tell, device of Bonami-type arguments
+   and of [Kos26, Lemma 2.3 and Remark 1.3] for continuous product measures; closest cube statement [FHKL16]; Corollary I and
+   Proposition J new as far as we can tell, modest; Lemma 9.1 classical; Lemma 9.6 known in substance; searches); legend
+   updated (‡ items of v2 not yet audited; [numerical] defined).
+8. §1.7: organization.
+9. New §9 "Odd powers: proofs of Theorem H, Corollary I and Proposition J": Lemma 9.1 with the blind proof and the equality
+   case a = b or a = −b; proofs of Theorem H (real, then complex by the circular average of Remark 3.1), Corollary I (blind
+   Poincaré argument for (b)), Proposition J (Clarkson per coordinate, the blind averaging step, transfer by h = g^m);
+   Remarks 9.2, 9.3; Conjecture 9.4 [numerical] with the k = 1 and p = 2 cases and the second variation; Proposition 9.5;
+   Lemma 9.6 with proof and the informative range ε < b_p/(2a_p); §9.6 (L2loc)_p, (L2)_p and the smallest missing lemma.
+10. §10: v1 symmetric Bernstein bullet updated (p = 6 now proved for ε < 1/3); new bullets on the ℓ^p-influence ratio and on the
+    symmetric ratios at n = 200, 400 (r_Δ/n ≤ 0.802, F6); remarks after Problems 10.1 and 10.2.
+11. §11: the 39 added files with origins, the numbering note, and what was rerun.
+12. Bibliography: [FHKL16], [HI26], [Hoe63], [Kos26] added; widest label FHKL16.
+13. Preamble: `conjecture` environment, `\onepass` (= `\auditonly`, †), `\numerical`, `\raggedbottom`; keyword "influences".
+
+Constants are quoted as verified; no constant was improved, re-derived numerically or interval-certified.
+
+### Required fixes of the hostile audit (its §4, F1–F6)
+
+The task text places these fixes in "section 9" of the audit; in `audit_hostile_B.md` they are in §4, "Findings (graded) and
+exact fixes".
+
+| fix | content | where in v2 |
+|---|---|---|
+| F1 | continuous precedent [Kos26], FHKL bound, the November 2026 note for 1 < p < 2 | §1.2, §1.5, §1.6 (novelty), §9.6, §10 |
+| F2 | class quantifier: each class d ≥ θn, θ > 1 − 2/p, constant 1 − (m(1 − θ))^{1/p}; no uniform constant on d > (1 − 2/p)n | abstract, Corollary I(c) and the paragraph after it, §1.6 list |
+| F3 | equality case of Lemma 2.1 also a = b | Lemma 9.1 (the "tight only where" remark of the write-up is not reproduced) |
+| F4 | Remark (iv) uses step (c) alone | Remark 9.3(ii) |
+| F5 | Lemma 7.1 informative only for ε < b_p/(2a_p) (0.035, 0.104, 0.23) | paragraph after Lemma 9.6 |
+| F6 | r_Δ/n ≤ 0.802, not 0.80 | §10, symmetric-ratio bullet; §1.6 list |
+
+### Marks in §9
+
+`\onepass` prints † (hostile audit only). The blind reconstruction saw only the statements of Theorem H, Corollary I(a),
+Corollary I(b), Proposition J and Lemma 9.6 (`blind_statements_B.md`); these, and Lemma 9.1 (proved by both), are unmarked.
+† : Corollary I(c); the remark after the proof of Corollary I (via Corollary D); Remark 9.2(ii), (iii); Remark 9.3(ii); the second
+variation; Proposition 9.5; the informative range after Lemma 9.6; the reduction to (L2loc)_p and (L2)_p ⇒ Problem 10.1.
+∗ : Remark 9.3(i) (the q = 2 comparison 2K₀ − K₀²/n; `blind_reconstruction_B.md` line 113) and the k = 1 case of Conjecture 9.4
+(line 191). [numerical]: Conjecture 9.4.
+
+‡ (new in v2, seen by no verification pass):
+- after Proposition 9.5: for 1 ≤ p < 2 the inequality of Conjecture 9.4 fails already for k = 1 (g = Σ_i x_i: Σ_i‖D_ig‖_p^p = n,
+  ‖g‖_p^p ≤ n^{p/2}); the write-up gives only the central-limit heuristic and numerics;
+- end of §9.6: neither (L2loc)_p nor (L2)_p conflicts with the claim of [HI26] ((L2)_p allows ‖Δg‖_p of order √(kn)‖g‖_p;
+  tails of level d = o(n) correspond under Lemma 2.1 to degrees n − o(n)). The hostile audit gives a different heuristic
+  (many Gaussian dimensions against a one-dimensional Gaussian limit), which the paper does not repeat.
+
+Unmarked writer's sentences that compare results inside the paper: "Without Theorem H, the largest range of (C1) at p = 6
+obtained here is n − d ≤ (n/20)^{1/α_6}" (§1.4); "the lemma, and the reduction below, use p < ∞; in L^∞ Problem 1.3 fails …
+(Proposition 5.1)" (after Lemma 9.6; the write-up has "Lemma 7.1 uses p < ∞, as it must"); the remarks after Lemma 9.1 on even
+m and complex values (one-line counterexamples).
+
+### Code inventory (added in v2)
+
+39 files, copied byte for byte (`cmp` against the sources: all equal), each < 1 MB (largest 14,351 bytes). `code/` now has 86
+files. Tags: [C-B] `code_B/` (second write-up), [H-B] `code_hostile_B/` (hostile audit), [B-B] `code_blind_B/` (blind
+reconstruction). Not copied (not cited): `code_B/gauss_limit.py` and its two outputs, `code_hostile_B/hb_sym200.py`,
+`hb_sym200_p6.txt`.
+
+| tag | md5 | file |
+|---|---|---|
+| [C-B] | `f20a98e1531de2ca4ea69c16d7661a15` | `check_power_trick.py` |
+| [C-B] | `5abfcc4ffdf8cd550c0c0451d235f51e` | `check_power_trick.txt` |
+| [C-B] | `2295612fe86de584c6ff33f7d79f895b` | `conj21_cube.py` |
+| [C-B] | `83347659b303fdcbf42428f3acce9d81` | `conj21_cube_n6.txt` |
+| [C-B] | `c457b4dfb16f45de2013f31fa734c3eb` | `conj21_cube_n8.txt` |
+| [C-B] | `b325a897bacd39fa6a1c9b334a5f9599` | `conj21_cube_n10_p4.txt` |
+| [C-B] | `27a29626877e59e634958b23cb838160` | `sym_bern.py` |
+| [C-B] | `2aba00d3924bb1be2d818c20b30deed5` | `sym_bern_n200_p6.jsonl` |
+| [C-B] | `924288e079548b7ba59e11800fa6b936` | `sym_bern_n200_otherp.jsonl` |
+| [C-B] | `072fc369f1c184f7b2f4cf4cb033ddf9` | `sym_bern_n200_largek.jsonl` |
+| [C-B] | `6dab6ed877caafdd4852be8b67b53eb3` | `sym_bern_n400_p6.jsonl` |
+| [C-B] | `4d928bfeab124a5c203e77c87f71aee5` | `sym_bern_n400_p1.5_p3.jsonl` |
+| [H-B] | `c5a19204079cac15269d80056fd6cd1d` | `hb_common.py` |
+| [H-B] | `f7b97bed71ec895550567878d99863fe` | `hb_check_power.py` |
+| [H-B] | `566c31c1454b465085e9278b6f2995e4` | `hb_check_power_A.txt` |
+| [H-B] | `d7ec6447db3db7d5a8b90c0a5bfc7b68` | `hb_check_power_BC.txt` |
+| [H-B] | `a56551ec6fab81efe3b437ac67c84e09` | `hb_check_power_D.txt` |
+| [H-B] | `7e427c5565abdd38d2b5ee43d41144c5` | `hb_adversarial.py` |
+| [H-B] | `1840a7c7dd0bd846b0c6e501f6852fd0` | `hb_adv_n5.txt` |
+| [H-B] | `8f2aba7426beecca75aa0e86d9e79830` | `hb_adv_n5_RL.txt` |
+| [H-B] | `73c9923543bff0b93d73f3f1c3d0b25d` | `hb_adv_n6.txt` |
+| [H-B] | `e3e7018050ea2336418e37957250cff0` | `hb_adv_n7.txt` |
+| [H-B] | `f0c7ca9762c623adbc609501a58fc89c` | `hb_adv_n8.txt` |
+| [H-B] | `4e98b4981a7b7043313d1b77dcaaba68` | `hb_adv_conj_n7.txt` |
+| [H-B] | `730ee35738896cce321abfff17125fe4` | `hb_adv_conj_n10.txt` |
+| [H-B] | `dbc0b08792c7bffceafc452439eff40d` | `hb_check_misc.py` |
+| [H-B] | `d30eecb6cc188fe1a719bc1de0c18ac1` | `hb_check_misc_1.txt` |
+| [H-B] | `fc93839721fe355d46d772876d0ea999` | `hb_check_misc_2.txt` |
+| [H-B] | `445341281f7d5b84ae5fe8b09eef4436` | `hb_check_misc_SV.txt` |
+| [H-B] | `13c3db43b9b705f3c224a01c3ae03799` | `hb_sym200b.py` |
+| [H-B] | `4a380a29c168f631f9f02e2ea7442935` | `hb_sym200b_p6.txt` |
+| [H-B] | `7d9a831cc6452f77871d610e14ab6e28` | `hb_sym200b_otherp.txt` |
+| [H-B] | `b1cc6f093b184d7e2cd2e2458e133b2f` | `hb_sym400b_p6.txt` |
+| [B-B] | `a0ac212738ccae3b56a7d0f7236293d9` | `r1_checks.py` |
+| [B-B] | `ee24276b3c4bf3c052c54ddf7803380c` | `r1_checks_main.txt` |
+| [B-B] | `d7a319edd00e6864eb45b8808b778241` | `r1_checks_control.txt` |
+| [B-B] | `41e47f3d0f0e10014cd71f5d53bdaea9` | `r1_checks_sym.txt` |
+| [B-B] | `94418a652db1bb985eee64ee6be340dd` | `r3_r4_r5_checks.py` |
+| [B-B] | `048747b7c1ccc8818a4a7f88e4b42097` | `r3_r4_r5_checks.txt` |
+
+The v1 files of `code/` are unchanged (checksums in the v1 sections below).
+
+### Reruns (v2)
+
+Fresh copy of the 9 added scripts in `/tmp/hsr-v2-rerun` (outside the repository; outputs not kept in `code/`).
+`OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=MKL_NUM_THREADS=NUMEXPR_NUM_THREADS=1`, `nice -n 10`, sequential, total budget 900 s,
+per-run caps as listed. Total wall time 715 s. Comparison against the stored outputs after removing timing brackets.
+
+| run (command) | wall | result |
+|---|---|---|
+| `hb_sym200b.py 200 6 2,4,8,16,24,32,48,64,80,100 16` | 1.8 s | identical to `hb_sym200b_p6.txt` |
+| `hb_sym200b.py 400 6 16,32,64` | 0.4 s | identical to `hb_sym400b_p6.txt` |
+| `hb_sym200b.py 200 {4,3,1.5,1.25} 8,16,32,64,100` | 0.6 / 0.4 / 0.8 / 2.2 s | concatenation identical to `hb_sym200b_otherp.txt` |
+| `r3_r4_r5_checks.py` | 4.6 s | identical |
+| `r1_checks.py control` | 18.2 s | identical to `r1_checks_control.txt` |
+| `r1_checks.py sym` | 10.2 s | identical to `r1_checks_sym.txt` |
+| `r1_checks.py` (cap 400 s) | 312.6 s | identical to `r1_checks_main.txt` |
+| `hb_adversarial.py 10 4,6 10 R1` | 15.8 s | identical to `hb_adv_conj_n10.txt` |
+| `hb_adversarial.py 7 3,4,8,20 10 R1` | 7.8 s | identical to `hb_adv_conj_n7.txt` apart from numpy RuntimeWarnings (stderr captured) |
+| `hb_check_misc.py L71` | 0.6 s | identical to the L71 part of `hb_check_misc_2.txt` (its C31 part not rerun) |
+| `hb_check_misc.py SV` | 0.3 s | identical to `hb_check_misc_SV.txt` |
+| `sym_bern.py 200 6 2,4,8,12,16,24,32,48,64,80,100 both` | 2.9 s | all 11 records identical to `sym_bern_n200_p6.jsonl` (max relative difference 0) |
+| `hb_adversarial.py 8 6,10 10 both` | 16.7 s | randomized: max R1/k = 1.00000 as stored; three local maxima of ‖Δg‖/‖g‖ differ in the 3rd–4th digit, all below the bound |
+| `conj21_cube.py 8 2.5,3,4,6,8` | 3.6 s | randomized: local maxima for k ≥ 4 differ; overall maximum 1.00000, no value above 1, as stored |
+| `hb_check_power.py A B C` | 14.8 s | part A and the real families of B identical; the random test of the write-up's (2.1) (480 random g per p, in B) and the complex part C give different random values, all ≤ 1, 0 violations |
+| `check_power_trick.py` (cap 300 s) | 300 s, stopped | 47 of 52 lines produced, identical to the stored ones |
+
+Not rerun: `hb_check_power.py D` (exact enumeration, about 10 minutes), `hb_check_misc.py` modes P32, R2, C31, S6,
+`hb_adversarial.py` runs behind `hb_adv_n5*.txt`, `hb_adv_n6.txt`, `hb_adv_n7.txt`, `conj21_cube.py` at n = 6 and n = 10,
+`sym_bern.py` runs behind `sym_bern_n200_otherp.jsonl`, `sym_bern_n200_largek.jsonl`, `sym_bern_n400_*.jsonl`. §11 of the paper
+states this.
+
+### Items for the paper auditors
+
+1. Corollary I(c) and the abstract: corrected scope ("on the levels d ≥ θn for every θ > 1 − 2/p", constant → 0 as θ ↓ 1 − 2/p).
+   Check that no sentence still says "for all d > (1 − 2/p)n".
+2. [HI26]: title, authors and date are taken from `audit_hostile_B.md` §3 (the writer did not see the note). No URL or collection
+   number is cited. The description of its claims (1 < p < 2; examples with d/n → 0) relies on the audit's reading of the
+   statements. Check the neutral wording in the abstract, §1.2, §1.5, after Problem 10.2 and at the end of §9.6.
+3. [FHKL16]: no page numbers (volume and year only); "(32) in [EI20]" and the elementary derivation in §1.2 follow
+   `audit_hostile_B.md` §3, not checked by the writer against the sources.
+4. [Kos26]: author initial "E.", title, and the pointers "Lemma 2.3 and Remark 1.3" are from the audit; not checked by the
+   writer.
+5. [Hoe63] is a writer's addition (standard reference for Hoeffding's inequality in the proof of Lemma 9.6).
+6. The two ‡ items and the unmarked writer's sentences listed under "Marks in §9".
+7. Proof details changed from the write-up: the proof of Corollary I(b) uses (F5) and Lemma 2.1; Proposition J uses r_q =
+   max{q, q′}, since r = max{p, p′} is fixed globally in §1.3; the log-convexity step of Lemma 9.6 is phrased as Hölder's
+   inequality.
+8. Rerun gaps (table above): `check_power_trick.py` stopped at the cap; `hb_check_power.py D` not rerun.
+9. The numerics sentence "changes by less than 1% from n = 200 to n = 400" is checked at p = 6 by both computations, at
+   p ∈ {1.5, 3} by the second write-up only; the paper says so.
+
+## Version 1
+
 Status: **FINAL (version 1; 2026-12-09 13:18 PT). Version 1, revision 1 passed both paper audits: audit 1 (`AUDIT_paper_1.md`) PASS WITH FIXES → confirmation PASS; audit 2 (`AUDIT_paper_2.md`) PASS WITH FIXES → confirmation PASS (sections "Confirmation round (revision 1)").** Paper 92.
 
 Earlier status: **Version 1, revision 1** (2026-12-09). Both paper audits (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`, committed in
