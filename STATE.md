@@ -551,6 +551,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - New first passes (17:36 PT, 2026-12-09; never-attempted STILL OPEN problems; N174 skipped: two passes in conditional-gauge-proof, closed):
   - u-large-bessel (N139 = P014-Q1, is U(𝕋) large for Bessel systems with ∫|ψ_j| ≥ β): note-writer + constructor A (bc-fb600b26…).
   - one-sided-distribution-uncertainty (N130 = P004-Q6 / P005-Q6, f and f̂ small in distribution only on ℝ_−): note-writer + constructor A (bc-18f6c8c0…).
+    Constructor A done (18:23 PT; unaudited): **Theorem M** — sharp one-sided Morgan theorem with ONE side in distribution (f pointwise or L¹-tail e^(−B|x|^p)
+    on ℝ_−, |f̂| majorized in distribution by e^(−B′t^(p′)) on ℝ_−, B^(1/p)B′^(1/p′) > b₂(p) ⟹ f ≡ 0; Gaussian critical; roles exchangeable; proof: Jensen in a
+    half-disc pulled back to the sector of opening π/p′ + layer-cake); C > 2π and K(p) ≥ b₂(p) necessary; degenerate cases; single-scale quantitative AB−;
+    localized/finitely-many-centres versions; missing lemma (LOC). AUDIT.md + blind_statements_A.md written; hostile A (bc-0be89a39…) and blind A (bc-c89d15ca…) launched.
 
 ## Twenty-second wave: second passes (launched 2026-12-08 11:58 PT; ~3 h; ranked list `targets/SECOND_PASS_CANDIDATES.md`, all STILL OPEN)
 - mini-observations / N146: the |E|^{c+ε} sublevel bound of Borichev–Nazarov–Sodin via equal-mass atomisation + BNS comparison lemma;
