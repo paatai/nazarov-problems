@@ -1,0 +1,37 @@
+(1) Lemma E.1(c) on origin-symmetric bodies (only even modes)
+  S1 big modes 2,4,6       min rho=0.262 h in [0.842,1.169] lam=0.050: |Phi'-E.1(c)| = 5.17e-13 (general form 5.17e-13), max|Phi'| = 0.197
+  S1 big modes 2,4,6       min rho=0.262 h in [0.842,1.169] lam=0.300: |Phi'-E.1(c)| = 2.15e-13 (general form 2.16e-13), max|Phi'| = 0.135
+  S1 big modes 2,4,6       min rho=0.262 h in [0.842,1.169] lam=0.600: |Phi'-E.1(c)| = 1.44e-10 (general form 1.44e-10), max|Phi'| = 0.080
+  S1 big modes 2,4,6       min rho=0.262 h in [0.842,1.169] lam=0.612: |Phi'-E.1(c)| = 2.03e-10 (general form 2.03e-10), max|Phi'| = 0.078
+  S2 elongated + mode 10   min rho=0.131 h in [0.619,1.321] lam=0.050: |Phi'-E.1(c)| = 7.77e-06 (general form 7.77e-06), max|Phi'| = 0.139
+  S2 elongated + mode 10   min rho=0.131 h in [0.619,1.321] lam=0.300: |Phi'-E.1(c)| = 1.09e-06 (general form 1.09e-06), max|Phi'| = 0.081
+  S2 elongated + mode 10   min rho=0.131 h in [0.619,1.321] lam=0.600: |Phi'-E.1(c)| = 2.74e-06 (general form 2.74e-06), max|Phi'| = 0.050
+  S2 elongated + mode 10   min rho=0.131 h in [0.619,1.321] lam=0.398: |Phi'-E.1(c)| = 8.42e-07 (general form 8.42e-07), max|Phi'| = 0.063
+  S3 high modes 24, 30     min rho=0.747 h in [0.990,1.010] lam=0.050: |Phi'-E.1(c)| = 2.50e-13 (general form 2.50e-13), max|Phi'| = 0.084
+  S3 high modes 24, 30     min rho=0.747 h in [0.990,1.010] lam=0.300: |Phi'-E.1(c)| = 2.09e-13 (general form 2.09e-13), max|Phi'| = 0.073
+  S3 high modes 24, 30     min rho=0.747 h in [0.990,1.010] lam=0.600: |Phi'-E.1(c)| = 5.78e-12 (general form 5.78e-12), max|Phi'| = 0.043
+  S3 high modes 24, 30     min rho=0.747 h in [0.990,1.010] lam=0.833: |Phi'-E.1(c)| = 1.81e-09 (general form 1.81e-09), max|Phi'| = 0.016
+  S4 rotated, mixed        min rho=0.303 h in [0.854,1.148] lam=0.050: |Phi'-E.1(c)| = 1.54e-12 (general form 1.54e-12), max|Phi'| = 0.108
+  S4 rotated, mixed        min rho=0.303 h in [0.854,1.148] lam=0.300: |Phi'-E.1(c)| = 3.18e-13 (general form 3.18e-13), max|Phi'| = 0.062
+  S4 rotated, mixed        min rho=0.303 h in [0.854,1.148] lam=0.600: |Phi'-E.1(c)| = 3.37e-10 (general form 3.37e-10), max|Phi'| = 0.048
+  S4 rotated, mixed        min rho=0.303 h in [0.854,1.148] lam=0.632: |Phi'-E.1(c)| = 7.71e-10 (general form 7.71e-10), max|Phi'| = 0.047
+
+(2) NON-symmetric bodies (odd modes present): symmetric form vs general form
+  N1 mode 3                lam=0.10: |Phi'-symmetric E.1(c)| = 1.17e-01,  |Phi'-general form| = 2.45e-13, max|Phi'| = 0.121
+  N1 mode 3                lam=0.40: |Phi'-symmetric E.1(c)| = 1.10e-01,  |Phi'-general form| = 1.84e-13, max|Phi'| = 0.066
+  N2 modes 1,3,5           lam=0.10: |Phi'-symmetric E.1(c)| = 1.16e-01,  |Phi'-general form| = 2.57e-13, max|Phi'| = 0.117
+  N2 modes 1,3,5           lam=0.40: |Phi'-symmetric E.1(c)| = 1.14e-01,  |Phi'-general form| = 2.00e-13, max|Phi'| = 0.098
+
+(3) Closed formula for N''' (Theorem E.3, Step 1) vs spectral derivatives
+  F1 low modes 4..12       lam=0.40: rel.err N'(3.1) vs dN/dtheta = 5.5e-10;  rel.err N''' closed vs d^2 N'(3.1) = 1.5e-09;  |N'''| = 2.135e-02
+  F1 low modes 4..12       lam=0.10: rel.err N'(3.1) vs dN/dtheta = 1.6e-10;  rel.err N''' closed vs d^2 N'(3.1) = 1.5e-09;  |N'''| = 1.144e-01
+  F1 low modes 4..12       lam=0.03: rel.err N'(3.1) vs dN/dtheta = 9.7e-11;  rel.err N''' closed vs d^2 N'(3.1) = 3.5e-09;  |N'''| = 1.608e-01
+  F2 low + high(26)        lam=0.40: rel.err N'(3.1) vs dN/dtheta = 4.0e-08;  rel.err N''' closed vs d^2 N'(3.1) = 6.1e-08;  |N'''| = 4.429e-04
+  F2 low + high(26)        lam=0.10: rel.err N'(3.1) vs dN/dtheta = 6.3e-10;  rel.err N''' closed vs d^2 N'(3.1) = 1.3e-08;  |N'''| = 9.582e-03
+  F2 low + high(26)        lam=0.03: rel.err N'(3.1) vs dN/dtheta = 8.2e-10;  rel.err N''' closed vs d^2 N'(3.1) = 2.0e-08;  |N'''| = 1.570e-02
+  F3 two high (20,26)      lam=0.40: rel.err N'(3.1) vs dN/dtheta = 2.6e-05;  rel.err N''' closed vs d^2 N'(3.1) = 4.1e-06;  |N'''| = 5.328e-06
+  F3 two high (20,26)      lam=0.10: rel.err N'(3.1) vs dN/dtheta = 3.4e-06;  rel.err N''' closed vs d^2 N'(3.1) = 1.3e-06;  |N'''| = 5.922e-05
+  F3 two high (20,26)      lam=0.03: rel.err N'(3.1) vs dN/dtheta = 8.6e-07;  rel.err N''' closed vs d^2 N'(3.1) = 1.6e-06;  |N'''| = 2.120e-04
+  F4 strongly nonlinear    lam=0.40: rel.err N'(3.1) vs dN/dtheta = 3.7e-10;  rel.err N''' closed vs d^2 N'(3.1) = 3.3e-07;  |N'''| = 1.902e+00
+  F4 strongly nonlinear    lam=0.10: rel.err N'(3.1) vs dN/dtheta = 1.6e-10;  rel.err N''' closed vs d^2 N'(3.1) = 1.1e-07;  |N'''| = 9.111e+00
+  F4 strongly nonlinear    lam=0.03: rel.err N'(3.1) vs dN/dtheta = 7.4e-10;  rel.err N''' closed vs d^2 N'(3.1) = 3.2e-07;  |N'''| = 1.919e+01

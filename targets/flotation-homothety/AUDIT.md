@@ -147,5 +147,15 @@ C³ rigidity) proved assuming R3 (C_L(0.091) ≤ 4478.3) and its own R4: γ_u = 
 so consistent). R3 (high-frequency inversion): no rigorous explicit C_L; single modes force C_L ≳ 6κ⁻² (order κ⁻² sharp); a non-rigorous kernel estimate gives
 C_L(0.091) ≈ 1.1·10³ < 4478.3. → R3 needs an independent check before Theorem E.6 can be verified: blind reconstruction E2 (level 2, R3 only) launched.
 
+## Hostile audit E (bc-a86d351b…, `audit_hostile_E.md`), finished 2026-12-10 04:12 PT — recorded by the coordinator
+**VALID WITH FIXES; no fatal, serious or moderate finding; six minor fixes.** VALID: E.1 (key identity), E.2 (endpoint maps), **E.3 (tame remainder: a positive answer to
+prob:tame)**, (E3-2s)/(E4-2s), E.5 with Remarks 0–1. **E.4 (T2b) VALID WITH FIXES**: the asymptotic is 36.95κ⁻²(1 + O(κ²)) (not O(κ³)); the ledger's claim that all
+hypotheses of rem:conditional are proved must say (T2b) only for λ ≤ sin(κ/16) (E.6 does not need more). **E.6(a) VALID WITH FIXES** (2.29935·10⁻⁷ → 2.2993·10⁻⁷;
+γ_u = 2.29·10⁻⁷ stands). **E.6(b) VALID WITH FIXES** (λ bound 0.349067; assume h_AK ∈ C³). Constants recomputed with own interval arithmetic (independent of code_E):
+C_N ≤ 5.92751, **C_L(0.091) = 4478.20**, A_< 2.21998, A_> 7.59166, A₀ 179.4927, A_q 14.76064, C′_A 100.7496, Γ₃ ≤ c′₀/C′_A, C₃ 122.2372, absorption 0.4982 ≤ ½, admissible
+γ′_u up to 1.8734·10⁻⁹. Numerics: E.1(c) to 10⁻¹³ (its symmetric form fails without K = −K); worst ratios 0.98 (Lemma E.2), 0.113 (Thm E.3), 0.58/0.27 ((E3-2s)/(E4-2s)).
+Novelty: **E.6(b) (uniform C³ rigidity) and E.3 NEW AS FAR AS WE CAN TELL** (ANRSY's neighbourhood degenerates as D → ½; Schütt–Werner, Stancu, Werner–Ye treat small δ).
+Uniform C² rigidity remains open; N123 stays PARTIAL (stronger). Awaiting blind E2 (R3) before the verdict.
+
 ## Launched (2026-12-10 04:15 PT)
 - Blind reconstruction E2, level 2 (R3 only, with the constructor's one-line strategy as a hint; bc-223cab72…) → `blind_reconstruction_E2.md` (code in `code_blind_E2/`).
