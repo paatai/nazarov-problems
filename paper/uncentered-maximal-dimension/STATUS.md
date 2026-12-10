@@ -1,4 +1,11 @@
-## Version 3, revision 1 (coordinator, 2026-12-10 15:10 UTC) — awaiting confirmation by both v3 auditors
+## Version 3: FINAL (2026-12-10 15:13 UTC) — both v3 auditors confirmed revision 1 (PASS, PASS)
+
+Audit 1 confirmation (`AUDIT_paper_1_v3.md`): PASS — fixes 1, 2, 3, 5, 6 verbatim; 4 and 7 in substance (Proposition 6.9 assumes m ≥ r); §6.6 sentence correct; the
+three new references match the publishers' records. Audit 2 confirmation (`AUDIT_paper_2_v3.md`): PASS — R1–R3, R5–R7, R8a–d exact; R4 in substance; the 12
+replacements reproduce `main.tex` byte for byte. Final files: `main.tex` md5 `5e61daf2dacc1af292ab447aa34b8d91`, `main.pdf` md5 `8a4b7e91407de63f52fb294a2f2fed89`,
+26 pages. Title: 'Lower bounds for uncentered maximal functions over cubes and balls: dimension-free bounds for 1<p<2 and fractional covers touching the boundary'.
+
+## Version 3, revision 1 (coordinator, 2026-12-10 15:10 UTC) (confirmed)
 
 Both v3 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v3.md`: 7 fixes; audit 2 `AUDIT_paper_2_v3.md`: R1–R8, 11 pairs); no mathematical error. Revision 1 =
 12 exact replacements: Theorem 6.6 '≤' (a1 #1 = a2 R5); abstract and §1.2 '1 < p < 1 + λ' (a1 #2, #3 = a2 R1, R2); after Theorem G: a2 R3's wording ('explicit bounds

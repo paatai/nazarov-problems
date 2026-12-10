@@ -298,3 +298,41 @@ New:
 6. **§11 bullet for the third hostile audit.** "$30$-digit checks … of the consistency with Theorem G(b)": the G(b) check is in double precision (see R7). Consider "$30$-digit checks of the constants, bounds and thresholds …, and grid checks of the lattice corner sums and of the consistency with Theorem G(b)".
 7. **"reverse inequalities of Stein and Herz type"** (credits) is named without references. This is acceptable as a description of the search, or add the standard references.
 8. **For the coordinator, not the paper.** STATUS lists hostile W1 as "not applied", but the text after Proposition 6.9 has W1's wording ("a cube up to a fraction $2n/L^n$ of its volume").
+
+## Confirmation of revision 1
+
+**Result: PASS.**
+
+Revision 1 is commit `9040152d`. The PDF is held back from the commit by design.
+
+- New `main.tex`: md5 `5e61daf2dacc1af292ab447aa34b8d91`, identical to the commit.
+- Working-tree `main.pdf`: md5 `8a4b7e91407de63f52fb294a2f2fed89`, 26 pages.
+- Audited source: commit `a3b57fd2`, md5 `80966d435276be390624359e7b24b48b`.
+
+The check is `code_audit2_v3/a2v3_confirm_rev1.py`, with output `a2v3_confirm_rev1.txt`. It reads the audited source with `git show`, which is read-only.
+
+**(a) My fixes are in place.** R1, R2, R3, R5, R6, R7 and R8a–R8d were applied exactly, as the Old/New pairs of this report. R4 was applied in substance, through audit 1's wording of the same sentence in Remark 6.8.
+
+**(b) The two changes worded by audit 1 are correct.**
+- *Remark 6.8.* The new sentence reads: "Corollary 6.7(a) gives the bound $\frac{\lambda p}{(1+\lambda)(p-1)}$ in every dimension, which exceeds $1$ only for $p<1+\lambda$; the bound $\gamma_n(\lambda)\frac p{p-1}$ exceeds $1$ only for $p<1/(1-\gamma_n(\lambda))$."
+  - Corollary 6.7(a) gives $c_K(n,p,\lambda)\ge\gamma_n(\lambda)\frac p{p-1}>\frac{\lambda p}{(1+\lambda)(p-1)}$ for every $n$.
+  - $\frac{\lambda p}{(1+\lambda)(p-1)}>1$ if and only if $p<1+\lambda$.
+  - $\gamma_n(\lambda)\frac p{p-1}>1$ if and only if $p<1/(1-\gamma_n(\lambda))$.
+  - This says what R4 asked for.
+- *After Theorem 6.4.* The new sentence reads: "the average is not optimal, but its coverage exceeds $\frac12$ in every dimension". This is correct. The sentence is about $\rho_U$ (cubes, $\lambda=1$; the line gives $\log2$), and $\rho_U\ge\kappa_n\ge\frac12+\frac1{4(n+1)}>\frac12$ on $U$ for every $n$, by Theorem 6.4 and (1.3). It also removes the loose wording I raised in optional suggestion 3.
+- Both sentences render correctly in the PDF.
+
+**(c) Nothing else changed.** Applying the twelve replacements listed in STATUS to the audited source reproduces the new `main.tex` byte for byte (md5 `5e61daf2…`). The replacements are applied in order, and each Old occurs exactly once when it is applied. The twelve are:
+- my R1, R2, R3 and R5–R8d (ten pairs);
+- audit 1's Remark 6.8 sentence in place of R4;
+- audit 1's coverage sentence.
+
+**(d) Build.** A fresh four-pass `pdflatex` build in `/tmp/a2v3_confirm_rev1` gives:
+- exit 0 in all four passes;
+- 0 errors, 0 warnings, 0 undefined references or citations, 0 overfull and 0 underfull boxes;
+- no `??`;
+- 26 pages.
+
+The `pdftotext` output of the fresh PDF is identical to that of the working-tree `main.pdf`. The new labels [Al11], [GK98] and [Me03] each appear twice in the PDF text (citation and bibliography).
+
+The optional suggestions not taken (1, 2, 4–8) remain optional, and none of them affects correctness.

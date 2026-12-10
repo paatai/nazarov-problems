@@ -429,3 +429,72 @@ filling three of the four holes gives a set whose interior is homeomorphic to an
 | `audit1_v3_checks_output.txt` | its output (run time about 2.5 minutes) |
 | `check_fixes.py` | uniqueness of the Old strings of F1–F7, application to a copy in `/tmp`, four pdflatex passes, log and PDF checks |
 | `check_fixes_output.txt` | its output |
+| `confirm_r1.py`, `confirm_r1_output.txt` | confirmation of revision 1 (below): F1–F7 against the revised `main.tex`, the new citations, and the fresh build |
+
+## Confirmation of revision 1
+
+Date: 2026-12-10.
+
+**Files.** Source commit `9040152d`. `main.tex` md5 `5e61daf2dacc1af292ab447aa34b8d91` matches the value given and is
+identical to the committed file. Working-tree `main.pdf` md5 `8a4b7e91407de63f52fb294a2f2fed89`, 26 pages.
+
+**Read.** `STATUS.md` (section "Version 3, revision 1"); the word-level and line-level diffs
+`a3b57fd2..9040152d` of `main.tex`; and the checks in `code/consistency.py` and `code/constants_and_ray_lemma.py`.
+
+I made no version-control writes and edited only this report. I added `confirm_r1.py` and its output in
+`code_audit1_v3/`.
+
+### Result: PASS
+
+**(a) My fixes are in place.** `confirm_r1_output.txt` shows that none of the seven Old strings remains.
+
+* F1, F2, F3, F5 and F6 appear verbatim, each exactly once.
+* **F4 is in substance in place**, with the other audit's wording (line 209). It says what F4 asked: the bounds are
+  explicit for \(p<1/(1-\gamma_n(\lambda))\), and independent of \(n\) only for \(p<1+\lambda\).
+  * "\(\lambda\in(0,1]\)" is the range of Theorem D.
+  * "Both ranges shrink to \(p=1\) as \(\lambda\to0\)" is correct, since \(\gamma_n(\lambda)\to0\) for fixed \(n\):
+    \(\gamma_n(\lambda)\le\frac{\lambda n}{n-1}\) for \(n\ge2\), and \(\gamma_1(\lambda)=\lambda\log(1+\frac1\lambda)\).
+* **F7 is in substance in place**, with the other audit's wording (line 638): an annulus if \(m>r\), a disc if \(m=r\),
+  and Trotter's Theorem 2, or Theorem 1 if \(m=r\). This is correct.
+  * Proposition 6.9 assumes \(m\ge r\).
+  * All four holes are interior exactly when \(m>r\), and all four touch \(\partial[0,L]^2\) when \(m=r\).
+  * Line 327 quotes Theorems 1 and 2 for discs and annuli.
+
+**(b) The other changes are correct.**
+
+* **§6.6 (line 684).** The new attribution is accurate.
+  * `consistency.py` (hostile audit, `mp.dps = 30`) checks the closed forms for \(n\le5\) and the lower bound of
+    (1.3). Its upper bound is only the weaker \(\frac12+\frac1{n+1}\). It also checks the thresholds of Remark 6.8, and
+    Theorem G(b) on a grid of \((n,\lambda)\).
+  * `constants_and_ray_lemma.py` (blind reconstruction, `mp.dps = 30`) asserts
+    \(\frac12<\kappa_n\le\frac12+\frac1{2(n+1)}\) for \(n\le30\) and \(n=50,100,200,1000\). It also asserts
+    \(\gamma_n(\lambda)>\frac\lambda{1+\lambda}\) for the values \(n\le60\) in that list and six values of \(\lambda\).
+* **Credits (line 212).** "Three papers on best constants in maximal inequalities" describes the three works better
+  than the old "dimension dependence": the papers of Melas and of Grafakos and Kinnunen are about sharp constants.
+* **The three new references.** I checked their data against the publishers' records:
+  * Melas, Ann. of Math. (2) 157 (2003), no. 2, 647–688;
+  * Aldaz, Ann. of Math. (2) 173 (2011), no. 2, 1013–1023;
+  * Grafakos and Kinnunen, Proc. Roy. Soc. Edinburgh Sect. A 128 (1998), no. 4, 717–723.
+
+  Titles and authors are right. Each is cited once and resolves, and the bibliography stays alphabetical (Al11 first,
+  GK98 after FL94, Me03 after Le26).
+
+**(c) Nothing else changed.** The line diff has exactly 9 modified lines (55, 84, 209, 212, 569, 596, 621, 638 and 684)
+and 3 inserted bibitems. These are the 12 replacements listed in `STATUS.md`.
+
+**(d) Build.** Four `pdflatex -interaction=nonstopmode -halt-on-error` passes of the committed source, in the fresh
+directory `/tmp/umd-audit1-v3-rev1-build`:
+
+* all passes exit 0;
+* 26 pages;
+* 0 errors, 0 warnings, 0 undefined references or citations, 0 overfull and 0 underfull boxes;
+* no "??";
+* the `pdftotext` output is identical to that of the working-tree `main.pdf`.
+
+The formalities still hold:
+
+* `pdfinfo` gives the author "Curated by Paata Ivanisvili";
+* the acknowledgment sentence occurs exactly once;
+* the new bibitems add no URL, e-mail or affiliation.
+
+The optional suggestions O1–O7 were not applied. None of them is needed for a PASS.
