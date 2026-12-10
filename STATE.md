@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-09 23:31 PT (= 2026-12-10 07:31 UTC; hour ~102 of 135). Checkpoint 23:31 PT: remote in sync; README format current; nothing stalled. Since 22:00 PT: Paper 96 FINAL (N130, 20 pp.); N108 type (𝒫₃) excluded — VERIFIED (fixed points with ≤ 3 atoms are strictly convex or prisms); N112 second pass VERIFIED (Radon meridians in every dimension; r_e r_p = RZ; jet count) → Paper 95 v2 writer running; N108 constructor E (𝒫₄) running; N112 constructor C (ℝ⁶ connection problem, Lemma M₆) launched. Paper 94 v3 waits for constructor E. Today's finals: Papers 91–96; new versions N187 v3, N060 v3, N080 v4, N099 v3, N053 v2, N029 v2, N108 v2.
+Last updated: 2026-12-10 01:01 PT (= 2026-12-10 09:01 UTC; hour ~103 of 135). Checkpoint 01:01 PT: remote in sync; README format current; nothing stalled. Since 23:30 PT: N108 type (𝒫₄) excluded — VERIFIED (fixed points with ≤ 4 atoms are strictly convex or prisms) → Paper 94 v3 writer running; Paper 95 v2 (N112) audits PASS WITH FIXES → revision 1 running; N112 constructor C (ℝ⁶, Lemma M₆) running; N108 constructor F ((𝒫₅), u and masses free) launched. Finals: Papers 91–96; new versions N187 v3, N060 v3, N080 v4, N099 v3, N053 v2, N029 v2, N108 v2.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -854,6 +854,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Blind E done (00:56 PT): R1–R4 proved (systems rebuilt; certificate verified; implicit (H) planar summands strictly convex). **VERIFIED → N108 fifth pass** (00:58 PT):
   no (𝒫₄) fixed point; fixed points with ≤ 4 atoms are strictly convex or prisms; AUDIT verdict, NOTE T6–T7, YAML, sheet (vii), README updated; Paper 94 v3 writer
   launched (resumed v2 writer).
+  Constructor F launched (01:01 PT, bc-3ceca5d3…): exclude (𝒫₅) with u and masses free (parametric certificate in u; V₄ symmetry).
   Paper 94 v2 written (19:39 PT, bc-7935f777…): 28 pp. (from 15); main.tex md5 aec7a784…, main.pdf 271f9130…; coordinator rebuild clean; (C_n) excluded (Thm 4.10),
   new §6 zonoids of revolution (scalar equation, regularity, near-ball, monotone, polynomial, jets, Jensen = Thm G), corrected numerics + S₄; ‡ items (β > 0 in Prop. 4.13,
   BM completion Rem. 6.14, S₄ integrals) and locators flagged. Source + STATUS + code committed (PDF held back); two v2 paper audits launched:
