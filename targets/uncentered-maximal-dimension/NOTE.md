@@ -1,3 +1,7 @@
+STATUS (2026-12-10 07:38 PT): fourth pass VERIFIED (hostile D + blind D): Question (a) answered — for every p > 1, every dimension and every symmetric convex body,
+‖M₁f‖_p ≥ (1 + c(p))‖f‖_p with c(p) > 0 independent of n (centred transport + Bourgain's dimension-free L² bound for centred maximal operators). Open: Question (b)
+(λ < 1), sharp constants, (M1). N029 PARTIAL (substantially stronger). See AUDIT.md.
+
 STATUS (2026-12-10 06:16 PT): third pass VERIFIED (hostile C + blind C): C^cov_n ≤ 1/κ_n < 2 for every n; dimension-free level-set inequality for M_λ over every
 symmetric convex body ⟹ ε*_K(n,p,1) ≥ (p/(2(p−1)))^(1/p) − 1 for 1 < p < 2, all n, all K (Question (a) answered for p < 2); at p = 2, ≥ 1/(5(n+1)). Open: p ≥ 2,
 sup_n C^cov_n < 2, sharp values. N029 PARTIAL (stronger). See AUDIT.md.

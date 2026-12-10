@@ -1877,13 +1877,17 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Audit 1 confirmation (06:17 PT): PASS. Audit 2 confirmation (06:17 PT): PASS → **N178 PAPER v3 FINAL (31 pp.)**; main.pdf committed; sheet and README updated.
 - N029 constructor D done (07:15 PT): claims **Question (a) for EVERY p** (Bourgain's dimension-free L² bound for centred maximal operators + the centred transport:
   ‖M₁f‖_p^p ≥ (1 + κ_n²/(κ_n² + 16(p−1)²A_K²))‖f‖_p^p). Hostile D (bc-7cfaced7…; Bourgain citation + novelty) and blind D (bc-196f13cf…; R1–R4) launched (07:19 PT).
+  Blind D (07:35 PT): R1–R4 proved (R2 with 16 → 1). Hostile D (07:35 PT): no error (F1 credit Boman; Bourgain citation confirmed; NEW AFAWCT). **VERIFIED → N029
+  fourth pass** (07:38 PT): Question (a) answered for every p; N029 PARTIAL (substantially stronger); AUDIT, NOTE, YAML, sheet (vii), README updated; paper v4 writer
+  launched.
 - N178 constructor E done (07:15 PT): claims **‖P_t‖_{1→∞} ≤ Cγ^{1/2}log γ (t ≥ 2) ⟹ exponent exactly ½** (Lemma E4 replaces the false (M2D)). Hostile E
   (bc-3705946f…) and blind E (bc-c727e4f2…; R1–R4) launched (07:19 PT).
+  Hostile E (07:35 PT): Theorem E VALID WITH FIXES, Corollary E1 VALID; Lemma 4.5 (one-pass in the ledger) re-derived by this audit; NEW AFAWCT. Awaiting blind E.
 - N112 constructor E done (07:06 PT): claims **n = 4 without smoothness** (E2 ends: one vanishing factor suffices, equator not a ridge; E1 interior with h ∈ C¹;
   E3: every BP5 body of revolution in ℝ⁴ is an ellipsoid ⟹ all even n ≥ 4). Hostile E (bc-b70b5840…) and blind E (bc-842ac41b…; level 1, R1–R4) launched (07:09 PT).
   Hostile E (07:29 PT): VALID WITH FIXES (F1–F4 presentation only); E3, E4 NEW AFAWCT. Blind E (07:33 PT): R1–R4 proved (only h ∈ C¹). **VERIFIED → N112 fifth
   pass** (07:35 PT): BP5 bodies of revolution in every even n ≥ 4 are ellipsoids; N112 PARTIAL (stronger); AUDIT, NOTE, YAML, sheet (vii), README updated; Paper 95 v5
-  writer launched.
+  writer launched (07:37 PT, bc-58e15a23…).
 - N029 paper v3 audit 2 (07:06 PT): PASS WITH FIXES (R1–R8, 11 pairs: range p < 1 + λ (not ≤, not 1/(1 − γ_n)); Theorem 6.6 ≤; annulus/disc; §6.6 checks; Melas,
   Aldaz, Grafakos–Kinnunen cited with bibitems). Audit 1 (07:08 PT): PASS WITH FIXES (7, mostly the same). Revision 1 by the coordinator (07:10 PT; 12 replacements
   merging both; 26 pp.; md5 5e61daf2… / 8a4b7e91…; clean build); confirmations requested.

@@ -120,3 +120,33 @@ A_K = ‖M₀^K‖_{L²}; with A_K ≤ A₀ (Bourgain): ε*_K(n,p,1) ≥ 1/(66A�
 exponents); Proposition D6 (the coverage is unbounded: ½log(1/(y₁(1−y₁))) on slabs); Proposition D7 (two-sided coverage ⟹ (M2); the IJN mechanism). [numerical]
 exact cube coverage n ≤ 40 (E[ρ²] ≈ 1.17, n-stable); 1D check of D2. Missing lemma (TSC_β) (two-sided coverage, β free of n) for the sharp (M2) and rate 1/(p−1).
 Hostile audit D (with the Bourgain citation check and a novelty search) and blind reconstruction D (level 1, `blind_statements_D.md`: R1–R4) launched (07:19 PT).
+
+## Blind reconstruction D (bc-196f13cf…, `blind_reconstruction_D.md`, md5 d493e6a8c6c1a2295b5b36756079a8f3), finished 2026-12-10 07:35 PT — recorded by the coordinator
+Level 1 (`blind_statements_D.md`): **R1–R4 all PROVED; none false; no extra hypothesis.** R1 (each centred body's average ≤ M₀^K g at its centre; duality with
+truncation: ‖ρ_U‖_q ≤ A|U|^{1/q}); **R2 with a better constant**: on U_λ = {M₁f > λ} every maximal centred body touches the complement, so its average ≤ λ; use ρ ≥ κ_n
+where f > λ and R1 where f < λ, then layer cake in λ: X(X − 1) ≥ κ_n²/((p−1)²A_K²) — the write-up's 16 can be replaced by 1, c₀ = 1/4 works; Bourgain's theorem
+checked (L² bound for the centred operator, constant independent of the dimension and the body; the isotropic normalisation costs nothing since the operator norm
+is invariant under linear maps; only the exponent 2 is used, so the gain holds for every p > 1); R3 with C = 2; R4 by direct computation (quadrature in n = 2, 3
+matches to 5·10⁻⁵).
+
+## Hostile audit D (bc-7cfaced7…, `audit_hostile_D.md`, md5 dfa0a7519b6a8714ec2cf324c77b3a3a), finished 2026-12-10 07:35 PT — recorded by the coordinator
+**No error found.** VALID: Lemma D1, Proposition D2 (re-derived; uses {Mf > t}; needs |∂U_t| = 0, failing only for countably many t), Lemma D3 (also a one-line Markov
+proof), **Theorem D4 and Corollary D5 (constants recomputed)**, D4(s)/D5(s), D6, D7, D8; the constructor's numerics reproduce exactly. VALID WITH FIXES: the novelty
+paragraph. Fixes: F1 (Lemma D1's duality is the classical Boman covering-lemma mechanism (Bojarski, LNM 1351, 1988; Aldaz, arXiv:1812.01876) — only its use on this
+transport is new); F2 (optional: the Markov proof of D3); F3 (optional: corroborating references for Bourgain's theorem); F4 (1/(66A₀²p³) holds for all p > 1); F5 (a
+redundant hypothesis in D7). Bourgain citation: Amer. J. Math. 108 (1986) 1467–1476 (preprint IHES/M/84/58): the constant is 'independent of B and the dimension n',
+for the centred maximal operator over all dilates; no normalisation needed (the operator norm is invariant under linear maps); the Deleaval–Guédon–Maurey survey
+(2018), Theorem 5.1, confirms it with a constant below 140. **Novelty: NEW AS FAR AS WE CAN TELL** (all works citing IJN (OpenAlex, Semantic Scholar, zbMATH), Pan–Dong,
+Lerner 2026, arXiv and web searches give only Besicovitch-type constants). Numerics: Lemma D3 on random and adversarial cases (min ratio 0.79 vs 0.5); the 2D chain
+with the exact coverage (ρ ≥ κ₂, ∫ρ²/|U| ≤ 1.26, D2 ratio ≥ 4.3). Most dangerous step: each S(c) both touches the complement of {Mf > t} (average ≤ t) and is centred at
+c (centred maximal theorem applies) — both hold exactly.
+
+## Coordinator's verdict, fourth pass (2026-12-10 07:38 PT)
+**VERIFIED (hostile audit D: VALID, novelty paragraph WITH FIXES; blind reconstruction D, level 1: R1–R4 proved, R2 with a better constant).** Verified by two passes:
+Lemma D1 (the coverage of the centred transport is controlled in L^q by the centred maximal operator; the Boman-type duality); Proposition D2, Lemma D3; **Theorem D4:
+‖M₁f‖_p^p ≥ (1 + κ_n²/(κ_n² + 16(p−1)²A_K²))‖f‖_p^p (the blind: 16 may be replaced by 1), A_K = ‖M₀^K‖_{L²→L²}**; with Bourgain's theorem (A_K ≤ A₀ absolute, verified by
+both passes), **Corollary D5: for every p > 1, every n and every centrally symmetric convex body K, c_K(n,p,1) ≥ 1 + 1/(1 + 64A₀²(p−1)²) and ε*_K(n,p,1) ≥ 1/(66A₀²p³)
+— Question (a) of the source is answered: for the uncentered operator the gain is bounded below independently of the dimension, for every p and every body (cubes
+and balls)**; D4(s)/D5(s); D6 (coverage unbounded on slabs); D7. Required fixes: hostile F1 (credit the Boman covering-lemma mechanism), F4, F5. Novelty: Theorem D4 /
+Corollary D5 NEW AS FAR AS WE CAN TELL. **N029 stays PARTIAL (substantially stronger)**: Question (a) is answered; open: Question (b) (the dependence on λ; λ < 1 is
+not reached by the method, which needs S ⊂ Ū), the sharp constants (e.g. whether ε*_cube = (p/(p−1))^{1/p} − 1), (M1), growth for balls. Paper version 4 writer launched.

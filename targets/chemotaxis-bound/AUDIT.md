@@ -146,3 +146,13 @@ kernel next to a level); **Lemma E4 (the correct replacement of the false (M2D):
 Proposition E5 (two-clock decomposition at the hitting time of a circle just outside the target). [conditional on rem:route] the log γ coefficient of the delay is
 exactly 1/c on that route. [numerical] max sup p₂/γ^{1/2} = 0.057, 0.054, 0.052 (γ = 100, 400, 1600). Open: whether the log γ is needed; T ∈ (1,2).
 Hostile audit E and blind reconstruction E (level 1, `blind_statements_E.md`: R1–R4) launched (07:19 PT).
+
+## Hostile audit E (bc-3705946f…, `audit_hostile_E.md`, md5 e9a81827adfa30ccdb168171c9fba736), finished 2026-12-10 07:35 PT — recorded by the coordinator
+**No fatal or serious error. Theorem E VALID WITH FIXES (all minor); Corollary E1 (non-radial exponent exactly ½) VALID.** VALID: the reduction (2.1)–(2.3), the shells,
+Lemma E2, Lemma E3, Proposition E5 (the angle is integrated out at the final time, so the strong Markov step involves only the radial path), Corollary E1, Q2(b) as a
+conditional statement. Lemma E4 VALID WITH FIXES: removes the diagonal singularity uniformly in γ for every h in the shell; exact Green's-function sums within 4% of
+the bound; on the circle they grow like ½log(1/α) (the (M2D) divergence made finite). Coverage: no start or target region uncovered; the worst bound outside E5 is
+O(γ^{1/2}). Fixes: F1 (E4: the first-passage identity holds for a.e. target at each time; argue at the level of h); F2 (planar density Φ/2π, not 2πΦ, in a remark);
+F3 (wording, §8); F4 (note that C's Lemma 4.5 is one-pass in the paper's ledger — re-derived independently in this audit); F5 (the γ = 1600 peak is 0.055γ^{1/2} at
+|x| ≈ 39.3, not 0.052; independent solver: 0.057, 0.054, 0.055); F6, F7 optional. Novelty: NEW AS FAR AS WE CAN TELL (none of the 17 works citing KNRY). Most dangerous
+step: the O(γ^{1/2}) density of the hitting time on [½, ∞) from C's Lemma 4.5 — the only source of γ^{1/2}.

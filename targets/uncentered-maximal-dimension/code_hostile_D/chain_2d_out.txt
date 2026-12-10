@@ -1,0 +1,64 @@
+trial 0 t/max=0.15 |U|=  636 |E|=  106 min rho=0.6268 mass/|U|=0.999 intrho^2/|U|=1.132 D2-ratio=4.957 transport excess=-0.7748 (se 0.0320) tD/Phi=2.888 good(p=2)=True [1s]
+trial 0 t/max=0.30 |U|=  236 |E|=   59 min rho=0.6406 mass/|U|=1.000 intrho^2/|U|=1.099 D2-ratio=6.079 transport excess=-0.4206 (se 0.0238) tD/Phi=3.434 good(p=2)=True [2s]
+trial 0 t/max=0.50 |U|=   89 |E|=   32 min rho=0.6500 mass/|U|=1.013 intrho^2/|U|=1.133 D2-ratio=7.799 transport excess=-0.1783 (se 0.0117) tD/Phi=4.185 good(p=2)=False [3s]
+trial 0 t/max=0.70 |U|=   37 |E|=   18 min rho=0.6323 mass/|U|=0.999 intrho^2/|U|=1.154 D2-ratio=9.724 transport excess=-0.0301 (se 0.0028) tD/Phi=5.057 good(p=2)=False [3s]
+trial 0 t/max=0.85 skipped: |U|=15 cells, |U-E|=7 cells (grid artefact: aligned squares only)
+trial 0 t/max=0.95 skipped: |U|=6 cells, |U-E|=3 cells (grid artefact: aligned squares only)
+trial 1 t/max=0.15 |U|= 1663 |E|=  198 min rho=0.6580 mass/|U|=0.974 intrho^2/|U|=1.033 D2-ratio=4.613 transport excess=-0.9426 (se 0.0369) tD/Phi=2.818 good(p=2)=True [5s]
+trial 1 t/max=0.30 |U|=  690 |E|=  155 min rho=0.6216 mass/|U|=0.981 intrho^2/|U|=1.085 D2-ratio=5.374 transport excess=-0.7053 (se 0.0342) tD/Phi=3.107 good(p=2)=True [6s]
+trial 1 t/max=0.50 |U|=  327 |E|=   91 min rho=0.6281 mass/|U|=0.990 intrho^2/|U|=1.112 D2-ratio=7.300 transport excess=-0.4133 (se 0.0274) tD/Phi=4.129 good(p=2)=True [7s]
+trial 1 t/max=0.70 |U|=  155 |E|=   66 min rho=0.6421 mass/|U|=0.981 intrho^2/|U|=1.106 D2-ratio=8.314 transport excess=-0.1395 (se 0.0134) tD/Phi=4.520 good(p=2)=False [8s]
+trial 1 t/max=0.85 |U|=   82 |E|=   41 min rho=0.6178 mass/|U|=0.986 intrho^2/|U|=1.108 D2-ratio=12.528 transport excess=-0.0477 (se 0.0053) tD/Phi=6.760 good(p=2)=False [8s]
+trial 1 t/max=0.95 |U|=   44 |E|=   36 min rho=0.6264 mass/|U|=0.996 intrho^2/|U|=1.159 D2-ratio=10.575 transport excess=+0.0015 (se 0.0004) tD/Phi=5.151 good(p=2)=False [9s]
+trial 2 t/max=0.15 |U|= 1230 |E|=  154 min rho=0.6663 mass/|U|=1.003 intrho^2/|U|=1.180 D2-ratio=4.624 transport excess=-0.8734 (se 0.0444) tD/Phi=2.732 good(p=2)=True [11s]
+trial 2 t/max=0.30 |U|=  452 |E|=  112 min rho=0.6540 mass/|U|=1.034 intrho^2/|U|=1.218 D2-ratio=4.683 transport excess=-0.5623 (se 0.0295) tD/Phi=2.569 good(p=2)=True [12s]
+trial 2 t/max=0.50 |U|=  200 |E|=   66 min rho=0.6327 mass/|U|=0.983 intrho^2/|U|=1.075 D2-ratio=5.720 transport excess=-0.2509 (se 0.0192) tD/Phi=3.183 good(p=2)=True [13s]
+trial 2 t/max=0.70 |U|=  100 |E|=   46 min rho=0.6372 mass/|U|=1.010 intrho^2/|U|=1.215 D2-ratio=7.770 transport excess=-0.0768 (se 0.0082) tD/Phi=3.900 good(p=2)=False [13s]
+trial 2 t/max=0.85 |U|=   52 |E|=   30 min rho=0.6536 mass/|U|=1.011 intrho^2/|U|=1.244 D2-ratio=8.843 transport excess=-0.0097 (se 0.0031) tD/Phi=4.809 good(p=2)=False [14s]
+trial 2 t/max=0.95 skipped: |U|=26 cells, |U-E|=0 cells (grid artefact: aligned squares only)
+trial 3 t/max=0.15 |U|= 2189 |E|=  262 min rho=0.6343 mass/|U|=0.997 intrho^2/|U|=1.112 D2-ratio=4.767 transport excess=-2.0258 (se 0.0832) tD/Phi=2.812 good(p=2)=True [16s]
+trial 3 t/max=0.30 |U|=  904 |E|=  194 min rho=0.6535 mass/|U|=1.036 intrho^2/|U|=1.210 D2-ratio=5.666 transport excess=-1.5019 (se 0.0745) tD/Phi=3.123 good(p=2)=True [18s]
+trial 3 t/max=0.50 |U|=  403 |E|=  131 min rho=0.6691 mass/|U|=1.020 intrho^2/|U|=1.184 D2-ratio=6.922 transport excess=-0.8000 (se 0.0507) tD/Phi=3.707 good(p=2)=True [19s]
+trial 3 t/max=0.70 |U|=  189 |E|=   75 min rho=0.6622 mass/|U|=1.027 intrho^2/|U|=1.257 D2-ratio=9.469 transport excess=-0.2967 (se 0.0307) tD/Phi=4.839 good(p=2)=False [20s]
+trial 3 t/max=0.85 |U|=  112 |E|=   53 min rho=0.6434 mass/|U|=0.970 intrho^2/|U|=1.033 D2-ratio=15.290 transport excess=-0.0552 (se 0.0072) tD/Phi=8.300 good(p=2)=False [21s]
+trial 3 t/max=0.95 |U|=   62 |E|=   36 min rho=0.6470 mass/|U|=1.003 intrho^2/|U|=1.158 D2-ratio=26.743 transport excess=-0.0095 (se 0.0015) tD/Phi=14.365 good(p=2)=False [22s]
+trial 4 t/max=0.15 |U|= 1190 |E|=  194 min rho=0.6563 mass/|U|=1.008 intrho^2/|U|=1.149 D2-ratio=4.346 transport excess=-1.1493 (se 0.0553) tD/Phi=2.514 good(p=2)=True [23s]
+trial 4 t/max=0.30 |U|=  505 |E|=  138 min rho=0.6290 mass/|U|=1.018 intrho^2/|U|=1.199 D2-ratio=5.859 transport excess=-0.8071 (se 0.0519) tD/Phi=3.189 good(p=2)=True [24s]
+trial 4 t/max=0.50 |U|=  195 |E|=   68 min rho=0.6402 mass/|U|=0.982 intrho^2/|U|=1.084 D2-ratio=8.183 transport excess=-0.2698 (se 0.0246) tD/Phi=4.530 good(p=2)=False [25s]
+trial 4 t/max=0.70 |U|=   73 |E|=   30 min rho=0.6303 mass/|U|=1.017 intrho^2/|U|=1.219 D2-ratio=11.394 transport excess=-0.0648 (se 0.0057) tD/Phi=5.795 good(p=2)=False [26s]
+trial 4 t/max=0.85 |U|=   30 |E|=   16 min rho=0.6438 mass/|U|=1.018 intrho^2/|U|=1.219 D2-ratio=14.059 transport excess=+0.0012 (se 0.0007) tD/Phi=7.309 good(p=2)=False [27s]
+trial 4 t/max=0.95 skipped: |U|=12 cells, |U-E|=2 cells (grid artefact: aligned squares only)
+
+levels with |U| >= 30 cells and D > 0: 26;  kappa_2 = 0.6137
+min over levels of min rho (sampled)            = 0.6178  (Theorem coverage: >= kappa_2)
+range of int rho / |U| (MC)                     = [0.970, 1.036]  (exact: 1)
+max over levels of int_U rho^2 / |U|            = 1.257  (D1: <= ||M_0||_2^2 <= 33.97)
+min over levels of int_(U-E) rho / (k2 Phi/t)   = 4.346  (D2 first inequality: >= 1)
+max transport excess / s.e.                     = 4.07  (<= 0 up to MC and grid error)
+min t D / Phi over good levels (eta = 1/2)      = 2.514
+
+trial 0 p=  1.5  ||Mf||_p^p/||f||_p^p = 6.1579   D4 bound (A_K^2 <= 33.97) = 1.002764  ok=True
+trial 0 p=  2.0  ||Mf||_p^p/||f||_p^p = 4.2213   D4 bound (A_K^2 <= 33.97) = 1.000692  ok=True
+trial 0 p=  4.0  ||Mf||_p^p/||f||_p^p = 2.5055   D4 bound (A_K^2 <= 33.97) = 1.000077  ok=True
+trial 0 p= 10.0  ||Mf||_p^p/||f||_p^p = 1.7336   D4 bound (A_K^2 <= 33.97) = 1.000009  ok=True
+trial 1 p=  1.5  ||Mf||_p^p/||f||_p^p = 5.7415   D4 bound (A_K^2 <= 33.97) = 1.002764  ok=True
+trial 1 p=  2.0  ||Mf||_p^p/||f||_p^p = 4.1310   D4 bound (A_K^2 <= 33.97) = 1.000692  ok=True
+trial 1 p=  4.0  ||Mf||_p^p/||f||_p^p = 2.4348   D4 bound (A_K^2 <= 33.97) = 1.000077  ok=True
+trial 1 p= 10.0  ||Mf||_p^p/||f||_p^p = 1.6500   D4 bound (A_K^2 <= 33.97) = 1.000009  ok=True
+trial 2 p=  1.5  ||Mf||_p^p/||f||_p^p = 5.8076   D4 bound (A_K^2 <= 33.97) = 1.002764  ok=True
+trial 2 p=  2.0  ||Mf||_p^p/||f||_p^p = 3.9147   D4 bound (A_K^2 <= 33.97) = 1.000692  ok=True
+trial 2 p=  4.0  ||Mf||_p^p/||f||_p^p = 2.1617   D4 bound (A_K^2 <= 33.97) = 1.000077  ok=True
+trial 2 p= 10.0  ||Mf||_p^p/||f||_p^p = 1.4218   D4 bound (A_K^2 <= 33.97) = 1.000009  ok=True
+trial 3 p=  1.5  ||Mf||_p^p/||f||_p^p = 5.7473   D4 bound (A_K^2 <= 33.97) = 1.002764  ok=True
+trial 3 p=  2.0  ||Mf||_p^p/||f||_p^p = 4.1286   D4 bound (A_K^2 <= 33.97) = 1.000692  ok=True
+trial 3 p=  4.0  ||Mf||_p^p/||f||_p^p = 2.4808   D4 bound (A_K^2 <= 33.97) = 1.000077  ok=True
+trial 3 p= 10.0  ||Mf||_p^p/||f||_p^p = 1.8241   D4 bound (A_K^2 <= 33.97) = 1.000009  ok=True
+trial 4 p=  1.5  ||Mf||_p^p/||f||_p^p = 5.5527   D4 bound (A_K^2 <= 33.97) = 1.002764  ok=True
+trial 4 p=  2.0  ||Mf||_p^p/||f||_p^p = 4.0160   D4 bound (A_K^2 <= 33.97) = 1.000692  ok=True
+trial 4 p=  4.0  ||Mf||_p^p/||f||_p^p = 2.5424   D4 bound (A_K^2 <= 33.97) = 1.000077  ok=True
+trial 4 p= 10.0  ||Mf||_p^p/||f||_p^p = 1.8034   D4 bound (A_K^2 <= 33.97) = 1.000009  ok=True
+total time 27s
+
+real	0m26.786s
+user	0m26.561s
+sys	0m0.220s
