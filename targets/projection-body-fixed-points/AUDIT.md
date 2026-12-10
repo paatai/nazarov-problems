@@ -43,3 +43,21 @@ sharpened (R4 rules out the one-atom/one-circle case); R7 proved for the explici
 Apply the hostile's fixes (§5 tag; first-variation sub-claim; degenerate cases; citations; numbers). **N108 → PARTIAL (modest).** Open: Lemma S (strictly convex
 zonoids of revolution), Lemma M (mixed configurations), fixed points with infinitely many atoms, and the full classification. Paper:
 `paper/projection-body-fixed-points/` (version 1).
+
+## Second pass (constructor B, finished 2026-12-09 17:25 PT; `constructor_B.md`, 435 lines)
+Target: Lemma S (a strictly convex zonoid of revolution with ΠZ = diag(a,a,b)Z is an ellipsoid) and Lemma M (mixed configurations). Lemma S is NOT proved.
+Claims: Prop. 1.1 (reduction to ΠK = cK; known); Lemma 2.1, Cor. 2.2 (curvature tensor of a zonoid; known in substance); **Thm 2.3** (Jensen inequality: a solution
+of ΠK = πK with continuous positive curvature function f has log f ≥ (1/π)R(log f) pointwise, so ∫ log f ≤ 0 with equality iff K is the ball; no symmetry needed);
+Rem. 2.4 (⟨f^(3/4)⟩ ≤ 1 ≤ ⟨f⟩ for solutions of revolution, from known inequalities); **Thm 3.2, Prop. 3.3** (for K = Z(ψ(v₃²)σ), ΠK = 2π²K iff
+ψ(1−s) = U(s)W(s), equivalently sW(s)² = ∫_(1−s)^1 ψ: shadow of every polar cap = 2π × its generating flux); **Thm 4.1** (ψ ∈ L^p, p > 2 ⟹ ψ ∈ C^∞[0,1], ψ > 0,
+K ∈ C^∞_+); **Cor. 4.2** (with Ivaki's C² local uniqueness: L^p-bounded solutions Hausdorff-close to the ball are the ball; Banach–Mazur version [sketch]);
+**Thm 5.1, Cor. 5.2** (monotone running mean ⟹ ball); **Thm 6.1** (polynomial ψ ⟹ ψ ≡ 1, no positivity); Prop. 6.2, Cor. 6.3 (pole–equator jet recursion);
+[numerical] ~600 searches find no positive nonconstant solution, three real-analytic sign-changing solutions S₁–S₃ (e.g. ψ(0) = 5.070034786528, negative exactly
+on (0.129, 0.793)); failed routes (analytic continuation, contraction, variational — the ball is a saddle of |Z(μ)|/⟨Cμ,μ⟩^(3/2) —, jets, Jensen pair); **Thm 9.1**
+(type (C_n) of Paper 94, Thm A, is impossible for every n ≥ 2), Cor. 9.2; Prop. 9.3 (type (P_n), n ≥ 3: necessary area conditions only). Missing: Lemma S*
+(reverse Jensen ∫₀¹ log ψ t^(−1/2) dt ≥ 0 for positive smooth solutions), and the exclusion of (P_n), n ≥ 3.
+
+## Launched (17:29 PT)
+- Hostile audit B → `audit_hostile_B.md` (code in `code_hostile_B/`).
+- Blind reconstruction B, level 1 (`blind_statements_B.md`: R1 scalar equation, R2 Jensen, R3 regularity, R4 near-ball, R5 monotone, R6 polynomial and jets,
+  R7 (C_n) excluded, R8 sign-changing solution) → `blind_reconstruction_B.md` (code in `code_blind_B/`).
