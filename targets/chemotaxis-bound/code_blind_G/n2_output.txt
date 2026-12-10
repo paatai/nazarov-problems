@@ -1,0 +1,17 @@
+main table (eps=1, theta=1, chi=gamma, M0=20 gamma)
+    L  gamma   tau_C      tau_C*gamma/L^2   log(gamma)
+    8     64  0.29733   0.2973           4.159
+    8    256  0.08173   0.3269           5.545
+    8   1024  0.02094   0.3350           6.931
+    8   4096  0.00524   0.3355           8.318
+   16     64  1.08955   0.2724           4.159
+   16    256  0.31071   0.3107           5.545
+   16   1024  0.08080   0.3232           6.931
+   16   4096  0.02033   0.3253           8.318
+refinement check (L=8): nsteps_est 6000 vs 24000
+gamma=256: 0.08173 0.08177  rel.diff 5.16e-04
+gamma=4096: 0.00524 0.00524  rel.diff 5.16e-04
+strong reaction variant: eps = gamma (chi*gamma/eps = gamma)
+L=8 gamma=64: tau_C=0.35922  tau_C*gamma/L^2=0.3592
+L=8 gamma=256: tau_C=0.09492  tau_C*gamma/L^2=0.3797
+L=8 gamma=1024: tau_C=0.02403  tau_C*gamma/L^2=0.3845

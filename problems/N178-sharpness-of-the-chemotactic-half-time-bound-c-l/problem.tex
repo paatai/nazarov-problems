@@ -29,7 +29,8 @@
 $\tau_C>L^2/(100\gamma)$ in an explicit regime, so $\tau_C\asymp L^2/\gamma$ on a nonempty part of the regime of Theorem~1.1; second pass:
 the $\gamma$-uniform rim bound for the radial transition density asked for in the paper, hence the plateau supremum of the flow for radial data is
 of exact order $\gamma^{1/4}$; later passes: the radial order $\gamma^{1/4}$ at every radius (third), the non-radial order $\gamma^{1/2}\log\gamma$ (fourth to sixth; the
-logarithm is needed); paper final (two independent paper audits for each version). See the section \emph{Our progress} below.
+logarithm is needed); and the two-sided half-time formula $\tau_C\asymp L^2/\max\{\gamma,\log(\epsilon M_0)\}$ whenever $\min\{L^2,1/(\epsilon\theta)\}$ is at most a power of
+$\epsilon M_0$, with no additive $\log\gamma$ (seventh); paper final (two independent paper audits for each version). See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -87,8 +88,13 @@ $\theta=\chi=\gamma^{1/2}$, $\epsilon=1$, $M_0=B\gamma$ and $\max\{303,\gamma\lo
 
 \textbf{Sixth pass: the logarithm is needed.} There are absolute constants $c>0$ and $\gamma_0$ such that for all $\gamma\ge\gamma_0$ and $1\le T\le\gamma^{1/2}$ some bounded, compactly supported probability density $\rho_0$ gives $\|P_T\rho_0\|_\infty\ge c\,\gamma^{1/2}T^{-1}\log\gamma$. Mass started at radius about $(\gamma T/2)^{1/2}$ reaches the circle $|x|=1$ with arrival density of order $\gamma^{1/2}/T$ in time and with angular spread only of order $\gamma^{-1}\log\gamma$; a time $u$ after its arrival it is concentrated at scale $u^{1/2}$ both radially (the kernel at the rim of the plateau) and in angle, and integrating $u^{-1}$ over $\gamma^{-1}\log\gamma\lesssim u\lesssim\gamma^{-1/2}$ produces the logarithm. Moreover $\|P_t\|_{L^1\to L^\infty}\le C\gamma^{1/2}\log\gamma$ for all $\gamma\ge100$ and $t\ge1$. Hence $\|P_t\|_{L^1\to L^\infty}\asymp\gamma^{1/2}\log\gamma$ for every $t\in[1,2]$ and $\gamma\ge\gamma_0$: the factor $\log\gamma$ of the fifth pass cannot be removed.
 
-\textbf{Open:} the dependence on $T$ for $T>2$ (between $c\gamma^{1/2}T^{-1}\log\gamma$, for $T\le\gamma^{1/2}$, and $C\gamma^{1/2}\log\gamma$); the two-sided form $\tau_C\approx L^2/\max\{\gamma,\log(\epsilon M_0)\}$ outside the regime
-above; and whether the additive term $\log\gamma$ in the upper bound of Theorem~1.1 is ever needed.
+\textbf{Seventh pass: the half-time.} Let $\operatorname{supp}\eta\subset B_2$ and $\rho_1(\cdot,0)=0$ on $B_{L/2}$, $L\ge8$. For all parameters, $\tau_C\ge cL^2/\max\{1,\gamma,\min\{\log^+(\epsilon M_0L^2),\log^+(M_0/\theta)\}\}$ (the second logarithm is an arrival constraint: the reaction consumes $\rho_1$ as much as $\rho_2$). If moreover $\operatorname{supp}\rho_1(\cdot,0)\subset\{L/2\le|x|\le L\}$ and (1.6) holds with $B$ large, then
+\[
+\tau_C\le C\Bigl(\frac{L^2}{\max\{\gamma,\log(\epsilon M_0)\}}+1\Bigr),
+\]
+so the additive $\log\gamma$ of Theorem~1.1 is not needed (this is known in substance from Theorem~7.3 of \cite{KNRY} and the remark after it, where the half-time is sketched; here it is proved by a trapping lemma: from the unit circle the flow with the flat-top potential keeps a fixed fraction of the mass in $B_{1/2}$ at every time $\ge\frac12$, which replaces the convergence step), and in the diffusion-dominated regime $\tau_C\lesssim L^2/\log(\epsilon M_0)$. Consequently $\tau_C\asymp L^2/\max\{\gamma,\log(\epsilon M_0)\}$, the two-sided formula asked for, whenever $\min\{L^2,1/(\epsilon\theta)\}\le(\epsilon M_0)^K$ (constants depending on $K$), and $\tau_C\asymp L^2/\gamma$ already for $L^2\ge\gamma$ in the regime of the first pass.
+
+\textbf{Open:} the two-sided form when $L^2$ and $1/(\epsilon\theta)$ are both super-polynomially large compared with $\epsilon M_0$ (there the arrived mass is trapped, and, conditionally on a missing lemma on the reaction rate of trapped mass, the formula of the problem would fail); and, for the flow with the fixed potential, the dependence of $\sup_{t\ge T}\|P_t\|_{L^1\to L^\infty}$ on $T$ for $T>2$ (between $c\gamma^{1/2}T^{-1}\log\gamma$, for $T\le\gamma^{1/2}$, and $C\gamma^{1/2}\log\gamma$).
 \end{quote}
 Mechanism: since $\rho_2$ only decreases, the attracting drift felt by $\rho_1$ is at most that of the potential
 $\gamma(-\Delta)^{-1}\eta$; by the radial mass comparison principle of \cite[Proposition~4.2]{KNRY} (re-proved here by a pathwise
@@ -96,8 +102,8 @@ comparison of radial diffusions) $\rho_1$ is dominated by the flow with this fix
 radius of the associated diffusion is a squared Bessel process of negative dimension, and its hitting-time tail bounds the mass
 that can reach the support of $\rho_2$, and hence react, before time $L^2/(100\gamma)$.
 
-\noindent Audit record: \texttt{targets/chemotaxis-bound/AUDIT.md} (first to sixth passes).\\
-Paper: Curated by Paata Ivanisvili, \emph{On $\gamma$-uniform $L^\infty$ bounds for a Fokker--Planck flow arising in chemotaxis-enhanced reactions} (\texttt{paper/chemotaxis-bound/main.pdf}, version~6, 51~pp.; paper final, passed two independent paper audits for each of versions~1--6; version~2 contains the second pass, version~3 the third pass, version~4 the fourth pass, version~5 the fifth pass and version~6 the sixth pass).
+\noindent Audit record: \texttt{targets/chemotaxis-bound/AUDIT.md} (first to seventh passes).\\
+Paper: Curated by Paata Ivanisvili, \emph{On $\gamma$-uniform $L^\infty$ bounds for a Fokker--Planck flow arising in chemotaxis-enhanced reactions} (\texttt{paper/chemotaxis-bound/main.pdf}, version~6, 51~pp.; paper final, passed two independent paper audits for each of versions~1--6; version~2 contains the second pass, version~3 the third pass, version~4 the fourth pass, version~5 the fifth pass and version~6 the sixth pass; version~7, with the seventh pass, in preparation).
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}

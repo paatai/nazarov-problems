@@ -249,3 +249,29 @@ in a coupled simulation τ_C·log(εM₀)/L² ∈ [0.052, 0.054] in the diffusio
 **KNOWN in substance: the removal of the additive log γ (KNRY Theorem 7.3 and the remark after it, a sketch for the half-time); NEW AS FAR AS WE CAN TELL:
 Theorem A's arrival branch, the diffusion-dominated upper bound (Theorem B with a = log(M₀/(C₀(γ/ε + θ)))), Corollary C(c) (the two-sided formula in the
 polynomial regime), Corollary D's two-sided bound, Proposition T0.** Searches: OpenAlex citing works (17), a second citation index (16), arXiv, web. Awaiting blind G.
+
+## Blind reconstruction G (bc-e6176284…, `blind_reconstruction_G.md`, md5 0dd2ea709afb980624935ac3e1e1b177), finished 2026-12-10 11:37 PT — recorded by the coordinator
+Level 1 (`blind_statements_G.md`), from the isolated packet (no repository access; no seventh-pass material seen): **R1–R4 all PROVED; no extra hypothesis.**
+R1 (c = 1/2048, all γ, ε > 0): lem:lyap with the reaction term kept gives D(t) ≤ 2M₀e^{−Λ/8} next to the εθt branch. R2 (γ₁ = 16, c₃ = 0.004; any γ > 8 with
+c₃ = 0.0054(1 − 2^{2−γ/4})): exact invariance of e^H (uniqueness in lem:rep(b)), a monotone coupling of radial paths (additive noise), P(|X_t| < 2) ≥ 1 − 2^{2−γ/4} at
+every time, then free Brownian motion over a last step ½ — no convergence to equilibrium. R3 (γ₀ = 64, C₁ = 5, C₀(c) = 2000·max{2π, 14C_H(c)}): arrival via the
+squared Bessel identification and the Göing-Jaeschke–Yor law with Gamma tails (a fraction ½e^{−a} reaches the unit circle by s ≤ 4L²/max{γ, a}); trapping by R2;
+KNRY Prop. 4.3 used at the single time t₃ = s + ½ (only when τ_C > t₃); lem:lyap for the early slab; the radial mass equation and a Harnack chain with a time gap
+for the flux through ½ < r < 1; consumption via ρ₂ = θ exp(−ε∫ρ₁). R4 ((a) C = 10, (b) c = 1/2048, (c) c_K = 1/(2048(1+K)); B₁(c) = max{64, 2C₀(c), γ*(c)}). Problems
+found in the source (none affects R1–R4): Prop. 4.3 for a general η (closed by its Lemma C); Prop. 4.2's hypothesis is known only up to τ_C (freeze the potential
+after T ≤ τ_C); KNRY Lemma 8.2 is false without a time gap (heat-equation counterexample). Numerics (evidence): trapped fraction ≥ 0.17 (γ = 16) to 0.45 (γ = 1024);
+in the full nonlinear system τ_C ≈ 0.33L²/γ with no log γ growth for γ = 64…4096; τ_C ∝ L²/a on the huge-mass branch.
+
+## Coordinator's verdict, seventh pass (2026-12-10 11:40 PT)
+**VERIFIED (hostile audit G: no main statement fails, fixes R1–R6; blind reconstruction G, level 1, clean access: R1–R4 proved).** Verified by two passes:
+**Theorem A** (= R1: τ_C ≥ cL²/Λ_A, Λ_A = max{1, γ, min{log⁺(εM₀L²), log⁺(M₀/θ)}}, all parameters; the arrival-constraint branch is new); **Lemma B2 (trapping)** (= R2);
+**Theorem B** (= R3: under (S), supp ρ₁(·,0) ⊂ {L/2 ≤ |x| ≤ L}, χγ/ε ≥ c, γ ≥ γ₀, a = log(M₀/(C₀(c)(γ/ε + θ))) ≥ 0: τ_C ≤ C(min{L²/γ, L²/a} + 1)); **Corollaries C and D**
+(= R4: under (1.6) with B ≥ B₁(c), τ_C ≤ C(L²/max{γ, log(εM₀)} + 1) — no additive log γ — and τ_C ≥ cL²/max{γ, log(εM₀) + min{2 log L, log⁺(1/(εθ))}}; hence
+**τ_C ≍ L²/max{γ, log(εM₀)} whenever min{L², 1/(εθ)} ≤ (εM₀)^K**, and τ_C ≍ L²/γ already for L² ≥ γ under the alternative of Theorem A). Single pass (hostile only):
+Lemma B1 and Proposition P as stated (the blind proved R3 through its own versions), Proposition T0; Theorem T and §5.4 remain conditional on the missing Lemma T.
+Required fixes: hostile R1–R6 (R1: credit KNRY Theorem 7.3 and the remark after it for the absence of the additive log γ; R3: Harnack with a time gap; KNRY Lemma 8.2
+is false as stated — both checks found this). Novelty: the removal of the additive log γ is KNOWN in substance (KNRY Theorem 7.3: a quarter of ρ₂ reacts by C₁L²/γ;
+the half-time is sketched after it without proof) and is proved here; NEW AS FAR AS WE CAN TELL: Theorem A's arrival branch, the diffusion-dominated upper bound,
+the two-sided formula in the polynomial regime (Corollary C(c)), Corollary D's two-sided bound, Proposition T0. **N178 stays PARTIAL (substantially stronger):** the
+sheet's two-sided formula holds in the polynomial regime; open: the gap regime (L² and 1/(εθ) super-polynomial in max{εM₀, e^γ}; conditionally on Lemma T the
+formula fails there), the dependence on T for T > 2 in the L¹→L∞ problem, and the delay of the convergence estimate (N179(b)). Paper version 7 writer launched.

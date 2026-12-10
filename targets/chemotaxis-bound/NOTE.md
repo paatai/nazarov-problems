@@ -1,3 +1,7 @@
+STATUS (2026-12-10 11:40 PT): seventh pass VERIFIED (hostile G + blind G, clean access): two-sided bounds for the half-time — under (1.6) with supp ρ₁(·,0) ⊂
+{L/2 ≤ |x| ≤ L}, supp η ⊂ B₂: τ_C ≤ C(L²/max{γ, log(εM₀)} + 1) (no additive log γ; known in substance from KNRY Thm 7.3) and τ_C ≥ cL²/max{γ, log(εM₀) +
+min{2 log L, log⁺(1/(εθ))}}; τ_C ≍ L²/max{γ, log(εM₀)} when min{L², 1/(εθ)} ≤ (εM₀)^K. Open: the gap regime (missing Lemma T); T > 2; the delay. See AUDIT.md.
+
 STATUS (2026-12-10 09:40 PT): sixth pass VERIFIED (hostile F + blind F): the factor log γ is needed (‖P_Tρ₀‖_∞ ≥ cγ^{1/2}T⁻¹log γ for γ ≥ γ₀, 1 ≤ T ≤ γ^{1/2})
 and ‖P_t‖_{1→∞} ≤ Cγ^{1/2}log γ from t ≥ 1, so the exact order is γ^{1/2}log γ for t ∈ [1,2]; the a < 1 < r₀ hitting-density dependence is closed (blind F, Lemma 5.3).
 Open: the T-dependence for T > 2; the delay. N178 PARTIAL (substantially stronger). See AUDIT.md.
