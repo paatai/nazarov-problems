@@ -1,0 +1,16 @@
+required R1a  occurrences of Old in main.tex: 1 OK
+required R1b  occurrences of Old in main.tex: 1 OK
+required R2   occurrences of Old in main.tex: 1 OK
+required R3   occurrences of Old in main.tex: 1 OK
+required R4a  occurrences of Old in main.tex: 1 OK
+required R4b  occurrences of Old in main.tex: 1 OK
+required R5a  occurrences of Old in main.tex: 1 OK
+required R5b  occurrences of Old in main.tex: 1 OK
+optional O1   occurrences of Old in main.tex: 1 OK
+optional O2   occurrences of Old in main.tex: 1 OK
+optional O3   occurrences of Old in main.tex: 1 OK
+optional O4   occurrences of Old in main.tex: 1 OK
+optional O5   occurrences of Old in main.tex: 1 OK
+optional O6   occurrences of Old in main.tex: 1 OK
+build of the fixed copy in /tmp/a1v5_fixed_9jv4vc7j: rc=0 errors=0 warnings=0 over/underfull=0 pages=46
+ALL OLD STRINGS UNIQUE

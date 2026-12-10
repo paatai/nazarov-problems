@@ -1769,7 +1769,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Hostile B (bc-1bc155b6…) and blind B (bc-549785ab…) launched (04:50 PT).
   Hostile B done (05:12 PT): VALID WITH FIXES (one minor: Cor. 3 needs c₁|λ| < 1); Lemma C uniform in N (80-digit test, N ≤ 2000); Theorems 1–2, Cor. 3 NEW AFAWCT.
   Blind B done (05:27 PT): R1–R3 proved (R3 stronger: all small δ). **VERIFIED → N082 second pass** (05:30 PT): prob:lip negative for the NPS map;
-  N082 stays PARTIAL (stronger); AUDIT verdict, NOTE, YAML, sheet (5), README updated; paper v2 writer launched.
+  N082 stays PARTIAL (stronger); AUDIT verdict, NOTE, YAML, sheet (5), README updated; paper v2 writer launched (05:32 PT, bc-dc2781f9…).
   N178 constructor C done (04:17 PT; unaudited): Bessel bounds (F2a sharp, F2b), conj:F, conj:L(iii) strong form, universal on-diagonal bound ⟹ **sup_{t≥1}‖P_t‖^rad
   ≤ max{320, 10.7 + 9.7γ^{1/4}} (exact order γ^{1/4}, prob:radial)**, avoiding conj:L(ii) (which fails as stated for large a, numerically). Hostile C (bc-60b933ae…) and
   blind C (bc-76edd811…) launched (04:22 PT).
@@ -1795,6 +1795,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   §1.9 credits (hostile, blind E, level-2 blind E2); coordinator rebuild clean; flagged: rounding in scripts vs paper, κ = 0.091 choice unchecked (stated),
   ‡ C³ corollaries, title. Source + STATUS + code committed (PDF held back; 2d735da3); two v5 paper audits launched: auditor 1 bc-5efcc794…, auditor 2
   bc-d9aac418… (AUDIT_paper_*_v5.md; owner directive: no constant work).
+  N123 paper v5 audits (05:29 PT): audit 1 PASS WITH FIXES (R1–R5), audit 2 PASS WITH FIXES (R1–R6; the new proof correct at referee level); no math error.
+  Revision 1 by the coordinator (05:30 PT; 12 replacements merging both; 46 pp.; md5 867f75fb… / 1b1ebb3a…; clean build); confirmations requested.
 - Paper writers: bm-energy-real-variable (N151) v1 (bc-3a556133…; new paper); flotation-homothety (N123) v4 (bc-512719f4…; fourth pass).
   N151 paper v1 written (03:27 PT): 'An obstruction to the two-step real-variable proof of the Beurling–Malliavin energy theorem', 13 pp.; main.tex f1136e82…,
   main.pdf 5d3ce439…; Theorem A (= Prop. B) main; Theorem B known in substance; Theorem C, Prop. D †; Lemma QN open; coordinator rebuild clean; flagged: general

@@ -1,3 +1,14 @@
+## Version 5, revision 1 (coordinator, 2026-12-10 13:30 UTC) — awaiting confirmation by both v5 auditors
+
+Both v5 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v5.md`: R1–R5; audit 2 `AUDIT_paper_2_v5.md`: R1–R6); no mathematical error. Revision 1 = 12 exact
+replacements (each Old occurred once), merging both audits: K₄ printed 2.0621 (a1 R1 = a2 R6, two places); κ-sensitivity lower bounds 4.4·10⁻⁸ and 1.7·10⁻⁷
+(a1 R2 = a2 R5); \onepass on Lemma 7.7 (a1 R3 = a2 R1); §1.3 outline: inversion for λ ≤ sin(κ/16), and Proposition 6.8 directly for λ > sin(κ/16) (a1 R4a, R4b);
+the full one-line hint of the level-2 blind reconstruction quoted in §1.9 and the quotation dropped in Remark 7.6(iii) (a1 R5a, R5b); 'a better constant that
+implies it (a smaller upper bound, or a larger radius)' (a2 R2); both checks of Proposition 7.8 take the one-pass identities of Lemma 6.2 as proved (a2 R3);
+the multiplier depends on λ only through two parameters near 1 (a2 R4a, R4b). Owner directive: no new constant computations (only printed roundings corrected).
+`main.tex` md5 `867f75fbdd2441e1a88525390ec90663`; `main.pdf` md5 `1b1ebb3a7959f6dca3741f74cbb75a57`, 46 pages; four pdflatex passes in `/tmp/flot_v5_rev1_133034`:
+0 errors, 0 warnings, 0 overfull or underfull boxes, no undefined references, no '??'.
+
 # Version 5
 
 **Version 5: written, not yet audited** (2026-12-10, started 12:34 UTC and finished about 13:07 UTC by the system clock).
