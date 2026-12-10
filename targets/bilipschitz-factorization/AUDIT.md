@@ -61,3 +61,12 @@ for N ≤ 1000; FFT analogue of λ_δ flat in scale and in N ≤ 128. Open: (Lip
 - Hostile audit B (bc-1bc155b6…) → `audit_hostile_B.md` (code in `code_hostile_B/`).
 - Blind reconstruction B, level 1 (`blind_statements_B.md`: R1 lower bound for λ_δ, R2 Beltrami coefficient uniformly in N, R3 prob:lip negative for the NPS
   map; bc-549785ab…) → `blind_reconstruction_B.md` (code in `code_blind_B/`).
+
+## Hostile audit B (bc-1bc155b6…, `audit_hostile_B.md`), finished 2026-12-10 05:12 PT — recorded by the coordinator
+**VALID WITH FIXES; no fatal, serious or moderate finding; one minor fix.** Lemma C VALID (uniformity in N genuine: j|p_j| = 1 makes the lower-order terms a
+geometric series in δ/r, bounded for every N; independent 80-digit test, N ≤ 2000, no growth). Lemma M VALID (KNOWN: Belinskiĭ's modulus inequality). Proposition P
+VALID (Dini sum over dyadic scales bounded independently of δ; Mori's theorem within its hypotheses; method known). **Theorem 1 VALID** (no derivative bound used).
+**Theorem 2 VALID** (lemmas of [P] within their hypotheses; the Hurwitz step works). **Corollary 3 VALID WITH FIXES** ('(S) holds' needs inf φ > 0: impose c₁|λ| < 1).
+Scope correct (only the NPS map is ruled out; (Lip), (BL), (C¹) stay open). Numerics: §6 reruns reproduce; a true-coefficient check agrees; wording: the N^{±cβ}
+factor is numerical, not from Theorem C. Novelty: Lemma C, Theorem 1, Theorem 2, Corollary 3 NEW AS FAR AS WE CAN TELL (none of the 54 works citing NPS 2005
+addresses the question). Awaiting blind B before the verdict.

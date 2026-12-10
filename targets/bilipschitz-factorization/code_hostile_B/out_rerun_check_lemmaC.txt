@@ -1,0 +1,45 @@
+lam=0.5: G=0.1444, a=7.466, A(theory)=30.010, k_phi=0.1284, C1=122.05, r1=0.00819, beta=|m(z*)|=0.01254
+  FD check lam=0.5 N=1: |2F_z(fd) - formula|/|formula| = 5.21e-12
+  FD check lam=0.5 N=2: |2F_z(fd) - formula|/|formula| = 6.56e-12
+  FD check lam=0.5 N=3: |2F_z(fd) - formula|/|formula| = 2.65e-10
+  FD check lam=0.5 N=5: |2F_z(fd) - formula|/|formula| = 1.48e-09
+  FD check lam=0.5 N=8: |2F_z(fd) - formula|/|formula| = 6.59e-10
+  N=    1  d=1e-02: maxQ[2d,0.25]=0.096 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.109 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.111 maxQ[C1 d,r1]=0.079
+  N=    2  d=1e-02: maxQ[2d,0.25]=0.096 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.110 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.111 maxQ[C1 d,r1]=0.079
+  N=    3  d=1e-02: maxQ[2d,0.25]=0.095 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.110 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.111 maxQ[C1 d,r1]=0.079
+  N=    5  d=1e-02: maxQ[2d,0.25]=0.096 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.110 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.110 maxQ[C1 d,r1]=0.079
+  N=   10  d=1e-02: maxQ[2d,0.25]=0.096 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.110 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.111 maxQ[C1 d,r1]=0.079
+  N=   30  d=1e-02: maxQ[2d,0.25]=0.096 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.110 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.111 maxQ[C1 d,r1]=0.079
+  N=  100  d=1e-02: maxQ[2d,0.25]=0.096 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.109 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.110 maxQ[C1 d,r1]=0.079
+  N=  300  d=1e-02: maxQ[2d,0.25]=0.096 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.109 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.110 maxQ[C1 d,r1]=0.079
+  N= 1000  d=1e-02: maxQ[2d,0.25]=0.096 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.110 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.109 maxQ[C1 d,r1]=0.079
+lam=-0.5: G=0.1388, a=7.330, A(theory)=29.460, k_phi=0.1207, C1=119.58, r1=0.00836, beta=|m(z*)|=0.10841
+  FD check lam=-0.5 N=1: |2F_z(fd) - formula|/|formula| = 6.74e-12
+  FD check lam=-0.5 N=2: |2F_z(fd) - formula|/|formula| = 7.69e-12
+  FD check lam=-0.5 N=3: |2F_z(fd) - formula|/|formula| = 2.60e-10
+  FD check lam=-0.5 N=5: |2F_z(fd) - formula|/|formula| = 1.46e-09
+  FD check lam=-0.5 N=8: |2F_z(fd) - formula|/|formula| = 6.65e-10
+  N=    1  d=1e-02: maxQ[2d,0.25]=0.093 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.106 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.107 maxQ[C1 d,r1]=0.078
+  N=    2  d=1e-02: maxQ[2d,0.25]=0.209 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.216 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.217 maxQ[C1 d,r1]=0.214
+  N=    3  d=1e-02: maxQ[2d,0.25]=0.234 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.242 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.243 maxQ[C1 d,r1]=0.214
+  N=    5  d=1e-02: maxQ[2d,0.25]=0.219 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.226 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.226 maxQ[C1 d,r1]=0.213
+  N=   10  d=1e-02: maxQ[2d,0.25]=0.208 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.216 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.217 maxQ[C1 d,r1]=0.214
+  N=   30  d=1e-02: maxQ[2d,0.25]=0.208 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.216 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.217 maxQ[C1 d,r1]=0.214
+  N=  100  d=1e-02: maxQ[2d,0.25]=0.208 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.216 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.217 maxQ[C1 d,r1]=0.214
+  N=  300  d=1e-02: maxQ[2d,0.25]=0.208 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.216 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.217 maxQ[C1 d,r1]=0.214
+  N= 1000  d=1e-02: maxQ[2d,0.25]=0.208 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.216 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.217 maxQ[C1 d,r1]=0.213
+lam=3.0: G=0.9708, a=27.298, A(theory)=110.163, k_phi=0.7483, C1=1001.34, r1=0.00100, beta=|m(z*)|=0.07631
+  FD check lam=3.0 N=1: |2F_z(fd) - formula|/|formula| = 3.64e-11
+  FD check lam=3.0 N=2: |2F_z(fd) - formula|/|formula| = 4.09e-11
+  FD check lam=3.0 N=3: |2F_z(fd) - formula|/|formula| = 2.79e-10
+  FD check lam=3.0 N=5: |2F_z(fd) - formula|/|formula| = 1.53e-09
+  FD check lam=3.0 N=8: |2F_z(fd) - formula|/|formula| = 6.51e-10
+  N=    1  d=1e-02: maxQ[2d,0.25]=0.608 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.684 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.695 maxQ[C1 d,r1]=0.000
+  N=    2  d=1e-02: maxQ[2d,0.25]=0.599 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.681 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.696 maxQ[C1 d,r1]=0.000
+  N=    3  d=1e-02: maxQ[2d,0.25]=0.598 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.683 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.696 maxQ[C1 d,r1]=0.000
+  N=    5  d=1e-02: maxQ[2d,0.25]=0.601 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.687 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.691 maxQ[C1 d,r1]=0.000
+  N=   10  d=1e-02: maxQ[2d,0.25]=0.602 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.687 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.698 maxQ[C1 d,r1]=0.000
+  N=   30  d=1e-02: maxQ[2d,0.25]=0.603 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.685 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.684 maxQ[C1 d,r1]=0.000
+  N=  100  d=1e-02: maxQ[2d,0.25]=0.603 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.680 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.696 maxQ[C1 d,r1]=0.000
+  N=  300  d=1e-02: maxQ[2d,0.25]=0.599 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.685 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.692 maxQ[C1 d,r1]=0.000
+  N= 1000  d=1e-02: maxQ[2d,0.25]=0.602 maxQ[C1 d,r1]=0.000  |  d=1e-03: maxQ[2d,0.25]=0.684 maxQ[C1 d,r1]=0.000  |  d=1e-06: maxQ[2d,0.25]=0.691 maxQ[C1 d,r1]=0.000
