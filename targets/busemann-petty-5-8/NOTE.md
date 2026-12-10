@@ -1,3 +1,6 @@
+STATUS (2026-12-10 07:35 PT): fifth pass VERIFIED (hostile E + blind E): every origin-symmetric convex body of revolution solving (BP5) in ℝ⁴ is an ellipsoid (no
+smoothness); with the fourth pass, in every even dimension n ≥ 4. Open: bodies not of revolution; odd n ≥ 5 beyond Radon. N112 PARTIAL (stronger). See AUDIT.md.
+
 STATUS (2026-12-10 06:08 PT): fourth pass VERIFIED (hostile D + blind D): every origin-symmetric convex body of revolution solving (BP5) in every even dimension
 n ≥ 6 is an ellipsoid (no smoothness). Open: the problem itself; n = 4 without extra regularity; odd n ≥ 5 beyond Radon. N112 PARTIAL (stronger). See AUDIT.md.
 

@@ -220,3 +220,19 @@ caveat about the tan argument after Lemma G2); F4 (§9: point to this audit's li
 the accumulating side) — consistent by hand and numerically. Numerics: G1, monotone normals, E1's comparison-arc mechanism and Lemma L without violations on
 random polygons; the equatorial Lipschitz constant → 0 even for a meridian with only a logarithmic modulus of continuity. Novelty: **E3, E4 NEW AS FAR AS WE CAN
 TELL** (only local results near the ball); G1, G2 KNOWN (classical); E1, E2 new as stated.
+
+## Blind reconstruction E (bc-842ac41b…, `blind_reconstruction_E.md`, md5 9127936d9e338a4d2bf458e59ed7f167), finished 2026-12-10 07:33 PT — recorded by the coordinator
+Level 1 (`blind_statements_E.md`): **R1–R4 all PROVED; none false; no extra hypothesis; only h ∈ C¹ used.** R4 with an exact formula ρ′(ψ±) = −ρ tan(β± − ψ) (β₋ ≤ β₊
+the extreme normal angles at the boundary point in direction ψ), so the local Lipschitz constant of ρ tends to 0 wherever the normal is radial (one- or two-sided;
+no rate needed); R1 (only the equatorial end needs that smallness; the loop factor C(ε + Λ_e(cε)) → 0 since the equator is not a ridge); R2 (accumulation at a forces
+h(a) = 1, h′(a) = 0 and a radial normal limit on the accumulating side; the equation turns left accumulation at a into right accumulation at π/2 − a; Gronwall on the
+two mirror windows); **R3: every origin-symmetric (BP5) body of revolution in ℝ⁴ is an ellipsoid** (from R1, R2 and Theorem C1). Noted: the paper's Proposition prop:n4
+(and blind D's R6, R6⁺) assumed C² inside and C^(1,1) of ρ at the ends; neither is needed. Numerics: no violation of the planar lemmas.
+
+## Coordinator's verdict, fifth pass (2026-12-10 07:35 PT)
+**VERIFIED (hostile audit E: VALID WITH FIXES; blind reconstruction E, level 1: R1–R4 proved).** Verified by two passes: Lemmas G1, G2 (classical; the blind's exact
+formula); Theorem E2 (the two ends for n = 4, no regularity hypothesis); Theorem E1 (no interior accumulation for n = 4 with only h ∈ C¹); **Theorem E3: every
+origin-symmetric convex body of revolution in ℝ⁴ solving (BP5) is an ellipsoid, with no smoothness assumption** — with the fourth pass's Theorem D4: **(BP5) is settled
+for bodies of revolution in every even dimension n ≥ 4 (they are ellipsoids)**; Corollaries E4, E5 (Lemma F and Lemma N₄ of the paper hold; Proposition prop:n4,
+Theorem H(b) subsumed). Required fixes: hostile F1–F4 (presentation). Novelty: E3, E4 NEW AS FAR AS WE CAN TELL; G1, G2 KNOWN. **N112 stays PARTIAL (stronger).**
+Open: the problem for bodies that are not of revolution; odd n ≥ 5 beyond the Radon case. Paper 95 version 5 writer launched.
