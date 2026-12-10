@@ -127,6 +127,8 @@ is reflectionless for $R^s$; for the other $\kappa$ in this interval it is not. 
 \item[(12)] \emph{All growth exponents in $(d,d+\beta)$} (third pass). The map $\lambda\mapsto\kappa^*(\lambda)$ is continuous, $\kappa^*(\lambda)>1$, $\kappa^*(\lambda)\to1$ as $\lambda\downarrow1$ and $\kappa^*(\lambda)\to1+\beta$ as $\lambda\to\infty$. Since $\mu_{\lambda,\kappa^*}(B(0,R))\asymp R^{\kappa^*+d-1}$, every exponent $a\in(d,d+\beta)$ is the growth exponent of a rotation-invariant reflectionless measure.
 \item[(13)] \emph{Atomic self-similar half-line measures} (third pass). For every $\lambda>1$ and $\kappa\in(\beta,1+\frac\beta2]$ the measure $\sum_{j\in\Z}\lambda^{-j\kappa}\delta_{\lambda^{-j}}$ is not $k$-reflectionless; so the exponents in (9) lie in $(1+\frac\beta2,1+\beta)$.
 \item[(14)] \emph{Self-similar half-line measures} (third pass). Let $\lambda>1$, $0<\kappa<1+\beta$, and let $\nu\ne0$ be a locally finite measure on $[0,\infty)$ with $\nu(\lambda E)=\lambda^\kappa\nu(E)$ for all Borel $E$; when $\kappa\ge\beta$ assume that the off-diagonal $\beta$-energy of $\nu$ on bounded sets is finite. If $\nu$ is $k$-reflectionless, then $\kappa\ge1+\frac\beta2$, with equality only for $\nu=c\,t_+^{\beta/2}\,dt$. So, in this class, a reflectionless half-line measure other than a single atom grows at least like $R^{1+\beta/2}$.
+\item[(15)] \emph{Half-line classification} (fourth pass). If $\nu$ is $k$-reflectionless, satisfies the energy condition (H1), $\nu((-\infty,0))=0$ and Lebesgue measure on $(0,\infty)$ is absolutely continuous with respect to $\nu$, then $\nu=c\,t_+^{\beta/2}\,dt$. (A positive measure that is $\sigma$-harmonic on $(0,\infty)$, $\sigma=\frac\beta2$, and vanishes on $(-\infty,0)$ is $(a\,t_+^{\sigma-1}+b\,t_+^{\sigma})\,dt$; for functions this is a theorem of Bogdan, Kulczycki and Kwa\'snicki, and (H1) removes $t_+^{\sigma-1}$.)
+\item[(16)] \emph{Gaps} (fourth pass). Under (H1), every bounded gap of $\operatorname{supp}\nu$ has an atom of $\nu$ at one of its endpoints. If $\operatorname{supp}\nu$ is $[0,\infty)$ minus finitely many bounded gaps and Lebesgue measure on the support is absolutely continuous with respect to $\nu$, then two consecutive components of the support are never both intervals, and $\nu([0,R])=cR^{1+\beta/2}+O(R^{\beta/2})$. The support $\{p_0\}\cup\{p_1\}\cup[q,\infty)$ occurs if and only if $(q-p_0)/(q-p_1)>r_*(\beta)$, an explicit threshold with $r_*>2$; supports with any finite number of gaps occur.
 \end{itemize}
 
 \emph{Proof in brief.} (1): integrating $K$ over a hyperplane at height $u\ne0$ gives $c_{d,s}k(u)e_d$, and the pairing is computed through
@@ -145,14 +147,14 @@ configurations of slabs alternating with hyperplanes whose field vanishes on the
 
 \noindent\emph{Still open:} the full description, even for product measures; whether every reflectionless measure with full support is a multiple
 of $m_d$ (known when the field is constant almost everywhere, (10)); which half-line measures are reflectionless when their growth lies between $R^\beta$ and $R^{1+\beta/2}$; whether every bounded gap of $\operatorname{supp}\nu$
-has an atom of $\nu$ at an endpoint; whether mixed configurations of slabs and hyperplanes, or other mixtures of absolutely continuous and singular
+has an atom of $\nu$ at an endpoint without (H1) (with (H1) see (16)); whether mixed configurations of slabs and hyperplanes, or other mixtures of absolutely continuous and singular
 parts, are reflectionless; whether every reflectionless half-line measure of growth $o(R^{1+\beta/2})$ is a single atom beyond the self-similar class of (14); and the structure of non-product reflectionless measures beyond the concentric spheres of (11).
 \end{quote}
 
 {\raggedright
-Audit record: \texttt{targets/reflectionless-products/AUDIT.md} (first, second and third pass).\\
+Audit record: \texttt{targets/reflectionless-products/AUDIT.md} (first to fourth passes).\\
 Paper: Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of codimension smaller than one: product measures and concentric spheres}
-(\texttt{paper/reflectionless-products/main.pdf}, version~3, 42~pp.; paper final, passed two independent paper audits for each of versions~1, 2 and~3; version~2 contains the second pass, items (8)--(10); version~3 the third pass, items (11)--(14)).\par}
+(\texttt{paper/reflectionless-products/main.pdf}, version~3, 42~pp.; paper final, passed two independent paper audits for each of versions~1, 2 and~3; version~2 contains the second pass, items (8)--(10); version~3 the third pass, items (11)--(14); version~4, with (15)--(16), in preparation).\par}
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{JNRT20} B.~Jaye, F.~Nazarov, M.~C.~Reguera, X.~Tolsa, \emph{The Riesz transform of codimension smaller than one and the Wolff energy}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{266} (2020), no.~1293; arXiv:1602.02821.

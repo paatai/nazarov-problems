@@ -1742,11 +1742,14 @@ any statement a writer adds beyond the verified list gets its own blind check be
   whole problem; top tails d > (1 − 2/p)n; localization lemma; open: local discrete Freud inequality (L2)_p. Hostile B (bc-9a06dd92…) and blind B (bc-eecd1b9a…)
   launched (04:10 PT). Blind B done (04:21 PT): R1–R5 all proved, exact constants, no discrepancy. Hostile B done (04:39 PT): VALID WITH FIXES (Cor. 3.1 scope:
   d ≥ θn for each θ > 1 − 2/p; literature: unrefereed Nov 2026 Heilman–Ivanisvili note claims failure for 1 < p < 2). **VERIFIED → N213 second pass** (04:42 PT);
-  N213 stays PARTIAL (stronger); AUDIT verdict, NOTE, YAML, sheet (vi) + literature, README updated; paper v2 writer launched.
+  N213 stays PARTIAL (stronger); AUDIT verdict, NOTE, YAML, sheet (vi) + literature, README updated; paper v2 writer launched (04:45 PT, bc-0225864b…;
+  told to follow the no-constant-chasing directive).
   N060 constructor D done (04:15 PT; unaudited): Theorem HL (half-line classification ν = b·t_+^{β/2}), HL′ (Martin representation via Choquet–Deny), GAP (prob:gaps
   positive under (H1)), G (finitely many gaps), AH (two-atom threshold r_* > 2; every number of gaps), IA; missing Lemma AC. Hostile D (bc-ed27364a…) and
   blind D (bc-50ca98dd…) launched (04:20 PT).
-  Blind D done (04:36 PT): R1–R6 reconstructed (R6 in outline), r_*(0.5) ≈ 2.40397; no discrepancy. Awaiting hostile D.
+  Blind D done (04:36 PT): R1–R6 reconstructed (R6 in outline), r_*(0.5) ≈ 2.40397; no discrepancy. Hostile D done (04:42 PT): VALID WITH FIXES (Lemma P known,
+  HL′ known for functions — credits). **VERIFIED → N060 fourth pass** (04:46 PT); N060 stays PARTIAL (stronger); AUDIT verdict, NOTE, YAML, sheet (15)–(16), README
+  updated; paper v4 writer launched.
   N178 constructor C done (04:17 PT; unaudited): Bessel bounds (F2a sharp, F2b), conj:F, conj:L(iii) strong form, universal on-diagonal bound ⟹ **sup_{t≥1}‖P_t‖^rad
   ≤ max{320, 10.7 + 9.7γ^{1/4}} (exact order γ^{1/4}, prob:radial)**, avoiding conj:L(ii) (which fails as stated for large a, numerically). Hostile C (bc-60b933ae…) and
   blind C (bc-76edd811…) launched (04:22 PT).

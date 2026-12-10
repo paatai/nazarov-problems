@@ -1,3 +1,5 @@
+STATUS (2026-12-10 04:46 PT): fourth pass VERIFIED (hostile D + blind D): half-line classification ν = b·t_+^{β/2} (under (H1) and m₁ ≪ ν); prob:gaps positive under (H1); finitely-many-gaps structure; two-atom threshold r_* > 2, every number of gaps; IA †. N060 PARTIAL (stronger). See AUDIT.md.
+
 STATUS (2026-12-09 11:40 PT): VERIFIED (hostile + blind), third pass: concentric spheres Σ_j λ^(jκ*) σ_(λ^j) are reflectionless for exactly one κ*(λ) ∈ (κ_H, 1+β) — a non-product reflectionless measure (prob:nonproduct answered negatively); κ* has range (1, 1+β), so every growth exponent in (d, d+β) occurs; Theorem L's exponents lie in (1+β/2, 1+β); conj:growth holds for self-similar half-line measures with (H1). See AUDIT.md.
 STATUS (2026-12-08 23:15 PT): VERIFIED (hostile + blind), second pass: t_+^(β/2)dt is k-reflectionless (half-spaces with power density; credit the classical σ-harmonicity of x_+^σ), atomic half-line examples, an atom plus a density, rigidity for finite (−β)-moment, constant field a.e. ⇒ Lebesgue (AUDIT.md). N060 PARTIAL (stronger).
 STATUS (2026-12-08, note-writer = constructor A, first version): the "conjectural list" is FALSE already for product

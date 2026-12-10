@@ -126,3 +126,22 @@ argument at the endpoint plus lem:gap. R4 (finitely many gaps): b > 0 from Theor
 (adding a far atom). R6 (interval + atom + half-line): contraction estimate plus intermediate value argument around p_*, uniform-convergence and continuity
 estimates only outlined. Numerics: r_*(0.5) ≈ 2.4039689621 (p_* ≈ 0.58402; constructor 2.404), independent quadrature of the field to ~2·10⁻⁷; r_*(β) → 2 as
 β → 0 (apparently). Awaiting hostile D before the verdict.
+
+## Hostile audit D (bc-ed27364a…, `audit_hostile_D.md`), finished 2026-12-10 04:42 PT — recorded by the coordinator
+**VALID WITH FIXES; no fatal or serious finding.** VALID: Theorems HL′, HL, GAP, G, AH; Corollaries GAP2, E, G1; Lemmas 3, HS, 4, D, SA. VALID WITH FIXES: Lemmas 2 and
+P (O_ε must be defined as an open interval); Theorem IA ('for every δ' — the proof assumes δ small); §6: two statements about Lemma AC are too strong (a
+counterexample need not have a singular part); the [CDL] citation names the wrong authors (arXiv:1409.4106 is by Chen, Li, Zhang and Cheng; the warning it supports
+is correct). Bucur's Theorem 2.10 and Deny's Théorème 3′ are used within their exact hypotheses (texts checked). Numerics: all 13 stored outputs of code_D reproduce;
+independent hypergeometric closed form for Q: r_* = 2.2267698, 2.4039690, 2.7272227 (β = 0.3, 0.5, 0.8), p_* = 0.55092, 0.58402, 0.63333; the two-atom threshold
+recomputed without that formula agrees; Φ = 1 only at σ and 1 + σ; off-centre Poisson formulas to ~10⁻⁹. Novelty (moderate credit fix): Lemma P is the fractional
+Weyl lemma (Bogdan–Byczkowski 1999; Fall–Weth; Fall 2016) — KNOWN; HL′ is KNOWN for functions (Bogdan–Kulczycki–Kwaśnicki 2008, Thm 3), the Choquet–Deny proof a new
+route; **HL, GAP (prob:gaps under (H1)), G, G1, AH, IA NEW AS FAR AS WE CAN TELL** (no work citing Jaye–Nazarov or JNRT covers them).
+
+## Coordinator's verdict, fourth pass (2026-12-10 04:46 PT)
+**VERIFIED (hostile audit D: VALID WITH FIXES; blind reconstruction D, level 1: R1–R6, R6 at outline level).** Verified by both passes: **Theorem HL (half-line
+classification: k-reflectionless, (H1), ν((−∞,0)) = 0, m₁|_(0,∞) ≪ ν ⟹ ν = b t_+^{β/2}dt)**; Theorem HL′ (Martin representation at the level of measures; known for
+functions — credit BKK08); **Theorem GAP (under (H1) every bounded gap has an atom at an endpoint: Problem prob:gaps answered positively under (H1))**; Corollary GAP2;
+**Theorem G (finitely many gaps: structure, growth b R^{1+β/2}/(1+β/2) + O(R^{β/2}))**, Corollary G1 (no support [0,a] ∪ [b,∞)); **Theorem AH (two atoms + half-line iff
+(q − p₀)/(q − p₁) > r_*(β), r_* > 2; every number of gaps occurs)**. Theorem IA (interval + atom + half-line, for small δ): hostile VALID WITH FIXES, blind at outline
+level (†). Required fixes as listed above (Lemma P credited as known). **N060 stays PARTIAL (stronger).** Open: Lemma AC (σ-harmonicity on the interior of the
+support; would answer prob:full under (H1)), equality W(b−) = c at non-atom gap endpoints, prob:gaps without (H1), conj:growth in general. Paper version 4 writer launched.
