@@ -41,7 +41,7 @@ lattice-lebesgue (39, version 3), leja-complex (15), lp-boundary (21), lp-consen
 mini-observations (9, version 2), mps-inequality (25, version 3), nazarov-q11 (14), nazarov-q9 (19), nodal-concentration (19),
 nodal-concentration-bf (15), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), one-sided-morgan-distribution (20),
 packing-cantor-sums (15), phi-symmetric-measures (19), poincare-cube-lp (14), polygon-lebesgue (20), polymer-tails (16),
-projection-body-fixed-points (28, version 2), quasisymmetry-scale (28, version 2), rademacher-exponent (48, version 4),
+projection-body-fixed-points (36, version 3), quasisymmetry-scale (28, version 2), rademacher-exponent (48, version 4),
 random-sparse-zygmund (26, version 2), reflectionless-growth (25, version 2), reflectionless-products (42, version 3), respectable-interior (16),
 riesz-max-principle (16), rough-burgers (18), sat-composition (13), saw-maximal-paths (19), schwartz-interpolation (20),
 semi-one-sided (21, version 2), skeleton-topology (33, version 2), small-order-argument (13), smooth-backward-uniqueness (26, version 2),
@@ -869,6 +869,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   each break the (𝒫₄) certificate); five fixes (F1 = audit 1's F1; scope of Theorem B under (P2); 'comparable widths'; † on Lemma 4.35; pass names).
   Revision 1 applied by the coordinator (02:35 PT; 8 required + 3 optional replacements; 36 pp.; md5 28b91cb2… / 4c2dce55…; clean build); confirmations requested.
   Audit 2 confirmation of revision 1 (02:38 PT): PASS (the 11 replacements replayed on f804f3f2… reproduce the new main.tex byte for byte; clean 36-page build). Awaiting audit 1's.
+  Audit 1 confirmation of revision 1 (02:40 PT): PASS → **PAPER 94 v3 FINAL** (36 pp.; md5 28b91cb2… / 4c2dce55…); main.pdf committed; sheet (paper line, audit record) and README updated.
   Paper 94 v2 written (19:39 PT, bc-7935f777…): 28 pp. (from 15); main.tex md5 aec7a784…, main.pdf 271f9130…; coordinator rebuild clean; (C_n) excluded (Thm 4.10),
   new §6 zonoids of revolution (scalar equation, regularity, near-ball, monotone, polynomial, jets, Jensen = Thm G), corrected numerics + S₄; ‡ items (β > 0 in Prop. 4.13,
   BM completion Rem. 6.14, S₄ integrals) and locators flagged. Source + STATUS + code committed (PDF held back); two v2 paper audits launched:

@@ -1,6 +1,9 @@
 # STATUS — paper/projection-body-fixed-points
 
-## Version 3, revision 1 (coordinator, 2026-12-10 10:35 UTC) — awaiting confirmation by both v3 auditors
+# **VERSION 3 FINAL** (2026-12-10 10:40 UTC): both v3 paper audits confirmed revision 1 (PASS, PASS); `main.tex` md5 `28b91cb2a5aebe3754bcf66411d88e6a`,
+# `main.pdf` md5 `4c2dce5598d5d70d3ea793fcdf4c75f0`, 36 pages; main.pdf committed.
+
+## Version 3, revision 1 (coordinator, 2026-12-10 10:35 UTC) — confirmed by both v3 auditors (PASS, PASS)
 
 Both v3 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v3.md`; audit 2 `AUDIT_paper_2_v3.md`); no mathematical error. Revision 1 applies every
 required fix as exact string replacements (each Old string occurred once) and three optional accuracy fixes:
