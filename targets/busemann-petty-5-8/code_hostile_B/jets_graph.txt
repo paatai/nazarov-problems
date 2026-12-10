@@ -1,0 +1,39 @@
+Independent jet check of constructor_B Theorem 3.2 (graph parametrization, D_k form of (ii)).
+k=1 n=4 (R,Z)=(1,3/5) J=7: ellipse free data -> graphs of E_(R,Z) reproduced: True; all relations up to order 7 hold: True; triangularity: True; every unknown affine: True; pivots nonzero: True
+k=1 n=4 (R,Z)=(2,7/3) J=7: ellipse free data -> graphs of E_(R,Z) reproduced: True; all relations up to order 7 hold: True; triangularity: True; every unknown affine: True; pivots nonzero: True
+k=2 n=6 (R,Z)=(1,3/5) J=7: ellipse free data -> graphs of E_(R,Z) reproduced: True; all relations up to order 7 hold: True; triangularity: True; every unknown affine: True; pivots nonzero: True
+    E_1 -> E_1 + 1/10 (other free data elliptic): solvable to order 7 with nonzero pivots: True, relations hold: True, affine: True, triangularity: True; meridian differs from the ellipse: True
+    E_0.. = ['1', '-11/50', '28/625', '13077/125000', '1292511/8750000', '10247634879/53593750000', '692650475559113/2888703125000000', '381368152116277297897/1288072723437500000000']
+    graph X: a_0.. = ['1', '-25/28', '93125/307328', '129328125/843308032']  graph Y: b_0.. = ['3/5', '-7/15', '-2407/7560', '-3972953/10001880']
+    agreement with code_B/jets_even.txt E_0..E_4: True
+    r_e = R + 2E_1 = 14/25, r_p = Z + 2P_1 = 15/14, r_e r_p = 3/5 (RZ = 3/5): True
+k=2 n=6 (R,Z)=(2,7/3) J=7: ellipse free data -> graphs of E_(R,Z) reproduced: True; all relations up to order 7 hold: True; triangularity: True; every unknown affine: True; pivots nonzero: True
+    E_1 -> E_1 + 1/10 (other free data elliptic): solvable to order 7 with nonzero pivots: True, relations hold: True, affine: True, triangularity: True; meridian differs from the ellipse: True
+    E_0.. = ['2', '83/180', '20543/129600', '17789939/46656000', '36955215163/67184640000', '4705210964946787/6361041715200000', '1394000927223122580929/1472199494565888000000', '15091683148307696432851936661/12684294181240343101440000000']
+    graph X: a_0.. = ['2', '-45/263', '-84517425/19137402244', '176133467563875/696274077278814136']  graph Y: b_0.. = ['7/3', '-263/840', '-566479/23049600', '-344055579529/83171254656000']
+    agreement with code_B/jets_even.txt E_0..E_4: True
+    r_e = R + 2E_1 = 263/90, r_p = Z + 2P_1 = 420/263, r_e r_p = 14/3 (RZ = 14/3): True
+k=3 n=8 (R,Z)=(1,3/5) J=7: ellipse free data -> graphs of E_(R,Z) reproduced: True; all relations up to order 7 hold: True; triangularity: True; every unknown affine: True; pivots nonzero: True
+    E_1 -> E_1 + 1/10 (other free data elliptic): solvable to order 7 with nonzero pivots: True, relations hold: True, affine: True, triangularity: True; meridian differs from the ellipse: True
+    E_0.. = ['1', '-11/50', '-32/625', '-25311/250000', '-1927311/10000000', '-381639621/1250000000', '-1173877080331/2750000000000', '-47608874404382041/87587500000000000']
+    graph X: a_0.. = ['1', '-25/28', '-206875/307328', '-1463578125/421654016']  graph Y: b_0.. = ['3/5', '-7/15', '-151/1080', '219341/4490640']
+    agreement with code_B/jets_even.txt E_0..E_5: True
+    r_e = R + 2E_1 = 14/25, r_p = Z + 2P_1 = 15/14, r_e r_p = 3/5 (RZ = 3/5): True
+    k=3, both free data perturbed (E_1 - 1/20, E_2 + 3/100): pivots nonzero: True, relations hold: True, E_0.. = ['1', '-37/100', '-53/2500', '66921/1000000']
+k=3 n=8 (R,Z)=(2,7/3) J=7: ellipse free data -> graphs of E_(R,Z) reproduced: True; all relations up to order 7 hold: True; triangularity: True; every unknown affine: True; pivots nonzero: True
+    E_1 -> E_1 + 1/10 (other free data elliptic): solvable to order 7 with nonzero pivots: True, relations hold: True, affine: True, triangularity: True; meridian differs from the ellipse: True
+    E_0.. = ['2', '83/180', '-169/5184', '-14014999/46656000', '-59908133843/67184640000', '-1582627383709/967458816000', '-13805851226924627617/5597716709376000000', '-66949216917527972476370377/20669680903705067520000000']
+    graph X: a_0.. = ['2', '-45/263', '-134672625/19137402244', '-754163757502875/696274077278814136']  graph Y: b_0.. = ['7/3', '-263/840', '-70057/3292800', '-47194078361/18671097984000']
+    agreement with code_B/jets_even.txt E_0..E_5: True
+    r_e = R + 2E_1 = 263/90, r_p = Z + 2P_1 = 420/263, r_e r_p = 14/3 (RZ = 14/3): True
+    k=3, both free data perturbed (E_1 - 1/20, E_2 + 3/100): pivots nonzero: True, relations hold: True, E_0.. = ['2', '14/45', '-337/129600', '10817549/46656000']
+k=4 n=10 (R,Z)=(1,3/5) J=6: ellipse free data -> graphs of E_(R,Z) reproduced: True; all relations up to order 6 hold: True; triangularity: True; every unknown affine: True; pivots nonzero: True
+    E_1 -> E_1 + 1/10 (other free data elliptic): solvable to order 6 with nonzero pivots: True, relations hold: True, affine: True, triangularity: True; meridian differs from the ellipse: True
+    E_0.. = ['1', '-11/50', '-32/625', '-256/15625', '17373/250000', '147922027/625000000', '171973081903/343750000000']
+    graph X: a_0.. = ['1', '-25/28', '-206875/307328', '-606765625/843308032']  graph Y: b_0.. = ['3/5', '-7/15', '-1751/11880', '-1600979/13378365']
+    r_e = R + 2E_1 = 14/25, r_p = Z + 2P_1 = 15/14, r_e r_p = 3/5 (RZ = 3/5): True
+k=4 n=10 (R,Z)=(2,7/3) J=6: ellipse free data -> graphs of E_(R,Z) reproduced: True; all relations up to order 6 hold: True; triangularity: True; every unknown affine: True; pivots nonzero: True
+    E_1 -> E_1 + 1/10 (other free data elliptic): solvable to order 6 with nonzero pivots: True, relations hold: True, affine: True, triangularity: True; meridian differs from the ellipse: True
+    E_0.. = ['2', '83/180', '-169/5184', '2197/373248', '30864740203/67184640000', '43130284549829/24186470400000', '53607072436210727/12770456371200000']
+    graph X: a_0.. = ['2', '-45/263', '-134672625/19137402244', '-411700414921875/696274077278814136']  graph Y: b_0.. = ['7/3', '-263/840', '-768851/36220800', '-7620042457831/2669967011712000']
+    r_e = R + 2E_1 = 263/90, r_p = Z + 2P_1 = 420/263, r_e r_p = 14/3 (RZ = 14/3): True

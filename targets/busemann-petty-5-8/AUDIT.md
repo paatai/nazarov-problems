@@ -60,3 +60,19 @@ identities; Radon + C² at the equator ⟹ ellipsoid). Missing: Lemma M₆ (ever
 - Hostile audit B (bc-820b2a98…) → `audit_hostile_B.md` (code in `code_hostile_B/`).
 - Blind reconstruction B, level 1 (`blind_statements_B.md`: R1 Euler form, R2 endpoint curvatures, R3 Radon meridians with one-point regularity, R4 even n without
   regularity, R5 jet-space dimension; bc-e307056d…) → `blind_reconstruction_B.md` (code in `code_blind_B/`).
+
+## Hostile audit B (bc-820b2a98…, `audit_hostile_B.md`), finished 2026-12-09 22:15 PT — recorded by the coordinator
+**VALID WITH FIXES; no fatal and no serious mathematical error.** VALID: L1.1 (classical), L2.0, P2.2 (hypotheses, face argument, curvature lemma), C2.3, L3.1,
+C3.3, R3.5, T4.1, T3.2 (independently recomputed), R3.6 (known in substance, ANRY21), L5.1–L5.3 (L5.2 also has a closed form for every c > −1), **T5.4**, **T5.6**,
+T5.7′ (conditional), n = 5 results, §6 numerics, Lemma M₆ equivalences. VALID WITH FIXES: P1.2 (attribution; a factor (k−1)! in the converse), **P2.1 — serious
+(attribution only):** Alfonseca–Kim, Canad. J. Math. 67 (2015), Lemma 5.2 gives the same second derivative for n ≥ 5 (equivalent to r_e = (n−4)R(μ′/μ − 1)) and
+their Theorem 5.4 gives "no ridge" — withdraw "new" and "independent of Alfonseca–Kim"; R3.4 (elevation vs polar angle), R4.2 (one unproved sentence), P5.5
+("every other real root is < −1"), **T5.7 — moderate (citation):** Coddington–Levinson Ch. 13 §4 does not contain the quoted Perron statement; correct chain:
+the equilibrium is hyperbolic (no purely imaginary roots), so their Theorem 4.1 gives exponential decay and Theorems 4.3, 4.5 give the expansion used; L1.1/P1.2 —
+moderate (attribution): the inversion D_k I_k = (k−1)! g is the classical inversion formula (Gardner, Geometric Tomography, Cor. C.2.11; Alfonseca, J. Math.
+Anal. Appl. 371 (2010), eq. (8)), regularity in substance Alfonseca 2010 Prop. 8. Independent exact root checks (Sturm sequences in rational arithmetic, certified
+root discs): RC_k holds exactly for k = 1..11, fails from k = 12 (pair 0.0112647 ± 4.835913i); no purely imaginary root for k ≤ 60 (gcd = 1; Θ_k ≥ 0.0186 from 2πℤ).
+Novelty: KNOWN — L1.1, the inversion in P1.2, L2.0, R3.5; KNOWN IN SUBSTANCE — regularity in P1.2, the r_e formula and strict convexity for n ≥ 5, R3.6; NEW AS
+FAR AS WE CAN TELL — Euler form (1.1), P2.1(b),(c), P2.2 and r_e r_p = RZ, C2.3, T3.2, C3.3, R3.4, T4.1, R4.2, L5.1–L5.3, P5.5, T5.4, T5.6, T5.7.
+**Note for Paper 95 (final):** its `lem:even` (line 154 calls it new) is the classical inversion formula — KNOWN IN SUBSTANCE; its Theorem B for n ≥ 5 could also
+cite Alfonseca–Kim Theorem 5.4. To be corrected in Paper 95 version 2 (or an erratum revision). Awaiting blind B.

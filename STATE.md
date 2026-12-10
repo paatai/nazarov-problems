@@ -1545,6 +1545,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Constructor B done (21:33 PT; unaudited): even n Euler form; r_e = (n−4)R(μ′/μ−1) (n ≥ 5), r_e r_p = RZ (n ≥ 3); jet space ℝ^(k−1) (ℝ⁴ argument cannot close);
   Radon meridians ⟹ ellipsoid for every n ≥ 3 with one-point regularity, and with no regularity for even n ≤ 122 (stable manifold / Perron); missing Lemma M₆.
   Hostile B (bc-820b2a98…) and blind B (bc-e307056d…) launched (21:36 PT).
+  Hostile B done (22:15 PT): VALID WITH FIXES; serious attribution: r_e formula and strict convexity n ≥ 5 known (Alfonseca–Kim 2015 L5.2, Thm 5.4); T5.7 citation
+  chain corrected; inversion formula classical (also affects Paper 95's lem:even 'new' label → fix in Paper 95 v2/erratum); RC_k and no-imaginary-root claims
+  independently confirmed. New: r_e r_p = RZ, T3.2, Radon theorems T5.4/5.6/5.7, reduction to moment identities. Awaiting blind B.
 - uncentered-maximal-dimension (N029) constructor B (bc-c6211ae1…): the fractional tiling lemma FPL in ℝ² (or a class beyond Trotter's Thms 1–2), a
   structured LP on Trotter's set (cover or dual certificate), n ≥ 3.
   Constructor B done (16:01 PT; unaudited): **FPL_(2,1) is FALSE** [computer-assisted; exact integer dual certificate on V_* = 128×128 square minus two unit holes
