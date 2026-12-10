@@ -1,0 +1,3 @@
+max over 200 trials of int_J S / int Omega  = 1.9899   (lemma: <= 20)
+max violation of one-sided condition by generated Omega = 0.00e+00 (should be <= ~0)
+max violation of two-sided Hoelder bound by S           = 8.88e-16 (should be <= ~0)

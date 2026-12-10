@@ -1,0 +1,459 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={An obstruction to the two-step real-variable proof of the Beurling-Malliavin energy theorem},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\newtheorem{conjecture}[equation]{Conjecture}
+\newtheorem{problem}[equation]{Problem}
+\theoremstyle{definition}
+\newtheorem{definition}[equation]{Definition}
+\newtheorem{example}[equation]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+\theoremstyle{plain}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{thmL}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+\newtheorem{innerprop}{Proposition}
+\newenvironment{propL}[1]{\renewcommand\theinnerprop{#1}\innerprop}{\endinnerprop}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Om}{\Omega}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\onepass}{\textup{(\textdagger)}}
+\newcommand{\newinpaper}{\textup{(\textdaggerdbl)}}
+\newcommand{\numerical}{\textup{[numerical]}}
+\newcommand{\failed}{\textup{[failed]}}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+\DeclareMathOperator{\Lip}{Lip}
+
+\begin{document}
+
+\title[An obstruction to the real-variable method]{An obstruction to the two-step real-variable proof\\ of the Beurling--Malliavin energy theorem}
+
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A50; Secondary 30D15, 42A38, 30H10}
+\keywords{Beurling--Malliavin theorem, admissible majorant, Hilbert transform, logarithmic integral, energy, Paley--Wiener space}
+
+\begin{abstract}
+Let $\omega=e^{-\Om}$ with $\Om\ge0$, finite logarithmic integral $\int\Om\,dP$, $dP=dx/(\pi(1+x^2))$, and finite energy $E(\Om/x)$. The energy theorem of Beurling and Malliavin asserts that the regularized majorants $\omega_\eps=e^{-P_\eps*\Om}$ dominate nonzero functions with spectrum in $[0,\sigma]$ for every $\sigma>0$, and Mashreghi, Nazarov and Havin regretted that they could not prove it by their real-variable method. That method has two steps: a majorant $\Om_1\ge\Om$ in $L^1(P)$ whose Hilbert transform is Lipschitz with small constant, and an admissibility theorem for such majorants. We show that the first step cannot be carried out under the hypotheses of the energy theorem: for a train of logarithmic spikes $\Om$ with $\int\Om\,dP<\infty$ and $E(\Om/x)<\infty$, neither $\Om$ nor any regularization $P_\eps*\Om$ has a majorant $\Om_1\ge P_\eps*\Om-C$ in $L^1(P)$ whose Hilbert transform is Lipschitz with derivative bounded above. The proof rests on a Poisson upper bound: if $(h\Om_1)'\le C_1$, then $\Om_1\le P_y*\Om_1+C_1y$, so a spike of height $H$ near $2^j$ costs every such majorant at least a constant times $H^2 4^{-j}/C_1$ in $L^1(P)$. We also prove full admissibility for a one-sided analogue of Vasilyev's classes $V_\beta$, in which $\Om$ may jump up but decreases at most at a H\"older rate, also across block endpoints; this is known in substance. Two further results were checked by one verification pass: a quantized form of the admissibility test, in which $h\Om_1$ may jump by integer multiples of $\pi$, handles superpositions of logarithmic spikes under a drift condition, including the weight above; and a naive local form of the quantized majorant lemma that would give the energy theorem is false. A real-variable proof of the energy theorem remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{sec:question}
+For $\omega\in L^\infty(\R)$ with $0\le\omega\le1$ put $\Om=|\log\omega|$, $k(x)=\Om(x)/x$ (as in \cite[\S3.4]{MNH} we assume that $\Om\equiv0$ near the origin),
+\[
+dP(x)=\frac{dx}{\pi(1+x^2)},\qquad L(\Om)=\int_\R\Om\dd P,\qquad E(k)=\iint_{\R\times\R}\Big(\frac{k(x)-k(y)}{x-y}\Big)^2dx\,dy,
+\]
+and $L^p_\omega=\{f\text{ measurable}: f/\omega\in L^p(dx)\}$. A majorant $\omega$ is \emph{$\sigma$-admissible} if some nonzero $f\in L^2(\R)$ with spectrum (the support of its Fourier transform) in $[0,\sigma]$ satisfies $|f|\le\omega$ a.e., and \emph{fully admissible} if it is $\sigma$-admissible for every $\sigma>0$. Let $P_y(s)=y/(\pi(s^2+y^2))$ and $\Om_\eps=P_\eps*\Om$, so that $\omega_\eps:=e^{-\Om_\eps}$ is the majorant $|\mathrm{Ext}\,\omega|(x+i\eps)$ of \cite{MNH}. In their real-variable proof of the first Beurling--Malliavin theorem (Theorem BM1: $\omega$ is fully admissible if $L(\Om)<\infty$ and $\Om$ is Lipschitz), Mashreghi, Nazarov and Havin write \cite[\S3.4, p.~729]{MNH}:
+\begin{quote}
+The main result of the paper [BM1] covered both Theorem BM1 (as stated in Subsection 0.2) and the multiplier theorem (see Subsection 3.1). Precisely these two statements became widely known. Moreover, the reading of [BM1] suggests that the authors of that paper treated their most general results merely as a tool for the proof of Theorem BM1 and the multiplier theorem, which were viewed as principal: the general result was even not mentioned in the introductory description of the paper and appeared at the end as a remark. In our opinion, that result is interesting for its own sake, and we regret to note that, as yet, we have not managed to prove it by using our elementary approach, which leads directly to Theorem BM1 and to the equivalent multiplier theorem.
+\end{quote}
+The general result is then stated \cite[\S3.4, p.~730]{MNH}:
+\begin{quote}
+Theorem (see [BM1]). If $L(\Om)<+\infty$ and $E(k)<+\infty$, then for every $p\in[1,+\infty)$ there exists a nonzero function $f$ in $L^p_\omega$ with spectrum of arbitrarily small width. For $p=\infty$ [\dots] Theorem. If the integrals $L(\Om)$ and $E(k)$ are finite, then for every $\eps>0$ the following majorant $\omega_\eps$ is fully admissible: $\omega_\eps(x):=|\mathrm{Ext}\,\omega|(x+i\eps)$ [\dots]
+\end{quote}
+Here [BM1] is \cite{BM62}. The \emph{problem} is to prove this energy theorem by the real-variable approach of \cite{MNH}, that is, with the Hilbert transform and without potential theory, Dirichlet integrals or complex analysis. The question is recorded as open in the literature: the expositions of the energy theorem use energy or potential-theoretic methods \cite{BM62,Koo92,HJ94}, the survey \cite{BeHa15} gives no elementary proof, and recent lecture notes on the subject refer to \cite{Koo92,HJ94} for it \cite{Li26}.
+
+\subsection{The real-variable method}\label{sec:method}
+For $F\in L^1(P)$ the Hilbert transform of \cite{MNH} is
+\[
+hF(x)=\frac1\pi\,\mathrm{p.v.}\!\int_\R F(t)\Big(\frac1{x-t}+\frac t{1+t^2}\Big)dt ;
+\]
+it is finite a.e., $h$ annihilates constants, and $hF=HF+\mathrm{const}$ for compactly supported $F\in L^1$, where $HF(x)=\frac1\pi\mathrm{p.v.}\int F(t)(x-t)^{-1}dt$. The method of \cite{MNH} has two steps.
+\begin{itemize}
+\item[(S1)] \emph{Majorant.} Find $\Om_1\in L^1(P)$ with $\Om_1\ge\Om-C$ such that $h\Om_1$ is Lipschitz with small constant. For Lipschitz $\Om\in L^1(P)$ this is Nazarov's theorem \cite[Theorem~2, \S2.1]{MNH}: for every $\eps>0$ there is $\Om_1\ge\Om$ in $L^1(P)$ with $\Om_1$ and $h\Om_1$ Lipschitz with constant at most $\eps$. Vasilyev \cite[Lemma~1]{Va24} proved the same for $\Om\in L^1(P)\cap V_\beta$ (\S\ref{sec:oneside}).
+\item[(S2)] \emph{Admissibility test} \cite[Theorem~1, \S1.14]{MNH}: if $0<\omega\le1$, $L(\Om)<\infty$, $h\Om$ is Lipschitz and $\|(h\Om)'\|_\infty<\pi\sigma$, then $\omega$ is $\sigma$-admissible. As remarked in \cite[\S1.11]{MNH}, only the lower bound for $(h\Om)'$ is tied to $\sigma$; any upper bound $(h\Om)'\le C$ suffices for the other side.
+\end{itemize}
+Applying (S2) to $\Om_1+C$ gives the $\sigma$-admissibility of $e^{-\Om_1-C}\le\omega$. The weakest form of (S1) that could feed (S2) or its one-sided refinement therefore asks for $\Om_1\in L^1(P)$, $\Om_1\ge\Om-C$, with $h\Om_1$ Lipschitz and $(h\Om_1)'\le C_1$ for some $C_1<\infty$.
+
+\subsection{Results}\label{sec:results}
+The main result says that this weakest form of (S1) fails under the hypotheses of the energy theorem, for $\Om$ itself and for every regularization $\Om_\eps$.
+
+\begin{thmL}{A}\label{thmA}
+For $j\ge4$ let $H_j=2^jj^{-1/2}$, $x_j=3\cdot2^{j-1}$, $\ell_j=2^{j-2}$, and
+\[
+\Om(x)=\sum_{j\ge4}H_j\min\Big\{1,\ \frac4j\log_+\frac{\ell_j}{|x-x_j|}\Big\}.
+\]
+Then $\Om\ge0$ is continuous, vanishes on $(-\infty,20]$, and $L(\Om)<\infty$, $E(\Om/x)<\infty$. For every $\eps>0$, and also for $\eps=0$ with $\Om_0:=\Om$, and for all $C_0,C_1<\infty$, there is no $\Om_1\in L^1(P)$ such that $\Om_1\ge\Om_\eps-C_0$ a.e.\ and $h\Om_1$ is Lipschitz with $(h\Om_1)'\le C_1$ a.e.
+\end{thmL}
+
+So no analogue of Nazarov's theorem or of \cite[Lemma~1]{Va24} holds for this finite-energy weight, and neither \cite[Theorem~1]{MNH} nor its one-sided refinement applies to any minorant of $e^{C_0}\omega_\eps$, for any $\sigma$. The weights $\omega_\eps$ are nevertheless fully admissible, by the energy theorem and, by real-variable means, by Theorem~\ref{thmC} below. The mechanism is a Poisson upper bound (Lemma~\ref{lem:N}): if $(h\Om_1)'\le C_1$ then $\Om_1\le P_y*\Om_1+C_1y$ for all $y>0$. Hence a spike of height $H$ near $2^j$ forces mass $\gtrsim H^2/C_1$ of $\Om_1$ near $2^j$, that is, $\gtrsim H^24^{-j}/C_1$ in $L^1(P)$ (Proposition~\ref{prop:cost}). This is the inequality ``height$^2\lesssim$ area'' that drives Nazarov's construction \cite[(2.14)]{MNH}, now forced on every majorant. Finite energy does not prevent $\sum_jH_j^24^{-j}=\infty$: a logarithmic spike of height $H$ spread over $L$ scales has energy of order $H^2/L$ and area of order $H\ell/L$ (Lemma~\ref{lem:energy}).
+
+The second result is a one-sided version of Vasilyev's theorem. Let $J_0=[-2,2)$, $J_j=[2^j,2^{j+1})$ and $J_{-j}=[-2^{j+1},-2^j)$ for $j\ge1$ (the blocks of \cite{Va24}), and for $j\ne0$ let $J_j^+$ be the block immediately to the right of $J_j$ and $\hat J_j=J_j\cup J_j^+$.
+
+\begin{thmL}{B}\label{thmB}
+Let $\beta\in(0,1]$, let $\Om\ge0$ be locally bounded with $\Om\in L^1(P)$, and suppose that there are $\kappa_j\ge0$, $j\ne0$, with
+\begin{equation}\label{eq:A1}
+\Om(y)\ge\Om(x)-\kappa_j(y-x)^\beta\qquad\text{for a.e.\ }(x,y)\text{ with }x<y,\ x\in J_j,\ y\in\hat J_j,
+\end{equation}
+and $S:=\sum_{j\ne0}2^{-|j|}\kappa_j^{1/(1-\beta)}<\infty$ if $\beta<1$, $\sup_j\kappa_j<\infty$ if $\beta=1$. Then $\omega=e^{-\Om}$ is fully admissible. The same holds for the mirror condition \textup(reflect $x\mapsto-x$\textup).
+\end{thmL}
+
+Condition \eqref{eq:A1} bounds only how fast $\Om$ can decrease to the right, also across the right endpoint of each block; $\Om$ may jump up. The class strictly contains $V_\beta$, but a one-sided envelope reduces Theorem~\ref{thmB} to Theorem BM1 for $\beta=1$ and to Vasilyev's theorem for $\beta<1$ (Remark~\ref{rem:known}), so it is known in substance. The condition across the block endpoint cannot be dropped (Remark~\ref{rem:endpoint}).
+
+The last two results were checked by one verification pass only. Theorem~\ref{thm:quant} is a quantized admissibility test, known as a corollary of the Baranov--Havin criterion \cite[Theorems~1.2 and~1.4]{BaHa06}: it suffices that $h\Om_1-g\in\pi\Z$ a.e.\ for a Lipschitz $g$ with $\|g'\|_\infty<\pi\sigma$; a jump of $h\Om_1$ by $N\pi$ corresponds to a singularity $N\log(1/|x-x_0|)$ of $\Om_1$, that is, to a real zero of order $N$. Fix $\chi\in C_c^\infty(\R)$ with $0\le\chi\le1$, $\chi=1$ on $[-1,1]$, $\operatorname{supp}\chi\subset[-2,2]$, and put $\Phi(s)=\chi(s)\log(4/|s|)$.
+
+\begin{thmL}{C}\label{thmC}
+\onepass\ Let $\Om\ge0$ be measurable with
+\[
+\Om\le C+\Om_a+\sum_n\min\Big\{H_n,\ \theta_n\log_+\frac{\ell_n}{|x-x_n|}\Big\},
+\]
+where $C\ge0$, $\Om_a$ is a finite sum of functions satisfying the hypotheses of Theorem~\ref{thmB} or of its mirror version \textup(with any $\beta$'s\textup), $H_n<\infty$, $\theta_n>0$, $0<\ell_n\le(1+|x_n|)/4$, $\{x_n\}$ has no finite accumulation point, and, with $N_n=\lceil\theta_n\rceil$,
+\begin{equation}\label{eq:D12}
+\textup{(D1)}\ \ \sum_n\frac{N_n\ell_n}{1+x_n^2}<\infty,\qquad \textup{(D2)}\ \ D(n_0):=\sup_{x\in\R}\sum_{n>n_0}\frac{N_n}{\ell_n}\min\Big\{1,\frac{\ell_n^2}{(x-x_n)^2}\Big\}\to0\ \ (n_0\to\infty).
+\end{equation}
+Then $e^{-\Om}$ and, for every $\eps>0$, $e^{-P_\eps*\Om}$ are fully admissible. The weight of Theorem~\ref{thmA} satisfies these hypotheses.
+\end{thmL}
+
+So the quantized test reaches finite-energy weights that no majorant with $(h\Om_1)'$ bounded above can reach. The resulting majorants are $\Om_1=B+\Om_1^a+\sum_nN_n\Phi((\cdot-x_n)/\ell_n)$, and (D2) is a real-variable form of the fact that the zeros of a function of exponential type $\sigma$ have density $O(\sigma)$. In \S\ref{sec:open} we formulate the missing lemma (QN): a real-variable construction, for every finite-energy $\Om$, of a majorant of $\Om_\eps-C$ of this quantized type. By the Baranov--Havin criterion (QN) is equivalent to the case $p=\infty$ of the energy theorem, and by Theorem~\ref{thmA} its integer part cannot be dropped. A natural local version fails:
+
+\begin{propL}{D}\label{propD}
+\onepass\ There is no absolute constant $A_1$ such that every $f=P_\eps*v$, $v\ge0$, with $\esssup_If\le\delta|I|$ on an interval $I$, $\eps\le|I|$, can be covered on $I$ by a cap $\Lambda\ge0$ with $\|(h\Lambda)'\|_\infty\le A_1\delta$ and integer logarithmic pieces of drift at most $A_1\delta$, at cost at most $A_1(\int_{2I}f+\delta^{-1}E_{2I}(f)+|I|)$ \textup(precise statement in Proposition~\textup{\ref{prop:F}}\textup). Any such local constant must grow at least like $(\log(1/(\delta\eps)))^{1/3}$.
+\end{propL}
+
+\subsection{Credits, novelty and verification}\label{sec:credits}
+The two-step method, the admissibility test, Nazarov's majorant theorem, the cell construction behind Lemma~\ref{lem:local} and the one-sided refinement of the test are due to Mashreghi, Nazarov and Havin \cite{MNH}; the classes $V_\beta$, the corresponding global and local majorant lemmas and the Hadamard--Landau estimate on maximal essential cells are due to Vasilyev \cite{Va24}. The quantized test (Theorem~\ref{thm:quant}) is an immediate corollary of Theorems~1.2 and~1.4 of Baranov and Havin \cite{BaHa06} (see also \cite[\S3.5.4]{MNH}, \cite{HM03a,HM03b} and, for arguments of outer functions, \cite{MP07}); the self-contained proof given here modifies \cite[\S\S1.10--1.13]{MNH}. Theorem~\ref{thm:R}, which relates (QN) to the energy theorem, is a restatement of \cite[Theorem~1.2]{BaHa06}.
+
+\emph{Novelty.} Theorem~\ref{thmA} is new as far as we can tell. The closest known obstruction, due to Belov and Havin \cite{BeHa04} and described in \cite[\S1.18]{MNH}, is of a different kind: a Lipschitz $\Om\in L^1(P)$ such that $h\Om_1$ is not uniformly continuous for any $\Om_1$ with $\|\Om_1-\Om\|_\infty<\infty$; it concerns bounded perturbations of a weight to which Theorem BM1 applies, while Theorem~\ref{thmA} concerns one-sided majorants of a finite-energy weight. Theorem~\ref{thmB} is known in substance. Theorem~\ref{thmC} is new as far as we can tell, but modest: once the majorant is built, the method is that of \cite{BaHa06} and \cite[\S3.5.4]{MNH}, the construction of the majorant is simple, and the conclusion is of classical type (for $\omega_\eps$ of the weight of Theorem~\ref{thmA} it is covered by the energy theorem). Proposition~\ref{propD} is new but of internal interest: it refutes a local conjecture of the original write-up. The novelty searches covered arXiv and web searches for real-variable proofs of the energy theorem, one-sided Lipschitz or H\"older majorant conditions and quantized congruences; the $40$ works citing \cite{MNH} and the $4$ works citing \cite{Va24} in a public bibliographic index (titles and abstracts); the lecture notes \cite{Li26}; and \cite{BaHa06}. Related works found, none of which contains a result of the type of Theorems~\ref{thmA}, \ref{thmB}, \ref{thmC} or Proposition~\ref{propD}, are \cite{MP07,BeHa04,KK24}, a 2026 preprint on radial Beurling--Malliavin multipliers in $\R^d$, and Vasilyev's multidimensional papers. The survey \cite{BeHa15} and the papers \cite{HM03a,HM03b} were not checked against their full text.
+
+\emph{Verification.} The results come from one write-up and were checked in two independent ways before this paper was written. A \emph{hostile audit} re-derived every proof line by line, checked the cited statements against \cite{MNH}, \cite{Va24} and \cite{BaHa06}, and reran the numerical checks; it found nothing invalid and required the following minor changes, all incorporated here: Theorem~\ref{thmB} is presented as known in substance (Remark~\ref{rem:known}); the quantized test is credited to \cite{BaHa06}, and Theorem~\ref{thm:R}(ii) is proved from \cite[Theorem~1.2]{BaHa06}, which removes a caveat of the write-up about the boundedness of a multiplier; an example in the original discussion of the missing lemma was wrong and is replaced by the audit's corrected example (Remark~\ref{rem:growth}); ``$(h\Om_1)'$ bounded above'' is always read as ``$h\Om_1$ Lipschitz with $(h\Om_1)'\le C_1$'' (the more general reading is Remark~\ref{rem:Ngeneral}); the neighbour count in Lemma~\ref{lem:local} is at most $11$, the cell system there is finite, Lemma~\ref{lem:cost} needs $\eta\le6A_0$ and a limiting argument, and Theorem~\ref{thmC} needs $C\ge0$. A \emph{blind reconstruction}, given only the hypotheses and the claimed conclusions of Theorems~\ref{thmA} and~\ref{thmB}, reproved both independently, with its own examples for Theorem~\ref{thmA} (Remark~\ref{rem:blindex}), a more general Poisson bound (Remark~\ref{rem:Ngeneral}) and a different proof of Theorem~\ref{thmB} by a one-sided envelope (Remark~\ref{rem:known}). It also found that the one-sided condition as first posed to it, inside each half-open block only, does not suffice (Remark~\ref{rem:endpoint}); with the condition extended across one block endpoint, which is exactly \eqref{eq:A1}, it reproved the statement. Theorems~\ref{thmA} and~\ref{thmB} are therefore verified by both passes (for Theorem~\ref{thmA}, the blind reconstruction proved the existence of such weights with its own examples, and the particular weight of Theorem~\ref{thmA} was checked by the hostile audit); the proofs written here are those of the original write-up, with the fixes above, and were checked line by line by the hostile audit. Statements and arguments marked \onepass\ were checked by one verification pass only (the hostile audit, unless said otherwise); those marked \newinpaper\ were written for this paper and checked by neither pass; \numerical\ marks numerical evidence, which is never used in a proof, and \failed\ marks a route that failed. The standard facts of \S\ref{sec:prelim} are not marked.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects standard facts. Section~\ref{sec:lemmaN} proves the Poisson bound and the cost of a spike, and Section~\ref{sec:thmA} proves Theorem~\ref{thmA}. Section~\ref{sec:oneside} proves Theorem~\ref{thmB}. Section~\ref{sec:quant} treats the quantized test and proves Theorem~\ref{thmC}. Section~\ref{sec:open} states the missing lemma, proves Proposition~\ref{propD} and lists open problems, and Section~\ref{sec:code} describes the computations.
+
+\section{Preliminaries}\label{sec:prelim}
+Throughout, $L^1(P)=L^1(\R,dP)$, $P_y(s)=\frac{y}{\pi(s^2+y^2)}$ and $Q_y(s)=\frac{s}{\pi(s^2+y^2)}$. For $F\in L^1(P)$ and $z=x+iy$, $y>0$, put
+\[
+u(x,y)=P_y*F(x),\qquad v(x,y)=\frac1\pi\int_\R F(t)\Big(\frac{x-t}{(x-t)^2+y^2}+\frac t{1+t^2}\Big)dt .
+\]
+Since $P_y(x-t)+iQ_y(x-t)=\frac{i}{\pi}\frac1{z-t}$ and $\frac1{z-t}+\frac t{1+t^2}=O\big(\frac1{1+t^2}\big)$ for fixed $z$, the function $u+iv$ is analytic in $\C_+$ (it equals $\frac i\pi\int F(t)(\frac1{z-t}+\frac t{1+t^2})dt$), so the Cauchy--Riemann equations give $\partial_yu=-\partial_xv$. We use the following standard facts; (F1)--(F3) are transferred from the circle by $x=\tan(\theta/2)$, under which $dP$ becomes normalized arc length, $h$ the circle conjugation, and $v$ the conjugate harmonic function vanishing at $i$ \cite[Chapters~2--4]{Dur70}.
+\begin{itemize}
+\item[(F1)] \emph{Kolmogorov.} $hF$ is finite a.e., $P(|hF|>\lambda)\le K_0\|F\|_{L^1(P)}/\lambda$, and $u(x,y)\to F(x)$ as $y\to0$ at every Lebesgue point of $F$.
+\item[(F2)] \emph{M.~Riesz--Smirnov.} If $F\in L^1(P)$ and $hF\in L^1(P)$, then $v(\cdot,y)=P_y*(hF)$ for every $y>0$.
+\item[(F3)] If $F_M\to F$ in $L^1(P)$, then $hF_M\to hF$ in $P$-measure; hence a subsequence converges a.e.
+\item[(F4)] \emph{Energy.} For $u\in L^2(\R)$ with Fourier transform $\hat u(\xi)=\int u(x)e^{-2\pi ix\xi}dx$, Plancherel and $\int_\R|e^{2\pi ih\xi}-1|^2h^{-2}dh=4\pi^2|\xi|$ give $E(u)=4\pi^2\int|\xi||\hat u(\xi)|^2d\xi$, and the Poisson extension $U=P_y*u$ has Dirichlet integral $\iint_{\C_+}|\nabla U|^2=2\pi\int|\xi||\hat u|^2d\xi$; so $E(u)=2\pi\iint_{\C_+}|\nabla U|^2$. Moreover $E(\lambda u)=\lambda^2E(u)$ and $E(u(\cdot/\lambda))=E(u)$ for $\lambda>0$.
+\item[(F5)] \emph{Disjoint supports.} If $f,g\ge0$ have disjoint supports, then $(f(x)-f(y))(g(x)-g(y))=-f(x)g(y)-f(y)g(x)\le0$, so $E(f+g)\le E(f)+E(g)$; by Fatou's lemma $E(\sum_jf_j)\le\sum_jE(f_j)$ for nonnegative $f_j$ with pairwise disjoint supports.
+\item[(F6)] \emph{Products.} For $f\in L^2$ and a bounded Lipschitz $g$, writing $(fg)(x)-(fg)(y)=g(x)(f(x)-f(y))+f(y)(g(x)-g(y))$ and $\int(g(x)-g(y))^2(x-y)^{-2}dx\le\int\min\{\|g'\|_\infty^2,4\|g\|_\infty^2(x-y)^{-2}\}dx=8\|g\|_\infty\|g'\|_\infty$,
+\[
+E(fg)\le2\|g\|_\infty^2E(f)+16\|g\|_\infty\|g'\|_\infty\int f^2 .
+\]
+\end{itemize}
+We use \cite[Theorem~1]{MNH} in the form: \emph{if $\Om_1\ge0$, $\Om_1\in L^1(P)$, $h\Om_1$ is Lipschitz and $\|(h\Om_1)'\|_\infty<\pi\sigma$, then $e^{-\Om_1}$ is $\sigma$-admissible.} (The normalization of $h$ in \cite{Va24} differs by the factor $\pi$; we use that of \cite{MNH}.)
+
+\section{The Poisson bound and the cost of a spike}\label{sec:lemmaN}
+
+\begin{lemma}[Lemma N]\label{lem:N}
+Let $\Om_1\in L^1(P)$ be such that $h\Om_1$ is Lipschitz and $(h\Om_1)'\le C_1$ a.e. Then for every Lebesgue point $x$ of $\Om_1$ and every $y>0$,
+\[
+\Om_1(x)\le P_y*\Om_1(x)+C_1y .
+\]
+If moreover $\|(h\Om_1)'\|_\infty\le C_2$, then $|P_y*\Om_1(x)-\Om_1(x)|\le C_2y$ at every Lebesgue point $x$.
+\end{lemma}
+
+\begin{proof}
+Let $u,v$ be as in \S\ref{sec:prelim} with $F=\Om_1$. Fix $c>0$ and put $\Delta_c=\Om_1(\cdot+c)-\Om_1\in L^1(P)$. The substitution $r=t+c$ gives
+\[
+h(\Om_1(\cdot+c))=(h\Om_1)(\cdot+c)-k_c,\qquad \frac1\pi\int\Om_1(t+c)\Big(\frac{x-t}{(x-t)^2+y^2}+\frac t{1+t^2}\Big)dt=v(x+c,y)-k_c,
+\]
+with the same finite constant $k_c=\frac1\pi\int\Om_1(r)\big(\frac r{1+r^2}-\frac{r-c}{1+(r-c)^2}\big)dr$ (the bracket is $O((1+r^2)^{-1})$). So $h\Delta_c=D_c-k_c$ with $D_c=h\Om_1(\cdot+c)-h\Om_1$, and $|D_c|\le c\,\Lip(h\Om_1)$; in particular $h\Delta_c\in L^\infty\subset L^1(P)$. By (F2) applied to $\Delta_c$,
+\[
+v(x+c,y)-v(x,y)-k_c=P_y*(D_c-k_c)(x)=P_y*D_c(x)-k_c .
+\]
+Since $D_c\le C_1c$ a.e.\ and $P_y$ is a probability density, $v(x+c,y)-v(x,y)\le C_1c$ for all $c>0$, so $\partial_xv\le C_1$ in $\C_+$. By the Cauchy--Riemann equations $\partial_yu=-\partial_xv\ge-C_1$, hence $u(x,s)\le u(x,y)+C_1(y-s)$ for $0<s<y$. Letting $s\to0$ at a Lebesgue point and using (F1) gives the first claim. If $|(h\Om_1)'|\le C_2$, then $|D_c|\le C_2c$, so $|\partial_xv|\le C_2$ and $|\partial_yu|\le C_2$, which gives the second claim in the same way.
+\end{proof}
+
+\begin{remark}[a more general hypothesis]\label{rem:Ngeneral}
+\onepass\ (blind reconstruction only.) The conclusion holds if only $h\Om_1-C_1x$ is a.e.\ equal to a nonincreasing function, which covers every reading of ``$(h\Om_1)'\le C_1$'' (Lipschitz, locally absolutely continuous, or in the sense of distributions). The proof is the same once $D_c\in L^1(P)$ is known: writing $g=m+C_1x$ with $m$ nonincreasing, Kolmogorov's inequality (F1) and the monotonicity give $|g(x)|\le A(1+|x|)$, and then $0\le m-m(\cdot+c)$ has bounded integrals against $dP$ over $[-R,R]$, uniformly in $R$. Numerically, $f\le P_y*f+y\max(hf)'$ holds on random sums of positive bumps \numerical\ (\S\ref{sec:code}). Consequently Theorem~\ref{thmA} and Proposition~\ref{prop:cost} hold with ``$h\Om_1$ Lipschitz with $(h\Om_1)'\le C_1$'' replaced by ``$h\Om_1-C_1x$ a.e.\ nonincreasing''.
+\end{remark}
+
+\begin{proposition}[the cost of spikes]\label{prop:cost}
+Let $\Om\ge0$ be measurable. Suppose that for every $j\ge j_0$ there are $a_j\in[2^j,2^{j+1}]$, a number $H_j>0$ and a set $T_j\subset[a_j-1,a_j+1]$ of positive measure such that $\Om\ge H_j$ a.e.\ on $T_j$, and that $\sum_jH_j^24^{-j}=\infty$. Then there are no $C_0,C_1<\infty$ and $\Om_1\in L^1(P)$ with $\Om_1\ge\Om-C_0$ a.e.\ such that $h\Om_1$ is Lipschitz and $(h\Om_1)'\le C_1$ a.e.
+\end{proposition}
+
+\begin{proof}
+Suppose $\Om_1$ exists. Then $\Om_2:=\Om_1+C_0\ge\Om\ge0$ a.e., $\Om_2\in L^1(P)$ and $h\Om_2=h\Om_1$, so Lemma~\ref{lem:N} applies to $\Om_2$; we may assume $C_1\ge1$ and $j_0\ge4$. For $j\ge j_0$ choose a Lebesgue point $\xi_j\in T_j$ of $\Om_2$ with $\Om_2(\xi_j)\ge H_j$, and put $y_j=H_j/(2C_1)$. By Lemma~\ref{lem:N}, $P_{y_j}*\Om_2(\xi_j)\ge H_j/2$. Let $N_j=[a_j-2^{j-3},a_j+2^{j-3}]$ and $T'_j=\int_{\R\setminus N_j}\Om_2(t)(t-\xi_j)^{-2}dt$.
+
+\emph{Far part.} For $t\notin N_j$ we have $|t-\xi_j|\ge2^{j-3}-1\ge2^{j-4}$. If $|t|\le2^{j+3}$, then $1+t^2\le2\cdot4^{j+3}$ and $(t-\xi_j)^{-2}\le4^{4-j}\le2\cdot4^7(1+t^2)^{-1}$; if $|t|>2^{j+3}$, then $|\xi_j|\le2^{j+2}\le|t|/2$ and $(t-\xi_j)^{-2}\le4t^{-2}\le8(1+t^2)^{-1}$. Since moreover $(t-\xi_j)^{-2}\to0$ pointwise as $j\to\infty$ and $\Om_2\in L^1(P)$, dominated convergence gives $T'_j\to0$. As $P_y(s)\le y/(\pi s^2)$, the part of $P_{y_j}*\Om_2(\xi_j)$ coming from $\R\setminus N_j$ is at most $y_jT'_j/\pi=H_jT'_j/(2\pi C_1)\le H_j/4$ as soon as $T'_j\le\pi C_1/2$, that is, for $j\ge j_1$.
+
+\emph{Near part.} For $j\ge j_1$ the part coming from $N_j$ is therefore at least $H_j/4$, and since $P_{y}\le1/(\pi y)$,
+\[
+\int_{N_j}\Om_2\ \ge\ \frac{\pi y_jH_j}4=\frac{\pi H_j^2}{8C_1}.
+\]
+On $N_j\subset[\frac78 2^j,\frac{17}8 2^j]$ we have $1+t^2\le5\cdot4^j$, so $\int_{N_j}\Om_2\dd P\ge H_j^24^{-j}/(40C_1)$. A point of $\R$ lies in at most two of the intervals $N_j$, because $\frac{17}8 2^j<\frac78 2^{j+2}$. Hence $\sum_{j\ge j_1}H_j^24^{-j}\le80C_1\|\Om_2\|_{L^1(P)}<\infty$, a contradiction.
+\end{proof}
+
+The write-up gives this proof for the weight of Theorem~\ref{thmA} only, where $a_j=x_j$ and the $N_j$ are pairwise disjoint, with other constants; the general positions $a_j$ and the constants above are \newinpaper. The blind reconstruction proved the case $a_j=2^j$ independently, with a different estimate of the far part.
+
+\begin{remark}[$L^p$ version]\label{rem:Lp}
+\onepass\ The same proof shows that there is no $\Om_1\in L^1(P)$ with $h\Om_1$ Lipschitz, $(h\Om_1)'\le C_1$, and $e^{\Om-\Om_1}\in L^p(dx)$ for some $p<\infty$, under the hypotheses of Proposition~\ref{prop:cost} with $T_j=[a_j-1,a_j+1]$ and $H_j\ge2$: the set of $x\in T_j$ with $\Om_1(x)<\Om(x)-1$ has measure at most $e^{-p}\int_{T_j}e^{p(\Om-\Om_1)}\to0$, so $\xi_j$ can be chosen with $\Om_1(\xi_j)\ge H_j-1\ge H_j/2$, and the rest of the proof is unchanged. So the natural $L^p$ analogue of step~(S1) fails for the weight of Theorem~\ref{thmA} as well.
+\end{remark}
+
+\section{The logarithmic spike train: proof of Theorem~\ref{thmA}}\label{sec:thmA}
+For $L>0$ let $\psi_L(x)=\min\{1,L^{-1}\log_+(1/|x|)\}$, $x\in\R$. It equals $1$ for $|x|\le e^{-L}$, equals $L^{-1}\log(1/|x|)$ for $e^{-L}\le|x|\le1$, and vanishes for $|x|\ge1$; it is Lipschitz.
+
+\begin{lemma}\label{lem:energy}
+$E(\psi_L)\le2\pi^2/L$, $\int\psi_L\le2/L$ and $\int\psi_L^2\le4/L^2$.
+\end{lemma}
+
+\begin{proof}
+By (F4), $E(\psi_L)=2\pi D(U)$, where $U$ is the Poisson extension of $\psi_L$ and $D$ denotes the Dirichlet integral over $\C_+$. By Dirichlet's principle, $D(U)\le D(V)$ for the radial extension $V(z)=\psi_L(|z|)$, which has the same boundary values, compact support and $D(V)=\frac12\cdot2\pi\int_{e^{-L}}^1(Lr)^{-2}r\dd r=\pi/L$. (Dirichlet integrals are used here only to verify a property of an example.) The other two bounds follow from $\psi_L\le L^{-1}\log_+(1/|x|)$, $\int_0^1\log(1/r)\dd r=1$ and $\int_0^1\log^2(1/r)\dd r=2$.
+\end{proof}
+
+Numerically $E(\psi_L)L/(2\pi^2)=0.447,0.628,0.790,0.893$ for $L=1,2,4,8$, so the bound is asymptotically sharp \numerical\ (\S\ref{sec:code}). The blind reconstruction proved $E(\min\{L,\log_+(1/|x|)\})\le C_0L$ directly, without Dirichlet's principle \onepass.
+
+\begin{proof}[Proof of Theorem~\ref{thmA}]
+Write $X_j=2^j$, $h_j=H_j/X_j=j^{-1/2}$, $L_j=j/4$ and $\Om_j(x)=H_j\psi_{L_j}((x-x_j)/\ell_j)$, so that $\Om=\sum_{j\ge4}\Om_j$. The support of $\Om_j$ is $[x_j-\ell_j,x_j+\ell_j]=[\frac54X_j,\frac74X_j]\subset J_j$, so the supports are pairwise disjoint and the sum is locally finite; hence $\Om$ is continuous and vanishes on $(-\infty,20]$. Moreover $\Om_j=H_j$ on $|x-x_j|\le r_j:=\ell_je^{-L_j}=2^{j-2}e^{-j/4}\ge2^{0.63j-2}$, so $r_j\to\infty$.
+
+\emph{Logarithmic integral.} By Lemma~\ref{lem:energy}, $\int\Om_j\le2H_j\ell_j/L_j$, and $1+x^2\ge\frac{25}{16}X_j^2$ on the support, so $\int\Om_j\dd P\le\frac{32}{25\pi}\frac{H_j\ell_j}{L_jX_j^2}\le\frac{h_j}{L_j}=4j^{-3/2}$, which is summable.
+
+\emph{Energy.} Fix $\chi_0\in C_c^\infty(\R)$ with $0\le\chi_0\le1$, $\chi_0=1$ on $[-\frac14,\frac14]$ and $\operatorname{supp}\chi_0\subset[-\frac12,\frac12]$, and let $g_j(x)=\chi_0((x-x_j)/X_j)/x$. Then $g_j=1/x$ on $\operatorname{supp}\Om_j$, $\operatorname{supp}g_j\subset[X_j,2X_j]$, $\|g_j\|_\infty\le X_j^{-1}$ and $\|g_j'\|_\infty\le(1+\|\chi_0'\|_\infty)X_j^{-2}$. By (F4) and Lemma~\ref{lem:energy}, $E(\Om_j)=H_j^2E(\psi_{L_j})\le2\pi^2H_j^2/L_j$, and $\int\Om_j^2\le4\ell_jH_j^2/L_j^2$. By (F6), since $\Om_j/x=\Om_jg_j$ and $4\ell_j=X_j$,
+\[
+E(\Om_j/x)\le\frac{4\pi^2H_j^2}{L_jX_j^2}+16(1+\|\chi_0'\|_\infty)\frac{4\ell_jH_j^2}{L_j^2X_j^3}=4\pi^2\frac{h_j^2}{L_j}+16(1+\|\chi_0'\|_\infty)\frac{h_j^2}{L_j^2}=O(j^{-2}).
+\]
+The functions $\Om_j/x$ are nonnegative with disjoint supports, so $E(\Om/x)\le\sum_jE(\Om_j/x)<\infty$ by (F5).
+
+\emph{No majorant.} Let $\eps>0$ and $|x-x_j|\le1$. Then $\Om\ge H_j$ on $[x-(r_j-1),x+(r_j-1)]$, so
+\[
+\Om_\eps(x)\ge H_j\int_{|s|\le r_j-1}P_\eps(s)\dd s=\frac{2H_j}\pi\arctan\frac{r_j-1}\eps\ge\frac{H_j}2\qquad\text{once }r_j-1\ge\eps .
+\]
+So for $j$ large, $\Om_\eps\ge H_j/2$ on $T_j=[x_j-1,x_j+1]$, while $\sum_j(H_j/2)^24^{-j}=\frac14\sum_jj^{-1}=\infty$. Proposition~\ref{prop:cost} applied to $\Om_\eps$ (with $a_j=x_j$) gives the claim. For $\eps=0$ use $\Om=H_j$ on $T_j$. The verification passes checked this step for $0<\eps\le1$; the extension to all $\eps>0$ is the displayed inequality \newinpaper.
+\end{proof}
+
+\begin{remark}[Nazarov cost]\label{rem:Ncost}
+In the language of \S\ref{sec:oneside}, $N_\delta(\Om)=N_\delta(\Om_\eps)=\infty$ for every $\delta$: for large $j$ every dyadic cell of $J_j$ containing $x_j$ and of length at most $H_j/\delta$ is $\delta$-essential, so the maximal essential cell containing $x_j$ has length at least $H_j/(2\delta)$ and contributes at least $h_j^2/(4\delta)$, and $\sum_jh_j^2=\infty$. Theorem~\ref{thmA} shows that this is not a defect of Nazarov's caps: no majorant usable in (S2) exists.
+\end{remark}
+
+\begin{remark}[the examples of the blind reconstruction]\label{rem:blindex}
+\onepass\ (blind reconstruction only.) The spikes may be much thinner. For $\Om^\natural=\sum_{j\ge3}2^j\min\{1,j^{-2}\log_+(1/|x-2^j|)\}$ one has $L(\Om^\natural)<\infty$, $E(\Om^\natural/x)<\infty$ (by $E(\min\{L,\log_+(1/|x|)\})\le C_0L$) and $\Om^\natural=2^j$ on $|x-2^j|\le e^{-j^2}$, so Proposition~\ref{prop:cost} with $H_j=2^j$ excludes majorants of $\Om^\natural-C$; this is the example recorded in the problem collection. For the regularizations, $\Om^\sharp=\sum_jH_j\min\{1,L_j^{-1}\log_+(r_j/|x-2^j|)\}$ with $H_j=2^j/\log j$, $r_j=2^j/j^2$, $L_j=\log r_j$ has finite logarithmic integral and energy, and $P_\eps*\Om^\sharp\ge c(\eps)H_j$ on $[2^j-\frac12,2^j+\frac12]$ with $c(\eps)=\frac2\pi\arctan\frac1{2\eps}$, while $\sum_jH_j^24^{-j}=\sum_j(\log j)^{-2}=\infty$.
+\end{remark}
+
+\emph{Interpretation.} The only obstruction is the logarithmic profile. A cap of height $H$ costs $\approx H^2/\delta$ in Nazarov's construction, and by Proposition~\ref{prop:cost} every majorant with $(h\Om_1)'\le C_1$ pays $\gtrsim H^2/C_1$; a logarithmic spike of height $H$ spread over $L$ scales has energy $\approx H^2/L$ and area $\approx H\ell/L$. By the Cauchy--Schwarz inequality $(\sum_{\text{scales}}\mathrm{osc})^2\le(\#\text{scales})\sum\mathrm{osc}^2$, so a loss of this logarithmic kind is the only way in which finite energy can defeat the cap construction (heuristic).
+
+\section{The one-sided class: proof of Theorem~\ref{thmB}}\label{sec:oneside}
+Vasilyev's class $V_\beta$, $\beta\in(0,1)$, consists of the absolutely continuous $\Om$ that are $\beta$-H\"older on each $J_j$ with constant $\kappa_j$, where $\sum_j2^{-|j|}\kappa_j^{1/(1-\beta)}<\infty$, and $V_1=\Lip(\R)$; Vasilyev proved that $\omega$ is fully admissible if $\Om\in L^1(P)\cap V_\beta$ \cite[Theorem~1]{Va24} (numbering of the arXiv version). A continuous function that is $\beta$-H\"older on $J_j$ and on $J_j^+$ with constants $\kappa_j,\kappa_{j^+}$ satisfies \eqref{eq:A1} with $2^{1-\beta}\max(\kappa_j,\kappa_{j^+})$, by concavity of $t\mapsto t^\beta$, so $V_\beta$ is contained in the class of Theorem~\ref{thmB}.
+
+\subsection{Cells and caps}
+Let $I$ be a bounded interval, $\delta\in(0,1]$ and $f\ge0$ measurable on $I$. The dyadic cells of $I$ are the intervals obtained from $I$ by repeated halving. A cell $a$ is \emph{$\delta$-essential} if $\esssup_af\ge\delta|a|/2$, and $A_M=A_M(f,I,\delta)$ denotes the set of maximal $\delta$-essential cells; they are pairwise disjoint.
+
+\begin{lemma}[local majorant without regularity]\label{lem:local}
+There is an absolute constant $A_0\ge1$ with the following property. If $\esssup_If\le\delta|I|$, there is $F\in C^\infty(\R)$, $F\ge0$, such that \textup{(1)} $F=0$ off $\frac32I$; \textup{(2)} $F\ge f$ a.e.\ on $I$; \textup{(3)} $\|(HF)'\|_\infty\le A_0\delta$; \textup{(4)} $\int F\le A_0\delta\sum_{c\in A_M}|c|^2\le4A_0\delta^{-1}\sum_{c\in A_M}(\esssup_cf)^2$.
+\end{lemma}
+
+\begin{proof}
+This is the construction of \cite[\S\S2.6--2.7]{MNH} and \cite[Lemma~2]{Va24}, stopped before regularity of $f$ is used; we indicate why no step uses it. If $A_M=\emptyset$, then $f<\delta|a|/2$ a.e.\ on every cell, so $f=0$ a.e.\ and $F=0$ works.
+
+(a) \emph{Tails.} For a cell $a=[a^-,a^+)$ let $s_p=\sum_{q=1}^p(3/2)^q$; let $t_0(a)=\{a\}$, and for $p\ge1$ let $t_p(a)$ consist of the $2\cdot3^p$ cells of length $2^{-p}|a|$ filling $[a^++|a|s_{p-1},a^++|a|s_p)$ and $(a^--|a|s_p,a^--|a|s_{p-1}]$; the endpoints are multiples of $2^{-p}|a|$ away from $a^\pm$, so these are cells of the dyadic grid of $I$ continued periodically, and $t(a)=\bigcup_pt_p(a)$ covers $\R$. Let $B=\bigcup_{a\in A_M}t(a)$ and let $\tau$ be the set of maximal elements of $B$ contained in $I$. This uses only the family $A_M$. The cells of $\tau$ cover $I$, and $\tau$ is finite: fixing $a_0\in A_M$, every $x\in I$ lies in a cell of $t(a_0)$ of length at least $2^{-p_0}|a_0|$, with $p_0$ depending only on $|I|/|a_0|$.
+
+(b) \emph{Heights.} Every $c\in\tau$ satisfies $\esssup_cf\le\delta|c|$: for $c=I$ this is the hypothesis; otherwise, if $\esssup_cf>\delta|c|$, the parent $c^\sharp\subseteq I$ has $\esssup_{c^\sharp}f>\delta|c^\sharp|/2$, so $c^\sharp$ is essential, is contained in some $a\in A_M\subset B$, and $c$ is not maximal in $B$.
+
+(c) \emph{Geometry} \cite[Lemma~3]{Va24}, proved in \cite[\S2.6.6]{MNH} from the tail structure and maximality in $B$ only. Let $N(a)=\{b\in\tau:d(a,b)\le2|a|,\ \frac12\le|a|/|b|\le2\}$. If $a\in\tau$ and $b\in\tau\setminus N(a)$, then $d(2a,2b)\ge|a|/2$ when $|b|\le2|a|$, and $d(2a,2b)\ge2\cdot3^{k-2}|a|$ when $|b|=2^k|a|$, $k\ge2$; and $\#N(a)\le11$. (The sources state $\#N(a)\le9$; with the closed condition $d(a,b)\le2|a|$ five cells of length $|a|/2$ fit on one side. Only finiteness matters.)
+
+(d) \emph{Caps.} Fix $\varphi\in C^\infty$, $0\le\varphi\le1$, $\varphi=1$ on $[-\frac12,\frac12]$, $\varphi=0$ off $[-\frac34,\frac34]$, put $\varphi_a(x)=\delta|a|\varphi((x-c_a)/|a|)$ with $c_a$ the centre of $a$, and $F=\sum_{a\in\tau}\varphi_a$. Item (1) is clear, and item (2) follows from (b): for $x\in a\in\tau$, $F(x)\ge\delta|a|\ge f(x)$ a.e. For (3), $(H\varphi_b)'(x)=\delta(H\varphi)'((x-c_b)/|b|)$, so each term is at most $\|(H\varphi)'\|_\infty\delta$; the sums over $b\in N(a)$, over the smaller and over the larger cells outside $N(a)$ are bounded by an absolute constant times $\delta$ as in \cite[\S2.6.8]{MNH} and \cite[p.~10]{Va24}, using only (c), $\int\varphi_b\le\frac32\delta|b|^2$ and $|(H\varphi_b)'(x)|\le\frac1\pi\int\varphi_b(t)(t-x)^{-2}dt$ off $\operatorname{supp}\varphi_b$; for $x$ outside $\bigcup_b2b$ one uses the monotonicity argument of \cite[\S2.6.8, first paragraph]{MNH}. For (4), $\int\varphi_b\le\frac32\delta|b|^2$, every cell of $\tau$ belongs to some $t(c)$, $c\in A_M$, and $\sum_{b\in t(c)}|b|^2=|c|^2(1+2\sum_{p\ge1}3^p4^{-p})=7|c|^2$; so $\int F\le\frac{21}2\delta\sum_{c\in A_M}|c|^2$. Finally $\esssup_cf\ge\delta|c|/2$ on $c\in A_M$ gives $\delta|c|^2\le4(\esssup_cf)^2/\delta$.
+\end{proof}
+
+For $\Om\ge0$ and $\delta\in(0,1]$ define the \emph{Nazarov cost}
+\[
+N_\delta(\Om)=\sum_{j\ne0}4^{-|j|}\,\delta\!\!\sum_{c\in A_M(\Om|_{J_j},J_j,\delta)}\!\!|c|^2\ \in[0,\infty].
+\]
+A block that is itself essential contributes exactly $\delta$. For $c\ne J_j$ the parent of $c$ is not essential, so $\esssup_c\Om\in[\delta|c|/2,\delta|c|)$, and $N_\delta(\Om)$ is comparable to $\delta^{-1}\sum_c(\esssup_c\Om/\mathrm{dist}(c,0))^2$: a square sum of the heights of $k=\Om/x$ over maximal essential cells.
+
+\begin{lemma}[the Nazarov cost criterion]\label{lem:cost}
+Let $\Om\ge0$, $\Om\in L^1(P)\cap L^\infty_{\mathrm{loc}}$, with $N_\delta(\Om)<\infty$ for every $\delta\in(0,1]$. Then for every $\eta>0$ there is $\Om_1\in L^1(P)$ with $\Om_1\ge\Om$ a.e., $h\Om_1$ Lipschitz and $\|(h\Om_1)'\|_\infty\le\eta$. Consequently $\omega=e^{-\Om}$ is fully admissible.
+\end{lemma}
+
+\begin{proof}
+We may assume $\eta\le6A_0$. Put $\delta=\eta/(6A_0)\le1$ and $\tau_1=\pi\eta/(32A_0)$. Only finitely many blocks are $\delta$-essential, since each contributes $\delta$ to $N_\delta(\Om)$; choose $N$ such that no $J_j$ with $|j|>N$ is essential and $\sum_{|j|>N}4^{-|j|}A_0\delta\sum_{c\in A_M(\Om|_{J_j})}|c|^2\le\tau_1$. Let $B=\esssup_{[-2^{N+1},2^{N+1}]}\Om<\infty$ and $\Om'=(\Om-B)_+$, which vanishes a.e.\ on $[-2^{N+1},2^{N+1}]$. For $|j|>N$ let $f_j=\Om'|_{J_j}$. Then $\esssup f_j<\delta|J_j|/2$; every essential cell of $f_j$ is essential for $\Om|_{J_j}$ and so lies in some $c\in A_M(\Om|_{J_j})$, and pairwise disjoint cells $c'\subset c$ satisfy $\sum|c'|^2\le|c|\sum|c'|\le|c|^2$. Lemma~\ref{lem:local} gives $F_j$ with $\int F_j\le A_0\delta\sum_{c\in A_M(\Om|_{J_j})}|c|^2$. Put $\Om_1=B+\sum_{|j|>N}F_j$.
+
+Clearly $\Om_1\ge\Om$ a.e. Since $\operatorname{supp}F_j\subset\frac32J_j\subset\{|x|\ge\frac34 2^{|j|}\}$, $\int F_j\dd P\le\frac{16}{9\pi}4^{-|j|}\int F_j$, which is summable, so $\Om_1\in L^1(P)$. Fix $x$. At most three $j$ satisfy $x\in2J_j$, and for them $|(HF_j)'(x)|\le A_0\delta$; for the others $\mathrm{dist}(x,\frac32J_j)\ge|J_j|/4$ and $|(HF_j)'(x)|=\frac1\pi|\int F_j(t)(x-t)^{-2}dt|\le\frac{16}\pi4^{-|j|}\int F_j$. So for every partial sum $S_M=B+\sum_{N<|j|\le M}F_j$, $hS_M$ is Lipschitz with $|(hS_M)'|\le3A_0\delta+\frac{16}\pi\tau_1\le\frac\eta2+\frac\eta{2A_0}\le\eta$. As $M\to\infty$, $S_M\to\Om_1$ in $L^1(P)$ by monotone convergence, so by (F3) $hS_{M}\to h\Om_1$ a.e.\ along a subsequence; the $hS_M$ are $\eta$-Lipschitz and converge at some point, so by the Arzel\`a--Ascoli theorem a further subsequence converges locally uniformly to an $\eta$-Lipschitz function, which equals $h\Om_1$ a.e. Finally \cite[Theorem~1]{MNH}, applied to $\Om_1$ with any $\sigma>\eta/\pi$, shows that $e^{-\Om_1}\le\omega$ is $\sigma$-admissible; $\eta$ is arbitrary.
+\end{proof}
+
+The conclusion of Lemma~\ref{lem:cost} is additive: if $\Om=\Om_a+\Om_b$ and both terms have majorants with $\|(h\Om_1)'\|_\infty\le\eta/2$, their sum is a majorant of $\Om$ with $\|(h\Om_1)'\|_\infty\le\eta$. So finite sums of functions as in Theorem~\ref{thmB} and its mirror version have such majorants for every $\eta>0$.
+
+\subsection{Proof of Theorem~\ref{thmB}}
+By Lemma~\ref{lem:cost} it suffices to show $N_\delta(\Om)<\infty$ for every $\delta\in(0,1]$. Write $\hat a_j=4^{-|j|}\int_{\hat J_j}\Om$. Every point lies in at most two sets $\hat J_j$, and $4^{-|j|}\le64/(1+x^2)$ on $\hat J_j$, so $\sum_j\hat a_j\le128\pi\int\Om\dd P<\infty$; in particular $\hat a_j\to0$. Note that $|J_j^+|\ge|J_j|/2$ for every $j\ne0$.
+
+\emph{Step 1 (finitely many essential blocks).} Let $H=\esssup_{J_j}\Om>0$. By Fubini, for a.e.\ $x_0$ inequality \eqref{eq:A1} holds for a.e.\ $y$; pick such an $x_0\in J_j$ with $\Om(x_0)>3H/4$. Put $\rho=\min\{2^{|j|-1},(H/(4\kappa_j))^{1/\beta}\}$. Then $[x_0,x_0+\rho]\subset\hat J_j$ and $\Om\ge\frac34H-\kappa_j\rho^\beta\ge H/2$ a.e.\ on it. If $\rho=2^{|j|-1}$, then $H2^{|j|}/4\le\int_{\hat J_j}\Om$, that is, $H/2^{|j|}\le4\hat a_j$. Otherwise $\frac H2(H/(4\kappa_j))^{1/\beta}\le4^{|j|}\hat a_j$, that is,
+\[
+(H/2^{|j|})^{1+1/\beta}\le2\cdot4^{1/\beta}\big(\kappa_j2^{-|j|(1-\beta)}\big)^{1/\beta}\hat a_j ,
+\]
+and $\kappa_j2^{-|j|(1-\beta)}=(\kappa_j^{1/(1-\beta)}2^{-|j|})^{1-\beta}\le S^{1-\beta}$ if $\beta<1$, $\le\sup\kappa$ if $\beta=1$. Either way $H/2^{|j|}\to0$, so there is $N(\delta)$ such that for $|j|\ge N(\delta)$ the block $J_j$ is not $\delta$-essential and the parent of every $c\in A_M(\Om|_{J_j})$ lies in $J_j$.
+
+\emph{Step 2 (one-sided Hadamard--Landau estimate).} Let $|j|\ge N(\delta)$, $c\in A_M(\Om|_{J_j},J_j,\delta)$ and $H_c=\esssup_c\Om$, so that $\delta|c|/2\le H_c<\delta|c|$. Pick $x_0\in c$ as in Step~1 with $\Om(x_0)>3H_c/4$, put $\rho_c=\min\{|c|/2,(H_c/(4\kappa_j))^{1/\beta}\}$ and $R_c=[x_0,x_0+\rho_c]$. Then $R_c\subset c\cup c^+$, where $c^+=c+|c|$ is a dyadic interval inside $\hat J_j$ (because $|c|\le|J_j|/2\le|J_j^+|$), and $\Om\ge H_c/2$ a.e.\ on $R_c$. If $\rho_c=(H_c/(4\kappa_j))^{1/\beta}$, then $\int_{R_c}\Om\ge\frac{H_c}2(H_c/(4\kappa_j))^{1/\beta}$, so $H_c^{1+\beta}\le8\kappa_j(\int_{R_c}\Om)^\beta$, and with $H_c^{1-\beta}\le(\delta|c|)^{1-\beta}$ we get $H_c^2\le8\kappa_j(\int_{R_c}\Om)^\beta(\delta|c|)^{1-\beta}$. If $\rho_c=|c|/2$, then $\int_{R_c}\Om\ge H_c|c|/4\ge H_c^2/(4\delta)$. Hence
+\begin{equation}\label{eq:A2}
+H_c^2\le4\delta\int_{R_c}\Om+8\kappa_j\Big(\int_{R_c}\Om\Big)^\beta(\delta|c|)^{1-\beta}.
+\end{equation}
+
+\emph{Step 3 (the sets $R_c$ overlap at most twice).} The cells of $A_M$ are pairwise disjoint, so a point lies in at most one $c$. Suppose $y\in(R_{c_1}\setminus c_1)\cap(R_{c_2}\setminus c_2)$ with $c_1\ne c_2$. Then $y\in c_1^+\cap c_2^+$; these are dyadic intervals, so we may assume $c_1^+\subsetneq c_2^+$ (equality would force $c_1=c_2$), whence $|c_1|\le|c_2|/2$. Let $a$ be the right end of $c_2$ and $b$ the right end of $c_1$. Since $R_{c_2}\subset[a-|c_2|,a+|c_2|/2)$, $y<a+|c_2|/2$. If $b=a$ then $c_1\subset c_2$, which is impossible; so $b>a$, and as $a,b$ are multiples of $|c_1|$, $c_1\subset[a,y)\subset R_{c_2}$. Thus $\Om\ge H_{c_2}/2\ge\delta|c_2|/4$ a.e.\ on $c_1$. The dyadic cell $d\supset c_1$ with $|d|=|c_2|/2$ is the left half $[a,a+|c_2|/2)$ of $c_2^+$, and $\esssup_d\Om\ge\delta|c_2|/4=\delta|d|/2$. The block $J_{j_1}\ni c_1$ contains $d$: otherwise $J_{j_1}\subsetneq d$ and $\esssup_{J_{j_1}}\Om\ge\delta|c_2|/4=\delta|d|/2>\delta|J_{j_1}|/2$, so $J_{j_1}$ would be essential, contrary to Step~1. So $d$ is an essential cell of $J_{j_1}$, and maximality of $c_1$ forces $c_1=d$, hence $b=a+|c_2|/2\le y$, a contradiction. So the sets $R_c\setminus c$ are pairwise disjoint, and $\sum_c\int_{R_c}\Om\le2\int_{\hat J_j}\Om$ for the cells $c\subset J_j$.
+
+\emph{Step 4 (summation).} Summing \eqref{eq:A2} over $c\in A_M(\Om|_{J_j})$ and using Step~3 and H\"older's inequality $\sum a_c^\beta b_c^{1-\beta}\le(\sum a_c)^\beta(\sum b_c)^{1-\beta}$ with $\sum_c\delta|c|\le\delta2^{|j|}$,
+\[
+\sum_cH_c^2\le8\delta\int_{\hat J_j}\Om+16\kappa_j\Big(\int_{\hat J_j}\Om\Big)^\beta(\delta2^{|j|})^{1-\beta}.
+\]
+With $\delta|c|^2\le4H_c^2/\delta$ this gives $4^{-|j|}\delta\sum_c|c|^2\le32\hat a_j+64\delta^{-\beta}\kappa_j2^{-|j|(1-\beta)}\hat a_j^\beta$. For $\beta<1$, H\"older's inequality over $j$ gives $\sum_j\kappa_j2^{-|j|(1-\beta)}\hat a_j^\beta\le(\sum_j\hat a_j)^\beta S^{1-\beta}<\infty$; for $\beta=1$ the bound is $(32+64\kappa_j/\delta)\hat a_j$, which is summable. Each of the finitely many blocks with $|j|<N(\delta)$ contributes at most $\delta$. So $N_\delta(\Om)<\infty$. The mirror statement follows by reflection, which preserves $L^1(P)$ and admissibility (through $f\mapsto e^{2\pi i\sigma x}f(-x)$) and maps the blocks to blocks. \qed
+
+\begin{remark}[the endpoint condition]\label{rem:endpoint}
+\onepass\ (blind reconstruction only.) The condition across the block endpoint in \eqref{eq:A1} cannot be dropped. Let $H_j=4^j/j^2$ and $\Om=\sum_{j\ge1}H_j\one_{[2^{j+1}-1,2^{j+1})}$. Then $\Om\ge0$ is locally bounded, $\int\Om\dd P\le\sum_j(\pi j^2)^{-1}<\infty$, and $\Om$ is nondecreasing on each half-open block, so the inequality in \eqref{eq:A1} holds for $x<y$ in the same block with $\kappa_j=0$. But $\omega=e^{-\Om}$ is not $\sigma$-admissible for any $\sigma>0$: if $f\ne0$ has spectrum in $[0,\sigma]$ and $|f|\le\omega$, its entire extension is at most $e^{-H_j}$ on intervals of length $1$ near $2^{j+1}$, and Borichev's lemma, in the form \cite[Lemma~1.1]{BeHa15}, spreads this smallness to intervals of length $\asymp H_j^{\alpha}$, $\alpha=\alpha(\sigma)\in(0,\frac12)$, on which $|f|\le e^{-cH_j}$; the sum of these contributions to $\int\log|f|\dd P$ diverges, which is impossible for a nonzero function of $H^2(\C_+)$. This is the blind reconstruction's example for this side of the condition; for the mirror-image condition it uses spikes at the left ends of the blocks. For continuous $\Om$, or for the condition on closed blocks, the condition across the endpoint is automatic up to a factor $2^{1-\beta}$.
+\end{remark}
+
+\begin{remark}[known in substance]\label{rem:known}
+\onepass\ (Each argument below was given by one pass.) (i) For $\beta=1$ the hostile audit reduced Theorem~\ref{thmB} to Theorem BM1: by Step~1, $\Om(x)=o(|x|)$; the envelope $\Om'(x)=\esssup_t(\Om(t)-\kappa|t-x|)$, $\kappa=\sup_j\kappa_j$, is $\kappa$-Lipschitz and $\Om'\ge\Om$, and if $\Om(t)-\kappa(t-x)>\lambda$ with $x<t\le x+|x|/4$, then $\Om>\lambda$ a.e.\ on $[t,2t-x]$ by \eqref{eq:A1}; a one-dimensional covering lemma then gives $P(\Om'>\lambda+C)\le C'P(\Om>\lambda)$, so $\Om'+C\in L^1(P)$ and BM1 applies. For $\beta<1$ the same envelope, taken blockwise, reduces the theorem to \cite[Theorem~1]{Va24} (sketch). (ii) The blind reconstruction proved the theorem by a one-sided shadow $\tilde\Om(x)=\sup\{\Om(t)-\kappa_j(x-t)^\beta:t\in J_j,\ t\le x\}$ (for the mirror-image condition), which is $\beta$-H\"older with constant $\kappa_j$ on $J_j$ and satisfies $\int_{J_j}\tilde\Om\le12\int_{J_{j-1}\cup J_j}\Om$ by the Vitali covering lemma, followed by Vasilyev's construction, which does not need absolute continuity, and \cite[Theorem~1]{MNH}. (iii) The class is strictly larger than $V_\beta$: the discontinuous $\sum_nT_n$, $T_n(x)=(H_n-(x-x_n))_+\one_{x\ge x_n}$, $x_n=\frac322^n$, $H_n=2^n/n$, satisfies \eqref{eq:A1} with $\beta=1$, $\kappa_j=1$; replacing the vertical rise by a ramp of width $H_ne^{-\sqrt n}$ gives a continuous example of finite energy outside $\Lip(\R)\cup\bigcup_\beta V_\beta$. Both are dominated by $L^1(P)$ sums of $1$-Lipschitz tents, so they are covered by Theorem BM1; up to such envelopes, Theorem~\ref{thmB} certifies no new admissible weights.
+\end{remark}
+
+\section{The quantized test and logarithmic spikes}\label{sec:quant}
+All results of this section were checked by the hostile audit only \onepass.
+
+\begin{theorem}[quantized test]\label{thm:quant}
+\onepass\ Let $\Om_1\ge0$, $\Om_1\in L^1(P)$ and $\sigma>0$, and let $g$ be a Lipschitz function with $\|g'\|_\infty<\pi\sigma$ such that $h\Om_1-g\in\pi\Z$ a.e. Then $e^{-\Om_1}$ is $\sigma$-admissible.
+\end{theorem}
+
+This is \cite[Theorem~1]{MNH} when $g=h\Om_1$. It is a corollary of \cite{BaHa06}: $\phi=2\pi\sigma x+2g$ is increasing and bi-Lipschitz, hence ``mainly increasing'', so \cite[Theorem~1.4]{BaHa06} represents it as $2h(\log m)+2\pi k+\gamma$ with $m\in L^\infty\cap L^2$, $\log m\in L^1(P)$ and $k$ integer-valued, and since $2\pi\sigma x+2h\Om_1\in\phi+2\pi\Z$, the sufficiency part of \cite[Theorem~1.2]{BaHa06} for the inner function $e^{2\pi i\sigma z}$ gives the claim. A direct proof follows \cite[\S\S1.10--1.13]{MNH}.
+
+\begin{proof}
+Run \cite[\S\S1.10--1.13]{MNH} with the phase $\phi:=\pi\sigma x+g$ in place of $\pi\sigma x+h\Om_1$. (a) Put $s=\phi-\pi\lfloor\phi/\pi\rfloor-\pi/2\in[-\pi/2,\pi/2)$, $M=h(s)$ and $m=e^{-M}$. Since $\phi'=\pi\sigma+g'>0$, $\phi$ is Lipschitz and increasing, so $\lfloor\phi/\pi\rfloor$ is nondecreasing and $s$ is a Lipschitz function minus a nondecreasing one. The estimate of \cite[\S1.11]{MNH} uses only these two properties of $s$ and gives $\log m=-M\le c_1+c_2\log(|x|+2)$. (b) The congruence of \cite[\S1.10]{MNH} is needed only modulo $\pi$: by the inversion formula $h(hs)=-s+\mathrm{const}$ for bounded $s$ \cite[\S3.6.2]{MNH}, $-hM=s+\mathrm{const}\equiv\phi\equiv\pi\sigma x+h\Om_1\pmod\pi$ a.e., because $h\Om_1-g\in\pi\Z$; hence $m^2e^{-2\Om_1}e^{2\pi i\sigma x}$ is the boundary function of an outer function. (c) The polynomial correction of \cite[\S1.13]{MNH} replaces $\Om_1$ by $\Om_1+A\log(x^2+k^2)$, for which $\|(h\log(x^2+k^2))'\|_\infty\le\mathrm{Const}/k$ \cite[\S3.6.4]{MNH}; $g$ is replaced by $g+Ah\log(x^2+k^2)$, the congruence is unchanged and $\|g'\|_\infty<\pi\sigma$ persists for large $k$. The end of \cite[\S1.13]{MNH} gives a nonzero $f$ with spectrum in $[0,\sigma]$ and $|f|\le\mathrm{Const}\cdot e^{-\Om_1}$. (The majorant $e^{-\Om_1}$ may vanish on a null set, at the logarithmic singularities; only $\log e^{-\Om_1}\in L^1(P)$ enters.)
+\end{proof}
+
+We use two facts about $\Phi(s)=\chi(s)\log(4/|s|)\ge0$. ($\Phi$1) $h(\log(1/|x|))=\pi\one_{(0,\infty)}+\mathrm{const}$, since $\log z$ has imaginary part $\pi\one_{(-\infty,0)}$ on $\R$ \cite[\S3.6.1]{MNH}. ($\Phi$2) $\Psi:=\Phi-\log(1/|s|)$ is smooth, equal to $\log4$ near $0$, with $\Psi'$ bounded and $\Psi'(s)=1/s$ for $|s|\ge2$; an explicit computation shows that $(h\Psi)'=H(\Psi')$ is bounded and continuous, so $R:=h\Phi-\pi\one_{(0,\infty)}$ is continuous with $|R'(s)|\le C_\Phi\min\{1,s^{-2}\}$ (for $|s|\ge4$, $(h\Phi)'(s)=-\frac1\pi\int\Phi(t)(s-t)^{-2}dt$).
+
+\begin{proof}[Proof of Theorem~\ref{thmC}]
+Write $\Phi_n(x)=\Phi((x-x_n)/\ell_n)$ and $m_n(x)=\min\{1,\ell_n^2/(x-x_n)^2\}$. Since $D(0)\le\sum_{n\le n_0}N_n/\ell_n+D(n_0)<\infty$ and the $n$-th term of $D(0)$ at $x=x_n$ is $N_n/\ell_n\ge1/\ell_n$, we have $\ell_n\ge1/D(0)$ for all $n$. Given $\eta>0$, take $\Om_1^a\ge\Om_a$, $\Om_1^a\ge0$, in $L^1(P)$ with $\|(h\Om_1^a)'\|_\infty\le\eta/2$ (Theorem~\ref{thmB}, Lemma~\ref{lem:cost} and the additivity remark after it), choose $n_0$ with $C_\Phi D(n_0)\le\eta/2$, put $B=C+\sum_{n\le n_0}H_n\ge0$ and
+\[
+\Om_1=B+\Om_1^a+\sum_{n>n_0}N_n\Phi_n\ \ge0 .
+\]
+(a) $\Om_1\ge\Om$: for $|x-x_n|\le\ell_n$, $\chi=1$ and $N_n\Phi_n(x)=N_n\log(4\ell_n/|x-x_n|)\ge\min\{H_n,\theta_n\log_+(\ell_n/|x-x_n|)\}$; for $|x-x_n|>\ell_n$ the $n$-th term of the hypothesis vanishes; the terms $n\le n_0$ are at most $H_n$; and $\Phi\ge0$.
+(b) $\Om_1\in L^1(P)$: on $\operatorname{supp}\Phi_n$, $|x-x_n|\le2\ell_n\le(1+|x_n|)/2$, hence $1+x^2\ge(1+x_n^2)/10$ and $\int\Phi_n\dd P\le\frac{10}\pi\|\Phi\|_1\ell_n/(1+x_n^2)$ with $\|\Phi\|_1\le4(1+\log2)$; sum with (D1).
+(c) The phase. By ($\Phi$1), ($\Phi$2) and the invariance of $H$ under translations and dilations, $h\Phi_n=\pi\,\mathrm{step}_n+R((\cdot-x_n)/\ell_n)+c_n$, where $\mathrm{step}_n=\one_{(x_n,\infty)}$ if $x_n\ge0$ and $\mathrm{step}_n=-\one_{(-\infty,x_n)}$ if $x_n<0$ (both jump by $+1$ at $x_n$ and vanish near $0$), and $c_n$ is a constant. For $S_M=B+\Om_1^a+\sum_{n_0<n\le M}N_n\Phi_n$ put $g_M=hS_M-\pi\sum_{n_0<n\le M}N_n\mathrm{step}_n$. Then $g_M$ is Lipschitz and, using the bound for $\Om_1^a$,
+\[
+|g_M'(x)|\le\frac\eta2+C_\Phi\sum_{n>n_0}\frac{N_n}{\ell_n}m_n(x)\le\frac\eta2+C_\Phi D(n_0)\le\eta,
+\]
+uniformly in $M$. As $M\to\infty$, $S_M\to\Om_1$ in $L^1(P)$, so by (F3) $hS_M\to h\Om_1$ a.e.\ along a subsequence, and the step sums converge pointwise because they are locally finite. So $g_M\to g:=h\Om_1-\pi\sum_{n>n_0}N_n\mathrm{step}_n$ a.e.\ along that subsequence, and by the Arzel\`a--Ascoli theorem $g$ agrees a.e.\ with an $\eta$-Lipschitz function. Hence $h\Om_1-g\in\pi\Z$ a.e.\ with $\|g'\|_\infty\le\eta$.
+(d) By Theorem~\ref{thm:quant} with $\sigma>\eta/\pi$, $e^{-\Om_1}\le e^{-\Om}$ is $\sigma$-admissible; $\eta$ is arbitrary.
+(e) Regularizations. By positivity and monotone convergence, $P_\eps*\Om\le B+P_\eps*\Om_1^a+\sum_{n>n_0}N_nP_\eps*\Phi_n$. Lemma~\ref{lem:N} (two-sided) gives $P_\eps*\Om_1^a\le\Om_1^a+\eta\eps/2$. Write $\Phi_n=\log(\ell_n/|\cdot-x_n|)+\Psi_n$ with $\Psi_n=\Psi((\cdot-x_n)/\ell_n)$. First, $P_\eps*\log(\ell_n/|\cdot-x_n|)(x)=\log(\ell_n/|x-x_n+i\eps|)\le\log(\ell_n/|x-x_n|)$. Second, $\Psi_n\in L^1(P)$, $h\Psi_n$ is Lipschitz with $|(h\Psi_n)'|\le C_\Phi\ell_n^{-1}m_n$, and the proof of Lemma~\ref{lem:N} ($\partial_yP_y*\Psi_n=-P_y*(h\Psi_n)'$) gives $|P_\eps*\Psi_n-\Psi_n|\le\eps\sup_{y\le\eps}P_y*|(h\Psi_n)'|\le\eps C_\Phi\ell_n^{-1}(4+\frac{16}\pi\frac\eps{\ell_n})m_n$, where the last step splits $P_y*m_n(x)$ at $|u|=|x-x_n|/2$ and uses $\int m_n=4\ell_n$. With $\ell_n\ge1/D(0)$, $\sum_{n>n_0}N_n|P_\eps*\Psi_n-\Psi_n|\le\eps C_\Phi(4+6\eps D(0))D(n_0)=:C_2$. Hence $P_\eps*\Om\le\Om_1+\eta\eps/2+C_2$, and Theorem~\ref{thm:quant} applied to $\Om_1+\eta\eps/2+C_2$ (same $h$) shows that $e^{-P_\eps*\Om}$ is $\sigma$-admissible for every $\sigma>\eta/\pi$.
+\end{proof}
+
+\begin{example}[the weight of Theorem~\ref{thmA}]\label{ex:C}
+The weight of Theorem~\ref{thmA} is $\sum_j\min\{H_j,\theta_j\log_+(\ell_j/|x-x_j|)\}$ with $\theta_j=H_j/L_j=4\cdot2^jj^{-3/2}$, $\ell_j=2^{j-2}\le(1+x_j)/4$, $C=0$, $\Om_a=0$, and $N_j\le4\cdot2^jj^{-3/2}+1$. (D1): $N_j\ell_j/(1+x_j^2)\le(4\cdot2^jj^{-3/2}+1)2^{j-2}/(\frac94 4^j)\le j^{-3/2}+2^{-j}$. (D2): $a_j:=N_j/\ell_j\le16j^{-3/2}+4\cdot2^{-j}\to0$; for $x$ given let $x_J$ be the point $x_j$ nearest to $x$; then $m_j(x)\le\frac494^{j-J}$ for $j<J$ and $m_j(x)\le\frac49$ for $j>J$, so $D(j_0)\le2\sup_{j>j_0}a_j+\frac49\sum_{j>j_0}a_j\to0$. So $\omega$ and every $\omega_\eps$ are fully admissible by a real-variable argument, although by Theorem~\ref{thmA} no majorant with $(h\Om_1)'$ bounded above exists. The zeros of the resulting $f$ sit at the centres $x_j$, with multiplicity $\lceil\theta_j\rceil$.
+\end{example}
+
+\section{The missing lemma and open problems}\label{sec:open}
+
+\subsection{The quantized majorant lemma}
+\begin{problem}[Lemma QN]\label{prob:QN}
+Let $\Om\ge0$ with $L(\Om)<\infty$ and $E(\Om/x)<\infty$, and let $\eps>0$. Prove by real-variable means that for every $\eta>0$ there are $C<\infty$, $\Om_1\in L^1(P)$ and a Lipschitz $g$ with $\|g'\|_\infty\le\eta$ such that
+\[
+\Om_1\ge P_\eps*\Om-C\ \text{a.e.}\qquad\text{and}\qquad h\Om_1-g\in\pi\Z\ \text{a.e.}
+\]
+\end{problem}
+
+\begin{theorem}\label{thm:R}
+\onepass\ \textup{(i)} \textup{(QN)} implies that $\omega_\eps$ is fully admissible. \textup{(ii)} Conversely, if $\omega_\eps$ is fully admissible, then \textup{(QN)} holds, even with $g$ linear.
+\end{theorem}
+
+\begin{proof}
+(i) Given $\sigma>0$ take $\eta<\pi\sigma$ and $\Om_1,g,C$ from (QN). Then $\Om_1+C\ge P_\eps*\Om\ge0$ and $h(\Om_1+C)=h\Om_1$, so Theorem~\ref{thm:quant} shows that $e^{-\Om_1-C}\le\omega_\eps$ is $\sigma$-admissible. (ii) By \cite[Theorem~1.2]{BaHa06}, for $\Theta=e^{2\pi i\sigma z}$ (so that the model space is the space of $L^2$ functions with spectrum in $[0,\sigma]$), $\sigma$-admissibility of $\omega_\eps$ is equivalent to $\arg\Theta+2h(P_\eps*\Om)=2h(\log m)+2\pi k+\gamma$ a.e., with $m\in L^\infty$, $m\ge0$, $m\omega_\eps\in L^2$, $\log m\in L^1(P)$, $k$ integer-valued and $\gamma\in\R$; in the proof of necessity in \cite{BaHa06} the inner factor is absorbed by \cite[Theorem~2.1]{BaHa06} without losing the boundedness of $m$. So $h(P_\eps*\Om-\log m)\in-\pi\sigma x+\pi\Z+\gamma/2$, and $\Om_1=P_\eps*\Om-\log m$, $g=-\pi\sigma x+\gamma/2$ satisfy (QN) with $C=\log\|m\|_\infty$ once $\pi\sigma\le\eta$.
+\end{proof}
+
+So (QN) is the Baranov--Havin parametrization of admissibility for $e^{2\pi i\sigma z}$ applied to $\omega_\eps$, with the harmless extra freedom that $g$ is only Lipschitz with small constant; it is a target formulation, not a new result. What is missing is a \emph{real-variable proof} of (QN). By Theorem~\ref{thmA} the integer part cannot be dropped, and Theorem~\ref{thmC} gives a class of finite-energy weights for which (QN) has a real-variable proof. The structured form that the proof of Theorem~\ref{thmC} would turn into (QN) is $P_\eps*\Om\le C+\Lambda+\sum_nN_n\Phi((x-x_n)/\ell_n)$ with $\Lambda\ge0$ in $L^1(P)$, $\|(h\Lambda)'\|_\infty\le\eta/2$, $N_n\in\N$, $\{x_n\}$ locally finite, and (D1), (D2) with $D(0)\le\eta/(2C_\Phi)$. The case $1\le p<\infty$ of the energy theorem was not addressed; by Remark~\ref{rem:Lp} the $L^p$ analogue of step (S1) also fails.
+
+\subsection{A naive local lemma is false}
+Let $E_{2I}(f)=\iint_{2I\times2I}(f(x)-f(y))^2(x-y)^{-2}dx\,dy$. For an interval $I$, $\delta\in(0,1]$ and $K\ge1$, a \emph{$K$-covering} of $f$ on $I$ is a pair $(\Lambda,\{(x_n,\ell_n,N_n)\})$ with $\Lambda\ge0$ supported in $\frac32I$, $\|(h\Lambda)'\|_\infty\le K\delta$, finitely many $x_n\in I$, $\ell_n\le|I|/4$, $N_n\in\N$, drift $\sup_x\sum_n(N_n/\ell_n)\min\{1,\ell_n^2/(x-x_n)^2\}\le K\delta$, and $\Lambda+\sum_nN_n\Phi((\cdot-x_n)/\ell_n)\ge f$ a.e.\ on $I$. Its \emph{cost} is $\int\Lambda+\sum_nN_n\ell_n$.
+
+\begin{proposition}\label{prop:F}
+\onepass\ For every $A_1\ge1$ there are $\delta$, $\eps$, $I$ with $\eps\le|I|$ and $f=P_\eps*v$, $v\ge0$, with $\esssup_If\le\delta|I|$, such that every $A_1$-covering of $f$ on $I$ costs more than $A_1(\int_{2I}f+\delta^{-1}E_{2I}(f)+|I|)$.
+\end{proposition}
+
+\begin{proof}
+Let $c=1/38400$, $K_0=8\pi^2/c$, $\delta\in(0,1]$, $s=1/(100A_1\delta)$, $\theta=\delta s/(K_0A_1)$, $H'=6A_1/c$, $L=H'/\theta$, $\eps=\frac s2e^{-L}$, $I=[0,Ts]$ with $T=\lceil10H'/(\delta s)\rceil$, $y_m=ms$, and
+\[
+v=\sum_{m:\,y_m\in3I}v_m,\qquad v_m(x)=\theta\min\{L,\log_+(s/(2|x-y_m|))\},\qquad f=P_\eps*v .
+\]
+(f1) $0\le f\le\theta L=H'\le\delta|I|$. (f2) $\int_{2I}f\le\int v\le(3T+1)\theta s\le4\theta|I|$, since $\int\log_+(s/(2|t|))\dd t=s$. (f3) $E_{2I}(f)\le E(f)\le E(v)$ (Jensen: $E$ is convex and translation invariant) $\le\sum_mE(v_m)$ by (F5), and $E(v_m)=\theta^2L^2E(\psi_L)\le2\pi^2\theta H'$ by Lemma~\ref{lem:energy}; so $E_{2I}(f)\le8\pi^2\theta H'|I|/s$. (f4) For $y_m\in I$ and $|x-y_m|\le w:=\frac s2e^{-L/2}$: $v\ge\theta(L/2-\log2)$ on $[x-w,x+w]$ and $P_\eps([-w,w])\ge1-2\eps/(\pi w)$, so $f(x)\ge\theta(L/2-1)\ge3H'/8$. By (f2), (f3) and $\theta/(\delta s)=1/(K_0A_1)$,
+\[
+A_1\Big(\int_{2I}f+\delta^{-1}E_{2I}(f)+|I|\Big)\le A_1|I|(4\theta+1)+8\pi^2H'|I|/K_0\le5A_1|I|+cH'|I|<2cH'|I|,
+\]
+because $cH'=6A_1$. We show that every $A_1$-covering costs at least $2cH'|I|$. There are $T$ spike positions $y_m$ in $I$. (i) \emph{Total charge.} Integrating the drift over $I$ and using $\int_I\min\{1,\ell_n^2/(x-x_n)^2\}dx\ge\ell_n$ gives $\sum_nN_n\le A_1\delta|I|=|I|/(100s)\le T/100$, so at most $2T/100$ indices $m$ have a centre $x_n$ with $|x_n-y_m|<s/2$. (ii) \emph{Far pieces.} $\Phi(t)\le\log_+(4/|t|)$; if $|x_n-y_m|\ge s/2$ and $x\in W_m:=[y_m-w,y_m+w]$, then $|x-x_n|\ge|y_m-x_n|/2$, so $N_n\Phi((x-x_n)/\ell_n)\le N_n\log_+(8\ell_n/|y_m-x_n|)$. Let $G_m$ be the sum of these bounds over such $n$. Comparing a decreasing sum with an integral, $\sum_mG_m\le\sum_nN_n\cdot2(\log_+(16\ell_n/s)+s^{-1}\int_0^\infty\log_+(8\ell_n/t)\dd t)\le(48/s)\sum_nN_n\ell_n$. (iii) If $\#\{m:G_m\ge H'/8\}\ge T/50$, then $\sum_nN_n\ell_n\ge(s/48)(H'/8)(T/50)\ge H'|I|/19200=2cH'|I|$. Otherwise at least $0.96T$ indices $m$ have no centre within $s/2$ and $G_m<H'/8$; for them, by (f4), $\Lambda\ge3H'/8-H'/8=H'/4$ a.e.\ on $W_m$. Lemma~\ref{lem:N} (two-sided, $C_2=A_1\delta$) with $y=H'/(8A_1\delta)$ gives $P_y*\Lambda\ge H'/8$ a.e.\ on $W_m$, and Harnack's inequality for the Poisson kernel ($P_y(x'-t)\ge P_y(x-t)/3$ for $|x-x'|\le y$) gives $P_y*\Lambda\ge H'/24$ on $[x-y,x+y]$ for a.e.\ $x\in W_m$, hence on $[y_m-s/2,y_m+s/2]$, since $y=12.5H's\ge s+w$. These intervals are disjoint, so $\int\Lambda=\int P_y*\Lambda\ge\frac{H'}{24}\cdot0.96\,Ts\ge H'|I|/25>2cH'|I|$.
+\end{proof}
+
+At spacing $s\ll1/\delta$ the drift bound lets only a fraction $\approx\delta s$ of the fractional spikes receive an integer piece; the rest must be lifted to height $\approx\theta\log(s/\eps)$ over all of $I$, while area and energy are only $O(\theta|I|)$ and $O(\theta^2\log(s/\eps)|I|/s)$. The construction needs $L=H'/\theta\le\log(s/(2\eps))$, that is, $A_1^3\lesssim\log(1/(\delta\eps))$ up to absolute factors; so a local constant of this type must be $\gtrsim(\log(1/(\delta\eps)))^{1/3}$, which proves the last sentence of Proposition~\ref{propD}. The first local form (QN-loc) of the write-up, with an absolute constant, is therefore false \failed.
+
+\subsection{Open problems}
+\begin{conjecture}[QN-loc$'$]\label{conj:loc}
+For every $\eps>0$ there is $K_\eps:(0,1]\to[1,\infty)$ with $\delta K_\eps(\delta)\to0$ as $\delta\to0$ (the expected size is $K_\eps(\delta)=C\log(2/(\delta\eps))$, and Proposition~\ref{prop:F} forces $K_\eps(\delta)\gtrsim(\log(1/(\delta\eps)))^{1/3}$) such that for every interval $I$ with $|I|\ge\eps$, every $\delta$, and every $f=P_\eps*\Om$ restricted to $2I$ with $\esssup_If\le\delta|I|$, $f$ has a $K_\eps(\delta)$-covering on $I$ of cost at most $K_\eps(\delta)(\int_{2I}f+\delta^{-1}E_{2I}(f)+|I|)$.
+\end{conjecture}
+
+Evidence. Without logarithmic pieces, Lemma~\ref{lem:local} gives cost $\lesssim\delta^{-1}\sum_{c\in A_M}(\esssup_cf)^2$; a peak whose drop happens within $O(1)$ dyadic scales has local energy $\gtrsim$ height$^2$, so caps suffice. Logarithmic pieces handle long logarithmic profiles at scales $\ge1/\delta$ (Theorem~\ref{thmC}). Below scale $1/\delta$ a logarithmic profile started at scale $\eps$ has height at most $\theta\log(1/(\delta\eps))$, and either the energy term pays for a uniform lift or the lift costs at most $\log(1/(\delta\eps))|I|$. Proposition~\ref{prop:F} shows that this dichotomy is sharp up to the power of the logarithm. No other obstruction was found.
+
+\begin{remark}[growth]\label{rem:growth}
+\onepass\ The write-up sketches \textup(not verified\textup) that Conjecture~\ref{conj:loc} implies (QN) when $\esssup_{J_j}\Om_\eps=o(2^{|j|})$, by the bookkeeping of Lemma~\ref{lem:cost} and of the drift in Theorem~\ref{thmC}, using a Hardy-type comparison $\sum_j4^{-|j|}E_{2J_j}(\Om)\lesssim E(\Om/x)+L(\Om)^2$ that the hostile audit checked. Finite energy does not imply this growth condition. The write-up's example for this ($h_j=1$, $L_j=j^2$ in the notation of the proof of Theorem~\ref{thmA}) is wrong: there $\Om_\eps(x_j)/2^j\approx(\ln2)/j\to0$ \numerical. The hostile audit's corrected example takes $h_j=1$ and $L_j=j/2$ for $j=2^m$ only (and no spikes at other $j$): then $r_j=2^{j-2}e^{-j/2}\to\infty$, $\Om_\eps(x_j)/2^j\to1$ (numerically $0.876$, $0.986$, $0.9997$ for $j=8,16,32$ and $\eps=1$ \numerical), and $\sum_mh_j/L_j=\sum_mh_j^2/L_j=\sum_m2^{1-m}<\infty$, so $L(\Om)<\infty$ and $E(\Om/x)<\infty$ by the estimates of \S\ref{sec:thmA}. Such tall logarithmic spikes must first be removed by integer pieces, as in Theorem~\ref{thmC}; this extraction step has not been done in general.
+\end{remark}
+
+\begin{problem}\label{prob:open}
+\textup{(a)} Prove Conjecture~\ref{conj:loc}, together with a real-variable extraction of tall logarithmic spikes, and deduce (QN). \textup{(b)} Find a real-variable proof of the case $1\le p<\infty$ of the energy theorem. \textup{(c)} Is there a real-variable majorant theorem for finite-energy $\Om$ whose majorant $\Om_1$ has $(h\Om_1)'$ large only on a set of small $P$-measure, avoiding quantization?
+\end{problem}
+
+\section{Computations}\label{sec:code}
+The directory \texttt{code/} contains six scripts from the verification of the write-up and their outputs. They are sanity checks of statements proved above, not part of any proof. All six were rerun for this paper from a fresh copy in a temporary directory, single-threaded at low priority with a limit of $15$ minutes each (\texttt{run\_reruns.sh}; Python~3.12.3, NumPy~2.5.5, SciPy~1.18.1); the reruns reproduced the four stored outputs exactly, and the two scripts of the original write-up, whose outputs had not been stored, reproduced the values quoted in it. Wall-clock times are given in brackets. The origin of each script is given in parentheses.
+{\raggedright
+\begin{itemize}
+\item \texttt{check\_energy\_logspike.py} (original write-up), rerun output \texttt{rerun\_check\_energy\_logspike.txt} [$1.2$\,s]. $E(\psi_L)$ by FFT on periods $16$ and $32$; $E(\psi_L)L/(2\pi^2)=0.4467,0.6281,0.7903,0.8933$ for $L=1,2,4,8$ (Lemma~\ref{lem:energy}).
+\item \texttt{check\_lemmaN.py} (original write-up), rerun output \texttt{rerun\_check\_lemmaN.txt} [$1.3$\,s]. Lemma~\ref{lem:N} on $20$ random sums of smooth bumps, $y\in[0.01,10]$: largest normalized violation $-1.1\times10^{-6}$, that is, none.
+\item \texttt{energy\_logspike.py} (blind reconstruction), outputs \texttt{energy\_logspike.txt} and \texttt{rerun\_energy\_logspike.txt} [$0.5$\,s]. $E(\min\{L,\log_+(1/|x|)\})/L$ for $L=1,\dots,10$, increasing from $8.79$ to $18.05$; the increments approach $2\pi^2\approx19.74$.
+\item \texttt{lemmaN\_check.py} (blind reconstruction), outputs \texttt{lemmaN\_check.txt} and \texttt{rerun\_lemmaN\_check.txt} [$4.0$\,s]. Lemma~\ref{lem:N} for Gaussian bumps: $\max(f-P_y*f-y\max(hf)')=-3.6\times10^{-5}$.
+\item \texttt{shadow\_check.py} (blind reconstruction), outputs \texttt{shadow\_check.txt} and \texttt{rerun\_shadow\_check.txt} [$34.4$\,s]. The shadow of Remark~\ref{rem:known}(ii) on $200$ random one-sided functions: worst ratio $\int_J\tilde\Om/\int\Om=1.99$ (the lemma gives $12$; the script's message says $20$, an earlier constant); the two-sided H\"older bound holds to $9\times10^{-16}$.
+\item \texttt{check\_lemmaH\_example.py} (hostile audit), outputs \texttt{check\_lemmaH\_example.txt} and \texttt{rerun\_check\_lemmaH\_example.txt} [$0.3$\,s]. The values of $\Om_\eps(x_j)/2^j$ in Remark~\ref{rem:growth}.
+\item \texttt{run\_reruns.sh} and \texttt{rerun\_timings.txt} (written for this paper \newinpaper): the rerun script and its log.
+\end{itemize}
+\par}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{MNH06}
+
+\bibitem[BaHa06]{BaHa06} A.~D.~Baranov and V.~P.~Havin, \emph{Admissible majorants for model subspaces, and arguments of inner functions}, Funktsional. Anal. i Prilozhen. \textbf{40} (2006), no.~4, 3--21; English transl. Funct. Anal. Appl. \textbf{40} (2006), no.~4, 249--263; DOI 10.1007/s10688-006-0042-z.
+
+\bibitem[BeHa04]{BeHa04} Yu.~S.~Belov and V.~P.~Khavin, \emph{On a theorem of I.~I.~Privalov on the Hilbert transform of Lipschitz functions}, Mat. Fiz. Anal. Geom. \textbf{11} (2004), no.~4, 380--407 (Russian).
+
+\bibitem[BeHa15]{BeHa15} Yu.~Belov and V.~Havin, \emph{The Beurling--Malliavin multiplier theorem and its analogs for the de Branges spaces}, in: Operator Theory, Springer, Basel, 2015, 581--607; DOI 10.1007/978-3-0348-0667-1\_2; arXiv:1309.7130.
+
+\bibitem[BM62]{BM62} A.~Beurling and P.~Malliavin, \emph{On Fourier transforms of measures with compact support}, Acta Math. \textbf{107} (1962), 291--309.
+
+\bibitem[Dur70]{Dur70} P.~L.~Duren, \emph{Theory of $H^p$ Spaces}, Pure and Applied Mathematics \textbf{38}, Academic Press, New York, 1970.
+
+\bibitem[HJ94]{HJ94} V.~Havin and B.~J\"oricke, \emph{The Uncertainty Principle in Harmonic Analysis}, Ergebnisse der Mathematik und ihrer Grenzgebiete (3) \textbf{28}, Springer, Berlin, 1994.
+
+\bibitem[HM03a]{HM03a} V.~Havin and J.~Mashreghi, \emph{Admissible majorants for model subspaces of $H^2$. Part I: Slow winding of the generating inner function}, Canad. J. Math. \textbf{55} (2003), no.~6, 1231--1263.
+
+\bibitem[HM03b]{HM03b} V.~Havin and J.~Mashreghi, \emph{Admissible majorants for model subspaces of $H^2$. Part II: Fast winding of the generating inner function}, Canad. J. Math. \textbf{55} (2003), no.~6, 1264--1301.
+
+\bibitem[KK24]{KK24} B.~N.~Khabibullin and E.~G.~Kudasheva, \emph{Subharmonic additions to the Beurling--Malliavin theorems. I. On the multiplier}, Lobachevskii J. Math. \textbf{45} (2024), no.~4, 1841--1849.
+
+\bibitem[Koo92]{Koo92} P.~Koosis, \emph{The Logarithmic Integral}, Vol.~II, Cambridge Studies in Advanced Mathematics \textbf{21}, Cambridge University Press, Cambridge, 1992.
+
+\bibitem[Li26]{Li26} A.~Limani, \emph{The uncertainty principle in harmonic analysis -- lecture notes on selected topics}, preprint, 2026, arXiv:2604.24900.
+
+\bibitem[MNH06]{MNH} J.~Mashreghi, F.~L.~Nazarov and V.~P.~Havin, \emph{Beurling--Malliavin multiplier theorem: the seventh proof}, Algebra i Analiz \textbf{17} (2005), no.~5, 3--68; English transl. St. Petersburg Math. J. \textbf{17} (2006), no.~5, 699--744; DOI 10.1090/S1061-0022-06-00926-5.
+
+\bibitem[MP07]{MP07} J.~Mashreghi and M.~R.~Pouryayevali, \emph{Argument of outer functions on the real line}, Illinois J. Math. \textbf{51} (2007), no.~2, 499--511.
+
+\bibitem[Va24]{Va24} I.~Vasilyev, \emph{A generalization of the Beurling--Malliavin majorant theorem}, Anal. PDE \textbf{17} (2024), no.~9, 3355--3369; DOI 10.2140/apde.2024.17.3355; arXiv:2203.16674. (Numbering of the arXiv version.)
+
+\end{thebibliography}
+
+\end{document}

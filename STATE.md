@@ -1608,8 +1608,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper 95 v3 written (03:17 PT): 33 pp. (from 25); title unchanged; main.tex 25c735ce…, main.pdf cba889f2…; new §6 'Finitely many crossings' (monotone normals
   Lemma 6.1, crossing lemma 6.2, quadrant 6.4, Rolle 6.5–6.6, Thm 6.7 = Theorem G with dichotomy, Cors 6.9–6.10); 6.11–6.16 †; Lemma N_n open; Thm E(c) and
   Thm 5.14(b) unconditional for analytic meridians; 14 code files (credited); coordinator rebuild clean (33 pp.); flagged: rewritten proofs of Prop. 6.12(b),
-  6.13(b), fact (S4); one ‡ item (even n ≥ 8 consequence after Prop. 6.15); DHH14 bibliography (arXiv only). Source + STATUS + code committed (PDF held back);
-  two v3 paper audits launched.
+  6.13(b), fact (S4); one ‡ item (even n ≥ 8 consequence after Prop. 6.15); DHH14 bibliography (arXiv only). Source + STATUS + code committed (PDF held back;
+  d15a0564); two v3 paper audits launched: auditor 1 bc-b0b1ff9d…, auditor 2 bc-27ccdc33… (AUDIT_paper_*_v3.md).
   Paper 95 v2 written (23:34 PT): 25 pp. (from 15); main.tex d78577e0…, main.pdf 9a99b874…; coordinator rebuild clean; new §5 (higher dimensions), lem:even relabelled
   known in substance, Thm B cites AK15 Thm 5.4; flagged: n ≤ 130 vs hostile's n ≤ 122, † items, one unchecked smoothness step in Thm 5.14, bibliographic data from
   memory (Whi43, CL55, Alf10, Gar06). Source + STATUS + code committed (PDF held back); two v2 paper audits launched: auditor 1 bc-ab7e1396…,
@@ -1704,6 +1704,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   flotation-homothety (N123) E (bc-88e65447…; tame estimate (T2a′) → uniform C³ rigidity); reflectionless-products (N060) D (bc-f0e7a20a…; half-line
   classification c·t_+^{β/2}).
 - Paper writers: bm-energy-real-variable (N151) v1 (bc-3a556133…; new paper); flotation-homothety (N123) v4 (bc-512719f4…; fourth pass).
+  N151 paper v1 written (03:27 PT): 'An obstruction to the two-step real-variable proof of the Beurling–Malliavin energy theorem', 13 pp.; main.tex f1136e82…,
+  main.pdf 5d3ce439…; Theorem A (= Prop. B) main; Theorem B known in substance; Theorem C, Prop. D †; Lemma QN open; coordinator rebuild clean; flagged: general
+  form/constants of Prop. 3.3 and the ε > 1 extension written by the writer (‡), Vasilyev numbering, [BeHa15] Lemma 1.1, shadow-script constant 20 vs 12.
+  Source + STATUS + code committed (PDF held back); two paper audits launched.
 - Audits: triangle-dissection (N230) hostile A (bc-0a988a7c…) and blind A (bc-55d838c8…; blind_statements_A.md R1–R6); AUDIT.md created.
 - Tier B (N082, N029, N105) when slots free; the last constructor should start by ~18:00 PT on Dec 10.
 

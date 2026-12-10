@@ -1,0 +1,9 @@
+work directory: /tmp/bm-energy-rerun-UpkK5o
+python 3.12.3 | numpy 2.5.5 | scipy 1.18.1
+check_energy_logspike.py: exit code 0; wall 1.249s, user 0.745s, sys 0.504s
+check_lemmaN.py: exit code 0; wall 1.343s, user 0.985s, sys 0.356s
+energy_logspike.py: exit code 0; wall 0.464s, user 0.340s, sys 0.124s
+lemmaN_check.py: exit code 0; wall 3.964s, user 3.122s, sys 0.841s
+shadow_check.py: exit code 0; wall 34.381s, user 26.942s, sys 7.402s
+check_lemmaH_example.py: exit code 0; wall 0.306s, user 0.240s, sys 0.064s
+done

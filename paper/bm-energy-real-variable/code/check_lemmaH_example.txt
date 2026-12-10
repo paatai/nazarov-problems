@@ -1,0 +1,22 @@
+constructor: h_j = 1, L_j = j^2
+   j   Omega_eps(x_j)/2^j   (ln 2)/(j h_j^-1 L_j/j)   
+   8   0.065138        heuristic H/L*log(l/eps)/2^j = 0.064983
+  12   0.048140        heuristic H/L*log(l/eps)/2^j = 0.048135
+  16   0.037907        heuristic H/L*log(l/eps)/2^j = 0.037906
+  20   0.031192        heuristic H/L*log(l/eps)/2^j = 0.031192
+  24   0.026474        heuristic H/L*log(l/eps)/2^j = 0.026474
+  28   0.022987        heuristic H/L*log(l/eps)/2^j = 0.022987
+  32   0.020307        heuristic H/L*log(l/eps)/2^j = 0.020307
+  36   0.018184        heuristic H/L*log(l/eps)/2^j = 0.018184
+  40   0.016462        heuristic H/L*log(l/eps)/2^j = 0.016462
+
+fix: h_j = 1, L_j = j/2 (use only sparse j = 2^m)
+   j   Omega_eps(x_j)/2^j   (ln 2)/(j h_j^-1 L_j/j)   
+   8   0.875564        heuristic H/L*log(l/eps)/2^j = 1.039721
+  16   0.985579        heuristic H/L*log(l/eps)/2^j = 1.213008
+  32   0.999671        heuristic H/L*log(l/eps)/2^j = 1.299651
+  64   1.000000        heuristic H/L*log(l/eps)/2^j = 1.342973
+
+h_j=1, L_j=j^2: sum_j<=1e6 h_j/L_j = 1.6449, sum h_j^2/L_j = 1.6449 (both converge)
+h_j=1, L_j=j/2, j=2^m: sum h_j/L_j = 0.5000, sum h_j^2/L_j = 0.5000 (both converge)
+h_j=1, L_j=j/2, all j: sum h_j^2/L_j = sum 2/j diverges (so sparsity is needed)
