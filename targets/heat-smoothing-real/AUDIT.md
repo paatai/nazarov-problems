@@ -69,3 +69,11 @@ Novelty only checked by two quick searches (closest: the L^∞ version of Filmus
 - Hostile audit B (bc-9a06dd92…) → `audit_hostile_B.md` (code in `code_hostile_B/`).
 - Blind reconstruction B, level 1 (`blind_statements_B.md`: R1 power trick, R2 prob:L1 at p ∈ 4ℕ+2, R3 top tails, R4 transfer, R5 localization; bc-eecd1b9a…)
   → `blind_reconstruction_B.md` (code in `code_blind_B/`).
+
+## Blind reconstruction B (bc-eecd1b9a…, `blind_reconstruction_B.md`), finished 2026-12-10 04:21 PT — recorded by the coordinator
+**R1–R5 all PROVED at level 1, no extra hypotheses, exactly the stated constants; no discrepancy.** R1 (power trick): |D_i(g^m)| ≥ |D_ig|^m pointwise for odd m (the
+only use of m odd), deg g^m ≤ mk, so Σ_i‖D_ig‖_p^p ≤ Σ_S|S|\hat{(g^m)}(S)² ≤ min{mk, n}‖g‖_p^p; complex g by rotation averaging; the Δ bound by the triangle inequality
+and Hölder. R2 (prob:L1 at p ∈ 4ℕ+2) immediate, c = 1 − (mε)^{1/p}. R4 (transfer): Clarkson one coordinate at a time, Jensen, Σ_iE_ih = nh − Δh, applied to h = g^m
+(the hypothesis is needed only for that h). R3 (top tails): R1 plus the reflection f = w_[n]g. R5 (localization): Hölder, Bonami, Hoeffding (interpolation L^p–L^4 for
+p < 2; the factor 2 improves to √2 for p ≥ 2). Numerics: n ≤ 10, p = 6, 10, real and complex g: nothing exceeds min{mk, n}; the largest ratio is exactly k
+(characters), also at p = 3, 4, 8, so mk looks non-sharp (consistent with the constructor's Conjecture 4.1). Awaiting hostile B before the verdict.

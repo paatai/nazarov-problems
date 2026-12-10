@@ -1731,7 +1731,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (bc-2a077d0a…) launched (04:05 PT).
   N213 constructor B done (04:04 PT; unaudited): power trick — prob:L1 (hence prob:sym) at p ∈ {6, 10, 14, …}; transfer q → mq (m odd), so p ∈ (1, 3] is the
   whole problem; top tails d > (1 − 2/p)n; localization lemma; open: local discrete Freud inequality (L2)_p. Hostile B (bc-9a06dd92…) and blind B (bc-eecd1b9a…)
-  launched (04:10 PT).
+  launched (04:10 PT). Blind B done (04:21 PT): R1–R5 all proved, exact constants, no discrepancy. Awaiting hostile B.
   N060 constructor D done (04:15 PT; unaudited): Theorem HL (half-line classification ν = b·t_+^{β/2}), HL′ (Martin representation via Choquet–Deny), GAP (prob:gaps
   positive under (H1)), G (finitely many gaps), AH (two-atom threshold r_* > 2; every number of gaps), IA; missing Lemma AC. Hostile D (bc-ed27364a…) and
   blind D (bc-50ca98dd…) launched (04:20 PT).
