@@ -1,3 +1,7 @@
+STATUS (2026-12-10 14:52 PT): eighth pass VERIFIED (hostile H + blind H, clean access): Lemma T proved; τ_C ≍ L²/max{γ, log min{εM₀L², M₀/θ}} for radial data under
+(1.6) (two-sided, all regimes); the source's formula L²/max{γ, log(εM₀)} fails in the gap regime. **N178 ANSWERED for radial data (progress full; result disproved).**
+Open beyond the question: non-radial data; the 1/log γ loss in unit windows; T > 2 in the L¹→L∞ problem; the delay (N179(b)). See AUDIT.md.
+
 STATUS (2026-12-10 11:40 PT): seventh pass VERIFIED (hostile G + blind G, clean access): two-sided bounds for the half-time — under (1.6) with supp ρ₁(·,0) ⊂
 {L/2 ≤ |x| ≤ L}, supp η ⊂ B₂: τ_C ≤ C(L²/max{γ, log(εM₀)} + 1) (no additive log γ; known in substance from KNRY Thm 7.3) and τ_C ≥ cL²/max{γ, log(εM₀) +
 min{2 log L, log⁺(1/(εθ))}}; τ_C ≍ L²/max{γ, log(εM₀)} when min{L², 1/(εθ)} ≤ (εM₀)^K. Open: the gap regime (missing Lemma T); T > 2; the delay. See AUDIT.md.

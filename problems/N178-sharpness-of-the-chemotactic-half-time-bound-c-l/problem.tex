@@ -25,7 +25,10 @@
 \noindent\textbf{Area:} Operator theory and partial differential equations.\\
 \textbf{Source:} A.~Kiselev, F.~Nazarov, L.~Ryzhik, Y.~Yao, \emph{Chemotaxis and reactions in biology}, J.\ Eur.\ Math.\ Soc.\ \textbf{25} (2023), no.~7, 2641--2696; arXiv:2004.06441, DOI 10.4171/JEMS/1247 \cite{KNRY}. Location: \S1, paragraph right after the Remarks to Theorem~1.1, p.~5 of arXiv v1.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial result: for radial data
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- answer for radial data (eighth pass): the formula
+$\tau_C\approx L^2/\max\{\gamma,\log(\epsilon M_0)\}$ holds whenever $\min\{L^2,1/(\epsilon\theta)\}$ is at most a power of $\epsilon M_0$ and fails otherwise; the exact
+two-sided order is $\tau_C\asymp L^2/\max\{\gamma,m\}$ with $m=\log\min\{\epsilon M_0L^2,M_0/\theta\}$, up to an additive constant, and the additive $\log\gamma$ of Theorem~1.1 is never
+needed. Earlier passes: for radial data
 $\tau_C>L^2/(100\gamma)$ in an explicit regime, so $\tau_C\asymp L^2/\gamma$ on a nonempty part of the regime of Theorem~1.1; second pass:
 the $\gamma$-uniform rim bound for the radial transition density asked for in the paper, hence the plateau supremum of the flow for radial data is
 of exact order $\gamma^{1/4}$; later passes: the radial order $\gamma^{1/4}$ at every radius (third), the non-radial order $\gamma^{1/2}\log\gamma$ (fourth to sixth; the
@@ -94,7 +97,13 @@ $\theta=\chi=\gamma^{1/2}$, $\epsilon=1$, $M_0=B\gamma$ and $\max\{303,\gamma\lo
 \]
 so the additive $\log\gamma$ of Theorem~1.1 is not needed (this is known in substance from Theorem~7.3 of \cite{KNRY} and the remark after it, where the half-time is sketched; here it is proved by a trapping lemma: from the unit circle the flow with the flat-top potential keeps a fixed fraction of the mass in $B_{1/2}$ at every time $\ge\frac12$, which replaces the convergence step), and in the diffusion-dominated regime $\tau_C\lesssim L^2/\log(\epsilon M_0)$. Consequently $\tau_C\asymp L^2/\max\{\gamma,\log(\epsilon M_0)\}$, the two-sided formula asked for, whenever $\min\{L^2,1/(\epsilon\theta)\}\le(\epsilon M_0)^K$ (constants depending on $K$), and $\tau_C\asymp L^2/\gamma$ already for $L^2\ge\gamma$ in the regime of the first pass.
 
-\textbf{Open:} the two-sided form when $L^2$ and $1/(\epsilon\theta)$ are both super-polynomially large compared with $\epsilon M_0$ (there the arrived mass is trapped, and, conditionally on a missing lemma on the reaction rate of trapped mass, the formula of the problem would fail); and, for the flow with the fixed potential, the dependence of $\sup_{t\ge T}\|P_t\|_{L^1\to L^\infty}$ on $T$ for $T>2$ (between $c\gamma^{1/2}T^{-1}\log\gamma$, for $T\le\gamma^{1/2}$, and $C\gamma^{1/2}\log\gamma$).
+\textbf{Eighth pass: the gap regime; the answer.} Trapped mass keeps reacting: representing $\rho_1$ by particles of the linear flow in the actual, time-dependent potential $\Phi$, a pathwise It\^o identity for the depth $U=\Phi(0,\cdot)-\Phi$ of the potential well (consumption only makes the well shallower, so $\partial_tU\le0$) and a dynamic Cram\'er--Rao inequality (radial balance and confinement) show that mass in $B_{1/2}$ reacts at rate at least of order $\theta/\gamma$ per unit mass over windows of length $\gamma/4$, and at least of order $\theta/(\gamma\log\gamma)$ over unit windows (the missing lemma of the seventh pass). Hence, with $m:=\log\min\{\epsilon M_0L^2,M_0/\theta\}$, $\tau_C\le L^2/(m-\log(C\gamma))+\gamma/4+O(1)$ in the gap regime, and under the hypotheses of the seventh pass
+\[
+\frac{cL^2}{\max\{\gamma,m\}}\le\tau_C\le C\Bigl(\frac{L^2}{\max\{\gamma,m\}}+1\Bigr)
+\]
+in all regimes. So the formula of the problem holds in the polynomial regime and fails in the gap regime: for the admissible family $\gamma=\chi=B$, $\theta=1$, $\epsilon=e^{-N}$, $M_0=B^2e^N$, $L=e^{N/2}$ one has $\tau_C\max\{\gamma,\log(\epsilon M_0)\}/L^2\to0$ as $N\to\infty$; there the gain comes from trapping, not from faster arrival. These results are new as far as we can tell.
+
+\textbf{Open (beyond the question):} non-radial data; whether the factor $1/\log\gamma$ in the unit-window bound is needed; and, for the flow with the fixed potential, the dependence of $\sup_{t\ge T}\|P_t\|_{L^1\to L^\infty}$ on $T$ for $T>2$ (between $c\gamma^{1/2}T^{-1}\log\gamma$, for $T\le\gamma^{1/2}$, and $C\gamma^{1/2}\log\gamma$).
 \end{quote}
 Mechanism: since $\rho_2$ only decreases, the attracting drift felt by $\rho_1$ is at most that of the potential
 $\gamma(-\Delta)^{-1}\eta$; by the radial mass comparison principle of \cite[Proposition~4.2]{KNRY} (re-proved here by a pathwise
@@ -102,8 +111,8 @@ comparison of radial diffusions) $\rho_1$ is dominated by the flow with this fix
 radius of the associated diffusion is a squared Bessel process of negative dimension, and its hitting-time tail bounds the mass
 that can reach the support of $\rho_2$, and hence react, before time $L^2/(100\gamma)$.
 
-\noindent Audit record: \texttt{targets/chemotaxis-bound/AUDIT.md} (first to seventh passes).\\
-Paper: Curated by Paata Ivanisvili, \emph{On $\gamma$-uniform $L^\infty$ bounds for a Fokker--Planck flow arising in chemotaxis-enhanced reactions} (\texttt{paper/chemotaxis-bound/main.pdf}, version~7, 60~pp.; paper final, passed two independent paper audits for each of versions~1--7; version~2 contains the second pass, version~3 the third pass, version~4 the fourth pass, version~5 the fifth pass, version~6 the sixth pass and version~7 the seventh pass).
+\noindent Audit record: \texttt{targets/chemotaxis-bound/AUDIT.md} (first to eighth passes).\\
+Paper: Curated by Paata Ivanisvili, \emph{On $\gamma$-uniform $L^\infty$ bounds for a Fokker--Planck flow arising in chemotaxis-enhanced reactions} (\texttt{paper/chemotaxis-bound/main.pdf}, version~7, 60~pp.; paper final, passed two independent paper audits for each of versions~1--7; version~2 contains the second pass, version~3 the third pass, version~4 the fourth pass, version~5 the fifth pass, version~6 the sixth pass and version~7 the seventh pass; version~8, with the eighth pass, in preparation).
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}

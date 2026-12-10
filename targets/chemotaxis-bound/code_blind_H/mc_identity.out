@@ -1,0 +1,39 @@
+=== Unit windows (R2 test; proof threshold gamma >= 1e4, here evidence only) ===
+R2 proof bound for chi E int_t^{t+1} rho2 (gamma>=1e4):  2.07/(1+log 2 gamma)
+gamma=   200 linear_core     start=0.0      chi E A= 101.557+-0.044  E F=  99.178 E U0= 0.000 E UT= 0.062 E J=  -3.112 (max -1.26e+00 <=0)  identity resid=-0.895+-0.034  mart=+0.099  2.07/(1+log2g)=0.296
+gamma=   200 linear_core     start=0.5      chi E A= 101.559+-0.043  E F= 111.894 E U0=12.500 E UT= 0.072 E J=  -3.164 (max -1.54e+00 <=0)  identity resid=-1.044+-0.035  mart=-0.027  2.07/(1+log2g)=0.296
+gamma=   200 linear_core     start=uniform  chi E A= 101.589+-0.043  E F= 105.364 E U0= 6.259 E UT= 0.069 E J=  -3.152 (max -1.42e+00 <=0)  identity resid=-0.913+-0.034  mart=+0.177  2.07/(1+log2g)=0.296
+gamma=   200 exp_core        start=0.0      chi E A= 126.441+-0.001  E F= 125.783 E U0= 0.000 E UT= 0.989 E J=  -0.998 (max -6.32e-01 <=0)  identity resid=-1.076+-0.039  mart=-0.252  2.07/(1+log2g)=0.296
+gamma=   200 exp_core        start=0.5      chi E A= 126.441+-0.001  E F= 138.345 E U0=12.500 E UT= 1.010 E J=  -1.060 (max -7.09e-01 <=0)  identity resid=-1.233+-0.038  mart=-0.239  2.07/(1+log2g)=0.296
+gamma=   200 exp_core        start=uniform  chi E A= 126.441+-0.001  E F= 131.964 E U0= 6.354 E UT= 0.979 E J=  -1.026 (max -6.54e-01 <=0)  identity resid=-1.187+-0.039  mart=+0.014  2.07/(1+log2g)=0.296
+gamma=   200 static_partial  start=0.0      chi E A=  42.910+-0.017  E F=  41.968 E U0= 0.000 E UT= 0.979 E J=   0.000 (max 0.00e+00 <=0)  identity resid=-0.126+-0.013  mart=+0.088  2.07/(1+log2g)=0.296
+gamma=   200 static_partial  start=0.5      chi E A=  42.996+-0.018  E F=  44.612 E U0= 2.649 E UT= 0.975 E J=   0.000 (max 0.00e+00 <=0)  identity resid=-0.116+-0.013  mart=+0.175  2.07/(1+log2g)=0.296
+gamma=   200 static_partial  start=uniform  chi E A=  43.005+-0.019  E F=  43.567 E U0= 1.314 E UT= 0.950 E J=   0.000 (max 0.00e+00 <=0)  identity resid=-0.115+-0.013  mart=-0.084  2.07/(1+log2g)=0.296
+gamma=   200 growing_hole    start=0.0      chi E A=  88.520+-0.209  E F=  86.457 E U0= 0.000 E UT= 0.100 E J=  -3.289 (max -1.71e+00 <=0)  identity resid=-1.486+-0.045  mart=+0.159  2.07/(1+log2g)=0.296
+gamma=   200 growing_hole    start=0.5      chi E A=  88.473+-0.213  E F=  98.774 E U0=12.500 E UT= 0.112 E J=  -3.291 (max -1.54e+00 <=0)  identity resid=-1.581+-0.046  mart=+0.377  2.07/(1+log2g)=0.296
+gamma=   200 growing_hole    start=uniform  chi E A=  88.563+-0.211  E F=  92.909 E U0= 6.295 E UT= 0.113 E J=  -3.296 (max -1.67e+00 <=0)  identity resid=-1.508+-0.046  mart=+0.048  2.07/(1+log2g)=0.296
+gamma=   200 eaten           start=0.0      chi E A=  39.690+-0.260  E F=  40.387 E U0= 0.000 E UT= 0.111 E J=   0.000 (max 0.00e+00 <=0)  identity resid=-0.806+-0.036  mart=-0.002  2.07/(1+log2g)=0.296
+gamma=   200 eaten           start=0.5      chi E A=  42.214+-0.266  E F=  43.005 E U0= 0.000 E UT= 0.120 E J=   0.000 (max 0.00e+00 <=0)  identity resid=-0.878+-0.035  mart=-0.033  2.07/(1+log2g)=0.296
+gamma=   200 eaten           start=uniform  chi E A=  41.000+-0.266  E F=  42.210 E U0= 0.000 E UT= 0.129 E J=   0.000 (max 0.00e+00 <=0)  identity resid=-0.870+-0.035  mart=-0.469  2.07/(1+log2g)=0.296
+gamma=  1000 linear_core     start=0.0      chi E A= 500.315+-0.022  E F= 501.449 E U0= 0.000 E UT= 0.015 E J=  -4.084 (max -2.22e+00 <=0)  identity resid=-4.157+-0.075  mart=-1.075  2.07/(1+log2g)=0.241
+gamma=  1000 linear_core     start=0.5      chi E A= 500.279+-0.022  E F= 563.190 E U0=62.500 E UT= 0.012 E J=  -4.147 (max -2.30e+00 <=0)  identity resid=-5.065+-0.076  mart=+0.494  2.07/(1+log2g)=0.241
+gamma=  1000 linear_core     start=uniform  chi E A= 500.283+-0.021  E F= 532.679 E U0=31.977 E UT= 0.012 E J=  -4.104 (max -2.18e+00 <=0)  identity resid=-4.677+-0.075  mart=+0.142  2.07/(1+log2g)=0.241
+gamma=  1000 exp_core        start=0.0      chi E A= 632.136+-0.000  E F= 635.407 E U0= 0.000 E UT= 0.996 E J=  -1.005 (max -8.37e-01 <=0)  identity resid=-5.296+-0.086  mart=+0.025  2.07/(1+log2g)=0.241
+gamma=  1000 exp_core        start=0.5      chi E A= 632.136+-0.000  E F= 698.953 E U0=62.500 E UT= 1.005 E J=  -1.069 (max -8.73e-01 <=0)  identity resid=-6.081+-0.085  mart=-0.309  2.07/(1+log2g)=0.241
+gamma=  1000 exp_core        start=uniform  chi E A= 632.136+-0.000  E F= 666.909 E U0=30.788 E UT= 0.986 E J=  -1.037 (max -8.31e-01 <=0)  identity resid=-5.771+-0.087  mart=-0.236  2.07/(1+log2g)=0.241
+gamma=  1000 static_partial  start=0.0      chi E A=  55.746+-0.025  E F=  54.806 E U0= 0.000 E UT= 0.963 E J=   0.000 (max 0.00e+00 <=0)  identity resid=-0.052+-0.008  mart=+0.028  2.07/(1+log2g)=0.241
+gamma=  1000 static_partial  start=0.5      chi E A=  55.792+-0.026  E F=  58.329 E U0= 3.454 E UT= 0.984 E J=   0.000 (max 0.00e+00 <=0)  identity resid=-0.054+-0.008  mart=-0.013  2.07/(1+log2g)=0.241
+gamma=  1000 static_partial  start=uniform  chi E A=  55.777+-0.026  E F=  56.545 E U0= 1.742 E UT= 0.982 E J=   0.000 (max 0.00e+00 <=0)  identity resid=-0.051+-0.008  mart=+0.043  2.07/(1+log2g)=0.241
+gamma=  1000 growing_hole    start=0.0      chi E A= 275.441+-0.565  E F= 275.382 E U0= 0.000 E UT= 0.042 E J=  -4.725 (max -2.74e+00 <=0)  identity resid=-5.024+-0.085  mart=+0.316  2.07/(1+log2g)=0.241
+gamma=  1000 growing_hole    start=0.5      chi E A= 275.387+-0.567  E F= 339.735 E U0=62.498 E UT= 0.049 E J=  -4.739 (max -2.85e+00 <=0)  identity resid=-5.814+-0.085  mart=-0.824  2.07/(1+log2g)=0.241
+gamma=  1000 growing_hole    start=uniform  chi E A= 276.679+-0.560  E F= 308.993 E U0=31.627 E UT= 0.049 E J=  -4.753 (max -2.82e+00 <=0)  identity resid=-5.599+-0.084  mart=+0.109  2.07/(1+log2g)=0.241
+gamma=  1000 eaten           start=0.0      chi E A=  97.112+-0.636  E F=  98.964 E U0= 0.000 E UT= 0.060 E J=   0.000 (max 0.00e+00 <=0)  identity resid=-2.263+-0.057  mart=+0.352  2.07/(1+log2g)=0.241
+gamma=  1000 eaten           start=0.5      chi E A= 102.827+-0.651  E F= 105.177 E U0= 0.000 E UT= 0.061 E J=   0.000 (max 0.00e+00 <=0)  identity resid=-2.343+-0.059  mart=-0.068  2.07/(1+log2g)=0.241
+gamma=  1000 eaten           start=uniform  chi E A= 100.137+-0.641  E F= 102.290 E U0= 0.000 E UT= 0.054 E J=   0.000 (max 0.00e+00 <=0)  identity resid=-2.172+-0.057  mart=-0.035  2.07/(1+log2g)=0.241
+elapsed 88.3s
+
+=== Long window w = gamma/4 (R1 test: proved chi E int rho2 >= 1.51 w for gamma>=200, w>=gamma/4) ===
+gamma=   200 w= 50.0 linear_core     chi E A / w = 102.454  (proved bound 1.51)  E F/w=104.417  identity resid=-91.344+-0.610 E|X_T|^2=0.332
+gamma=   200 w= 50.0 static_partial  chi E A / w =  42.982  (proved bound 1.51)  E F/w= 43.257  identity resid=-12.903+-0.229 E|X_T|^2=0.091
+gamma=   200 w= 50.0 eaten           chi E A / w =  42.741  (proved bound 1.51)  E F/w= 44.506  identity resid=-91.369+-0.664 E|X_T|^2=0.315
+elapsed 122.7s

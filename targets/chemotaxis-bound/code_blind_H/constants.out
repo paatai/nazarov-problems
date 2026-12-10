@@ -1,0 +1,28 @@
+=== R1 (long windows), Lemma C with the split at |x| = 1 ===
+gamma=     200: K=1.08696; min over w in [g/4, 1e4 g] of chi E int rho2 / w >= 1.5108  (claim: >= 1)
+gamma=    1000: K=1.01626; min over w in [g/4, 1e4 g] of chi E int rho2 / w >= 1.7020  (claim: >= 1)
+gamma=   10000: K=1.00160; min over w in [g/4, 1e4 g] of chi E int rho2 / w >= 1.7452  (claim: >= 1)
+analytic: e1 <= 2.17393; Fisher/w' >= 3.5217; chi E int rho2 >= (1.7608 - 0.25) w = 1.5108 w
+
+=== R2 (unit windows) ===
+gamma=      1000: m2* <= 0.8661 (quadrature 0.5072); F* >= 0.7422; E1(0.14131) = 1.5160; chi E int_t^(t+1) rho2 >= 0.7462/(1+log 2g); 1+log(2g) <= g: True
+gamma=     10000: m2* <= 0.6158 (quadrature 0.5008); F* >= 1.5558; E1(0.13005) = 1.5886; chi E int_t^(t+1) rho2 >= 2.0744/(1+log 2g); 1+log(2g) <= g: True
+gamma=    100000: m2* <= 0.5366 (quadrature 0.5001); F* >= 1.9954; E1(0.12659) = 1.6123; chi E int_t^(t+1) rho2 >= 2.8141/(1+log 2g); 1+log(2g) <= g: True
+gamma=   1000000: m2* <= 0.5116 (quadrature 0.5000); F* >= 2.1653; E1(0.12550) = 1.6199; chi E int_t^(t+1) rho2 >= 3.1025/(1+log 2g); 1+log(2g) <= g: True
+gamma= 100000000: m2* <= 0.5012 (quadrature 0.5000); F* >= 2.2413; E1(0.12505) = 1.6231; chi E int_t^(t+1) rho2 >= 3.2321/(1+log 2g); 1+log(2g) <= g: True
+E1(0.13005) = 1.588561649219063
+
+=== R3 with c1 = 1, C3 = 8/c3 ===
+case A: (1-1/e)*(c3/2)*C3 = 2.5284822353142307 > pi/2 = 1.5707963267948966
+case B: (1-1/e)/4 * c3*C3 * e/2 = 1.718281828459045 > pi/2 = 1.5707963267948966
+min_{x>0} e^{x/2}/x = 1.3591409142295225 (e/2 = 1.3591409142295225 )
+c3*C3 = 8 >= pi: True
+
+=== R4 ===
+8+8log2 = 13.545177444479563 ; 128*(8+8log2) = 1733.782712893384 -> c0 = 1/1735
+e^{m/2} > m^2/4 on (0,400]: True
+
+=== R5: c = 4(1-16/gamma) ===
+gamma=    100: E_pi|X|^2 <= 1.1905, c = 3.3600
+gamma=   1000: E_pi|X|^2 <= 1.0163, c = 3.9360
+gamma=  10000: E_pi|X|^2 <= 1.0016, c = 3.9936

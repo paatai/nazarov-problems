@@ -1,0 +1,12 @@
+eaten         start=0.0      dt*gamma= 0.1000  chi E A=  39.138  resid=-1.701+-0.050  rel=-0.0435
+eaten         start=0.0      dt*gamma= 0.0500  chi E A=  39.712  resid=-0.832+-0.034  rel=-0.0210
+eaten         start=0.0      dt*gamma= 0.0250  chi E A=  39.695  resid=-0.453+-0.024  rel=-0.0114
+eaten         start=0.0      dt*gamma= 0.0125  chi E A=  40.115  resid=-0.242+-0.017  rel=-0.0060
+linear_core   start=uniform  dt*gamma= 0.1000  chi E A= 101.534  resid=-1.801+-0.049  rel=-0.0177
+linear_core   start=uniform  dt*gamma= 0.0500  chi E A= 101.447  resid=-0.898+-0.034  rel=-0.0089
+linear_core   start=uniform  dt*gamma= 0.0250  chi E A= 101.576  resid=-0.462+-0.024  rel=-0.0046
+linear_core   start=uniform  dt*gamma= 0.0125  chi E A= 101.620  resid=-0.232+-0.017  rel=-0.0023
+growing_hole  start=0.5      dt*gamma= 0.1000  chi E A=  88.372  resid=-3.163+-0.065  rel=-0.0358
+growing_hole  start=0.5      dt*gamma= 0.0500  chi E A=  88.600  resid=-1.685+-0.045  rel=-0.0190
+growing_hole  start=0.5      dt*gamma= 0.0250  chi E A=  88.469  resid=-0.851+-0.032  rel=-0.0096
+growing_hole  start=0.5      dt*gamma= 0.0125  chi E A=  88.352  resid=-0.412+-0.023  rel=-0.0047

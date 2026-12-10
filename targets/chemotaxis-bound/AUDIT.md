@@ -297,3 +297,27 @@ Itô formula); F3 (example (a) refutes the sharpness belief; example (b) refutes
 not two). Most dangerous steps: Lemma 3.1 at the end of the window (its only use of τ_C); then Lemma 2.2 with (S6) — both hold. Numerics (evidence): along coupled
 solutions Proposition 3.3(c) holds with margin ≥ 23 (γ = 100) and ≥ 44 (γ = 400); Monte Carlo confirms Lemma 3.2's identities incl. the sign of ∂_uΦ̃. Novelty:
 Propositions 3.3, 3.6, Theorems H, H′, H2, Corollaries 4.3, R NEW AS FAR AS WE CAN TELL (Corollary R's flux-limited analogue and Lemma 4.2 known). Awaiting blind H.
+
+## Blind reconstruction H (bc-bca8b0bf…, `blind_reconstruction_H.md`, md5 75aef4dda579d50e9508d19dc5658d02), finished 2026-12-10 14:48 PT — recorded by the coordinator
+Level 1 (`blind_statements_H.md`), from the isolated packet (clean access; no eighth-pass material seen; no † result used): **R1–R6 all PROVED; no extra hypothesis.**
+R1 (γ₁ = 200, c = 1); R2 (γ₁ = 10⁴, c = 2, C = 2; in fact D(t+1) − D(t) ≥ 2.07(1 − e^{−εθ})M(½,t)/(γ(1 + log 2γ)), hence Lemma T (T) with C = 4, κ = min{1,c} under
+χγ/ε ≥ c, and C = 2, κ = 1 when εθ ≤ 1); R3 (γ₀ = 1000, C = 8/c₃; needs only Λ > 0); R4 (c₀ = 1/1735, C = 8/c₃, B₂(c) = max{B₁(c), 1000, m₀}); R5 (c = 4(1 − 16/γ));
+R6 (the family γ = χ = B, θ = 1, ε = e^{−N}, M₀ = B²e^N, L = e^{N/2}). Mechanism (its own): Feynman–Kac by duality with the weak form; a pathwise Itô identity for the
+well depth U = Φ(0,·) − Φ (ΔU = χρ₂; ∂_sU ≤ 0 because consumption only makes the well shallower; 0 ≤ U ≤ γ/16 on B_{1/2}), so the exposure is at least the
+accumulated squared field minus γ/16; a dynamic Cramér–Rao inequality with the radial balance E∫μ ≈ 2w and the confinement E∫|X|² ≤ wγ/(γ − 16); for unit windows,
+waiting for entry into B_{γ^{−1/2}} (small-ball estimate, probability ≥ 1.588/(1 + log 2γ) by time ½) and the second-moment bound ≤ 0.616 after arrival. R5 from three
+radial integration-by-parts identities. R3 re-proves the trapped-mass bound from verified results only. Numerics (evidence): PDE ratios 52–96 against the proved 1;
+static minimum ≈ 5θ log γ/γ against the proved 4θ/γ.
+
+## Coordinator's verdict, eighth pass (2026-12-10 14:52 PT)
+**VERIFIED (hostile audit H: no numbered result fails, fixes F1–F4; blind reconstruction H, level 1, clean access: R1–R6 proved).** Verified by two passes:
+**Proposition 3.3** (trapped reaction, windows w ≥ γ/4) = R1; **Proposition 3.6** (Lemma T as posed, unit windows, a loss 1/log γ) = R2; **Theorem H** (gap-regime upper
+bound τ_C ≤ L²/Λ + γ/4 + O(1), Λ = log min{εM₀L², M₀/θ} − log(Cγ)) = R3; **Theorem H2 (under (S), supp ρ₁(·,0) ⊂ {L/2 ≤ |x| ≤ L}, χγ/ε ≥ c and (1.6) with B ≥ B₂(c):
+τ_C ≍ L²/Q*, Q* = max{γ, log min{εM₀L², M₀/θ}}, up to the additive constant)** = R4; **Proposition S** (static bound) = R5; **Corollary 4.3(a) (the formula
+L²/max{γ, log(εM₀)} of the problem fails in the gap regime: τ_C·max{γ, log(εM₀)}/L² → 0 along an explicit family satisfying all hypotheses)** = R6. Single pass
+(hostile only): Theorem H′, Corollary 4.3(b),(c) (with F3: (b) refutes only the 'exactly when' reading), Corollary R, Example 3.7 (with F2), Lemma 4.2 (known);
+NOT PROVED: the remark that (T) in the posed form must lose a factor 1/(εθ) (F1: conditional only). Novelty: Propositions 3.3, 3.6, Theorems H, H′, H2, Corollaries
+4.3, R NEW AS FAR AS WE CAN TELL. **N178 → ANSWERED for radial data (progress full; result disproved):** the formula τ_C ≈ L²/max{γ, log(εM₀)} of the problem holds
+whenever min{L², 1/(εθ)} is at most a power of εM₀ (seventh pass) and fails in the gap regime; the exact two-sided order is τ_C ≍ L²/max{γ, log min{εM₀L², M₀/θ}}
+(and the additive log γ of (1.7) is never needed). Open beyond the question: non-radial data; the 1/log γ loss in unit windows; the T-dependence for T > 2 of the
+L¹→L∞ problem; the delay of the convergence estimate (N179(b)). Paper version 8 writer launched.
