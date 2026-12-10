@@ -1,0 +1,2 @@
+Lemma faces, revision 1: directional derivative of h_{Z(mu)} at u versus <x,x_u> + h_{Z(mu|u^perp)}(x)
+200 random (u, x, mu) with diffuse part, line part on u^perp, atoms on and off u^perp: max rel. diff 3.7e-07 (t = 1e-7)

@@ -337,3 +337,89 @@ For these, the paper's wording is already safe ("We have not seen Weil's paper; 
     - Weil's paper;
     - Schneider's p. 570 and §§1.7, 3.5 (p. 570 is corroborated by three independent citations of pp. 570–571; see also F6 and S2);
     - the contents of Gar06 (see F5).
+
+## Confirmation round (revision 1)
+
+**Audited files:**
+- commit `5107f789`;
+- `main.tex`, md5 `5551037452e18bcca0cd0db5039bd6e1`;
+- `main.pdf`, md5 `f791835ed3fde7cadfbf6013cde389e3` (working tree), 15 pages.
+
+**Method:**
+- I compared `main.tex` with the version-1 source (`8b1483d9`) using `git diff`. The 19 changed lines are exactly:
+  - the required fixes of both audits;
+  - the three optional suggestions listed in `STATUS.md`;
+  - the consequential renaming of §3 and the matching sentence in §1.6.
+- I checked audit 1's fixes from the diff and did not read `AUDIT_paper_1.md`.
+- The part of this file above this section is unchanged; its md5, `fa421e61d67e6cf4330b7ae463122626`, matches the value recorded in `STATUS.md`.
+
+### Verdict: PASS
+
+No required fix remains.
+
+### My required fixes F1–F8
+
+Each of the eight new texts occurs verbatim, exactly once, in `main.tex`, and none of the eight old texts remains. All eight compile.
+
+| fix | line | status |
+|---|---|---|
+| F1: [OMS21] gives balls, and Π is not covered | 92 | applied verbatim |
+| F2: §7, [OMS21] cited for other valuations | 558 | applied verbatim |
+| F3: Weil bodies have factors of dimension ≤ 2 | 139 | applied verbatim |
+| F4: Basterfield–Kelly for incidence spaces | 289 | applied verbatim |
+| F5: Gar06 dropped from the novelty search | 141 | applied verbatim |
+| F6: directional-derivative proof of Lemma `lem:faces` | 175 | applied verbatim |
+| F7: 2.128 labelled [numerical] | 515 | applied verbatim |
+| F8: §8 states the timing-line exception | 561 | applied verbatim |
+
+F8 asked only for the exception to be stated, which is how it was applied. Not regenerating `test_rev.txt` is correct, because the line is a wall-clock time.
+
+**F6, checked again in place.**
+- By [Sch14, §1.7], the support function of F(K,u) is h_K'(u;·).
+- For each v, the difference quotient (|⟨u+tx,v⟩| − |⟨u,v⟩|)/t is bounded by |⟨x,v⟩| ≤ |x|. As t ↓ 0 it converges to sgn⟨u,v⟩⟨x,v⟩ if ⟨u,v⟩ ≠ 0, and to |⟨x,v⟩| if ⟨u,v⟩ = 0.
+- Since μ is finite, dominated convergence gives h_{Z(μ)}'(u;x) = ⟨x,x_u⟩ + ∫_{u^⊥}|⟨x,v⟩| dμ(v).
+- This is the support function of x_u + Z(μ|_{u^⊥}). Because a support function determines the body, F(Z(μ),u) = x_u + Z(μ|_{u^⊥}).
+- The lemma's statement is unchanged, and its two remaining sentences still follow.
+
+Numerical check: `code_audit2/audit2_r1_faces.py` tests 200 random measures, each with a diffuse part, a non-atomic part on u^⊥, and atoms both on and off u^⊥. Finite differences at t = 10⁻⁷ agree with the formula to a relative error of 3.7 × 10⁻⁷, which is the expected O(t) truncation error.
+
+### Audit 1's fixes
+
+None of them introduces an error.
+
+- **Abstract, "nonzero zonoid".** This matches the hypothesis μ ≠ 0 of Theorem B.
+- **Theorem A (𝒞_n), "pass through one common atom"** (line 115), and the new sentence in the proof of Theorem `thm:structure` (line 370). Correct:
+  - L lies in R(μ) = L_c(μ).
+  - By Lemma `lem:linear`, TL therefore lies in T L_c(μ) = L_c(ν).
+  - In case (iii), where μ_d ≠ 0, Lemma `lem:nu`(2) gives L_c(ν) = {z^⊥ : z ∈ A(μ)}.
+  - Hence the pole z_* of TL is an atom of μ, and it lies on L.
+
+  The sharpened statement is consistent with Remark `rem:selfdual`: the dual of a (𝒞_n) configuration is again of type (𝒞_n), with the pole of L as its common atom.
+  - The poles of the circles through z_* lie on z_*^⊥, and so does the pole of L, because z_* ∈ L.
+  - The polar circles of the atoms, all of which lie on L, pass through the pole of L.
+
+  No other passage uses the old wording "one point of L".
+- **Proposition D.** "Numerically r(L) = √2" has moved out of the statement into a separate sentence: "Numerically r(L) = √2 (§6.3) [numerical]; we cannot prove the upper bound √2." Correct. The value 2.128 is labelled, merged with my F7.
+- **Line 131.** "in our numerical experiments only ellipsoids were found (§6.2) [numerical]" accurately reflects §6.2.
+- **Weil credit (line 139).** "Theorem 3.7 is known: it is Weil's theorem …" and "Its matroid proof is known in substance: …" are accurate and agree with §1.2 and with the hostile audit's S1. The new §3 title, "Known results and results known in substance", and the matching sentence in §1.6 are consistent with this.
+
+### Optional suggestions applied
+
+- **S1:** the wording on line 131, merged with audit 1's F5.
+- **S2:** [Sch14, pp. 570–571] at lines 87 and 225. This agrees with [MSY25, §9.2] and with [Gar26], Problem 9.1.
+- **S5:** the [numerical] label in Remark `rem:weilR3` (line 307).
+
+All three are correct.
+
+### Build and formalities
+
+**Build** (scratch copy in `/tmp/audit2_build_r1`):
+- four pdflatex passes, each with exit code 0;
+- 0 LaTeX warnings, 0 overfull or underfull boxes, no undefined references;
+- 15 pages, with 25 of 25 fonts embedded;
+- `pdftotext` output identical to that of the working-tree `main.pdf`.
+
+**Formalities:**
+- `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`; pdfauthor is "Curated by Paata Ivanisvili", and Creator and Producer are empty.
+- The acknowledgment is exactly "This work was done with Grok Bot and Cursor agents."
+- No company names appear anywhere else. I searched both the source and the PDF text.

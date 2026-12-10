@@ -1441,6 +1441,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Revision 1 done (16:09 PT; 15 pp.; md5 55510374… / f791835e…): all required fixes; 2.128 per audit 2's text; test_rev.txt not regenerated (timing varies;
   §8 states the exception); three optional suggestions applied. Source committed (PDF held back); confirmation requests sent to both auditors.
   Audit 1 confirmation (16:13 PT): PASS (F1–F6 in place; directional-derivative proof correct). Awaiting audit 2.
+  Audit 2 confirmation (16:14 PT): PASS → **PAPER FINAL** (Paper 94; 15 pp.; md5 55510374… / f791835e…); main.pdf committed; sheet and README updated.
 
 ## Twenty-ninth wave (launched 2026-12-09 14:32 PT; ~3 h, ≤ 2 cores at nice 10; STILL OPEN)
 - busemann-petty-5-8 (N112, N113 = fifth and eighth Busemann–Petty problems): note-writer + constructor A (bc-0ecae38c…): bodies of revolution (1D

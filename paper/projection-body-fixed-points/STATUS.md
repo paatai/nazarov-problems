@@ -1,7 +1,8 @@
 # STATUS — paper/projection-body-fixed-points
 
-Status: **Version 1, revision 1 (2026-12-10, 00:10 UTC): every required fix of both paper audits applied; awaiting
-confirmation.** `main.tex` md5 5551037452e18bcca0cd0db5039bd6e1, `main.pdf` md5 f791835ed3fde7cadfbf6013cde389e3, **15 pp.**
+Status: **FINAL (version 1, revision 1; 2026-12-09 16:14 PT). Passed both paper audits: audit 1 (`AUDIT_paper_1.md`) PASS WITH FIXES → confirmation PASS; audit 2 (`AUDIT_paper_2.md`) PASS WITH FIXES → confirmation PASS (sections "Confirmation round (revision 1)").** Paper 94.
+
+Earlier status: Version 1, revision 1 (2026-12-10, 00:10 UTC): every required fix of both paper audits applied; awaiting confirmation. `main.tex` md5 5551037452e18bcca0cd0db5039bd6e1, `main.pdf` md5 f791835ed3fde7cadfbf6013cde389e3, **15 pp.**
 Audit 1 (`AUDIT_paper_1.md`, F1–F6) and audit 2 (`AUDIT_paper_2.md`, F1–F8) both returned PASS WITH FIXES on version 1.
 History: Version 1: draft (2026-12-09, 23:25 UTC; `main.tex` md5 66084da6eb492b5094b649f8f61f7381, `main.pdf` md5
 f38137b70fe1b876e9b4779a9a6a8924, 15 pp.). Not committed: the writer ran no git commands that write, and did not edit the audit
