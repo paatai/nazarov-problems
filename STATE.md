@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-10 10:05 PT (= 2026-12-10 18:05 UTC; hour ~111.5 of 135). Sixth follow-up wave: N178 sixth pass VERIFIED (log γ needed; exact order γ^{1/2}log γ on [1,2]) and N060 sixth pass VERIFIED (atoms isolated; prob:full under (H1)); N029 λ < 1 and N112 odd n modest (unaudited). Running: paper v6 writers for chemotaxis-bound (bc-c0846b7b…) and reflectionless-products (bc-1ad1dba0…), N060 clean confirmation blind F2 (bc-f0ddcabe…), seventh-pass constructors G for N178 (two-sided τ_C, bc-c950a5b5…) and N060 (Lemma NS / without (H1), bc-ba5b72df…).
+Last updated: 2026-12-10 10:05 PT (= 2026-12-10 18:05 UTC; hour ~111.5 of 135). Sixth follow-up wave: N178 sixth pass VERIFIED (log γ needed; exact order γ^{1/2}log γ on [1,2]) and N060 sixth pass VERIFIED (atoms isolated; prob:full under (H1)); N029 λ < 1 and N112 odd n modest (unaudited). Running: paper v6 writers for chemotaxis-bound (bc-c0846b7b…) and reflectionless-products (bc-1ad1dba0…), N060 clean confirmation blind F2 (bc-f0ddcabe…), seventh-pass constructors G for N178 (two-sided τ_C, bc-c950a5b5…) and N060 (Lemma NS / without (H1), bc-ba5b72df…), and N029 constructor F (λ < 1, bc-9203ce27…).
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -1895,6 +1895,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - **Seventh follow-up wave (launched 10:03 PT; constructors ~2.5 h, ≤ 2 cores at nice 10, incremental saving):** N178 constructor G (bc-c950a5b5…): the main
   question Q1 — general lower bound τ_C ≥ cL²/(γ + log(2 + εM₀L²/γ)) (NOTE C5) and the matching upper bound in the diffusion-dominated regime (the two-sided form);
   N060 constructor G (bc-ba5b72df…): Lemma NS (ν(A′) = 0 under (H1), i.e. atoms + continuous density) and whether (H1) is automatic (or a counterexample without it).
+  Checkpoint 10:00 PT: remote in sync; README intro/disks from the generator; nothing stalled; load ~0.3. Added N029 constructor F (10:10 PT, bc-9203ce27…):
+  (OM_C) and question (a) for fixed λ ∈ (0,1) and every p (dimension-free gain or ε* → 0).
 - N178 constructor E done (07:15 PT): claims **‖P_t‖_{1→∞} ≤ Cγ^{1/2}log γ (t ≥ 2) ⟹ exponent exactly ½** (Lemma E4 replaces the false (M2D)). Hostile E
   (bc-3705946f…) and blind E (bc-c727e4f2…; R1–R4) launched (07:19 PT).
   Hostile E (07:35 PT): Theorem E VALID WITH FIXES, Corollary E1 VALID; Lemma 4.5 (one-pass in the ledger) re-derived by this audit; NEW AFAWCT. Blind E (07:37 PT):
