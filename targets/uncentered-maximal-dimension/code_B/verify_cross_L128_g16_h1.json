@@ -1,0 +1,2 @@
+{"file": "cert_cross_L128_g16_h1.txt", "mode": "crossing", "all_constraints_exact": true, "worst_scaled": 0.0, "area": 16382, "sum_w": "17178021817/1048576", "margin": 0.23821353912353516, "valid": true}
+exit 0

@@ -1441,6 +1441,12 @@ any statement a writer adds beyond the verified list gets its own blind check be
   functional equations), structural facts, a quantitative local result, numerics.
 - uncentered-maximal-dimension (N029) constructor B (bc-c6211ae1…): the fractional tiling lemma FPL in ℝ² (or a class beyond Trotter's Thms 1–2), a
   structured LP on Trotter's set (cover or dual certificate), n ≥ 3.
+  Constructor B done (16:01 PT; unaudited): **FPL_(2,1) is FALSE** [computer-assisted; exact integer dual certificate on V_* = 128×128 square minus two unit holes
+  16 apart: ∫w = |V_*| + 2.8785 with ∫_Q w ≤ |Q| for every boundary-touching square; finite check via a breakpoint lemma]; fails in every n ≥ 2 (products,
+  slicing; polycube ball in ℝ³); LSA_1 false in every n ≥ 2 (explicit crossing certificate f, ∫f = |V_*| + 0.2382); restricted |{M1_E>t}| ≥ |E|/t false for
+  t ≤ 3/4 (so Lerner's C_n(λ) < 1/λ); positive: FPL_(n,2^(n/2)) (C = 2 in the plane) ⟹ ε*_cube(2,p,1) > 0 for p < 2, C_n(λ) ≥ 1/(2^(n/2)λ). The conjectured
+  sharp value is not refuted. Missing: a dimension-free covering constant. NOTE: Paper 93 states FPL as open — needs v2 if verified. Blind statements B (R1–R6);
+  hostile B and blind B launched.
 - ad-regular-zbar-kernel (N053): blind C (bc-8ecd2c6f…) produced no file in 3 h → blind C2 (bc-b4d52eea…) launched with separate output files.
   Blind C (bc-8ecd2c6f…) ended with an activity timeout (14:39 PT), no output; blind C2 continues.
   Blind C2 done (15:15 PT, bc-b4d52eea…): R5 (Thm E) full proof; R6 detailed outline (stronger T*1 = ∞; two steps less checked); R1(a,c,d) from R6, (b) outline;

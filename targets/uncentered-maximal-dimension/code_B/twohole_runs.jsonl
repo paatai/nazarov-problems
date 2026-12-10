@@ -1,0 +1,2 @@
+{"L": 256, "g": 32, "h": 2, "area": 65528, "n_squares": 130535, "status": "Optimal", "tau": 1.000228914273756, "excess": 0.00022891427375593132, "excess_cells": 15.00029453067691, "crossover": false, "sec": 295.6}
+{"L": 256, "g": 16, "h": 1, "area": 65534, "n_squares": 130551, "status": "Optimal", "tau": 1.0000610378267194, "excess": 6.103782671940117e-05, "excess_cells": 4.000052936229622, "crossover": false, "sec": 367.3}

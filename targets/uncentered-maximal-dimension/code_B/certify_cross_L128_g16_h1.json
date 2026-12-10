@@ -1,0 +1,1 @@
+{"ok": true, "inside": false, "T": 1048576, "K": 20, "E": 20, "scale": 1.0, "worst_unscaled": 0.0, "worst_at_T": 0.0, "sum_w_int": 17178021817, "LB": 16382.238213539124, "LB_fraction": "17178021817/1048576", "area": 16382, "margin_cells": 0.23821353912353516, "relative_margin": 1.4541175627123376e-05, "certified": true, "L": 128, "g": 16, "h": 1, "mode": "cross"}
