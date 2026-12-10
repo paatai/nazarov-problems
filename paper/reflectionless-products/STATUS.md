@@ -1,3 +1,185 @@
+## Version 6: written, not yet audited (2026-12-10, paper writer)
+
+- Written by the paper writer from the sixth-pass sources below; **not audited**. It incorporates the coordinator's verdict on the sixth
+  pass (VERIFIED) and the coordinator's addendum of 10:13 PT, which records the clean confirmation blind F2 of Theorem I (committed in
+  `f4ad510e` during this task).
+- Files: `main.tex` md5 `75687543f9021192f3158b7f7343d3bc` (391,528 bytes, 2,613 lines); `main.pdf` md5 `a8ac31079f5dcae30f5a81e14b99e198`
+  (960,797 bytes, below 1 MB), **72 pp.** (pdfinfo; v5: 65 pp.).
+- v5 backups taken from git `HEAD` before editing: `/tmp/refl_v6_backup/main_v5.tex` (md5 `ce1c6aa0f39aae3e04a93f6739b1ef55`) and
+  `/tmp/refl_v6_backup/STATUS_v5.md` (md5 `f90f32b7b97a2b5bc0de7cb714fc8409`). `HEAD` still holds these v5 files.
+- Title unchanged: 'Reflectionless measures for Riesz transforms of codimension smaller than one: product measures and concentric spheres'
+  (all new results concern product measures, so the title stays accurate).
+- Formalities: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}`, acknowledgment sentence once
+  (unnumbered Acknowledgments subsection); no other company/product/tool names, e-mails or affiliations; the only URLs are `doi.org` links of
+  DOIs (two new, for [CFiP] and [PT]); arXiv identifiers as plain text, as in v5.
+- No git write command was run. Writes: `main.tex`, `main.pdf`, `STATUS.md` and ten new files in `code/`; scratch work only in `/tmp`.
+
+### Sources (read only)
+
+| file (`targets/reflectionless-products/`) | md5 |
+|---|---|
+| `constructor_F.md` | `4c3d5e23364d2cbc956162adcf27555a` |
+| `audit_hostile_F.md` (VALID WITH FIXES: F1–F4, optional corollary) | `959e59e100a20fb7d009eee094ab256f` |
+| `blind_statements_F.md` (level 1: R1–R3) | `c433c9a715a5fa4e2ffc84d25ca8c28a` |
+| `blind_reconstruction_F.md` (R1–R3 proved; access disclosure) | `73ec1a288fd393df0b38160ff208d953` |
+| `blind_statements_F2.md` (level 1: R1 only) | `09e8765ad44eff7e558ef20c6e39ecbb` |
+| `blind_reconstruction_F2.md` (R1 proved; isolated packet) | `5cfbf7c3ca524fb8cd2a6e141df2e879` |
+| `AUDIT.md` (coordinator; final reading, with the F2 record and the addendum) | `67253bdd76fbfadef478d207aae01166` (at the start of this task: `ed0d1a31933c0af92727d08e7c306a58`, without the F2 record) |
+| `NOTE.md` (status line updated by the coordinator during this task) | `5ae8f334610d88f9447dcb7ee12ccc5a` (at the start: `08655d74fe54fc497c6d45263fe5b71f`) |
+| `targets/ROLES.md` | `75d172d33b685f923181b853a76e43d5` |
+
+Code read: `code_F/`, `code_hostile_F/`, `code_blind_F/`, `code_blind_F2/` (and `code_E/periodic_gap.py`, already in `code/` since v5).
+Not used: `constructor_G.md` and `code_G/`, which belong to a later pass and appeared during this task.
+
+### Name map (constructor F → paper)
+
+| constructor F | paper | marker |
+|---|---|---|
+| Theorem I | Theorem IP (`thm:IP`), §1.8; proof §13.1 | both checks (R1) and the clean confirmation F2; the sentence in ℝ^d is ‡ |
+| blind F: Lemma 1, Lemma 2, Proposition 3 | Lemma 13.2 (`lem:window`), Lemma 13.4 (`lem:average`), Proposition 13.5 (`prop:isolation`, eq. 13.6), constants (13.1) (`eq:CF`) | organization and constants of blind F; the decomposition (13.3) (`eq:windowsplit`) is common to F, blind F and F2 |
+| Corollary I.1 | Corollary AC′ (`cor:ACp`) | both (R2(a)); "W_ν = c at every point of J" stays † through Remark 12.4 (`rem:AC`) |
+| Corollary I.2 | Corollary M″ (`cor:Mpp`) | both (R2(b)) on the line; the sentence in ℝ^d † |
+| Corollary I.3 | Corollary V″ (`cor:Vpp`) | both (R2(c)) on the line; the half-space sentence † (the blind had the line only) |
+| Corollary I.4 | Corollary X″ (`cor:Xpp`) | † (audit only); the parts from X(ii) (bounded components) and X(iii) carry the marker of Theorem X |
+| Corollary I.5 | Corollary 13.8 (`cor:structure`), summarized in §1.8 | † (audit only); F1 in (d) |
+| Remark I.6 | Remark 13.10 (`rem:gapbound`), summarized in §1.8 | both (R3); F2 applied |
+| Corollary I.7 | Corollary T″ (`cor:Tpp`) | first statement both (R2(d)); second statement (no finite union of at least two disjoint nondegenerate closed intervals) † |
+| audit, optional corollary | Corollary 13.9 (`cor:perfect`) | † (proposed and proved by the audit only) |
+| missing Lemma NS | statement (NS) in §14.1 | open; F3 applied in its discussion |
+| blind remark: the hypothesis of Proposition TH is never satisfied | text after Corollary 12.8, end of the T′ paragraph in §1.7, Remark 13.11 (`rem:superseded`), Remark 13.7(b) | from the coordinator's "for the paper" |
+| numerics of F, of the audit, of blind F and of F2 | Remark 13.12 (`rem:IPnum`), item (q) of §14.3 | [numerical] |
+
+The constructor's "Theorem I" is renamed IP because Theorem I of the paper is the half-line identity. Existing letters, numbers, Problems 1–6
+and Conjecture 1 are unchanged.
+
+### Numbering changes (v5 → v6)
+
+- New §1.8 "Isolated atoms" (`subsec:sixthresults`); old §1.8 Method → §1.9, §1.9 Scope → §1.10, §1.10 Verification → §1.11,
+  §1.11 Organization → §1.12.
+- New Section 13 "Isolated atoms" (`sec:isolated`): §13.1 Proof of Theorem IP, §13.2 Consequences; items (13.1) to Remark 13.12.
+- Old Section 13 → Section 14: §13.1–§13.3 → §14.1–§14.3; Lemma 13.1 (`lem:gap`) → 14.1, Lemma 13.2 (`lem:freefield`) → 14.2,
+  Remark 13.3 (`rem:poly`) → 14.3, Lemma 13.4 (`lem:slabatom`) → 14.4.
+- Everything else is unchanged (comparison of the `.aux` labels of v5 and v6: 11 changed, as listed, 0 removed, 22 new).
+
+### Changes from version 5
+
+1. New §1.8 and new Section 13 (see the name map): Theorem IP with a sketch of the mechanism and of the difference from Proposition TH;
+   Corollaries AC′, M″, V″, T″ and X″ with comments; a summary of Corollaries 13.8 and 13.9 and of Remark 13.10; (NS) as what remains
+   open under (H1).
+2. Proposition TH and Corollary AC1 (statements and † unchanged): after Corollary 12.8, "By Theorem IP, the hypothesis of Proposition TH is
+   never satisfied, on either side of an atom; so Proposition TH is vacuous, and Corollary AC1 is superseded by Corollary AC′", plus a sentence
+   on how the proof of IP differs (bound R_r by its value at r, divide by m(r) before averaging). The same is said at the end of the T′
+   paragraph of §1.7 and in Remark 13.11; Remark 13.7(b) compares the two arguments.
+3. (AC-atom) in §14.1 (statement kept): "Corollary AC′ proves (AC-atom), and Theorem IP proves the stronger statement that every atom is an
+   isolated point of the support. With (AC-atom), Corollary M′ and Theorems V′ and X′ give Corollaries M″, V″ and X″." The v5 description of
+   a putative counterexample is kept as history ("In the fifth version, a counterexample … was known to need …"), with the fat Cantor
+   example; the paragraph ends with: a proof had to use more than the maximum principle, and the proof of IP uses the balance of forces on
+   a window (§1.9).
+4. Problem 1 (`prob:full`): title "Full support; answered under (H1)"; the discussion now says that Corollary M″ gives the answer under (H1)
+   (by IP there are no atoms, and Theorem AC applies), and that without (H1) the problem is open because Lemma 3.4 is unavailable; the same
+   update in the §14 introduction, in §1.1, after Proposition M, after Corollary M′ (the measures of its second statement do not exist), in
+   Remark 8.13(b) and in §1.10.
+5. New statement (NS) in §14.1 with its discussion: equivalent form via Corollary 13.8; it holds if A′ is countable; examples; no argument and
+   no counterexample known; why the proof of IP does not apply; F3 (the vacuous clause deleted).
+6. Other superseded v5 text updated: abstract tail; keywords (+ isolated atoms); §1.6 end; §1.7 introduction (the no-interior-atom assumption
+   always holds); comments after Theorems V′ and X′ (their atom hypotheses can be deleted) and after Corollary T′ (accumulating atoms are
+   isolated, Theorem IP); end of §1.7 ("The fifth version left open … The sixth version gives the negative answer"); §1.9 (new paragraph:
+   mechanism, the new step credited to the write-up, the organization of Section 13 credited to the first blind reconstruction, novelty
+   F4 with the audit's literature search, [PT] as closest work, [CFiP]); §1.10; §1.11 ("six passes"; new paragraph "Results added in
+   version 6"; markers extended to §§1.6–1.8, Sections 11–13 and versions 4 to 6); §1.12; Remark 11.8(a) (Corollary V″); Remark 11.15(b)
+   (by Corollary T″ both statements hold without m₁|supp ν ≪ ν, †); Proposition 12.5 comment ("By Corollary AC′, there is no such measure");
+   Remark 12.9(a) (now refers to Theorem IP instead of Theorem R(c)); Problem 2 (V″, X″); Problem 3 and the paragraph after Lemma 14.1 (T″;
+   endpoints in A′); Problem 4 (the singular continuous part is carried by A′, † Corollary 13.8); the growth paragraph after Conjecture 1
+   († Corollary X″); §14.3 introduction; new item (q).
+7. Bibliography: + [CFiP] J. A. Carrillo, A. Figalli, F. S. Patacchini, AIHP C 34 (2017) 1299–1308, doi:10.1016/j.anihpc.2016.10.004;
+   + [PT] L. Prat, X. Tolsa, Ann. Acad. Sci. Fenn. Math. 40 (2015) 957–968, doi:10.5186/aasfm.2015.4055; both checked against Crossref.
+
+### Code added (`code/`, byte-for-byte copies; 84 files in `code/`, largest new file 15,770 bytes)
+
+| file | md5 | origin | rerun (fresh `/tmp/refl_v6_rerun_182121`, one thread, wall) |
+|---|---|---|---|
+| `check_window.py` | `4548adf1e872e1ed9e79507a4561aeaf` | `code_F/` (write-up) | 0.4 s |
+| `check_window_output.txt` | `0aa8c3940be183e90343ed4c0353b673` | `code_F/` | identical |
+| `check_hostile_F.py` | `4780d847b84fc916c634a98bb05dd3b0` | `code_hostile_F/` (audit) | parts A+D 11.7 s, B 2.3 s, C 43.4 s |
+| `check_hostile_F_output.txt` | `4620500838a75273849c2cc3151002da` | `code_hostile_F/` | all numeric lines identical; the stored file also has quadrature warnings with an absolute path |
+| `check_window_thmJ.py` | `5480d640bc12ee500143794b4b18dd82` | `code_blind_F/` (blind F) | 76.8 s |
+| `check_window_thmJ_output.txt` | `ed93a3f2ccd492763b39a329902d4388` | `code_blind_F/` | identical |
+| `check_window_lattice.py` | `d7bb0e68e0d48c99c37d1692d7a4ce54` | `code_blind_F/` | 0.4 s |
+| `check_window_lattice_output.txt` | `6cbc5d6df28629738095a69443ae5ab5` | `code_blind_F/` | identical |
+| `check_block_balance.py` | `ab71e66048794bd40b638835e460de12` | `code_blind_F2/` (blind F2) | 25.2 s |
+| `check_block_balance_output.txt` | `f71efc463760fddd088978e555315f8d` | `code_blind_F2/check_block_balance.out` (renamed) | identical except the stored file's trailing blank line and timing lines |
+
+`check_hostile_F.py` imports `periodic_gap.py` (in `code/` since v5, identical to `code_E/`). Python 3.12.3, numpy 2.5.5, scipy 1.18.1, mpmath
+1.3.0. No new computations; only reproductions of stored outputs.
+
+### Markers
+
+- ‡ (new in the paper, seen by no check): the sentence in ℝ^d of Theorem IP and its proof (end of §13.1). Nothing else is ‡.
+- † (one check of the sixth pass): the sentences in ℝ^d of Corollaries M″ and V″; the second statement of Corollary T″; Corollary X″;
+  Corollary 13.8; Corollary 13.9; Remark 11.15(b) addition (via Corollary T″); "W_ν = c at every point" after Corollary AC′ (Remark 12.4, as
+  in v5); statements resting on these carry the qualification (e.g. Problem 4, the growth paragraph).
+- Verified by both checks: Theorem IP on the line (also by F2), Corollary AC′, the statements on the line of Corollaries M″ and V″, the first
+  statement of Corollary T″, Remark 13.10.
+- [numerical]: Remark 13.12, item (q).
+
+### Proof details new in the paper
+
+1. ‡ Theorem IP in ℝ^d (§1.8 statement; proof at the end of §13.1): Theorem A, supp(m_{d−1}⊗ν) = ℝ^{d−1}×supp ν, and the restriction of
+   m_{d−1}⊗ν to ℝ^{d−1}×{p} is ν({p}) times the surface measure.
+2. C₁ = |c| + C_F throughout §13.1 (blind F used the signed c + C_F in its Lemma 1 and Proposition 3); a harmless weakening, no marker.
+3. Remark 13.10: the check that Proposition 13.5 applies with a = g (ν((0,r]) ≥ ν((g−δ,g+δ)) > 0 for r > g, δ = min(r−g, g)), the bounds
+   4^β ≤ K and 2^β ≤ K, and the explicit form g ≥ (w/(K(N₀+C₁)))^{1/β} (F2); no marker.
+4. Corollary 13.8(b): the proof goes through Theorem R(a) on the components of ℝ∖Ā (absolute continuity, endpoints of Λ_O Lebesgue-null,
+   int S ∩ Ā = ∅); no new marker beyond the † of the corollary.
+5. Remark 13.11 adds, as immediate consequences of Corollary AC′: Theorem R(c), Proposition 12.5 (FAT) and the second statement of
+   Corollary M′ concern situations that do not occur; the atom hypotheses of Theorems V′ and X′ always hold; the endpoints not covered by
+   Corollary T′ are the points of A′ that are limits of atoms from the side of the support (also used in §14.1 and §1.10).
+6. Remark 11.15(b): both statements hold without m₁|supp ν ≪ ν, by Corollary T″ (marked †).
+7. Small steps written out by the writer: the one-sided reduction in the proof of IP (the smaller of two radii); dominated convergence for
+   (a/τ)^β 1_{(4a,1/2]} ≤ 4^{−β}; the converse "isolated point ⇒ atom" in Corollary AC′; J = (−n,n) in Corollary M″.
+
+### Discrepancies between constructor F, the audit and the blind reconstructions, and their resolution
+
+1. Constructor's Remark I.6 had a "g → 0 with the rest fixed" sentence; audit F2: state an explicit lower bound for the gap and drop the
+   sentence. Applied (Remark 13.10, summary in §1.8).
+2. C_F: constructor 4^β ν({½<|τ|≤1}) + (β/4)(4/3)^{1+β} ∫_{|τ|>1}|τ|^{−1−β}dν, blind (4^β+1) ν({½<|τ|≤2}) + β2^{β−1}∫_{|τ|>2}|τ|^{−1−β}dν; both
+   bound |F| on [0,¼]. The paper uses the blind's (13.1); item (q) says which formula each script uses.
+3. Range: g ≤ 1/16 (constructor) versus g₀ = 1/8 (blind); the paper uses 1/8. K_β = 2^β max{4^β3^{1−β}/(1−β), 2^β} (constructor) equals
+   K = 8^β3^{1−β}/(1−β) (blind).
+4. Signed versus absolute C₁: resolved by |c| + C_F throughout (item 2 above).
+5. Averaging: the constructor averages over (0,s) and uses N₀ (admissibility of the atom); blind F averages over (a,2a) with dominated
+   convergence; F2 over [s,2s]. The paper follows blind F, so the proof of IP does not use the admissibility of the atom (Remark 13.7(a));
+   N₀ enters only Remark 13.10. The audit's check of the constructor's averaging step is reported in item (q).
+6. Left side: reflection (constructor, blind F, paper) versus a mirror computation (F2); recorded in §1.11.
+7. Constructor's I.1 includes "W_ν = c at every point of J"; the blind's R2(a) has Lebesgue-a.e. only. Kept † through Remark 12.4.
+8. The ℝ^d forms: the coordinator lists that of I.2 as one-pass (†); that of I.3 is also one-pass, since the blind had only the line (†);
+   the ℝ^d form of Theorem I was not stated by the constructor (‡ in the paper).
+9. Audit F1 (Corollary 13.8(d)), F3 ((NS) discussion) and F4 (novelty, §1.9) applied; the optional corollary is Corollary 13.9 (†).
+10. Blind F's access disclosure and the coordinator's acceptance are recorded in §1.11, followed by the outcome of F2 (main.tex line 507).
+
+### Items for the auditors
+
+1. The F2 sentence (`main.tex` line 507, §1.11, paragraph "Results added in version 6", beginning "This reconstruction proved Theorem IP on
+   the line"): written from `blind_reconstruction_F2.md`, its record in `AUDIT.md` and the coordinator's addendum of 10:13 PT; it replaces the
+   placeholder for the pending outcome. Please check its wording.
+2. The ‡ sentence in ℝ^d of Theorem IP.
+3. Marker choices: † on the half-space sentence of Corollary V″ (not in the coordinator's one-pass list, but the blind had only the line); †
+   on Corollary 13.9 (audit proposal) and on the Remark 11.15(b) addition (it could be argued ‡); "W_ν = c at every point" kept †.
+4. Remark 13.11 calls Proposition 12.5 (FAT) and Theorem R(c) vacuous as immediate consequences of Corollary AC′; the audit did not recheck
+   FAT individually.
+5. Item (q): precisions as in the scripts (`check_window.py`: Hurwitz weights 30 digits, rest double precision; `check_window_thmJ.py`: 15
+   digits; `check_window_lattice.py`: 20 digits; `check_block_balance.py`: Hurwitz values 30 digits, direct sums double precision); all numbers
+   quoted are present in the stored outputs.
+6. Not touched: other papers with uncommitted changes by others in the working tree (`paper/chemotaxis-bound/`).
+
+### Build report
+
+Four pdflatex passes (pdfTeX 3.141592653-2.6-1.40.25, TeX Live 2023/Debian) in the fresh directory `/tmp/refl_v6_20261210_183542_a`, with
+`SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1`, so that CreationDate and ModDate are 2026-12-09 04:40:00 UTC as in v5 and the PDF is
+reproducible (an independent build in `/tmp/refl_v6_20261210_183547_b` gave the same md5). Only `main.pdf` was copied back. 0 errors, 0 LaTeX,
+package or pdfTeX warnings, 0 overfull or underfull boxes, no undefined references or citations, no '??' in pdftotext; pdfinfo: Title as
+above, Author 'Curated by Paata Ivanisvili', Creator and Producer empty (as in v5), 72 pages; the acknowledgment sentence occurs once.
+
 ## Version 5: FINAL (2026-12-10 15:51 UTC) — both v5 auditors confirmed revision 1 (PASS, PASS)
 
 Audit 1 confirmation (`AUDIT_paper_1_v5.md`): PASS — the 19 replacements applied to the audited source reproduce `main.tex` byte for byte; [BHS, §4.4] correct (Theorem

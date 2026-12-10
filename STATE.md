@@ -1928,7 +1928,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (stronger); AUDIT, NOTE, YAML, sheet, README updated. Clean confirmation blind F2 of R1 (bc-f0ddcabe…, isolated packet /tmp/n060_clean; outputs in
   /tmp/n060_clean/out/, to be copied into the target) and paper v6 writer (bc-1ad1dba0…; leaves one sentence on the F2 outcome for the coordinator) launched (09:55 PT).
   Clean blind F2 (10:10 PT): **R1 PROVED** (only lem:pointwise; clean access); copied into the target; AUDIT addendum: Theorem I = hostile + two level-1 blinds.
-  TODO when the v6 writer returns: fill its marked sentence on the F2 outcome (confirmed, clean access) before the paper audits.
+  Paper v6 written (10:40 PT; 72 pp.; main.tex 75687543…, main.pdf a8ac3107…; the writer already filled the F2 sentence from the AUDIT addendum,
+  §1.11 line 507). Paper v6 audits 1 and 2 launched.
 - N178 constructor F done (09:07 PT): claims **log γ is needed** (‖P_Tρ₀‖_∞ ≥ cγ^{1/2}T⁻¹log γ for γ ≥ γ₀, 1 ≤ T ≤ γ^{1/2}) and the upper bound for all t ≥ 1 ⟹
   **exact order γ^{1/2}log γ on t ∈ [1,2]**. Hostile F (bc-bebcb1f2…) and blind F (bc-dbb011d4…; R1–R6) launched (09:10 PT).
   Hostile F (09:32 PT): F1, F8, F9 VALID (minor fixes 1–4; F8's a < 1 < r₀ hitting-density dependency to disclose); NEW AFAWCT. Blind F (09:36 PT):
