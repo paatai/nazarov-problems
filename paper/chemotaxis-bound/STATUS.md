@@ -1,3 +1,19 @@
+## Version 6, revision 1 (coordinator, 2026-12-10 19:26 UTC) — awaiting confirmation by both auditors
+
+Both v6 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v6.md`, md5 bdbdc6b4d6e33a5f4b57ce17eb5c25f2: R1–R2, optional O1–O4; audit 2 `AUDIT_paper_2_v6.md`,
+md5 64ad6de286eb7482a73060c5d2f4b4a3: fixes 1–4, optional O1–O7); no mathematical error. Revision 1 = 14 exact replacements in `main.tex` plus 2 edits of
+`code/README.txt`: (1) §1.10, the line seen by the blind reconstruction also named Lemmas 9.15 and 9.16 (a1 R1 = a2 fix 2; a1's wording; the coordinator's
+sixth-pass verdict was annotated in AUDIT.md accordingly); (2) Remark 7.10(c): 'the mean of the computed density' (a2 fix 4) plus the discretization sentence
+0.453 → 0.456 (halved mesh) and E₁τ = 0.4574 from Remark 9.19(c) (a1 R2); README: the same wording (a2 O7) and the pointer to the fine=0.005 line (a1 R2);
+(3) §1.10 version-3 paragraph in the past tense, only ε(γ) and A(γ) keep † (a2 fix 1); (4) after Corollary 9.20: inside c⁻¹(·) the coefficients are 1 and 2
+(a2 fix 3); (5) 'increasing function s ↦ (t−s)^{−1/2}', twice (a2 O1); (6) marker legend: the blind's constants for Theorem N (≈10^{11}, ≈10^{−6}), the explicit
+10^{28} and 4·10^{−6} checked by the audit only (a1 O1); (7) the blind's constant 0.075 in Lemma 9.18(b) (a1 O2); (8) 'the bound of Proposition 8.22 with
+745γ^{1/4} in place of K_♭(γ)', twice (a1 O3); (9) the form of Theorem N given to the blind (a2 O2); (10) the intermediate bound (0.8285 log γ + 1.67)/γ checked by
+the audit only (a2 O3); (11) after Problem 12.7: the decomposition τ_a = τ₁ + σ of the proof of Lemma 8.21 (a2 O5); (12) Remark 9.7: a paragraph break so that ‡
+covers only the 1 < T ≤ 2 argument (a2 O6). Not adopted: a2 O4 (optional; no unchecked dependence). `main.tex` md5 1eef525f783712039711d283f998687e; `main.pdf`
+md5 96c2327b9a360424ea7a6dd49107d96d, 51 pages; `code/README.txt` md5 ec628014668e4e3f33b1e743ed24b83a; four pdflatex passes in `/tmp/chemo_v6_rev1_192526`:
+0 errors, 0 warnings, 0 overfull or underfull boxes, no '??'; Author 'Curated by Paata Ivanisvili', Creator and Producer empty.
+
 ## Version 6 — WRITTEN, NOT YET AUDITED (2026-12-10, paper writer)
 
 **Files.** `main.tex` md5 `798a096a600546fb9152ce3901c0f539` (271516 B); `main.pdf` md5 `fa098d52d66095678f0ffb52e78e9546` (888465 B), **51 pages**;

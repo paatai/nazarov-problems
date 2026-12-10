@@ -310,10 +310,13 @@ Section 7, Remark 7.10(c)
                                      radial_kernel_indep/prop_a_check_out.txt, lines T=1.0
   0.598 and 0.884 against 511.2 and 660.0:
                                      lines "worst over these starts" of radial_kernel_indep/e2e_check_out.txt
-  maximum density of tau under P_1 (0.549, 0.451, 0.452, 0.471 gamma) and E_1 tau (0.522, 0.451, 0.447,
+  maximum density of tau under P_1 (0.549, 0.451, 0.452, 0.471 gamma) and the mean of the computed density of tau (0.522, 0.451, 0.447,
   0.453 log(gamma)/gamma) for gamma = 35, 1e2, 1e3, 1e4:
                                      lines "from x=1" of radial_kernel_indep/hitting_check_out.txt (for gamma = 1e4
                                      the line with fine=0.01)
+  mean of the computed density of tau, about 0.456 log(gamma)/gamma for gamma = 1e4 with the mesh width and the time step halved:
+                                     the line "from x=1" of the block with fine=0.005 in
+                                     radial_kernel_indep/hitting_check_out.txt
 Section 7, constants of Lemmas 7.6-7.8, Propositions 7.9 and 7.12, Theorem 7.13 and Corollary H
                                      radial_kernel_indep/constants_check_out.txt (an independent check; the paper
                                      states the corrected constants 0.307 and 0.606 of the audit; the corrected

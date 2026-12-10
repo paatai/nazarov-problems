@@ -1948,7 +1948,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   on [1,2]); (∗) removed everywhere (closed by blind F Lemma 5.3); † on Lemmas 9.15, 9.16 (F-A, F2). Paper v6 audits 1 and 2 launched; the seventh pass (τ_C) will go
   into a version 7 if verified.
   Paper v6 audit 2 (11:18 PT): PASS WITH FIXES (4 text fixes: §1.10 v3 paragraph tense; blind disclosure named F-A/F2 too (AUDIT correction added);
-  delay coefficients 1 and 2 in the c⁻¹(·) convention; Remark 7.10(c) 0.453 → 0.4574). Awaiting audit 1.
+  delay coefficients 1 and 2 in the c⁻¹(·) convention; Remark 7.10(c) 0.453 → 0.4574). Audit 1 (11:23 PT): PASS WITH FIXES (R1 = fix 2, R2 = fix 4;
+  optional O1–O4). Revision 1 (11:26 PT): 14 replacements + README; main.tex 1eef525f…, main.pdf 96c2327b…, 51 pp.; confirmations requested from both auditors.
 - Sixth wave (launched 08:36 PT; STILL OPEN problems; gaps named by the latest verified passes): uncentered-maximal-dimension (N029) constructor E (bc-56cce811…;
   fixed λ ∈ (0,1), every p: repair the centred transport or a decaying family); chemotaxis-bound (N178) constructor F (bc-1decfdcd…; is log γ needed; T ∈ (1,2),
   N(γ,1)); busemann-petty-5-8 (N112) constructor F (bc-a796ed77…; odd n ≥ 5 bodies of revolution: variation diminishing for the half-order operator, slicing);
