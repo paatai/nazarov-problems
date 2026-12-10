@@ -1,0 +1,96 @@
+=== Section 1 ===
+c0 = (2e)^(-1/2)                                             =           0.4288819425   claim <=     0.42889000   ok
+c1 = (3/2)^(3/2) e^(-3/2)                                    =           0.4099162789   claim <=     0.40992000   ok
+log c_j bound at m=3: 1/(8m)+1/(16m^2)-log(2pi)/2            =          -0.8703274221   claim <=    -0.87030000   ok
+exp(bound)                                                   =           0.4188143977   claim <=     0.41890000   ok
+  max_{1<=j<=20000} c_j = [0.4099162789 +/- 4.19e-11]  (< c0 for all j checked)
+C2 = (2 sqrt(2 pi))^(-1)                                     =           0.1994711402   claim <=     0.19947100   SLIP (certain)
+C2' = c0/sqrt2 = (2 sqrt e)^(-1)                             =           0.3032653299   claim <=     0.30327000   ok
+C2' vs (2 sqrt e)^-1 difference (should be 0)                =                  0e-59   claim <=  1.0000000e-50   ok
+
+=== Section 2 (Theorem 2.2) ===
+Step 2 factor 2(1/sqrt2 + pi^-1/2 g^-1/2), g=100             =            1.527051479   claim <=      1.5270000   SLIP (certain)
+Step 2: factor * C2                                          =           0.3046026997   claim <=     0.30500000   ok
+C_F(100) = 2(1+sqrt(2/pi)/10)/(2 sqrt e)                     =           0.6549248046   claim <=     0.65500000   ok
+1 + sqrt(2/pi)/10                                            =            1.079788456   claim <=      1.0798000   ok
+limit C_F -> e^(-1/2)                                        =           0.6065306597   claim <=     0.60660000   ok
+
+=== Section 3 ===
+max_w w e^{w/2-w^2/8} at w=1+sqrt5                           =            4.407801328   claim <=      4.4079000   ok
+Mbar(100)/100^2                                              =          0.09149006922   claim <=    0.091500000   ok
+e^{(gamma+2) l} at 100: exponent                             =           0.1632000000   claim <=     0.16320000   SLIP
+v*(100)                                                      =            7.121320344   claim >=      7.1200000   ok
+R*(100) = 24/v*                                              =            3.370161549   claim >=      1.0000000   ok
+gamma/4-1-v* at 100                                          =            16.87867966   claim >=              0   ok
+0.248 v*(100)                                                =            1.766087445   claim >=     0.29290000   ok
+1 - r1                                                       =           0.2928932188   claim <=     0.29290000   ok
+ell=16/gamma^2 at 100                                        =         0.001600000000   claim <=   0.0016000000   SLIP
+eps(100)                                                     =            51.31004629   claim <=      51.400000   ok
+eps(200)                                                     =            6.439990782   claim <=      6.5000000   ok
+eps(400)                                                     =          0.01474607749   claim <=    0.015000000   ok
+eps(1000)                                                    =        3.717541717e-12   claim <=  4.0000000e-12   ok
+  eps(100) = [51.310046 +/- 2.94e-7]   T1 = [9.7491e-8 +/- 4.60e-13]   T2 = [0.056082543 +/- 3.40e-10]
+  rigorous upper bound of eps on [100,1e4] (subdivision): [51.361369 +/- 1.95e-7] attained on the cell starting at 100.0
+u-derivative of log(g^2 T2) at u=10 (must be < 0)            =          -0.2287220694   claim <=              0   ok
+d/dg (g/4-1-v*) at g=100 (min over g>=100)                   =           0.2073223305   claim >=     0.20700000   ok
+d/dg log(g^2 v*) at g=100 (max over g>=100)                  =          0.02599294337   claim <=    0.026000000   ok
+
+=== Section 4 (Lemma 4.5) ===
+A(100)/gamma^(1/2)                                           =            7.750703848   claim <=      7.7600000   ok
+A(200)/gamma^(1/2)                                           =            3.018378066   claim <=      7.7600000   ok
+A(400)/gamma^(1/2)                                           =            2.523648233   claim <=      7.7600000   ok
+A(1000)/gamma^(1/2)                                          =            2.487336928   claim <=      7.7600000   ok
+4 C_F(100)                                                   =            2.619699218   claim <=      2.6200000   ok
+51.4/10                                                      =            5.140000000   claim <=      5.1400000   SLIP
+asymptotic 4 e^{-1/2}                                        =            2.426122639   claim <=      2.4300000   ok
+
+=== Section 5 (Theorem 5.1) ===
+2 sqrt(7.76)                                                 =            5.571355311   claim <=      5.5720000   ok
+(gamma) 64 + 8 sqrt2                                         =            75.31370850   claim <=      75.400000   ok
+(delta) 16 + 4 sqrt2 * sqrt2                                 =            24.00000000   claim <=      24.000000   SLIP
+(delta) 4 sqrt2 * 5.572                                      =            31.51999188   claim <=      31.600000   ok
+(epsilon) e^{1/4}(64 + 8 sqrt2)                              =            96.70471594   claim <=      96.800000   ok
+(zeta) 128 sqrt2 + 256 sqrt2 = 384 sqrt2                     =            543.0580080   claim <=      543.10000   ok
+(zeta) 384 sqrt2 <= 680                                      =            543.0580080   claim <=      680.00000   ok
+(zeta) e^{1/4}(40 + 8.5 sqrt2)                               =            66.79604902   claim <=      66.900000   ok
+(zeta) e^{1/4} 8.5 * 5.572                                   =            60.81401179   claim <=      60.900000   ok
+H(0)-H(a1) bound gamma*(gamma^-1/2)^2/2                      =           0.5000000000   claim <=     0.50000000   ok
+640 pi / (2 pi)                                              =            320.0000000   claim <=      320.00000   ok
+66.9/(2 pi)                                                  =            10.64746569   claim <=      10.700000   ok
+60.9/(2 pi)                                                  =            9.692536034   claim <=      9.7000000   ok
+10.7 + 9.7 * (1e8)^(1/4)  vs 320 (max is 2nd for gamma>=1e8) =            980.7000000   claim >=      320.00000   ok
+crossover gamma where 10.7+9.7 g^(1/4) = 320                 =            1033790.990   claim <=      1030000.0   SLIP (certain)
+asymptotic (zeta)/(2pi): e^{1/4} 8.5 * 2 sqrt(4 e^{-1/2}) / (2 pi) =            5.411268065   claim <=      5.5000000   ok
+
+=== Section 6 ===
+(0) 1.5 * (1+r1)/2                                           =            1.280330086   claim >=      1.2803000   ok
+(0) ratio delta/Delta >= 1.2803/2                            =           0.6401650429   claim >=     0.64000000   ok
+(2) sqrt2 e^{-1/2}/(2 sqrt pi)                               =           0.2419707245   claim <=     0.24200000   ok
+(2) * e^{1/2 + 1/100}                                        =           0.4029517170   claim <=     0.40300000   ok
+(2) sqrt(0.806)                                              =           0.8977750275   claim <=     0.89800000   ok
+(2) 8 + 8 sqrt2 * 0.898                                      =            18.15971023   claim <=      18.200000   ok
+(3) e^{0.255} * 8/(2 sqrt pi)                                =            2.912260018   claim <=      2.9120000   SLIP (certain)
+(3) e^{1/4+1/(2g)} at g=100 is e^0.255                       =            1.290461621   claim <=      1.2904700   ok
+(3) sqrt(2/e)                                                =           0.8577638850   claim <=     0.85800000   ok
+(3) sqrt(2/e) + e^{-1/2}                                     =            1.464294545   claim <=      1.4700000   ok
+(3) p = (1-r1)/2 > 1/8                                       =           0.1464466094   claim >=     0.12500000   ok
+(4) e'v' <= (1-r1)/2 * 1/8 (times gamma)                     =          0.01830582618   claim <=    0.018300000   SLIP (certain)
+(4) 1 - sqrt2/(0.853553*10)                                  =           0.8343145751   claim >=     0.83400000   ok
+(4) kappa/gamma/4                                            =           0.2133883476   claim >=     0.21340000   SLIP (certain)
+(4) exponent coefficient kappa e'^2/(4 c) * 0.834^2 c        =           0.1484235455   claim >=     0.14850000   SLIP (certain)
+(4) prefactor (1/2) e^{2*0.834*kappa/(4 gamma)}              =           0.7137550686   claim <=     0.71400000   ok
+(4) 7/16 * kappa/gamma                                       =           0.3734296084   claim >=     0.37340000   ok
+(4) 0.714 sup x e^{-0.1485*0.3734 x} (as written)            =            4.736995396   claim <=      4.7500000   ok
+(4) same with the correct coefficient 0.148424               =            4.737433998   claim <=      4.7500000   ok
+(4) first term 0.0092 g^2/(e^{0.125 g}-1) at g=100           =        0.0003428533695   claim <=    0.010000000   ok
+(4) 8 * 2.91226 (F(u) constant)                              =            23.29808014   claim <=      23.300000   ok
+(4) 8 sqrt2 sqrt(23.3)                                       =            54.61135413   claim <=      54.600000   SLIP (certain)
+(4) sqrt(1+1.47) e^{-(0.32008-0.125)}                        =            1.293079463   claim <=      1.2930000   SLIP (certain)
+(4) 8 + 54.611*1.29308                                       =            78.61682045   claim <=      78.600000   SLIP (certain)
+(4) ... still <= 98                                          =            78.61682045   claim <=      98.000000   ok
+(5) 16 + 8 sqrt2 sqrt(51.4)                                  =            97.11226788   claim <=      97.200000   ok
+6.5: 16 sqrt(0.655)                                          =            12.94913124   claim <=      12.950000   ok
+6.5: log(2 - r1)/4                                           =          0.06422062808   claim >=    0.064000000   ok
+6.5: 100^{1/4} e^{-1.6}                                      =           0.6384528485   claim <=     0.64000000   ok
+6.5: 8 + 12.95*0.64                                          =            16.28800000   claim <=      16.300000   ok
+6.4: gamma/4 log 2 at gamma=100 (sup of delta_a)             =            17.32867951   claim <=      17.330000   ok

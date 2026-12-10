@@ -92,3 +92,13 @@ FAR AS WE CAN TELL (Theorem R). K′ is valid (under Klartag's hypotheses) but i
 localization proof, so it does not count as a transference-plan proof in ℝ^n. **N105 stays PARTIAL (stronger):** a transference-plan proof for
 n ≥ 2 (beyond K2's class) remains open; the missing lemma is K2 without the monotonicity hypothesis (a two-dimensional L2). Paper: version 2 of
 `paper/dilation-transport/`.
+
+## Third pass (constructor C, finished 2026-12-10 04:44 PT; `constructor_C.md`, md5 ded6da173189aad0c458de00f0fd504c) — UNAUDITED; no audit commissioned
+Task: Proposition K2 without the monotonicity hypothesis (b), assuming (I2) along all Knothe rays (Problem prob:K2). Not proved in general. Claimed [proved]: C1
+(under (a) every boundary-ray density is κ-concave); C2 (K2 with (b) replaced by a per-ray share condition (S), using (I2) along the boundary rays; sharp
+constant; (S) and (b) incomparable [numerical]); C4 ((S) ⟺ s·w·ρ′(0) ≤ (1 − κ)(1 − s)ρ(0)²); C2″ (a class of uniform-square cores where (b) fails and the sharp
+bound holds); C3 (a small weakening of (b)); C6 (uniform square: closed form of the best bound from boundary rays alone; sharp iff ∫(r₁ − r₀)₊ ≤ 2(1 − √s)²);
+C7 (counterexample: boundary rays alone do not suffice — some B satisfies (I2) on every boundary ray with μ(K∖B) < φ(μ(C)); interior rays must be used).
+[numerical] the same comb sets pass (I2) on 15,858 interior segments. Missing: the 'interior combs' lemma of §8. Coordinator's decision (2026-12-10 04:52 PT, under
+the owner directive to spend compute on main results): the results are modest and do not change the status of N105 (PARTIAL); recorded unaudited, no audit
+commissioned now (to be revisited only if capacity frees).

@@ -69,3 +69,14 @@ with the factor for a ∈ [a₂, 1] (C = 98, c = 0.16); as stated it fails for l
 - Hostile audit C (bc-60b933ae…) → `audit_hostile_C.md` (code in `code_hostile_C/`).
 - Blind reconstruction C, level 1 (`blind_statements_C.md`: R1 Bessel bounds, R2 conj:F, R3 conj:L(iii), R4 on-diagonal bound, R5 global radial bound, R6 test of
   conj:L(ii); bc-76edd811…) → `blind_reconstruction_C.md` (code in `code_blind_C/`).
+
+## Hostile audit C (bc-60b933ae…, `audit_hostile_C.md`), finished 2026-12-10 04:45 PT — recorded by the coordinator
+**VALID WITH FIXES; no fatal, serious or moderate finding; 13 minor fixes.** VALID: (F2a), (F2b), Lemma 2.1, Lemmas 3.2–3.4, Cor. 4.2, Lemmas 4.3–4.5, 6.1, 6.2,
+Prop. 6.5, **Theorem 4.1** (every x > 0; H nonincreasing everywhere). VALID WITH FIXES: mixture lemma and Lemma 2.1 (citation nits); Theorem 2.2 (1.527 → 1.5271);
+Prop. 3.1 ('superexponentially' wrong: exponential in γ); **Theorem 5.1** (case (β) wording; Remark 5.2(a)'s dependency list incomplete; the claim that it uses no
+single-pass result still holds); Theorem 6.3 (six under-rounded constants; the constant 98 holds). §6.4 (conj:L(ii) fails as stated): confirmed with an independent
+solver recording visits to a′ (a²S(a) levels off near 6·10⁻⁸ out to a = 128); exact scaling proves the failure, so the tag can become [proved]; the '≈ 1.22' ratio
+holds only for a ≤ 4 at γ = 100. Constants confirmed (ball arithmetic): C_F = 0.65492; ε(100) = 51.310 (rigorous sup 51.361 on [100, 10⁴]); A = 7.7507γ^{1/2};
+66.796/2π = 10.63 ≤ 10.7, 60.814/2π = 9.679 ≤ 9.7, 640π/2π = 320. Scripts reproduce (two γ = 400 rows at the double-precision floor). Novelty: mixture formula KNOWN
+(noncentral chi-square); **conj:F's index-uniform bound NEW AFAWCT** (Byczkowski–Małecki–Ryznar's constants depend on the index); **the γ^{1/4} radial bound NEW
+AFAWCT** (none of the 17 works citing the source address it). Awaiting blind C before the verdict.

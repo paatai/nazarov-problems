@@ -1755,6 +1755,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N178 constructor C done (04:17 PT; unaudited): Bessel bounds (F2a sharp, F2b), conj:F, conj:L(iii) strong form, universal on-diagonal bound ⟹ **sup_{t≥1}‖P_t‖^rad
   ≤ max{320, 10.7 + 9.7γ^{1/4}} (exact order γ^{1/4}, prob:radial)**, avoiding conj:L(ii) (which fails as stated for large a, numerically). Hostile C (bc-60b933ae…) and
   blind C (bc-76edd811…) launched (04:22 PT).
+  Hostile C done (04:45 PT): VALID WITH FIXES (13 minor); Theorem 5.1 and its independence from single-pass items confirmed; conj:L(ii) failure provable by exact
+  scaling; γ^{1/4} bound and index-uniform conj:F NEW AFAWCT. Awaiting blind C.
+  N105 constructor C done (04:44 PT): K2 without (b) not proved; weaker sufficient condition (S) (C2), counterexample C7 (boundary rays alone insufficient);
+  recorded unaudited (modest; owner directive) — no audit commissioned.
   N123 constructor E done (03:44 PT; unaudited): (T2a′), (T1), (T2b) all proved ⟹ Theorem D.12, uniform C³ local rigidity for D ∈ (7/18, ½) (neighbourhood
   1.87·10⁻⁹ in C³, independent of D); key identity Φ_λ′ = ½ℓh′ + [R(τ⁺) − R(τ⁻)]/(4λ), R = h² + h′²; constants interval-certified. Hostile E (bc-a86d351b…) and blind E (bc-bad606f5…) launched (03:50 PT).
   Blind E done (04:10 PT): R1, R2 (C_N ≤ 4.0788, better than claimed), R4 proved; R5 proved assuming R3 (γ_u = 1.097·10⁻⁶, γ′_u = 8.97·10⁻⁹); R3 (T2b) NOT
