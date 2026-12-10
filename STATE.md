@@ -1520,6 +1520,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Blind B done (18:53 PT): R1–R6 proved, R7 proved for (C_n) all n ≥ 2, R8 confirmed (ψ(0) corrected to 5.0700347870293…; 4th sign-changing solution).
   **VERIFIED → N108 second pass** (18:56 PT): scalar equation, Jensen, L^p regularity, near-ball, monotone, polynomial theorems; (C_n) excluded; N108 stays PARTIAL
   (stronger); AUDIT.md verdict, NOTE ledger §7, YAML, sheet items (v)–(vi), README updated; Paper 94 v2 writer launched (bc-7935f777…).
+  Constructor C launched (19:01 PT, bc-72416f70…): exclude the near-pencil type (𝒫_n), n ≥ 3 (complete Lemma M; start with the triangle n = 3); secondary: Lemma S*.
   Blind C (bc-8ecd2c6f…) ended with an activity timeout (14:39 PT), no output; blind C2 continues.
   Blind C2 done (15:15 PT, bc-b4d52eea…): R5 (Thm E) full proof; R6 detailed outline (stronger T*1 = ∞; two steps less checked); R1(a,c,d) from R6, (b) outline;
   R3 from R1(b); R4 reduces to the paper's Thm B; R2 outline. Discrepancy: the final paper's own argument gives T*_K1 = ∞ a.e. for every G (listed open there).
