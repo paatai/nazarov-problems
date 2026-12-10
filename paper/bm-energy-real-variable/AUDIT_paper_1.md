@@ -444,3 +444,57 @@ and runs each script on one thread (OMP, OPENBLAS, MKL and NUMEXPR threads set t
    open question as far as their abstracts show.
 6. The PDF md5 changes with every build because of the timestamp, while the text is stable. If the paper is rebuilt
    after the fixes, STATUS's md5 for `main.pdf` must be updated.
+
+## Confirmation of revision 1
+
+Checked files:
+- `main.tex` with md5 `bfec27cebd108c6ef0fee4b7b3beda87`, from commit d053208e. It is identical to the working tree.
+- The working-tree `main.pdf`, with md5 `a700500952c92c18512a70dea937642b` and 14 pages.
+
+The check script is `code_audit1/confirm_rev1.py` and its log is `code_audit1/confirm_rev1.log`. As before, I did not
+open the other auditor's report or folder. I took the other auditor's four replacements from the coordinator's request
+and from `git diff e449fbb2 d053208e`.
+
+**Verdict: FAIL.** One replacement is wrong; everything else is confirmed. The one fix needed is:
+
+Old (it occurs exactly once in the new `main.tex`):
+```
+1866--1874.
+```
+New:
+```
+1841--1849.
+```
+
+- **(a) My fixes.** R1, R2, R3a, R3b, R3c, R4, R5, R6a and R6b are in place exactly as I specified them.
+- **(b) The other auditor's four replacements.**
+  - **(i), end of the proof of Theorem A: correct, and consistent with R2.** The step in question is the ε > 0 bound.
+    The case ε = 0 is the sentence just before it, and the hostile audit also checked that case: the write-up's (B2)
+    covers "ε ∈ (0, 1]" and adds "The same holds with Ω_ε replaced by Ω". So R2's "for 0 ≤ ε ≤ 1" and (i)'s "for
+    0 < ε ≤ 1" agree. "The extension to all ε > 0" in (i) is the same claim as "the extension to ε > 1" in R2. The
+    parenthesis in (i) about the blind reconstruction's own weights repeats the qualification in R2.
+  - **(ii), Example 6.2: correct.** In the proof of Theorem C, only indices n > n₀ carry the pieces N_nΦ_n, and every
+    other term of Ω₁ is nonnegative. So |f| ≤ Const·e^{−Ω₁} ≤ Const·(|x − x_j|/(4ℓ_j))^{N_j} near x_j on ℝ, with
+    N_j = ⌈θ_j⌉. Since f is real-analytic, it vanishes at x_j to order at least N_j. This is my O5 with the reason
+    added.
+  - **(iii), abstract: correct.** The abstract now says the local lemma was "proposed as a step towards the energy
+    theorem". This matches §7, where the implication from the local lemma to (QN) is only sketched ("not verified",
+    Remark 7.5) and the local form (QN-loc) is refuted by Proposition 7.3. The old wording, "that would give the
+    energy theorem", overclaimed.
+  - **(iv), [KK24] pages: wrong.** Three independent sources give Lobachevskii J. Math. 45 (2024), no. 4, 1841–1849
+    for Khabibullin–Kudasheva: the publisher's Crossref deposit (DOI 10.1134/S1995080224601395), OpenAlex and
+    zbMATH. The pagination of issue 4 in Crossref is contiguous: pp. 1833–1840 Kalimullin–Puzarenko, pp. 1841–1849
+    Khabibullin–Kudasheva, pp. 1850–1865 Kulguskin–Tapkin. Pages 1866–1873 belong to a different article,
+    Sevostyanova, "Invariants of equivalence classes on the set of tight frames" (DOI 10.1134/S1995080224601413). The
+    original "1841--1849" was right, and §3 of this report lists 1841–1849.
+- **(c) Nothing else changed in `main.tex`.** Applying the 13 replacements to the `main.tex` of e449fbb2 reproduces
+  the new `main.tex` byte for byte. Two related changes outside `main.tex` are correct:
+  - STATUS's count of 18 files in `code/` (11 `.txt`) matches the directory;
+  - `problems/N151-*/problem.tex` now cites `\cite[Thm.~1]{Va24}`.
+- **(d) Fresh build.** I ran four pdflatex passes in `/tmp`. The result has 14 pages and 461633 bytes, with 0 errors,
+  0 warnings, 0 overfull and 0 underfull boxes, no undefined references and no "??". Its `pdftotext` output is
+  identical to that of the working-tree `main.pdf`, and the PDF Author field is "Curated by Paata Ivanisvili".
+- **Build with the fix applied.** It is still clean and gives 14 pages and 461633 bytes. The only text difference is
+  "1866–1874" → "1841–1849" in [KK24].
+- **For the coordinator.** After the fix, the STATUS line for revision 1 should no longer say "R4 ([KK24] pages
+  1866–1874)".

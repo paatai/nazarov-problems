@@ -1742,6 +1742,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N151 paper audit 1 (03:58 PT): PASS WITH FIXES (no error; all proofs line by line incl. the writer's Prop. 3.3 constants and ε > 1; 14 bibliography entries;
   reruns byte-identical); R1–R6 (attribution precision, citations Wei26/Va22/Va25, markers ‡ Prop. 3.3, † Lemmas 5.1–5.2). Revision 1 by the coordinator
   (04:00 PT; 13 replacements merging both audits; 14 pp.; md5 bfec27ce… / a7005009…; clean build; sheet: Vasilyev Thm. 1); confirmations requested.
+  Audit 1 confirmation of revision 1 (04:03 PT): FAIL on audit 2's R4 only — [KK24] pages are 1841–1849 (coordinator checked: Crossref and OpenAlex,
+  DOI 10.1134/s1995080224601395, Lobachevskii J. Math. 45(4) 1841–1849); revision 2 = revert '1866--1874.' → '1841--1849.' after audit 2's confirmation of revision 1.
   N123 paper v4 written (03:40 PT): 36 pp. (from 27); main.tex 21a9479b…, main.pdf fcd99a9b…; new Theorem 1.8 (C³ radius 3.3·10⁻⁶(½−D), C² radius
   1.37·10⁻³(½−D)²), Section 6 (proofs, hostile fixes, blind's constants, obstruction), §1.8 pass attribution, Problem 7.6 (tame estimate) + Remark 7.7; five
   scripts (credited); coordinator rebuild clean; flagged: hostile m1 partly wrong (only the correct part applied), [Sh] is a recorded lecture, six bounds
