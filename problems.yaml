@@ -2524,8 +2524,22 @@ problems:
   year: 2021
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): every face of a convex body solving the fifth Busemann–Petty problem is a point or a strictly convex facet (a translate of an explicit zonoid), so no solution has faces of dimension 1 to n−2 (polytopes, double cones and cylinders were already excluded in the literature); solutions that are bodies of revolution are strictly convex for every n ≥ 4; in dimension 4 such bodies have the curvatures of the ellipse with the same axes at the pole and the equator and, if smooth there, contact of infinite order with it, so real-analytic bodies of revolution solving the problem in dimension 4 are ellipsoids (new as far as we can tell)'
   openness_file: catalog/openness/D_convex.md
+  target: busemann-petty-5-8
+  paper: busemann-petty-5
+  progress: partial
+  result: partial
+  short_title: The fifth Busemann-Petty problem - faces of solutions and bodies of revolution
+  keywords:
+  - Busemann-Petty problems
+  - intersection bodies
+  - bodies of revolution
+  - faces of convex bodies
+  - zonoids
+  - Santalo functional
+  recorded: 2026-12-09 16:43 PT
+  recorded_commit: a51f5f4
 - id: N113
   slug: the-eighth-busemann-petty-problem
   title: the eighth Busemann–Petty problem

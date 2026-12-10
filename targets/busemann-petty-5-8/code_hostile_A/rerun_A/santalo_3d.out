@@ -1,0 +1,21 @@
+ball                 Psi(K)=1.00000 Psi(IK)=1.00008 margin=+0.0001 q=nan MARGINAL
+ellipsoid_1_2_0.5    Psi(K)=1.00000 Psi(IK)=1.00021 margin=+0.0002 q=nan MARGINAL
+cube                 Psi(K)=0.60792 Psi(IK)=0.81033 margin=+0.2024 q=0.423 OK
+octahedron           Psi(K)=0.60792 Psi(IK)=0.73721 margin=+0.1293 q=0.613 OK
+cylinder             Psi(K)=0.75000 Psi(IK)=0.89638 margin=+0.1464 q=0.380 OK
+l1.2                 Psi(K)=0.82304 Psi(IK)=0.89149 margin=+0.0684 q=0.590 OK
+l1.5                 Psi(K)=0.95542 Psi(IK)=0.97468 margin=+0.0193 q=0.562 OK
+l3.0                 Psi(K)=0.95542 Psi(IK)=0.97751 margin=+0.0221 q=0.499 OK
+l6.0                 Psi(K)=0.82304 Psi(IK)=0.91372 margin=+0.0907 q=0.463 OK
+cuboctahedron        Psi(K)=0.75991 Psi(IK)=0.86272 margin=+0.1028 q=0.538 OK
+prism_hex            Psi(K)=0.68391 Psi(IK)=0.87024 margin=+0.1863 q=0.366 OK
+random_polytope_0    Psi(K)=0.70358 Psi(IK)=0.87038 margin=+0.1668 q=0.395 OK
+random_polytope_1    Psi(K)=0.65459 Psi(IK)=0.78762 margin=+0.1330 q=0.563 OK
+random_polytope_2    Psi(K)=0.66639 Psi(IK)=0.81829 margin=+0.1519 q=0.494 OK
+random_polytope_3    Psi(K)=0.67861 Psi(IK)=0.85527 margin=+0.1767 q=0.403 OK
+random_polytope_4    Psi(K)=0.64498 Psi(IK)=0.80192 margin=+0.1569 q=0.503 OK
+random_polytope_5    Psi(K)=0.68802 Psi(IK)=0.85585 margin=+0.1678 q=0.416 OK
+
+real	0m38.285s
+user	0m31.556s
+sys	0m6.700s

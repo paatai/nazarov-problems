@@ -1,0 +1,7 @@
+santalo_random.json n=3.0: 55 cases with 1-Psi(K) > 1e-3; max deficit ratio r = 0.601 (/n=3.0 rounded_disc_0.5), max q = 0.593 (/n=3.0 rounded_disc_0.5)
+santalo_random.json n=4.0: 53 cases with 1-Psi(K) > 1e-3; max deficit ratio r = 0.392 (/n=4.0 rounded_disc_0.5), max q = 0.385 (/n=4.0 rounded_disc_0.5)
+santalo_random.json n=5.0: 53 cases with 1-Psi(K) > 1e-3; max deficit ratio r = 0.282 (/n=5.0 random_31), max q = 0.269 (/n=5.0 rounded_disc_0.5)
+santalo_random.json n=6.0: 52 cases with 1-Psi(K) > 1e-3; max deficit ratio r = 0.216 (/n=6.0 random_31), max q = 0.199 (/n=6.0 rounded_disc_0.5)
+lyapunov_test.json n=3.0: 14 cases with 1-Psi(K) > 1e-3; max deficit ratio r = 0.548 (/n=3.0 bumpy_eps0.05_k2), max q = 0.546 (/n=3.0 bumpy_eps0.05_k2)
+lyapunov_test.json n=4.0: 14 cases with 1-Psi(K) > 1e-3; max deficit ratio r = 0.344 (/n=4.0 double_cone), max q = 0.331 (/n=4.0 bumpy_eps0.05_k2)
+santalo_3d.json n=3d: 15 cases with 1-Psi(K) > 1e-3; max deficit ratio r = 0.670 (/octahedron), max q = 0.613 (/octahedron)

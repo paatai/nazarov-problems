@@ -1,3 +1,5 @@
+STATUS (2026-12-09 16:43 PT): VERIFIED (hostile + blind) → N112 (BP5) PARTIAL (modest): faces of BP5 bodies are points or strictly convex facets; bodies of revolution strictly convex (n ≥ 4); ℝ⁴ bodies of revolution: endpoint curvatures and all jets of the same-axes ellipse, real-analytic ⟹ ellipsoid. N113 (BP8): no progress claimed (relations known in substance). See AUDIT.md.
+
 STATUS (2026-12-09, note-writer + constructor A, first pass complete; nothing audited). Both problems remain OPEN. Partial
 results: structural theorems for (BP5) (faces, no polytopes or cylinders), (BP8) regularity, and real-analytic (BP5) bodies of
 revolution in $\mathbb R^4$ are ellipsoids. There is a candidate Lyapunov functional (Conjecture S) and no counterexample. See §6 for

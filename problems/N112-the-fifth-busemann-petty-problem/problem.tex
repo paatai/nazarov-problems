@@ -39,7 +39,7 @@ counterexamples, and open questions}, in: Harmonic Analysis and Convexity (A.~Ko
 Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011; \S5, p.~15 (page numbers of the
 authors' preprint) \cite{ANRY23}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (modest) --- faces of solutions are points or strictly convex facets; bodies of revolution are strictly convex ($n\ge4$); in $\R^4$, real-analytic bodies of revolution solving (1) are ellipsoids.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -103,7 +103,16 @@ in dimension $n=2$ but remains open for $n\ge3$. We do not see how to extend our
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+\begin{itemize}
+\item[(i)] \emph{Faces of solutions.} If $K$ satisfies (1), then every face of $K$ is either a point or an $(n-1)$-dimensional strictly convex body (a translate of an explicit zonoid with absolutely continuous generating measure, obtained from the one-sided derivatives of the section function $\theta\mapsto\mathrm{vol}_{n-1}(K\cap\theta^\perp)$). In particular no solution has faces of dimension $1,\dots,n-2$ or a facet that is not strictly convex, and a solution with $C^1$ boundary is strictly convex. (That no polytope, double cone or cylinder solves (1) was known: Campi 1999 and Zhang 1999; Martini--Mustafaev 2012; Brunn's theorem.)
+\item[(ii)] \emph{Bodies of revolution.} Solutions that are bodies of revolution are strictly convex for every $n\ge4$ (by (i) and Alfonseca--Kim 2015). In $\R^4$, a solution of revolution with equatorial radius $R$ and polar height $Z$ has curvature radii $Z^2/R$ at the equator and $R^2/Z$ at the pole (when these exist), the values of the ellipse with the same axes; if the meridian is smooth near the pole and the equator, it has contact of infinite order with that ellipse there; hence \emph{real-analytic bodies of revolution solving (1) in $\R^4$ are ellipsoids}. A solution of revolution in $\R^4$ whose meridian is a Radon curve is an ellipsoid.
+\item[(iii)] \emph{A monotone functional?} Near the ball, the Santal\'o functional $\mathrm{vol}(K)\mathrm{vol}(K^\circ)$ increases under $K\mapsto IK$ to second order unless $K$ is an ellipsoid to first order (formal computation). The global inequality $\mathrm{vol}(IK)\mathrm{vol}((IK)^\circ)\ge\mathrm{vol}(K)\mathrm{vol}(K^\circ)$, which would imply a positive answer, holds in all numerical tests (271 cases) and is stated as a conjecture.
+\end{itemize}
+\noindent\emph{Still open:} the problem itself; for bodies of revolution in $\R^4$, whether a smooth meridian with infinite-order contact with the ellipse at the pole and the equator must be the ellipse; odd $n$ and $n\ge6$.
+
+\noindent\emph{Credits.} (i) (the face theorem) and the $\R^4$ results in (ii) are new as far as we can tell; strict convexity of bodies of revolution for $n\ge4$ combines (i) with Alfonseca--Kim; the exclusions of polytopes, double cones and cylinders are known (cited above).
+
+Audit record: \texttt{targets/busemann-petty-5-8/AUDIT.md}. Paper: in preparation.
 
 \begin{thebibliography}{ANRY21}
 \bibitem[ANRY21]{ANRY21} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{A solution to the fifth and the eighth

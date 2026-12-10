@@ -1,0 +1,24 @@
+   m=1: affine=True, slope(ii)=-3/5 (C'/E0^2=3/5), slope(i)=5/3 (C'/P0^2=5/3)
+   m=2: affine=True, slope(ii)=-3/5 (C'/E0^2=3/5), slope(i)=5/3 (C'/P0^2=5/3)
+R=1, Z=3/5: triangularity spot checks OK: True
+   affine with pivots C'/E0^2 (ii) and C'/P0^2 (i) at every order m=1..11: True
+   recursion = ellipse jets (E_m, P_m), m=0..11 (orders up to 22): True
+   E_1..E_3 = ['-8/25', '-32/625', '-256/15625']; ellipse: ['-8/25', '-32/625', '-256/15625']
+   m=0: e_0 = 1 (R^3 = 1), p_0 = 27/125 (Z^3 = 27/125); (i) at s^1: e_0 - C'/P_0 = 0; (ii) at w^0: C'/R - C'/E_0 = 0
+   negative control C' -> 1.1 C': (i) at s^1 residual = -1/10 (nonzero => inconsistent)
+   m=1: affine=True, slope(ii)=-14/3 (C'/E0^2=14/3), slope(i)=24/7 (C'/P0^2=24/7)
+   m=2: affine=True, slope(ii)=-14/3 (C'/E0^2=14/3), slope(i)=24/7 (C'/P0^2=24/7)
+R=2, Z=7/3: triangularity spot checks OK: True
+   affine with pivots C'/E0^2 (ii) and C'/P0^2 (i) at every order m=1..11: True
+   recursion = ellipse jets (E_m, P_m), m=0..11 (orders up to 22): True
+   E_1..E_3 = ['13/36', '-169/5184', '2197/373248']; ellipse: ['13/36', '-169/5184', '2197/373248']
+   m=0: e_0 = 8 (R^3 = 8), p_0 = 343/27 (Z^3 = 343/27); (i) at s^1: e_0 - C'/P_0 = 0; (ii) at w^0: C'/R - C'/E_0 = 0
+   negative control C' -> 1.1 C': (i) at s^1 residual = -4/5 (nonzero => inconsistent)
+   m=1: affine=True, slope(ii)=-25/16 (C'/E0^2=25/16), slope(i)=25/16 (C'/P0^2=25/16)
+   m=2: affine=True, slope(ii)=-25/16 (C'/E0^2=25/16), slope(i)=25/16 (C'/P0^2=25/16)
+R=5/4, Z=5/4: triangularity spot checks OK: True
+   affine with pivots C'/E0^2 (ii) and C'/P0^2 (i) at every order m=1..11: True
+   recursion = ellipse jets (E_m, P_m), m=0..11 (orders up to 22): True
+   E_1..E_3 = ['0', '0', '0']; ellipse: ['0', '0', '0']
+   m=0: e_0 = 125/64 (R^3 = 125/64), p_0 = 125/64 (Z^3 = 125/64); (i) at s^1: e_0 - C'/P_0 = 0; (ii) at w^0: C'/R - C'/E_0 = 0
+   negative control C' -> 1.1 C': (i) at s^1 residual = -25/128 (nonzero => inconsistent)

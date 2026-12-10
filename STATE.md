@@ -1455,6 +1455,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Blind A done (16:38 PT, bc-512be65a…): R1, R3, R4, R5 proved from scratch (R4 jet recursion also by exact computer algebra); R2 proved given Caffarelli,
   Marini–De Philippis 2014, MSY Thm 1.1 (hypotheses checked); R6 formal second order. Discrepancies: R4's positive-curvature hypothesis redundant; the
   regularity-free Petty theorem is Marini–De Philippis 2014 (Petty covered C² bodies only). Awaiting hostile A.
+  Hostile A done (16:42 PT, bc-2c39682a…): VALID WITH FIXES; serious = novelty (no polytopes n = 3 Campi 1999; no double cones Martini–Mustafaev 2012; no
+  cylinders Brunn; Thm 1.2 + Alfonseca–Kim ⟹ strict convexity for all n ≥ 4); BP8 items known in substance. **VERIFIED → N112 PARTIAL (modest); N113 no progress
+  claimed** (16:43 PT; AUDIT.md created; N112 YAML, sheet, NOTE, README updated). Paper v1 writer (paper/busemann-petty-5) launched.
 - uncentered-maximal-dimension (N029) constructor B (bc-c6211ae1…): the fractional tiling lemma FPL in ℝ² (or a class beyond Trotter's Thms 1–2), a
   structured LP on Trotter's set (cover or dual certificate), n ≥ 3.
   Constructor B done (16:01 PT; unaudited): **FPL_(2,1) is FALSE** [computer-assisted; exact integer dual certificate on V_* = 128×128 square minus two unit holes

@@ -1,0 +1,20 @@
+ellipse a=1 b=1 n=2.5 max|res|: 4.441e-16
+ellipse a=1 b=2 n=2.5 max|res|: 8.430e-09
+ellipse a=2 b=0.5 n=2.5 max|res|: 7.144e-08
+ellipse a=1 b=1 n=3 max|res|: 4.441e-16
+ellipse a=1 b=2 n=3 max|res|: 6.795e-09
+ellipse a=2 b=0.5 n=3 max|res|: 7.747e-08
+ellipse a=1 b=1 n=4 max|res|: 4.441e-16
+ellipse a=1 b=2 n=4 max|res|: 7.529e-09
+ellipse a=2 b=0.5 n=4 max|res|: 9.133e-08
+ellipse a=1 b=1 n=5 max|res|: 6.661e-16
+ellipse a=1 b=2 n=5 max|res|: 1.040e-08
+ellipse a=2 b=0.5 n=5 max|res|: 1.014e-07
+cylinder R^3 A(alpha<=pi/4) err: 2.956e-09
+cylinder R^3 A(pi/2) - 4/pi: -3.272e-06
+T(ellipse 1x2) normalised, n=3: max|rho-1|: 7.711e-08
+T(ellipse 1x2) normalised, n=4: max|rho-1|: 7.711e-08
+
+real	0m0.559s
+user	0m0.344s
+sys	0m0.215s
