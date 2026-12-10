@@ -1,4 +1,11 @@
-## Version 2, revision 2 (coordinator, 2026-12-10 13:48 UTC) — awaiting confirmation by both v2 auditors
+## Version 2: FINAL (2026-12-10 13:50 UTC) — both v2 auditors confirmed revision 2 (PASS, PASS)
+
+Audit 1 confirmation of revision 2 (`AUDIT_paper_1_v2.md`): PASS — only 0.652 → 0.653 changed; the range 0.606–0.653 brackets the stored values. Audit 2
+confirmation (`AUDIT_paper_2_v2.md`): PASS — all stored values (0.6060003–0.6521179) lie in [0.606, 0.653]; fresh build matches. Final files: `main.tex` md5
+`e1f575d0748b636e8ea735d2ed6e4da3`, `main.pdf` md5 `60baded17c9e2a3b69ec3b34bc83822a`, 19 pages. Title: 'The heat smoothing conjecture on the Hamming cube:
+equivalent forms, top tails, odd powers and narrow spectra'.
+
+## Version 2, revision 2 (coordinator, 2026-12-10 13:48 UTC) (confirmed)
 
 Revision 1 confirmations: audit 2 PASS; audit 1 FAIL on one token — the stored maximum at k = 16 is 0.6521179 > 0.652 (strict reading). Revision 2: '$0.652\sqrt{k/n}$'
 → '$0.653\sqrt{k/n}$' (the stored minimum 0.6060003 ≥ 0.606, so the lower endpoint stays). `main.tex` md5 `e1f575d0748b636e8ea735d2ed6e4da3`; `main.pdf` md5 `60baded17c9e2a3b69ec3b34bc83822a`, 19 pages; clean build.

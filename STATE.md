@@ -1762,6 +1762,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   md5 63e9bbb9… / ee63a959…; clean build); confirmations requested.
   Confirmations (05:46 PT): audit 2 PASS; audit 1 FAIL on one token (stored max 0.6521179 > 0.652). Revision 2 (05:48 PT): 0.652 → 0.653 (min 0.6060003 ≥ 0.606 kept);
   md5 e1f575d0… / 60baded1…; clean build; confirmations requested from both.
+  Audit 1 confirmation of revision 2 (05:48 PT): PASS. Audit 2 confirmation (05:48 PT): PASS → **N213 PAPER v2 FINAL (19 pp.)**; main.pdf committed; sheet and
+  README updated.
   N060 constructor D done (04:15 PT; unaudited): Theorem HL (half-line classification ν = b·t_+^{β/2}), HL′ (Martin representation via Choquet–Deny), GAP (prob:gaps
   positive under (H1)), G (finitely many gaps), AH (two-atom threshold r_* > 2; every number of gaps), IA; missing Lemma AC. Hostile D (bc-ed27364a…) and
   blind D (bc-50ca98dd…) launched (04:20 PT).

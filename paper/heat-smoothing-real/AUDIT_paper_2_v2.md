@@ -241,3 +241,22 @@ md5 `ee63a95953cb00da8dc4580313f977e0`, 19 pages. No git write command was run; 
   Paata Ivanisvili". The acknowledgment occurs once. The `pdftotext -layout` output is identical to that of the working-tree `main.pdf`,
   and all 19 page images (40 dpi) are byte-identical; the PDF md5 differs only through timestamps. The changed sentences render as
   intended.
+
+## Confirmation of revision 2 (2026-12-10, 13:50 UTC)
+
+Audited: commit `c6395bbc`, `main.tex` md5 `e1f575d0748b636e8ea735d2ed6e4da3` (equal to the committed blob), working-tree `main.pdf`
+md5 `60baded17c9e2a3b69ec3b34bc83822a`, 19 pages. No git write command was run; only this section was added.
+
+**Verdict: PASS.**
+
+- **The token.** `git diff f0f45bf1 c6395bbc` changes one line of `main.tex`. Replacing `and $0.652\sqrt{k/n}$ for $k\le16$` (once in
+  revision 1) by `and $0.653\sqrt{k/n}$ for $k\le16$` reproduces the revision 2 `main.tex` byte for byte, so nothing else changed. Under
+  `paper/heat-smoothing-real/`, only `main.tex`, `STATUS.md` and the two audit reports changed.
+- **Correctness.** `sym_bern_n200_p6.jsonl` gives r_1/sqrt(k/n) = 0.6143101, 0.6060003, 0.6131797, 0.6295625 and 0.6521179 at k = 2, 4, 8, 12
+  and 16, so the interval [0.606, 0.653] contains all five values. The hostile audit's independent values (`hb_sym200b_p6.txt`: 0.614,
+  0.606, 0.613, 0.652; at k = 16, r_1 = 0.1844 gives at most 0.6522) are also inside it. My R2 endpoint 0.652 was rounded to the nearest
+  value instead of upward; it is below the stored maximum 0.6521179. The other auditor's correction to 0.653 is right.
+- **Build.** Fresh copy in `/tmp/audit2v2_rev2_build`, four pdflatex passes: exit 0 each, 0 errors, 0 warnings, 0 overfull or underfull
+  boxes, no undefined or multiply defined references, no "??", 19 pages, PDF Author "Curated by Paata Ivanisvili". The `pdftotext
+  -layout` output is identical to that of the working-tree `main.pdf`, and all 19 page images (40 dpi) are byte-identical. The sentence
+  renders as "between 0.606√(k/n) and 0.653√(k/n) for k ≤ 16".

@@ -322,3 +322,32 @@ The fresh PDF has the same size as the working-tree `main.pdf` (550,727 bytes). 
 and `/ID` (74 bytes), and their text dumps are identical.
 
 Once the one-token fix is applied, rebuild and update the md5s of `main.tex` and `main.pdf` in `STATUS.md`. No other change is needed.
+
+## Confirmation of revision 2
+
+Checked: commit `c6395bbc`; `main.tex` md5 `e1f575d0748b636e8ea735d2ed6e4da3` (the working tree is identical to the commit);
+working-tree `main.pdf` md5 `60baded17c9e2a3b69ec3b34bc83822a`, 19 pages. No git write command was run, only this report was edited,
+and `AUDIT_paper_2_v2.md` and `code_audit2_v2/` were not opened.
+
+### Verdict: PASS
+
+**The single token changed.** `git diff f0f45bf1 c6395bbc -- paper/heat-smoothing-real/main.tex` changes one line, and on that line
+only `$0.652\sqrt{k/n}$` becomes `$0.653\sqrt{k/n}$`. Applying this one replacement to `main.tex` of `f0f45bf1` reproduces `main.tex` of
+`c6395bbc` byte for byte. The Old string occurred once before the change and does not occur after it.
+
+**The new range is correct.** The sentence now reads "between $0.606\sqrt{k/n}$ and $0.653\sqrt{k/n}$". The stored values run from
+0.6060003 at $k=4$ to 0.6521179 at $k=16$, so both endpoints hold as bounds.
+
+**Nothing else changed.** Between the two commits, `code/` is unchanged. Within `paper/heat-smoothing-real/`, only `main.tex`,
+`STATUS.md` and the audit files changed.
+
+**Fresh build.** I ran four `pdflatex` passes of the working-tree `main.tex` in a fresh `/tmp` directory:
+- each pass exits 0;
+- 0 errors and 0 warnings (the only matching log lines are package information from `infwarerr` and `rerunfilecheck`);
+- 0 overfull or underfull boxes, no undefined references, no "??" in the text;
+- 19 pages, with author "Curated by Paata Ivanisvili".
+
+The fresh PDF has the same size as the working-tree `main.pdf` (550,727 bytes). The two files differ only in CreationDate, ModDate
+and `/ID` (74 bytes), and their text dumps are identical. The working-tree PDF shows the new endpoint 0.653.
+
+Both of this audit's confirmations are now complete, and I have no further fixes.
