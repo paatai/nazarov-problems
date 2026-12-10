@@ -314,3 +314,59 @@ The `thebibliography` block is byte-identical to version 3 (same md5), so there 
 | `a1v4_run.sh` | `0d0ac84e4099093fde1fee8d701b49d9` |
 | `a1v4_check_output.txt` | `8e51b2f77141262859f757fe04e4da7a` |
 | `a1v4_lemmas_output.txt` | `be00b57efa2f0542f5a02b52a97d63d6` |
+
+---
+
+## Confirmation of revision 1
+
+Date: 2026-12-10, about 11:38–11:50 UTC.
+
+**Files checked.**
+- `main.tex`: md5 `de11343d79bacb8828bb41340689c864`, commit `89441338`.
+- Working-tree `main.pdf`: md5 `d32331ecd2f8ed50ba3c12eee814950c`.
+- `code/run_v4.sh`: md5 `51291cc3f64ed0774d0e2355abf89969`, 865 bytes.
+
+All three md5s and the size match the request and `STATUS.md`. I compared commits `40c3b3ce` and `89441338` for `main.tex`, `STATUS.md` and `code/`. As before, I did not open `AUDIT_paper_2_v4.md` or `code_audit2_v4/`, and I ran no git write command.
+
+**Result: FAIL.** There is one credit error in the new sentence of replacement 5; the fix is a single phrase, given below. Everything else passes.
+
+**(a) My fix is in place, verbatim.**
+- The proof of Lemma 4.36(iii) (line 856) now reads `from $S_l$ and $t_{lm}s_m\eta_m$ in $(\mathrm L^0_l)$, from $S_l$ in $(\mathrm L^e_l)$`.
+- The old wording no longer occurs.
+
+**(b) The other replacements.**
+- **Replacements 2–3 (abstract, introduction):** correct. "Summing their distinct images under the permutations" is exactly Definition 4.37, and the introduction's `Definition~\ref{def:orbit} and Theorem~\ref{thm:uniform}` resolves.
+- **Replacement 4 (blind reconstruction's disclosure):** correct. "a finite check at $N=7,8$ on the monomials with at most six indices" matches `blind_reconstruction_F.md`, line 17: "Q^(7) ≥ 0, Q^(8) − Q^(7) ≥ 0 on monomials with ≤ 6 indices".
+- **Replacements 6–7 (first-version credits):** correct. Theorem A of the first version still had the configurations (𝒞_n) and (𝒫_n), as the same paragraph says.
+- **Replacement 5 (new sentence in the proof of Theorem 4.40):** checked against the three records.
+  - **Blind-reconstruction part: accurate.**
+    - The B_M = 0 route through Q^(2..7) with N₁ = max(k, 2) is §3.4(d) and lines 396–397 of `blind_reconstruction_F.md`.
+    - The n_k are at line 383.
+    - The total degrees 2..6 for N = 2..8 are in the output at lines 314–320.
+    - Multiplier-monomial index counts of 2 for At₀ and D₀ are in the table at lines 335–338.
+  - **"Checked the closed forms of the diffuse multipliers": accurate.** This is the hostile audit's verdict on F8 (`AUDIT.md` line 236). The blind reconstruction checked only the signs.
+  - **"The hostile audit proved the nonnegativity for $N\ge7$ by another finite check, $Q^{(7)}\ge0$ and $Q^{(8)}\ge Q^{(7)}$ …": inaccurate credit.** This two-point check is the sixth write-up's own argument for N ≥ 7, its Theorem 5.3 via `check_uniform.py` (`AUDIT.md`, line 217). The hostile audit redid and verified it: `audit_hostile_F.md` §5(d) is headed "Theorem 5.3: the two-point check" and says "The check, re-done with my code". As written, the sentence credits the sixth write-up's proof to the hostile audit.
+  - The one-pass marker remains correct after the fix: the blind reconstruction did not perform the two-point check.
+
+**Required fix (R1-c1).** The Old string occurs exactly once in `main.tex`.
+- Old: `the hostile audit proved the nonnegativity for $N\ge7$ by another finite check,`
+- New: `the hostile audit verified the nonnegativity for $N\ge7$ by the sixth write-up's finite check,`
+
+**(c) Nothing else changed.**
+- The `main.tex` diff has exactly six changed lines (69, 131, 195 with two replacements, 205, 856, 884), which are the seven listed replacements.
+- In `code/`, only `run_v4.sh` changed: the inert vendor-library variable was removed from the `export` line, and nothing else. Its syntax checks out (`sh -n`).
+- The `STATUS.md` top section records all of this, including the new md5 and size.
+- In the working tree only `main.pdf` differs from the commit, as stated (held back).
+
+**(d) Build.** Four pdflatex passes on a fresh copy in `/tmp/a1v4r1_build`:
+- all four passes returned rc 0;
+- 0 errors, 0 warnings, 0 overfull boxes, and the same 3 cosmetic underfull `\vbox` messages;
+- no undefined references and no "??";
+- **41 pages**, Author "Curated by Paata Ivanisvili", and the acknowledgment sentence once;
+- the `pdftotext` output is identical to that of the working-tree `main.pdf`.
+
+**Code rerun.** I ran the edited `run_v4.sh` from a fresh copy (`/tmp/a1v4r1_run/code`, one core).
+- Every run returned rc 0: `hf_verify.py` took 0.9–14.2 s per certificate, `hf_uniform.py 10` 102 s, and `writer_checks_v4.py` 17 s.
+- All three outputs are identical to the stored ones apart from timing lines.
+
+**After R1-c1 is applied,** I expect to confirm PASS; nothing else is required.

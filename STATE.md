@@ -875,6 +875,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper v4 audit 2 (03:35 PT): PASS WITH FIXES (no math error; own code from the typeset Prop. 4.18: Thm 4.40 for N = 2..10, 3054 patterns, n_k, B_M = 0; seven
   sign flips break the certificate, two do not as Rem. 4.43(a) predicts); R1 orbit wording in abstract/intro, R2 blind disclosure, R3 attribution sentence †,
   R4 first-version credits. Revision 1 by the coordinator (03:37 PT; 7 replacements + run_v4.sh; 41 pp.; md5 de11343d…; clean build); confirmations requested.
+  Audit 1 confirmation of revision 1 (03:43 PT): FAIL on one credit phrase in the R3 sentence (the Q^(7) ≥ 0, Q^(8) ≥ Q^(7) check is constructor F's own
+  Theorem 5.3 argument, verified by the hostile audit; checked against AUDIT.md and constructor_F.md l. 220): 'the hostile audit proved the nonnegativity for
+  $N\ge7$ by another finite check,' → 'the hostile audit verified the nonnegativity for $N\ge7$ by the sixth write-up's finite check,'; everything else PASS.
+  Revision 2 (this phrase) to follow after audit 2's confirmation of revision 1.
   Paper 94 v3 written (01:43 PT): 36 pp. (from 28); main.tex f804f3f2…, main.pdf 93b62e65…; new Theorem A′ ((𝒫₃), (𝒫₄) excluded; ≤ 4 atoms ⟹ strictly convex or
   prism, for ΠK = TK), Lemma M for n ≥ 5, certificates and verifiers in code/; flagged: typeset systems checked by hand/writer script, † and ‡ items, a DOI digit.
   Source + STATUS + code committed (PDF held back); two v3 paper audits launched: auditor 1 bc-cd2a22d3…, auditor 2 bc-6f5da4fc… (AUDIT_paper_*_v3.md).
@@ -1719,7 +1723,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   1.37·10⁻³(½−D)²), Section 6 (proofs, hostile fixes, blind's constants, obstruction), §1.8 pass attribution, Problem 7.6 (tame estimate) + Remark 7.7; five
   scripts (credited); coordinator rebuild clean; flagged: hostile m1 partly wrong (only the correct part applied), [Sh] is a recorded lecture, six bounds
   loosened after rounding, ξ₃′ ≤ 15.9295 needs unrounded enclosures, Prop. 6.8 at λ₀ = ½ counted hostile-only. Source + STATUS + code committed (PDF held
-  back); two v4 paper audits launched.
+  back; 2b3f58b0); two v4 paper audits launched: auditor 1 bc-b68dab54…, auditor 2 bc-be9f4e46… (AUDIT_paper_*_v4.md).
 - Audits: triangle-dissection (N230) hostile A (bc-0a988a7c…) and blind A (bc-55d838c8…; blind_statements_A.md R1–R6); AUDIT.md created.
 - Tier B (N082, N029, N105) when slots free; the last constructor should start by ~18:00 PT on Dec 10.
 
