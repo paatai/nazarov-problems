@@ -268,3 +268,45 @@ checked the paper's proof, including the ball-arithmetic bound on ε. So the sta
   applies up to 4π(ω+4)γe^{γ/8} ≥ 20πγe^{γ/8}. Consider "where Theorem D(i) does not apply in general".
 - S3. Remark 8.5 could add that version 2's consequence "C_F ≤ 0.43" is withdrawn with the value 0.197.
 - S4. §1.9 or Remark 8.17(e) could note that the blind re-checked Lemma 7.7, which its proof of Theorem I uses.
+
+## Confirmation of revision 1
+
+**Result: PASS.** No further fix is required.
+
+Audited: commit `e492dcb8`, `main.tex` md5 `ec2d44e6c12e9cd647910256eda2deda` (the working tree is identical);
+working-tree `main.pdf` md5 `8b65e9ffb98945129db5071f9a4bc7b1`, 31 pages. Compared against the audited source
+`b2cea8f8` (`git diff --word-diff`), and the 14 replacements against `STATUS.md`, "Version 3, revision 1".
+
+(a) **My fixes are in place.** For each fix, the Old string is gone and the New string is present (checked with the
+pairs of `code_audit1_v3/check_fixes.py`).
+- R1, R3a–R3f and R4 appear verbatim.
+- R2 is applied in substance: Remark 7.4(d) gives the bound 0.2171, and the grid now matches the script.
+  `check_Fprime.py` uses:
+  - for γ = 10², eight values of x in [0.6, 1.5];
+  - for γ = 10³, seven values of x in [r_1, 1];
+  - for γ = 10⁴, six values of x in [r_1, 0.8];
+  - five values of u, from 10⁻³ to 10.
+
+  My original R2 note said the remark's grid was exactly the stored one, which was imprecise; audit 2's correction is
+  right.
+- R5 is applied in substance. The credits now say "Eleven are incorporated", and the list covers m1–m7 and m10–m13. The
+  closing sentence names the other two, m8 and m9, as concerning only material not reproduced here. That matches
+  `audit_hostile_C.md` §5 and Remark 11.3. "all incorporated" no longer occurs.
+
+(b) **The other changes are correct.**
+- DLMF 8.2.6 is γ*(a,z) = z^{−a}P(a,z), checked on the DLMF page for §8.2; 8.2.7 is the integral representation.
+- §1.6 now says Proposition 8.12 is used in the proof of Theorem I, which is true: Lemma 8.16 uses it in two places. It
+  also says item (ii) is not needed, which agrees with Remark 8.17(a) and with the Section 8 introduction ("it is not
+  used").
+- ε(400) = 0.0147 is the correct rounding of 0.01474607749 (`hc_constants_out.txt`). The constructor's output prints
+  0.01475, so 0.0148 was a double rounding. My original report wrongly said 0.0148 agreed with the stored value.
+
+(c) **Nothing else changed.** The diff touches 10 source lines in 8 hunks, and every changed word belongs to one of the
+14 listed replacements.
+
+(d) **Fresh build** (`/tmp/audit1v3_rev1_confirm`, four pdflatex passes):
+- 0 errors and 0 warnings; the only "rerun" lines in the log are rerunfilecheck information lines;
+- 0 undefined references, 0 overfull or underfull boxes, no "??";
+- 31 pages, with the PDF Author field "Curated by Paata Ivanisvili";
+- the acknowledgment sentence appears once;
+- the `pdftotext` output is byte-identical to that of the working-tree `main.pdf`.

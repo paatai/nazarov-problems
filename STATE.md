@@ -1868,6 +1868,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   not applicable; ε(400) = 0.0147); §8 correct; references verified.
   N178 paper v3 audit 1 (06:09 PT): PASS WITH FIXES (R1 Prop. 8.12 coefficients; R2 0.2171; R3 † on Lemmas 8.11, 8.16 and ε(γ), §1.9 sentences; R4 κ; R5 m9 not
   made). Revision 1 by the coordinator (06:10 PT; 14 replacements merging both; 31 pp.; md5 ec2d44e6… / 8b65e9ff…; clean build); confirmations requested.
+  Audit 1 confirmation (06:17 PT): PASS. Audit 2 confirmation (06:17 PT): PASS → **N178 PAPER v3 FINAL (31 pp.)**; main.pdf committed; sheet and README updated.
 - N108 constructor G done (06:13 PT): Lemma S NOT proved; modest results (G1: monotone on [0, ½] ⟹ ψ ≡ 1; G2: non-nesting of solutions of ΠK = TK / Π²K = cK in every
   d ≥ 3; G3 shape of simplest counterexamples). Recorded unaudited; no audit commissioned (owner directive; revisit G2 only if capacity frees).
 - N178 constructor D done (05:56 PT): the coordinator's target (γ^{1/4} for all data) was false — the first pass's Theorem A1 gives β ≥ 1/2; proved: data in a fixed
@@ -1893,7 +1894,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (bc-662e8d55…; level 1, R1–R5) launched (05:46 PT).
   Blind C (06:14 PT): R1–R5 proved. Hostile C (06:14 PT): C0–C3 VALID, C4–C5 VALID WITH FIXES (F1a, F1b, F2); C1–C4 NEW AFAWCT. **VERIFIED → N029 third pass**
   (06:16 PT): Question (a) answered for 1 < p < 2 (dimension-free, all K); C^cov_n < 2; N029 PARTIAL (stronger); AUDIT, NOTE, YAML, sheet (vi), README updated;
-  paper v3 writer launched.
+  paper v3 writer launched (06:19 PT, bc-83a4ce7b…). N205 paper v2 audit 2 (06:14 PT): PASS WITH FIXES (R1 δ₁ in Prop. 8.11; R2 marks
+  paragraph); awaiting audit 1.
 - Fourth wave of follow-up passes on STILL OPEN tier-A/B problems (launched 05:38 PT, owner directive: main problems, no constant work), each on the missing lemma
   named by its latest verified pass: reflectionless-products (N060) constructor E (bc-5a8308a8…; Lemma AC: σ-harmonicity on the interior of the support ⟹ prob:full
   under (H1)); projection-body-fixed-points (N108) constructor G (bc-45c1ebeb…; Lemma S / reverse Jensen S*, never attacked directly); chemotaxis-bound (N178)

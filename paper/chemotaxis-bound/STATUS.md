@@ -1,4 +1,12 @@
-## Version 3, revision 1 (coordinator, 2026-12-10 14:10 UTC) — awaiting confirmation by both v3 auditors
+## Version 3: FINAL (2026-12-10 14:18 UTC) — both v3 auditors confirmed revision 1 (PASS, PASS)
+
+Audit 1 confirmation (`AUDIT_paper_1_v3.md`): PASS — R1, R3a–R3f, R4 verbatim; R2 and R5 in substance; the other auditor's changes correct (DLMF 8.2.6; Lemma 8.16
+uses Prop. 8.12; ε(400) = 0.0147, which its own report had wrongly accepted as 0.0148); the 14 replacements are the whole diff. Audit 2 confirmation
+(`AUDIT_paper_2_v3.md`): PASS — R1, R2, R5 verbatim; R3 with its grid wording and 0.2171; R4 as intended; the other changes correct. Final files: `main.tex` md5
+`ec2d44e6c12e9cd647910256eda2deda`, `main.pdf` md5 `8b65e9ffb98945129db5071f9a4bc7b1`, 31 pages. Title unchanged: 'On gamma-uniform L-infinity bounds for a
+Fokker-Planck flow arising in chemotaxis-enhanced reactions'.
+
+## Version 3, revision 1 (coordinator, 2026-12-10 14:10 UTC) (confirmed)
 
 Both v3 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v3.md`: R1–R5; audit 2 `AUDIT_paper_2_v3.md`: R1–R5); no mathematical error. Revision 1 = 14 exact
 replacements: Prop. 8.12 proof '4/u − 0.4267(0.2116u − 0.6437)' (a1 R1); Remark 7.4(d) the actual grid (a2 R3) with the bound 0.2171 (a1 R2; stored max 0.21705);

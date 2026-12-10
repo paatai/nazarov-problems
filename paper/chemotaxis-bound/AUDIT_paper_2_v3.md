@@ -205,3 +205,38 @@ The record supports each statement in Section 1.9 and the marking:
   - "This work was done with Grok Bot and Cursor agents." occurs exactly once, and these are the only occurrences of
     those names.
   - No e-mail address, affiliation, URL or other company name appears. "NIST" appears only in the DLMF title.
+
+## Confirmation of revision 1
+
+**PASS.** Checked against commit `e492dcb8`: `main.tex` md5 `ec2d44e6c12e9cd647910256eda2deda`, equal to the working tree.
+The working-tree `main.pdf` has md5 `8b65e9ffb98945129db5071f9a4bc7b1` and 31 pages.
+
+**(a) My fixes.**
+- R1, R2 and R5 are in place verbatim. Each New string occurs once and each Old string does not occur.
+- R3 is in place with my grid wording verbatim and the bound 0.2171. That bound is valid, since the stored maximum is
+  0.21705.
+- R4 is in place in substance. The text now reads "required thirteen minor changes. Eleven are incorporated: …".
+  - Six under-rounded constants (m8) were dropped from the list; the list now covers m1–m7 and m10–m13.
+  - So was the annotation (m9).
+  - A closing sentence names these two as concerning material that is not reproduced. That is accurate: `check_F2.py` is
+    not in `code/`, and the proof in question is not in the paper.
+
+**(b) The other changes.**
+- **Proposition 8.12, monotonicity.** With \(v_*=\frac{1+r_1}2u-\sqrt2\), the exact \(u\)-derivative is
+  \(4/u-0.4267767\,(0.2116812\,u-0.6436250)\).
+  - The new coefficients 0.4267, 0.2116 and 0.6437 are rounded in the safe direction; the old 0.4268 and 0.2117 were not.
+  - The new bound is \(-0.228\) at \(u=10\) and decreasing, so the conclusion stands.
+- **κ.** The definition \(\kappa:=\gamma(1+r_1)/2\) added to Lemma 8.11 agrees with the proofs of Lemma 7.7 and Lemma 8.9.
+- **New † marks** on Lemma 8.11, Lemma 8.16 and the explicit part of Proposition 8.12 match `blind_reconstruction_C.md`:
+  - The blind proved only an absolute constant, 570, so that part of Proposition 8.12 correctly stays unmarked.
+  - It replaced Lemma 8.11 by Markov iteration with Lemma E.
+  - It replaced Lemma 8.16 by Theorem J at every level \(a\ge1\).
+- **The two Section 1.9 sentences** agree with these marks and with Remark 8.17(e).
+
+**(c) Nothing else changed.** The diff `b2cea8f8..e492dcb8` of `main.tex` touches only lines 298, 313, 315, 621, 877,
+1000, 1015, 1019, 1029 and 1065 (1397 lines before and after). Every change is one of the replacements listed in STATUS.
+`code/` is unchanged.
+
+**(d) Build.** Four pdflatex passes in a fresh `/tmp` directory: 31 pages, 0 errors, 0 warnings, no undefined references,
+no over- or underfull boxes, no `??`. The pdftotext output is identical to that of the working-tree `main.pdf`, which
+differs only in embedded timestamps. Author, Title and the single acknowledgment are unchanged.
