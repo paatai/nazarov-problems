@@ -1457,7 +1457,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   sharp value is not refuted. Missing: a dimension-free covering constant. NOTE: Paper 93 states FPL as open — needs v2 if verified. Blind statements B (R1–R6);
   hostile B and blind B launched.
 - ad-regular-zbar-kernel (N053): blind C (bc-8ecd2c6f…) produced no file in 3 h → blind C2 (bc-b4d52eea…) launched with separate output files.
-- projection-body-fixed-points (N108) constructor B (bc-…; launched 16:05 PT): Lemma S (strictly convex zonoids of revolution with ΠZ = diag(a,a,b)Z are
+- projection-body-fixed-points (N108) constructor B (bc-c1e62cc3…; launched 16:05 PT): Lemma S (strictly convex zonoids of revolution with ΠZ = diag(a,a,b)Z are
   ellipsoids), then Lemma M (mixed configurations).
   Blind C (bc-8ecd2c6f…) ended with an activity timeout (14:39 PT), no output; blind C2 continues.
   Blind C2 done (15:15 PT, bc-b4d52eea…): R5 (Thm E) full proof; R6 detailed outline (stronger T*1 = ∞; two steps less checked); R1(a,c,d) from R6, (b) outline;
