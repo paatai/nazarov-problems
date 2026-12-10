@@ -105,3 +105,13 @@ converse; Rem. 2.4 wording; Prop. 3.3(d) scope; Cor. 5.2 for L¹ densities with 
 P(ΠK) ≤ P(K); the unrefereed 2026 preprints neutrally, nothing depending on them). **N108 stays PARTIAL; status upgraded to (stronger).** Open: Lemma S (reduced to
 the reverse Jensen inequality S*: ∫₀¹ log ψ t^(−1/2) dt ≥ 0 for positive smooth solutions, or monotonicity of the running mean), the type (P_n), n ≥ 3, fixed points with
 infinitely many atoms, and the full classification. Paper 94 needs version 2 (Theorem 9.1 removes (C_n) from Theorem A and Lemma M; new section on bodies of revolution).
+
+## Third pass (constructor C, finished 2026-12-09 19:49 PT; `constructor_C.md`, 275 lines) — UNAUDITED
+Target: exclude type (𝒫_n), n ≥ 3 (complete Lemma M). Not complete. Claims: Lemma 2.1 (structure of ΠK for (𝒫_3)), **Prop. 2.2** (Π²K = cK for a normalized
+(𝒫_3) body implies 12 polynomial conditions (A_i), (L_ij), (D_i) on c, a_i = |C_i|, w^i_j = h_(C_i)(e_j), z_i = h_Z(e_i), d_i = |Y_i| + 2V(Y_i,C_i); constructor B's
+Prop. 9.3 is a combination of them), realizability constraints (R1)–(R4), **Prop. 2.3** (no (𝒫_3) fixed point near the cube with comparable widths), **Prop. 2.4**
+(none with S₃-symmetric data, any size; exact factorization), **Cor. 2.5** (cyclic symmetry), Lemma 4.1, matching equations and Lemma 4.2 (prisms over zonogons)
+for general n [proved]; [numerical] no positive solution of the finite (𝒫_3) system in boxes up to e^(±9). Missing: **Lemma F3** (the 12 equations have no solution
+with all variables positive ⟹ (𝒫_3) excluded); for n ≥ 4 the finite system does not close.
+Coordinator (19:51 PT): no audit commissioned yet; constructor D launched on Lemma F3 (certificate search). If F3 is proved, the n = 3 exclusion (Prop. 2.2 + F3)
+will be verified (hostile + blind) together with Props 2.3–2.4.
