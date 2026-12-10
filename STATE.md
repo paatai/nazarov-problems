@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-10 01:01 PT (= 2026-12-10 09:01 UTC; hour ~103 of 135). Checkpoint 01:01 PT: remote in sync; README format current; nothing stalled. Since 23:30 PT: N108 type (𝒫₄) excluded — VERIFIED (fixed points with ≤ 4 atoms are strictly convex or prisms) → Paper 94 v3 writer running; Paper 95 v2 (N112) audits PASS WITH FIXES → revision 1 running; N112 constructor C (ℝ⁶, Lemma M₆) running; N108 constructor F ((𝒫₅), u and masses free) launched. Finals: Papers 91–96; new versions N187 v3, N060 v3, N080 v4, N099 v3, N053 v2, N029 v2, N108 v2, N112 v2.
+Last updated: 2026-12-10 02:40 PT (= 2026-12-10 10:40 UTC; hour ~104 of 135). Checkpoint 02:30 PT: remote in sync (3145a17e); README intro and 20 px disks already in scripts/build_index.py; nothing stalled; load 0.1. Running: N112 blind C (bc-fb450238…), N108 Paper 94 v3 audit 2 (bc-6f5da4fc…), N108 hostile F (bc-a7e8e1c7…) and blind F (bc-f6bc9ffe…). Since 01:01 PT: N112 hostile C VALID WITH FIXES (Theorem C1: analytic solutions of revolution are ellipsoids in every even n); Paper 94 v3 audit 1 PASS WITH FIXES (2 wording fixes). Never-attempted STILL OPEN problems are all rated low (N056 paused after its first pass), so a third-pass planner was launched (bc-24e51d87…, writes targets/THIRD_PASS_CANDIDATES.md) to choose the thirtieth wave. Finals: 96 papers.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -1669,6 +1669,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   confirmation of revision 2 requested from both auditors.
   Audit 1 confirmation of revision 2 (17:06 PT): PASS. Awaiting audit 2.
   Audit 2 confirmation of revision 2 (17:07 PT): PASS → **PAPER v2 FINAL** (33 pp.; md5 66d643ca… / d896919d…); main.pdf committed; sheet and README updated.
+
+## Thirtieth wave (planning, 2026-12-10 02:40 PT)
+- Third-pass planner (bc-24e51d87…): ranks next statements for all STILL OPEN partial problems (excluding N108, N112, which are in flight) into
+  `targets/THIRD_PASS_CANDIDATES.md` (tiers A/B/C; at most 6 tier A); the coordinator launches tier A as the thirtieth wave (~3 h constructors, ≤ 2 cores at nice 10).
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
