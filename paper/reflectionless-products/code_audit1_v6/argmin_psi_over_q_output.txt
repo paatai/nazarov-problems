@@ -1,0 +1,96 @@
+##### check_window.py
+
+=== beta=0.3: a=0.947182, b=0.208057, atom at 0 of weight w=0.947182, g=0.03125, rho_bar=18.1773 ===
+c = W(0) = -0.000000;  C_F = 40.8739;  C_1 = 40.8739;  N_0 = 13.9166
+  r=0.05: window atoms 2, m(r)=0.4161;  sum w_q S_r(q) = 0.00e+00;  (2.2): int R_r = 5.776804, RHS = 5.776797, lower bound (w r^-b - C_1) m(r) = -16.0400
+  r=0.1: window atoms 3, m(r)=1.3633;  sum w_q S_r(q) = 0.00e+00;  (2.2): int R_r = 16.268109, RHS = 16.268073, lower bound (w r^-b - C_1) m(r) = -53.1467
+  r=0.25: window atoms 9, m(r)=4.0899;  sum w_q S_r(q) = 8.88e-16;  (2.2): int R_r = 29.685951, RHS = 29.685712, lower bound (w r^-b - C_1) m(r) = -161.2979
+(A) max over windows/atoms of |w q^-b + S + L - R + F - c| / max(1,|c|) = 9.48e-05
+(C) min over r in [g,1/4] of P(r) - (w r^-b - C_1) = 47.8394 (must be >= 0);  min P(r)/(w r^-b) = 5.3800
+    sharp form: min over r of P(r) / Q(r), Q(r) = [sum_(q<=r) w_q (w q^-b + L + F - c)(q)] / m(r): 1.00000091 (must be >= 1 up to truncation error ~1e-4; equality at r = g, window = one atom)
+    AUDIT argmin of P/Q: r = np.float64(0.03125); g = 0.03125; smallest grid point = np.float64(0.03125); attained at g: True
+(D) gap bound (4.1): w = 0.9472 <= 110.2259  (OK)
+
+=== beta=0.5: a=1.160917, b=0.232291, atom at 0 of weight w=1.160917, g=0.03125, rho_bar=21.6733 ===
+c = W(0) = 0.000000;  C_F = 60.3240;  C_1 = 60.3240;  N_0 = 23.4102
+  r=0.05: window atoms 2, m(r)=0.4646;  sum w_q S_r(q) = 0.00e+00;  (2.2): int R_r = 11.366078, RHS = 11.366073, lower bound (w r^-b - C_1) m(r) = -25.6134
+  r=0.1: window atoms 3, m(r)=1.6255;  sum w_q S_r(q) = 0.00e+00;  (2.2): int R_r = 32.946982, RHS = 32.946949, lower bound (w r^-b - C_1) m(r) = -92.0892
+  r=0.25: window atoms 9, m(r)=4.8765;  sum w_q S_r(q) = 0.00e+00;  (2.2): int R_r = 58.596168, RHS = 58.595954, lower bound (w r^-b - C_1) m(r) = -282.8475
+(A) max over windows/atoms of |w q^-b + S + L - R + F - c| / max(1,|c|) = 7.11e-05
+(C) min over r in [g,1/4] of P(r) - (w r^-b - C_1) = 73.3529 (must be >= 0);  min P(r)/(w r^-b) = 3.9140
+    sharp form: min over r of P(r) / Q(r), Q(r) = [sum_(q<=r) w_q (w q^-b + L + F - c)(q)] / m(r): 1.00000038 (must be >= 1 up to truncation error ~1e-4; equality at r = g, window = one atom)
+    AUDIT argmin of P/Q: r = np.float64(0.03125); g = 0.03125; smallest grid point = np.float64(0.03125); attained at g: True
+(D) gap bound (4.1): w = 1.1609 <= 142.7559  (OK)
+
+=== beta=0.8: a=1.529775, b=0.263373, atom at 0 of weight w=1.529775, g=0.03125, rho_bar=27.4203 ===
+c = W(0) = 0.000000;  C_F = 107.0399;  C_1 = 107.0399;  N_0 = 51.7072
+  r=0.05: window atoms 2, m(r)=0.5267;  sum w_q S_r(q) = 0.00e+00;  (2.2): int R_r = 31.267732, RHS = 31.267729, lower bound (w r^-b - C_1) m(r) = -47.5307
+  r=0.1: window atoms 3, m(r)=2.0565;  sum w_q S_r(q) = -3.55e-15;  (2.2): int R_r = 93.131774, RHS = 93.131754, lower bound (w r^-b - C_1) m(r) = -200.2799
+  r=0.25: window atoms 9, m(r)=6.1696;  sum w_q S_r(q) = -7.11e-15;  (2.2): int R_r = 157.652726, RHS = 157.652598, lower bound (w r^-b - C_1) m(r) = -631.7789
+(A) max over windows/atoms of |w q^-b + S + L - R + F - c| / max(1,|c|) = 3.33e-05
+(C) min over r in [g,1/4] of P(r) - (w r^-b - C_1) = 140.1844 (must be >= 0);  min P(r)/(w r^-b) = 2.6174
+    sharp form: min over r of P(r) / Q(r), Q(r) = [sum_(q<=r) w_q (w q^-b + L + F - c)(q)] / m(r): 1.00000007 (must be >= 1 up to truncation error ~1e-4; equality at r = g, window = one atom)
+    AUDIT argmin of P/Q: r = np.float64(0.03125); g = 0.03125; smallest grid point = np.float64(0.03125); attained at g: True
+(D) gap bound (4.1): w = 1.5298 <= 317.5177  (OK)
+
+##### check_hostile_F.py, part A
+
+Theorem C, beta=0.3, delta=0.25, lam=0.025: a=0.947182, b=0.208057; E(q_i) = ['5.6e-17', '-1.1e-16', '-8.3e-17']
+[C d=0.25] beta=0.3: w=0.947182, gap g=0.03125, c=W(0)=-2.109e-15, C_F=40.874, C_1=40.874
+   r=0.05: 2 window atoms, m(r)=0.41611; sum_q w_q S_r(q)=0.0e+00; (2.2) LHS=5.776803737177 RHS=5.776803737177 rel.diff=0.0e+00
+   r=0.1: 3 window atoms, m(r)=1.36330; sum_q w_q S_r(q)=0.0e+00; (2.2) LHS=16.268109448492 RHS=16.268109448492 rel.diff=4.4e-16
+   r=0.25: 9 window atoms, m(r)=4.08989; sum_q w_q S_r(q)=0.0e+00; (2.2) LHS=29.685950838290 RHS=29.685950838290 rel.diff=2.4e-16
+   (2.1) max |w q^-b + S_r + L - R_r + F - c| over window atoms = 3.89e-15
+   (2.3) on 4498 r in [g,1/4]: min[P-(w r^-b - C_1)]=47.841 (>=0); min P/Q (sharp, >=1)=1.000000000000; min P/(w r^-b)=5.3800
+   AUDIT argmin of P/Q: r = np.float64(0.03125000000000001); g = np.float64(0.03125000000000001); smallest grid point = np.float64(0.03125000000000001); attained at g: True
+   (4.1) w=0.9472 <= K_b(int min(1,(g/t)^b) dnu + C_1 g^b) = 110.226
+
+Theorem C, beta=0.3, delta=-0.2, lam=0.025: a=0.082787, b=0.611841; E(q_i) = ['0.0e+00', '2.2e-16', '-1.8e-16']
+[C d=-0.2] beta=0.3: w=0.082787, gap g=0.02000, c=W(0)=-2.220e-16, C_F=40.336, C_1=40.336
+   r=0.05: 1 window atoms, m(r)=0.61184; sum_q w_q S_r(q)=0.0e+00; (2.2) LHS=8.020925969718 RHS=8.020925969718 rel.diff=4.4e-16
+   r=0.1: 4 window atoms, m(r)=1.91831; sum_q w_q S_r(q)=0.0e+00; (2.2) LHS=20.353265555580 RHS=20.353265555580 rel.diff=0.0e+00
+   r=0.25: 10 window atoms, m(r)=4.53125; sum_q w_q S_r(q)=0.0e+00; (2.2) LHS=28.430031302758 RHS=28.430031302758 rel.diff=1.2e-16
+   (2.1) max |w q^-b + S_r + L - R_r + F - c| over window atoms = 5.55e-15
+   (2.3) on 4498 r in [g,1/4]: min[P-(w r^-b - C_1)]=47.937 (>=0); min P/Q (sharp, >=1)=1.000000000000; min P/(w r^-b)=48.9703
+   AUDIT argmin of P/Q: r = np.float64(0.020000000000000004); g = np.float64(0.020000000000000004); smallest grid point = np.float64(0.020000000000000004); attained at g: True
+   (4.1) w=0.0828 <= K_b(int min(1,(g/t)^b) dnu + C_1 g^b) = 94.045
+
+Theorem C, beta=0.5, delta=0.25, lam=0.025: a=1.160917, b=0.232291; E(q_i) = ['6.9e-17', '-1.7e-16', '-1.1e-16']
+[C d=0.25] beta=0.5: w=1.160917, gap g=0.03125, c=W(0)=5.995e-15, C_F=60.324, C_1=60.324
+   r=0.05: 2 window atoms, m(r)=0.46458; sum_q w_q S_r(q)=0.0e+00; (2.2) LHS=11.366078082092 RHS=11.366078082092 rel.diff=1.6e-16
+   r=0.1: 3 window atoms, m(r)=1.62550; sum_q w_q S_r(q)=4.4e-16; (2.2) LHS=32.946982177093 RHS=32.946982177093 rel.diff=2.2e-16
+   r=0.25: 9 window atoms, m(r)=4.87650; sum_q w_q S_r(q)=-5.3e-15; (2.2) LHS=58.596168124647 RHS=58.596168124647 rel.diff=3.6e-16
+   (2.1) max |w q^-b + S_r + L - R_r + F - c| over window atoms = 1.31e-14
+   (2.3) on 4498 r in [g,1/4]: min[P-(w r^-b - C_1)]=73.357 (>=0); min P/Q (sharp, >=1)=1.000000000000; min P/(w r^-b)=3.9140
+   AUDIT argmin of P/Q: r = np.float64(0.03125000000000001); g = np.float64(0.03125000000000001); smallest grid point = np.float64(0.03125000000000001); attained at g: True
+   (4.1) w=1.1609 <= K_b(int min(1,(g/t)^b) dnu + C_1 g^b) = 142.756
+
+Theorem C, beta=0.5, delta=-0.2, lam=0.025: a=0.092080, b=0.707705; E(q_i) = ['0.0e+00', '2.8e-16', '-2.2e-16']
+[C d=-0.2] beta=0.5: w=0.092080, gap g=0.02000, c=W(0)=-3.331e-16, C_F=57.586, C_1=57.586
+   r=0.05: 1 window atoms, m(r)=0.70770; sum_q w_q S_r(q)=0.0e+00; (2.2) LHS=15.572679675435 RHS=15.572679675435 rel.diff=4.6e-16
+   r=0.1: 4 window atoms, m(r)=2.21520; sum_q w_q S_r(q)=8.9e-16; (2.2) LHS=38.253931004156 RHS=38.253931004156 rel.diff=1.9e-16
+   r=0.25: 10 window atoms, m(r)=5.23018; sum_q w_q S_r(q)=-3.6e-15; (2.2) LHS=52.649136761275 RHS=52.649136761275 rel.diff=5.4e-16
+   (2.1) max |w q^-b + S_r + L - R_r + F - c| over window atoms = 1.01e-14
+   (2.3) on 4498 r in [g,1/4]: min[P-(w r^-b - C_1)]=71.719 (>=0); min P/Q (sharp, >=1)=1.000000000000; min P/(w r^-b)=33.7955
+   AUDIT argmin of P/Q: r = np.float64(0.020000000000000004); g = np.float64(0.020000000000000004); smallest grid point = np.float64(0.020000000000000004); attained at g: True
+   (4.1) w=0.0921 <= K_b(int min(1,(g/t)^b) dnu + C_1 g^b) = 107.816
+
+Theorem C, beta=0.8, delta=0.25, lam=0.025: a=1.529775, b=0.263373; E(q_i) = ['9.7e-17', '-3.3e-16', '-1.7e-16']
+[C d=0.25] beta=0.8: w=1.529775, gap g=0.03125, c=W(0)=-1.776e-15, C_F=107.040, C_1=107.040
+   r=0.05: 2 window atoms, m(r)=0.52675; sum_q w_q S_r(q)=0.0e+00; (2.2) LHS=31.267732139178 RHS=31.267732139178 rel.diff=1.1e-16
+   r=0.1: 3 window atoms, m(r)=2.05652; sum_q w_q S_r(q)=-1.8e-15; (2.2) LHS=93.131774369422 RHS=93.131774369422 rel.diff=3.1e-16
+   r=0.25: 9 window atoms, m(r)=6.16956; sum_q w_q S_r(q)=7.1e-15; (2.2) LHS=157.652726019342 RHS=157.652726019342 rel.diff=0.0e+00
+   (2.1) max |w q^-b + S_r + L - R_r + F - c| over window atoms = 1.24e-14
+   (2.3) on 4498 r in [g,1/4]: min[P-(w r^-b - C_1)]=140.203 (>=0); min P/Q (sharp, >=1)=1.000000000000; min P/(w r^-b)=2.6174
+   AUDIT argmin of P/Q: r = np.float64(0.03125000000000001); g = np.float64(0.03125000000000001); smallest grid point = np.float64(0.03125000000000001); attained at g: True
+   (4.1) w=1.5298 <= K_b(int min(1,(g/t)^b) dnu + C_1 g^b) = 317.518
+
+Theorem C, beta=0.8, delta=-0.2, lam=0.025: a=0.103764, b=0.849600; E(q_i) = ['0.0e+00', '3.7e-16', '-3.3e-16']
+[C d=-0.2] beta=0.8: w=0.103764, gap g=0.02000, c=W(0)=-3.331e-16, C_F=96.491, C_1=96.491
+   r=0.05: 1 window atoms, m(r)=0.84960; sum_q w_q S_r(q)=0.0e+00; (2.2) LHS=41.404630983579 RHS=41.404630983579 rel.diff=1.7e-16
+   r=0.1: 4 window atoms, m(r)=2.65256; sum_q w_q S_r(q)=0.0e+00; (2.2) LHS=95.121784783626 RHS=95.121784783626 rel.diff=4.5e-16
+   r=0.25: 10 window atoms, m(r)=6.25849; sum_q w_q S_r(q)=3.6e-15; (2.2) LHS=127.136543102633 RHS=127.136543102633 rel.diff=0.0e+00
+   (2.1) max |w q^-b + S_r + L - R_r + F - c| over window atoms = 3.16e-14
+   (2.3) on 4498 r in [g,1/4]: min[P-(w r^-b - C_1)]=132.219 (>=0); min P/Q (sharp, >=1)=1.000000000000; min P/(w r^-b)=20.5406
+   AUDIT argmin of P/Q: r = np.float64(0.020000000000000004); g = np.float64(0.020000000000000004); smallest grid point = np.float64(0.020000000000000004); attained at g: True
+   (4.1) w=0.1038 <= K_b(int min(1,(g/t)^b) dnu + C_1 g^b) = 198.368

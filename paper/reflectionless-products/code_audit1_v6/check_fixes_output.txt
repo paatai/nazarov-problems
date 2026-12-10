@@ -1,0 +1,17 @@
+acknowledgment sentence (the line after the Acknowledgments heading): 51 characters, 1 occurrence(s) in main.tex
+unpatched:
+  build [unpatched] in /tmp/a1v6_fix_unpatched_XXXXXXXX: errors 0, warnings 0, undefined 0, over/underfull 0, '??' 0, pages 72, author 'Curated by Paata Ivanisvili', acknowledgment 1x
+required replacements:
+  RF1: line 477; Old occurs 1 time(s), New occurs 0 time(s) before replacement
+  RF2: line 2510; Old occurs 1 time(s), New occurs 0 time(s) before replacement
+  RF3: line 506; Old occurs 1 time(s), New occurs 0 time(s) before replacement
+  build [required] in /tmp/a1v6_fix_required_XXXXXXXX: errors 0, warnings 0, undefined 0, over/underfull 0, '??' 0, pages 72, author 'Curated by Paata Ivanisvili', acknowledgment 1x
+optional replacements on top of the required ones:
+  O1a: line 2510; Old occurs 1 time(s), New occurs 0 time(s) before replacement
+  O1b: line 2510; Old occurs 1 time(s), New occurs 0 time(s) before replacement
+  O1c: line 2510; Old occurs 1 time(s), New occurs 0 time(s) before replacement
+  O2: line 2337; Old occurs 1 time(s), New occurs 0 time(s) before replacement
+  O3: line 506; Old occurs 1 time(s), New occurs 0 time(s) before replacement
+  O4: line 506; Old occurs 1 time(s), New occurs 0 time(s) before replacement
+  build [required_optional] in /tmp/a1v6_fix_required_optional_XXXXXXXX: errors 0, warnings 0, undefined 0, over/underfull 0, '??' 0, pages 72, author 'Curated by Paata Ivanisvili', acknowledgment 1x
+all clean: True
