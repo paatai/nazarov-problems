@@ -1888,6 +1888,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - N060 paper v5 audit 2 (07:37 PT): PASS WITH FIXES (4: T′ credit group; 'repulsion by the exterior mass'; [BHS, §4.4]; 30 digits). Audit 1 (07:44 PT): PASS WITH FIXES
   (R1–R7, 17 pairs; R5: X′ and T′ were never in the blind statements → one pass; the coordinator's fifth-pass ledger corrected, sheet (17) corrected). Revision 1
   by the coordinator (07:46 PT; 19 replacements merging both; 65 pp.; md5 ce1c6aa0… / 0039190a…; clean build); confirmations requested.
+  Audit 1 confirmation (07:48 PT): PASS. Audit 2 confirmation (07:50 PT): PASS → **N060 PAPER v5 FINAL (65 pp.)**; main.pdf committed; sheet and README updated.
 - N205 constructor C done (07:39 PT): cube problem NOT reached; partial results (δ-uniform invariance for low-degree low-influence f; conditional on the verified
   Corollary H: bounded-degree low-influence and transitive-symmetric f uniformly in n for p ≥ p₀(d)); missing lemma (7.1). Recorded unaudited; no audit commissioned.
 - N112 constructor E done (07:06 PT): claims **n = 4 without smoothness** (E2 ends: one vanishing factor suffices, equator not a ridge; E1 interior with h ∈ C¹;

@@ -1,4 +1,11 @@
-## Version 5, revision 1 (coordinator, 2026-12-10 15:46 UTC) — awaiting confirmation by both v5 auditors
+## Version 5: FINAL (2026-12-10 15:51 UTC) — both v5 auditors confirmed revision 1 (PASS, PASS)
+
+Audit 1 confirmation (`AUDIT_paper_1_v5.md`): PASS — the 19 replacements applied to the audited source reproduce `main.tex` byte for byte; [BHS, §4.4] correct (Theorem
+4.4.7 there covers −|x−y|^{1−β}). Audit 2 confirmation (`AUDIT_paper_2_v5.md`): PASS — its fixes in place (1, 4 in substance); the other changes correct; 15 changed lines;
+optional note: the second \onepass in Theorem X′ is redundant (left as is). Final files: `main.tex` md5 `ce1c6aa0f39aae3e04a93f6739b1ef55`, `main.pdf` md5
+`0039190ad59d2dc701277dad1bf85f26`, 65 pages. Title unchanged.
+
+## Version 5, revision 1 (coordinator, 2026-12-10 15:46 UTC) (confirmed)
 
 Both v5 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v5.md`: R1–R7, 17 pairs; audit 2 `AUDIT_paper_2_v5.md`: 4 fixes); no mathematical error. Revision 1 =
 19 exact replacements: 'repulsion by the exterior mass' (a1 R1 = a2 #2); the multiplier c → b in Corollaries W′, M′ and proofs (a1 R2a–e); Theorem V′ needs

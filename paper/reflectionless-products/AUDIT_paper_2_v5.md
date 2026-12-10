@@ -170,3 +170,61 @@ The script sets `mp.mp.dps = 30`, and `blind_reconstruction_E.md` §6 says "mpma
 8. Proof of Lemma cusp: "Fubini, justified by the bounds below" bounds |h_t|. The integrability of ∫|k(s−τ)−k(p−τ)| ds dν(τ)
    could be stated explicitly; it holds.
 9. X′ is credited to both checks, following `AUDIT.md` (G′ is in the two-pass list). Note that the blind's statements covered only its half-line case (R4(iii)).
+
+## Confirmation of revision 1
+
+Checked: `main.tex` md5 `ce1c6aa0f39aae3e04a93f6739b1ef55` (commit `d9ecab96`, identical to the working tree) and working-tree
+`main.pdf` md5 `0039190ad59d2dc701277dad1bf85f26` (65 pages), against the audited commit `1a8ac96e` and `STATUS.md`
+("Version 5, revision 1").
+
+**Verdict: PASS.**
+
+**(a) My fixes are in place.**
+
+- F2 is applied exactly (l. 2066, "repulsion by the exterior mass").
+- F3 is applied exactly in both places (l. 451 and l. 2068, `\cite[\S4.4]{BHS}`). No `Theorem~4.4.8` remains in the source or the PDF.
+- F1 is applied in substance, through the other auditor's R5, which goes further.
+  - The two-check list now ends "Corollaries W′ and M′, and Theorem V′".
+  - "Theorem X′ and Corollary T′ were not among its statements; these four were checked by the audit only".
+  - X′ and T′ open the list of statements checked by at most one check, and X′ carries `\onepass`; T′ already did.
+  - This matches `blind_statements_E.md`, where neither X′ (G′) nor T′ is among R1–R5, and the corrected ledger in `AUDIT.md` (l. 191).
+- F4 is applied in substance.
+  - `check\_thmJ\_V.py` is now listed at 30 digits, which matches `mp.mp.dps = 30` in the script.
+  - The new `test\_energy\_discrete.py` wording (Hurwitz zeta values, fields and potentials with 30 digits, energies in double precision)
+    matches the script. `mp.zeta`, `Phi_P`, `Psi_P`, `lattice_sum`, `G` and `V0` run in mpmath at 30 digits, and `energy()` runs in numpy float64.
+    This also settles my optional suggestion 1.
+
+**(b) The other changes are correct.**
+
+- c → b in Corollaries W′ and M′ and their proofs (l. 411, 415, 2122, 2126).
+  - c is the field value fixed by the standing assumption of §1.7. No c multiplier remains.
+  - b matches the convention b t₊^{β/2} of Theorem V and Remark V(b). b>0 follows from ν≠0 and supp ν=ℝ.
+- Theorem V′ needs supp ν=[0,∞) (l. 380, 408, 454).
+  - This matches the statement of Theorem V′.
+  - In Theorem V the hypothesis m₁|_(0,∞)≪ν forced the support, so the replacement hypothesis must state it.
+  - All three sentences read correctly.
+- The version-4 record (l. 459) is correct.
+  - The v4 missing statement was posed under (H1) (v4 source, l. 1972).
+  - The overstatements (hostile D, m5) were that a counterexample would have a singular part inside the interior of its support.
+  - By Theorem R(d), which carries the standing (H1) of §1.7, Lemma AC holds on every atom-free open interval of the support.
+    So a counterexample has an atom in the interior of its support.
+- Remark AFnum now points to "item (p) of §13.3". `subsec:numerics` is §13.3, "Numerical checks", and it contains item (p).
+
+**(c) Nothing else changed.**
+
+`git diff 1a8ac96e d9ecab96 -- main.tex` changes 15 lines (lines 380, 408, 411, 415, 425, 451, 454, 459, 461, 2066, 2068, 2122,
+2126, 2178, 2315). A token-level diff shows that every changed token belongs to the 19 replacements listed in `STATUS.md`.
+
+**(d) Build.**
+
+- Four pdflatex passes in a fresh `/tmp` directory: 0 errors, 0 warnings (the only match is the `infwarerr` banner),
+  0 undefined references, 0 overfull and 0 underfull boxes, no "??", 65 pages.
+- Author is "Curated by Paata Ivanisvili", and the acknowledgment sentence appears once.
+- `pdftotext` output is identical to that of the working-tree `main.pdf`.
+
+**Optional, not required.**
+
+- Theorem X′ now has two `\onepass` markers: one on the statement, and one on the sentence about the parts inherited from Theorem X.
+  The second is redundant.
+- §1.7, l. 434 ("Corollary T′ rests on Lemma dirichlet(c), whence its marker. Two further statements…") is still true.
+  It could also say that X′ and T′ were checked by the audit only.

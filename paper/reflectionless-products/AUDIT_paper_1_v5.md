@@ -233,3 +233,28 @@ material. The only marker problem is R5.
 * |V′| ≤ 2.35·10⁻⁵ on the sampled points of [0,∞).
 
 The exception is the two precision descriptions in R6.
+
+## Confirmation of revision 1
+
+**PASS.** Checked files: `main.tex` md5 `ce1c6aa0f39aae3e04a93f6739b1ef55` (commit `d9ecab96`, identical to the working tree) and
+working-tree `main.pdf` md5 `0039190ad59d2dc701277dad1bf85f26` (65 pages). The comparison source is the audited commit
+`1a8ac96e` (md5 `94ddd4f2…`). All checks were run in `/tmp`.
+
+**(a) My fixes are in place, and (c) nothing else changed.** I took the audited source and applied 19 replacements in order:
+the 17 pairs of this report (R1, R2a–e, R3a–c, R4, R5a–d in the main variant, R6a–b, R7), then the other auditor's two
+replacements, `\cite[Theorem~4.4.8]{BHS}` → `\cite[\S4.4]{BHS}` in "negative exponents …" (line 451) and in "Hardin and Saff …"
+(line 2068). Each Old occurred exactly once when applied. The result equals the revision 1 `main.tex` byte for byte, so the
+8 hunks of `git diff 1a8ac96e d9ecab96 -- main.tex` contain exactly these 19 replacements and nothing else.
+
+**(b) The other change is correct.** "[BHS, §4.4]" is a sound pointer for the conditional positive definiteness behind the Riesz
+equilibrium theory with negative exponents. A 2026 preprint (arXiv:2612.00172) cites, from this book, Theorem 4.4.7: strict
+complete monotonicity of −f′ gives conditional strict positive definiteness of f(|x−y|²). This covers f(t) = −t^{(1−β)/2},
+that is the kernel −|x−y|^{1−β}. The book is confirmed by its ISBN 978-0-387-84808-2, which matches our DOI. A section-level
+citation also avoids the unverified theorem number of version 5.
+
+**(d) Build.** Four fresh pdflatex passes give 65 pages, 0 errors, 0 warnings, 0 undefined references, 0 overfull and 0
+underfull boxes, and no `??`. The `pdftotext` output is identical to that of the working-tree `main.pdf`. `pdfauthor` is
+"Curated by Paata Ivanisvili", and the acknowledgment sentence occurs once in the source and once in the PDF.
+
+The corrected fifth-pass ledger in `targets/reflectionless-products/AUDIT.md` (X′ and T′ one pass) agrees with the revised
+§1.10.
