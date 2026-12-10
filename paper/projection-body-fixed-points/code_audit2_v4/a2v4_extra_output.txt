@@ -1,0 +1,25 @@
+1. Lemma 4.35 weights, N=2, masses variables: monomials with a wrong weight: 0
+1. Lemma 4.35 weights, N=3, masses variables: monomials with a wrong weight: 0
+1. Lemma 4.35 weights, N=4, masses variables: monomials with a wrong weight: 0
+1. Lemma 4.35 weights, N=5, masses variables: monomials with a wrong weight: 0
+1. Lemma 4.35 weights, N=6, masses variables: monomials with a wrong weight: 0
+2. kappa-forms (4.19), N=2, masses and t variables: P(L0_l), P(Le_l), P(Lp_l) equal the printed forms: True
+2. kappa-forms (4.19), N=3, masses and t variables: P(L0_l), P(Le_l), P(Lp_l) equal the printed forms: True
+2. kappa-forms (4.19), N=4, masses and t variables: P(L0_l), P(Le_l), P(Lp_l) equal the printed forms: True
+2. kappa-forms (4.19), N=5, masses and t variables: P(L0_l), P(Le_l), P(Lp_l) equal the printed forms: True
+2. kappa-forms (4.19), N=6, masses and t variables: P(L0_l), P(Le_l), P(Lp_l) equal the printed forms: True
+2b. S_N-equivariance pi P_r = P_(pi r), N=4, generators (1 2) and the N-cycle: True
+2b. S_N-equivariance pi P_r = P_(pi r), N=5, generators (1 2) and the N-cycle: True
+2b. S_N-equivariance pi P_r = P_(pi r), N=6, generators (1 2) and the N-cycle: True
+3. N=2: Definition 4.37 (each image once): negatives 0; every injective map counted: 53 negative coefficients, smallest -6144
+3. N=3: Definition 4.37 (each image once): negatives 0; every injective map counted: 384 negative coefficients, smallest -12288
+4. perturbation At_A0Al: (N, negative coefficients, smallest) = [(2, 265, -12288), (3, 981, -24576)]; certificate broken: True
+4. perturbation Le_s0: (N, negative coefficients, smallest) = [(2, 61, -11264), (3, 150, -11264)]; certificate broken: True
+4. perturbation L0_eta: (N, negative coefficients, smallest) = [(2, 43, -4096), (3, 276, -4096)]; certificate broken: True
+4. perturbation Lp_sxi: (N, negative coefficients, smallest) = [(2, 92, -24576), (3, 546, -33792)]; certificate broken: True
+4. perturbation S_beta_eta: (N, negative coefficients, smallest) = [(2, 62, -6144), (3, 246, -7168)]; certificate broken: True
+4. perturbation D_sig2a: (N, negative coefficients, smallest) = [(2, 120, -4608), (3, 336, -4608)]; certificate broken: True
+4. perturbation D0_sig2a: (N, negative coefficients, smallest) = [(2, 55, -2304), (3, 126, -2304)]; certificate broken: True
+4. perturbation D_tail: (N, negative coefficients, smallest) = [(2, 0, 8), (3, 0, 8)]; not broken, and Q_pert - Q has only positive coefficients (one-sided use of (D)): True
+4. perturbation D0_tail: (N, negative coefficients, smallest) = [(2, 0, 8), (3, 0, 8)]; not broken, and Q_pert - Q has only positive coefficients (one-sided use of (D)): True
+ALL EXTRA CHECKS PASS (0.2s)

@@ -1,0 +1,6 @@
+n=5 (N=4): 349 orbit entries; Q: 7632 monomials (printed 7632), negative 0, coefficients [96, 1548288]; 0.1s -> OK
+n=6 (N=5): 354 orbit entries; Q: 13992 monomials (printed 13992), negative 0, coefficients [384, 1572864]; 0.2s -> OK
+n=7 (N=6): 328 orbit entries; Q: 13527 monomials (printed 13527), negative 0, coefficients [912, 2334720]; 0.4s -> OK
+n=8 (N=7): 277 orbit entries; Q: 55093 monomials (printed 55093), negative 0, coefficients [720, 6451200]; 0.8s -> OK
+n=9 (N=8): 188 orbit entries; Q: 63904 monomials (printed 63904), negative 0, coefficients [12, 12288]; 0.6s -> OK
+REMARK 4.43(c) CONFIRMED

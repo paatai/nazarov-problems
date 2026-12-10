@@ -1,6 +1,6 @@
 #!/bin/sh
 cd "$(dirname "$0")"
-export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 : > hf_verify_output.txt
 for c in cert_P5_free_homog cert_P5_orbit cert_P6_orbit cert_P7_orbit cert_P8_orbit cert_P9_orbit; do
   s=$(date +%s.%N); timeout 900 python3 hf_verify.py $c.json >> hf_verify_output.txt 2>&1; rc=$?; e=$(date +%s.%N)

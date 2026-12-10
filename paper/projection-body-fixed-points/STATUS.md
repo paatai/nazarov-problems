@@ -1,5 +1,20 @@
 # STATUS — paper/projection-body-fixed-points
 
+## Version 4, revision 1 (coordinator, 2026-12-10 11:36 UTC) — awaiting confirmation by both v4 auditors
+
+Both v4 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v4.md`: one minor fix; audit 2 `AUDIT_paper_2_v4.md`: R1–R4, minor); no mathematical error.
+Revision 1 = 7 exact replacements in `main.tex` (each Old occurred once) and one code edit:
+- audit 1: proof of Lemma 4.36(iii): 'from $S_l$ and $t_{lm}s_m\eta_m$ in $(\mathrm L^0_l)$, from $S_l$ in $(\mathrm L^e_l)$';
+- audit 2 R1(a) abstract, R1(b) introduction: 'summing their distinct images under the permutations …' (+ Definition~\ref{def:orbit} in R1(b));
+- audit 2 R2 (credits, blind's disclosure): '… a finite check at $N=7,8$ on the monomials with at most six indices)';
+- audit 2 R3 (proof of Theorem 4.40): attribution sentence ending \onepass (blind: B_M = 0 route, n_k, degree range, |J_ε| ≤ 2; hostile: Q^(7) ≥ 0,
+  Q^(8) ≥ Q^(7), closed diffuse multipliers); the theorem statement stays unmarked (both passes proved nonnegativity). Audit 1 had judged no marker necessary;
+  the coordinator adopts audit 2's attribution as the more precise reading of the protocol (a paper audit is not a verification pass);
+- audit 2 R4(a),(b) (first-version credits): 'Theorem~\ref{thmA} in the form of that version', 'the form of Theorem~\ref{thmA} in that version';
+- code: `run_v4.sh` no longer exports an inert vendor-library thread variable (audit 1's suggestion; outputs unaffected).
+`main.tex` md5 `de11343d79bacb8828bb41340689c864`; `main.pdf` md5 `d32331ecd2f8ed50ba3c12eee814950c`, **41 pages**; four pdflatex passes in `/tmp/pbfp_v4_rev1_113610`:
+0 errors, 0 warnings, 0 overfull boxes, 3 cosmetic underfull boxes, no undefined references, no '??'; PDF Author 'Curated by Paata Ivanisvili'.
+
 ## Version 4
 
 Status: **VERSION 4, written 2026-12-10 (about 10:45–11:15 UTC), not yet audited.** Paper 94, version 4, written in place from
@@ -99,7 +114,7 @@ the constructor's linear programs on further (𝒫₅) slices (its §1.3), which
 | `hf_verify.py` | `bfc8071e4a8bd2f77f12d9090893743f` | 7469 | `code_hostile_F/`, unchanged |
 | `hf_uniform.py` | `b68d43c88eac5323b3c2560f9e18e4d6` | 11785 | `code_hostile_F/` (md5 `94abb5e99d487b40fb872481e967c115`) with **one-line change**: line 14 `CERT = '../code_F/cert_uniform.json'` → `CERT = 'cert_uniform.json'` |
 | `writer_checks_v4.py` | `90ecd22ca7578ed69fbf7cc29f3a76a4` | 10835 | new (this writer) |
-| `run_v4.sh` | `251c77b6817913ec7b07fb72e9e28470` | 883 | new (this writer): driver, one thread, `timeout 900` per run |
+| `run_v4.sh` | `51291cc3f64ed0774d0e2355abf89969` | 865 | new (this writer): driver, one thread, `timeout 900` per run (revision 1: an inert thread variable removed; was `251c77b6…`, 883 bytes) |
 | `hf_verify_output.txt` | `4032c3f95a413eb9ef04139dc9a790c9` | 2972 | rerun output |
 | `hf_uniform_output.txt` | `0c8e8a01522b6437d41fa6dbbb0be66b` | 4727 | rerun output |
 | `writer_checks_v4_output.txt` | `9a9351f7fb98bc4e13e2c193c6648617` | 2873 | rerun output |

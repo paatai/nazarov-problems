@@ -872,6 +872,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   the paper and own expansion: uniform certificate N = 2..11 (coefficients 8–12288, pattern-only), B_M = 0 for all 3054 patterns, prediction from Q^(2..7) = Q^(8..11),
   other orbit reading fails (min −6144 at N = 2); the four Thm 4.40 statements need no †; credits, §8, title, scope accurate. Optional: drop an inert thread
   variable from run_v4.sh (applied in revision 1). Awaiting audit 2.
+  Paper v4 audit 2 (03:35 PT): PASS WITH FIXES (no math error; own code from the typeset Prop. 4.18: Thm 4.40 for N = 2..10, 3054 patterns, n_k, B_M = 0; seven
+  sign flips break the certificate, two do not as Rem. 4.43(a) predicts); R1 orbit wording in abstract/intro, R2 blind disclosure, R3 attribution sentence †,
+  R4 first-version credits. Revision 1 by the coordinator (03:37 PT; 7 replacements + run_v4.sh; 41 pp.; md5 de11343d…; clean build); confirmations requested.
   Paper 94 v3 written (01:43 PT): 36 pp. (from 28); main.tex f804f3f2…, main.pdf 93b62e65…; new Theorem A′ ((𝒫₃), (𝒫₄) excluded; ≤ 4 atoms ⟹ strictly convex or
   prism, for ΠK = TK), Lemma M for n ≥ 5, certificates and verifiers in code/; flagged: typeset systems checked by hand/writer script, † and ‡ items, a DOI digit.
   Source + STATUS + code committed (PDF held back); two v3 paper audits launched: auditor 1 bc-cd2a22d3…, auditor 2 bc-6f5da4fc… (AUDIT_paper_*_v3.md).

@@ -1,0 +1,2 @@
+multiplier terms 2701; multiplier of D0 has 0 terms; Q: 2208 monomials, negative 0, coefficients [20, 30720], total degrees {8: 80, 9: 344, 10: 704, 11: 684, 12: 396}; weights of Q (paper convention): {(8, 2, (1, 1, 1, 1))}
+REMARK 4.43(b) CONFIRMED
