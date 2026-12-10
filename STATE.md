@@ -1735,6 +1735,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N060 constructor D done (04:15 PT; unaudited): Theorem HL (half-line classification ν = b·t_+^{β/2}), HL′ (Martin representation via Choquet–Deny), GAP (prob:gaps
   positive under (H1)), G (finitely many gaps), AH (two-atom threshold r_* > 2; every number of gaps), IA; missing Lemma AC. Hostile D (bc-ed27364a…) and
   blind D (bc-50ca98dd…) launched (04:20 PT).
+  N178 constructor C done (04:17 PT; unaudited): Bessel bounds (F2a sharp, F2b), conj:F, conj:L(iii) strong form, universal on-diagonal bound ⟹ **sup_{t≥1}‖P_t‖^rad
+  ≤ max{320, 10.7 + 9.7γ^{1/4}} (exact order γ^{1/4}, prob:radial)**, avoiding conj:L(ii) (which fails as stated for large a, numerically). Hostile C (bc-60b933ae…) and
+  blind C (bc-76edd811…) launched (04:22 PT).
   N123 constructor E done (03:44 PT; unaudited): (T2a′), (T1), (T2b) all proved ⟹ Theorem D.12, uniform C³ local rigidity for D ∈ (7/18, ½) (neighbourhood
   1.87·10⁻⁹ in C³, independent of D); key identity Φ_λ′ = ½ℓh′ + [R(τ⁺) − R(τ⁻)]/(4λ), R = h² + h′²; constants interval-certified. Hostile E (bc-a86d351b…) and blind E (bc-bad606f5…) launched (03:50 PT).
   Blind E done (04:10 PT): R1, R2 (C_N ≤ 4.0788, better than claimed), R4 proved; R5 proved assuming R3 (γ_u = 1.097·10⁻⁶, γ′_u = 8.97·10⁻⁹); R3 (T2b) NOT

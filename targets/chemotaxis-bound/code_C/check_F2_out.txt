@@ -1,0 +1,18 @@
+/workspace/targets/chemotaxis-bound/code_C/check_F2.py:35: RuntimeWarning: divide by zero encountered in log
+  + np.log(ive(mu, z)) + z)
+/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_optimize.py:870: RuntimeWarning: invalid value encountered in subtract
+  np.max(np.abs(fsim[0] - fsim[1:])) <= fatol):
+(a) mixture vs Bessel formula
+  mu=    12.5 x=       3 y=     0.7  bessel=7.59274559304405e-9  mixture=7.59274559304405e-9  rel.diff=2.13e-30
+  mu=    12.5 x=      30 y=      25  bessel=0.00614668145846828  mixture=0.00614668145846828  rel.diff=3.63e-30
+  mu=    12.5 x=      27 y=   0.001  bessel=0.0539551422145753  mixture=0.0539551422145753  rel.diff=4.57e-31
+  mu=     125 x=     260 y=       4  bessel=0.0169541618631509  mixture=0.0169541618631509  rel.diff=4.43e-29
+  mu=    1250 x=    2600 y=      50  bessel=0.00436186406857259  mixture=0.00436186406857259  rel.diff=2.51e-28
+  log p1 scipy vs mpmath at mu=12500.0, x=25002.0, y=0.01: -inf -6.3288743409
+  log p1 scipy vs mpmath at mu=12500.0, x=26000.0, y=300.0: -inf -11.0397082015
+  log p1 scipy vs mpmath at mu=12.5, x=27.0, y=0.001: -2.9196022774 -2.9196022774
+(b) sup checks
+  mu=    12.5: sqrt(mu)*sup p1 = 0.198146 (x>2(mu+1): 0.190345; bound C2=0.199471); sup sqrt(y) p1 = 0.199471 at (x,y)~(1.611e+08,1.611e+08) (bound C2'=0.303265)
+  mu=     125: sqrt(mu)*sup p1 = 0.199338 (x>2(mu+1): 0.198379; bound C2=0.199471); sup sqrt(y) p1 = 0.199471 at (x,y)~(2.125e+08,2.125e+08) (bound C2'=0.303265)
+  mu=    1250: sqrt(mu)*sup p1 = 0.175513 (x>2(mu+1): 0.175513; bound C2=0.199471); sup sqrt(y) p1 = 0.199471 at (x,y)~(2.96e+08,2.96e+08) (bound C2'=0.303265)
+  mu=   12500: sqrt(mu)*sup p1 = 0.000000 (x>2(mu+1): 0.000000; bound C2=0.199471); sup sqrt(y) p1 = 0.000000 at (x,y)~(1e-06,1e-06) (bound C2'=0.303265)

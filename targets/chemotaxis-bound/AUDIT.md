@@ -56,3 +56,16 @@ Corollary D (delay coefficient ½ log γ, granting the paper's Remark rem:route;
 NEW AS FAR AS WE CAN TELL (the resistance estimate is standard; its use here is new). **N178 stays PARTIAL (stronger):** the full bound
 sup_{t≥1}‖P_t‖^rad ≲ γ^{1/4} deeper in the annulus (Lemma F, local estimates), non-radial data and Problem prob:delay remain open. Paper: version 2
 of `paper/chemotaxis-bound/`.
+
+## Third pass (constructor C, finished 2026-12-10 04:17 PT; `constructor_C.md`, 463 lines, md5 d5397bae4bb213d687cf858089aa6801) — UNAUDITED
+Claims (all [proved] unless noted): Bessel bounds (F2a) everywhere with the sharp C₂ = (2√(2π))⁻¹ and (F2b) with C₂′ = (2√e)⁻¹ (Poisson–Gamma mixture, Lemma 1.1);
+**Conjecture conj:F** (Theorem 2.2, C_F ≤ 0.655; flux identity via Laplace transforms); **conj:L(iii) in a stronger form** (Prop. 3.1: density ≤ ε(γ) ≤ 51.4, absolute);
+universal on-diagonal bound D_u(x,x) ≤ 8/x² + 4/(x√u) (Theorem 4.1); **Theorem 5.1: for γ ≥ 100, sup_{t≥1}‖P_t‖^rad_{1→∞} ≤ max{320, 10.7 + 9.7γ^{1/4}} — with
+Cor. cor:B the exact order γ^{1/4} (Problem prob:radial)**, using no hostile-only item of the paper; conj:L(ii): the form without the exponential factor for all a;
+with the factor for a ∈ [a₂, 1] (C = 98, c = 0.16); as stated it fails for large a [numerical + heuristic]; corrected form proved for a ≥ 2 − r₁, open on (1, 2 − r₁)
+(missing lemma (M)).
+
+## Launched (2026-12-10 04:22 PT)
+- Hostile audit C (bc-60b933ae…) → `audit_hostile_C.md` (code in `code_hostile_C/`).
+- Blind reconstruction C, level 1 (`blind_statements_C.md`: R1 Bessel bounds, R2 conj:F, R3 conj:L(iii), R4 on-diagonal bound, R5 global radial bound, R6 test of
+  conj:L(ii); bc-76edd811…) → `blind_reconstruction_C.md` (code in `code_blind_C/`).
