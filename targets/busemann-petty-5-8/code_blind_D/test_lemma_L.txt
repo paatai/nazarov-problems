@@ -1,0 +1,2 @@
+polygons: checks 89999, violations h-rho<0: 0, violations h-rho > Lam|h'|/h: 0, max ratio 0.9996
+smooth:   checks 8400, violations h-rho<0: 0, violations h-rho > Lam|h'|/h: 0, max ratio 0.6812

@@ -1,0 +1,6 @@
+k=2 n=6 R=1 Z=0.6  max rel. error 2.99e-31
+k=2 n=6 R=1.3 Z=2.1  max rel. error 3.09e-31
+k=3 n=8 R=1 Z=0.6  max rel. error 1.46e-31
+k=3 n=8 R=1.3 Z=2.1  max rel. error 2.82e-31
+k=4 n=10 R=1 Z=0.6  max rel. error 1.76e-31
+k=4 n=10 R=1.3 Z=2.1  max rel. error 2.01e-31

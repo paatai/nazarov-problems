@@ -170,3 +170,13 @@ ellipsoid, no smoothness** (given D1–D3, C1, C Prop. 4.5). n = 4: D2 condition
 - Hostile audit D (bc-814cacbf…) → `audit_hostile_D.md` (code in `code_hostile_D/`).
 - Blind reconstruction D, level 1 (`blind_statements_D.md`: R1 same-arc crossing lemma, R2 structure at interior accumulation points (incl. C Prop. 4.5), R3 no
   interior accumulation, R4 the two ends, R5 main theorem, R6 n = 4 under C²; bc-5c63bf6b…) → `blind_reconstruction_D.md` (code in `code_blind_D/`).
+
+## Blind reconstruction D (bc-5c63bf6b…, `blind_reconstruction_D.md`, 430 lines, md5 fcc16f9762d0cb5016fa674d0e4a48d8), finished 2026-12-10 05:52 PT — recorded by the coordinator
+Level 1 (statements only, `blind_statements_D.md`): **R1–R6 all PROVED; no discrepancy with the statements.** R1 (same-arc crossing lemma, −2 sharp; exact test
+on 8000 rational polygons / 102,896 arcs: 0 violations, ±2 attained); R2 (accumulation set closed, reflection-invariant, endpoints included; uses R1, B Prop. 1.2,
+Rolle; 0 ∈ 𝒜 iff π/2 ∈ 𝒜); R3 (no interior accumulation, even n ≥ 6: new inequality 0 ≤ h − ρ ≤ Λ|h′|/h at the same angle (Λ = Lipschitz constant of ρ; exactly
+tested); with vanishing (k−1)-jet the Euler form is a k-fold integral mapping each window onto its reflection; absorption on ONE fixed window with factor
+C·x^{2k−2} — only h ∈ C¹ and the (k−1)-jets used, no shrinking-window iteration); R4 (the same loop at the two ends gains ε^{2k−2}; for n = 6 the hypothesis is
+exactly r_e = 1); **R5: every (BP5) body of revolution in even dimension n ≥ 6 is an ellipsoid, no smoothness** (accumulation at π/2 forces R4's hypothesis by Rolle;
+R2 at α = 0, R3 in the interior, C1 concludes); R6 (under the stated C², Gronwall). Unrequested, one pass only (blind): for n = 4, if ρ is also C^{1,1} at the two
+ends, the body is an ellipsoid. Awaiting hostile audit D.
