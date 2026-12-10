@@ -1,0 +1,11 @@
+histogram of S_cyc over (A)-(C): {0: 4631, 2: 2613, 4: 2583, 6: 833, 8: 142, 10: 7, 12: 4}
+(A) random lattice pairs: 3000 pairs, mismatches S_cyc(h_M-h_N) vs S_cyc(rho_M-rho_N): 0, Step-1 failures: 0, witness-count discrepancies: 0
+(B) structured degenerate pairs: 6313 pairs, mismatches: 0, Step-1 failures: 0, witness-count discrepancies: 0; kinds {'-M': 600, 'added vertex': 600, 'affine': 600, 'edge midpoints': 522, 'homothety': 600, 'identical': 600, 'midpoints + one vertex': 540, 'removed vertex': 542, 'rotation': 600, 'shared edge + random': 517, 'translate': 592}
+(C) doubly symmetric pairs: 1500 pairs, cyclic mismatches: 0, quadrant mismatches S_Q(h_M-h_N) vs S_Q(rho_M-rho_N): 0, violations of S_cyc = 4 S_Q: 0, Step-1 failures: 0; histogram of S_Q: {0: 930, 1: 501, 2: 65, 3: 4}
+  hand case 'square vs rotated square (3,4,5)': S_cyc(h diff) = 8, S_cyc(rho diff) = 8
+  hand case 'square vs diamond with vertices on the square's edges': S_cyc(h diff) = 0, S_cyc(rho diff) = 0
+  hand case 'square vs diamond |x|+|y|<=2 (touching at vertices of the square)': S_cyc(h diff) = 0, S_cyc(rho diff) = 0
+  hand case 'square vs rectangle sharing two edges': S_cyc(h diff) = 0, S_cyc(rho diff) = 0
+  hand case 'triangle vs -triangle': S_cyc(h diff) = 6, S_cyc(rho diff) = 6
+  hand case 'identical': S_cyc(h diff) = 0, S_cyc(rho diff) = 0
+TOTAL mismatches: 0; TOTAL Step-1 failures: 0

@@ -1,0 +1,11 @@
+main.tex md5 25c735cede74511b052c06ce73df7c30
+R1a: Old occurs 1 time(s) in main.tex
+R1b: Old occurs 1 time(s) in main.tex
+R2: Old occurs 1 time(s) in main.tex
+R3: Old occurs 1 time(s) in main.tex
+R1a: New occurs 1 time(s) after all replacements
+R1b: New occurs 1 time(s) after all replacements
+R2: New occurs 1 time(s) after all replacements
+R3: New occurs 1 time(s) after all replacements
+remaining 'DHH14' after all replacements: 0
+ALL OK

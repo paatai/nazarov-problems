@@ -1,5 +1,18 @@
 # STATUS — paper/busemann-petty-5
 
+## Version 3, revision 1 (coordinator, 2026-12-10 11:50 UTC) — awaiting confirmation by both v3 auditors
+
+Both v3 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v3.md`: R1–R3; audit 2 `AUDIT_paper_2_v3.md`: R1–R2); no mathematical error. Revision 1 = 4 exact
+replacements (each Old occurred once), merging the two audits:
+- audit 1 R1a + R1b (covers audit 2 R2): DHH14 has been published → key and label DHH17 (Discrete Comput. Geom. 58 (2017), no. 1, 1–29;
+  doi:10.1007/s00454-017-9869-8; arXiv:1412.0371), entry moved after DHH16; `\cite{DHH14,DHH16}` → `\cite{DHH16,DHH17}`;
+- audit 1 R2 (credit): the novelty paragraph now quotes the footnote in §1.3 of [DHH16] ('is implied by bounding the number of common supporting tangents')
+  as a finiteness form of one of the two inequalities of the crossing lemma;
+- audit 1 R3 (covers audit 2 R1, same sentence; audit 1's wording): §8 'what is missing for smooth solutions to have, as in $\R^4$, contact of infinite order
+  with $E_{R,Z}$ at the pole and the equator (Corollary~\ref{cor:contact}) are the $k-1$ moment identities'.
+Optional suggestions not applied. `main.tex` md5 `40a070407ec73e5c3b1cfec6ce112370`; `main.pdf` md5 `f0753e041451d3beea1bf757e26a00be`, 33 pages; four pdflatex
+passes in `/tmp/bp5_v3_rev1_115005`: 0 errors, 0 warnings, 0 overfull or underfull boxes, no undefined references, no '??'.
+
 ## Version 3
 
 Status: **VERSION 3: WRITTEN 2026-12-10 (about 10:00–11:20 UTC), NOT YET AUDITED.** It supersedes version 2 (record below, unchanged) as the

@@ -1,0 +1,3 @@
+(i) random star-shaped polygon pairs: 2000, violations of S_cyc(h_convM - h_convN) <= S_cyc(rho_M - rho_N): 0; strict inequality (reverse inequality fails) in 1385 pairs
+    control with convex hulls of such polygons: 500 of 500 pairs have equal counts
+(ii) notched polygon (circumradius 11/10, one vertex at radius 9/10, 50 vertices) against a convex polygon inscribed in the unit circle (49 vertices): S_cyc(h_convM - h_N) = 0, S_cyc(rho_M - rho_N) = 2
