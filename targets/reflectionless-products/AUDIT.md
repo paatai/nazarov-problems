@@ -145,3 +145,15 @@ functions — credit BKK08); **Theorem GAP (under (H1) every bounded gap has an 
 (q − p₀)/(q − p₁) > r_*(β), r_* > 2; every number of gaps occurs)**. Theorem IA (interval + atom + half-line, for small δ): hostile VALID WITH FIXES, blind at outline
 level (†). Required fixes as listed above (Lemma P credited as known). **N060 stays PARTIAL (stronger).** Open: Lemma AC (σ-harmonicity on the interior of the
 support; would answer prob:full under (H1)), equality W(b−) = c at non-atom gap endpoints, prob:gaps without (H1), conj:growth in general. Paper version 4 writer launched.
+
+## Fifth pass (constructor E, finished 2026-12-10 06:17 PT; `constructor_E.md`, 509 lines, md5 c25d0d56cb0ed7d8960d0cab63dce48b) — UNAUDITED
+Target: Lemma AC (σ-harmonicity on the interior of the support under (H1)). Claims [proved]: **Theorem MP** (on a bounded interval I where ν has no atoms, V = ∫(W_ν − c)
+is maximal on Ī at ν-a.e. point of I; mechanism: one-dimensional displacement convexity of the interaction energy (McCann 1997 credited) plus the concave exterior
+potential (lem:gap); the reflectionless condition makes the first variation vanish, so ν|_I minimizes against all measures of the same mass on I); **Theorem AC0**
+(Lemma AC on every atom-free open J ⊂ supp ν, with a continuous positive density); **Theorem S** (structure: components of ℝ ∖ Ā; singular continuous part on Ā;
+every interior atom a two-sided limit of atoms; Lemma AC on J iff J has no atom); consequences: **Corollary W′ (every non-atomic k-reflectionless ν with (H1) is
+c·m₁ or c(±(t − p))_+^{β/2}dt, unconditionally); prob:full under (H1) whenever Ā is countable (e.g. finitely many atoms)**; Theorem HL″ (half-line without absolute
+continuity); Theorem G′ (Theorems X, AH(a), Z(i), Cor. Y with 'no interior atom'); Corollary T′; Corollary AC1 (Lemma AC under a polynomial lower mass bound);
+Propositions TH, FAT (a counterexample needs super-polynomially thin mass beside an atom and a fat closure of the atoms). [numerical] periodic gap ≈ 0.40·W₀ around a
+heavy atom (β = ½, N ≤ 512). Missing lemma (AC-atom): no atom in the interior of the support (equivalent to the full Lemma AC).
+Hostile audit E and blind reconstruction E (level 1, `blind_statements_E.md`: R1–R5) launched (06:21 PT).

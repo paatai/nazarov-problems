@@ -1,0 +1,4 @@
+n=8 k=1 dim=9  max E4/(k Eg^4)=1.00000   max sum_i||D_ig||_4^4/(k||g||_4^4)=1.00000   at it: AV=0.8750  sum||D_ig||^4/(n||g||^4)=0.1250  identity rel.err=2.3e-16
+n=8 k=2 dim=37  max E4/(k Eg^4)=1.06523   max sum_i||D_ig||_4^4/(k||g||_4^4)=1.00000   at it: AV=0.7500  sum||D_ig||^4/(n||g||^4)=0.2500  identity rel.err=0.0e+00
+n=8 k=3 dim=93  max E4/(k Eg^4)=1.11480   max sum_i||D_ig||_4^4/(k||g||_4^4)=1.00000   at it: AV=0.6250  sum||D_ig||^4/(n||g||^4)=0.3750  identity rel.err=0.0e+00
+n=8 k=4 dim=163  max E4/(k Eg^4)=1.15840   max sum_i||D_ig||_4^4/(k||g||_4^4)=1.00000   at it: AV=0.5000  sum||D_ig||^4/(n||g||^4)=0.5000  identity rel.err=1.5e-16

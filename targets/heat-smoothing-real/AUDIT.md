@@ -97,3 +97,14 @@ p ∈ {6, 10, 14, …}** for every ε < 2/p with c = 1 − (pε/2)^{1/p}; **Coro
 **Proposition 3.2 (transfer q → mq for odd m; so p ∈ (1, 3] decides prob:L1 / prob:sym for all p)**; Lemma 7.1 (localization); Proposition 4.2 (Conjecture 4.1
 implies (W), (C1)). Fixes as listed above. Literature: the Heilman–Ivanisvili claim for 1 < p < 2 is recorded (unrefereed, unchecked); literature status stays STILL
 OPEN (p > 2 open; the claim concerns 1 < p < 2 only and is not refereed). **N213 stays PARTIAL (stronger).** Paper version 2 writer launched.
+
+## Third pass (constructor C, finished 2026-12-10 06:17 PT; `constructor_C.md`, md5 c30298c951493d5fbd98e1862128806a) — UNAUDITED; no audit commissioned
+Target: Problem prob:L1 at p = 4 (and other p > 2 not reached by the power trick); fallback prob:sym. **Not proved.** Claimed [proved]: where the power trick breaks
+(|D_i(g^m)| ≥ m|E_ig|^{m−1}|D_ig| for every m; for odd m the pure term (D_ig)^m also appears; for even m, D_i(g^m) vanishes where g∘σ_i = −g); the exact L⁴ identity
+‖g‖₄⁴ = ‖E_ig‖₄⁴ + ‖D_ig‖₄⁴ + (3/2)‖D_i(g²)‖₂²; an antipodal reformulation for even p (prob:L1 ⟺ (AML_p): E[|g|^p N_τ] ≤ (1 − c)n E|g|^p, N_τ = number of nearly
+reversing directions); prob:L1 for 'flat' g (bounded ratios of consecutive L^q norms), every p > 2; the unweighted version is false (symmetric alternating
+polynomials of degree O(√n)); prob:sym reduces to a weighted Bernstein inequality for the continuous binomial weight with any constant θ < 1. [conditional] for
+2 < p < 6, prob:L1 from near-optimal L²/L⁶ splittings into low-degree pieces (open). [numerical] weighted Bernstein constant ≤ 0.11 (n ≤ 200, k/n ≤ 0.2); the sharp
+E[g³Δg] ≤ k E g⁴ fails for k ≥ 2. Missing lemma (AML₄) (equivalent to prob:L1 at p = 4). (The constructor removed a bytecode cache it wrote into code_B.)
+Coordinator's decision (2026-12-10 06:21 PT, owner directive): modest results that do not change the status of N213 (PARTIAL (stronger)); recorded unaudited, no
+audit commissioned now.

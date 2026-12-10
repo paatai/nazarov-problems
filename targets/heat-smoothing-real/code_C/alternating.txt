@@ -1,0 +1,12 @@
+n=400 p=4 m=5 deg=10  SS_unif=0.3833  SS_p=0.0000  AML_p(0.3,0.5)=(0.0000,0.0000)  LAP=0.0193  |g|^p-mass in window=5.29e-42
+n=400 p=4 m=10 deg=20  SS_unif=0.6833  SS_p=0.0000  AML_p(0.3,0.5)=(0.0000,0.0000)  LAP=0.0378  |g|^p-mass in window=2.35e-70
+n=400 p=4 m=20 deg=40  SS_unif=0.9549  SS_p=0.0000  AML_p(0.3,0.5)=(0.0000,0.0000)  LAP=0.0743  |g|^p-mass in window=2.65e-114
+n=400 p=4 m=30 deg=60  SS_unif=0.9974  SS_p=0.0000  AML_p(0.3,0.5)=(0.0000,0.0000)  LAP=0.1099  |g|^p-mass in window=3.95e-148
+n=400 p=4 m=40 deg=80  SS_unif=0.9999  SS_p=0.0000  AML_p(0.3,0.5)=(0.0000,0.0000)  LAP=0.1445  |g|^p-mass in window=6.19e-175
+n=1600 p=4 m=20 deg=40  SS_unif=0.6828  SS_p=0.0000  AML_p(0.3,0.5)=(0.0000,0.0000)  LAP=0.0188  |g|^p-mass in window=3.77e-164
+n=1600 p=4 m=40 deg=80  SS_unif=0.9546  SS_p=0.0000  AML_p(0.3,0.5)=(0.0000,0.0000)  LAP=0.0373  |g|^p-mass in window=1.50e-277
+n=1600 p=4 m=60 deg=120  SS_unif=0.9973  SS_p=0.0000  AML_p(0.3,0.5)=(0.0000,0.0000)  LAP=0.0557  |g|^p-mass in window=0.00e+00
+n=1600 p=4 m=80 deg=160  SS_unif=0.9999  SS_p=0.0000  AML_p(0.3,0.5)=(0.0000,0.0000)  LAP=0.0738  |g|^p-mass in window=0.00e+00
+n=1600 p=2 m=20 deg=40  SS_unif=0.6828  SS_p=0.0000  AML_p(0.3,0.5)=(0.0000,0.0000)  LAP=0.0128  |g|^p-mass in window=2.17e-71
+n=1600 p=2 m=40 deg=80  SS_unif=0.9546  SS_p=0.0000  AML_p(0.3,0.5)=(0.0000,0.0000)  LAP=0.0253  |g|^p-mass in window=1.04e-116
+n=1600 p=2 m=80 deg=160  SS_unif=0.9999  SS_p=0.0000  AML_p(0.3,0.5)=(0.0000,0.0000)  LAP=0.0503  |g|^p-mass in window=3.44e-183

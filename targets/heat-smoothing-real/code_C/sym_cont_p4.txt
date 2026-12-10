@@ -1,0 +1,8 @@
+n=120 p=4 k=3  max WBp=3.0253e-03 (/(k/n)^(p/2)=4.841, /2^(p-1)=0.0004)  max WB/(k/n)^(p/2)=4.841  max MZ=1.0000  Lemma7.1 check: ||D1g||^p / (2^(1-p) int|G'|^p w) = 0.4830
+n=120 p=4 k=6  max WBp=1.2926e-02 (/(k/n)^(p/2)=5.170, /2^(p-1)=0.0016)  max WB/(k/n)^(p/2)=5.170  max MZ=1.0000  Lemma7.1 check: ||D1g||^p / (2^(1-p) int|G'|^p w) = 0.4535
+n=120 p=4 k=12  max WBp=6.8803e-02 (/(k/n)^(p/2)=6.880, /2^(p-1)=0.0086)  max WB/(k/n)^(p/2)=6.880  max MZ=1.0000  Lemma7.1 check: ||D1g||^p / (2^(1-p) int|G'|^p w) = 0.3762
+n=120 p=4 k=24  max WBp=7.6239e-01 (/(k/n)^(p/2)=19.060, /2^(p-1)=0.0953)  max WB/(k/n)^(p/2)=19.132  max MZ=1.0000  Lemma7.1 check: ||D1g||^p / (2^(1-p) int|G'|^p w) = 0.2051
+n=200 p=4 k=5  max WBp=2.9426e-03 (/(k/n)^(p/2)=4.708, /2^(p-1)=0.0004)  max WB/(k/n)^(p/2)=4.708  max MZ=1.0000  Lemma7.1 check: ||D1g||^p / (2^(1-p) int|G'|^p w) = 0.4788
+n=200 p=4 k=10  max WBp=1.2932e-02 (/(k/n)^(p/2)=5.173, /2^(p-1)=0.0016)  max WB/(k/n)^(p/2)=5.173  max MZ=1.0000  Lemma7.1 check: ||D1g||^p / (2^(1-p) int|G'|^p w) = 0.4453
+n=200 p=4 k=20  max WBp=7.2246e-02 (/(k/n)^(p/2)=7.225, /2^(p-1)=0.0090)  max WB/(k/n)^(p/2)=7.225  max MZ=1.0000  Lemma7.1 check: ||D1g||^p / (2^(1-p) int|G'|^p w) = 0.3603
+n=200 p=4 k=40  max WBp=8.9903e-01 (/(k/n)^(p/2)=22.476, /2^(p-1)=0.1124)  max WB/(k/n)^(p/2)=22.486  max MZ=1.0000  Lemma7.1 check: ||D1g||^p / (2^(1-p) int|G'|^p w) = 0.1845

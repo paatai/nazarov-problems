@@ -1869,6 +1869,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N178 paper v3 audit 1 (06:09 PT): PASS WITH FIXES (R1 Prop. 8.12 coefficients; R2 0.2171; R3 † on Lemmas 8.11, 8.16 and ε(γ), §1.9 sentences; R4 κ; R5 m9 not
   made). Revision 1 by the coordinator (06:10 PT; 14 replacements merging both; 31 pp.; md5 ec2d44e6… / 8b65e9ff…; clean build); confirmations requested.
   Audit 1 confirmation (06:17 PT): PASS. Audit 2 confirmation (06:17 PT): PASS → **N178 PAPER v3 FINAL (31 pp.)**; main.pdf committed; sheet and README updated.
+- N060 constructor E done (06:17 PT): **Lemma AC proved on atom-free intervals** (displacement convexity ⟹ maximum principle MP; Theorem AC0); structure Theorem S
+  (Lemma AC on J iff no atom; interior atoms are two-sided limits of atoms); ⟹ non-atomic classification unconditional, **prob:full under (H1) when the closure of
+  the atoms is countable**; missing lemma (AC-atom). Hostile E (bc-2eae1eba…) and blind E (bc-c52146af…; level 1, R1–R5) launched (06:21 PT).
+- N213 constructor C done (06:17 PT): prob:L1 at p = 4 NOT proved; modest results (L⁴ identity, antipodal reformulation, flat case for every p > 2, prob:sym ⟸
+  weighted Bernstein); missing lemma (AML₄). Recorded unaudited; no audit commissioned.
 - N108 constructor G done (06:13 PT): Lemma S NOT proved; modest results (G1: monotone on [0, ½] ⟹ ψ ≡ 1; G2: non-nesting of solutions of ΠK = TK / Π²K = cK in every
   d ≥ 3; G3 shape of simplest counterexamples). Recorded unaudited; no audit commissioned (owner directive; revisit G2 only if capacity frees).
 - N178 constructor D done (05:56 PT): the coordinator's target (γ^{1/4} for all data) was false — the first pass's Theorem A1 gives β ≥ 1/2; proved: data in a fixed
