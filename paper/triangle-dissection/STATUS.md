@@ -1,4 +1,7 @@
-## Version 1, revision 1 (coordinator, 2026-12-10 13:10 UTC) — awaiting confirmation by both paper auditors
+# **FINAL (version 1; 2026-12-10 13:13 UTC)**: both paper audits confirmed revision 1 (PASS, PASS); `main.tex` md5 `03d44e00d34b89d14b3d333c8c6bd9fc`,
+# `main.pdf` md5 `32b87c7b0a862d0ac9a7a5212833b228`, 10 pages; main.pdf committed. Paper 98.
+
+## Version 1, revision 1 (coordinator, 2026-12-10 13:10 UTC) — confirmed by both paper auditors (PASS, PASS)
 
 Both paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1.md`: R1–R11; audit 2 `AUDIT_paper_2.md`: R1–R5); no theorem affected. Revision 1 = 18 exact
 replacements (each Old occurred once), merging both audits: §4.2 case a = 14 of F_bary(7,21) not refuted (a1 R1); Lemma 5.2 'pairwise disjoint interiors' and

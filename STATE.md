@@ -34,7 +34,7 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces). Sheets of N055, N060, N123, N186, N210 synced at 10:22 PT (Dec 8); N060, N186, N210 marked paper final at 10:26 PT.
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 97
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 98
 abn-constant (7), ad-regular-zbar-kernel (33, version 2), almost-periodic-centre (16), backward-uniqueness (21, version 2),
 barker-larman-planar (14), basin-tails (13), beckner-cube (13), bellman-bump (13), bergman-angular-mass (11), bernoulli-factory (14),
 bilipschitz-factorization (14), bm-energy-real-variable (14), bonnesen-klee-uniqueness (15), bonnesen-sections (16), boundary-doubling-cones (36, version 3),
@@ -53,7 +53,7 @@ random-sparse-zygmund (26, version 2), reflectionless-growth (25, version 2), re
 riesz-max-principle (16), rough-burgers (18), sat-composition (13), saw-maximal-paths (19), schwartz-interpolation (20),
 semi-one-sided (21, version 2), skeleton-topology (33, version 2), small-order-argument (13), smooth-backward-uniqueness (26, version 2),
 sparse-matrix-weights (23), sphere-skeletons (34, version 2), spherical-harmonic-components (22), sqg-gradient-growth (15),
-sublevel-logarithmic-potentials (12), tsirelson-moderate (15), turan-constant (16), turan-small-sets (30, version 2), two-point-bellman (12),
+sublevel-logarithmic-potentials (12), triangle-dissection (10), tsirelson-moderate (15), turan-constant (16), turan-small-sets (30, version 2), two-point-bellman (12),
 uncentered-maximal-dimension (20, version 2), wat-conjecture (12), weak-boundedness (21), zygmund-exponent (18), zygmund-union (22, version 2).
 (page counts of the final main.pdf; "version k": the final version is a later version)
 
@@ -1829,6 +1829,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N230 paper audit 1 (05:08 PT): PASS WITH FIXES (R1–R11; all proofs of Lemmas 2.1–5.2 checked; CNF md5s, checkers, corner tests, |G′| reproduced; tool
   references verified; squarefree parts 11, 17, 19 occur per MO 435679). Revision 1 by the coordinator (05:10 PT; 18 replacements merging both audits; 10 pp.;
   md5 03d44e00… / 32b87c7b…; clean build); confirmations requested.
+  Audit 1 confirmation of revision 1 (05:13 PT): PASS. Audit 2 confirmation (05:13 PT): PASS → **N230 PAPER FINAL (Paper 98, 10 pp.)**; main.pdf committed;
+  sheet and README updated.
 - Tier B launched (03:58 PT; load ~5 from the N230 SAT audits): bilipschitz-factorization (N082) B (bc-fd351d18…; local scale factor λ_δ ≥ c₀ ⟹ prob:lip
   negative); uncentered-maximal-dimension (N029) C (bc-4ea3629e…; dimension-free covering constant or a growing lower bound); dilation-transport (N105) C
   (bc-41d52793…; Prop. K2 without monotonicity (b)). The last constructor should start by ~18:00 PT on Dec 10.

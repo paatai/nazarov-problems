@@ -166,3 +166,50 @@ actual claim (§11) covers every dissection produced.
 5. **The ‡ items are now checked by this audit.** These are the value 158400 = 11·120² (plus the Feng–Liu–Pan–Tian consistency
    check above), the fixed `check_exact.py` (it rejects the omitted-isometry records), and the reruns. The ‡ marker can stay,
    since it records provenance, or you can note this audit.
+
+## Confirmation of revision 1 (2026-12-10, 13:10–13:20 UTC)
+
+**Verdict: PASS.**
+
+**Files.** `main.tex` md5 `03d44e00d34b89d14b3d333c8c6bd9fc`, the same as `git show 2a099878:…/main.tex`. Working-tree `main.pdf` md5
+`32b87c7b0a862d0ac9a7a5212833b228`, 10 pages. The audited version was `0fbc3511…` (`e8fc9240`). Between the two commits nothing under
+`paper/triangle-dissection/code/` changed. In `main.tex` 13 lines were modified and 2 added (the [MO22] item and a blank line).
+
+**(a) My fixes R1–R5 are in place exactly.** `code_audit2/newcheck_rev1.py` reports each Old string 0 times and each New string
+exactly once. My optional O1 was applied in an equivalent form ("the same sizes in bytes; their contents were not compared").
+
+**(b) The other changes are correct.**
+- **Abstract.** The new heptiamond sentence (grid-aligned tilings, side ≤ 42; 22 of 24 have no grid-aligned tiling of any
+  equilateral triangle) matches Theorem B.
+- **§1.2, squarefree parts 11, 17, 19 and [MO22].** MathOverflow question 435679 is titled "Squarefree parts of integers of the
+  form xy(x+2y)(y+2x)". It was asked on 2022-12-01, and Jeremy Rouse answered it on 2022-12-01. The question body quotes
+  Laczkovich's Theorem 3.3 and lists 11, 17 and 19 among the realisable squarefree parts for |x|,|y| < 10000, with smallest
+  solution (578, −225) for 19. The bibliographic entry (question number, topic, answerer, year) is accurate, and it is placed
+  alphabetically between [MO17] and [Naz]. I recomputed all three examples. Each satisfies x+2y ≠ 0 ≠ y+2x:
+  - (578, −225) gives 15497798400 = 19·28560²;
+  - (−17, 9) gives 3825 = 17·15²;
+  - (−25, 18) gives 158400 = 11·120².
+- **FLPT for squarefree n > 3.** The arXiv abstract states the criterion for "an integer n > 3". The squarefree form is the correct
+  reading: n = 4 is a tiling number, but its curves are isomorphic to ±y² = x(x−1)(x+3), which have rank 0. The change is right.
+- **Remark 3.2.** It is true that the blind `check.py` has the same omission: it loops over `isos` with no count check against
+  `len(pieces)`. The rerun's `counts` step shows 5 + 8 records with n isometries. Optional wording: "of both passes" means the
+  write-up's and the blind's records, and the hostile pass has none, so "all calibration records in `code/`" would be more exact.
+  The statement is true either way.
+- **§1.4.** Lemma 5.2(ii) for the hostile pass agrees with the record.
+- **§4.2.**
+  - "(for tiles, likewise for the characters det and det·χ_c)" agrees with `enc.py`. For `bary` it builds counters, the bounds
+    P ≤ n and A ≤ k, and the exclusion clauses for the characters `ud`, `ch` (det) and `pr` (det·χ_ud).
+  - "Every case except the case a = 14 of F_bary(7,21)" and "F_unit(7,7) was not split; its DRAT proofs (v1, v2) were checked
+    by drat-trim" agree with the blind record.
+- **Lemma 5.2 and its proof.** "with pairwise disjoint interiors" is correct. In (ii), "a copy containing a cell" is the needed
+  correction: a copy that only touches a cell of index r−1 at a vertex can reach index r+K−1, outside Δ_{r+K−1}.
+- **STATUS.md** now says 25 steps.
+
+**(c) Nothing else changed.** The word-level diff consists of exactly the 18 listed replacements.
+
+**(d) Fresh build** in `/tmp/audit2-rev1-build-uCX7Sv`.
+- Four pdflatex passes all exit 0: 0 errors, 0 warnings (excluding the `infwarerr` banner), 0 undefined references or
+  citations, 0 overfull or underfull boxes, and no "??".
+- 10 pages; Author "Curated by Paata Ivanisvili"; empty Creator and Producer.
+- The `pdftotext` output is identical to that of the working-tree `main.pdf`.
+- The acknowledgment sentence occurs once and is the only mention of an AI assistant or an AI assistant. There are no URLs, e-mails or `\thanks`.

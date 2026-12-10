@@ -368,3 +368,64 @@ The patched build (all of R1–R11 applied, by `check_fixes.py`) is equally clea
   calibration isometries and Lemma 3.3 on the records; the negative test of the blind checker.
 - `check_fixes.py`, `check_fixes_log.txt`: each Old occurs exactly once; all fixes applied to a /tmp copy and built
   with four passes.
+
+## Confirmation of revision 1
+
+Auditor 1, 2026-12-10 13:10 UTC. **Result: PASS.**
+
+**Version checked.** `main.tex` md5 `03d44e00d34b89d14b3d333c8c6bd9fc`, which equals the blob in commit `2a099878`;
+working-tree `main.pdf` md5 `32b87c7b0a862d0ac9a7a5212833b228`, 10 pages. Following "edit only your report", the
+script is outside the repository: `/tmp/tri-confirm1/confirm_rev1.py`. It reuses the fix list in
+`code_audit1/check_fixes.py` without modifying it.
+
+**(a) My fixes are in place.**
+
+- These 13 strings are in exactly as I specified: R1, R2 (all four strings), R3, R4 (sentence and `[MO22]` bibitem),
+  R5, R6, R7 (second string), R8 and R10. Each New occurs once in revision 1, and no Old remains. The one apparent
+  exception is `\bibitem[Naz]{Naz}`, which R4's New deliberately keeps.
+- The other three are in audit 2's wording, and each makes my point:
+  - R7, first string: Lemma 3.1 is no longer listed as verified by both passes. It is now "checked by the hostile
+    audit", and the blind "proved the same statement for its own encoding" (§4.2 says the same).
+  - R9: `certify.sh` "records the md5 sums in `cert_log.txt`", and `recertify.sh` "also compares them".
+  - R11: the second route of Theorem B(b) is "As a cross-check … (solver only, without certificate)".
+
+**(b) The other changes are correct.** I checked each against the record and the code:
+
+- **§1.4.** "Which did not see the write-up" matches the blind's level-1 input (`blind_statements_A.md`), and §4
+  states the analogue of Lemma 3.1.
+- **Remark 3.2.** "Every dissection reported in this paper (the calibrations below) … checked by an exact checker"
+  is accurate. The only dissections the paper reports are in the Calibration paragraph:
+  - F_bary(5,n) for n = 5, 10, 15, 30, from both passes;
+  - the straight-pentiamond tiling of Δ_30 (n = 180), which the hostile audit also confirmed lists 180 isometries
+    (`audit_hostile_A.md`, line 175).
+
+  So my R6 sentence, "All calibration records of both passes list exactly n isometries", holds for that record too.
+- **§4.3.** The new text says the second encoding uses ladder and totalizer encodings from the same library as the
+  main encoding. This is correct:
+  - `constructor_A.md` (line 159) gives ladder at-most-one, totalizer cardinalities and Glucose 4;
+  - `audit_hostile_A.md` (line 156) says "pysat's ladder and totalizer encodings, the same library";
+  - the main encoding uses the sequential counter (`sat_model.py`, lines 101–105).
+
+  The old text ("shares the cardinality encodings") was wrong.
+- **Theorem B(b)** reads correctly.
+- **§8.**
+  - `certify.sh` appends its summary to `cert_log.txt` and compares nothing.
+  - `recertify.sh` compares the md5 sums with `cert_log.txt`.
+  - The tool paths are set at the top of `certify.sh` and `recertify.sh` (`CAD`, `DT`) and of `run.py` (`CADICAL`,
+    `DRATTRIM`, `LRATCHECK`).
+  - lrat-check is compiled from `lrat-check.c` of the drat-trim distribution.
+
+**(c) Nothing else changed.** I applied my 13 exact replacements to the audited file (`e8fc9240`) and diffed the
+result word by word against revision 1. What remains is 20 word-level hunks, all inside exactly five sentences:
+§1.4, the first sentence of Remark 3.2, §4.3, Theorem B(b) and §8. In `paper/triangle-dissection/` between `e8fc9240`
+and `2a099878`, apart from the audit reports and audit folders, only `main.tex` and `STATUS.md` changed. `code/` is
+unchanged.
+
+**(d) Build.** Four `pdflatex` passes in the fresh directory `/tmp/tri-confirm1-build-WJmmtR`:
+
+- every pass exits with 0; 10 pages;
+- 0 errors and 0 LaTeX or package warnings (the only "warning" match is the infwarerr banner);
+- no undefined references, no overfull or underfull boxes, no "??".
+
+The `pdftotext` output of the fresh PDF is **identical** to that of the working-tree `main.pdf`. pdfinfo gives Author
+"Curated by Paata Ivanisvili" with Creator and Producer empty, and the acknowledgment occurs exactly once.
