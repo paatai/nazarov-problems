@@ -1,10 +1,24 @@
 # STATUS — paper/uncentered-maximal-dimension
 
-Status: **VERSION 2, REVISION 1, written 2026-12-10, ready for the confirmation round.** `main.tex` md5
-`e354fdc7669151708dfc4f93cdf39143` (686 lines), `main.pdf` md5 `967bce901bc7c595017bb08ac63d57a9`, **20 pages**. Both paper
-audits of version 2 were PASS WITH FIXES, with no theorem changed, and all their required fixes are applied (next section).
-Version 1 (Paper 93, 12 pp.) is FINAL. Its record follows the Version 2 section and is unchanged, except for relabelling: it
-called its revised paper "version 2", and that paper is now "version 1, revision 1".
+Status: **VERSION 2, REVISION 2 (2026-12-09 19:12 PT; coordinator, four lines), awaiting confirmation by both paper auditors.** `main.tex` md5
+`512dbe8c52cf0969084da84646d5708d`, `main.pdf` md5 `c9ec21589c64c185f46244be63cfee68`, **20 pages**. Both paper audits of version 2 were PASS WITH FIXES;
+revision 1 (below) applied all their required fixes; in the confirmation round each auditor returned FAIL on one clause of line 418 only (sections
+"Confirmation round (version 2, revision 1)" of `AUDIT_paper_1_v2.md` and `AUDIT_paper_2_v2.md`). Version 1 (Paper 93, 12 pp.) is FINAL; its record
+follows the Version 2 sections.
+
+# Revision 2 of version 2 (2026-12-09 19:12 PT, coordinator)
+
+Made in place from revision 1 (`main.tex` md5 `e354fdc7669151708dfc4f93cdf39143`, commit `aee23b5f`). Exactly four lines changed:
+
+| source | place | change |
+|---|---|---|
+| audit 2, confirmation R1 (required) | line 418 | marker of "…approached by squares that shrink to a point of $\partial V_*$" changed from `\newinpaper` (‡) to `\blindonly` (∗): the blind reconstruction of the second pass states and checks it |
+| audit 1, confirmation R1 (required) | line 418 | "(hostile audit, and the blind reconstruction for inside squares)" → "(hostile audit and blind reconstruction)": the blind reconstruction's random rational-corner test ran in both modes |
+| audit 2, confirmation O1 (optional) | line 425 | "Let $C<1+1.454\cdot10^{-5}$" → "Let $1\le C<1+1.454\cdot10^{-5}$" |
+| audit 1, confirmation O1 (optional) | line 425 | "Apply Lemma~\ref{lem:lsa}(b) to $w=f$, respectively $w=F$, … the function $g=w*\varphi_\eps$ …" → "… with $f$, respectively $F$, in place of $w$, … the function $g=f*\varphi_\eps$, respectively $g=F*\varphi_\eps$ …" |
+
+Build: four passes of `pdflatex -interaction=nonstopmode -halt-on-error` in `/tmp/umd-v2r2`, all exit 0; 20 pages; no warnings, undefined references,
+overfull or underfull boxes, no "??"; pdfinfo Author "Curated by Paata Ivanisvili". Only `main.pdf` was copied back. `code/` unchanged.
 
 # Revision 1 of version 2 (2026-12-10)
 

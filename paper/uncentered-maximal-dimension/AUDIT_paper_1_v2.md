@@ -704,3 +704,232 @@ with all fixes and suggestions applied rebuilds cleanly at 20 pages.
 
 To rerun the scripts that read certificates, pass a directory containing the three `cert_*.txt` files as the first
 argument. The other scratch material (copies of `code/`, build directories, comparison files) is under `/tmp` only.
+
+## Confirmation round (version 2, revision 1)
+
+**Verdict: FAIL, for one clause only.** All eight of my required fixes are applied correctly: F2, F3, F4, F6 and F7
+verbatim, and F1, F5 and F8 in merged edits that are equivalent. The other audit's eight required fixes are applied,
+every point the writer flagged is correct, and the build and the formalities are in order. The exception is one clause
+on line 418, taken verbatim from the other audit's F3. It says that the blind reconstruction tested random squares in
+exact arithmetic for inside squares only, but the record shows that it tested crossing squares in the same way. The
+clause understates the evidence; no theorem, proof or number depends on it. One phrase must change (R1 below), and
+nothing else is needed.
+
+### Files and method
+
+* Checked: `main.tex` md5 `e354fdc7669151708dfc4f93cdf39143` (686 lines, the same file as in commit `aee23b5f`) and the
+  working-tree `main.pdf` md5 `967bce901bc7c595017bb08ac63d57a9`, 20 pages. Both match the task and `STATUS.md`. I
+  checked them at the start and again before writing this section.
+* Compared word by word with version 2 (commit `52f3a58d`, md5 `d14b82cdc8ad0a9afdf3181d1fb3ec11`). Both files have 686
+  lines, and 32 lines are replaced in place: 53, 150, 202, 204, 305, 350, 359, 361, 363, 365, 381, 394, 399, 404, 410,
+  412, 415, 416, 418, 423, 425, 427, 429, 433, 439, 441, 452, 480, 489, 493, 621 and 622. Each change is accounted for
+  by an entry of the fix table in `STATUS.md`.
+* Between the two commits nothing else in the paper folder changed except `STATUS.md`, the two audit reports and the
+  two audit scratch folders. `code/` and the certificate files (md5 `c07bf27255b91bdb29600939e0f7aef1` and
+  `9c9bbc0744f1727c15418dadfee95192`) are unchanged, so the first-round verification of the certificates stands and was
+  not rerun.
+* Read: the new top section of `STATUS.md`, and `AUDIT_paper_2_v2.md`. Not read: `code_audit2_v2/`.
+* New script `code_audit1_v2/confirm_r1.py`, with output `confirm_r1_output.txt` (under 1 s). Its arguments are the
+  version-2 source, a directory containing the two certificate files, and the output path. It checks:
+  * the two md5s;
+  * that every old text of my fixes and suggestions is gone and every new or merged text occurs exactly once;
+  * the cell lists of Lemma 5.6(b);
+  * the new statistics of §5.5;
+  * the entries 0 of Table 2;
+  * the stored output of the blind reconstruction's exact brute-force test.
+
+  All checks pass.
+* No version-control writes. `main.tex`, `main.pdf` and `STATUS.md` were not modified.
+
+### My required fixes F1–F8
+
+| fix | place | status |
+|---|---|---|
+| F1 | l. 150 | merged with the other audit's F4 and weakened per the ruling; correct (below) |
+| F2 | Remark 5.5, l. 381 | verbatim; merged with the other audit's S2 ("For an integer $L>2D$") |
+| F3a–c | §5.5 (2), (3), ll. 415–416 | verbatim |
+| F4 | open problem 2, l. 621 | verbatim |
+| F5a | open problem 3, l. 622 | equivalent, in the other audit's form (below) |
+| F5b | l. 622 | verbatim, with the sources "(Theorem D(d) and [Le26])" added; both attributions are right |
+| F6 | l. 202 | verbatim; the same as the other audit's F5 and the ruling |
+| F7 | abstract, l. 53 | verbatim |
+| F8a | Lemma 5.6(b), l. 394 | merged with the other audit's F1; correct (flagged point 3) |
+| F8b | proof of Lemma 5.6(b), l. 399 | verbatim |
+
+**F1.** The new text is: by Theorem C(c),(d) the best constants in (a) and in the first inequality of (b) are at least
+1 + 1.454·10⁻⁵, and by the proof of Theorem C(e) the best constant in the second inequality of (b) is at least
+1/(1 − 9·10⁻⁶). This is true.
+* The first inequality of Theorem D(b) is stated for 0 ≤ f ∈ L^q, a class that contains the continuous functions of
+  C(d).
+* The second is the restricted inequality. For every t ≤ 3/4, the proof of C(e) gives compact sets with
+  t|{M1_E > t}| ≤ (1 − 9.2·10⁻⁶)|E| in the plane (line 441). For n ≥ 3 it gives
+  t|{M1_E' > t}| ≤ (1 − 9.2·10⁻⁶)(1 + 2ℓ/L)^{n−2}|E'|, which is less than (1 − 9·10⁻⁶)|E'| for large L (lines 443–447).
+* No limit argument was added.
+
+**F5a.** The text now reads "$t\in(2^{19}/698525,1)$? For $t\le2^{19}/698525=0.75056\ldots$ it fails, by the proof of
+Theorem C(e)." This is the value of my fix, with the decimal given in the next sentence.
+
+### The other audit's fixes and the merged edits
+
+* **F1, F2, F4, F5 and F6** (Lemma 5.6(b), the maxima of §5.5, line 150, line 202, open problem 3) coincide with or
+  are merged into my fixes, as shown above and in the flagged points. No new error.
+* **F7** (line 423) is correct. "For $n=2$ the first statement of (c) is (b)" matches the last sentence of (b). L must
+  be an integer for S to be a voxel set, as Lemma 5.4 requires.
+* **F8** (line 493) is correct: the statement concerns sets, and for sets the result is C(e).
+* **F3** (line 418, the tests). I checked it against the record: §3.2, §3.4 and §3.5 of `audit_hostile_B.md`, the
+  cross-checks of both certificates in `constructor_B.md`, and R2 and R4 of `blind_reconstruction_B.md`. These parts
+  are correct:
+  * the unit tests of the hostile checker;
+  * the mutation tests of the hostile checker and of the construction's verifier. Each adds whole units of 2⁻²⁰ to one
+    cell, and the two programs agree in every case, including the violation of size 1.3018·10⁻⁷ that appears only at
+    an interior vertex;
+  * random squares with real corners in floating point, by the construction and by the hostile audit;
+  * random squares with rational corners in exact arithmetic, by the hostile audit;
+  * the last sentence: over sides at least 1, the maxima −8.23·10⁻⁷ and −4.92·10⁻⁷ lie within
+    2⁻²⁰ ≈ 9.54·10⁻⁷ of the bound.
+
+  **Not correct: "the blind reconstruction for inside squares".**
+  * The blind reconstruction's exact brute-force test (`code_blind_B/blind_check_details.py`, function `brute`) ran in
+    both modes, on 67,048 squares each: 27,048 squares on a 1/8-grid near the holes and the outer boundary, and 40,000
+    random squares whose rational corners are generally not lattice points. `confirm_r1.py` recounts the grid.
+  * In crossing mode, 37,393 of these squares are admissible and none has Φ > 0; the largest value is −9/2²⁶.
+  * R4 of `blind_reconstruction_B.md` reports this: "Brute force: 37,393 crossing-admissible squares out of 67,048
+    tested, none positive".
+  * Only the blind reconstruction's additional targeted test of the reduction (`blind_check_offlattice.py`, 200,000
+    squares with a side on a lattice line through ∂V_*) is limited to inside squares.
+
+  As written, the parenthesis limits the blind reconstruction's exact random tests to inside squares, which misstates
+  the record. The clause is new in this revision; version 2 said "by all three passes". The correction is R1.
+
+### The writer's flagged points
+
+1. **The ‡ sentence on line 418 is correct.**
+   * Φ ≤ 0 on the admissible squares because the certificates are valid.
+   * The squares [0,s]² in the corner cell (0,0) are admissible in both classes. Both certificates take the value
+     1048575/1048576 there, so Φ = −2⁻²⁰s², which tends to 0 as s → 0.
+   * The supremum is not attained. Φ ≤ −8.23·10⁻⁷ (inside) and Φ ≤ −4.92·10⁻⁷ (crossing) on squares of side at
+     least 1, and Φ ≤ −2⁻²⁰s² on squares of side s < 1 (next point).
+   * The sentence says "approached by", not "only by". This matters for the crossing class, where small squares far
+     from V_* (Φ = −s²) also approach 0.
+   * The mark ‡ is conservative but acceptable. R2 of the blind reconstruction states the inside half ("The supremum 0
+     is approached only by squares shrinking to a point"); the crossing half is not in the record.
+2. **"Both certificates are at most 1 − 2⁻²⁰ on the cells with a vertex on ∂V_*", marked ∗, is correct.**
+   * There are 524 such cells, and both certificates have maximum 1048575/1048576 on them (`confirm_r1_output.txt`,
+     `audit1_cert_stats_output.txt`).
+   * The mark ∗ is right. The blind reconstruction states the bound for the inside certificate (R2) and for the
+     crossing certificate (R4: "all 524 cells sharing a vertex with a non-V cell"), and its stored output gives the
+     maximum 1048575/1048576 for both files. The hostile audit does not state it.
+   * The argument works for both classes. An admissible square of side s < 1 that meets V_* in positive measure
+     contains a point y of ∂V_*, and y lies on a unit lattice edge of ∂V_*. Every cell the square meets in positive
+     measure is within ℓ^∞-distance s < 1 of y. A closed unit cell within ℓ^∞-distance less than 1 of a unit lattice
+     edge touches that edge, so it has a vertex on ∂V_*. Hence Φ ≤ (1 − 2⁻²⁰)s² − s² < 0.
+3. **The merged Lemma 5.6(b) is correct.**
+   * The closed cells [i,i+1]×[j,j+1] met by [0,m+θ]² are the (m+2)² cells with i, j ∈ {−1,…,m} for 0 ≤ θ < 1, and
+     the cells with i, j ∈ {−1,…,m+1} for θ = 1.
+   * The open cells met have i, j ∈ {0,…,m−1} for θ = 0, and i, j ∈ {0,…,m} for 0 < θ ≤ 1.
+   * I checked these lists by hand, and `confirm_r1.py` checks them for m ≤ 7 and θ ∈ {0, ¼, ½, ¾, 1}.
+   * The other audit's added clause "for 𝒜 = 𝒬(V) only the closed cells matter, and membership is the same for all
+     θ ∈ [0,1)" is right. A square fails to lie in int V if and only if it meets a closed cell that is not a cell of
+     V, and the closed cells met do not change on [0,1).
+   * Both audits' examples (P = (54,62) and P = (54,63), with σ = (1,1) and m = 1) agree with the new text.
+   * The proof now ends "The closed and the open cells met by $Q_\theta$ are those listed", which matches the
+     statement.
+4. **The labels of the three crossing counts in §5.5(2) are correct.** "$17941848$ admissible for $\theta\in(0,1)$,
+   $18006332$ at $\theta=1$ and $17938732$ at $\theta=0$ with $m\ge1$" is exactly my recount on the hostile checker's
+   range (`audit1_counts_output.txt`: 19869440 families, and no family admissible at θ = 0 but not on (0,1)). The other
+   audit gives the same three numbers under the same headings.
+5. **The renames are correct.**
+   * κ → γ: γ occurs only in the proof of C(e), 11 times on lines 427, 429, 433 and 439, and nowhere else in the
+     paper. I re-read each inequality: ε ≤ tγD₀/24 gives 16εs ≤ (2/3)tγD₀s ≤ tγs² for s ≥ D₀. The letter κ now denotes
+     only κ(V) (lines 321, 323, 620) and κ_n(λ).
+   * f → g in Lemma 5.3(b) and its proof (lines 350–365): the rename is consistent, and no Mf is left.
+   * The added sentence in the proof of C(d) (line 425) is correct.
+     * f and F are crossing certificates whose integrals exceed |V|. For C ≥ 1, the choice of ε gives |V_ε| < ∫w.
+     * Lemma 5.3(b) then gives ∫_{Mg>1} g ≥ (∫w/|V_ε|)|{Mg>1}| > C|{Mg>1}| > 0, which is what (d) requires.
+     * The case C < 1 follows from the case C = 1, as in version 2.
+     * The lemma's letter w is also the name of the inside certificate in (a) and (b) of the same proof, but "to
+       $w=f$, respectively $w=F$" is clear in context (optional O1).
+6. **Remark 4.2 is correct.**
+   * Definition 1.1 assumes C ≥ 1, so a dual solution with ∫w > C|V| has ∫w > |V| and satisfies the hypothesis of
+     Lemma 5.3.
+   * Theorem B(i) is stated for continuous compactly supported f, so the violation comes from Lemma 5.3(b). For small
+     ε, |V_ε| < ∫w/C, and then g = w∗φ_ε has ∫_{Mg>1} g > C|{Mg>1}| with |{Mg>1}| > 0. So (i) fails at t = 1 with this
+     C. The remark cites the whole lemma, which covers this.
+   * Lemma 5.3 is stated for bounded w, but its proof uses only w ∈ L¹. A dual solution is in L¹, because a large cube
+     containing V belongs to 𝒬(V). This was already so in version 2.
+7. **Line 150 and open problems 2 and 3** are covered by F1, F4 and F5 above.
+
+### Suggestions applied
+
+All of S1–S8 are applied. S9 no longer applies, since the build has no underfull box. I checked every suggestion that
+changes or adds content:
+* **S1, merged with the other audit's S4** (line 410). The crossing certificate is 0.9855–0.9940 on the cells that share
+  an edge with a hole and 0.9323–0.9523 on those that share only a vertex. Both ranges lie inside the stated ones,
+  [0.985, 0.995] and [0.93, 0.96].
+* **S2, merged with the other audit's S8** (line 412). Over the 16382 cells, the mirror differences have mean
+  2.4494·10⁻³ (w) and 1.1970·10⁻³ (f), medians 3.93·10⁻⁴ and 2.64·10⁻⁴ (below 5·10⁻⁴), and maxima 0.2341 and 0.0708
+  (at most 0.24 and 0.071).
+* **S6** (Remark 4.2) strengthens the claim, correctly (flagged point 6).
+* **S7** (line 204) is correct. The † and ‡ parts of Theorems C and D are not among the blind statements R1–R6: the
+  threshold for S_*, the quantitative half of C(d), the constant of C(e), and D(d).
+* **S8** (line 480): for g = 10 the logs contain exactly L = 56, 64, 72 and 80.
+* **S3, S4 and S5** do not change the meaning. S4's "squares that miss int V_* have Φ = −s²" holds because the
+  certificate vanishes off V_* and ∂V_* has measure zero.
+* **The other audit's S2, S6, S9 and S10** are correct:
+  * S2: L is an integer in Remark 5.5;
+  * S6 (line 204): the proof of Theorem C rests on the exact integer checks of the two certificates;
+  * S9 (line 452): every positive entry of Table 2 has L ≥ 80, and Table 2 also has larger sets with excess 0, hence
+    "some";
+  * S10 (Table 2 caption): the largest entry shown as 0 is 3.756·10⁻⁵, at g = 12, L = 72.
+* **Not applied:** the other audit's S1 and S11 (by the rulings), S5 (a new citation) and S7 (superseded by my F3a).
+  Nothing depends on them.
+
+### Build and formalities
+
+* **Build.** `main.tex` alone was copied into a fresh directory under `/tmp` and compiled four times, in non-stop mode
+  with halt on error. All four passes exit with status 0.
+  * The final log has no warnings, no undefined or multiply defined references, no overfull or underfull boxes, and
+    no rerun request.
+  * The PDF has 20 pages, and its extracted text has no "??" and is identical to that of the working-tree `main.pdf`.
+  * PDF metadata: Author "Curated by Paata Ivanisvili"; the title is unchanged.
+* **Author.** The author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (line 47) and pdfauthor (line 6)
+  are unchanged.
+* **Acknowledgment.** It reads exactly "This work was done with Grok Bot and Cursor agents." (line 650), once in the
+  source and once in the PDF text.
+* **Other names, e-mails, affiliations.** The source and the PDF text contain no other company or AI-product name, no
+  e-mail address and no affiliation. The only "@" signs are in three table column specifications. The software names
+  in §5.5 and §11 are kept, per the ruling.
+* **R1 applied.** A copy with R1 applied, built the same way in another fresh directory, has 20 pages and a clean log.
+
+### Required change
+
+**R1 (line 418).** The blind reconstruction tested random rational squares in exact arithmetic for both certificates.
+The old text occurs exactly once.
+
+Old:
+```
+and with rational corners in exact arithmetic (hostile audit, and the blind reconstruction for inside squares).
+```
+New:
+```
+and with rational corners in exact arithmetic (hostile audit and blind reconstruction).
+```
+
+### Optional
+
+* **O1 (line 425).** This avoids reusing the letter of the inside certificate.
+
+  Old:
+  ```
+  Apply Lemma~\ref{lem:lsa}(b) to $w=f$, respectively $w=F$, with $\eps$ so small that $\int f/|(V_*)_\eps|>C$, respectively $\int F/|S_\eps|>C$; the function $g=w*\varphi_\eps$ has the required property.
+  ```
+  New:
+  ```
+  Apply Lemma~\ref{lem:lsa}(b) with $f$, respectively $F$, in place of $w$, and with $\eps$ so small that $\int f/|(V_*)_\eps|>C$, respectively $\int F/|S_\eps|>C$; the function $g=f*\varphi_\eps$, respectively $g=F*\varphi_\eps$, has the required property.
+  ```
+
+### Files added in `code_audit1_v2/`
+
+| file | purpose |
+|---|---|
+| `confirm_r1.py`, `confirm_r1_output.txt` | the checks of this section |

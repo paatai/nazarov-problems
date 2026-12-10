@@ -1510,6 +1510,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   main.pdf 967bce90…; source + STATUS committed (PDF held back). Confirmation requests sent to both v2 auditors.
   Audit 2 confirmation of revision 1 (19:07 PT): FAIL on one marker only — line 418 'supremum of Φ is 0 …' must be ∗ (\blindonly: blind B states and checks it),
   not ‡ (\newinpaper); optional O1 (line 425: 'Let $1\le C<1+1.454\cdot10^{-5}$'). Everything else PASS. Revision 2 after audit 1's confirmation.
+  Audit 1 confirmation of revision 1 (19:12 PT): FAIL on one clause only (line 418: blind reconstruction also tested crossing squares). Revision 2 (19:12 PT,
+  coordinator, 4 lines: both required clauses + both optional O1); 20 pp. clean; main.tex md5 512dbe8c…, main.pdf c9ec2158…. Confirmation requests sent to both.
 - ad-regular-zbar-kernel (N053): blind C (bc-8ecd2c6f…) produced no file in 3 h → blind C2 (bc-b4d52eea…) launched with separate output files.
 - projection-body-fixed-points (N108) constructor B (bc-c1e62cc3…; launched 16:05 PT): Lemma S (strictly convex zonoids of revolution with ΠZ = diag(a,a,b)Z are
   ellipsoids), then Lemma M (mixed configurations).
