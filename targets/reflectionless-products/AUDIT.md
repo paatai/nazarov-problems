@@ -100,3 +100,18 @@ equality only for c t_+^{β/2}dt. Apply the hostile's fixes m1, m3 (statement), 
 for κ_D < κ ≤ κ_H) may be included as a remark with its proof written out (hostile sketch, not blind-checked). NEW AS FAR AS WE CAN TELL (the sphere
 identity rests on Kelvin inversion; credited). **N060 stays PARTIAL (stronger):** the full description, Conjecture `conj:growth` beyond self-similar
 measures and the full-support question remain open. Paper: version 3 of `paper/reflectionless-products/`.
+
+## Fourth pass (constructor D, finished 2026-12-10 04:15 PT; `constructor_D.md`, 1137 lines, md5 cd82679ef51310d638fb6aa3fe2a0e02) — UNAUDITED
+Claims (all [proved]): **Theorem HL′** (half-line Martin representation for measures σ-harmonic on (0,∞) with ν((−∞,0)) = 0: ν = (a t_+^{σ−1} + b t_+^σ)dt; via
+Lemma P (mollification + Bucur's interval Poisson formula) and Choquet–Deny); **Theorem HL** (k-reflectionless, (H1), ν((−∞,0)) = 0, m₁|_(0,∞) ≪ ν ⟹ ν = b t_+^{β/2}dt);
+**Theorem GAP** (under (H1) every bounded gap has an atom at an endpoint: **prob:gaps positive under (H1)**; W_ν(b−) = W_ν(b) ≥ c at non-atom right endpoints);
+Corollary GAP2 (diffuse measures: support ℝ or a half-line; with m₁ ≪ ν the Lebesgue and half-space measures); Lemma D / Theorem F (Dirichlet problem under (H1));
+**Theorem G** (finitely many bounded gaps: consecutive components not both nondegenerate; Poisson structure; ν([0,R]) ~ bR^{1+β/2}, conj:growth in this class);
+Corollary G1 (one gap: only {0} ∪ [b,∞), the Theorem J family); **Theorem AH** (two atoms + half-line iff (q − p₀)/(q − p₁) > r_*(β), r_* > 2; every number of gaps
+occurs); **Theorem IA** ([0,d] ∪ {p} ∪ [1,∞) occurs for every small d). [numerical] r_* ≈ 2.227, 2.404, 2.727 (β = 0.3, 0.5, 0.8). Missing: Lemma AC (σ-harmonicity on the
+interior of the support), which would remove absolute continuity and answer prob:full under (H1).
+
+## Launched (2026-12-10 04:20 PT)
+- Hostile audit D (bc-ed27364a…) → `audit_hostile_D.md` (code in `code_hostile_D/`).
+- Blind reconstruction D, level 1 (`blind_statements_D.md`: R1 Martin representation, R2 half-line classification, R3 gaps under (H1), R4 finitely many gaps,
+  R5 atoms + half-line, R6 interval + atom + half-line; bc-50ca98dd…) → `blind_reconstruction_D.md` (code in `code_blind_D/`).

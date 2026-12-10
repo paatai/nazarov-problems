@@ -1,0 +1,10 @@
+(N1') Phi(sigma)-1 and Phi(1+sigma)-1 after removing all singularities (mp.dps = 40)
+ beta=0.3 theta=0.25: Phi(sig)-1=2.3e-41, Phi(1+sig)-1=0.0
+ beta=0.3 theta=0.5: Phi(sig)-1=0.0, Phi(1+sig)-1=0.0
+ beta=0.3 theta=0.9: Phi(sig)-1=0.0, Phi(1+sig)-1=2.3e-41
+ beta=0.5 theta=0.25: Phi(sig)-1=0.0, Phi(1+sig)-1=0.0
+ beta=0.5 theta=0.5: Phi(sig)-1=-1.15e-41, Phi(1+sig)-1=-1.15e-41
+ beta=0.5 theta=0.9: Phi(sig)-1=-1.15e-41, Phi(1+sig)-1=0.0
+ beta=0.8 theta=0.25: Phi(sig)-1=0.0, Phi(1+sig)-1=-1.15e-41
+ beta=0.8 theta=0.5: Phi(sig)-1=-1.15e-41, Phi(1+sig)-1=0.0
+ beta=0.8 theta=0.9: Phi(sig)-1=0.0, Phi(1+sig)-1=-2.3e-41

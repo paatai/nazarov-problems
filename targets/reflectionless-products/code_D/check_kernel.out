@@ -1,0 +1,27 @@
+(N1) Phi(lam) = int u^(lam-1) p(u) du; expect 1 at lam = sigma, 1+sigma
+ beta=0.3 theta=0.25: Phi(sig)-1=-3.97e-6, Phi(1+sig)-1=-4.55e-6, Phi(mid)=0.549725, Phi(sig/2)=1.6413593, Phi(1+1.5sig)=1.635656
+ beta=0.3 theta=0.5: Phi(sig)-1=-4.75e-6, Phi(1+sig)-1=-5.6e-6, Phi(mid)=0.43926879, Phi(sig/2)=1.8140344, Phi(1+1.5sig)=1.7832356
+ beta=0.3 theta=0.9: Phi(sig)-1=-5.47e-6, Phi(1+sig)-1=-6.68e-6, Phi(mid)=0.29296886, Phi(sig/2)=2.1646039, Phi(1+1.5sig)=1.9374437
+ beta=0.5 theta=0.25: Phi(sig)-1=-9.52e-10, Phi(1+sig)-1=-1.2e-9, Phi(mid)=0.72880978, Phi(sig/2)=1.466714, Phi(1+1.5sig)=1.4604808
+ beta=0.5 theta=0.5: Phi(sig)-1=-1.29e-9, Phi(1+sig)-1=-1.69e-9, Phi(mid)=0.60927668, Phi(sig/2)=1.6926171, Phi(1+1.5sig)=1.6524694
+ beta=0.5 theta=0.9: Phi(sig)-1=-1.63e-9, Phi(1+sig)-1=-2.27e-9, Phi(mid)=0.42624012, Phi(sig/2)=2.2355755, Phi(1+1.5sig)=1.8822545
+ beta=0.8 theta=0.25: Phi(sig)-1=-3.29e-15, Phi(1+sig)-1=-4.75e-15, Phi(mid)=0.87013318, Phi(sig/2)=1.2776661, Phi(1+1.5sig)=1.2721525
+ beta=0.8 theta=0.5: Phi(sig)-1=-5.33e-15, Phi(1+sig)-1=-8.27e-15, Phi(mid)=0.76726699, Phi(sig/2)=1.5200043, Phi(1+1.5sig)=1.4756973
+ beta=0.8 theta=0.9: Phi(sig)-1=-7.76e-15, Phi(1+sig)-1=-1.32e-14, Phi(mid)=0.57146661, Phi(sig/2)=2.275002, Phi(1+1.5sig)=1.7734871
+(N2) total mass of the centre Poisson kernel (expect 1)
+ beta=0.3: 2*int_1^inf = 0.99999999995063329903
+ beta=0.5: 2*int_1^inf = 0.99999999999999999365
+ beta=0.8: 2*int_1^inf = 1.0
+(N3) off-centre Poisson formula for y_+^gamma, gamma in {sigma, sigma-1}, I=(a,b), x in I
+ beta=0.3 I=(0.5,2.0) x=0.7 gamma=0.15: rel.err=-5.95e-6
+ beta=0.3 I=(0.5,2.0) x=0.7 gamma=-0.85: rel.err=-4.83e-6
+ beta=0.3 I=(1.0,5.0) x=4.2 gamma=0.15: rel.err=-6.41e-6
+ beta=0.3 I=(1.0,5.0) x=4.2 gamma=-0.85: rel.err=-4.53e-6
+ beta=0.7 I=(0.5,2.0) x=0.7 gamma=0.35: rel.err=-5.66e-13
+ beta=0.7 I=(0.5,2.0) x=0.7 gamma=-0.65: rel.err=-3.48e-13
+ beta=0.7 I=(1.0,5.0) x=4.2 gamma=0.35: rel.err=-6.73e-13
+ beta=0.7 I=(1.0,5.0) x=4.2 gamma=-0.65: rel.err=-3.01e-13
+(N4) P_(eps,R)(x,y) vs half-line kernel at x=1.3, y=-0.7
+ eps=0.01 R=1.0e+2: ratio=0.989562964231335
+ eps=0.0001 R=1.0e+4: ratio=0.999895060762445
+ eps=1.0e-8 R=1.0e+8: ratio=0.999999989505495
