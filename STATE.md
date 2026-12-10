@@ -1500,6 +1500,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Audit 2 confirmation (17:03 PT): PASS. Revision 2 applied by the coordinator (17:03 PT; the one line; 33 pp.; md5 66d643ca… / d896919d…; clean rebuild);
   confirmation of revision 2 requested from both auditors.
   Audit 1 confirmation of revision 2 (17:06 PT): PASS. Awaiting audit 2.
+  Audit 2 confirmation of revision 2 (17:07 PT): PASS → **PAPER v2 FINAL** (33 pp.; md5 66d643ca… / d896919d…); main.pdf committed; sheet and README updated.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

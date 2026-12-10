@@ -390,3 +390,39 @@ All four required fixes of this audit are applied correctly. Audit 1's fixes F1�
   - The author line is `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, and `pdfauthor` and the PDF Author field both read "Curated by Paata Ivanisvili".
   - The acknowledgment is exactly "This work was done with Grok Bot and Cursor agents." (line 1247, and once in the PDF text).
   - There are no other company or product names, e-mails, URLs, `\thanks` or `\address`, in `main.tex` or in the PDF text.
+
+## Confirmation round (version 2, revision 2)
+
+- Checked: commit 6dc0c5b9; `main.tex` md5 66d643ca832cbaa175268c8d33b1aa7e (identical at 6dc0c5b9 and in the working tree); `main.pdf` md5 d896919dfdcfd7c910b470177fe4b722 (working tree), 33 pp.
+- Scratch: `code_audit2_v2/confirm_v2r2.sh` and `confirm_v2r2.txt`. No git writes; `main.tex` was not edited. As before, I did not read `AUDIT_paper_1_v2.md`.
+
+### Verdict: PASS
+
+The only change from revision 1 is the stated one-line fix, and it is accurate. The build is clean and the formalities hold.
+
+### 1. The change
+
+- **Only change.** The diff of `main.tex` from revision 1 (98a16640) to the working tree has one hunk, at line 217, and both files have 1307 lines. At word level:
+  - "unboundedness; it checked the" is inserted before "divergence almost everywhere";
+  - "$G$;" becomes "$G$, where it follows from the fixed-point criterion;".
+
+  The commit's other files (`STATUS.md`, the two audit reports and my `confirm_v2r1` files) are not part of the paper.
+- **Accurate.** I checked the new sentence against the third-pass records.
+  - In `constructor_C.md`, Theorem C.1 (unboundedness for every $G$) is proved in §§6–7. The general case goes through the induced first-return system of §7.
+  - Theorem C.3 (finite $G$) gives a homothety word with fixed point in $O$ and $\Phi(w)\ne0$. It deduces $T^*_K1=\infty$ a.e. from the twisted fixed-point criterion under the OSC (Lemma 4.1, §6). The divergence a.e. for infinite $G$ is listed as open (open item (ii)).
+  - The verdict table of `audit_hostile_C.md` marks Lemma 4.1, §6, the §7 first-return system, §8 and Theorems C.1–C.3 as VALID.
+  - So the audit checked a proof that gives the unboundedness in Theorem C(a) for every $G$, and the divergence a.e. only for finite $G$, where it follows from the fixed-point criterion. That is exactly the new sentence. The revision 1 wording omitted the unboundedness for every $G$; the new wording is more precise.
+- **Consistent.** The sentence fits the rest of the item: the blind reconstruction outlined the proof given here, which gives the divergence a.e. for every $G$ through Theorem F. It also matches the statement of Theorem C(a), which contains both the divergence and the unboundedness.
+
+### 2. Build and formalities (`confirm_v2r2.txt`)
+
+- **Scratch build.** A copy in `/tmp/n053_audit2_v2r2_build` ran three pdflatex passes with exit 0. The log has:
+  - no errors, no LaTeX or package warnings, no undefined references or citations, and no rerun request;
+  - 33 pages, and no "??" in the text;
+  - extracted text identical to the working-tree `main.pdf`.
+- **Box messages.** These are the same as in revision 1: the 3.09pt `\hbox` at lines 973–974 (unchanged since version 2), and the cosmetic underfull `\vbox` on p. 28.
+- **Formalities hold.**
+  - The author line is `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, and `pdfauthor` and the PDF Author field both read "Curated by Paata Ivanisvili".
+  - The acknowledgment is exactly "This work was done with Grok Bot and Cursor agents." (line 1247, and once in the PDF text).
+  - There are no other company or product names, e-mails, URLs, `\thanks` or `\address`, in `main.tex` or in the PDF text.
+- **No regressions.** The key phrases of R1–R4 and F7 are still present.

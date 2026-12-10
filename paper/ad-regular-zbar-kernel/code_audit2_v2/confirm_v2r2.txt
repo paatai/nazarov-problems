@@ -1,0 +1,54 @@
+--- identifiers
+main.tex (working tree) md5:  66d643ca832cbaa175268c8d33b1aa7e   expected 66d643ca832cbaa175268c8d33b1aa7e
+main.tex at 6dc0c5b9 md5:      66d643ca832cbaa175268c8d33b1aa7e
+main.pdf (working tree) md5:  d896919dfdcfd7c910b470177fe4b722   expected d896919dfdcfd7c910b470177fe4b722
+--- diff of main.tex: revision 1 (98a16640) -> working tree
+line counts (r1, r2): 1307, 1307
+changed hunks: 1   [217c217 ]
+word-level changes:
+  {+unboundedness; it checked the+}
+  [-$G$;-]
+  {+$G$, where it follows from the fixed-point criterion;+}
+--- build in /tmp/n053_audit2_v2r2_build
+pdflatex pass 1 exit 0
+pdflatex pass 2 exit 0
+pdflatex pass 3 exit 0
+errors (lines starting with '!'): 0
+LaTeX/package warnings: 0
+undefined references/citations: 0
+rerun requests in final log: 0
+overfull boxes:
+Overfull \hbox (3.09113pt too wide) in paragraph at lines 973--974
+underfull boxes:
+Underfull \vbox (badness 10000) has occurred while \output is active []
+page shipped out after the underfull vbox: 28
+Title:           Singular integrals with kernel conj(z)/z^2 on self-similar and Moran sets
+Author:          Curated by Paata Ivanisvili
+Creator:         
+Producer:        
+Pages:           33
+extracted text identical to working-tree main.pdf
+unresolved '??' or '[?]' in PDF text: 0
+--- formalities
+58:\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+6:pdfauthor={Curated by Paata Ivanisvili}
+1246:\subsection*{Acknowledgments}
+1247-This work was done with Grok Bot and Cursor agents.
+PDF text: 'Curated by Paata Ivanisvili' occurrences (title page and running heads): 17
+PDF text: prescribed acknowledgment present: 1
+company/product/contact names in main.tex (excluding the prescribed acknowledgment line):
+  none
+company/product names in PDF text outside the acknowledgment sentence:
+  none
+--- key phrases in main.tex (count of lines containing each; NEWr2 = 1 and OLDr1 = 0 expected)
+NEWr2: 1  [The audit checked a different proof, by first-return maps, which gives the unboundedness; it checked the divergence almost everywhere in Theorem~\ref{thm:C}(a) only for finite $G$, where it follows from the fixed-point criterion; the blind reconstruction outlined the proof given here]
+OLDr1: 0  [which gives the divergence almost everywhere in Theorem~\ref{thm:C}(a) only for finite $G$;]
+R1a: 1  [provided in the latter case that no Moran set given by a limit of shifts of the sequence of patterns lies in a line]
+R1b: 1  [For the whole span we obtain them for uniformly separated Moran sets whose sequence of patterns has a periodic sequence in its orbit closure]
+R2a: 1  [Their proofs apply to every admissible twisted kernel (Section~\ref{sec:moran}); since every kernel in $\cK$ is odd, they give the conclusions for every $k\in\cK\setminus\{0\}$ when all linear parts $L^a_j$ are $\pm\mathrm{id}$]
+R3b: 2  [So Theorem~\ref{thm:G} holds under the graph-directed open set condition.]
+R3c: 1  [\bibitem{Wan97} J. Wang, \emph{The open set conditions for graph directed self-similar sets}, Random Comput. Dynam. \textbf{5} (1997), no.~4, 283--305.]
+R4a: 1  [\emph{Full independent reconstruction and audit:} the unboundedness of $T_K$ in Theorem~\ref{thm:E}]
+R4d: 1  [the proof for Theorem~\ref{thm:E} combines the transport argument of Lemma~\ref{lem:morandich}, which the blind reconstruction gave under the assumption of boundedness but which does not use it, with the reconstructed proof that $B<\infty$]
+F7a: 1  [conditioning on the vertex at time $0$, which replaces $\hat\PP_{\hat\zeta}$, multiplies probabilities by at most $1/\min_v\pi_v$]
+F7b: 1  [$S_0$ in Lemma~\ref{lem:touchlivsic}(d) is chosen with $\eps(S_0)<\min_v\pi_v/2$]

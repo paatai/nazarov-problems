@@ -1,5 +1,7 @@
 # STATUS — paper/ad-regular-zbar-kernel
 
+## Version 2: FINAL (2026-12-09 17:07 PT; both version-2 paper audits passed with fixes; revision 1 confirmed by auditor 2 and failed by auditor 1 on one wording line; revision 2 confirmed by both: `AUDIT_paper_1_v2.md`, `AUDIT_paper_2_v2.md`, sections "Confirmation round (version 2, revision 2)"; `main.tex` md5 `66d643ca832cbaa175268c8d33b1aa7e`, `main.pdf` md5 `d896919dfdcfd7c910b470177fe4b722`, 33 pp.)
+
 ## Version 2, revision 2 (17:03 PT; coordinator, one line)
 
 - Audit 1's confirmation of revision 1 (`AUDIT_paper_1_v2.md`) returned FAIL on one wording item only; audit 2's confirmation returned PASS.
