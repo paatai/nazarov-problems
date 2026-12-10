@@ -49,3 +49,15 @@ by a different, soft route), Corollary 4.2.
 **N082 PARTIAL (modest).** The question (Q2-int) — whether some admissible h is uniformly bi-Lipschitz — remains open; so does the one-sided
 version (Q2-Lip) for the NPS map, which would already remove the √(log log λ) loss (smallest missing lemma: a lower bound on the local scale factor
 of the blow-ups, `audit_hostile.md` lines 263–280).
+
+## Second pass (constructor B, finished 2026-12-10 04:42 PT; `constructor_B.md`, 436 lines, md5 0fbb4f2b8d979fe3ad4f333bf07a62b2) — UNAUDITED
+Claims: **Theorem 1** (the local scale factor λ_δ ≥ c₀ > 0 for every N ≥ 1, every α and δ < δ₀, with no bound on |Dh_δ|; c₀, δ₀ explicit in λ, k_φ, s and
+max|∇φ|/φ near z*; any φ bounded above and below); Lemma M (radial modulus estimate), **Lemma C** (Beltrami coefficient near z* = model + O(δ/r + r), constant
+independent of N), Proposition P (Dini comparison with the model map of Prop. E(a)); **Theorem 2 / Corollary 3** (Remark rem:missing written out with Hurwitz's
+theorem: for every L there are N, α, δ_i → 0 with |Dh_{δ_i}| ≤ L failing; **Problem prob:lip answered negatively for the NPS map**). Numerics: Lemma C ratio ≤ 0.7
+for N ≤ 1000; FFT analogue of λ_δ flat in scale and in N ≤ 128. Open: (Lip), (BL), (C¹) themselves (other φ, amplitudes).
+
+## Launched (2026-12-10 04:50 PT)
+- Hostile audit B (bc-1bc155b6…) → `audit_hostile_B.md` (code in `code_hostile_B/`).
+- Blind reconstruction B, level 1 (`blind_statements_B.md`: R1 lower bound for λ_δ, R2 Beltrami coefficient uniformly in N, R3 prob:lip negative for the NPS
+  map; bc-549785ab…) → `blind_reconstruction_B.md` (code in `code_blind_B/`).

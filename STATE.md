@@ -1749,7 +1749,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   blind D (bc-50ca98dd…) launched (04:20 PT).
   Blind D done (04:36 PT): R1–R6 reconstructed (R6 in outline), r_*(0.5) ≈ 2.40397; no discrepancy. Hostile D done (04:42 PT): VALID WITH FIXES (Lemma P known,
   HL′ known for functions — credits). **VERIFIED → N060 fourth pass** (04:46 PT); N060 stays PARTIAL (stronger); AUDIT verdict, NOTE, YAML, sheet (15)–(16), README
-  updated; paper v4 writer launched.
+  updated; paper v4 writer launched (04:50 PT, bc-6582a738…).
+  N082 constructor B done (04:42 PT; unaudited): λ_δ ≥ c₀ uniformly in N, α, small δ, without a derivative bound ⟹ Problem prob:lip negative for the NPS map.
+  Hostile B (bc-1bc155b6…) and blind B (bc-549785ab…) launched (04:50 PT).
   N178 constructor C done (04:17 PT; unaudited): Bessel bounds (F2a sharp, F2b), conj:F, conj:L(iii) strong form, universal on-diagonal bound ⟹ **sup_{t≥1}‖P_t‖^rad
   ≤ max{320, 10.7 + 9.7γ^{1/4}} (exact order γ^{1/4}, prob:radial)**, avoiding conj:L(ii) (which fails as stated for large a, numerically). Hostile C (bc-60b933ae…) and
   blind C (bc-76edd811…) launched (04:22 PT).
