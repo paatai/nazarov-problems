@@ -849,6 +849,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Constructor E done (00:14 PT): **(𝒫₄) excluded** by an exact certificate with all four masses free (Q: 2229 monomials, coefficients 64..420864; verify_all.py
   ALL VERIFIED, rerun by the coordinator) ⟹ fixed points ΠK = TK with ≤ 4 atoms are strictly convex or prisms; (𝒫₅) exact on five slices (u ∈ {1/10,1/4,1/2,1,4/3},
   equal masses). Hostile E (bc-a5d79c2f…) and blind E (bc-2cb0c068…) launched (00:16 PT). Paper 94 v3 after the verdict (will include (𝒫₃) and (𝒫₄)).
+  Hostile E done (00:52 PT): VALID WITH MINOR FIXES; Thm 3.1 and Cor. 3.2 hold; independent verifier confirms cert_P4; exact discrete model n = 3..6;
+  non-coordinate quantities reconciled (absorbed into x_l, y_l, e_l). Awaiting blind E.
   Paper 94 v2 written (19:39 PT, bc-7935f777…): 28 pp. (from 15); main.tex md5 aec7a784…, main.pdf 271f9130…; coordinator rebuild clean; (C_n) excluded (Thm 4.10),
   new §6 zonoids of revolution (scalar equation, regularity, near-ball, monotone, polynomial, jets, Jensen = Thm G), corrected numerics + S₄; ‡ items (β > 0 in Prop. 4.13,
   BM completion Rem. 6.14, S₄ integrals) and locators flagged. Source + STATUS + code committed (PDF held back); two v2 paper audits launched:

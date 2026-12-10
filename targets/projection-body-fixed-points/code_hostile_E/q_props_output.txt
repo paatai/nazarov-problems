@@ -1,0 +1,32 @@
+Q monomials: 2229
+bidegrees occurring in Q: {(4, 2)}
+every residual is bihomogeneous; bidegrees: {'At0': (2, 2), 'At1': (3, 1), 'At2': (3, 1), 'At3': (3, 1), 'C1': (2, 1), 'C2': (2, 1), 'C3': (2, 1), 'D0': (2, 2), 'D1': (3, 1), 'D2': (3, 1), 'D3': (3, 1), 'L0_1': (1, 1), 'L0_2': (1, 1), 'L0_3': (1, 1), 'Le1': (1, 1), 'Le2': (1, 1), 'Le3': (1, 1), 'Lp1': (2, 0), 'Lp2': (2, 0), 'Lp3': (2, 0)}
+Q invariant under all permutations of the line indices: True
+lowest total degree: 3 ; Q_3 equals the printed formula 16(568 a0 sum a_i a_j + 291 a0 sum a_l e_l + 244 d0 sum a_i a_j): True
+coefficient of a1^2 k1^2: 288
+coefficient of a2^2 k2^2: 288
+coefficient of a3^2 k3^2: 288
+coefficient of a0^2 k0^2: 480
+variables occurring in Q: 29 True
+monomials of Q containing no mass: 137
+monomials in a1, k1 only: [({'k1': 2, 'a1': 2}, 288)]
+monomials in a2, k2 only: [({'k2': 2, 'a2': 2}, 288)]
+monomials in a3, k3 only: [({'k3': 2, 'a3': 2}, 288)]
+monomials in a0, k0 only: [({'k0': 2, 'a0': 2}, 480)]
+prism family (10 random rational points, kappa_l from c = 16 s_q A0): all residuals 0 and Q = 0: True
+every monomial of Q contains a variable that vanishes on prisms: True
+--- controls: (a) and (b) must say False; in (c) True means the certificate is insensitive to that perturbation (D multipliers have all coefficients <= 0, so D-residuals enter one-sidedly; for At1 the extra terms are absorbed by positive terms of Q), False that it detects it ---
+one coefficient of lambda_r changed by +1 (each of the 20 r): any still verifies? False
+one multiplier dropped (each of the 20 r): any still verifies? False
+mutation D0: 16 s_q^2 zeta0 -> 17 s_q^2 zeta0: certificate still gives Q >= 0? False
+mutation D0: 16 s_q^2 zeta0 -> 15 s_q^2 zeta0: certificate still gives Q >= 0? True
+mutation L0_1: drop 4 v1 y1 (factor alpha_1 xi_1): certificate still gives Q >= 0? False
+mutation Lp1: h_W(e3) without d0: certificate still gives Q >= 0? False
+mutation Le1: e1 -> 2 e1: certificate still gives Q >= 0? False
+mutation At1: 4 A0 A1 -> 3 A0 A1 (only the a0 a1 part): certificate still gives Q >= 0? True
+mutation D1: drop theta s_m^2 zeta_m for m = 2 (e2 part): certificate still gives Q >= 0? True
+mutation C1: A1 sigma1 -> A1 sigma1 + a1 k1: certificate still gives Q >= 0? False
+
+real	0m4.512s
+user	0m4.504s
+sys	0m0.008s

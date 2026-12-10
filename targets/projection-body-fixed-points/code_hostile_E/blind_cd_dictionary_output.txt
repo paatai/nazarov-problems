@@ -1,0 +1,8 @@
+N=3, theta==1: blind CD R5 system == auditor residuals (up to sign) for all 20 equations: True; signs: At0+ At1+ At2+ At3+ C1+ C2+ C3+ D0+ D1+ D2+ D3+ L0_1+ L0_2+ L0_3+ Le1+ Le2+ Le3+ Lp1+ Lp2+ Lp3+
+N=3, symbolic theta: blind CD R5 system == auditor residuals (up to sign) for all 20 equations: True; signs: At0+ At1+ At2+ At3+ C1+ C2+ C3+ D0+ D1+ D2+ D3+ L0_1+ L0_2+ L0_3+ Le1+ Le2+ Le3+ Lp1+ Lp2+ Lp3+
+N=4, Theta(u=1): blind CD R5 system == auditor residuals (up to sign) for all 26 equations: True; signs: At0+ At1+ At2+ At3+ At4+ C1+ C2+ C3+ C4+ D0+ D1+ D2+ D3+ D4+ L0_1+ L0_2+ L0_3+ L0_4+ Le1+ Le2+ Le3+ Le4+ Lp1+ Lp2+ Lp3+ Lp4+
+BLIND CD R5 == E SYSTEM
+
+real	0m1.063s
+user	0m1.031s
+sys	0m0.032s

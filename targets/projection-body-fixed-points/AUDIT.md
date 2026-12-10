@@ -177,3 +177,15 @@ free masses and free u; (𝒫_n), n ≥ 6.
 - Hostile audit E (bc-a5d79c2f…) → `audit_hostile_E.md` (code in `code_hostile_E/`).
 - Blind reconstruction E, level 1 (`blind_statements_E.md`: R1 structure of ΠK for (𝒫₄), R2 the 20 equations, R3 no positive solution, R4 conclusion and corollary,
   R5 optional n = 5 slice; bc-2cb0c068…) → `blind_reconstruction_E.md` (code in `code_blind_E/`).
+
+## Hostile audit E (bc-a5d79c2f…, `audit_hostile_E.md`), finished 2026-12-10 00:52 PT — recorded by the coordinator
+**VALID WITH MINOR FIXES; no fatal, serious or moderate error.** VALID: setting and normalization; positivity of all unknowns (κ > 0 also proved geometrically);
+structure of ΠK; **the 20 equations as necessary consequences of Π²K = cK**; Lemma 1.1; Lemma 1.2 (rescaling, symbolic); slice certificate; **Theorem 3.1** (no
+(𝒫₄) fixed point); **Corollary 3.2** (ΠK = TK with ≤ 4 atoms ⟹ strictly convex or a linear image of a prism; the Π²K = cK paragraph is correctly a list of
+exclusions); Lemmas 5.0–5.1; Prop. 5.2 (five n = 5 slices, correctly labelled). Independent verifier `hv_cert.py` (no imports from code_E/code_D): two exact
+expansions + 25 random rational points; cert_P4: Q 2229 monomials, coefficients 64..420864, VERIFIED; the slice certificates likewise. Residuals identical to E's
+and (up to sign) to D's, and to the system transcribed from blind CD. Exact discrete model of (𝒫_n), n = 3..6: 64–157 exact identities per run hold.
+**Reconciliation:** blind CD's support values at the poles are E's x_l, y_l; its oblique-projection areas μ_i are E's ζ_l = Σθ_lm a_m + e_l (e_l absorbs the mixed
+areas, e_l ≥ |Z|p_l^⊥| > 0); the systems are identical ("coordinate directions" is a misnomer, F1). Observation: in all certificates the multipliers of the
+D-equations are nonpositive (they are used only as inequalities h_(W′) ≤ c h_Z). Minor fixes F1–F8 (wording, [numerical] tags, count 7n − 3, status). Novelty: NEW
+AS FAR AS WE CAN TELL. Awaiting blind E.

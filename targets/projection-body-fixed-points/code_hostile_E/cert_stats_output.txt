@@ -1,0 +1,184 @@
+cert_P4.json: 163 KB
+  C1     terms  140  (+70, -70)  mixed
+  C2     terms  140  (+70, -70)  mixed
+  C3     terms  140  (+70, -70)  mixed
+  At0    terms   26  (+24, -2)  mixed
+  At1    terms   17  (+6, -11)  mixed
+  At2    terms   17  (+6, -11)  mixed
+  At3    terms   17  (+6, -11)  mixed
+  L0_1   terms  269  (+130, -139)  mixed
+  L0_2   terms  269  (+130, -139)  mixed
+  L0_3   terms  269  (+130, -139)  mixed
+  Lp1    terms  166  (+81, -85)  mixed
+  Lp2    terms  166  (+81, -85)  mixed
+  Lp3    terms  166  (+81, -85)  mixed
+  Le1    terms  214  (+122, -92)  mixed
+  Le2    terms  214  (+122, -92)  mixed
+  Le3    terms  214  (+122, -92)  mixed
+  D0     terms    7  (+0, -7)  all <= 0
+  D1     terms    4  (+0, -4)  all <= 0
+  D2     terms    4  (+0, -4)  all <= 0
+  D3     terms    4  (+0, -4)  all <= 0
+  total terms 2463; max |coefficient| 46656
+cert_P4_slice.json: 141 KB
+  C1     terms  110  (+57, -53)  mixed
+  C2     terms  110  (+57, -53)  mixed
+  C3     terms  110  (+57, -53)  mixed
+  At0    terms   97  (+39, -58)  mixed
+  At1    terms   99  (+56, -43)  mixed
+  At2    terms   99  (+56, -43)  mixed
+  At3    terms   99  (+56, -43)  mixed
+  L0_1   terms  112  (+62, -50)  mixed
+  L0_2   terms  112  (+62, -50)  mixed
+  L0_3   terms  112  (+62, -50)  mixed
+  Lp1    terms  109  (+45, -64)  mixed
+  Lp2    terms  109  (+45, -64)  mixed
+  Lp3    terms  109  (+45, -64)  mixed
+  Le1    terms  105  (+43, -62)  mixed
+  Le2    terms  105  (+43, -62)  mixed
+  Le3    terms  105  (+43, -62)  mixed
+  D0     terms    5  (+0, -5)  all <= 0
+  D1     terms    8  (+0, -8)  all <= 0
+  D2     terms    8  (+0, -8)  all <= 0
+  D3     terms    8  (+0, -8)  all <= 0
+  total terms 1731; max |coefficient| 85125108369232842764283509760
+cert_P5_slice_u1.json: 288 KB
+  C1     terms   88  (+46, -42)  mixed
+  C2     terms   88  (+46, -42)  mixed
+  C3     terms   88  (+46, -42)  mixed
+  C4     terms   88  (+46, -42)  mixed
+  At0    terms   33  (+8, -25)  mixed
+  At1    terms   50  (+28, -22)  mixed
+  At2    terms   50  (+28, -22)  mixed
+  At3    terms   50  (+28, -22)  mixed
+  At4    terms   50  (+28, -22)  mixed
+  L0_1   terms  133  (+60, -73)  mixed
+  L0_2   terms  133  (+60, -73)  mixed
+  L0_3   terms  133  (+60, -73)  mixed
+  L0_4   terms  133  (+60, -73)  mixed
+  Lp1    terms  140  (+84, -56)  mixed
+  Lp2    terms  140  (+84, -56)  mixed
+  Lp3    terms  140  (+84, -56)  mixed
+  Lp4    terms  140  (+84, -56)  mixed
+  Le1    terms  149  (+80, -69)  mixed
+  Le2    terms  149  (+80, -69)  mixed
+  Le3    terms  149  (+80, -69)  mixed
+  Le4    terms  149  (+80, -69)  mixed
+  D0     terms    6  (+0, -6)  all <= 0
+  D1     terms    4  (+0, -4)  all <= 0
+  D2     terms    4  (+0, -4)  all <= 0
+  D3     terms    4  (+0, -4)  all <= 0
+  D4     terms    4  (+0, -4)  all <= 0
+  total terms 2295; max |coefficient| 2882300352639577802113840003921020538380797282231018282688000
+cert_P5_slice_u1o2.json: 284 KB
+  C1     terms   96  (+32, -64)  mixed
+  C2     terms   96  (+32, -64)  mixed
+  C3     terms   96  (+32, -64)  mixed
+  C4     terms   96  (+32, -64)  mixed
+  At0    terms   33  (+31, -2)  mixed
+  At1    terms   42  (+12, -30)  mixed
+  At2    terms   42  (+12, -30)  mixed
+  At3    terms   42  (+12, -30)  mixed
+  At4    terms   42  (+12, -30)  mixed
+  L0_1   terms  126  (+51, -75)  mixed
+  L0_2   terms  126  (+51, -75)  mixed
+  L0_3   terms  126  (+51, -75)  mixed
+  L0_4   terms  126  (+51, -75)  mixed
+  Lp1    terms  139  (+70, -69)  mixed
+  Lp2    terms  139  (+70, -69)  mixed
+  Lp3    terms  139  (+70, -69)  mixed
+  Lp4    terms  139  (+70, -69)  mixed
+  Le1    terms  140  (+94, -46)  mixed
+  Le2    terms  140  (+94, -46)  mixed
+  Le3    terms  140  (+94, -46)  mixed
+  Le4    terms  140  (+94, -46)  mixed
+  D0     terms    6  (+0, -6)  all <= 0
+  D1     terms    4  (+0, -4)  all <= 0
+  D2     terms    4  (+0, -4)  all <= 0
+  D3     terms    4  (+0, -4)  all <= 0
+  D4     terms    4  (+0, -4)  all <= 0
+  total terms 2227; max |coefficient| 1841990804757355714751877257923061051828154474415444621170547200
+cert_P5_slice_u1o4.json: 194 KB
+  C1     terms   91  (+45, -46)  mixed
+  C2     terms   91  (+45, -46)  mixed
+  C3     terms   91  (+45, -46)  mixed
+  C4     terms   91  (+45, -46)  mixed
+  At0    terms   32  (+19, -13)  mixed
+  At1    terms   57  (+24, -33)  mixed
+  At2    terms   57  (+24, -33)  mixed
+  At3    terms   57  (+24, -33)  mixed
+  At4    terms   57  (+24, -33)  mixed
+  L0_1   terms  147  (+82, -65)  mixed
+  L0_2   terms  147  (+82, -65)  mixed
+  L0_3   terms  147  (+82, -65)  mixed
+  L0_4   terms  147  (+82, -65)  mixed
+  Lp1    terms  141  (+68, -73)  mixed
+  Lp2    terms  141  (+68, -73)  mixed
+  Lp3    terms  141  (+68, -73)  mixed
+  Lp4    terms  141  (+68, -73)  mixed
+  Le1    terms  113  (+70, -43)  mixed
+  Le2    terms  113  (+70, -43)  mixed
+  Le3    terms  113  (+70, -43)  mixed
+  Le4    terms  113  (+70, -43)  mixed
+  D0     terms    0  (multiplier zero: equation unused)
+  D1     terms    4  (+0, -4)  all <= 0
+  D2     terms    4  (+0, -4)  all <= 0
+  D3     terms    4  (+0, -4)  all <= 0
+  D4     terms    4  (+0, -4)  all <= 0
+  total terms 2244; max |coefficient| 446230437235570944000
+cert_P5_slice_u1o10.json: 172 KB
+  C1     terms   82  (+39, -43)  mixed
+  C2     terms   82  (+39, -43)  mixed
+  C3     terms   82  (+39, -43)  mixed
+  C4     terms   82  (+39, -43)  mixed
+  At0    terms   22  (+9, -13)  mixed
+  At1    terms   35  (+9, -26)  mixed
+  At2    terms   35  (+9, -26)  mixed
+  At3    terms   35  (+9, -26)  mixed
+  At4    terms   35  (+9, -26)  mixed
+  L0_1   terms  103  (+51, -52)  mixed
+  L0_2   terms  103  (+51, -52)  mixed
+  L0_3   terms  103  (+51, -52)  mixed
+  L0_4   terms  103  (+51, -52)  mixed
+  Lp1    terms  130  (+65, -65)  mixed
+  Lp2    terms  130  (+65, -65)  mixed
+  Lp3    terms  130  (+65, -65)  mixed
+  Lp4    terms  130  (+65, -65)  mixed
+  Le1    terms  136  (+83, -53)  mixed
+  Le2    terms  136  (+83, -53)  mixed
+  Le3    terms  136  (+83, -53)  mixed
+  Le4    terms  136  (+83, -53)  mixed
+  D0     terms    0  (multiplier zero: equation unused)
+  D1     terms    4  (+0, -4)  all <= 0
+  D2     terms    4  (+0, -4)  all <= 0
+  D3     terms    4  (+0, -4)  all <= 0
+  D4     terms    4  (+0, -4)  all <= 0
+  total terms 1982; max |coefficient| 4984063673784446194944
+cert_P5_slice_u4o3.json: 268 KB
+  C1     terms   87  (+50, -37)  mixed
+  C2     terms   87  (+50, -37)  mixed
+  C3     terms   87  (+50, -37)  mixed
+  C4     terms   87  (+50, -37)  mixed
+  At0    terms   29  (+10, -19)  mixed
+  At1    terms   59  (+25, -34)  mixed
+  At2    terms   59  (+25, -34)  mixed
+  At3    terms   59  (+25, -34)  mixed
+  At4    terms   59  (+25, -34)  mixed
+  L0_1   terms  146  (+88, -58)  mixed
+  L0_2   terms  146  (+88, -58)  mixed
+  L0_3   terms  146  (+88, -58)  mixed
+  L0_4   terms  146  (+88, -58)  mixed
+  Lp1    terms  137  (+73, -64)  mixed
+  Lp2    terms  137  (+73, -64)  mixed
+  Lp3    terms  137  (+73, -64)  mixed
+  Lp4    terms  137  (+73, -64)  mixed
+  Le1    terms  142  (+64, -78)  mixed
+  Le2    terms  142  (+64, -78)  mixed
+  Le3    terms  142  (+64, -78)  mixed
+  Le4    terms  142  (+64, -78)  mixed
+  D0     terms    6  (+0, -6)  all <= 0
+  D1     terms    4  (+0, -4)  all <= 0
+  D2     terms    4  (+0, -4)  all <= 0
+  D3     terms    4  (+0, -4)  all <= 0
+  D4     terms    4  (+0, -4)  all <= 0
+  total terms 2335; max |coefficient| 171975486660024327641047945502541065677207831795200

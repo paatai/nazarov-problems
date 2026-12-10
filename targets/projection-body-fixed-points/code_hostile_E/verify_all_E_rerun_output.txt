@@ -1,0 +1,13 @@
+cert_P4.json                 VERIFIED
+cert_P4_slice.json           VERIFIED
+cert_P5_slice_u1.json        VERIFIED
+cert_P5_slice_u1o10.json     VERIFIED
+cert_P5_slice_u1o2.json      VERIFIED
+cert_P5_slice_u1o4.json      VERIFIED
+cert_P5_slice_u4o3.json      VERIFIED
+ALL VERIFIED
+
+real	0m1.060s
+user	0m1.034s
+sys	0m0.024s
+EXIT=0

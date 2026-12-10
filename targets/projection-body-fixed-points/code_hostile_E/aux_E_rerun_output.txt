@@ -1,0 +1,80 @@
+=== python3 check_sys.py
+(1) N=2: sysn == +-pn_system for all 14 residuals: True
+(1) N=3: sysn == +-pn_system for all 20 residuals: True
+(1) N=4: sysn == +-pn_system for all 26 residuals: True
+(2) N=3: every residual = rho-monomial * (theta==1 residual): True
+(2) N=4: every residual = rho-monomial * (theta==1 residual): True
+(3) prisms over C_0 + zonogon solve all 20 equations (theta==1, symbolic masses): True; kappa_0 = 0
+    L0_1 : kappa*var = P, P has 5 terms, negative 0, contains d0/e: True
+    L0_2 : kappa*var = P, P has 5 terms, negative 0, contains d0/e: True
+    L0_3 : kappa*var = P, P has 5 terms, negative 0, contains d0/e: True
+    Lp1  : kappa*var = P, P has 10 terms, negative 0, contains d0/e: True
+    Lp2  : kappa*var = P, P has 10 terms, negative 0, contains d0/e: True
+    Lp3  : kappa*var = P, P has 10 terms, negative 0, contains d0/e: True
+    Le1  : kappa*var = P, P has 8 terms, negative 0, contains d0/e: True
+    Le2  : kappa*var = P, P has 8 terms, negative 0, contains d0/e: True
+    Le3  : kappa*var = P, P has 8 terms, negative 0, contains d0/e: True
+(4) kappa-forms with nonnegative P containing a d: True
+ALL CHECKS PASS
+
+real	0m7.761s
+user	0m7.716s
+sys	0m0.044s
+exit 0
+=== python3 crosscheck_verifier.py
+C1     verifier == +-pn_system(D): True   verifier == sysn: True   (58 terms)
+C2     verifier == +-pn_system(D): True   verifier == sysn: True   (58 terms)
+C3     verifier == +-pn_system(D): True   verifier == sysn: True   (58 terms)
+At0    verifier == +-pn_system(D): True   verifier == sysn: True   (84 terms)
+At1    verifier == +-pn_system(D): True   verifier == sysn: True   (44 terms)
+At2    verifier == +-pn_system(D): True   verifier == sysn: True   (44 terms)
+At3    verifier == +-pn_system(D): True   verifier == sysn: True   (44 terms)
+L0_1   verifier == +-pn_system(D): True   verifier == sysn: True   (6 terms)
+L0_2   verifier == +-pn_system(D): True   verifier == sysn: True   (6 terms)
+L0_3   verifier == +-pn_system(D): True   verifier == sysn: True   (6 terms)
+Lp1    verifier == +-pn_system(D): True   verifier == sysn: True   (11 terms)
+Lp2    verifier == +-pn_system(D): True   verifier == sysn: True   (11 terms)
+Lp3    verifier == +-pn_system(D): True   verifier == sysn: True   (11 terms)
+Le1    verifier == +-pn_system(D): True   verifier == sysn: True   (9 terms)
+Le2    verifier == +-pn_system(D): True   verifier == sysn: True   (9 terms)
+Le3    verifier == +-pn_system(D): True   verifier == sysn: True   (9 terms)
+D0     verifier == +-pn_system(D): True   verifier == sysn: True   (74 terms)
+D1     verifier == +-pn_system(D): True   verifier == sysn: True   (54 terms)
+D2     verifier == +-pn_system(D): True   verifier == sysn: True   (54 terms)
+D3     verifier == +-pn_system(D): True   verifier == sysn: True   (54 terms)
+ALL IDENTICAL
+
+real	0m0.738s
+user	0m0.709s
+sys	0m0.028s
+exit 0
+=== python3 crosscheck_n5.py
+Theta = [[0, 3, 5, 4], [3, 0, 4, 5], [5, 4, 0, 3], [4, 5, 3, 0]]: verifier == sysn for all 26 residuals: True
+Theta = [[0, 2, 3, 5], [2, 0, 7, 11], [3, 7, 0, 13], [5, 11, 13, 0]]: verifier == sysn for all 26 residuals: True
+ALL IDENTICAL
+
+real	0m2.154s
+user	0m2.104s
+sys	0m0.049s
+exit 0
+=== python3 check_rescale_general.py
+N=4, symbolic Theta: every residual = rho-monomial * Theta-residual: True
+
+real	0m4.291s
+user	0m4.258s
+sys	0m0.033s
+exit 0
+=== python3 q_info.py cert_P4.json
+Q terms 2229 min coeff 64 max 420864
+bidegrees of Q terms: {(4, 2)}
+lowest degree 3: 16*(568*a0*a1*a2 + 568*a0*a1*a3 + 291*a0*a1*e1 + 568*a0*a2*a3 + 291*a0*a2*e2 + 291*a0*a3*e3 + 244*a1*a2*d0 + 244*a1*a3*d0 + 244*a2*a3*d0)
+Q is S_3-invariant: True
+Q vanishes on {d0=z3=k0=y=a_l=w=v=e=0}: True
+number of minimal monomial supports: 628
+some minimal supports: [['a0', 'k0'], ['a3', 'k3'], ['a1', 'k1'], ['a2', 'k2'], ['s2', 'v1', 'x2'], ['a1', 'a3', 'w2'], ['s1', 's2', 'v3'], ['a0', 'a2', 'a3'], ['a2', 'a3', 'w1'], ['s1', 's3', 'v2'], ['s3', 'v2', 'x3'], ['a0', 'a1', 'e1']]
+
+real	0m18.930s
+user	0m18.892s
+sys	0m0.036s
+exit 0
+AUXDONE

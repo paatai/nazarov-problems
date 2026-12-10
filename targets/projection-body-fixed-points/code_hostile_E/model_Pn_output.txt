@@ -1,0 +1,40 @@
+=== python3 model_Pn.py 3 1 5 4 3
+Pi^2 K generators by origin: {'atomE3': 606, 'atomP0': 606, 'atomP1': 606, 'atomP2': 606, 'diffuse': 15909, 'line0': 1600, 'line1': 1600, 'line2': 1600, 'lineE3': 3087}; diffuse generators lying in a rich plane: 1644, all from pairs sharing a continuous piece
+Pi^2 K part: 0.1 s
+N = 3 (type P_4), seed 1, nZ = 5, nC = 4, nD = 3; p_l = [((15, -8, 0), 17), ((7, 24, 0), 25), ((12, -35, 0), 37)]; s_q = 6792, s = [Fraction(29886, 1), Fraction(28525, 1), Fraction(29341, 1)]
+91 checks, 0 failures: ALL PASS
+=== python3 model_Pn.py 3 2 8 6 5
+Pi^2 K generators by origin: {'atomE3': 2296, 'atomP0': 1935, 'atomP1': 1935, 'atomP2': 1935, 'diffuse': 91256, 'line0': 8337, 'line1': 8337, 'line2': 8337, 'lineE3': 13500}; diffuse generators lying in a rich plane: 6531, all from pairs sharing a continuous piece
+Pi^2 K part: 0.6 s
+N = 3 (type P_4), seed 2, nZ = 8, nC = 6, nD = 5; p_l = [((15, -8, 0), 17), ((7, 24, 0), 25), ((-5, 12, 0), 13)]; s_q = 7899, s = [Fraction(26435, 1), Fraction(28275, 1), Fraction(14872, 1)]
+91 checks, 0 failures: ALL PASS
+=== python3 model_Pn.py 3 3 7 5 4
+Pi^2 K generators by origin: {'atomE3': 1281, 'atomP0': 1170, 'atomP1': 1170, 'atomP2': 1170, 'diffuse': 45979, 'line0': 4170, 'line1': 4170, 'line2': 4170, 'lineE3': 7280}; diffuse generators lying in a rich plane: 3722, all from pairs sharing a continuous piece
+Pi^2 K part: 0.3 s
+N = 3 (type P_4), seed 3, nZ = 7, nC = 5, nD = 4; p_l = [((3, 4, 0), 5), ((15, -8, 0), 17), ((7, 24, 0), 25)]; s_q = 8338, s = [Fraction(6980, 1), Fraction(11475, 1), Fraction(22225, 1)]
+91 checks, 0 failures: ALL PASS
+=== python3 model_Pn.py 3 4 10 3 2
+Pi^2 K generators by origin: {'atomE3': 420, 'atomP0': 475, 'atomP1': 475, 'atomP2': 475, 'diffuse': 23739, 'line0': 1158, 'line1': 1158, 'line2': 1158, 'lineE3': 2670}; diffuse generators lying in a rich plane: 1434, all from pairs sharing a continuous piece
+Pi^2 K part: 0.1 s
+N = 3 (type P_4), seed 4, nZ = 10, nC = 3, nD = 2; p_l = [((7, 24, 0), 25), ((12, -35, 0), 37), ((-20, -21, 0), 29)]; s_q = 8471, s = [Fraction(35650, 1), Fraction(29230, 1), Fraction(31378, 1)]
+91 checks, 0 failures: ALL PASS
+=== python3 model_Pn.py 4 1 5 4 3
+Pi^2 K generators by origin: {'atomE3': 996, 'atomP0': 903, 'atomP1': 903, 'atomP2': 903, 'atomP3': 903, 'diffuse': 32496, 'line0': 2340, 'line1': 2340, 'line2': 2340, 'line3': 2340, 'lineE3': 5628}; diffuse generators lying in a rich plane: 3132, all from pairs sharing a continuous piece
+Pi^2 K part: 0.3 s
+N = 4 (type P_5), seed 1, nZ = 5, nC = 4, nD = 3; p_l = [((15, -8, 0), 17), ((7, 24, 0), 25), ((12, -35, 0), 37), ((3, 4, 0), 5)]; s_q = 5176, s = [Fraction(17884, 1), Fraction(47875, 1), Fraction(49543, 1), Fraction(7575, 1)]
+122 checks, 0 failures: ALL PASS
+=== python3 model_Pn.py 4 2 6 4 3
+Pi^2 K generators by origin: {'atomE3': 1045, 'atomP0': 955, 'atomP1': 955, 'atomP2': 955, 'atomP3': 955, 'diffuse': 39438, 'line0': 2580, 'line1': 2580, 'line2': 2580, 'line3': 2580, 'lineE3': 6244}; diffuse generators lying in a rich plane: 3456, all from pairs sharing a continuous piece
+Pi^2 K part: 0.3 s
+N = 4 (type P_5), seed 2, nZ = 6, nC = 4, nD = 3; p_l = [((15, -8, 0), 17), ((7, 24, 0), 25), ((-5, 12, 0), 13), ((-20, -21, 0), 29)]; s_q = 7898, s = [Fraction(15997, 1), Fraction(48975, 1), Fraction(14456, 1), Fraction(15370, 1)]
+122 checks, 0 failures: ALL PASS
+=== python3 model_Pn.py 2 1 5 4 3
+Pi^2 K generators by origin: {'atomE3': 316, 'atomP0': 378, 'atomP1': 378, 'diffuse': 6811, 'line0': 1010, 'line1': 1010, 'lineE3': 1530}; diffuse generators lying in a rich plane: 732, all from pairs sharing a continuous piece
+Pi^2 K part: 0.0 s
+N = 2 (type P_3), seed 1, nZ = 5, nC = 4, nD = 3; p_l = [((15, -8, 0), 17), ((7, 24, 0), 25)]; s_q = 9061, s = [Fraction(22644, 1), Fraction(16925, 1)]
+64 checks, 0 failures: ALL PASS
+=== python3 model_Pn.py 5 1 4 3 2
+Pi^2 K generators by origin: {'atomE3': 591, 'atomP0': 642, 'atomP1': 642, 'atomP2': 642, 'atomP3': 642, 'atomP4': 642, 'diffuse': 18564, 'line0': 1056, 'line1': 1056, 'line2': 1056, 'line3': 1056, 'line4': 1056, 'lineE3': 3780}; diffuse generators lying in a rich plane: 2025, all from pairs sharing a continuous piece
+Pi^2 K part: 0.2 s
+N = 5 (type P_6), seed 1, nZ = 4, nC = 3, nD = 2; p_l = [((15, -8, 0), 17), ((7, 24, 0), 25), ((12, -35, 0), 37), ((3, 4, 0), 5), ((-20, -21, 0), 29)]; s_q = 7831, s = [Fraction(11424, 1), Fraction(39650, 1), Fraction(23976, 1), Fraction(8790, 1), Fraction(33089, 1)]
+157 checks, 0 failures: ALL PASS

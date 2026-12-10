@@ -1,0 +1,17 @@
+Lemma 1.2 (N=3, theta_lm = 1/(rho_l rho_m)): every residual = rho-monomial * residual of the theta==1 system: True
+   factors: {'At0': '1', 'At1': 'rho1', 'At2': 'rho2', 'At3': 'rho3', 'C1': '1', 'C2': '1', 'C3': '1', 'D0': '1', 'D1': '1/rho1', 'D2': '1/rho2', 'D3': '1/rho3', 'L0_1': '1/rho1', 'L0_2': '1/rho2', 'L0_3': '1/rho3', 'Le1': '1/rho1', 'Le2': '1/rho2', 'Le3': '1/rho3', 'Lp1': '1', 'Lp2': '1', 'Lp3': '1'}
+Lemma 5.0 (N=4, symbolic Theta, theta = Theta/(rho_l rho_m)): every residual = rho-monomial * Theta-residual: True
+rho_1^2 = theta23/(theta12 theta13) (cyclic) gives theta_lm rho_l rho_m = 1: True
+Lemma 1.1(c) [theta==1]: each line equation is kappa*unknown = P, P with positive coefficients, free of kappa, containing e_l (L0, Le) or d0 (Lp): True
+   number of terms of P: [('L0_1', 5), ('Lp1', 10), ('Le1', 8)]
+Lemma 1.1(c) [symbolic theta]: each line equation is kappa*unknown = P, P with positive coefficients, free of kappa, containing e_l (L0, Le) or d0 (Lp): True
+   number of terms of P: [('L0_1', 5), ('Lp1', 10), ('Le1', 8)]
+B^2 = A^2 + C^2: True
+A/B = 1 - 2/(u^2+2u+2), strictly increasing from 0 to 1 on (0, oo): True
+A <= C iff u <= sqrt(2): True
+   (q^2 A, q^2 B, q^2 C) and cross-ratio (A/B)^2: {'1/10': ((21, 221, 220), '441/48841'), '1/4': ((9, 41, 40), '81/1681'), '1/2': ((5, 13, 12), '25/169'), '1': ((3, 5, 4), '9/25'), '4/3': ((40, 58, 42), '400/841')}
+slice matrices of constructor E: (21,221,220), (9,41,40), (5,13,12), (3,5,4), (40,58,42); cross-ratios 441/48841, 81/1681, 25/169, 9/25, 400/841: True
+Ptolemy identity for sorted line angles (10^4 random samples, max error 4.4e-16): True
+cyclic relabelling swaps theta12*theta34 and theta14*theta23: True
+Theta(u) system invariant under V4 (residual r maps to residual g(r)), symbolic u: True
+ALL LEMMA CHECKS PASS

@@ -1,0 +1,13 @@
+file: ../code_E/cert_P4.json
+description: (P_4) system, normal form theta == 1, masses sq, s1, s2, s3 free (variables); Q bihomogeneous of bidegree (4,2); body-degree of multipliers <= 2 (<= 1 for D0, D_l)
+N = 3 lines on E3; theta = [[1, 1, 1], [1, 1, 1], [1, 1, 1]]; variables (29): k0 k1 k2 k3 a0 d0 x1 x2 x3 y1 y2 y3 z3 a1 a2 a3 w1 w2 w3 v1 v2 v3 e1 e2 e3 sq s1 s2 s3
+names fixed to 1 (masses on a slice): [] ; unexpected names: []
+(A) own sparse arithmetic: multiplier terms 2463; Q has 2229 monomials; negative coefficients: 0; min 64, max 420864; by total degree {3: 9, 4: 303, 5: 1014, 6: 903}
+(B) second expansion (library sparse integer polynomials, residuals rebuilt there) equals (A): True
+(C) sum lambda_r(pt) P_r(pt) == Q(pt) at 25 random rational points (residuals evaluated directly): True
+VERDICT: CERTIFICATE VERIFIED (independent)
+time 0.7 s
+
+real	0m0.763s
+user	0m0.751s
+sys	0m0.012s
