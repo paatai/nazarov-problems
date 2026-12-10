@@ -1,0 +1,38 @@
+m=1.000 eps=4.441e-16 l2=2.19e-16 mu1=1.00000 mu2=0.66667 r_e=1.0000 R=1.0000 Z=1.0000 varrho[min,max]=[1,1] argmax_a=0.122 |c|=0.000 rho(.05,.3,.6,.9,1.2,1.5)=1.0000,1.0000,1.0000,1.0000,1.0000,1.0000
+m=1.025 eps=5.332e-03 l2=1.28e-03 mu1=1.02500 mu2=0.67024 r_e=1.0586 R=1.0000 Z=1.0000 varrho[min,max]=[0.247,3.33] argmax_a=1.571 |c|=0.544 rho(.05,.3,.6,.9,1.2,1.5)=1.0009,1.0198,1.0177,1.0075,0.9978,0.9968
+m=1.050 eps=1.052e-02 l2=2.88e-03 mu1=1.05000 mu2=0.67373 r_e=1.1170 R=1.0000 Z=1.0000 varrho[min,max]=[0.145,5.48] argmax_a=1.571 |c|=0.902 rho(.05,.3,.6,.9,1.2,1.5)=1.0010,1.0327,1.0368,1.0151,0.9936,0.9944
+m=1.075 eps=1.532e-02 l2=4.56e-03 mu1=1.07500 mu2=0.67699 r_e=1.1758 R=1.0000 Z=1.0000 varrho[min,max]=[0.079,7.79] argmax_a=1.571 |c|=1.233 rho(.05,.3,.6,.9,1.2,1.5)=1.0011,1.0390,1.0576,1.0230,0.9867,0.9921
+m=1.100 eps=1.955e-02 l2=6.25e-03 mu1=1.10001 mu2=0.67987 r_e=1.2359 R=1.0000 Z=1.0000 varrho[min,max]=[0.0377,11.2] argmax_a=1.571 |c|=1.611 rho(.05,.3,.6,.9,1.2,1.5)=1.0011,1.0418,1.0804,1.0317,0.9795,0.9895
+/workspace/targets/busemann-petty-5-8/code_C/bp6conv.py:83: RuntimeWarning: divide by zero encountered in divide
+  al = al - F / dF
+m=1.125 eps=2.277e-02 l2=8.15e-03 mu1=1.12501 mu2=0.68208 r_e=1.2988 R=1.0000 Z=1.0000 varrho[min,max]=[0.0194,15.5] argmax_a=1.571 |c|=2.039 rho(.05,.3,.6,.9,1.2,1.5)=1.0012,1.0433,1.1065,1.0389,0.9724,0.9871
+m=1.150 eps=2.973e-02 l2=1.14e-02 mu1=1.15000 mu2=0.68392 r_e=1.3630 R=1.0001 Z=1.0000 varrho[min,max]=[0.00912,20.5] argmax_a=1.272 |c|=2.570 rho(.05,.3,.6,.9,1.2,1.5)=1.0012,1.0442,1.1390,1.0324,0.9661,0.9848
+/workspace/targets/busemann-petty-5-8/code_C/bp6conv.py:82: RuntimeWarning: overflow encountered in multiply
+  dF = np.where(use_w, (Ypx * r2 - Yx * dot) / (r2 * r), (Ppy * r2 - Yy * dot) / (r2 * r))
+/workspace/targets/busemann-petty-5-8/code_C/bp6conv.py:82: RuntimeWarning: invalid value encountered in subtract
+  dF = np.where(use_w, (Ypx * r2 - Yx * dot) / (r2 * r), (Ppy * r2 - Yy * dot) / (r2 * r))
+/workspace/targets/busemann-petty-5-8/code_C/bp6conv.py:82: RuntimeWarning: invalid value encountered in divide
+  dF = np.where(use_w, (Ypx * r2 - Yx * dot) / (r2 * r), (Ppy * r2 - Yy * dot) / (r2 * r))
+/workspace/targets/busemann-petty-5-8/code_C/bp6conv.py:91: RuntimeWarning: overflow encountered in power
+  return (Yx * Yx + Yy * Yy) ** ((self.n - 1) / 2)
+/workspace/targets/busemann-petty-5-8/code_C/bp6conv.py:110: RuntimeWarning: overflow encountered in scalar power
+  return np.log(h * A / (self.beta * Z * R ** (self.n - 1))), R, Z
+/workspace/targets/busemann-petty-5-8/code_C/bp6conv.py:110: RuntimeWarning: invalid value encountered in divide
+  return np.log(h * A / (self.beta * Z * R ** (self.n - 1))), R, Z
+m=1.175 eps=3.508e-02 l2=1.96e-02 mu1=1.17493 mu2=0.69120 r_e=1.3997 R=1.0002 Z=1.0001 varrho[min,max]=[9.02e-05,33.3] argmax_a=1.571 |c|=4.657 rho(.05,.3,.6,.9,1.2,1.5)=1.0013,1.0453,1.1623,1.0335,0.9649,0.9836
+/workspace/targets/busemann-petty-5-8/code_C/bp6conv.py:44: RuntimeWarning: overflow encountered in exp
+  vr = np.exp(C.chebval(self.tdct, c))
+/workspace/targets/busemann-petty-5-8/code_C/bp6conv.py:45: RuntimeWarning: invalid value encountered in matmul
+  a = (2.0 / self.ndct) * (self.Tmat @ vr)
+m=1.200 eps=5.593e-02 l2=3.55e-02 mu1=1.19986 mu2=0.70482 r_e=1.4047 R=1.0005 Z=1.0003 varrho[min,max]=[2.77e-05,36.8] argmax_a=1.005 |c|=5.116 rho(.05,.3,.6,.9,1.2,1.5)=1.0015,1.0457,1.1719,1.0398,0.9680,0.9844
+/workspace/targets/busemann-petty-5-8/code_C/bp6conv.py:83: RuntimeWarning: overflow encountered in divide
+  al = al - F / dF
+/workspace/targets/busemann-petty-5-8/code_C/bp6conv.py:110: RuntimeWarning: overflow encountered in scalar multiply
+  return np.log(h * A / (self.beta * Z * R ** (self.n - 1))), R, Z
+m=1.225 eps=8.079e-02 l2=5.28e-02 mu1=1.22479 mu2=0.71895 r_e=1.4071 R=1.0008 Z=1.0005 varrho[min,max]=[1.62e-05,38.4] argmax_a=1.023 |c|=5.341 rho(.05,.3,.6,.9,1.2,1.5)=1.0017,1.0459,1.1800,1.0465,0.9714,0.9853
+/workspace/targets/busemann-petty-5-8/code_C/bp6conv.py:70: RuntimeWarning: overflow encountered in square
+  zg = Yy / np.sqrt(Yx ** 2 + Yy ** 2)
+/workspace/targets/busemann-petty-5-8/code_C/bp6conv.py:78: RuntimeWarning: overflow encountered in multiply
+  r2 = Yx * Yx + Yy * Yy
+/workspace/targets/busemann-petty-5-8/code_C/bp6conv.py:82: RuntimeWarning: invalid value encountered in multiply
+  dF = np.where(use_w, (Ypx * r2 - Yx * dot) / (r2 * r), (Ppy * r2 - Yy * dot) / (r2 * r))

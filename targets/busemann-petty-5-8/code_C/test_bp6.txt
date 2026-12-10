@@ -1,0 +1,16 @@
+n=4: ball residual max = 2.22e-16
+n=6: ball residual max = 1.67e-15
+n=8: ball residual max = 3.33e-16
+n=6 ellipsoid R=1.0 Z=0.4: max |H/H_ell - 1| = 4.88e-15
+n=6 ellipsoid R=1.0 Z=2.5: max |H/H_ell - 1| = 4.22e-15
+n=6 ellipsoid R=0.7 Z=1.3: max |H/H_ell - 1| = 3.33e-15
+n=8 ellipsoid R=1.0 Z=0.4: max |H/H_ell - 1| = 7.77e-15
+n=8 ellipsoid R=1.0 Z=2.5: max |H/H_ell - 1| = 3.77e-15
+n=8 ellipsoid R=0.7 Z=1.3: max |H/H_ell - 1| = 2.89e-15
+Jacobian: max |J_cs - J_fd| = 4.99e-10 (|J| max 2.83e+00)
+m=8: singular values of J at the ball: max 1.242e+01, min 8.761e-02
+m=16: singular values of J at the ball: max 1.596e+01, min 3.322e-02
+m=24: singular values of J at the ball: max 1.884e+01, min 1.855e-02
+degree 4 harmonic: multiplier 1+5*lambda = 1.428571; residual of lin = -mult*f mod span(1,cos^2): 1.17e-13
+degree 6 harmonic: multiplier 1+5*lambda = 0.761905; residual of lin = -mult*f mod span(1,cos^2): 3.27e-13
+degree 8 harmonic: multiplier 1+5*lambda = 1.151515; residual of lin = -mult*f mod span(1,cos^2): 7.67e-13

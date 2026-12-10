@@ -1,0 +1,40 @@
+m=1.000 eps=5.551e-16 l2=3.16e-16 mu1=1.00000 mu2=0.66667 r_e=1.0000 R=1.0000 Z=1.0000 varrho[min,max]=[1,1] argmax_a=0.084 |c|=0.000 rho(.05,.3,.6,.9,1.2,1.5)=1.0000,1.0000,1.0000,1.0000,1.0000,1.0000
+m=1.025 eps=5.450e-03 l2=1.49e-03 mu1=1.02500 mu2=0.67032 r_e=1.0583 R=1.0000 Z=1.0000 varrho[min,max]=[0.381,2.22] argmax_a=1.571 |c|=0.439 rho(.05,.3,.6,.9,1.2,1.5)=1.0007,1.0175,1.0185,1.0081,0.9970,0.9975
+m=1.050 eps=1.070e-02 l2=3.32e-03 mu1=1.05000 mu2=0.67385 r_e=1.1164 R=1.0000 Z=1.0000 varrho[min,max]=[0.232,3.44] argmax_a=1.571 |c|=0.749 rho(.05,.3,.6,.9,1.2,1.5)=1.0009,1.0283,1.0392,1.0165,0.9909,0.9955
+m=1.075 eps=1.534e-02 l2=4.84e-03 mu1=1.07500 mu2=0.67699 r_e=1.1758 R=1.0000 Z=1.0000 varrho[min,max]=[0.115,5.7] argmax_a=1.571 |c|=1.194 rho(.05,.3,.6,.9,1.2,1.5)=1.0010,1.0367,1.0591,1.0238,0.9853,0.9926
+m=1.100 eps=1.946e-02 l2=6.71e-03 mu1=1.10000 mu2=0.67980 r_e=1.2363 R=1.0000 Z=1.0000 varrho[min,max]=[0.0771,7.66] argmax_a=1.571 |c|=1.560 rho(.05,.3,.6,.9,1.2,1.5)=1.0011,1.0396,1.0823,1.0328,0.9786,0.9901
+m=1.125 eps=2.269e-02 l2=8.58e-03 mu1=1.12501 mu2=0.68197 r_e=1.2993 R=1.0000 Z=1.0000 varrho[min,max]=[0.0123,11.2] argmax_a=1.278 |c|=2.307 rho(.05,.3,.6,.9,1.2,1.5)=1.0011,1.0420,1.1078,1.0364,0.9723,0.9871
+m=1.150 eps=2.831e-02 l2=1.21e-02 mu1=1.15000 mu2=0.68441 r_e=1.3606 R=1.0001 Z=1.0000 varrho[min,max]=[0.000197,15.5] argmax_a=1.270 |c|=3.768 rho(.05,.3,.6,.9,1.2,1.5)=1.0012,1.0434,1.1395,1.0321,0.9667,0.9848
+m=1.175 eps=3.718e-02 l2=2.15e-02 mu1=1.17498 mu2=0.69251 r_e=1.3934 R=1.0002 Z=1.0001 varrho[min,max]=[2.87e-08,23.8] argmax_a=1.571 |c|=7.332 rho(.05,.3,.6,.9,1.2,1.5)=1.0013,1.0447,1.1617,1.0341,0.9659,0.9840
+m=1.200 eps=5.797e-02 l2=3.81e-02 mu1=1.19987 mu2=0.70590 r_e=1.3996 R=1.0004 Z=1.0002 varrho[min,max]=[9.4e-08,26] argmax_a=0.988 |c|=7.285 rho(.05,.3,.6,.9,1.2,1.5)=1.0014,1.0450,1.1730,1.0401,0.9689,0.9847
+m=1.225 eps=8.325e-02 l2=5.60e-02 mu1=1.22483 mu2=0.72005 r_e=1.4021 R=1.0006 Z=1.0003 varrho[min,max]=[6.27e-07,28.2] argmax_a=1.029 |c|=7.173 rho(.05,.3,.6,.9,1.2,1.5)=1.0015,1.0453,1.1816,1.0467,0.9724,0.9856
+/workspace/targets/busemann-petty-5-8/code_C/bp6conv.py:83: RuntimeWarning: divide by zero encountered in divide
+  al = al - F / dF
+m=1.250 eps=1.095e-01 l2=7.40e-02 mu1=1.24980 mu2=0.73456 r_e=1.4029 R=1.0008 Z=1.0004 varrho[min,max]=[3.4e-06,30.2] argmax_a=1.039 |c|=7.263 rho(.05,.3,.6,.9,1.2,1.5)=1.0017,1.0455,1.1872,1.0535,0.9759,0.9865
+/workspace/targets/busemann-petty-5-8/code_C/bp6conv.py:91: RuntimeWarning: overflow encountered in power
+  return (Yx * Yx + Yy * Yy) ** ((self.n - 1) / 2)
+/workspace/targets/busemann-petty-5-8/code_C/bp6conv.py:110: RuntimeWarning: overflow encountered in scalar power
+  return np.log(h * A / (self.beta * Z * R ** (self.n - 1))), R, Z
+/workspace/targets/busemann-petty-5-8/code_C/bp6conv.py:110: RuntimeWarning: invalid value encountered in divide
+  return np.log(h * A / (self.beta * Z * R ** (self.n - 1))), R, Z
+m=1.275 eps=1.344e-01 l2=9.19e-02 mu1=1.27472 mu2=0.74964 r_e=1.4009 R=1.0010 Z=1.0006 varrho[min,max]=[1.2e-06,31.7] argmax_a=1.049 |c|=7.646 rho(.05,.3,.6,.9,1.2,1.5)=1.0018,1.0457,1.1913,1.0610,0.9798,0.9875
+m=1.300 eps=1.597e-01 l2=1.10e-01 mu1=1.29969 mu2=0.76433 r_e=1.4009 R=1.0012 Z=1.0007 varrho[min,max]=[4.53e-07,33.4] argmax_a=1.052 |c|=7.796 rho(.05,.3,.6,.9,1.2,1.5)=1.0019,1.0459,1.1966,1.0676,0.9834,0.9884
+/workspace/targets/busemann-petty-5-8/code_C/bp6conv.py:82: RuntimeWarning: overflow encountered in multiply
+  dF = np.where(use_w, (Ypx * r2 - Yx * dot) / (r2 * r), (Ppy * r2 - Yy * dot) / (r2 * r))
+/workspace/targets/busemann-petty-5-8/code_C/bp6conv.py:82: RuntimeWarning: invalid value encountered in subtract
+  dF = np.where(use_w, (Ypx * r2 - Yx * dot) / (r2 * r), (Ppy * r2 - Yy * dot) / (r2 * r))
+/workspace/targets/busemann-petty-5-8/code_C/bp6conv.py:82: RuntimeWarning: invalid value encountered in divide
+  dF = np.where(use_w, (Ypx * r2 - Yx * dot) / (r2 * r), (Ppy * r2 - Yy * dot) / (r2 * r))
+m=1.325 eps=1.843e-01 l2=1.27e-01 mu1=1.32464 mu2=0.77889 r_e=1.4014 R=1.0014 Z=1.0008 varrho[min,max]=[1.55e-07,35.4] argmax_a=1.060 |c|=8.662 rho(.05,.3,.6,.9,1.2,1.5)=1.0020,1.0461,1.2014,1.0744,0.9867,0.9892
+/workspace/targets/busemann-petty-5-8/code_C/bp6conv.py:70: RuntimeWarning: overflow encountered in square
+  zg = Yy / np.sqrt(Yx ** 2 + Yy ** 2)
+/workspace/targets/busemann-petty-5-8/code_C/bp6conv.py:78: RuntimeWarning: overflow encountered in multiply
+  r2 = Yx * Yx + Yy * Yy
+/workspace/targets/busemann-petty-5-8/code_C/bp6conv.py:82: RuntimeWarning: invalid value encountered in multiply
+  dF = np.where(use_w, (Ypx * r2 - Yx * dot) / (r2 * r), (Ppy * r2 - Yy * dot) / (r2 * r))
+m=1.350 eps=2.091e-01 l2=1.45e-01 mu1=1.34961 mu2=0.79437 r_e=1.3979 R=1.0016 Z=1.0009 varrho[min,max]=[9.25e-08,36.3] argmax_a=1.066 |c|=8.874 rho(.05,.3,.6,.9,1.2,1.5)=1.0022,1.0463,1.2030,1.0817,0.9906,0.9902
+/workspace/targets/busemann-petty-5-8/code_C/bp6conv.py:44: RuntimeWarning: overflow encountered in exp
+  vr = np.exp(C.chebval(self.tdct, c))
+/workspace/targets/busemann-petty-5-8/code_C/bp6conv.py:45: RuntimeWarning: invalid value encountered in matmul
+  a = (2.0 / self.ndct) * (self.Tmat @ vr)
+m=1.375 eps=2.337e-01 l2=1.62e-01 mu1=1.37455 mu2=0.80943 r_e=1.3964 R=1.0018 Z=1.0011 varrho[min,max]=[7.57e-08,37.1] argmax_a=1.068 |c|=9.069 rho(.05,.3,.6,.9,1.2,1.5)=1.0023,1.0465,1.2035,1.0886,0.9941,0.9910

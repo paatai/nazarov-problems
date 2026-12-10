@@ -104,3 +104,18 @@ k ≤ 60 (n ≤ 122); the blind reconstruction for k ≤ 64 (n ≤ 130). Under t
 Further note (00:51 PT, after paper audit 2 of Paper 95 version 2): Alfonseca–Kim 2015, Lemma 5.2, states only that the radial function of IK is C² on (0, π);
 the second derivative at the equator is computed in its proof, and only for odd n. The label KNOWN IN SUBSTANCE for the equatorial formula (n ≥ 5) stands, since
 the computation carries over to even n; the paper states it as "in substance in [AK15, proof of Lemma 5.2]".
+
+## Third pass (constructor C, finished 2026-12-10 01:39 PT; `constructor_C.md`, 414 lines) — UNAUDITED
+Target: Lemma M₆ (ℝ⁶ connection problem). Claims: **Lemma 1.1 (crossing lemma)**: for planar convex bodies M, N with 0 in both interiors, h_M − h_N and ρ_M − ρ_N have
+the same number of cyclic sign changes (Step 1 via conv(M ∪ N) and monotone normals; Step 2 by polarity); Lemma 1.2 (quadrant version for doubly symmetric M vs the
+unit disc); Lemma 2.1 ((BP5) for even n = 2k+2, R = Z = 1, in the form J_k(s) = β_k s^(2k−1)(u(s) − 1), J_j = ∫₀^s (g − 1)(s² − z²)^(j−1) dz, dJ_j/d(s²) = (j−1)J_(j−1));
+Lemma 2.2 (Rolle step); **Theorem C1**: in every even n ≥ 4 a (BP5) body of revolution with R = Z = 1 and finitely many sign changes of ρ − 1 on (0, π/2) is the ball
+(no smoothness); **Corollary 4.1** (unnormalized: finitely many crossings with E_(R,Z) ⟹ K = E_(R,Z)); **Corollary 4.2** (real-analytic meridians (support or radial
+function) ⟹ ellipsoid, every even n — makes constructor B's T4.1(c) unconditional and reproves Paper 95 Thm C(d) for n = 4); Cor. 4.3 (M₆ under finiteness);
+Props 4.4–4.5 (a counterexample to M₆ must oscillate at interior points, tangent to order k); odd n [failed]; numerics: only ellipsoids found (continuation in μ₁,
+deflated starts; defect ≈ 0.21–0.24|m − 1| when μ₁ = m is forced). Missing: Lemma N₆ (no interior accumulation of sign changes).
+
+## Launched (2026-12-10 01:41 PT)
+- Hostile audit C (bc-20da351d…) → `audit_hostile_C.md` (code in `code_hostile_C/`).
+- Blind reconstruction C, level 1 (`blind_statements_C.md`: R1 crossing lemma, R2 quadrant version, R3 Theorem C1, R4 analytic ⟹ ellipsoid, R5 optional structure at
+  an accumulation point; bc-fb450238…) → `blind_reconstruction_C.md` (code in `code_blind_C/`).
