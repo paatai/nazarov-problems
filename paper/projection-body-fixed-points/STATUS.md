@@ -11,7 +11,7 @@ required fix as exact string replacements (each Old string occurred once) and th
 - audit 2 F4 (proof of Lemma 4.35): one-pass marker \onepass added;
 - audit 2 F5 (credits ×2, proof of Lemma 4.30): 'blind reconstruction / hostile audit of the fifth write-up' instead of 'second …';
 - optional (audit 1 S1 = audit 2 S2, Proposition 4.18): '$5n-3$ equations, polynomial after multiplication by powers of $A_0$ and $A_l$, in the …';
-- optional (audit 1 S2, Remark 4.33(b)): 'a certificate with fewer multiplier terms' instead of 'a smaller certificate';
+- optional (audit 1 S2, Remark 4.34(b)): 'a certificate with fewer multiplier terms' instead of 'a smaller certificate';
 - optional (audit 2 S5, introduction): 'Pólya's theorem on positive forms [Pol28], Handelman's theorem [Han88] and Stengle's Positivstellensatz [Ste74]'.
 Not applied (optional): audit 2 S1, S3, S4 and the rest of the optional suggestions. [CFLXX26] DOI kept (…435, the version DOI; both auditors agree).
 `main.tex` md5 `28b91cb2a5aebe3754bcf66411d88e6a`; `main.pdf` md5 `4c2dce5598d5d70d3ea793fcdf4c75f0`, **36 pages**; four pdflatex passes in the fresh

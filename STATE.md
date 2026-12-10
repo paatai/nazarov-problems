@@ -868,6 +868,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper v3 audit 2 (02:33 PT): PASS WITH FIXES (no math error; own verifier from the typeset equations confirms all eight certificates; five planted errors
   each break the (𝒫₄) certificate); five fixes (F1 = audit 1's F1; scope of Theorem B under (P2); 'comparable widths'; † on Lemma 4.35; pass names).
   Revision 1 applied by the coordinator (02:35 PT; 8 required + 3 optional replacements; 36 pp.; md5 28b91cb2… / 4c2dce55…; clean build); confirmations requested.
+  Audit 2 confirmation of revision 1 (02:38 PT): PASS (the 11 replacements replayed on f804f3f2… reproduce the new main.tex byte for byte; clean 36-page build). Awaiting audit 1's.
   Paper 94 v2 written (19:39 PT, bc-7935f777…): 28 pp. (from 15); main.tex md5 aec7a784…, main.pdf 271f9130…; coordinator rebuild clean; (C_n) excluded (Thm 4.10),
   new §6 zonoids of revolution (scalar equation, regularity, near-ball, monotone, polynomial, jets, Jensen = Thm G), corrected numerics + S₄; ‡ items (β > 0 in Prop. 4.13,
   BM completion Rem. 6.14, S₄ integrals) and locators flagged. Source + STATUS + code committed (PDF held back); two v2 paper audits launched:

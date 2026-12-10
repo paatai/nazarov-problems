@@ -515,3 +515,37 @@ Run each script from `code_audit2_v3/`. The first three need only the standard l
 Final check (2026-12-10, 10:31 UTC): `main.tex` `f804f3f2cd465364d351f963f1387b32`, working-tree `main.pdf`
 `93b62e6568aa1ff029f02ced93a3c454`, committed `main.pdf` `95bab6a5698412a8788ecbd8e75bf81e`, `STATUS.md`
 `e7ce7a8687c1a45cd0432a1149f15d9b` — all unchanged; no tracked file was modified by this audit.
+
+## Confirmation of revision 1
+
+**PASS** (2026-12-10, 10:40 UTC).
+
+- **Files checked.** Revised `main.tex` md5 `28b91cb2a5aebe3754bcf66411d88e6a` (1385 lines), identical to the file in commit
+  `86a4355e`. Working-tree `main.pdf` md5 `4c2dce5598d5d70d3ea793fcdf4c75f0` (36 pages). The audited file
+  `f804f3f2cd465364d351f963f1387b32` (commit `19ca333b`) was taken from git.
+- **(a) My required fixes are in place.**
+  - F1 is present in the merged wording "So, to leading order, there are no positive solutions near the cube, and". This has the
+    same content as mine.
+  - F2, F3, F4 and the three F5 replacements are character for character as I specified.
+- **(c) Nothing else changed.** The diff touches lines 136, 208, 671, 773, 789, 820, 832 and 1283. I applied the 11 replacements as
+  exact string substitutions to the audited file; each Old string occurred there exactly once. The result equals the revised
+  `main.tex` byte for byte (same md5).
+- **(b) The other replacements are correct.**
+  - §9 (line 1283): "For version 2, every script added in that version was rerun" removes the clash with the version-3 rerun
+    paragraph. The rest of that paragraph, including "described below", stays accurate.
+  - Proposition 4.18 (line 671): with σ = c/(4A), the line equations and (D₀), (D_l) become polynomial after multiplying by A₀, A_l
+    or their squares. The atom equations are already polynomial.
+  - Remark 4.34(b) (line 820): the slice certificate has 1731 multiplier terms against 2463, but a larger Q (2829 against 2229
+    monomials). So "fewer multiplier terms" is the right description.
+  - Line 136: Pólya [Pól28], Handelman [Han88] and Stengle's Positivstellensatz [Ste74] are each attributed correctly.
+  - No new error: theorem numbering is unchanged (for example Proposition 4.18, Remark 4.29, Theorem 4.33, Remark 4.34,
+    Lemma 4.35). The marker renders as (†) before the end-of-proof box.
+- **(d) Fresh build** in `/tmp`, four passes, all with exit code 0:
+  - 36 pages; no errors, no warnings, no overfull boxes, no undefined or multiply defined references, no "??" in the text.
+  - The only log line containing "warning" is a package's own description line, which the audited build also had.
+  - Two cosmetic underfull `\vbox` remain, on pages 5 and 6 (before: three).
+  - The extracted text equals that of the working-tree `main.pdf`. PDF Author is "Curated by Paata Ivanisvili"; creator and
+    producer are empty.
+- **For the coordinator.** `STATUS.md` (revision-1 section, line 14) calls the changed remark "Remark 4.33(b)". In the paper it is
+  Remark 4.34(b); Theorem 4.33 is the type-(𝒫₄) theorem. This is a record typo only, and the paper is correct.
+- No git writes; only this section was added to this report.
