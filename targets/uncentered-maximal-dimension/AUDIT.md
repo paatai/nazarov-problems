@@ -171,3 +171,12 @@ cube in cube); **Theorem F2 (gain from an outside-mass bound): if Out_λ ≤ ω|
 for balls and cross-polytopes: inf_n ε*(n,p,λ) > 0 for every λ ∈ (0,1] and p > 1** — Theorem F2 for n ≥ n₀(p,λ), IJN's Theorem 1 for n < n₀); cubes: Lemmas F5, F6,
 Proposition F7 (two-level absorption at a fixed ratio is false). Open: cubes for fixed λ < 1 and p ≥ p_F(λ) (missing lemma ML_p). [numerical] Monte Carlo of Out_λ/|U|.
 Hostile audit F (bc-9c80d777…) and blind reconstruction F (bc-f32bf4cf…; level 1, `blind_statements_F.md`: R1–R5; isolated packet /tmp/n029_blindF) launched (13:29 PT).
+
+## Hostile audit F (bc-9c80d777…, `audit_hostile_F.md`, md5 1552366ec68cbe81e33c87c0de266d45), finished 2026-12-10 14:05 PT — recorded by the coordinator
+**No fatal or serious error.** Lemma F1b VALID WITH FIXES (the inequality is correct and sharp for every μ; the attainment example fails for λ < ¼ — use [β−2ℓ, β]);
+everything else VALID: F1a, F1c–F1f, **Theorem F1**, **Corollary F1 ((OM_C) with C = 3)**, F3, F2a, **Theorem F2**, **Corollary F2′**, **Theorem F4 (no decay in n for balls and
+cross-polytopes, every λ ∈ (0,1], p > 1)**, F5–F7, (ML_p), the ledger. IJN's Theorem 1 holds for every symmetric convex body, every n, λ ∈ (0,1], p (its constant is not
+explicit for λ < 1; its proof has a misprint and a measurability gap, both routine). Fixes (minor): F1b example; F4 Remark (2) — F4 is quantitative only for n ≥ n₀;
+cosmetic (F5: E_t = Q; §0: (λ_p, 1]; F1a: (0, R]; §5.2 wording, define m(t)). Most dangerous step: the chain of Theorem F1 (rays → lines, b_θ = β_k − s → the 1D lemma →
+Rademacher, h_K(−∇δ) ≤ 1 → caps; the factor 1 − λⁿ cancels exactly in Corollary F1(a)); numerically F1a(iii) is within a few percent of the true outside mass; every
+link checks. Novelty: Theorem F1/Corollary F1 (C = 3), Theorem F4, Corollary F2′ NEW AS FAR AS WE CAN TELL (works citing IJN, arXiv, web). Awaiting blind F.

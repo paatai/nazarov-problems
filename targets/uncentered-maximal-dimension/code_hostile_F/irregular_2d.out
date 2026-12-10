@@ -1,0 +1,254 @@
+ratios are Out/|U|; chain: Out <= (1-l^2)E[1_E] <= F1-line <= F1-grad <= (1-l^2)*2*tau <= (1-l)(1+2l)
+square    square             lam=0.25  Out=0.5821  F1a=0.6915  F1c=1.8741  grad=1.8749  tau=1.9200  CorF1=1.0000  Out/(1-l)=0.776
+square    square             lam=0.50  Out=0.3271  F1a=0.4060  F1c=0.7496  grad=0.7500  tau=0.7680  CorF1=1.0000  Out/(1-l)=0.654
+square    square             lam=0.75  Out=0.1401  F1a=0.1673  F1c=0.3281  grad=0.3287  tau=0.3353  CorF1=0.6250  Out/(1-l)=0.560
+square    square             lam=0.90  Out=0.0531  F1a=0.0572  F1c=0.1135  grad=0.1149  tau=0.1199  CorF1=0.2800  Out/(1-l)=0.531
+square    square             lam=0.97  Out=0.0157  F1a=0.0157  F1c=0.0313  grad=0.0313  tau=0.0330  CorF1=0.0882  Out/(1-l)=0.522
+square    L-shape            lam=0.25  Out=0.5220  F1a=0.6641  F1c=1.8875  grad=1.8755  tau=1.9200  CorF1=1.0000  Out/(1-l)=0.696
+square    L-shape            lam=0.50  Out=0.2875  F1a=0.3642  F1c=0.7550  grad=0.7502  tau=0.7680  CorF1=1.0000  Out/(1-l)=0.575
+square    L-shape            lam=0.75  Out=0.1258  F1a=0.1507  F1c=0.3292  grad=0.3286  tau=0.3353  CorF1=0.6250  Out/(1-l)=0.503
+square    L-shape            lam=0.90  Out=0.0477  F1a=0.0520  F1c=0.1149  grad=0.1147  tau=0.1199  CorF1=0.2800  Out/(1-l)=0.477
+square    L-shape            lam=0.97  Out=0.0136  F1a=0.0144  F1c=0.0315  grad=0.0313  tau=0.0330  CorF1=0.0882  Out/(1-l)=0.454
+square    5-star             lam=0.25  Out=0.3994  F1a=0.5482  F1c=1.8743  grad=1.8713  tau=1.9200  CorF1=1.0000  Out/(1-l)=0.533
+square    5-star             lam=0.50  Out=0.1737  F1a=0.2609  F1c=0.7497  grad=0.7485  tau=0.7680  CorF1=1.0000  Out/(1-l)=0.347
+square    5-star             lam=0.75  Out=0.0486  F1a=0.0766  F1c=0.2803  grad=0.2795  tau=0.3353  CorF1=0.6250  Out/(1-l)=0.195
+square    5-star             lam=0.90  Out=0.0092  F1a=0.0165  F1c=0.0685  grad=0.0688  tau=0.1199  CorF1=0.2800  Out/(1-l)=0.092
+square    5-star             lam=0.97  Out=0.0011  F1a=0.0019  F1c=0.0130  grad=0.0131  tau=0.0330  CorF1=0.0882  Out/(1-l)=0.038
+square    12-star            lam=0.25  Out=0.4880  F1a=0.6304  F1c=1.8635  grad=1.8757  tau=1.9200  CorF1=1.0000  Out/(1-l)=0.651
+square    12-star            lam=0.50  Out=0.1989  F1a=0.3131  F1c=0.7454  grad=0.7503  tau=0.7680  CorF1=1.0000  Out/(1-l)=0.398
+square    12-star            lam=0.75  Out=0.0433  F1a=0.0780  F1c=0.2959  grad=0.2995  tau=0.3353  CorF1=0.6250  Out/(1-l)=0.173
+square    12-star            lam=0.90  Out=0.0071  F1a=0.0132  F1c=0.0735  grad=0.0744  tau=0.1199  CorF1=0.2800  Out/(1-l)=0.071
+square    12-star            lam=0.97  Out=0.0007  F1a=0.0013  F1c=0.0126  grad=0.0130  tau=0.0330  CorF1=0.0882  Out/(1-l)=0.022
+square    comb               lam=0.25  Out=0.4771  F1a=0.6129  F1c=1.8818  grad=1.8750  tau=1.9200  CorF1=1.0000  Out/(1-l)=0.636
+square    comb               lam=0.50  Out=0.2825  F1a=0.3493  F1c=0.7527  grad=0.7500  tau=0.7680  CorF1=1.0000  Out/(1-l)=0.565
+square    comb               lam=0.75  Out=0.1257  F1a=0.1482  F1c=0.3275  grad=0.3310  tau=0.3353  CorF1=0.6250  Out/(1-l)=0.503
+square    comb               lam=0.90  Out=0.0492  F1a=0.0525  F1c=0.1147  grad=0.1170  tau=0.1199  CorF1=0.2800  Out/(1-l)=0.492
+square    comb               lam=0.97  Out=0.0136  F1a=0.0147  F1c=0.0314  grad=0.0320  tau=0.0330  CorF1=0.0882  Out/(1-l)=0.452
+square    square-with-holes  lam=0.25  Out=0.3603  F1a=0.5666  F1c=1.8775  grad=1.8757  tau=1.9200  CorF1=1.0000  Out/(1-l)=0.480
+square    square-with-holes  lam=0.50  Out=0.1978  F1a=0.2865  F1c=0.7510  grad=0.7503  tau=0.7680  CorF1=1.0000  Out/(1-l)=0.396
+square    square-with-holes  lam=0.75  Out=0.0876  F1a=0.1096  F1c=0.3155  grad=0.3171  tau=0.3353  CorF1=0.6250  Out/(1-l)=0.350
+square    square-with-holes  lam=0.90  Out=0.0303  F1a=0.0344  F1c=0.1028  grad=0.1046  tau=0.1199  CorF1=0.2800  Out/(1-l)=0.303
+square    square-with-holes  lam=0.97  Out=0.0084  F1a=0.0088  F1c=0.0269  grad=0.0272  tau=0.0330  CorF1=0.0882  Out/(1-l)=0.280
+square    thin-frame         lam=0.25  Out=0.5115  F1a=0.6164  F1c=1.8785  grad=1.8747  tau=1.9200  CorF1=1.0000  Out/(1-l)=0.682
+square    thin-frame         lam=0.50  Out=0.2963  F1a=0.3585  F1c=0.7514  grad=0.7499  tau=0.7680  CorF1=1.0000  Out/(1-l)=0.593
+square    thin-frame         lam=0.75  Out=0.1348  F1a=0.1523  F1c=0.3305  grad=0.3287  tau=0.3353  CorF1=0.6250  Out/(1-l)=0.539
+square    thin-frame         lam=0.90  Out=0.0497  F1a=0.0541  F1c=0.1141  grad=0.1149  tau=0.1199  CorF1=0.2800  Out/(1-l)=0.497
+square    thin-frame         lam=0.97  Out=0.0157  F1a=0.0152  F1c=0.0313  grad=0.0313  tau=0.0330  CorF1=0.0882  Out/(1-l)=0.522
+square    random-polygon     lam=0.25  Out=0.4091  F1a=0.5933  F1c=1.8801  grad=1.8743  tau=1.9200  CorF1=1.0000  Out/(1-l)=0.545
+square    random-polygon     lam=0.50  Out=0.1796  F1a=0.2888  F1c=0.7520  grad=0.7497  tau=0.7680  CorF1=1.0000  Out/(1-l)=0.359
+square    random-polygon     lam=0.75  Out=0.0480  F1a=0.0855  F1c=0.2939  grad=0.2947  tau=0.3353  CorF1=0.6250  Out/(1-l)=0.192
+square    random-polygon     lam=0.90  Out=0.0091  F1a=0.0165  F1c=0.0773  grad=0.0775  tau=0.1199  CorF1=0.2800  Out/(1-l)=0.091
+square    random-polygon     lam=0.97  Out=0.0008  F1a=0.0018  F1c=0.0140  grad=0.0140  tau=0.0330  CorF1=0.0882  Out/(1-l)=0.027
+square    needle             lam=0.25  Out=0.5240  F1a=0.6248  F1c=1.8682  grad=1.8747  tau=1.9200  CorF1=1.0000  Out/(1-l)=0.699
+square    needle             lam=0.50  Out=0.2972  F1a=0.3635  F1c=0.7473  grad=0.7499  tau=0.7680  CorF1=1.0000  Out/(1-l)=0.594
+square    needle             lam=0.75  Out=0.1343  F1a=0.1551  F1c=0.3272  grad=0.3243  tau=0.3353  CorF1=0.6250  Out/(1-l)=0.537
+square    needle             lam=0.90  Out=0.0494  F1a=0.0549  F1c=0.1142  grad=0.1110  tau=0.1199  CorF1=0.2800  Out/(1-l)=0.494
+square    needle             lam=0.97  Out=0.0148  F1a=0.0155  F1c=0.0314  grad=0.0302  tau=0.0330  CorF1=0.0882  Out/(1-l)=0.492
+diamond   square             lam=0.25  Out=0.4483  F1a=0.5978  F1c=1.8652  grad=1.8752  tau=1.9294  CorF1=1.0000  Out/(1-l)=0.598
+diamond   square             lam=0.50  Out=0.1603  F1a=0.2683  F1c=0.7461  grad=0.7501  tau=0.7717  CorF1=1.0000  Out/(1-l)=0.321
+diamond   square             lam=0.75  Out=0.0326  F1a=0.0638  F1c=0.2179  grad=0.2188  tau=0.3358  CorF1=0.6250  Out/(1-l)=0.130
+diamond   square             lam=0.90  Out=0.0052  F1a=0.0099  F1c=0.0378  grad=0.0385  tau=0.1163  CorF1=0.2800  Out/(1-l)=0.052
+diamond   square             lam=0.97  Out=0.0006  F1a=0.0009  F1c=0.0036  grad=0.0036  tau=0.0319  CorF1=0.0882  Out/(1-l)=0.018
+diamond   L-shape            lam=0.25  Out=0.4066  F1a=0.5650  F1c=1.8896  grad=1.8737  tau=1.9294  CorF1=1.0000  Out/(1-l)=0.542
+diamond   L-shape            lam=0.50  Out=0.1463  F1a=0.2386  F1c=0.7559  grad=0.7495  tau=0.7717  CorF1=1.0000  Out/(1-l)=0.293
+diamond   L-shape            lam=0.75  Out=0.0321  F1a=0.0595  F1c=0.2247  grad=0.2243  tau=0.3358  CorF1=0.6250  Out/(1-l)=0.128
+diamond   L-shape            lam=0.90  Out=0.0047  F1a=0.0097  F1c=0.0421  grad=0.0426  tau=0.1163  CorF1=0.2800  Out/(1-l)=0.047
+diamond   L-shape            lam=0.97  Out=0.0005  F1a=0.0008  F1c=0.0050  grad=0.0051  tau=0.0319  CorF1=0.0882  Out/(1-l)=0.017
+diamond   5-star             lam=0.25  Out=0.4009  F1a=0.5493  F1c=1.8721  grad=1.8744  tau=1.9294  CorF1=1.0000  Out/(1-l)=0.535
+diamond   5-star             lam=0.50  Out=0.1687  F1a=0.2560  F1c=0.7488  grad=0.7497  tau=0.7717  CorF1=1.0000  Out/(1-l)=0.337
+diamond   5-star             lam=0.75  Out=0.0450  F1a=0.0758  F1c=0.2746  grad=0.2782  tau=0.3358  CorF1=0.6250  Out/(1-l)=0.180
+diamond   5-star             lam=0.90  Out=0.0074  F1a=0.0133  F1c=0.0683  grad=0.0691  tau=0.1163  CorF1=0.2800  Out/(1-l)=0.074
+diamond   5-star             lam=0.97  Out=0.0007  F1a=0.0012  F1c=0.0103  grad=0.0102  tau=0.0319  CorF1=0.0882  Out/(1-l)=0.024
+diamond   12-star            lam=0.25  Out=0.4903  F1a=0.6318  F1c=1.8769  grad=1.8755  tau=1.9294  CorF1=1.0000  Out/(1-l)=0.654
+diamond   12-star            lam=0.50  Out=0.2064  F1a=0.3182  F1c=0.7507  grad=0.7502  tau=0.7717  CorF1=1.0000  Out/(1-l)=0.413
+diamond   12-star            lam=0.75  Out=0.0554  F1a=0.0857  F1c=0.2961  grad=0.2977  tau=0.3358  CorF1=0.6250  Out/(1-l)=0.222
+diamond   12-star            lam=0.90  Out=0.0115  F1a=0.0190  F1c=0.0871  grad=0.0882  tau=0.1163  CorF1=0.2800  Out/(1-l)=0.115
+diamond   12-star            lam=0.97  Out=0.0016  F1a=0.0026  F1c=0.0203  grad=0.0207  tau=0.0319  CorF1=0.0882  Out/(1-l)=0.052
+diamond   comb               lam=0.25  Out=0.3543  F1a=0.4852  F1c=1.8647  grad=1.8758  tau=1.9294  CorF1=1.0000  Out/(1-l)=0.472
+diamond   comb               lam=0.50  Out=0.1366  F1a=0.2171  F1c=0.7459  grad=0.7503  tau=0.7717  CorF1=1.0000  Out/(1-l)=0.273
+diamond   comb               lam=0.75  Out=0.0342  F1a=0.0581  F1c=0.2212  grad=0.2249  tau=0.3358  CorF1=0.6250  Out/(1-l)=0.137
+diamond   comb               lam=0.90  Out=0.0048  F1a=0.0094  F1c=0.0412  grad=0.0421  tau=0.1163  CorF1=0.2800  Out/(1-l)=0.048
+diamond   comb               lam=0.97  Out=0.0004  F1a=0.0010  F1c=0.0049  grad=0.0050  tau=0.0319  CorF1=0.0882  Out/(1-l)=0.013
+diamond   square-with-holes  lam=0.25  Out=0.2921  F1a=0.5002  F1c=1.8832  grad=1.8750  tau=1.9294  CorF1=1.0000  Out/(1-l)=0.389
+diamond   square-with-holes  lam=0.50  Out=0.1218  F1a=0.2126  F1c=0.7533  grad=0.7500  tau=0.7717  CorF1=1.0000  Out/(1-l)=0.244
+diamond   square-with-holes  lam=0.75  Out=0.0316  F1a=0.0559  F1c=0.2478  grad=0.2463  tau=0.3358  CorF1=0.6250  Out/(1-l)=0.127
+diamond   square-with-holes  lam=0.90  Out=0.0052  F1a=0.0097  F1c=0.0557  grad=0.0551  tau=0.1163  CorF1=0.2800  Out/(1-l)=0.052
+diamond   square-with-holes  lam=0.97  Out=0.0004  F1a=0.0009  F1c=0.0095  grad=0.0091  tau=0.0319  CorF1=0.0882  Out/(1-l)=0.013
+diamond   thin-frame         lam=0.25  Out=0.3682  F1a=0.4909  F1c=1.8765  grad=1.8748  tau=1.9294  CorF1=1.0000  Out/(1-l)=0.491
+diamond   thin-frame         lam=0.50  Out=0.1420  F1a=0.2238  F1c=0.7506  grad=0.7499  tau=0.7717  CorF1=1.0000  Out/(1-l)=0.284
+diamond   thin-frame         lam=0.75  Out=0.0330  F1a=0.0583  F1c=0.2194  grad=0.2198  tau=0.3358  CorF1=0.6250  Out/(1-l)=0.132
+diamond   thin-frame         lam=0.90  Out=0.0050  F1a=0.0098  F1c=0.0385  grad=0.0392  tau=0.1163  CorF1=0.2800  Out/(1-l)=0.050
+diamond   thin-frame         lam=0.97  Out=0.0006  F1a=0.0009  F1c=0.0038  grad=0.0038  tau=0.0319  CorF1=0.0882  Out/(1-l)=0.018
+diamond   random-polygon     lam=0.25  Out=0.3787  F1a=0.5730  F1c=1.8834  grad=1.8752  tau=1.9294  CorF1=1.0000  Out/(1-l)=0.505
+diamond   random-polygon     lam=0.50  Out=0.1490  F1a=0.2562  F1c=0.7534  grad=0.7501  tau=0.7717  CorF1=1.0000  Out/(1-l)=0.298
+diamond   random-polygon     lam=0.75  Out=0.0376  F1a=0.0680  F1c=0.2653  grad=0.2634  tau=0.3358  CorF1=0.6250  Out/(1-l)=0.150
+diamond   random-polygon     lam=0.90  Out=0.0060  F1a=0.0128  F1c=0.0614  grad=0.0610  tau=0.1163  CorF1=0.2800  Out/(1-l)=0.060
+diamond   random-polygon     lam=0.97  Out=0.0008  F1a=0.0013  F1c=0.0097  grad=0.0095  tau=0.0319  CorF1=0.0882  Out/(1-l)=0.025
+diamond   needle             lam=0.25  Out=0.3746  F1a=0.4914  F1c=1.8667  grad=1.8753  tau=1.9294  CorF1=1.0000  Out/(1-l)=0.499
+diamond   needle             lam=0.50  Out=0.1459  F1a=0.2238  F1c=0.7467  grad=0.7501  tau=0.7717  CorF1=1.0000  Out/(1-l)=0.292
+diamond   needle             lam=0.75  Out=0.0324  F1a=0.0592  F1c=0.2177  grad=0.2176  tau=0.3358  CorF1=0.6250  Out/(1-l)=0.130
+diamond   needle             lam=0.90  Out=0.0054  F1a=0.0098  F1c=0.0380  grad=0.0388  tau=0.1163  CorF1=0.2800  Out/(1-l)=0.054
+diamond   needle             lam=0.97  Out=0.0006  F1a=0.0009  F1c=0.0036  grad=0.0035  tau=0.0319  CorF1=0.0882  Out/(1-l)=0.021
+hexagon   square             lam=0.25  Out=0.4999  F1a=0.6387  F1c=1.8810  grad=1.8748  tau=1.9538  CorF1=1.0000  Out/(1-l)=0.667
+hexagon   square             lam=0.50  Out=0.2204  F1a=0.3278  F1c=0.7524  grad=0.7499  tau=0.7815  CorF1=1.0000  Out/(1-l)=0.441
+hexagon   square             lam=0.75  Out=0.0556  F1a=0.1010  F1c=0.2803  grad=0.2796  tau=0.3045  CorF1=0.6250  Out/(1-l)=0.222
+hexagon   square             lam=0.90  Out=0.0081  F1a=0.0171  F1c=0.0643  grad=0.0635  tau=0.0933  CorF1=0.2800  Out/(1-l)=0.081
+hexagon   square             lam=0.97  Out=0.0008  F1a=0.0015  F1c=0.0060  grad=0.0060  tau=0.0231  CorF1=0.0882  Out/(1-l)=0.026
+hexagon   L-shape            lam=0.25  Out=0.4619  F1a=0.6061  F1c=1.8636  grad=1.8761  tau=1.9538  CorF1=1.0000  Out/(1-l)=0.616
+hexagon   L-shape            lam=0.50  Out=0.2108  F1a=0.3083  F1c=0.7454  grad=0.7504  tau=0.7815  CorF1=1.0000  Out/(1-l)=0.422
+hexagon   L-shape            lam=0.75  Out=0.0565  F1a=0.0963  F1c=0.2794  grad=0.2805  tau=0.3045  CorF1=0.6250  Out/(1-l)=0.226
+hexagon   L-shape            lam=0.90  Out=0.0087  F1a=0.0165  F1c=0.0665  grad=0.0656  tau=0.0933  CorF1=0.2800  Out/(1-l)=0.087
+hexagon   L-shape            lam=0.97  Out=0.0007  F1a=0.0015  F1c=0.0066  grad=0.0066  tau=0.0231  CorF1=0.0882  Out/(1-l)=0.022
+hexagon   5-star             lam=0.25  Out=0.4176  F1a=0.5557  F1c=1.8676  grad=1.8752  tau=1.9538  CorF1=1.0000  Out/(1-l)=0.557
+hexagon   5-star             lam=0.50  Out=0.1846  F1a=0.2661  F1c=0.7470  grad=0.7501  tau=0.7815  CorF1=1.0000  Out/(1-l)=0.369
+hexagon   5-star             lam=0.75  Out=0.0538  F1a=0.0852  F1c=0.2798  grad=0.2822  tau=0.3045  CorF1=0.6250  Out/(1-l)=0.215
+hexagon   5-star             lam=0.90  Out=0.0086  F1a=0.0170  F1c=0.0686  grad=0.0684  tau=0.0933  CorF1=0.2800  Out/(1-l)=0.086
+hexagon   5-star             lam=0.97  Out=0.0006  F1a=0.0017  F1c=0.0098  grad=0.0096  tau=0.0231  CorF1=0.0882  Out/(1-l)=0.020
+hexagon   12-star            lam=0.25  Out=0.4846  F1a=0.6287  F1c=1.8586  grad=1.8744  tau=1.9538  CorF1=1.0000  Out/(1-l)=0.646
+hexagon   12-star            lam=0.50  Out=0.2046  F1a=0.3143  F1c=0.7434  grad=0.7498  tau=0.7815  CorF1=1.0000  Out/(1-l)=0.409
+hexagon   12-star            lam=0.75  Out=0.0521  F1a=0.0879  F1c=0.2827  grad=0.2852  tau=0.3045  CorF1=0.6250  Out/(1-l)=0.208
+hexagon   12-star            lam=0.90  Out=0.0080  F1a=0.0155  F1c=0.0761  grad=0.0769  tau=0.0933  CorF1=0.2800  Out/(1-l)=0.080
+hexagon   12-star            lam=0.97  Out=0.0007  F1a=0.0015  F1c=0.0126  grad=0.0125  tau=0.0231  CorF1=0.0882  Out/(1-l)=0.023
+hexagon   comb               lam=0.25  Out=0.4242  F1a=0.5578  F1c=1.8834  grad=1.8742  tau=1.9538  CorF1=1.0000  Out/(1-l)=0.566
+hexagon   comb               lam=0.50  Out=0.1949  F1a=0.2864  F1c=0.7534  grad=0.7497  tau=0.7815  CorF1=1.0000  Out/(1-l)=0.390
+hexagon   comb               lam=0.75  Out=0.0502  F1a=0.0902  F1c=0.2815  grad=0.2794  tau=0.3045  CorF1=0.6250  Out/(1-l)=0.201
+hexagon   comb               lam=0.90  Out=0.0080  F1a=0.0154  F1c=0.0624  grad=0.0627  tau=0.0933  CorF1=0.2800  Out/(1-l)=0.080
+hexagon   comb               lam=0.97  Out=0.0006  F1a=0.0014  F1c=0.0064  grad=0.0066  tau=0.0231  CorF1=0.0882  Out/(1-l)=0.020
+hexagon   square-with-holes  lam=0.25  Out=0.3330  F1a=0.5386  F1c=1.8653  grad=1.8746  tau=1.9538  CorF1=1.0000  Out/(1-l)=0.444
+hexagon   square-with-holes  lam=0.50  Out=0.1579  F1a=0.2545  F1c=0.7461  grad=0.7498  tau=0.7815  CorF1=1.0000  Out/(1-l)=0.316
+hexagon   square-with-holes  lam=0.75  Out=0.0476  F1a=0.0795  F1c=0.2804  grad=0.2832  tau=0.3045  CorF1=0.6250  Out/(1-l)=0.191
+hexagon   square-with-holes  lam=0.90  Out=0.0081  F1a=0.0143  F1c=0.0691  grad=0.0706  tau=0.0933  CorF1=0.2800  Out/(1-l)=0.081
+hexagon   square-with-holes  lam=0.97  Out=0.0008  F1a=0.0013  F1c=0.0096  grad=0.0100  tau=0.0231  CorF1=0.0882  Out/(1-l)=0.025
+hexagon   thin-frame         lam=0.25  Out=0.4430  F1a=0.5646  F1c=1.8684  grad=1.8754  tau=1.9538  CorF1=1.0000  Out/(1-l)=0.591
+hexagon   thin-frame         lam=0.50  Out=0.2027  F1a=0.2924  F1c=0.7474  grad=0.7502  tau=0.7815  CorF1=1.0000  Out/(1-l)=0.405
+hexagon   thin-frame         lam=0.75  Out=0.0547  F1a=0.0986  F1c=0.2807  grad=0.2812  tau=0.3045  CorF1=0.6250  Out/(1-l)=0.219
+hexagon   thin-frame         lam=0.90  Out=0.0093  F1a=0.0174  F1c=0.0675  grad=0.0677  tau=0.0933  CorF1=0.2800  Out/(1-l)=0.093
+hexagon   thin-frame         lam=0.97  Out=0.0006  F1a=0.0017  F1c=0.0065  grad=0.0064  tau=0.0231  CorF1=0.0882  Out/(1-l)=0.021
+hexagon   random-polygon     lam=0.25  Out=0.4021  F1a=0.5874  F1c=1.8920  grad=1.8696  tau=1.9538  CorF1=1.0000  Out/(1-l)=0.536
+hexagon   random-polygon     lam=0.50  Out=0.1778  F1a=0.2800  F1c=0.7568  grad=0.7478  tau=0.7815  CorF1=1.0000  Out/(1-l)=0.356
+hexagon   random-polygon     lam=0.75  Out=0.0471  F1a=0.0851  F1c=0.2890  grad=0.2832  tau=0.3045  CorF1=0.6250  Out/(1-l)=0.188
+hexagon   random-polygon     lam=0.90  Out=0.0084  F1a=0.0161  F1c=0.0709  grad=0.0693  tau=0.0933  CorF1=0.2800  Out/(1-l)=0.084
+hexagon   random-polygon     lam=0.97  Out=0.0009  F1a=0.0016  F1c=0.0102  grad=0.0100  tau=0.0231  CorF1=0.0882  Out/(1-l)=0.031
+hexagon   needle             lam=0.25  Out=0.4521  F1a=0.5770  F1c=1.8724  grad=1.8750  tau=1.9538  CorF1=1.0000  Out/(1-l)=0.603
+hexagon   needle             lam=0.50  Out=0.2149  F1a=0.3012  F1c=0.7490  grad=0.7500  tau=0.7815  CorF1=1.0000  Out/(1-l)=0.430
+hexagon   needle             lam=0.75  Out=0.0657  F1a=0.1083  F1c=0.2813  grad=0.2841  tau=0.3045  CorF1=0.6250  Out/(1-l)=0.263
+hexagon   needle             lam=0.90  Out=0.0103  F1a=0.0192  F1c=0.0764  grad=0.0769  tau=0.0933  CorF1=0.2800  Out/(1-l)=0.103
+hexagon   needle             lam=0.97  Out=0.0009  F1a=0.0017  F1c=0.0069  grad=0.0069  tau=0.0231  CorF1=0.0882  Out/(1-l)=0.030
+disc      square             lam=0.25  Out=0.5397  F1a=0.6657  F1c=1.8847  grad=1.8752  tau=1.9266  CorF1=1.0000  Out/(1-l)=0.720
+disc      square             lam=0.50  Out=0.2560  F1a=0.3644  F1c=0.7539  grad=0.7501  tau=0.7706  CorF1=1.0000  Out/(1-l)=0.512
+disc      square             lam=0.75  Out=0.0833  F1a=0.1230  F1c=0.2942  grad=0.2932  tau=0.3025  CorF1=0.6250  Out/(1-l)=0.333
+disc      square             lam=0.90  Out=0.0196  F1a=0.0298  F1c=0.0785  grad=0.0776  tau=0.0815  CorF1=0.2800  Out/(1-l)=0.196
+disc      square             lam=0.97  Out=0.0031  F1a=0.0048  F1c=0.0133  grad=0.0129  tau=0.0141  CorF1=0.0882  Out/(1-l)=0.105
+disc      L-shape            lam=0.25  Out=0.4815  F1a=0.6247  F1c=1.8715  grad=1.8761  tau=1.9266  CorF1=1.0000  Out/(1-l)=0.642
+disc      L-shape            lam=0.50  Out=0.2239  F1a=0.3158  F1c=0.7486  grad=0.7504  tau=0.7706  CorF1=1.0000  Out/(1-l)=0.448
+disc      L-shape            lam=0.75  Out=0.0716  F1a=0.1075  F1c=0.2892  grad=0.2931  tau=0.3025  CorF1=0.6250  Out/(1-l)=0.287
+disc      L-shape            lam=0.90  Out=0.0186  F1a=0.0262  F1c=0.0766  grad=0.0776  tau=0.0815  CorF1=0.2800  Out/(1-l)=0.186
+disc      L-shape            lam=0.97  Out=0.0030  F1a=0.0042  F1c=0.0127  grad=0.0129  tau=0.0141  CorF1=0.0882  Out/(1-l)=0.102
+disc      5-star             lam=0.25  Out=0.4275  F1a=0.5696  F1c=1.8675  grad=1.8786  tau=1.9266  CorF1=1.0000  Out/(1-l)=0.570
+disc      5-star             lam=0.50  Out=0.1967  F1a=0.2767  F1c=0.7470  grad=0.7514  tau=0.7706  CorF1=1.0000  Out/(1-l)=0.393
+disc      5-star             lam=0.75  Out=0.0644  F1a=0.0935  F1c=0.2897  grad=0.2900  tau=0.3025  CorF1=0.6250  Out/(1-l)=0.258
+disc      5-star             lam=0.90  Out=0.0154  F1a=0.0234  F1c=0.0779  grad=0.0779  tau=0.0815  CorF1=0.2800  Out/(1-l)=0.154
+disc      5-star             lam=0.97  Out=0.0026  F1a=0.0037  F1c=0.0130  grad=0.0132  tau=0.0141  CorF1=0.0882  Out/(1-l)=0.086
+disc      12-star            lam=0.25  Out=0.5056  F1a=0.6448  F1c=1.8750  grad=1.8754  tau=1.9266  CorF1=1.0000  Out/(1-l)=0.674
+disc      12-star            lam=0.50  Out=0.2256  F1a=0.3372  F1c=0.7500  grad=0.7501  tau=0.7706  CorF1=1.0000  Out/(1-l)=0.451
+disc      12-star            lam=0.75  Out=0.0560  F1a=0.0999  F1c=0.2940  grad=0.2918  tau=0.3025  CorF1=0.6250  Out/(1-l)=0.224
+disc      12-star            lam=0.90  Out=0.0115  F1a=0.0190  F1c=0.0792  grad=0.0778  tau=0.0815  CorF1=0.2800  Out/(1-l)=0.115
+disc      12-star            lam=0.97  Out=0.0015  F1a=0.0026  F1c=0.0134  grad=0.0131  tau=0.0141  CorF1=0.0882  Out/(1-l)=0.050
+disc      comb               lam=0.25  Out=0.4292  F1a=0.5633  F1c=1.8774  grad=1.8755  tau=1.9266  CorF1=1.0000  Out/(1-l)=0.572
+disc      comb               lam=0.50  Out=0.2173  F1a=0.3007  F1c=0.7510  grad=0.7502  tau=0.7706  CorF1=1.0000  Out/(1-l)=0.435
+disc      comb               lam=0.75  Out=0.0726  F1a=0.1067  F1c=0.2922  grad=0.2934  tau=0.3025  CorF1=0.6250  Out/(1-l)=0.290
+disc      comb               lam=0.90  Out=0.0187  F1a=0.0273  F1c=0.0780  grad=0.0775  tau=0.0815  CorF1=0.2800  Out/(1-l)=0.187
+disc      comb               lam=0.97  Out=0.0030  F1a=0.0045  F1c=0.0131  grad=0.0129  tau=0.0141  CorF1=0.0882  Out/(1-l)=0.100
+disc      square-with-holes  lam=0.25  Out=0.3339  F1a=0.5493  F1c=1.8816  grad=1.8751  tau=1.9266  CorF1=1.0000  Out/(1-l)=0.445
+disc      square-with-holes  lam=0.50  Out=0.1730  F1a=0.2629  F1c=0.7526  grad=0.7500  tau=0.7706  CorF1=1.0000  Out/(1-l)=0.346
+disc      square-with-holes  lam=0.75  Out=0.0614  F1a=0.0904  F1c=0.2924  grad=0.2927  tau=0.3025  CorF1=0.6250  Out/(1-l)=0.245
+disc      square-with-holes  lam=0.90  Out=0.0151  F1a=0.0225  F1c=0.0781  grad=0.0777  tau=0.0815  CorF1=0.2800  Out/(1-l)=0.151
+disc      square-with-holes  lam=0.97  Out=0.0025  F1a=0.0036  F1c=0.0130  grad=0.0130  tau=0.0141  CorF1=0.0882  Out/(1-l)=0.083
+disc      thin-frame         lam=0.25  Out=0.4571  F1a=0.5734  F1c=1.8786  grad=1.8742  tau=1.9266  CorF1=1.0000  Out/(1-l)=0.609
+disc      thin-frame         lam=0.50  Out=0.2321  F1a=0.3082  F1c=0.7514  grad=0.7497  tau=0.7706  CorF1=1.0000  Out/(1-l)=0.464
+disc      thin-frame         lam=0.75  Out=0.0757  F1a=0.1114  F1c=0.2924  grad=0.2932  tau=0.3025  CorF1=0.6250  Out/(1-l)=0.303
+disc      thin-frame         lam=0.90  Out=0.0182  F1a=0.0281  F1c=0.0787  grad=0.0776  tau=0.0815  CorF1=0.2800  Out/(1-l)=0.182
+disc      thin-frame         lam=0.97  Out=0.0031  F1a=0.0046  F1c=0.0131  grad=0.0129  tau=0.0141  CorF1=0.0882  Out/(1-l)=0.103
+disc      random-polygon     lam=0.25  Out=0.4161  F1a=0.6078  F1c=1.8824  grad=1.8742  tau=1.9266  CorF1=1.0000  Out/(1-l)=0.555
+disc      random-polygon     lam=0.50  Out=0.1932  F1a=0.2980  F1c=0.7530  grad=0.7497  tau=0.7706  CorF1=1.0000  Out/(1-l)=0.386
+disc      random-polygon     lam=0.75  Out=0.0612  F1a=0.0957  F1c=0.2933  grad=0.2917  tau=0.3025  CorF1=0.6250  Out/(1-l)=0.245
+disc      random-polygon     lam=0.90  Out=0.0152  F1a=0.0235  F1c=0.0786  grad=0.0776  tau=0.0815  CorF1=0.2800  Out/(1-l)=0.152
+disc      random-polygon     lam=0.97  Out=0.0023  F1a=0.0037  F1c=0.0133  grad=0.0132  tau=0.0141  CorF1=0.0882  Out/(1-l)=0.077
+disc      needle             lam=0.25  Out=0.4623  F1a=0.5782  F1c=1.8752  grad=1.8747  tau=1.9266  CorF1=1.0000  Out/(1-l)=0.616
+disc      needle             lam=0.50  Out=0.2278  F1a=0.3099  F1c=0.7501  grad=0.7499  tau=0.7706  CorF1=1.0000  Out/(1-l)=0.456
+disc      needle             lam=0.75  Out=0.0763  F1a=0.1094  F1c=0.2897  grad=0.2929  tau=0.3025  CorF1=0.6250  Out/(1-l)=0.305
+disc      needle             lam=0.90  Out=0.0197  F1a=0.0282  F1c=0.0770  grad=0.0778  tau=0.0815  CorF1=0.2800  Out/(1-l)=0.197
+disc      needle             lam=0.97  Out=0.0033  F1a=0.0046  F1c=0.0131  grad=0.0129  tau=0.0141  CorF1=0.0882  Out/(1-l)=0.111
+random4   square             lam=0.25  Out=0.5394  F1a=0.6591  F1c=1.8744  grad=1.8739  tau=1.9341  CorF1=1.0000  Out/(1-l)=0.719
+random4   square             lam=0.50  Out=0.2637  F1a=0.3679  F1c=0.7498  grad=0.7496  tau=0.7736  CorF1=1.0000  Out/(1-l)=0.527
+random4   square             lam=0.75  Out=0.0875  F1a=0.1227  F1c=0.3079  grad=0.3063  tau=0.3332  CorF1=0.6250  Out/(1-l)=0.350
+random4   square             lam=0.90  Out=0.0225  F1a=0.0335  F1c=0.0801  grad=0.0813  tau=0.1174  CorF1=0.2800  Out/(1-l)=0.225
+random4   square             lam=0.97  Out=0.0032  F1a=0.0061  F1c=0.0170  grad=0.0171  tau=0.0319  CorF1=0.0882  Out/(1-l)=0.106
+random4   L-shape            lam=0.25  Out=0.4849  F1a=0.6344  F1c=1.8839  grad=1.8733  tau=1.9341  CorF1=1.0000  Out/(1-l)=0.647
+random4   L-shape            lam=0.50  Out=0.2338  F1a=0.3321  F1c=0.7536  grad=0.7493  tau=0.7736  CorF1=1.0000  Out/(1-l)=0.468
+random4   L-shape            lam=0.75  Out=0.0797  F1a=0.1119  F1c=0.3117  grad=0.3090  tau=0.3332  CorF1=0.6250  Out/(1-l)=0.319
+random4   L-shape            lam=0.90  Out=0.0222  F1a=0.0311  F1c=0.0858  grad=0.0858  tau=0.1174  CorF1=0.2800  Out/(1-l)=0.222
+random4   L-shape            lam=0.97  Out=0.0035  F1a=0.0058  F1c=0.0192  grad=0.0190  tau=0.0319  CorF1=0.0882  Out/(1-l)=0.117
+random4   5-star             lam=0.25  Out=0.4109  F1a=0.5569  F1c=1.8728  grad=1.8728  tau=1.9341  CorF1=1.0000  Out/(1-l)=0.548
+random4   5-star             lam=0.50  Out=0.1782  F1a=0.2609  F1c=0.7491  grad=0.7491  tau=0.7736  CorF1=1.0000  Out/(1-l)=0.356
+random4   5-star             lam=0.75  Out=0.0539  F1a=0.0818  F1c=0.2758  grad=0.2754  tau=0.3332  CorF1=0.6250  Out/(1-l)=0.216
+random4   5-star             lam=0.90  Out=0.0125  F1a=0.0194  F1c=0.0724  grad=0.0732  tau=0.1174  CorF1=0.2800  Out/(1-l)=0.125
+random4   5-star             lam=0.97  Out=0.0021  F1a=0.0027  F1c=0.0139  grad=0.0144  tau=0.0319  CorF1=0.0882  Out/(1-l)=0.070
+random4   12-star            lam=0.25  Out=0.4814  F1a=0.6231  F1c=1.8701  grad=1.8737  tau=1.9341  CorF1=1.0000  Out/(1-l)=0.642
+random4   12-star            lam=0.50  Out=0.1976  F1a=0.3066  F1c=0.7480  grad=0.7495  tau=0.7736  CorF1=1.0000  Out/(1-l)=0.395
+random4   12-star            lam=0.75  Out=0.0481  F1a=0.0819  F1c=0.2891  grad=0.2890  tau=0.3332  CorF1=0.6250  Out/(1-l)=0.192
+random4   12-star            lam=0.90  Out=0.0088  F1a=0.0154  F1c=0.0784  grad=0.0783  tau=0.1174  CorF1=0.2800  Out/(1-l)=0.088
+random4   12-star            lam=0.97  Out=0.0010  F1a=0.0015  F1c=0.0148  grad=0.0149  tau=0.0319  CorF1=0.0882  Out/(1-l)=0.035
+random4   comb               lam=0.25  Out=0.4594  F1a=0.5961  F1c=1.8658  grad=1.8747  tau=1.9341  CorF1=1.0000  Out/(1-l)=0.612
+random4   comb               lam=0.50  Out=0.2603  F1a=0.3357  F1c=0.7463  grad=0.7499  tau=0.7736  CorF1=1.0000  Out/(1-l)=0.521
+random4   comb               lam=0.75  Out=0.1027  F1a=0.1318  F1c=0.3194  grad=0.3170  tau=0.3332  CorF1=0.6250  Out/(1-l)=0.411
+random4   comb               lam=0.90  Out=0.0331  F1a=0.0431  F1c=0.1000  grad=0.1005  tau=0.1174  CorF1=0.2800  Out/(1-l)=0.331
+random4   comb               lam=0.97  Out=0.0042  F1a=0.0089  F1c=0.0255  grad=0.0254  tau=0.0319  CorF1=0.0882  Out/(1-l)=0.142
+random4   square-with-holes  lam=0.25  Out=0.3411  F1a=0.5498  F1c=1.8663  grad=1.8736  tau=1.9341  CorF1=1.0000  Out/(1-l)=0.455
+random4   square-with-holes  lam=0.50  Out=0.1728  F1a=0.2706  F1c=0.7465  grad=0.7495  tau=0.7736  CorF1=1.0000  Out/(1-l)=0.346
+random4   square-with-holes  lam=0.75  Out=0.0598  F1a=0.0910  F1c=0.3057  grad=0.3028  tau=0.3332  CorF1=0.6250  Out/(1-l)=0.239
+random4   square-with-holes  lam=0.90  Out=0.0161  F1a=0.0239  F1c=0.0857  grad=0.0859  tau=0.1174  CorF1=0.2800  Out/(1-l)=0.161
+random4   square-with-holes  lam=0.97  Out=0.0020  F1a=0.0041  F1c=0.0189  grad=0.0190  tau=0.0319  CorF1=0.0882  Out/(1-l)=0.068
+random4   thin-frame         lam=0.25  Out=0.4730  F1a=0.5862  F1c=1.8718  grad=1.8751  tau=1.9341  CorF1=1.0000  Out/(1-l)=0.631
+random4   thin-frame         lam=0.50  Out=0.2382  F1a=0.3269  F1c=0.7487  grad=0.7500  tau=0.7736  CorF1=1.0000  Out/(1-l)=0.476
+random4   thin-frame         lam=0.75  Out=0.0838  F1a=0.1151  F1c=0.3106  grad=0.3068  tau=0.3332  CorF1=0.6250  Out/(1-l)=0.335
+random4   thin-frame         lam=0.90  Out=0.0247  F1a=0.0329  F1c=0.0818  grad=0.0817  tau=0.1174  CorF1=0.2800  Out/(1-l)=0.247
+random4   thin-frame         lam=0.97  Out=0.0034  F1a=0.0061  F1c=0.0178  grad=0.0173  tau=0.0319  CorF1=0.0882  Out/(1-l)=0.115
+random4   random-polygon     lam=0.25  Out=0.4032  F1a=0.5768  F1c=1.8695  grad=1.8734  tau=1.9341  CorF1=1.0000  Out/(1-l)=0.538
+random4   random-polygon     lam=0.50  Out=0.1703  F1a=0.2775  F1c=0.7478  grad=0.7494  tau=0.7736  CorF1=1.0000  Out/(1-l)=0.341
+random4   random-polygon     lam=0.75  Out=0.0472  F1a=0.0796  F1c=0.2836  grad=0.2837  tau=0.3332  CorF1=0.6250  Out/(1-l)=0.189
+random4   random-polygon     lam=0.90  Out=0.0082  F1a=0.0161  F1c=0.0717  grad=0.0728  tau=0.1174  CorF1=0.2800  Out/(1-l)=0.082
+random4   random-polygon     lam=0.97  Out=0.0009  F1a=0.0016  F1c=0.0129  grad=0.0133  tau=0.0319  CorF1=0.0882  Out/(1-l)=0.029
+random4   needle             lam=0.25  Out=0.4462  F1a=0.5702  F1c=1.8839  grad=1.8748  tau=1.9341  CorF1=1.0000  Out/(1-l)=0.595
+random4   needle             lam=0.50  Out=0.2001  F1a=0.3050  F1c=0.7536  grad=0.7499  tau=0.7736  CorF1=1.0000  Out/(1-l)=0.400
+random4   needle             lam=0.75  Out=0.0487  F1a=0.0817  F1c=0.2956  grad=0.2917  tau=0.3332  CorF1=0.6250  Out/(1-l)=0.195
+random4   needle             lam=0.90  Out=0.0075  F1a=0.0141  F1c=0.0530  grad=0.0540  tau=0.1174  CorF1=0.2800  Out/(1-l)=0.075
+random4   needle             lam=0.97  Out=0.0006  F1a=0.0015  F1c=0.0055  grad=0.0052  tau=0.0319  CorF1=0.0882  Out/(1-l)=0.020
+
+max over U of Out/((1-lam)|U|) (Cor F1(a) allows 1+2lam for lam>=1/2):
+  K=diamond    lam=0.25  0.654
+  K=diamond    lam=0.50  0.413
+  K=diamond    lam=0.75  0.222
+  K=diamond    lam=0.90  0.115
+  K=diamond    lam=0.97  0.052
+  K=disc       lam=0.25  0.720
+  K=disc       lam=0.50  0.512
+  K=disc       lam=0.75  0.333
+  K=disc       lam=0.90  0.197
+  K=disc       lam=0.97  0.111
+  K=hexagon    lam=0.25  0.667
+  K=hexagon    lam=0.50  0.441
+  K=hexagon    lam=0.75  0.263
+  K=hexagon    lam=0.90  0.103
+  K=hexagon    lam=0.97  0.031
+  K=random4    lam=0.25  0.719
+  K=random4    lam=0.50  0.527
+  K=random4    lam=0.75  0.411
+  K=random4    lam=0.90  0.331
+  K=random4    lam=0.97  0.142
+  K=square     lam=0.25  0.776
+  K=square     lam=0.50  0.654
+  K=square     lam=0.75  0.560
+  K=square     lam=0.90  0.531
+  K=square     lam=0.97  0.522
+EXIT 0

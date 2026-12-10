@@ -1,0 +1,161 @@
+
+==============================================================================
+1. high-precision rerun of the tightest 2D case
+==============================================================================
+K=square U=square      lam=0.90  Out=0.05262+-0.00019  F1a(iii)=0.05721+-0.00006  (F1a-Out)/se=+22.7
+K=square U=square      lam=0.97  Out=0.01521+-0.00008  F1a(iii)=0.01565+-0.00002  (F1a-Out)/se=+5.1
+K=square U=square      lam=0.99  Out=0.00500+-0.00005  F1a(iii)=0.00507+-0.00001  (F1a-Out)/se=+1.5
+K=square U=thin-frame  lam=0.90  Out=0.05072+-0.00015  F1a(iii)=0.05419+-0.00006  (F1a-Out)/se=+21.1
+K=square U=thin-frame  lam=0.97  Out=0.01488+-0.00007  F1a(iii)=0.01524+-0.00002  (F1a-Out)/se=+4.8
+K=square U=thin-frame  lam=0.99  Out=0.00491+-0.00004  F1a(iii)=0.00498+-0.00001  (F1a-Out)/se=+1.6
+1D exact: lam=0.90  Out=0.051340  F1a(iii)=0.052632
+1D exact: lam=0.97  Out=0.015115  F1a(iii)=0.015228
+1D exact: lam=0.99  Out=0.005013  F1a(iii)=0.005025
+
+==============================================================================
+2. Lemma F1b
+==============================================================================
+Lemma F1b: sup |O|/|P| over profiles, against (1-mu)/(lam-mu)
+  lam=0.10 mu=-0.900  best=1.9000  bound=1.9000  ratio=1.0000
+  lam=0.10 mu=-0.500  best=2.5000  bound=2.5000  ratio=1.0000
+  lam=0.10 mu=+0.000  best=10.0000  bound=10.0000  ratio=1.0000
+  lam=0.10 mu=-0.800  best=2.0000  bound=2.0000  ratio=1.0000
+  lam=0.10 mu=-0.350  best=3.0000  bound=3.0000  ratio=1.0000
+  lam=0.20 mu=-0.900  best=1.7273  bound=1.7273  ratio=1.0000
+  lam=0.20 mu=-0.500  best=2.1429  bound=2.1429  ratio=1.0000
+  lam=0.20 mu=+0.000  best=5.0000  bound=5.0000  ratio=1.0000
+  lam=0.20 mu=-0.600  best=2.0000  bound=2.0000  ratio=1.0000
+  lam=0.20 mu=-0.200  best=3.0000  bound=3.0000  ratio=1.0000
+  lam=0.30 mu=-0.900  best=1.5833  bound=1.5833  ratio=1.0000
+  lam=0.30 mu=-0.500  best=1.8750  bound=1.8750  ratio=1.0000
+  lam=0.30 mu=+0.000  best=3.3333  bound=3.3333  ratio=1.0000
+  lam=0.30 mu=-0.400  best=2.0000  bound=2.0000  ratio=1.0000
+  lam=0.30 mu=-0.050  best=3.0000  bound=3.0000  ratio=1.0000
+  lam=0.50 mu=-0.900  best=1.3571  bound=1.3571  ratio=1.0000
+  lam=0.50 mu=-0.500  best=1.5000  bound=1.5000  ratio=1.0000
+  lam=0.50 mu=+0.000  best=2.0000  bound=2.0000  ratio=1.0000
+  lam=0.50 mu=+0.000  best=2.0000  bound=2.0000  ratio=1.0000
+  lam=0.50 mu=+0.250  best=3.0000  bound=3.0000  ratio=1.0000
+  lam=0.70 mu=-0.900  best=1.1875  bound=1.1875  ratio=1.0000
+  lam=0.70 mu=-0.500  best=1.2500  bound=1.2500  ratio=1.0000
+  lam=0.70 mu=+0.000  best=1.4286  bound=1.4286  ratio=1.0000
+  lam=0.70 mu=+0.400  best=2.0000  bound=2.0000  ratio=1.0000
+  lam=0.70 mu=+0.550  best=3.0000  bound=3.0000  ratio=1.0000
+  lam=0.90 mu=-0.900  best=1.0556  bound=1.0556  ratio=1.0000
+  lam=0.90 mu=-0.500  best=1.0714  bound=1.0714  ratio=1.0000
+  lam=0.90 mu=+0.000  best=1.1111  bound=1.1111  ratio=1.0000
+  lam=0.90 mu=+0.800  best=2.0000  bound=2.0000  ratio=1.0000
+  lam=0.90 mu=+0.850  best=3.0000  bound=3.0000  ratio=1.0000
+  max best/bound = 1.0000 (must be <= 1)
+  attainment example of the text, g(beta-3l) = l(4 lam - 1): lam=0.10: -0.60, lam=0.20: -0.20, lam=0.25: +0.00, lam=0.50: +1.00
+
+==============================================================================
+3. Lemma F1e
+==============================================================================
+Lemma F1e: sigma_B{theta_1 > mu} = I_{1-mu^2}((n-1)/2, 1/2)/2 vs (1-mu^2)^{n/2}
+  max exact/bound over n<=1000, mu in [0,1/sqrt2]: 0.7071 (must be <= 1)
+  first failures beyond 1/sqrt2 (not claimed): [(1, np.float64(0.866)), (2, np.float64(0.946)), (3, np.float64(0.968)), (5, np.float64(0.982)), (10, np.float64(0.992))]
+
+==============================================================================
+4. Lemma F1f
+==============================================================================
+Lemma F1f: cross-polytope caps (Monte Carlo, 2e5 samples) vs e^{-n mu^2/32}+(sqrt e/2)^n
+  n=   2  mu=0.10 cap=0.4760 bnd=1.6789  mu=0.25 cap=0.4381 bnd=1.6757  mu=0.50 cap=0.3757 bnd=1.6641  mu=0.75 cap=0.3129 bnd=1.6450
+  n=   5  mu=0.10 cap=0.4466 bnd=1.3791  mu=0.25 cap=0.3659 bnd=1.3710  mu=0.50 cap=0.2373 bnd=1.3424  mu=0.75 cap=0.1221 bnd=1.2966
+  n=  10  mu=0.10 cap=0.4164 bnd=1.1418  mu=0.25 cap=0.2971 bnd=1.1256  mu=0.50 cap=0.1356 bnd=1.0698  mu=0.75 cap=0.0367 bnd=0.9837
+  n=  20  mu=0.10 cap=0.3798 bnd=1.0148  mu=0.25 cap=0.2202 bnd=0.9827  mu=0.50 cap=0.0545 bnd=0.8764  mu=0.75 cap=0.0044 bnd=0.7246
+  n=  50  mu=0.10 cap=0.3112 bnd=0.9846  mu=0.25 cap=0.1062 bnd=0.9070  mu=0.50 cap=0.0046 bnd=0.6767  mu=0.75 cap=0.0000 bnd=0.4153
+  n= 100  mu=0.10 cap=0.2374 bnd=0.9692  mu=0.25 cap=0.0378 bnd=0.8226  mu=0.50 cap=0.0002 bnd=0.4578  mu=0.75 cap=0.0000 bnd=0.1724
+  n= 200  mu=0.10 cap=0.1624 bnd=0.9394  mu=0.25 cap=0.0068 bnd=0.6766  mu=0.50 cap=0.0000 bnd=0.2096  mu=0.75 cap=0.0000 bnd=0.0297
+
+==============================================================================
+5. Lemma F1d
+==============================================================================
+Lemma F1d on random symmetric polytopes K = [-1,1]^n cap {|<a_j,x>| <= 1}
+  max (cap - min_s0 bound)          = +0.0067 (must be <= MC error ~ 0.003)
+  max (|{<v,w> > t}|/|K| - (1-t)/2)  = +0.0067 (must be <= MC error ~ 0.003)
+
+==============================================================================
+6. outside mass in high dimension
+==============================================================================
+cube in cube: Monte Carlo vs E9(b) formula 1 - (2l/(1+l))(1-q^n) - e_n, 0<=e_n<=(1-l)^n
+  n=  1 lam=0.30  MC=0.4684  formula=[0.1050,0.8050]  ok  F3 lower=0.3500  CorF1(a)=1.0000
+  n=  1 lam=0.50  MC=0.2988  formula=[0.1250,0.6250]  ok  F3 lower=0.2500  CorF1(a)=1.0000
+  n=  1 lam=0.75  MC=0.1345  formula=[0.0938,0.3438]  ok  F3 lower=0.1250  CorF1(a)=0.6250
+  n=  1 lam=0.90  MC=0.0514  formula=[0.0450,0.1450]  ok  F3 lower=0.0500  CorF1(a)=0.2800
+  n=  1 lam=0.99  MC=0.0049  formula=[0.0050,0.0150]  ok  F3 lower=0.0050  CorF1(a)=0.0298
+  n=  2 lam=0.30  MC=0.5245  formula=[0.2024,0.6924]  ok  F3 lower=0.3500  CorF1(a)=1.0000
+  n=  2 lam=0.50  MC=0.3262  formula=[0.2109,0.4609]  ok  F3 lower=0.2500  CorF1(a)=1.0000
+  n=  2 lam=0.75  MC=0.1417  formula=[0.1274,0.1899]  ok  F3 lower=0.1250  CorF1(a)=0.6250
+  n=  2 lam=0.90  MC=0.0525  formula=[0.0516,0.0616]  ok  F3 lower=0.0500  CorF1(a)=0.2800
+  n=  2 lam=0.99  MC=0.0051  formula=[0.0050,0.0051]  ok  F3 lower=0.0050  CorF1(a)=0.0298
+  n=  3 lam=0.30  MC=0.5350  formula=[0.2844,0.6274]  ok  F3 lower=0.3500  CorF1(a)=1.0000
+  n=  3 lam=0.50  MC=0.3336  formula=[0.2642,0.3892]  ok  F3 lower=0.2500  CorF1(a)=1.0000
+  n=  3 lam=0.75  MC=0.1423  formula=[0.1383,0.1539]  ok  F3 lower=0.1250  CorF1(a)=0.6250
+  n=  3 lam=0.90  MC=0.0520  formula=[0.0525,0.0535]  ok  F3 lower=0.0500  CorF1(a)=0.2800
+  n=  3 lam=0.99  MC=0.0051  formula=[0.0050,0.0050]  ok  F3 lower=0.0050  CorF1(a)=0.0298
+  n=  5 lam=0.30  MC=0.5386  formula=[0.4000,0.5681]  ok  F3 lower=0.3500  CorF1(a)=1.0000
+  n=  5 lam=0.50  MC=0.3329  formula=[0.3128,0.3440]  ok  F3 lower=0.2500  CorF1(a)=1.0000
+  n=  5 lam=0.75  MC=0.1436  formula=[0.1425,0.1435]  ok  F3 lower=0.1250  CorF1(a)=0.6250
+  n=  5 lam=0.90  MC=0.0538  formula=[0.0526,0.0526]  ok  F3 lower=0.0500  CorF1(a)=0.2800
+  n=  5 lam=0.99  MC=0.0050  formula=[0.0050,0.0050]  ok  F3 lower=0.0050  CorF1(a)=0.0298
+  n= 10 lam=0.30  MC=0.5377  formula=[0.5121,0.5404]  ok  F3 lower=0.3500  CorF1(a)=1.0000
+  n= 10 lam=0.50  MC=0.3325  formula=[0.3325,0.3335]  ok  F3 lower=0.2500  CorF1(a)=1.0000
+  n= 10 lam=0.75  MC=0.1434  formula=[0.1429,0.1429]  ok  F3 lower=0.1250  CorF1(a)=0.6250
+  n= 10 lam=0.90  MC=0.0522  formula=[0.0526,0.0526]  ok  F3 lower=0.0500  CorF1(a)=0.2800
+  n= 10 lam=0.99  MC=0.0049  formula=[0.0050,0.0050]  ok  F3 lower=0.0050  CorF1(a)=0.0298
+  n= 50 lam=0.30  MC=0.5392  formula=[0.5385,0.5385]  ok  F3 lower=0.3500  CorF1(a)=1.0000
+  n= 50 lam=0.50  MC=0.3326  formula=[0.3333,0.3333]  ok  F3 lower=0.2500  CorF1(a)=1.0000
+  n= 50 lam=0.75  MC=0.1422  formula=[0.1429,0.1429]  ok  F3 lower=0.1250  CorF1(a)=0.6250
+  n= 50 lam=0.90  MC=0.0529  formula=[0.0526,0.0526]  ok  F3 lower=0.0500  CorF1(a)=0.2800
+  n= 50 lam=0.99  MC=0.0051  formula=[0.0050,0.0050]  ok  F3 lower=0.0050  CorF1(a)=0.0298
+  n=200 lam=0.30  MC=0.5383  formula=[0.5385,0.5385]  ok  F3 lower=0.3500  CorF1(a)=1.0000
+  n=200 lam=0.50  MC=0.3351  formula=[0.3333,0.3333]  ok  F3 lower=0.2500  CorF1(a)=1.0000
+  n=200 lam=0.75  MC=0.1421  formula=[0.1429,0.1429]  ok  F3 lower=0.1250  CorF1(a)=0.6250
+  n=200 lam=0.90  MC=0.0534  formula=[0.0526,0.0526]  ok  F3 lower=0.0500  CorF1(a)=0.2800
+  n=200 lam=0.99  MC=0.0053  formula=[0.0050,0.0050]  ok  F3 lower=0.0050  CorF1(a)=0.0298
+
+other sets, cube norm (exact delta):
+  n=  2 lam=0.50  frame=0.2880  box(1x4..)=0.3034  union2cubes=0.2791   CorF1(a)=1.0000  [/(1-lam): 0.576 0.607 0.558]
+  n=  2 lam=0.90  frame=0.0483  box(1x4..)=0.0522  union2cubes=0.0443   CorF1(a)=0.2800  [/(1-lam): 0.483 0.522 0.443]
+  n=  5 lam=0.50  frame=0.2707  box(1x4..)=0.3219  union2cubes=0.3262   CorF1(a)=1.0000  [/(1-lam): 0.541 0.644 0.652]
+  n=  5 lam=0.90  frame=0.0451  box(1x4..)=0.0525  union2cubes=0.0501   CorF1(a)=0.2800  [/(1-lam): 0.451 0.525 0.501]
+  n= 20 lam=0.50  frame=0.3202  box(1x4..)=0.3341  union2cubes=0.3313   CorF1(a)=1.0000  [/(1-lam): 0.640 0.668 0.663]
+  n= 20 lam=0.90  frame=0.0511  box(1x4..)=0.0527  union2cubes=0.0537   CorF1(a)=0.2800  [/(1-lam): 0.511 0.527 0.537]
+  n=100 lam=0.50  frame=0.3331  box(1x4..)=0.3336  union2cubes=0.3385   CorF1(a)=1.0000  [/(1-lam): 0.666 0.667 0.677]
+  n=100 lam=0.90  frame=0.0515  box(1x4..)=0.0530  union2cubes=0.0591   CorF1(a)=0.2800  [/(1-lam): 0.515 0.530 0.591]
+
+ball and cross-polytope norms: MC Out vs Theorem F1 with exact cap, optimised mu, and Cor F1(b)/(c)
+  n=  2 lam=0.50  ball: U=ball 0.2930 U=cube 0.2596 | F1(exact cap, best mu) 0.7500  CorF1(b) 2.8125 | cross: U=cross 0.3258 U=cube 0.1624  CorF1(c) 5.03
+  n=  2 lam=0.90  ball: U=ball 0.0266 U=cube 0.0191 | F1(exact cap, best mu) 0.0721  CorF1(b) 0.9747 | cross: U=cross 0.0531 U=cube 0.0054  CorF1(c) 2.04
+  n=  5 lam=0.50  ball: U=ball 0.1802 U=cube 0.1298 | F1(exact cap, best mu) 0.9092  CorF1(b) 2.5530 | cross: U=cross 0.2671 U=cube 0.0183  CorF1(c) 4.11
+  n=  5 lam=0.90  ball: U=ball 0.0021 U=cube 0.0012 | F1(exact cap, best mu) 0.0197  CorF1(b) 0.6942 | cross: U=cross 0.0224 U=cube 0.0000  CorF1(c) 1.65
+  n= 10 lam=0.50  ball: U=ball 0.0759 U=cube 0.0485 | F1(exact cap, best mu) 0.6306  CorF1(b) 2.1726 | cross: U=cross 0.1651 U=cube 0.0007  CorF1(c) 3.38
+  n= 10 lam=0.90  ball: U=ball 0.0000 U=cube 0.0000 | F1(exact cap, best mu) 0.0007  CorF1(b) 0.3943 | cross: U=cross 0.0040 U=cube 0.0000  CorF1(c) 1.32
+  n= 20 lam=0.50  ball: U=ball 0.0144 U=cube 0.0084 | F1(exact cap, best mu) 0.2100  CorF1(b) 1.5734 | cross: U=cross 0.0704 U=cube 0.0000  CorF1(c) 2.95
+  n= 20 lam=0.90  ball: U=ball 0.0000 U=cube 0.0000 | F1(exact cap, best mu) 0.0000  CorF1(b) 0.1272 | cross: U=cross 0.0001 U=cube 0.0000  CorF1(c) 1.1
+  n= 50 lam=0.50  ball: U=ball 0.0001 U=cube 0.0001 | F1(exact cap, best mu) 0.0044  CorF1(b) 0.5976 | cross: U=cross 0.0065 U=cube 0.0000  CorF1(c) 2.72
+  n= 50 lam=0.90  ball: U=ball 0.0000 U=cube 0.0000 | F1(exact cap, best mu) 0.0000  CorF1(b) 0.0043 | cross: U=cross 0.0000 U=cube 0.0000  CorF1(c) 0.891
+
+==============================================================================
+7. algebra
+==============================================================================
+Theorem F2 step (d): minimal X solving gamma/(p-1) = A sqrt(X(X-1)) + omega X
+  min over 2e4 random (A,omega,eps) of (X_min - 1)/claimed gain = 1.4002 (must be >= 1)
+Theorem F4(a): omega_B(n0) <= eps_B on a grid of (lam, p)
+  violations: 0 (must be 0)
+Corollary F2': p_F values and the threshold lambda_p
+  lam=0.5000  p_F=1.3333  1+lam=1.5000  6(1-lam)(p_F-1)=1.0000
+  lam=0.7000  p_F=1.5719  1+lam=1.7000  6(1-lam)(p_F-1)=1.0294
+  lam=0.7808  p_F=1.7808  1+lam=1.7808  6(1-lam)(p_F-1)=1.0270
+  lam=0.8000  p_F=1.8547  1+lam=1.8000  6(1-lam)(p_F-1)=1.0256
+  lam=0.9000  p_F=2.6917  1+lam=1.9000  6(1-lam)(p_F-1)=1.0150
+  lam=0.9500  p_F=4.3599  1+lam=1.9500  6(1-lam)(p_F-1)=1.0080
+  lam=0.9900  p_F=17.6942  1+lam=1.9900  6(1-lam)(p_F-1)=1.0017
+  lam=0.9990  p_F=167.6944  1+lam=1.9990  6(1-lam)(p_F-1)=1.0002
+  p=    2  lambda_p=0.829483  6(p-1)(1-lambda_p)=1.0231  F_p(lambda_p)=4.98e-06
+  p=    5  lambda_p=0.958052  6(p-1)(1-lambda_p)=1.0067  F_p(lambda_p)=9.39e-06
+  p=   10  lambda_p=0.981425  6(p-1)(1-lambda_p)=1.0031  F_p(lambda_p)=3.43e-06
+  p=  100  lambda_p=0.998315  6(p-1)(1-lambda_p)=1.0009  F_p(lambda_p)=6.08e-04
+  p= 1000  lambda_p=0.999833  6(p-1)(1-lambda_p)=1.0040  F_p(lambda_p)=3.97e-03
+EXIT 0

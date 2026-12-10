@@ -1918,6 +1918,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N029 constructor F done (13:23 PT): (OM_C) with C = 3 (Theorem F1); gain from outside mass (F2); every body p < p_F(λ) (F2′); **question (a) for balls and
   cross-polytopes at every λ ∈ (0,1], every p (Theorem F4)**; cubes at large p open. Hostile F (bc-9c80d777…) and blind F (bc-f32bf4cf…; isolated packet
   /tmp/n029_blindF) launched (13:29 PT).
+  Hostile F (14:05 PT): no fatal/serious error; F1b VALID WITH FIXES (example), all else VALID incl. Theorem F1, (OM_C) C = 3, F2, F2′, F4; NEW AFAWCT. Awaiting blind F.
 - N178 constructor E done (07:15 PT): claims **‖P_t‖_{1→∞} ≤ Cγ^{1/2}log γ (t ≥ 2) ⟹ exponent exactly ½** (Lemma E4 replaces the false (M2D)). Hostile E
   (bc-3705946f…) and blind E (bc-c727e4f2…; R1–R4) launched (07:19 PT).
   Hostile E (07:35 PT): Theorem E VALID WITH FIXES, Corollary E1 VALID; Lemma 4.5 (one-pass in the ledger) re-derived by this audit; NEW AFAWCT. Blind E (07:37 PT):
