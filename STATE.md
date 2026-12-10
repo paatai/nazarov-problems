@@ -1962,7 +1962,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   recorded unaudited (modest), no audit commissioned.
   Paper v7 written (13:21 PT; 86 pp., 1.09 MB; main.tex 041ab09f…, main.pdf 342aef49…): new §1.9 and Section 14 (Proposition WI, Theorems IP*, T*, Corollaries
   AC*, M*, V*, Proposition FE; † on the hostile-only items); (H1) versions kept; Problems 1 and 3 answered; (NS) as ν(A″) = 0 and (H1-loc) open. Paper v7 audits launched.
-  Paper v7 audit 1 (14:06 PT): PASS WITH FIXES (ν ≠ 0 in §1.9; WI two-pass only in the blind's form, §1.12 and Remark 14.27; optional: defect A²Θg(0)). Awaiting audit 2.
+  Paper v7 audit 1 (14:06 PT): PASS WITH FIXES (ν ≠ 0 in §1.9; WI two-pass only in the blind's form, §1.12 and Remark 14.27; optional: defect A²Θg(0)). Audit 2
+  (14:10 PT): PASS WITH FIXES (same two points). Revision 1 (14:13 PT): 15 replacements; main.tex dba85253…, main.pdf 0786e93f…, 86 pp.; confirmations requested.
 - N178 constructor F done (09:07 PT): claims **log γ is needed** (‖P_Tρ₀‖_∞ ≥ cγ^{1/2}T⁻¹log γ for γ ≥ γ₀, 1 ≤ T ≤ γ^{1/2}) and the upper bound for all t ≥ 1 ⟹
   **exact order γ^{1/2}log γ on t ∈ [1,2]**. Hostile F (bc-bebcb1f2…) and blind F (bc-dbb011d4…; R1–R6) launched (09:10 PT).
   Hostile F (09:32 PT): F1, F8, F9 VALID (minor fixes 1–4; F8's a < 1 < r₀ hitting-density dependency to disclose); NEW AFAWCT. Blind F (09:36 PT):

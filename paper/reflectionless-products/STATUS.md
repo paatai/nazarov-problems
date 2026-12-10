@@ -1,3 +1,18 @@
+## Version 7, revision 1 (coordinator, 2026-12-10 22:13 UTC) — awaiting confirmation by both auditors
+
+Both v7 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v7.md`, md5 8b850869fad34bb92a25702ab0e85924: fixes 1–3, optional 1–10; audit 2
+`AUDIT_paper_2_v7.md`, md5 560629e3126699e1977afe18fbd64e27: R1 (or R1-alt), R2 (four pairs), optional O1–O8); no mathematical error. Revision 1 = 15 exact
+replacements: (1) §1.9 standing assumption ν ≠ 0 (a1 fix 1 = a2 R1-alt); (2)–(5) Proposition WI two-pass only for intervals whose endpoints have finite upper
+density or are screened by a gap, audit-only in its stated generality: a † sentence at line 501 and three edits of §1.12 (a2 R2, which covers a1 fix 2(a),(b));
+(6) Remark 14.27: 'for the intervals described in (b)' (a1 fix 3 = a2 O2); (7) §1.2: 'every nonzero k-reflectionless measure that is not a single atom …; for a
+single atom such an identity holds trivially' (a1 opt. 1); (8)–(9) the defect: 'the exact defect of Lemma 14.11' in §1.12 and A²Θg(0) in Remark 14.28(a) (a1 opt. 2
+= a2 O7); (10) Remark 14.28(a): g = 1, and in some cases also g(t) = t, t² (a1 opt. 3); (11) §15: 'the field is known to be constant ν-a.e. only off A′' (a1 opt. 5);
+(12) Theorem S paragraph: 'a genuine restriction on the measures to which the proof applies; whether it excludes any k-reflectionless measure is open' (a2 O3);
+(13) Corollary 14.20: 'a translate of' (a2 O4); (14) line 547: 'that assume (H1)' (a2 O5); (15) proof of Proposition 14.25: the sign of c − W^Ω(b) (a2 O6). Not adopted:
+a2 O1 (not needed with R1-alt); the letter S (a1 opt. 7 = a2 O8; harmless); a1 opt. 4, 6, 8, 9, 10 (no change needed). `main.tex` md5 dba85253df4256a2d16c12f68c498253;
+`main.pdf` md5 0786e93f6478e2487e9b0a417ccc0cbf, 86 pages; four pdflatex passes in `/tmp/refl_v7_rev1_221236` (SOURCE_DATE_EPOCH as before): 0 errors, 0 warnings,
+0 overfull or underfull boxes, no '??'; Author 'Curated by Paata Ivanisvili', Creator and Producer empty.
+
 ## Version 7: written, not yet audited (2026-12-10, paper writer)
 
 Coordinator's note (2026-12-10 21:24 UTC): the PDF size above 1 MB is accepted — the 1 MB limit of ROLES.md concerns data files, not the papers; the build
