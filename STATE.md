@@ -1895,6 +1895,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - **Seventh follow-up wave (launched 10:03 PT; constructors ~2.5 h, ≤ 2 cores at nice 10, incremental saving):** N178 constructor G (bc-c950a5b5…): the main
   question Q1 — general lower bound τ_C ≥ cL²/(γ + log(2 + εM₀L²/γ)) (NOTE C5) and the matching upper bound in the diffusion-dominated regime (the two-sided form);
   N060 constructor G (bc-ba5b72df…): Lemma NS (ν(A′) = 0 under (H1), i.e. atoms + continuous density) and whether (H1) is automatic (or a counterexample without it).
+  N178 constructor G done (10:31 PT): Theorem A (lower bound, all parameters, arrival constraint), Lemma B2 (trapping), Theorem B (upper bound
+  min{4L²/γ, L²/(4a)} + 2), Corollary C (two-sided in the polynomial regime), Corollary D (additive log γ never needed); gap regime conditional on Lemma T.
+  Hostile G (bc-ecb9b3a6…) and blind G (bc-e6176284…; isolated packet /tmp/n178_blindG; outputs in /tmp/n178_blindG/out/) launched (10:36 PT).
   Checkpoint 10:00 PT: remote in sync; README intro/disks from the generator; nothing stalled; load ~0.3. Added N029 constructor F (10:10 PT, bc-9203ce27…):
   (OM_C) and question (a) for fixed λ ∈ (0,1) and every p (dimension-free gain or ε* → 0).
 - N178 constructor E done (07:15 PT): claims **‖P_t‖_{1→∞} ≤ Cγ^{1/2}log γ (t ≥ 2) ⟹ exponent exactly ½** (Lemma E4 replaces the false (M2D)). Hostile E

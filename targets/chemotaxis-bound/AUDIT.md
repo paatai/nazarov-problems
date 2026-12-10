@@ -217,3 +217,16 @@ only): Lemmas F-A and F2 as stated (the blind proved R1 through its own analogue
 Required fixes: hostile (1)–(4). Novelty: NEW AS FAR AS WE CAN TELL. **N178 stays PARTIAL (substantially stronger).** Open: the dependence on T for T > 2 (between
 cγ^{1/2}T⁻¹log γ, for T ≤ γ^{1/2}, and Cγ^{1/2}log γ); the two-sided form of τ_C outside the regime; whether the additive log γ of Theorem 1.1 is ever needed; Q2(b) (the
 delay). Paper version 6 writer launched.
+
+## Seventh pass (constructor G, finished 2026-12-10 10:31 PT; `constructor_G.md`, 438 lines, md5 a75da2795f9c4964ee1962a0efc9f1ff) — UNAUDITED
+Target: the main question Q1 (two-sided form of τ_C). Setting (S): radial, χ_{B₁} ≤ η ≤ 1, supp η ⊂ B₂, ρ₁(·,0) = 0 on B_{L/2}, L ≥ 8. Claims [proved]: **Theorem A
+(all parameters): τ_C > L²/(16(ω+4)Λ_A), Λ_A = max{1, γ, 8 min{log⁺(εM₀L²), log⁺(2M₀/θ)}}** (the paper's Theorem D(ii) plus an 'arrival constraint': the reacted
+mass is ≤ 2M₀e^{−Λ/8}); Lemma B1 (Gamma-law early arrival: P(τ₁ ≤ s) ≥ e^{−|y|²/(4s)}); **Lemma B2 (trapping: from the unit circle the flat-top flow keeps mass
+≥ c₃ in B_{1/2} at every time ≥ ½, γ ≥ 1000; replaces the L¹-convergence step that produced the log γ)**; Proposition P (KNRY's pass-through with the needed mass
+m* ≍ γ/ε; Harnack with a time gap); **Theorem B: if supp ρ₁(·,0) ⊂ {L/2 ≤ |x| ≤ L}, χγ/ε ≥ c, γ ≥ γ₀ and a = log(M₀/(C₀(c)(γ/ε + θ))) ≥ 0, then
+τ_C ≤ min{4L²/γ, L²/(4a)} + 2**; **Corollary C (under (1.6)): τ_C ≤ 4L²/max{γ, log(εM₀)} + 2; two-sided τ_C ≍_K L²/max{γ, log(εM₀)} whenever
+min{L², 2/(εθ)} ≤ (εM₀)^K**; **Corollary D: the additive log γ of (1.7) is never needed for such data; τ_C ≍ L²/γ already for L² ≥ γ** (extends the paper's
+Corollary E); Proposition T0 (trapping in the gap regime). [conditional on the missing Lemma T (trapped mass reacts at rate ≥ κεθγ^{−C})] Theorem T: in the gap regime
+(L² and 1/(εθ) super-polynomial in εM₀) τ_C ≍ L²/max{γ, log min{εM₀L², M₀/θ}}, so the sheet's formula and the source's belief would fail there.
+Hostile audit G (bc-ecb9b3a6…) and blind reconstruction G (bc-e6176284…; level 1, `blind_statements_G.md`: R1–R4; isolated packet /tmp/n178_blindG with the
+audit record through the sixth pass, NOTE, the paper v5, constructor A, the source TeX, the sheet; no repository access) launched (10:36 PT).
