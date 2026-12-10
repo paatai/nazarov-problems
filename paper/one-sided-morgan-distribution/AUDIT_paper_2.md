@@ -556,3 +556,199 @@ which is the constant of the one-sided Morgan theorem.
 | `f_required_fixes_check.py` | `f_required_fixes_check_output.txt` | Uniqueness of every Old string and builds of the patched copies (§2.4) |
 
 The `f*` programs take the path of `main.tex` or `code/` as an argument and only read it. All programs were run from copies in `/tmp`.
+
+## Confirmation round (revision 1)
+
+Date: 2026-12-10 (UTC). Revision 1 is commit e46ef551. I compared its `main.tex` word by word with version 1 (`git show a6fac085:paper/one-sided-morgan-distribution/main.tex`; 43 lines inserted, 42 deleted). I also read `AUDIT_paper_1.md` and the fix table of `STATUS.md` (R1–R8). No git command that writes was run. `main.tex`, `main.pdf`, `STATUS.md`, `code/` and `targets/` were not modified. The new scratch files are `code_audit2/c1_*` and `code_audit2/c2_*` (C4).
+
+### Files checked
+
+| file | md5 | check |
+|---|---|---|
+| `main.tex` | `e9de86bb97d9b56cd4400b5bc819318c` | matches the brief and `STATUS.md`; identical to the file in commit e46ef551 |
+| `main.pdf` (working tree) | `c8cdcbd87fcabbae3d2e3f26f8f48030` | matches; 20 pages, 777 740 bytes |
+| `STATUS.md` | `f8cbd8257727ccbbc9b6bb150d6785ea` | matches |
+| `AUDIT_paper_1.md` | `6e699b567c186f72b75e290e30d1509e` | as listed in `STATUS.md` R1 |
+| `code/a1_threshold_direct_quadrature.py` and output | `a795313874facf5261e1af11e6ce933b`, `292dfbb34053fedfa3d2f60b24ec0a28` | byte-identical to the files in `code_audit2/` |
+| `code/a1b_threshold_steepest_descent.py` and output | `88ec43c8dbca0e91aa3676677ecf858b`, `cde6472d4597765ebefd2cf79566f691` | byte-identical to the files in `code_audit2/` |
+| `data/pdf/arch_paper.tex` (English file of [N93]) | `347f6f8b717c4c5e0c658726c2e49bb3` | l. 1682, 2116, 2138–2162, 2196, 2220–2228, 2339–2349; reference 9 |
+| Demange's memoir (third-party PDF kept in `/tmp`) | `66866d4a4a7569e26050db7f5221f62c` | the same copy as the other two readers; p. 7 and §1.6 (pp. 24–32) |
+| Dzhrbashyan 1957 (scan kept in `/tmp`) | `302a718a89e0a0053eb3229523e90eab` | the remark on pp. 10–11 |
+| `targets/one-sided-distribution-uncertainty/blind_reconstruction_A.md` | `e285f16a2e670fb7aedc0589478c85eb` | Lemma A |
+| `catalog/papers/P004.md` | `8cf288ab47f355132487254440a7bad5` | the nature of [N92] |
+
+The three md5 values of the brief were checked first and again at the end.
+
+### Verdict: FAIL
+
+All twelve of my required fixes are in Revision 1: eight exactly as I specified them, and four (F1, F4, F6, F8) in merged or ruled wording. All are correct except two details, and both details come from my own round-1 texts. The other audit's fixes, the merged edits, the attribution and literature rulings and the writer's additions are correct. The build is clean and the formalities are met. Two statements are still wrong:
+
+- **R1.** §8 item 7 and the `r2_extremal.py` row of the §10 table say that r2's quadrature has not converged "for \(q<2\) and \(\lvert x\rvert\ge1\)". At \(q=1.5\), \(x=-1\) it has converged. There the quadrature routine's own error estimate is at most \(4\cdot10^{-33}\) of the value, and r2's \(\log\lvert f\rvert\) and \(\log\lvert f_1\rvert\) agree with a1b to within \(2\cdot10^{-29}\). This is why r2 prints the correct \(-1.1444\) at that point. The statement holds for \(q=1.25\), \(\lvert x\rvert\ge1\) and for \(q=1.5\), \(\lvert x\rvert\ge1.5\), where the error estimates lie between 0.047 and 0.45 of the value. The overstatement is mine (§2.3, F8 and decision 3(b) of my report), and the ruling's wording took it over.
+- **R2.** §1.5 lists "§1.6 of Demange's memoir (pp. 24–27)" among the sources read. §1.6 runs from p. 24 to p. 32, and Chapter 2 starts on p. 33. Pages 24–27 run up to Lemma 1.6.6 and contain everything the paper uses. The page range comes from my F4b.
+
+Both are text-only changes, given as three Old/New pairs at the end of this section. No theorem, proof or quoted number changes. A copy of `main.tex` with the three replacements builds cleanly and still has 20 pages (C5).
+
+### C1. My required fixes
+
+| fix | in Revision 1 | check |
+|---|---|---|
+| F1 (translation, l. 73) | the other audit's wording "I have not been able to obtain a good analogue …" (A1 F4) | same sense as mine; "The emphasis is ours." follows the quotation (S2) |
+| F2 (misprint lines, l. 116) | verbatim | l. 2223 and 2226 print \((\sin\frac\pi2)^q\); A1's range l. 2196–2228 is also right, since l. 2228 ends the reduction |
+| F3 (Corollaries 4.8 and 4.9) | verbatim (l. 167, 440, 448) | † in both headers; moved from "Checked by both passes" to the † list |
+| F4 (Remark 5.2; access list) | Remark 5.2 merged with A1 F7a, as ruled; access list with "(pp. 24–27)" | Remark 5.2 is correct (C3, item 1); the page range is R2 |
+| F5 (§9 item 6) | deleted | §9 has five items |
+| F6 (Example 6.3, last sentence) | merged with A1 F2 | correct, including the writer's parenthesis (C3, item 6) |
+| F7 (Proposition 7.2) | verbatim (l. 605) | — |
+| F8 (§8 item 7) | rewritten, as ruled | every quoted number is correct. These are 471.506, 31.739 and 9.806; the twelve values, which lie between \(-5.29\) and \(-0.28\); r2's 471.505, 31.738 and \(-5.064\) against a1b's \(-5.283\); and r2's ratios 0.846 and 1.244 at \(q=1.25\). a1b agrees with a1 at all six points where both compute, to all digits a1b prints (four or five decimals). The r2 sentence is R1 |
+| F9 (§8 item 12) | verbatim (l. 659) | — |
+| F10 ([BD] volume) | verbatim (l. 709) | — |
+| F11 (three DOIs) | verbatim (l. 712, 736, 745) | — |
+| F12 (§8 item 8) | verbatim (l. 655) | — |
+
+No Old string of F1–F12 remains in `main.tex`. I checked this with the lists of `f_required_fixes_check.py`.
+
+### C2. The other audit's fixes and the edits made with them
+
+- **A1 F1, F4, F7, F8, F12** coincide with my F7, F1, F4 + F5, F12 and F11 (C1).
+- **A1 F2**, merged with my F6: correct (C3, item 6).
+- **A1 F9** was superseded by the ruling (my F8).
+- **A1 F3.** l. 2140–2159 (C3, item 3), l. 2196–2228, and l. 2223 and 2226 are all right.
+- **A1 F5.** "announced, with proofs in [N93]": `catalog/papers/P004.md` says the note is an announcement without proofs and that the proofs are in P005 = [N93].
+- **A1 F6.** On p. 10 the scan's text layer is garbled but legible, and it agrees with the other audit's quotation "f(t) ∈ L₁(−∞,+∞) и f(t)e^{p(t)} ∈ L₁(0,+∞), то функция Φ(z) будет аналитической в верхней полуплоскости Im z > 0". So "(0,+∞)" and "the upper half-plane" are right. Condition (4) involves Φ only through \(\log\lvert\Phi(u)\Phi(-u)\rvert\), so the reflection sentence is right too.
+- **A1 F10.** The output of `check_theorem_M_constants` shows the grid δ = 1/2, X ∈ {5, 50, 300}, s ∈ {0.9, 0.3, 10⁻², 10⁻⁵, 10⁻¹⁰}, with largest ratio 0.9753 (output l. 21).
+  - For well-separated bumps the measure is \(\sqrt{\log(1/s)/\pi}+2\sqrt{\log(\delta/s)/\pi}\).
+  - Its ratio to \(3\sqrt{\log(2/s)/\pi}\) tends to 1 as s → 0.
+  - So "the factor 3 cannot be lowered" is right.
+- **A1 F11.** r6 prints the minima 13.0892, 4.2393, 2.4453, 1.9520 and 1.6472 of the exact minimum of \(\int_J\lvert q\rvert^2\) divided by the bound. All five are correctly rounded down.
+- **A1 suggestions**, all applied correctly:
+  - S1: \(r_2=\max\{2,1+t_0\}\), so \(U\ge r_2^q\) implies \(U\ge2\), and both (4.5) and (4.6) hold.
+  - S2, merged with my S5.
+  - S3: C3, item 7.
+  - S4, merged with my S3.
+  - S5: N93 l. 2142–2143 assume \(p\in[2,\infty)\), \(f\in S\).
+  - S6: N93 labels the result Corollary 2.3 at l. 2116 and calls it Theorem 2.3 at l. 1682, 2339–2340 and 2349.
+  - S7 = my S1; S9: C3, item 6; S10 = my S9; S11 = my F9.
+  - S12: [Ben] before [BD], [Hv] before [HJ].
+  - S13: "in substance".
+- **My suggestions** S2, S3, S4, S6, S7 (C3, item 8), S8 and S10 are applied correctly.
+- **Rulings.**
+  - The eight neutral-attribution edits read correctly.
+  - The attribution note matches its three sources: N93 l. 2140 with reference 9 (Morgan, J. London Math. Soc. 9), Demange p. 25, and [BD] §7 ("Previous one-sided versions of Morgan's Theorem are due to Nazarov [33]").
+  - The gap sentence in "Novelty" is accurate.
+  - The software names in §10 are kept, as ruled.
+
+None of these edits introduces an error.
+
+### C3. The writer's flagged points (`STATUS.md` R7)
+
+1. **Remark 5.2: correct.**
+   - Demange uses the paper's Fourier convention: \(\hat f(y)=\int f(x)e^{-2i\pi xy}\,dx\), on p. 7.
+   - (1.32) is transcribed correctly for d = 1, and the memoir does print \(\lvert x_1\rvert^q\) in the second condition, so the misprint note is right. χ₊ is as stated.
+   - The identity holds: \(B^{1/p}B'^{1/p'}=(2\pi/p)^{1/p}a\,(2\pi/p')^{1/p'}b=2\pi ab/(p^{1/p}p'^{1/p'})\).
+   - The reflection argument is complete: after \(x\mapsto-x\) both weighted functions are bounded and measurable, hence tempered.
+   - The last sentence renders p. 27 faithfully ("this example gives a solution for any ab < sin(π/p)"). The losses \(e^{o(\lvert x\rvert^p)}\) and \(e^{o(\lvert\operatorname{Im}z\rvert^p)}\) are those of (1.35) and of the bound before it.
+   - The rest of §1.6 (pp. 28–32: Theorems 1.6.7, 1.6.8, 1.6.11, Lemma 1.6.10, Remarks 1.6.9, 1.6.12) concerns p = 2 only and does not affect the remark.
+2. **Attribution page.** The writer is right. Demange's sentence "Nazarov gave in [23] an interesting analogue of Theorem 1.1.6 …" is on p. 25, under the running head "1.6. ONE-DIRECTIONAL CONDITIONS 25". My report says p. 24 (§4 table and decision 1), which is wrong. The paper gives no page number there, so nothing changes.
+3. **l. 2140–2159.** Correct. l. 2140 is the attribution, l. 2142–2156 the theorem (both parts), and l. 2158–2159 the quoted sentence.
+4. **§8 item 7.** See R1. My round-1 report gave error estimates at only two points. `c1_r2_convergence_all_points.py` replicates r2's integrand, break points and quadrature call (it reproduces every value r2 prints) at all of r2's points. Results for \(q<2\), \(\lvert x\rvert\ge1\), where "estimate" is the largest error estimate of the quadrature routine on one of r2's ten subintervals, divided by the value, and "error" is r2's \(\log\lvert\cdot\rvert\) minus a1b's:
+
+   | \(q\) | \(x\) | \(f\): estimate | \(f\): error | \(f_1\): estimate | \(f_1\): error |
+   |---|---|---|---|---|---|
+   | 1.25 | −1 | 2.7e−1 | −9.7e−2 | 2.8e−1 | −9.7e−2 |
+   | 1.25 | −1.5 | 3.3e−1 | −2.3e−2 | (not printed by r2) | |
+   | 1.25 | −2 | 4.5e−1 | −1.7e−1 | 4.5e−1 | −1.7e−1 |
+   | 1.25 | −3 | 3.0e−1 | +2.2e−1 | 3.0e−1 | +2.2e−1 |
+   | 1.5 | −1 | 3.8e−33 | −1.5e−29 | 2.1e−33 | −1.7e−29 |
+   | 1.5 | −1.5 | 4.7e−2 | −3.0e−4 | (not printed by r2) | |
+   | 1.5 | −2 | 6.9e−2 | +5.8e−3 | 7.2e−2 | +5.8e−3 |
+   | 1.5 | −3 | 1.1e−1 | +1.2e−2 | 1.1e−1 | +1.2e−2 |
+
+   At \(x=-0.5\) for all \(q\), and for \(q=2\) at all \(x\), the estimates are at most \(2.2\cdot10^{-7}\) and the errors at most \(7\cdot10^{-12}\). The agreement at \(q=1.5\), \(x=-1\) is therefore not chance: the quadrature converged there.
+5. **The new §1.5 sentence** describes my audit correctly. I re-derived every proof, including those of the statements marked †, ∗ and ‡, reran all programs, and found no error that changes a theorem.
+6. **Example 6.3: both additions are correct.**
+   - **The parenthesis.** Fix X, and let \(s=C_Xe^{-B't^2}\) with t large.
+     - For large t the superlevel intervals of the two Gaussian terms overlap, so \(\{\xi<0:\lvert\hat f_X(\xi)\rvert>s\}\) is an interval with right end 0 and left end \(-X-\sqrt{\log(\delta/s)/\pi}+o(1)\).
+     - Since \(\sqrt{\log(\delta/s)/\pi}=t\sqrt{B'/\pi}+O(1/t)\), its length is \(X+t\sqrt{B'/\pi}+o(1)\).
+     - So the length is at most t for all large t exactly when \(B'<\pi\).
+   - **The normalization note.**
+     - \(\|f_X\|_2^2/\|\varphi\|_2^2=1+\delta^2+2\delta e^{-\pi X^2/2}\in[1,(1+\delta)^2]\).
+     - κ = σ/(1−σ) depends only on Σ, L and λ (l. 502–509).
+     - The bound \(\kappa\ge\delta^2/(4L\beta_\Sigma)-1\) is unchanged when f is scaled, because the lower bound δ/2 for \(\lvert\hat f_X\rvert\) on J and \(\beta_\Sigma^{1/2}\) scale by the same factor.
+7. **Havin quotation.** The extension is verbatim against the copy of the survey text I read in round 1. The gloss on (19) (the pointwise majorization \(\lvert f(t)\rvert\le M(\lvert t\rvert)\), \(\lvert\hat f(\lambda)\rvert\le N(\lvert\lambda\rvert)\)) is right. The new clause on [HJ] matches Havin's "The results of this section (with their proofs and references) can be found in [HJ], p.128-137".
+8. **Lemma 2.1.** The qualification is accurate. With \(y_0=1\), Lemma A of the blind reconstruction has the same kernels, the bounds of (i) and the inequality (iii). Its arc bound is \(Q_R\le32\sin\psi/(\pi R)\) for \(R\ge2\), against \(8\sin\tau/(3\pi U)\) in (ii).
+9. **Item numbering.** The writer is right: the threshold item is §8 item 7, and item 6 is the extremal function of [N93]. My report's "item 6" (§1 table, §2.3, F8, decision 3) and the "item 6" printed by a1b mean item 7. F8's Old string and line number were right, so the fix landed in the right place.
+
+### C4. Reruns
+
+All from fresh copies in `/tmp`:
+- `a1b_threshold_steepest_descent.py`: output byte-identical to `code/` (about 6 s).
+- `r2_extremal.py`: byte-identical (about 3 s), so the r2 values quoted in item 7 are the ones it prints.
+- `a1_threshold_direct_quadrature.py`: identical except one printed running time, "[34.7s]" against "[34.9s]" on the line \(q=1.25\), \(x=-1\) (about 51 s in total).
+- The 28 version-1 files of `code/` are unchanged since a6fac085. Only the four files above were added.
+- New: `c1_r2_convergence_all_points.py` (12 s), which loads a1b from the same folder, and `c2_remaining_fixes_check.py`, with their outputs.
+
+### C5. Build and formalities
+
+- **Build.** I built in a fresh directory in `/tmp` with four compilation passes in non-stop mode with halt on error, and every pass exits 0.
+  - The final log has no LaTeX or package warnings, no undefined references or citations, no overfull or underfull boxes and no rerun request.
+  - The extracted text contains no "??".
+  - The PDF has 20 pages, and all fonts are embedded.
+  - The extracted text, plain and with layout, is identical to that of the working-tree `main.pdf`, and both files have 777 740 bytes; the md5 differs only through the build timestamps.
+- **Metadata.** The PDF title is the paper's title, the author is "Curated by Paata Ivanisvili", and Creator and Producer are empty. The author line in `main.tex` is unchanged.
+- **Names.** There is no e-mail address in `main.tex` or the PDF text. The prescribed sentence appears once, as the acknowledgment, and no other company or product name occurs.
+- **Patched copy.** The copy with R1a, R1b and R2 also builds with four clean passes and has 20 pages.
+
+### C6. Notes (no change required)
+
+- The closing remark printed by a1 (in `code/`, an unchanged copy) also says that r2 "is inaccurate for q<2 and |x|>=1", one sentence after noting agreement at \(q=1.5\), \(x=-1\). The paper does not quote it, and the copy must stay unchanged, so I leave it.
+- `STATUS.md` repeats the R1 statement in R3 (row "A1 F9 / A2 F8"), in R7 item 4 ("happens to agree") and in the r2 row of the code table, and the R2 page range in R1. These should be updated with the revision.
+- Optional: §8 item 7 uses "paper audit 2" before §10 defines it; "(Section~\ref{sec:code})" after the first use would help.
+
+### Corrections to my round-1 report
+
+Four statements in my round-1 report are wrong:
+- Demange's attribution sentence is on p. 25, not p. 24.
+- The threshold examples are §8 item 7, not item 6.
+- r2's quadrature converged at \(q=1.5\), \(x=-1\). So §2.3 and F8 should say "unconverged for \(q=1.25\), \(\lvert x\rvert\ge1\) and \(q=1.5\), \(\lvert x\rvert\ge1.5\)", and the list of r2's converged values in decision 3(b) also includes \(q=1.5\), \(x=-1\).
+- §1.6 of the memoir ends on p. 32, not p. 27.
+
+The first two do not affect the paper. The last two are R1 and R2.
+
+### Required changes (exact Old/New)
+
+Each Old string occurs exactly once in `main.tex` (`c2_remaining_fixes_check_output.txt`).
+
+**R1a.** Line 654 (§8 item 7). Old:
+```tex
+For $q<2$ and $|x|\ge1$ the quadrature of \texttt{r2\_extremal} along the horizontal line through the saddle point has not converged:
+```
+New:
+```tex
+For $q=1.25$ and $|x|\ge1$, and for $q=1.5$ and $|x|\ge1.5$, the quadrature of \texttt{r2\_extremal} along the horizontal line through the saddle point has not converged:
+```
+
+**R1b.** Line 689 (§10, row of `r2_extremal.py`). Old:
+```tex
+Theorem~\ref{thm:sharp} (not converged for $q<2$, $|x|\ge1$);
+```
+New:
+```tex
+Theorem~\ref{thm:sharp} (not converged for $q=1.25$, $|x|\ge1$ and for $q=1.5$, $|x|\ge1.5$);
+```
+
+**R2.** Line 171 (§1.5, "What we could access"). Old:
+```tex
+\S1.6 of Demange's memoir \cite{Dem} (pp.~24--27),
+```
+New:
+```tex
+pp.~24--27 of \S1.6 of Demange's memoir \cite{Dem},
+```
+If the writer has read the whole section, `\S1.6 of Demange's memoir \cite{Dem} (pp.~24--32),` is equally correct.
+
+### Files added to `code_audit2/` in this round
+
+| Program | Output | Purpose |
+|---|---|---|
+| `c1_r2_convergence_all_points.py` | `c1_r2_convergence_all_points_output.txt` | error estimates and actual errors of r2's quadrature at every point it prints (C3, item 4) |
+| `c2_remaining_fixes_check.py` | `c2_remaining_fixes_check_output.txt` | uniqueness of the Old strings of R1a, R1b, R2, and builds of the unpatched and patched copies (C5) |

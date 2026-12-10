@@ -1,0 +1,32 @@
+C1. r2_extremal.py quadrature (horizontal line through the saddle) at every printed point, mu = 1
+    r2 value = r2's own call; est = largest per-interval error estimate of mp.quad / |value|;
+    actual = r2's log|.| minus the steepest-descent log|.| (a1b)
+  f   (check (c))
+    q=1.25 x=-0.50: -log|f|/|x|^p: r2 379.24755, |f|/saddle 1.00089; est 1.4e-39; actual -6.55e-30
+    q=1.25 x=-1.00: -log|f|/|x|^p: r2 467.70271, |f|/saddle 0.90774; est 2.7e-01; actual -9.68e-02
+    q=1.25 x=-1.50: -log|f|/|x|^p: r2 470.93494, |f|/saddle 0.97696; est 3.3e-01; actual -2.33e-02
+    q=1.25 x=-2.00: -log|f|/|x|^p: r2 471.37869, |f|/saddle 0.84569; est 4.5e-01; actual -1.68e-01
+    q=1.25 x=-3.00: -log|f|/|x|^p: r2 471.50470, |f|/saddle 1.24424; est 3.0e-01; actual +2.19e-01
+    q=1.5  x=-0.50: -log|f|/|x|^p: r2 20.32614, |f|/saddle 1.00494; est 1.3e-41; actual -2.74e-15
+    q=1.5  x=-1.00: -log|f|/|x|^p: r2 30.04522, |f|/saddle 1.00065; est 3.8e-33; actual -1.49e-29
+    q=1.5  x=-1.50: -log|f|/|x|^p: r2 31.23771, |f|/saddle 0.99989; est 4.7e-02; actual -3.04e-04
+    q=1.5  x=-2.00: -log|f|/|x|^p: r2 31.55843, |f|/saddle 1.00588; est 6.9e-02; actual +5.78e-03
+    q=1.5  x=-3.00: -log|f|/|x|^p: r2 31.73817, |f|/saddle 1.01247; est 1.1e-01; actual +1.24e-02
+    q=2.0  x=-0.50: -log|f|/|x|^p: r2 7.58014, |f|/saddle 1.00000; est 6.7e-45; actual -3.23e-33
+    q=2.0  x=-1.00: -log|f|/|x|^p: r2 9.29724, |f|/saddle 1.00000; est 1.1e-46; actual -3.27e-31
+    q=2.0  x=-1.50: -log|f|/|x|^p: r2 9.61522, |f|/saddle 1.00000; est 2.5e-41; actual -8.67e-31
+    q=2.0  x=-2.00: -log|f|/|x|^p: r2 9.72651, |f|/saddle 1.00000; est 7.9e-41; actual +1.53e-30
+    q=2.0  x=-3.00: -log|f|/|x|^p: r2 9.80601, |f|/saddle 1.00000; est 2.1e-07; actual -1.96e-12
+  f_1 (check (d))
+    q=1.25 x=-0.50: log|f_1|+B_*|x|^p: r2 -0.8296; est 5.8e-40; actual -7.59e-30
+    q=1.25 x=-1.00: log|f_1|+B_*|x|^p: r2 -2.6342; est 2.8e-01; actual -9.66e-02
+    q=1.25 x=-2.00: log|f_1|+B_*|x|^p: r2 -4.4369; est 4.5e-01; actual -1.68e-01
+    q=1.25 x=-3.00: log|f_1|+B_*|x|^p: r2 -5.0643; est 3.0e-01; actual +2.19e-01
+    q=1.5  x=-0.50: log|f_1|+B_*|x|^p: r2 -0.2856; est 7.1e-41; actual -7.04e-16
+    q=1.5  x=-1.00: log|f_1|+B_*|x|^p: r2 -1.1444; est 2.1e-33; actual -1.72e-29
+    q=1.5  x=-2.00: log|f_1|+B_*|x|^p: r2 -2.1334; est 7.2e-02; actual +5.80e-03
+    q=1.5  x=-3.00: log|f_1|+B_*|x|^p: r2 -2.7272; est 1.1e-01; actual +1.25e-02
+    q=2.0  x=-0.50: log|f_1|+B_*|x|^p: r2 -0.4368; est 1.8e-44; actual -1.70e-31
+    q=2.0  x=-1.00: log|f_1|+B_*|x|^p: r2 -0.8760; est 4.6e-47; actual -2.92e-31
+    q=2.0  x=-2.00: log|f_1|+B_*|x|^p: r2 -1.4224; est 5.8e-41; actual -4.62e-31
+    q=2.0  x=-3.00: log|f_1|+B_*|x|^p: r2 -1.7764; est 2.2e-07; actual -6.06e-12

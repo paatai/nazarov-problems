@@ -578,6 +578,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
     copy audit 2's a1_threshold scripts into code/ and quote accurate values (supersedes audit 1's F9 variant); software names kept. Revision 1 by the writer.
     Revision 1 done (22:09 PT): all 24 required fixes merged; 20 pp. (from 19), clean; main.tex e9de86bb…, main.pdf c8cdcbd8…; audit 2's two threshold scripts copied
     into code/. Source + STATUS + code committed (PDF held back). Confirmation requests sent to both auditors.
+    Audit 2 confirmation of revision 1 (22:26 PT): FAIL on three text replacements only (r2 non-convergence range: q = 1.25, |x| ≥ 1 and q = 1.5, |x| ≥ 1.5,
+    at lines 654 and 689; Demange page range line 171). Revision 2 after audit 1's confirmation.
 
 ## Twenty-second wave: second passes (launched 2026-12-08 11:58 PT; ~3 h; ranked list `targets/SECOND_PASS_CANDIDATES.md`, all STILL OPEN)
 - mini-observations / N146: the |E|^{c+ε} sublevel bound of Borichev–Nazarov–Sodin via equal-mass atomisation + BNS comparison lemma;

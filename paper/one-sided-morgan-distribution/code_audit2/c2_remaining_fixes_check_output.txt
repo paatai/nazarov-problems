@@ -1,0 +1,6 @@
+R1a  occurrences of Old = 1, of New = 0  line 654
+R1b  occurrences of Old = 1, of New = 0  line 689
+R2   occurrences of Old = 1, of New = 0  line 171
+all Old strings unique and no New string present yet: True
+unpatched copy: pdflatex rc = 0 | pages = 20 | LaTeX warnings = 0 | undefined = 0 | overfull = 0 | underfull = 0 | '??' in text = 0
+copy with R1a, R1b, R2: pdflatex rc = 0 | pages = 20 | LaTeX warnings = 0 | undefined = 0 | overfull = 0 | underfull = 0 | '??' in text = 0
