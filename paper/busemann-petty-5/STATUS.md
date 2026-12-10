@@ -1,3 +1,12 @@
+## Version 5, revision 1 (coordinator, 2026-12-10 16:25 UTC) — awaiting confirmation by both v5 auditors
+
+Both v5 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v5.md`: R1–R3, credits; audit 2 `AUDIT_paper_2_v5.md`: R1–R4, numerics); no mathematical error (§8
+re-derived line by line; the † removal from Lemma 7.3 justified). Revision 1 = 7 exact replacements: credits — Lemma 8.3's proof is the blind reconstruction's (with
+Lemma 8.2(b) replacing a mean value inequality) (a1 R1); Lemma 6.5 (lem:intform) added to the lemmas used for Theorem 6.7 with k = 1 (a1 R2); 'checked the numerics
+of the write-up' (a1 R3); §9.10 polygon descriptions and printed bounds (a2 R1–R3); §11 'four scripts' (a2 R4). `main.tex` md5 `2b7a62ef2be6506523cec196be4fc349`;
+`main.pdf` md5 `5e6820a74f7eb5ae6940fd307481d693`, 45 pages; four pdflatex passes in `/tmp/bp5_v5_rev1_162355`: 0 errors, 0 warnings, 0 overfull or underfull boxes,
+no '??'.
+
 ## Version 5
 
 Status: **VERSION 5: WRITTEN 2026-12-10 (started 15:34, finished about 15:58 UTC), NOT YET AUDITED.** It supersedes version 4 FINAL

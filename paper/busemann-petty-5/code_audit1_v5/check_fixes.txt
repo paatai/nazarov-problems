@@ -1,0 +1,36 @@
+main.tex md5 2f9adb5f0206ed7afa21ea501c9e490f (expected 2f9adb5f0206ed7afa21ea501c9e490f): match
+formalities: author line: OK; pdfauthor: OK; acknowledgment sentence (by md5) after \subsection*{Acknowledgments}: OK; acknowledgment sentence exactly once in main.tex: OK; no URL, \url, \href, e-mail, \thanks, \address: OK
+required fixes:
+  R1 credits (version 5): the proof of Lemma G2 is the blind reconstruction's: Old occurs 1x in main.tex, 1x in the partly fixed copy
+  R2 dependency list for n=4: Theorem 6.x (crossings) also uses Lemma intform: Old occurs 1x in main.tex, 1x in the partly fixed copy
+  R3 credits (version 5): the hostile report does not record a rerun of the write-up's script: Old occurs 1x in main.tex, 1x in the partly fixed copy
+optional fixes (applied on top of the required ones):
+  O1 credits (version 5): the write-up also states the exact formula of Lemma G1(a): Old occurs 1x in main.tex, 1x in the partly fixed copy
+all Old strings unique and non-overlapping: True
+build original in /tmp/audit1v5_original_it4t8apv
+  pdflatex return codes [0, 0, 0, 0]; pages 45
+  pdfinfo title: The fifth Busemann-Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions
+  pdfinfo author: Curated by Paata Ivanisvili
+  errors 0; log lines containing 'warning' 1 (other than the infwarerr package banner: 0); overfull 0; underfull 0; undefined refs 0; rerun requests 0; '??' in text 0
+  acknowledgment sentence in PDF text: 1x
+  clean: True
+build required in /tmp/audit1v5_required_8a8c2rzh
+  pdflatex return codes [0, 0, 0, 0]; pages 45
+  pdfinfo title: The fifth Busemann-Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions
+  pdfinfo author: Curated by Paata Ivanisvili
+  errors 0; log lines containing 'warning' 1 (other than the infwarerr package banner: 0); overfull 0; underfull 0; undefined refs 0; rerun requests 0; '??' in text 0
+  acknowledgment sentence in PDF text: 1x
+  new wording in PDF text: 'replaces a mean value inequality for one-sided derivatives': yes
+  new wording in PDF text: 'checked the numerics of the write-up': yes
+  clean: True
+build required_optional in /tmp/audit1v5_required_optional_lxs9f0lz
+  pdflatex return codes [0, 0, 0, 0]; pages 45
+  pdfinfo title: The fifth Busemann-Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions
+  pdfinfo author: Curated by Paata Ivanisvili
+  errors 0; log lines containing 'warning' 1 (other than the infwarerr package banner: 0); overfull 0; underfull 0; undefined refs 0; rerun requests 0; '??' in text 0
+  acknowledgment sentence in PDF text: 1x
+  new wording in PDF text: 'replaces a mean value inequality for one-sided derivatives': yes
+  new wording in PDF text: 'checked the numerics of the write-up': yes
+  new wording in PDF text: 'which the write-up also states': yes
+  clean: True
+RESULT: uniqueness OK; formalities OK; builds clean

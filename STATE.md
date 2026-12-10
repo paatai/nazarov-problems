@@ -1889,6 +1889,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   quantifier / a.e.; R8 parentheses; R9–R13 bibliography incl. [Al18] published, [Bj88] pages and DOI, [DGM18] pages). Audit 1 (08:18 PT): PASS WITH FIXES (R1–R8: † on
   the ε* bound and class statement; a.e.; λ < 1 wording; [Al18]; 4.34). Revision 1 by the coordinator (08:20 PT; 18 replacements merging both; 32 pp.; md5
   64708b39… / dbb4bbfd…; clean build); confirmations requested.
+  Audit 1 confirmation (08:23 PT): PASS. Awaiting audit 2.
 - N178 constructor E done (07:15 PT): claims **‖P_t‖_{1→∞} ≤ Cγ^{1/2}log γ (t ≥ 2) ⟹ exponent exactly ½** (Lemma E4 replaces the false (M2D)). Hostile E
   (bc-3705946f…) and blind E (bc-c727e4f2…; R1–R4) launched (07:19 PT).
   Hostile E (07:35 PT): Theorem E VALID WITH FIXES, Corollary E1 VALID; Lemma 4.5 (one-pass in the ledger) re-derived by this audit; NEW AFAWCT. Blind E (07:37 PT):
@@ -1914,7 +1915,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Prop. 7.15 and H(b) removed; † removed from Lemma 7.3; md5 2f9adb5f… / 298a4a07…; clean build. Source + STATUS + code committed (PDF held back; 7bdacedb); two
   v5 audits launched: auditor 1 bc-97d138ff… (re-derive the mixed-route proofs), auditor 2 bc-b8457120… (consistency, credits, novelty, code).
   Paper 95 v5 audit 2 (08:15 PT): PASS WITH FIXES (R1–R4: §9.10 numbers vs scripts, §11 'four scripts'); §8 line by line correct; own literature search: no global
-  result. Awaiting audit 1.
+  result. Audit 1 (08:23 PT): PASS WITH FIXES (R1–R3 credits; † removal from Lemma 7.3 justified). Revision 1 by the coordinator (08:25 PT; 7 replacements; 45 pp.;
+  md5 2b7a62ef… / 5e6820a7…; clean build); confirmations requested.
 - N029 paper v3 audit 2 (07:06 PT): PASS WITH FIXES (R1–R8, 11 pairs: range p < 1 + λ (not ≤, not 1/(1 − γ_n)); Theorem 6.6 ≤; annulus/disc; §6.6 checks; Melas,
   Aldaz, Grafakos–Kinnunen cited with bibitems). Audit 1 (07:08 PT): PASS WITH FIXES (7, mostly the same). Revision 1 by the coordinator (07:10 PT; 12 replacements
   merging both; 26 pp.; md5 5e61daf2… / 8a4b7e91…; clean build); confirmations requested.
