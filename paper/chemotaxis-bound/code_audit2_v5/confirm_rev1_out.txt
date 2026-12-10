@@ -1,0 +1,23 @@
+main.tex md5 1d55f291fdb99cb70bc380b6dd5a0094 (expected 1d55f291fdb99cb70bc380b6dd5a0094)
+main.pdf md5 d7cd60c55d85926e103819275b279c96 (expected d7cd60c55d85926e103819275b279c96)
+1.7 alpha range: Old occurs 1x in 9fdb8d34, 1x before applying
+1.10 audit scope (a2 R3): Old occurs 1x in 9fdb8d34, 1x before applying
+legend (*) range: Old occurs 1x in 9fdb8d34, 1x before applying
+Lemma 9.9 4.2 (a2 R1a): Old occurs 1x in 9fdb8d34, 1x before applying
+Lemma 9.9 4.2 (a2 R1b): Old occurs 1x in 9fdb8d34, 1x before applying
+Remark 9.12(a) growth (a2 R2): Old occurs 1x in 9fdb8d34, 1x before applying
+double-dagger paragraph (a2 R4): Old occurs 1x in 9fdb8d34, 1x before applying
+Remark 9.14(a) uses (a2 R5): Old occurs 1x in 9fdb8d34, 1x before applying
+Remark 9.14(a) 'in part (iii)': Old occurs 1x in 9fdb8d34, 1x before applying
+Remark 9.14(d) T<=3/2 (a2 R6a): Old occurs 1x in 9fdb8d34, 1x before applying
+Remark 9.14(d) 3/2<T<2 (a2 R6b): Old occurs 1x in 9fdb8d34, 1x before applying
+12.1 proved here (a2 R6c): Old occurs 1x in 9fdb8d34, 1x before applying
+12.5 obstruction (a2 R6d): Old occurs 1x in 9fdb8d34, 1x before applying
+13 replacements applied to 9fdb8d34: result IDENTICAL to the working-tree main.tex
+pass 1: exit code 0
+pass 2: exit code 0
+pass 3: exit code 0
+pass 4: exit code 0
+fresh build in /tmp/audit2v5_rev1_zp6bxrq0: errors=0 warnings=0 over/underfull=0 undefined=0 '??'=0 pages=43 author='Curated by Paata Ivanisvili'
+pdftotext of fresh build IDENTICAL to that of the working-tree main.pdf
+ALL CHECKS PASS

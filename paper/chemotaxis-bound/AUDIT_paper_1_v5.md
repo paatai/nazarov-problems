@@ -437,3 +437,74 @@ The text of this build is identical to that of the working-tree `main.pdf` (pdft
   - check errors, warnings, undefined references, overfull and underfull boxes, '??', the page count and the acknowledgment sentence.
 
   Run with `python3 check_fixes.py ../main.tex`.
+
+## Confirmation of revision 1
+
+**Verdict: PASS.**
+
+**Files checked.**
+
+| File | md5 | Notes |
+|---|---|---|
+| Revised `main.tex` | `1d55f291fdb99cb70bc380b6dd5a0094` | commit `08437283` |
+| Working-tree `main.pdf` | `d7cd60c55d85926e103819275b279c96` | 43 pages, 816047 bytes |
+
+Both match `STATUS.md`, section 'Version 5, revision 1'. The script is `code_audit1_v5/confirm_rev1.py`, with output in `confirm_rev1_out.txt`. It uses git only to read the audited source (`git show 9fdb8d34:…`).
+
+### (a) My fixes are in place
+
+I applied the following to the audited source (`034d2e9f…`, commit `9fdb8d34`), in order:
+
+- my R1a, R1b, R2a, R2b, R3, R4, R5 and R6b, verbatim;
+- R6a and R6c in the merged form quoted in the confirmation request;
+- the other audit's §1.10 change.
+
+Each Old string occurs exactly once, also when the replacements are applied in order. The result coincides **byte for byte** with the revised `main.tex`.
+
+### (b) The merged wording and the other change are correct
+
+**Remark 9.14(d) and §12.5, for 1 < T ≤ 3/2.**
+
+- For 1 < T < 3/2 the interval [T−1, ½) is nonempty. Hits in it have T−τ_a−1 ≤ 0, so part (ii) of the proof of Proposition 9.13 does not apply, and Lemma 8.16 covers only [½, ∞).
+- For T = 3/2 the interval is empty. But hits with τ_a close to ½ have T−τ_a−1 = ½−τ_a close to 0. The bound 12.2 + 1.78a(T−τ_a−1)^{−1/2} of part (ii) is then not uniform.
+- So "does not extend directly" holds for all 1 < T ≤ 3/2, and the parenthetical "(for T = 3/2, those with τ_a close to ½)" is accurate. The other auditor's observation is right: my R6a had left T = 3/2 unaddressed.
+- For 3/2 < T < 2 the text is my R6a unchanged: the claim is hedged and nothing is claimed.
+- §12.5 ("For 1 < T ≤ 3/2 the obstruction is …") and §12.1 (R6b, "best upper bound proved here") are consistent with Remark 9.14(d).
+
+**§1.10, "It found Lemma 9.10, Proposition 9.13, Corollary M and the write-up's forms of Lemma 9.9 (with the rate e^{−3γ/32}) and of the shells valid".**
+
+- This is correct. The fifth-pass audit checked the write-up's E2 (rate e^{−3γ/32}), its E3, its countable shells, its E5 and E1.
+- It takes up my optional O6 for Lemma 9.9 and the shells.
+- Proposition 9.13 is still named without "the write-up's form". The restriction of its two-pass range to |x| < 2(2γ)^{1/2} is stated in the same paragraph and in the legend (R4), so this is not an error.
+
+### (c) Nothing else changed
+
+`git diff -U0 9fdb8d34 08437283 -- paper/chemotaxis-bound/main.tex` has ten one-line hunks. They are exactly the eleven replacements; R1a and R1b share line 1350:
+
+| Line | Replacement |
+|---|---|
+| 328 | R2b |
+| 347 | other audit's §1.10 change |
+| 349 | R4 |
+| 1350 | R1a, R1b |
+| 1411 | R2a |
+| 1456 | R3 |
+| 1484 | R5 |
+| 1490 | R6a |
+| 1649 | R6b |
+| 1695 | R6c |
+
+The byte-for-byte reproduction in (a) excludes any other change.
+
+### (d) Fresh build
+
+Four pdflatex passes of the revised `main.tex` in a fresh /tmp directory give:
+
+- 43 pages, 816047 bytes;
+- 0 errors and 0 warnings;
+- no undefined references;
+- no overfull or underfull boxes;
+- no '??' in the text;
+- the acknowledgment sentence exactly once.
+
+The pdftotext output of this build is identical to that of the working-tree `main.pdf`.

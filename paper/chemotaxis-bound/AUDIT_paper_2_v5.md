@@ -250,3 +250,51 @@ For $1<T<2$ see Remark~\ref{rem:Lnew}(d).
 
 - I did not pursue constants, per the owner directive.
 - The other parts of the paper (Sections 1–8 and 10–12, unchanged since v4) were checked only for consistency with the v5 changes.
+
+## Confirmation of revision 1
+
+**Verdict: PASS.**
+
+Checked: commit `08437283`, `main.tex` md5 `1d55f291fdb99cb70bc380b6dd5a0094`, working-tree `main.pdf` md5 `d7cd60c55d85926e103819275b279c96`. Both md5s match the request, and the working-tree `main.tex` equals the committed one.
+Script: `code_audit2_v5/confirm_rev1.py`, output in `code_audit2_v5/confirm_rev1_out.txt`.
+
+### (c) Nothing else changed
+
+The line diff `git diff 9fdb8d34 08437283 -- main.tex` touches 10 lines: 328, 347, 349, 1350 (two replacements), 1411, 1456, 1484, 1490, 1649 and 1695.
+
+The script writes out the revision as 13 Old/New pairs, by hand from the diff. These are STATUS.md's 11 replacements, with Remark 9.14(a) and (d) each split in two. Each Old occurs exactly once in `9fdb8d34`. Applying the 13 pairs to `9fdb8d34` gives the new `main.tex` byte for byte, so nothing else changed.
+
+### (a) My fixes are in place
+
+| Fix | Status |
+|---|---|
+| R1 (4.2, twice) | Applied verbatim. |
+| R3 (§1.10 audit scope) | Applied verbatim. |
+| R2 (Remark 9.12(a)) | In substance, correctly. The arcsinh term gives 2.954√π(8b/a)·½log(1/α) = 2.954√π(4b/a)log(1/α)‖h‖. The ϑ-term grows like α^{−1/2}, since ϑ(α) ~ (π/α)^{1/2}. Its factor P_a(τ_b<V) ≤ 0.15γ²(1+V)e^{−γ/8} by Lemma 9.9, with c = max{a,1}. |
+| R4 (‡ paragraph) | In substance. All three uses of \|x\| < 2(2γ)^{1/2} are now listed, with 3.55·2√2 = 10.04 ≤ 10.1 → 3.55·4 = 14.2. No other step of the proof uses an upper bound on r_0: part (i) needs only r_0 ≥ 1 and part (ii) only a. |
+| R5 (Remark 9.14(a)) | In substance, and improved: the factor γ^{1/2} in front of log γ comes "from this bound in part (iii) alone". |
+| R6 (Remark 9.14(d), §§12.1, 12.5) | In substance. See below. |
+
+For R6:
+- The obstruction is stated for 1 < T ≤ 3/2, with my parenthetical for T = 3/2.
+- For 3/2 < T < 2 the remark reads "there are no such hits, since τ_a < 1/2 gives T−τ_a−1 > T−3/2", which is correct and is exactly what part (ii) needs. It then says "expect … C(T)γ^{1/2}log γ; no check has seen this, and we do not claim it", which does not overclaim.
+- "Best bound proved here" now appears in both Remark 9.14(d) and §12.1. §12.5 restricts the obstruction to 1 < T ≤ 3/2.
+- Problem 12.7 is unchanged and still accurate, since nothing is claimed for T ∈ (3/2, 2).
+
+### (b) The other changes are correct
+
+- **§1.7, "O(1+log^+(1/α)) for α ≥ γ^{−3}".** Correct. For α ≥ γ^{−3} and V ≤ 2:
+  - the ϑ-term is at most C(1+γ^{3/2})γ²e^{−γ/8}, and γ^{7/2}e^{−γ/8} ≤ 37.3 for γ ≥ 100;
+  - J_a(V) and b/a are bounded for a ≥ a_1;
+  - arcsinh√(V/(b²α)) ≤ C + ½log^+(1/α).
+
+  The proof uses α_0 = 1/(8r_0²) ≥ 1/(128γ) ≥ γ^{−3}, so it stays in this range.
+- **Legend, "(∗) on Proposition 9.13 for |x| < 2(2γ)^{1/2} (its extension … marked ‡ after its proof)".** Correct. It matches the statement of Proposition 9.13 (range 2a ≤ |x| ≤ 4γ^{1/2}, mark (∗)) and the ‡ paragraph after its proof. Keeping (∗) agrees with my v5 assessment of the legend.
+- **Remark 9.14(a), "also in Steps 5(b)–(d) of the proof of Theorem 9.4".** Correct. Step 5(b) and Step 5(c) cite Lemma 8.16 directly, and Step 5(d) uses A = A(γ) in the bound 2(Ap)^{1/2}. This also settles my optional suggestion S3. The change "reached in part (iii) from starts r_0 ≥ 2a > 1" is consistent with this.
+
+### (d) Build
+
+- Four pdflatex passes of the new `main.tex` in a fresh temporary directory: every pass exits 0.
+- The log has 0 errors, 0 warnings, 0 overfull or underfull boxes and 0 undefined references; the text has no "??".
+- 43 pages, PDF Author "Curated by Paata Ivanisvili".
+- The pdftotext output of the fresh build is identical to that of the working-tree `main.pdf`.

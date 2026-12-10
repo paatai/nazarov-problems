@@ -1,0 +1,20 @@
+old main.tex (9fdb8d34) md5 034d2e9f82962748a9a0424e89959dcd ok
+new main.tex md5 1d55f291fdb99cb70bc380b6dd5a0094 ok
+working-tree main.pdf md5 d7cd60c55d85926e103819275b279c96 ok
+R1a    Old in audited source: 1; when applied in order: 1
+R1b    Old in audited source: 1; when applied in order: 1
+R2a    Old in audited source: 1; when applied in order: 1
+R2b    Old in audited source: 1; when applied in order: 1
+R3     Old in audited source: 1; when applied in order: 1
+R4     Old in audited source: 1; when applied in order: 1
+R5     Old in audited source: 1; when applied in order: 1
+R6a    Old in audited source: 1; when applied in order: 1
+R6b    Old in audited source: 1; when applied in order: 1
+R6c    Old in audited source: 1; when applied in order: 1
+A2-R3  Old in audited source: 1; when applied in order: 1
+audited source + the 11 replacements == revised main.tex: True
+changed line ranges (old -> new): 10 hunks: 328-328->328-328 347-347->347-347 349-349->349-349 1350-1350->1350-1350 1411-1411->1411-1411 1456-1456->1456-1456 1484-1484->1484-1484 1490-1490->1490-1490 1649-1649->1649-1649 1695-1695->1695-1695
+fresh build in /tmp/a1v5_rev1_sn4_rwsv: pages 43, bytes 816047
+  errors 0, warnings 0, undefined 0, overfull 0, underfull 0, '??' in text 0
+  text of fresh build == text of working-tree main.pdf: True
+  acknowledgment sentence in text: 1

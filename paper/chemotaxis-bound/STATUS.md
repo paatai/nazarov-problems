@@ -1,4 +1,10 @@
-## Version 5, revision 1 (coordinator, 2026-12-10 16:36 UTC) — awaiting confirmation by both v5 auditors
+## Version 5: FINAL (2026-12-10 16:40 UTC) — both v5 auditors confirmed revision 1 (PASS, PASS)
+
+Audit 1 confirmation (`AUDIT_paper_1_v5.md`): PASS — the replacements reproduce `main.tex` byte for byte; the merged T ≤ 3/2 wording correct (at T = 3/2 hits with τ_a
+just below ½ make T − τ_a − 1 close to 0). Audit 2 confirmation (`AUDIT_paper_2_v5.md`): PASS — R1, R3 verbatim, R2, R4–R6 in substance; the '3/2 < T < 2 … not claimed'
+sentence does not overclaim. Final files: `main.tex` md5 `1d55f291fdb99cb70bc380b6dd5a0094`, `main.pdf` md5 `d7cd60c55d85926e103819275b279c96`, 43 pages. Title unchanged.
+
+## Version 5, revision 1 (coordinator, 2026-12-10 16:36 UTC) (confirmed)
 
 Both v5 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v5.md`: R1–R6, 10 pairs; audit 2 `AUDIT_paper_2_v5.md`: R1–R6); no mathematical error; audit 1's decision:
 keep (∗) (both fifth-pass checks covered the (∗) statements; only Lemma 8.16's case a < 1 < r₀ is two-audit, no blind). Revision 1 = 11 exact replacements: 4.2 twice
