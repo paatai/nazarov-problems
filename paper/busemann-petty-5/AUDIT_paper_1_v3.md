@@ -304,3 +304,21 @@ For even $n=2k+2\ge6$, what is missing for smooth solutions to have, as in $\R^4
 - `code_audit1_v3/star_control_audit1.py` and `.txt`: the star-body remark and a negative control.
 - `code_audit1_v3/rolle_steps_audit1.py` and `.txt`: the exact Rolle chain for step functions.
 - `code_audit1_v3/check_old_strings.py` and `.txt`: uniqueness of the Old strings, and of the New strings after replacement.
+
+## Confirmation of revision 1
+
+**PASS.** Checked on 2026-12-10 against commit `67915e82`. Working-tree `main.tex` md5 is `40a070407ec73e5c3b1cfec6ce112370`, identical to the
+commit; working-tree `main.pdf` md5 is `f0753e041451d3beea1bf757e26a00be`, 33 pages. No git write command was run, and only this report was edited.
+
+- **(a) Fixes in place.** Each of the New strings of R1a, R1b, R2 and R3 (as in `code_audit1_v3/check_old_strings.py`) occurs exactly once in the
+  revised `main.tex`.
+- **(b) Nothing else changed.** I applied my four replacements to the audited file (`git show d15a0564:…`, md5 `25c735ce…`). The result is
+  byte-identical to `main.tex` of `67915e82` (md5 `40a07040…`). `git diff --stat` shows 4 lines changed: l. 193 (R1a and R2), l. 1000 (R3) and
+  l. 1082, 1084 (R1b, the reordered entries).
+- **(c) No `DHH14`.** There are 0 occurrences. `DHH17` appears in `\cite{DHH16,DHH17}` and in its bibitem, and the new footnote sentence cites `DHH16`.
+- **(d) Fresh build.** I copied `main.tex` alone to `/tmp/bp5v3-audit1-confirm-r1/` and ran four `pdflatex -interaction=nonstopmode -halt-on-error`
+  passes, all exit 0.
+  - The result is 33 pages, with 0 errors and 0 warnings (the only grep hit is the `infwarerr` package line), 0 overfull and 0 underfull boxes, 0 undefined references, and no "??".
+  - `pdfinfo` gives the exact title and Author "Curated by Paata Ivanisvili".
+  - `pdftotext -layout` of the fresh build is byte-identical to that of the working-tree `main.pdf`. The PDF md5s differ only through embedded build data.
+  - The rendered text shows "[DHH16, DHH17]", the footnote sentence, and the bibliography entries [DHH16] followed by [DHH17].

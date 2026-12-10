@@ -1,6 +1,9 @@
 # STATUS — paper/busemann-petty-5
 
-## Version 3, revision 1 (coordinator, 2026-12-10 11:50 UTC) — awaiting confirmation by both v3 auditors
+# **VERSION 3 FINAL** (2026-12-10 11:56 UTC): both v3 paper audits confirmed revision 1 (PASS, PASS); `main.tex` md5 `40a070407ec73e5c3b1cfec6ce112370`,
+# `main.pdf` md5 `f0753e041451d3beea1bf757e26a00be`, 33 pages; main.pdf committed.
+
+## Version 3, revision 1 (coordinator, 2026-12-10 11:50 UTC) — confirmed by both v3 auditors (PASS, PASS)
 
 Both v3 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v3.md`: R1–R3; audit 2 `AUDIT_paper_2_v3.md`: R1–R2); no mathematical error. Revision 1 = 4 exact
 replacements (each Old occurred once), merging the two audits:

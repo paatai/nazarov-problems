@@ -31,7 +31,7 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
 abn-constant (7), ad-regular-zbar-kernel (33, version 2), almost-periodic-centre (16), backward-uniqueness (21, version 2),
 barker-larman-planar (14), basin-tails (13), beckner-cube (13), bellman-bump (13), bergman-angular-mass (11), bernoulli-factory (14),
 bilipschitz-factorization (14), bonnesen-klee-uniqueness (15), bonnesen-sections (16), boundary-doubling-cones (36, version 3),
-bounded-onb-exponentials (29, version 3), burgers-continuity (14), busemann-petty-5 (25, version 2), centers-mean-width (18), central-section-perimeters (18),
+bounded-onb-exponentials (29, version 3), burgers-continuity (14), busemann-petty-5 (33, version 3), centers-mean-width (18), central-section-perimeters (18),
 chemotaxis-bound (24, version 2), continuous-factorization (12), convex-body-domination (17), cww-constant (17),
 density-zero-spectrum (22, version 2), dilation-lifting (21), dilation-transport (24, version 2), dirichlet-convex (19), disc-capacity (11),
 energy-chain (23), exp-sum-zeros (15), factory-moments (18), five-conditions (15), flotation-continuum (12), flotation-homothety (27, version 3),
@@ -1631,6 +1631,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper 95 v3 audit 1 (03:49 PT): PASS WITH FIXES (no math error; own exact crossing-lemma test 0/10,813 polygon pairs; star-body negative control; Rolle chain
   0/927); R1 DHH14 → DHH17 (published), R2 credit the DHH16 footnote, R3 the §8 sentence. Revision 1 by the coordinator (03:50 PT; 4 replacements merging both
   audits; 33 pp.; md5 40a07040… / f0753e04…; clean build); confirmations requested.
+  Audit 1 confirmation of revision 1 (03:51 PT): PASS (four replacements reproduce the new main.tex byte for byte; no DHH14 left; clean 33-page build). Awaiting audit 2's.
+  Audit 2 confirmation of revision 1 (03:56 PT): PASS → **PAPER 95 v3 FINAL** (33 pp.; md5 40a07040… / f0753e04…); main.pdf committed; sheet and README updated.
   Paper 95 v2 written (23:34 PT): 25 pp. (from 15); main.tex d78577e0…, main.pdf 9a99b874…; coordinator rebuild clean; new §5 (higher dimensions), lem:even relabelled
   known in substance, Thm B cites AK15 Thm 5.4; flagged: n ≤ 130 vs hostile's n ≤ 122, † items, one unchecked smoothness step in Thm 5.14, bibliographic data from
   memory (Whi43, CL55, Alf10, Gar06). Source + STATUS + code committed (PDF held back); two v2 paper audits launched: auditor 1 bc-ab7e1396…,

@@ -436,3 +436,63 @@ no citation is missing.
    required.
 7. The optional suggestions O1–O3 are wording points. O2 is a genuine gap in the stated extension to star bodies, but it sits in a †
    remark and is not used anywhere.
+
+## Confirmation of revision 1
+
+Auditor: paper auditor 2 (version 3). 2026-12-10, 11:51–11:57 UTC.
+
+Files checked:
+- `main.tex`, md5 `40a070407ec73e5c3b1cfec6ce112370` (commit `67915e82`; the working tree is identical).
+- Working-tree `main.pdf`, md5 `f0753e041451d3beea1bf757e26a00be`, 33 pages.
+- The diff against the audited `25c735cede74511b052c06ce73df7c30` (commit `d15a0564`), and `STATUS.md`, section 'Version 3, revision 1'.
+
+**Verdict: PASS.**
+
+**(a) My two required fixes are resolved.**
+- **R1.** l. 1000 now reads: "what is missing for smooth solutions to have, as in $\R^4$, contact of infinite order with $E_{R,Z}$ at
+  the pole and the equator (Corollary~\ref{cor:contact}) are the $k-1$ moment identities".
+  - This states exactly what Corollary 5.11 gives.
+  - "As in $\R^4$" is right: by Theorem C(c), smooth meridians in $\R^4$ have this contact with no moment condition, since $k-1=0$.
+  - The sentence no longer conflicts with l. 1006 ("the smooth case would still need an analogue of Lemma F").
+- **R2.** The entry is now keyed and labelled [DHH17], with exactly the published data I verified: Discrete Comput. Geom. 58 (2017),
+  no. 1, 1–29; doi:10.1007/s00454-017-9869-8; arXiv:1412.0371.
+  - It is placed after DHH16, so the labels run Day47, DHH16, DHH17, FNRZ11.
+  - l. 193 cites `\cite{DHH16,DHH17}`, and no `DHH14` remains in `main.tex`.
+  - This also settles my optional O4.
+
+**(b) The new sentence in the novelty paragraph (l. 193) is correct.**
+- I checked it against the arXiv source of DHH16 (arXiv:1307.0909v2; the publisher's PDF returned HTTP 403). The footnote is attached
+  to "Here we confirm the conjecture of Pach and Tóth" in §1.3, "The Pach–Tóth conjecture", and reads in full: "Their original
+  formulation of generalizing the non-crossing condition is by bounding the number of common boundary points among any two bodies,
+  but it is easily seen that this is implied by bounding the number of common supporting tangents."
+- The quoted fragment is verbatim, the location is right, and "without proof" is accurate. The paraphrase follows the footnote's
+  literal wording.
+- The mathematics is correct:
+  - Two convex bodies with a common interior point lie on the same side of every common supporting tangent. So the common tangents
+    are the zeros of $h_M-h_N$, and the common boundary points are the zeros of $\rho_M-\rho_N$.
+  - In general position these zeros are sign changes. "Finitely many tangents implies finitely many common boundary points" is then
+    the finiteness form of $S^-_{\rm cyc}(\rho_M-\rho_N)\le S^-_{\rm cyc}(h_M-h_N)$.
+  - The qualifier "in general position" is needed, and the sentence has it. Degenerate pairs violate both implications:
+    - a triangle whose top edge lies inside the top edge of a rectangle, and which pokes out below it, has three common tangents and
+      infinitely many common boundary points;
+    - nested bodies sharing only a vertex of the outer one have one common boundary point and infinitely many common tangents.
+- Observation, with no change required: in context, the authors use the footnote to say that their theorem, which assumes a bound on
+  common tangents, implies the Pach–Tóth formulation, which assumes a bound on common boundary points. That needs the converse
+  geometric implication, which is the finiteness form of the other inequality, $S^-_{\rm cyc}(h_M-h_N)\le S^-_{\rm cyc}(\rho_M-\rho_N)$.
+  Because the sentence says "one of the two inequalities", it is correct under either reading.
+
+**(c) Nothing else changed.**
+- `git diff d15a0564 67915e82` on `main.tex` changes 4 lines (+4/−4):
+  - l. 193: the citation and the new sentence;
+  - l. 1000: R1;
+  - the DHH14 entry (l. 1082) removed, and the DHH17 entry inserted after DHH16 (l. 1084).
+- `code/` is unchanged. The other changes in the paper folder are the two audit reports, the two audit code folders and the
+  revision-1 section of `STATUS.md`, which matches the diff.
+- My report and scripts as committed are identical to my working copies.
+
+**(d) Build.**
+- Four `pdflatex` passes in `/tmp/bp5v3-audit2/build_r1/`, each with exit code 0.
+- The log has 0 errors, 0 warnings, 0 overfull or underfull boxes and 0 undefined references, and there is no `??` in the text.
+- The PDF has 33 pages and 615709 bytes, the same size as the working-tree `main.pdf`, and its `pdftotext -layout` text is identical
+  to that file's. Only the md5 differs (`69296404cc1323e7e7c15bdcee3a4ddb`), because of timestamps.
+- PDF author: "Curated by Paata Ivanisvili". The new sentence and the DHH17 entry render correctly.
