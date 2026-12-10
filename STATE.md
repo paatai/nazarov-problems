@@ -1755,6 +1755,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Heilman–Ivanisvili note (unrefereed, 1 < p < 2 only); six audit fixes; 39 code files; coordinator rebuild clean; flagged: check_power_trick.py capped at 300 s
   (47/52 lines match), exact enumeration not repeated; [HI26], [Kos26], [FHKL16] data unchecked; two ‡ items (k = 1 counterexample for p < 2; consistency remark).
   Source + STATUS + code committed (PDF held back; 141d1568); two v2 paper audits launched: auditor 1 bc-eb9644c4…, auditor 2 bc-e0e50779….
+  N213 paper v2 audit 2 (05:29 PT): PASS WITH FIXES (R1, R2 numerical summaries 1.142/1.251 and 0.606–0.652; R3 legend, conditional on audit 1 confirming the ‡
+  items); Theorem H, Cor. I, Prop. J re-proved independently; exhaustive check n ≤ 6 real and complex. Awaiting audit 1.
   N060 constructor D done (04:15 PT; unaudited): Theorem HL (half-line classification ν = b·t_+^{β/2}), HL′ (Martin representation via Choquet–Deny), GAP (prob:gaps
   positive under (H1)), G (finitely many gaps), AH (two-atom threshold r_* > 2; every number of gaps), IA; missing Lemma AC. Hostile D (bc-ed27364a…) and
   blind D (bc-50ca98dd…) launched (04:20 PT).
