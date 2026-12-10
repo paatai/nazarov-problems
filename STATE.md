@@ -1859,6 +1859,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N178 paper v3 writer done (05:38 PT): 31 pp. (v2: 24), title unchanged; new §8 (Theorem I radial bound, Theorem J = conj:F, item (iii) strong form, item (ii)
   false — Prop. 8.18), Theorem F at every radius, erratum 0.1962 → ≥ 0.19947; md5 3abfb3fa… / eecbc73d…; clean build. Source + STATUS + code committed (PDF held
   back; b2cea8f8); two v3 paper audits launched: auditor 1 bc-08d7653f… (mathematics), auditor 2 bc-f6bd6373… (consistency, credits, bibliography, code).
+- N060 paper v4 audits (05:46 / 05:53 PT): audit 1 PASS WITH FIXES (R1–R9), audit 2 PASS WITH FIXES (F1–F7; F2 moderate: Theorem U credit); no math error.
+  Revision 1 by the coordinator (05:55 PT; 11 replacements merging both; 57 pp.; md5 4dc20d0d… / e36a69ca…; clean build); confirmations requested.
 - N112 blind reconstruction D done (05:52 PT; bc-5c63bf6b…): R1–R6 all proved at level 1, incl. **R5: every (BP5) body of revolution in even n ≥ 6 is an
   ellipsoid** (simpler route: one fixed window); unrequested one-pass extra: n = 4 under C^{1,1} of ρ at the ends. Awaiting hostile D (bc-814cacbf…).
 - N029 constructor C done (05:42 PT): **C^cov_n ≤ 1/κ_n < 2 for every n** (continuous average of maximal centred cubes + ray argument; Whitney discretisation),

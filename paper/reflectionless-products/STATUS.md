@@ -1,3 +1,15 @@
+## Version 4, revision 1 (coordinator, 2026-12-10 13:55 UTC) — awaiting confirmation by both v4 auditors
+
+Both v4 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v4.md`: R1–R9; audit 2 `AUDIT_paper_2_v4.md`: F1–F7); no mathematical error. Revision 1 = 11 exact
+replacements (each Old occurred once): Remark 11.13(b) 'W_ν ≡ 2/β on (0,∞) (Lemma 8.3(a),(c)) but W_ν(0−) = −∞' (a1 R1 constant with a2 F4 notation);
+'which can be singular near 0, like the measures ν_{λ,κ} of Theorem L(ii)' (a1 R2 ≈ a2 F5); Remark 8.6(b) 'the only k-reflectionless measures' (a1 R3 = a2 F3a)
+and 'a closed half-line minus one bounded open interval contained in it' (a2 F3b); §1.7 credit: Theorem U known in substance (BKK Thm 3 with Lemmas weyl and
+edge), only the Choquet–Deny proof new (a1 R4 ≈ a2 F2); Remark 11.7(b) 'positive in the half-space' (a1 R5); [CLZC] arXiv order, published order L. Zhang,
+C. Li, W. Chen, T. Cheng (a1 R6 ≈ a2 F7); Remark 11.20(b) computed sets listed, below-threshold only for {0, 0.5, 0.9} (a1 R7); Remark 11.22(b) '1.7·10⁻⁵ …
+largest deviations at d = 0.9' (a1 R8 ≈ a2 F1); item (o) quadrature only for the two three-atom sets and one two-atom measure (a1 R9); legend: 'Statements that
+rest on marked statements carry the same qualification.' (a2 F6). `main.tex` md5 `4dc20d0dea52b09d8bf41e707d52bdfb`; `main.pdf` md5
+`e36a69ca5b91a5af231819e920bacaef`, 57 pages; four pdflatex passes in `/tmp/refl_v4_rev1_135414`: 0 errors, 0 warnings, 0 overfull or underfull boxes, no '??'.
+
 # Status — paper/reflectionless-products
 
 ## Version 4: written, not yet audited (2026-12-10 05:20 PT)
