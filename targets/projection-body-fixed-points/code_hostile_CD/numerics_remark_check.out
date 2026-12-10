@@ -1,0 +1,4 @@
+c = 1.06865e+13, w ~ 2587.29, z ~ 1.61247e+07, a ~ 1.53e-06, d ~ 0.0295
+i=0: C-form (D_i) relative residual 3.19e-05; (D''_i)/sigma_i sides 1.29e+08 vs 2.142e+08 (difference 8.52e+07); 64 H_i z_i / sigma_i = 1.29e+08
+i=1: C-form (D_i) relative residual 3.19e-05; (D''_i)/sigma_i sides 1.29e+08 vs 2.142e+08 (difference 8.52e+07); 64 H_i z_i / sigma_i = 1.29e+08
+i=2: C-form (D_i) relative residual 3.19e-05; (D''_i)/sigma_i sides 1.29e+08 vs 2.142e+08 (difference 8.52e+07); 64 H_i z_i / sigma_i = 1.29e+08

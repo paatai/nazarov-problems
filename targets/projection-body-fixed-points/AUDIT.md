@@ -135,3 +135,14 @@ contrary to C §4; [numerical] an n = 4 slice certificate in floating point only
   §1, the certificate (independent exact verifier), §5, §6.
 - Blind reconstruction CD, level 1 (`blind_statements_CD.md`: R1 structure of ΠK for (𝒫₃), R2 the finite system, R3 Lemma F3, R4 no (𝒫₃) fixed point, R5 the n ≥ 4
   matching system; bc-cf2114fe…) → `blind_reconstruction_CD.md` (code in `code_blind_CD/`).
+
+## Hostile audit CD (bc-227f0eca…, `audit_hostile_CD.md`), finished 2026-12-09 22:02 PT — recorded by the coordinator
+**VALID WITH FIXES; no fatal or serious error. Type (𝒫₃) is excluded.** VALID: C Lemma 2.1 (re-derived by hand, confirmed exactly in a discrete model), C Prop. 2.2
+(every condition re-derived; decomposition canonical; conditions necessary; κ_i > 0, d_k > 0, (R1)–(R4)), C Props 2.3–2.4, Cor. 2.5 (superseded), C §4 Lemmas 4.1–4.2
+(C's remark that the system does not close for n ≥ 4 INVALID, minor), D §1 (identities rerun and independently checked), **D §4 certificate** (independent
+verifier written from scratch: 15 equations rebuilt from C's Prop. 2.2 with c = 4A_iσ_i; multipliers match; expansion equals Q exactly — 677 monomials, positive
+integer coefficients 2..1536; Q is S₃-invariant and vanishes on the prism families; stronger form: c > 0, w > 0, a, z, d ≥ 0 ⟹ Q ≥ 1024 w¹₂w²₃ > 0), **D §5 Theorem 5.1**
+(chain complete), D §6 (n ≥ 4 system closes; only coordinate support values; n = 4 slice numerical only). **Moderate:** the combined classification must be stated for
+ΠK = TK (Paper 94 Theorem A is proved for (FP)); for Π²K = cK only the exclusions ((𝒫₃), (𝒞_n), one atom) hold. Novelty: C's structure lemmas and finite systems,
+D's §6 system, Lemma F3 with Theorem 5.1 and the "at most three atoms" consequence NEW AS FAR AS WE CAN TELL (certificate technique known); Lemma 4.2 (prisms)
+known in substance. Awaiting blind CD.

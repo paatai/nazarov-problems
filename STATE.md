@@ -833,6 +833,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Constructor D done (21:04 PT): **Lemma F3 proved** by an exact Pólya certificate (Q with 677 monomials, all coefficients positive integers; verify_F3.py
   VERIFIED, rerun by the coordinator) ⟹ no (𝒫₃) fixed point (conditional on C's Lemma 2.1 / Prop. 2.2); n ≥ 4 system closes (5n−3 eqs, 6n−2 unknowns);
   n = 4 slice certificate floating-point only. Hostile CD (bc-227f0eca…) and blind CD (bc-cf2114fe…) launched (21:07 PT).
+  Hostile CD done (22:02 PT): VALID WITH FIXES; (𝒫₃) excluded; independent exact verifier confirms the certificate; D §6 (n ≥ 4 system closes) VALID; moderate:
+  classification scope ΠK = TK. Awaiting blind CD. Constructor E launched (22:03 PT) on (𝒫₄) (exact certificate for D's closed system).
   Paper 94 v2 written (19:39 PT, bc-7935f777…): 28 pp. (from 15); main.tex md5 aec7a784…, main.pdf 271f9130…; coordinator rebuild clean; (C_n) excluded (Thm 4.10),
   new §6 zonoids of revolution (scalar equation, regularity, near-ball, monotone, polynomial, jets, Jensen = Thm G), corrected numerics + S₄; ‡ items (β > 0 in Prop. 4.13,
   BM completion Rem. 6.14, S₄ integrals) and locators flagged. Source + STATUS + code committed (PDF held back); two v2 paper audits launched:

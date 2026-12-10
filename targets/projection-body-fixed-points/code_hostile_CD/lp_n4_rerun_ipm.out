@@ -1,0 +1,8 @@
+variables 25 equations 20 degrees {'C1': 2, 'C2': 2, 'C3': 2, 'At0': 2, 'At1': 2, 'L0_1': 2, 'Lp1': 2, 'Le1': 2, 'At2': 2, 'L0_2': 2, 'Lp2': 2, 'Le2': 2, 'At3': 2, 'L0_3': 2, 'Lp3': 2, 'Le3': 2, 'D0': 3, 'D1': 3, 'D2': 3, 'D3': 3}
+cols 5720 rows 17406 nnz 148031 build 0.3 s
+status 0 Optimization terminated successfully. (HiGHS Status 7: Optimal) time 20.0
+min Q coeff -3.6218531839417106e-11 max 0.00613534202400933 n positive 2978
+
+real	0m20.878s
+user	0m21.772s
+sys	0m0.108s

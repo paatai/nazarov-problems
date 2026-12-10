@@ -1,0 +1,17 @@
+C Prop2.2: S_k-A_k-4s_j nu_ji = d_k+4w^j_i nu_kj+4s_i z_j+4H_i w^i_j   OK 
+C Remark (a): Ev_i = (D_i)+(A_i)+4A_j[(L_ji)-(L_ij)]+4A_k[(L_ki)-(L_ik)] OK 
+C symmetric form (general s): tau_i w^i_j - 4 s_i z_j - h_W(e_k) == (L_ij) OK (h_W(e_k) formula as printed; see note if FAIL)
+C symmetric form (s = 1)                                               OK 
+h_W(e_k) printed formula == S_k - A_k - h_Gi(e_k) - h_Gj(e_k) (general s) OK 
+D sec.1: (D''_i) == C's (D_i) with c=4A_i sigma_i (as polynomials)     OK 
+D sec.1: (L_ij) rewriting                                              OK 
+D sec.1: Ev_i (c=4A_i sigma_i) = const * (kappa_i X_i - RHS_i), d-free OK constants: [1, 1, 1]
+C Prop2.3(iv): kappa_i = 4(w^j_k+w^k_j) + O(eps^2)                     OK 
+C Prop2.3(v): E_ij = 128 w^j_i w^k_j eps^2 + O(eps^3) (c from (A_0))   OK 
+C Prop2.4: d solved from (L) equals printed formula                    OK 
+C Prop2.4: (D)-residual = -(a+4w) Q /(a+4w+4)^2 with printed Q         OK 
+C Prop2.4: (L) <=> 4z = 4w^2 + aw + 4aw/A - d(1-4w/A)                  OK 
+C Prop2.4: with z = t(w^2+aw/2), t in [0,1], every (a,w)-coefficient of Q is >= 0 OK negative coefficients: []
+C Cor2.5: (L12)-(L21) = (w+ - w-)(kappa+4z+4w+ +4w-)                   OK 
+sympy path: sum lambda_r P_r == stored Q (677 terms, all > 0)          OK n=677
+ALL CHECKS PASSED
