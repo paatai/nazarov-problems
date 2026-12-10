@@ -1,0 +1,7 @@
+orthonormality error of the H_3 basis: 1.7763568394002505e-15
+max |Q g + 3 pi g| (Lemma 6.2): 9.769962616701378e-15
+mean of V_g, ||g||=1: 1.8750000000000016 (predicted 3(4-6/4)/4 = 1.875)
+coarse grid (2000 directions), 60 starts: best five minima: [np.float64(2.89664), np.float64(2.89986), np.float64(2.90078), np.float64(2.90173), np.float64(2.90227)]
+fine grid (40000 directions), min osc (lower estimate for kappa_3): 2.91587
+exact osc at the computed minimizer (upper bound for kappa_3): 2.91669  (max 2.91669, min -0.00000)
+osc of the same g sampled on the 2000-direction grid: 2.90389

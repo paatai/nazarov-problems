@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-09 17:32 PT (= 2026-12-10 01:32 UTC; hour ~95 of 135). Today's finals: Papers 91 (N062), 92 (N213), 93 (N029), 94 (N108); new versions N187 v3, N060 v3, N080 v4, N099 v3, N053 v2. Running: N029 paper v2 audits (2), N112 paper v1 audits (2), N108 second pass (hostile B + blind B).
+Last updated: 2026-12-09 17:37 PT (= 2026-12-10 01:37 UTC; hour ~95 of 135). Checkpoint 17:37 PT: remote in sync; public README intro present in README and build_index.py; leftover audit records committed; nothing stalled. Today's finals: Papers 91 (N062), 92 (N213), 93 (N029), 94 (N108); new versions N187 v3, N060 v3, N080 v4, N099 v3, N053 v2. Running (8): N029 paper v2 audits (2), N112 paper v1 audits (2), N108 hostile B + blind B, first passes N139 and N130.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).

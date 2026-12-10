@@ -1,0 +1,17 @@
+Clean build of version 2, revision 1 (git show 076dd193:paper/dilation-transport/main.tex) in /tmp/audit2v2r1_build
+main.tex md5: 001e140df6081f847c3ef6f132bc2916 (working tree: 001e140df6081f847c3ef6f132bc2916)
+working-tree main.pdf md5: 34cd005d3e5fe014ce645e6f548d1a47
+pdflatex pass 1: Output written on main.pdf (24 pages
+pdflatex pass 2: Output written on main.pdf (24 pages
+pdflatex pass 3: Output written on main.pdf (24 pages
+log grep (LaTeX Warning|undefined|Overfull|Underfull|multiply defined|^!): 0 matches
+Author:          Curated by Paata Ivanisvili
+Creator:         
+Producer:        
+Pages:           24
+pdftotext -layout vs working-tree main.pdf: identical
+fonts not embedded: 0
+Grok/Cursor in main.tex: 892:This work was done with Grok Bot and Cursor agents.
+company-name grep: 0 matches
+git diff --stat 923f1780 076dd193 -- main.tex:  1 file changed, 10 insertions(+), 10 deletions(-)
+Tsuji arXiv v1 check: Section 3.2 (Proof of Theorem MT0, tex line 769): 'f := 1_A - theta_0' for the dilated set A; Section 4 (tex line 1596): 'similarly to the proof of Theorem MT0 via Theorem localization'; Remark 4.2 (tex line 1581): recovers Theorem Klartag with Remark rem1(4) and the decreasing rearrangement of [NSV], [BN].
