@@ -1,3 +1,17 @@
+## Version 7, revision 1 (coordinator, 2026-12-10 21:13 UTC) — awaiting confirmation by both auditors
+
+Both v7 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v7.md`, md5 bcfd076956b896404d19f035b9de1f19: F1–F3, optional 1–7; audit 2 `AUDIT_paper_2_v7.md`,
+md5 5e28e464f8e9e8fd1c867602abce7c7d: F1–F3, optional S1–S3); no mathematical error. Revision 1 = 12 exact replacements: (1) proof of Lemma 10.3: the false
+'last expression is nonnegative' replaced by the correct step with ∫_{B_r}g = max{πθ(min{r²,1} − ½), 0} (a1 F1 = a2 F2; a1's wording); (2) §1.8: KNRY Lemma 8.2 'false
+as a statement about nonnegative solutions of equations of the form (8.6) with bounded coefficients' (a1 F2); (3) Remark 10.10(a): the range 0.27–0.34 L²/γ is that of
+the blind's runs with M₀ = 20γ (a1 F3 = a2 F3); (4) abstract: the hypotheses of the lower bound (ρ₂(·,0) supported in B₂, ρ₁(·,0) of mass M₀ vanishing on {|x| < L/2},
+L ≥ 8) (a2 F1 + S2); (5) Remark 10.10(a): 'besides the facts (S1)–(S5)' (a1 opt. 1); (6) §12.5: the support assumption and (1.6) with B ≥ B₁(c) (a1 opt. 3);
+(7) Remark 10.6(c): equilibrium at time ½ only for γ ≥ 32 and the audit's runs (a1 opt. 4); (8) item (h): 'to within 10⁻⁴ in relative terms' (a1 opt. 5); (9) §1.11:
+the files given to the blind include the project notes and the role description (a1 opt. 6); (10) Remark 10.10(b): C_H(max{2, 1 + 1/c}) (a1 opt. 7); (11) item (h):
+'Neither satisfies the hypotheses of Theorem P: …' (a2 S1); (12) proof of Theorem P: '(otherwise τ_C ≤ T + 1 trivially)' (a2 S3). Not adopted: a1 opt. 2 (renaming
+C₁; harmless). `main.tex` md5 13ce2e312f5f0d09ec60ff0bbe5cda6a; `main.pdf` md5 3e80436a5d4729a1555809be3a982a77, 60 pages; four pdflatex passes in
+`/tmp/chemo_v7_rev1_211240`: 0 errors, 0 warnings, 0 overfull or underfull boxes, no '??'; Author 'Curated by Paata Ivanisvili', Creator and Producer empty.
+
 ## Version 7 — WRITTEN, NOT YET AUDITED (2026-12-10, paper writer)
 
 **Files.** `main.tex` md5 `e96199fa38f6b4045e7ffe9580a6bae6` (325345 B); `main.pdf` md5 `2ca870cbec2572466080b4653ea3879f` (977863 B), **60 pages** (v6: 51);

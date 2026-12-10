@@ -1907,7 +1907,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper v7 written (12:41 PT; 60 pp.; main.tex e96199fa…, main.pdf 2ca870cb…): new §1.8 (Theorems O, P, Corollary Q), Section 10 split into §§10.1–10.6
   (Lemma 10.4 †, Lemma 10.5 trapping, Lemma 10.7 Harnack with time gap, Proposition 10.8 †, Remark 10.9 on KNRY Lemma 8.2, Proposition 10.11 †); credit KNRY Thm 7.3.
   Paper v7 audits 1 (bc-436db8e6…) and 2 (bc-99707d68…) launched. Audit 2 (13:09 PT): PASS WITH FIXES (abstract: hypotheses of the lower bound; Lemma 10.3
-  proof sentence for r < 1/√2; Remark 10.10(a) range only for the blind's runs). Awaiting audit 1.
+  proof sentence for r < 1/√2; Remark 10.10(a) range only for the blind's runs). Audit 1 (13:10 PT): PASS WITH FIXES (F1 = a2 F2, F2 Lemma 8.2 wording,
+  F3 = a2 F3). Revision 1 (13:13 PT): 12 replacements; main.tex 13ce2e31…, main.pdf 3e80436a…, 60 pp.; confirmations requested from both auditors.
   Checkpoint 10:00 PT: remote in sync; README intro/disks from the generator; nothing stalled; load ~0.3. Added N029 constructor F (10:10 PT, bc-9203ce27…):
   (OM_C) and question (a) for fixed λ ∈ (0,1) and every p (dimension-free gain or ε* → 0).
 - N178 constructor E done (07:15 PT): claims **‖P_t‖_{1→∞} ≤ Cγ^{1/2}log γ (t ≥ 2) ⟹ exponent exactly ½** (Lemma E4 replaces the false (M2D)). Hostile E
