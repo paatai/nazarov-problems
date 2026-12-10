@@ -1,0 +1,6 @@
+# (D) static, maximally thinned core q 1_{B_rc} + rim, rc^2 (1-q) = 1/2, q on a log grid: min_q gamma*E_pi[rho2]/theta
+gamma=100: min 20.08 at q=0.131 (q*gamma/log(gamma)=2.84); min/log(gamma)=4.36; 4/E_pi R^2=16.49
+gamma=1000: min 36.87 at q=0.0278 (q*gamma/log(gamma)=4.03); min/log(gamma)=5.34; 4/E_pi R^2=30.1
+gamma=10000: min 50.62 at q=0.00412 (q*gamma/log(gamma)=4.48); min/log(gamma)=5.5; 4/E_pi R^2=42.31
+gamma=100000: min 62.45 at q=0.000524 (q*gamma/log(gamma)=4.55); min/log(gamma)=5.42; 4/E_pi R^2=52.84
+gamma=1e+06: min 73.41 at q=6.32e-05 (q*gamma/log(gamma)=4.57); min/log(gamma)=5.31; 4/E_pi R^2=63.36

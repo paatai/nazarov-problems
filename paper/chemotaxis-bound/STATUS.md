@@ -1,3 +1,223 @@
+## Version 8 — WRITTEN, NOT YET AUDITED (2026-12-10, paper writer)
+
+**Files.** `main.tex` md5 `23e9d03f452332772c7dbf341477b45b` (395054 B); `main.pdf` md5 `50c62dc3bd8d0cc4f55079122f4fe912` (1083069 B), **72 pages** (v7: 60);
+`code/README.txt` md5 `df660e5d1f6e583a56fb9671eea7d818`. Title unchanged: "On $\gamma$-uniform $L^\infty$ bounds for a Fokker--Planck flow arising in
+chemotaxis-enhanced reactions" (pdftitle "On gamma-uniform L-infinity bounds for a Fokker-Planck flow arising in chemotaxis-enhanced reactions"). Author line
+and pdfauthor `Curated by Paata Ivanisvili`, in the form of v7. The required acknowledgment sentence appears exactly once, in the unnumbered Acknowledgments
+subsection (checked in the tex and in the pdftotext output); no other company, model or product names, no URLs, e-mails or affiliations (grep of `main.tex`,
+the pdf text, this file and `code/README.txt`; "arXiv" occurs only as in v7, in the citation practice and in the descriptions of the seventh- and eighth-pass
+searches; the citation index of the eighth-pass search is not named). The pdf contains CreationDate and ModDate, so a rebuild gives the same text with
+another md5, as for v7. The v7 files were backed up from git before editing (`git show HEAD:paper/chemotaxis-bound/...` into
+`/tmp/chemo_v7_backup_20261210_225845/`: main.tex 13ce2e312f5f0d09ec60ff0bbe5cda6a, main.pdf 3e80436a5d4729a1555809be3a982a77, code/README.txt
+9404c55d6e617abd9c406ab6adaf72cb, STATUS.md 0e02ea36f56110a40c9690a1e04d2a0b). No git write command was run.
+
+**Sources (md5).** `targets/chemotaxis-bound/constructor_H.md` 86fc5155748f8f6eca68c77b840b3939 (671 lines); `audit_hostile_H.md`
+5619114dc1a97a38e8b2f1f48923855c (414 lines); `blind_statements_H.md` f20385896d4321c51c1470f7f6ea53d6 (31 lines); `blind_reconstruction_H.md`
+75aef4dda579d50e9508d19dc5658d02 (542 lines); `AUDIT.md` 53673ec0b8f09f39b45b9355453dd23d (323 lines, through "Coordinator's verdict, eighth pass"; the eighth
+pass is l. 279–323); `NOTE.md` c5274fdf50550b77dc67166f9eb053d7; `targets/ROLES.md` 75d172d33b685f923181b853a76e43d5; the source [KNRY] (`data/src/P126/main.tex`,
+7b14e2c4b9a742e1d88a6a545486e276) for the quotations of its Section 9 (l. 3195–3214: "through a narrow sector", "not much reaction has happened", "not
+straightforward to control"; the excessive concentration in the regime εM₀ ≪ 1) and for the heuristic τ_C ∼ L²/γ + 1/(M₀ε) of the risky regime (Section 2.2,
+l. 854–860). New bibliography item [Fr] (Friedman, Partial Differential Equations of Parabolic Type, 1964), cited by the write-up for Lemma 10.14. Code: copied
+byte-identically (checked with `cmp`) from `code_H/` to `code/gap_regime/` (check_T.py 31483b83cadcc80fe38060bfbfbc31ef, out_C.txt
+3828e52499584e8d656e88ee20c12856, out_D.txt 32046b68bbfdb98ced0c484a34089a15), from `code_hostile_H/` to `code/gap_regime_indep/` (coupled_check.py
+2cdb59436b3c2a80459dd622650f199a, mc_dt_check.py b614b7fad5f7c77873d9c80f299e5f27, mc_identities.py a61117a0f8fb3f42ba62e35f833fcecb, out_coupled_a.txt
+6243653b3d06666fc45a2c78a45ae6bb, out_coupled_b.txt f7e8be27be0a62cc6f08dc06e5d1e85b, out_mc_01.txt 95b11baec42d1e60dc5babab00d325b3, out_mc_23.txt
+0b265ca028f5aa29bd31d15cca8f0c76, out_mc_dt.txt e5a4793db5c1157a8fb3ea7752d0f1b8) and from `code_blind_H/` to `code/gap_regime_blind/` (coupled_pde.py
+5fba1f2f593454dae4b121cfbed347df, coupled_pde.out 5967e1e657ef105ff87749a461959b50, static_R5.py ec4d8d720014e4e92311888444be0d7d, static_R5.out
+10cdeb90ca09a44cbaf04359f385aabb). Not copied, as in v7 only what the paper quotes: `code_H/out_A.txt` and `out_B.txt` (parts A and B of check_T.py, a static
+search and dynamic tests in prescribed potentials; not quoted), `code_hostile_H/arith_checks.py` and `out_arith.txt` (the audit's arithmetic of the displayed
+constants; not quoted), `code_blind_H/constants.py`, `constants.out`, `mc_dt_check.py`, `mc_dt_check.out`, `mc_identity.py`, `mc_identity.out` (the blind's
+constants and Monte Carlo checks; not quoted); `code/README.txt` says which files are not included. Reruns (2026-12-10, one thread, from a fresh copy in
+`/tmp/chemo_v8_repro_20261210_231636/`): every stored output reproduced byte for byte, with the marker line DONE_C of out_C.txt appended by the command as in
+the original run, and except the wall-clock stamps in the header lines of coupled_pde.out (one of them "run 1.5s" against "run 1.4s"); times: out_C.txt 2.2 s,
+out_D.txt 2.6 s, out_coupled_a.txt 8.8 s, out_coupled_b.txt 16 s, out_mc_01.txt 236 s, out_mc_23.txt 239 s, out_mc_dt.txt 82 s, coupled_pde.out 5.6 s,
+static_R5.out 1.9 s. No new computation was made; the roundings quoted in item (i) of Section 11 and the bounds 0.0042, 0.0036 of Theorem T(b) at γ = 200,
+1000 were computed from the stored outputs and the displayed formulas.
+
+**Main results (numbering of v8).** **Theorem R (new, §1.8)** (constructor's Theorem H2; blind R4): under (S), supp ρ₁(·,0) ⊂ {L/2 ≤ |x| ≤ L}, χγ/ε ≥ c
+and (1.6) with B ≥ B₂(c) ≥ B₁(c), Q_* := max{γ, log min{εM₀L², M₀/θ}}: L²/(1152Q_*) < τ_C ≤ 4L²/Q_* + 2 (the two-sided formula in all regimes, radial data).
+**Corollary S (new)** (constructor's Corollary 4.3(a); blind R6): B ≥ B₂(1), N ≥ 5, γ = χ = B, θ = 1, ε = e^{−N}, M₀ = B²e^N, L = e^{N/2}: the hypotheses of
+Theorem R hold with c = 1, e^N/(1152(N + 2 log B)) < τ_C ≤ e^N/(N + log(B/C₅)) + ½ for N ≥ N₀(B), C₅ = 14/c₃, and τ_C max{γ, log(εM₀)}/L² → 0.
+**Theorem T (new)** (constructor's Propositions 3.3(c) and 3.6; blind R1, R2): under (S), γ ≥ 100: (a) D(t+w) − D(t) ≥ (3/(2γ))(1 − e^{−εθw})M(½,t) for
+w ≥ γ/4, t + w ≤ τ_C; (b) D(t+1) − D(t) ≥ 0.0396(1 − e^{−εθ})M(½,t)/(γ(1 + log(25γ))) for t + 1 ≤ τ_C. Section 10: §10.7 Lemma 10.13 (the potential: formulas,
+Lipschitz constant γ, bathtub bound A ≥ A_H up to τ_C, regularity, the well depth U with ΔU = χρ₂, 0 ≤ U ≤ γ|x|²/4, ∂_uU ≤ 0; constructor's Lemma 2.1),
+Lemma 10.14 (Feynman–Kac in dual form, equations (38), (39); constructor's Lemma 2.2; blind Lemma A); §10.8 Lemma 10.15 (E|X_u|² ≤ 2.01 up to τ_C for
+|x| ≤ ½; constructor's Lemma 3.1), Lemma 10.16 (well-depth identity (40) in pathwise form; (a) virial identity, (b) its consequence χEJ ≥ E∫|∇Φ|² − U(x,t), (c)
+dynamic Cramér–Rao inequality; constructor's Lemma 3.2; blind Lemmas B–D; the exposure bound (41) E J ≥ 1.66θw/γ, constructor's Proposition 3.3(a), is
+displayed in the proof of Theorem T(a), and Proposition 3.3(b) is a step of that proof), **Lemma 10.17 †** (the top of the well {U ≤ 0.04} is reached
+within ⅓ with probability ≥ 0.984/(1 + log(25γ)); constructor's Lemma 3.5), Remark 10.18 ((a) † unit windows near the top of the well, 0.24θ/γ; (b) what the
+proof uses; (c) † the factor 1 − e^{−εθ}, conditional (F1); (d) the blind's route and constants); §10.9 Proposition 10.19 (static bound
+∫ρ₂dπ_Φ ≥ (4/1.0042)θ/γ ≥ 3.98θ/γ; constructor's Proposition S; blind R5), **Example 10.20 †** (the order θ/γ is sharp up to log γ: ∫ρ₂dπ_Φ ≤ 3qθ =
+24θγ⁻¹log γ, and the mean exposure of the linear flow in this potential is at most 48θwγ⁻¹log γ, so the constant 1.66 of (41) cannot
+be improved by more than 48 log γ on the basis of the properties used; constructor's Example 3.7, with a continuous profile ‡); §10.10 Theorem 10.21 (τ_C ≤
+L²/Λ_* + γ/4 + ½ if Λ_* := m − log(C₅γ) ≥ 1, and τ_C ≤ L²/Λ_* + ½ if moreover L² ≥ γΛ_*, without (1.6); constructor's Theorem H; blind R3),
+**Proposition 10.22 †** (the same with Theorem T(b): τ_C ≤ L²/Λ′ + 3/2, Λ′ := m − log(C₇γ(1 + log(25γ))), C₇ = 510/c₃; constructor's Theorem H′),
+**Lemma 10.23 †** (χ = 0: τ_D > L²/(64 log(εM₀)); [KNRY, Theorem 1.1 and Section 2.1] with an explicit constant; constructor's Lemma 4.2), **Remark 10.24 †**
+(the chemotactic gain τ_D/τ_C in the gap regime, unbounded although γ ≤ log(εM₀); constructor's Corollary 4.3(b), (c)), **Corollary 10.25 †** (risky regime:
+the penalty is at most a factor of order γ; constructor's Corollary R), Remark 10.26 (the blind's constants for Theorems 10.21, R and Corollary S). The general
+statement after the proof of Corollary S (constructor's Corollary 4.1) is marked †. The statements of Theorems A, D, F, G, I, J, K, L, N, O, P, Proposition C
+and Corollaries B, E, H, M, Q are unchanged.
+
+**Numbering (v7 → v8)** (from the aux files of both builds: all 185 labels of v7 keep their numbers; 25 new labels). **New:** Theorem R and Corollary S (p. 9),
+Theorem T (p. 10), in §1.8 after Corollary Q; §10.7 "The linear flow in the actual potential" (Lemmas 10.13, 10.14, equations (38), (39)); §10.8 "Trapped
+reaction" (Lemmas 10.15, 10.16, equations (40), (41), Lemma 10.17, Remark 10.18); §10.9 "The static bound" (Proposition 10.19, Example 10.20); §10.10 "Two-sided
+bounds in all regimes" (Theorem 10.21, Proposition 10.22, Lemma 10.23, Remark 10.24, Corollary 10.25, Remark 10.26). Example 10.20 uses the new environment
+`example`, which shares the counter of the theorems. **Unchanged numbers:** everything else, in particular Sections 1–9 and 11, §§10.1–10.6 (Lemmas 10.1–10.7,
+Propositions 10.8, 10.11, Remarks 10.2, 10.6, 10.9, 10.10, 10.12), equations (1)–(37), Tables 1 and 2, Section 12 (Conjecture 12.1, Problems 12.2, 12.4–12.7,
+Remarks 12.3, 12.8; Problem 12.4 keeps its number and label with new content; §12.3 keeps its title "The half-time in the gap regime").
+
+**Changes.**
+1. Preamble: `\newtheorem{example}[theorem]{Example}`.
+2. Abstract: new sentences after the polynomial regime: in the remaining regime the formula fails; under the same hypotheses τ_C ≍ L²/max{γ, log min{εM₀L²,
+   M₀/θ}} in all regimes, up to an additive constant in the upper bound, so the lower bound is sharp; along explicit families with L² and 1/(εθ)
+   super-polynomially large τ_C max{γ, log(εM₀)}/L² → 0, and their bound τ_C ≲ L²/γ + log γ is not sharp up to any factor depending only on γ, contrary to
+   their belief; the new ingredient (up to τ_C, on every window of length γ/4, a particle of ρ₁ started in B_{1/2} meets ρ₂ at an average density of order
+   at least θ/γ in expectation, whatever the history of the depletion); its proof (Feynman–Kac in the actual time-dependent potential, an Itô identity for
+   the depth of the well, which only becomes shallower as ρ₂ is consumed, a dynamic Cramér–Rao inequality).
+3. §1.8: the first sentence adds "and Theorem R below determines it in all regimes"; the paragraph after Corollary Q ends with the gap regime (the formula
+   fails; Theorem O gives the order; the arrived mass is trapped, Proposition 10.11; Theorem T answers how fast it keeps reacting). New: Theorem R and the
+   paragraph after it (the formula with log min{εM₀L², M₀/θ} in all regimes; Theorem O sharp; the term log γ of (1.7) never needed; agreement with the formula
+   of the problem in the polynomial regime only); Corollary S and the paragraph after it (τ_C ≍ L²/log L² in the family; (1.7) not sharp up to any factor
+   depending only on γ, contrary to the belief; the general statement for families with min{log L², log(1/(εθ))}/max{γ, log(εM₀)} → ∞ (†); Remark 10.24;
+   consistency with the quoted statements of [KNRY]: the improvement does not require γ ≫ log(εM₀)); D(t), τ_C, M(r,t) recalled; Theorem T and the paragraph
+   after it (density 0.94θ/γ when εθw ≤ 1; (b) contains (T) with (κ, C) = (0.0249, 3/2) if εθ ≤ 1 and (0.0249 min{1,c}, 7/2) under χγ/ε ≥ c; the order θ/γ is
+   the best for the method up to log γ, Example 10.20; the factor 1/log γ open, Problem 12.4); the mechanism paragraph (Feynman–Kac; virial identity; E|X|² ≤
+   2.01; dynamic Cramér–Rao, ≥ 1.91w; well-depth identity, depth ≤ γ/16; unit windows and the factor 1/log γ; Proposition 10.19; Corollary 10.25 and the
+   excessive concentration of [KNRY, Section 9] in the regime εM₀ ≪ 1).
+4. §1.10: the Section 10 sentence names §§10.7–10.10 and their tools, and the proofs of Theorems R, T and Corollary S.
+5. §1.11: credits for Lemmas 10.14 (classical Feynman–Kac, dual form), 10.15 (bathtub bound, one-dimensional comparison, invariance of e^H dx), 10.16 (Itô and
+   Cauchy–Schwarz), 10.17 (planar Brownian motion and occupation time, "a standard technique"), Proposition 10.19 ("a new statement as far as we can tell",
+   "a standard technique") and Lemma 10.23 ([KNRY, Theorem 1.1, Section 2.1]); novelty: Theorems R and T, Corollary S, Theorem 10.21, Proposition 10.22 and
+   Corollary 10.25 added to the list of new results (the audit's verdict); the eighth-pass literature search (a citation index, still seventeen citing works,
+   arXiv, the web: no two-sided bound for τ_C, no bound for the reaction of trapped mass, no Feynman–Kac or virial argument of this kind; the risky regime of
+   the 2026 flux-limited study uses a density floor that needs bounded drift; described neutrally, not cited); "eight passes"; the last sentence of the v7
+   paragraph (version 7 did not prove (T); version 8 proves it and replaces its consequences by Theorems R, 10.21 and Corollary S); new paragraph **"Results
+   added in version 8"** (what the audit re-derived, checked and computed; F1–F4 and the three optional suggestions O1–O3, all incorporated; what the blind was
+   given, the isolated files it worked from, no access to the repository, no eighth-pass material, no † statement used, the one-line status in its initial
+   context; what it proved and by which route; what is taken from it; which statements are marked †; the claim of F1 only in conditional form); the marker
+   paragraph (Proposition 10.11 unmarked; the second bound of Lemma 10.4 checked again; the proof of Theorem T(b) uses only Lemma 10.17 among the †
+   statements; the blind proved Lemmas 10.14, 10.16 and, with another constant, 10.15; which proofs use which statements; the statements proved by the blind;
+   the explicit constants of §§10.7–10.10 checked by the audit only; Remark 10.18(c) conditional).
+6. Section 10 introduction: one sentence on §§10.7–10.10. Proposition 10.11: † removed. §10.6: last sentence (Sections 10.7–10.10 show that the trapped mass
+   keeps reacting and determine τ_C). Remark 10.12: (b) states (T) as the step posed by version 7, says that Theorem T(b) proves it with its constants, keeps
+   the conditional bound of the seventh write-up as history and compares it with Theorem 10.21; (c) Corollary S proves what version 7 derived conditionally;
+   (d) Proposition 10.19 proves the static bound, Example 10.20 shows sharpness up to log γ, and the proof of Theorem T needs no relaxation estimate. The †
+   marks of (b) and (c) are removed (they are no longer conditional statements).
+7. New §§10.7–10.10 (contents above), following the write-up with the changes of the audit; from the blind: the notation U, the pathwise form of (40), the name
+   "dynamic Cramér–Rao inequality"; the blind's routes and constants in the note after Lemma 10.14, Remark 10.18(d), the remark after Proposition 10.19 and
+   Remark 10.26.
+8. Section 11: the code paragraph names `gap_regime/`, `gap_regime_indep/` and `gap_regime_blind/`; new item (i) (the audit's coupled solver: minimum ratios
+   for Theorem T(a) 23.2 at γ = 100 and 43.8 at γ = 400, against 3/2; the identities of Lemma 10.16 by Monte Carlo, within 0.45% and 2.06%, the residual of the
+   well-depth identity decreasing as the time step is halved; max E|X|² = 0.374; E J/(θw/γ) between 20.0 and 45.7; the write-up's unit-window computations,
+   γEJ/θ ≥ 23.2, 43.0, 78.8 for γ = 100, 400, 1600 against 0.0045, 0.0039, 0.0034; thinned cores 20.08, 36.87, 50.62, 62.45, 73.41 for γ = 10², …, 10⁶; the
+   blind's coupled solver, minima 52.7, 53.7, 96.4 for w = γ/4 and 56.4, 56.5, 114.9 for w = 1, against 0.0042, 0.0042, 0.0036 from Theorem T(b); the blind's
+   static search 20.0, 36.6, 43.7 for γ = 10², 10³, 10⁴; the initial data of both solvers described). [Numerical.] at its end.
+9. Section 12: §12.3 rewritten (Theorem R answers the first question of v7 Problem 12.4, Theorem T(b) the second; the formula and the belief fail in the gap
+   regime, Corollary S); **Problem 12.4 replaced** (does Theorem T(b) hold without the factor 1/(1 + log(25γ))?); the paragraph after it (the factor comes only
+   from the starting points low on the slope, Remark 10.18(a); a sufficient statement; Brownian comparison gives only 1/log γ; [Numerical.] 23.2, 43.0, 78.8
+   with no visible factor 1/log γ; a positive answer removes the factor from Proposition 10.22; open: the order of τ_C for L² < 1152Q_*, and the exact power
+   of γ in the risky regime, with the suggested penalty γ/log γ and the missing dynamic statement); the v6 history paragraph (Theorem R answers its second
+   question: for L² ≥ Q_*, τ_C ≍ L²/γ exactly when log min{εM₀L², M₀/θ} = O(γ)). §12.5: Theorem R gives the order of τ_C in all regimes for radial data with
+   B ≥ B₂(c); the non-radial paragraph (the three steps that use radial symmetry: the identity of Lemma 10.13(i) behind the virial identity, ∂_uU ≤ 0 of Lemma
+   10.13(iv), whose kernel log(|x−y|/|y|) changes sign without symmetry, and the comparison of Lemma 10.15 with the radial flat-top flow; the missing lower
+   bound for E∫ρ₂ along the paths, of the form θγ^{−C}w; [KNRY, Section 9] quoted: passage "through a narrow sector", "not much reaction has happened", "not
+   straightforward to control").
+10. Bibliography: [Fr] Friedman (1964).
+11. `code/`: three new directories (above); `code/README.txt` for version 8 (header; numbering paragraph with the map from the scripts' numbering — "Lemma 3.1"
+    = Lemma 10.15, "Lemma 3.2" = Lemma 10.16, "Prop 3.3(a)" = (41), "Prop 3.3(c)" = Theorem T(a), "Prop 3.6" = Theorem T(b), "Proposition S" = Proposition 10.19,
+    "Example 3.7" = Example 10.20, the blind's "R1", "R2", "R5" = Theorem T(a), T(b), Proposition 10.19; layout entries with the files not included;
+    commands with single-thread times; rerun note; sources of the numbers of Section 11 item (i) and of §12.3).
+12. Layout only: four overfull boxes of intermediate builds removed by displays (the A/U/A_H display as `gather*`; the SDEs of R and R̄ in the proof of
+    Lemma 10.17; the bound τ_D/τ_C > Q_*/(384 log(εM₀)) in Remark 10.24) and by rewording (the first sentence of the paragraph "The bound (T)" in §10.8).
+
+**Markers.** † (`\onepass`, 44 uses, v7: 33): new on Lemma 10.17, Remark 10.18(a), (c), Example 10.20, Proposition 10.22, Lemma 10.23, Remark 10.24,
+Corollary 10.25 and the general statement after the proof of Corollary S (audit only); removed from Proposition 10.11 (two audits, and the blind proved its
+statement with πθ/2 in place of 2πθ) and from Remark 10.12(b), (c) (no longer conditional statements); the other new uses are in the §1.11 text; all other
+v7 marks unchanged (Lemma 10.4 and Proposition 10.8 keep theirs). Lemma 10.17 and Remark 10.18(a), (c) are marked by the definition of † and the v7
+practice for Lemma 10.4 and Proposition 10.8 (statements that only the audit checked; the blind used its own small-ball estimate in place of Lemma 10.17 and
+did not treat Remark 10.18), although the coordinator's verdict lists among the single-pass items only Theorem H′, Corollary 4.3(b), (c), Corollary R,
+Example 3.7 and Lemma 4.2. Unmarked new statements: Theorems R, T, Corollary S, Lemmas 10.13–10.16, Proposition 10.19, Theorem 10.21 (statements proved by
+the blind, Lemma 10.13 consisting of facts that both checks used). ‡ (`\newinpaper`, 13 uses, v7: 11): new on the continuous profile of Example 10.20 and in
+the §1.11 text on F2. [Numerical.] (23 uses, v7: 21): new at the end of Section 11 item (i) and in §12.3 after Problem 12.4.
+
+**Proof details new in the paper.**
+1. ‡ Example 10.20, the continuous profile (F2): ρ₂ := qθ on B_{r₁}, the linear ramp θ(q + (1 − q)(|x| − r₁)/(r₂ − r₁)) on r₁ ≤ |x| ≤ r₂ := r₁ + q/4, and θη
+   beyond, in place of the write-up's jump at r₁. Written out with it: ρ₂ is Lipschitz, so Lemma 10.13 applies and the proof of Theorem T(a) applies to the
+   time-independent potential; the eaten mass is at most πθ/2 − πθq/4 ≤ πθ/2; U is radially nondecreasing, so e^{−U} ≤ γ⁻¹ off B_{r₁}; the bounds
+   ∫ρ₂dπ_Φ ≤ 3qθ (ratio to 3.98θ/γ: 6.03 log γ ≤ 6.1 log γ), ∫_{B_{1/2}}e^{−U} ≥ 0.9·4π/(qγ), ∫e^{−U} ≤ 1.2·4π/(qγ) and π_Φ(B_{1/2}) ≥ 0.75 re-derived for the
+   ramp (q ≤ 0.37, with q = 0.3684 at γ = 100). The audit proposed two other repairs (an inward smoothing on [r_c − δ′, r_c], or Krylov's Itô formula for
+   C^{1,1} potentials); neither is used, so the ramp is new and no check saw it.
+2. Assembly and wording (no ‡): Lemma 10.13 combines the write-up's Lemma 2.1, the audit's O2 (the eigenvalues of the Hessian give the Lipschitz constant
+   γ, not 3γ/2) and the bathtub step of Lemma 10.3; Lemma 10.15 writes the comparison as the audit's O1 (Tanaka's formula and Gronwall's inequality, with
+   the stochastic integral a true martingale and b₁ − b₂ ≤ γ(Y − Z)), in place of the write-up's citation of a comparison theorem with time-dependent drift;
+   the passage from the write-up's Φ̃ to U = Φ(0,·) − Φ and the pathwise form of (40) follow the blind; Remark 10.18(a), (b) are the write-up's Remark 3.4,
+   (c) is the audit's F1 in conditional form, with the audit's remark that by (a) trapped particles are killed at the rate 1.66εθ/γ; the paragraph "The bound
+   (T)" in §10.8 derives the write-up's (κ, C) from 1 − e^{−z} ≥ (1 − e^{−1})min{z, 1}, 0.0396(1 − e^{−1}) ≥ 0.0249 and 1 + log(25γ) ≤ γ^{1/2} for γ ≥ 100
+   (conservative: the bound gives 0.02837 at γ = 100); the note after Lemma
+   10.14, Remark 10.18(d), the remark after Proposition 10.19 and Remark 10.26 summarize the blind's text, and Remark 10.18(d) adds that the blind's
+   comparison argument (its Lemma E(b)) gives the bound of Lemma 10.15 for 0 < |x| ≤ ½ with ½ + 4(8π/(3γ))^{1/2} + 32(2/e)^{γ/8}/(γ − 16) ≤ 1.67 (γ ≥ 100)
+   in place of 2.01 (checked: 1.666 at γ = 100, 0.8661 at γ = 1000, 0.6158 at γ = 10⁴, as in the blind's file); the roundings of item (i) are computed from
+   the stored outputs (52.657 → 52.7, 56.445 → 56.4, 53.684 → 53.7, 56.467 → 56.5, 96.421 → 96.4, 114.911 → 114.9; "43" of out_C.txt printed to three
+   digits as 43.0); the §12 texts follow the write-up's §7.2 (Problem 12.4, the sufficient statement, the risky regime) and its Remark 5.1 with the audit
+   (non-radial data), with the quotations taken from [KNRY] itself; section-level citations of [RY] and [DLMF, 6.2.1 and §6.6] as in the write-up.
+
+**Discrepancies between constructor H, hostile audit H and blind H, and their resolution.**
+1. Theorem T(a). Write-up: constant 3/2 for γ ≥ 100. Blind: constant 1 for γ ≥ 200 (R1). Resolution: the audited constant of the write-up; the blind's in
+   Remark 10.18(d).
+2. Theorem T(b) and (T). Write-up: 0.0396/(γ(1 + log(25γ))) for γ ≥ 100; (κ, C) = (0.0249, 3/2) if εθ ≤ 1, (0.0249 min{1,c}, 7/2) under χγ/ε ≥ c. Blind:
+   2.07/(γ(1 + log(2γ))) for γ ≥ 10⁴ and 0.74 in place of 2.07 for γ ≥ 1000; (κ, C) = (1, 2) and (min{1,c}, 4). Resolution: the write-up's (audited); the
+   blind's in Remark 10.18(d).
+3. Second moment. Write-up: E|X_u|² ≤ 2.01 pointwise, by comparison with the flat-top flow (citing a comparison theorem for time-dependent drift). Audit
+   (O1): prove the comparison directly. Blind: for long windows, the time integral E∫|X|² ≤ (T − t)γ/(γ − 16) + 1/(16(γ − 16)) by Itô's formula for |X|⁴,
+   with an intermediate end time; for unit windows, the pointwise bound with m₂*(γ) after the entrance into B_{γ^{−1/2}}. Resolution: the write-up's lemma
+   with the audit's Tanaka–Gronwall proof; the blind's bounds in Remark 10.18(d).
+4. Unit windows. Write-up: the top level set {U ≤ 0.04} within time ⅓ (Lemma 10.17, 0.984/(1 + log(25γ))). Blind: the ball B_{γ^{−1/2}} by the time t + ½,
+   with probability ≥ 1.588/(1 + log(2γ)), and the conditional second moment ≤ 0.6158. Resolution: the write-up's (audited), marked †; the blind's in Remark
+   10.18(d).
+5. Static bound. Write-up: (4/1.0042)θ/γ by Chebyshev's integral inequality. Blind: 4(1 − 16/γ)θ/γ by a third identity E[χA R²] = 4E R². Resolution: the
+   write-up's; the blind's in the remark after Proposition 10.19.
+6. Well-depth identity. Write-up: in expectation, with Φ̃. Blind: pathwise and at stopping times, with U. Resolution: the blind's form and notation (no
+   change of content; the audit checked the sign of ∂_uU in either notation).
+7. Feynman–Kac. Write-up: backward problem [Fr, Ch. 1] and duality using the regularity of ∂_tρ₁ in L² ((S6)). Blind: duality with the weak form, by
+   mollification and cutoffs, without (S6). Resolution: the write-up's (audited), with the verification status of (S6) as in F4; the blind's route in the
+   note after Lemma 10.14.
+8. Upper bound in the gap regime. Write-up: Λ_* = m − log(C₅γ) ≥ 1, C₅ = 14/c₃, windows from L²/(4λ) + ½. Blind: Λ = m − log(8γ/c₃) > 0, γ ≥ 1000,
+   τ_C ≤ L²/Λ + γ/4 + ½, one window of length L²/(2Λ) + γ/4 from L²/(2Λ) + ½, from its own forms of Proposition 10.11 (πθ/2) and Theorem T(a). Resolution: the
+   write-up's (audited); the blind's in Remark 10.26.
+9. Theorem R. Write-up: 1/1152 and 4L²/Q_* + 2, B₂(c) = max{B₁(c), γ₀, γ₆(c)}. Blind: 1/1735 and (8/c₃)(L²/Q_* + 1), B ≥
+   max{B₁(c), 1000, m₀}, using Corollary Q(a) when m ≤ γ or log(εM₀) ≥ m/2 and its form of Theorem 10.21 otherwise. Resolution: the write-up's; the blind's in
+   Remark 10.26.
+10. Corollary S. Both use the family γ = χ = B, θ = 1, ε = e^{−N}, M₀ = B²e^N, L = e^{N/2}. The blind adds that the same holds with γ = χ =
+    max{B₂(1), N^{1/2}} "with the other parameters as above"; with εM₀ = B² fixed, (1.6) (εM₀/γ ≥ B) then fails once γ > B, so this variant is omitted.
+11. F1 (audit only): the write-up's remark that (T) in the posed form must lose a factor of order 1/(εθ) needs times t ≤ τ_C − 1 with ‖ρ₁(·,t)‖₁ ≤
+    2M(½,t), not shown and doubtful. Resolution: conditional form only (Remark 10.18(c)), and in §1.11; the claim is not repeated.
+12. F2 (audit only): the jump profile of Example 3.7 gives a C^{1,1} potential. Resolution: the continuous ramp (‡), not one of the audit's two repairs.
+13. F3 (audit only): the write-up's §0 attributed the failure of the belief to Corollary 4.3(b). Resolution: Corollary S refutes the belief; Remark 10.24
+    refutes only the reading that the improvement requires γ ≫ log(εM₀) and is consistent with the literal statements of [KNRY] (§1.8, §1.11).
+14. F4 (audit only): the write-up counted two earlier checks of (S6); there was one (the audit of the seventh pass, in the proof of Proposition 10.8), and
+    this audit is the second. Resolution: §1.11 says so.
+15. O1–O3 (audit only): the direct comparison proof, the Lipschitz constant γ, "the upper half of the heuristic" of [KNRY, Section 2.2] for Corollary 10.25.
+    All adopted.
+16. Proposition 10.11 (v7 †): the write-up re-derived it; both audits (seventh and eighth) found it valid; the blind proved its statement with πθ/2 in place
+    of 2πθ, from its own proof of the first bound of Lemma 10.4. Resolution: † removed; the second bound of Lemma 10.4 keeps its † (the eighth audit
+    checked it again, the blind did not prove it).
+17. Non-radial data (write-up Remark 5.1, [failed]): the write-up says that [KNRY] expects a "slow transport stage" for non-radial data; [KNRY, Section 9]
+    describes a passage through a narrow sector within time about L²/γ, followed by a reaction penalized by the concentration near the origin. Neither check
+    flagged this. Resolution: §12.5 quotes [KNRY, Section 9] and does not repeat the write-up's phrase; the three obstructions are those of the write-up,
+    which the audit confirmed.
+
+**Open points (for the auditors).** Problem 12.4 (the factor 1/log γ in unit windows); the order of τ_C for L² < 1152Q_* (Theorem R gives only τ_C = O(1));
+the exact power of γ in the risky regime (Corollary 10.25 leaves a factor of order γ); non-radial data (Problem 12.6, with the three obstructions of
+§12.5); the dependence on T for T > 2 in the L¹ → L∞ problem (Problem 12.7); the delay in Theorem 6.2 (Problem 12.5); Conjecture 12.1 and Problem 12.2 as
+in v7. For the checks of this version: the ‡ ramp of Example 10.20 (the only new mathematics); the † now on Lemma 10.17 and Remark 10.18(a), (c), which
+the coordinator's list of single-pass items does not mention (see Markers); the omission of the blind's variant of Corollary S (discrepancy 10); the
+attribution in §12.5 (discrepancy 17); whether the times required by Remark 10.18(c) exist (not known); the files not copied into `code/` (above).
+
+**Build.** Four pdflatex passes in the fresh directory `/tmp/chemo_v8_20261210_234532`; only `main.pdf` copied back (`cmp` identical). 0 errors, 0 warnings,
+0 undefined references or citations, 0 overfull or underfull boxes; no "??" in the pdftotext output; pdfinfo: Title as above, Author "Curated by Paata
+Ivanisvili", Creator and Producer empty, 72 pages, letter, 1083069 B (< 4 MiB). A second build of the same `main.tex` gives a pdf with the same text and
+another md5 (dates).
+
 ## Version 7: FINAL (2026-12-10 21:18 UTC) — both v7 auditors confirmed revision 1 (PASS, PASS)
 
 Audit 1 confirmation (`AUDIT_paper_1_v7.md`): PASS — F1–F3 verbatim, optional 1, 3–7 as applied; the diff touches 10 lines with exactly the 12 replacements; the

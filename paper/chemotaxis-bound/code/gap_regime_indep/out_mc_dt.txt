@@ -1,0 +1,6 @@
+expanding hole, dt=0.001: chi E J = 209.935 +- 0.305; RHS of (b) = 217.480 (E int d_uPhi = 2.932); residual RHS-LHS = 7.545; virial residual = -0.1093
+expanding hole, dt=0.0005: chi E J = 211.260 +- 0.312; RHS of (b) = 215.415 (E int d_uPhi = 2.925); residual RHS-LHS = 4.155; virial residual = -0.0791
+expanding hole, dt=0.00025: chi E J = 212.189 +- 0.305; RHS of (b) = 214.625 (E int d_uPhi = 2.924); residual RHS-LHS = 2.436; virial residual = -0.0809
+static thinned core, dt=0.001: chi E J = 100.017 +- 0.163; RHS of (b) = 101.601 (E int d_uPhi = 0.000); residual RHS-LHS = 1.584; virial residual = -0.0429
+static thinned core, dt=0.0005: chi E J = 100.327 +- 0.165; RHS of (b) = 101.424 (E int d_uPhi = 0.000); residual RHS-LHS = 1.097; virial residual = -0.0421
+static thinned core, dt=0.00025: chi E J = 100.644 +- 0.165; RHS of (b) = 101.536 (E int d_uPhi = 0.000); residual RHS-LHS = 0.892; virial residual = -0.0660

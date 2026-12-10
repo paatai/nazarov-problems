@@ -1,5 +1,5 @@
 Code and outputs for the numerical evidence of Section 11, the heuristic model of Section 12.1, and the numerical
-remarks of Sections 7, 8, 9, 10 and 12 of version 7 of
+remarks of Sections 7, 8, 9, 10 and 12 of version 8 of
 "On gamma-uniform L-infinity bounds for a Fokker-Planck flow arising in chemotaxis-enhanced reactions"
 Curated by Paata Ivanisvili. Everything here is numerical evidence; no proof in the paper uses it. (The values
 eps(100) and eps(400) quoted in Proposition 8.12 are evaluations of an explicit formula; see radial_bound/ below.)
@@ -25,6 +25,15 @@ divided into Sections 10.1-10.6; Lemma 10.1 (with a new part (iii)), Remark 10.2
 their numbers, and Lemmas 10.3-10.5, Remark 10.6, Lemma 10.7, Proposition 10.8, Remarks 10.9 and 10.10,
 Proposition 10.11, Remark 10.12 and equations (33)-(37) are new. Section 11 has a new item (h), and Problem 12.4
 has new content (the half-time in the gap regime).
+Version 8 keeps all numbers of version 7. Section 1.8 has three new statements (Theorems R and T and Corollary
+S), and Section 10 has the new Sections 10.7-10.10 (Lemmas 10.13-10.17, Remark 10.18, Proposition 10.19, Example
+10.20, Theorem 10.21, Proposition 10.22, Lemma 10.23, Remark 10.24, Corollary 10.25, Remark 10.26 and equations
+(38)-(41): the reaction of the trapped mass and the half-time in the gap regime). Section 11 has a new item (i).
+Theorem R answers Problem 12.4 of version 7, and Problem 12.4 has new content (unit windows without the factor
+1/log gamma). The scripts of version 8 print the numbering of the write-ups of the eighth pass: "Lemma 3.1",
+"Lemma 3.2", "Prop 3.3(a)", "Prop 3.3(c)", "Prop 3.6", "Proposition S" and "Example 3.7" are Lemma 10.15, Lemma
+10.16, inequality (41), Theorem T(a), Theorem T(b), Proposition 10.19 and Example 10.20 of the paper, and "R1",
+"R2" and "R5" of the blind reconstruction are Theorem T(a), Theorem T(b) and Proposition 10.19.
 
 Equation: d_t rho = Lap rho - div(rho grad H) in the plane, H the flat-top potential (4.11), r1 = 2^(-1/2).
 Data: unit mass at radius ell, ell^2 = 1 + T (gamma - 8)/2 (so that E tau_1 = T), either uniform on the circle
@@ -203,6 +212,43 @@ halftime_blind/ (version 7)
                                    and a variant with eps = gamma (Section 11, item (h); Remark 10.10(a));
               n2_diffusive.py      the branch L^2/(4a): gamma = 64, L = 32, M_0 = 2 (gamma + 1) e^a for
                                    a = 20, 40, 80, 160 (Section 11, item (h)).
+gap_regime/ (version 8)
+            Written for the write-up of the eighth pass (unchanged copies of check_T.py, out_C.txt and out_D.txt
+            in targets/chemotaxis-bound/code_H/ of this repository; parts A and B of check_T.py are not quoted in
+            the paper, and their outputs are not included):
+              check_T.py           radial grids, theta = 1, chi = gamma. Part C: gamma E J/theta for unit
+                                   windows, for the linear flow in five static test potentials started at
+                                   |x| = 1/2 and at x = 0, gamma = 100, 400, 1600 (Section 11, item (i); Problem
+                                   12.4). Part D: the minimum over q of gamma int rho_2 dpi_Phi/theta for the
+                                   thinned cores q 1_{B_rc} + rim, rc^2 (1 - q) = 1/2, gamma = 1e2, ..., 1e6
+                                   (Section 11, item (i)).
+gap_regime_indep/ (version 8)
+            Written during the audit of the eighth pass (unchanged copies of the files in
+            targets/chemotaxis-bound/code_hostile_H/ of this repository, outputs included, except arith_checks.py
+            and its output, which check arithmetic of the write-up and are not quoted in the paper):
+              coupled_check.py     the radial system (1): finite volumes for n = 2 pi r rho_1, Scharfetter-Gummel
+                                   fluxes, implicit Euler steps; along the solution, the ratios of the two sides
+                                   of Theorem T(a) with w = gamma/4 and of Theorem T(b), for six parameter sets
+                                   (argument a: cases A-C, with a refined copy of case A; argument b: cases D-F)
+                                   (Section 11, item (i));
+              mc_identities.py     Euler-Maruyama particles for the linear flow in prescribed radial potentials
+                                   with rho_2 nonincreasing in time, gamma = 100, w = 25, 4000 paths, dt = 5e-4:
+                                   the identities of Lemma 10.16, the bound of Lemma 10.15 and (41), term by term
+                                   (Section 11, item (i));
+              mc_dt_check.py       the residual of the identity (40) for dt = 1e-3, 5e-4, 2.5e-4, on [0, 5]
+                                   (Section 11, item (i)).
+gap_regime_blind/ (version 8)
+            Written during the blind reconstruction of the eighth pass (unchanged copies of coupled_pde.py,
+            static_R5.py and their outputs in targets/chemotaxis-bound/code_blind_H/ of this repository; its
+            other scripts, on the arithmetic of its constants and Monte Carlo checks of its identities, are not
+            quoted in the paper and are not included):
+              coupled_pde.py       a radial solver for (1): finite volumes, Scharfetter-Gummel fluxes, implicit
+                                   Euler steps, exact exponential update of rho_2; L = 8, gamma = 200 and 1000;
+                                   the minima over t of gamma (D(t+w) - D(t))/((1 - e^{-eps w}) M(1/2,t)) for
+                                   w = gamma/4 (line "R1") and w = 1 (line "R2") (Section 11, item (i));
+              static_R5.py         gamma int rho_2 dpi_Phi/theta for intact, eaten and partially eaten cores,
+                                   300 random step profiles and a random descent, gamma = 1e2, 1e3, 1e4 (Section
+                                   11, item (i)).
 
 
 COMMANDS
@@ -299,6 +345,28 @@ cd ../halftime_blind
 python3 n1_trapping.py                         > n1_output.txt                    # 3.8 s
 python3 n2_runs.py                             > n2_output.txt                    # 9.0 s
 python3 n2_diffusive.py                        > n2b_output.txt                   # 1.2 s
+
+cd ../gap_regime
+(python3 check_T.py C; echo DONE_C)            > out_C.txt                        # 2.2 s
+python3 check_T.py D                           > out_D.txt                        # 2.6 s
+
+cd ../gap_regime_indep
+python3 coupled_check.py a                     > out_coupled_a.txt                # 8.8 s
+python3 coupled_check.py b                     > out_coupled_b.txt                # 16 s
+python3 mc_identities.py 01                    > out_mc_01.txt                    # about 4 min (236 s)
+python3 mc_identities.py 23                    > out_mc_23.txt                    # about 4 min (239 s)
+python3 mc_dt_check.py                         > out_mc_dt.txt                    # 82 s
+
+cd ../gap_regime_blind
+python3 coupled_pde.py                         > coupled_pde.out                  # 5.6 s
+python3 static_R5.py                           > static_R5.out                    # 1.9 s
+
+The times for gap_regime/, gap_regime_indep/ and gap_regime_blind/ are those of the rerun of 2026-12-10 for
+version 8 (one thread: OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and NUMBA_NUM_THREADS set to 1,
+PYTHONDONTWRITEBYTECODE=1, from a fresh copy of these directories). Every output file was reproduced byte for
+byte, except that (i) the stored out_C.txt ends with the marker line DONE_C, which the original command appended
+(the command above does the same), and (ii) the elapsed-time stamps such as "run 1.4s" in the header lines of
+coupled_pde.out record wall-clock time (one of them was 1.5s in the rerun); the numbers are identical.
 
 The times for halftime_indep/ and halftime_blind/ are those of the rerun of 2026-12-10 for version 7 (one thread:
 OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and NUMBA_NUM_THREADS set to 1, PYTHONDONTWRITEBYTECODE=1,
@@ -539,6 +607,33 @@ Section 11, item (h) (version 7)
                                      the blocks "mesh h=0.005" and "mesh h=0.0025" of the same file
   tau_C log(eps M0)/L^2 = 0.0538, 0.0533, 0.0522: computed from the values above (L = 16)
   tau_C a/L^2 = 0.030, 0.036, 0.039, 0.034 (a = 20, 40, 80, 160): halftime_blind/n2b_output.txt
+Section 11, item (i) (version 8)
+  ratio of the two sides of Theorem T(a), w = gamma/4, at least 23.2 (gamma = 100) and 43.8 (gamma = 400); of
+  Theorem T(b) at least 9.2e3; mass balance to about 1e-12:
+                                     lines "Prop 3.3(c)", "Prop 3.6" and "mass balance err" of
+                                     gap_regime_indep/out_coupled_a.txt and out_coupled_b.txt (case A has no
+                                     admissible window for w = gamma/4; in cases E and F, tau_C is infinite and
+                                     the windows lie in [0, 80])
+  identity of Lemma 10.16(a) to within 0.5%, mean of (40) to within 2.1%; max_u E|X_u|^2 <= 0.374;
+  E J/(theta w/gamma) between 20.0 and 45.7:
+                                     lines (a), (b), "Lemma 3.1" and "Prop 3.3(a)" of
+                                     gap_regime_indep/out_mc_01.txt and out_mc_23.txt (the percentages compare
+                                     the two sides printed in lines (a) and (b))
+  the residual of (40) decreases as dt is halved:
+                                     column "residual RHS-LHS" of gap_regime_indep/out_mc_dt.txt
+  minima 52.7, 53.7, 96.4 (w = gamma/4) and 56.4, 56.5, 114.9 (w = 1) for the scheme of the blind
+  reconstruction:                    lines "R1" and "R2" of gap_regime_blind/coupled_pde.out
+  bounds from Theorem T(b): 0.0396/(1 + log(25 gamma)) = 0.0042, 0.0036 for gamma = 200, 1000 (computed)
+  unit windows: minimum of gamma E J/theta = 23.2, 43.0, 78.8 for gamma = 100, 400, 1600, against the bounds
+  0.0045, 0.0039, 0.0034:            gap_regime/out_C.txt (minimum over the five potentials and the two starts;
+                                     the bounds are printed in the block headers)
+  thinned cores: 20.08, 36.87, 50.62, 62.45, 73.41 for gamma = 1e2, ..., 1e6:
+                                     gap_regime/out_D.txt
+  search of the blind reconstruction: 20.0, 36.6, 43.7 for gamma = 1e2, 1e3, 1e4:
+                                     line "random descent from best partial core" of
+                                     gap_regime_blind/static_R5.out
+Section 12, Problem 12.4 (version 8)
+  gamma E J/theta at least 23.2, 43.0, 78.8 for gamma = 100, 400, 1600: gap_regime/out_C.txt, as for item (i)
 
 Numbers of version 2 that version 3 no longer quotes
   0.19014, 0.19799, 0.19846, 0.19946 (region x > 2(mu+1)) and the false bound 0.1962 for sqrt(y) p_1

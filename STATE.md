@@ -1917,6 +1917,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Theorems H, H′, H2, Propositions 3.3, 3.6 NEW AFAWCT. Blind H (14:48 PT; clean access): R1–R6 proved (own route: Itô identity for the well depth, dynamic
   Cramér–Rao). **VERIFIED → N178 eighth pass** (14:52 PT): **N178 ANSWERED for radial data (progress full; result disproved)**; AUDIT, NOTE, YAML, sheet, README
   updated; paper v8 writer launched (14:55 PT, bc-14e6f10f…).
+  Paper v8 written (15:53 PT; 72 pp.; main.tex 23e9d03f…, main.pdf 50c62dc3…): Theorem R (two-sided τ_C), Corollary S (formula fails), Theorem T (trapped
+  reaction); §§10.7–10.10; † on Lemma 10.17, Remark 10.18(a),(c), Example 10.20 (‡ ramp), Proposition 10.22–Corollary 10.25; Problem 12.4 now asks for the 1/log γ.
+  Paper v8 audits 1 and 2 launched.
   Checkpoint 10:00 PT: remote in sync; README intro/disks from the generator; nothing stalled; load ~0.3. Added N029 constructor F (10:10 PT, bc-9203ce27…):
   (OM_C) and question (a) for fixed λ ∈ (0,1) and every p (dimension-free gain or ε* → 0).
   N029 constructor F done (13:23 PT): (OM_C) with C = 3 (Theorem F1); gain from outside mass (F2); every body p < p_F(λ) (F2′); **question (a) for balls and
