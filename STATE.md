@@ -847,6 +847,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   1026: copy audit 2's S4_highprec outputs into code/ and cite them — ruling R2a); optional C1 (line 198) applied. Revision 2 after audit 2's confirmation.
   Audit 2 confirmation of revision 1 (21:29 PT): PASS (source for '28.57 at n = 80' needed; line 978 acceptable; with R2a line 1019 must change). Revision 2
   (21:29 PT, coordinator): R1a, R2a.1–2 (+2 files copied into code/), line 1019, C1; 28 pp. clean; main.tex bc6f42de…, main.pdf 95bab6a5…. Confirmations requested.
+  Audit 1 confirmation of revision 2 (21:32 PT): PASS (copied files byte-identical; ψ(0) = 28.5801478931291685… at N = 320, 384). Awaiting audit 2.
   remainders; endpoint-layer splitting, weighted bounds on (I − X*X)^(−1/2), endpoint-vanishing weights).
   Hostile B (20:50 PT): nothing fatal; Theorem B1 VALID WITH FIXES (S1: δ = 0.625 breaks (3.1) for n ≥ 4565 → δ = 0.62; corrected bounds give
   C < 3.3048); Lemmas 3.1–3.3, Prop B2 VALID; numerics corrected (switched bases 1.69 on I, C ≈ 1.50; S2: two-cluster GS for D ≥ 3n is 1.354 at

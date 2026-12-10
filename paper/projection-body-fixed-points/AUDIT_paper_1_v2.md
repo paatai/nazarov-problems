@@ -782,3 +782,39 @@ If R1b or R2a is chosen, `STATUS.md` should no longer say that `code/` is unchan
 
 - `code_audit1_v2/fixes_v2r1.py`: the Old/New pairs of R1, R2 and C1, with `check` and `apply` as in `fixes_v2.py`.
 - Scratch in `/tmp/pbfp_aud1v2/`: `runC` (the S₄ 40-digit reruns), `runD` (the R1b test), `build_r1` (the fresh build) and `fixR1_*` (the patched builds). The S₄ outputs are byte-identical to audit 2's committed files, so I do not duplicate them here.
+
+## Confirmation round (version 2, revision 2)
+
+**Verdict: PASS.**
+
+Revision 2 makes exactly the announced changes and nothing else. The two statements of the previous round now have sources in `code/`. The build is clean and the formalities hold.
+
+**md5s.** Both match the brief, at the start and at the end of this round.
+- `main.tex`: `bc6f42de47097d7a4aa83b31e541c8c9`, 1108 lines, identical to commit `54c968b9`.
+- Working-tree `main.pdf`: `95bab6a5698412a8788ecbd8e75bf81e`, 28 pages.
+- `STATUS.md` (no md5 was given in the brief): `6af5b134a5a0e788c6ee5c37ae38e98c`.
+
+**The changes, against `git show deec54b7:…/main.tex`.** Exactly lines 198, 948, 978, 1019 and 1026 differ, and the line count is unchanged. I applied R1a, R2a.1, R2a.2 and C1 from `code_audit1_v2/fixes_v2r1.py` to the revision-1 text and compared the result with revision 2.
+- Lines 198, 948, 978 and 1026 are identical to the result, so all four pairs were applied verbatim.
+- Line 1019 differs only by the other auditor's companion edit, which inserts ". Not counting the two $40$-digit runs of $S_4$ described below (about three and four minutes on one thread)" after "none was skipped". It is correct:
+  - the two runs are the ones described at line 1026;
+  - they took 196 s (N = 256 and 320) and 221 s (N = 384) in my rerun, and 195 s and 242 s in the other audit's;
+  - "about two minutes" and "about seven minutes" still describe the remaining reruns;
+  - both outputs were reproduced exactly, as the next sentence of line 1019 requires.
+- The optional "(harmonic degree 4, k = 2)" was not applied, which is acceptable. It would remove a small ambiguity at line 936, where "(degree $4$)" is a harmonic degree but "polynomials of degree at most $k$" is a polynomial degree in t. It is not required.
+
+**The copied files.** `code/` gains exactly two files.
+- `code/r8_highprec_S4_N256_N320.txt` (md5 `9adc7a326ffd82cb50298554d73f929d`) and `code/r8_highprec_S4_N384.txt` (md5 `14c4c685198eb9e11951f9c67dd18c5f`).
+- They are byte-identical to `code_audit2_v2/S4_highprec_N256_N320.txt` and `S4_highprec_N384.txt`, and to my reruns of `code/r8_highprec.py` on `code/r8_search_osc_N96_seed22_sol1_N320.npy`. Their md5s match `STATUS.md`.
+- They give ψ(0) = 28.58014789312916846… at N = 320 and 28.58014789312916854… at N = 384 (Chebyshev tails 6.7×10⁻¹² and 8.8×10⁻¹⁵). Both round to the quoted 28.58014789312917.
+- They also support "correct to 11 digits" for the double-precision value 28.5801478930871, which agrees with 28.5801478931292 in 28.580147893 and differs in the 12th digit.
+
+**Build and formalities.**
+- **Fresh build** in `/tmp/pbfp_aud1v2/build_r2`: four passes of the LaTeX engine with `-interaction=nonstopmode -halt-on-error`, each returning 0.
+  - 28 pages, 0 warnings, 0 overfull and 0 underfull boxes, no "??", all fonts embedded.
+  - The text extraction is identical to that of the working-tree PDF.
+- **Author.** Line 64 and `pdfauthor` are exact, and the PDF Author field is exactly "Curated by Paata Ivanisvili".
+- **Acknowledgment** (line 1044). It is exactly the required sentence, and it appears once in the PDF.
+- **No other names.** There are no other company, AI-product or tool names (the only scan hit is the word "mathematical"), no e-mail addresses and no affiliations.
+
+**Nothing further is required.** One cosmetic note: the first heading of `STATUS.md` still reads "Revision 1 of version 2", although the text under it describes revision 2.
