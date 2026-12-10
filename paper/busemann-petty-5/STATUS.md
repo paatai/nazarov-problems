@@ -1,4 +1,11 @@
-## Version 5, revision 1 (coordinator, 2026-12-10 16:25 UTC) — awaiting confirmation by both v5 auditors
+## Version 5: FINAL (2026-12-10 16:34 UTC) — both v5 auditors confirmed revision 1 (PASS, PASS)
+
+Audit 2 confirmation (`AUDIT_paper_2_v5.md`): PASS — R1–R4 word for word; the other auditor's credit changes correct; the seven replacements reproduce `main.tex` byte
+for byte; `main.pdf` reproduced byte for byte. Audit 1 confirmation (`AUDIT_paper_1_v5.md`): PASS — R1–R3 exact; the numerical changes match an instrumented rerun of
+r4_checks.py (283 and 287 polygons; largest ratio 0.927). Final files: `main.tex` md5 `2b7a62ef2be6506523cec196be4fc349`, `main.pdf` md5 `5e6820a74f7eb5ae6940fd307481d693`,
+45 pages. Title: 'The fifth Busemann–Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions'.
+
+## Version 5, revision 1 (coordinator, 2026-12-10 16:25 UTC) (confirmed)
 
 Both v5 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v5.md`: R1–R3, credits; audit 2 `AUDIT_paper_2_v5.md`: R1–R4, numerics); no mathematical error (§8
 re-derived line by line; the † removal from Lemma 7.3 justified). Revision 1 = 7 exact replacements: credits — Lemma 8.3's proof is the blind reconstruction's (with

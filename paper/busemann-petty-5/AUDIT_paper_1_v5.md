@@ -394,3 +394,43 @@ identical to the stored one, apart from the timing lines appended to the stored 
   four-pass builds (original, required fixes, required and optional fixes).
 - `code_audit1_v5/rerun_fifth_pass.sh` and `rerun_fifth_pass.txt`: the rerun of the five fifth-pass scripts cited in §9.10, compared
   with the stored outputs.
+
+## Confirmation of revision 1
+
+Result: **PASS.** Revision 1 is confirmed.
+
+Checked on 2026-12-10 against commit `d668d8d3`:
+- `main.tex`: md5 `2b7a62ef2be6506523cec196be4fc349`. The working tree matches the commit.
+- Working-tree `main.pdf`: md5 `5e6820a74f7eb5ae6940fd307481d693`, 45 pages.
+
+**(a) My fixes are in place.** R1, R2 and R3 were applied exactly. Each New string occurs once in `main.tex` and each Old string no
+longer occurs. This was checked against the pairs in `code_audit1_v5/check_fixes.py`. The optional O1 was not applied; it was optional.
+
+**(b) The other changes are correct against the scripts and the stored outputs.**
+- **§9.10, first test.** "200 random convex polygons, each the intersection of 5 to 11 random half-planes": `check_E.py` intersects
+  `rng.integers(5, 12)` half-planes in each of 200 trials. Its differences at random directions are central quotients, and those at
+  the 1188 vertex directions are one-sided. `check_E.txt` gives \(2.17\cdot10^{-9}\) and \(1.15\cdot10^{-6}\), so the values
+  \(2.2\times10^{-9}\) and \(1.2\times10^{-6}\) are right.
+- **§9.10, blind reconstruction's polygons.** "283 and 287 random polygons": `r4_checks.py` makes 300 attempts and skips the rejected
+  polygons. An instrumented import of a copy (in `/tmp`) counted 283 accepted polygons for seed 5 and 287 for seed 6. The same runs
+  reproduce the stored derivative counts 10000 and 10112 and the errors \(1.32\cdot10^{-19}\) and \(4.19\cdot10^{-20}\), so they
+  follow the stored random path. The bounds \(1.32\times10^{-19}\), \(4.19\times10^{-20}\) and \(2.53\times10^{-31}\) are the
+  stored maxima; the last is the larger of 2.1e-31 and 2.53e-31.
+- **§9.10, step (ii) ratios.** "showed no violation; the largest ratio of the two sides was 0.93": both scripts report 0 violations.
+  The overall maximum is 0.927, from \(p=1.1\) in `ell_e_examples.txt`; `check_E.txt` gives a single maximum, 0.837, over
+  \(p\in\{1.2,1.5,1.8,2.5,4\}\). The former range "between 0.54 and 0.93" could not be checked per body for those five values, so the
+  new wording is the accurate one.
+- **§11.** "for these four scripts the output is the printed output": `check_E.py`, `polygons_G1_mon_L.py`, `ell_e_examples.py` and
+  `r4_checks.py` are four scripts, and none of them writes a file. "Three" was wrong.
+
+**(c) Nothing else changed.** `git diff 7bdacedb d668d8d3 -- main.tex` changes 5 lines, numbers 205, 1274, 1331, 1333 and 1386, and
+the word diff contains exactly the 7 replacements listed in `STATUS.md`.
+
+**(d) Build.** Four pdflatex passes in a fresh `/tmp` directory gave:
+- return code 0 on every pass and 0 errors;
+- no log warning except the `infwarerr` banner;
+- 0 overfull and 0 underfull boxes, no undefined references and no rerun request;
+- no "??" and 45 pages.
+
+The title and the author "Curated by Paata Ivanisvili" appear in the PDF metadata. The extracted text is identical to that of the
+working-tree `main.pdf`.

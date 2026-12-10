@@ -1925,7 +1925,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper 95 v5 audit 2 (08:15 PT): PASS WITH FIXES (R1–R4: §9.10 numbers vs scripts, §11 'four scripts'); §8 line by line correct; own literature search: no global
   result. Audit 1 (08:23 PT): PASS WITH FIXES (R1–R3 credits; † removal from Lemma 7.3 justified). Revision 1 by the coordinator (08:25 PT; 7 replacements; 45 pp.;
   md5 2b7a62ef… / 5e6820a7…; clean build); confirmations requested.
-  Audit 2 confirmation (08:28 PT): PASS. Awaiting audit 1.
+  Audit 2 confirmation (08:28 PT): PASS. Audit 1 confirmation (08:32 PT): PASS → **PAPER 95 v5 FINAL (45 pp.)**; main.pdf committed; sheet and README updated.
 - N029 paper v3 audit 2 (07:06 PT): PASS WITH FIXES (R1–R8, 11 pairs: range p < 1 + λ (not ≤, not 1/(1 − γ_n)); Theorem 6.6 ≤; annulus/disc; §6.6 checks; Melas,
   Aldaz, Grafakos–Kinnunen cited with bibitems). Audit 1 (07:08 PT): PASS WITH FIXES (7, mostly the same). Revision 1 by the coordinator (07:10 PT; 12 replacements
   merging both; 26 pp.; md5 5e61daf2… / 8a4b7e91…; clean build); confirmations requested.
