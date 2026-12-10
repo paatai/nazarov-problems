@@ -872,6 +872,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Audit 1 confirmation of revision 1 (21:24 PT): PASS with two documentation changes: R1 (line 948, drop '; 28.57 at n = 80' — ruling R1a) and R2 (lines 978,
   Audit 2 confirmation of revision 1 (01:21 PT): PASS; recommended dropping the unmarked real-root count in Prop. 5.20. Revision 2 (01:21 PT, coordinator, one clause);
   main.tex d532c4f5…, main.pdf 1c08ee83…; 25 pp. clean. Confirmations requested.
+  Audit 2 confirmation of revision 2 (01:23 PT): PASS. Awaiting audit 1's.
   1026: copy audit 2's S4_highprec outputs into code/ and cite them — ruling R2a); optional C1 (line 198) applied. Revision 2 after audit 2's confirmation.
   Audit 2 confirmation of revision 1 (21:29 PT): PASS (source for '28.57 at n = 80' needed; line 978 acceptable; with R2a line 1019 must change). Revision 2
   (21:29 PT, coordinator): R1a, R2a.1–2 (+2 files copied into code/), line 1019, C1; 28 pp. clean; main.tex bc6f42de…, main.pdf 95bab6a5…. Confirmations requested.

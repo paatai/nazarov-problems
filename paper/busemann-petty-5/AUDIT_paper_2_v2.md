@@ -796,3 +796,47 @@ Each variant was applied to a copy of Revision 1 (`/tmp/a2v2/conf/fixA`, `fixB`)
 1. **The count at l. 696.** Decide between the recommended change, the alternative, or leaving the text as it is (§C6). Leaving
    it means that the † list at l. 176 does not cover this count.
 2. **Nothing else is open.** I have no other required or recommended change for Revision 1.
+
+## Confirmation round (version 2, revision 2)
+
+- **Audited.** Revision 2 of version 2, commit `f825d04c`. I compared it with Revision 1 (`git show 23aa78be:…/main.tex`).
+  - `main.tex`: md5 `d532c4f5f21ad5882051fa22880051ee` (checked), 876 lines, identical to the committed file.
+  - Working-tree `main.pdf`: md5 `1c08ee832bb9f05894d79fffd4b66677` (checked), 25 pages.
+- **Date.** 2026-12-10 (UTC).
+- **Scratch.** `/tmp/a2v2/conf2/`.
+- **No git writes.** Nothing other than this section was edited.
+
+### Verdict: PASS
+
+- **The only change.** The diff against Revision 1 is exactly one line, l. 696. In Proposition 5.20, "every other real root is
+  less than $-1$ (for $k\le64$ there is exactly one such root if $k$ is even and none if $k$ is odd)." became "every other real
+  root is less than $-1$.". This is the recommended text of §C6, verbatim.
+- **Nothing refers to the dropped count.** I searched the whole source for real roots, "such root", "exactly one", "none if",
+  even or odd k, "k ≤ 64" and Sturm counts.
+  - **l. 176.** It credits the hostile audit's minor finding on "the real roots of $Q_k$ in Proposition 5.20". That finding (F6)
+    concerned the false existence claim for odd k. Its fix, "every other real root is less than −1", is what the statement now
+    says, so the credit stays accurate.
+  - **l. 704.** The proof establishes that claim for every k: 2 is the only real root greater than −1, and −1 is not a root.
+  - **l. 720.** It uses only "less than −1".
+  - **l. 716, 724 and 726.** They concern simplicity, the counts of roots with positive real part and the provenance of the
+    computations, not the count of real roots.
+  - **§8.** It does not mention real roots.
+  - **The † list at l. 176.** It is now complete. The dropped count was the only unmarked statement of §5 that it did not cover.
+- **Fresh build.** In `/tmp/a2v2/conf2/build`, from a copy of `main.tex` only, four LaTeX passes, all with exit code 0.
+  - The log has no warnings, no undefined references and no overfull or underfull boxes. The only line that matches "warning"
+    is the name of a package.
+  - There is no "??" in the text, and the dropped clause does not occur in it.
+  - 25 pages. All 25 fonts are embedded subsets.
+  - The extracted text is identical to that of the working-tree `main.pdf`.
+- **Rendered text.** The extracted text differs from Revision 1 in the changed clause, and in one place where the extracted text
+  only lists the same characters in another order.
+  - That place is the display after "By Lemma 5.17" in the proof of Lemma 5.18, on the same page (p. 18). The display moved
+    slightly on the page, and the superscripts n−2 and n−1 come out in another order.
+  - Its source is unchanged. Page 18, rendered, shows the display correctly and no gap.
+- **Formalities.**
+  - Title "The fifth Busemann-Petty problem: faces of solutions and bodies of revolution"; pdfauthor and the author line (l. 46)
+    exactly "Curated by Paata Ivanisvili"; Creator and Producer empty.
+  - The acknowledgment (l. 819–820) is exactly the prescribed sentence.
+  - No e-mail address, `\thanks`, `\address`, `\email` or affiliation.
+
+Nothing remains open.
