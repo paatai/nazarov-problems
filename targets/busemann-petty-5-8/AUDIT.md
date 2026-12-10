@@ -132,3 +132,28 @@ transfers under T and on the closed interval; consistent with Paper 95 Thm C(d) 
 folklore; closest: support-curve duality of Dobbins–Holmsen–Hubard); Lemma 1.2 NEW (immediate); Lemma 2.1 KNOWN IN SUBSTANCE; Lemma 2.2 KNOWN; **C1, Cor. 4.1, 4.3,
 Props 4.4–4.5 NEW AS FAR AS WE CAN TELL; Cor. 4.2 NEW for n ≥ 6** (for n = 4 a new proof of Paper 95 Thm C(d)). No prior treatment of (BP5) bodies of revolution beyond
 ANRY21's local result. Note: Zamfirescu (1981): tangent convex curves generically cross infinitely often — Lemma N₆ must come from the equation. Awaiting blind C.
+
+## Blind reconstruction C (bc-fb450238…, `blind_reconstruction_C.md`), stopped 2026-12-10 02:46 PT with a service error before its final reply — recorded by the coordinator
+The report (228 lines, last written 02:29 PT, marked 'under construction') contains complete level-1 reconstructions of R1–R4; R5 (optional) was not
+reconstructed, and the summary and the numerics section it refers to (§6) were not written; code in `code_blind_C/` (four scripts, no stored outputs). It read only
+the statements, NOTE.md, AUDIT.md up to the second-pass correction and Paper 95 v2 (not constructor_C.md, the hostile report or the third-pass sections).
+**R1 (crossing lemma) PROVED, no extra hypothesis:** its own proof via the monotonicity of normals of conv(M ∪ N) (a self-contained replacement for the
+Schneider citation flagged by the hostile audit) and polarity for the reverse inequality; infinite values included. **R2 PROVED** (S⁻_cyc = 4·S⁻_Q for functions
+invariant under both reflections). **R3 PROVED, no smoothness:** the even-dimensional (BP5) equation in integrated form Φ = (k−1)!·J^k ψ, Φ(1) = 0 from R = 1,
+and an integrated Rolle lemma give S⁻_Q(ρ − 1) ≥ S⁻_Q(h − 1) + 1 unless K = Bⁿ, which contradicts R2 when the counts are finite; dichotomy: K = Bⁿ or both counts
+are infinite. **R4(a) PROVED** (normalization by T = diag(R⁻¹, …, R⁻¹, Z⁻¹); crossings with E_{R,Z} transfer). **R4(b) PROVED** (analytic on the closed interval
+⟹ finitely many sign changes ⟹ ellipsoid); remarks: analyticity is needed at the endpoints unless R5's endpoint part holds; for n = 4 a new route to Paper 95
+Thm C(d); for even n ≥ 6 the moment conditions of Paper 95 Thm E(c) are removed in the analytic case; no conflict with Thm E(b) (formal versus global). No
+discrepancy with the statements.
+
+## Coordinator's verdict, third pass (2026-12-10 02:50 PT)
+**VERIFIED (hostile audit C: VALID WITH FIXES; blind reconstruction C, level 1: R1–R4 proved; R5 not reconstructed).** The blind stopped before its summary, but
+its proofs of R1–R4 are complete in the report (read by the coordinator) and agree with the hostile audit's line-by-line check. Verified by two passes: the
+crossing lemma (C Lemma 1.1) and its quadrant version (Lemma 1.2); **Theorem C1: in every even dimension n ≥ 4, a (BP5) body of revolution with R = Z = 1 whose
+radial function crosses the unit circle finitely often on (0, π/2) is the ball (no smoothness)**; Cor. 4.1 (unnormalized: finitely many crossings with E_{R,Z}
+⟹ K = E_{R,Z}); **Cor. 4.2: every (BP5) body of revolution in even dimension whose meridian support or radial function is real-analytic on the closed interval
+is an ellipsoid.** One pass only (hostile): Cor. 4.3, Props 4.4–4.5, Remark 4.6, §8 (Lemma N₆ ⟹ M₆) and the strengthened negative report for odd n (§5).
+Required in the paper: hostile F1 (a precise planar reference; the blind's Lemma 1.1 gives a self-contained proof), F2 (Summary versus Prop. 4.4), F3–F6. Novelty:
+Lemma 1.1 NEW AS FAR AS WE CAN TELL (elementary, possibly folklore; closest: Dobbins–Holmsen–Hubard support-curve duality); Theorem C1 and Cor. 4.1 NEW AFAWCT;
+Cor. 4.2 NEW for n ≥ 6, for n = 4 a new proof of Paper 95 Thm C(d). **N112 stays PARTIAL (stronger).** Open: the problem itself; even-dimensional solutions of
+revolution whose crossings accumulate (Lemma N_n); odd n ≥ 5 beyond the Radon case. Paper 95 version 3 writer and constructor D launched.

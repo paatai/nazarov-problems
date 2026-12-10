@@ -1,3 +1,5 @@
+STATUS (2026-12-10 02:50 PT): third pass VERIFIED (hostile C + blind C) → in every even n ≥ 4 a (BP5) body of revolution whose radial function crosses the same-axes ellipsoid finitely often is that ellipsoid (Theorem C1, no smoothness); real-analytic solutions of revolution in even dimensions are ellipsoids (Cor. 4.2); crossing lemma for planar convex bodies. N112 stays PARTIAL (stronger). See AUDIT.md.
+
 STATUS (2026-12-09 16:43 PT): VERIFIED (hostile + blind) → N112 (BP5) PARTIAL (modest): faces of BP5 bodies are points or strictly convex facets; bodies of revolution strictly convex (n ≥ 4); ℝ⁴ bodies of revolution: endpoint curvatures and all jets of the same-axes ellipse, real-analytic ⟹ ellipsoid. N113 (BP8): no progress claimed (relations known in substance). See AUDIT.md.
 
 STATUS (2026-12-09, note-writer + constructor A, first pass complete; nothing audited). Both problems remain OPEN. Partial
@@ -137,3 +139,15 @@ $\mathbb R^4$. The global candidate is Conjecture S.
 | Euler form of (BP5) for even n (P1.2); inversion D_k I_k = (k−1)! g | VERIFIED | form new; inversion KNOWN (Gardner; Alfonseca 2010) |
 | Formal jet space dimension k − 1 for n = 2k+2 ≥ 6 (T3.2); analytic solutions determined by (R,Z,μ₁..μ_(k−1)) (T4.1) | VERIFIED | NEW AFAWCT (negative for the jet method) |
 | Lemma M₆ (one moment identity in ℝ⁶) | open | — |
+
+## Third pass (constructor C; VERIFIED by hostile audit C + blind reconstruction C, level 1; see `AUDIT.md`)
+
+| # | Claim | Tag | Novelty |
+|---|---|---|---|
+| C-L1.1 | Crossing lemma: S⁻_cyc(h_M − h_N) = S⁻_cyc(ρ_M − ρ_N) for planar convex bodies with 0 in their interiors | [proved, verified] | NEW AFAWCT (possibly folklore) |
+| C-L1.2 | Quadrant version for doubly symmetric M: S⁻_Q(h_M − 1) = S⁻_Q(ρ_M − 1) | [proved, verified] | NEW AFAWCT |
+| C-C1 | Even n ≥ 4, R = Z = 1: finitely many sign changes of ρ − 1 on Q ⟹ K = Bⁿ (no smoothness) | [proved, verified] | NEW AFAWCT |
+| C-4.1 | Unnormalized: finitely many crossings with E_{R,Z} ⟹ K = E_{R,Z} | [proved, verified] | NEW AFAWCT |
+| C-4.2 | Real-analytic meridian (closed interval) ⟹ ellipsoid, every even n ≥ 4 | [proved, verified] | NEW for n ≥ 6; n = 4 new proof of Paper 95 Thm C(d) |
+| C-4.3–4.6, §8 | Cor. 4.3, Props 4.4–4.5, Remark 4.6, Lemma N₆ ⟹ M₆ | [proved, one pass (hostile)] | NEW AFAWCT |
+| C-§5 | Odd n: the half-order Abel integral does not diminish sign changes (method fails) | [failed; negative report verified by hostile] | — |

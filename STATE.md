@@ -862,7 +862,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   convex or a linear image of a prism; uniform certificate independently verified for N = 2..10, all-n argument sound. Awaiting blind F.
   Blind F done (02:41 PT): R1–R4 proved, no discrepancy (the orbit convention of cert_uniform.json must be stated; the blind saw the claims-only AUDIT summary —
   disclosed, no effect). **VERIFIED → N108 sixth pass** (02:45 PT): Lemma M — fixed points ΠK = TK in ℝ³ with finitely many atoms are strictly convex or prisms;
-  N108 stays PARTIAL (stronger); AUDIT verdict, NOTE T7–T8, YAML, sheet (viii), README updated; Paper 94 v4 writer launched (fresh agent).
+  N108 stays PARTIAL (stronger); AUDIT verdict, NOTE T7–T8, YAML, sheet (viii), README updated; Paper 94 v4 writer launched (fresh agent, bc-87fb14e2…).
   Paper 94 v3 written (01:43 PT): 36 pp. (from 28); main.tex f804f3f2…, main.pdf 93b62e65…; new Theorem A′ ((𝒫₃), (𝒫₄) excluded; ≤ 4 atoms ⟹ strictly convex or
   prism, for ΠK = TK), Lemma M for n ≥ 5, certificates and verifiers in code/; flagged: typeset systems checked by hand/writer script, † and ‡ items, a DOI digit.
   Source + STATUS + code committed (PDF held back); two v3 paper audits launched: auditor 1 bc-cd2a22d3…, auditor 2 bc-6f5da4fc… (AUDIT_paper_*_v3.md).
@@ -1595,6 +1595,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   body of revolution (R = Z = 1) with finitely many sign changes of ρ − 1 is the ball ⟹ real-analytic solutions of revolution are ellipsoids in every even dimension;
   numerics: only ellipsoids; missing Lemma N₆. Hostile C (bc-20da351d…) and blind C (bc-fb450238…) launched (01:42 PT).
   Hostile C done (02:17 PT): VALID WITH FIXES (no fatal/serious/moderate); Theorem C1 and Cor. 4.2 hold (analytic solutions of revolution are ellipsoids in every even n). Awaiting blind C.
+  Blind C stopped with a service error (02:46 PT) after writing complete level-1 proofs of R1–R4 (R5 optional, not reconstructed; no summary). **VERIFIED → N112
+  third pass** (02:50 PT): crossing lemma, Theorem C1 (even n, finitely many crossings ⟹ ellipsoid, no smoothness), Cor. 4.1, Cor. 4.2 (analytic ⟹ ellipsoid);
+  hostile-only items †; N112 stays PARTIAL (stronger); AUDIT verdict, NOTE ledger, YAML, sheet (v), README updated.
   Paper 95 v2 written (23:34 PT): 25 pp. (from 15); main.tex d78577e0…, main.pdf 9a99b874…; coordinator rebuild clean; new §5 (higher dimensions), lem:even relabelled
   known in substance, Thm B cites AK15 Thm 5.4; flagged: n ≤ 130 vs hostile's n ≤ 122, † items, one unchecked smoothness step in Thm 5.14, bibliographic data from
   memory (Whi43, CL55, Alf10, Gar06). Source + STATUS + code committed (PDF held back); two v2 paper audits launched: auditor 1 bc-ab7e1396…,
