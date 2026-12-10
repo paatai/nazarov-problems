@@ -125,3 +125,15 @@ openness blocks "P130-Q1 / P137-Q8" and "P130-Q2" in `catalog/openness/D_convex.
 **Smallest missing lemma.** Lemma F (`constructor_A.md` §6): a (BP5) meridian in $\mathbb R^4$, $C^\infty$ near the pole and the
 equator with infinite-order contact with $E_{R,Z}$ there, equals $E_{R,Z}$. This would settle smooth bodies of revolution in
 $\mathbb R^4$. The global candidate is Conjecture S.
+
+## Second pass (constructor B; VERIFIED by hostile audit B + blind reconstruction B; see `AUDIT.md`)
+
+| Claim | Status | Novelty |
+|---|---|---|
+| Radon meridian + one-point regularity (lim b exists, e.g. C² at the equator) ⟹ ellipsoid, every n ≥ 3 (T5.4) | VERIFIED | NEW AFAWCT |
+| Radon meridian ⟹ ellipsoid without regularity, even n ≤ 130 (T5.6 for n ≤ 24; T5.7 via Perron + support-line bound) | VERIFIED | NEW AFAWCT |
+| r_e r_p = RZ, n ≥ 3 (P2.2) | VERIFIED | NEW AFAWCT |
+| r_e = (n−4)R(μ′/μ − 1) and strict convexity, n ≥ 5 (P2.1) | VERIFIED | KNOWN IN SUBSTANCE (Alfonseca–Kim 2015, L5.2, Thm 5.4) |
+| Euler form of (BP5) for even n (P1.2); inversion D_k I_k = (k−1)! g | VERIFIED | form new; inversion KNOWN (Gardner; Alfonseca 2010) |
+| Formal jet space dimension k − 1 for n = 2k+2 ≥ 6 (T3.2); analytic solutions determined by (R,Z,μ₁..μ_(k−1)) (T4.1) | VERIFIED | NEW AFAWCT (negative for the jet method) |
+| Lemma M₆ (one moment identity in ℝ⁶) | open | — |

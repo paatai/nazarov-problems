@@ -1557,6 +1557,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Hostile B done (22:15 PT): VALID WITH FIXES; serious attribution: r_e formula and strict convexity n ≥ 5 known (Alfonseca–Kim 2015 L5.2, Thm 5.4); T5.7 citation
   chain corrected; inversion formula classical (also affects Paper 95's lem:even 'new' label → fix in Paper 95 v2/erratum); RC_k and no-imaginary-root claims
   independently confirmed. New: r_e r_p = RZ, T3.2, Radon theorems T5.4/5.6/5.7, reduction to moment identities. Awaiting blind B.
+  Blind B done (22:44 PT): R1–R5 reconstructed, none false (R4 for k ≤ 64). **VERIFIED → N112 second pass** (22:46 PT); N112 stays PARTIAL (modest, extended); AUDIT
+  verdict, NOTE, YAML, sheet item (iv), README updated; Paper 95 v2 writer launched (resumed v1 writer).
 - uncentered-maximal-dimension (N029) constructor B (bc-c6211ae1…): the fractional tiling lemma FPL in ℝ² (or a class beyond Trotter's Thms 1–2), a
   structured LP on Trotter's set (cover or dual certificate), n ≥ 3.
   Constructor B done (16:01 PT; unaudited): **FPL_(2,1) is FALSE** [computer-assisted; exact integer dual certificate on V_* = 128×128 square minus two unit holes

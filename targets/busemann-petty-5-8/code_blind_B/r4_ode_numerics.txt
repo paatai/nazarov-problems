@@ -1,0 +1,13 @@
+(a) k = 2 (n = 6): shooting for the stable manifold
+   beta = -0.60: w(0) = 1.581139, shooting w'(0) = -1.1858541226, explicit = -1.1858541226, diff = 9.0e-14
+   beta = -0.30: w(0) = 1.195229, shooting w'(0) = -0.2561204163, explicit = -0.2561204163, diff = 5.4e-14
+   beta =  0.40: w(0) = 0.845154, shooting w'(0) = 0.1207363221, explicit = 0.1207363221, diff = 3.4e-14
+   beta =  1.50: w(0) = 0.632456, shooting w'(0) = 0.1897366596, explicit = 0.1897366596, diff = 6.5e-14
+   beta =  4.00: w(0) = 0.447214, shooting w'(0) = 0.1788854382, explicit = 0.1788854382, diff = 5.6e-14
+(b) backward integration of the stable manifold vs the explicit family
+   k = 2, side +1: orbit reaches w = 1.147472 (q = beta e^-tau = -0.2405); max |X - X_explicit(beta fitted from w)| = 4.52e-14
+   k = 2, side -1: orbit reaches w = 0.897838 (q = beta e^-tau = 0.2405); max |X - X_explicit(beta fitted from w)| = 2.06e-14
+   k = 3, side +1: orbit reaches w = 1.147472 (q = beta e^-tau = -0.2405); max |X - X_explicit(beta fitted from w)| = 2.60e-14
+   k = 3, side -1: orbit reaches w = 0.897838 (q = beta e^-tau = 0.2405); max |X - X_explicit(beta fitted from w)| = 1.89e-14
+   k = 4, side +1: orbit reaches w = 1.147472 (q = beta e^-tau = -0.2405); max |X - X_explicit(beta fitted from w)| = 1.04e-13
+   k = 4, side -1: orbit reaches w = 0.897838 (q = beta e^-tau = 0.2405); max |X - X_explicit(beta fitted from w)| = 1.22e-14

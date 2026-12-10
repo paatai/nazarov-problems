@@ -76,3 +76,23 @@ Novelty: KNOWN — L1.1, the inversion in P1.2, L2.0, R3.5; KNOWN IN SUBSTANCE �
 FAR AS WE CAN TELL — Euler form (1.1), P2.1(b),(c), P2.2 and r_e r_p = RZ, C2.3, T3.2, C3.3, R3.4, T4.1, R4.2, L5.1–L5.3, P5.5, T5.4, T5.6, T5.7.
 **Note for Paper 95 (final):** its `lem:even` (line 154 calls it new) is the classical inversion formula — KNOWN IN SUBSTANCE; its Theorem B for n ≥ 5 could also
 cite Alfonseca–Kim Theorem 5.4. To be corrected in Paper 95 version 2 (or an erratum revision). Awaiting blind B.
+
+## Blind reconstruction B (bc-e307056d…, `blind_reconstruction_B.md`), finished 2026-12-09 22:44 PT — recorded by the coordinator
+R1–R5 reconstructed; none false, no extra hypothesis, no constant differs. R3 (Radon meridians, every n ≥ 3: C = Zκ_(n−1)R^(n−1), planar constant 2RZ so Radon ⟺ Hu = RZ;
+b ≡ Z⁻² − R⁻²; lim b = κ_e/R − R⁻² under twice differentiability at the equator) proved; R2 proved (r_e = (n−4)R(μ′/μ − 1); r_e r_p = RZ; strict convexity without
+Alfonseca–Kim, using the paper's face corollary); R1 proved (δ = (s/2)d/ds, P_k(x) = (x + ½)_k, C′ = N_kZR^(n−1), N_k = (2k−2)!!/(2k−1)!!, H ∈ C^k(0,1]); R4 proved for
+k = 2..11 (stable manifold; RC_k sharp, fails at k = 12) and for k = 1 and 12 ≤ k ≤ 64 (Perron + the support-line bound b ≥ −R⁻²; exact checks: no imaginary roots, all
+roots simple); R5 verified (formal jet space {a₁ < 0} × ℝ^(k−2), dimension k − 1; one-dimensional for n = 6; the missing global identity for n = 6 is ∫₀¹g = ⅔ZR⁴ + ⅓Z³R²).
+Numerics: ellipsoids satisfy (BP5) to 10⁻³¹; a non-elliptic Radon meridian misses (BP5) by 4–12% for n = 3..8. Independence caveat: the "Second pass" claim names in
+AUDIT.md were seen (no proofs); disclosed.
+
+## Coordinator's verdict, second pass (2026-12-09 22:46 PT)
+**VERIFIED (hostile audit B + blind reconstruction B, level 1)** for bodies of revolution solving (BP5) in ℝⁿ: in every n ≥ 3, a Radon meridian with lim_(s→0) b(s)
+existing — e.g. twice differentiable at the equator — gives an ellipsoid; in every even n ≤ 130 (k ≤ 64; stable manifold for n ≤ 24, Perron's theorem plus the
+support-line bound beyond) a Radon meridian gives an ellipsoid with no regularity; for n ≥ 3 the endpoint curvature radii satisfy r_e r_p = RZ; for even n = 2k+2 ≥ 6
+the formal jet space over (R, Z) has dimension k − 1, so the ℝ⁴ jet argument cannot close, and analytic solutions are determined by (R, Z, μ₁..μ_(k−1)) (ellipsoid iff
+k − 1 moment identities hold) — NEW AS FAR AS WE CAN TELL. KNOWN IN SUBSTANCE: the equatorial curvature formula r_e = (n−4)R(μ′/μ − 1) and strict convexity for n ≥ 5
+(Alfonseca–Kim 2015, Lemma 5.2 and Theorem 5.4); KNOWN: the even-dimensional inversion formula (Gardner, Geometric Tomography, Cor. C.2.11; Alfonseca 2010), with
+regularity in substance (Alfonseca 2010, Prop. 8). Apply the hostile's fixes (attributions; T5.7 citation chain via Coddington–Levinson Theorems 4.1, 4.3, 4.5; minor
+fixes). **N112 stays PARTIAL (modest), extended.** Paper 95 version 2: add the higher-dimensional results and correct version 1's labels (Lemma `lem:even` is the
+classical inversion formula, KNOWN IN SUBSTANCE; cite Alfonseca–Kim Theorem 5.4 for Theorem B when n ≥ 5). Missing: Lemma M₆ (one moment identity in ℝ⁶).

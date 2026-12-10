@@ -1,0 +1,18 @@
+=== n = 6 (k = 2), R = R, Z = Z, jet order N = 4 (coefficients up to y^8) ===
+ order 0: 
+ order 1: moments fixed: MU0=R**3*Z*(4*R*p1 - 1)/(6*p1), MU1=-R**3*Z/(6*p1) | (i)_1 -> b_1 = 1/(4*R*Z*p1)
+ order 2: (ii)_2 pivot d/da_2 = R**3*Z/(24*p1**4);  (i)_2 pivot d/db_2 = 32*R**9*Z**4*p1**4/3
+ order 3: (ii)_3 pivot d/da_3 = R**3*Z/(96*p1**6);  (i)_3 pivot d/db_3 = 128*R**11*Z**6*p1**6/3
+ order 4: (ii)_4 pivot d/da_4 = R**3*Z/(384*p1**8);  (i)_4 pivot d/db_4 = 512*R**13*Z**8*p1**8/3
+ all equations (i)_1..(i)_4, (ii)_0..(ii)_4 hold identically in the free parameters: True
+ free parameters = ellipse values [-R/(2*Z**2)] reproduce E_(R,Z): a: True, b: True
+   a_1 = p1
+   a_2 = -p1**2*(-R**2 + 6*Z**4*p1**2)/R**3
+   a_3 = p1**3*(3*R**4 - 46*R**2*Z**4*p1**2 + 144*Z**8*p1**4)/R**6
+   a_4 = -p1**4*(-91*R**6 + 2438*R**4*Z**4*p1**2 - 17298*R**2*Z**8*p1**4 + 36288*Z**12*p1**6)/(7*R**9)
+   b_1 = 1/(4*R*Z*p1)
+   b_2 = (-2*R + 3*Z**2*p1)*(2*R + 3*Z**2*p1)/(56*R**4*Z**3*p1**2)
+   b_3 = -(-271*R**4 + 502*R**2*Z**4*p1**2 + 1152*Z**8*p1**4)/(9408*R**7*Z**5*p1**3)
+   b_4 = (-41063*R**6 + 174704*R**4*Z**4*p1**2 - 538614*R**2*Z**8*p1**4 + 1534464*Z**12*p1**6)/(2897664*R**10*Z**7*p1**4)
+ R2(a) check (n=6): r_e from the jet minus (n-4)R(mu'/mu-1) = 0
+ R2(b) check: r_e r_p - R Z = 0
