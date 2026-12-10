@@ -403,3 +403,59 @@ and FORCE_SOURCE_DATE=1. All four exited 0.
   university/department/institute except the [RMS] repository locator) or printed URLs.
 - **Patched copy.** After Fixes 1–3 (`/tmp/audit1v4_fixed`), four passes give 0 errors, 0 warnings, 0 over- or underfull
   boxes, nothing undefined and no "??"; 37 pages.
+
+## Confirmation of revision 1
+
+2026-12-10, 12:09–12:15 UTC. Checked against `git diff 2b3f58b0 7dad4c74 -- paper/flotation-homothety/main.tex
+paper/flotation-homothety/STATUS.md`. The other auditor's files in that commit were not opened. All work was done in
+/tmp; no git write was run, and only this report was edited.
+
+Files confirmed: `main.tex` md5 a78f135889d70d07a6a28940eb13450e (working tree = commit 7dad4c74); working-tree
+`main.pdf` md5 27c3f5808cfad4a59069230fea7f9b96, 37 pages.
+
+**Verdict: PASS.**
+
+**(a) My fixes are in place.** Each of the New strings of 1a, 1b, 2, 3a, 3b and 3c occurs exactly once in the revised
+`main.tex`. The Old strings of 1a, 2, 3b and 3c no longer occur. The Old strings of 1b and 3a still occur, but only
+inside their New strings, which extend them.
+
+**(b) The other auditor's five replacements are correct and consistent with the paper.**
+- **R1 (abstract) and R2 (l. 165).** Remark 7.7 has three hypotheses: (T1), (T2a) = a positive answer to Problem 7.6,
+  and (T2b). It says "its hypotheses (T1) and (T2b) were only sketched, and Problem 7.6 is open". So "an open tame
+  estimate … together with two further estimates that were only sketched" in R1, and "which we could not prove, together
+  with two further estimates that were only sketched" in R2, describe the conditional route exactly. (T1) and (T2b) are
+  indeed estimates.
+- **R3 (end of §1.8).** "conditional on the tame estimate of Problem 7.6 and on the hypotheses (T1) and (T2b) of
+  Remark 7.7, which were only sketched" is accurate.
+- **R4 (l. 165) and R5 (opening of Section 6).** In §6.4, the paragraph before Proposition 6.10 says that "at the
+  quadratic level" the output of Proposition 6.7 (d₃ ≤ γ, d₂ ≲ λd₃) allows a response of relative size γ/λ. The
+  paragraph after it is labelled "Heuristic interpretation (not proved)" and concludes that a uniform C³ or C² result
+  "has to use the equation at the frequencies |k| ≳ 1/λ". R4 ("an obstruction at the quadratic level which indicates,
+  heuristically") and R5 ("an obstruction, at the quadratic level, to obtaining a uniform C³ result by estimating the
+  remainder through the output of the expansion step alone") match this. They are more accurate than the old "shows
+  that …" and "shows that … cannot be obtained".
+- **No stale wording elsewhere.** I searched for "cannot be obtained", "must/has to use the equation", "tame estimate",
+  "remains open", "conditional on", "only sketched" and every reference to §6.4, Problem 7.6 and Remark 7.7. No other
+  passage keeps the stronger wording. For example, Remark 7.5 (l. 1469) says "we could not prove it (Remark 7.7)", and
+  §1.6 says the question "is open".
+- **Location (cosmetic).** STATUS and the request place R2 and R4 in "§1.4". Line 165 is the paragraph after Theorem 1.8,
+  in §1.3 (Main results); §1.4 starts at l. 167. Only the STATUS description is affected; the replacements are where
+  they belong.
+
+**(c) Nothing else changed in `main.tex`.** Applying the eleven replacements as exact strings to the audited source
+(md5 21a9479b…), in order 1a, 1b, 2, 3a, 3b, 3c, R1–R5, gives a file byte-identical to the revised `main.tex`
+(md5 a78f1358…). Each Old string occurred exactly once when applied. The line count is unchanged (1558).
+
+**STATUS.** The m1 description now says that the hostile called the *linearisation* "only C¹", and that its remark on
+the quadratic part (f′f⁗) is right and was used. Correct.
+
+**(d) Build.** Fresh copy in `/tmp/audit1v4_conf/build`: four `pdflatex -interaction=nonstopmode` passes with
+SOURCE_DATE_EPOCH=1796791200 (the working-tree PDF's creation date) and FORCE_SOURCE_DATE=1. All four exited 0.
+- **Output.** 37 pages. The PDF is byte-identical to the working-tree `main.pdf` (md5 27c3f580…), and the `pdftotext`
+  outputs are identical.
+- **Final log.** 0 errors, 0 warnings, 0 overfull or underfull boxes, nothing undefined, and no rerun request
+  ("main.out has not changed").
+- **Text.** No "??".
+- **Writing rule.** Author "Curated by Paata Ivanisvili". The acknowledgment occurs exactly once, in the source and in
+  the PDF. The search for other names, e-mail addresses, affiliations and URLs gives the same result as for the audited
+  version: only the acknowledgment, the [RMS] repository locator, and the seven doi.org links printed as "doi:…".

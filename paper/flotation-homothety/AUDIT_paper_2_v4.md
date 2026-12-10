@@ -306,3 +306,53 @@ of Theorem 1.8, using exact rational arithmetic for the decimal products C₂γ.
 - `identities_D.py`, `identities_D_output.txt`: symbolic and numerical checks of Lemmas 6.1, 6.2 and 6.5 (Section 2).
 - `fixes_check.py`, `fixes_check_output.txt`: checks that each Old string occurs exactly once and that R1–R7 do not
   overlap; writes the patched copies to /tmp only.
+
+## Confirmation of revision 1
+
+2026-12-10, 12:09–12:20 UTC. Checked: `main.tex` md5 a78f135889d70d07a6a28940eb13450e (commit 7dad4c74), against the
+audited 21a9479bf3dfbb3d61e4827e45dfe361 (commit 2b3f58b0); working-tree `main.pdf` md5 27c3f5808cfad4a59069230fea7f9b96
+(37 pp.). I restricted the diff to `main.tex` and read only the top section of `STATUS.md`; I did not open
+`AUDIT_paper_1_v4.md` or `code_audit1_v4/`. No git write was run, no script was added, and only this section was written.
+
+**Result: PASS.**
+
+**(a) R1–R7 are resolved.**
+- R1–R5: each of my New strings occurs exactly once in the revised `main.tex`, and none of my Old strings remains.
+- R6, in the other auditor's wording: the sentence after the λ₀ = ½ values now reads "Both bounds for ξ₃′ are computed from
+  the unrounded enclosures; computed from the rounded bounds, they would exceed the printed values in the last digit."
+  This is correct: the rounded suprema give 15.92953 and 27.98858, against the printed 15.9295 and 27.9884.
+- R7, in the other auditor's wording: the Table 2 caption is correct. 100.7514 is exactly what my recomputation gives
+  from the printed C′_E3 = 1.6348 and C′_E4 = 1.7023 (C_S·A₄′ from the printed values gives 100.7507).
+  Since 100.7514·2.58·10⁻⁴ = 0.025994 < 0.026, Γ₃ stands. γ₃ and γ₂ do not depend on C′_A. For λ₀ = ½ the same
+  recomputation gives 174.5812 < 174.59.
+
+**(b) The other changes are correct and introduce no error.**
+- §1.8 bullet: it now matches `blind_statements_D.md`. Statement R2 there includes "The order λ cannot be improved to λ²",
+  and the normalised form in R3 is Proposition 6.8 for λ₀ = 2/5 with Γ₃ = 2.58·10⁻⁴. The blind proved both
+  (sharpness with 0.1215 and 0.0139, and Γ₃ = 3.5·10⁻⁴), so "proved all of them" remains true. This covers my
+  optional O4.
+- Markers after Problem 7.6: the mid-sentence (†) is gone. (†) now begins two sentences:
+  - "For Φ₀ in place of Φ_λ …": the corrected m1 material, checked by the hostile audit only. I had also confirmed
+    it (ρ = 1 + f − ½f′² + O(f³)).
+  - "At λ > 0 the symbol …": the coefficient-wise bound, hostile-only according to STATUS.
+  
+  This follows the paper's rule that a marker applies to the sentence it begins. Before the revision the first sentence
+  was unmarked, which under that rule meant "checked by both". The TeX spacing (`\onepass\ `) is correct.
+
+**(c) Nothing else changed.** Applying my R1–R5 to the audited file and comparing the result with the revised file
+leaves exactly seven character-level differences. They form the six other replacements: the bullet, Lemma 6.4 (one
+deletion and one insertion), the caption, and three marker edits. That makes 5 + 6 = 11 replacements, and the number of
+lines is unchanged.
+
+**(d) Build.** I built a fresh copy in /tmp with four pdflatex passes:
+- every pass exits 0;
+- the log has no error, warning, overfull or underfull box, undefined reference or citation, or rerun request;
+- the PDF has 37 pages and no "??";
+- the Author field is "Curated by Paata Ivanisvili", and the acknowledgment sentence occurs once.
+
+With `SOURCE_DATE_EPOCH=1796791200` (2026-12-09 04:40:00 UTC, the CreationDate of the working-tree PDF) and
+`FORCE_SOURCE_DATE=1`, the PDF is byte-identical to the working-tree `main.pdf` (27c3f580…), and the `pdftotext`
+outputs are identical.
+
+**Remaining optional points (not required):** O1 (the sentence at line 154 announces only (†) and [numerical], not (‡)),
+O2 (factor ½ after Lemma 6.9), O3 and O5 were not adopted; they remain optional. The PDF can be committed.

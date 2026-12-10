@@ -34,7 +34,7 @@ bilipschitz-factorization (14), bm-energy-real-variable (14), bonnesen-klee-uniq
 bounded-onb-exponentials (29, version 3), burgers-continuity (14), busemann-petty-5 (33, version 3), centers-mean-width (18), central-section-perimeters (18),
 chemotaxis-bound (24, version 2), continuous-factorization (12), convex-body-domination (17), cww-constant (17),
 density-zero-spectrum (22, version 2), dilation-lifting (21), dilation-transport (24, version 2), dirichlet-convex (19), disc-capacity (11),
-energy-chain (23), exp-sum-zeros (15), factory-moments (18), five-conditions (15), flotation-continuum (12), flotation-homothety (27, version 3),
+energy-chain (23), exp-sum-zeros (15), factory-moments (18), five-conditions (15), flotation-continuum (12), flotation-homothety (37, version 4),
 gef-basins (23), gef-deviations (25, version 2), gef-normality (18), gradient-curve-tail (23, version 2), green-potential (27, version 2),
 haar-lp-two-weight (16), heat-smoothing-real (12), hinf-large (22, version 2), intersection-twisted (17), jlm-constants (16), large-spaces (13),
 lattice-lebesgue (39, version 3), leja-complex (15), lp-boundary (21), lp-consensus (14), lpp-weights (29, version 2), maximal-lower-bound (12),
@@ -1764,6 +1764,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N123 paper v4 audit 2 (04:08 PT): PASS WITH FIXES (own interval arithmetic 63 checks, 0 failed; §6 proofs by hand); R1–R3 (T1), (T2b) only sketched — say so
   in abstract, §1.4, §1.8; R4–R5 obstruction heuristic; R6–R7 rounding (= audit 1). Revision 1 by the coordinator (04:09 PT; 11 replacements merging both audits
   + STATUS m1 wording; 37 pp.; md5 a78f1358… / 27c3f580…; clean build); confirmations requested.
+  Audit 2 confirmation of revision 1 (04:14 PT): PASS (diff = the 11 replacements; PDF byte-identical). Audit 1 confirmation (04:15 PT): PASS →
+  **N123 PAPER v4 FINAL** (37 pp.; md5 a78f1358… / 27c3f580…); main.pdf committed; sheet updated. (A v5 with uniform C³ rigidity if constructor E is verified.)
 - Audits: triangle-dissection (N230) hostile A (bc-0a988a7c…) and blind A (bc-55d838c8…; blind_statements_A.md R1–R6); AUDIT.md created.
 - Tier B launched (03:58 PT; load ~5 from the N230 SAT audits): bilipschitz-factorization (N082) B (bc-fd351d18…; local scale factor λ_δ ≥ c₀ ⟹ prob:lip
   negative); uncentered-maximal-dimension (N029) C (bc-4ea3629e…; dimension-free covering constant or a growing lower bound); dilation-transport (N105) C
