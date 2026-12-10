@@ -1,5 +1,5 @@
 Code and outputs for the numerical evidence of Section 11, the heuristic model of Section 12.1, and the numerical
-remarks of Sections 7, 8, 9 and 12 of version 6 of
+remarks of Sections 7, 8, 9, 10 and 12 of version 7 of
 "On gamma-uniform L-infinity bounds for a Fokker-Planck flow arising in chemotaxis-enhanced reactions"
 Curated by Paata Ivanisvili. Everything here is numerical evidence; no proof in the paper uses it. (The values
 eps(100) and eps(400) quoted in Proposition 8.12 are evaluations of an explicit formula; see radial_bound/ below.)
@@ -19,6 +19,12 @@ Section 9.7 to Section 9.8, Corollary 9.15 of version 5 is now Corollary 9.20, a
 version 5 are now (31) and (32). Theorem L now holds for t >= 1, Corollary M of version 6 gives the exact order
 gamma^(1/2) log gamma for t in [1, 2], and Problem 12.7 has new content (the order of N(gamma, T) for
 2 < T <= gamma^(1/2)).
+Version 7 keeps the numbers of version 6, except that Section 1.8 (two-sided bounds for the half-time: Theorems
+O and P, Corollary Q) is new and Sections 1.8-1.10 of version 6 are now 1.9-1.11. Section 10 (the half-time) is
+divided into Sections 10.1-10.6; Lemma 10.1 (with a new part (iii)), Remark 10.2 and equations (31) and (32) keep
+their numbers, and Lemmas 10.3-10.5, Remark 10.6, Lemma 10.7, Proposition 10.8, Remarks 10.9 and 10.10,
+Proposition 10.11, Remark 10.12 and equations (33)-(37) are new. Section 11 has a new item (h), and Problem 12.4
+has new content (the half-time in the gap regime).
 
 Equation: d_t rho = Lap rho - div(rho grad H) in the plane, H the flat-top potential (4.11), r1 = 2^(-1/2).
 Data: unit mass at radius ell, ell^2 = 1 + T (gamma - 8)/2 (so that E tau_1 = T), either uniform on the circle
@@ -171,6 +177,32 @@ log_factor_blind/ (version 6)
               check_R5_R6.py       E_1 tau_{r1} by quadrature; sqrt(v) D_v(r1, rho) on [r1 - 0.036 sqrt(v), r1]
                                    by implicit finite volumes; the constant of its window lemma; and C_16 of its
                                    form of Lemma 8.20 (Remarks 8.23(c) and 9.19(c)).
+halftime_indep/ (version 7)
+            Written during the audit of the seventh pass (unchanged copies of the files in
+            targets/chemotaxis-bound/code_hostile_G/ of this repository, outputs included):
+              coupled_radial.py    the half-time tau_C of the radial system (1) of the paper: finite volumes for
+                                   the radial mass density of rho_1, Scharfetter-Gummel fluxes for the drift
+                                   grad Phi, implicit Euler steps with lagged drift, rho_2 by the exponential
+                                   formula (S5); seven cases, with h = 0.005, dt = 2e-4, or with --fine
+                                   h = 0.0025, dt = 1e-4 (Section 11, item (h)). The lines "Theorem A lower bound"
+                                   print the lower bound of Theorem O (Theorem A of the write-up of the seventh
+                                   pass), and "paper Thm D(ii)" that of Theorem D(ii);
+              b2_trapping_ie.py    P(|X_u| < 1/2) for the starting radii 1, 1.5, 3 and gamma = 1e3, 4e3, 1e4, by
+                                   implicit Euler steps of a Scharfetter-Gummel radial Fokker-Planck scheme
+                                   (Remark 10.6(c)).
+halftime_blind/ (version 7)
+            Written during the blind reconstruction of the seventh pass (unchanged copies of the files in
+            targets/chemotaxis-bound/code_blind_G/ of this repository, outputs included):
+              n1_trapping.py       min over u in [1/2, U] of P(|X_u| < 1/2) from the unit circle, and the
+                                   equilibrium mass of B_{1/2}, for gamma = 16, 32, 64, 256, 1024 (Remark 10.6(c));
+              n2_halftime.py       a radial solver for the half-time of (1): finite volumes for the radial mass
+                                   density of rho_1, Scharfetter-Gummel fluxes, implicit Euler steps, rho_2
+                                   multiplied by exp(-eps rho_1 dt) at each step; used by the next two scripts
+                                   (n2_diffusive.py loads it with a finer far grid);
+              n2_runs.py           tau_C gamma/L^2 for L = 8, 16 and gamma = 64, 256, 1024, 4096, a time-step check
+                                   and a variant with eps = gamma (Section 11, item (h); Remark 10.10(a));
+              n2_diffusive.py      the branch L^2/(4a): gamma = 64, L = 32, M_0 = 2 (gamma + 1) e^a for
+                                   a = 20, 40, 80, 160 (Section 11, item (h)).
 
 
 COMMANDS
@@ -258,6 +290,22 @@ python3 fit_peaks.py                           > out_fit_peaks.txt              
 
 cd ../log_factor_blind
 python3 check_R5_R6.py                         > check_R5_R6.out                  # 8.0 s
+
+cd ../halftime_indep
+(python3 coupled_radial.py; python3 coupled_radial.py --fine) > out_coupled_radial.txt   # 42 s (8.7 s + 32.9 s)
+python3 b2_trapping_ie.py                      > out_b2_trapping_ie.txt           # about 5 min (305 s)
+
+cd ../halftime_blind
+python3 n1_trapping.py                         > n1_output.txt                    # 3.8 s
+python3 n2_runs.py                             > n2_output.txt                    # 9.0 s
+python3 n2_diffusive.py                        > n2b_output.txt                   # 1.2 s
+
+The times for halftime_indep/ and halftime_blind/ are those of the rerun of 2026-12-10 for version 7 (one thread:
+OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and NUMBA_NUM_THREADS set to 1, PYTHONDONTWRITEBYTECODE=1,
+from a fresh copy of these directories). Every output file was reproduced byte for byte, except that the stored
+out_coupled_radial.txt begins with two comment lines that the script does not print (the run settings, and a
+note that the printed loss of mass of rho_1 is meaningless for log(M0) = 30, 60 because of round-off, while the
+consumed mass is computed from rho_2); the rest of the file is identical to the output of the command above.
 
 The times for log_factor/, log_factor_indep/ and log_factor_blind/ are those of the rerun of 2026-12-10 for
 version 6 (one thread: OMP_NUM_THREADS, OPENBLAS_NUM_THREADS and MKL_NUM_THREADS set to 1, from a fresh copy of
@@ -472,6 +520,25 @@ Section 11, item (c) (version 6)
   to 0.0089 on successive half-decades; 1/(16 pi^(3/2)) = 0.0112:
                                      log_factor_indep/out_fit_peaks.txt (its input, typed in fit_peaks.py, is the
                                      column point (I) of Table 1 divided by gamma^(1/2), to four digits)
+Section 1.8, before Theorem P, and Section 10, Remark 10.6(c) (version 7)
+  P(|X_u| < 1/2) = 0.4474, 0.4729, 0.4828 for gamma = 1e3, 4e3, 1e4, for every u in [0.5, 5] and the starting
+  radii 1, 1.5, 3 (hence "between 0.44 and 0.49" in Section 1.8):
+                                     halftime_indep/out_b2_trapping_ie.txt
+  min over [1/2, U] = 0.1732, 0.2664, 0.3256, 0.4023, 0.4480 and equilibrium mass of B_{1/2} = 0.1729, 0.2670,
+  0.3256, 0.4023, 0.4480 (gamma = 16, 32, 64, 256, 1024; U = 40, 40, 40, 20, 10, set in n1_trapping.py):
+                                     columns 2 and 4 of halftime_blind/n1_output.txt
+Section 10, Remark 10.10(a), and Section 11, item (h) (version 7)
+  tau_C gamma/L^2 between 0.27 and 0.34 (L = 8, 16; gamma = 64, ..., 4096); tau_C = 0.0052 for L = 8,
+  gamma = 4096:                      main table of halftime_blind/n2_output.txt
+Section 11, item (h) (version 7)
+  tau_C = 0.9189, 0.4545, 0.2229 (gamma = 20, log M0 = 15, 30, 60) and 2.3733, 2.3735 (gamma = 40, eps = 100,
+  1e4); omega = 1.103; lower bounds 0.078 (Theorem O) and 0.031, 0.023 (Theorem D(ii)):
+                                     cases 0-2, 5, 6 of the block "mesh h=0.0025" of
+                                     halftime_indep/out_coupled_radial.txt
+  at most 1.3% change under halving of h and dt (largest for case 2: 0.2200 against 0.2229):
+                                     the blocks "mesh h=0.005" and "mesh h=0.0025" of the same file
+  tau_C log(eps M0)/L^2 = 0.0538, 0.0533, 0.0522: computed from the values above (L = 16)
+  tau_C a/L^2 = 0.030, 0.036, 0.039, 0.034 (a = 20, 40, 80, 160): halftime_blind/n2b_output.txt
 
 Numbers of version 2 that version 3 no longer quotes
   0.19014, 0.19799, 0.19846, 0.19946 (region x > 2(mu+1)) and the false bound 0.1962 for sqrt(y) p_1

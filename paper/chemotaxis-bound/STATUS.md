@@ -1,3 +1,145 @@
+## Version 7 — WRITTEN, NOT YET AUDITED (2026-12-10, paper writer)
+
+**Files.** `main.tex` md5 `e96199fa38f6b4045e7ffe9580a6bae6` (325345 B); `main.pdf` md5 `2ca870cbec2572466080b4653ea3879f` (977863 B), **60 pages** (v6: 51);
+`code/README.txt` md5 `9404c55d6e617abd9c406ab6adaf72cb`. Title unchanged: "On $\gamma$-uniform $L^\infty$ bounds for a Fokker--Planck flow arising in
+chemotaxis-enhanced reactions" (pdftitle "On gamma-uniform L-infinity bounds for a Fokker-Planck flow arising in chemotaxis-enhanced reactions"). Author line
+and pdfauthor `Curated by Paata Ivanisvili`, in the form of v6. The required acknowledgment sentence appears exactly once, in the unnumbered Acknowledgments
+subsection (checked in the tex and in the pdftotext output); no other company, model or product names, no URLs, e-mails or affiliations (grep of `main.tex`,
+the pdf text, this file and `code/README.txt`; "arXiv" occurs only as in v6, in the citation practice, and in the description of the seventh-pass search). The
+v6 files were backed up from git before editing (`git show HEAD:paper/chemotaxis-bound/...` into `/tmp/chemo_v6_backup_20261210_194433/`: main.tex
+1eef525f783712039711d283f998687e, main.pdf 96c2327b9a360424ea7a6dd49107d96d, code/README.txt ec628014668e4e3f33b1e743ed24b83a, STATUS.md
+a1dbf90c400ca00741db57dbb12c63d8). No git write command was run.
+
+**Sources (md5).** `targets/chemotaxis-bound/constructor_G.md` a75da2795f9c4964ee1962a0efc9f1ff (438 lines); `audit_hostile_G.md`
+8537b7724c7253486bc89e9b56b2c842; `blind_statements_G.md` 0d76b829c212002182ceef3ae25d0320; `blind_reconstruction_G.md` 0dd2ea709afb980624935ac3e1e1b177;
+`AUDIT.md` 53ed055ea5c10b5c2a760a301048af18 (277 lines, through "Coordinator's verdict, seventh pass"); `NOTE.md` 66cc505d8b4b3f09355be520b2f2deea;
+`targets/ROLES.md` 75d172d33b685f923181b853a76e43d5; the source [KNRY] (`data/src/P126/main.tex` and the pages of its arXiv version) for the quotations
+(item 4 of the remarks after Theorem 1.1, p. 5; Theorem 7.3 and the remark after it, p. 41; Lemma 8.2, p. 44) and for the numbers (3.5), (4.2), (4.4), (4.5),
+(4.12), (4.13), (8.3), (8.6), (8.8), (8.9), Propositions 4.2, 4.3, Theorems 3.3, 6.2, 6.7. Code: `code_hostile_G/` and `code_blind_G/`, copied
+byte-identically (checked with `cmp`) to `code/halftime_indep/` (coupled_radial.py a88e4b3000b2be418ed1029e3cd43580, out_coupled_radial.txt
+92040f7f914a5018db97abe16b1d14e6, b2_trapping_ie.py 2627863f54a68ac7e872ecaf9d18abb8, out_b2_trapping_ie.txt af19c9da762687ae30ea3e5e28af60cc) and
+`code/halftime_blind/` (n1_trapping.py 34625067c6971f79a1920efb42c657a6, n1_output.txt 7c6119a68170bf15c50921ff13016c68, n2_halftime.py
+1b4086c582335852a4a39d7a13f59895, n2_runs.py ea80915854fd37e9d34c985490f53080, n2_diffusive.py a3eeedb184530dfd14cc38a1f7ff41f7, n2_output.txt
+e0654c6799a7d3f7b4732f87302c3867, n2b_output.txt c02ff2f987bc83397b25bc10cf50be9a). Not copied: `code_G/` (check_G.py, out_check_G.txt: arithmetic of the
+write-up, not quoted), `code_hostile_G/b1_gamma_mc.py` and `out_b1_gamma_mc.txt` (the simulation testing Lemma 10.4, described in §1.11 as not reproduced),
+`code_blind_G/n2_test.txt` (a test run). Reruns (2026-12-10, one thread, nice 10, from a fresh copy in `/tmp/chemo_v7_rerun_20261210_203156/`): every stored
+output reproduced byte for byte — n1_output.txt (3.8 s), n2_output.txt (9.0 s), n2b_output.txt (1.2 s), out_b2_trapping_ie.txt (305 s), and
+out_coupled_radial.txt from its line 3 on (8.7 s + 32.9 s; its first two lines are comments that the script does not print). No new computation was made.
+
+**Main results (numbering of v7).** **Theorem O (new, §1.8)** (constructor's Theorem A; blind R1): under (S) (the hypotheses of Theorem D with γ > 0),
+τ_C > L²/(16(ω+4)Λ_A), Λ_A = max{1, γ, 8 min{log⁺(εM₀L²), log⁺(2M₀/θ)}}; for γ ≥ 1, τ_C > L²/(16(ω+4)γ) if εM₀L² < 4π(ω+4)γe^{γ/8} or
+M₀/θ < (π/4)e^{γ/8}. **Theorem P (new)** (constructor's Theorem B; blind R3): under (S), supp ρ₁(·,0) ⊂ {L/2 ≤ |x| ≤ L}, χγ/ε ≥ c, γ ≥ γ₀ (absolute) and
+a := log(M₀/(C₀(c)(γ/ε+θ))) ≥ 0, τ_C ≤ min{4L²/γ, L²/(4a)} + 2. **Corollary Q (new)** (constructor's Corollaries C and D; blind R4 = (a)–(c)): with (1.6),
+B ≥ B₁(c), Q := max{γ, log(εM₀)}: (a) τ_C ≤ 4L²/Q + 2 (no additive log γ); (b) τ_C > L²/(1024 max{γ, log(εM₀) + min{2 log L, log⁺(2/(εθ))}}); (c) if
+min{L², 2/(εθ)} ≤ (εM₀)^K, then L²/(1024(1+K)Q) < τ_C ≤ 4L²/Q + 2; (d) if L² ≥ γ and [εM₀L² < 20πγe^{γ/8} or M₀/θ < (π/4)e^{γ/8}], then
+L²/(128γ) < τ_C ≤ 6L²/γ. Section 10: Lemma 10.1 (new part (iii), D(t) ≤ 2M₀e^{−Λ/8}); Lemma 10.3 (mass comparison, KNRY Prop. 4.3 for general η with the
+potential frozen at the time t; loss D(t)); **Lemma 10.4 †** (arrival, = B1); Lemma 10.5 (trapping, = B2; blind R2); Remark 10.6; Lemma 10.7 (Krylov–Safonov
+Harnack inequality with a time gap); **Proposition 10.8 †** (pass-through, = P); Remark 10.9 (KNRY Lemma 8.2); Remark 10.10 (constants, the blind's
+constants); **Proposition 10.11 †** (trapped mass, = T0); Remark 10.12 ((a) heuristic, (b) † conditional bound (T), (c) † example, (d) evidence). The statements
+of Theorems A, D, F, G, I, J, K, L, N, Proposition C and Corollaries B, E, H, M are unchanged (Lemma 10.1 is restated under (S), with γ > 0).
+
+**Numbering (v6 → v7)** (from the aux files of both builds). **New:** §1.8 "Two-sided bounds for the half-time" (Theorems O, P, Corollary Q); §10.1 "Lower
+bounds" (heading only: Lemma 10.1, equations (31), (32), the proofs of Theorems D, O and Corollary E, Remark 10.2 keep their numbers), §10.2 "Mass comparison"
+(Lemma 10.3), §10.3 "Arrival and trapping" (Lemmas 10.4, 10.5, Remark 10.6), §10.4 "Pass-through" (equations (33)–(36), Lemma 10.7, Proposition 10.8, Remark
+10.9), §10.5 "Upper bounds" (equation (37), the proofs of Theorem P and Corollary Q, Remark 10.10, Proposition 10.11), §10.6 "The gap regime" (Remark 10.12).
+**Moved:** §1.8 "Mechanism" → §1.9, §1.9 "Organization" → §1.10, §1.10 "Credits, novelty and verification" → §1.11. **Unchanged numbers:** everything else, in
+particular Sections 2–9, 11 and 12, equations (1)–(32), Tables 1 and 2, Conjecture 12.1, Problems 12.2–12.7 (Problem 12.4 keeps its number with new content;
+§12.3 is retitled "The half-time in the gap regime") and Remark 12.8.
+
+**Changes.**
+1. Abstract: the half-time sentence replaced (the lower bound for all parameters with the term log(M₀/θ); the trapping lemma in place of the convergence to
+   equilibrium; under their hypotheses with a possibly larger constant, τ_C ≲ L²/max{γ, log(εM₀)} + 1 for data in {L/2 ≤ |x| ≤ L}, without log γ "as they
+   indicated" and with the diffusive rate; τ_C ≍ L²/max{γ, log(εM₀)} up to an additive constant when L² or 1/(εθ) is at most polynomial in max{εM₀, e^γ}).
+2. §1.4, after Corollary E: pointer to §1.8 (second branch of the lower bound; upper bounds without log γ; Corollary Q(d) contains the regime of Corollary E for
+   large B).
+3. New §1.8: (S) defined; Theorem O and the paragraph after it (contains Theorem D for γ ≥ 1; the arrival constraint, Lemma 10.1(iii); the second entry is the
+   smaller one when εθL² > 2); the trapping paragraph (in the proof of Theorem 1.1 the term log γ comes from the convergence to equilibrium [KNRY, Theorem 6.7]
+   after the delay of Theorem 6.2; Lemma 10.5; 0.44–0.49 [Numerical.]); Theorem P; the credit (R1): verbatim quotations of item 4 of the remarks after Theorem
+   1.1 and of Theorem 7.3 with the remark after it; Theorem P and Corollary Q(a) prove the statement for the half-time; Lemma 10.5 is a rigorous form of the
+   sketched step; Proposition 10.8 replaces Lemma 8.2; version 6 overlooked Theorem 7.3 in its Problem 12.4; the diffusive branch matches the lower bound for
+   τ_D; Corollary Q; the paragraph after it (the e^{Kγ} form of (c), R5; the formula outside the gap regime; comparison with the belief and with (1.7); Corollary
+   Q(d) contains Corollary E if B ≥ max{B(c), B₁(c)}, R4; the gap regime is open, conditional failure).
+4. §1.10: the Section 10 sentence. §1.11: credits for the tools of Section 10 (Lemma 10.1(iii), Lemma 10.3, Lemma 10.4, Lemma 10.5 "a standard technique",
+   Lemma 10.7 [KS, Li], Proposition 10.8); novelty (removal of log γ known in substance [KNRY, Theorem 7.3 and the remark after it], proved here; new as far as
+   we can tell: the arrival branch of Theorem O, the diffusive branch of Theorem P, Corollary Q(c), (d), Proposition 10.11); the seventh-pass literature search
+   (no lower bound for τ_C with chemotaxis elsewhere; the closest citing works, on a one-dimensional analogue and on flux-limited chemotaxis, have upper bounds
+   only; described neutrally, not cited); "seven passes"; new paragraph **"Results added in version 7"** (what the audit checked and recomputed; R1–R6 and both
+   wording points of the optional O1 — named extensions in Step 1, Step 2 uses only ∇e^H = e^H∇H — all incorporated; what the blind was given and from
+   which isolated files it worked; what it proved and how; which statements are marked †; what is taken from the blind (freezing in Lemma 10.3, normalization of the cylinders in Lemma 10.7); KNRY Lemma 8.2 false as a local statement, Proposition
+   4.3 for general η, (4.5) only up to τ_C; none affects KNRY; (T) not proved); marker paragraph: Lemma 10.4 and Propositions 10.8, 10.11 checked by the audit
+   only; "The proof of Theorem P uses no other statement marked †"; Theorem P and Corollary Q(a)–(c) proved independently by the blind; explicit constants of
+   O, P, Q checked by the audit only; Remark 10.12(b), (c) are not results.
+5. Remark 5.2 (the route of KNRY Remark 6.3), Remark 7.16 (delay) and the paragraph after Corollary 9.20: one sentence each, that the half-time bound of
+   Theorem P needs no delay.
+6. Section 10 introduction: new fact (S5) (exponential formula for ρ₂; D(t) is the consumed mass of both species; continuity; τ_C characterized); (S) and
+   M(r, t); a roadmap. Lemma 10.1 restated under (S), with part (iii) and its proof (the reaction term kept); one sentence after it; the proof of Theorem D
+   starts from (S5); the proof of Theorem O ((A) or (B)) inserted before the proof of Corollary E.
+7. New §§10.2–10.6, following the write-up with the changes of the audit and the two blind items (contents above).
+8. Section 11: the code paragraph names `halftime_indep/` and `halftime_blind/`; new item (h) (the two coupled solvers; the audit's runs: τ_C = 0.9189, 0.4545,
+   0.2229 and τ_C log(εM₀)/L² = 0.0538, 0.0533, 0.0522; τ_C = 2.3733, 2.3735 for ε = 100, 10⁴, independent of ε like the bound 0.078 of Theorem O, against
+   0.031, 0.023 from Theorem D(ii); at most 1.3% change under halving of h and dt; the blind's runs: τ_Cγ/L² between 0.27 and 0.34 for γ = 64, ..., 4096,
+   τ_C = 0.0052 at L = 8, γ = 4096; τ_C a/L² = 0.030, 0.036, 0.039, 0.034, only indicative).
+9. Section 12: §12.3 retitled; new introduction; **Problem 12.4 replaced** (the order of τ_C in the gap regime; does (T) hold?); the paragraph after it (what a
+   positive answer would give; Corollary Q(a) answers the log γ question of v6 Problem 12.4, Corollary Q its τ_C ≍ L²/γ question outside the gap regime; the
+   order for L² < γ not pursued). §12.4 (after Problem 12.5): the half-time needs no shorter delay. §12.5: Corollary Q(a) gives τ_C ≤ 4L²/γ + 2 for radial data.
+10. Bibliography: [KS] Krylov–Safonov (1980), [Li] Lieberman (1996).
+11. `code/`: two new directories (above); `code/README.txt` for version 7 (header, numbering paragraph, layout, commands with single-thread times, rerun note,
+    sources of the numbers of §1.8, Remarks 10.6(c), 10.10(a) and Section 11 item (h)).
+
+**Markers.** † (`\onepass`, 33 uses, v6: 26): new on Lemma 10.4, Proposition 10.8, Proposition 10.11 (audit only; the blind proved Theorem P with its own
+versions of the first two and did not treat the third) and on Remark 10.12(b), (c) (conditional on (T); checked by the audit as conditional statements); the two
+other new uses are in the §1.11 text; all v6 marks unchanged. Unmarked new statements: Theorems O, P, Corollary Q, Lemma 10.1(iii), Lemmas 10.3, 10.5, 10.7.
+‡ (`\newinpaper`, 11 uses as in v6): none added. [Numerical.] (21 uses, v6: 18): new in §1.8 (trapped fraction), on Remark 10.6(c) and in Remark 10.10(a);
+Section 11 item (h) is unmarked like items (a), (b), (d)–(g), under the statement at the head of Section 11 that its computations are evidence only.
+
+**Proof details new in the paper.** None needs ‡: every argument of Section 10 is in the write-up (with the audit's changes) or in the blind reconstruction.
+Assembly and wording (no new mathematics):
+1. Lemma 10.3 combines the write-up's hypothesis check of KNRY Prop. 4.3 for general η (also in the audit and the blind) with the blind's freezing
+   Φ(·, min{s, t}) and its loss −D(t) (the blind's (C)); the identification of the solution of (5.1) by Lemma 2.1(b) is in all three.
+2. Lemma 10.7 is the blind's Lemma K (Q = (y₀ − 2, y₀ + 2) × (τ₀ − 4, τ₀]), with "w is continuous in Q" added (W^{2,1}_2 ⊂ C in one space dimension, part of the
+   cited theory). Proposition 10.8 keeps the write-up's chain (t_j = t′ + jγ⁻², K_j → K_{j+2}) with τ₀ := γ²t_j + 3; the cylinder (r₀ ± 2/γ) ×
+   (t_j − γ⁻², t_j + 3γ⁻²] lies inside the write-up's (r₀ ± 4/γ) × (same times), whose inclusion in (¼, 5/4) × (0, ∞) the audit checked; for t′ = γ⁻², as in the
+   proof of Theorem P, the chain is the blind's (its A_k is K_{k−1}). The regularity paragraph is the audit's R2, written on (¼ + δ, 5/4 − δ) × (0, T′).
+3. Lemma 10.5, Step 3: e^H = e^{H(0)} on B_{r₁} in place of the write-up's H ≤ H(0) (equivalent on B_{ϱ′}; it also gives e^{−H(0)}∫_{B_{1/2}} e^H = π/4).
+4. Remark 10.9: the counterexample is the blind's (D3), with d ≥ 4 stated (so that the windows (y₁, y₁ + 4/d) and (1 − 16/d², 1) lie in I′ and [0, 1]); the
+   observation on the chain (8.8)–(8.9) from t₀ = 0 is the audit's.
+5. Proof of Theorem P, second choice: "if a₀ < a′, then a₀ ≥ L²γ²/2048, so L²/(4a₀) ≤ 512γ⁻²" written out (the write-up: L²/(4a₀) ≤ max{L²/(4a′), 512γ⁻²}).
+6. Remark 10.6(b) describes the blind's proof of Lemma 10.5 from its text (monotone coupling; comparison with x + √2W, whose radial drift 1/r is at least b;
+   v(1, t) ≥ 1 − 2^{2−γ/4} from the invariance with A = B₂).
+7. Section 11 item (h): the 1.3% (largest change between the two meshes, case 2: 0.2200 against 0.2229) and τ_C log(εM₀)/L² are computed from the stored
+   values; "independent of ε to four digits" compares 2.3733 with 2.3735.
+8. Wording only: the §1.8 discussion; Remark 10.10(a); Problem 12.4 and the paragraphs of §§12.3–12.5; the sentences on the delay in Remarks 5.2, 7.16 and
+   after Corollary 9.20.
+
+**Discrepancies between constructor G, hostile audit G and blind G, and their resolution.**
+1. Constants. Write-up: γ₀ ≥ 1000 not explicit, c₃ = 0.08πc₄ not explicit, additive 2, C₀ = max{8π log 3·C_H, 4π}/κ₀, 1/(16(ω+4)) in Theorem O, 1024 and
+   128 in Corollary Q. Blind: γ₀ = 64; c₃ = 0.0054(1 − 2^{2−γ/4}) (≥ 0.004 for γ ≥ 16, any γ > 8); C₀(c) = 2000 max{2π, 14C_H(c)};
+   τ_C ≤ 4L²/max{γ, min{a, L²}} + 1 ≤ 4 min{L²/γ, L²/a} + 5; Corollary (a) with 10(L²/Q + 1); lower bounds with 1/2048. Resolution: the audited constants of the
+   write-up are stated; the blind's are reported in Remarks 10.6(b) and 10.10(b).
+2. Form of Λ_A: the write-up has the factors 8 and 2M₀/θ; the blind's statement had neither (with 1/2048, and 1/(εθ) in place of 2/(εθ) in Corollary Q(b),
+   (c)). Resolution: the write-up's form (audited); the blind's in Remark 10.10(b).
+3. Harnack geometry: write-up (y₀ ± 4) × (τ₀ − 1, τ₀ + 3]; blind (y₀ ± 2) × (τ₀ − 4, τ₀]. Resolution: the blind's normalization (Lemma 10.7), as R3 asks for one
+   precise statement; the chain unchanged.
+4. KNRY Lemma 8.2: the write-up calls the gap form a presentational repair; the audit and the blind find the adjacent form false as a local statement.
+   Resolution: Remark 10.9 says it is false as a statement about nonnegative solutions of equations of the form (8.6) with bounded coefficients (the blind's
+   counterexample) and that the results of KNRY are not affected.
+5. Hypothesis (4.5) of KNRY Prop. 4.2 holds only up to τ_C: found by the blind only. Resolution: the freezing in Lemma 10.3.
+6. KNRY Prop. 4.3 for a general η: all three checked it; incorporated in Lemma 10.3.
+7. The term log γ: the write-up says it is "never needed", without credit; the audit (R1) credits KNRY Theorem 7.3 and the remark after it. Resolution: R1 in
+   §1.8, §1.11, Remark 10.6(a); "known in substance"; v6 Problem 12.4 said to have overlooked it.
+8. KNRY's L¹ convergence theorem is cited by the write-up as Theorem 6.4; in the source it is Theorem 6.7, which the paper cites.
+9. R5 (gap regime measured against max{εM₀, e^γ}) and R6 (factor L²/a, not L²/a²): audit only; incorporated (§1.8, §10.6, Remark 10.12(a)).
+10. R4 (Corollary E is contained in Corollary Q(d) only if B ≥ max{B(c), B₁(c)}): audit only; incorporated in §1.8.
+11. Proposition 10.11 and Remark 10.12: write-up and audit only (the blind was not given them); stated as in the write-up, which the audit found valid
+    (Proposition 10.11) and valid as conditional statements (Remark 10.12(b), (c)); no discrepancy.
+
+**Open points (for the auditors).** The gap regime (Problem 12.4; (T) unproved; conditionally the formula and the belief fail there); the additive constant 2 of
+Theorem P (not optimized; item (h) suggests an artifact); the order of τ_C for L² < γ (not pursued); Problems 12.2, 12.5–12.7 and Conjecture 12.1 as in v6.
+
+**Build.** Four pdflatex passes in the fresh directory `/tmp/chemo_v7_20261210_204125`; only `main.pdf` copied back. 0 errors, 0 warnings, 0 undefined
+references or citations, 0 overfull or underfull boxes; no "??" in the pdftotext output; pdfinfo: Title as above, Author "Curated by Paata Ivanisvili", Creator
+and Producer empty, 60 pages, letter.
+
 ## Version 6: FINAL (2026-12-10 19:31 UTC) — both v6 auditors confirmed revision 1 (PASS, PASS)
 
 Audit 1 confirmation (`AUDIT_paper_1_v6.md`): PASS — R1 verbatim, the merged R2 equivalent and slightly more precise, README pointer verbatim, O1–O3 verbatim; the diff

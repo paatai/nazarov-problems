@@ -1902,6 +1902,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Lemma B2, Corollary C(c), Theorem A's arrival branch NEW AFAWCT. Blind G (11:37 PT; clean access): R1–R4 proved. **VERIFIED → N178 seventh pass**
   (11:40 PT): two-sided τ_C in the polynomial regime, no additive log γ; N178 PARTIAL (substantially stronger); N179(b) half answered; AUDIT, NOTE, YAML
   (N178, N179), sheets (N178, N179), README updated; paper v7 writer launched (11:44 PT, bc-00f0b4ec…).
+  Paper v7 written (12:41 PT; 60 pp.; main.tex e96199fa…, main.pdf 2ca870cb…): new §1.8 (Theorems O, P, Corollary Q), Section 10 split into §§10.1–10.6
+  (Lemma 10.4 †, Lemma 10.5 trapping, Lemma 10.7 Harnack with time gap, Proposition 10.8 †, Remark 10.9 on KNRY Lemma 8.2, Proposition 10.11 †); credit KNRY Thm 7.3.
+  Paper v7 audits 1 and 2 launched.
   Checkpoint 10:00 PT: remote in sync; README intro/disks from the generator; nothing stalled; load ~0.3. Added N029 constructor F (10:10 PT, bc-9203ce27…):
   (OM_C) and question (a) for fixed λ ∈ (0,1) and every p (dimension-free gain or ε* → 0).
 - N178 constructor E done (07:15 PT): claims **‖P_t‖_{1→∞} ≤ Cγ^{1/2}log γ (t ≥ 2) ⟹ exponent exactly ½** (Lemma E4 replaces the false (M2D)). Hostile E
