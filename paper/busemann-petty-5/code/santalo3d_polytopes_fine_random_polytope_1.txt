@@ -1,0 +1,2 @@
+random_polytope_1  N= 128: Psi(P_m)/Psi(B) = 0.783323
+random_polytope_1  N= 512: Psi(P_m)/Psi(B) = 0.783128

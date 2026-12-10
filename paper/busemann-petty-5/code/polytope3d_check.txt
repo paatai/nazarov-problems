@@ -1,0 +1,15 @@
+check: section areas of the cube for theta = (1,1,1)/sqrt3 (expect 3*sqrt(3) = 5.196152), e3+1e-9 (expect 4): [5.19615242 4.        ]
+check: octahedron, theta = (1,1,1)/sqrt3 (expect 3*sqrt(3)/4 = 1.299038), e3+1e-9 (expect 2): [1.29903811 2.        ]
+ball        [Fibonacci points only] Psi_bar(IK) for N = (50000, 200000, 800000): 0.9999467, 0.9999861, 0.9999967; 1/N-extrapolated: 0.9999992, 1.0000002
+              vol(P_N)/vol(B): 31.0026950, 31.0053609, 31.0060536;  vol(P_N^o)/vol(B): 0.0322535, 0.0322520, 0.0322517
+cube        [Fibonacci points only] Psi_bar(IK) for N = (50000, 200000, 800000): 0.8092034, 0.8079627, 0.8070582; 1/N-extrapolated: 0.8075492, 0.8067567
+              vol(P_N)/vol(B): 110.5147136, 110.5208437, 110.5223261;  vol(P_N^o)/vol(B): 0.0073221, 0.0073105, 0.0073022
+cube        [Fibonacci + singular circles] Psi_bar(IK) for N = (50000, 200000, 800000): 0.8062352, 0.8062302, 0.8062225; 1/N-extrapolated: 0.8062286, 0.8062199
+              vol(P_N)/vol(B): 110.5156614, 110.5209705, 110.5223477;  vol(P_N^o)/vol(B): 0.0072952, 0.0072948, 0.0072947
+octahedron  [Fibonacci points only] Psi_bar(IK) for N = (50000, 200000, 800000): 0.7356369, 0.7324636, 0.7307606; 1/N-extrapolated: 0.7314058, 0.7301930
+              vol(P_N)/vol(B): 3.0877618, 3.0879112, 3.0879457;  vol(P_N^o)/vol(B): 0.2382428, 0.2372036, 0.2366494
+octahedron  [Fibonacci + singular circles] Psi_bar(IK) for N = (50000, 200000, 800000): 0.7290826, 0.7290405, 0.7290133; 1/N-extrapolated: 0.7290265, 0.7290043
+              vol(P_N)/vol(B): 3.0877970, 3.0879161, 3.0879464;  vol(P_N^o)/vol(B): 0.2361174, 0.2360947, 0.2360835
+cube: Psi_bar(K) = 6/pi^2 = 0.60793; Psi_bar(IK) = 0.80622 (largest N, with singular circles; extrapolated 0.80622); paper 0.8103; deficit ratio (1 - Psi(IK))/(1 - Psi(K)) = 0.4942; exponent log Psi(IK)/log Psi(K) = 0.4328
+octahedron: Psi_bar(K) = 6/pi^2 = 0.60793; Psi_bar(IK) = 0.72901 (largest N, with singular circles; extrapolated 0.72900); paper 0.7372; deficit ratio (1 - Psi(IK))/(1 - Psi(K)) = 0.6912; exponent log Psi(IK)/log Psi(K) = 0.6350
+paper: octahedron ratio 0.670 (c_3 ~ 0.67), exponent at most 0.613

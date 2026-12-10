@@ -1,0 +1,20 @@
+cube               Psi(K) exact 0.60793 (paper 0.60792);  Psi(IK): N=64 0.806159, N=128 0.806205, N=256 0.806216, extrapolated 0.806220, 0.806220
+                   with 0.80622: paper 0.81033, bias +0.0041;  margin 0.1983;  deficit ratio 0.494 (paper 0.484);  exponent 0.433 (paper 0.423)
+octahedron         Psi(K) exact 0.60793 (paper 0.60792);  Psi(IK): N=64 0.728929, N=128 0.728985, N=256 0.728999, extrapolated 0.729004, 0.729004
+                   with 0.72900: paper 0.73721, bias +0.0082;  margin 0.1211;  deficit ratio 0.691 (paper 0.670);  exponent 0.635 (paper 0.613)
+cuboctahedron      Psi(K) exact 0.75991 (paper 0.75991);  Psi(IK): N=64 0.857438, N=128 0.857511, N=256 0.857530, extrapolated 0.857536, 0.857536
+                   with 0.85754: paper 0.86272, bias +0.0052;  margin 0.0976;  deficit ratio 0.593 (paper 0.572);  exponent 0.560 (paper 0.538)
+prism_hex          Psi(K) exact 0.68392 (paper 0.68391);  Psi(IK): N=64 0.868939, N=128 0.868896, N=256 0.868883, extrapolated 0.868881, 0.868879
+                   with 0.86888: paper 0.87024, bias +0.0014;  margin 0.1850;  deficit ratio 0.415 (paper 0.411);  exponent 0.370 (paper 0.366)
+random_polytope_0  Psi(K) exact 0.70349 (paper 0.70358);  Psi(IK): N=64 0.868036, N=128 0.868090, N=256 0.868095, extrapolated 0.868108, 0.868097
+                   with 0.86810: paper 0.87038, bias +0.0023;  margin 0.1646;  deficit ratio 0.445 (paper 0.437);  exponent 0.402 (paper 0.395)
+random_polytope_1  Psi(K) exact 0.65455 (paper 0.65459);  Psi(IK): N=64 0.783469, N=128 0.783323, N=256 0.783177, extrapolated 0.783274, 0.783129
+                   with 0.78313: paper 0.78762, bias +0.0045;  margin 0.1286;  deficit ratio 0.628 (paper 0.615);  exponent 0.577 (paper 0.563)
+random_polytope_2  Psi(K) exact 0.66634 (paper 0.66639);  Psi(IK): N=64 0.815451, N=128 0.815171, N=256 0.815073, extrapolated 0.815078, 0.815040
+                   with 0.81504: paper 0.81829, bias +0.0033;  margin 0.1487;  deficit ratio 0.554 (paper 0.545);  exponent 0.504 (paper 0.494)
+random_polytope_3  Psi(K) exact 0.67837 (paper 0.67861);  Psi(IK): N=64 0.851717, N=128 0.851739, N=256 0.851719, extrapolated 0.851747, 0.851712
+                   with 0.85171: paper 0.85527, bias +0.0036;  margin 0.1733;  deficit ratio 0.461 (paper 0.450);  exponent 0.414 (paper 0.403)
+random_polytope_4  Psi(K) exact 0.64477 (paper 0.64498);  Psi(IK): N=64 0.794571, N=128 0.794724, N=256 0.794762, extrapolated 0.794775, 0.794775
+                   with 0.79477: paper 0.80192, bias +0.0071;  margin 0.1500;  deficit ratio 0.578 (paper 0.558);  exponent 0.523 (paper 0.503)
+random_polytope_5  Psi(K) exact 0.68767 (paper 0.68802);  Psi(IK): N=64 0.852110, N=128 0.851772, N=256 0.851649, extrapolated 0.851660, 0.851608
+                   with 0.85161: paper 0.85585, bias +0.0042;  margin 0.1639;  deficit ratio 0.475 (paper 0.462);  exponent 0.429 (paper 0.416)

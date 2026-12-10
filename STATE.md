@@ -1483,6 +1483,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   ANRY21 §9, spectral gap in arXiv:2607.09412 — expansion of the volume product new; cylinder listed as non-revolution; polytope values biased (c₃ ≈ 0.69, exponent
   0.635, margins ≥ 0.097); Prop. D gives 9/(n+1)² only as an upper bound; rounding of five bounds; least-squares restarts reproduced). Prop. D recomputed from volumes
   (2.4·10⁻⁹); smallest margin 3.815690·10⁻⁷. Both audits in → revision 1 by the v1 writer (resumed). Record note on c₃ added to targets/busemann-petty-5-8/AUDIT.md.
+  Revision 1 done (19:23 PT): all 20 required fixes merged; 15 pp. (from 14), clean; main.tex md5 911fa327…, main.pdf 33a229b2…; auditors' ℝ³ and least-squares scripts
+  copied into code/ by origin; source + STATUS + code committed (PDF held back). Confirmation requests sent to both auditors.
 - uncentered-maximal-dimension (N029) constructor B (bc-c6211ae1…): the fractional tiling lemma FPL in ℝ² (or a class beyond Trotter's Thms 1–2), a
   structured LP on Trotter's set (cover or dual certificate), n ≥ 3.
   Constructor B done (16:01 PT; unaudited): **FPL_(2,1) is FALSE** [computer-assisted; exact integer dual certificate on V_* = 128×128 square minus two unit holes
