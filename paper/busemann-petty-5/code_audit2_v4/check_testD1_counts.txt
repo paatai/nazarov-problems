@@ -1,0 +1,3 @@
+trials 300, accepted 299 rejected 1 arcs 5980
+random points per polygon: min 6 max 59
+hull vertices per tested polygon: min 5 max 37

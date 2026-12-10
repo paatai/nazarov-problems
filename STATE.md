@@ -1922,6 +1922,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   at the ends); main proofs follow the BLIND route (the hostile audited the constructor's route, given in Remark 7.14 with F2–F6); md5 e6e9db53… / 6301dab0…; clean
   build. Source + STATUS + code committed (PDF held back; db560640); two v4 paper audits launched: auditor 1 bc-e1778817… (the blind-route proofs line by line),
   auditor 2 bc-2f0dabc8… (consistency, credits, literature, code).
+  Paper 95 v4 audit 2 (07:06 PT): PASS WITH FIXES (3 wording/count: test_D1 299 polygons 5–37 vertices; abstract and intro: C² near a AND near π/2 − a for n = 4);
+  §7 mathematics correct. Awaiting audit 1.
 - N029 constructor C done (05:42 PT): **C^cov_n ≤ 1/κ_n < 2 for every n** (continuous average of maximal centred cubes + ray argument; Whitney discretisation),
   and a dimension-free level-set inequality for M_λ over every symmetric convex body ⟹ **ε*_K(n,p,1) > (p/(2(p−1)))^{1/p} − 1 for 1 < p < 2, all n, all K** (would
   answer Question (a) for p < 2). Coordinator re-derived the ray bound and γ_n(λ). Hostile C (bc-f06536f7…; with a serious novelty search) and blind C

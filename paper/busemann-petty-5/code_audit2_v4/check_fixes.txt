@@ -1,0 +1,16 @@
+[required] R1 Section 8.9: number of polygons and of vertices in test_D1: Old occurs 1 time(s); New occurs 0 time(s) before the fix
+[required] R2 abstract: hypothesis of Proposition 7.15(a) is needed near a and near pi/2 - a: Old occurs 1 time(s); New occurs 0 time(s) before the fix
+[required] R3 introduction after Theorem H: same point: Old occurs 1 time(s); New occurs 0 time(s) before the fix
+[optional] S1 abstract: the free parameters belong to the local equations, not to solutions: Old occurs 1 time(s); New occurs 0 time(s) before the fix
+[optional] S2 after Theorem E: Theorem H(a) is only about n >= 6: Old occurs 1 time(s); New occurs 0 time(s) before the fix
+[optional] S3 Results added in version 3: 'They' could include Proposition 7.4, which was kept: Old occurs 1 time(s); New occurs 0 time(s) before the fix
+[optional] S4 Remark 7.14: F(nu) of the write-up is a maximum over the windows about a and about pi/2 - a: Old occurs 1 time(s); New occurs 0 time(s) before the fix
+all Old strings unique: True
+  build [required] in /tmp/bp5_audit2_v4_fix_required_29lreg2g: errors 0, warnings 0, overfull 0, underfull 0, 'undefined' 0, '??' in text 0, pages 39
+  build [all] in /tmp/bp5_audit2_v4_fix_all_q114h0ad: errors 0, warnings 0, overfull 0, underfull 0, 'undefined' 0, '??' in text 0, pages 39
+  [required] probe 'For 299 random convex polygons' found in PDF text: True
+  [required] probe 'near whose mirror images' found in PDF text: True
+  [required] probe 'near a and near' found in PDF text: True
+  [all] probe 'For 299 random convex polygons' found in PDF text: True
+  [all] probe 'near whose mirror images' found in PDF text: True
+  [all] probe 'near a and near' found in PDF text: True

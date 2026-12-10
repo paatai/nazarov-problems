@@ -1,0 +1,5 @@
+(1) square: min_U (h-1) = 0.12577103 > 0; ordering a < arccos(9/10) < pi/4 < arcsin(9/10) < b: True ; signs of rho-1 on the four pieces: [-1, 1, 1, -1] -> S_U(rho-1) = 2, S_U(h-1) = 0; polar: h_{M°} = 1/rho_M, rho_{M°} = 1/h_M, so the polar counts are (2, 0)
+(2) (7.7) residuals at 4 angles: 9.71445146547012e-17 1.1102230246251565e-16
+(3) 2P_k(delta)W = 2s d^k/dt^k[t^(k-1/2)W] for k = 1..6: True
+(4) bound fails at phi = 1/5 for even n in [10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40]
+(5) Lemma 7.3: min(h - rho) >= 0 and max(h - rho - Lambda|h'|/h) <= 0 (float tolerance): True [(0.0, -1e-06), (0.0, -1e-06), (0.0, -1e-06), (0.0, -1e-06)]
