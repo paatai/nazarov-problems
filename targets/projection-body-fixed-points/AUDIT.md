@@ -78,3 +78,30 @@ an unrefereed August 2026 preprint claims the ℝ³ case. Awaiting blind B.
 Coordinator's provisional rulings: keep §7.4 with the replacement example (numerical); Banach–Mazur version of Cor. 4.2 stays a remark unless completed and
 checked in the paper audits; unrefereed 2026 preprints are mentioned neutrally and nothing depends on them; Thm 5.1 / Cor. 5.2 for L¹ densities with the
 hostile's lemma (paper audits to check it); include S₁–S₃ with corrected values; Thm 9.1 goes into Paper 94 version 2 if blind B confirms.
+
+## Blind reconstruction B (bc-ba140adb…, `blind_reconstruction_B.md`), finished 2026-12-09 18:53 PT — recorded by the coordinator
+R1 (scalar equation, all constants; ellipsoids diag(a,a,b)B satisfy (E) only for a = b = 2π), R2 (Jensen inequality), R3 (regularity, ‖ψ‖_∞ ≤ C_p(‖ψ‖_p² + ‖ψ‖_p⁴)
+then a Hölder bootstrap; ΠK = 2π²K ⟺ (E) a.e. ⟺ (E′) for ψ ∈ L^p, p > 2), R4 (near the ball, via R3 and Ivaki, Mathematika 64 (2018), Theorem of §1 — C² neighbourhood
+after a linear normalisation, equation Π²K = cK), R5 (monotone running mean; ∫ψ t^(−1/2) < ∞ automatic for L¹ solutions of (E′)), R6 (polynomials; jets with b_k = C_k/4^k)
+**proved, no extra hypothesis**; R7 **proved for type (C_n), every n ≥ 2** (in a more general form that also contains Paper 94's Theorem B; for (P_n) only necessary
+conditions |C_k| < |I_p + I_(q_k)|); R8 confirmed numerically with a corrected constant: ψ(0) = 5.070034787029295497649… (not 5.070034786528), negative exactly on
+(0.129406933566, 0.793386905013); further sign-changing solutions with ψ(0) = −1.5250987174916, −10.988483295059, 28.5801478930871 (1, 3, 4 sign changes); ~5000 deflated-Newton
+and 6000 positivity-preserving runs found no positive nonconstant solution [numerical].
+
+## Coordinator's verdict, second pass (2026-12-09 18:55 PT)
+**VERIFIED (hostile audit B + blind reconstruction B, level 1):**
+- for a zonoid of revolution K = Z(ψ(v₃²)σ), ΠK = 2π²K iff ψ(1−s) = U(s)W(s), equivalently sW(s)² = ∫_(1−s)^1 ψ: the shadow of every polar cap equals 2π times its
+  generating flux (the curvature-tensor ingredients are known in substance: Weil 1976; Mielke–Sulz 2026) — NEW AS FAR AS WE CAN TELL;
+- every solution of ΠK = πK with continuous positive curvature function f satisfies log f ≥ (1/π)R(log f) pointwise, hence ∫ log f ≤ 0 with equality only for the ball
+  (no symmetry needed) — NEW AS FAR AS WE CAN TELL;
+- solutions of revolution with generating density in L^p, p > 2, are C^∞ with positive curvature; with Ivaki's local uniqueness theorem, such solutions with ‖ψ‖_p ≤ M
+  that are Hausdorff-close to the ball are the ball; the ball is the only solution of revolution whose density has monotone running mean (in particular monotone
+  density), and the only one with polynomial density (no positivity needed) — NEW AS FAR AS WE CAN TELL;
+- type (C_n) of Paper 94, Theorem A, is impossible for every n ≥ 2; so a fixed point in ℝ³ whose generating measure has finitely many atoms is strictly convex, a linear
+  image of a prism, or of the near-pencil type (P_n) with n ≥ 3, for which necessary area conditions hold — NEW AS FAR AS WE CAN TELL;
+- [numerical] the scalar equation has real-analytic sign-changing (non-convex) solutions, so positivity is essential; no positive nonconstant solution was found.
+Apply the hostile's fixes (§7.4 replaced by its example; exact saddle coefficients −3/20, 1/576, −3/1024; corrected S₁–S₃ values, with the blind's ψ(0) for S₁; Cor. 2.2
+converse; Rem. 2.4 wording; Prop. 3.3(d) scope; Cor. 5.2 for L¹ densities with the hostile's lemma; LaSalle lemma; α₀ ∈ (0, 3/4); cite Ivaki 2018 only; Schneider for
+P(ΠK) ≤ P(K); the unrefereed 2026 preprints neutrally, nothing depending on them). **N108 stays PARTIAL; status upgraded to (stronger).** Open: Lemma S (reduced to
+the reverse Jensen inequality S*: ∫₀¹ log ψ t^(−1/2) dt ≥ 0 for positive smooth solutions, or monotonicity of the running mean), the type (P_n), n ≥ 3, fixed points with
+infinitely many atoms, and the full classification. Paper 94 needs version 2 (Theorem 9.1 removes (C_n) from Theorem A and Lemma M; new section on bodies of revolution).

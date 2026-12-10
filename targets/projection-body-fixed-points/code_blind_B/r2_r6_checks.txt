@@ -1,0 +1,23 @@
+== R2 (i): curvature function of general ellipsoids ==
+trial 0: max rel err det(2 int vv^T g) vs (det T)^2/|Tu|^4 = 4.44e-15
+trial 1: max rel err det(2 int vv^T g) vs (det T)^2/|Tu|^4 = 3.00e-15
+trial 2: max rel err det(2 int vv^T g) vs (det T)^2/|Tu|^4 = 3.22e-15
+
+== R2 (ii): pointwise inequalities for random positive even f ==
+min over 200 trials of [log det M - R(log f)/pi] = 2.140e-04 (should be >= 0)
+min over 200 trials of [R f/(2pi) - sqrt det M]   = 9.425e-05 (should be >= 0)
+f = 3: det M = 8.999999999999973  (equality: log det M = 2 log 3 = 2.1972245773362196 )
+
+== R2 (iii): int R phi dsigma = 2 pi int phi dsigma ==
+int R phi = 90.40000184451623   2 pi int phi = 90.40000184451644
+
+== R6: W and U on monomials ==
+k=0: b_k=C_k/4^k=1.0000000000  |W-b_k s^k|=0.0e+00  |U-(2k+1)b_k s^k|=0.0e+00
+k=1: b_k=C_k/4^k=0.2500000000  |W-b_k s^k|=2.0e-12  |U-(2k+1)b_k s^k|=3.2e-13
+k=2: b_k=C_k/4^k=0.1250000000  |W-b_k s^k|=9.8e-13  |U-(2k+1)b_k s^k|=4.8e-13
+k=3: b_k=C_k/4^k=0.0781250000  |W-b_k s^k|=6.1e-13  |U-(2k+1)b_k s^k|=5.8e-13
+k=4: b_k=C_k/4^k=0.0546875000  |W-b_k s^k|=4.3e-13  |U-(2k+1)b_k s^k|=6.6e-13
+k=5: b_k=C_k/4^k=0.0410156250  |W-b_k s^k|=3.2e-13  |U-(2k+1)b_k s^k|=7.1e-13
+k=6: b_k=C_k/4^k=0.0322265625  |W-b_k s^k|=2.5e-13  |U-(2k+1)b_k s^k|=7.5e-13
+k=7: b_k=C_k/4^k=0.0261840820  |W-b_k s^k|=2.0e-13  |U-(2k+1)b_k s^k|=7.8e-13
+k=8: b_k=C_k/4^k=0.0218200684  |W-b_k s^k|=1.7e-13  |U-(2k+1)b_k s^k|=8.1e-13

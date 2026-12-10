@@ -1,0 +1,74 @@
+##### solution #2 (file r8_search_N32_seed0_sol2_N256.npy)
+  N=64: |F_double - F_40digits| at the double-precision solution = 2.9e-12
+  N=64 it=0 max|F| (40 digits) = 3.9e-12
+  N=64 it=1 max|F| (40 digits) = 4.83e-24
+  N=64 it=2 max|F| (40 digits) = 1.41e-36
+N=64: psi(0) = 5.070034787029295501685654   psi(1) - psi(0)^2 = -2.2e-39   Chebyshev tail = 1.45e-12
+  N=96: |F_double - F_40digits| at the double-precision solution = 5.2e-12
+  N=96 it=0 max|F| (40 digits) = 3.9e-12
+  N=96 it=1 max|F| (40 digits) = 7.2e-24
+  N=96 it=2 max|F| (40 digits) = 1.16e-35
+N=96: psi(0) = 5.07003478702929549764905   psi(1) - psi(0)^2 = -2.94e-39   Chebyshev tail = 3.14e-19
+  N=128: |F_double - F_40digits| at the double-precision solution = 2.8e-13
+  N=128 it=0 max|F| (40 digits) = 3.9e-12
+  N=128 it=1 max|F| (40 digits) = 3.75e-24
+  N=128 it=2 max|F| (40 digits) = 1.23e-37
+N=128: psi(0) = 5.07003478702929549764905   psi(1) - psi(0)^2 = 6.98e-39   Chebyshev tail = 3.0e-26
+  N=160: |F_double - F_40digits| at the double-precision solution = 1.2e-12
+  N=160 it=0 max|F| (40 digits) = 3.9e-12
+  N=160 it=1 max|F| (40 digits) = 3.75e-24
+  N=160 it=2 max|F| (40 digits) = 4.14e-36
+N=160: psi(0) = 5.07003478702929549764905   psi(1) - psi(0)^2 = 1.29e-38   Chebyshev tail = 6.64e-33
+psi(0)[N=96] - psi(0)[N=64] = -4.04e-18
+psi(0)[N=128] - psi(0)[N=96] = -3.23e-25
+psi(0)[N=160] - psi(0)[N=128] = -7.02e-33
+##### solution #3 (file r8_search_N32_seed0_sol3_N256.npy)
+  N=64: |F_double - F_40digits| at the double-precision solution = 1.6e-13
+  N=64 it=0 max|F| (40 digits) = 2.13e-13
+  N=64 it=1 max|F| (40 digits) = 3.59e-26
+  N=64 it=2 max|F| (40 digits) = 8.75e-39
+N=64: psi(0) = -1.525098717491594867144566   psi(1) - psi(0)^2 = 4.59e-40   Chebyshev tail = 3.1e-21
+  N=96: |F_double - F_40digits| at the double-precision solution = 4.0e-13
+  N=96 it=0 max|F| (40 digits) = 2.12e-13
+  N=96 it=1 max|F| (40 digits) = 6.38e-26
+  N=96 it=2 max|F| (40 digits) = 5.51e-38
+N=96: psi(0) = -1.525098717491594867144566   psi(1) - psi(0)^2 = -2.3e-40   Chebyshev tail = 1.08e-32
+  N=128: |F_double - F_40digits| at the double-precision solution = 1.7e-13
+  N=128 it=0 max|F| (40 digits) = 2.12e-13
+  N=128 it=1 max|F| (40 digits) = 4.76e-26
+  N=128 it=2 max|F| (40 digits) = 5.95e-39
+N=128: psi(0) = -1.525098717491594867144566   psi(1) - psi(0)^2 = -3.67e-40   Chebyshev tail = 2.74e-41
+  N=160: |F_double - F_40digits| at the double-precision solution = 7.3e-13
+  N=160 it=0 max|F| (40 digits) = 2.12e-13
+  N=160 it=1 max|F| (40 digits) = 2.7e-25
+  N=160 it=2 max|F| (40 digits) = 3.5e-37
+N=160: psi(0) = -1.525098717491594867144566   psi(1) - psi(0)^2 = -5.51e-40   Chebyshev tail = 1.69e-40
+psi(0)[N=96] - psi(0)[N=64] = 5.67e-27
+psi(0)[N=128] - psi(0)[N=96] = -9.34e-39
+psi(0)[N=160] - psi(0)[N=128] = 1.52e-37
+##### solution #1 (file r8_search_N32_seed0_sol1_N256.npy)
+  N=64: |F_double - F_40digits| at the double-precision solution = 1.6e-11
+  N=64 it=0 max|F| (40 digits) = 1.88e-7
+  N=64 it=1 max|F| (40 digits) = 8.3e-18
+  N=64 it=2 max|F| (40 digits) = 5.27e-30
+  N=64 it=3 max|F| (40 digits) = 3.67e-38
+N=64: psi(0) = -10.98848329573255493940349   psi(1) - psi(0)^2 = 3.38e-38   Chebyshev tail = 2.63e-7
+  N=96: |F_double - F_40digits| at the double-precision solution = 2.8e-11
+  N=96 it=0 max|F| (40 digits) = 2.1e-11
+  N=96 it=1 max|F| (40 digits) = 4.41e-23
+  N=96 it=2 max|F| (40 digits) = 1.7e-34
+  N=96 it=3 max|F| (40 digits) = 1.16e-37
+N=96: psi(0) = -10.98848329505889361047111   psi(1) - psi(0)^2 = -6.76e-38   Chebyshev tail = 1.67e-11
+  N=128: |F_double - F_40digits| at the double-precision solution = 1.4e-12
+  N=128 it=0 max|F| (40 digits) = 2.1e-11
+  N=128 it=1 max|F| (40 digits) = 3.38e-23
+  N=128 it=2 max|F| (40 digits) = 1.05e-35
+N=128: psi(0) = -10.98848329505889833097627   psi(1) - psi(0)^2 = -2.94e-39   Chebyshev tail = 1.2e-15
+  N=160: |F_double - F_40digits| at the double-precision solution = 5.9e-12
+  N=160 it=0 max|F| (40 digits) = 2.11e-11
+  N=160 it=1 max|F| (40 digits) = 2.81e-23
+  N=160 it=2 max|F| (40 digits) = 9.06e-35
+N=160: psi(0) = -10.9884832950588983309497   psi(1) - psi(0)^2 = 2.01e-37   Chebyshev tail = 8.72e-20
+psi(0)[N=96] - psi(0)[N=64] = 6.74e-10
+psi(0)[N=128] - psi(0)[N=96] = -4.72e-15
+psi(0)[N=160] - psi(0)[N=128] = 2.66e-20

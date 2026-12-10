@@ -1,0 +1,12 @@
+/workspace/targets/projection-body-fixed-points/code_blind_B/r8_positive_lm.py:27: RuntimeWarning: overflow encountered in exp
+  p = np.exp(g)
+/workspace/targets/projection-body-fixed-points/code_blind_B/r8_positive_lm.py:28: RuntimeWarning: invalid value encountered in matmul
+  Wp, Up = ops.Wm @ p, ops.Um @ p
+/workspace/targets/projection-body-fixed-points/code_blind_B/r8_positive_lm.py:31: RuntimeWarning: invalid value encountered in multiply
+  J = Rev - (ops.Wm * p[None, :]) / Wp[:, None] - (ops.Um * p[None, :]) / Up[:, None]
+/workspace/targets/projection-body-fixed-points/code_blind_B/r8_positive_lm.py:31: RuntimeWarning: invalid value encountered in divide
+  J = Rev - (ops.Wm * p[None, :]) / Wp[:, None] - (ops.Um * p[None, :]) / Up[:, None]
+N=48 seed=14 deflate=0: 3000 starts, 3000 completed, converged to psi=1: 2957, nonconstant solutions: 0, failures: 43
+   failures: undeflated max|r| quantiles (min, 10%, 50%, 90%) = [0.469 0.49  3.712 9.436]; ||log psi|| median = 5.49
+   failures with max|r| < 1e-3: 0
+time 25.5s

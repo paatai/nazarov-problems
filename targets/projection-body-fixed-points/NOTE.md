@@ -110,3 +110,20 @@ openness block "P068-Q2 / P076-Q2" in `catalog/openness/D_convex.md` (STILL OPEN
 Conditional consequences: [conditional on Lemma S] the bodies of revolution solving (FP) are exactly the ellipsoids of revolution
 and the cylinders. [conditional on Lemma M] every non-strictly-convex (FP) solution in $\mathbb R^3$ whose generating measure
 has finitely many atoms is a linear image of a prism.
+
+## 7. Second-pass ledger (constructor B; VERIFIED by hostile audit B + blind reconstruction B, level 1; see `AUDIT.md`)
+
+| # | Claim | Tag | Novelty |
+|---|---|---|---|
+| S1 | $K=Z(\psi(v_3^2)\sigma)$: $\Pi K=2\pi^2K$ iff $\psi(1-s)=U(s)W(s)$ iff $sW(s)^2=\int_{1-s}^1\psi$ (shadow of every polar cap $=2\pi\times$ flux) — Thm 3.2, Prop. 3.3 | [proved, verified] | NEW AFAWCT (ingredients known in substance: Weil 1976, Mielke–Sulz 2026) |
+| S2 | Jensen: $\Pi K=\pi K$, $f$ continuous positive $\Rightarrow\log f\ge\frac1\pi\mathcal R\log f$, $\int\log f\le0$, equality only for the ball — Thm 2.3 | [proved, verified] | NEW AFAWCT |
+| S3 | $\psi\in L^p$, $p>2$ $\Rightarrow\psi\in C^\infty[0,1]$, $\psi>0$, $K\in C^\infty_+$ — Thm 4.1 | [proved, verified] | NEW AFAWCT |
+| S4 | $\|\psi\|_p\le M$ and $d_H(K,2\pi B)<\varepsilon(M)$ $\Rightarrow K=2\pi B$ (Ivaki 2018) — Cor. 4.2 (Banach–Mazur form: remark) | [proved, verified] | NEW AFAWCT |
+| S5 | monotone running mean (e.g. monotone $\psi$) $\Rightarrow$ ball — Thm 5.1, Cor. 5.2 (L¹ densities with the hostile's lemma) | [proved, verified] | NEW AFAWCT |
+| S6 | polynomial $\psi$ $\Rightarrow\psi\equiv1$; jet recursion $b_k=C_k/4^k$ — Thm 6.1, Prop. 6.2 | [proved, verified] | NEW AFAWCT |
+| S7 | type $(\mathcal C_n)$ (= [col_n]) impossible for every $n\ge2$ — Thm 9.1; Cor. 9.2 | [proved, verified] | NEW AFAWCT |
+| S8 | type $(\mathcal P_n)$ (= [np_n]), $n\ge3$: necessary area conditions — Prop. 9.3 | [proved, hostile + blind (necessary conditions)] | NEW AFAWCT |
+| S9 | sign-changing real-analytic solutions (ψ(0) = 5.0700347870293, −1.5250987175, −10.988483295, 28.580147893); no positive nonconstant solution found | [numerical] | NEW AFAWCT |
+| S* | reverse Jensen $\int_0^1\log\psi\,t^{-1/2}dt\ge0$ for positive smooth solutions (would give Lemma S for $L^p$ densities) | [open] | — |
+
+F4'' is now: type $(\mathcal P_n)$, $n\ge3$, open (type $(\mathcal C_n)$ excluded by S7). F5' (Lemma S) is open; reduced to S* (or monotonicity of the running mean).
