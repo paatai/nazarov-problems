@@ -1017,3 +1017,59 @@ The last two read \texttt{santalo\_3d.json} for comparison. The comments in \tex
 
 * `conical_check.py`, `conical_check.txt`: the mechanism of the grid bias for the cube and the octahedron (§3.3).
   It imports the routines of `polytope3d_check.py` from the same directory.
+
+---
+
+# Confirmation round (revision 2)
+
+Paper Auditor 1, 2026-12-10 (UTC). I made no repository writes and edited nothing except this report.
+
+## Verdict: PASS
+
+- **md5s.**
+  - `main.tex`: `c772e961d8d288908c33310c04043729`, 555 lines, identical to the file in commit `0412635e`.
+  - Working-tree `main.pdf`: `25138a5dc7c8086ff098149d0d4383c9`, 15 pages.
+
+  Both were confirmed at the start and at the end of this round.
+- **Exactly four changes.** Against the Revision 1 `main.tex` of commit `9d973297` (md5
+  `911fa3274be5d995b36e42207f362549`), exactly four lines differ (230, 451, 456 and 497). Each carries the announced
+  clarification and nothing else.
+
+| change | line | check |
+|---|---|---|
+| my O1 | 230 | My New text, verbatim. Correct: MM12 derive Theorem 8 "from (3)" through the equality case of its right half, which holds for double cones. |
+| my O2 = the other audit's C6.2 | 456 | My New text, verbatim. Correct: the last refinement changes the values by at most 6.2·10⁻⁵ in my computation and 1.46·10⁻⁴ in the other audit's. |
+| my O3 | 497 | My New text, verbatim. Correct except for its last clause; see O4 below. |
+| the other audit's C6.1 | 451 | Correct, per `ls_restart.txt`. Restart 1 ends at 7.549·10⁻³ after 600 evaluations, and restart 2 reaches residual 1.1·10⁻¹⁶ after 47. The single runs of 3000 and 6000 evaluations end at 5.936·10⁻³ and 5.418·10⁻³. |
+
+- **Build.** I built a copy of `main.tex` in a fresh `/tmp` directory with four typesetting passes, all ending
+  without error.
+  - The log has no warnings, no overfull or underfull boxes, and no undefined references.
+  - The text has no "??".
+  - The PDF has 15 pages and 25 fonts, all embedded.
+  - Its extracted text is identical to that of the working-tree `main.pdf`.
+  - The metadata, the author line and the acknowledgment ("This work was done with Grok Bot and Cursor agents.") are
+    unchanged.
+
+## Optional correction (not required)
+
+**O4. §7, line 497.** This is a slip in my own O3 text: "which are among the sampled directions" holds exactly only
+for one of the two scripts.
+
+- **`polytope3d_all.py`** adds all pairwise intersections of the vertex circles, which include every edge-plane
+  normal, shifted by 10⁻¹⁰. For this script, the script behind the §5.4 values, the clause is exact.
+- **`polytope3d_check.py`** samples the circles only at the parameters (k+½)·2π/M, so it does not hit these points.
+  Its samples come within 1.57·10⁻⁴ rad (N = 5·10⁴) to 1.57·10⁻⁵ rad (N = 8·10⁵) of them. That is why its values with
+  circles are still accurate to about 10⁻⁵: 0.8062225 and 0.7290133 at N = 8·10⁵, against 0.806220 and 0.729004.
+
+No value or mathematical statement depends on the clause. So, as with O2 in the previous round, I do not make it a
+required fix. The old text occurs exactly once, and the new text builds cleanly (15 pages, clean log).
+
+Old:
+```latex
+from the conical points described in \S\ref{sec:numsantalo}, which are among the sampled directions.
+```
+New:
+```latex
+from the conical points described in \S\ref{sec:numsantalo}, which \texttt{polytope3d\_all.py} samples exactly and the circle samples of \texttt{polytope3d\_check.py} approach to within $1.6\times10^{-4}$ radians.
+```
