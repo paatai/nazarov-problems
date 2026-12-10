@@ -383,3 +383,69 @@ Renaming the circle (for example ℓ_L) and the body (for example M) would help.
 | `rerun_compare.py`, `rerun_compare.txt` | Comparison of the rerun with the stored outputs: all 14 scripts reproduced. |
 
 I made no git writes and did not edit `main.tex`.
+
+---
+
+## Confirmation round (revision 1)
+
+- **Commit:** 5107f789.
+- **Source:** `main.tex` md5 `5551037452e18bcca0cd0db5039bd6e1`.
+- **PDF:** `main.pdf` md5 `f791835ed3fde7cadfbf6013cde389e3` (working tree), 15 pp. Both md5s were checked.
+- **Comparison:** against the audited version (8b1483d9, md5 `66084da6…`) with `git diff --word-diff`. All 12 hunks are accounted for below.
+- **Code:** `code/` is unchanged, so the earlier rerun still applies.
+
+### Verdict: PASS
+
+No fix remains.
+
+### My required fixes: all applied
+
+| Fix | Revision 1 | Status |
+|---|---|---|
+| F1, abstract | "where $Z$ is a nonzero zonoid whose generating measure charges no great circle, …" | ✓ verbatim |
+| F2a, Theorem A (𝒞ₙ) | "the other $n-1$ circles pass through one common atom" | ✓ verbatim |
+| F2b, proof of Theorem 4.4 | "on the circle $z_*^\perp=TL$ … Moreover $TL\in T\cL_c(\mu)=\cL_c(\nu)=\{z^\perp:z\in\cA(\mu)\}$ … so $z_*$ is an atom of $\mu$" | ✓ verbatim. I re-checked the argument, and Remark 4.5 (self-duality) still holds. |
+| F3, Proposition D | The sentence now follows `\end{propL}`: "Numerically $r(L)=\sqrt2$ (§6.3) \numerical; we cannot prove the upper bound $\sqrt2$." The statement itself contains only proved bounds. | ✓ verbatim |
+| F4, §5 | "$\max L^{*2}1\approx2.128>2$ \numerical" | ✓ (equivalent wording) |
+| F5, §1.3 | "in our numerical experiments only ellipsoids were found (§6.2) \numerical" | ✓ verbatim |
+| F6, §1.5 | "known or known in substance"; "Theorem 3.5 is known: it is Weil's theorem … Its matroid proof is known in substance: …" | ✓ verbatim |
+
+Three of my optional suggestions were applied correctly:
+- S5: Sch14 pp. 570–571, in both places;
+- S8: the §3 title and the §1.6 sentence;
+- S11: \numerical in Remark 3.8.
+
+### Audit 2's fixes: no new error
+
+**Lemma 2.1 (faces), new directional-derivative proof: verified completely.**
+- h_{F(K,u)} = h′_K(u;·) is the standard fact cited from [Sch14, §1.7].
+- For K = Z(μ), the difference quotient is (|⟨u,v⟩ + t⟨x,v⟩| − |⟨u,v⟩|)/t. It is bounded by |⟨x,v⟩| ≤ |x|, and μ is finite, so dominated convergence applies.
+- Its limit as t ↓ 0 is sgn⟨u,v⟩⟨x,v⟩ when ⟨u,v⟩ ≠ 0 and |⟨x,v⟩| when ⟨u,v⟩ = 0.
+- Hence h′(u;x) = ⟨x, x_u⟩ + h_{Z(μ|_{u^⊥})}(x), with the finite vector integral x_u as stated. Since support functions determine convex bodies, F(Z(μ),u) = x_u + Z(μ|_{u^⊥}).
+- The corollaries follow:
+  - Z(ρ) = {0} if and only if ρ = 0, which gives the strict-convexity criterion;
+  - a planar zonoid is at most a segment exactly when its generating measure is carried by one antipodal pair.
+- The proof works in every dimension d and no longer relies on approximation.
+
+**Ortega-Moreno–Schuster:** checked against arXiv:2104.11552.
+- Their Theorem 1 concerns C²₊-regular, translation-invariant, even, SO(n)-equivariant Φ_i of degree 2 ≤ i ≤ n−1. Solutions of Φ_i²K = αK that are C²-close to the ball are Euclidean balls.
+- Their §1 states: "The case i = n − 1 is not covered due to affine contravariance of Π".
+- The new §1.2 wording ("with balls in place of ellipsoids … do not cover Π itself") and the change in §7 ("[SZ17, Iva18]; for other Minkowski valuations see [OMS21]") are therefore accurate.
+
+**Other fixes:**
+- **Weil bodies:** "products whose factors are segments and centrally symmetric planar convex bodies" matches Sar15 §1 ("cartesian products of symmetric convex bodies of dimension 1 or 2"). Ball factors are correctly excluded.
+- **Basterfield–Kelly:** "for incidence spaces" matches the BK68 abstract ("d-dimensional incidence space").
+- **Gardner 2006:** removed only from the novelty-search list in §1.5. It is still cited in three places and still in the bibliography, so there is no dangling reference.
+- **2.128:** labelled, as in F4.
+- **§8:** the stated `test_rev.txt` timing exception matches my rerun (`code_audit1/rerun_compare.txt`).
+
+### Build and formalities: pass
+
+- **Build:** rebuilt in `/tmp/pbfp-audit1-r1` with 4 pdflatex passes.
+  - There are no warnings, no undefined references and no overfull boxes; the output has 15 pages.
+  - The `pdftotext` output is identical to that of the stored `main.pdf`.
+- **Author:** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`. pdfauthor is "Curated by Paata Ivanisvili" (`pdfinfo`) ✓.
+- **Acknowledgment:** exactly "This work was done with Grok Bot and Cursor agents." ✓
+- **Company names:** no company or product names appear elsewhere; "an AI assistant" and "an AI assistant" occur only on line 578 ✓.
+
+I made no git writes and did not edit `main.tex`.
