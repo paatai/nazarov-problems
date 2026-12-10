@@ -1,0 +1,57 @@
+/workspace/paper/bm-energy-real-variable/code_audit2/a2_energy_L.py:29: IntegrationWarning: The maximum number of subdivisions (200) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  tot += quad(f, s0, s1, limit=200)[0]
+/workspace/paper/bm-energy-real-variable/code_audit2/a2_energy_L.py:29: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  tot += quad(f, s0, s1, limit=200)[0]
+/workspace/paper/bm-energy-real-variable/code_audit2/a2_energy_L.py:70: RuntimeWarning: invalid value encountered in divide
+  g = psi(x, L) / (6.0 + x)
+(a) E(psi_L): exact (Si formula), FFT, bound 2 pi^2/L, ratio exact/bound
+  L=  1.0  exact=8.826895  fft=8.785708  bound=19.739209  ratio=0.4472
+  L=  2.0  exact=6.204115  fft=6.184861  bound=9.869604  ratio=0.6286
+  L=  4.0  exact=3.901318  fft=3.895115  bound=4.934802  ratio=0.7906
+  L=  8.0  exact=2.204535  fft=2.202933  bound=2.467401  ratio=0.8935
+  L= 16.0  exact=1.167963  fft=1.473507  bound=1.233701  ratio=0.9467
+(b) E(k_j) by FFT: E(k_j) = (H_j/l_j)^2 E(psi_j(u)/(6+u));  j^2 E(k_j)
+  j=  4  E(k_j)=9.86541e-01  j^2 E(k_j)=15.7847  (main-term bound 6.3165e+00)
+  j=  5  E(k_j)=7.10116e-01  j^2 E(k_j)=17.7529  (main-term bound 4.0426e+00)
+  j=  6  E(k_j)=5.39255e-01  j^2 E(k_j)=19.4132  (main-term bound 2.8074e+00)
+  j=  8  E(k_j)=3.44557e-01  j^2 E(k_j)=22.0516  (main-term bound 1.5791e+00)
+  j= 10  E(k_j)=2.40353e-01  j^2 E(k_j)=24.0353  (main-term bound 1.0106e+00)
+  j= 15  E(k_j)=1.21160e-01  j^2 E(k_j)=27.2609  (main-term bound 4.4918e-01)
+  j= 20  E(k_j)=7.27987e-02  j^2 E(k_j)=29.1195  (main-term bound 2.5266e-01)
+  j= 25  E(k_j)=4.84660e-02  j^2 E(k_j)=30.2912  (main-term bound 1.6170e-01)
+  j= 30  E(k_j)=3.45399e-02  j^2 E(k_j)=31.0860  (main-term bound 1.1229e-01)
+  j= 35  E(k_j)=2.58421e-02  j^2 E(k_j)=31.6566  (main-term bound 8.2502e-02)
+  j= 40  E(k_j)=2.00549e-02  j^2 E(k_j)=32.0878  (main-term bound 6.3165e-02)
+  sum_{j=4}^{40} E(k_j) = 5.5118; tail beyond 40 ~ c/40 with c=j^2E(k_j)~32.09: 0.8022
+(c) L(Omega) = int Omega dP
+  j=  4  int spike_j dP = 2.26328e-02   j^1.5 * that = 0.1811   partial sum = 0.02263
+  j=  5  int spike_j dP = 1.82811e-02   j^1.5 * that = 0.2044   partial sum = 0.04091
+  j= 10  int spike_j dP = 8.29717e-03   j^1.5 * that = 0.2624   partial sum = 0.09751
+  j= 20  int spike_j dP = 3.17187e-03   j^1.5 * that = 0.2837   partial sum = 0.14602
+  j= 50  int spike_j dP = 8.07488e-04   j^1.5 * that = 0.2855   partial sum = 0.19172
+  j=100  int spike_j dP = 2.85486e-04   j^1.5 * that = 0.2855   partial sum = 0.21511
+  j=200  int spike_j dP = 1.00934e-04   j^1.5 * that = 0.2855   partial sum = 0.23174
+(d) supports, flat tops
+  j=4: support (20, 28), flat-top half-width a_j = 1.4715
+  j=5: support (40, 56), flat-top half-width a_j = 2.2920
+  j=6: support (80, 112), flat-top half-width a_j = 3.5701
+  j=7: support (160, 224), flat-top half-width a_j = 5.5608
+  j=8: support (320, 448), flat-top half-width a_j = 8.6615
+  j=10: a_j = l_j e^(-j/4) = 2.1014e+01
+  j=20: a_j = l_j e^(-j/4) = 1.7663e+03
+  j=30: a_j = l_j e^(-j/4) = 1.4847e+05
+  j=40: a_j = l_j e^(-j/4) = 1.2479e+07
+  j=60: a_j = l_j e^(-j/4) = 8.8170e+10
+  disjoint: x_j + l_j = 1.75*2^j < x_{j+1} - l_{j+1} = 2.5*2^j for all j: True
+(e) sum_{j=4}^{J} H_j^2 4^{-j} = sum 1/j :
+  J=10: 1.0956
+  J=100: 3.3540
+  J=1000: 5.6521
+  J=1000000: 12.5594

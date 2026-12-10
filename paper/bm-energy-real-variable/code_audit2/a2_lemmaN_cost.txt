@@ -1,0 +1,29 @@
+(1) Lemma N on random signed Poisson sums (200 trials, x-grid step 1e-3, y in [1e-4, 20]):
+    max over trials/grid of (Om1 - P_y*Om1)/(C_1 y) = 0.999962   (must be <= 1)
+    at y = 1e-4 the per-trial max ratio lies in [0.998146, 0.999962]   (-> 1 expected: sharp)
+(2) Flat tops under P_eps: first j with P_eps*Om >= H_j/2 on [x_j-a_j/2, x_j+a_j/2]; first j with a_j >= 2 eps
+    eps=     0.5: first j (numerical lower bound) = 4,  first j with a_j>=2eps = 4
+    eps=     1.0: first j (numerical lower bound) = 4,  first j with a_j>=2eps = 5
+    eps=    10.0: first j (numerical lower bound) = 9,  first j with a_j>=2eps = 10
+    eps=   100.0: first j (numerical lower bound) = 14,  first j with a_j>=2eps = 16
+    eps=  1000.0: first j (numerical lower bound) = 20,  first j with a_j>=2eps = 21
+    eps= 10000.0: first j (numerical lower bound) = 25,  first j with a_j>=2eps = 26
+(3) cost bound int_{|t-x*|<=R} W dt >= pi H^2/(8 C_1) on single bumps (C_1 enlarged to >= 148||W||_{L1(P)}):
+    j= 6 H=    26.128 d/R= 0.01 C1=     163.3  near=     13.05  bound=     1.642  ratio=   7.949
+    j= 6 H=    26.128 d/R= 0.10 C1=     16.33  near=       123  bound=     16.42  ratio=   7.492
+    j= 6 H=    26.128 d/R= 0.30 C1=     11.64  near=     320.9  bound=     23.03  ratio=  13.932
+    j= 6 H=    10.000 d/R= 0.01 C1=      62.5  near=     4.995  bound=    0.6283  ratio=   7.949
+    j= 6 H=    10.000 d/R= 0.10 C1=      6.25  near=     47.08  bound=     6.283  ratio=   7.492
+    j= 6 H=    10.000 d/R= 0.30 C1=     4.455  near=     122.8  bound=     8.815  ratio=  13.932
+    j=10 H=   323.817 d/R= 0.01 C1=     126.5  near=      2588  bound=     325.5  ratio=   7.949
+    j=10 H=   323.817 d/R= 0.10 C1=     13.83  near= 2.439e+04  bound=      2978  ratio=   8.191
+    j=10 H=   323.817 d/R= 0.30 C1=     121.1  near= 6.363e+04  bound=     340.1  ratio= 187.079
+    j=10 H=    10.000 d/R= 0.01 C1=     3.906  near=     79.91  bound=     10.05  ratio=   7.949
+    j=10 H=    10.000 d/R= 0.10 C1=     0.427  near=     753.2  bound=     91.96  ratio=   8.191
+    j=10 H=    10.000 d/R= 0.30 C1=     3.739  near=      1965  bound=      10.5  ratio= 187.079
+    j=20 H=234468.722 d/R= 0.01 C1=      8044  near= 1.919e+09  bound= 2.684e+06  ratio= 714.870
+    j=20 H=234468.722 d/R= 0.10 C1= 8.041e+05  near= 1.808e+10  bound= 2.685e+04  ratio=673612.332
+    j=20 H=234468.722 d/R= 0.30 C1= 7.221e+06  near= 4.718e+10  bound=      2990  ratio=15781393.731
+    j=20 H=    10.000 d/R= 0.01 C1=    0.3431  near= 8.183e+04  bound=     114.5  ratio= 714.870
+    j=20 H=    10.000 d/R= 0.10 C1=      34.3  near= 7.713e+05  bound=     1.145  ratio=673612.332
+    j=20 H=    10.000 d/R= 0.30 C1=       308  near= 2.012e+06  bound=    0.1275  ratio=15781393.731

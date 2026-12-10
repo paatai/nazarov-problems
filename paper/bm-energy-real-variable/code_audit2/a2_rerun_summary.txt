@@ -1,0 +1,9 @@
+work directory: /tmp/bm-energy-audit2-jFaN7J
+python 3.12.3 | numpy 2.5.5 | scipy 1.18.1
+check_energy_logspike.py: exit 0; wall 1.352s; md5 84a1296e685d5fab7bfdffb3ec1eabcb; (no stored original); IDENTICAL to rerun_check_energy_logspike.txt
+check_lemmaN.py: exit 0; wall 1.382s; md5 196cf8f231d066b06fce8e4c49685584; (no stored original); IDENTICAL to rerun_check_lemmaN.txt
+energy_logspike.py: exit 0; wall 0.454s; md5 f4b800b589dc9e578a7c8365e315e60f; IDENTICAL to stored energy_logspike.txt; IDENTICAL to rerun_energy_logspike.txt
+lemmaN_check.py: exit 0; wall 3.939s; md5 96a35ee0c0e4ddc265480c5671ec8dee; IDENTICAL to stored lemmaN_check.txt; IDENTICAL to rerun_lemmaN_check.txt
+shadow_check.py: exit 0; wall 36.078s; md5 fd0ab0d0a7cc1aa015b615db410eedd5; IDENTICAL to stored shadow_check.txt; IDENTICAL to rerun_shadow_check.txt
+check_lemmaH_example.py: exit 0; wall 0.302s; md5 48286c7a429ac17701d66213ce644924; IDENTICAL to stored check_lemmaH_example.txt; IDENTICAL to rerun_check_lemmaH_example.txt
+done
