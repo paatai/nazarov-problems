@@ -20,3 +20,13 @@ hence (a), (b), (c) in the doubly distributional case.
 - Hostile audit A (bc-0be89a39…) → `audit_hostile_A.md` (code in `code_hostile_A/`).
 - Blind reconstruction A, level 1 (`blind_statements_A.md`: R1 Theorem M, R2 sharpness and lower bounds, R3 trivial case and H² characterization,
   R4 finitely many centres, R5 (LOC′), R6 Ingham obstruction; bc-c89d15ca…) → `blind_reconstruction_A.md` (code in `code_blind_A/`).
+
+## Blind reconstruction A (bc-c89d15ca…, `blind_reconstruction_A.md`), finished 2026-12-09 19:14 PT — recorded by the coordinator
+R1 (**Theorem M**) **proved with exactly the sharp constant b₂(p)**, in the pointwise and L¹-tail forms and with the roles of f and f̂ exchanged (Poisson–Jensen on
+a sector next to ℝ₋ mapped to a half-disc; the pulled-back harmonic-measure weight is non-increasing beyond a fixed point since p′ > 1, and a rearrangement lemma
+gives the same leading log R term as a pointwise bound; spreading the exceptional sets far out only strengthens the bound; Gaussian at the threshold: equality
+to ~10⁻¹⁴). R2 proved, (i) even AT the threshold B^(1/p)B′^(1/p′) ≤ b₂(p) (so neither the constant nor the strict inequality can be improved); R3 (i), (ii) proved;
+R4 proved (constant BK^(−p) − δ). **R5 needs an extra hypothesis**: f₁, f₂ vanish on (0,∞) and f₂ ∈ L² (as written, the trivial split f₁ = −fχ_(0,∞), f₂ = f makes it
+equivalent to the open form (b)); with it, proved. **R6 false as written** (no c depending only on L|J|: q ≡ 1, |J| → 0); **proved with c = (1/L)cot(π/(2L|J|))**
+(= |J| × a function of L|J|), so the "in particular" clause holds; L|J| > 1 cannot be dropped (Runge). Independence: five status-table lines of NOTE.md beyond §3
+were seen after all proofs were finished (disclosed). Awaiting hostile A.

@@ -558,6 +558,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
     on ℝ_−, |f̂| majorized in distribution by e^(−B′t^(p′)) on ℝ_−, B^(1/p)B′^(1/p′) > b₂(p) ⟹ f ≡ 0; Gaussian critical; roles exchangeable; proof: Jensen in a
     half-disc pulled back to the sector of opening π/p′ + layer-cake); C > 2π and K(p) ≥ b₂(p) necessary; degenerate cases; single-scale quantitative AB−;
     localized/finitely-many-centres versions; missing lemma (LOC). AUDIT.md + blind_statements_A.md written; hostile A (bc-0be89a39…) and blind A (bc-c89d15ca…) launched.
+    Blind A done (19:14 PT): Theorem M proved with exactly b₂(p) (sharp, also at the threshold); R2–R4 proved; R5 (= Prop. 4.2) needs f₁, f₂ supported in ℝ₋;
+    R6 (Ingham obstruction) false as written, true with c = (1/L)cot(π/(2L|J|)). Awaiting hostile A.
 
 ## Twenty-second wave: second passes (launched 2026-12-08 11:58 PT; ~3 h; ranked list `targets/SECOND_PASS_CANDIDATES.md`, all STILL OPEN)
 - mini-observations / N146: the |E|^{c+ε} sublevel bound of Borichev–Nazarov–Sodin via equal-mass atomisation + BNS comparison lemma;
