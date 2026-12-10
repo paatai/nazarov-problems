@@ -5195,9 +5195,23 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'claimed, audit pending — no new admissible n found; finite impossibility results for grid-aligned pieces (certified SAT proofs): side 7 into 7, 14, 21 or 42 tile-made pieces, side 11 into 11 cell-made pieces; no heptiamond tiles a triangle of side ≤ 42; the question (e.g. n = 7) remains open; target paused'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): no new admissible n; in the unit triangular grid the triangle of side 7 cannot be cut into 7, 14 or 42 congruent tile-made pieces (unions of the six barycentric 30-60-90 triangles of each cell, moved by grid symmetries; 21 pieces checked by one verification pass) or into 7 congruent cell-made pieces, and the triangle of side 11 cannot be cut into 11 congruent cell-made pieces (certified SAT proofs, encodings verified); no grid-aligned heptiamond tiling of a triangle of side ≤ 42 exists, and 22 of the 24 heptiamonds tile no equilateral triangle; the question (e.g. n = 7) remains open; public unrefereed straight-heptiamond tilings give 7j² in S for j ≥ 36 (the side-7 and side-11 results are new as far as we can tell)'
   openness_file: catalog/openness/W001_unsolved_page.md
   target: triangle-dissection
+  progress: partial
+  result: partial
+  short_title: Triangle into n congruent pieces - certified impossibility for grid-aligned pieces at sides 7 and 11
+  keywords:
+  - equilateral triangle dissection
+  - congruent pieces
+  - SAT solver
+  - DRAT certificates
+  - triangular grid
+  - polyiamond tilings
+  - heptiamond
+  - computer-assisted proof
+  recorded: 2026-12-10 04:30 PT
+  recorded_commit: d22ded5
 - id: N231
   slug: almost-periodicity-at-the-centre-from-almost-per
   title: Almost periodicity at the centre from almost periodicity on the circle

@@ -1775,6 +1775,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - Audits: triangle-dissection (N230) hostile A (bc-0a988a7c…) and blind A (bc-55d838c8…; blind_statements_A.md R1–R6); AUDIT.md created.
   Hostile A done (04:24 PT): VALID WITH FIXES; all six DRAT certificates re-certified; literature: public unrefereed straight-heptiamond tilings (Sirgedas 2021,
   Cain Nov. 2026) give 7j² ∈ S for j ≥ 36 → NOTE.md and the N230 sheet corrected. Awaiting blind A.
+  Blind A done (04:26 PT): R1, R3–R6 proved, R2 for n = 7, 42, 14 (n = 21: 14 of 15 cases). **VERIFIED → N230 PARTIAL (modest)** (04:30 PT); AUDIT verdict,
+  NOTE, YAML (progress/result/short_title/keywords/recorded), sheet, README updated; paper writer launched.
 - Tier B launched (03:58 PT; load ~5 from the N230 SAT audits): bilipschitz-factorization (N082) B (bc-fd351d18…; local scale factor λ_δ ≥ c₀ ⟹ prob:lip
   negative); uncentered-maximal-dimension (N029) C (bc-4ea3629e…; dimension-free covering constant or a growing lower bound); dilation-transport (N105) C
   (bc-41d52793…; Prop. K2 without monotonicity (b)). The last constructor should start by ~18:00 PT on Dec 10.

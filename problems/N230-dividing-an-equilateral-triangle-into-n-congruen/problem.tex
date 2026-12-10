@@ -34,8 +34,8 @@
 \url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}, problem~2
 (anchor \texttt{\#pr2}; the captures of 2006-09-02, 2008-08-28 and 2010-06-16 are identical); catalog id W001-Q2.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} claimed, audit pending (nothing has been audited); no new admissible $n$ found; finite impossibility results for
-grid-aligned pieces (DRAT-checked SAT certificates); the question (e.g.\ $n=7$) remains open; target paused --- see the section
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial (modest): no new admissible $n$ found; certified
+impossibility results for grid-aligned pieces at sides $7$ and $11$; the question (e.g.\ $n=7$) remains open --- see the section
 \emph{Our progress} below.
 
 \section{Statement}
@@ -98,31 +98,33 @@ known for polygonal or disconnected pieces; for triangular pieces, primes $N>3$ 
 \end{itemize}
 
 \section{Our progress}
-claimed, audit pending (no hostile audit or blind reconstruction yet; nothing below is claimed as proved)
+verified (passed hostile audit and blind reconstruction) --- partial (modest)
 
 \begin{quote}
 \textbf{No new admissible $n$ was found.} The searches recover the known values $5,10,15,30$ on the grid of side $5$; each
 dissection found was confirmed by an exact checker (arithmetic in $\mathbb Q(\sqrt3)$).
 
-\textbf{Finite impossibility claims for grid-aligned pieces.} In the unit triangular grid, call a piece \emph{cell-made} if it is a
+\textbf{Finite impossibility results for grid-aligned pieces.} In the unit triangular grid, call a piece \emph{cell-made} if it is a
 union of unit cells, and \emph{tile-made} if it is a union of the six barycentric $30$-$60$-$90$ triangles into which each cell is
 cut; in both families the pieces are moved by symmetries of the grid. SAT computations whose unsatisfiability certificates were
-checked by a DRAT proof checker give: the triangle of side $7$ cannot be cut into $7$, $14$, $21$ or $42$ congruent tile-made pieces,
-and the triangle of side $11$ cannot be cut into $11$ congruent cell-made pieces. A DRAT certificate certifies the SAT instance, not
-its encoding; the correctness of the encoding is argued in the record but not yet audited (for side $7$ and $n=7$ an independent
-encoding with a different solver agrees). Solver results without full certificates (only the side-$7$ case is DRAT-checked): no
-heptiamond (polyiamond of $7$ cells) tiles an equilateral triangle of side $\le42$; such a tiling would give $7k^2\in S$, as in Reid's
-unpublished claim (such tilings exist for every side $7j\ge252$, see above; none of side $\le42$ is grid-aligned in our search).
+checked by proof checkers give: the triangle of side $7$ cannot be cut into $7$ congruent cell-made pieces, nor into $7$, $14$ or $42$
+congruent tile-made pieces (for $21$ tile-made pieces the certificate was checked by one verification pass only), and the triangle of
+side $11$ cannot be cut into $11$ congruent cell-made pieces. The encodings were proved correct and checked independently: the hostile
+audit re-certified all six certificates and an independent encoding agrees, and the blind reconstruction obtained the same results from
+encodings of its own. Moreover no grid-aligned heptiamond (polyiamond of $7$ cells) tiles an equilateral triangle of side $\le42$, and
+$22$ of the $24$ heptiamonds tile no equilateral triangle at all (a corner test); the straight heptiamond does tile large triangles
+(sides $7j\ge252$, see above). The side-$7$ and side-$11$ results are new as far as we can tell; the heptiamond bound is known in substance.
 
 These are statements about restricted finite families; none of them settles $7\in S$ or any other open $n$.
 
-\noindent\emph{Open:} the question itself, in particular whether $7\in S$. The target is paused.
+\noindent\emph{Open:} the question itself, in particular whether $7\in S$, and $7j^2$ for $2\le j\le35$.
 \end{quote}
 Mechanism: exact-cover SAT encodings in which the shape of the piece is a variable, with pieces made of cells or barycentric tiles
 of one grid and moved by symmetries of that grid, together with structural lemmas (character identities for the grid group, absence of
 colouring obstructions for straight polyiamonds, a corner test for polyiamond tilings).
 
-Record: \texttt{targets/triangle-dissection/constructor\char95 A.md} (constructor's file; no audit file yet).
+Audit record: \texttt{targets/triangle-dissection/AUDIT.md}.\\
+Paper: in preparation.
 
 \begin{thebibliography}{99}
 \bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of

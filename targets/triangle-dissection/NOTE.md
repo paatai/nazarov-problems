@@ -1,3 +1,5 @@
+STATUS (2026-12-10 04:30 PT): VERIFIED (hostile A + blind A) → N230 PARTIAL (modest): no new admissible n; certified impossibility for grid-aligned pieces (side 7: n = 7 cell-made, n = 7, 14, 42 tile-made, n = 21 one pass; side 11: n = 11 cell-made); no grid-aligned heptiamond tiling of side ≤ 42. See AUDIT.md.
+
 # NOTE — W001-Q2 / N230: dividing an equilateral triangle into n congruent (possibly disconnected) polygons
 
 Locked note (note-writer pass, 2026-12-06). Other roles: read this first. Constructor A's work is in `constructor_A.md`

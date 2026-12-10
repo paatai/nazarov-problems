@@ -1,0 +1,28 @@
+{"cnf": "unit_5_5.cnf", "md5": "7d0fd1c7a9a8665e97c47c9bd255d254", "solve_time_s": 0.04, "solver_exit": 20, "result": "UNSAT", "proof_bytes": 165470, "check_time_s": 0.09, "drat_trim": "VERIFIED", "drat_trim_tail": ["s VERIFIED"]}
+{"cnf": "bary_5_5.cnf", "md5": "9366672be93368df9c3b41da40fc117e", "solve_time_s": 7.15, "solver_exit": 10, "result": "SAT", "proof_bytes": 14335850, "note": "witness printed without --modelalllits (partial); superseded by rerun"}
+{"cnf": "unit_7_7.cnf", "md5": "6a3fb8b7b03007d8263b45ec2e6d247c", "solve_time_s": 1.28, "solver_exit": 20, "result": "UNSAT", "proof_bytes": 4970765, "check_time_s": 1.88, "drat_trim": "VERIFIED", "drat_trim_tail": ["s VERIFIED"]}
+{"cnf": "bary_7_42.cnf", "md5": "e4ab32080b4d62d2262d19d93543e18e", "solve_time_s": 301.12, "solver_exit": -15, "result": "UNKNOWN (timeout 1200s)", "proof_bytes": 208830974, "note": "killed manually at ~300 s (superseded by anchored encoding), not a timeout"}
+{"cnf": "bary_7_7.cnf", "md5": "b7a75c5f8e8cac7a5a7d14f429fc3c58", "solve_time_s": 332.21, "solver_exit": -15, "result": "UNKNOWN (timeout 1200s)", "proof_bytes": 466759680}
+{"cnf": "v2_bary_5_5.cnf", "md5": "ed2468d80387196f2f671fa3ce180183", "solve_time_s": 21.32, "solver_exit": 10, "result": "SAT", "proof_bytes": 14600170, "note": "witness printed without --modelalllits (partial); superseded by rerun"}
+{"cnf": "v2_bary_5_10.cnf", "md5": "0dd8a3b66561bcd41092176105b605c5", "solve_time_s": 1.96, "solver_exit": 10, "result": "SAT", "proof_bytes": 3620473, "note": "witness printed without --modelalllits (partial); superseded by rerun"}
+{"cnf": "v2_bary_5_15.cnf", "md5": "bbdaeff28f7627865e83358073fcb9e1", "solve_time_s": 10.3, "solver_exit": 10, "result": "SAT", "proof_bytes": 6382555, "note": "witness printed without --modelalllits (partial); superseded by rerun"}
+{"cnf": "v2_bary_5_30.cnf", "md5": "8e1b768d6ddeebd5af4dac0a38e2d0c3", "solve_time_s": 0.32, "solver_exit": 10, "result": "SAT", "proof_bytes": 1024203, "note": "witness printed without --modelalllits (partial); superseded by rerun"}
+{"cnf": "v2_unit_5_5.cnf", "md5": "781acbd41929d9df190a16c0d08720dd", "solve_time_s": 0.03, "solver_exit": 20, "result": "UNSAT", "proof_bytes": 56468, "check_time_s": 0.07, "drat_trim": "VERIFIED", "drat_trim_tail": ["s VERIFIED"]}
+{"cnf": "v2_unit_7_7.cnf", "md5": "8c0d334b34df70454381fabb3ea62ed5", "solve_time_s": 2.44, "solver_exit": 20, "result": "UNSAT", "proof_bytes": 4077134, "check_time_s": 1.44, "drat_trim": "VERIFIED", "drat_trim_tail": ["s VERIFIED"]}
+{"cnf": "v2_bary_5_5.cnf", "md5": "ed2468d80387196f2f671fa3ce180183", "solve_time_s": 18.02, "solver_exit": 10, "result": "SAT", "model_violated_clauses": 0}
+{"cnf": "v2_bary_5_10.cnf", "md5": "0dd8a3b66561bcd41092176105b605c5", "solve_time_s": 1.49, "solver_exit": 10, "result": "SAT", "model_violated_clauses": 0}
+{"cnf": "v2_bary_5_15.cnf", "md5": "bbdaeff28f7627865e83358073fcb9e1", "solve_time_s": 7.06, "solver_exit": 10, "result": "SAT", "model_violated_clauses": 0}
+{"cnf": "v2_bary_5_30.cnf", "md5": "8e1b768d6ddeebd5af4dac0a38e2d0c3", "solve_time_s": 0.3, "solver_exit": 10, "result": "SAT", "model_violated_clauses": 0}
+{"cnf": "v2_bary_7_42.cnf", "md5": "1577b175a0777f8c3b9901b0a5f4bc94", "solve_time_s": 533.7, "solver_exit": -15, "result": "UNKNOWN (timeout 1200s)", "proof_bytes": 199159808, "note": "killed manually (machine overloaded; core given to v3_bary_7_7), not a timeout"}
+{"cnf": "v3_bary_5_5.cnf", "md5": "a1e34bb1e65d9266cb1595165a409d98", "solve_time_s": 16.79, "solver_exit": 10, "result": "SAT", "model_violated_clauses": 0}
+{"cnf": "v3_bary_5_10.cnf", "md5": "2a199900f47a140eebf2b13848e37598", "solve_time_s": 14.38, "solver_exit": 10, "result": "SAT", "model_violated_clauses": 0}
+{"cnf": "v3_bary_5_15.cnf", "md5": "214c295b97b537aa918fa0ed1e5c39d8", "solve_time_s": 3.58, "solver_exit": 10, "result": "SAT", "model_violated_clauses": 0}
+{"cnf": "v3_bary_5_30.cnf", "md5": "119a6ea24d0153aba3759495ec1216d6", "solve_time_s": 1.1, "solver_exit": 10, "result": "SAT", "model_violated_clauses": 0}
+{"cnf": "v3_unit_5_5.cnf", "md5": "d0244e6999843aea79e0df56d8732ea0", "solve_time_s": 0.1, "solver_exit": 20, "result": "UNSAT", "proof_bytes": 139735, "check_time_s": 0.11, "drat_trim": "VERIFIED", "drat_trim_tail": ["s VERIFIED"]}
+{"cnf": "v3_bary_7_7.cnf", "md5": "86a4ffcfac8f7a927b002dec109a7b86", "solve_time_s": 272.18, "solver_exit": -15, "result": "UNKNOWN (timeout 1200s)", "proof_bytes": 198406144, "note": "killed manually (replaced by the case split of v3), not a timeout"}
+{"cnf": "v2_bary_7_7.cnf", "md5": "8f137f210d9c9ce17bba44e0cc03637c", "solve_time_s": 838.02, "solver_exit": -15, "result": "UNKNOWN (timeout 1200s)", "proof_bytes": 829640704, "note": "killed manually (replaced by the case split of v3), not a timeout"}
+{"cnf": "v3b_bary_5_5.cnf", "md5": "147df1ecc07b251d13e1ed426eb419c1", "solve_time_s": 0.21, "solver_exit": 10, "result": "SAT", "model_violated_clauses": 0}
+{"cnf": "v3b_bary_5_10.cnf", "md5": "f330d44fca9312fd251114ee9ae618de", "solve_time_s": 5.04, "solver_exit": 10, "result": "SAT", "model_violated_clauses": 0}
+{"cnf": "v3b_bary_5_15.cnf", "md5": "233d8b635bc37f6f738c8946c371ae40", "solve_time_s": 4.2, "solver_exit": 10, "result": "SAT", "model_violated_clauses": 0}
+{"cnf": "v3b_bary_5_30.cnf", "md5": "375893c6bd74a351e4f8cbcdaeb359f7", "solve_time_s": 1.6, "solver_exit": 10, "result": "SAT", "model_violated_clauses": 0}
+{"cnf": "v3b_unit_5_5.cnf", "md5": "b1c882b399c96657ee054cb66ade408f", "solve_time_s": 0.03, "solver_exit": 20, "result": "UNSAT", "proof_bytes": 69107, "check_time_s": 0.07, "drat_trim": "VERIFIED", "drat_trim_tail": ["s VERIFIED"]}
