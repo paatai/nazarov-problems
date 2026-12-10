@@ -826,6 +826,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   new §6 zonoids of revolution (scalar equation, regularity, near-ball, monotone, polynomial, jets, Jensen = Thm G), corrected numerics + S₄; ‡ items (β > 0 in Prop. 4.13,
   BM completion Rem. 6.14, S₄ integrals) and locators flagged. Source + STATUS + code committed (PDF held back); two v2 paper audits launched:
   auditor 1 bc-50f57b64…, auditor 2 bc-c686032a… (AUDIT_paper_1_v2.md / AUDIT_paper_2_v2.md).
+  Paper v2 audit 1 (20:47 PT): PASS WITH FIXES (10: Rem. 6.5(c) gap — convexity argument makes it unconditional; Rem. 6.5(b)/line 198 labels; 'of revolution' after
+  Thm 6.17; Jacobian eigenvalue signs (−1)^k and condition number; Table 1 errors; rounding 0.4686/0.4389; S₃ digits; §9 rerun differences; Blaschke for d = 3;
+  neutral wording for 2026 preprints). All five ‡ items correct; own solver reproduces S₁–S₄. Coordinator's provisional rulings: F1 convexity argument (‡);
+  F5 variant B (neutral wording); F4 drop the condition number; F9, F10 applied; STATUS updated with the fixes. Awaiting audit 2.
   remainders; endpoint-layer splitting, weighted bounds on (I − X*X)^(−1/2), endpoint-vanishing weights).
   Hostile B (20:50 PT): nothing fatal; Theorem B1 VALID WITH FIXES (S1: δ = 0.625 breaks (3.1) for n ≥ 4565 → δ = 0.62; corrected bounds give
   C < 3.3048); Lemmas 3.1–3.3, Prop B2 VALID; numerics corrected (switched bases 1.69 on I, C ≈ 1.50; S2: two-cluster GS for D ≥ 3n is 1.354 at
