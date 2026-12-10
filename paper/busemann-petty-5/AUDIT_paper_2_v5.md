@@ -198,3 +198,31 @@ The title is accurate and not overstated. "Faces of solutions" refers to Theorem
 - `rerun_v5.sh`: reruns the five stored outputs on one thread and compares them.
 - `trace_v5.py`: computes the edge counts and per-p maxima in `check_E.py`, and the number of polygons kept by `r4_checks.py`.
 - `check_fixes_v5.py`: checks that each Old string occurs exactly once and that the patched copy builds cleanly with four passes.
+
+## Confirmation of revision 1
+
+**Result: PASS.** Revision 1 is commit `d668d8d3`: `main.tex` md5 `2b7a62ef2be6506523cec196be4fc349`, and the working-tree `main.pdf` md5 `5e6820a74f7eb5ae6940fd307481d693`, 45 pages. Both md5s are confirmed. The new script `code_audit2_v5/confirm_rev1.py` checks (a), (c) and (d) below and prints "ALL CHECKS PASSED".
+
+- **(a) My fixes are in place.** I took the audited source (commit `7bdacedb`) and applied exactly the seven listed replacements: my R1–R4, word for word as in this report, and R1–R3 of audit 1. The result equals the current `main.tex` byte for byte. Each Old string occurs once in the audited source, and each New string occurs once in `main.tex`.
+
+- **(b) The other auditor's changes are correct against the sources.**
+  - *Proof of Lemma 8.3.* The paper's proof follows the blind reconstruction's proof of R4(b) (`blind_reconstruction_E.md`, "Theorem R4(b)") step for step:
+    - δ < π/8;
+    - r₀ from upper semicontinuity, which is Lemma 8.1(a);
+    - r ≤ min(r₀, δ), with the bounds ρ_max tan 2δ and ρ_max tan δ;
+    - β ≥ ψ₀ from the blind's Lemma 1.3, which is Lemma 8.1(b).
+
+    The only difference is that Lemma 8.2(b) replaces the blind's exact formula (its Lemma 1.2) combined with its mean value inequality for right derivatives (its Lemma 1.4). The write-up's proof (`constructor_E.md`, Lemma G2 and its "Consequence") is different: it uses closedness and (Mon), and gives the bound ρ_max tan(β⁽²⁾(r) + r). So the new credit sentence is accurate.
+
+    The rest of the sentence, "with the fixes above and with Lemma 8.1(b) in place of the general monotonicity of normals", still holds for Lemmas 8.2 and 8.5 and Theorem 8.9. The F3 statement also remains true: the adopted proof keeps the angles below π/4.
+  - *Dependency list.* The proof of Theorem 6.7 uses Lemma 6.5 ("By Lemma 6.5, F_k(1) = 0 …"), so adding Lemma 6.5 to the list for n = 4 is correct. The list for n ≥ 6 already names Lemma 6.5.
+  - *Hostile audit wording.* `audit_hostile_E.md` records reading `code_E/check_E.py` with its output and judging Numerics A–D "accurate as labelled; confirmed by independent code (§3)". It records no rerun of that script. So "checked the numerics of the write-up" is correct.
+
+- **(c) Nothing else changed in `main.tex`.** The diff between `7bdacedb` and `d668d8d3` consists of exactly these seven replacements.
+
+- **(d) Build.** A fresh four-pass build in `/tmp` gives:
+  - 45 pages and 0 errors;
+  - 0 warnings (the only log line containing "warning" is the infwarerr banner);
+  - 0 overfull or underfull boxes, no undefined references and no `??`.
+
+  Its PDF text equals that of the working-tree `main.pdf`. With `SOURCE_DATE_EPOCH` set to the PDF's creation date, the build reproduces `main.pdf` byte for byte.

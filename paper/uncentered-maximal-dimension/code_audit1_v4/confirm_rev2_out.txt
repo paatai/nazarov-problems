@@ -1,0 +1,24 @@
+[OK] revision 1 main.tex (43a7709c) md5 64708b39340e64ae2c0a954125f362c0
+[OK] working-tree main.tex md5 421f239b68ff08be1600b5727804b26c
+[OK] working-tree main.tex equals commit a5faad62
+[OK] working-tree main.pdf md5 d4542fce2e09b3e8b628a1c97562e606
+[OK] Old occurs exactly once in revision 1 (count 1)
+[OK] New occurs exactly once in revision 2 (count 1)
+[OK] revision 1 + the single replacement == revision 2 (byte for byte)
+[OK] pdflatex pass 1 exit 0 (/tmp/umd-audit1-v4-rev2-axzx5mwj)
+[OK] pdflatex pass 2 exit 0
+[OK] pdflatex pass 3 exit 0
+[OK] pdflatex pass 4 exit 0
+[OK] errors (lines starting with '!') = 0
+[OK] warnings = 0
+[OK] undefined references/citations = 0
+[OK] overfull boxes = 0
+[OK] underfull boxes = 0
+[OK] pages == 32 = 32
+[OK] no '??' in fresh PDF text
+[OK] fresh PDF text == working-tree PDF text (176953 chars)
+[OK] new wording in the PDF text
+[OK] pdfinfo Title matches (Lower bounds for uncentered maximal functions: dimension-free bounds for every p and fractional covers touching the boundary)
+[OK] pdfinfo Author matches (Curated by Paata Ivanisvili)
+[OK] pdfinfo Pages matches (32)
+ALL OK
