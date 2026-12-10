@@ -39,3 +39,13 @@ remainder with the gradient split at e^{6000} (4.1). [failed]: half-line decoupl
 - Hostile audit B (bc-2c0065e6…) → `audit_hostile_B.md` (code in `code_hostile_B/`).
 - Blind reconstruction B, level 1 (`blind_statements_B.md`: R1 dimension reduction, R2 1D inequality near p = 2, R3 prob:gauss, R4 mean-zero derivative, R5 affine
   functions; bc-2a077d0a…) → `blind_reconstruction_B.md` (code in `code_blind_B/`).
+
+## Hostile audit B (bc-2c0065e6…, `audit_hostile_B.md`), finished 2026-12-10 04:26 PT — recorded by the coordinator
+**VALID WITH FIXES; no fatal or serious finding; the positive answer to Problem prob:gauss stands.** VALID: Lemmas 1.1–1.5 and Theorem 1 (moderate: Theorem 1 is
+Ehrhard's principle and must be credited as KNOWN — Ehrhard 1983/84, Carlen–Kerce 2001), (E1)–(E3), Lemma T, Lemma P, Lemmas 2.4, 2.7, identity (2.4), Lemma 3.1,
+Theorem 2, Lemma 4.1, Theorem 2E, Corollaries 3 and 3E. Lemma 2.6 VALID WITH FIXES (at p = 1.9 the proof gives c_A = 0.022797 < 0.0228; splitting at |a| = 1 gives
+c_A = 0.044; nothing downstream changes: Theorem 2E has c_A ≥ 0.02484 for δ ≤ 10⁻⁶). Minor: Lemma 2.5 rounding 0.916 → 0.9161; §8 CLT paragraph is a remark, not
+proved; the '§4: δ ≈ 10⁻³–10⁻⁴' estimate is unsupported (Lemma 4.1 as built limits δ to ~10⁻⁵). Constants confirmed by interval arithmetic: 8√(π/2) ≈ 10.0265,
+κ₀ = 0.397496, Lemma 4.1 coefficients 0.786 and 0.0801 (≤ 0.79), C₂ ≤ 127.5624, C₂²/0.84 ≤ 19383, final margin 0.0034δ; the argument works up to δ = 1.177·10⁻⁶.
+Numerics: adversarial remainder ratio 0.4999 (vs 0.79 allowed); 2D rearrangement tests strict; §5.1 counterexample reproduced. Novelty: Theorem 1 KNOWN; elementary
+lemmas standard; **Theorems 2/2E and Corollaries 3/3E NEW AS FAR AS WE CAN TELL** (checked the works citing INV17, INV18 and related literature). Awaiting blind B.

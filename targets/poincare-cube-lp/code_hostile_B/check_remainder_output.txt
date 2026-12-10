@@ -1,0 +1,18 @@
+self-test g' ~ 0.01 x (g ~ multiple of h_2), delta=1e-09: R = 0.499937 (p=2 value 1/2), eps = 1.000e-04
+self-test g' ~ 0.01 x (g ~ multiple of h_2), delta=0.1: R = 0.475894 (p=2 value 1/2), eps = 8.551e-05
+Adversarial search, R = E D_w(w+g)/E Q_p(g'), piecewise-linear g on [-7,7] (360 cells)
+delta=0.3: max R found = 0.525860 at (a, amp, seed, eps) = (1.5, 0.05, 0, np.float64(0.13559519915265134))  [26s]
+delta=0.1: max R found = 0.498197 at (a, amp, seed, eps) = (0.5, 5.0, 0, np.float64(37.55042812589538))  [51s]
+delta=0.01: max R found = 0.499434 at (a, amp, seed, eps) = (0.5, 5.0, 0, np.float64(25.382856047890897))  [67s]
+delta=0.001: max R found = 0.499853 at (a, amp, seed, eps) = (0.5, 5.0, 0, np.float64(25.314185519381088))  [77s]
+delta=1e-06: max R found = 0.499937 at (a, amp, seed, eps) = (0.0, 0.05, 0, np.float64(0.0025062613228517172))  [83s]
+Spike families g' = lam*(1_[x0,x0+l]-mean), l = J/lam (approximate steps of height J):
+  delta=0.1 J=0.5 x0=0.0: lam=1e+01: eps=1.476e+00 R=0.0141; lam=1e+02: eps=1.243e+01 R=0.0017; lam=1e+04: eps=7.939e+02 R=0.0000; lam=1e+06: eps=5.010e+04 R=0.0000; lam=1e+08: eps=3.161e+06 R=0.0000
+  delta=0.1 J=0.5 x0=1.5: lam=1e+01: eps=4.667e-01 R=0.0185; lam=1e+02: eps=4.024e+00 R=0.0023; lam=1e+04: eps=2.577e+02 R=0.0000; lam=1e+06: eps=1.627e+04 R=0.0000; lam=1e+08: eps=1.026e+06 R=0.0000
+  delta=0.1 J=3.0 x0=0.0: lam=1e+01: eps=8.083e+00 R=0.0731; lam=1e+02: eps=7.427e+01 R=0.0097; lam=1e+04: eps=4.764e+03 R=0.0002; lam=1e+06: eps=3.006e+05 R=0.0000; lam=1e+08: eps=1.897e+07 R=0.0000
+  delta=0.1 J=3.0 x0=1.5: lam=1e+01: eps=2.265e+00 R=0.1001; lam=1e+02: eps=2.365e+01 R=0.0134; lam=1e+04: eps=1.546e+03 R=0.0002; lam=1e+06: eps=9.760e+04 R=0.0000; lam=1e+08: eps=6.158e+06 R=0.0000
+  delta=1e-06 J=0.5 x0=0.0: lam=1e+01: eps=1.954e+00 R=0.0112; lam=1e+02: eps=1.991e+01 R=0.0011; lam=1e+04: eps=1.995e+03 R=0.0000; lam=1e+06: eps=1.995e+05 R=0.0000; lam=1e+08: eps=1.995e+07 R=0.0000
+  delta=1e-06 J=0.5 x0=1.5: lam=1e+01: eps=6.198e-01 R=0.0173; lam=1e+02: eps=6.447e+00 R=0.0018; lam=1e+04: eps=6.476e+02 R=0.0000; lam=1e+06: eps=6.476e+04 R=0.0000; lam=1e+08: eps=6.476e+06 R=0.0000
+  delta=1e-06 J=3.0 x0=0.0: lam=1e+01: eps=1.040e+01 R=0.0626; lam=1e+02: eps=1.182e+02 R=0.0068; lam=1e+04: eps=1.197e+04 R=0.0001; lam=1e+06: eps=1.197e+06 R=0.0000; lam=1e+08: eps=1.197e+08 R=0.0000
+  delta=1e-06 J=3.0 x0=1.5: lam=1e+01: eps=2.992e+00 R=0.0958; lam=1e+02: eps=3.784e+01 R=0.0105; lam=1e+04: eps=3.884e+03 R=0.0001; lam=1e+06: eps=3.885e+05 R=0.0000; lam=1e+08: eps=3.885e+07 R=0.0000
+DONE

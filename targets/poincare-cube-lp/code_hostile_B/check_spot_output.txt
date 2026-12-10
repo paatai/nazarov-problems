@@ -1,0 +1,14 @@
+(1) Section 5.1 (HL) ratios for u(x)=x:
+   p=1.99 m=-0.25: ratio = 1.000855399 (reported 1.000855)
+   p=1.9 m=-0.25: ratio = 1.00995798 (reported 1.009958)
+   p=1.7 m=-0.2: ratio = 1.04243054 (reported 1.042431)
+   p=1.5 m=-0.15: ratio = 1.097414544 (reported 1.097415)
+(2) (E1)-(E3) minimum normalized slack at adversarial points (150 digits; |t| down to 1e-30):
+    {'E1': '-7.6373e-108', 'E2': '-7.6373e-108', 'E3': '-9.716e-102'} (>= 0 expected; equality cases t->0 for E2,E3 at q=2)
+(3) Lemma 2.7: max |theta|/(delta(1+z^2)) at near-singular points
+    max ratio = 1.79985 (claimed <= 13; constructor's grid: <= 1.84)
+(4) pointwise constant K_q = sup_t (|1+t|^q-1-qt)/|t|^q (first-order loss of the pointwise route):
+    q=1.9: K_q = 1.0538374 at t = -4.84519; (K_q-1)/delta = 0.53837
+    q=1.99: K_q = 1.005255 at t = -4.6143; (K_q-1)/delta = 0.5255
+    q=1.999: K_q = 1.0005243 at t = -4.59342; (K_q-1)/delta = 0.52426
+    0.9161^1.9 = 0.84662576 (fix F2: <= 0.85)
