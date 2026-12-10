@@ -210,3 +210,13 @@ one-sided windows); **Theorem E3: every origin-symmetric convex body of revoluti
 Lemmas G1, G2 (classical convex analysis); Lemma L (one pass before, re-proved). [numerical] G1 on random polygons; ℓ_e ~ r^(p−1) for superellipses C¹ but not
 C^(1,1) at the equator; local Lemma L. Open: odd n, bodies not of revolution.
 Hostile audit E and blind reconstruction E (level 1, `blind_statements_E.md`: R1–R4) launched (07:09 PT).
+
+## Hostile audit E (bc-b70b5840…, `audit_hostile_E.md`, md5 e4dc92cd63c302b248fa730c0c67fe14), finished 2026-12-10 07:29 PT — recorded by the coordinator
+**VALID WITH FIXES; no fatal, serious or moderate error.** VALID: Lemma L, G1, G2, Lemmas 3.1–3.3, **Theorem E2**, **Theorem E3 (given the verified inputs V1–V6)**,
+Corollaries E4, E5. VALID WITH FIXES: Theorem E1. Why the E2 loop closes: every term carries the vanishing factor (the 1/γ of Lemma 3.2 cancelled by the sin y of Lemma
+3.1); the equatorial Lipschitz constant → 0 because the equator is not a ridge. Fixes (presentation only): F1 (one constant C₃ for both base points a and b in E1);
+F2 (Remark 2 after E2: its closing side sentence needs h′(0+) = 0 — a three-line proof from the equation supplied, or delete; nothing depends on it); F3 (reword the
+caveat about the tan argument after Lemma G2); F4 (§9: point to this audit's literature search). Most dangerous step: E1 Steps 3–5 (every ingredient must stay on
+the accumulating side) — consistent by hand and numerically. Numerics: G1, monotone normals, E1's comparison-arc mechanism and Lemma L without violations on
+random polygons; the equatorial Lipschitz constant → 0 even for a meridian with only a logarithmic modulus of continuity. Novelty: **E3, E4 NEW AS FAR AS WE CAN
+TELL** (only local results near the ball); G1, G2 KNOWN (classical); E1, E2 new as stated.

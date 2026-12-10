@@ -1881,6 +1881,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (bc-3705946f…) and blind E (bc-c727e4f2…; R1–R4) launched (07:19 PT).
 - N112 constructor E done (07:06 PT): claims **n = 4 without smoothness** (E2 ends: one vanishing factor suffices, equator not a ridge; E1 interior with h ∈ C¹;
   E3: every BP5 body of revolution in ℝ⁴ is an ellipsoid ⟹ all even n ≥ 4). Hostile E (bc-b70b5840…) and blind E (bc-842ac41b…; level 1, R1–R4) launched (07:09 PT).
+  Hostile E (07:29 PT): VALID WITH FIXES (F1–F4 presentation only); E3, E4 NEW AFAWCT. Awaiting blind E.
 - N029 paper v3 audit 2 (07:06 PT): PASS WITH FIXES (R1–R8, 11 pairs: range p < 1 + λ (not ≤, not 1/(1 − γ_n)); Theorem 6.6 ≤; annulus/disc; §6.6 checks; Melas,
   Aldaz, Grafakos–Kinnunen cited with bibitems). Audit 1 (07:08 PT): PASS WITH FIXES (7, mostly the same). Revision 1 by the coordinator (07:10 PT; 12 replacements
   merging both; 26 pp.; md5 5e61daf2… / 8a4b7e91…; clean build); confirmations requested.
@@ -1920,6 +1921,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N178 paper v4 audit 2 (07:18 PT): PASS WITH FIXES (R1a abstract 'For γ ≥ 100'; R1b '{|x| ≤ ϱ}'; R2 Lemma 9.1 remark; R3–R5 wording); [Ga], [PR] correct.
   Audit 1 (07:23 PT): PASS WITH FIXES (R1–R4; Lemma 8.16 weak form not two-pass for a < 1 < r₀, but a cruder two-pass bound suffices: ‡ paragraph, no † needed).
   Revision 1 by the coordinator (07:25 PT; 9 replacements merging both; 37 pp.; md5 89361458… / 52f097e1…; clean build); confirmations requested.
+  Audit 1 confirmation (07:27 PT): PASS. Awaiting audit 2 (must verify the ‡ paragraph).
 - N205 paper v2 writer done (05:55 PT): 21 pp. (v1: 14); title 'On the sharp constant in the L^p Poincaré inequality on the Hamming cube and in Gauss space for
   1<p<2'; new §8 (Ehrhard reduction credited as known, sketch; Theorem G 1D gain 1 − c(2−p), c = 0.011; Corollary H all n; affine bound 0.044δ; p₀ = 2 − 10⁻⁶
   only in a † remark); Problem 9.1 (Gaussian threshold ≈ 1.1156); md5 51b522e5… / bf09a363…; clean build. Flags: Prop. 8.11 (constant combination) ‡; the level-2
