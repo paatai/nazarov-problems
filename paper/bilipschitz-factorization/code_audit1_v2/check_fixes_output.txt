@@ -1,0 +1,48 @@
+main.tex md5: 1747e5d02915d454606c7013f72b28a9 (expected 1747e5d02915d454606c7013f72b28a9: True)
+R1: Old occurs 1 time(s) in main.tex (line 762); New occurs 0 time(s)
+R2: Old occurs 1 time(s) in main.tex (line 762); New occurs 0 time(s)
+R3: Old occurs 1 time(s) in main.tex (line 497); New occurs 0 time(s)
+R1: applied in order, Old occurred 1 time(s), New now occurs 1 time(s)
+R2: applied in order, Old occurred 1 time(s), New now occurs 1 time(s)
+R3: applied in order, Old occurred 1 time(s), New now occurs 1 time(s)
+all Old strings unique and applicable: True
+
+build of original copy:
+  dir: /tmp/audit1v2_original_jjnnz77q
+  exit codes: [0, 0, 0, 0]
+  pages: 20
+  errors (lines starting with !): 0
+  warnings: 0
+  undefined: 0
+  overfull: 0
+  underfull: 0
+  '??' in text: 0
+  rerun requests: 0
+
+build of patched copy:
+  dir: /tmp/audit1v2_patched_odup_lcx
+  exit codes: [0, 0, 0, 0]
+  pages: 20
+  errors (lines starting with !): 0
+  warnings: 0
+  undefined: 0
+  overfull: 0
+  underfull: 0
+  '??' in text: 0
+  rerun requests: 0
+
+lines of pdftotext output that differ (original -> patched):
+  -that is real and non-zero at z ∗ ; so does the proof of Theorem H. They do not apply to (BL). For the solutions
+  -Fδ , the positive solution φ1 = φ/φ(z ∗ ) has m1 (z ∗ ) = 0, so the Beltrami coefficients of the blow-ups of the
+  -NPS maps with respect to φ1 tend to 0 a.e., and the argument gives no contradiction; if |φ − 1| ≤ C∥q∥ ≤ 21 ,
+  -then |φ1 − 1| ≤ 4C∥q∥. More generally, the amplitude of an admissible map can be chosen subject only to
+  -Theorem D(i)(a),(b) (Remark 3.3).
+  +that is real and non-zero at z ∗ ; so does the proof of Theorem H, which uses in addition that m is Lipschitz
+  +near z ∗ (Lemma 8.4). They do not apply to (BL). For the solutions Fδ , the positive solution φ1 = φ/φ(z ∗ )
+  +has m1 (z ∗ ) = 0, so the Beltrami coefficients of the blow-ups of the NPS maps with respect to φ1 tend to 0
+  +a.e., and the argument gives no contradiction; if |φ − 1| ≤ C∥q∥ ≤ 21 , then |φ1 − 1| ≤ 4C∥q∥. More generally,
+  +the amplitude of an admissible map can be chosen subject only to Theorem D(i)(a),(b) (Remark 3.3).
+  -{1, 2, 5, 20, 100, 500, 2000}. On the range C1 δ ≤ r ≤ r1 of the lemma the maxima are 0.85 and 0.96, against
+  +{1, 2, 5, 20, 100, 500, 2000}. On the range C1 δ ≤ r ≤ r1 of the lemma the maxima are 0.85 and 0.95, against
+  -and 1.16. Neither grows with N . A script of the second write-up uses the closed formula of Step 1 (checked
+  +and 1.15. Neither grows with N . A script of the second write-up uses the closed formula of Step 1 (checked
