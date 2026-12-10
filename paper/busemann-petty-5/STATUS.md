@@ -1,5 +1,228 @@
 # STATUS — paper/busemann-petty-5
 
+## Version 2
+
+Status: **VERSION 2, written 2026-12-10 (06:47–07:35 UTC), not yet audited.** `main.tex` md5 `d78577e08b2bade4102091f9a07f11a4`,
+`main.pdf` md5 `9a99b874fb11c6ff9ea273e2f2ab295e`, **25 pp.**
+
+- **Base.** Made in place from FINAL version 1, revision 3 (`main.tex` md5 `471cf8a6421ac0978aec0d906917375f`, `main.pdf` md5
+  `aaff4241bd9b32dc81a348d836e36ce1`, 15 pp.).
+- **Target.** The content follows the "Coordinator's verdict, second pass" in `targets/busemann-petty-5-8/AUDIT.md`
+  (2026-12-09 22:46 PT): its labels, ranges and required corrections, and Lemma M₆ as the missing piece.
+- **Title: kept**, "The fifth Busemann--Petty problem: faces of solutions and bodies of revolution". The new section is about
+  bodies of revolution, which the title already names.
+- **Unchanged.** The structure, macros, author line, PDF author and acknowledgment of version 1 are unchanged, and so are all
+  version-1 audit fixes (revisions 1–3).
+- **Housekeeping.** Not committed: the writer ran no git commands that write. Nothing under `targets/` was edited.
+  `AUDIT_paper_1.md`, `AUDIT_paper_2.md`, `code_audit1/` and `code_audit2/` are unchanged. Files were copied from `targets/`,
+  not moved.
+
+### Files
+
+| file | md5 | notes |
+|---|---|---|
+| `main.tex` | `d78577e08b2bade4102091f9a07f11a4` | 876 lines (v1: 555) |
+| `main.pdf` | `9a99b874fb11c6ff9ea273e2f2ab295e` | **25 pages**, 544193 bytes (v1: 15 pages) |
+| `code/` | see "Code" below | 80 files: 34 Python scripts, 40 text outputs, 6 JSON outputs (v1: 21, 21, 6). 32 files were added; the 48 files of version 1 are unchanged. |
+
+### Sources (read only)
+
+| file in `targets/busemann-petty-5-8/` | md5 | used for |
+|---|---|---|
+| `AUDIT.md` | `21342434af1814616d17ca4612c6d147` | "Coordinator's verdict, second pass": labels, ranges, corrections to version 1, Lemma M₆ |
+| `NOTE.md` | `0ca1798286e0d44c34c6028d4c29fc51` | background |
+| `constructor_B.md` | `37ccde3defcd05c975cd1e2879c9eec7` | statements and proofs of §5 |
+| `audit_hostile_B.md` | `d4b5cc6000c2a21900f4e839597384af` | fixes F1–F11 and the optional ones, novelty labels, literature search, the chain of Coddington–Levinson theorems |
+| `blind_statements_B.md` | `fe69e47a81c209ded45c0eb42b467b5b` | what the blind pass was asked to prove (R1–R5), which decides the one-pass markers |
+| `blind_reconstruction_B.md` | `289eeb41445a7a5b81012c3c55cc03df` | proofs of Lemmas 5.17 and 5.18; R4 for k ≤ 64; the numerics of §6.7 |
+| `code_B/`, `code_hostile_B/`, `code_blind_B/` | per file, in "Code" | scripts and outputs copied into `code/` |
+
+### Changes from version 1
+
+Line numbers are those of the version-2 `main.tex`, and result numbers those of the version-2 PDF. §§1–4 keep their version-1
+numbers. The new §5 comes after §4, so version-1 §§5–7 (numerical experiments, open problems, computations) are now §§6–8.
+
+| place | change |
+|---|---|
+| preamble, l. 16 and 35 | New environment `lemmaM` ("Lemma M₆") and new marker `\onepass` (†, "checked by one pass only"). |
+| abstract, l. 52 | The second half now states the higher-dimensional results: r_e r_p = RZ for n ≥ 3; for even n = 2k+2 ≥ 6, k−1 free jet parameters, so the ℝ⁴ argument cannot close; analytic solutions are determined by R, Z and k−1 moments; Radon meridians give ellipsoids in every n ≥ 3 if twice differentiable at the equator, and in every even n ≤ 130 with no regularity. |
+| §1.2, l. 88 | Adds [AK15, Lemma 5.2 and Theorem 5.4] for n ≥ 5, the classical inversion formula [Gar06, Cor. C.2.11], [Alf10, (8)], and the regularity [Alf10, Prop. 8]. |
+| §1.3, l. 120 | Lemma 3.5 is introduced as following "by the classical inversion formula for the section function". |
+| §1.3, l. 133 | After Theorem C: "for even n ≥ 6 it cannot close (Theorem E(b) below)". |
+| §1.3, l. 153–165 (new) | E_{R,Z} is defined in every dimension. Theorem E: (a) r_e r_p = RZ for n ≥ 3; (b) the jet family has dimension k−1; (c)† analytic solutions; (d) Radon meridians. A paragraph follows on the method and on what is known. |
+| §1.4, l. 168 | Theorem B: "and for n ≥ 5 also from [AK15, Theorem 5.4]". Lemma 3.5 is KNOWN IN SUBSTANCE, as the even-dimensional case of the classical inversion formula [Gar06, Cor. C.2.11], [Alf10, (8)]. |
+| §1.4, l. 170 | Lemma 3.5 is removed from the list of new results. |
+| §1.4, l. 172 (new) | Credits and novelty of §5, with the labels of the verdict. |
+| §1.4, l. 174 | "not checked by either pass" → "not checked by any of the passes described here". |
+| §1.4, l. 176 (new) | The second-pass verification: hostile audit and blind reconstruction, which pass checked what, the † items, the provenance of 124 ≤ n ≤ 130, and the reruns. |
+| §1.5, l. 179 | Organization mentions §5. |
+| §3.1, l. 333 (new) | After Lemma 3.5: known in substance (classical inversion formula); its regularity is discussed in Proposition 5.4. |
+| §3.2, l. 348 | Proof of Theorem B: for n ≥ 5 one may cite [AK15, Theorem 5.4]. Direct proofs come from Lemma 3.8 (n = 4) and Proposition 5.6 (n ≥ 5), which does not use Theorem B. |
+| §3.3, l. 442 | Remark 3.13(2): the count of free coefficients is now proved (Theorem 5.10). The indices are corrected to the actual pivots: index m+k at the equatorial normal from index ≤ m at the pole. |
+| §5, l. 463–737 (new) | Bodies of revolution in higher dimensions. §5.1 the Euler form (Lemma 5.3, Proposition 5.4). §5.2 the endpoint expansions (Propositions 5.6 and 5.8, Corollary 5.9). §5.3 jets (Theorem 5.10, Corollary 5.11†, Remark 5.12†, Theorem 5.14†, Remark 5.15†). §5.4 Radon meridians (Lemmas 5.16–5.18, Theorem 5.19, Proposition 5.20, Theorem 5.23, Remark 5.24 on the roots). §5.5 odd dimensions, with the n = 5 statements (Remark 5.25). Proof of Theorem E. |
+| §6.7, l. 765–768 (new) | Numerical and exact checks of §5. |
+| §7, l. 778 | "Dimension three": Proposition 5.8 and Theorem 5.19 hold for n = 3, but Proposition 5.6 needs n ≥ 5. |
+| §7, l. 780–786 | "Higher dimensions" rewritten, and Lemma M₆ added (open), with its equivalent forms r_e = 1 and h''(π/2) = 0 and its consequences. |
+| §8, l. 795 and 811–815 | The second-pass scripts: their origins and the reruns (l. 795), and five new list items with arguments (l. 811–815). |
+| bibliography | Alf10, CL55, Gar06 and Whi43 added. |
+
+### Fixes from the second-pass hostile audit (`audit_hostile_B.md` §§6–7)
+
+| fix | where it is applied |
+|---|---|
+| F1 (serious, attribution) | AK15 Lemma 5.2 and Theorem 5.4 are credited for r_e and strict convexity when n ≥ 5: §1.2 l. 88, §1.3 l. 165, §1.4 l. 168, 172 and 176, the proof of Theorem B (l. 348), after Proposition 5.6 (l. 538), and Remark 5.25 (l. 731). |
+| F2 (moderate) | Theorem 5.23: Perron's theorem replaced by the chain [CL55, Ch. 13, Theorem 4.1 with (4.12), Theorem 4.3, Theorem 4.5], with the hypotheses checked in the proof (l. 711–721). Remark 5.24 uses Theorems 4.1 and 4.2 for the C¹ manifold S when n ≤ 24. |
+| F3 (moderate, attribution) | Proposition 5.4 and §1.4: the inversion formula is [Gar06, Cor. C.2.11], [Alf10, (8)], the regularity is [Alf10, Prop. 8], and Lemma 5.3 is called classical. |
+| F4 | Converse in Proposition 5.4 without the factor (k−1)!: D_k[I_k − C′s^{2k−1}/H] = 0 (l. 502). |
+| F5 | The moments are μ_j = ∫₀^{π/2} ρ(ψ)^{n−1} sin^{2j−1}ψ dψ, in Remark 5.12 and in Theorem E(c). |
+| F6 | Proposition 5.20: every other real root is < −1, with exactly one such root for even k and none for odd k (k ≤ 64). |
+| F7 | The partly heuristic Remark 4.2 of `constructor_B.md` is omitted, so `check_linear.py` is not copied. |
+| F8 | Theorem 5.23, case μ > −1: Jordan blocks are handled by dividing by τ^d (l. 720). |
+| F9 | Theorem 5.19: b₀ = lim b(s) exists in [−∞, ∞]. |
+| F10 | Proposition 5.8: notation r_e = 1/κ_e. |
+| F11 | After Proposition 5.6 and in the Lemma M₆ paragraph: h ∈ C² by [AK15, Lemma 5.2]. |
+| optional item 10 | Remark 5.24: the hostile audit's exact gcd test for k ≤ 60, besides the constructor's test for k ≤ 30. |
+| §7 item 1 (novelty) | The labels of §1.4 follow the hostile table and the verdict. The Euler form is a routine reformulation, not counted as a result. Proposition 5.6(b),(c) are listed as new immediate consequences. The qualitative statement behind Proposition 5.8 is credited to [AK15, Remark 5.3]. |
+| §7 item 2 (version 1) | Lemma 3.5 is KNOWN IN SUBSTANCE; Theorem B cites AK15 Theorem 5.4 for n ≥ 5 (l. 168, 348). |
+| §7 item 3 (tag of T5.7) | Theorem 5.23 is stated as a theorem proved from the cited classical results, as in the verdict. |
+
+### Adopted from the blind reconstruction B (`blind_reconstruction_B.md`)
+
+The coordinator recorded: R1–R5 reconstructed, none false, no extra hypothesis, no constant differs.
+
+- **Range.** The brief asks for the range both passes support, with a statement of which pass checked what. The verdict
+  says n ≤ 130, and the paper states n ≤ 130 in Theorems E(d) and 5.23, with the provenance in §1.4 l. 176 and Remark 5.24:
+  - k ≤ 60 (n ≤ 122) was checked by both passes;
+  - 61 ≤ k ≤ 64 was checked by the blind reconstruction (R4, k ≤ 64), and by the hostile audit's program, rerun for this
+    paper with k ≤ 64.
+
+  So both programs support n ≤ 130, but within the hostile audit itself only n ≤ 122 was checked (flagged item 1).
+- **Proofs.** Its closed-form proof of Lemma 5.17 (also given by the hostile audit) and its form of Lemma 5.18.
+- **Exact data.** Its root computations for k ≤ 64 (Routh, gcd, squarefreeness, 60-digit roots), in Remark 5.24.
+- **Numerics in §6.7.** Its non-elliptic Radon curve, which misses (BP5) by 4–12 % for n = 3..8, and its stable-manifold numerics
+  for k = 2, 3, 4.
+- **Jets.** Its symbolic check of Theorem 5.10 for n = 6, 8, 10 (§1.4, §6.7).
+- **Disclosure.** Its independence caveat is stated in §1.4: it saw the claim names and ranges, but no proofs.
+- **One-pass markers.** Results that R1–R5 do not cover are marked † as checked by the hostile audit only: Theorem E(c),
+  Corollary 5.11, Remark 5.12, Theorem 5.14 and Remark 5.15.
+
+### Code
+
+All 32 files were copied with `cp -p`, unchanged, and each is under 15 kB. `cmp` against the originals: identical. Their labels in §8
+are "(second pass)" (`code_B/`), "(second-pass hostile audit)" (`code_hostile_B/`), "(second-pass blind reconstruction)"
+(`code_blind_B/`) and "(this paper)".
+
+**How they were rerun.** For this paper all 13 scripts were rerun with the arguments given in §8:
+- from copies in `/tmp/bp5-v2-run/src`, single-threaded (thread variables set to 1), with `nice -n 10 python3 -B`;
+- every run exited with code 0 and wrote nothing to stderr;
+- all 18 outputs are byte-identical to the stored ones;
+- the times come from file timestamps, because `bc` was missing and the timing column of the run script failed.
+
+| file | origin | md5 | used in the paper | rerun |
+|---|---|---|---|---|
+| `check_basic.py` | `code_B/` | `c82f2197eca4825e2fe8e2ba84c8c20f` | | |
+| `check_basic.txt` | `code_B/` | `7aa84b23d04567cbcb01f070d321c05c` | Lemma 5.3; E_{R,Z} in (3.3); moments; r_e of E_{R,Z} | identical, 0.9 s |
+| `check_endpoints.py` | `code_B/` | `08ace55c51ec8feeaa6e161fcdc324e3` | | |
+| `check_endpoints.txt` | `code_B/` | `bd3878cb487a3e6902e8b8de16f87972` | Propositions 5.6, 5.8; b ≥ −R⁻² on perturbed ellipses (§6.7) | identical, 1.3 s |
+| `radon_roots.py` | `code_B/` | `15f86aaf924fc04d216418b11682bd18` | | |
+| `radon_roots.txt` | `code_B/` | `ac1c99a2a23482f8182a3e031b4e20be` | Remark 5.24 (Routh k ≤ 60, gcd k ≤ 30, roots k ≤ 40); Lemma 5.17 | identical, 15.1 s |
+| `jets_even.py` | `code_B/` | `caedd13f04adb805c45aa87f0bc54fff` | | |
+| `jets_even.txt` | `code_B/` | `262b1b728314dae0969f0c01241e752d` | Theorem 5.10 and the example after it (arguments `28 1 2 3 4`) | identical, 34.2 s |
+| `jets_graph.py` | `code_hostile_B/` | `2b85fb28c805b23ad746bb2a7d53303b` | | |
+| `jets_graph.txt` | `code_hostile_B/` | `49b10927a7202f0f36fa6ca3a3d15cd5` | Theorem 5.10 in graph coordinates | identical, 7.2 s |
+| `misc_checks.py` | `code_hostile_B/` | `c2bd30c50045161bb5d13e8f67020a03` | | |
+| `misc_checks.txt` | `code_hostile_B/` | `bfd706fe5ad0bdb29a3ee0631b67a847` | Lemma 5.17; Propositions 5.6, 5.8; multipliers of Remark 5.15 | identical, 1.2 s |
+| `roots_check.py` | `code_hostile_B/` | `bfb6ce41b84bfa66810882df9717bbdc` | | |
+| `roots_check.txt` | `code_hostile_B/` | `d9ec055fd5b4a339b9d95f68d91eaa1a` | Remark 5.24, k ≤ 60 (argument `60`) | identical, 352.0 s |
+| `roots_check_k64.txt` | this paper (`/tmp/bp5-v2-run/ext`) | `1cdfec2ac92896967839464c1129cd27` | Remark 5.24, 61 ≤ k ≤ 64 (argument `64`) | new, 8 min 18 s |
+| `r1_euler.py` | `code_blind_B/` | `0b313321e7b9ddb90d41029c7f8a304f` | | |
+| `r1_euler.txt` | `code_blind_B/` | `7cdb7703568aa3f6da17cfebf9fd6c85` | Lemma 5.3, Proposition 5.4, Q_k | identical, 9.7 s |
+| `r2_r3_numerics.py` | `code_blind_B/` | `d71d61b3fd9050e9c555803e92f45b65` | | |
+| `r2_r3_numerics.txt` | `code_blind_B/` | `6b56a587ce4f2748b57250e5e33efc11` | ellipsoids, u_b, r_e = Z²/R for n = 5..14, polar expansion | identical, 2.2 s |
+| `r3_radon_curve.py` | `code_blind_B/` | `336512b58eaf3f563c6090dc98ec281f` | | |
+| `r3_radon_curve.txt` | `code_blind_B/` | `197309a09e464d61903391971dbd7077` | non-elliptic Radon curve (§6.7) | identical, 6.8 s |
+| `r4_ode_numerics.py` | `code_blind_B/` | `698828a147238b9802a2e5a2cfca569d` | | |
+| `r4_ode_numerics.txt` | `code_blind_B/` | `9e96f047e85a391c27c16c22d1dfe990` | stable manifold, k = 2, 3, 4 (§6.7) | identical, 8.9 s |
+| `r4_roots.py` | `code_blind_B/` | `0d47e411a0874003820f2fad6d5d0514` | | |
+| `r4_roots_k16.txt` | `code_blind_B/` | `7c8907fd313c87d780632d28755a41cd` | Remark 5.24 (argument `16`) | identical, 0.7 s |
+| `r4_roots_k64.txt` | `code_blind_B/` | `e07b1f11b5816f77e46cd22d8f343f2b` | Remark 5.24, k ≤ 64 (argument `64`) | identical, 92.3 s |
+| `r5_jets.py` | `code_blind_B/` | `4fbf08f662bb2e72783b942c113c3400` | | |
+| `r5_jets_n6_N4_symbolic.txt` | `code_blind_B/` | `dd94e08bdd2539863a12a5915dbbe6d4` | Theorem 5.10, n = 6, symbolic R, Z (`2 4 sym`) | identical, 4.2 s |
+| `r5_jets_n6_N8_R5o4_Z2o3.txt` | `code_blind_B/` | `d0334634489231e4a50f2360df500375` | Theorem 5.10, n = 6 (`2 8 5/4 2/3`) | identical, 47.8 s |
+| `r5_jets_n6_N10_R2_Z3.txt` | `code_blind_B/` | `b0a9553ab3b4f8f041bde25204a7257d` | Theorem 5.10, n = 6 (`2 10 2 3`) | identical, 131.6 s |
+| `r5_jets_n8_N7_R2_Z3.txt` | `code_blind_B/` | `24b0d83cd076ac20868dbc483472c6b7` | Theorem 5.10, n = 8 (`3 7 2 3`) | identical, 52.1 s |
+| `r5_jets_n10_N6_R2_Z3.txt` | `code_blind_B/` | `8a8df415b6b048aa86b5b1887ac0f962` | Theorem 5.10, n = 10 (`4 6 2 3`) | identical, 30.2 s |
+
+**The k ≤ 64 extension.** `roots_check.py 64` was run single-threaded in `/tmp/bp5-v2-run/ext` and took 8 min 18 s.
+- Its output equals `roots_check.txt` plus four new rows, for k = 61..64.
+- In those rows: 5 roots with positive real part; no root on the imaginary axis; certified disjoint discs; simple roots; one real
+  root < −1 for even k and none for odd k; dist(Θ_k, 2πℤ) between 0.47 and 0.72.
+- The minimum over k ≤ 64 is still 0.0186, at k = 12.
+
+`check_linear.py` and `check_linear.txt` from `code_B/` were not copied: they concern the omitted Remark 4.2.
+
+### Build report
+
+- **Build.** pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian). **Four passes** of `pdflatex -interaction=nonstopmode
+  -halt-on-error main.tex` ran in the fresh scratch directory `/tmp/bp5-v2-build`, each with exit code 0. Only `main.pdf` was
+  copied back.
+- **Log.** No LaTeX warnings, no undefined references or citations, no multiply defined labels. **No overfull and no underfull
+  boxes.** No "??" in the log or in the text of the PDF.
+- **Fonts and metadata.** All 25 fonts are embedded. pdfinfo: Title "The fifth Busemann-Petty problem: faces of solutions and
+  bodies of revolution", Author "Curated by Paata Ivanisvili"; Creator and Producer are empty. pdfTeX writes a creation date, so
+  a rebuild changes the md5 of `main.pdf`.
+- **Intermediate builds** had two box warnings, both fixed:
+  - an underfull hbox in the §8 list, caused by long file names in the blind-code item, which was split into three items;
+  - an underfull vbox (badness 1902) at the bottom of page 5, removed by lengthening two sentences, in Organization and at the
+    end of the second-pass verification paragraph.
+- **Proofreading.** The pdftotext rendering of §1, §5, §6.7, §7 and §8 was read in full. The numbers quoted in §§5–6.7 were
+  checked against the outputs.
+- **Formalities.**
+  - Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`; `pdfauthor={Curated by Paata Ivanisvili}`. The
+    acknowledgment is the required sentence, unchanged.
+  - A case-insensitive scan for company, product and tool names and for e-mail addresses was run over `main.tex`, all 80 files
+    in `code/` and this file. Its only hits are the acknowledgment (`main.tex` l. 820) and its quotation in the version-1
+    record below.
+  - There are no affiliations or addresses.
+
+### Items flagged for the paper auditors
+
+1. **Range n ≤ 130.** The verdict says n ≤ 130, and so does the paper.
+   - For k ≤ 60 (n ≤ 122) both second-pass checks did the root computations.
+   - For 61 ≤ k ≤ 64 they come from the blind reconstruction and from a rerun of the hostile program for this paper
+     (`roots_check_k64.txt`), not from the hostile audit itself.
+   - This is disclosed in §1.4 (l. 176) and Remark 5.24.
+   - If the auditors prefer the range checked within both passes, n ≤ 122, the bound has to change in: the abstract (l. 52),
+     Theorem E(d) (l. 161), l. 165, l. 176, the paragraph after Theorem 5.19 (l. 685), Proposition 5.20 (l. 696, "k ≤ 64"),
+     Theorem 5.23 (l. 708), its proof (l. 716) and Remark 5.24 (l. 724, 726).
+2. **One-pass items (†).** Theorem E(c), Corollary 5.11, Remark 5.12, Theorem 5.14 and Remark 5.15 were checked by the hostile
+   audit only. The verdict lists the analytic statement as VERIFIED.
+3. **‡ argument.** The smoothness step in the proof of Theorem 5.14 (l. 622: curvature radius h + h″ at the endpoints) was
+   written for this paper and has not been checked by any pass.
+4. **Citations added for this paper.**
+   - [Whi43] is cited in the proof of Theorem 5.10 for the fact that an even C^∞ function of y is a C^∞ function of y².
+   - The bibliographic data of Whi43 and CL55 come from memory and were not checked against the sources.
+5. **Bibliographic data to check.**
+   - Alf10: journal data from memory; the arXiv number 1303.3880 is from the hostile audit.
+   - Gar06: place of publication.
+   - AK15: journal numbering of Theorem 3.5 (n ≥ 4), Lemma 5.2, Remark 5.3 and Theorem 5.4 (n ≥ 5), as given by the hostile
+     audit.
+   - CL55: Ch. 13, Theorems 4.1–4.3, 4.5 and (4.12).
+6. **Novelty wording.** The Euler form: the hostile audit's label is "new as far as we can tell (routine reformulation)". The
+   paper says "which we have not found in the literature, is a routine reformulation …; we do not count it as a result".
+   Proposition 5.6(b),(c) are listed as new, as immediate consequences.
+7. **Placement and numbering.** The new section is §5, after §4. Version-1 §§5–7 are now §§6–8, and §§1–4 keep their numbers.
+8. **Omissions.** Remark 4.2 of `constructor_B.md` (partly heuristic, hostile F7) is omitted, and `check_linear.*` is not
+   included.
+9. **Lemma M₆** (open, §7) was added from the verdict's "Missing" item. Its equivalent forms r_e = 1 and h″(π/2) = 0 use
+   [AK15, Lemma 5.2] for h ∈ C².
+10. **E_{R,Z}** is now defined in every dimension (§1.3 l. 153); the ℝ⁴ definition of version 1 at l. 120 is kept.
+11. **Layout.** Two sentences were lengthened only for page layout: Organization (l. 179), and the last sentence of l. 176.
+
+---
+
+## Earlier record: version 1, revisions 1–3 and draft (unchanged)
+
 Status: **FINAL (version 1, revision 3; 2026-12-09 20:06 PT). Paper 95. Passed both paper audits: audit 1 (`AUDIT_paper_1.md`) and audit 2 (`AUDIT_paper_2.md`) PASS WITH FIXES on version 1 → revision 1 (all 20 required fixes) confirmed PASS by both → revision 2 (four optional clarifications) confirmed PASS by both → revision 3 (one clause) confirmed PASS by both (sections "Confirmation round (revision 3)").** `main.tex` md5 `471cf8a6421ac0978aec0d906917375f`, `main.pdf` md5 `aaff4241bd9b32dc81a348d836e36ce1`, **15 pp.**
 
 Earlier status: Status: **Revision 3 (2026-12-09 20:04 PT; coordinator, one clause), awaiting confirmation by both paper auditors.** `main.tex` md5 `471cf8a6421ac0978aec0d906917375f`,

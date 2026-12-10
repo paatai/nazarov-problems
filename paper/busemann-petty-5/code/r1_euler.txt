@@ -1,0 +1,54 @@
+(a) operator identity D_k[s^(2k-1)F] = 2 P_k(delta) F
+  k=1: lhs - rhs = 0
+  k=2: lhs - rhs = 0
+  k=3: lhs - rhs = 0
+  k=4: lhs - rhs = 0
+  k=5: lhs - rhs = 0
+  k=6: lhs - rhs = 0
+  k=7: lhs - rhs = 0
+(b) D_k I_k = (k-1)! g for a generic polynomial g
+  k=1: difference = 0
+  k=2: difference = 0
+  k=3: difference = 0
+  k=4: difference = 0
+  k=5: difference = 0
+  k=6: difference = 0
+(c) ellipsoid: (k-1)! g = 2 C' P_k(delta)[1/H],  C' = N_k Z R^(n-1)
+  k= 1 (n= 4): N_k = 1  [= (2k-2)!!/(2k-1)!!: True];  identity residual = 0
+  k= 2 (n= 6): N_k = 2/3  [= (2k-2)!!/(2k-1)!!: True];  identity residual = 0
+  k= 3 (n= 8): N_k = 8/15  [= (2k-2)!!/(2k-1)!!: True];  identity residual = 0
+  k= 4 (n=10): N_k = 16/35  [= (2k-2)!!/(2k-1)!!: True];  identity residual = 0
+  k= 5 (n=12): N_k = 128/315  [= (2k-2)!!/(2k-1)!!: True];  identity residual = 0
+  k= 6 (n=14): N_k = 256/693  [= (2k-2)!!/(2k-1)!!: True];  identity residual = 0
+  k= 7 (n=16): N_k = 1024/3003  [= (2k-2)!!/(2k-1)!!: True];  identity residual = 0
+  k= 8 (n=18): N_k = 2048/6435  [= (2k-2)!!/(2k-1)!!: True];  identity residual = 0
+  k= 9 (n=20): N_k = 32768/109395  [= (2k-2)!!/(2k-1)!!: True];  identity residual = 0
+  k=10 (n=22): N_k = 65536/230945  [= (2k-2)!!/(2k-1)!!: True];  identity residual = 0
+  k=11 (n=24): N_k = 262144/969969  [= (2k-2)!!/(2k-1)!!: True];  identity residual = 0
+  k=12 (n=26): N_k = 524288/2028117  [= (2k-2)!!/(2k-1)!!: True];  identity residual = 0
+(d) C' = C/c_n with C = Z kappa_{n-1} R^(n-1)
+  k= 1: kappa_(n-1)/c_n - N_k = 0
+  k= 2: kappa_(n-1)/c_n - N_k = 0
+  k= 3: kappa_(n-1)/c_n - N_k = 0
+  k= 4: kappa_(n-1)/c_n - N_k = 0
+  k= 5: kappa_(n-1)/c_n - N_k = 0
+  k= 6: kappa_(n-1)/c_n - N_k = 0
+  k= 7: kappa_(n-1)/c_n - N_k = 0
+  k= 8: kappa_(n-1)/c_n - N_k = 0
+  k= 9: kappa_(n-1)/c_n - N_k = 0
+  k=10: kappa_(n-1)/c_n - N_k = 0
+  k=11: kappa_(n-1)/c_n - N_k = 0
+  k=12: kappa_(n-1)/c_n - N_k = 0
+(e) reduced equation (delta+1/2)_k w = (1/2)_k w^(2k+1) for w_beta = (1+beta s^2)^(-1/2); indicial polynomial
+  k= 1: residual for w_beta = 0;  2^k*indicial - Q_k = 0
+  k= 2: residual for w_beta = 0;  2^k*indicial - Q_k = 0
+  k= 3: residual for w_beta = 0;  2^k*indicial - Q_k = 0
+  k= 4: residual for w_beta = 0;  2^k*indicial - Q_k = 0
+  k= 5: residual for w_beta = 0;  2^k*indicial - Q_k = 0
+  k= 6: residual for w_beta = 0;  2^k*indicial - Q_k = 0
+  k= 7: residual for w_beta = 0;  2^k*indicial - Q_k = 0
+  k= 8: residual for w_beta = 0;  2^k*indicial - Q_k = 0
+  k= 9: residual for w_beta = 0;  2^k*indicial - Q_k = 0
+  k=10: residual for w_beta = 0;  2^k*indicial - Q_k = 0
+  k=11: residual for w_beta = 0;  2^k*indicial - Q_k = 0
+  k=12: residual for w_beta = 0;  2^k*indicial - Q_k = 0

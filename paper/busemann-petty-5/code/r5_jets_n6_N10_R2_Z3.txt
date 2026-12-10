@@ -1,0 +1,24 @@
+=== n = 6 (k = 2), R = 2, Z = 3, jet order N = 10 (coefficients up to y^20) ===
+ order 0: 
+ order 1: moments fixed: MU0=4*(8*p1 - 1)/p1, MU1=-4/p1 | (i)_1 -> b_1 = 1/(24*p1)
+ order 2: (ii)_2 pivot d/da_2 = p1**(-4);  (i)_2 pivot d/db_2 = 442368*p1**4
+ order 3: (ii)_3 pivot d/da_3 = 1/(4*p1**6);  (i)_3 pivot d/db_3 = 63700992*p1**6
+ order 4: (ii)_4 pivot d/da_4 = 1/(16*p1**8);  (i)_4 pivot d/db_4 = 9172942848*p1**8
+ order 5: (ii)_5 pivot d/da_5 = 1/(64*p1**10);  (i)_5 pivot d/db_5 = 1320903770112*p1**10
+ order 6: (ii)_6 pivot d/da_6 = 1/(256*p1**12);  (i)_6 pivot d/db_6 = 190210142896128*p1**12
+ order 7: (ii)_7 pivot d/da_7 = 1/(1024*p1**14);  (i)_7 pivot d/db_7 = 27390260577042432*p1**14
+ order 8: (ii)_8 pivot d/da_8 = 1/(4096*p1**16);  (i)_8 pivot d/db_8 = 3944197523094110208*p1**16
+ order 9: (ii)_9 pivot d/da_9 = 1/(16384*p1**18);  (i)_9 pivot d/db_9 = 567964443325551869952*p1**18
+ order 10: (ii)_10 pivot d/da_10 = 1/(65536*p1**20);  (i)_10 pivot d/db_10 = 81786879838879469273088*p1**20
+ all equations (i)_1..(i)_10, (ii)_0..(ii)_10 hold identically in the free parameters: True
+ free parameters = ellipse values [-1/9] reproduce E_(R,Z): a: True, b: True
+   a_1 = p1
+   a_2 = -p1**2*(243*p1**2 - 2)/4
+   a_3 = 3*p1**3*(39366*p1**4 - 621*p1**2 + 2)/8
+   a_4 = -p1**4*(2410616376*p1**6 - 56746089*p1**4 + 394956*p1**2 - 728)/448
+   b_1 = 1/(24*p1)
+   b_2 = (27*p1 - 4)*(27*p1 + 4)/(24192*p1**2)
+   b_3 = -(944784*p1**4 + 20331*p1**2 - 542)/(36578304*p1**3)
+   b_4 = (101934635328*p1**6 - 1766923227*p1**4 + 28302048*p1**2 - 328504)/(811160469504*p1**4)
+ R2(a) check (n=6): r_e from the jet minus (n-4)R(mu'/mu-1) = 0
+ R2(b) check: r_e r_p - R Z = 0

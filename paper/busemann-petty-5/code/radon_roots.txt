@@ -1,0 +1,96 @@
+(1)-(3) Root condition RC_k for Q_k(nu) = prod_{j<k}(nu+2j+1) - (2k+1)!!
+k =   2 (n =   6): roots with Re>0: 1; numeric max Re over roots != 2: -6.0; imaginary-axis root: False; RC_k: True
+k =   3 (n =   8): roots with Re>0: 1; numeric max Re over roots != 2: -5.5; imaginary-axis root: False; RC_k: True
+k =   4 (n =  10): roots with Re>0: 1; numeric max Re over roots != 2: -4.0; imaginary-axis root: False; RC_k: True
+k =   5 (n =  12): roots with Re>0: 1; numeric max Re over roots != 2: -2.8506338; imaginary-axis root: False; RC_k: True
+k =   6 (n =  14): roots with Re>0: 1; numeric max Re over roots != 2: -2.0320579; imaginary-axis root: False; RC_k: True
+k =   7 (n =  16): roots with Re>0: 1; numeric max Re over roots != 2: -1.438777; imaginary-axis root: False; RC_k: True
+k =   8 (n =  18): roots with Re>0: 1; numeric max Re over roots != 2: -0.99551243; imaginary-axis root: False; RC_k: True
+k =   9 (n =  20): roots with Re>0: 1; numeric max Re over roots != 2: -0.65442638; imaginary-axis root: False; RC_k: True
+k =  10 (n =  22): roots with Re>0: 1; numeric max Re over roots != 2: -0.38508657; imaginary-axis root: False; RC_k: True
+k =  11 (n =  24): roots with Re>0: 1; numeric max Re over roots != 2: -0.167638; imaginary-axis root: False; RC_k: True
+k =  12 (n =  26): roots with Re>0: 3; numeric max Re over roots != 2: 0.011264709; imaginary-axis root: False; RC_k: False
+    first failure k = 12: offending roots ['(0.01126470898 + 4.83591335j)', '(0.01126470898 - 4.83591335j)']
+k =  13 (n =  28): roots with Re>0: 3; numeric max Re over roots != 2: 0.16085386; imaginary-axis root: False; RC_k: False
+k =  14 (n =  30): roots with Re>0: 3; numeric max Re over roots != 2: 0.28768697; imaginary-axis root: False; RC_k: False
+k =  15 (n =  32): roots with Re>0: 3; numeric max Re over roots != 2: 0.39653316; imaginary-axis root: False; RC_k: False
+k =  16 (n =  34): roots with Re>0: 3; numeric max Re over roots != 2: 0.49093473; imaginary-axis root: False; RC_k: False
+k =  17 (n =  36): roots with Re>0: 3; numeric max Re over roots != 2: 0.57357264; imaginary-axis root: False; RC_k: False
+k =  18 (n =  38): roots with Re>0: 3; numeric max Re over roots != 2: 0.64651023; imaginary-axis root: False; RC_k: False
+k =  19 (n =  40): roots with Re>0: 3; numeric max Re over roots != 2: 0.71135948; imaginary-axis root: False; RC_k: False
+k =  20 (n =  42): roots with Re>0: 3; numeric max Re over roots != 2: 0.76939689; imaginary-axis root: False; RC_k: False
+k =  21 (n =  44): roots with Re>0: 3; numeric max Re over roots != 2: 0.8216457; imaginary-axis root: False; RC_k: False
+k =  22 (n =  46): roots with Re>0: 3; numeric max Re over roots != 2: 0.8689352; imaginary-axis root: False; RC_k: False
+k =  23 (n =  48): roots with Re>0: 3; numeric max Re over roots != 2: 0.9119443; imaginary-axis root: False; RC_k: False
+k =  24 (n =  50): roots with Re>0: 3; numeric max Re over roots != 2: 0.95123392; imaginary-axis root: False; RC_k: False
+k =  25 (n =  52): roots with Re>0: 3; numeric max Re over roots != 2: 0.9872714; imaginary-axis root: False; RC_k: False
+k =  26 (n =  54): roots with Re>0: 3; numeric max Re over roots != 2: 1.0204491; imaginary-axis root: False; RC_k: False
+k =  27 (n =  56): roots with Re>0: 3; numeric max Re over roots != 2: 1.051099; imaginary-axis root: False; RC_k: False
+k =  28 (n =  58): roots with Re>0: 3; numeric max Re over roots != 2: 1.0795033; imaginary-axis root: False; RC_k: False
+k =  29 (n =  60): roots with Re>0: 3; numeric max Re over roots != 2: 1.1059041; imaginary-axis root: False; RC_k: False
+k =  30 (n =  62): roots with Re>0: 3; numeric max Re over roots != 2: 1.1305097; imaginary-axis root: False; RC_k: False
+k =  31 (n =  64): roots with Re>0: 3; numeric max Re over roots != 2: 1.1535005; RC_k: False
+k =  32 (n =  66): roots with Re>0: 3; numeric max Re over roots != 2: 1.1750334; RC_k: False
+k =  33 (n =  68): roots with Re>0: 3; numeric max Re over roots != 2: 1.1952457; RC_k: False
+k =  34 (n =  70): roots with Re>0: 3; numeric max Re over roots != 2: 1.214258; RC_k: False
+k =  35 (n =  72): roots with Re>0: 3; numeric max Re over roots != 2: 1.2321763; RC_k: False
+k =  36 (n =  74): roots with Re>0: 3; numeric max Re over roots != 2: 1.2490947; RC_k: False
+k =  37 (n =  76): roots with Re>0: 3; numeric max Re over roots != 2: 1.2650966; RC_k: False
+k =  38 (n =  78): roots with Re>0: 3; numeric max Re over roots != 2: 1.2802566; RC_k: False
+k =  39 (n =  80): roots with Re>0: 3; numeric max Re over roots != 2: 1.294641; RC_k: False
+k =  40 (n =  82): roots with Re>0: 3; numeric max Re over roots != 2: 1.3083096; RC_k: False
+k =  41 (n =  84): roots with Re>0: 3; RC_k: False
+k =  42 (n =  86): roots with Re>0: 3; RC_k: False
+k =  43 (n =  88): roots with Re>0: 3; RC_k: False
+k =  44 (n =  90): roots with Re>0: 3; RC_k: False
+k =  45 (n =  92): roots with Re>0: 3; RC_k: False
+k =  46 (n =  94): roots with Re>0: 3; RC_k: False
+k =  47 (n =  96): roots with Re>0: 3; RC_k: False
+k =  48 (n =  98): roots with Re>0: 3; RC_k: False
+k =  49 (n = 100): roots with Re>0: 3; RC_k: False
+k =  50 (n = 102): roots with Re>0: 3; RC_k: False
+k =  51 (n = 104): roots with Re>0: 3; RC_k: False
+k =  52 (n = 106): roots with Re>0: 3; RC_k: False
+k =  53 (n = 108): roots with Re>0: 3; RC_k: False
+k =  54 (n = 110): roots with Re>0: 3; RC_k: False
+k =  55 (n = 112): roots with Re>0: 3; RC_k: False
+k =  56 (n = 114): roots with Re>0: 5; RC_k: False
+k =  57 (n = 116): roots with Re>0: 5; RC_k: False
+k =  58 (n = 118): roots with Re>0: 5; RC_k: False
+k =  59 (n = 120): roots with Re>0: 5; RC_k: False
+k =  60 (n = 122): roots with Re>0: 5; RC_k: False
+first k <= 60 with RC_k false: 12
+
+(4) Radon fixed point check u_b = T[u_b] (mpmath, 30 digits)
+  n= 3 R=1 b=3.0 (b<=-R^-2: False) s=0.7: T[u_b](s)-u_b(s) = 8.06e-19
+  n= 3 R=2 b=-0.1 (b<=-R^-2: False) s=0.9: T[u_b](s)-u_b(s) = -3.34e-18
+  n= 3 R=1 b=-1.5 (b<=-R^-2: True) s=0.7: T[u_b](s)-u_b(s) = -1.16e-17
+  n= 3 R=0.8 b=-2.5 (b<=-R^-2: True) s=0.5: T[u_b](s)-u_b(s) = -1.91e-18
+  n= 4 R=1 b=3.0 (b<=-R^-2: False) s=0.7: T[u_b](s)-u_b(s) = 0.0
+  n= 4 R=2 b=-0.1 (b<=-R^-2: False) s=0.9: T[u_b](s)-u_b(s) = 0.0
+  n= 4 R=1 b=-1.5 (b<=-R^-2: True) s=0.7: T[u_b](s)-u_b(s) = 0.0
+  n= 4 R=0.8 b=-2.5 (b<=-R^-2: True) s=0.5: T[u_b](s)-u_b(s) = 1.97e-31
+  n= 5 R=1 b=3.0 (b<=-R^-2: False) s=0.7: T[u_b](s)-u_b(s) = 9.86e-32
+  n= 5 R=2 b=-0.1 (b<=-R^-2: False) s=0.9: T[u_b](s)-u_b(s) = 0.0
+  n= 5 R=1 b=-1.5 (b<=-R^-2: True) s=0.7: T[u_b](s)-u_b(s) = 1.97e-31
+  n= 5 R=0.8 b=-2.5 (b<=-R^-2: True) s=0.5: T[u_b](s)-u_b(s) = 0.0
+  n= 6 R=1 b=3.0 (b<=-R^-2: False) s=0.7: T[u_b](s)-u_b(s) = 9.86e-32
+  n= 6 R=2 b=-0.1 (b<=-R^-2: False) s=0.9: T[u_b](s)-u_b(s) = 0.0
+  n= 6 R=1 b=-1.5 (b<=-R^-2: True) s=0.7: T[u_b](s)-u_b(s) = -1.97e-31
+  n= 6 R=0.8 b=-2.5 (b<=-R^-2: True) s=0.5: T[u_b](s)-u_b(s) = 0.0
+  n= 7 R=1 b=3.0 (b<=-R^-2: False) s=0.7: T[u_b](s)-u_b(s) = 9.86e-32
+  n= 7 R=2 b=-0.1 (b<=-R^-2: False) s=0.9: T[u_b](s)-u_b(s) = 0.0
+  n= 7 R=1 b=-1.5 (b<=-R^-2: True) s=0.7: T[u_b](s)-u_b(s) = 0.0
+  n= 7 R=0.8 b=-2.5 (b<=-R^-2: True) s=0.5: T[u_b](s)-u_b(s) = 0.0
+  n= 8 R=1 b=3.0 (b<=-R^-2: False) s=0.7: T[u_b](s)-u_b(s) = 9.86e-32
+  n= 8 R=2 b=-0.1 (b<=-R^-2: False) s=0.9: T[u_b](s)-u_b(s) = 0.0
+  n= 8 R=1 b=-1.5 (b<=-R^-2: True) s=0.7: T[u_b](s)-u_b(s) = 1.97e-31
+  n= 8 R=0.8 b=-2.5 (b<=-R^-2: True) s=0.5: T[u_b](s)-u_b(s) = 0.0
+  n= 9 R=1 b=3.0 (b<=-R^-2: False) s=0.7: T[u_b](s)-u_b(s) = 0.0
+  n= 9 R=2 b=-0.1 (b<=-R^-2: False) s=0.9: T[u_b](s)-u_b(s) = -3.94e-31
+  n= 9 R=1 b=-1.5 (b<=-R^-2: True) s=0.7: T[u_b](s)-u_b(s) = -1.97e-31
+  n= 9 R=0.8 b=-2.5 (b<=-R^-2: True) s=0.5: T[u_b](s)-u_b(s) = 0.0
+  n=10 R=1 b=3.0 (b<=-R^-2: False) s=0.7: T[u_b](s)-u_b(s) = 9.86e-32
+  n=10 R=2 b=-0.1 (b<=-R^-2: False) s=0.9: T[u_b](s)-u_b(s) = 0.0
+  n=10 R=1 b=-1.5 (b<=-R^-2: True) s=0.7: T[u_b](s)-u_b(s) = 0.0
+  n=10 R=0.8 b=-2.5 (b<=-R^-2: True) s=0.5: T[u_b](s)-u_b(s) = 0.0

@@ -1,0 +1,19 @@
+=== n = 8 (k = 3), R = 2, Z = 3, jet order N = 7 (coefficients up to y^14) ===
+ order 0: 
+ order 1: (i)_1 -> b_1 = 1/(24*p1)
+ order 2: moments fixed: MU0=8*(64*p1**4 - 8*p1**3 + p1**2 - 2*p2)/(5*p1**4), MU1=-8*(4*p1**3 - p1**2 + 2*p2)/(5*p1**4), MU2=8*(p1**2 - 2*p2)/(5*p1**4) | (i)_2 pivot d/db_2 = 7077888*p1**4/5
+ order 3: (ii)_3 pivot d/da_3 = 4/(5*p1**6);  (i)_3 pivot d/db_3 = 1019215872*p1**6/5
+ order 4: (ii)_4 pivot d/da_4 = 1/(5*p1**8);  (i)_4 pivot d/db_4 = 146767085568*p1**8/5
+ order 5: (ii)_5 pivot d/da_5 = 1/(20*p1**10);  (i)_5 pivot d/db_5 = 21134460321792*p1**10/5
+ order 6: (ii)_6 pivot d/da_6 = 1/(80*p1**12);  (i)_6 pivot d/db_6 = 3043362286338048*p1**12/5
+ order 7: (ii)_7 pivot d/da_7 = 1/(320*p1**14);  (i)_7 pivot d/db_7 = 438244169232678912*p1**14/5
+ all equations (i)_1..(i)_7, (ii)_0..(ii)_7 hold identically in the free parameters: True
+ free parameters = ellipse values [-1/9, -1/324] reproduce E_(R,Z): a: True, b: True
+   a_1 = p1
+   a_2 = p2
+   a_3 = (3645*p1**7 + 2*p1**4 - 8*p1**2*p2 + 32*p2**2)/(8*p1)
+   a_4 = -(3645*p1**9 - 349920*p1**7*p2 + 8*p1**6 - 208*p1**4*p2 + 736*p1**2*p2**2 - 1536*p2**3)/(64*p1**2)
+   b_1 = 1/(24*p1)
+   b_2 = -(p1**2 + p2)/(2592*p1**4)
+   b_3 = -(54675*p1**7 - 124*p1**4 - 368*p1**2*p2 + 128*p2**2)/(24634368*p1**7)
+   b_4 = (7381125*p1**9 - 13996800*p1**7*p2 - 6552*p1**6 - 48016*p1**4*p2 + 39904*p1**2*p2**2 - 34816*p2**3)/(92231073792*p1**10)
