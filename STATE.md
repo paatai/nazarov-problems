@@ -1930,7 +1930,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Clean blind F2 (10:10 PT): **R1 PROVED** (only lem:pointwise; clean access); copied into the target; AUDIT addendum: Theorem I = hostile + two level-1 blinds.
   Paper v6 written (10:40 PT; 72 pp.; main.tex 75687543…, main.pdf a8ac3107…; the writer already filled the F2 sentence from the AUDIT addendum,
   §1.11 line 507). Paper v6 audits 1 (bc-d7f24df7…) and 2 (bc-b0b45f5a…) launched. Audit 1 (11:07 PT): PASS WITH FIXES (RF1 C₁ wording for |p| > ½;
-  RF2 item (q) margins vs signed c; RF3 disclosure wording; optional: two one-sided roundings 34.0 → 33.99, 7.1e−15 → 7.2e−15). Awaiting audit 2, then revision 1.
+  RF2 item (q) margins vs signed c; RF3 disclosure wording; optional: two one-sided roundings 34.0 → 33.99, 7.1e−15 → 7.2e−15). Audit 2 (11:10 PT): PASS WITH FIXES (R1 = RF1,
+  R2 = RF2; optional O1–O5). Revision 1 (11:11 PT): 12 replacements; main.tex 9c8ce8e3…, main.pdf e786678a…, 72 pp.; confirmations requested from both auditors.
 - N178 constructor F done (09:07 PT): claims **log γ is needed** (‖P_Tρ₀‖_∞ ≥ cγ^{1/2}T⁻¹log γ for γ ≥ γ₀, 1 ≤ T ≤ γ^{1/2}) and the upper bound for all t ≥ 1 ⟹
   **exact order γ^{1/2}log γ on t ∈ [1,2]**. Hostile F (bc-bebcb1f2…) and blind F (bc-dbb011d4…; R1–R6) launched (09:10 PT).
   Hostile F (09:32 PT): F1, F8, F9 VALID (minor fixes 1–4; F8's a < 1 < r₀ hitting-density dependency to disclose); NEW AFAWCT. Blind F (09:36 PT):
