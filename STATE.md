@@ -1782,7 +1782,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N082 paper v2 writer done (05:58 PT): 20 pp. (v1: 14); title '… is not uniformly Lipschitz' (was 'bi-Lipschitz'); new §8 (Lemma 8.2 Belinskiĭ, Lemma 8.4 =
   Lemma C, Prop. 8.6 classical method, Theorem G λ_δ ≥ c₀, Theorem H, Remark 8.11 blind's ring-theorem steps); §9 Cor. 9.2 (prob:lip answered negatively, with
   c₁|λ| < 1); md5 1747e5d0… / 06328fe9…; clean build. Flags: [LV p. 222], [Ah] not accessed; Prop. 8.6 / Remark 8.11 one check each; ‡ quantifier step in Thm H.
-  Source + STATUS + code committed (PDF held back); two v2 paper audits launched.
+  Source + STATUS + code committed (PDF held back; b7d631c3); two v2 paper audits launched: auditor 1 bc-570294ef… (mathematics; ‡ quantifier step; title), auditor 2
+  bc-8e785c55… (consistency, credits, bibliography incl. [LV]/[Ah], code).
   N178 constructor C done (04:17 PT; unaudited): Bessel bounds (F2a sharp, F2b), conj:F, conj:L(iii) strong form, universal on-diagonal bound ⟹ **sup_{t≥1}‖P_t‖^rad
   ≤ max{320, 10.7 + 9.7γ^{1/4}} (exact order γ^{1/4}, prob:radial)**, avoiding conj:L(ii) (which fails as stated for large a, numerically). Hostile C (bc-60b933ae…) and
   blind C (bc-76edd811…) launched (04:22 PT).
@@ -1863,6 +1864,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N178 paper v3 writer done (05:38 PT): 31 pp. (v2: 24), title unchanged; new §8 (Theorem I radial bound, Theorem J = conj:F, item (iii) strong form, item (ii)
   false — Prop. 8.18), Theorem F at every radius, erratum 0.1962 → ≥ 0.19947; md5 3abfb3fa… / eecbc73d…; clean build. Source + STATUS + code committed (PDF held
   back; b2cea8f8); two v3 paper audits launched: auditor 1 bc-08d7653f… (mathematics), auditor 2 bc-f6bd6373… (consistency, credits, bibliography, code).
+  N178 paper v3 audit 2 (06:02 PT): PASS WITH FIXES (5 minor: DLMF 8.2.6; Prop. 8.12 is used in Lemma 8.16; Remark 7.4(d) grid and 0.218; credits: hostile m8, m9
+  not applicable; ε(400) = 0.0147); §8 correct; references verified. Awaiting audit 1.
 - N178 constructor D done (05:56 PT): the coordinator's target (γ^{1/4} for all data) was false — the first pass's Theorem A1 gives β ≥ 1/2; proved: data in a fixed
   ball keep the radial order γ^{1/4} (Thm D1, Cor. D1′), and **‖P_t‖_{1→∞} ≤ Cγ^{3/4} for all data, t ≥ 2 (Thm D2)** ⟹ 1/2 ≤ β_2 ≤ 3/4 (source: ≤ Cγ); missing lemma
   (M2D) for γ^{1/2}log γ. Hostile D (bc-905b056c…) and blind D (bc-384c6422…; level 1, R1–R5) launched (06:00 PT).
