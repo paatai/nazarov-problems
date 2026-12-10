@@ -1875,6 +1875,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N178 paper v3 audit 1 (06:09 PT): PASS WITH FIXES (R1 Prop. 8.12 coefficients; R2 0.2171; R3 † on Lemmas 8.11, 8.16 and ε(γ), §1.9 sentences; R4 κ; R5 m9 not
   made). Revision 1 by the coordinator (06:10 PT; 14 replacements merging both; 31 pp.; md5 ec2d44e6… / 8b65e9ff…; clean build); confirmations requested.
   Audit 1 confirmation (06:17 PT): PASS. Audit 2 confirmation (06:17 PT): PASS → **N178 PAPER v3 FINAL (31 pp.)**; main.pdf committed; sheet and README updated.
+- N029 constructor D done (07:15 PT): claims **Question (a) for EVERY p** (Bourgain's dimension-free L² bound for centred maximal operators + the centred transport:
+  ‖M₁f‖_p^p ≥ (1 + κ_n²/(κ_n² + 16(p−1)²A_K²))‖f‖_p^p). Hostile D (bc-7cfaced7…; Bourgain citation + novelty) and blind D (bc-196f13cf…; R1–R4) launched (07:19 PT).
+- N178 constructor E done (07:15 PT): claims **‖P_t‖_{1→∞} ≤ Cγ^{1/2}log γ (t ≥ 2) ⟹ exponent exactly ½** (Lemma E4 replaces the false (M2D)). Hostile E
+  (bc-3705946f…) and blind E (bc-c727e4f2…; R1–R4) launched (07:19 PT).
 - N112 constructor E done (07:06 PT): claims **n = 4 without smoothness** (E2 ends: one vanishing factor suffices, equator not a ridge; E1 interior with h ∈ C¹;
   E3: every BP5 body of revolution in ℝ⁴ is an ellipsoid ⟹ all even n ≥ 4). Hostile E (bc-b70b5840…) and blind E (bc-842ac41b…; level 1, R1–R4) launched (07:09 PT).
 - N029 paper v3 audit 2 (07:06 PT): PASS WITH FIXES (R1–R8, 11 pairs: range p < 1 + λ (not ≤, not 1/(1 − γ_n)); Theorem 6.6 ≤; annulus/disc; §6.6 checks; Melas,

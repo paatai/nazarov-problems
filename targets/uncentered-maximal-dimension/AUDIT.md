@@ -111,3 +111,12 @@ earlier upper bound for cubes, ε*_cube ≍ 1 in n)**; at p = 2, ε*(n,2,1) ≥ 
 (κ_n sharp for this kernel). Required fixes: hostile F1a, F1b, F2. Novelty: C1–C4 NEW AS FAR AS WE CAN TELL (possibly folklore). **N029 stays PARTIAL (stronger).**
 Open: Question (a) for p ≥ 2 (at p = 2 between order 1/n and a constant; for p > 2 only IJN's exponentially small gain), (M1) sup_n C^cov_n < 2, the sharp value
 (p/(p−1))^(1/p) − 1 for cubes, growth for balls, Question (b) below the fixed-point range. Paper version 3 writer launched.
+
+## Fourth pass (constructor D, finished 2026-12-10 07:15 PT; `constructor_D.md`, 301 lines, md5 edcef88418de47e9986134fa973f82d8) — UNAUDITED
+Target: Question (a) for p ≥ 2. Claims [proved, using one cited theorem: Bourgain 1986, dimension-free L² bound for centred maximal operators of symmetric convex
+bodies]: **Lemma D1** (duality: the coverage ρ_U of the third-pass average satisfies ∫ρ_U^q ≤ A^q|U| when ‖M₀^K‖_{L^{q′}} ≤ A, since each S(c) is centred at c);
+Proposition D2 (weak gain inequality at every level with an error ∝ |{Mf > t}|); Lemma D3 (levels); **Theorem D4: ‖M₁f‖_p^p ≥ (1 + κ_n²/(κ_n² + 16(p−1)²A_K²))‖f‖_p^p,
+A_K = ‖M₀^K‖_{L²}; with A_K ≤ A₀ (Bourgain): ε*_K(n,p,1) ≥ 1/(66A₀²p³) for p ≥ 2, uniformly in n and K — Question (a) answered for EVERY p**; Theorem D4(s) (other
+exponents); Proposition D6 (the coverage is unbounded: ½log(1/(y₁(1−y₁))) on slabs); Proposition D7 (two-sided coverage ⟹ (M2); the IJN mechanism). [numerical]
+exact cube coverage n ≤ 40 (E[ρ²] ≈ 1.17, n-stable); 1D check of D2. Missing lemma (TSC_β) (two-sided coverage, β free of n) for the sharp (M2) and rate 1/(p−1).
+Hostile audit D (with the Bourgain citation check and a novelty search) and blind reconstruction D (level 1, `blind_statements_D.md`: R1–R4) launched (07:19 PT).

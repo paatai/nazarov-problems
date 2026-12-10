@@ -138,3 +138,11 @@ false as stated (p_v(y,y) ≥ 0.008/v for small v, so the integral diverges); th
 Required fixes: hostile F1–F7 (F7: retag (M2D) and D3). Novelty: the skew-product technique KNOWN; Corollary D1′ and Theorem D2 NEW AS FAR AS WE CAN TELL.
 **N178 stays PARTIAL (stronger).** Open: the exact non-radial exponent in [½, ¾] (the numerics suggest ½ up to a logarithm); Q2(b) (the delay); the two-sided form
 outside the regime. Paper version 4 writer launched.
+
+## Fifth pass (constructor E, finished 2026-12-10 07:15 PT; `constructor_E.md`, 335 lines, md5 3e4201391b61cb0091b516ccca134f36) — UNAUDITED
+Target: the exact non-radial exponent. Claims [proved, from passes 1–4 plus three new lemmas]: **Theorem E: ‖P_t‖_{1→∞} ≤ Cγ^{1/2}log γ for all γ ≥ 100, t ≥ 2**
+(C absolute, e.g. 4.3·10³); **Corollary E1: with Theorem A1, lim log N(γ,2)/log γ = ½ (β₂ = ½)**; Lemma E2 (upcrossing ≤ C(1+V)γ²e^{−3γ/32}); Lemma E3 (radial
+kernel next to a level); **Lemma E4 (the correct replacement of the false (M2D): the angular-weighted integrated kernel from a circle is O(1 + log⁺(V/α)))**;
+Proposition E5 (two-clock decomposition at the hitting time of a circle just outside the target). [conditional on rem:route] the log γ coefficient of the delay is
+exactly 1/c on that route. [numerical] max sup p₂/γ^{1/2} = 0.057, 0.054, 0.052 (γ = 100, 400, 1600). Open: whether the log γ is needed; T ∈ (1,2).
+Hostile audit E and blind reconstruction E (level 1, `blind_statements_E.md`: R1–R4) launched (07:19 PT).
