@@ -311,3 +311,14 @@ Corollary 7.9 (with F2), Proposition 7.10, Lemmas 8.1, 8.2. Required fixes: host
 stronger):** the paper's Problems prob:full and prob:gaps are answered for every k-reflectionless measure, hence for all reflectionless product measures, with no
 condition beyond the definition; open: whether (H1) holds near A′ (Lemma H1-loc), Lemma NS (⟺ ν(A″) = 0), the full description (half-line measures of intermediate
 growth; non-product measures beyond concentric spheres). Paper version 7 writer launched.
+
+## Eighth pass (constructor H, finished 2026-12-10 13:33 PT; `constructor_H.md`, md5 6b4b9bd7691914c36f970c8785202c5a) — UNAUDITED; no audit commissioned
+Targets: Lemma NS (ν(A″) = 0) and Lemma H1-loc. **Neither reached.** Claimed [proved] without (H1), from two-pass inputs: Lemma H (for a bounded gap (a,b) of length
+g: ν{a} + ν{b} ≥ c_β∫_{ℝ∖[a,b]}min{1, (g/dist(τ,[a,b]))^{1+β}}dν — a new proof that every gap has an atom at an endpoint); Lemma Z (screened windows carry mass
+≤ C(b−a)^β × an outside integral); Theorem P (∫M_R dν ≤ (2/c_β)ν(A ∩ [−R−1, R+1]), M_R summing the gap weights); corollaries: S has porosity 0 at ν-a.e. point that is
+not a gap endpoint, so NS holds when S is porous at ν-a.e. point of A″; NS when atoms p_n → x satisfy dist(p_n, S∖{p_n}) ≥ θ|p_n − x|; a central Cantor set with
+Σε_n^{1+β} = ∞ carries no mass; Lemma U (ν{p} ≤ C_β∫min{1, (g_p/|τ−p|)^{1+β}}dν). [heuristic] a fat Cantor set with one atom of weight ≈ C_βρ|G| in each gap G is
+consistent with all proved constraints and would give ν(A″) > 0 with (H1): NS may be false. [numerical] one hole with an atom: w/(ρ̄g) ≈ 1.11, 1.21, 1.40 at
+β = 0.3, 0.5, 0.8. Missing for a counterexample to NS: Lemma C (adding many small holes keeps a measure reflectionless) and a weak-limit step. H1-loc: [failed].
+Coordinator's decision (2026-12-10 13:36 PT, owner directive): partial results that do not change the status of N060 or the open problems of the paper (NS and
+H1-loc remain open); recorded unaudited, no audit commissioned.

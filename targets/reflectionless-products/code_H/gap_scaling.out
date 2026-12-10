@@ -1,0 +1,13 @@
+beta=0.3 n=8 g=0.10000 rel.resid=2.4e-05 min(poly)=9.0351 w/(rho_bar*g)=1.11946 [16s]
+beta=0.3 n=8 g=0.05000 rel.resid=4.1e-04 min(poly)=18.0758 w/(rho_bar*g)=1.11275 [17s]
+beta=0.3 n=8 g=0.02500 rel.resid=3.0e-03 min(poly)=36.1196 w/(rho_bar*g)=1.11098 [19s]
+beta=0.3 n=8 g=0.01250 rel.resid=1.2e-02 min(poly)=71.8856 w/(rho_bar*g)=1.11546 [20s]
+beta=0.5 n=8 g=0.10000 rel.resid=5.5e-05 min(poly)=8.3366 w/(rho_bar*g)=1.22467 [12s]
+beta=0.5 n=8 g=0.05000 rel.resid=8.9e-04 min(poly)=16.6904 w/(rho_bar*g)=1.21095 [13s]
+beta=0.5 n=8 g=0.02500 rel.resid=6.2e-03 min(poly)=33.3635 w/(rho_bar*g)=1.20622 [14s]
+beta=0.5 n=8 g=0.01250 rel.resid=2.5e-02 min(poly)=66.3849 w/(rho_bar*g)=1.21047 [14s]
+beta=0.8 n=8 g=0.10000 rel.resid=1.3e-04 min(poly)=7.1796 w/(rho_bar*g)=1.44700 [21s]
+beta=0.8 n=8 g=0.05000 rel.resid=2.0e-03 min(poly)=14.4114 w/(rho_bar*g)=1.41576 [22s]
+beta=0.8 n=8 g=0.02500 rel.resid=1.4e-02 min(poly)=28.8706 w/(rho_bar*g)=1.40237 [24s]
+beta=0.8 n=8 g=0.01250 rel.resid=5.3e-02 min(poly)=57.5524 w/(rho_bar*g)=1.40051 [25s]
+DONE
