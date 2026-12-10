@@ -1,0 +1,27 @@
+main.tex md5 d78577e08b2bade4102091f9a07f11a4, 876 lines
+14 old/new pairs in AUDIT_paper_1_v2.md: 7 required, 7 optional
+  required 1: occurs 1 time(s), starts on line 161, label says l. 161: 'or if $n$ is even and $n\\le130$, then $K=E_{R,Z}$.'
+  required 2: occurs 1 time(s), starts on line 708, label says l. 708: 'In particular $K=E_{R,Z}$ for every even $n\\le130$ (Rema'
+  required 3: occurs 1 time(s), starts on line 176, label says l. 176: 'Statements of \\S\\ref{sec:higher} that were checked by on'
+  required 4: occurs 1 time(s), starts on line 724, label says l. 724: 'For $k\\ge12$ this root condition fails,'
+  required 5: occurs 1 time(s), starts on line 627, label says l. 627: 'For $n=4$ there are no free data, and $K=E_{R,Z}$ is The'
+  required 6: occurs 1 time(s), starts on line 627, label says l. 627: 'is purely formal, and analyticity does not reduce the nu'
+  required 7: occurs 1 time(s), starts on line 165, label says l. 165: 'Part (a) contains Theorem~\\ref{thmC}(b), where both radi'
+  optional 1: occurs 1 time(s), starts on line 724, label says l. 724: 'where $y_k>0$ solves $\\prod_{j<k}(y^2+(2j+1)^2)=((2k+1)!'
+  optional 2: occurs 1 time(s), starts on line 696, label says l. 696: '(for $k\\le64$ there is exactly one such root if $k$ is e'
+  optional 3: occurs 1 time(s), starts on line 622, label says l. 622: 'so $\\partial M$ is a smooth curve near $(R,0)$,'
+  optional 4: occurs 1 time(s), starts on line 539, label says l. 539: 'For $n\\ge5$, \\cite[Lemma~5.2]{AK15} computes the second '
+  optional 5: occurs 1 time(s), starts on line 610, label says l. 610: 'The $k-1$ identities missing for a proof that $K=E_{R,Z}'
+  optional 6: occurs 1 time(s), starts on line 780, label says l. 780: 'and their curvature radius at the equator is the moment '
+  optional 7: occurs 1 time(s), starts on line 714, label says l. 714: 'Since $Y(\\tau)\\to0$, $Y(\\tau_0)\\in S$ for large $\\tau_0$'
+all old texts unique and on the stated lines: True
+copy with the required fixes (7 pairs): build exit 0; 25 pages; warnings/errors in the log: 0; '??' in the source: 0
+copy with the required fixes and optional 1 only (8 pairs): build exit 0; 25 pages; warnings/errors in the log: 0; '??' in the source: 0
+copy with the required fixes and optional 2 only (8 pairs): build exit 0; 25 pages; warnings/errors in the log: 0; '??' in the source: 0
+copy with the required fixes and optional 3 only (8 pairs): build exit 0; 25 pages; warnings/errors in the log: 0; '??' in the source: 0
+copy with the required fixes and optional 4 only (8 pairs): build exit 0; 25 pages; warnings/errors in the log: 0; '??' in the source: 0
+copy with the required fixes and optional 5 only (8 pairs): build exit 0; 25 pages; warnings/errors in the log: 0; '??' in the source: 0
+copy with the required fixes and optional 6 only (8 pairs): build exit 0; 25 pages; warnings/errors in the log: 0; '??' in the source: 0
+copy with the required fixes and optional 7 only (8 pairs): build exit 0; 25 pages; warnings/errors in the log: 0; '??' in the source: 0
+copy with the required and all optional fixes (14 pairs): build exit 0; 25 pages; warnings/errors in the log: 1; '??' in the source: 0
+   Underfull \vbox (badness 6876) has occurred while \output is active []

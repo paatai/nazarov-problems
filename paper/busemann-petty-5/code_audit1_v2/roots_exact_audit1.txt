@@ -1,0 +1,80 @@
+Q_k(nu) = prod_(j<k)(nu+2j+1) - (2k+1)!!, k = 1..64
+columns: k, n, (A) #Re>0 from Hurwitz minors (exact), (B) 1+2floor(Theta_k/2pi), Theta_k, dist(Theta_k,2piZ),
+         (C) deg gcd(U,V) [0 = no imaginary root], (D) deg gcd(Q,Q') [0 = simple roots], (E) real roots
+k=  1 n=  4 (A) 1 (B) 1 Theta=   1.23095941734 dist=  1.23096 (C) 0 (D) 0 (E) 2 ok
+k=  2 n=  6 (A) 1 (B) 1 Theta=   2.09625707327 dist=  2.09626 (C) 0 (D) 0 (E) 2, one in (-6.0000, -6.0000) ok
+k=  3 n=  8 (A) 1 (B) 1 Theta=   2.78206278575 dist=  2.78206 (C) 0 (D) 0 (E) 2 ok
+k=  4 n= 10 (A) 1 (B) 1 Theta=   3.35789044393 dist=  2.92529 (C) 0 (D) 0 (E) 2, one in (-10.0000, -10.0000) ok
+k=  5 n= 12 (A) 1 (B) 1 Theta=   3.85823257466 dist=  2.42495 (C) 0 (D) 0 (E) 2 ok
+k=  6 n= 14 (A) 1 (B) 1 Theta=   4.30300578907 dist=  1.98018 (C) 0 (D) 0 (E) 2, one in (-14.0000, -14.0000) ok
+k=  7 n= 16 (A) 1 (B) 1 Theta=   4.70487245418 dist=  1.57831 (C) 0 (D) 0 (E) 2 ok
+k=  8 n= 18 (A) 1 (B) 1 Theta=   5.07244084337 dist=  1.21074 (C) 0 (D) 0 (E) 2, one in (-18.0000, -18.0000) ok
+k=  9 n= 20 (A) 1 (B) 1 Theta=   5.41185991216 dist= 0.871325 (C) 0 (D) 0 (E) 2 ok
+k= 10 n= 22 (A) 1 (B) 1 Theta=    5.7276923588 dist= 0.555493 (C) 0 (D) 0 (E) 2, one in (-22.0000, -22.0000) ok
+k= 11 n= 24 (A) 1 (B) 1 Theta=   6.02342775969 dist= 0.259758 (C) 0 (D) 0 (E) 2 ok
+k= 12 n= 26 (A) 3 (B) 3 Theta=   6.30180143965 dist=0.0186161 (C) 0 (D) 0 (E) 2, one in (-26.0000, -26.0000) ok
+k= 13 n= 28 (A) 3 (B) 3 Theta=   6.56500173125 dist= 0.281816 (C) 0 (D) 0 (E) 2 ok
+k= 14 n= 30 (A) 3 (B) 3 Theta=   6.81480977548 dist= 0.531624 (C) 0 (D) 0 (E) 2, one in (-30.0000, -30.0000) ok
+k= 15 n= 32 (A) 3 (B) 3 Theta=   7.05269679915 dist= 0.769511 (C) 0 (D) 0 (E) 2 ok
+k= 16 n= 34 (A) 3 (B) 3 Theta=   7.27989362053 dist= 0.996708 (C) 0 (D) 0 (E) 2, one in (-34.0000, -34.0000) ok
+k= 17 n= 36 (A) 3 (B) 3 Theta=   7.49744145916 dist=  1.21426 (C) 0 (D) 0 (E) 2 ok
+k= 18 n= 38 (A) 3 (B) 3 Theta=   7.70622982518 dist=  1.42304 (C) 0 (D) 0 (E) 2, one in (-38.0000, -38.0000) ok
+k= 19 n= 40 (A) 3 (B) 3 Theta=   7.90702527265 dist=  1.62384 (C) 0 (D) 0 (E) 2 ok
+k= 20 n= 42 (A) 3 (B) 3 Theta=   8.10049356073 dist=  1.81731 (C) 0 (D) 0 (E) 2, one in (-42.0000, -42.0000) ok
+k= 21 n= 44 (A) 3 (B) 3 Theta=   8.28721697214 dist=  2.00403 (C) 0 (D) 0 (E) 2 ok
+k= 22 n= 46 (A) 3 (B) 3 Theta=   8.46770801657 dist=  2.18452 (C) 0 (D) 0 (E) 2, one in (-46.0000, -46.0000) ok
+k= 23 n= 48 (A) 3 (B) 3 Theta=   8.64242039588 dist=  2.35924 (C) 0 (D) 0 (E) 2 ok
+k= 24 n= 50 (A) 3 (B) 3 Theta=   8.81175786832 dist=  2.52857 (C) 0 (D) 0 (E) 2, one in (-50.0000, -50.0000) ok
+k= 25 n= 52 (A) 3 (B) 3 Theta=   8.97608148107 dist=   2.6929 (C) 0 (D) 0 (E) 2 ok
+k= 26 n= 54 (A) 3 (B) 3 Theta=   9.13571552196 dist=  2.85253 (C) 0 (D) 0 (E) 2, one in (-54.0000, -54.0000) ok
+k= 27 n= 56 (A) 3 (B) 3 Theta=   9.29095245557 dist=  3.00777 (C) 0 (D) 0 (E) 2 ok
+k= 28 n= 58 (A) 3 (B) 3 Theta=   9.44205704678 dist=  3.12431 (C) 0 (D) 0 (E) 2, one in (-58.0000, -58.0000) ok
+k= 29 n= 60 (A) 3 (B) 3 Theta=   9.58926982838 dist=   2.9771 (C) 0 (D) 0 (E) 2 ok
+k= 30 n= 62 (A) 3 (B) 3 Theta=   9.73281003541 dist=  2.83356 (C) 0 (D) 0 (E) 2, one in (-62.0000, -62.0000) ok
+k= 31 n= 64 (A) 3 (B) 3 Theta=   9.87287810242 dist=  2.69349 (C) 0 (D) 0 (E) 2 ok
+k= 32 n= 66 (A) 3 (B) 3 Theta=   10.0096578003 dist=  2.55671 (C) 0 (D) 0 (E) 2, one in (-66.0000, -66.0000) ok
+k= 33 n= 68 (A) 3 (B) 3 Theta=   10.1433180738 dist=  2.42305 (C) 0 (D) 0 (E) 2 ok
+k= 34 n= 70 (A) 3 (B) 3 Theta=   10.2740146294 dist=  2.29236 (C) 0 (D) 0 (E) 2, one in (-70.0000, -70.0000) ok
+k= 35 n= 72 (A) 3 (B) 3 Theta=   10.4018913131 dist=  2.16448 (C) 0 (D) 0 (E) 2 ok
+k= 36 n= 74 (A) 3 (B) 3 Theta=   10.5270813113 dist=  2.03929 (C) 0 (D) 0 (E) 2, one in (-74.0000, -74.0000) ok
+k= 37 n= 76 (A) 3 (B) 3 Theta=   10.6497082011 dist=  1.91666 (C) 0 (D) 0 (E) 2 ok
+k= 38 n= 78 (A) 3 (B) 3 Theta=   10.7698868733 dist=  1.79648 (C) 0 (D) 0 (E) 2, one in (-78.0000, -78.0000) ok
+k= 39 n= 80 (A) 3 (B) 3 Theta=   10.8877243452 dist=  1.67865 (C) 0 (D) 0 (E) 2 ok
+k= 40 n= 82 (A) 3 (B) 3 Theta=   11.0033204793 dist=  1.56305 (C) 0 (D) 0 (E) 2, one in (-82.0000, -82.0000) ok
+k= 41 n= 84 (A) 3 (B) 3 Theta=   11.1167686206 dist=   1.4496 (C) 0 (D) 0 (E) 2 ok
+k= 42 n= 86 (A) 3 (B) 3 Theta=   11.2281561643 dist=  1.33821 (C) 0 (D) 0 (E) 2, one in (-86.0000, -86.0000) ok
+k= 43 n= 88 (A) 3 (B) 3 Theta=   11.3375650613 dist=  1.22881 (C) 0 (D) 0 (E) 2 ok
+k= 44 n= 90 (A) 3 (B) 3 Theta=    11.445072271 dist=   1.1213 (C) 0 (D) 0 (E) 2, one in (-90.0000, -90.0000) ok
+k= 45 n= 92 (A) 3 (B) 3 Theta=   11.5507501668 dist=  1.01562 (C) 0 (D) 0 (E) 2 ok
+k= 46 n= 94 (A) 3 (B) 3 Theta=   11.6546669016 dist= 0.911704 (C) 0 (D) 0 (E) 2, one in (-94.0000, -94.0000) ok
+k= 47 n= 96 (A) 3 (B) 3 Theta=   11.7568867363 dist= 0.809484 (C) 0 (D) 0 (E) 2 ok
+k= 48 n= 98 (A) 3 (B) 3 Theta=   11.8574703368 dist=   0.7089 (C) 0 (D) 0 (E) 2, one in (-98.0000, -98.0000) ok
+k= 49 n=100 (A) 3 (B) 3 Theta=    11.956475043 dist= 0.609896 (C) 0 (D) 0 (E) 2 ok
+k= 50 n=102 (A) 3 (B) 3 Theta=   12.0539551128 dist= 0.512416 (C) 0 (D) 0 (E) 2, one in (-102.0000, -102.0000) ok
+k= 51 n=104 (A) 3 (B) 3 Theta=   12.1499619431 dist= 0.416409 (C) 0 (D) 0 (E) 2 ok
+k= 52 n=106 (A) 3 (B) 3 Theta=   12.2445442725 dist= 0.321826 (C) 0 (D) 0 (E) 2, one in (-106.0000, -106.0000) ok
+k= 53 n=108 (A) 3 (B) 3 Theta=   12.3377483646 dist= 0.228622 (C) 0 (D) 0 (E) 2 ok
+k= 54 n=110 (A) 3 (B) 3 Theta=   12.4296181765 dist= 0.136752 (C) 0 (D) 0 (E) 2, one in (-110.0000, -110.0000) ok
+k= 55 n=112 (A) 3 (B) 3 Theta=   12.5201955131 dist=0.0461751 (C) 0 (D) 0 (E) 2 ok
+k= 56 n=114 (A) 5 (B) 5 Theta=   12.6095201676 dist=0.0431496 (C) 0 (D) 0 (E) 2, one in (-114.0000, -114.0000) ok
+k= 57 n=116 (A) 5 (B) 5 Theta=   12.6976300518 dist= 0.131259 (C) 0 (D) 0 (E) 2 ok
+k= 58 n=118 (A) 5 (B) 5 Theta=   12.7845613149 dist= 0.218191 (C) 0 (D) 0 (E) 2, one in (-118.0000, -118.0000) ok
+k= 59 n=120 (A) 5 (B) 5 Theta=   12.8703484536 dist= 0.303978 (C) 0 (D) 0 (E) 2 ok
+k= 60 n=122 (A) 5 (B) 5 Theta=   12.9550244131 dist= 0.388654 (C) 0 (D) 0 (E) 2, one in (-122.0000, -122.0000) ok
+k= 61 n=124 (A) 5 (B) 5 Theta=   13.0386206808 dist=  0.47225 (C) 0 (D) 0 (E) 2 ok
+k= 62 n=126 (A) 5 (B) 5 Theta=    13.121167373 dist= 0.554797 (C) 0 (D) 0 (E) 2, one in (-126.0000, -126.0000) ok
+k= 63 n=128 (A) 5 (B) 5 Theta=   13.2026933144 dist= 0.636323 (C) 0 (D) 0 (E) 2 ok
+k= 64 n=130 (A) 5 (B) 5 Theta=   13.2832261133 dist= 0.716855 (C) 0 (D) 0 (E) 2, one in (-130.0000, -130.0000) ok
+min dist(Theta_k, 2piZ) over k <= 64: 0.0186161 at k = 12; next 0.0431496 at k = 56
+all checks consistent for k <= 64: True
+
+Monotonicity (double precision, Newton): y_k and Theta_k for k = 1..3000
+  y_k and Theta_k strictly increasing for k <= 3000: True; y_k^2 < 8(k+1) for 2 <= k <= 3000: True
+  first k with floor(Theta_k/2pi) = m (so 1+2m roots with Re nu > 0): m=0: k=1, m=1: k=12, m=2: k=56, m=3: k=171, m=4: k=428, m=5: k=951, m=6: k=1946
+  Theta_3000 = 41.79997675, y_3000 = 11.52509632
+
+50-digit roots (simultaneous iteration) with largest real part other than 2:
+  k=11: -0.167638003 +- 4.94665771i; -5.70859504 +- 8.48902115i; #roots with Re>0 = 1
+  k=12: 0.011264709 +- 4.83591335i; -5.14463365 +- 8.56145003i; #roots with Re>0 = 3
+  k=55: 1.45441774 +- 3.20356568i; -0.0136170841 +- 6.58758427i; #roots with Re>0 = 3
+  k=56: 1.46143834 +- 3.18944034i; 0.0125914363 +- 6.55980011i; #roots with Re>0 = 5

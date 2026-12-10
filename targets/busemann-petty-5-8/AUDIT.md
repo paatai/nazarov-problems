@@ -96,3 +96,8 @@ k − 1 moment identities hold) — NEW AS FAR AS WE CAN TELL. KNOWN IN SUBSTANC
 regularity in substance (Alfonseca 2010, Prop. 8). Apply the hostile's fixes (attributions; T5.7 citation chain via Coddington–Levinson Theorems 4.1, 4.3, 4.5; minor
 fixes). **N112 stays PARTIAL (modest), extended.** Paper 95 version 2: add the higher-dimensional results and correct version 1's labels (Lemma `lem:even` is the
 classical inversion formula, KNOWN IN SUBSTANCE; cite Alfonseca–Kim Theorem 5.4 for Theorem B when n ≥ 5). Missing: Lemma M₆ (one moment identity in ℝ⁶).
+
+## Coordinator's correction to the second-pass verdict (2026-12-10 00:43 PT)
+The verdict above says "in every even n ≤ 130 … a Radon meridian gives an ellipsoid with no regularity". The hostile audit checked the root conditions only for
+k ≤ 60 (n ≤ 122); the blind reconstruction for k ≤ 64 (n ≤ 130). Under the protocol (both passes), the VERIFIED range is **even n ≤ 122**; the cases
+124 ≤ n ≤ 130 were checked by one verification pass (blind) only (paper audit 1 of Paper 95 version 2 agrees with an independent exact computation).

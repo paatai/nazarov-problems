@@ -1,0 +1,29 @@
+(1) ellipsoids: relative oscillation of h(theta) vol_{n-1}(K cap theta^perp) over s = sin(alpha) in [0,1]
+  (R,Z)=(1.0,0.6) n=3: max/min - 1 = 1.6e-15; value / (kappa_(n-1) R^(n-1) Z) = 1.000000000000
+  (R,Z)=(1.0,0.6) n=4: max/min - 1 = 4.4e-16; value / (kappa_(n-1) R^(n-1) Z) = 1.000000000000
+  (R,Z)=(1.0,0.6) n=5: max/min - 1 = 1.1e-15; value / (kappa_(n-1) R^(n-1) Z) = 1.000000000000
+  (R,Z)=(1.0,0.6) n=6: max/min - 1 = 6.7e-16; value / (kappa_(n-1) R^(n-1) Z) = 1.000000000000
+  (R,Z)=(1.0,0.6) n=7: max/min - 1 = 8.9e-16; value / (kappa_(n-1) R^(n-1) Z) = 1.000000000000
+  (R,Z)=(1.0,0.6) n=8: max/min - 1 = 8.9e-16; value / (kappa_(n-1) R^(n-1) Z) = 1.000000000000
+  (R,Z)=(2.0,0.5) n=3: max/min - 1 = 1.6e-15; value / (kappa_(n-1) R^(n-1) Z) = 1.000000000000
+  (R,Z)=(2.0,0.5) n=4: max/min - 1 = 4.4e-16; value / (kappa_(n-1) R^(n-1) Z) = 1.000000000000
+  (R,Z)=(2.0,0.5) n=5: max/min - 1 = 1.1e-15; value / (kappa_(n-1) R^(n-1) Z) = 1.000000000000
+  (R,Z)=(2.0,0.5) n=6: max/min - 1 = 4.4e-16; value / (kappa_(n-1) R^(n-1) Z) = 1.000000000000
+  (R,Z)=(2.0,0.5) n=7: max/min - 1 = 1.1e-15; value / (kappa_(n-1) R^(n-1) Z) = 1.000000000000
+  (R,Z)=(2.0,0.5) n=8: max/min - 1 = 6.7e-16; value / (kappa_(n-1) R^(n-1) Z) = 1.000000000000
+  (R,Z)=(1.0,3.0) n=3: max/min - 1 = 1.3e-15; value / (kappa_(n-1) R^(n-1) Z) = 1.000000000000
+  (R,Z)=(1.0,3.0) n=4: max/min - 1 = 4.4e-16; value / (kappa_(n-1) R^(n-1) Z) = 1.000000000000
+  (R,Z)=(1.0,3.0) n=5: max/min - 1 = 8.9e-16; value / (kappa_(n-1) R^(n-1) Z) = 1.000000000000
+  (R,Z)=(1.0,3.0) n=6: max/min - 1 = 4.4e-16; value / (kappa_(n-1) R^(n-1) Z) = 1.000000000000
+  (R,Z)=(1.0,3.0) n=7: max/min - 1 = 1.1e-15; value / (kappa_(n-1) R^(n-1) Z) = 1.000000000000
+  (R,Z)=(1.0,3.0) n=8: max/min - 1 = 6.7e-16; value / (kappa_(n-1) R^(n-1) Z) = 1.000000000000
+
+(2) the Radon meridian of Section 6.7 (R = Z = 1)
+  B = -0.439767719993, theta* = 0.937552451379, matching residual 1.1e-16
+  max | |x| - 1 | over the quarter meridian (sampled in y) = 0.0355
+  n=3: max_s |h vol / kappa_(n-1) - 1| = 0.0374 (at s = 0.750); range of h vol / kappa_(n-1): [0.9945, 1.0374]
+  n=4: max_s |h vol / kappa_(n-1) - 1| = 0.0639 (at s = 0.775); range of h vol / kappa_(n-1): [1.0000, 1.0639]
+  n=5: max_s |h vol / kappa_(n-1) - 1| = 0.0842 (at s = 0.800); range of h vol / kappa_(n-1): [1.0000, 1.0842]
+  n=6: max_s |h vol / kappa_(n-1) - 1| = 0.1004 (at s = 0.825); range of h vol / kappa_(n-1): [1.0000, 1.1004]
+  n=7: max_s |h vol / kappa_(n-1) - 1| = 0.1135 (at s = 0.825); range of h vol / kappa_(n-1): [1.0000, 1.1135]
+  n=8: max_s |h vol / kappa_(n-1) - 1| = 0.1249 (at s = 0.850); range of h vol / kappa_(n-1): [1.0000, 1.1249]

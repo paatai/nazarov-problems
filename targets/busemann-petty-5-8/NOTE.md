@@ -131,7 +131,7 @@ $\mathbb R^4$. The global candidate is Conjecture S.
 | Claim | Status | Novelty |
 |---|---|---|
 | Radon meridian + one-point regularity (lim b exists, e.g. C² at the equator) ⟹ ellipsoid, every n ≥ 3 (T5.4) | VERIFIED | NEW AFAWCT |
-| Radon meridian ⟹ ellipsoid without regularity, even n ≤ 130 (T5.6 for n ≤ 24; T5.7 via Perron + support-line bound) | VERIFIED | NEW AFAWCT |
+| Radon meridian ⟹ ellipsoid without regularity, even n ≤ 122 (T5.6 for n ≤ 24; T5.7 via Perron + support-line bound); 124 ≤ n ≤ 130 blind pass only | VERIFIED (n ≤ 122) | NEW AFAWCT |
 | r_e r_p = RZ, n ≥ 3 (P2.2) | VERIFIED | NEW AFAWCT |
 | r_e = (n−4)R(μ′/μ − 1) and strict convexity, n ≥ 5 (P2.1) | VERIFIED | KNOWN IN SUBSTANCE (Alfonseca–Kim 2015, L5.2, Thm 5.4) |
 | Euler form of (BP5) for even n (P1.2); inversion D_k I_k = (k−1)! g | VERIFIED | form new; inversion KNOWN (Gardner; Alfonseca 2010) |

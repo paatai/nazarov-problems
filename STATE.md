@@ -1567,6 +1567,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   known in substance, Thm B cites AK15 Thm 5.4; flagged: n ≤ 130 vs hostile's n ≤ 122, † items, one unchecked smoothness step in Thm 5.14, bibliographic data from
   memory (Whi43, CL55, Alf10, Gar06). Source + STATUS + code committed (PDF held back); two v2 paper audits launched: auditor 1 bc-ab7e1396…,
   auditor 2 bc-b030abb8… (AUDIT_paper_1_v2.md / AUDIT_paper_2_v2.md).
+  Paper v2 audit 1 (00:43 PT): PASS WITH FIXES (7: † split n ≤ 122 / 124–130 in Thm E(d) and Thm 5.23 and the † definition; 'for 12 ≤ k ≤ 64'; two analytic-h
+  sentences; Thm C(b) wording); smoothness step of Thm 5.14 correct; numerics reproduce. Rulings: adopt the † split; record corrected (VERIFIED range n ≤ 122;
+  AUDIT note, NOTE, YAML, sheet); no optional new mathematics (O1, O2, O4). Awaiting audit 2.
 - uncentered-maximal-dimension (N029) constructor B (bc-c6211ae1…): the fractional tiling lemma FPL in ℝ² (or a class beyond Trotter's Thms 1–2), a
   structured LP on Trotter's set (cover or dual certificate), n ≥ 3.
   Constructor B done (16:01 PT; unaudited): **FPL_(2,1) is FALSE** [computer-assisted; exact integer dual certificate on V_* = 128×128 square minus two unit holes
