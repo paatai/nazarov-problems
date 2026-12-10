@@ -1,0 +1,11 @@
+square: min of h-1 on closure of U = 0.12577102620825103527 (>0)
+square: arccos(9/10)=0.451026811796, arcsin(9/10)=1.11976951500, signs of rho-1 on the three pieces [-1, 1, -1]
+square: S^-_U(h-1)=0, S^-_U(rho-1)=2; polar body: counts swap (rho_{M°}=1/h_M, h_{M°}=1/rho_M) -> 2 and 0
+2(n-1)|phi| at |phi|=1/5 fails for even n in [10, 12, 14, 16]...40 (first even n: 10)
+(n-1)(6/5)^(n-2)|phi| holds at |phi|=1/5 for even 4<=n<=40: True
+(1+1/(2n))^(n-2) < 2 for even 4<=n<1000: True
+Lemma 7.3 / Prop 7.15(a): e(g+b)=cos b e+sin b e', x=|x|e(sigma), x'=(h+h'')e', sigma'=h(h+h'')/(h^2+h'^2), rho'(sigma)=rho h'/h: OK
+(7.7) chi=-h eta(sin g), chi'=-h^2 cos g eta'(sin g)=-h^2 sin 2g d/dt[eta(sqrt t)]: OK
+n=6: Phi'(1) = 3*eta(1)/2 + Subs(Derivative(eta(_xi_1), _xi_1), _xi_1, 1)/2  (=(3/2)eta(1)+eta'(1)/2)
+N_n=(k-1)!/(2P_k(0)) and d^k/dt^k[t^(k-1/2)W]=t^(-1/2)P_k(delta)W for k<=6: True
+elementary bounds sin^2 y<=y^2, sin 2y<=2y, sin g>=2g/pi: OK

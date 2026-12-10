@@ -1,3 +1,14 @@
+## Version 4, revision 1 (coordinator, 2026-12-10 15:15 UTC) — awaiting confirmation by both v4 auditors
+
+Both v4 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v4.md`: R1–R7, wording only; §7 checked line by line, n ≥ 6 enters only in the two absorptions; audit 2
+`AUDIT_paper_2_v4.md`: 3 fixes); no mathematical error. Revision 1 = 7 exact replacements: Remark 7.14 'At the polar normal' and 'windows of radius ν about a and about
+π/2 − a' (a1 R1, R2); abstract: 'after a linear map that takes the ellipsoid to the ball, … agrees with that of the ball to order k' (a1 R3) and the ℝ⁴ sentence with
+'near which and near whose mirror images the support function is twice continuously differentiable' (a2 #2; a1 R4 in substance); introduction: 'an interior
+accumulation point a if h is twice continuously differentiable near a and near π/2 − a' (a1 R5 = a2 #3); §9 'after the normalization R = Z = 1' (a1 R6); §8.9
+'299 random convex polygons near the unit circle (convex hulls of 6 to 59 random points, with 5 to 37 vertices; one further sample … discarded)' (a1 R7 and a2 #1
+merged). `main.tex` md5 `c1c14d99784884c5e6d1a36a5f6b6eda`; `main.pdf` md5 `6709cbc4092937bf2e577fa73c372658`, 39 pages; four pdflatex passes in
+`/tmp/bp5_v4_rev1_151418`: 0 errors, 0 warnings, 0 overfull or underfull boxes, no '??'.
+
 # STATUS — paper/busemann-petty-5
 
 ## Version 4

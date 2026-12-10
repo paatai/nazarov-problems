@@ -1,0 +1,48 @@
+main.tex md5 e6e9db53a299e2647c5aa483623dec59 (expected e6e9db53a299e2647c5aa483623dec59): match
+required fixes:
+  R1 Remark 7.14: resolvents are used at the polar normal: Old occurs 1x in main.tex, 1x in the partly fixed copy
+  R2 Remark 7.14: F(nu) is taken over both windows: Old occurs 1x in main.tex, 1x in the partly fixed copy
+  R3 abstract: the mirror symmetry holds after the normalization: Old occurs 1x in main.tex, 1x in the partly fixed copy
+  R4 abstract: n=4 statement needs C^2 near the mirror point too: Old occurs 1x in main.tex, 1x in the partly fixed copy
+  R5 introduction: same as R4: Old occurs 1x in main.tex, 1x in the partly fixed copy
+  R6 Section 9: mirror images after the normalization: Old occurs 1x in main.tex, 1x in the partly fixed copy
+  R7 Section 8.9: 299 polygons (300 x 20 is not 5980): Old occurs 1x in main.tex, 1x in the partly fixed copy
+optional fixes (applied on top of the required ones):
+  O1 Section 8.9: the grid values are floating point: Old occurs 1x in main.tex, 1x in the partly fixed copy
+  O2 Remark 7.2(2): the disc argument is the hostile audit's shorter proof: Old occurs 1x in main.tex, 1x in the partly fixed copy
+all Old strings unique and non-overlapping: True
+build original in /tmp/audit1v4_original_p2vz073m
+  pdflatex return codes [0, 0, 0, 0]; pages 39
+  pdfinfo title: The fifth Busemann-Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions at least six
+  pdfinfo author: Curated by Paata Ivanisvili
+  errors 0; log lines containing 'warning' 1 (other than the infwarerr package banner: 0); overfull 0; underfull 0; undefined refs 0; rerun requests 0; '??' in text 0
+  clean: True
+build required in /tmp/audit1v4_required_0f0cdf77
+  pdflatex return codes [0, 0, 0, 0]; pages 39
+  pdfinfo title: The fifth Busemann-Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions at least six
+  pdfinfo author: Curated by Paata Ivanisvili
+  errors 0; log lines containing 'warning' 1 (other than the infwarerr package banner: 0); overfull 0; underfull 0; undefined refs 0; rerun requests 0; '??' in text 0
+  new wording in PDF text: 'At the polar normal it inverts': yes
+  new wording in PDF text: 'on the windows of radius': yes
+  new wording in PDF text: 'after a linear map that takes the ellipsoid to the ball': yes
+  new wording in PDF text: 'twice continuously differentiable inside the quadrant': yes
+  new wording in PDF text: 'excludes an interior accumulation point': yes
+  new wording in PDF text: 'after the normalization': yes
+  new wording in PDF text: 'one further sample': yes
+  clean: True
+build required_optional in /tmp/audit1v4_required_optional_hjqiz1qz
+  pdflatex return codes [0, 0, 0, 0]; pages 39
+  pdfinfo title: The fifth Busemann-Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions at least six
+  pdfinfo author: Curated by Paata Ivanisvili
+  errors 0; log lines containing 'warning' 1 (other than the infwarerr package banner: 0); overfull 0; underfull 0; undefined refs 0; rerun requests 0; '??' in text 0
+  new wording in PDF text: 'At the polar normal it inverts': yes
+  new wording in PDF text: 'on the windows of radius': yes
+  new wording in PDF text: 'after a linear map that takes the ellipsoid to the ball': yes
+  new wording in PDF text: 'twice continuously differentiable inside the quadrant': yes
+  new wording in PDF text: 'excludes an interior accumulation point': yes
+  new wording in PDF text: 'after the normalization': yes
+  new wording in PDF text: 'one further sample': yes
+  new wording in PDF text: 'double precision': yes
+  new wording in PDF text: 'through the tangent cone': yes
+  clean: True
+RESULT: uniqueness OK; builds clean
