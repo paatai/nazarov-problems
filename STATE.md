@@ -548,6 +548,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   later waves (precise, plausible partial results): N205, N139 (attempted? check), N189, N190, N109, N110, N174; plus constructor B passes on
   STILL OPEN problems with partial results.
 - Recurring 90-minute checkpoint timer (subscription nazarov-checkpoint-90min): fetch, port the public README format, commit and push.
+- New first passes (17:36 PT, 2026-12-09; never-attempted STILL OPEN problems; N174 skipped: two passes in conditional-gauge-proof, closed):
+  - u-large-bessel (N139 = P014-Q1, is U(𝕋) large for Bessel systems with ∫|ψ_j| ≥ β): note-writer + constructor A (bc-fb600b26…).
+  - one-sided-distribution-uncertainty (N130 = P004-Q6 / P005-Q6, f and f̂ small in distribution only on ℝ_−): note-writer + constructor A (bc-18f6c8c0…).
 
 ## Twenty-second wave: second passes (launched 2026-12-08 11:58 PT; ~3 h; ranked list `targets/SECOND_PASS_CANDIDATES.md`, all STILL OPEN)
 - mini-observations / N146: the |E|^{c+ε} sublevel bound of Borichev–Nazarov–Sodin via equal-mass atomisation + BNS comparison lemma;
