@@ -349,7 +349,7 @@ The only hidden dependence is the gap in Remark 6.5(c), which F1 removes.
 
 ## 5. Build and formalities
 
-- **Fresh build** in `/tmp/pbfp_aud1v2/build`, with four passes of `pdflatex -interaction=nonstopmode -halt-on-error`, each returning 0.
+- **Fresh build** in `/tmp/pbfp_aud1v2/build`, with four passes of the LaTeX engine with `-interaction=nonstopmode -halt-on-error`, each returning 0.
   - 28 pages.
   - 0 errors and 0 warnings: no undefined references or citations, and no multiply defined labels.
   - 0 overfull boxes, and 7 underfull boxes, all in the §9 file list (S5).
@@ -577,3 +577,208 @@ The main theorem of the preprint \cite{MS26} concerns the minimizers of $P$ amon
 - `check_spurious_is_S4.py` (`.json`, `.out`): its continuation to n = 320 (§2.4).
 - `check_deflation_n48.py` (`.json`, `.out`): the two unidentified solutions of the n = 48 deflated search (§2.4).
 - `fixes_v2.py`: the Old/New pairs of F1–F10; `check` verifies uniqueness, and `apply` writes a patched copy outside the paper folder.
+
+## Confirmation round (version 2, revision 1)
+
+**Verdict: PASS.**
+
+Revision 1 applies every one of my required fixes F1–F10, verbatim or in a correct merged edit. The other audit's fixes and the merged edits introduce no new error, every changed number reproduces, and the build and the formalities are clean.
+
+Two quoted statements have no source in `code/`:
+- the value "28.57 at n = 80" in Table 1;
+- the claim at line 978 that only 11 digits of ψ(0) for S₄ are reliable.
+
+Both are correct, and both are reproducible from files committed in the repository, so neither meets the FAIL criterion. But the paper gives no source for either, and §9 suggests that none exists. R1 and R2 below close this with Old/New text or files to copy; no new mathematics and no new code are involved. The first is my own error: my F5 variant B text quoted a number that only my script produces, although I offered variant B as needing no new code.
+
+### C.0 Objects checked
+
+- **md5s.** All three match the brief, at the start and at the end of this round.
+  - `main.tex`: `1da317262eed20984af1016e97b22659`, 1108 lines, identical to commit `deec54b7`.
+  - Working-tree `main.pdf`: `a0ae18d31ab6c0b9380e22bcb23852f0`, 28 pages.
+  - `STATUS.md`: `2f9104c41311ceb12966a9accbbccef1`.
+- **Comparison with `git show f932f7f7:…/main.tex`.** Both files have 1108 lines. They differ exactly in lines 70, 106, 187, 198, 689, 722, 740, 772, 823, 856, 936, 948, 949, 955, 956, 964, 970–973, 978, 980, 991, 1019, 1020 and 1041, as `STATUS.md` says.
+- **Read:** the revision-1 section of `STATUS.md`, and `AUDIT_paper_2_v2.md` in full.
+- **As before:** no git writes. I edited only this report and `code_audit1_v2/`, where `fixes_v2r1.py` is new.
+
+### C.1 My required fixes
+
+| fix | line | in revision 1 | check |
+|---|---|---|---|
+| F1 | 722 | verbatim; ‡ as ruled | correct (§1.3) |
+| F2(a) | 722 | verbatim | correct |
+| F2(b) | 198 | merged with audit 2's F4: my text plus "and was written for this paper" | correct; optional wording in C1 |
+| F3 | 856 | verbatim | correct |
+| F4 | 936 | merged: my eigenvalues, audit 2's reason, the condition number dropped as ruled | correct (below) |
+| F5 | 948, 949 | verbatim, variant B; line 961 unchanged, as variant B prescribes | wording correct; the n = 80 value needs a source (R1) |
+| F6 | 955, 956 | verbatim | correct |
+| F7 | 972 | verbatim | correct |
+| F8 | 1019 | merged with audit 2's F11, plus "and the Chebyshev tails" | correct (below) |
+| F9 | 689 | verbatim (identical to audit 2's F5) | correct |
+| F10 | 106, 991 | verbatim | correct |
+
+**Line 936, checked by hand.**
+- Both factors of J = R(I − π⁻¹𝓕) preserve the polynomials of degree at most k.
+- R[t^k] = (−1)^k t^k + lower terms.
+- π⁻¹𝓕[t^k] = 2(k+1)b_k(1 − t)^k = 2|P₂ₖ(0)|(1 − t)^k, whose top coefficient is 2P₂ₖ(0).
+- So the diagonal is (−1)^k(1 − 2P₂ₖ(0)), as the sentence says.
+- Line 906 is consistent with this. There 𝒯 = (2π)⁻¹𝓕, so I − 2𝒯 = I − π⁻¹𝓕 involves no reflection, and its eigenvalues are indeed 1 − 2P₂ₖ(0).
+- No mention of the condition number remains in the paper.
+
+**Line 1019, checked against my rerun.** I compared my rerun of `r8_refine.py` on `r8_search_N32_seed0.npz` with the stored `r8_refine_N32_seed0.txt`, field by field.
+- ψ(0) differs by at most one unit in the last printed digit (10⁻¹³), and the Chebyshev tails by at most 8×10⁻¹⁵.
+- ψ(1) − ψ(0)² differs by up to 8×10⁻¹³, jet1 by up to 6×10⁻⁸ and jet2 by up to 1.4×10⁻³.
+- The roots, minima, residuals and σ_min are identical.
+- "are not used" is accurate:
+  - the relative error 4×10⁻¹⁴ for ψ(1) = ψ(0)² in §7.4 comes from `writer_checks_v2.json`, computed from the stored solutions (9.8×10⁻¹⁵, 4.4×10⁻¹⁵, 2.9×10⁻¹⁴, 3.7×10⁻¹⁴);
+  - the jet identities come from `r8_hp_jets.txt`.
+
+### C.2 The other audit's fixes and the merged edits
+
+All are applied and correct, and none introduces an error.
+- **Abstract** (audit 2's F1, F2, S1, S2). Read as a whole, it is accurate.
+  - "so positivity is essential" concerns the uniqueness of ψ ≡ 1 for the scalar equation, which the sign-changing solutions do show (as line 1002 also says).
+  - It does not conflict with line 978, which now says that positivity is "used in" Theorems E and F(b),(c).
+- **Line 187** (audit 2's F3). Theorem E(ii) gives a positive C^∞ representative when ψ ∈ L^p, p > 2, so the parenthetical is right.
+- **Line 198** (audit 2's F4). πU and πW are the eigenvalues of M_g (Proposition 6.6), and the radii are 2πU and 2πW, by ∇²h + hI = 2M_g (Lemma 6.2) and Theorem 6.7.
+- **Table 2 and line 978** (audit 2's F9, option B, and F10). The value 28.580147893 is right (C.3, item 5), and so is "used in".
+- **Lines 772 and 740** (audit 2's S3). Proposition 6.6 states eigenvalues of M_g, so line 740's "These eigenvalues are computed …" and line 772's "the quantities α_g and α_g + tα_g′" are right.
+- **Lines 823, 980 and §9** (my S1, S3, S5, which are audit 2's S4, S5, S7). Correct. The `\raggedright` group removes all underfull boxes.
+- **Markers.**
+  - ‡ is now on six items (lines 465, 496, 573, 722, 823 and 978) and † on twelve. Their definitions (line 200) are unchanged.
+  - §8 (line 1002) uses Remark 6.5(c) consistently: Petty's inequality is needed only for F(3/4) ≤ 0.
+  - The other references to Remark 6.5 (lines 196 and 198) are consistent too.
+
+### C.3 The writer's flagged points
+
+1. **Remark 6.5(c) and line 198.** The ‡ argument is my F1 text, checked in §1.3. The phrase "(c) is elementary and was written for this paper" is right about the argument. But the statement of (c), and its first case, come from the second write-up (Remark 2.4 of the record). C1 makes this precise; it is optional.
+2. **Line 936.** Correct (C.1).
+3. **Table 2, σ_min.** Correct.
+   - 0.014, 0.097 and 0.0024 are 1.37×10⁻², 9.73×10⁻² and 2.36×10⁻³ at N = 256 in `r8_refine_N32_seed0.txt`.
+   - 0.00037 is 3.70×10⁻⁴ at N = 320 in `r8_refine_osc_N96_seed22.txt`.
+   - My reruns of `r8_refine.py` reproduce both columns exactly, and the new caption describes them correctly.
+4. **Table 1, "28.57 at n = 80".**
+   - The value is correct: my script and the writer's rerun both give 28.574715.
+   - It is reproducible from the repository: `code_audit1_v2/check_spurious_n40.py` is committed and runs in under a second against `code/newton_search.py`.
+   - But no file in `code/` contains it, and §9 does not mention it. The row is labelled "second write-up", and nothing indicates that the value comes from this audit's script.
+   - **Decision: not acceptable as it stands; see R1.** I prefer dropping the value. The word "unresolved" is already supported by `newton_search_n40.json`. For both starts:
+     - max|ψ₂ₙ − ψₙ| = 85.9 (`diff_n_2n`);
+     - the Chebyshev tail is 4.8 (`coef_tail`);
+     - ψ(1)/ψ(0)² = 0.968 instead of 1.
+5. **Line 978, "only the 11 digits shown … are reliable".**
+   - The claim is correct. I reran the paper's own `code/r8_highprec.py`, unchanged, on the stored `code/r8_search_osc_N96_seed22_sol1_N320.npy`, one thread per run: N = 256 and 320 together took 196 s, and N = 384 took 221 s.
+   - Both outputs are byte-identical to audit 2's committed `code_audit2_v2/S4_highprec_N256_N320.txt` and `S4_highprec_N384.txt`.
+   - They give ψ(0) = 28.58014789312917 at N = 320 and at N = 384. The two values differ by 7×10⁻¹⁷, and the Chebyshev tail at N = 384 is 8.8×10⁻¹⁵.
+   - So 28.580147893 is right, and the 12th digit of the double-precision value 28.5801478930871 is not.
+   - But the paper gives no source, and §9 (line 1026) says that the 40-digit refinement covers S₁, S₂, S₃. Inside the paper the claim is therefore unsupported. The double-precision outputs in `code/` show only self-consistency (13 stable digits), not accuracy.
+   - **Decision: not acceptable as it stands; see R2.** I prefer storing the two outputs in `code/`. They are outputs of an existing script on an existing input, so no new code is involved.
+6. **§9, "and the Chebyshev tails".** Correct (C.1).
+7. **Line 740.** Correct (C.2).
+8. **The abstract.** Correct as a whole (C.2).
+
+The two suggestions that were not applied, my S2 (the SKM93 theorem number) and my S4 (the N = 64 run in Table 1), were skipped for adequate reasons.
+
+### C.4 Build and formalities
+
+- **Fresh build** in `/tmp/pbfp_aud1v2/build_r1`: four passes of the LaTeX engine with `-interaction=nonstopmode -halt-on-error`, each returning 0.
+  - 28 pages, 0 warnings, 0 overfull and 0 underfull boxes, no "??", all fonts embedded.
+  - The text extraction is identical to that of the working-tree PDF; the two PDF files differ only in metadata.
+- **Author.** Line 64 and `pdfauthor` (line 6) are exact. The PDF Author field is exactly "Curated by Paata Ivanisvili", and the Creator and Producer fields are empty.
+- **Acknowledgment** (line 1044). It is exactly the sentence the brief requires, and it appears once in the PDF.
+- **No other names.** There are no other company, AI-product or tool names; the only scan hit is the word "mathematical". There are no e-mail addresses (the only "@" are the `@{}` column specifications) and no affiliations.
+- **With the remaining changes applied.** Three combinations of the options below (R1a+R2a+C1, R1b+R2a+C1, R1a+R2b+C1) each build in four passes with 28 pages, 0 warnings, 0 overfull and 0 underfull boxes.
+
+### C.5 Remaining required changes (documentation only)
+
+Each Old occurs exactly once in revision 1, on the line given; `code_audit1_v2/fixes_v2r1.py check` verifies this, and the strings below are copied from that file.
+
+#### R1. Table 1, line 948: the value at n = 80
+
+Choose one option.
+
+**R1a (preferred).** It leaves `code/` unchanged, as the variant-B ruling intended.
+
+Old (line 948):
+```latex
+&&& $2$ to one unresolved solution ($\psi(0)=27.46$; $28.57$ at $n=80$)\\
+```
+New:
+```latex
+&&& $2$ to one unresolved solution ($\psi(0)=27.46$)\\
+```
+
+**R1b (keep the value).** Leave line 948 as it is, and do the following.
+1. Copy `code_audit1_v2/check_spurious_n40.py` to `code/check_spurious_n40.py`, changing its line 13 to `sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))`.
+2. In `code/`, run `python3 -B check_spurious_n40.py > check_spurious_n40.txt`. It takes under a second and prints two lines (starts 10 and 138), each with `n=80 psi(0)=28.574715`. I tested exactly this in a copy of `code/`.
+3. Add the §9 item below.
+
+Old (line 1022):
+```latex
+the exact saddle coefficients and the numbers $b_k$.
+```
+New:
+```latex
+the exact saddle coefficients and the numbers $b_k$.
+\item \texttt{check\_spurious\_n40.py}, output \texttt{check\_spurious\_n40.txt} (this paper). The two starts of the $n=40$ Newton search of \texttt{newton\_search.py} that reach the unresolved solution of Table~\ref{tab:searches}, re-solved at $n=80$.
+```
+
+#### R2. Line 978 and §9: the source of the 11 reliable digits of S₄
+
+Choose one option.
+
+**R2a (preferred).** First copy two files. They are the unchanged output of `python3 r8_highprec.py r8_search_osc_N96_seed22_sol1_N320.npy 256 320` and `python3 r8_highprec.py r8_search_osc_N96_seed22_sol1_N320.npy 384`, run in `code/`:
+- `code_audit2_v2/S4_highprec_N256_N320.txt` → `code/r8_highprec_S4_N256_N320.txt`
+- `code_audit2_v2/S4_highprec_N384.txt` → `code/r8_highprec_S4_N384.txt`
+
+Then make two edits.
+
+Old (line 978):
+```latex
+but only the $11$ digits shown in Table~\ref{tab:signed} are reliable.
+```
+New:
+```latex
+but a $40$-digit refinement of $S_4$ (\S\ref{sec:code}) shows that only the $11$ digits shown in Table~\ref{tab:signed} are reliable.
+```
+Old (line 1026):
+```latex
+the $40$-digit refinement of $S_1,S_2,S_3$ with their Chebyshev coefficients, and the jet identities to order $6$.
+```
+New:
+```latex
+the $40$-digit refinement of $S_1,S_2,S_3$ with their Chebyshev coefficients, and the jet identities to order $6$. For this paper \texttt{r8\_highprec.py} was also run on the stored solution $S_4$ (\texttt{r8\_search\_osc\_N96\_seed22\_sol1\_N320.npy}) at $N=256$, $320$ and $384$, with outputs \texttt{r8\_highprec\_S4\_N256\_N320.txt} and \texttt{r8\_highprec\_S4\_N384.txt} (about three and four minutes on one thread); it gives $\psi(0)=28.58014789312917$ at $N=320$ and $N=384$, so the double-precision value of $S_4$ is correct to $11$ digits.
+```
+
+**R2b (no files).** Drop the clause, so that Table 2 gives the 11 digits without comment. This option loses the information that the 12th digit of the stored double-precision value is wrong.
+
+Old (line 978):
+```latex
+; in double precision $\psi(0)$ of $S_4$ is stable to $13$ digits between $N=256$ and $N=320$, but only the $11$ digits shown in Table~\ref{tab:signed} are reliable.
+```
+New:
+```latex
+.
+```
+
+#### C1 (optional). Line 198: what was written for this paper
+
+Old (line 198):
+```latex
+and (c) is elementary and was written for this paper.
+```
+New:
+```latex
+and (c) is elementary; its present argument was written for this paper.
+```
+
+If R1b or R2a is chosen, `STATUS.md` should no longer say that `code/` is unchanged. The new §9 text is already part of R1b and R2a.
+
+### C.6 For the coordinator to decide
+
+1. R1a (drop the n = 80 value) or R1b (copy my script into `code/` and cite it).
+2. R2a (copy the two 40-digit outputs into `code/` and cite them) or R2b (drop the reliability clause).
+3. Whether to apply C1.
+
+### C.7 Files of this round
+
+- `code_audit1_v2/fixes_v2r1.py`: the Old/New pairs of R1, R2 and C1, with `check` and `apply` as in `fixes_v2.py`.
+- Scratch in `/tmp/pbfp_aud1v2/`: `runC` (the S₄ 40-digit reruns), `runD` (the R1b test), `build_r1` (the fresh build) and `fixR1_*` (the patched builds). The S₄ outputs are byte-identical to audit 2's committed files, so I do not duplicate them here.
