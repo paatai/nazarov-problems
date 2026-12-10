@@ -1819,6 +1819,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   independent encoding's cardinality constraints; certify/recertify roles; 'every dissection reported'); independent solver-free enumerator matches solution
   counts on 15 instances; Laczkovich 158400 = 11·120² confirmed. Coordinator decision: Math.SE / MathOverflow question citations kept (standard mathematical
   references to research Q&A forums, used throughout the sheets; the writing rule targets technology companies, AI labs and their products). Awaiting audit 1.
+  N230 paper audit 1 (05:08 PT): PASS WITH FIXES (R1–R11; all proofs of Lemmas 2.1–5.2 checked; CNF md5s, checkers, corner tests, |G′| reproduced; tool
+  references verified; squarefree parts 11, 17, 19 occur per MO 435679). Revision 1 by the coordinator (05:10 PT; 18 replacements merging both audits; 10 pp.;
+  md5 03d44e00… / 32b87c7b…; clean build); confirmations requested.
 - Tier B launched (03:58 PT; load ~5 from the N230 SAT audits): bilipschitz-factorization (N082) B (bc-fd351d18…; local scale factor λ_δ ≥ c₀ ⟹ prob:lip
   negative); uncentered-maximal-dimension (N029) C (bc-4ea3629e…; dimension-free covering constant or a growing lower bound); dilation-transport (N105) C
   (bc-41d52793…; Prop. K2 without monotonicity (b)). The last constructor should start by ~18:00 PT on Dec 10.

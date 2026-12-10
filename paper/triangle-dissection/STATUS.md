@@ -1,3 +1,14 @@
+## Version 1, revision 1 (coordinator, 2026-12-10 13:10 UTC) — awaiting confirmation by both paper auditors
+
+Both paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1.md`: R1–R11; audit 2 `AUDIT_paper_2.md`: R1–R5); no theorem affected. Revision 1 = 18 exact
+replacements (each Old occurred once), merging both audits: §4.2 case a = 14 of F_bary(7,21) not refuted (a1 R1); Lemma 5.2 'pairwise disjoint interiors' and
+'containing' (a1 R2, four strings); abstract 'no grid-aligned tiling' (a1 R3); squarefree parts 11, 17, 19 occur, with [MO22] (a1 R4); FLPT 'squarefree integer'
+(a1 R5); Remark 3.2: the blind checker has the same omission (a1 R6) and 'every dissection reported in this paper' (a2 R5); §1.4 verification sentence (a1 R7 =
+a2 R1, audit 2's wording) and 'Lemma 5.2(ii)' (a1 R7); §4.2 characters det and det·χ_c (a1 R8); §8 certify/recertify roles and tool paths (a1 R9 = a2 R4,
+audit 2's wording); §4.1 'same sizes in bytes' (a1 R10); Theorem B(b) second route 'as a cross-check … solver only, without certificate' (a1 R11 = a2 R2, audit 2's
+wording); §4.3 ladder and totalizer encodings (a2 R3). STATUS: '25 steps'. Coordinator decision: Math.SE / MathOverflow question citations kept.
+`main.tex` md5 `03d44e00d34b89d14b3d333c8c6bd9fc`; `main.pdf` md5 `32b87c7b0a862d0ac9a7a5212833b228`; clean four-pass build.
+
 # STATUS — paper/triangle-dissection
 
 Status: **Version 1: written, not yet audited** (2026-12-10). `main.tex` md5 `0fbc3511c019b5ceddab43aadcde3b65`,
@@ -146,7 +157,7 @@ tiling CNFs (straight and zigzag, L = 7..42) match the r6 records there.
 
 ## Reruns (§8; `run_checks.sh`, fresh `mktemp -d /tmp/tri-paper-rerun-XXXXXX`, one thread, `nice -n 10`, `timeout 900`)
 
-Python 3.12.3, python-sat 1.9.dev26. All 26 steps exit 0; total wall time 26 s (log `code/rerun_log.txt`). CNF generation
+Python 3.12.3, python-sat 1.9.dev26. All 25 steps exit 0; total wall time 26 s (log `code/rerun_log.txt`). CNF generation
 0.1–1.7 s per instance; `check_exact.py` 0.2 s per record (5 VALID); `test_check_exact.py` 1.5 s (all 12 behave as expected,
 including the 2 omitted-isometry records the original checker accepted); blind `check.py` 9.7 s (8 records ok); counts of
 pieces/isometries = n for all 13 records; corner tests 0.2 s (write-up), 0.7 s (hostile), 0.1 s (blind; 22 fail at

@@ -1,0 +1,27 @@
+R1   Old occurs 1 time(s) in main.tex OK
+R2a  Old occurs 1 time(s) in main.tex OK
+R2b  Old occurs 1 time(s) in main.tex OK
+R2c  Old occurs 1 time(s) in main.tex OK
+R2d  Old occurs 1 time(s) in main.tex OK
+R3   Old occurs 1 time(s) in main.tex OK
+R4a  Old occurs 1 time(s) in main.tex OK
+R4b  Old occurs 1 time(s) in main.tex OK
+R5   Old occurs 1 time(s) in main.tex OK
+R6   Old occurs 1 time(s) in main.tex OK
+R7a  Old occurs 1 time(s) in main.tex OK
+R7b  Old occurs 1 time(s) in main.tex OK
+R8   Old occurs 1 time(s) in main.tex OK
+R9   Old occurs 1 time(s) in main.tex OK
+R10  Old occurs 1 time(s) in main.tex OK
+R11  Old occurs 1 time(s) in main.tex OK
+pass 1 exit 0
+pass 2 exit 0
+pass 3 exit 0
+pass 4 exit 0
+errors: 0
+LaTeX/package warnings: 0
+undefined: 0
+overfull/underfull: 0
+pages: 10
+'??' in text: 0
+build dir: /tmp/tri-audit1-fixed-by99h31l

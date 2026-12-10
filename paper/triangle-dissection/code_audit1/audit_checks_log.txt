@@ -1,0 +1,35 @@
+== 1. Laczkovich, Theorem 3.3 as quoted (x, y nonzero, x+2y != 0 != y+2x)
+(x,y)=(-25,18): x+2y=11, y+2x=-32, f=158400, |f|=158400=11*120^2; triangle (275, 576, 499) (angle 60 deg between the first two sides); point (X,Y)=(-16/9,20/27) on (+1)n Y^2=X(X-1)(X+3), n=11; model v^2=u(u-m)(u+3m), m=+-n: (u,v)=(-176/9,2420/27) NON-INTEGRAL => infinite order (Nagell-Lutz)
+(x,y)=(11,32): x+2y=75, y+2x=54, f=1425600, |f|=1425600=11*360^2; triangle (825, 1728, 1497) (angle 60 deg between the first two sides); point (X,Y)=(27/16,45/64) on (+1)n Y^2=X(X-1)(X+3), n=11; model v^2=u(u-m)(u+3m), m=+-n: (u,v)=(297/16,5445/64) NON-INTEGRAL => infinite order (Nagell-Lutz)
+(x,y)=(-17,9): x+2y=1, y+2x=-25, f=3825, |f|=3825=17*15^2; triangle (17, 225, 217) (angle 60 deg between the first two sides); point (X,Y)=(-25/9,10/27) on (+1)n Y^2=X(X-1)(X+3), n=17; model v^2=u(u-m)(u+3m), m=+-n: (u,v)=(-425/9,2890/27) NON-INTEGRAL => infinite order (Nagell-Lutz)
+(x,y)=(-9,-8): x+2y=-25, y+2x=-26, f=46800, |f|=46800=13*60^2; triangle (225, 208, 217) (angle 60 deg between the first two sides); point (X,Y)=(13/4,15/8) on (+1)n Y^2=X(X-1)(X+3), n=13; model v^2=u(u-m)(u+3m), m=+-n: (u,v)=(169/4,2535/8) NON-INTEGRAL => infinite order (Nagell-Lutz)
+(x,y)=(3,2): x+2y=7, y+2x=8, f=336, |f|=336=21*4^2; triangle (21, 16, 19) (angle 60 deg between the first two sides); point (X,Y)=(4,2) on (+1)n Y^2=X(X-1)(X+3), n=21; model v^2=u(u-m)(u+3m), m=+-n: (u,v)=(84,882) integral
+(x,y)=(1,-3): x+2y=-5, y+2x=-1, f=-15, |f|=15=15*1^2; triangle (5, 3, 7) (angle 120 deg between the first two sides); point (X,Y)=(1/3,2/9) on (-1)n Y^2=X(X-1)(X+3), n=15; model v^2=u(u-m)(u+3m), m=+-n: (u,v)=(-5,50) integral
+squarefree parts <= 40 realised with |x|,|y| <= 200: [1, 5, 6, 10, 11, 13, 14, 15, 17, 21, 22, 23, 30, 33, 34, 35, 39]
+smallest witnesses: {1: (-1, -1), 5: (-5, 2), 6: (-3, 2), 10: (-2, -1), 11: (-25, 18), 13: (-9, -8), 14: (-4, 1), 15: (-3, 1), 17: (-17, 9), 21: (-3, -2), 22: (-18, 11), 23: (-25, 1), 30: (-4, 3), 33: (-150, 11), 34: (-17, -16), 35: (-9, 8), 39: (-6, -1)}
+with x, y > 0 only (<= 59): squarefree parts <= 70: [1, 6, 10, 11, 13, 17, 21, 22, 30, 34, 35, 39, 42, 46, 55, 65, 66, 70]
+== 3. write-up records: isometries and Lemma 3.3
+sol_s5_n5_bary.json: n=5, isometries: rot 0, rot 240, rot 240, rot 120, refl; chi_c: (p-q)=5, (p-q)*E(Q)=30, E(Delta)=30 OK; det: (p-q)=3, (p-q)*E(Q)=0, E(Delta)=0 OK; det*chi_c: (p-q)=3, (p-q)*E(Q)=0, E(Delta)=0 OK
+sol_s5_n10_bary.json: n=10, isometries: 10 listed; chi_c: (p-q)=10, (p-q)*E(Q)=30, E(Delta)=30 OK; det: (p-q)=0, (p-q)*E(Q)=0, E(Delta)=0 OK; det*chi_c: (p-q)=0, (p-q)*E(Q)=0, E(Delta)=0 OK
+sol_s5_n15_bary.json: n=15, isometries: 15 listed; chi_c: (p-q)=15, (p-q)*E(Q)=30, E(Delta)=30 OK; det: (p-q)=9, (p-q)*E(Q)=0, E(Delta)=0 OK; det*chi_c: (p-q)=9, (p-q)*E(Q)=0, E(Delta)=0 OK
+sol_s5_n30_bary.json: n=30, isometries: 30 listed; chi_c: (p-q)=30, (p-q)*E(Q)=30, E(Delta)=30 OK; det: (p-q)=0, (p-q)*E(Q)=0, E(Delta)=0 OK; det*chi_c: (p-q)=0, (p-q)*E(Q)=0, E(Delta)=0 OK
+sol_s5_n15_bary_c3_0.json: n=15, isometries: 15 listed; chi_c: (p-q)=15, (p-q)*E(Q)=30, E(Delta)=30 OK; det: (p-q)=9, (p-q)*E(Q)=0, E(Delta)=0 OK; det*chi_c: (p-q)=9, (p-q)*E(Q)=0, E(Delta)=0 OK
+== 4. blind checker check.py: omitted isometries
+v2_bary_5_5.json original: {'s': 5, 'kind': 'bary', 'n': 5, 'units_per_piece': 30, 'units': 150, 'ok': True}
+v2_bary_5_5.json tampered (tile swapped between the last two pieces, their isometries deleted): ACCEPTED {'s': 5, 'kind': 'bary', 'n': 5, 'units_per_piece': 30, 'units': 150, 'ok': True}
+v2_bary_5_5.json tile swapped, isometries kept: rejected (iso 3 does not map piece 0 onto piece 3)
+v2_bary_5_30.json original: {'s': 5, 'kind': 'bary', 'n': 30, 'units_per_piece': 5, 'units': 150, 'ok': True}
+v2_bary_5_30.json tampered (tile swapped between the last two pieces, their isometries deleted): ACCEPTED {'s': 5, 'kind': 'bary', 'n': 30, 'units_per_piece': 5, 'units': 150, 'ok': True}
+v2_bary_5_30.json tile swapped, isometries kept: rejected (iso 28 does not map piece 0 onto piece 28)
+
+real	0m8.158s
+user	0m8.158s
+sys	0m0.000s
+== 2. |G'| (elements of G mapping some tile of Delta_s onto a tile of Delta_s), own brute force
+s=5: 150 tiles, |G'| = 582
+s=7: 294 tiles, |G'| = 1230
+s=11: 726 tiles, |G'| = 3246
+
+real	0m18.324s
+user	0m18.314s
+sys	0m0.008s
