@@ -1,0 +1,4 @@
+R1: Old occurs 1 time(s) in ../main.tex
+R2: Old occurs 1 time(s) in ../main.tex
+R3: Old occurs 1 time(s) in ../main.tex
+all fixes applied; written to /tmp/pcl2-audit1-fixed/main.tex

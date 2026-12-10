@@ -1908,7 +1908,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Blind C (06:14 PT): R1–R5 proved. Hostile C (06:14 PT): C0–C3 VALID, C4–C5 VALID WITH FIXES (F1a, F1b, F2); C1–C4 NEW AFAWCT. **VERIFIED → N029 third pass**
   (06:16 PT): Question (a) answered for 1 < p < 2 (dimension-free, all K); C^cov_n < 2; N029 PARTIAL (stronger); AUDIT, NOTE, YAML, sheet (vi), README updated;
   paper v3 writer launched (06:19 PT, bc-83a4ce7b…). N205 paper v2 audit 2 (06:14 PT): PASS WITH FIXES (R1 δ₁ in Prop. 8.11; R2 marks
-  paragraph); awaiting audit 1.
+  paragraph). N205 v2 audit 1 (06:29 PT): PASS WITH FIXES (R1 disclose the blind's slip — real but minor, two-pass claim stands; R2 marks; R3 δ₁).
+  Revision 1 by the coordinator (06:31 PT; 3 replacements merging both; 21 pp.; md5 84c5f4da… / f57def33…; clean build); confirmations requested.
 - Fourth wave of follow-up passes on STILL OPEN tier-A/B problems (launched 05:38 PT, owner directive: main problems, no constant work), each on the missing lemma
   named by its latest verified pass: reflectionless-products (N060) constructor E (bc-5a8308a8…; Lemma AC: σ-harmonicity on the interior of the support ⟹ prob:full
   under (H1)); projection-body-fixed-points (N108) constructor G (bc-45c1ebeb…; Lemma S / reverse Jensen S*, never attacked directly); chemotaxis-bound (N178)

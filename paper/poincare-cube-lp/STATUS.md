@@ -1,3 +1,15 @@
+## Version 2, revision 1 (coordinator, 2026-12-10 14:31 UTC) — awaiting confirmation by both v2 auditors
+
+Both v2 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v2.md`: R1–R3; audit 2 `AUDIT_paper_2_v2.md`: R1–R2); no mathematical error. Audit 1's decision on the
+level-2 blind's slip: real but minor (an intermediate inequality fails for |z| > 2.07; the final pointwise bound holds and is ≤ 13δ(1+z²)), so the blind's proof of
+Theorem G stands and the two-pass claim is accurate once disclosed. Revision 1 = 3 exact replacements: (1) §1.7 credits: disclosure of the slip (a1 R1); (2) Marks:
+'(…, Remark rem:boolean(c), Theorem 8.1 and the proof of Theorem G), the version given here is a blind reconstruction's; in particular Lemmas 8.3–8.6, 8.10 and
+Proposition 8.13 are steps of the second blind reconstruction's proof … The exceptions are Lemma 8.7, Proposition 8.8 and Lemma 8.9, … the write-up's version, as
+checked (for Lemma 8.7, corrected) by the hostile audit; the blind reconstructions proved versions of them with other constants.' (a1 R2 and a2 R2 merged; Theorem 8.1
+follows the first blind, as the credits say); (3) end of Prop. 8.11: 'δ₁ = min{0.1, δ_B, c₁/(2C₄²), δ₂}, where δ₂ > 0 depends only on c₁, C₄ and ε₂ …' (a2 R1,
+which contains a1 R3's two conditions). `main.tex` md5 `84c5f4da5ee824143f629105b27450b4`; `main.pdf` md5 `f57def337adc8da869577bb51309edc4`, 21 pages; four pdflatex
+passes in `/tmp/poinc_v2_rev1_143027`: 0 errors, 0 warnings, 0 overfull boxes, no '??' (8 underfull lines in the file list, as in version 1).
+
 # STATUS — paper/poincare-cube-lp
 
 ## Version 2 (written 2026-12-10, not yet audited)

@@ -1,0 +1,11 @@
+delta=0.5: max ratio 0.560513 at a=-2.0000, z=-4.3650
+delta=0.45: max ratio 0.583468 at a=-2.0000, z=-4.7850
+delta=0.4: max ratio 0.608553 at a=-2.0000, z=-5.2900
+delta=0.3: max ratio 0.666691 at a=-2.0000, z=-6.7350
+delta=0.2: max ratio 0.739541 at a=-2.0000, z=-9.3800
+delta=0.1: max ratio 0.834524 at a=-2.0000, z=-12.0000
+delta=0.01: max ratio 0.937060 at a=-2.0000, z=-12.0000
+delta=0.001: max ratio 0.948227 at a=-2.0000, z=-12.0000
+delta=1e-06: max ratio 0.949478 at a=-2.0000, z=-12.0000
+overall max (double): 0.9494779645045446 at (1e-06, np.float64(-2.0), np.float64(-12.0))
+30-digit value at the maximiser: 0.949477964497

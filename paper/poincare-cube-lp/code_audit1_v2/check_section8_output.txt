@@ -1,0 +1,54 @@
+
+== B2 Lemma 4.1, case |z| > a/2: the intermediate step
+middle step holds iff |z| <= (3+3 sqrt 6)/5 = 2.06969384567
+z=       1.0  B2-bound=   9.791759469  claimed middle=   10.77258872  middle ok=True  Lambda2=   11.27258872  final ok=True
+z=       2.0  B2-bound=   14.35610766  claimed middle=   14.43775165  middle ok=True  Lambda2=   16.43775165  final ok=True
+z= 2.0696938  B2-bound=   14.71938703  claimed middle=   14.71938703  middle ok=True  Lambda2=   16.86120334  final ok=True
+z=       2.1  B2-bound=   14.87883173  claimed middle=   14.84281027  middle ok=False  Lambda2=   17.04781027  final ok=True
+z=       3.0  B2-bound=   19.96695214  claimed middle=   18.75055682  middle ok=False  Lambda2=   23.25055682  final ok=True
+z=      10.0  B2-bound=   71.96929655  claimed middle=   59.29898715  middle ok=False  Lambda2=   109.2989871  final ok=True
+z=     100.0  B2-bound=   1108.209984  claimed middle=   934.9457976  middle ok=False  Lambda2=   5934.945798  final ok=True
+z= 1000000.0  B2-bound=   29422788.59  claimed middle=   27631035.12  middle ok=False  Lambda2=5.00027631e+11  final ok=True
+final step: max_{|z|>=1} [log(6z^2/(3+|z|)^2) - |z|/2] = max(h(1), h(z0)) = -1.027737784 at z0 = 2.274917218 (< 0, so the final bound holds)
+
+== B2 Lemma 4.1 final pointwise bound and the paper's Lemma 8.9 bound, sampled
+max |theta| / (delta * B2's Lambda_i)      = 0.99626535 (<= 1 needed)
+max |theta| / (13 delta (1+z^2)) (paper)   = 0.14090324 (<= 1 needed)
+max max(Lambda_1,Lambda_2)/(13(1+z^2))     = 0.62808396 (<= 1: B2's corrected bound implies the paper's)
+
+== Lemma 8.9 (linear term) auxiliary inequalities
+min_{t>=1} [t^2+4.1t - t log(3t) - 4 log(2t)]: f(1) = 1.228798989  critical point 0.99972251 value 1.228798797
+4.1^2 - 4*4.21 = -0.03
+1 + 15^(1/3) = 3.466212074  exact ||1+Z^2||_3 = 28^(1/3) = 3.036588972  13*3.467 = 45.071
+max_{0<t<1} t^{1-d} log(1/t) = 1/(e(1-d)) at d=1/2: 0.73575888
+
+== Lemma 8.7 (affine functions)
+kappa_2 = 0.198748043099  kappa_0 = 0.397496086198  2 kappa_2 = 0.397496086198
+p=1.9: p*0.397496/2^(4+delta) = 0.04404162974
+p=1.95: p*0.397496/2^(4+delta) = 0.04679461642
+p=1.999999: p*0.397496/2^(4+delta) = 0.04968694072
+p=1.9: Phi_p(a+Z)/delta: a=0:0.346801, a=0.25:0.491876, a=0.5:0.738294, a=0.75:1.00081, a=0.99:1.23832, a=1:1.2477, a=1.5:1.65368, a=3:2.31169, a=10:3.20661
+p=1.99: Phi_p(a+Z)/delta: a=0:0.362988, a=0.25:0.504379, a=0.5:0.757248, a=0.75:1.03465, a=0.99:1.29137, a=1:1.30161, a=1.5:1.75419, a=3:2.53927, a=10:3.73479
+
+== Proposition 8.8 (mean-zero derivative)
+16 sqrt(pi/2) = 20.0530262  log2/log(16 sqrt(pi/2)) = 0.2311738883  p threshold = 1.768826112
+factor at p=1.769: 0.5*(16 sqrt(pi/2))^(0.231) = 0.9994787526
+Mills ratio at 0: Nbar(0)/rho(0) = 1.253314137  sqrt(pi/2) = 1.253314137
+
+== Lemma 8.3 constants
+2^{3/2} - 5/2 = 0.32842712  (3/8) 2^{-1/2} = 0.26516504
+min_u (1-u)^2 + u/2 = 0.4375 = 7/16
+min Q(s)/lower bound of Lemma 8.3(c) over p in {1.5,1.7,1.9,1.999}, |s|<=10: 1.0004207 (>= 1)
+max R(y,h)/(2^delta |h|^p), 1<p<2 sample: 0.99983099 (<= 1)
+
+== Proposition 8.11 and the proof of Theorem G: constants
+(pi/2) 2^{1/p} * 2 at p=3/2 = 4.9869675 (<= 5)
+2^{1/2} (pi/2)^2 * 2 = 6.9788642 (<= 7)
+p*45.1*5 < 2*45.1*5 = 451.0 = C_4
+eps_2 = c1/224 = 0.00019642857  56 eps_2 = 0.011 = c1/4 = 0.011
+delta=0.1: (4 eps_2 delta)^(-delta/2) = 1.6041197 (<= 2 needed)
+delta=0.01: (4 eps_2 delta)^(-delta/2) = 1.0605318 (<= 2 needed)
+delta=1.0e-6: (4 eps_2 delta)^(-delta/2) = 1.0000105 (<= 2 needed)
+regime 1 linear-term condition delta <= c1^2/(16 C4^2 eps2) = 3.0285e-6
+regime 2 condition delta <= c1/(2 C4^2) = 1.08161e-7
+Theorem G: c = c1/4 = 0.011 ; c1/2 - (5/4)c = 0.00825 > 0; largest admissible c = (2/5)c1 = 0.0176
