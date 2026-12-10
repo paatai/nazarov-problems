@@ -1893,7 +1893,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N178 paper v5 writer done (08:03 PT): 43 pp. (v4: 37); §9.4–9.7 (drawup, upcrossing, shell partition, kernel next to a level, angular-weighted circle lemma, two-clock
   proposition); new Theorem L (Cγ^{1/2}log γ), new Corollary M (exponent ½); old Theorem L kept as Theorem 9.4; (∗) marker for the Lemma 8.16 dependence; md5
   034d2e9f… / 3bf022e1…; clean build. Flags: ‡ Prop. 9.13 extension to |x| ≤ 4γ^{1/2}; drawup proof written for the paper; (∗) vs †. Source + STATUS + code committed
-  (PDF held back); two v5 audits launched.
+  (PDF held back; 9fdb8d34); two v5 audits launched: auditor 1 bc-61512fe0… (mathematics; drawup; ‡ extension; decide (∗)), auditor 2 bc-8f95fa0c… (consistency, credits, code).
 - N060 paper v5 audit 2 (07:37 PT): PASS WITH FIXES (4: T′ credit group; 'repulsion by the exterior mass'; [BHS, §4.4]; 30 digits). Audit 1 (07:44 PT): PASS WITH FIXES
   (R1–R7, 17 pairs; R5: X′ and T′ were never in the blind statements → one pass; the coordinator's fifth-pass ledger corrected, sheet (17) corrected). Revision 1
   by the coordinator (07:46 PT; 19 replacements merging both; 65 pp.; md5 ce1c6aa0… / 0039190a…; clean build); confirmations requested.
@@ -1909,6 +1909,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   exact formula, G2 classical; ends theorem (blind route), interior theorem (write-up + blind's monotonicity lemma); Theorem H for every even n ≥ 4; Cor. 8.11);
   Prop. 7.15 and H(b) removed; † removed from Lemma 7.3; md5 2f9adb5f… / 298a4a07…; clean build. Source + STATUS + code committed (PDF held back; 7bdacedb); two
   v5 audits launched: auditor 1 bc-97d138ff… (re-derive the mixed-route proofs), auditor 2 bc-b8457120… (consistency, credits, novelty, code).
+  Paper 95 v5 audit 2 (08:15 PT): PASS WITH FIXES (R1–R4: §9.10 numbers vs scripts, §11 'four scripts'); §8 line by line correct; own literature search: no global
+  result. Awaiting audit 1.
 - N029 paper v3 audit 2 (07:06 PT): PASS WITH FIXES (R1–R8, 11 pairs: range p < 1 + λ (not ≤, not 1/(1 − γ_n)); Theorem 6.6 ≤; annulus/disc; §6.6 checks; Melas,
   Aldaz, Grafakos–Kinnunen cited with bibitems). Audit 1 (07:08 PT): PASS WITH FIXES (7, mostly the same). Revision 1 by the coordinator (07:10 PT; 12 replacements
   merging both; 26 pp.; md5 5e61daf2… / 8a4b7e91…; clean build); confirmations requested.
