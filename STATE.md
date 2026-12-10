@@ -1742,7 +1742,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   loosened after rounding, ξ₃′ ≤ 15.9295 needs unrounded enclosures, Prop. 6.8 at λ₀ = ½ counted hostile-only. Source + STATUS + code committed (PDF held
   back; 2b3f58b0); two v4 paper audits launched: auditor 1 bc-b68dab54…, auditor 2 bc-be9f4e46… (AUDIT_paper_*_v4.md).
 - Audits: triangle-dissection (N230) hostile A (bc-0a988a7c…) and blind A (bc-55d838c8…; blind_statements_A.md R1–R6); AUDIT.md created.
-- Tier B (N082, N029, N105) when slots free; the last constructor should start by ~18:00 PT on Dec 10.
+- Tier B launched (03:58 PT; load ~5 from the N230 SAT audits): bilipschitz-factorization (N082) B (bc-fd351d18…; local scale factor λ_δ ≥ c₀ ⟹ prob:lip
+  negative); uncentered-maximal-dimension (N029) C (bc-4ea3629e…; dimension-free covering constant or a growing lower bound); dilation-transport (N105) C
+  (bc-41d52793…; Prop. K2 without monotonicity (b)). The last constructor should start by ~18:00 PT on Dec 10.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
