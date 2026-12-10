@@ -1887,7 +1887,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (M2D) for γ^{1/2}log γ. Hostile D (bc-905b056c…) and blind D (bc-384c6422…; level 1, R1–R5) launched (06:00 PT).
   Hostile D (06:21 PT): main claims VALID / VALID WITH FIXES (F1–F6), both exponents proved; item 6 INVALID: (M2D) false as stated (short-time 1/v blow-up), D3
   vacuous (F7 retag). Blind D (06:31 PT): R1–R5 proved (C ≤ 790 for R4; far starts even O(γ^{1/4})). **VERIFIED → N178 fourth pass** (06:33 PT): exponent in
-  [½, ¾]; (M2D) failed; N178 PARTIAL (stronger); AUDIT, NOTE, YAML, sheet, README updated; paper v4 writer launched.
+  [½, ¾]; (M2D) failed; N178 PARTIAL (stronger); AUDIT, NOTE, YAML, sheet, README updated; paper v4 writer launched (06:35 PT, bc-139794cf…).
 - N205 paper v2 writer done (05:55 PT): 21 pp. (v1: 14); title 'On the sharp constant in the L^p Poincaré inequality on the Hamming cube and in Gauss space for
   1<p<2'; new §8 (Ehrhard reduction credited as known, sketch; Theorem G 1D gain 1 − c(2−p), c = 0.011; Corollary H all n; affine bound 0.044δ; p₀ = 2 − 10⁻⁶
   only in a † remark); Problem 9.1 (Gaussian threshold ≈ 1.1156); md5 51b522e5… / bf09a363…; clean build. Flags: Prop. 8.11 (constant combination) ‡; the level-2
@@ -1911,6 +1911,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   paper v3 writer launched (06:19 PT, bc-83a4ce7b…). N205 paper v2 audit 2 (06:14 PT): PASS WITH FIXES (R1 δ₁ in Prop. 8.11; R2 marks
   paragraph). N205 v2 audit 1 (06:29 PT): PASS WITH FIXES (R1 disclose the blind's slip — real but minor, two-pass claim stands; R2 marks; R3 δ₁).
   Revision 1 by the coordinator (06:31 PT; 3 replacements merging both; 21 pp.; md5 84c5f4da… / f57def33…; clean build); confirmations requested.
+  Audit 1 confirmation (06:33 PT): PASS (c₁/(2C₄²) required and correct; the 'other constants' clause accurate). Audit 2 confirmation (06:34 PT): PASS →
+  **N205 PAPER v2 FINAL (21 pp.)**; main.pdf committed; sheet and README updated.
 - Fourth wave of follow-up passes on STILL OPEN tier-A/B problems (launched 05:38 PT, owner directive: main problems, no constant work), each on the missing lemma
   named by its latest verified pass: reflectionless-products (N060) constructor E (bc-5a8308a8…; Lemma AC: σ-harmonicity on the interior of the support ⟹ prob:full
   under (H1)); projection-body-fixed-points (N108) constructor G (bc-45c1ebeb…; Lemma S / reverse Jensen S*, never attacked directly); chemotaxis-bound (N178)

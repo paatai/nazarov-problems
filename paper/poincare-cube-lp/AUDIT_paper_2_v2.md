@@ -233,3 +233,40 @@ For $s=-r\le-1$ and $u=1/r$, $\mathcal Q(s)=r^p[(1-u)^p-u^p+pu^{p-1}]$,
 | CK01 | `Calc. Var. Partial Differential Equations \textbf{13} (2001), 1--18.` | `Calc. Var. Partial Differential Equations \textbf{13} (2001), no.~1, 1--18.` |
 | Ehr84 | `Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{17} (1984), 317--332.` | `Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{17} (1984), no.~2, 317--332.` |
 | ST74 | `J. Soviet Math. \textbf{9} (1978), 9--18.` | `J. Soviet Math. \textbf{9} (1978), no.~1, 9--18.` |
+
+## Confirmation of revision 1
+
+**Result: PASS.** Revision 1 (commit `4ee0a89f`) is confirmed.
+
+- **Files checked.** `main.tex` md5 `84c5f4da5ee824143f629105b27450b4`, identical to commit `4ee0a89f`. Working-tree
+  `main.pdf` md5 `f57def337adc8da869577bb51309edc4`, 21 pages, author metadata "Curated by Paata Ivanisvili".
+  I compared against the audited source `6f9cd44f`.
+- **(a) My fixes are in place.**
+  - R1 is applied verbatim: its New string occurs once and its Old string no longer occurs.
+  - R2 is in place in substance. The ambiguous phrase "the lemmas of Section 8 named above" is gone. The Marks
+    sentence now says that Theorem 8.1 and the proof of Theorem G follow a blind reconstruction, and that Lemmas
+    8.3–8.6, 8.10 and Proposition 8.13 are steps of the second blind reconstruction's proof. It also says that Lemma
+    8.7, Proposition 8.8 and Lemma 8.9 are the write-up's versions, checked by the hostile audit (Lemma 8.7 as
+    corrected), and that the blind reconstructions proved versions of them with other constants. All of this
+    matches the credits paragraph and the sources.
+- **(b) The merged wording and the other auditor's R1 are correct.** I checked the disclosure against
+  `blind_reconstruction_B2.md`, Lemma 4.1.
+  - Its affine approximations are those of Lemma 8.9: a + z for |a| ≤ 2, and F(a) + F′(a)z for |a| > 2.
+  - The false step is log(3|z|) + log(2|z|) ≤ 2 log(3 + |z|), which is equivalent to 6z² ≤ (3 + |z|)². It fails
+    exactly for |z| > 3/(√6 − 1) = 2.0697.
+  - The preceding bound δ(8 + |z| log(3|z|) + |z| log(2|z|)) is valid. It is at most δΛ₂(z) because of the term
+    z²/2: the inequality reduces to log(6z²/(3 + |z|)²) ≤ |z|/2, which holds for all z.
+  - max(Λ₁, Λ₂) ≤ 8.2(1 + z²) ≤ 13(1 + z²), so B2's final pointwise bound gives the first inequality of Lemma 8.9.
+  - Numerical check on a grid (δ from 10⁻⁴ to 0.5, |a| ≤ 60, |z| ≤ 1000): |F(a+z) − ℓ_a(z)| ≤ 0.35 δ max(Λ₁, Λ₂).
+    This agrees with the other auditor's `locate_B2_max_output.txt`, whose maximum ratio of 0.949 uses the
+    case-specific bound Λ₁ at a = −2, z = −12.
+  - So the disclosure is accurate, and the claims "that reconstruction also covers Lemma 8.9" and "its proof of
+    Theorem G is not affected" are correct. The two-pass claim stands.
+- **(c) Nothing else changed.** `main.tex` differs from `6f9cd44f` in exactly three lines: 222 (one sentence
+  inserted in the credits, nothing deleted), 224 (the Marks sentence) and 743 (R1). Both versions have 904 lines.
+  `code/` is unchanged. The other changes in this directory are only the audit reports, the audit scripts and the
+  new STATUS section, whose description of the three replacements is accurate.
+- **(d) Build.** Four pdflatex passes in the fresh directory `/tmp/a2v2-rev1-bJh5` give 21 pages, 0 errors,
+  0 warnings, 0 overfull boxes, 0 undefined references, no rerun request and no "??". The 8 underfull hboxes in the
+  §10 file list are the same as before. The extracted text is identical to that of the working-tree `main.pdf`,
+  and both revised passages render correctly.

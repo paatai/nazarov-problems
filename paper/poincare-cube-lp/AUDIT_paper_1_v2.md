@@ -280,3 +280,68 @@ The conditions ``for small $\delta$'' depend only on $c_1$, $C_4$ and $\eps_2$; 
   pointwise ratio, 0.9495 < 1.
 - `apply_fixes.py`, output `apply_fixes_output.txt`: checks that each Old occurs exactly once and writes the fixed copy.
   Usage: `python3 apply_fixes.py ../main.tex /tmp/<dir>/main.tex`.
+
+---
+
+## Confirmation of revision 1
+
+**Result: PASS.**
+
+What was confirmed (2026-12-10):
+- Commit `4ee0a89f`. Its `main.tex` has md5 `84c5f4da5ee824143f629105b27450b4`, the same in the commit and in the working tree.
+- Working-tree `main.pdf`: md5 `f57def337adc8da869577bb51309edc4`, 21 pages. The PDF is not in the commit (held back).
+- I read `git diff 6f9cd44f 4ee0a89f -- paper/poincare-cube-lp/main.tex` in full, both as a line diff and as a word diff.
+
+**(a) My fixes are in place.**
+- R1 is in place verbatim.
+- R2 is in place in substance. The merged sentence contains my text and adds two things: "Theorem~\ref{thm:ehrhard} and" in
+  the parenthesis, and the closing clause on the blind reconstructions.
+- R3 is replaced by a fuller sentence that contains my two conditions, δ ≤ 0.1 and δ ≤ δ_B.
+
+**(b) The merged and other changes are correct.**
+
+*"Theorem 8.1 and".* This is correct. The write-up and the first blind reconstruction argued differently, and the credits say
+that the sketch given is the first blind reconstruction's proof. The Marks sentence now agrees with that.
+
+*"the blind reconstructions proved versions of them with other constants".* This is correct for all three results:
+- **Lemma 8.7** has two blind versions, both with other constants: 0.205δ on [1.9, 2) (first blind reconstruction, R5) and
+  0.1δ for δ ≤ 0.005 (second blind reconstruction, Lemma 3.1).
+- **Proposition 8.8** was proved on [1.769, 2] in the form Var_p ≤ 0.886·E|ψ′|^p (first blind reconstruction, R4).
+- **Lemma 8.9** corresponds to the bound with Λ₁, Λ₂ and C_L = 11.51 (second blind reconstruction, Lemma 4.1). The slip in its
+  proof is disclosed by R1, and its final bound holds.
+
+*The new formula for δ₁.* Apart from the ε-dependence handled by ε₀ = ε_B, the proof of Proposition 8.11 imposes exactly these
+conditions on δ:
+1. δ ≤ 0.1, for Lemma 8.7. This also gives p ≥ 3/2, which Lemmas 8.3 and 8.9 need.
+2. Two conditions that the proof calls "for small δ", both on the line ending "for small $\delta$":
+   - (4ε₂δ)^{−δ/2} ≤ 2. This depends only on ε₂, and the left side tends to 1 as δ → 0.
+   - C₄(ε₂δ)^{1/2} ≤ c₁/4, that is, δ ≤ c₁²/(16C₄²ε₂).
+3. In the second regime, δ ≤ δ_B.
+4. In the second regime, δ ≤ c₁/(2C₄²).
+
+The term **c₁/(2C₄²) is required, and it is correct.** That regime ends with
+(c₁/2)δ + ε(¼ − C₄²δ/(2c₁)) ≥ (c₁/2)δ, which needs the coefficient of ε to be nonnegative, since ε ≥ ε₂δ > 0.
+Indeed ¼ − C₄²δ/(2c₁) ≥ 0 exactly when δ ≤ c₁/(2C₄²), which is about 1.08·10⁻⁷. The proof states this bound explicitly rather
+than as "for small δ", so it must appear separately in δ₁. My R3 omitted it; the replacement repairs that.
+
+So δ₁ = min{0.1, δ_B, c₁/(2C₄²), δ₂} is complete and lies in (0, 0.1], as the statement requires. Here δ₂ depends only on c₁,
+C₄ and ε₂, so δ₁ depends only on these and on δ_B.
+
+**(c) Nothing else changed.**
+- The `main.tex` diff consists of these three lines only: 3 insertions and 3 deletions, at source lines 223, 224 and 743.
+- No other part of `main.tex` changed.
+- `code/` is unchanged.
+
+**(d) Fresh build.** I extracted `git show 4ee0a89f:paper/poincare-cube-lp/main.tex` into a fresh `/tmp/pcl2-audit1-rev1` and
+ran four `pdflatex` passes:
+- 0 errors.
+- 0 warnings. The only line matching "warning" is the banner of the `infwarerr` package.
+- No undefined references, no overfull boxes and no "??".
+- The same 8 underfull `\hbox`es as before, all in the file list of §10.
+- 21 pages, Author "Curated by Paata Ivanisvili".
+- The `pdftotext` output is byte-identical to that of the working-tree `main.pdf`; the PDF md5 differs only through build
+  metadata.
+- The three revised passages render correctly.
+
+**Reminder, not blocking.** S6 still applies. Once both confirmations pass, "those added in the second version await audit" in
+Marks can be updated.

@@ -1,4 +1,12 @@
-## Version 2, revision 1 (coordinator, 2026-12-10 14:31 UTC) — awaiting confirmation by both v2 auditors
+## Version 2: FINAL (2026-12-10 14:35 UTC) — both v2 auditors confirmed revision 1 (PASS, PASS)
+
+Audit 1 confirmation (`AUDIT_paper_1_v2.md`): PASS — R1 verbatim, R2 and R3 in substance; 'Theorem 8.1 and' matches the credits; the 'other constants' clause accurate
+(blind versions 0.205δ and 0.1δ for Lemma 8.7, 0.886 for Prop. 8.8, C_L = 11.51 for Lemma 8.9); the term c₁/(2C₄²) is required (second regime: ¼ − C₄²δ/(2c₁) ≥ 0)
+and correct. Audit 2 confirmation (`AUDIT_paper_2_v2.md`): PASS — R1 word for word, R2 in substance; the slip disclosure correct (the step fails exactly for
+|z| > 2.0697; the final bound holds, ≤ 13δ(1+z²); checked analytically and numerically). Final files: `main.tex` md5 `84c5f4da5ee824143f629105b27450b4`, `main.pdf`
+md5 `f57def337adc8da869577bb51309edc4`, 21 pages. Title: 'On the sharp constant in the L^p Poincaré inequality on the Hamming cube and in Gauss space for 1<p<2'.
+
+## Version 2, revision 1 (coordinator, 2026-12-10 14:31 UTC) (confirmed)
 
 Both v2 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v2.md`: R1–R3; audit 2 `AUDIT_paper_2_v2.md`: R1–R2); no mathematical error. Audit 1's decision on the
 level-2 blind's slip: real but minor (an intermediate inequality fails for |z| > 2.07; the final pointwise bound holds and is ≤ 13δ(1+z²)), so the blind's proof of
