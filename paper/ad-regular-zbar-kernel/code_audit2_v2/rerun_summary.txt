@@ -1,0 +1,34 @@
+== touching_T4 start 00:23:13
+== touching_T4 exit 0 00:23:15 (2 s)
+== touching_T4R start 00:23:15
+== touching_T4R exit 0 00:23:17 (2 s)
+== crosscheck_T4 start 00:23:17
+== crosscheck_T4 exit 0 00:23:17 (0 s)
+== multipole_check start 00:23:17
+== multipole_check exit 0 00:23:21 (4 s)
+== compare_bounds start 00:23:21
+== compare_bounds exit 0 00:23:28 (7 s)
+== indep_cm start 00:23:28
+== indep_cm exit 0 00:23:31 (3 s)
+== twisted_scan H7 L=5 start 00:23:31
+== twisted_scan H7 exit 0 00:27:43 (252 s)
+== twisted_scan T3 L=8 start 00:27:43
+== twisted_scan T3 exit 0 00:28:21 (38 s)
+== twisted_scan Sq4 L=7 start 00:28:21
+== twisted_scan Sq4 exit 0 00:32:33 (252 s)
+ALLDONE
+
+touching_T4        regenerated output identical to code/touching_T4.txt (timing lines aside): True
+touching_T4R       regenerated output identical to code/touching_T4R.txt (timing lines aside): True
+crosscheck_T4      regenerated output identical to code/crosscheck_T4.txt (timing lines aside): True
+multipole_check    regenerated output identical to code/multipole_check.txt (timing lines aside): True
+compare_bounds     regenerated output identical to code/compare_bounds.txt (timing lines aside): True
+indep_cm           regenerated output identical to code/indep_cm.txt (timing lines aside): True
+twisted_scan_H7    regenerated output identical to code/twisted_scan_H7.txt (timing lines aside): True
+twisted_scan_T3    regenerated output identical to code/twisted_scan_T3.txt (timing lines aside): True
+twisted_scan_Sq4   regenerated output identical to code/twisted_scan_Sq4.txt (timing lines aside): True
+compare_bounds: worst ratio 0.308 (paper: at most 0.31)
+H7: scanned ratio(extrap) 0.01467..0.01936; irrational 0.01927, 0.01562, 0.01639   [paper: scanned 0.0147..0.0194; irrational 0.0193, 0.0156, 0.0164]
+T3: scanned ratio(extrap) 0.05184..0.07946; irrational 0.07915, 0.06399, 0.05085   [paper: scanned 0.0518..0.0795; irrational 0.0792, 0.0640, 0.0509]
+Sq4: scanned ratio(extrap) 0.00316..0.20126; irrational 0.18312, 0.04164, 0.20060; alpha=0: ratio(L) 0.00299, extrap 0.00316, change 5.7%   [paper: 0.0032 at alpha=0, about 6% change in extrapolation]
+Five-digit values are as printed by twisted_scan.py; the paper rounds them half-up to four digits (0.07915 -> 0.0792, 0.05085 -> 0.0509).

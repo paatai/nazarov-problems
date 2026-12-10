@@ -1,0 +1,20 @@
+== constructor quadrature (float64, eta=1e-10) vs 40-digit multipole; ratio = |diff| / claimed bound
+T4  w=1    |dK|=8.25e-12  bound eK=3.10e-11  ratio 0.266   |dC|=7.17e-13  bound eC=6.20e-12  ratio 0.116
+T4  w=10   |dK|=8.66e-12  bound eK=4.02e-11  ratio 0.216   |dC|=1.06e-12  bound eC=8.04e-12  ratio 0.132
+T4  w=12   |dK|=6.99e-12  bound eK=4.24e-11  ratio 0.165   |dC|=7.72e-13  bound eC=8.47e-12  ratio 0.091
+T4  w=13   |dK|=3.68e-12  bound eK=3.12e-11  ratio 0.118   |dC|=1.47e-12  bound eC=6.24e-12  ratio 0.235
+T4  w=110  |dK|=9.10e-12  bound eK=3.81e-11  ratio 0.239   |dC|=8.23e-13  bound eC=7.62e-12  ratio 0.108
+T4  w=101  |dK|=9.29e-12  bound eK=4.31e-11  ratio 0.216   |dC|=1.14e-12  bound eC=8.62e-12  ratio 0.132
+T4  w=132  |dK|=5.01e-12  bound eK=3.47e-11  ratio 0.144   |dC|=1.75e-12  bound eC=6.95e-12  ratio 0.252
+T4  w=0    |dK|=3.47e-12  bound eK=2.01e-11  ratio 0.173   |dC|=1.24e-12  bound eC=4.02e-12  ratio 0.308
+T4  w=2    |dK|=2.59e-12  bound eK=1.70e-11  ratio 0.152   |dC|=1.02e-12  bound eC=3.40e-12  ratio 0.300
+T4  w=3    |dK|=5.70e-12  bound eK=2.52e-11  ratio 0.226   |dC|=7.84e-13  bound eC=5.04e-12  ratio 0.156
+T4R w=11   |dK|=4.52e-12  bound eK=3.48e-11  ratio 0.130   |dC|=3.96e-13  bound eC=6.96e-12  ratio 0.057
+T4R w=101  |dK|=6.91e-12  bound eK=4.29e-11  ratio 0.161   |dC|=7.40e-13  bound eC=8.59e-12  ratio 0.086
+T4R w=110  |dK|=4.99e-12  bound eK=3.69e-11  ratio 0.135   |dC|=2.81e-13  bound eC=7.37e-12  ratio 0.038
+T4R w=112  |dK|=4.30e-12  bound eK=3.62e-11  ratio 0.119   |dC|=4.24e-13  bound eC=7.24e-12  ratio 0.059
+T4R w=113  |dK|=3.49e-12  bound eK=3.45e-11  ratio 0.101   |dC|=6.84e-13  bound eC=6.90e-12  ratio 0.099
+T4R w=121  |dK|=8.29e-12  bound eK=4.17e-11  ratio 0.199   |dC|=7.97e-13  bound eC=8.34e-12  ratio 0.096
+T4R w=131  |dK|=3.93e-12  bound eK=3.45e-11  ratio 0.114   |dC|=5.91e-13  bound eC=6.91e-12  ratio 0.086
+T4R w=011  |dK|=3.75e-12  bound eK=2.59e-11  ratio 0.145   |dC|=4.56e-13  bound eC=5.17e-12  ratio 0.088
+worst ratio 0.308  (<1 means every claimed bound holds)

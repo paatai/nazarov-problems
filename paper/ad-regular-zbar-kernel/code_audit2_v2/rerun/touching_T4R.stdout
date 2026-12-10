@@ -1,0 +1,17 @@
+== T4R: S_0=z/4, S_1=-z/4+(1+i)/2, S_2=z/4+3(1+i)/4, S_3=z/4+3/4 (letter 1 rotated by pi); OSC with touching
+exact: images of [0,1]^2: S_0 -> [0.0,0.25]x[0.0,0.25]; S_1 -> [0.25,0.5]x[0.25,0.5]; S_2 -> [0.75,1.0]x[0.75,1.0]; S_3 -> [0.75,1.0]x[0.0,0.25]
+exact: open image squares pairwise disjoint: True; inside [0,1]^2: True  -> OSC with O=(0,1)^2
+exact: S_0(1+i) = (1/4,1/4), S_1(1+i) = (1/4,1/4), equal = True; 1+i = fix S_2 in E -> E_0, E_1 touch
+exact: fix S_1 = (2/5,2/5) in (0,1)^2; E_1 in [1/4,1/2]^2, margin 1/4; 0 = fix S_0, 1 = fix S_3, 1+i = fix S_2 in E, det = -1 -> not collinear
+barycentre c = +0.5714285714+0.3571428571i, second moment V = 0.217346938776, diam bound D = 1.414558998 (true diam = sqrt2 = 1.414213562)
+-- good homothety words (even number of 1's, prefix 1, fixed point in O):
+w=11   x_w=+0.4000000000+0.4000000000i  Phi_K=-0.0000000000-0.0000000000i (+-3.5e-11) |Phi_K|=4.517705e-12  Phi_C=-0.0000000000-0.0000000000i (+-7.0e-12)
+w=101  x_w=+0.4761904762+0.4761904762i  Phi_K=+0.0783542038-0.2398408415i (+-4.3e-11) |Phi_K|=2.523153e-01  Phi_C=+0.7474993083-0.5036576787i (+-8.6e-12)
+w=110  x_w=+0.3809523810+0.3809523810i  Phi_K=-0.0783542038+0.2398408415i (+-3.7e-11) |Phi_K|=2.523153e-01  Phi_C=-0.7474993083+0.5036576787i (+-7.4e-12)
+w=112  x_w=+0.4285714286+0.4285714286i  Phi_K=+0.5144914014+0.0270215971i (+-3.6e-11) |Phi_K|=5.152005e-01  Phi_C=-0.0185295489-0.2381238577i (+-7.2e-12)
+w=113  x_w=+0.4285714286+0.3809523810i  Phi_K=+0.6294925537-0.8476235207i (+-3.4e-11) |Phi_K|=1.055806e+00  Phi_C=+0.8876621969+0.7397062350i (+-6.9e-12)
+w=121  x_w=+0.2857142857+0.2857142857i  Phi_K=-0.5144914014-0.0270215971i (+-4.2e-11) |Phi_K|=5.152005e-01  Phi_C=+0.0185295489+0.2381238577i (+-8.3e-12)
+w=131  x_w=+0.2857142857+0.4761904762i  Phi_K=-0.6294925537+0.8476235207i (+-3.5e-11) |Phi_K|=1.055806e+00  Phi_C=-0.8876621969-0.7397062350i (+-6.9e-12)
+twisted cyclic check: for a homothety word uv, (KF) gives Phi(vu) = eps_v Phi(uv); eps_1 = -1 (rotation by pi, omega^-3 = -1), so expected Phi(101) = -Phi(110) and Phi(011) = +Phi(110)
+w=011  x_w=+0.0952380952+0.0952380952i  Phi_K=-0.0783542038+0.2398408415i (+-2.6e-11)  [prefix 0, fixed point in O]
+elapsed 2.1 s; bounds exclude floating-point rounding (~1e-14 relative)

@@ -1,0 +1,19 @@
+== touching_T4 start 00:23:13
+== touching_T4 exit 0 00:23:15 (2 s)
+== touching_T4R start 00:23:15
+== touching_T4R exit 0 00:23:17 (2 s)
+== crosscheck_T4 start 00:23:17
+== crosscheck_T4 exit 0 00:23:17 (0 s)
+== multipole_check start 00:23:17
+== multipole_check exit 0 00:23:21 (4 s)
+== compare_bounds start 00:23:21
+== compare_bounds exit 0 00:23:28 (7 s)
+== indep_cm start 00:23:28
+== indep_cm exit 0 00:23:31 (3 s)
+== twisted_scan H7 L=5 start 00:23:31
+== twisted_scan H7 exit 0 00:27:43 (252 s)
+== twisted_scan T3 L=8 start 00:27:43
+== twisted_scan T3 exit 0 00:28:21 (38 s)
+== twisted_scan Sq4 L=7 start 00:28:21
+== twisted_scan Sq4 exit 0 00:32:33 (252 s)
+ALLDONE

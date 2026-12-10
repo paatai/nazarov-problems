@@ -1,0 +1,18 @@
+source: /workspace/paper/ad-regular-zbar-kernel/main.tex  md5 8de3b34922b610c6b9830cd1cc644de7
+R1 abstract: OLD occurs 1 time(s); NEW occurs 0 time(s) before patching
+R2 open problem 2: OLD occurs 1 time(s); NEW occurs 0 time(s) before patching
+R3a open problem 3: OLD occurs 1 time(s); NEW occurs 0 time(s) before patching
+R3b bibliography: OLD occurs 1 time(s); NEW occurs 0 time(s) before patching
+R4a verification, first item: OLD occurs 1 time(s); NEW occurs 0 time(s) before patching
+R4b verification, last item: OLD occurs 1 time(s); NEW occurs 0 time(s) before patching
+S1 Theorem G, Step 2 (optional): OLD occurs 1 time(s); NEW occurs 0 time(s) before patching
+S2 mark for Theorem E divergence (optional): OLD occurs 1 time(s); NEW occurs 0 time(s) before patching
+S3 state the admissible-kernel strengthening (optional): OLD occurs 1 time(s); NEW occurs 0 time(s) before patching
+S4 qualify the first sentence of the abstract (optional): OLD occurs 1 time(s); NEW occurs 0 time(s) before patching
+all OLD texts unique: True
+patched build (required fixes R1-R4 applied) in /tmp/n053_audit2_v2_fixcheck: pdflatex exit codes [0, 0, 0]
+undefined references/citations: 0 []
+overfull boxes: 1
+  Overfull \hbox (3.09113pt too wide) in paragraph at lines 971--972
+pages: 33
+main.tex unchanged after run: md5 8de3b34922b610c6b9830cd1cc644de7

@@ -1,0 +1,23 @@
+main.tex md5: 8de3b34922b610c6b9830cd1cc644de7   main.pdf (working tree) md5: 320c5c22f1152e6141c721eadaf3cd99
+main.tex at commit 94d66df4 md5: 8de3b34922b610c6b9830cd1cc644de7
+pdflatex pass 1 exit 0
+pdflatex pass 2 exit 0
+pdflatex pass 3 exit 0
+undefined references/citations: 0
+rerun requests in final log: 0
+Overfull \vbox (2.31195pt too high) has occurred while \output is active []
+Overfull \hbox (3.09113pt too wide) in paragraph at lines 971--972
+Title:           Singular integrals with kernel conj(z)/z^2 on self-similar and Moran sets
+Author:          Curated by Paata Ivanisvili
+Creator:         
+Producer:        
+Pages:           32
+extracted text identical to working-tree main.pdf
+--- formalities (main.tex)
+58:\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+6:pdfauthor={Curated by Paata Ivanisvili}
+1240:\subsection*{Acknowledgments}
+1241-This work was done with Grok Bot and Cursor agents.
+running heads with 'Curated by Paata Ivanisvili' in PDF text: 17
+company/product/contact names (excluding the prescribed acknowledgment line):
+  none

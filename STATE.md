@@ -1481,6 +1481,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper v2 drafted (16:08 PT; 32 pp.; md5 8de3b349… / 320c5c22…; clean build, max overfull 3.1pt; flagged §: Thm A divergence a.e. for infinite groups (no pass
   checked it); Lemma 9.2 (touching Moran sets purely unrectifiable); Lemma 9.5(d) Livšic recurrence; Thm C(b); Thm G (graph-directed); Thm D for OSC limits;
   writer-only details (4c₀, X_ν, Remark 9.9, Hausdorff identification)). Source, STATUS, code committed (PDF held back); paper audits v2 launched.
+  Paper audit 2 v2 (16:40 PT, bc-57a84b3a…): PASS WITH FIXES; no math error (Thm A for infinite G and Thm E reproved; F incl. Lemma 9.2, C(b), D, G checked;
+  nine scripts reproduce). Fixes: abstract — add (F3) for touching Moran sets and 'uniformly separated' for the whole-span claim; open problem 2 — when all
+  linear parts are ±id the proofs already cover every kernel of the span; open problem 3 — OSC already suffices for Thm G (J. Wang 1997, cite); verification
+  list — only Thm E's unboundedness fully reconstructed and audited. Awaiting audit 1.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

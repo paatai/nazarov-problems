@@ -1,0 +1,11 @@
+pair 1: OLD count in main.tex = 1; identical to a tested pair: True
+pair 2: OLD count in main.tex = 1; identical to a tested pair: True
+pair 3: OLD count in main.tex = 1; identical to a tested pair: True
+pair 4: OLD count in main.tex = 1; identical to a tested pair: True
+pair 5: OLD count in main.tex = 1; identical to a tested pair: True
+pair 6: OLD count in main.tex = 1; identical to a tested pair: True
+pair 7: OLD count in main.tex = 1; identical to a tested pair: True
+pair 8: OLD count in main.tex = 1; identical to a tested pair: True
+pair 9: OLD count in main.tex = 1; identical to a tested pair: True
+pair 10: OLD count in main.tex = 1; identical to a tested pair: True
+10 OLD/NEW pairs found in the report
