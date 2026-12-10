@@ -1,9 +1,56 @@
-# Code for version 4 of the paper
+# Code for version 5 of the paper
 
-These scripts reproduce every computer-assisted constant of Sections 5 and 6 of `main.tex` and the numerical
-evidence of Section 7.4, Remark 7.5, Proposition 6.10(iv) and Problem 7.6. Statement numbers refer to the compiled
-version 4 (36 pp.). Version 4 added Section 6 (local rigidity below C⁴); in version 3 the present Section 7 was
-Section 6, so Section 7.4 and Remarks 7.2 and 7.5 below were Section 6.4 and Remarks 6.2 and 6.5 there.
+These scripts reproduce every computer-assisted constant of Sections 5, 6 and 7 of `main.tex` and the numerical
+evidence of Section 8.4, Remark 8.5, Proposition 6.10(iv) and Problem 8.6. Statement numbers refer to the compiled
+version 5 (46 pp.). Version 5 added Section 7 (uniform local rigidity in C³). The present Section 8 was Section 7 in
+version 4 and Section 6 in version 3: Section 8.4, Remarks 8.2 and 8.5 and Problem 8.6 below were Section 7.4,
+Remarks 7.2 and 7.5 and Problem 7.6 in version 4, and Section 6.4 and Remarks 6.2 and 6.5 in version 3.
+
+## Scripts added in version 5 (Section 7)
+
+They are copied byte for byte from `targets/flotation-homothety/` (fifth pass), with their recorded outputs. The
+blind reconstruction's script and output were renamed (from `constants_E.py` and `constants_E_output.txt`) because
+the write-up's script has the same name; their content is unchanged.
+
+| File | Source | Output | Paper | Role |
+|---|---|---|---|---|
+| `constants_E.py` | `code_E/` (fifth write-up) | `constants_E_output.txt` | Lemma 7.2; Theorem 7.3; Proposition 7.5 and Remark 7.6(ii) (κ = 0.091); Lemma 7.7; Proposition 7.8; Remark 7.9(i)–(ii); §7.6 (B_<, B_>, K_Σ, γ_u, γ_u′, Γ′, the bound for λ); Table 3 | proof: interval enclosures with outward rounding; ends with "all checks passed" |
+| `constants_hostile_E.py` | `code_hostile_E/` (hostile audit) | `constants_hostile_E_output.txt` | the same constants, re-enclosed independently, including the inputs c₀′, C_A′, Γ₃ and C₃ from Section 6; the asymptotic of Remark 7.6(ii) | independent check; ends with "86 OK, 3 FAIL" (see below) |
+| `constants_blind_E.py` | `code_blind_E/constants_E.py` (first blind reconstruction; renamed) | `constants_blind_E_output.txt` | the (†) constants of Remark 7.4 and Remark 7.9(iii); the (†) values γ_u = 1.097·10⁻⁶ and γ_u′ = 8.97·10⁻⁹ in §7.6 | proof of the (†) constants: 40-digit intervals |
+| `certify.py` | `code_blind_E2/` (second blind reconstruction) | `certify_output.txt` | Remark 7.6(i) and (iii): C_L(0.091) ≤ 1016.58, 1/(1 − sinc 0.091) ≥ 724.85, and the closed form behind C_L(κ) ≤ 9.557/κ² | proof of the (†) constants at κ = 0.091: ball arithmetic with 120 bits; needs `numpy` and `python-flint` |
+
+The three FAIL lines of `constants_hostile_E_output.txt` concern printed decimals, not the mathematics: the write-up
+claimed γ_u ≥ 2.29935·10⁻⁷ and the bound 0.349066 for λ in Theorem 1.9(b), while the enclosures are
+2.2993495…·10⁻⁷ and 0.34906617…. The paper prints 2.2993·10⁻⁷ and 0.349067 (hostile fixes F1, F2) and keeps the
+stated radius 2.29·10⁻⁷. `constants_E_output.txt` prints these two numbers rounded to nearest, as 2.299350e-07 and
+0.349066.
+
+`certify.py` evaluates the closed-form bound of the second blind reconstruction at κ = 0.091, 1/2, 1/4, 1/10,
+1/100, 1/1000; the bound C_L(κ) ≤ 9.557/κ² for all κ ∈ (0, 1/2] uses, in addition, the proof in that reconstruction
+that κ² times the closed form increases with κ, and its value 9.55618 at κ = 1/2.
+
+Commands (run from this folder). `constants_E.py` prints its output and also writes it to `constants_E_output.txt`,
+overwriting the recorded copy; the other three print to standard output only:
+
+```
+python3 constants_E.py                                            # (0.2 s)
+python3 constants_hostile_E.py > constants_hostile_E_output.txt   # (0.15 s)
+python3 constants_blind_E.py   > constants_blind_E_output.txt     # (0.07 s)
+python3 certify.py             > certify_output.txt               # (4.8 s)
+```
+
+On 2026-12-10 each of the four was rerun twice from a fresh copy in /tmp, with one thread (every thread-count
+environment variable of the numerical libraries set to 1) and a 15-minute limit, once from copies of the source
+folders and once from a copy of this folder. Every run exited with status 0, wrote nothing to standard error, and
+produced output byte-identical to the recorded file. Wall-clock times (source-folder copy, copy of this folder):
+`constants_E.py` 0.21 s, 0.20 s; `constants_hostile_E.py` 0.15 s, 0.14 s; `constants_blind_E.py` 0.07 s, 0.07 s;
+`certify.py` 4.80 s, 4.50 s. Software: Python 3.12.3, mpmath 1.3.0, numpy 2.5.5, python-flint 0.9.0.
+
+Notation in these scripts: "E.3", "E.4", "E.5" and "E.6" are Theorem 7.3, Proposition 7.5, Proposition 7.8 (whose
+section in the write-up also contains Lemma 7.7) and Theorem 1.9 (proved in §7.6); "Remark 1 of section 5" is
+Remark 7.9; `C_E3'` and `C_E4'` are the constants of (E3′) and (E4′) of Lemma 6.4; "D.8" is Theorem 1.8, and
+"C_A' = C''_A" is the constant C_A′ of Proposition 6.7. In `constants_blind_E.py`, "R2", "R4" and "R5" are
+Theorem 7.3, Proposition 7.8 and Theorem 1.9.
 
 ## Scripts added in version 4 (Section 6)
 
@@ -15,7 +62,7 @@ They are copied byte for byte from `targets/flotation-homothety/` (fourth pass),
 | `intervals_D.py` | `code_hostile_D/` (hostile audit) | `intervals_D_output.txt` | the same constants, re-enclosed independently; C_M(η) ≤ C_M(0.01) at smaller η; conditions of Theorem 1.8 with the exact Γ′ | independent check of the proof; ends with "all independent checks passed: True" |
 | `constants_interval.py` | `code_blind_D/` (blind reconstruction) | `constants_interval_output.txt` | Lemma 6.5; the (†) constants of Propositions 6.7, 6.8 and Theorem 1.8(a)–(b); C₂(1.9·10⁻⁵), C₃(6·10⁻⁷); the bounds 0.12156, 0.01392 of Proposition 6.6 | proof of the (†) constants: 40-digit intervals; every check prints [OK] |
 | `bilinear_D.py` | `code_D/` | `bilinear_D_output.txt` | Lemma 6.9 (check), Proposition 6.10(iv) | numerical evidence only; imports `nb.py` |
-| `slaving_D.py` | `code_D/` | `slaving_D_output.txt` | the numerical test after Problem 7.6 | numerical evidence only; imports `nb.py` |
+| `slaving_D.py` | `code_D/` | `slaving_D_output.txt` | the numerical test after Problem 8.6 | numerical evidence only; imports `nb.py` |
 
 The two numerical scripts insert `../code_B` into the import path, as in their source folder; run from this folder,
 they import the identical `nb.py` here. Commands (run from this folder; each script prints its output and also
@@ -37,7 +84,7 @@ file. Wall-clock times (first, second rerun):
 `bilinear_D.py` 0.31 s, 0.30 s; `slaving_D.py` 28.90 s, 28.52 s.
 
 Notation in these scripts: `c_11'` is ξ₃′, `V_0` is w₀, `C_A''` is C_A′, "Thm D.8", "D.9" are Theorem 1.8 and its
-part (c), "R3", "R4" are Theorem 1.8(a), (b), and "(T2a')" is Problem 7.6.
+part (c), "R3", "R4" are Theorem 1.8(a), (b), and "(T2a')" is Problem 8.6.
 
 ## Scripts of version 3 (Section 5)
 
@@ -66,13 +113,13 @@ passed").
 | File | Output | Paper | Role |
 |---|---|---|---|
 | `constants_c4.py` | `constants_c4_output.txt`, `constants_c4_lam05_output.txt` | Lemma 5.8 (ξ₁, ξ₂, ξ₃) | proof: interval enclosure of the suprema; its other lines are a floating-point cross-check |
-| `chain_interval.py` | `chain_interval_output.txt` | Table 1; Lemmas 5.6, 5.7, 5.9, 5.11; Propositions 5.10, 5.12; Lemma 5.13 (C₄, C₉); §5.8; Remark 7.2(i) | proof: every other constant and inequality, in intervals |
+| `chain_interval.py` | `chain_interval_output.txt` | Table 1; Lemmas 5.6, 5.7, 5.9, 5.11; Propositions 5.10, 5.12; Lemma 5.13 (C₄, C₉); §5.8; Remark 8.2(i) | proof: every other constant and inequality, in intervals |
 | `identity_symbolic.py` | `identity_symbolic_output.txt` | Lemma 5.5 | check of the proof's steps (sympy); not used |
 | `xi_fd_check.py` | `xi_fd_check_output.txt` | after Lemma 5.8 | check: finite differences of Ξ; not used |
 | `xi_sampling_check.py` | `xi_sampling_check_output.txt` | after Lemma 5.8 | check: 2·10⁵ random points of the box; not used |
-| `numerics_c4.py`, `nb.py` | `numerics_c4_output.txt` | §7.4 (N1), Remark 7.5 (N2, N3) | numerical evidence only; `nb.py` is also imported by `bilinear_D.py` and `slaving_D.py` |
-| `test_radon.py`, `geom.py` | `test_radon_output.txt` | §7.4 (the Radon body of Example 4.5) | numerical evidence only; unchanged since version 1 |
-| `constants_local.py` | `constants_local_output.txt` | none in versions 3 and 4 | the constants of the version-2 C⁹ proof (now Remark 7.2(i)); kept for the record |
+| `numerics_c4.py`, `nb.py` | `numerics_c4_output.txt` | §8.4 (N1), Remark 8.5 (N2, N3) | numerical evidence only; `nb.py` is also imported by `bilinear_D.py` and `slaving_D.py` |
+| `test_radon.py`, `geom.py` | `test_radon_output.txt` | §8.4 (the Radon body of Example 4.5) | numerical evidence only; unchanged since version 1 |
+| `constants_local.py` | `constants_local_output.txt` | none in versions 3, 4 and 5 | the constants of the version-2 C⁹ proof (now Remark 8.2(i)); kept for the record |
 
 ## The interval arithmetic
 

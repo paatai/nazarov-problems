@@ -1759,7 +1759,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Hostile C done (04:45 PT): VALID WITH FIXES (13 minor); Theorem 5.1 and its independence from single-pass items confirmed; conj:L(ii) failure provable by exact
   scaling; γ^{1/4} bound and index-uniform conj:F NEW AFAWCT. Blind C done (04:59 PT): R1, R2, R4, R5 proved (R5 with better constants, without conj:L), R3 with
   constant ≤ 570, R6 (conj:L(ii) false) proved; paper v2 remark 'sup √y p₁ ≤ 0.1962' false. **VERIFIED → N178 third pass** (05:02 PT); N178 stays PARTIAL (stronger);
-  AUDIT verdict, NOTE, YAML, sheet, README updated; paper v3 writer launched.
+  AUDIT verdict, NOTE, YAML, sheet, README updated; paper v3 writer launched (05:07 PT, bc-bef460e4…).
   README fix (05:05 PT): scripts/build_index.py now takes each paper title from main.tex at the commit that last changed main.pdf (or from the working tree
   when main.pdf is staged, i.e. during finalization), so draft titles of papers under revision (N123 v5, N213 v2) no longer leak into the public README.
   N105 constructor C done (04:44 PT): K2 without (b) not proved; weaker sufficient condition (S) (C2), counterexample C7 (boundary rays alone insufficient);
@@ -1773,6 +1773,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Blind E2 done (04:32 PT): R3 proved (level 2), C_L(0.091) ≤ 1016.58 (better than claimed), order κ⁻² necessary. **VERIFIED → N123 fifth pass** (04:35 PT): uniform C³
   local rigidity (1.87·10⁻⁹, uniform in D); prob:tame solved; N123 stays PARTIAL (stronger); AUDIT verdict, NOTE, YAML, sheet (11), README updated; paper v5 writer
   launched (04:37 PT, bc-abfa2648…).
+  N123 paper v5 written (05:06 PT): 46 pp.; title '… uniform local rigidity in C³ and C² limits as the density tends to one half'; main.tex d4888138…, main.pdf
+  8004380a…; Theorem 1.9 (uniform C³: 2.29·10⁻⁷ at the disc, 1.87·10⁻⁹ near ellipses for D ∈ (7/18, ½)); new Section 7 (tame remainder answers old Problem 7.6);
+  §1.9 credits (hostile, blind E, level-2 blind E2); coordinator rebuild clean; flagged: rounding in scripts vs paper, κ = 0.091 choice unchecked (stated),
+  ‡ C³ corollaries, title. Source + STATUS + code committed (PDF held back); two v5 paper audits launched.
 - Paper writers: bm-energy-real-variable (N151) v1 (bc-3a556133…; new paper); flotation-homothety (N123) v4 (bc-512719f4…; fourth pass).
   N151 paper v1 written (03:27 PT): 'An obstruction to the two-step real-variable proof of the Beurling–Malliavin energy theorem', 13 pp.; main.tex f1136e82…,
   main.pdf 5d3ce439…; Theorem A (= Prop. B) main; Theorem B known in substance; Theorem C, Prop. D †; Lemma QN open; coordinator rebuild clean; flagged: general

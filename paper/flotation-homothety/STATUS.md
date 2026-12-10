@@ -1,3 +1,225 @@
+# Version 5
+
+**Version 5: written, not yet audited** (2026-12-10, started 12:34 UTC and finished about 13:07 UTC by the system clock).
+`main.tex` md5 d4888138dfb4da6ff20276bc8bf15f87 (1913 lines, 255 005 bytes); `main.pdf` md5
+8004380a79b621b9ab9ecee8e2d854e5 (826 264 bytes); **46 pp.** It replaces version 4 (FINAL; `main.tex`
+a78f135889d70d07a6a28940eb13450e, `main.pdf` 27c3f5808cfad4a59069230fea7f9b96, 37 pp.) in place.
+
+**Title** (changed): "Symmetric planar bodies homothetic to their convex bodies of flotation: uniform local rigidity in C³
+and C² limits as the density tends to one half". Version 4: "… of flotation: local rigidity and C² limits as the density
+tends to one half". "Uniform local rigidity in C³" is Theorem 1.9 (a C³ neighbourhood independent of D ∈ (7/18, ½));
+"C² limits" is Theorem 1.1. The title claims neither C² rigidity nor the case of a single density. Running head unchanged.
+
+The writer performed no git write operations; only read-only commands were used (`md5sum`, `diff` against a copy of the
+version-4 `main.tex` in /tmp). Files were written only inside `paper/flotation-homothety/`: `main.tex`, `main.pdf`, this
+file and `code/` (eight new files and `code/README.md`). Nothing under `targets/`, no `AUDIT_paper_*.md`, no
+`code_audit*` folder and not `REVISIONS.md` was changed. Everything below the line "# **VERSION 4 FINAL** …" is the
+earlier record, unchanged; before this part was added the file had 1263 lines and md5 755500f55c9a319761a2e4c1e8614c5e,
+and the part from that line to the end still has this md5. A diff of `main.tex` against version 4 has hunks only in the
+preamble, title and abstract, Section 1, the introduction of Section 6, the paragraph after Proposition 6.10, the new
+Section 7 and Section 8 (§8.5–§8.7); Sections 2–5 are unchanged.
+
+## Version 5: files and build
+- Unchanged from version 4:
+  - the running head, `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor={Curated by Paata Ivanisvili}`;
+  - the mandated acknowledgment line, now l. 1853 of `main.tex`, once in `main.tex` and once in the PDF text;
+  - the bibliography (byte-identical to version 4: seventeen items, DOI links only).
+- Changed: `\title` and `pdftitle` (above).
+- Build (pdfTeX 1.40.25, TeX Live 2023): four passes of `pdflatex -interaction=nonstopmode -halt-on-error main.tex` in the
+  fresh directory /tmp/flot_v5_build, with `SOURCE_DATE_EPOCH=1796909400` (2026-12-10 13:30:00 UTC, the PDF's
+  CreationDate) and `FORCE_SOURCE_DATE=1`. Only `main.pdf` was copied back.
+  - All passes exit 0. The log has no errors, no warnings, no undefined references or citations, no over- or underfull
+    boxes and no rerun request; the PDF text contains no "??".
+  - A second build in /tmp/flot_v5_build2 gives the same md5.
+  - `pdfinfo`: Title as above; Author "Curated by Paata Ivanisvili"; Subject, Keywords, Creator and Producer empty.
+  - Intermediate builds had one undefined macro (`\cD`, now `\mathcal D` as in the proof of Lemma 5.9) and two overfull
+    boxes (the display for τ_σ″ in the proof of Lemma 7.2 and the display of m^{(0)}, m^{(2)} at the start of §7.4), removed
+    by splitting the displays.
+  - Drafts were saved during writing as /tmp/flot_v5_draft{2,…,8}_main.tex.
+- Name search (case-insensitive) of `main.tex`, `code/README.md` and this part for names of companies, labs, products or
+  software agents, e-mail addresses and URLs:
+  - In the paper it finds only the mandated acknowledgment line and the seven DOI links of version 4.
+  - The paper names no interval library; §7.7 says "interval arithmetic with outward rounding" and "ball arithmetic".
+  - `code/README.md` names the Python packages used (mpmath, numpy, python-flint), as in version 4.
+  - The copied scripts are byte-for-byte copies, so their comments are as written by their authors.
+  - This part does not quote the acknowledgment line.
+
+## Version 5: sources
+All in `targets/flotation-homothety/`, except `targets/ROLES.md` (md5 75d172d33b685f923181b853a76e43d5, re-read for this
+version; it has changed since version 4).
+
+| File | md5 | Bytes | Used for |
+|---|---|---|---|
+| `constructor_E.md` | 0d6998a42ca36030e8cab710408c4821 | 43 530 | statements, proofs and constants of Section 7 (E.1–E.6); §8 "points an auditor should check first" |
+| `audit_hostile_E.md` | 2b60a435f8e509bf298bfab3960111f7 | 17 692 | VALID WITH FIXES, no fatal or serious issue; six minor fixes F1–F6, all applied; its enclosures quoted in §1.9 |
+| `blind_statements_E.md` | c846089cd920a3093e21b9325a28acee | 3 905 | what the level-1 blind reconstruction saw (R1–R5) |
+| `blind_reconstruction_E.md` | c60948def923d77a9120e3236c2c9a88 | 26 774 | level 1: R1, R2, R4 proved, R5 proved given R3, R3 not reconstructed; Remarks 7.4, 7.9(iii); γ_u = 1.097·10⁻⁶ |
+| `blind_reconstruction_E2.md` | 16fb0d38e2a4162b29d1992f3ceb2457 | 21 945 | level 2 (R3 only, given the one-line strategy as a hint): R3 proved; Remark 7.6(i), (iii) |
+| `AUDIT.md` | e19c5fa33c7e4b7d170fbe262485b9a1 | 23 103 | "Fifth pass" and "Coordinator's verdict, fifth pass" (04:35 PT): VERIFIED |
+| `NOTE.md` | b9082bf9e892cef5762f9511fc1f0993 | 15 155 | status line of 04:35 PT: N123 PARTIAL (stronger); open: uniform C², global case |
+| `code_E/`, `code_hostile_E/`, `code_blind_E/`, `code_blind_E2/` | see "Version 5: code" | | four scripts and their outputs copied to `code/` |
+
+## Version 5: changes
+- Title and `pdftitle` (above).
+- Abstract:
+  - adds the C³ radius 1.87·10⁻⁹ to the uniform result;
+  - says that the quadratic-level obstruction indicates that a uniform result below C⁴ must use the equation on |k| ≳ 1/λ,
+    and that the C³ proof does so, through its three ingredients (key identity giving the tame bound; inversion on
+    |k| > κ/λ by Poisson summation and Carlson's inequality on the classes mod 4; two-scale expansion step);
+  - keeps the shrinking radii 3.3·10⁻⁶(½ − D) and 1.37·10⁻³(½ − D)² and the loss of one factor λ;
+  - what is new: the explicit sizes and, in C³, the uniformity;
+  - open: uniform C², a single density, non-smooth Radon limits.
+- §1.3: new Theorem 1.9 after Theorem 1.8 (statements 1.1–1.8 keep their numbers), followed by an outline of its proof.
+  The sentence on Problem 1 now cites Theorem 1.9(b) (m = 3, ε = 1/9, γ = 1.87·10⁻⁹), and the obstruction sentence after
+  Theorem 1.8 now says that the fifth version does this in C³. Two (‡) sentences follow the outline (see the auditors'
+  items).
+- §1.4: the key identity and the idea of Proposition 7.5.
+- §1.5: a novelty paragraph for Section 7.
+- §1.6 (Scope): rewritten.
+- §1.7: five passes; the markers cover the fourth and fifth passes; the rule for the two-stage blind check.
+- §1.8: the last sentence now says that the fifth version proves uniform C³ rigidity.
+- New §1.9 "Results added in version 5": what the hostile audit, the level-1 blind reconstruction and the level-2 blind
+  reconstruction each verified; the fixes; which items are (†); which constants the main statements use. Old §1.9 is
+  now §1.10 (organisation), which now mentions Section 7 and §7.7.
+- Section 6: one sentence in the introduction and one after Proposition 6.10 now point to Section 7.
+- New Section 7 "Uniform local rigidity in C³" (ll. 1430–1757):
+  - an introduction relating the section to the obstruction, and the definition of N_λ(f);
+  - §7.1: Lemma 7.1 (key identity), then a (†) remark (rotation interpretation);
+  - §7.2: Lemma 7.2 (endpoint maps, †);
+  - §7.3: Theorem 7.3 (tame remainder; it answers Problem 8.6) and Remark 7.4 (†, blind constants);
+  - §7.4: Proposition 7.5 (inversion on high frequencies) and Remark 7.6 (size of C_L);
+  - §7.5: Lemma 7.7 ((E3″), (E4″), †), Proposition 7.8 (two-scale expansion step; its constants †) and Remark 7.9 (†);
+  - §7.6: the constants B_<, B_>, K_Σ, γ_u and the proof of Theorem 1.9(a)–(b), followed by a paragraph relating the proof
+    to Section 6.4 and to Remark 8.7, with the choice of κ (computed only by the write-up's script, as the paper says)
+    and a (†) sentence on the blind γ_u;
+  - Table 3 (constants of Section 7);
+  - §7.7: the four new scripts.
+- Section 8 (was Section 7):
+  - the paragraph after Problem 8.3 adds that Theorem 1.9(b) answers it with m = 3;
+  - the paragraph after Problem 8.4 adds that the C³ answer is positive and that Theorem 1.8(b) gives C² neighbourhoods
+    that shrink, plus one (‡) sentence;
+  - Remark 8.5 is retitled ("why the proof of Theorem 1.5 stops at m = 4"), and its sentence "might close this gap; we
+    could not prove it" is replaced by a pointer to Section 7;
+  - new §8.6 "The tame estimate and the conditional route of the fourth version": Problem 8.6 is kept with its v4 wording,
+    followed by "Theorem 7.3 answers Problem 8.6 positively for λ₀ = 2/5, with C_N ≤ 5.9276; (†) … C_N ≤ 4.0788" and the v4
+    evidence; the first sentences of Remark 8.7 are rewritten (Section 7 proves (T2a), (T1), and (T2b) only for κ ≤ ½ and
+    λ ≤ sin(κ/16), and proves the conclusion directly; the implication is kept for the record);
+  - new §8.7 "Non-smooth limits and open problems": "C² but not in C⁴" became "C² but not in C³", and a new closing summary
+    lists uniform C² (Problem 8.4), a single density, and non-smooth Radon limits.
+- Unchanged: Sections 2–5, Section 6 apart from the two sentences, Tables 1–2, the bibliography and the acknowledgment.
+
+**Numbering, version 4 → version 5.**
+- Unchanged: Theorems 1.1–1.8, Sections 1–6 and Tables 1–2.
+- New: Theorem 1.9, §1.9, Section 7 (7.1–7.9, §§7.1–7.7, eq. (7.1), (7.2)) and Table 3. Old §1.9 is now §1.10.
+- Old Section 7 is now Section 8: Remark 7.1 → 8.1, Remark 7.2 → 8.2, Problem 7.3 → 8.3, Problem 7.4 → 8.4, Remark 7.5 →
+  8.5, Problem 7.6 → 8.6, Remark 7.7 → 8.7, and §7.k → §8.k for k = 1, …, 5.
+- New §8.6 and §8.7.
+- `code/README.md` is renumbered accordingly.
+
+## Version 5: hostile fixes (`audit_hostile_E.md`), all applied
+- F1: the fourth entry of γ_u is 2.2993·10⁻⁷, not 2.29935·10⁻⁷ (enclosure 2.2993495…·10⁻⁷); γ_u = 2.29·10⁻⁷ stands.
+  Applied in §7.6, Table 3, §1.9 and §7.7.
+- F2: the bound for λ in the proof of Theorem 1.9(b) is 0.349067, not 0.349066 (enclosure 0.34906617…). Applied in §7.6,
+  §1.9 and §7.7.
+- F3: C_L(κ) = 36.95κ⁻²(1 + O(κ²)) + O(κ^{−1/4}), not (1 + O(κ³)). Applied in Remark 7.6(ii) (†; the coefficient 36.9515
+  is from the hostile audit).
+- F4: (T2b) is proved only for λ ≤ sin(κ/16), not for all λ ≤ κ/2. Applied at the end of §7.6, in Remark 8.7 and in §1.9.
+- F5: Theorem 1.9(b) assumes h_{AK} ∈ C³(T). Applied in the statement.
+- F6: the constant of Proposition 6.7 is called C_A′. Applied in §1.9 and §7.7.
+- The audit also observed that Lemma 7.1(c) holds for all λ ∈ (0, 1). Lemma 7.1(c) is stated in that form, and §1.9
+  mentions the observation.
+
+## Version 5: statements and their verification
+Markers (§1.7): (†) checked by only one of the two fifth-pass verifications; (‡) written for this paper and checked by
+neither; [numerical] numerical evidence only (no new numerical statements in version 5). Under the rule of §1.7, an item
+counts as checked by both if the hostile audit and one of the two blind stages checked it, and a constant counts as
+checked by both if each certified it or a smaller constant that implies it.
+
+| Paper | Content | Hostile audit | Blind (level 1 / level 2) | Marker |
+|---|---|---|---|---|
+| Theorem 1.9(a) | disc, C³, 2.29·10⁻⁷, λ ≤ 2/5 | yes | level 1 given R3 (γ_u = 1.097·10⁻⁶); R3 by level 2 | none |
+| Theorem 1.9(b) | D ∈ (7/18, ½), h_AK ∈ C³, 1.87·10⁻⁹ | yes (F5) | level 1 given R3 (8.97·10⁻⁹) | none |
+| Lemma 7.1 | key identity | yes | level 1 | none |
+| after Lemma 7.1 | rotation interpretation | yes | no | (†) |
+| Lemma 7.2 | endpoint maps, δ̄, κ_t, c_τ | yes | no | (†) |
+| Theorem 7.3 | tame bound, C_N ≤ 5.9276 | yes (5.92751) | level 1 (C_N ≤ 4.0788, implies it) | none |
+| Remark 7.4 | blind constants, cancellation | no | level 1 | (†) |
+| Proposition 7.5 | C_L(0.091) ≤ 4478.3 | yes (4478.21) | level 2 (1016.58, implies it; given the hint) | none |
+| Remark 7.6(i) | order κ⁻² optimal; ≥ 6/κ² | yes (order) | level 2 (exact form, 724.85) | exact form (†) |
+| Remark 7.6(ii) | 36.95κ⁻²(1 + O(κ²)) | yes | no | (†) |
+| Remark 7.6(iii) | level-2 route, 1016.58, 9.557/κ² | no | level 2 | (†) |
+| Lemma 7.7 | (E3″), (E4″), e-constants | yes | no (own two-scale forms) | (†) |
+| Proposition 7.8 | two-scale step | yes | level 1 (other constants) | constants (†) |
+| Remark 7.9(i)–(ii) | 193.2, 79.6; (T1) constants | yes | no | (†) |
+| Remark 7.9(iii) | blind constants | no | level 1 | (†) |
+| §7.6 | B_<, B_>, K_Σ, entries of γ_u, Γ′, 0.349067 | yes (F1, F2) | level 1 (own chain) | none |
+| §7.6 | choice of κ; γ_u at κ = 0.02–0.08 | no (only the write-up's script) | no | none; the paper says in words that neither checked it and that it is not used in the proofs |
+| §7.6 | blind γ_u = 1.097·10⁻⁶, γ_u′ = 8.97·10⁻⁹ | no | level 1 | (†) |
+| §1.3 | 1.87·10⁻⁹ beats 3.3·10⁻⁶(½ − D) iff ½ − D < 5.6·10⁻⁴ | no | no | (‡) |
+| §1.3 | Corollaries 1.6, 1.7 with m = 3 and C³ | no | no | (‡) |
+| after Problem 8.4 | C³ convergence suffices | no | no | (‡) |
+| §8.6 | blind C_N ≤ 4.0788 | no | level 1 | (†) |
+
+## Version 5: code
+Eight files added to `code/`, byte for byte from `targets/flotation-homothety/`. The blind reconstruction's pair was
+renamed (`constants_E.py` → `constants_blind_E.py`, `constants_E_output.txt` → `constants_blind_E_output.txt`) because
+the write-up's script has the same name; the content is unchanged.
+
+| File in `code/` | md5 | Bytes | Source | Paper |
+|---|---|---|---|---|
+| `constants_E.py` | 3714d17cb9e49a3b251b8e71ab13fbef | 10 991 | `code_E/constants_E.py` (write-up) | Table 3, §7.6, §7.7 |
+| `constants_E_output.txt` | 5d2ca35752e8b6e54322afc17bb4381c | 3 820 | `code_E/` | ends with "all checks passed" |
+| `constants_hostile_E.py` | c5913af295dc178b1124e6194e8200ef | 16 401 | `code_hostile_E/` (hostile audit) | independent enclosures, §1.9, §7.7 |
+| `constants_hostile_E_output.txt` | d46bb24b178df713821b613e189d8fb4 | 9 911 | `code_hostile_E/` | "86 OK, 3 FAIL" (the FAILs are F1, F2) |
+| `constants_blind_E.py` | 5f1eaa6b6067d1f059f041b8f3200df1 | 5 622 | `code_blind_E/constants_E.py` (level-1 blind; renamed) | Remarks 7.4, 7.9(iii); blind γ_u |
+| `constants_blind_E_output.txt` | 259ad2b19d3fe74d5aeefd58ad87ed84 | 1 568 | `code_blind_E/constants_E_output.txt` (renamed) | |
+| `certify.py` | c91766cac4b4ecff4cd372bb00f35349 | 7 970 | `code_blind_E2/` (level-2 blind) | Remark 7.6(i), (iii) |
+| `certify_output.txt` | 2615c5786143e301802aed3f6e2cd47e | 1 896 | `code_blind_E2/` | C_L(0.091) ≤ 1016.5737; 724.8502 |
+
+- Reruns (2026-12-10 12:36:08–12:36:18 UTC): each script was run twice from fresh copies in /tmp, once from copies of the
+  source folders and once from a copy of `code/`. One thread (every thread-count variable set to 1), 15-minute limit.
+  - Every run exited 0 with empty standard error, and every output was byte-identical to the recorded file.
+  - Wall-clock times (source copy, `code/` copy): `constants_E.py` 0.21 s, 0.20 s; `constants_hostile_E.py` 0.15 s,
+    0.14 s; `constants_blind_E.py` 0.07 s, 0.07 s; `certify.py` 4.80 s, 4.50 s.
+  - Python 3.12.3, mpmath 1.3.0, numpy 2.5.5, python-flint 0.9.0.
+  - `constants_E.py` writes its own output file; the other three were run as `python3 X.py > X_output.txt`.
+- `code/README.md`: md5 1231974a41170b4675401034dd98046a (14 084 bytes; version 4: 6e7b558e262fa806e4feb3e5f0b41977,
+  9 769 bytes). It has a new section "Scripts added in version 5 (Section 7)" with the table, the FAIL lines, the closed
+  form in `certify.py`, the commands, the rerun record and the script-to-paper notation, and its version-4 and
+  version-3 references are renumbered (Section 7 → 8).
+- `code/` now has 38 files; the largest is 16 401 bytes, so every file is under 1 MB.
+
+## Version 5: items for the paper auditors
+1. Rounding. `constants_E_output.txt` prints γ_u ≥ 2.299350e-07 and λ ≤ 0.349066, rounded to nearest. The paper uses
+   2.2993·10⁻⁷ and 0.349067 (F1, F2), and §7.7 explains this. The hostile output's "86 OK, 3 FAIL" is expected: the three
+   FAIL lines are the write-up's 2.29935·10⁻⁷ and 0.349066.
+2. Constants used. The main statements use the write-up's constants as re-enclosed by the hostile audit (C_N ≤ 5.9276,
+   C_L(0.091) ≤ 4478.3, γ_u = 2.29·10⁻⁷, γ_u′ = 1.87·10⁻⁹). The better blind constants (C_N ≤ 4.0788, C_L(0.091) ≤ 1016.58)
+   are (†) remarks with attribution. γ_u was not recomputed with 1016.58: no new constant computations were run, per the
+   owner directive in ROLES.md.
+3. One-pass items. Please check that the (†) list in the table above, and the rule of §1.7 for "checked by both", are
+   right. In particular: C_N and C_L count as checked by both because the blind constants are smaller; the blind γ_u
+   chain used the write-up's C_L = 4478.3, which the level-2 blind implies; Lemma 7.2, Lemma 7.7 and the constants of
+   Proposition 7.8 are (†). The choice of κ and the values of γ_u at κ = 0.02–0.08 (end of §7.6) were computed only by
+   the write-up's script and checked by neither verification. They fit neither marker, so the paper says this in words
+   (they are not used in any proof).
+4. Independence. The level-2 blind reconstruction was given the strategy of Proposition 7.5 as a hint, so its check is
+   less independent; §1.9 says so.
+5. Range of (T2b). Proposition 7.5 holds only for λ ≤ sin(κ/16) ≈ 5.69·10⁻³. The case sin(κ/16) < λ ≤ 2/5 uses
+   Proposition 6.8 (the entry Γ₃λ₁ of γ_u). Remark 8.7 is kept for the record, with corrected first sentences.
+6. (‡) additions:
+   - the comparison 1.87·10⁻⁹ > 3.3·10⁻⁶(½ − D) for ½ − D < 5.6·10⁻⁴ (1.87/3.3·10⁻³ = 5.67·10⁻⁴);
+   - Corollaries 1.6 and 1.7 with m = 3 and C³ (same proofs, with Theorem 1.9(b) in place of Theorem 1.5(b); for
+     Corollary 1.7, [ANRSY] needs only Hausdorff closeness);
+   - "convergence in C³ suffices" after Problem 8.4.
+7. Title. Check that "uniform local rigidity in C³ and C² limits" is accurate and not overstated.
+8. Transcriptions. The formulas of Lemma 7.2 (c_τ, κ_t, the bound for b_σ″), the n-constants of Proposition 7.5 and
+   the a- and e-constants of Lemma 7.7 were transcribed from `constructor_E.md`. The writer re-derived the steps of
+   Theorem 7.3, the n-formulas, Lemma 7.7 and §7.6, but did not re-run any computation beyond the four scripts.
+9. No λ₀ = ½ claim: Theorem 1.9(b) is stated for D > 7/18 only, as in the write-up.
+10. Renamed file: `code/constants_blind_E.py` is `code_blind_E/constants_E.py` (identical md5).
+11. Question (Q) and uniform C² remain open; the abstract, §1.6, §1.9 and §8.7 say so.
+
 # **VERSION 4 FINAL** (2026-12-10 12:15 UTC): both v4 paper audits confirmed revision 1 (PASS, PASS); `main.tex` md5 `a78f135889d70d07a6a28940eb13450e`,
 # `main.pdf` md5 `27c3f5808cfad4a59069230fea7f9b96`, 37 pages; main.pdf committed.
 
