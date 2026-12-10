@@ -1,0 +1,16 @@
+===== n = 2, kappa_n = 0.613705638880
+open cube, centre:           rho = 0.613705638880   rho - kappa = -1.11e-16
+R5 config r=1 m=1 (L=3):  rho = 0.613705638880   rho - kappa = +1.11e-16
+R5 config r=1 m=3 (L=7):  rho = 0.613705638880   rho - kappa = +1.11e-16
+R5 config r=2 m=2 (L=5):  rho = 0.613705638880   rho - kappa = +1.11e-16
+R5 config r=3 m=5 (L=11):  rho = 0.613705638880   rho - kappa = -1.11e-16
+8x8, 3 holes              : 150 random points, min rho = 0.664020 at y = [5.412 5.737]  (min rho / kappa = 1.081985)
+16x16, 2 holes 4 apart    : 150 random points, min rho = 0.666247 at y = [10.904 11.771]  (min rho / kappa = 1.085613)
+6x6, checker holes        : 150 random points, min rho = 0.635695 at y = [4.902 0.811]  (min rho / kappa = 1.035831)
+===== n = 3, kappa_n = 0.579441541680
+open cube, centre:           rho = 0.579441541680   rho - kappa = +0.00e+00
+R5 config r=1 m=1 (L=3):  rho = 0.579441541680   rho - kappa = +0.00e+00
+R5 config r=2 m=3 (L=7):  rho = 0.579441541680   rho - kappa = +0.00e+00
+5x5x5, 2 holes            : 25 random points, min rho = 0.688652 at y = [0.672 0.943 2.917]  (min rho / kappa = 1.188476)
+4x4x4, corner hole        : 25 random points, min rho = 0.669766 at y = [3.066 2.925 1.028]  (min rho / kappa = 1.155881)
+unit square: midpoint-grid integral of rho (24x24) = 0.9726 (exact value |U| = 1; the grid misses part of the log singularity at the boundary)

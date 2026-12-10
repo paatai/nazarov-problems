@@ -84,3 +84,30 @@ reproduces both equality cases. Open: (M1) sup_n C^cov_n < 2 (needs another kern
 found nothing (to be checked by the hostile audit).
 Coordinator's first check (05:45 PT): the ray computation and the substitution u = λt/(1+λ−t) giving γ_n(λ) = ∫₀¹ nu^{n−1}λ/(λ+u) du were re-derived; admissibility
 of S(c) (λS(c) meets the complement) and the layer-cake step checked. Hostile audit C and blind reconstruction C (level 1, `blind_statements_C.md`: R1–R5) launched.
+
+## Blind reconstruction C (bc-662e8d55…, `blind_reconstruction_C.md`, md5 4538f37023ae27f2ab48510f7815a1ca), finished 2026-12-10 06:14 PT — recorded by the coordinator
+Level 1 (`blind_statements_C.md`): **R1–R5 all PROVED; none false; no extra hypothesis.** R1 (polar coordinates about y and a one-dimensional lemma on each ray;
+measurability, ∫ρ_U = |U|, cube-centre equality and an equality criterion); R2 (Whitney-type dyadic discretisation: C^cov_n ≤ 1/κ_n < 2, for every open set of finite
+measure, not only voxel sets); R3 (bodies c + δ_K(c)K/λ; γ_n(λ) > λ/(1+λ) by a substitution); R4 ((a) layer cake, (b) Lebesgue density); R5 (every ray extremal,
+ρ = κ_n exactly). Minor remarks: K symmetric (presumed by the definition of λS); sharper κ_n ≤ ½ + 1/(2(n+1)); ρ_U can be +∞ (e.g. on a half-space). Numerics
+(evidence): ρ = κ_n to 1e−16 in the equality cases; a discretised planar cover of mass 1.85|V|.
+
+## Hostile audit C (bc-f06536f7…, `audit_hostile_C.md`, md5 83e991638c5474126c16189b8c14aba1), finished 2026-12-10 06:14 PT — recorded by the coordinator
+**C0–C3 VALID; C4, C5 VALID WITH FIXES; no fatal or serious gap.** C2: the Whitney construction holds and the paper's definition allows cubes leaving V; built
+literally in code it covers every point at least once. C3: γ_n(λ) is sharp for this transport for every λ and body. Fixes: F1a (C5: one line showing g < 0 beyond
+s₀ = (r − ½)/2, so s* = s₀); F1b (C5: V = union of the closed unit cells other than the 2n holes); F2 (C4 remark: at p = 2, C4 gives ε*(n,2,1) ≥ 1/(5(n+1)) for every
+body — beating IJN for cubes for n ≥ 3 — and the bound is trivial only for fixed p > 2 and large n). Consistent with Theorem CE, Theorem G(b) and the failure of the
+centred inequality for balls; adversarial tests in 2D/3D at λ = 1, ½, ¼ and discretised L^p ratios found nothing below the bounds. **Novelty: C1–C4 NEW AS FAR AS WE
+CAN TELL** (works citing IJN, Lerner, Grafakos–Kinnunen, Melas, Aldaz, Pan–Dong, Zbarsky; arXiv and web searches: every reverse inequality found has constants like
+2^(−n), 3^(−n) or Besicovitch-dependent); elementary, so possibly folklore.
+
+## Coordinator's verdict, third pass (2026-12-10 06:16 PT)
+**VERIFIED (hostile audit C: C0–C3 VALID, C4–C5 VALID WITH FIXES; blind reconstruction C, level 1: R1–R5 proved).** Verified by two passes: Theorem C1 (coverage
+ρ_U ≥ κ_n of the continuous average of maximal centred cubes); **Corollary C2: C^cov_n ≤ 1/κ_n < 2 for every n (open problem 1 of the paper answered: the covering
+constant is bounded in n)**; Theorem C3 (dimension-free level-set inequality: the integral of f over U = {M_λ f > t} is at most t|U|/γ_n(λ), every symmetric convex
+body, λ ∈ (0,1]); **Corollary C4: c_K(n,p,λ) ≥ γ_n(λ)p/(p−1); for the uncentered operator (λ = 1) and 1 < p < 2, ε*_K(n,p,1) ≥ (p/(2(p−1)))^(1/p) − 1 > 0 in every
+dimension, for every symmetric convex body (cubes and balls) — the source's Question (a) is answered for 1 < p < 2: ε* stays bounded below as n → ∞ (with the
+earlier upper bound for cubes, ε*_cube ≍ 1 in n)**; at p = 2, ε*(n,2,1) ≥ 1/(5(n+1)) (polynomial instead of exponential decay); indicator bounds for all p; Prop. C5
+(κ_n sharp for this kernel). Required fixes: hostile F1a, F1b, F2. Novelty: C1–C4 NEW AS FAR AS WE CAN TELL (possibly folklore). **N029 stays PARTIAL (stronger).**
+Open: Question (a) for p ≥ 2 (at p = 2 between order 1/n and a constant; for p > 2 only IJN's exponentially small gain), (M1) sup_n C^cov_n < 2, the sharp value
+(p/(p−1))^(1/p) − 1 for cubes, growth for balls, Question (b) below the fixed-point range. Paper version 3 writer launched.
