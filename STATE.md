@@ -1452,6 +1452,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   the same-axes ellipse, real-analytic ⟹ ellipsoid, Radon meridian ⟹ ellipsoid. [numerical] Conjecture S (Santaló monotonicity of I) implies BP5; 271/271
   tests. Missing Lemma F (smooth meridian with infinite-order contact at pole and equator equals the ellipse). Blind statements A (R1–R6); hostile A and blind
   A launched.
+  Blind A done (16:38 PT, bc-512be65a…): R1, R3, R4, R5 proved from scratch (R4 jet recursion also by exact computer algebra); R2 proved given Caffarelli,
+  Marini–De Philippis 2014, MSY Thm 1.1 (hypotheses checked); R6 formal second order. Discrepancies: R4's positive-curvature hypothesis redundant; the
+  regularity-free Petty theorem is Marini–De Philippis 2014 (Petty covered C² bodies only). Awaiting hostile A.
 - uncentered-maximal-dimension (N029) constructor B (bc-c6211ae1…): the fractional tiling lemma FPL in ℝ² (or a class beyond Trotter's Thms 1–2), a
   structured LP on Trotter's set (cover or dual certificate), n ≥ 3.
   Constructor B done (16:01 PT; unaudited): **FPL_(2,1) is FALSE** [computer-assisted; exact integer dual certificate on V_* = 128×128 square minus two unit holes
