@@ -572,6 +572,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
     been able to obtain'; [N92] announcement vs [N93] proofs; Dzhrbashyan's remark on (0,+∞), reflected; Demange answered (threshold examples of Thm 1.3 for
     1 < p < 2 meet his conditions at ab = sin(π/p)); §8 numerics (four items); three DOIs). Rulings: Demange stated neutrally, no novelty claim; state that
     Havin–Jöricke pp. 128–137 / Levin Lect. 24–25 were not consulted; F9 corrected numbers (no new program); software names kept. Awaiting audit 2.
+    Paper v1 audit 2 (21:43 PT): PASS WITH FIXES (12, overlapping audit 1: translation; [N93] line numbers; Cor. 4.8–4.9 hostile-only marker; Demange settled;
+    Ex. 6.3 setting; Prop. 7.2 cites Thm 4.3; r2_extremal not converged for q < 2 (471.506, 31.739, range [−5.29, −0.28] at four points); BD vol. 57; DOIs;
+    §8 item 8 provenance). Rulings: neutral wording for the one-sided theorem's attribution (S10 + note S4); no novelty claim for the threshold examples;
+    copy audit 2's a1_threshold scripts into code/ and quote accurate values (supersedes audit 1's F9 variant); software names kept. Revision 1 by the writer.
 
 ## Twenty-second wave: second passes (launched 2026-12-08 11:58 PT; ~3 h; ranked list `targets/SECOND_PASS_CANDIDATES.md`, all STILL OPEN)
 - mini-observations / N146: the |E|^{c+ε} sublevel bound of Borichev–Nazarov–Sodin via equal-mass atomisation + BNS comparison lemma;

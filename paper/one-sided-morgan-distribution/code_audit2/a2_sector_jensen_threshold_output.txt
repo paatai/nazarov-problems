@@ -1,0 +1,31 @@
+A2. Half-disc Jensen inequality (J) for the threshold function H = G(Z(w)), mu = 1
+  q=1.25: B'=0.587785, B'/pi=0.187098, c_p(B_*) sin^q(gamma)=0.587785
+    (a) |arg Z(u) - (pi-gamma)| for u>0: 0.0e+00;  |arg Z(u) - pi| for u<0: 5.2e-26
+    U=1e1: ray    +0.08360, negative axis    -0.51480, arc +0.55946, identity error +1.7e-25
+    U=1e2: ray    +0.40890, negative axis    -1.04250, arc +0.76185, identity error +1.4e-25; slopes in log U: ray 0.141280, neg -0.229177
+    U=1e4: ray    +1.24732, negative axis    -1.92714, arc +0.80808, identity error +1.4e-25; slopes in log U: ray 0.182059, neg -0.192097
+    U=1e6: ray    +2.10847, negative axis    -2.78922, arc +0.80900, identity error +1.9e-25; slopes in log U: ray 0.186998, neg -0.187198
+    U=1e8: ray    +2.97008, negative axis    -3.65084, arc +0.80902, identity error +1.7e-25; slopes in log U: ray 0.187096, neg -0.187099
+  q=1.5: B'=0.866025, B'/pi=0.275664, c_p(B_*) sin^q(gamma)=0.866025
+    (a) |arg Z(u) - (pi-gamma)| for u>0: 0.0e+00;  |arg Z(u) - pi| for u<0: 5.2e-26
+    U=1e1: ray    +0.22051, negative axis    -0.66379, arc +0.28481, identity error +1.3e-26
+    U=1e2: ray    +0.76053, negative axis    -1.37946, arc +0.46046, identity error +6.5e-27; slopes in log U: ray 0.234530, neg -0.310812
+    U=1e4: ray    +2.01044, negative axis    -2.66814, arc +0.49922, identity error +1.9e-26; slopes in log U: ray 0.271415, neg -0.279833
+    U=1e6: ray    +3.27954, negative axis    -3.93801, arc +0.49999, identity error +3.9e-26; slopes in log U: ray 0.275581, neg -0.275748
+    U=1e8: ray    +4.54902, negative axis    -5.20749, arc +0.50000, identity error +7.1e-26; slopes in log U: ray 0.275663, neg -0.275666
+  q=1.75: B'=0.974928, B'/pi=0.310329, c_p(B_*) sin^q(gamma)=0.974928
+    (a) |arg Z(u) - (pi-gamma)| for u>0: 0.0e+00;  |arg Z(u) - pi| for u<0: 0.0e+00
+    U=1e1: ray    +0.27489, negative axis    -0.71953, arc +0.03176, identity error +3.9e-26
+    U=1e2: ray    +0.90281, negative axis    -1.50404, arc +0.18836, identity error +3.9e-26; slopes in log U: ray 0.272702, neg -0.340712
+    U=1e4: ray    +2.31491, negative axis    -2.94963, arc +0.22185, identity error -1.3e-26; slopes in log U: ray 0.306633, neg -0.313906
+    U=1e6: ray    +3.74370, negative axis    -4.37908, arc +0.22251, identity error +5.2e-26; slopes in log U: ray 0.310257, neg -0.310401
+    U=1e8: ray    +5.17281, negative axis    -5.80821, arc +0.22252, identity error +3.9e-26; slopes in log U: ray 0.310328, neg -0.310330
+  q=2.0: B'=1.000000, B'/pi=0.318310, c_p(B_*) sin^q(gamma)=1.000000
+    (a) |arg Z(u) - (pi-gamma)| for u>0: 0.0e+00;  |arg Z(u) - pi| for u<0: 5.2e-26
+    U=1e1: ray    +0.28790, negative axis    -0.72944, arc -0.17243, identity error +5.2e-26
+    U=1e2: ray    +0.94060, negative axis    -1.52441, arc -0.03016, identity error +5.2e-26; slopes in log U: ray 0.283465, neg -0.345253
+    U=1e4: ray    +2.39133, negative axis    -3.00472, arc -0.00059, identity error +1.3e-26; slopes in log U: ray 0.315023, neg -0.321445
+    U=1e6: ray    +3.85691, negative axis    -4.47088, arc -0.00001, identity error +6.5e-26; slopes in log U: ray 0.318247, neg -0.318373
+    U=1e8: ray    +5.32278, negative axis    -5.93675, arc -0.00000, identity error -2.6e-26; slopes in log U: ray 0.318309, neg -0.318311
+  Both slopes tend to +-B'/pi (the -log|Z+i| term only adds a bounded, convergent contribution), the arc piece
+  tends to -mu cos(pi/q), and (J) is an identity: the log U coefficients of Step 7 balance exactly at the threshold.

@@ -1,0 +1,13 @@
+A3. Lemma R and (2.2) against adversarial rearrangements
+  (i) 2016000 arrangements: min(int w h - bound) = 0.000e+00 (>= 0 up to round-off)
+  (ii) 40 hill-climbing runs (200000 proposed swaps each; weights random non-increasing or m_R of Step 6):
+       levels = psi exactly:  min relative slack (int w h - bound)/bound = 6.643e-05
+       levels above psi:      min relative slack = 1.712e-03
+  (iii) applied form (2.2) for g = phi + delta phi(. + X), majorant 2 exp(-pi t^2/9), t_0 -> 0:
+      m_R (Step 6), q=2, on (1,R), R=10: rhs = 0.0077; min over bump positions and delta of (lhs - rhs) = 1.0797
+      m_R (Step 6), q=2, on (1,R), R=60: rhs = 0.3544; min over bump positions and delta of (lhs - rhs) = 3.3760
+      r^-3 (Remark 4.4), on (1,R), R=10: rhs = 0.0051; min over bump positions and delta of (lhs - rhs) = 2.3919
+      r^-3 (Remark 4.4), on (1,R), R=60: rhs = 0.5707; min over bump positions and delta of (lhs - rhs) = 6.4449
+      1/(1+r^2) (Props 4.2, 7.2), on (0,R), R=10: rhs = 1.9574; min over bump positions and delta of (lhs - rhs) = 5.7036
+      1/(1+r^2) (Props 4.2, 7.2), on (0,R), R=60: rhs = 19.3242; min over bump positions and delta of (lhs - rhs) = 44.5024
+      overall min(lhs - rhs) = 1.0797 (>= 0; this g decays much faster than its majorant)

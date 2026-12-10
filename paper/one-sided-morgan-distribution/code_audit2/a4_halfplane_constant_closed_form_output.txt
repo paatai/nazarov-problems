@@ -1,0 +1,12 @@
+A4. Half-plane constant of Remark 4.6 (closed form, 30 digits)
+  J_s closed form vs quadrature at s=1.7: 1.3931640214889636823 vs 1.3931640214889636823
+  p= 1.25: half-plane constant 7.16638414564, from c_p form 7.16638414564, b_2(p) 2.23911573751, ratio 3.2005421
+  p=  1.5: half-plane constant 7.0226709505, from c_p form 7.0226709505, b_2(p) 2.87922701884, ratio 2.4390821
+  p=  2.0: half-plane constant 6.28318530718, from c_p form 6.28318530718, b_2(p) 3.14159265359, ratio 2.0
+  p=  3.0: half-plane constant 4.91448354288, from c_p form 4.91448354288, b_2(p) 2.87922701884, ratio 1.706876
+  p=  5.0: half-plane constant 3.32519424868, from c_p form 3.32519424868, b_2(p) 2.23911573751, ratio 1.485048
+  p= 10.0: half-plane constant 1.81355070745, from c_p form 1.81355070745, b_2(p) 1.4027506898, ratio 1.2928532
+  p=2: half-plane constant - 2 pi = 0.0
+  q=10/9: int_1^R (x^-2-R^-2) x^q dx / R^(q-1) at R=1e30: 8.52213836 (limit 2/(q^2-1) = 8.526315789)
+  q=10/9: int_1^R (x^-2-R^-2) x^q dx / R^(q-1) at R=1e300: 8.526315789 (limit 2/(q^2-1) = 8.526315789)
+  q=10/9: int_1^R (x^-2-R^-2) x^q dx / R^(q-1) at R=1e3000: 8.526315789 (limit 2/(q^2-1) = 8.526315789)

@@ -1,0 +1,32 @@
+F1    occurrences of Old = 1, of New = 0  line 73
+F2    occurrences of Old = 1, of New = 0  line 116
+F3a   occurrences of Old = 1, of New = 0  line 167
+F3b   occurrences of Old = 1, of New = 0  line 167
+F3c   occurrences of Old = 1, of New = 0  line 440
+F3d   occurrences of Old = 1, of New = 0  line 448
+F4a   occurrences of Old = 1, of New = 0  line 495
+F4b   occurrences of Old = 1, of New = 0  line 171
+F5    occurrences of Old = 1, of New = -  line 669
+F6    occurrences of Old = 1, of New = 0  line 561
+F7    occurrences of Old = 1, of New = 0  line 605
+F8    occurrences of Old = 1, of New = 0  line 654
+F9    occurrences of Old = 1, of New = 0  line 659
+F10   occurrences of Old = 1, of New = 0  line 705
+F11a  occurrences of Old = 1, of New = 0  line 708
+F11b  occurrences of Old = 1, of New = 0  line 735
+F11c  occurrences of Old = 1, of New = 0  line 744
+F12   occurrences of Old = 1, of New = 0  line 655
+S1    occurrences of Old = 1, of New = 0  line 554
+S2    occurrences of Old = 1, of New = 0  line 73
+S3a   occurrences of Old = 1, of New = 0  line 116
+S3b   occurrences of Old = 1, of New = 0  line 116
+S4    occurrences of Old = 1, of New = 0  line 116
+S5    occurrences of Old = 1, of New = 0  line 171
+S6    occurrences of Old = 1, of New = 0  line 427
+S7    occurrences of Old = 1, of New = 0  line 167
+S8    occurrences of Old = 1, of New = 0  line 118
+S9    occurrences of Old = 1, of New = 0  line 673
+S10   occurrences of Old = 1, of New = 0  line 55
+all Old strings unique: True
+copy with F1-F12: pdflatex rc = 0 | pages = 19 | LaTeX warnings = 0 | undefined = 0 | overfull = 0 | underfull = 0 | '??' in text = 0
+copy with F1-F12 and S1-S10: pdflatex rc = 0 | pages = 19 | LaTeX warnings = 0 | undefined = 0 | overfull = 0 | underfull = 0 | '??' in text = 0

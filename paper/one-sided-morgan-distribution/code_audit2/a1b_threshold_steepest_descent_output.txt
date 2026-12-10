@@ -1,0 +1,15 @@
+A1b. Theorem 1.3 functions on x<0 along the steepest-descent contour (mu = 1)
+  validation against the direct real-axis quadrature (a1): log|f_1(x)|
+    q=1.5, x=-1.0: steepest descent -32.96927, direct -32.96927, max |integrand|/|integrand at saddle| on the contour = 1.000000
+    q=1.5, x=-2.0: steepest descent -256.73807, direct -256.73807, max |integrand|/|integrand at saddle| on the contour = 1.000000
+    q=1.25, x=-0.75: steepest descent -113.71740, direct -113.71740, max |integrand|/|integrand at saddle| on the contour = 1.000000
+  quantities quoted in Section 8, item 6 (r2_extremal.py values in brackets)
+    q=1.25: B_*=471.5285; x=-3: -log|f|/|x|^p = 471.50560 [r2: 471.50470]
+      log|f_1(x)| + B_*|x|^p at x=-0.5,-1,-2,-3: -0.8296, -2.5376, -4.2693, -5.2829   [r2: -0.8296, -2.6342, -4.4369, -5.0643]
+    q=1.5: B_*=31.8249; x=-3: -log|f|/|x|^p = 31.73862 [r2: 31.73817]
+      log|f_1(x)| + B_*|x|^p at x=-0.5,-1,-2,-3: -0.2856, -1.1444, -2.1392, -2.7396   [r2: -0.2856, -1.1444, -2.1334, -2.7272]
+    q=2.0: B_*=9.8696; x=-3: -log|f|/|x|^p = 9.80601 [r2: 9.80601]
+      log|f_1(x)| + B_*|x|^p at x=-0.5,-1,-2,-3: -0.4368, -0.8760, -1.4224, -1.7764   [r2: -0.4368, -0.8760, -1.4224, -1.7764]
+  r2's horizontal line through the saddle (same integrand and subdivision as r2_extremal.py, dps 40):
+    q=1.5, x=-2.0: r2 subdivision log|f_1| = -256.732269 with largest interval error estimate 7.2e-02 of the value; subdivision on the saddle scale 3.34: log|f_1| = -256.738065
+    q=1.25, x=-1.0: r2 subdivision log|f_1| = -474.162697 with largest interval error estimate 2.8e-01 of the value; subdivision on the saddle scale 20.16: log|f_1| = -474.066106
