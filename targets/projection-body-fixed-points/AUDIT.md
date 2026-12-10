@@ -163,3 +163,17 @@ exclusion of (𝒞_n)): **every fixed point ΠK = TK in ℝ³ whose generating m
 for (P2) Π²K = cK alone, the exclusions of (𝒫₃), (𝒞_n) and the one-atom case hold. NEW AS FAR AS WE CAN TELL (certificate technique known). Apply the hostile's fixes
 (scope of the classification; citation numbering; wording). **N108 stays PARTIAL (stronger).** Open: type (𝒫_n), n ≥ 4 (a closed finite system exists; constructor E
 running on n = 4), Lemma S, infinitely many atoms, the full classification. Paper 94 needs version 3 (after constructor E reports).
+
+## Fifth pass (constructor E, finished 2026-12-10 00:14 PT; `constructor_E.md`, 316 lines) — UNAUDITED
+Claims: §1 the (𝒫₄) system re-derived independently of D's builder (20 polynomial equations in 25 unknowns κ₀, κ_l, a₀, d₀, x_l, y_l, z₃, a_l, w_l, v_l, e_l and the 4
+masses; all unknowns strictly positive; e_l uses the oblique projections N_l = (Z + Σ_(m≠l) D_m)|p_l^⊥ with |D_m|p_l^⊥| = θ_lm a_m), Lemma 1.1 (necessity; κ > 0),
+Lemma 1.2 (any three lines rescale to θ ≡ 1); **Theorem 3.1: no convex body of type (𝒫₄) satisfies Π²K = cK** by an exact certificate with all four masses free
+(`code_E/cert_P4.json`: 29 variables, 2463 multiplier terms, Q with 2229 monomials, integer coefficients 64..420864; `verify_cert.py` / `verify_all.py` print VERIFIED;
+rerun by the coordinator: ALL VERIFIED); **Corollary 3.2:** a solution of ΠK = TK in ℝ³ with at most four atoms is strictly convex or a linear image of a prism;
+§5 n = 5: Klein-symmetric normal form with one parameter u (cross-ratio); exact certificates on five slices u ∈ {1/10, 1/4, 1/2, 1, 4/3} with equal masses. Open: (𝒫₅) with
+free masses and free u; (𝒫_n), n ≥ 6.
+
+## Launched (2026-12-10 00:15 PT)
+- Hostile audit E (bc-a5d79c2f…) → `audit_hostile_E.md` (code in `code_hostile_E/`).
+- Blind reconstruction E, level 1 (`blind_statements_E.md`: R1 structure of ΠK for (𝒫₄), R2 the 20 equations, R3 no positive solution, R4 conclusion and corollary,
+  R5 optional n = 5 slice; bc-2cb0c068…) → `blind_reconstruction_E.md` (code in `code_blind_E/`).

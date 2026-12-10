@@ -846,6 +846,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Blind CD done (22:36 PT): R1–R4 proved independently (own exact certificate, 677 terms, coefficients 4..3072); R5 closure confirmed (non-coordinate quantities enter
   for n ≥ 4). **VERIFIED → N108 third/fourth pass** (22:38 PT): no (𝒫₃) fixed point; fixed points with ≤ 3 atoms are strictly convex or prisms; N108 stays PARTIAL
   (stronger); AUDIT verdict, NOTE §8, YAML, sheet item (vii), README updated. Paper 94 v3 writer to be launched after constructor E reports.
+  Constructor E done (00:14 PT): **(𝒫₄) excluded** by an exact certificate with all four masses free (Q: 2229 monomials, coefficients 64..420864; verify_all.py
+  ALL VERIFIED, rerun by the coordinator) ⟹ fixed points ΠK = TK with ≤ 4 atoms are strictly convex or prisms; (𝒫₅) exact on five slices (u ∈ {1/10,1/4,1/2,1,4/3},
+  equal masses). Hostile E (bc-a5d79c2f…) and blind E (bc-2cb0c068…) launched (00:16 PT). Paper 94 v3 after the verdict (will include (𝒫₃) and (𝒫₄)).
   Paper 94 v2 written (19:39 PT, bc-7935f777…): 28 pp. (from 15); main.tex md5 aec7a784…, main.pdf 271f9130…; coordinator rebuild clean; (C_n) excluded (Thm 4.10),
   new §6 zonoids of revolution (scalar equation, regularity, near-ball, monotone, polynomial, jets, Jensen = Thm G), corrected numerics + S₄; ‡ items (β > 0 in Prop. 4.13,
   BM completion Rem. 6.14, S₄ integrals) and locators flagged. Source + STATUS + code committed (PDF held back); two v2 paper audits launched:
