@@ -851,6 +851,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   equal masses). Hostile E (bc-a5d79c2f…) and blind E (bc-2cb0c068…) launched (00:16 PT). Paper 94 v3 after the verdict (will include (𝒫₃) and (𝒫₄)).
   Hostile E done (00:52 PT): VALID WITH MINOR FIXES; Thm 3.1 and Cor. 3.2 hold; independent verifier confirms cert_P4; exact discrete model n = 3..6;
   non-coordinate quantities reconciled (absorbed into x_l, y_l, e_l). Awaiting blind E.
+  Blind E done (00:56 PT): R1–R4 proved (systems rebuilt; certificate verified; implicit (H) planar summands strictly convex). **VERIFIED → N108 fifth pass** (00:58 PT):
+  no (𝒫₄) fixed point; fixed points with ≤ 4 atoms are strictly convex or prisms; AUDIT verdict, NOTE T6–T7, YAML, sheet (vii), README updated; Paper 94 v3 writer
+  launched (resumed v2 writer).
   Paper 94 v2 written (19:39 PT, bc-7935f777…): 28 pp. (from 15); main.tex md5 aec7a784…, main.pdf 271f9130…; coordinator rebuild clean; (C_n) excluded (Thm 4.10),
   new §6 zonoids of revolution (scalar equation, regularity, near-ball, monotone, polynomial, jets, Jensen = Thm G), corrected numerics + S₄; ‡ items (β > 0 in Prop. 4.13,
   BM completion Rem. 6.14, S₄ integrals) and locators flagged. Source + STATUS + code committed (PDF held back); two v2 paper audits launched:

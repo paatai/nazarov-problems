@@ -189,3 +189,20 @@ and (up to sign) to D's, and to the system transcribed from blind CD. Exact disc
 areas, e_l ≥ |Z|p_l^⊥| > 0); the systems are identical ("coordinate directions" is a misnomer, F1). Observation: in all certificates the multipliers of the
 D-equations are nonpositive (they are used only as inequalities h_(W′) ≤ c h_Z). Minor fixes F1–F8 (wording, [numerical] tags, count 7n − 3, status). Novelty: NEW
 AS FAR AS WE CAN TELL. Awaiting blind E.
+
+## Blind reconstruction E (bc-2cb0c068…, `blind_reconstruction_E.md`), finished 2026-12-10 00:56 PT — recorded by the coordinator
+R1 proved (all 45 pairs of μ∧μ enumerated; G_l non-atomic; |D_m|p_l^⊥| = θ_lm a_m; ΠK again a normalized (𝒫₄) body) under (H): C₀, D_l strictly convex (no atoms) —
+automatic for Theorem A's (𝒫₄), to be stated; R2 proved (all seven families match term by term; all unknowns positive: d₀ ≥ |Z|E₃|, e_l ≥ |Z|p_l^⊥|, κ via explicit
+positive polynomials); **R3 proved**: the 20 polynomials rebuilt independently (29 unknowns; normal form θ ≡ 1 derived by a five-parameter rescaling), the multipliers of
+`cert_P4.json` give Q with 2229 monomials, positive integer coefficients 64..420864, each of weight (4,2) under the two dilations; Q and all P_r vanish on the prism
+solutions (boundary); **R4 proved** (no (𝒫₄) body satisfies Π²K = cK; with Theorem A and the (𝒫₃) exclusion, every solution of ΠK = TK with at most four atoms is
+strictly convex or a linear image of a prism; for Π²K = cK alone only exclusions); R5: the (𝒫₅) slice certificate (u = 1) verifies against an independently built
+(𝒫₅) system (Q with 4350 monomials) — one point of a four-dimensional family. Numerics on discretized zonoids (6–96 generators) agree.
+
+## Coordinator's verdict, fifth pass (2026-12-10 00:58 PT)
+**VERIFIED (hostile audit E + blind reconstruction E, level 1): no convex body of type (𝒫₄) satisfies Π²K = cK** (exact certificate with all four masses free, reproduced
+against independently rebuilt systems by both passes). Consequently **every fixed point ΠK = TK in ℝ³ whose generating measure has at most four atoms is strictly
+convex or a linear image of a prism C × [−1,1]**; for Π²K = cK alone, the exclusions of (𝒫₃), (𝒫₄), (𝒞_n) and the one-atom case hold. NEW AS FAR AS WE CAN TELL. The
+(𝒫₅) slice certificates are evidence on slices only. Apply the hostile's minor fixes F1–F8 and state (H) (planar summands strictly convex). **N108 stays PARTIAL
+(stronger).** Open: (𝒫_n), n ≥ 5 (a closed finite system; exact certificates on five slices for n = 5), Lemma S, infinitely many atoms, the full classification. Paper 94
+version 3 (with the (𝒫₃) and (𝒫₄) exclusions).

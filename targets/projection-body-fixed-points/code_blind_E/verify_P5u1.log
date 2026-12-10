@@ -1,0 +1,12 @@
+description: (P_5) system, Klein-symmetric normal form at u = 1: Theta_12 = Theta_34 = 3, Theta_13 = Theta_24 = 5, Theta_14 = Theta_23 = 4; all five masses = 1; Q bihomogeneous-degree cap (4,2); body-degree of multipliers <= 2 (<= 1 for D0, D_l)
+rebuilt 26 polynomials P_r; terms per P_r: {'C1': 64, 'C2': 64, 'C3': 64, 'C4': 64, 'At0': 119, 'At1': 52, 'At2': 52, 'At3': 52, 'At4': 52, 'L0_1': 7, 'L0_2': 7, 'L0_3': 7, 'L0_4': 7, 'Lp1': 17, 'Lp2': 17, 'Lp3': 17, 'Lp4': 17, 'Le1': 10, 'Le2': 10, 'Le3': 10, 'Le4': 10, 'D0': 115, 'D1': 63, 'D2': 63, 'D3': 63, 'D4': 63}
+all multipliers are polynomials (nonnegative integer exponents); multiplier degrees: {'C1': 2, 'C2': 2, 'C3': 2, 'C4': 2, 'At0': 2, 'At1': 2, 'At2': 2, 'At3': 2, 'At4': 2, 'L0_1': 2, 'L0_2': 2, 'L0_3': 2, 'L0_4': 2, 'Lp1': 2, 'Lp2': 2, 'Lp3': 2, 'Lp4': 2, 'Le1': 2, 'Le2': 2, 'Le3': 2, 'Le4': 2, 'D0': 1, 'D1': 1, 'D2': 1, 'D3': 1, 'D4': 1}
+multiplier terms: 2295
+Q: 4350 terms; negative coefficients: 0; non-integer coefficients: 0
+min coefficient 254100745758264544213156717285331055204249576509817475200, max coefficient 22682642692994660945516358004784088849892520122054129403904000
+total degrees of Q (degree: #terms): {1: 18, 2: 258, 3: 1568, 4: 2506}
+(E3-weight, e3-weight) of Q terms: {(0, 1): 5, (0, 2): 8, (1, 0): 4, (1, 1): 60, (1, 2): 128, (2, 0): 49, (2, 1): 358, (2, 2): 760, (3, 0): 144, (3, 1): 876, (3, 2): 1104, (4, 0): 46, (4, 1): 388, (4, 2): 420}
+Q(1,...,1) = 2246267482738388055896059190184333338272857885822926236247226720
+time 0.5 s
+CERTIFICATE VERIFIED
+exit 0

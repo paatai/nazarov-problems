@@ -1,0 +1,112 @@
+seed 11, N_Z=16, N_C=N_D=6: first level (exact up to rounding)
+   cauchy_constant_relerr 3.783e-16
+   atom_e3_relerr         0.000e+00
+   atom_Jp_relerr         1.585e-16
+   G0_support_relerr      1.628e-16
+   G0_area_relerr         1.125e-16
+   Gl_support_relerr      4.964e-16
+   Gl_area_relerr         3.198e-16
+   projD_relerr           3.754e-16
+   W_sep_atoms            1.937e-02
+   W_sep_circles          7.666e-05
+   W_max_circle_mass_fraction 1.056e-01
+   hW_e3_relerr           0.000e+00
+   hW_p_relerr            7.697e-16
+   At0_relerr             0.000e+00
+   At_l_relerr            4.773e-16
+   L0_relerr              6.024e-16
+   Lp_relerr              1.692e-16
+   Le_relerr              5.374e-16
+   max first-level relative error: 7.70e-16; W separation from atoms 1.94e-02, from circles 7.67e-05; max W-mass fraction on one great circle 1.056e-01
+   second level (relative errors; *_main = main term only; artefact_frac = artefact share of line mass):
+   L0_main=5.26e-16  Lp_main=2.41e-16  Le_main=7.88e-16  artefact_frac_E3=2.49e-02  artefact_frac_ml=5.80e-02  At0=0.00e+00  L0=3.00e-02  Lp=4.67e-02  Le=7.44e-02  D0=3.95e-02  D_l=3.05e-02
+seed 11, N_Z=16, N_C=N_D=12: first level (exact up to rounding)
+   max first-level relative error: 4.92e-16; W separation from atoms 5.53e-03, from circles 4.83e-05; max W-mass fraction on one great circle 6.870e-02
+   second level (relative errors; *_main = main term only; artefact_frac = artefact share of line mass):
+   L0_main=1.85e-16  Lp_main=3.69e-16  Le_main=4.07e-16  artefact_frac_E3=1.42e-02  artefact_frac_ml=2.94e-02  At0=2.08e-16  L0=1.62e-02  Lp=2.64e-02  Le=3.54e-02  D0=1.89e-02  D_l=1.58e-02
+seed 11, N_Z=16, N_C=N_D=24: first level (exact up to rounding)
+   max first-level relative error: 3.96e-16; W separation from atoms 1.86e-03, from circles 1.76e-05; max W-mass fraction on one great circle 6.673e-02
+   second level (relative errors; *_main = main term only; artefact_frac = artefact share of line mass):
+   L0_main=1.59e-16  Lp_main=1.76e-16  Le_main=2.35e-16  artefact_frac_E3=7.56e-03  artefact_frac_ml=1.54e-02  At0=3.96e-16  L0=8.73e-03  Lp=1.46e-02  Le=1.66e-02  D0=9.79e-03  D_l=8.33e-03
+seed 11, N_Z=16, N_C=N_D=48: first level (exact up to rounding)
+   max first-level relative error: 5.79e-16; W separation from atoms 6.79e-03, from circles 5.69e-06; max W-mass fraction on one great circle 6.829e-02
+   second level (relative errors; *_main = main term only; artefact_frac = artefact share of line mass):
+   L0_main=3.27e-16  Lp_main=4.39e-16  Le_main=1.99e-16  artefact_frac_E3=3.54e-03  artefact_frac_ml=7.80e-03  At0=3.98e-16  L0=3.83e-03  Lp=7.12e-03  Le=9.06e-03  D0=4.99e-03  D_l=4.01e-03
+seed 11, N_Z=16, N_C=N_D=96: first level (exact up to rounding)
+   cauchy_constant_relerr 4.054e-16
+   atom_e3_relerr         0.000e+00
+   atom_Jp_relerr         2.763e-16
+   G0_support_relerr      1.242e-16
+   G0_area_relerr         0.000e+00
+   Gl_support_relerr      3.867e-16
+   Gl_area_relerr         5.739e-16
+   projD_relerr           7.325e-16
+   W_sep_atoms            5.601e-03
+   W_sep_circles          3.277e-05
+   W_max_circle_mass_fraction 6.879e-02
+   hW_e3_relerr           1.345e-16
+   hW_p_relerr            4.379e-16
+   At0_relerr             0.000e+00
+   At_l_relerr            1.700e-15
+   L0_relerr              3.411e-16
+   Lp_relerr              1.788e-16
+   Le_relerr              3.711e-16
+   max first-level relative error: 1.70e-15; W separation from atoms 5.60e-03, from circles 3.28e-05; max W-mass fraction on one great circle 6.879e-02
+   second level (relative errors; *_main = main term only; artefact_frac = artefact share of line mass):
+   L0_main=1.81e-16  Lp_main=3.34e-16  Le_main=3.68e-16  artefact_frac_E3=1.84e-03  artefact_frac_ml=3.60e-03  At0=0.00e+00  L0=2.06e-03  Lp=3.45e-03  Le=3.99e-03  D0=2.36e-03  D_l=1.93e-03
+seed 12, N_Z=16, N_C=N_D=6: first level (exact up to rounding)
+   cauchy_constant_relerr 3.282e-16
+   atom_e3_relerr         0.000e+00
+   atom_Jp_relerr         1.467e-16
+   G0_support_relerr      2.195e-16
+   G0_area_relerr         3.879e-16
+   Gl_support_relerr      4.267e-16
+   Gl_area_relerr         5.343e-16
+   projD_relerr           2.894e-16
+   W_sep_atoms            2.241e-02
+   W_sep_circles          4.430e-04
+   W_max_circle_mass_fraction 8.957e-02
+   hW_e3_relerr           2.158e-16
+   hW_p_relerr            2.011e-16
+   At0_relerr             0.000e+00
+   At_l_relerr            3.706e-16
+   L0_relerr              0.000e+00
+   Lp_relerr              1.478e-16
+   Le_relerr              1.528e-16
+   max first-level relative error: 5.34e-16; W separation from atoms 2.24e-02, from circles 4.43e-04; max W-mass fraction on one great circle 8.957e-02
+   second level (relative errors; *_main = main term only; artefact_frac = artefact share of line mass):
+   L0_main=1.22e-16  Lp_main=1.48e-16  Le_main=4.40e-16  artefact_frac_E3=3.23e-02  artefact_frac_ml=6.06e-02  At0=0.00e+00  L0=3.47e-02  Lp=6.28e-02  Le=6.55e-02  D0=3.36e-02  D_l=2.99e-02
+seed 12, N_Z=16, N_C=N_D=12: first level (exact up to rounding)
+   max first-level relative error: 5.52e-16; W separation from atoms 1.70e-03, from circles 6.56e-06; max W-mass fraction on one great circle 6.130e-02
+   second level (relative errors; *_main = main term only; artefact_frac = artefact share of line mass):
+   L0_main=3.09e-16  Lp_main=1.93e-16  Le_main=3.95e-16  artefact_frac_E3=1.35e-02  artefact_frac_ml=2.99e-02  At0=2.02e-16  L0=1.54e-02  Lp=2.79e-02  Le=3.35e-02  D0=1.62e-02  D_l=1.34e-02
+seed 12, N_Z=16, N_C=N_D=24: first level (exact up to rounding)
+   max first-level relative error: 6.27e-16; W separation from atoms 1.70e-03, from circles 6.16e-06; max W-mass fraction on one great circle 6.140e-02
+   second level (relative errors; *_main = main term only; artefact_frac = artefact share of line mass):
+   L0_main=3.02e-16  Lp_main=3.96e-16  Le_main=5.81e-16  artefact_frac_E3=7.13e-03  artefact_frac_ml=1.63e-02  At0=3.93e-16  L0=8.85e-03  Lp=1.38e-02  Le=1.92e-02  D0=8.52e-03  D_l=6.92e-03
+seed 12, N_Z=16, N_C=N_D=48: first level (exact up to rounding)
+   max first-level relative error: 2.07e-15; W separation from atoms 1.23e-03, from circles 6.47e-06; max W-mass fraction on one great circle 5.946e-02
+   second level (relative errors; *_main = main term only; artefact_frac = artefact share of line mass):
+   L0_main=5.89e-16  Lp_main=1.83e-16  Le_main=5.62e-16  artefact_frac_E3=3.46e-03  artefact_frac_ml=7.60e-03  At0=2.07e-15  L0=3.86e-03  Lp=7.14e-03  Le=8.35e-03  D0=4.20e-03  D_l=3.46e-03
+seed 12, N_Z=16, N_C=N_D=96: first level (exact up to rounding)
+   cauchy_constant_relerr 8.095e-16
+   atom_e3_relerr         1.776e-16
+   atom_Jp_relerr         1.337e-16
+   G0_support_relerr      2.134e-16
+   G0_area_relerr         0.000e+00
+   Gl_support_relerr      3.222e-16
+   Gl_area_relerr         5.314e-16
+   projD_relerr           6.563e-16
+   W_sep_atoms            1.226e-03
+   W_sep_circles          5.972e-06
+   W_max_circle_mass_fraction 5.941e-02
+   hW_e3_relerr           0.000e+00
+   hW_p_relerr            3.469e-16
+   At0_relerr             4.109e-15
+   At_l_relerr            1.065e-15
+   L0_relerr              3.723e-16
+   Lp_relerr              1.391e-16
+   Le_relerr              1.453e-16
+   max first-level relative error: 4.11e-15; W separation from atoms 1.23e-03, from circles 5.97e-06; max W-mass fraction on one great circle 5.941e-02
+   second level (relative errors; *_main = main term only; artefact_frac = artefact share of line mass):
+   L0_main=4.47e-16  Lp_main=4.79e-16  Le_main=3.78e-16  artefact_frac_E3=1.86e-03  artefact_frac_ml=3.92e-03  At0=4.11e-15  L0=1.92e-03  Lp=3.95e-03  Le=3.98e-03  D0=2.08e-03  D_l=1.82e-03

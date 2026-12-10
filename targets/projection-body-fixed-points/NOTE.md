@@ -137,4 +137,5 @@ F4'' is now: type $(\mathcal P_n)$, $n\ge3$, open (type $(\mathcal C_n)$ exclude
 | T3 | No convex body of type (𝒫₃) satisfies Π²K = cK | [proved, verified] | NEW AFAWCT |
 | T4 | Every fixed point ΠK = TK in ℝ³ with at most three atoms is strictly convex or a linear image of a prism | [proved, verified] | NEW AFAWCT |
 | T5 | For (𝒫_n), n ≥ 4, the matching conditions close into 5n − 3 equations in 6n − 2 unknowns (D §6; non-coordinate quantities enter for n ≥ 4) | [proved] | NEW AFAWCT |
-| T6 | (𝒫_n), n ≥ 4, excluded | [open] (constructor E on n = 4) | — |
+| T6 | (𝒫₄) excluded (constructor E's exact certificate, masses free); fixed points ΠK = TK with ≤ 4 atoms are strictly convex or prisms | [proved, verified] (hostile E + blind E) | NEW AFAWCT |
+| T7 | (𝒫_n), n ≥ 5, excluded | [open]; exact certificates on five (𝒫₅) slices [proved, slices only] | — |
