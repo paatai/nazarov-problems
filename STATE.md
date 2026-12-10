@@ -1870,6 +1870,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   bc-92ac3b50… (consistency, credits, bibliography, code).
 - N060 paper v4 audits (05:46 / 05:53 PT): audit 1 PASS WITH FIXES (R1–R9), audit 2 PASS WITH FIXES (F1–F7; F2 moderate: Theorem U credit); no math error.
   Revision 1 by the coordinator (05:55 PT; 11 replacements merging both; 57 pp.; md5 4dc20d0d… / e36a69ca…; clean build); confirmations requested.
+  Audit 1 confirmation (05:58 PT): PASS. Audit 2 confirmation (05:58 PT): PASS (W_ν ≡ 2/β verified) → **N060 PAPER v4 FINAL (57 pp.)**; main.pdf committed; sheet
+  and README updated.
 - N112 blind reconstruction D done (05:52 PT; bc-5c63bf6b…): R1–R6 all proved at level 1, incl. **R5: every (BP5) body of revolution in even n ≥ 6 is an
   ellipsoid** (simpler route: one fixed window); unrequested one-pass extra: n = 4 under C^{1,1} of ρ at the ends. Awaiting hostile D (bc-814cacbf…).
 - N029 constructor C done (05:42 PT): **C^cov_n ≤ 1/κ_n < 2 for every n** (continuous average of maximal centred cubes + ray argument; Whitney discretisation),

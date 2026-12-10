@@ -310,3 +310,61 @@ Each Old string occurs exactly once.
 - **DOI links.** The hidden DOI `\href` links remain, as in version 3.
 - **Independence.** I did not open auditor 1's files. No git write command was run. Apart from scratch
   directories in /tmp, I wrote only my report and `code_audit2_v4/`.
+
+## Confirmation of revision 1
+
+Checked 2026-12-10, about 14:00 UTC, against commit `cb887e26`.
+
+**Verdict: PASS.** Revision 1 is correct and complete, and no further fix is required.
+
+**Files.**
+- `main.tex`: md5 `4dc20d0dea52b09d8bf41e707d52bdfb`.
+- Working-tree `main.pdf`: md5 `e36a69ca5b91a5af231819e920bacaef`, 57 pages, PDF Author "Curated by Paata Ivanisvili".
+- The parent commit's `main.tex` (`git show HEAD~1:…`) has md5 `8c73eafba40cc524fc78d8e013a06af6`, which is the
+  audited source.
+
+**(a) My fixes are in place.**
+- F3(b) and F6 are applied exactly.
+- F1, F2, F3(a), F5 and F7 use the other auditor's wording, which carries the same substance:
+  - F1: 1.7·10^{-5}, "largest deviations occurring at d = 0.9". This is true for both test points and all three β:
+    the maxima of |W(d/3) - W(0)| and |W(2d/3) - W(0)| all occur at d = 0.9.
+  - F2: Theorem U is "known in substance", following from [BKK, Theorem 3] together with Lemmas 11.3 and 11.6.
+    Only the Choquet–Deny proof is claimed as new. This matches hostile M1. There is no circularity, since
+    Lemma 11.6 is proved before Theorem U.
+  - F3(a): "the only k-reflectionless measures".
+  - F5: "like the measures ν_{λ,κ} of Theorem L(ii)". These fall under Proposition 11.14: κ lies in
+    (1+β/2, 1+β), (H1) holds, and they are k-reflectionless.
+  - F7: the arXiv order first, then the published order L. Zhang, C. Li, W. Chen, T. Cheng. That order matches
+    the publisher's page.
+- F4 uses the other auditor's constant: "W_ν ≡ 2/β on (0,∞) (Lemma 8.3(a),(c)) but W_ν(0-) = -∞".
+
+**(b) The other changes are correct.**
+- **The constant 2/β.** Lemma 8.3 applies with ν_γ = t_+^γ dt exactly and γ = β/2 - 1, which lies in (-1, β-1)
+  (first case of A). So p = 1 + γ - β = -β/2, A(γ) = 0 by (c), and W = -1/p = 2/β.
+  - Direct check, with σ = β/2: for t > 0, the near and far parts of the field give
+    t^{-σ}[B(σ,1-β) - B(β-σ,1-β)] = 0, because β - σ = σ. The renormalization term is
+    ∫_1^∞ τ^{-σ-1} dτ = 1/σ = 2/β.
+  - For t < 0, W(t) = 2/β - |t|^{-σ}B(σ,σ), which tends to -∞ as t → 0-.
+- **Remark 11.7(b), "positive in the half-space".** This matches Theorem 1 of arXiv:1409.4106 (u > 0 in R^n_+),
+  and is my optional S4 verbatim.
+- **Remark 11.20(b).** The stored `atoms_halfline_b0{3,5,8}` outputs give positive weights for
+  {0,0.5,0.9}, {0,0.7,0.95} and {0,0.8,0.97,0.995}, each followed by [1,∞), for β = 0.3, 0.5 and 0.8.
+  p_* = 0.5509, 0.5840 and 0.6333, so only {0,0.5,0.9} has its second atom below p_*.
+- **Item (o).** The stored quadrature checks W(t) - W(1) cover exactly the two-atom measure above threshold,
+  {0,0.7,0.95} and {0,0.5,0.9}. The four-atom set is not checked. The maximum at the atoms is 2.89e-15, within
+  the stated 3·10^{-15}.
+
+**(c) Nothing else changed.**
+- `git diff --stat HEAD~1 HEAD` shows that only `main.tex` changed among the paper sources. Both versions have
+  2166 lines, and exactly 9 lines differ (393, 403, 1053, 1685, 1799, 1912, 1957, 2089 and 2119).
+- A character-level comparison of these lines shows only the 11 listed replacements.
+- The marker counts are unchanged: 14 `\onepass`, 6 `\newinpaper`, 7 `\numerical`. So are the author line and the
+  acknowledgment.
+
+**(d) Fresh build.** Four pdflatex passes in `/tmp/audit2v4_rev1_build_0SBT`:
+- every pass exits with code 0, giving 57 pages;
+- 0 errors and 0 warnings;
+- no undefined references, no overfull or underfull boxes, no "??" in the text.
+
+The `pdftotext` output, in both raw and `-layout` modes, is identical to that of the working-tree PDF. Only the
+PDF md5 differs (`564709ee…`), because of timestamps.

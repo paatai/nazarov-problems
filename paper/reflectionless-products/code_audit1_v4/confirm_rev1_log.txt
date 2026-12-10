@@ -1,0 +1,15 @@
+audited source md5 8c73eafba40cc524fc78d8e013a06af6 (expected 8c73eafba40cc524fc78d8e013a06af6)
+working-tree main.tex md5 4dc20d0dea52b09d8bf41e707d52bdfb (expected 4dc20d0dea52b09d8bf41e707d52bdfb); identical to cb887e26: True
+R1: Old occurs 1x at application time
+R2: Old occurs 1x at application time
+R3: Old occurs 1x at application time
+R4: Old occurs 1x at application time
+R5: Old occurs 1x at application time
+R6: Old occurs 1x at application time
+R7: Old occurs 1x at application time
+R8: Old occurs 1x at application time
+R9: Old occurs 1x at application time
+A2-RemJ: Old occurs 1x at application time
+A2-legend: Old occurs 1x at application time
+expected source md5 4dc20d0dea52b09d8bf41e707d52bdfb; byte-identical to committed main.tex: True
+ALL OK

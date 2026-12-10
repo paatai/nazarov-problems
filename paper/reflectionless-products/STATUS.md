@@ -1,4 +1,12 @@
-## Version 4, revision 1 (coordinator, 2026-12-10 13:55 UTC) — awaiting confirmation by both v4 auditors
+## Version 4: FINAL (2026-12-10 14:00 UTC) — both v4 auditors confirmed revision 1 (PASS, PASS)
+
+Audit 1 confirmation (`AUDIT_paper_1_v4.md`): PASS — the 11 replacements applied to the audited source reproduce `main.tex` byte for byte; the two other changes
+correct (Remark 8.6(b) matches Corollary Y, reflections included; the legend sentence only extends the † and ‡ qualifications). Audit 2 confirmation
+(`AUDIT_paper_2_v4.md`): PASS — its fixes in place (F3(b), F6 exactly, the rest in substance); W_ν ≡ 2/β verified (Lemma 8.3 with γ = β/2 − 1, p = −β/2, A = 0;
+a direct Beta-integral check agrees). Final files: `main.tex` md5 `4dc20d0dea52b09d8bf41e707d52bdfb`, `main.pdf` md5 `e36a69ca5b91a5af231819e920bacaef`, 57 pages.
+Title unchanged: 'Reflectionless measures for Riesz transforms of codimension smaller than one: product measures and concentric spheres'.
+
+## Version 4, revision 1 (coordinator, 2026-12-10 13:55 UTC) (confirmed)
 
 Both v4 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v4.md`: R1–R9; audit 2 `AUDIT_paper_2_v4.md`: F1–F7); no mathematical error. Revision 1 = 11 exact
 replacements (each Old occurred once): Remark 11.13(b) 'W_ν ≡ 2/β on (0,∞) (Lemma 8.3(a),(c)) but W_ν(0−) = −∞' (a1 R1 constant with a2 F4 notation);

@@ -163,3 +163,39 @@ for one two-atom measure and the two three-atom measures for each β, but none f
 4. The DOI links are `\href` targets on doi.org with visible text "doi:…", as in version 3. No URL is visible in the text.
 5. No new constants were computed. Only the six existing scripts were rerun, and they reproduce byte for byte.
 6. R7–R9 correct the description of stored numerical outputs only. They do not affect any proved statement.
+
+## Confirmation of revision 1
+
+**Result: PASS.** Checked on 2026-12-10, about 14:00 UTC. Commit `cb887e26`; `main.tex` md5
+`4dc20d0dea52b09d8bf41e707d52bdfb`, identical to the committed object; working-tree `main.pdf` md5
+`e36a69ca5b91a5af231819e920bacaef`, 57 pages. I did not open the other auditor's report or folder.
+
+(a) and (c), my fixes and nothing else. `code_audit1_v4/confirm_rev1.py` (log `code_audit1_v4/confirm_rev1_log.txt`) takes
+the audited source, git object `cb887e26~1:main.tex` (md5 `8c73eafb…`), and applies 11 replacements:
+- my R2–R9 exactly as specified;
+- my R1 in the notation `$W_\nu\equiv2/\beta$ on $(0,\infty)$ (Lemma~\ref{lem:powerfield}(a),(c)) but $W_\nu(0-)=-\infty$`;
+- the other auditor's Remark 8.6(b) change ("a closed half-line minus one bounded open interval contained in it.");
+- the other auditor's legend sentence after "which no proof uses.".
+
+Each Old occurred exactly once when applied, and the result is byte-identical to the committed `main.tex` (md5 `4dc20d0d…`).
+So all my fixes are in place and nothing else in `main.tex` changed.
+
+(b), the other changes.
+- R1 in the W_ν notation matches the rest of Remark 11.13(b), which writes W_ν(b−). The value 2/β is unchanged.
+- Remark 8.6(b) is correct and more precise than before. Corollary Y covers measures in the class of Theorem X with
+  G₁ = (p,q) ⊂ (0,∞), so G₁ lies in the closed half-line [0,∞). It gives p = 0 and ν = w (T_q)_#ν^{(2−β)/(2β)}, whose support
+  {0} ∪ [q,∞) = [0,∞) \ (0,q) has this form. It also excludes [0,p] ∪ [q,∞) for p > 0. Reflections t ↦ −t preserve
+  k-reflectionlessness, (H1) and m₁|_{supp ν} ≪ ν, so "up to affine maps" also covers half-lines (−∞,a].
+- The legend sentence "Statements that rest on marked statements carry the same qualification." is correct. It makes the
+  † and ‡ qualifications transitive, which can only make the paper more conservative. It contradicts nothing in §1.9, which
+  reports what each check confirmed.
+
+(d), fresh build. Script `code_audit1_v4/build_check.sh`, log `code_audit1_v4/build_log_rev1.txt`: four pdflatex passes on one
+core in `/tmp/audit1_v4_build_wivxsQ`.
+- All four passes returned 0; there are 0 errors, 0 warnings, 0 undefined references, 0 overfull and 0 underfull boxes, and
+  no "??" in the log or the PDF text.
+- The PDF has 57 pages and its pdftotext output is identical to that of the working-tree PDF. The PDF md5 differs only
+  through embedded timestamps.
+- The PDF author is "Curated by Paata Ivanisvili". The acknowledgment sentence occurs once, and "an AI assistant" and "an AI assistant" occur only
+  there. There are no visible URLs or e-mail addresses.
+- The three revised passages checked (Remark 11.13(b), Remark 8.6(b), legend) appear in the PDF text.
