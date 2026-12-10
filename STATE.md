@@ -1757,7 +1757,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   ≤ max{320, 10.7 + 9.7γ^{1/4}} (exact order γ^{1/4}, prob:radial)**, avoiding conj:L(ii) (which fails as stated for large a, numerically). Hostile C (bc-60b933ae…) and
   blind C (bc-76edd811…) launched (04:22 PT).
   Hostile C done (04:45 PT): VALID WITH FIXES (13 minor); Theorem 5.1 and its independence from single-pass items confirmed; conj:L(ii) failure provable by exact
-  scaling; γ^{1/4} bound and index-uniform conj:F NEW AFAWCT. Awaiting blind C.
+  scaling; γ^{1/4} bound and index-uniform conj:F NEW AFAWCT. Blind C done (04:59 PT): R1, R2, R4, R5 proved (R5 with better constants, without conj:L), R3 with
+  constant ≤ 570, R6 (conj:L(ii) false) proved; paper v2 remark 'sup √y p₁ ≤ 0.1962' false. **VERIFIED → N178 third pass** (05:02 PT); N178 stays PARTIAL (stronger);
+  AUDIT verdict, NOTE, YAML, sheet, README updated; paper v3 writer launched.
+  README fix (05:05 PT): scripts/build_index.py now takes each paper title from main.tex at the commit that last changed main.pdf (or from the working tree
+  when main.pdf is staged, i.e. during finalization), so draft titles of papers under revision (N123 v5, N213 v2) no longer leak into the public README.
   N105 constructor C done (04:44 PT): K2 without (b) not proved; weaker sufficient condition (S) (C2), counterexample C7 (boundary rays alone insufficient);
   recorded unaudited (modest; owner directive) — no audit commissioned.
   N123 constructor E done (03:44 PT; unaudited): (T2a′), (T1), (T2b) all proved ⟹ Theorem D.12, uniform C³ local rigidity for D ∈ (7/18, ½) (neighbourhood

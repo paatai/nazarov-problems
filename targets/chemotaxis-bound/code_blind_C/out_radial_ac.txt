@@ -1,0 +1,23 @@
+/workspace/targets/chemotaxis-bound/code_blind_C/radial.py:119: RuntimeWarning: divide by zero encountered in scalar divide
+  q = np.sum(e * self.v[i, :] * self.v[j, :]) / np.exp(0.5 * (self.logM[i] + self.logM[j]))
+/workspace/targets/chemotaxis-bound/code_blind_C/radial.py:120: RuntimeWarning: invalid value encountered in scalar multiply
+  return np.exp(self.H[j]) * q
+/workspace/targets/chemotaxis-bound/code_blind_C/radial.py:119: RuntimeWarning: invalid value encountered in scalar divide
+  q = np.sum(e * self.v[i, :] * self.v[j, :]) / np.exp(0.5 * (self.logM[i] + self.logM[j]))
+(a) R4 check: max_u D_u(x,x)/(4/x^2+2sqrt2/(x sqrt u))
+  gamma=20 (N=683): x=0.0502:0.092  x=0.3009:0.107  x=0.7059:0.195  x=0.9339:0.209  x=1.3733:0.116  x=0.8485:0.231  x=1.0019:0.176  x=1.5026:0.116  x=2.9951:0.117
+  gamma=100 (N=725): x=0.0502:0.092  x=0.3009:0.107  x=0.7072:0.331  x=0.8073:0.265  x=1.0082:0.116  x=0.8511:0.179  x=0.9981:0.116  x=1.4951:0.116  x=2.9976:0.117
+  gamma=10000 (N=923): x=0.0502:0.092  x=0.3009:0.107  x=0.7070:0.451  x=0.7169:0.286  x=0.7368:0.085  x=0.8496:0.018  x=0.9999:0.006  x=1.4985:nan  x=3.0009:nan
+(c) R3: sup_{s>=1/4} density of tau_a under P_r0 (r0 in (a,1])
+  gamma=100 a=0.8071: max density on [1/4,1] = 8.522e-09; principal killed eigenvalue = 16.28 (=0.163 gamma)
+  gamma=100 a=0.9071: max density on [1/4,1] = 4.428e-09; principal killed eigenvalue = 16.28 (=0.163 gamma)
+  gamma=100 a=0.8000: max density on [1/4,1] = 8.776e-09; principal killed eigenvalue = 16.28 (=0.163 gamma)
+  gamma=100 a=0.9500: max density on [1/4,1] = 2.624e-09; principal killed eigenvalue = 16.28 (=0.163 gamma)
+  gamma=200 a=0.7778: max density on [1/4,1] = 2.012e-24; principal killed eigenvalue = 55.10 (=0.276 gamma)
+  gamma=200 a=0.8485: max density on [1/4,1] = 1.511e-24; principal killed eigenvalue = 55.10 (=0.276 gamma)
+  gamma=200 a=0.8000: max density on [1/4,1] = 1.836e-24; principal killed eigenvalue = 55.10 (=0.276 gamma)
+  gamma=200 a=0.9500: max density on [1/4,1] = 9.485e-25; principal killed eigenvalue = 55.10 (=0.276 gamma)
+  gamma=400 a=0.7571: max density on [1/4,1] = 3.148e-63; principal killed eigenvalue = 195.61 (=0.489 gamma)
+  gamma=400 a=0.8071: max density on [1/4,1] = 2.243e-63; principal killed eigenvalue = 195.61 (=0.489 gamma)
+  gamma=400 a=0.8000: max density on [1/4,1] = 1.977e-63; principal killed eigenvalue = 195.61 (=0.489 gamma)
+  gamma=400 a=0.9500: max density on [1/4,1] = 1.230e-63; principal killed eigenvalue = 195.61 (=0.489 gamma)

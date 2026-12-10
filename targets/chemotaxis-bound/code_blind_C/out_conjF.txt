@@ -1,0 +1,8 @@
+gamma=100 T=E T_1/2=0.01: max s f(s)/sqrt(gamma) ~ 0.0617575 at s/T=0.7665  (Gaussian value 0.14105)
+gamma=100 T=E T_1/2=1.0: max s f(s)/sqrt(gamma) ~ 0.136762 at s/T=0.9324  (Gaussian value 0.14105)
+gamma=100 y0=0.501: max s f(s)/sqrt(gamma) ~ 0.0244848 at s=4.901e-7
+gamma=100 y0=0.55: max s f(s)/sqrt(gamma) ~ 0.0368326 at s=0.0009635
+gamma=400 T=E T_1/2=0.01: max s f(s)/sqrt(gamma) ~ 0.0984408 at s/T=0.9861  (Gaussian value 0.14105)
+gamma=400 T=E T_1/2=1.0: max s f(s)/sqrt(gamma) ~ 0.139952 at s/T=0.9861  (Gaussian value 0.14105)
+gamma=400 y0=0.501: max s f(s)/sqrt(gamma) ~ 0.0126952 at s=4.901e-7
+gamma=400 y0=0.55: max s f(s)/sqrt(gamma) ~ 0.0320724 at s=0.0004156

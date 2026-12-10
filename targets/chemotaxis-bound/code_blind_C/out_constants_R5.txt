@@ -1,0 +1,22 @@
+M(16) = 1.000000000000 (grid max 0.999999999733);  M(th)/th nonincreasing on [16,32]: True
+B/gamma^2 at gamma=100: 0.04151;  limit 1/(16 sqrt pi) = 0.03526
+gamma=       100.0  delta=     10.98  K=    659.5  K/(2pi)=      105  vs 4.456+3.091g^1/4=   14.23  R3 bound=     224.4
+gamma=       200.0  delta=     6.412  K=    486.6  K/(2pi)=    77.45  vs 4.456+3.091g^1/4=   16.08  R3 bound=     443.2
+gamma=       300.0  delta=     3.029  K=    307.7  K/(2pi)=    48.97  vs 4.456+3.091g^1/4=   17.32  R3 bound=     542.1
+gamma=       400.0  delta=     1.344  K=    208.8  K/(2pi)=    33.24  vs 4.456+3.091g^1/4=   18.28  R3 bound=     565.5
+gamma=       600.0  delta=    0.2431  K=    142.7  K/(2pi)=    22.71  vs 4.456+3.091g^1/4=   19.75  R3 bound=     436.9
+gamma=      1000.0  delta=  0.007031  K=    137.8  K/(2pi)=    21.94  vs 4.456+3.091g^1/4=   21.84  R3 bound=     157.3
+gamma=      2000.0  delta= 9.242e-07  K=    157.9  K/(2pi)=    25.13  vs 4.456+3.091g^1/4=   25.13  R3 bound=     4.981
+gamma=     15436.4  delta= 1.026e-55  K=    244.5  K/(2pi)=    38.91  vs 4.456+3.091g^1/4=   38.91  R3 bound=  3.54e-23
+gamma=    408693.8  delta=         0  K=    519.1  K/(2pi)=    82.62  vs 4.456+3.091g^1/4=   82.61  R3 bound=         0
+gamma=  10820548.6  delta=         0  K=     1142  K/(2pi)=    181.8  vs 4.456+3.091g^1/4=   181.7  R3 bound=         0
+gamma= 286484076.8  delta=         0  K=     2555  K/(2pi)=    406.6  vs 4.456+3.091g^1/4=   406.6  R3 bound=         0
+gamma=7584932106.9  delta=         0  K=     5760  K/(2pi)=    916.8  vs 4.456+3.091g^1/4=   916.6  R3 bound=         0
+gamma=200818124758.4  delta=         0  K=1.303e+04  K/(2pi)=     2074  vs 4.456+3.091g^1/4=    2074  R3 bound=         0
+gamma=1000000000000.0  delta=         0  K=1.945e+04  K/(2pi)=     3096  vs 4.456+3.091g^1/4=    3095  R3 bound=         0
+max K/(2pi) - 3.10 g^{1/4} over the grid: 96.81033236580222
+max K - 19.5 g^{1/4} over the grid: 608.2059315589906
+max K/(2pi) over gamma <= 1e6: 106.80383273176116
+max R3 bound over gamma>=100: 569.7 at gamma=420
+R3 bound at gamma=400: 565.5265667141275
+R3 bound at gamma=1000, 2000, 5000: [157.343052, 4.981182, 4e-05]

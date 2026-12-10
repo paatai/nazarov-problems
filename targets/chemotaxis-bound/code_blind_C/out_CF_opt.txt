@@ -1,0 +1,5 @@
+mu=12.5: optimized C_F <= 0.2325 (worst at mu*s = 0.26);  paper's split gives max(1.5271 C2, 2.1596 C2') = 0.6549
+mu=125: optimized C_F <= 0.1813 (worst at mu*s = 0.238);  paper's split gives max(1.5271 C2, 2.1596 C2') = 0.6549
+mu=1250: optimized C_F <= 0.1592 (worst at mu*s = 0.228);  paper's split gives max(1.5271 C2, 2.1596 C2') = 0.6549
+mu=1e+06: optimized C_F <= 0.1430 (worst at mu*s = 0.219);  paper's split gives max(1.5271 C2, 2.1596 C2') = 0.6549
+refined: C_F(mu=12.5) <= 0.23273355142093918 at mu s = 0.2581

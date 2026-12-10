@@ -105,11 +105,27 @@ def render_refs(refs):
     return "; ".join(out)
 
 
-def paper_title(target):
-    tex = os.path.join(ROOT, "paper", target, "main.tex")
+def paper_source_for_pdf(target):
+    """main.tex as of the commit that last changed the tracked main.pdf, so the README title matches the
+    linked PDF even while a new (unaudited) version is being drafted in the working tree."""
+    rel_pdf = os.path.join("paper", target, "main.pdf")
+    rel_tex = os.path.join("paper", target, "main.tex")
+    staged = subprocess.run(["git", "-C", ROOT, "diff", "--cached", "--quiet", "--", rel_pdf]).returncode != 0
+    last = "" if staged else subprocess.run(["git", "-C", ROOT, "log", "-1", "--format=%H", "--", rel_pdf],
+                                            capture_output=True, text=True).stdout.strip()
+    if last:
+        shown = subprocess.run(["git", "-C", ROOT, "show", f"{last}:{rel_tex}"], capture_output=True, text=True)
+        if shown.returncode == 0:
+            return shown.stdout
     try:
-        src = open(tex).read()
+        return open(os.path.join(ROOT, rel_tex)).read()
     except OSError:
+        return None
+
+
+def paper_title(target):
+    src = paper_source_for_pdf(target)
+    if src is None:
         return None
     m = re.search(r"\\title(?:\[[^\]]*\])?\{((?:[^{}]|\{[^{}]*\})*)\}", src, re.S)
     if not m:

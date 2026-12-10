@@ -1,0 +1,26 @@
+mixture identity check:
+  x=3 y=2 mu=12.5: p1=4.25904845154e-9 mix=4.25904845154e-9
+  x=30 y=5 mu=12.5: p1=0.0477260147382 mix=0.0477260147382
+  x=0.5 y=7 mu=0.3: p1=0.0156721918815 mix=0.0156721918815
+  x=250 y=40 mu=125: p1=0.00415015143531 mix=0.00415015143531
+total mass vs P(G_mu<=x/2):
+  x=20 mu=12.5: int p1 dy=0.253174693983  gammainc=0.253174693983
+  x=40 mu=12.5: int p1 dy=0.970835604377  gammainc=0.970835604377
+  x=3 mu=0.7: int p1 dy=0.866282743346  gammainc=0.866282743346
+(F2a): sup_{x,y} p1 * 2 sqrt(2 pi mu) (grid max) and exact formula ratio
+  mu=0.05: grid sup/bound=0.47137972  exact sup/bound=0.47148823  grid<=exact: True
+  mu=0.5: grid sup/bound=0.85776363  exact sup/bound=0.85776388  grid<=exact: True
+  mu=1: grid sup/bound=0.9221368  exact sup/bound=0.92213701  grid<=exact: True
+  mu=3: grid sup/bound=0.97270127  exact sup/bound=0.9727016  grid<=exact: True
+  mu=12.5: grid sup/bound=0.9933565  exact sup/bound=0.99335692  grid<=exact: True
+  mu=125: grid sup/bound=0.99933311  exact sup/bound=0.99933356  grid<=exact: True
+  mu=1250: grid sup/bound=0.99993288  exact sup/bound=0.99993334  grid<=exact: True
+(F2b): sup sqrt(y) p1 * 2 sqrt(e) (grid)
+  mu=0.001: sup sqrt(y)p1 ~ 0.3012584  ratio to 1/(2sqrt e)=0.99338227 at x=0.0040868, y=1.0
+  mu=0.05: sup sqrt(y)p1 ~ 0.26367516  ratio to 1/(2sqrt e)=0.8694537 at x=0.22313, y=1.1814
+  mu=0.5: sup sqrt(y)p1 ~ 0.19947114  ratio to 1/(2sqrt e)=0.65774462 at x=39.121, y=39.121
+  mu=1: sup sqrt(y)p1 ~ 0.19896606  ratio to 1/(2sqrt e)=0.65607916 at x=148.41, y=148.41
+  mu=3: sup sqrt(y)p1 ~ 0.19751852  ratio to 1/(2sqrt e)=0.65130598 at x=445.24, y=445.24
+  mu=12.5: sup sqrt(y)p1 ~ 0.19125614  ratio to 1/(2sqrt e)=0.63065615 at x=1855.2, y=1855.2
+  mu=125: sup sqrt(y)p1 ~ 0.18655379  ratio to 1/(2sqrt e)=0.61515039 at x=1522.8, y=1289.0
+  mu=1250: sup sqrt(y)p1 ~ 0.15112999  ratio to 1/(2sqrt e)=0.49834245 at x=15228.0, y=12890.0

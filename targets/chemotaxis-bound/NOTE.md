@@ -1,3 +1,5 @@
+STATUS (2026-12-10 05:02 PT): third pass VERIFIED (hostile C + blind C): radial bound sup_{t≥1}‖P_t‖^rad_{1→∞} ≲ γ^{1/4} at every radius (exact order, prob:radial); Bessel bounds and conj:F proved; conj:L(ii) false as stated. N178 PARTIAL (stronger). Paper v2 remark 'sup √y p₁ ≤ 0.1962' is false (erratum in v3). See AUDIT.md.
+
 STATUS (2026-12-09 03:22 PT): VERIFIED (hostile + blind), second pass: Problem prob:kernel answered (γ-uniform rim bound, Theorem K); plateau supremum ≤ 320 + 34γ^(1/4) for radial data and exact order γ^(1/4) (Theorem P, Corollary LB) (AUDIT.md). N178 PARTIAL; full annulus bound, non-radial data and prob:delay open.
 # Target chemotaxis-bound — γ-free L¹→L^∞ bound for the flat-top Fokker–Planck flow (P126-Q2, main) and sharpness of τ_C (P126-Q1, secondary)
 

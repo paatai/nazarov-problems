@@ -80,3 +80,23 @@ holds only for a ≤ 4 at γ = 100. Constants confirmed (ball arithmetic): C_F =
 66.796/2π = 10.63 ≤ 10.7, 60.814/2π = 9.679 ≤ 9.7, 640π/2π = 320. Scripts reproduce (two γ = 400 rows at the double-precision floor). Novelty: mixture formula KNOWN
 (noncentral chi-square); **conj:F's index-uniform bound NEW AFAWCT** (Byczkowski–Małecki–Ryznar's constants depend on the index); **the γ^{1/4} radial bound NEW
 AFAWCT** (none of the 17 works citing the source address it). Awaiting blind C before the verdict.
+
+## Blind reconstruction C (bc-76edd811…, `blind_reconstruction_C.md`), finished 2026-12-10 04:59 PT — recorded by the coordinator
+**R1, R2, R4, R5 PROVED; R3 PROVED with a larger absolute constant; R6: conj:L(ii) false as stated (proved).** R1 (Bessel bounds) for all μ > 0, same constants.
+R4 (on-diagonal) for all γ, x, u, better: 4/x² + 2√2/(x√u). R2 (conj:F) for γ ≥ 100 with C_F ≤ 0.655 (≈ 0.233 with an optimized split, outer sup numerical).
+**R5 (global radial bound) for γ ≥ 100, t ≥ 1, without conj:L: ‖P_t‖^rad ≤ max{320, 4.46 + 3.10γ^{1/4}}** (claimed 10.7 + 9.7γ^{1/4}), citing Prop. C, Lemma E,
+the mean formula of Lemma arrival and Lemma H(a)'s Girsanov bound extended to every a ≥ r₁. R3 for a ∈ [r₁, 1) only with constant ≤ 570 (566 at γ = 400): the
+claimed ≤ 51.4, the decrease in γ and ≤ 0.015 at γ = 400 not reproduced (numerically the true density ≤ 10⁻⁸). R6: item (ii) of conj:L is false as stated (Brownian
+scaling: the excess decays only like a⁻², so (ii) fails for any C, c once γ > max{100, 8/c} and a is large); the exponent H(a′) − H(a) fits the numerics (not proved).
+**Paper error found:** the remark 'sup √y p₁ ≤ 0.1962' (paper v2, around line 1002) is false — the supremum is ≥ 0.19947. Disclosure: the blind saw the third-pass
+claims summary in AUDIT.md (no proof text).
+
+## Coordinator's verdict, third pass (2026-12-10 05:02 PT)
+**VERIFIED (hostile audit C: VALID WITH FIXES; blind reconstruction C, level 1: R1, R2, R4, R5 proved, R3 with a larger constant, R6 proved).** The blind's sight
+of the claims-only summary does not affect the verdict. Verified by both passes: the Bessel bounds (F2a) (sharp constant, all x, y) and (F2b); Conjecture conj:F
+(C_F ≤ 0.655); item (iii) of conj:L in the strong form with an absolute constant (the value 51.4 and its decrease in γ: hostile only, †; the blind proves ≤ 570);
+the universal on-diagonal bound; **Theorem 5.1: for γ ≥ 100, sup_{t≥1}‖P_t‖^rad_{1→∞} ≤ max{320, 10.7 + 9.7γ^{1/4}} (blind: 4.46 + 3.10γ^{1/4}) — with Cor. cor:B the
+exact order γ^{1/4}, at every radius (Problem prob:radial)**, independent of conj:L(ii) and of every single-pass item of the paper; **conj:L(ii) is false as stated**
+(both passes, by exact/Brownian scaling). Owner directive: constants are not pursued further. Paper erratum for version 3: the [numerical] remark 'sup √y p₁ ≤ 0.1962'
+is false (≥ 0.19947). Required fixes: hostile C §9 (13 minor). Novelty: the index-uniform conj:F bound and the γ^{1/4} radial bound NEW AS FAR AS WE CAN TELL; the
+mixture formula KNOWN. **N178 stays PARTIAL (stronger).** Open: non-radial data; the two-sided form outside the regime; whether log γ is needed. Paper version 3 writer launched.
