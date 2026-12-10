@@ -1598,6 +1598,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Blind C stopped with a service error (02:46 PT) after writing complete level-1 proofs of R1–R4 (R5 optional, not reconstructed; no summary). **VERIFIED → N112
   third pass** (02:50 PT): crossing lemma, Theorem C1 (even n, finitely many crossings ⟹ ellipsoid, no smoothness), Cor. 4.1, Cor. 4.2 (analytic ⟹ ellipsoid);
   hostile-only items †; N112 stays PARTIAL (stronger); AUDIT verdict, NOTE ledger, YAML, sheet (v), README updated.
+  Paper 95 v3 writer launched (02:55 PT, bc-b0340f53…; adds C1, the crossing lemma and the analytic case; Thm E(c) unconditional). Constructor D launched
+  (02:55 PT, bc-90460f51…): Lemma N_n (interior non-oscillation) via a local crossing lemma or interior regularity; endpoint finiteness when r_e = 1; odd n.
   Paper 95 v2 written (23:34 PT): 25 pp. (from 15); main.tex d78577e0…, main.pdf 9a99b874…; coordinator rebuild clean; new §5 (higher dimensions), lem:even relabelled
   known in substance, Thm B cites AK15 Thm 5.4; flagged: n ≤ 130 vs hostile's n ≤ 122, † items, one unchecked smoothness step in Thm 5.14, bibliographic data from
   memory (Whi43, CL55, Alf10, Gar06). Source + STATUS + code committed (PDF held back); two v2 paper audits launched: auditor 1 bc-ab7e1396…,
