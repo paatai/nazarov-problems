@@ -1,0 +1,63 @@
+A. constants at the threshold (mu = 1)
+   q=1.10 p=11.0000: B'=0.281733 B*=5949713.479315  B*^(1/p)B'^(1/q)=1.305314399642  b2(p)=1.305314399642  c_p(B*) sin^q(gamma)=0.281732556841 vs B'=0.281732556841
+   q=1.25 p= 5.0000: B'=0.587785 B*=471.528525  B*^(1/p)B'^(1/q)=2.239115737513  b2(p)=2.239115737513  c_p(B*) sin^q(gamma)=0.587785252292 vs B'=0.587785252292
+   q=1.50 p= 3.0000: B'=0.866025 B*=31.824857  B*^(1/p)B'^(1/q)=2.879227018845  b2(p)=2.879227018845  c_p(B*) sin^q(gamma)=0.866025403784 vs B'=0.866025403784
+   q=1.75 p= 2.3333: B'=0.974928 B*=14.433268  B*^(1/p)B'^(1/q)=3.094347978902  b2(p)=3.094347978902  c_p(B*) sin^q(gamma)=0.974927912182 vs B'=0.974927912182
+   q=2.00 p= 2.0000: B'=1.000000 B*=9.869604  B*^(1/p)B'^(1/q)=3.141592653590  b2(p)=3.141592653590  c_p(B*) sin^q(gamma)=1.000000000000 vs B'=1.000000000000
+B. Jensen identity (J) and the two log U coefficients for the threshold example, mu = 1
+   q=1.25 (p=5.0000): log|H(i)|=0.1282578896; B'/pi=0.187098; c_p(B*)sin^q(gamma)/pi=0.187098
+      U=   1e+01: ray=    0.083596 neg=    -0.514798 arc=  0.559460  (J) rhs-lhs= 8.65e-13
+      U=   1e+02: ray=    0.408904 neg=    -1.042497 arc=  0.761851  (J) rhs-lhs= 8.74e-13
+      U=   1e+04: ray=    1.247317 neg=    -1.927138 arc=  0.808079  (J) rhs-lhs= 8.75e-13
+      U=   1e+06: ray=    2.108472 neg=    -2.789217 arc=  0.809003  (J) rhs-lhs= 8.76e-13
+      U=   1e+08: ray=    2.970083 neg=    -3.650841 arc=  0.809017  (J) rhs-lhs= 8.76e-13
+      slopes in log U between 1e4 and 1e8: ray=0.187047, -neg=0.187149  (both should be B'/pi=0.187098)
+   q=1.50 (p=3.0000): log|H(i)|=-0.1584789485; B'/pi=0.275664; c_p(B*)sin^q(gamma)/pi=0.275664
+      U=   1e+01: ray=    0.220505 neg=    -0.663793 arc=  0.284809  (J) rhs-lhs= 2.12e-12
+      U=   1e+02: ray=    0.760530 neg=    -1.379464 arc=  0.460455  (J) rhs-lhs= 2.14e-12
+      U=   1e+04: ray=    2.010443 neg=    -2.668140 arc=  0.499218  (J) rhs-lhs= 2.14e-12
+      U=   1e+06: ray=    3.279540 neg=    -3.938007 arc=  0.499988  (J) rhs-lhs= 2.14e-12
+      U=   1e+08: ray=    4.549016 neg=    -5.207494 arc=  0.500000  (J) rhs-lhs= 2.14e-12
+      slopes in log U between 1e4 and 1e8: ray=0.275622, -neg=0.275707  (both should be B'/pi=0.275664)
+   q=1.75 (p=2.3333): log|H(i)|=-0.4128735354; B'/pi=0.310329; c_p(B*)sin^q(gamma)/pi=0.310329
+      U=   1e+01: ray=    0.274893 neg=    -0.719526 arc=  0.031759  (J) rhs-lhs= 7.30e-12
+      U=   1e+02: ray=    0.902812 neg=    -1.504044 arc=  0.188359  (J) rhs-lhs= 7.38e-12
+      U=   1e+04: ray=    2.314910 neg=    -2.949634 arc=  0.221850  (J) rhs-lhs= 7.38e-12
+      U=   1e+06: ray=    3.743698 neg=    -4.379083 arc=  0.222511  (J) rhs-lhs= 7.38e-12
+      U=   1e+08: ray=    5.172812 neg=    -5.808206 arc=  0.222521  (J) rhs-lhs= 7.38e-12
+      slopes in log U between 1e4 and 1e8: ray=0.310293, -neg=0.310366  (both should be B'/pi=0.310329)
+   q=2.00 (p=2.0000): log|H(i)|=-0.6139735886; B'/pi=0.318310; c_p(B*)sin^q(gamma)/pi=0.318310
+      U=   1e+01: ray=    0.287897 neg=    -0.729435 arc= -0.172435  (J) rhs-lhs=-6.66e-16
+      U=   1e+02: ray=    0.940599 neg=    -1.524409 arc= -0.030164  (J) rhs-lhs=-6.66e-16
+      U=   1e+04: ray=    2.391332 neg=    -3.004718 arc= -0.000587  (J) rhs-lhs=-6.66e-16
+      U=   1e+06: ray=    3.856913 neg=    -4.470878 arc= -0.000009  (J) rhs-lhs=-1.89e-15
+      U=   1e+08: ray=    5.322780 neg=    -5.936754 arc= -0.000000  (J) rhs-lhs=-4.44e-16
+      slopes in log U between 1e4 and 1e8: ray=0.318278, -neg=0.318342  (both should be B'/pi=0.318310)
+C. f1 on R_-: L(x) = log|f1(x)| + B*|x|^p (must stay bounded above), mu = 1
+   q=1.25 (p=5.0000, B*=471.528525): -0.5:-0.829572, -1.0:-2.537581, -2.0:-4.269256, -3.0:-5.282863, -4.0:-6.002060
+      saddle value check: max |Re phi(z_s) + B*|x|^p| = 2.5e-44 (should be 0)
+      contour vs direct real-line integral at x=-0.5: -0.82957200 vs -0.82957200
+      x=-3 with doubled range and 4x panels: -5.282863
+      stored values of the paper's r2 program at x=-0.5,-1,-2,-3: [-0.8296, -2.6342, -4.4369, -5.0643]
+      max over the sampled x: -0.829572
+      f = inverse transform of E (no pole factor): -log|f(-3)|/3^p = 471.50560 vs B* = 471.52853; r2 prints 471.50470
+   q=1.50 (p=3.0000, B*=31.824857): -0.5:-0.285647, -1.0:-1.144411, -2.0:-2.139207, -3.0:-2.739639, -4.0:-3.168535, -6.0:-3.774899
+      saddle value check: max |Re phi(z_s) + B*|x|^p| = 6.6e-47 (should be 0)
+      contour vs direct real-line integral at x=-0.5: -0.28564747 vs -0.28564747
+      x=-3 with doubled range and 4x panels: -2.739639
+      stored values of the paper's r2 program at x=-0.5,-1,-2,-3: [-0.2856, -1.1444, -2.1334, -2.7272]
+      max over the sampled x: -0.285647
+      f = inverse transform of E (no pole factor): -log|f(-3)|/3^p = 31.73862 vs B* = 31.82486; r2 prints 31.73817
+   q=1.75 (p=2.3333, B*=14.433268): -0.5:-0.333032, -1.0:-0.893521, -2.0:-1.590541, -3.0:-2.032504, -4.0:-2.354424, -6.0:-2.815331
+      saddle value check: max |Re phi(z_s) + B*|x|^p| = 2.7e-48 (should be 0)
+      contour vs direct real-line integral at x=-0.5: -0.33303180 vs -0.33303180
+      x=-3 with doubled range and 4x panels: -2.032504
+      max over the sampled x: -0.333032
+      f = inverse transform of E (no pole factor): -log|f(-3)|/3^p = 14.34242 vs B* = 14.43327
+   q=2.00 (p=2.0000, B*=9.869604): -0.5:-0.436776, -1.0:-0.875996, -2.0:-1.422417, -3.0:-1.776370, -4.0:-2.037928, -6.0:-2.417082
+      saddle value check: max |Re phi(z_s) + B*|x|^p| = 2.1e-48 (should be 0)
+      contour vs direct real-line integral at x=-0.5: -0.43677648 vs -0.43677648
+      x=-3 with doubled range and 4x panels: -1.776370
+      stored values of the paper's r2 program at x=-0.5,-1,-2,-3: [-0.4368, -0.876, -1.4224, -1.7764]
+      max over the sampled x: -0.436776
+      f = inverse transform of E (no pole factor): -log|f(-3)|/3^p = 9.80601 vs B* = 9.86960; r2 prints 9.80601

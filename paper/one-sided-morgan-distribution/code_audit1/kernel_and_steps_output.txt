@@ -1,0 +1,13 @@
+1. harmonic measure from the reflected Green function vs the closed forms
+   U=    1.5: max rel. diff diameter 1.1e-13, arc 2.2e-12; total mass 1.000000000000
+   U=    2.0: max rel. diff diameter 1.4e-13, arc 6.5e-13; total mass 1.000000000000
+   U=    7.5: max rel. diff diameter 1.3e-13, arc 2.8e-12; total mass 1.000000000000
+   U=   50.0: max rel. diff diameter 5.1e-14, arc 1.2e-11; total mass 1.000000000000
+   U= 1000.0: max rel. diff diameter 8.9e-14, arc 3.5e-11; total mass 1.000000000000
+   worst 3.5e-11
+2. Lemma 2.4 (i), (ii)
+   violations: 0
+3. Steps 4a, 4b, 4c, 6 and Remark 4.4, q in [1.01, 20]
+   4a (mean value bound): 0; 4b (concavity): 0; 4c (r^(q-1)/(1+r^(2q)) <= 1): 0
+   6: domination 0, monotonicity on [1,R] 0, Bernoulli chain 0, int m_R <= 1/pi 0, final lower bound 0
+   Remark 4.4: first lower bound 0, second lower bound 0   (all counts must be 0)

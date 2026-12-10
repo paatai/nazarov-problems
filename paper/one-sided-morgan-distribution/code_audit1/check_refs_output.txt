@@ -1,0 +1,83 @@
+Bibliography entries in main.tex: 23
+
+[AB] W.~O.~Amrein and A.~M.~Berthier, \emph{On support properties of $L^p$-functions and their Fourier transforms}, J. Funct. Anal. \textbf{24} (1977), no.~3, 258--267, \href{https://doi.org/10.1016/0022-1236(77)90056-8}{doi:10.1016/0022-1236(77)90056-8}.
+   DOI 10.1016/0022-1236(77)90056-8 -> {'title': 'On support properties of Lp-functions and their Fourier transforms', 'container': 'Journal of Functional Analysis', 'volume': '24', 'issue': '3', 'page': '258-267', 'year': 1977, 'authors': 'W.O Amrein, A.M Berthier', 'type': 'journal-article'}
+
+[BD] A.~Bonami and B.~Demange, \emph{A survey on uncertainty principles related to quadratic forms}, Collect. Math. \textbf{2006}, Vol. Extra, 1--36.
+   DOI registry query hit: ('10.24033/msmf.431', 'Uncertainty principles associated to non-degenerate quadratic forms', 'M&amp;#233;moires de la Soci&amp;#233;t&amp;#233; math&amp;#233;matique de France', '1', '1-102', 2009)
+   DOI registry query hit: ('10.4171/rmi/337', 'Hermite functions and uncertainty principles for the Fourier and the windowed Fourier transforms', 'Revista Matemática Iberoamericana', '19', '23-55', 2003)
+   DOI registry query hit: ('10.1216/rmjm/1181069468', 'The Norm Theorem for Totally Singular Quadratic Forms', 'Rocky Mountain Journal of Mathematics', '36', '575-592', 2006)
+
+[BDJ] A.~Bonami, B.~Demange and P.~Jaming, \emph{Hermite functions and uncertainty principles for the Fourier and the windowed Fourier transforms}, Rev. Mat. Iberoamericana \textbf{19} (2003), no.~1, 23--55.
+   DOI registry query hit: ('10.4171/rmi/337', 'Hermite functions and uncertainty principles for the Fourier and the windowed Fourier transforms', 'Revista Matemática Iberoamericana', '19', '23-55', 2003)
+   DOI registry query hit: ('10.1201/9781482264814-10', '7. FOURIER TRANSFORMS OF THE HERMITE FUNCTIONS 107 EXAMPLE', 'Distribution, Integral Transforms and Applications', None, '115-116', 2003)
+   DOI registry query hit: ('10.5772/15902', 'Two-Dimensional Quaternionic Windowed Fourier Transform', 'Fourier Transforms - Approach to Scientific Principles', None, None, 2011)
+
+[Ben] M.~Benedicks, \emph{On Fourier transforms of functions supported on sets of finite Lebesgue measure}, J. Math. Anal. Appl. \textbf{106} (1985), no.~1, 180--183, \href{https://doi.org/10.1016/0022-247X(85)90140-4}{doi:10.1016/0022-247X(85)90140-4}.
+   DOI 10.1016/0022-247X(85)90140-4 -> {'title': 'On Fourier transforms of functions supported on sets of finite Lebesgue measure', 'container': 'Journal of Mathematical Analysis and Applications', 'volume': '106', 'issue': '1', 'page': '180-183', 'year': 1985, 'authors': 'Michael Benedicks', 'type': 'journal-article'}
+
+[CGP] E.~Cordero, G.~Giacchi and E.~Pucci, \emph{Anisotropic uncertainty principles for metaplectic operators}, \href{https://arxiv.org/abs/2601.16279}{arXiv:2601.16279} (2026).
+   arXiv 2601.16279 -> {'title': 'Anisotropic uncertainty principles for metaplectic operators', 'authors': 'Elena Cordero, Gianluca Giacchi, Edoardo Pucci', 'published': '2026-01-22'}
+
+[Dem] B.~Demange, \emph{Uncertainty principles associated to non-degenerate quadratic forms}, M\'em. Soc. Math. Fr. (N.S.) \textbf{119} (2009), \href{https://doi.org/10.24033/msmf.431}{doi:10.24033/msmf.431}.
+   DOI 10.24033/msmf.431 -> {'title': 'Uncertainty principles associated to non-degenerate quadratic forms', 'container': 'M&amp;#233;moires de la Soci&amp;#233;t&amp;#233; math&amp;#233;matique de France', 'volume': '1', 'issue': None, 'page': '1-102', 'year': 2009, 'authors': 'Bruno Demange', 'type': 'journal-article'}
+
+[Dz] M.~M.~Dzhrbashyan (\foreignlanguage{russian}{М.~М.~Джрбашян}), \foreignlanguage{russian}{\emph{Теоремы единственности для преобразований Фурье и для бесконечно дифференцируемых функций}} [Uniqueness theorems for Fourier transforms and for infinitely differentiable functions], Izv. Akad. Nauk Armyan.
+   DOI registry query hit: ('10.4213/im315', 'Теорема типа Пэли - Винера для весового пространства бесконечно дифференцируемых функций / A Paley - Wiener type theorem for a weighted space of infinitely differentiable functions', 'Известия Российской академии наук. Серия математическая / Izvestiya Rossiiskoi Akademii Nauk. Seriya Matematicheskaya', '64', '181-204', 2000)
+   DOI registry query hit: ('10.4213/mzm1587', 'Теоремы единственности для некоторых классов функций с нулевыми сферическими средними / Uniqueness theorems for some classes of functions with zero spherical means', 'Математические заметки / Matematicheskie Zametki', '62', '59-65', 1997)
+   DOI registry query hit: ('10.4213/mzm251', 'Теоремы единственности для периодических в среднем функций на кватернионном гиперболическом пространстве / Uniqueness Theorems for Periodic (in Mean) Functions on Quaternion Hyperbolic Space', 'Математические заметки / Matematicheskie Zametki', '74', '32-40', 2003)
+
+[Ga] J.~B.~Garnett, \emph{Bounded Analytic Functions}, revised first edition, Graduate Texts in Mathematics \textbf{236}, Springer, New York, 2007, \href{https://doi.org/10.1007/0-387-49763-3}{doi:10.1007/0-387-49763-3}.
+   DOI 10.1007/0-387-49763-3 -> {'title': 'Bounded Analytic Functions', 'container': 'Graduate Texts in Mathematics', 'volume': None, 'issue': None, 'page': None, 'year': 2007, 'authors': '', 'type': 'book'}
+
+[HJ] V.~Havin and B.~J\"oricke, \emph{The Uncertainty Principle in Harmonic Analysis}, Ergebnisse der Mathematik und ihrer Grenzgebiete (3) \textbf{28}, Springer, Berlin, 1994, \href{https://doi.org/10.1007/978-3-642-78377-7}{doi:10.1007/978-3-642-78377-7}.
+   DOI 10.1007/978-3-642-78377-7 -> {'title': 'The Uncertainty Principle in Harmonic Analysis', 'container': '', 'volume': None, 'issue': None, 'page': None, 'year': 1994, 'authors': 'Victor Havin, Burglind Jöricke', 'type': 'book'}
+
+[HW] S.~Huang and Z.~Wang, \emph{Dynamical versions of Morgan's uncertainty principle and electromagnetic Schr\"odinger evolutions}, \href{https://arxiv.org/abs/2502.02255}{arXiv:2502.02255} (2025).
+   arXiv 2502.02255 -> {'title': "Dynamical versions of Morgan's Uncertainty Principle and Electromagnetic Schrödinger Evolutions", 'authors': 'Shanlin Huang, Zhenqiang Wang', 'published': '2025-02-04'}
+
+[Hv] V.~P.~Havin, \emph{On the uncertainty principle in harmonic analysis}, in: Twentieth Century Harmonic Analysis---A Celebration, NATO Sci. Ser. II Math. Phys. Chem. \textbf{33}, Kluwer, Dordrecht, 2001, 3--29, \href{https://doi.org/10.1007/978-94-010-0662-0_1}{doi:10.1007/978-94-010-0662-0\_1}.
+   DOI 10.1007/978-94-010-0662-0_1 -> {'title': 'On the Uncertainty Principle in Harmonic Analysis', 'container': 'Twentieth Century Harmonic Analysis — A Celebration', 'volume': None, 'issue': None, 'page': '3-29', 'year': 2001, 'authors': 'V. P. Havin', 'type': 'book-chapter'}
+
+[In] A.~E.~Ingham, \emph{Some trigonometrical inequalities with applications to the theory of series}, Math. Z. \textbf{41} (1936), 367--379.
+   DOI registry query hit: ('10.1007/bf01180426', 'Some trigonometrical inequalities with applications to the theory of series', 'Mathematische Zeitschrift', '41', '367-379', 1936)
+   DOI registry query hit: ('10.1017/s0305004100026098', 'A further note on trigonometrical inequalities', 'Mathematical Proceedings of the Cambridge Philosophical Society', '46', '535-537', 1950)
+   DOI registry query hit: ('10.2748/tmj/1178245271', 'Some trigonometrical series, VII', 'Tohoku Mathematical Journal', '5', '268-271', 1954)
+
+[JPR] T.~S.~Jensen, D.~Pilod and J.~P.~G.~Ramos, \emph{Discrete unique continuation for Schr\"odinger equations}, \href{https://arxiv.org/abs/2611.17073}{arXiv:2611.17073} (2026).
+   arXiv 2611.17073 -> {'title': 'Discrete unique continuation for Schrödinger equations', 'authors': 'Torunn S. Jensen, Didier Pilod, João P. G. Ramos', 'published': '2026-11-12'}
+
+[Le] B.~Ya.~Levin, \emph{Lectures on Entire Functions}, in collaboration with Yu.~Lyubarskii, M.~Sodin and V.~Tkachenko, Transl. Math. Monogr. \textbf{150}, Amer. Math. Soc., Providence, RI, 1996, \href{https://doi.org/10.1090/mmono/150}{doi:10.1090/mmono/150}.
+   DOI 10.1090/mmono/150 -> {'title': 'Lectures on entire functions', 'container': 'Translations of Mathematical Monographs', 'volume': None, 'issue': None, 'page': None, 'year': 1996, 'authors': 'B. Levin', 'type': 'monograph'}
+
+[LL] E.~H.~Lieb and M.~Loss, \emph{Analysis}, 2nd edition, Graduate Studies in Mathematics \textbf{14}, Amer. Math. Soc., Providence, RI, 2001.
+   DOI registry query hit: ('10.1090/gsm/014', 'Analysis', 'Graduate Studies in Mathematics', None, None, 2001)
+   DOI registry query hit: ('10.1090/gsm/014/06', 'Distributions', 'Graduate Studies in Mathematics / Analysis', None, '135-169', 2001)
+   DOI registry query hit: ('10.1090/gsm/014/04', 'Integral inequalities', 'Graduate Studies in Mathematics / Analysis', None, '97-122', 2001)
+
+[Lys] T.~K.~Lysen, \emph{A discrete Hardy uncertainty principle}, \href{https://arxiv.org/abs/2605.03679}{arXiv:2605.03679} (2026).
+   arXiv 2605.03679 -> {'title': 'A discrete Hardy uncertainty principle', 'authors': 'Torgeir Keun Lysen', 'published': '2026-05-05'}
+
+[Mal] B.~Malman, \emph{Spectral clumping for functions decreasing rapidly on a half-line}, \href{https://arxiv.org/abs/2310.20188}{arXiv:2310.20188} (2023).
+   arXiv 2310.20188 -> {'title': 'Spectral clumping for functions decreasing rapidly on a half-line', 'authors': 'Bartosz Malman', 'published': '2023-10-31'}
+
+[Mor] G.~W.~Morgan, \emph{A note on Fourier transforms}, J. London Math. Soc. \textbf{9} (1934), no.~3, 187--192, \href{https://doi.org/10.1112/jlms/s1-9.3.187}{doi:10.1112/jlms/s1-9.3.187}.
+   DOI 10.1112/jlms/s1-9.3.187 -> {'title': 'A Note on Fourier Transforms', 'container': 'Journal of the London Mathematical Society', 'volume': 's1-9', 'issue': '3', 'page': '187-192', 'year': 1934, 'authors': 'G. W. Morgan', 'type': 'journal-article'}
+
+[N92] F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap. Nauchn. Sem. POMI \textbf{201} (1992), 117--123 (Russian); English transl. J. Math. Sci. (N.Y.) \textbf{78} (1996), no.~2, 195--198, \href{https://doi.org/10.1007/BF02366034}{doi:10.1007/BF02366034}. Quoted from th
+   DOI 10.1007/BF02366034 -> {'title': 'On the theorems of Turan, Amrein-Berthier, and Zigmund', 'container': 'Journal of Mathematical Sciences', 'volume': '78', 'issue': '2', 'page': '195-198', 'year': 1996, 'authors': 'F. L. Nazarov', 'type': 'journal-article'}
+
+[N93] F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl. St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717 (Zbl 0822.42001). Quoted 
+   DOI registry query hit: ('10.1090/s1061-0022-06-00922-8', 'Sharp Jackson-type inequalities for approximations of classes of convolutions by entire functions of exponential type', 'St. Petersburg Mathematical Journal', '17', '593-633', 2006)
+   DOI registry query hit: ('10.1090/s1061-0022-2011-01180-x', 'Trace Hardy–Sobolev inequalities in cones', 'St. Petersburg Mathematical Journal', '22', '997-1006', 2011)
+   DOI registry query hit: ('10.1090/s1061-0022-2013-01272-6', 'The fractional Riesz transform and an exponential potential', 'St. Petersburg Mathematical Journal', '24', '903-938', 2013)
+
+[PW] R.~E.~A.~C. Paley and N.~Wiener, \emph{Fourier Transforms in the Complex Domain}, Amer. Math. Soc. Colloq. Publ. \textbf{19}, Amer. Math. Soc., New York, 1934, \href{https://doi.org/10.1090/coll/019}{doi:10.1090/coll/019}.
+   DOI 10.1090/coll/019 -> {'title': 'Fourier Transforms in the Complex Domain', 'container': 'Colloquium Publications', 'volume': None, 'issue': None, 'page': None, 'year': 1934, 'authors': 'N. Wiener, R. Paley', 'type': 'monograph'}
+
+[Ru] W.~Rudin, \emph{Real and Complex Analysis}, 3rd edition, McGraw-Hill, New York, 1987.
+   DOI registry query hit: ('10.2307/3611894', 'Real and Complex Analysis. By W. Rudin. Pp. 412. 84s. 1966. (McGraw-Hill, New York.)', 'The Mathematical Gazette', '52', '412-412', 1968)
+   DOI registry query hit: ('10.3138/cmlr.33.3.405b', 'Schmiti, Conrad J., Protase E. Woodford and Randall G. Marshall. <i>Español: A . Descubrirlo.</i> 3rd Edition. New York: Webster Division McGraw-Hill Book Company, 1972; Woodford, Protase E., Randall G. Marshall and Conrad J. Schmitt. <i>Español: A Sentirlo.</i> 3rd Edition. New York: Webster Division McGraw-Hill Book Company, 1972', 'The Canadian Modern Language Review', '33', '405-406', 1977)
+   DOI registry query hit: ('10.2307/3612989', 'Complex Analysis. By Lars B. Ahlfors. Second edition. Pp. xiii, 317. $8.95. 1966. (McGraw-Hill, New York.)', 'The Mathematical Gazette', '51', '357-358', 1967)
+
+[SOS] Curated by Paata Ivanisvili, \emph{On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem}, preprint, 2026, in this collection (\texttt{paper/semi-one-sided}).

@@ -568,6 +568,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
     Dzhrbashyan's one-sided half-line (OCR (0,∞) vs hostile (−∞,0)); one-pass items; Rem. 5.2 (Demange) and Rem. 4.4 (log-integral form) writer-only; constants in
     Steps 4, 6; merged proof of Prop. 7.2; five items without DOI. Source + STATUS + code committed (PDF held back); two paper audits launched:
     auditor 1 bc-0404a16a…, auditor 2 bc-8dbd0c41… (AUDIT_paper_1.md / AUDIT_paper_2.md).
+    Paper v1 audit 1 (21:27 PT): PASS WITH FIXES (12: Prop. 7.2 cites Thm 4.3 not M; Ex. 6.3 'consistent with'; [N93] line numbers; translation 'I have not
+    been able to obtain'; [N92] announcement vs [N93] proofs; Dzhrbashyan's remark on (0,+∞), reflected; Demange answered (threshold examples of Thm 1.3 for
+    1 < p < 2 meet his conditions at ab = sin(π/p)); §8 numerics (four items); three DOIs). Rulings: Demange stated neutrally, no novelty claim; state that
+    Havin–Jöricke pp. 128–137 / Levin Lect. 24–25 were not consulted; F9 corrected numbers (no new program); software names kept. Awaiting audit 2.
 
 ## Twenty-second wave: second passes (launched 2026-12-08 11:58 PT; ~3 h; ranked list `targets/SECOND_PASS_CANDIDATES.md`, all STILL OPEN)
 - mini-observations / N146: the |E|^{c+ε} sublevel bound of Borichev–Nazarov–Sodin via equal-mass atomisation + BNS comparison lemma;

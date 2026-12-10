@@ -1,0 +1,13 @@
+1. Legendre transform: numerical sup vs closed form y^Q/(Q (P B)^{Q/P}), B = 1
+   P=1.25: max rel. error 4.1e-16
+   P=2.0: max rel. error 1.5e-16
+   P=5.0: max rel. error 1.2e-16
+2. growth and decay coefficients of (4), and the resulting threshold for B^(1/P) B'^(1/Q)
+   P= 1.25: growth coeff 0.08042477 (exact 0.08042477); decay coeff at R=1e12 -0.00000425 (limit -0.00000425); threshold from (4): 7.1663841456; main.tex closed form: 7.1663841456; ratio to b2: 3.2005
+   P= 1.50: growth coeff 0.17453293 (exact 0.17453293); decay coeff at R=1e12 -0.00050393 (limit -0.00050393); threshold from (4): 7.0226709505; main.tex closed form: 7.0226709505; ratio to b2: 2.4391
+   P= 2.00: growth coeff 0.33333333 (exact 0.33333333); decay coeff at R=1e12 -0.00844343 (limit -0.00844343); threshold from (4): 6.2831853072; main.tex closed form: 6.2831853072; ratio to b2: 2.0000
+   P= 3.00: growth coeff 0.55339727 (exact 0.55339727); decay coeff at R=1e12 -0.05079485 (limit -0.05079491); threshold from (4): 4.9144835429; main.tex closed form: 4.9144835429; ratio to b2: 1.7069
+   P= 5.00: growth coeff 0.80246096 (exact 0.80246096); decay coeff at R=1e12 -0.17851051 (limit -0.17871156); threshold from (4): 3.3251942487; main.tex closed form: 3.3251942487; ratio to b2: 1.4850
+   P=10.00: growth coeff 1.07181572 (exact 1.07181572); decay coeff at R=1e12 -0.52607529 (limit -0.55317800); threshold from (4): 1.8135507075; main.tex closed form: 1.8135507075; ratio to b2: 1.2929
+3. constants used in Steps 4b and 6
+   int_0^pi sin(t) log(pi/(pi-t)) dt = 1.648277638705 = Cin(pi) = 1.648277638705 <= pi

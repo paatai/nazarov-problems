@@ -1,0 +1,24 @@
+1. identity sum_{m>=1} 1/(4 m^2 a^2 - 1) = 1/2 - (pi/(4a)) cot(pi/(2a))
+   a= 1.01: lhs=0.487905107066 rhs=0.487905107066
+   a= 1.50: lhs=0.197700105961 rhs=0.197700105961
+   a= 3.00: lhs=0.046550158941 rhs=0.046550158941
+   a=10.00: lhs=0.004119115623 rhs=0.004119115623
+2. kernel K(s) = int_{-l/2}^{l/2} cos(pi u/l) e^{-2 pi i s u} du = 2 l cos(pi s l)/(pi (1 - 4 s^2 l^2))
+   s=0.0: quadrature 1.082253613025, formula 1.082253613025
+   s=0.2: quadrature 0.969828226162, formula 0.969828226162
+   s=0.9: quadrature -0.012177658198, formula -0.012177658198
+   s=2.3: quadrature -0.017277470407, formula -0.017277470407
+3. lambda_min / bound (must be >= 1), L = 1
+   L|J|=1.01: bound=0.01555; lattice min ratio=64.2934; random (300) min ratio=32.4635; optimized min ratio=30.9199
+   L|J|=1.05: bound=0.07494; lattice min ratio=13.3441; random (300) min ratio=7.7882; optimized min ratio=7.1812
+   L|J|=1.20: bound=0.26795; lattice min ratio=3.7321; random (300) min ratio=2.6727; optimized min ratio=2.5168
+   L|J|=1.50: bound=0.57735; lattice min ratio=1.7321; random (300) min ratio=1.5488; optimized min ratio=1.4311
+   L|J|=2.00: bound=1.00000; lattice min ratio=2.0000; random (300) min ratio=1.3934; optimized min ratio=1.3628
+   L|J|=4.00: bound=2.41421; lattice min ratio=1.6569; random (300) min ratio=1.4078; optimized min ratio=1.3699
+   worst ratio over all tests: 1.3628
+4. scaling: lambda_min(L, l) = lambda_min(1, L l)/L  (checked on random sets)
+   0.914364139658 = 0.914364139658
+5. below the threshold: exact min over c (c_0 = 1) of int_J |q|^2 for s_j = jL, L = 1 (60-digit arithmetic)
+   L|J|=0.5: n=4,8,16,24,48: 0.0418, 0.00268, 1.06e-5, 4.17e-8, 2.5e-15
+   L|J|=0.8: n=4,8,16,24,48: 0.6, 0.413, 0.188, 0.0847, 0.00765
+   L|J|=0.95: n=4,8,16,24,48: 0.938, 0.924, 0.889, 0.85, 0.737
