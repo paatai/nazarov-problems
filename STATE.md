@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-09 20:31 PT (= 2026-12-10 04:31 UTC; hour ~99 of 135). Checkpoint 20:31 PT: remote in sync; README format current; nothing stalled. Since 19:00 PT: Paper 93 v2 FINAL (N029, 20 pp.); Paper 95 FINAL (N112, 15 pp.); N130 VERIFIED (Theorem M) → PARTIAL (modest), paper v1 under two audits; Paper 94 v2 (N108, 28 pp.) under two audits; N108 constructor C (P_3 → 12 polynomial conditions) → constructor D on Lemma F3 running; N112 constructor B (even dimensions) launched. Today's finals: Papers 91–95; new versions N187 v3, N060 v3, N080 v4, N099 v3, N053 v2, N029 v2.
+Last updated: 2026-12-09 20:31 PT (= 2026-12-10 04:31 UTC; hour ~99 of 135). Checkpoint 20:31 PT: remote in sync; README format current; nothing stalled. Since 19:00 PT: Paper 93 v2 FINAL (N029, 20 pp.); Paper 95 FINAL (N112, 15 pp.); N130 VERIFIED (Theorem M) → PARTIAL (modest), paper v1 under two audits; Paper 94 v2 (N108, 28 pp.) under two audits; N108 constructor C (P_3 → 12 polynomial conditions) → constructor D on Lemma F3 running; N112 constructor B (even dimensions) launched. Today's finals: Papers 91–95; new versions N187 v3, N060 v3, N080 v4, N099 v3, N053 v2, N029 v2, N108 v2.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -40,7 +40,7 @@ haar-lp-two-weight (16), heat-smoothing-real (12), hinf-large (22, version 2), i
 lattice-lebesgue (39, version 3), leja-complex (15), lp-boundary (21), lp-consensus (14), lpp-weights (29, version 2), maximal-lower-bound (12),
 mini-observations (9, version 2), mps-inequality (25, version 3), nazarov-q11 (14), nazarov-q9 (19), nodal-concentration (19),
 nodal-concentration-bf (15), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), packing-cantor-sums (15), phi-symmetric-measures (19),
-poincare-cube-lp (14), polygon-lebesgue (20), polymer-tails (16), projection-body-fixed-points (15), quasisymmetry-scale (28, version 2),
+poincare-cube-lp (14), polygon-lebesgue (20), polymer-tails (16), projection-body-fixed-points (28, version 2), quasisymmetry-scale (28, version 2),
 rademacher-exponent (48, version 4), random-sparse-zygmund (26, version 2), reflectionless-growth (25, version 2),
 reflectionless-products (42, version 3), respectable-interior (16), riesz-max-principle (16), rough-burgers (18), sat-composition (13),
 saw-maximal-paths (19), schwartz-interpolation (20), semi-one-sided (21, version 2), skeleton-topology (33, version 2), small-order-argument (13),
@@ -848,6 +848,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Audit 2 confirmation of revision 1 (21:29 PT): PASS (source for '28.57 at n = 80' needed; line 978 acceptable; with R2a line 1019 must change). Revision 2
   (21:29 PT, coordinator): R1a, R2a.1–2 (+2 files copied into code/), line 1019, C1; 28 pp. clean; main.tex bc6f42de…, main.pdf 95bab6a5…. Confirmations requested.
   Audit 1 confirmation of revision 2 (21:32 PT): PASS (copied files byte-identical; ψ(0) = 28.5801478931291685… at N = 320, 384). Awaiting audit 2.
+  Audit 2 confirmation of revision 2 (21:37 PT): PASS → **PAPER 94 v2 FINAL** (28 pp.; md5 bc6f42de… / 95bab6a5…); main.pdf committed; sheet and README updated.
   remainders; endpoint-layer splitting, weighted bounds on (I − X*X)^(−1/2), endpoint-vanishing weights).
   Hostile B (20:50 PT): nothing fatal; Theorem B1 VALID WITH FIXES (S1: δ = 0.625 breaks (3.1) for n ≥ 4565 → δ = 0.62; corrected bounds give
   C < 3.3048); Lemmas 3.1–3.3, Prop B2 VALID; numerics corrected (switched bases 1.69 on I, C ≈ 1.50; S2: two-cluster GS for D ≥ 3n is 1.354 at

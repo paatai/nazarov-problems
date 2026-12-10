@@ -1,10 +1,9 @@
 # STATUS — paper/projection-body-fixed-points
 
-## Revision 1 of version 2
-
-Status: **VERSION 2, REVISION 2 (2026-12-09 21:29 PT; coordinator), awaiting confirmation by both paper auditors.** `main.tex` md5 `bc6f42de47097d7a4aa83b31e541c8c9`
-(1108 lines), `main.pdf` md5 `95bab6a5698412a8788ecbd8e75bf81e`, **28 pages**. Both auditors confirmed revision 1 with PASS, asking only for sources in `code/` for
-two quoted statements (sections "Confirmation round (version 2, revision 1)").
+Status: **VERSION 2: FINAL (2026-12-09 21:37 PT). Paper 94, version 2. Both version-2 paper audits passed with fixes; revision 1 (all 21 required fixes)
+and revision 2 (sources for two quoted statements) were both confirmed with PASS by both auditors (sections "Confirmation round (version 2, revision 2)" of
+`AUDIT_paper_1_v2.md` and `AUDIT_paper_2_v2.md`).** `main.tex` md5 `bc6f42de47097d7a4aa83b31e541c8c9` (1108 lines), `main.pdf` md5
+`95bab6a5698412a8788ecbd8e75bf81e`, **28 pages**. Version 1 (15 pp.) is FINAL; its record follows.
 
 ## Revision 2 of version 2 (2026-12-09 21:29 PT, coordinator)
 
@@ -23,7 +22,7 @@ Made in place from revision 1 (`main.tex` md5 `1da317262eed20984af1016e97b22659`
 Audit 2's optional "(harmonic degree 4, k = 2)" was not applied (the string "(degree 4)" does not occur verbatim).
 Build: four passes in `/tmp/pb-r2`, clean (0 warnings, 0 overfull/underfull boxes, no "??"), 28 pages; pdfinfo Author "Curated by Paata Ivanisvili".
 
-## Earlier status
+## Revision 1 of version 2 (writer)
 
 Status: **REVISION 1 OF VERSION 2, written 2026-12-10 (04:51–05:05 UTC), for the confirmation round.** Paper 94. Both
 version-2 paper audits were PASS WITH FIXES with no theorem changed. All required fixes (audit 1 F1–F10, audit 2 F1–F11) are

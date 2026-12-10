@@ -765,3 +765,40 @@ none was skipped. Not counting the two $40$-digit runs of $S_4$ described below 
 ```
 
 R2a together with this change builds cleanly: 1108 lines, 28 pages, 0 errors, 0 warnings, 0 overfull and 0 underfull boxes, no "??".
+
+## Confirmation round (version 2, revision 2)
+
+| item | value |
+|---|---|
+| `main.tex` md5 | `bc6f42de47097d7a4aa83b31e541c8c9`, equal to the md5 given for this round (**match**) and to commit `54c968b9`; 1108 lines |
+| working-tree `main.pdf` md5 | `95bab6a5698412a8788ecbd8e75bf81e` (**match**, re-checked at the end); 28 pages |
+| `STATUS.md` md5 | `6af5b134a5a0e788c6ee5c37ae38e98c`; its revision-2 table matches the changes below |
+| new files in `code/` | `r8_highprec_S4_N256_N320.txt` (md5 `9adc7a326ffd82cb50298554d73f929d`) and `r8_highprec_S4_N384.txt` (md5 `14c4c685198eb9e11951f9c67dd18c5f`), as listed in `STATUS.md` |
+| version control | no writes; nothing edited except this report |
+| scratch | `/tmp/a2v2r2/` |
+
+### Verdict
+
+**PASS.** No change remains.
+
+### Checks
+
+- **Exactly the stated changes.** Against `main.tex` at `deec54b7`, exactly five lines differ: 198, 948, 978, 1019 and 1026. I applied the following to the revision-1 file and compared the result with revision 2: the other audit's R1a, R2a.1, R2a.2 and C1, using the strings in `code_audit1_v2/fixes_v2r1.py`, and my §8 edit of line 1019. The two files are byte-identical. In `code/`, the only change is the two added files.
+- **The copied files.** Both are byte-identical to my `code_audit2_v2/S4_highprec_N256_N320.txt` and `S4_highprec_N384.txt`, which are unchanged since revision 1.
+- **Reproduction.** From a fresh copy of `code/`, I reran the unchanged `r8_highprec.py` on the stored `r8_search_osc_N96_seed22_sol1_N320.npy`, at N = 256, 320 and at N = 384, one thread per run.
+  - Both outputs are byte-identical to the new stored files, so §9's "reproduced exactly" covers them.
+  - The runs took 198 s and 222 s, which fits "about three and four minutes on one thread" (lines 1019 and 1026) and is within the 15-minute limit.
+- **The new text.**
+  - Line 948: "(ψ(0) = 27.46)" rests on `code/newton_search_n40.json`.
+  - Lines 978 and 1026: the stored files give ψ(0) = 28.58014789312916846… at N = 320 and 28.58014789312916854… at N = 384; both round to the quoted 28.58014789312917. The double-precision value 28.5801478930871 agrees with it to 11 significant digits and differs in the 12th, so "correct to 11 digits" and "only the 11 digits shown … are reliable" are right. The N = 256 run (28.580147893128913, Chebyshev tail 4.5×10⁻⁹) is listed as run but not quoted, which is correct.
+  - Line 1019 is consistent with line 1026.
+  - Line 198 (C1) is accurate.
+- **Fresh build.**
+  - Only `main.tex` was copied to `/tmp/a2v2r2/build/`. I ran four passes of the LaTeX engine in non-stop mode with halt on error; each exited with code 0.
+  - The log shows 0 errors, 0 warnings, and 0 overfull and 0 underfull boxes.
+  - The PDF has 28 pages, with 27 fonts, all embedded, and no "??".
+  - PDF metadata: Title unchanged, Author exactly "Curated by Paata Ivanisvili", Creator and Producer empty.
+  - The text extraction is identical to that of the working-tree `main.pdf`, and the five changed passages render as intended.
+- **Formalities.** Lines 6, 64 and 1044 are unchanged, and the acknowledgment appears once in the PDF. There are no e-mail addresses. Outside the acknowledgment there are no company, AI-product or tool names.
+- **Not applied, and not needed.** My optional O1 was not applied. For the record, its Old text as given in §7 of the previous round, `of modulus at least $\frac14$ (degree $4$)` in TeX form, does occur once; only the plain-text form "(degree 4)" does not.
+- **Cosmetic, `STATUS.md` only.** The revision-2 status line sits under the heading "Revision 1 of version 2" (line 3).
