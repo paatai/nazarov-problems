@@ -361,3 +361,81 @@ md5: `a2v4_uniform.py` 20589a03b9f5ccc7b07243461074fac2, `a2v4_uniform_output.tx
 `a2v4_p5free.py` 59369faf79cd9b3df391d004441bac8c, `a2v4_p5free_output.txt` 24ed3332e3fec25de9b1c0768d59e50e,
 `a2v4_pern.py` 2774fd5559e35dce405612a41bb70caa, `a2v4_pern_output.txt` fc29447e3093acf5fc5736a48bb7cc69,
 `a2v4_fixes_check.py` 2bd5b5d7bd20f2a32266ee8ccf77f24c.
+
+## Confirmation of revision 1
+
+Checked 2026-12-10, 11:38–11:44 UTC. The revision is commit `89441338`. The revised `main.tex` has md5
+`de11343d79bacb8828bb41340689c864` (checked; the same in the commit and the working tree). The working-tree `main.pdf` has md5
+`d32331ecd2f8ed50ba3c12eee814950c`, 41 pages (checked). `code/run_v4.sh` has md5 `51291cc3f64ed0774d0e2355abf89969`, 865 bytes
+(checked). As before, I did not open `AUDIT_paper_1_v4.md` or `code_audit1_v4/`, ran no git write command, and edited only this
+report. Scratch files are in `/tmp/a2v4_conf/`.
+
+**Verdict: PASS.**
+
+### (a) My fixes are in place exactly
+
+I applied seven replacements to the audited file (`git show 40c3b3ce`, md5 `8b0cb4fc…`):
+
+- my six replacements R1(a), R1(b), R2, R3, R4(a) and R4(b). The Old/New strings were extracted programmatically from the
+  "Required fixes" section of this report and are identical to those in `a2v4_fixes_check.py`;
+- the other auditor's replacement, as quoted in `STATUS.md`.
+
+The result equals the revised `main.tex` **byte for byte**. Each Old string occurred exactly once in the audited file, each
+New string occurs exactly once in the revised file, and no Old string remains. R3 is my main proposal (the attribution sentence
+ending `\onepass`), not the alternative.
+
+### (b) The other changes are correct and introduce no error
+
+- **Proof of Lemma 4.36(iii).** The new text reads "from $S_l$ and $t_{lm}s_m\eta_m$ in $(\mathrm L^0_l)$, from $S_l$ in
+  $(\mathrm L^e_l)$".
+  - The correction is right. In Proposition 4.18, (L^e_l) is σ_l v_l = S_l − Σ t_lm A_m − 4s_0(x_l+y_l), with no
+    t_lm s_m η_m summand.
+  - Measured with my builder at N = 6: all 20 monomials of P(L^e_1) with three indices come from S_1. In S_l the most indices
+    come from β_l η_l. σ_1 v_1 and t_lm A_m carry at most two indices.
+  - The bound of 4 in the proof is unaffected.
+- **A remark on (L^0_l), no change needed.** In P(L^0_l) the three-index monomials of S_l and those of t_lm s_m η_m cancel
+  exactly. P(L^0_l) has at most two indices, which agrees with its κ-form (4.19), κ_0 x_l − d_l − 4s_0 y_l − 4v_l ξ_l. The
+  proof lists the summands that carry the most indices before cancellation, which is what the upper bound needs. The sentence
+  is correct as an upper-bound argument.
+- **Correction to my §2.1.** The per-residual maxima I listed there were the bounds from the summands. Measured at N = 6, with
+  the own index included, they are C 4, At_0 3, At 4, **L^0 2**, L^p 3, L^e 3, D_0 4, D 3. The overall maximum 4 (Lemma
+  4.36(iii)) and every other statement of §2.1 stand.
+- **Code.** `run_v4.sh` drops one inert thread variable of a vendor library from its `export` line; nothing else in the script
+  changed.
+  - I copied `code/` to a fresh directory (`/tmp/a2v4_conf/rerun_113936`) and ran `run_v4.sh` there on one core. Every run
+    exited with code 0; the timings were 0.4, 0.6, 1.3, 1.9, 6.5, 7.1, 102.7 and 35.5 s.
+  - `hf_verify_output.txt`, `hf_uniform_output.txt` and `writer_checks_v4_output.txt` are identical to the stored files
+    except for timing values.
+- **`STATUS.md`.** The new top section "Version 4, revision 1" describes the seven replacements and the code edit correctly.
+  The code table records the new md5 and size of `run_v4.sh`.
+
+### (c) Nothing else changed
+
+`git diff 40c3b3ce 89441338` on the folder touches only these files:
+
+- `main.tex`: six lines, holding exactly the seven replacements, as the byte-for-byte reconstruction shows;
+- `code/run_v4.sh`: one line;
+- `STATUS.md`: the new top section and one row of the code table;
+- the two audit reports and the two audit code folders, which are added. My report and `code_audit2_v4/` were committed
+  unchanged.
+
+Beyond the commit, the working tree differs only in `main.pdf`, which is held back, and in the two audit reports: this section,
+and presumably the other auditor's confirmation, which I did not open. No other file in `code/` changed, and `main.tex` and
+`code/run_v4.sh` in the working tree equal the committed versions.
+
+### (d) Fresh build
+
+I built the revised `main.tex` with four `pdflatex` passes in `/tmp/a2v4_conf/build`.
+
+- Every pass exited with code 0.
+- 41 pages, 694927 bytes.
+- 0 errors, 0 warnings, 0 overfull boxes, no undefined references, no "??". The three cosmetic underfull `\vbox` messages
+  remain.
+- The PDF Author field is "Curated by Paata Ivanisvili"; Creator and Producer are empty.
+- The text extraction is identical to that of the working-tree `main.pdf`, and the byte size is the same. The md5 differs only
+  through embedded timestamps.
+- The changed passages render as intended, with the dagger at the end of the R3 sentence. In the plain text extraction a "√"
+  appears next to the R4(b) text; it is the radical of "√2" at the end of that sentence, placed on its own row by the
+  extraction, and is not in the source.
+
+The seven replacements add no names, e-mail addresses or URLs; the author line and the acknowledgment are unchanged.

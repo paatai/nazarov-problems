@@ -879,6 +879,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Theorem 5.3 argument, verified by the hostile audit; checked against AUDIT.md and constructor_F.md l. 220): 'the hostile audit proved the nonnegativity for
   $N\ge7$ by another finite check,' → 'the hostile audit verified the nonnegativity for $N\ge7$ by the sixth write-up's finite check,'; everything else PASS.
   Revision 2 (this phrase) to follow after audit 2's confirmation of revision 1.
+  Audit 2 confirmation of revision 1 (03:44 PT): PASS. Revision 2 applied by the coordinator (03:45 PT; the one phrase; 41 pp.; md5 9046125e… / 56592895…;
+  clean build); confirmation of revision 2 requested from both auditors.
   Paper 94 v3 written (01:43 PT): 36 pp. (from 28); main.tex f804f3f2…, main.pdf 93b62e65…; new Theorem A′ ((𝒫₃), (𝒫₄) excluded; ≤ 4 atoms ⟹ strictly convex or
   prism, for ΠK = TK), Lemma M for n ≥ 5, certificates and verifiers in code/; flagged: typeset systems checked by hand/writer script, † and ‡ items, a DOI digit.
   Source + STATUS + code committed (PDF held back); two v3 paper audits launched: auditor 1 bc-cd2a22d3…, auditor 2 bc-6f5da4fc… (AUDIT_paper_*_v3.md).

@@ -1,6 +1,14 @@
 # STATUS — paper/projection-body-fixed-points
 
-## Version 4, revision 1 (coordinator, 2026-12-10 11:36 UTC) — awaiting confirmation by both v4 auditors
+## Version 4, revision 2 (coordinator, 2026-12-10 11:44 UTC) — awaiting confirmation by both v4 auditors
+
+Revision 1: audit 2 confirmation PASS; audit 1 confirmation FAIL on one credit phrase (the N ≥ 7 finite check Q^(7) ≥ 0, Q^(8) ≥ Q^(7) is the sixth write-up's own
+Theorem 5.3 argument, verified by the hostile audit). Revision 2 = one replacement in the proof of Theorem 4.40: 'the hostile audit proved the nonnegativity for
+$N\ge7$ by another finite check,' → 'the hostile audit verified the nonnegativity for $N\ge7$ by the sixth write-up's finite check,'. `main.tex` md5
+`9046125e33ae3f4c7325e7234eddb5d8`; `main.pdf` md5 `565928950a27bbd6ea425b662f8d1f7c`, 41 pages; four pdflatex passes in `/tmp/pbfp_v4_rev2_114411`: 0 errors,
+0 warnings, 0 overfull boxes, 3 cosmetic underfull boxes, no undefined references, no '??'.
+
+## Version 4, revision 1 (coordinator, 2026-12-10 11:36 UTC) — audit 2 PASS; audit 1 FAIL on one phrase (fixed in revision 2)
 
 Both v4 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v4.md`: one minor fix; audit 2 `AUDIT_paper_2_v4.md`: R1–R4, minor); no mathematical error.
 Revision 1 = 7 exact replacements in `main.tex` (each Old occurred once) and one code edit:
