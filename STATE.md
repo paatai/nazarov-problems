@@ -1737,6 +1737,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N060 constructor D done (04:15 PT; unaudited): Theorem HL (half-line classification ν = b·t_+^{β/2}), HL′ (Martin representation via Choquet–Deny), GAP (prob:gaps
   positive under (H1)), G (finitely many gaps), AH (two-atom threshold r_* > 2; every number of gaps), IA; missing Lemma AC. Hostile D (bc-ed27364a…) and
   blind D (bc-50ca98dd…) launched (04:20 PT).
+  Blind D done (04:36 PT): R1–R6 reconstructed (R6 in outline), r_*(0.5) ≈ 2.40397; no discrepancy. Awaiting hostile D.
   N178 constructor C done (04:17 PT; unaudited): Bessel bounds (F2a sharp, F2b), conj:F, conj:L(iii) strong form, universal on-diagonal bound ⟹ **sup_{t≥1}‖P_t‖^rad
   ≤ max{320, 10.7 + 9.7γ^{1/4}} (exact order γ^{1/4}, prob:radial)**, avoiding conj:L(ii) (which fails as stated for large a, numerically). Hostile C (bc-60b933ae…) and
   blind C (bc-76edd811…) launched (04:22 PT).
@@ -1747,7 +1748,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Hostile E done (04:12 PT): VALID WITH FIXES (six minor); all constants confirmed independently incl. C_L(0.091) = 4478.20, γ′_u admissible to 1.8734·10⁻⁹; E.3 and
   E.6(b) NEW AFAWCT. Awaiting blind E2 (R3) for the verdict.
   Blind E2 done (04:32 PT): R3 proved (level 2), C_L(0.091) ≤ 1016.58 (better than claimed), order κ⁻² necessary. **VERIFIED → N123 fifth pass** (04:35 PT): uniform C³
-  local rigidity (1.87·10⁻⁹, uniform in D); prob:tame solved; N123 stays PARTIAL (stronger); AUDIT verdict, NOTE, YAML, sheet (11), README updated; paper v5 writer launched.
+  local rigidity (1.87·10⁻⁹, uniform in D); prob:tame solved; N123 stays PARTIAL (stronger); AUDIT verdict, NOTE, YAML, sheet (11), README updated; paper v5 writer
+  launched (04:37 PT, bc-abfa2648…).
 - Paper writers: bm-energy-real-variable (N151) v1 (bc-3a556133…; new paper); flotation-homothety (N123) v4 (bc-512719f4…; fourth pass).
   N151 paper v1 written (03:27 PT): 'An obstruction to the two-step real-variable proof of the Beurling–Malliavin energy theorem', 13 pp.; main.tex f1136e82…,
   main.pdf 5d3ce439…; Theorem A (= Prop. B) main; Theorem B known in substance; Theorem C, Prop. D †; Lemma QN open; coordinator rebuild clean; flagged: general

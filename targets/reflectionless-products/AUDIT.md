@@ -115,3 +115,14 @@ interior of the support), which would remove absolute continuity and answer prob
 - Hostile audit D (bc-ed27364a…) → `audit_hostile_D.md` (code in `code_hostile_D/`).
 - Blind reconstruction D, level 1 (`blind_statements_D.md`: R1 Martin representation, R2 half-line classification, R3 gaps under (H1), R4 finitely many gaps,
   R5 atoms + half-line, R6 interval + atom + half-line; bc-50ca98dd…) → `blind_reconstruction_D.md` (code in `code_blind_D/`).
+
+## Blind reconstruction D (bc-50ca98dd…, `blind_reconstruction_D.md`), finished 2026-12-10 04:36 PT — recorded by the coordinator
+**R1–R6 reconstructed at level 1, no extra hypotheses, no discrepancy; R6 at outline level.** R2 (half-line classification): (H1) gives a constant field on the
+support, m₁ ≪ ν makes ν σ-harmonic on (0,∞), R1 applies and (H1) removes t^{σ−1}. R1 (Martin representation for measures): the Riesz Poisson kernel of an
+interval, Bucur 2016 Thm 2.10 (continuous weighted-L¹ data) and Deny's theorem on ℝ (positive Radon μ whose support generates ℝ, continuous h ≥ 0; theorem
+number in the 1991 book not re-checked); no atom at 0 (interval Poisson kernels touching 0 blow up). R3 (gaps under (H1)): a short self-contained averaging
+argument at the endpoint plus lem:gap. R4 (finitely many gaps): b > 0 from Theorem K. R5 (atoms + half-line): a positive solution exists iff Φ(r) > 0,
+Φ(r) = r^{1−σ}K_β − (r−1)^{−β} − g(r,1), Φ strictly increasing, Φ(2) < 0 because K_β < 1 (log-convexity of Γ), so r_* > 2; any number of atoms by induction
+(adding a far atom). R6 (interval + atom + half-line): contraction estimate plus intermediate value argument around p_*, uniform-convergence and continuity
+estimates only outlined. Numerics: r_*(0.5) ≈ 2.4039689621 (p_* ≈ 0.58402; constructor 2.404), independent quadrature of the field to ~2·10⁻⁷; r_*(β) → 2 as
+β → 0 (apparently). Awaiting hostile D before the verdict.
